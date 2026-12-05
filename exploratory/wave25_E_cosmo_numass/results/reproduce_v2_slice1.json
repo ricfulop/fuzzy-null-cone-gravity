@@ -1,5 +1,6 @@
 {
   "checks": {
+    "T17": "PASS",
     "T28": "PASS",
     "T31": "PASS",
     "T32": "PASS",
@@ -42,7 +43,7 @@
     "reached_edges": 29,
     "references": 9
   },
-  "decision": "D66",
+  "decision": "D73",
   "edges": [
     {
       "bracket_41_hi_eV": "0.05878431004734465005886877119732399109608",
@@ -648,6 +649,80 @@
     ]
   },
   "gate": "wave25_E_cosmo_numass_reproduce_slice1",
+  "intervals": {
+    "I01": {
+      "label": "FAIL_OSC",
+      "reason": null
+    },
+    "I02": {
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I03": {
+      "label": "SURVIVES_OSC_LCDM",
+      "reason": null
+    },
+    "I04": {
+      "label": "FAIL_OSC",
+      "reason": null
+    },
+    "I05": {
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I06": {
+      "label": "FAIL_OSC",
+      "reason": null
+    },
+    "I07": {
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I08": {
+      "label": "FAIL_OSC",
+      "reason": null
+    },
+    "I09": {
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I10": {
+      "label": "SURVIVES_OSC_LCDM",
+      "reason": null
+    },
+    "I11": {
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I12": {
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I13": {
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I14": {
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I15": {
+      "label": "FAIL_OSC",
+      "reason": null
+    },
+    "I16": {
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I17": {
+      "label": "UNRESOLVED_CONVENTION",
+      "reason": null
+    },
+    "I18": {
+      "label": "RAISE_ValueError",
+      "reason": "3x guard on lightest_lo"
+    }
+  },
   "joints": {
     "I06": {
       "M34_label": "FAIL_OSC",
@@ -772,7 +847,6 @@
     }
   },
   "open_in_slice_1": [
-    "T17",
     "T24",
     "T25",
     "T14",

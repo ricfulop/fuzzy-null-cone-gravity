@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D66).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D73).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -17,6 +17,9 @@ Scope so far:
     count as intended (@calcite, #4803, D66);
   - T28: the joint rule on the twelve joint fixtures and on I38, and the joint guard on lightest_lo
     (I42 is the only joint that the guard on lightest_hi changes, M34) (D60);
+  - T17: the interval rule on I01 to I18 (rules.interval, steps (i) to (iii); D73). An interval wholly outside the box
+    is FAIL_OSC; one that straddles an edge or the floor is UNRESOLVED_INTERVAL and is not clipped; one inside takes
+    the point label at both ends when the two labels agree. Joints in that range go through rules.joint;
   - input checks at every entry point, before any label (gate step 1; D63): TypeError for a binary64
     number or a bool; ValueError for a negative, non-finite or non-decimal value, for an unknown ordering,
     cosmology or guard bound, and for the 3x guard;
@@ -25,7 +28,7 @@ Scope so far:
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
 
-Outside this work (later slices): the interval rules beyond step (i) (T17, T24, T25), flags (T14),
+Outside this work (later slices): the interval fixtures beyond I18 (T24, T25), flags (T14),
 sum-only floor verdicts (T21, T22), mutants M1 to M42, the D53 partition replay, and the handoff of
 boundaries by reference (T31, pending).
 
@@ -93,7 +96,7 @@ MUTANTS = {
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill.
-KILL_CHECKS = ("constants", "rule_b", "T31", "T32", "T33", "points", "T34", "T28")
+KILL_CHECKS = ("constants", "rule_b", "T31", "T32", "T33", "points", "T34", "T28", "T17")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
 EXPECTED_CROSSINGS = ("I05", "I11", "I12", "I14", "I19", "I21", "I24", "I27", "I30", "I43")
 
@@ -673,37 +676,54 @@ def check_pairs(gate28, gate29):
 
 # ---------------------------------------------------------------- T28, the joint rule (D60)
 
-def classify_interval_outside(ordering, cosmology, sum_lo, sum_hi, lightest):
-    """Step (i) of rules.interval at one lightest mass, after the interval's own input checks (step 1, sum_lo above
-    sum_hi, and the 3x guard on sum_hi): FAIL_OSC when the sum interval lies wholly outside the closed box. Steps (ii)
-    and (iii) belong to T17 and T24, which are not in this slice, so an interval that is not wholly outside raises
-    NotImplementedError rather than returning a label that is not yet reproduced."""
+def classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest, th, compare_ends=True):
+    """rules.interval (D33, D37, D38, D40, D43; T17), steps (i) to (iii), for one sum interval at one lightest mass.
+    lightest is None for a sum-only interval: its box is the floor S_min(0), and it has no upper edge.
+
+    The checks come first: sum_lo above sum_hi raises ValueError, and so does the 3x guard on sum_hi (equality passes).
+    Then (i) FAIL_OSC when sum_hi < S_min(x), or when sum_lo > S_max(x) for a box mass. (ii) An interval that straddles
+    an edge or the floor is UNRESOLVED_INTERVAL and is not clipped: sum_lo < S_min(x) <= sum_hi, or sum_lo <= S_max(x)
+    < sum_hi. (iii) Otherwise the point label at sum_lo when it equals the point label at sum_hi, and UNRESOLVED_INTERVAL
+    when they differ. Step (iii) is sound because, inside the box for fixed ordering, cosmology and lightest mass, the
+    point labels are monotone in sum. compare_ends=False is the control mutant of T17: step (iii) returns the label at
+    sum_lo without comparing the two endpoints."""
     one_of("ordering", ordering, ORDERINGS)
     one_of("cosmology", cosmology, COSMOLOGIES)
     sum_lo = checked_input("sum_lo", sum_lo)
     sum_hi = checked_input("sum_hi", sum_hi)
-    if lightest is None:
-        raise ValueError("missing lightest bound")
-    lightest = checked_input("lightest", lightest)
+    if lightest is not None:
+        lightest = checked_input("lightest", lightest)
     if sum_lo > sum_hi:
         raise ValueError("sum_lo above sum_hi")
-    if sum_hi < 3 * lightest:
+    if lightest is not None and sum_hi < 3 * lightest:
         raise ValueError("3x guard on lightest")
-    if sign_diff(sum_hi, box_edge(ordering, "min", lightest, "")) < 0:
+    floor = box_edge(ordering, "min", ZERO if lightest is None else lightest)
+    top = None if lightest is None else box_edge(ordering, "max", lightest)
+    if sign_diff(sum_hi, floor) < 0:
         return "FAIL_OSC"
-    if sign_diff(sum_lo, box_edge(ordering, "max", lightest, "")) > 0:
+    if top is not None and sign_diff(sum_lo, top) > 0:
         return "FAIL_OSC"
-    raise NotImplementedError("interval rule steps (ii) and (iii) are not in this slice")
+    if sign_diff(sum_lo, floor) < 0 or (top is not None and sign_diff(sum_hi, top) > 0):
+        return "UNRESOLVED_INTERVAL"
+    # Now sum_lo >= S_min(x), and S_min(x) >= 3 x lightest (each square root in it is at least x), so label's own
+    # 3x guard cannot raise at either endpoint.
+    lo_label = label(sum_lo, ordering, lightest, th, cosmology)
+    if not compare_ends:
+        return lo_label
+    if label(sum_hi, ordering, lightest, th, cosmology) != lo_label:
+        return "UNRESOLVED_INTERVAL"
+    return lo_label
 
 
-def classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi, guard_bound="lo"):
+def classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi, guard_bound="lo", th=None):
     """rules.joint (D33, D37, D43, OL15), after the input checks of step 1. Raises ValueError before any label for a
     missing lightest bound, lightest_lo above lightest_hi, sum_lo above sum_hi, or sum_hi below 3 x lightest_lo
     (equality passes; the guard reads lightest_lo, never lightest_hi; guard_bound="hi" is only the M34 control of
-    T28). If lightest_lo = lightest_hi the call is the interval rule at that mass (I35). Otherwise the joint is
-    FAIL_OSC when sum_hi < S_min(lightest_lo) or sum_lo > S_max(lightest_hi), and UNRESOLVED_INTERVAL when neither
-    holds. The joint text names no cosmology label, so a DE joint keeps these labels: cosmology is checked and not
-    otherwise used. A joint never returns a survival or kill label."""
+    T28). If lightest_lo = lightest_hi the call is the interval rule at that mass (I35), which needs the thresholds
+    th; th=None with equal bounds raises TypeError. Otherwise the joint is FAIL_OSC when sum_hi < S_min(lightest_lo)
+    or sum_lo > S_max(lightest_hi), and UNRESOLVED_INTERVAL when neither holds. The joint text names no cosmology
+    label, so a DE joint keeps these labels: cosmology is checked and not otherwise used. A joint with lightest_lo
+    below lightest_hi never returns a survival or kill label (OL15)."""
     one_of("ordering", ordering, ORDERINGS)
     one_of("cosmology", cosmology, COSMOLOGIES)
     one_of("guard_bound", guard_bound, GUARD_BOUNDS)
@@ -721,7 +741,9 @@ def classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi
     if sum_hi < 3 * guard_x:
         raise ValueError("3x guard on lightest_%s" % guard_bound)
     if lightest_lo == lightest_hi:
-        return classify_interval_outside(ordering, cosmology, sum_lo, sum_hi, lightest_lo)
+        if th is None:
+            raise TypeError("equal lightest bounds use the interval rule, which needs the thresholds th")
+        return classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest_lo, th)
     if sign_diff(sum_hi, box_edge(ordering, "min", lightest_lo, "")) < 0:
         return "FAIL_OSC"
     if sign_diff(sum_lo, box_edge(ordering, "max", lightest_hi, "")) > 0:
@@ -729,7 +751,7 @@ def classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi
     return "UNRESOLVED_INTERVAL"
 
 
-def joint_outcome(fx, guard_bound="lo"):
+def joint_outcome(fx, guard_bound="lo", th=None):
     """classify_joint on one joint fixture: (label, None), or (RAISE, the ValueError message). The four fixture
     numbers are read before the try (D65): a string that does not parse raises here and is never recorded as the
     RAISE label that a fixture expects. Only classify_joint's own ValueError becomes RAISE."""
@@ -740,7 +762,7 @@ def joint_outcome(fx, guard_bound="lo"):
         hi = None if fx.get("lightest_hi_eV") is None else dec_fraction(fx["lightest_hi_eV"])
     sum_lo, sum_hi = dec_fraction(fx["sum_lo_eV"]), dec_fraction(fx["sum_hi_eV"])
     try:
-        label = classify_joint(fx["ordering"], fx["cosmology"], sum_lo, sum_hi, lo, hi, guard_bound=guard_bound)
+        label = classify_joint(fx["ordering"], fx["cosmology"], sum_lo, sum_hi, lo, hi, guard_bound=guard_bound, th=th)
     except ValueError as err:
         return RAISE, str(err)
     return label, None
@@ -756,18 +778,61 @@ def check_T28(gate):
     """Each joint fixture, and I38, gets the label, or the raise, that its expect field names. The guard on lightest_hi
     (M34) may change the label of I42 only, which the gate names. Returns (failures, outcomes); outcomes holds each
     fixture's label, reason and M34 label."""
+    th = thresholds(gate)
     fails, outcomes = [], {}
     for fx in gate["interval_fixtures"]:
         if fx.get("kind") != "joint" and fx["id"] not in T28_EXTRA:
             continue
-        label, reason = joint_outcome(fx)
-        m34_label, _ = joint_outcome(fx, guard_bound="hi")
+        label, reason = joint_outcome(fx, th=th)
+        m34_label, _ = joint_outcome(fx, guard_bound="hi", th=th)
         outcomes[fx["id"]] = {"label": label, "reason": reason, "M34_label": m34_label}
         if label != fx["expect"]:
             fails.append("%s: classify_joint gives %s, the gate expects %s" % (fx["id"], label, fx["expect"]))
     changed = sorted(k for k, v in outcomes.items() if v["M34_label"] != v["label"])
     if changed != ["I42"]:
         fails.append("the guard on lightest_hi changes %s, the gate names I42 only" % changed)
+    return fails, outcomes
+
+
+# ---------------------------------------------------------------- T17, the interval fixtures I01 to I18 (D73)
+
+T17_IDS = tuple("I%02d" % i for i in range(1, 19))
+
+
+def interval_outcome(fx, th, compare_ends=True):
+    """classify_interval on one interval fixture: (label, None), or (RAISE, the ValueError message). As in
+    joint_outcome, the fixture numbers are read before the try, so a number that does not parse is never recorded as
+    a RAISE label. A sum-only fixture has lightest_eV null."""
+    lightest = None if fx.get("lightest_eV") is None else dec_fraction(fx["lightest_eV"])
+    sum_lo, sum_hi = dec_fraction(fx["sum_lo_eV"]), dec_fraction(fx["sum_hi_eV"])
+    try:
+        out = classify_interval(fx["ordering"], fx["cosmology"], sum_lo, sum_hi, lightest, th,
+                                compare_ends=compare_ends)
+    except ValueError as err:
+        return RAISE, str(err)
+    return out, None
+
+
+def check_T17(gate, th, compare_ends=True):
+    """T17 (D73): I01 to I18 hold exactly. An interval fixture goes through classify_interval, and a joint fixture
+    through joint_outcome, because rules.joint is the rule for a joint. Returns (failures, outcomes), where outcomes
+    holds each fixture's label and reason. compare_ends=False is the control mutant of classify_interval."""
+    by_id = {fx["id"]: fx for fx in gate["interval_fixtures"]}
+    fails, outcomes = [], {}
+    for fid in T17_IDS:
+        if fid not in by_id:
+            fails.append("%s: missing from interval_fixtures" % fid)
+            continue
+        fx = by_id[fid]
+        if fx["kind"] == "joint":
+            out, reason = joint_outcome(fx, th=th)
+        elif fx["kind"] == "interval":
+            out, reason = interval_outcome(fx, th, compare_ends=compare_ends)
+        else:
+            raise ValueError("unknown fixture kind %r" % (fx["kind"],))
+        outcomes[fid] = {"label": out, "reason": reason}
+        if out != fx["expect"]:
+            fails.append("%s: the rule gives %s, the gate expects %s" % (fid, out, fx["expect"]))
     return fails, outcomes
 
 
@@ -855,8 +920,9 @@ def run_checks(gate28, gate29, mutant=None):
     fails["T34"], fails["T34_gap_claim"], t34_rows = check_T34(gate29, refs)
     fails["pairs"] = check_pairs(gate28, gate29)
     fails["T28"], joint_outcomes = check_T28(gate29)
+    fails["T17"], interval_outcomes = check_T17(gate29, th)
     return fails, {"edges": edge_records, "t34_rows": t34_rows, "points": n_points, "refs": len(refs),
-                   "joints": joint_outcomes}
+                   "joints": joint_outcomes, "intervals": interval_outcomes}
 
 
 def build_report():
@@ -902,7 +968,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D66",
+        "decision": "D73",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -912,6 +978,7 @@ def build_report():
                    "non_footprint_reached_edges": sum(1 for e in edges if e["reached"] and not e["footprint"]),
                    "footprint": sorted(e["name"] for e in edges if e["footprint"])},
         "pairs": {**pair_counts(gate29, six_ids), "reading": PAIR_READING},
+        "intervals": rec["intervals"],
         "joints": rec["joints"],
         "mutants": {m: {"kills": mutant_results[m], "expected": KILLED_BY[m],
                         "as_expected": mutant_results[m] == KILLED_BY[m]} for m in MUTANTS},
@@ -919,7 +986,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["T17", "T24", "T25", "T14", "T21", "T22", "M1-M42", "D53 partition replay",
+        "open_in_slice_1": ["T24", "T25", "T14", "T21", "T22", "M1-M42", "D53 partition replay",
                             "handoff by reference (T31, pending)"],
     }
 

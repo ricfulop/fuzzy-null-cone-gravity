@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D66).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D73).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -391,9 +391,14 @@ def test_T28_guard_reads_lightest_lo_only_and_equality_passes():
 
 def test_T28_equal_bounds_use_the_interval_rule_at_that_mass(gates):
     _, gate29 = gates
+    th = rp.thresholds(gate29)
     i35 = next(f for f in gate29["interval_fixtures"] if f["id"] == "I35")
-    assert rp.joint_outcome(i35) == ("FAIL_OSC", None)
-    with pytest.raises(NotImplementedError):   # inside the box at 0.0225: steps (ii) and (iii), a later slice
+    assert rp.joint_outcome(i35, th=th) == ("FAIL_OSC", None)
+    # inside the box at 0.0225 eV: 0.1010 is the NO survival contact (UNRESOLVED_CONTACT) and 0.1015 is
+    # UNRESOLVED_CONVENTION, so steps (ii) and (iii) give UNRESOLVED_INTERVAL (D73)
+    got = rp.classify_joint("NO", "LCDM", F(1010, 10000), F(1015, 10000), F(225, 10000), F(225, 10000), th=th)
+    assert got == "UNRESOLVED_INTERVAL"
+    with pytest.raises(TypeError):   # equal bounds are the interval rule, which needs the thresholds
         rp.classify_joint("NO", "LCDM", F(1010, 10000), F(1015, 10000), F(225, 10000), F(225, 10000))
 
 
@@ -466,21 +471,76 @@ def test_T6_unknown_ordering_cosmology_or_guard_bound_raise(gates):
         rp.classify_joint("NO", "LCDM", F(6, 100), F(7, 100), F(20, 1000), F(22, 1000), guard_bound="typo")
 
 
-def test_T28_the_interval_step_repeats_the_interval_input_checks():
+def test_T28_the_interval_step_repeats_the_interval_input_checks(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
     with pytest.raises(ValueError, match="sum_lo above sum_hi"):
-        rp.classify_interval_outside("NO", "LCDM", F(8, 100), F(7, 100), F(225, 10000))
+        rp.classify_interval("NO", "LCDM", F(8, 100), F(7, 100), F(225, 10000), th)
     with pytest.raises(ValueError, match="3x guard on lightest"):
-        rp.classify_interval_outside("NO", "LCDM", F(5, 100), F(5, 100), F(225, 10000))
-    with pytest.raises(ValueError, match="missing lightest bound"):
-        rp.classify_interval_outside("NO", "LCDM", F(1010, 10000), F(1015, 10000), None)
+        rp.classify_interval("NO", "LCDM", F(5, 100), F(5, 100), F(225, 10000), th)
     with pytest.raises(ValueError, match="cosmology"):
-        rp.classify_interval_outside("NO", "BAD", F(1010, 10000), F(1015, 10000), F(225, 10000))
-    assert rp.classify_interval_outside("NO", "DE", F(6, 100), F(7, 100), F(225, 10000)) == "FAIL_OSC"
+        rp.classify_interval("NO", "BAD", F(1010, 10000), F(1015, 10000), F(225, 10000), th)
+    assert rp.classify_interval("NO", "DE", F(6, 100), F(7, 100), F(225, 10000), th) == "FAIL_OSC"
+    # no lightest mass is a sum-only interval (D73), not a missing bound
+    assert rp.classify_interval("NO", "LCDM", F(1010, 10000), F(1015, 10000), None, th) == "UNRESOLVED_INTERVAL"
 
 
 def test_T28_the_joint_text_names_no_cosmology_label_so_a_DE_joint_keeps_the_joint_labels():
     assert rp.classify_joint("NO", "DE", F(6, 100), F(7, 100), F(20, 1000), F(22, 1000)) == "FAIL_OSC"
     assert rp.classify_joint("NO", "DE", F(100, 1000), F(102, 1000), F(20, 1000), F(24, 1000)) == "UNRESOLVED_INTERVAL"
+
+
+# ---------------------------------------------------------------- T17, the interval fixtures I01 to I18 (D73)
+
+INTERVAL_LABELS = {"I01": "FAIL_OSC", "I02": "UNRESOLVED_INTERVAL", "I03": "SURVIVES_OSC_LCDM", "I04": "FAIL_OSC",
+                   "I05": "UNRESOLVED_INTERVAL", "I06": "FAIL_OSC", "I07": "UNRESOLVED_INTERVAL", "I08": "FAIL_OSC",
+                   "I09": "UNRESOLVED_INTERVAL", "I10": "SURVIVES_OSC_LCDM", "I11": "UNRESOLVED_INTERVAL",
+                   "I12": "UNRESOLVED_INTERVAL", "I13": "UNRESOLVED_INTERVAL", "I14": "UNRESOLVED_INTERVAL",
+                   "I15": "FAIL_OSC", "I16": "UNRESOLVED_INTERVAL", "I17": "UNRESOLVED_CONVENTION", "I18": rp.RAISE}
+
+
+def test_T17_I01_to_I18_hold_exactly(gates):
+    _, gate29 = gates
+    fails, outcomes = rp.check_T17(gate29, rp.thresholds(gate29))
+    assert fails == []
+    assert {k: v["label"] for k, v in outcomes.items()} == INTERVAL_LABELS
+
+
+def test_T17_the_v22_draft_cases_and_the_I18_raise(gates):
+    _, gate29 = gates
+    _, outcomes = rp.check_T17(gate29, rp.thresholds(gate29))
+    assert outcomes["I05"]["label"] == "UNRESOLVED_INTERVAL"     # (a) straddles the box top
+    assert outcomes["I07"]["label"] == "UNRESOLVED_INTERVAL"     # (b)
+    assert outcomes["I08"]["label"] == "FAIL_OSC"                # (c): the box top at 0.021 eV is below 0.100
+    assert outcomes["I04"]["label"] == "FAIL_OSC"                # (d): wholly above the box at 0.020 eV
+    assert outcomes["I18"] == {"label": rp.RAISE, "reason": "3x guard on lightest_lo"}
+
+
+def test_T17_control_mutant_that_skips_the_endpoint_comparison_is_caught_by_I02_and_I13(gates):
+    _, gate29 = gates
+    fails, outcomes = rp.check_T17(gate29, rp.thresholds(gate29), compare_ends=False)
+    # without the comparison, step (iii) returns SURVIVES at sum_lo for I02 and I13; I17 reads the same either way
+    assert sorted(f.split(":")[0] for f in fails) == ["I02", "I13"]
+    assert outcomes["I02"]["label"] == outcomes["I13"]["label"] == "SURVIVES_OSC_LCDM"
+    assert outcomes["I17"]["label"] == "UNRESOLVED_CONVENTION"
+
+
+def test_T17_sum_only_intervals_use_the_floor_and_have_no_upper_edge(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    assert rp.classify_interval("NO", "LCDM", F(1005, 10000), F(1009, 10000), None, th) == "SURVIVES_OSC_LCDM"
+    assert rp.classify_interval("NO", "LCDM", F(50, 1000), F(70, 1000), None, th) == "UNRESOLVED_INTERVAL"
+    assert rp.classify_interval("NO", "LCDM", F(40, 1000), F(50, 1000), None, th) == "FAIL_OSC"
+    assert rp.classify_interval("NO", "LCDM", F(2, 10), F(3, 10), None, th) == "KILLED_OSC_95"
+
+
+def test_T17_the_3x_guard_reads_sum_hi_and_equality_passes(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    lo = F(225, 10000)
+    assert rp.classify_interval("NO", "LCDM", F(675, 10000), F(675, 10000), lo, th) == "FAIL_OSC"   # equal to 3 x lo
+    with pytest.raises(ValueError, match="3x guard on lightest"):
+        rp.classify_interval("NO", "LCDM", F(600, 10000), F(675, 10000) - F(1, 10 ** 30), lo, th)
 
 
 def test_T16_decimal_strings_give_the_exact_labels(gates):
