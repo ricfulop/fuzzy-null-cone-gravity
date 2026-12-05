@@ -48,6 +48,14 @@ def _validate_handoff_consistency(handoff: dict[str, Any], s1: dict[str, Any], s
     assert handoff["stage2_pass_row_count"] == s2["summary_counts"]["pass_rows"]
     assert handoff["stage2_open_row_count"] == s2["summary_counts"]["open_rows"]
     assert handoff["stage2_fail_row_count"] == s2["summary_counts"]["fail_rows"]
+    assert handoff["cohort_complete"] is True
+    assert handoff["all_even_su7xso3_survivor_polytopes"] == s2["summary_counts"]["all_even_su7xso3_survivor_polytopes"] == 2
+    assert handoff["link4_readiness_slots"] == {
+        "axiverse_thermal_dNeff": "OPEN_no_reheating_or_light_mode_census",
+        "axiverse_fa_superradiance": "OPEN_no_stabilized_tau_a_or_Lambda_UV",
+        "proton_decay_C4": "OPEN_local_GUT_unbroken",
+        "short_range_gravity": "OPEN_no_stabilized_KK_scale",
+    }
 
     from hashlib import sha256
     actual_s2_sha = sha256((ROOT / "stage2_chiral_results.json").read_bytes()).hexdigest()
@@ -63,6 +71,7 @@ def _validate_handoff_consistency(handoff: dict[str, Any], s1: dict[str, Any], s
     assert [row["id"] for row in handoff["top_polytopes_for_B1_orientifold_promotion"]] == expected_ids
     for row in handoff["top_polytopes_for_B1_orientifold_promotion"]:
         src_p = next(p for p in s1["polytopes"] if p["id"] == row["id"])
+        ev = s2["all_even_sublattice_sensitivity"][row["id"]]
         assert row["h11"] == src_p["h11"]
         assert row["h21"] == src_p["h21"]
         assert row["L_benchmark"] == src_p["L_budget"]
@@ -74,6 +83,9 @@ def _validate_handoff_consistency(handoff: dict[str, Any], s1: dict[str, Any], s
         assert row["best_local_quiver_pass"] == "dP0_orient_SO3_SU7"
         expected_net = str(Fraction(src_p["L_budget"]) - Fraction(src_p["pfv_summary"]["min_Q_PFV"]) - Fraction(11, 4))
         assert row["net_margin_after_SU7xSO3"] == expected_net
+        assert row["all_even_Q_PFV"] == ev["Q_PFV_all_even"]
+        assert row["net_margin_all_even_after_SU7xSO3"] == ev["net_margin_all_even_after_SU7xSO3"]
+        assert row["passes_SU7xSO3_all_even"] == ev["passes_SU7xSO3_all_even"]
 
 
 def test_mukai_fi_uniqueness_and_dp0_dp1_systems() -> None:
@@ -131,21 +143,32 @@ def test_handoff_every_headline_field_tamper_detected() -> None:
     # Unmodified handoff must pass
     _validate_handoff_consistency(handoff, s1, s2)
 
-    # Every top-level scalar field tamper must raise AssertionError
+    # Every top-level scalar/dict field tamper must raise AssertionError
     for key, val in handoff.items():
         if key == "top_polytopes_for_B1_orientifold_promotion":
             continue
         mut = copy.deepcopy(handoff)
-        mut[key] = (val + 1) if isinstance(val, int) else f"{val}_TAMPERED"
+        if isinstance(val, bool):
+            mut[key] = not val
+        elif isinstance(val, int):
+            mut[key] = val + 1
+        elif isinstance(val, dict):
+            first_k = next(iter(val))
+            mut[key][first_k] = "TAMPERED"
+        else:
+            mut[key] = f"{val}_TAMPERED"
         with pytest.raises(AssertionError):
             _validate_handoff_consistency(mut, s1, s2)
 
     # Every nested field in the top polytope entry must also fail when tampered
     for nested_key, nval in handoff["top_polytopes_for_B1_orientifold_promotion"][0].items():
         mut = copy.deepcopy(handoff)
-        mut["top_polytopes_for_B1_orientifold_promotion"][0][nested_key] = (
-            (nval + 1) if isinstance(nval, int) else f"{nval}_TAMPERED"
-        )
+        if isinstance(nval, bool):
+            mut["top_polytopes_for_B1_orientifold_promotion"][0][nested_key] = not nval
+        elif isinstance(nval, int):
+            mut["top_polytopes_for_B1_orientifold_promotion"][0][nested_key] = nval + 1
+        else:
+            mut["top_polytopes_for_B1_orientifold_promotion"][0][nested_key] = f"{nval}_TAMPERED"
         with pytest.raises(AssertionError):
             _validate_handoff_consistency(mut, s1, s2)
 

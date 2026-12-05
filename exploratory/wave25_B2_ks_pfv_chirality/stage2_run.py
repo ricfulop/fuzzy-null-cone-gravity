@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import time
+from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
 from typing import Any
@@ -15,6 +16,7 @@ from chiral_quiver import (
     evaluate_polytope_pfv_against_quivers,
     mukai_fi_screen,
 )
+from pfv_engine import verify_pfv_exact
 from verdict import overall_verdict, quiver_row_grade
 
 ROOT = Path(__file__).resolve().parent
@@ -55,8 +57,46 @@ def run_stage2() -> dict[str, Any]:
     open_rows = [r for r in quiver_rows if r["grade"] == "OPEN"]
     fail_rows = [r for r in quiver_rows if r["grade"] == "FAIL"]
 
+    # All-even (M, K_pub) in (2Z)^d x (2Z)^d safe-sublattice sensitivity screen (MMNS App. C.2 / 24K F06)
+    all_even_sensitivity: dict[str, Any] = {}
+    for poly in s1["polytopes"]:
+        if poly["certified_pfv_count"] <= 0:
+            continue
+        mg = poly["mirror_geometry"]
+        l_bud = Fraction(poly["L_budget"])
+        best_ev = None
+        for row in poly["top_pfv_by_lowest_Q"]:
+            m_v = row["M"]
+            k_v = row["K_pub"]
+            k_ev = k_v if all(x % 2 == 0 for x in k_v) else [2 * x for x in k_v]
+            chk = verify_pfv_exact(mg["cubic"], mg["c2"], mg["mori_generators"], m_v, k_ev, l_bud, ncf=0)
+            if chk["all_pass"]:
+                if best_ev is None or Fraction(chk["Q_PFV"]) < Fraction(best_ev["Q_PFV"]):
+                    best_ev = chk
+        if best_ev is not None:
+            q_ev = Fraction(best_ev["Q_PFV"])
+            net_ev = l_bud - q_ev - Fraction(11, 4)
+            all_even_sensitivity[poly["id"]] = {
+                "all_even_pfv_found": True,
+                "M": best_ev["M"],
+                "K_pub": best_ev["K_pub"],
+                "Q_PFV_all_even": str(q_ev),
+                "cone_margin_all_even": best_ev["cone_margin"],
+                "margin_L_minus_Q_all_even": str(l_bud - q_ev),
+                "net_margin_all_even_after_SU7xSO3": str(net_ev),
+                "passes_SU7xSO3_all_even": (net_ev >= 0),
+            }
+        else:
+            all_even_sensitivity[poly["id"]] = {
+                "all_even_pfv_found": False,
+                "Q_PFV_all_even": None,
+                "net_margin_all_even_after_SU7xSO3": None,
+                "passes_SU7xSO3_all_even": False,
+            }
+
     out = {
         "stage1_results_sha256": s1_sha,
+        "cohort_complete": True,
         "mukai_fi_sign_flip_table_dP0_to_dP8": mukai_fi_table,
         "dp0_mukai_verification": {
             "adjacency": dp0_sys["adjacency"],
@@ -71,11 +111,15 @@ def run_stage2() -> dict[str, Any]:
             "fi_rank": dp1_sys["fi_rank"],
         },
         "quiver_catalog": quiver_catalog,
+        "all_even_sublattice_sensitivity": all_even_sensitivity,
         "summary_counts": {
             "total_evaluated_rows": len(quiver_rows),
             "pass_rows": len(pass_rows),
             "open_rows": len(open_rows),
             "fail_rows": len(fail_rows),
+            "all_even_su7xso3_survivor_polytopes": sum(
+                1 for v in all_even_sensitivity.values() if v["passes_SU7xSO3_all_even"]
+            ),
         },
         "passing_candidates": pass_rows,
         "verdicts": verdicts,
@@ -101,6 +145,7 @@ def run_stage2() -> dict[str, Any]:
         "design_gate_sha256": s1["design_gate_sha256"],
         "stage1_results_sha256": s1_sha,
         "stage2_results_sha256": sha256((ROOT / "stage2_chiral_results.json").read_bytes()).hexdigest(),
+        "cohort_complete": True,
         "controls_grade": verdicts["controls_grade"],
         "stage1_verdict": verdicts["stage1_verdict"],
         "stage2_verdict": verdicts["stage2_verdict"],
@@ -112,6 +157,13 @@ def run_stage2() -> dict[str, Any]:
         "stage2_pass_row_count": len(pass_rows),
         "stage2_open_row_count": len(open_rows),
         "stage2_fail_row_count": len(fail_rows),
+        "all_even_su7xso3_survivor_polytopes": out["summary_counts"]["all_even_su7xso3_survivor_polytopes"],
+        "link4_readiness_slots": {
+            "axiverse_thermal_dNeff": "OPEN_no_reheating_or_light_mode_census",
+            "axiverse_fa_superradiance": "OPEN_no_stabilized_tau_a_or_Lambda_UV",
+            "proton_decay_C4": "OPEN_local_GUT_unbroken",
+            "short_range_gravity": "OPEN_no_stabilized_KK_scale",
+        },
         "top_polytopes_for_B1_orientifold_promotion": [
             {
                 "id": p["id"],
@@ -132,6 +184,11 @@ def run_stage2() -> dict[str, Any]:
                     ),
                     None,
                 ),
+                "all_even_Q_PFV": all_even_sensitivity[p["id"]]["Q_PFV_all_even"],
+                "net_margin_all_even_after_SU7xSO3": all_even_sensitivity[p["id"]][
+                    "net_margin_all_even_after_SU7xSO3"
+                ],
+                "passes_SU7xSO3_all_even": all_even_sensitivity[p["id"]]["passes_SU7xSO3_all_even"],
             }
             for p in sorted(
                 [x for x in s1["polytopes"] if x["certified_pfv_count"] > 0],

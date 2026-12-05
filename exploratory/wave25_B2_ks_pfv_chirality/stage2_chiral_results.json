@@ -1,5 +1,6 @@
 {
   "stage1_results_sha256": "de5a7a8efadb7baf43b19c8c50b7ccf378a2f5c89cc83175661355896b8fd4df",
+  "cohort_complete": true,
   "mukai_fi_sign_flip_table_dP0_to_dP8": [
     {
       "n_blowups": 0,
@@ -572,11 +573,104 @@
       }
     }
   ],
+  "all_even_sublattice_sensitivity": {
+    "ks_h69_3_f4916d38e121": {
+      "all_even_pfv_found": true,
+      "M": [
+        8,
+        2,
+        -6
+      ],
+      "K_pub": [
+        -2,
+        -4,
+        8
+      ],
+      "Q_PFV_all_even": "36",
+      "cone_margin_all_even": "1/9",
+      "margin_L_minus_Q_all_even": "1",
+      "net_margin_all_even_after_SU7xSO3": "-7/4",
+      "passes_SU7xSO3_all_even": false
+    },
+    "ks_h60_4_c63640a8080b": {
+      "all_even_pfv_found": false,
+      "Q_PFV_all_even": null,
+      "net_margin_all_even_after_SU7xSO3": null,
+      "passes_SU7xSO3_all_even": false
+    },
+    "ks_h60_4_f81a935fa423": {
+      "all_even_pfv_found": false,
+      "Q_PFV_all_even": null,
+      "net_margin_all_even_after_SU7xSO3": null,
+      "passes_SU7xSO3_all_even": false
+    },
+    "ks_h60_4_a4c5f7b3b568": {
+      "all_even_pfv_found": true,
+      "M": [
+        2,
+        -2,
+        2,
+        -2
+      ],
+      "K_pub": [
+        -2,
+        2,
+        -6,
+        2
+      ],
+      "Q_PFV_all_even": "12",
+      "cone_margin_all_even": "1/4",
+      "margin_L_minus_Q_all_even": "21",
+      "net_margin_all_even_after_SU7xSO3": "73/4",
+      "passes_SU7xSO3_all_even": true
+    },
+    "ks_h61_4_b48650a8b309": {
+      "all_even_pfv_found": true,
+      "M": [
+        2,
+        0,
+        -10,
+        2
+      ],
+      "K_pub": [
+        -2,
+        0,
+        4,
+        -10
+      ],
+      "Q_PFV_all_even": "32",
+      "cone_margin_all_even": "1/9",
+      "margin_L_minus_Q_all_even": "3/2",
+      "net_margin_all_even_after_SU7xSO3": "-5/4",
+      "passes_SU7xSO3_all_even": false
+    },
+    "ks_h61_4_2f7f7313ad51": {
+      "all_even_pfv_found": true,
+      "M": [
+        2,
+        -2,
+        0,
+        0
+      ],
+      "K_pub": [
+        -2,
+        6,
+        2,
+        -4
+      ],
+      "Q_PFV_all_even": "8",
+      "cone_margin_all_even": "1/4",
+      "margin_L_minus_Q_all_even": "51/2",
+      "net_margin_all_even_after_SU7xSO3": "91/4",
+      "passes_SU7xSO3_all_even": true
+    }
+  },
   "summary_counts": {
     "total_evaluated_rows": 60,
     "pass_rows": 6,
     "open_rows": 18,
-    "fail_rows": 36
+    "fail_rows": 36,
+    "all_even_su7xso3_survivor_polytopes": 2
   },
   "passing_candidates": [
     {
@@ -807,7 +901,7 @@
     "overall_verdict": "B2-PFV-CHIRAL-CANDIDATE"
   },
   "honest_scope_disclaimer": "Stage 2 PASS rows certify exact local fractional-brane anomaly cancellation, Mukai-FI rank saturation, ADS runaway absence, and Q_PFV + deltaQ_local <= L under the COVERING_BENCHMARK_CONDITIONAL Lefschetz budget L = (2+h11+h21)/2. They are local GUT candidates (SU(7)xSO(3) requiring Higgsing to SM), NOT compact C1/C2/C3/C4 vacua. Explicit X-side orientifold involution sigma (H^3_- quantization, N_O3, sum chi(O7), neutral condenser rank), GV small-W0/g_s stabilization, global Freed-Witten/K-theory completion, and positive Hessian remain OPEN.",
-  "elapsed_sec": 0.0049,
+  "elapsed_sec": 0.2191,
   "evaluated_rows": [
     {
       "row_id": "ks_h69_3_f4916d38e121__dP0_orient_SO_SU5",
