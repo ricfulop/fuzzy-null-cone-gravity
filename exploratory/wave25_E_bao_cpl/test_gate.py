@@ -1736,14 +1736,12 @@ def test_a18_is_recorded_before_the_g2c_fit_and_pins_the_exact_correlation_arith
     assert a18[0]["pre_grid"] is True and a18[0]["before_calibration_fit"] is True
     assert set(a18[0]["amends"]) == {"calibration_targets.G2c", "gates.G2c"}
     assert ids.index("A18") == ids.index("A17") + 1
-    assert amendments[-1]["id"] == "A18"
+    assert ids.index("A19") == ids.index("A18") + 1
     assert "A18 was made after the G2a and G2b fits and before any G2c fit" in d["freeze_note"]
     rows = [line.split("\t") for line in (HERE / "decisions.tsv").read_text(encoding="utf-8").splitlines()]
     assert all(len(row) == 5 for row in rows)
-    assert rows[-1][0] == "A18" and rows[-1][4] == "AMENDMENT"
+    assert any(row[0] == "A18" and row[4] == "AMENDMENT" for row in rows)
     report = (HERE / "report.md").read_text(encoding="utf-8")
-    assert "with eighteen pre-grid amendments" in report
-    assert "A08 to A18" in report
     assert "A18, exact arithmetic of the G2c correlation" in report
 
 
@@ -1789,3 +1787,78 @@ def test_a18_the_natural_form_differs_from_the_producer_route_on_some_control_an
         if exact != natural:
             differs += 1
     assert differs >= 1
+
+
+# --- A19: digit count and fixtures of the G2c record, recorded before the G2c fit. ------------------------------------
+
+def test_a19_is_recorded_before_the_g2c_fit_and_fixes_the_digit_count_and_the_witnesses():
+    d = _design()
+    amendments = d["amendments"]
+    ids = [a["id"] for a in amendments]
+    a19 = [a for a in amendments if a["id"] == "A19"]
+    assert len(a19) == 1
+    assert a19[0]["pre_grid"] is True and a19[0]["before_calibration_fit"] is True
+    assert set(a19[0]["amends"]) == {"calibration_targets.G2c", "gates.G2c"}
+    assert ids.index("A19") == ids.index("A18") + 1
+    assert amendments[-1]["id"] == "A19"
+    assert "A19 was made after the G2a and G2b fits and before any G2c fit" in d["freeze_note"]
+    rows = [line.split("\t") for line in (HERE / "decisions.tsv").read_text(encoding="utf-8").splitlines()]
+    assert all(len(row) == 5 for row in rows)
+    assert rows[-1][0] == "A19" and rows[-1][4] == "AMENDMENT"
+    report = (HERE / "report.md").read_text(encoding="utf-8")
+    assert "with nineteen pre-grid amendments" in report
+    assert "A08 to A19" in report
+    assert "A19, digit count and fixtures of the G2c record" in report
+
+
+def _exact_variance_guard(cov_ii, sigma):
+    """A19 (b): |Cov_ii - sigma^2| <= 1e-9 sigma^2, decided in Fraction on the stored decimal strings."""
+    from decimal import Decimal
+
+    c = Fraction(Decimal(cov_ii))
+    s = Fraction(Decimal(sigma))
+    return abs(c - s * s) <= Fraction(1, 10**9) * s * s
+
+
+def test_a19_the_variance_witness_is_refused_by_the_exact_guard():
+    assert _exact_variance_guard(
+        "1.002248176735429645021178491388264611826",
+        "1.001123456789012345678901234567890123456",
+    ) is False
+
+
+def test_a19_the_producer_witness_is_the_exact_quotient_and_the_natural_form_differs():
+    from decimal import Decimal, ROUND_HALF_EVEN, localcontext
+
+    with localcontext() as ctx:
+        ctx.prec = 40
+        ctx.rounding = ROUND_HALF_EVEN
+        s1 = Decimal(2).sqrt()
+        s2 = Decimal(3).sqrt()
+        r = Fraction(Decimal("1")) / (Fraction(s1) * Fraction(s2))
+        exact = Decimal(r.numerator) / Decimal(r.denominator)
+        natural = Decimal("1") / (s1 * s2)
+    assert str(exact) == "0.4082482904638630163662140124509818986609"
+    assert str(natural) == "0.4082482904638630163662140124509818986608"
+    assert exact != natural
+
+
+def test_a19_the_digit_count_is_the_coefficient_length_with_trailing_zeros_included():
+    from decimal import Decimal, ROUND_HALF_EVEN, localcontext
+
+    with localcontext() as ctx:
+        ctx.prec = 40
+        ctx.rounding = ROUND_HALF_EVEN
+        root = Decimal(2).sqrt()
+    assert len(root.as_tuple().digits) == 40
+    assert str(root).endswith("0")
+    assert len(Decimal("0.4082482904638630163662140124509818986609").as_tuple().digits) == 40
+    assert len(Decimal(2).as_tuple().digits) == 1
+
+
+def test_a19_the_window_is_the_one_minus_erf_form_and_not_the_erfc_form():
+    import math
+
+    lo, hi = gate.g2c_window(_design())
+    assert hi == 5.048501630480656
+    assert -2.0 * math.log(math.erfc(1.75 / math.sqrt(2.0))) == 5.048501630480658
