@@ -56,6 +56,11 @@ def test_verdict_rules_cover_all_frozen_classes():
     ("p5b_results.json", lambda d: d.__setitem__("undetected", ["5404_double_pi_bhmrv"])),
     ("p5b_results.json", lambda d: d["controls"]["finite_T3_margin_negative"].__setitem__("detected", False)),
     ("p3e2e_results.json", lambda d: d["rows"]["s2_th0_2/3"].__setitem__("M_r_over_u_ub", 17.0)),
+    ("p3e2b_probe_results.json", lambda d: d.__setitem__("summary", {})),
+    ("p3e2b_probe_results.json", lambda d: d["summary"].pop("pi:ig2")),
+    ("p4_results.json", lambda d: d.__setitem__("E3_upper_bounds_cover_replay", {})),
+    ("p4_results.json", lambda d: d["E3_vs_replay_rel"].pop("ratio")),
+    ("p4_results.json", lambda d: d["E3_vs_replay_rel"].__setitem__("kstar", "0")),
 ])
 def test_evidence_tamper_gives_incomplete(rdir, name, fn):
     edit(rdir, name, fn)
@@ -69,6 +74,12 @@ def test_duplicate_key_and_nonfinite_rejected(rdir):
         AV.build(rdir)
     (rdir / "p4b_results.json").write_text('{"P4b_pass": true, "x": NaN}')
     with pytest.raises(ValueError, match="non-finite"):
+        AV.build(rdir)
+    (rdir / "p4b_results.json").write_text('{"P4b_pass": true, "numeric": 1e400}')
+    with pytest.raises(ValueError, match="overflowing"):
+        AV.build(rdir)
+    (rdir / "p4b_results.json").write_text('{"P4b_pass": true, "numeric": -1e400}')
+    with pytest.raises(ValueError, match="overflowing"):
         AV.build(rdir)
 
 

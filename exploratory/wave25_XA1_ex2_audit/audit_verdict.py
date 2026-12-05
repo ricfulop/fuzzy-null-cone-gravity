@@ -13,6 +13,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 FROZEN = ("AUDIT_CONFIRMED", "AUDIT_CONFIRMED_WITH_NOTES", "AUDIT_FINDINGS_MAJOR", "AUDIT_REFUTED")
 SEVERITIES = ("CRITICAL", "MAJOR", "MINOR", "INFO")
+P3E2B_KEYS = {"pi/2:ig1", "pi/2:ig2", "pi:ig1", "pi:ig2"}
+E3_COVER_KEYS = {"N_cons", "N_tight", "kstar", "neg"}
+E3_REL_KEYS = E3_COVER_KEYS | {"ratio"}
 EXPECTED_UNDETECTED = ["5404_double_pi_bhmrv", "certified_C_J1_ub_0p1", "tail_c0_eff_x10_pi"]
 
 
@@ -25,7 +28,18 @@ def strict_load(path):
 
     def bad(c):
         raise ValueError(f"non-finite {c} in {path.name}")
-    return json.loads(path.read_text(), object_pairs_hook=hook, parse_constant=bad)
+
+    def finite_float(tok):
+        v = float(tok)
+        if v in (float("inf"), float("-inf")):
+            raise ValueError(f"non-finite overflowing number {tok[:40]} in {path.name}")
+        return v
+    return json.loads(path.read_text(), object_pairs_hook=hook, parse_constant=bad, parse_float=finite_float)
+
+
+def keyed_all(d, keys, pred):
+    """Non-vacuous all(): the map must have exactly the expected keys and every value must pass."""
+    return isinstance(d, dict) and set(d) == keys and all(pred(v) for v in d.values())
 
 
 def is_true(v):
@@ -40,15 +54,15 @@ def evidence(R):
          ("P2", "e1_witnesses_numerical", is_true(R["p2c_results"].get("P2c_pass")))]
     for k in ("p3a", "p3b", "p3c0", "p3c", "p3d", "p3f", "p3e1", "p3e2a"):
         e.append(("P3", k, is_true(R[f"{k}_results"].get(f"{k[:2].upper()}{k[2:]}_pass"))))
-    e.append(("P3", "p3e2b_probe_within", all(is_true(v.get("within")) for v in R["p3e2b_probe_results"]["summary"].values())))
+    e.append(("P3", "p3e2b_probe_within", keyed_all(R["p3e2b_probe_results"]["summary"], P3E2B_KEYS, lambda v: is_true(v.get("within")))))
     e.append(("P3", "p3e2c_lg_finding", is_true(R["p3e2c_results"].get("finding"))))
     rows = R["p3e2e_results"]["rows"]
     e.append(("P3", "p3e2e_lg_constants", rows["s2_th0_2/3"]["M_r_over_u_ub"] < 16.3 and rows["s1_th0_2/3"]["M_r_over_u_ub"] < 0.035
               and is_true(R["p3e2e_results"].get("pumice_5265_floor_matches"))
               and is_true(R["p3e2e_results"].get("pumice_5265_shift_matches"))))
     p4 = R["p4_results"]
-    e.append(("P4", "e3_replay", all(is_true(v) for v in p4["E3_upper_bounds_cover_replay"].values())
-              and max(p4["E3_vs_replay_rel"].values()) < 1e-14))
+    e.append(("P4", "e3_replay", keyed_all(p4["E3_upper_bounds_cover_replay"], E3_COVER_KEYS, is_true)
+              and keyed_all(p4["E3_vs_replay_rel"], E3_REL_KEYS, lambda v: isinstance(v, float) and 0 <= v < 1e-14)))
     e.append(("P4", "b_hmrv_rounding_finding", p4.get("report_claim_b_hmrv_ge_3p649e25_holds") is False))
     e.append(("P4", "tail_floors_b500", is_true(R["p4b_results"].get("P4b_pass"))))
     e.append(("P5", "target_isolated_6503cf13", is_true(R["p5a_results"].get("P5a_pass"))))
