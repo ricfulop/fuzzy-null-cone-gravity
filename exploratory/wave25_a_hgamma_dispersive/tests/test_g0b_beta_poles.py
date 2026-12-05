@@ -71,6 +71,28 @@ def test_photon_pole_cuts_finite_on_pole():
     assert abs(cmin) > 1 and abs(cbeta) > 1
 
 
+def test_photon_cut_matches_kit_amp4_residue():
+    """D77: on the photon pole s12 = 0 the kit's own 4-point amplitude has residue cmin / (d<12>[21]/dz) (kit rule
+    <ij>[ji] M4 -> sum M3 M3), engine-free; the old (lam, -lt) continuation gives -1 (mutation), and on the -P photon
+    leg the two continuations differ by exactly i^(-2h) = -1."""
+    import treekit as T
+    mp.mp.dps = 40
+    lam, lt = K.spinors_mp(*CB.kinematics(random.Random(11)))
+    z0 = -B.ang(lt[1], lt[0]) / B.ang(lt[1], lt[2])
+
+    def kin(z):
+        return B.shift(lam, lt, 0, 2, z)
+    L, Lt = kin(z0)
+    lP, ltP = B.factor_square(L, Lt, 0, 1)
+    dsdz = B.ang(lam[0], lam[1]) * B.ang(lt[1], lt[2])
+    res = B.residue(lambda z: T.amp4(("g", "h", "g", "h"), PP.HELS, *kin(z)), z0, abs(z0) * mp.mpf("1e-6"), N=8)
+    cmin, _ = PP.cuts(L, Lt, lP, ltP)
+    assert abs(res / (cmin / dsdz) - 1) < mp.mpf("1e-30")  # 2.5e-35 measured (circle residue at dps 40)
+    old = T.m3(["g", "h", "g"], [-1, -2, 1], [L[0], L[1], lP], [Lt[0], Lt[1], [-x for x in ltP]])
+    new = T.m3(["g", "h", "g"], [-1, -2, 1], [L[0], L[1], [1j * x for x in lP]], [Lt[0], Lt[1], [1j * x for x in ltP]])
+    assert old != 0 and abs(new / old + 1) < mp.mpf("1e-35")
+
+
 def test_photon_pole_pins_graviton_record(tmp_path, monkeypatch):
     """@helix #3071: the photon pole reads both graviton rows and pins the record by sha256 and dps."""
     import hashlib

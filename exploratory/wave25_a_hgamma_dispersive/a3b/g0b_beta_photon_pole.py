@@ -38,14 +38,17 @@ HELS = (-1, -2, 1, 2)
 
 def cuts(L, Lt, lP, ltP):
     """Minimal and beta (beta = 1) photon-exchange cuts: sum over internal photon helicity h of left(1, 2, -P^h) x
-    right(3, 4, +P^-h); minimal uses kit m3 for (g, h, g); beta uses m3_beta_kit on (gamma, gamma, h) ordering."""
-    mt = [-x for x in ltP]
+    right(3, 4, +P^-h); minimal uses kit m3 for (g, h, g); beta uses m3_beta_kit on (gamma, gamma, h) ordering.
+    The -P leg uses the kit's own continuation |-p> = i|p>, |-p] = i|p] (treekit.py header), under which the kit's
+    factorization rule holds with phi = 1 for bosons (D77). The (lam, -lt) continuation used before differs by the
+    little-group factor i^(-2h): +1 for an internal graviton, -1 for an internal photon."""
+    lm_, mt = [1j * x for x in lP], [1j * x for x in ltP]
     cmin, cbeta = mp.mpc(0), mp.mpc(0)
     for h in (1, -1):
-        lm = B.m3_safe(["g", "h", "g"], [HELS[0], HELS[1], h], [L[0], L[1], lP], [Lt[0], Lt[1], mt])
+        lm = B.m3_safe(["g", "h", "g"], [HELS[0], HELS[1], h], [L[0], L[1], lm_], [Lt[0], Lt[1], mt])
         rm = B.m3_safe(["g", "h", "g"], [HELS[2], HELS[3], -h], [L[2], L[3], lP], [Lt[2], Lt[3], ltP])
         cmin += lm * rm
-        lb = m3_beta_kit((HELS[0], h, HELS[1]), [L[0], lP, L[1]], [Lt[0], mt, Lt[1]])
+        lb = m3_beta_kit((HELS[0], h, HELS[1]), [L[0], lm_, L[1]], [Lt[0], mt, Lt[1]])
         rb = m3_beta_kit((HELS[2], -h, HELS[3]), [L[2], lP, L[3]], [Lt[2], ltP, Lt[3]])
         cbeta += lb * rb
     return cmin, cbeta
