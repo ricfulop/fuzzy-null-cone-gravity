@@ -1,4 +1,4 @@
-"""Compile pure-Init Lean 4.36.0 theorems and run 13 live Lean mutation checks."""
+"""Compile pure-Init Lean 4.36.0 theorems and run 15 live Lean mutation checks."""
 
 from __future__ import annotations
 
@@ -140,6 +140,16 @@ def check_lean() -> dict[str, Any]:
             "M13_ecosmo_v2_2_contact_survives",
             r"else if s == survivalEdge then SlotStatus\.unresolved",
             "else if s == survivalEdge then SlotStatus.compatible",
+        ),
+        (
+            "M14_missing_evidence_defaults_true",
+            r"\| some true, some true, some true => classifyBox2D true aLo aHi lLo lHi",
+            "| some true, _, _ => classifyBox2D true aLo aHi lLo lHi",
+        ),
+        (
+            "M15_empty_paired_box_claims_excluded",
+            r"if !boxFeasible then SlotStatus\.unresolved",
+            "if !boxFeasible then SlotStatus.excluded",
         ),
     ]
 

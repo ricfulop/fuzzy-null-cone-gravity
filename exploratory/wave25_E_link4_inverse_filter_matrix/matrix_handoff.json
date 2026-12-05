@@ -1,6 +1,10 @@
 {
   "gate_5_status": "OPEN",
   "headline": {
+    "b1b_b2_case_i_s_is_o7_true_count": 0,
+    "b1b_b2_distinct_flux_tuples": 32,
+    "b1b_b2_distinct_pfv_polytopes": 3,
+    "b1b_b2_pfv_appearances": 64,
     "b1b_distinct_geometry_tuples": 9,
     "b1b_provenance_records_evaluated": 10,
     "b2_trilayer_distinct_vertex_flux_tuples": 72,
@@ -13,8 +17,8 @@
     "corridors_reconciled": 7,
     "decimal_precision_passed": 16,
     "decimal_precision_total": 16,
-    "ecosmo_interval_controls_passed": 15,
-    "ecosmo_interval_controls_total": 15,
+    "ecosmo_interval_controls_passed": 19,
+    "ecosmo_interval_controls_total": 19,
     "ecosmo_v2_derived_passed": 16,
     "ecosmo_v2_derived_total": 16,
     "ecosmo_v2_flags_passed": 203,
@@ -32,8 +36,8 @@
     "gravity_raw_json_7_total": 7,
     "gravity_v4_controls_passed": 5,
     "gravity_v4_controls_total": 5,
-    "lean_mutations_killed": 13,
-    "lean_theorem_count": 34,
+    "lean_mutations_killed": 15,
+    "lean_theorem_count": 36,
     "lean_warning_count": 0,
     "link3_classes_evaluated": 5,
     "link3_classes_gate5_open": 5,
@@ -45,10 +49,29 @@
   "model_family": "Gemini",
   "owner": "@swift-voxel",
   "pinned_sha256": {
-    "classifier.py": "478f83dba9525900ce7a2144c254de0e21b50a4350cfc5228d40a62b8143ea0a",
-    "design_gate.json": "45a0c07f4cc234d2d62913e13ed6c244a1dfc1f97437348081d0b5ca2c9186a9",
-    "results/lean_status.json": "56f8c4ffbcfcb9bdb687105ed669e00aef99f4f82a63b57ff614e1eab9bf4c99",
-    "results/survival_matrix.json": "ced6561baf53f28a3428e35983b124f4d09175a3f059efc1209e385eeb2342e7"
+    "classifier.py": "e8ba7b61faa771604b40e1cb80de76cb6a53dd4fcefa4e1a2e9a901ab3dc88e7",
+    "design_gate.json": "e8a5632959c6b5b429e49e127b158a62ad6b553a68852393c6653b1ac22b93d0",
+    "results/lean_status.json": "3d4372f7d5a7798252388578a9fc2eed4528921244fb016c30a27c2c0ba5d8d2",
+    "results/survival_matrix.json": "240f833d5986a5d618bd943fc54131daf2c631e7e91ef293704745f066737ba3"
+  },
+  "policy_contracts": {
+    "ecosmo_empty_paired_splitting_box": "UNRESOLVED_INTERVAL_no_exclusion_credit_matching_v2_2_T17",
+    "ecosmo_nonempty_joint_box_clipping": "exact_Fraction_clipped_feasible_axes_beyond_v2_2_deferred_joint",
+    "gravity_raw_json_default_mode": "strict_explicit_3_evidence_fields_required_no_implicit_defaults",
+    "numeric_precision_scope": {
+      "decimal_intake_binary64_evaluator": [
+        "axiverse_fa_and_superradiance_7887dd4",
+        "harmonic_axion_cdi"
+      ],
+      "exact_decimal_or_fraction": [
+        "short_range_gravity_2d_box",
+        "cosmological_neutrino_mass_sum",
+        "thermal_axiverse_and_modulus_dneff",
+        "proton_dim6_p_epio",
+        "proton_dim5_p_Knu",
+        "primordial_r_bk18"
+      ]
+    }
   },
   "push_or_pr": "none",
   "remote_spend_usd": 0,

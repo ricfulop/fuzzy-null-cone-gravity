@@ -87,6 +87,9 @@
       "Quot.sound"
     ],
     "exact_splitting_algebraic_sign_926": [],
+    "gravity_missing_evidence_never_excludes": [
+      "propext"
+    ],
     "gravity_non_single_yukawa_model_never_excludes": [],
     "harmonic_exact_saturation_lt_two": [
       "propext",
@@ -95,6 +98,9 @@
     "linear_exceeds_exact_ceiling": [
       "propext",
       "Quot.sound"
+    ],
+    "paired_empty_splitting_box_gives_no_exclusion_credit": [
+      "propext"
     ],
     "thermal_below_17_compatible": [
       "propext",
@@ -109,7 +115,7 @@
   "has_native_decide": false,
   "has_sorry": false,
   "lean_file": "lean/InverseFilterMatrix.lean",
-  "lean_file_sha256": "e351bfe8be95adefd261ae42942137596604078993fed4f0adb8ab6a23205f91",
+  "lean_file_sha256": "86a0dac5d1dc6facdd826a5e235b0c4a1009ba4a5c3f2edc762b48304e0a36d2",
   "lean_version": "4.36.0",
   "mutations": [
     {
@@ -176,13 +182,23 @@
       "exit_code": 1,
       "id": "M13_ecosmo_v2_2_contact_survives",
       "killed": true
+    },
+    {
+      "exit_code": 1,
+      "id": "M14_missing_evidence_defaults_true",
+      "killed": true
+    },
+    {
+      "exit_code": 1,
+      "id": "M15_empty_paired_box_claims_excluded",
+      "killed": true
     }
   ],
-  "mutations_killed": 13,
-  "mutations_total": 13,
+  "mutations_killed": 15,
+  "mutations_total": 15,
   "pure_init_only": true,
   "schema": "wave25-E-matrix-lean-status/1",
-  "theorem_count": 34,
+  "theorem_count": 36,
   "theorems": [
     "aggregate_append_excluded",
     "aggregate_excluded_dominates",
@@ -212,9 +228,11 @@
     "ecosmo_v2_io_two_tier_order",
     "ecosmo_v2_no_two_tier_order",
     "exact_splitting_algebraic_sign_926",
+    "gravity_missing_evidence_never_excludes",
     "gravity_non_single_yukawa_model_never_excludes",
     "harmonic_exact_saturation_lt_two",
     "linear_exceeds_exact_ceiling",
+    "paired_empty_splitting_box_gives_no_exclusion_credit",
     "thermal_below_17_compatible",
     "thermal_exact_contacts_unresolved",
     "thermal_open_upper_above_17_excluded"

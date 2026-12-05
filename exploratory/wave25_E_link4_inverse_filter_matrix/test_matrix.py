@@ -1,4 +1,4 @@
-"""Full verification, figure, and exhaustive leaf-tamper test suite for Wave 25 E-Matrix (AMD-05)."""
+"""Full verification, figure, and exhaustive leaf-tamper test suite for Wave 25 E-Matrix (AMD-06)."""
 
 from __future__ import annotations
 
@@ -69,6 +69,29 @@ def validate_handoff(
         if pinned[name] != exp_sha:
             raise ValueError(f"SHA-256 mismatch for {name}: {pinned[name]} != {exp_sha}")
 
+    pc = handoff.get("policy_contracts")
+    expected_pc = {
+        "gravity_raw_json_default_mode": "strict_explicit_3_evidence_fields_required_no_implicit_defaults",
+        "ecosmo_empty_paired_splitting_box": "UNRESOLVED_INTERVAL_no_exclusion_credit_matching_v2_2_T17",
+        "ecosmo_nonempty_joint_box_clipping": "exact_Fraction_clipped_feasible_axes_beyond_v2_2_deferred_joint",
+        "numeric_precision_scope": {
+            "exact_decimal_or_fraction": [
+                "short_range_gravity_2d_box",
+                "cosmological_neutrino_mass_sum",
+                "thermal_axiverse_and_modulus_dneff",
+                "proton_dim6_p_epio",
+                "proton_dim5_p_Knu",
+                "primordial_r_bk18",
+            ],
+            "decimal_intake_binary64_evaluator": [
+                "axiverse_fa_and_superradiance_7887dd4",
+                "harmonic_axion_cdi",
+            ],
+        },
+    }
+    if pc != expected_pc:
+        raise ValueError("policy_contracts mismatch")
+
     hl = handoff["headline"]
     assert isinstance(hl, dict)
     l3_rows = matrix_doc["link3_model_class_matrix"]
@@ -76,6 +99,7 @@ def validate_handoff(
     ecosmo_p = matrix_doc["ecosmo_v2_parity"]
     dec_p = matrix_doc["decimal_precision_replay"]
     trilayer_p = matrix_doc["b2_moritz_trilayer_cascade"]
+    b1b_b2_p = matrix_doc["b2_b1b_evaluated_cascade"]
     b1b_p = matrix_doc["b1b_torsion_free_cascade"]
     grav = matrix_doc["gravity_conformance_replay"]
     stress = matrix_doc["stress_benchmark_10k"]
@@ -96,6 +120,10 @@ def validate_handoff(
         "b2_trilayer_distinct_vertex_flux_tuples": trilayer_p["trilayer_distinct_vertex_flux_tuples"],
         "b1b_provenance_records_evaluated": b1b_p["provenance_records_evaluated"],
         "b1b_distinct_geometry_tuples": b1b_p["distinct_geometry_tuples"],
+        "b1b_b2_distinct_pfv_polytopes": b1b_b2_p["distinct_certified_polytopes_with_pfv"],
+        "b1b_b2_pfv_appearances": b1b_b2_p["trilayer_pfv_appearances_across_marks"],
+        "b1b_b2_distinct_flux_tuples": b1b_b2_p["trilayer_distinct_vertex_flux_tuples"],
+        "b1b_b2_case_i_s_is_o7_true_count": b1b_b2_p["case_i_s_is_o7_true_count"],
         "decimal_precision_passed": dec_p["passed"],
         "decimal_precision_total": dec_p["total"],
         "gravity_raw_json_7_passed": dec_p["raw_json_7_passed"],
@@ -165,14 +193,14 @@ def test_lean_certificate_clean_and_mutations_killed() -> None:
     assert lean_doc["has_native_decide"] is False
     assert lean_doc["pure_init_only"] is True
     assert lean_doc["allowed_axioms_only"] is True
-    assert lean_doc["theorem_count"] == 34
-    assert lean_doc["mutations_total"] == 13
-    assert lean_doc["mutations_killed"] == 13
+    assert lean_doc["theorem_count"] == 36
+    assert lean_doc["mutations_total"] == 15
+    assert lean_doc["mutations_killed"] == 15
 
 
 def test_matrix_results_fixtures_parity_and_stress() -> None:
     m = clf.load_strict_json(str(TRACK_DIR / "results" / "survival_matrix.json"))
-    assert len(m["ingested_artifacts"]) == 16
+    assert len(m["ingested_artifacts"]) == 18
     assert "wave25-E-cosmo-numass-2026-12-04/handoff.json" not in {
         v["path"] for v in m["ingested_artifacts"].values()
     }
@@ -187,10 +215,23 @@ def test_matrix_results_fixtures_parity_and_stress() -> None:
     assert b2_tri["certified_trilayer_marks"] == 2
     assert b2_tri["trilayer_pfv_appearances_across_marks"] == 72
     assert b2_tri["trilayer_distinct_vertex_flux_tuples"] == 72
+    assert b2_tri["case_i_s_is_o7_true_count"] == 0
     assert b2_tri["all_trilayer_witness_counts_reconciled"] is True
     assert b2_tri["trilayer_mirror_lattice_indices"] == [2, 2]
     assert b2_tri["all_fail_closed"] is True
     assert b2_tri["zero_gate5_credits"] is True
+
+    b2_b1b = m["b2_b1b_evaluated_cascade"]
+    assert b2_b1b["marks_evaluated"] == 10
+    assert b2_b1b["distinct_certified_polytopes_with_pfv"] == 3
+    assert b2_b1b["certified_trilayer_marks_with_pfv"] == 6
+    assert b2_b1b["trilayer_pfv_appearances_across_marks"] == 64
+    assert b2_b1b["trilayer_distinct_vertex_flux_tuples"] == 32
+    assert b2_b1b["case_i_s_is_o7_true_count"] == 0
+    assert b2_b1b["all_trilayer_witness_counts_reconciled"] is True
+    assert all(idx == 1 for idx in b2_b1b["trilayer_mirror_lattice_indices"])
+    assert b2_b1b["all_fail_closed"] is True
+    assert b2_b1b["zero_gate5_credits"] is True
 
     b1b = m["b1b_torsion_free_cascade"]
     assert b1b["provenance_records_evaluated"] == 10
@@ -223,8 +264,8 @@ def test_matrix_results_fixtures_parity_and_stress() -> None:
     assert ecosmo_p["rows_passed"] == 29
     assert ecosmo_p["flags_total"] == 203
     assert ecosmo_p["flags_passed"] == 203
-    assert ecosmo_p["interval_controls_total"] == 15
-    assert ecosmo_p["interval_controls_passed"] == 15
+    assert ecosmo_p["interval_controls_total"] == 19
+    assert ecosmo_p["interval_controls_passed"] == 19
 
     grav = m["gravity_conformance_replay"]
     assert grav["cases_total"] == 12
@@ -385,6 +426,13 @@ def test_calcite_1044_and_voxel_1064_b2_mark_key_and_witness_mutations() -> None
     assert res_m5["trilayer_distinct_vertex_flux_tuples"] == 2
     assert res_m5["all_trilayer_witness_counts_reconciled"] is False
     assert res_m5["marks"][1]["witness_count_reconciled"] is False
+
+    # Strict bool coercion guards against malformed "false" / "true" strings on o7_hits_S and s_is_o7
+    for bad_field, bad_val in (("s_is_o7", "false"), ("o7_hits_S", "false"), ("s_is_o7", 1)):
+        m_bad_bool = copy.deepcopy(b2_eval)
+        m_bad_bool["results"][0][bad_field] = bad_val
+        with pytest.raises(TypeError, match="must be native bool"):
+            rep._evaluate_b2_moritz_trilayers(m_bad_bool)
 
     # @voxel #1064: 2 synthetic surface marks sharing 1 vertex/flux tuple -> 2 appearances, 1 distinct PFV, 0 G5 credits
     shared_w = copy.deepcopy(b2_eval["results"][0]["all_certified_pfv_witnesses"][:1])

@@ -431,6 +431,33 @@ theorem e1b_hk_strictly_extends_dune :
     (59 : Nat) < 130 ∧ (130 : Nat) < 320 := by
   omega
 
+def classifyGravityExplicitEvidence
+    (matchedOpt constOpt harmOpt : Option Bool) (aLo aHi lLo lHi : Int) : SlotStatus :=
+  match matchedOpt, constOpt, harmOpt with
+  | some true, some true, some true => classifyBox2D true aLo aHi lLo lHi
+  | _, _, _ => SlotStatus.templateRequired
+
+-- (35) All 7/7 incomplete explicit-evidence combinations route fail-closed to TEMPLATE_CHECK_REQUIRED (#1193/#1194).
+theorem gravity_missing_evidence_never_excludes :
+    classifyGravityExplicitEvidence none (some true) (some true) 10 10 400 400 = SlotStatus.templateRequired ∧
+    classifyGravityExplicitEvidence (some true) none (some true) 10 10 400 400 = SlotStatus.templateRequired ∧
+    classifyGravityExplicitEvidence (some true) (some true) none 10 10 400 400 = SlotStatus.templateRequired ∧
+    classifyGravityExplicitEvidence (some true) none none 10 10 400 400 = SlotStatus.templateRequired ∧
+    classifyGravityExplicitEvidence none (some true) none 10 10 400 400 = SlotStatus.templateRequired ∧
+    classifyGravityExplicitEvidence none none (some true) 10 10 400 400 = SlotStatus.templateRequired ∧
+    classifyGravityExplicitEvidence none none none 10 10 400 400 = SlotStatus.templateRequired := by
+  decide
+
+def classifyPairedBoxStatus (boxFeasible : Bool) (inner : SlotStatus) : SlotStatus :=
+  if !boxFeasible then SlotStatus.unresolved else inner
+
+-- (36) Empty paired splitting boxes (sum_hi >= floor_box3) yield UNRESOLVED with zero exclusion/survival credit (#1164).
+theorem paired_empty_splitting_box_gives_no_exclusion_credit (inner : SlotStatus) :
+    classifyPairedBoxStatus false inner = SlotStatus.unresolved ∧
+    classifyPairedBoxStatus false inner ≠ SlotStatus.excluded ∧
+    classifyPairedBoxStatus false inner ≠ SlotStatus.compatible := by
+  simp [classifyPairedBoxStatus]
+
 #print axioms aggregate_excluded_dominates
 #print axioms aggregate_append_excluded
 #print axioms aggregate_survives_iff_all_compatible
@@ -465,3 +492,5 @@ theorem e1b_hk_strictly_extends_dune :
 #print axioms gravity_non_single_yukawa_model_never_excludes
 #print axioms ecosmo_v2_2_survival_edge_contact_unresolved
 #print axioms e1b_hk_strictly_extends_dune
+#print axioms gravity_missing_evidence_never_excludes
+#print axioms paired_empty_splitting_box_gives_no_exclusion_credit
