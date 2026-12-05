@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D90).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D91).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -39,12 +39,15 @@ Scope so far:
   - input checks at every entry point, before any label (gate step 1; D63): TypeError for a binary64
     number or a bool; ValueError for a negative, non-finite or non-decimal value, for an unknown ordering,
     cosmology or guard bound, and for the 3x guard;
+  - T6 (D91): the gate's input battery, as a check: each input the gate names (a bool, a binary64 number, NaN, +inf,
+    -inf, a non-decimal string, a negative value) raises the exception type and the message its guard gives at each entry
+    point, the rules of T6 raise, and the gate's B16 and I18 raise as the gate expects;
   - joint_outcome reads the four fixture numbers before its try (D65): a string that does not parse stops the
     check, and is never recorded as the RAISE label that I18, I34, I38, I39 and I40 expect;
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
 
-Outside this work (later slices): mutants M10 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M9, M13, M14, M30, M33, M38, M39 and M42 are registered), the D53 partition
+Outside this work (later slices): mutants M11 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M10, M13, M14, M30, M33, M38, M39 and M42 are registered), the D53 partition
 replay, and the handoff of boundaries by reference (T31, pending).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
@@ -107,6 +110,9 @@ _ORDERING_SWAP = contextvars.ContextVar("e_cosmo_ordering_swap", default=False)
 # D90: the M9 switch of the run in progress: each DE fixture is classified with the LCDM cosmology. False outside a
 # run. run_checks sets it for the M9 run only.
 _DE_LCDM = contextvars.ContextVar("e_cosmo_de_lcdm", default=False)
+# D91: the M10 switch of the run in progress: checked_input lets a bool and a NaN through. False outside a run.
+# run_checks sets it for the M10 run only.
+_LAX_GUARDS = contextvars.ContextVar("e_cosmo_lax_guards", default=False)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
@@ -145,6 +151,8 @@ CONTACTS = ("gate", "v21")   # gate: the v2.9 contact rule; v21: M15, the v2.1 r
 # the survival edge of its ordering) instead of UNRESOLVED_DE. run_checks sets _DE_LCDM for the M9 run only, and the
 # fixture entry points read it through dispatch_cosmology. The box and central-floor checks come before the DE branch of
 # label, so B14, R13, R28 and R29 keep their labels.
+# "lax" (M10, D91) lets a bool and a NaN through checked_input, as 1 or 0 and as 0, for that run only: run_checks sets
+# _LAX_GUARDS, and T6 fails on each battery input that gets through.
 MUTANTS = {
     "M43": ("drop", "S_min(IO, 0.0225)"),
     "M44": ("drop", "S_max(NO, 0.022)"),
@@ -167,6 +175,7 @@ MUTANTS = {
     "M7": ("flag", "0.0588"),
     "M8": ("swap", "NO and IO labels swapped at the fixture dispatch"),
     "M9": ("de_lcdm", "DE fixtures classified with the LCDM cosmology"),
+    "M10": ("lax", "bool and NaN accepted by checked_input"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -181,10 +190,12 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              "M6": ["T22", "T24", "T32", "T34", "points", "rows"],
              "M7": ["T14"],
              "M8": ["T17", "T24", "T28", "points", "rows"],
-             "M9": ["points", "rows"]}
+             "M9": ["points", "rows"],
+             "M10": ["T6"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
-# with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes.
-KILL_CHECKS = ("constants", "rule_b", "T31", "T32", "T33", "points", "rows", "T34", "T28", "T17", "T24", "T22", "T14")
+# with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes. T6 joined at D91 with M10:
+# no mutant before M10 changes a guard, so no kill set before D91 changes.
+KILL_CHECKS = ("constants", "rule_b", "T6", "T31", "T32", "T33", "points", "rows", "T34", "T28", "T17", "T24", "T22", "T14")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
 EXPECTED_CROSSINGS = ("I05", "I11", "I12", "I14", "I19", "I21", "I24", "I27", "I30", "I43")
 
@@ -237,6 +248,11 @@ def checked_input(name, value):
     string, returned as an exact Fraction. Any other type (a binary64 number, a bool, None) raises TypeError.
     A NaN, an infinity, a negative value, and a string that is not digits with an optional fraction part
     (such as 1/3 or 1e-2) raise ValueError."""
+    if _LAX_GUARDS.get():   # M10 (D91): a bool counts as 1 or 0, and a NaN as 0, so the guard lets them through
+        if isinstance(value, bool):
+            return Fraction(int(value))
+        if isinstance(value, Decimal) and value.is_nan():
+            return ZERO
     if isinstance(value, Fraction):
         q = value
     elif isinstance(value, Decimal):
@@ -1485,6 +1501,87 @@ def check_T22(gate, rendering="exact", th=None):
     return fails, record
 
 
+# ---------------------------------------------------------------- T6, the input guards, as a check (D91)
+
+# The inputs that the gate's T6 names, each with the exception type and the message fragment that its guard gives.
+T6_INPUTS = (
+    ("bool", True, TypeError, "must be a Decimal or a decimal string"),
+    ("binary64", 0.06, TypeError, "must be a Decimal or a decimal string"),
+    ("NaN", Decimal("NaN"), ValueError, "is not finite"),
+    ("+inf", Decimal("Infinity"), ValueError, "is not finite"),
+    ("-inf", Decimal("-Infinity"), ValueError, "is not finite"),
+    ("non-decimal string", "1/3", ValueError, "is not a decimal string"),
+    ("negative", Decimal("-0.06"), ValueError, "is negative"),
+)
+
+
+def t6_battery(th):
+    """The T6 battery: (name, call, exception type, message fragment). Each input of T6_INPUTS goes into each entry point
+    slot: a point's sum or lightest mass, an interval's sum_lo or sum_hi, and a joint's lightest_lo or lightest_hi. The
+    rules that T6 names follow. Each rule raises before any threshold is read, so no threshold mutant reaches it."""
+    slots = (
+        ("the sum of a point", lambda v: label(v, "NO", None, th)),
+        ("the lightest mass of a point", lambda v: label(Fraction(6, 100), "NO", v, th)),
+        ("sum_lo of an interval", lambda v: classify_interval("NO", "LCDM", v, Fraction(6, 100), None, th)),
+        ("sum_hi of an interval", lambda v: classify_interval("NO", "LCDM", Fraction(5, 100), v, None, th)),
+        ("lightest_lo of a joint",
+         lambda v: classify_joint("NO", "LCDM", Fraction(5, 100), Fraction(6, 100), v, Fraction(22, 1000), th=th)),
+        ("lightest_hi of a joint",
+         lambda v: classify_joint("NO", "LCDM", Fraction(5, 100), Fraction(6, 100), Fraction(20, 1000), v, th=th)),
+    )
+    rows = [("%s as %s" % (kind, slot), functools.partial(call, value), exc, fragment)
+            for kind, value, exc, fragment in T6_INPUTS for slot, call in slots]
+    rows += [
+        ("unknown ordering", lambda: label(Fraction(6, 100), "XX", None, th), ValueError, "ordering must be one of"),
+        ("unknown cosmology", lambda: label(Fraction(6, 100), "NO", None, th, cosmology="BAD"), ValueError,
+         "cosmology must be one of"),
+        ("unknown guard bound",
+         lambda: classify_joint("NO", "LCDM", Fraction(6, 100), Fraction(7, 100), Fraction(20, 1000), Fraction(22, 1000),
+                                guard_bound="typo"), ValueError, "guard_bound must be one of"),
+        ("a sum below 3 x lightest", lambda: label(Fraction(5, 100), "NO", Fraction(2, 100), th), ValueError, "3x guard"),
+        ("sum_hi below 3 x lightest_lo",
+         lambda: classify_joint("NO", "LCDM", Fraction(5, 100), Fraction(58, 1000), Fraction(2, 100), Fraction(22, 1000),
+                                th=th), ValueError, "3x guard on lightest_lo"),
+        ("sum_lo above sum_hi", lambda: classify_interval("NO", "LCDM", Fraction(7, 100), Fraction(6, 100), None, th),
+         ValueError, "sum_lo above sum_hi"),
+    ]
+    return rows
+
+
+def t6_raised(call):
+    """The exception that a battery call raises, or None when it returns."""
+    try:
+        call()
+    except Exception as err:   # a guard raises TypeError or ValueError; check_T6 reports any other type
+        return err
+    return None
+
+
+def check_T6(gate, th):
+    """T6 (D91): each battery input raises the exception type and the message fragment that the gate names, at the entry
+    point it is given to. The gate's B16 (a sum below 3 x lightest) and I18 (sum_hi below 3 x lightest_lo) must raise as
+    the gate expects. Returns the failures, one for each call that does not raise as named."""
+    fails = []
+    for name, call, exc, fragment in t6_battery(th):
+        err = t6_raised(call)
+        if err is None:
+            fails.append("%s: no exception, the gate expects %s" % (name, exc.__name__))
+        elif type(err) is not exc or fragment not in str(err):
+            fails.append("%s: %s %r, the gate expects %s with %r"
+                         % (name, type(err).__name__, str(err), exc.__name__, fragment))
+    points = {p["id"]: p for p in gate["box_fixtures"]}
+    intervals = {fx["id"]: fx for fx in gate["interval_fixtures"]}
+    if "B16" not in points or "I18" not in intervals:
+        return fails + ["B16 or I18 is missing from the gate"]
+    out, reason = point_outcome(points["B16"], th)
+    if out != points["B16"]["expect"] or "3x guard" not in (reason or ""):
+        fails.append("B16: %s %r, the gate expects %s" % (out, reason, points["B16"]["expect"]))
+    out, reason = joint_outcome(intervals["I18"], th=th)
+    if out != intervals["I18"]["expect"] or reason != "3x guard on lightest_lo":
+        fails.append("I18: %s %r, the gate expects %s" % (out, reason, intervals["I18"]["expect"]))
+    return fails
+
+
 def run_checks(gate28, gate29, mutant=None):
     """All slice-1 checks. Returns (failures by check name, records). mutant is a key of MUTANTS. The M5 switch (IC19,
     D85) and the M6 switch (linear, D86) hold for this run only. The pair is set in a context variable (D88), so a
@@ -1495,9 +1592,11 @@ def run_checks(gate28, gate29, mutant=None):
     token = _FLOOR_MODE.set((kind == "ic19", kind == "linear"))
     swap_token = _ORDERING_SWAP.set(kind == "swap")
     de_token = _DE_LCDM.set(kind == "de_lcdm")
+    lax_token = _LAX_GUARDS.set(kind == "lax")
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _LAX_GUARDS.reset(lax_token)
         _DE_LCDM.reset(de_token)
         _ORDERING_SWAP.reset(swap_token)
         _FLOOR_MODE.reset(token)
@@ -1543,6 +1642,8 @@ def _run_checks(gate28, gate29, mutant=None):
             pass                                # M8 (D89): the fixture entry points read the swap, which run_checks sets
         elif kind == "de_lcdm":
             pass                                # M9 (D90): the fixture entry points read the DE switch, which run_checks sets
+        elif kind == "lax":
+            pass                                # M10 (D91): checked_input reads the lax switch, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -1567,6 +1668,7 @@ def _run_checks(gate28, gate29, mutant=None):
     fails["T32"], fails["T33"] = edge_fails["T32"], edge_fails["T33"]
     fails["points"], n_points = check_points(gate29, th)
     fails["rows"] = check_rows(gate29, th)
+    fails["T6"] = check_T6(gate29, th)
     fails["T34"], fails["T34_gap_claim"], t34_rows = check_T34(gate29, refs)
     fails["pairs"] = check_pairs(gate28, gate29)
     fails["T28"], joint_outcomes = check_T28(gate29, th)
@@ -1623,7 +1725,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D90",
+        "decision": "D91",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -1646,7 +1748,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M10-M12, M15-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M13, M14, M30, M33, M38, M39 and M42 are "
+        "open_in_slice_1": ["M11-M12, M15-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M13, M14, M30, M33, M38, M39 and M42 are "
                             "registered)", "D53 partition replay",
                             "handoff by reference (T31, pending)"],
     }

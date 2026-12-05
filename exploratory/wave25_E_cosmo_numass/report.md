@@ -1100,3 +1100,39 @@ lane. For the gate owner: the M8 annotation omits R22; the M9 annotation matches
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (200 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
 -B reproduce_v2.py.
+
+## Reproduce step, slice 2, thirty-first commit (E-cosmo D91)
+
+T6 becomes a check, and M10 is registered (gate v2.9, the M10 line, kind lax). Its kill set is T6 alone:
+
+- **T6** (check_T6) runs the gate's input battery through six entry point slots: each of the seven inputs the gate names
+  (a bool, a binary64 number, NaN, +inf, -inf, a non-decimal string, a negative value) as a point's sum or lightest mass,
+  an interval's sum_lo or sum_hi, and a joint's lightest_lo or lightest_hi. That is 42 calls. Each call must raise the
+  exception type and the message fragment its guard gives (TypeError for the bool and the binary64 number, ValueError
+  otherwise). The six rules that T6 names (an unknown ordering, cosmology or guard bound, a sum below 3 x lightest,
+  sum_hi below 3 x lightest_lo, sum_lo above sum_hi) must raise as well, which makes 48 calls. The gate's B16 and I18 must
+  raise as the gate expects. On the gate every call and both fixtures raise as named, so T6 is PASS.
+- **M10** (kind "lax") sets the lax switch _LAX_GUARDS for its run only. checked_input then lets a bool through as 1 or 0,
+  and a NaN as 0. It does not change +inf, -inf, a binary64 number, a non-decimal string or a negative value.
+- **Kill set.** T6 alone. The twelve battery items that fail are the bool and the NaN in each of the six slots (their names
+  begin "bool as " and "NaN as "). Every other check is clean, and the gate, the box edges, the floors and the switches
+  are unchanged.
+- **Existing mutants.** T6 joins KILL_CHECKS, and every existing kill set is unchanged. The regenerated record differs from
+  D90 only in the checks (T6 PASS), the M10 entry, the decision field and the open list.
+
+Results sha256 cdd2112b6aaa2f7bc9ff02850b33c18226462fb9bca9ad04e4059fca0b620503 (was
+2fcd51608245749b363f42872aace1b112934020513c1eb4ece1f3f815540501). All 22 mutants are as expected, and the baseline is
+unchanged (only T34_gap_claim is FAIL).
+
+Tests. test_e_cosmo_v2.py collects 183 tests (178 before): one parametrized kill case (M10) and four new tests (the battery
+is clean and has the gate's inputs and rules, the switch identity and scope, the twelve items that M10 fails, and the
+kill-only check). 183 v2 and 22 v1 tests pass under -W error with 0 skipped (205 in total). Regenerate the results before
+the suite.
+
+Still open in this slice: M11 and M12, M15 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, the handoff
+by reference (T31, pending), and the T1 check named by the gate for M5 and M6. For the gate owner: the M8 annotation omits
+R22; the M9 and M10 annotations match the record.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (205 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
+-B reproduce_v2.py.

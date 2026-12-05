@@ -904,6 +904,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M7", ["T14"]),
     ("M8", ["T17", "T24", "T28", "points", "rows"]),
     ("M9", ["points", "rows"]),
+    ("M10", ["T6"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -1563,6 +1564,61 @@ def test_M9_leaves_the_gate_the_box_edges_the_floors_and_the_other_checks_unchan
     for name in ("constants", "rule_b", "T31", "T32", "T33", "T34", "T28", "T17", "T24", "T21", "T22", "T14"):
         assert fails[name] == [], name
     assert rp._DE_LCDM.get() is False        # run_checks resets the switch on return
+
+
+# ---------------------------------------------------------------- T6 as a check, and M10, a bool and a NaN accepted (D91)
+
+def test_T6_the_battery_is_clean_on_the_gate_and_has_the_inputs_and_rules_the_gate_names(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    assert rp.check_T6(gate29, th) == []
+    assert [name for name, *_ in rp.T6_INPUTS] == ["bool", "binary64", "NaN", "+inf", "-inf", "non-decimal string",
+                                                  "negative"]
+    assert len(rp.t6_battery(th)) == 7 * 6 + 6            # 7 inputs in 6 entry point slots, then 6 rules
+
+
+def test_M10_the_guard_is_the_identity_outside_a_run_and_takes_a_bool_and_a_NaN_inside_one():
+    with pytest.raises(TypeError):
+        rp.checked_input("sum", True)
+    with pytest.raises(ValueError, match="is not finite"):
+        rp.checked_input("sum", Decimal("NaN"))
+    token = rp._LAX_GUARDS.set(True)
+    try:
+        assert rp.checked_input("sum", True) == F(1)
+        assert rp.checked_input("sum", Decimal("NaN")) == F(0)
+        assert rp.checked_input("sum", "0.06") == F(6, 100)     # an ordinary decimal is unchanged
+        with pytest.raises(ValueError, match="is not finite"):
+            rp.checked_input("sum", Decimal("Infinity"))        # only a bool and a NaN are let through
+        with pytest.raises(TypeError):
+            rp.checked_input("sum", 0.06)
+    finally:
+        rp._LAX_GUARDS.reset(token)
+    assert rp._LAX_GUARDS.get() is False
+
+
+def test_M10_fails_exactly_the_bool_and_NaN_items_of_the_battery(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    token = rp._LAX_GUARDS.set(True)
+    try:
+        fails = rp.check_T6(gate29, th)
+    finally:
+        rp._LAX_GUARDS.reset(token)
+    assert len(fails) == 12                                  # a bool and a NaN in each of the six entry point slots
+    assert sorted(item.split(":")[0] for item in fails) == sorted(
+        name for name, *_ in rp.t6_battery(th) if name.startswith(("bool as ", "NaN as ")))
+
+
+def test_M10_kills_only_by_T6_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M10")
+    assert gate29 == before                  # the mutant writes nothing into the gate
+    assert fails["T6"] != []
+    for name in rp.KILL_CHECKS:
+        if name != "T6":
+            assert fails[name] == [], name
+    assert rp._LAX_GUARDS.get() is False     # run_checks resets the switch on return
 
 
 # ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)
