@@ -1,0 +1,144 @@
+{
+  "algebra_checks": {
+    "clifford_residual": "0.0",
+    "max_relative_deviation_trace_vs_textbook": "5.66814e-41",
+    "pass": true,
+    "points": [
+      {
+        "cos_theta": "0.3",
+        "r_s_over_m2": "4.5",
+        "relative_deviation": "0.0"
+      },
+      {
+        "cos_theta": "-0.7",
+        "r_s_over_m2": "4.5",
+        "relative_deviation": "3.73973e-41"
+      },
+      {
+        "cos_theta": "0.95",
+        "r_s_over_m2": "10",
+        "relative_deviation": "0.0"
+      },
+      {
+        "cos_theta": "-0.2",
+        "r_s_over_m2": "10",
+        "relative_deviation": "0.0"
+      },
+      {
+        "cos_theta": "0.5",
+        "r_s_over_m2": "1e4",
+        "relative_deviation": "1.37695e-41"
+      },
+      {
+        "cos_theta": "0.11",
+        "r_s_over_m2": "37.3",
+        "relative_deviation": "5.66814e-41"
+      }
+    ]
+  },
+  "conventions": {
+    "alpha": "e^2/(4 pi); results divided by alpha^2",
+    "flux": "2 s for massless collinear beams",
+    "forward_amplitude": "helicity-averaged (unpolarised) forward amplitude",
+    "integration": "mpmath tanh-sinh, method A on [-1,1] and method B on split sub-intervals, both at 40 digits",
+    "mass": "m = 1, so s/m^2 = r",
+    "metric": "(+,-,-,-)",
+    "optical_relation": "Im M(s,0) = (1/2) sum_f int dPhi_2 avg|M|^2 = s sigma",
+    "phase_space": "dPhi_2 = (beta / 32 pi^2) dOmega, total beta / (8 pi)",
+    "polarisation_average": "1/4 over (x,y) x (x,y) linear photon polarisations",
+    "representation": "Dirac",
+    "species_factor": "N_c Q^4 = 1 (unit charge, one colour); not applied to other species here"
+  },
+  "gate": {
+    "commit": "f3b687e",
+    "fail_text": "any mismatch beyond 1e-8 relative, or a normalization that differs from s sigma by a constant factor",
+    "file": "unit2_design_gate.json",
+    "pass_text": "the same optical-theorem construction with the graviton replaced by a photon gives Im M(gamma gamma -> gamma gamma)(s, 0) = s sigma_BW(s) per species, with sigma_BW from spectrum_defs.bw_sigma_hat, to relative error 1e-8 at three values of s/m^2 (4.5, 10, 1e4)",
+    "sha256": "a554642a5cc1336ce7fe5c389618888a048fd7b311dd0ea07272a194663ea9e0",
+    "tolerance_relative": "1e-8"
+  },
+  "not_claimable": [
+    "no graviton amplitude: U2-T2 covers the graviton Ward identities only",
+    "no threshold or high-energy claim: that is U2-T3",
+    "no species factor N_c Q^4 other than 1 applied",
+    "no positivity bound and no matched Wilson box",
+    "no LINK1-PASS",
+    "no Lean certificate"
+  ],
+  "points": [
+    {
+      "Im_M_over_alpha2_method_A": "5.09958970832871124093770588343",
+      "Im_M_over_alpha2_method_B": "5.09958970832871124093770588343",
+      "beta": "0.333333333333333333333333333333",
+      "pass": true,
+      "quadrature_error_estimate_A": "1.0e-42",
+      "quadrature_error_estimate_B": "1.1e-46",
+      "r_s_over_m2": "4.5",
+      "reference_closed_form_relative_difference": "0.0",
+      "relative_difference_A_vs_B": "0.0",
+      "relative_error_method_A": "1.69506e-42",
+      "relative_error_method_B": "1.69506e-42",
+      "s_sigma_BW_over_alpha2_closed_form": "5.09958970832871124093770588343",
+      "s_sigma_BW_over_alpha2_from_spectrum_defs": "5.09958970832871124093770588343"
+    },
+    {
+      "Im_M_over_alpha2_method_A": "20.6000713789648111113123894239",
+      "Im_M_over_alpha2_method_B": "20.6000713789648111113123894239",
+      "beta": "0.774596669241483377035853079956",
+      "pass": true,
+      "quadrature_error_estimate_A": "1.0e-63",
+      "quadrature_error_estimate_B": "1.0e-52",
+      "r_s_over_m2": "10",
+      "reference_closed_form_relative_difference": "0.0",
+      "relative_difference_A_vs_B": "0.0",
+      "relative_error_method_A": "1.07015e-41",
+      "relative_error_method_B": "1.07015e-41",
+      "s_sigma_BW_over_alpha2_closed_form": "20.6000713789648111113123894239",
+      "s_sigma_BW_over_alpha2_from_spectrum_defs": "20.6000713789648111113123894239"
+    },
+    {
+      "Im_M_over_alpha2_method_A": "103.215440271491518772455794833",
+      "Im_M_over_alpha2_method_B": "103.215440271491518772455794833",
+      "beta": "0.999799979995998999719915973591",
+      "pass": true,
+      "quadrature_error_estimate_A": "1.0e-51",
+      "quadrature_error_estimate_B": "1.0e-48",
+      "r_s_over_m2": "1e4",
+      "reference_closed_form_relative_difference": "0.0",
+      "relative_difference_A_vs_B": "0.0",
+      "relative_error_method_A": "6.64747e-42",
+      "relative_error_method_B": "6.64747e-42",
+      "s_sigma_BW_over_alpha2_closed_form": "103.215440271491518772455794833",
+      "s_sigma_BW_over_alpha2_from_spectrum_defs": "103.215440271491518772455794833"
+    }
+  ],
+  "schema": "wave25-A-unit2-photon-control/1",
+  "task": "U2-T1 photon control",
+  "unit": "Unit 2 of Lane A",
+  "verdict": {
+    "U2-T1": "PASS"
+  },
+  "ward_checks": {
+    "pass": true,
+    "points": [
+      {
+        "cos_theta": "0.3",
+        "pass": true,
+        "r_s_over_m2": "4.5",
+        "relative_residual": "1.55278e-42"
+      },
+      {
+        "cos_theta": "-0.6",
+        "pass": true,
+        "r_s_over_m2": "10",
+        "relative_residual": "4.83329e-42"
+      },
+      {
+        "cos_theta": "0.4",
+        "pass": true,
+        "r_s_over_m2": "1e4",
+        "relative_residual": "7.8066e-39"
+      }
+    ]
+  }
+}
