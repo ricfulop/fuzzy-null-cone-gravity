@@ -9,15 +9,16 @@
   "question": "Does the Kreuzer-Skarke favorable small-h21 catalogue contain a toric CY3 whose orientifold (h11_minus = 0) carries a point-contraction surface S that is P2, F0 or dP1 (Picard rank r <= the X24K FI cap), together with a perturbatively flat flux with Q <= L = (2 + h11 + h21)/2?",
   "scope_statement": "Route b of erratum 64 and erratum 67 (priority 3). It is a catalogue scan, not a stabilisation claim. It reuses no code from 24K, 24G or 24L; all code is written in this folder and checked against the audit's controls. Any PASS is a C1 candidate only: it still needs the C2 and tier-A gates and the Gate ii decision of the user.",
   "conventions": {
-    "catalogue": "Kreuzer-Skarke 4D reflexive polytopes (hep-th/0002240), Hugging Face dataset calabi-yau-data/polytopes-4d, licence CC-BY-SA-4.0, 32 Parquet files, tree pinned in sources.tsv",
+    "catalogue": "Kreuzer-Skarke 4D reflexive polytopes (hep-th/0002240), Hugging Face dataset calabi-yau-data/polytopes-4d, licence CC-BY-SA-4.0, 30 Parquet files (15,773,290,651 bytes), tree pinned in sources.tsv and inputs/hf_tree_polytopes4d.json",
     "dataset_polytope": "Delta_ds, the vertices column (normal form); point_count = l(Delta_ds); h12 = h21 of the hypersurface X",
     "fan_polytope": "Delta_fan = dual(Delta_ds); its nonzero lattice points are the toric divisors, dual_point_count = l(Delta_fan); h11 = dual_point_count - 5 - sum of facet-interior corrections (checked against the (101,1) and (1,101) quintic-mirror rows before use)",
-    "L_budget": "L = (2 + h11 + h21)/2, chamber-independent when h11_minus = 0 (erratum 64). Positive control: the orome seed has h11 = 93 and L = 50, so h21 = 5"
+    "L_budget": "L = (2 + h11 + h21)/2, chamber-independent when h11_minus = 0 (erratum 64). Positive control: the orome seed has h11 = 93 and L = 50, so h21 = 5",
+    "L_parity": "L is a Fraction. When h11 + h21 is odd, L is a half-integer: such candidates are counted, are never gated, and are never rounded. The odd-sum count of the primary window is reported in census_stage0.json as windows.primary.parity.odd_sum_rows."
   },
   "stage0_census": {
-    "what": "Column-only census of (h11, h12) and vertex/point counts over all 32 Parquet files, read by HTTP range requests, with no full download",
+    "what": "Column-only census of the (h11, h12) Hodge pair over all 30 Parquet files, read by HTTP range requests, with no full download",
     "checks": {
-      "C0_total_rows": "sum of rows over the 32 files must equal 473800776 (the published Kreuzer-Skarke count of 4D reflexive polytopes)",
+      "C0_total_rows": "sum of rows over the 30 files must equal 473800776 (the published Kreuzer-Skarke count of 4D reflexive polytopes)",
       "C1_distinct_hodge_pairs": "distinct (h11, h12) pairs reported; the alltoric.spec.gz list of 30108 Hodge pairs is a cross-check, not a gate",
       "C2_positive_control_seed": "at least one row with (h11, h12) = (93, 5), which carries L = 50",
       "C3_positive_control_mirror_quintic": "rows with (h11, h12) = (101, 1) and (1, 101) exist"
@@ -73,6 +74,22 @@
     "tests": "pytest -p no:cacheprovider -W error -v with 0 failed, 0 skipped, 0 warnings; mutation tests and handoff tamper tests",
     "lean": "not planned in this stage; any Lean certificate would use Lean 4.36.0, pure Init, 0 sorry"
   },
+  "gate_amendments": [
+    {
+      "id": "A1",
+      "date": "2026-12-04",
+      "change": "File count corrected from 32 to 30 Parquet files. The HF tree lists 32 entries, two of them non-Parquet (README.md and .gitattributes). Total bytes of the 30 Parquet files: 15,773,290,651.",
+      "threshold_changed": false,
+      "made_while": "the stage 0 census was already running, and it reads the 30 pinned Parquet files by construction; no threshold, window or decision rule changed"
+    },
+    {
+      "id": "A2",
+      "date": "2026-12-04",
+      "change": "Wording only. stage0_census.what drops the phrase 'and vertex/point counts': the executed census reads only the (h11, h12) columns, and no check uses a vertex or point count. conventions.L_parity names the reported field windows.primary.parity.odd_sum_rows instead of a label, L_PARITY_ODD, that the code never emits.",
+      "threshold_changed": false,
+      "made_while": "edited in the working tree after the freeze commit e2dd2eb and recorded in the lane commit that adds this amendment; no check, window, constant or decision rule changed"
+    }
+  ],
   "non_goals": [
     "No C1 claim for any polytope from stage 0 alone",
     "No use of the DKMMR or MMNS seeds as the catalogue; they are controls only",

@@ -1,0 +1,49 @@
+{
+ "schema": "wave25_B_handoff/1",
+ "lane": "B (Link 3 route b, Kreuzer-Skarke catalogue)",
+ "role": "B3 shared input inventory, replay harness and verification",
+ "baseline": "origin/main 70cee3f",
+ "headline": {
+  "census_decision": "PASS",
+  "total_rows": 473800776,
+  "distinct_hodge_pairs": 30108,
+  "primary_window": {
+   "h11_min": 2,
+   "h12_max": 5,
+   "rows": 6472,
+   "distinct_pairs": 265,
+   "odd_sum_rows": 622
+  },
+  "sensitivity_rows": {
+   "h12_le_10": 1056121,
+   "h12_le_20": 62592618
+  },
+  "control_rows": {
+   "seed_93_5": 133,
+   "mirror_101_1": 1,
+   "mirror_1_101": 1
+  },
+  "crosscheck_decision": "PASS",
+  "crosscheck_checks": 13,
+  "b2_replay_decision": "IDENTITIES_REPLAYED_PARTIAL",
+  "b2_replay_checks_total": 1023,
+  "b2_replay_checks_failed": 0,
+  "b2_replay_not_replayed": 19,
+  "lean_compiles": true,
+  "lean_mutants_killed": 3
+ },
+ "pinned_sha256": {
+  "design_gate.json": "304441d6f3586fad7a723333c61de0c565c63cd6dac6cf44c2dc57638f83c5a8",
+  "census_stage0.json": "7238ae6b20ad6980e98dcc8ee0ffe05404e5746326eb57f87e7f09845a7fdcf0",
+  "census_hodge_pairs.json": "899bc3635c07327f1aa345ea04db8292c3330b8d8f94ede36bbe05b0b59e8c56",
+  "crosscheck_external.json": "c8b225e5559efad491e28d3d9b0329dc3ae4b0b4d1bd7fcfc8011ebdbada7a54",
+  "b2_stage1_replay.json": "2fc684e3bb58ce72fb91f2ddb10096a73d2c7abf5fef4596cb05478217b9200a",
+  "lean/lean_status.json": "e1a88205d22eb2d37993cb6cbbe6ad503178d5298c2962b7c472b26efc5e9a7d",
+  "inputs/hf_tree_polytopes4d.json": "c835ae68e4a0869c896810ab33b19314353ea5df081fbe74f6df1ed3f365983b",
+  "inputs/alltoric.spec.gz": "5101f5a8f98b664c70424b2aaf9846c15121207bea4d57e389adf98984fd0038",
+  "inputs/x23g_ks_count.json": "f26ec783f38f847dcedd9502da85b014d147a75946b6e0d5f8c8e5751550128f",
+  "inputs/pulsar_e0375d0_stage1_pfv_results.json": "de5a7a8efadb7baf43b19c8c50b7ccf378a2f5c89cc83175661355896b8fd4df"
+ },
+ "replay": "python3 -I reproduce.py --offline (no network). --live re-runs the census and rebuilds the pins.",
+ "scope": "Inventory, external cross-check, and identity replay only. No stage 1 to stage 3 result and no C1 claim."
+}

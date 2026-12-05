@@ -1,0 +1,51 @@
+{
+ "schema": "wave25_B_lean_status/1",
+ "lean_version_expected": "4.36.0",
+ "lean_binary": "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+ "source": "FiCapArithmetic.lean",
+ "covers": "Arithmetic of the audited FI cap floor((n+3)/2) against r = n+1 only. Does not cover the trace 1 - n or the projection (PLAUSIBLE in report.md).",
+ "theorems": [
+  "fi_cap_covers_rank_iff",
+  "fi_cap_P2",
+  "fi_cap_dP1",
+  "fi_cap_dP2_fails",
+  "fi_cap_dP3_fails"
+ ],
+ "axioms": {
+  "fi_cap_covers_rank_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "fi_cap_P2": [],
+  "fi_cap_dP1": [],
+  "fi_cap_dP2_fails": [],
+  "fi_cap_dP3_fails": []
+ },
+ "checks": {
+  "compiles": true,
+  "no_error_text": true,
+  "no_warning_text": true,
+  "no_sorry": true,
+  "no_native_decide": true,
+  "axioms_subset": true,
+  "axioms_cover_all_theorems": true,
+  "theorem_count": 5
+ },
+ "mutants": [
+  {
+   "mutant": "M1_cap_bound_too_loose",
+   "killed": true
+  },
+  {
+   "mutant": "M2_dP1_rank_inflated",
+   "killed": true
+  },
+  {
+   "mutant": "M3_dP2_negation_dropped",
+   "killed": true
+  }
+ ],
+ "mutants_killed": 3,
+ "compile_stdout_stderr": "'fi_cap_covers_rank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'fi_cap_P2' does not depend on any axioms\n'fi_cap_dP1' does not depend on any axioms\n'fi_cap_dP2_fails' does not depend on any axioms\n'fi_cap_dP3_fails' does not depend on any axioms"
+}
