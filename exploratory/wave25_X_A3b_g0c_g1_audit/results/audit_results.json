@@ -1,0 +1,649 @@
+{
+  "audit_id": "X-A3b-G0cG1",
+  "auditor": "@xenon",
+  "auditor_model": "gemini-4-neon-xhigh",
+  "findings": [
+    {
+      "id": "G0C-M1",
+      "scope": "pinned c7a81a8a (src/contact_basis.py:311-364); corroborated @swift-basalt #1662/#1784; closed globally by our P2+P5 symbolic/Lean proof and post-pin 9c8b74e7 slice cert",
+      "severity": "MAJOR",
+      "summary": "At pinned c7a81a8a, src/contact_basis.py infers global basis rank 6, operator span rank 6, all-sector span inclusion, and reference-spinor independence from 8 fixed-seed rational kinematic samples (lower bound only). Our zero-import P2+P5 proof closes this globally: 12/16 sectors vanish by exact spinor-degree + loopless multigraph counting, Schouten+Bose caps the remaining 4 sectors at 2+2+1+1 = 6, and the exact symbolic 9x6 covariant R^2 F^2 matrix has det(M_6x6) = -I/2 != 0 with exact ref-spinor cancellation."
+    },
+    {
+      "id": "G1-m1",
+      "scope": "a3b/run_g1.py:51-58 & a3b/g1_kernel_table.py:6-7,31 (zero impact on elastic K_a = s + a or G1_grade)",
+      "severity": "MINOR",
+      "summary": "a3b_g1.json reports kernels_regular_all_classes=true and forward_offdiagonal_kernels_vanish=true from unstripped d^J polynomiality/sin^a(0)=0 without gating on P_strips_exactly_half_angle_times_power_of_s, which is false for flip_-1_+1 (|P_JW|/sin^2(theta/2) = s*t^2): the stripped kernel d^J_{1,-1}/|P_JW| retains a 1/t^2 kinematic pole at t -> 0 (regular only at fixed t < 0 on s >= M^2 > |t|). Elastic channels strip cleanly to s^4, so K_a = s + a is unaffected."
+    },
+    {
+      "id": "G1-m2",
+      "scope": "a3b/g1_prefactor_check.py:56-71, a3b/g1_crossing_map.py:51-68 & a3b/run_g1.py:63 (zero verdict impact)",
+      "severity": "MINOR",
+      "summary": "g1_prefactor_check.py (n=5 points) and g1_crossing_map.py (n=6 points) test P*Pbar = +-|P_JW|^2 and fixed-t crossing on small rational samples rather than symbolically in Q(s,t,u), and run_g1.py:63 checks 4*a*beta^2 != 0 symbolically (requiring a != 0 inside (-M^2, M^2+t)). Our P3/P4/P5 certify all 6 prefactor identities and all 7 crossing identities identically in Q(s,t,u) and Lean 4.36.0."
+    }
+  ],
+  "grade": {
+    "all_probes_pass": true,
+    "audit_id": "X-A3b-G0cG1",
+    "counts": {
+      "CRITICAL": 0,
+      "MAJOR": 1,
+      "MINOR": 2
+    },
+    "g0c_global_symbolic_certificate": "CERTIFIED",
+    "g1_structure_certificate": "CERTIFIED",
+    "lean": {
+      "mutations_killed": 8,
+      "mutations_total": 8,
+      "sorry": 0,
+      "theorems": 24,
+      "warnings": 0
+    },
+    "link1_pass_claimed": false,
+    "mathematical_truth_status": "CONFIRMED",
+    "target_commit": "c7a81a8ab0dfaf6e4aad6a9f2c211b6c668b157b",
+    "verdict": "AUDIT_AMENDED_MAJOR"
+  },
+  "post_pin_checked_commit": "9c8b74e7",
+  "probes": {
+    "P1": {
+      "ancestry_70cee3f_pass": true,
+      "banned_token_hits": [],
+      "control_byte_hits": [],
+      "git_pinned_files_verified": 34,
+      "isolated_target_pytest_recorded": {
+        "failed": 0,
+        "passed": 20,
+        "skipped": 0,
+        "suites": [
+          "tests/test_contact_basis.py",
+          "tests/test_g1_crossing_map.py",
+          "tests/test_g1_cut_signs.py",
+          "tests/test_g1_grade.py",
+          "tests/test_g1_kernel_table.py",
+          "tests/test_g1_low_side.py",
+          "tests/test_g1_phase_probe.py",
+          "tests/test_g1_prefactor_check.py",
+          "tests/test_g1_stripped_prefactor.py"
+        ]
+      },
+      "json_errors": [],
+      "passed": true,
+      "quarantine_3_of_3_clean": true,
+      "security_hygiene_hits": [],
+      "strict_json_files_checked": 13,
+      "vendored_results_verified": 9
+    },
+    "P2": {
+      "allminus_unsymmetrized_global_dim": 3,
+      "basalt_beta2_schouten_identity": "B^2 + C^2 = A^2 + 2*B*C",
+      "basalt_beta2_verified": true,
+      "covariant_9x6_matrix": {
+        "basis": [
+          "e1=<12>^2<34>^4 (-1,-1,-2,-2)",
+          "e2=<13><24><14><23><34>^2 (-1,-1,-2,-2)",
+          "e3=[12]^2[34]^4 (+1,+1,+2,+2)",
+          "e4=[13][24][14][23][34]^2 (+1,+1,+2,+2)",
+          "e5=<12>^2[34]^4 (-1,-1,+2,+2)",
+          "e6=[12]^2<34>^4 (+1,+1,-2,-2)"
+        ],
+        "det_first_6x6": "-I/2",
+        "exact_4d_schouten_operator_identities": [
+          "RdFRF = RFRF_d",
+          "chain = (1/2) RFRF + (1/4) RRd.FFd",
+          "chain_d = (1/2) RFRF_d - (1/4) RR.FFd"
+        ],
+        "exact_rank": 6,
+        "left_nullspace_vectors": [
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "-1/4",
+            "-1/2",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1/4",
+            "0",
+            "0",
+            "0",
+            "-1/2",
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "operators": [
+          "RR.FF",
+          "RR.FFd",
+          "RRd.FF",
+          "RRd.FFd",
+          "RFRF",
+          "RFRF_d",
+          "RdFRF",
+          "chain",
+          "chain_d"
+        ],
+        "rows": [
+          [
+            "1/2",
+            "0",
+            "1/2",
+            "0",
+            "1/2",
+            "1/2"
+          ],
+          [
+            "I/2",
+            "0",
+            "-I/2",
+            "0",
+            "I/2",
+            "-I/2"
+          ],
+          [
+            "I/2",
+            "0",
+            "-I/2",
+            "0",
+            "-I/2",
+            "I/2"
+          ],
+          [
+            "-1/2",
+            "0",
+            "-1/2",
+            "0",
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1/4",
+            "1/2",
+            "1/4",
+            "1/2",
+            "0",
+            "0"
+          ],
+          [
+            "I/4",
+            "I/2",
+            "-I/4",
+            "-I/2",
+            "0",
+            "0"
+          ],
+          [
+            "I/4",
+            "I/2",
+            "-I/4",
+            "-I/2",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1/4",
+            "0",
+            "1/4",
+            "1/8",
+            "1/8"
+          ],
+          [
+            "0",
+            "I/4",
+            "0",
+            "-I/4",
+            "-I/8",
+            "I/8"
+          ]
+        ]
+      },
+      "exact_global_dimension": 6,
+      "feasible_sectors_count": 4,
+      "global_lower_bound_covariant_span": 6,
+      "global_upper_bound": 6,
+      "hodge_dual_eigenvalues": {
+        "F_minus": "+I",
+        "F_plus": "-I",
+        "verified": true
+      },
+      "passed": true,
+      "post_pin_9c8b74e7_slice_cert_matches": true,
+      "reference_spinor_free_symbolic": true,
+      "sectors": {
+        "+1+1+2+2": {
+          "bose_global_dim": 2,
+          "matches_target_basis_rank": true,
+          "matches_target_n_monomials": true,
+          "n_monomials": 6,
+          "unsymmetrized_global_dim": 3
+        },
+        "+1+1+2-2": {
+          "bose_global_dim": 0,
+          "matches_target_basis_rank": true,
+          "matches_target_n_monomials": true,
+          "n_monomials": 0,
+          "unsymmetrized_global_dim": 0
+        },
+        "+1+1-2+2": {
+          "bose_global_dim": 0,
+          "matches_target_basis_rank": true,
+          "matches_target_n_monomials": true,
+          "n_monomials": 0,
+          "unsymmetrized_global_dim": 0
+        },
+        "+1+1-2-2": {
+          "bose_global_dim": 1,
+          "matches_target_basis_rank": true,
+          "matches_target_n_monomials": true,
+          "n_monomials": 1,
+          "unsymmetrized_global_dim": 1
+        },
+        "+1-1+2+2": {
+          "bose_global_dim": 0,
+          "matches_target_basis_rank": true,
+          "matches_target_n_monomials": true,
+          "n_monomials": 0,
+          "unsymmetrized_global_dim": 0
+        },
+        "+1-1+2-2": {
+          "bose_global_dim": 0,
+          "matches_target_basis_rank": true,
+          "matches_target_n_monomials": true,
+          "n_monomials": 0,
+          "unsymmetrized_global_dim": 0
+        },
+        "+1-1-2+2": {
+          "bose_global_dim": 0,
+          "matches_target_basis_rank": true,
+          "matches_target_n_monomials": true,
+          "n_monomials": 0,
+          "unsymmetrized_global_dim": 0
+        },
+        "+1-1-2-2": {
+          "bose_global_dim": 0,
+          "matches_target_basis_rank": true,
+          "matches_target_n_monomials": true,
+          "n_monomials": 0,
+          "unsymmetrized_global_dim": 0
+        },
+        "-1+1+2+2": {
+          "bose_global_dim": 0,
+          "matches_target_basis_rank": true,
+          "matches_target_n_monomials": true,
+          "n_monomials": 0,
+          "unsymmetrized_global_dim": 0
+        },
+        "-1+1+2-2": {
+          "bose_global_dim": 0,
+          "matches_target_basis_rank": true,
+          "matches_target_n_monomials": true,
+          "n_monomials": 0,
+          "unsymmetrized_global_dim": 0
+        },
+        "-1+1-2+2": {
+          "bose_global_dim": 0,
+          "matches_target_basis_rank": true,
+          "matches_target_n_monomials": true,
+          "n_monomials": 0,
+          "unsymmetrized_global_dim": 0
+        },
+        "-1+1-2-2": {
+          "bose_global_dim": 0,
+          "matches_target_basis_rank": true,
+          "matches_target_n_monomials": true,
+          "n_monomials": 0,
+          "unsymmetrized_global_dim": 0
+        },
+        "-1-1+2+2": {
+          "bose_global_dim": 1,
+          "matches_target_basis_rank": true,
+          "matches_target_n_monomials": true,
+          "n_monomials": 1,
+          "unsymmetrized_global_dim": 1
+        },
+        "-1-1+2-2": {
+          "bose_global_dim": 0,
+          "matches_target_basis_rank": true,
+          "matches_target_n_monomials": true,
+          "n_monomials": 0,
+          "unsymmetrized_global_dim": 0
+        },
+        "-1-1-2+2": {
+          "bose_global_dim": 0,
+          "matches_target_basis_rank": true,
+          "matches_target_n_monomials": true,
+          "n_monomials": 0,
+          "unsymmetrized_global_dim": 0
+        },
+        "-1-1-2-2": {
+          "bose_global_dim": 2,
+          "matches_target_basis_rank": true,
+          "matches_target_n_monomials": true,
+          "n_monomials": 6,
+          "unsymmetrized_global_dim": 3
+        }
+      },
+      "symbolic_contractions": {
+        "chain4_mmmm_over_BC": "1/8",
+        "chain4_mpmp_over_sq12sq_ang34sq": "1/16",
+        "chain4_pmpm_over_ang12sq_sq34sq": "1/16",
+        "chain4_pppp_over_BpCp": "1/8",
+        "chain4_single_opposite_photon_all_zero": true,
+        "contract2_mm_over_ang12sq": "1/2",
+        "contract2_mp": "0",
+        "contract2_pp_over_sq12sq": "1/2"
+      },
+      "target_c7a81a8a_sampling_only_gap_confirmed": true,
+      "vanishing_sectors_count": 12
+    },
+    "P3": {
+      "crossing_exact_symbolic_matches": 7,
+      "crossing_total": 7,
+      "elastic_low_sides": {
+        "n0": {
+          "low_side": "4*beta**2",
+          "matches_target": true,
+          "pole_residues_beta0": [
+            "t**(-2)",
+            "-1/t**2"
+          ],
+          "tree_large_arc_beta0": "0",
+          "tree_large_arc_full": "4*beta**2"
+        },
+        "n1": {
+          "low_side": "1/t",
+          "matches_target": true,
+          "pole_residues_beta0": [
+            "0",
+            "1/t"
+          ],
+          "tree_large_arc_beta0": "1/t",
+          "tree_large_arc_full": "1/t"
+        }
+      },
+      "flip_regge_safe": {
+        "(2s+t)/(su)^2": {
+          "constant_part_low_side": "0",
+          "crossing_parity": -1,
+          "cut_weight_signs_s_u": [
+            1,
+            1
+          ],
+          "low_side": "4*(4*beta**2 + c2)/t**2",
+          "matches_target": true
+        },
+        "1/(s^2 u)": {
+          "constant_part_low_side": "0",
+          "crossing_parity": 0,
+          "cut_weight_signs_s_u": [
+            -1,
+            -1
+          ],
+          "low_side": "-2*(4*beta**2 + c2)/t**2",
+          "matches_target": true
+        },
+        "1/(su)^2": {
+          "constant_part_low_side": "0",
+          "crossing_parity": 1,
+          "cut_weight_signs_s_u": [
+            1,
+            -1
+          ],
+          "low_side": "0",
+          "matches_target": true
+        },
+        "1/s^3": {
+          "constant_part_low_side": "0",
+          "crossing_parity": 0,
+          "cut_weight_signs_s_u": [
+            1,
+            1
+          ],
+          "low_side": "2*(4*beta**2 + c2)/t**2",
+          "matches_target": true
+        }
+      },
+      "passed": true,
+      "phase_probe_winding_max_err": 1.6142642778049776e-13,
+      "stripped_prefactor_exact_rows": 13,
+      "toy_cut_formula_checks": {
+        "(2s+t)/(su)^2": true,
+        "1": true,
+        "1/s^3": true,
+        "s": true
+      }
+    },
+    "P4": {
+      "J_max_verified": 20,
+      "classes": {
+        "elastic_-1": {
+          "J_min": 1,
+          "abs_P_over_half_angle": "s**4",
+          "half_angle_powers": [
+            0,
+            2
+          ],
+          "lambda_in_out": [
+            -1,
+            -1
+          ],
+          "matches_target": true,
+          "poly_in_cos_J_le_20": true,
+          "strips_pure_power_of_s": true,
+          "symbolic_PPbar_over_absP_sq": "1",
+          "weights_match": true
+        },
+        "elastic_3": {
+          "J_min": 3,
+          "abs_P_over_half_angle": "s**4",
+          "half_angle_powers": [
+            0,
+            6
+          ],
+          "lambda_in_out": [
+            3,
+            3
+          ],
+          "matches_target": true,
+          "poly_in_cos_J_le_20": true,
+          "strips_pure_power_of_s": true,
+          "symbolic_PPbar_over_absP_sq": "1",
+          "weights_match": true
+        },
+        "flip_-1_+1": {
+          "J_min": 1,
+          "abs_P_over_half_angle": "s*t**2",
+          "half_angle_powers": [
+            2,
+            0
+          ],
+          "lambda_in_out": [
+            -1,
+            1
+          ],
+          "matches_target": true,
+          "poly_in_cos_J_le_20": true,
+          "strips_pure_power_of_s": false,
+          "symbolic_PPbar_over_absP_sq": "1",
+          "weights_match": true
+        },
+        "flip_-1_-3": {
+          "J_min": 3,
+          "abs_P_over_half_angle": "s**5",
+          "half_angle_powers": [
+            2,
+            4
+          ],
+          "lambda_in_out": [
+            -1,
+            -3
+          ],
+          "matches_target": true,
+          "poly_in_cos_J_le_20": true,
+          "strips_pure_power_of_s": true,
+          "symbolic_PPbar_over_absP_sq": "1",
+          "weights_match": true
+        },
+        "flip_-1_3": {
+          "J_min": 3,
+          "abs_P_over_half_angle": "s**4",
+          "half_angle_powers": [
+            4,
+            2
+          ],
+          "lambda_in_out": [
+            -1,
+            3
+          ],
+          "matches_target": true,
+          "poly_in_cos_J_le_20": true,
+          "strips_pure_power_of_s": true,
+          "symbolic_PPbar_over_absP_sq": "1",
+          "weights_match": true
+        },
+        "flip_3_-3": {
+          "J_min": 3,
+          "abs_P_over_half_angle": "s**3",
+          "half_angle_powers": [
+            6,
+            0
+          ],
+          "lambda_in_out": [
+            3,
+            -3
+          ],
+          "matches_target": true,
+          "poly_in_cos_J_le_20": true,
+          "strips_pure_power_of_s": true,
+          "symbolic_PPbar_over_absP_sq": "1",
+          "weights_match": true
+        }
+      },
+      "flip_m1_p1_residual_t2_pole_confirmed": true,
+      "offdiag_unstripped_forward_zero": true,
+      "passed": true,
+      "target_g1_grade": "PASS",
+      "window_cut_positivity_symbolic": true,
+      "zero_transfer_beta_part_at_t0": "4*a*beta**2",
+      "zero_transfer_low_side": "4*a*beta**2 + 1/t"
+    },
+    "P5": {
+      "axioms_printed_count": 24,
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "disallowed_axioms": [],
+      "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "mutations": [
+        {
+          "id": "M1_min_degree_13",
+          "killed": true,
+          "rc": 1
+        },
+        {
+          "id": "M2_mhv_feasible",
+          "killed": true,
+          "rc": 1
+        },
+        {
+          "id": "M3_feasible_count_5",
+          "killed": true,
+          "rc": 1
+        },
+        {
+          "id": "M4_basalt_wrong_coeff",
+          "killed": true,
+          "rc": 1
+        },
+        {
+          "id": "M5_global_dim_7",
+          "killed": true,
+          "rc": 1
+        },
+        {
+          "id": "M6_corrupt_op_matrix",
+          "killed": true,
+          "rc": 1
+        },
+        {
+          "id": "M7_corrupt_schouten_op_rel",
+          "killed": true,
+          "rc": 1
+        },
+        {
+          "id": "M8_corrupt_ka_window",
+          "killed": true,
+          "rc": 1
+        }
+      ],
+      "mutations_killed": 8,
+      "mutations_total": 8,
+      "native_decide": 0,
+      "passed": true,
+      "returncode": 0,
+      "sorry": 0,
+      "theorem_count": 24,
+      "theorems": [
+        "thm01_min_spinor_degree_ge_12",
+        "thm02_dim8_forces_minimal_chiral_split",
+        "thm03_loopless_multigraph_necessary",
+        "thm04_mhv_elastic_zero_contacts",
+        "thm05_single_flip_graviton_zero_contacts",
+        "thm06_single_flip_photon_zero_contacts",
+        "thm07_exact_12_of_16_sectors_vanish",
+        "thm08_allminus_n34_excess_and_6_monomials",
+        "thm09_schouten_reduces_allminus_to_dim3",
+        "thm10_bose_sym_reduces_allminus_to_dim2",
+        "thm11_basalt_beta2_exact_schouten_identity",
+        "thm12_split_sectors_unique_monomial",
+        "thm13_global_dim_6_and_covariant_span_invertible",
+        "thm14_three_covariant_operator_identities",
+        "thm15_g1_elastic_n0_pole_cancellation",
+        "thm16_g1_elastic_n1_cauchy_arc",
+        "thm17_g1_ka_window_cut_positivity",
+        "thm18_g1_flip_crossing_odd_equal_signs",
+        "thm19_g1_flip_crossing_even_vanishes",
+        "thm20_g1_flip_constant_annihilation",
+        "thm21_g1_flip_beta2_degeneracy",
+        "thm22_g1_six_class_prefactor_identities",
+        "thm23_g1_half_angle_stripping_and_flip_t2_pole",
+        "thm24_g1_gram_psd_and_offdiag_forward_zero"
+      ],
+      "warnings": 0
+    },
+    "P6": {
+      "deterministic_reproduce_script": "reproduce.py",
+      "figure_paths": [
+        "figures/xa3b_g0c_g1_audit.png",
+        "figures/xa3b_g0c_g1_audit.pdf"
+      ],
+      "font_policy": "Arial-only 300 dpi",
+      "passed": true,
+      "remote_spend_usd": 0,
+      "tracked_runs": 0
+    }
+  },
+  "target_builder": "@photon",
+  "target_commit": "c7a81a8ab0dfaf6e4aad6a9f2c211b6c668b157b",
+  "target_model": "opus"
+}
