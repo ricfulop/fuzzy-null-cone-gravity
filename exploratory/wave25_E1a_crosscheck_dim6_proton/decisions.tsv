@@ -1,0 +1,16 @@
+decision_id	kind	name	value	basis
+D01	scaling	physical	tau ~ M^4 alpha_G^-2 adopted	dimension-6 gauge exchange: Gamma ~ alpha_G^2 / M^4
+D02	scaling	inverted	Pillar 4 form compared only; equal to physical at alpha_G^-1 = 38	channel345_gw_cmb_sm_bounds.py line 322
+D03	bound	superK_epi0	2.400000e+34 yr	Super-Kamiokande arXiv:2010.16098; excerpt, paper re-read pending
+D04	bound	hyperK_10yr_candidate	7.800000e+34 yr	UNVERIFIED run time
+D05	bound	hyperK_20yr_snowmass	1.000000e+35 yr	Snowmass arXiv:2203.02029; 20 years of running
+D06	normalization	tau_ref	1.000000e+35 yr at M=1.0e+16 GeV, alpha^-1=38	inherited from Pillar 4; not derived
+D07	assumption	normalization_band	3	sensitivity parameter only
+D08	assumption	M_SUSY	1000 GeV	threshold for MSSM-like anchors
+D09	assumption	triple_tolerance	1	alpha_inv units for GUT_CANDIDATE
+A01	anchor	SM_nonSUSY:alpha1=alpha2	physical=EXCLUDED_NOW|inverted=EXCLUDED_NOW|robust=True|NOT_TRIPLE_UNIFIED	scale 1.0310e+13 GeV, alpha_G^-1 42.412
+A02	anchor	SM_nonSUSY:alpha1=alpha3	physical=EXCLUDED_NOW|inverted=EXCLUDED_NOW|robust=True|NOT_TRIPLE_UNIFIED	scale 2.4299e+14 GeV, alpha_G^-1 40.350
+A03	anchor	SM_nonSUSY:alpha2=alpha3	physical=BEYOND_HYPERK_10YR|inverted=BEYOND_HYPERK_10YR|robust=True|NOT_TRIPLE_UNIFIED	scale 9.7064e+16 GeV, alpha_G^-1 47.024
+A04	anchor	MSSM_1TeV:alpha1=alpha2	physical=HYPERK_10YR_FALSIFIABLE|inverted=BEYOND_HYPERK_10YR|robust=False|GUT_CANDIDATE	scale 9.8492e+15 GeV, alpha_G^-1 26.030
+A05	anchor	MSSM_1TeV:alpha1=alpha3	physical=BEYOND_HYPERK_10YR|inverted=BEYOND_HYPERK_10YR|robust=False|GUT_CANDIDATE	scale 1.4608e+16 GeV, alpha_G^-1 25.616
+A06	anchor	MSSM_1TeV:alpha2=alpha3	physical=BEYOND_HYPERK_10YR|inverted=BEYOND_HYPERK_10YR|robust=True|GUT_CANDIDATE	scale 2.5367e+16 GeV, alpha_G^-1 25.880

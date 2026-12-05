@@ -1,0 +1,99 @@
+{
+  "schema": "wave25-e1a-crosscheck-design-gate-v1",
+  "lane": "Lane E1a cross-check: independent verifier of the dimension-6 p -> e+ pi0 corridor (builder: swift-cobalt)",
+  "question": "Under the physical dimension-6 scaling tau proportional to M_X^4 alpha_G^-2, does any one-loop unification anchor change its survival class relative to the inverted Wave 10 Pillar 4 form tau proportional to (38/alpha_G^-1)^2, and is that class robust to the normalization band?",
+  "scope": {
+    "channel": "p -> e+ pi0",
+    "operator": "dimension-6 gauge-boson (X,Y) exchange at tree level",
+    "excluded": [
+      "dimension-5 triplet exchange",
+      "RPV p -> nubar K+",
+      "two-loop running and threshold effects beyond the stated one-loop threshold",
+      "lattice recomputation of the hadronic matrix element and renormalization factor"
+    ]
+  },
+  "inputs": {
+    "tau_superK_yr": {
+      "value": 2.4e34,
+      "role": "lower bound on the partial lifetime tau/B(p -> e+ pi0), 90% CL, compared with the partial lifetime 1/Gamma(p -> e+ pi0)",
+      "source": "Super-Kamiokande, arXiv:2010.16098 (A. Takenaka et al.), enlarged fiducial volume, 450 kton-yr",
+      "status": "value taken from a search excerpt on 2026-12-04; to be re-read in the paper"
+    },
+    "tau_hyperK_10yr_candidate_yr": {
+      "value": 7.8e34,
+      "role": "projected 90% CL sensitivity for p -> e+ pi0",
+      "source": "value quoted by a 2020 accelerator-neutrino oscillation paper, per a search excerpt. The search also listed arXiv:2002.04890 (Three-flavour oscillations with accelerator neutrino beams), which was not opened. Hyper-K design report arXiv:1805.04163 not yet read.",
+      "status": "UNVERIFIED: the run time behind this number is not confirmed as 10 years"
+    },
+    "tau_hyperK_20yr_snowmass_yr": {
+      "value": 1.0e35,
+      "role": "projected reach for p -> e+ pi0",
+      "source": "Snowmass white paper arXiv:2203.02029 as excerpted by a search: about 1e35 yr from 20 years of running",
+      "status": "20-year figure, not 10-year; the Pillar 4 label '~10 yr' for 1e35 yr is therefore suspect"
+    },
+    "tau_ref": {
+      "value": 1.0e35,
+      "M_ref_GeV": 1.0e16,
+      "alpha_G_inv_ref": 38.0,
+      "source": "inherited normalization: exploratory/wave10_pillar4_experimental_predictions/channel345_gw_cmb_sm_bounds.py lines 320-322",
+      "status": "inherited, NOT independently derived (open limit)"
+    },
+    "M_Z_GeV": {
+      "value": 91.1876,
+      "source": "standard Z-boson mass",
+      "status": "standard input"
+    },
+    "alpha_inv_at_MZ": {
+      "alpha1": 59.020,
+      "alpha2": 29.585,
+      "alpha3": 8.475,
+      "source": "inherited from exploratory/wave10_pillar4_experimental_predictions/report.md (Pati-Salam row, one-loop inputs)",
+      "status": "inherited; GUT-normalized alpha1"
+    },
+    "b_SM": {
+      "b1": 4.1,
+      "b2": -3.1666666666666665,
+      "b3": -7.0,
+      "source": "standard one-loop Standard Model coefficients, GUT-normalized U(1)_Y",
+      "status": "standard"
+    },
+    "b_MSSM": {
+      "b1": 6.6,
+      "b2": 1.0,
+      "b3": -3.0,
+      "source": "standard one-loop MSSM coefficients, GUT-normalized U(1)_Y",
+      "status": "standard"
+    },
+    "M_SUSY_GeV": {
+      "value": 1000.0,
+      "source": "assumed SUSY threshold for the MSSM-like anchors",
+      "status": "ASSUMED"
+    },
+    "normalization_band_factor": {
+      "value": 3.0,
+      "source": "assumed sensitivity band on tau for verdict robustness",
+      "status": "ASSUMED sensitivity parameter, NOT a measured uncertainty"
+    }
+  },
+  "decision_rules": {
+    "scaling_physical": "tau = tau_ref * (M_X / M_ref)^4 * (alpha_G^-1 / alpha_ref^-1)^2 (from Gamma proportional to alpha_G^2 / M_X^4)",
+    "scaling_inverted": "tau = tau_ref * (M_X / M_ref)^4 * (alpha_ref^-1 / alpha_G^-1)^2 (Pillar 4 form, compared only)",
+    "classes": {
+      "EXCLUDED_NOW": "tau < tau_superK",
+      "HYPERK_10YR_FALSIFIABLE": "tau_superK <= tau < tau_hyperK_10yr_candidate",
+      "BEYOND_HYPERK_10YR": "tau >= tau_hyperK_10yr_candidate"
+    },
+    "robust": "a class is ROBUST when it is identical at tau / normalization_band_factor and at tau * normalization_band_factor",
+    "triple_tolerance_alpha_inv": 1.0,
+    "triple_status": "GUT_CANDIDATE when the third coupling, run to the meeting scale, differs from alpha_G^-1 by less than triple_tolerance_alpha_inv; otherwise NOT_TRIPLE_UNIFIED"
+  },
+  "flags": {
+    "FLAG_SCALING": "an anchor whose class differs between the physical and the inverted scaling",
+    "FLAG_NORMALIZATION": "an anchor whose class is not ROBUST across the band"
+  },
+  "outputs": ["verification.json", "decisions.tsv", "report.md"],
+  "kill_criteria": [
+    "If the physical and inverted scalings agree on every anchor class, the scaling finding has no verdict impact; it is still recorded.",
+    "If an input cannot be traced to a source, its verdict is reported as HOLD and never as PASS."
+  ]
+}
