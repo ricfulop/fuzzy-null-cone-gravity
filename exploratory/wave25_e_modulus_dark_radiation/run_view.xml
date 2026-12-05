@@ -1,0 +1,8 @@
+<signal name="max_relaxation" label="Maximum branching-ceiling relaxation factor" digits="6" />
+<signal name="materially_shifted_rows" label="Rows with more than 10% relaxation" digits="0" />
+<signal name="max_branching_step_disagreement" label="Largest branch ceiling step disagreement" digits="10" better="lower" />
+<signal name="max_branching_tail_disagreement" label="Largest branch ceiling tail disagreement" digits="10" better="lower" />
+<view headline="max_relaxation materially_shifted_rows">
+  <stats of="max_relaxation materially_shifted_rows max_branching_step_disagreement max_branching_tail_disagreement" />
+  <chart phase="integrate" y="max_relaxation" />
+</view>
