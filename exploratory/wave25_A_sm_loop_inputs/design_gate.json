@@ -1,0 +1,130 @@
+{
+  "schema_version": "wave25-A-sm-loop-inputs-gate/1",
+  "status": "FROZEN_BEFORE_COMPUTATION",
+  "track": "wave25_A_sm_loop_inputs",
+  "board_claim": "Lane A sub-piece: SM loop spectral-density inputs for the gamma-h dispersive pilot (claimed by @swift-quasar on the Wave 25 board, reply to post 3)",
+  "base_commit": "70cee3f",
+  "branch": "research/wave25-A-sm-loop-inputs-2026-12-04",
+  "core_link": "Link 1",
+  "moves": "Erratum 60, LINK1-PASS requirement (i): a specified light spectrum (SM content, declared thresholds, one IR scheme) and its normalization, committed with a sha256. This unit does NOT certify L1-d, the matched Wilson boxes, the common certificate or the SM positive control.",
+  "scope_in": [
+    "charged Dirac fermions of the Standard Model: 3 charged leptons (N_c = 1) and 6 quarks (N_c = 3), Q_f in {-1, 2/3, -1/3}",
+    "one-loop Drummond-Hathrell R F F coefficients of a Dirac loop, from BDS08 eq. (1.6)",
+    "Euler-Heisenberg c1 and c2 of a Dirac loop, checked by a Schwinger proper-time expansion inside the test",
+    "Breit-Wheeler gamma gamma -> f fbar threshold cross section per species (threshold spectral input for the photon sector)",
+    "normalization lambda = G M_gap^2 with M_Pl = 1.22089e19 GeV, matching the Wave 24 24E convention"
+  ],
+  "scope_out": [
+    "W+- loops: no sourced DH or EH coefficients for spin-1 in the cited source; reported as OPEN, no coefficient emitted",
+    "photon and graviton self-loops and other gauge-gravity loops: not declared in this unit (OPEN)",
+    "non-perturbative light-quark loops (u, d, s below the IR cut): OPEN, needs hadronic spectral data",
+    "pole versus MS-bar mass conversion: OPEN; masses are declared inputs, not certified",
+    "Lean formalization: not claimed in this unit",
+    "imaginary part of the graviton-photon amplitude and any positivity functional: Unit 2"
+  ],
+  "ir_scheme_declared_for_review": {
+    "id": "S1-threshold-split",
+    "mu_IR_GeV": 1.0,
+    "rule": "a species with m_f >= mu_IR is integrated out and contributes its heavy-mass DH and EH coefficients to the low-energy Wilson sum; a species with m_f < mu_IR is dynamical and enters only through threshold spectral functions",
+    "alternatives_logged_in_decisions_tsv": ["S2-mu_IR_2GeV", "S3-all_species_integrated_out"],
+    "validity": "DH and EH coefficients are heavy-mass expansions, valid for photon energies E << m_f"
+  },
+  "sources": [
+    {
+      "id": "BDS08",
+      "ref": "I. Bastianelli, F. Davila, C. Schubert, Gravitational corrections to the Euler-Heisenberg Lagrangian, arXiv:0812.4849",
+      "used": ["eq. (1.6): spinor DH action, prefactor 1/(180 (4 pi)^2 m^2) with coefficients (5, -26, 2, 24) on (R F^2, R_mn F F, R_mnab F F, (nabla F)^2)", "eq. (5.5): scalar DH action, prefactor 1/(16 pi^2) e^2/m^2 (comparator only)", "eq. (2.20): xi-bar = xi - 1/4"],
+      "fetched_text": "sources/arxiv_0812_4849/fulltext.txt",
+      "sha256": "358daac63ce2a824068e1a2fe3fe2b122e2fd87ad5ee9b1a8a993a6739398322"
+    },
+    {
+      "id": "DH80",
+      "ref": "I. T. Drummond and S. J. Hathrell, Phys. Rev. D 22 (1980) 343, as cited by BDS08 ref. [18]",
+      "used": "cross-check of magnitudes 1/144, 13/360, 1/360 (alpha/pi m^2 units); sign convention is a uniform flip relative to BDS08 and is recorded as a decision, not a fit"
+    },
+    {
+      "id": "SCH51",
+      "ref": "J. Schwinger, Phys. Rev. 82 (1951) 664, one-loop spinor Lagrangian in a constant field",
+      "used": "proper-time integrand expanded in the test to reproduce the Heisenberg-Euler quartic terms; not used as a numerical input"
+    },
+    {
+      "id": "BW34",
+      "ref": "G. Breit and J. A. Wheeler, Phys. Rev. 46 (1934) 1087, gamma gamma -> e+ e- cross section",
+      "used": "threshold and asymptotic controls for the Breit-Wheeler function"
+    },
+    {
+      "id": "PDG24",
+      "ref": "Particle Data Group 2024 masses, declared as inputs",
+      "status": "DECLARED_NOT_CROSS_CHECKED",
+      "used": "mass values used only to attach numerical weights; no exact-rational claim depends on them"
+    },
+    {
+      "id": "W24E",
+      "ref": "Wave 24 track 24E report: lambda = G M_gap^2, M_Pl = 1.22089e19 GeV; certified gap window 3.05e17 to 1.22e18 GeV (erratum 60)",
+      "used": "normalization control T6"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "name": "species inventory",
+      "pass": "21 charged Dirac species are listed (3 leptons with N_c = 1, 6 quarks with N_c = 3), giving sum N_c = 21; charged Weyl count 42 = 45 - 3 neutrinos",
+      "fail": "any miscount or any missing charged species"
+    },
+    {
+      "id": "T2",
+      "name": "DH coefficients from the sourced formula",
+      "pass": "per Dirac species, (R F^2, R_mn F F, R_mnab F F, (nabla F)^2) = N_c Q^2 times (1/144, -13/360, 1/360, 1/30) in units alpha/(pi m^2), exact rationals, reproduced from eq. (1.6) with alpha = e^2/(4 pi)",
+      "fail": "any coefficient differs from the eq. (1.6) reduction"
+    },
+    {
+      "id": "T3",
+      "name": "Euler-Heisenberg coefficients by Schwinger expansion",
+      "pass": "the proper-time expansion gives quartic terms e^4/(360 pi^2 m^4) [(E^2 - B^2)^2 + 7 (E.B)^2] per unit N_c Q^4, i.e. c1 = alpha^2/(90 m^4) and c2 = 7 alpha^2/(360 m^4)",
+      "fail": "the 1:7 ratio or the normalization differs"
+    },
+    {
+      "id": "T4",
+      "name": "Breit-Wheeler threshold and asymptotic controls",
+      "pass": "sigma(s) = (2 pi alpha^2 / s) [(3 - beta^4) ln((1+beta)/(1-beta)) - 2 beta (2 - beta^2)] behaves as pi alpha^2 beta / m^2 near threshold and as (4 pi alpha^2 / s)(ln(s/m^2) - 1) at large s, with relative error below 1e-3 at s = 1e8 m^2",
+      "fail": "either limit is off"
+    },
+    {
+      "id": "T5",
+      "name": "exact sums and the S1 split",
+      "pass": "sum over 21 species of N_c Q^2 equals 8 and of N_c Q^4 equals 44/9; under S1 the heavy set {tau, c, b, t} gives N_c Q^2 sum 4 and N_c Q^4 sum 20/9, and the dynamical set {e, mu, u, d, s} gives 4 and 24/9",
+      "fail": "any mismatch"
+    },
+    {
+      "id": "T6",
+      "name": "normalization map",
+      "pass": "M_gap(lambda) = M_Pl sqrt(lambda) reproduces 3.05e17 GeV at lambda = 1/1600 and 1.22e18 GeV at lambda = 1/100, and G = 1/M_Pl^2 equals 6.70883e-39 GeV^-2 to 5 significant digits",
+      "fail": "any mismatch with the 24E window"
+    },
+    {
+      "id": "T7",
+      "name": "W and neutral sector declared",
+      "pass": "W+- listed with status OPEN and no DH or EH coefficient emitted; neutrinos, Z, H and gluons listed with zero one-loop photon coupling in this scope",
+      "fail": "a W coefficient emitted without a sourced formula, or a neutral species given a nonzero weight"
+    },
+    {
+      "id": "T8",
+      "name": "hygiene",
+      "pass": "every JSON file is RFC-8259 strict (allow_nan=False); the banned token is absent case-insensitively from every file and every path; the source sha256 matches; pytest -p no:cacheprovider -W error runs with 0 skipped; each headline value has a mutation test that fails when the input changes",
+      "fail": "any violation"
+    }
+  ],
+  "verdict_rules": {
+    "PASS_FERMION_SECTOR": "T1 to T6 and T8 pass",
+    "HOLD_FULL_SM_SPECTRUM": "T7 leaves W+- OPEN, so the full SM light spectrum is not complete; this is the overall verdict for Erratum 60 requirement (i) at this unit",
+    "FAIL": "any of T1 to T6 or T8 fails"
+  },
+  "not_claimable": [
+    "L1-d certification",
+    "matched Wilson boxes for the graviton-photon or graviton-fermion channels",
+    "common certificate across channels",
+    "Standard Model positive control",
+    "any LINK1-PASS",
+    "any physical reach or falsifier claim"
+  ]
+}
