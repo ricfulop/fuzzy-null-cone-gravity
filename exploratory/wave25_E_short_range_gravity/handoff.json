@@ -1,0 +1,59 @@
+{
+  "control_verdicts": {
+    "circle_boundary": "NO_EXCLUSION_FROM_THIS_RULE",
+    "circle_screen": "PUBLISHED_LEADING_MODE_EXCLUSION_ONLY",
+    "full_tower": "TEMPLATE_CHECK_REQUIRED",
+    "geometry_only": "TEMPLATE_CHECK_REQUIRED",
+    "outside_yukawa_window": "NO_EXCLUSION_FROM_THIS_RULE",
+    "weaker_coupling": "NO_EXCLUSION_FROM_THIS_RULE",
+    "yukawa_boundary_overlap": "NO_EXCLUSION_FROM_THIS_RULE",
+    "yukawa_exclusion": "PUBLISHED_SINGLE_YUKAWA_EXCLUSION"
+  },
+  "design_gate_sha256": "1045e127023f3096c732d9b4552e9c7a341b3630ceb72c92e558643b02f935f0",
+  "flat_circle_first_shell": {
+    "alpha": [
+      8,
+      3
+    ],
+    "mass_crossing_mev": 6.577566013333,
+    "radius_strictly_above_um": 30,
+    "use_upper_um_exclusive": 52
+  },
+  "new_prospective_conditional_tests": 0,
+  "point_source_diagnostics": {
+    "max_arc_half_width_over_radius_for_alpha_at_least_one": 0.911738290968,
+    "max_radius_um_for_target": 17.699149083861,
+    "separation_um": 52,
+    "tail_ratios": [
+      {
+        "potential_tail_over_first": 0.214615879664,
+        "radial_force_tail_over_first": 0.379922519718,
+        "radius_um": 30
+      },
+      {
+        "potential_tail_over_first": 0.35131497884,
+        "radial_force_tail_over_first": 0.623791072066,
+        "radius_um": 38.6
+      },
+      {
+        "potential_tail_over_first": 0.581976706869,
+        "radial_force_tail_over_first": 1.042313503973,
+        "radius_um": 52
+      }
+    ],
+    "target_force_tail_over_first": 0.1
+  },
+  "published_confidence_percent": 95,
+  "published_sources": {
+    "kapner_2007": "https://arxiv.org/pdf/hep-ph/0611184",
+    "lee_2020": "https://arxiv.org/pdf/2002.11761"
+  },
+  "schema_version": 1,
+  "single_yukawa": {
+    "alpha_at_least": 1,
+    "lambda_strictly_above_um": 38.6,
+    "mass_crossing_mev": 5.112097937824,
+    "use_upper_um_inclusive": 100
+  },
+  "vacuum_level_gate5_credit": false
+}
