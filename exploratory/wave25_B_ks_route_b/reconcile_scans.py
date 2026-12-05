@@ -275,31 +275,51 @@ def _b1b_window(census: dict, b1_count: dict, summary: dict) -> dict:
     }
 
 
-def _b1b_bridge(bridge: dict, handoff: dict) -> dict:
-    """Prism's SL(4,Z) bridge to pulsar's #1101 champion, checked from the target side (board #1121).
+def _transpose(matrix: list) -> list:
+    """The transpose: the primal lattice's pullback along a row map of the dual lattice is by U^T."""
+    return [list(col) for col in zip(*matrix)]
 
-    The row map is v_target = v_source @ U. The source polytope's vertices are in no pinned input, so the bridge is confirmed
-    only as far as its determinant, its target record and the exact round trip. The vertices it implies for the
-    source are listed for pulsar to compare with its own list.
+
+def _pairing_holds(primal: list, dual: list, primal_map: list, dual_map: list) -> bool:
+    """Whether <w, v> is unchanged on every pair once w and v are pulled back by primal_map and dual_map (exact)."""
+    return all(sum(a * b for a, b in zip(w, v))
+               == sum(a * b for a, b in zip(_vec_mat(w, primal_map), _vec_mat(v, dual_map)))
+               for w in primal for v in dual)
+
+
+def _b1b_bridge(bridge: dict, handoff: dict) -> dict:
+    """Prism's SL(4,Z) bridge to pulsar's #1101 champion, checked from the target side (boards #1121 and #1308).
+
+    The row map on the dual lattice M is v_target = v_source @ U, so the source's dual vertices are v_target @ U^-1.
+    The primal lattice N is paired with M, so its pullback is w_source = w_target @ U^T, not @ U^-1: only the transpose
+    leaves every pairing <w, v> unchanged. The source polytope's vertices are in no pinned input. Pulsar posted them on
+    #1308, and the tests compare the implied lists with that post, which this file does not pin.
     """
     matrix = bridge["sl4z_matrix_U"]
+    transpose = _transpose(matrix)
     det = _det(matrix)
     inverse = _inverse(matrix)
+    inverse_t = None if inverse is None else _inverse(transpose)
     target_id = bridge["target_b1b_polytope_id"]
     target = next((c for c in handoff["candidates"] if c["polytope_id"] == target_id), None)
     p2 = bridge["p2_mark_b2_schema_v2"]
     names_74_4 = sorted(c["polytope_id"] for c in handoff["candidates"] if rb._int(c["h11"]) == 74)
     agrees = False
-    implied = None
+    implied_dual = None
+    implied_primal = None
+    pairing = False
     round_trip = False
     if target is not None:
         agrees = (all(rb._int(p2[k]) == rb._int(target[k]) for k in ("h11", "h21", "h21_plus", "h21_minus", "h11_minus"))
                   and rb._frac(p2["L_budget"]) == rb._frac(target["L_budget"])
                   and p2["dual_vertices_M"] == target["dual_vertices_M"])
         if inverse is not None:
-            vertices = target["primal_vertices"]
-            implied = [_vec_mat(v, inverse) for v in vertices]
-            round_trip = all(_vec_mat(w, matrix) == v for w, v in zip(implied, vertices))
+            dual, primal = target["dual_vertices_M"], target["primal_vertices"]
+            implied_dual = [_vec_mat(v, inverse) for v in dual]
+            implied_primal = [_vec_mat(w, transpose) for w in primal]
+            pairing = _pairing_holds(primal, dual, transpose, inverse)
+            round_trip = (all(_vec_mat(vs, matrix) == v for vs, v in zip(implied_dual, dual))
+                          and all(_vec_mat(ws, inverse_t) == w for ws, w in zip(implied_primal, primal)))
     source = bridge["source_b2_id"]
     return {
         "schema_version": bridge["schema_version"],
@@ -319,9 +339,13 @@ def _b1b_bridge(bridge: dict, handoff: dict) -> dict:
         "source_is_pulsar_1101_id": source == PULSAR_B1101_ID,
         "source_id_in_pinned_b1b_handoff": source in json.dumps(handoff),
         "source_id_in_pinned_b2_inputs": _in_file(rb.INPUT, source) or _in_file(rb.HANDOFF, source),
-        "implied_source_primal_vertices": None if implied is None else [[str(x) for x in w] for w in implied],
+        "primal_pullback": "w_target @ U^T",
+        "dual_pullback": "v_target @ U^-1",
+        "implied_source_dual_vertices": None if implied_dual is None else [[str(x) for x in v] for v in implied_dual],
+        "implied_source_primal_vertices": None if implied_primal is None else [[str(x) for x in w] for w in implied_primal],
+        "pairing_invariant_holds": pairing,
         "round_trip_holds": round_trip,
-        "not_checked": "pulsar's own vertex list, which no pinned input carries",
+        "not_checked": "the source's own vertices and fan (implied here; pulsar's #1308 post is compared in the tests only)",
     }
 
 

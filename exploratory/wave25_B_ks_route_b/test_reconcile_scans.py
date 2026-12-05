@@ -407,10 +407,44 @@ def test_b1b_sl4z_bridge_is_unimodular_and_lands_on_ks_74_4_04():
     assert bridge["target_record_agrees"] is True and bridge["target_mark_identity_holds"] is True
     assert bridge["names_74_4_match_bridge"] is True
     assert bridge["U_inverse"] == [["1", "0", "0", "0"], ["0", "1", "0", "0"], ["1", "1", "1", "1"], ["1", "1", "1", "2"]]
-    assert bridge["round_trip_holds"] is True
-    assert bridge["implied_source_primal_vertices"][0] == ["-3", "-3", "-2", "-3"]
+    assert bridge["round_trip_holds"] is True and bridge["pairing_invariant_holds"] is True
+    assert bridge["implied_source_primal_vertices"][0] == ["-1", "-1", "1", "0"]  # w @ U^T, not w @ U^-1
     assert bridge["source_is_pulsar_1101_id"] is True
     assert bridge["source_id_in_pinned_b1b_handoff"] is False and bridge["source_id_in_pinned_b2_inputs"] is False
+
+
+# Pulsar's source vertices as posted on board #1308 for ks_h74_4_83725afcb6a8. They are transcribed here, not pinned.
+PULSAR_1308_SOURCE_DUAL = [(-5, -3, -1, -2), (-4, -2, -1, 0), (0, 0, 1, 0), (0, 1, 0, 0), (1, 0, 0, 0), (1, 1, 1, 1),
+                           (1, 1, 1, 2)]
+PULSAR_1308_SOURCE_PRIMAL = [(-1, -1, -1, 2), (-1, -1, -1, 5), (-1, -1, 1, 0), (-1, -1, 7, -3), (-1, -1, 7, 1),
+                             (-1, 1, -1, 0), (-1, 3, -1, -1), (1, -1, -1, 0)]
+
+
+def _as_int_tuples(rows: list) -> list:
+    return sorted(tuple(int(x) for x in row) for row in rows)
+
+
+def test_b1b_bridge_pullbacks_reproduce_pulsar_1308_source_lists():
+    bridge = rc.build()["b1b"]["bridge"]
+    assert _as_int_tuples(bridge["implied_source_dual_vertices"]) == sorted(PULSAR_1308_SOURCE_DUAL)
+    assert _as_int_tuples(bridge["implied_source_primal_vertices"]) == sorted(PULSAR_1308_SOURCE_PRIMAL)
+    assert (bridge["primal_pullback"], bridge["dual_pullback"]) == ("w_target @ U^T", "v_target @ U^-1")
+
+
+def test_b1b_bridge_pairing_holds_only_under_the_transpose_pullback():
+    target = next(c for c in rc.read_b1b_handoff()["candidates"] if c["polytope_id"] == "KS_74_4_04")
+    u = rc.read_b1b_bridge()["sl4z_matrix_U"]
+    primal, dual = target["primal_vertices"], target["dual_vertices_M"]
+    assert rc._pairing_holds(primal, dual, rc._transpose(u), rc._inverse(u)) is True
+    assert rc._pairing_holds(primal, dual, rc._inverse(u), rc._inverse(u)) is False
+    assert rc.build()["b1b"]["bridge"]["pairing_invariant_holds"] is True
+
+
+def test_mutation_a_primal_pullback_by_u_inverse_breaks_the_pairing(monkeypatch):
+    monkeypatch.setattr(rc, "_transpose", lambda m: rc._inverse(m))  # the wrong convention, run through the bridge code
+    block = rc.build()["b1b"]["bridge"]
+    assert block["pairing_invariant_holds"] is False
+    assert block["implied_source_primal_vertices"][0] == ["-3", "-3", "-2", "-3"]
 
 
 def test_mutation_a_b1b_L_breaks_the_identity():
