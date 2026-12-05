@@ -20,12 +20,16 @@ class PhaseControl:
         right = math.exp(-((phase + self.shift) ** 2) / (2 * self.variance))
         return (left + right) / 2
 
-    def envelope(self, lower, upper):
-        peaks = [min(upper, max(lower, center)) for center in (-self.shift, self.shift)]
-        return sum(
-            math.exp(-((peak - center) ** 2) / (2 * self.variance))
-            for peak, center in zip(peaks, (-self.shift, self.shift))
-        ) / 2
+    def tilted_envelope(self, center, width, slope):
+        lower, upper = center - width / 2, center + width / 2
+        maxima = []
+        for mean in (-self.shift, self.shift):
+            peak = min(upper, max(lower, mean - self.variance * slope / width))
+            exponent = -((peak - mean) ** 2) / (2 * self.variance)
+            exponent -= slope * (peak - center) / width
+            maxima.append(math.exp(exponent))
+        # The maximum of the mixture is bounded by the sum of component maxima.
+        return math.fsum(maxima) / 2 * (1 + 1e-12)
 
     @property
     def truth(self):
@@ -37,8 +41,7 @@ class PhaseControl:
 
 
 def tilted_samples(control, center, width, slope, count, rng):
-    envelope = control.envelope(center - width / 2, center + width / 2)
-    envelope *= math.exp(abs(slope) / 2)
+    envelope = control.tilted_envelope(center, width, slope)
     samples = []
     for proposals in range(1, 32 * count + 1):
         offset = rng.random() - 0.5

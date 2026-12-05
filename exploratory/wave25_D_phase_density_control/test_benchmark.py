@@ -43,3 +43,22 @@ def test_restricted_sampler_cancels_gaussian_tilt():
     assert all(-0.5 <= value <= 0.5 for value in samples)
     assert abs(math.fsum(samples) / len(samples)) < 0.015
     assert proposals > len(samples)
+
+
+def test_tilted_tail_window_has_efficient_rejection_bound():
+    control = PhaseControl("tail", 1.25, 0.0)
+    center, width = 8.65, 0.5
+    slope = -width * center / control.variance
+    samples, proposals = tilted_samples(control, center, width, slope, 1000, random.Random(31))
+    assert len(samples) == 1000
+    assert proposals < 1100
+
+
+@pytest.mark.parametrize("slope", [-2.5, 0.0, 2.5])
+def test_mixture_envelope_dominates_tilted_density(slope):
+    control = PhaseControl("mixture", 8.0, 2.3)
+    center, width = 6.0, 0.5
+    bound = control.tilted_envelope(center, width, slope)
+    for index in range(101):
+        u = index / 100 - 0.5
+        assert control.density(center + width * u) * math.exp(-slope * u) <= bound
