@@ -145,8 +145,33 @@ theorem reflection_paired_im_zero (xs : List (Int × Int)) :
     simp only [pairedImSum, Int.mul_neg, Int.add_right_neg, ih, Int.zero_add]
 
 theorem d3_budget_sum_within_cap :
-    300 + 600 + 2100 + 600 ≤ 3600 := by
+    180 + 300 + 240 + 2880 ≤ 3600 := by
   omega
+
+/-- Real-subspace invariance for real-Pfaffian sectors (e.g., SU(2) and SU(3)):
+    if a coordinate (xr, xi) starts real (xi = 0) and the holomorphic gradient
+    on R^D is real (gi = 0), then a flow update z' = z + dt * alpha * conj(g)
+    keeps xi' = xi - dt * alpha * gi = 0 identically for every step. -/
+def realStepIm (xi dt alpha gi : Int) : Int :=
+  xi + dt * (alpha * (-gi))
+
+theorem real_subspace_flow_invariant (dt alpha : Int) :
+    realStepIm 0 dt alpha 0 = 0 := by
+  unfold realStepIm
+  omega
+
+/-- Multi-step induction: starting on R^D with real gradients at every step
+    forces the imaginary coordinate to remain identically zero after k steps. -/
+def multiStepIm (xi : Int) : List (Int × Int × Int) → Int
+  | [] => xi
+  | (dt, alpha, gi) :: rest => multiStepIm (realStepIm xi dt alpha gi) rest
+
+theorem real_subspace_multistep_invariant (steps : List (Int × Int)) :
+    multiStepIm 0 (steps.map (fun p => (p.1, p.2, 0))) = 0 := by
+  induction steps with
+  | nil => rfl
+  | cons hd tl ih =>
+    simp only [List.map, multiStepIm, real_subspace_flow_invariant, ih]
 
 end Wave25D3
 
@@ -159,3 +184,5 @@ end Wave25D3
 #print axioms Wave25D3.regulated_velocity_strict_bound
 #print axioms Wave25D3.reflection_paired_im_zero
 #print axioms Wave25D3.d3_budget_sum_within_cap
+#print axioms Wave25D3.real_subspace_flow_invariant
+#print axioms Wave25D3.real_subspace_multistep_invariant

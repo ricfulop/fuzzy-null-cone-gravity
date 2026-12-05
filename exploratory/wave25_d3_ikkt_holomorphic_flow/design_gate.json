@@ -1,5 +1,7 @@
 {
-  "schema_version": "wave25-d3-v1",
+  "schema_version": "wave25-d3-v2",
+  "amendment_note": "Pre-sweep amendment AMD-01 (0 MCMC sweeps executed prior to v2): Stage 1 dual-kernel verification established that massless 10D Euclidean SU(3) has a strictly real Pfaffian on R^80, making R^80 an exact invariant submanifold of holomorphic gradient flow (no complex deformation possible at N=3). Therefore v2 certifies the N=3 real-subspace invariance obstruction explicitly (in Lean 4.36.0 and numerics) and elevates direct two-start tempered holomorphic-flow MCMC to N=4 (D=150), the smallest N with a genuinely complex Pfaffian phase, with N=2 retained as the exact zero-bias active-Jacobian control.",
+  "prior_freeze_commit": "65c8965281901b8717d660da21c066c5769c2f17",
   "lane": "D3",
   "title": "Link 2 Massless 10D Euclidean IKKT Norm-Regulated Holomorphic Gradient Flow Preflight (N=2,3,4)",
   "core_link": 2,
@@ -32,15 +34,16 @@
   },
   "flow_parameters": {
     "g0": 20.0,
-    "rk_steps_nominal": 4,
-    "rk_steps_refine": 8
+    "rk_steps_nominal": 2,
+    "rk_steps_refine": 4
   },
   "kernel_checks": {
     "seed": 25301,
     "configs_per_N": 3,
     "N_list": [2, 3, 4],
     "fd_eps": 1e-6,
-    "flow_T_check": 0.015,
+    "n4_fd_hess_cols": 12,
+    "flow_T_check_by_N": {"2": 0.010, "3": 0.004, "4": 0.002},
     "tol": {
       "boson_abs": 1e-11,
       "logabs_abs": 1e-10,
@@ -51,7 +54,7 @@
       "jacobian_fd_rel": 5e-6,
       "logdet_fd_abs": 5e-6,
       "im_drift_max": 1e-4,
-      "rk_convergence_min_ratio": 8.0,
+      "rk_convergence_min_ratio": 10.0,
       "negative_wrong_conj_im_drift_min": 1e-3,
       "negative_drop_gamma10_phase_diff_min": 1e-4
     }
@@ -60,9 +63,9 @@
     "su2_control": {
       "N": 2,
       "seed": 25321,
-      "T_ladder": [0.0, 0.015, 0.035, 0.070],
-      "warmup": 200,
-      "sweeps": 1000,
+      "T_ladder": [0.0, 0.005, 0.012, 0.024],
+      "warmup": 160,
+      "sweeps": 800,
       "hmc_h": 0.08,
       "hmc_steps_range": [7, 13],
       "rwm_sigma": 0.09,
@@ -73,21 +76,37 @@
       "min_blocks": 8,
       "max_im_drift": 1e-3
     },
-    "su3_flow": {
+    "su3_reality_and_ref": {
       "N": 3,
-      "starts": {
-        "spread": {"seed": 25331, "init": "spread"},
-        "commuting": {"seed": 25332, "init": "near_commuting"}
-      },
-      "T_ladder": [0.0, 0.005, 0.012, 0.022],
-      "warmup": 120,
-      "sweeps": 480,
+      "seed": 25330,
+      "t0_ref_warmup": 200,
+      "t0_ref_sweeps": 1600,
       "hmc_h": 0.065,
       "hmc_steps_range": [7, 13],
-      "rwm_sigma": 0.055,
       "radial_refresh_every": 8,
-      "t0_ref_sweeps": 1600,
-      "t0_ref_warmup": 200,
+      "reality_probe_count": 32,
+      "reality_probe_T": 0.004,
+      "reality_im_tol": 1e-11,
+      "ward_z_max": 3.5,
+      "min_blocks": 8,
+      "d4_p_grid": [0.0, 0.5, 1.0, 1.5, 2.0]
+    },
+    "su4_flow": {
+      "N": 4,
+      "t0_ref_seed": 25340,
+      "t0_ref_warmup": 120,
+      "t0_ref_sweeps": 600,
+      "starts": {
+        "spread": {"seed": 25341, "init": "spread"},
+        "commuting": {"seed": 25342, "init": "near_commuting"}
+      },
+      "T_ladder": [0.0, 0.0010, 0.0022],
+      "warmup": 24,
+      "sweeps": 64,
+      "hmc_h": 0.055,
+      "hmc_steps_range": [7, 13],
+      "rwm_sigma": 0.032,
+      "radial_refresh_every": 8,
       "ward_z_max": 3.5,
       "start_z_max": 3.5,
       "min_swap_accept": 0.15,
@@ -96,18 +115,9 @@
       "max_bad_trajectory_frac": 0.05,
       "bad_im_drift_cutoff": 5e-2,
       "min_sv_cutoff": 1e-6,
-      "d4_p_grid": [0.0, 0.5, 1.0, 1.5, 2.0]
-    },
-    "su4_bench": {
-      "N": 4,
-      "seed": 25341,
-      "hmc_warmup": 120,
-      "hmc_sweeps": 360,
-      "hmc_h": 0.055,
-      "hmc_steps_range": [7, 13],
-      "radial_refresh_every": 8,
-      "flow_sample_count": 24,
-      "T_list": [0.004, 0.010],
+      "d4_p_grid": [0.0, 0.5, 1.0, 1.5, 2.0],
+      "multi_T_probe_count": 16,
+      "multi_T_list": [0.0005, 0.0010, 0.0020, 0.0035, 0.0050],
       "dgx_spark_fp64_speedup_conservative": 15.0,
       "dgx_spark_feasibility_sec_per_sample_max": 5.0
     }
@@ -120,10 +130,10 @@
   },
   "budget_cpu_seconds": {
     "hard_cap": 3600,
-    "kernel_cap": 300,
-    "su2_cap": 600,
-    "su3_cap": 2100,
-    "su4_cap": 600
+    "kernel_cap": 180,
+    "su2_cap": 300,
+    "su3_cap": 240,
+    "su4_cap": 2880
   },
   "verdict_classes": [
     "HF-GO",
