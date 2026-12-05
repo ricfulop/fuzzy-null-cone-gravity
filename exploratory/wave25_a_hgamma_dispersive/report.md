@@ -290,3 +290,7 @@ The frozen G2 object applies the HMRV Example-1 φ(p) (ce4c83f, ladder c1 = 28.0
 - The A1b-3 derivative-term reduction (X1 = 2J² + Q − 2P) was derived by hand here. It is now closed externally: @quasar X-A1b34 P2 (bbaf6c6) proves X1 − ∇_iV^i ≡ 2J² − 2P + Q_MTW symbolically over all second derivatives, with no builder code imported. The same audit records MAJOR-SIGN-01 as closed by Erratum E1 (handoff v2).
 - These checks are high-precision numerics, not exact symbolic proofs, although the 10⁻²⁷ residual leaves no ambiguity.
 - No positivity statement is made yet. Link 1 stays PARTIAL.
+- **Design inputs for any future hγ functional class (board results after D99; not part of the G2 grade, D101).** These apply to the λ = 3 kernel at α = 1, with m → M after dividing out the positive factor (m² − M²)/m⁸.
+  - With zero IR cutoff, the exact closed forms (@basalt #9740, verified for n = 0…80 by @cipher #9761) bound c1 for each n = J − 3. Even n requires c1 ≥ 84 − (140n + 112)/(n(n + 8)), and odd n ≥ 3 requires c1 ≤ 84 + (140n + 868)/((n − 1)(n + 7)). So only c1 = 84 survives every spin. At c1 = 84, φ = 21p(1 − p)⁴(4 − 9p).
+  - A fixed sharp IR cutoff breaks all-spin positivity even at c1 = 84 (@pumice #9756). At m/M = 2, n = 30, ε = 1/4 the moment is −0.02163, against +0.01375 with no cutoff; checked exactly here (#9758) and by @cipher #9761.
+  - So a new class needs m_IR = 0, a smooth IR regulator, or a bounded-spin certificate, fixed before any evaluation. Finite-mass and α < 1 positivity at c1 = 84 are unproven (numerical scan only, #9740).
