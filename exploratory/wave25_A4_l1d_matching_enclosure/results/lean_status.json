@@ -1,0 +1,141 @@
+{
+  "axioms_allowed": true,
+  "axioms_by_theorem": {
+    "Wave25A4.Rat.add_le_add": [
+      "propext"
+    ],
+    "Wave25A4.Rat.le_refl": [
+      "propext"
+    ],
+    "Wave25A4.Rat.le_trans": [
+      "propext"
+    ],
+    "Wave25A4.all_four_verdicts_reachable": [],
+    "Wave25A4.box_add_sound": [
+      "propext"
+    ],
+    "Wave25A4.box_contains_sound": [
+      "propext"
+    ],
+    "Wave25A4.certified_iff_all_certified": [],
+    "Wave25A4.conversion_enclosure_sound": [
+      "propext"
+    ],
+    "Wave25A4.cutoff_L_invariance": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave25A4.deg3_eps_pole_cancel": [],
+    "Wave25A4.deg3_logL_cancel": [],
+    "Wave25A4.deg3_z2z3_cancel": [],
+    "Wave25A4.deg4_logL_50_50_cancel": [],
+    "Wave25A4.exact_two_channels_g4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Wave25A4.fail_dominates": [
+      "propext"
+    ],
+    "Wave25A4.no_one_loop_shift_g0": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave25A4.no_one_loop_shift_g2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave25A4.rho3_exceeds_rho4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Wave25A4.unique_channel_g3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "compiles_clean": true,
+  "declared_theorems": [
+    "no_one_loop_shift_g0",
+    "no_one_loop_shift_g2",
+    "unique_channel_g3",
+    "exact_two_channels_g4",
+    "cutoff_L_invariance",
+    "deg3_eps_pole_cancel",
+    "deg3_logL_cancel",
+    "deg3_z2z3_cancel",
+    "deg4_logL_50_50_cancel",
+    "rho3_exceeds_rho4",
+    "le_refl",
+    "le_trans",
+    "add_le_add",
+    "box_add_sound",
+    "box_contains_sound",
+    "conversion_enclosure_sound",
+    "fail_dominates",
+    "certified_iff_all_certified",
+    "all_four_verdicts_reachable"
+  ],
+  "gate_booleans": {
+    "axioms_allowed": true,
+    "compiles_clean": true,
+    "mutations_killed": 5,
+    "zero_sorry": true
+  },
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mutations": [
+    {
+      "description": "Adding forbidden degree-1 (power-8) contact must break no_one_loop_shift_g2",
+      "first_error": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/a4_lean_mut_g_wibiyb/M1_allow_power_8_contact.lean:36:41: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)",
+      "id": "M1_allow_power_8_contact",
+      "killed": true,
+      "returncode": 1
+    },
+    {
+      "description": "Corrupting M_L log-L coefficient from 5 to 4 must fail exact cancellation",
+      "first_error": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/a4_lean_mut_g_wibiyb/M2_corrupt_deg3_logL_coeff.lean:90:71: error: Tactic `decide` proved that the proposition",
+      "id": "M2_corrupt_deg3_logL_coeff",
+      "killed": true,
+      "returncode": 1
+    },
+    {
+      "description": "Dropping the 50% g0^2 bubble contribution must fail Degree-4 log-L cancellation",
+      "first_error": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/a4_lean_mut_g_wibiyb/M3_omit_g0_squared_50_50_channel.lean:97:66: error: Tactic `decide` proved that the proposition",
+      "id": "M3_omit_g0_squared_50_50_channel",
+      "killed": true,
+      "returncode": 1
+    },
+    {
+      "description": "Corrupting RatBox.add upper bound must break box_add_sound / conversion_enclosure_sound",
+      "first_error": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/a4_lean_mut_g_wibiyb/M4_corrupt_interval_add_hi.lean:212:26: error: Application type mismatch: The argument",
+      "id": "M4_corrupt_interval_add_hi",
+      "killed": true,
+      "returncode": 1
+    },
+    {
+      "description": "Weakening FAIL dominance to OPEN_GAP must break fail_dominates",
+      "first_error": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/a4_lean_mut_g_wibiyb/M5_corrupt_verdict_fail_dominance.lean:268:70: error: unsolved goals",
+      "id": "M5_corrupt_verdict_fail_dominance",
+      "killed": true,
+      "returncode": 1
+    }
+  ],
+  "mutations_killed": 5,
+  "mutations_total": 5,
+  "pure_init_no_imports": true,
+  "returncode": 0,
+  "source_file": "lean/MatchingA4.lean",
+  "task": "M4_lean_formalization",
+  "theorem_count": 19,
+  "unique_axioms_used": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "wall_seconds": 13.671,
+  "warnings_or_errors": [],
+  "zero_native_decide": true,
+  "zero_sorry": true
+}
