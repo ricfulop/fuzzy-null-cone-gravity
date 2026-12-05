@@ -8,6 +8,7 @@ import mpmath as mp
 
 import eh_map
 import reproduce
+import strict_json  # noqa: E402  (src on sys.path via conftest)
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULT = os.path.join(HERE, "results", "a1_treekit_checks.json")
@@ -50,8 +51,8 @@ def test_graviton_pole_normalisation_matches_hmrv():
 
 def test_serialized_and_tamper():
     with open(RESULT) as f:
-        data = json.load(f)
-    fresh = json.loads(json.dumps(reproduce.build()["a1b_eh_control"], sort_keys=True))
+        data = strict_json.load(f)
+    fresh = strict_json.loads(json.dumps(reproduce.build()["a1b_eh_control"], sort_keys=True))
     assert data["a1b_eh_control"] == fresh
     bad = copy.deepcopy(data)
     bad["a1b_eh_control"]["spinor"]["ghat2_units_alpha2_over_M4_M_eq_2m"] = "11/45"

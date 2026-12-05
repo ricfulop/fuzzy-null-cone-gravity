@@ -8,6 +8,7 @@ import os
 import pytest
 
 import compton_feynman as C
+import strict_json  # noqa: E402  (src on sys.path via conftest)
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = (0.7, 2.0, 1.3)
@@ -49,7 +50,7 @@ def test_flip_closed_form_live_and_sign_mutation():
 
 def test_serialized_scan():
     with open(os.path.join(HERE, "results", "a3b_g0b_pre.json")) as f:
-        d = json.load(f, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)))
+        d = strict_json.load(f)
     assert len(d["rows"]) == 32  # 16 helicity configs x 2 channels
     assert d["gauge_xi_3p7_max_rel_err_A1_A2"] < 1e-12 and d["quadratic_in_beta_max_rel_residual"] < 1e-12
     lin = {tuple(x) for x in d["linear_beta_lambda_pairs"]["ghgh"]}
@@ -75,7 +76,7 @@ def test_relabel_separates_gghh_like_helicity_states():
     import relabel_g0b_pre as R
     live = R.build()
     with open(os.path.join(HERE, "results", "a3b_g0b_pre_labels.json")) as f:
-        stored = json.load(f, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)))
+        stored = strict_json.load(f)
     assert stored == live
     with open(os.path.join(HERE, "results", "a3b_g0b_pre.json"), "rb") as f:
         assert stored["source_sha256"] == hashlib.sha256(f.read()).hexdigest()

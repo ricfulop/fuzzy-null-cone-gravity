@@ -4,18 +4,14 @@ import os
 import random
 
 import contact_basis as CB
+import strict_json  # noqa: E402  (src on sys.path via conftest)
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def _strict(path):
-    def no_dup(pairs):
-        keys = [k for k, _ in pairs]
-        if len(keys) != len(set(keys)):
-            raise ValueError("duplicate key")
-        return dict(pairs)
     with open(path) as f:
-        return json.load(f, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)), object_pairs_hook=no_dup)
+        return strict_json.load(f)
 
 
 def _grade(d):

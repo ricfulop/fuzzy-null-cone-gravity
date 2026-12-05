@@ -15,24 +15,22 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 
 import sympy as sp
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = os.path.join(HERE, "results")
+sys.path.insert(0, os.path.join(HERE, "src"))
+import strict_json  # noqa: E402
 
 
 def _load(name):
     with open(os.path.join(R, name)) as f:
-        return json.load(f, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)),
-                         object_pairs_hook=_no_dup)
+        return strict_json.load(f)
 
 
-def _no_dup(pairs):
-    keys = [k for k, _ in pairs]
-    if len(keys) != len(set(keys)):
-        raise ValueError("duplicate key")
-    return dict(pairs)
+_no_dup = strict_json.no_dup  # kept for tests/test_g1_grade.py (D49); one implementation (D52)
 
 
 def evidence():

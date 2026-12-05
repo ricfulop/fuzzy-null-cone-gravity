@@ -9,8 +9,11 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(HERE, "src"))
+import strict_json  # noqa: E402
 SRC = os.path.join(HERE, "results", "a3b_g0b_pre.json")
 TOL = 1e-10
 
@@ -18,7 +21,7 @@ TOL = 1e-10
 def build():
     with open(SRC, "rb") as f:
         raw = f.read()
-    d = json.loads(raw)
+    d = strict_json.loads(raw)
     rows = []
     for r in d["rows"]:
         lam = r["lam_phys"]

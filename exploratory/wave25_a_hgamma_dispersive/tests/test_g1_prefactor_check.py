@@ -6,11 +6,12 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "a3b"))
 import g1_prefactor_check as G  # noqa: E402
+import strict_json  # noqa: E402  (src on sys.path via conftest)
 
 
 def test_live_equals_serialized():
     with open(os.path.join(HERE, "results", "a3b_g1_prefactor_check.json")) as f:
-        stored = json.load(f, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)))
+        stored = strict_json.load(f)
     live = G.build()
     assert stored == live and live["all_pass"] is True and len(live["classes"]) == 6
 

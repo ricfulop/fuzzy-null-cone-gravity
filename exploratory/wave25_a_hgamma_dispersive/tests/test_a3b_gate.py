@@ -9,13 +9,14 @@ import pytest
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "a3b"))
 import verdict as V  # noqa: E402
+import strict_json  # noqa: E402  (src on sys.path via conftest)
 
 GATE = os.path.join(HERE, "a3b", "design_gate.json")
 
 
 def _strict(path):
     with open(path) as f:
-        return json.load(f, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)))
+        return strict_json.load(f)
 
 
 def test_gate_strict_and_complete():

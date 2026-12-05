@@ -2,6 +2,7 @@
 import copy
 import json
 import os
+import strict_json  # noqa: E402  (src on sys.path via conftest)
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXPECT = {  # (order, phase at phi = 0 in degrees, phi winding = lambda_in)
@@ -14,7 +15,7 @@ EXPECT = {  # (order, phase at phi = 0 in degrees, phi winding = lambda_in)
 
 def _load():
     with open(os.path.join(HERE, "results", "a3b_g1_phase_probe.json")) as f:
-        return json.load(f, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)))
+        return strict_json.load(f)
 
 
 def grade(d):

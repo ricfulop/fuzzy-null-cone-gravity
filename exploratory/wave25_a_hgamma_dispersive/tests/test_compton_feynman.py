@@ -6,6 +6,7 @@ import os
 import pytest
 
 import compton_feynman as C
+import strict_json  # noqa: E402  (src on sys.path via conftest)
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULT = os.path.join(HERE, "results", "a3b_g0a.json")
@@ -36,13 +37,8 @@ def test_mutation_dropping_a_diagram_detected(monkeypatch, attr):
 
 
 def _strict(path):
-    def no_dup(pairs):
-        keys = [k for k, _ in pairs]
-        if len(keys) != len(set(keys)):
-            raise ValueError("duplicate key")
-        return dict(pairs)
     with open(path) as f:
-        return json.load(f, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)), object_pairs_hook=no_dup)
+        return strict_json.load(f)
 
 
 def _grade_from():

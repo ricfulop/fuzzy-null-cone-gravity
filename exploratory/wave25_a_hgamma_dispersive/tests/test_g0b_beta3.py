@@ -12,13 +12,14 @@ sys.path.insert(0, os.path.join(HERE, "src"))
 sys.path.insert(0, os.path.join(HERE, "a3b"))
 import beta3_mp as B  # noqa: E402
 import g0b_beta3 as G  # noqa: E402
+import strict_json  # noqa: E402  (src on sys.path via conftest)
 
 
 def test_record_passes_and_matches_disk():
     d = G.build()
     assert d["pass"] is True
     with open(os.path.join(HERE, "results", "a3b_g0b_beta3.json")) as f:
-        disk = json.load(f)
+        disk = strict_json.load(f)
     assert disk["pass"] is True and disk["kit_normalized_beta_3pt"] == d["kit_normalized_beta_3pt"]
 
 

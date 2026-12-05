@@ -8,6 +8,7 @@ import sympy as sp
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "a3b"))
 import g1_low_side as L  # noqa: E402
+import strict_json  # noqa: E402  (src on sys.path via conftest)
 
 NS = {"beta": L.beta, "s": L.s, "t": L.t}
 
@@ -18,7 +19,7 @@ def _expr(x):
 
 def test_live_equals_serialized_and_values():
     with open(os.path.join(HERE, "results", "a3b_g1_low_side.json")) as f:
-        stored = json.load(f, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)))
+        stored = strict_json.load(f)
     live = L.build()
     assert stored == live
     r = live["sum_rules"]

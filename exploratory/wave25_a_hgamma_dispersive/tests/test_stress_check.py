@@ -5,6 +5,7 @@ import os
 
 import reproduce
 import stress_check as S
+import strict_json  # noqa: E402  (src on sys.path via conftest)
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULT = os.path.join(HERE, "results", "a1_treekit_checks.json")
@@ -31,8 +32,8 @@ def test_mutation_wrong_sign_maxwell_tensor(monkeypatch):
 
 def test_serialized_and_tamper():
     with open(RESULT) as f:
-        data = json.load(f)
-    fresh = json.loads(json.dumps(reproduce.build()["a3a2_stress_tensor_check"], sort_keys=True))
+        data = strict_json.load(f)
+    fresh = strict_json.loads(json.dumps(reproduce.build()["a3a2_stress_tensor_check"], sort_keys=True))
     assert data["a3a2_stress_tensor_check"] == fresh
     bad = copy.deepcopy(data)
     bad["a3a2_stress_tensor_check"]["summary"]["n_points"] = 47

@@ -10,6 +10,7 @@ import pytest
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "src"))
 import compton_feynman as C  # noqa: E402
+import strict_json  # noqa: E402  (src on sys.path via conftest)
 
 AMD = os.path.join(HERE, "a3b", "design_gate_amendment_01.json")
 SP = ("g", "h", "g", "h")
@@ -17,7 +18,7 @@ SP = ("g", "h", "g", "h")
 
 def _strict(path):
     with open(path) as f:
-        return json.load(f, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)))
+        return strict_json.load(f)
 
 
 def _sha(rel):

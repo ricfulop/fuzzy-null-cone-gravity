@@ -6,11 +6,12 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "a3b"))
 import g1_crossing_map as X  # noqa: E402
+import strict_json  # noqa: E402  (src on sys.path via conftest)
 
 
 def test_live_equals_serialized_and_closed():
     with open(os.path.join(HERE, "results", "a3b_g1_crossing_map.json")) as f:
-        stored = json.load(f, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)))
+        stored = strict_json.load(f)
     live = X.build()
     assert stored == live and live["all_closed"] is True and len(live["rows"]) == 7
     pairs = {(tuple(r["lambda_in_out"]), tuple(r["crossed_lambda_in_out"])) for r in live["rows"]}

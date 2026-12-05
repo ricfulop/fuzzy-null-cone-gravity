@@ -9,6 +9,7 @@ import pytest
 
 import heat_kernel_dh as H
 import reproduce
+import strict_json  # noqa: E402  (src on sys.path via conftest)
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULT = os.path.join(HERE, "results", "a1_treekit_checks.json")
@@ -76,8 +77,8 @@ def test_mutation_reduction_detected(monkeypatch):
 
 def test_serialized_and_tamper(built):
     with open(RESULT) as f:
-        data = json.load(f)
-    fresh = json.loads(json.dumps(built, sort_keys=True))
+        data = strict_json.load(f)
+    fresh = strict_json.loads(json.dumps(built, sort_keys=True))
     assert data["a1b3_heat_kernel_dh"] == fresh
     bad = copy.deepcopy(data)
     bad["a1b3_heat_kernel_dh"]["dirac"]["Q"] = "-1/720"

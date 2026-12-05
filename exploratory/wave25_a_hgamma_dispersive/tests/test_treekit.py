@@ -9,6 +9,7 @@ import pytest
 import checks
 import reproduce
 import treekit as T
+import strict_json  # noqa: E402  (src on sys.path via conftest)
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULT = os.path.join(HERE, "results", "a1_treekit_checks.json")
@@ -19,7 +20,7 @@ def _strict_load(path):
     def bad(x):
         raise ValueError(f"non-RFC-8259 constant {x}")
     with open(path) as f:
-        return json.load(f, parse_constant=bad)
+        return strict_json.load(f)
 
 
 @pytest.fixture(scope="module")
@@ -43,7 +44,7 @@ def test_forward_limit_universal_attraction(fresh):
 
 
 def test_serialized_matches_recompute(fresh):
-    assert _strict_load(RESULT) == json.loads(json.dumps(fresh, sort_keys=True))
+    assert _strict_load(RESULT) == strict_json.loads(json.dumps(fresh, sort_keys=True))
 
 
 @pytest.mark.parametrize("path", [("factorization", "n_nonzero_amplitudes"),
@@ -53,7 +54,7 @@ def test_handoff_tamper_detected(fresh, path):
     data = copy.deepcopy(_strict_load(RESULT))
     v = data[path[0]][path[1]]
     data[path[0]][path[1]] = ([v[0] * -1.0, v[1]] if isinstance(v, list) else v * 2 + 1)
-    assert data != json.loads(json.dumps(fresh, sort_keys=True))
+    assert data != strict_json.loads(json.dumps(fresh, sort_keys=True))
 
 
 def test_mutation_compton_sign_breaks_checks():
@@ -118,7 +119,7 @@ def test_a3a_fermion_forward_uniform_phase(fresh):
 def test_a3a_tamper_detected(fresh):
     data = copy.deepcopy(_strict_load(RESULT))
     data["a3a_fermion"]["factorization"]["n_nonzero_amplitudes"] = 47
-    assert data != json.loads(json.dumps(fresh, sort_keys=True))
+    assert data != strict_json.loads(json.dumps(fresh, sort_keys=True))
 
 
 def test_a3a_mutation_antimhv_sign(monkeypatch):
