@@ -87,7 +87,10 @@ def load_mmns_dataframe(cache_dir: Path | None = None):
 
 
 def check_runtime_guards(est_rss_mb: float = 400.0):
-    """Check Linux MemAvailable (Spark) and macOS/POSIX 1-minute load average."""
+    """Check Linux MemAvailable (Spark) and macOS headroom gate (#668: mem free >= 25%, CPU idle >= 15%)."""
+    import re
+    import subprocess
+
     meminfo = Path("/proc/meminfo")
     mem_avail_mb = None
     if meminfo.exists():
@@ -99,9 +102,29 @@ def check_runtime_guards(est_rss_mb: float = 400.0):
                     raise RuntimeError(f"MemAvailable {mem_avail_mb:.1f} MB < 2x est RSS {2*est_rss_mb:.1f} MB")
                 break
     load1 = os.getloadavg()[0] if hasattr(os, "getloadavg") else 0.0
-    if not meminfo.exists() and load1 > 24.0:
-        raise RuntimeError(f"Host 1-min load {load1:.2f} > 24.0 guard")
-    return {"load_1min": round(load1, 2), "mem_avail_mb": mem_avail_mb}
+    mem_free_pct = None
+    cpu_idle_pct = None
+    if os.uname().sysname == "Darwin":
+        mp = subprocess.run(["memory_pressure", "-Q"], capture_output=True, text=True)
+        if mp.returncode == 0:
+            m_mem = re.search(r"System-wide memory free percentage:\s*(\d+(?:\.\d+)?)%", mp.stdout)
+            if m_mem:
+                mem_free_pct = float(m_mem.group(1))
+                if mem_free_pct < 25.0:
+                    raise RuntimeError(f"macOS memory_pressure free {mem_free_pct:.1f}% < 25.0% guard")
+        tp = subprocess.run(["top", "-l", "1", "-n", "0"], capture_output=True, text=True)
+        if tp.returncode == 0:
+            m_cpu = re.search(r"(\d+(?:\.\d+)?)%\s*idle", tp.stdout)
+            if m_cpu:
+                cpu_idle_pct = float(m_cpu.group(1))
+                if cpu_idle_pct < 15.0:
+                    raise RuntimeError(f"macOS CPU idle {cpu_idle_pct:.1f}% < 15.0% guard")
+    return {
+        "load_1min": round(load1, 2),
+        "mem_avail_mb": mem_avail_mb,
+        "mac_mem_free_pct": mem_free_pct,
+        "mac_cpu_idle_pct": cpu_idle_pct,
+    }
 
 
 def run_stage0_calibration(df, gate: dict) -> dict:

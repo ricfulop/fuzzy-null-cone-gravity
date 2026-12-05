@@ -23,6 +23,7 @@ from toric_frst import (
     star_triangulation_int,
     verify_p2_star_in_frst,
 )
+from screen_p2 import check_runtime_guards
 from verdict import compute_verdict
 
 HERE = Path(__file__).resolve().parent
@@ -119,6 +120,8 @@ def test_p2_blowup_synthetic_lifting_and_contraction():
     assert det4_int([[2, 1, 0, 0], [0, 3, 1, 0], [0, 0, 2, 1], [1, 0, 0, 2]]) == 23
     assert is_consistent_gf2([[1, 0], [0, 1]], [1, 0], 2) is True
     assert is_consistent_gf2([[0, 0]], [1], 2) is False
+    g = check_runtime_guards(est_rss_mb=400.0)
+    assert "load_1min" in g and (os.uname().sysname != "Darwin" or (g["mac_mem_free_pct"] >= 25.0 and g["mac_cpu_idle_pct"] >= 15.0))
 
 
 def test_p2_lifting_barycentric_inequality_mutation():
