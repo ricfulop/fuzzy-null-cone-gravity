@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "note": "Exact quotes read by the verifier through the alphaXiv text extraction on 2026-12-04. Locators are arXiv pages of the extraction. Quotes are copied, not paraphrased.",
+  "sources": {
+    "Lee2020": {
+      "citation": "J. G. Lee, E. G. Adelberger, T. S. Cook, S. M. Fleischer, B. R. Heckel, New Test of the Gravitational 1/r^2 Law at Separations down to 52 um, PRL 124, 101101 (2020), arXiv:2002.11761",
+      "quotes": {
+        "abstract": "limiting with 95% confidence any gravitational-strength Yukawa interactions to ranges < 38.6 um.",
+        "conclusion_lambda": "We find that any gravitational-strength Yukawa interaction must have lambda < 38.6 um. This implies that the dilaton or heavy graviton mass, and the radion unification mass must be greater than 5.1 meV and 7.1 TeV, respectively, and that the largest extra dimension must have a toroidal radius less than 30 um.",
+        "separations": "We took data at separations between 52 um and 3.0 mm.",
+        "lambda_grid": "We then tested for a single additional Yukawa term by finding the constraints on alpha for 66 assumed values of lambda between 5 um and 9 mm",
+        "geometric_scope": "is a reasonable approximation for the effects of extra dimensions as long as the minimum separation attained in the experiment is greater than the size of the largest extra dimension[8].",
+        "ref29": "Wen-Hai Tan ... Phys. Rev. Lett. 124, 051310 (2020). Compare the 2026 review below, which gives PRL 124, 051301."
+      }
+    },
+    "Kapner2007": {
+      "citation": "D. J. Kapner et al., Tests of the Gravitational Inverse-Square Law below the Dark-Energy Length Scale, PRL 98, 021101 (2007), arXiv:hep-ph/0611184",
+      "quotes": {
+        "abstract": "We find with 95% confidence that the inverse-square law holds (|alpha| <= 1) down to a length scale lambda = 56 um and that an extra dimension must have a size R <= 44 um.",
+        "single_dimension": "A single extra dimension with R <~ s_min would give a signal corresponding to a Yukawa interaction with alpha = 8/3 and lambda = R [9], leading to a 95%-confidence upper bound of R <= 44 um."
+      }
+    },
+    "AHN2003": {
+      "citation": "E. G. Adelberger, B. R. Heckel, A. E. Nelson, Tests of the Gravitational Inverse-Square Law, Ann. Rev. Nucl. Part. Sci. 53, 77 (2003), arXiv:hep-ph/0307284. Cited by Lee2020 as ref [2] for the largest-extra-dimension bound.",
+      "quotes": {
+        "torus_multiplicity": "For n new dimensions compactified on a flat torus, with the same radius R* for each dimension, the lowest-lying KK mode has multiplicity 2n and Compton wavelength R*. ... giving alpha = 8n/3 and lambda = R*. A factor of 4/3 occurs in alpha because a massive spin-2 particle has five polarization states, and the longitudinal mode does not decouple from a nonrelativistic source.",
+        "largest_single_dimension": "More interesting and general is the upper limit placed on the size of the largest single extra dimension, assuming all other extra dimensions are significantly smaller. For toroidal compactification, this corresponds to the largest lambda consistent with alpha = 8/3, leading to an upper limit R* <= 155 um. Other compactification schemes necessarily give somewhat different limits.",
+        "page_note": "Quoted passages are from the arXiv extraction pages 15-16 and 45 of the review."
+      }
+    },
+    "Murata2026": {
+      "citation": "J. Murata, T. Fujiie, S. Suzuki, Short-Range Tests of the Gravitational Inverse-Square Law, arXiv:2605.18212v2 (2026). Secondary source, used only for the HUST citation and its parameters.",
+      "quotes": {
+        "ref8": "W.H. Tan, et al., Improvement for Testing the Gravitational Inverse-Square Law at the Submillimeter Range. Phys. Rev. Lett. 124, 051301 (2020).",
+        "hust_gap": "Their most recent result [8], shown in Fig. 8, utilized a gap distance of d = 210 um.",
+        "hust_power_law": "Under this consistent parameter space, the HUST limit is at 11 um and the LHC limit is at 4 um. (Power-law transition scale Lambda for n = 2, not an alpha = 1 Yukawa crossing.)"
+      }
+    }
+  },
+  "claim_verdicts_from_text": {
+    "C01": {"verdict": "VERIFIED", "evidence": ["Lee2020:abstract", "Lee2020:conclusion_lambda"]},
+    "C02": {"verdict": "VERIFIED", "evidence": ["Lee2020:conclusion_lambda (toroidal radius less than 30 um; number verified, alpha of that model is C07c)"]},
+    "C03": {"verdict": "VERIFIED", "evidence": ["Kapner2007:single_dimension", "Kapner2007:abstract"]},
+    "C04": {"verdict": "INCONCLUSIVE", "evidence": ["Primary PRL 124, 051301 is not returned by the alphaXiv index (two discovery queries). Murata2026 gives its gap (210 um) and power-law Lambda < 11 um for n = 2, but no alpha = 1 crossing at 48 um. Lee2020 does not state the HUST crossing."]},
+    "C06": {"verdict": "VERIFIED", "evidence": ["Lee2020:separations", "Lee2020:lambda_grid"]},
+    "C07a": {"verdict": "VERIFIED", "evidence": ["Lee2020:conclusion_lambda (R < 30 um allowed, so R above 30 um excluded)"]},
+    "C07b": {"verdict": "VERIFIED", "evidence": ["Lee2020:geometric_scope (approximation holds while s_min exceeds the largest extra dimension; s_min = 52 um)"]},
+    "C07c": {"verdict": "VERIFIED", "evidence": ["AHN2003:largest_single_dimension (toroidal largest-dimension bound corresponds to alpha = 8/3)", "AHN2003:torus_multiplicity (single circle multiplicity 2, alpha = 8/3, lambda = R)", "Lee2020 cites AHN2003 as ref [2] for this bound. Lee2020 itself does not restate alpha. Scope: convention, not a restatement."]},
+    "C14": {"verdict": "VERIFIED", "evidence": ["Depends on C01 and C06. Fig. 5 curve values are not machine-readable here, so the window rests on the text statement that alpha = 1 is excluded for all lambda at or above 38.6 um."]}
+  }
+}
