@@ -184,3 +184,55 @@ The first command rewrites the results and handoff files, and the rewritten file
 | `report.md` | this commit | not pinned |
 
 The decisions that change how the numbers should be read are D03 (the FC flag), D04 and D10 (the boxes and the erratum), D12 (the tolerance) and D13 (IC19).
+
+## v2.4 amendment: design_gate_v2_4.json
+
+Status: FROZEN_BEFORE_V2_4_CODE. Gate sha256 cde5e9fe1f872d985a31f7607bf09540b3f2933663a80542bedfe50274b6b5ab (83156 bytes). All 63 pinned v2.3 expectations (B01 to B16, I01 to I18, R01 to R29) hold under the exact reference. The 10 new box fixtures (B17 to B26) and 22 new interval fixtures (I20 to I41) match their hand expectations. I19 is reserved and absent (D41).
+
+### Replay defects and their causes
+
+- Sum-only floors. The v2.3 floors are binary64 literals, off from the exact floors by up to 1.105e-17 eV (D39). On the AMD-07 copy (e8927e35), the unmodified classifier replays the 12 sum-only intervals and 8 point probes with 8 of 12 raw and 7 of 12 slot mismatches, and 4 of 8 point mismatches (board 1844). With the exact floors substituted in the copy, the slot and point mismatches fall to 0 of 12 and 0 of 8. The 4 raw differences left are the straddle labels (D40).
+- 3x guard. A Decimal product at context precision 28 misjudges 6 of 6 guard comparisons (board 1881). The guard is now an exact Fraction test (D37).
+
+### Corrected claim rows, R2-08 to R2-15 (board 1869)
+
+Round-1 text stays as provenance. Corrected text, for swift-calcite's re-score (board 1908):
+
+- R2-08, R2-09, R2-10: every NuFIT value is stated at 1 sigma; the 3-sigma ranges are listed separately.
+- R2-11 (VERIFIED, unchanged): 0.0642 eV is the LCDM 95% bound from DESI DR2 + CMB with the Planck PR4 CamSpec likelihood (arXiv:2503.14738v3, table), with the paper's sum m_nu > 0 prior named. The arXiv:2503.14744 abstract is cited for the statement.
+- R2-12: DESI DR2 + CMB, w0waCDM, 95%.
+- R2-13: DESI DR2 + CMB, LCDM, Feldman-Cousins 95%, cited to arXiv:2503.14744.
+- R2-14, R2-15: Euclid alone and Euclid + Planck, 1 sigma, LCDM with sum m_nu, at fiducial sum m_nu = 60 meV (arXiv:2405.06047). The 52 meV figure from the same paper is open limit 15, unreconciled.
+
+### Gate changes
+
+- D37: exact 3x guard. Fixtures B25, B26, I32 to I37; mutants M26, M28, M29.
+- D38: paired-box policy with no clipping; B01 to B06 kept as regressions.
+- D39: exact sum-only floors as 60-decimal truncations, with 24-decimal brackets probed by B17 to B24 and I20 to I31.
+- D40: the label set is the keys of dispositions. Mutants M27 and M31.
+- D41: I19 reserved (OL17).
+- D42: M15 restated in full; the flip set is computed by T25.
+- D43: malformed input raises; I38 to I40; mutant M32.
+- D44: claim texts above.
+- New mutants M25 to M32. Changed expectations at freeze, computed under the reference: M25 12, M26 6, M27 5, M28 3, M29 4, M31 3, M32 3. M30 changes no fixture and is killed by T22.
+
+### Requested of the classifier owner (not changed in this lane)
+
+- Floor constants (lines 77, 78, 83, 84) to the 60-decimal strings in thresholds (D39).
+- Guard (lines 1572 and 1573) to an exact Fraction comparison (D37).
+- Straddle and endpoint labels (lines 1644 and 1664) to UNRESOLVED_INTERVAL (D40).
+- Malformed input to raise before any label is returned (D43).
+
+### Open items
+
+- I19: bounds requested from calcite (board 1932; OL17).
+- reproduce_v2_4.py, test_e_cosmo_v2_4.py (T1 to T27; mutants M1 to M32) and handoff_v2_4.json (COMPUTED_PENDING_AUDIT, records the gate sha256) are not yet written.
+- handoff.json is still withdrawn and is not consumed.
+
+### Files
+
+| File | Change | sha256 |
+|---|---|---|
+| `design_gate_v2_4.json` | new (this commit) | `cde5e9fe1f872d985a31f7607bf09540b3f2933663a80542bedfe50274b6b5ab` |
+| `decisions.tsv` | D36 to D44 appended | not pinned |
+| `report.md` | v2.4 section appended | not pinned |
