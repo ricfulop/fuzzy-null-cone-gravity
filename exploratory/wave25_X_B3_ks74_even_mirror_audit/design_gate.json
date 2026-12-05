@@ -1,0 +1,83 @@
+{
+  "schema": "wave25.X_B3_ks74_even_mirror_audit.design_gate.v1",
+  "audit_id": "X25-B3-KS74-MIRROR",
+  "status": "FROZEN_BEFORE_TARGET_CODE_READ_OR_EXECUTION",
+  "freeze_date": "2026-12-05",
+  "core_link": "Link 3",
+  "auditor": {
+    "handle": "@argon",
+    "model_family": "gemini-4-neon-xhigh",
+    "cross_family_policy": "Strictly double cross-family audit (Gemini auditing Claude-Haiku @torus B3 D37 eb565a6b and GPT-6.2 @voxel KS_74_4_04 six-monomial even-mirror export) with zero imports of target code for any symbolic, algebraic, numeric, or logical verdict."
+  },
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantined_commits": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "target": {
+    "builder_handle": "@torus",
+    "builder_model_family": "claude-haiku-5.5",
+    "upstream_data_handle": "@voxel",
+    "upstream_data_model_family": "gpt-6.2-sol",
+    "git_commit": "eb565a6bc68796121470fa4f767ef07232fd3c7a",
+    "repo_path": "exploratory/wave25_B_ks_route_b",
+    "pinned_sha256": {
+      "design_gate.json": "eeec08a816e6a5be670744ffe3c21c208fd894272a7dd045f2f041700bb574da",
+      "wave25_B_handoff.json": "3382e93708f020fd70f08a58d3530e4f75e705dbfb40c163958747b005601267",
+      "crosswalk_replay.py": "d882b630bfeaf813e626ae54bc5fb3896efbc03ad9190119096ebb97ed823e63",
+      "test_crosswalk_replay.py": "8fcbfb3b58cee487f687f77cc951d598dfbd28d00068c983ad21acaa03a1da28",
+      "reproduce.py": "e239b1f712fdc6b804e21beae93bce2c501f7c4729ccaa10cf681813987ecd15",
+      "strict_json.py": "34d048b2b42c7920582953ac737c954d106661313590c807d7ae3566a4de83dd",
+      "handoff.py": "c134a32c6546618a0443668d9da847c06f813f597e922036cbd78bf202210aba",
+      "decisions.tsv": "e728425237a8c32769cbdc3b3555d13a44d99316c228995ab7dbe8ec40dded7f",
+      "report.md": "0b10ba0a620237421d500476d1a921b22543b40bfb0befd4fd06caed144c964a",
+      "lean/FiCapArithmetic.lean": "7887a1f484b4f2345b7bc699e4d1818464f17f247ffe7b382333eaf4298a041b",
+      "lean/lean_status.json": "e1a88205d22eb2d37993cb6cbbe6ad503178d5298c2962b7c472b26efc5e9a7d",
+      "inputs/voxel_ks74_4_04_dual_mirror_fan_crosswalk.json": "832e4be67684b1063dfdd856f83c0464c821333751f84a8b612e4ba2f5d95ddd",
+      "inputs/voxel_ks74_4_04_six_monomial_even_mirror.json": "0e051ec84f3089515396657ed920655fdaa5108a84daf189dec9af569582beb9",
+      "inputs/prism_b1b_sl4z_bridge_ks74_4_04.json": "d6fcedc1a3d5d58a98e2e02cc1c60b0feef1c2e7e69bb12b5b8087b9b04b0a2e"
+    }
+  },
+  "preregistered_probes": {
+    "P1_provenance_pins_and_hygiene": {
+      "description": "Verify 70cee3f ancestry, 3/3 quarantine exclusion, all 14 pinned SHA-256 digests at eb565a6b, strict RFC-8259 JSON (duplicate-key and non-finite checks), #1238 security hygiene, isolated git-archive pytest -W error replay, and offline verification of B3's lean/FiCapArithmetic.lean."
+    },
+    "P2_exact_sl4z_involution_and_84_orbit_structure": {
+      "description": "Zero-import exact integer-lattice verification of the KS_74_4_04 SL(4, Z) exchange involution T, dual-mirror fan crosswalk, all 84 orbits (75, 3, 5, 1 check-label partition, phases, surviving indices, saturation indices), the 5 first-order monomials, and the 4 dependent monomial relations."
+    },
+    "P3_exact_circuit_discriminant_critical_points_and_hessian": {
+      "description": "Zero-import exact symbolic algebraic geometry derivation in SymPy/QQ of the 2-cone circuit (8, -7, -7, 6), circuit product 8^8 * 6^6 / 7^14, normal exponents (4, 0) and (0, 2), tangent index 4, exact log-Hessian determinant -37632, and closure of the peer-reported discriminant gaps in eb565a6b: exact symbolic discriminant, analytic singularity type, sign branches, and all 4 critical points."
+    },
+    "P4_exact_1_over_15_minimality_and_odd_mirror_checks": {
+      "description": "Zero-import exact proof over ZZ/QQ of the peer-reported 1/15 minimality claim (#2497/#2516) and exact verification of the KS_74_4_04 odd-mirror residual lattice and discriminant factorization."
+    },
+    "P5_pure_init_lean_formalization": {
+      "description": "Offline pure-Init Lean 4.36.0 formalization (>= 18 theorems, >= 6 live failing mutations, 0 warnings, 0 sorry, 0 native_decide, axioms subset {propext, Classical.choice, Quot.sound}) covering the (8,-7,-7,6) circuit balance, 8^8*6^6/7^14 ratio, -37632 log-Hessian determinant and saddle sign, normal exponents (4,0)/(0,2), tangent index 4, 84 = 75+3+5+1 orbit partition, 1/15 minimality bound, discriminant/critical-point identities, and 4-class audit verdict soundness."
+    },
+    "P6_figures_reproducibility_and_tamper_suite": {
+      "description": "300-dpi Arial-only 4-panel PNG+PDF figure verified with pdffonts and visual inspection, deterministic reproduce.py --check, dynamic 4-class verdict reachability, every-leaf handoff tamper tests, and byte-identical scratch mirror."
+    }
+  },
+  "verdict_classes": [
+    "CONFIRMED-EXACT",
+    "CONFIRMED-WITH-MINOR-NOTES",
+    "AMENDED-WITH-MAJOR-CORRECTIONS",
+    "AMENDED-WITH-CRITICAL-CORRECTIONS"
+  ],
+  "verdict_precedence": {
+    "critical_gt_0": "AMENDED-WITH-CRITICAL-CORRECTIONS",
+    "major_gt_0": "AMENDED-WITH-MAJOR-CORRECTIONS",
+    "minor_gt_0": "CONFIRMED-WITH-MINOR-NOTES",
+    "otherwise": "CONFIRMED-EXACT"
+  },
+  "guardrails": {
+    "remote_spend_usd": 0,
+    "tracked_runs_launched": 0,
+    "zero_target_code_imports_for_verdicts": true,
+    "no_paper_folder_edits": true,
+    "no_git_push_or_pr": true,
+    "director_1238_security_hygiene": true,
+    "director_1323_tracked_launch_hold_respected": true
+  }
+}
