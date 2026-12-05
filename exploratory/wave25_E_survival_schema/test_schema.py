@@ -1744,6 +1744,19 @@ def test_decisive_aggregate_recomputes_candidate_parameter_digest() -> None:
             {"records": [{"mass": "6.5e-13", "f_a": "1e16"}]},
         ),
         (
+            "mode_a",
+            [{"mass": "6.5e-13", "coupling_GeV": "1e16"}],
+        ),
+        (
+            "payload",
+            {
+                "records": [
+                    {"mass": "6.5e-13", "coupling_GeV": "1e16"},
+                    {"mass": "7.0e-13", "coupling_GeV": "2e16"},
+                ]
+            },
+        ),
+        (
             "fields",
             {"ma_eV": "6.5e-13", "fa_GeV": "1e16"},
         ),
@@ -1810,6 +1823,7 @@ def test_decisive_aggregate_recomputes_candidate_parameter_digest() -> None:
     ids=[
         "singleton-row", "mixed-rows", "fa-alias", "dict-of-dicts", "neutral-axions",
         "singleton-neutral-axions", "neutral-nested-record", "ma-fa-alias", "ledger-columns",
+        "single-mode-list", "weak-pair-records-list",
         "ledger-path-string", "ma-gev-fa-alias", "plural-columnar-alias", "split-tau-instanton-row",
         "split-tau-instanton-parent", "named-mode-dicts", "parent-child-row",
         "split-nested-fields", "log10-fields", "columnar-fields", "tau-instanton",
@@ -2046,6 +2060,12 @@ def test_axiverse_model_metadata_does_not_look_like_a_mode_ledger() -> None:
     parameters["axiverse_axion_note"] = {"text": "single-field model note"}
     parameters["axiverse_spectrum_note"] = {"status": "single_scalar"}
     parameters["neutrino_note"] = {"mass_eV": "0.05", "coupling_GeV": "1e16"}
+    parameters["neutrino_fit"] = {
+        "records": [
+            {"species": "neutrino", "mass_eV": "0.05", "coupling_GeV": "1e16"},
+            {"species": "neutrino", "mass_eV": "0.02", "coupling_GeV": "2e16"},
+        ]
+    }
     parameters["mass"] = "0.938"
     parameters["coupling_GeV"] = "1e16"
     parameters["axiverse_subcorridors"]["bhsr"]["axion_note"] = {"text": "scalar model note"}

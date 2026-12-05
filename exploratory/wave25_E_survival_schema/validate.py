@@ -741,12 +741,23 @@ def _looks_like_bhsr_mode_rows(
     strong_coupling = bool(row_keys.intersection(strong_coupling_keys))
     # f_a/f_pert fields are axion-specific enough to pair with nested generic
     # mass/eV fields (for example {mass: {eV: ...}, coupling: {f_pert_GeV: ...}).
-    strong_pair = (strong_mass and strong_coupling) or (
-        strong_coupling
-        and has_mass
-        and bool(row_keys.intersection({"f_a_gev", "fa_gev", "f_pert_gev", "fpert_gev"}))
+    strong_pair = (strong_mass and strong_coupling) or (strong_coupling and has_mass)
+    species_tokens: set[str] = set()
+    for key in ("species", "particle", "field_type"):
+        species_value = value.get(key)
+        if isinstance(species_value, str):
+            species_tokens.update(re.findall(r"[a-z]+", species_value.lower()))
+    explicitly_non_axion = bool(
+        species_tokens.intersection(
+            {"neutrino", "neutrinos", "baryon", "baryons", "electron", "proton", "photon", "quark", "quarks", "lepton", "leptons"}
+        )
     )
-    if has_mass and has_coupling and (strong_pair or axion_context or multirow_context):
+    if strong_pair or (
+        has_mass
+        and has_coupling
+        and not explicitly_non_axion
+        and (axion_context or multirow_context)
+    ):
         return True
     return _BHSR_TAU_KEYS.issubset(row_keys)
 
@@ -756,7 +767,7 @@ def _has_unreplayed_bhsr_mode_ledger(value: Any) -> bool:
 
     system_tokens = {"bhsr", "axiverse", "axion", "axions", "superradiance"}
     ledger_tokens = {"modes", "spectrum", "spectra", "ledger", "ledgers", "row", "rows", "table", "tables"}
-    collection_tokens = {"mode", "modes", "spectrum", "spectra", "ledger", "ledgers", "row", "rows", "table", "tables", "axion", "axions"}
+    collection_tokens = {"mode", "modes", "spectrum", "spectra", "ledger", "ledgers", "row", "rows", "records", "table", "tables", "axion", "axions"}
     field_keys = _BHSR_MASS_KEYS | _BHSR_COUPLING_KEYS | _BHSR_TAU_KEYS
     strong_keys = _BHSR_STRONG_MASS_KEYS | _BHSR_STRONG_COUPLING_KEYS
 
@@ -796,14 +807,9 @@ def _has_unreplayed_bhsr_mode_ledger(value: Any) -> bool:
                 and child_dicts == len(node)
                 and all(str(key).isdigit() for key in node)
             )
-            named_mode_rows = any(
-                isinstance(child, dict)
-                and bool(set(re.findall(r"[a-z]+", str(key).lower())).intersection(collection_tokens))
-                for key, child in node.items()
-            )
             child_multirow = multirow_context or (
                 child_dicts > 1
-                and (bool(path_tokens.intersection(collection_tokens)) or indexed_mapping or named_mode_rows)
+                and (bool(path_tokens.intersection(collection_tokens)) or indexed_mapping)
             )
             direct_keys = {str(key).lower().replace("-", "_") for key in node}
             child_inherited = (
@@ -840,15 +846,24 @@ def _has_unreplayed_bhsr_mode_ledger(value: Any) -> bool:
                     )
                     else frozenset()
                 )
-                if visit(child, path + (raw_key,), child_keys, child_multirow):
+                child_mode_context = bool(key_tokens.intersection({"mode", "modes"}))
+                if visit(
+                    child,
+                    path + (raw_key,),
+                    child_keys,
+                    child_multirow or child_mode_context,
+                ):
                     return True
         elif isinstance(node, list):
+            list_multirow = len(node) > 1 and (
+                axion_context or bool(path_tokens.intersection(collection_tokens))
+            )
             return any(
                 visit(
                     child,
                     path + (index,),
                     inherited_keys,
-                    multirow_context or (axion_context and len(node) > 1),
+                    multirow_context or list_multirow,
                 )
                 for index, child in enumerate(node)
             )
