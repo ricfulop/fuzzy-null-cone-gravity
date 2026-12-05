@@ -33,6 +33,8 @@ Provide the interval across all controlled model uncertainty. The screen uses st
 
 The v4 handoff gives these two outcomes separate labels. This bounded-window rule cannot certify compatibility across the whole short-range gravity corridor. An aggregate requiring every in-scope corridor to be compatible therefore remains open when this is its only gravity rule.
 
+The v4.1 audit correction uses decimal comparisons at both circle endpoints. With synthetic fractional cutoffs of 30.2 and 52.1 µm, a singleton at either open endpoint is disjoint, while an interval extending from either endpoint into the window is unresolved. The handoff records the ideal Gaussian window coverage $100\,\mathrm{erf}(\sqrt{2})=95.4499736104\%$ alongside the published 95% confidence label. The frozen gate supplies the same published crossings. [Independent statistical audit](../wave25-X-E-short-range-stat-audit-2026-12-04/report.md)
+
 Link 3 builders can use this rule for any of the live construction routes once they can supply a response. Record the light spin-2 spectrum in the laboratory frame after the same stabilization used for C1, its wavefunctions sampled by visible matter, and any light scalar, vector, or screened forces. A point-contraction certificate, Kähler volume, PFV tadpole budget, chiral index, or ratio $m_{\mathrm{KK}}L_{\mathrm{AdS}}$ alone provides insufficient information in this screen.
 
 ## Circle and overlap derivation

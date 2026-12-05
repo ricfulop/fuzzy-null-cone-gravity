@@ -84,8 +84,8 @@ def classify(row, inputs):
         if alpha_upper >= alpha_cut and min_range < upper and lower <= max_range:
             return "UNRESOLVED_BOX_STRADDLE"
     else:
-        min_range = inputs["lee_toroidal_min_range_um"]
-        max_range = inputs["lee_closest_separation_um"]
+        min_range = Decimal(str(inputs["lee_toroidal_min_range_um"]))
+        max_range = Decimal(str(inputs["lee_closest_separation_um"]))
         if min_range < lower and upper < max_range:
             return "PUBLISHED_LEADING_MODE_EXCLUSION_ONLY"
         if min_range < upper and lower < max_range:
@@ -142,6 +142,7 @@ def build_handoff():
         "single_yukawa": {
             "likelihood_convention": "abs_alpha",
             "construction": "gaussian_window_2sigma",
+            "gaussian_window_coverage_percent": round(100 * math.erf(math.sqrt(2)), 10),
             "candidate_alpha_sign_convention": "positive_is_attractive",
             "alpha_at_least": inputs["single_yukawa_unit_coupling"],
             "lambda_strictly_above_um": radii[1],
@@ -189,7 +190,7 @@ def main():
     if args.case is not None:
         verdict = classify(
             read_json(args.case, parse_float=Decimal),
-            read_json(GATE)["inputs"],
+            read_json(GATE, parse_float=Decimal)["inputs"],
         )
         print(json_bytes({"verdict": verdict}).decode(), end="")
     elif args.write:

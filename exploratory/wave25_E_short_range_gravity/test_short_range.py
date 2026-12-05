@@ -4,6 +4,7 @@ import math
 import subprocess
 import sys
 from copy import deepcopy
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
@@ -75,6 +76,21 @@ def test_key_input_mutation_disables_control_exclusions():
 
 
 @pytest.mark.parametrize(
+    "gate_key,cutoff,range_um,expected",
+    [
+        ("lee_toroidal_min_range_um", 30.2, ["30.2", "30.2"], "NO_EXCLUSION_FROM_THIS_RULE"),
+        ("lee_closest_separation_um", 52.1, ["52.1", "52.1"], "NO_EXCLUSION_FROM_THIS_RULE"),
+        ("lee_toroidal_min_range_um", 30.2, ["30.2", "40"], "UNRESOLVED_BOX_STRADDLE"),
+        ("lee_closest_separation_um", 52.1, ["40", "52.1"], "UNRESOLVED_BOX_STRADDLE"),
+    ],
+)
+def test_circle_decimal_contact(gate_key, cutoff, range_um, expected):
+    inputs = {**read_json(GATE)["inputs"], gate_key: cutoff}
+    case = {"model": "flat_circle_first_shell", "range_um": list(map(Decimal, range_um))}
+    assert classify(case, inputs) == expected
+
+
+@pytest.mark.parametrize(
     "row",
     [
         {"model": "single_yukawa", "range_um": [40, 43]},
@@ -134,6 +150,9 @@ def test_published_numbers_and_independent_tail_sum():
     assert handoff["published_confidence_percent"] == 95
     assert handoff["single_yukawa"]["likelihood_convention"] == "abs_alpha"
     assert handoff["single_yukawa"]["construction"] == "gaussian_window_2sigma"
+    assert handoff["single_yukawa"]["gaussian_window_coverage_percent"] == pytest.approx(
+        95.4499736104, abs=1e-10, rel=0
+    )
     assert handoff["flat_circle_first_shell"]["likelihood_convention"] == "other"
     assert handoff["flat_circle_first_shell"]["construction"] == (
         "published_toroidal_leading_mode_interpretation"
