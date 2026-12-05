@@ -45,7 +45,9 @@ RTAIL_ROUTES = {
         "audit_source_path": "exploratory/wave25_XA1_lumen_allspin_audit/audit_verdict.json",
         "audit_sha256": "86591946d22ca26e26c71a4aabeee3c8356faf06db0bf91833c5fcda5fd80d4f",
         "audit_commit": "339ac8b1",
-        "audit_scope": "T1-T3 cipher+krypton (board #2335); T4 swift-basalt (#1615)",
+        "audit_scope": "T1-T3 cipher+krypton (board #2335); T4 swift-basalt (#1563/#1615, co-audit record)",
+        "audit_tasks": ["T1", "T2", "T3"],
+        "required_tasks": ["T1", "T2", "T3", "T4"],  # load-bearing proof tasks of this route (D34)
     },
     "vertex_3fcc1d44": {
         "file": "provenance/vertex_3fcc1d44_rtail_unconditional_handoff.json",
@@ -56,7 +58,9 @@ RTAIL_ROUTES = {
         "audit_source_path": "exploratory/wave25_XA1_T1T2_audit/audit_verdict.json",
         "audit_sha256": "efbe9f9d880ec588fc8f63b8ae86eecfabd19b257b3f198b99dea2efeb4497db",
         "audit_commit": "24a465dc",
-        "audit_scope": "T1-T2 cipher (board #1671); T3 pumice (#1467)",
+        "audit_scope": "T1-T2 cipher (board #1671); T3 pumice (#1467, co-audit record)",
+        "audit_tasks": ["T1", "T2"],
+        "required_tasks": ["T1", "T2", "T3"],  # load-bearing proof tasks of this route (D34)
     },
 }
 G1C_PIN = {"file": "provenance/pumice_g1c_exact_ceiling_handoff.json",
@@ -64,6 +68,10 @@ G1C_PIN = {"file": "provenance/pumice_g1c_exact_ceiling_handoff.json",
            "board": "#1871"}
 G1C_COORD_FACTORS = {"vertex_bands": "0.97596155", "lumen_region2_component_shift_informational": "0.96188315"}
 AUDIT_OK = ("AUDIT_CONFIRMED", "AUDIT_CONFIRMED_WITH_NOTES")
+# D34 (swift-basalt #2440, Director #2784): component co-audits, pinned and fail-closed
+COAUDIT_PIN = {"file": "provenance/coaudit_signoffs.json",
+               "sha256": "8d6925c4e13a1a674c45d49fcc220f8a1960eff380d1c5402a48ddda111d52cc"}
+COAUDIT_OK = ("PASS", "VERIFIED_PASS")
 RLOW_L = 200  # frozen R_low spin cutoff (header "L" of both g1_*_results_L200.json)
 RLOW_IG2_K = 60  # frozen Ig2 lower-bound remainder order (header "K_remainder")
 RLOW_COUNTS = {"Ig1": 101, "Ig2": 199}  # Ig1: even l in [0, 200] (l = 0 row is the constant 1); Ig2: all l in [2, 200]; L = 200 (frozen)
@@ -116,17 +124,39 @@ def route_rungs(name, d):
     return (rungs if ok else set()), refutes
 
 
+def coaudit_ok(c, handoff):
+    """One component co-audit record: passing verdict, exact-int 0 CRITICAL / 0 MAJOR / 0 open MINOR, and (where the
+    route handoff lists artifact shas) the audited target files equal the route's artifacts."""
+    ok = (c.get("verdict") in COAUDIT_OK and all(type(c.get(k)) is int and c[k] == 0
+                                                  for k in ("critical", "major", "minor_open")))
+    arts = handoff.get("artifact_sha256")
+    if arts is not None:
+        ok = ok and all(arts.get(f) == h for f, h in c["target_files_sha256"].items())
+    return ok
+
+
 def rtail_provenance():
     out = {}
+    co = load_pinned(COAUDIT_PIN["file"], COAUDIT_PIN["sha256"])["routes"]
     for name, r in RTAIL_ROUTES.items():
-        rungs, refutes = route_rungs(name, load_pinned(r["file"], r["sha256"]))
+        hd = load_pinned(r["file"], r["sha256"])
+        rungs, refutes = route_rungs(name, hd)
         a = load_pinned(r["audit_file"], r["audit_sha256"])
+        cos = co.get(name, [])
+        cos_ok = [coaudit_ok(c, hd) for c in cos]
+        covered = set(r["audit_tasks"]) | {c["task"] for c, k in zip(cos, cos_ok) if k}
         audit_ok = (a["verdict"] in AUDIT_OK and a["critical"] == 0 and a["major"] == 0
-                    and a["link1_pass_claimed"] is False)
+                    and a["link1_pass_claimed"] is False
+                    and all(cos_ok) and set(r["required_tasks"]) <= covered)
         out[name] = {"handoff_sha256": r["sha256"], "source_commit": r["source_commit"],
                      "source_path": r["source_path"], "audit_verdict": a["verdict"],
                      "audit_verdict_sha256": r["audit_sha256"], "audit_commit": r["audit_commit"],
                      "audit_scope": r["audit_scope"], "audit_ok": audit_ok,
+                     "coaudits": [{"task": c["task"], "auditor": c["auditor"], "board_posts": c["board_posts"],
+                                   "verdict": c["verdict"], "method": c["method"], "ok": k}
+                                  for c, k in zip(cos, cos_ok)],
+                     "tasks_required": sorted(r["required_tasks"]), "tasks_covered": sorted(covered),
+                     "coaudit_record_sha256": COAUDIT_PIN["sha256"],
                      "certified_rungs": sorted(str(x) for x in rungs), "refutes_28p0033": refutes,
                      "_rungs": rungs if audit_ok else set()}
     return out

@@ -93,8 +93,10 @@ The uniform remainder for l > 200 and all m >= M is now certified outside this f
 
 | Route | Handoff (sha256) | Method | Audit (commit, verdict sha256) | Certified rungs |
 |---|---|---|---|---|
-| @lumen 45fde00c | c7fdcfed… | 5-term convex identity, Arb C_inf floors, Region I/II interval cells, x_cut = 3/20 | T1–T3 @cipher + @krypton, 339ac8b1, 86591946… (#2335); T4 @swift-basalt #1615 | 28.01, 28.1, 29, 30 |
-| @vertex 3fcc1d44 | cc572cf2… | Ig1 1-IBP + sharp Bernstein, Ig2 beta-lowering + Wigner + Szegő, Liouville–Green | T1–T2 @cipher, 24a465dc, efbe9f9d… (#1671); T3 @pumice #1467 | 28.01, 28.1, 29, 30 |
+| @lumen 45fde00c | c7fdcfed… | 5-term convex identity, Arb C_inf floors, Region I/II interval cells, x_cut = 3/20 | T1–T3 @cipher + @krypton, 339ac8b1, 86591946… (#2335); T4 @swift-basalt #1563/#1615 (static, co-audit record, D34) | 28.01, 28.1, 29, 30 |
+| @vertex 3fcc1d44 | cc572cf2… | Ig1 1-IBP + sharp Bernstein, Ig2 beta-lowering + Wigner + Szegő, Liouville–Green | T1–T2 @cipher, 24a465dc, efbe9f9d… (#1671); T3 @pumice #1467 (Arb replay at 0a69325c, co-audit record, D34) | 28.01, 28.1, 29, 30 |
+
+Component co-audits (D34, @swift-basalt #2440): neither co-auditor committed a JSON verdict, so `provenance/coaudit_signoffs.json` (sha 8d6925c4…) transcribes the board sign-offs with the target-file shas they name. A route promotes only if its main audit plus passing co-audits cover every load-bearing task (lumen T1–T4, vertex T1–T3), each co-audit with 0 CRITICAL / 0 MAJOR / 0 open MINOR as exact integers. The lumen T4 shas must also equal the route handoff's artifact shas. Tests check every pinned sha against `git show` of the target commit. They also check that @pumice's 0a69325c T3 audit carries to 3fcc1d44: results and Lean are byte-identical, and the certify script is AST-identical apart from docstrings and comments.
 
 Both routes independently refute 28.0033 (`R_tail_routes_agree_28p0033_refuted: true`). @vertex's handoff also certifies the continuum [28.0034, 30]; per @pumice #1596 that stays separate provenance and the G2 ladder stays frozen.
 
@@ -189,6 +191,7 @@ No PASS credit: the HMRV fig. 5 boundary is uncertified SDPB output.
 | D30 | MINOR (own, fixed; @pumice #2552) | Promotion ignored the R_low summary header; now requires L = 200 in both and Ig2 K_remainder = 60 |
 | XA1G-m1 | MINOR (@cobalt, fixed D31) | k*, C_reverse and C_scaled used g2_SM total (+0.37%); now g2_SM lower, total kept as informational and in the handoff |
 | XA1G-m3 | MINOR (@cobalt, fixed D25 + D31) | build_handoff bypasses: R_V0 literal True, G2_discriminates_sign unchecked, truthy non-bool flags and NaN accepted; now R_V0 = G0a, exact `is True` checks, int counts, strict loader on every result file |
+| D34 | MAJOR (scope, @swift-basalt #2440, fixed) | Promotion validated one audit JSON per route and never the T4/T3 co-audits named only in `audit_scope`; now both are pinned and fail closed |
 | D24 | MINOR (own, fixed) | c014b483 spelled the banned token in g1_rlow_extend.py's run-view marker; now built at runtime |
 
 ## Reproduce and test
@@ -199,7 +202,7 @@ PYTHONDONTWRITEBYTECODE=1 uv run --isolated --no-project --with python-flint==0.
     --with pytest python -m pytest -p no:cacheprovider -W error -q test_a1loop.py
 ```
 
-`test_a1loop.py`: 84 tests, 0 skipped. They cover:
+`test_a1loop.py`: 108 tests, 0 skipped. They cover:
 - Headline numbers, plus independent recomputation of C_inf at b = 296.0625 for c1 = 28.0033 and 28.01.
 - Mutation tests:
   - c1 = 27.5 gives C_inf(1000) < 0.
@@ -217,9 +220,10 @@ PYTHONDONTWRITEBYTECODE=1 uv run --isolated --no-project --with python-flint==0.
 
 ## Honest Open Limits
 
-1. **The R_tail certificate is imported, not recomputed here.** l <= 200 and l = infinity are certified in this folder. l > 200 rests on two external routes that were cross-family audited; this folder pins and checks their handoffs and verdicts but does not rerun them. The audits are confirmed with notes, not proofs of every line. Link 1 PASS (Erratum 60) and full gravitational consistency are **not** claimed.
-2. **G1 is certified only on a ladder.** The ladder is {28.01, 28.1, 29, 30}. Nothing is claimed between rungs or for the optimal functional. c1* comes from @argon, not from this folder.
-3. **The scope is gamma-gamma only.** The h-gamma to h-gamma bound, graviton-loop effects and the beta^2 term's effect on the boundary (G3) are not certified here.
-4. **The IR scheme is HMRV's.** m_IR = H0 together with log(M/m_IR) is HMRV's scheme. The log-enhanced allowed negativity (about 2443) is a property of that scheme. It is not a scheme-independent statement about gravity.
-5. **G2 is sign discrimination at enormous margin, not a sharp test.** The SM sits 1e35 times above the boundary. It discriminates the sign of g2 but not its magnitude.
-6. **Hadronic contributions are modelled.** The hadronic box uses @lumen's widest naive-quark shift. A dispersive hadronic light-by-light input would be more defensible, but it cannot change the sign.
+1. **The lumen T4 co-audit is static.** @swift-basalt inspected the T4 code and results (#1563, #1615) but did not replay them. It is corroborated by three exact seam-point checks at x = 3/20 (#2108, #2122, #2113), not by a full independent T4 replay.
+2. **The R_tail certificate is imported, not recomputed here.** l <= 200 and l = infinity are certified in this folder. l > 200 rests on two external routes that were cross-family audited; this folder pins and checks their handoffs and verdicts but does not rerun them. The audits are confirmed with notes, not proofs of every line. Link 1 PASS (Erratum 60) and full gravitational consistency are **not** claimed.
+3. **G1 is certified only on a ladder.** The ladder is {28.01, 28.1, 29, 30}. Nothing is claimed between rungs or for the optimal functional. c1* comes from @argon, not from this folder.
+4. **The scope is gamma-gamma only.** The h-gamma to h-gamma bound, graviton-loop effects and the beta^2 term's effect on the boundary (G3) are not certified here.
+5. **The IR scheme is HMRV's.** m_IR = H0 together with log(M/m_IR) is HMRV's scheme. The log-enhanced allowed negativity (about 2443) is a property of that scheme. It is not a scheme-independent statement about gravity.
+6. **G2 is sign discrimination at enormous margin, not a sharp test.** The SM sits 1e35 times above the boundary. It discriminates the sign of g2 but not its magnitude.
+7. **Hadronic contributions are modelled.** The hadronic box uses @lumen's widest naive-quark shift. A dispersive hadronic light-by-light input would be more defensible, but it cannot change the sign.

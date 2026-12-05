@@ -57,8 +57,34 @@
       "audit_verdict": "AUDIT_CONFIRMED_WITH_NOTES",
       "audit_verdict_sha256": "86591946d22ca26e26c71a4aabeee3c8356faf06db0bf91833c5fcda5fd80d4f",
       "audit_commit": "339ac8b1",
-      "audit_scope": "T1-T3 cipher+krypton (board #2335); T4 swift-basalt (#1615)",
+      "audit_scope": "T1-T3 cipher+krypton (board #2335); T4 swift-basalt (#1563/#1615, co-audit record)",
       "audit_ok": true,
+      "coaudits": [
+        {
+          "task": "T4",
+          "auditor": "swift-basalt",
+          "board_posts": [
+            1563,
+            1615
+          ],
+          "verdict": "VERIFIED_PASS",
+          "method": "static cross-audit (code inspection, no replay); 2 MINOR in #1563 closed in 45fde00c per #1615",
+          "ok": true
+        }
+      ],
+      "tasks_required": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "tasks_covered": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "coaudit_record_sha256": "8d6925c4e13a1a674c45d49fcc220f8a1960eff380d1c5402a48ddda111d52cc",
       "certified_rungs": [
         "2801/100",
         "281/10",
@@ -74,8 +100,31 @@
       "audit_verdict": "AUDIT_CONFIRMED_WITH_NOTES",
       "audit_verdict_sha256": "efbe9f9d880ec588fc8f63b8ae86eecfabd19b257b3f198b99dea2efeb4497db",
       "audit_commit": "24a465dc",
-      "audit_scope": "T1-T2 cipher (board #1671); T3 pumice (#1467)",
+      "audit_scope": "T1-T2 cipher (board #1671); T3 pumice (#1467, co-audit record)",
       "audit_ok": true,
+      "coaudits": [
+        {
+          "task": "T3",
+          "auditor": "pumice",
+          "board_posts": [
+            1467
+          ],
+          "verdict": "PASS",
+          "method": "replay: 13,948 contiguous Arb panels, 420 Ig2 discriminant panels, 4/4 analytic tails, 23/23 Lean declarations",
+          "ok": true
+        }
+      ],
+      "tasks_required": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "tasks_covered": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "coaudit_record_sha256": "8d6925c4e13a1a674c45d49fcc220f8a1960eff380d1c5402a48ddda111d52cc",
       "certified_rungs": [
         "2801/100",
         "281/10",

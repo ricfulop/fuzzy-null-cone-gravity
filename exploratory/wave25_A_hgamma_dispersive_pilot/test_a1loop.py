@@ -490,6 +490,98 @@ def test_between_threshold_k_separates_conservative_from_total(label, k):
     assert math.isclose(p["k_star"] / p["k_star_total_informational"] - 1, 0.0037284, rel_tol=1e-4)
 
 
+# ---------------------------------------------------------------- component co-audits (swift-basalt #2440, D34)
+def _mutate_coaudits(monkeypatch, fn):
+    orig = reproduce.load_pinned
+
+    def patched(rel, h):
+        d = orig(rel, h)
+        return fn(copy.deepcopy(d)) if rel == reproduce.COAUDIT_PIN["file"] else d
+    monkeypatch.setattr(reproduce, "load_pinned", patched)
+    return reproduce.build_handoff()
+
+
+def _demoted(h):
+    return (all(h["G1_per_c1"][c]["G1_grade"] in ("CERTIFIED-FINITE", "FAIL") for c in LADDER)
+            and h["G2"]["grade"] == "PASS-CONDITIONAL-ON-R_TAIL")
+
+
+@pytest.mark.parametrize("route", ["lumen_45fde00c", "vertex_3fcc1d44"])
+def test_missing_coaudit_blocks_promotion(monkeypatch, route):
+    def drop(d):
+        d["routes"][route] = []
+        return d
+    h = _mutate_coaudits(monkeypatch, drop)
+    assert h["R_tail_provenance"][route]["audit_ok"] is False and _demoted(h)
+
+
+@pytest.mark.parametrize("route", ["lumen_45fde00c", "vertex_3fcc1d44"])
+@pytest.mark.parametrize("field,value", [("major", 1), ("critical", 1), ("minor_open", 1), ("major", "0"),
+                                         ("major", False), ("verdict", "FAIL"), ("verdict", "pass"),
+                                         ("task", "T5")])
+def test_bad_coaudit_field_blocks_promotion(monkeypatch, route, field, value):
+    def bad(d):
+        d["routes"][route][0][field] = value
+        return d
+    h = _mutate_coaudits(monkeypatch, bad)
+    assert h["R_tail_provenance"][route]["audit_ok"] is False and _demoted(h)
+
+
+def test_lumen_t4_coaudit_must_match_route_artifacts(monkeypatch):
+    def bad(d):
+        d["routes"]["lumen_45fde00c"][0]["target_files_sha256"]["results/t4_results.json"] = "0" * 64
+        return d
+    assert _demoted(_mutate_coaudits(monkeypatch, bad))
+
+
+def test_tamper_coaudit_pin_detected(monkeypatch):
+    monkeypatch.setattr(reproduce, "COAUDIT_PIN", {**reproduce.COAUDIT_PIN, "sha256": "e" * 64})
+    with pytest.raises(ValueError, match="pin mismatch"):
+        reproduce.build_handoff()
+
+
+def _git_blob(commit, path):
+    return subprocess.run(["git", "show", f"{commit}:{path}"], cwd=HERE, capture_output=True, check=True).stdout
+
+
+@pytest.mark.parametrize("route,base", [("lumen_45fde00c", "exploratory/wave25_A1_rtail_allspin_cert"),
+                                        ("vertex_3fcc1d44", "exploratory/wave25_XA1_rtail_unconditional")])
+def test_coaudit_target_shas_equal_target_commit_blobs(route, base):
+    for c in _load(reproduce.COAUDIT_PIN["file"])["routes"][route]:
+        for f, h in c["target_files_sha256"].items():
+            assert hashlib.sha256(_git_blob(c["target_commit"], f"{base}/{f}")).hexdigest() == h, f
+
+
+def test_vertex_t3_coaudit_carries_to_route_commit():
+    base = "exploratory/wave25_XA1_rtail_unconditional"
+    c = _load(reproduce.COAUDIT_PIN["file"])["routes"]["vertex_3fcc1d44"][0]
+    car = c["carried_to_route_commit"]
+    assert car["route_commit"].startswith(reproduce.RTAIL_ROUTES["vertex_3fcc1d44"]["source_commit"])
+    for f in car["identical"]:
+        assert _git_blob(car["route_commit"], f"{base}/{f}") == _git_blob(c["target_commit"], f"{base}/{f}")
+    for f, h in car["comment_only_diff"].items():
+        assert hashlib.sha256(_git_blob(car["route_commit"], f"{base}/{f}")).hexdigest() == h
+        old, new = (_git_blob(x, f"{base}/{f}") for x in (c["target_commit"], car["route_commit"]))
+        assert old != new and _ast_no_docstrings(old) == _ast_no_docstrings(new)  # comments/docstrings only
+
+
+def _ast_no_docstrings(src):
+    import ast
+    tree = ast.parse(src)
+    for node in ast.walk(tree):
+        body = getattr(node, "body", None)
+        if (isinstance(body, list) and body and isinstance(body[0], ast.Expr)
+                and isinstance(body[0].value, ast.Constant) and isinstance(body[0].value.value, str)):
+            node.body = body[1:] or [ast.Pass()]
+    return ast.dump(tree)
+
+
+def test_ast_check_detects_code_change():
+    assert _ast_no_docstrings(b"def f():\n    \"doc\"\n    return 1  # c\n") == _ast_no_docstrings(
+        b"def f():\n    \"other\"\n    return 1\n")
+    assert _ast_no_docstrings(b"def f():\n    return 1\n") != _ast_no_docstrings(b"def f():\n    return 2\n")
+
+
 def test_handoff_input_shas_match_pins():
     assert _load("wave25_handoff.json")["inputs_sha256"] == g2_g3_sm.PINS
 
