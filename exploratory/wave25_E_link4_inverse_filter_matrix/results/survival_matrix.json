@@ -305,31 +305,56 @@
     "fixtures_total": 9,
     "pinned_parameters_exact_match": true
   },
-  "classifier_sha256": "c40e954aa320b9d4234e446411d5979b8127105580c5cf54ea6c764703e2fd55",
+  "classifier_sha256": "e18b9e9fbafd1da21d7cff85665ca66bda8b5eea07300df21871fd11d8583354",
   "decimal_precision_replay": {
     "cases": [
       {
-        "actual": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
-        "expected": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
-        "id": "calcite_916_alpha_below_one_disjoint",
-        "match": true
-      },
-      {
-        "actual": "UNRESOLVED",
+        "actual_direct": "UNRESOLVED",
+        "actual_sibling_decimal": "UNRESOLVED",
         "expected": "UNRESOLVED",
-        "id": "calcite_916_lambda_above_100_straddle",
+        "id": "raw_json_7_open_lower_endpoint",
         "match": true
       },
       {
-        "actual": "EXCLUDED",
+        "actual_direct": "EXCLUDED",
+        "actual_sibling_decimal": "EXCLUDED",
         "expected": "EXCLUDED",
-        "id": "calcite_916_lambda_above_38p6_excluded",
+        "id": "raw_json_7_just_inside_open_lower_endpoint",
         "match": true
       },
       {
-        "actual": "EXCLUDED",
+        "actual_direct": "EXCLUDED",
+        "actual_sibling_decimal": "EXCLUDED",
         "expected": "EXCLUDED",
-        "id": "calcite_916_control_interior_excluded",
+        "id": "raw_json_7_closed_upper_endpoint",
+        "match": true
+      },
+      {
+        "actual_direct": "UNRESOLVED",
+        "actual_sibling_decimal": "UNRESOLVED",
+        "expected": "UNRESOLVED",
+        "id": "raw_json_7_upper_endpoint_rounding_would_exclude",
+        "match": true
+      },
+      {
+        "actual_direct": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+        "actual_sibling_decimal": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+        "expected": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+        "id": "raw_json_7_point_just_above_closed_upper_endpoint",
+        "match": true
+      },
+      {
+        "actual_direct": "UNRESOLVED",
+        "actual_sibling_decimal": "UNRESOLVED",
+        "expected": "UNRESOLVED",
+        "id": "raw_json_7_strength_rounding_would_exclude",
+        "match": true
+      },
+      {
+        "actual_direct": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+        "actual_sibling_decimal": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+        "expected": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+        "id": "raw_json_7_point_just_below_unit_strength",
         "match": true
       },
       {
@@ -361,10 +386,24 @@
         "expected": "COMPATIBLE",
         "id": "thermal_decimal_below_0p17_compatible",
         "match": true
+      },
+      {
+        "actual": "EXCLUDED",
+        "expected": "EXCLUDED",
+        "id": "calcite_978_e1a_below_2p4e34_excluded",
+        "match": true
+      },
+      {
+        "actual": "COMPATIBLE",
+        "expected": "COMPATIBLE",
+        "id": "calcite_978_e1a_exact_2p4e34_compatible",
+        "match": true
       }
     ],
-    "passed": 9,
-    "total": 9
+    "passed": 14,
+    "raw_json_7_passed": 7,
+    "raw_json_7_total": 7,
+    "total": 14
   },
   "ecosmo_v2_parity": {
     "derived_details": {
@@ -468,15 +507,15 @@
     "derived_max_abs_err": 1.734723475976807e-17,
     "derived_passed": 16,
     "derived_total": 16,
-    "flags_passed": 115,
-    "flags_total": 115,
-    "interval_controls_passed": 9,
-    "interval_controls_total": 9,
+    "flags_passed": 189,
+    "flags_total": 189,
+    "interval_controls_passed": 15,
+    "interval_controls_total": 15,
     "rows": [
       {
         "actual": "FAIL_OSC",
         "expected": "FAIL_OSC",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R01",
         "match": true,
         "slot_status": "EXCLUDED"
@@ -484,7 +523,7 @@
       {
         "actual": "MARGINAL_OSC",
         "expected": "MARGINAL_OSC",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R02",
         "match": true,
         "slot_status": "UNRESOLVED"
@@ -492,7 +531,7 @@
       {
         "actual": "SURVIVES_OSC_LCDM",
         "expected": "SURVIVES_OSC_LCDM",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R03",
         "match": true,
         "slot_status": "COMPATIBLE"
@@ -500,7 +539,7 @@
       {
         "actual": "SURVIVES_OSC_LCDM",
         "expected": "SURVIVES_OSC_LCDM",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R04",
         "match": true,
         "slot_status": "COMPATIBLE"
@@ -508,7 +547,7 @@
       {
         "actual": "SURVIVES_OSC_LCDM",
         "expected": "SURVIVES_OSC_LCDM",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R05",
         "match": true,
         "slot_status": "COMPATIBLE"
@@ -516,7 +555,7 @@
       {
         "actual": "SURVIVES_OSC_LCDM",
         "expected": "SURVIVES_OSC_LCDM",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R06",
         "match": true,
         "slot_status": "COMPATIBLE"
@@ -524,7 +563,7 @@
       {
         "actual": "UNRESOLVED_CONVENTION",
         "expected": "UNRESOLVED_CONVENTION",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R07",
         "match": true,
         "slot_status": "UNRESOLVED"
@@ -532,7 +571,7 @@
       {
         "actual": "UNRESOLVED_CONVENTION",
         "expected": "UNRESOLVED_CONVENTION",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R08",
         "match": true,
         "slot_status": "UNRESOLVED"
@@ -540,7 +579,7 @@
       {
         "actual": "KILLED_OSC_95",
         "expected": "KILLED_OSC_95",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R09",
         "match": true,
         "slot_status": "EXCLUDED"
@@ -548,7 +587,7 @@
       {
         "actual": "SURVIVES_OSC_LCDM",
         "expected": "SURVIVES_OSC_LCDM",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R10",
         "match": true,
         "slot_status": "COMPATIBLE"
@@ -556,7 +595,7 @@
       {
         "actual": "KILLED_OSC_95",
         "expected": "KILLED_OSC_95",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R11",
         "match": true,
         "slot_status": "EXCLUDED"
@@ -564,7 +603,7 @@
       {
         "actual": "UNRESOLVED_CONVENTION",
         "expected": "UNRESOLVED_CONVENTION",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R12",
         "match": true,
         "slot_status": "UNRESOLVED"
@@ -572,7 +611,7 @@
       {
         "actual": "FAIL_OSC",
         "expected": "FAIL_OSC",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R13",
         "match": true,
         "slot_status": "EXCLUDED"
@@ -580,7 +619,7 @@
       {
         "actual": "UNRESOLVED_DE",
         "expected": "UNRESOLVED_DE",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R14",
         "match": true,
         "slot_status": "UNRESOLVED"
@@ -588,7 +627,7 @@
       {
         "actual": "FAIL_OSC",
         "expected": "FAIL_OSC",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R15",
         "match": true,
         "slot_status": "EXCLUDED"
@@ -596,7 +635,7 @@
       {
         "actual": "MARGINAL_OSC",
         "expected": "MARGINAL_OSC",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R16",
         "match": true,
         "slot_status": "UNRESOLVED"
@@ -604,7 +643,7 @@
       {
         "actual": "SURVIVES_OSC_LCDM",
         "expected": "SURVIVES_OSC_LCDM",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R17",
         "match": true,
         "slot_status": "COMPATIBLE"
@@ -612,7 +651,7 @@
       {
         "actual": "SURVIVES_OSC_LCDM",
         "expected": "SURVIVES_OSC_LCDM",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R18",
         "match": true,
         "slot_status": "COMPATIBLE"
@@ -620,7 +659,7 @@
       {
         "actual": "SURVIVES_OSC_LCDM",
         "expected": "SURVIVES_OSC_LCDM",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R19",
         "match": true,
         "slot_status": "COMPATIBLE"
@@ -628,7 +667,7 @@
       {
         "actual": "UNRESOLVED_CONVENTION",
         "expected": "UNRESOLVED_CONVENTION",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R20",
         "match": true,
         "slot_status": "UNRESOLVED"
@@ -636,7 +675,7 @@
       {
         "actual": "KILLED_OSC_95",
         "expected": "KILLED_OSC_95",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R21",
         "match": true,
         "slot_status": "EXCLUDED"
@@ -644,7 +683,7 @@
       {
         "actual": "KILLED_OSC_95",
         "expected": "KILLED_OSC_95",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R22",
         "match": true,
         "slot_status": "EXCLUDED"
@@ -652,17 +691,49 @@
       {
         "actual": "UNRESOLVED_DE",
         "expected": "UNRESOLVED_DE",
-        "flags_matched": 5,
+        "flags_matched": 7,
         "id": "R23",
+        "match": true,
+        "slot_status": "UNRESOLVED"
+      },
+      {
+        "actual": "UNRESOLVED_DE",
+        "expected": "UNRESOLVED_DE",
+        "flags_matched": 7,
+        "id": "R24",
+        "match": true,
+        "slot_status": "UNRESOLVED"
+      },
+      {
+        "actual": "UNRESOLVED_DE",
+        "expected": "UNRESOLVED_DE",
+        "flags_matched": 7,
+        "id": "R25",
+        "match": true,
+        "slot_status": "UNRESOLVED"
+      },
+      {
+        "actual": "UNRESOLVED_DE",
+        "expected": "UNRESOLVED_DE",
+        "flags_matched": 7,
+        "id": "R26",
+        "match": true,
+        "slot_status": "UNRESOLVED"
+      },
+      {
+        "actual": "UNRESOLVED_DE",
+        "expected": "UNRESOLVED_DE",
+        "flags_matched": 7,
+        "id": "R27",
         "match": true,
         "slot_status": "UNRESOLVED"
       }
     ],
-    "rows_passed": 23,
-    "rows_total": 23,
+    "rows_passed": 27,
+    "rows_total": 27,
     "thresholds_exact_match": true
   },
-  "gate_sha256": "cefc5e95697c171393a84705b809181e226c4698c52902475f99cdcf1fb6c6f3",
+  "gate_sha256": "74deb9834c16128c7864b7e434947bcbf850febf1b037384a951bca607bbfcf5",
   "gravity_conformance_replay": {
     "boron_520_construction_diagnostics": [
       {
@@ -876,10 +947,10 @@
       "path": "wave25-E-axiverse-fa-superradiance-2026-12-04/handoff.json",
       "sha256": "f3be9bd859d784f557876a0b5fa814845603b04fede93d9dd328bf0b8015feb5"
     },
-    "E_cosmo_v2_design_gate": {
-      "bytes": 25616,
-      "path": "wave25-E-cosmo-numass-2026-12-04/design_gate_v2.json",
-      "sha256": "0591f47cae06190bdddfe7bcbd6017548c2286f2f32633012973bc3e252f23f4"
+    "E_cosmo_v2_1_design_gate": {
+      "bytes": 35654,
+      "path": "wave25-E-cosmo-numass-2026-12-04/design_gate_v2_1.json",
+      "sha256": "f8f606d0690e1cc8fce12efcc4d00fa78c908f0c1921c7a7a37efad15f5ef417"
     },
     "XE_axion_iso_handoff": {
       "bytes": 1446,
@@ -890,6 +961,11 @@
       "bytes": 2352,
       "path": "wave25-E-short-range-gravity-box-fixtures-2026-12-04.json",
       "sha256": "7b17cade729cc999c50d8652cc5d0bb07ee877a44a76a756611eb0dd68f210db"
+    },
+    "gravity_raw_json_7_fixtures": {
+      "bytes": 2235,
+      "path": "wave25-E-short-range-gravity-raw-json-fixtures-2026-12-04.json",
+      "sha256": "66db16d19e1951697be8171017605397ca8e96da6ad58fda646a95c94bf58518"
     },
     "gravity_v4_design_gate": {
       "bytes": 2044,
@@ -909,9 +985,9 @@
   },
   "lean_summary": {
     "exit_code": 0,
-    "mutations_killed": 10,
-    "mutations_total": 10,
-    "theorem_count": 30,
+    "mutations_killed": 12,
+    "mutations_total": 12,
+    "theorem_count": 32,
     "unique_axioms": [
       "Classical.choice",
       "Quot.sound",

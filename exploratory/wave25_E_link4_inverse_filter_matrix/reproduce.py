@@ -25,8 +25,8 @@ if str(TRACK_DIR) not in sys.path:
 import classifier as clf  # noqa: E402
 import lean_check  # noqa: E402
 
-EXPECTED_GATE_SHA256 = "cefc5e95697c171393a84705b809181e226c4698c52902475f99cdcf1fb6c6f3"
-EXPECTED_CLASSIFIER_SHA256 = "c40e954aa320b9d4234e446411d5979b8127105580c5cf54ea6c764703e2fd55"
+EXPECTED_GATE_SHA256 = "74deb9834c16128c7864b7e434947bcbf850febf1b037384a951bca607bbfcf5"
+EXPECTED_CLASSIFIER_SHA256 = "e18b9e9fbafd1da21d7cff85665ca66bda8b5eea07300df21871fd11d8583354"
 
 OUT_MATRIX = TRACK_DIR / "results" / "survival_matrix.json"
 OUT_LEAN = TRACK_DIR / "results" / "lean_status.json"
@@ -40,12 +40,13 @@ INGESTED_REL_PATHS: dict[str, str] = {
     "C3_handoff": "wave25-C3-z3-z4-multisection-2026-12-04/handoff.json",
     "C2a_design_gate": "wave25-C2a-kt-z6-2026-12-04/design_gate.json",
     "gravity_12_fixtures": "wave25-E-short-range-gravity-box-fixtures-2026-12-04.json",
+    "gravity_raw_json_7_fixtures": "wave25-E-short-range-gravity-raw-json-fixtures-2026-12-04.json",
     "gravity_v4_design_gate": "wave25-E-short-range-gravity-v4-2026-12-04/design_gate.json",
     "gravity_v4_handoff": "wave25-E-short-range-gravity-v4-2026-12-04/handoff.json",
     "gravity_v4p1_handoff": "wave25-E-short-range-gravity-v4.1-2026-12-04/handoff.json",
     "E_axiverse_fa_design_gate": "wave25-E-axiverse-fa-superradiance-2026-12-04/design_gate.json",
     "E_axiverse_fa_handoff": "wave25-E-axiverse-fa-superradiance-2026-12-04/handoff.json",
-    "E_cosmo_v2_design_gate": "wave25-E-cosmo-numass-2026-12-04/design_gate_v2.json",
+    "E_cosmo_v2_1_design_gate": "wave25-E-cosmo-numass-2026-12-04/design_gate_v2_1.json",
     "XE_axion_iso_handoff": "wave25-XE-axion-isocurvature-audit-2026-12-04/audit_handoff.json",
 }
 
@@ -292,7 +293,7 @@ def _evaluate_link3_classes(ingested: dict[str, Any]) -> list[dict[str, Any]]:
     }
     c2b_agg = clf.aggregate_candidate(c2b_corr)
     nondiag_ax = c2b["thermal_axiverse_delta_neff_for_voxel"]["poly249_nondiag_kklt_Nc8"]
-    m_ax_ev = nondiag_ax["lightest_modulus_or_axion_mass_GeV"] * 1e9
+    m_ax_ev = nondiag_ax["lightest_modulus_or_axion_mass_GeV"] * decimal.Decimal("1e9")
     f_ax_gev = nondiag_ax["ungauged_decay_constant_f_i_GeV"][0]
     bcls_r = c2b["primordial_r_fibre_inflation_for_swift_prism"]["published_r_corridor"]
     classes_out.append(
@@ -368,6 +369,17 @@ def _evaluate_link3_classes(ingested: dict[str, Any]) -> list[dict[str, Any]]:
     return classes_out
 
 
+def _json_val_eq(a: Any, b: Any) -> bool:
+    """Compare Decimal-parsed JSON scalars/lists against pinned float/int/bool/str values."""
+    if isinstance(a, bool) or isinstance(b, bool):
+        return a is b
+    if isinstance(a, (int, float, decimal.Decimal)) and isinstance(b, (int, float, decimal.Decimal)):
+        return math.isclose(float(a), float(b), rel_tol=0.0, abs_tol=0.0)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(_json_val_eq(x, y) for x, y in zip(a, b))
+    return a == b
+
+
 def _replay_bhsr_7887dd4_parity(ax_gate: dict[str, Any]) -> dict[str, Any]:
     # 1. Verify embedded 7887dd4 constants, rules, 5 conservative BHs, QCD, and ULA tables match pin
     params_match = True
@@ -376,18 +388,18 @@ def _replay_bhsr_7887dd4_parity(ax_gate: dict[str, Any]) -> dict[str, Any]:
             params_match = False
     src = ax_gate["primary_sources"]
     for k, v in clf.AXIVERSE_7887DD4_BHSR_RULES.items():
-        if src["bhsr_physics_rules"][k] != v:
+        if not _json_val_eq(src["bhsr_physics_rules"][k], v):
             params_match = False
     for bh_name, bh_vals in clf.AXIVERSE_7887DD4_BH_CATALOG.items():
         gate_bh = src["bhsr_stellar_catalog"][bh_name]
         for fk, fv in bh_vals.items():
-            if gate_bh[fk] != fv:
+            if not _json_val_eq(gate_bh[fk], fv):
                 params_match = False
     for k, v in clf.AXIVERSE_7887DD4_QCD.items():
-        if src["qcd_axion_corridor"][k] != v:
+        if not _json_val_eq(src["qcd_axion_corridor"][k], v):
             params_match = False
     for k, v in clf.AXIVERSE_7887DD4_ULA.items():
-        if src["ula_structure_corridor"][k] != v:
+        if not _json_val_eq(src["ula_structure_corridor"][k], v):
             params_match = False
 
     # 2. Replay all 9/9 7887dd4 synthetic_reachability_fixtures
@@ -574,38 +586,40 @@ def _replay_gravity_fixtures(
     }
 
 
-def _replay_decimal_precision_fixtures() -> dict[str, Any]:
-    """Replay @calcite #916 (4 raw-JSON Decimal fixtures) + #889 E-cosmo v2 & thermal Decimal probes."""
-    calcite_raw_cases = [
-        (
-            "calcite_916_alpha_below_one_disjoint",
-            '{"model": "single_yukawa", "alpha": [0.999999999999999999999, 0.999999999999999999999], "range_um": [50, 50]}',
-            "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
-        ),
-        (
-            "calcite_916_lambda_above_100_straddle",
-            '{"model": "single_yukawa", "alpha": [1, 1], "range_um": [50, 100.0000000000000000001]}',
-            "UNRESOLVED",
-        ),
-        (
-            "calcite_916_lambda_above_38p6_excluded",
-            '{"model": "single_yukawa", "alpha": [1, 1], "range_um": [38.60000000000000000001, 50]}',
-            "EXCLUDED",
-        ),
-        (
-            "calcite_916_control_interior_excluded",
-            '{"model": "single_yukawa", "alpha": [1, 1], "range_um": [40, 40]}',
-            "EXCLUDED",
-        ),
-    ]
+def _replay_decimal_precision_fixtures(raw_json_fixtures: dict[str, Any]) -> dict[str, Any]:
+    """Replay 7/7 @calcite raw-JSON fixtures via both direct JSON and sibling-Decimal paths + #889/#978/#1014 probes."""
+    relation_to_slot = {
+        "contained": "EXCLUDED",
+        "partial_overlap": "UNRESOLVED",
+        "disjoint": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+    }
     cases: list[dict[str, Any]] = []
-    passed = 0
-    for cid, raw_json, expected_slot in calcite_raw_cases:
-        out = clf.classify_short_range_gravity_json(raw_json)
-        ok = out["status"] == expected_slot
+    raw_7_passed = 0
+    for fix in raw_json_fixtures["cases"]:
+        expected_slot = relation_to_slot[fix["box_relation"]]
+        out_direct = clf.classify_short_range_gravity_json(fix["raw_case"])
+        parsed = clf.loads_strict_json_decimal(fix["raw_case"])
+        out_sibling = clf.classify_short_range_gravity(
+            parsed["alpha"][0],
+            parsed["alpha"][1],
+            parsed["range_um"][0],
+            parsed["range_um"][1],
+            True,
+            clf.LEE_CONSTRUCTION_ID,
+            True,
+        )
+        ok = out_direct["status"] == expected_slot and out_sibling["status"] == expected_slot
         if ok:
-            passed += 1
-        cases.append({"id": cid, "expected": expected_slot, "actual": out["status"], "match": ok})
+            raw_7_passed += 1
+        cases.append(
+            {
+                "id": f"raw_json_7_{fix['id']}",
+                "expected": expected_slot,
+                "actual_direct": out_direct["status"],
+                "actual_sibling_decimal": out_sibling["status"],
+                "match": ok,
+            }
+        )
 
     other_decimal_cases = [
         (
@@ -633,7 +647,18 @@ def _replay_decimal_precision_fixtures() -> dict[str, Any]:
             clf.classify_thermal_dneff(decimal.Decimal("0.05"), decimal.Decimal("0.16999999999999999999"))["status"],
             "COMPATIBLE",
         ),
+        (
+            "calcite_978_e1a_below_2p4e34_excluded",
+            clf.classify_proton_dim6(decimal.Decimal("2.39999999999999999999e34"), decimal.Decimal("2.39999999999999999999e34"))["status"],
+            "EXCLUDED",
+        ),
+        (
+            "calcite_978_e1a_exact_2p4e34_compatible",
+            clf.classify_proton_dim6(decimal.Decimal("2.4e34"), decimal.Decimal("2.4e34"))["status"],
+            "COMPATIBLE",
+        ),
     ]
+    passed = raw_7_passed
     for cid, actual, expected in other_decimal_cases:
         ok = actual == expected
         if ok:
@@ -641,6 +666,8 @@ def _replay_decimal_precision_fixtures() -> dict[str, Any]:
         cases.append({"id": cid, "expected": expected, "actual": actual, "match": ok})
 
     return {
+        "raw_json_7_total": len(raw_json_fixtures["cases"]),
+        "raw_json_7_passed": raw_7_passed,
         "total": len(cases),
         "passed": passed,
         "cases": cases,
@@ -687,7 +714,7 @@ def _evaluate_b2_moritz_trilayers(b2_eval: dict[str, Any]) -> dict[str, Any]:
                 "lcs_pfv_scope": row["lcs_pfv_scope"],
                 "L_budget": row["L_budget"],
                 "certified_pfv_count": int(row["certified_pfv_count"]),
-                "min_Q_PFV": row["min_Q_PFV"],
+                "min_Q_PFV": float(row["min_Q_PFV"]) if isinstance(row["min_Q_PFV"], decimal.Decimal) else row["min_Q_PFV"],
                 "gravity_slot": corr["short_range_gravity_2d_box"]["status"],
                 "aggregate_status": agg["aggregate_status"],
                 "gate_5_open": agg["gate_5_open"],
@@ -785,9 +812,9 @@ def _replay_ecosmo_v2_parity(ecosmo_gate: dict[str, Any]) -> dict[str, Any]:
         ok = err <= float(ecosmo_gate["derived_expected"]["tolerance_abs"])
         if ok:
             derived_passed += 1
-        derived_details[k] = {"recomputed": got_v, "gate_expected": exp_v, "abs_err": err, "match": ok}
+        derived_details[k] = {"recomputed": got_v, "gate_expected": float(exp_v), "abs_err": err, "match": ok}
 
-    # 3. Replay all 23/23 pre-registered rows & 115/115 flags against evaluate_ecosmo_v2_point
+    # 3. Replay all 27/27 pre-registered E-cosmo v2.1 rows & 189/189 flags against evaluate_ecosmo_v2_point
     rows_passed = 0
     flags_passed = 0
     flags_total = 0
@@ -816,7 +843,7 @@ def _replay_ecosmo_v2_parity(ecosmo_gate: dict[str, Any]) -> dict[str, Any]:
             }
         )
 
-    # 4. Replay 9 interval controls through classify_neutrino_sum
+    # 4. Replay 15 interval & paired splitting-box controls (#926, #951) through classify_neutrino_sum
     interval_controls = [
         ("iv_no_fail_osc", ("NO", 0.050, 0.055), {}, "FAIL_OSC", "EXCLUDED"),
         ("iv_no_marginal_osc", ("NO", 0.0580, 0.0585), {}, "MARGINAL_OSC", "UNRESOLVED"),
@@ -827,6 +854,12 @@ def _replay_ecosmo_v2_parity(ecosmo_gate: dict[str, Any]) -> dict[str, Any]:
         ("iv_io_killed_lightest", ("IO", 0.1335, 0.1345), {"lightest_lo_eV": 0.0241, "lightest_hi_eV": 0.0242}, "KILLED_OSC_95", "EXCLUDED"),
         ("iv_no_de", ("NO", 0.060, 0.150), {"cosmology": "DE"}, "UNRESOLVED_DE", "UNRESOLVED"),
         ("iv_no_exact_edge_eschema", ("NO", 0.060, 0.101), {}, "UNRESOLVED_BOUNDARY_OR_STRADDLE", "UNRESOLVED"),
+        ("paired_926_case1_infeasible", ("NO", decimal.Decimal("0.060"), decimal.Decimal("0.070")), {"lightest_lo_eV": decimal.Decimal("0.020"), "lightest_hi_eV": decimal.Decimal("0.022")}, "FAIL_OSC", "EXCLUDED"),
+        ("paired_926_case2_infeasible", ("NO", decimal.Decimal("0.090"), decimal.Decimal("0.099")), {"lightest_lo_eV": decimal.Decimal("0.0225"), "lightest_hi_eV": decimal.Decimal("0.0225")}, "FAIL_OSC", "EXCLUDED"),
+        ("paired_926_case3_straddle", ("NO", decimal.Decimal("0.100"), decimal.Decimal("0.102")), {"lightest_lo_eV": decimal.Decimal("0.020"), "lightest_hi_eV": decimal.Decimal("0.024")}, "UNRESOLVED_BOUNDARY_OR_STRADDLE", "UNRESOLVED"),
+        ("paired_926_case4_clipped_compat", ("NO", decimal.Decimal("0.100"), decimal.Decimal("0.1009")), {"lightest_lo_eV": decimal.Decimal("0.020"), "lightest_hi_eV": decimal.Decimal("0.024")}, "SURVIVES_OSC_LCDM", "COMPATIBLE"),
+        ("paired_951_below_corner", ("NO", decimal.Decimal("0.090"), decimal.Decimal("0.100869142089663309873046")), {"lightest_lo_eV": decimal.Decimal("0.0225"), "lightest_hi_eV": decimal.Decimal("0.0225")}, "FAIL_OSC", "EXCLUDED"),
+        ("paired_951_above_corner", ("NO", decimal.Decimal("0.090"), decimal.Decimal("0.100869142089663309873047")), {"lightest_lo_eV": decimal.Decimal("0.0225"), "lightest_hi_eV": decimal.Decimal("0.0225")}, "SURVIVES_OSC_LCDM", "COMPATIBLE"),
     ]
     iv_passed = 0
     for _, args, kw, exp_raw, exp_slot in interval_controls:
@@ -944,7 +977,7 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     for key, rel in INGESTED_REL_PATHS.items():
         path = SCRATCH_ROOT / rel
         raw = path.read_bytes()
-        data = clf.loads_strict_json(raw.decode("utf-8"))
+        data = clf.loads_strict_json_decimal(raw.decode("utf-8"))
         ingested[key] = {
             "path": rel,
             "bytes": len(raw),
@@ -954,10 +987,10 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
 
     lean_status = lean_check.check_lean()
     bhsr_union = ingested["E_axiverse_fa_handoff"]["data"]["bhsr_conservative_union"]
-    bhsr_bands = _compute_bhsr_kill_bands(bhsr_union["m_min_eV"], bhsr_union["m_max_eV"])
+    bhsr_bands = _compute_bhsr_kill_bands(float(bhsr_union["m_min_eV"]), float(bhsr_union["m_max_eV"]))
     bhsr_parity = _replay_bhsr_7887dd4_parity(ingested["E_axiverse_fa_design_gate"]["data"])
-    ecosmo_v2_parity = _replay_ecosmo_v2_parity(ingested["E_cosmo_v2_design_gate"]["data"])
-    decimal_replay = _replay_decimal_precision_fixtures()
+    ecosmo_v2_parity = _replay_ecosmo_v2_parity(ingested["E_cosmo_v2_1_design_gate"]["data"])
+    decimal_replay = _replay_decimal_precision_fixtures(ingested["gravity_raw_json_7_fixtures"]["data"])
     b2_trilayer_cascade = _evaluate_b2_moritz_trilayers(ingested["B2_b1_trilayer_evaluated"]["data"])
     corridors_50d = _compute_corridors_50d()
     link3_matrix = _evaluate_link3_classes(ingested)
@@ -966,17 +999,18 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         ingested["gravity_v4_design_gate"]["data"],
         ingested["gravity_v4_handoff"]["data"],
     )
-    gravity_replay["v4p1_gaussian_window_coverage_percent"] = ingested["gravity_v4p1_handoff"]["data"]["single_yukawa"]["gaussian_window_coverage_percent"]
+    gravity_replay["v4p1_gaussian_window_coverage_percent"] = float(ingested["gravity_v4p1_handoff"]["data"]["single_yukawa"]["gaussian_window_coverage_percent"])
     stress_10k = _stress_benchmark_10k()
 
     # Cross-check against X-E-AxionIso audited counterexample (69f07a4)
     xe_iso = ingested["XE_axion_iso_handoff"]["data"]["headline"]
+    xe_exact = float(xe_iso["false_exclusion_exact_beta_iso"])
     f01_replay = clf.classify_tensor_and_axion_cdi(
         0.004,
         0.010,
         {"F_a": 1.0e-6, "theta_i": 1.0e-6, "H_inf": 1.0e10, "f_I": 1.0e12, "D": 2.0e6, "n_ii": 1.0, "correlation": 0.0},
     )
-    f01_exact_rel_diff = abs(f01_replay["beta_iso_exact"] - xe_iso["false_exclusion_exact_beta_iso"]) / xe_iso["false_exclusion_exact_beta_iso"]
+    f01_exact_rel_diff = abs(f01_replay["beta_iso_exact"] - xe_exact) / xe_exact
 
     ingested_manifest = {
         k: {"path": v["path"], "bytes": v["bytes"], "sha256": v["sha256"]}
@@ -997,7 +1031,7 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         "xe_axion_iso_f01_replay": {
             "beta_iso_linear": f01_replay["beta_iso_linear"],
             "beta_iso_exact": f01_replay["beta_iso_exact"],
-            "audit_handoff_exact": xe_iso["false_exclusion_exact_beta_iso"],
+            "audit_handoff_exact": xe_exact,
             "rel_diff": f01_exact_rel_diff,
             "status": f01_replay["status"],
         },
@@ -1050,12 +1084,16 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
             "b2_trilayer_pfvs_tracked": b2_trilayer_cascade["trilayer_pfvs_tracked"],
             "decimal_precision_passed": decimal_replay["passed"],
             "decimal_precision_total": decimal_replay["total"],
+            "gravity_raw_json_7_passed": decimal_replay["raw_json_7_passed"],
+            "gravity_raw_json_7_total": decimal_replay["raw_json_7_total"],
             "ecosmo_v2_derived_passed": ecosmo_v2_parity["derived_passed"],
             "ecosmo_v2_derived_total": ecosmo_v2_parity["derived_total"],
             "ecosmo_v2_flags_passed": ecosmo_v2_parity["flags_passed"],
             "ecosmo_v2_flags_total": ecosmo_v2_parity["flags_total"],
             "ecosmo_v2_rows_passed": ecosmo_v2_parity["rows_passed"],
             "ecosmo_v2_rows_total": ecosmo_v2_parity["rows_total"],
+            "ecosmo_interval_controls_passed": ecosmo_v2_parity["interval_controls_passed"],
+            "ecosmo_interval_controls_total": ecosmo_v2_parity["interval_controls_total"],
             "gravity_fixtures_passed": gravity_replay["cases_passed"],
             "gravity_fixtures_total": gravity_replay["cases_total"],
             "gravity_v4_controls_passed": gravity_replay["v4_controls_passed"],

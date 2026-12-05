@@ -1,4 +1,4 @@
-"""Compile pure-Init Lean 4.36.0 theorems and run 10 live Lean mutation checks."""
+"""Compile pure-Init Lean 4.36.0 theorems and run 12 live Lean mutation checks."""
 
 from __future__ import annotations
 
@@ -125,6 +125,16 @@ def check_lean() -> dict[str, Any]:
             "M10_ecosmo_marginal_gets_survival",
             r"else if s < floorCentral then SlotStatus\.unresolved",
             "else if s < floorCentral then SlotStatus.compatible",
+        ),
+        (
+            "M11_full_tower_override_allowed",
+            r"if !modelIsSingleYukawa then SlotStatus\.templateRequired",
+            "if (!modelIsSingleYukawa) && (!matched) then SlotStatus.templateRequired",
+        ),
+        (
+            "M12_splitting_corner_ignores_qsq",
+            r"else decide \(q \* q ≥ 4 \* a \* b\)",
+            "else true",
         ),
     ]
 

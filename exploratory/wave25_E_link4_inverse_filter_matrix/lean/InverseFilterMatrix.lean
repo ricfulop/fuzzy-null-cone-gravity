@@ -396,6 +396,27 @@ theorem decimal_precision_lambda_38p6_and_100_exact :
     (100000000000000000000001 : Nat) > 100000000000000000000000 := by
   omega
 
+def splittingCornerAbove (t q a b : Int) : Bool :=
+  if t ≤ 0 then false
+  else if q ≤ 0 then false
+  else decide (q * q ≥ 4 * a * b)
+
+-- (31) Exact square-root-free NuFIT 6.0 3-sigma splitting-box witnesses (#926/#951, scaled by 10^4).
+theorem exact_splitting_algebraic_sign_926 :
+    splittingCornerAbove 765 231955 57545 295725 = false ∧
+    splittingCornerAbove 779 249021 59820 298000 = false ∧
+    splittingCornerAbove 809 322461 46920 285100 = true := by
+  decide
+
+def classifyGravityJsonModel (modelIsSingleYukawa matched : Bool) (aLo aHi lLo lHi : Int) : SlotStatus :=
+  if !modelIsSingleYukawa then SlotStatus.templateRequired
+  else classifyBox2D matched aLo aHi lLo lHi
+
+-- (32) Explicit non-single-Yukawa model label routes to TEMPLATE_CHECK_REQUIRED regardless of matched flag (#1007).
+theorem gravity_non_single_yukawa_model_never_excludes (matched : Bool) (aLo aHi lLo lHi : Int) :
+    classifyGravityJsonModel false matched aLo aHi lLo lHi = SlotStatus.templateRequired := by
+  rfl
+
 #print axioms aggregate_excluded_dominates
 #print axioms aggregate_append_excluded
 #print axioms aggregate_survives_iff_all_compatible
@@ -426,3 +447,5 @@ theorem decimal_precision_lambda_38p6_and_100_exact :
 #print axioms ecosmo_v2_de_above_floor_never_excluded
 #print axioms decimal_precision_alpha_below_one_disjoint
 #print axioms decimal_precision_lambda_38p6_and_100_exact
+#print axioms exact_splitting_algebraic_sign_926
+#print axioms gravity_non_single_yukawa_model_never_excludes

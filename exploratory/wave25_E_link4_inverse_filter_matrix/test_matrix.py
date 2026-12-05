@@ -1,4 +1,4 @@
-"""Full verification, figure, and exhaustive leaf-tamper test suite for Wave 25 E-Matrix (AMD-03)."""
+"""Full verification, figure, and exhaustive leaf-tamper test suite for Wave 25 E-Matrix (AMD-04)."""
 
 from __future__ import annotations
 
@@ -94,12 +94,16 @@ def validate_handoff(
         "b2_trilayer_pfvs_tracked": trilayer_p["trilayer_pfvs_tracked"],
         "decimal_precision_passed": dec_p["passed"],
         "decimal_precision_total": dec_p["total"],
+        "gravity_raw_json_7_passed": dec_p["raw_json_7_passed"],
+        "gravity_raw_json_7_total": dec_p["raw_json_7_total"],
         "ecosmo_v2_derived_passed": ecosmo_p["derived_passed"],
         "ecosmo_v2_derived_total": ecosmo_p["derived_total"],
         "ecosmo_v2_flags_passed": ecosmo_p["flags_passed"],
         "ecosmo_v2_flags_total": ecosmo_p["flags_total"],
         "ecosmo_v2_rows_passed": ecosmo_p["rows_passed"],
         "ecosmo_v2_rows_total": ecosmo_p["rows_total"],
+        "ecosmo_interval_controls_passed": ecosmo_p["interval_controls_passed"],
+        "ecosmo_interval_controls_total": ecosmo_p["interval_controls_total"],
         "gravity_fixtures_passed": grav["cases_passed"],
         "gravity_fixtures_total": grav["cases_total"],
         "gravity_v4_controls_passed": grav["v4_controls_passed"],
@@ -155,20 +159,21 @@ def test_lean_certificate_clean_and_mutations_killed() -> None:
     assert lean_doc["has_native_decide"] is False
     assert lean_doc["pure_init_only"] is True
     assert lean_doc["allowed_axioms_only"] is True
-    assert lean_doc["theorem_count"] == 30
-    assert lean_doc["mutations_total"] == 10
-    assert lean_doc["mutations_killed"] == 10
+    assert lean_doc["theorem_count"] == 32
+    assert lean_doc["mutations_total"] == 12
+    assert lean_doc["mutations_killed"] == 12
 
 
 def test_matrix_results_fixtures_parity_and_stress() -> None:
     m = clf.load_strict_json(str(TRACK_DIR / "results" / "survival_matrix.json"))
-    assert len(m["ingested_artifacts"]) == 14
+    assert len(m["ingested_artifacts"]) == 15
     assert "wave25-E-cosmo-numass-2026-12-04/handoff.json" not in {
         v["path"] for v in m["ingested_artifacts"].values()
     }
 
     dec_p = m["decimal_precision_replay"]
-    assert dec_p["total"] == 9 and dec_p["passed"] == 9
+    assert dec_p["raw_json_7_total"] == 7 and dec_p["raw_json_7_passed"] == 7
+    assert dec_p["total"] == 14 and dec_p["passed"] == 14
 
     b2_tri = m["b2_moritz_trilayer_cascade"]
     assert b2_tri["marks_evaluated"] == 9
@@ -189,12 +194,12 @@ def test_matrix_results_fixtures_parity_and_stress() -> None:
     assert ecosmo_p["derived_total"] == 16
     assert ecosmo_p["derived_passed"] == 16
     assert ecosmo_p["derived_max_abs_err"] < 1e-12
-    assert ecosmo_p["rows_total"] == 23
-    assert ecosmo_p["rows_passed"] == 23
-    assert ecosmo_p["flags_total"] == 115
-    assert ecosmo_p["flags_passed"] == 115
-    assert ecosmo_p["interval_controls_total"] == 9
-    assert ecosmo_p["interval_controls_passed"] == 9
+    assert ecosmo_p["rows_total"] == 27
+    assert ecosmo_p["rows_passed"] == 27
+    assert ecosmo_p["flags_total"] == 189
+    assert ecosmo_p["flags_passed"] == 189
+    assert ecosmo_p["interval_controls_total"] == 15
+    assert ecosmo_p["interval_controls_passed"] == 15
 
     grav = m["gravity_conformance_replay"]
     assert grav["cases_total"] == 12
@@ -300,3 +305,23 @@ def test_exhaustive_handoff_leaf_tamper_detected() -> None:
             cursor[last] = str(orig_val) + "_TAMPER"  # type: ignore[index]
         with pytest.raises((ValueError, AssertionError, KeyError)):
             validate_handoff(tampered, matrix_doc, lean_doc)
+
+
+def test_calcite_1021_decimal_sibling_loader_no_false_exclusions() -> None:
+    rep_src = (TRACK_DIR / "reproduce.py").read_text(encoding="utf-8")
+    assert "clf.loads_strict_json_decimal(raw.decode(" in rep_src
+    assert "clf.loads_strict_json(raw.decode(" not in rep_src
+
+    p_alpha = clf.loads_strict_json_decimal('{"alpha": [0.999999999999999999999, 0.999999999999999999999], "range_um": [50, 50]}')
+    r_alpha = clf.classify_short_range_gravity(
+        p_alpha["alpha"][0], p_alpha["alpha"][1], p_alpha["range_um"][0], p_alpha["range_um"][1],
+        True, clf.LEE_CONSTRUCTION_ID, True,
+    )
+    assert r_alpha["status"] == "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW"
+
+    p_lam = clf.loads_strict_json_decimal('{"alpha": [1, 1], "range_um": [50, 100.0000000000000000001]}')
+    r_lam = clf.classify_short_range_gravity(
+        p_lam["alpha"][0], p_lam["alpha"][1], p_lam["range_um"][0], p_lam["range_um"][1],
+        True, clf.LEE_CONSTRUCTION_ID, True,
+    )
+    assert r_lam["status"] == "UNRESOLVED"
