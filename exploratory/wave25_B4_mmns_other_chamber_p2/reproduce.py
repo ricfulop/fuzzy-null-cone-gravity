@@ -51,7 +51,8 @@ def make_figure(results: dict, out_dir: Path):
     plt.rcParams["ps.fonttype"] = 42
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    poly_names = list(results["stage1"]["s1_by_polytope"].keys())
+    ctrl_by_name = {c["name"]: c for c in results["stage0"]["controls"]}
+    poly_names = [c["name"] for c in results["stage0"]["controls"]]
     totals = [results["stage1"]["s1_by_polytope"][n]["strict_ready_triangles"] for n in poly_names]
     p2_ok = [results["stage1"]["s1_by_polytope"][n]["p2_star_verified"] for n in poly_names]
     full_cond = [max(results["stage1"]["s1_by_polytope"][n]["condenser_rank_full_v0"],
@@ -67,7 +68,7 @@ def make_figure(results: dict, out_dir: Path):
     ax1.bar([i + 0.5 * w for i in x], full_cond, width=w, label="Full h11-1 condenser rank", color="#8172B3")
     ax1.bar([i + 1.5 * w for i in x], o7_ok, width=w, label="O7-disjoint on X", color="#C44E52")
     ax1.set_xticks(x)
-    ax1.set_xticklabels([f"{n}\n(h11={results['stage0']['controls'][i]['h11']})" for i, n in enumerate(poly_names)], fontsize=9)
+    ax1.set_xticklabels([f"{n}\n(h11={ctrl_by_name[n]['h11']})" for n in poly_names], fontsize=9)
     ax1.set_ylabel("Triangle count", fontsize=10)
     ax1.set_ylim(0, max(totals) * 1.28)
     ax1.set_title("Other-Chamber P2 FRST Survival Funnel", fontsize=11, fontweight="bold")
@@ -76,7 +77,7 @@ def make_figure(results: dict, out_dir: Path):
     ax1.spines["right"].set_visible(False)
 
     # Panel 2: max d_pub achieved vs h11 - 1 threshold
-    h11_m1 = [results["stage0"]["controls"][i]["h11"] - 1 for i in range(len(poly_names))]
+    h11_m1 = [ctrl_by_name[n]["h11"] - 1 for n in poly_names]
     max_dp = [results["stage1"]["s1_by_polytope"][n]["max_d_pub_2skel"] for n in poly_names]
     min_nbrs = [results["stage1"]["s1_by_polytope"][n]["min_condenser_nbrs"] for n in poly_names]
     ax2.bar([i - 0.18 for i in x], h11_m1, width=0.34, label="Required d_pub = h11 - 1", color="#8172B3")

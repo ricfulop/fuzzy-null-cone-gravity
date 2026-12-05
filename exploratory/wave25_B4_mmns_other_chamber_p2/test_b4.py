@@ -380,3 +380,49 @@ def test_check_outputs_and_tamper_mutations(tmp_path):
     (tmp_path / "handoff.json").write_text(json.dumps(bad_h2, allow_nan=False), encoding="utf-8")
     with pytest.raises(AssertionError):
         check_outputs(tmp_path)
+
+
+def test_check_runtime_guards_fail_closed(monkeypatch):
+    """Verify #1224 fail-closed guard behavior on Darwin command failure, parse miss, or low headroom."""
+    if os.uname().sysname != "Darwin":
+        return
+
+    class FakeProc:
+        def __init__(self, rc, stdout):
+            self.returncode = rc
+            self.stdout = stdout
+
+    # 1. memory_pressure nonzero exit -> raises
+    monkeypatch.setattr(subprocess, "run", lambda cmd, **kw: FakeProc(1, "") if cmd[0] == "memory_pressure" else FakeProc(0, "CPU usage: 30.0% idle"))
+    with pytest.raises(RuntimeError, match="memory_pressure failed"):
+        check_runtime_guards()
+
+    # 2. memory_pressure parse miss -> raises
+    monkeypatch.setattr(subprocess, "run", lambda cmd, **kw: FakeProc(0, "bad output") if cmd[0] == "memory_pressure" else FakeProc(0, "CPU usage: 30.0% idle"))
+    with pytest.raises(RuntimeError, match="missing free percentage"):
+        check_runtime_guards()
+
+    # 3. memory_pressure below threshold -> raises
+    monkeypatch.setattr(subprocess, "run", lambda cmd, **kw: FakeProc(0, "System-wide memory free percentage: 24%") if cmd[0] == "memory_pressure" else FakeProc(0, "CPU usage: 30.0% idle"))
+    with pytest.raises(RuntimeError, match="< 25.0%"):
+        check_runtime_guards()
+
+    # 4. top nonzero exit -> raises
+    monkeypatch.setattr(subprocess, "run", lambda cmd, **kw: FakeProc(0, "System-wide memory free percentage: 65%") if cmd[0] == "memory_pressure" else FakeProc(2, ""))
+    with pytest.raises(RuntimeError, match="top failed"):
+        check_runtime_guards()
+
+    # 5. top parse miss -> raises
+    monkeypatch.setattr(subprocess, "run", lambda cmd, **kw: FakeProc(0, "System-wide memory free percentage: 65%") if cmd[0] == "memory_pressure" else FakeProc(0, "unparsed top"))
+    with pytest.raises(RuntimeError, match="missing CPU idle"):
+        check_runtime_guards()
+
+    # 6. top below threshold -> raises
+    monkeypatch.setattr(subprocess, "run", lambda cmd, **kw: FakeProc(0, "System-wide memory free percentage: 65%") if cmd[0] == "memory_pressure" else FakeProc(0, "CPU usage: 50.0% user, 35.1% sys, 14.9% idle"))
+    with pytest.raises(RuntimeError, match="< 15.0%"):
+        check_runtime_guards()
+
+    # 7. exact passing threshold -> succeeds
+    monkeypatch.setattr(subprocess, "run", lambda cmd, **kw: FakeProc(0, "System-wide memory free percentage: 25%") if cmd[0] == "memory_pressure" else FakeProc(0, "CPU usage: 50.0% user, 35.0% sys, 15.0% idle"))
+    res = check_runtime_guards()
+    assert res["mac_mem_free_pct"] == 25.0 and res["mac_cpu_idle_pct"] == 15.0

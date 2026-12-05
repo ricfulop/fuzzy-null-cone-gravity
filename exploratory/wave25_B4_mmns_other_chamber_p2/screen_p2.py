@@ -87,7 +87,8 @@ def load_mmns_dataframe(cache_dir: Path | None = None):
 
 
 def check_runtime_guards(est_rss_mb: float = 400.0):
-    """Check Linux MemAvailable (Spark) and macOS headroom gate (#668: mem free >= 25%, CPU idle >= 15%)."""
+    """Check Linux MemAvailable (Spark) and macOS headroom gate (#668, fail-closed per #1224)."""
+    import math
     import re
     import subprocess
 
@@ -98,27 +99,34 @@ def check_runtime_guards(est_rss_mb: float = 400.0):
             if line.startswith("MemAvailable:"):
                 kb = int(line.split()[1])
                 mem_avail_mb = kb / 1024.0
-                if mem_avail_mb < 2.0 * est_rss_mb:
+                if not math.isfinite(mem_avail_mb) or mem_avail_mb < 2.0 * est_rss_mb:
                     raise RuntimeError(f"MemAvailable {mem_avail_mb:.1f} MB < 2x est RSS {2*est_rss_mb:.1f} MB")
                 break
+        if mem_avail_mb is None:
+            raise RuntimeError("Linux /proc/meminfo missing MemAvailable reading")
     load1 = os.getloadavg()[0] if hasattr(os, "getloadavg") else 0.0
     mem_free_pct = None
     cpu_idle_pct = None
     if os.uname().sysname == "Darwin":
         mp = subprocess.run(["memory_pressure", "-Q"], capture_output=True, text=True)
-        if mp.returncode == 0:
-            m_mem = re.search(r"System-wide memory free percentage:\s*(\d+(?:\.\d+)?)%", mp.stdout)
-            if m_mem:
-                mem_free_pct = float(m_mem.group(1))
-                if mem_free_pct < 25.0:
-                    raise RuntimeError(f"macOS memory_pressure free {mem_free_pct:.1f}% < 25.0% guard")
+        if mp.returncode != 0:
+            raise RuntimeError(f"macOS memory_pressure failed with exit {mp.returncode}")
+        m_mem = re.search(r"System-wide memory free percentage:\s*(\d+(?:\.\d+)?)%", mp.stdout)
+        if not m_mem:
+            raise RuntimeError("macOS memory_pressure output missing free percentage")
+        mem_free_pct = float(m_mem.group(1))
+        if not math.isfinite(mem_free_pct) or mem_free_pct < 25.0:
+            raise RuntimeError(f"macOS memory_pressure free {mem_free_pct:.1f}% < 25.0% guard")
+
         tp = subprocess.run(["top", "-l", "1", "-n", "0"], capture_output=True, text=True)
-        if tp.returncode == 0:
-            m_cpu = re.search(r"(\d+(?:\.\d+)?)%\s*idle", tp.stdout)
-            if m_cpu:
-                cpu_idle_pct = float(m_cpu.group(1))
-                if cpu_idle_pct < 15.0:
-                    raise RuntimeError(f"macOS CPU idle {cpu_idle_pct:.1f}% < 15.0% guard")
+        if tp.returncode != 0:
+            raise RuntimeError(f"macOS top failed with exit {tp.returncode}")
+        m_cpu = re.search(r"(\d+(?:\.\d+)?)%\s*idle", tp.stdout)
+        if not m_cpu:
+            raise RuntimeError("macOS top output missing CPU idle percentage")
+        cpu_idle_pct = float(m_cpu.group(1))
+        if not math.isfinite(cpu_idle_pct) or cpu_idle_pct < 15.0:
+            raise RuntimeError(f"macOS CPU idle {cpu_idle_pct:.1f}% < 15.0% guard")
     return {
         "load_1min": round(load1, 2),
         "mem_avail_mb": mem_avail_mb,
