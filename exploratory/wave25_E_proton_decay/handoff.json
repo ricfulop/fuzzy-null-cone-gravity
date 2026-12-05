@@ -1,0 +1,67 @@
+{
+  "c4_verdict": "NOT_ASSESSED",
+  "current_90cl_partial_lifetime_lower_limits_years": {
+    "p_to_e_plus_pi0": 2.4e+34,
+    "p_to_nu_bar_K_plus": 5.9e+33
+  },
+  "dune_400_kton_year_p_to_nu_bar_K_plus_background_free_estimate_years": 1.3e+34,
+  "dune_400_kton_year_p_to_nu_bar_K_plus_full_simulation_range_years": [
+    8.7e+33,
+    1.1e+34
+  ],
+  "future_to_current_sensitivity_multipliers": {
+    "dune_background_free_p_to_nu_bar_K_plus": 2.203389830508,
+    "dune_full_simulation_p_to_nu_bar_K_plus": [
+      1.474576271186,
+      1.864406779661
+    ],
+    "hyper_k_p_to_e_plus_pi0": 3.25,
+    "hyper_k_p_to_nu_bar_K_plus": 5.423728813559
+  },
+  "hyper_k_10y_reference_sensitivities_years": {
+    "p_to_e_plus_pi0": 7.8e+34,
+    "p_to_nu_bar_K_plus": 3.2e+34
+  },
+  "projected_limits_are_current_exclusions": false,
+  "reachability_controls": {
+    "beyond_reference_control": {
+      "p_to_e_plus_pi0": {
+        "current": "SURVIVES_CURRENT_LIMIT",
+        "dune_400_kton_year": "OPEN_NO_QUANTITATIVE_REFERENCE",
+        "hyper_k_10y": "AT_OR_ABOVE_HYPER_K_10Y_REFERENCE"
+      },
+      "p_to_nu_bar_K_plus": {
+        "current": "SURVIVES_CURRENT_LIMIT",
+        "dune_400_kton_year": "AT_OR_ABOVE_DUNE_FULL_SIMULATION_RANGE",
+        "hyper_k_10y": "AT_OR_ABOVE_HYPER_K_10Y_REFERENCE"
+      }
+    },
+    "current_exclusion_control": {
+      "p_to_e_plus_pi0": {
+        "current": "EXCLUDED_BY_CURRENT_LIMIT",
+        "dune_400_kton_year": "OPEN_NO_QUANTITATIVE_REFERENCE",
+        "hyper_k_10y": "BELOW_HYPER_K_10Y_REFERENCE"
+      },
+      "p_to_nu_bar_K_plus": {
+        "current": "EXCLUDED_BY_CURRENT_LIMIT",
+        "dune_400_kton_year": "BELOW_DUNE_FULL_SIMULATION_RANGE",
+        "hyper_k_10y": "BELOW_HYPER_K_10Y_REFERENCE"
+      }
+    },
+    "future_test_priority_control": {
+      "p_to_e_plus_pi0": {
+        "current": "SURVIVES_CURRENT_LIMIT",
+        "dune_400_kton_year": "OPEN_NO_QUANTITATIVE_REFERENCE",
+        "hyper_k_10y": "BELOW_HYPER_K_10Y_REFERENCE"
+      },
+      "p_to_nu_bar_K_plus": {
+        "current": "SURVIVES_CURRENT_LIMIT",
+        "dune_400_kton_year": "WITHIN_DUNE_FULL_SIMULATION_RANGE",
+        "hyper_k_10y": "BELOW_HYPER_K_10Y_REFERENCE"
+      }
+    }
+  },
+  "schema": "wave25.proton_decay_handoff.v1",
+  "scope": "partial_lifetimes_only_no_model_prediction_or_C4_verdict",
+  "verdict": "LINK4_TWO_CHANNEL_FILTER_READY"
+}
