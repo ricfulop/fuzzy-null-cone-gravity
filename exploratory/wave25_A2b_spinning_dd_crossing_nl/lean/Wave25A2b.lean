@@ -171,6 +171,23 @@ theorem a2b_strong_and_t6_integer_thresholds :
     (17 * 115 < 1968) ∧ (2 * 10000 < 24041) := by
   decide
 
+/-- Theorem 11: Unequal-mode canonical boost denominator (k1 + k3)^2 + q^2 is strictly positive
+    for all positive normal modes k1, k3 > 0 and real transfer q (zero s_parallel poles/cuts). -/
+theorem unequal_k_boost_denom_positive (k1 k3 q : Int) (h1 : 0 < k1) (h3 : 0 < k3) :
+    0 < (k1 + k3) * (k1 + k3) + q * q := by
+  have hsum : 0 < k1 + k3 := by omega
+  have hsq1 : 0 < (k1 + k3) * (k1 + k3) := Int.mul_pos hsum hsum
+  have hsq2 : 0 ≤ q * q := int_sq_nonneg q
+  omega
+
+/-- Theorem 12: Exact large-|b| cusp-tail dominance — if lead2 * b^2 > c3 * b + c4 with b > 0,
+    then the cusp 1/b^2 term strictly dominates the 1/b^3 Thomas-Wigner shift and 1/b^4 remainder. -/
+theorem cusp_tail_dominates_remainder (lead2 c3 c4 b : Int)
+    (hb : 0 < b) (hdom : c3 * b + c4 < lead2 * b * b) :
+    0 < lead2 * b * b - c3 * b - c4 := by
+  have _ := hb
+  omega
+
 #print axioms spin1_projector_crossing_invariant
 #print axioms spin2_tt_projector_crossing_invariant
 #print axioms tm_wall_vector_transverse
@@ -181,5 +198,7 @@ theorem a2b_strong_and_t6_integer_thresholds :
 #print axioms photon_helicity_basis_bridge
 #print axioms psd_2x2_quadratic_nonneg
 #print axioms a2b_strong_and_t6_integer_thresholds
+#print axioms unequal_k_boost_denom_positive
+#print axioms cusp_tail_dominates_remainder
 
 end Wave25A2b

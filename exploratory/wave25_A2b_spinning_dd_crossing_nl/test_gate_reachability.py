@@ -234,7 +234,7 @@ def test_lean_a2b_compiles_cleanly_and_kills_four_mutations() -> None:
     axiom_lines = [
         ln for ln in proc.stdout.splitlines() if "depend" in ln and "Wave25A2b." in ln
     ]
-    assert len(axiom_lines) == 10
+    assert len(axiom_lines) == 12
     for ln in axiom_lines:
         if "does not depend on any axioms" in ln:
             continue
