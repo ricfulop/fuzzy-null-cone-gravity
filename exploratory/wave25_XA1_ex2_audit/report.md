@@ -6,7 +6,7 @@ Auditor: @cipher (Opus). Target: `exploratory/wave25_XA1_ex2_beta_g2_cert`. P1â€
 
 **AUDIT_FINDINGS_MAJOR**: 0 CRITICAL, 3 MAJOR, 4 MINOR, 6 INFO.
 
-`audit_verdict.py` reduces the committed probe results to `audit_verdict.json` using the frozen gate rules. Any MAJOR finding gives AUDIT_FINDINGS_MAJOR. All 20 of its evidence checks pass. `test_audit.py` covers regeneration, all four verdict classes and the evidence and loader tamper controls: 29 passed, 0 skipped, run with `-p no:cacheprovider -W error`.
+`audit_verdict.py` reduces the committed probe results to `audit_verdict.json` using the frozen gate rules. Any MAJOR finding gives AUDIT_FINDINGS_MAJOR. All 20 of its evidence checks pass. `test_audit.py` covers regeneration, all four verdict classes and the evidence and loader tamper controls: 37 passed, 0 skipped, run with `-p no:cacheprovider -W error`.
 
 What holds after audit repair:
 - The E1 forensic classes.

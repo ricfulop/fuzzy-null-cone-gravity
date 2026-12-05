@@ -9,12 +9,15 @@ Run: PYTHONDONTWRITEBYTECODE=1 uv run --isolated --no-project python audit_verdi
 """
 import json
 from decimal import Decimal
+from fractions import Fraction
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FROZEN = ("AUDIT_CONFIRMED", "AUDIT_CONFIRMED_WITH_NOTES", "AUDIT_FINDINGS_MAJOR", "AUDIT_REFUTED")
 SEVERITIES = ("CRITICAL", "MAJOR", "MINOR", "INFO")
 P3E2B_KEYS = {"pi/2:ig1", "pi/2:ig2", "pi:ig1", "pi:ig2"}
+P3E2E_ROWS = {"s1_th0_19/50": (Fraction(7, 240), Fraction(35, 1000)), "s1_th0_2/3": (Fraction(7, 240), Fraction(35, 1000)),
+              "s2_th0_19/50": (Fraction(3367, 240), Fraction(163, 10)), "s2_th0_2/3": (Fraction(3367, 240), Fraction(163, 10))}
 E3_COVER_KEYS = {"N_cons", "N_tight", "kstar", "neg"}
 E3_REL_KEYS = E3_COVER_KEYS | {"ratio"}
 P5B_CONTROLS = {"baseline", "3552_1_nsm_zero", "3552_2_string_false", "5404_double_pi_bhmrv", "tail_c0_eff_x10_pi",
@@ -52,6 +55,13 @@ def is_true(v):
     return v is True
 
 
+def lg_row_ok(row, r0, cap):
+    """sup|r/u| over [0, theta0] must be a native finite float with exact r/u(0) <= M < cap (u = 0 is in the range)."""
+    m = row.get("M_r_over_u_ub")
+    return (type(m) is float and m == m and abs(m) != float("inf") and row.get("r_over_u_at_0") == str(r0)
+            and r0 <= Fraction(m) < cap)
+
+
 def _rc(v):
     return isinstance(v, int) and not isinstance(v, bool)
 
@@ -87,7 +97,8 @@ def evidence(R):
     e.append(("P3", "p3e2b_probe_within", keyed_all(R["p3e2b_probe_results"]["summary"], P3E2B_KEYS, lambda v: is_true(v.get("within")))))
     e.append(("P3", "p3e2c_lg_finding", is_true(R["p3e2c_results"].get("finding"))))
     rows = R["p3e2e_results"]["rows"]
-    e.append(("P3", "p3e2e_lg_constants", rows["s2_th0_2/3"]["M_r_over_u_ub"] < 16.3 and rows["s1_th0_2/3"]["M_r_over_u_ub"] < 0.035
+    e.append(("P3", "p3e2e_lg_constants", keyed_all(rows, set(P3E2E_ROWS), lambda v: True)
+              and all(lg_row_ok(rows[k], *P3E2E_ROWS[k]) for k in P3E2E_ROWS)
               and is_true(R["p3e2e_results"].get("pumice_5265_floor_matches"))
               and is_true(R["p3e2e_results"].get("pumice_5265_shift_matches"))))
     p4 = R["p4_results"]
