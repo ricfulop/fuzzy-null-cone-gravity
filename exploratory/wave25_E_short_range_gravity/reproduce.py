@@ -125,12 +125,13 @@ def build_handoff():
             }
         )
     return {
-        "schema_version": 2,
+        "schema_version": 3,
         "design_gate_sha256": hashlib.sha256(GATE.read_bytes()).hexdigest(),
         "published_confidence_percent": gate["confidence_percent"],
         "published_sources": gate["sources"],
         "single_yukawa": {
             "likelihood_convention": "abs_alpha",
+            "construction": "gaussian_window_2sigma",
             "candidate_alpha_sign_convention": "positive_is_attractive",
             "alpha_at_least": inputs["single_yukawa_unit_coupling"],
             "lambda_strictly_above_um": radii[1],
@@ -139,6 +140,7 @@ def build_handoff():
         },
         "flat_circle_first_shell": {
             "likelihood_convention": "other",
+            "construction": "published_toroidal_leading_mode_interpretation",
             "likelihood_description": "published_toroidal_leading_mode_interpretation",
             "candidate_alpha_sign_convention": "positive_is_attractive",
             "alpha": [strength_num, strength_den],

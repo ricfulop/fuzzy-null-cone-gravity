@@ -100,10 +100,14 @@ def test_json_reader_rejects_ambiguous_or_nonfinite_inputs(raw, tmp_path):
 
 def test_published_numbers_and_independent_tail_sum():
     handoff = build_handoff()
-    assert handoff["schema_version"] == 2
+    assert handoff["schema_version"] == 3
     assert handoff["published_confidence_percent"] == 95
     assert handoff["single_yukawa"]["likelihood_convention"] == "abs_alpha"
+    assert handoff["single_yukawa"]["construction"] == "gaussian_window_2sigma"
     assert handoff["flat_circle_first_shell"]["likelihood_convention"] == "other"
+    assert handoff["flat_circle_first_shell"]["construction"] == (
+        "published_toroidal_leading_mode_interpretation"
+    )
     assert handoff["flat_circle_first_shell"]["likelihood_description"] == (
         "published_toroidal_leading_mode_interpretation"
     )
