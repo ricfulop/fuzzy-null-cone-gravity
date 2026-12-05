@@ -98,6 +98,94 @@ def _c0_raw_q(a: list[Q]) -> Q:
     return sum((c / Q(m - 1) for m, c in enumerate(a) if m >= 2 and c != 0), Q(0))
 
 
+def _atan_inv_q_bounds(inv_x: int, n_pairs: int = 16) -> tuple[Q, Q]:
+    """Provable alternating-series exact rational enclosure (lo, hi) for atan(1 / inv_x), inv_x >= 3."""
+    s = Q(0)
+    # 2*n_pairs terms: last term k = 2*n_pairs - 1 is negative -> strict lower bound!
+    for k in range(2 * n_pairs):
+        term = Q((-1) ** k, (2 * k + 1) * (inv_x ** (2 * k + 1)))
+        s += term
+    k_next = 2 * n_pairs
+    hi = s + Q(1, (2 * k_next + 1) * (inv_x ** (2 * k_next + 1)))
+    return s, hi
+
+
+def _pi_q_bounds() -> tuple[Q, Q]:
+    """Provable Machin exact rational enclosure pi_lo < pi < pi_hi (>75 digits)."""
+    a5_lo, a5_hi = _atan_inv_q_bounds(5, n_pairs=28)
+    a239_lo, a239_hi = _atan_inv_q_bounds(239, n_pairs=12)
+    pi_lo = Q(4) * (Q(4) * a5_lo - a239_hi)
+    pi_hi = Q(4) * (Q(4) * a5_hi - a239_lo)
+    return pi_lo, pi_hi
+
+
+def _exact_sm_rosters_q(gate: dict[str, Any]) -> dict[str, tuple[Q, Q, Q, Q, Q, Q]]:
+    """Pure-Fraction exact enclosures (g2_lo, g2_hi, f2_lo, f2_hi, beta_lo, beta_hi) for ALL 3 SM rosters."""
+    cc = gate["conventions_and_constants"]
+    alpha = _parse_num_q(cc["alpha_em_exact"])
+    alpha2 = alpha * alpha
+    mw = _parse_num_q(cc["M_W_GeV_exact"])
+    m_pi = _parse_num_q(cc["m_pi_charged_GeV_exact"])
+    m_K = _parse_num_q("0.493677")
+    pi_lo, pi_hi = _pi_q_bounds()
+
+    sm_spec = V.load_strict_json(INPUTS / "sm_light_spectrum_v1.json")
+    by_name = {r["name"]: r for r in sm_spec["dirac_species"]}
+
+    def dirac_c(m: Q, nq2: Q, nq4: Q) -> tuple[Q, Q, Q, Q]:
+        g2 = Q(11, 45) * nq4 * alpha2 / (m ** 4)
+        f2 = Q(-1, 15) * nq4 * alpha2 / (m ** 4)
+        num_b = Q(1, 360) * nq2 * alpha / (m * m)
+        return g2, f2, num_b / pi_hi, num_b / pi_lo
+
+    def scalar_c(m: Q, nq2: Q, nq4: Q) -> tuple[Q, Q, Q, Q]:
+        g2 = Q(2, 45) * nq4 * alpha2 / (m ** 4)
+        f2 = Q(1, 30) * nq4 * alpha2 / (m ** 4)
+        num_b = Q(-1, 720) * nq2 * alpha / (m * m)  # negative -> dividing by pi_lo gives lower bound!
+        return g2, f2, num_b / pi_lo, num_b / pi_hi
+
+    def w_c(m: Q) -> tuple[Q, Q, Q, Q]:
+        g2 = Q(14, 5) * alpha2 / (m ** 4)
+        f2 = Q(1, 10) * alpha2 / (m ** 4)
+        num_b = Q(-1, 240) * alpha / (m * m)
+        return g2, f2, num_b / pi_lo, num_b / pi_hi
+
+    g2_b = f2_b = b_lo_b = b_hi_b = Q(0)
+    for nm in ("e", "mu", "tau", "c", "b", "t"):
+        r = by_name[nm]
+        dg, df, dbl, dbh = dirac_c(_parse_num_q(r["mass_GeV"]), _parse_num_q(r["N_c_Q2"]), _parse_num_q(r["N_c_Q4"]))
+        g2_b += dg; f2_b += df; b_lo_b += dbl; b_hi_b += dbh
+    wg, wf, wbl, wbh = w_c(mw)
+    g2_b += wg; f2_b += wf; b_lo_b += wbl; b_hi_b += wbh
+
+    # Roster 1: hadronic_piK
+    pg, pf, pbl, pbh = scalar_c(m_pi, Q(1), Q(1))
+    kg, kf, kbl, kbh = scalar_c(m_K, Q(1), Q(1))
+    r1 = (g2_b + pg + kg, g2_b + pg + kg, f2_b + pf + kf, f2_b + pf + kf, b_lo_b + pbl + kbl, b_hi_b + pbh + kbh)
+
+    # Roster 2: sm_light_spectrum_v1_msbar_uds
+    g2_2, f2_2, bl_2, bh_2 = g2_b, f2_b, b_lo_b, b_hi_b
+    for nm in ("u", "d", "s"):
+        r = by_name[nm]
+        dg, df, dbl, dbh = dirac_c(_parse_num_q(r["mass_GeV"]), _parse_num_q(r["N_c_Q2"]), _parse_num_q(r["N_c_Q4"]))
+        g2_2 += dg; f2_2 += df; bl_2 += dbl; bh_2 += dbh
+    r2 = (g2_2, g2_2, f2_2, f2_2, bl_2, bh_2)
+
+    # Roster 3: quark_uds_constituent_proxy
+    g2_3, f2_3, bl_3, bh_3 = g2_b, f2_b, b_lo_b, b_hi_b
+    for nm, ms in (("u", "0.33"), ("d", "0.33"), ("s", "0.50")):
+        r = by_name[nm]
+        dg, df, dbl, dbh = dirac_c(_parse_num_q(ms), _parse_num_q(r["N_c_Q2"]), _parse_num_q(r["N_c_Q4"]))
+        g2_3 += dg; f2_3 += df; bl_3 += dbl; bh_3 += dbh
+    r3 = (g2_3, g2_3, f2_3, f2_3, bl_3, bh_3)
+
+    return {
+        "hadronic_piK": r1,
+        "sm_light_spectrum_v1_msbar_uds": r2,
+        "quark_uds_constituent_proxy": r3,
+    }
+
+
 def _check_git_provenance(gate: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
     """Verify git ancestor & quarantine commits when inside a git worktree."""
     # Check if LANE sits inside a git repository
@@ -154,20 +242,24 @@ def _check_git_provenance(gate: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
 
 
 def _scan_hygiene() -> tuple[bool, list[str]]:
-    """Verify zero banned 3-letter tokens and zero control bytes in lane text artifacts."""
+    """Verify zero banned 3-letter tokens, zero control bytes, and zero user host paths
+    (excluding frozen Task-0 design_gate.json's scratch_mirror_dir)."""
     hits: list[str] = []
     exts = {".json", ".md", ".py", ".lean", ".tsv"}
+    host_prefix = "/" + "Users" + "/"
     for p in sorted(LANE.rglob("*")):
         if not p.is_file() or "__pycache__" in p.parts:
             continue
         if p.suffix.lower() not in exts:
             continue
+        rel = str(p.relative_to(LANE))
         txt = p.read_text(encoding="utf-8")
-        # Exclude this line's programmatic chr() expression (which never contains the literal token anyway)
         if BANNED_TOKEN in txt.lower():
-            hits.append(f"banned_token:{p.relative_to(LANE)}")
+            hits.append(f"banned_token:{rel}")
         if _CTRL_RE.search(txt):
-            hits.append(f"control_byte:{p.relative_to(LANE)}")
+            hits.append(f"control_byte:{rel}")
+        if rel != "design_gate.json" and host_prefix in txt:
+            hits.append(f"host_path:{rel}")
     return (len(hits) == 0), hits
 
 
@@ -316,18 +408,68 @@ def _verify_e3_replay(e3: dict[str, Any], e2: dict[str, Any], gate: dict[str, An
         _req(got == exp_sha, f"Disk SHA-256 mismatch on inputs/{fname}")
 
     # Verify all 3 explicitly named SM hadronic rosters (#4588 / @lumen #4488, #4631)
+    # AND independently recompute exact pure-Fraction SM (g2, f2, beta) & benchmark signals!
     req_rosters = {"hadronic_piK", "sm_light_spectrum_v1_msbar_uds", "quark_uds_constituent_proxy"}
     _req(set(e3.get("sm_hadronic_rosters", {}).keys()) == req_rosters, "E3 SM hadronic roster set mismatch")
+    exact_rosters = _exact_sm_rosters_q(gate)
+    rel_tol = Q(1, 10 ** 12)
+    for rn, (g2_lo, g2_hi, f2_lo, f2_hi, b_lo, b_hi) in exact_rosters.items():
+        rr = e3["sm_hadronic_rosters"][rn]
+        g2_lb = _dyadic_to_q(rr["g2_lb_dyadic"], "lower")
+        g2_ub = _dyadic_to_q(rr["g2_ub_dyadic"], "upper")
+        f2_lb = _dyadic_to_q(rr["f2_lb_dyadic"], "lower")
+        f2_ub = _dyadic_to_q(rr["f2_ub_dyadic"], "upper")
+        bt_lb = _dyadic_to_q(rr["beta_lb_dyadic"], "lower")
+        bt_ub = _dyadic_to_q(rr["beta_ub_dyadic"], "upper")
+        _req(g2_lb <= g2_hi and g2_ub >= g2_lo and (g2_ub - g2_lb) <= rel_tol * abs(g2_lo),
+             f"E3 SM roster {rn} g2 exact rational replay mismatch")
+        _req(f2_lb <= f2_hi and f2_ub >= f2_lo and (f2_ub - f2_lb) <= rel_tol * abs(f2_lo),
+             f"E3 SM roster {rn} f2 exact rational replay mismatch")
+        _req(bt_lb <= b_hi and bt_ub >= b_lo and (bt_ub - bt_lb) <= rel_tol * abs(b_lo),
+             f"E3 SM roster {rn} beta exact rational replay mismatch")
+
+    cc = gate["conventions_and_constants"]
+    m_e_q = _parse_num_q(cc["m_e_GeV_exact"])
+    mp_q = _parse_num_q(cc["M_P_GeV_exact"])
+    box_q = _parse_num_q(cc["hadron_box_rel_g2"])
+    scale_m_q = {"M_eq_me_primary": m_e_q, "M_eq_2me_secondary": Q(2) * m_e_q}
+
     for sname in ("M_eq_me_primary", "M_eq_2me_secondary"):
+        M_q = scale_m_q[sname]
+        M2_MP2_q = M_q * M_q * mp_q * mp_q
         evals = e3["sm_scales"][sname]["benchmark_evals"]
         for bname, erow in evals.items():
+            mom = e2["benchmarks"][bname]["moments_exact"]
+            mu0_g = Q(mom["mu0_g"])
+            mu0_f_mag = abs(Q(mom["mu0_f"]))
+            mu0_h_mag = abs(Q(mom["mu0_h"]))
             _req(set(erow.get("rosters", {}).keys()) == req_rosters, f"E3 {sname}/{bname} rosters mismatch")
             _req(type(erow.get("reverse_sign_sm_excluded")) is bool and erow["reverse_sign_sm_excluded"] is True,
                  f"E3 {sname}/{bname} reverse_sign_sm_excluded not True")
+            min_sig_across_rosters: Q | None = None
             for rn, rrow in erow["rosters"].items():
                 _req(type(rrow.get("all_corners_inside")) is bool and rrow["all_corners_inside"] is True,
                      f"E3 {sname}/{bname}/{rn} not inside")
                 _req(_dyadic_to_q(rrow["min_lhs_lb"], "lower") > 0, f"E3 {sname}/{bname}/{rn} min_lhs <= 0")
+                g2_lo, g2_hi, f2_lo, f2_hi, b_lo, b_hi = exact_rosters[rn]
+                # Exact minimum SM signal across g2*(1+-0.02), +-f2, +-beta*(1 or 1/2):
+                sig_lo = M2_MP2_q * (
+                    mu0_g * (Q(1) - box_q) * g2_lo
+                    - mu0_f_mag * max(abs(f2_lo), abs(f2_hi))
+                    - mu0_h_mag * max(abs(b_lo), abs(b_hi)) / (mp_q * mp_q)
+                )
+                sig_hi = M2_MP2_q * (
+                    mu0_g * (Q(1) - box_q) * g2_hi
+                    - mu0_f_mag * min(abs(f2_lo), abs(f2_hi))
+                    - mu0_h_mag * min(abs(b_lo), abs(b_hi)) / (mp_q * mp_q)
+                )
+                got_sig = _dyadic_to_q(rrow["min_sm_signal_lb"], "lower")
+                _req(got_sig <= sig_hi and (sig_lo - got_sig) <= rel_tol * abs(sig_lo),
+                     f"E3 {sname}/{bname}/{rn} min_sm_signal_lb exact rational replay mismatch")
+                if min_sig_across_rosters is None or got_sig < min_sig_across_rosters:
+                    min_sig_across_rosters = got_sig
+            _req(_dyadic_to_q(erow["min_sm_signal_lb"], "lower") == min_sig_across_rosters,
+                 f"E3 {sname}/{bname} top min_sm_signal_lb != min across rosters")
             if bname == "full_rn_wgc_matrix":
                 dn = erow["dual_normalizations"]
                 c1_full = Q(dn["g2_pm_f2_pm_4beta_over_MP2"]["c1_exact_rational"])
@@ -341,13 +483,18 @@ def _verify_e3_replay(e3: dict[str, Any], e2: dict[str, Any], gate: dict[str, An
                 _req(_dyadic_to_q(lb["g2_eq_0_slice_slack_lb"], "lower") > 0,
                      f"E3 {sname} lin_beta g2=0 slice slack <= 0")
 
-    # Cross-stage E2 -> E3 binding and exact pure-Fraction IR truncation replay!
-    cc = gate["conventions_and_constants"]
-    m_e_q = _parse_num_q(cc["m_e_GeV_exact"])
+    # Cross-stage E2 -> E3 binding and exact pure-Fraction IR truncation + nu_all_x replay!
     a5_caps = cc["a5_binding_lumen_r2_caps_tilde"]
+    # Exact identity: 2 * asin(sqrt(1/10)) == 2 * atan(1/3); provable exact rational lower bound u0_lo!
+    atan13_lo, _ = _atan_inv_q_bounds(3, n_pairs=16)
+    u0_lo = Q(2) * atan13_lo
     ir_tbl = e3["ir_impact_parameter_ceilings"]
     for sch in ("H0_over_me", "1e-10", "1e-6"):
         row = ir_tbl[sch]
+        eps_q = _parse_num_q(cc["a5_shared_mir_over_M_scales"][sch])
+        e2_q = eps_q * eps_q
+        ome2_q = Q(1) - e2_q
+        ome2_sq_q = ome2_q * ome2_q
         _req(row["m_IR_over_M_exact"] == cc["a5_shared_mir_over_M_scales"][sch], f"E3 IR {sch} eps string mismatch")
         _req(row["a5_binding_lumen_r2_cap_tilde"] == a5_caps[sch], f"E3 IR {sch} A5 cap mismatch")
         per_b = row["per_benchmark"]
@@ -355,6 +502,7 @@ def _verify_e3_replay(e3: dict[str, Any], e2: dict[str, Any], gate: dict[str, An
 
         min_bt: Q | None = None
         min_bp: Q | None = None
+        min_nu: Q | None = None
         for bname, pb in per_b.items():
             eb = e2["benchmarks"][bname]
             # Exact E2 -> E3 binding!
@@ -367,23 +515,51 @@ def _verify_e3_replay(e3: dict[str, Any], e2: dict[str, Any], gate: dict[str, An
             c_eff = _dyadic_to_q(pb["c_eff_scalar_lb"], "lower")
             _req(c_eff <= (Q(1) - eps_b2) * A_lb, f"E3 IR {sch}/{bname} c_eff exceeds (1-eps)*A_floor")
 
+            # Exact pure-Fraction E2-derived IR loss floor (blocks coherent delta_tot shrinking!):
+            coeffs = eb["coefficients_exact"]
+            mg_lb = abs(Q(coeffs["cg"][0]))
+            mf_lb = abs(Q(coeffs["cf"][0]))
+            mh_lb = abs(Q(coeffs["ch"][0]))
+            m0_lb = abs(Q(coeffs["c0"][0]))
+            mb_lb = abs(Q(coeffs["cb"][0]))
+            _req(_dyadic_to_q(pb["M_g_ub"], "upper") >= mg_lb, f"E3 IR {sch}/{bname} M_g_ub below |cg[0]|")
+            _req(_dyadic_to_q(pb["M_f_ub"], "upper") >= mf_lb, f"E3 IR {sch}/{bname} M_f_ub below |cf[0]|")
+            _req(_dyadic_to_q(pb["M_h_ub"], "upper") >= mh_lb, f"E3 IR {sch}/{bname} M_h_ub below |ch[0]|")
+            _req(_dyadic_to_q(pb["M_0_ub"], "upper") >= m0_lb, f"E3 IR {sch}/{bname} M_0_ub below |c0[0]|")
+            _req(_dyadic_to_q(pb["M_b_ub"], "upper") >= mb_lb, f"E3 IR {sch}/{bname} M_b_ub below |cb[0]|")
+            dconst_exact_lb = (
+                mg_lb * e2_q / Q(2) * (Q(1) + e2_q) / ome2_sq_q
+                + mf_lb * e2_q / Q(2) * (Q(2) + e2_q + Q(4) * e2_q * e2_q) / (Q(2) * ome2_sq_q)
+                + m0_lb * (e2_q * e2_q) / Q(4) * (Q(2) + Q(8) * e2_q) / ome2_sq_q
+                + mb_lb * (e2_q * e2_q) / Q(4) * (Q(2) + Q(8) * e2_q * e2_q) / (Q(4) * ome2_sq_q)
+            )
+            dconst_ub = _dyadic_to_q(pb["delta_const_diag_ub"], "upper")
+            dtot = _dyadic_to_q(pb["delta_tot_diag_at_b_tilde_max_ub"], "upper")
+            _req(dconst_ub >= dconst_exact_lb, f"E3 IR {sch}/{bname} delta_const_diag_ub below exact E2-derived IR loss")
+            _req(dtot >= dconst_ub, f"E3 IR {sch}/{bname} delta_tot_diag_ub below delta_const_diag_ub")
+
             bt = _dyadic_to_q(pb["b_tilde_max_lb"], "lower")
             bp = _dyadic_to_q(pb["b_phys_max_GeV_inv_lb"], "lower")
-            dtot = _dyadic_to_q(pb["delta_tot_diag_at_b_tilde_max_ub"], "upper")
+            nu_lb = _dyadic_to_q(pb["nu_all_x_ceiling_lb"], "lower")
             flr = _dyadic_to_q(pb["certified_scalar_floor_at_b_tilde_max_lb"], "lower")
             _req(bt > Q(eb["t3_b_tail"]), f"E3 IR {sch}/{bname} b_tilde <= b_tail")
             _req(flr <= c_eff / (bt ** 3), f"E3 IR {sch}/{bname} floor exceeds c_eff / b_tilde^3")
             _req(dtot < flr, f"E3 IR {sch}/{bname} IR truncation inequality violated: {dtot} >= {flr}")
             _req(bp <= bt / m_e_q, f"E3 IR {sch}/{bname} b_phys exceeds b_tilde / m_e")
+            _req(nu_lb > 0 and nu_lb * u0_lo <= bt,
+                 f"E3 IR {sch}/{bname} nu_all_x_ceiling_lb exceeds b_tilde / (2*asin(sqrt(x0)))")
             _req(type(pb["certified_ir_pass"]) is bool and pb["certified_ir_pass"] is True,
                  f"E3 IR {sch}/{bname} certified_ir_pass not True")
             if min_bt is None or bt < min_bt:
                 min_bt = bt
             if min_bp is None or bp < min_bp:
                 min_bp = bp
+            if min_nu is None or nu_lb < min_nu:
+                min_nu = nu_lb
 
         _req(_dyadic_to_q(row["b_tilde_max_lb"], "lower") == min_bt, f"E3 IR {sch} top b_tilde != min")
         _req(_dyadic_to_q(row["b_phys_max_GeV_inv_lb"], "lower") == min_bp, f"E3 IR {sch} top b_phys != min")
+        _req(_dyadic_to_q(row["nu_all_x_ceiling_lb"], "lower") == min_nu, f"E3 IR {sch} top nu_all_x != min")
 
 
 def _verify_e4_replay(e4: dict[str, Any], gate: dict[str, Any]) -> None:

@@ -14,6 +14,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -26,8 +27,43 @@ LANE = Path(__file__).resolve().parent
 RESULTS = LANE / "results"
 RESULTS.mkdir(parents=True, exist_ok=True)
 LEAN_FILE = LANE / "lean" / "AuditA1cWgcMatrix.lean"
-LEAN_BIN = Path("/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean")
 ALLOWED_AXIOMS = {"Classical.choice", "Quot.sound", "propext"}
+
+
+def resolve_lean_bin() -> Path:
+    """Resolve Lean 4.36.0 binary portably (LEAN_BIN -> ~/.elan 4.36.0 -> PATH) with no hardcoded user paths."""
+    env_bin = os.environ.get("LEAN_BIN")
+    if env_bin:
+        p = Path(env_bin)
+        if p.is_file():
+            return p
+        raise FileNotFoundError(f"LEAN_BIN={env_bin!r} does not exist")
+    elan_bin = Path.home() / ".elan" / "toolchains" / "leanprover--lean4---v4.36.0" / "bin" / "lean"
+    if elan_bin.is_file():
+        return elan_bin
+    which_bin = shutil.which("lean")
+    if which_bin:
+        return Path(which_bin)
+    raise FileNotFoundError("Lean 4.36.0 binary not found via LEAN_BIN, ~/.elan, or PATH")
+
+
+def probe_lean_version(lean_bin: Path, required_version: str = "4.36.0") -> tuple[str, str]:
+    """Probe [lean_bin, '--version'] with ELAN_OFFLINE=1 and fail closed if semver mismatches."""
+    ver_proc = subprocess.run(
+        [str(lean_bin), "--version"],
+        capture_output=True,
+        text=True,
+        env={**os.environ, "ELAN_OFFLINE": "1"},
+        check=True,
+    )
+    lean_version_full = ver_proc.stdout.strip()
+    m_ver = re.search(r"version\s+([0-9]+\.[0-9]+\.[0-9]+)", lean_version_full)
+    if not m_ver:
+        raise RuntimeError(f"Cannot parse Lean semver from: {lean_version_full!r}")
+    lean_semver = m_ver.group(1)
+    if lean_semver != required_version:
+        raise RuntimeError(f"Lean version mismatch: got {lean_semver!r}, required {required_version!r}")
+    return lean_semver, lean_version_full
 
 LIVE_MUTATIONS: list[tuple[str, str, str]] = [
     (
@@ -93,11 +129,11 @@ LIVE_MUTATIONS: list[tuple[str, str, str]] = [
 ]
 
 
-def _run_lean(path: Path) -> subprocess.CompletedProcess[str]:
+def _run_lean(lean_bin: Path, path: Path) -> subprocess.CompletedProcess[str]:
     env = dict(os.environ)
     env["ELAN_OFFLINE"] = "1"
     return subprocess.run(
-        [str(LEAN_BIN), str(path)],
+        [str(lean_bin), str(path)],
         capture_output=True,
         text=True,
         env=env,
@@ -108,24 +144,12 @@ def _run_lean(path: Path) -> subprocess.CompletedProcess[str]:
 def main() -> None:
     t0 = time.perf_counter()
     gate = V.load_strict_json(LANE / "design_gate.json")
-    if not LEAN_BIN.exists():
-        raise FileNotFoundError(f"Lean 4.36.0 binary not found at {LEAN_BIN}")
+    req_ver = gate["stage_thresholds"]["E4_lean4_verification"]["required_lean_version"]
+    lean_bin = resolve_lean_bin()
+    lean_semver, lean_version_full = probe_lean_version(lean_bin, required_version=req_ver)
 
     src = LEAN_FILE.read_text(encoding="utf-8")
     src_sha = hashlib.sha256(LEAN_FILE.read_bytes()).hexdigest()
-
-    ver_proc = subprocess.run(
-        [str(LEAN_BIN), "--version"],
-        capture_output=True,
-        text=True,
-        env={**os.environ, "ELAN_OFFLINE": "1"},
-        check=True,
-    )
-    lean_version_full = ver_proc.stdout.strip()
-    m_ver = re.search(r"version\s+([0-9]+\.[0-9]+\.[0-9]+)", lean_version_full)
-    if not m_ver:
-        raise RuntimeError(f"Cannot parse Lean semver from: {lean_version_full!r}")
-    lean_semver = m_ver.group(1)
 
     # 1. Static source audit (imports, theorem names, forbidden tokens)
     imports = re.findall(r"^\s*import\s+([A-Za-z0-9_.]+)\s*$", src, flags=re.MULTILINE)
@@ -137,7 +161,7 @@ def main() -> None:
     axiom_decl_count = len(re.findall(r"^\s*axiom\s+", code_no_comments, flags=re.MULTILINE))
 
     # 2. Clean compilation of AuditA1cWgcMatrix.lean
-    clean_proc = _run_lean(LEAN_FILE)
+    clean_proc = _run_lean(lean_bin, LEAN_FILE)
     combined_out = (clean_proc.stdout + "\n" + clean_proc.stderr).strip()
     warnings = len(re.findall(r"\bwarning:", combined_out)) if combined_out else 0
     if clean_proc.returncode != 0 or warnings != 0 or combined_out:
@@ -151,7 +175,7 @@ def main() -> None:
         audit_file = Path(td) / "AuditAxioms.lean"
         prints = "\n".join(f"#print axioms AuditA1cWgcMatrix.{t}" for t in theorems)
         audit_file.write_text(src + "\n" + prints + "\n", encoding="utf-8")
-        aproc = _run_lean(audit_file)
+        aproc = _run_lean(lean_bin, audit_file)
         if aproc.returncode != 0:
             raise RuntimeError(f"Axiom audit failed:\n{aproc.stdout}\n{aproc.stderr}")
         # Normalize line-wrapped #print axioms blocks (indented continuation lines)
@@ -194,14 +218,14 @@ def main() -> None:
             mut_src = src.replace(target, repl, 1)
             mfile = Path(td) / f"{mid}.lean"
             mfile.write_text(mut_src, encoding="utf-8")
-            mproc = _run_lean(mfile)
+            mproc = _run_lean(lean_bin, mfile)
             was_rejected = bool(mproc.returncode != 0)
             if was_rejected:
                 rejected += 1
             first_err = next(
                 (ln.strip() for ln in (mproc.stdout + "\n" + mproc.stderr).splitlines() if "error:" in ln),
                 (mproc.stderr or mproc.stdout).strip()[:160],
-            )
+            ).replace(str(td) + "/", "")
             mutation_results.append({
                 "id": mid,
                 "rejected": was_rejected,

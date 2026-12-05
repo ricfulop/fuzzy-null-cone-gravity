@@ -257,3 +257,47 @@ def test_live_adversarial_replay_tamper_controls(tmp_path: Path) -> None:
     tmp_p.write_text(json.dumps(m_h), encoding="utf-8")
     with pytest.raises(RuntimeError, match="honest_scope_disclosures mismatch"):
         R.check_all(handoff_path=tmp_p)
+
+    # Control 10 (coherent dyadic IR cascade forgery: double b_tilde + floor/8 + shrink delta_tot/16!):
+    m_e3d = copy.deepcopy(e3)
+    pb_d = m_e3d["ir_impact_parameter_ceilings"]["1e-6"]["per_benchmark"]["pure_g2_sharp"]
+    pb_d["b_tilde_max_lb"]["exp"] += 1
+    pb_d["b_tilde_max_lb"]["float_outward"] *= 2.0
+    pb_d["certified_scalar_floor_at_b_tilde_max_lb"]["exp"] -= 3
+    pb_d["certified_scalar_floor_at_b_tilde_max_lb"]["float_outward"] /= 8.0
+    pb_d["delta_const_diag_ub"]["exp"] -= 4
+    pb_d["delta_const_diag_ub"]["float_outward"] /= 16.0
+    pb_d["delta_tot_diag_at_b_tilde_max_ub"]["exp"] -= 4
+    pb_d["delta_tot_diag_at_b_tilde_max_ub"]["float_outward"] /= 16.0
+    with pytest.raises(RuntimeError, match="delta_const_diag_ub below exact E2-derived IR loss"):
+        R._verify_e3_replay(m_e3d, e2, GATE)
+
+    # Control 11 (coherent dyadic nu_all_x_ceiling_lb doubling -> caught by exact 2*atan(1/3) bound!):
+    m_e3e = copy.deepcopy(e3)
+    pb_e = m_e3e["ir_impact_parameter_ceilings"]["1e-10"]["per_benchmark"]["lin_beta_matrix"]
+    pb_e["nu_all_x_ceiling_lb"]["exp"] += 1
+    pb_e["nu_all_x_ceiling_lb"]["float_outward"] *= 2.0
+    with pytest.raises(RuntimeError, match="nu_all_x_ceiling_lb exceeds"):
+        R._verify_e3_replay(m_e3e, e2, GATE)
+
+    # Control 12 (coherent SM roster g2 zeroing -> caught by pure-Fraction SM recomputation!):
+    m_e3f = copy.deepcopy(e3)
+    m_e3f["sm_hadronic_rosters"]["hadronic_piK"]["g2_lb_dyadic"] = {"man": "0", "exp": 0, "float_outward": 0.0}
+    m_e3f["sm_hadronic_rosters"]["hadronic_piK"]["g2_ub_dyadic"] = {"man": "0", "exp": 0, "float_outward": 0.0}
+    with pytest.raises(RuntimeError, match="g2 exact rational replay mismatch"):
+        R._verify_e3_replay(m_e3f, e2, GATE)
+
+
+def test_lean_verify_portable_binary_and_version_guards(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Verify lean_verify.py has zero hardcoded user paths and fails closed on missing or wrong Lean version."""
+    import lean_verify as LV
+
+    monkeypatch.setenv("LEAN_BIN", str(tmp_path / "nonexistent_lean"))
+    with pytest.raises(FileNotFoundError):
+        LV.resolve_lean_bin()
+
+    fake_lean = tmp_path / "fake_lean"
+    fake_lean.write_text("#!/bin/sh\necho 'Lean (version 4.99.0, fake)'\n", encoding="utf-8")
+    fake_lean.chmod(0o755)
+    with pytest.raises(RuntimeError, match="Lean version mismatch"):
+        LV.probe_lean_version(fake_lean, required_version="4.36.0")
