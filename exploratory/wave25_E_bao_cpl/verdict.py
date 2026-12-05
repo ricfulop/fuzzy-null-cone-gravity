@@ -253,8 +253,23 @@ def _cov_matches_sigmas(fit):
     )
 
 
+def _positive_definite_pair(cov, hess):
+    """The producer refuses a Hessian with a non-positive eigenvalue (calibrate_g2.py). The stored pair must therefore be
+    symmetric, the Hessian's eigenvalues must all be positive, and Cov must have a Cholesky factor."""
+    for matrix in (cov, hess):
+        if not np.allclose(matrix, matrix.T, rtol=1e-9, atol=0.0):
+            return False
+    if not np.all(np.linalg.eigvalsh(hess) > 0.0):
+        return False
+    try:
+        np.linalg.cholesky(cov)
+    except np.linalg.LinAlgError:
+        return False
+    return True
+
+
 def _cov_is_twice_inverse_hessian(fit):
-    """A06 covariance rule: Cov = 2 H^-1, with H the Hessian of chi2 at the MAP."""
+    """A06 covariance rule: Cov = 2 H^-1, with H the Hessian of chi2 at the MAP, and both positive definite."""
     cov = np.array(_matrix2(fit["cov"], "cov"), dtype=float)
     hess = np.array(_matrix2(fit["hessian"], "hessian"), dtype=float)
     if not (np.all(np.isfinite(cov)) and np.all(np.isfinite(hess))):
@@ -264,7 +279,8 @@ def _cov_is_twice_inverse_hessian(fit):
     except np.linalg.LinAlgError:
         return False
     scale = float(np.max(np.abs(expected)))
-    return bool(np.allclose(cov, expected, rtol=1e-9, atol=1e-12 * scale))
+    equal = bool(np.allclose(cov, expected, rtol=1e-9, atol=1e-12 * scale))
+    return equal and _positive_definite_pair(cov, hess)
 
 
 def g2a_checks(fit, design):

@@ -646,3 +646,35 @@ def test_a_tampered_fit_cannot_grade_pass_even_with_matching_stored_checks(tmp_p
     grade, evidence = gate.grade_g2a(d)
     assert grade == "FAIL"
     assert evidence["checks"]["starts_are_the_frozen_starts"] is False
+
+
+def _correlated_fit(rho):
+    """The stored fit with its archived sigmas, Cov at correlation rho, and H = 2 Cov^-1 (the audit #1328 construction)."""
+    fit = _stored_fit()
+    s_om, s_p = fit["sigma_omega_m"], fit["sigma_p_mpc"]
+    cov = np.array([[s_om * s_om, rho * s_om * s_p], [rho * s_om * s_p, s_p * s_p]])
+    fit["correlation"] = rho
+    fit["cov"] = cov.tolist()
+    fit["hessian"] = (2.0 * np.linalg.inv(cov)).tolist()
+    return fit
+
+
+def test_an_indefinite_covariance_is_refused_though_the_consistency_guards_pass():
+    """Audit #1328 and #1491: correlation 1.1 with the archived sigmas and H = 2 Cov^-1 passed the sigma and correlation
+    guard and the 2 H^-1 equality. Cov and H are indefinite, and the producer refuses such a Hessian."""
+    d = _design()
+    fit = _correlated_fit(1.1)
+    checks = gate.g2a_checks(fit, d)
+    assert checks["sigma_and_correlation_match_cov"] is True
+    assert gate._positive_definite_pair(np.array(fit["cov"]), np.array(fit["hessian"])) is False
+    assert np.linalg.eigvalsh(np.array(fit["hessian"]))[0] < 0.0
+    assert checks["cov_is_twice_inverse_hessian"] is False
+    assert gate.judge_g2a(fit, d) == "FAIL"
+
+
+def test_a_positive_definite_covariance_with_real_correlation_is_still_accepted():
+    d = _design()
+    fit = _correlated_fit(0.5)
+    assert gate._positive_definite_pair(np.array(fit["cov"]), np.array(fit["hessian"])) is True
+    assert gate.g2a_checks(fit, d)["cov_is_twice_inverse_hessian"] is True
+    assert gate.judge_g2a(fit, d) == "PASS"
