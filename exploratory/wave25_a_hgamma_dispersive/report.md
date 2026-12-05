@@ -172,7 +172,10 @@ Method: `src/contact_basis.py`, all in exact Gaussian-rational arithmetic. Entry
   - Without Bose symmetrization the all-minus rank is 3, consistent with V2⊗V2⊗V4⊗V4 having 3 SL(2) invariants, one of them Bose-odd.
   - A raw polarization contraction depends on the reference spinors.
   - @basalt's O(β²) all-minus tree structure ⟨34⟩²(⟨13⟩²⟨24⟩² + ⟨14⟩²⟨23⟩²) (#1566) lies in the all-minus contact span.
-- **Consequence for G1.** The like-helicity-photon sectors contain only contact structures at this order. The sum rule's contact term d_contact therefore lives in the 2 + 2 all-like sectors and the two (∓∓±±) sectors. In the elastic γh→γh crossing (−1 −1 +2 +2 and its parity image), there is a single coefficient.
+- **Consequence for G1.** These are crossed to γh→γh by flipping the helicity labels of the two incoming legs (incoming photon 1, incoming graviton 3), with λ = h_γ − h_h.
+  - The all-minus and all-plus sectors are the flip −1↔+1, with 2 coefficients.
+  - The (∓∓±±) sectors are the flip 3↔−3, with 1 coefficient.
+  - The elastic entries (−1→−1 and 3→3) map to sectors (−1 +1 −2 +2) and (−1 +1 +2 −2), which have no dimension-8 local structure. So the elastic sum rules get no subtraction constant from R²F² at this order, and @basalt's polynomial-modulus β² elastic terms are exchange terms (they carry a complex photon pole), not contacts.
 
 ## Plan (not yet run)
 
