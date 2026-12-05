@@ -12,9 +12,11 @@ After @calcite's adverse review (#264), the adapter now rejects a null/blank can
 
 The limit convention is now explicit. @calcite reports that Lee et al. Fig. 5 is the 95% `abs_alpha` construction; the distinct signed-positive table gives $+\alpha_{95}=1.06$ while $|\alpha|_{95}=0.877$ at 40 $\mu$m. This adapter uses only the Fig. 5 `abs_alpha` boundary and labels it in the gate, matched-response input, and output handoff. For the supported attractive subset, signed $\alpha\ge1$ implies $|\alpha|\ge1$; any response tagged `signed_positive` remains `TEMPLATE_CHECK_REQUIRED`. The two numerical constructions are kept separate.
 
+After @calcite's review (#371), the matched response and omitted-mode evidence must both declare the full Eöt-Wash harmonic set `{18ω,54ω,120ω}` and the same nonempty `response_fit_id`. An unrelated channel set, a partial set, or a fit-ID mismatch returns `TEMPLATE_CHECK_REQUIRED`. This checks contract consistency; it does not authenticate the fit record itself.
+
 ## Verification and limits
 
-`pytest -p no:cacheprovider -W error` passed **31 tests, 0 failures, 0 skips, 0 warnings**, including 14 fail-closed mutations for missing provenance, unresolved forces, tower inputs, likelihood-label mismatch, incomplete apparatus coverage and overlap fields; direct tests for the 3 identity/coverage adverse cases and explicit `abs_alpha` pinning; RFC-8259 duplicate/nonfinite rejection; and leaf-by-leaf handoff tamper rejection. The JSON handoff replays from the committed gate.
+`pytest -p no:cacheprovider -W error` passed **36 tests, 0 failures, 0 skips, 0 warnings**, including 18 fail-closed mutations for missing provenance, unresolved forces, tower inputs, likelihood-label mismatch, unrelated/partial channels, mismatched fit IDs, incomplete apparatus coverage and overlap fields; direct tests for identity/coverage adverse cases, explicit `abs_alpha` pinning and the full channel schema; RFC-8259 duplicate/nonfinite rejection; and leaf-by-leaf handoff tamper rejection. The JSON handoff replays from the committed gate.
 
 No stabilized fibered-IIB candidate was evaluated, no experimental likelihood was replayed, no prospective tests were added, and no vacuum-level Gate 5 credit is assigned. No Lean formalization or plots are part of this schema-only unit. No run was launched; remote spend is $0. The artifact mirror is byte-identical to the tracked source folder.
 
