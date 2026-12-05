@@ -1,0 +1,121 @@
+{
+  "all_corners_negative_m101": true,
+  "all_ladder_negative_J5_m1": true,
+  "bilinear_in_c1_alpha": true,
+  "control_lambda_m1_J180_m4p42": {
+    "27.9": "-8.92826e-7",
+    "28.0033": "8.76487e-7"
+  },
+  "control_large_b_coefficient": "75*(c1 - 28)/8",
+  "control_matches_G0d": true,
+  "control_sign_change": true,
+  "kernel_formulas": {
+    "lambda_-1": "(m^2 + a) P^(0,2)_{J-1}(1 + 2t/m^2)/m^8",
+    "lambda_3": "(m^2 + t - a) P^(0,6)_{J-3}(1 + 2t/m^2)/m^8"
+  },
+  "kernel_residue_rows": [
+    {
+      "J": 1,
+      "contribution_equals_minus_kernel": true,
+      "lambda": -1
+    },
+    {
+      "J": 2,
+      "contribution_equals_minus_kernel": true,
+      "lambda": -1
+    },
+    {
+      "J": 3,
+      "contribution_equals_minus_kernel": true,
+      "lambda": -1
+    },
+    {
+      "J": 4,
+      "contribution_equals_minus_kernel": true,
+      "lambda": -1
+    },
+    {
+      "J": 5,
+      "contribution_equals_minus_kernel": true,
+      "lambda": -1
+    },
+    {
+      "J": 3,
+      "contribution_equals_minus_kernel": true,
+      "lambda": 3
+    },
+    {
+      "J": 4,
+      "contribution_equals_minus_kernel": true,
+      "lambda": 3
+    },
+    {
+      "J": 5,
+      "contribution_equals_minus_kernel": true,
+      "lambda": 3
+    },
+    {
+      "J": 6,
+      "contribution_equals_minus_kernel": true,
+      "lambda": 3
+    },
+    {
+      "J": 7,
+      "contribution_equals_minus_kernel": true,
+      "lambda": 3
+    }
+  ],
+  "ladder": [
+    "28.0033",
+    "28.01",
+    "28.1",
+    "29",
+    "30"
+  ],
+  "low_side_K_a": "4*a*beta**2 + 1/t",
+  "low_side_matches_G1": true,
+  "negative_enclosures": {
+    "J5_m101_100_alpha_family": {
+      "bilinear_degrees": [
+        1,
+        1
+      ],
+      "corners": {
+        "28.0033|0": "-1418155944687000000000000/14648725391715606368595613",
+        "28.0033|1": "-851624261223000000000000/86765527320161668490912477",
+        "30|0": "-12723818464057000000000000/161135979308871670054551743",
+        "30|1": "-801457173723000000000000/86765527320161668490912477"
+      },
+      "max_corner": "-801457173723000000000000/86765527320161668490912477"
+    },
+    "J5_m1_alpha0": {
+      "Lambda1": "(11*c1 - 452)/1144",
+      "c1_zero": "452/11",
+      "values": {
+        "28.0033": "-1439637/11440000",
+        "28.01": "-14389/114400",
+        "28.1": "-1429/11440",
+        "29": "-133/1144",
+        "30": "-61/572"
+      }
+    },
+    "J7_m1_alpha0": {
+      "Lambda1": "(421*c1 - 17304)/111384",
+      "c1_zero": "17304/421",
+      "values": {
+        "28.0033": "-55146107/1113840000",
+        "28.01": "-551179/11138400",
+        "28.1": "-54739/1113840",
+        "29": "-5095/111384",
+        "30": "-779/18564"
+      }
+    }
+  },
+  "phi_norm": "1",
+  "phi_p2_moment": "0",
+  "prefactor_s_cut_identity": true,
+  "prefactor_u_cut_identity": true,
+  "preflight_label": "NEGATIVE_ENCLOSURE_AT_EVERY_LADDER_VALUE",
+  "scope": "tree-level heavy kernels of the K_a = s + a rule (G1 D41) with a = alpha (M^2 - p^2); assumes the D33 Regge premise (arc at infinity vanishes); preflight only, the G2 grade (FAIL vs KERNEL_MISMATCH) is a dual-key decision; a raised ladder or a new phi would be a separate preregistered amendment",
+  "unit": "A3b G2 preflight (D98): frozen HMRV Example-1 Lambda1 on the Compton heavy kernels; not a G2 grade"
+}

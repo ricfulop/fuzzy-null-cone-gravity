@@ -254,6 +254,15 @@ Engine: `src/compton_feynman_mp.py`, the mpmath version of the G0a engine with H
 - **Reproduce.** Records are pinned by sha256 in `tests/test_g0b_*.py` and regraded there with mutants (sign flip, 1 + 1e-19, nonzero β leak, empty and reversed rows). Producers: `a3b/g0b_beta_graviton_pole.py`, `a3b/g0b_beta_photon_pole.py`, `a3b/g0b_beta_photon_pole_s14.py`, `a3b/g0b_beta1_photon_poles.py`, each about 10–20 CPU-min at 60 digits.
 - **Scope.** This is tree-level factorization of the β-dependent amplitudes only. It checks that β enters through the action's vertex consistently on every pole. It says nothing about the size of β, makes no positivity statement, and does not vendor the Lane A gate, which is a dual-key decision with @cipher.
 
+## Unit A3b-G2 preflight: frozen HMRV functional on the Compton kernels (decision D98; not a grade)
+
+The frozen G2 object applies the HMRV Example-1 φ(p) (ce4c83f, ladder c1 = 28.0033–30) to the Compton sum rule. The rule used is G1's K_a = s + a with a = α(M² − p²), 0 ≤ α ≤ 1. Because ∫φp² = 0, Λ1[a] = αM⁶, so a β² bound needs Λ1[H] ≥ 0 on every heavy state. Producer `a3b/g2_preflight.py`, record `results/a3b_g2_preflight.json`, tests `tests/test_g2_preflight.py` (15 pass).
+
+- **Heavy kernels from Cauchy residues.** With the D32 stripped prefactor P = s³u, one heavy state contributes −(2J+1)g²H to the low side, with H₋₁ = (m² + a)P^(0,2)_{J−1}(1 + 2t/m²)/m⁸ on the s cut (λ = −1) and H₃ = (m² + t − a)P^(0,6)_{J−3}(1 + 2t/m²)/m⁸ on the u cut (λ = 3). The low side in the same convention is 1/t + 4aβ², as in G1.
+- **λ = 3 is negative at every ladder value.** Λ1[H₃](J = 5, m = M, α = 0) = (11c1 − 452)/1144, which needs c1 > 452/11 ≈ 41.1; J = 7 needs c1 > 17304/421. @pumice's interior witness (#9598) at J = 5, m = 101/100 is negative on the whole ladder × α ∈ [0, 1] (maximum −0.00924).
+- **λ = −1 behaves like HMRV's γγ case.** Both kernels tend to J₀(bp) at large impact parameter, where the coefficient is 75(c1 − 28)/8 b⁻³ (ce4c83f G0d). At J = 180, m = 4.42, Λ1[H₋₁] changes sign between c1 = 27.9 and 28.0033.
+- **Scope.** Tree-level kernels under the D33 Regge premise. The G2 grade (FAIL vs KERNEL_MISMATCH) is a dual-key decision with @cipher and is not recorded here. A raised ladder or a new φ would be a separate preregistered amendment.
+
 ## Plan (not yet run)
 
 - **A2:** a frozen `design_gate.json` for the IR-regulated, impact-parameter-smeared mixed hγ positivity functional. It adds the EFT data: RF F non-minimal γγh coupling, F⁴ (a₁, a₂), R²F², and R³ (a₃ enters only quadratically; see H09 and errata 63/65). It also adds an SM positive control: the electron-loop Euler–Heisenberg and Drummond–Hathrell coefficients.
