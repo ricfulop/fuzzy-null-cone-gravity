@@ -485,6 +485,8 @@ def _verify_homogeneous_exact_cone(
         mu = Fraction(mu_s)
         acc = [Fraction(0)] * 74
         for ri, val_s in nz_pos:
+            if type(ri) is not int or not (0 <= ri < len(W_frac)):
+                raise ValueError(f"Dual row index must be native int in [0, {len(W_frac)}), got {ri!r}")
             v = Fraction(val_s)
             if v <= 0:
                 raise ValueError(f"Dual multiplier must be > 0, got {v}")

@@ -123,6 +123,7 @@ def run_crosscheck(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
     assert abs(_det4([[Fraction(x) for x in pts[r]] for r in (2, 5, 32, 99)])) == 6
     for dm in (c2["ks74_04_r11"]["farkas_duals_contracted_kv"], c2["ks74_04_r11"]["farkas_duals_contracted_cy"]):
         for entry in dm.values():
+            assert all(type(wi) is int and wi >= 0 for wi, _ in entry["sparse_lambda"])
             assert sum((Fraction(v) for _, v in entry["sparse_lambda"]), Fraction(0)) == Fraction(entry["min_t_lower_bound"])
 
     # Verify exact Fraction homogeneous R11 ratios (CY=78, KV=472/69) & 11/11 B1b marks
@@ -132,7 +133,7 @@ def run_crosscheck(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
         blk = hom[key]
         assert len(blk["duals_730"]) == 730 and len(blk["primal_witnesses_5"]) == 5
         for _, _, _, mu_s, nz_pos in blk["duals_730"]:
-            assert all(Fraction(v) > 0 for _, v in nz_pos)
+            assert all(type(ri) is int and ri >= 0 and Fraction(v) > 0 for ri, v in nz_pos)
             assert Fraction(mu_s) <= exp_worst
         assert Fraction(c2["ks74_04_r11"]["max_t_ratio_homogeneous"][key]["worst_N_b_abs_tb_over_t_astar_exact"]) == exp_worst
     assert len(c2["all_11_b1b_marks_exact_m_duals"]) == 11

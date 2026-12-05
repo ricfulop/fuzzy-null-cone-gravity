@@ -93,7 +93,10 @@ def test_c2_m_lattice_and_16_farkas_duals_exact() -> None:
         assert set(dual_map) == {"82", "16", "24", "40", "78", "79", "80", "81"}
         for r_str, entry in dual_map.items():
             ir = div74.index(int(r_str))
-            sparse = [(int(wi), Fraction(val)) for wi, val in entry["sparse_lambda"]]
+            sparse = []
+            for wi, val in entry["sparse_lambda"]:
+                assert type(wi) is int and 0 <= wi < len(A_mat)
+                sparse.append((wi, Fraction(val)))
             assert all(v > 0 for _, v in sparse)
             assert sum((v for _, v in sparse), Fraction(0)) == Fraction(entry["min_t_lower_bound"])
             for j in range(73):
@@ -123,6 +126,7 @@ def test_c2_m_lattice_and_16_farkas_duals_exact() -> None:
             mu = Fraction(mu_s)
             acc = [Fraction(0)] * 74
             for ri, val_s in nz_pos:
+                assert type(ri) is int and 0 <= ri < len(W_full)
                 v = Fraction(val_s)
                 assert v > 0
                 row = W_full[ri]
@@ -228,3 +232,10 @@ def test_c2_primal_verifier_rejects_non_unit_sgn_and_nonbulk_ray() -> None:
     mut_s["primal_witnesses_5"]["80"]["ray"] = 11
     with pytest.raises(ValueError):
         _verify_homogeneous_exact_cone(W_ce_74, div74, mut_s)
+
+    # Regression for @swift-prism #4811: reject non-int / bool / negative / OOB dual row indices ri
+    for bad_ri in (True, -1, len(W_ce_74), "1"):
+        mut_ri = copy.deepcopy(hom_cy)
+        mut_ri["duals_730"][0][4][0][0] = bad_ri
+        with pytest.raises(ValueError):
+            _verify_homogeneous_exact_cone(W_ce_74, div74, mut_ri)
