@@ -235,6 +235,49 @@ def test_common_fermion_contact_value_is_unconstrained_on_shell():
     assert _worst(tc.graviton_ward_configs(), (2, 2, 1)) <= TOL
 
 
+def _exact_entry_row(kin, m, e1, eps_up):
+    # (rF, rG, -r0) at the (0,0) entry, imaginary part. The fit system is rF d + rG cG = -r0.
+    r0, rf, _, rg = tc.trace_columns(kin, e1, eps_up, m)
+    return [rf[0, 0].imag, rg[0, 0].imag, -r0[0, 0].imag]
+
+
+def test_exact_entry_rows_at_both_points_give_d_zero_and_cG_one():
+    # Exact-row fixture (swift-pumice, #2260) at xi = (1,0,0,0), rows for e = e_x, e = k1 and e = e_x + k1/5.
+    # 'sym' (the archived point): (96,48,48), (360,0,0), (168,48,48).
+    # 'gen' (the second U2-T2 point): (40,20,20), (400,0,0), (120,20,20).
+    expected = {
+        "sym": [(96, 48, 48), (360, 0, 0), (168, 48, 48)],
+        "gen": [(40, 20, 20), (400, 0, 0), (120, 20, 20)],
+    }
+    points = tc.points()
+    assert set(points) == set(expected)
+    for key, (kin, m) in points.items():
+        eps_up = hp.pure_gauge(kin["k2"], [mp.mpf(1), mp.mpf(0), mp.mpf(0), mp.mpf(0)])
+        e_x = _mp_list(hp.EX)
+        k1 = _mp_list(kin["k1"])
+        e_s = [e_x[i] + k1[i] / 5 for i in range(4)]
+        rows = [_exact_entry_row(kin, m, e, eps_up) for e in (e_x, k1, e_s)]
+        for row, want in zip(rows, expected[key]):
+            for got, w in zip(row, want):
+                assert abs(got - w) <= TOL, key
+        # The e_x row is parallel to (2, 1, 1): rF = 2 rG and -r0 = rG, with rG nonzero.
+        ex = rows[0]
+        assert abs(ex[0] - 2 * ex[1]) <= TOL, key
+        assert abs(ex[2] - ex[1]) <= TOL, key
+        assert abs(ex[1]) >= MUT_MIN, key
+        # Cramer's rule on the e_x and e_x + k1/5 rows, then the solution must satisfy all three rows.
+        a0, b0, c0 = rows[0]
+        a1, b1, c1 = rows[2]
+        det = a0 * b1 - b0 * a1
+        assert abs(det) >= MUT_MIN, key
+        d = (c0 * b1 - b0 * c1) / det
+        cg = (a0 * c1 - c0 * a1) / det
+        assert abs(d) <= TOL, key
+        assert abs(cg - 1) <= TOL, key
+        for row in rows:
+            assert abs(row[0] * d + row[1] * cg - row[2]) <= TOL, key
+
+
 def test_results_record_is_strict_json_and_matches_recomputation():
     with open(os.path.join(HERE, RESULTS_NAME), encoding="utf-8") as fh:
         text = fh.read()
