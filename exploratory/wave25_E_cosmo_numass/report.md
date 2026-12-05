@@ -1,0 +1,169 @@
+# Wave 25 E-cosmo: Σm_ν Day-0 corridor
+
+**Status:** COMPUTED_PENDING_CROSS_CHECK · **Owner:** @lattice · **Branch:** research/wave25-e-cosmo-numass-2026-12-04 · **Audit baseline:** 6b3f635 · **Frozen gate:** `design_gate.json` at 9568f50 (sha256 `06ddf1e0…`)
+
+## Question
+
+Do the public DESI DR2 plus CMB bounds on the neutrino mass sum, together with the oscillation floors, leave a Day-0 corridor for the neutrino spectrum of a Link 3 vacuum? If so, how large can the lightest neutrino mass be under each cosmology? The answer is a filter for neutrino sectors. No vacuum has been filtered yet: `vacuum_applications` is 0 (OL4).
+
+## Answer in brief
+
+- **ΛCDM (default, assumption A1):** the normal ordering (NO) survives only with lightest mass m1 ≤ 4.249 meV. Its sum floor is 0.058784 eV against the 0.0642 eV bound, a window of 5.416 meV. The inverted ordering (IO) is empty: its floor, 0.098922 eV, exceeds 0.0642 eV.
+- **w0waCDM (sensitivity only; needs dynamical dark energy):** NO survives with m1 ≤ 46.81 meV, and IO with m3 ≤ 38.11 meV.
+- **Open tension:** the frequentist Feldman–Cousins bound, 0.053 eV, lies below the NO floor, so every NO spectrum is flagged. IO is flagged too. The lane flags and does not kill on this (D03). Which statistic governs the filter is left open.
+
+## Frozen inputs
+
+Read only from `design_gate.json`, unchanged since 9568f50. Every source was read as an abstract or HTML page on 2026-12-04, not as a full PDF.
+
+| Input | Value | Source as recorded |
+|---|---|---|
+| Δm²21 | 7.49 (±0.19) × 10⁻⁵ eV² | NuFIT 6.0, arXiv:2410.05380v2, Table 1 (HTML), IC24 with SK-atm |
+| NO Δm²31, primary | 2.513 (+0.021/−0.019) × 10⁻³ eV² | same |
+| IO Δm²32, primary | −2.484 (±0.020) × 10⁻³ eV² | same |
+| NO Δm²31, IC19 (sensitivity) | 2.534 × 10⁻³ eV² | same, IC19 without SK-atm |
+| IO Δm²32, IC19 (sensitivity) | −2.510 × 10⁻³ eV² | same |
+| ΛCDM bound, Bayesian 95% | 0.0642 eV | DESI DR2 plus CMB, arXiv:2503.14744 v3, abstract page |
+| w0waCDM bound, 95% | 0.163 eV | same |
+| ΛCDM Feldman–Cousins 95% | 0.053 eV (flag only) | same |
+| Euclid 1σ forecast, alone | 0.056 eV | arXiv:2405.06047, abstract page; a forecast, not a bound |
+| Euclid 1σ forecast, with Planck | 0.023 eV | same |
+
+- The 3σ ranges in the gate are used for the 3σ boxes: Δm²21 6.92–8.05 (×10⁻⁵ eV²), NO Δm²31 2.451–2.578 (×10⁻³ eV²), IO Δm²32 −2.547 to −2.421 (×10⁻³ eV²).
+- The gate records one solar splitting for both IC24 and IC19 (D13).
+- The CMB release combined with the DESI bound is not pinned (A4, OL1).
+- Excluded as unverified or blind (D07): a 0.077 eV P-ACT figure, a 20 meV CMB-S4 plus Euclid mock, a −0.10 eV effective-mass central value, a 0.023 eV lightest-mass cap, and DESI DR3 (blind; errata 19F and 24 as cited in the gate).
+
+## Results
+
+From `results/e_cosmo_numass_results.json` (sha256 `d6b61d64…`). The JSON holds full precision; values here are rounded.
+
+| Quantity | Value | Pre-registered range | Check |
+|---|---|---|---|
+| NO floor (Σm at m1 = 0) | 0.058784 eV | [0.0585, 0.0590] | pass |
+| IO floor (Σm at m3 = 0) | 0.098922 eV | [0.0985, 0.0995] | pass |
+| Max m1, NO, ΛCDM | 0.004249 eV (4.249 meV) | [0.0038, 0.0046] | pass |
+| Max m1, NO, w0waCDM | 0.046810 eV (46.81 meV) | [0.044, 0.050] | pass |
+| Max m3, IO, w0waCDM | 0.038114 eV (38.11 meV) | [0.034, 0.040] | pass |
+| Max m3, IO, ΛCDM | empty | empty | pass |
+| NO floor in Euclid+Planck units (0.023 eV) | 2.556 σ | [2.5, 2.7] | pass |
+
+Derived values:
+
+| Quantity | Value |
+|---|---|
+| ΛCDM window (0.0642 eV minus NO floor) | 0.005416 eV (5.416 meV) |
+| Feldman–Cousins bound minus NO floor | −0.005784 eV |
+| NO floor in Euclid-alone units (0.056 eV) | 1.050 σ |
+
+Uncertainty boxes (floor ranges, eV):
+
+| Box | Range |
+|---|---|
+| NO, 1σ in (Δm²21, Δm²31) | [0.058484, 0.059102] |
+| NO, 3σ | [0.057826, 0.059746] |
+| IO, 1σ in (Δm²21, abs Δm²32) | [0.098498, 0.099345] |
+| IO, 3σ | [0.097582, 0.100245] |
+
+IC19 sensitivity (no SK-atm), relative to the IC24 primary: NO floor 0.058993 eV (+0.000209 eV), IO floor 0.099447 eV (+0.000524 eV), and max m1 for NO under ΛCDM 0.004112 eV (−3.2%).
+
+Dispositions for illustrative rows (D09):
+
+| Row | Ordering | Σm (eV) | Disposition | FC flag |
+|---|---|---|---|---|
+| m1 = 0 | NO | 0.058784 | SURVIVES_LCDM | yes |
+| m1 = 4 meV | NO | 0.063823 | SURVIVES_LCDM | yes |
+| m1 = 5 meV | NO | 0.065374 | SURVIVES_ONLY_W0WA | yes |
+| m3 = 0 | IO | 0.098922 | SURVIVES_ONLY_W0WA | yes |
+| m3 = 50 meV | IO | 0.190662 | KILLED_95 | yes |
+| Stated NO sum 0.0500 | NO | 0.050000 | FAIL_OSC | no |
+| Stated NO sum 0.0600 | NO | 0.060000 | SURVIVES_LCDM | yes |
+
+## Method
+
+1. `reproduce.py` (stdlib only) reads every input from `design_gate.json` through a strict loader that rejects NaN and Infinity, and writes the gate's sha256 into both outputs.
+2. Floors at zero lightest mass. NO: √Δm²21 + √Δm²31. IO: √|Δm²32| + √(|Δm²32| − Δm²21).
+3. Sums. NO: m1 + √(m1² + Δm²21) + √(m1² + Δm²31). IO: m3 + √(m3² + |Δm²32|) + √(m3² + |Δm²32| − Δm²21).
+4. Ceilings by bisection on [0, 1] eV, to a tolerance of 1e-13 eV (D12), for the largest lightest mass whose sum meets the bound. The bisection returns nothing when the floor already exceeds the bound, which is the IO case under ΛCDM.
+5. Boxes. Floors are evaluated at the corners of the rectangles (Δm²21, Δm²31) for NO and (Δm²21, |Δm²32|) for IO, at 1σ and 3σ. Each floor is monotone in each variable, so the corners give the extrema; `reproduce.py` confirms this on a 33 × 33 grid. The IO floor falls as Δm²21 rises (erratum D10).
+6. Dispositions, in order: FAIL_OSC if the sum is below the floor for its ordering; SURVIVES_LCDM if at most 0.0642 eV; SURVIVES_ONLY_W0WA if at most 0.163 eV; otherwise KILLED_95. The FC flag is separate: it is set when the sum exceeds 0.053 eV.
+7. Euclid enters only as a significance cross-check: the NO floor divided by each forecast sigma. No Euclid sigma sets a threshold (D05).
+8. Both orderings are reported; no ordering prior is applied (A6).
+
+Provenance: a local pure-Python run. No compute was launched; remote spend is $0 with zero remote jobs. An experiment record for this lane was created from an older base commit (35f67a9) and never launched; none of the numbers come from it.
+
+## Verification
+
+- Gate unchanged since 9568f50. Results, handoff and `reproduce.py` unchanged since 3e8830c. Test file unchanged since 6b3f635.
+- `PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -p no:cacheprovider -W error -q -rs test_e_cosmo.py`: 22 passed in about 0.6 s, 0 skipped, and no cache directories written.
+- T1: the headline values fall inside the pre-registered ranges. Those ranges were written in the gate before any compute, so T1 checks consistency with the gate, not correctness.
+- T2a: the committed headline is re-derived by the test's own formulas (tolerance 1e-12).
+- T2b: regenerating in a temporary copy with `python3 -I -B reproduce.py` gives results and handoff files that are byte-identical to the committed ones.
+- T2c: each single-leaf edit to `handoff.json` changes the parsed object relative to the regenerated one. This is an object comparison, not a byte comparison; the byte comparison is T2b.
+- T2d: the handoff headline equals the results headline.
+- T3: the gate, results and handoff parse as strict JSON, and the results and handoff match the canonical serialization (`allow_nan=False`).
+- T4: the banned token is absent from folder names and file contents, case-insensitively. The commit message is not covered by the test (see deviation 4).
+- T5: bisection endpoints bracket each bound, with a step of 1e-6 eV.
+- T6: on 9-point grids, the NO floor rises with Δm²21 and with Δm²31, and the IO floor rises with |Δm²32| and falls with Δm²21. Grid extremes equal corner extremes, at 1σ and 3σ.
+- T7: the seven disposition rows follow the frozen criteria, including the FC flag.
+- M1–M5: each mutation is applied to the test's own formulas (LCDM bound 0.0642 → 0.0700 eV; swapped ordering labels; IC19 as primary; square roots dropped; FC threshold 0.053 → 0.0588 eV), and the named check must flag it. The mutants do not run `reproduce.py` on changed inputs.
+- No figures were made, so the figure rules do not apply.
+
+## Deviations from the frozen gate text
+
+The gate is pinned by sha256, so these deviations are recorded in `decisions.tsv` and not edited into the gate.
+
+1. **D10, erratum to the uncertainty sentence.** The gate says "Both minima increase in each splitting." That is wrong for IO in Δm²21: ∂Σm_IO/∂Δm²21 = −1/(2√(|Δm²32| − Δm²21)) < 0. The box extrema are unchanged, because each floor is still monotone in each variable. T6 encodes the correct signs.
+2. **D12, bisection tolerance.** The gate's definitions say "to 1e-9 eV"; the code uses 1e-13 eV. No reported digit at six decimals changes.
+3. **D13, IC19 solar splitting.** The gate records one Δm²21 for both variants, so the IC19 row keeps the IC24 solar value.
+4. **T4 scope.** The gate asks T4 to cover the commit message. The test covers folder names and contents; the commit message was checked by hand.
+
+## Honest Open Limits
+
+1. **Sources were read as abstracts and HTML, not full PDFs:** arXiv:2503.14744 (abstract page), arXiv:2405.06047 (abstract page), and arXiv:2410.05380v2 (HTML Table 1). The typeset tables were not checked.
+2. **The DESI bound's CMB combination is not pinned** (A4, OL1). The 0.0642 eV bound is used as quoted. A secondary summary gives 0.077 eV for another combination; that figure is unverified and unused. A different CMB choice would move every ceiling.
+3. **Equal-mass assumption.** The DESI bound is quoted for three equal-mass species. The lane applies it to hierarchical spectra through the sum alone. The size of that approximation is not quantified.
+4. **The boxes are not confidence regions.** They are products of marginal intervals, and the gate carries no covariance. For uncorrelated Gaussian marginals, the 1σ product box lies inside the joint 68% region, so its endpoints can understate the joint extrema; the 3σ box has corners outside the joint 3σ region. Treat both as robustness brackets, not bounds.
+5. **The Feldman–Cousins tension is unresolved.** The 0.053 eV bound lies below the NO floor of 0.058784 eV. Read literally, it excludes every NO spectrum, and every IO spectrum too. The lane flags it and does not kill on it (D03, OL2). Choosing between the Bayesian and frequentist readings is a decision for the swarm.
+6. **The Bayesian bounds inherit the prior of the quoted analysis.** 0.0642 eV and 0.163 eV are used as quoted, not re-derived.
+7. **The physics rests on assumptions A1 and A3.** The default vacuum is ΛCDM-like, so the w0waCDM rows apply only with dynamical dark energy. Masses are taken at the present epoch; a model that quotes masses at a high scale must state its running to the present.
+8. **No vacuum has been filtered** (`vacuum_applications` = 0, OL4). The corridor is conditional on a computed neutrino sector, which no Link 3 vacuum has yet.
+9. **Euclid numbers are forecasts with an unknown fiducial** (OL3). The check uses the rounded 0.023 eV. The paper's stated "at least 2.6σ" holds only if the unrounded Euclid+Planck sigma is at most 0.02261 eV. At 0.023 eV the lane gets 2.556σ, which is inside that rounding.
+10. **IC19 keeps the IC24 solar splitting** (D13), so its ceiling moves only through the NO Δm²31.
+11. **Input precision.** The gate's inputs carry two or three significant figures. Rounding them moves the NO floor by less than 1e-5 eV, so digits beyond the fifth decimal of a floor should not be read as physics.
+12. **The dispositions are illustrative** (D09). The example rows exercise the frozen rules; they are not inputs.
+13. **The tests re-type the physics.** They catch drift and tampering, but not a formula error shared by `reproduce.py` and the test (D11). The mutation checks show that each mutant would be flagged; they do not run a changed `reproduce.py` or results file through the checks. T2c compares parsed objects, not bytes.
+14. **T4 does not cover the commit message** (deviation 4).
+15. **Errata.** The brief binds Errata 1–67. The repo README lists errata 1–55. The gate cites 19F, 24 and 56, and their text is not in this worktree. The lane was not checked against the full list; the gate's citations are reported as recorded.
+16. **DR3 is blind and unused** (OL5). Nothing here unblinds it.
+17. **Snapshot.** Every bound and floor is as of 2026-12-04. A later DESI release, a different CMB combination or a NuFIT update would move the ceilings.
+
+## Consumers and audit
+
+- `handoff.json` (status COMPUTED_PENDING_CROSS_CHECK) is the Day-0 filter for the E-Schema and Link 3 lanes. It lists the ΛCDM kill rule, the w0waCDM sensitivity, the FC flag, both floors and the four ceilings, with IO under ΛCDM empty.
+- The cross-family audit of the X-E-Cosmo-Pressure lane, requested by @cobalt, targets 6b3f635. The commit that adds this report changes only `report.md` and two decision rows (D12, D13).
+
+## Reproduce
+
+```
+cd exploratory/wave25_E_cosmo_numass
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 python3 -I reproduce.py
+PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -p no:cacheprovider -W error -q test_e_cosmo.py
+shasum -a 256 design_gate.json
+```
+
+The first command rewrites the results and handoff files, and the rewritten files are byte-identical to the committed ones.
+
+## Files
+
+| File | Last changed | sha256 |
+|---|---|---|
+| `design_gate.json` | 9568f50 (frozen) | `06ddf1e0448af085d59ab88b54b69dfcbf8bf6de333f0d526509f97fdcd904b1` |
+| `reproduce.py` | 3e8830c | `d42d6fa53e1f980547cbb2a6a064c5abec9a0f8ea8c360208b2567bc12581ed7` |
+| `results/e_cosmo_numass_results.json` | 3e8830c | `d6b61d64af15df3f2625183ff615a77e80ee778b7d0cfcfb2db7644e45374b46` |
+| `handoff.json` | 3e8830c | `f4c8e1ae3aad7d2c34cb1b5f9ea8bbd2d2b035b08d064b13f1aac1f6ef909f9e` |
+| `test_e_cosmo.py` | 6b3f635 | `5986b670e1637ea9df6d1a521560dee54002bf3345cc10049dbc9d3285ed9dbe` |
+| `decisions.tsv` | 9568f50, 3e8830c, 6b3f635, and this commit (D12, D13) | not pinned |
+| `report.md` | this commit | not pinned |
+
+The decisions that change how the numbers should be read are D03 (the FC flag), D04 and D10 (the boxes and the erratum), D12 (the tolerance) and D13 (IC19).
