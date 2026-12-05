@@ -7,3 +7,4 @@ L05	Q2 grid minima refined only at the 5 lowest grid candidates per range	first 
 L06	Q2b (T2 infinite tail b >= 10) ingested from co-auditor @krypton #1861/#1879 by sha256 of its reproduce.py 7c58fb2d... (800/800 panels, 4/4 floors)	independent of the auditor finite-grid closed-form route; covers the Hankel-envelope half analytically
 L07	Q4 reads the T4 results unpinned (T4 outside this gate) and records sha 1d89a981... (equals @swift-basalt #1615)	first run crashed on a missing pin after Q2; Q2 results are now checkpointed before Q4
 L08	Lipschitz strings in target t2_results are rounded to nearest (below the true value by < 1e-12 at 3 rungs): INFO, certificate uses the Arb ball	grading uses |string - value| < 1e-12, flagging rounded_below separately
+L09	Verdict AUDIT_CONFIRMED_WITH_NOTES (0 CRIT/0 MAJ/0 MIN/3 INFO)	Q1-Q4 pass; notes are reporting/coordinate-scope only
