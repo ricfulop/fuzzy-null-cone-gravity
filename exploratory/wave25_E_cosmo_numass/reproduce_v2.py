@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D64).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D65).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -19,6 +19,8 @@ Scope so far:
   - input checks at every entry point, before any label (gate step 1; D63): TypeError for a binary64
     number or a bool; ValueError for a negative, non-finite or non-decimal value, for an unknown ordering,
     cosmology or guard bound, and for the 3x guard;
+  - joint_outcome reads the four fixture numbers before its try (D65): a string that does not parse stops the
+    check, and is never recorded as the RAISE label that I18, I34, I38, I39 and I40 expect;
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
 
@@ -727,15 +729,17 @@ def classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi
 
 
 def joint_outcome(fx, guard_bound="lo"):
-    """classify_joint on one joint fixture: (label, None), or (RAISE, the ValueError message)."""
+    """classify_joint on one joint fixture: (label, None), or (RAISE, the ValueError message). The four fixture
+    numbers are read before the try (D65): a string that does not parse raises here and is never recorded as the
+    RAISE label that a fixture expects. Only classify_joint's own ValueError becomes RAISE."""
     if "lightest_eV" in fx:   # a single-mass interval is a joint with equal bounds (I38)
         lo = hi = dec_fraction(fx["lightest_eV"])
     else:
         lo = None if fx.get("lightest_lo_eV") is None else dec_fraction(fx["lightest_lo_eV"])
         hi = None if fx.get("lightest_hi_eV") is None else dec_fraction(fx["lightest_hi_eV"])
+    sum_lo, sum_hi = dec_fraction(fx["sum_lo_eV"]), dec_fraction(fx["sum_hi_eV"])
     try:
-        label = classify_joint(fx["ordering"], fx["cosmology"], dec_fraction(fx["sum_lo_eV"]),
-                               dec_fraction(fx["sum_hi_eV"]), lo, hi, guard_bound=guard_bound)
+        label = classify_joint(fx["ordering"], fx["cosmology"], sum_lo, sum_hi, lo, hi, guard_bound=guard_bound)
     except ValueError as err:
         return RAISE, str(err)
     return label, None

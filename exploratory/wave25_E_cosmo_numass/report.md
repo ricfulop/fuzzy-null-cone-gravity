@@ -615,3 +615,15 @@ Naming and attribution only. No count, verdict or pinned input changes. The resu
 test_e_cosmo_v2.py collects 71 tests, one of them new here; test_e_cosmo.py keeps 22. 93 pass under -W error with 0 skipped.
 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (93 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, fifth commit (E-cosmo D65)
+
+joint_outcome reads all four fixture numbers before its try (prism's polish note on D63, #4743). No count, verdict or results change: the results file regenerates byte for byte, sha256 5a6b9333babae63bfe8c2526.
+
+- **Why the sums move out, not the lightests in.** Before D65 the two lightest parses sat outside the try and the two sums inside it. A malformed sum came back as RAISE_ValueError, the label that I18, I34, I38, I39 and I40 expect, so a broken fixture would pass the T28 check for the wrong reason. A malformed lightest raised out of joint_outcome and stopped the check. Moving the lightests into the try would have made both pass. Now all four parses sit before the try, and only classify_joint's own ValueError becomes RAISE.
+- **Test.** test_T28_a_malformed_fixture_number_stops_the_check_and_is_not_a_RAISE_label puts "0.0.58" in each of the four fields of I18 and expects a ValueError from joint_outcome; then it checks that the unchanged I18 still gives RAISE with "3x guard on lightest_lo". Against the code before this commit, the sum_lo_eV case returned RAISE and the test failed with DID NOT RAISE.
+- **Gate.** No fixture is malformed: the twelve joint fixtures and I38 all parse, so every label and count is as in D64.
+
+test_e_cosmo_v2.py collects 72 tests, one of them new here; test_e_cosmo.py keeps 22. 94 pass under -W error with 0 skipped.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (94 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.

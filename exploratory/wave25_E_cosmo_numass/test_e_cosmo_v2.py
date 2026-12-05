@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D64).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D65).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -395,6 +395,17 @@ def test_T28_equal_bounds_use_the_interval_rule_at_that_mass(gates):
     assert rp.joint_outcome(i35) == ("FAIL_OSC", None)
     with pytest.raises(NotImplementedError):   # inside the box at 0.0225: steps (ii) and (iii), a later slice
         rp.classify_joint("NO", "LCDM", F(1010, 10000), F(1015, 10000), F(225, 10000), F(225, 10000))
+
+
+def test_T28_a_malformed_fixture_number_stops_the_check_and_is_not_a_RAISE_label(gates):
+    """D65: joint_outcome reads all four fixture numbers before its try. Before D65 a malformed sum came back as the
+    RAISE label that I18, I34, I38, I39 and I40 expect, while a malformed lightest stopped the check."""
+    _, gate29 = gates
+    i18 = next(f for f in gate29["interval_fixtures"] if f["id"] == "I18")
+    for field in ("sum_lo_eV", "sum_hi_eV", "lightest_lo_eV", "lightest_hi_eV"):
+        with pytest.raises(ValueError, match="not a plain decimal"):
+            rp.joint_outcome(dict(i18, **{field: "0.0.58"}))
+    assert rp.joint_outcome(i18) == (rp.RAISE, "3x guard on lightest_lo")
 
 
 # ---------------------------------------------------------------- input checks at every entry point (T6, T16; D63)
