@@ -26,7 +26,33 @@ def bare_json_reads(text):
             hits.append(n.lineno)
         if isinstance(n, ast.Name) and n.id in ("__import__", "importlib"):
             hits.append(n.lineno)
+        # D56 (@helix #2475): the loader's private json, and dynamic import/exec routes
+        if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id == "strict_json" \
+                and (n.attr.startswith("_") or n.attr == "json"):
+            hits.append(n.lineno)
+        if isinstance(n, ast.ImportFrom) and n.module == "strict_json" and any(
+                a.name == "*" or a.name.startswith("_") or a.name == "json" for a in n.names):
+            hits.append(n.lineno)
+        if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id == "sys" and n.attr == "modules":
+            hits.append(n.lineno)
+        if isinstance(n, ast.Import) and any(a.name == "builtins" for a in n.names):
+            hits.append(n.lineno)
+        if isinstance(n, ast.ImportFrom) and n.module == "builtins":
+            hits.append(n.lineno)
+        if isinstance(n, ast.Name) and n.id in ("builtins", "__builtins__"):
+            hits.append(n.lineno)
     return hits
+
+
+DYNAMIC = ("exec", "eval", "compile")
+# legitimate dynamic uses: the mp builders exec the SUBS-transformed engine text (itself scanned as src/*.py), and two
+# tests eval fixed injection strings. Each entry must stay in use (test_dynamic_allowlist_is_exact).
+DYNAMIC_ALLOW = {("src/compton_feynman_mp.py", "exec"), ("src/compton_feynman_mp.py", "compile"),
+                 ("src/beta3_mp.py", "exec"), ("src/beta3_mp.py", "compile"), ("tests/test_compton_feynman_mp.py", "eval")}
+
+
+def dynamic_calls(text):
+    return {n.id for n in ast.walk(ast.parse(text)) if isinstance(n, ast.Name) and n.id in DYNAMIC}
 
 
 def lane_files():
@@ -36,6 +62,21 @@ def lane_files():
         if rel != OWNER:
             out.append(rel)
     return out
+
+
+def test_dynamic_allowlist_is_exact():
+    used = set()
+    for rel in lane_files():
+        with open(os.path.join(HERE, rel)) as f:
+            used |= {(rel, name) for name in dynamic_calls(f.read())}
+    assert used == DYNAMIC_ALLOW
+
+
+def test_dynamic_planted_outside_allowlist_is_caught():
+    with open(os.path.join(HERE, "tests", "test_g0b_bcfw.py")) as f:
+        text = f.read()
+    for name in DYNAMIC:
+        assert {("tests/test_g0b_bcfw.py", x) for x in dynamic_calls(text + f"\n{name}('1')\n")} - DYNAMIC_ALLOW
 
 
 def test_lane_has_no_bare_json_reads():
@@ -54,7 +95,10 @@ PLANTED = ["import json\nd = json.load(f)\n", "import json\nd = json.loads(s)\n"
            "import json as j\n", "import json\nd = json.JSONDecoder().decode(s)\n",
            "import json\nd = getattr(json, 'loads')(s)\n", "d = __import__('json').loads(s)\n",
            "import importlib\nd = importlib.import_module('json').loads(s)\n", "from json import *\n",
-           "from json import decoder\n", "from json import JSONDecoder\n", "import json.decoder as jd\n"]
+           "from json import decoder\n", "from json import JSONDecoder\n", "import json.decoder as jd\n",
+           "d = strict_json.json.loads(s)\n", "d = strict_json._json.loads(s)\n", "from strict_json import _json as J\n",
+           "from strict_json import *\n", "import sys\nd = sys.modules['json'].loads(s)\n",
+           "import builtins\nd = builtins.__dict__['__import__']('json')\n", "d = __builtins__['__import__']('json')\n"]
 
 
 @pytest.mark.parametrize("planted", PLANTED)
@@ -108,6 +152,10 @@ def test_helix_2359_below_midpoint_and_signed_zero():
                                                                                              1.7976931348623157e308)])
 def test_loader_accepts_subnormals_and_literal_zeros(doc, val):
     assert strict_json.loads(doc) == [val]
+
+
+def test_loader_keeps_json_private():
+    assert not hasattr(strict_json, "json") and hasattr(strict_json, "_json")
 
 
 def test_writer_refuses_nan():

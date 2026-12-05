@@ -3,11 +3,14 @@
 Every JSON read in this lane goes through load/loads: NaN, Infinity and -Infinity are refused (parse_constant) and a
 duplicate key at any depth is refused (object_pairs_hook); floats that overflow or round a nonzero literal to zero are
 refused (parse_float, D54). dump/dumps are re-exported with allow_nan=False. tests/test_strict_json.py AST-scans the
-lane: no file but this one may import json, __import__ or importlib (D54, @helix #2324).
+lane: no file but this one may import json, __import__ or importlib (D54, @helix #2324); json is held privately as
+_json and no other file may touch a _-prefixed or json attribute of this module, or use exec/eval/compile/builtins/
+sys.modules outside a fixed allowlist (D56, @helix #2475). SCOPE: a static scan is one leg and cannot see every dynamic
+route; the fresh-vs-stored byte tests on the producers carry the guarantee.
 """
 from __future__ import annotations
 
-import json
+import json as _json
 import math
 import re
 
@@ -37,7 +40,7 @@ def _finite_float(text):
 
 
 def loads(s):
-    return json.loads(s, parse_constant=_refuse_constant, parse_float=_finite_float, object_pairs_hook=no_dup)
+    return _json.loads(s, parse_constant=_refuse_constant, parse_float=_finite_float, object_pairs_hook=no_dup)
 
 
 def load(f):
@@ -47,9 +50,9 @@ def load(f):
 def dumps(obj, **kwargs):
     """Writer re-export (D54): no lane file but this one imports json; NaN/Infinity are always refused on output."""
     kwargs["allow_nan"] = False
-    return json.dumps(obj, **kwargs)
+    return _json.dumps(obj, **kwargs)
 
 
 def dump(obj, f, **kwargs):
     kwargs["allow_nan"] = False
-    return json.dump(obj, f, **kwargs)
+    return _json.dump(obj, f, **kwargs)
