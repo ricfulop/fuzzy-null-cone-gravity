@@ -1998,11 +1998,12 @@ OBJECTIVE_REPLAY_KEYS = (
     "chi2_min_is_the_objective_at_map",
     "gradient_is_the_objective_gradient_at_map",
     "hessian_is_the_objective_hessian_at_map",
+    "sigma_at_double_step_is_the_objective_double_step_sigma",
     "starts_chi2_are_the_objective_at_their_endpoints",
 )
 
 
-def test_g2c_keys_are_the_a17_set_and_the_four_objective_replay_keys():
+def test_g2c_keys_are_the_a17_set_and_the_five_objective_replay_keys():
     g2b = set(gate.load_json_strict(gate.CALIBRATION_G2B_PATH)["checks"])
     expected = (g2b - {"map_omega_m_within_tolerance", "map_h0_within_tolerance", "map_inside_nuisance_box"}) | {
         "map_inside_prior_box",
@@ -2011,7 +2012,8 @@ def test_g2c_keys_are_the_a17_set_and_the_four_objective_replay_keys():
         *OBJECTIVE_REPLAY_KEYS,
     }
     assert set(gate.G2C_KEYS) | {"all"} == expected
-    assert len(gate.G2C_KEYS) == 21
+    assert len(gate.G2C_KEYS) == 22
+    assert gate.G2C_REPLAY_KEYS == OBJECTIVE_REPLAY_KEYS
     assert set(_g2c_record()["checks"]) == expected
 
 
@@ -2286,7 +2288,7 @@ def test_g2c_moved_w0_and_wa_with_the_stored_chi2_min_is_refused_by_the_objectiv
         assert checks["all"] is False, (w0, wa)
 
 
-def test_the_stored_g2c_record_passes_the_four_objective_replay_keys():
+def test_the_stored_g2c_record_passes_the_five_objective_replay_keys():
     checks = gate.g2c_checks(_g2c_fit(), _design(), _g2a_chi2())
     for name in OBJECTIVE_REPLAY_KEYS:
         assert checks[name] is True, name
@@ -2336,6 +2338,83 @@ def test_a_map_outside_the_region_gives_false_for_the_replay_keys_without_a_rais
     assert checks["map_inside_prior_box"] is False
     for name in OBJECTIVE_REPLAY_KEYS:
         assert checks[name] is False, name
+
+
+def test_a_chi2_moved_by_less_than_the_old_tolerance_is_refused_exactly():
+    base = _g2c_fit()["chi2_min"]
+    for moved in (math.nextafter(base, math.inf), base + 2e-9, base * (1.0 + 5e-10)):
+        checks = gate.g2c_checks(_g2c_fit_with(chi2_min=moved), _design(), _g2a_chi2())
+        assert checks["chi2_min_is_the_objective_at_map"] is False, moved
+        assert checks["all"] is False, moved
+
+
+def test_a_one_ulp_change_to_a_gradient_component_or_a_start_chi2_is_refused_exactly():
+    fit = _g2c_fit()
+    fit["gradient"][1] = math.nextafter(fit["gradient"][1], math.inf)
+    checks = gate.g2c_checks(fit, _design(), _g2a_chi2())
+    assert checks["gradient_is_the_objective_gradient_at_map"] is False
+    assert checks["all"] is False
+    fit = _g2c_fit()
+    fit["starts"][2]["chi2"] = math.nextafter(fit["starts"][2]["chi2"], math.inf)
+    checks = gate.g2c_checks(fit, _design(), _g2a_chi2())
+    assert checks["starts_chi2_are_the_objective_at_their_endpoints"] is False
+    assert checks["all"] is False
+
+
+def test_a_hessian_entry_moved_by_1e_minus_30_in_both_copies_is_refused_exactly():
+    from decimal import Decimal, localcontext
+
+    fit = _g2c_fit()
+    with localcontext() as context:
+        context.prec = 200
+        bumped = str(Decimal(fit["hessian"][0][1]) + Decimal("1e-30"))
+    fit["hessian"][0][1] = bumped
+    fit["hessian"][1][0] = bumped
+    checks = gate.g2c_checks(fit, _design(), _g2a_chi2())
+    assert checks["hessian_exactly_symmetric"] is True
+    assert checks["hessian_is_the_objective_hessian_at_map"] is False
+    assert checks["all"] is False
+
+
+def test_a_one_ulp_change_to_the_stored_double_step_sigma_is_refused_by_its_replay():
+    fit = _g2c_fit()
+    fit["sigma_at_double_step"][0] = math.nextafter(fit["sigma_at_double_step"][0], math.inf)
+    checks = gate.g2c_checks(fit, _design(), _g2a_chi2())
+    assert checks["sigma_at_double_step_is_the_objective_double_step_sigma"] is False
+    assert checks["all"] is False
+
+
+def test_a_zero_drift_double_step_sigma_passes_the_drift_rule_but_not_its_replay():
+    fit = _g2c_fit()
+    fit["sigma_at_double_step"] = [float(text) for text in fit["sigma"]]
+    checks = gate.g2c_checks(fit, _design(), _g2a_chi2())
+    assert checks["sigma_stable_at_double_step"] is True
+    assert checks["sigma_at_double_step_is_the_objective_double_step_sigma"] is False
+    assert checks["all"] is False
+
+
+def test_the_window_edges_are_decided_on_the_replayed_chi2_so_a_stored_shift_cannot_move_them():
+    d = _design()
+    replayed = _g2c_fit()["chi2_min"]
+    lo, hi = gate.g2c_window(d)
+    cases = (
+        (replayed + lo - 1e-9, -2e-9, False),  # replayed delta 1e-9 below the lower edge; the stored chi2 is moved to read inside
+        (replayed + hi + 1e-9, 2e-9, False),  # replayed delta 1e-9 above the upper edge; the stored chi2 is moved to read inside
+        (replayed + lo + 1e-9, 2e-9, True),  # replayed delta 1e-9 inside the lower edge; the stored chi2 is moved to read outside
+        (replayed + hi - 1e-9, -2e-9, True),  # replayed delta 1e-9 inside the upper edge; the stored chi2 is moved to read outside
+    )
+    for ref, shift, inside in cases:
+        checks = gate.g2c_checks(_g2c_fit_with(chi2_min=replayed + shift), d, ref)
+        assert checks["delta_chi2_inside_sigma_window"] is inside, (ref, shift)
+        assert checks["chi2_min_is_the_objective_at_map"] is False, (ref, shift)
+        assert checks["all"] is False, (ref, shift)
+
+
+def test_a_record_without_omega_r_is_malformed_even_when_the_map_is_outside_the_box():
+    fit = _g2c_fit_with(wa_map=-3.5)
+    del fit["omega_r"]
+    with pytest.raises(KeyError):
+        gate.g2c_checks(fit, _design(), _g2a_chi2())
 
 
 def test_the_correlation_label_is_pinned_in_the_producer_the_judge_and_the_report():
