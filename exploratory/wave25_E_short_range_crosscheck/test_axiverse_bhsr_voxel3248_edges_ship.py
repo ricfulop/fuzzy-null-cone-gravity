@@ -8,11 +8,12 @@ bracket share one binary64 value, so the ship cannot separate them. The exact ex
 controls in the B8b lane.
 
 Also pinned: the Cyg_X1_Cnsrv quench bracket at m = 1e-12 eV (a binary64 gap of the same kind, from the same bisection method), and the
-GRS_1915_105 quench point that #3248 cites. At 687a062f the exact side gives WITHIN_SCREEN there, not OPEN: GRS first straddles at
-1.71673536127917e11 GeV, about 10.5 times the cited f. The cited f is 0.05 f_CD_best_lo evaluated with the uncapped age 5e9 yr. The
-production evaluators cap t_hi at the Salpeter time 4.5e7 yr (min(age_high_yr, t_sal)), which gives f_CD_best_lo = 3.4335e12 GeV and
-0.05 f_CD_best_lo = 1.71673536127917e11 GeV, the straddle onset (swift-voxel #4894). The ship also gives WITHIN_SCREEN, so the point is
-pinned as agreement, not as a gap.
+GRS_1915_105 quench point that #3248 cites. The cited f is the uncapped edge 0.05 f_CD_best_lo (age 5e9 yr) plus 1e-20 GeV (swift-quartz
+#4986). The production evaluators cap t_hi at the Salpeter time 4.5e7 yr (min(age_high_yr, t_sal)), which moves the GRS edge to
+171673536127.91735390 GeV (swift-voxel #4894), about 10.5 times the cited f, where GRS joins the straddle list. Cyg_X1_Cnsrv straddles
+from 124099319567.56318950 GeV, lower and independent of the cap (its age 7.6e6 yr is below t_sal). So the exact status is OPEN just
+above the Cyg edge, and the cited point, 7.6 times below it, is WITHIN_SCREEN on both sides; the point is pinned as agreement, not as a
+gap.
 
 The strict xfails flip to XPASS when the exact rational direct check lands in AMD-09; unmark them then. Read-only; no runs,
 no spend.
