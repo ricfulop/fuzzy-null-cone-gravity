@@ -1,0 +1,217 @@
+{
+ "baseline_ok": true,
+ "classifier_ok": true,
+ "controls": {
+  "5404_double_pi_bhmrv": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "    raise ValueError(f\"Scalar {ctx}.{key}={sc!r} disagrees with dyadic float_outward={parent[d_key]['float_outward']!r}\")",
+    "ValueError: Scalar e3.ir.pi.ig1.b_hmrv_max_lb=7.297478511746629e+25 disagrees with dyadic float_outward=3.6487392558733144e+25"
+   ],
+   "failure_class": "evidence_check",
+   "failure_stage": "write_handoff",
+   "group": "TAIL_IR",
+   "verdict": null,
+   "write_rc": 1
+  },
+  "5426_K4_deleted": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "    raise ValueError(f\"{ch_ctx} missing K4_and_growth block\")",
+    "ValueError: e2.pi/2.T3.ig1 missing K4_and_growth block"
+   ],
+   "failure_class": "evidence_check",
+   "failure_stage": "write_handoff",
+   "group": "F03",
+   "verdict": null,
+   "write_rc": 1
+  },
+  "5426_K_tot_ub_999": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "    raise ValueError(f\"Scalar {ctx}.{key}={sc!r} disagrees with dyadic float_outward={parent[d_key]['float_outward']!r}\")",
+    "ValueError: Scalar e2.pi/2.T3.ig1.K4.K_tot_ub=999.0 disagrees with dyadic float_outward=14.736379683078745"
+   ],
+   "failure_class": "evidence_check",
+   "failure_stage": "write_handoff",
+   "group": "F03",
+   "verdict": null,
+   "write_rc": 1
+  },
+  "5426_K_tot_ub_zero": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "    raise ValueError(f\"Scalar {ctx}.{key}={sc!r} disagrees with dyadic float_outward={parent[d_key]['float_outward']!r}\")",
+    "ValueError: Scalar e2.pi/2.T3.ig1.K4.K_tot_ub=0.0 disagrees with dyadic float_outward=14.736379683078745"
+   ],
+   "failure_class": "evidence_check",
+   "failure_stage": "write_handoff",
+   "group": "F03",
+   "verdict": null,
+   "write_rc": 1
+  },
+  "5437_double_pi_btilde_bhmrv": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "    raise ValueError(f\"Scalar {ctx}.{key}={sc!r} disagrees with dyadic float_outward={parent[d_key]['float_outward']!r}\")",
+    "ValueError: Scalar e3.ir.pi.ig1.b_tilde_max_lb=7.424948617911659e+25 disagrees with dyadic float_outward=3.7124743089558293e+25"
+   ],
+   "failure_class": "evidence_check",
+   "failure_stage": "write_handoff",
+   "group": "TAIL_IR",
+   "verdict": null,
+   "write_rc": 1
+  },
+  "5440_B_cut_501": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "    raise ValueError(f\"{ch_ctx} B_cut join mismatch: finite_hi={b_hi_f1}, ch.B_cut={B_cut}, tail.B_cut={B_tail}\")",
+    "ValueError: e2.pi/2.T3.ig1 B_cut join mismatch: finite_hi=500, ch.B_cut=500, tail.B_cut=501"
+   ],
+   "failure_class": "evidence_check",
+   "failure_stage": "write_handoff",
+   "group": "F03",
+   "verdict": null,
+   "write_rc": 1
+  },
+  "5447_x0_one_fifth": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "    raise ValueError(f\"E2 {r} T2 x0 split mismatch: got ({t2.get('x0_ig1')!r}, {t2.get('x0_ig2')!r}), expected '1/10'\")",
+    "ValueError: E2 pi/2 T2 x0 split mismatch: got ('1/5', '1/10'), expected '1/10'"
+   ],
+   "failure_class": "evidence_check",
+   "failure_stage": "write_handoff",
+   "group": "F03",
+   "verdict": null,
+   "write_rc": 1
+  },
+  "5456_B_cut_1000": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "    raise ValueError(f\"{ch_ctx} B_cut join mismatch: finite_hi={b_hi_f1}, ch.B_cut={B_cut}, tail.B_cut={B_tail}\")",
+    "ValueError: e2.pi/2.T3.ig1 B_cut join mismatch: finite_hi=500, ch.B_cut=500, tail.B_cut=1000"
+   ],
+   "failure_class": "evidence_check",
+   "failure_stage": "write_handoff",
+   "group": "F03",
+   "verdict": null,
+   "write_rc": 1
+  },
+  "5456_pi_ig2_B_cut_1000": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "    raise ValueError(f\"{ch_ctx} B_cut join mismatch: finite_hi={b_hi_f1}, ch.B_cut={B_cut}, tail.B_cut={B_tail}\")",
+    "ValueError: e2.pi.T3.ig2 B_cut join mismatch: finite_hi=500, ch.B_cut=500, tail.B_cut=1000"
+   ],
+   "failure_class": "evidence_check",
+   "failure_stage": "write_handoff",
+   "group": "F03",
+   "verdict": null,
+   "write_rc": 1
+  },
+  "5462_L_cut_199": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "    raise ValueError(f\"E2 L_cut={L_cut} invalid or mismatches frozen gate L_cut_rlow={gate_L_cut}\")",
+    "ValueError: E2 L_cut=199 invalid or mismatches frozen gate L_cut_rlow=200"
+   ],
+   "failure_class": "evidence_check",
+   "failure_stage": "write_handoff",
+   "group": "F03",
+   "verdict": null,
+   "write_rc": 1
+  },
+  "5462_L_cut_true": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "    raise ValueError(f\"Expected native int for {ctx}, got {type(val).__name__}: {val!r}\")",
+    "ValueError: Expected native int for e2.L_cut, got bool: True"
+   ],
+   "failure_class": "evidence_check",
+   "failure_stage": "write_handoff",
+   "group": "F03",
+   "verdict": null,
+   "write_rc": 1
+  },
+  "baseline": {
+   "check_rc": 0,
+   "detected": false,
+   "error_tail": [],
+   "failure_class": null,
+   "failure_stage": null,
+   "group": "baseline",
+   "verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
+   "write_rc": 0
+  },
+  "p5b_certified_C_J1_ub_0p1": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "    raise ValueError(f\"Scalar {ctx}.{key}={sc!r} disagrees with dyadic float_outward={parent[d_key]['float_outward']!r}\")",
+    "ValueError: Scalar e2.certified_C_J1_ub=0.1 disagrees with dyadic float_outward=0.8416886037855114"
+   ],
+   "failure_class": "evidence_check",
+   "failure_stage": "write_handoff",
+   "group": "F03",
+   "verdict": null,
+   "write_rc": 1
+  },
+  "p5b_tail_c0_eff_x10_pi": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "    raise ValueError(f\"Scalar {ctx}.{key}={sc!r} disagrees with dyadic float_outward={parent[d_key]['float_outward']!r}\")",
+    "ValueError: Scalar e2.pi.T3.ig1.tail.c0_eff_quadratic_lb=22.116566212625468 disagrees with dyadic float_outward=2.211656621262547"
+   ],
+   "failure_class": "evidence_check",
+   "failure_stage": "write_handoff",
+   "group": "TAIL_IR",
+   "verdict": null,
+   "write_rc": 1
+  },
+  "pos_custody_design_gate_tamper": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "    raise ValueError(f\"design_gate.json modified! got {gate_sha}, expected {FROZEN_DESIGN_GATE_SHA256}\")",
+    "ValueError: design_gate.json modified! got 83066111729ecf0771bdea8bebffdb5a4f1453a52832dd954832a6644ad61c45, expected b7557c59ab727b2abb35a799440488c4e57c58af48e49a90490a2cf71bb8cf94"
+   ],
+   "failure_class": "custody_digest",
+   "failure_stage": "write_handoff",
+   "group": "POSITIVE",
+   "verdict": null,
+   "write_rc": 1
+  },
+  "pos_evidence_string_flag": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "    raise ValueError(f\"Expected native bool for {ctx}, got {type(val).__name__}: {val!r}\")",
+    "ValueError: Expected native bool for e2.pi/2.t3_ig1_certified, got str: 'false'"
+   ],
+   "failure_class": "evidence_check",
+   "failure_stage": "write_handoff",
+   "group": "POSITIVE",
+   "verdict": null,
+   "write_rc": 1
+  }
+ },
+ "f03_closed": true,
+ "schema": "wave25_XA1_ex2_audit_p5c_v2",
+ "tail_ir_closed": true,
+ "tail_ir_undetected": [],
+ "target_commit": "8d28dc9d",
+ "undetected": []
+}
