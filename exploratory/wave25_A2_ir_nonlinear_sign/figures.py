@@ -187,18 +187,21 @@ def make_fig3_nonlinear_unitarity_asymmetry(results: dict[str, Any]) -> None:
     m4 = results["M4_NONLINEAR_SDP"]
     rows = m4["lambda_scan_rows"]
 
-    lams = [r["lambda"] for r in rows]
-    lin_asym = [max(r["linear_box"]["reflection_asymmetry_rel"], 1e-13) for r in rows]
-    nl_nb_asym = [max(r["nonlinear_no_born"]["reflection_asymmetry_rel"], 1e-13) for r in rows]
-    nl_wb_asym = [max(r["nonlinear_with_born"]["reflection_asymmetry_rel"], 1e-13) for r in rows]
+    lams_lin = [r["lambda"] for r in rows if r["linear_box"]["ok"]]
+    lin_asym = [max(r["linear_box"]["reflection_asymmetry_rel"], 1e-13) for r in rows if r["linear_box"]["ok"]]
+    lams_nb = [r["lambda"] for r in rows if r["nonlinear_no_born"]["ok"]]
+    nl_nb_asym = [max(r["nonlinear_no_born"]["reflection_asymmetry_rel"], 1e-13) for r in rows if r["nonlinear_no_born"]["ok"]]
+    lams_wb = [r["lambda"] for r in rows if r["nonlinear_with_born"]["ok"]]
+    nl_wb_asym = [max(r["nonlinear_with_born"]["reflection_asymmetry_rel"], 1e-13) for r in rows if r["nonlinear_with_born"]["ok"]]
 
-    shrink = [r["shrink_factor_abs_g0_min_vs_linear"] for r in rows]
+    lams_sh = [r["lambda"] for r in rows if r["shrink_factor_abs_g0_min_vs_linear"] is not None]
+    shrink = [r["shrink_factor_abs_g0_min_vs_linear"] for r in rows if r["shrink_factor_abs_g0_min_vs_linear"] is not None]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 4.3))
 
-    ax1.loglog(lams, lin_asym, "o--", color="#6b7280", lw=1.8, ms=6, label="Linear box (Erratum 41 symmetric)")
-    ax1.loglog(lams, nl_nb_asym, "s-", color="#2563eb", lw=2.0, ms=6, label="Nonlinear disk + Cauchy-PV (B_Born=0)")
-    ax1.loglog(lams, nl_wb_asym, "^-", color="#d97706", lw=2.2, ms=6.5, label="Nonlinear disk + Cauchy-PV + Born (G>0)")
+    ax1.loglog(lams_lin, lin_asym, "o--", color="#6b7280", lw=1.8, ms=6, label="Linear box (Erratum 41 symmetric)")
+    ax1.loglog(lams_nb, nl_nb_asym, "s-", color="#2563eb", lw=2.0, ms=6, label="Nonlinear disk + Cauchy-PV (B_Born=0)")
+    ax1.loglog(lams_wb, nl_wb_asym, "^-", color="#d97706", lw=2.2, ms=6.5, label="Nonlinear disk + Cauchy-PV + Born (G>0)")
     ax1.set_xlabel("Coupling lambda = G * M_gap^2", fontsize=10, fontweight="bold")
     ax1.set_ylabel("Reflection asymmetry |g_min + g_max| / scale", fontsize=10, fontweight="bold")
     ax1.set_title("M4 Reflection-Symmetry Breaking", fontsize=10.8, fontweight="bold")
@@ -207,7 +210,7 @@ def make_fig3_nonlinear_unitarity_asymmetry(results: dict[str, Any]) -> None:
     ax1.grid(True, which="major", alpha=0.25)
     ax1.legend(fontsize=7.8, loc="best")
 
-    ax2.semilogx(lams, shrink, "D-", color="#047857", lw=2.2, ms=6.5, label="|g0_min(linear)| / |g0_min(nonlinear+Born)|")
+    ax2.semilogx(lams_sh, shrink, "D-", color="#047857", lw=2.2, ms=6.5, label="|g0_min(linear)| / |g0_min(nonlinear+Born)|")
     ax2.axhline(1.0, color="#6b7280", ls="--", lw=1.2)
     ax2.set_xlabel("Coupling lambda = G * M_gap^2", fontsize=10, fontweight="bold")
     ax2.set_ylabel("Bound tightening factor vs linear box", fontsize=10, fontweight="bold")

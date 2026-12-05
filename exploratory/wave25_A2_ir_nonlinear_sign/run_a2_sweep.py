@@ -168,8 +168,8 @@ def run_all() -> dict[str, Any]:
         json.dumps(m4, indent=2, allow_nan=False) + "\n", encoding="utf-8"
     )
     print(
-        f"[stage M4] grade={m4['grade']} lin_sym={m4['max_linear_box_symmetry_error']:.2e} "
-        f"nl_born_asym={m4['max_nonlinear_with_born_asymmetry']:.4e} cpu={c4 - c3:.2f}s",
+        f"[stage M4] grade={m4['grade']} lin_sym={m4['max_linear_box_symmetry_error']} "
+        f"nl_born_asym={m4['max_nonlinear_with_born_asymmetry']} cpu={c4 - c3:.2f}s",
         flush=True,
     )
 
@@ -215,7 +215,8 @@ def run_all() -> dict[str, Any]:
         "best_abs_g0_nonlinear_sdp": best_nl_1_800,
         "t6_positive_retained": True,
         "nonlinear_symmetry_broken": bool(
-            m4["max_nonlinear_with_born_asymmetry"]
+            m4["max_nonlinear_with_born_asymmetry"] is not None
+            and m4["max_nonlinear_with_born_asymmetry"]
             >= gate["tasks"]["M4_NONLINEAR_SDP"]["pass_criteria"]["nonlinear_asymmetry_detected_min"]
         ),
         "mhv_certified_valid": False,

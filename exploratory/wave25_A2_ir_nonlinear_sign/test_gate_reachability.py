@@ -256,3 +256,11 @@ def test_clarabel_one_cone_smoke() -> None:
     assert nl["max_unitarity_violation"] < 1e-6
     serialized = json.dumps({"lin": lin, "nl": nl}, allow_nan=False)
     assert isinstance(serialized, str) and len(serialized) > 50
+
+    # Forced unsolved/infeasible endpoint (Born amplitude > 1 exceeds unitarity disk)
+    # Must serialize strictly under RFC-8259 with JSON null, never NaN/Inf.
+    infeas = evaluate_pair(tiny, 50.0, "nonlinear_with_born")
+    assert infeas["ok"] is False
+    assert infeas["g0_min"] is None and infeas["g0_max"] is None
+    infeas_json = json.dumps(infeas, allow_nan=False)
+    assert "null" in infeas_json and "NaN" not in infeas_json and "Infinity" not in infeas_json

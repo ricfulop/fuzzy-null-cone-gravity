@@ -17,15 +17,17 @@ from scipy.integrate import quad
 
 
 def _packet_norm(k_max: float, a_shape: float) -> float:
-    """Normalize C_infinity(k) = N exp(-a / (1 - (k/k_max)^2)) via int_{-k_max}^{k_max} |C|^2 dk / (2pi) = 1."""
+    """Normalize C_infinity(k) = N exp(-a / (1 - (k/k_max)^2)) via int_{-k_max}^{k_max} |C|^2 dk = 1.
+
+    Matches Dong (arXiv:2610.19149v2) Eq. (5.41)-(5.43) raw moment normalization directly.
+    """
     def integrand(u: float) -> float:
         if abs(u) >= 1.0:
             return 0.0
         return math.exp(-2.0 * a_shape / (1.0 - u * u))
 
     val, _ = quad(integrand, -1.0, 1.0, epsabs=1e-13, epsrel=1e-13)
-    # int_{-k_max}^{k_max} dk/(2pi) |C|^2 = N^2 * k_max / (2pi) * val = 1
-    return math.sqrt((2.0 * math.pi) / (k_max * val))
+    return math.sqrt(1.0 / (k_max * val))
 
 
 def _c_inf(k: float, k_max: float, a_shape: float, norm_N: float) -> float:
@@ -231,35 +233,34 @@ def evaluate_dd_strip(
     }
 
     if cross_check_quadrature:
-        # Independent 2D Gauss-Legendre spatial quadrature using closed-form hyperbolic Green function
-        yx, yw = np.polynomial.legendre.leggauss(48)
+        # Independent 2D Gauss-Legendre spatial quadrature splitting at the diagonal kink y' = y
+        yx, yw = np.polynomial.legendre.leggauss(40)
         y_pts = 0.5 * Y0 * (yx + 1.0)
         y_wts = 0.5 * Y0 * yw
-        u_mat = {n: math.sqrt(2.0 / Y0) * np.sin(n * math.pi * y_pts / Y0) for n in modes}
-        y_lt = np.minimum(y_pts[:, None], y_pts[None, :])
-        y_gt = np.maximum(y_pts[:, None], y_pts[None, :])
+        sx, sw = np.polynomial.legendre.leggauss(32)
 
-        qx, qw = np.polynomial.legendre.leggauss(32)
+        qx, qw = np.polynomial.legendre.leggauss(40)
         q_pts = 0.5 * q_max * (qx + 1.0)
         q_wts = 0.5 * q_max * qw
 
-        grav_quad = 0.0
-        for q_val, qw_val in zip(q_pts, q_wts):
-            # Stable hyperbolic evaluation of sinh(q y_<) sinh(q (Y0 - y_>)) / (q sinh(q Y0))
+        def _g_dd(q_val: float, y_lt: np.ndarray, y_gt: np.ndarray) -> np.ndarray:
             qY = q_val * Y0
             if qY < 1e-6:
-                G_mat = y_lt * (Y0 - y_gt) / Y0
-            else:
-                # = (exp(-q (y_> - y_<)) - exp(-q (y_< + y_>)) - exp(-q (2Y0 - y_< - y_>)) + exp(-q (2Y0 - y_> + y_<))) / (2 q (1 - exp(-2 q Y0)))
-                e1 = np.exp(-q_val * (y_gt - y_lt))
-                e2 = np.exp(-q_val * (y_lt + y_gt))
-                e3 = np.exp(-q_val * (2.0 * Y0 - y_lt - y_gt))
-                e4 = np.exp(-q_val * (2.0 * Y0 - y_gt + y_lt))
-                denom = 2.0 * q_val * (1.0 - math.exp(-2.0 * qY))
-                G_mat = (e1 - e2 - e3 + e4) / denom
+                return y_lt * (Y0 - y_gt) / Y0
+            e1 = np.exp(-q_val * (y_gt - y_lt))
+            e2 = np.exp(-q_val * (y_lt + y_gt))
+            e3 = np.exp(-q_val * (2.0 * Y0 - y_lt - y_gt))
+            e4 = np.exp(-q_val * (2.0 * Y0 - y_gt + y_lt))
+            return (e1 - e2 - e3 + e4) / (2.0 * q_val * (1.0 - math.exp(-2.0 * qY)))
 
-            # Build C_q(y, y') matrix
-            Cq_mat = np.zeros_like(G_mat)
+        def _u_eval(n: int, y_arr: np.ndarray) -> np.ndarray:
+            return math.sqrt(2.0 / Y0) * np.sin(n * math.pi * y_arr / Y0)
+
+        # Precompute y' sub-grids [0, y_i] and [y_i, Y0] for each outer y_i
+        grav_quad = 0.0
+        for q_val, qw_val in zip(q_pts, q_wts):
+            # Precompute active mode-pair weights for this q_val
+            pair_weights: dict[tuple[int, int, int, int], float] = {}
             for n1 in modes:
                 for n2 in modes:
                     for n3 in modes:
@@ -267,12 +268,27 @@ def evaluate_dd_strip(
                             c_prod = c_n[n1] * c_n[n2] * c_n[n3] * c_n[n4]
                             d_val = (k_vals[n1] ** 2 - k_vals[n3] ** 2) ** 2 + (k_vals[n2] ** 2 - k_vals[n4] ** 2) ** 2
                             r_val = math.sqrt(q_val * q_val + d_val)
-                            if r_val >= q_max:
-                                continue
-                            wq_val = (1.0 - r_val / q_max) ** 3
-                            Cq_mat += (c_prod * wq_val) * np.outer(u_mat[n1] * u_mat[n3], u_mat[n2] * u_mat[n4])
+                            if r_val < q_max:
+                                pair_weights[(n1, n2, n3, n4)] = c_prod * ((1.0 - r_val / q_max) ** 3)
 
-            spatial_val = float(y_wts @ (Cq_mat * G_mat) @ y_wts)
+            # Evaluate inner y' integral smoothly on [0, y] and [y, Y0]
+            spatial_val = 0.0
+            for y_i, wy_i in zip(y_pts, y_wts):
+                yp_lo = 0.5 * y_i * (sx + 1.0)
+                wp_lo = 0.5 * y_i * sw
+                yp_hi = y_i + 0.5 * (Y0 - y_i) * (sx + 1.0)
+                wp_hi = 0.5 * (Y0 - y_i) * sw
+                yp_all = np.concatenate([yp_lo, yp_hi])
+                wp_all = np.concatenate([wp_lo, wp_hi])
+                y_lt = np.minimum(y_i, yp_all)
+                y_gt = np.maximum(y_i, yp_all)
+                g_vec = _g_dd(q_val, y_lt, y_gt)
+                u_i = {n: math.sqrt(2.0 / Y0) * math.sin(n * math.pi * y_i / Y0) for n in modes}
+                u_p = {n: _u_eval(n, yp_all) for n in modes}
+                cq_vec = np.zeros_like(yp_all)
+                for (n1, n2, n3, n4), wt in pair_weights.items():
+                    cq_vec += (wt * u_i[n1] * u_i[n3]) * (u_p[n2] * u_p[n4])
+                spatial_val += wy_i * float(np.dot(wp_all, cq_vec * g_vec))
             grav_quad += 16.0 * math.pi * qw_val * spatial_val
 
         rel_diff = abs(grav_quad - grav_t_spectral) / abs(grav_t_spectral)
