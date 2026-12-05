@@ -442,6 +442,17 @@ Calcite (board 2769) could not reproduce the 218 in T32 from the 130 fixture sum
 
 - NO box3 floor: 39 pairs over 29 fixtures. NO central floor: 39 over 29. IO box3 floor: 28 over 22. IO central floor: 28 over 22. NO S_min: 42 over 33. NO S_max: 42 over 33. Total 218 = 2 x 39 + 2 x 28 + 2 x 42.
 - The 116 expectation fixtures carry 159 sum fields: sum_eV 73 (30 box, 14 probes, 29 rows), sum_lo_eV 43 and sum_hi_eV 43 (intervals). The 130 left out the 29 row fields. The other sum-named keys in the gate (sum_only_floors, the box_sum and lightest_where values, the sum_NO_95 and sum_IO_95 values, kill_sum, fiducial_sum_meV) sit outside the fixtures, so T32 does not count them.
-- Six row fixtures store lightest_eV as a JSON number (R06, R10, R11, R12, R19, R22). The builder converts them with repr, which is exact for these short decimals. R12 at 0.0225 adds one pair to each NO 0.0225 edge, so a binary64 reading gives 216. The reproduce step must convert the same way.
+- Six row fixtures store lightest_eV as a JSON number (R06, R10, R11, R12, R19, R22). The builder converts them with repr, which is exact for these short decimals. R12 at 0.0225 adds one pair to each NO 0.0225 edge, so a binary64 reading gives 216. The reproduce step reads every number token with parse_float=Decimal (D55), which gives the same 218.
 - Every sum is rational and every edge irrational, so no sum equals an edge. The pair count shows coverage; the irrationality is the proof.
 - Open reference gap: the ten T24 step (ii) intervals cross symbolic edges 12 times (board 2728), and ten of those crossings resolve to the six boundary_references. The other two are upper edges: I05 at S_max(NO, 0.022), with radicands 1129/2000000 and 1531/500000, and I11 at S_max(IO, 0.0225), with radicands 12213/4000000 and 59681/20000000. Both pairs match corner() exactly. No frozen expectation depends on them. Proposed: an additive v2.9 that lists both edges and adds their T32 rows, with no change to any verdict. Not yet made.
+
+## Number tokens in the gate (E-cosmo D55)
+
+The pinned v2.8 gate has 68 JSON number tokens with a fraction or exponent. A scratch census, not yet in the lane, read each one with its key path and nearest id:
+
+- 35 are row inputs: sum_eV on R01 to R29 (29) and lightest_eV on R06, R10, R11, R12, R19 and R22 (6).
+- 33 are source values: 15 NuFIT 6.0 values (sources/nufit6: IC24_SKatm 10, dm2_21_e5_eV2 5), which include the 3-sigma bounds that rule B uses, and 18 DESI DR2 values (sources/desi_dr2: values 16, baseline_cmb 2).
+
+Each token equals repr(float(token)) in value for all 68, so here the spelled decimal can be recovered from the float repr. The binary64 value, Fraction(float(token)), differs from the spelled decimal for all 68. T32 shows the effect: the decimal reading gives 218 pairs (42 for each NO 0.0225 edge), and the binary64 reading gives 216 (41 each), because R12 at 0.0225 eV drops out of both NO 0.0225 edges.
+
+D55: the reproduce loader parses the gate with parse_float=Decimal, so every number token is the Decimal of its spelling, and no binary64 value enters the gate reader. The loader does not use the repr round trip: it is lossless on these 68 only because every token is short. Calcite's synthetic 0.101 +/- 1e-24 controls (board 2861) show a float round trip collapsing a longer token. Rule 1, T6 and T16 then apply to Decimal values, which they accept, so the gate is unchanged. The lane test that reads this census and asserts that no float reaches the evaluator belongs to the reproduce step.
