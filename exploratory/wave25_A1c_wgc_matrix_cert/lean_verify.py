@@ -1,15 +1,21 @@
 """Stage E4: Pure-Init Lean 4.36.0 verification harness with exhaustive axiom audit
 and 12 live compilation-breaking mutations for Wave 25 Lane A1c.
 
+Usage:
+  python3 lean_verify.py              # Read-only verification vs committed results/lean_status.json (no overwrite!)
+  python3 lean_verify.py --write      # Run verification and overwrite results/lean_status.json
+  python3 lean_verify.py --out PATH   # Run verification and write JSON report to PATH
+
 Consumes:
   - design_gate.json
   - lean/AuditA1cWgcMatrix.lean
 
-Produces:
+Produces (only with --write or --out):
   - results/lean_status.json
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -145,7 +151,41 @@ def _run_lean(lean_bin: Path, path: Path) -> subprocess.CompletedProcess[str]:
     )
 
 
-def main() -> None:
+def semantic_status_equal(a: dict[str, Any], b: dict[str, Any]) -> bool:
+    """Compare two lean_status.json payloads ignoring only non-deterministic elapsed_seconds,
+    with strict native Python scalar type equality (closes @helix #10232 / @cipher #10259 N3)."""
+    def _eq(x: Any, y: Any) -> bool:
+        if type(x) is not type(y):
+            return False
+        if isinstance(x, dict):
+            return x.keys() == y.keys() and all(_eq(x[k], y[k]) for k in x)
+        if isinstance(x, list):
+            return len(x) == len(y) and all(_eq(u, v) for u, v in zip(x, y))
+        return bool(x == y)
+
+    ka = {k: v for k, v in a.items() if k != "elapsed_seconds"}
+    kb = {k: v for k, v in b.items() if k != "elapsed_seconds"}
+    return _eq(ka, kb)
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    ap = argparse.ArgumentParser(description="Wave 25 Lane A1c pure-Init Lean 4.36.0 verifier.")
+    ap.add_argument(
+        "--write",
+        action="store_true",
+        help="Overwrite results/lean_status.json (default is read-only verification that preserves its SHA-256).",
+    )
+    ap.add_argument(
+        "--out",
+        type=Path,
+        default=None,
+        help="Optional custom path to write the generated lean_status JSON without modifying results/lean_status.json.",
+    )
+    return ap.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = parse_args(argv)
     t0 = time.perf_counter()
     gate = V.load_strict_json(LANE / "design_gate.json")
     req_ver = gate["stage_thresholds"]["E4_lean4_verification"]["required_lean_version"]
@@ -263,16 +303,33 @@ def main() -> None:
         "mutation_results": mutation_results,
     }
 
-    out_path = RESULTS / "lean_status.json"
-    out_path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
-
     st4, r4 = V.grade_e4(out, gate)
+    assert st4 == "CERTIFIED", f"Stage E4 failed gate: {r4}"
+
+    out_path = RESULTS / "lean_status.json"
+    if args.out is not None:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+        mode_note = f"wrote {args.out}"
+    elif args.write:
+        out_path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+        mode_note = "wrote results/lean_status.json"
+    else:
+        if out_path.is_file():
+            committed = V.load_strict_json(out_path)
+            if not semantic_status_equal(out, committed):
+                raise RuntimeError(
+                    "Read-only Lean verification disagreed semantically with committed results/lean_status.json!"
+                )
+            mode_note = "read-only semantic match vs committed results/lean_status.json (file untouched)"
+        else:
+            mode_note = "read-only PASS (no committed results/lean_status.json on disk)"
+
     print(
         f"E4 status = {st4}, reasons = {r4}, theorems = {len(theorems)} "
         f"(axiom_free = {len(axiom_free_theorems)}), axioms = {sorted(used_axioms)}, "
-        f"mutations = {rejected}/{len(LIVE_MUTATIONS)}, elapsed = {out['elapsed_seconds']}s"
+        f"mutations = {rejected}/{len(LIVE_MUTATIONS)}, elapsed = {out['elapsed_seconds']}s [{mode_note}]"
     )
-    assert st4 == "CERTIFIED", f"Stage E4 failed gate: {r4}"
 
 
 if __name__ == "__main__":

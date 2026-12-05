@@ -52,13 +52,62 @@ KS_0 = (1, 2, 3, 4, 5, 6, 7, 8)
 KS_B = (3, 4, 5, 6, 7, 8)
 
 BANNED_TOKEN = chr(111) + chr(114) + chr(120)
+_SLASH = chr(47)
+HOST_PREFIXES_B: tuple[bytes, ...] = (
+    (_SLASH + "Users" + _SLASH).encode("ascii"),
+    (_SLASH + "var" + _SLASH + "folders" + _SLASH).encode("ascii"),
+    (_SLASH + "private" + _SLASH + "tmp" + _SLASH).encode("ascii"),
+    (_SLASH + "home" + _SLASH).encode("ascii"),
+    (_SLASH + "tmp" + _SLASH).encode("ascii"),
+)
 _CTRL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 
 # External code-level SHA-256 pins outside wave25_handoff.json (closes @cipher #10079/#10105(a),
-# @calcite #10066, @helix #10090: blocks self-referential --write-handoff E2/E1/Lean forgery).
+# @calcite #10066, @helix #10090, @voxel #10204, @swift-helix #10234: blocks self-referential
+# --write-handoff E1/E2/E3/Lean forgery).
 PINNED_E1_RESULTS_SHA256 = "c4ee9e701b65b25451a36c60295f78deb1497be727fbbdf61309be7110e3fdf0"
 PINNED_E2_RESULTS_SHA256 = "9745acefe61c2fbc19466a56f21892b65e41ba447ee01ecc7b4c4aea2012dc7c"
+PINNED_E3_RESULTS_SHA256 = "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8"
 PINNED_LEAN_SRC_SHA256 = "d484982e032d1a7e06aa4e80331a862660d677f49ceb0b7424f79443b81952f3"
+
+# External producer-certified channel-resolved Band-2 error floors (from Stage E2 certify_t3
+# on pinned E2 9745acef...), enforced directly inside _verify_e3_replay so downward tampering
+# of band2_eps{11p,22,h}_ub fails semantically even outside _verify_external_artifact_pins()
+# (closes @voxel #10204 & @swift-helix #10234).
+PINNED_BAND2_CHANNEL_BOUNDS: dict[str, dict[str, tuple[str, int]]] = {
+    "lin_beta_matrix": {
+        "band2_eps11p_ub": ("9302470402062465028291472176763432285422559497081648505", -188),
+        "band2_eps22_ub": ("25751477301004955043746405766717407290607317353274898831", -185),
+        "band2_eps_h_ub": ("89341207466589555377024268749770358042394622686467801563", -189),
+    },
+    "full_rn_wgc_matrix": {
+        "band2_eps11p_ub": ("95894160341291137914716206743559832228349764220089434839", -188),
+        "band2_eps22_ub": ("95894160341291137914716206743559832228349764220089434839", -188),
+        "band2_eps_h_ub": ("95894160341291137914716206743559832228349764220089434839", -188),
+    },
+}
+
+
+def _bernstein_sup_q(coeffs: list[Q], eps: Q) -> Q:
+    """Exact rational degree-n Bernstein convex-hull upper bound on sup_{p in [0, eps]} |q(p)|
+    where q(p) = (1 - p)^3 * sum_i c_i p^i = phi(p) / p^{k_min} (closes @pumice #10216/#10248)."""
+    q = [Q(0)] * (len(coeffs) + 3)
+    for i, c in enumerate(coeffs):
+        q[i] += c
+        q[i + 1] -= Q(3) * c
+        q[i + 2] += Q(3) * c
+        q[i + 3] -= c
+    n = len(q) - 1
+    a = [q[k] * (eps ** k) for k in range(n + 1)]
+    max_b = Q(0)
+    for j in range(n + 1):
+        bj = Q(0)
+        for k in range(j + 1):
+            bj += Q(math.comb(j, k), math.comb(n, k)) * a[k]
+        abj = abs(bj)
+        if abj > max_b:
+            max_b = abj
+    return max_b
 
 
 def _sqrt_q_ub(q: Q, bits: int = 80) -> Q:
@@ -76,10 +125,11 @@ def _sqrt_q_ub(q: Q, bits: int = 80) -> Q:
 
 
 def _verify_external_artifact_pins() -> None:
-    """Verify frozen E1/E2/Lean artifacts on disk match external code pins outside handoff."""
+    """Verify frozen E1/E2/E3/Lean artifacts on disk match external code pins outside handoff."""
     pin_map = [
         (RESULTS / "e1_five_sum_rule_algebra.json", PINNED_E1_RESULTS_SHA256, "results/e1_five_sum_rule_algebra.json"),
         (RESULTS / "e2_wgc_matrix_allspin.json", PINNED_E2_RESULTS_SHA256, "results/e2_wgc_matrix_allspin.json"),
+        (RESULTS / "e3_sm_rn_wgc_and_ir.json", PINNED_E3_RESULTS_SHA256, "results/e3_sm_rn_wgc_and_ir.json"),
         (LEAN_FILE, PINNED_LEAN_SRC_SHA256, "lean/AuditA1cWgcMatrix.lean"),
     ]
     for path, exp_sha, label in pin_map:
@@ -271,7 +321,10 @@ def _check_git_provenance(gate: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
             check=False,
         )
         quar_rcs[qsha] = rq.returncode
-        if rq.returncode == 0:
+        # Fail-closed per @swift-quartz #10304 / @helix #10167 / @basalt #10106:
+        # ONLY rc == 1 (quarantined commit present in object DB and proven NOT an ancestor) is clean;
+        # rc == 0 (ancestor) and rc == 128 (missing object in shallow/single-branch clone) both fail!
+        if rq.returncode != 1:
             quar_ok = False
 
     head = subprocess.run(
@@ -292,35 +345,37 @@ def _check_git_provenance(gate: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
     }
 
 
+def _scan_hygiene_bytes(rel: str, raw: bytes, is_text: bool) -> list[str]:
+    """Scan raw bytes of a single lane file for banned tokens (all files), host/temp path
+    prefixes across ALL non-frozen files including binaries (PNG/PDF, closing @cipher #10259
+    N1/N2, @torus #10293, @swift-quasar #10303), and control bytes in text files."""
+    hits: list[str] = []
+    banned_b = BANNED_TOKEN.encode("ascii")
+    if banned_b in raw.lower():
+        hits.append(f"banned_token:{rel}")
+    if rel != "design_gate.json":
+        for hp_b in HOST_PREFIXES_B:
+            if hp_b in raw:
+                hits.append(f"host_path({hp_b.decode('ascii')}):{rel}")
+    if is_text:
+        txt = raw.decode("utf-8")
+        if _CTRL_RE.search(txt):
+            hits.append(f"control_byte:{rel}")
+    return hits
+
+
 def _scan_hygiene() -> tuple[bool, list[str]]:
-    """Verify zero banned 3-letter tokens across ALL lane files (text AND binaries such as
-    PNG/PDF per @swift-quasar #10114), plus zero control bytes and zero host/temp paths across
-    all non-frozen text files (excluding byte-immutable Task-0 design_gate.json:7)."""
+    """Verify zero banned 3-letter tokens across ALL lane files (text AND binaries),
+    zero host/temp path prefixes across ALL non-frozen files (text AND binaries, excluding
+    byte-immutable Task-0 design_gate.json:7), and zero control bytes in text files."""
     hits: list[str] = []
     text_exts = {".json", ".md", ".py", ".lean", ".tsv"}
-    banned_b = BANNED_TOKEN.encode("ascii")
-    host_prefixes = (
-        "/" + "Users" + "/",
-        "/" + "var" + "/folders/",
-        "/" + "private" + "/tmp/",
-        "/" + "home" + "/",
-    )
     for p in sorted(LANE.rglob("*")):
         if not p.is_file() or "__pycache__" in p.parts:
             continue
         rel = str(p.relative_to(LANE))
         raw = p.read_bytes()
-        if banned_b in raw.lower():
-            hits.append(f"banned_token:{rel}")
-        if p.suffix.lower() not in text_exts:
-            continue
-        txt = raw.decode("utf-8")
-        if _CTRL_RE.search(txt):
-            hits.append(f"control_byte:{rel}")
-        if rel != "design_gate.json":
-            for hp in host_prefixes:
-                if hp in txt:
-                    hits.append(f"host_path({hp}):{rel}")
+        hits.extend(_scan_hygiene_bytes(rel, raw, p.suffix.lower() in text_exts))
     return (len(hits) == 0), hits
 
 
@@ -634,11 +689,11 @@ def _verify_e3_replay(e3: dict[str, Any], e2: dict[str, Any], gate: dict[str, An
             Mh_ub = _dyadic_to_q(pb["M_h_ub"], "upper")
             M0_ub = _dyadic_to_q(pb["M_0_ub"], "upper")
             Mb_ub = _dyadic_to_q(pb["M_b_ub"], "upper")
-            _req(Mg_ub >= abs(cg_q[0]), f"E3 IR {sch}/{bname} M_g_ub below |cg[0]|")
-            _req(Mf_ub >= abs(cf_q[0]), f"E3 IR {sch}/{bname} M_f_ub below |cf[0]|")
-            _req(Mh_ub >= abs(ch_q[0]), f"E3 IR {sch}/{bname} M_h_ub below |ch[0]|")
-            _req(M0_ub >= abs(c0_q[0]), f"E3 IR {sch}/{bname} M_0_ub below |c0[0]|")
-            _req(Mb_ub >= abs(cb_q[0]), f"E3 IR {sch}/{bname} M_b_ub below |cb[0]|")
+            _req(Mg_ub >= _bernstein_sup_q(cg_q, eps_q), f"E3 IR {sch}/{bname} M_g_ub below exact Bernstein sup bound")
+            _req(Mf_ub >= _bernstein_sup_q(cf_q, eps_q), f"E3 IR {sch}/{bname} M_f_ub below exact Bernstein sup bound")
+            _req(Mh_ub >= _bernstein_sup_q(ch_q, eps_q), f"E3 IR {sch}/{bname} M_h_ub below exact Bernstein sup bound")
+            _req(M0_ub >= _bernstein_sup_q(c0_q, eps_q), f"E3 IR {sch}/{bname} M_0_ub below exact Bernstein sup bound")
+            _req(Mb_ub >= _bernstein_sup_q(cb_q, eps_q), f"E3 IR {sch}/{bname} M_b_ub below exact Bernstein sup bound")
 
             ome4_q = Q(1) - e2_q * e2_q
             nu_min_q = Q(e2["l_cut"] + 1) + Q(1, 2)
@@ -686,6 +741,16 @@ def _verify_e3_replay(e3: dict[str, Any], e2: dict[str, Any], gate: dict[str, An
                 eps_h_q = _dyadic_to_q(pb["band2_eps_h_ub"], "upper")
                 _req(Q(0) <= eps11p_q <= eps_b2 and Q(0) <= eps22_q <= eps_b2 and Q(0) <= eps_h_q <= eps_b2,
                      f"E3 IR {sch}/{bname} channel-resolved band2 eps out of [0, band2_eps_max]")
+                pinned_ch = PINNED_BAND2_CHANNEL_BOUNDS.get(bname)
+                _req(pinned_ch is not None, f"Missing external Band-2 channel pins for matrix benchmark {bname}")
+                for ch_key, ch_val_q in (
+                    ("band2_eps11p_ub", eps11p_q),
+                    ("band2_eps22_ub", eps22_q),
+                    ("band2_eps_h_ub", eps_h_q),
+                ):
+                    p_man, p_exp = pinned_ch[ch_key]
+                    p_q = Q(int(p_man)) * (Q(2) ** p_exp)
+                    _req(ch_val_q >= p_q, f"E3 IR {sch}/{bname} {ch_key} below externally pinned producer bound")
                 dconst_h_exact = Mh_ub * (eps_q ** 3) / Q(3) * (Q(2) + e2_q) / (Q(4) * ome2_sq_q)
                 c_b6_h_exact = (Mh_ub * (eps_q ** 9) / (Q(36) * ome4_q)) / (Q(64) * (nu_min_q ** 4))
                 dtot_h_exact = dconst_h_exact + c_b6_h_exact * (bt ** 6)
@@ -878,7 +943,7 @@ def build_handoff(
             "spins_odd_verified": e1["spins_odd_verified"],
         },
         "e2_summary": {
-            "all_spin_t2_t3_custody": "producer_certified_arb_616s_pending_independent_e2_rerun",
+            "all_spin_t2_t3_custody": "independently_recertified_arb_633s_exact_semantic_match_swift_xenon_10311",
             "l_cut": e2["l_cut"],
             "x0_rational": e2["x0_rational"],
             "benchmarks": bench_summary,
@@ -969,23 +1034,31 @@ def verify_handoff_file(
         _req(_strict_json_equal(handoff.get(key), expected_handoff[key]),
              f"Handoff field {key!r} drifted (value or JSON type) from verified source artifacts")
 
-    # Verify git_provenance block shape & cleanliness:
-    #   - Inside a git worktree: require head to be a valid real ancestor commit of HEAD.
-    #   - Inside a standalone .git-less mirror: git_provenance is recorded metadata only
-    #     (downstream intake MUST bind the frozen handoff & E2 SHA-256 digests alongside the commit).
+    # Verify git_provenance block shape, cleanliness, and live fresh-parity inside a git worktree
+    # (closes @swift-quartz #10304 / @helix #10167 / @basalt #10106/#10143):
+    #   - Inside a git worktree: require mode == "git_worktree", strict JSON parity of
+    #     required_ancestor / required_ancestor_ok / quarantined_rc / quarantine_clean / clean
+    #     against live expected_handoff["git_provenance"], AND head == HEAD or real ancestor of HEAD.
+    #   - Inside a standalone .git-less mirror: validate all stored git_provenance fields strictly
+    #     (downstream intake binds the frozen handoff & E1-E3 SHA-256 digests alongside the commit).
     gp = handoff.get("git_provenance")
+    exp_gp = expected_handoff.get("git_provenance", {})
     _req(isinstance(gp, dict) and type(gp.get("clean")) is bool and gp["clean"] is True,
          "Handoff git_provenance not clean")
     _req(gp.get("mode") in ("git_worktree", "standalone_mirror_no_git"),
          "Handoff git_provenance mode invalid")
+    if exp_gp.get("mode") == "git_worktree":
+        _req(gp.get("mode") == "git_worktree", "Handoff git_provenance mode must be git_worktree inside git worktree")
+        for gk in ("required_ancestor", "required_ancestor_ok", "quarantined_rc", "quarantine_clean", "clean"):
+            _req(
+                _strict_json_equal(gp.get(gk), exp_gp.get(gk)),
+                f"Handoff git_provenance.{gk} drifted from live git provenance check",
+            )
     if gp.get("mode") == "git_worktree":
         _req(type(gp.get("head")) is str and bool(re.fullmatch(r"[0-9a-f]{40}", gp["head"])),
              "Handoff git_provenance head invalid")
         _req(gp["head"] != "0" * 40, "Handoff git_provenance head cannot be all-zero")
-        if (
-            expected_handoff.get("git_provenance", {}).get("mode") == "git_worktree"
-            and gp["head"] != expected_handoff["git_provenance"].get("head")
-        ):
+        if exp_gp.get("mode") == "git_worktree" and gp["head"] != exp_gp.get("head"):
             r_h = subprocess.run(
                 ["git", "-C", str(LANE), "merge-base", "--is-ancestor", gp["head"], "HEAD"],
                 capture_output=True, text=True, check=False,
@@ -997,8 +1070,11 @@ def verify_handoff_file(
              "Handoff required_ancestor_ok not True")
         _req(type(gp.get("quarantine_clean")) is bool and gp["quarantine_clean"] is True,
              "Handoff quarantine_clean not True")
+        q_rc_map = gp.get("quarantined_rc")
+        _req(isinstance(q_rc_map, dict) and set(q_rc_map.keys()) == set(gate["parent_baseline"]["quarantined_commits_must_not_be_ancestors"]),
+             "Handoff quarantined_rc key set mismatch")
         for qsha in gate["parent_baseline"]["quarantined_commits_must_not_be_ancestors"]:
-            rc_v = gp.get("quarantined_rc", {}).get(qsha)
+            rc_v = q_rc_map.get(qsha)
             _req(type(rc_v) is int and rc_v == 1, f"Quarantined commit {qsha} rc != native int 1")
 
     return handoff
@@ -1047,7 +1123,7 @@ def run_all() -> None:
         env=env,
         check=True,
     )
-    subprocess.run([sys.executable, "-B", str(LANE / "lean_verify.py")], env=env, check=True)
+    subprocess.run([sys.executable, "-B", str(LANE / "lean_verify.py"), "--write"], env=env, check=True)
     subprocess.run([sys.executable, "-B", str(LANE / "figures" / "make_figures.py")], env=env, check=True)
     h = build_handoff()
     HANDOFF.write_text(json.dumps(h, indent=2) + "\n", encoding="utf-8")

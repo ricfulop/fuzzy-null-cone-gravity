@@ -337,9 +337,10 @@ def test_live_adversarial_replay_tamper_controls(tmp_path: Path) -> None:
     with pytest.raises(RuntimeError, match="finite-IR 2x2 matrix determinant violated"):
         R._verify_e3_replay(m_e3h, e2, GATE)
 
-    # Control 17 (@cipher #10105(a) external SHA-256 code pins match disk):
-    assert R.PINNED_E2_RESULTS_SHA256 == hashlib.sha256((RESULTS / "e2_wgc_matrix_allspin.json").read_bytes()).hexdigest()
+    # Control 17 (@cipher #10105(a) & @voxel #10204 external SHA-256 code pins match disk):
     assert R.PINNED_E1_RESULTS_SHA256 == hashlib.sha256((RESULTS / "e1_five_sum_rule_algebra.json").read_bytes()).hexdigest()
+    assert R.PINNED_E2_RESULTS_SHA256 == hashlib.sha256((RESULTS / "e2_wgc_matrix_allspin.json").read_bytes()).hexdigest()
+    assert R.PINNED_E3_RESULTS_SHA256 == hashlib.sha256((RESULTS / "e3_sm_rn_wgc_and_ir.json").read_bytes()).hexdigest()
     assert R.PINNED_LEAN_SRC_SHA256 == hashlib.sha256((LANE / "lean" / "AuditA1cWgcMatrix.lean").read_bytes()).hexdigest()
 
     # Control 18 (@calcite #10117 probe: matrix_det_survives_at_b_tilde_max = False with certified_ir_pass = True):
@@ -352,10 +353,78 @@ def test_live_adversarial_replay_tamper_controls(tmp_path: Path) -> None:
     hyg_ok, hyg_hits = R._scan_hygiene()
     assert hyg_ok and not hyg_hits, f"Binary/text hygiene failure: {hyg_hits}"
 
+    # Control 20 (@pumice #10216/#10248 exact probe: lower 1e-6 full_rn_wgc_matrix M_h_ub just above |ch[0]|):
+    m_e3j = copy.deepcopy(e3)
+    ch0_abs = abs(Q(e2["benchmarks"]["full_rn_wgc_matrix"]["coefficients_exact"]["ch"][0]))
+    f_above = math.nextafter(float(ch0_abs), math.inf)
+    f_m, f_e = math.frexp(f_above)
+    # Build exact valid outward upper dyadic strictly above |ch[0]| yet below exact |q_h(1e-6)| & Bernstein sup:
+    mh_low = {"man": str(int(f_m * (2 ** 53))), "exp": f_e - 53, "float_outward": math.nextafter(f_above, math.inf)}
+    m_e3j["ir_impact_parameter_ceilings"]["1e-6"]["per_benchmark"]["full_rn_wgc_matrix"]["M_h_ub"] = mh_low
+    with pytest.raises(RuntimeError, match="M_h_ub below exact Bernstein sup bound"):
+        R._verify_e3_replay(m_e3j, e2, GATE)
+
+    # Control 21 (@voxel #10204 / @swift-helix #10234 exact probe: zero all 3 lin_beta_matrix Band-2 channel bounds):
+    m_e3k = copy.deepcopy(e3)
+    pb_k = m_e3k["ir_impact_parameter_ceilings"]["1e-6"]["per_benchmark"]["lin_beta_matrix"]
+    for ck in ("band2_eps11p_ub", "band2_eps22_ub", "band2_eps_h_ub"):
+        pb_k[ck] = {"man": "0", "exp": 0, "float_outward": 0.0}
+    with pytest.raises(RuntimeError, match="below externally pinned producer bound"):
+        R._verify_e3_replay(m_e3k, e2, GATE)
+
+    # Control 22 (@cipher #10259 N1/N2, @torus #10293, @swift-quasar #10303: bare tmp & binary PDF host-path catch):
+    sl = chr(47)
+    n1_hits = R._scan_hygiene_bytes("report.md", f"see {sl}tmp{sl}x".encode("ascii"), True)
+    assert any("host_path" in h for h in n1_hits), f"Failed to catch bare tmp prefix: {n1_hits}"
+    n2_hits = R._scan_hygiene_bytes("figures/fig2.pdf", f"%PDF-1.4\n%{sl}Users{sl}x\n".encode("ascii"), False)
+    assert any("host_path" in h for h in n2_hits), f"Failed to catch binary PDF host path: {n2_hits}"
+
+
+def test_git_provenance_fail_closed_on_rc128_and_fresh_parity(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Verify @swift-quartz #10304 / @helix #10167 / @basalt #10106: missing quarantined
+    commits (rc=128 in single-branch/shallow clone) fail closed, and stored git_provenance
+    is checked for live parity against fresh git provenance inside a git worktree."""
+    real_run = subprocess.run
+
+    def fake_run(cmd: list[str], *args: Any, **kwargs: Any) -> Any:
+        if isinstance(cmd, list) and "merge-base" in cmd and "c3c4dca" in cmd:
+            return subprocess.CompletedProcess(cmd, 128, "", "fatal: Not a valid object name c3c4dca")
+        return real_run(cmd, *args, **kwargs)
+
+    # Only test git-worktree branch when inside a real git worktree
+    probe = real_run(["git", "-C", str(LANE), "rev-parse", "--is-inside-work-tree"], capture_output=True, text=True, check=False)
+    if probe.returncode == 0 and probe.stdout.strip() == "true":
+        monkeypatch.setattr(R.subprocess, "run", fake_run)
+        clean, info = R._check_git_provenance(GATE)
+        assert clean is False, f"rc=128 must fail closed, got clean=True: {info}"
+        assert info["quarantine_clean"] is False
+        assert info["quarantined_rc"]["c3c4dca"] == 128
+        monkeypatch.undo()
+
+    # Also verify stored quarantined_rc tamper (1 -> 128 and 1 -> True) is rejected by verify_handoff_file:
+    base = R.check_all()
+    expected = R.build_handoff()
+    tmp_h = tmp_path / "tampered_gp.json"
+    for bad_rc in (128, True):
+        mut = copy.deepcopy(base)
+        mut["git_provenance"]["quarantined_rc"]["c3c4dca"] = bad_rc
+        tmp_h.write_text(json.dumps(mut), encoding="utf-8")
+        with pytest.raises(RuntimeError, match="quarantined_rc|rc != native int 1"):
+            R.verify_handoff_file(tmp_h, expected, GATE)
+
 
 def test_lean_verify_portable_binary_and_version_guards(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """Verify lean_verify.py has zero hardcoded user paths and fails closed on missing or wrong/suffixed Lean version."""
+    """Verify lean_verify.py has zero hardcoded user paths, defaults to read-only non-destructive
+    verification (@helix #10232 / @cipher #10259 N3), and fails closed on missing or wrong/suffixed Lean version."""
     import lean_verify as LV
+
+    assert LV.parse_args([]).write is False
+    assert LV.parse_args(["--write"]).write is True
+    e4 = V.load_strict_json(RESULTS / "lean_status.json")
+    assert LV.semantic_status_equal(e4, {**e4, "elapsed_seconds": 999.99}) is True
+    assert LV.semantic_status_equal(e4, {**e4, "theorem_count": e4["theorem_count"] - 1}) is False
 
     monkeypatch.setenv("LEAN_BIN", str(tmp_path / "nonexistent_lean"))
     with pytest.raises(FileNotFoundError):
