@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "probe_id": "G2_nontoric_global_base_family_geometry",
+  "control_classification": "physical",
+  "construction_obstructed": false,
+  "krypton_9152_helix_9159_normality_pruning_logged": true,
+  "b4_p1p2_section_audit_modp": {
+    "prime": 1000003,
+    "sections": {
+      "b1": {
+        "h0_B": 16,
+        "h0_S_expected": 4,
+        "dim_Im_rho": 4,
+        "coker_rho": 0,
+        "ord_Fp": 0,
+        "ord_C3": 0
+      },
+      "b2": {
+        "h0_B": 2,
+        "dim_Im_rho": 1,
+        "ord_Fp": 0,
+        "ord_C3": 0
+      },
+      "beta0": {
+        "h0_B": 40,
+        "h0_S_expected": 15,
+        "dim_Im_rho": 12,
+        "coker_rho": 3,
+        "ord_Fp": 0,
+        "ord_C3": 0
+      },
+      "gamma0": {
+        "h0_B": 171,
+        "h0_S_expected": 58,
+        "dim_Im_rho": 43,
+        "coker_rho": 15,
+        "ord_Fp": 0,
+        "ord_C3": 0
+      },
+      "gamma1": {
+        "h0_B": 110,
+        "h0_S_expected": 33,
+        "dim_Im_rho": 27,
+        "coker_rho": 6,
+        "ord_Fp": 0,
+        "ord_C3": 0
+      },
+      "gamma2": {
+        "h0_B": 47,
+        "h0_S_expected": 22,
+        "dim_Im_rho": 19,
+        "coker_rho": 3,
+        "ord_Fp": 0,
+        "ord_C3": 0
+      },
+      "gamma3": {
+        "h0_B": 12,
+        "h0_S_expected": 13,
+        "dim_Im_rho": 7,
+        "coker_rho": 6,
+        "ord_Fp": 1,
+        "ord_C3": 0
+      },
+      "gamma4": {
+        "h0_B": 1,
+        "dim_Im_rho": 1,
+        "ord_Fp": 1,
+        "ord_C3": 0
+      }
+    }
+  },
+  "bases": [
+    {
+      "base_id": "B0_BlGamma_Blp_P3_dP2",
+      "description": "Baseline C1/X-C1-P4 base: Bl_{nodal cubic Gamma~} Bl_p P^3, S=dP2, L=Kbar-H",
+      "h11_B": 3,
+      "img_rank_S": 2,
+      "dp_n": 2,
+      "Kbar3": 38,
+      "hrr_c1_c2": 24,
+      "chi_B": 8,
+      "c_perp_pic_B": true,
+      "b2_meets_S": false,
+      "gamma4_nonzero": true,
+      "fixed_base_component_count": 1,
+      "fixed_base_component_note": "P = H - S - G is a fixed component of |gamma0| with ord_P=1, coker(rho)=4",
+      "smooth_nontoric_verified": true
+    },
+    {
+      "base_id": "B1_BlGamma4_Blp_P3_dP2",
+      "description": "Bl_{non-planar nodal quartic Gamma4} Bl_p P^3, S=dP2, h11=3, img_rk=2, L=Kbar-H",
+      "h11_B": 3,
+      "img_rank_S": 2,
+      "dp_n": 2,
+      "Kbar3": 30,
+      "hrr_c1_c2": 24,
+      "chi_B": 8,
+      "c_perp_pic_B": true,
+      "b2_meets_S": false,
+      "gamma4_nonzero": true,
+      "fixed_base_component_count": 1,
+      "fixed_base_component_note": "No plane P exists, but projecting quadric cone Q_cone=2H-2S-G has gamma0.R=14-11-4=-1",
+      "smooth_nontoric_verified": true
+    },
+    {
+      "base_id": "B2_BlGamma4_Blp_Q3_dP2",
+      "description": "Bl_{nodal (2,2) Gamma4 in Q2} Bl_p Q_3 (Q_3 subset P^4), S=dP2, h11=3, img_rk=2, L=Kbar-H",
+      "h11_B": 3,
+      "img_rank_S": 2,
+      "dp_n": 2,
+      "Kbar3": 28,
+      "hrr_c1_c2": 24,
+      "chi_B": 8,
+      "c_perp_pic_B": true,
+      "b2_meets_S": false,
+      "gamma4_nonzero": true,
+      "fixed_base_component_count": 1,
+      "fixed_base_component_note": "Q2=H-S-G has ord_{Q2}(gamma0)=0, but tangent quadric cone T_p=H-2S has gamma0.R=10-11=-1",
+      "smooth_nontoric_verified": true
+    },
+    {
+      "base_id": "B3_Blp2_B0_dP2_DisjointControl",
+      "description": "Bl_{p2} B0 (disjoint point blowup control per krypton #9152 / helix #9159), h11=4, img_rk=2",
+      "h11_B": 4,
+      "img_rank_S": 2,
+      "dp_n": 2,
+      "Kbar3": 30,
+      "hrr_c1_c2": 24,
+      "chi_B": 10,
+      "c_perp_pic_B": true,
+      "b2_meets_S": false,
+      "gamma4_nonzero": true,
+      "fixed_base_component_count": 1,
+      "fixed_base_component_note": "Strict transform P~ persists by normality (krypton #9152, helix #9159); pure rank control",
+      "smooth_nontoric_verified": true
+    },
+    {
+      "base_id": "B4_BlGamma23_Blp_P1P2_dP2",
+      "description": "Bl_{smooth nodal (2,3) Gamma} Bl_p(P^1 x P^2), S=dP2, b2=H1, h11=4, img_rk=2, 0 divisorial fixed comps in |gamma0|",
+      "h11_B": 4,
+      "img_rank_S": 2,
+      "dp_n": 2,
+      "Kbar3": 26,
+      "hrr_c1_c2": 24,
+      "chi_B": 10,
+      "c_perp_pic_B": true,
+      "b2_meets_S": false,
+      "gamma4_nonzero": true,
+      "fixed_base_component_count": 0,
+      "fixed_base_component_note": "Verified ord_Fp(gamma0)=0 & ord_C3(gamma0)=0 (h0=171, isolated codim-2 curve f_p~ gives coker=15; ord_Fp(gamma3)=1)",
+      "smooth_nontoric_verified": true
+    },
+    {
+      "base_id": "B5_BlL3_B0_dP3",
+      "description": "Bl_{line L3 through p outside P} B0, S=dP3, h11=4, img_rk=3, c=E1-E2 perp Pic(B), L=Kbar-H",
+      "h11_B": 4,
+      "img_rank_S": 3,
+      "dp_n": 3,
+      "Kbar3": 32,
+      "hrr_c1_c2": 24,
+      "chi_B": 10,
+      "c_perp_pic_B": true,
+      "b2_meets_S": false,
+      "gamma4_nonzero": true,
+      "fixed_base_component_count": 1,
+      "fixed_base_component_note": "P = H - S - G1 remains fixed in |gamma0|; tests img_rank_S=3 vertical flux space",
+      "smooth_nontoric_verified": true
+    },
+    {
+      "base_id": "B6_BlL4_BlL3_B0_dP4",
+      "description": "Bl_{lines L3, L4 through p} B0, S=dP4, h11=5, img_rk=4, c=E1-E2 perp Pic(B), L=Kbar-H",
+      "h11_B": 5,
+      "img_rank_S": 4,
+      "dp_n": 4,
+      "Kbar3": 26,
+      "hrr_c1_c2": 24,
+      "chi_B": 12,
+      "c_perp_pic_B": true,
+      "b2_meets_S": false,
+      "gamma4_nonzero": true,
+      "fixed_base_component_count": 1,
+      "fixed_base_component_note": "P = H - S - G1 remains fixed in |gamma0|; tests h11=5, img_rank_S=4 vertical flux space",
+      "smooth_nontoric_verified": true
+    },
+    {
+      "base_id": "B7_BlL4_BlL3_B0_dP4_FlatOptB",
+      "description": "Flat Option B on Bl_{L3,L4} B0 with b2=2H-S-G2-G3 (b2|_S=h-E3-E4, b2.K|_S=0, C1.b2=0, gamma4 effective), h11=5, img_rk=4",
+      "h11_B": 5,
+      "img_rank_S": 4,
+      "dp_n": 4,
+      "Kbar3": 26,
+      "hrr_c1_c2": 24,
+      "chi_B": 12,
+      "c_perp_pic_B": true,
+      "b2_meets_S": true,
+      "gamma4_nonzero": true,
+      "fixed_base_component_count": 1,
+      "fixed_base_component_note": "Flat Option B (b2|_S = h-E3-E4 != 0, b2.K|_S=0); eliminates chi/24 quarter-integer shift while testing h11=5, img_rk=4",
+      "smooth_nontoric_verified": true
+    }
+  ]
+}
