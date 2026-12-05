@@ -43,3 +43,11 @@ def test_rank_detects_a_planted_independent_function():
 def test_non_polynomial_flagged():
     _, ok = C.poly_rows([1 / (C.x - C.y) ** (C.K + 1)])
     assert ok is False
+
+
+def test_operator_span_recomputed_live():
+    """@quartz #2906: the certificate reads operator_span_rank from results/a3b_g0c.json; recompute it live here so the
+    certificate test is self-contained (exact Gaussian-rational rank on the G0c points)."""
+    live = C.CB.build()
+    assert live["operator_span_rank"] == 6 == live["total_basis_dimension"]
+    assert {k: v["basis_rank"] for k, v in live["sectors"].items()} == C.certify()["sectors"]
