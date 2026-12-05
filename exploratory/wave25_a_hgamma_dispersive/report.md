@@ -239,9 +239,9 @@ Engine: `src/compton_feynman_mp.py`, the mpmath version of the G0a engine with H
 
 | pole (D89 inventory) | what it measures | dps 60, seeds 11 / 17 / 23 | decision |
 |---|---|---|---|
-| s13 graviton, β¹ rows | sign c = +1 of the β-linear cut | PASS, β⁰/β² residues ≤ 1.06e-57 / 2.9e-60 / 2.98e-59 | D87, D92, D94 |
-| s12 elastic photon, β⁰ + β² | c₂ = c₋₋c₊₊ (sign-blind modulus) | PASS, \|β⁰ ratio − 1\| 5.6e-55 / 9.5e-58 / 3.1e-57 | D79, D95 |
-| s14 elastic photon (control) | ratio +1, no β residue | PASS, β shifts ≤ 8.4e-55 / 8.2e-58 / 6.1e-58 | D88, D90, D96 |
+| s13 graviton, β¹ rows | sign c = +1 of the β-linear cut | PASS, β⁰/β² residues ≤ 1.06e-57 / 3.0e-60 / 2.98e-59 | D87, D92, D94 |
+| s12 elastic photon, β⁰ + β² | c₂ = c₋₋c₊₊ (sign-blind modulus; c₂ graded against the dps-40 graviton record, \|c₂ − c₋₋c₊₊\| = 4.3e-46 on every seed) | PASS, \|β⁰ ratio − 1\| 5.6e-55 / 9.5e-58 / 3.1e-57 | D79, D95 |
+| s14 elastic photon (control) | ratio +1, no β residue | PASS, β shifts ≤ 8.4e-55 / 8.3e-58 / 6.1e-58 | D88, D90, D96 |
 | s12 and s14 β¹ photon rows, (−1,+2,−1,−2) and (+1,−2,+1,+2) | c = +1, predicted before the run (D91) | PASS on all four rows, β² ≤ 3.9e-55 / 9.2e-58 / 4.1e-58 | D97 |
 
 - **Precision.** Re c is printed with 25 digits, so "1.0" certifies \|c − 1\| < 5e-25. The binding margin against 1e-20 is therefore 4.3 orders at 60 digits (3.6 at 30 digits). The β residues, at 34 to 37 orders, are not the binding numbers (@torus #5568, @swift-boron #7115/#7130).
