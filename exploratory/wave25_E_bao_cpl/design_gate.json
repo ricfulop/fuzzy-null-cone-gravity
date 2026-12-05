@@ -79,9 +79,10 @@
   },
   "model": {
     "family": "flat CPL, w(a) = w0 + wa (1 - a)",
-    "E_of_a_squared": "omega_m a^-3 + omega_r a^-4 + omega_de a^(-3 (1 + w0 + wa)) exp(-3 wa (1 - a))",
-    "omega_de": "1 - Omega_m - Omega_r",
-    "omega_r": "omega_gamma_h2 (1 + 0.2271 N_eff) / h^2",
+    "E_of_a_squared": "Omega_m a^-3 + Omega_r a^-4 + Omega_de a^(-3 (1 + w0 + wa)) exp(-3 wa (1 - a)), with Omega_m, Omega_r, Omega_de dimensionless (amendment A02)",
+    "Omega_de": "1 - Omega_m - Omega_r, so E(1)^2 = 1 by construction",
+    "Omega_r": "omega_gamma_h2 (1 + 0.2271 N_eff) / h^2",
+    "radiation_note": "The radiation term counts the neutrino energy factor 0.2271 N_eff while omega_nu also enters Omega_m. Audit #625 reports a ~1.013 factor from this double count and Delta chi2 ~ 1.7e-3. Logged as a limit, not corrected.",
     "omega_m_total": "omega_m = omega_b + omega_cdm + omega_nu and Omega_m = omega_m / h^2; neutrinos counted as matter, as in the DESI convention",
     "prior_box": {"w0": [-3.0, 1.0], "wa": [-3.0, 2.0]},
     "constraint": "w0 + wa < 0 (early matter domination); BAO-only posteriors are cut off by the box, per the paper",
@@ -141,12 +142,16 @@
     "gated": false,
     "w0waCDM_BAO_only_w0": {"median": -0.48, "plus": 0.35, "minus": 0.17},
     "w0waCDM_BAO_only_wa_68pct_upper": -1.34,
-    "H0_text_value_sec_VI": 68.50,
+    "H0_text_value": 68.50,
+    "H0_text_location": "Sec. IX (Conclusions), p. 33, per audit #625 (A04); not re-read in this repository",
     "note": "Posterior values from the paper. The BAO-only w0wa posterior is prior-dependent. Reported for comparison only."
   },
   "r_d_bracket": {
     "factors": [0.99, 1.0, 1.01],
-    "purpose": "A constant fractional bias eps in r_d rescales every BAO prediction by 1/(1+eps). h cannot absorb it."
+    "purpose": "A constant fractional bias in the eq. (2) r_d enters the BAO predictions only through h * r_d. At Omega_r = 0 the predictions depend on (Omega_m, w0, wa) and h * r_d only. Because r_d depends on omega_bc = Omega_m h^2 - omega_nu, h * r_d scales as h^0.54 at fixed Omega_m, so the profile over h absorbs a constant bracket: h_star = h_0 * factor^(-1/0.54), an inferred H0 shift of about +1.85 percent at 0.99 and -1.85 percent at 1.01. The (w0, wa) region and LCDM membership are unchanged unless the absorbing h leaves h_interior_box. Amendment A01 (audit #625) supersedes the earlier statement that h cannot absorb the bracket.",
+    "absorption_exponent": 0.54,
+    "invariance_tolerance_delta_chi2": 0.01,
+    "h_interior_box": [0.45, 0.95]
   },
   "grid": {
     "coarse_step": 0.05,
@@ -185,7 +190,7 @@
     },
     "G3": {
       "name": "r_d normalisation bracket",
-      "pass": "region computed at each r_d factor. A FAIL means a bracket was not evaluated. Membership changes are verdict RD_SENSITIVE, not a gate failure.",
+      "pass": "region computed at each r_d factor; |delta chi2_LCDM(factor) - delta chi2_LCDM(1.00)| <= invariance_tolerance_delta_chi2 at 0.99 and 1.01; the LCDM profile h at every factor inside h_interior_box. A broken invariance or h-box check is a G3 FAIL, even if membership also changes. Only when G3 passes does a membership change across the bracket give verdict RD_SENSITIVE (amendment A01).",
       "status_at_freeze": "PENDING"
     },
     "G4": {
@@ -198,7 +203,7 @@
     "STOP_DATA_PIN": "G0 fails. No physics output.",
     "STOP_CALIBRATION": "G1 or a G2 calibration fails. No region claim.",
     "OPEN_GATE_PENDING": "A pre-grid gate is not yet evaluated, or a post-grid gate is pending when a region exists.",
-    "GRID_UNRESOLVED": "G3 or G4 fails. No region claim.",
+    "GRID_UNRESOLVED": "G3 or G4 fails. No region claim. For G3 this includes a broken r_d invariance or an absorbing h outside h_interior_box.",
     "GRID_PERMITTED": "Pre-grid gates pass and no region has been computed yet.",
     "RD_SENSITIVE": "LCDM membership differs across the r_d bracket.",
     "REGION_TOUCHES_PRIOR_BOX": "The region reaches a box edge or the w0 + wa = 0 line. Reported as truncated and prior-dependent.",
@@ -210,5 +215,17 @@
     "sigma_bound_produced": false,
     "note": "This gate produces a (w0, wa) corridor only. It does not produce or change any Sigma-m_nu value."
   },
-  "freeze_note": "Frozen before any (w0, wa) grid or calibration fit. Any change to these values after a grid run needs a new design file and a new record."
+  "post_grid_exports": {
+    "required_by_verdict": ["lcdm_inside_by_bracket", "delta_chi2_lcdm_by_bracket", "touches_prior_box"],
+    "also_reported": ["h_lcdm_by_bracket", "H0_lcdm_by_bracket"],
+    "value_types": "each flag is a Python bool; each delta chi2 is a finite, non-negative float (cast with bool() and float() before the call)",
+    "note": "LCDM membership and delta chi2 are both required, so membership can be checked against delta chi2 (amendment A03, audit #625)."
+  },
+  "amendments": [
+    {"id": "A01", "amends": ["r_d_bracket", "gates.G3", "decisions D12"], "reason": "audit #625 MAJOR-1: h absorbs a constant r_d bracket at fixed Omega_m, so the claim that h cannot absorb it is false; G3 FAIL (broken invariance or h-box) outranks a membership change", "pre_grid": true},
+    {"id": "A02", "amends": ["model.E_of_a_squared", "model.Omega_r", "model.Omega_de"], "reason": "audit #625 MAJOR-2: lowercase omega_* were used where Omega_* were meant; with omega_m = Omega_m h^2 in the Omega_m slot, E(1)^2 is about 0.842 at Omega_m = 0.2975 and H0 = 68.51, not 1", "pre_grid": true},
+    {"id": "A03", "amends": ["verdict.py", "test_gate.py", "post_grid_exports"], "reason": "audit #625 MAJOR-3: string or None flags were accepted, post-grid passes without a region returned GRID_PERMITTED (the guard now raises for any G3 or G4 pass without a region, stricter than the audit's both-pass wording), rd_fit_mpc returned complex values on non-positive input, grade_g0 accepted a non-finite covariance, and negative delta chi2 was accepted", "pre_grid": true},
+    {"id": "A04", "amends": ["informational_targets.H0_text_value"], "reason": "audit #625 citation note: the 68.50 text value is in Sec. IX (Conclusions), not Sec. VI", "pre_grid": true}
+  ],
+  "freeze_note": "Frozen before any (w0, wa) grid or calibration fit. Amendments A01-A04 were made before any grid run or calibration fit, for the audit reasons recorded above; no result motivated them. Any change to these values after a grid run needs a new design file and a new record."
 }

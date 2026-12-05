@@ -1,6 +1,6 @@
 # E-BAO: BAO-only corridor for flat CPL dark energy, gate frozen before any grid
 
-**Verdict at this commit: `OPEN_GATE_PENDING`.** The gate is frozen. G0 (data pins) and G1 (Planck sound-horizon anchor) pass. The calibration fits G2a–c and the map gates G3–G4 are pending. No (w0, wa) map has been computed, and no Σ bound is claimed.
+**Verdict at this commit: `OPEN_GATE_PENDING`.** The gate is frozen, with four pre-grid amendments (A01–A04) from the cross-family audit #625. G0 (data pins) and G1 (Planck sound-horizon anchor) pass. The calibration fits G2a–c and the map gates G3–G4 are pending. No (w0, wa) map has been computed, and no Σ bound is claimed.
 
 ## Question
 
@@ -10,15 +10,24 @@ Which points of flat CPL dark energy, (w0, wa), does DESI DR2 BAO alone allow at
 
 | Gate | What it tests | Grade at freeze |
 |---|---|---|
-| G0 | sha256 of both DR2 files match the pins; 13 rows in the frozen layout; 13×13 covariance, symmetric and positive definite | PASS |
+| G0 | sha256 of both DR2 files match the pins; 13 rows in the frozen layout; 13×13 covariance, symmetric, positive definite and finite | PASS |
 | G1 | eq. (2) sound horizon at the Planck base within 1% of r_drag = 147.09 Mpc | PASS (147.209 Mpc, 0.081%) |
 | G2a | flat ΛCDM, BAO-only: MAP reproduces Ω_m = 0.2975 ± 0.0086 and h r_d = 101.54 ± 0.73 Mpc within 0.5σ; Hessian σ ratios in [0.85, 1.15] | PENDING |
 | G2b | flat ΛCDM with the BBN prior: MAP reproduces Ω_m = 0.2977 ± 0.0086 and H0 = 68.51 ± 0.58 within 0.5σ | PENDING |
 | G2c | flat w0waCDM, BAO-only: Δχ²_MAP against ΛCDM inside [4.626, 5.049], the paper's 1.7σ band | PENDING |
-| G3 | region recomputed at r_d × {0.99, 1.00, 1.01}; ΛCDM membership recorded at each factor | PENDING |
+| G3 | region recomputed at r_d × {0.99, 1.00, 1.01}; ΛCDM Δχ² invariant within 0.01 at 0.99 and 1.01; absorbing ΛCDM h inside [0.45, 0.95]; a membership change gives RD_SENSITIVE only if these checks pass | PENDING |
 | G4 | continuous MLE agrees to 0.01 across 4 starts; all 72 boundary rays resolved to 0.005 | PENDING |
 
 Pre-registered region rule: profile χ² over (Ω_m, h, ω_b), with the Gaussian BBN term on ω_b, and Δχ² measured from the minimum over the prior box. Threshold 5.991. Prior box w0 ∈ [−3, 1], wa ∈ [−3, 2], w0 + wa < 0. ΛCDM is inside iff its Δχ² ≤ 5.991.
+
+## Pre-grid amendments (audit #625)
+
+Made after the cross-family audit #625 (swarm board, on commit 44bb44b) and before any grid run or calibration fit. No result motivated them. Each amendment is recorded in `design_gate.json` (`amendments`) and `decisions.tsv`. The original freeze stays in history at 44bb44b.
+
+- **A01, r_d bracket.** At Ω_r = 0, r_d depends on ω_bc = Ω_m h² − ω_ν, so h·r_d scales as h^0.54 at fixed Ω_m. The profile over h absorbs a constant bracket, and the inferred H0 moves by about +1.85% at 0.99 and −1.85% at 1.01. The earlier statement that h cannot absorb the bracket is withdrawn (D12 is superseded). The audit reports χ²_ΛCDM invariant to 12 digits at Ω_r = 0 and a Δχ²_ΛCDM shift of ±4.8×10⁻⁴ with Ω_r included. Those numbers come from the audit and are not reproduced in this repository; the G2 code will reproduce them. G3 now checks that invariance (tolerance 0.01) and that the absorbing h lies in [0.45, 0.95]. A broken invariance or h-box check is a G3 FAIL even when membership also changes. A membership change gives RD_SENSITIVE only when G3 passes.
+- **A02, E(a)².** The formula uses dimensionless Ω_m, Ω_r and Ω_de, with Ω_de = 1 − Ω_m − Ω_r, so E(1)² = 1. With ω_m = Ω_m h² in the Ω_m slot, E(1)² is about 0.842 at Ω_m = 0.2975 and H0 = 68.51, not 1. The audit also flags a ~1.013 factor from the massive-neutrino term in the radiation density, with Δχ² ≈ 1.7×10⁻³. It is logged as a limit and not corrected.
+- **A03, verdict guards.** Region flags must be booleans. Δχ² values must be finite, non-negative and agree with membership. A post-grid pass needs a region record, so GRID_PERMITTED no longer hides one. `rd_fit_mpc` rejects non-positive or non-finite inputs. `grade_g0` rejects a non-finite covariance. Each guard has a test in `test_gate.py`. The post-grid check is stricter than the audit's wording: a G3 or G4 pass without a region raises, not only when both pass.
+- **A04, H0 text.** The 68.50 text value is in the Conclusions (Sec. IX, p. 33), not Sec. VI, per the audit. It is not re-read in this repository.
 
 ## Verdict classes
 
@@ -28,7 +37,7 @@ Pre-registered region rule: profile χ² over (Ω_m, h, ω_b), with the Gaussian
 | STOP_CALIBRATION | G1 or a G2 calibration fails. No region claim. |
 | OPEN_GATE_PENDING | A pre-grid gate is not yet evaluated, or a post-grid gate is pending when a region exists. |
 | GRID_UNRESOLVED | G3 or G4 fails. No region claim. |
-| GRID_PERMITTED | Pre-grid gates pass and no region has been computed yet. |
+| GRID_PERMITTED | Pre-grid gates pass, G3 and G4 are pending, and no region is supplied. A G3 or G4 pass without a region raises. |
 | RD_SENSITIVE | ΛCDM membership differs across the r_d bracket. |
 | REGION_TOUCHES_PRIOR_BOX | The region reaches a box edge or the w0 + wa = 0 line. Reported as truncated and prior-dependent. |
 | LCDM_INSIDE_95 | Region closed inside the box, with ΛCDM inside. |
@@ -43,7 +52,7 @@ Pre-registered region rule: profile χ² over (Ω_m, h, ω_b), with the Gaussian
 
 ## Source notes
 
-- arXiv:2503.14738 (DESI DR2 BAO). eq. (2): r_d fit. eq. (14): BBN prior. eq. (17): BAO-only ΛCDM, with r = −0.92. Table V: DESI+BBN ΛCDM row. eq. (19): H0. Sec. V: Σ = 0.06 eV when not varied; the profile and MAP conventions. Sec. VI: the text value H0 = 68.50. Sec. VII: priors and constraint; BAO-only w0 = −0.48 (+0.35/−0.17) and w_a < −1.34 at 68%; the 1.7σ preference; the statement that BAO-only posteriors are cut off by the prior; the statement that w_a = 0 is not excluded at 95%.
+- arXiv:2503.14738 (DESI DR2 BAO). eq. (2): r_d fit. eq. (14): BBN prior. eq. (17): BAO-only ΛCDM, with r = −0.92. Table V: DESI+BBN ΛCDM row. eq. (19): H0. Sec. V: Σ = 0.06 eV when not varied; the profile and MAP conventions. Sec. IX (Conclusions, p. 33, per audit #625): the text value H0 = 68.50. Sec. VII: priors and constraint; BAO-only w0 = −0.48 (+0.35/−0.17) and w_a < −1.34 at 68%; the 1.7σ preference; the statement that BAO-only posteriors are cut off by the prior; the statement that w_a = 0 is not excluded at 95%.
 - arXiv:1807.06209 (Planck 2018 VI). Base ΛCDM, TT,TE,EE+lowE+lensing: r_drag = 147.09 ± 0.26 Mpc.
 - DR2 BAO data: CobayaSampler `bao_data` at commit `b7b8a36e`, `desi_bao_dr2/`, Gaussian ALL_GCcomb mean and covariance. Copies are in `data/`.
 
@@ -52,18 +61,20 @@ Pre-registered region rule: profile χ² over (Ω_m, h, ω_b), with the Gaussian
 1. **The likelihood is not DESI's chain.** The 13-point Gaussian BAO file replaces DESI's MCMC. G2 tests whether our implementation reproduces DESI's published ΛCDM and w0waCDM numbers. It does not reproduce DESI's chains.
 2. **The BAO-only w0wa posterior is prior-dependent.** The paper says its posteriors are cut off by the prior box. The Δχ² region is a likelihood statement, but its extent can be set by the box. The touch flags report contact with the edges, and a region touching an edge is not presented as closed.
 3. **N_eff is fixed at 3.044.** The DESI BBN prior is quoted at fixed N_eff (eq. 14). The paper quotes 0.02196 ± 0.00063 with N_eff free. That variant is not in this gate.
-4. **r_d comes from the eq. (2) fit, not from a Boltzmann code.** A constant fractional r_d bias rescales every BAO prediction and is not absorbed by h. The ±1% bracket (G3) is the guard. The Planck anchor (G1) checks consistency only at the Planck point, to 1%.
+4. **r_d comes from the eq. (2) fit, not from a Boltzmann code.** A constant fractional r_d bias is absorbed by h at fixed Ω_m (A01): h·r_d scales as h^0.54, so the H0 inferred from the profile moves by about +1.85% at 0.99 and −1.85% at 1.01. The (w0, wa) region is unchanged unless the absorbing h leaves the box. G3 checks that invariance and the h margin. The Planck anchor (G1) checks consistency only at the Planck point, to 1%.
 5. **Σ is fixed at 0.06 eV.** That is DESI's default when Σ is not varied. The NuFIT floors are sensitivities only. They shift ω_ν by 1.3 × 10⁻⁵ (normal ordering) and 4.2 × 10⁻⁴ (inverted), so the effect on BAO is expected to be small. No Σ bound is produced, and the Σ table is not changed.
 6. **Flat CPL only.** No supernovae, CMB, DR3 or Lyα full-shape information enters. The region says nothing about other dark-energy parametrizations or about the physics of dark energy.
 7. **Wilks is an approximation.** Δχ² ≤ 5.991 for 2 dof assumes a regular likelihood near the boundary. Near the prior edges this may fail, which is why contact with the edges is flagged separately.
-8. **H0 has two values in the DESI paper.** Eq. (19) and Table V give 68.51 ± 0.58. The Sec. VI text gives 68.50. The 0.5σ tolerance in G2b covers both.
+8. **H0 has two values in the DESI paper.** Eq. (19) and Table V give 68.51 ± 0.58. The text value 68.50 is in the Conclusions (Sec. IX, p. 33, per audit #625; A04), not Sec. VI. The 0.5σ tolerance in G2b covers both. The text location is not re-read in this repository.
 9. **Scope of the claim.** Nothing here claims evidence for or against evolving dark energy. The paper's statement that w_a = 0 is not excluded at 95% for BAO-only data is a prediction that the map will be checked against (G2c and the map), not an input.
+10. **Post-grid exports are fixed in advance.** A region record must report LCDM membership and Δχ² at each r_d factor, and the touch flag as a boolean. The verdict refuses records that break this (A03): non-bool flags, and Δχ² that is missing, non-finite, negative or inconsistent with membership. h and H0 at each factor are reported, not gated.
+11. **Radiation term double count.** The radiation term (1 + 0.2271 N_eff) counts neutrino energy that ω_ν also enters through Ω_m. The audit reports a ~1.013 factor and Δχ² ≈ 1.7×10⁻³ from this. It is logged, not corrected in this gate.
 
 ## Reproduce
 
 From the worktree root:
 
 ```
-PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 TORCH_NUM_THREADS=4 ELAN_OFFLINE=1 python3 exploratory/wave25_E_bao_cpl/verdict.py
-PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 TORCH_NUM_THREADS=4 ELAN_OFFLINE=1 python3 -m pytest -p no:cacheprovider -W error -v exploratory/wave25_E_bao_cpl/test_gate.py
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 TORCH_NUM_THREADS=2 ELAN_OFFLINE=1 python3 exploratory/wave25_E_bao_cpl/verdict.py
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 TORCH_NUM_THREADS=2 ELAN_OFFLINE=1 python3 -m pytest -p no:cacheprovider -W error -v exploratory/wave25_E_bao_cpl/test_gate.py
 ```

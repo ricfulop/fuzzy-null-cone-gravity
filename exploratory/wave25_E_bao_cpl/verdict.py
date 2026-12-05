@@ -24,6 +24,7 @@ POST_GRID_GATES = ("G3", "G4")
 ALL_GATES = PRE_GRID_GATES + POST_GRID_GATES
 GRADES = ("PASS", "FAIL", "PENDING")
 BRACKET_KEYS = ("0.99", "1.00", "1.01")
+DELTA_CHI2_THRESHOLD = 5.991  # design_gate.json region_rule; test_gate.py checks that they agree
 VERDICT_CLASSES = (
     "STOP_DATA_PIN",
     "STOP_CALIBRATION",
@@ -87,7 +88,10 @@ def read_covariance(path):
 
 
 def rd_fit_mpc(omega_b, omega_bc, n_eff, fit):
-    """Sound-horizon fit of arXiv:2503.14738 eq. (2), in Mpc."""
+    """Sound-horizon fit of arXiv:2503.14738 eq. (2), in Mpc. Fails closed on non-positive input."""
+    for label, value in (("omega_b", omega_b), ("omega_bc", omega_bc), ("n_eff", n_eff)):
+        if isinstance(value, bool) or not math.isfinite(value) or value <= 0:
+            raise ValueError(label + " must be a finite positive number")
     return (
         fit["norm_mpc"]
         * (omega_b / fit["pivot_omega_b"]) ** fit["exponent_omega_b"]
@@ -139,6 +143,8 @@ def grade_g0(design):
         cov_shape = [int(cov.shape[0]), int(cov.shape[1])]
         if cov_shape != cov_pin["shape"]:
             problems.append("covariance shape differs from pin")
+        elif not np.all(np.isfinite(cov)):
+            problems.append("covariance has non-finite entries")
         elif not np.allclose(cov, cov.T, rtol=1e-9, atol=0.0):
             problems.append("covariance is not symmetric")
         else:
@@ -189,6 +195,31 @@ def compute_grades(design):
     return grades, {"G0": e0, "G1": e1}
 
 
+def _check_region(region):
+    """Fail closed on a region record: flags are booleans and each delta chi2 is finite and matches membership."""
+    if not isinstance(region, dict):
+        raise ValueError("region record must be a mapping")
+    required = ("lcdm_inside_by_bracket", "delta_chi2_lcdm_by_bracket", "touches_prior_box")
+    missing = [key for key in required if key not in region]
+    if missing:
+        raise ValueError("region record is missing: " + ", ".join(missing))
+    inside = region["lcdm_inside_by_bracket"]
+    delta = region["delta_chi2_lcdm_by_bracket"]
+    for label, mapping in (("lcdm_inside_by_bracket", inside), ("delta_chi2_lcdm_by_bracket", delta)):
+        if not isinstance(mapping, dict) or set(mapping) != set(BRACKET_KEYS):
+            raise ValueError(label + " must report every r_d bracket: " + ", ".join(BRACKET_KEYS))
+    if not isinstance(region["touches_prior_box"], bool):
+        raise ValueError("touches_prior_box must be a boolean")
+    for key in BRACKET_KEYS:
+        flag, value = inside[key], delta[key]
+        if not isinstance(flag, bool):
+            raise ValueError("LCDM membership at r_d factor " + key + " must be a boolean")
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+            raise ValueError("delta chi2 at r_d factor " + key + " must be a finite, non-negative number")
+        if flag != (value <= DELTA_CHI2_THRESHOLD):
+            raise ValueError("LCDM membership at r_d factor " + key + " disagrees with its delta chi2")
+
+
 def verdict(grades, region=None):
     """Map gate grades, and an optional region record, to one verdict class."""
     if set(grades) != set(ALL_GATES):
@@ -205,12 +236,13 @@ def verdict(grades, region=None):
     if grades["G3"] == "FAIL" or grades["G4"] == "FAIL":
         return "GRID_UNRESOLVED"
     if region is None:
+        if any(grades[name] != "PENDING" for name in POST_GRID_GATES):
+            raise ValueError("G3 or G4 has passed, so a region record is required")
         return "GRID_PERMITTED"
+    _check_region(region)
     if grades["G3"] == "PENDING" or grades["G4"] == "PENDING":
         return "OPEN_GATE_PENDING"
     inside = region["lcdm_inside_by_bracket"]
-    if set(inside) != set(BRACKET_KEYS):
-        raise ValueError("region must report LCDM membership at every r_d bracket")
     if len(set(inside.values())) > 1:
         return "RD_SENSITIVE"
     if region["touches_prior_box"]:

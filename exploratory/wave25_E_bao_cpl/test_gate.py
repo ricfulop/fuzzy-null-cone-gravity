@@ -78,9 +78,12 @@ def _design():
     return gate.load_json_strict(gate.DESIGN_PATH)
 
 
-def _region(inside, touches=False):
+def _region(inside, touches=False, delta=None):
+    if delta is None:
+        delta = tuple(4.6 if flag else 6.5 for flag in inside)
     return {
         "lcdm_inside_by_bracket": dict(zip(gate.BRACKET_KEYS, inside)),
+        "delta_chi2_lcdm_by_bracket": dict(zip(gate.BRACKET_KEYS, delta)),
         "touches_prior_box": touches,
     }
 
@@ -152,6 +155,7 @@ def test_eq2_reproduces_its_fiducial_normalisation():
 def test_threshold_is_wilks_95_percent_two_dof():
     assert round(-2.0 * math.log(0.05), 3) == FROZEN["delta_chi2"]
     assert _design()["region_rule"]["dof"] == 2
+    assert gate.DELTA_CHI2_THRESHOLD == FROZEN["delta_chi2"]
 
 
 def test_sigma_window_matches_scipy_chi2_two_dof():
@@ -197,6 +201,7 @@ def test_region_flags_drive_the_post_grid_verdict():
     assert gate.verdict(dict(OPEN_BASE, G3="PENDING"), _region((True, True, True))) == "OPEN_GATE_PENDING"
     assert gate.verdict(dict(OPEN_BASE, G4="PENDING"), _region((True, True, True))) == "OPEN_GATE_PENDING"
     assert gate.verdict(dict(OPEN_BASE, G3="FAIL"), _region((True, True, True))) == "GRID_UNRESOLVED"
+    assert gate.verdict(dict(OPEN_BASE, G3="FAIL"), _region((True, True, False))) == "GRID_UNRESOLVED"
 
 
 def test_verdict_fails_closed_on_bad_input():
@@ -206,6 +211,49 @@ def test_verdict_fails_closed_on_bad_input():
         gate.verdict(dict(BASE, G0="MAYBE"))
     with pytest.raises(ValueError):
         gate.verdict(OPEN_BASE, {"lcdm_inside_by_bracket": {"1.00": True}, "touches_prior_box": False})
+
+
+def test_verdict_rejects_non_boolean_or_inconsistent_region_records():
+    base = _region((True, True, True))
+    string_flags = dict(zip(gate.BRACKET_KEYS, ("False", "False", "False")))
+    none_flags = dict(zip(gate.BRACKET_KEYS, (None, None, None)))
+    with pytest.raises(ValueError):
+        gate.verdict(OPEN_BASE, dict(base, lcdm_inside_by_bracket=string_flags))
+    with pytest.raises(ValueError):
+        gate.verdict(OPEN_BASE, dict(base, lcdm_inside_by_bracket=none_flags))
+    with pytest.raises(ValueError):
+        gate.verdict(OPEN_BASE, dict(base, touches_prior_box="false"))
+    with pytest.raises(ValueError):
+        gate.verdict(OPEN_BASE, _region((True, True, True), delta=(6.5, 6.5, 6.5)))
+    with pytest.raises(ValueError):
+        gate.verdict(OPEN_BASE, _region((True, True, True), delta=(float("nan"), 4.6, 4.6)))
+    with pytest.raises(ValueError):
+        gate.verdict(OPEN_BASE, _region((True, True, True), delta=(-1.0, 4.6, 4.6)))
+
+
+def test_verdict_rejects_post_grid_passes_without_a_region():
+    with pytest.raises(ValueError):
+        gate.verdict(OPEN_BASE)
+    with pytest.raises(ValueError):
+        gate.verdict(dict(BASE, G3="PASS"))
+
+
+def test_rd_fit_rejects_non_positive_or_non_finite_inputs():
+    fit = _design()["rd_fit"]
+    for bad in (-0.02, 0.0, float("nan"), float("inf")):
+        with pytest.raises(ValueError):
+            gate.rd_fit_mpc(bad, 0.1432, 3.04, fit)
+        with pytest.raises(ValueError):
+            gate.rd_fit_mpc(0.02236, bad, 3.04, fit)
+
+
+def test_g0_rejects_a_non_finite_covariance(monkeypatch):
+    import numpy as np
+
+    monkeypatch.setattr(gate, "read_covariance", lambda path: np.full((13, 13), np.inf))
+    grade, evidence = gate.grade_g0(_design())
+    assert grade == "FAIL"
+    assert any("non-finite" in problem for problem in evidence["problems"])
 
 
 def test_status_file_is_strict_json_and_reproducible():
@@ -233,7 +281,10 @@ def test_decisions_tsv_is_well_formed_without_duplicates():
     assert len({row[0] for row in rows}) == len(rows)
     assert len({row[1] for row in rows}) == len(rows)
     assert len({tuple(row) for row in rows}) == len(rows)
-    assert all(row[4] == "FROZEN" for row in rows)
+    statuses = {row[4] for row in rows}
+    assert statuses <= {"FROZEN", "SUPERSEDED", "AMENDMENT"}
+    if "SUPERSEDED" in statuses:
+        assert "AMENDMENT" in statuses
 
 
 def test_report_carries_the_verdict_and_honest_open_limits():
@@ -241,6 +292,7 @@ def test_report_carries_the_verdict_and_honest_open_limits():
         text = handle.read()
     assert "OPEN_GATE_PENDING" in text
     assert "## Honest Open Limits" in text
+    assert "## Pre-grid amendments" in text
 
 
 def test_folder_holds_only_the_expected_files():
