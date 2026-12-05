@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D110).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D111).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -53,9 +53,9 @@ Scope so far:
     kills M1, M2, M4, M8, M15 and M19, the six mutants it measures.
   - T31_handoff (D103; a kill check from D105 on calcite #8813): the handoff carries each boundary of the v2.8 and v2.9
     gates by reference (D50), never as a decimal: each record equals its gate entry, rebuilds its radicands and certified
-    bracket, and no bracket or long decimal appears in the handoff. It kills M5, the one mutant it measures.
+    bracket, and no bracket or long decimal appears in the handoff. It kills M5 and M24, the two mutants it measures.
 
-Outside this work (later slices): mutants M25 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M24, M30, M33, M38, M39 and M42 are registered).
+Outside this work (later slices): mutants M26 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M25, M30, M33, M38, M39 and M42 are registered).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
 bracket, and a bracket is used only when Rule E certifies it. Importing this module writes nothing.
@@ -171,6 +171,10 @@ _STRADDLE_INBOX = contextvars.ContextVar("e_cosmo_straddle_inbox", default=False
 # box_edge, so S_min takes the upper corner's radicands and S_max the lower corner's. False outside a run; run_checks sets it for
 # the M24 run only.
 _IO_CORNER_SWAP = contextvars.ContextVar("e_cosmo_io_corner_swap", default=False)
+# D111: the M25 switch of the run in progress (calcite #10129: M25 alone, in gate order): the four sum-only floors are compared as
+# their v2.3 binary64 literals, as exact decimals (floor_sign and floor_enclosure). False outside a run; run_checks sets it for
+# the M25 run only.
+_SUM_LITERAL = contextvars.ContextVar("e_cosmo_sum_literal", default=False)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
@@ -276,6 +280,8 @@ MUTANTS = {
                               "in-box endpoint stays UNRESOLVED_INTERVAL"),
     "M24": ("io_corners", "IO box corners exchanged: S_min takes the upper corner's radicands and S_max the lower corner's, for IO "
                           "edges only; each edge keeps its corner name"),
+    "M25": ("sum_literal", "the four sum-only floors compared as their v2.3 binary64 literals, as exact decimals: floor_sign and "
+                           "floor_enclosure read the literal for a sum-only floor; the fixed-mass edges and the T22 truncation are unchanged"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -317,7 +323,12 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              # freeze fixtures (B06, B13, I10, I11, R16, R17, R19, R22, R29) and B22, B23, B24, B30, I27, I28, I29, I30 and I31. The
              # measured kill set reads T17, T22, T24, T31_handoff, T32, T33, T34, points, rows and rule_b. T21 also fails and is outside
              # KILL_CHECKS, as under M5 and M6; I28, I29 and I31 are read by no check (the D77 gap).
-             "M24": ["T17", "T22", "T24", "T31_handoff", "T32", "T33", "T34", "points", "rows", "rule_b"]}
+             "M24": ["T17", "T22", "T24", "T31_handoff", "T32", "T33", "T34", "points", "rows", "rule_b"],
+             # M25 (D111): measured under the mutant (calcite #10129, gate order); not a gate name. Its 13 label flips are the twelve
+             # freeze fixtures (B18, B19, B22, B24, I21, I22, I23, I24, I27, I28, I30, I31) and B28. The measured kill set reads
+             # T24 (I21, I24, I27, I30), T32 (the four floors' 60-place values), T34 (the crossings and the IO footprint) and points
+             # (B18, B19, B22, B24, B28). T21 also fails and is outside KILL_CHECKS, as under M5, M6 and M24; T22 is unchanged.
+             "M25": ["T24", "T32", "T34", "points"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes. T6 joined at D91 with M10:
 # no mutant before M10 changes a guard, so no kill set before D91 changes. T16 joined at D95 with M16: no mutant before M16
@@ -325,12 +336,14 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
 # fixtures B25, B26 and I32 to I37: M17, M18 and M19 move some of them and no other mutant does, so only their
 # kill sets change. T31_partition (D102) joins at D104 on calcite's ruling (#8709): it kills M1, M2, M4, M8, M15 and M19, the
 # six mutants it measures, and no other set changes. T31_handoff (D103) joins at D105 on calcite's ruling (#8813): it kills M5
-# alone, the one mutant it measures, and no other set changes. M20 (D106) adds no check: the roster is unchanged, and the
+# alone at D105, the one mutant it measured then (M24 also fails it from D110, see below), and no other set changes. M20 (D106) adds no check: the roster is unchanged, and the
 # binary64 switch is off outside an M20 run, so no other kill set changes. M21 (D107) adds no check either: the roster is
 # unchanged, and the point rule 2 switch is off outside an M21 run. M22 (D108) adds no check either: T17, T23 and T28 already read
 # the joints it moves, and the hull switch is off outside an M22 run. M23 (D109) adds no check either: T17 and T24 already read
 # the straddles it moves, and the straddle switch is off outside an M23 run. M24 (D110) adds no check either: its measured kill
-# set reads checks that KILL_CHECKS already holds, and the IO corner switch is off outside an M24 run.
+# set reads checks that KILL_CHECKS already holds, and the IO corner switch is off outside an M24 run. M25 (D111) adds no check
+# either: T24, T32, T34 and points already read the floors and the points it moves, and the literal switch is off outside an
+# M25 run.
 KILL_CHECKS = ("constants", "rule_b", "T6", "T16", "T31", "T31_partition", "T31_handoff", "T32", "T33", "points", "rows",
                "T34", "T28", "T17", "T24", "T22", "T14", "T23")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -575,16 +588,40 @@ def linear_floor(e):
     return floor_mode()[1] and e.corner == "best"
 
 
+# D111 (M25): the four v2.3 binary64 literals of the gate's M25 line, keyed by (ordering, corner). "min" is the 3-sigma box floor
+# S_min(0) and "best" the central floor, both at lightest mass 0. Each literal is the binary64 value of 0.0 + sqrt(a) + sqrt(b);
+# the suite proves that repr(edge_binary64(floor)) equals it and that the gate's M25 line quotes it.
+SUM_ONLY_LITERAL = {("NO", "min"): Fraction("0.057826228915180425"), ("NO", "best"): Fraction("0.05878431004734465"),
+                    ("IO", "min"): Fraction("0.09758237272825773"), ("IO", "best"): Fraction("0.09892232664659655")}
+
+
+def sum_only_literal(e):
+    """M25 (D111): the literal that stands for a sum-only floor (lightest mass 0, corner "min" or "best") when run_checks sets
+    _SUM_LITERAL for the M25 run only; otherwise None. A fixed-mass edge never qualifies, and floor_truncation (the T22
+    rendering, M30's path) does not call this."""
+    if not _SUM_LITERAL.get() or e.lightest != 0 or e.corner not in ("min", "best"):
+        return None
+    return SUM_ONLY_LITERAL[(e.ordering, e.corner)]
+
+
 def floor_sign(s, e):
-    """Exact sign of s - (the value of edge e), for a Fraction s. Under M6 a central floor is A + B (D86)."""
+    """Exact sign of s - (the value of edge e), for a Fraction s. Under M6 a central floor is A + B (D86); under M25 a
+    sum-only floor is its literal (D111)."""
+    lit = sum_only_literal(e)
+    if lit is not None:
+        return (s > lit) - (s < lit)
     if linear_floor(e):
         return (s > e.A + e.B) - (s < e.A + e.B)
     return rule_e(s, e.lightest, e.A, e.B)
 
 
 def floor_enclosure(e):
-    """A bracket (lo, hi), 41 places apart, with lo < value(e) <= hi. Under M6 a central floor is A + B, bracketed on the
-    same grid (D86); every other edge is bracketed by enclosure."""
+    """A bracket (lo, hi), 41 places apart, with lo < value(e) <= hi. Under M25 a sum-only floor is bracketed by its literal
+    (D111), which lies on the 41-place grid. Under M6 a central floor is A + B, bracketed on the same grid (D86); every other
+    edge is bracketed by enclosure."""
+    lit = sum_only_literal(e)
+    if lit is not None:
+        return lit - GRID, lit
     if linear_floor(e):
         lo = _grid_below(e.A + e.B, PLACES)
         return lo, lo + GRID
@@ -2192,9 +2229,11 @@ def run_checks(gate28, gate29, mutant=None):
     hull_token = _JOINT_HULL_OFF.set(kind == "joint_hull")   # M22 (D108): both joint hull exits are off, M22 run only
     straddle_token = _STRADDLE_INBOX.set(kind == "straddle_inbox")   # M23 (D109): a straddle takes its in-box endpoint, M23 run only
     io_corner_token = _IO_CORNER_SWAP.set(kind == "io_corners")   # M24 (D110): the IO box corners are exchanged, M24 run only
+    sum_literal_token = _SUM_LITERAL.set(kind == "sum_literal")   # M25 (D111): the sum-only floors are literals, M25 run only
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _SUM_LITERAL.reset(sum_literal_token)
         _IO_CORNER_SWAP.reset(io_corner_token)
         _STRADDLE_INBOX.reset(straddle_token)
         _JOINT_HULL_OFF.reset(hull_token)
@@ -2317,6 +2356,8 @@ def _run_checks(gate28, gate29, mutant=None):
             pass                                # M23 (D109): classify_interval reads the straddle switch, which run_checks sets
         elif kind == "io_corners":
             pass                                # M24 (D110): box_edge reads the IO corner switch, which run_checks sets
+        elif kind == "sum_literal":
+            pass                                # M25 (D111): floor_sign and floor_enclosure read the literal switch, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -2408,7 +2449,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D110",
+        "decision": "D111",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -2436,7 +2477,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M25-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M30, M33, M38, M39 and M42 are "
+        "open_in_slice_1": ["M26-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M30, M33, M38, M39 and M42 are "
                             "registered)"],
     }
 

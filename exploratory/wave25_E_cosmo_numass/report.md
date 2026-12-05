@@ -1824,3 +1824,43 @@ calcite's review of M24.
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (304 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1
 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, fiftieth commit (E-cosmo D111)
+
+Calcite accepted M24 at 84479eb7 (#10129) and proceeded to M25 alone, in gate order. The module docstring line that said
+T31_handoff kills M5 alone now names M5 and M24, as calcite asked. This commit records M25 and nothing else.
+
+- **Mutant.** M25 (sum_literal) changes the four sum-only floors. The switch _SUM_LITERAL is set by run_checks for the M25 run
+  only, and floor_sign and floor_enclosure then read the literal of a sum-only floor (lightest mass 0; corner min for the box
+  floor, best for the central floor): NO box3 0.057826228915180425, NO central 0.05878431004734465, IO box3 0.09758237272825773,
+  IO central 0.09892232664659655. Each literal is the binary64 value of 0.0 + sqrt(a) + sqrt(b), which the suite checks.
+- **Scope.** The comparison is global for the four floors: the classifier, the boundary-reference edge checks (T32, T34) and
+  T21 read the literal. floor_truncation (the T22 rendering, M30's path) and the fixed-mass box edges are unchanged. No check
+  is added.
+- **Kill roster.** KILLED_BY["M25"] is T24, T32, T34 and points. KILL_CHECKS is unchanged. T21 also fails and stays outside
+  KILL_CHECKS, as under M5, M6 and M24.
+- **Measured set.** 13 label flips: the twelve freeze fixtures (B18, B19, B22, B24, I21, I22, I23, I24, I27, I28, I30, I31) and
+  B28, which the gate does not name. T24 reads I21, I24, I27 and I30; points reads B18, B19, B22, B24 and B28; T32 reads the four
+  floors' 60-place values; T34 reads the crossings and the IO footprint with no crossing (IO box3 floor, IO central floor and
+  S_min(IO, 0.0225)).
+- **Record.** The blocks that move are edges (the four floors' brackets), subregions (the straddles I21, I24, I27 and I30),
+  sum_only_floors (the sign fields) and t34_rows. The base run's blocks are unchanged, and the base failure list is T34_gap_claim
+  alone. T31_handoff still measures M5 and M24, and T31_partition still measures M1, M2, M4, M8, M15, M19, M20 and M21.
+- **Scope questions for calcite.** (a) The comparison is global, so T32, T34 and T21 read the literal; T22 and the fixed-mass
+  edges do not. (b) B28 flips with the twelve freeze fixtures; the kill set follows the measured flips. (c) T21 stays outside
+  KILL_CHECKS.
+- **Unchanged.** design_gate_v2_9.json (sha256 b0451d7e6d19b637c3ad623e7aff8e8bd3e7d59be6cafd5bc76bf18dcabbb730);
+  design_gate_v2_8.json; the handoff block; and every other mutant's record.
+
+Results sha256 47674d17af019ada73a56aabfe44cab78d7c22d0477f811920a3468a3043f3d6 (was
+4f13c73cb1548e1d5c14b6dde2e8c09c4a2622793067eb95bba59bc3714f3553). The suite's fresh-build test reproduces the file byte for byte.
+
+Tests. 312 passed under -W error with 0 skipped, against 304 at D110: seven M25 tests (the switch, the four literals, the
+thirteen labels, the kill set and gate, T21, the fixed-mass edges and T22, and the records) and one parametrized kill-table case.
+
+Still open in this slice: M26 to M29, M31, M32, M34 to M37, M40 and M41, and the gate-owner scope rulings for them. M26 waits for
+calcite's review of M25.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (312 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1
+python3 -I -B reproduce_v2.py.

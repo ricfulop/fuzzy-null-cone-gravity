@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D110).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D111).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -918,6 +918,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M22", ["T17", "T23", "T28"]),
     ("M23", ["T17", "T24"]),
     ("M24", ["T17", "T22", "T24", "T31_handoff", "T32", "T33", "T34", "points", "rows", "rule_b"]),
+    ("M25", ["T24", "T32", "T34", "points"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -2750,6 +2751,145 @@ def test_M24_moves_the_interval_straddle_and_reported_records_and_no_other_block
     boxes = base["reported"]["box_edges_41"]
     moved = [k for k in boxes if boxes[k] != under["reported"]["box_edges_41"][k]]
     assert len(moved) == 8 and all(k.startswith("IO ") for k in moved)
+
+
+# ---------------------------------------------------------------- M25, the sum-only floors as binary64 literals (D111)
+
+# calcite #10129 proceeds to M25 alone, in gate order, and asks for the four v2.3 sum-only floor literals to be compared as exact
+# decimals, with the fixed-mass box edges and M30's reporting path left separate. The gate's M25 line reads "the four sum-only
+# floors are the v2.3 binary64 literals (0.057826228915180425, 0.05878431004734465, 0.09758237272825773, 0.09892232664659655),
+# compared as if exact. Changed at freeze: B18, B19, B22, B24, I21, I22, I23, I24, I27, I28, I30, I31." The switch _SUM_LITERAL is on
+# for the M25 run only. floor_sign and floor_enclosure then read the literal of a sum-only floor (lightest mass 0, corner min for the
+# 3-sigma box floor and best for the central floor). floor_truncation, the T22 rendering, and the fixed-mass edges do not read it.
+# Measured on 84479eb7 with the switch added: 13 label flips, the twelve freeze fixtures and B28, which the gate does not name. The
+# kill set is T24 (I21, I24, I27, I30), T32 (the four floors' 60-place values), T34 (the crossings and the IO footprint) and points
+# (B18, B19, B22, B24, B28). T21 also fails and stays outside KILL_CHECKS, as under M5, M6 and M24. T22 and the fixed-mass edges
+# measure nothing new, and M25 adds no check.
+M25_FREEZE = ["B18", "B19", "B22", "B24", "I21", "I22", "I23", "I24", "I27", "I28", "I30", "I31"]
+M25_FLIPS = sorted(M25_FREEZE + ["B28"])
+M25_KILLS = ["T24", "T32", "T34", "points"]
+M25_LITERAL = {("NO", "min"): "0.057826228915180425", ("NO", "best"): "0.05878431004734465",
+               ("IO", "min"): "0.09758237272825773", ("IO", "best"): "0.09892232664659655"}
+M25_KIND = {"min": "floor_box3", "best": "floor_central"}
+M25_NEW_LABEL = {"B18": "FAIL_OSC", "B19": "SURVIVES_OSC_LCDM", "B22": "FAIL_OSC", "B24": "MARGINAL_OSC",
+                 "B28": "SURVIVES_OSC_LCDM", "I21": "FAIL_OSC", "I22": "FAIL_OSC", "I23": "SURVIVES_OSC_LCDM",
+                 "I24": "SURVIVES_OSC_LCDM", "I27": "FAIL_OSC", "I28": "FAIL_OSC", "I30": "MARGINAL_OSC", "I31": "MARGINAL_OSC"}
+
+
+def _m25_on():
+    return rp._SUM_LITERAL.set(True)
+
+
+def _m25_off(token):
+    rp._SUM_LITERAL.reset(token)
+
+
+def test_M25_the_switch_is_off_outside_a_run_and_on_only_inside_one(gates):
+    assert rp._SUM_LITERAL.get() is False
+    token = _m25_on()
+    try:
+        assert rp._SUM_LITERAL.get() is True
+        assert rp._IO_CORNER_SWAP.get() is False and rp._STRADDLE_INBOX.get() is False   # M25 leaves the other switches alone
+        assert rp.sum_only_literal(rp.sum_only_edge("NO", "floor_box3")) == F("0.057826228915180425")
+        assert rp.sum_only_literal(rp.box_edge("NO", "min", F(9, 400), "")) is None      # a fixed-mass edge is not a floor
+    finally:
+        _m25_off(token)
+    assert rp._SUM_LITERAL.get() is False
+    assert rp.sum_only_literal(rp.sum_only_edge("NO", "floor_box3")) is None
+
+
+def test_M25_the_four_literals_are_the_binary64_floors_within_2e17_of_the_floor_and_the_gate_quotes_them(gates):
+    _, gate29 = gates
+    line = next(t for t in gate29["mutations_planned"] if t.startswith("M25 "))
+    sd = gate29["derived_expected"]["sum_only_floors_decimal"]
+    for (ordering, corner), text in M25_LITERAL.items():
+        kind = M25_KIND[corner]
+        edge = rp.sum_only_edge(ordering, kind)
+        assert repr(rp.edge_binary64(edge)) == text                          # the binary64 value of 0.0 + sqrt(a) + sqrt(b)
+        assert text in line                                                  # quoted by the gate's M25 line
+        assert rp.SUM_ONLY_LITERAL[(ordering, corner)] == F(text)
+        assert abs(F(text) - F(sd[ordering][kind]["F60"])) < F(2, 10 ** 17)   # within 2e-17 of the 60-place floor
+
+
+def test_M25_changes_exactly_the_thirteen_labels_and_the_twelve_freeze_fixtures_all_flip(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    base = _all_outcomes(gate29, th)
+    token = _m25_on()
+    try:
+        m25 = _all_outcomes(gate29, th)
+    finally:
+        _m25_off(token)
+    assert sorted(i for i in base if base[i] != m25[i]) == M25_FLIPS
+    assert len(M25_FLIPS) == 13
+    assert set(M25_FREEZE) <= set(M25_FLIPS)                                 # the gate's freeze fixtures all flip
+    assert {i: m25[i] for i in M25_FLIPS} == M25_NEW_LABEL
+
+
+def test_M25_fails_the_measured_kill_set_and_no_other_check_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M25")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M25_KILLS
+    for name in rp.KILL_CHECKS:
+        if name not in M25_KILLS:
+            assert fails[name] == [], name
+    assert sorted(line.split(":", 1)[0] for line in fails["T24"]) == ["I21", "I24", "I27", "I30"]
+    assert sorted(line.split(":", 1)[0] for line in fails["points"]) == ["B18", "B19", "B22", "B24", "B28"]
+    assert sorted(line.split(":", 1)[0] for line in fails["T32"]) == [
+        "IO box3 floor", "IO central floor", "NO box3 floor", "NO central floor"]
+    assert len(fails["T34"]) == 2
+    assert rp._SUM_LITERAL.get() is False         # run_checks resets the switch
+
+
+def test_M25_also_fails_T21_on_the_four_floors_which_stays_outside_KILL_CHECKS_as_under_M5_M6_and_M24(gates):
+    gate28, gate29 = gates
+    base_fails, _ = rp.run_checks(gate28, gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M25")
+    assert base_fails["T21"] == []
+    assert "T21" not in rp.KILL_CHECKS
+    assert sorted(line.split(":", 1)[0] for line in fails["T21"]) == [
+        "IO floor_box3", "IO floor_box3", "IO floor_central", "IO floor_central",
+        "NO floor_box3", "NO floor_box3", "NO floor_central", "NO floor_central"]
+
+
+def test_M25_leaves_the_fixed_mass_edges_the_T22_truncations_and_the_reported_record_unchanged(gates):
+    gate28, gate29 = gates
+    lightest = F(9, 400)                                                     # 0.0225 eV
+
+    def snapshot():
+        boxes = {}
+        for o in ("NO", "IO"):
+            for c in ("min", "max"):
+                e = rp.box_edge(o, c, lightest, "")
+                boxes[(o, c)] = (e.A, e.B)
+        floors = {(o, k): rp.floor_truncation(rp.sum_only_edge(o, k), 60) for o in ("NO", "IO")
+                  for k in ("floor_box3", "floor_central")}
+        return boxes, floors
+
+    base_boxes, base_floors = snapshot()
+    token = _m25_on()
+    try:
+        m25_boxes, m25_floors = snapshot()
+    finally:
+        _m25_off(token)
+    assert m25_boxes == base_boxes                                           # the fixed-mass edges are unchanged
+    assert m25_floors == base_floors                                         # the T22 truncations are unchanged
+    _, base = rp.run_checks(gate28, gate29)
+    _, under = rp.run_checks(gate28, gate29, "M25")
+    assert base["reported"] == under["reported"]                             # M30's reporting path is not touched
+
+
+def test_M25_moves_the_four_floor_edges_the_straddles_the_sum_only_floor_record_and_the_T34_rows_and_no_other_block(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    _, under = rp.run_checks(gate28, gate29, "M25")
+    assert sorted(k for k in set(base) | set(under) if base.get(k) != under.get(k)) == [
+        "edges", "subregions", "sum_only_floors", "t34_rows"]
+    assert sum(1 for a, b in zip(base["edges"], under["edges"]) if a != b) == 4   # the four floors, and no fixed-mass edge
+    straddles = base["subregions"]["straddles"]
+    assert sorted(i for i in straddles if straddles[i] != under["subregions"]["straddles"][i]) == ["I21", "I24", "I27", "I30"]
 
 
 # ---------------------------------------------------------------- M18, the fixed-lightest box-range checks removed (D100)
