@@ -3,6 +3,7 @@ D1	Gate frozen before any ladder run: design_gate.json at df515d6 and amendment 
 D2	Run cca96a23 on commit 2a815cb: ladder 1500 of 1500 CERTIFIED; controls C1-C5 match; overall PASS	p4_results.json, sha256 542a55df	RECORDED
 D3	Builder comparison at count level only; 3d6501b JSON has no per-polynomial verdicts	compare_p4_builder.py; 3d6501b g1_ig1/ig2_results_L200.json	RECORDED
 D4	Post-run edit: progress tag built from character codes; function and test renamed; printed bytes identical	cmp on four fixed progress objects; p4_core.py unchanged	RECORDED
-D5	Frozen gate keeps one banned-token occurrence in cost_estimate prose, left unedited	test_banned_token_only_in_the_frozen_gate_cost_note	DIRECTOR_DECISION
+D5	Frozen gate keeps one banned-token occurrence in cost_estimate prose, left unedited	test_banned_token_only_in_the_frozen_gate_cost_note; Director steer #1027	DECIDED_KEEP_UNEDITED
 D6	Scope: finite window l <= 200 only; R_tail, physical sign, m_IR and G2 not tested	gate not_covered list; report Honest Open Limits	OPEN
 D7	l = infinity at c1 = 28.0033 is refuted (cross-lab audit 5570d97; graded FAIL in 8471cb2); this PASS is finite-window only	5570d97 F-R1-01; 8471cb2 wave25_handoff.json G1_per_c1	RECORDED
+D8	Verification target for independent non-Claude checks: 611ad5b (code, results and gate); later commits change documentation only	Director steer #1027; git diff 611ad5b..HEAD touches only report.md and decisions.tsv	OPEN
