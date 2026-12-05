@@ -1,14 +1,20 @@
 {
   "schema": "wave25-e1a-crosscheck-design-gate-v2",
-  "revision": 3,
-  "status": "FROZEN_BEFORE_REVISION_3_OUTPUTS",
+  "revision": 4,
+  "status": "FROZEN_BEFORE_REVISION_4_OUTPUTS",
   "supersedes": {
-    "revision": 2,
-    "sha256": "01f113d92d3436898146e0eda7f19cecbf59e6f7a2d9a41afc4bb023b670dcf5",
-    "committed_with_outputs_in": "bdf821b",
-    "note": "Revision 2 was committed alone at 22e07c1, before any revision-2 output; its outputs are at bdf821b (run f514316c). Revision 3 changes labels and scope text only: every numeric input is unchanged. Revision 3 is committed alone, before any revision-3 output is generated."
+    "revision": 3,
+    "sha256": "0e5d8e280bb0521407e7b26fb24c17ebc80fd12191dd7112871df361197f09a7",
+    "committed_with_outputs_in": "107c4d6",
+    "note": "Revision 3 is not edited. Its outputs at 107c4d6 are the replay target of queued node bc7e3dc3, which has not run. Revision 4 is committed alone, before any revision-4 output, on child node 3b92daf1."
   },
   "earlier_revisions": [
+    {
+      "revision": 2,
+      "sha256": "01f113d92d3436898146e0eda7f19cecbf59e6f7a2d9a41afc4bb023b670dcf5",
+      "committed_with_outputs_in": "bdf821b",
+      "note": "Revision 2 was committed alone at 22e07c1, before any revision-2 output; its outputs are at bdf821b (run f514316c)."
+    },
     {
       "revision": 1,
       "sha256": "1246a587e38ffa0f84c0dea467e27e9e70be427fa1046153ede7f83bfadac28a",
@@ -16,13 +22,30 @@
       "note": "Revision 1 and its outputs were committed together, so its pre-generation freeze cannot be shown from git history."
     }
   ],
-  "revision_reason": "Revision 2 review (board #204 and #217) is superseded by these findings. Board #471 (krypton): arXiv:2203.02029v2 states no confidence level for its 20-year Hyper-K reach (full text read 2026-12-04), so the 90% CL statement does not cover it. survival_class accepted NaN, inf and negative lifetimes (reproduced 2026-12-04). Builder policy v1.1 (commit 3a04690) is unchanged.",
+  "revision_reason": "Cross-check against the builder gate (d6f2f64) and the corridor gate (e23c9f2). Revision 3 labelled tau equal to the Super-Kamiokande limit as HYPERK_10YR_FALSIFIABLE and tau equal to the 10-year Hyper-K sensitivity as BEYOND_HYPERK_10YR. The builder gate gives at_threshold_not_excluded at the limit; the corridor gate is silent there. Both gates give within_forecast_corridor for predictions at or below the sensitivity. The builder gate also defines closed-interval classes that revision 3 lacks. Revision 3's statement that its upper edge matched the corridor gate was wrong and is withdrawn.",
   "lane": "Lane E1a cross-check: independent verifier of the dimension-6 p -> e+ pi0 corridor (builder: swift-cobalt). It checks derivations. It does not validate the builder's corridor or the sourced numbers.",
   "question": "Under the physical dimension-6 scaling tau/B proportional to M_X^4 alpha_G^-2, which one-loop unification anchors change survival class relative to the inverted Pillar 4 form tau proportional to (38/alpha_G^-1)^2, and how does each class depend on the normalization?",
+  "builder_gate_pin": {
+    "path": "exploratory/wave25_E1a_dim6_gauge_proton/design_gate.json",
+    "branch": "research/wave25_E1a_dim6_gauge_proton_2026-12-04",
+    "commit": "d6f2f64",
+    "blob_sha256": "899817eb3065c8edc58caedf7003a09f23157e046e8a66a21f612589d682e93b",
+    "schema_version": "1.4",
+    "status_at_pin": "FROZEN_BEFORE_REPRODUCTION",
+    "freeze_date": "2026-12-04",
+    "used_for": "point boundary labels, closed-interval classes and the reachability controls in this gate"
+  },
+  "corridor_gate_pin": {
+    "path": "exploratory/wave25_E_proton_corridor/design_gate.json",
+    "commit": "e23c9f2",
+    "blob_sha256": "85100942bd78e5fe82268226cba9c3cd861f1dce926f97113a0b07fa4f805c8d",
+    "status_at_pin": "FROZEN_BEFORE_REPRODUCTION",
+    "used_for": "upper edge only: within_forecast_corridor means at or below the 10-year sensitivity. The corridor gate gives no class for tau equal to the Super-Kamiokande limit; this gate follows the builder there."
+  },
   "scope": {
     "channel": "p -> e+ pi0",
     "channel_convention": "tau/B = partial lifetime 1/Gamma(p -> e+ pi0); bounds at 90% CL for the Super-K lower bound and the 10-year Hyper-K candidate. The 20-year Hyper-K reach states no confidence level and is excluded from this statement.",
-    "classification_scope": "point predictions only. Closed prediction intervals and any threshold-straddling state are not covered by this revision.",
+    "classification_scope": "point predictions against the Super-Kamiokande limit and the 10-year Hyper-K sensitivity; closed prediction intervals against the Super-Kamiokande limit only. Intervals carry no Hyper-K reach label. The 20-year reach is a reference only.",
     "operator": "dimension-6 gauge-boson (X,Y) exchange at tree level",
     "excluded": [
       "dimension-5 triplet exchange",
@@ -101,8 +124,8 @@
   },
   "normalization_policy": {
     "tau_ref": "Sensitivity reference only. Absolute partial lifetimes are reported as conditional on tau_ref and are never a benchmark prediction.",
-    "builder_policy": "Builder gate v1.1 (commit 3a04690) forbids a universal tau_ref(M_X, alpha_GUT). A benchmark normalization must come from named Wilson-coefficient, running, flavor and lattice inputs, which this lane does not derive.",
-    "window_rule": "For each physical anchor, report the factors f of tau_ref over which the anchor is HYPERK_10YR_FALSIFIABLE: f in [tau_superK / tau_physical, tau_hyperK_10yr_candidate / tau_physical)."
+    "builder_policy": "Builder gate v1.4 (commit d6f2f64, pinned above) keeps the rule that forbids a universal tau_ref(M_X, alpha_GUT). Builder gate v1.1 (commit 3a04690), cited by revision 3 for attribution, is superseded by v1.4. A benchmark normalization must come from named Wilson-coefficient, running, flavor and lattice inputs, which this lane does not derive.",
+    "window_rule": "For each physical anchor, report the factors f of tau_ref over which the anchor is HYPERK_10YR_FALSIFIABLE: f in (tau_superK / tau_physical, tau_hyperK_10yr_candidate / tau_physical]. The lower end is open because tau equal to the limit is AT_THRESHOLD_NOT_EXCLUDED; the upper end is closed because the within band includes the sensitivity."
   },
   "normalization_free_outputs": [
     "one-loop meeting scale and alpha_G^-1 at each pairwise anchor",
@@ -119,19 +142,51 @@
   "decision_rules": {
     "scaling_physical": "tau = tau_ref * (M_X / M_ref)^4 * (alpha_G^-1 / alpha_ref^-1)^2 (from Gamma proportional to alpha_G^2 / M_X^4)",
     "scaling_inverted": "tau = tau_ref * (M_X / M_ref)^4 * (alpha_ref^-1 / alpha_G^-1)^2 (Pillar 4 form, compared only)",
-    "classes": {
-      "EXCLUDED_NOW": "tau < tau_superK",
-      "HYPERK_10YR_FALSIFIABLE": "tau_superK <= tau < tau_hyperK_10yr_candidate",
-      "BEYOND_HYPERK_10YR": "tau >= tau_hyperK_10yr_candidate"
+    "point_classes": {
+      "EXCLUDED_NOW": "tau < tau_superK, strict",
+      "AT_THRESHOLD_NOT_EXCLUDED": "tau = tau_superK exactly; the singleton interval [tau_superK, tau_superK], labelled as the builder's at_threshold_not_excluded",
+      "HYPERK_10YR_FALSIFIABLE": "tau_superK < tau <= tau_hyperK_10yr_candidate; forecast-testable within the 10-year reach, never a guaranteed exclusion; the builder's within_forecast_corridor, defined as at or below the sensitivity",
+      "BEYOND_HYPERK_10YR": "tau > tau_hyperK_10yr_candidate; the builder's beyond_reference_forecast"
     },
+    "interval_classes": {
+      "AT_THRESHOLD_NOT_EXCLUDED": "tau_min = tau_max = tau_superK; checked before the other interval rules",
+      "ALREADY_EXCLUDED": "tau_max < tau_superK; the builder's already_excluded, the full interval strictly below the limit",
+      "THRESHOLD_STRADDLING_UNRESOLVED": "tau_min < tau_superK <= tau_max; part of the envelope is excluded and part is allowed, so the verdict is unresolved",
+      "NOT_EXCLUDED_BY_CURRENT_LIMIT": "tau_min >= tau_superK, other than the singleton at the limit; a lower endpoint equal to the limit is included",
+      "reach": "No Hyper-K reach label is assigned to an interval. The builder gate defines none, and this revision does not invent one."
+    },
+    "interval_policy": "The builder's lifetime_interval_policy applies: a closed interval is classified with interval_classes, never from a central value. A point is classified with point_classes. A point equal to the Super-Kamiokande limit is the singleton interval and takes AT_THRESHOLD_NOT_EXCLUDED in both tables. No anchor in this revision supplies an interval. The normalization band is an assumed sensitivity parameter, not a prediction interval, and is not used as one.",
+    "validity": "Inputs must be finite, strictly positive floats, and tau_min <= tau_max for an interval. Non-finite, non-positive, boolean and non-numeric inputs are rejected, not classified.",
+    "comparison": "Exact float64 comparison against the float64 values of the frozen limits, with no tolerance.",
     "robust": "a class is ROBUST when it is identical at tau / normalization_band_factor and at tau * normalization_band_factor",
     "triple_tolerance_alpha_inv": 1.0,
     "triple_status": "WITHIN_TOLERANCE when the third coupling, run to the meeting scale, differs from alpha_G^-1 by less than triple_tolerance_alpha_inv; otherwise OUTSIDE_TOLERANCE. WITHIN_TOLERANCE is a pairwise-anchor condition only. It is not an exact triple meeting and not a GUT claim."
   },
+  "reachability_controls": {
+    "source": "Builder gate d6f2f64, reachability_control: three point controls and five interval controls. The 2.4e34 and 7.8e34 point rows are boundary cases implied by the point rules, not builder fixtures; they are marked implied.",
+    "points": [
+      {"tau_years": 1.0e34, "expected": "EXCLUDED_NOW", "provenance": "builder control"},
+      {"tau_years": 5.0e34, "expected": "HYPERK_10YR_FALSIFIABLE", "provenance": "builder control"},
+      {"tau_years": 2.0e35, "expected": "BEYOND_HYPERK_10YR", "provenance": "builder control"},
+      {"tau_years": 2.4e34, "expected": "AT_THRESHOLD_NOT_EXCLUDED", "provenance": "implied: the singleton of the builder interval control [2.4e34, 2.4e34]"},
+      {"tau_years": 7.8e34, "expected": "HYPERK_10YR_FALSIFIABLE", "provenance": "implied: the builder's at-or-below rule; not a builder fixture"}
+    ],
+    "intervals": [
+      {"interval_years": [1.0e34, 1.5e34], "expected": "ALREADY_EXCLUDED", "provenance": "builder control"},
+      {"interval_years": [2.3e34, 2.5e34], "expected": "THRESHOLD_STRADDLING_UNRESOLVED", "provenance": "builder control"},
+      {"interval_years": [2.4e34, 2.4e34], "expected": "AT_THRESHOLD_NOT_EXCLUDED", "provenance": "builder control"},
+      {"interval_years": [2.4e34, 3.0e34], "expected": "NOT_EXCLUDED_BY_CURRENT_LIMIT", "provenance": "builder control"},
+      {"interval_years": [3.0e34, 3.5e34], "expected": "NOT_EXCLUDED_BY_CURRENT_LIMIT", "provenance": "builder control"}
+    ]
+  },
   "class_vocabulary_map": {
     "EXCLUDED_NOW": "already_excluded",
+    "AT_THRESHOLD_NOT_EXCLUDED": "at_threshold_not_excluded",
     "HYPERK_10YR_FALSIFIABLE": "within_forecast_corridor",
     "BEYOND_HYPERK_10YR": "beyond_reference_forecast (10-year scenario; the 20-year scenario is 1e35 yr)",
+    "ALREADY_EXCLUDED": "already_excluded (interval)",
+    "THRESHOLD_STRADDLING_UNRESOLVED": "threshold_straddling_unresolved",
+    "NOT_EXCLUDED_BY_CURRENT_LIMIT": "not_excluded_by_current_limit",
     "incomplete": "not assigned by this lane: the vacuum, the M_X/M_U relation, Wilson coefficients, running and lattice inputs are absent"
   },
   "flags": {
@@ -139,12 +194,24 @@
     "FLAG_NORMALIZATION": "an anchor whose class is not ROBUST across the band"
   },
   "outputs": ["verification.json", "decisions.tsv", "report.md"],
+  "guardrails": {
+    "remote_spend_usd": 0,
+    "no_gpu": true,
+    "no_paper_folder_edits": true,
+    "no_runs_until_this_gate_is_committed": true,
+    "no_git_push_or_pull_request": true
+  },
   "kill_criteria": [
     "If the physical and inverted scalings agree on every anchor class, the scaling finding has no verdict impact; it is still recorded.",
     "If an input cannot be traced to a source, its verdict is reported as HOLD and never as PASS.",
     "If an anchor is reported as an exact triple meeting or a GUT result, this lane rejects the claim.",
     "If an absolute partial lifetime is reported without its tau_ref condition, this lane rejects the claim.",
     "If the 20-year Hyper-K reach is compared with a 90% CL bound as if like-for-like, this lane rejects the comparison.",
-    "If a lifetime is non-finite or non-positive, this lane rejects the input instead of classifying it."
-  ]
+    "If a lifetime is non-finite or non-positive, this lane rejects the input instead of classifying it.",
+    "If a reachability control is not reproduced exactly (3 builder points, 2 implied points, 5 builder intervals), the revision fails and the mismatch is recorded, not aligned silently.",
+    "If a point equal to the Super-Kamiokande limit is labelled HYPERK_10YR_FALSIFIABLE, or a point equal to the 10-year sensitivity is labelled BEYOND_HYPERK_10YR, the revision fails.",
+    "If an interval carries a Hyper-K reach label, the revision fails: the builder gate defines none.",
+    "If the builder or corridor gate changes from its pinned sha256, this gate is superseded by a new revision; the replay does not read those files."
+  ],
+  "freeze_note": "Revision 4 changes the boundary labels for points and adds the closed-interval classes. Every numeric input is identical to revision 3. Revision 4 is committed alone, before any revision-4 output. Revision 3's claim of upper-edge consistency with the corridor gate is withdrawn here."
 }
