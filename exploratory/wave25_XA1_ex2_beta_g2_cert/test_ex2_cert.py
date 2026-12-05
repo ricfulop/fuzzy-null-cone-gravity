@@ -214,15 +214,18 @@ def test_krypton_3552_result_to_verdict_binding_regressions() -> None:
     }
 
     # Control: untouched artifacts pass strict binding
-    _validate_e2_binding(e2)
+    _validate_e2_binding(gate, e2)
     _validate_e3_deterministic_replay(gate, e2, e3, loaded_inputs)
 
     # Finding #1 (@krypton #3552): zeroing E3 primary conservative N_SM_max in BOTH headline and nested
     # with summary_flags left True MUST fail closed!
     e3_zero = copy.deepcopy(e3)
     g3p = e3_zero["scales"]["M_eq_me_primary"]["g3_certified_pi2"]
+    d_zero = {"man": "0", "exp": 0, "direction": "up", "float_outward": 0.0}
     g3p["N_SM_max_conservative_upper"] = 0.0
+    g3p["N_SM_max_conservative_upper_dyadic"] = d_zero
     g3p["species_bounds"]["conservative_g2_total_beta_lo"]["N_SM_max_upper"] = 0.0
+    g3p["species_bounds"]["conservative_g2_total_beta_lo"]["N_SM_max_upper_dyadic"] = d_zero
     with pytest.raises(ValueError, match="Deterministic replay mismatch"):
         _validate_e3_deterministic_replay(gate, e2, e3_zero, loaded_inputs)
 
@@ -230,10 +233,222 @@ def test_krypton_3552_result_to_verdict_binding_regressions() -> None:
     e2_str = copy.deepcopy(e2)
     e2_str["rays"]["pi/2"]["t3_ig1_certified"] = "false"
     with pytest.raises(ValueError, match="Expected native bool"):
-        _validate_e2_binding(e2_str)
+        _validate_e2_binding(gate, e2_str)
 
     # Also test string "false" inside nested T3 block:
     e2_str2 = copy.deepcopy(e2)
     e2_str2["rays"]["pi/2"]["T3"]["ig1"]["certified"] = "false"
     with pytest.raises(ValueError, match="Expected native bool"):
-        _validate_e2_binding(e2_str2)
+        _validate_e2_binding(gate, e2_str2)
+
+
+def _dyadic_from_scaled_float(val: float, direction: str) -> dict[str, Any]:
+    """Construct a valid directed dyadic dict from an exact binary64 float for tamper-control tests."""
+    from fractions import Fraction as Q
+
+    if val == 0.0:
+        return {"man": "0", "exp": 0, "direction": direction, "float_outward": 0.0}
+    m, e = math.frexp(val)
+    man = int(round(m * (1 << 53)))
+    exp = e - 53
+    q = Q(man) * (Q(2) ** exp) if exp >= 0 else Q(man, 1 << (-exp))
+    f = float(q)
+    if direction == "up":
+        while Q(f) < q or Q(repr(f)) < q:
+            f = math.nextafter(f, math.inf)
+    else:
+        while Q(f) > q or Q(repr(f)) > q:
+            f = math.nextafter(f, -math.inf)
+    return {"man": str(man), "exp": exp, "direction": direction, "float_outward": f}
+
+
+def test_d07_f01_f02_f07_remediated_constants_and_handoff_exports() -> None:
+    """Verify D07 fixes F01/F02 (true channel-ODE LG constants, K_tot << 185), F07 (Bug #2 >> print rounding), & handoff exports."""
+    e1 = strict_json_load(RESULTS / "e1_table2_audit.json")
+    e2 = strict_json_load(RESULTS / "e2_allspin_certification.json")
+    handoff = strict_json_load(HERE / "wave25_handoff.json")
+
+    # F07: Bug #2 psi4 drift strictly exceeds verbatim print-rounding bound by 11.6x - 841.4x on all 5/5 rays
+    ratios = [e1["rays"][r]["bug2_psi4_rounding"]["psi4_over_print_rounding_bound"] for r in REQUIRED_RAYS]
+    assert all(e1["rays"][r]["bug2_psi4_rounding"]["exceeds_print_rounding_bound"] is True for r in REQUIRED_RAYS)
+    assert min(ratios) > 11.6 and max(ratios) > 840.0
+
+    # F01 & F02: True M_r_over_u_ub >= exact r/u(0) (7/240, 3367/240) and K_tot_ub <= 28.0 << 185 across all 10 channels
+    for r in REQUIRED_RAYS:
+        k1 = e2["rays"][r]["T3"]["ig1"]["K4_and_growth"]
+        k2 = e2["rays"][r]["T3"]["ig2"]["K4_and_growth"]
+        assert k1["M_r_over_u_ub"] >= 7.0 / 240.0 and k1["M_r_over_u_ub"] < 0.035
+        assert k2["M_r_over_u_ub"] >= 3367.0 / 240.0 and k2["M_r_over_u_ub"] < 16.3
+        assert 0.0 < k1["K_tot_ub"] < 28.0 and 0.0 < k2["K_tot_ub"] < 28.0
+
+    # F03 & F06: Handoff explicitly exposes C_J1, exact partition endpoints, per-channel K_tot & components, and dyadics
+    hm = handoff["headline_metrics"]
+    assert hm["e2_certified_C_J1_ub"] > 0.8384
+    assert hm["e2_partition"] == {
+        "L_cut": 200,
+        "ell_min": {"ig1": 202, "ig2": 201},
+        "ell_parity": {"ig1": "even", "ig2": "all"},
+        "x0_t2_t3_split": "1/10",
+        "t3_b_bands": [[0, 18], [18, 500], [500, "inf"]],
+        "B_cut": 500,
+    }
+    for r in REQUIRED_RAYS:
+        for ch in ("ig1", "ig2"):
+            tc = hm["e2_rays"][r]["t3_channels"][ch]
+            assert tc["K_tot_ub"] < tc["K_tot_margin_lb"]
+            assert tc["K_tot_ub"] >= tc["K_LG_ub"] + tc["K_Phi_ub"] + tc["K_Psi_ub"] - 1e-12
+
+
+def test_d07_f03_f05_f06_all_audit_tamper_controls_rejected() -> None:
+    """Live regression tests closing ALL 15 @cipher b41d2f50 & peer tamper controls (#5404/#5426/#5437/#5440/#5447/#5456/#5462/P5b/#3625)."""
+    from reproduce import _validate_e2_binding, _validate_e3_deterministic_replay
+
+    gate = strict_json_load(HERE / "design_gate.json")
+    e2 = strict_json_load(RESULTS / "e2_allspin_certification.json")
+    e3 = strict_json_load(RESULTS / "e3_g3_sm_upgrade.json")
+    loaded_inputs = {
+        fname: strict_json_load(HERE / "inputs" / fname)
+        for fname in gate["pinned_sm_inputs"]
+    }
+
+    # 1. P5b: certified_C_J1_ub = 0.1
+    m = copy.deepcopy(e2)
+    d01 = _dyadic_from_scaled_float(0.1, "up")
+    m["certified_C_J1_ub"] = d01["float_outward"]
+    m["certified_C_J1_ub_dyadic"] = d01
+    with pytest.raises(ValueError, match="certified_C_J1_ub"):
+        _validate_e2_binding(gate, m)
+
+    # 2. #5426(a): K_tot_ub = 0
+    m = copy.deepcopy(e2)
+    d0 = _dyadic_from_scaled_float(0.0, "up")
+    m["rays"]["pi/2"]["T3"]["ig1"]["K4_and_growth"]["K_tot_ub"] = 0.0
+    m["rays"]["pi/2"]["T3"]["ig1"]["K4_and_growth"]["K_tot_ub_dyadic"] = d0
+    with pytest.raises(ValueError, match="K_tot_ub"):
+        _validate_e2_binding(gate, m)
+
+    # 3. #5426(b): K4_and_growth deleted
+    m = copy.deepcopy(e2)
+    del m["rays"]["pi/2"]["T3"]["ig1"]["K4_and_growth"]
+    with pytest.raises(ValueError, match="missing K4_and_growth"):
+        _validate_e2_binding(gate, m)
+
+    # 4. K_tot_ub >= available margin at B_cut
+    m = copy.deepcopy(e2)
+    dbig = _dyadic_from_scaled_float(1e9, "up")
+    m["rays"]["pi/2"]["T3"]["ig1"]["K4_and_growth"]["K_tot_ub"] = dbig["float_outward"]
+    m["rays"]["pi/2"]["T3"]["ig1"]["K4_and_growth"]["K_tot_ub_dyadic"] = dbig
+    with pytest.raises(ValueError, match="available margin"):
+        _validate_e2_binding(gate, m)
+
+    # 5. #5440: B_cut 500 -> 501 in tail_ge_Bcut
+    m = copy.deepcopy(e2)
+    m["rays"]["pi/2"]["T3"]["ig1"]["tail_ge_Bcut"]["B_cut"] = 501
+    with pytest.raises(ValueError, match="B_cut join mismatch"):
+        _validate_e2_binding(gate, m)
+
+    # 6. #5456(a): B_cut 500 -> 1000 in tail_ge_Bcut
+    m = copy.deepcopy(e2)
+    m["rays"]["pi/2"]["T3"]["ig1"]["tail_ge_Bcut"]["B_cut"] = 1000
+    with pytest.raises(ValueError, match="B_cut join mismatch"):
+        _validate_e2_binding(gate, m)
+
+    # 7. #5456(b): simultaneous B_cut = b_hi = 1000 across all channels without recomputing tail formula
+    m = copy.deepcopy(e2)
+    for r in REQUIRED_RAYS:
+        for ch in ("ig1", "ig2"):
+            m["rays"][r]["T3"][ch]["B_cut"] = 1000
+            m["rays"][r]["T3"][ch]["finite_18_Bcut"]["b_hi"] = 1000
+            m["rays"][r]["T3"][ch]["tail_ge_Bcut"]["B_cut"] = 1000
+    with pytest.raises(ValueError, match="drifted from B_cut=1000"):
+        _validate_e2_binding(gate, m)
+
+    # 8. #5447: x0 1/10 -> 1/5
+    m = copy.deepcopy(e2)
+    m["rays"]["pi/2"]["T2"]["x0_ig1"] = "1/5"
+    with pytest.raises(ValueError, match="x0 split mismatch"):
+        _validate_e2_binding(gate, m)
+    m = copy.deepcopy(e2)
+    m["rays"]["pi/2"]["T3"]["ig1"]["x0"] = "1/5"
+    with pytest.raises(ValueError, match="mismatches T2 x0"):
+        _validate_e2_binding(gate, m)
+
+    # 9 & 10. #5462: L_cut 200 -> 199 or True
+    m = copy.deepcopy(e2)
+    m["L_cut"] = 199
+    with pytest.raises(ValueError, match="L_cut"):
+        _validate_e2_binding(gate, m)
+    m = copy.deepcopy(e2)
+    m["L_cut"] = True
+    with pytest.raises(ValueError, match="Expected native int"):
+        _validate_e2_binding(gate, m)
+
+    # 11. P5b: tail_ge_Bcut.c0_eff_quadratic_lb * 10 on pi
+    m = copy.deepcopy(e2)
+    tl = m["rays"]["pi"]["T3"]["ig1"]["tail_ge_Bcut"]
+    d10 = _dyadic_from_scaled_float(tl["c0_eff_quadratic_lb"] * 10.0, "down")
+    tl["c0_eff_quadratic_lb"] = d10["float_outward"]
+    tl["c0_eff_quadratic_lb_dyadic"] = d10
+    with pytest.raises(ValueError, match="c0_eff_quadratic_lb"):
+        _validate_e2_binding(gate, m)
+
+    # 12. F05: E3 c0_eff_quadratic_lb_from_e2 decoupled from E2
+    m3 = copy.deepcopy(e3)
+    c_pi = m3["g1c_ir_cutoffs_H0_over_me"]["pi"]["channels"]["ig1"]
+    d10 = _dyadic_from_scaled_float(c_pi["c0_eff_quadratic_lb_from_e2"] * 10.0, "down")
+    c_pi["c0_eff_quadratic_lb_from_e2"] = d10["float_outward"]
+    c_pi["c0_eff_quadratic_lb_from_e2_dyadic"] = d10
+    with pytest.raises(ValueError, match="mismatches E2 tail floor"):
+        _validate_e3_deterministic_replay(gate, e2, m3, loaded_inputs)
+
+    # 13. #5404: doubling pi b_hmrv_max_lb & nu_all_x_ceiling_lb
+    m3 = copy.deepcopy(e3)
+    ir_pi = m3["g1c_ir_cutoffs_H0_over_me"]["pi"]
+    for ch in ("ig1", "ig2"):
+        c = ir_pi["channels"][ch]
+        d_bh = _dyadic_from_scaled_float(c["b_hmrv_max_lb"] * 2.0, "down")
+        d_nu = _dyadic_from_scaled_float(c["nu_all_x_ceiling_lb"] * 2.0, "down")
+        c["b_hmrv_max_lb"], c["b_hmrv_max_lb_dyadic"] = d_bh["float_outward"], d_bh
+        c["nu_all_x_ceiling_lb"], c["nu_all_x_ceiling_lb_dyadic"] = d_nu["float_outward"], d_nu
+    with pytest.raises(ValueError, match="b_hmrv_max_lb.*exceeds rho"):
+        _validate_e3_deterministic_replay(gate, e2, m3, loaded_inputs)
+
+    # 14a. #5437(a): doubling pi b_tilde_max_lb (along with b_hmrv & nu) caught immediately by exact I_0 replay!
+    m3 = copy.deepcopy(e3)
+    c = m3["g1c_ir_cutoffs_H0_over_me"]["pi"]["channels"]["ig1"]
+    d_bt = _dyadic_from_scaled_float(c["b_tilde_max_lb"] * 2.0, "down")
+    d_bh = _dyadic_from_scaled_float(c["b_hmrv_max_lb"] * 2.0, "down")
+    d_nu = _dyadic_from_scaled_float(c["nu_all_x_ceiling_lb"] * 2.0, "down")
+    c["b_tilde_max_lb"], c["b_tilde_max_lb_dyadic"] = d_bt["float_outward"], d_bt
+    c["b_hmrv_max_lb"], c["b_hmrv_max_lb_dyadic"] = d_bh["float_outward"], d_bh
+    c["nu_all_x_ceiling_lb"], c["nu_all_x_ceiling_lb_dyadic"] = d_nu["float_outward"], d_nu
+    with pytest.raises(ValueError, match="i0_term_at_b_tilde_max_ub below exact bound"):
+        _validate_e3_deterministic_replay(gate, e2, m3, loaded_inputs)
+
+    # 14b. #5437(b): even if an attacker ALSO recomputes i0_term, delta_IR_total, and floor at 2*b_tilde,
+    # the IR truncation inequality delta_IR < c0_eff / (2*b_tilde)^3 fails closed!
+    m3 = copy.deepcopy(e3)
+    c = m3["g1c_ir_cutoffs_H0_over_me"]["pi"]["channels"]["ig1"]
+    d_bt = _dyadic_from_scaled_float(c["b_tilde_max_lb"] * 2.0, "down")
+    d_bh = _dyadic_from_scaled_float(c["b_hmrv_max_lb"] * 2.0, "down")
+    d_nu = _dyadic_from_scaled_float(c["nu_all_x_ceiling_lb"] * 2.0, "down")
+    d_i0 = _dyadic_from_scaled_float(c["i0_term_at_b_tilde_max_ub"] * 20.0, "up")
+    d_dt = _dyadic_from_scaled_float(c["delta_IR_graviton_ub"] + d_i0["float_outward"], "up")
+    d_fl = _dyadic_from_scaled_float(c["certified_floor_at_b_tilde_max_lb"] / 9.0, "down")
+    c["b_tilde_max_lb"], c["b_tilde_max_lb_dyadic"] = d_bt["float_outward"], d_bt
+    c["b_hmrv_max_lb"], c["b_hmrv_max_lb_dyadic"] = d_bh["float_outward"], d_bh
+    c["nu_all_x_ceiling_lb"], c["nu_all_x_ceiling_lb_dyadic"] = d_nu["float_outward"], d_nu
+    c["i0_term_at_b_tilde_max_ub"], c["i0_term_at_b_tilde_max_ub_dyadic"] = d_i0["float_outward"], d_i0
+    c["delta_IR_total_at_b_tilde_max_ub"], c["delta_IR_total_at_b_tilde_max_ub_dyadic"] = d_dt["float_outward"], d_dt
+    c["certified_floor_at_b_tilde_max_lb"], c["certified_floor_at_b_tilde_max_lb_dyadic"] = d_fl["float_outward"], d_fl
+    with pytest.raises(ValueError, match="IR truncation inequality violated"):
+        _validate_e3_deterministic_replay(gate, e2, m3, loaded_inputs)
+
+    # 15. F06 / #3579 / #3625: 1-ULP inward-rounded float_outward rejected immediately!
+    m = copy.deepcopy(e2)
+    tl2 = m["rays"]["pi/2"]["T3"]["ig2"]["tail_ge_Bcut"]
+    f_inward = math.nextafter(tl2["c0_eff_quadratic_lb"], math.inf)
+    tl2["c0_eff_quadratic_lb"] = f_inward
+    tl2["c0_eff_quadratic_lb_dyadic"]["float_outward"] = f_inward
+    with pytest.raises(ValueError, match="Inward-rounded lower float_outward"):
+        _validate_e2_binding(gate, m)

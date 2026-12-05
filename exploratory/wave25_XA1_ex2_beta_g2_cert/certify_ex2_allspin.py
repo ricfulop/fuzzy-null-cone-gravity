@@ -47,6 +47,57 @@ def _arb_q(q: Q) -> arb:
     return arb(fmpq(q.numerator, q.denominator))
 
 
+def _dyadic_to_fraction(man: int, exp: int) -> Q:
+    if exp >= 0:
+        return Q(man) * (Q(2) ** exp)
+    return Q(man, 1 << (-exp))
+
+
+def _outward_float_from_fraction(q: Q, direction: str) -> float:
+    """Return IEEE-754 float f such that BOTH Fraction(f) AND Fraction(repr(f)) lie outward of q."""
+    f = float(q)
+    if not math.isfinite(f):
+        raise ValueError(f"Non-finite outward float for {q}")
+    if direction == "up":
+        while Q(f) < q or Q(repr(f)) < q:
+            f = math.nextafter(f, math.inf)
+    elif direction == "down":
+        while Q(f) > q or Q(repr(f)) > q:
+            f = math.nextafter(f, -math.inf)
+    else:
+        raise ValueError(f"Unknown direction {direction!r}")
+    return f
+
+
+def _arb_to_dyadic(x: arb, direction: str) -> dict[str, Any]:
+    """Export lossless exact directed dyadic from an Arb enclosure (closes F06 / #3579 / #3625)."""
+    if direction == "up":
+        ep = x.upper()
+    elif direction == "down":
+        ep = x.lower()
+    else:
+        raise ValueError(f"Unknown direction {direction!r}")
+    assert ep.rad() == arb(0), f"Non-zero endpoint radius: {ep}"
+    if ep == arb(0):
+        man, exp = 0, 0
+    else:
+        m_f, e_f = ep.man_exp()
+        man, exp = int(m_f), int(e_f)
+    q = _dyadic_to_fraction(man, exp)
+    ep_check = arb(fmpq(q.numerator, q.denominator))
+    if direction == "up":
+        assert ep_check >= x.upper(), f"Dyadic upper check failed: {ep_check} < {x.upper()}"
+    else:
+        assert ep_check <= x.lower(), f"Dyadic lower check failed: {ep_check} > {x.lower()}"
+    f_out = _outward_float_from_fraction(q, direction)
+    return {
+        "man": str(man),
+        "exp": exp,
+        "direction": direction,
+        "float_outward": f_out,
+    }
+
+
 def _mp_q(q: Q) -> mp.mpf:
     return mp.mpf(q.numerator) / mp.mpf(q.denominator)
 
@@ -365,34 +416,55 @@ def _bernoulli_even(n_max: int) -> list[Q]:
     return B
 
 
-def _make_Q_series_coeffs(s_idx: int, n_terms: int = 18) -> list[Q]:
+def _make_Q_series_coeffs(s_idx: int, n_terms: int = 24) -> list[Q]:
+    """Exact channel-ODE Liouville-Green antiderivative series Q_s(u)/u = (1/u) int_0^u q_s(v) dv.
+
+    ODE: w_s'' + (1/u) w_s' + (nu^2 + q_s(u)) w_s = 0 with a_k = (-1)^{k-1} 2^{2k} B_{2k}/(2k)! = 2*zeta(2k)/pi^{2k} > 0:
+      - s = 1 (Legendre): q_1(u) = (1/4)(csc^2 u - u^{-2}) = (1/4) sum_{k>=1} (2k-1) a_k u^{2k-2}
+      - s = 2 (Jacobi (0,4)): q_2(u) = q_1(u) - 4 sec^2(u/2) = (1/4) sum_{k>=1} (2k-1) (64/4^k - 63) a_k u^{2k-2}
+    Integrating term-by-term gives Q_s(u)/u = sum_{m>=0} c_{s,m} u^{2m} with c_{s,m} = q_{s,m}/(2m+1):
+      - c_{1,0} = +1/12, c_{1,1} = +1/180;  c_{2,0} = -47/12, c_{2,1} = -59/180 (fixes F01!).
+    """
     B = _bernoulli_even(n_terms + 2)
     out = []
     for m in range(n_terms):
         k = m + 1
         fact2k = Q(math.factorial(2 * k))
-        a_m = Q(((-1) ** (k - 1)) * (2 ** (2 * k))) * B[2 * k] / fact2k
+        a_k = Q(((-1) ** (k - 1)) * (2 ** (2 * k))) * B[2 * k] / fact2k
         if s_idx == 1:
-            q_m = a_m / Q(4)
+            q_m = Q(2 * k - 1) * a_k / Q(4)
         else:
-            q_m = (Q(1) - Q(64) / Q(2 ** (2 * k))) * a_m / Q(4)
-        out.append(-q_m / Q(2 * m + 1))
+            q_m = Q(2 * k - 1) * (Q(64) / Q(4 ** k) - Q(63)) * a_k / Q(4)
+        out.append(q_m / Q(2 * m + 1))
     return out
 
 
-_Q1_COEFFS_Q = _make_Q_series_coeffs(1, 18)
-_Q2_COEFFS_Q = _make_Q_series_coeffs(2, 18)
+_N_Q_SERIES = 24
+_Q1_COEFFS_Q = _make_Q_series_coeffs(1, _N_Q_SERIES)
+_Q2_COEFFS_Q = _make_Q_series_coeffs(2, _N_Q_SERIES)
+assert _Q1_COEFFS_Q[0] == Q(1, 12) and _Q1_COEFFS_Q[1] == Q(1, 180)
+assert _Q2_COEFFS_Q[0] == Q(-47, 12) and _Q2_COEFFS_Q[1] == Q(-59, 180)
 _Q1_COEFFS_A = [_arb_q(v) for v in _Q1_COEFFS_Q]
 _Q2_COEFFS_A = [_arb_q(v) for v in _Q2_COEFFS_Q]
 
 
 def _Q_jet(u2: Jet2D, s_idx: int) -> Jet2D:
+    """2D Taylor jet of Q_s(u)/u in z = u^2 on 0 <= z <= 1 with exact geometric-sum tail majorant.
+
+    Uses a_k = 2*zeta(2k)/pi^{2k} <= 4/pi^{2k} for all k >= 1 (I05 / @basalt #5168), so
+    |c_{s,m}| <= (pref_s/4)*(4/pi^{2m+2}) = pref_s / pi^{2m+2} (pref_1 = 1, pref_2 = 63).
+    """
+    assert abs(u2.c[0][0]).upper() <= arb(1), f"_Q_jet domain violation: {u2.c[0][0]}"
     coeffs = _Q1_COEFFS_A if s_idx == 1 else _Q2_COEFFS_A
     pref = arb(1) if s_idx == 1 else arb(63)
     pi2 = arb.pi() ** 2
-    N = 18
-    # |c_m| <= 2 * pref / (pi^{2m+2}), on 0 <= u2 <= 1, tail bounded conservatively:
-    tails = [arb(math.comb(N, m)) * arb(2) * pref / (pi2 ** (N + 1)) * arb(4) for m in range(5)]
+    N = _N_Q_SERIES
+    r = arb(1) / pi2
+    tails = []
+    for m in range(5):
+        rho_m = arb(N + 1) / arb(N + 1 - m) * r
+        assert rho_m.upper() < arb(1)
+        tails.append((pref / pi2 * arb(math.comb(N, m)) * (r ** N) / (arb(1) - rho_m)).upper())
     return _eval_even_series_jet(u2, coeffs, tails)
 
 
@@ -661,7 +733,7 @@ def _arb_int_poly_div_1pxp2(poly_q: list[Q], x: arb) -> arb:
     return tot
 
 
-def _arb_certify_poly_pos_on_01(P_arb: arb_poly, smooth_fn=None, smooth_dfn=None, max_depth: int = 22) -> tuple[bool, float, int]:
+def _arb_certify_poly_pos_on_01(P_arb: arb_poly, smooth_fn=None, smooth_dfn=None, max_depth: int = 22) -> tuple[bool, arb, int]:
     """Certify P_arb(x) [+ smooth_fn(x)] > 0 for ALL x in [0, 1] using C-level FLINT Taylor-shift enclosure!
 
     On each interval [a, b] with midpoint m and radius r, Q(h) = P_arb(m + h) = P_arb(arb_poly([m, 1])) cancels
@@ -693,10 +765,10 @@ def _arb_certify_poly_pos_on_01(P_arb: arb_poly, smooth_fn=None, smooth_dfn=None
                 min_lb = lb
             continue
         if depth >= max_depth:
-            return False, float(lb), panels
+            return False, lb, panels
         stack.append((mid, b, depth + 1))
         stack.append((a, mid, depth + 1))
-    return True, float(min_lb), panels
+    return True, min_lb, panels
 
 
 def certify_R_low_for_ray(
@@ -716,7 +788,7 @@ def certify_R_low_for_ray(
         psi_moms = [sum(phi0[i] / Q(i + 2 * k + 1) for i in range(len(phi0))) for k in range(L_cut + 3)]
 
         # --- Channel 1 (even l = 0, 2, 4, ..., L_cut): EXACT polynomial in x! ---
-        ig1_min_lb = float(_arb_q(ray["mu0_q"]).lower())
+        ig1_min_lb = _arb_q(ray["mu0_q"]).lower()
         ig1_all_ok = bool(ray["mu0_q"] > 0)
         ig1_panels = 0
         for l in range(2, L_cut + 1, 2):
@@ -812,7 +884,7 @@ def certify_R_low_for_ray(
         M_ddA = (arb(2) * _int_pk_abs(poly_A, 4)).upper()
         M_ddB = (arb(2) * _int_pk_abs(poly_B, 4)).upper()
 
-        ig2_min_lb = 1e9
+        ig2_min_lb = arb("1e9")
         ig2_all_ok = True
         ig2_panels = 0
         one = arb(1)
@@ -880,16 +952,22 @@ def certify_R_low_for_ray(
             if not l_ok:
                 ig2_all_ok = False
                 break
-            if float(l_min_lb) < ig2_min_lb:
-                ig2_min_lb = float(l_min_lb)
+            if l_min_lb < ig2_min_lb:
+                ig2_min_lb = l_min_lb
 
+        ig1_min_d = _arb_to_dyadic(ig1_min_lb, "down")
+        ig2_min_d = _arb_to_dyadic(ig2_min_lb, "down")
         return {
             "L_cut": L_cut,
+            "ig1_ell_max_even": L_cut,
+            "ig2_ell_max": L_cut,
             "ig1_certified": ig1_all_ok,
-            "ig1_min_lb": ig1_min_lb,
+            "ig1_min_lb": ig1_min_d["float_outward"],
+            "ig1_min_lb_dyadic": ig1_min_d,
             "ig1_panels_total": ig1_panels,
             "ig2_certified": ig2_all_ok,
-            "ig2_min_lb": ig2_min_lb,
+            "ig2_min_lb": ig2_min_d["float_outward"],
+            "ig2_min_lb_dyadic": ig2_min_d,
             "ig2_panels_total": ig2_panels,
         }
     finally:
@@ -1113,14 +1191,24 @@ def certify_T2_for_ray(
                 ig2_min_margin = margin
 
     t2_ig2_ok = bool(ig2_min_M2_over_x3 > arb(0) and ig2_min_margin > arb(0))
+    ig1_m1_d = _arb_to_dyadic(ig1_min_M1_over_x3, "down")
+    ig1_mg_d = _arb_to_dyadic(ig1_min_margin, "down")
+    ig2_m2_d = _arb_to_dyadic(ig2_min_M2_over_x3, "down")
+    ig2_mg_d = _arb_to_dyadic(ig2_min_margin, "down")
     return {
+        "ell_min_ig1": ell_min_ig1,
+        "ell_min_ig2": ell_min_ig2,
         "x0_ig1": str(x0_ig1),
         "x0_ig2": str(x0_ig2),
-        "ig1_min_M1_over_x3_lb": float(ig1_min_M1_over_x3),
-        "ig1_min_margin_on_x0_to_1": float(ig1_min_margin),
+        "ig1_min_M1_over_x3_lb": ig1_m1_d["float_outward"],
+        "ig1_min_M1_over_x3_lb_dyadic": ig1_m1_d,
+        "ig1_min_margin_on_x0_to_1": ig1_mg_d["float_outward"],
+        "ig1_min_margin_on_x0_to_1_dyadic": ig1_mg_d,
         "t2_ig1_certified": t2_ig1_ok,
-        "ig2_min_M2_over_x3_lb": float(ig2_min_M2_over_x3),
-        "ig2_min_margin_on_x0_to_1": float(ig2_min_margin),
+        "ig2_min_M2_over_x3_lb": ig2_m2_d["float_outward"],
+        "ig2_min_M2_over_x3_lb_dyadic": ig2_m2_d,
+        "ig2_min_margin_on_x0_to_1": ig2_mg_d["float_outward"],
+        "ig2_min_margin_on_x0_to_1_dyadic": ig2_mg_d,
         "t2_ig2_certified": t2_ig2_ok,
     }
 
@@ -1140,30 +1228,47 @@ def compute_rigorous_K4_and_growth(
     tau0 = th0 * th0
     nu_min = arb(ell_min) + arb("0.5")
 
-    # 1. Liouville-Green Gronwall constants (identical to audited 3fcc1d44!)
+    # 1. Liouville-Green Gronwall constants for true channel ODE w'' + w'/u + (nu^2 + q_s(u)) w = 0 (F01 + F02 repaired!)
+    # Q_s(u)/u = sum_{m>=0} c_{s,m} u^{2m} with |c_{s,m}| <= pref_s / pi^{2m+2} (via a_k <= 4/pi^{2k}, I05).
     coeffs_a = _Q1_COEFFS_A if s_idx == 1 else _Q2_COEFFS_A
-    N_ser = 18
+    N_ser = _N_Q_SERIES
     pi2 = arb.pi() ** 2
     pref_s = arb(1) if s_idx == 1 else arb(63)
-    q_tail_ub = arb(2) * pref_s / pi2 * arb(2 * N_ser + 1) * ((tau0 / pi2) ** N_ser)
+    r_tau = tau0 / pi2
+    assert r_tau.upper() < arb(1)
+    one_m_r = arb(1) - r_tau
+    # Exact geometric-sum tail majorants on 0 <= z = u^2 <= tau0:
+    Q_tail = (pref_s / pi2 * (r_tau ** N_ser) / one_m_r).upper()
+    q_tail_ub = (
+        pref_s / pi2 * (r_tau ** N_ser) * (arb(2 * N_ser + 1) / one_m_r + arb(2) * r_tau / (one_m_r * one_m_r))
+    ).upper()
+    r_lin_tail = (
+        arb(4) * pref_s / (pi2 * pi2) * (r_tau ** (N_ser - 1)) / (one_m_r ** 3)
+        * (arb(N_ser * N_ser) * one_m_r * one_m_r + arb(2 * N_ser + 1) * r_tau * one_m_r + arb(2) * r_tau * r_tau)
+    ).upper()
+
+    n_lg = 40
     int_abs_q = arb(0)
-    for k in range(20):
-        u_hi = th0 * arb(k + 1) / arb(20)
-        u2_hi = u_hi * u_hi
-        q_abs_hi = q_tail_ub
-        u2p = arb(1)
+    for k in range(n_lg):
+        ua = th0 * arb(k) / arb(n_lg)
+        ub = th0 * arb(k + 1) / arb(n_lg)
+        u2_ball = (ua * ua + ub * ub) / arb(2) + arb(0, ((ub * ub - ua * ua) / arb(2)).upper())
+        qv_b = arb(0)
+        zp = arb(1)
         for m in range(N_ser):
-            q_abs_hi += arb(2 * m + 1) * abs(coeffs_a[m]) * u2p
-            u2p *= u2_hi
-        int_abs_q += q_abs_hi * (th0 / arb(20))
+            qv_b += arb(2 * m + 1) * coeffs_a[m] * zp
+            zp *= u2_ball
+        qv_b = qv_b + arb(0, q_tail_ub.upper())
+        int_abs_q += abs(qv_b).upper() * (ub - ua)
+    int_abs_q = int_abs_q.upper()
     exp_gronwall = (int_abs_q / nu_min).exp().upper()
 
+    # Exact ODE residual r_s(u)/u = [(Q'' - Q'/u + Q/u^2) + q_s(u)*Q(u)] / u
+    #   = (sum_{m>=1} +4*m^2 * c_{s,m} u^{2m-2}) + q_s(u) * (Q_s(u)/u)  (fixes F02: +lin + qv*Qv!)
     M_r_over_u = arb(0)
-    r_lin_tail = arb(2) * pref_s / pi2 * arb(4 * N_ser * N_ser) * (tau0 ** (N_ser - 1)) / (pi2 ** N_ser)
-    Q_tail = arb(2) * pref_s / pi2 * ((tau0 / pi2) ** N_ser)
-    for k in range(20):
-        za = tau0 * arb(k) / arb(20)
-        zb = tau0 * arb(k + 1) / arb(20)
+    for k in range(n_lg):
+        za = tau0 * arb(k) / arb(n_lg)
+        zb = tau0 * arb(k + 1) / arb(n_lg)
         z_ball = (za + zb) / arb(2) + arb(0, ((zb - za) / arb(2)).upper())
         lin = arb(0)
         qv = arb(0)
@@ -1171,16 +1276,18 @@ def compute_rigorous_K4_and_growth(
         zp = arb(1)
         for m in range(N_ser):
             if m >= 1:
-                lin += arb(-4 * m * m) * coeffs_a[m] * (z_ball ** (m - 1))
+                lin += arb(4 * m * m) * coeffs_a[m] * (z_ball ** (m - 1))
             qv += arb(2 * m + 1) * coeffs_a[m] * zp
             Qv += coeffs_a[m] * zp
             zp *= z_ball
         lin = lin + arb(0, r_lin_tail.upper())
         qv = qv + arb(0, q_tail_ub.upper())
         Qv = Qv + arb(0, Q_tail.upper())
-        rv = abs(lin - qv * Qv).upper()
+        rv = abs(lin + qv * Qv).upper()
         if rv > M_r_over_u:
             M_r_over_u = rv
+    expected_r0 = _arb_q(Q(7, 240) if s_idx == 1 else Q(3367, 240))
+    assert M_r_over_u >= expected_r0, f"M_r_over_u={M_r_over_u} fell below exact r/u(0)={expected_r0}!"
 
     # 2. Combined Jet2D sweep for P_eff_s(t, tau) = phi_g(p)/p +- (tau*t^2/4)*...*phi_0(p)/p!
     # Factored form: phi_g(p)/p = (1-p)^3 * Q_g(p), phi_0(p)/p = (1-p)^3 * Q_0(p) (zero degree-7 wrapping!)
@@ -1266,6 +1373,9 @@ def compute_rigorous_K4_and_growth(
         int_B_Phi_ub += sup_B_tau2 * w_sqrt_t
         int_dPsi_ub += sup_Psi_t_tau * w_sqrt_t
 
+    int_Phi_t32_ub = int_Phi_t32_ub.upper()
+    int_B_Phi_ub = int_B_Phi_ub.upper()
+    int_dPsi_ub = int_dPsi_ub.upper()
     c_J0_bd = (arb(2) / arb.pi()).sqrt()
     K_LG = (C_J1 * M_r_over_u * exp_gronwall / arb(4) * int_Phi_t32_ub).upper()
     K_Phi = (c_J0_bd * int_B_Phi_ub).upper()
@@ -1347,16 +1457,52 @@ def compute_rigorous_K4_and_growth(
             lo_b = mid_b
     bt_star = hi_b.upper()
 
+    d_M_r = _arb_to_dyadic(M_r_over_u, "up")
+    d_iq = _arb_to_dyadic(int_abs_q, "up")
+    d_eg = _arb_to_dyadic(exp_gronwall, "up")
+    d_iPhi = _arb_to_dyadic(int_Phi_t32_ub, "up")
+    d_iB = _arb_to_dyadic(int_B_Phi_ub, "up")
+    d_iPsi = _arb_to_dyadic(int_dPsi_ub, "up")
+    d_KLG = _arb_to_dyadic(K_LG, "up")
+    d_KPhi = _arb_to_dyadic(K_Phi, "up")
+    d_KPsi = _arb_to_dyadic(K_Psi, "up")
+    d_Ktot = _arb_to_dyadic(K_tot, "up")
+    d_m = _arb_to_dyadic(m_min, "down")
+    d_r = _arb_to_dyadic(r_min, "down")
+    d_c6 = _arb_to_dyadic(c6_lb, "down")
+    d_c4 = _arb_to_dyadic(c4_lb, "down")
+    d_bt = _arb_to_dyadic(bt_star, "up")
     return {
-        "K_LG_ub": float(K_LG),
-        "K_Phi_ub": float(K_Phi),
-        "K_Psi_ub": float(K_Psi),
-        "K_tot_ub": float(K_tot),
-        "m_min_lb": float(m_min),
-        "r_min_lb": float(r_min),
-        "c6_lb": float(c6_lb),
-        "c4_lb": float(c4_lb),
-        "bt_star_ub": float(bt_star),
+        "M_r_over_u_ub": d_M_r["float_outward"],
+        "M_r_over_u_ub_dyadic": d_M_r,
+        "int_abs_q_ub": d_iq["float_outward"],
+        "int_abs_q_ub_dyadic": d_iq,
+        "exp_gronwall_ub": d_eg["float_outward"],
+        "exp_gronwall_ub_dyadic": d_eg,
+        "int_Phi_t32_ub": d_iPhi["float_outward"],
+        "int_Phi_t32_ub_dyadic": d_iPhi,
+        "int_B_Phi_ub": d_iB["float_outward"],
+        "int_B_Phi_ub_dyadic": d_iB,
+        "int_dPsi_ub": d_iPsi["float_outward"],
+        "int_dPsi_ub_dyadic": d_iPsi,
+        "K_LG_ub": d_KLG["float_outward"],
+        "K_LG_ub_dyadic": d_KLG,
+        "K_Phi_ub": d_KPhi["float_outward"],
+        "K_Phi_ub_dyadic": d_KPhi,
+        "K_Psi_ub": d_KPsi["float_outward"],
+        "K_Psi_ub_dyadic": d_KPsi,
+        "K_tot_ub": d_Ktot["float_outward"],
+        "K_tot_ub_dyadic": d_Ktot,
+        "m_min_lb": d_m["float_outward"],
+        "m_min_lb_dyadic": d_m,
+        "r_min_lb": d_r["float_outward"],
+        "r_min_lb_dyadic": d_r,
+        "c6_lb": d_c6["float_outward"],
+        "c6_lb_dyadic": d_c6,
+        "c4_lb": d_c4["float_outward"],
+        "c4_lb_dyadic": d_c4,
+        "bt_star_ub": d_bt["float_outward"],
+        "bt_star_ub_dyadic": d_bt,
         "_K_tot_arb": K_tot,
         "_c6_arb": c6_lb,
         "_c4_arb": c4_lb,
@@ -1484,13 +1630,24 @@ def certify_T3_1D_band(
         stack.append((mid, b, depth + 1))
         stack.append((a, mid, depth + 1))
 
+    d_cinf = _arb_to_dyadic(min_cinf_lb, "down")
+    d_full = _arb_to_dyadic(min_full_expr_lb, "down")
+    d_disc = _arb_to_dyadic(min_disc_ratio, "down") if quad_panels > 0 else None
+    b_lo_int = int(round(float(b_lo.mid())))
+    b_hi_int = int(round(float(b_hi.mid())))
+    assert arb(b_lo_int) == b_lo and arb(b_hi_int) == b_hi
     return {
+        "b_lo": b_lo_int,
+        "b_hi": b_hi_int,
         "certified": True,
         "panels": panels,
         "quad_panels": quad_panels,
-        "min_cinf_lb": float(min_cinf_lb),
-        "min_full_expr_lb": float(min_full_expr_lb),
-        "min_disc_ratio_4AD_over_B2": float(min_disc_ratio) if quad_panels > 0 else None,
+        "min_cinf_lb": d_cinf["float_outward"],
+        "min_cinf_lb_dyadic": d_cinf,
+        "min_full_expr_lb": d_full["float_outward"],
+        "min_full_expr_lb_dyadic": d_full,
+        "min_disc_ratio_4AD_over_B2": d_disc["float_outward"] if d_disc is not None else None,
+        "min_disc_ratio_4AD_over_B2_dyadic": d_disc,
     }
 
 
@@ -1545,14 +1702,26 @@ def certify_T3_analytic_tail_ge_Bcut(
     # Exact quadratic floor factor (1 - 1/ratio_lb) so A + B*lam + D*lam^2 >= c0_eff / b^3 for ALL b >= B_cut, ALL lam >= 0!
     c0_eff_lb = (c0_lb * (arb(1) - arb(1) / ratio_lb)).lower()
 
+    d_c0 = _arb_to_dyadic(c0_lb, "down")
+    d_c0_eff = _arb_to_dyadic(c0_eff_lb, "down")
+    d_d6 = _arb_to_dyadic(d6_lb, "down")
+    d_MW = _arb_to_dyadic(M_W_ub, "up")
+    d_wb = _arb_to_dyadic(w_lb, "down")
+    d_rat = _arb_to_dyadic(ratio_lb, "down")
     return {
         "B_cut": B_cut,
-        "c0_b3_Cinf_lb": float(c0_lb),
-        "c0_eff_quadratic_lb": float(c0_eff_lb),
-        "d6_b6_excess_lb": float(d6_lb),
-        "M_W_b_abs_ub": float(M_W_ub),
-        "w_b_direct_lb": float(w_lb),
-        "discriminant_ratio_4AD_over_B2_at_Bcut": float(ratio_lb),
+        "c0_b3_Cinf_lb": d_c0["float_outward"],
+        "c0_b3_Cinf_lb_dyadic": d_c0,
+        "c0_eff_quadratic_lb": d_c0_eff["float_outward"],
+        "c0_eff_quadratic_lb_dyadic": d_c0_eff,
+        "d6_b6_excess_lb": d_d6["float_outward"],
+        "d6_b6_excess_lb_dyadic": d_d6,
+        "M_W_b_abs_ub": d_MW["float_outward"],
+        "M_W_b_abs_ub_dyadic": d_MW,
+        "w_b_direct_lb": d_wb["float_outward"],
+        "w_b_direct_lb_dyadic": d_wb,
+        "discriminant_ratio_4AD_over_B2_at_Bcut": d_rat["float_outward"],
+        "discriminant_ratio_4AD_over_B2_at_Bcut_dyadic": d_rat,
         "certified_positive_all_b_ge_Bcut_all_lam": bool(lhs_4AD > rhs_B2 and c0_eff_lb > arb(0)),
     }
 
@@ -1625,6 +1794,10 @@ def main() -> None:
             ch_ok = bool(band_lo["certified"] and band_hi["certified"] and tail_q["certified_positive_all_b_ge_Bcut_all_lam"])
             k4_clean = {k: v for k, v in k4.items() if not k.startswith("_")}
             t3_channels[ch_name] = {
+                "ell_min": ell_min,
+                "ell_parity": "even" if s_idx == 1 else "all",
+                "x0": str(x0_q),
+                "B_cut": B_cut,
                 "K4_and_growth": k4_clean,
                 "finite_0_18": band_lo,
                 "finite_18_Bcut": band_hi,
@@ -1662,6 +1835,8 @@ def main() -> None:
                 "exact_exceeds_lb_and_pos": bool(ex_val > cert_lb > 0.0),
             })
 
+        c1_up_d = _arb_to_dyadic(ray["c1_eff_arb"], "up")
+        c0_up_d = _arb_to_dyadic(ray["c0_eff_arb"], "up")
         rays_out[name] = {
             "c_exact_rational": [str(v) for v in ray["c_q"]],
             "d_exact_rational": [str(v) for v in ray["d_q"]],
@@ -1671,9 +1846,11 @@ def main() -> None:
             "c0_raw_exact": str(ray["c0_raw_q"]),
             "N_theta_mid": float(ray["N_th_arb"].mid()),
             "c1_eff_mid": float(ray["c1_eff_arb"].mid()),
-            "c1_eff_upper": float(ray["c1_eff_arb"].upper()),
+            "c1_eff_upper": c1_up_d["float_outward"],
+            "c1_eff_upper_dyadic": c1_up_d,
             "c0_eff_mid": float(ray["c0_eff_arb"].mid()),
-            "c0_eff_upper": float(ray["c0_eff_arb"].upper()),
+            "c0_eff_upper": c0_up_d["float_outward"],
+            "c0_eff_upper_dyadic": c0_up_d,
             "hmrv_table2_c1": float(ray["hmrv_c1_arb"]),
             "certified_negative_witness": False,
             "exact_psi2_eq_mu1": True,
@@ -1692,9 +1869,11 @@ def main() -> None:
         }
 
     all_spots_pass = all(s["exact_exceeds_lb_and_pos"] for s in spotchecks)
+    d_CJ1 = _arb_to_dyadic(C_J1, "up")
     out = {
         "stage": "E2_repaired_allspin_certification",
-        "certified_C_J1_ub": float(C_J1),
+        "certified_C_J1_ub": d_CJ1["float_outward"],
+        "certified_C_J1_ub_dyadic": d_CJ1,
         "L_cut": L_cut,
         "rays": rays_out,
         "t4_spotchecks": {

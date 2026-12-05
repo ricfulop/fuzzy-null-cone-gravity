@@ -3,7 +3,8 @@
 Certifies all 6 independent failure classes with exact Fraction arithmetic, 50-digit Arb enclosures,
 and 40-digit direct finite-l quadrature negative witnesses:
   1. Bug #1 (5/5): Eq. (3.51) literal '+ I_0' sign flip goes massively negative at finite l (requires '-I_0').
-  2. Bug #2 (5/5): 4-decimal rounding violates psi_p4 = 0, causing -l^2 divergence on Ig2 at small x.
+  2. Bug #2 (5/5): Published Table 2 entries violate exact psi_p4 = 0 by 11.6x–841.4x the verbatim
+     print-rounding bound (not attributable to 4-decimal printing), causing -l^2 divergence on Ig2 at small x.
   3. Bug #3 (5/5): Even after fixing '-I_0' and exact psi_p4 = 0, ALL 5/5 violate exact psi_p2 = mu_1,
      triggering an asymptotic 4*A*D < B^2 negativity valley at large b, l ~ b^2 (explicit 40-digit negative
      witness at theta = pi, l = 3500, x = 2.04e-4: K1 = -7.4945e-7 < 0).
@@ -240,7 +241,16 @@ def main() -> None:
         if bug1_refuted:
             sign_flip_neg_count += 1
 
-        # Bug #2: psi4_pub != 0
+        # Bug #2: psi4_pub != 0, quantitatively compared against exact verbatim print-rounding bound (F07):
+        def _half_ulp_q(dec_str: str) -> Q:
+            n_dec = len(dec_str.split(".", 1)[1]) if "." in dec_str else 0
+            return Q(1, 2 * (10 ** n_dec))
+
+        psi4_print_rb = (
+            _half_ulp_q(raw["d1"]) * _mom_q(1, 4)
+            + _half_ulp_q(raw["d2"]) * _mom_q(2, 4)
+            + _half_ulp_q(raw["d3"]) * _mom_q(3, 4)
+        )
         bug2_nonzero = bool(psi4_pub != 0)
         if bug2_nonzero:
             psi4_nonzero_count += 1
@@ -312,6 +322,10 @@ def main() -> None:
             "bug2_psi4_rounding": {
                 "psi4_published_exact": str(psi4_pub),
                 "psi4_published_float": float(psi4_pub),
+                "psi4_print_rounding_bound_exact": str(psi4_print_rb),
+                "psi4_print_rounding_bound_float": float(psi4_print_rb),
+                "psi4_over_print_rounding_bound": float(abs(psi4_pub) / psi4_print_rb),
+                "exceeds_print_rounding_bound": bool(abs(psi4_pub) > psi4_print_rb),
                 "d3_published": str(d3),
                 "d3_exact_for_psi4_zero": float(d3_ex),
                 "nonzero": bug2_nonzero,
