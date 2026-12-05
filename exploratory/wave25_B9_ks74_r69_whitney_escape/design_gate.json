@@ -1,0 +1,151 @@
+{
+  "schema_version": "wave25_b9_design_gate_v1",
+  "lane": "B9-KS74-R69-Whitney-NonAmbient-Escape",
+  "decision_id": "D00",
+  "owner": "pulsar",
+  "target_mark": {
+    "mark_id": "KS_74_4_28_CASE1_R69_53b6e8b0",
+    "polytope_id": "KS_74_4_28",
+    "b2_vertex_hash_id": "ks_h74_4_544729bdc0e5",
+    "primal_fan_sha256": "53b6e8b04e323e24163e60d86a9b8f2da70b2cc48ddf23bcf349500382632fc9",
+    "h11": 74,
+    "h21": 4,
+    "h11_minus": 0,
+    "h21_plus": 0,
+    "chi_cy3": 140,
+    "target_ray_S": 69,
+    "nonrigid_o7_ray": 96,
+    "nonrigid_o7_braun_h": [1, 0, 1],
+    "nonrigid_o7_chi": 28,
+    "nonrigid_o7_triple": -4,
+    "nonrigid_o7_c2_dot": 32,
+    "obstructed_e3_rays_at_delta0": [2, 11, 62, 79],
+    "parity_t": [1, 1, 1, 1],
+    "rigid_e3_count": 58,
+    "rigid_so8_count": 15,
+    "bulk_condenser_full_rank": 73,
+    "delta0_neutral_rank": 69
+  },
+  "target_flux_witness": {
+    "polytope_id": "KS_74_4_28",
+    "witness_index": 2,
+    "Q_PFV_quotient": "19",
+    "Re_tau_exact": "10",
+    "g_s_5shell_reference": 0.11945,
+    "w0_dkm_reference": 0.0003214,
+    "L_all_SO8_quotient": "40",
+    "L_net_SU7_SO3_quotient": "73/2",
+    "L_net_SU8_SO4_quotient": "36",
+    "margin_SU7_SO3_quotient": "35/2",
+    "margin_SU8_SO4_quotient": "17",
+    "all_even_both": false
+  },
+  "upstream_pins": {
+    "b1b_case1_p2_marks": {
+      "mirror_relpath": "wave25-B1b-moritz-trilayer-screen-2026-12-04/case1_p2_marks.json",
+      "sha256": "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb"
+    },
+    "b2_d26_full_h2_fw_witnesses": {
+      "mirror_relpath": "wave25-B2-ks-pfv-chirality-2026-12-04/case1_full_h2_fw_and_torsion_witnesses.json",
+      "sha256": "48215f3286bdb5737b18aabaf7ca67b997875022208f9ef1b3c72c9f32a2671e"
+    },
+    "b6b_results": {
+      "mirror_relpath": "wave25-B6b-torsion-free-gv-2026-12-04/results/b6b_results.json",
+      "sha256": "9bff0b5affbcb4b0fcd2897957d186177d1e73613032385870fa8cc045df4673"
+    },
+    "xb6b_audit_results": {
+      "mirror_relpath": "wave25-XB6b-torsion-free-gv-audit-2026-12-05/audit_results.json",
+      "sha256": "8fd60920f48159174fc70a82c32df33605f38d81e31a82d7f30da53539fb6d91"
+    },
+    "b8a_chambers_for_b8b": {
+      "mirror_relpath": "wave25-B8a-ks74-kahler-extcone-2026-12-05/results/b8a_chambers_for_b8b.json",
+      "sha256": "d6acfeec44b2e798501e4b10514bd26989dbf2e9093210d596a029fbdb44e5d2"
+    },
+    "b8a_k2a_lin_equiv_all11": {
+      "mirror_relpath": "wave25-B8a-ks74-kahler-extcone-2026-12-05/results/k2a_lin_equiv_all11.json",
+      "sha256": "4b3aa2c8678841812c5b5d2cdb46c8831fc03707b972b3f24b3162247f143b8e"
+    },
+    "b8b_handoff": {
+      "mirror_relpath": "wave25-B8b-ks74-kklt-hessian-link4-2026-12-05/wave25_handoff.json",
+      "sha256": "b635fd2e142f0c1fc94118ca543e257ce45c946c7c232f29aae53af0bfe332ec"
+    },
+    "b8c_c2_m_lattice": {
+      "mirror_relpath": "wave25-B8c-flux-alpha-prime-control-2026-12-05/results/c2_m_lattice_obstructions.json",
+      "sha256": "cec88b1b8a1b21819be4702c9668e5e4482c6a4cd5a4b29a6dadfdc9a3c4d6a7"
+    },
+    "b8c_c3_bbhl": {
+      "mirror_relpath": "wave25-B8c-flux-alpha-prime-control-2026-12-05/results/c3_bbhl_alpha_prime_control.json",
+      "sha256": "c60e402902717053c63c7496f460a06ad5a6435c72c1bbe4f40d8b8d95c0443d"
+    }
+  },
+  "tasks": {
+    "W1": {
+      "name": "Whitney brane monomial ring, fixed-component factorization, FW line-bundle test, and D3-tadpole certification on R69 D96",
+      "result_file": "results/w1_whitney_d96_audit.json",
+      "required_degrees": [1, 2, 3, 4, 6, 8],
+      "references": [
+        "arXiv:0805.1573v2",
+        "arXiv:2204.13115v1 Sec. 3.2-3.4 and App. A"
+      ]
+    },
+    "W2": {
+      "name": "Complete non-ambient K3 Picard lattice, blow-up D-flatness no-go, ambient chirality-clean no-go, Nikulin gluing, tadpole cost, and Green-Schwarz U(1) audit on R69 D96",
+      "result_file": "results/w2_nonambient_k3_nikulin_audit.json",
+      "blowup_pure_exceptional_lifts_count": 81,
+      "ambient_k3_rank": 12,
+      "ambient_k3_abs_det": 80,
+      "min_even_flux_norm_sq_neg": 2
+    },
+    "W3": {
+      "name": "Delta=0 odd-flux O(1) instanton topology, orientifold involution action, and action-penalty audit on obstructed rigid E3 divisors [2, 11, 62, 79]",
+      "result_file": "results/w3_odd_flux_e3_audit.json",
+      "obstructed_e3_rays": [2, 11, 62, 79],
+      "references": [
+        "arXiv:2611.05480v1 Thms. 1-2"
+      ]
+    },
+    "W4": {
+      "name": "Full-rank 73/73 R69 w[2] Kahler cone, Pfaffian hierarchy (R*=107/39 and CY3 non-uniform cone), BBHL stability, and 146x146 SUGRA Hessian audit",
+      "result_file": "results/w4_full_rank_r69_w2_kahler_hessian.json",
+      "fd_rel_err_max": 1e-6,
+      "dw_zero_tol": 1e-10,
+      "expected_R_star": "107/39"
+    },
+    "W5": {
+      "name": "AST-audited strict zero-import cross-check and Pure-Init Lean 4.36.0 certification (B9Cert.lean)",
+      "crosscheck_result_file": "results/w5a_zero_import_crosscheck.json",
+      "lean_file": "lean/B9Cert.lean",
+      "lean_status_file": "results/w5b_lean_status.json",
+      "lean_min_theorems": 20,
+      "lean_min_mutants_killed": 8,
+      "lean_forbid_classical_choice": true,
+      "lean_forbid_imports": true
+    },
+    "W6": {
+      "name": "Publication 300-dpi Arial figure, report, every-leaf tamper-verified handoff, and mirror parity",
+      "figure_pdf": "figures/b9_ks74_r69_escape_audit.pdf",
+      "figure_png": "figures/b9_ks74_r69_escape_audit.png",
+      "report_file": "report.md",
+      "handoff_file": "wave25_handoff.json",
+      "mirror_dirname": "wave25-B9-ks74-r69-whitney-escape-2026-12-05"
+    }
+  },
+  "verdict_taxonomy": [
+    "B9-ALL-ESCAPES-OBSTRUCTED",
+    "B9-CONDITIONAL-NONAMBIENT-OR-WHITNEY-ESCAPE",
+    "B9-ODD-FLUX-ONLY-SUPPRESSED",
+    "B9-INCOMPLETE-OR-INVALID"
+  ],
+  "non_negotiable_guards": {
+    "link3_full_pass_claimed_must_be_false": true,
+    "link4_day0_pass_claimed_must_be_false": true,
+    "fabricated_proxy_spectrum_forbidden": true,
+    "strict_rfc8259_json_required": true,
+    "zero_banned_tokens_required": true,
+    "quarantine_commits_forbidden": [
+      "c3c4dca",
+      "a0a5f68",
+      "417c8be"
+    ]
+  }
+}
