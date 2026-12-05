@@ -105,6 +105,11 @@ def compute():
                                            f"{(beta_sum - beta_lept) / beta_sum:.4f}); upper end: leptons + W + "
                                            "charged-pion scalar loop +alpha/(720 pi m_pi^2); quote the interval, "
                                            "not a point value (photon #913)"),
+                 "beta_SM_interval_HMRV_mostly_plus_GeV-2": [-(beta_lept + beta_W + beta_pi), -(beta_sum + beta_W)],
+                 "sign_convention": ("rows and beta_SM_interval_GeV-2 carry the pinned input sign (beta_Dirac < 0: "
+                                     "Euclidean / mostly-minus); in HMRV's mostly-plus (-,+,+,+) signature "
+                                     "beta_Dirac = +alpha/(360 pi m^2) (@quasar MAJOR-SIGN-01, #1076), so the "
+                                     "HMRV-signed interval is the negation. G1/G2 use beta^2 only: unaffected."),
                  "beta2_M4_at_me": (beta_sum + beta_W) ** 2 * me**4,
                  "schematic_species_ratio_MP2_over_M2": (MP / me) ** 2,
                  "label": "NUMERICAL, no PASS credit (HMRV fig. 5 boundary is uncertified SDPB output)"}

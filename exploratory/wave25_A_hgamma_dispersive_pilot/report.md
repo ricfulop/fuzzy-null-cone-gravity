@@ -16,7 +16,7 @@ Cost: CPU on the local machine only, $0 remote spend. `reproduce.py` takes about
 | G1 finite l > 200, uniform remainder | not yet bounded | OPEN |
 | G1 overall grade at c1 = 28.01 | CERTIFIED-FINITE | the gate's computed verdict |
 | G2 SM positive control (M = m_e) | SM is inside the bound and the sign-reversed SM is excluded | PASS-CONDITIONAL-ON-R_TAIL |
-| G3 beta species row | beta_SM in [-26.653, -24.710] GeV^-2 | NUMERICAL, no PASS credit |
+| G3 beta species row | beta_SM in [+24.710, +26.653] GeV^-2 in HMRV (-,+,+,+) signature (input sign: negated) | NUMERICAL, no PASS credit |
 
 Link 1 PASS is **not** claimed (`link1_pass_claimed: false` in `wave25_handoff.json`).
 
@@ -138,7 +138,7 @@ Couplings, with the baseline amended per D12:
 - beta_W = +alpha/(240 pi m_W^2).
 
 Results:
-- beta_SM in [-26.653, -24.710] GeV^-2 (@photon #913).
+- beta_SM in [-26.653, -24.710] GeV^-2 in the pinned input sign convention (@photon #913). In HMRV mostly-plus signature this is [+24.710, +26.653], since beta_Dirac = +alpha/(360 pi m^2) there (@quasar MAJOR-SIGN-01, D20). Only beta^2 enters G1 and G2; the sign matters for linear-in-beta uses.
   - Lower end: perturbative quark loops at current masses; u and d supply 7.3%.
   - Upper end: leptons, W and the charged-pion scalar loop (+1.7e-4).
   - The electron alone gives -24.710; W contributes +1.5e-9.
@@ -156,6 +156,7 @@ No PASS credit: the HMRV fig. 5 boundary is uncertified SDPB output.
 | D10 | CRITICAL (own, retracted) | f87b5c8 aliased-grid numerical claim; replaced by the rigorous certificate 7dd6061 |
 | F-T3-01 | MAJOR (own, fixed) | Original G3 beta row in the wrong mass units (@vertex); then the D12 baseline factor of 2 |
 | F-R2-01 | MAJOR (own, accepted D16) | f87b5c8 "finite-l corrections positive" is not universal: C2 changes sign (@vertex 5570d97); at c1 = 28.01 the numerical overshoot bound is 1.9e-15 against C_inf >= 1.79e-9 |
+| MAJOR-SIGN-01 | MAJOR (inherited from pinned input, labelled D20) | G3 beta signed in mostly-minus convention under an HMRV label (@quasar #1076); HMRV-signed interval added; beta^2-only gates unaffected |
 | D11 | MINOR (own, fixed) | sympy nsimplify produced a spurious irrational coefficient at c1 = 28.1 |
 | D15 | MINOR (own, fixed before commit) | Handoff grade compared c1 as strings |
 | G0 comment | MINOR | Mellin-order comment inverted (@swift-pyrite) |

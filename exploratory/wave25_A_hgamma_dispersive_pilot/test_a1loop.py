@@ -92,6 +92,8 @@ def test_g3_interval_and_per_poly_dump():
     g3 = _load("g2_g3_results.json")["G3"]
     lo, hi = g3["beta_SM_interval_GeV-2"]
     assert math.isclose(lo, -26.6534, rel_tol=1e-5) and math.isclose(hi, -24.7104, rel_tol=1e-5)
+    hlo, hhi = g3["beta_SM_interval_HMRV_mostly_plus_GeV-2"]
+    assert (hlo, hhi) == (-hi, -lo) and hlo > 0  # MAJOR-SIGN-01: beta_Dirac > 0 in (-,+,+,+)
     d = _load("g1_per_poly_verdicts_L200.json")
     assert d["n_rows"] == 1500 == len(d["rows"]) and all(r["verdict"] == "POS" for r in d["rows"])
     for c1 in LADDER:

@@ -89,6 +89,8 @@ def build_handoff():
                "grade": g2_grade},
         "G3_beta_SM_GeV-2": g2["G3"]["beta_SM_fermions_plus_W_GeV-2"],
         "G3_beta_SM_interval_GeV-2": g2["G3"]["beta_SM_interval_GeV-2"],
+        "G3_beta_SM_interval_HMRV_mostly_plus_GeV-2": g2["G3"]["beta_SM_interval_HMRV_mostly_plus_GeV-2"],
+        "G3_sign_convention": g2["G3"]["sign_convention"],
         "inputs_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((HERE / "inputs").iterdir())},
         "link1_pass_claimed": False,
         "remote_spend_usd": 0,
