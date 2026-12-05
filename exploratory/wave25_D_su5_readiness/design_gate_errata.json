@@ -2,7 +2,7 @@
   "lane": "wave25_D_su5_readiness",
   "errata_for": "design_gate.json",
   "errata_for_sha256": "4e58b27e89186d1a324244fd2751e2fdbeb069d775e9417b9dcdef0facbe1559",
-  "note": "Errata and ratification record. design_gate.json (frozen at 3adea8e) is not edited, and results.json is unchanged. Each item quotes the frozen text, states the reading the code enforces, and names who must ratify it. pilot_interpretations records the Director's ratification of the pilot amendment interpretations; the amendment files are unchanged.",
+  "note": "Errata and ratification record. design_gate.json (frozen at 3adea8e) is not edited, and results.json is unchanged. Each item quotes the frozen text, states the reading the code enforces, and names who must ratify it. pilot_interpretations records the ratification of the pilot amendment interpretations (I1-I10 by the Director, L-I1 to L-I4 by the operator ruling of #9457); the interpretations in the amendment files are unchanged.",
   "items": [
     {
       "id": "EG-1",
@@ -18,7 +18,8 @@
   ],
   "pilot_interpretations": {
     "ratified_by": "Director, #3087",
-    "status": "RATIFIED. The interpretations are those stated in pilot/amendment_3.json (I1-I9) and pilot/amendment_4.json (I10); those files are unchanged.",
+    "ratified_by_amendment_5": "Operator ruling msg_e0662668, relayed as Director steer #9457: L-I1 to L-I4 ratified as written.",
+    "status": "RATIFIED. The interpretations are those stated in pilot/amendment_3.json (I1-I9), pilot/amendment_4.json (I10) and pilot/amendment_5.json (L-I1 to L-I4). The interpretations in those files are unchanged. As of #9457 the launch is HOLD: Spark SSH (#411) stays paused, and ratification does not authorise a launch.",
     "endorsements": [
       "xenon #2812: re-audit PASS of e6a7a4ae, 12/12 defects closed, 105 pilot and 60 root tests",
       "basalt #2873: cross-family PASS of e6a7a4ae",
@@ -86,6 +87,30 @@
         "source": "pilot/amendment_4.json",
         "status": "RATIFIED",
         "what": "A negative SNR lies outside the domain [0, inf) and gives INCOMPLETE."
+      },
+      {
+        "id": "L-I1",
+        "source": "pilot/amendment_5.json",
+        "status": "RATIFIED",
+        "what": "The cap is reached when the ledger, with uncharged CPU and the reserve for the next sweep, reaches it. A start can therefore stop up to one reserved sweep before the cap. The run is INCOMPLETE in either case, as the frozen ledger rule says."
+      },
+      {
+        "id": "L-I2",
+        "source": "pilot/amendment_5.json",
+        "status": "RATIFIED",
+        "what": "The reserve is SWEEP_MARGIN = 1.25 times (the largest measured sweep of the same N + the largest chunk tail). The frozen text gives no margin. A sweep that costs more than its reserve can take the ledger past the cap, by no more than its actual cost minus its reserve."
+      },
+      {
+        "id": "L-I3",
+        "source": "pilot/amendment_5.json",
+        "status": "RATIFIED",
+        "what": "The first sweep of each N in a process is not reserved, because nothing has been measured yet. These are the first sweep of N = 4 (regression) and of N = 5 (spread). Both come at a ledger total far below the cap: the pre-flight and the regression run first, and the cap of 7200 leaves 2400 CPU s above the two starts' budgets for them. The first sweep of near_commuting is reserved from the measurements of spread."
+      },
+      {
+        "id": "L-I4",
+        "source": "pilot/amendment_5.json",
+        "status": "RATIFIED",
+        "what": "CPU after the last clock reading of the run is not charged. That is the analysis and the results writing, and, when a start ends on a chunk, the progress record that follows that chunk's last reading. The frozen ledger covers pre-flight, regression and both starts only. The short analysis of the N = 4 regression runs after its exit and before the spread start, so it is charged at the next charge point, the spread start's first chunk, as the contiguous windows require. The per-start budget is unaffected: it counts from each start's own first reading."
       }
     ]
   }

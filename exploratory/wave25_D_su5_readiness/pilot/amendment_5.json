@@ -2,7 +2,7 @@
   "amendment": 5,
   "lane": "wave25_D_su5_readiness/pilot",
   "amends": "The ledger and budget path of run_pilot.py only. design_gate.json (bedd0ae) and amendments 1 to 4 are unchanged.",
-  "status": "PROPOSED, committed before any N = 5 sweep or launch. Revised once after fe4e1679 for the minors in basalt's audit (board #9243, M2 to M5). Interpretations L-I1 to L-I4 await Director ratification and are not yet in design_gate_errata.json.",
+  "status": "RATIFIED for L-I1 to L-I4 as written (operator ruling msg_e0662668, relayed as Director steer #9457) and recorded in design_gate_errata.json pilot_interpretations. Q3 kept disclosed: the per-start stop rule stays as written and its one-sweep overshoot is disclosed under unchanged. Committed before any N = 5 sweep or launch. Revised once after fe4e1679 for the minors in basalt's audit (board #9243, M2 to M5). Launch HOLD: Spark SSH (#411) paused; no sweep, submission or GPU job has run under this amendment.",
   "reason": "Basalt's audit of the pilot at 4ff9d8ef (board #9123) reproduced a one-sweep overshoot of the ledger cap, three companion defects in the budget path of run_chain, and CPU that the per-start budget counted but the ledger did not. This amendment records the fix. Basalt's audit of fe4e1679 (board #9243) found five minors. They are listed in minors_9243 and, where they change behaviour, recorded as L2, L4 and L5. No frozen threshold, budget, seed, label, precedence or tolerance changes.",
   "minors_9243": {
     "M1": "The scratch mirror was not refreshed after fe4e1679. It is a copy; no lane file changes for it.",
@@ -69,9 +69,9 @@
   "unchanged": [
     "Every frozen threshold, budget, seed, label, precedence and tolerance in design_gate.json (bedd0ae), amendment_1.json, amendment_2.json, amendment_3.json and amendment_4.json",
     "The sampler mechanics: Chain.sweep_once and the exact radial refresh",
-    "The per-start budget. As before, a sweep that starts below the budget can end up to one sweep past it. This is not a ledger item and is left to the owner (open)."
+    "The per-start budget. As before, a sweep that starts below the budget can end up to one sweep past it. This is not a ledger item. Ruled by the operator (msg_e0662668, Director steer #9457): keep it disclosed; the frozen per-start stop rule stays as written."
   ],
-  "ratification_binding": "test_su5_readiness.py test_pilot_interpretations_are_ratified_one_for_one_with_the_amendments scans amendments 3 and 4 only. When the Director rules on L-I1 to L-I4, the errata block and that test must add this file.",
+  "ratification_binding": "test_su5_readiness.py test_pilot_interpretations_are_ratified_one_for_one_with_the_amendments scans amendments 3, 4 and 5 (14 interpretations: I1 to I10 and L-I1 to L-I4). L-I1 to L-I4 are recorded in design_gate_errata.json pilot_interpretations as of #9457.",
   "verification": "Run from the lane root and from the pilot folder with PYTHONDONTWRITEBYTECODE=1 and pytest -p no:cacheprovider -W error. Each defect lists the tests that cover it. The counts are in the commit message.",
   "launch": "HOLD. This amendment runs no SU(5) sweep, no Spark submission and no GPU job."
 }

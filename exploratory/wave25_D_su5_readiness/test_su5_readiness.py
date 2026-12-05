@@ -339,12 +339,14 @@ def test_errata_binds_the_gate_and_quotes_the_frozen_rule(gate):
 def test_pilot_interpretations_are_ratified_one_for_one_with_the_amendments():
     block = _load(os.path.join(HERE, "design_gate_errata.json"))["pilot_interpretations"]
     on_disk = {}
-    for name in ("amendment_3.json", "amendment_4.json"):
+    for name in ("amendment_3.json", "amendment_4.json", "amendment_5.json"):
         for entry in _load(os.path.join(HERE, "pilot", name))["interpretations_for_director_approval"]:
+            assert entry["id"] not in on_disk, entry["id"]
             on_disk[entry["id"]] = "pilot/" + name
     recorded = {item["id"]: item for item in block["items"]}
-    assert len(recorded) == len(block["items"]) == len(on_disk) == 10
-    assert set(recorded) == set(on_disk) == {f"I{n}" for n in range(1, 11)}
+    expected = {f"I{n}" for n in range(1, 11)} | {f"L-I{n}" for n in range(1, 5)}
+    assert len(recorded) == len(block["items"]) == len(on_disk) == 14
+    assert set(recorded) == set(on_disk) == expected
     for key, item in recorded.items():
         assert item["source"] == on_disk[key]
         assert item["status"] == "RATIFIED"
