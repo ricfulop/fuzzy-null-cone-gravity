@@ -23,7 +23,7 @@ across all four globally positive frozen ladder rungs $c_1 \in \{28.01, 28.1, 29
 
 All 7 foundational identities are certified symbolically in exact rational arithmetic (`SymPy`/`Fraction`) and in 50-digit `python-flint` Arb:
 
-1. **Universal moment sign and strict decay:** For $\phi(p; c_1) = (1-p)^3\left(c_1 p + \frac{2100-51c_1}{8}p^2 + \frac{63(c_1-60)}{8}p^3\right)$, the even moments satisfy $\mu_0 = \mu_1 = 0$ and
+1. **Universal moment sign and strict decay:** For $\phi(p; c_1) = (1-p)^3\left(c_1 p + \frac{2100-51c_1}{8}p^2 + \frac{63(c_1-60)}{8}p^3\right)$, the even moments satisfy $\mu_0 = 1$, $\mu_1 = 0$, and
    $$\mu_j(c_1) = \frac{15(j-1)((c_1 - 84)j - 84)}{2(j+1)(j+2)(j+3)(2j+3)(2j+5)(2j+7)} < 0 \qquad (\forall\, j \ge 2,\; c_1 \le 84),$$
    with universal strict decrease $|\mu_{j+1}(c_1)| < |\mu_j(c_1)|$ (proved universally in `lean/RtailAllSpin.lean` Theorem 4).
 2. **Non-oscillatory lower bounds:** $A_1(x) = -\sum_{j=2}^\infty \mu_j x^j \ge |\mu_2| x^2$ on $(0, 1]$; by Leibniz alternating series, $A_2(x)/x^2 \ge |\mu_2| - \frac{3}{20}|\mu_3|$ on Region II ($x \le 3/20$) and $A_2(x)/x^2 \ge P_{A_2}(x)$ ($K=6$ alternating polynomial certified strictly decreasing on $[0, 1]$ in Arb) on Region I.

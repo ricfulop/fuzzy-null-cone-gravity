@@ -7,11 +7,11 @@ convex Legendre combination with m = l + j >= 199) across all four frozen rungs 
 Proof architecture (100% non-asymptotic, zero heuristic quadrature, zero finite-alpha differentiation):
   1. Phase-eliminating substitution p = sin(alpha v)/sin(alpha), b = 2 nu alpha (nu = m + 1/2), giving
      exact zero Bessel phase shift and r_{q,alpha}(0) = r_{q,alpha}''(0) = r_{q,alpha}(1) = r_{q,alpha}'(1) = r_{q,alpha}''(1) = 0.
-  2. Exact M = 8 truncated rational power series in w = alpha^2 for:
+  2. Exact M = 9 truncated rational power series in w = alpha^2 for:
      - Bessel residual polynomials r_{q,2k}(v) (exact 3-IBP bound B_{r,q,2k} / b^(7/2) using sqrt(z)|J_1(z)| <= 83/100),
      - Mehler-Dirichlet Fubini kernels G_{q,2k}(s) (exact 3-IBP cosine bound (2/pi)*B_{MD,q,2k} / b^3 using exact
        R = sqrt(1-s^2) pole cancellation to O(R^3) at s -> 1^-).
-  3. Zero-IBP Cauchy integral remainder bounds O(alpha^18) on |zeta| = R (R = 0.95 for q=1, R = 0.85 for q=4),
+  3. Zero-IBP Cauchy integral remainder bounds O(alpha^20) on |zeta| = R (R = 0.95 for q=1, R = 0.85 for q=4),
      absorbed cleanly into c_{A,eff} = c_A - eps_r - eps_md > 0.
   4. Exhaustive coverage of ALL (nu, alpha) with nu >= nu_min and alpha in (0, alpha_max]:
      - Regime A (b in (0, 10]): zero-IBP direct bound against T2 min_{[0,10]} C_inf(b; c1) > 0.
@@ -329,7 +329,7 @@ def _certify_channel_region2(
     w_max = alpha_max**2
     U_max4 = (alpha_max / (arb(3) / arb(20)).sqrt()) ** 4
 
-    # 1. Exact M=8 power series for phi(p(v; w)), W_{q,w}(v), r_{q,w}(v)
+    # 1. Exact M=9 power series for phi(p(v; w)), W_{q,w}(v), r_{q,w}(v)
     phi_pps: list[list[Q]] = [[] for _ in range(m + 1)]
     p_pow: list[list[Q]] = [[Q(1)]] + [[] for _ in range(m)]
     for d in range(1, len(phi_p)):
@@ -445,7 +445,7 @@ def _certify_channel_region2(
             I_md_ub += abs(g_val).upper() / arb(2 * ns)
         B_md.append(I_md_ub.upper())
 
-    # 4. Zero-IBP Cauchy O(alpha^18) remainder bounds on |zeta| = R
+    # 4. Zero-IBP Cauchy O(alpha^20) remainder bounds on |zeta| = R
     R = arb(R_cauchy_str)
     q1c, q2c, q3c = acb(_arb_q(q1)), acb(_arb_q(q2)), acb(_arb_q(q3))
 
