@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D84).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D85).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -898,6 +898,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M2", ["T17", "T22", "T24", "T32", "T33", "points", "rows"]),
     ("M3", ["points", "rows"]),
     ("M4", ["T17", "T22", "T24", "T32", "T33", "points", "rows"]),
+    ("M5", ["T22", "T24", "T32", "T34", "points", "rule_b"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -1150,6 +1151,85 @@ def test_M4_names_the_failing_fixtures_of_each_check_and_leaves_I31_and_I41_unre
     assert [i for i in moved if i not in _names(fails["T17"])] == ["I31", "I41"]
     named = {item.split(":")[0] for items in fails.values() for item in items}
     assert "I31" not in named and "I41" not in named
+
+
+# ---------------------------------------------------------------- M5, the central floors from the IC19 best fits (D85)
+
+def _under_m5(fn):
+    """Calls fn with the M5 switch on, and switches it off again."""
+    rp.CENTRAL_IC19 = True
+    try:
+        return fn()
+    finally:
+        rp.CENTRAL_IC19 = False
+
+
+def _floor(edge):
+    """The central floor of an edge, sqrt(A) + sqrt(B), at 80 digits."""
+    with localcontext() as ctx:
+        ctx.prec = 80
+        a, b = (Decimal(x.numerator) / Decimal(x.denominator) for x in (edge.A, edge.B))
+        return a.sqrt() + b.sqrt()
+
+
+def test_M5_moves_the_two_central_edges_and_no_box_edge():
+    assert not rp.CENTRAL_IC19
+    base = {o: rp.central_edge(o) for o in ("NO", "IO")}
+    mut = {o: _under_m5(lambda o=o: rp.central_edge(o)) for o in ("NO", "IO")}
+    assert (base["NO"].A, base["NO"].B) == (rp.A_BEST, rp.B_BEST)
+    assert (base["IO"].A, base["IO"].B) == (rp.C_BEST, rp.C_BEST - rp.A_BEST)
+    assert (mut["NO"].A, mut["NO"].B) == (rp.A_BEST, rp.B_IC19_BEST)
+    assert (mut["IO"].A, mut["IO"].B) == (rp.C_IC19_BEST, rp.C_IC19_BEST - rp.A_BEST)
+    for o in ("NO", "IO"):
+        for corner in ("min", "max"):
+            plain = rp.box_edge(o, corner, rp.ZERO)
+            under = _under_m5(lambda o=o, corner=corner: rp.box_edge(o, corner, rp.ZERO))
+            assert (plain.A, plain.B) == (under.A, under.B)
+    assert not rp.CENTRAL_IC19
+
+
+def test_M5_floors_move_by_the_amounts_the_preflight_reported():
+    """#6841 and #6870 report +0.0002090203566 eV (NO) and +0.0005243059675 eV (IO) on the central floors (D85)."""
+    base = {o: _floor(rp.central_edge(o)) for o in ("NO", "IO")}
+    mut = {o: _floor(_under_m5(lambda o=o: rp.central_edge(o))) for o in ("NO", "IO")}
+    assert abs((mut["NO"] - base["NO"]) - Decimal("0.0002090203566")) < Decimal("1e-13")
+    assert abs((mut["IO"] - base["IO"]) - Decimal("0.0005243059675")) < Decimal("1e-13")
+
+
+def test_M5_kills_by_the_six_registered_checks_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M5")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    assert not rp.CENTRAL_IC19                    # the switch is off again after the run
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == ["T22", "T24", "T32", "T34", "points", "rule_b"]
+    assert fails["rows"] == []                    # the row check stays clean under M5
+
+
+def test_M5_names_the_fixtures_each_registered_check_reports(gates):
+    gate28, gate29 = gates
+    fails, _ = rp.run_checks(gate28, gate29, "M5")
+    assert _names(fails["rule_b"]) == ["IO central floor", "NO central floor"]   # the references still quote IC24
+    assert _names(fails["T32"]) == ["IO central floor", "NO central floor"]
+    assert sorted(set(_names(fails["T22"]))) == ["IO floor_central", "NO floor_central"]
+    assert _names(fails["T24"]) == ["I24", "I30"]        # both now MARGINAL_OSC, where the gate expects UNRESOLVED_INTERVAL
+    assert _names(fails["points"]) == ["B20", "B24"]     # the only point flips
+    t34 = fails["T34"]
+    assert len(t34) == 2
+    assert t34[0].startswith("footprint ['IO box3 floor', 'NO box3 floor', 'NO central floor', ")   # no IO central floor
+    assert t34[1].startswith("crossing intervals ['I05', 'I11', 'I12', 'I14', 'I19', 'I21', 'I27', 'I43']")   # no I24, I30
+
+
+def test_M5_reports_the_floor_brackets_outside_the_roster_and_the_gate_T1_is_not_in_the_lane(gates):
+    """The gate's line for M5 says 'T1 fails'. The lane has no T1 (the gate's T1 recomputes 16 derived values, 6 strings and
+    the box edges and roots from the v1 inputs). The floor brackets that T21 reads fail under M5, and T21 is reported but is
+    not a kill (D85, open item)."""
+    gate28, gate29 = gates
+    fails, _ = rp.run_checks(gate28, gate29, "M5")
+    assert len(fails["T21"]) == 4
+    assert sorted(set(_names(fails["T21"]))) == ["IO floor_central", "NO floor_central"]
+    assert "T21" not in rp.KILL_CHECKS
+    assert "T1" not in fails
 
 
 # ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)

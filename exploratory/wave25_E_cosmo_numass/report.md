@@ -934,3 +934,22 @@ Tests. test_e_cosmo_v2.py collects 146 tests (142 before): four new (the eleven-
 Still open in this slice: M5 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, and the handoff by reference (T31, pending).
 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (168 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, twenty-fifth commit (E-cosmo D85)
+
+M5 is registered: the floors recomputed from the IC19 sensitivity values in place of IC24 (gate v2.9, the M5 line). Its kind is "ic19", and it reads the NuFIT 6.0 IC19 best fits without SK-atm (design_gate.json sources.nufit6): B = 0.002534 eV^2 for the NO central floor and C = 0.002510 eV^2 for the IO central floor, with A = 0.0000749 unchanged.
+
+- **M5** (kind "ic19") switches the central floors to the IC19 best fits for the M5 run only. run_checks sets CENTRAL_IC19 and resets it in a finally block, and central_edge reads it, so every reader of a central floor sees the mutant: rule_b, T32, T22, T24, T34, points and T21. The box edges and the gate's frozen references stay IC24 (test: the two central edges move, the four box edges do not).
+- The floors move by +0.0002090203566 eV (NO) and +0.0005243059675 eV (IO), as #6841 and #6870 report (test).
+- The kill set is six checks, as #6870 (@pumice) reports on a761c41c: rule_b (the NO and IO central references), T32 (the NO and IO central 60-place brackets), T22 (the reported NO and IO floor_central values), T24 (I24 and I30, both MARGINAL_OSC where the gate expects UNRESOLVED_INTERVAL), T34 (the footprint loses the IO central floor, and the crossing list loses I24 and I30) and points (B20 and B24, SURVIVES to MARGINAL_OSC). The rows check is clean (tests: each named fixture).
+- T21 reports four floor brackets under M5 (the NO and IO floor_central, each with its F60 bracket and its 24-place bracket). It is outside KILL_CHECKS, so it is recorded as an extra failure and not a kill. T21 is the sum-only copy of the F60 bracket that T32 already checks. T34_gap_claim is the same pre-existing baseline FAIL and is not a kill.
+
+Open for the gate's owner: the gate's M5 line says "T1 fails", and M6 says the same. The v2 lane has no T1 check. The gate's T1 (tests_planned) recomputes the 16 derived values to 1e-12, the 6 strings to 1e-50 and the box edges and roots to 1e-40 from the v1 inputs; the v1 file's T1 tests the v1 corridor and is not this check. Adding T21 to KILL_CHECKS would be the lane's stand-in, and it would change only M5's kill set (checked for all 17 registered mutants). That is a roster decision, so it is not made here.
+
+Results sha256 505a616409b034b3adc57985ee1b0edbba92689971ef44289bfa86e668cfe1eb (was 5dd7603543c98816142a8a19545d3f8aa81997b5e0b01639635d63fa6165d854). The results file changes in three places: the decision field (D85), the M5 entry, and the open list (M6 to M12 open; M1 to M5, M13, M14, M30, M33, M38, M39 and M42 registered). All 17 mutants have as_expected true, and the baseline checks are unchanged (only T34_gap_claim is FAIL).
+
+Tests. test_e_cosmo_v2.py collects 152 tests (146 before): six new (the parametrized M5 kill case; the central-edge and box-edge control; the floor amounts; the six-check kill set with the gate and the switch unchanged; the named fixtures of each registered check; the T21 and T1 control). 174 pass under -W error with 0 skipped (152 in test_e_cosmo_v2.py and 22 in test_e_cosmo.py).
+
+Still open in this slice: M6 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, the handoff by reference (T31, pending), and the T1 check named by the gate for M5 and M6.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (174 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
