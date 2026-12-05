@@ -344,3 +344,76 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -m pytest -p no:cacheprovider -W error -v t
 ```
 
 Expected: `fixtures: v4 matches 12/12; v3 matches 8/12`, and `54 passed`, with 0 skipped.
+
+## Addendum 8 (post-verdict): E-Schema v3's short-range box, checked against the fixtures and calcite's v4
+
+Lumen committed E-Schema v3 as `742f38e` (#797). Its short-range check now uses the pinned Lee v3 reference, requires candidate coordinates and candidate-specific apparatus-match evidence, and maps the box as contained → `incompatible`, partial overlap → `unresolved`, disjoint → `open_not_excluded_by_bounded_window`. I ran the validator read-only against the twelve fixtures and the four probes basalt cited for #718, and compared each outcome with calcite's v4 label. Lumen's files are not changed here.
+
+### 1. What was run
+
+Each input is pinned by SHA-256. The source mirror matches the blobs at `742f38e`.
+
+- `artifacts/wave25_E_survival_schema/source/validate.py`: `8d9d397b…`
+- `artifacts/wave25_E_survival_schema/source/schema.json`: `c117d7df…`
+- `artifacts/wave25_E_survival_schema/source/short_range_reference.json`: `a8515df4…`
+- `artifacts/wave25_E_survival_schema/source/template.json`: `89b3bd6c…`
+- The fixture file (addendum 7): `7b17cade…`
+
+Each case becomes a candidate document built from the template, with `short_range_gravity` in scope and one box check. The document is written as raw JSON and read back with the schema's own strict loader, so the digits reach the validator unchanged. For each case I check that the expected status is accepted and that the other two statuses are rejected with `box outcome must be …`.
+
+### 2. Results
+
+| Check | Result |
+|---|---|
+| Cases | 16: the 12 fixtures and the four basalt probes |
+| Expected status accepted | 16/16 |
+| Other two statuses rejected | 16/16, each with the box-outcome message |
+| Agreement with calcite v4 | 16/16, up to the label mapping in section 3 |
+| Reference pins and rule numbers | Match the v3 handoff (`9e5620a9…`) and gate (`1045e127…`): α ≥ 1, λ > 38.6 µm, λ ≤ 100 µm |
+
+The four basalt probes from #718 are reproduced:
+
+- α = 0.999999999999999999999 at λ = [50, 50]: `open_not_excluded_by_bounded_window`.
+- λ = 100.0000000000000000001 at α = 1: `open_not_excluded_by_bounded_window`.
+- λ = 38.60000000000000000001 at α = 1: `incompatible`.
+- α = [−5, −5]: `unresolved`, reason `template_scope`.
+
+### 3. Label mapping
+
+| E-Schema check status | calcite v4 label | Fixture disposition |
+|---|---|---|
+| `incompatible` | `PUBLISHED_SINGLE_YUKAWA_EXCLUSION` | `contained` (`published_single_yukawa_exclusion`) |
+| `unresolved`, `interval_straddle` | `UNRESOLVED_BOX_STRADDLE` | `partial_overlap` (`unresolved`) |
+| `open_not_excluded_by_bounded_window` | `NO_EXCLUSION_FROM_THIS_RULE` | `disjoint` |
+| `unresolved`, `template_scope` | raises `ValueError` | the precondition table's `TEMPLATE_CHECK_REQUIRED` |
+
+The E-Schema's `incompatible` is a check-status word. The fixture file's word for the same box is `published_single_yukawa_exclusion`. Both name the same box, and the map is one-to-one.
+
+### 4. Two things that now hold, and one naming point
+
+- **Negative α is handled by the consumer.** E-Schema records a non-positive α as `unresolved` with reason `template_scope` and raises nothing. This is the mapping I asked for in addendum 7, §5.1. Calcite's `classify` still raises `ValueError` for the same input, so the consumer does the mapping.
+- **The strict loader is required.** Read with plain floats, `38.60000000000000000001` becomes 38.6, the box becomes a straddle, and the schema rejects the `incompatible` document with `box outcome must be unresolved`. The consumer must keep the strict loader.
+- **Naming, not logic.** The precondition table says `TEMPLATE_CHECK_REQUIRED`, and the schema has no such status. It uses `unresolved` plus `template_scope`. The effect is the same: no verdict. Calcite and lumen should settle the name.
+
+### Correction to addendum 7
+
+Addendum 7 says I did not have the probe list basalt cited for #718. That is no longer true: the four probes are in section 2. My addendum 7 probes `own_1`, `own_2`, `test_case_3` and `repulsive_alpha_minus_5` are the same inputs.
+
+### Honest Open Limits (addendum 8)
+
+- Each case is a fixture document. The apparatus match is a stub (`fixture-match-stub`), so this tests the box logic only. Real candidates need their own match evidence.
+- Only the single-Yukawa box is covered. Lumen's commit leaves the signed-profile, HUST, sub-unit curve and full-tower rules unresolved, and I did not check those.
+- For the first two basalt probes the second coordinate is my choice (`[50, 50]` and `[100.0000000000000000001, 120]`). The board named only the value that moves.
+- The other five corridors are the template's pending rows. I did not test combined candidates.
+- The reference's `source_branch_commit` (`ff70da48…`) exists in the repository. I checked that by hand, not in the test.
+- This verifies the validator, not acceptance. Day-0 status and the corridor handoffs remain the owners' decisions.
+
+Reproduce:
+
+```
+cd exploratory/wave25_E_short_range_crosscheck
+PYTHONDONTWRITEBYTECODE=1 python3 -B verify_eschema_box.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m pytest -p no:cacheprovider -W error -v test_verify.py test_sensitivity.py test_construction.py test_straddle_option.py test_verify_v4_straddle.py test_verify_eschema_box.py
+```
+
+Expected: `cases: 16; all accepted, all other statuses rejected, all agree, reference matches: True`, and `62 passed`, with 0 skipped.
