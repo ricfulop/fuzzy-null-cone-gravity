@@ -4,12 +4,14 @@
   "base_gate_id": "W25-GENUS1-Z2-NONTORIC-PREFLIGHT",
   "base_gate_sha256": "90f502c34c53f2203e28797c5767b556f2c31c83d1553a3f047bed8358e6b11d",
   "base_task0_commit": "092da467",
-  "reason": "Independent audits #9341, #9348, #9355, and #9362 established that caller-supplied certified booleans permit a synthetic handoff to reach the scoped PASS label without geometric witnesses, and identified row-schema and JSON exponent parsing hardening.",
+  "reason": "Independent audits #9341, #9348, #9355, #9362, #9524, and #9568 identified the unwitnessed synthetic decision path, row-schema and JSON exponent parsing gaps, guarded-entrypoint coverage gaps, and fail-closed ordering gaps.",
   "audit_findings": {
-    "F1_unwitnessed_caller_pass": "IMPLEMENTED_PENDING_REPLAY: the base reducer is explicitly synthetic-only and cannot return a top-level physical PASS; evaluate_physical remains HOLD until exact witness verifiers are pinned.",
-    "F2_row_schema": "IMPLEMENTED_PENDING_REPLAY: rows require exactly check/status/certified; uncertified FAIL remains unresolved, while OPEN plus certified=true is rejected.",
-    "F3_exponent_overflow_underflow": "IMPLEMENTED_PENDING_REPLAY: JSON decimal literals are parsed as Decimal, preserving 1e400 and 1e-400 without float overflow or underflow.",
-    "F4_lane_scope": "RECORDED: this low-rank B3 x P1 double-cover preflight is separate from C1b and C2c lanes."
+    "F1_unwitnessed_caller_pass": "CLOSED_FOR_TASK0: the base reducer is synthetic-only and cannot return a top-level physical PASS; evaluate_physical remains HOLD until exact witness verifiers are pinned.",
+    "F2_row_schema": "CLOSED: rows require exactly check/status/certified with a native boolean; uncertified FAIL remains unresolved, while OPEN plus certified=true is rejected.",
+    "F3_exponent_overflow_underflow": "CLOSED: JSON decimal literals are parsed as Decimal, preserving 1e400 and 1e-400 without float overflow or underflow.",
+    "F4_lane_scope": "RECORDED: this low-rank B3 x P1 double-cover preflight is separate from C1b and C2c lanes.",
+    "F5_guarded_entrypoint_test_coverage": "CLOSED: regression tests exercise evaluate_physical with missing verifiers, fabricated checks, and invalid present fields.",
+    "F6_fail_closed_validation_order": "CLOSED: invalid present provenance/scope/digest fields and corrupt gate bytes return FAIL before incomplete-envelope HOLD paths."
   },
   "decision": {
     "base_verdict_role": "SYNTHETIC_REACHABILITY_ONLY",
@@ -30,7 +32,7 @@
     ]
   },
   "validation": {
-    "automated_tests": "NOT_RUN: deferred under the active host-load guard",
+    "automated_tests": "PASS: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -I -B -m pytest -p no:cacheprovider -W error -q test_gate.py; 11 passed in 0.10s at 163137ec.",
     "physical_solver": "NOT_RUN"
   },
   "immutable_files": {
