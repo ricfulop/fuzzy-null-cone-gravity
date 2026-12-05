@@ -57,20 +57,71 @@ LIVE_MUTATIONS: tuple[tuple[str, str, str], ...] = (
 )
 
 
+REQUIRED_LEAN_VERSION = "4.36.0"
+
+
+def _lean_env() -> dict[str, str]:
+    env = dict(os.environ)
+    env["ELAN_OFFLINE"] = "1"
+    return env
+
+
+def _probe_lean_version(bin_path: Path) -> str:
+    """Probe [bin_path, '--version'] with ELAN_OFFLINE=1 and require exact whole-token version == 4.36.0."""
+    if not (bin_path.is_file() and os.access(bin_path, os.X_OK)):
+        raise RuntimeError(f"Lean binary is not executable: {bin_path}")
+    proc = subprocess.run(
+        [str(bin_path), "--version"],
+        capture_output=True,
+        text=True,
+        env=_lean_env(),
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"Lean --version failed (rc={proc.returncode}) on {bin_path}: {proc.stderr.strip()}")
+    out = proc.stdout.strip()
+    m = re.search(r"\(version\s+([^,\s)]+)", out)
+    if not m:
+        raise RuntimeError(f"Unable to parse Lean version from {bin_path} output: {out!r}")
+    ver = m.group(1)
+    if ver != REQUIRED_LEAN_VERSION:
+        raise RuntimeError(f"Lean version mismatch on {bin_path}: expected {REQUIRED_LEAN_VERSION!r}, got {ver!r}")
+    return out.splitlines()[0]
+
+
 def resolve_lean_bin() -> Path:
-    """Resolve Lean 4 binary portably without hardcoded usernames; raises RuntimeError if absent."""
+    """Resolve Lean 4.36.0 binary portably without hardcoded usernames; raises RuntimeError if absent or mismatched."""
     env_bin = os.environ.get("LEAN_BIN")
-    if env_bin:
+    if env_bin is not None and env_bin.strip() != "":
         p = Path(env_bin).expanduser()
-        if p.is_file() and os.access(p, os.X_OK):
-            return p
+        _probe_lean_version(p)
+        return p
+
+    candidates: list[Path] = [
+        Path.home() / ".elan" / "toolchains" / f"leanprover--lean4---v{REQUIRED_LEAN_VERSION}" / "bin" / "lean",
+    ]
     which_bin = shutil.which("lean")
     if which_bin:
-        return Path(which_bin)
-    elan_bin = Path.home() / ".elan" / "bin" / "lean"
-    if elan_bin.is_file() and os.access(elan_bin, os.X_OK):
-        return elan_bin
-    raise RuntimeError("Lean 4 binary not found via LEAN_BIN, PATH, or ~/.elan/bin/lean")
+        candidates.append(Path(which_bin))
+    candidates.append(Path.home() / ".elan" / "bin" / "lean")
+
+    errors: list[str] = []
+    seen: set[str] = set()
+    for cand in candidates:
+        key = str(cand)
+        if key in seen:
+            continue
+        seen.add(key)
+        if not cand.exists():
+            continue
+        try:
+            _probe_lean_version(cand)
+            return cand
+        except RuntimeError as exc:
+            errors.append(str(exc))
+    detail = "; ".join(errors) if errors else "no candidate found"
+    raise RuntimeError(
+        f"Lean {REQUIRED_LEAN_VERSION} binary not found via LEAN_BIN, ~/.elan/toolchains, PATH, or ~/.elan/bin/lean ({detail})"
+    )
 
 
 def _extract_theorems(src: str) -> list[str]:
@@ -79,8 +130,8 @@ def _extract_theorems(src: str) -> list[str]:
 
 def run_lean_verification(write_output: bool = True) -> dict[str, Any]:
     lean_bin = resolve_lean_bin()
-    ver_proc = subprocess.run([str(lean_bin), "--version"], capture_output=True, text=True, check=True)
-    lean_version = ver_proc.stdout.strip().splitlines()[0]
+    lean_version = _probe_lean_version(lean_bin)
+    env = _lean_env()
 
     src_bytes = LEAN_CERT_PATH.read_bytes()
     src = src_bytes.decode("utf-8")
@@ -95,7 +146,7 @@ def run_lean_verification(write_output: bool = True) -> dict[str, Any]:
     assert len(theorems) >= 24, f"Expected >= 24 theorems, got {len(theorems)}"
 
     # 2. Live compile main certificate (strict: 0 errors, 0 warnings)
-    main_proc = subprocess.run([str(lean_bin), str(LEAN_CERT_PATH)], capture_output=True, text=True)
+    main_proc = subprocess.run([str(lean_bin), str(LEAN_CERT_PATH)], capture_output=True, text=True, env=env)
     if main_proc.returncode != 0 or main_proc.stdout.strip() or main_proc.stderr.strip():
         raise RuntimeError(
             f"Lean certification failed (rc={main_proc.returncode}):\n"
@@ -110,7 +161,7 @@ def run_lean_verification(write_output: bool = True) -> dict[str, Any]:
         for thm in theorems:
             axiom_lines.append(f"#print axioms B8eKS106Cert.{thm}")
         axiom_file.write_text("\n".join(axiom_lines) + "\n", encoding="utf-8")
-        ax_proc = subprocess.run([str(lean_bin), str(axiom_file)], capture_output=True, text=True)
+        ax_proc = subprocess.run([str(lean_bin), str(axiom_file)], capture_output=True, text=True, env=env)
         if ax_proc.returncode != 0:
             raise RuntimeError(f"Axiom check failed:\n{ax_proc.stdout}\n{ax_proc.stderr}")
 
@@ -143,7 +194,7 @@ def run_lean_verification(write_output: bool = True) -> dict[str, Any]:
             mut_src = src.replace(target, replacement, 1)
             mut_file = td_path / f"{mid}.lean"
             mut_file.write_text(mut_src, encoding="utf-8")
-            m_proc = subprocess.run([str(lean_bin), str(mut_file)], capture_output=True, text=True)
+            m_proc = subprocess.run([str(lean_bin), str(mut_file)], capture_output=True, text=True, env=env)
             rejected = m_proc.returncode != 0
             if not rejected:
                 raise RuntimeError(f"Mutation {mid} unexpectedly passed Lean!")

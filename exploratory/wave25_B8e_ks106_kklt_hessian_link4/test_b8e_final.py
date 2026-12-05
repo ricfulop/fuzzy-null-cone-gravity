@@ -24,8 +24,9 @@ from crosscheck_zero_import import (
     PIN_BHSR_GATE_SHA,
     DEFAULT_SCRATCH_ROOT,
 )
+from PIL import Image
 from figures_b8e import build_overview_figure
-from lean_verify import resolve_lean_bin, run_lean_verification
+from lean_verify import _probe_lean_version, resolve_lean_bin, run_lean_verification
 from reproduce import (
     _check_frozen_d00,
     _check_pdf_arial_only,
@@ -76,13 +77,70 @@ def test_e5b_pure_init_lean_436_live_and_mutations() -> None:
     assert recomputed["live_mutations_rejected"] == recomputed["live_mutations_tested"]
 
 
+def test_e5b_lean_version_guard_negative_controls(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """Enforce #10003/#10184 whole-token Lean == 4.36.0 guard on both PATH and LEAN_BIN."""
+    empty_home = tmp_path / "empty_home"
+    empty_home.mkdir()
+    monkeypatch.setattr(Path, "home", classmethod(lambda cls: empty_home))
+    monkeypatch.delenv("LEAN_BIN", raising=False)
+
+    # 1. Missing Lean everywhere -> RuntimeError
+    monkeypatch.setenv("PATH", str(tmp_path / "no_bin"))
+    with pytest.raises(RuntimeError):
+        resolve_lean_bin()
+
+    def _make_stub(name: str, body: str) -> Path:
+        d = tmp_path / name
+        d.mkdir(exist_ok=True)
+        p = d / "lean"
+        p.write_text("#!/bin/sh\n" + body + "\n", encoding="utf-8")
+        p.chmod(0o755)
+        return p
+
+    # 2. Bad outputs & wrong versions rejected on BOTH PATH and LEAN_BIN
+    bad_cases = [
+        ("empty_out", "exit 0"),
+        ("garbage_out", "echo 'not lean at all'"),
+        ("nonzero_rc", "echo 'Lean (version 4.36.0)' >&2; exit 1"),
+        ("v_4_99_0", "echo 'Lean (version 4.99.0, arm64-apple-darwin24.6.0, Release)'"),
+        ("v_4_36_0_rc1", "echo 'Lean (version 4.36.0-rc1, arm64-apple-darwin24.6.0, Release)'"),
+        ("v_4_36_0_1", "echo 'Lean (version 4.36.0.1, arm64-apple-darwin24.6.0, Release)'"),
+    ]
+    for label, body in bad_cases:
+        stub = _make_stub(label, body)
+        monkeypatch.delenv("LEAN_BIN", raising=False)
+        monkeypatch.setenv("PATH", str(stub.parent))
+        with pytest.raises(RuntimeError):
+            resolve_lean_bin()
+
+        monkeypatch.setenv("LEAN_BIN", str(stub))
+        with pytest.raises(RuntimeError):
+            resolve_lean_bin()
+
+    # 3. Valid exact whole-token 4.36.0 formats accepted (with and without trailing comma)
+    for label, line in (
+        ("ok_comma", "Lean (version 4.36.0, arm64-apple-darwin24.6.0, Release)"),
+        ("ok_paren", "Lean (version 4.36.0)"),
+    ):
+        stub = _make_stub(label, f"echo '{line}'")
+        assert _probe_lean_version(stub) == line
+        monkeypatch.setenv("LEAN_BIN", str(stub))
+        assert resolve_lean_bin() == stub
+
+
 def test_e6_deterministic_figure_arial_fonts_and_reproduce_check() -> None:
-    # 1. Bit-for-bit deterministic PNG & PDF check against committed artifacts
-    png_before = hashlib.sha256((LANE_DIR / "figures" / "b8e_ks106_overview.png").read_bytes()).hexdigest()
-    pdf_before = hashlib.sha256((LANE_DIR / "figures" / "b8e_ks106_overview.pdf").read_bytes()).hexdigest()
-    rebuilt = build_overview_figure()
-    assert rebuilt["png_sha256"] == png_before
-    assert rebuilt["pdf_sha256"] == pdf_before
+    # 1. Two-run bit-for-bit deterministic PNG & PDF check against committed artifacts + 300-DPI check
+    png_path = LANE_DIR / "figures" / "b8e_ks106_overview.png"
+    pdf_path = LANE_DIR / "figures" / "b8e_ks106_overview.pdf"
+    png_before = hashlib.sha256(png_path.read_bytes()).hexdigest()
+    pdf_before = hashlib.sha256(pdf_path.read_bytes()).hexdigest()
+    rebuilt_1 = build_overview_figure()
+    rebuilt_2 = build_overview_figure()
+    assert rebuilt_1["png_sha256"] == rebuilt_2["png_sha256"] == png_before
+    assert rebuilt_1["pdf_sha256"] == rebuilt_2["pdf_sha256"] == pdf_before
+    with Image.open(png_path) as im:
+        dpi = im.info.get("dpi")
+        assert dpi is not None and round(dpi[0]) == 300 and round(dpi[1]) == 300
 
     # 2. Arial-only PDF font verification
     fonts = _check_pdf_arial_only(LANE_DIR / "figures" / "b8e_ks106_overview.pdf")
