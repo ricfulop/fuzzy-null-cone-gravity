@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D98).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D99).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -911,6 +911,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M15", ["T24", "points", "rows"]),
     ("M16", ["T16", "T6"]),
     ("M17", ["T17", "T28"]),
+    ("M19", ["T24", "T32", "T33", "points"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -1996,6 +1997,77 @@ def test_M17_fails_T17_and_T28_only_and_leaves_the_gate_and_the_switch_unchanged
     assert len(fails["T17"]) == 3                 # I06, I08 and I16 among I01 to I18
     assert len(fails["T28"]) == 5                 # the five joints
     assert rp._CORNER_CONSENSUS.get() is False    # run_checks resets the switch
+
+
+# ---------------------------------------------------------------- M19, the point rule without the box check (D99)
+
+# The gate's M19 line is the point rule without the box check, with the floor kept; its freeze list (B01, B04, B05, B07, B08,
+# B10, B14) is provenance only. calcite #8263 fixes the scope as the global point-label reading: label skips the lightest-mass
+# box step for every call in the M19 run, the boundary-reference callers included, and the 3x guard, the sum-only floor, the
+# input guards and the joint and interval rules are unchanged. The measured change set is the 14 point and probe labels
+# below, with kills points 14, T24 6, T32 2 and T33 3, and T17, T28 and the rows clean. M19 is independent of M17 (D98).
+M19_KILLS = ["T24", "T32", "T33", "points"]
+M19_FLIPS = ["B01", "B04", "B05", "B07", "B08", "B10", "B14", "B26", "I19.p1", "I19.p2",
+             "I43.p1", "I43.p2", "I43.p9", "I43.p10"]
+M19_FREEZE_FLIPS = ["B01", "B04", "B05", "B07", "B08", "B10", "B14"]
+
+
+def _m19_on():
+    return rp._POINT_BOXFREE.set(True)
+
+
+def _m19_off(token):
+    rp._POINT_BOXFREE.reset(token)
+
+
+def test_M19_the_switch_is_off_outside_a_run_and_inside_one_the_box_step_goes_and_the_floor_and_guards_stay(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    assert rp._POINT_BOXFREE.get() is False
+    assert rp.label(F(6, 100), "NO", F(2, 100), th) == "FAIL_OSC"                # the box step, outside a run
+    token = _m19_on()
+    try:
+        assert rp.label(F(6, 100), "NO", F(2, 100), th) == "SURVIVES_OSC_LCDM"   # the box step is off for every call
+        assert rp.label(F(1, 100), "NO", None, th) == "FAIL_OSC"                  # the sum-only floor is kept
+        with pytest.raises(ValueError, match="3x guard"):
+            rp.label(F(6, 100), "NO", F(3, 100), th)                              # the 3x guard is kept
+        with pytest.raises(ValueError, match="ordering must be one of"):
+            rp.label(F(6, 100), "XX", None, th)                                   # the input guards are kept
+    finally:
+        _m19_off(token)
+    assert rp._POINT_BOXFREE.get() is False
+
+
+def test_M19_changes_exactly_the_14_point_and_probe_labels_and_no_joint_or_interval(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    base = _all_outcomes(gate29, th)
+    token = _m19_on()
+    try:
+        m19 = _all_outcomes(gate29, th)
+    finally:
+        _m19_off(token)
+    assert sorted(i for i in base if base[i] != m19[i]) == sorted(M19_FLIPS)
+
+
+def test_M19_the_seven_freeze_fixtures_are_among_the_fourteen_flips():
+    assert set(M19_FREEZE_FLIPS) <= set(M19_FLIPS)     # the gate's freeze list is provenance; the measured set is wider
+
+
+def test_M19_fails_points_T24_T32_and_T33_only_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M19")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M19_KILLS
+    for name in rp.KILL_CHECKS:
+        if name not in M19_KILLS:
+            assert fails[name] == [], name
+    assert len(fails["points"]) == 14
+    assert len(fails["T24"]) == 6
+    assert len(fails["T32"]) == 2
+    assert len(fails["T33"]) == 3
+    assert rp._POINT_BOXFREE.get() is False       # run_checks resets the switch
 
 
 # ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)

@@ -1387,3 +1387,41 @@ names no check, and the record shows that the probe I43.p5 also fails T24.
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (231 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
 -B reproduce_v2.py.
+
+## Reproduce step, slice 2, thirty-eighth commit (E-cosmo D99)
+
+M19 is registered at the global point-label scope that calcite recommends on the board (#8263, reply to #8255). It settles
+the choice between the global and fixture-only readings that the D98 section left to the gate owner (#8112).
+
+- **M19** (kind "point_box") sets _POINT_BOXFREE for its run only. label reads the switch at its top and sets box to False,
+  so the lightest-mass box step is skipped for every call in the run: the point, row and probe readers, and the
+  boundary-reference callers. The 3x guard, the sum-only floor, the input guards and the joint and interval rules are
+  unchanged. The interval rule checks both endpoints against the box edges before it calls label (classify_interval), so
+  its endpoint reads do not move.
+- **Change set: 14 point and probe labels.** B01, B04, B05, B07, B08, B10, B14, B26, I19.p1, I19.p2, I43.p1, I43.p2, I43.p9
+  and I43.p10. No row, joint or interval label changes. The gate's freeze list (B01, B04, B05, B07, B08, B10, B14) is
+  provenance and a subset of the measured set.
+- **Kills: points 14, T24 6, T32 2 and T33 3.** T17, T28 and the rows are clean. The counts match pumice's global replay
+  (#8096).
+- **Composition.** The 19-flip replay is M17 (five joints: T17 3, T28 5) plus M19 (14 labels: points 14, T24 6, T32 2,
+  T33 3). Its six-check kill set is points, T17, T24, T28, T32 and T33.
+
+Results sha256 daa9f235c41c3d56a8799c8c958c0461e6eb3e7dc6708bf194a547273fa04bdd (was
+c8bace4538488ffee64d434758841623fc3a6cecc1a91a91597d74196574b941). The regenerated record differs from D98 only in the
+decision, the M19 entry and the open-in-slice text. All 28 mutants are as expected, and the baseline T34_gap_claim FAIL is
+unchanged (it is not a kill).
+
+Tests. test_e_cosmo_v2.py gains the M19 kill row and four M19 tests: the switch is off outside a run, and inside one the box
+step goes while the floor and the guards stay; exactly the 14 labels change; the seven freeze fixtures are among them; and
+the mutant kills points, T24, T32 and T33 with counts 14, 6, 2 and 3, and writes nothing into the gate. 236 tests pass under
+-W error with 0 skipped (231 at D98).
+
+Still open in this slice: M18, M20 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, the handoff by
+reference (T31, pending), and the T1 check named by the gate for M5 and M6. M18 is next in the registration order (the
+gate's classify_interval box-range mutant; calcite's preflight is #8134, and the M17 and M18 composition is #8140,
+diagnostics only). For the gate owner: the M16 reading (D95) needs confirming; the M8 annotation omits R22; the M15
+annotation names no check, and the record shows that the probe I43.p5 also fails T24.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (236 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
+-B reproduce_v2.py.
