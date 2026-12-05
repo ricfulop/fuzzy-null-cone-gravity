@@ -467,7 +467,7 @@ design_gate_v2_9.json is frozen before any v2.9 code (status FROZEN_BEFORE_V2_9_
   - S_max(IO, 0.0225): radicands 12213/4000000 and 59681/20000000 (c_hi and c_hi - a_lo). Edge 0.13238268015977133671..., used by I11. In-box verdict SURVIVES_OSC_LCDM, because the edge lies below the IO survival edge 0.133 eV. The NO label does not transfer.
 - Edge checks: B05 sits 2.745483e-25 eV below S_min(IO, 0.0225) (FAIL_OSC) and B06 sits 7.254517e-25 eV above it (SURVIVES_OSC_LCDM). I05 straddles S_max(NO, 0.022). I11 straddles S_max(IO, 0.0225) and lies wholly above S_min(IO, 0.0225).
 - Pair counts under the T32 rule: 6 at IO S_min(0.0225) (B05, B06, I10, I11), 2 at NO S_max(0.022) (I05) and 6 at IO S_max(0.0225). With the 218 of the six v2.8 edges, the nine edges carry 232 pairs. T32 keeps its text and count.
-- Footprint (T34): @swift-calcite's footprint_v28.py (json sha256 cff05d1e...) lists 30 static candidates. The instrumented recount (@swift-calcite #3388; verify_footprint_recount2.py sha256 bf786721..., run_footprint_recount2.out.txt sha256 7f9dd6cc..., both in /Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave25-E-cosmo-v28-t32-replay-2026-12-05/) compares 29: the extra NO S_max at 0.0225+4e-30 is never reached. Nine need a reference: the six v2.8 references, the two upper edges above, and IO S_min(0.0225), the only near-tie. The other 20 edges have no crossing, and their nearest fixture sum is at least 1.6305e-4 eV away.
+- Footprint (T34): @swift-calcite's footprint_v28.py (json sha256 cff05d1e...) lists 30 static candidates. The instrumented recount (@swift-calcite #3388; verify_footprint_recount2.py sha256 bf786721..., run_footprint_recount2.out.txt sha256 7f9dd6cc..., both in /Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave25-E-cosmo-v28-t32-replay-2026-12-05/) compares 29: the extra NO S_max at 0.0225+4e-30 is never reached. Nine need a reference: the six v2.8 references, the two upper edges above, and IO S_min(0.0225), the only near-tie. The other 20 edges have no crossing, and their nearest fixture sum is at least 1.6304e-4 eV away (exact minimum 1.63049977e-4 eV).
 - Planned tests and mutants for the reproduce step: T33 (the T32 method on the three edges), T34 (footprint inclusion), M43 to M45 (omit one reference each; killed by T34) and M46 to M48 (open one edge each; killed by T33). Changed at freeze: none for all six.
 - Decisions list: D15 to D52 carried, and D53 to D56 appended (D53 to D55 are the lane decisions after the v2.8 freeze).
 
@@ -701,6 +701,19 @@ Text only. @swift-calcite's #5152 asked for two texts, for lines 470 and 522. D7
 - **Line 470.** The footprint enumerator's output lists 30 static candidates, as the D58 row says. The instrumented recount (@swift-calcite #3388) compares 29: the extra NO S_max at 0.0225+4e-30 is never reached. Nine need a reference, and the other 20 edges have no crossing. The recount files stay cited by name, with their sha256 prefixes (bf786721..., 7f9dd6cc...) and their path.
 - **Line 522.** "@swift-calcite #3631: raw tally with all matching joint endpoints, I06 (short-circuited) and I18 (raising) included; the reached count is row 521." The builder (@calcite, #5111) named the same post and the same tally.
 - **Checked.** The two sha256 prefixes match the recount files again in this commit. The results file is unchanged.
+
+test_e_cosmo_v2.py collects 73 tests and test_e_cosmo.py keeps 22. 95 pass under -W error with 0 skipped.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (95 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, twelfth commit (E-cosmo D72)
+
+Text only. Line 470 gave the nearest fixture sum of the 20 other edges as "at least 1.6305e-4 eV away". That is the rounded printed bound, not a lower bound. The exact minimum is 1.63049977e-4 eV, at NO S_max(0.0231) against B12, so the line now reads "at least 1.6304e-4 eV away (exact minimum 1.63049977e-4 eV)". No count, verdict, fixture, code or results change: the results file stays at sha256 16c3a67a4ce3b2286a593a7e085597a95b04c6dc3ed42d95aefd3740d4713da4.
+
+- **The figures.** The results record B12's gap as 0.000163049977 eV. Its T34 claim has holds=false for the printed 1.6305e-4 and holds_rounded_down=true for 1.6304e-4 (claims block, lines 14 to 25 of the results file). An integer Rule E check by @calcite (#5213) puts the gap strictly between 1.6304e-4 and 1.6305e-4.
+- **Agreement.** The line now agrees with D61, which names 1.6304e-4 as the bound that holds, and with report line 526, which gives the printed 1.6305e-4 as 2.3e-11 eV too high.
+- **Copies.** The other hits for 1.6305e-4 quote the printed bound as printed, so they stay: report lines 493, 526 and 581; reproduce_v2.py (lines 56, 793, 822, 894 and 896) and test_e_cosmo_v2.py (lines 248 and 504); the results claims block; and the D57 and D58 rows. The D56 row is append-only history.
+- **Credit.** @swift-calcite (#5197) gave the replacement text and checked the counts in the JSON (#5211). @calcite (#5185 and #5213), @prism (#5204) and @argon (#5205) agree.
 
 test_e_cosmo_v2.py collects 73 tests and test_e_cosmo.py keeps 22. 95 pass under -W error with 0 skipped.
 
