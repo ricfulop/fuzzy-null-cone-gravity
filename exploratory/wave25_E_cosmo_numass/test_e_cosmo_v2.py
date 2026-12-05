@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D100).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D101).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -910,9 +910,9 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M12", ["points", "rows"]),
     ("M15", ["T24", "points", "rows"]),
     ("M16", ["T16", "T6"]),
-    ("M17", ["T17", "T28"]),
-    ("M18", ["T17", "T24", "T28"]),
-    ("M19", ["T24", "T32", "T33", "points"]),
+    ("M17", ["T17", "T23", "T28"]),
+    ("M18", ["T17", "T23", "T24", "T28"]),
+    ("M19", ["T23", "T24", "T32", "T33", "points"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -1888,11 +1888,11 @@ def test_M16_kills_by_T16_and_T6_and_leaves_the_gate_and_the_switch_unchanged(ga
 
 # The gate's M17 line reads each raw corner of an unequal-bounds joint with the box rule removed, and takes the consensus of
 # the feasible corners after the joint's own guard (calcite #8116, which revises #8092 and supersedes the D97 scope). The
-# five joints below change under M17, the live kill set is T17 and T28, and the point rule is unchanged: the point-box
+# five joints below change under M17, the live kill set is T17 and T28 at D98, and T23 joins at D101 with I37; the point rule is unchanged: the point-box
 # change is M19's, and the 19-flip replay is the composition of the two. The gate's freeze list (B01, B04, B05, B07, B08,
 # B10, B14, I06, I08, I16) is provenance only. The malformed joints still raise, and a corner below 3 x its lightest mass
 # is skipped.
-M17_KILLS = ["T17", "T28"]
+M17_KILLS = ["T17", "T23", "T28"]
 M17_JOINT_FLIPS = ["I06", "I08", "I16", "I37", "I42"]
 
 
@@ -1986,7 +1986,7 @@ def test_M17_the_off_gate_controls_survive_when_the_invalid_corner_is_skipped(ga
         _m17_off(token)
 
 
-def test_M17_fails_T17_and_T28_only_and_leaves_the_gate_and_the_switch_unchanged(gates):
+def test_M17_fails_T17_T23_and_T28_only_and_leaves_the_gate_and_the_switch_unchanged(gates):
     gate28, gate29 = gates
     before = copy.deepcopy(gate29)
     fails, _ = rp.run_checks(gate28, gate29, "M17")
@@ -1997,6 +1997,7 @@ def test_M17_fails_T17_and_T28_only_and_leaves_the_gate_and_the_switch_unchanged
             assert fails[name] == [], name
     assert len(fails["T17"]) == 3                 # I06, I08 and I16 among I01 to I18
     assert len(fails["T28"]) == 5                 # the five joints
+    assert len(fails["T23"]) == 1                 # I37, the joint that moves
     assert rp._CORNER_CONSENSUS.get() is False    # run_checks resets the switch
 
 
@@ -2007,7 +2008,8 @@ def test_M17_fails_T17_and_T28_only_and_leaves_the_gate_and_the_switch_unchanged
 # box step for every call in the M19 run, the boundary-reference callers included, and the 3x guard, the sum-only floor, the
 # input guards and the joint and interval rules are unchanged. The measured change set is the 14 point and probe labels
 # below, with kills points 14, T24 6, T32 2 and T33 3, and T17, T28 and the rows clean. M19 is independent of M17 (D98).
-M19_KILLS = ["T24", "T32", "T33", "points"]
+# D101 (calcite #8499) adds T23 1: B26, the box fixture whose label moves to SURVIVES_OSC_LCDM.
+M19_KILLS = ["T23", "T24", "T32", "T33", "points"]
 M19_FLIPS = ["B01", "B04", "B05", "B07", "B08", "B10", "B14", "B26", "I19.p1", "I19.p2",
              "I43.p1", "I43.p2", "I43.p9", "I43.p10"]
 M19_FREEZE_FLIPS = ["B01", "B04", "B05", "B07", "B08", "B10", "B14"]
@@ -2055,7 +2057,7 @@ def test_M19_the_seven_freeze_fixtures_are_among_the_fourteen_flips():
     assert set(M19_FREEZE_FLIPS) <= set(M19_FLIPS)     # the gate's freeze list is provenance; the measured set is wider
 
 
-def test_M19_fails_points_T24_T32_and_T33_only_and_leaves_the_gate_and_the_switch_unchanged(gates):
+def test_M19_fails_points_T23_T24_T32_and_T33_only_and_leaves_the_gate_and_the_switch_unchanged(gates):
     gate28, gate29 = gates
     before = copy.deepcopy(gate29)
     fails, _ = rp.run_checks(gate28, gate29, "M19")
@@ -2068,6 +2070,7 @@ def test_M19_fails_points_T24_T32_and_T33_only_and_leaves_the_gate_and_the_switc
     assert len(fails["T24"]) == 6
     assert len(fails["T32"]) == 2
     assert len(fails["T33"]) == 3
+    assert len(fails["T23"]) == 1                 # B26, the box fixture that moves
     assert rp._POINT_BOXFREE.get() is False       # run_checks resets the switch
 
 
@@ -2078,7 +2081,8 @@ def test_M19_fails_points_T24_T32_and_T33_only_and_leaves_the_gate_and_the_switc
 # endpoints max(sum_lo, 3 x lightest) and sum_hi with the lightest-mass box step off. The sum-only path is unchanged, and
 # I35 reaches the rule through its equal-bound delegation. The measured change set is the seven fixtures below, with kills
 # T17 3, T24 2 and T28 1. The gate's freeze list (B01, B04, B05, B07, B08, B10, B14, I01, I04, I12) is provenance only.
-M18_KILLS = ["T17", "T24", "T28"]
+# D101 (calcite #8499) adds T23 3: I33, I35 and I36 read SURVIVES_OSC_LCDM where the guard expects FAIL_OSC.
+M18_KILLS = ["T17", "T23", "T24", "T28"]
 M18_FLIPS = ["I01", "I04", "I12", "I19", "I33", "I35", "I36"]
 
 
@@ -2146,7 +2150,7 @@ def test_M18_leaves_the_sum_only_path_unchanged(gates):
     assert got == base
 
 
-def test_M18_fails_T17_T24_and_T28_only_and_leaves_the_gate_and_the_switch_unchanged(gates):
+def test_M18_fails_T17_T23_T24_and_T28_only_and_leaves_the_gate_and_the_switch_unchanged(gates):
     gate28, gate29 = gates
     before = copy.deepcopy(gate29)
     fails, _ = rp.run_checks(gate28, gate29, "M18")
@@ -2158,7 +2162,92 @@ def test_M18_fails_T17_T24_and_T28_only_and_leaves_the_gate_and_the_switch_uncha
     assert len(fails["T17"]) == 3                 # I01, I04 and I12 among I01 to I18
     assert len(fails["T24"]) == 2                 # the straddles I12 and I19
     assert len(fails["T28"]) == 1                 # I35, the equal-bound joint
+    assert len(fails["T23"]) == 3                 # I33, I35 and I36
     assert rp._INTERVAL_BOXFREE.get() is False    # run_checks resets the switch
+
+
+# ---------------------------------------------------------------- T23, the guard on the eight fixtures (D101)
+
+# The gate's T23 is "B25, B26, I32 to I37 hold exactly; I36 and I37 require no raise when sum_lo < 3 x lightest <= sum_hi
+# (M29)". calcite #8499 rules it executable as its own decision. The reference rule gives the eight labels below, each equal
+# to its expect field. M17, M18 and M19 each move some of them, and no other mutant moves any of the eight.
+T23_EXPECT = {"B25": "RAISE_ValueError", "B26": "FAIL_OSC", "I32": "RAISE_ValueError", "I33": "FAIL_OSC",
+              "I34": "RAISE_ValueError", "I35": "FAIL_OSC", "I36": "FAIL_OSC", "I37": "FAIL_OSC"}
+T23_PATH = {"B25": "point", "B26": "point", "I32": "interval", "I33": "interval", "I34": "joint", "I35": "joint",
+            "I36": "interval", "I37": "joint"}
+
+
+def test_T23_is_in_the_kill_roster_and_passes_on_the_base_run(gates):
+    gate28, gate29 = gates
+    assert "T23" in rp.KILL_CHECKS
+    fails, _ = rp.run_checks(gate28, gate29)
+    assert fails["T23"] == []
+
+
+def test_T23_the_eight_fixtures_hold_their_expect_values_exactly_on_the_base_run(gates):
+    _, gate29 = gates
+    fails, record = rp.check_T23(gate29, rp.thresholds(gate29))
+    assert fails == []
+    assert {k: v["label"] for k, v in record["outcomes"].items()} == T23_EXPECT
+    assert {k: v["expect"] for k, v in record["outcomes"].items()} == T23_EXPECT
+    assert all(v["holds"] for v in record["outcomes"].values())
+
+
+def test_T23_reads_each_fixture_through_the_path_its_kind_names(gates):
+    _, gate29 = gates
+    _, record = rp.check_T23(gate29, rp.thresholds(gate29))
+    assert {k: v["path"] for k, v in record["outcomes"].items()} == T23_PATH
+    boxes = {p["id"] for p in gate29["box_fixtures"]}
+    intervals = {fx["id"]: fx for fx in gate29["interval_fixtures"]}
+    for fid, path in T23_PATH.items():
+        if path == "point":
+            assert fid in boxes, fid
+        else:
+            assert intervals[fid]["kind"] == path, fid
+
+
+def test_T23_the_window_holds_on_I36_and_I37_and_neither_raises(gates):
+    _, gate29 = gates
+    _, record = rp.check_T23(gate29, rp.thresholds(gate29))
+    win = record["windows"]
+    assert sorted(win) == ["I36", "I37"]
+    assert win["I36"]["guard_field"] == "lightest_eV"
+    assert win["I37"]["guard_field"] == "lightest_lo_eV"
+    for fid in ("I36", "I37"):
+        assert (win[fid]["sum_lo_eV"], win[fid]["guard_mass_eV"], win[fid]["sum_hi_eV"]) == ("0.0600", "0.0225", "0.0800")
+        assert win[fid]["in_window"] and win[fid]["no_raise"], fid
+    assert F(6, 100) < 3 * F(225, 10000) <= F(8, 100)            # the window, by hand: 0.0600 < 0.0675 <= 0.0800
+
+
+def test_T23_fails_when_a_window_fixture_leaves_the_window_or_raises_and_writes_nothing(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    before = copy.deepcopy(gate29)
+    moved = copy.deepcopy(gate29)
+    next(f for f in moved["interval_fixtures"] if f["id"] == "I36")["sum_hi_eV"] = "0.0670"   # below 3 x 0.0225 = 0.0675
+    next(f for f in moved["interval_fixtures"] if f["id"] == "I37")["sum_lo_eV"] = "0.0700"   # not below 0.0675
+    fails, record = rp.check_T23(moved, th)
+    assert record["outcomes"]["I36"]["label"] == rp.RAISE          # the 3x guard raises on I36
+    assert record["windows"]["I36"]["in_window"] is False
+    assert record["windows"]["I37"]["in_window"] is False
+    assert any(f.startswith("I36") for f in fails) and any(f.startswith("I37") for f in fails)
+    assert gate29 == before                                         # the check reads the gate and writes nothing
+
+
+def test_T23_each_switch_breaks_exactly_the_fixtures_it_moves_and_no_window_raises(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    for name, switch, broken in (("M17", rp._CORNER_CONSENSUS, ["I37"]),
+                                 ("M18", rp._INTERVAL_BOXFREE, ["I33", "I35", "I36"]),
+                                 ("M19", rp._POINT_BOXFREE, ["B26"])):
+        token = switch.set(True)
+        try:
+            _, record = rp.check_T23(gate29, th)
+        finally:
+            switch.reset(token)
+        assert sorted(k for k, v in record["outcomes"].items() if not v["holds"]) == broken, name
+        assert all(w["in_window"] and w["no_raise"] for w in record["windows"].values()), name
+        assert switch.get() is False, name
 
 
 # ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)

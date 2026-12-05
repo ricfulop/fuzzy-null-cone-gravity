@@ -5,6 +5,7 @@
     "T17": "PASS",
     "T21": "PASS",
     "T22": "PASS",
+    "T23": "PASS",
     "T24": "PASS",
     "T28": "PASS",
     "T31": "PASS",
@@ -50,7 +51,7 @@
     "reached_edges": 29,
     "references": 9
   },
-  "decision": "D100",
+  "decision": "D101",
   "edges": [
     {
       "bracket_41_hi_eV": "0.05878431004734465005886877119732399109608",
@@ -978,10 +979,12 @@
       "as_expected": true,
       "expected": [
         "T17",
+        "T23",
         "T28"
       ],
       "kills": [
         "T17",
+        "T23",
         "T28"
       ]
     },
@@ -989,11 +992,13 @@
       "as_expected": true,
       "expected": [
         "T17",
+        "T23",
         "T24",
         "T28"
       ],
       "kills": [
         "T17",
+        "T23",
         "T24",
         "T28"
       ]
@@ -1001,12 +1006,14 @@
     "M19": {
       "as_expected": true,
       "expected": [
+        "T23",
         "T24",
         "T32",
         "T33",
         "points"
       ],
       "kills": [
+        "T23",
         "T24",
         "T32",
         "T33",
@@ -1583,6 +1590,84 @@
       ]
     },
     "reading": "rules.sum_only_floors (T21, D77): F60 < F <= F60 + 1e-60 and L24 < F <= H24 with H24 = L24 + 1e-24, both by Rule E at lightest mass 0; the sums of B17 to B24 and I20 to I31 are the points of these brackets"
+  },
+  "t23": {
+    "outcomes": {
+      "B25": {
+        "expect": "RAISE_ValueError",
+        "holds": true,
+        "label": "RAISE_ValueError",
+        "path": "point",
+        "reason": "3x guard: sum below 3 x lightest"
+      },
+      "B26": {
+        "expect": "FAIL_OSC",
+        "holds": true,
+        "label": "FAIL_OSC",
+        "path": "point",
+        "reason": null
+      },
+      "I32": {
+        "expect": "RAISE_ValueError",
+        "holds": true,
+        "label": "RAISE_ValueError",
+        "path": "interval",
+        "reason": "3x guard on lightest"
+      },
+      "I33": {
+        "expect": "FAIL_OSC",
+        "holds": true,
+        "label": "FAIL_OSC",
+        "path": "interval",
+        "reason": null
+      },
+      "I34": {
+        "expect": "RAISE_ValueError",
+        "holds": true,
+        "label": "RAISE_ValueError",
+        "path": "joint",
+        "reason": "3x guard on lightest_lo"
+      },
+      "I35": {
+        "expect": "FAIL_OSC",
+        "holds": true,
+        "label": "FAIL_OSC",
+        "path": "joint",
+        "reason": null
+      },
+      "I36": {
+        "expect": "FAIL_OSC",
+        "holds": true,
+        "label": "FAIL_OSC",
+        "path": "interval",
+        "reason": null
+      },
+      "I37": {
+        "expect": "FAIL_OSC",
+        "holds": true,
+        "label": "FAIL_OSC",
+        "path": "joint",
+        "reason": null
+      }
+    },
+    "windows": {
+      "I36": {
+        "guard_field": "lightest_eV",
+        "guard_mass_eV": "0.0225",
+        "in_window": true,
+        "no_raise": true,
+        "sum_hi_eV": "0.0800",
+        "sum_lo_eV": "0.0600"
+      },
+      "I37": {
+        "guard_field": "lightest_lo_eV",
+        "guard_mass_eV": "0.0225",
+        "in_window": true,
+        "no_raise": true,
+        "sum_hi_eV": "0.0800",
+        "sum_lo_eV": "0.0600"
+      }
+    }
   },
   "table_coverage": {
     "reached_masses_not_in_box_edges_decimal": [

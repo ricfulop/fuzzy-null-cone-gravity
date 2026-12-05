@@ -1457,3 +1457,38 @@ omits R22; the M15 annotation names no check, and the record shows that the prob
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (242 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
 -B reproduce_v2.py.
+
+## Reproduce step, slice 2, fortieth commit (E-cosmo D101)
+
+calcite #8499 rules that T23 joins the executable roster, as a separate decision. It is check_T23, the gate's guard clause
+"B25, B26, I32 to I37 hold exactly; I36 and I37 require no raise when sum_lo < 3 x lightest <= sum_hi (M29)".
+
+- **T23.** Each fixture goes through the classification path its kind names: point_outcome for B25 and B26, interval_outcome
+  for I32, I33 and I36, and joint_outcome for I34, I35 and I37. Its label must equal its expect field exactly. The baseline
+  gives RAISE_ValueError for B25, I32 and I34, and FAIL_OSC for B26, I33, I35, I36 and I37.
+- **No raise on the window.** For I36 the window is read with lightest_eV, and for I37 with lightest_lo_eV: 0.0600 < 3 x 0.0225
+  = 0.0675 <= 0.0800 on both. The window must hold on the fixture, and the label must not be RAISE. On a copy of the gate,
+  moving I36's sum_hi below 0.0675 and I37's sum_lo above it fails both fixtures; the gate is not written.
+- **Reference rule.** The check reads compare_ends True and the gate's contact, as check_T28 reads its joints, so the M13
+  control stays with T17.
+- **Kill sets.** M17 adds T23 1: I37 reads UNRESOLVED_INTERVAL where FAIL_OSC is expected. M18 adds T23 3: I33, I35 and I36
+  read SURVIVES_OSC_LCDM where FAIL_OSC is expected, and I36 does not raise. M19 adds T23 1: B26 reads SURVIVES_OSC_LCDM. The
+  kill sets are now M17 T17, T23, T28; M18 T17, T23, T24, T28; M19 T23, T24, T32, T33, points. No other mutant's kill set
+  changes.
+- **Record.** The regenerated record differs from D100 (eb49b81d) in the decision, the t23 block, the T23 entry of checks and
+  the three mutant entries, nothing else. All 29 mutants are as expected. T34_gap_claim is still the only baseline FAIL.
+
+Results sha256 2a322d1802ae42f64c7d0f395ac7fe603dc6bd4665dc81e9586da6d003a3a75c (was eb49b81d59569adf46f96ac575c5d5a8e9cde253afa981025964685642ba979b).
+
+Tests. test_e_cosmo_v2.py gains the three kill-set constants with their run-check counts (T23: M17 1, M18 3, M19 1), the three
+rows of the kill table, and six T23 tests: the roster and the base run; the eight exact labels; the path each kind names; the
+window with no raise; the two window negatives, which leave the gate unchanged; and each switch breaking exactly the fixtures
+it moves. 248 tests pass under -W error with 0 skipped (242 at D100).
+
+Still open in this slice: M20 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, and the handoff by reference
+(T31, pending). The gate-owner questions from D99 stand: the M16 reading (D95) needs confirming; the M8 annotation omits R22;
+the M15 annotation names no check, and the record shows that the probe I43.p5 also fails T24.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (248 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
+-B reproduce_v2.py.

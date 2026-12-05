@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D100).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D101).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -255,18 +255,20 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              "M12": ["points", "rows"],
              "M15": ["T24", "points", "rows"],
              "M16": ["T16", "T6"],
-             # M17 (D98): the live set under the mutant, measured (calcite #8116); not a gate name
-             "M17": ["T17", "T28"],
-             # M18 (D100): the live set under the mutant, measured (calcite #8375); not a gate name
-             "M18": ["T17", "T24", "T28"],
-             # M19 (D99): the live set under the mutant, measured (calcite #8263); not a gate name
-             "M19": ["T24", "T32", "T33", "points"]}
+             # M17 (D98): the live set under the mutant, measured (calcite #8116); not a gate name. T23 joins at D101 (I37).
+             "M17": ["T17", "T23", "T28"],
+             # M18 (D100): the live set under the mutant, measured (calcite #8375); not a gate name. T23 joins at D101 (I33, I35 and I36).
+             "M18": ["T17", "T23", "T24", "T28"],
+             # M19 (D99): the live set under the mutant, measured (calcite #8263); not a gate name. T23 joins at D101 (B26).
+             "M19": ["T23", "T24", "T32", "T33", "points"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes. T6 joined at D91 with M10:
 # no mutant before M10 changes a guard, so no kill set before D91 changes. T16 joined at D95 with M16: no mutant before M16
-# changes a numerics input, so no kill set before D95 changes.
+# changes a numerics input, so no kill set before D95 changes. T23 joined at D101 with the guard on the eight
+# fixtures B25, B26 and I32 to I37: M17, M18 and M19 move some of them and no other mutant does, so only their
+# kill sets change.
 KILL_CHECKS = ("constants", "rule_b", "T6", "T16", "T31", "T32", "T33", "points", "rows", "T34", "T28", "T17", "T24", "T22",
-               "T14")
+               "T14", "T23")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
 EXPECTED_CROSSINGS = ("I05", "I11", "I12", "I14", "I19", "I21", "I24", "I27", "I30", "I43")
 
@@ -1227,6 +1229,65 @@ def check_T24(gate, th, clip=False):
     return fails, outcomes
 
 
+# ---------------------------------------------------------------- T23, the guard on the eight fixtures (D101)
+
+T23_PATHS = (("B25", "point"), ("B26", "point"), ("I32", "interval"), ("I33", "interval"), ("I34", "joint"),
+             ("I35", "joint"), ("I36", "interval"), ("I37", "joint"))
+# The mass that guards each window (M29): I36 has one lightest mass, and classify_joint guards I37 with lightest_lo.
+T23_WINDOW_MASS = {"I36": "lightest_eV", "I37": "lightest_lo_eV"}
+
+
+def check_T23(gate, th):
+    """T23 (D101), the gate's guard clause: "B25, B26, I32 to I37 hold exactly; I36 and I37 require no raise when sum_lo
+    < 3 x lightest <= sum_hi (M29)". Each fixture goes through the path its kind names: point_outcome for B25 and B26,
+    interval_outcome for I32, I33 and I36, and joint_outcome for I34, I35 and I37. Its label must equal its expect field
+    exactly. For I36 and I37 the window must hold on the fixture, read with the mass that the guard uses (lightest_eV, and
+    lightest_lo_eV for I37), and the label must not be RAISE. The reference rule is read (compare_ends True and the gate's
+    contact), as check_T28 reads its joints, so the M13 control stays with T17. Returns (failures, record)."""
+    boxes = {p["id"]: p for p in gate["box_fixtures"]}
+    intervals = {fx["id"]: fx for fx in gate["interval_fixtures"]}
+    fails, outcomes, windows = [], {}, {}
+    for fid, path in T23_PATHS:
+        if path == "point":
+            if fid not in boxes:
+                fails.append("%s: missing from box_fixtures" % fid)
+                continue
+            fx = boxes[fid]
+            label_out, reason = point_outcome(fx, th)
+        else:
+            if fid not in intervals:
+                fails.append("%s: missing from interval_fixtures" % fid)
+                continue
+            fx = intervals[fid]
+            if fx.get("kind") != path:
+                fails.append("%s: kind is %r, T23 reads it as %s" % (fid, fx.get("kind"), path))
+                continue
+            if path == "interval":
+                label_out, reason = interval_outcome(fx, th)
+            else:
+                label_out, reason = joint_outcome(fx, th=th)
+        expect = fx.get("expect")
+        outcomes[fid] = {"path": path, "label": label_out, "reason": reason, "expect": expect,
+                         "holds": label_out == expect}
+        if label_out != expect:
+            fails.append("%s: the rule gives %s, the gate expects %s" % (fid, label_out, expect))
+        if fid in T23_WINDOW_MASS:
+            guard_field = T23_WINDOW_MASS[fid]
+            lo, hi = dec_fraction(fx["sum_lo_eV"]), dec_fraction(fx["sum_hi_eV"])
+            guard = dec_fraction(fx[guard_field])
+            in_window = lo < 3 * guard <= hi
+            no_raise = label_out != RAISE
+            windows[fid] = {"guard_field": guard_field, "sum_lo_eV": str(fx["sum_lo_eV"]),
+                            "guard_mass_eV": str(fx[guard_field]), "sum_hi_eV": str(fx["sum_hi_eV"]),
+                            "in_window": in_window, "no_raise": no_raise}
+            if not in_window:
+                fails.append("%s: sum_lo %s < 3 x %s %s <= sum_hi %s does not hold"
+                             % (fid, fx["sum_lo_eV"], guard_field, fx[guard_field], fx["sum_hi_eV"]))
+            if not no_raise:
+                fails.append("%s: the window fixture raises, which T23 forbids" % fid)
+    return fails, {"outcomes": outcomes, "windows": windows}
+
+
 # ---------------------------------------------------------------- T25, the M15 flip set (D75)
 
 def fixture_outcome(fx, th, contact="gate"):
@@ -1864,12 +1925,14 @@ def _run_checks(gate28, gate29, mutant=None):
     fails["T28"], joint_outcomes = check_T28(gate29, th)
     fails["T17"], interval_outcomes = check_T17(gate29, th, compare_ends)
     fails["T24"], subregion_outcomes = check_T24(gate29, th, clip)
+    fails["T23"], t23_record = check_T23(gate29, th)
     fails["T14"], flag_record = check_T14(gate29, flag_override)
     fails["T21"], sum_only_record = check_T21(gate29)
     fails["T22"], reported_record = check_T22(gate29, rendering, th)
     return fails, {"edges": edge_records, "t34_rows": t34_rows, "points": n_points, "refs": len(refs),
                    "joints": joint_outcomes, "intervals": interval_outcomes, "subregions": subregion_outcomes,
-                   "flags": flag_record, "sum_only_floors": sum_only_record, "reported": reported_record}
+                   "t23": t23_record, "flags": flag_record, "sum_only_floors": sum_only_record,
+                   "reported": reported_record}
 
 
 def build_report():
@@ -1915,7 +1978,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D100",
+        "decision": "D101",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -1932,6 +1995,7 @@ def build_report():
         "sum_only_floors": rec["sum_only_floors"],
         "reported_values": rec["reported"],
         "joints": rec["joints"],
+        "t23": rec["t23"],
         "mutants": {m: {"kills": mutant_results[m], "expected": KILLED_BY[m],
                         "as_expected": mutant_results[m] == KILLED_BY[m]} for m in MUTANTS},
         "claims": claims,
