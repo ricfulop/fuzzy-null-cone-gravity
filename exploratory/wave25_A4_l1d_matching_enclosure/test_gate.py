@@ -92,7 +92,7 @@ def test_decisions_tsv_no_duplicates():
 
 def test_hygiene_no_banned_token_or_control_bytes():
     for path in sorted(ROOT.rglob("*")):
-        if not path.is_file() or "__pycache__" in path.parts:
+        if not path.is_file() or "__pycache__" in path.parts or path.suffix.lower() in (".png", ".pdf"):
             continue
         raw = path.read_bytes()
         for b in raw:

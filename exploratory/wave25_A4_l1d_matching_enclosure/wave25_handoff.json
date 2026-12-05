@@ -1,0 +1,161 @@
+{
+  "audit_findings": {
+    "F_M1_DRESS_eff_g0_lnE_minus10": -4.3523622836566776e-05,
+    "F_M1_DRESS_eff_g2_lnE_minus10": -3.642489768069041e-05,
+    "F_M1_DRESS_eff_g3_lnE_minus10": 0.0043273761170790044,
+    "F_M1_DRESS_eff_g4_lnE_minus10": -0.002017412413623625,
+    "F_M1_DRESS_severity": "MAJOR",
+    "F_M1_DRESS_summary": "Track 24E one_loop_ab.py uses pure-GR born_opposite waves in t,u (H_t[g0]=-363/140) and omits the quadratic g0^2 bubble (exact 50% of c_log_g4). Effective discrepancy at lambda=1/800, lnE=-10 is 35x Delta_g3 and 709x Delta_g4, yet T6 remains >308x inside Track 24M C5 v2.2 certified inner radii.",
+    "F_M1_UV_EFT_severity": "OPEN",
+    "F_M1_UV_EFT_uv_agnostic_free_counterterms": 2,
+    "F_M1_UV_EFT_uv_complete_free_counterterms": 0,
+    "F_M2_X17C_severity": "VERIFIED_PASS",
+    "F_M2_X17C_summary": "Closes X17C Sec. 5: all-modes C_{2,1,1} enclosure achieves radius 1.885e-10 (53x below 1e-8) and resolves a -5.855824e-8 higher-mode shift beyond X17C's 2-mode benchmark 0.79371792658."
+  },
+  "certified_count": 4,
+  "certified_results": {
+    "E00_certified_mid": 0.9413495278450057,
+    "E00_certified_rad": 2.1392851276254635e-11,
+    "E01_certified_mid": 1.8256916678087407,
+    "E01_certified_rad": 9.646196981374228e-11,
+    "E10_certified_mid": 0.12764204983122338,
+    "E10_certified_rad": 5.677516773773886e-11,
+    "E20_certified_mid": 0.7937178679922398,
+    "E20_certified_rad": 1.8848989057941579e-10,
+    "E20_higher_modes_M_ge_3_shift_mid": -5.8558237473003494e-08,
+    "c211_max_s_duality_err_upper": 2.653463807222171e-20,
+    "delta_g3_n8_window_hi": "124971107429/1000000000000000",
+    "delta_g3_n8_window_lo": "55574189221/1000000000000000",
+    "delta_g4_n8_window_hi": "1423136433/500000000000000",
+    "delta_g4_n8_window_lo": "1234549551/1000000000000000",
+    "lean_mutations_killed": 5,
+    "lean_theorem_count": 19,
+    "lean_zero_sorry": true,
+    "rho3_at_lnE_minus10_mid": 20.678054449249068,
+    "rho3_at_lnE_minus4p2587_mid": 9.195454449249066,
+    "rho3_strictly_below_21": true,
+    "rho4_at_lnE_minus10_mid": 20.278054449249066,
+    "rho4_at_lnE_minus4p2587_mid": 8.795454449249068,
+    "rho4_strictly_below_21": true,
+    "t6_c5_v22_max_inner_ratio_n8": 0.00323659244904639,
+    "t6_c5_v22_max_inner_ratio_sensitivity": 0.0032367200603543103,
+    "t6_c5_v22_n8_qualified_class": "PASS[REVIEWED-CONVERSION]",
+    "t6_c5_v22_sensitivity_qualified_class": "PASS[REVIEWED-CONVERSION]"
+  },
+  "compute_audit": {
+    "local_cpu_seconds_m1": 29.621,
+    "local_cpu_seconds_m2": 2.038,
+    "local_wall_seconds_m3": 0.098,
+    "local_wall_seconds_m4": 13.671,
+    "remote_usd_spend": 0,
+    "tracked_heavy_runs": 0
+  },
+  "conditional_count": 0,
+  "core_link": "Link 1 (4D quantum gravity and light/matter EFT, Erratum 36 & Erratum 60)",
+  "fail_count": 0,
+  "frozen_gate_sha256": "915ee703306e41a6b1da17ba573cab9cfbe471a76e06d8c1e55f9a9095fe2046",
+  "git_baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "grades": {
+    "M1": "CERTIFIED",
+    "M2": "CERTIFIED",
+    "M3": "CERTIFIED",
+    "M4": "CERTIFIED"
+  },
+  "honest_open_limits": [
+    "Certifies L1-d scheme matching on the UV-complete Type II T6 N=8 MHV slice only; does NOT grant full LINK1-PASS under Erratum 60.",
+    "For a generic UV-agnostic EFT without an explicit UV amplitude, unitarity cuts leave local polynomial counterterms delta_c3 and delta_c4 unconstrained.",
+    "Track 24E one_loop_ab.py pure-GR t/u dressings and omitted g0^2 bubble remain a MAJOR upstream implementation mismatch for tighter non-maximal or precision islands.",
+    "Standard Model light spectrum, mixed graviton-photon and graviton-fermion channels, and a joint cross-channel certificate remain owned separately (A1/A3/A4b)."
+  ],
+  "lane": "A4a",
+  "link1_full_pass_granted": false,
+  "open_count": 0,
+  "overall_verdict": "L1D-CERTIFIED-T6-SLICE",
+  "owner": "quasar",
+  "result_digests_sha256": {
+    "lean_source": "b5cd9874847f5dfcda14c474dd32a17fb99b24876c21b6b42f0fafd5407bb041",
+    "lean_status": "a111c8eafb1170f2b3995246f4ce771fe7fe7ed77d7e053d5efda69f7d6cda66",
+    "m1_cusp_matching": "6da418c39a22605fddc8aaecca50f5627f6f5f144721e99f4808e3b13aac7214",
+    "m2_modular_enclosure": "3134b8474f9b2df9b897856c213cdfcd638246157da66d998dd2517b726522f5",
+    "m3_c5_v22_classify": "8b350515902b8dcdf4b6412312cb6080bfd8e7ca569e0c55f6fbf5a895e60ae9",
+    "track24m_c5_v22": "492841ea35d9a95feb6f52bc3b882a720e3e1898c5d2385f83fe0d6d33715943",
+    "track24m_row_model": "6273287136875c44f2e505e87d7916c45f0171f7d5a6001ee4f7f421bd81e3b4"
+  },
+  "schema_version": "wave25-a4a-handoff-v1",
+  "t6_c5_v22_admission_boxes": {
+    "finite_transfer_n8_box": {
+      "g0": [
+        "37711364087459/1000000000000000",
+        "37711364087467/1000000000000000"
+      ],
+      "g2": [
+        "506935632637/500000000000000",
+        "253467816319/250000000000000"
+      ],
+      "g3": [
+        "968104317/1250000000000",
+        "84388037181/100000000000000"
+      ],
+      "g4": [
+        "32491374341/1000000000000000",
+        "34103097657/1000000000000000"
+      ]
+    },
+    "finite_transfer_n8_plus_24e_disc_sensitivity_box": {
+      "g0": [
+        "37667839122107/1000000000000000",
+        "37711364087467/1000000000000000"
+      ],
+      "g2": [
+        "976817080079/1000000000000000",
+        "253467816319/250000000000000"
+      ],
+      "g3": [
+        "968104317/1250000000000",
+        "2607708340701/500000000000000"
+      ],
+      "g4": [
+        "-249473525987/125000000000000",
+        "34103097657/1000000000000000"
+      ]
+    },
+    "keyhole_total_at_gap": {
+      "g0": [
+        "37711364087459/1000000000000000",
+        "37711364087467/1000000000000000"
+      ],
+      "g2": [
+        "506935632637/500000000000000",
+        "253467816319/250000000000000"
+      ],
+      "g3": [
+        "718909264379/1000000000000000",
+        "718909264381/1000000000000000"
+      ],
+      "g4": [
+        "3125682479/100000000000000",
+        "31256824791/1000000000000000"
+      ]
+    },
+    "m1_n8_conversion_shift_window": {
+      "g0": [
+        "0",
+        "0"
+      ],
+      "g2": [
+        "0",
+        "0"
+      ],
+      "g3": [
+        "55574189221/1000000000000000",
+        "124971107429/1000000000000000"
+      ],
+      "g4": [
+        "1234549551/1000000000000000",
+        "1423136433/500000000000000"
+      ]
+    }
+  },
+  "track_id": "wave25_A4_l1d_matching_enclosure",
+  "verdict_module_sha256": "404835b788d0b833b206ed27002ace21f198985de030c226e5ae95a6294e35e8"
+}
