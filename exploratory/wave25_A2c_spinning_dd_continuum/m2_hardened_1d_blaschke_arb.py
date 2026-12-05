@@ -170,6 +170,29 @@ def certify_1d_blaschke_arb(
 
         assert min_lower is not None
         elapsed = time.monotonic() - t0
+
+        def _dyadic_export(x_pt: arb, direction: str) -> tuple[float, dict[str, Any]]:
+            m_val, e_val = x_pt.man_exp()
+            mi, ei = int(m_val), int(e_val)
+            f_exact = Fraction(mi) * (Fraction(1 << ei, 1) if ei >= 0 else Fraction(1, 1 << (-ei)))
+            val_f = float(x_pt)
+            if direction == "lower":
+                while Fraction(val_f) > f_exact:
+                    val_f = math.nextafter(val_f, -math.inf)
+            elif direction == "upper":
+                while Fraction(val_f) < f_exact:
+                    val_f = math.nextafter(val_f, math.inf)
+            else:
+                raise ValueError(f"Unknown direction {direction!r}")
+            return val_f, {"man": str(mi), "exp": ei}
+
+        lead_f, lead_dy = _dyadic_export(lead.lower(), "lower")
+        c3_f, c3_dy = _dyadic_export(c3.upper(), "upper")
+        c4_f, c4_dy = _dyadic_export(c4_up, "upper")
+        peano_f, peano_dy = _dyadic_export(peano_err_up, "upper")
+        lip_f, lip_dy = _dyadic_export(lip_half_gap_up, "upper")
+        min_f, min_dy = _dyadic_export(min_lower, "lower")
+
         return {
             "channel": channel,
             "S": S,
@@ -178,16 +201,24 @@ def certify_1d_blaschke_arb(
             "q_over_2k_min_exact": f"{q_ratio_frac.numerator}/{q_ratio_frac.denominator}",
             "arb_prec_bits": prec_bits,
             "zero_float_intermediate_bounds": True,
-            "lead_b2_lower": float(lead.lower()),
-            "c3_abs_upper": float(c3.upper()),
-            "c4_outward_upper": float(c4_up),
+            "lead_b2_lower": lead_f,
+            "c3_abs_upper": c3_f,
+            "c4_outward_upper": c4_f,
             "b_cert_integer": b_cert,
             "simpson_panels": panels,
-            "peano_err_upper": float(peano_err_up),
+            "peano_err_upper": peano_f,
             "compact_grid_intervals": n_g,
             "compact_grid_nodes": n_g + 1,
-            "lip_half_gap_upper": float(lip_half_gap_up),
-            "certified_compact_lower_bound": float(min_lower),
+            "lip_half_gap_upper": lip_f,
+            "certified_compact_lower_bound": min_f,
+            "exact_dyadic_endpoints": {
+                "lead_b2_lower": lead_dy,
+                "c3_abs_upper": c3_dy,
+                "c4_outward_upper": c4_dy,
+                "peano_err_upper": peano_dy,
+                "lip_half_gap_upper": lip_dy,
+                "certified_compact_lower_bound": min_dy,
+            },
             "b_at_min_exact": f"{b_at_min_num}/{n_g}",
             "certified_all_real_b": bool(all_pos),
             "elapsed_seconds": round(elapsed, 3),
@@ -218,4 +249,5 @@ def run_task_m2(gate: dict[str, Any]) -> dict[str, Any]:
 if __name__ == "__main__":
     gate = json.loads((ROOT / "design_gate.json").read_text(encoding="utf-8"))
     out = run_task_m2(gate)
-    print(json.dumps(out, indent=2, allow_nan=False))
+    (ROOT / "stage_M2.json").write_text(json.dumps(out, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    print(json.dumps({"grade": out["grade"], "b_cert": {k: v["b_cert_integer"] for k, v in out["channels"].items()}}, indent=2), flush=True)

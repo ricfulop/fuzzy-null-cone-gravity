@@ -1,0 +1,67 @@
+{
+  "grade": "PASS",
+  "lean_version": "4.36.0",
+  "lean_file": "lean/Wave25A2c.lean",
+  "lean_file_sha256": "34cecdb43b9cc54ddaae47f3b1a29a10384f6a8c883eee43eca97db0bdf29285",
+  "returncode": 0,
+  "warnings": 0,
+  "sorry_count": 0,
+  "native_decide_count": 0,
+  "n_theorems": 15,
+  "theorems": [
+    "Wave25A2c.diag_dominant_2x2_quadratic_pos",
+    "Wave25A2c.diag_dominant_3x3_quadratic_pos",
+    "Wave25A2c.diag_dominant_4x4_quadratic_pos",
+    "Wave25A2c.hermitian_pair_dom_nonneg",
+    "Wave25A2c.weyl_eigenvalue_margin_pos",
+    "Wave25A2c.cusp_gershgorin_tail_dominates",
+    "Wave25A2c.offdiag_smooth_d_pos_distinct_modes",
+    "Wave25A2c.domain_tiling_exhaustive",
+    "Wave25A2c.compact_lipschitz_interval_pos",
+    "Wave25A2c.s_scaling_fifth_power_pos",
+    "Wave25A2c.spin_threshold_quarter_turn",
+    "Wave25A2c.b2_continuum_never_conflates_b4_g0",
+    "Wave25A2c.convex_bilinear_psd_enclosure",
+    "Wave25A2c.linear_interp_weight_bound",
+    "Wave25A2c.hermite_peano_kernel_factor_nonneg"
+  ],
+  "axioms_used": [
+    "Quot.sound",
+    "propext"
+  ],
+  "mutations_tested": 6,
+  "mutations_killed": 6,
+  "mutation_results": [
+    {
+      "name": "weyl_sign_flip",
+      "pattern_found": true,
+      "killed": true
+    },
+    {
+      "name": "cusp_tail_flip",
+      "pattern_found": true,
+      "killed": true
+    },
+    {
+      "name": "quarter_turn_flip",
+      "pattern_found": true,
+      "killed": true
+    },
+    {
+      "name": "b2_b4_conflation",
+      "pattern_found": true,
+      "killed": true
+    },
+    {
+      "name": "bilinear_weight_flip",
+      "pattern_found": true,
+      "killed": true
+    },
+    {
+      "name": "peano_kernel_flip",
+      "pattern_found": true,
+      "killed": true
+    }
+  ],
+  "elapsed_seconds": 40.873
+}

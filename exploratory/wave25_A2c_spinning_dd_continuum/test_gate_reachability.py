@@ -180,7 +180,7 @@ def test_lean_a2c_compiles_cleanly_and_kills_four_mutations() -> None:
     assert "warning:" not in proc.stdout.lower()
 
     axiom_lines = [ln for ln in proc.stdout.splitlines() if "depend" in ln and "Wave25A2c." in ln]
-    assert len(axiom_lines) == 12
+    assert len(axiom_lines) == 15
     axioms_used: set[str] = set()
     for ln in axiom_lines:
         if "does not depend on any axioms" in ln:
@@ -196,6 +196,8 @@ def test_lean_a2c_compiles_cleanly_and_kills_four_mutations() -> None:
         ("0 < lead * b * b - c3 * b - c4d - 3 * c4o", "0 > lead * b * b - c3 * b - c4d - 3 * c4o"),
         ("0 ≤ 4 * k * k - q * q", "0 > 4 * k * k - q * q"),
         ("(2 : Int) ≠ 4", "(2 : Int) = 4"),
+        ("4 * t * (D - t) ≤ D * D", "4 * t * (D - t) > D * D"),
+        ("0 ≤ 3 * s * D - t * D - 2 * s * t", "0 > 3 * s * D - t * D - 2 * s * t"),
     ]
     killed = 0
     with tempfile.TemporaryDirectory() as td:
@@ -206,4 +208,4 @@ def test_lean_a2c_compiles_cleanly_and_kills_four_mutations() -> None:
             mproc = subprocess.run([str(LEAN_BIN), str(mp)], capture_output=True, text=True, env=env, check=False)
             if mproc.returncode != 0:
                 killed += 1
-    assert killed == 4
+    assert killed == 6

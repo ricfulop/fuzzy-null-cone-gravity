@@ -270,6 +270,71 @@ theorem spin_threshold_quarter_turn (q k : Int) (hq : 0 ≤ q) (hk : 0 < k) (hle
 /-- Theorem 12: B2 twice-subtracted continuum bounds remain strictly distinct from B4 four-times-subtracted g0. -/
 theorem b2_continuum_never_conflates_b4_g0 : (2 : Int) ≠ 4 := by decide
 
+/-- Theorem 13: Convex-cone bilinear PSD enclosure over 4 corners with adversarial perturbation |delta| <= e. -/
+theorem convex_bilinear_psd_enclosure
+    (w00 w01 w10 w11 q00 q01 q10 q11 e delta : Int)
+    (hw00 : 0 ≤ w00) (hw01 : 0 ≤ w01) (hw10 : 0 ≤ w10) (hw11 : 0 ≤ w11)
+    (hpos : 0 < w00 + w01 + w10 + w11)
+    (hc00 : e < q00) (hc01 : e < q01) (hc10 : e < q10) (hc11 : e < q11)
+    (hdel : -e ≤ delta) :
+    0 < w00 * q00 + w01 * q01 + w10 * q10 + w11 * q11 + (w00 + w01 + w10 + w11) * delta := by
+  have h00 : 0 ≤ w00 * (q00 - e) := Int.mul_nonneg hw00 (by omega)
+  have h01 : 0 ≤ w01 * (q01 - e) := Int.mul_nonneg hw01 (by omega)
+  have h10 : 0 ≤ w10 * (q10 - e) := Int.mul_nonneg hw10 (by omega)
+  have h11 : 0 ≤ w11 * (q11 - e) := Int.mul_nonneg hw11 (by omega)
+  have hsum : 0 < w00 * (q00 - e) + w01 * (q01 - e) + w10 * (q10 - e) + w11 * (q11 - e) := by
+    by_cases p0 : 0 < w00
+    · have := Int.mul_pos p0 (by omega : 0 < q00 - e); omega
+    · by_cases p1 : 0 < w01
+      · have := Int.mul_pos p1 (by omega : 0 < q01 - e); omega
+      · by_cases p2 : 0 < w10
+        · have := Int.mul_pos p2 (by omega : 0 < q10 - e); omega
+        · have p3 : 0 < w11 := by omega
+          have := Int.mul_pos p3 (by omega : 0 < q11 - e); omega
+  have hdel_mul : 0 ≤ (w00 + w01 + w10 + w11) * (delta + e) :=
+    Int.mul_nonneg (by omega) (by omega)
+  have hexp :
+      w00 * (q00 - e) + w01 * (q01 - e) + w10 * (q10 - e) + w11 * (q11 - e)
+        + (w00 + w01 + w10 + w11) * (delta + e)
+      = w00 * q00 + w01 * q01 + w10 * q10 + w11 * q11 + (w00 + w01 + w10 + w11) * delta := by
+    simp only [Int.mul_sub, Int.mul_add, Int.add_mul]
+    omega
+  omega
+
+/-- Theorem 14: Exact 1D linear interpolation weight bound 4*t*(D - t) <= D^2 (i.e. t(1-t)/2 <= 1/8). -/
+theorem linear_interp_weight_bound (t D : Int) :
+    4 * t * (D - t) ≤ D * D := by
+  have hsq : 0 ≤ (D - 2 * t) * (D - 2 * t) := int_sq_nonneg (D - 2 * t)
+  have hid : (D - 2 * t) * (D - 2 * t) = D * D - 4 * t * (D - t) := by
+    have h1 : (D - 2 * t) * (D - 2 * t) = D * D - 2 * t * D - D * (2 * t) + (2 * t) * (2 * t) := by
+      rw [Int.sub_mul, Int.mul_sub, Int.mul_sub]; omega
+    have h2 : D * (2 * t) = 2 * t * D := Int.mul_comm D (2 * t)
+    have h3 : (2 * t) * (2 * t) = 4 * t * t := by
+      rw [Int.mul_assoc, Int.mul_assoc 4 t t]
+      have hc : t * (2 * t) = 2 * (t * t) := by rw [← Int.mul_assoc, Int.mul_comm t 2, Int.mul_assoc]
+      rw [hc, ← Int.mul_assoc]; rfl
+    have h4 : 4 * t * (D - t) = 4 * t * D - 4 * t * t := by rw [Int.mul_sub]
+    have h5 : 4 * t * D = 2 * t * D + 2 * t * D := by
+      have : (4 : Int) * t = 2 * t + 2 * t := by omega
+      rw [this, Int.add_mul]
+    omega
+  omega
+
+/-- Theorem 15: Exact cubic Hermite Peano kernel nonnegativity factor (3*s*D - t*D - 2*s*t >= 0 for 0 <= t <= s <= D),
+    guaranteeing K_t(s) >= 0 everywhere and L^1 Filon-Hermite constant 2 / 384 = 1 / 192. -/
+theorem hermite_peano_kernel_factor_nonneg (t s D : Int)
+    (ht : 0 ≤ t) (hts : t ≤ s) (hsD : s ≤ D) :
+    0 ≤ 3 * s * D - t * D - 2 * s * t := by
+  have h1 : 0 ≤ (s - t) * D := Int.mul_nonneg (by omega) (by omega)
+  have h2 : 0 ≤ 2 * s * (D - t) := Int.mul_nonneg (by omega) (by omega)
+  have hid : (s - t) * D + 2 * s * (D - t) = 3 * s * D - t * D - 2 * s * t := by
+    rw [Int.sub_mul, Int.mul_sub]
+    have h3 : s * D + 2 * s * D = 3 * s * D := by
+      have : (3 : Int) * s = s + 2 * s := by omega
+      rw [this, Int.add_mul]
+    omega
+  omega
+
 end Wave25A2c
 
 #print axioms Wave25A2c.diag_dominant_2x2_quadratic_pos
@@ -284,3 +349,6 @@ end Wave25A2c
 #print axioms Wave25A2c.s_scaling_fifth_power_pos
 #print axioms Wave25A2c.spin_threshold_quarter_turn
 #print axioms Wave25A2c.b2_continuum_never_conflates_b4_g0
+#print axioms Wave25A2c.convex_bilinear_psd_enclosure
+#print axioms Wave25A2c.linear_interp_weight_bound
+#print axioms Wave25A2c.hermite_peano_kernel_factor_nonneg
