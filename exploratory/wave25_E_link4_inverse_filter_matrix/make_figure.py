@@ -137,7 +137,7 @@ def build_figures() -> None:
     for spine in ax_a.spines.values():
         spine.set_visible(False)
     ax_a.set_title(
-        "A. Fail-Closed Link 3 x Link 4 Survival Matrix (AMD-01, Gate 5: OPEN)",
+        "A. Fail-Closed Link 3 x Link 4 Survival Matrix (AMD-02, Gate 5: OPEN)",
         fontsize=10.8,
         fontweight="bold",
         pad=26,
@@ -186,26 +186,34 @@ def build_figures() -> None:
     ax_b1.grid(axis="x", linestyle=":", alpha=0.5)
     ax_b1.legend(loc="upper left", bbox_to_anchor=(0.14, 0.98), fontsize=7.8, frameon=True)
 
-    # Panel B2: DESI DR2 Physical Oscillation-Prior Windows vs Unphysical 0.0642 eV
-    no_lo = corridors_50d["neutrino_no_floor_ev"] * 1000.0
-    no_hi = corridors_50d["neutrino_no_ceil_desi_dr2_ev"] * 1000.0
-    io_lo = corridors_50d["neutrino_io_floor_ev"] * 1000.0
-    io_hi = corridors_50d["neutrino_io_ceil_desi_dr2_ev"] * 1000.0
+    # Panel B2: DESI DR2 Two-Tier Physical Oscillation-Prior Windows vs Degenerate Flags (E-cosmo v2)
+    no_box3 = clf.NEUTRINO_NO_BOX3_FLOOR_EV * 1000.0
+    no_lo = clf.NEUTRINO_NO_FLOOR_EV * 1000.0
+    no_hi = clf.NEUTRINO_NO_CEIL_EV * 1000.0
+    no_kill = clf.NEUTRINO_NO_KILL_CEIL_EV * 1000.0
+    io_box3 = clf.NEUTRINO_IO_BOX3_FLOOR_EV * 1000.0
+    io_lo = clf.NEUTRINO_IO_FLOOR_EV * 1000.0
+    io_hi = clf.NEUTRINO_IO_CEIL_EV * 1000.0
+    io_kill = clf.NEUTRINO_IO_KILL_CEIL_EV * 1000.0
 
+    ax_b2.barh(1, no_lo - no_box3, left=no_box3, height=0.45, color="#B0B0B0", edgecolor="#222222", alpha=0.88, label="Marginal (no credit)")
     ax_b2.barh(1, no_hi - no_lo, left=no_lo, height=0.45, color="#009E73", edgecolor="#222222", alpha=0.88)
+    ax_b2.barh(1, no_kill - no_hi, left=no_hi, height=0.45, color="#E69F00", edgecolor="#222222", alpha=0.92, label="Conv. buffer (unres.)")
+    ax_b2.barh(0, io_lo - io_box3, left=io_box3, height=0.45, color="#B0B0B0", edgecolor="#222222", alpha=0.88)
     ax_b2.barh(0, io_hi - io_lo, left=io_lo, height=0.45, color="#56B4E9", edgecolor="#222222", alpha=0.88)
-    ax_b2.axvline(64.2, color="#D55E00", linestyle="--", linewidth=1.7, label="Sum>0 prior 64.2 meV (misused)")
-    ax_b2.text(no_hi + 2.0, 1, f"[{no_lo:.1f}, {no_hi:.1f}] meV (P=0.91)", va="center", fontsize=8.0, fontweight="bold")
-    ax_b2.text(io_hi + 2.0, 0, f"[{io_lo:.1f}, {io_hi:.1f}] meV (P=0.09, K=10)", va="center", fontsize=8.0, fontweight="bold")
+    ax_b2.barh(0, io_kill - io_hi, left=io_hi, height=0.45, color="#E69F00", edgecolor="#222222", alpha=0.92)
+    ax_b2.axvline(64.2, color="#D55E00", linestyle="--", linewidth=1.7, label="64.2 meV (flag only)")
+    ax_b2.text(no_kill + 2.5, 1, f"[{no_lo:.1f}, {no_hi:.0f}] surv | >{no_kill:.0f} kill", va="center", fontsize=7.9, fontweight="bold")
+    ax_b2.text(io_kill + 2.5, 0, f"[{io_lo:.1f}, {io_hi:.0f}] surv | >{io_kill:.0f} kill", va="center", fontsize=7.9, fontweight="bold")
 
     ax_b2.set_yticks([0, 1])
     ax_b2.set_yticklabels(["IO (NuFIT6)", "NO (NuFIT6)"], fontsize=8.8, fontweight="bold")
-    ax_b2.set_ylim(-0.6, 1.6)
-    ax_b2.set_xlim(45.0, 215.0)
+    ax_b2.set_ylim(-0.6, 1.85)
+    ax_b2.set_xlim(45.0, 228.0)
     ax_b2.set_xlabel("Sum m_nu [meV] (95% CL, DESI DR2 + CMB)", fontsize=8.8, fontweight="bold")
-    ax_b2.set_title("B2. DESI DR2 Oscillation-Prior Corridors (#451)", fontsize=10.3, fontweight="bold", loc="left")
+    ax_b2.set_title("B2. E-cosmo v2 Two-Tier Neutrino Corridors (#784/#813)", fontsize=10.1, fontweight="bold", loc="left")
     ax_b2.grid(axis="x", linestyle=":", alpha=0.5)
-    ax_b2.legend(loc="upper right", fontsize=7.8, frameon=True)
+    ax_b2.legend(loc="upper right", fontsize=7.3, frameon=True, ncol=2)
 
     fig.subplots_adjust(left=0.11, right=0.97, top=0.86, bottom=0.10)
     OUT_PNG.parent.mkdir(parents=True, exist_ok=True)

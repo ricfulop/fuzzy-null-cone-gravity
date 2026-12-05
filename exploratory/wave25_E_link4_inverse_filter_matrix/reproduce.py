@@ -25,8 +25,8 @@ if str(TRACK_DIR) not in sys.path:
 import classifier as clf  # noqa: E402
 import lean_check  # noqa: E402
 
-EXPECTED_GATE_SHA256 = "cf0e9ff541b45c9dfbca597fd85d69de29bb686f56555e5fccd1575ab196f853"
-EXPECTED_CLASSIFIER_SHA256 = "f0df5cf6b72a7d9cbc0e7c3574a7b84b4deda0950a0fa56d5f2db24d84ed0cd6"
+EXPECTED_GATE_SHA256 = "ba63ff1e68b0851481106afe163f5c2ab2131b68de8f880286559549fdaad096"
+EXPECTED_CLASSIFIER_SHA256 = "e7221398a87fe396d459804125f3abb50b49eb123f6a20d2f895d80441361521"
 
 OUT_MATRIX = TRACK_DIR / "results" / "survival_matrix.json"
 OUT_LEAN = TRACK_DIR / "results" / "lean_status.json"
@@ -43,6 +43,7 @@ INGESTED_REL_PATHS: dict[str, str] = {
     "gravity_v4_handoff": "wave25-E-short-range-gravity-v4-2026-12-04/handoff.json",
     "E_axiverse_fa_design_gate": "wave25-E-axiverse-fa-superradiance-2026-12-04/design_gate.json",
     "E_axiverse_fa_handoff": "wave25-E-axiverse-fa-superradiance-2026-12-04/handoff.json",
+    "E_cosmo_v2_design_gate": "wave25-E-cosmo-numass-2026-12-04/design_gate_v2.json",
     "XE_axion_iso_handoff": "wave25-XE-axion-isocurvature-audit-2026-12-04/audit_handoff.json",
 }
 
@@ -561,6 +562,150 @@ def _replay_gravity_fixtures(
     }
 
 
+def _replay_ecosmo_v2_parity(ecosmo_gate: dict[str, Any]) -> dict[str, Any]:
+    # 1. Exact threshold parity against design_gate_v2.json (3061aed)
+    gate_thr = ecosmo_gate["thresholds"]
+    thr_match = True
+    for ord_key in ("NO", "IO"):
+        for fld, val in clf.ECOSMO_V2_THRESHOLDS[ord_key].items():
+            if not math.isclose(float(gate_thr[ord_key][fld]), val, rel_tol=0.0, abs_tol=1e-15):
+                thr_match = False
+
+    # 2. Independent 60-digit Decimal recomputation of all 16/16 derived_expected values
+    nf = ecosmo_gate["sources"]["nufit6"]
+    with decimal.localcontext() as ctx:
+        ctx.prec = 65
+        d21_best = decimal.Decimal(str(nf["dm2_21_e5_eV2"]["best"])) * decimal.Decimal("1e-5")
+        d21_3min = decimal.Decimal(str(nf["dm2_21_e5_eV2"]["sigma3_min"])) * decimal.Decimal("1e-5")
+        d21_3max = decimal.Decimal(str(nf["dm2_21_e5_eV2"]["sigma3_max"])) * decimal.Decimal("1e-5")
+
+        d31_no_best = decimal.Decimal(str(nf["IC24_SKatm"]["NO_dm2_31_e3_eV2"]["best"])) * decimal.Decimal("1e-3")
+        d31_no_3min = decimal.Decimal(str(nf["IC24_SKatm"]["NO_dm2_31_e3_eV2"]["sigma3_min"])) * decimal.Decimal("1e-3")
+
+        d32_io_best = abs(decimal.Decimal(str(nf["IC24_SKatm"]["IO_dm2_32_e3_eV2"]["best"]))) * decimal.Decimal("1e-3")
+        d32_io_3min = abs(decimal.Decimal(str(nf["IC24_SKatm"]["IO_dm2_32_e3_eV2"]["sigma3_max"]))) * decimal.Decimal("1e-3")
+
+        def sum_no(ml: decimal.Decimal, d21: decimal.Decimal, d31: decimal.Decimal) -> decimal.Decimal:
+            return ml + (ml * ml + d21).sqrt() + (ml * ml + d31).sqrt()
+
+        def sum_io(ml: decimal.Decimal, d21: decimal.Decimal, d32: decimal.Decimal) -> decimal.Decimal:
+            return ml + (ml * ml + d32 - d21).sqrt() + (ml * ml + d32).sqrt()
+
+        def solve_no(target: decimal.Decimal, d21: decimal.Decimal, d31: decimal.Decimal) -> decimal.Decimal:
+            lo, hi = decimal.Decimal(0), target
+            for _ in range(210):
+                mid = (lo + hi) / 2
+                if sum_no(mid, d21, d31) < target:
+                    lo = mid
+                else:
+                    hi = mid
+            return (lo + hi) / 2
+
+        def solve_io(target: decimal.Decimal, d21: decimal.Decimal, d32: decimal.Decimal) -> decimal.Decimal:
+            lo, hi = decimal.Decimal(0), target
+            for _ in range(210):
+                mid = (lo + hi) / 2
+                if sum_io(mid, d21, d32) < target:
+                    lo = mid
+                else:
+                    hi = mid
+            return (lo + hi) / 2
+
+        recomp: dict[str, decimal.Decimal] = {
+            "floor_central_NO_eV": sum_no(decimal.Decimal(0), d21_best, d31_no_best),
+            "floor_central_IO_eV": sum_io(decimal.Decimal(0), d21_best, d32_io_best),
+            "floor_box3_NO_eV": sum_no(decimal.Decimal(0), d21_3min, d31_no_3min),
+            "floor_box3_IO_eV": sum_io(decimal.Decimal(0), d21_3max, d32_io_3min),
+            "lightest_max_NO_at_0p101_eV": solve_no(decimal.Decimal("0.101"), d21_best, d31_no_best),
+            "lightest_max_NO_at_0p105_eV": solve_no(decimal.Decimal("0.105"), d21_best, d31_no_best),
+            "lightest_max_IO_at_0p133_eV": solve_io(decimal.Decimal("0.133"), d21_best, d32_io_best),
+            "lightest_max_IO_at_0p135_eV": solve_io(decimal.Decimal("0.135"), d21_best, d32_io_best),
+            "sum_NO_at_lightest_0p023_central_eV": sum_no(decimal.Decimal("0.023"), d21_best, d31_no_best),
+            "sum_IO_at_lightest_0p024_central_eV": sum_io(decimal.Decimal("0.024"), d21_best, d32_io_best),
+            "box_min_sum_NO_at_lightest_0p023_eV": sum_no(decimal.Decimal("0.023"), d21_3min, d31_no_3min),
+            "box_min_sum_IO_at_lightest_0p024_eV": sum_io(decimal.Decimal("0.024"), d21_3max, d32_io_3min),
+            "NO_box_lightest_where_box_min_sum_is_0p101_eV": solve_no(decimal.Decimal("0.101"), d21_3min, d31_no_3min),
+            "IO_sliver_lightest_where_box_min_sum_is_0p133_eV": solve_io(decimal.Decimal("0.133"), d21_3max, d32_io_3min),
+            "window_NO_survive_width_eV": decimal.Decimal("0.101") - sum_no(decimal.Decimal(0), d21_best, d31_no_best),
+            "window_IO_survive_width_eV": decimal.Decimal("0.133") - sum_io(decimal.Decimal(0), d21_best, d32_io_best),
+        }
+
+    expected_vals = ecosmo_gate["derived_expected"]["values"]
+    derived_passed = 0
+    max_abs_err = 0.0
+    derived_details: dict[str, Any] = {}
+    for k, exp_v in expected_vals.items():
+        got_v = float(recomp[k])
+        err = abs(got_v - float(exp_v))
+        max_abs_err = max(max_abs_err, err)
+        ok = err <= float(ecosmo_gate["derived_expected"]["tolerance_abs"])
+        if ok:
+            derived_passed += 1
+        derived_details[k] = {"recomputed": got_v, "gate_expected": exp_v, "abs_err": err, "match": ok}
+
+    # 3. Replay all 23/23 pre-registered rows & 115/115 flags against evaluate_ecosmo_v2_point
+    rows_passed = 0
+    flags_passed = 0
+    flags_total = 0
+    row_results: list[dict[str, Any]] = []
+    for row in ecosmo_gate["rows"]:
+        out = clf.evaluate_ecosmo_v2_point(
+            row["ordering"],
+            row["sum_eV"],
+            cosmology=row["cosmology"],
+            lightest_eV=row["lightest_eV"],
+        )
+        disp_ok = out["raw_ecosmo_v2_status"] == row["expect"]
+        flag_matches = sum(1 for fk, fv in row["flags"].items() if out["flags"][fk] is fv)
+        flags_total += len(row["flags"])
+        flags_passed += flag_matches
+        if disp_ok and flag_matches == len(row["flags"]):
+            rows_passed += 1
+        row_results.append(
+            {
+                "id": row["id"],
+                "expected": row["expect"],
+                "actual": out["raw_ecosmo_v2_status"],
+                "slot_status": out["status"],
+                "flags_matched": flag_matches,
+                "match": disp_ok and flag_matches == len(row["flags"]),
+            }
+        )
+
+    # 4. Replay 9 interval controls through classify_neutrino_sum
+    interval_controls = [
+        ("iv_no_fail_osc", ("NO", 0.050, 0.055), {}, "FAIL_OSC", "EXCLUDED"),
+        ("iv_no_marginal_osc", ("NO", 0.0580, 0.0585), {}, "MARGINAL_OSC", "UNRESOLVED"),
+        ("iv_no_survives", ("NO", 0.060, 0.080), {}, "SURVIVES_OSC_LCDM", "COMPATIBLE"),
+        ("iv_no_convention", ("NO", 0.102, 0.104), {}, "UNRESOLVED_CONVENTION", "UNRESOLVED"),
+        ("iv_no_killed_sum", ("NO", 0.106, 0.120), {}, "KILLED_OSC_95", "EXCLUDED"),
+        ("iv_io_convention", ("IO", 0.134, 0.1345), {}, "UNRESOLVED_CONVENTION", "UNRESOLVED"),
+        ("iv_io_killed_lightest", ("IO", 0.1335, 0.1345), {"lightest_lo_eV": 0.0241, "lightest_hi_eV": 0.0242}, "KILLED_OSC_95", "EXCLUDED"),
+        ("iv_no_de", ("NO", 0.060, 0.150), {"cosmology": "DE"}, "UNRESOLVED_DE", "UNRESOLVED"),
+        ("iv_no_exact_edge_eschema", ("NO", 0.060, 0.101), {}, "UNRESOLVED_BOUNDARY_OR_STRADDLE", "UNRESOLVED"),
+    ]
+    iv_passed = 0
+    for _, args, kw, exp_raw, exp_slot in interval_controls:
+        res = clf.classify_neutrino_sum(*args, **kw)
+        if res["raw_ecosmo_v2_status"] == exp_raw and res["status"] == exp_slot:
+            iv_passed += 1
+
+    return {
+        "thresholds_exact_match": thr_match,
+        "derived_total": len(expected_vals),
+        "derived_passed": derived_passed,
+        "derived_max_abs_err": max_abs_err,
+        "derived_details": derived_details,
+        "rows_total": len(ecosmo_gate["rows"]),
+        "rows_passed": rows_passed,
+        "flags_total": flags_total,
+        "flags_passed": flags_passed,
+        "rows": row_results,
+        "interval_controls_total": len(interval_controls),
+        "interval_controls_passed": iv_passed,
+    }
+
+
 def _stress_benchmark_10k() -> dict[str, Any]:
     rng = random.Random(20261204)
     n_candidates = 10000
@@ -581,7 +726,16 @@ def _stress_benchmark_10k() -> dict[str, Any]:
         hi_t = None if rng.random() < 0.2 else lo_t + rng.uniform(0.0, 0.20)
         thm = clf.classify_thermal_dneff(lo_t, hi_t)
         ord_choice = rng.choice(["NO", "IO"])
-        nu = clf.classify_neutrino_sum(ord_choice, *sorted((rng.uniform(0.03, 0.18), rng.uniform(0.03, 0.18))))
+        cosmo_choice = rng.choice(["LCDM", "DE"])
+        lo_nu, hi_nu = sorted((rng.uniform(0.03, 0.18), rng.uniform(0.03, 0.18)))
+        nu = clf.classify_neutrino_sum(ord_choice, lo_nu, hi_nu, cosmology=cosmo_choice)
+        nu_thr = clf.ECOSMO_V2_THRESHOLDS[ord_choice]
+        if lo_nu >= nu_thr["floor_box3"] and hi_nu < nu_thr["floor_central"] and nu["status"] != "UNRESOLVED":
+            violations += 1
+        elif lo_nu >= nu_thr["floor_central"] and cosmo_choice == "DE" and nu["status"] != "UNRESOLVED":
+            violations += 1
+        elif lo_nu > nu_thr["survival_edge"] and hi_nu <= nu_thr["kill_sum"] and cosmo_choice == "LCDM" and nu["status"] in ("COMPATIBLE", "EXCLUDED"):
+            violations += 1
         matched = rng.choice([True, False])
         if idx % 10 == 0:
             a_lo, a_hi = sorted((rng.uniform(-2.0, 2.0), rng.uniform(-2.0, 2.0)))
@@ -658,6 +812,7 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     bhsr_union = ingested["E_axiverse_fa_handoff"]["data"]["bhsr_conservative_union"]
     bhsr_bands = _compute_bhsr_kill_bands(bhsr_union["m_min_eV"], bhsr_union["m_max_eV"])
     bhsr_parity = _replay_bhsr_7887dd4_parity(ingested["E_axiverse_fa_design_gate"]["data"])
+    ecosmo_v2_parity = _replay_ecosmo_v2_parity(ingested["E_cosmo_v2_design_gate"]["data"])
     corridors_50d = _compute_corridors_50d()
     link3_matrix = _evaluate_link3_classes(ingested)
     gravity_replay = _replay_gravity_fixtures(
@@ -700,6 +855,7 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
             "status": f01_replay["status"],
         },
         "bhsr_7887dd4_parity": bhsr_parity,
+        "ecosmo_v2_parity": ecosmo_v2_parity,
         "gravity_conformance_replay": gravity_replay,
         "stress_benchmark_10k": stress_10k,
         "lean_summary": {
@@ -741,6 +897,12 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
             "bhsr_7887dd4_fixtures_total": bhsr_parity["fixtures_total"],
             "bhsr_684_counterexamples_passed": bhsr_parity["counterexamples_684_passed"],
             "bhsr_684_counterexamples_total": bhsr_parity["counterexamples_684_total"],
+            "ecosmo_v2_derived_passed": ecosmo_v2_parity["derived_passed"],
+            "ecosmo_v2_derived_total": ecosmo_v2_parity["derived_total"],
+            "ecosmo_v2_flags_passed": ecosmo_v2_parity["flags_passed"],
+            "ecosmo_v2_flags_total": ecosmo_v2_parity["flags_total"],
+            "ecosmo_v2_rows_passed": ecosmo_v2_parity["rows_passed"],
+            "ecosmo_v2_rows_total": ecosmo_v2_parity["rows_total"],
             "gravity_fixtures_passed": gravity_replay["cases_passed"],
             "gravity_fixtures_total": gravity_replay["cases_total"],
             "gravity_v4_controls_passed": gravity_replay["v4_controls_passed"],

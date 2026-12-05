@@ -56,6 +56,21 @@
     ],
     "e1a_equality_non_excluded": [],
     "e1b_dune_strictly_extends_sk": [],
+    "ecosmo_v2_buffer_and_marginal_unresolved": [],
+    "ecosmo_v2_de_above_floor_never_excluded": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ecosmo_v2_io_two_tier_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ecosmo_v2_no_two_tier_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
     "harmonic_exact_saturation_lt_two": [
       "propext",
       "Quot.sound"
@@ -77,7 +92,7 @@
   "has_native_decide": false,
   "has_sorry": false,
   "lean_file": "lean/InverseFilterMatrix.lean",
-  "lean_file_sha256": "82d9ee1b598d9c0df69fa98f9ac9ef21cf890214ec70fcad43cd43281f223199",
+  "lean_file_sha256": "e568be7ba4ac1c105c9c06953652a4236acd16847c2cf551433248d9ac0fbf3c",
   "lean_version": "4.36.0",
   "mutations": [
     {
@@ -119,13 +134,23 @@
       "exit_code": 1,
       "id": "M8_bounded_gravity_forges_compatible",
       "killed": true
+    },
+    {
+      "exit_code": 1,
+      "id": "M9_ecosmo_101_kills_directly",
+      "killed": true
+    },
+    {
+      "exit_code": 1,
+      "id": "M10_ecosmo_marginal_gets_survival",
+      "killed": true
     }
   ],
-  "mutations_killed": 8,
-  "mutations_total": 8,
+  "mutations_killed": 10,
+  "mutations_total": 10,
   "pure_init_only": true,
   "schema": "wave25-E-matrix-lean-status/1",
-  "theorem_count": 24,
+  "theorem_count": 28,
   "theorems": [
     "aggregate_append_excluded",
     "aggregate_excluded_dominates",
@@ -146,6 +171,10 @@
     "desi_dr2_no_window_nonempty",
     "e1a_equality_non_excluded",
     "e1b_dune_strictly_extends_sk",
+    "ecosmo_v2_buffer_and_marginal_unresolved",
+    "ecosmo_v2_de_above_floor_never_excluded",
+    "ecosmo_v2_io_two_tier_order",
+    "ecosmo_v2_no_two_tier_order",
     "harmonic_exact_saturation_lt_two",
     "linear_exceeds_exact_ceiling",
     "thermal_below_17_compatible",

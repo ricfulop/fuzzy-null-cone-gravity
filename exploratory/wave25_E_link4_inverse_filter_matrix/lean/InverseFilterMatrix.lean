@@ -326,6 +326,65 @@ theorem bhsr_7887dd4_conservative_union_and_ksvz_order :
     (173859 : Nat) < 2512420 ∧ (2512420 : Nat) < 10000000 ∧ (3517 : Nat) > 0 := by
   omega
 
+-- E-cosmo v2 (3061aed) two-tier neutrino classifier in 10^-9 eV units.
+inductive NuOrdering where
+  | no
+  | io
+  deriving DecidableEq, Repr
+
+inductive NuCosmology where
+  | lcdm
+  | de
+  deriving DecidableEq, Repr
+
+def classifyNuV2 (ord : NuOrdering) (cosmo : NuCosmology) (s : Nat) : SlotStatus :=
+  let floorBox3 := match ord with | .no => 57826229 | .io => 97582373
+  let floorCentral := match ord with | .no => 58784310 | .io => 98922327
+  let survivalEdge := match ord with | .no => 101000000 | .io => 133000000
+  let killSum := match ord with | .no => 105000000 | .io => 135000000
+  if s < floorBox3 then SlotStatus.excluded
+  else if s < floorCentral then SlotStatus.unresolved
+  else match cosmo with
+    | .de => SlotStatus.unresolved
+    | .lcdm =>
+      if s > killSum then SlotStatus.excluded
+      else if s > survivalEdge then SlotStatus.unresolved
+      else SlotStatus.compatible
+
+-- (25) NO two-tier ordering: 3-sigma box < central floor < survival edge (Eq. 25) < kill sum (Eq. 26).
+theorem ecosmo_v2_no_two_tier_order :
+    (57826229 : Nat) < 58784310 ∧ (58784310 : Nat) < 101000000 ∧ (101000000 : Nat) < 105000000 := by
+  omega
+
+-- (26) IO two-tier ordering: 3-sigma box < central floor < survival edge (Eq. 27) < kill sum (Eq. 28).
+theorem ecosmo_v2_io_two_tier_order :
+    (97582373 : Nat) < 98922327 ∧ (98922327 : Nat) < 133000000 ∧ (133000000 : Nat) < 135000000 := by
+  omega
+
+-- (27) UNRESOLVED_CONVENTION buffer (0.101..0.105 NO, 0.133..0.135 IO) and MARGINAL_OSC stay UNRESOLVED.
+theorem ecosmo_v2_buffer_and_marginal_unresolved :
+    classifyNuV2 .no .lcdm 102000000 = SlotStatus.unresolved ∧
+    classifyNuV2 .no .lcdm 105000000 = SlotStatus.unresolved ∧
+    classifyNuV2 .io .lcdm 134000000 = SlotStatus.unresolved ∧
+    classifyNuV2 .io .lcdm 135000000 = SlotStatus.unresolved ∧
+    classifyNuV2 .no .lcdm 58000000 = SlotStatus.unresolved ∧
+    classifyNuV2 .io .lcdm 98000000 = SlotStatus.unresolved := by
+  decide
+
+-- (28) Above the central floor, dynamical dark energy maps to UNRESOLVED (UNRESOLVED_DE), never EXCLUDED.
+theorem ecosmo_v2_de_above_floor_never_excluded (ord : NuOrdering) (s : Nat)
+    (hs : s ≥ 98922327) :
+    classifyNuV2 ord .de s = SlotStatus.unresolved := by
+  cases ord with
+  | no =>
+    have h1 : ¬ (s < 57826229) := by omega
+    have h2 : ¬ (s < 58784310) := by omega
+    simp [classifyNuV2, h1, h2]
+  | io =>
+    have h1 : ¬ (s < 97582373) := by omega
+    have h2 : ¬ (s < 98922327) := by omega
+    simp [classifyNuV2, h1, h2]
+
 #print axioms aggregate_excluded_dominates
 #print axioms aggregate_append_excluded
 #print axioms aggregate_survives_iff_all_compatible
@@ -350,3 +409,7 @@ theorem bhsr_7887dd4_conservative_union_and_ksvz_order :
 #print axioms box_never_compatible
 #print axioms aggregate_with_bounded_gravity_never_survives
 #print axioms bhsr_7887dd4_conservative_union_and_ksvz_order
+#print axioms ecosmo_v2_no_two_tier_order
+#print axioms ecosmo_v2_io_two_tier_order
+#print axioms ecosmo_v2_buffer_and_marginal_unresolved
+#print axioms ecosmo_v2_de_above_floor_never_excluded

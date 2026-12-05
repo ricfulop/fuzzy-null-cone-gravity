@@ -1,4 +1,4 @@
-"""Full verification, figure, and exhaustive leaf-tamper test suite for Wave 25 E-Matrix (AMD-01)."""
+"""Full verification, figure, and exhaustive leaf-tamper test suite for Wave 25 E-Matrix (AMD-02)."""
 
 from __future__ import annotations
 
@@ -73,6 +73,7 @@ def validate_handoff(
     assert isinstance(hl, dict)
     l3_rows = matrix_doc["link3_model_class_matrix"]
     bhsr_p = matrix_doc["bhsr_7887dd4_parity"]
+    ecosmo_p = matrix_doc["ecosmo_v2_parity"]
     grav = matrix_doc["gravity_conformance_replay"]
     stress = matrix_doc["stress_benchmark_10k"]
     f01 = matrix_doc["xe_axion_iso_f01_replay"]
@@ -87,6 +88,12 @@ def validate_handoff(
         "bhsr_7887dd4_fixtures_total": bhsr_p["fixtures_total"],
         "bhsr_684_counterexamples_passed": bhsr_p["counterexamples_684_passed"],
         "bhsr_684_counterexamples_total": bhsr_p["counterexamples_684_total"],
+        "ecosmo_v2_derived_passed": ecosmo_p["derived_passed"],
+        "ecosmo_v2_derived_total": ecosmo_p["derived_total"],
+        "ecosmo_v2_flags_passed": ecosmo_p["flags_passed"],
+        "ecosmo_v2_flags_total": ecosmo_p["flags_total"],
+        "ecosmo_v2_rows_passed": ecosmo_p["rows_passed"],
+        "ecosmo_v2_rows_total": ecosmo_p["rows_total"],
         "gravity_fixtures_passed": grav["cases_passed"],
         "gravity_fixtures_total": grav["cases_total"],
         "gravity_v4_controls_passed": grav["v4_controls_passed"],
@@ -142,19 +149,36 @@ def test_lean_certificate_clean_and_mutations_killed() -> None:
     assert lean_doc["has_native_decide"] is False
     assert lean_doc["pure_init_only"] is True
     assert lean_doc["allowed_axioms_only"] is True
-    assert lean_doc["theorem_count"] == 24
-    assert lean_doc["mutations_total"] == 8
-    assert lean_doc["mutations_killed"] == 8
+    assert lean_doc["theorem_count"] == 28
+    assert lean_doc["mutations_total"] == 10
+    assert lean_doc["mutations_killed"] == 10
 
 
 def test_matrix_results_fixtures_parity_and_stress() -> None:
     m = clf.load_strict_json(str(TRACK_DIR / "results" / "survival_matrix.json"))
+    assert len(m["ingested_artifacts"]) == 12
+    assert "wave25-E-cosmo-numass-2026-12-04/handoff.json" not in {
+        v["path"] for v in m["ingested_artifacts"].values()
+    }
+
     bhsr_p = m["bhsr_7887dd4_parity"]
     assert bhsr_p["pinned_parameters_exact_match"] is True
     assert bhsr_p["fixtures_total"] == 9
     assert bhsr_p["fixtures_passed"] == 9
     assert bhsr_p["counterexamples_684_total"] == 4
     assert bhsr_p["counterexamples_684_passed"] == 4
+
+    ecosmo_p = m["ecosmo_v2_parity"]
+    assert ecosmo_p["thresholds_exact_match"] is True
+    assert ecosmo_p["derived_total"] == 16
+    assert ecosmo_p["derived_passed"] == 16
+    assert ecosmo_p["derived_max_abs_err"] < 1e-12
+    assert ecosmo_p["rows_total"] == 23
+    assert ecosmo_p["rows_passed"] == 23
+    assert ecosmo_p["flags_total"] == 115
+    assert ecosmo_p["flags_passed"] == 115
+    assert ecosmo_p["interval_controls_total"] == 9
+    assert ecosmo_p["interval_controls_passed"] == 9
 
     grav = m["gravity_conformance_replay"]
     assert grav["cases_total"] == 12

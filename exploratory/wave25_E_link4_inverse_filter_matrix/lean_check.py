@@ -1,4 +1,4 @@
-"""Compile pure-Init Lean 4.36.0 theorems and run 8 live Lean mutation checks."""
+"""Compile pure-Init Lean 4.36.0 theorems and run 10 live Lean mutation checks."""
 
 from __future__ import annotations
 
@@ -115,6 +115,16 @@ def check_lean() -> dict[str, Any]:
             "M8_bounded_gravity_forges_compatible",
             r"else SlotStatus\.openBounded",
             "else SlotStatus.compatible",
+        ),
+        (
+            "M9_ecosmo_101_kills_directly",
+            r"else if s > survivalEdge then SlotStatus\.unresolved",
+            "else if s > survivalEdge then SlotStatus.excluded",
+        ),
+        (
+            "M10_ecosmo_marginal_gets_survival",
+            r"else if s < floorCentral then SlotStatus\.unresolved",
+            "else if s < floorCentral then SlotStatus.compatible",
         ),
     ]
 

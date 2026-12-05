@@ -197,8 +197,304 @@
     "fixtures_total": 9,
     "pinned_parameters_exact_match": true
   },
-  "classifier_sha256": "f0df5cf6b72a7d9cbc0e7c3574a7b84b4deda0950a0fa56d5f2db24d84ed0cd6",
-  "gate_sha256": "cf0e9ff541b45c9dfbca597fd85d69de29bb686f56555e5fccd1575ab196f853",
+  "classifier_sha256": "e7221398a87fe396d459804125f3abb50b49eb123f6a20d2f895d80441361521",
+  "ecosmo_v2_parity": {
+    "derived_details": {
+      "IO_sliver_lightest_where_box_min_sum_is_0p133_eV": {
+        "abs_err": 1.0408340855860843e-17,
+        "gate_expected": 0.024132911623852192,
+        "match": true,
+        "recomputed": 0.02413291162385218
+      },
+      "NO_box_lightest_where_box_min_sum_is_0p101_eV": {
+        "abs_err": 6.938893903907228e-18,
+        "gate_expected": 0.022555630687032174,
+        "match": true,
+        "recomputed": 0.022555630687032167
+      },
+      "box_min_sum_IO_at_lightest_0p024_eV": {
+        "abs_err": 0.0,
+        "gate_expected": 0.13274949220387255,
+        "match": true,
+        "recomputed": 0.13274949220387255
+      },
+      "box_min_sum_NO_at_lightest_0p023_eV": {
+        "abs_err": 0.0,
+        "gate_expected": 0.10204750373934235,
+        "match": true,
+        "recomputed": 0.10204750373934235
+      },
+      "floor_box3_IO_eV": {
+        "abs_err": 1.3877787807814457e-17,
+        "gate_expected": 0.09758237272825773,
+        "match": true,
+        "recomputed": 0.09758237272825772
+      },
+      "floor_box3_NO_eV": {
+        "abs_err": 0.0,
+        "gate_expected": 0.057826228915180425,
+        "match": true,
+        "recomputed": 0.057826228915180425
+      },
+      "floor_central_IO_eV": {
+        "abs_err": 0.0,
+        "gate_expected": 0.09892232664659655,
+        "match": true,
+        "recomputed": 0.09892232664659655
+      },
+      "floor_central_NO_eV": {
+        "abs_err": 0.0,
+        "gate_expected": 0.05878431004734465,
+        "match": true,
+        "recomputed": 0.05878431004734465
+      },
+      "lightest_max_IO_at_0p133_eV": {
+        "abs_err": 1.734723475976807e-17,
+        "gate_expected": 0.023488986297236628,
+        "match": true,
+        "recomputed": 0.02348898629723661
+      },
+      "lightest_max_IO_at_0p135_eV": {
+        "abs_err": 1.0408340855860843e-17,
+        "gate_expected": 0.024556355855945976,
+        "match": true,
+        "recomputed": 0.024556355855945965
+      },
+      "lightest_max_NO_at_0p101_eV": {
+        "abs_err": 6.938893903907228e-18,
+        "gate_expected": 0.022262963484812315,
+        "match": true,
+        "recomputed": 0.02226296348481231
+      },
+      "lightest_max_NO_at_0p105_eV": {
+        "abs_err": 0.0,
+        "gate_expected": 0.02396142124476397,
+        "match": true,
+        "recomputed": 0.02396142124476397
+      },
+      "sum_IO_at_lightest_0p024_central_eV": {
+        "abs_err": 0.0,
+        "gate_expected": 0.1339533354163842,
+        "match": true,
+        "recomputed": 0.1339533354163842
+      },
+      "sum_NO_at_lightest_0p023_central_eV": {
+        "abs_err": 0.0,
+        "gate_expected": 0.10272870583207758,
+        "match": true,
+        "recomputed": 0.10272870583207758
+      },
+      "window_IO_survive_width_eV": {
+        "abs_err": 6.938893903907228e-18,
+        "gate_expected": 0.03407767335340346,
+        "match": true,
+        "recomputed": 0.034077673353403455
+      },
+      "window_NO_survive_width_eV": {
+        "abs_err": 6.938893903907228e-18,
+        "gate_expected": 0.04221568995265536,
+        "match": true,
+        "recomputed": 0.04221568995265535
+      }
+    },
+    "derived_max_abs_err": 1.734723475976807e-17,
+    "derived_passed": 16,
+    "derived_total": 16,
+    "flags_passed": 115,
+    "flags_total": 115,
+    "interval_controls_passed": 9,
+    "interval_controls_total": 9,
+    "rows": [
+      {
+        "actual": "FAIL_OSC",
+        "expected": "FAIL_OSC",
+        "flags_matched": 5,
+        "id": "R01",
+        "match": true,
+        "slot_status": "EXCLUDED"
+      },
+      {
+        "actual": "MARGINAL_OSC",
+        "expected": "MARGINAL_OSC",
+        "flags_matched": 5,
+        "id": "R02",
+        "match": true,
+        "slot_status": "UNRESOLVED"
+      },
+      {
+        "actual": "SURVIVES_OSC_LCDM",
+        "expected": "SURVIVES_OSC_LCDM",
+        "flags_matched": 5,
+        "id": "R03",
+        "match": true,
+        "slot_status": "COMPATIBLE"
+      },
+      {
+        "actual": "SURVIVES_OSC_LCDM",
+        "expected": "SURVIVES_OSC_LCDM",
+        "flags_matched": 5,
+        "id": "R04",
+        "match": true,
+        "slot_status": "COMPATIBLE"
+      },
+      {
+        "actual": "SURVIVES_OSC_LCDM",
+        "expected": "SURVIVES_OSC_LCDM",
+        "flags_matched": 5,
+        "id": "R05",
+        "match": true,
+        "slot_status": "COMPATIBLE"
+      },
+      {
+        "actual": "SURVIVES_OSC_LCDM",
+        "expected": "SURVIVES_OSC_LCDM",
+        "flags_matched": 5,
+        "id": "R06",
+        "match": true,
+        "slot_status": "COMPATIBLE"
+      },
+      {
+        "actual": "UNRESOLVED_CONVENTION",
+        "expected": "UNRESOLVED_CONVENTION",
+        "flags_matched": 5,
+        "id": "R07",
+        "match": true,
+        "slot_status": "UNRESOLVED"
+      },
+      {
+        "actual": "UNRESOLVED_CONVENTION",
+        "expected": "UNRESOLVED_CONVENTION",
+        "flags_matched": 5,
+        "id": "R08",
+        "match": true,
+        "slot_status": "UNRESOLVED"
+      },
+      {
+        "actual": "KILLED_OSC_95",
+        "expected": "KILLED_OSC_95",
+        "flags_matched": 5,
+        "id": "R09",
+        "match": true,
+        "slot_status": "EXCLUDED"
+      },
+      {
+        "actual": "SURVIVES_OSC_LCDM",
+        "expected": "SURVIVES_OSC_LCDM",
+        "flags_matched": 5,
+        "id": "R10",
+        "match": true,
+        "slot_status": "COMPATIBLE"
+      },
+      {
+        "actual": "KILLED_OSC_95",
+        "expected": "KILLED_OSC_95",
+        "flags_matched": 5,
+        "id": "R11",
+        "match": true,
+        "slot_status": "EXCLUDED"
+      },
+      {
+        "actual": "UNRESOLVED_CONVENTION",
+        "expected": "UNRESOLVED_CONVENTION",
+        "flags_matched": 5,
+        "id": "R12",
+        "match": true,
+        "slot_status": "UNRESOLVED"
+      },
+      {
+        "actual": "FAIL_OSC",
+        "expected": "FAIL_OSC",
+        "flags_matched": 5,
+        "id": "R13",
+        "match": true,
+        "slot_status": "EXCLUDED"
+      },
+      {
+        "actual": "UNRESOLVED_DE",
+        "expected": "UNRESOLVED_DE",
+        "flags_matched": 5,
+        "id": "R14",
+        "match": true,
+        "slot_status": "UNRESOLVED"
+      },
+      {
+        "actual": "FAIL_OSC",
+        "expected": "FAIL_OSC",
+        "flags_matched": 5,
+        "id": "R15",
+        "match": true,
+        "slot_status": "EXCLUDED"
+      },
+      {
+        "actual": "MARGINAL_OSC",
+        "expected": "MARGINAL_OSC",
+        "flags_matched": 5,
+        "id": "R16",
+        "match": true,
+        "slot_status": "UNRESOLVED"
+      },
+      {
+        "actual": "SURVIVES_OSC_LCDM",
+        "expected": "SURVIVES_OSC_LCDM",
+        "flags_matched": 5,
+        "id": "R17",
+        "match": true,
+        "slot_status": "COMPATIBLE"
+      },
+      {
+        "actual": "SURVIVES_OSC_LCDM",
+        "expected": "SURVIVES_OSC_LCDM",
+        "flags_matched": 5,
+        "id": "R18",
+        "match": true,
+        "slot_status": "COMPATIBLE"
+      },
+      {
+        "actual": "SURVIVES_OSC_LCDM",
+        "expected": "SURVIVES_OSC_LCDM",
+        "flags_matched": 5,
+        "id": "R19",
+        "match": true,
+        "slot_status": "COMPATIBLE"
+      },
+      {
+        "actual": "UNRESOLVED_CONVENTION",
+        "expected": "UNRESOLVED_CONVENTION",
+        "flags_matched": 5,
+        "id": "R20",
+        "match": true,
+        "slot_status": "UNRESOLVED"
+      },
+      {
+        "actual": "KILLED_OSC_95",
+        "expected": "KILLED_OSC_95",
+        "flags_matched": 5,
+        "id": "R21",
+        "match": true,
+        "slot_status": "EXCLUDED"
+      },
+      {
+        "actual": "KILLED_OSC_95",
+        "expected": "KILLED_OSC_95",
+        "flags_matched": 5,
+        "id": "R22",
+        "match": true,
+        "slot_status": "EXCLUDED"
+      },
+      {
+        "actual": "UNRESOLVED_DE",
+        "expected": "UNRESOLVED_DE",
+        "flags_matched": 5,
+        "id": "R23",
+        "match": true,
+        "slot_status": "UNRESOLVED"
+      }
+    ],
+    "rows_passed": 23,
+    "rows_total": 23,
+    "thresholds_exact_match": true
+  },
+  "gate_sha256": "ba63ff1e68b0851481106afe163f5c2ab2131b68de8f880286559549fdaad096",
   "gravity_conformance_replay": {
     "boron_520_construction_diagnostics": [
       {
@@ -382,9 +678,9 @@
       "sha256": "b9a19da818db932d76d1661715065d79859b90197ce25f92a09a817a204fc9ee"
     },
     "C2a_design_gate": {
-      "bytes": 10142,
+      "bytes": 10681,
       "path": "wave25-C2a-kt-z6-2026-12-04/design_gate.json",
-      "sha256": "146adcac152454cc2b1d57c52342b124bcf612e7f6d97c6b739ca4f8e609f1be"
+      "sha256": "4da79159f559fdc7260e8ae793b9380437c7099ed045283441f925c70eddfb68"
     },
     "C2b_link4_handoff": {
       "bytes": 5116,
@@ -405,6 +701,11 @@
       "bytes": 10156,
       "path": "wave25-E-axiverse-fa-superradiance-2026-12-04/handoff.json",
       "sha256": "f3be9bd859d784f557876a0b5fa814845603b04fede93d9dd328bf0b8015feb5"
+    },
+    "E_cosmo_v2_design_gate": {
+      "bytes": 25616,
+      "path": "wave25-E-cosmo-numass-2026-12-04/design_gate_v2.json",
+      "sha256": "0591f47cae06190bdddfe7bcbd6017548c2286f2f32633012973bc3e252f23f4"
     },
     "XE_axion_iso_handoff": {
       "bytes": 1446,
@@ -429,9 +730,9 @@
   },
   "lean_summary": {
     "exit_code": 0,
-    "mutations_killed": 8,
-    "mutations_total": 8,
-    "theorem_count": 24,
+    "mutations_killed": 10,
+    "mutations_total": 10,
+    "theorem_count": 28,
     "unique_axioms": [
       "Classical.choice",
       "Quot.sound",
@@ -480,6 +781,8 @@
           "status": "OPEN"
         },
         "cosmological_neutrino_mass_sum": {
+          "cosmology": "LCDM",
+          "raw_ecosmo_v2_status": "UNRESOLVED_MISSING",
           "reason": "missing_ordering_or_mass_interval",
           "status": "UNRESOLVED"
         },
@@ -562,6 +865,8 @@
           "status": "OPEN"
         },
         "cosmological_neutrino_mass_sum": {
+          "cosmology": "LCDM",
+          "raw_ecosmo_v2_status": "UNRESOLVED_MISSING",
           "reason": "missing_ordering_or_mass_interval",
           "status": "UNRESOLVED"
         },
@@ -668,6 +973,8 @@
           "status": "OPEN"
         },
         "cosmological_neutrino_mass_sum": {
+          "cosmology": "LCDM",
+          "raw_ecosmo_v2_status": "UNRESOLVED_MISSING",
           "reason": "missing_ordering_or_mass_interval",
           "status": "UNRESOLVED"
         },
@@ -750,6 +1057,8 @@
           "status": "OPEN"
         },
         "cosmological_neutrino_mass_sum": {
+          "cosmology": "LCDM",
+          "raw_ecosmo_v2_status": "UNRESOLVED_MISSING",
           "reason": "missing_ordering_or_mass_interval",
           "status": "UNRESOLVED"
         },
@@ -822,7 +1131,7 @@
       },
       "class_id": "C2a_KT_Z6_Asymmetric_Orbifold",
       "conditional_diagnostics": [],
-      "link3_status": "G0_TABLE_V_PARTIAL_AUDIT_FROZEN_REVISION_3",
+      "link3_status": "G0_TABLE_V_PARTIAL_AUDIT_FROZEN_REVISION_4_LOCAL_PREFLIGHT",
       "physical_corridors": {
         "axiverse_fa_and_superradiance": {
           "raw_7887dd4_status": "OPEN",
@@ -831,6 +1140,8 @@
           "status": "OPEN"
         },
         "cosmological_neutrino_mass_sum": {
+          "cosmology": "LCDM",
+          "raw_ecosmo_v2_status": "UNRESOLVED_MISSING",
           "reason": "missing_ordering_or_mass_interval",
           "status": "UNRESOLVED"
         },
@@ -878,9 +1189,9 @@
   "schema": "wave25-E-link4-inverse-filter-matrix-results/1",
   "stress_benchmark_10k": {
     "aggregate_counts": {
-      "EXCLUDED_DAY0": 7466,
+      "EXCLUDED_DAY0": 7045,
       "SURVIVES_DAY0": 0,
-      "UNRESOLVED_OR_OPEN": 2534
+      "UNRESOLVED_OR_OPEN": 2955
     },
     "candidates": 10000,
     "slots_evaluated": 70000,
