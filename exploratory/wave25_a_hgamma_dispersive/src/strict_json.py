@@ -7,6 +7,11 @@ lane: no file but this one may import json, __import__ or importlib (D54, @helix
 _json and no other file may touch a _-prefixed or json attribute of this module, or use exec/eval/compile/builtins/
 sys.modules outside a fixed allowlist (D56, @helix #2475). SCOPE: a static scan is one leg and cannot see every dynamic
 route; the fresh-vs-stored byte tests on the producers carry the guarantee.
+
+Numeric contracts (D57, @helix #2511, @pumice #2502/#2527): (i) a JSON number with '.' or an exponent is a binary64
+field: it must be finite and must not round a nonzero literal to zero. (ii) A plain integer token is an exact discrete
+value (label, count, id) and stays an arbitrary-precision int, with no cap here; a consumer that treats one as a
+physical quantity converts it explicitly and refuses abs(n) >= 2**1024 - 2**970 there. Writers accept str keys only.
 """
 from __future__ import annotations
 
@@ -47,12 +52,27 @@ def load(f):
     return loads(f.read())
 
 
+def _require_str_keys(obj):
+    """D57 (@pumice #2478, @helix #2489): object keys must be str, recursively, so {1, "1"}, {True, "true"},
+    {None, "null"}, {1.0, "1.0"} cannot write duplicate JSON names (the strict reader would refuse them anyway)."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if not isinstance(k, str):
+                raise TypeError(f"non-str JSON object key {k!r} ({type(k).__name__})")
+            _require_str_keys(v)
+    elif isinstance(obj, (list, tuple)):
+        for v in obj:
+            _require_str_keys(v)
+
+
 def dumps(obj, **kwargs):
     """Writer re-export (D54): no lane file but this one imports json; NaN/Infinity are always refused on output."""
+    _require_str_keys(obj)
     kwargs["allow_nan"] = False
     return _json.dumps(obj, **kwargs)
 
 
 def dump(obj, f, **kwargs):
+    _require_str_keys(obj)
     kwargs["allow_nan"] = False
     return _json.dump(obj, f, **kwargs)

@@ -154,6 +154,34 @@ def test_loader_accepts_subnormals_and_literal_zeros(doc, val):
     assert strict_json.loads(doc) == [val]
 
 
+T_UP = 2 ** 1024 - 2 ** 970  # binary64 overflow midpoint (@pumice #2482)
+
+
+@pytest.mark.parametrize("n,ok", [(T_UP - 1, True), (T_UP, False), (T_UP + 1, False)])
+@pytest.mark.parametrize("sign", ["", "-"])
+def test_upper_midpoint_controls(n, ok, sign):
+    doc = f"[{sign}{n}e0]"
+    if ok:
+        assert strict_json.loads(doc) == [float(sign + "1.7976931348623157e308")]
+    else:
+        with pytest.raises(ValueError, match="overflows"):
+            strict_json.loads(doc)
+
+
+def test_plain_integer_contract_is_exact():
+    """Contract (ii): plain integer tokens stay exact ints (labels, counts, ids), even beyond 2**53 or T_UP."""
+    assert strict_json.loads(f"[{2 ** 53 + 1}, {T_UP + 1}]") == [2 ** 53 + 1, T_UP + 1]
+
+
+@pytest.mark.parametrize("obj", [{1: 0, "1": 1}, {True: 0, "true": 1}, {None: 0, "null": 1}, {1.0: 0, "1.0": 1},
+                                 {"a": {2: 0, "2": 1}}, [{"x": {3: 0}}], {1: 0}])
+def test_writer_refuses_non_str_keys(obj):
+    with pytest.raises(TypeError, match="non-str JSON object key"):
+        strict_json.dumps(obj)
+    with pytest.raises(TypeError, match="non-str JSON object key"):
+        strict_json.dump(obj, io.StringIO())
+
+
 def test_loader_keeps_json_private():
     assert not hasattr(strict_json, "json") and hasattr(strict_json, "_json")
 
