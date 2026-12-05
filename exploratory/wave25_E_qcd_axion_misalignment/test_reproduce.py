@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 import reproduce
-from gate_contract import DEFAULT_GATE, load_frozen_gate, parse_strict_json
+from gate_contract import FROZEN_GATE_SHA256, DEFAULT_GATE, load_frozen_gate, parse_strict_json
 from reproduce import (
     abundance_response,
     build_handoff,
@@ -138,6 +138,8 @@ def test_fixed_configuration_matches_committed_mac_reference():
 def test_full_frozen_grid_has_exact_cardinality_and_valid_scope():
     gate = load_frozen_gate()
     handoff = build_handoff(gate)
+    assert handoff["gate_sha256"] == FROZEN_GATE_SHA256
+    assert handoff["frozen_gate_commit"] == reproduce.FROZEN_GATE_COMMIT
     assert len(handoff["rows"]) == 564
     assert handoff["summary"]["row_count"] == 564
     assert handoff["summary"]["pq_limited_rows"] == 0

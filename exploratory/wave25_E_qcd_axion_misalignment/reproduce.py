@@ -14,12 +14,12 @@ import time
 from pathlib import Path
 from typing import Any, Iterable
 
-from gate_contract import load_frozen_gate, parse_strict_json
+from gate_contract import FROZEN_GATE_SHA256, load_frozen_gate, parse_strict_json
 from verdict import classify_point
 
 
 ROOT = Path(__file__).resolve().parent
-FROZEN_GATE_COMMIT = "87c2771"
+FROZEN_GATE_COMMIT = "0b6a2d40af1bdb855ca8af5fd06ee0cdf93f11f2"
 BASELINE_COMMIT = "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca"
 ESTIMATED_PEAK_RSS_BYTES = 64 * 1024 * 1024
 LOCAL_CPU_IDLE_MIN_PCT = 15.0
@@ -349,7 +349,7 @@ def build_handoff(
         "schema_version": 1,
         "experiment": "wave25_E_qcd_axion_misalignment",
         "gate_id": gate["gate_id"],
-        "gate_sha256": "7f5526c636266544bd9417532fd96c7ddc9cc201943fdbf0c0cf46ad2a61b147",
+        "gate_sha256": FROZEN_GATE_SHA256,
         "frozen_gate_commit": FROZEN_GATE_COMMIT,
         "baseline_commit": BASELINE_COMMIT,
         "sources": {
