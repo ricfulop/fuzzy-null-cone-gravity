@@ -22,6 +22,9 @@ def frozen_gate():
     return raw, gate, hashlib.sha256(raw).hexdigest()
 
 
+GATE_RAW, GATE, GATE_SHA256 = frozen_gate()
+
+
 def handoff_with(status="PASS"):
     raw, gate, digest = frozen_gate()
     return raw, gate, digest, {
