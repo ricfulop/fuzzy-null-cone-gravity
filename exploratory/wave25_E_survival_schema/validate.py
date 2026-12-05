@@ -673,7 +673,7 @@ _BHSR_STRONG_MASS_KEYS = frozenset(
         "m_a_hi_ev",
         "m_a_lower_ev", "m_a_upper_ev", "m_a_ev_interval", "m_a_interval_ev",
         "m_a_range_ev", "m_a_bounds_ev", "m_a_interval", "m_a_range", "m_a_bounds",
-        "log10_m_a_ev", "log10_m_a_gev", "masses_ev",
+        "log10_m_a_ev", "log10_m_a_gev",
     }
 )
 _BHSR_STRONG_COUPLING_KEYS = frozenset(
@@ -764,8 +764,9 @@ def _looks_like_bhsr_mode_rows(
     if has_field_key and descend_nested_dicts:
         row_keys.update(dict_field_keys(value))
     # `mass`/`masses` and `coupling`/`couplings` are wrapper names, not all of
-    # which are field aliases. Inspect them only as a paired, same-row structure
-    # so a parent such as axiverse_subcorridors cannot pool fields across siblings.
+    # which are field aliases. Inspect both wrapper families together, or a
+    # one-sided wrapper when this same row has a registered field key; a parent
+    # such as axiverse_subcorridors cannot pool fields across siblings.
     mass_wrappers = [
         child
         for key, child in norm_items
@@ -776,10 +777,11 @@ def _looks_like_bhsr_mode_rows(
         for key, child in norm_items
         if key in {"coupling", "couplings"} and isinstance(child, (dict, list))
     ]
-    has_paired_wrappers = (
-        descend_nested_dicts and bool(mass_wrappers) and bool(coupling_wrappers)
+    has_scannable_wrappers = descend_nested_dicts and (
+        (bool(mass_wrappers) and bool(coupling_wrappers))
+        or (has_field_key and (bool(mass_wrappers) or bool(coupling_wrappers)))
     )
-    if has_paired_wrappers:
+    if has_scannable_wrappers:
         for wrapper in (*mass_wrappers, *coupling_wrappers):
             row_keys.update(nested_container_keys(wrapper))
     has_mass = bool(row_keys.intersection(mass_keys))
@@ -787,9 +789,9 @@ def _looks_like_bhsr_mode_rows(
     strong_mass = bool(row_keys.intersection(strong_mass_keys))
     strong_coupling = bool(row_keys.intersection(strong_coupling_keys))
     explicit_mode_id = bool(row_keys.intersection({"mode_id", "mode_index", "mode_number"}))
-    # f_a/f_pert fields are axion-specific enough to pair with nested generic
-    # mass/eV fields (for example {mass: {eV: ...}, coupling: {f_pert_GeV: ...}).
-    strong_pair = (strong_mass and strong_coupling) or (strong_coupling and has_mass)
+    # Explicit axion-mass names establish axion context for either generic
+    # coupling spelling. Generic plural columns such as masses_eV do not.
+    strong_pair = (strong_coupling and has_mass) or (strong_mass and has_coupling)
     if strong_pair or (
         has_mass
         and has_coupling
