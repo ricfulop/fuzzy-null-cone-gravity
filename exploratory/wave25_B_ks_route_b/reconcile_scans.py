@@ -55,7 +55,7 @@ B1B_BRIDGE_SHA256 = "d6fcedc1a3d5d58a98e2e02cc1c60b0feef1c2e7e69bb12b5b8087b9b04
 B1B_CHAMPIONS = ("B1B_SEED_58_4", "KS_74_4_04", "KS_74_4_05", "KS_74_4_28", "KS_74_4_29")  # prism's five torsion-free candidates (board #1121)
 B1B_PAIR_CAP = 40  # prism's B1b report, open limit 3: the first 40 TU Wien entries per pair
 B1B_WINDOW = [(h11, 4) for h11 in range(58, 81)] + [(h11, 3) for h11 in range(59, 81)]  # (h11, h21)
-PULSAR_B1101_ID = "ks_h74_4_83725afcb6a8"  # pulsar's #1101 torsion-free champion; in no pinned input
+PULSAR_B1101_ID = "ks_h74_4_83725afcb6a8"  # pulsar's #1101 torsion-free champion; absent from the B2 and B1b data, named only as the source in prism's bridge
 B1_PAIR_CAP = 15  # design_gate.json frozen_ks_slice.max_polytopes_per_pair (commit 100246a)
 B1_H21_CAP = 80  # design_gate.json frozen_ks_slice.max_polytopes_per_h21 (commit 100246a)
 
@@ -278,7 +278,7 @@ def _b1b_window(census: dict, b1_count: dict, summary: dict) -> dict:
 def _b1b_bridge(bridge: dict, handoff: dict) -> dict:
     """Prism's SL(4,Z) bridge to pulsar's #1101 champion, checked from the target side (board #1121).
 
-    The row map is v_target = v_source @ U. The source polytope is in no pinned input, so the bridge is confirmed
+    The row map is v_target = v_source @ U. The source polytope's vertices are in no pinned input, so the bridge is confirmed
     only as far as its determinant, its target record and the exact round trip. The vertices it implies for the
     source are listed for pulsar to compare with its own list.
     """
