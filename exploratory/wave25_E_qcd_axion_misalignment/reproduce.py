@@ -498,7 +498,7 @@ def _write_outputs(handoff: dict[str, Any]) -> None:
     summary = handoff["summary"]
     report = """# Pre-inflationary QCD axion misalignment corridor
 
-This deterministic screen solves the anharmonic abundance fit of [Petretti et al.](https://arxiv.org/abs/2606.11312), Eq. (2.9), for a full-dark-matter axion, differentiates that fit, and propagates the fixed $n_{II}=1$ isocurvature threshold through $f_I/f_a$ to a conditional Hubble and tensor ceiling.
+This deterministic screen solves the anharmonic abundance fit of [Petretti et al.](https://arxiv.org/abs/2606.11312), Eq. (2.9), for a full-dark-matter axion, differentiates that fit, and propagates the fixed $n_{{II}}=1$ isocurvature threshold through $f_I/f_a$ to a conditional Hubble and tensor ceiling.
 
 ## Result
 
@@ -509,7 +509,7 @@ This deterministic screen solves the anharmonic abundance fit of [Petretti et al
 - Maximum abundance relative residual: {abundance_error:.3e}; maximum analytic-response vs finite-difference relative error: {response_error:.3e}.
 - Decision: **NO_VACUUM_GRADE**.
 
-The result is conditional on the frozen homogeneous pre-inflationary misalignment model, full axion dark-matter fraction, standard post-inflationary history, uncorrelated $n_{II}=1$ CDI, and the independently frozen $β_{{iso}}$ threshold. It does not provide a stabilized vacuum, an uncertainty envelope, or Gate 5 credit. The numerical values are generated from the frozen handoff and CSV alongside this report.
+The result is conditional on the frozen homogeneous pre-inflationary misalignment model, full axion dark-matter fraction, standard post-inflationary history, uncorrelated $n_{{II}}=1$ CDI, and the independently frozen $β_{{iso}}$ threshold. It does not provide a stabilized vacuum, an uncertainty envelope, or Gate 5 credit. The numerical values are generated from the frozen handoff and CSV alongside this report.
 """.format(
         rows=summary["row_count"],
         fa_count=summary["f_a_count"],

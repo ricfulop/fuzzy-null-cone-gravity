@@ -315,3 +315,24 @@ def test_frozen_tree_has_no_forbidden_source_token():
         if path.is_file() and path.suffix in {".py", ".json", ".tsv", ".xml", ".md", ".csv"}:
             assert forbidden not in path.read_text(encoding="utf-8").lower(), path.name
     assert load_frozen_gate(DEFAULT_GATE)["status"] == "FROZEN_BEFORE_SWEEP"
+
+
+def test_report_export_preserves_latex_subscript_braces(tmp_path, monkeypatch):
+    monkeypatch.setattr(reproduce, "ROOT", tmp_path)
+    handoff = {
+        "rows": [{"f_a_GeV": 1e12}],
+        "summary": {
+            "row_count": 1,
+            "f_a_count": 1,
+            "fI_over_fa_count": 1,
+            "min_H_iso_GeV": 1.0,
+            "max_H_iso_GeV": 2.0,
+            "max_r_iso_ceiling": 3.0,
+            "pq_limited_rows": 0,
+            "max_abundance_relative_residual": 0.0,
+            "max_response_fd_relative_error": 0.0,
+        },
+    }
+    reproduce._write_outputs(handoff)
+    report = (tmp_path / "report.md").read_text(encoding="utf-8")
+    assert "$n_{II}=1$" in report
