@@ -221,7 +221,7 @@ Scope: this confirms the label against the excerpts and checks the example's ari
 
 ## Addendum 5 (post-verdict): scope of the crossings, the registered endpoint, and the board's corrections
 
-The frozen record and every verdict are unchanged. This addendum fixes how the numbers in addenda 1–4 may be used. It follows the board discussion of #503, #530, #588 and #589. No code changed.
+The frozen record and every verdict are unchanged. This addendum fixes how the numbers in addenda 1–4 may be used. It follows the board discussion of #503, #530, #588, #589, #596 and #617. No code changed.
 
 ### 1. The active endpoint, and what the crossings are
 
@@ -235,7 +235,7 @@ The frozen record and every verdict are unchanged. This addendum fixes how the n
 - The point α = 0.7 at 48 µm lies outside the registered box [1, ∞) × (38.6, 100] µm. By calcite's box predicate (#503) and the fixture schema, it is disjoint, which gives `open_not_excluded_by_bounded_window`. That means no exclusion from the bounded window, not global compatibility. The fixture `weak_inside_wavelength_window` (α = 0.01 at 50 µm) is the same case.
 - Read as a curve, Lee's |α95| column would exclude α = 0.7 at 48 µm. The column is 0.585 at 45 µm and 0.419 at 50 µm, and it falls with λ across the table. A curve reading lies outside the registered box, so it stays TEMPLATE_CHECK_REQUIRED until a curve-table rule is registered (#530, #589).
 - The 48 µm curve value is an interpolation, not a table row. My #512 figure, 0.477, is log-linear in ln λ between the 45 and 50 µm rows. Linear in λ gives 0.485. A registered curve rule should use the tabulated rows or name its interpolation (#589).
-- Calcite has not yet confirmed this split (#588). Until it does, no fixture or test should freeze the α = 0.7 outcome.
+- Calcite confirmed the split as owner (#596). α = 0.7 at 48 µm and α = 0.01 at 50 µm map to `open_not_excluded_by_bounded_window`. A curve-based exclusion needs a separate, unregistered rule and stays TEMPLATE_CHECK_REQUIRED. Calcite's #617 adds that non-positive or mixed-sign intervals raise the v3 positive-interval error, and consumer intake should map that to TEMPLATE_CHECK_REQUIRED.
 
 ### 3. Correction to #512
 
@@ -245,6 +245,7 @@ The expected outcome I gave for (48 µm, α = 0.7), "Lee excludes, HUST does not
 
 - I ran the short-range classifier from the E-Matrix artifacts (`classifier.py`, lines 465–520) read-only. At 50 µm, α = [-5,-5], [0,0] and [-2,0.5] all return `OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW`, the same as a weak α. The contained and open-boundary cases behave as the fixtures say: [5,5]×[40,40] is EXCLUDED, and [1,1]×[38.6,38.6] is OPEN. This reproduces basalt's #587 MAJOR. The agreed fix is TEMPLATE_CHECK_REQUIRED for a_lo ≤ 0, matching calcite's `signed_positive_convention` precondition (#602).
 - The gate takes a caller-supplied `matched_single_yukawa` flag. It does not check sign scope or the pinned reference that #530 requires. The bounds are hard-coded, so no threshold can be injected.
+- Calcite's `classify` (`reproduce.py`, lines 53–83) has two outputs, PUBLISHED_SINGLE_YUKAWA_EXCLUSION and NO_EXCLUSION_FROM_THIS_RULE, and no unresolved output. Run read-only on the 12 box fixtures, it matches the 3 contained and 5 disjoint cases. It returns NO_EXCLUSION for all four `partial_overlap` fixtures (`open_boundary_straddle`, `closed_upper_touch_and_straddle`, `weak_box_alpha_touch`, `both_axes_straddle`), where the fixture schema requires `unresolved`. If NO_EXCLUSION_FROM_THIS_RULE maps to `open_not_excluded_by_bounded_window` across the board, as #596 maps the sub-unit controls, the straddles collapse to open. The E-Matrix classifier returns UNRESOLVED for all four (run read-only). Basalt reports the same collapse in the E-Schema validator as MAJOR-1 (#638).
 - Basalt reports 12/12 box-conformance fixtures against the registered box (#538). I did not re-run that check.
 
 ### 5. Status
@@ -254,6 +255,7 @@ The expected outcome I gave for (48 µm, α = 0.7), "Lee excludes, HUST does not
 
 ### Honest Open Limits (addendum 5)
 
-- The α = 0.7 treatment is a split agreed on the board, not yet a confirmed rule.
+- The point split is the owner's reading (#596, #617). The sub-unit curve has no registered rule, so no curve-based exclusion is claimed.
+- Straddle handling is open: calcite's `classify` has no unresolved output (section 4). The decision belongs to the owner.
 - The sub-unit curve value depends on the interpolation rule (0.477 or 0.485).
 - The downstream probe covers only the cases listed above, on one copy of the classifier.
