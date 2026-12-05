@@ -1,0 +1,19 @@
+{
+  "schema_version": "wave25_b9_amendment_01_v1",
+  "amendment_id": "B9-AMD-01",
+  "reason": "Pin exact 64-hex digest of b8c_c3_bbhl (fixing 3-char transcription typo in D00) and refresh b8b_handoff pin from B8b D12 (b635fd2e...) to live B8b D13 mirror (ff67a480...) while preserving frozen D00 design_gate.json (61d6c8d2...) and verdict.py (b2f1c288...) byte-immutable.",
+  "frozen_d00_design_gate_sha256": "61d6c8d23d1ed77e2b5b62cdc327f420121aa1dc2a4b87dd11cff39787b69032",
+  "frozen_d00_verdict_sha256": "b2f1c2889846b3544eea7edf4e38d3ccade376a2670c5f98a9093a21fbdcb7c7",
+  "upstream_pin_overrides": {
+    "b8b_handoff": {
+      "mirror_relpath": "wave25-B8b-ks74-kklt-hessian-link4-2026-12-05/wave25_handoff.json",
+      "d00_sha256": "b635fd2e142f0c1fc94118ca543e257ce45c946c7c232f29aae53af0bfe332ec",
+      "sha256": "ff67a4801325fcddf0c2cc69004ed66bb984277449404b79e4922f4b8a1d2aa8"
+    },
+    "b8c_c3_bbhl": {
+      "mirror_relpath": "wave25-B8c-flux-alpha-prime-control-2026-12-05/results/c3_bbhl_alpha_prime_control.json",
+      "d00_sha256": "c60e402902717053c63c7496f460a06ad5a6435c72c1bbe4f40d8b8d95c0443d",
+      "sha256": "c60e402902717053c7496f460a06ad5a6435c72c1bbe4f40d8b8d95c0443d9f0"
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "all_theorems_zero_axioms": false,
+  "axiom_map": {
+    "w1_active_rays_v0_partition": [],
+    "w1_all16_o7_deg4_and_deg6_frozen": [],
+    "w1_base_locus_matches_obstructed_e3": [],
+    "w1_d96_euler_char": [],
+    "w1_d96_h20_adjunction_chi_O": [],
+    "w1_d96_sym_k_section_counts": [],
+    "w1_naive_whitney_tadpole_vs_split": [],
+    "w1_whitney_degree_factorization": [],
+    "w2_ambient_k3_rank_signature": [],
+    "w2_ambient_k3_snf_det": [],
+    "w2_blowup_81_lifts_all_positive": [],
+    "w2_case1_tadpole_identities": [],
+    "w2_discriminant_group_unique_isotropic": [],
+    "w2_even_flux_tadpole_levels_vs_w2_margin": [],
+    "w2_k3_f96_kodaira_euler_24": [],
+    "w2_k3_moduli_codim": [],
+    "w2_nikulin_gluing_margin": [],
+    "w3_action_barrier_w2_27shell_covDW": [],
+    "w3_action_barrier_w2_5shell": [],
+    "w3_action_excess_gt_5": [],
+    "w3_lefschetz_dp7_dp8_odd_h11": [],
+    "w3_o3_count_and_zero_tadpole_cost": [],
+    "w3_odd_root_fw_completion": [],
+    "w3_rigid_e3_partition": [],
+    "w3_theta_phase_half_integer": [],
+    "w4_e85_f2_quadratic_lower_bound": [],
+    "w4_e85_log10_pfaffian_wall_gt_388": [],
+    "w4_e93_and_e85_farkas_weight_sums": [],
+    "w4_e93_f2_quadratic_lower_bound": [],
+    "w4_e93_log10_pfaffian_wall_gt_456": [],
+    "w4_r_star_gt_two": [],
+    "w4_sugra_ads4_bf_bound_universal": [
+      "propext"
+    ]
+  },
+  "compile_returncode": 0,
+  "compile_zero_warnings": true,
+  "hygiene_violations": [],
+  "lean_file": "lean/B9Cert.lean",
+  "lean_file_sha256": "e38eba6cb4725d90c4426d0643ec4b7fa4976517dd19aec3ffa8b0f98fd1bafc",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mutant_results": [
+    {
+      "killed": true,
+      "mutant_id": "M01_W1_d96_chi_wrong",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M02_W1_sym_k_extra_section",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M03_W1_naive_whitney_tadpole",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M04_W2_blowup_81_count",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M05_W2_discriminant_iso_count",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M06_W2_tadpole_margin_bound",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M07_W3_lefschetz_odd_e3",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M08_W3_wu_parity_even",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M09_W3_action_barrier_reversed",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M10_W4_r_star_bound",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M11_W4_e93_farkas_sum",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutant_id": "M12_W4_log10_wall_456",
+      "returncode": 1
+    }
+  ],
+  "mutants_killed": 12,
+  "mutants_total": 12,
+  "pure_init_zero_imports": true,
+  "schema_version": "wave25_b9_w5b_lean_status_v1",
+  "theorem_count": 32,
+  "theorems": [
+    "w1_d96_euler_char",
+    "w1_d96_h20_adjunction_chi_O",
+    "w1_d96_sym_k_section_counts",
+    "w1_all16_o7_deg4_and_deg6_frozen",
+    "w1_whitney_degree_factorization",
+    "w1_naive_whitney_tadpole_vs_split",
+    "w1_active_rays_v0_partition",
+    "w1_base_locus_matches_obstructed_e3",
+    "w2_blowup_81_lifts_all_positive",
+    "w2_ambient_k3_rank_signature",
+    "w2_ambient_k3_snf_det",
+    "w2_discriminant_group_unique_isotropic",
+    "w2_nikulin_gluing_margin",
+    "w2_even_flux_tadpole_levels_vs_w2_margin",
+    "w2_case1_tadpole_identities",
+    "w2_k3_f96_kodaira_euler_24",
+    "w2_k3_moduli_codim",
+    "w3_rigid_e3_partition",
+    "w3_lefschetz_dp7_dp8_odd_h11",
+    "w3_odd_root_fw_completion",
+    "w3_o3_count_and_zero_tadpole_cost",
+    "w3_action_barrier_w2_5shell",
+    "w3_action_barrier_w2_27shell_covDW",
+    "w3_action_excess_gt_5",
+    "w3_theta_phase_half_integer",
+    "w4_r_star_gt_two",
+    "w4_e93_f2_quadratic_lower_bound",
+    "w4_e85_f2_quadratic_lower_bound",
+    "w4_e93_and_e85_farkas_weight_sums",
+    "w4_e93_log10_pfaffian_wall_gt_456",
+    "w4_e85_log10_pfaffian_wall_gt_388",
+    "w4_sugra_ads4_bf_bound_universal"
+  ],
+  "uses_classical_choice": false,
+  "w5b_lean_pure_init_pass": true
+}
