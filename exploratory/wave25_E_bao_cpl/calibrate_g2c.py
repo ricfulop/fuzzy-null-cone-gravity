@@ -7,6 +7,10 @@ Decimal.from_float, Cov = 2 H^-1 is computed exactly and rounded once per entry 
 values at p digits. The Newton step is -H^-1 times the binary64 gradient, computed exactly from the stored H and then
 rounded once to binary64. verdict.g2c_checks grades the stored numbers, and verdict.grade_g2c reads the record. Running
 this file rewrites calibration_g2c_status.json, locally and at no cost.
+The field correlation_omega_m_p is the p-digit quotient of the stored sigmas (A16 (c)): one correctly rounded
+division of Cov_12 by the product of the two stored sigmas. It is not the correctly rounded correlation of Cov,
+c_12 / sqrt(c_11 c_22), and the two can differ in the last digit. For Cov = [[2, 1], [1, 3]] at p = 40 the quotient
+ends in ...986609, and the correctly rounded value ends in ...986610.
 """
 
 import sys

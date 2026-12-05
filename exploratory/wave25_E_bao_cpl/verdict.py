@@ -856,7 +856,10 @@ def _sigmas_match_cov_exact(sigma, cov):
 def _sigma_and_correlation_exact(h, cov, sigma_text, rho_text, p_record):
     """sigma_and_correlation_match_cov (A16 (c), A17 (a), A19): the four variance guards and the correlation guard, exact on the
     stored decimals, the digit counts of sigma and rho against p, and p equal to the value A15 rule 3 computes from the stored H.
-    A Hessian that is not exactly symmetric or not positive definite gives False, because p is then not defined."""
+    A Hessian that is not exactly symmetric or not positive definite gives False, because p is then not defined.
+    The correlation is the p-digit quotient of the stored sigmas (A16 (c)): Cov_12 over the product of the two stored
+    sigmas, rounded once. It is not the correctly rounded correlation of Cov, and the guard judges it against the stored
+    sigmas."""
     if not _exact_symmetric(h):
         return False
     factor = _exact_ldl(h)

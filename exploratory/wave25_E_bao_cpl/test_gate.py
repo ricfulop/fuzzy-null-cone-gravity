@@ -2161,3 +2161,9 @@ def test_a_tampered_g2c_fit_cannot_grade_pass_even_with_matching_stored_checks(t
     grade, evidence = gate.grade_g2c(d)
     assert grade == "FAIL"
     assert evidence["checks"]["starts_are_the_frozen_starts"] is False
+
+
+def test_the_correlation_label_is_pinned_in_the_producer_the_judge_and_the_report():
+    phrase = "p-digit quotient of the stored sigmas (A16 (c))"
+    for name in ("calibrate_g2c.py", "verdict.py", "report.md"):
+        assert phrase in (HERE / name).read_text(encoding="utf-8"), name
