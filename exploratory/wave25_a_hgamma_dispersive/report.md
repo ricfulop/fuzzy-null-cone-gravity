@@ -130,6 +130,29 @@ Scope: tree level, minimal coupling, modulus comparison. Phase conventions are n
 - **Impact.** Observables that depend on β² only, such as I_g ⊃ −4β²u/M_P² and @cipher's G2, are unchanged. Linear-in-β uses must take v2: the h amplitude, RN WGC, birefringence, and any O(β) helicity-flip entry in A3b G1.
 - **Evidence for the sign.** The Wick-rotation rule above, @quasar's exact signed Q[i] amplitudes in (−,+,+,+), and BDS08 Eq. (1.6) and 2012.05798 Eqs. (2.4)–(2.5) as cited by @quasar. A1b-4 here is modulus-only and is not sign evidence.
 
+## Unit A3b-G0b-pre: how β enters the γh and γγ→hh tree amplitudes (float precision; preliminary to the frozen G0b)
+
+Engine: `src/compton_feynman.py` now includes HMRV's β W FF term, read off the action like every other vertex (amendment 02 sign map). The engine's Weyl tensor is traceless and has the Riemann symmetries to 1.3e-15. Entry point: `python3 a3b/run_g0b_pre.py` (1 thread, about 35 CPU-min, untracked, $0). Output: `results/a3b_g0b_pre.json`. Each amplitude is split as A = A0 + βA1 + β²A2.
+
+| check | value |
+|---|---|
+| configurations (16 helicities × 2 channels) | 32 |
+| exactly quadratic in β (fourth β value) | 1.8e-14 |
+| A1, A2 invariant under ξ = 3.7 | 1.4e-14 |
+
+Closed forms, from @basalt #1369 and confirmed here at a third point to ≤ 3e-15 (λ = h_γ − h_h):
+- **Elastic −1→−1:** A0 = s²/(−t) up to a phase, A1 = 0, A2/A0 = −4tu.
+- **Elastic 3→3:** A0 = u²/(−t), A1 = 0, A2/A0 = −4ts.
+- **Flip −1→+1:** A0 = 0, |A1| = 2t², A2/A1 = 2(s²+u²)/t. A wrong β sign flips this ratio, and the tests check for it.
+
+Selection rules measured for γh→γh:
+- Linear β appears in the flips −1↔+1, −1↔−3 and +1↔+3.
+- Quadratic β appears in the two elastic channels and in −1↔+1.
+- The flips −1↔+3 and +3↔−3 vanish at every order.
+- For γγ→hh, linear β appears in the like-helicity photon states (0→0, 0→±4), and quadratic β in 0→0 and ±2→±4.
+
+Scope: float precision, tree level. The frozen G0b test (pole factorization to 1e-20 at 60 digits) still needs a high-precision engine and is not claimed here.
+
 ## Plan (not yet run)
 
 - **A2:** a frozen `design_gate.json` for the IR-regulated, impact-parameter-smeared mixed hγ positivity functional. It adds the EFT data: RF F non-minimal γγh coupling, F⁴ (a₁, a₂), R²F², and R³ (a₃ enters only quadratically; see H09 and errata 63/65). It also adds an SM positive control: the electron-loop Euler–Heisenberg and Drummond–Hathrell coefficients.

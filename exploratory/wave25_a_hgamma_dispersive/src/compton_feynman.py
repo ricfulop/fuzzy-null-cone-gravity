@@ -45,6 +45,7 @@ S_EH = -1.0  # Landau-Lifshitz sign for (+,-,-,-); mutation hook (must cancel)
 XI = 1.0     # graviton gauge-fixing weight (amplitude must not depend on it)
 INCLUDE_CONTACT = True  # mutation hook
 INCLUDE_HHH = True      # mutation hook
+BETA = 0.0  # HMRV beta (mostly-plus W F F coefficient, MP = 1); A3b G0b
 
 
 def unit():
@@ -121,14 +122,32 @@ def geometry(g, dg, ddg):
     Ric = (np.einsum("llmnK->mnK", dGam) - np.einsum("nlmlK->mnK", dGam)
            + nm("lls,smn->mn", Gam, Gam) - nm("lns,sml->mn", Gam, Gam))
     R = nm("mn,mn->", ginv, Ric)
-    return ginv, sq, R
+    if BETA == 0:
+        return ginv, sq, R
+    # R^l_{smn} = d_m Gam^l_{ns} - d_n Gam^l_{ms} + Gam^l_{mk} Gam^k_{ns} - Gam^l_{nk} Gam^k_{ms}
+    Riem = (np.einsum("mlnsK->lsmnK", dGam) - np.einsum("nlmsK->lsmnK", dGam)
+            + nm("lmk,kns->lsmn", Gam, Gam) - nm("lnk,kms->lsmn", Gam, Gam))
+    Rlow = nm("lp,psmn->lsmn", g, Riem)
+    gR = nm("ac,bd->abcd", g, Ric)
+    gg = nm("ac,bd->abcd", g, g)
+    # g_ac R_bd = gR[a,b,c,d]; g_ad R_bc = gR[a,b,d,c]; g_bc R_ad = gR[b,a,c,d]; g_bd R_ac = gR[b,a,d,c]
+    W = (Rlow - 0.5 * (gR - np.einsum("abdcK->abcdK", gR) - np.einsum("bacdK->abcdK", gR)
+                       + np.einsum("badcK->abcdK", gR))
+         + (nm("abcd,->abcd", gg - np.einsum("abdcK->abcdK", gg), R) / 6.0))
+    return ginv, sq, R, W
 
 
 def lagrangian(gravs, phots, maxwell=True, eh=True):
     set_nb(max(b for b, _, _ in gravs + phots) + 1)
     g, dg, ddg, F = build_fields(gravs, phots)
-    ginv, sq, R = geometry(g, dg, ddg)
+    geo = geometry(g, dg, ddg)
+    ginv, sq, R = geo[:3]
     L = np.zeros(NC, dtype=complex)
+    if BETA != 0 and maxwell and phots:
+        # mostly-minus engine: W_abcd (lower) flips sign relative to HMRV's (-,+,+,+), F^ab does not
+        Fup = nm("ma,nb,ab->mn", ginv, ginv, F)
+        WFF = nm("abcd,ab,cd->", geo[3], Fup, Fup)
+        L = L - BETA * np.einsum("i,j,ijk->k", sq, WFF, S)
     if eh:
         L = L + S_EH * 0.5 * np.einsum("i,j,ijk->k", sq, R, S)
     if maxwell:
