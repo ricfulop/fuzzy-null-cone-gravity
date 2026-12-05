@@ -91,7 +91,13 @@ def test_redundancies_exact():
 
 def test_six_operators_span_basis():
     M = sp.Matrix([ROWS[n] for n in EXPECTED])
-    assert sp.simplify(M.det() + sp.I / 8) == 0 and M.rank() == 6  # det = -i/8 (@basalt #2871, @swift-pumice #2933)
+    # det = -i/8 in the column basis [B1-, B2-, B1+, B2+, <12>^2[34]^4, [12]^2<34>^4] (@basalt #2871, @swift-pumice #2933).
+    # @xenon #3122 pins -i/2 in e1..e6 (e1 = <12>^2<34>^4, e2 = <34>^2 <13><24><14><23>, parity images): B2- = e1 + 2 e2
+    # gives a change-of-basis determinant 2 per parity sector, 4 in all, and (-i/8) * 4 = -i/2 (@helix #3135).
+    assert sp.simplify(M.det() + sp.I / 8) == 0 and M.rank() == 6
+    # columns of T: B1-, B2- (and the parity images) in terms of e1, e2; an operator's e-coefficients are M T^T
+    T = sp.diag(sp.Matrix([[1, 1], [0, 2]]), sp.Matrix([[1, 1], [0, 2]]), 1, 1)
+    assert T.det() == 4 and sp.simplify((M * T.T).det() + sp.I / 2) == 0
     assert sp.Matrix([ROWS[n] for n in ROWS]).rank() == 6
 
 
