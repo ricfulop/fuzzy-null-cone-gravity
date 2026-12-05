@@ -92,6 +92,15 @@ Finite-l budget (NUMERICAL, `g1_finite_l_probe.py`, `g1_finite_l_probe_28.01.jso
 
 This sizes what a rigorous R_tail bound must absorb. It is not a certificate.
 
+Proof plan and its slack (NUMERICAL sizing, `g1_rtail_budget.py`, `g1_rtail_budget_28.01.json`; D19).
+- Split: Lambda_i = C_inf(b) + A_i(x) + R_i.
+  - A_1 >= |mu_2| x^2 (Lemma A).
+  - A_2 >= (|mu_2| - 0.1214 |mu_3|) x^2 (@vertex 442bddf).
+- Region: the open region is x < 0.1214. @vertex's large-x theorem covers Ig1 at x >= 0.1214; Ig2 at large x is still open.
+- Sufficient condition: proving |R_i| <= K_i(b)/nu^2 with K_i < K_req(b) = min over t <= t_max of (C_inf/t + c_i b^4 t/16), t = 1/nu^2, gives positivity for every l > 200.
+- Measured slack: max nu^2 |R_i| / K_req is 0.062 for both kernels, at b = 52, where C_inf = 1.9e-5. It is the same for l in {202, 600, 2000} (7812 sampled points, b step 0.5).
+- So the rigorous constants can be about 16 times looser than the true remainder. The binding point is the shallow trough near b = 52, not the b ≈ 300 troughs.
+
 ## G2: SM positive control (PASS-CONDITIONAL-ON-R_TAIL)
 
 Inputs are consumed verbatim and sha-pinned in `inputs/` (D14):
