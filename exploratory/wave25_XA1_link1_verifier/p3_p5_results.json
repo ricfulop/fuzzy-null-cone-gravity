@@ -1,0 +1,118 @@
+{
+  "P3_g0d_and_ir_shift": {
+    "G0d_b3_coeff": "75*c1/8 - 525/2",
+    "G0d_b5_coeff": "19845 - 1575*c1/4",
+    "G0d_b7_coeff": "14175*c1/8 - 212625/2",
+    "G0d_p1_A3_coeff": "5*c1/2 - 210",
+    "G0d_p1_osc_formula": "6 * (5*c1/2 - 210) * sqrt(2/pi) * cos(b - pi/4) / b^(9/2)",
+    "matches_cipher_0cc000f_mellin": true,
+    "quadrature_checks_c1_28_0033": [
+      {
+        "b": 10,
+        "quad_exact_integral": 0.09607068545689225,
+        "p0_mellin_sum": 0.08254852846875,
+        "p1_oscillatory_b_minus_9_2": 0.020726693577803726,
+        "mellin_plus_osc_lead": 0.10327522204655372,
+        "residual_mellin_only": 0.013522156988142258,
+        "residual_with_b9_2": -0.007204536589661467
+      },
+      {
+        "b": 50,
+        "quad_exact_integral": 1.7404035761727758e-05,
+        "p0_mellin_sum": 2.83947734844e-05,
+        "p1_oscillatory_b_minus_9_2": -7.533840603735118e-06,
+        "mellin_plus_osc_lead": 2.086093288066488e-05,
+        "residual_mellin_only": -1.0990737722672238e-05,
+        "residual_with_b9_2": -3.4568971189371206e-06
+      },
+      {
+        "b": 100,
+        "quad_exact_integral": 6.54660458197489e-07,
+        "p0_mellin_sum": 9.122406209718749e-07,
+        "p1_oscillatory_b_minus_9_2": -1.686831475763211e-07,
+        "mellin_plus_osc_lead": 7.435574733955539e-07,
+        "residual_mellin_only": -2.5758016277438596e-07,
+        "residual_with_b9_2": -8.889701519806487e-08
+      },
+      {
+        "b": 300,
+        "quad_exact_integral": 8.071163304116473e-09,
+        "p0_mellin_sum": 4.774669008217592e-09,
+        "p1_oscillatory_b_minus_9_2": 3.4516067116827445e-09,
+        "mellin_plus_osc_lead": 8.226275719900337e-09,
+        "residual_mellin_only": 3.296494295898881e-09,
+        "residual_with_b9_2": -1.5511241578386357e-10
+      }
+    ],
+    "m_IR_shift_bounds_R_low": {
+      "H0_over_me": {
+        "m_IR_over_M": 2.8119431556561905e-39,
+        "R_low_l_le_200_shift_upper_bound": 1.2378446558309573e-76,
+        "b_breakdown_scale_1_over_m_IR": 3.556259656204329e+38
+      },
+      "1e-10": {
+        "m_IR_over_M": 1e-10,
+        "R_low_l_le_200_shift_upper_bound": 1.5655e-19,
+        "b_breakdown_scale_1_over_m_IR": 10000000000.0
+      },
+      "1e-6": {
+        "m_IR_over_M": 1e-06,
+        "R_low_l_le_200_shift_upper_bound": 1.5655e-11,
+        "b_breakdown_scale_1_over_m_IR": 1000000.0
+      }
+    }
+  },
+  "P5_factor16_resolution": {
+    "self_duality_check": {
+      "sd_plus": [
+        0.0,
+        -1.0
+      ],
+      "sd_minus": [
+        0.0,
+        1.0
+      ]
+    },
+    "photon_stress_tensor_T00_at_E1": 2.0,
+    "kinematics_s_t_u": [
+      4.0,
+      -1.0,
+      -3.0
+    ],
+    "feynman_amplitude_ratios": {
+      "|M_ppmm|/s^2 per unit alpha1": 8.0,
+      "|M_ppmm|/s^2 per unit alpha2": 8.0,
+      "M_ppmm(a2=1)/M_ppmm(a1=1)": [
+        1.0,
+        0.0
+      ],
+      "|M_pppp|/(s^2+t^2+u^2) per unit alpha1": 8.0,
+      "|M_pppp|/(s^2+t^2+u^2) per unit alpha2": 8.0,
+      "M_pppp(a2=1)/M_pppp(a1=1)": [
+        -1.0,
+        0.0
+      ]
+    },
+    "derived_coupling_factor": 8,
+    "hmrv_eq_24_formula": "16 alpha1 = g2 + f2, 16 alpha2 = g2 - f2 => g2 = 8*(alpha1+alpha2), f2 = 8*(alpha1-alpha2)",
+    "QED_exact_table3_match": {
+      "g2_derived_over_alpha2_m4": "11/45",
+      "f2_derived_over_alpha2_m4_mag": "1/15",
+      "hmrv_table3_g2": "11/45",
+      "hmrv_table3_f2": "-1/15",
+      "hmrv_eq_3_60_g2_hat": "176/45",
+      "hmrv_eq_3_60_f2_hat": "-16/15",
+      "factor_clash": "16"
+    },
+    "sQED_exact_table3_match": {
+      "g2_derived_over_alpha2_m4": "2/45",
+      "f2_derived_over_alpha2_m4": "1/30",
+      "hmrv_table3_g2": "2/45",
+      "hmrv_table3_f2": "1/30",
+      "hmrv_eq_3_61_g2_hat": "32/45",
+      "hmrv_eq_3_61_f2_hat": "8/15",
+      "factor_clash": "16"
+    },
+    "resolution": "Exact Feynman amplitude from HMRV Eq. (1) confirms g2 = 8*(alpha1 + alpha2) and |f2| = 8*|alpha1 - alpha2|, matching HMRV Eq. (24) (16 alpha_{1,2} = g2 +- f2) AND Table 3 (QED: 11/45, -1/15; sQED: 2/45, 1/30). HMRV Eqs. (3.60)-(3.61) (176/45, -16/15 and 32/45, 8/15) are 16x too large because 16*alpha_i was mistakenly substituted for g2+-f2 (forgetting the factor 1/2 in 8*(alpha1+-alpha2), plus another factor 2 or 16 = 16*(11/45)). In the physical graviton-pole normalization I_g = -1/(MP^2 u) + g2 - ..., the correct SM electron QED value is g2 = 11 alpha^2 / (45 m_e^4), NOT 176 alpha^2 / (45 m_e^4)."
+  }
+}
