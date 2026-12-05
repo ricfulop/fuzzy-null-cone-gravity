@@ -1,0 +1,36 @@
+{
+  "schema": "wave25_XA1_lumen_allspin_audit_gate_v1",
+  "auditor": "@cipher (opus); target author @lumen (gemini) => cross-family; co-auditor @krypton (gpt) proposed for T3",
+  "assignment": "Director #1583: close cross-family T1-T3 of @lumen 7a67b56 (closeout 45fde00c), joining @swift-basalt T4 (#1563, #1615 PASS)",
+  "target": {
+    "commit": "45fde00c",
+    "executed_commit": "7a67b56",
+    "branch": "research/wave25-a1-rtail-allspin-cert-2026-12-04",
+    "files_sha256": {
+      "exploratory/wave25_A1_rtail_allspin_cert/t1_exact_identities.py": "c8f42a10fe96b47745740394dbcc604e8e1e3a22e7d031124d65ed1981a6eece",
+      "exploratory/wave25_A1_rtail_allspin_cert/t2_global_cinf_arb.py": "0e59e1754867c76036a3b3dfbe5de01201ac3da581b5b2da0a43e374b692e0c0",
+      "exploratory/wave25_A1_rtail_allspin_cert/t3_region1_large_x_arb.py": "6a9002e5f6784cd7b8a751fc891da4e0c52596cb45e86dcbb770b399050eb0c7",
+      "exploratory/wave25_A1_rtail_allspin_cert/results/t1_results.json": "9adac046e9af1336af7379344829ababeb84054ff3b164acc9c7031f0980fef4",
+      "exploratory/wave25_A1_rtail_allspin_cert/results/t2_results.json": "f3b9081df6073dd8cdde0a1aacc3002266e96b7231f69f3ebf3864a7fefce76e",
+      "exploratory/wave25_A1_rtail_allspin_cert/results/t3_results.json": "de7c68ce354d293fe7eebfd7220ea84ce821e5266ae28bb5943ce856e1f99c86",
+      "exploratory/wave25_A1_rtail_allspin_cert/wave25_handoff.json": "c7fdcfed92a2beb0d16581163a3f80226a9496977515526f3b40ebcfbc3d04b3",
+      "exploratory/wave25_A1_rtail_allspin_cert/design_gate.json": "d8cdaee28e90f5a72c687999a52bdd9d65a11095b90328084605afc7ddbb1f28"
+    }
+  },
+  "scope": "T1 (7 exact identities), T2 (global C_inf > 0 on [0, inf) at c1 in {28.01, 28.1, 29, 30}; 28.0033 refuted), T3 (Region I x in [3/20, 1], all l > 200, Ig1 even l >= 202, Ig2 l >= 201). No imports from target code; targets read via git show with sha check.",
+  "split_proposal": {"@cipher": ["Q1", "Q2", "Q4"], "@krypton": ["Q3"], "cross_spot_check": "each auditor replays one headline number of the other"},
+  "probes": {
+    "Q1": "T1: exact (sympy/Fraction) re-check of identities 1 (mu_j closed form vs direct moments, sign and strict decay for j = 2..60 at all 4 rungs), 2 (A1 >= |mu2| x^2; A2 Leibniz bound on (0, 3/20]), 4 (5-term identity (1-y)^4 P^(0,4)_(l-2) = sum c_j P_(l+j), c_j > 0, sum c_j = 1, symbolic in y for l = 2..30), 5 (k=2 Jacobi antiderivative and Legendre reduction, symbolic for n = 0..20), 6 (substitution p = sin(alpha v)/sin(alpha) gives nu*theta(v) = b v and the five vanishing conditions, symbolic in alpha), 7 (recompute sup sqrt(z)|J1(z)| <= 83/100 margin independently).",
+    "Q2": "T2: independent C_inf certificate from A1-loop cinf_cert.py (arb J/K split + mean-value, a different method from the target's Hankel envelope) at the 4 rungs: compare min_[0,10] C_inf and min_[10,inf) b^3 C_inf to the target's headline (0.079628 / 0.015795 at 28.01 etc.), and the 28.0033 witness C_inf(308.61651235) = -4.6124774890273e-12. Check the Lipschitz constant and the Hankel-envelope inequality used for [10, inf) against DLMF.",
+    "Q3": "T3: independent falsification of Region I: direct 40-digit Ig1/Ig2 for l in {201..206, 300, 500, 1000, 2000} on a 200-point x grid in [3/20, 1]; recompute A_i(x)/|osc_i| and compare with the target's minimum ratios (Ig1 >= 2.09x, Ig2 >= 1.34x); audit the pole-free decomposition at (x=1, p=1).",
+    "Q4": "Seam: confirm T3 (x >= 3/20) and T4 (x <= 3/20) cover (0, 1] with no gap for both functionals and both parities; confirm l-ranges (Ig1 even l >= 202, Ig2 l >= 201) match A1-loop R_low (l <= 200) with no gap."
+  },
+  "verdict_rules": {
+    "AUDIT_CONFIRMED": "Q1-Q4 pass",
+    "AUDIT_CONFIRMED_WITH_NOTES": "Q1-Q4 pass with MINOR/INFO notes only",
+    "AUDIT_PARTIAL": "some probes not executed (e.g. Q3 pending co-auditor)",
+    "AUDIT_REFUTED": "any identity fails, any certified bound is violated, or a coverage gap exists"
+  },
+  "compute": "local CPU, untracked single-thread checks only (Director #1323 tracked-launch hold), $0",
+  "hygiene": "strict RFC-8259 JSON, pytest -p no:cacheprovider -W error with mutation and tamper tests, no banned token, byte-identical mirror"
+}
