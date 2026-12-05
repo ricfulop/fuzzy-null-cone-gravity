@@ -1,0 +1,65 @@
+{
+  "lane": "Wave 25 lane C1: genus-one Z2 bisection matter parity preflight (Link 3, C2 and C4 tier A)",
+  "author": "helix (opus)",
+  "frozen_on": "2026-12-04",
+  "base_commit": "70cee3f",
+  "quarantine_check": "git merge-base --is-ancestor c3c4dca HEAD exits 1",
+  "core_link": "Link 3 (C2 exact spectrum, C4 tier A exact parity). A positive outcome gives a genus-one SU(5) x Z2 route whose parity is a gauge charge (erratum 26 cross-route lesson: not Lefschetz bounded) and whose Higgs doublet-triplet splitting is chiral.",
+  "mechanism_to_pass": "SU(5) x Z2 from the P112 bisection top tau_{4,1} (1408.6831 sec. 4, 1408.6448) on a non-nef GUT divisor S with a nonzero algebraic class c in ker(iota_*: H^2(S) -> H^4(B)), plus a non-generic splitting of the even Higgs 5-curve on S into components C1 + C2 with c.C1 = -c.C2 = +-1. Matter curves stay restricted from B, so hypercharge flux leaves complete SU(5) matter multiplets.",
+  "not_in_scope": [
+    "toric F2/F5/F8 strict C4 (erratum 37 hard sunset)",
+    "nef flat-compatible S on smooth toric weak-Fano bases (X19A proof)",
+    "G05 Enriques Wilson-line quotient (20A/X20A)",
+    "24N Iwasawa IIA construction",
+    "heterotic Class 3 Eq. 11.5 (X23B)",
+    "any GPU or remote compute"
+  ],
+  "prior_inputs": {
+    "tau41_classes": "b0 = Kbar + L - S, b1 = Kbar, b2 = Kbar - L, c_i classes as in 19A gut_screen.py tau41_classes, c4 = 2(Kbar - L - S)",
+    "z2_charges": "X19A S2: 10 odd, recombined matter 5bar odd, Higgs 5 even (parent charges 10_{-1}, 5_7, 5_{-3}, 5_2, singlet 10)",
+    "flatness": "19A/X19A: non-flat points S.{b1=0}.{b2=0} of class S.Kbar.X, X = Kbar - L; c4 nonzero needs 2(X - S) effective and not zero",
+    "restricted_curve_argument": "X19A sec. 3 OPEN: an irreducible Higgs curve restricted from B has degree zero against any globally trivial hypercharge flux"
+  },
+  "stages": [
+    {
+      "id": "P1",
+      "name": "Curve-class algebra of tau_{4,1}",
+      "task": "Re-derive from the source quartic the discriminant factorization over S and the 10, 5 and singlet loci with their classes in terms of (Kbar, L, S); confirm X19A Z2 charges; record which loci are restricted from B.",
+      "pass": "every SU(5) matter curve class is an explicit polynomial in (Kbar, L, S) restricted to S, reproduced by two independent routes (symbolic discriminant and class bookkeeping)",
+      "kill": "a charge or class disagreement with X19A that changes the parity verdict"
+    },
+    {
+      "id": "P2",
+      "name": "Split-Higgs hypercharge lemma",
+      "task": "State and prove: (a) restricted curves have c-degree 0; (b) if the Higgs locus splits on S as C1 + C2 then c.C1 = -c.C2, giving chiral doublet-triplet splitting with N_Y = +-1 and no change to matter multiplets; (c) list the forced extra points C1 n C2 and their fibre type.",
+      "pass": "a lemma whose arithmetic consequences are checked in Lean 4.36.0 pure Init, plus the fibre type at C1 n C2 computed exactly",
+      "kill": "C1 n C2 points are non-minimal (4,6,12) or force a non-flat fibre for every splitting"
+    },
+    {
+      "id": "P3",
+      "name": "Local surface screen",
+      "task": "For S a del Pezzo dP_n (n = 2..8) with normal data fixed by adjunction, enumerate classes c with c^2 = -2, c.K_S = 0 (no bulk exotics), and Higgs-split classes C1 with c.C1 = +-1, C1 + C2 = [Higgs curve], C1 and C2 effective; test flatness S.Kbar.X = 0 restricted to S and effectivity of c4|_S.",
+      "pass": "at least one (n, L|_S, c, C1) meets every local condition, with exact integer certificates",
+      "kill": "no local solution for any n in 2..8; then the route is OBSTRUCTED (scoped to tau_{4,1} with rigid dP GUT divisors)"
+    },
+    {
+      "id": "P4",
+      "name": "Global embedding sketch",
+      "task": "Only if P3 passes: name an explicit compact base B containing the dP_n with c in ker(iota_*) (for example two exceptional curves homologous in B), and check Kbar, L, S global effectivity of all tau_{4,1} coefficients.",
+      "pass": "an explicit base with every coefficient class effective and c in ker(iota_*) certified",
+      "kill": "none: failure leaves HOLD with the local witness"
+    }
+  ],
+  "verdict_rules": {
+    "GO_LOCAL": "P1, P2 and P3 pass",
+    "GO_GLOBAL_CANDIDATE": "P1-P4 pass; still not C2 or C4 PASS until G4 quantization, three families, D3 tadpole and vector-like counts are computed",
+    "OBSTRUCTED_SCOPED": "P2 or P3 kill fires",
+    "labels": "tier A only if dimension-4 operators are forbidden by the exact Z2 and tree-level relation stated with the hypercharge-flux splitting; dimension-5 QQQL and udue are allowed by this Z2 (erratum 25) and must be reported"
+  },
+  "compute": {
+    "backend": "local CPU, Python ints and sympy, at most 1 process and 2 threads",
+    "budget_core_hours": 1.0,
+    "remote_spend_usd": 0
+  },
+  "hygiene": "RFC-8259 JSON, Arial-only 300 dpi figures, pytest -p no:cacheprovider -W error with mutation and handoff tamper tests, Lean 4.36.0 pure Init 0 sorry, commit without push, byte-identical mirror"
+}
