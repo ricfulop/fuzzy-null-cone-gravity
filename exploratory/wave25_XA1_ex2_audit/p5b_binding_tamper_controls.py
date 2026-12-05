@@ -7,6 +7,7 @@ Controls: baseline; #3552(1) E3 conservative N_SM -> 0; #3552(2) E2 t3 flag -> s
 b_hmrv/nu ceilings; tail floor c0_eff x10 on pi; E2 finite-T3 margin -> -1 with flags unchanged; E2 certified_C_J1_ub
 -> 0.1; and #3625's inward decimal (does the copy still carry 69.45664269384976 for pi/2 ig2).
 Run: PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 uv run --isolated --no-project python p5b_binding_tamper_controls.py <scratch>
+     [TARGET_COMMIT (default 6503cf13)] [results_name (default p5b_results.json)]
 """
 import io
 import json
@@ -91,7 +92,10 @@ CONTROLS = {"baseline": None, "3552_1_nsm_zero": t_nsm0, "3552_2_string_false": 
 
 
 def main():
+    global TC
     root = Path(sys.argv[1]).resolve()
+    TC = sys.argv[2] if len(sys.argv) > 2 else TC
+    name = sys.argv[3] if len(sys.argv) > 3 else "p5b_results.json"
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS="1")
     rows = {}
     for tag, fn in CONTROLS.items():
@@ -116,7 +120,7 @@ def main():
            "undetected": sorted(k for k, v in rows.items() if k != "baseline" and not v["detected"]),
            "issue_3625_pi2_ig2_c0_eff_shipped": repr(shipped),
            "issue_3625_inward_decimal_still_shipped": repr(shipped) == "69.45664269384976"}
-    (HERE / "p5b_results.json").write_text(json.dumps(out, indent=1, sort_keys=True, allow_nan=False) + "\n")
+    (HERE / name).write_text(json.dumps(out, indent=1, sort_keys=True, allow_nan=False) + "\n")
     print(json.dumps({k: v for k, v in out.items() if k != "controls"}, indent=1))
 
 
