@@ -121,6 +121,15 @@ def test_live_census_b1b(report):
     assert c["witness_vectors_off_h21_minus"] == 0
 
 
+def test_raw_direct_b1b_keeps_both_alias_records_and_reports_one_shared_group(report):
+    # Calcite #2400: the direct intake keeps 10 provenance records (no collapse), 9 distinct tuples, one shared group.
+    c = report["raw_direct_b1b"]
+    assert c["provenance_records_evaluated"] == 10
+    assert c["distinct_geometry_tuples"] == 9
+    assert c["shared_geometry_provenance_groups"] == [["KS_74_4_04", "KS_74_4_04_F0"]]
+    assert c["upstream_dedup_merges"] == 0
+
+
 def test_live_geometry_census_is_19_of_19(report):
     assert report["geometry_census"]["B1"] == {"records": 9, "passing": 9}
     assert report["geometry_census"]["B1b_evaluated"] == {"records": 10, "passing": 10}

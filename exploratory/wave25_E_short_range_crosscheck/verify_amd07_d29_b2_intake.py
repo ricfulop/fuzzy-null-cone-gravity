@@ -418,6 +418,19 @@ def census(rep: types.ModuleType, clf: types.ModuleType, path: Path, expected_sh
     }
 
 
+def raw_direct_census(rep: types.ModuleType, raw: dict[str, Any]) -> dict[str, Any]:
+    # The direct B1b intake keeps every provenance record; the identical five-field pair is reported as one shared group.
+    res = rep._evaluate_b1b_torsion_free_handoff(raw)
+    return {
+        "provenance_records_evaluated": res["provenance_records_evaluated"],
+        "distinct_geometry_tuples": res["distinct_geometry_tuples"],
+        "shared_geometry_provenance_groups": sorted(
+            sorted(group["source_ids"]) for group in res["shared_geometry_provenance_groups"]
+        ),
+        "upstream_dedup_merges": len(raw.get("deduplicated_record_merges", [])),
+    }
+
+
 def build_report() -> dict[str, Any]:
     require_matrix_commit()
     gate_bytes = git_show("design_gate.json")
@@ -527,6 +540,7 @@ def build_report() -> dict[str, Any]:
             "B1b_evaluated": torsion_census(b1b_rows),
             "B1b_raw_records": torsion_census(raw_b1b_records(b1b_raw)),
         },
+        "raw_direct_b1b": raw_direct_census(rep, b1b_raw),
         "by_requirement": by_requirement,
         "cases": results,
         "unmet": [r["name"] for r in results if not r["met"]],
