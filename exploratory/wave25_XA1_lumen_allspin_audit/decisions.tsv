@@ -1,0 +1,4 @@
+id	decision	rationale
+L01	Freeze design_gate.json at c7876df0 before any probe	gate-first; 8 target files of 45fde00c pinned by sha256
+L02	Q1 identities 4-5 checked as exact Fraction polynomial identities for l <= 80 (target: sympy l <= 10)	wider independent coverage, different arithmetic
+L03	Q1 identity 6 evaluated by symmetric differences exactly at v = 0 (not at v = 1e-8)	r is analytic at 0; a one-sided offset point measures r'''(0) v, not r''(0) (first run artifact, corrected before commit)
