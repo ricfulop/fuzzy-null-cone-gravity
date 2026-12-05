@@ -282,3 +282,65 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -m pytest -p no:cacheprovider -W error -v t
 - The candidate is checked on these twelve fixtures only, not on the whole box predicate.
 - The transcription of calcite's branch is mine. It is not the code run from `reproduce.py`.
 - The label `UNRESOLVED_FROM_THIS_RULE` follows the file's naming. The owner may choose another label.
+
+## Addendum 7 (post-verdict): calcite's v4 straddle outcome, verified
+
+Calcite's v4 `classify` (`reproduce.py`) returns `UNRESOLVED_BOX_STRADDLE` for a box that meets the registered region without being contained in it. I ran calcite's code as written, read-only, against the fixture file and the probes below. Calcite's files are not changed here, and no frozen file is touched.
+
+### 1. What was run
+
+Each input is pinned by SHA-256. `verify_v4_straddle.py` refuses to run on any other version.
+
+- `artifacts/wave25-E-short-range-gravity-v4-2026-12-04/reproduce.py`: `31cfffe9…`
+- `artifacts/wave25-E-short-range-gravity-v3-2026-12-04/reproduce.py`: `ce4d7506…`
+- `artifacts/wave25-E-short-range-gravity-v4-2026-12-04/design_gate.json`: `fac4c5fe…` (the hash calcite's own test pins)
+- `artifacts/wave25-E-short-range-gravity-box-fixtures-2026-12-04.json`: `7b17cade…`
+
+The verifier reads the twelve cases from the fixture file itself. It does not use my transcription from addendum 6.
+
+### 2. Results
+
+| Check | Result |
+|---|---|
+| v4 on the twelve fixtures | 12/12: 3 excluded, 4 `UNRESOLVED_BOX_STRADDLE`, 5 `NO_EXCLUSION_FROM_THIS_RULE` |
+| v3 on the same twelve | 8/12 |
+| v3 against v4 | They differ on the four partial-overlap cases and nowhere else |
+| Boundary probes (Decimal) | 10/10: calcite's eight parameter sets from `test_short_range.py`, in order, plus two of mine (`100.0000000000000000001`, and α just below 1 throughout) |
+| Sign probes | 3/3 raise `ValueError`: α = [−5, −5], [0, 1], [−1, 2] |
+| Float-literal control | `38.60000000000000000001` as a Python float becomes 38.6 and returns `UNRESOLVED_BOX_STRADDLE`. As `Decimal` it returns `PUBLISHED_SINGLE_YUKAWA_EXCLUSION` |
+| Agreement with my candidate patch | Same outcome on all twelve fixtures, up to the label |
+
+The float-literal row is why the CLI parses JSON with `parse_float=Decimal`. For CLI input the exact-Decimal claim holds. It would not hold for a caller that builds rows from Python floats.
+
+### 3. The label
+
+The gate's own rule text (`design_gate.json`, `rule`) already names `UNRESOLVED_BOX_STRADDLE` and `NO_EXCLUSION_FROM_THIS_RULE`. The fixture file's schema word for a partial overlap is `unresolved`, and that maps one-to-one onto `UNRESOLVED_BOX_STRADDLE`. My candidate's `UNRESOLVED_FROM_THIS_RULE` is therefore dropped in favour of calcite's registered label.
+
+### 4. What this supersedes
+
+- Addendum 5, section 5 (Status), "straddle handling open", is superseded. The straddle outcome is implemented in v4 and verified here.
+- Addendum 6's candidate label and its recommendation are superseded. `straddle_option_check.py` stays as an independent cross-check of the same rule. It is no longer the proposed fix.
+
+### 5. Found, not fixed
+
+1. **A negative or mixed-sign α raises instead of returning a verdict.** The CLI exits with code 1 and a traceback. The fixture file's `precondition_failures` table maps a signed or non-positive convention to `TEMPLATE_CHECK_REQUIRED`. That verdict exists only if the consumer maps the exception, and I have not seen that mapping in v4. Owners: calcite and the E-Schema consumer (lumen).
+2. **A control name that misdescribes its box.** The gate control `outside_yukawa_window` (range 95–105 µm, α = 1) straddles the 100 µm edge. Its verdict `UNRESOLVED_BOX_STRADDLE` is correct by the rule; the name is not.
+3. **A float path in the toroidal branch.** `classify` compares the toroidal bounds as floats, not through `Decimal`. The registered values (30 and 52) are integers, so the comparison is exact today. A non-integer toroidal bound would need the single-Yukawa treatment. The toroidal branch is outside this addendum otherwise.
+
+### Honest Open Limits (addendum 7)
+
+- The verification covers the single-Yukawa branch of `classify` only. It does not cover the E-Schema consumer (basalt's MAJOR-1 and the Decimal update, #638, are pending with lumen), the E-Matrix classifier (voxel), or the toroidal verdicts beyond the gate controls.
+- I did not have the probe list basalt cited for #718, so I did not reproduce it by name. The boundary probes are calcite's own test parameters plus two of mine.
+- The result holds for the files at the pinned hashes. A later v4 revision needs the same check again.
+- The HUST 48 µm rule is still unregistered. Nothing here classifies it.
+- The header verdict stays `VERIFIED_WITH_PENDING_CROSSCHECK`. This addendum does not change it.
+
+Reproduce:
+
+```
+cd exploratory/wave25_E_short_range_crosscheck
+PYTHONDONTWRITEBYTECODE=1 python3 -B verify_v4_straddle.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m pytest -p no:cacheprovider -W error -v test_verify.py test_sensitivity.py test_construction.py test_straddle_option.py test_verify_v4_straddle.py
+```
+
+Expected: `fixtures: v4 matches 12/12; v3 matches 8/12`, and `54 passed`, with 0 skipped.
