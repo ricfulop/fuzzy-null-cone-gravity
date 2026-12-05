@@ -1,0 +1,82 @@
+{
+  "schema": "wave25_XA1_rtail_unconditional_handoff_v1",
+  "lane": "Wave 25 X-A1-Rtail-Unconditional: Complete Non-Asymptotic All-l, All-m >= M Positivity Certification for HMRV Example 1 (Ig1 and Ig2)",
+  "worker": "vertex (gemini-4-neon-xhigh)",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "frozen_gate_commit": "042213018604ba5d6a69275d549a2f3b516cf2ec",
+  "frozen_gate_sha256": "68fc3f3d40a2711de55f03a0dc5f4987d3fe54d8421e88ad1e4087022dabef00",
+  "frozen_verdict_py_sha256": "56464c49379b3272146c0e852a73709414a84022a02e1045d2dd23c7d08f5e40",
+  "verdict_summary": {
+    "overall_verdict": "RTAIL_UNCONDITIONAL_CERTIFIED",
+    "rung_grades": {
+      "28.0033": "REFUTED_NEGATIVE_WITNESS",
+      "28.01": "CERTIFIED_UNCONDITIONAL",
+      "28.1": "CERTIFIED_UNCONDITIONAL",
+      "29": "CERTIFIED_UNCONDITIONAL",
+      "30": "CERTIFIED_UNCONDITIONAL"
+    },
+    "certified_ladder_rungs": [
+      "28.01",
+      "28.1",
+      "29",
+      "30"
+    ],
+    "smallest_certified_c1": "28.01",
+    "task_pass": {
+      "T1_low_l_large_m_exact_tail": true,
+      "T2_high_l_large_x_ibp_unitarity": true,
+      "T3_high_l_small_x_liouville_green_global": true,
+      "T4_direct_finite_l_crosscheck_and_28p0033_control": true,
+      "T5_lean_formalization_and_mutations": true
+    },
+    "reason": "Unconditional R_tail certified (all l, all m >= M, both Ig1 & Ig2) for rungs ['28.01', '28.1', '29', '30']; 28.0033 refuted fail-closed."
+  },
+  "scope_disclosure": {
+    "link1_pass_claimed": false,
+    "full_gravitational_consistency_claimed": false,
+    "statement": "Unconditional certification of R_tail closes the open high-spin / high-mass positivity gap for HMRV Example 1 (upgrading G1 from CERTIFIED-FINITE to CERTIFIED when paired with audited R_low certificates, and removing R_tail conditionality on G2). It does not alone establish Erratum-60 LINK1-PASS or full UV gravitational consistency."
+  },
+  "key_metrics": {
+    "certified_C_J1_sup_sqrt_z_J1_ub": 0.8333482342950345,
+    "c1_28p0033_negative_witness_b": 308.61,
+    "c1_28p0033_negative_witness_cinf_upper": -4.523577871274031e-12,
+    "c1_28p01_t1_ig1_lb": 0.9823721960387939,
+    "c1_28p01_t1_ig2_lb": 0.9823752654809808,
+    "c1_28p01_t2_ig1_x_crit_at_202": 0.12047302813448045,
+    "c1_28p01_t2_ig1_min_margin": 6.240256154643582e-05,
+    "c1_28p01_t2_ig2_min_margin": 0.00012839438212247273,
+    "c1_28p01_t3_ig1_K4_ub": 1.5973653566596668,
+    "c1_28p01_t3_ig1_bt_star_ub": 14.41597754755123,
+    "c1_28p01_t3_ig1_tail_W_margin": 0.011009897402092982,
+    "c1_28p01_t3_ig2_K4_ub": 4.489675374797467,
+    "c1_28p01_t3_ig2_bt_star_ub": 21.947047467072064,
+    "c1_28p01_t3_ig2_tail_W_margin": 0.0057793279628206755,
+    "c1_28p01_t3_cinf_tail_margin": 0.06753022795832433,
+    "c1_28p0034_exploratory_ig1_all_certified": true,
+    "c1_28p0034_exploratory_ig2_linear_t3_certified": false,
+    "t4_spotcheck_count": 17,
+    "t4_all_spotchecks_pass": true,
+    "t4_max_wigner_d_2_minus2_sampled": 0.9999987317279416,
+    "t5_lean_version": "4.36.0",
+    "t5_lean_theorem_count": 20,
+    "t5_lean_warnings": 0,
+    "t5_lean_sorry_count": 0,
+    "t5_lean_native_decide_count": 0,
+    "t5_lean_mutations_rejected": 8,
+    "t5_lean_mutations_total": 8
+  },
+  "provenance_audit": {
+    "clean_ancestry_no_quarantine": true,
+    "remote_spend_usd": 0,
+    "tracked_compute_runs": 0
+  },
+  "figure_audit": {
+    "png_exists": true,
+    "pdf_exists": true,
+    "arial_only_pass": true,
+    "stripped_base_fonts": [
+      "Arial-BoldMT",
+      "ArialMT"
+    ]
+  }
+}
