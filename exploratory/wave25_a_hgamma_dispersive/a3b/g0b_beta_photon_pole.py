@@ -69,6 +69,7 @@ def grade(r0, lin, quad, c2, c_mm, c_pp, tol=mp.mpf(10) ** -20, tol_c=mp.mpf(10)
 # not listed here, or whose bytes do not match, is refused
 PINNED_GRAVITON_SHA256 = {
     "a3b_g0b_beta_graviton_pole.json": "5da3c522ec9a61ea720b454cf1af761c8ffc21f328aa6b3f1986364ae62937b9",
+    "a3b_g0b_beta_graviton_pole_dps40.json": "35216a4d3a1e431b9c5a9fc53cf04a1f855d38b43e17f75a03db56ca690d681a",  # D73: dps 40, r = 1e-4
 }
 GRAVITON_ROWS = {"minus-minus": [-1, 2, -1, -2], "plus-plus": [1, -2, 1, 2]}
 

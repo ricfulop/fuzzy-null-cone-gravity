@@ -29,6 +29,25 @@ def test_graviton_pole_record():
     assert d["pass_1e-20"] is False  # recorded honestly: 2.0e-19 at dps 30 misses the pre-set 1e-20 by one digit
 
 
+def test_graviton_pole_record_dps40():
+    """D73 trend: dps 40, r = 1e-4. |c - 1| fell from 2.0e-19 (dps 30, r = 1e-5) to below the 25-digit display, so the
+    D64 miss was working precision, not an r^4 circle systematic (which would sit near 1e-16 at r = 1e-4)."""
+    import hashlib
+    name = "a3b_g0b_beta_graviton_pole_dps40.json"
+    with open(os.path.join(HERE, "results", name), "rb") as f:
+        raw = f.read()
+    assert hashlib.sha256(raw).hexdigest() == PP.PINNED_GRAVITON_SHA256[name]
+    d = strict_json.loads(raw.decode("utf-8"))
+    assert d["dps"] == 40 and d["circle_radius_rel"] == "1e-4" and d["pass_1e-20"] is True
+    mp.mp.dps = 40
+    for row in d["rows"]:
+        assert abs(mp.mpf(row["c_real"]) - 1) < mp.mpf("1e-24") and abs(mp.mpf(row["c_imag"])) < mp.mpf("1e-40")
+        assert mp.mpf(row["beta0_residue_rel"]) < mp.mpf("1e-35") and mp.mpf(row["beta2_residue_rel"]) < mp.mpf("1e-35")
+    _, dps, c_mm, c_pp = PP.graviton_reference(name)
+    g = PP.grade(r0=mp.mpf(1), lin=mp.mpf(0), quad=mp.mpf(1), c2=c_mm * c_pp, c_mm=c_mm, c_pp=c_pp)
+    assert dps == 40 and all(g.values())
+
+
 def test_kit_beta_vertex_equals_d50_vertex_times_minus_4():
     mod, _ = B3.build()
     mp.mp.dps = 40
