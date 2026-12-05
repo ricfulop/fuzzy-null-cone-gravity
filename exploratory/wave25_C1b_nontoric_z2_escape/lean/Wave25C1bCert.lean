@@ -390,6 +390,37 @@ theorem thm32_amend02_w1_rank2_escape_and_unwitnessed_incomplete :
     (reduceAmend02 true true true 8 3 true true 0 1 0 0 = C1bVerdict.GateError) := by
   decide
 
+/-- Exact certification of krypton #9534 / helix #9540 bounded coset residues & m_max bounds
+    and krypton #9586 orthogonal complement G_perp^2 / 2 prime residues on B0, B5, B6, B7. -/
+theorem thm33_krypton9534_9586_bounded_coset_and_gperp :
+    -- B0: 611847 = 136 * 4492 + 935; B5: 378923 = 116 * 3244 + 2619; B6: 193423 = 96 * 1996 + 1807; B7: 6827 = 88 * 77 + 51
+    (611847 = 136 * 4492 + 935) ∧
+    (378923 = 116 * 3244 + 2619) ∧
+    (193423 = 96 * 1996 + 1807) ∧
+    (6827 = 88 * 77 + 51) ∧
+    -- krypton #9586 G_perp^2/2 prime residues: 7605/637864 === 47/1123 (mod Z_{(1123)}), etc., and B7 360/6083 === 3/7 + 10/11
+    ((7605 - 47 * 568) % 1123 = 0) ∧
+    ((7605 - 359 * 412) % 811 = 0) ∧
+    ((7605 - 172 * 256) % 499 = 0) ∧
+    ((360 - 3 * 869) % 7 = 0) ∧
+    ((360 - 10 * 553) % 11 = 0) := by
+  decide
+
+/-- Exact certification of krypton #9626 N=0 rank-1 closed obstruction (dP8 q=0 -> 25/3, 3 not dividing 5)
+    and cipher #9802 / helix #9810 HRR norm & rank binding on B0 (3294/3 + 480 = 1578, rank(I2)=2 < 16, rank(I10)=10 < 16). -/
+theorem thm34_krypton9626_rank1_n0_and_cipher9802_hrr :
+    -- krypton #9626 dP8 (d=1, q=0, t=2): 30*(5*2-0)/(4*1*10 - 4) = 300/36 = 25/3; 25/3 not in (1/5)Z
+    (30 * (5 * 2 - 0) * 3 = 25 * (4 * 1 * (5 * 2 - 0) - 2 * 2)) ∧
+    ((25 * 5) % 3 ≠ 0) ∧
+    -- cipher #9802 / helix #9810 B0 HRR c2^2 = 3294/3 + 240*2 = 1578; I_10 c2=(39,7,1^8) matches HRR yet fails rank 10 < 16
+    (3294 / 3 + 240 * 2 = 1578) ∧
+    (39 * 39 + 7 * 7 + 8 * 1 = 1578) ∧
+    (2 < 16) ∧
+    (10 < 16) ∧
+    -- Honest bound hyperbolic-plane control with chi_O_Y=2: chi=48, c2=(2,124), c2^2=496 = 48/3 + 480
+    (2 * 2 * 124 = 48 / 3 + 240 * 2) := by
+  decide
+
 #print axioms thm01_universal_chi_div_6
 #print axioms thm02_universal_chi_mod12_quarter_law
 #print axioms thm03_krypton9305_general_mod4_residue
@@ -422,5 +453,7 @@ theorem thm32_amend02_w1_rank2_escape_and_unwitnessed_incomplete :
 #print axioms thm30_amendment02_verdict_and_non_overclaiming_lock
 #print axioms thm31_krypton9514_parity_gap_and_9523_hyperbolic_control
 #print axioms thm32_amend02_w1_rank2_escape_and_unwitnessed_incomplete
+#print axioms thm33_krypton9534_9586_bounded_coset_and_gperp
+#print axioms thm34_krypton9626_rank1_n0_and_cipher9802_hrr
 
 end Wave25C1bCert

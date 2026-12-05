@@ -1132,6 +1132,62 @@ def analyze_fourfold_on_base(
                 "n_D3_denominators_over_hypercharge_scan": denoms,
             }
 
+    # Exact rank-r vertical divisor-product lattice invariants (cipher #9572, helix #9557/#9810, cipher #9802)
+    vert_gram_basis = [[int(gram[i][j]) for j in gram_pivs] for i in gram_pivs]
+    assert all(gram[i][j].denominator == 1 for i in gram_pivs for j in gram_pivs)
+    vert_diag_odd_count = sum(1 for k in range(len(gram_pivs)) if vert_gram_basis[k][k] % 2 != 0)
+    vert_c2_basis = [int(c2_vertical_pairings[i]) for i in gram_pivs]
+    assert all(c2_vertical_pairings[i].denominator == 1 for i in gram_pivs)
+
+    p_alg_vertical_basis: list[str] | None = None
+    g_perp_sq_over_2_str: str | None = None
+    chirality_gram_3x3: list[list[str]] | None = None
+    if unique_sol is not None and r_vert == 2:
+        det_g2 = gram_allowed[0][0] * gram_allowed[1][1] - gram_allowed[0][1] * gram_allowed[1][0]
+        if det_g2 != 0:
+            proj_c1 = solve_linear_exact(gram_allowed, [gram_ext[0][2], gram_ext[1][2]])
+            v_eff = [sol_vec[0] + sol_vec[2] * proj_c1[0], sol_vec[1] + sol_vec[2] * proj_c1[1]]
+            p_alg_vertical_basis = [
+                str(v_eff[0] * allowed_images[0][i] + v_eff[1] * allowed_images[1][i])
+                for i in gram_pivs
+            ]
+            det_g3 = (
+                gram_ext[0][0] * (gram_ext[1][1] * gram_ext[2][2] - gram_ext[1][2] * gram_ext[2][1])
+                - gram_ext[0][1] * (gram_ext[1][0] * gram_ext[2][2] - gram_ext[1][2] * gram_ext[2][0])
+                + gram_ext[0][2] * (gram_ext[1][0] * gram_ext[2][1] - gram_ext[1][1] * gram_ext[2][0])
+            )
+            g_perp_sq_over_2_str = str(sol_vec[2] * sol_vec[2] * det_g3 / (2 * det_g2))
+
+            # Canonical 3x3 chirality Gram M in ordered (A(C_H), A(M_5), A(C_1)) basis (cipher #9831, krypton #9842)
+            # With V_a . A(C_H) = -chi_H_tot(V_a), V_a . A(M_5) = +chi_5M(V_a), V_a . A(C_1) = -chi_H_C1(V_a)
+            c_CH = solve_linear_exact(
+                gram_allowed, [-chirality_rows[0]["chi_H_tot"], -chirality_rows[1]["chi_H_tot"]]
+            )
+            c_M5 = solve_linear_exact(
+                gram_allowed, [chirality_rows[0]["chi_5bar_M"], chirality_rows[1]["chi_5bar_M"]]
+            )
+
+            def _dot_g2(u: list[Fr], v: list[Fr]) -> Fr:
+                return sum(u[i] * gram_allowed[i][j] * v[j] for i in range(2) for j in range(2))
+
+            m11 = _dot_g2(c_CH, c_CH)
+            m12 = _dot_g2(c_CH, c_M5)
+            m22 = _dot_g2(c_M5, c_M5)
+            m13 = sum(c_CH[a] * gram_ext[a][2] for a in range(2))
+            m23 = sum(c_M5[a] * gram_ext[a][2] for a in range(2))
+            m33 = gram_ext[2][2]
+            M_can = [
+                [m11, m12, m13],
+                [m12, m22, m23],
+                [m13, m23, m33],
+            ]
+            g_can = solve_linear_exact(M_can, [Fr(0), Fr(3), Fr(0)])
+            g4_sq_can = sum(g_can[i] * M_can[i][j] * g_can[j] for i in range(3) for j in range(3))
+            assert g4_sq_can == Fr(unique_sol["G4_squared_algebraic"]), (
+                f"{base.base_id}: canonical 3x3 Gram M solve {g4_sq_can} != {unique_sol['G4_squared_algebraic']}"
+            )
+            chirality_gram_3x3 = [[str(x) for x in row] for row in M_can]
+
     return {
         "base_id": base.base_id,
         "h11_B": h,
@@ -1147,6 +1203,12 @@ def analyze_fourfold_on_base(
         "h22_vert_rank": h22_vert_rank,
         "constraint_rank": constraint_rank,
         "allowed_vertical_flux_rank": r_vert,
+        "vertical_product_diag_odd_count": vert_diag_odd_count,
+        "vertical_product_gram_basis": vert_gram_basis,
+        "vertical_product_c2_pairings": vert_c2_basis,
+        "algebraic_flux_vertical_pairings": p_alg_vertical_basis,
+        "G_perp_sq_over_2": g_perp_sq_over_2_str,
+        "chirality_gram_3x3": chirality_gram_3x3,
         "n_E6_total": n_E6_total,
         "n_I6_nodes": n_I6_nodes,
         "det_higgs_component_map": str(det_higgs_2x2) if det_higgs_2x2 is not None else None,

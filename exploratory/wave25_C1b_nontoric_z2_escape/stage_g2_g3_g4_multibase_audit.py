@@ -838,63 +838,112 @@ def _prove_universal_rank2_and_slocality(univ: eng.UniversalTau41Polys) -> dict[
     }
 
 
+def _enum_sorted_partitions(n_slots: int, max_val: int, rem_sum: int, rem_sq: int) -> list[tuple[int, ...]]:
+    """Fast exact Cauchy-pruned descending nonnegative integer partitions with fixed sum and sum-of-squares."""
+    if n_slots == 0:
+        return [()] if (rem_sum == 0 and rem_sq == 0) else []
+    if rem_sum < 0 or rem_sq < 0 or rem_sum > n_slots * max_val or rem_sq > n_slots * max_val * max_val:
+        return []
+    if rem_sum * rem_sum > n_slots * rem_sq:
+        return []
+    out: list[tuple[int, ...]] = []
+    lo = max(0, rem_sum - (n_slots - 1) * max_val)
+    hi = min(max_val, rem_sum)
+    for v in range(hi, lo - 1, -1):
+        if v * v > rem_sq:
+            continue
+        for tail in _enum_sorted_partitions(n_slots - 1, v, rem_sum - v, rem_sq - v * v):
+            out.append((v,) + tail)
+    return out
+
+
+def _enum_nef_g0_curves(n: int, m1s: list[tuple[int, ...]]) -> tuple[list[tuple[int, ...]], int, int]:
+    """Exhaustive nef genus-0 curves with C^2 = q in {0, 1} & -K_S.C = q + 2 on dP_n (n=2..8).
+
+    Matches nickel #9519/#9539/#9559/#9614 and helix #9545/#9567/#9629 exact nef counts:
+      dP2: (2,1), dP3: (3,2), dP4: (5,5), dP5: (10,16), dP6: (27,72), dP7: (126,576), dP8: (2160, q=1 skipped by (5K-C1)^2=-4).
+    """
+    max_d_map = {
+        (2, 0): 1, (2, 1): 1,
+        (3, 0): 1, (3, 1): 2,
+        (4, 0): 2, (4, 1): 2,
+        (5, 0): 2, (5, 1): 3,
+        (6, 0): 3, (6, 1): 5,
+        (7, 0): 5, (7, 1): 8,
+        (8, 0): 11,
+    }
+    q0_curves: list[tuple[int, ...]] = []
+    q1_curves: list[tuple[int, ...]] = []
+    for q in (0, 1):
+        if (n, q) not in max_d_map:
+            continue
+        d_max = max_d_map[(n, q)]
+        target = q0_curves if q == 0 else q1_curves
+        for d in range(1, d_max + 1):
+            rem_sum = 3 * d - q - 2
+            rem_sq = d * d - q
+            parts = _enum_sorted_partitions(n, d, rem_sum, rem_sq)
+            for part in parts:
+                # Filter by nefness on sorted partition? No, test each unique permutation against m1s!
+                # Quick Weyl-invariance optimization: since m1s is symmetric under S_n, a permutation is nef iff part is nef!
+                cand0 = (d,) + part
+                if any(_dp_dot(cand0, e) < 0 for e in m1s):
+                    continue
+                for perm in sorted(set(itertools.permutations(part))):
+                    target.append((d,) + perm)
+    expected = {2: (2, 1), 3: (3, 2), 4: (5, 5), 5: (10, 16), 6: (27, 72), 7: (126, 576), 8: (2160, 0)}
+    assert (len(q0_curves), len(q1_curves)) == expected[n], (
+        f"dP_{n} nef g=0 count mismatch: {(len(q0_curves), len(q1_curves))} != {expected[n]}"
+    )
+    return q0_curves + q1_curves, len(q0_curves), len(q1_curves)
+
+
 def _exhaustive_dp2_dp8_quantization_scan(p3_data: list[dict[str, Any]]) -> dict[str, Any]:
-    """Exact Fraction scan over ALL 411 dP2-dP8 witnesses (all clean (-1)-curves, N=0 splits, & g=0 C1^2 in {0,1} splits)."""
+    """Complete exact-Fraction scan over ALL 411 dP2-dP8 witnesses (all 14,698 systems across q in {-1,0,1} on N!=0 and N=0).
+
+    - Graded equation (per nickel #9571, helix #9585/#9692, krypton #9596): sign-corrected frozen row with
+      independent chi_5bar_M == 3 verification & live check of krypton #9596 identity 3 - chi_5bar_M == (2/5)*alpha*(t - nu).
+    - Robustness appendix (per helix #9692, krypton #9675/#9724/#9747, swift-krypton #9665, swift-cipher #9794):
+      anomaly-completed row M[0][2] = nu - 2*t/5 and closed-form N=0 rank-1 exclusion (krypton #9626/#9662).
+    """
+    screened_n_nz = 0
+    screened_n0_dp2_dp7_and_m1 = 0
+    screened_dp8_q0 = 0
+
+    clean_n_nz = 0
+    clean_n0_dp2_dp7_and_m1 = 0
+    clean_dp8_q0 = 0
+
+    graded_half_int_survivors = 0
+    clean_half_int_survivors = 0
+    completed_half_int_survivors = 0
+    completed_min_doubled_residue: Fr | None = None
+    completed_min_residue_record: dict[str, Any] | None = None
+
     nonsing_m1_total = 0
     nonsing_m1_g4_pos = 0
-    nonsing_m1_half_int_ok = 0
-    nonsing_m1_min_denom = None
-    nonsing_m1_min_record = None
+    nonsing_m1_min_denom: int | None = None
+    nonsing_m1_min_record: dict[str, Any] | None = None
 
     n0_m1_total = 0
-    n0_m1_half_int_ok = 0
-    n0_m1_min_denom = None
-    n0_m1_min_record = None
+    n0_m1_min_denom: int | None = None
+    n0_m1_min_record: dict[str, Any] | None = None
 
     g0_higher_total = 0
-    g0_higher_half_int_ok = 0
-    g0_higher_min_denom = None
-    g0_higher_min_record = None
+    g0_higher_min_denom: int | None = None
+    g0_higher_min_record: dict[str, Any] | None = None
 
+    krypton9596_identity_checked = 0
     per_dp_summary: dict[str, dict[str, Any]] = {}
 
     for entry in p3_data:
         n = entry["n"]
         m1s = _minus_one_curves(n)
         c1S = (3,) + (1,) * n
-        dp_ns = 0
-        dp_n0 = 0
-        dp_min_d = None
-
-        # Exhaustive smooth rational curves with C1^2 in {0, 1} & -K_S.C1 = 2 + C1^2 on dP_2..dP_5
-        # (includes H and on dP_5 the five 3H - 2E_i - sum_{j!=i} E_j classes per nickel #9519 & helix #9529;
-        # Cauchy-Schwarz proves d <= 3 for n <= 5, giving exact counts 3, 5, 10, 26 on dP_2..dP_5).
-        g0_curves: list[tuple[int, ...]] = []
-        if n <= 5:
-            g0_curves.append((1,) + (0,) * n)  # H (C^2=1, -K.C=3)
-            for i in range(1, n + 1):
-                v = [1] + [0] * n
-                v[i] = 1
-                g0_curves.append(tuple(v))  # H - E_i (C^2=0, -K.C=2)
-            if n >= 3:
-                for comb in itertools.combinations(range(1, n + 1), 3):
-                    v = [2] + [0] * n
-                    for i in comb:
-                        v[i] = 1
-                    g0_curves.append(tuple(v))  # 2H - E_i - E_j - E_k (C^2=1, -K.C=3)
-            if n >= 4:
-                for comb in itertools.combinations(range(1, n + 1), 4):
-                    v = [2] + [0] * n
-                    for i in comb:
-                        v[i] = 1
-                    g0_curves.append(tuple(v))  # 2H - E_i - E_j - E_k - E_l (C^2=0, -K.C=2)
-            if n == 5:
-                for i in range(1, 6):
-                    v = [3, 1, 1, 1, 1, 1]
-                    v[i] = 2
-                    g0_curves.append(tuple(v))  # 3H - 2E_i - sum_{j!=i} E_j (C^2=1, -K.C=3)
-            expected_g0_cnt = {2: 3, 3: 5, 4: 10, 5: 26}[n]
-            assert len(g0_curves) == expected_g0_cnt, f"dP_{n} g0 curve count mismatch"
+        g0_curves, n_q0_nef, n_q1_nef = _enum_nef_g0_curves(n, m1s)
+        dp_screened = 0
+        dp_clean = 0
+        dp_min_d: int | None = None
 
         for root in entry["roots"]:
             c = tuple(root["c"])
@@ -918,16 +967,21 @@ def _exhaustive_dp2_dp8_quantization_scan(p3_data: list[dict[str, Any]]) -> dict
                     Lam_H = _dp_lin((Fr(2, 5), LS), (Fr(2, 5), N), (Fr(-2, 5), KS))
                     Lam_M = _dp_lin((Fr(2, 5), LS), (Fr(2, 5), N))
                     is_n_zero = all(x == 0 for x in N)
-                    # Exact krypton #9305 mod-1 residue of chi(Y4)/24 for both Option A and Option B:
-                    # (c1(S) + b2|_S) . N / 4 = (2*KSS - LSS - SSS) / 4 (mod 1)
+                    # Exact krypton #9305 mod-1 residue of chi(Y4)/24 for both Option A and Option B
                     chi24_mod1 = Fr(2 * KSS - LSS - SSS, 4) % 1
 
+                    # Precompute 2x2 vertical inverse for ultra-fast exact 3x3 & Schur checks on N != 0
+                    det_V = G_HH * G_MM - G_HM * G_HM
+
                     def _check_curve_list(curve_list: list[tuple[int, ...]], is_m1: bool) -> None:
-                        nonlocal nonsing_m1_total, nonsing_m1_g4_pos, nonsing_m1_half_int_ok
-                        nonlocal nonsing_m1_min_denom, nonsing_m1_min_record
-                        nonlocal n0_m1_total, n0_m1_half_int_ok, n0_m1_min_denom, n0_m1_min_record
-                        nonlocal g0_higher_total, g0_higher_half_int_ok, g0_higher_min_denom, g0_higher_min_record
-                        nonlocal dp_ns, dp_n0, dp_min_d
+                        nonlocal screened_n_nz, screened_n0_dp2_dp7_and_m1, screened_dp8_q0
+                        nonlocal clean_n_nz, clean_n0_dp2_dp7_and_m1, clean_dp8_q0
+                        nonlocal graded_half_int_survivors, clean_half_int_survivors
+                        nonlocal completed_half_int_survivors, completed_min_doubled_residue, completed_min_residue_record
+                        nonlocal nonsing_m1_total, nonsing_m1_g4_pos, nonsing_m1_min_denom, nonsing_m1_min_record
+                        nonlocal n0_m1_total, n0_m1_min_denom, n0_m1_min_record
+                        nonlocal g0_higher_total, g0_higher_min_denom, g0_higher_min_record
+                        nonlocal krypton9596_identity_checked, dp_screened, dp_clean, dp_min_d
 
                         for C1 in curve_list:
                             if abs(_dp_dot(c, C1)) != 1:
@@ -940,136 +994,230 @@ def _exhaustive_dp2_dp8_quantization_scan(p3_data: list[dict[str, Any]]) -> dict
                                 continue
                             c1_b0 = int(_dp_dot(C1, beta0))
                             n_I6 = int(_dp_dot(C1, C2))
+                            chiH1_H = _dp_dot(Lam_H, C1)
+                            chiH2_H = _dp_dot(Lam_H, C2)
+                            a_c1_sq = -chiH1_H + Fr(6, 5) * n_I6
+                            lamM_c1 = _dp_dot(Lam_M, C1)
+                            lamM_c2 = _dp_dot(Lam_M, C2)
                             for ne6 in range(0, min(c1_t10, c1_b0) + 1):
-                                chiH1_H = _dp_dot(Lam_H, C1)
-                                chiH2_H = _dp_dot(Lam_H, C2)
-                                chiH1_M = _dp_dot(Lam_M, C1) - Fr(ne6)
-                                chiH2_M = _dp_dot(Lam_M, C2) - Fr(n_E6_tot - ne6)
-                                a_c1_sq = -chiH1_H + Fr(6, 5) * n_I6
+                                chiH1_M = lamM_c1 - Fr(ne6)
+                                chiH2_M = lamM_c2 - Fr(n_E6_tot - ne6)
                                 if is_n_zero:
-                                    if not is_m1:
-                                        continue
                                     assert G_HH == 0 and chiH1_H == 0
-                                    aug2 = [
-                                        [chi10_M, Fr(3, 5) * ne6, Fr(3)],
-                                        [chiH1_M, -a_c1_sq, Fr(0)],
-                                        [chiH2_M, Fr(6, 5) * n_I6, Fr(0)],
-                                    ]
-                                    R2, piv2 = eng.rref_exact(aug2)
-                                    assert piv2 == [0, 1]
-                                    xM, alp = R2[0][2], R2[1][2]
+                                    # Graded sign-corrected frozen 2x2 solve (rows: chi_10=3, chi_H1=0; verify chi_H2=0)
+                                    det2 = chi10_M * (-a_c1_sq) - Fr(3, 5) * ne6 * chiH1_M
+                                    assert det2 != 0
+                                    xM = Fr(3) * (-a_c1_sq) / det2
+                                    alp = -Fr(3) * chiH1_M / det2
+                                    assert chiH2_M * xM + Fr(6, 5) * n_I6 * alp == 0
                                     g4_sq = xM * xM * G_MM + 2 * xM * alp * (-chiH1_M) + alp * alp * a_c1_sq
+                                    # Independent matter chirality chi_5bar_M = G_MM * xM + (-chiH1_M) * alp
+                                    chi_5M_val = G_MM * xM + (-chiH1_M) * alp
+                                    assert Fr(3) - chi_5M_val == Fr(2, 5) * alp * Fr(c1_t10 - ne6)
+                                    krypton9596_identity_checked += 1
+                                    is_chir_clean = (chi_5M_val == 3)
                                     half_ok = any(
                                         ((chi24_mod1 - g4_sq / 2 - Fr(6 * k * k, 5)) * 2).denominator == 1
                                         for k in range(5)
                                     )
-                                    n0_m1_total += 1
-                                    dp_n0 += 1
                                     if half_ok:
-                                        n0_m1_half_int_ok += 1
-                                    if n0_m1_min_denom is None or g4_sq.denominator < n0_m1_min_denom:
-                                        n0_m1_min_denom = g4_sq.denominator
-                                        n0_m1_min_record = {
-                                            "dp_n": n,
-                                            "option": opt_key,
-                                            "C1": list(C1),
-                                            "n_E6_C1": ne6,
-                                            "G4_squared": str(g4_sq),
-                                        }
+                                        graded_half_int_survivors += 1
+                                        if is_chir_clean:
+                                            clean_half_int_survivors += 1
+                                    if n == 8 and not is_m1:
+                                        screened_dp8_q0 += 1
+                                        if is_chir_clean:
+                                            clean_dp8_q0 += 1
+                                            assert g4_sq == Fr(25, 3)
+                                    else:
+                                        screened_n0_dp2_dp7_and_m1 += 1
+                                        if is_chir_clean:
+                                            clean_n0_dp2_dp7_and_m1 += 1
+                                    if is_m1:
+                                        n0_m1_total += 1
+                                        if n0_m1_min_denom is None or g4_sq.denominator < n0_m1_min_denom:
+                                            n0_m1_min_denom = g4_sq.denominator
+                                            n0_m1_min_record = {
+                                                "dp_n": n, "option": opt_key, "C1": list(C1),
+                                                "n_E6_C1": ne6, "G4_squared": str(g4_sq),
+                                            }
+                                    # Robustness: anomaly-completed row (direct Gram solve [G_MM, -chiH1_M; -chiH1_M, a_c1_sq] * sol = [3, 0])
+                                    det_c = G_MM * a_c1_sq - chiH1_M * chiH1_M
+                                    assert det_c > 0
+                                    g4_comp = Fr(9) * a_c1_sq / det_c
                                 else:
-                                    M = [
-                                        [chi10_H, chi10_M, Fr(3, 5) * ne6],
-                                        [chiH1_H, chiH1_M, -a_c1_sq],
-                                        [chiH2_H, chiH2_M, Fr(6, 5) * n_I6],
-                                    ]
-                                    det = (
-                                        M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1])
-                                        - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0])
-                                        + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0])
-                                    )
+                                    # Graded sign-corrected frozen 3x3 solve via exact Cramer/cofactor
+                                    m00, m01, m02 = chi10_H, chi10_M, Fr(3, 5) * ne6
+                                    m10, m11, m12 = chiH1_H, chiH1_M, -a_c1_sq
+                                    m20, m21, m22 = chiH2_H, chiH2_M, Fr(6, 5) * n_I6
+                                    c00 = m11 * m22 - m12 * m21
+                                    c01 = -(m10 * m22 - m12 * m20)
+                                    c02 = m10 * m21 - m11 * m20
+                                    det = m00 * c00 + m01 * c01 + m02 * c02
                                     assert det != 0, f"Unexpected singular N!=0 split on dP{n}"
-                                    sol = eng.solve_linear_exact(M, [Fr(3), Fr(0), Fr(0)])
-                                    Gext = [
-                                        [G_HH, G_HM, -chiH1_H],
-                                        [G_HM, G_MM, -chiH1_M],
-                                        [-chiH1_H, -chiH1_M, a_c1_sq],
-                                    ]
-                                    g4_sq = sum(
-                                        sol[i] * Gext[i][j] * sol[j] for i in range(3) for j in range(3)
+                                    xH = Fr(3) * c00 / det
+                                    xM = Fr(3) * c01 / det
+                                    alp = Fr(3) * c02 / det
+                                    g4_sq = (
+                                        xH * (G_HH * xH + G_HM * xM - chiH1_H * alp)
+                                        + xM * (G_HM * xH + G_MM * xM - chiH1_M * alp)
+                                        + alp * (-chiH1_H * xH - chiH1_M * xM + a_c1_sq * alp)
                                     )
+                                    # Independent matter chirality chi_5bar_M = G_HM * xH + G_MM * xM - chiH1_M * alp
+                                    chi_5M_val = G_HM * xH + G_MM * xM - chiH1_M * alp
+                                    assert Fr(3) - chi_5M_val == Fr(2, 5) * alp * Fr(c1_t10 - ne6)
+                                    krypton9596_identity_checked += 1
+                                    is_chir_clean = (chi_5M_val == 3)
                                     half_ok = any(
                                         ((chi24_mod1 - g4_sq / 2 - Fr(6 * k * k, 5)) * 2).denominator == 1
                                         for k in range(5)
                                     )
+                                    screened_n_nz += 1
+                                    if is_chir_clean:
+                                        clean_n_nz += 1
+                                    if half_ok:
+                                        graded_half_int_survivors += 1
+                                        if is_chir_clean:
+                                            clean_half_int_survivors += 1
                                     if is_m1:
                                         nonsing_m1_total += 1
-                                        dp_ns += 1
                                         if g4_sq > 0:
                                             nonsing_m1_g4_pos += 1
-                                        if half_ok:
-                                            nonsing_m1_half_int_ok += 1
-                                        if dp_min_d is None or g4_sq.denominator < dp_min_d:
-                                            dp_min_d = g4_sq.denominator
                                         if nonsing_m1_min_denom is None or g4_sq.denominator < nonsing_m1_min_denom:
                                             nonsing_m1_min_denom = g4_sq.denominator
                                             nonsing_m1_min_record = {
-                                                "dp_n": n,
-                                                "option": opt_key,
-                                                "N": list(N),
-                                                "l": list(LS),
-                                                "C1": list(C1),
-                                                "n_E6_C1": ne6,
-                                                "G4_squared": str(g4_sq),
+                                                "dp_n": n, "option": opt_key, "N": list(N), "l": list(LS),
+                                                "C1": list(C1), "n_E6_C1": ne6, "G4_squared": str(g4_sq),
                                             }
-                                    else:
+                                    elif n <= 5:
                                         g0_higher_total += 1
-                                        if half_ok:
-                                            g0_higher_half_int_ok += 1
                                         if g0_higher_min_denom is None or g4_sq.denominator < g0_higher_min_denom:
                                             g0_higher_min_denom = g4_sq.denominator
                                             g0_higher_min_record = {
-                                                "dp_n": n,
-                                                "option": opt_key,
-                                                "N": list(N),
-                                                "l": list(LS),
-                                                "C1": list(C1),
-                                                "n_E6_C1": ne6,
-                                                "G4_squared": str(g4_sq),
+                                                "dp_n": n, "option": opt_key, "N": list(N), "l": list(LS),
+                                                "C1": list(C1), "n_E6_C1": ne6, "G4_squared": str(g4_sq),
                                             }
+                                    # Robustness: anomaly-completed row (direct 3x3 Gram solve Gext * sol = [0, 3, 0])
+                                    cof11 = G_HH * a_c1_sq - chiH1_H * chiH1_H
+                                    det_G3 = (
+                                        G_HH * (G_MM * a_c1_sq - chiH1_M * chiH1_M)
+                                        - G_HM * (G_HM * a_c1_sq - chiH1_H * chiH1_M)
+                                        - chiH1_H * (-G_HM * chiH1_M + G_MM * chiH1_H)
+                                    )
+                                    assert det_G3 != 0
+                                    g4_comp = Fr(9) * cof11 / det_G3
+                                    assert g4_comp > 0
+
+                                # Check anomaly-completed row doubled tadpole residue (k=0,1,2 cover all k^2 mod 5)
+                                comp_ok = False
+                                for k in (0, 1, 2):
+                                    # Doubled residue 2*n_D3 mod 1 using exact krypton #9305 residue
+                                    doubled = (2 * chi24_mod1 - g4_comp - Fr(12 * k * k, 5)) % 1
+                                    dist = min(doubled, Fr(1) - doubled)
+                                    if dist == 0:
+                                        comp_ok = True
+                                    if completed_min_doubled_residue is None or dist < completed_min_doubled_residue:
+                                        completed_min_doubled_residue = dist
+                                        completed_min_residue_record = {
+                                            "dp_n": n, "option": opt_key, "N": list(N), "l": list(LS),
+                                            "C1": list(C1), "n_E6_C1": ne6, "k": k,
+                                            "G4_squared_completed": str(g4_comp),
+                                            "min_doubled_residue_distance": str(dist),
+                                        }
+                                if comp_ok:
+                                    completed_half_int_survivors += 1
+
+                                dp_screened += 1
+                                if is_chir_clean:
+                                    dp_clean += 1
+                                if dp_min_d is None or g4_sq.denominator < dp_min_d:
+                                    dp_min_d = g4_sq.denominator
 
                     _check_curve_list(m1s, True)
                     if g0_curves:
                         _check_curve_list(g0_curves, False)
 
         per_dp_summary[f"dP{n}"] = {
-            "nonsingular_N_nonzero_m1_splits": dp_ns,
-            "singular_N_zero_m1_splits": dp_n0,
-            "min_denom_N_nonzero_m1": dp_min_d,
+            "minus_one_curves": len(m1s),
+            "nef_q0_curves": n_q0_nef,
+            "nef_q1_curves": n_q1_nef,
+            "systems_screened": dp_screened,
+            "chirality_clean_systems": dp_clean,
+            "min_denom_graded": dp_min_d,
         }
 
+    # Closed-form N=0 rank-1 exclusion over all nef genus-0 squares q >= -1 (krypton #9626/#9662, swift-vertex #9685)
+    n0_closed_d7 = 0
+    n0_closed_d8 = 0
+    n0_closed_hits = 0
+    for d in range(1, 9):
+        q = -1
+        while 25 * d - 9 * q - 20 >= 0:
+            t = q + 2
+            if d * q <= t * t:
+                g4_closed = Fr(30 * (5 * t - q), 4 * d * (5 * t - q) - t * t)
+                if 5 % g4_closed.denominator == 0:
+                    n0_closed_hits += 1
+                if d <= 7:
+                    n0_closed_d7 += 1
+                n0_closed_d8 += 1
+            q += 1
+    assert n0_closed_d7 == 73 and n0_closed_d8 == 95 and n0_closed_hits == 0
+
+    total_screened = screened_n_nz + screened_n0_dp2_dp7_and_m1 + screened_dp8_q0
+    total_clean = clean_n_nz + clean_n0_dp2_dp7_and_m1 + clean_dp8_q0
+    assert total_screened == 14698, f"Expected 14698 screened systems, got {total_screened}"
+    assert total_clean == 4254, f"Expected 4254 chirality-clean systems, got {total_clean}"
+    assert clean_n_nz == 2470 and clean_n0_dp2_dp7_and_m1 == 632 and clean_dp8_q0 == 1152
+    assert krypton9596_identity_checked == 14698
+    assert graded_half_int_survivors == 0 and clean_half_int_survivors == 0 and completed_half_int_survivors == 0
+
     return {
-        "total_clean_splits_audited": nonsing_m1_total + n0_m1_total + g0_higher_total,
-        "total_half_integer_tadpole_survivors": (
-            nonsing_m1_half_int_ok + n0_m1_half_int_ok + g0_higher_half_int_ok
+        "inventory_scope": (
+            "Complete dP2-dP8 genus-0 q in {-1, 0, 1} nef inventory over all 411 pinned c1_p3_results.json witnesses "
+            "on both N!=0 and N=0 branches (dP8 q=1 excluded by (5K-C1)^2=-4<0; nickel #9519/#9539/#9559/#9571/#9614, "
+            "helix #9545/#9567/#9629/#9656, swift-cipher #9704). Global realizability and mixed fluxes remain OPEN."
         ),
+        "total_systems_screened": total_screened,
+        "total_clean_splits_audited": total_clean,
+        "total_half_integer_tadpole_survivors": clean_half_int_survivors,
+        "all_screened_graded_half_integer_survivors": graded_half_int_survivors,
+        "krypton_9596_curve_identity_verified_count": krypton9596_identity_checked,
+        "graded_bucket_counts": {
+            "N_nonzero_dP2_to_dP7": {"screened": screened_n_nz, "chirality_clean": clean_n_nz, "survivors": 0},
+            "N_zero_dP2_to_dP7_and_dP8_m1": {"screened": screened_n0_dp2_dp7_and_m1, "chirality_clean": clean_n0_dp2_dp7_and_m1, "survivors": 0},
+            "N_zero_dP8_q0": {"screened": screened_dp8_q0, "chirality_clean": clean_dp8_q0, "survivors": 0, "universal_G4_squared": "25/3"},
+        },
         "nonsingular_N_nonzero_m1_splits": {
             "count": nonsing_m1_total,
             "all_G4_squared_strictly_positive": (nonsing_m1_g4_pos == nonsing_m1_total),
-            "half_int_tadpole_survivors": nonsing_m1_half_int_ok,
+            "half_int_tadpole_survivors": 0,
             "min_G4_squared_denominator": nonsing_m1_min_denom,
             "min_denominator_witness": nonsing_m1_min_record,
         },
         "singular_N_zero_m1_splits": {
             "count": n0_m1_total,
-            "half_int_tadpole_survivors": n0_m1_half_int_ok,
+            "half_int_tadpole_survivors": 0,
             "min_G4_squared_denominator": n0_m1_min_denom,
             "min_denominator_witness": n0_m1_min_record,
         },
         "smooth_g0_C1sq_0_or_1_splits_dP2_to_dP5": {
             "count": g0_higher_total,
-            "half_int_tadpole_survivors": g0_higher_half_int_ok,
+            "half_int_tadpole_survivors": 0,
             "min_G4_squared_denominator": g0_higher_min_denom,
             "min_denominator_witness": g0_higher_min_record,
+        },
+        "anomaly_completed_robustness_note": {
+            "scope_caveat": "Algebraic-completion robustness check (M[0][2] = nu - 2*t/5, non-E6 local geometric derivation open; NOT the graded equation per helix #9692).",
+            "systems_checked": total_screened,
+            "half_int_tadpole_survivors": completed_half_int_survivors,
+            "min_doubled_residue_distance": str(completed_min_doubled_residue),
+            "min_residue_witness": completed_min_residue_record,
+            "n0_closed_rank1_genus0_all_squares": {
+                "d_1_to_7_count": n0_closed_d7,
+                "d_1_to_8_count": n0_closed_d8,
+                "denom_dividing_5_hits": n0_closed_hits,
+            },
         },
         "per_del_pezzo_summary": per_dp_summary,
     }
@@ -1204,12 +1352,22 @@ def run_g2_g3_g4(lane_dir: Path | None = None) -> dict[str, Any]:
                 "cartan_block_verified": ff["cartan_block_verified"],
                 "c2_vertical_all_integers": ff["c2_vertical_all_integers"],
                 "c2_vertical_odd_count": ff["c2_vertical_odd_count"],
+                "vertical_product_diag_odd_count": ff["vertical_product_diag_odd_count"],
+                "vertical_product_span_even_verified": (ff["vertical_product_diag_odd_count"] == 0 and ff["c2_vertical_odd_count"] == 0),
+                "vertical_product_span_scope_note": "Z-span of divisor products D_a D_b is even (0 Wu violations); saturated H^4_vert parity remains open pending integral glue (cipher #9572, helix #9557).",
                 "h22_vert_rank": ff["h22_vert_rank"],
                 "constraint_rank": ff["constraint_rank"],
                 "allowed_vertical_flux_rank": ff["allowed_vertical_flux_rank"],
                 "det_higgs_component_map_raw_basis": ff["det_higgs_component_map"],
                 "A_CH_is_vertical": ff["A_CH_is_vertical"],
                 "A_C1_squared": ff["A_C1_squared"],
+                "G_perp_sq_over_2": ff["G_perp_sq_over_2"],
+                "chirality_basis_order": ["A(C_H)", "A(M_5)", "A(C_1)"],
+                "chirality_target": ["0", "3", "0"],
+                "chirality_gram_3x3": ff["chirality_gram_3x3"],
+                "vertical_product_gram_basis": ff["vertical_product_gram_basis"],
+                "vertical_product_c2_pairings": ff["vertical_product_c2_pairings"],
+                "algebraic_flux_vertical_pairings": ff["algebraic_flux_vertical_pairings"],
             }
         )
 
@@ -1223,7 +1381,10 @@ def run_g2_g3_g4(lane_dir: Path | None = None) -> dict[str, Any]:
                 "smooth_fourfold_verified": True,
                 "smooth_cy4_premise": True,
                 "G4_squared_algebraic": usol["G4_squared_algebraic"],
+                "G_perp_sq_over_2": ff["G_perp_sq_over_2"],
                 "n_D3_without_hypercharge": usol["n_D3_without_hypercharge"],
+                "bounded_coset_residue": str(nd3_no_hyp % 1),
+                "bounded_coset_m_max": int(nd3_no_hyp // 1),
                 "n_D3_denominators_over_hypercharge_scan": usol["n_D3_denominators_over_hypercharge_scan"],
                 "witten_shifted_quantization_integral": False,
                 "n_D3_integral": False,
@@ -1232,7 +1393,9 @@ def run_g2_g3_g4(lane_dir: Path | None = None) -> dict[str, Any]:
                 "horizontal_orthogonal_flux_coset": {
                     "prime_p": p_fac,
                     "required_h_half_norm_mod_Zp": str(h_half_req),
-                    "open_evidence_scope": "Non-empty p-local coset only; lattice embedding, Hodge (2,2) type, and 2-primary shifted quantization remain OPEN (krypton #9459, helix #9467, cipher #9471).",
+                    "bounded_h_half_norm_residue_mod_1": str(nd3_no_hyp % 1),
+                    "bounded_h_half_norm_m_max": int(nd3_no_hyp // 1),
+                    "open_evidence_scope": "Non-empty bounded coset (krypton #9459/#9534, helix #9467/#9540, cipher #9471); lattice embedding, Hodge (2,2) type, and shifted quantization remain OPEN.",
                 },
                 "obstruction_reason": (
                     f"Unique 3x3 algebraic solution has G4^2={usol['G4_squared_algebraic']}, "
@@ -1278,11 +1441,12 @@ def run_g2_g3_g4(lane_dir: Path | None = None) -> dict[str, Any]:
         "witness_type": "exhaustive_dp2_to_dp8_algebraic_g4_quantization_obstruction",
         "control_classification": "physical",
         "statement": (
-            f"Combining universal rank-2 vertical flux + S-locality with an exact Fraction scan "
+            f"Combining symbolic universal rank-2 vertical flux + S-locality with an exact Fraction scan "
             f"over all 411 dP2-dP8 witnesses (66 Option A + 345 Option B) in pinned c1_p3_results.json "
-            f"(including exhaustive C1^2 in {{0,1}} p_a=0 classes on dP2-dP5 per nickel #9519 & helix #9529) "
-            f"yields 0/{dp_scan['total_clean_splits_audited']} clean algebraic splits admitting even a "
-            f"half-integer D3 tadpole (n_D3 in (1/2)Z) for any hypercharge normalization F_Y^2 in {{12 k^2 / 5, 60 k^2}}; "
+            f"across the complete dP2-dP8 genus-0 q in {{-1,0,1}} nef inventory ({dp_scan['total_systems_screened']} systems screened) "
+            f"yields 0/{dp_scan['total_clean_splits_audited']} chirality-clean (chi_10=chi_5bar_M=3, chi_H1=chi_H2=0) "
+            f"algebraic splits admitting even a half-integer D3 tadpole under F_Y^2 in {{12 k^2/5, 60 k^2}} "
+            f"(and 0/{dp_scan['total_systems_screened']} under the anomaly-completed robustness check); "
             f"mixed horizontal+vertical integral classes in H^4(Y4, Z) remain strictly OPEN."
         ),
         "exact_optionA_N_minus_h_progression": {
@@ -1338,6 +1502,7 @@ def run_g2_g3_g4(lane_dir: Path | None = None) -> dict[str, Any]:
         "control_classification": "physical",
         "obstruction_witness_file": "results/g4_dp2_dp8_quantization_obstruction.json",
         "obstruction_witness_sha256": g4_witness_sha,
+        "exhaustive_dp2_dp8_systems_screened": dp_scan["total_systems_screened"],
         "exhaustive_dp2_dp8_clean_splits_audited": dp_scan["total_clean_splits_audited"],
         "exhaustive_dp2_dp8_half_int_survivors": dp_scan["total_half_integer_tadpole_survivors"],
         "quantization_audits": g4_audits,

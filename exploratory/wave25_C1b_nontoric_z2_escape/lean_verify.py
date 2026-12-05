@@ -42,6 +42,8 @@ MUTATIONS: tuple[tuple[str, str, str], ...] = (
     ("M12_y3_b0_alone_wrong", "= C1bVerdict.IncompleteOrOpen", "= C1bVerdict.ObstructedConstrOrRank"),
     ("M13_krypton9514_parity_wrong", "(8 * m + 2 + 240 * chiOY) % 8 = 2", "(8 * m + 2 + 240 * chiOY) % 8 = 0"),
     ("M14_w1_rank2_escape_wrong", "= C1bVerdict.ConditionalBaseLocus", "= C1bVerdict.GateError"),
+    ("M15_krypton9534_b0_coset_wrong", "(611847 = 136 * 4492 + 935)", "(611847 = 136 * 4492 + 936)"),
+    ("M16_cipher9802_hrr_1578_wrong", "(3294 / 3 + 240 * 2 = 1578)", "(3294 / 3 + 240 * 2 = 1579)"),
 )
 
 
