@@ -345,6 +345,8 @@ def test_g1c_inconsistency_alone_fails_g2(monkeypatch):
     (b'{"a": Infinity}', "non-RFC-8259"),
     (b'{"a": "x\x01y"}', "control byte"),
     (b'{"a": 1}\x00', "control byte"),
+    (b'{"a": 1e999}', "non-finite"),
+    (b'{"a": [-1E+400]}', "non-finite"),
 ])
 def test_strict_loader_rejects(blob, msg):
     with pytest.raises(ValueError, match=msg):
