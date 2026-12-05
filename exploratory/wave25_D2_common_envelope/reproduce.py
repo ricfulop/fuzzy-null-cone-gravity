@@ -108,10 +108,13 @@ def main():
     mean_cosine = math.sin(angle) / angle
     calibrated = gate["calibrated_control"]
     simulated = gate["mirrored_window_control"]
+    row_count = 2 * len(simulated["scales"]) * len(simulated["proposals_per_window"])
     rows = []
+    print(f"SWEEP step=0 of={row_count}", flush=True)
     for row in paired_rows(simulated, float(epsilon), mean_cosine):
         rows.append(row)
         print(json.dumps({"kind": "mirrored_row", **row}, allow_nan=False), flush=True)
+        print(f"SWEEP step={len(rows)} of={row_count}", flush=True)
     payload = {
         "scope": gate["scope"],
         "cosine_window_width": 1 - math.cos(angle),
@@ -126,6 +129,12 @@ def main():
         "minimum_resolving_total_proposals": first_resolving_budget(rows, simulated),
     }
     print(json.dumps({"kind": "handoff", "result": payload}, allow_nan=False), flush=True)
+    print(
+        f"RESULT calibrated={int(payload['calibrated_control']['passed'])} "
+        f"alias={int(payload['one_window_alias_control']['exact_alias'])} "
+        f"resolved_proposals={payload['minimum_resolving_total_proposals'] or 0}",
+        flush=True,
+    )
 
 
 def frozen_factor(angle_label):
