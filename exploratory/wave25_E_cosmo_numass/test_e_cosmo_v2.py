@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D111).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D112).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -919,6 +919,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M23", ["T17", "T24"]),
     ("M24", ["T17", "T22", "T24", "T31_handoff", "T32", "T33", "T34", "points", "rows", "rule_b"]),
     ("M25", ["T24", "T32", "T34", "points"]),
+    ("M26", ["T23", "T28", "points"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -2890,6 +2891,111 @@ def test_M25_moves_the_four_floor_edges_the_straddles_the_sum_only_floor_record_
     assert sum(1 for a, b in zip(base["edges"], under["edges"]) if a != b) == 4   # the four floors, and no fixed-mass edge
     straddles = base["subregions"]["straddles"]
     assert sorted(i for i in straddles if straddles[i] != under["subregions"]["straddles"][i]) == ["I21", "I24", "I27", "I30"]
+
+
+# ---------------------------------------------------------------- M26, the 3x guard as the historical Decimal product (D112)
+
+# calcite #10253 closes D111 at 708b931b and proceeds to M26 alone, in gate order: the 3x guard is the gate's historical Decimal
+# product at context precision 28, rounded half-even, in place of the exact Fraction. The gate's M26 line reads "the 3x guard is a
+# Decimal product at context precision 28 (the E-Matrix behaviour). Changed at freeze: B25, B26, I32, I33, I34, I35." The switch
+# _DECIMAL_3X is on for the M26 run only, and three_x reads it at each 3x threshold: the label guard, the fixed-lightest interval
+# guard and its endpoint max(sum_lo, 3 x lightest), the joint guard, and the corner consensus skip. The strict comparisons and the
+# other guard operands are unchanged. The M29 window check of T23 reads the gate's exact values and does not call three_x. The Matrix
+# at b25dba1a reads Fraction, so M26 is the historical behaviour.
+# Measured on 708b931b with the switch added: 7 label flips, the six freeze fixtures and I42, which the gate does not name. I42's
+# sum_hi equals 3 x lightest_lo exactly (0.067500000000000000000000000009 at 0.022500000000000000000000000003), an equality control of
+# the kind that B26, I33 and I35 are. The kill set is T23 (the six freeze fixtures), T28 (I34, I35, I42, and the M34 control's line
+# for I34) and points (B25, B26). T21, T24 and T34 measure nothing new, and M26 adds no check.
+M26_FREEZE = ["B25", "B26", "I32", "I33", "I34", "I35"]
+M26_FLIPS = sorted(M26_FREEZE + ["I42"])
+M26_KILLS = ["T23", "T28", "points"]
+M26_BASE_LABEL = {"B25": "RAISE_ValueError", "B26": "FAIL_OSC", "I32": "RAISE_ValueError", "I33": "FAIL_OSC",
+                  "I34": "RAISE_ValueError", "I35": "FAIL_OSC", "I42": "FAIL_OSC"}
+M26_NEW_LABEL = {"B25": "FAIL_OSC", "B26": "RAISE_ValueError", "I32": "FAIL_OSC", "I33": "RAISE_ValueError",
+                 "I34": "FAIL_OSC", "I35": "RAISE_ValueError", "I42": "RAISE_ValueError"}
+M26_LIGHTEST_LO = F("0.022500000000000000000000000001")   # the lightest mass of B25, I32 and the lower bound of I34
+M26_EQUAL = F("0.022500000000000000000000000003")         # the lightest mass of B26, I33 and I35, and the lower bound of I42
+
+
+def _m26_on():
+    return rp._DECIMAL_3X.set(True)
+
+
+def _m26_off(token):
+    rp._DECIMAL_3X.reset(token)
+
+
+def test_M26_the_switch_is_off_outside_a_run_and_on_only_inside_one(gates):
+    assert rp._DECIMAL_3X.get() is False
+    token = _m26_on()
+    try:
+        assert rp._DECIMAL_3X.get() is True
+        assert rp._SUM_LITERAL.get() is False and rp._IO_CORNER_SWAP.get() is False   # M26 leaves the other switches alone
+    finally:
+        _m26_off(token)
+    assert rp._DECIMAL_3X.get() is False
+
+
+def test_M26_the_threshold_is_the_precision_28_decimal_product_and_exact_elsewhere(gates):
+    assert rp.three_x(M26_LIGHTEST_LO) == 3 * M26_LIGHTEST_LO                # off: the exact Fraction
+    assert rp.three_x(M26_EQUAL) == 3 * M26_EQUAL
+    token = _m26_on()
+    try:
+        assert rp.three_x(M26_LIGHTEST_LO) == F("0.0675")                    # ...000003 rounds down to 0.0675
+        assert rp.three_x(M26_EQUAL) == F(675 * 10 ** 25 + 1, 10 ** 29)  # ...000009 rounds up in the 29th place: 0.0675 + 1e-29
+        assert rp.three_x(F(9, 400)) == 3 * F(9, 400)                        # a short mass is exact at 28 places
+    finally:
+        _m26_off(token)
+    assert F(675 * 10 ** 25 + 1, 10 ** 29) > 3 * M26_EQUAL               # the Decimal threshold lies above the exact product
+    assert isinstance(rp.exact_decimal(F(9, 400)), str)                      # the report's spelling helper is not shadowed
+
+
+def test_M26_changes_exactly_the_seven_labels_the_six_freeze_fixtures_and_I42_all_flip(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    base = _all_outcomes(gate29, th)
+    token = _m26_on()
+    try:
+        m26 = _all_outcomes(gate29, th)
+    finally:
+        _m26_off(token)
+    assert sorted(i for i in base if base[i] != m26[i]) == M26_FLIPS
+    assert set(M26_FREEZE) <= set(M26_FLIPS)                                 # the gate's freeze fixtures all flip
+    assert {i: base[i] for i in M26_FLIPS} == M26_BASE_LABEL
+    assert {i: m26[i] for i in M26_FLIPS} == M26_NEW_LABEL
+
+
+def test_M26_fails_the_measured_kill_set_and_no_other_check_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M26")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M26_KILLS
+    for name in rp.KILL_CHECKS:
+        if name not in M26_KILLS:
+            assert fails[name] == [], name
+    assert sorted(line.split(":", 1)[0] for line in fails["points"]) == ["B25", "B26"]
+    assert sorted(line.split(":", 1)[0] for line in fails["T23"]) == M26_FREEZE
+    t28 = [line.split(":", 1)[0] for line in fails["T28"]]
+    assert "I34" in t28 and "I35" in t28 and "I42" in t28
+    assert rp._DECIMAL_3X.get() is False          # run_checks resets the switch
+
+
+def test_M26_leaves_T21_T24_T34_and_the_sum_only_floors_and_the_edges_unchanged(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    fails, under = rp.run_checks(gate28, gate29, "M26")
+    assert fails["T21"] == [] and fails["T24"] == [] and fails["T34"] == []
+    assert under["sum_only_floors"] == base["sum_only_floors"]
+    assert under["edges"] == base["edges"]
+
+
+def test_M26_moves_only_the_joints_and_the_t23_record_and_leaves_the_reported_record_unchanged(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    _, under = rp.run_checks(gate28, gate29, "M26")
+    assert sorted(k for k in set(base) | set(under) if base.get(k) != under.get(k)) == ["joints", "t23"]
+    assert base["reported"] == under["reported"]                             # M30's reporting path is not touched
 
 
 # ---------------------------------------------------------------- M18, the fixed-lightest box-range checks removed (D100)

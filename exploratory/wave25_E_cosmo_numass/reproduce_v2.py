@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D111).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D112).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -55,7 +55,7 @@ Scope so far:
     gates by reference (D50), never as a decimal: each record equals its gate entry, rebuilds its radicands and certified
     bracket, and no bracket or long decimal appears in the handoff. It kills M5 and M24, the two mutants it measures.
 
-Outside this work (later slices): mutants M26 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M25, M30, M33, M38, M39 and M42 are registered).
+Outside this work (later slices): mutants M27 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M26, M30, M33, M38, M39 and M42 are registered).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
 bracket, and a bracket is used only when Rule E certifies it. Importing this module writes nothing.
@@ -68,7 +68,7 @@ import math
 import pathlib
 import re
 from dataclasses import dataclass
-from decimal import ROUND_FLOOR, Decimal, localcontext
+from decimal import ROUND_FLOOR, ROUND_HALF_EVEN, Decimal, localcontext
 from fractions import Fraction
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -175,6 +175,10 @@ _IO_CORNER_SWAP = contextvars.ContextVar("e_cosmo_io_corner_swap", default=False
 # their v2.3 binary64 literals, as exact decimals (floor_sign and floor_enclosure). False outside a run; run_checks sets it for
 # the M25 run only.
 _SUM_LITERAL = contextvars.ContextVar("e_cosmo_sum_literal", default=False)
+# D112: the M26 switch of the run in progress (calcite #10253: M26 alone, in gate order): every 3x threshold, 3 x lightest, is the
+# gate's historical Decimal product at context precision 28, rounded half-even, instead of the exact Fraction (three_x). False
+# outside a run; run_checks sets it for the M26 run only.
+_DECIMAL_3X = contextvars.ContextVar("e_cosmo_decimal_3x", default=False)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
@@ -282,6 +286,9 @@ MUTANTS = {
                           "edges only; each edge keeps its corner name"),
     "M25": ("sum_literal", "the four sum-only floors compared as their v2.3 binary64 literals, as exact decimals: floor_sign and "
                            "floor_enclosure read the literal for a sum-only floor; the fixed-mass edges and the T22 truncation are unchanged"),
+    "M26": ("decimal_3x", "every 3x threshold, 3 x lightest, is the gate's historical Decimal product at context precision 28, "
+                          "rounded half-even, rather than the exact Fraction; the strict comparisons and the other guard operands "
+                          "are unchanged; the Matrix at b25dba1a uses Fraction, so M26 is the historical behaviour"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -328,7 +335,12 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              # freeze fixtures (B18, B19, B22, B24, I21, I22, I23, I24, I27, I28, I30, I31) and B28. The measured kill set reads
              # T24 (I21, I24, I27, I30), T32 (the four floors' 60-place values), T34 (the crossings and the IO footprint) and points
              # (B18, B19, B22, B24, B28). T21 also fails and is outside KILL_CHECKS, as under M5, M6 and M24; T22 is unchanged.
-             "M25": ["T24", "T32", "T34", "points"]}
+             "M25": ["T24", "T32", "T34", "points"],
+             # M26 (D112): measured under the mutant (calcite #10253, gate order); not a gate name. Its 7 label flips are the six freeze
+             # fixtures (B25, B26, I32, I33, I34, I35) and I42, which the gate does not name: I42's sum_hi equals 3 x lightest_lo exactly,
+             # an equality control like B26, I33 and I35. The measured kill set reads T23 (the six freeze fixtures), T28 (I34, I35, I42,
+             # and the M34 control's line for I34) and points (B25, B26). T21, T24 and T34 measure nothing new.
+             "M26": ["T23", "T28", "points"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes. T6 joined at D91 with M10:
 # no mutant before M10 changes a guard, so no kill set before D91 changes. T16 joined at D95 with M16: no mutant before M16
@@ -343,7 +355,8 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
 # the straddles it moves, and the straddle switch is off outside an M23 run. M24 (D110) adds no check either: its measured kill
 # set reads checks that KILL_CHECKS already holds, and the IO corner switch is off outside an M24 run. M25 (D111) adds no check
 # either: T24, T32, T34 and points already read the floors and the points it moves, and the literal switch is off outside an
-# M25 run.
+# M25 run. M26 (D112) adds no check either: T23, T28 and points already read the six guard fixtures and I42 that it moves, and the
+# decimal switch is off outside an M26 run.
 KILL_CHECKS = ("constants", "rule_b", "T6", "T16", "T31", "T31_partition", "T31_handoff", "T32", "T33", "points", "rows",
                "T34", "T28", "T17", "T24", "T22", "T14", "T23")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -704,6 +717,18 @@ def _rule2_box_reject(reason):
     return "FAIL_OSC"
 
 
+def three_x(lightest):
+    """3 x lightest mass: the threshold of each 3x guard and of the interval endpoint max(sum_lo, 3 x lightest). Exact (a
+    Fraction) unless the M26 switch is on (D112); then it is the gate's historical Decimal product, 3 times the exact decimal of
+    lightest at context precision 28 rounded half-even, read back as a Fraction."""
+    if not _DECIMAL_3X.get():
+        return 3 * lightest
+    with localcontext() as ctx:
+        ctx.prec = 28
+        ctx.rounding = ROUND_HALF_EVEN
+        return Fraction(3 * Decimal(exact_decimal(Fraction(lightest))))
+
+
 def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gate", central_closed=False, box=True):
     """Gate rules.evaluation_order, steps 1 to 8, for one sum.
 
@@ -735,7 +760,7 @@ def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gat
         s = checked_input("sum", s)
     if lightest is not None:
         lightest = checked_input("lightest", lightest)
-    if lightest is not None and sign_diff(s, 3 * lightest) < 0:
+    if lightest is not None and sign_diff(s, three_x(lightest)) < 0:
         raise ValueError("3x guard: sum below 3 x lightest")
     if lightest is None:
         c = box_sign(s, box_edge(ordering, "min", ZERO))          # floor_box3 = S_min(0)
@@ -1133,10 +1158,10 @@ def classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest, th, compare
         lightest = checked_input("lightest", lightest)
     if sum_lo > sum_hi:
         raise ValueError("sum_lo above sum_hi")
-    if lightest is not None and sum_hi < 3 * lightest:
+    if lightest is not None and sum_hi < three_x(lightest):
         raise ValueError("3x guard on lightest")
     if _INTERVAL_BOXFREE.get() and lightest is not None:   # M18 (D100): no fixed-lightest box-range checks, box-free endpoints
-        lo_label = label(max(sum_lo, 3 * lightest), ordering, lightest, th, cosmology, contact=contact, box=False)
+        lo_label = label(max(sum_lo, three_x(lightest)), ordering, lightest, th, cosmology, contact=contact, box=False)
         if not compare_ends:
             return lo_label
         if label(sum_hi, ordering, lightest, th, cosmology, contact=contact, box=False) != lo_label:
@@ -1176,7 +1201,7 @@ def corner_consensus(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_
     labels = set()
     for s in (sum_lo, sum_hi):
         for m in (lightest_lo, lightest_hi):
-            if sign_diff(s, 3 * m) < 0:
+            if sign_diff(s, three_x(m)) < 0:
                 continue   # an infeasible corner (sum below 3 x lightest) is skipped, not raised
             labels.add(label(s, ordering, m, th, cosmology, contact=contact, box=False))
     if not labels:
@@ -1212,7 +1237,7 @@ def classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi
     if sum_lo > sum_hi:
         raise ValueError("sum_lo above sum_hi")
     guard_x = lightest_lo if guard_bound == "lo" else lightest_hi
-    if sum_hi < 3 * guard_x:
+    if sum_hi < three_x(guard_x):
         raise ValueError("3x guard on lightest_%s" % guard_bound)
     if lightest_lo == lightest_hi:
         if th is None:
@@ -2230,9 +2255,11 @@ def run_checks(gate28, gate29, mutant=None):
     straddle_token = _STRADDLE_INBOX.set(kind == "straddle_inbox")   # M23 (D109): a straddle takes its in-box endpoint, M23 run only
     io_corner_token = _IO_CORNER_SWAP.set(kind == "io_corners")   # M24 (D110): the IO box corners are exchanged, M24 run only
     sum_literal_token = _SUM_LITERAL.set(kind == "sum_literal")   # M25 (D111): the sum-only floors are literals, M25 run only
+    decimal_3x_token = _DECIMAL_3X.set(kind == "decimal_3x")   # M26 (D112): the 3x thresholds are Decimal products, M26 run only
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _DECIMAL_3X.reset(decimal_3x_token)
         _SUM_LITERAL.reset(sum_literal_token)
         _IO_CORNER_SWAP.reset(io_corner_token)
         _STRADDLE_INBOX.reset(straddle_token)
@@ -2358,6 +2385,8 @@ def _run_checks(gate28, gate29, mutant=None):
             pass                                # M24 (D110): box_edge reads the IO corner switch, which run_checks sets
         elif kind == "sum_literal":
             pass                                # M25 (D111): floor_sign and floor_enclosure read the literal switch, which run_checks sets
+        elif kind == "decimal_3x":
+            pass                                # M26 (D112): three_x reads the decimal switch, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -2449,7 +2478,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D111",
+        "decision": "D112",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -2477,7 +2506,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M26-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M30, M33, M38, M39 and M42 are "
+        "open_in_slice_1": ["M27-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M26, M30, M33, M38, M39 and M42 are "
                             "registered)"],
     }
 

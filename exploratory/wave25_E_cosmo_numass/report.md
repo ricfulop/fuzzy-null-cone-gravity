@@ -1864,3 +1864,39 @@ calcite's review of M25.
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (312 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1
 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, fifty-first commit (E-cosmo D112)
+
+Calcite closed D111 at 708b931b (#10253) and proceeded to M26 alone, in gate order. This commit records M26 and nothing else.
+
+- **Mutant.** M26 (decimal_3x) changes every 3x threshold, 3 x lightest. The switch _DECIMAL_3X is set by run_checks for the M26
+  run only, and three_x reads it: under the switch it is 3 times the exact decimal of lightest at context precision 28, rounded
+  half-even, read back as a Fraction. The uses are the label guard, the fixed-lightest interval guard and its endpoint
+  max(sum_lo, 3 x lightest), the joint guard, and the corner consensus skip. The strict comparisons and the other guard operands
+  are unchanged. The Matrix at b25dba1a reads Fraction, so M26 is the historical behaviour.
+- **Scope.** The threshold is global over its five sites. The M29 window check of T23 reads the gate's exact fixture values and
+  does not call three_x. The fixed-mass edges, the sum-only floors and floor_truncation are unchanged. No check is added.
+- **Kill roster.** KILLED_BY["M26"] is T23, T28 and points. KILL_CHECKS is unchanged. T21, T24 and T34 measure nothing new.
+- **Measured set.** 7 label flips. The six freeze fixtures (B25, B26, I32, I33, I34, I35) and I42, which the gate does not name.
+  T23 reads the six freeze fixtures; T28 reads I34, I35 and I42, and the M34 control's line for I34; points reads B25 and B26.
+- **Record.** The blocks that move are joints (the labels of I34, I35 and I42) and t23 (the labels of the six freeze fixtures). The base run's blocks are
+  unchanged, and the base failure list is T34_gap_claim alone. T31_handoff still measures M5 and M24, and T31_partition still
+  measures M1, M2, M4, M8, M15, M19, M20 and M21.
+- **Scope questions for calcite.** (a) The threshold is global over its five sites, so the interval endpoint and the corner
+  consensus skip read the Decimal product too. (b) I42 flips beyond the gate's list, as B28 did under M25; the kill set follows the
+  measured flips. (c) The M29 window check stays exact.
+- **Unchanged.** design_gate_v2_9.json (sha256 b0451d7e6d19b637c3ad623e7aff8e8bd3e7d59be6cafd5bc76bf18dcabbb730);
+  design_gate_v2_8.json; the handoff block; and every other mutant's record.
+
+Results sha256 56ed7279b003723f2b0ac53e321b905a59ee5ced78960c6a0f112f279405b127 (was
+47674d17af019ada73a56aabfe44cab78d7c22d0477f811920a3468a3043f3d6). The suite's fresh-build test reproduces the file byte for byte.
+
+Tests. 319 passed under -W error with 0 skipped, against 312 at D111: six M26 tests (the switch, the threshold, the seven labels,
+the kill set and gate, T21, T24, T34 and the edges, and the record blocks) and one parametrized kill-table case.
+
+Still open in this slice: M27 to M29, M31, M32, M34 to M37, M40 and M41, and the gate-owner scope rulings for them. M27 waits for
+calcite's review of M26.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (319 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1
+python3 -I -B reproduce_v2.py.
