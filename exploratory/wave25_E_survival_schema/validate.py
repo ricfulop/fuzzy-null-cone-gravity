@@ -743,22 +743,34 @@ def _looks_like_bhsr_mode_rows(
     if not isinstance(value, dict):
         return False
 
-    direct_keys = {str(key).lower().replace("-", "_") for key in value}
+    norm_items = [
+        (str(key).lower().replace("-", "_"), child)
+        for key, child in value.items()
+    ]
+    direct_keys = {key for key, _ in norm_items}
     row_keys = set(inherited_keys) | direct_keys
     has_field_key = bool(row_keys.intersection(field_keys))
     if has_field_key and descend_nested_dicts:
         row_keys.update(dict_field_keys(value))
-    # `masses` and `couplings` are common wrapper names but are not themselves
-    # field aliases. Inspect them only as a paired, same-row structure so a
-    # parent such as axiverse_subcorridors cannot pool fields across siblings.
+    # `mass`/`masses` and `coupling`/`couplings` are wrapper names, not all of
+    # which are field aliases. Inspect them only as a paired, same-row structure
+    # so a parent such as axiverse_subcorridors cannot pool fields across siblings.
+    mass_wrappers = [
+        child
+        for key, child in norm_items
+        if key in {"mass", "masses"} and isinstance(child, (dict, list))
+    ]
+    coupling_wrappers = [
+        child
+        for key, child in norm_items
+        if key in {"coupling", "couplings"} and isinstance(child, (dict, list))
+    ]
     has_paired_wrappers = (
-        descend_nested_dicts
-        and isinstance(value.get("masses"), (dict, list))
-        and isinstance(value.get("couplings"), (dict, list))
+        descend_nested_dicts and bool(mass_wrappers) and bool(coupling_wrappers)
     )
     if has_paired_wrappers:
-        row_keys.update(nested_container_keys(value["masses"]))
-        row_keys.update(nested_container_keys(value["couplings"]))
+        for wrapper in (*mass_wrappers, *coupling_wrappers):
+            row_keys.update(nested_container_keys(wrapper))
     has_mass = bool(row_keys.intersection(mass_keys))
     has_coupling = bool(row_keys.intersection(coupling_keys))
     strong_mass = bool(row_keys.intersection(strong_mass_keys))

@@ -1889,6 +1889,73 @@ def test_surviving_aggregate_rejects_unreplayed_bhsr_mode_shapes(field: str, pay
 
 
 @pytest.mark.parametrize(
+    "row",
+    [
+        {
+            "masses": {"mass_eV": "6.5e-13"},
+            "coupling": {"f_pert_GeV": "1e16"},
+        },
+        {
+            "mass": {"m_eV": "6.5e-13"},
+            "couplings": {"f_a_GeV": "1e16"},
+        },
+        {
+            "Masses": {"mass_eV": "6.5e-13"},
+            "COUPLINGS": {"f_pert_GeV": "1e16"},
+        },
+        {
+            "Masses": {"mass_eV": "6.5e-13"},
+            "Couplings": {"f_pert_GeV": "1e16"},
+            "masses": {},
+            "couplings": {},
+        },
+        {
+            "masses": {},
+            "couplings": {},
+            "MASSES": [{"m_eV": "6.5e-13"}],
+            "COUPLINGS": [{"f_a_GeV": "1e16"}],
+        },
+        {
+            "mass": [{"mass_eV": "6.5e-13"}],
+            "coupling": [{"f_pert_GeV": "1e16"}],
+        },
+    ],
+    ids=[
+        "plural-mass-singular-coupling",
+        "singular-mass-plural-coupling",
+        "mixed-case-dict-wrappers",
+        "populated-before-empty-aliases",
+        "empty-before-populated-aliases",
+        "singular-list-wrappers",
+    ],
+)
+def test_same_row_mass_and_coupling_wrappers_are_scanned(row: dict) -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"]["payload"] = {"records": [row]}
+    document["candidate"]["parameter_set_sha256"] = _parameter_digest(
+        document["candidate"]["parameters"]
+    )
+    with pytest.raises(ValueError, match="survives_day0 aggregate cannot include an unreplayed BHSR mode ledger"):
+        validate_document(document)
+
+
+def test_summary_named_mass_and_coupling_children_are_not_pooled() -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"]["payload"] = {
+        "records": [
+            {
+                "mass_summary": {"mass_eV": "0.05"},
+                "coupling_summary": {"f_pert_GeV": "1e16"},
+            }
+        ]
+    }
+    document["candidate"]["parameter_set_sha256"] = _parameter_digest(
+        document["candidate"]["parameters"]
+    )
+    validate_document(document)
+
+
+@pytest.mark.parametrize(
     ("identifier", "locator", "claim"),
     [
         (
