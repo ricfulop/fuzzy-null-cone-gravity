@@ -71,3 +71,19 @@ def test_strict_json_refuses_overflow_nan_and_duplicates():
     assert strict_json.loads('{"a": [1, 2.5, -3e-7, 1.7976931348623157e308]}') == {"a": [1, 2.5, -3e-7, 1.7976931348623157e308]}
     assert strict_json.loads('[5e-324, 0.0, -0.0e+9999999, 0e5]') == [5e-324, 0.0, 0.0, 0.0]
     assert str(strict_json.loads('[-0.0]')[0]) == "-0.0"
+
+
+def test_strict_json_caps_integer_digits_even_when_the_interpreter_limit_is_off():
+    import sys
+    import pytest
+    import strict_json
+    assert strict_json.loads("[" + "9" * 4300 + "]")[0] == int("9" * 4300)
+    assert strict_json.loads("[-" + "9" * 4300 + "]")[0] == -int("9" * 4300)
+    old = sys.get_int_max_str_digits()
+    sys.set_int_max_str_digits(0)
+    try:
+        for doc in ("[" + "9" * 4301 + "]", '{"a": -' + "1" * 5000 + "}"):
+            with pytest.raises(ValueError, match="longer than 4300 digits"):
+                strict_json.loads(doc)
+    finally:
+        sys.set_int_max_str_digits(old)
