@@ -57,6 +57,7 @@ CHUNK_CPU_S = 300.0
 CHECKPOINT_CPU_S = 960.0
 TAU_LATEST_CPU_S = 1200.0
 LEDGER_CAP_CPU_S = 7200.0
+SWEEP_MARGIN = 1.25  # amendment_5: a sweep is reserved at 1.25 x the largest measured sweep plus the largest tail
 MEM_FACTOR = 2.0
 MEM_ESTIMATE_INITIAL = 1.5e9
 MEM_REFRESH_FACTOR = 1.5
@@ -213,17 +214,34 @@ class Guard:
 
 
 class Ledger:
-    """Process CPU seconds charged across pre-flight, regression and both starts."""
+    """Process CPU seconds charged across pre-flight, regression and both starts (amendment_2).
+
+    Before a sweep starts, its cost is reserved: SWEEP_MARGIN times the largest sweep of the same N measured in
+    this process, plus the largest chunk tail (amendment_5). A size with no measured sweep reserves nothing.
+    """
 
     def __init__(self, cap):
         self.cap = cap
         self.used = 0.0
+        self.sweep_max = {}
+        self.tail_max = 0.0
 
     def add(self, cpu):
         self.used += float(cpu)
 
     def remaining(self):
         return self.cap - self.used
+
+    def record_sweep(self, n, cpu):
+        self.sweep_max[n] = max(self.sweep_max.get(n, 0.0), float(cpu))
+
+    def record_tail(self, cpu):
+        self.tail_max = max(self.tail_max, float(cpu))
+
+    def reserve(self, n):
+        if n not in self.sweep_max:
+            return 0.0
+        return SWEEP_MARGIN * (self.sweep_max[n] + self.tail_max)
 
 
 class Env:
@@ -236,8 +254,21 @@ class Env:
         self.emit = emit or (lambda text: print(text, flush=True))
         self.guard = Guard(read_mem, read_load, sleep)
         self.ledger = Ledger(LEDGER_CAP_CPU_S)
+        self.mark = self.clock()    # the clock reading up to which process CPU has been charged
         self.manifest = {"chunks": []}
         self._models = {}
+
+    def live_cpu(self):
+        """The ledger total with the process CPU since the last charge included."""
+        return self.ledger.used + (self.clock() - self.mark)
+
+    def charge(self):
+        """Charge the process CPU since the last charge, once. Returns the amount charged."""
+        now = self.clock()
+        cpu = now - self.mark
+        self.ledger.add(cpu)
+        self.mark = now
+        return cpu
 
     def model(self, n):
         if n not in self._models:
@@ -393,6 +424,9 @@ def run_chain(spec, env):
     checkpoint = None
     index = 0
     while True:
+        if env.live_cpu() >= env.ledger.cap:
+            status = "BUDGET-STOP"
+            break
         cpu_used = env.clock() - cpu0
         if limit is not None and chain.sweep >= limit:
             break
@@ -406,35 +440,40 @@ def run_chain(spec, env):
         if verdict != "ok":
             status = verdict
             break
-        if env.ledger.remaining() <= 0:
-            status = "BUDGET-STOP"
-            break
+        cpu_used = env.clock() - cpu0          # read again: the gates spend CPU too (basalt #9123, R3)
         stop = next_stop(cpu_used, budget)
         chunk_rows, chunk_side, chunk_ids = [], [], []
-        chunk_cpu0 = env.clock()
+        now = env.clock()
+        chunk_cpu0 = now
         hit_ledger_cap = False
         while True:
-            used = env.clock() - cpu0
+            used = now - cpu0
             if used >= stop:
                 break
             if budget is not None and used >= budget:
                 break
             if limit is not None and chain.sweep >= limit:
                 break
-            if env.ledger.used + (env.clock() - chunk_cpu0) >= env.ledger.cap:
+            # Refuse the sweep when the ledger, with the uncharged CPU and the reserve for this sweep and its
+            # chunk tail, would reach the cap (amendment_5; basalt #9123, R1).
+            if env.ledger.used + (now - env.mark) + env.ledger.reserve(spec["n"]) >= env.ledger.cap:
                 hit_ledger_cap = True
                 break
+            sweep_start = now
             row, side = chain.sweep_once()
+            now = env.clock()
+            env.ledger.record_sweep(spec["n"], now - sweep_start)
             chunk_rows.append(row)
             if side is not None:
                 chunk_ids.append(side[0])
                 chunk_side.append(side[1])
         if not chunk_rows:
-            if limit is None or chain.sweep < limit:
+            if hit_ledger_cap:
                 status = "BUDGET-STOP"
-            break
-        chunk_cpu = env.clock() - chunk_cpu0
-        env.ledger.add(chunk_cpu)
+                break
+            continue                            # the budget or the limit was reached: the checks at the top end the start
+        chunk_cpu = now - chunk_cpu0
+        env.charge()                           # the chunk's sweeps, charged once
         env.guard.record_peak(env.peak())
         rows_arr = np.array(chunk_rows, float)
         side_arr = np.array(chunk_side, complex).reshape(-1, sc.ROW_LENGTH)
@@ -448,6 +487,7 @@ def run_chain(spec, env):
                 "estimate_bytes": env.guard.estimate, "threads": 4, "fields": list(ROW_FIELDS),
                 "spec": {key: spec[key] for key in ("n", "seed", "init", "h0", "sidecar", "cpu_budget", "sweep_limit")}}
         env.write_chunk(spec["name"], index, rows_arr, side_arr, ids_arr, chain.x, meta)
+        tail = env.charge()                    # the chunk's write, charged once
         rows.append(rows_arr)
         side_rows.append(side_arr)
         side_ids.append(ids_arr)
@@ -457,18 +497,24 @@ def run_chain(spec, env):
         env.progress({"stage": spec["name"], "sweeps": chain.sweep, "cpu_s": round(cpu_now, 2),
                       "budget_cpu_s": budget, "chunk_accept": round(accepted, 4), "chunk_failures": failures,
                       "h": round(chain.h, 6), "ledger_cpu_s": round(env.ledger.used, 2)})
+        blocked = None
         if spec["tau_check"] and checkpoint is None and cpu_now >= CHECKPOINT_CPU_S:
             all_rows = np.vstack(rows)
             post_count = len(all_rows) - BURN
             if post_count >= ps.TAU_LOW_ROWS or cpu_now >= TAU_LATEST_CPU_S:
                 checkpoint = tau_checkpoint(all_rows, cpu_now, chain.sweep)
+                tail += env.charge()           # the checkpoint, charged once
                 tau_max = checkpoint["tau_max"]
                 env.progress({"stage": spec["name"], "checkpoint_cpu_s": round(cpu_now, 2),
                               "tau_max": None if tau_max is None else round(tau_max, 4),
                               "tau_star": round(checkpoint["tau_star"], 4), "status": checkpoint["status"]})
                 if checkpoint["status"] in ("BLOCKED-MIXING", "TAU-UNDEFINED"):
-                    status = checkpoint["status"]
-                    break
+                    blocked = checkpoint["status"]
+        env.ledger.record_tail(tail)
+        if blocked is not None:
+            # A checkpoint verdict on this chunk keeps its status, even when the cap also falls inside it (P2-F3).
+            status = blocked
+            break
         if hit_ledger_cap:
             # The cap fell inside this chunk: the partial chunk is kept and the start stops as BUDGET-STOP.
             status = "BUDGET-STOP"
@@ -503,8 +549,9 @@ def preflight_stage(env):
     record = {"verdict": "PREFLIGHT-PASS" if passed else "PREFLIGHT-FAIL", "N5": protocol,
               "seed": pre.SEED, "tolerance": pre.TOLERANCE, "phase_jump_limit": pre.PHASE_JUMP_LIMIT,
               "cpu_seconds": cpu}
+    env.charge()                               # the protocol and anything since the last charge, once
     write_atomic(os.path.join(env.out_dir, "preflight_spark.json"), dump_strict(record, indent=2) + "\n")
-    env.ledger.add(cpu)
+    env.charge()                               # the record's write
     env.progress({"stage": "preflight", "verdict": record["verdict"], "cpu_s": round(cpu, 2)})
     return passed, record
 
@@ -678,7 +725,7 @@ def host_gate(env):
 
 
 AMENDMENTS = ("pilot/amendment_1.json (4e9b647)", "pilot/amendment_2.json", "pilot/amendment_3.json",
-              "pilot/amendment_4.json")
+              "pilot/amendment_4.json", "pilot/amendment_5.json")
 
 
 def main(env=None):

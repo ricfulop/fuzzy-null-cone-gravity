@@ -161,6 +161,165 @@ def test_ledger_counts_and_refuses_overrun():
     assert ledger.remaining() < 0
 
 
+class _Ticker:
+    """A process clock that moves only when a test spends CPU on it."""
+
+    def __init__(self):
+        self.t = 0.0
+
+    def __call__(self):
+        return self.t
+
+    def spend(self, seconds):
+        self.t += seconds
+
+
+def _sweeps_cost(monkeypatch, ticker, cost):
+    """Replace Chain.sweep_once with a sweep that spends `cost` CPU seconds on the ticker."""
+    def sweep_once(self):
+        ticker.spend(cost)
+        self.sweep += 1
+        return [0.0] * len(rp.ROW_FIELDS), None
+
+    monkeypatch.setattr(rp.Chain, "sweep_once", sweep_once)
+
+
+def _ticked_env(out, ticker, read_mem=lambda: 1e12, read_load=lambda: 1.0):
+    return rp.Env(out, clock=ticker, sleep=lambda seconds: None, read_mem=read_mem, read_load=read_load,
+                  peak=lambda: 1e8, emit=lambda text: None)
+
+
+def _spec(name, **changes):
+    spec = {"name": name, "n": 5, "seed": 3, "init": "spread", "h0": 0.08, "sidecar": False,
+            "cpu_budget": None, "sweep_limit": None, "tau_check": False}
+    spec.update(changes)
+    return spec
+
+
+def test_reserve_is_per_size_and_includes_the_largest_tail():
+    ledger = rp.Ledger(10.0)
+    assert ledger.reserve(5) == 0.0          # nothing measured yet: the first sweep of a size is not reserved
+    ledger.record_sweep(4, 0.2)
+    ledger.record_sweep(5, 0.4)
+    ledger.record_sweep(5, 0.3)              # the largest measured sweep is kept
+    ledger.record_tail(0.1)
+    assert ledger.reserve(5) == pytest.approx(rp.SWEEP_MARGIN * (0.4 + 0.1))
+    assert ledger.reserve(4) == pytest.approx(rp.SWEEP_MARGIN * (0.2 + 0.1))
+    assert ledger.reserve(3) == 0.0
+
+
+def test_a_sweep_whose_cost_would_cross_the_cap_is_not_started(monkeypatch):
+    # basalt #9123, R1: with a cap of 1.0 and 0.60 CPU s per sweep the old check ended at 1.20
+    ticker = _Ticker()
+    _sweeps_cost(monkeypatch, ticker, 0.6)
+    env = _ticked_env(fresh_dir("reserve_cap"), ticker)
+    env.ledger = rp.Ledger(1.0)
+    result = rp.run_chain(_spec("reserve_cap"), env)
+    assert result["status"] == "BUDGET-STOP"
+    assert result["sweeps"] == 1
+    assert result["chunks"] == 1
+    assert env.ledger.used <= 1.0
+
+
+def test_a_start_that_cannot_finish_its_sweeps_under_the_cap_is_budget_stop(monkeypatch):
+    # basalt #9123, R2c: a sweep_limit of 2 at a cap of 1.0 returned COMPLETE with 1.20 on the ledger
+    ticker = _Ticker()
+    _sweeps_cost(monkeypatch, ticker, 0.6)
+    env = _ticked_env(fresh_dir("limit_cap"), ticker)
+    env.ledger = rp.Ledger(1.0)
+    result = rp.run_chain(_spec("limit_cap", sweep_limit=2), env)
+    assert result["status"] == "BUDGET-STOP"
+    assert env.ledger.used <= 1.0
+
+
+def test_a_budget_equal_to_the_cap_does_not_overshoot_it(monkeypatch):
+    # basalt #9123, R2a: a budget of 1.0 with a cap of 1.0 returned COMPLETE with 1.20 on the ledger
+    ticker = _Ticker()
+    _sweeps_cost(monkeypatch, ticker, 0.6)
+    env = _ticked_env(fresh_dir("budget_cap"), ticker)
+    env.ledger = rp.Ledger(1.0)
+    result = rp.run_chain(_spec("budget_cap", cpu_budget=1.0), env)
+    assert result["status"] == "BUDGET-STOP"
+    assert env.ledger.used <= 1.0
+
+
+def test_a_load_back_off_does_not_let_the_ledger_pass_the_cap(monkeypatch):
+    # basalt #9123, R2b: a cap of 310 with 160 CPU s per sweep ended at 320 when the next load reading backed off
+    ticker = _Ticker()
+    _sweeps_cost(monkeypatch, ticker, 160.0)
+    loads = iter([1.0])
+    env = _ticked_env(fresh_dir("load_cap"), ticker, read_load=lambda: next(loads, 20.0))
+    env.ledger = rp.Ledger(310.0)
+    result = rp.run_chain(_spec("load_cap"), env)
+    assert result["status"] == "BUDGET-STOP"
+    assert env.ledger.used <= 310.0
+
+
+def test_guards_that_spend_cpu_do_not_turn_a_finished_start_into_budget_stop(monkeypatch):
+    # basalt #9123, R3: cpu_used was read before the gates, so a gate that spent CPU at the budget gave BUDGET-STOP
+    ticker = _Ticker()
+    _sweeps_cost(monkeypatch, ticker, 299.99)
+    gates = {"memory": 0}
+
+    def memory_gate():
+        gates["memory"] += 1
+        if gates["memory"] > 1:              # every gate reading after the first spends 0.03 CPU s
+            ticker.spend(0.03)
+        return 1e12
+
+    env = _ticked_env(fresh_dir("stale_cpu"), ticker, read_mem=memory_gate)
+    result = rp.run_chain(_spec("stale_cpu", cpu_budget=600.0), env)
+    assert result["status"] == "COMPLETE"
+    assert result["chunks"] == 1
+    assert result["cpu_s"] >= 600.0
+
+
+def test_every_cpu_second_of_a_chain_is_charged_exactly_once(monkeypatch):
+    # basalt #9123, R4: the load gate, the chunk write and the checkpoint sat outside the ledger
+    ticker = _Ticker()
+    _sweeps_cost(monkeypatch, ticker, 0.5)
+
+    def load_gate():
+        ticker.spend(0.1)
+        return 1.0
+
+    env = _ticked_env(fresh_dir("charged_once"), ticker, read_load=load_gate)
+    write = env.write_chunk
+
+    def slow_write(*args, **kwargs):
+        ticker.spend(0.25)
+        return write(*args, **kwargs)
+
+    env.write_chunk = slow_write
+    result = rp.run_chain(_spec("charged_once", cpu_budget=3.0), env)
+    assert result["status"] == "COMPLETE"
+    env.charge()
+    assert env.ledger.used == pytest.approx(ticker.t)
+    assert env.ledger.used == pytest.approx(0.1 + 3.0 + 0.25)
+
+
+def test_the_preflight_protocol_and_its_record_are_charged(monkeypatch):
+    ticker = _Ticker()
+
+    def protocol(n, rng):
+        ticker.spend(3.0)
+        return {"all_pass": True, "negative_control_fails_on_every_config": True}
+
+    real_write = rp.write_atomic
+
+    def slow_write(path, text):
+        ticker.spend(0.5)
+        return real_write(path, text)
+
+    monkeypatch.setattr(rp.pre, "run_protocol", protocol)
+    monkeypatch.setattr(rp, "write_atomic", slow_write)
+    env = _ticked_env(fresh_dir("preflight_charge"), ticker)
+    passed, record = rp.preflight_stage(env)
+    assert passed is True
+    assert record["verdict"] == "PREFLIGHT-PASS"
+    assert env.ledger.used == pytest.approx(3.5)
+
+
 # ----------------------------------------------------------------- strict JSON, chunks and manifest
 
 def test_dump_strict_refuses_nan_and_writes_complex_pairs():

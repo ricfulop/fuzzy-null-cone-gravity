@@ -1,0 +1,63 @@
+{
+  "amendment": 5,
+  "lane": "wave25_D_su5_readiness/pilot",
+  "amends": "The ledger and budget path of run_pilot.py only. design_gate.json (bedd0ae) and amendments 1 to 4 are unchanged.",
+  "status": "PROPOSED, committed before any N = 5 sweep or launch. Interpretations L-I1 to L-I4 await Director ratification and are not yet in design_gate_errata.json.",
+  "reason": "Basalt's audit of the pilot at 4ff9d8ef (board #9123) reproduced a one-sweep overshoot of the ledger cap, three companion defects in the budget path of run_chain, and CPU that the per-start budget counted but the ledger did not. This amendment records the fix. No frozen threshold, budget, seed, label, precedence or tolerance changes.",
+  "defects": [
+    {
+      "id": "L1",
+      "where": "run_pilot.py, run_chain sweep loop; Ledger.reserve",
+      "found": "The check before each sweep compared the ledger with the cap but not with the cost of the sweep it admitted. With a cap of 1.0 and 0.60 CPU s per sweep, the ledger ended at 1.20.",
+      "fix": "A sweep starts only when the ledger, with the uncharged CPU and Ledger.reserve(N), stays below the cap. Ledger.reserve(N) is SWEEP_MARGIN (1.25) times the largest sweep of size N measured in this process, plus the largest chunk tail. A size with no measured sweep reserves nothing.",
+      "tests": ["test_a_sweep_whose_cost_would_cross_the_cap_is_not_started", "test_reserve_is_per_size_and_includes_the_largest_tail"]
+    },
+    {
+      "id": "L2",
+      "where": "run_pilot.py, run_chain order of checks",
+      "found": "A start that had completed its sweep_limit or its budget could finish with the ledger past the cap: a sweep_limit of 2 at a cap of 1.0 returned COMPLETE with 1.20. A load back-off that came before the ledger check could also leave the ledger past the cap: a cap of 310 ended at 320.",
+      "fix": "The hard check (ledger with uncharged CPU at or above the cap) comes first, then the sweep limit and the budget, then the memory and load gates, then the reserve check before each sweep.",
+      "tests": ["test_a_start_that_cannot_finish_its_sweeps_under_the_cap_is_budget_stop", "test_a_budget_equal_to_the_cap_does_not_overshoot_it", "test_a_load_back_off_does_not_let_the_ledger_pass_the_cap"]
+    },
+    {
+      "id": "L3",
+      "where": "run_pilot.py, run_chain cpu_used",
+      "found": "cpu_used was read before the gates. A gate that spent CPU could leave a start at its budget reported as BUDGET-STOP with no chunk written.",
+      "fix": "cpu_used and the stop point are read again after the gates. A start that reaches its budget with no chunk to write is COMPLETE.",
+      "tests": ["test_guards_that_spend_cpu_do_not_turn_a_finished_start_into_budget_stop"]
+    },
+    {
+      "id": "L4",
+      "where": "run_pilot.py, run_chain and preflight_stage; Env.charge",
+      "found": "The chunk write, the tau checkpoint, the gates between chunks and the pre-flight record write were outside the ledger. The per-start budget counted them, so the ledger was below the process CPU that the frozen text names (25 of 495 CPU s in basalt's fake-clock run).",
+      "fix": "Env.charge() charges the process CPU since the previous charge exactly once. The charge points are the pre-flight protocol and its record write, each chunk's sweeps, the chunk's write and the checkpoint. The windows are contiguous, so no CPU is left uncharged and none is counted twice.",
+      "tests": ["test_every_cpu_second_of_a_chain_is_charged_exactly_once", "test_the_preflight_protocol_and_its_record_are_charged"]
+    }
+  ],
+  "interpretations_for_director_approval": [
+    {
+      "id": "L-I1",
+      "what": "The cap is reached when the ledger, with uncharged CPU and the reserve for the next sweep, reaches it. A start can therefore stop up to one reserved sweep before the cap. The run is INCOMPLETE in either case, as the frozen ledger rule says."
+    },
+    {
+      "id": "L-I2",
+      "what": "SWEEP_MARGIN = 1.25 times the largest measured sweep of the same N, plus the largest chunk tail. The frozen text gives no margin. A sweep longer than any measured so far can still exceed the reserve by up to the margin."
+    },
+    {
+      "id": "L-I3",
+      "what": "The first sweep of each N in a process is not reserved, because nothing has been measured yet. These are the first sweep of N = 4 (regression) and of N = 5 (spread). Both come at a ledger total far below the cap: the pre-flight and the regression run first, and the cap of 7200 leaves 2400 CPU s above the two starts' budgets for them. The first sweep of near_commuting is reserved from the measurements of spread."
+    },
+    {
+      "id": "L-I4",
+      "what": "CPU after the last charge point, the analysis and the results writing, is not charged. The frozen ledger covers pre-flight, regression and both starts only."
+    }
+  ],
+  "unchanged": [
+    "Every frozen threshold, budget, seed, label, precedence and tolerance in design_gate.json (bedd0ae), amendment_1.json, amendment_2.json, amendment_3.json and amendment_4.json",
+    "The sampler mechanics: Chain.sweep_once and the exact radial refresh",
+    "The per-start budget. As before, a sweep that starts below the budget can end up to one sweep past it. This is not a ledger item and is left to the owner (open)."
+  ],
+  "ratification_binding": "test_su5_readiness.py test_pilot_interpretations_are_ratified_one_for_one_with_the_amendments scans amendments 3 and 4 only. When the Director rules on L-I1 to L-I4, the errata block and that test must add this file.",
+  "verification": "Run from the lane root and from the pilot folder with PYTHONDONTWRITEBYTECODE=1 and pytest -p no:cacheprovider -W error. Each defect lists the tests that cover it. The counts are in the commit message.",
+  "launch": "HOLD. This amendment runs no SU(5) sweep, no Spark submission and no GPU job."
+}
