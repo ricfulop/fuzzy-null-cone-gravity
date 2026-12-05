@@ -1760,6 +1760,29 @@ def test_decisive_aggregate_recomputes_candidate_parameter_digest() -> None:
             },
         ),
         (
+            "axion_data",
+            {
+                "records": [
+                    {
+                        "species": "neutrino",
+                        "mass_eV": "6.5e-13",
+                        "coupling_GeV": "1e16",
+                    }
+                ]
+            },
+        ),
+        (
+            "payload",
+            {
+                "records": [
+                    {
+                        "masses": {"m_eV": "6.5e-13"},
+                        "couplings": {"f_a_GeV": "1e16"},
+                    }
+                ]
+            },
+        ),
+        (
             "neutrino_fit",
             {
                 "records": [
@@ -1838,7 +1861,8 @@ def test_decisive_aggregate_recomputes_candidate_parameter_digest() -> None:
     ids=[
         "singleton-row", "mixed-rows", "fa-alias", "dict-of-dicts", "neutral-axions",
         "singleton-neutral-axions", "neutral-nested-record", "ma-fa-alias", "ledger-columns",
-        "single-mode-list", "mode-id-record", "strong-axion-fields-ignore-species-label",
+        "single-mode-list", "mode-id-record", "species-does-not-mask-axion-context",
+        "nested-plural-wrapper", "strong-axion-fields-ignore-species-label",
         "ledger-path-string", "ma-gev-fa-alias", "plural-columnar-alias", "split-tau-instanton-row",
         "split-tau-instanton-parent", "named-mode-dicts", "parent-child-row",
         "split-nested-fields", "log10-fields", "columnar-fields", "tau-instanton",

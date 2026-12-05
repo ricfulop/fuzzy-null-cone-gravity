@@ -703,7 +703,6 @@ def _looks_like_bhsr_mode_rows(
     coupling_keys = _BHSR_COUPLING_KEYS
     strong_mass_keys = _BHSR_STRONG_MASS_KEYS
     strong_coupling_keys = _BHSR_STRONG_COUPLING_KEYS
-    field_keys = mass_keys | coupling_keys | _BHSR_TAU_KEYS
 
     def dict_field_keys(node: Any) -> set[str]:
         if not isinstance(node, dict):
@@ -732,8 +731,7 @@ def _looks_like_bhsr_mode_rows(
 
     direct_keys = {str(key).lower().replace("-", "_") for key in value}
     row_keys = set(inherited_keys) | direct_keys
-    has_field_key = bool(row_keys.intersection(field_keys))
-    if has_field_key and descend_nested_dicts:
+    if descend_nested_dicts:
         row_keys.update(dict_field_keys(value))
     has_mass = bool(row_keys.intersection(mass_keys))
     has_coupling = bool(row_keys.intersection(coupling_keys))
