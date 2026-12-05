@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "track": "Wave 25 D phase-moment certificate",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "link": 2,
+  "scope": "Exact downstream interval for the real first Pfaffian-phase moment from simultaneous bounds. Synthetic controls only. No Monte Carlo or production data.",
+  "row_fields": [
+    "mass_lower",
+    "mass_upper",
+    "cosine_lower",
+    "cosine_upper"
+  ],
+  "input_contract": [
+    "Nonempty array of rational rows; each rational is encoded as an integer or rational string.",
+    "Absolute masses share an arbitrary common positive scale. Independent boxes encode simultaneous bounds; shared constraints may tighten them.",
+    "Include the full partition, including a catch-all row for any omitted mass with cosine support [-1,1].",
+    "Each mass interval satisfies 0 <= lower <= upper and the sum of mass lower bounds is positive.",
+    "Each cosine interval is a certified enclosure of the corresponding conditional real phase moment, contained in [-1,1]."
+  ],
+  "decision_rule": "Strictly positive lower endpoint gives POSITIVE; strictly negative upper endpoint gives NEGATIVE; all other cases give UNRESOLVED.",
+  "acceptance": [
+    "Reproduce each frozen exact interval and verdict.",
+    "Match a Cartesian endpoint oracle on 128 deterministic synthetic cases with at most 6 bins.",
+    "Reject invalid bounds and JSON extensions, and detect tampering of each serialized headline field.",
+    "Method credit only. A real IKKT claim needs audited simultaneous estimates with full support and phase convention."
+  ],
+  "frozen_cases": [
+    {
+      "id": "robust_positive",
+      "bins": [
+        [
+          1,
+          2,
+          -1,
+          "-1/2"
+        ],
+        [
+          2,
+          3,
+          0,
+          "1/2"
+        ],
+        [
+          8,
+          9,
+          "1/2",
+          1
+        ]
+      ],
+      "expected": {
+        "lower": "2/13",
+        "upper": "19/24",
+        "verdict": "POSITIVE"
+      }
+    },
+    {
+      "id": "robust_negative",
+      "bins": [
+        [
+          1,
+          2,
+          "1/2",
+          1
+        ],
+        [
+          2,
+          3,
+          "-1/2",
+          0
+        ],
+        [
+          8,
+          9,
+          -1,
+          "-1/2"
+        ]
+      ],
+      "expected": {
+        "lower": "-19/24",
+        "upper": "-2/13",
+        "verdict": "NEGATIVE"
+      }
+    },
+    {
+      "id": "near_cancellation",
+      "bins": [
+        [
+          999,
+          1001,
+          -1,
+          -1
+        ],
+        [
+          1000,
+          1002,
+          1,
+          1
+        ]
+      ],
+      "expected": {
+        "lower": "-1/2001",
+        "upper": "1/667",
+        "verdict": "UNRESOLVED"
+      }
+    },
+    {
+      "id": "omitted_mass",
+      "bins": [
+        [
+          1,
+          2,
+          -1,
+          "-1/2"
+        ],
+        [
+          2,
+          3,
+          0,
+          "1/2"
+        ],
+        [
+          8,
+          9,
+          "1/2",
+          1
+        ],
+        [
+          0,
+          2,
+          -1,
+          1
+        ]
+      ],
+      "expected": {
+        "lower": "0",
+        "upper": "23/28",
+        "verdict": "UNRESOLVED"
+      }
+    }
+  ]
+}
