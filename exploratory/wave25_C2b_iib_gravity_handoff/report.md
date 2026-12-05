@@ -8,9 +8,11 @@ The published single-term screen is applied only to one matched attractive spin-
 
 Four frozen controls all reached their expected dispositions: one synthetic matched single term classified into the published exclusion window; geometry-only and unresolved inputs returned `TEMPLATE_CHECK_REQUIRED`; and a weak or sign-indefinite coupling returned `NO_EXCLUSION_FROM_THIS_RULE`. The positive control's synthetic mass interval $[4.0,4.8]$ meV maps to $[41.1098,49.3317]$ $\mu$m. It is a software control, not a compactification prediction or physical exclusion.
 
+After @calcite's adverse review (#264), the adapter now rejects a null/blank candidate identifier and rejects `true` as schema version 1 (`INVALID`). Omission evidence must identify nonempty torque channels, a response-fit ID, the full measured separation span $[52,3000]$ $\mu$m, and the full fitted Yukawa scan $[5,9000]$ $\mu$m. Evidence limited to the single-term decision window $[38.6,100]$ $\mu$m now returns `TEMPLATE_CHECK_REQUIRED`; an omitted $120$ $\mu$m mode lies outside that decision window but inside the fit scan. This binds the claimed coverage fields to the apparatus scope but does not independently authenticate the supplied evidence IDs or prove the physical bound.
+
 ## Verification and limits
 
-`pytest -p no:cacheprovider -W error` passed **22 tests, 0 failures, 0 skips, 0 warnings**, including 10 mutation cases for missing provenance, unresolved forces, tower inputs and overlap fields; RFC-8259 duplicate/nonfinite rejection; and leaf-by-leaf handoff tamper rejection. The JSON handoff replays from the committed gate.
+`pytest -p no:cacheprovider -W error` passed **28 tests, 0 failures, 0 skips, 0 warnings**, including 13 fail-closed mutations for missing provenance, unresolved forces, tower inputs, incomplete apparatus coverage and overlap fields; direct tests for all 3 adverse review cases; RFC-8259 duplicate/nonfinite rejection; and leaf-by-leaf handoff tamper rejection. The JSON handoff replays from the committed gate.
 
 No stabilized fibered-IIB candidate was evaluated, no experimental likelihood was replayed, no prospective tests were added, and no vacuum-level Gate 5 credit is assigned. No Lean formalization or plots are part of this schema-only unit. No run was launched; remote spend is $0. The artifact mirror is byte-identical to the tracked source folder.
 
