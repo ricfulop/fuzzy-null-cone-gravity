@@ -643,34 +643,51 @@ def _direct_bhsr_exclusion_witnesses(
 def _looks_like_bhsr_mode_rows(value: Any) -> bool:
     if not isinstance(value, list) or len(value) < 2:
         return False
-    mass_keys = {"m_a_eV", "mass_eV"}
-    coupling_keys = {"f_pert_GeV", "fpert_GeV"}
-    return all(
-        isinstance(row, dict)
-        and bool(mass_keys.intersection(row))
-        and bool(coupling_keys.intersection(row))
+    row_keys = {
+        key
         for row in value
-    )
+        if isinstance(row, dict)
+        for key in row
+    }
+    mass_keys = {
+        "m_a_eV", "mass_eV", "mass", "m_a_lo_eV", "m_a_hi_eV",
+        "m_a_lower_eV", "m_a_upper_eV", "mass_lo_eV", "mass_hi_eV",
+        "mass_lower_eV", "mass_upper_eV", "m_a_eV_interval", "mass_eV_interval",
+        "m_a_interval_eV", "m_a_range_eV", "m_a_bounds_eV", "mass_interval_eV",
+        "mass_range_eV", "mass_bounds_eV",
+    }
+    coupling_keys = {
+        "f_pert_GeV", "fpert_GeV", "f_a_GeV", "f_a_lo_GeV", "f_a_hi_GeV",
+        "f_a_lower_GeV", "f_a_upper_GeV", "f_pert_lo_GeV", "f_pert_hi_GeV",
+        "f_pert_lower_GeV", "f_pert_upper_GeV", "f_a_GeV_interval",
+        "f_pert_GeV_interval", "decay_constant_GeV", "coupling_GeV",
+        "f_a_interval_GeV", "f_a_range_GeV", "f_a_bounds_GeV",
+        "f_pert_interval_GeV", "f_pert_range_GeV", "f_pert_bounds_GeV",
+    }
+    if mass_keys.intersection(row_keys) and coupling_keys.intersection(row_keys):
+        return True
+    return {"tau_a", "instanton_prefactor_GeV"}.issubset(row_keys)
 
 
 def _has_unreplayed_bhsr_mode_ledger(value: Any) -> bool:
     """Find an attached multi-mode BHSR payload that has no registered replay contract."""
-    mode_tokens = ("mode", "spectrum", "ledger")
+    mode_tokens = ("mode", "spectrum", "ledger", "axion")
 
     def visit(node: Any, path: tuple[str, ...]) -> bool:
         bhsr_context = any("bhsr" in part or "axiverse" in part for part in path)
-        named_mode_context = any(token in part for part in path for token in mode_tokens)
+        named_mode_context = any(
+            token in part for part in path for token in mode_tokens
+        )
         if _looks_like_bhsr_mode_rows(node) and (bhsr_context or named_mode_context):
             return True
         if isinstance(node, dict):
             for key, child in node.items():
                 normalized = str(key).lower().replace("-", "_")
-                child_path = path + (normalized,)
                 has_mode_marker = any(token in normalized for token in mode_tokens)
                 has_axiverse_marker = "bhsr" in normalized or "axiverse" in normalized or bhsr_context
                 if has_mode_marker and has_axiverse_marker and isinstance(child, (dict, list)):
                     return True
-                if visit(child, child_path):
+                if visit(child, path + (normalized,)):
                     return True
         elif isinstance(node, list):
             return any(visit(child, path) for child in node)
