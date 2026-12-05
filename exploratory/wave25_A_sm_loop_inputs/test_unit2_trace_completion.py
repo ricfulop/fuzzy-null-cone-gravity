@@ -1,0 +1,182 @@
+"""Wave 25 Lane A, Unit 2, U2-T2b: tests for unit2_trace_completion.py.
+
+The trace terms multiply tr(eps) and vanish for traceless modes, so the TT checks must reproduce the
+port exactly, and zero trace coefficients must reproduce the port for every configuration. The Ward
+checks use pure-gauge gravitons with xi.k2 != 0, which U2-T2 does not test, in the CM frame and in
+two boosted frames where e1.P != 0. On shell the fermion and contact trace terms cancel as a pair,
+so only cF - cC and cG are fixed. The fit gives cF - cC = 0 and cG = 1, and the mutation tests check
+that each broken coefficient is caught.
+
+Run from this folder:
+  python3 -I -B -m pytest -p no:cacheprovider -W error -q test_unit2_trace_completion.py
+"""
+import hashlib
+import json
+import os
+
+import mpmath as mp
+import pytest
+
+import unit2_hgamma_port as hp
+import unit2_trace_completion as tc
+from unit2_photon_control import METRIC, dot
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOL = mp.mpf("1e-30")  # absolute; completed residuals are ~1e-47 at 50 digits
+MUT_MIN = mp.mpf("1e-6")  # a broken coefficient must move a residual at least this far
+PINNED = {  # first 16 hex digits of SHA-256 at HEAD 9d555b3b, checked with shasum -a 256
+    "unit2_hgamma_port.py": "5ad2e09c9ef1a114",
+    "unit2_photon_control.py": "20ccbd6c31dc9656",
+    "unit2_ward_exact.py": "7e4b1bdb215284e8",
+    "unit2_u2t3_gate_amendment_2026-12-04.json": "d93c1950b767198d",
+    "unit2_design_gate.json": "a554642a5cc1336c",
+}
+NEW_FILES = [
+    "unit2_trace_completion.py",
+    "test_unit2_trace_completion.py",
+    "unit2_trace_completion_results.json",
+]
+BANNED = chr(111) + chr(114) + chr(120)  # built at run time, never written literally
+
+
+def _sha16(name):
+    with open(os.path.join(HERE, name), "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()[:16]
+
+
+def _mp_list(v):
+    return [mp.mpf(x) for x in v]
+
+
+def _eta_low():
+    return [[mp.mpf(METRIC[a]) if a == b else mp.mpf(0) for b in range(4)] for a in range(4)]
+
+
+def _worst(configs, coeffs):
+    worst = mp.mpf(0)
+    for kin, e1, eps_up, m in configs:
+        r = tc.ward_residual(tc.amplitude(kin, e1, eps_up, m, coeffs=coeffs), kin, m)
+        worst = max(worst, tc.max_abs(r))
+    return worst
+
+
+def _gauge_configs_by_xi():
+    """Graviton Ward configs grouped by gauge-vector index, so no test relies on loop order."""
+    groups = {i: [] for i in range(len(tc.XI_NONTRANSVERSE))}
+    for kin, m, lam in tc.frames():
+        for e1_upper in (hp.EX, hp.EY):
+            e1 = tc.boost_vec(lam, _mp_list(e1_upper))
+            for i, xi in enumerate(tc.XI_NONTRANSVERSE):
+                eps_up = hp.pure_gauge(kin["k2"], tc.boost_vec(lam, _mp_list(xi)))
+                groups[i].append((kin, e1, eps_up, m))
+    return groups
+
+
+def test_pinned_upstream_files_are_unchanged():
+    for name, digest in PINNED.items():
+        assert _sha16(name) == digest, name
+
+
+def test_tt_modes_reproduce_the_port_exactly():
+    tt = hp.graviton_tt_basis()
+    for kin, m, lam in tc.frames():
+        for e1_upper in (hp.EX, hp.EY):
+            e1 = tc.boost_vec(lam, _mp_list(e1_upper))
+            for mode in ("plus", "cross"):
+                eps_up = tc.boost_tensor(lam, tt[mode])
+                full = tc.amplitude(kin, e1, eps_up, m)
+                port = hp.amplitude(kin, e1, eps_up, m)
+                assert tc.max_abs(full - port) <= mp.mpf("1e-40")
+
+
+def test_zero_trace_coefficients_reproduce_the_port_for_every_configuration():
+    for kin, e1, eps_up, m in tc.graviton_ward_configs() + tc.photon_ward_configs():
+        truncated = tc.amplitude(kin, e1, eps_up, m, coeffs=(0, 0, 0))
+        port = hp.amplitude(kin, e1, eps_up, m)
+        assert tc.max_abs(truncated - port) <= mp.mpf("1e-40")
+
+
+def test_fermion_trace_vertex_formula():
+    q = _mp_list([5, 1, 2, 3])
+    m = mp.mpf(3)
+    got = tc.graviton_vertex(_eta_low(), q, m, kappa=1, c=1)
+    want = (-tc.I / 4) * (-3 * tc.slash(q) + 8 * m * tc.I4)
+    assert tc.max_abs(got - want) <= mp.mpf("1e-40")
+
+
+def test_port_hgg_bracket_is_nonzero_on_trace_mode_and_completed_vertex_annihilates_it():
+    kin, m, _ = tc.frames()[0]  # CM frame of the first point; F_a.F_b = -s for these inputs
+    k1, k2 = kin["k1"], kin["k2"]
+    fa = hp.field_strength(k1, _mp_list(hp.EX))
+    fb = hp.field_strength(hp.neg(hp.vadd(k1, k2)), _mp_list(hp.EX))
+    eta = _eta_low()
+    assert abs(tc.fa_dot_fb(fa, fb)) >= mp.mpf("1e-3")
+    assert abs(hp.hgg_vertex(eta, fa, fb, 1) - tc.I * tc.fa_dot_fb(fa, fb)) <= mp.mpf("1e-40")
+    assert abs(tc.hgg_vertex(eta, fa, fb, 1, c=1)) <= mp.mpf("1e-40")
+
+
+def test_fermion_and_contact_trace_terms_cancel_on_shell():
+    worst_sum, worst_single = tc.fermion_contact_cancellation(
+        tc.graviton_ward_configs() + tc.photon_ward_configs()
+    )
+    assert worst_sum <= TOL
+    assert worst_single >= mp.mpf("1e-3")
+
+
+def test_graviton_ward_closes_for_nontransverse_gauge_modes():
+    cfgs = tc.graviton_ward_configs()
+    assert len(cfgs) == 2 * 3 * 2 * len(tc.XI_NONTRANSVERSE)
+    for kin, _ in tc.points().values():
+        for xi in tc.XI_NONTRANSVERSE:
+            assert dot(xi, kin["k2"]) != 0
+    assert _worst(cfgs, (1, 1, 1)) <= TOL
+
+
+def test_truncated_port_fails_for_every_nontransverse_gauge_mode():
+    for i, cfgs in _gauge_configs_by_xi().items():
+        assert _worst(cfgs, (0, 0, 0)) >= MUT_MIN, tc.XI_NONTRANSVERSE[i]
+
+
+def test_photon_ward_closes_for_all_graviton_modes():
+    assert _worst(tc.photon_ward_configs(), (1, 1, 1)) <= TOL
+
+
+def test_fit_gives_zero_fermion_minus_contact_and_unit_hgg_coefficient():
+    (d, cg), resid = tc.solve_coefficients(tc.graviton_ward_configs())
+    assert abs(d) <= TOL
+    assert abs(cg - 1) <= TOL
+    assert resid <= TOL
+
+
+@pytest.mark.parametrize("coeffs", [(1, 1, 0), (1, 1, -1), (0, 1, 1), (1, 0, 1), (2, 1, 1)])
+def test_each_mutated_trace_coefficient_is_caught(coeffs):
+    assert _worst(tc.graviton_ward_configs(), coeffs) >= MUT_MIN
+
+
+def test_common_fermion_contact_value_is_unconstrained_on_shell():
+    # On shell the residual depends on cF and cC only through cF - cC, so a common value is free.
+    assert _worst(tc.graviton_ward_configs(), (2, 2, 1)) <= TOL
+
+
+def test_results_record_is_strict_json_and_matches_recomputation():
+    path = os.path.join(HERE, "unit2_trace_completion_results.json")
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+
+    def _no_dup_keys(pairs):
+        keys = [k for k, _ in pairs]
+        assert len(keys) == len(set(keys))
+        return dict(pairs)
+
+    def _reject_constant(name):
+        raise ValueError("non-RFC-8259 constant " + name)
+
+    rec = json.loads(text, object_pairs_hook=_no_dup_keys, parse_constant=_reject_constant)
+    assert text == tc._canonical_text(rec)
+    assert rec == tc.results()
+
+
+def test_banned_token_absent_from_new_files():
+    for name in NEW_FILES:
+        with open(os.path.join(HERE, name), encoding="utf-8") as fh:
+            assert BANNED not in fh.read(), name
