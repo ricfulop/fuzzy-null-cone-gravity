@@ -1,4 +1,4 @@
-"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948, #1955 and #2320; decisions D29 to D35).
+"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948, #1955, #2320, #2338, #2353 and #2364; decisions D29 to D36).
 
 Voxel's export, schema wave25-dual-mirror-fan-crosswalk/v1 from B6b commit fcc57db5, is pinned here byte for byte as
 inputs/voxel_ks74_4_04_dual_mirror_fan_crosswalk.json (sha256 832e4be6...5ddd). The replay checks its fan-level claims
@@ -52,11 +52,22 @@ There are 16 singular orbits on the source fan and 18 on the target fan, each wi
 carry five monomials, three fixed and one exchanged pair, which gives four independent even coefficients. Taking those
 nonzero avoids the singular orbits. The genericity and Bertini steps that follow are cited, not re-derived.
 
+Odd residual and six-monomial orbits (boards #2338, #2353 and #2364; D36): dividing the odd pair of a monomial w with
+k(w) = -1 by (1 - t) chi^p0, for p0 = (-1, 0, -1, -1), leaves chi^(w - p0). The twelve such residual exponents lie in the
+fixed lattice and generate it (invariant factors 1, 1, 1). The gap-two pair (-1, -1, -1, -1) and (-1, -1, -1, 1) gives
+q = (0, -1, 0, 0), with k(q) = -1, and q + Tq = (0, -2, 0, 1), which lies in that lattice. For the six-monomial even section, the five monomials of
+D35 with (-1, -1, -1, 0) added, the two fans carry 84 orbits in all. Seven orbits carry none of the five monomials, and
+five carry none of the six: two of dimension 3 and three of dimension 4. Each of the five is saturated and has a normal
+ray with exactly one first-order monomial. Of the 79 orbits with a surviving monomial, 75 have affinely independent
+supports. The other four each have one affine relation, and the 2-cone's is the circuit (8, -7, -7, 6). Its circuit
+number is 8^8 6^6 / 7^14 = 782757789696 / 678223072849, which is not 1. The Hessian and the discriminant of the six-monomial
+section (board #2389, checked by photon in #2437) are not replayed, nor are the Jacobian and fiber statements of #2363.
+
 Not replayed: voxel's chamber-level claims (board #1953: Mori chambers), photon's GV continuation across the wall
 (board #1975), the flop-freeness and Kahler-cone conclusion drawn from it (board #1980), period and flux transport
 (boards #1991, #1996 and #2009), and the flux-box and primal R11 and R13 claims of board #2029. Those rest on B6b's toric
-and GLSM code and on the primal fan, which this lane does not pin, so they stay peer-reported. The genericity and Bertini steps of board #2320, and the explicit six-monomial section of
-board #2353 with its first-order and circuit tests, are not replayed.
+and GLSM code and on the primal fan, which this lane does not pin, so they stay peer-reported. The genericity and Bertini steps of boards #2320 and #2338 are not replayed, and neither is
+the discriminant of board #2389 with its Hessian, which photon checked with SymPy (board #2437).
 """
 
 from __future__ import annotations
@@ -94,6 +105,10 @@ STRATUM_MONOMIAL = (1, -1, -1, -1)
 ANTICANONICAL_POINTS = 100  # the origin and the 99 non-origin boundary points of the primal side
 EXCHANGE = ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-1, -1, 2, -1))  # board #2029, transcribed; checked here
 IDENTITY4 = ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))
+RESIDUAL_BASE = (-1, 0, -1, -1)  # board #2338's p0: the odd pairs are divided by (1 - t) chi^p0
+SECTION_FIVE = frozenset({(1, -1, -1, -1), (-1, 3, 0, -1), (-1, -1, 6, 7), (-1, -1, 2, -1), (-1, -1, 2, 7)})  # board #2320
+SECTION_SIX = SECTION_FIVE | {(-1, -1, -1, 0)}  # board #2353: the five monomials, with (-1, -1, -1, 0) added
+SIX_CIRCUIT = {(-1, -1, -1, 0): 8, (-1, -1, 2, -1): -7, (-1, -1, 2, 7): -7, (-1, -1, 6, 7): 6}  # board #2364's relation
 
 
 def _det(rows):
@@ -258,6 +273,51 @@ def _saturated(cone):
     for cols in itertools.combinations(range(4), k):
         g = math.gcd(g, abs(_det([[row[c] for c in cols] for row in rows])))
     return g == 1
+
+
+def _rank(rows):
+    """The rank of a matrix over the rationals, by exact Gauss-Jordan elimination."""
+    rows = [[Fraction(x) for x in row] for row in rows]
+    rank = 0
+    for col in range(len(rows[0]) if rows else 0):
+        pivot = next((r for r in range(rank, len(rows)) if rows[r][col] != 0), None)
+        if pivot is None:
+            continue
+        rows[rank], rows[pivot] = rows[pivot], rows[rank]
+        for r in range(len(rows)):
+            if r != rank and rows[r][col] != 0:
+                factor = rows[r][col] / rows[rank][col]
+                rows[r] = [a - factor * b for a, b in zip(rows[r], rows[rank])]
+        rank += 1
+    return rank
+
+
+def _affine_rank(points):
+    """The affine rank of a set of points, the rank of the rows (p, 1). It equals the number of points exactly when they
+    are affinely independent."""
+    return _rank([list(p) + [1] for p in points])
+
+
+def _minors_gcd(rows, size):
+    """The gcd of all size x size minors of the rows. The gcds for sizes 1, 2 and 3 are d1, d1 d2 and d1 d2 d3 for the
+    invariant factors d_i, so all three equal 1 exactly when the rows generate a saturated lattice."""
+    g = 0
+    for chosen in itertools.combinations(rows, size):
+        for cols in itertools.combinations(range(4), size):
+            g = math.gcd(g, abs(_det([[row[c] for c in cols] for row in chosen])))
+    return g
+
+
+def _first_order_ray(orbit, monomials):
+    """The index of a ray of the orbit that carries exactly one monomial whose exponent is the unit vector of that ray, a
+    monomial of normal degree 1 whose derivative does not vanish on the orbit. None when no ray does."""
+    rays = sorted(orbit)
+    exponents = [tuple(1 + _dot(w, v) for v in rays) for w in monomials]
+    for j in range(len(rays)):
+        unit = tuple(1 if i == j else 0 for i in range(len(rays)))
+        if sum(1 for e in exponents if e == unit) == 1:
+            return j
+    return None
 
 
 def replay_objects(export, bridge, handoff):
@@ -485,6 +545,56 @@ def replay_objects(export, bridge, handoff):
           and sum(1 for w in singular_monomials if w in fixed_points) == 3
           and partner.get((-1, -1, 2, -1)) == (-1, -1, 2, 7),
           sorted(singular_monomials))
+
+    # Odd residual lattice (board #2338; D36). Dividing the odd pair of a monomial w with k(w) = -1 by (1 - t) chi^p0 leaves
+    # chi^(w - p0). The gap-two pair with k(w) = -2 gives q = w - p0, with k(q) = -1, and the exponent sum q + Tq.
+    residual = [tuple(a - b for a, b in zip(w, RESIDUAL_BASE)) for w in points if _pair_k(w) == -1]
+    check("the 12 gap-one monomials with k = -1 give residual exponents w - p0 in the fixed lattice k = 0, for p0 = (-1, 0, -1, -1)",
+          len(residual) == 12 and all(_pair_k(r) == 0 for r in residual), len(residual))
+    invariant_factors = (_minors_gcd(residual, 1), _minors_gcd(residual, 2), _minors_gcd(residual, 3))
+    check("the 12 residual exponents generate the saturated fixed lattice: their invariant factors are 1, 1, 1",
+          invariant_factors == (1, 1, 1), invariant_factors)
+    gap_two = (-1, -1, -1, -1)
+    q = tuple(a - b for a, b in zip(gap_two, RESIDUAL_BASE))
+    q_pair = tuple(a + b for a, b in zip(q, _dual_action(T, q)))
+    check("the gap-two pair (-1, -1, -1, -1) and (-1, -1, -1, 1) gives q = (0, -1, 0, 0), and q + Tq = (0, -2, 0, 1) lies in the fixed lattice",
+          _pair_k(gap_two) == -2 and _dual_action(T, gap_two) == (-1, -1, -1, 1) and q == (0, -1, 0, 0)
+          and q_pair == (0, -2, 0, 1) and _pair_k(q_pair) == 0,
+          q_pair)
+
+    # Six-monomial section (boards #2320, #2353 and #2364; D36). Its surviving monomials decide which orbits it vanishes on,
+    # the affine supports, and the first-order terms along the orbits where it vanishes.
+    union = src_orbits | tgt_orbits
+    check("the toric orbits of the two fans, zero cone counted once, number 84 in all",
+          len(union) == 84, len(union))
+    zero5 = [tau for tau in union if not (set(surviving[tau]) & SECTION_FIVE)]
+    zero6 = [tau for tau in union if not (set(surviving[tau]) & SECTION_SIX)]
+    check("the five-monomial section vanishes on 7 orbits; adding (-1, -1, -1, 0) leaves 5, two of dimension 3 and three of dimension 4",
+          len(zero5) == 7 and sorted(Counter(len(tau) for tau in zero6).items()) == [(3, 2), (4, 3)],
+          (len(zero5), len(zero6)))
+    first_order = [_first_order_ray(tau, SECTION_SIX) for tau in zero6]
+    check("each of the 5 orbits where the six-monomial section vanishes is smooth and carries a normal ray with exactly one first-order monomial, so the section is smooth along it",
+          all(_saturated(tau) for tau in zero6) and all(j is not None for j in first_order), len(first_order))
+    support = {tau: [w for w in SECTION_SIX if w in set(surviving[tau])] for tau in union}
+    live = [tau for tau in union if support[tau]]
+    independent = [tau for tau in live if _affine_rank(support[tau]) == len(support[tau])]
+    dependent = [tau for tau in live if _affine_rank(support[tau]) < len(support[tau])]
+    check("of the 79 orbits with a surviving monomial of the six-monomial section, 75 have affinely independent supports, which excludes critical points on the orbit",
+          (len(live), len(independent), len(dependent)) == (79, 75, 4), (len(live), len(independent), len(dependent)))
+
+    def circuit_relation(monomials):
+        lam = [SIX_CIRCUIT.get(w, 0) for w in monomials]
+        return (set(SIX_CIRCUIT) <= set(monomials) and sum(lam) == 0
+                and all(sum(c * w[i] for c, w in zip(lam, monomials)) == 0 for i in range(4)))
+
+    check("the four dependent supports each have one affine relation: the 2-cone's is (8, -7, -7, 6) on (-1, -1, -1, 0), (-1, -1, 2, -1), (-1, -1, 2, 7), (-1, -1, 6, 7), and the zero cone and the two rays carry the same relation with zero coefficients on the extra fixed monomials",
+          sorted(len(tau) for tau in dependent) == [0, 1, 1, 2]
+          and all(len(support[tau]) - _affine_rank(support[tau]) == 1 and circuit_relation(support[tau])
+                  for tau in dependent),
+          sorted(len(tau) for tau in dependent))
+    circuit_number = Fraction(8 ** 8 * 6 ** 6, 7 ** 14)
+    check("the circuit number 8^8 6^6 / 7^14 equals 782757789696 / 678223072849, which is not 1",
+          circuit_number == Fraction(782757789696, 678223072849) and circuit_number != 1, str(circuit_number))
     return results
 
 

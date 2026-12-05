@@ -1,4 +1,4 @@
-"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948, #1955, #1961, #1980, #2029, #2045, #2151, #2186, #2261, #2291 and #2320; decisions D29 to D35).
+"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948, #1955, #1961, #1980, #2029, #2045, #2151, #2186, #2261, #2291, #2320, #2338, #2353 and #2364; decisions D29 to D36).
 
 The replay pins the export byte for byte and checks its fan-level claims against the lane's own inputs. Each mutation
 below changes one thing in a copy of the export, and the replay must then report a failure on the named check.
@@ -40,12 +40,12 @@ def test_export_bytes_are_the_pinned_bytes():
 def test_replay_passes_every_check_on_the_pinned_inputs():
     results = cw.replay()
     assert _failed(results) == []
-    assert len(results) == 51
+    assert len(results) == 60
 
 
 def test_main_reports_pass_and_returns_zero(capsys):
     assert cw.main() == 0
-    assert "crosswalk replay: PASS | checks 51/51" in capsys.readouterr().out
+    assert "crosswalk replay: PASS | checks 60/60" in capsys.readouterr().out
 
 
 def test_mutation_dropping_a_target_cone_breaks_the_count_and_the_pseudomanifold():
@@ -371,3 +371,54 @@ def test_the_active_rays_are_primitive_so_singular_orbits_are_the_nonsaturated_c
     for key in ("source_mirror_fan", "target_mirror_fan"):
         rays = cw._active(export[key])
         assert len(rays) == 8 and all(math.gcd(*r) == 1 for r in rays), key
+
+
+def test_the_residual_and_six_monomial_checks_pass_on_the_pinned_inputs_by_name():
+    passed = {name: ok for name, ok, _ in cw.replay()}
+    for name in (
+        "the 12 gap-one monomials with k = -1 give residual exponents w - p0 in the fixed lattice k = 0, for p0 = (-1, 0, -1, -1)",
+        "the 12 residual exponents generate the saturated fixed lattice: their invariant factors are 1, 1, 1",
+        "the gap-two pair (-1, -1, -1, -1) and (-1, -1, -1, 1) gives q = (0, -1, 0, 0), and q + Tq = (0, -2, 0, 1) lies in the fixed lattice",
+        "the toric orbits of the two fans, zero cone counted once, number 84 in all",
+        "the five-monomial section vanishes on 7 orbits; adding (-1, -1, -1, 0) leaves 5, two of dimension 3 and three of dimension 4",
+        "each of the 5 orbits where the six-monomial section vanishes is smooth and carries a normal ray with exactly one first-order monomial, so the section is smooth along it",
+        "of the 79 orbits with a surviving monomial of the six-monomial section, 75 have affinely independent supports, which excludes critical points on the orbit",
+        "the four dependent supports each have one affine relation: the 2-cone's is (8, -7, -7, 6) on (-1, -1, -1, 0), (-1, -1, 2, -1), (-1, -1, 2, 7), (-1, -1, 6, 7), and the zero cone and the two rays carry the same relation with zero coefficients on the extra fixed monomials",
+        "the circuit number 8^8 6^6 / 7^14 equals 782757789696 / 678223072849, which is not 1",
+    ):
+        assert passed[name] is True, name
+
+
+def test_a_residual_base_with_k_plus_one_is_refused_by_the_kernel_check(monkeypatch):
+    monkeypatch.setattr(cw, "RESIDUAL_BASE", (-1, 0, -1, 0))
+    failed = _failed(cw.replay_objects(*_objects()))
+    assert any("the 12 gap-one monomials with k = -1 give residual exponents" in name for name in failed)
+
+
+def test_identity_is_refused_by_the_gap_two_membership(monkeypatch):
+    monkeypatch.setattr(cw, "EXCHANGE", cw.IDENTITY4)
+    failed = _failed(cw.replay_objects(*_objects()))
+    assert any("the gap-two pair (-1, -1, -1, -1)" in name for name in failed)
+
+
+def test_dropping_the_extra_fixed_monomial_breaks_the_zero_set_counts(monkeypatch):
+    monkeypatch.setattr(cw, "SECTION_SIX", cw.SECTION_FIVE)
+    failed = _failed(cw.replay_objects(*_objects()))
+    assert any("the five-monomial section vanishes on 7 orbits" in name for name in failed)
+    assert any("each of the 5 orbits where the six-monomial section vanishes" in name for name in failed)
+
+
+def test_a_rank_test_that_accepts_every_support_breaks_the_independence_count(monkeypatch):
+    monkeypatch.setattr(cw, "_affine_rank", lambda pts: len(pts))
+    failed = _failed(cw.replay_objects(*_objects()))
+    assert any("of the 79 orbits with a surviving monomial" in name for name in failed)
+    assert any("the four dependent supports each have one affine relation" in name for name in failed)
+
+
+def test_rank_and_minor_gcds_on_small_matrices():
+    assert cw._rank([[1, 0], [0, 1]]) == 2
+    assert cw._rank([[1, 2], [2, 4]]) == 1
+    assert cw._rank([]) == 0
+    assert cw._minors_gcd([(2, 0, 0, 0), (0, 3, 0, 0)], 1) == 1
+    assert cw._minors_gcd([(2, 0, 0, 0), (0, 2, 0, 0)], 2) == 4
+    assert cw._affine_rank([(0, 0, 0, 0), (1, 0, 0, 0)]) == 2
