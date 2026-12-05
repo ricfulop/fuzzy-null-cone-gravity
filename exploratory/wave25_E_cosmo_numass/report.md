@@ -200,7 +200,7 @@ Round-1 text stays as provenance. Corrected text, for swift-calcite's re-score (
 
 - R2-08, R2-09, R2-10: every NuFIT value is stated at 1 sigma; the 3-sigma ranges are listed separately.
 - R2-11 (VERIFIED, unchanged): 0.0642 eV is the LCDM 95% bound from DESI DR2 + CMB with the Planck PR4 CamSpec likelihood (arXiv:2503.14738v3, table), with the paper's sum m_nu > 0 prior named. The arXiv:2503.14744 abstract is cited for the statement.
-- R2-12: DESI DR2 + CMB, w0waCDM, 95%.
+- R2-12: DESI DR2 + CMB, w0waCDM, 95%, cited to arXiv:2503.14744 (abstract, line 509 of the round-2 extraction). The w0waCDM DESI + CMB row is arXiv:2503.14738v3 lines 5919-5924, with the sum m_nu > 0 prior at line 5915.
 - R2-13: DESI DR2 + CMB, LCDM, Feldman-Cousins 95%, cited to arXiv:2503.14744.
 - R2-14, R2-15: Euclid alone and Euclid + Planck, 1 sigma, LCDM with sum m_nu, at fiducial sum m_nu = 60 meV (arXiv:2405.06047). The 52 meV figure from the same paper is open limit 15, unreconciled.
 
