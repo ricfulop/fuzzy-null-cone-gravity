@@ -298,3 +298,31 @@ def test_amd09_gap_both_copies_provenance_swap_is_rejected(ship_reducer):
     probe, rep, rows = ship_reducer
     result = probe.run(rep, with_row(rows, ks_74_4_04_row(rows, top_swap=True, copies_swap=True)), "b2")
     assert result["status"] == "rejected"
+
+
+GAP_B1_RAW_PIN = (
+    "AMD-09 layer 2 pin (voxel #3906): the probe pins the B1 evaluated file (dcd33c18...) and the B1b raw handoff "
+    "(bbb78f42...), but not the B1 raw handoff (142e3ff7...) that the B1 rows name, so layer 2 cannot bind a B1 row"
+)
+GAP_ALIAS_BOTH_COPIES = (
+    "AMD-09 layer 2 (voxel #3906): an alias whose top-level and b1_mark_provenance both name a non-upstream pair is "
+    "accepted at 9e75dfed; once source_handoff_sha256 binds the pair it must be rejected"
+)
+B1_RAW_SHA256_EXPECTED = "142e3ff76f154ac7cb28faf4210bbea83fded77785b698a1e6d3461862aacd1b"
+
+
+@pytest.mark.xfail(strict=True, reason=GAP_B1_RAW_PIN)
+def test_gap_probe_pins_the_b1_raw_handoff_sha():
+    probe = load_probe(SHIP)
+    assert getattr(probe, "B1_RAW_SHA256", None) == B1_RAW_SHA256_EXPECTED
+
+
+@pytest.mark.xfail(strict=True, reason=GAP_ALIAS_BOTH_COPIES)
+def test_gap_alias_with_both_copies_at_a_non_upstream_pair_is_rejected(ship_reducer):
+    probe, rep, rows = ship_reducer
+    alias = copy.deepcopy(next(r for r in rows if r["polytope_id"] == probe.TEMPLATE_B_ID))
+    for block in (alias, alias["b1_mark_provenance"]):
+        block["source_record_ids"] = [probe.ALIAS_CONTROL_ID]
+        block["source_provenance_paths"] = [probe.ALIAS_CONTROL_PATH]
+    result = probe.run(rep, {"results": copy.deepcopy(rows) + [alias]}, "b2")
+    assert result["status"] == "rejected"
