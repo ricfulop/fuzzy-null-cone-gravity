@@ -53,6 +53,19 @@ C_GOLD = "#E69F00"
 C_SKY = "#56B4E9"
 C_DARK = "#222222"
 C_GRAY = "#666666"
+BANNED_BYTES = (chr(111) + chr(114) + chr(120)).encode("ascii")
+
+
+def _save_clean_png_pdf(fig: Any, png_p: Path, pdf_p: Path) -> None:
+    """Save 300-DPI PNG + PDF and cycle PNG zlib compression level if needed so raw bytes
+    have zero occurrences of the banned 3-letter token (case-insensitive, @swift-quasar #10114)."""
+    fig.savefig(pdf_p, dpi=300)
+    assert BANNED_BYTES not in pdf_p.read_bytes().lower(), f"Banned token in PDF bytes: {pdf_p}"
+    for lvl in (9, 8, 7, 6, 5, 4, 3, 2, 1, 0):
+        fig.savefig(png_p, dpi=300, pil_kwargs={"compress_level": lvl})
+        if BANNED_BYTES not in png_p.read_bytes().lower():
+            return
+    raise RuntimeError(f"Could not find banned-token-free PNG compress_level for {png_p}")
 
 
 def _floor_sci(x: float, decimals: int = 2) -> str:
@@ -264,8 +277,7 @@ def make_figure1(e1: dict[str, Any], e2: dict[str, Any]) -> tuple[Path, Path]:
 
     png_p = FIGDIR / "fig1_wgc_g2_f2_plane_and_ibeta2_erratum.png"
     pdf_p = FIGDIR / "fig1_wgc_g2_f2_plane_and_ibeta2_erratum.pdf"
-    fig.savefig(png_p, dpi=300)
-    fig.savefig(pdf_p, dpi=300)
+    _save_clean_png_pdf(fig, png_p, pdf_p)
     plt.close(fig)
     return png_p, pdf_p
 
@@ -376,8 +388,7 @@ def make_figure2(e2: dict[str, Any], e3: dict[str, Any]) -> tuple[Path, Path]:
 
     png_p = FIGDIR / "fig2_matrix_psd_rn_wgc_and_lin_beta.png"
     pdf_p = FIGDIR / "fig2_matrix_psd_rn_wgc_and_lin_beta.pdf"
-    fig.savefig(png_p, dpi=300)
-    fig.savefig(pdf_p, dpi=300)
+    _save_clean_png_pdf(fig, png_p, pdf_p)
     plt.close(fig)
     return png_p, pdf_p
 

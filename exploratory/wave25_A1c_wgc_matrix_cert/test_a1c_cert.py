@@ -342,6 +342,16 @@ def test_live_adversarial_replay_tamper_controls(tmp_path: Path) -> None:
     assert R.PINNED_E1_RESULTS_SHA256 == hashlib.sha256((RESULTS / "e1_five_sum_rule_algebra.json").read_bytes()).hexdigest()
     assert R.PINNED_LEAN_SRC_SHA256 == hashlib.sha256((LANE / "lean" / "AuditA1cWgcMatrix.lean").read_bytes()).hexdigest()
 
+    # Control 18 (@calcite #10117 probe: matrix_det_survives_at_b_tilde_max = False with certified_ir_pass = True):
+    m_e3i = copy.deepcopy(e3)
+    m_e3i["ir_impact_parameter_ceilings"]["1e-6"]["per_benchmark"]["lin_beta_matrix"]["matrix_det_survives_at_b_tilde_max"] = False
+    with pytest.raises(RuntimeError, match="matrix_det_survives_at_b_tilde_max not True"):
+        R._verify_e3_replay(m_e3i, e2, GATE)
+
+    # Control 19 (@swift-quasar #10114 binary banned-token hygiene across ALL files including PNG/PDF):
+    hyg_ok, hyg_hits = R._scan_hygiene()
+    assert hyg_ok and not hyg_hits, f"Binary/text hygiene failure: {hyg_hits}"
+
 
 def test_lean_verify_portable_binary_and_version_guards(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Verify lean_verify.py has zero hardcoded user paths and fails closed on missing or wrong/suffixed Lean version."""

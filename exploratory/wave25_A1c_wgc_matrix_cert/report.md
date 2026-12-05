@@ -6,7 +6,7 @@
 - **Primary Reference:** Henriksson, McPeak, Russo, Vichi (HMRV), *Bounding Violations of the Weak Gravity Conjecture*, arXiv:`2203.08164v2` (MTW mostly-plus signature `(-,+,+,+)`, harmonized with Wave 25 Lane `A5`).
 - **Frozen Gate Provenance:** Task-0 gate frozen at commit `be4383af` (`design_gate.json` sha256 `6e2d80c3f283...`, `verdict.py` sha256 `9391a86d82ff...`, **0-byte diff** preserved throughout).
 
-> **Honest Scope Disclosures (Verbatim Gate Contract)**
+> **Honest Open Limits & Scope Disclosures (Verbatim Gate Contract)**
 > - `link1_pass_claimed = false`
 > - `link1_full_pass_granted = false`
 > - Tree-level / weakly coupled EFT dispersion relations (HMRV 2203.08164v2 assumptions: Regge < s^2, weak coupling, IR cutoff m_IR)

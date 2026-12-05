@@ -293,10 +293,12 @@ def _check_git_provenance(gate: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
 
 
 def _scan_hygiene() -> tuple[bool, list[str]]:
-    """Verify zero banned 3-letter tokens, zero control bytes, and zero host/temp paths
-    across ALL non-frozen lane files (excluding byte-immutable Task-0 design_gate.json:7)."""
+    """Verify zero banned 3-letter tokens across ALL lane files (text AND binaries such as
+    PNG/PDF per @swift-quasar #10114), plus zero control bytes and zero host/temp paths across
+    all non-frozen text files (excluding byte-immutable Task-0 design_gate.json:7)."""
     hits: list[str] = []
-    exts = {".json", ".md", ".py", ".lean", ".tsv"}
+    text_exts = {".json", ".md", ".py", ".lean", ".tsv"}
+    banned_b = BANNED_TOKEN.encode("ascii")
     host_prefixes = (
         "/" + "Users" + "/",
         "/" + "var" + "/folders/",
@@ -306,12 +308,13 @@ def _scan_hygiene() -> tuple[bool, list[str]]:
     for p in sorted(LANE.rglob("*")):
         if not p.is_file() or "__pycache__" in p.parts:
             continue
-        if p.suffix.lower() not in exts:
-            continue
         rel = str(p.relative_to(LANE))
-        txt = p.read_text(encoding="utf-8")
-        if BANNED_TOKEN in txt.lower():
+        raw = p.read_bytes()
+        if banned_b in raw.lower():
             hits.append(f"banned_token:{rel}")
+        if p.suffix.lower() not in text_exts:
+            continue
+        txt = raw.decode("utf-8")
         if _CTRL_RE.search(txt):
             hits.append(f"control_byte:{rel}")
         if rel != "design_gate.json":
@@ -668,7 +671,13 @@ def _verify_e3_replay(e3: dict[str, Any], e2: dict[str, Any], gate: dict[str, An
             _req(bp <= bt / m_e_q, f"E3 IR {sch}/{bname} b_phys exceeds b_tilde / m_e")
             _req(nu_lb > 0 and nu_lb * u0_lo <= bt,
                  f"E3 IR {sch}/{bname} nu_all_x_ceiling_lb exceeds b_tilde / (2*asin(sqrt(x0)))")
-            _req(type(pb["certified_ir_pass"]) is bool and pb["certified_ir_pass"] is True,
+            _req(type(pb.get("rlow_survives_finite_eps")) is bool and pb["rlow_survives_finite_eps"] is True,
+                 f"E3 IR {sch}/{bname} rlow_survives_finite_eps not True")
+            _req(type(pb.get("t3_band1_survives_finite_eps")) is bool and pb["t3_band1_survives_finite_eps"] is True,
+                 f"E3 IR {sch}/{bname} t3_band1_survives_finite_eps not True")
+            _req(type(pb.get("matrix_det_survives_at_b_tilde_max")) is bool and pb["matrix_det_survives_at_b_tilde_max"] is True,
+                 f"E3 IR {sch}/{bname} matrix_det_survives_at_b_tilde_max not True")
+            _req(type(pb.get("certified_ir_pass")) is bool and pb["certified_ir_pass"] is True,
                  f"E3 IR {sch}/{bname} certified_ir_pass not True")
 
             if eb["matrix_psd_certified"]:
