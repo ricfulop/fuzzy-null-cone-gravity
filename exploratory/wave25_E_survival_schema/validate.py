@@ -319,20 +319,80 @@ def _load_pinned_axiverse_owner() -> tuple[Any, dict[str, Any]]:
 
 
 def _owner_number_tree(value: Any) -> Any:
-    """Convert exact parsed JSON numbers to the owner's documented float API."""
+    """Convert exact parsed JSON numbers to the owner's float API conservatively."""
     if isinstance(value, bool) or value is None or isinstance(value, str):
         return value
     if isinstance(value, Decimal):
-        return float(value)
+        result = float(value)
+        if not math.isfinite(result):
+            raise ValueError("owner input is outside finite binary64 range")
+        return result
     if isinstance(value, int):
         return value
     if isinstance(value, float):
+        if not math.isfinite(value):
+            raise ValueError("owner input must be finite")
         return value
     if isinstance(value, list):
         return [_owner_number_tree(item) for item in value]
     if isinstance(value, dict):
+        if set(value) == {"lower", "upper"}:
+            lower, upper = value["lower"], value["upper"]
+            if (
+                not isinstance(lower, (int, float, Decimal))
+                or isinstance(lower, bool)
+                or not isinstance(upper, (int, float, Decimal))
+                or isinstance(upper, bool)
+            ):
+                raise ValueError("owner intervals require two finite numeric endpoints")
+            lower_exact = lower if isinstance(lower, Decimal) else Decimal(str(lower))
+            upper_exact = upper if isinstance(upper, Decimal) else Decimal(str(upper))
+            if not lower_exact.is_finite() or not upper_exact.is_finite() or lower_exact > upper_exact:
+                raise ValueError("owner interval is non-finite or inverted")
+            return [
+                _owner_float_endpoint(lower_exact, lower=True),
+                _owner_float_endpoint(upper_exact, lower=False),
+            ]
         return {key: _owner_number_tree(item) for key, item in value.items()}
     return value
+
+
+def _owner_float_endpoint(value: Decimal, *, lower: bool) -> float:
+    """Round a Decimal endpoint outward before passing it to the float owner API."""
+    rounded = float(value)
+    if not math.isfinite(rounded):
+        raise ValueError("owner input is outside finite binary64 range")
+    represented = Decimal.from_float(rounded)
+    if lower and represented > value:
+        rounded = math.nextafter(rounded, -math.inf)
+    elif not lower and represented < value:
+        rounded = math.nextafter(rounded, math.inf)
+    if not math.isfinite(rounded):
+        raise ValueError("outward owner endpoint is outside finite binary64 range")
+    return rounded
+
+
+def _owner_interval_object(value: Any) -> Any:
+    """Preserve scalar/interval inputs as exact endpoint dictionaries for outward packing."""
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, dict) and set(value) == {"lower", "upper"}:
+        interval = _numeric_interval(value)
+    elif isinstance(value, list) and len(value) == 2:
+        endpoints = value
+        if any(isinstance(endpoint, bool) or not isinstance(endpoint, (int, float, Decimal)) for endpoint in endpoints):
+            return value
+        interval = tuple(endpoint if isinstance(endpoint, Decimal) else Decimal(str(endpoint)) for endpoint in endpoints)
+        if not all(endpoint.is_finite() for endpoint in interval) or interval[0] > interval[1]:
+            return value
+    elif isinstance(value, (int, float, Decimal)):
+        exact = value if isinstance(value, Decimal) else Decimal(str(value))
+        interval = (exact, exact) if exact.is_finite() else None
+    else:
+        interval = None
+    if interval is None or interval[0] is None or interval[1] is None:
+        return value
+    return {"lower": interval[0], "upper": interval[1]}
 
 
 def _replay_axiverse_subcorridor(subcorridor_id: str, data: dict[str, Any], scope_verified: Any) -> str:
@@ -344,31 +404,39 @@ def _replay_axiverse_subcorridor(subcorridor_id: str, data: dict[str, Any], scop
     if subcorridor_id == "bhsr":
         route = data.get("route")
         if route == "iib_instanton":
-            cfg["tau_a"] = data.get("tau_a")
-            cfg["instanton_prefactor_GeV"] = data.get("instanton_prefactor_GeV")
+            cfg["tau_a"] = _owner_interval_object(data.get("tau_a"))
+            cfg["instanton_prefactor_GeV"] = _owner_interval_object(data.get("instanton_prefactor_GeV"))
         elif route == "direct":
-            cfg["m_a_eV"] = data.get("m_a_eV")
-            cfg["f_pert_GeV"] = data.get("f_pert_GeV")
+            cfg["m_a_eV"] = _owner_interval_object(data.get("m_a_eV"))
+            cfg["f_pert_GeV"] = _owner_interval_object(data.get("f_pert_GeV"))
         else:
             return "OPEN"
         evaluator = owner.evaluate_bhsr
     elif subcorridor_id == "qcd_cooling":
+        is_admx_dfsz = data.get("admx_dfsz_applicable") is True
         cfg.update(
             {
-                "f_a_GeV": data.get("f_a_GeV"),
+                "f_a_GeV": _owner_interval_object(data.get("f_a_GeV")),
                 "model_class": data.get("qcd_model_class"),
-                "local_dm_fraction": data.get("local_dm_fraction"),
             }
         )
+        if data.get("qcd_model_class") == "DFSZ" and is_admx_dfsz:
+            cfg["local_dm_fraction"] = _owner_interval_object(data.get("local_dm_fraction"))
         evaluator = owner.evaluate_qcd_axion
     elif subcorridor_id == "ula_structure":
-        cfg.update({"m_a_eV": data.get("m_a_eV"), "omega_a_h2": data.get("omega_a_h2")})
+        mass = _numeric_interval(data.get("m_a_eV"))
+        grid = [Decimal(value) for value in gate["primary_sources"]["ula_structure_corridor"]["masses_eV"]]
+        if mass is None or mass[0] is None or mass[1] is None or mass[0] != mass[1] or mass[0] not in grid:
+            return "OPEN"
+        cfg.update({"m_a_eV": float(mass[0]), "omega_a_h2": _owner_interval_object(data.get("omega_a_h2"))})
         evaluator = owner.evaluate_ula
     else:
         return "OPEN"
     try:
         result = evaluator(_owner_number_tree(cfg), gate)
     except (ArithmeticError, KeyError, TypeError, ValueError, OverflowError):
+        return "OPEN"
+    if _contains_nonfinite(result):
         return "OPEN"
     raw_status = result.get("status") if isinstance(result, dict) else None
     return {
@@ -410,7 +478,15 @@ def _axiverse_inputs_complete(subcorridor_id: str, data: dict[str, Any], referen
             return False
         if admx_applicable:
             fraction = _numeric_interval(data.get("local_dm_fraction"))
-            return fraction is not None and fraction[0] is not None and fraction[0] >= 1
+            return (
+                model_class == "DFSZ"
+                and fraction is not None
+                and fraction[0] is not None
+                and fraction[1] is not None
+                and fraction[0] >= 1
+            )
+        if model_class == "DFSZ":
+            return False
         return True
     if subcorridor_id == "ula_structure":
         mass = _numeric_interval(data.get("m_a_eV"))
@@ -423,7 +499,7 @@ def _axiverse_inputs_complete(subcorridor_id: str, data: dict[str, Any], referen
         ):
             return False
         grid = [Decimal(value) for value in reference["subcorridors"]["ula_structure"]["mass_eV_grid"]]
-        on_grid = any(abs(mass[0] - point) <= abs(point) * Decimal("1e-9") for point in grid)
+        on_grid = mass[0] in grid
         return on_grid and omega[0] >= 0
     return False
 
@@ -681,6 +757,7 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
             if cid == "axiverse_fa_and_superradiance" and (
                 (purpose == "current_exclusion" and check_status in {"compatible", "incompatible"})
                 or "axiverse_assessment" in check
+                or (purpose == "current_exclusion" and "axiverse_subcorridors" in candidate_parameters)
             ):
                 errors.extend(
                     _axiverse_assessment_errors(

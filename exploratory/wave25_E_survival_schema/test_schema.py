@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from decimal import Decimal
+from decimal import Decimal, localcontext
 
 import pytest
 
@@ -12,6 +12,8 @@ from validate import (
     CANDIDATE_YUKAWA_TEMPLATE_CLAIM,
     CORRIDOR_IDS,
     _comparison_outcome,
+    _axiverse_inputs_complete,
+    _replay_axiverse_subcorridor,
     _parameter_digest,
     strict_json_loads,
     validate_document,
@@ -94,7 +96,7 @@ def synthetic_candidate() -> dict:
         "corridors": corridors,
         "aggregate": {
             "status": "survives_day0",
-            "rule_version": "3.3.0",
+            "rule_version": "3.3.1",
             "required_corridors": sorted(CORRIDOR_IDS),
         },
         "limitations": ["Synthetic fixture only; no physics claim."],
@@ -115,6 +117,120 @@ def test_schema_version_is_integer_v3() -> None:
     document = synthetic_candidate()
     document["schema_version"] = "3"
     with pytest.raises(ValueError, match="schema validation failed"):
+        validate_document(document)
+
+
+def test_comparisons_keep_exact_decimal_operands_without_float_coercion() -> None:
+    with localcontext() as context:
+        context.prec = 4
+        assert _comparison_outcome({"lhs": Decimal("1e400"), "operator": "=", "rhs": Decimal("10e399")}) == "satisfied"
+        assert _comparison_outcome({"lhs": Decimal("1e-350"), "operator": "=", "rhs": Decimal("0.10e-349")}) == "satisfied"
+        assert _comparison_outcome({"lhs": Decimal("1e400"), "operator": "=", "rhs": Decimal("2e400")}) == "violated"
+        assert _comparison_outcome({"lhs": {"lower": 1.0, "upper": Decimal("1.00")}, "operator": ">", "rhs": Decimal("1")}) == "unresolved"
+        assert _comparison_outcome({"lhs": 1.0, "operator": "in", "rhs": [Decimal("1.00"), Decimal("1e0")]}) == "satisfied"
+        assert _comparison_outcome({"lhs": float(38.6), "operator": ">", "rhs": Decimal("38.6")}) == "unresolved"
+
+
+def test_pinned_axiverse_replay_accepts_normalized_interval_objects() -> None:
+    reference = strict_json_loads((HERE / "axiverse_reference.json").read_text(encoding="utf-8"))
+    bhsr = {
+        "applicable": True,
+        "route": "direct",
+        "m_a_eV": {"lower": Decimal("2e-13"), "upper": Decimal("2e-13")},
+        "f_pert_GeV": {"lower": Decimal("1e16"), "upper": Decimal("1e16")},
+    }
+    assert _axiverse_inputs_complete("bhsr", bhsr, reference)
+    assert _replay_axiverse_subcorridor("bhsr", bhsr, True) == "EXCLUDED"
+
+    qcd = {"applicable": True, "qcd_model_class": "KSVZ", "f_a_GeV": {"lower": Decimal("1e11"), "upper": Decimal("1e12")}}
+    assert _axiverse_inputs_complete("qcd_cooling", qcd, reference)
+    assert _replay_axiverse_subcorridor("qcd_cooling", qcd, True) == "SURVIVES_DAY0"
+
+    ula = {
+        "applicable": True,
+        "m_a_eV": {"lower": Decimal("1e-28"), "upper": Decimal("1e-28")},
+        "omega_a_h2": {"lower": Decimal("1e-4"), "upper": Decimal("5e-4")},
+    }
+    assert _axiverse_inputs_complete("ula_structure", ula, reference)
+    assert _replay_axiverse_subcorridor("ula_structure", ula, True) == "SURVIVES_DAY0"
+
+
+def test_dfsz_owner_replay_gates_local_dm_fraction_on_admx_applicability() -> None:
+    reference = strict_json_loads((HERE / "axiverse_reference.json").read_text(encoding="utf-8"))
+    dfsz = {
+        "applicable": True,
+        "qcd_model_class": "DFSZ",
+        "admx_dfsz_applicable": False,
+        "f_a_GeV": Decimal("2e12"),
+        "local_dm_fraction": Decimal("1"),
+    }
+    assert _replay_axiverse_subcorridor("qcd_cooling", dfsz, True) == "OPEN"
+    assert not _axiverse_inputs_complete("qcd_cooling", dfsz, reference)
+
+    dfsz["admx_dfsz_applicable"] = True
+    dfsz["local_dm_fraction"] = Decimal("0.9999999999999999999")
+    assert _replay_axiverse_subcorridor("qcd_cooling", dfsz, True) == "OPEN"
+    assert not _axiverse_inputs_complete("qcd_cooling", dfsz, reference)
+
+    dfsz["local_dm_fraction"] = {"lower": Decimal("1"), "upper": None}
+    assert _replay_axiverse_subcorridor("qcd_cooling", dfsz, True) == "OPEN"
+    assert not _axiverse_inputs_complete("qcd_cooling", dfsz, reference)
+
+
+def test_ula_owner_replay_requires_exact_table_mass_singleton() -> None:
+    reference = strict_json_loads((HERE / "axiverse_reference.json").read_text(encoding="utf-8"))
+    for mass in (
+        Decimal("1.0000000005e-28"),
+        {"lower": Decimal("1e-30"), "upper": Decimal("1e-26")},
+    ):
+        ula = {"applicable": True, "m_a_eV": mass, "omega_a_h2": Decimal("0.001")}
+        assert _replay_axiverse_subcorridor("ula_structure", ula, True) == "OPEN"
+        assert not _axiverse_inputs_complete("ula_structure", ula, reference)
+
+
+def test_axiverse_replay_maps_nonfinite_owner_results_to_open() -> None:
+    qcd = {"applicable": True, "qcd_model_class": "KSVZ", "f_a_GeV": Decimal("1e-320")}
+    assert _replay_axiverse_subcorridor("qcd_cooling", qcd, True) == "OPEN"
+
+
+def test_iib_tau_at_exact_decimal_cutoff_stays_open_after_outward_conversion() -> None:
+    reference = strict_json_loads((HERE / "axiverse_reference.json").read_text(encoding="utf-8"))
+    tau_min = Decimal(reference["subcorridors"]["bhsr"]["tau_a_min_for_bhsr"])
+    bhsr = {
+        "applicable": True,
+        "route": "iib_instanton",
+        "tau_a": tau_min,
+        "instanton_prefactor_GeV": Decimal("1e14"),
+    }
+    assert _axiverse_inputs_complete("bhsr", bhsr, reference)
+    assert _replay_axiverse_subcorridor("bhsr", bhsr, True) == "OPEN"
+    bhsr["tau_a"] = Decimal("0.3183098861837907")
+    assert _replay_axiverse_subcorridor("bhsr", bhsr, True) == "SURVIVES_DAY0"
+
+
+def test_axiverse_subcorridor_claim_cannot_hide_under_unresolved_or_out_of_scope() -> None:
+    document = synthetic_candidate()
+    _install_axiverse_assessment(document, "EXCLUDED")
+    row = next(c for c in document["corridors"] if c["corridor_id"] == "axiverse_fa_and_superradiance")
+    check = row["checks"][0]
+
+    row["applicability"] = "unknown"
+    row["status"] = "unresolved"
+    check["status"] = "unresolved"
+    check.pop("axiverse_assessment")
+    check["unresolved_reason"] = "owner_screen_open"
+    document["aggregate"]["status"] = "unresolved"
+    with pytest.raises(ValueError, match="pinned owner assessment record"):
+        validate_document(document)
+
+    document = synthetic_candidate()
+    _install_axiverse_assessment(document, "EXCLUDED")
+    row = next(c for c in document["corridors"] if c["corridor_id"] == "axiverse_fa_and_superradiance")
+    row["applicability"] = "out_of_scope"
+    row["scope_reason"] = "Mutant hiding an explicit candidate owner result."
+    row["status"] = "not_applicable"
+    row["checks"][0]["status"] = "not_applicable"
+    with pytest.raises(ValueError, match="axiverse_fa_and_superradiance"):
         validate_document(document)
 
 
