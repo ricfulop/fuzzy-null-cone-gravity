@@ -386,7 +386,7 @@ Frozen gate: `design_gate_v2_8.json` (sha256 befaacb76bb10dc9447afd39eb4b95f696d
 
 **What changed**
 
-- T32 (new): the closed or open convention at six irrational edges, the NO and IO box floors and central thresholds at lightest mass 0, and NO S_min and S_max at 0.0225 eV. Exact algebra in Q(sqrt A, sqrt B) gives Q = 2 sqrt(AB) > 0 and Q^2 - 4AB = 0, so Rule E gives sign 0 (closed box). Each edge is irrational, so no fixture or probe sum equals one (218 sums checked). The 41-place floor and ceiling lie strictly outside and inside the edge.
+- T32 (new): the closed or open convention at six irrational edges, the NO and IO box floors and central thresholds at lightest mass 0, and NO S_min and S_max at 0.0225 eV. Exact algebra in Q(sqrt A, sqrt B) gives Q = 2 sqrt(AB) > 0 and Q^2 - 4AB = 0, so Rule E gives sign 0 (closed box). Each edge is irrational and each sum is rational, so no sum equals an edge; the builder checks 218 (edge, fixture-sum) pairs, defined in D54. The 41-place floor and ceiling lie strictly outside and inside the edge.
 - Edge verdicts, in-box neighbour and outside neighbour: NO box3 floor MARGINAL_OSC and FAIL_OSC; NO central floor SURVIVES_OSC_LCDM and MARGINAL_OSC; IO box3 floor MARGINAL_OSC and FAIL_OSC; IO central floor SURVIVES_OSC_LCDM and MARGINAL_OSC; NO S_min SURVIVES_OSC_LCDM and FAIL_OSC; NO S_max UNRESOLVED_CONVENTION and FAIL_OSC.
 - Edge mutants, killed by T32 alone (no fixture changes): M38 (open lower edges) at NO box3 floor, IO box3 floor and NO S_min; M39 (open upper edge) at NO S_max; M42 (closed central thresholds) at NO and IO central floors.
 - M40 (an interval wholly outside the closed box returns UNRESOLVED_INTERVAL, the v2.2 paired-infeasible policy) changes 12 fixtures: I01, I04, I06, I08, I15, I20, I26, I33, I35, I36, I37, I42.
@@ -435,3 +435,13 @@ Calcite proposed a partition invariant on board 2494 as the T31 handoff check, b
 - Edge brackets (41 places, matching calcite's board 2462): S_min floor ...917569 and ceiling ...917570; S_max floor ...932398 and ceiling ...932399.
 
 D53 adopts the invariant as the handoff check for T31. The lane test that implements it in test_e_cosmo.py is pending. The gate and D45 stay unedited.
+
+## T32 pair count and open reference gap (E-cosmo D54)
+
+Calcite (board 2769) could not reproduce the 218 in T32 from the 130 fixture sum fields. The count is of (edge, fixture-sum) pairs, and the T32 bullet above now says so. For each of the six T32 edges, the builder takes each fixture of box_fixtures, interval_fixtures, rows and subregion_probes that is not joint, has no lightest_lo_eV, and has the edge's ordering and lightest mass (0 when absent). It counts each present field among sum_eV, sum_lo_eV and sum_hi_eV, so a fixture counts once per matching edge.
+
+- NO box3 floor: 39 pairs over 29 fixtures. NO central floor: 39 over 29. IO box3 floor: 28 over 22. IO central floor: 28 over 22. NO S_min: 42 over 33. NO S_max: 42 over 33. Total 218 = 2 x 39 + 2 x 28 + 2 x 42.
+- The 116 expectation fixtures carry 159 sum fields: sum_eV 73 (30 box, 14 probes, 29 rows), sum_lo_eV 43 and sum_hi_eV 43 (intervals). The 130 left out the 29 row fields. The other sum-named keys in the gate (sum_only_floors, the box_sum and lightest_where values, the sum_NO_95 and sum_IO_95 values, kill_sum, fiducial_sum_meV) sit outside the fixtures, so T32 does not count them.
+- Six row fixtures store lightest_eV as a JSON number (R06, R10, R11, R12, R19, R22). The builder converts them with repr, which is exact for these short decimals. R12 at 0.0225 adds one pair to each NO 0.0225 edge, so a binary64 reading gives 216. The reproduce step must convert the same way.
+- Every sum is rational and every edge irrational, so no sum equals an edge. The pair count shows coverage; the irrationality is the proof.
+- Open reference gap: the ten T24 step (ii) intervals cross symbolic edges 12 times (board 2728), and ten of those crossings resolve to the six boundary_references. The other two are upper edges: I05 at S_max(NO, 0.022), with radicands 1129/2000000 and 1531/500000, and I11 at S_max(IO, 0.0225), with radicands 12213/4000000 and 59681/20000000. Both pairs match corner() exactly. No frozen expectation depends on them. Proposed: an additive v2.9 that lists both edges and adds their T32 rows, with no change to any verdict. Not yet made.
