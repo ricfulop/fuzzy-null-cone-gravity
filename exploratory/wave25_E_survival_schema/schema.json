@@ -119,7 +119,7 @@
       "properties": {
         "check_id": {"type": "string", "minLength": 1},
         "purpose": {"enum": ["current_exclusion", "future_sensitivity"]},
-        "status": {"enum": ["compatible", "incompatible", "unresolved", "not_applicable", "projected_test_priority", "beyond_projected_sensitivity"]},
+        "status": {"enum": ["compatible", "incompatible", "unresolved", "not_applicable", "projected_test_priority", "beyond_projected_sensitivity", "open_not_excluded_by_bounded_window"]},
         "description": {"type": "string", "minLength": 1},
         "assumptions": {"type": "array", "items": {"type": "string"}},
         "comparison": {"$ref": "#/$defs/comparison"},
@@ -129,7 +129,7 @@
         {
           "if": {"properties": {"purpose": {"const": "current_exclusion"}}, "required": ["purpose"]},
           "then": {
-            "properties": {"status": {"enum": ["compatible", "incompatible", "unresolved", "not_applicable"]}},
+            "properties": {"status": {"enum": ["compatible", "incompatible", "unresolved", "not_applicable", "open_not_excluded_by_bounded_window"]}},
             "allOf": [
               {
                 "if": {"properties": {"status": {"enum": ["compatible", "incompatible"]}}, "required": ["status"]},
@@ -152,6 +152,10 @@
           "then": {"required": ["evidence_ids"], "properties": {"evidence_ids": {"minItems": 1}}}
         },
         {
+          "if": {"properties": {"status": {"const": "open_not_excluded_by_bounded_window"}}, "required": ["status"]},
+          "then": {"required": ["evidence_ids"], "properties": {"evidence_ids": {"minItems": 1}}}
+        },
+        {
           "if": {
             "properties": {"comparison": {"properties": {"lhs": {"type": "null"}}, "required": ["lhs"]}},
             "required": ["comparison"]
@@ -159,21 +163,41 @@
           "then": {"properties": {"status": {"const": "unresolved"}}}
         },
         {
-          "if": {"properties": {"status": {"const": "unresolved"}}, "required": ["status", "comparison"]},
-          "then": {"properties": {"comparison": {"properties": {"lhs": {"type": "null"}}, "required": ["lhs"]}}}
+          "if": {
+            "properties": {"comparison": {"properties": {"lhs": {"type": ["number", "object"]}}, "required": ["lhs"]}},
+            "required": ["comparison"]
+          },
+          "then": {"properties": {"comparison": {"required": ["candidate_label"]}}}
         }
       ]
     },
     "comparison": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["lhs", "operator", "rhs", "unit", "interpretation"],
+      "required": ["lhs", "operator", "rhs", "unit", "interpretation", "quantity", "threshold_label"],
       "properties": {
-        "lhs": {"oneOf": [{"type": "number"}, {"type": "null"}]},
+        "lhs": {
+          "oneOf": [
+            {"type": "number"},
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["lower", "upper"],
+              "properties": {
+                "lower": {"oneOf": [{"type": "number"}, {"type": "null"}]},
+                "upper": {"oneOf": [{"type": "number"}, {"type": "null"}]}
+              }
+            }
+          ]
+        },
         "operator": {"enum": ["<", "<=", "=", ">=", ">", "in", "not_in"]},
         "rhs": {},
         "unit": {"type": "string", "minLength": 1},
-        "interpretation": {"type": "string", "minLength": 1}
+        "interpretation": {"type": "string", "minLength": 1},
+        "quantity": {"type": "string", "minLength": 1},
+        "threshold_label": {"type": "string", "minLength": 1},
+        "candidate_label": {"type": "string", "minLength": 1}
       },
       "allOf": [
         {

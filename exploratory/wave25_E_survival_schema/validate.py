@@ -53,29 +53,90 @@ def _contains_nonfinite(value: Any) -> bool:
     return False
 
 
-def _comparison_holds(comparison: dict[str, Any]) -> bool:
+def _comparison_outcome(comparison: dict[str, Any]) -> str:
+    """Return satisfied, violated, or unresolved for a scalar or bounded interval."""
     lhs = comparison["lhs"]
     operator = comparison["operator"]
     rhs = comparison["rhs"]
+    if operator in {"in", "not_in"} and rhs[0] > rhs[1]:
+        raise ValueError("comparison range lower bound exceeds upper bound")
+    if lhs is None:
+        return "unresolved"
+
+    def scalar_outcome(value: float) -> str:
+        if operator == "<":
+            holds = value < rhs
+        elif operator == "<=":
+            holds = value <= rhs
+        elif operator == "=":
+            holds = math.isclose(value, rhs, rel_tol=1e-12, abs_tol=0.0)
+        elif operator == ">=":
+            holds = value >= rhs
+        elif operator == ">":
+            holds = value > rhs
+        elif operator == "in":
+            holds = rhs[0] <= value <= rhs[1]
+        elif operator == "not_in":
+            holds = not rhs[0] <= value <= rhs[1]
+        else:
+            raise ValueError(f"unsupported comparison operator: {operator}")
+        return "satisfied" if holds else "violated"
+
+    if isinstance(lhs, (int, float)):
+        return scalar_outcome(lhs)
+
+    lower, upper = lhs["lower"], lhs["upper"]
+    if lower is None and upper is None:
+        raise ValueError("candidate interval must have at least one finite endpoint")
+    if lower is not None and upper is not None and lower > upper:
+        raise ValueError("candidate interval lower bound exceeds upper bound")
+
     if operator == "<":
-        return lhs < rhs
-    if operator == "<=":
-        return lhs <= rhs
-    if operator == "=":
-        return math.isclose(lhs, rhs, rel_tol=1e-12, abs_tol=0.0)
-    if operator == ">=":
-        return lhs >= rhs
-    if operator == ">":
-        return lhs > rhs
-    if operator == "in":
-        if rhs[0] > rhs[1]:
-            raise ValueError("comparison range lower bound exceeds upper bound")
-        return rhs[0] <= lhs <= rhs[1]
-    if operator == "not_in":
-        if rhs[0] > rhs[1]:
-            raise ValueError("comparison range lower bound exceeds upper bound")
-        return not rhs[0] <= lhs <= rhs[1]
-    raise ValueError(f"unsupported comparison operator: {operator}")
+        if upper is not None and upper < rhs:
+            return "satisfied"
+        if lower is not None and lower >= rhs:
+            return "violated"
+    elif operator == "<=":
+        if upper is not None and upper <= rhs:
+            return "satisfied"
+        if lower is not None and lower > rhs:
+            return "violated"
+    elif operator == ">":
+        if lower is not None and lower > rhs:
+            return "satisfied"
+        if upper is not None and upper <= rhs:
+            return "violated"
+    elif operator == ">=":
+        if lower is not None and lower >= rhs:
+            return "satisfied"
+        if upper is not None and upper < rhs:
+            return "violated"
+    elif operator == "=":
+        if lower is not None and upper is not None and lower == upper and math.isclose(lower, rhs, rel_tol=1e-12, abs_tol=0.0):
+            return "satisfied"
+        if (upper is not None and upper < rhs) or (lower is not None and lower > rhs):
+            return "violated"
+    elif operator == "in":
+        if lower is not None and upper is not None and lower >= rhs[0] and upper <= rhs[1]:
+            return "satisfied"
+        if (upper is not None and upper < rhs[0]) or (lower is not None and lower > rhs[1]):
+            return "violated"
+    elif operator == "not_in":
+        if (upper is not None and upper < rhs[0]) or (lower is not None and lower > rhs[1]):
+            return "satisfied"
+        if lower is not None and upper is not None and lower >= rhs[0] and upper <= rhs[1]:
+            return "violated"
+    else:
+        raise ValueError(f"unsupported comparison operator: {operator}")
+    return "unresolved"
+
+
+def _same_numeric_value(left: Any, right: Any) -> bool:
+    if isinstance(left, dict) and isinstance(right, dict):
+        return left == right
+    if isinstance(left, (int, float)) and isinstance(right, (int, float)):
+        return math.isclose(left, right, rel_tol=1e-12, abs_tol=0.0)
+    return False
 
 
 def _semantic_errors(document: dict[str, Any]) -> list[str]:
@@ -114,17 +175,30 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
             if any(source_id not in source_ids for source_id in check.get("evidence_ids", [])):
                 errors.append(f"{cid}/{check_id}: evidence_ids must resolve to corridor evidence")
             comparison = check.get("comparison")
-            if check_status in {"compatible", "incompatible", "projected_test_priority", "beyond_projected_sensitivity"}:
-                holds = bool(comparison) and _comparison_holds(comparison)
-                positive_status = (
-                    "compatible" if purpose == "current_exclusion" else "projected_test_priority"
-                )
-                if holds != (check_status == positive_status):
-                    errors.append(f"{cid}/{check_id}: recorded comparison does not support {check_status}")
-            elif check_status == "unresolved" and comparison and comparison["lhs"] is not None:
-                errors.append(f"{cid}/{check_id}: unresolved check may only carry a threshold with no candidate value")
-            elif check_status == "not_applicable" and comparison:
-                errors.append(f"{cid}/{check_id}: not_applicable check cannot carry a decision comparison")
+            if comparison:
+                threshold_label = comparison["threshold_label"]
+                lhs = comparison["lhs"]
+                if lhs is not None and comparison.get("candidate_label") != threshold_label:
+                    errors.append(f"{cid}/{check_id}: candidate and threshold labels must match")
+                if cid == "short_range_gravity" and threshold_label not in {"abs_alpha", "signed_positive"}:
+                    errors.append(f"{cid}/{check_id}: short-range bound needs abs_alpha or signed_positive label")
+                if check_status in {"compatible", "incompatible", "projected_test_priority", "beyond_projected_sensitivity"}:
+                    outcome = _comparison_outcome(comparison)
+                    expected_outcome = (
+                        "satisfied"
+                        if check_status in {"compatible", "projected_test_priority"}
+                        else "violated"
+                    )
+                    if outcome != expected_outcome:
+                        errors.append(f"{cid}/{check_id}: recorded comparison outcome is {outcome}, not {expected_outcome}")
+                elif check_status == "unresolved" and _comparison_outcome(comparison) != "unresolved":
+                    errors.append(f"{cid}/{check_id}: unresolved check has a decisive comparison outcome")
+                elif check_status == "not_applicable":
+                    errors.append(f"{cid}/{check_id}: not_applicable check cannot carry a decision comparison")
+            if check_status == "open_not_excluded_by_bounded_window" and (
+                cid != "short_range_gravity" or purpose != "current_exclusion"
+            ):
+                errors.append(f"{cid}/{check_id}: bounded-window open status is only valid for a current short-range check")
 
         if applicability == "out_of_scope" and status != "not_applicable":
             errors.append(f"{cid}: out-of-scope corridor must be not_applicable")
@@ -156,6 +230,52 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
                 errors.append(f"{cid}: at least one current exclusion check is required")
             if status == "not_applicable":
                 errors.append(f"{cid}: in-scope corridor cannot be not_applicable")
+
+    short_range = next(row for row in corridors if row["corridor_id"] == "short_range_gravity")
+    short_alpha = document["candidate"]["parameters"].get("short_range_alpha")
+    alpha_bound_checks = [
+        check
+        for check in short_range["checks"]
+        if check.get("purpose") == "current_exclusion"
+        and check.get("comparison", {}).get("quantity") == "alpha"
+        and check.get("comparison", {}).get("lhs") is not None
+    ]
+    if alpha_bound_checks and short_alpha is None:
+        errors.append("decisive alpha bounds require candidate.parameters.short_range_alpha")
+    if short_alpha is not None:
+        if isinstance(short_alpha, bool):
+            errors.append("short_range_alpha must be a number or a lower/upper interval")
+            alpha_lower = None
+            alpha_upper = None
+        elif isinstance(short_alpha, (int, float)):
+            alpha_lower = short_alpha
+            alpha_upper = short_alpha
+        elif (
+            isinstance(short_alpha, dict)
+            and set(short_alpha) == {"lower", "upper"}
+            and all(
+                endpoint is None
+                or (isinstance(endpoint, (int, float)) and not isinstance(endpoint, bool))
+                for endpoint in short_alpha.values()
+            )
+        ):
+            alpha_lower = short_alpha["lower"]
+            alpha_upper = short_alpha["upper"]
+            if alpha_lower is not None and alpha_upper is not None and alpha_lower > alpha_upper:
+                errors.append("short_range_alpha interval lower bound exceeds upper bound")
+        else:
+            errors.append("short_range_alpha must be a number or a lower/upper interval")
+            alpha_lower = None
+            alpha_upper = None
+        if alpha_bound_checks and alpha_lower is not None and alpha_lower > 0:
+            for check in alpha_bound_checks:
+                if not _same_numeric_value(check["comparison"]["lhs"], short_alpha):
+                    errors.append(f"{check['check_id']}: compared alpha must match the candidate alpha input")
+        if alpha_lower is None or alpha_lower <= 0:
+            if short_range["applicability"] != "unknown" or short_range["status"] != "unresolved":
+                errors.append("non-positive or sign-uncertain alpha requires an unresolved short-range template check")
+            if any(check["status"] != "unresolved" for check in short_range["checks"]):
+                errors.append("non-positive or sign-uncertain alpha cannot receive a Yukawa verdict")
 
     required_rows = [row for row in corridors if row["required"]]
     failed = [

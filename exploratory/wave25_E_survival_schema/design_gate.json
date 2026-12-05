@@ -38,6 +38,8 @@
     "Mutation checks reject missing provenance, invalid status values, unsupported corridor identifiers, and an unjustified aggregate PASS.",
     "Future sensitivity checks cannot create a current exclusion or change the current-survival aggregate.",
     "A rule that does not cover the candidate's full model interval cannot be converted into a compatibility claim.",
+    "Every comparison has a threshold label; candidate and bound labels must match, including abs_alpha versus signed_positive.",
+    "Interval comparisons use both endpoints: a crossing interval remains unresolved, and a non-positive short-range alpha never triggers an attractive-template exception.",
     "No scientific threshold is inferred or merged across disjoint model classes."
   ],
   "verification_command": "pytest -p no:cacheprovider -W error exploratory/wave25_E_survival_schema/test_schema.py",

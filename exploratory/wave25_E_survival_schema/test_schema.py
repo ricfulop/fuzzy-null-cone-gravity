@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import copy
 import json
 from pathlib import Path
 
@@ -18,6 +17,7 @@ def synthetic_candidate() -> dict:
     corridors = []
     for corridor_id in sorted(CORRIDOR_IDS):
         evidence_id = f"synthetic-source:{corridor_id}"
+        bound_label = "abs_alpha" if corridor_id == "short_range_gravity" else f"synthetic:{corridor_id}"
         corridors.append(
             {
                 "corridor_id": corridor_id,
@@ -40,6 +40,9 @@ def synthetic_candidate() -> dict:
                             "rhs": 2.0,
                             "unit": "arbitrary-test-units",
                             "interpretation": "Synthetic acceptance bound only.",
+                            "quantity": "synthetic_measure",
+                            "threshold_label": bound_label,
+                            "candidate_label": bound_label,
                         },
                         "evidence_ids": [evidence_id],
                     }
@@ -60,7 +63,7 @@ def synthetic_candidate() -> dict:
             "candidate_id": "SYNTHETIC-ONLY",
             "model_class": "test-fixture",
             "class_scope": "Synthetic fixture used only to exercise the schema.",
-            "parameters": {"x": 1},
+            "parameters": {"x": 1, "short_range_alpha": 1.0, "short_range_lambda_um": 40.0},
             "parameter_set_sha256": "a" * 64,
         },
         "protocol": {
@@ -103,11 +106,150 @@ def test_future_test_priority_does_not_exclude_or_change_day0_result() -> None:
                 "rhs": 2.0,
                 "unit": "arbitrary-test-units",
                 "interpretation": "Synthetic future test-priority condition only.",
+                "quantity": "synthetic_measure",
+                "threshold_label": "synthetic-future-bound",
+                "candidate_label": "synthetic-future-bound",
             },
             "evidence_ids": [row["evidence"][0]["identifier"]],
         }
     )
     validate_document(document)
+
+
+@pytest.mark.parametrize(
+    "lambda_um, alpha, label, threshold, expected",
+    [
+        (40.0, 1.0, "abs_alpha", 0.877, "incompatible"),
+        (40.0, 1.0, "signed_positive", 1.06, "compatible"),
+        (45.0, 0.6, "abs_alpha", 0.585, "incompatible"),
+        (45.0, 0.6, "signed_positive", 0.699, "compatible"),
+    ],
+)
+def test_short_range_likelihood_label_changes_bound_outcome(
+    lambda_um: float, alpha: float, label: str, threshold: float, expected: str
+) -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"]["short_range_alpha"] = alpha
+    document["candidate"]["parameters"]["short_range_lambda_um"] = lambda_um
+    row = next(c for c in document["corridors"] if c["corridor_id"] == "short_range_gravity")
+    row["status"] = expected
+    check = row["checks"][0]
+    check["status"] = expected
+    check["check_id"] = f"{label}_alpha_at_{lambda_um:g}_um"
+    check["description"] = "Synthetic convention fixture; no new observational limit."
+    check["comparison"] = {
+        "lhs": alpha,
+        "operator": "<=",
+        "rhs": threshold,
+        "unit": "dimensionless",
+        "interpretation": "Candidate alpha must not exceed the matching labelled bound.",
+        "quantity": "alpha",
+        "threshold_label": label,
+        "candidate_label": label,
+    }
+    if expected == "incompatible":
+        document["aggregate"]["status"] = "excluded"
+        document["aggregate"]["exclusion_reasons"] = [f"{row['corridor_id']}/{check['check_id']}"]
+    validate_document(document)
+
+
+def test_short_range_label_mismatch_is_rejected() -> None:
+    document = synthetic_candidate()
+    row = next(c for c in document["corridors"] if c["corridor_id"] == "short_range_gravity")
+    row["checks"][0]["comparison"]["candidate_label"] = "signed_positive"
+    with pytest.raises(ValueError, match="labels must match"):
+        validate_document(document)
+
+
+def test_unlabeled_bound_is_rejected() -> None:
+    document = synthetic_candidate()
+    row = next(c for c in document["corridors"] if c["corridor_id"] == "short_range_gravity")
+    row["checks"][0]["comparison"].pop("threshold_label")
+    with pytest.raises(ValueError, match="schema validation failed"):
+        validate_document(document)
+
+
+def test_short_range_negative_alpha_stays_unresolved_without_exception() -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"]["short_range_alpha"] = -1.0
+    row = next(c for c in document["corridors"] if c["corridor_id"] == "short_range_gravity")
+    row["applicability"] = "unknown"
+    row["status"] = "unresolved"
+    row["checks"][0]["status"] = "unresolved"
+    row["checks"][0].pop("comparison")
+    document["aggregate"]["status"] = "unresolved"
+    validate_document(document)
+
+    row["applicability"] = "in_scope"
+    row["status"] = "compatible"
+    check = row["checks"][0]
+    check["status"] = "compatible"
+    check["comparison"] = {
+        "lhs": 1.0,
+        "operator": "<=",
+        "rhs": 2.0,
+        "unit": "dimensionless",
+        "interpretation": "Synthetic bound mutation.",
+        "quantity": "alpha",
+        "threshold_label": "abs_alpha",
+        "candidate_label": "abs_alpha",
+    }
+    with pytest.raises(ValueError, match="non-positive or sign-uncertain"):
+        validate_document(document)
+
+
+@pytest.mark.parametrize(
+    "interval, expected",
+    [
+        ({"lower": 6.0e33, "upper": 7.0e33}, "compatible"),
+        ({"lower": 5.0e33, "upper": 5.9e33}, "incompatible"),
+        ({"lower": 5.0e33, "upper": 6.0e33}, "unresolved"),
+    ],
+)
+def test_proton_lifetime_interval_uses_both_endpoints(interval: dict, expected: str) -> None:
+    document = synthetic_candidate()
+    row = next(c for c in document["corridors"] if c["corridor_id"] == "proton_decay")
+    row["status"] = expected
+    check = row["checks"][0]
+    check["check_id"] = "current_sk_p_to_nubar_k_partial_lifetime"
+    check["status"] = expected
+    check["comparison"] = {
+        "lhs": interval,
+        "operator": ">",
+        "rhs": 5.9e33,
+        "unit": "years",
+        "interpretation": "The full candidate partial-lifetime interval must exceed the current lower limit.",
+        "quantity": "partial_lifetime_tau_over_B",
+        "threshold_label": "superk_90cl_p_to_nu_bar_K_plus",
+        "candidate_label": "superk_90cl_p_to_nu_bar_K_plus",
+    }
+    if expected == "incompatible":
+        document["aggregate"]["status"] = "excluded"
+        document["aggregate"]["exclusion_reasons"] = [f"{row['corridor_id']}/{check['check_id']}"]
+    elif expected == "unresolved":
+        document["aggregate"]["status"] = "unresolved"
+    validate_document(document)
+
+
+def test_reversed_candidate_interval_is_rejected() -> None:
+    document = synthetic_candidate()
+    row = next(c for c in document["corridors"] if c["corridor_id"] == "proton_decay")
+    row["status"] = "unresolved"
+    check = row["checks"][0]
+    check["status"] = "unresolved"
+    check["comparison"] = {
+        "lhs": {"lower": 7.0e33, "upper": 5.0e33},
+        "operator": ">",
+        "rhs": 5.9e33,
+        "unit": "years",
+        "interpretation": "Malformed interval mutation.",
+        "quantity": "partial_lifetime_tau_over_B",
+        "threshold_label": "superk_90cl_p_to_nu_bar_K_plus",
+        "candidate_label": "superk_90cl_p_to_nu_bar_K_plus",
+    }
+    document["aggregate"]["status"] = "unresolved"
+    with pytest.raises(ValueError, match="lower bound exceeds upper bound"):
+        validate_document(document)
 
 
 def test_known_threshold_without_candidate_prediction_stays_unresolved() -> None:
@@ -131,6 +273,8 @@ def test_known_threshold_without_candidate_prediction_stays_unresolved() -> None
         "rhs": 2.4e34,
         "unit": "years",
         "interpretation": "Candidate partial lifetime must exceed the current lower limit.",
+        "quantity": "partial_lifetime_tau_over_B",
+        "threshold_label": "superk_90cl_p_to_e_plus_pi0",
     }
     validate_document(document)
 
@@ -140,10 +284,15 @@ def test_rule_coverage_gap_does_not_become_day0_compatibility() -> None:
     row = next(c for c in document["corridors"] if c["corridor_id"] == "short_range_gravity")
     row["status"] = "unresolved"
     check = row["checks"][0]
-    check["status"] = "not_applicable"
+    check["status"] = "open_not_excluded_by_bounded_window"
     check.pop("comparison")
     document["aggregate"]["status"] = "unresolved"
     validate_document(document)
+
+    row["status"] = "compatible"
+    document["aggregate"]["status"] = "survives_day0"
+    with pytest.raises(ValueError, match="compatible corridor needs"):
+        validate_document(document)
 
 
 def test_mutation_missing_required_evidence_is_rejected() -> None:
@@ -172,7 +321,7 @@ def test_mutation_unresolved_check_cannot_hide_failed_comparison() -> None:
     check = document["corridors"][0]["checks"][0]
     check["status"] = "unresolved"
     check["comparison"]["lhs"] = 3.0
-    with pytest.raises(ValueError, match="schema validation failed"):
+    with pytest.raises(ValueError, match="semantic validation failed"):
         validate_document(document)
 
 
