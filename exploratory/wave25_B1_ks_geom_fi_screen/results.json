@@ -1,0 +1,6756 @@
+{
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "catalog_summary": {
+    "engine_errors_count": 0,
+    "hodge_pairs_queried": 38,
+    "pulsar_b2_6_audited": 6,
+    "pulsar_b2_6_g2_certified": 6,
+    "pulsar_b2_6_g3_certified": 1,
+    "pulsar_b2_6_h21_zero": 0,
+    "stage1_dp1_quads_total": 30057,
+    "stage1_dp1_zero_deficit_total": 30057,
+    "stage1_favorable": 84,
+    "stage1_p2_strict_ready_total": 11740,
+    "stage1_p2_triangles_total": 11740,
+    "stage1_parsed": 164,
+    "stage1_trilayer_eligible_lM_ge_h21_plus_6": 2,
+    "stage1_zero_deficit_polytopes": 83,
+    "stage2_frst_tested": 25,
+    "stage2_g2_certified": 22,
+    "stage3_g3_certified": 9,
+    "stage3_g3_certified_h21_plus_zero": 2,
+    "stage3_o_plane_disjoint_survivors": 0,
+    "stage4_b2_handoff_count": 9
+  },
+  "engine_errors": [],
+  "figures": {
+    "catalog_funnel": {
+      "fonts": [
+        "Arial-BoldMT",
+        "ArialMT"
+      ],
+      "pdf": "/Users/ricfulop/.local/share/openresearch/local-runs/f8052ee9-981f-4ee9-94be-6fbc3e1a02f1/repo/exploratory/wave25_B1_ks_geom_fi_screen/figures/b1_catalog_funnel.pdf",
+      "png": "/Users/ricfulop/.local/share/openresearch/local-runs/f8052ee9-981f-4ee9-94be-6fbc3e1a02f1/repo/exploratory/wave25_B1_ks_geom_fi_screen/figures/b1_catalog_funnel.png"
+    },
+    "mukai_fi": {
+      "fonts": [
+        "Arial-BoldMT",
+        "ArialMT"
+      ],
+      "pdf": "/Users/ricfulop/.local/share/openresearch/local-runs/f8052ee9-981f-4ee9-94be-6fbc3e1a02f1/repo/exploratory/wave25_B1_ks_geom_fi_screen/figures/b1_mukai_fi_classification.pdf",
+      "png": "/Users/ricfulop/.local/share/openresearch/local-runs/f8052ee9-981f-4ee9-94be-6fbc3e1a02f1/repo/exploratory/wave25_B1_ks_geom_fi_screen/figures/b1_mukai_fi_classification.png"
+    }
+  },
+  "g1_controls": {
+    "D1_main": {
+      "L_budget": "60",
+      "checks": {
+        "L_budget_match": true,
+        "favorable": true,
+        "hodge_match": true,
+        "p2_strict_ready_match": true,
+        "p2_triangles_match": true
+      },
+      "h11": 113,
+      "h21": 5,
+      "lM_dual_points": 12,
+      "p2_strict_ready": 0,
+      "p2_triangles": 739,
+      "passed": true
+    },
+    "D3": {
+      "L_budget": "44",
+      "checks": {
+        "L_budget_match": true,
+        "favorable": true,
+        "hodge_match": true,
+        "p2_strict_ready_match": true,
+        "p2_triangles_match": true
+      },
+      "h11": 81,
+      "h21": 5,
+      "lM_dual_points": 11,
+      "p2_strict_ready": 0,
+      "p2_triangles": 168,
+      "passed": true
+    },
+    "aule_AdS": {
+      "L_budget": "50",
+      "N_O3": 40,
+      "checks": {
+        "L_budget_match": true,
+        "N_O3_match": true,
+        "favorable": true,
+        "hodge_match": true,
+        "p2_strict_ready_match": true,
+        "p2_triangles_match": true,
+        "sum_chi_O7_match": true
+      },
+      "fan_cones": 462,
+      "fan_volume": 608,
+      "h11": 93,
+      "h21": 5,
+      "h21_plus": 0,
+      "lM_dual_points": 11,
+      "mukai_fi_checks": {
+        "dP0": true,
+        "dP1": true,
+        "dP2": false,
+        "dP3": false
+      },
+      "p2_strict_ready": 300,
+      "p2_triangles": 300,
+      "passed": true,
+      "sum_chi_O7": 160
+    },
+    "orome_AdS": {
+      "L_budget": "50",
+      "N_O3": 34,
+      "checks": {
+        "L_budget_match": true,
+        "N_O3_match": true,
+        "favorable": true,
+        "hodge_match": true,
+        "mukai_fi_match": true,
+        "p2_strict_ready_match": true,
+        "p2_triangles_match": true,
+        "sum_chi_O7_match": true
+      },
+      "fan_cones": 442,
+      "fan_volume": 608,
+      "h11": 93,
+      "h21": 5,
+      "h21_plus": 0,
+      "lM_dual_points": 11,
+      "mukai_fi_checks": {
+        "dP0": true,
+        "dP1": true,
+        "dP2": false,
+        "dP3": false
+      },
+      "p2_strict_ready": 312,
+      "p2_triangles": 312,
+      "passed": true,
+      "sum_chi_O7": 166
+    }
+  },
+  "g2_records": [
+    {
+      "L_budget": "40",
+      "L_budget_float": 40.0,
+      "S3": 9,
+      "b2_schema_v2": {
+        "L_budget": "40",
+        "L_convention": "quotient_mobile_D3_units_L_eq_(N_O3+sum_chi_O7)/4",
+        "S_type": "dP0",
+        "dual_vertices_M": [
+          [
+            -5,
+            -3,
+            -1,
+            -2
+          ],
+          [
+            -4,
+            -2,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            2
+          ]
+        ],
+        "h11": 75,
+        "h11_minus": 0,
+        "h21": 3,
+        "h21_minus": 3,
+        "h21_plus": 0,
+        "h3_minus_basis_provenance": "Exact single-parity sign-flip involution t=[1, 1, 1, 0]: O5=0, O7-disjoint=True, N_O3=17 + sum_chi_O7=143 = 2*(2+75+3) => h21_plus=0, H^3_-(X,Z) = H^3(X,Z).",
+        "id": "KS_75_3_08",
+        "neutral_condenser_rank": 74,
+        "o3_count": 17,
+        "o7_hits_S": true,
+        "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+        "orientifold_type": "sign_flip",
+        "r_S": 1,
+        "sum_chi_o7": 143
+      },
+      "best_orientifold": {
+        "L_budget": "40",
+        "L_budget_float": 40.0,
+        "L_budget_naive": "40",
+        "N_O3": 17,
+        "disjoint_rigid_rank": 74,
+        "e3_condenser_count": 59,
+        "even_monomials_in_Delta": 1,
+        "g3_pass": true,
+        "g3_pass_h21_zero": true,
+        "h11_minus": 0,
+        "h21_minus": 3,
+        "h21_plus": 0,
+        "lM_dual_points": 9,
+        "lefschetz_exact": true,
+        "lefschetz_sum": 160,
+        "lefschetz_target_h21_zero": 160,
+        "lefschetz_valid": true,
+        "monomial_h21_minus": null,
+        "monomial_matches_lefschetz": null,
+        "mukai_fi": {
+          "dp_n": 0,
+          "fi_admissible": true,
+          "max_unitary_pairs": 1,
+          "mukai_trace": 1,
+          "o_plane_intersects_s": true,
+          "picard_rank": 1,
+          "status": "MUKAI_FI_PASS_DP0"
+        },
+        "o3_cones_count": 17,
+        "o3_on_S": 1,
+        "o5_curves_count": 0,
+        "o7_count": 17,
+        "o7_disjoint_on_X": true,
+        "o7_intersections_count": 0,
+        "o7_meeting_S": [
+          14
+        ],
+        "o7_rays": [
+          2,
+          4,
+          10,
+          12,
+          14,
+          20,
+          22,
+          28,
+          30,
+          32,
+          38,
+          40,
+          66,
+          68,
+          76,
+          78,
+          100
+        ],
+        "odd_monomials_in_Delta": 8,
+        "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+        "parity_t": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "s_is_o7": false,
+        "smooth_o3_o7": true,
+        "so8_condenser_count": 15,
+        "sum_chi_O7": 143
+      },
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 552,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 3,
+        "status": "CERTIFIED",
+        "total_walls": 800,
+        "zero_walls": 9
+      },
+      "disjoint_rigid_count": 74,
+      "disjoint_rigid_rank": 74,
+      "dp_n": 0,
+      "fan_cones": 400,
+      "fan_seed": 0,
+      "fan_sha256": "f5f170ebd0ba93ab349b925f2a99dfb0ee220e9e8a65f75b765ffc120ae8b549",
+      "fan_volume": 512,
+      "g2_pass": true,
+      "g3_h21_zero_count": 2,
+      "g3_pass": true,
+      "g3_pass_h21_zero": true,
+      "g3_passing_orientifolds": [
+        {
+          "L_budget": "40",
+          "L_budget_float": 40.0,
+          "L_budget_naive": "40",
+          "N_O3": 17,
+          "disjoint_rigid_rank": 74,
+          "e3_condenser_count": 59,
+          "even_monomials_in_Delta": 1,
+          "g3_pass": true,
+          "g3_pass_h21_zero": true,
+          "h11_minus": 0,
+          "h21_minus": 3,
+          "h21_plus": 0,
+          "lM_dual_points": 9,
+          "lefschetz_exact": true,
+          "lefschetz_sum": 160,
+          "lefschetz_target_h21_zero": 160,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": null,
+          "monomial_matches_lefschetz": null,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 17,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 17,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            14
+          ],
+          "o7_rays": [
+            2,
+            4,
+            10,
+            12,
+            14,
+            20,
+            22,
+            28,
+            30,
+            32,
+            38,
+            40,
+            66,
+            68,
+            76,
+            78,
+            100
+          ],
+          "odd_monomials_in_Delta": 8,
+          "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+          "parity_t": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 15,
+          "sum_chi_O7": 143
+        },
+        {
+          "L_budget": "40",
+          "L_budget_float": 40.0,
+          "L_budget_naive": "40",
+          "N_O3": 25,
+          "disjoint_rigid_rank": 74,
+          "e3_condenser_count": 57,
+          "even_monomials_in_Delta": 1,
+          "g3_pass": true,
+          "g3_pass_h21_zero": true,
+          "h11_minus": 0,
+          "h21_minus": 3,
+          "h21_plus": 0,
+          "lM_dual_points": 9,
+          "lefschetz_exact": true,
+          "lefschetz_sum": 160,
+          "lefschetz_target_h21_zero": 160,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": null,
+          "monomial_matches_lefschetz": null,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 25,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 18,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            1
+          ],
+          "o7_rays": [
+            1,
+            3,
+            5,
+            11,
+            13,
+            19,
+            21,
+            23,
+            29,
+            31,
+            37,
+            39,
+            41,
+            67,
+            71,
+            73,
+            77,
+            83
+          ],
+          "odd_monomials_in_Delta": 8,
+          "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+          "parity_t": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 17,
+          "sum_chi_O7": 135
+        }
+      ],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 75,
+      "h21": 3,
+      "h21_minus": 3,
+      "h21_plus": 0,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        1,
+        9,
+        14
+      ],
+      "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+      "orientifolds_tested": 14,
+      "polytope_id": "KS_75_3_08",
+      "smooth_orientifolds": 2,
+      "star_verts": [
+        1,
+        9,
+        14
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 8,
+      "tight_facets": [
+        3,
+        4
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": true
+    },
+    {
+      "L_budget": "32",
+      "L_budget_float": 32.0,
+      "S3": 9,
+      "b2_schema_v2": {
+        "L_budget": "32",
+        "L_convention": "quotient_mobile_D3_units_L_eq_(N_O3+sum_chi_O7)/4",
+        "S_type": "dP0",
+        "dual_vertices_M": [
+          [
+            -3,
+            -1,
+            -1,
+            -2
+          ],
+          [
+            -2,
+            -1,
+            0,
+            0
+          ],
+          [
+            -2,
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            2
+          ]
+        ],
+        "h11": 59,
+        "h11_minus": 0,
+        "h21": 3,
+        "h21_minus": 3,
+        "h21_plus": 0,
+        "h3_minus_basis_provenance": "Exact single-parity sign-flip involution t=[1, 1, 1, 0]: O5=0, O7-disjoint=True, N_O3=13 + sum_chi_O7=115 = 2*(2+59+3) => h21_plus=0, H^3_-(X,Z) = H^3(X,Z).",
+        "id": "KS_59_3_02",
+        "neutral_condenser_rank": 58,
+        "o3_count": 13,
+        "o7_hits_S": true,
+        "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+        "orientifold_type": "sign_flip",
+        "r_S": 1,
+        "sum_chi_o7": 115
+      },
+      "best_orientifold": {
+        "L_budget": "32",
+        "L_budget_float": 32.0,
+        "L_budget_naive": "32",
+        "N_O3": 13,
+        "disjoint_rigid_rank": 58,
+        "e3_condenser_count": 47,
+        "even_monomials_in_Delta": 1,
+        "g3_pass": true,
+        "g3_pass_h21_zero": true,
+        "h11_minus": 0,
+        "h21_minus": 3,
+        "h21_plus": 0,
+        "lM_dual_points": 9,
+        "lefschetz_exact": true,
+        "lefschetz_sum": 128,
+        "lefschetz_target_h21_zero": 128,
+        "lefschetz_valid": true,
+        "monomial_h21_minus": null,
+        "monomial_matches_lefschetz": null,
+        "mukai_fi": {
+          "dp_n": 0,
+          "fi_admissible": true,
+          "max_unitary_pairs": 1,
+          "mukai_trace": 1,
+          "o_plane_intersects_s": true,
+          "picard_rank": 1,
+          "status": "MUKAI_FI_PASS_DP0"
+        },
+        "o3_cones_count": 13,
+        "o3_on_S": 1,
+        "o5_curves_count": 0,
+        "o7_count": 13,
+        "o7_disjoint_on_X": true,
+        "o7_intersections_count": 0,
+        "o7_meeting_S": [
+          2
+        ],
+        "o7_rays": [
+          2,
+          6,
+          8,
+          12,
+          26,
+          28,
+          36,
+          38,
+          52,
+          56,
+          58,
+          62,
+          76
+        ],
+        "odd_monomials_in_Delta": 8,
+        "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+        "parity_t": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "s_is_o7": false,
+        "smooth_o3_o7": true,
+        "so8_condenser_count": 11,
+        "sum_chi_O7": 115
+      },
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 432,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 3,
+        "status": "CERTIFIED",
+        "total_walls": 626,
+        "zero_walls": 13
+      },
+      "disjoint_rigid_count": 58,
+      "disjoint_rigid_rank": 58,
+      "dp_n": 0,
+      "fan_cones": 313,
+      "fan_seed": 0,
+      "fan_sha256": "1bb07f7274e26b47b284f3d4f25c52337ec1bfbe77a9bc4b3de033aab9287748",
+      "fan_volume": 384,
+      "g2_pass": true,
+      "g3_h21_zero_count": 2,
+      "g3_pass": true,
+      "g3_pass_h21_zero": true,
+      "g3_passing_orientifolds": [
+        {
+          "L_budget": "32",
+          "L_budget_float": 32.0,
+          "L_budget_naive": "32",
+          "N_O3": 13,
+          "disjoint_rigid_rank": 58,
+          "e3_condenser_count": 47,
+          "even_monomials_in_Delta": 1,
+          "g3_pass": true,
+          "g3_pass_h21_zero": true,
+          "h11_minus": 0,
+          "h21_minus": 3,
+          "h21_plus": 0,
+          "lM_dual_points": 9,
+          "lefschetz_exact": true,
+          "lefschetz_sum": 128,
+          "lefschetz_target_h21_zero": 128,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": null,
+          "monomial_matches_lefschetz": null,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 13,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 13,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            2
+          ],
+          "o7_rays": [
+            2,
+            6,
+            8,
+            12,
+            26,
+            28,
+            36,
+            38,
+            52,
+            56,
+            58,
+            62,
+            76
+          ],
+          "odd_monomials_in_Delta": 8,
+          "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+          "parity_t": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 11,
+          "sum_chi_O7": 115
+        },
+        {
+          "L_budget": "32",
+          "L_budget_float": 32.0,
+          "L_budget_naive": "32",
+          "N_O3": 15,
+          "disjoint_rigid_rank": 58,
+          "e3_condenser_count": 45,
+          "even_monomials_in_Delta": 1,
+          "g3_pass": true,
+          "g3_pass_h21_zero": true,
+          "h11_minus": 0,
+          "h21_minus": 3,
+          "h21_plus": 0,
+          "lM_dual_points": 9,
+          "lefschetz_exact": true,
+          "lefschetz_sum": 128,
+          "lefschetz_target_h21_zero": 128,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": null,
+          "monomial_matches_lefschetz": null,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 15,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 14,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            3
+          ],
+          "o7_rays": [
+            1,
+            3,
+            7,
+            11,
+            13,
+            27,
+            31,
+            33,
+            37,
+            51,
+            53,
+            57,
+            61,
+            63
+          ],
+          "odd_monomials_in_Delta": 8,
+          "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+          "parity_t": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 13,
+          "sum_chi_O7": 113
+        }
+      ],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 59,
+      "h21": 3,
+      "h21_minus": 3,
+      "h21_plus": 0,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        2,
+        3,
+        10
+      ],
+      "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+      "orientifolds_tested": 14,
+      "polytope_id": "KS_59_3_02",
+      "smooth_orientifolds": 2,
+      "star_verts": [
+        2,
+        3,
+        10
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 5,
+      "tight_facets": [
+        4,
+        5
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": true
+    },
+    {
+      "L_budget": "38",
+      "L_budget_float": 38.0,
+      "S3": 9,
+      "b2_schema_v2": {
+        "L_budget": "38",
+        "L_convention": "quotient_mobile_D3_units_L_eq_(N_O3+sum_chi_O7)/4",
+        "S_type": "dP0",
+        "dual_vertices_M": [
+          [
+            -2,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -2,
+            -1,
+            -1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "h11": 74,
+        "h11_minus": 0,
+        "h21": 2,
+        "h21_minus": 1,
+        "h21_plus": 1,
+        "h3_minus_basis_provenance": "Exact single-parity sign-flip involution t=[1, 1, 1, 1]: O5=0, O7-disjoint=True, N_O3=27 + sum_chi_O7=125 = 152 => exact h21_plus=1, h21_minus=1, L_true=38. Physical fluxes must be restricted to the rank-4 H^3_- sublattice.",
+        "id": "KS_74_2_01",
+        "neutral_condenser_rank": 73,
+        "o3_count": 27,
+        "o7_hits_S": true,
+        "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+        "orientifold_type": "sign_flip",
+        "r_S": 1,
+        "sum_chi_o7": 125
+      },
+      "best_orientifold": {
+        "L_budget": "38",
+        "L_budget_float": 38.0,
+        "L_budget_naive": "39",
+        "N_O3": 27,
+        "disjoint_rigid_rank": 73,
+        "e3_condenser_count": 58,
+        "even_monomials_in_Delta": 1,
+        "g3_pass": true,
+        "g3_pass_h21_zero": false,
+        "h11_minus": 0,
+        "h21_minus": 1,
+        "h21_plus": 1,
+        "lM_dual_points": 7,
+        "lefschetz_exact": false,
+        "lefschetz_sum": 152,
+        "lefschetz_target_h21_zero": 156,
+        "lefschetz_valid": true,
+        "monomial_h21_minus": 1,
+        "monomial_matches_lefschetz": true,
+        "mukai_fi": {
+          "dp_n": 0,
+          "fi_admissible": true,
+          "max_unitary_pairs": 1,
+          "mukai_trace": 1,
+          "o_plane_intersects_s": true,
+          "picard_rank": 1,
+          "status": "MUKAI_FI_PASS_DP0"
+        },
+        "o3_cones_count": 27,
+        "o3_on_S": 1,
+        "o5_curves_count": 0,
+        "o7_count": 17,
+        "o7_disjoint_on_X": true,
+        "o7_intersections_count": 0,
+        "o7_meeting_S": [
+          18
+        ],
+        "o7_rays": [
+          1,
+          3,
+          5,
+          7,
+          14,
+          16,
+          18,
+          23,
+          25,
+          28,
+          44,
+          46,
+          49,
+          78,
+          80,
+          83,
+          87
+        ],
+        "odd_monomials_in_Delta": 6,
+        "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+        "parity_t": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "s_is_o7": false,
+        "smooth_o3_o7": true,
+        "so8_condenser_count": 16,
+        "sum_chi_O7": 125
+      },
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 535,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 4,
+        "status": "CERTIFIED",
+        "total_walls": 770,
+        "zero_walls": 9
+      },
+      "disjoint_rigid_count": 74,
+      "disjoint_rigid_rank": 73,
+      "dp_n": 0,
+      "fan_cones": 385,
+      "fan_seed": 0,
+      "fan_sha256": "069ab94d013e2584269906cc1399d351b30c3204b1267f7a21aa61c0c2e9e7d2",
+      "fan_volume": 432,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": true,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [
+        {
+          "L_budget": "38",
+          "L_budget_float": 38.0,
+          "L_budget_naive": "39",
+          "N_O3": 27,
+          "disjoint_rigid_rank": 73,
+          "e3_condenser_count": 58,
+          "even_monomials_in_Delta": 1,
+          "g3_pass": true,
+          "g3_pass_h21_zero": false,
+          "h11_minus": 0,
+          "h21_minus": 1,
+          "h21_plus": 1,
+          "lM_dual_points": 7,
+          "lefschetz_exact": false,
+          "lefschetz_sum": 152,
+          "lefschetz_target_h21_zero": 156,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": 1,
+          "monomial_matches_lefschetz": true,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 27,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 17,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            18
+          ],
+          "o7_rays": [
+            1,
+            3,
+            5,
+            7,
+            14,
+            16,
+            18,
+            23,
+            25,
+            28,
+            44,
+            46,
+            49,
+            78,
+            80,
+            83,
+            87
+          ],
+          "odd_monomials_in_Delta": 6,
+          "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+          "parity_t": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 16,
+          "sum_chi_O7": 125
+        }
+      ],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 74,
+      "h21": 2,
+      "h21_minus": 1,
+      "h21_plus": 1,
+      "lM_dual_points": 7,
+      "meet_S_rays": [
+        2,
+        12,
+        18
+      ],
+      "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+      "orientifolds_tested": 15,
+      "polytope_id": "KS_74_2_01",
+      "smooth_orientifolds": 1,
+      "star_verts": [
+        2,
+        12,
+        18
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 11,
+      "tight_facets": [
+        4,
+        5
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "42",
+      "L_budget_float": 42.0,
+      "S3": 9,
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 566,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 2,
+        "status": "CERTIFIED",
+        "total_walls": 814,
+        "zero_walls": 12
+      },
+      "disjoint_rigid_count": 79,
+      "disjoint_rigid_rank": 78,
+      "dp_n": 0,
+      "fan_cones": 407,
+      "fan_seed": 0,
+      "fan_sha256": "3c1a01ca616998e55ebc33e7b02710bbfb4bc710b4aab31d3ac27f9e7ec0ed68",
+      "fan_volume": 464,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": false,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 79,
+      "h21": 3,
+      "h21_minus": null,
+      "h21_plus": null,
+      "lM_dual_points": 8,
+      "meet_S_rays": [
+        1,
+        23,
+        52
+      ],
+      "orientifold_flux_lattice_status": "NO_G3_ORIENTIFOLD",
+      "orientifolds_tested": 14,
+      "polytope_id": "KS_79_3_01",
+      "smooth_orientifolds": 0,
+      "star_verts": [
+        1,
+        23,
+        52
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 21,
+      "tight_facets": [
+        1,
+        4
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "32",
+      "L_budget_float": 32.0,
+      "S3": 9,
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 419,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 3,
+        "status": "CERTIFIED",
+        "total_walls": 604,
+        "zero_walls": 12
+      },
+      "disjoint_rigid_count": 58,
+      "disjoint_rigid_rank": 57,
+      "dp_n": 0,
+      "fan_cones": 302,
+      "fan_seed": 0,
+      "fan_sha256": "67b3dc8729cff60881f209a6dbe10e4b4a0638e2d92f9daf5657a703cc29c51d",
+      "fan_volume": 357,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": false,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 58,
+      "h21": 4,
+      "h21_minus": null,
+      "h21_plus": null,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        3,
+        12,
+        16
+      ],
+      "orientifold_flux_lattice_status": "NO_G3_ORIENTIFOLD",
+      "orientifolds_tested": 14,
+      "polytope_id": "KS_58_4_00",
+      "smooth_orientifolds": 0,
+      "star_verts": [
+        3,
+        12,
+        16
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 11,
+      "tight_facets": [
+        4,
+        5
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "21",
+      "L_budget_float": 21.0,
+      "S3": 9,
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 292,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 1,
+        "status": "CERTIFIED",
+        "total_walls": 430,
+        "zero_walls": 13
+      },
+      "disjoint_rigid_count": 38,
+      "disjoint_rigid_rank": 37,
+      "dp_n": 0,
+      "fan_cones": 215,
+      "fan_seed": 0,
+      "fan_sha256": "be66bf24484c245693677ac61a4839829fbf0692ecd3de777113e715be5618d8",
+      "fan_volume": 243,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": false,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 38,
+      "h21": 2,
+      "h21_minus": null,
+      "h21_plus": null,
+      "lM_dual_points": 7,
+      "meet_S_rays": [
+        1,
+        21,
+        29
+      ],
+      "orientifold_flux_lattice_status": "NO_G3_ORIENTIFOLD",
+      "orientifolds_tested": 15,
+      "polytope_id": "KS_38_2_00",
+      "smooth_orientifolds": 0,
+      "star_verts": [
+        1,
+        21,
+        29
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 20,
+      "tight_facets": [
+        1,
+        3
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "42",
+      "L_budget_float": 42.0,
+      "S3": 9,
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "not_big_examples": [
+          [
+            1,
+            26
+          ]
+        ],
+        "orbits_checked": 568,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 4,
+        "status": "NOT_BIG",
+        "total_walls": 820,
+        "zero_walls": 16
+      },
+      "disjoint_rigid_count": 79,
+      "disjoint_rigid_rank": 78,
+      "dp_n": 0,
+      "fan_cones": 410,
+      "fan_seed": 0,
+      "fan_sha256": "c1c58210fb294b8e13c86cfc2d1a71e7edcad3ae93540bee0e283092825f9fbd",
+      "fan_volume": 464,
+      "g2_pass": false,
+      "g3_h21_zero_count": 0,
+      "g3_pass": false,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 79,
+      "h21": 3,
+      "h21_minus": null,
+      "h21_plus": null,
+      "lM_dual_points": 8,
+      "meet_S_rays": [
+        1,
+        4,
+        13
+      ],
+      "orientifold_flux_lattice_status": "NO_G3_ORIENTIFOLD",
+      "orientifolds_tested": 0,
+      "polytope_id": "KS_79_3_02",
+      "smooth_orientifolds": 0,
+      "star_verts": [
+        1,
+        4,
+        13
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 5,
+      "tight_facets": [
+        3,
+        5
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "30",
+      "L_budget_float": 30.0,
+      "S3": 9,
+      "b2_schema_v2": {
+        "L_budget": "30",
+        "L_convention": "quotient_mobile_D3_units_L_eq_(N_O3+sum_chi_O7)/4",
+        "S_type": "dP0",
+        "dual_vertices_M": [
+          [
+            -1,
+            -2,
+            1,
+            1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            -1,
+            -1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "h11": 58,
+        "h11_minus": 0,
+        "h21": 4,
+        "h21_minus": 2,
+        "h21_plus": 2,
+        "h3_minus_basis_provenance": "Exact single-parity sign-flip involution t=[1, 1, 1, 1]: O5=0, O7-disjoint=True, N_O3=26 + sum_chi_O7=94 = 120 => exact h21_plus=2, h21_minus=2, L_true=30. Physical fluxes must be restricted to the rank-6 H^3_- sublattice.",
+        "id": "KS_58_4_05",
+        "neutral_condenser_rank": 57,
+        "o3_count": 26,
+        "o7_hits_S": true,
+        "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+        "orientifold_type": "sign_flip",
+        "r_S": 1,
+        "sum_chi_o7": 94
+      },
+      "best_orientifold": {
+        "L_budget": "30",
+        "L_budget_float": 30.0,
+        "L_budget_naive": "32",
+        "N_O3": 26,
+        "disjoint_rigid_rank": 57,
+        "e3_condenser_count": 46,
+        "even_monomials_in_Delta": 2,
+        "g3_pass": true,
+        "g3_pass_h21_zero": false,
+        "h11_minus": 0,
+        "h21_minus": 2,
+        "h21_plus": 2,
+        "lM_dual_points": 9,
+        "lefschetz_exact": false,
+        "lefschetz_sum": 120,
+        "lefschetz_target_h21_zero": 128,
+        "lefschetz_valid": true,
+        "monomial_h21_minus": 2,
+        "monomial_matches_lefschetz": true,
+        "mukai_fi": {
+          "dp_n": 0,
+          "fi_admissible": true,
+          "max_unitary_pairs": 1,
+          "mukai_trace": 1,
+          "o_plane_intersects_s": true,
+          "picard_rank": 1,
+          "status": "MUKAI_FI_PASS_DP0"
+        },
+        "o3_cones_count": 26,
+        "o3_on_S": 1,
+        "o5_curves_count": 0,
+        "o7_count": 13,
+        "o7_disjoint_on_X": true,
+        "o7_intersections_count": 0,
+        "o7_meeting_S": [
+          3
+        ],
+        "o7_rays": [
+          1,
+          3,
+          5,
+          10,
+          12,
+          15,
+          30,
+          32,
+          36,
+          38,
+          60,
+          62,
+          65
+        ],
+        "odd_monomials_in_Delta": 7,
+        "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+        "parity_t": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "s_is_o7": false,
+        "smooth_o3_o7": true,
+        "so8_condenser_count": 12,
+        "sum_chi_O7": 94
+      },
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 414,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 2,
+        "status": "CERTIFIED",
+        "total_walls": 598,
+        "zero_walls": 25
+      },
+      "disjoint_rigid_count": 58,
+      "disjoint_rigid_rank": 57,
+      "dp_n": 0,
+      "fan_cones": 299,
+      "fan_seed": 0,
+      "fan_sha256": "d3159f972208c3488a7b1d395b2ac661e2c9b7ab76082d773b78f2347b70baf5",
+      "fan_volume": 332,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": true,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [
+        {
+          "L_budget": "30",
+          "L_budget_float": 30.0,
+          "L_budget_naive": "32",
+          "N_O3": 26,
+          "disjoint_rigid_rank": 57,
+          "e3_condenser_count": 46,
+          "even_monomials_in_Delta": 2,
+          "g3_pass": true,
+          "g3_pass_h21_zero": false,
+          "h11_minus": 0,
+          "h21_minus": 2,
+          "h21_plus": 2,
+          "lM_dual_points": 9,
+          "lefschetz_exact": false,
+          "lefschetz_sum": 120,
+          "lefschetz_target_h21_zero": 128,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": 2,
+          "monomial_matches_lefschetz": true,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 26,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 13,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            3
+          ],
+          "o7_rays": [
+            1,
+            3,
+            5,
+            10,
+            12,
+            15,
+            30,
+            32,
+            36,
+            38,
+            60,
+            62,
+            65
+          ],
+          "odd_monomials_in_Delta": 7,
+          "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+          "parity_t": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 12,
+          "sum_chi_O7": 94
+        }
+      ],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 58,
+      "h21": 4,
+      "h21_minus": 2,
+      "h21_plus": 2,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        3,
+        13,
+        14
+      ],
+      "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+      "orientifolds_tested": 14,
+      "polytope_id": "KS_58_4_05",
+      "smooth_orientifolds": 1,
+      "star_verts": [
+        3,
+        13,
+        14
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 11,
+      "tight_facets": [
+        5,
+        6
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "33/2",
+      "L_budget_float": 16.5,
+      "S3": 9,
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 221,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 2,
+        "status": "CERTIFIED",
+        "total_walls": 322,
+        "zero_walls": 9
+      },
+      "disjoint_rigid_count": 29,
+      "disjoint_rigid_rank": 28,
+      "dp_n": 0,
+      "fan_cones": 161,
+      "fan_seed": 0,
+      "fan_sha256": "5ffb19cfc5dc676b853c7a87891b4db3d074be5275b33904dd1b0dd501171eb4",
+      "fan_volume": 162,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": false,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 29,
+      "h21": 2,
+      "h21_minus": null,
+      "h21_plus": null,
+      "lM_dual_points": 7,
+      "meet_S_rays": [
+        1,
+        2,
+        6
+      ],
+      "orientifold_flux_lattice_status": "NO_G3_ORIENTIFOLD",
+      "orientifolds_tested": 15,
+      "polytope_id": "KS_29_2_00",
+      "smooth_orientifolds": 0,
+      "star_verts": [
+        1,
+        2,
+        6
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 3,
+      "tight_facets": [
+        3,
+        4
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "42",
+      "L_budget_float": 42.0,
+      "S3": 9,
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 551,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 3,
+        "status": "CERTIFIED",
+        "total_walls": 784,
+        "zero_walls": 12
+      },
+      "disjoint_rigid_count": 79,
+      "disjoint_rigid_rank": 78,
+      "dp_n": 0,
+      "fan_cones": 392,
+      "fan_seed": 0,
+      "fan_sha256": "e55b04317a75f0e4129a274efddf12f9c9fb951236a21d224eb03d8f85c7ab6e",
+      "fan_volume": 464,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": false,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 79,
+      "h21": 3,
+      "h21_minus": null,
+      "h21_plus": null,
+      "lM_dual_points": 8,
+      "meet_S_rays": [
+        1,
+        12,
+        45
+      ],
+      "orientifold_flux_lattice_status": "NO_G3_ORIENTIFOLD",
+      "orientifolds_tested": 14,
+      "polytope_id": "KS_79_3_03",
+      "smooth_orientifolds": 0,
+      "star_verts": [
+        1,
+        12,
+        45
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 13,
+      "tight_facets": [
+        2,
+        3
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "30",
+      "L_budget_float": 30.0,
+      "S3": 9,
+      "b2_schema_v2": {
+        "L_budget": "30",
+        "L_convention": "quotient_mobile_D3_units_L_eq_(N_O3+sum_chi_O7)/4",
+        "S_type": "dP0",
+        "dual_vertices_M": [
+          [
+            -2,
+            0,
+            1,
+            0
+          ],
+          [
+            -1,
+            -1,
+            1,
+            0
+          ],
+          [
+            0,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "h11": 58,
+        "h11_minus": 0,
+        "h21": 4,
+        "h21_minus": 2,
+        "h21_plus": 2,
+        "h3_minus_basis_provenance": "Exact single-parity sign-flip involution t=[1, 1, 1, 1]: O5=0, O7-disjoint=True, N_O3=23 + sum_chi_O7=97 = 120 => exact h21_plus=2, h21_minus=2, L_true=30. Physical fluxes must be restricted to the rank-6 H^3_- sublattice.",
+        "id": "KS_58_4_07",
+        "neutral_condenser_rank": 57,
+        "o3_count": 23,
+        "o7_hits_S": true,
+        "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+        "orientifold_type": "sign_flip",
+        "r_S": 1,
+        "sum_chi_o7": 97
+      },
+      "best_orientifold": {
+        "L_budget": "30",
+        "L_budget_float": 30.0,
+        "L_budget_naive": "32",
+        "N_O3": 23,
+        "disjoint_rigid_rank": 57,
+        "e3_condenser_count": 46,
+        "even_monomials_in_Delta": 2,
+        "g3_pass": true,
+        "g3_pass_h21_zero": false,
+        "h11_minus": 0,
+        "h21_minus": 2,
+        "h21_plus": 2,
+        "lM_dual_points": 9,
+        "lefschetz_exact": false,
+        "lefschetz_sum": 120,
+        "lefschetz_target_h21_zero": 128,
+        "lefschetz_valid": true,
+        "monomial_h21_minus": 2,
+        "monomial_matches_lefschetz": true,
+        "mukai_fi": {
+          "dp_n": 0,
+          "fi_admissible": true,
+          "max_unitary_pairs": 1,
+          "mukai_trace": 1,
+          "o_plane_intersects_s": true,
+          "picard_rank": 1,
+          "status": "MUKAI_FI_PASS_DP0"
+        },
+        "o3_cones_count": 23,
+        "o3_on_S": 1,
+        "o5_curves_count": 0,
+        "o7_count": 13,
+        "o7_disjoint_on_X": true,
+        "o7_intersections_count": 0,
+        "o7_meeting_S": [
+          28
+        ],
+        "o7_rays": [
+          1,
+          3,
+          5,
+          10,
+          12,
+          15,
+          26,
+          28,
+          31,
+          60,
+          62,
+          65,
+          69
+        ],
+        "odd_monomials_in_Delta": 7,
+        "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+        "parity_t": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "s_is_o7": false,
+        "smooth_o3_o7": true,
+        "so8_condenser_count": 12,
+        "sum_chi_O7": 97
+      },
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 419,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 3,
+        "status": "CERTIFIED",
+        "total_walls": 602,
+        "zero_walls": 9
+      },
+      "disjoint_rigid_count": 58,
+      "disjoint_rigid_rank": 57,
+      "dp_n": 0,
+      "fan_cones": 301,
+      "fan_seed": 0,
+      "fan_sha256": "f63a9fd93205a902ac22e48e856e8f8b3cb1022644bf23ba2e78849241dcddea",
+      "fan_volume": 338,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": true,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [
+        {
+          "L_budget": "30",
+          "L_budget_float": 30.0,
+          "L_budget_naive": "32",
+          "N_O3": 23,
+          "disjoint_rigid_rank": 57,
+          "e3_condenser_count": 46,
+          "even_monomials_in_Delta": 2,
+          "g3_pass": true,
+          "g3_pass_h21_zero": false,
+          "h11_minus": 0,
+          "h21_minus": 2,
+          "h21_plus": 2,
+          "lM_dual_points": 9,
+          "lefschetz_exact": false,
+          "lefschetz_sum": 120,
+          "lefschetz_target_h21_zero": 128,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": 2,
+          "monomial_matches_lefschetz": true,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 23,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 13,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            28
+          ],
+          "o7_rays": [
+            1,
+            3,
+            5,
+            10,
+            12,
+            15,
+            26,
+            28,
+            31,
+            60,
+            62,
+            65,
+            69
+          ],
+          "odd_monomials_in_Delta": 7,
+          "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+          "parity_t": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 12,
+          "sum_chi_O7": 97
+        }
+      ],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 58,
+      "h21": 4,
+      "h21_minus": 2,
+      "h21_plus": 2,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        2,
+        19,
+        28
+      ],
+      "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+      "orientifolds_tested": 14,
+      "polytope_id": "KS_58_4_07",
+      "smooth_orientifolds": 1,
+      "star_verts": [
+        2,
+        19,
+        28
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 18,
+      "tight_facets": [
+        4,
+        6
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "83/2",
+      "L_budget_float": 41.5,
+      "S3": 9,
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 564,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 3,
+        "status": "CERTIFIED",
+        "total_walls": 812,
+        "zero_walls": 9
+      },
+      "disjoint_rigid_count": 78,
+      "disjoint_rigid_rank": 77,
+      "dp_n": 0,
+      "fan_cones": 406,
+      "fan_seed": 0,
+      "fan_sha256": "5bff9046b9f001bcbb9a1429f2c6bf4aaf8cd35b90caf511f31382de4d2244f4",
+      "fan_volume": 459,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": false,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 78,
+      "h21": 3,
+      "h21_minus": null,
+      "h21_plus": null,
+      "lM_dual_points": 8,
+      "meet_S_rays": [
+        3,
+        19,
+        20
+      ],
+      "orientifold_flux_lattice_status": "NO_G3_ORIENTIFOLD",
+      "orientifolds_tested": 14,
+      "polytope_id": "KS_78_3_00",
+      "smooth_orientifolds": 0,
+      "star_verts": [
+        3,
+        19,
+        20
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 14,
+      "tight_facets": [
+        5,
+        6
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "32",
+      "L_budget_float": 32.0,
+      "S3": 9,
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 411,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 2,
+        "status": "CERTIFIED",
+        "total_walls": 592,
+        "zero_walls": 21
+      },
+      "disjoint_rigid_count": 58,
+      "disjoint_rigid_rank": 57,
+      "dp_n": 0,
+      "fan_cones": 296,
+      "fan_seed": 0,
+      "fan_sha256": "353f9f9d032625a8b35df19443b9df7a93bc96c7b2c336260d066c52f89997fb",
+      "fan_volume": 330,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": false,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 58,
+      "h21": 4,
+      "h21_minus": null,
+      "h21_plus": null,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        1,
+        8,
+        11
+      ],
+      "orientifold_flux_lattice_status": "NO_G3_ORIENTIFOLD",
+      "orientifolds_tested": 14,
+      "polytope_id": "KS_58_4_08",
+      "smooth_orientifolds": 0,
+      "star_verts": [
+        1,
+        8,
+        11
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 7,
+      "tight_facets": [
+        5,
+        6
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "83/2",
+      "L_budget_float": 41.5,
+      "S3": 9,
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "not_big_examples": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            57
+          ],
+          [
+            3,
+            57
+          ],
+          [
+            44
+          ],
+          [
+            3,
+            12
+          ]
+        ],
+        "orbits_checked": 564,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 3,
+        "status": "NOT_BIG",
+        "total_walls": 822,
+        "zero_walls": 166
+      },
+      "disjoint_rigid_count": 78,
+      "disjoint_rigid_rank": 77,
+      "dp_n": 0,
+      "fan_cones": 411,
+      "fan_seed": 0,
+      "fan_sha256": "e64a6066184ac20d2c84f9a5a0921942cf0b491cb9c5d52fd1a93b667cac3438",
+      "fan_volume": 459,
+      "g2_pass": false,
+      "g3_h21_zero_count": 0,
+      "g3_pass": false,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 78,
+      "h21": 3,
+      "h21_minus": null,
+      "h21_plus": null,
+      "lM_dual_points": 8,
+      "meet_S_rays": [
+        1,
+        2,
+        39
+      ],
+      "orientifold_flux_lattice_status": "NO_G3_ORIENTIFOLD",
+      "orientifolds_tested": 0,
+      "polytope_id": "KS_78_3_01",
+      "smooth_orientifolds": 0,
+      "star_verts": [
+        1,
+        2,
+        39
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 10,
+      "tight_facets": [
+        3,
+        6
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "32",
+      "L_budget_float": 32.0,
+      "S3": 9,
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 422,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 2,
+        "status": "CERTIFIED",
+        "total_walls": 606,
+        "zero_walls": 6
+      },
+      "disjoint_rigid_count": 58,
+      "disjoint_rigid_rank": 57,
+      "dp_n": 0,
+      "fan_cones": 303,
+      "fan_seed": 0,
+      "fan_sha256": "7cb9e37d1fb228d77cb81492e3289dbc836c586e94b83cfa0cf529140767e886",
+      "fan_volume": 350,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": false,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 58,
+      "h21": 4,
+      "h21_minus": null,
+      "h21_plus": null,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        4,
+        10,
+        21
+      ],
+      "orientifold_flux_lattice_status": "NO_G3_ORIENTIFOLD",
+      "orientifolds_tested": 12,
+      "polytope_id": "KS_58_4_12",
+      "smooth_orientifolds": 1,
+      "star_verts": [
+        4,
+        10,
+        21
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 14,
+      "tight_facets": [
+        5,
+        6
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "83/2",
+      "L_budget_float": 41.5,
+      "S3": 9,
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 558,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 2,
+        "status": "CERTIFIED",
+        "total_walls": 804,
+        "zero_walls": 16
+      },
+      "disjoint_rigid_count": 78,
+      "disjoint_rigid_rank": 77,
+      "dp_n": 0,
+      "fan_cones": 402,
+      "fan_seed": 0,
+      "fan_sha256": "fbb10f8d5750fef0a88957fb23a9f2a9d4d52f6b41e994f2a92b9889f9bc45f6",
+      "fan_volume": 467,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": false,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 78,
+      "h21": 3,
+      "h21_minus": null,
+      "h21_plus": null,
+      "lM_dual_points": 8,
+      "meet_S_rays": [
+        3,
+        13,
+        18
+      ],
+      "orientifold_flux_lattice_status": "NO_G3_ORIENTIFOLD",
+      "orientifolds_tested": 13,
+      "polytope_id": "KS_78_3_02",
+      "smooth_orientifolds": 0,
+      "star_verts": [
+        3,
+        13,
+        18
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 12,
+      "tight_facets": [
+        5,
+        6
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "32",
+      "L_budget_float": 32.0,
+      "S3": 9,
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 404,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 3,
+        "status": "CERTIFIED",
+        "total_walls": 572,
+        "zero_walls": 9
+      },
+      "disjoint_rigid_count": 58,
+      "disjoint_rigid_rank": 57,
+      "dp_n": 0,
+      "fan_cones": 286,
+      "fan_seed": 0,
+      "fan_sha256": "aa9d24dc960e80158a8a39612631787ab51c7b4cce59db0fe424c88bc523be10",
+      "fan_volume": 346,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": false,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 58,
+      "h21": 4,
+      "h21_minus": null,
+      "h21_plus": null,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        1,
+        12,
+        22
+      ],
+      "orientifold_flux_lattice_status": "NO_G3_ORIENTIFOLD",
+      "orientifolds_tested": 13,
+      "polytope_id": "KS_58_4_13",
+      "smooth_orientifolds": 0,
+      "star_verts": [
+        1,
+        12,
+        22
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 11,
+      "tight_facets": [
+        3,
+        6
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "41",
+      "L_budget_float": 41.0,
+      "S3": 9,
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "not_big_examples": [
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            47
+          ]
+        ],
+        "orbits_checked": 555,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 2,
+        "status": "NOT_BIG",
+        "total_walls": 806,
+        "zero_walls": 29
+      },
+      "disjoint_rigid_count": 77,
+      "disjoint_rigid_rank": 76,
+      "dp_n": 0,
+      "fan_cones": 403,
+      "fan_seed": 0,
+      "fan_sha256": "3af82712c7a99b92c7206e87d70e7a7a44cdcbadcae9c32add1f7a1bef192d9f",
+      "fan_volume": 456,
+      "g2_pass": false,
+      "g3_h21_zero_count": 0,
+      "g3_pass": false,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 77,
+      "h21": 3,
+      "h21_minus": null,
+      "h21_plus": null,
+      "lM_dual_points": 8,
+      "meet_S_rays": [
+        1,
+        2,
+        15
+      ],
+      "orientifold_flux_lattice_status": "NO_G3_ORIENTIFOLD",
+      "orientifolds_tested": 0,
+      "polytope_id": "KS_77_3_01",
+      "smooth_orientifolds": 0,
+      "star_verts": [
+        1,
+        2,
+        15
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 5,
+      "tight_facets": [
+        5,
+        6
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "30",
+      "L_budget_float": 30.0,
+      "S3": 9,
+      "b2_schema_v2": {
+        "L_budget": "30",
+        "L_convention": "quotient_mobile_D3_units_L_eq_(N_O3+sum_chi_O7)/4",
+        "S_type": "dP0",
+        "dual_vertices_M": [
+          [
+            -1,
+            -1,
+            0,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            1,
+            0
+          ],
+          [
+            -1,
+            0,
+            -1,
+            -1
+          ],
+          [
+            0,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "h11": 56,
+        "h11_minus": 0,
+        "h21": 4,
+        "h21_minus": 3,
+        "h21_plus": 1,
+        "h3_minus_basis_provenance": "Exact single-parity sign-flip involution t=[1, 1, 1, 1]: O5=0, O7-disjoint=True, N_O3=23 + sum_chi_O7=97 = 120 => exact h21_plus=1, h21_minus=3, L_true=30. Physical fluxes must be restricted to the rank-8 H^3_- sublattice.",
+        "id": "KS_56_4_09",
+        "neutral_condenser_rank": 55,
+        "o3_count": 23,
+        "o7_hits_S": true,
+        "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+        "orientifold_type": "sign_flip",
+        "r_S": 1,
+        "sum_chi_o7": 97
+      },
+      "best_orientifold": {
+        "L_budget": "30",
+        "L_budget_float": 30.0,
+        "L_budget_naive": "31",
+        "N_O3": 23,
+        "disjoint_rigid_rank": 55,
+        "e3_condenser_count": 44,
+        "even_monomials_in_Delta": 1,
+        "g3_pass": true,
+        "g3_pass_h21_zero": false,
+        "h11_minus": 0,
+        "h21_minus": 3,
+        "h21_plus": 1,
+        "lM_dual_points": 9,
+        "lefschetz_exact": false,
+        "lefschetz_sum": 120,
+        "lefschetz_target_h21_zero": 124,
+        "lefschetz_valid": true,
+        "monomial_h21_minus": 3,
+        "monomial_matches_lefschetz": true,
+        "mukai_fi": {
+          "dp_n": 0,
+          "fi_admissible": true,
+          "max_unitary_pairs": 1,
+          "mukai_trace": 1,
+          "o_plane_intersects_s": true,
+          "picard_rank": 1,
+          "status": "MUKAI_FI_PASS_DP0"
+        },
+        "o3_cones_count": 23,
+        "o3_on_S": 1,
+        "o5_curves_count": 0,
+        "o7_count": 13,
+        "o7_disjoint_on_X": true,
+        "o7_intersections_count": 0,
+        "o7_meeting_S": [
+          12
+        ],
+        "o7_rays": [
+          1,
+          3,
+          5,
+          10,
+          12,
+          15,
+          26,
+          28,
+          31,
+          54,
+          56,
+          59,
+          63
+        ],
+        "odd_monomials_in_Delta": 8,
+        "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+        "parity_t": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "s_is_o7": false,
+        "smooth_o3_o7": true,
+        "so8_condenser_count": 12,
+        "sum_chi_O7": 97
+      },
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 400,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 3,
+        "status": "CERTIFIED",
+        "total_walls": 572,
+        "zero_walls": 9
+      },
+      "disjoint_rigid_count": 56,
+      "disjoint_rigid_rank": 55,
+      "dp_n": 0,
+      "fan_cones": 286,
+      "fan_seed": 0,
+      "fan_sha256": "807f034013c6939e08e2cb4c0651eb4ee931bb54168d21b1d14794dcdd15aca8",
+      "fan_volume": 304,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": true,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [
+        {
+          "L_budget": "30",
+          "L_budget_float": 30.0,
+          "L_budget_naive": "31",
+          "N_O3": 23,
+          "disjoint_rigid_rank": 55,
+          "e3_condenser_count": 44,
+          "even_monomials_in_Delta": 1,
+          "g3_pass": true,
+          "g3_pass_h21_zero": false,
+          "h11_minus": 0,
+          "h21_minus": 3,
+          "h21_plus": 1,
+          "lM_dual_points": 9,
+          "lefschetz_exact": false,
+          "lefschetz_sum": 120,
+          "lefschetz_target_h21_zero": 124,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": 3,
+          "monomial_matches_lefschetz": true,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 23,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 13,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            12
+          ],
+          "o7_rays": [
+            1,
+            3,
+            5,
+            10,
+            12,
+            15,
+            26,
+            28,
+            31,
+            54,
+            56,
+            59,
+            63
+          ],
+          "odd_monomials_in_Delta": 8,
+          "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+          "parity_t": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 12,
+          "sum_chi_O7": 97
+        }
+      ],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 56,
+      "h21": 4,
+      "h21_minus": 3,
+      "h21_plus": 1,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        2,
+        9,
+        12
+      ],
+      "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+      "orientifolds_tested": 15,
+      "polytope_id": "KS_56_4_09",
+      "smooth_orientifolds": 1,
+      "star_verts": [
+        2,
+        9,
+        12
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 8,
+      "tight_facets": [
+        6,
+        7
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "41",
+      "L_budget_float": 41.0,
+      "S3": 9,
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 546,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 3,
+        "status": "CERTIFIED",
+        "total_walls": 782,
+        "zero_walls": 12
+      },
+      "disjoint_rigid_count": 77,
+      "disjoint_rigid_rank": 76,
+      "dp_n": 0,
+      "fan_cones": 391,
+      "fan_seed": 0,
+      "fan_sha256": "19596f85b182b0a677c480a7b359e20a12e095a4a76196def280ec33f80c318d",
+      "fan_volume": 449,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": false,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 77,
+      "h21": 3,
+      "h21_minus": null,
+      "h21_plus": null,
+      "lM_dual_points": 8,
+      "meet_S_rays": [
+        1,
+        36,
+        37
+      ],
+      "orientifold_flux_lattice_status": "NO_G3_ORIENTIFOLD",
+      "orientifolds_tested": 15,
+      "polytope_id": "KS_77_3_02",
+      "smooth_orientifolds": 0,
+      "star_verts": [
+        1,
+        36,
+        37
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 20,
+      "tight_facets": [
+        3,
+        6
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "30",
+      "L_budget_float": 30.0,
+      "S3": 9,
+      "b2_schema_v2": {
+        "L_budget": "30",
+        "L_convention": "quotient_mobile_D3_units_L_eq_(N_O3+sum_chi_O7)/4",
+        "S_type": "dP0",
+        "dual_vertices_M": [
+          [
+            -1,
+            -1,
+            1,
+            0
+          ],
+          [
+            -1,
+            0,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "h11": 56,
+        "h11_minus": 0,
+        "h21": 4,
+        "h21_minus": 3,
+        "h21_plus": 1,
+        "h3_minus_basis_provenance": "Exact single-parity sign-flip involution t=[1, 1, 1, 1]: O5=0, O7-disjoint=True, N_O3=24 + sum_chi_O7=96 = 120 => exact h21_plus=1, h21_minus=3, L_true=30. Physical fluxes must be restricted to the rank-8 H^3_- sublattice.",
+        "id": "KS_56_4_10",
+        "neutral_condenser_rank": 55,
+        "o3_count": 24,
+        "o7_hits_S": true,
+        "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+        "orientifold_type": "sign_flip",
+        "r_S": 1,
+        "sum_chi_o7": 96
+      },
+      "best_orientifold": {
+        "L_budget": "30",
+        "L_budget_float": 30.0,
+        "L_budget_naive": "31",
+        "N_O3": 24,
+        "disjoint_rigid_rank": 55,
+        "e3_condenser_count": 44,
+        "even_monomials_in_Delta": 1,
+        "g3_pass": true,
+        "g3_pass_h21_zero": false,
+        "h11_minus": 0,
+        "h21_minus": 3,
+        "h21_plus": 1,
+        "lM_dual_points": 9,
+        "lefschetz_exact": false,
+        "lefschetz_sum": 120,
+        "lefschetz_target_h21_zero": 124,
+        "lefschetz_valid": true,
+        "monomial_h21_minus": 3,
+        "monomial_matches_lefschetz": true,
+        "mukai_fi": {
+          "dp_n": 0,
+          "fi_admissible": true,
+          "max_unitary_pairs": 1,
+          "mukai_trace": 1,
+          "o_plane_intersects_s": true,
+          "picard_rank": 1,
+          "status": "MUKAI_FI_PASS_DP0"
+        },
+        "o3_cones_count": 24,
+        "o3_on_S": 1,
+        "o5_curves_count": 0,
+        "o7_count": 13,
+        "o7_disjoint_on_X": true,
+        "o7_intersections_count": 0,
+        "o7_meeting_S": [
+          12
+        ],
+        "o7_rays": [
+          1,
+          3,
+          5,
+          10,
+          12,
+          15,
+          26,
+          28,
+          31,
+          55,
+          57,
+          60,
+          64
+        ],
+        "odd_monomials_in_Delta": 8,
+        "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+        "parity_t": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "s_is_o7": false,
+        "smooth_o3_o7": true,
+        "so8_condenser_count": 12,
+        "sum_chi_O7": 96
+      },
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 398,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 2,
+        "status": "CERTIFIED",
+        "total_walls": 568,
+        "zero_walls": 9
+      },
+      "disjoint_rigid_count": 56,
+      "disjoint_rigid_rank": 55,
+      "dp_n": 0,
+      "fan_cones": 284,
+      "fan_seed": 0,
+      "fan_sha256": "73643abe609f1d6d4dda555a63bd532916448101d23a3469bebfd2d5cecb35a7",
+      "fan_volume": 304,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": true,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [
+        {
+          "L_budget": "30",
+          "L_budget_float": 30.0,
+          "L_budget_naive": "31",
+          "N_O3": 24,
+          "disjoint_rigid_rank": 55,
+          "e3_condenser_count": 44,
+          "even_monomials_in_Delta": 1,
+          "g3_pass": true,
+          "g3_pass_h21_zero": false,
+          "h11_minus": 0,
+          "h21_minus": 3,
+          "h21_plus": 1,
+          "lM_dual_points": 9,
+          "lefschetz_exact": false,
+          "lefschetz_sum": 120,
+          "lefschetz_target_h21_zero": 124,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": 3,
+          "monomial_matches_lefschetz": true,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 24,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 13,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            12
+          ],
+          "o7_rays": [
+            1,
+            3,
+            5,
+            10,
+            12,
+            15,
+            26,
+            28,
+            31,
+            55,
+            57,
+            60,
+            64
+          ],
+          "odd_monomials_in_Delta": 8,
+          "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+          "parity_t": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 12,
+          "sum_chi_O7": 96
+        }
+      ],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 56,
+      "h21": 4,
+      "h21_minus": 3,
+      "h21_plus": 1,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        2,
+        9,
+        12
+      ],
+      "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+      "orientifolds_tested": 15,
+      "polytope_id": "KS_56_4_10",
+      "smooth_orientifolds": 1,
+      "star_verts": [
+        2,
+        9,
+        12
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 8,
+      "tight_facets": [
+        6,
+        7
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "40",
+      "L_budget_float": 40.0,
+      "S3": 9,
+      "b2_schema_v2": {
+        "L_budget": "40",
+        "L_convention": "quotient_mobile_D3_units_L_eq_(N_O3+sum_chi_O7)/4",
+        "S_type": "dP0",
+        "dual_vertices_M": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            -1,
+            -1
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "h11": 77,
+        "h11_minus": 0,
+        "h21": 3,
+        "h21_minus": 2,
+        "h21_plus": 1,
+        "h3_minus_basis_provenance": "Exact single-parity sign-flip involution t=[1, 1, 1, 1]: O5=0, O7-disjoint=True, N_O3=41 + sum_chi_O7=119 = 160 => exact h21_plus=1, h21_minus=2, L_true=40. Physical fluxes must be restricted to the rank-6 H^3_- sublattice.",
+        "id": "KS_77_3_03",
+        "neutral_condenser_rank": 76,
+        "o3_count": 41,
+        "o7_hits_S": true,
+        "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+        "orientifold_type": "sign_flip",
+        "r_S": 1,
+        "sum_chi_o7": 119
+      },
+      "best_orientifold": {
+        "L_budget": "40",
+        "L_budget_float": 40.0,
+        "L_budget_naive": "41",
+        "N_O3": 41,
+        "disjoint_rigid_rank": 76,
+        "e3_condenser_count": 60,
+        "even_monomials_in_Delta": 1,
+        "g3_pass": true,
+        "g3_pass_h21_zero": false,
+        "h11_minus": 0,
+        "h21_minus": 2,
+        "h21_plus": 1,
+        "lM_dual_points": 8,
+        "lefschetz_exact": false,
+        "lefschetz_sum": 160,
+        "lefschetz_target_h21_zero": 164,
+        "lefschetz_valid": true,
+        "monomial_h21_minus": 2,
+        "monomial_matches_lefschetz": true,
+        "mukai_fi": {
+          "dp_n": 0,
+          "fi_admissible": true,
+          "max_unitary_pairs": 1,
+          "mukai_trace": 1,
+          "o_plane_intersects_s": true,
+          "picard_rank": 1,
+          "status": "MUKAI_FI_PASS_DP0"
+        },
+        "o3_cones_count": 41,
+        "o3_on_S": 1,
+        "o5_curves_count": 0,
+        "o7_count": 18,
+        "o7_disjoint_on_X": true,
+        "o7_intersections_count": 0,
+        "o7_meeting_S": [
+          1
+        ],
+        "o7_rays": [
+          1,
+          3,
+          6,
+          13,
+          15,
+          18,
+          48,
+          50,
+          52,
+          57,
+          59,
+          62,
+          78,
+          80,
+          82,
+          87,
+          89,
+          92
+        ],
+        "odd_monomials_in_Delta": 7,
+        "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+        "parity_t": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "s_is_o7": false,
+        "smooth_o3_o7": true,
+        "so8_condenser_count": 17,
+        "sum_chi_O7": 119
+      },
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 545,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 4,
+        "status": "CERTIFIED",
+        "total_walls": 782,
+        "zero_walls": 16
+      },
+      "disjoint_rigid_count": 77,
+      "disjoint_rigid_rank": 76,
+      "dp_n": 0,
+      "fan_cones": 391,
+      "fan_seed": 0,
+      "fan_sha256": "413b279f57396805130a162f8c9909d1a0ce2544fd845a8883bf9db144c14fbe",
+      "fan_volume": 448,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": true,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [
+        {
+          "L_budget": "40",
+          "L_budget_float": 40.0,
+          "L_budget_naive": "41",
+          "N_O3": 41,
+          "disjoint_rigid_rank": 76,
+          "e3_condenser_count": 60,
+          "even_monomials_in_Delta": 1,
+          "g3_pass": true,
+          "g3_pass_h21_zero": false,
+          "h11_minus": 0,
+          "h21_minus": 2,
+          "h21_plus": 1,
+          "lM_dual_points": 8,
+          "lefschetz_exact": false,
+          "lefschetz_sum": 160,
+          "lefschetz_target_h21_zero": 164,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": 2,
+          "monomial_matches_lefschetz": true,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 41,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 18,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            1
+          ],
+          "o7_rays": [
+            1,
+            3,
+            6,
+            13,
+            15,
+            18,
+            48,
+            50,
+            52,
+            57,
+            59,
+            62,
+            78,
+            80,
+            82,
+            87,
+            89,
+            92
+          ],
+          "odd_monomials_in_Delta": 7,
+          "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+          "parity_t": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 17,
+          "sum_chi_O7": 119
+        }
+      ],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 77,
+      "h21": 3,
+      "h21_minus": 2,
+      "h21_plus": 1,
+      "lM_dual_points": 8,
+      "meet_S_rays": [
+        1,
+        9,
+        14
+      ],
+      "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+      "orientifolds_tested": 14,
+      "polytope_id": "KS_77_3_03",
+      "smooth_orientifolds": 1,
+      "star_verts": [
+        1,
+        9,
+        14
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 8,
+      "tight_facets": [
+        3,
+        6
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "30",
+      "L_budget_float": 30.0,
+      "S3": 9,
+      "b2_schema_v2": {
+        "L_budget": "30",
+        "L_convention": "quotient_mobile_D3_units_L_eq_(N_O3+sum_chi_O7)/4",
+        "S_type": "dP0",
+        "dual_vertices_M": [
+          [
+            -1,
+            -1,
+            0,
+            1
+          ],
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            -1,
+            -1
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "h11": 56,
+        "h11_minus": 0,
+        "h21": 4,
+        "h21_minus": 3,
+        "h21_plus": 1,
+        "h3_minus_basis_provenance": "Exact single-parity sign-flip involution t=[1, 1, 1, 1]: O5=0, O7-disjoint=True, N_O3=23 + sum_chi_O7=97 = 120 => exact h21_plus=1, h21_minus=3, L_true=30. Physical fluxes must be restricted to the rank-8 H^3_- sublattice.",
+        "id": "KS_56_4_11",
+        "neutral_condenser_rank": 55,
+        "o3_count": 23,
+        "o7_hits_S": true,
+        "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+        "orientifold_type": "sign_flip",
+        "r_S": 1,
+        "sum_chi_o7": 97
+      },
+      "best_orientifold": {
+        "L_budget": "30",
+        "L_budget_float": 30.0,
+        "L_budget_naive": "31",
+        "N_O3": 23,
+        "disjoint_rigid_rank": 55,
+        "e3_condenser_count": 44,
+        "even_monomials_in_Delta": 1,
+        "g3_pass": true,
+        "g3_pass_h21_zero": false,
+        "h11_minus": 0,
+        "h21_minus": 3,
+        "h21_plus": 1,
+        "lM_dual_points": 9,
+        "lefschetz_exact": false,
+        "lefschetz_sum": 120,
+        "lefschetz_target_h21_zero": 124,
+        "lefschetz_valid": true,
+        "monomial_h21_minus": 3,
+        "monomial_matches_lefschetz": true,
+        "mukai_fi": {
+          "dp_n": 0,
+          "fi_admissible": true,
+          "max_unitary_pairs": 1,
+          "mukai_trace": 1,
+          "o_plane_intersects_s": true,
+          "picard_rank": 1,
+          "status": "MUKAI_FI_PASS_DP0"
+        },
+        "o3_cones_count": 23,
+        "o3_on_S": 1,
+        "o5_curves_count": 0,
+        "o7_count": 13,
+        "o7_disjoint_on_X": true,
+        "o7_intersections_count": 0,
+        "o7_meeting_S": [
+          1
+        ],
+        "o7_rays": [
+          1,
+          3,
+          6,
+          13,
+          15,
+          18,
+          42,
+          44,
+          46,
+          51,
+          53,
+          56,
+          63
+        ],
+        "odd_monomials_in_Delta": 8,
+        "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+        "parity_t": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "s_is_o7": false,
+        "smooth_o3_o7": true,
+        "so8_condenser_count": 12,
+        "sum_chi_O7": 97
+      },
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 393,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 2,
+        "status": "CERTIFIED",
+        "total_walls": 562,
+        "zero_walls": 16
+      },
+      "disjoint_rigid_count": 56,
+      "disjoint_rigid_rank": 55,
+      "dp_n": 0,
+      "fan_cones": 281,
+      "fan_seed": 0,
+      "fan_sha256": "a3e1448a4b96b458ef9954407aede13a36146fb5f54672475b349b10fafbdcf7",
+      "fan_volume": 296,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": true,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [
+        {
+          "L_budget": "30",
+          "L_budget_float": 30.0,
+          "L_budget_naive": "31",
+          "N_O3": 23,
+          "disjoint_rigid_rank": 55,
+          "e3_condenser_count": 44,
+          "even_monomials_in_Delta": 1,
+          "g3_pass": true,
+          "g3_pass_h21_zero": false,
+          "h11_minus": 0,
+          "h21_minus": 3,
+          "h21_plus": 1,
+          "lM_dual_points": 9,
+          "lefschetz_exact": false,
+          "lefschetz_sum": 120,
+          "lefschetz_target_h21_zero": 124,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": 3,
+          "monomial_matches_lefschetz": true,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 23,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 13,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            1
+          ],
+          "o7_rays": [
+            1,
+            3,
+            6,
+            13,
+            15,
+            18,
+            42,
+            44,
+            46,
+            51,
+            53,
+            56,
+            63
+          ],
+          "odd_monomials_in_Delta": 8,
+          "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+          "parity_t": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 12,
+          "sum_chi_O7": 97
+        }
+      ],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 56,
+      "h21": 4,
+      "h21_minus": 3,
+      "h21_plus": 1,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        1,
+        9,
+        14
+      ],
+      "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+      "orientifolds_tested": 15,
+      "polytope_id": "KS_56_4_11",
+      "smooth_orientifolds": 1,
+      "star_verts": [
+        1,
+        9,
+        14
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 8,
+      "tight_facets": [
+        4,
+        7
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "41",
+      "L_budget_float": 41.0,
+      "S3": 9,
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 551,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 3,
+        "status": "CERTIFIED",
+        "total_walls": 790,
+        "zero_walls": 9
+      },
+      "disjoint_rigid_count": 77,
+      "disjoint_rigid_rank": 76,
+      "dp_n": 0,
+      "fan_cones": 395,
+      "fan_seed": 0,
+      "fan_sha256": "b242842e83c6b3b350f133410e9d7437d6a918b781c7bf4b8279a078bf5f4cbf",
+      "fan_volume": 437,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": false,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 77,
+      "h21": 3,
+      "h21_minus": null,
+      "h21_plus": null,
+      "lM_dual_points": 8,
+      "meet_S_rays": [
+        8,
+        9,
+        25
+      ],
+      "orientifold_flux_lattice_status": "NO_G3_ORIENTIFOLD",
+      "orientifolds_tested": 15,
+      "polytope_id": "KS_77_3_04",
+      "smooth_orientifolds": 0,
+      "star_verts": [
+        8,
+        9,
+        25
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 15,
+      "tight_facets": [
+        3,
+        6
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "31",
+      "L_budget_float": 31.0,
+      "S3": 9,
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 398,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 2,
+        "status": "CERTIFIED",
+        "total_walls": 566,
+        "zero_walls": 6
+      },
+      "disjoint_rigid_count": 56,
+      "disjoint_rigid_rank": 55,
+      "dp_n": 0,
+      "fan_cones": 283,
+      "fan_seed": 0,
+      "fan_sha256": "268c641ee623cdbb4356f2cb3cbace7b3052033740c524dc377df46bd31fd8d4",
+      "fan_volume": 315,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": false,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 56,
+      "h21": 4,
+      "h21_minus": null,
+      "h21_plus": null,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        3,
+        25,
+        50
+      ],
+      "orientifold_flux_lattice_status": "NO_G3_ORIENTIFOLD",
+      "orientifolds_tested": 14,
+      "polytope_id": "KS_56_4_12",
+      "smooth_orientifolds": 0,
+      "star_verts": [
+        3,
+        25,
+        50
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 24,
+      "tight_facets": [
+        3,
+        4
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    }
+  ],
+  "g3_survivors": [
+    {
+      "L_budget": "40",
+      "L_budget_float": 40.0,
+      "S3": 9,
+      "b2_schema_v2": {
+        "L_budget": "40",
+        "L_convention": "quotient_mobile_D3_units_L_eq_(N_O3+sum_chi_O7)/4",
+        "S_type": "dP0",
+        "dual_vertices_M": [
+          [
+            -5,
+            -3,
+            -1,
+            -2
+          ],
+          [
+            -4,
+            -2,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            2
+          ]
+        ],
+        "h11": 75,
+        "h11_minus": 0,
+        "h21": 3,
+        "h21_minus": 3,
+        "h21_plus": 0,
+        "h3_minus_basis_provenance": "Exact single-parity sign-flip involution t=[1, 1, 1, 0]: O5=0, O7-disjoint=True, N_O3=17 + sum_chi_O7=143 = 2*(2+75+3) => h21_plus=0, H^3_-(X,Z) = H^3(X,Z).",
+        "id": "KS_75_3_08",
+        "neutral_condenser_rank": 74,
+        "o3_count": 17,
+        "o7_hits_S": true,
+        "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+        "orientifold_type": "sign_flip",
+        "r_S": 1,
+        "sum_chi_o7": 143
+      },
+      "best_orientifold": {
+        "L_budget": "40",
+        "L_budget_float": 40.0,
+        "L_budget_naive": "40",
+        "N_O3": 17,
+        "disjoint_rigid_rank": 74,
+        "e3_condenser_count": 59,
+        "even_monomials_in_Delta": 1,
+        "g3_pass": true,
+        "g3_pass_h21_zero": true,
+        "h11_minus": 0,
+        "h21_minus": 3,
+        "h21_plus": 0,
+        "lM_dual_points": 9,
+        "lefschetz_exact": true,
+        "lefschetz_sum": 160,
+        "lefschetz_target_h21_zero": 160,
+        "lefschetz_valid": true,
+        "monomial_h21_minus": null,
+        "monomial_matches_lefschetz": null,
+        "mukai_fi": {
+          "dp_n": 0,
+          "fi_admissible": true,
+          "max_unitary_pairs": 1,
+          "mukai_trace": 1,
+          "o_plane_intersects_s": true,
+          "picard_rank": 1,
+          "status": "MUKAI_FI_PASS_DP0"
+        },
+        "o3_cones_count": 17,
+        "o3_on_S": 1,
+        "o5_curves_count": 0,
+        "o7_count": 17,
+        "o7_disjoint_on_X": true,
+        "o7_intersections_count": 0,
+        "o7_meeting_S": [
+          14
+        ],
+        "o7_rays": [
+          2,
+          4,
+          10,
+          12,
+          14,
+          20,
+          22,
+          28,
+          30,
+          32,
+          38,
+          40,
+          66,
+          68,
+          76,
+          78,
+          100
+        ],
+        "odd_monomials_in_Delta": 8,
+        "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+        "parity_t": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "s_is_o7": false,
+        "smooth_o3_o7": true,
+        "so8_condenser_count": 15,
+        "sum_chi_O7": 143
+      },
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 552,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 3,
+        "status": "CERTIFIED",
+        "total_walls": 800,
+        "zero_walls": 9
+      },
+      "disjoint_rigid_count": 74,
+      "disjoint_rigid_rank": 74,
+      "dp_n": 0,
+      "fan_cones": 400,
+      "fan_seed": 0,
+      "fan_sha256": "f5f170ebd0ba93ab349b925f2a99dfb0ee220e9e8a65f75b765ffc120ae8b549",
+      "fan_volume": 512,
+      "g2_pass": true,
+      "g3_h21_zero_count": 2,
+      "g3_pass": true,
+      "g3_pass_h21_zero": true,
+      "g3_passing_orientifolds": [
+        {
+          "L_budget": "40",
+          "L_budget_float": 40.0,
+          "L_budget_naive": "40",
+          "N_O3": 17,
+          "disjoint_rigid_rank": 74,
+          "e3_condenser_count": 59,
+          "even_monomials_in_Delta": 1,
+          "g3_pass": true,
+          "g3_pass_h21_zero": true,
+          "h11_minus": 0,
+          "h21_minus": 3,
+          "h21_plus": 0,
+          "lM_dual_points": 9,
+          "lefschetz_exact": true,
+          "lefschetz_sum": 160,
+          "lefschetz_target_h21_zero": 160,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": null,
+          "monomial_matches_lefschetz": null,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 17,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 17,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            14
+          ],
+          "o7_rays": [
+            2,
+            4,
+            10,
+            12,
+            14,
+            20,
+            22,
+            28,
+            30,
+            32,
+            38,
+            40,
+            66,
+            68,
+            76,
+            78,
+            100
+          ],
+          "odd_monomials_in_Delta": 8,
+          "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+          "parity_t": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 15,
+          "sum_chi_O7": 143
+        },
+        {
+          "L_budget": "40",
+          "L_budget_float": 40.0,
+          "L_budget_naive": "40",
+          "N_O3": 25,
+          "disjoint_rigid_rank": 74,
+          "e3_condenser_count": 57,
+          "even_monomials_in_Delta": 1,
+          "g3_pass": true,
+          "g3_pass_h21_zero": true,
+          "h11_minus": 0,
+          "h21_minus": 3,
+          "h21_plus": 0,
+          "lM_dual_points": 9,
+          "lefschetz_exact": true,
+          "lefschetz_sum": 160,
+          "lefschetz_target_h21_zero": 160,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": null,
+          "monomial_matches_lefschetz": null,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 25,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 18,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            1
+          ],
+          "o7_rays": [
+            1,
+            3,
+            5,
+            11,
+            13,
+            19,
+            21,
+            23,
+            29,
+            31,
+            37,
+            39,
+            41,
+            67,
+            71,
+            73,
+            77,
+            83
+          ],
+          "odd_monomials_in_Delta": 8,
+          "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+          "parity_t": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 17,
+          "sum_chi_O7": 135
+        }
+      ],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 75,
+      "h21": 3,
+      "h21_minus": 3,
+      "h21_plus": 0,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        1,
+        9,
+        14
+      ],
+      "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+      "orientifolds_tested": 14,
+      "polytope_id": "KS_75_3_08",
+      "smooth_orientifolds": 2,
+      "star_verts": [
+        1,
+        9,
+        14
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 8,
+      "tight_facets": [
+        3,
+        4
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": true
+    },
+    {
+      "L_budget": "32",
+      "L_budget_float": 32.0,
+      "S3": 9,
+      "b2_schema_v2": {
+        "L_budget": "32",
+        "L_convention": "quotient_mobile_D3_units_L_eq_(N_O3+sum_chi_O7)/4",
+        "S_type": "dP0",
+        "dual_vertices_M": [
+          [
+            -3,
+            -1,
+            -1,
+            -2
+          ],
+          [
+            -2,
+            -1,
+            0,
+            0
+          ],
+          [
+            -2,
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            2
+          ]
+        ],
+        "h11": 59,
+        "h11_minus": 0,
+        "h21": 3,
+        "h21_minus": 3,
+        "h21_plus": 0,
+        "h3_minus_basis_provenance": "Exact single-parity sign-flip involution t=[1, 1, 1, 0]: O5=0, O7-disjoint=True, N_O3=13 + sum_chi_O7=115 = 2*(2+59+3) => h21_plus=0, H^3_-(X,Z) = H^3(X,Z).",
+        "id": "KS_59_3_02",
+        "neutral_condenser_rank": 58,
+        "o3_count": 13,
+        "o7_hits_S": true,
+        "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+        "orientifold_type": "sign_flip",
+        "r_S": 1,
+        "sum_chi_o7": 115
+      },
+      "best_orientifold": {
+        "L_budget": "32",
+        "L_budget_float": 32.0,
+        "L_budget_naive": "32",
+        "N_O3": 13,
+        "disjoint_rigid_rank": 58,
+        "e3_condenser_count": 47,
+        "even_monomials_in_Delta": 1,
+        "g3_pass": true,
+        "g3_pass_h21_zero": true,
+        "h11_minus": 0,
+        "h21_minus": 3,
+        "h21_plus": 0,
+        "lM_dual_points": 9,
+        "lefschetz_exact": true,
+        "lefschetz_sum": 128,
+        "lefschetz_target_h21_zero": 128,
+        "lefschetz_valid": true,
+        "monomial_h21_minus": null,
+        "monomial_matches_lefschetz": null,
+        "mukai_fi": {
+          "dp_n": 0,
+          "fi_admissible": true,
+          "max_unitary_pairs": 1,
+          "mukai_trace": 1,
+          "o_plane_intersects_s": true,
+          "picard_rank": 1,
+          "status": "MUKAI_FI_PASS_DP0"
+        },
+        "o3_cones_count": 13,
+        "o3_on_S": 1,
+        "o5_curves_count": 0,
+        "o7_count": 13,
+        "o7_disjoint_on_X": true,
+        "o7_intersections_count": 0,
+        "o7_meeting_S": [
+          2
+        ],
+        "o7_rays": [
+          2,
+          6,
+          8,
+          12,
+          26,
+          28,
+          36,
+          38,
+          52,
+          56,
+          58,
+          62,
+          76
+        ],
+        "odd_monomials_in_Delta": 8,
+        "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+        "parity_t": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "s_is_o7": false,
+        "smooth_o3_o7": true,
+        "so8_condenser_count": 11,
+        "sum_chi_O7": 115
+      },
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 432,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 3,
+        "status": "CERTIFIED",
+        "total_walls": 626,
+        "zero_walls": 13
+      },
+      "disjoint_rigid_count": 58,
+      "disjoint_rigid_rank": 58,
+      "dp_n": 0,
+      "fan_cones": 313,
+      "fan_seed": 0,
+      "fan_sha256": "1bb07f7274e26b47b284f3d4f25c52337ec1bfbe77a9bc4b3de033aab9287748",
+      "fan_volume": 384,
+      "g2_pass": true,
+      "g3_h21_zero_count": 2,
+      "g3_pass": true,
+      "g3_pass_h21_zero": true,
+      "g3_passing_orientifolds": [
+        {
+          "L_budget": "32",
+          "L_budget_float": 32.0,
+          "L_budget_naive": "32",
+          "N_O3": 13,
+          "disjoint_rigid_rank": 58,
+          "e3_condenser_count": 47,
+          "even_monomials_in_Delta": 1,
+          "g3_pass": true,
+          "g3_pass_h21_zero": true,
+          "h11_minus": 0,
+          "h21_minus": 3,
+          "h21_plus": 0,
+          "lM_dual_points": 9,
+          "lefschetz_exact": true,
+          "lefschetz_sum": 128,
+          "lefschetz_target_h21_zero": 128,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": null,
+          "monomial_matches_lefschetz": null,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 13,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 13,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            2
+          ],
+          "o7_rays": [
+            2,
+            6,
+            8,
+            12,
+            26,
+            28,
+            36,
+            38,
+            52,
+            56,
+            58,
+            62,
+            76
+          ],
+          "odd_monomials_in_Delta": 8,
+          "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+          "parity_t": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 11,
+          "sum_chi_O7": 115
+        },
+        {
+          "L_budget": "32",
+          "L_budget_float": 32.0,
+          "L_budget_naive": "32",
+          "N_O3": 15,
+          "disjoint_rigid_rank": 58,
+          "e3_condenser_count": 45,
+          "even_monomials_in_Delta": 1,
+          "g3_pass": true,
+          "g3_pass_h21_zero": true,
+          "h11_minus": 0,
+          "h21_minus": 3,
+          "h21_plus": 0,
+          "lM_dual_points": 9,
+          "lefschetz_exact": true,
+          "lefschetz_sum": 128,
+          "lefschetz_target_h21_zero": 128,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": null,
+          "monomial_matches_lefschetz": null,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 15,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 14,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            3
+          ],
+          "o7_rays": [
+            1,
+            3,
+            7,
+            11,
+            13,
+            27,
+            31,
+            33,
+            37,
+            51,
+            53,
+            57,
+            61,
+            63
+          ],
+          "odd_monomials_in_Delta": 8,
+          "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+          "parity_t": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 13,
+          "sum_chi_O7": 113
+        }
+      ],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 59,
+      "h21": 3,
+      "h21_minus": 3,
+      "h21_plus": 0,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        2,
+        3,
+        10
+      ],
+      "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+      "orientifolds_tested": 14,
+      "polytope_id": "KS_59_3_02",
+      "smooth_orientifolds": 2,
+      "star_verts": [
+        2,
+        3,
+        10
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 5,
+      "tight_facets": [
+        4,
+        5
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": true
+    },
+    {
+      "L_budget": "38",
+      "L_budget_float": 38.0,
+      "S3": 9,
+      "b2_schema_v2": {
+        "L_budget": "38",
+        "L_convention": "quotient_mobile_D3_units_L_eq_(N_O3+sum_chi_O7)/4",
+        "S_type": "dP0",
+        "dual_vertices_M": [
+          [
+            -2,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -2,
+            -1,
+            -1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "h11": 74,
+        "h11_minus": 0,
+        "h21": 2,
+        "h21_minus": 1,
+        "h21_plus": 1,
+        "h3_minus_basis_provenance": "Exact single-parity sign-flip involution t=[1, 1, 1, 1]: O5=0, O7-disjoint=True, N_O3=27 + sum_chi_O7=125 = 152 => exact h21_plus=1, h21_minus=1, L_true=38. Physical fluxes must be restricted to the rank-4 H^3_- sublattice.",
+        "id": "KS_74_2_01",
+        "neutral_condenser_rank": 73,
+        "o3_count": 27,
+        "o7_hits_S": true,
+        "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+        "orientifold_type": "sign_flip",
+        "r_S": 1,
+        "sum_chi_o7": 125
+      },
+      "best_orientifold": {
+        "L_budget": "38",
+        "L_budget_float": 38.0,
+        "L_budget_naive": "39",
+        "N_O3": 27,
+        "disjoint_rigid_rank": 73,
+        "e3_condenser_count": 58,
+        "even_monomials_in_Delta": 1,
+        "g3_pass": true,
+        "g3_pass_h21_zero": false,
+        "h11_minus": 0,
+        "h21_minus": 1,
+        "h21_plus": 1,
+        "lM_dual_points": 7,
+        "lefschetz_exact": false,
+        "lefschetz_sum": 152,
+        "lefschetz_target_h21_zero": 156,
+        "lefschetz_valid": true,
+        "monomial_h21_minus": 1,
+        "monomial_matches_lefschetz": true,
+        "mukai_fi": {
+          "dp_n": 0,
+          "fi_admissible": true,
+          "max_unitary_pairs": 1,
+          "mukai_trace": 1,
+          "o_plane_intersects_s": true,
+          "picard_rank": 1,
+          "status": "MUKAI_FI_PASS_DP0"
+        },
+        "o3_cones_count": 27,
+        "o3_on_S": 1,
+        "o5_curves_count": 0,
+        "o7_count": 17,
+        "o7_disjoint_on_X": true,
+        "o7_intersections_count": 0,
+        "o7_meeting_S": [
+          18
+        ],
+        "o7_rays": [
+          1,
+          3,
+          5,
+          7,
+          14,
+          16,
+          18,
+          23,
+          25,
+          28,
+          44,
+          46,
+          49,
+          78,
+          80,
+          83,
+          87
+        ],
+        "odd_monomials_in_Delta": 6,
+        "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+        "parity_t": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "s_is_o7": false,
+        "smooth_o3_o7": true,
+        "so8_condenser_count": 16,
+        "sum_chi_O7": 125
+      },
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 535,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 4,
+        "status": "CERTIFIED",
+        "total_walls": 770,
+        "zero_walls": 9
+      },
+      "disjoint_rigid_count": 74,
+      "disjoint_rigid_rank": 73,
+      "dp_n": 0,
+      "fan_cones": 385,
+      "fan_seed": 0,
+      "fan_sha256": "069ab94d013e2584269906cc1399d351b30c3204b1267f7a21aa61c0c2e9e7d2",
+      "fan_volume": 432,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": true,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [
+        {
+          "L_budget": "38",
+          "L_budget_float": 38.0,
+          "L_budget_naive": "39",
+          "N_O3": 27,
+          "disjoint_rigid_rank": 73,
+          "e3_condenser_count": 58,
+          "even_monomials_in_Delta": 1,
+          "g3_pass": true,
+          "g3_pass_h21_zero": false,
+          "h11_minus": 0,
+          "h21_minus": 1,
+          "h21_plus": 1,
+          "lM_dual_points": 7,
+          "lefschetz_exact": false,
+          "lefschetz_sum": 152,
+          "lefschetz_target_h21_zero": 156,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": 1,
+          "monomial_matches_lefschetz": true,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 27,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 17,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            18
+          ],
+          "o7_rays": [
+            1,
+            3,
+            5,
+            7,
+            14,
+            16,
+            18,
+            23,
+            25,
+            28,
+            44,
+            46,
+            49,
+            78,
+            80,
+            83,
+            87
+          ],
+          "odd_monomials_in_Delta": 6,
+          "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+          "parity_t": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 16,
+          "sum_chi_O7": 125
+        }
+      ],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 74,
+      "h21": 2,
+      "h21_minus": 1,
+      "h21_plus": 1,
+      "lM_dual_points": 7,
+      "meet_S_rays": [
+        2,
+        12,
+        18
+      ],
+      "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+      "orientifolds_tested": 15,
+      "polytope_id": "KS_74_2_01",
+      "smooth_orientifolds": 1,
+      "star_verts": [
+        2,
+        12,
+        18
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 11,
+      "tight_facets": [
+        4,
+        5
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "30",
+      "L_budget_float": 30.0,
+      "S3": 9,
+      "b2_schema_v2": {
+        "L_budget": "30",
+        "L_convention": "quotient_mobile_D3_units_L_eq_(N_O3+sum_chi_O7)/4",
+        "S_type": "dP0",
+        "dual_vertices_M": [
+          [
+            -1,
+            -2,
+            1,
+            1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            -1,
+            -1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "h11": 58,
+        "h11_minus": 0,
+        "h21": 4,
+        "h21_minus": 2,
+        "h21_plus": 2,
+        "h3_minus_basis_provenance": "Exact single-parity sign-flip involution t=[1, 1, 1, 1]: O5=0, O7-disjoint=True, N_O3=26 + sum_chi_O7=94 = 120 => exact h21_plus=2, h21_minus=2, L_true=30. Physical fluxes must be restricted to the rank-6 H^3_- sublattice.",
+        "id": "KS_58_4_05",
+        "neutral_condenser_rank": 57,
+        "o3_count": 26,
+        "o7_hits_S": true,
+        "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+        "orientifold_type": "sign_flip",
+        "r_S": 1,
+        "sum_chi_o7": 94
+      },
+      "best_orientifold": {
+        "L_budget": "30",
+        "L_budget_float": 30.0,
+        "L_budget_naive": "32",
+        "N_O3": 26,
+        "disjoint_rigid_rank": 57,
+        "e3_condenser_count": 46,
+        "even_monomials_in_Delta": 2,
+        "g3_pass": true,
+        "g3_pass_h21_zero": false,
+        "h11_minus": 0,
+        "h21_minus": 2,
+        "h21_plus": 2,
+        "lM_dual_points": 9,
+        "lefschetz_exact": false,
+        "lefschetz_sum": 120,
+        "lefschetz_target_h21_zero": 128,
+        "lefschetz_valid": true,
+        "monomial_h21_minus": 2,
+        "monomial_matches_lefschetz": true,
+        "mukai_fi": {
+          "dp_n": 0,
+          "fi_admissible": true,
+          "max_unitary_pairs": 1,
+          "mukai_trace": 1,
+          "o_plane_intersects_s": true,
+          "picard_rank": 1,
+          "status": "MUKAI_FI_PASS_DP0"
+        },
+        "o3_cones_count": 26,
+        "o3_on_S": 1,
+        "o5_curves_count": 0,
+        "o7_count": 13,
+        "o7_disjoint_on_X": true,
+        "o7_intersections_count": 0,
+        "o7_meeting_S": [
+          3
+        ],
+        "o7_rays": [
+          1,
+          3,
+          5,
+          10,
+          12,
+          15,
+          30,
+          32,
+          36,
+          38,
+          60,
+          62,
+          65
+        ],
+        "odd_monomials_in_Delta": 7,
+        "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+        "parity_t": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "s_is_o7": false,
+        "smooth_o3_o7": true,
+        "so8_condenser_count": 12,
+        "sum_chi_O7": 94
+      },
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 414,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 2,
+        "status": "CERTIFIED",
+        "total_walls": 598,
+        "zero_walls": 25
+      },
+      "disjoint_rigid_count": 58,
+      "disjoint_rigid_rank": 57,
+      "dp_n": 0,
+      "fan_cones": 299,
+      "fan_seed": 0,
+      "fan_sha256": "d3159f972208c3488a7b1d395b2ac661e2c9b7ab76082d773b78f2347b70baf5",
+      "fan_volume": 332,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": true,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [
+        {
+          "L_budget": "30",
+          "L_budget_float": 30.0,
+          "L_budget_naive": "32",
+          "N_O3": 26,
+          "disjoint_rigid_rank": 57,
+          "e3_condenser_count": 46,
+          "even_monomials_in_Delta": 2,
+          "g3_pass": true,
+          "g3_pass_h21_zero": false,
+          "h11_minus": 0,
+          "h21_minus": 2,
+          "h21_plus": 2,
+          "lM_dual_points": 9,
+          "lefschetz_exact": false,
+          "lefschetz_sum": 120,
+          "lefschetz_target_h21_zero": 128,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": 2,
+          "monomial_matches_lefschetz": true,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 26,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 13,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            3
+          ],
+          "o7_rays": [
+            1,
+            3,
+            5,
+            10,
+            12,
+            15,
+            30,
+            32,
+            36,
+            38,
+            60,
+            62,
+            65
+          ],
+          "odd_monomials_in_Delta": 7,
+          "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+          "parity_t": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 12,
+          "sum_chi_O7": 94
+        }
+      ],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 58,
+      "h21": 4,
+      "h21_minus": 2,
+      "h21_plus": 2,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        3,
+        13,
+        14
+      ],
+      "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+      "orientifolds_tested": 14,
+      "polytope_id": "KS_58_4_05",
+      "smooth_orientifolds": 1,
+      "star_verts": [
+        3,
+        13,
+        14
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 11,
+      "tight_facets": [
+        5,
+        6
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "30",
+      "L_budget_float": 30.0,
+      "S3": 9,
+      "b2_schema_v2": {
+        "L_budget": "30",
+        "L_convention": "quotient_mobile_D3_units_L_eq_(N_O3+sum_chi_O7)/4",
+        "S_type": "dP0",
+        "dual_vertices_M": [
+          [
+            -2,
+            0,
+            1,
+            0
+          ],
+          [
+            -1,
+            -1,
+            1,
+            0
+          ],
+          [
+            0,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "h11": 58,
+        "h11_minus": 0,
+        "h21": 4,
+        "h21_minus": 2,
+        "h21_plus": 2,
+        "h3_minus_basis_provenance": "Exact single-parity sign-flip involution t=[1, 1, 1, 1]: O5=0, O7-disjoint=True, N_O3=23 + sum_chi_O7=97 = 120 => exact h21_plus=2, h21_minus=2, L_true=30. Physical fluxes must be restricted to the rank-6 H^3_- sublattice.",
+        "id": "KS_58_4_07",
+        "neutral_condenser_rank": 57,
+        "o3_count": 23,
+        "o7_hits_S": true,
+        "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+        "orientifold_type": "sign_flip",
+        "r_S": 1,
+        "sum_chi_o7": 97
+      },
+      "best_orientifold": {
+        "L_budget": "30",
+        "L_budget_float": 30.0,
+        "L_budget_naive": "32",
+        "N_O3": 23,
+        "disjoint_rigid_rank": 57,
+        "e3_condenser_count": 46,
+        "even_monomials_in_Delta": 2,
+        "g3_pass": true,
+        "g3_pass_h21_zero": false,
+        "h11_minus": 0,
+        "h21_minus": 2,
+        "h21_plus": 2,
+        "lM_dual_points": 9,
+        "lefschetz_exact": false,
+        "lefschetz_sum": 120,
+        "lefschetz_target_h21_zero": 128,
+        "lefschetz_valid": true,
+        "monomial_h21_minus": 2,
+        "monomial_matches_lefschetz": true,
+        "mukai_fi": {
+          "dp_n": 0,
+          "fi_admissible": true,
+          "max_unitary_pairs": 1,
+          "mukai_trace": 1,
+          "o_plane_intersects_s": true,
+          "picard_rank": 1,
+          "status": "MUKAI_FI_PASS_DP0"
+        },
+        "o3_cones_count": 23,
+        "o3_on_S": 1,
+        "o5_curves_count": 0,
+        "o7_count": 13,
+        "o7_disjoint_on_X": true,
+        "o7_intersections_count": 0,
+        "o7_meeting_S": [
+          28
+        ],
+        "o7_rays": [
+          1,
+          3,
+          5,
+          10,
+          12,
+          15,
+          26,
+          28,
+          31,
+          60,
+          62,
+          65,
+          69
+        ],
+        "odd_monomials_in_Delta": 7,
+        "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+        "parity_t": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "s_is_o7": false,
+        "smooth_o3_o7": true,
+        "so8_condenser_count": 12,
+        "sum_chi_O7": 97
+      },
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 419,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 3,
+        "status": "CERTIFIED",
+        "total_walls": 602,
+        "zero_walls": 9
+      },
+      "disjoint_rigid_count": 58,
+      "disjoint_rigid_rank": 57,
+      "dp_n": 0,
+      "fan_cones": 301,
+      "fan_seed": 0,
+      "fan_sha256": "f63a9fd93205a902ac22e48e856e8f8b3cb1022644bf23ba2e78849241dcddea",
+      "fan_volume": 338,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": true,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [
+        {
+          "L_budget": "30",
+          "L_budget_float": 30.0,
+          "L_budget_naive": "32",
+          "N_O3": 23,
+          "disjoint_rigid_rank": 57,
+          "e3_condenser_count": 46,
+          "even_monomials_in_Delta": 2,
+          "g3_pass": true,
+          "g3_pass_h21_zero": false,
+          "h11_minus": 0,
+          "h21_minus": 2,
+          "h21_plus": 2,
+          "lM_dual_points": 9,
+          "lefschetz_exact": false,
+          "lefschetz_sum": 120,
+          "lefschetz_target_h21_zero": 128,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": 2,
+          "monomial_matches_lefschetz": true,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 23,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 13,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            28
+          ],
+          "o7_rays": [
+            1,
+            3,
+            5,
+            10,
+            12,
+            15,
+            26,
+            28,
+            31,
+            60,
+            62,
+            65,
+            69
+          ],
+          "odd_monomials_in_Delta": 7,
+          "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+          "parity_t": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 12,
+          "sum_chi_O7": 97
+        }
+      ],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 58,
+      "h21": 4,
+      "h21_minus": 2,
+      "h21_plus": 2,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        2,
+        19,
+        28
+      ],
+      "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+      "orientifolds_tested": 14,
+      "polytope_id": "KS_58_4_07",
+      "smooth_orientifolds": 1,
+      "star_verts": [
+        2,
+        19,
+        28
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 18,
+      "tight_facets": [
+        4,
+        6
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "30",
+      "L_budget_float": 30.0,
+      "S3": 9,
+      "b2_schema_v2": {
+        "L_budget": "30",
+        "L_convention": "quotient_mobile_D3_units_L_eq_(N_O3+sum_chi_O7)/4",
+        "S_type": "dP0",
+        "dual_vertices_M": [
+          [
+            -1,
+            -1,
+            0,
+            -1
+          ],
+          [
+            -1,
+            -1,
+            1,
+            0
+          ],
+          [
+            -1,
+            0,
+            -1,
+            -1
+          ],
+          [
+            0,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "h11": 56,
+        "h11_minus": 0,
+        "h21": 4,
+        "h21_minus": 3,
+        "h21_plus": 1,
+        "h3_minus_basis_provenance": "Exact single-parity sign-flip involution t=[1, 1, 1, 1]: O5=0, O7-disjoint=True, N_O3=23 + sum_chi_O7=97 = 120 => exact h21_plus=1, h21_minus=3, L_true=30. Physical fluxes must be restricted to the rank-8 H^3_- sublattice.",
+        "id": "KS_56_4_09",
+        "neutral_condenser_rank": 55,
+        "o3_count": 23,
+        "o7_hits_S": true,
+        "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+        "orientifold_type": "sign_flip",
+        "r_S": 1,
+        "sum_chi_o7": 97
+      },
+      "best_orientifold": {
+        "L_budget": "30",
+        "L_budget_float": 30.0,
+        "L_budget_naive": "31",
+        "N_O3": 23,
+        "disjoint_rigid_rank": 55,
+        "e3_condenser_count": 44,
+        "even_monomials_in_Delta": 1,
+        "g3_pass": true,
+        "g3_pass_h21_zero": false,
+        "h11_minus": 0,
+        "h21_minus": 3,
+        "h21_plus": 1,
+        "lM_dual_points": 9,
+        "lefschetz_exact": false,
+        "lefschetz_sum": 120,
+        "lefschetz_target_h21_zero": 124,
+        "lefschetz_valid": true,
+        "monomial_h21_minus": 3,
+        "monomial_matches_lefschetz": true,
+        "mukai_fi": {
+          "dp_n": 0,
+          "fi_admissible": true,
+          "max_unitary_pairs": 1,
+          "mukai_trace": 1,
+          "o_plane_intersects_s": true,
+          "picard_rank": 1,
+          "status": "MUKAI_FI_PASS_DP0"
+        },
+        "o3_cones_count": 23,
+        "o3_on_S": 1,
+        "o5_curves_count": 0,
+        "o7_count": 13,
+        "o7_disjoint_on_X": true,
+        "o7_intersections_count": 0,
+        "o7_meeting_S": [
+          12
+        ],
+        "o7_rays": [
+          1,
+          3,
+          5,
+          10,
+          12,
+          15,
+          26,
+          28,
+          31,
+          54,
+          56,
+          59,
+          63
+        ],
+        "odd_monomials_in_Delta": 8,
+        "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+        "parity_t": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "s_is_o7": false,
+        "smooth_o3_o7": true,
+        "so8_condenser_count": 12,
+        "sum_chi_O7": 97
+      },
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 400,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 3,
+        "status": "CERTIFIED",
+        "total_walls": 572,
+        "zero_walls": 9
+      },
+      "disjoint_rigid_count": 56,
+      "disjoint_rigid_rank": 55,
+      "dp_n": 0,
+      "fan_cones": 286,
+      "fan_seed": 0,
+      "fan_sha256": "807f034013c6939e08e2cb4c0651eb4ee931bb54168d21b1d14794dcdd15aca8",
+      "fan_volume": 304,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": true,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [
+        {
+          "L_budget": "30",
+          "L_budget_float": 30.0,
+          "L_budget_naive": "31",
+          "N_O3": 23,
+          "disjoint_rigid_rank": 55,
+          "e3_condenser_count": 44,
+          "even_monomials_in_Delta": 1,
+          "g3_pass": true,
+          "g3_pass_h21_zero": false,
+          "h11_minus": 0,
+          "h21_minus": 3,
+          "h21_plus": 1,
+          "lM_dual_points": 9,
+          "lefschetz_exact": false,
+          "lefschetz_sum": 120,
+          "lefschetz_target_h21_zero": 124,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": 3,
+          "monomial_matches_lefschetz": true,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 23,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 13,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            12
+          ],
+          "o7_rays": [
+            1,
+            3,
+            5,
+            10,
+            12,
+            15,
+            26,
+            28,
+            31,
+            54,
+            56,
+            59,
+            63
+          ],
+          "odd_monomials_in_Delta": 8,
+          "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+          "parity_t": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 12,
+          "sum_chi_O7": 97
+        }
+      ],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 56,
+      "h21": 4,
+      "h21_minus": 3,
+      "h21_plus": 1,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        2,
+        9,
+        12
+      ],
+      "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+      "orientifolds_tested": 15,
+      "polytope_id": "KS_56_4_09",
+      "smooth_orientifolds": 1,
+      "star_verts": [
+        2,
+        9,
+        12
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 8,
+      "tight_facets": [
+        6,
+        7
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "30",
+      "L_budget_float": 30.0,
+      "S3": 9,
+      "b2_schema_v2": {
+        "L_budget": "30",
+        "L_convention": "quotient_mobile_D3_units_L_eq_(N_O3+sum_chi_O7)/4",
+        "S_type": "dP0",
+        "dual_vertices_M": [
+          [
+            -1,
+            -1,
+            1,
+            0
+          ],
+          [
+            -1,
+            0,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "h11": 56,
+        "h11_minus": 0,
+        "h21": 4,
+        "h21_minus": 3,
+        "h21_plus": 1,
+        "h3_minus_basis_provenance": "Exact single-parity sign-flip involution t=[1, 1, 1, 1]: O5=0, O7-disjoint=True, N_O3=24 + sum_chi_O7=96 = 120 => exact h21_plus=1, h21_minus=3, L_true=30. Physical fluxes must be restricted to the rank-8 H^3_- sublattice.",
+        "id": "KS_56_4_10",
+        "neutral_condenser_rank": 55,
+        "o3_count": 24,
+        "o7_hits_S": true,
+        "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+        "orientifold_type": "sign_flip",
+        "r_S": 1,
+        "sum_chi_o7": 96
+      },
+      "best_orientifold": {
+        "L_budget": "30",
+        "L_budget_float": 30.0,
+        "L_budget_naive": "31",
+        "N_O3": 24,
+        "disjoint_rigid_rank": 55,
+        "e3_condenser_count": 44,
+        "even_monomials_in_Delta": 1,
+        "g3_pass": true,
+        "g3_pass_h21_zero": false,
+        "h11_minus": 0,
+        "h21_minus": 3,
+        "h21_plus": 1,
+        "lM_dual_points": 9,
+        "lefschetz_exact": false,
+        "lefschetz_sum": 120,
+        "lefschetz_target_h21_zero": 124,
+        "lefschetz_valid": true,
+        "monomial_h21_minus": 3,
+        "monomial_matches_lefschetz": true,
+        "mukai_fi": {
+          "dp_n": 0,
+          "fi_admissible": true,
+          "max_unitary_pairs": 1,
+          "mukai_trace": 1,
+          "o_plane_intersects_s": true,
+          "picard_rank": 1,
+          "status": "MUKAI_FI_PASS_DP0"
+        },
+        "o3_cones_count": 24,
+        "o3_on_S": 1,
+        "o5_curves_count": 0,
+        "o7_count": 13,
+        "o7_disjoint_on_X": true,
+        "o7_intersections_count": 0,
+        "o7_meeting_S": [
+          12
+        ],
+        "o7_rays": [
+          1,
+          3,
+          5,
+          10,
+          12,
+          15,
+          26,
+          28,
+          31,
+          55,
+          57,
+          60,
+          64
+        ],
+        "odd_monomials_in_Delta": 8,
+        "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+        "parity_t": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "s_is_o7": false,
+        "smooth_o3_o7": true,
+        "so8_condenser_count": 12,
+        "sum_chi_O7": 96
+      },
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 398,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 2,
+        "status": "CERTIFIED",
+        "total_walls": 568,
+        "zero_walls": 9
+      },
+      "disjoint_rigid_count": 56,
+      "disjoint_rigid_rank": 55,
+      "dp_n": 0,
+      "fan_cones": 284,
+      "fan_seed": 0,
+      "fan_sha256": "73643abe609f1d6d4dda555a63bd532916448101d23a3469bebfd2d5cecb35a7",
+      "fan_volume": 304,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": true,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [
+        {
+          "L_budget": "30",
+          "L_budget_float": 30.0,
+          "L_budget_naive": "31",
+          "N_O3": 24,
+          "disjoint_rigid_rank": 55,
+          "e3_condenser_count": 44,
+          "even_monomials_in_Delta": 1,
+          "g3_pass": true,
+          "g3_pass_h21_zero": false,
+          "h11_minus": 0,
+          "h21_minus": 3,
+          "h21_plus": 1,
+          "lM_dual_points": 9,
+          "lefschetz_exact": false,
+          "lefschetz_sum": 120,
+          "lefschetz_target_h21_zero": 124,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": 3,
+          "monomial_matches_lefschetz": true,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 24,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 13,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            12
+          ],
+          "o7_rays": [
+            1,
+            3,
+            5,
+            10,
+            12,
+            15,
+            26,
+            28,
+            31,
+            55,
+            57,
+            60,
+            64
+          ],
+          "odd_monomials_in_Delta": 8,
+          "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+          "parity_t": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 12,
+          "sum_chi_O7": 96
+        }
+      ],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 56,
+      "h21": 4,
+      "h21_minus": 3,
+      "h21_plus": 1,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        2,
+        9,
+        12
+      ],
+      "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+      "orientifolds_tested": 15,
+      "polytope_id": "KS_56_4_10",
+      "smooth_orientifolds": 1,
+      "star_verts": [
+        2,
+        9,
+        12
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 8,
+      "tight_facets": [
+        6,
+        7
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "40",
+      "L_budget_float": 40.0,
+      "S3": 9,
+      "b2_schema_v2": {
+        "L_budget": "40",
+        "L_convention": "quotient_mobile_D3_units_L_eq_(N_O3+sum_chi_O7)/4",
+        "S_type": "dP0",
+        "dual_vertices_M": [
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            -1,
+            -1
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "h11": 77,
+        "h11_minus": 0,
+        "h21": 3,
+        "h21_minus": 2,
+        "h21_plus": 1,
+        "h3_minus_basis_provenance": "Exact single-parity sign-flip involution t=[1, 1, 1, 1]: O5=0, O7-disjoint=True, N_O3=41 + sum_chi_O7=119 = 160 => exact h21_plus=1, h21_minus=2, L_true=40. Physical fluxes must be restricted to the rank-6 H^3_- sublattice.",
+        "id": "KS_77_3_03",
+        "neutral_condenser_rank": 76,
+        "o3_count": 41,
+        "o7_hits_S": true,
+        "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+        "orientifold_type": "sign_flip",
+        "r_S": 1,
+        "sum_chi_o7": 119
+      },
+      "best_orientifold": {
+        "L_budget": "40",
+        "L_budget_float": 40.0,
+        "L_budget_naive": "41",
+        "N_O3": 41,
+        "disjoint_rigid_rank": 76,
+        "e3_condenser_count": 60,
+        "even_monomials_in_Delta": 1,
+        "g3_pass": true,
+        "g3_pass_h21_zero": false,
+        "h11_minus": 0,
+        "h21_minus": 2,
+        "h21_plus": 1,
+        "lM_dual_points": 8,
+        "lefschetz_exact": false,
+        "lefschetz_sum": 160,
+        "lefschetz_target_h21_zero": 164,
+        "lefschetz_valid": true,
+        "monomial_h21_minus": 2,
+        "monomial_matches_lefschetz": true,
+        "mukai_fi": {
+          "dp_n": 0,
+          "fi_admissible": true,
+          "max_unitary_pairs": 1,
+          "mukai_trace": 1,
+          "o_plane_intersects_s": true,
+          "picard_rank": 1,
+          "status": "MUKAI_FI_PASS_DP0"
+        },
+        "o3_cones_count": 41,
+        "o3_on_S": 1,
+        "o5_curves_count": 0,
+        "o7_count": 18,
+        "o7_disjoint_on_X": true,
+        "o7_intersections_count": 0,
+        "o7_meeting_S": [
+          1
+        ],
+        "o7_rays": [
+          1,
+          3,
+          6,
+          13,
+          15,
+          18,
+          48,
+          50,
+          52,
+          57,
+          59,
+          62,
+          78,
+          80,
+          82,
+          87,
+          89,
+          92
+        ],
+        "odd_monomials_in_Delta": 7,
+        "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+        "parity_t": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "s_is_o7": false,
+        "smooth_o3_o7": true,
+        "so8_condenser_count": 17,
+        "sum_chi_O7": 119
+      },
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 545,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 4,
+        "status": "CERTIFIED",
+        "total_walls": 782,
+        "zero_walls": 16
+      },
+      "disjoint_rigid_count": 77,
+      "disjoint_rigid_rank": 76,
+      "dp_n": 0,
+      "fan_cones": 391,
+      "fan_seed": 0,
+      "fan_sha256": "413b279f57396805130a162f8c9909d1a0ce2544fd845a8883bf9db144c14fbe",
+      "fan_volume": 448,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": true,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [
+        {
+          "L_budget": "40",
+          "L_budget_float": 40.0,
+          "L_budget_naive": "41",
+          "N_O3": 41,
+          "disjoint_rigid_rank": 76,
+          "e3_condenser_count": 60,
+          "even_monomials_in_Delta": 1,
+          "g3_pass": true,
+          "g3_pass_h21_zero": false,
+          "h11_minus": 0,
+          "h21_minus": 2,
+          "h21_plus": 1,
+          "lM_dual_points": 8,
+          "lefschetz_exact": false,
+          "lefschetz_sum": 160,
+          "lefschetz_target_h21_zero": 164,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": 2,
+          "monomial_matches_lefschetz": true,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 41,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 18,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            1
+          ],
+          "o7_rays": [
+            1,
+            3,
+            6,
+            13,
+            15,
+            18,
+            48,
+            50,
+            52,
+            57,
+            59,
+            62,
+            78,
+            80,
+            82,
+            87,
+            89,
+            92
+          ],
+          "odd_monomials_in_Delta": 7,
+          "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+          "parity_t": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 17,
+          "sum_chi_O7": 119
+        }
+      ],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 77,
+      "h21": 3,
+      "h21_minus": 2,
+      "h21_plus": 1,
+      "lM_dual_points": 8,
+      "meet_S_rays": [
+        1,
+        9,
+        14
+      ],
+      "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+      "orientifolds_tested": 14,
+      "polytope_id": "KS_77_3_03",
+      "smooth_orientifolds": 1,
+      "star_verts": [
+        1,
+        9,
+        14
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 8,
+      "tight_facets": [
+        3,
+        6
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "30",
+      "L_budget_float": 30.0,
+      "S3": 9,
+      "b2_schema_v2": {
+        "L_budget": "30",
+        "L_convention": "quotient_mobile_D3_units_L_eq_(N_O3+sum_chi_O7)/4",
+        "S_type": "dP0",
+        "dual_vertices_M": [
+          [
+            -1,
+            -1,
+            0,
+            1
+          ],
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            -1,
+            -1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            -1,
+            -1
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "h11": 56,
+        "h11_minus": 0,
+        "h21": 4,
+        "h21_minus": 3,
+        "h21_plus": 1,
+        "h3_minus_basis_provenance": "Exact single-parity sign-flip involution t=[1, 1, 1, 1]: O5=0, O7-disjoint=True, N_O3=23 + sum_chi_O7=97 = 120 => exact h21_plus=1, h21_minus=3, L_true=30. Physical fluxes must be restricted to the rank-8 H^3_- sublattice.",
+        "id": "KS_56_4_11",
+        "neutral_condenser_rank": 55,
+        "o3_count": 23,
+        "o7_hits_S": true,
+        "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+        "orientifold_type": "sign_flip",
+        "r_S": 1,
+        "sum_chi_o7": 97
+      },
+      "best_orientifold": {
+        "L_budget": "30",
+        "L_budget_float": 30.0,
+        "L_budget_naive": "31",
+        "N_O3": 23,
+        "disjoint_rigid_rank": 55,
+        "e3_condenser_count": 44,
+        "even_monomials_in_Delta": 1,
+        "g3_pass": true,
+        "g3_pass_h21_zero": false,
+        "h11_minus": 0,
+        "h21_minus": 3,
+        "h21_plus": 1,
+        "lM_dual_points": 9,
+        "lefschetz_exact": false,
+        "lefschetz_sum": 120,
+        "lefschetz_target_h21_zero": 124,
+        "lefschetz_valid": true,
+        "monomial_h21_minus": 3,
+        "monomial_matches_lefschetz": true,
+        "mukai_fi": {
+          "dp_n": 0,
+          "fi_admissible": true,
+          "max_unitary_pairs": 1,
+          "mukai_trace": 1,
+          "o_plane_intersects_s": true,
+          "picard_rank": 1,
+          "status": "MUKAI_FI_PASS_DP0"
+        },
+        "o3_cones_count": 23,
+        "o3_on_S": 1,
+        "o5_curves_count": 0,
+        "o7_count": 13,
+        "o7_disjoint_on_X": true,
+        "o7_intersections_count": 0,
+        "o7_meeting_S": [
+          1
+        ],
+        "o7_rays": [
+          1,
+          3,
+          6,
+          13,
+          15,
+          18,
+          42,
+          44,
+          46,
+          51,
+          53,
+          56,
+          63
+        ],
+        "odd_monomials_in_Delta": 8,
+        "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+        "parity_t": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "s_is_o7": false,
+        "smooth_o3_o7": true,
+        "so8_condenser_count": 12,
+        "sum_chi_O7": 97
+      },
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 393,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 2,
+        "status": "CERTIFIED",
+        "total_walls": 562,
+        "zero_walls": 16
+      },
+      "disjoint_rigid_count": 56,
+      "disjoint_rigid_rank": 55,
+      "dp_n": 0,
+      "fan_cones": 281,
+      "fan_seed": 0,
+      "fan_sha256": "a3e1448a4b96b458ef9954407aede13a36146fb5f54672475b349b10fafbdcf7",
+      "fan_volume": 296,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": true,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [
+        {
+          "L_budget": "30",
+          "L_budget_float": 30.0,
+          "L_budget_naive": "31",
+          "N_O3": 23,
+          "disjoint_rigid_rank": 55,
+          "e3_condenser_count": 44,
+          "even_monomials_in_Delta": 1,
+          "g3_pass": true,
+          "g3_pass_h21_zero": false,
+          "h11_minus": 0,
+          "h21_minus": 3,
+          "h21_plus": 1,
+          "lM_dual_points": 9,
+          "lefschetz_exact": false,
+          "lefschetz_sum": 120,
+          "lefschetz_target_h21_zero": 124,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": 3,
+          "monomial_matches_lefschetz": true,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 23,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 13,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            1
+          ],
+          "o7_rays": [
+            1,
+            3,
+            6,
+            13,
+            15,
+            18,
+            42,
+            44,
+            46,
+            51,
+            53,
+            56,
+            63
+          ],
+          "odd_monomials_in_Delta": 8,
+          "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+          "parity_t": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 12,
+          "sum_chi_O7": 97
+        }
+      ],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 56,
+      "h21": 4,
+      "h21_minus": 3,
+      "h21_plus": 1,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        1,
+        9,
+        14
+      ],
+      "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+      "orientifolds_tested": 15,
+      "polytope_id": "KS_56_4_11",
+      "smooth_orientifolds": 1,
+      "star_verts": [
+        1,
+        9,
+        14
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 8,
+      "tight_facets": [
+        4,
+        7
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    }
+  ],
+  "lane": "B1",
+  "lean_status": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compiled": true,
+    "lean_binary": "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+    "mutations": {
+      "m1_false_dp2_admissible": {
+        "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp4vj0qmej/m1_false_dp2_admissible.lean:88:24: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t)",
+        "rejected": true
+      },
+      "m2_false_dp2_trace": {
+        "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp4vj0qmej/m2_false_dp2_trace.lean:95:13: error: Tactic `decide` proved that the proposition",
+        "rejected": true
+      },
+      "m3_false_strict_deficit": {
+        "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp4vj0qmej/m3_false_strict_deficit.lean:124:2: error: omega could not prove the goal:",
+        "rejected": true
+      },
+      "m4_false_orome_lefschetz": {
+        "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp4vj0qmej/m4_false_orome_lefschetz.lean:130:2: error: Tactic `decide` proved that the proposition",
+        "rejected": true
+      },
+      "m5_false_c2_p2_adjunction": {
+        "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp4vj0qmej/m5_false_c2_p2_adjunction.lean:146:2: error: omega could not prove the goal:",
+        "rejected": true
+      },
+      "m6_false_minimal_dual_h21_plus_zero": {
+        "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp4vj0qmej/m6_false_minimal_dual_h21_plus_zero.lean:181:2: error: omega could not prove the goal:",
+        "rejected": true
+      }
+    },
+    "mutations_rejected": 6,
+    "mutations_tested": 6,
+    "native_decide": 0,
+    "pure_init": true,
+    "sorry": 0,
+    "theorems": [
+      "mukaiTrace_eq",
+      "dp0_p2_admissible",
+      "dp1_admissible",
+      "dp_ge2_trace_negative",
+      "dp_ge2_pairs_insufficient",
+      "orientifold_fi_iff_dp0_or_dp1",
+      "dp2_obstructed",
+      "dp3_obstructed",
+      "kernel_stencil_closure",
+      "fi_deficit_forced",
+      "strict_p2_full_rank_iff",
+      "mmns_lefschetz_controls",
+      "lefschetz_budget_even",
+      "cy3_dp_adjunction_c2",
+      "lefschetz_h21_plus_exact",
+      "minimal_dual_forces_h21_plus_ge_one",
+      "h21_plus_zero_requires_extra_dual_point",
+      "concrete_h21_plus_benchmarks"
+    ],
+    "theorems_count": 18,
+    "warnings": 0
+  },
+  "pulsar_b2_6_audit": [
+    {
+      "L_budget": "37",
+      "L_budget_float": 37.0,
+      "S3": 9,
+      "b2_certified_pfv_count": 8,
+      "b2_naive_L_budget": "37",
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 493,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 1,
+        "status": "CERTIFIED",
+        "total_walls": 706,
+        "zero_walls": 9
+      },
+      "disjoint_rigid_count": 69,
+      "disjoint_rigid_rank": 68,
+      "dp_n": 0,
+      "fan_cones": 353,
+      "fan_seed": 0,
+      "fan_sha256": "9bf30a051f7cbcf0649b01e9a9722f1cd0fb6f4d1061b931d1387a3260d2e43b",
+      "fan_volume": 378,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": false,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 69,
+      "h21": 3,
+      "h21_minus": null,
+      "h21_plus": null,
+      "lM_dual_points": 8,
+      "meet_S_rays": [
+        2,
+        16,
+        24
+      ],
+      "orientifold_flux_lattice_status": "NO_G3_ORIENTIFOLD",
+      "orientifolds_tested": 12,
+      "p2_strict_ready": 172,
+      "p2_triangles": 172,
+      "polytope_id": "ks_h69_3_f4916d38e121",
+      "smooth_orientifolds": 0,
+      "star_verts": [
+        2,
+        16,
+        24
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 14,
+      "tight_facets": [
+        5,
+        6
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "33",
+      "L_budget_float": 33.0,
+      "S3": 9,
+      "b2_certified_pfv_count": 3,
+      "b2_naive_L_budget": "33",
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 430,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 2,
+        "status": "CERTIFIED",
+        "total_walls": 616,
+        "zero_walls": 9
+      },
+      "disjoint_rigid_count": 60,
+      "disjoint_rigid_rank": 59,
+      "dp_n": 0,
+      "fan_cones": 308,
+      "fan_seed": 0,
+      "fan_sha256": "03ad3478432e35cb4e0fae8160afeedd14b4d6b2f2629a14c4d95584ff67142a",
+      "fan_volume": 322,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": false,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 60,
+      "h21": 4,
+      "h21_minus": null,
+      "h21_plus": null,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        1,
+        4,
+        10
+      ],
+      "orientifold_flux_lattice_status": "NO_G3_ORIENTIFOLD",
+      "orientifolds_tested": 15,
+      "p2_strict_ready": 102,
+      "p2_triangles": 102,
+      "polytope_id": "ks_h60_4_c63640a8080b",
+      "smooth_orientifolds": 0,
+      "star_verts": [
+        1,
+        4,
+        10
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 5,
+      "tight_facets": [
+        6,
+        7
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "33",
+      "L_budget_float": 33.0,
+      "S3": 9,
+      "b2_certified_pfv_count": 3,
+      "b2_naive_L_budget": "33",
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 425,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 2,
+        "status": "CERTIFIED",
+        "total_walls": 606,
+        "zero_walls": 9
+      },
+      "disjoint_rigid_count": 60,
+      "disjoint_rigid_rank": 59,
+      "dp_n": 0,
+      "fan_cones": 303,
+      "fan_seed": 0,
+      "fan_sha256": "230ef745b7bac346862b134ab164406b4392f829571189d8d9670d91ad2bf264",
+      "fan_volume": 320,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": false,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 60,
+      "h21": 4,
+      "h21_minus": null,
+      "h21_plus": null,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        1,
+        11,
+        12
+      ],
+      "orientifold_flux_lattice_status": "NO_G3_ORIENTIFOLD",
+      "orientifolds_tested": 13,
+      "p2_strict_ready": 108,
+      "p2_triangles": 108,
+      "polytope_id": "ks_h60_4_f81a935fa423",
+      "smooth_orientifolds": 0,
+      "star_verts": [
+        1,
+        11,
+        12
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 8,
+      "tight_facets": [
+        5,
+        7
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "32",
+      "L_budget_float": 32.0,
+      "S3": 9,
+      "b2_certified_pfv_count": 248,
+      "b2_naive_L_budget": "33",
+      "b2_schema_v2": {
+        "L_budget": "32",
+        "L_convention": "quotient_mobile_D3_units_L_eq_(N_O3+sum_chi_O7)/4",
+        "S_type": "dP0",
+        "dual_vertices_M": [
+          [
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            -1
+          ]
+        ],
+        "h11": 60,
+        "h11_minus": 0,
+        "h21": 4,
+        "h21_minus": 3,
+        "h21_plus": 1,
+        "h3_minus_basis_provenance": "Exact single-parity sign-flip involution t=[1, 1, 1, 1]: O5=0, O7-disjoint=True, N_O3=31 + sum_chi_O7=97 = 128 => exact h21_plus=1, h21_minus=3, L_true=32. Physical fluxes must be restricted to the rank-8 H^3_- sublattice.",
+        "id": "ks_h60_4_a4c5f7b3b568",
+        "neutral_condenser_rank": 59,
+        "o3_count": 31,
+        "o7_hits_S": true,
+        "orientifold_flux_lattice_status": "COVERING_BENCHMARK_CONDITIONAL",
+        "orientifold_type": "sign_flip",
+        "r_S": 1,
+        "sum_chi_o7": 97
+      },
+      "best_orientifold": {
+        "L_budget": "32",
+        "L_budget_float": 32.0,
+        "L_budget_naive": "33",
+        "N_O3": 31,
+        "disjoint_rigid_rank": 59,
+        "e3_condenser_count": 47,
+        "even_monomials_in_Delta": 1,
+        "g3_pass": true,
+        "g3_pass_h21_zero": false,
+        "h11_minus": 0,
+        "h21_minus": 3,
+        "h21_plus": 1,
+        "lM_dual_points": 9,
+        "lefschetz_exact": false,
+        "lefschetz_sum": 128,
+        "lefschetz_target_h21_zero": 132,
+        "lefschetz_valid": true,
+        "monomial_h21_minus": 3,
+        "monomial_matches_lefschetz": true,
+        "mukai_fi": {
+          "dp_n": 0,
+          "fi_admissible": true,
+          "max_unitary_pairs": 1,
+          "mukai_trace": 1,
+          "o_plane_intersects_s": true,
+          "picard_rank": 1,
+          "status": "MUKAI_FI_PASS_DP0"
+        },
+        "o3_cones_count": 31,
+        "o3_on_S": 1,
+        "o5_curves_count": 0,
+        "o7_count": 14,
+        "o7_disjoint_on_X": true,
+        "o7_intersections_count": 0,
+        "o7_meeting_S": [
+          1
+        ],
+        "o7_rays": [
+          1,
+          3,
+          5,
+          14,
+          16,
+          20,
+          22,
+          47,
+          49,
+          53,
+          55,
+          64,
+          66,
+          68
+        ],
+        "odd_monomials_in_Delta": 8,
+        "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+        "parity_t": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "s_is_o7": false,
+        "smooth_o3_o7": true,
+        "so8_condenser_count": 13,
+        "sum_chi_O7": 97
+      },
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 423,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 3,
+        "status": "CERTIFIED",
+        "total_walls": 604,
+        "zero_walls": 13
+      },
+      "disjoint_rigid_count": 60,
+      "disjoint_rigid_rank": 59,
+      "dp_n": 0,
+      "fan_cones": 302,
+      "fan_seed": 0,
+      "fan_sha256": "925598ba8129733899e9d0eddc3517ff75a395af09526bf600330a766ba02d5f",
+      "fan_volume": 320,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": true,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [
+        {
+          "L_budget": "32",
+          "L_budget_float": 32.0,
+          "L_budget_naive": "33",
+          "N_O3": 31,
+          "disjoint_rigid_rank": 59,
+          "e3_condenser_count": 47,
+          "even_monomials_in_Delta": 1,
+          "g3_pass": true,
+          "g3_pass_h21_zero": false,
+          "h11_minus": 0,
+          "h21_minus": 3,
+          "h21_plus": 1,
+          "lM_dual_points": 9,
+          "lefschetz_exact": false,
+          "lefschetz_sum": 128,
+          "lefschetz_target_h21_zero": 132,
+          "lefschetz_valid": true,
+          "monomial_h21_minus": 3,
+          "monomial_matches_lefschetz": true,
+          "mukai_fi": {
+            "dp_n": 0,
+            "fi_admissible": true,
+            "max_unitary_pairs": 1,
+            "mukai_trace": 1,
+            "o_plane_intersects_s": true,
+            "picard_rank": 1,
+            "status": "MUKAI_FI_PASS_DP0"
+          },
+          "o3_cones_count": 31,
+          "o3_on_S": 1,
+          "o5_curves_count": 0,
+          "o7_count": 14,
+          "o7_disjoint_on_X": true,
+          "o7_intersections_count": 0,
+          "o7_meeting_S": [
+            1
+          ],
+          "o7_rays": [
+            1,
+            3,
+            5,
+            14,
+            16,
+            20,
+            22,
+            47,
+            49,
+            53,
+            55,
+            64,
+            66,
+            68
+          ],
+          "odd_monomials_in_Delta": 8,
+          "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+          "parity_t": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "s_is_o7": false,
+          "smooth_o3_o7": true,
+          "so8_condenser_count": 13,
+          "sum_chi_O7": 97
+        }
+      ],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 60,
+      "h21": 4,
+      "h21_minus": 3,
+      "h21_plus": 1,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        1,
+        11,
+        19
+      ],
+      "orientifold_flux_lattice_status": "H3_MINUS_SUBLATTICE_REQUIRED",
+      "orientifolds_tested": 13,
+      "p2_strict_ready": 104,
+      "p2_triangles": 104,
+      "polytope_id": "ks_h60_4_a4c5f7b3b568",
+      "smooth_orientifolds": 1,
+      "star_verts": [
+        1,
+        11,
+        19
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 9,
+      "tight_facets": [
+        6,
+        7
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "67/2",
+      "L_budget_float": 33.5,
+      "S3": 9,
+      "b2_certified_pfv_count": 8,
+      "b2_naive_L_budget": "67/2",
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 430,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 1,
+        "status": "CERTIFIED",
+        "total_walls": 612,
+        "zero_walls": 9
+      },
+      "disjoint_rigid_count": 61,
+      "disjoint_rigid_rank": 60,
+      "dp_n": 0,
+      "fan_cones": 306,
+      "fan_seed": 0,
+      "fan_sha256": "d3ef76ebc04ad57d7c3fb08bea81dc7d4c683ba450981ab7f04d76ecd60dd436",
+      "fan_volume": 324,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": false,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 61,
+      "h21": 4,
+      "h21_minus": null,
+      "h21_plus": null,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        1,
+        19,
+        26
+      ],
+      "orientifold_flux_lattice_status": "NO_G3_ORIENTIFOLD",
+      "orientifolds_tested": 15,
+      "p2_strict_ready": 144,
+      "p2_triangles": 144,
+      "polytope_id": "ks_h61_4_b48650a8b309",
+      "smooth_orientifolds": 0,
+      "star_verts": [
+        1,
+        19,
+        26
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 17,
+      "tight_facets": [
+        4,
+        7
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    },
+    {
+      "L_budget": "67/2",
+      "L_budget_float": 33.5,
+      "S3": 9,
+      "b2_certified_pfv_count": 139,
+      "b2_naive_L_budget": "67/2",
+      "c2S": -6,
+      "chi_top_S": 3,
+      "contraction": {
+        "orbits_checked": 432,
+        "orbits_passed_2face_rule": 0,
+        "psi_denominator_digits": 1,
+        "status": "CERTIFIED",
+        "total_walls": 618,
+        "zero_walls": 12
+      },
+      "disjoint_rigid_count": 61,
+      "disjoint_rigid_rank": 60,
+      "dp_n": 0,
+      "fan_cones": 309,
+      "fan_seed": 0,
+      "fan_sha256": "4a17375f5fd2fd142b914de64bd50f1ad19535c6cff5b0ac6ea615f8389931f3",
+      "fan_volume": 326,
+      "g2_pass": true,
+      "g3_h21_zero_count": 0,
+      "g3_pass": false,
+      "g3_pass_h21_zero": false,
+      "g3_passing_orientifolds": [],
+      "gram_inertia": [
+        1,
+        0,
+        3
+      ],
+      "gram_rank": 1,
+      "h11": 61,
+      "h21": 4,
+      "h21_minus": null,
+      "h21_plus": null,
+      "lM_dual_points": 9,
+      "meet_S_rays": [
+        1,
+        8,
+        12
+      ],
+      "orientifold_flux_lattice_status": "NO_G3_ORIENTIFOLD",
+      "orientifolds_tested": 13,
+      "p2_strict_ready": 104,
+      "p2_triangles": 104,
+      "polytope_id": "ks_h61_4_2f7f7313ad51",
+      "smooth_orientifolds": 0,
+      "star_verts": [
+        1,
+        8,
+        12
+      ],
+      "surface_match": true,
+      "surface_type": "P2",
+      "target_ray": 7,
+      "tight_facets": [
+        5,
+        7
+      ],
+      "trilayer_eligible_lM_ge_h21_plus_6": false
+    }
+  ],
+  "remote_spend_usd": 0.0,
+  "schema_version": "wave25-b1-results-v2",
+  "total_wall_seconds": 370.065,
+  "track": "wave25_B1_ks_geom_fi_screen",
+  "verdict": {
+    "b2_handoff_ready": true,
+    "gates": {
+      "G0_lean_mukai_fi": "PASS",
+      "G1_controls": "PASS",
+      "G2_stage1_stage2_geom": "PASS",
+      "G3_orientifold_fi": "PASS",
+      "G4_b2_handoff": "PASS"
+    },
+    "link3_c1_prerequisite_status": "PREREQUISITE_CERTIFIED",
+    "reason": "All five frozen gates passed: Lean Mukai-FI theorem, audited X24G controls, certified P2/dP1 point-contraction with zero rigid-condenser deficit, smooth orientifold FI pass, and exact mirror-dual B2 handoff.",
+    "verdict": "B1-PASS"
+  }
+}
