@@ -30,6 +30,9 @@ SUBS = [
     ("return complex(T.amp4(list(species), hels, l, lt))", "return T.amp4(list(species), hels, l, lt)"),
     ("    mp.mp.dps = 30\n", ""),
     ('np.einsum("i,j,ijk->k", ', "nilmul("),
+    ("def amplitude(E, theta, phi, species, lam_phys):\n    ext = externals(E, theta, phi, species, lam_phys)\n",
+     "def amplitude(E, theta, phi, species, lam_phys):\n    return amplitude_ext(externals(E, theta, phi, species, lam_phys))\n\n\n"
+     "def amplitude_ext(ext):\n    \"\"\"Same diagrams for arbitrary (species, incoming k, lower pol) externals (G0b, D46).\"\"\"\n"),
 ]
 
 
