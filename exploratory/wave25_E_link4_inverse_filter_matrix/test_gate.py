@@ -1,4 +1,4 @@
-"""Gate validation and reconciled multi-corridor adversarial tests (Wave 25 E-Matrix, AMD-03)."""
+"""Gate validation and reconciled multi-corridor adversarial tests (Wave 25 E-Matrix, AMD-04)."""
 
 from __future__ import annotations
 
@@ -69,6 +69,8 @@ def test_design_gate_schema_amd01_and_classifier_sha() -> None:
     assert amd02["prior_amd01_freeze"]["freeze_commit"] == "0db012925f78d90505f0713755f0ad5646c0e1a9"
     amd03 = gate["amendment_history"]["AMD-03"]
     assert amd03["prior_amd02_freeze"]["freeze_commit"] == "7806f3d063a9397885e31ef57f8900d0c2837dff"
+    amd04 = gate["amendment_history"]["AMD-04"]
+    assert amd04["prior_amd03_freeze"]["freeze_commit"] == "f22d8b78dafb33c7f224e7af4f5c48a9b08ebc74"
     assert "c5d2a44" in gate["disjoint_scope_boundaries"]["e_schema_owned_by_swift_lumen"]
 
     clf_bytes = (TRACK_DIR / "classifier.py").read_bytes()
@@ -79,7 +81,7 @@ def test_design_gate_schema_amd01_and_classifier_sha() -> None:
 
 def test_decisions_tsv_and_repo_hygiene() -> None:
     lines = (TRACK_DIR / "decisions.tsv").read_text(encoding="utf-8").splitlines()
-    assert len(lines) >= 21
+    assert len(lines) >= 23
     assert lines[0].split("\t") == [
         "id",
         "decision",
@@ -428,3 +430,97 @@ def test_conjunctive_aggregator_amd01_guards() -> None:
         m_req["proton_dim6_p_epio"] = {"status": "COMPATIBLE", "required": bad_req}
         with pytest.raises(ValueError, match="opt out"):
             clf.aggregate_candidate(m_req)
+
+
+def test_calcite_926_951_paired_splitting_box_and_ecosmo_v2_1_flags() -> None:
+    # #926: 4 NO/LCDM paired neutrino replay boxes
+    # 1. [0.020, 0.022] x [0.060, 0.070]: S_min(0.020) = 0.09505578... > 0.070 -> infeasible -> EXCLUDED (FAIL_OSC)
+    r1 = clf.classify_neutrino_sum("NO", Decimal("0.060"), Decimal("0.070"), lightest_lo_eV=Decimal("0.020"), lightest_hi_eV=Decimal("0.022"))
+    assert r1["status"] == "EXCLUDED" and r1["raw_ecosmo_v2_status"] == "FAIL_OSC"
+    assert r1["paired_box_feasible"] is False
+
+    # 2. Fixed lightest 0.0225 x [0.090, 0.099]: S_min(0.0225) = 0.10086914... > 0.099 -> infeasible -> EXCLUDED (FAIL_OSC)
+    r2 = clf.classify_neutrino_sum("NO", Decimal("0.090"), Decimal("0.099"), lightest_lo_eV=Decimal("0.0225"), lightest_hi_eV=Decimal("0.0225"))
+    assert r2["status"] == "EXCLUDED" and r2["raw_ecosmo_v2_status"] == "FAIL_OSC"
+    assert r2["paired_box_feasible"] is False
+
+    # 3. [0.020, 0.024] x [0.100, 0.102]: feasible and straddles 0.101 -> UNRESOLVED
+    r3 = clf.classify_neutrino_sum("NO", Decimal("0.100"), Decimal("0.102"), lightest_lo_eV=Decimal("0.020"), lightest_hi_eV=Decimal("0.024"))
+    assert r3["status"] == "UNRESOLVED" and r3["paired_box_feasible"] is True
+
+    # 4. [0.020, 0.024] x [0.100, 0.1009]: feasible and S_min(0.023)=0.1020475 > 0.1009 forces lightest < 0.023 -> COMPATIBLE
+    r4 = clf.classify_neutrino_sum("NO", Decimal("0.100"), Decimal("0.1009"), lightest_lo_eV=Decimal("0.020"), lightest_hi_eV=Decimal("0.024"))
+    assert r4["status"] == "COMPATIBLE" and r4["raw_ecosmo_v2_status"] == "SURVIVES_OSC_LCDM"
+    assert r4["paired_box_feasible"] is True
+
+    # Upper-infeasible box NO [0.0, 0.0] x [0.080, 0.090] even under DE -> EXCLUDED (FAIL_OSC)
+    r_upper_infeas = clf.classify_neutrino_sum("NO", Decimal("0.080"), Decimal("0.090"), cosmology="DE", lightest_lo_eV=Decimal("0.0"), lightest_hi_eV=Decimal("0.0"))
+    assert r_upper_infeas["status"] == "EXCLUDED" and r_upper_infeas["raw_ecosmo_v2_status"] == "FAIL_OSC"
+    assert r_upper_infeas["paired_box_feasible"] is False
+
+    # #951 exact 24-digit square-root-free Fraction separation at NO x=0.0225
+    s_below = Decimal("0.100869142089663309873046")
+    s_above = Decimal("0.100869142089663309873047")
+    assert clf.compare_sum_vs_splitting_corner_exact("NO", "min", s_below, Decimal("0.0225")) == -1
+    assert clf.compare_sum_vs_splitting_corner_exact("NO", "min", s_above, Decimal("0.0225")) == 1
+    r_951_lo = clf.classify_neutrino_sum("NO", Decimal("0.090"), s_below, lightest_lo_eV=Decimal("0.0225"), lightest_hi_eV=Decimal("0.0225"))
+    r_951_hi = clf.classify_neutrino_sum("NO", Decimal("0.090"), s_above, lightest_lo_eV=Decimal("0.0225"), lightest_hi_eV=Decimal("0.0225"))
+    assert r_951_lo["status"] == "EXCLUDED" and r_951_lo["raw_ecosmo_v2_status"] == "FAIL_OSC"
+    assert r_951_hi["status"] == "COMPATIBLE" and r_951_hi["raw_ecosmo_v2_status"] == "SURVIVES_OSC_LCDM"
+
+    # IO clipped sliver: S_min_IO(0.024) = 0.13274949... -> sum_hi = 0.1327 forces m3 < 0.024 (COMPATIBLE), 0.1328 allows m3 = 0.024 (UNRESOLVED)
+    io_compat = clf.classify_neutrino_sum("IO", Decimal("0.1320"), Decimal("0.1327"), lightest_lo_eV=Decimal("0.020"), lightest_hi_eV=Decimal("0.025"))
+    assert io_compat["status"] == "COMPATIBLE" and io_compat["raw_ecosmo_v2_status"] == "SURVIVES_OSC_LCDM"
+    io_straddle = clf.classify_neutrino_sum("IO", Decimal("0.1320"), Decimal("0.1328"), lightest_lo_eV=Decimal("0.020"), lightest_hi_eV=Decimal("0.025"))
+    assert io_straddle["status"] == "UNRESOLVED"
+
+    # Clipped lightest kill: S_max_NO(0.023) < 0.1048 forces lightest > 0.023 -> KILLED_OSC_95
+    no_kill_clip = clf.classify_neutrino_sum("NO", Decimal("0.1048"), Decimal("0.1049"), lightest_lo_eV=Decimal("0.020"), lightest_hi_eV=Decimal("0.025"))
+    assert no_kill_clip["status"] == "EXCLUDED" and no_kill_clip["raw_ecosmo_v2_status"] == "KILLED_OSC_95"
+
+    # E-cosmo v2.1 R24-R27 strict FC flag boundaries (0.126 / 0.177 eV)
+    r24 = clf.evaluate_ecosmo_v2_point("NO", Decimal("0.126"), cosmology="DE")
+    r25 = clf.evaluate_ecosmo_v2_point("NO", Decimal("0.1261"), cosmology="DE")
+    r26 = clf.evaluate_ecosmo_v2_point("IO", Decimal("0.177"), cosmology="DE")
+    r27 = clf.evaluate_ecosmo_v2_point("IO", Decimal("0.1771"), cosmology="DE")
+    assert r24["flags"]["flag_w0wa_desy5_fc_0p126"] is False and r25["flags"]["flag_w0wa_desy5_fc_0p126"] is True
+    assert r26["flags"]["flag_w0wa_fc_0p177"] is False and r27["flags"]["flag_w0wa_fc_0p177"] is True
+    assert all(r["raw_ecosmo_v2_status"] == "UNRESOLVED_DE" for r in (r24, r25, r26, r27))
+
+
+def test_calcite_1007_contradictory_gravity_metadata_and_boron_probes() -> None:
+    # #1007 Probe 1: conflicting range_um and lambda_um must raise ValueError
+    with pytest.raises(ValueError, match="Conflicting range aliases"):
+        clf.classify_short_range_gravity_json(
+            '{"model": "single_yukawa", "alpha": [1, 1], "range_um": [40, 40], "lambda_um": [120, 120]}'
+        )
+
+    # #1007 Probe 2: explicit non-single_yukawa model routes fail-closed even with matched_single_yukawa=True
+    p_contradict = (
+        '{"model": "flat_circle_full_tower", "matched_single_yukawa": true, '
+        '"construction": "abs_alpha+gaussian_window_2sigma", "harmonics_complete": true, '
+        '"alpha": [1, 1], "range_um": [40, 40]}'
+    )
+    res_p2 = clf.classify_short_range_gravity_json(p_contradict)
+    assert res_p2["status"] == "TEMPLATE_CHECK_REQUIRED"
+    assert res_p2["reason"] == "non_single_yukawa_model_requires_template_check"
+
+    # Non-positive lambda_um with non-single_yukawa model still raises ValueError
+    with pytest.raises(ValueError, match="strictly positive"):
+        clf.classify_short_range_gravity_json(
+            '{"model": "flat_circle_full_tower", "alpha": [1, 1], "range_um": [-5, 40]}'
+        )
+
+    # @swift-boron #965 / #998 5/5 probes & E1a #978 / #1014 Decimal boundary
+    boron_probes = [
+        ("basalt_1", '{"model":"single_yukawa","alpha":[0.999999999999999999999,0.999999999999999999999],"range_um":[50,50]}', "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW"),
+        ("basalt_2", '{"model":"single_yukawa","alpha":[1,1],"range_um":[100.0000000000000000001,100.0000000000000000001]}', "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW"),
+        ("basalt_3", '{"model":"single_yukawa","alpha":[1,1],"range_um":[38.60000000000000000001,50]}', "EXCLUDED"),
+        ("calcite_1", '{"model":"single_yukawa","alpha":[1,1],"range_um":[50,100.0000000000000000001]}', "UNRESOLVED"),
+        ("calcite_2", '{"model":"single_yukawa","alpha":[0.999999999999999999999,1],"range_um":[50,50]}', "UNRESOLVED"),
+    ]
+    for _, raw, expected in boron_probes:
+        assert clf.classify_short_range_gravity_json(raw)["status"] == expected
+
+    assert clf.classify_proton_dim6(Decimal("2.39999999999999999999e34"), Decimal("2.39999999999999999999e34"))["status"] == "EXCLUDED"
+    assert clf.classify_proton_dim6(Decimal("2.4e34"), Decimal("2.4e34"))["status"] == "COMPATIBLE"

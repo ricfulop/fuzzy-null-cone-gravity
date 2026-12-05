@@ -1,16 +1,19 @@
-"""Frozen multi-corridor fail-closed Active Inverse Filter classifier (Wave 25 E-Matrix, AMD-03).
+"""Frozen multi-corridor fail-closed Active Inverse Filter classifier (Wave 25 E-Matrix, AMD-04).
 
 Reconciles all seven audited Wave 25 Link 4 corridors into one deterministic,
 pure-Python evaluator feeding backward as a Day-0 triage filter for Link 3
 compactification candidates (B1/B2/B5, C1, C2a, C2b, C3), enforcing exact parity
 with audited corridor gates including 7887dd4 (E-Axiverse-fa), 86c0d34/6dd9851
-(E-short-range-gravity v4/v4.1), 3061aed (E-cosmo v2), and exact Decimal boundary
-evaluation end-to-end.
+(E-short-range-gravity v4/v4.1), E-cosmo design_gate_v2_1.json (f8f606d0),
+exact Decimal boundary evaluation end-to-end, exact rational NuFIT 6.0 3-sigma
+splitting-box feasibility/clipping (#926/#951), and contradictory gravity
+metadata guards (#1007).
 """
 
 from __future__ import annotations
 
 from decimal import Decimal
+from fractions import Fraction
 import json
 import math
 from typing import Any, Mapping
@@ -99,8 +102,21 @@ ECOSMO_V2_FLAG_THRESHOLDS: dict[str, float] = {
     "flag_fc_0p053": 0.053,
     "flag_wcdm_desy5_degenerate_0p0586": 0.0586,
     "flag_lcdm_degenerate_0p0642": 0.0642,
+    "flag_w0wa_desy5_fc_0p126": 0.126,
     "flag_w0wa_desy5_degenerate_0p129": 0.129,
     "flag_w0wa_degenerate_0p163": 0.163,
+    "flag_w0wa_fc_0p177": 0.177,
+}
+
+NUFIT6_IC24_SPLITTING_BOX_3SIGMA_FRAC: dict[str, dict[str, tuple[Fraction, Fraction]]] = {
+    "NO": {
+        "min": (Fraction(692, 10**7), Fraction(2451, 10**6)),
+        "max": (Fraction(805, 10**7), Fraction(2578, 10**6)),
+    },
+    "IO": {
+        "min": (Fraction(2421, 10**6) - Fraction(805, 10**7), Fraction(2421, 10**6)),
+        "max": (Fraction(2547, 10**6) - Fraction(692, 10**7), Fraction(2547, 10**6)),
+    },
 }
 
 ECOSMO_V2_TO_SLOT: dict[str, str] = {
@@ -1220,6 +1236,42 @@ def classify_thermal_dneff(dneff_lo: Any, dneff_hi: Any) -> dict[str, Any]:
     }
 
 
+def compare_sum_vs_splitting_corner_exact(
+    ordering: str,
+    corner: str,
+    sum_eV: Any,
+    lightest_eV: Any,
+) -> int:
+    """Exact sign of sum_eV - (x + sqrt(x^2 + d1) + sqrt(x^2 + d2)) via Fraction algebra (-1, 0, +1)."""
+    if ordering not in ("NO", "IO"):
+        raise ValueError(f"ordering must be 'NO' or 'IO', got {ordering!r}")
+    if corner not in ("min", "max"):
+        raise ValueError(f"corner must be 'min' or 'max', got {corner!r}")
+    s_d = _finite_decimal(sum_eV, "sum_eV")
+    x_d = _finite_decimal(lightest_eV, "lightest_eV")
+    if s_d < Decimal(0):
+        raise ValueError(f"sum_eV must be non-negative, got {s_d}")
+    if x_d < Decimal(0):
+        raise ValueError(f"lightest_eV must be non-negative, got {x_d}")
+    s = Fraction(s_d)
+    x = Fraction(x_d)
+    d1, d2 = NUFIT6_IC24_SPLITTING_BOX_3SIGMA_FRAC[ordering][corner]
+    a = x * x + d1
+    b = x * x + d2
+    t = s - x
+    if t <= 0:
+        return -1
+    q = t * t - a - b
+    if q <= 0:
+        return -1
+    disc = q * q - 4 * a * b
+    if disc < 0:
+        return -1
+    if disc > 0:
+        return 1
+    return 0
+
+
 def evaluate_ecosmo_v2_point(
     ordering: Any,
     sum_eV: Any,
@@ -1329,38 +1381,89 @@ def classify_neutrino_sum(
     k_sum = thr_d["kill_sum"]
     k_light = thr_d["kill_lightest"]
 
+    paired_feasible: bool | None
     if hi < f_box3:
+        paired_feasible = False if l_lo is not None else None
         status = "EXCLUDED"
         raw_status = "FAIL_OSC"
         reason = "upper_below_oscillation_3sigma_box_floor"
-    elif lo >= f_box3 and hi < f_cent:
-        status = "UNRESOLVED"
-        raw_status = "MARGINAL_OSC"
-        reason = "marginal_osc_between_box3_and_central_floor_no_survival_credit"
-    elif lo < f_cent:
-        status = "UNRESOLVED"
-        raw_status = "UNRESOLVED_INTERVAL_STRADDLE"
-        reason = "lower_below_central_oscillation_floor"
-    elif cosmology == "DE":
-        status = "UNRESOLVED"
-        raw_status = "UNRESOLVED_DE"
-        reason = "dynamical_de_no_oscillation_prior_ceiling_registered"
-    elif lo > k_sum or (l_lo is not None and l_lo > k_light):
+    elif l_lo is not None and (
+        compare_sum_vs_splitting_corner_exact(ordering, "min", hi, l_lo) < 0
+        or compare_sum_vs_splitting_corner_exact(ordering, "max", lo, l_hi) > 0
+    ):
+        paired_feasible = False
         status = "EXCLUDED"
-        raw_status = "KILLED_OSC_95"
-        reason = "lower_above_two_tier_kill_ceiling_or_lightest_mass_limit"
-    elif lo > s_edge and hi <= k_sum and (l_hi is None or l_hi < k_light):
-        status = "UNRESOLVED"
-        raw_status = "UNRESOLVED_CONVENTION"
-        reason = "between_osc_prior_eq25_27_survival_and_degenerate_hard_cut_eq26_28_kill"
-    elif lo > f_cent and hi < s_edge and (l_hi is None or l_hi < k_light):
-        status = "COMPATIBLE"
-        raw_status = "SURVIVES_OSC_LCDM"
-        reason = "strictly_inside_physical_osc_prior_window"
+        raw_status = "FAIL_OSC"
+        reason = "infeasible_paired_sum_lightest_outside_nufit6_3sigma_splitting_box"
     else:
-        status = "UNRESOLVED"
-        raw_status = "UNRESOLVED_BOUNDARY_OR_STRADDLE"
-        reason = "contacts_or_straddles_floor_survival_or_kill_boundary"
+        paired_feasible = True if l_lo is not None else None
+        if l_lo is None:
+            def s_eff_lo_ge(c: Decimal) -> bool:
+                return lo >= c
+
+            def s_eff_lo_gt(c: Decimal) -> bool:
+                return lo > c
+
+            def s_eff_hi_lt(c: Decimal) -> bool:
+                return hi < c
+
+            def s_eff_hi_le(c: Decimal) -> bool:
+                return hi <= c
+
+            def l_eff_lo_gt(k: Decimal) -> bool:
+                return False
+
+            def l_eff_hi_lt(k: Decimal) -> bool:
+                return True
+        else:
+            assert l_hi is not None
+
+            def s_eff_lo_ge(c: Decimal) -> bool:
+                return lo >= c or compare_sum_vs_splitting_corner_exact(ordering, "min", c, l_lo) <= 0
+
+            def s_eff_lo_gt(c: Decimal) -> bool:
+                return lo > c or compare_sum_vs_splitting_corner_exact(ordering, "min", c, l_lo) < 0
+
+            def s_eff_hi_lt(c: Decimal) -> bool:
+                return hi < c or compare_sum_vs_splitting_corner_exact(ordering, "max", c, l_hi) > 0
+
+            def s_eff_hi_le(c: Decimal) -> bool:
+                return hi <= c or compare_sum_vs_splitting_corner_exact(ordering, "max", c, l_hi) >= 0
+
+            def l_eff_lo_gt(k: Decimal) -> bool:
+                return l_lo > k or compare_sum_vs_splitting_corner_exact(ordering, "max", lo, k) > 0
+
+            def l_eff_hi_lt(k: Decimal) -> bool:
+                return l_hi < k or compare_sum_vs_splitting_corner_exact(ordering, "min", hi, k) < 0
+
+        if s_eff_lo_ge(f_box3) and s_eff_hi_lt(f_cent):
+            status = "UNRESOLVED"
+            raw_status = "MARGINAL_OSC"
+            reason = "marginal_osc_between_box3_and_central_floor_no_survival_credit"
+        elif not s_eff_lo_ge(f_cent):
+            status = "UNRESOLVED"
+            raw_status = "UNRESOLVED_INTERVAL_STRADDLE"
+            reason = "lower_below_central_oscillation_floor"
+        elif cosmology == "DE":
+            status = "UNRESOLVED"
+            raw_status = "UNRESOLVED_DE"
+            reason = "dynamical_de_no_oscillation_prior_ceiling_registered"
+        elif s_eff_lo_gt(k_sum) or l_eff_lo_gt(k_light):
+            status = "EXCLUDED"
+            raw_status = "KILLED_OSC_95"
+            reason = "lower_above_two_tier_kill_ceiling_or_lightest_mass_limit"
+        elif s_eff_lo_gt(s_edge) and s_eff_hi_le(k_sum) and l_eff_hi_lt(k_light):
+            status = "UNRESOLVED"
+            raw_status = "UNRESOLVED_CONVENTION"
+            reason = "between_osc_prior_eq25_27_survival_and_degenerate_hard_cut_eq26_28_kill"
+        elif s_eff_lo_gt(f_cent) and s_eff_hi_lt(s_edge) and l_eff_hi_lt(k_light):
+            status = "COMPATIBLE"
+            raw_status = "SURVIVES_OSC_LCDM"
+            reason = "strictly_inside_physical_osc_prior_window"
+        else:
+            status = "UNRESOLVED"
+            raw_status = "UNRESOLVED_BOUNDARY_OR_STRADDLE"
+            reason = "contacts_or_straddles_floor_survival_or_kill_boundary"
 
     flags_upper = {name: (hi > val) for name, val in ECOSMO_V2_FLAG_THRESHOLDS_D.items()}
     flags_guaranteed = {name: (lo > val) for name, val in ECOSMO_V2_FLAG_THRESHOLDS_D.items()}
@@ -1368,6 +1471,7 @@ def classify_neutrino_sum(
         "status": status,
         "raw_ecosmo_v2_status": raw_status,
         "reason": reason,
+        "paired_box_feasible": paired_feasible,
         "ordering": ordering,
         "cosmology": cosmology,
         "floor_box3_eV": thr_f["floor_box3"],
@@ -1461,6 +1565,8 @@ def classify_short_range_gravity_json(raw_json: str) -> dict[str, Any]:
     alpha = payload.get("alpha")
     if alpha is not None and (not isinstance(alpha, list) or len(alpha) != 2):
         raise ValueError("short_range alpha must be a 2-element list when supplied")
+    if "range_um" in payload and "lambda_um" in payload:
+        raise ValueError("Conflicting range aliases: supply at most one of 'range_um' or 'lambda_um'")
     lam = payload["range_um"] if "range_um" in payload else payload.get("lambda_um")
     if lam is not None and (not isinstance(lam, list) or len(lam) != 2):
         raise ValueError("short_range range_um must be a 2-element list when supplied")
@@ -1469,6 +1575,19 @@ def classify_short_range_gravity_json(raw_json: str) -> dict[str, Any]:
     a_hi = alpha[1] if isinstance(alpha, list) else None
     l_lo = lam[0] if isinstance(lam, list) else None
     l_hi = lam[1] if isinstance(lam, list) else None
+
+    if "model" in payload and payload["model"] != "single_yukawa":
+        out = classify_short_range_gravity(
+            a_lo,
+            a_hi,
+            l_lo,
+            l_hi,
+            False,
+            payload.get("construction", "unmatched"),
+            False,
+        )
+        out["reason"] = "non_single_yukawa_model_requires_template_check"
+        return out
 
     if "matched_single_yukawa" in payload:
         matched = payload["matched_single_yukawa"]

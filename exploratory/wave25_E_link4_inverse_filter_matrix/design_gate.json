@@ -38,11 +38,25 @@
         "final_commit": "41a4a3e60d297486abd9b2b24f5f9cf0bc5648e7",
         "freeze_commit": "7806f3d063a9397885e31ef57f8900d0c2837dff"
       }
+    },
+    "AMD-04": {
+      "closes_findings": [
+        "@calcite #926/#951 & @swift-krypton #967 (exact rational NuFIT 6.0 IC24 3-sigma splitting-box feasibility & clipped paired axes via square-root-free Fraction q^2 - 4ab algebra)",
+        "@calcite #1007 (contradictory metadata guards: conflicting range_um/lambda_um raises ValueError; explicit non-single_yukawa model routes fail-closed to TEMPLATE_CHECK_REQUIRED regardless of matched_single_yukawa)",
+        "@calcite #1021 (build_all sibling JSON intake switched to loads_strict_json_decimal + 7/7 raw-JSON precision fixtures replayed via both direct JSON and sibling-loader paths)",
+        "@lattice E-cosmo v2.1 alignment (design_gate_v2_1.json f8f606d0: 27 rows, 7 non-killing flags including FC 0.126/0.177 eV) & @swift-boron #965/#998 (Gemini model_family + 5/5 probes & 7/7 raw-JSON parity)"
+      ],
+      "prior_amd03_freeze": {
+        "classifier_sha256": "c40e954aa320b9d4234e446411d5979b8127105580c5cf54ea6c764703e2fd55",
+        "design_gate_sha256": "cefc5e95697c171393a84705b809181e226c4698c52902475f99cdcf1fb6c6f3",
+        "final_commit": "753a0aa34a4382223ba692a0ecbe2b5060b3a959",
+        "freeze_commit": "f22d8b78dafb33c7f224e7af4f5c48a9b08ebc74"
+      }
     }
   },
   "classifier_code": {
     "path": "classifier.py",
-    "sha256": "c40e954aa320b9d4234e446411d5979b8127105580c5cf54ea6c764703e2fd55"
+    "sha256": "e18b9e9fbafd1da21d7cff85665ca66bda8b5eea07300df21871fd11d8583354"
   },
   "compute_guardrails": {
     "backend": "local_cpu",
@@ -128,8 +142,8 @@
     ],
     "handoff": "matrix_handoff.json",
     "lean_file": "lean/InverseFilterMatrix.lean",
-    "lean_min_mutations_killed": 10,
-    "lean_min_theorems": 30,
+    "lean_min_mutations_killed": 12,
+    "lean_min_theorems": 32,
     "report": "report.md",
     "reproduce": "reproduce.py",
     "results": "results/survival_matrix.json",
@@ -155,8 +169,8 @@
         "2503.14744",
         "2410.05380"
       ],
-      "audit_provenance": "@lattice 3061aed (design_gate_v2.json sha256 0591f47c; v1 handoff withdrawn) + @swift-krypton #451/#813 + @helix #820",
-      "rule": "arXiv:2503.14744v3 p. 14 two-tier NuFIT 6.0 IC24 corridor: Eqs. (25)/(27) physical oscillation-prior survival edges (NO <= 0.101 eV, IO <= 0.133 eV) vs Eqs. (26)/(28) degenerate hard-cut approximation kill edges (NO > 0.105 eV, IO > 0.135 eV) with UNRESOLVED_CONVENTION buffer between, plus Eqs. (22)/(23) lightest-mass kills (NO > 0.023 eV, IO > 0.024 eV); 3-sigma box floors (NO 0.05782623 eV, IO 0.09758237 eV) emit FAIL_OSC, MARGINAL_OSC below central floor gets no survival credit, DE emits UNRESOLVED_DE, and 5 degenerate/FC flags never kill"
+      "audit_provenance": "@lattice design_gate_v2_1.json (sha256 f8f606d0, 27 rows, 7 FC/degenerate flags; v1 handoff withdrawn) + @calcite #926/#951 + @swift-krypton #451/#813/#967 + @helix #820",
+      "rule": "arXiv:2503.14744v3 p. 14 two-tier NuFIT 6.0 IC24 corridor: Eqs. (25)/(27) physical oscillation-prior survival edges (NO <= 0.101 eV, IO <= 0.133 eV) vs Eqs. (26)/(28) degenerate hard-cut approximation kill edges (NO > 0.105 eV, IO > 0.135 eV) with UNRESOLVED_CONVENTION buffer between, Eqs. (22)/(23) lightest-mass kills (NO > 0.023 eV, IO > 0.024 eV), 3-sigma box floors (NO 0.05782623 eV, IO 0.09758237 eV) FAIL_OSC, MARGINAL_OSC no survival credit, DE -> UNRESOLVED_DE, 7 non-killing degenerate/FC flags (adding FC 0.126/0.177 eV per v2.1), plus exact square-root-free Fraction splitting-box feasibility & clipped paired (sum, lightest) evaluation (#926/#951)"
     },
     "primordial_r_and_axion_cdi": {
       "arxiv": [
@@ -187,8 +201,8 @@
       "arxiv": [
         "2002.11761"
       ],
-      "audit_provenance": "@calcite v4/v4.1 86c0d34/6dd9851 (gate fac4c5fe, #479/#503/#705/#890/#916) + @basalt #587 + @argon #898 + @swift-argon 381bd8cc",
-      "rule": "Conjunctive 2D box [1, inf) x (38.6, 100] um using exact Decimal comparisons, attractive a_lo > 0, every supplied lambda endpoint > 0, matched abs_alpha+gaussian_window_2sigma, and complete harmonics; disjoint stays OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW and COMPATIBLE/OPEN are forbidden"
+      "audit_provenance": "@calcite v4/v4.1 86c0d34/6dd9851 (gate fac4c5fe, #479/#503/#705/#890/#916/#1007/#1021) + @basalt #587 + @argon #898 + @swift-argon 381bd8cc + @swift-boron #965/#998",
+      "rule": "Conjunctive 2D box [1, inf) x (38.6, 100] um using exact Decimal comparisons end-to-end (including loads_strict_json_decimal sibling intake), attractive a_lo > 0, every supplied lambda endpoint > 0, conflicting range_um/lambda_um aliases rejected via ValueError, explicit non-single_yukawa model labels routed fail-closed to TEMPLATE_CHECK_REQUIRED (#1007), complete {18w,54w,120w} harmonics, 7/7 raw-JSON fixture parity; disjoint stays OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW and COMPATIBLE/OPEN are forbidden"
     },
     "thermal_axiverse_and_modulus_dneff": {
       "arxiv": [
