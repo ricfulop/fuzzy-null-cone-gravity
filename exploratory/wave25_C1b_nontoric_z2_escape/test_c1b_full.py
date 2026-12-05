@@ -7,7 +7,6 @@ import shutil
 import subprocess
 import sys
 
-import matplotlib
 import pytest
 
 import make_figures as mf
@@ -72,17 +71,14 @@ def test_figure_arial_only_deterministic_and_lean_certificate_hygiene(tmp_path: 
     assert len(fonts) >= 1
     assert all("arial" in f.lower() for f in fonts)
 
-    # Verify two-run self-determinism & Arial-only fonts on ANY matplotlib version (cipher #10156 MINOR-1, helix #10179),
-    # and exact bit-identity against committed figures under the pinned reference matplotlib==3.10.6.
+    # Verify two-run self-determinism & Arial-only fonts on ANY matplotlib/Pillow stack (cipher #10213, helix #10240);
+    # committed PNG/PDF SHA-256 bytes remain pinned in reproduce.py --check (reference stack documented in README.md).
     mirror = _copy_lane_gitless(tmp_path / "fig_det")
     fig_res_1 = mf.build_figure(mirror)
     fig_res_2 = mf.build_figure(mirror)
     assert fig_res_1["figure_arial_only_pass"] is True
     assert fig_res_1["png_sha256"] == fig_res_2["png_sha256"]
     assert fig_res_1["pdf_sha256"] == fig_res_2["pdf_sha256"]
-    if matplotlib.__version__ == "3.10.6":
-        assert fig_res_1["png_sha256"] == rep._sha256_file(png_path)
-        assert fig_res_1["pdf_sha256"] == rep._sha256_file(pdf_path)
 
     g5 = v0.strict_load_file(LANE_DIR / "results" / "g5_lean_status.json")
     assert g5["lean_version"] == "4.36.0"

@@ -88,7 +88,7 @@ Per `design_gate.json` (`link3_full_pass_claimed = false`, `link4_gate5_claimed 
 
 ## 6. Deterministic Reproduction Commands
 
-Works identically in this git worktree and in the `.git`-less durable scratch mirror (`scratch-db17dab4/wave25-c1b-nontoric-z2-escape-2026-12-05/`). See `README.md` for reference dependency pins (`matplotlib==3.10.6`, `numpy==2.3.3`).
+Works identically in this git worktree and in the `.git`-less durable scratch mirror (`scratch-db17dab4/wave25-c1b-nontoric-z2-escape-2026-12-05/`). See `README.md` for the full reference figure stack (`Python 3.13.7`, `matplotlib==3.10.6`, `numpy==2.3.3`, `pillow==11.3.0`, `pyparsing==3.2.5`, `kiwisolver==1.4.9`, `contourpy==1.3.3`, `fonttools==4.60.1`, FreeType `2.6.1`).
 
 ```bash
 cd exploratory/wave25_C1b_nontoric_z2_escape
@@ -96,8 +96,8 @@ cd exploratory/wave25_C1b_nontoric_z2_escape
 python3 -I -B reproduce.py --check
 # Complete test suite (D00 + D01 + Amend-02 + Amend-03 6-forgery/marking controls + full G6 & tamper suites)
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -I -B -m pytest -p no:cacheprovider -W error -q
-# Isolated uv invocation (pinned to reference matplotlib==3.10.6 & numpy==2.3.3 for bit-exact figure regen)
-PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 uv run --with pytest --with matplotlib==3.10.6 --with numpy==2.3.3 python -I -B -m pytest -p no:cacheprovider -W error -q
+# Isolated uv invocation (full reference stack, zero pyparsing warnings under -W error)
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 uv run --with pytest --with matplotlib==3.10.6 --with numpy==2.3.3 --with pillow==11.3.0 --with pyparsing==3.2.5 --with kiwisolver==1.4.9 --with contourpy==1.3.3 --with fonttools==4.60.1 python -I -B -m pytest -p no:cacheprovider -W error -q
 # Full end-to-end deterministic regeneration (G1-G6 + Lean 4.36.0 + figure)
 python3 -I -B reproduce.py --full
 ```
