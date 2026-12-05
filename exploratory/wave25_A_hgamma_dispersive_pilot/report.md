@@ -199,7 +199,7 @@ PYTHONDONTWRITEBYTECODE=1 uv run --isolated --no-project --with python-flint==0.
     --with pytest python -m pytest -p no:cacheprovider -W error -q test_a1loop.py
 ```
 
-`test_a1loop.py`: 79 tests, 0 skipped. They cover:
+`test_a1loop.py`: 82 tests, 0 skipped. They cover:
 - Headline numbers, plus independent recomputation of C_inf at b = 296.0625 for c1 = 28.0033 and 28.01.
 - Mutation tests:
   - c1 = 27.5 gives C_inf(1000) < 0.
@@ -213,7 +213,7 @@ PYTHONDONTWRITEBYTECODE=1 uv run --isolated --no-project --with python-flint==0.
   - Each vendored handoff equals `git show <source_commit>:<path>`, and each audit verdict equals its audit-commit blob.
   - Mutations: one route dropping 28.01 reverts it to CERTIFIED-FINITE and G2 to PASS-CONDITIONAL-ON-R_TAIL; an audit MAJOR blocks promotion on every rung; a route claiming 28.0033 leaves it FAIL; a G1c H0 mismatch is flagged.
   - Corrupted-promotion fixtures (@pumice #2402, D25): R_low pairs (0,0), (1,1), (100,100) at 28.01 grade OPEN / G2 FAIL; a dropped 28.01 pass plus a G2 result relabelled 28.1 grades G2 FAIL; a G1c inconsistency alone fails G2.
-- Hygiene: RFC-8259 JSON through one strict loader that rejects duplicate keys, raw control bytes (D27) and overflowing float literals (D28), the banned token, no duplicate decisions rows, and a session teardown that removes pyc files.
+- Hygiene: RFC-8259 JSON through one strict loader that rejects duplicate keys, raw control bytes (D27) overflowing (D28) and underflowing (D32) float literals, the banned token, no duplicate decisions rows, and a session teardown that removes pyc files.
 
 ## Honest Open Limits
 

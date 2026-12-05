@@ -366,10 +366,16 @@ def test_g1c_inconsistency_alone_fails_g2(monkeypatch):
     (b'{"a": 1}\x00', "control byte"),
     (b'{"a": 1e999}', "non-finite"),
     (b'{"a": [-1E+400]}', "non-finite"),
+    (b'{"a": 1e-400}', "underflows"),
+    (b'{"a": -2.5E-999}', "underflows"),
 ])
 def test_strict_loader_rejects(blob, msg):
     with pytest.raises(ValueError, match=msg):
         reproduce._strict(blob, "fixture")
+
+
+def test_strict_loader_keeps_true_zeros_and_subnormals():
+    assert reproduce._strict(b'[0.0, -0.0, 0e5, 0.000e-400, 5e-324, 2.2e-308]', "fixture") == [0.0, -0.0, 0.0, 0.0, 5e-324, 2.2e-308]
 
 
 def test_strict_loader_accepts_whitespace_controls():
