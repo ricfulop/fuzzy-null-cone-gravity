@@ -820,10 +820,17 @@ def test_swift_helix_9100_production_trust_boundary_hardening() -> None:
         "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb",
     )
     cand_id, fan_sha, s_type, src_sha = PIN_74
+    amd5 = loads_strict_json((HERE / "amendment_05.json").read_text(encoding="utf-8"))
     phys_blobs = {
         "h1_calibration": (HERE / "results" / "h1_calibration.json").read_bytes(),
         "h2_nullspace_and_farkas": (HERE / "results" / "h2_nullspace_and_farkas.json").read_bytes(),
         "h3_kklt_hessian_and_obstruction": (HERE / "results" / "h3_kklt_hessian_and_obstruction.json").read_bytes(),
+        "b8a_chambers_for_b8b": (
+            SCRATCH_ROOT / amd5["co_lane_final_upstream_pins"]["B8a_D05_chambers_for_b8b"]["scratch_relpath"]
+        ).read_bytes(),
+        "b8c_c3_bbhl_control": (
+            SCRATCH_ROOT / amd5["co_lane_final_upstream_pins"]["B8c_D08_c3_bbhl_alpha_prime_control"]["scratch_relpath"]
+        ).read_bytes(),
     }
     phys_shas = {k: hashlib.sha256(v).hexdigest() for k, v in phys_blobs.items()}
 
@@ -904,12 +911,24 @@ def test_swift_helix_9100_production_trust_boundary_hardening() -> None:
             _done_tasks(), honest_base_gates, mb, msha, sb, cb, physical_evidence_blobs=phys_blobs, allow_synthetic_expected_h11=74
         )
 
-    # 4. Production reducer REJECTS missing physical_evidence_blobs & REJECTS spoofed base_physics_gates!
+    # 4. Production reducer REJECTS missing physical_evidence_blobs & REJECTS spoofed base_physics_gates (incl. B8a/B8c alone)!
     with pytest.raises(ValueError, match="digest-bound physical_evidence_blobs"):
         reduce_b8b_from_acyclic_manifest(_done_tasks(), honest_base_gates, mb, msha, sb, cb)
     with pytest.raises(ValueError, match="unproven base_physics_gates"):
         reduce_b8b_from_acyclic_manifest(
             _done_tasks(), _certified_bulk_gates(), mb, msha, sb, cb, physical_evidence_blobs=phys_blobs
+        )
+    spoof_b8a = dict(honest_base_gates)
+    spoof_b8a["b8a_stretched_aligned_chamber_available"] = True
+    with pytest.raises(ValueError, match="b8a_stretched_aligned_chamber_available"):
+        reduce_b8b_from_acyclic_manifest(
+            _done_tasks(), spoof_b8a, mb, msha, sb, cb, physical_evidence_blobs=phys_blobs
+        )
+    spoof_b8c = dict(honest_base_gates)
+    spoof_b8c["b8c_alpha_prime_and_gv_control_certified"] = True
+    with pytest.raises(ValueError, match="b8c_alpha_prime_and_gv_control_certified"):
+        reduce_b8b_from_acyclic_manifest(
+            _done_tasks(), spoof_b8c, mb, msha, sb, cb, physical_evidence_blobs=phys_blobs
         )
 
     # 5. Production reducer REJECTS banned schema token even if control_classification claims physical!

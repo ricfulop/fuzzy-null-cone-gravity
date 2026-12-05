@@ -67,11 +67,25 @@ BANNED_PHYSICAL_TOKENS: frozenset[str] = frozenset(
         "FAKE",
     }
 )
+BANNED_SCHEMA_TOKENS: frozenset[str] = frozenset(
+    {
+        "SYNTHETIC",
+        "MOCK",
+        "PROXY",
+        "FIXTURE",
+        "PLACEHOLDER",
+        "TEST",
+        "DUMMY",
+        "FAKE",
+    }
+)
 REQUIRED_PHYSICAL_EVIDENCE_SLOTS: frozenset[str] = frozenset(
     {
         "h1_calibration",
         "h2_nullspace_and_farkas",
         "h3_kklt_hessian_and_obstruction",
+        "b8a_chambers_for_b8b",
+        "b8c_c3_bbhl_control",
     }
 )
 
@@ -2685,10 +2699,10 @@ def _is_valid_commit_ref(val: Any) -> bool:
     return isinstance(val, str) and bool(re.fullmatch(r"[0-9a-f]{7,40}", val))
 
 
-def _find_banned_physical_token(text: str) -> str | None:
+def _find_banned_physical_token(text: str, token_set: frozenset[str] = BANNED_PHYSICAL_TOKENS) -> str | None:
     tokens = [tok for tok in re.split(r"[^A-Z0-9]+", text.upper()) if tok]
     for tok in tokens:
-        if tok in BANNED_PHYSICAL_TOKENS:
+        if tok in token_set:
             return tok
     return None
 
@@ -2701,12 +2715,12 @@ def _require_physical_classification(doc: dict[str, Any], label: str) -> None:
             f"Production reducer rejected {label}: control_classification must be "
             f"{PHYSICAL_VACUUM_CLASSIFICATION!r}, got {cc!r} (#9100)"
         )
-    for field in ("classification", "schema"):
+    for field, tset in (("classification", BANNED_PHYSICAL_TOKENS), ("schema", BANNED_SCHEMA_TOKENS)):
         if field in doc:
             val = doc[field]
             if not isinstance(val, str) or not val:
                 raise ValueError(f"Production reducer rejected {label}: invalid {field}={val!r}")
-            bad = _find_banned_physical_token(val)
+            bad = _find_banned_physical_token(val, tset)
             if bad is not None:
                 raise ValueError(
                     f"Production reducer rejected {label}: banned non-physical token {bad!r} in {field}={val!r} (#9100)"
@@ -2719,12 +2733,17 @@ def _require_physical_classification(doc: dict[str, Any], label: str) -> None:
 
 def _reject_banned_markers_in_artifact(doc: dict[str, Any], label: str) -> None:
     """Reject any non-physical/synthetic/mock classification markers on digest-bound evidence artifacts (#9100)."""
-    for field in ("control_classification", "classification", "schema"):
+    for field, tset in (
+        ("control_classification", BANNED_PHYSICAL_TOKENS),
+        ("classification", BANNED_PHYSICAL_TOKENS),
+        ("schema", BANNED_SCHEMA_TOKENS),
+        ("schema_version", BANNED_SCHEMA_TOKENS),
+    ):
         if field in doc:
             val = doc[field]
             if not isinstance(val, str):
                 raise ValueError(f"Invalid {field} type in {label}: {val!r}")
-            bad = _find_banned_physical_token(val)
+            bad = _find_banned_physical_token(val, tset)
             if bad is not None:
                 raise ValueError(
                     f"Production reducer rejected {label}: banned non-physical token {bad!r} in {field}={val!r} (#9100)"
@@ -2738,17 +2757,17 @@ def _verify_physical_base_gates_against_evidence(
     base_physics_gates: dict[str, Any],
     physical_evidence_blobs: dict[str, bytes] | None,
 ) -> dict[str, str]:
-    """Verify digest-bound H1/H2/H3 physical evidence blobs and block spoofed base_physics_gates (#9100)."""
+    """Verify digest-bound H1/H2/H3/B8a/B8c physical evidence blobs and block spoofed base_physics_gates (#9100/#9223/#9239)."""
     exp_phys = manifest.get("expected_physical_evidence_sha256")
     if not isinstance(exp_phys, dict) or set(exp_phys.keys()) != REQUIRED_PHYSICAL_EVIDENCE_SLOTS:
         raise ValueError(
             "Production reducer requires manifest expected_physical_evidence_sha256 covering exactly "
-            f"{sorted(REQUIRED_PHYSICAL_EVIDENCE_SLOTS)} (#9100)"
+            f"{sorted(REQUIRED_PHYSICAL_EVIDENCE_SLOTS)} (#9100/#9223)"
         )
     if not isinstance(physical_evidence_blobs, dict) or set(physical_evidence_blobs.keys()) != REQUIRED_PHYSICAL_EVIDENCE_SLOTS:
         raise ValueError(
             "Production reducer requires digest-bound physical_evidence_blobs covering exactly "
-            f"{sorted(REQUIRED_PHYSICAL_EVIDENCE_SLOTS)} (#9100)"
+            f"{sorted(REQUIRED_PHYSICAL_EVIDENCE_SLOTS)} (#9100/#9223)"
         )
 
     parsed_docs: dict[str, dict[str, Any]] = {}
@@ -2778,6 +2797,8 @@ def _verify_physical_base_gates_against_evidence(
     h1_doc = parsed_docs["h1_calibration"]
     h2_doc = parsed_docs["h2_nullspace_and_farkas"]
     h3_doc = parsed_docs["h3_kklt_hessian_and_obstruction"]
+    b8a_doc = parsed_docs["b8a_chambers_for_b8b"]
+    b8c_doc = parsed_docs["b8c_c3_bbhl_control"]
 
     h1_certified = bool(
         h1_doc.get("h1_calibration_pass") is True
@@ -2792,10 +2813,47 @@ def _verify_physical_base_gates_against_evidence(
         and h2_doc["part_d_triangulation_independent_spread_duals_13of13"].get("all_13_exact_match") is True
     )
 
+    # Derive B8a stretched aligned chamber feasibility directly from digest-bound b8a_chambers_for_b8b (#9223/#9239)
+    b8a_chambers = b8a_doc.get("chambers")
+    if not isinstance(b8a_chambers, dict) or not b8a_chambers:
+        raise ValueError("Digest-bound b8a_chambers_for_b8b missing non-empty 'chambers' dict")
+    poly_prefix = "_".join(candidate_id.split("_")[:4])
+    matched_b8a_chambers = [
+        rec
+        for cname, rec in b8a_chambers.items()
+        if isinstance(rec, dict)
+        and (
+            rec.get("primal_fan_sha256") == bound_fan_sha
+            or rec.get("mark_id") == candidate_id
+            or cname.startswith(poly_prefix)
+        )
+    ]
+    b8a_certified = bool(
+        matched_b8a_chambers
+        and any(rec.get("stretched_aligned_feasible") is True for rec in matched_b8a_chambers)
+    )
+
+    # Derive B8c alpha'/GV control directly from digest-bound c3_bbhl_alpha_prime_control (#9223/#9239)
+    b8c_prev = b8c_doc.get("chamber_verdicts_preview")
+    if not isinstance(b8c_prev, dict):
+        raise ValueError("Digest-bound b8c_c3_bbhl_control missing 'chamber_verdicts_preview' dict")
+    b8c_poly_rec = b8c_prev.get(poly_prefix)
+    b8c_certified = bool(
+        isinstance(b8c_poly_rec, dict) and b8c_poly_rec.get("alpha_prime_gv_control_certified") is True
+    )
+    if candidate_id.startswith("KS_74_4_"):
+        ks74_rows = b8c_doc.get("expects_from_B8c_ks74_04")
+        if not isinstance(ks74_rows, list) or not any(
+            isinstance(r, dict) and r.get("alpha_prime_gv_control_certified") is True for r in ks74_rows
+        ):
+            b8c_certified = False
+
     h3_summary = h3_doc.get("h3_summary") if isinstance(h3_doc.get("h3_summary"), dict) else {}
     vac_cert = h3_doc.get("physical_vacuum_gate_cert")
     vac_cert_valid = bool(
-        isinstance(vac_cert, dict)
+        b8a_certified
+        and b8c_certified
+        and isinstance(vac_cert, dict)
         and vac_cert.get("control_classification") == PHYSICAL_VACUUM_CLASSIFICATION
         and vac_cert.get("candidate_id") == candidate_id
         and vac_cert.get("primal_fan_sha256") == bound_fan_sha
@@ -2806,6 +2864,8 @@ def _verify_physical_base_gates_against_evidence(
     certified: dict[str, bool] = {
         "h1_ckm94_pairing_calibration_pass": h1_certified,
         "h2_ker_q_nullspace_control_pass": h2_certified,
+        "b8a_stretched_aligned_chamber_available": b8a_certified,
+        "b8c_alpha_prime_and_gv_control_certified": b8c_certified,
     }
     for g in non_link4_gates:
         if g not in certified:
@@ -2815,7 +2875,7 @@ def _verify_physical_base_gates_against_evidence(
         if base_physics_gates[g] is True and not certified[g]:
             raise ValueError(
                 f"Production reducer rejected unproven base_physics_gates[{g!r}]=True: "
-                f"contradicts digest-bound physical evidence for {candidate_id!r} (#9100)"
+                f"contradicts digest-bound physical evidence for {candidate_id!r} (#9100/#9223)"
             )
     return verified_shas
 

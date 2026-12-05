@@ -25,6 +25,7 @@ if str(LANE_DIR) not in sys.path:
     sys.path.insert(0, str(LANE_DIR))
 
 from b8b_exact_h4 import (
+    DEFAULT_SCRATCH_ROOT,
     PHYSICAL_VACUUM_CLASSIFICATION,
     REQUIRED_NON_AXION_CORRIDORS,
     SYNTHETIC_CONTROL_CLASSIFICATION,
@@ -130,39 +131,61 @@ def _build_synthetic_bundle(
     return manifest_bytes, manifest_sha, solution_bytes, corridor_blobs
 
 
-def run_task_h4(write_output: bool = True) -> dict[str, Any]:
-    # 1. Load our verified H1, H2, H3 outputs (fail closed if missing)
+def run_task_h4(write_output: bool = True, scratch_root: Path = DEFAULT_SCRATCH_ROOT) -> dict[str, Any]:
+    # 1. Load & SHA-256-verify H1, H2, H3 AND pinned AMD-05 B8a D05 & B8c D08/D09 records (fail closed if missing!)
+    amd5 = loads_strict_json((LANE_DIR / "amendment_05.json").read_text(encoding="utf-8"))
+    b8a_pin = amd5["co_lane_final_upstream_pins"]["B8a_D05_chambers_for_b8b"]
+    b8c_pin = amd5["co_lane_final_upstream_pins"]["B8c_D08_c3_bbhl_alpha_prime_control"]
+    b8a_bytes = (scratch_root / b8a_pin["scratch_relpath"]).read_bytes()
+    b8c_bytes = (scratch_root / b8c_pin["scratch_relpath"]).read_bytes()
+    assert hashlib.sha256(b8a_bytes).hexdigest() == b8a_pin["sha256"], "AMD-05 B8a D05 chambers SHA mismatch"
+    assert hashlib.sha256(b8c_bytes).hexdigest() == b8c_pin["sha256"], "AMD-05 B8c C3 BBHL SHA mismatch"
+    b8a_doc = loads_strict_json(b8a_bytes.decode("utf-8"))
+    b8c_doc = loads_strict_json(b8c_bytes.decode("utf-8"))
+
     h1_path = LANE_DIR / "results" / "h1_calibration.json"
     h2_path = LANE_DIR / "results" / "h2_nullspace_and_farkas.json"
     h3_path = LANE_DIR / "results" / "h3_kklt_hessian_and_obstruction.json"
-    h1 = loads_strict_json(h1_path.read_text(encoding="utf-8"))
-    h2 = loads_strict_json(h2_path.read_text(encoding="utf-8"))
-    h3 = loads_strict_json(h3_path.read_text(encoding="utf-8"))
+    h1_bytes = h1_path.read_bytes()
+    h2_bytes = h2_path.read_bytes()
+    h3_bytes = h3_path.read_bytes()
+    h1 = loads_strict_json(h1_bytes.decode("utf-8"))
+    h2 = loads_strict_json(h2_bytes.decode("utf-8"))
+    h3 = loads_strict_json(h3_bytes.decode("utf-8"))
 
-    # Verify upstream task states
+    # Derive EVERY physical gate programmatically from digest-bound H1, H2, H3, B8a D05, and B8c records (#9223/#9239)!
     h1_ok = bool(h1["h1_calibration_pass"] and h1["pairing_result"]["all_x_strictly_gt_2"])
     h2_ok = bool(
-        h2["part_a_contracted_bulk_nullspace"]["det1_74_4_marks_with_positive_ker_q"] == 7
+        h2["h2_task_verdict"] == "CERTIFIED_EXACT_H2_COMPLETE"
+        and h2["part_a_contracted_bulk_nullspace"]["det1_74_4_marks_with_positive_ker_q"] == 7
         and h2["part_c_r11_contracted_bulk_farkas_16of16"]["all_16_farkas_duals_exact_zero_residual"]
         and h2["part_d_triangulation_independent_spread_duals_13of13"]["all_13_exact_match"]
     )
     h3_s = h3["h3_summary"]
+    b8a_74_feasible = any(
+        bool(ch.get("stretched_aligned_feasible") is True)
+        for cname, ch in b8a_doc["chambers"].items()
+        if cname.startswith("KS_74_4_")
+    )
+    b8c_74_certified = bool(
+        b8c_doc["chamber_verdicts_preview"]["KS_74_4_04"]["alpha_prime_gv_control_certified"] is True
+        and any(row.get("alpha_prime_gv_control_certified") is True for row in b8c_doc["expects_from_B8c_ks74_04"])
+    )
+    h3_phys_vac = bool(h3_s["physical_bulk_kklt_vacuum_found_on_74_4"] is True)
     assert h1_ok and h2_ok
     assert h3_s["all_3_canonical_74_4_chambers_susy_DW0_obstructed_for_all_pfaffians"] is True
-    assert h3_s["physical_bulk_kklt_vacuum_found_on_74_4"] is False
+    assert b8a_74_feasible is False and b8c_74_certified is False and h3_phys_vac is False
 
-    # 2. Honest physical gate reduction via frozen verdict.py (no fabricated physical 73-mode spectrum!)
-    # Note: at final H6 completion all 6 tasks are COMPLETED; here we record both the H1-H4 partial state
-    # and the deterministic completed-lane physical gate evaluation (holding H5/H6 to COMPLETED once run).
+    # 2. Honest physical gate reduction via frozen verdict.py AND digest-bound production acyclic reducer!
     physical_gates = {
-        "h1_ckm94_pairing_calibration_pass": True,
-        "h2_ker_q_nullspace_control_pass": True,
-        "b8a_stretched_aligned_chamber_available": False,
-        "forward_73mod_diw_converged_and_x_gt_2": False,
-        "hessian_146x146_fd_verified_pos_def": False,
-        "b8c_alpha_prime_and_gv_control_certified": False,
-        "unconditional_73_zero_flux_and_torsion_verified": False,
-        "local_S_quiver_and_ds_uplift_verified": False,
+        "h1_ckm94_pairing_calibration_pass": h1_ok,
+        "h2_ker_q_nullspace_control_pass": h2_ok,
+        "b8a_stretched_aligned_chamber_available": b8a_74_feasible,
+        "forward_73mod_diw_converged_and_x_gt_2": h3_phys_vac,
+        "hessian_146x146_fd_verified_pos_def": h3_phys_vac,
+        "b8c_alpha_prime_and_gv_control_certified": b8c_74_certified,
+        "unconditional_73_zero_flux_and_torsion_verified": h3_phys_vac,
+        "local_S_quiver_and_ds_uplift_verified": h3_phys_vac,
         "link4_any_mode_or_corridor_excluded": False,
         "link4_all_73_modes_and_corridors_survives_day0": False,
     }
@@ -173,21 +196,20 @@ def run_task_h4(write_output: bool = True) -> dict[str, Any]:
     assert physical_verdict["link3_full_pass_claimed"] is False
     assert physical_verdict["link4_day0_pass_claimed"] is False
 
-    # 3. End-to-end production trust-boundary checks (#9100) + SYNTHETIC_PIPELINE_VERIFICATION_CONTROLS via b8b_exact_h4.py
-    reg = load_pinned_upstream_geometry_registry()
+    # 3. End-to-end production trust-boundary checks (#9100/#9223/#9239) + SYNTHETIC_PIPELINE_VERIFICATION_CONTROLS
+    reg = load_pinned_upstream_geometry_registry(scratch_root)
     assert len(reg) == 21
     r11_key = next(k for k in reg if k[0] == "KS_74_4_04_CASE1_R11_782c8242")
     ks106_key = next(k for k in reg if k[0] == "KS_106_4_17_CASE1_P2_R19_ef94b3dd")
     r11_rec = reg[r11_key]
     ks106_rec = reg[ks106_key]
 
-    h1_bytes = h1_path.read_bytes()
-    h2_bytes = h2_path.read_bytes()
-    h3_bytes = h3_path.read_bytes()
     phys_evidence_blobs = {
         "h1_calibration": h1_bytes,
         "h2_nullspace_and_farkas": h2_bytes,
         "h3_kklt_hessian_and_obstruction": h3_bytes,
+        "b8a_chambers_for_b8b": b8a_bytes,
+        "b8c_c3_bbhl_control": b8c_bytes,
     }
     phys_evidence_shas = {k: hashlib.sha256(v).hexdigest() for k, v in phys_evidence_blobs.items()}
 
@@ -481,6 +503,8 @@ def run_task_h4(write_output: bool = True) -> dict[str, Any]:
                 "h1_calibration.json": phys_evidence_shas["h1_calibration"],
                 "h2_nullspace_and_farkas.json": phys_evidence_shas["h2_nullspace_and_farkas"],
                 "h3_kklt_hessian_and_obstruction.json": phys_evidence_shas["h3_kklt_hessian_and_obstruction"],
+                "b8a_chambers_for_b8b.json": phys_evidence_shas["b8a_chambers_for_b8b"],
+                "c3_bbhl_alpha_prime_control.json": phys_evidence_shas["b8c_c3_bbhl_control"],
             },
             "open_scope_not_closed_by_this_obstruction": [
                 "Non-ambient Noether-Lefschetz flux on KS_74_4_28 R69 D_96 (rank-13 {160,40,10} glue coset with -F^2 >= 2) paired with X-B6b w[2] (c0_init=10, tau_re=10.000163, relative phase (s2-s1)Re(tau)=1/2, g_s=0.119450, |W_0|=3.214e-4).",
