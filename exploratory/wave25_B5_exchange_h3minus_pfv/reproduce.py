@@ -447,7 +447,10 @@ def run_full() -> dict[str, Any]:
         "ks_h61_4_det_neg1_combinatorially_obstructed": True,
         "lean_theorems": lean_status["theorem_count"],
         "lean_mutations_killed": f"{lean_status['mutations_rejected']}/{lean_status['mutations_total']}",
-        "figures": fig_paths,
+        "figures": {
+            "png": "figures/b5_exchange_h3minus_summary.png",
+            "pdf": "figures/b5_exchange_h3minus_summary.pdf",
+        },
         "link4_readiness_slots": {
             "axiverse_fa_and_superradiance": "OPEN_no_stabilized_tau_a_or_Lambda_UV",
             "thermal_axiverse_delta_neff": "OPEN_no_reheating_or_light_mode_census",

@@ -21,17 +21,29 @@ from scipy.spatial import ConvexHull
 HERE = Path(__file__).resolve().parent
 
 
-def load_b2_stage1() -> dict[str, Any]:
-    """Load pinned 6-polytope cohort from inputs/b2_6_targets.json; verify against 48f903c if in git repo."""
-    p = HERE / "inputs" / "b2_6_targets.json"
-    data = json.loads(p.read_text(encoding="utf-8"))
+B2_SUBSET_SHA256 = "14869e494fea1f42f8788e9fae10ae4a92dfb3662355a42160b02b4f05a2d88b"
+B2_SOURCE_SHA256 = "de5a7a8efadb7baf43b19c8c50b7ccf378a2f5c89cc83175661355896b8fd4df"
+
+
+def load_b2_stage1(path: Path | None = None) -> dict[str, Any]:
+    """Load pinned 6-polytope cohort with unconditional byte-level SHA-256 verification."""
+    import hashlib
+
+    p = path or (HERE / "inputs" / "b2_6_targets.json")
+    raw_bytes = p.read_bytes()
+    actual_sha = hashlib.sha256(raw_bytes).hexdigest()
+    if actual_sha != B2_SUBSET_SHA256:
+        raise ValueError(f"Subset SHA-256 mismatch: {actual_sha} != {B2_SUBSET_SHA256}")
+    data = json.loads(raw_bytes.decode("utf-8"))
+    if data.get("source_sha256") != B2_SOURCE_SHA256:
+        raise ValueError(f"source_sha256 mismatch: {data.get('source_sha256')} != {B2_SOURCE_SHA256}")
     if (HERE.parent.parent / ".git").exists():
-        import hashlib
         raw = subprocess.check_output(
             ["git", "show", "48f903c:exploratory/wave25_B2_ks_pfv_chirality/stage1_pfv_results.json"],
             cwd=HERE.parent.parent,
         )
-        assert hashlib.sha256(raw).hexdigest() == data["source_sha256"]
+        if hashlib.sha256(raw).hexdigest() != B2_SOURCE_SHA256:
+            raise ValueError("git 48f903c source SHA-256 mismatch")
     return data
 
 

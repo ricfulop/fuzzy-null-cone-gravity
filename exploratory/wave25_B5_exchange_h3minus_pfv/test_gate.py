@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 from pathlib import Path
 import subprocess
 
 import pytest
 
+import b5_solver as B5
 import verdict as V
 
 HERE = Path(__file__).resolve().parent
@@ -38,9 +40,12 @@ def test_quarantine_not_ancestor():
         )
         assert res.returncode == 1
     else:
-        # Isolated snapshot extraction: verify pinned B2 input integrity
-        inp = _strict_load(HERE / "inputs" / "b2_6_targets.json")
+        # Isolated snapshot extraction: verify exact subset byte SHA-256 + 48f903c source pin
+        inp_path = HERE / "inputs" / "b2_6_targets.json"
+        assert hashlib.sha256(inp_path.read_bytes()).hexdigest() == B5.B2_SUBSET_SHA256
+        inp = _strict_load(inp_path)
         assert inp["source_commit"] == "48f903c"
+        assert inp["source_sha256"] == B5.B2_SOURCE_SHA256
         assert len(inp["polytopes"]) == 6
 
 

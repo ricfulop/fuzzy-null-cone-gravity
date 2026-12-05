@@ -139,3 +139,24 @@ def test_handoff_validator_and_tamper_mutations():
     with pytest.raises(ValueError):
         REP.validate_handoff(tampered_grade, gate_bytes, res_bytes)
 
+
+def test_b2_snapshot_byte_pin_mutations(tmp_path: Path):
+    orig = json.loads((HERE / "inputs" / "b2_6_targets.json").read_text(encoding="utf-8"))
+
+    # Mutation 1: all-zero source_sha256
+    m1 = copy.deepcopy(orig)
+    m1["source_sha256"] = "0" * 64
+    p1 = tmp_path / "bad_sha.json"
+    p1.write_text(json.dumps(m1, indent=2), encoding="utf-8")
+    with pytest.raises(ValueError):
+        B5.load_b2_stage1(p1)
+
+    # Mutation 2: single perturbed lattice coordinate (retaining valid JSON)
+    m2 = copy.deepcopy(orig)
+    m2["polytopes"][0]["vertices_M"][0][0] += 1
+    p2 = tmp_path / "bad_coord.json"
+    p2.write_text(json.dumps(m2, indent=2), encoding="utf-8")
+    with pytest.raises(ValueError):
+        B5.load_b2_stage1(p2)
+
+

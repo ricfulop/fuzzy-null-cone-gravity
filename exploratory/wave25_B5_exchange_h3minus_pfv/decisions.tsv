@@ -5,5 +5,8 @@ D03	Freeze design_gate.json, grade-driven verdict.py, and reachability tests bef
 D04	Hold any tracked compute launch until Mac 1-min load < 24 and active swarm runs < 2 (Spark SSH remains paused per #411)	Respects mandatory Mac load guard and queue discipline
 D05	Vendor read-only 6-polytope subset inputs/b2_6_targets.json from pinned 48f903c and guard git check for sandbox extraction	Enables deterministic execution inside isolated tarball run directories without .git while verifying 48f903c sha256 when in git worktree
 D06	Fix inv_0 symmetric FRST height range (-1.5..1.5, bias_fixed=-2.0) and add fail-closed guard after provisional crash 9756afb7	Repair provisional node 67b1fea1 in place (r=0 hit, 286 cones) before relaunching
+D07	Package measured 8dd43dca results onto research/wave25-B5-exchange-h3minus-pfv leaving node 67b1fea1 branch c10ca7e immutable	Preserve exact tracked run branch history while finalizing report.md, findings.tsv, and relative figure paths
+D08	Harden load_b2_stage1 and test_gate.py with unconditional SHA-256 pinning (14869e49... and de5a7a8e...) + 2 live tamper tests	Close voxel #1148 snapshot mutation catch across both git worktrees and gitless isolated extracts
+
 
 
