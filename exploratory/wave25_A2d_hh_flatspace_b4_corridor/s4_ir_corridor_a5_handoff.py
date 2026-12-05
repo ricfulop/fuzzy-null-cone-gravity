@@ -43,7 +43,7 @@ from strict_json import (
     verify_outward_dyadic_export,
     write_json_strict,
 )
-from verdict import compute_verdict
+from verdict_guarded import compute_verdict_guarded
 
 OUT_S4 = HERE / "results" / "stage_S4_ir_corridor.json"
 OUT_HANDOFF = HERE / "wave25_handoff.json"
@@ -387,7 +387,8 @@ def run_s4(*, write: bool = True) -> tuple[dict[str, Any], dict[str, Any]]:
         "provenance": prov,
     }
 
-    # Execute frozen verdict reducer!
+    # Execute frozen verdict reducer + Amendment 01 guarded checks!
+    amend01 = load_json_strict(HERE / "design_gate_amendment_01.json")
     full_payload = {
         "link1_full_pass_granted": False,
         "provenance": prov,
@@ -396,10 +397,11 @@ def run_s4(*, write: bool = True) -> tuple[dict[str, Any], dict[str, Any]]:
         "S3": s3,
         "S4": s4_out,
     }
-    verdict_res = compute_verdict(full_payload, gate)
+    verdict_res = compute_verdict_guarded(full_payload, gate, amend01)
     assert verdict_res["overall_verdict"] == "A2D_HH_FLATSPACE_R3_B4_CORRIDOR_CERTIFIED", (
         f"Unexpected verdict: {verdict_res}"
     )
+    assert verdict_res["amendment_01_passed"] is True
     assert verdict_res["link1_full_pass_granted"] is False
 
     # Construct plug-compatible A5 C3 pending-channel certificate for the hh half of L1-OPEN-07
@@ -418,6 +420,7 @@ def run_s4(*, write: bool = True) -> tuple[dict[str, Any], dict[str, Any]]:
             "binding_hh_functional": binding_fn,
             "hh_joint_b_tilde_max_int": joint_b_tilde,
             "hh_joint_b_tilde_exact": f"{joint_b_tilde}/1",
+            "hh_joint_b_raw_Mb_max_int": joint_b_tilde,
             "hh_joint_physical_b_max_GeV_inv_exact": _qstr(joint_phys_exact),
             "hh_joint_physical_b_max_GeV_inv_floor": joint_phys_floor,
             "F_g3_imp_b_tilde_max_int": r3["b_tilde_max_int"],
@@ -437,7 +440,9 @@ def run_s4(*, write: bool = True) -> tuple[dict[str, Any], dict[str, Any]]:
         "track_id": "wave25_A2d_hh_flatspace_b4_corridor",
         "owner": "quartz",
         "gate_id": gate["gate_id"],
+        "amendment_id": amend01["amendment_id"],
         "overall_verdict": verdict_res["overall_verdict"],
+        "amendment_01_passed": verdict_res["amendment_01_passed"],
         "link1_full_pass_granted": False,
         "certified_functionals": verdict_res["certified_functionals"],
         "stage_summary": verdict_res["stage_summary"],
@@ -452,30 +457,58 @@ def run_s4(*, write: bool = True) -> tuple[dict[str, Any], dict[str, Any]]:
                 "4D flat-space weakly-coupled tree-level graviton EFT (M << M_Pl; "
                 "1-loop O(G^2) graviton forward-limit corrections neglected per 2201.06602 Section 2.5)."
             ),
-            "published_erratum_documented": (
-                "2201.06602 literal printed Eq. (3.3b) F_g4 fails at (J=2, m=1, ++) with exact "
-                "-87757/360360 < 0 and leaves uncancelled g_5; replacing d_{p^2} B_4(0) with the "
-                "g_5-free improved derivative d_{p^2} B_4(0) - B_5(0) flips it to +272603/360360 > 0, "
-                "recovers Eqs. (3.4a)-(3.4b) & all 6/6 Eq. (3.9) rationals, and yields strict all-spin "
-                "all-mass continuum positivity in both ++ and +- sectors."
+            "unsmeared_spin4_spin5_forward_limit_caveat": (
+                "Following 2201.06602 p. 16, the spin-4/spin-5 forward-limit terms B_4^{(1)}(0), "
+                "d_{p^2} B_4^{(1)}(0), and B_5^{(1)}(0) are used unsmeared at tree level (M << M_Pl); "
+                "full smearing of higher-spin sum rules is a technical modification neglected here."
             ),
+            "functional_definition_and_source_distinction": (
+                "A2d certifies the explicit Section 2.4 g_5-free functionals F_g3_imp and F_g4_imp obtained "
+                "by differentiating B_4^{(1)}(x) - x*B_5^{(1)}(0) at x = p^2 = 0 (i.e. d_{p^2} B_4^{(1)}(0) - B_5^{(1)}(0)) "
+                "directly from 2201.06602 Eqs. (2.26a)-(2.26b), (2.32a)-(2.32b), (2.33), (2.35a), and (B.1). "
+                "This is an explicit convergent linear combination constructed by this lane and is distinct from BOTH "
+                "Eq. (3.11a/b) (which defines B_2^{(2),imp}/B_2^{(4),imp}, cited in error in frozen Task-0 design_gate.json) "
+                "AND literal printed Eq. (3.13) (whose O(p^2) term [f(0,-s) + f(0,s)]/s^2 is even in s and vanishes on "
+                "f(s,u) = g_5*t, leaving g_5 uncancelled, whereas Eq. (2.26b)'s B_5^{(1)}(0) uses [f(0,-s) - f(0,s)]/s^2 "
+                "by crossing, cancels g_5 identically, vanishes identically on spin-0/spin-2 light matter, and yields "
+                "exact heavy densities -2*J*(J+1)*sigma^3 in ++ and -2*(J*(J+1)-21)*sigma^3 in +-)."
+            ),
+            "literal_reading_failure_and_g5_free_repair": (
+                "Under literal reading of printed Eq. (3.3b) (raw d_{p^2} B_4^{(1)}(0) without -B_5^{(1)}(0)), "
+                "g_5 remains uncancelled (inconsistent with Eq. 3.4b) and F_g4(J=2, ++) violates positivity in a narrow "
+                "near-threshold region sigma in (sigma_0, 1] with sigma_0 in (963/1000, 964/1000) (m/M in [1, ~1.0188), "
+                "a threshold effect, not a bulk failure): exact -87757/360360 at boundary m=M (sigma=1) and exact "
+                "-83759563/455000000 at strictly interior sigma=99/100 (m/M = sqrt(100/99) > 1). Subtracting B_5^{(1)}(0) "
+                "cancels g_5 identically, flips these values to +272603/360360 (sigma=1) and +178863241/227500000 "
+                "(sigma=99/100), reproduces Eqs. (3.4a)-(3.4b) and 6/6 Eq. (3.9) rationals, and certifies strict "
+                "all-spin all-mass continuum positivity across both ++ and +- sectors."
+            ),
+            "strict_interior_m_gt_1_witness": s2["strict_interior_m_gt_1_witness"],
         },
         "a5_c3_pending_channel_certificate": {
             "channel_id": "hh_a2d_flatspace_b4_corridor",
             "replaces_withheld_channel_slot": "hh_a2b_dd_corridor",
             "channel_cap_proof_status": "CERTIFIED_IMPACT_PARAMETER_CAP",
+            "coord_factor_to_linear_Mb": "1",
+            "coord_conversion_note": (
+                "Every exported hh_joint_b_raw_Mb_max_int == hh_joint_b_tilde_max_int == B satisfies the stronger "
+                "exact inequality (B + 1)^3 * delta_ir < A_eff, so Mb <= B implies b_tilde = Mb + sqrt(sigma) <= B + 1 "
+                "unconditionally for all m >= M (0 < sigma <= 1) with zero coordinate loss."
+            ),
             "note_for_a5_adoption": (
                 "Ready for A5 code-pinned adoption into PINNED_PENDING_CHANNEL_CERTS after independent "
-                "non-Gemini cross-family verification. Closes the hh half of L1-OPEN-07 only; "
-                "hpsi_u1_ir_control remains OPEN and link1_full_pass_granted MUST remain false."
+                "non-Gemini cross-family verification (including S3 continuum audit). Closes the hh half of "
+                "L1-OPEN-07 only; hpsi_u1_ir_control remains OPEN and link1_full_pass_granted MUST remain false."
             ),
             "common_M_primary_GeV": scales["common_M_primary_GeV"],
             "per_mir_scheme": hh_cert_per_scheme,
         },
         "stage_artifact_sha256": {
             "design_gate.json": sha256_file(HERE / "design_gate.json"),
+            "design_gate_amendment_01.json": sha256_file(HERE / "design_gate_amendment_01.json"),
             "strict_json.py": sha256_file(HERE / "strict_json.py"),
             "verdict.py": sha256_file(HERE / "verdict.py"),
+            "verdict_guarded.py": sha256_file(HERE / "verdict_guarded.py"),
             "test_gate.py": sha256_file(HERE / "test_gate.py"),
             "lean/Wave25A2d.lean": sha256_file(HERE / "lean" / "Wave25A2d.lean"),
             "results/stage_S1_lean.json": sha256_file(HERE / "results" / "stage_S1_lean.json"),

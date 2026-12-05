@@ -395,6 +395,107 @@ theorem thm20_outward_dyadic_floor_transitivity (q_floor q_exact : Int)
     0 < q_exact :=
   Int.lt_of_lt_of_le hpos hle
 
+/-! ### Amendment 01: Heavy-Side Density Identities, Interior m > 1 Witness, & Eq. (3.13) Counterexample -/
+
+/-- Heavy-side density identity in the ++ sector (from 2201.06602 Eqs. 2.33 k=4 and 2.35a k=5):
+    Expanding ((2 - u)/(1 - u)) * (1 - J*(J+1)*u) = 2 + (1 - 2*J*(J+1))*u + O(u^2) gives
+    d_{p^2} B_4^{(1)}(0)|_{++} = (1 - 2*J*(J+1)) * sigma^3, while B_5^{(1)}(0)|_{++} = +1 * sigma^3,
+    so (d_{p^2} B_4^{(1)}(0) - B_5^{(1)}(0))|_{++} = -2 * J * (J + 1) * sigma^3 for ALL integers J. -/
+theorem thm21_heavy_density_dB4_minus_B5_pp_exact (J : Int) :
+    let dB4_coeff : Int := 2 * (-(J * (J + 1))) + 1
+    let B5_coeff : Int := 1
+    dB4_coeff - B5_coeff = -(2 * (J * (J + 1))) := by
+  dsimp only
+  rw [Int.add_sub_cancel, Int.mul_neg]
+
+/-- Heavy-side density identity in the +- sector (from 2201.06602 Eqs. 2.33 k=4, 2.35a k=5, and A.3):
+    Using P_{J-4}^{(0,8)}(1 - 2u) = 1 - (J-4)*(J+5)*u + O(u^2) with (J-4)*(J+5) = J*(J+1) - 20,
+    d_{p^2} B_4^{(1)}(0)|_{+-} = (41 - 2*J*(J+1))*sigma^3 and B_5^{(1)}(0)|_{+-} = -1*sigma^3,
+    so (d_{p^2} B_4^{(1)}(0) - B_5^{(1)}(0))|_{+-} = -2 * (J * (J + 1) - 21) * sigma^3 for ALL integers J. -/
+theorem thm22_heavy_density_dB4_minus_B5_pm_exact (J : Int) :
+    let jacobi_slope : Int := (J - 4) * (J + 5)
+    let dB4_coeff : Int := 2 * (-jacobi_slope) + 1
+    let B5_coeff : Int := -1
+    jacobi_slope = J * (J + 1) - 20 ∧ dB4_coeff - B5_coeff = -(2 * (J * (J + 1) - 21)) := by
+  dsimp only
+  have hjac : (J - 4) * (J + 5) = J * (J + 1) - 20 := by
+    rw [Int.sub_mul, Int.mul_add, Int.mul_add]
+    have h45 : (4 : Int) * 5 = 20 := by decide
+    have h1 : J * 5 + -(4 * J) = J * 1 := by
+      rw [← Int.sub_eq_add_neg, Int.mul_comm 4 J, ← Int.mul_sub]
+      rfl
+    rw [h45, Int.mul_add J J 1]
+    simp only [Int.sub_eq_add_neg, Int.neg_add]
+    have hc : J * J + J * 5 + (-(4 * J) + -20) = J * J + (J * 5 + -(4 * J)) + -20 := by ac_rfl
+    rw [hc, h1]
+  refine ⟨hjac, ?_⟩
+  rw [hjac]
+  have h1 : (2 : Int) * (-(J * (J + 1) - 20)) + 1 - -1 = -(2 * (J * (J + 1))) + 42 := by
+    rw [Int.mul_neg, Int.mul_sub]
+    have h40 : (2 : Int) * 20 = 40 := by decide
+    have h42 : (40 : Int) + 1 + 1 = 42 := by decide
+    rw [h40]
+    simp only [Int.sub_eq_add_neg, Int.neg_add, Int.neg_neg]
+    have hc : -(2 * (J * (J + 1))) + 40 + 1 + 1 = -(2 * (J * (J + 1))) + (40 + 1 + 1) := by ac_rfl
+    rw [hc, h42]
+  have h2 : -(2 * (J * (J + 1) - 21)) = -(2 * (J * (J + 1))) + 42 := by
+    rw [Int.mul_sub]
+    have h42 : (2 : Int) * 21 = 42 := by decide
+    rw [h42]
+    simp only [Int.sub_eq_add_neg, Int.neg_add, Int.neg_neg]
+  rw [h1, h2]
+
+/-- Strictly interior m > M witnesses for the printed Eq. (3.3b) vs Eq. (3.4b) inconsistency:
+    (1) At sigma = 99/100 < 1 (m/M = sqrt(100/99) > 1, J = 2, ++):
+        literal Eq. (3.3b) = -83759563/455000000 < 0 (cleared x 360360*100^3 = -66337573896),
+        while B_5-subtracted (dB4(0) - B5(0)) = +178863241/227500000 > 0 (cleared = +283319373744).
+    (2) At rational mass m/M = 101/100 > 1 (sigma = 10000/10201 < 1, J = 2, ++):
+        literal Eq. (3.3b) = -105363503248370/869385003342219 < 0, repaired > 0. -/
+theorem thm23_literal_eq33b_strict_interior_m_gt_1_negative :
+    let s1_n : Int := 99
+    let s1_d : Int := 100
+    let lit99 : Int :=
+      20 * 360360 * (s1_d * s1_d * s1_d)
+      + (-54767 * 143) * s1_n * (s1_d * s1_d)
+      + (-8929 * 468) * (s1_n * s1_n) * s1_d
+      + (65493 * 72) * (s1_n * s1_n * s1_n)
+    let rep99 : Int := lit99 + 360360 * (s1_n * s1_n * s1_n)
+    let sig_num : Int := 10000
+    let sig_den : Int := 10201
+    let lit_num : Int :=
+      20 * 360360 * (sig_den * sig_den * sig_den)
+      + (-54767 * 143) * sig_num * (sig_den * sig_den)
+      + (-8929 * 468) * (sig_num * sig_num) * sig_den
+      + (65493 * 72) * (sig_num * sig_num * sig_num)
+    let rep_num : Int := lit_num + 360360 * (sig_num * sig_num * sig_num)
+    s1_n < s1_d ∧
+    lit99 = -83759563 * 792 ∧
+    lit99 < 0 ∧
+    rep99 = 178863241 * 1584 ∧
+    0 < rep99 ∧
+    sig_num < sig_den ∧
+    lit_num = -46359941429282800 ∧
+    lit_num < 0 ∧
+    rep_num = 314000058570717200 ∧
+    0 < rep_num := by
+  decide
+
+/-- Exact contact-term counterexample to literal printed Eq. (3.13) vs exact Section 2.4 Eq. (2.26b):
+    for f(s, u) = g5 * t = -g5 * (s + u), f(0, -s) = +g5 * s and f(0, +s) = -g5 * s.
+    Printed Eq. (3.13) sums f(0, -s) + f(0, +s) = 0 (leaving g5 uncancelled in B4'(0)),
+    whereas Eq. (2.26b) B5(0) takes f(0, -s) - f(0, +s) = 2 * g5 * s (half-residue g5),
+    cancelling g5 identically in d_{p^2} B_4^{(1)}(0) - B_5^{(1)}(0). -/
+theorem thm24_eq313_literal_g5_counterexample_vs_b5_cancellation (g5 : Int) :
+    let f_0_neg_s_coeff : Int := g5
+    let f_0_pos_s_coeff : Int := -g5
+    f_0_neg_s_coeff + f_0_pos_s_coeff = 0 ∧
+    f_0_neg_s_coeff - f_0_pos_s_coeff = 2 * g5 := by
+  dsimp only
+  refine ⟨Int.add_right_neg g5, ?_⟩
+  rw [Int.sub_neg]
+  have h2 : (2 : Int) = 1 + 1 := rfl
+  rw [h2, Int.add_mul, Int.one_mul]
+
 end Wave25A2d
 
 #print axioms Wave25A2d.thm01_literal_eq33b_F_g4_J2_m1_pp_negative
@@ -417,3 +518,7 @@ end Wave25A2d
 #print axioms Wave25A2d.thm18_integer_cube_ceiling_soundness
 #print axioms Wave25A2d.thm19_F_g3_and_F_g4_asymptotic_A2_exact
 #print axioms Wave25A2d.thm20_outward_dyadic_floor_transitivity
+#print axioms Wave25A2d.thm21_heavy_density_dB4_minus_B5_pp_exact
+#print axioms Wave25A2d.thm22_heavy_density_dB4_minus_B5_pm_exact
+#print axioms Wave25A2d.thm23_literal_eq33b_strict_interior_m_gt_1_negative
+#print axioms Wave25A2d.thm24_eq313_literal_g5_counterexample_vs_b5_cancellation

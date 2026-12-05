@@ -29,7 +29,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 from strict_json import dumps_canonical, load_json_strict, sha256_file
-from verdict import compute_verdict
+from verdict_guarded import compute_verdict_guarded
 import s2_erratum_and_matter
 
 # Frozen Task-0 (commit 682d3aab659ffe51aa34f69feeb77c4a275217ad) immutable SHA-256 pins
@@ -39,6 +39,10 @@ FROZEN_TASK0_SHA256: dict[str, str] = {
     "verdict.py": "9deedc76d7914d9645370863ec4b798b61cb88324e23415e5630b2bbf8af1e6c",
     "test_gate.py": "c8e0408d2989839bf0ef43a171c48d66bc889d4dac05c5d5866599247a850308",
 }
+
+# Acyclic Amendment 01 code pin:
+# reproduce.py -> design_gate_amendment_01.json -> verdict_guarded.py -> frozen verdict.py
+AMEND01_SHA256 = "14ab866f7c9b7a73efec9fa50e972676145636cd9c34539b4363d08b5240b38b"
 
 BANNED_TOKEN = chr(111) + chr(114) + chr(120)
 
@@ -146,8 +150,43 @@ def check_git_provenance(gate: dict[str, Any], root: Path = HERE) -> dict[str, A
     return {"git_mode": "live_git_repo", "verified": True, "upstream_pins_checked": len(gate["upstream_pins"])}
 
 
+def check_amendment_01_chain(root: Path = HERE) -> dict[str, Any]:
+    """Enforce the acyclic Amendment 01 SHA-256 chain fail-closed:
+    code-pinned AMEND01_SHA256 -> design_gate_amendment_01.json -> verdict_guarded.py + frozen Task-0 + S3."""
+    am_path = root / "design_gate_amendment_01.json"
+    if not am_path.exists():
+        raise RuntimeError("Missing design_gate_amendment_01.json")
+    actual_am_sha = sha256_file(am_path)
+    if actual_am_sha != AMEND01_SHA256:
+        raise RuntimeError(
+            f"Amendment 01 SHA-256 mismatch: expected {AMEND01_SHA256}, got {actual_am_sha}"
+        )
+    amend01 = load_json_strict(am_path)
+    vg_info = amend01["guarded_verdict_code"]
+    vg_path = root / vg_info["path"]
+    if not vg_path.exists():
+        raise RuntimeError(f"Missing guarded verdict file: {vg_info['path']}")
+    actual_vg_sha = sha256_file(vg_path)
+    if actual_vg_sha != vg_info["sha256"]:
+        raise RuntimeError(
+            f"Guarded verdict SHA-256 mismatch for {vg_info['path']}: "
+            f"expected {vg_info['sha256']}, got {actual_vg_sha}"
+        )
+    for rel, exp_sha in amend01["frozen_task0_sha256"].items():
+        if sha256_file(root / rel) != exp_sha:
+            raise RuntimeError(f"Amendment 01 frozen Task-0 pin mismatch for {rel}")
+    s3_exp = amend01["scope_guardrails"]["s3_continuum_artifact_unchanged_from_192ef90c"]
+    s3_act = sha256_file(root / "results" / "stage_S3_continuum_arb.json")
+    if s3_act != s3_exp:
+        raise RuntimeError(
+            f"Stage S3 continuum artifact changed vs 192ef90c pin: expected {s3_exp}, got {s3_act}"
+        )
+    return amend01
+
+
 def run_check(root: Path = HERE, *, verify_lean: bool = False) -> dict[str, Any]:
     check_frozen_task0_immutability(root)
+    amend01 = check_amendment_01_chain(root)
     hyg = check_hygiene_and_strict_json(root)
 
     gate = load_json_strict(root / "design_gate.json")
@@ -162,7 +201,7 @@ def run_check(root: Path = HERE, *, verify_lean: bool = False) -> dict[str, Any]
     if dumps_canonical(s2_fresh) != dumps_canonical(s2):
         raise RuntimeError("Stage S2 live replay does not match stored stage_S2_erratum_matter.json")
 
-    # Optional live replay of Stage S1 Lean 4.36.0 kernel + 8 mutations
+    # Optional live replay of Stage S1 Lean 4.36.0 kernel + 12 mutations
     if verify_lean:
         import s1_lean_kernel
         s1_fresh = s1_lean_kernel.run_s1(write=False)
@@ -170,7 +209,7 @@ def run_check(root: Path = HERE, *, verify_lean: bool = False) -> dict[str, Any]
             if s1_fresh[k] != s1[k]:
                 raise RuntimeError(f"Stage S1 live replay mismatch on {k}: {s1_fresh[k]} != {s1[k]}")
 
-    # Live replay of frozen verdict reducer
+    # Live replay of frozen verdict reducer + Amendment 01 guarded checks
     payload = {
         "link1_full_pass_granted": handoff.get("link1_full_pass_granted"),
         "provenance": s4.get("provenance"),
@@ -179,17 +218,19 @@ def run_check(root: Path = HERE, *, verify_lean: bool = False) -> dict[str, Any]
         "S3": s3,
         "S4": s4,
     }
-    vres = compute_verdict(payload, gate)
+    vres = compute_verdict_guarded(payload, gate, amend01)
     if vres["overall_verdict"] != "A2D_HH_FLATSPACE_R3_B4_CORRIDOR_CERTIFIED":
         raise RuntimeError(f"Verdict check failed: {vres}")
+    if vres["amendment_01_passed"] is not True or handoff.get("amendment_01_passed") is not True:
+        raise RuntimeError(f"Amendment 01 check failed: {vres}")
     if vres["link1_full_pass_granted"] is not False or handoff.get("link1_full_pass_granted") is not False:
         raise RuntimeError("Scope violation: link1_full_pass_granted must be strictly False")
     if handoff.get("overall_verdict") != vres["overall_verdict"]:
-        raise RuntimeError("Handoff overall_verdict disagrees with fresh compute_verdict()")
+        raise RuntimeError("Handoff overall_verdict disagrees with fresh compute_verdict_guarded()")
 
     # Verify all artifact SHA-256 hashes recorded in wave25_handoff.json
     sha_map = handoff.get("stage_artifact_sha256", {})
-    if not isinstance(sha_map, dict) or len(sha_map) < 9:
+    if not isinstance(sha_map, dict) or len(sha_map) < 11:
         raise RuntimeError("Missing or incomplete stage_artifact_sha256 in wave25_handoff.json")
     for rel, expected_sha in sha_map.items():
         fp = root / rel
@@ -199,10 +240,12 @@ def run_check(root: Path = HERE, *, verify_lean: bool = False) -> dict[str, Any]
         if actual_sha != expected_sha:
             raise RuntimeError(f"Artifact SHA-256 mismatch for {rel}: {actual_sha} != {expected_sha}")
 
-    # Verify A5 C3 pending channel certificate matches S4 exact caps
+    # Verify A5 C3 pending channel certificate matches S4 exact caps & raw coordinate convention
     cert = handoff["a5_c3_pending_channel_certificate"]
     if cert["channel_cap_proof_status"] != "CERTIFIED_IMPACT_PARAMETER_CAP":
         raise RuntimeError("Unexpected channel_cap_proof_status in handoff")
+    if cert.get("coord_factor_to_linear_Mb") != "1":
+        raise RuntimeError("Unexpected coord_factor_to_linear_Mb in handoff")
     M_primary = Q(gate["shared_a5_c3_scales"]["common_M_primary_GeV"])
     for sc in ("H0_over_me", "1e-10", "1e-6"):
         row = cert["per_mir_scheme"][sc]
@@ -211,6 +254,8 @@ def run_check(root: Path = HERE, *, verify_lean: bool = False) -> dict[str, Any]
         expected_joint = min(b3, b4)
         if row["hh_joint_b_tilde_max_int"] != expected_joint:
             raise RuntimeError(f"Handoff joint cap mismatch for {sc}: {row['hh_joint_b_tilde_max_int']} != {expected_joint}")
+        if row.get("hh_joint_b_raw_Mb_max_int") != expected_joint:
+            raise RuntimeError(f"Handoff raw Mb cap mismatch for {sc}: {row.get('hh_joint_b_raw_Mb_max_int')} != {expected_joint}")
         if Q(row["hh_joint_physical_b_max_GeV_inv_exact"]) != Q(expected_joint, 1) / M_primary:
             raise RuntimeError(f"Handoff physical cap exact mismatch for {sc}")
         if row["does_not_shrink_a5_common_corridor"] is not True:

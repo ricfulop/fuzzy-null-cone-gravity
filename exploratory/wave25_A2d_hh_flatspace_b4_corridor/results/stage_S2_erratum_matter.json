@@ -1,6 +1,45 @@
 {
   "F_g3_matter_positive_on_unit_interval": true,
   "F_g4_matter_positive_on_unit_interval": true,
+  "b5_light_matter_vanishes_exact": {
+    "note": "At u = 0, 1 - 6*s*u/m_l^4 = 1 so spin-2 and spin-0 light exchanges share the exact integrand 2/(s*(m_l^4 - s^2)), whose finite-pole residues (2 - 1 - 1)/m_l^4 cancel identically to 0.",
+    "rational_mass_checks": [
+      {
+        "m_l_sq_exact": "1/4",
+        "scalar_B5_0_exact": "0/1",
+        "spin2_B5_0_exact": "0/1"
+      },
+      {
+        "m_l_sq_exact": "1/2",
+        "scalar_B5_0_exact": "0/1",
+        "spin2_B5_0_exact": "0/1"
+      },
+      {
+        "m_l_sq_exact": "3/4",
+        "scalar_B5_0_exact": "0/1",
+        "spin2_B5_0_exact": "0/1"
+      },
+      {
+        "m_l_sq_exact": "1/1",
+        "scalar_B5_0_exact": "0/1",
+        "spin2_B5_0_exact": "0/1"
+      }
+    ],
+    "source_equations": [
+      "Eq. (2.26b) k=5",
+      "Eq. (B.1)"
+    ],
+    "verified": true
+  },
+  "eq313_literal_g5_counterexample": {
+    "conclusion": "Printed Eq. (3.13) sums f(0,-s) + f(0,+s) = 0 on f(s,u) = g5*t and therefore does NOT cancel g5. A2d instead uses the exact unmodified Section 2.4 linear combination d_{p^2} B_4^{(1)}(0) - B_5^{(1)}(0) from Eqs. (2.26a)-(2.26b), which cancels g5 identically on the low-energy side, vanishes on light matter, and yields the exact heavy densities -2*J*(J+1)*sigma^3 (++) and -2*(J*(J+1)-21)*sigma^3 (+-).",
+    "exact_dB4_minus_B5_remaining_g5_exact": "0/1",
+    "exact_eq226b_B5_0_g5_subtraction_exact": "1/1",
+    "literal_eq313_O_p2_g5_subtraction_exact": "0/1",
+    "literal_eq313_remaining_g5_exact": "1/1",
+    "test_amplitude": "f(s, u) = g5 * t = -g5 * (s + u)",
+    "verified": true
+  },
   "eq39_6of6_exact": true,
   "functionals": {
     "F_g3_imp": {
@@ -87,6 +126,368 @@
     }
   },
   "g5_cancellation_exact": true,
+  "heavy_density_identity_exact": {
+    "pm_formula": "-2 * (J * (J + 1) - 21) * sigma^3",
+    "pm_rows": [
+      {
+        "B5_0_coeff": -1,
+        "J": 4,
+        "dB4_0_coeff": 1,
+        "dB4_minus_B5_coeff": 2,
+        "expected_formula_coeff": 2
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 5,
+        "dB4_0_coeff": -19,
+        "dB4_minus_B5_coeff": -18,
+        "expected_formula_coeff": -18
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 6,
+        "dB4_0_coeff": -43,
+        "dB4_minus_B5_coeff": -42,
+        "expected_formula_coeff": -42
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 7,
+        "dB4_0_coeff": -71,
+        "dB4_minus_B5_coeff": -70,
+        "expected_formula_coeff": -70
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 8,
+        "dB4_0_coeff": -103,
+        "dB4_minus_B5_coeff": -102,
+        "expected_formula_coeff": -102
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 9,
+        "dB4_0_coeff": -139,
+        "dB4_minus_B5_coeff": -138,
+        "expected_formula_coeff": -138
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 10,
+        "dB4_0_coeff": -179,
+        "dB4_minus_B5_coeff": -178,
+        "expected_formula_coeff": -178
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 11,
+        "dB4_0_coeff": -223,
+        "dB4_minus_B5_coeff": -222,
+        "expected_formula_coeff": -222
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 12,
+        "dB4_0_coeff": -271,
+        "dB4_minus_B5_coeff": -270,
+        "expected_formula_coeff": -270
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 13,
+        "dB4_0_coeff": -323,
+        "dB4_minus_B5_coeff": -322,
+        "expected_formula_coeff": -322
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 14,
+        "dB4_0_coeff": -379,
+        "dB4_minus_B5_coeff": -378,
+        "expected_formula_coeff": -378
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 15,
+        "dB4_0_coeff": -439,
+        "dB4_minus_B5_coeff": -438,
+        "expected_formula_coeff": -438
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 16,
+        "dB4_0_coeff": -503,
+        "dB4_minus_B5_coeff": -502,
+        "expected_formula_coeff": -502
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 17,
+        "dB4_0_coeff": -571,
+        "dB4_minus_B5_coeff": -570,
+        "expected_formula_coeff": -570
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 18,
+        "dB4_0_coeff": -643,
+        "dB4_minus_B5_coeff": -642,
+        "expected_formula_coeff": -642
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 19,
+        "dB4_0_coeff": -719,
+        "dB4_minus_B5_coeff": -718,
+        "expected_formula_coeff": -718
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 20,
+        "dB4_0_coeff": -799,
+        "dB4_minus_B5_coeff": -798,
+        "expected_formula_coeff": -798
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 21,
+        "dB4_0_coeff": -883,
+        "dB4_minus_B5_coeff": -882,
+        "expected_formula_coeff": -882
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 22,
+        "dB4_0_coeff": -971,
+        "dB4_minus_B5_coeff": -970,
+        "expected_formula_coeff": -970
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 23,
+        "dB4_0_coeff": -1063,
+        "dB4_minus_B5_coeff": -1062,
+        "expected_formula_coeff": -1062
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 24,
+        "dB4_0_coeff": -1159,
+        "dB4_minus_B5_coeff": -1158,
+        "expected_formula_coeff": -1158
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 25,
+        "dB4_0_coeff": -1259,
+        "dB4_minus_B5_coeff": -1258,
+        "expected_formula_coeff": -1258
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 26,
+        "dB4_0_coeff": -1363,
+        "dB4_minus_B5_coeff": -1362,
+        "expected_formula_coeff": -1362
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 27,
+        "dB4_0_coeff": -1471,
+        "dB4_minus_B5_coeff": -1470,
+        "expected_formula_coeff": -1470
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 28,
+        "dB4_0_coeff": -1583,
+        "dB4_minus_B5_coeff": -1582,
+        "expected_formula_coeff": -1582
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 29,
+        "dB4_0_coeff": -1699,
+        "dB4_minus_B5_coeff": -1698,
+        "expected_formula_coeff": -1698
+      },
+      {
+        "B5_0_coeff": -1,
+        "J": 30,
+        "dB4_0_coeff": -1819,
+        "dB4_minus_B5_coeff": -1818,
+        "expected_formula_coeff": -1818
+      }
+    ],
+    "pm_spins_checked": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "pp_formula": "-2 * J * (J + 1) * sigma^3",
+    "pp_rows": [
+      {
+        "B5_0_coeff": 1,
+        "J": 0,
+        "dB4_0_coeff": 1,
+        "dB4_minus_B5_coeff": 0,
+        "expected_formula_coeff": 0
+      },
+      {
+        "B5_0_coeff": 1,
+        "J": 2,
+        "dB4_0_coeff": -11,
+        "dB4_minus_B5_coeff": -12,
+        "expected_formula_coeff": -12
+      },
+      {
+        "B5_0_coeff": 1,
+        "J": 4,
+        "dB4_0_coeff": -39,
+        "dB4_minus_B5_coeff": -40,
+        "expected_formula_coeff": -40
+      },
+      {
+        "B5_0_coeff": 1,
+        "J": 6,
+        "dB4_0_coeff": -83,
+        "dB4_minus_B5_coeff": -84,
+        "expected_formula_coeff": -84
+      },
+      {
+        "B5_0_coeff": 1,
+        "J": 8,
+        "dB4_0_coeff": -143,
+        "dB4_minus_B5_coeff": -144,
+        "expected_formula_coeff": -144
+      },
+      {
+        "B5_0_coeff": 1,
+        "J": 10,
+        "dB4_0_coeff": -219,
+        "dB4_minus_B5_coeff": -220,
+        "expected_formula_coeff": -220
+      },
+      {
+        "B5_0_coeff": 1,
+        "J": 12,
+        "dB4_0_coeff": -311,
+        "dB4_minus_B5_coeff": -312,
+        "expected_formula_coeff": -312
+      },
+      {
+        "B5_0_coeff": 1,
+        "J": 14,
+        "dB4_0_coeff": -419,
+        "dB4_minus_B5_coeff": -420,
+        "expected_formula_coeff": -420
+      },
+      {
+        "B5_0_coeff": 1,
+        "J": 16,
+        "dB4_0_coeff": -543,
+        "dB4_minus_B5_coeff": -544,
+        "expected_formula_coeff": -544
+      },
+      {
+        "B5_0_coeff": 1,
+        "J": 18,
+        "dB4_0_coeff": -683,
+        "dB4_minus_B5_coeff": -684,
+        "expected_formula_coeff": -684
+      },
+      {
+        "B5_0_coeff": 1,
+        "J": 20,
+        "dB4_0_coeff": -839,
+        "dB4_minus_B5_coeff": -840,
+        "expected_formula_coeff": -840
+      },
+      {
+        "B5_0_coeff": 1,
+        "J": 22,
+        "dB4_0_coeff": -1011,
+        "dB4_minus_B5_coeff": -1012,
+        "expected_formula_coeff": -1012
+      },
+      {
+        "B5_0_coeff": 1,
+        "J": 24,
+        "dB4_0_coeff": -1199,
+        "dB4_minus_B5_coeff": -1200,
+        "expected_formula_coeff": -1200
+      },
+      {
+        "B5_0_coeff": 1,
+        "J": 26,
+        "dB4_0_coeff": -1403,
+        "dB4_minus_B5_coeff": -1404,
+        "expected_formula_coeff": -1404
+      },
+      {
+        "B5_0_coeff": 1,
+        "J": 28,
+        "dB4_0_coeff": -1623,
+        "dB4_minus_B5_coeff": -1624,
+        "expected_formula_coeff": -1624
+      },
+      {
+        "B5_0_coeff": 1,
+        "J": 30,
+        "dB4_0_coeff": -1859,
+        "dB4_minus_B5_coeff": -1860,
+        "expected_formula_coeff": -1860
+      }
+    ],
+    "pp_spins_checked": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30
+    ],
+    "source_equations": [
+      "Eq. (2.33) k=4",
+      "Eq. (2.35a) k=5",
+      "Eq. (A.3)"
+    ],
+    "verified": true
+  },
   "improved_F_g4_J2_m1_pp_exact": "272603/360360",
   "improved_F_g4_J2_m1_pp_float": 0.7564740814740815,
   "integral_F_g4_J2_m1_pp_exact": "993323/360360",
@@ -120,5 +521,37 @@
   "literal_F_g4_J2_m1_pp_exact": "-87757/360360",
   "literal_F_g4_J2_m1_pp_float": -0.24352591852591854,
   "stage": "S2",
-  "status": "COMPLETED"
+  "status": "COMPLETED",
+  "strict_interior_m_gt_1_witness": {
+    "J": 2,
+    "b5_subtracted_repaired_exact": "178863241/227500000",
+    "b5_subtracted_repaired_float": 0.7862120483516484,
+    "kernel_integral_exact": "651565471/227500000",
+    "literal_at_sigma_963_1000_exact": "17100252571/5005000000000",
+    "literal_at_sigma_964_1000_exact": "-5938727521/1407656250000",
+    "literal_eq33b_exact": "-83759563/455000000",
+    "literal_eq33b_upper_bound": {
+      "dyadic": {
+        "exp": -100,
+        "man": "-233357934751218010842011882248"
+      },
+      "float_outward": -0.18408695164835162
+    },
+    "m_sq_over_M_sq_exact": "100/99",
+    "rational_mass_companion": {
+      "b5_subtracted_repaired_exact": "7065707888630/8607772310319",
+      "literal_eq33b_exact": "-105363503248370/869385003342219",
+      "m_over_M_exact": "101/100",
+      "sigma_exact": "10000/10201"
+    },
+    "sector": "++",
+    "sigma_exact": "99/100",
+    "sign_crossing_sigma_bracket": [
+      "963/1000",
+      "241/250"
+    ],
+    "strictly_interior_m_gt_M": true,
+    "threshold_scope_note": "Narrow near-threshold failure at J=2, ++ only: literal Eq. (3.3b) is negative on sigma in (sigma_0, 1] with sigma_0 in (963/1000, 964/1000) (i.e. m/M in [1, ~1.0188)), and positive for sigma <= 963/1000; it is a threshold effect, not a bulk failure.",
+    "witness_id": "W4_literal_eq33b_strict_interior_sigma_99_100_J2_pp"
+  }
 }

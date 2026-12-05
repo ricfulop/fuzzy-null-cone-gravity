@@ -1,11 +1,11 @@
 {
-  "axiom_free_theorems": 7,
+  "axiom_free_theorems": 8,
   "compiler_warnings": 0,
   "imports": [
     "Init"
   ],
   "lean_file": "lean/Wave25A2d.lean",
-  "lean_file_sha256": "bf82561ec684aeeccdd15cc07b28b9a316fdb37775300dcca67f46b18d9885ce",
+  "lean_file_sha256": "30c131b697853316a3d7e0fc827f74193d3ddf32454c46137884a468465ffbb3",
   "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "mutation_results": [
     {
@@ -47,10 +47,30 @@
       "killed": true,
       "name": "M8_asymptotic_A2_wrong",
       "returncode": 1
+    },
+    {
+      "killed": true,
+      "name": "M9_heavy_density_pp_wrong_sign",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "name": "M10_heavy_density_pm_wrong_const",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "name": "M11_interior_m_gt_1_sign_flip",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "name": "M12_eq313_counterexample_wrong_sum",
+      "returncode": 1
     }
   ],
-  "mutations_killed": 8,
-  "mutations_tested": 8,
+  "mutations_killed": 12,
+  "mutations_tested": 12,
   "stage": "S1",
   "status": "COMPLETED",
   "theorem_axioms": {
@@ -99,9 +119,19 @@
     "thm19_F_g3_and_F_g4_asymptotic_A2_exact": [],
     "thm20_outward_dyadic_floor_transitivity": [
       "propext"
+    ],
+    "thm21_heavy_density_dB4_minus_B5_pp_exact": [
+      "propext"
+    ],
+    "thm22_heavy_density_dB4_minus_B5_pm_exact": [
+      "propext"
+    ],
+    "thm23_literal_eq33b_strict_interior_m_gt_1_negative": [],
+    "thm24_eq313_literal_g5_counterexample_vs_b5_cancellation": [
+      "propext"
     ]
   },
-  "theorems_proved": 20,
+  "theorems_proved": 24,
   "used_axioms": [
     "propext"
   ],

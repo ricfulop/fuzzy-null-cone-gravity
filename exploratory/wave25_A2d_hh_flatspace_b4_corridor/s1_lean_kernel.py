@@ -27,6 +27,10 @@ MUTATIONS: list[tuple[str, str, str]] = [
     ("M6_amgm_constant_inflate", "8 * A2 * c4 * m4 * b5 ≤", "9 * A2 * c4 * m4 * b5 ≤"),
     ("M7_pm_sector_J_ge_4_false", "(hJ : 5 ≤ J)", "(hJ : 4 ≤ J)"),
     ("M8_asymptotic_A2_wrong", "-2 * (-15 : Int) = 30", "-2 * (-15 : Int) = 31"),
+    ("M9_heavy_density_pp_wrong_sign", "dB4_coeff - B5_coeff = -(2 * (J * (J + 1)))", "dB4_coeff + B5_coeff = -(2 * (J * (J + 1)))"),
+    ("M10_heavy_density_pm_wrong_const", "-(2 * (J * (J + 1) - 21))", "-(2 * (J * (J + 1) - 20))"),
+    ("M11_interior_m_gt_1_sign_flip", "lit_num < 0 ∧", "0 < lit_num ∧"),
+    ("M12_eq313_counterexample_wrong_sum", "f_0_neg_s_coeff + f_0_pos_s_coeff = 0", "f_0_neg_s_coeff + f_0_pos_s_coeff = 2 * g5"),
 ]
 
 

@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-from strict_json import load_json_strict, write_json_strict
+from strict_json import load_json_strict, outward_float_from_fraction, write_json_strict
 
 OUT_JSON = HERE / "results" / "stage_S2_erratum_matter.json"
 
@@ -96,6 +96,241 @@ def _jacobi_08_poly_u(n: int) -> list[Q]:
 
 def _qstr(q: Q) -> str:
     return f"{q.numerator}/{q.denominator}"
+
+
+def _exact_heavy_density_dB4_minus_B5_table() -> dict[str, Any]:
+    """Exact derivation of the heavy-side density identity
+      m^4 * [d_{p^2} B_4^{(1)}(0) - B_5^{(1)}(0)]
+    directly from 2201.06602 Eqs. (2.33) (k=4), (2.35a) (k=5), and (A.3),
+    computing [u^1]((2 - u)/(1 - u) * d_tilde^J(1 - 2u)) - B5_coeff(0)
+    directly from the exact Legendre/Jacobi polynomials P_J(1-2u) and P_{J-4}^{(0,8)}(1-2u).
+    """
+    pp_rows: list[dict[str, Any]] = []
+    for J in range(0, 31, 2):
+        poly_u = _legendre_poly_u(J)
+        c0 = poly_u[0]
+        c1 = poly_u[1] if len(poly_u) > 1 else Q(0)
+        # (2 - u)/(1 - u) = 2 + u + O(u^2), so [u^1]((2+u)*(c0 + c1*u)) = 2*c1 + c0
+        dB4_coeff = 2 * c1 + c0
+        B5_coeff = c0  # Eq. (2.35a) ++ sign is +1, evaluated at u=0
+        diff = dB4_coeff - B5_coeff
+        expected = Q(-2 * J * (J + 1), 1)
+        assert c0 == Q(1)
+        assert diff == expected, f"++ heavy density mismatch at J={J}: {diff} != {expected}"
+        pp_rows.append({
+            "J": J,
+            "dB4_0_coeff": int(dB4_coeff),
+            "B5_0_coeff": int(B5_coeff),
+            "dB4_minus_B5_coeff": int(diff),
+            "expected_formula_coeff": int(expected),
+        })
+
+    pm_rows: list[dict[str, Any]] = []
+    for J in range(4, 31):
+        poly_u = _jacobi_08_poly_u(J - 4)
+        c0 = poly_u[0]
+        c1 = poly_u[1] if len(poly_u) > 1 else Q(0)
+        dB4_coeff = 2 * c1 + c0
+        B5_coeff = -c0  # Eq. (2.35a) +- sign is -1, evaluated at u=0
+        diff = dB4_coeff - B5_coeff
+        expected = Q(-2 * (J * (J + 1) - 21), 1)
+        assert c0 == Q(1)
+        assert diff == expected, f"+- heavy density mismatch at J={J}: {diff} != {expected}"
+        pm_rows.append({
+            "J": J,
+            "dB4_0_coeff": int(dB4_coeff),
+            "B5_0_coeff": int(B5_coeff),
+            "dB4_minus_B5_coeff": int(diff),
+            "expected_formula_coeff": int(expected),
+        })
+
+    return {
+        "verified": True,
+        "source_equations": ["Eq. (2.33) k=4", "Eq. (2.35a) k=5", "Eq. (A.3)"],
+        "pp_formula": "-2 * J * (J + 1) * sigma^3",
+        "pm_formula": "-2 * (J * (J + 1) - 21) * sigma^3",
+        "pp_spins_checked": [r["J"] for r in pp_rows],
+        "pm_spins_checked": [r["J"] for r in pm_rows],
+        "pp_rows": pp_rows,
+        "pm_rows": pm_rows,
+    }
+
+
+def _exact_b5_light_matter_vanishes() -> dict[str, Any]:
+    """Exact Cauchy-residue verification that B_5^{(1)}(0)|_matter == 0 identically
+    for both spin-0 and spin-2 light matter exchanges (2201.06602 Eq. B.1 & Eq. 2.26b).
+
+    At u = -p^2 = 0 (t = -s):
+      B_5^{(1)}(0) = oint ds/(4*pi*i) * (1/s^2) * [-f(s, 0) + f(-s, 0)].
+    For scalar exchange f_0(s, 0) = 1/(m_l^2 + s):
+      -f_0(s, 0) + f_0(-s, 0) = -1/(m_l^2 + s) + 1/(m_l^2 - s) = 2*s / (m_l^4 - s^2).
+      Integrand I_0(s) = 2 / (s * (m_l^4 - s^2)).
+      Finite poles inside |s| < M^2: s = 0 (Res = 2/m_l^4), s = +m_l^2 (Res = -1/m_l^4), s = -m_l^2 (Res = -1/m_l^4).
+      Sum of residues = (2 - 1 - 1)/m_l^4 = 0 identically!
+    For spin-2 exchange (Eq. B.1) at u = 0:
+      1 - 6*s*u/m_l^4 = 1 identically on u = 0, so f_2(s, 0) = 1/(m_l^2 + s) = f_0(s, 0),
+      giving the identical exact cancellation (2 - 1 - 1)/m_l^4 = 0!
+    """
+    test_m2 = [Q(1, 4), Q(1, 2), Q(3, 4), Q(1, 1)]
+    checks: list[dict[str, Any]] = []
+    for m2 in test_m2:
+        # Exact partial-fraction residues of 2 / (s * (m2^2 - s^2))
+        res_0 = Q(2, 1) / (m2 * m2)
+        res_plus = Q(-1, 1) / (m2 * m2)
+        res_minus = Q(-1, 1) / (m2 * m2)
+        # Verify partial fraction identity at 3 distinct rational points s = m2/3, m2/2, 2*m2/3
+        for s_pt in (m2 / 3, m2 / 2, (2 * m2) / 3):
+            lhs = (Q(-1, 1) / (m2 + s_pt) + Q(1, 1) / (m2 - s_pt)) / (s_pt * s_pt)
+            rhs = res_0 / s_pt + res_plus / (s_pt - m2) + res_minus / (s_pt + m2)
+            assert lhs == rhs
+        total_res = (res_0 + res_plus + res_minus) / 2
+        assert total_res == Q(0)
+        checks.append({
+            "m_l_sq_exact": _qstr(m2),
+            "scalar_B5_0_exact": _qstr(total_res),
+            "spin2_B5_0_exact": _qstr(total_res),
+        })
+    return {
+        "verified": True,
+        "source_equations": ["Eq. (2.26b) k=5", "Eq. (B.1)"],
+        "note": "At u = 0, 1 - 6*s*u/m_l^4 = 1 so spin-2 and spin-0 light exchanges share the exact integrand 2/(s*(m_l^4 - s^2)), whose finite-pole residues (2 - 1 - 1)/m_l^4 cancel identically to 0.",
+        "rational_mass_checks": checks,
+    }
+
+
+def _exact_eq313_counterexample_vs_b5() -> dict[str, Any]:
+    """Exact verification of the contact-term counterexample f(s, u) = g5 * t = -g5 * (s + u)
+    for literal printed Eq. (3.13) vs exact Section 2.4 Eq. (2.26b) B_5^{(1)}(0).
+    """
+    # Take unit test coupling g5 = 1: f(s, u) = -(s + u)
+    # At (s=0, u=-s_var): f(0, -s_var) = +1 * s_var -> linear coeff +1
+    # At (s=0, u=+s_var): f(0, +s_var) = -1 * s_var -> linear coeff -1
+    f_0_neg = Q(1, 1)
+    f_0_pos = Q(-1, 1)
+    # Printed Eq. (3.13) O(p^2) contour correction: (p^2/s^2) * [f(0, -s) + f(0, +s)]
+    eq313_res_half = (f_0_neg + f_0_pos) / 2
+    # Exact Section 2.4 Eq. (2.26b) B_5^{(1)}(0): (1/s^2) * [-f(s, 0) + f(-s, 0)] = (1/s^2) * [f(0, -s) - f(0, +s)]
+    b5_0_res_half = (f_0_neg - f_0_pos) / 2
+    assert eq313_res_half == Q(0, 1)
+    assert b5_0_res_half == Q(1, 1)
+    # Low-energy d_{p^2} B_4^{(1)}(0) gives g5 = +1; subtracting B_5^{(1)}(0) cancels g5 identically!
+    dB4_g5_coeff = Q(1, 1)
+    net_after_eq313 = dB4_g5_coeff - eq313_res_half
+    net_after_b5 = dB4_g5_coeff - b5_0_res_half
+    assert net_after_eq313 == Q(1, 1)
+    assert net_after_b5 == Q(0, 1)
+    return {
+        "verified": True,
+        "test_amplitude": "f(s, u) = g5 * t = -g5 * (s + u)",
+        "literal_eq313_O_p2_g5_subtraction_exact": _qstr(eq313_res_half),
+        "literal_eq313_remaining_g5_exact": _qstr(net_after_eq313),
+        "exact_eq226b_B5_0_g5_subtraction_exact": _qstr(b5_0_res_half),
+        "exact_dB4_minus_B5_remaining_g5_exact": _qstr(net_after_b5),
+        "conclusion": (
+            "Printed Eq. (3.13) sums f(0,-s) + f(0,+s) = 0 on f(s,u) = g5*t and therefore does NOT cancel g5. "
+            "A2d instead uses the exact unmodified Section 2.4 linear combination d_{p^2} B_4^{(1)}(0) - B_5^{(1)}(0) "
+            "from Eqs. (2.26a)-(2.26b), which cancels g5 identically on the low-energy side, vanishes on light matter, "
+            "and yields the exact heavy densities -2*J*(J+1)*sigma^3 (++) and -2*(J*(J+1)-21)*sigma^3 (+-)."
+        ),
+    }
+
+
+def _exact_strict_interior_m_gt_1_witness(psi2_g4: list[Q], psi3_g4: list[Q]) -> dict[str, Any]:
+    """Exact strict interior m > M witnesses proving literal printed Eq. (3.3b)
+    violates positivity inside the claimed m > M interior (a narrow threshold region
+    around m/M in (1, ~1.0188), J=2 ++ only, not a bulk failure):
+      - Primary witness: sigma = 99/100 < 1 (m/M = sqrt(100/99) > 1), J = 2, ++:
+        kernel integral = 651565471/227500000,
+        literal Eq. (3.3b) = -83759563/455000000 < 0,
+        B_5-subtracted (d_{p^2}[B_4(x) - x B_5(0)]|_{x=0}) = +178863241/227500000 > 0.
+      - Rational-mass companion: m/M = 101/100 > 1 (sigma = 10000/10201 < 1), J = 2, ++:
+        literal Eq. (3.3b) = -105363503248370/869385003342219 < 0,
+        B_5-subtracted = +7065707888630/8607772310319 > 0.
+    """
+    # Exact polynomial in sigma = 1/m^2 for J=2, ++:
+    # P_2(1 - 2*sig*p^2) = 1 - 6*sig*p^2 + 6*sig^2*p^4
+    def _mom(poly: list[Q], k: int) -> Q:
+        return sum((c / Q(i + k + 1) for i, c in enumerate(poly)), Q(0))
+
+    c_int = [Q(0)] * 4
+    for r, cr in enumerate([Q(1), Q(-6), Q(6)]):
+        c_int[r] += cr * 2 * _mom(psi2_g4, 2 * r)
+        c_int[r + 1] += cr * (-_mom(psi2_g4, 2 * r + 2) + _mom(psi3_g4, 2 * r))
+    # Literal Eq. (3.3b): -7*(2*sig^2) - (-11*sig^3) = -14*sig^2 + 11*sig^3
+    c_lit = list(c_int)
+    c_lit[2] -= Q(14)
+    c_lit[3] += Q(11)
+    # Explicit B_5-subtracted derivative d_{p^2}[B_4(x) - x B_5(0)]|_{x=0}: -14*sig^2 + 12*sig^3
+    c_rep = list(c_int)
+    c_rep[2] -= Q(14)
+    c_rep[3] += Q(12)
+
+    # Primary strict interior witness: sigma = 99/100 < 1 (m/M = sqrt(100/99) > 1)
+    sig99 = Q(99, 100)
+    int99 = _poly_eval(c_int, sig99)
+    lit99 = _poly_eval(c_lit, sig99)
+    rep99 = _poly_eval(c_rep, sig99)
+    assert Q(0) < sig99 < Q(1)
+    assert int99 == Q(651565471, 227500000)
+    assert lit99 == Q(-83759563, 455000000) and lit99 < Q(0)
+    assert rep99 == Q(178863241, 227500000) and rep99 > Q(0)
+    assert rep99 - lit99 == sig99 ** 3
+
+    # Outward-upward 100-bit dyadic upper bound strictly < 0 for sigma = 99/100
+    exp = -100
+    scale = 1 << 100
+    man_up99 = -((-lit99.numerator * scale) // lit99.denominator)
+    ub99_q = Q(man_up99, scale)
+    assert ub99_q >= lit99 and ub99_q < Q(0)
+    ub99_export = {
+        "dyadic": {"man": str(man_up99), "exp": exp},
+        "float_outward": outward_float_from_fraction(ub99_q, "up"),
+    }
+
+    # Rational-mass companion: m/M = 101/100 > 1 (sigma = 10000/10201 < 1)
+    m_in = Q(101, 100)
+    sig_in = Q(1, 1) / (m_in * m_in)
+    lit_in = _poly_eval(c_lit, sig_in)
+    rep_in = _poly_eval(c_rep, sig_in)
+    assert m_in > Q(1, 1) and sig_in < Q(1, 1)
+    assert lit_in == Q(-105363503248370, 869385003342219) and lit_in < Q(0)
+    assert rep_in == Q(7065707888630, 8607772310319) and rep_in > Q(0)
+    assert rep_in - lit_in == sig_in ** 3
+
+    # Sign-crossing bracket check at sigma = 963/1000 (m/M ~ 1.0190 > 1, where literal > 0)
+    sig_lo = Q(963, 1000)
+    sig_hi_neg = Q(964, 1000)
+    lit_lo = _poly_eval(c_lit, sig_lo)
+    lit_hi_neg = _poly_eval(c_lit, sig_hi_neg)
+    assert lit_lo > Q(0) and lit_hi_neg < Q(0)
+
+    return {
+        "witness_id": "W4_literal_eq33b_strict_interior_sigma_99_100_J2_pp",
+        "sector": "++",
+        "J": 2,
+        "sigma_exact": _qstr(sig99),
+        "m_sq_over_M_sq_exact": _qstr(Q(1, 1) / sig99),
+        "strictly_interior_m_gt_M": True,
+        "kernel_integral_exact": _qstr(int99),
+        "literal_eq33b_exact": _qstr(lit99),
+        "literal_eq33b_upper_bound": ub99_export,
+        "b5_subtracted_repaired_exact": _qstr(rep99),
+        "b5_subtracted_repaired_float": float(rep99),
+        "rational_mass_companion": {
+            "m_over_M_exact": _qstr(m_in),
+            "sigma_exact": _qstr(sig_in),
+            "literal_eq33b_exact": _qstr(lit_in),
+            "b5_subtracted_repaired_exact": _qstr(rep_in),
+        },
+        "threshold_scope_note": (
+            "Narrow near-threshold failure at J=2, ++ only: literal Eq. (3.3b) is negative on "
+            "sigma in (sigma_0, 1] with sigma_0 in (963/1000, 964/1000) (i.e. m/M in [1, ~1.0188)), "
+            "and positive for sigma <= 963/1000; it is a threshold effect, not a bulk failure."
+        ),
+        "sign_crossing_sigma_bracket": [_qstr(sig_lo), _qstr(sig_hi_neg)],
+        "literal_at_sigma_963_1000_exact": _qstr(lit_lo),
+        "literal_at_sigma_964_1000_exact": _qstr(lit_hi_neg),
+    }
 
 
 def run_s2(*, write: bool = True) -> dict[str, Any]:
@@ -192,6 +427,11 @@ def run_s2(*, write: bool = True) -> dict[str, Any]:
         assert lhs == rhs, f"9-term Jacobi identity mismatch at J={J}"
         jacobi_checked_J.append(J)
 
+    heavy_density = _exact_heavy_density_dB4_minus_B5_table()
+    b5_matter = _exact_b5_light_matter_vanishes()
+    eq313_ce = _exact_eq313_counterexample_vs_b5()
+    interior_m_gt_1 = _exact_strict_interior_m_gt_1_witness(psi2_g4, psi3_g4)
+
     out: dict[str, Any] = {
         "stage": "S2",
         "status": "COMPLETED",
@@ -201,6 +441,10 @@ def run_s2(*, write: bool = True) -> dict[str, Any]:
         "improved_F_g4_J2_m1_pp_float": float(imp_val),
         "integral_F_g4_J2_m1_pp_exact": _qstr(I_g4_J2),
         "g5_cancellation_exact": True,
+        "heavy_density_identity_exact": heavy_density,
+        "b5_light_matter_vanishes_exact": b5_matter,
+        "eq313_literal_g5_counterexample": eq313_ce,
+        "strict_interior_m_gt_1_witness": interior_m_gt_1,
         "eq39_6of6_exact": eq39_ok,
         "F_g3_matter_positive_on_unit_interval": f_details["F_g3_imp"]["matter_positive_on_unit_interval"],
         "F_g4_matter_positive_on_unit_interval": f_details["F_g4_imp"]["matter_positive_on_unit_interval"],
