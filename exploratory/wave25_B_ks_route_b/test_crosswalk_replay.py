@@ -1,4 +1,4 @@
-"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948, #1955, #1961 and #1980; decisions D29 and D30).
+"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948, #1955, #1961, #1980, #2029, #2045, #2151 and #2186; decisions D29 to D33).
 
 The replay pins the export byte for byte and checks its fan-level claims against the lane's own inputs. Each mutation
 below changes one thing in a copy of the export, and the replay must then report a failure on the named check.
@@ -39,12 +39,12 @@ def test_export_bytes_are_the_pinned_bytes():
 def test_replay_passes_every_check_on_the_pinned_inputs():
     results = cw.replay()
     assert _failed(results) == []
-    assert len(results) == 34
+    assert len(results) == 39
 
 
 def test_main_reports_pass_and_returns_zero(capsys):
     assert cw.main() == 0
-    assert "crosswalk replay: PASS | checks 34/34" in capsys.readouterr().out
+    assert "crosswalk replay: PASS | checks 39/39" in capsys.readouterr().out
 
 
 def test_mutation_dropping_a_target_cone_breaks_the_count_and_the_pseudomanifold():
@@ -226,3 +226,53 @@ def test_identity_is_refused_by_the_monomial_count(monkeypatch):
     monkeypatch.setattr(cw, "EXCHANGE", cw.IDENTITY4)
     failed = _failed(cw.replay_objects(*_objects()))
     assert any("fixes 18 of the 100 monomials" in name for name in failed)
+
+
+def test_the_odd_family_checks_pass_on_the_pinned_inputs_by_name():
+    passed = {name: ok for name, ok, _ in cw.replay()}
+    for name in (
+        "the target wall {v0, v3} is a smooth cone: a 2 x 2 minor of its two rays is +-1",
+        "the exchanged monomials have total normal degree at least 2 on each of the 7 target strata, so no odd section has a first-order term there",
+        "on the target wall the exchanged monomials have smallest normal degree 2, with 4 at exponents (1, 1) and 2 at (2, 0)",
+        "on the source strata the exchanged monomials have smallest normal degrees 1, 3 and 1",
+        "the even surviving monomial (1, -1, -1, -1) has normal degree 0 on each exceptional stratum",
+    ):
+        assert passed[name] is True, name
+
+
+def test_shifting_every_exchanged_degree_down_by_one_breaks_the_odd_family_checks(monkeypatch):
+    original = cw._normal_degree
+    T = cw._ints(cw.EXCHANGE)
+
+    def shifted(w, rays):
+        return original(w, rays) - (1 if cw._dual_action(T, w) != w else 0)
+
+    monkeypatch.setattr(cw, "_normal_degree", shifted)
+    failed = _failed(cw.replay_objects(*_objects()))
+    assert any("at least 2 on each of the 7 target strata" in name for name in failed)
+    assert any("on the target wall the exchanged monomials have smallest normal degree 2" in name for name in failed)
+    assert any("on the source strata the exchanged monomials" in name for name in failed)
+    assert not any("the even surviving monomial" in name for name in failed)
+
+
+def test_identity_is_refused_by_the_odd_family_checks(monkeypatch):
+    monkeypatch.setattr(cw, "EXCHANGE", cw.IDENTITY4)
+    failed = _failed(cw.replay_objects(*_objects()))
+    assert any("at least 2 on each of the 7 target strata" in name for name in failed)
+    assert any("on the target wall the exchanged monomials" in name for name in failed)
+    assert any("on the source strata the exchanged monomials" in name for name in failed)
+
+
+def test_normal_degree_is_the_sum_of_one_plus_the_pairings():
+    v0, _, _, v3, _ = cw.CIRCUIT_RAYS
+    edge = (v0, v3)
+    assert cw._normal_degree((1, -1, -1, -1), edge) == 0
+    assert cw._normal_degree((0, 0, 0, 0), edge) == 2
+    assert cw._normal_degree((1, -1, -1, -1), cw.CIRCUIT_RAYS) == 0
+    assert cw._lowest_degree([], edge) is None
+
+
+def test_unimodular_pair_accepts_the_target_wall_and_refuses_a_doubled_pair():
+    v0, _, _, v3, _ = cw.CIRCUIT_RAYS
+    assert cw._unimodular_pair(v0, v3)
+    assert not cw._unimodular_pair((2, 0, 0, 0), (0, 2, 0, 0))

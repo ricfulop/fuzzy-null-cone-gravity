@@ -1,4 +1,4 @@
-"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948 and #1955; decisions D29 and D30).
+"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948 and #1955; decisions D29 to D33).
 
 Voxel's export, schema wave25-dual-mirror-fan-crosswalk/v1 from B6b commit fcc57db5, is pinned here byte for byte as
 inputs/voxel_ks74_4_04_dual_mirror_fan_crosswalk.json (sha256 832e4be6...5ddd). The replay checks its fan-level claims
@@ -24,10 +24,18 @@ det T = -1, and maps the 16 target cones and the 15 mapped source cones (U T U^-
 exceptional strata and fixes the unique monomial, as its dual action on the anticanonical lattice requires. On the 100 monomials it fixes 18 and exchanges the other 82
 in 41 pairs (board #2151; D32).
 
+Odd family (board #2186; D33): odd sections are supported on the exchanged monomials, the 82 that T moves. The total
+normal degree of a monomial along a stratum, the sum over its rays of 1 + <w, v>, is the order to which a section with
+that monomial vanishes along the stratum's orbit. On the target wall {v0, v3} the smallest such degree is 2, reached by
+4 monomials at exponents (1, 1) and 2 at (2, 0), with exponents ordered (v0, v3). Every target stratum has smallest
+degree at least 2, the source strata have 1, 3 and 1, and the wall cone is smooth (a 2 x 2 minor of its rays is -1).
+The consequences for singularity and smoothness of the hypersurface follow from these orders by standard multiplicity
+facts, which are cited, not re-derived.
+
 Not replayed: voxel's chamber-level claims (board #1953: Mori chambers), photon's GV continuation across the wall
-(board #1975), period and flux transport (boards #1991, #1996 and #2009), and the flux-box and primal R11 and R13 claims
-of board #2029. Those rest on B6b's toric and GLSM code and on the primal fan, which this lane does not pin, so they
-stay peer-reported.
+(board #1975), the flop-freeness and Kahler-cone conclusion drawn from it (board #1980), period and flux transport
+(boards #1991, #1996 and #2009), and the flux-box and primal R11 and R13 claims of board #2029. Those rest on B6b's toric
+and GLSM code and on the primal fan, which this lane does not pin, so they stay peer-reported.
 """
 
 from __future__ import annotations
@@ -36,6 +44,7 @@ import hashlib
 import itertools
 import math
 import sys
+from collections import Counter
 from fractions import Fraction
 from pathlib import Path
 
@@ -176,6 +185,24 @@ def _strata(cones, wall):
     return out
 
 
+def _normal_degree(w, rays):
+    """Total normal degree of the monomial w along the stratum with these rays: the sum over the rays of 1 + <w, v>.
+
+    Each term is at least 0 on the anticanonical polytope, and the sum is the order to which a section with monomial w
+    vanishes along the orbit of the stratum."""
+    return sum(1 + _dot(w, v) for v in rays)
+
+
+def _lowest_degree(monomials, rays):
+    """The smallest total normal degree of the monomials along a stratum; None when there are no monomials."""
+    return min((_normal_degree(w, rays) for w in monomials), default=None)
+
+
+def _unimodular_pair(a, b):
+    """True when a 2 x 2 minor of the rows a and b is +-1, so the cone they span is smooth."""
+    return any(abs(a[i] * b[j] - a[j] * b[i]) == 1 for i, j in itertools.combinations(range(4), 2))
+
+
 def replay_objects(export, bridge, handoff):
     """Run the fan-level checks on parsed objects; returns (name, passed, detail) triples."""
     results = []
@@ -303,6 +330,27 @@ def replay_objects(export, bridge, handoff):
           and all(_dual_action(T, image) == w for w, image in zip(points, images))
           and fixed == 18 and len(points) - fixed == 82,
           (fixed, (len(points) - fixed) // 2))
+
+    # Odd family (board #2186; D33). Odd sections are supported on the exchanged monomials, the ones that T moves.
+    exchanged = [w for w, image in zip(points, images) if image != w]
+    edge = (CIRCUIT_RAYS[0], CIRCUIT_RAYS[3])
+    check("the target wall {v0, v3} is a smooth cone: a 2 x 2 minor of its two rays is +-1",
+          wall_tgt == frozenset(edge) and _unimodular_pair(*edge))
+    target_orders = [_lowest_degree(exchanged, tau) for tau in strata_tgt]
+    check("the exchanged monomials have total normal degree at least 2 on each of the 7 target strata, so no odd section has a first-order term there",
+          bool(exchanged) and len(target_orders) == 7 and all(o is not None and o >= 2 for o in target_orders),
+          target_orders)
+    edge_low = _lowest_degree(exchanged, wall_tgt)
+    at_two = [w for w in exchanged if _normal_degree(w, wall_tgt) == 2]
+    pattern = Counter((1 + _dot(w, edge[0]), 1 + _dot(w, edge[1])) for w in at_two)
+    check("on the target wall the exchanged monomials have smallest normal degree 2, with 4 at exponents (1, 1) and 2 at (2, 0)",
+          edge_low == 2 and dict(pattern) == {(1, 1): 4, (2, 0): 2}, (edge_low, dict(pattern)))
+    source_orders = [_lowest_degree(exchanged, tau) for tau in strata_src]
+    check("on the source strata the exchanged monomials have smallest normal degrees 1, 3 and 1",
+          bool(exchanged) and None not in source_orders and sorted(source_orders) == [1, 1, 3], source_orders)
+    even_degrees = [_normal_degree(STRATUM_MONOMIAL, tau) for tau in exceptional]
+    check("the even surviving monomial (1, -1, -1, -1) has normal degree 0 on each exceptional stratum",
+          bool(exceptional) and all(d == 0 for d in even_degrees), even_degrees)
     return results
 
 
