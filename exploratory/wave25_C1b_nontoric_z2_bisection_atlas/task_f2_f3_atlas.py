@@ -646,7 +646,7 @@ def _package_candidate(
         codes.append("NO_HYPERCHARGE_MINUS2_CLASS")
     if not ev["gram_posdef"]:
         codes.append("GRAM_NOT_POSDEF")
-    if not ev["chiral_system_solvable"]:
+    if not ev["chiral_system_solvable"] or ev["chi_5bar_m_at_sol"] != "3":
         codes.append("CHIRAL_SYSTEM_INSOLUBLE")
     if not ev["all_c2_vertical_even"]:
         codes.append("WITTEN_SHIFTED_QUANTIZATION_FAIL")

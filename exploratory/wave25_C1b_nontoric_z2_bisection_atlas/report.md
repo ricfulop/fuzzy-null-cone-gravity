@@ -2,7 +2,7 @@
 
 - **Lane ID:** `wave25_C1b_nontoric_z2_bisection_atlas`
 - **Branch:** `research/wave25-C1b-nontoric-z2-bisection-atlas` (off `origin/main` `37e2de51df4232ac5de1b33b1e43e86c6a74e3d4`)
-- **Frozen Gate Custody:** `D00` (`9575bb7c1707b84e15a8869b02d75e7c6741c436`, 0-byte unchanged) + Acyclic Amendment 01 (`D02`, `1bcb6c798a79190ccdf32705ef11b75f85682578`, `C1B-AMEND-01`)
+- **Frozen Gate Custody:** `D00` (`9575bb7c1707b84e15a8869b02d75e7c6741c436`, 0-byte unchanged) + Acyclic Amendment 01 (`D02`, `1bcb6c798a79190ccdf32705ef11b75f85682578`, `C1B-AMEND-01`, 0-byte unchanged) + Acyclic Amendment 02 (`D05`, `C1B-AMEND-02`, closing `@helix #9385` `m3`/`n1`/`n2`)
 - **Final Guarded Verdict:** **`C1B_OBSTRUCTED_SCOPED`** (`0 / 615` base-locus-clean; `0 / 615` full escapes; `0 / 144` integral $n_{D3}$)
 - **Scope Locks:** `link3_full_pass_claimed = false`, `link4_day0_pass_claimed = false`, `gate_5_credit = "OPEN"`, `moduli_stabilization_claimed = false`, `remote_spend_usd = 0`, `tracked_runs_launched = 0`
 
@@ -41,7 +41,7 @@ From the clean-room 6D toric ambient resolution in `tau41_universal.py` (`10` ra
 $$\pi_*(c_2(Y_4)) = 12\bar K_B,$$
 $$\chi(Y_4) = 12\bar K_B c_2(B) + 144\bar K_B^3 - 144\bar K_B^2 B_2 + 72\bar K_B B_2^2 - 264\bar K_B^2 S + 162\bar K_B S^2 - 30 S^3 + 156\bar K_B S B_2 - 30 S^2 B_2 - 60 S B_2^2.$$
 
-- **Universal Mod-24 Quarter-Integer Theorem:** Whenever $S\cdot B_2 = 0$, $\bar K_B\cdot c_2(B) = 24$, $S^3 = 1$, and $\bar K_B S^2 = 2k$ (always even by Riemann–Roch on $S$), $\chi(Y_4) \equiv 6(2k-1) \pmod{24}$, so $\chi(Y_4)/24 \equiv \pm\frac{1}{4}\pmod{1}$ is never an integer.
+- **Universal Mod-24 Quarter-Integer Theorem:** Whenever $S\cdot B_2 = 0$, $\bar K_B\cdot c_2(B) = 24\chi(\mathcal{O}_B) = 24$ (holding for every rationally connected smooth 3-fold base with $\chi(\mathcal{O}_B) = 1$, per `@helix #9334`; general non-rationally-connected 3-folds carry $24\chi(\mathcal{O}_B)$), $S^3 = 1$, and $\bar K_B S^2 = 2k$ (always even by Riemann–Roch on $S$), $\chi(Y_4) \equiv 6(2k-1) \pmod{24}$, so $\chi(Y_4)/24 \equiv \pm\frac{1}{4}\pmod{1}$ is never an integer.
 - **Exact `B1` Benchmark Replay (`A_m2_d3_g0_a1`, zero residual vs `XC1-P4/P5` `dffb2de0`):** $\bar K_B^3 = 38$, $\chi(Y_4) = 3294$ ($\chi/24 = 549/4$), $S=0$ control $\chi(X_4) = 4176$, `vertical_transversal_rank = 2`, Sylvester minors $[26/5, 568/25, 20214/125]$, $\det K_3 = 20214/125$, $G_{\rm alg}^2 = 2340/1123$, $n_{D3} = 611847/4492$, `0/36` odd vertical $c_2(Y_4)$ pairings, $n_{E_6}=6, n_{SO(12)}=10, n_{SU(7)}=64$.
 - **Exact $h^{1,1}(B)=1$ No-Go:** Effective $c_4 = 2(B_2 - S)$ requires $b \ge s \ge 1$, forcing $S\cdot\bar K_B\cdot B_2 = s r b H^3 \ge r H^3 \ge 1 > 0$ (lower bounds `4, 6, 6, 8, 10` on $\mathbb{P}^3, Q_3, V_3, V_4, V_5$), contradicting $\tau_{4,1}$ flatness on all five Picard-rank-1 Fano 3-folds.
 
@@ -83,8 +83,10 @@ $$\chi(Y_4) = 12\bar K_B c_2(B) + 144\bar K_B^3 - 144\bar K_B^2 B_2 + 72\bar K_B
 - **Zero-Import Pure-Stdlib Cross-Check (`crosscheck_zero_import.py`):**
   - AST-audited to import only Python stdlib (`__future__, ast, fractions, hashlib, json, math, pathlib, sys`).
   - Independently recomputed all `144/144` admissible bases from closed-form intersection formulas: `max_chi_y4_residual = 0`, `max_kbar_cubed_residual = 0`, `max_n_d3_residual = "0"`, `144/144` exact mod-24 quarter-integer $\chi(Y_4)/24$, all 5 primes `{1123, 811, 499, 37, 157}` and all 7 tower splits confirmed (`results/f4_zero_import_crosscheck.json`).
-- **Deterministic Reproduction & Exhaustive Leaf-Tamper Check (`reproduce.py --check`, `test_c1b_final.py`):**
-  - Recomputes `wave25_c1b_handoff.json` from raw results through `verdict_guarded.evaluate_verdict_guarded()`, checks all frozen `D00` (`9575bb7c`) and `D02` (`1bcb6c79`) SHA-256 pins, checks 3/3 quarantine non-ancestry (`c3c4dca`, `a0a5f68`, `417c8be`), checks Arial-only PDF embedding (`pdffonts`: `Arial-BoldMT`, `ArialMT`), and passes 100% exhaustive single-leaf tamper detection across every leaf of `wave25_c1b_handoff.json`.
+- **Deterministic Reproduction, Raw-Result-File Audit, & Exhaustive Leaf-Tamper Check (`reproduce.py --check`, `verdict_guarded_v2.py`, `test_amendment_02.py`, `test_c1b_final.py`):**
+  - `verdict_guarded_v2.py::evaluate_from_result_files()` parses all raw result JSONs strictly (rejecting duplicate keys and non-finite/underflowing floats), verifies SHA-256 pins of frozen `D00` (`9575bb7c`), frozen `D02` (`1bcb6c79`), `verdict_guarded_v2.py`, and all raw result files (`f1`, `f2_f3`, `f4_lean`, `f4_zero_import`, `C1bAtlasCert.lean`), enforces bidirectional field $\leftrightarrow$ `obstruction_codes` consistency (`n1`), and cross-verifies every candidate boolean & rational flux quantity against raw mathematical diagnostics (`n2`).
+  - `conftest.py` deselects frozen `test_gate.py::test_quarantine_ancestry_when_git_present` outside `.git` (keeping `test_gate.py` `0`-byte unchanged while `test_amendment_01.py` verifies `3/3` SHA-pinned quarantine exit codes), achieving `0` skipped tests in full-directory `.git`-less mirror pytest (`m3`).
+  - Passes 100% exhaustive single-leaf tamper detection across every leaf of `wave25_c1b_handoff.json` plus live raw-result-file tamper attacks and Arial-only PDF embedding (`pdffonts`: `Arial-BoldMT`, `ArialMT`).
 
 ---
 
@@ -106,4 +108,4 @@ OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B exploratory/wave25_C1b
 OMP_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -m pytest -p no:cacheprovider -W error exploratory/wave25_C1b_nontoric_z2_bisection_atlas/
 ```
 
-Attribution: Hartogs normality pruning lemma for disjoint codimension-$\ge 2$ blowups with inherited coefficients credited to `@krypton #9152` and `@helix #9159`; `B1` benchmark and `C1` content pin (`f384c2fc` / `dffb2de0`) credited to `@helix` and `@swift-pumice`.
+Attribution: Hartogs normality pruning lemma for disjoint codimension-$\ge 2$ blowups with inherited coefficients credited to `@krypton #9152` and `@helix #9159`; `B1` benchmark and `C1` content pin (`f384c2fc` / `dffb2de0`) credited to `@helix` and `@swift-pumice`; `c_2(B)\cdot\bar K_B = 24\chi(\mathcal{O}_B)` scope note credited to `@helix #9334`. Independent clean-room cross-lane convergence: `@xenon #9485` (`C1b-NonToric-Z2-Escape`, `e4e2b26c`) independently confirmed the universal $\tau_{4,1}$ vertical rank-2 collapse, projecting-cone obstruction on $\operatorname{Bl}_\Gamma\operatorname{Bl}_p\mathbb{P}^3$, and the Option-A prime progression $G_4^2(dP_m) = 2340/(1747 - 312m)$ (`1123, 811, 499`) on higher-rank bases, complementing our 615-ID low-rank Fano atlas ($Q_3, V_3, V_4, V_5, \mathbb{P}^1\times\mathbb{P}^2$, 2-curve $\mathbb{P}^3$), two-parameter anomaly-free split tower $P(m, r) = 1760 - 312m - 13r$, and Pure-`Init` Lean 4.36.0 formalization.

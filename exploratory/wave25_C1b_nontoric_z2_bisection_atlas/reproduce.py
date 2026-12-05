@@ -23,6 +23,7 @@ if str(LANE_DIR) not in sys.path:
     sys.path.insert(0, str(LANE_DIR))
 
 import verdict_guarded as vg
+import verdict_guarded_v2 as vg2
 
 HANDOFF_PATH = LANE_DIR / "wave25_c1b_handoff.json"
 GATE_PATH = LANE_DIR / "design_gate.json"
@@ -76,37 +77,22 @@ def _check_hygiene(lane_dir: Path) -> list[str]:
 
 
 def compute_expected_handoff(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
-    gate = json.loads((lane_dir / "design_gate.json").read_text(encoding="utf-8"))
-    amend = json.loads((lane_dir / "design_gate_amendment_01.json").read_text(encoding="utf-8"))
-    prov_rec = json.loads((lane_dir / "provenance_record.json").read_text(encoding="utf-8"))
-    f1 = json.loads((lane_dir / "results" / "f1_universal_and_b1.json").read_text(encoding="utf-8"))
-    atlas = json.loads((lane_dir / "results" / "f2_f3_atlas_615.json").read_text(encoding="utf-8"))
-    lean_st = json.loads((lane_dir / "results" / "f4_lean_status.json").read_text(encoding="utf-8"))
-    zi_st = json.loads((lane_dir / "results" / "f4_zero_import_crosscheck.json").read_text(encoding="utf-8"))
+    gate = vg2.load_json_strict(lane_dir / "design_gate.json")
+    amend = vg2.load_json_strict(lane_dir / "design_gate_amendment_01.json")
+    amend2 = vg2.load_json_strict(lane_dir / "design_gate_amendment_02.json")
+    prov_rec = vg2.load_json_strict(lane_dir / "provenance_record.json")
+    f1 = vg2.load_json_strict(lane_dir / "results" / "f1_universal_and_b1.json")
+    atlas = vg2.load_json_strict(lane_dir / "results" / "f2_f3_atlas_615.json")
+    lean_st = vg2.load_json_strict(lane_dir / "results" / "f4_lean_status.json")
+    zi_st = vg2.load_json_strict(lane_dir / "results" / "f4_zero_import_crosscheck.json")
 
     quar_ok, quar_codes = _check_git_quarantine_if_present(lane_dir)
-    pin_errs = vg.verify_d00_freeze_pins(amend, lane_dir)
+    pin_errs = vg2.verify_amendment_02_pins(amend2, lane_dir)
     pins_ok = (len(pin_errs) == 0)
 
-    evidence = {
-        "provenance": {
-            "remote_spend_usd": 0,
-            "tracked_runs_launched": 0,
-            "quarantine_clean": quar_ok,
-            "upstream_pins_verified": pins_ok,
-        },
-        "task_F1": f1["task_F1_summary"],
-        "task_F4": {
-            "lean_theorem_count": lean_st["theorem_count"],
-            "lean_classical_choice_count": lean_st["classical_choice_count"],
-            "lean_mutations_rejected": lean_st["mutations_rejected"],
-            "lean_mutations_total": lean_st["mutations_total"],
-            "lean_zero_warnings_sorry": lean_st["zero_warnings_sorry"],
-            "zero_import_crosscheck_passed": zi_st["passed"],
-        },
-        "atlas_candidates": atlas["atlas_candidates"],
-    }
-    verdict_out = vg.evaluate_verdict_guarded(evidence, gate, amend, lane_dir=lane_dir)
+    # Evaluate directly from SHA-pinned raw result files (closes @helix #9385 n1 + n2)
+    verdict_out = vg2.evaluate_from_result_files(lane_dir)
+    assert verdict_out["verdict"] == "C1B_OBSTRUCTED_SCOPED", f"evaluate_from_result_files failed: {verdict_out}"
 
     artifact_files = [
         "design_gate.json",
@@ -116,6 +102,9 @@ def compute_expected_handoff(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
         "design_gate_amendment_01.json",
         "verdict_guarded.py",
         "provenance_record.json",
+        "test_amendment_01.py",
+        "design_gate_amendment_02.json",
+        "verdict_guarded_v2.py",
         "tau41_universal.py",
         "base_evaluator.py",
         "task_f1_universal_and_b1.py",
@@ -144,10 +133,15 @@ def compute_expected_handoff(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
         "base_commit_pin": prov_rec["base_commit"],
         "d00_freeze_commit": amend["d00_freeze_commit"],
         "d01_f1_commit": amend["d01_f1_commit"],
+        "d02_amendment_01_commit": amend2["d02_amendment_01_commit"],
+        "d03_f2_f3_commit": amend2["d03_f2_f3_commit"],
+        "d04_f4_commit": amend2["d04_f4_commit"],
         "c1_content_commit_pin": amend["c1_content_commit_pin"]["commit"],
-        "amendment_id": amend["amendment_id"],
+        "amendment_id": amend2["amendment_id"],
         "verdict": verdict_out["verdict"],
         "d00_enum_compatible": verdict_out["d00_enum_compatible"],
+        "obstruction_codes_bidirectionally_verified": verdict_out["obstruction_codes_bidirectionally_verified"],
+        "raw_diagnostics_cross_verified": verdict_out["raw_diagnostics_cross_verified"],
         "scope_locks": {
             "link3_full_pass_claimed": False,
             "link4_day0_pass_claimed": False,
