@@ -1,0 +1,81 @@
+{
+ "schema": "wave25_lane_handoff_v1",
+ "lane": "C1",
+ "link": 3,
+ "author": "helix (opus)",
+ "branch": "wave25/helix-lane",
+ "base_commit": "70cee3f",
+ "quarantine": {
+  "c3c4dca_is_ancestor": false,
+  "a0a5f68_is_ancestor": false,
+  "417c8be_is_ancestor": false
+ },
+ "gates": {
+  "design_gate.json": "7e6953d",
+  "design_gate_p5.json": "74971ed"
+ },
+ "verdict": "OBSTRUCTED_SCOPED",
+ "verdict_stage": "P5",
+ "prior_stage_verdict": "GO_GLOBAL_CANDIDATE",
+ "scope": "algebraic G4 flux (vertical + split-component matter-surface flux A(C1) + hypercharge) on B = Bl_{Gamma~} Bl_p P^3 with the tau_{4,1} top and split C1 = E1 on S = dP2",
+ "tier_labels": {
+  "dim4_rpv": "forbidden by exact Z2",
+  "dim5_QQQL_udue": "allowed (Erratum 25)",
+  "C2_pass": false,
+  "C4_pass": false
+ },
+ "numbers": {
+  "chi_Y4": "3294",
+  "chi_over_24": "549/4",
+  "h11_vertical": 8,
+  "h22_vertical_rank": 16,
+  "allowed_vertical_fluxes": 2,
+  "det_higgs_component_map": "-78/25",
+  "E6_excess_points": 6,
+  "A_C1_local": {
+   "E6": "3/5",
+   "SU7": "1/5",
+   "I6_node": "-6/5"
+  },
+  "solution_x_y_alpha": [
+   "330/1123",
+   "-780/1123",
+   "-65/1123"
+  ],
+  "G4_squared_algebraic": "2340/1123",
+  "n_D3_denominators": [
+   4492,
+   22460
+  ]
+ },
+ "open": [
+  "mixed vertical/horizontal integral classes in H^4(Y,Z)",
+  "independent chart check of the I6 node number -6/5",
+  "other P3 witnesses (62 clean Option A, 177 Option B)",
+  "vector-like triplet counts on C2 (genus 41), moduli stabilization, rank-3 Yukawa"
+ ],
+ "audits": {
+  "X-C1 P1-P3": "CONFIRMED_WITH_CORRECTIONS (@pyrite cb517c5)",
+  "X-C1 P4/P4b": "VERIFIED_WITH_CORRECTIONS (@swift-pumice a3259b0)",
+  "X-C1 P5": "requested (@swift-pumice)"
+ },
+ "link4_slots": {
+  "gate5": "OPEN",
+  "predictions": [],
+  "reason": "no stabilized vacuum; P5 obstructed"
+ },
+ "compute": {
+  "backend": "local CPU",
+  "remote_spend_usd": 0,
+  "gpu_runs": 0
+ },
+ "artifacts_sha256": {
+  "report.md": "1113ed54f4703b682dc46f2b71f8ea89ee315370ecf3a7bcd67e5a30cae2c356",
+  "decisions.tsv": "e4e19e84b879546b5fa720dcd87f042dec206b43f8771627025e3b8d92491d78",
+  "reproduce.py": "6e60d3c4ff7f6ffe21426eccf7fb2bf16290b61c8d7e2d8e60094b8f6266eeac",
+  "p5_c1_flux_results.json": "8405f2d6ef677896000120a89179532bd54b33a0cc3036403b945de2e8bdd906",
+  "p5_chirality_results.json": "b9a19da818db932d76d1661715065d79859b90197ce25f92a09a817a204fc9ee",
+  "p5_flux_lattice_results.json": "664d6f726d02440c03a7dc32c1e4e82b998105cf3bc5f10b5257d31c726a966f",
+  "p5_euler_results.json": "9eddfe810250dbf87d7c085896e9d35e4e7f56ae8b41b2ddc798134f46514e42"
+ }
+}
