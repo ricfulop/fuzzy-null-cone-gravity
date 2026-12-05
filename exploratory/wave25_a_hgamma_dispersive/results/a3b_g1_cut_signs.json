@@ -1,0 +1,45 @@
+{
+  "elastic": {
+    "n0": {
+      "low_side": "4*beta**2",
+      "tree_arc_infinity_incl_beta2": "4*beta**2",
+      "u_cut_weight_sign_large_u": "negative"
+    },
+    "n1": {
+      "low_side": "1/t",
+      "tree_arc_infinity_incl_beta2": "1/t",
+      "u_cut_weight_sign_large_u": "positive"
+    }
+  },
+  "findings": {
+    "elastic_n0": "4 beta^2 = (1/pi)[int Im_s F - int Im_u F]: difference of lambda = -1 and 3 spectral integrals, not sign-definite",
+    "elastic_n1": "positive sum rule; 1/t < 0 matches Im F <= 0 on both cuts; beta^2 absent",
+    "flip": "beta-linear and c1 invisible to every Regge-safe fixed-t kernel; beta^2 only as 4 beta^2 + c2"
+  },
+  "flip_F": "2*beta/t + c1 + (4*beta**2 + c2)*(s**2 + (-s - t)**2)/t**2",
+  "flip_regge_safe": {
+    "(2s+t)/(su)^2": {
+      "constant_part_low_side": "0",
+      "low_side": "4*(4*beta**2 + c2)/t**2"
+    },
+    "1/(s^2 u)": {
+      "constant_part_low_side": "0",
+      "low_side": "-2*(4*beta**2 + c2)/t**2"
+    },
+    "1/(su)^2": {
+      "constant_part_low_side": "0",
+      "low_side": "0"
+    },
+    "1/s^3": {
+      "constant_part_low_side": "0",
+      "low_side": "2*(4*beta**2 + c2)/t**2"
+    }
+  },
+  "toy_cut_formula_checks": {
+    "(2s+t)/(su)^2": true,
+    "1": true,
+    "1/s^3": true,
+    "s": true
+  },
+  "unit": "A3b G1: cut orientation, elastic sum-rule signs, flip-channel Regge-safe content"
+}
