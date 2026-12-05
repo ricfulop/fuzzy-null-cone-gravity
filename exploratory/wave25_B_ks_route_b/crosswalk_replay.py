@@ -1,4 +1,4 @@
-"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948, #1955, #2320, #2338, #2353, #2364, #2476, #2742, #2914 and #3310; decisions D29 to D42).
+"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948, #1955, #2320, #2338, #2353, #2364, #2476, #2742, #2914, #3310 and #3870; decisions D29 to D43).
 
 Voxel's export, schema wave25-dual-mirror-fan-crosswalk/v1 from B6b commit fcc57db5, is pinned here byte for byte as
 inputs/voxel_ks74_4_04_dual_mirror_fan_crosswalk.json (sha256 832e4be6...5ddd). The replay checks its fan-level claims
@@ -926,7 +926,7 @@ def replay_voxel_smith(six, rows=VOXEL_SMITH_ROWS, kernel=VOXEL_SMITH_KERNEL):
     one row, because they agree on their first three exponents. The checks rebuild the rows from the export, reduce them by
     the first row, compute the invariant factors, verify the primitive relation and the rank, compare the rows with the D39
     affine matrix, and replay the six-monomial factors that the D39 reason states for the full torus. The step from the rank
-    and the relation to the connected subtorus and the orbit invariant is cited from #3310, not re-derived.
+    and the relation to the connected subtorus is cited from #3310; the orbit step is replayed in replay_orbit_substitution (D43).
     Returns (name, passed, detail) triples."""
     results = []
 
@@ -971,6 +971,66 @@ def replay_voxel_smith(six, rows=VOXEL_SMITH_ROWS, kernel=VOXEL_SMITH_KERNEL):
     linear_six = _invariant_factors([list(w) for w in support])
     check("the six monomials have affine invariant factors (1, 1, 1, 4, 8) and linear factors (1, 1, 1, 8), as the D39 "
           "reason states", affine_six == (1, 1, 1, 4, 8) and linear_six == (1, 1, 1, 8), (affine_six, linear_six))
+    return results
+
+
+def replay_orbit_substitution(rows=VOXEL_SMITH_ROWS, relation=VOXEL_SMITH_KERNEL):
+    """Replay voxel's direct substitution for the orbit step (board #3870; D43) on exponent vectors in the basis (A, B, C, U, V),
+    where A, B, C, U and V are the target-over-source ratios of a, b, c, u1 and u2. A monomial equals 1 on the invariant surface
+    when its exponent is an integer multiple k of the relation r, because it is then (A^4 B^-7 C^3)^k. The recipe sets
+    z3 = A C / B^2, z1^2 = V / A, z2^4 = U / (A z3) and lambda = A z1 z2 z3, where lambda scales the polynomial, on the commuting
+    torus z4 = 1. The checks confirm the identities for z3, reproduce the five ratios from the pinned rows, and count the finite
+    stabilizer by enumerating 16th roots of unity; the enumeration places the kernel in the fourth roots of unity.
+    Returns (name, passed, detail) triples."""
+    rel = tuple(int(x) for x in relation)
+    rows_ = [tuple(int(x) for x in row) for row in rows]
+    results = []
+
+    def check(name, passed, detail=""):
+        results.append((name, bool(passed), detail))
+
+    def unit(j):
+        return tuple(Fraction(1 if i == j else 0) for i in range(5))
+
+    def combine(*terms):
+        out = [Fraction(0)] * 5
+        for coeff, vec in terms:
+            for i in range(5):
+                out[i] += Fraction(coeff) * vec[i]
+        return tuple(out)
+
+    def multiple(vec, target):
+        """The integer k with vec - target = k r, or None when no integer multiple of the relation matches."""
+        diff = [vec[i] - target[i] for i in range(5)]
+        k = Fraction(diff[0], rel[0])
+        if k.denominator != 1 or any(diff[i] != k * rel[i] for i in range(5)):
+            return None
+        return int(k)
+
+    z3 = combine((1, unit(0)), (-2, unit(1)), (1, unit(2)))
+    z1 = combine((Fraction(1, 2), unit(4)), (Fraction(-1, 2), unit(0)))
+    z2 = combine((Fraction(1, 4), unit(3)), (Fraction(-1, 4), unit(0)), (Fraction(-1, 4), z3))
+    lam = combine((1, unit(0)), (1, z1), (1, z2), (1, z3))
+    B_over_A = combine((1, unit(1)), (-1, unit(0)))
+    C_over_A = combine((1, unit(2)), (-1, unit(0)))
+    k_cube = multiple(combine((3, z3)), B_over_A)
+    k_seventh = multiple(combine((7, z3)), C_over_A)
+    check("the substitution z3 = A C / B^2 gives z3^3 = B/A and z3^7 = C/A modulo the relation (4, -7, 3, 0, 0), "
+          "with multiples 1 and 2", k_cube == 1 and k_seventh == 2, (k_cube, k_seventh))
+    ks = []
+    for row, target in zip(rows_, [unit(j) for j in range(5)]):
+        monomial = combine((1, lam), (row[1], z1), (row[2], z2), (row[3], z3))
+        ks.append(multiple(monomial, target))
+    roots_exact = (combine((2, z1)) == combine((1, unit(4)), (-1, unit(0)))
+                   and combine((4, z2)) == combine((1, unit(3)), (-1, unit(0)), (-1, z3)))
+    check("the roots z1^2 = V/A and z2^4 = U/(A z3), with lambda = A z1 z2 z3, reproduce the five ratios: exactly for "
+          "a, u1 and u2, and modulo the relation for b and c", roots_exact and ks == [0, 1, 2, 0, 0], ks)
+    kernel = [e for e in itertools.product(range(16), repeat=4)
+              if all((e[0] + row[1] * e[1] + row[2] * e[2] + row[3] * e[3]) % 16 == 0 for row in rows_)]
+    explicit = {((e1 + e2) % 16, e1, e2, 0) for e1 in (0, 8) for e2 in (0, 4, 8, 12)}
+    check("the stabilizer of the all-ones coefficient point is the eight elements (z1 z2, z1, z2, 1), with z1 = +-1 and "
+          "z2 in the fourth roots of unity, by enumeration over the 16th roots of unity",
+          len(kernel) == 8 and set(kernel) == explicit, len(kernel))
     return results
 
 
@@ -1129,7 +1189,7 @@ def replay(export_path=EXPORT, bridge_path=BRIDGE, handoff_path=HANDOFF, six_pat
     primal = sj.load(str(primal_path))
     marks = sj.load(str(marks_path))
     return (digests + replay_objects(export, bridge, handoff) + replay_six_monomial(six, export)
-            + replay_sign_branches(six) + replay_voxel_smith(six) + replay_primal(primal, marks))
+            + replay_sign_branches(six) + replay_voxel_smith(six) + replay_orbit_substitution() + replay_primal(primal, marks))
 
 
 def main():

@@ -1,4 +1,4 @@
-"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948, #1955, #1961, #1980, #2029, #2045, #2151, #2186, #2261, #2291, #2320, #2338, #2353, #2364, #2476, #2742 and #2914; decisions D29 to D42).
+"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948, #1955, #1961, #1980, #2029, #2045, #2151, #2186, #2261, #2291, #2320, #2338, #2353, #2364, #2476, #2742 and #2914; decisions D29 to D43).
 
 The replay pins the export byte for byte and checks its fan-level claims against the lane's own inputs. Each mutation
 below changes one thing in a copy of the export, and the replay must then report a failure on the named check.
@@ -40,12 +40,12 @@ def test_export_bytes_are_the_pinned_bytes():
 def test_replay_passes_every_check_on_the_pinned_inputs():
     results = cw.replay()
     assert _failed(results) == []
-    assert len(results) == 116
+    assert len(results) == 119
 
 
 def test_main_reports_pass_and_returns_zero(capsys):
     assert cw.main() == 0
-    assert "crosswalk replay: PASS | checks 116/116" in capsys.readouterr().out
+    assert "crosswalk replay: PASS | checks 119/119" in capsys.readouterr().out
 
 
 def test_mutation_dropping_a_target_cone_breaks_the_count_and_the_pseudomanifold():
@@ -869,3 +869,27 @@ def test_mutation_unequal_pair_restriction_is_caught():
 
     failed = _voxel_smith_failed(mutate=mutate)
     assert any(name.startswith("the pair's first three exponents agree") for name in failed)
+
+
+def test_the_orbit_substitution_checks_pass_on_the_pinned_rows_by_name():
+    results = cw.replay_orbit_substitution()
+    prefixes = (
+        "the substitution z3 = A C / B^2 gives",
+        "the roots z1^2 = V/A and z2^4 = U/(A z3)",
+        "the stabilizer of the all-ones coefficient point",
+    )
+    assert len(results) == len(prefixes) == 3
+    for prefix, (name, passed, _) in zip(prefixes, results):
+        assert name.startswith(prefix) and passed is True, name
+
+
+def test_mutation_wrong_relation_breaks_the_substitution():
+    failed = _failed(cw.replay_orbit_substitution(relation=(4, -7, 2, 0, 0)))
+    assert any(name.startswith("the substitution z3 = A C / B^2 gives") for name in failed)
+    assert any(name.startswith("the roots z1^2 = V/A and z2^4 = U/(A z3)") for name in failed)
+
+
+def test_mutation_changed_row_breaks_the_root_substitution():
+    rows = ((1, -1, -1, -1), (1, -1, -1, 2), (1, -1, -1, 6), (1, -1, 3, 1), (1, 1, -1, -1))
+    failed = _failed(cw.replay_orbit_substitution(rows=rows))
+    assert any(name.startswith("the roots z1^2 = V/A and z2^4 = U/(A z3)") for name in failed)
