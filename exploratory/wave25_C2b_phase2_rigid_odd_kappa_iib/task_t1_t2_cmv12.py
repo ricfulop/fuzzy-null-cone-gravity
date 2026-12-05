@@ -855,9 +855,10 @@ def run_task_t2() -> dict[str, Any]:
             "cmv2_whitney_flux_tuple_k_q_ka_kb": [6, 4, 4, 3],
             "configs": tadpole_audit,
             "inference_note": (
-                "Tadpole Conjecture (BBGL 2010.10519 alpha_TC=1/3, X23G alpha_TC=2/3 in quotient units) "
-                "is an inference, not a theorem. Bulk-only budgets pass, but full Whitney D7-brane "
-                "deformation counts n_D7 = 805 (CMV-1) and 1160 (CMV-2) violate both 1/3 and 2/3 bounds."
+                "Tadpole Conjecture (BBGL 2010.10519 Q_quot > n/3, identically equivalent to "
+                "X23G 2204.13115 |Q_cover| > 2n/3 in double-cover units) is an inference, not a theorem. "
+                "Bulk-only budgets pass, but full Whitney D7-brane deformation counts n_D7 = 805 (CMV-1) "
+                "and 1160 (CMV-2) violate this bound."
             ),
         },
         "bbhl_eq421_423_symbolic_audit": {

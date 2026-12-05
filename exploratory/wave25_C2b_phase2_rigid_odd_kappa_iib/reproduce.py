@@ -147,7 +147,7 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any]]:
             "Explicit PFV complex-structure flux vacuum realizing small |W_0| (5.51e-9 or 1e-10) remains open.",
             "De Sitter uplift from AdS minimum (and its Hessian stability) remains open.",
             "Full exotic-free 3-generation chiral global orientifold closure on Polytope #94 (where D4=O7_2 and D3 factorizes under z6->-z6) remains open.",
-            "Full Whitney D7-moduli + bulk Tadpole Conjecture inference (BBGL 1/3 and X23G 2/3) is violated on all 4 explicit h^{2,1}=106 models despite bulk-only headroom passing.",
+            "Full Whitney D7-moduli + bulk Tadpole Conjecture inference (BBGL Q_quot > n/3 == X23G |Q_cover| > 2n/3) is violated on all 4 explicit h^{2,1}=106 models despite bulk-only headroom passing.",
             "Link 4 Gate 5 credit remains OPEN: all 4 candidates are unresolved in E-Schema v3.1.0, CMV-2B straddles Lee (38.6, 100] um without exact eigenmodes/overlaps, and CMV-2A tau_s=31.21 depends acutely on Lambda_UV (M_Pl vs M_s).",
         ],
     }

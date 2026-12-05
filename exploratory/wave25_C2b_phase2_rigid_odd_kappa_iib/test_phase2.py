@@ -93,6 +93,8 @@ def test_t2_cmv12_whitney_tadpole_and_bbhl_sugra(handoff_data: dict[str, Any]) -
         assert c["passes_bulk_only_bbgl_third"] is True
         assert c["passes_full_whitney_bbgl_third"] is False
         assert c["passes_full_whitney_x23g_twothirds"] is False
+    inf_note = t2["d3_tadpole_and_whitney_conjecture_audit"]["inference_note"]
+    assert "alpha_TC=2/3 in quotient units" not in inf_note and "|Q_cover| > 2n/3" in inf_note
     assert t2["bbhl_eq421_423_symbolic_audit"]["nsb_3f_DS0_matches_eq421_exactly"] is True
     assert t2["bbhl_eq421_423_symbolic_audit"]["K77_2f_matches_eq422_exactly"] is True
     for vac in ("CMV-1_pinned_gs", "CMV-1_literal_gs_0_04", "CMV-2A", "CMV-2B"):

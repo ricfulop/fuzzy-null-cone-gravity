@@ -691,7 +691,7 @@ def run_task_t4() -> dict[str, Any]:
         },
         "honest_open_limits": [
             "On z6 -> -z6, D4 = O7_2 and D3 factorizes (D3 = D4 + D3'), so full exotic-free MSSM/SU(5) brane-stack + D-term + K-theory global closure on Polytope #94 remains open.",
-            "Full Whitney+bulk F-theory moduli count (n_total > 1800) violates BBGL 1/3 and X23G 2/3 Tadpole Conjecture bounds even though bulk-only (103) passes.",
+            "Full Whitney+bulk F-theory moduli count (n_total > 1800) violates BBGL (Q_quot > n/3) == X23G (|Q_cover| > 2n/3) Tadpole Conjecture bounds even though bulk-only (103) passes.",
             "Explicit PFV complex-structure flux vacuum for |W_0| ~ 1e-10 and de Sitter uplift remain open.",
         ],
     }
