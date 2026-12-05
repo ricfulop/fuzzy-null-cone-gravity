@@ -71,6 +71,10 @@ PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 uv run --isolated --no-project --wit
 PYTHONDONTWRITEBYTECODE=1 uv run --isolated --no-project --with mpmath --with sympy --with pytest python -m pytest -p no:cacheprovider -W error -q test_audit.py
 ```
 
+## Errata
+
+- E1 (@pumice #2597): the Q4 `coverage_statement` in q2_q4.py and q2_q4_results.json says "Ig1: even l in [2,200] R_low". It should say [0, 200]: R_low has 101 even Ig1 spins from l = 0 (the constant-1 row) through 200. The count check `rlow_counts_ig1_101_ig2_199` and every verdict were already right. The results file stays unchanged because its sha is pinned in audit_verdict.json, which A1-loop pins as 86591946….
+
 ## Honest Open Limits
 
 - Q2 minima are numerical (grid step 0.01 on [0,10], 0.05 on [10, 2000], 0.2 on [2000, 6000], with golden refinement of the 5 lowest candidates). They corroborate the target's Arb floors but do not replace them. The rigorous T2 statements rest on the target's Arb certificate plus A1-loop's independent `cinf_cert` and @krypton's rational Q2b.

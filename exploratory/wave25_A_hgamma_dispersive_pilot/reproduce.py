@@ -66,7 +66,7 @@ G1C_COORD_FACTORS = {"vertex_bands": "0.97596155", "lumen_region2_component_shif
 AUDIT_OK = ("AUDIT_CONFIRMED", "AUDIT_CONFIRMED_WITH_NOTES")
 RLOW_L = 200  # frozen R_low spin cutoff (header "L" of both g1_*_results_L200.json)
 RLOW_IG2_K = 60  # frozen Ig2 lower-bound remainder order (header "K_remainder")
-RLOW_COUNTS = {"Ig1": 101, "Ig2": 199}  # even l in [2, 200] and all l in [2, 200] at L = 200 (frozen)
+RLOW_COUNTS = {"Ig1": 101, "Ig2": 199}  # Ig1: even l in [0, 200] (l = 0 row is the constant 1); Ig2: all l in [2, 200]; L = 200 (frozen)
 G2_FROZEN_C1 = "28.01"  # frozen G2 rung (pumice #1596); never re-derived from c1_star
 
 
