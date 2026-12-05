@@ -749,6 +749,17 @@ def _looks_like_bhsr_mode_rows(
     ]
     direct_keys = {key for key, _ in norm_items}
     row_keys = set(inherited_keys) | direct_keys
+    # Wrapper aliases can also carry scalar leaves rather than containers.
+    # Treat those as weak field names; context/mode rules still decide whether
+    # a generic mass/coupling pair is a BHSR ledger.
+    scalar_wrapper_fields = {
+        "mass" if key == "masses" else "coupling_gev"
+        for key, child in norm_items
+        if child is not None
+        and not isinstance(child, (dict, list))
+        and key in {"masses", "coupling", "couplings"}
+    }
+    row_keys.update(scalar_wrapper_fields)
     has_field_key = bool(row_keys.intersection(field_keys))
     if has_field_key and descend_nested_dicts:
         row_keys.update(dict_field_keys(value))

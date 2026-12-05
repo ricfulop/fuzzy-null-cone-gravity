@@ -1956,6 +1956,39 @@ def test_summary_named_mass_and_coupling_children_are_not_pooled() -> None:
 
 
 @pytest.mark.parametrize(
+    ("field", "payload"),
+    [
+        (
+            "axion_data",
+            {"records": [{"mass_eV": "6.5e-13", "coupling": "1e16"}]},
+        ),
+        (
+            "axiverse_inputs",
+            {"masses": "6.5e-13", "coupling_GeV": "1e16"},
+        ),
+    ],
+    ids=["scalar-coupling-in-axion-record", "scalar-masses-alias-in-axiverse-inputs"],
+)
+def test_scalar_wrapper_leaves_are_scanned_in_axion_context(field: str, payload: object) -> None:
+    document = synthetic_candidate()
+    parameters = document["candidate"]["parameters"]
+    parameters[field] = payload
+    document["candidate"]["parameter_set_sha256"] = _parameter_digest(parameters)
+    with pytest.raises(ValueError, match="survives_day0 aggregate cannot include an unreplayed BHSR mode ledger"):
+        validate_document(document)
+
+
+def test_scalar_coupling_alias_does_not_classify_a_neutral_table() -> None:
+    document = synthetic_candidate()
+    parameters = document["candidate"]["parameters"]
+    parameters["payload"] = {
+        "records": [{"mass_eV": "0.05", "coupling": "1e16"}]
+    }
+    document["candidate"]["parameter_set_sha256"] = _parameter_digest(parameters)
+    validate_document(document)
+
+
+@pytest.mark.parametrize(
     ("identifier", "locator", "claim"),
     [
         (
