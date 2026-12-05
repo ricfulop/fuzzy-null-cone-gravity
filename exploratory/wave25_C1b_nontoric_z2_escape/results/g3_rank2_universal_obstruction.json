@@ -2,9 +2,56 @@
   "schema_version": 1,
   "witness_type": "universal_vertical_flux_rank2_and_S_locality_obstruction",
   "control_classification": "physical",
-  "statement": "Across all 8 explicit smooth non-toric 3-fold bases (h^{1,1}(B) in {3,4,5}, img_rank_S in {2,3,4}, Option A and flat Option B) AND generic abstract flat (K,L,S) triple tensors, the transversal gauge-invariant vertical flux space of the tau_{4,1} fourfold has universal rank <= 2, spanned by {A(C_H), A(M_5)}, with all pairings and chiralities strictly independent of non-S base geometry.",
+  "statement": "By exact symbolic reduction over Q[K,L,S]/(K^2 S - K L S) (4 universal divisor relations placing all fiber*base pairs into C(B) plus exact 2D quotient spanned by {(e2,v), (e3,u)}), the transversal gauge-invariant vertical flux space of EVERY smooth flat tau_{4,1} fourfold over ANY smooth projective 3-fold base B of ARBITRARY Picard rank h^{1,1}(B) has rank <= 2, spanned by {A(C_H), A(M_5)}, with all pairings and chiralities strictly S-local; verified explicitly on all 8 smooth non-toric bases (h^{1,1}(B) in {3,4,5}, img_rank_S in {2,3,4}) and abstract flat tensors.",
   "universal_proof_summary": {
     "universal_rank_bound": 2,
+    "symbolic_arbitrary_h11_proof": {
+      "scope": "Exact symbolic proof over Q[K,L,S]/(K^2 S - K L S) valid for EVERY smooth flat tau_{4,1} fourfold over ANY smooth projective 3-fold base B of ARBITRARY Picard rank h^{1,1}(B) and arbitrary intersection tensor (closes nickel #9519 & helix #9529).",
+      "universal_divisor_relations_verified": [
+        "s = 0",
+        "v = u - e1 - e2 + L",
+        "w = 2u - e1 - 2e2 - 2e3 - e4 + K + L",
+        "e0 = S - e1 - e2 - e3 - e4"
+      ],
+      "all_fiber_times_base_in_constraint_subspace": true,
+      "rank_C_univ": 21,
+      "flat_quotient_dim_over_Q_KLS": 2,
+      "flat_quotient_pivots": [
+        [
+          "e0",
+          "e0"
+        ],
+        [
+          "e0",
+          "e1"
+        ]
+      ],
+      "canonical_matter_generators_span_quotient": [
+        [
+          "e2",
+          "v"
+        ],
+        [
+          "e3",
+          "u"
+        ]
+      ],
+      "nonflat_quotient_dim_over_Q_KLS": 3,
+      "nonflat_quotient_pivots": [
+        [
+          "e0",
+          "e0"
+        ],
+        [
+          "e0",
+          "e1"
+        ],
+        [
+          "e2",
+          "e3"
+        ]
+      ]
+    },
     "canonical_basis": [
       "A(C_H)",
       "A(M_5)"
@@ -29,8 +76,8 @@
       "G_HH": "(4/5)*KKS - (12/5)*KSS - (4/5)*LLS + (2/5)*LSS + (6/5)*SSS",
       "G_HM": "G_HH + (1/5)*KSS",
       "G_MM": "G_HM + (6/5)*KKS - (4/5)*KSS",
-      "chi10_H": "(-1/5)*KSS",
-      "chi10_M": "(-6/5)*KKS + (4/5)*KSS",
+      "chi10_H": "(1/5)*KSS",
+      "chi10_M": "(6/5)*KKS - (4/5)*KSS",
       "chi5M_H": "G_HM",
       "chi5M_M": "G_MM",
       "Lambda_H": "(2/5)*(L_S + S_S - K_S)",

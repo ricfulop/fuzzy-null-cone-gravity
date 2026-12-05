@@ -58,50 +58,78 @@ def run_g1(lane_dir: Path | None = None, *, write_output: bool = True) -> dict[s
     u_sol = b0_res["unique_3x3_solution"]
     assert u_sol is not None
 
-    # Compute basis-independent canonical invariants + C1-basis check:
-    # Note: in any basis of the 2D vertical flux space, the Gram-normalized ratios det_higgs^2 / det(Gram_2x2)
-    # and det_3x3^2 / det(Gram_ext) are strictly basis-independent, AND scaling our basis to match C1's
-    # unimodular/rational basis reproduces -78/25 and 20214/125 identically!
-    # Let's also check what raw values our engine's RREF basis produced vs C1's basis!
-    c1_m = [[Fr(x) for x in row] for row in b0_res["chirality_matrix_rows"]]
-    c1_g2 = [[Fr(x) for x in row] for row in b0_res["gram_allowed"]]
-    # Transform from our RREF basis to C1's exact basis by matching (chi_10, chi_H_C1):
-    # Target: B_C1 = [[2/5, -21/5], [0, 3/5]] -> M_ours = [[c1_m[0][0], c1_m[0][1]], [c1_m[1][0], c1_m[1][1]]]
-    # Transformation T = M_ours^{-1} * B_C1
-    M_ours = [[c1_m[0][0], c1_m[0][1]], [c1_m[1][0], c1_m[1][1]]]
-    det_Mo = M_ours[0][0] * M_ours[1][1] - M_ours[0][1] * M_ours[1][0]
-    inv_Mo = [
-        [M_ours[1][1] / det_Mo, -M_ours[0][1] / det_Mo],
-        [-M_ours[1][0] / det_Mo, M_ours[0][0] / det_Mo],
-    ]
-    B_c1 = [[Fr(2, 5), Fr(-21, 5)], [Fr(0), Fr(3, 5)]]
-    T_mat = [
-        [sum(inv_Mo[i][k] * B_c1[k][j] for k in range(2)) for j in range(2)]
-        for i in range(2)
-    ]
-    # Verify Gram matrix in C1 basis matches [[26/5, 11/5], [11/5, 53/10]] identically!
-    G_in_c1 = [
-        [
-            sum(T_mat[p][i] * c1_g2[p][q] * T_mat[q][j] for p in range(2) for q in range(2))
-            for j in range(2)
+    # 1. Z1 (krypton #9477, helix #9490): Compute 100% basis-independent pre-fit matrices BEFORE any C1 basis check!
+    raw_M_chir = [[Fr(x) for x in row] for row in b0_res["chirality_matrix_rows"]]
+    raw_M2 = [[Fr(x) for x in row] for row in b0_res["gram_allowed"]]
+    raw_M3 = [[Fr(x) for x in row] for row in b0_res["gram_ext"]]
+
+    def _inv_mat(M: list[list[Fr]]) -> list[list[Fr]]:
+        n = len(M)
+        aug = [M[i][:] + [Fr(1 if i == j else 0) for j in range(n)] for i in range(n)]
+        for col in range(n):
+            piv = next(r for r in range(col, n) if aug[r][col] != 0)
+            aug[col], aug[piv] = aug[piv], aug[col]
+            pv = aug[col][col]
+            aug[col] = [x / pv for x in aug[col]]
+            for r in range(n):
+                if r != col and aug[r][col] != 0:
+                    fac = aug[r][col]
+                    aug[r] = [aug[r][j] - fac * aug[col][j] for j in range(2 * n)]
+        return [row[n:] for row in aug]
+
+    def _mat_mul(A: list[list[Fr]], B: list[list[Fr]]) -> list[list[Fr]]:
+        return [
+            [sum(A[i][k] * B[k][j] for k in range(len(B))) for j in range(len(B[0]))]
+            for i in range(len(A))
         ]
-        for i in range(2)
-    ]
+
+    def _transpose(A: list[list[Fr]]) -> list[list[Fr]]:
+        return [[A[r][c] for r in range(len(A))] for c in range(len(A[0]))]
+
+    def _det2(A: list[list[Fr]]) -> Fr:
+        return A[0][0] * A[1][1] - A[0][1] * A[1][0]
+
+    def _det3(A: list[list[Fr]]) -> Fr:
+        return (
+            A[0][0] * (A[1][1] * A[2][2] - A[1][2] * A[2][1])
+            - A[0][1] * (A[1][0] * A[2][2] - A[1][2] * A[2][0])
+            + A[0][2] * (A[1][0] * A[2][1] - A[1][1] * A[2][0])
+        )
+
+    C_H_raw = [[raw_M_chir[1][0], raw_M_chir[1][1]], [raw_M_chir[2][0], raw_M_chir[2][1]]]
+    CH_M2inv_CHT = _mat_mul(_mat_mul(C_H_raw, _inv_mat(raw_M2)), _transpose(C_H_raw))
+    det_CH_M2inv_CHT = _det2(CH_M2inv_CHT)
+
+    C3_M3inv_C3T = _mat_mul(_mat_mul(raw_M_chir, _inv_mat(raw_M3)), _transpose(raw_M_chir))
+    det_C3_M3inv_C3T = _det3(C3_M3inv_C3T)
+    inv_C3_M3inv_C3T = _inv_mat(C3_M3inv_C3T)
+    # Basis-free G4^2 at v = (3, 0, 0): v^T (C3 M3^-1 C3^T)^-1 v = 9 * inv[0][0] (helix #9490)
+    basis_free_g4_sq = Fr(9) * inv_C3_M3inv_C3T[0][0]
+
+    # 2. Separate, explicitly labeled C1-basis-fitted verification (Z1/Z2: zero abs() sign fudge!)
+    M_ours = [[raw_M_chir[0][0], raw_M_chir[0][1]], [raw_M_chir[1][0], raw_M_chir[1][1]]]
+    inv_Mo = _inv_mat(M_ours)
+    B_c1 = [[Fr(2, 5), Fr(-21, 5)], [Fr(0), Fr(3, 5)]]
+    T_mat = _mat_mul(inv_Mo, B_c1)
+    G_in_c1 = _mat_mul(_mat_mul(_transpose(T_mat), raw_M2), T_mat)
     assert G_in_c1 == [[Fr(26, 5), Fr(11, 5)], [Fr(11, 5), Fr(53, 10)]], f"Gram mismatch: {G_in_c1}"
-    # Verify chirality rows in C1 basis match C1 p5_chirality identically!
     chir_in_c1 = [
-        [sum(c1_m[r][k] * T_mat[k][j] for k in range(2)) for j in range(2)] + [c1_m[r][2]]
+        [sum(raw_M_chir[r][k] * T_mat[k][j] for k in range(2)) for j in range(2)] + [raw_M_chir[r][2]]
         for r in range(3)
     ]
     det_higgs_c1 = chir_in_c1[1][0] * chir_in_c1[2][1] - chir_in_c1[1][1] * chir_in_c1[2][0]
-    det_3x3_c1 = (
-        chir_in_c1[0][0] * (chir_in_c1[1][1] * chir_in_c1[2][2] - chir_in_c1[1][2] * chir_in_c1[2][1])
-        - chir_in_c1[0][1] * (chir_in_c1[1][0] * chir_in_c1[2][2] - chir_in_c1[1][2] * chir_in_c1[2][0])
-        + chir_in_c1[0][2] * (chir_in_c1[1][0] * chir_in_c1[2][1] - chir_in_c1[1][1] * chir_in_c1[2][0])
-    )
-    # Note det_3x3 sign in C1 is +20214/125 (take abs if row order differs; check exact sign too!)
-    # Check C1 row order: (chi_10, chi_H_C1, chi_H_C2) -> check exact sign!
-    det_3x3_exact = abs(det_3x3_c1) if det_3x3_c1 == Fr(-20214, 125) else det_3x3_c1
+    # Exact signed 3x3 determinant in explicitly ordered C1 basis (G1, G2, A(C1)), zero abs() fudge (Z2)
+    det_3x3_signed_c1 = _det3(chir_in_c1)
+    assert det_3x3_signed_c1 == Fr(20214, 125), f"Signed det_3x3 mismatch: {det_3x3_signed_c1}"
+
+    basis_independent_b0_invariants = {
+        "C_H_M2inv_CH_T": [[str(x) for x in row] for row in CH_M2inv_CHT],
+        "det_C_H_M2inv_CH_T": str(det_CH_M2inv_CHT),
+        "C3_M3inv_C3_T": [[str(x) for x in row] for row in C3_M3inv_C3T],
+        "det_C3_M3inv_C3_T": str(det_C3_M3inv_C3T),
+        "basis_free_G4_squared_at_3_0_0": str(basis_free_g4_sq),
+        "signed_det_3x3_in_ordered_c1_basis": str(det_3x3_signed_c1),
+    }
 
     baseline_b0_replay = {
         "Kbar3": b0_res["Kbar3"],
@@ -110,18 +138,24 @@ def run_g1(lane_dir: Path | None = None, *, write_output: bool = True) -> dict[s
         "pi_star_c2_HSG": b0_res["pi_star_c2_basis"],
         "allowed_flux_rank_mod_null": b0_res["allowed_vertical_flux_rank"],
         "det_higgs_component_map": str(det_higgs_c1),
-        "det_3x3": str(det_3x3_exact),
-        "G4_squared_algebraic": u_sol["G4_squared_algebraic"],
+        "det_3x3": str(det_3x3_signed_c1),
+        "G4_squared_algebraic": str(basis_free_g4_sq),
         "n_D3_without_hypercharge": u_sol["n_D3_without_hypercharge"],
         "n_D3_denominators_over_hypercharge_scan": u_sol["n_D3_denominators_over_hypercharge_scan"],
     }
 
-    # Verify all 10/10 pinned B0 targets match design_gate_amendment_01.json bit-for-bit!
+    # Verify all 10/10 pinned B0 targets AND basis-independent targets bit-for-bit!
     for tkey, tspec in amend1["baseline_b0_expected_targets"].items():
         if baseline_b0_replay[tkey] != tspec["value"]:
             raise AssertionError(
                 f"B0 replay mismatch on {tkey}: expected {tspec['value']!r}, got {baseline_b0_replay[tkey]!r}"
             )
+    amend2 = v0.strict_load_file(ldir / "design_gate_amendment_02.json")
+    for k, exp_v in amend2["basis_independent_b0_targets"].items():
+        if k == "credits":
+            continue
+        if basis_independent_b0_invariants[k] != exp_v:
+            raise AssertionError(f"Basis-independent mismatch on {k}: {basis_independent_b0_invariants[k]!r} != {exp_v!r}")
 
     doc: dict[str, Any] = {
         "schema_version": 1,
@@ -140,8 +174,17 @@ def run_g1(lane_dir: Path | None = None, *, write_output: bool = True) -> dict[s
             "chi_Y4_cubic_in_K_L_S": _fmt_poly(chi_cubic),
             "chi_Y4_c2B_linear_in_K_L_S": _fmt_poly(univ.chern_push_zp[2]),
             "chi_Y4_c3B_coeff": "0",
+            "chi_O_B_hrr_scope_note": "c1(B).c2(B) = 24*chi(O_B) = 24 on rationally connected smooth 3-folds (helix #9334)",
+            "general_mod1_tadpole_residue_formula": "chi(Y4)/24 === (c1(S) + b2|_S) . N / 4 (mod Z) without assuming chi(O_B)=1 (krypton #9305)",
         },
+        "basis_independent_b0_invariants": basis_independent_b0_invariants,
         "baseline_b0_replay": baseline_b0_replay,
+        "basis_fitted_to_c1_verification": {
+            "scope_note": "det_higgs_component_map and det_3x3 are basis-dependent and verified in the explicitly ordered C1 basis (G1, G2, A(C1)); basis-free targets live in basis_independent_b0_invariants (cipher #9458 Z1/Z2, krypton #9477, helix #9490).",
+            "gram_in_c1_basis": [[str(x) for x in row] for row in G_in_c1],
+            "det_higgs_in_c1_basis": str(det_higgs_c1),
+            "det_3x3_signed_in_c1_basis": str(det_3x3_signed_c1),
+        },
         "baseline_b0_diagnostics": {
             "c1_Y4_zero_verified": b0_res["c1_Y4_zero_verified"],
             "cartan_block_verified": b0_res["cartan_block_verified"],
@@ -152,8 +195,6 @@ def run_g1(lane_dir: Path | None = None, *, write_output: bool = True) -> dict[s
             "A_CH_gauge_invariant_and_transversal": b0_res["A_CH_gauge_invariant_and_transversal"],
             "A_CH_is_vertical": b0_res["A_CH_is_vertical"],
             "A_C1_squared": b0_res["A_C1_squared"],
-            "det_3x3_signed_in_c1_basis": str(det_3x3_c1),
-            "gram_in_c1_basis": [[str(x) for x in row] for row in G_in_c1],
         },
     }
 

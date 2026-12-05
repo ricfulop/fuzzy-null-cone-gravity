@@ -2,7 +2,7 @@
   "schema_version": 1,
   "witness_type": "exhaustive_dp2_to_dp8_algebraic_g4_quantization_obstruction",
   "control_classification": "physical",
-  "statement": "Combining universal rank-2 vertical flux + S-locality with an exact Fraction scan over all 411 dP2-dP8 witnesses (66 Option A + 345 Option B) in pinned c1_p3_results.json yields 0/1316 clean splits admitting even a half-integer D3 tadpole (n_D3 in (1/2)Z) for any hypercharge normalization F_Y^2 in {12 k^2 / 5, 60 k^2}.",
+  "statement": "Combining universal rank-2 vertical flux + S-locality with an exact Fraction scan over all 411 dP2-dP8 witnesses (66 Option A + 345 Option B) in pinned c1_p3_results.json (including exhaustive C1^2 in {0,1} p_a=0 classes on dP2-dP5 per nickel #9519 & helix #9529) yields 0/1400 clean algebraic splits admitting even a half-integer D3 tadpole (n_D3 in (1/2)Z) for any hypercharge normalization F_Y^2 in {12 k^2 / 5, 60 k^2}; mixed horizontal+vertical integral classes in H^4(Y4, Z) remain strictly OPEN.",
   "exact_optionA_N_minus_h_progression": {
     "formula": "G4^2(dP_n) = 2340 / (1747 - 312*n) for n = 2, 3, 4 (N = -h, C1 = E1, n_E6 = 1)",
     "dP2_B0": "2340/1123",
@@ -11,13 +11,13 @@
     "step_per_blowup": -312
   },
   "exhaustive_dp2_dp8_scan": {
-    "total_clean_splits_audited": 1316,
+    "total_clean_splits_audited": 1400,
     "total_half_integer_tadpole_survivors": 0,
     "nonsingular_N_nonzero_m1_splits": {
       "count": 542,
       "all_G4_squared_strictly_positive": true,
       "half_int_tadpole_survivors": 0,
-      "min_G4_squared_denominator": 243,
+      "min_G4_squared_denominator": 5,
       "min_denominator_witness": {
         "dp_n": 6,
         "option": "B_pass",
@@ -49,15 +49,15 @@
           0
         ],
         "n_E6_C1": 1,
-        "G4_squared": "1000/243"
+        "G4_squared": "24/5"
       }
     },
     "singular_N_zero_m1_splits": {
       "count": 348,
       "half_int_tadpole_survivors": 0,
-      "min_G4_squared_denominator": 36,
+      "min_G4_squared_denominator": 19,
       "min_denominator_witness": {
-        "dp_n": 8,
+        "dp_n": 5,
         "option": "A_pass",
         "C1": [
           0,
@@ -65,19 +65,16 @@
           0,
           0,
           0,
-          0,
-          0,
-          0,
           0
         ],
-        "n_E6_C1": 0,
-        "G4_squared": "265/36"
+        "n_E6_C1": 1,
+        "G4_squared": "36/19"
       }
     },
     "smooth_g0_C1sq_0_or_1_splits_dP2_to_dP5": {
-      "count": 426,
+      "count": 510,
       "half_int_tadpole_survivors": 0,
-      "min_G4_squared_denominator": 25,
+      "min_G4_squared_denominator": 16,
       "min_denominator_witness": {
         "dp_n": 5,
         "option": "B_pass",
@@ -106,39 +103,39 @@
           1
         ],
         "n_E6_C1": 1,
-        "G4_squared": "108/25"
+        "G4_squared": "75/16"
       }
     },
     "per_del_pezzo_summary": {
       "dP2": {
         "nonsingular_N_nonzero_m1_splits": 4,
         "singular_N_zero_m1_splits": 4,
-        "min_denom_N_nonzero_m1": 80656
+        "min_denom_N_nonzero_m1": 1123
       },
       "dP3": {
         "nonsingular_N_nonzero_m1_splits": 60,
         "singular_N_zero_m1_splits": 20,
-        "min_denom_N_nonzero_m1": 1521
+        "min_denom_N_nonzero_m1": 37
       },
       "dP4": {
         "nonsingular_N_nonzero_m1_splits": 46,
         "singular_N_zero_m1_splits": 12,
-        "min_denom_N_nonzero_m1": 2592
+        "min_denom_N_nonzero_m1": 239
       },
       "dP5": {
         "nonsingular_N_nonzero_m1_splits": 88,
         "singular_N_zero_m1_splits": 16,
-        "min_denom_N_nonzero_m1": 2209
+        "min_denom_N_nonzero_m1": 91
       },
       "dP6": {
         "nonsingular_N_nonzero_m1_splits": 144,
         "singular_N_zero_m1_splits": 24,
-        "min_denom_N_nonzero_m1": 243
+        "min_denom_N_nonzero_m1": 5
       },
       "dP7": {
         "nonsingular_N_nonzero_m1_splits": 200,
         "singular_N_zero_m1_splits": 48,
-        "min_denom_N_nonzero_m1": 289
+        "min_denom_N_nonzero_m1": 79
       },
       "dP8": {
         "nonsingular_N_nonzero_m1_splits": 0,

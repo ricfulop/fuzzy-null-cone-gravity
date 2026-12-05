@@ -1118,10 +1118,9 @@ def analyze_fourfold_on_base(
                 for j in range(3)
             )
             n_d3_no_hyp = chi_Y4 / 24 - g4_sq / 2
-            # Hypercharge scan: F_Y^2 in {12 k^2 / 5, 60 k^2} (k in Z) -> n_D3 shift = -F_Y^2 / 2
-            # Wait: check exact shift from C1: F_Y = c . (2 E1 + 4 E2 + 6 E3 + 3 E4)/5 * k => F_Y^2 = -(6/5)*(-2)*k^2?
-            # In C1 p5_c1_flux.py, hypercharge shift uses 12 k^2 / 5 and 60 k^2 (div by 2 -> 6 k^2 / 5 and 30 k^2)
-            # Check exact denominators of n_d3_no_hyp - (6 k^2 / 5) and n_d3_no_hyp - (30 k^2)
+            # Standard SU(5) hypercharge flux normalization (pinned to C1 p5_c1_flux.py, c = E1 - E2, c^2 = -2):
+            # G_{4,Y} = (k/5) w_Y ^ c with w_Y^2 = -30 gives G_{4,Y}^2 = 12 k^2 / 5 (or 60 k^2 for 5-scaled integral G_{4,Y}),
+            # contributing -G_{4,Y}^2 / 2 in {-6 k^2 / 5, -30 k^2} to n_D3 = chi(Y4)/24 - G4^2/2.
             denoms = sorted(
                 {(n_d3_no_hyp - Fr(6 * k * k, 5)).denominator for k in range(1, 10)}
                 | {(n_d3_no_hyp - Fr(30 * k * k, 1)).denominator for k in range(1, 10)}

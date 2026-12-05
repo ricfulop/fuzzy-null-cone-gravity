@@ -151,7 +151,42 @@
     "chi_Y4_c2B_linear_in_K_L_S": {
       "K": "12"
     },
-    "chi_Y4_c3B_coeff": "0"
+    "chi_Y4_c3B_coeff": "0",
+    "chi_O_B_hrr_scope_note": "c1(B).c2(B) = 24*chi(O_B) = 24 on rationally connected smooth 3-folds (helix #9334)",
+    "general_mod1_tadpole_residue_formula": "chi(Y4)/24 === (c1(S) + b2|_S) . N / 4 (mod Z) without assuming chi(O_B)=1 (krypton #9305)"
+  },
+  "basis_independent_b0_invariants": {
+    "C_H_M2inv_CH_T": [
+      [
+        "117/1420",
+        "-117/1420"
+      ],
+      [
+        "-117/1420",
+        "7501/1420"
+      ]
+    ],
+    "det_C_H_M2inv_CH_T": "1521/3550",
+    "C3_M3inv_C3_T": [
+      [
+        "22/5",
+        "-3/5",
+        "1"
+      ],
+      [
+        "-3/5",
+        "36/5",
+        "-36/5"
+      ],
+      [
+        "1",
+        "-36/5",
+        "62/5"
+      ]
+    ],
+    "det_C3_M3inv_C3_T": "20214/125",
+    "basis_free_G4_squared_at_3_0_0": "2340/1123",
+    "signed_det_3x3_in_ordered_c1_basis": "20214/125"
   },
   "baseline_b0_replay": {
     "Kbar3": 38,
@@ -172,17 +207,8 @@
       22460
     ]
   },
-  "baseline_b0_diagnostics": {
-    "c1_Y4_zero_verified": true,
-    "cartan_block_verified": true,
-    "c2_vertical_all_integers": true,
-    "c2_vertical_odd_count": 0,
-    "h22_vert_rank": 16,
-    "constraint_rank": 14,
-    "A_CH_gauge_invariant_and_transversal": true,
-    "A_CH_is_vertical": true,
-    "A_C1_squared": "36/5",
-    "det_3x3_signed_in_c1_basis": "20214/125",
+  "basis_fitted_to_c1_verification": {
+    "scope_note": "det_higgs_component_map and det_3x3 are basis-dependent and verified in the explicitly ordered C1 basis (G1, G2, A(C1)); basis-free targets live in basis_independent_b0_invariants (cipher #9458 Z1/Z2, krypton #9477, helix #9490).",
     "gram_in_c1_basis": [
       [
         "26/5",
@@ -192,6 +218,19 @@
         "11/5",
         "53/10"
       ]
-    ]
+    ],
+    "det_higgs_in_c1_basis": "-78/25",
+    "det_3x3_signed_in_c1_basis": "20214/125"
+  },
+  "baseline_b0_diagnostics": {
+    "c1_Y4_zero_verified": true,
+    "cartan_block_verified": true,
+    "c2_vertical_all_integers": true,
+    "c2_vertical_odd_count": 0,
+    "h22_vert_rank": 16,
+    "constraint_rank": 14,
+    "A_CH_gauge_invariant_and_transversal": true,
+    "A_CH_is_vertical": true,
+    "A_C1_squared": "36/5"
   }
 }
