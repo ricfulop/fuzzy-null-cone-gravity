@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Entry point for the Lane E1a cross-check, revision 4.
+"""Entry point for the Lane E1a cross-check, revision 5.
 
 1. Replay the committed handoff (verification.json, decisions.tsv, report.md) from the frozen gate.
    This runs before any regeneration, so the committed files are what gets checked.
 2. Regenerate the outputs into a temporary folder and replay that handoff as well.
 3. Run the tests with -W error and no pytest cache.
-Every step runs with -B, so no bytecode is written in this folder.
+4. Check that this folder holds no __pycache__ or .pytest_cache after the run.
+Every step runs with -B, so no bytecode is written in this folder. The leftover check lives
+here rather than in the tests: plain pytest writes caches by design, so a test cannot tell
+the run mode apart. This script is the supported path.
 """
 import subprocess
 import sys
@@ -36,7 +39,18 @@ def main():
         code = _run(PY + ["handoff_check.py", "--dir", scratch])
         if code:
             return code
-    return _run(PYTEST)
+    code = _run(PYTEST)
+    if code:
+        return code
+    return _leftover_caches()
+
+
+def _leftover_caches():
+    left = [name for name in ("__pycache__", ".pytest_cache") if (HERE / name).exists()]
+    for name in left:
+        print("LEFT BEHIND in this folder: " + name, flush=True)
+    print("leftover caches: %d" % len(left), flush=True)
+    return 1 if left else 0
 
 
 if __name__ == "__main__":

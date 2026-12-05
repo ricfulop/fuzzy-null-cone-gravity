@@ -1,9 +1,11 @@
-"""Tests for the Lane E1a cross-check, revision 4. Run by reproduce.py with -W error and 0 skips."""
+"""Tests for the Lane E1a cross-check, revision 5. Run by reproduce.py with -W error and 0 skips."""
 import hashlib
 import json
 import math
 import re
 import sys
+from decimal import Decimal
+from fractions import Fraction
 from pathlib import Path
 
 import pytest
@@ -20,6 +22,7 @@ ORACLE_POINTS = ((1.0e16, 26.0), (2.0e16, 50.0), (5.0e15, 42.0))
 REV1_SHA256 = "1246a587e38ffa0f84c0dea467e27e9e70be427fa1046153ede7f83bfadac28a"
 REV2_SHA256 = "01f113d92d3436898146e0eda7f19cecbf59e6f7a2d9a41afc4bb023b670dcf5"
 REV3_SHA256 = "0e5d8e280bb0521407e7b26fb24c17ebc80fd12191dd7112871df361197f09a7"
+REV4_SHA256 = "aad1c85892d317e83fdcd9c1871263a4db0aabff9a449e1ae556bea3dd35f0a1"
 BUILDER_BLOB_SHA256 = "899817eb3065c8edc58caedf7003a09f23157e046e8a66a21f612589d682e93b"
 CORRIDOR_BLOB_SHA256 = "85100942bd78e5fe82268226cba9c3cd861f1dce926f97113a0b07fa4f805c8d"
 WINDOW_HEADING = "## Normalization windows for HYPERK_10YR_FALSIFIABLE"
@@ -28,12 +31,8 @@ POINT_ORDER = {"EXCLUDED_NOW": 0, "AT_THRESHOLD_NOT_EXCLUDED": 1,
                "HYPERK_10YR_FALSIFIABLE": 2, "BEYOND_HYPERK_10YR": 3}
 
 
-def _reject(token):
-    raise ValueError("non-finite constant " + token)
-
-
 def _load_strict(path):
-    return json.loads(path.read_text(encoding="utf-8"), parse_constant=_reject)
+    return v.strict_loads(path.read_text(encoding="utf-8"))
 
 
 def _oracle(m, a):
@@ -70,9 +69,9 @@ def test_outputs_are_strict_json():
     json.dumps(data, allow_nan=False)
 
 
-def test_report_header_names_revision_four_and_gate_sha():
+def test_report_header_names_revision_five_and_gate_sha():
     text = (HERE / "report.md").read_text(encoding="utf-8")
-    assert text.startswith("# E1a cross-check, revision 4:")
+    assert text.startswith("# E1a cross-check, revision 5:")
     assert hashlib.sha256((HERE / "design_gate.json").read_bytes()).hexdigest() in text
 
 
@@ -200,7 +199,7 @@ def test_scale_gain_matches_builder_reference():
     ref = v.GATE["scale_gain_reference"]
     got = v.scale_gain()
     for key in ("hyperk_10yr_over_superK", "hyperk_20yr_over_superK"):
-        assert got[key] == pytest.approx(ref[key], rel=1e-12)
+        assert got[key] == pytest.approx(float(ref[key]), rel=1e-12)
 
 
 def test_normalization_window_brackets_class():
@@ -240,14 +239,14 @@ def test_class_vocabulary_covers_every_class():
     assert set(v.POINT_CLASSES) | set(v.INTERVAL_CLASSES) <= set(mapping)
 
 
-def test_gate_revision_four_supersedes_revision_three():
+def test_gate_revision_five_supersedes_revision_four():
     gate = _load_strict(HERE / "design_gate.json")
-    assert gate["revision"] == 4
-    assert gate["status"] == "FROZEN_BEFORE_REVISION_4_OUTPUTS"
-    assert gate["supersedes"]["revision"] == 3
-    assert gate["supersedes"]["sha256"] == REV3_SHA256
+    assert gate["revision"] == 5
+    assert gate["status"] == "FROZEN_BEFORE_REVISION_5_OUTPUTS"
+    assert gate["supersedes"]["revision"] == 4
+    assert gate["supersedes"]["sha256"] == REV4_SHA256
     earlier = {row["revision"]: row["sha256"] for row in gate["earlier_revisions"]}
-    assert earlier == {2: REV2_SHA256, 1: REV1_SHA256}
+    assert earlier == {3: REV3_SHA256, 2: REV2_SHA256, 1: REV1_SHA256}
 
 
 def test_no_banned_token_in_folder_names_or_contents():
@@ -261,13 +260,8 @@ def test_no_banned_token_in_folder_names_or_contents():
         assert BANNED.encode("utf-8") not in data, path
 
 
-def test_no_bytecode_or_pytest_cache_left_behind():
-    assert not (HERE / "__pycache__").exists()
-    assert not (HERE / ".pytest_cache").exists()
-
-
 def test_numeric_inputs_match_frozen_values():
-    # Revision 4 changed boundary labels and scope only; these are the frozen numbers, unchanged since revision 3.
+    # Revisions 4 and 5 change labels, comparisons and scope, not these numbers.
     assert (v.TAU_SK, v.TAU_HK10, v.TAU_HK20) == (2.4e34, 7.8e34, 1.0e35)
     assert (v.TAU_REF, v.M_REF, v.A_REF) == (1.0e35, 1.0e16, 38.0)
     assert v.A_MZ == [59.020, 29.585, 8.475]
@@ -348,7 +342,7 @@ def test_interval_rejects_invalid_input(lo, hi, error):
         v.interval_class(lo, hi)
 
 
-def test_point_boundaries_are_exact_float_comparisons():
+def test_point_boundaries_of_float_inputs_are_decimal_comparisons():
     assert v.survival_class(v.TAU_SK) == "AT_THRESHOLD_NOT_EXCLUDED"
     assert v.survival_class(math.nextafter(v.TAU_SK, 0.0)) == "EXCLUDED_NOW"
     assert v.survival_class(math.nextafter(v.TAU_SK, math.inf)) == "HYPERK_10YR_FALSIFIABLE"
@@ -379,3 +373,82 @@ def test_survival_class_classifies_positive_finite_lifetimes():
     assert v.survival_class(1.0e34) == "EXCLUDED_NOW"
     assert v.survival_class(5.0e34) == "HYPERK_10YR_FALSIFIABLE"
     assert v.survival_class(1.0e35) == "BEYOND_HYPERK_10YR"
+
+
+LIMIT_SK_INT = 24 * 10 ** 33    # 2.4e34 as an exact integer
+LIMIT_HK10_INT = 78 * 10 ** 33  # 7.8e34 as an exact integer
+
+
+def test_exact_limits_are_the_gate_decimals():
+    assert v.LIMIT_SK == Fraction(LIMIT_SK_INT)
+    assert v.LIMIT_HK10 == Fraction(LIMIT_HK10_INT)
+    assert v.LIMIT_HK20 == Fraction(10 ** 35)
+
+
+def test_integer_limits_are_classified_exactly():
+    # Revision 4 gave HYPERK_10YR_FALSIFIABLE for the integer 2.4e34 (argon F01, kill criterion 8).
+    assert v.survival_class(LIMIT_SK_INT) == "AT_THRESHOLD_NOT_EXCLUDED"
+    assert v.survival_class(LIMIT_SK_INT - 1) == "EXCLUDED_NOW"
+    assert v.survival_class(LIMIT_SK_INT + 1) == "HYPERK_10YR_FALSIFIABLE"
+    assert v.survival_class(LIMIT_HK10_INT) == "HYPERK_10YR_FALSIFIABLE"
+    assert v.survival_class(LIMIT_HK10_INT + 1) == "BEYOND_HYPERK_10YR"
+
+
+def test_integer_bands_that_binary64_limits_misplaced_are_classified_exactly():
+    # Revision 4 put 1.306e18 yr below 2.4e34 in HYPERK, and 3.825e18 yr above 7.8e34 in HYPERK.
+    assert v.survival_class(LIMIT_SK_INT - 10 ** 18) == "EXCLUDED_NOW"
+    assert v.survival_class(LIMIT_SK_INT - 2 * 10 ** 18) == "EXCLUDED_NOW"
+    assert v.survival_class(LIMIT_HK10_INT + 10 ** 18) == "BEYOND_HYPERK_10YR"
+    assert v.survival_class(LIMIT_HK10_INT + 4 * 10 ** 18) == "BEYOND_HYPERK_10YR"
+
+
+def test_binary64_limit_is_not_the_decimal_limit():
+    # float(2.4e34) lies 1.306e18 yr below the decimal 2.4e34, so as an exact integer it is excluded.
+    assert int(v.TAU_SK) == 23999999999999998693805543689027584
+    assert LIMIT_SK_INT - int(v.TAU_SK) == 1306194456310972416
+    assert v.survival_class(int(v.TAU_SK)) == "EXCLUDED_NOW"
+
+
+def test_huge_integers_are_classified_without_overflow():
+    assert v.survival_class(10 ** 310) == "BEYOND_HYPERK_10YR"
+    assert v.interval_class(10 ** 310, 10 ** 311) == "NOT_EXCLUDED_BY_CURRENT_LIMIT"
+
+
+def test_integer_intervals_at_and_across_the_limit_are_exact():
+    assert v.interval_class(LIMIT_SK_INT, LIMIT_SK_INT) == "AT_THRESHOLD_NOT_EXCLUDED"
+    assert v.interval_class(LIMIT_SK_INT - 2 * 10 ** 18, LIMIT_SK_INT - 10 ** 18) == "ALREADY_EXCLUDED"
+    assert v.interval_class(LIMIT_SK_INT - 10 ** 18, LIMIT_SK_INT) == "THRESHOLD_STRADDLING_UNRESOLVED"
+
+
+def test_decimal_and_fraction_inputs_are_exact():
+    assert v.survival_class(Decimal("2.4e34")) == "AT_THRESHOLD_NOT_EXCLUDED"
+    assert v.survival_class(Decimal("7.8e34")) == "HYPERK_10YR_FALSIFIABLE"
+    assert v.survival_class(Decimal("2.39999999999999999999e34")) == "EXCLUDED_NOW"
+    assert v.survival_class(Fraction(LIMIT_SK_INT)) == "AT_THRESHOLD_NOT_EXCLUDED"
+
+
+def test_float_inputs_are_read_as_their_shortest_decimal():
+    assert v.survival_class(2.4e34) == "AT_THRESHOLD_NOT_EXCLUDED"
+    assert v.survival_class(v.TAU_HK10) == "HYPERK_10YR_FALSIFIABLE"
+
+
+@pytest.mark.parametrize("bad", [Decimal("NaN"), Decimal("Infinity"), Decimal("-1e34")])
+def test_decimal_non_finite_or_non_positive_is_rejected(bad):
+    with pytest.raises(ValueError):
+        v.survival_class(bad)
+
+
+def test_strict_loader_rejects_duplicate_keys():
+    with pytest.raises(ValueError, match="duplicate JSON key"):
+        v.strict_loads('{"class_physical": "EXCLUDED_NOW", "class_physical": "HYPERK_10YR_FALSIFIABLE"}')
+
+
+@pytest.mark.parametrize("token", ["NaN", "Infinity", "-Infinity"])
+def test_strict_loader_rejects_nonfinite_constants(token):
+    with pytest.raises(ValueError):
+        v.strict_loads('{"x": %s}' % token)
+
+
+def test_gate_file_reads_without_duplicate_keys():
+    gate = v.strict_loads(v.GATE_PATH.read_text(encoding="utf-8"), parse_float=Decimal)
+    assert gate["inputs"]["tau_superK_yr"]["value"] == Decimal("2.4e34")

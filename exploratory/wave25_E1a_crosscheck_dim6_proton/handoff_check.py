@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Handoff replay for the Lane E1a cross-check, revision 4.
+"""Handoff replay for the Lane E1a cross-check, revision 5.
 
 check_directory replays a folder's handoff from the frozen design_gate.json:
 verification.json field by field, decisions.tsv and report.md line by line. It
-returns the mismatches, an empty list when clean. Numbers compare at relative
+returns the mismatches, an empty list when clean. Inputs, reachability controls,
+class labels, booleans, pins and the gate hash compare exactly. Derived floats
+(one-loop anchors, scaling audit, corridor, scale gain) compare at relative
 tolerance 1e-12, so last-digit libm differences across platforms do not count
-as tampering. Strings, keys, list contents and text files compare exactly.
-The replay reuses verify_dim6_corridor, so it catches tampering and drift in
-the committed outputs, not an error in a formula that both files share.
-Standard library only.
+as tampering. Keys, list contents and text files compare exactly. A duplicate
+JSON key or a non-finite constant is a mismatch. The replay reuses
+verify_dim6_corridor, so it catches tampering and drift in the committed outputs,
+not an error in a formula that both files share. Standard library only.
 """
 import argparse
-import json
 import math
 import sys
 from pathlib import Path
@@ -46,15 +47,14 @@ INPUT_ECHO = {
 DECISIONS_HEADER = "decision_id\tkind\tname\tvalue\tbasis"
 
 
-def _reject(token):
-    raise ValueError("non-finite JSON constant rejected: " + token)
-
-
-def _same(got, want):
+def _same(got, want, exact=False):
+    """Exact equality for inputs and controls (exact=True); relative 1e-12 for derived floats; labels exact."""
     if isinstance(got, bool) or isinstance(want, bool):
         return got is want
     numeric = (int, float)
     if isinstance(got, numeric) and isinstance(want, numeric):
+        if exact:
+            return float(got) == float(want)
         return math.isclose(float(got), float(want), rel_tol=1e-12, abs_tol=0.0)
     return got == want
 
@@ -64,14 +64,14 @@ def _section(payload, key):
     return value if isinstance(value, list) else []
 
 
-def _record(label, got, want):
+def _record(label, got, want, exact=False):
     """Compare one record field by field; a missing or extra field is a mismatch."""
     if not isinstance(got, dict):
         return [label + " not an object"]
     return [
         "%s.%s" % (label, field)
         for field in sorted(set(got) | set(want))
-        if field not in got or field not in want or not _same(got[field], want[field])
+        if field not in got or field not in want or not _same(got[field], want[field], exact)
     ]
 
 
@@ -85,7 +85,7 @@ def _controls_mismatches(got, want):
         if len(rows) != len(want[key]):
             problems.append("reachability_controls.%s.count" % key)
         for index, (row, expected) in enumerate(zip(rows, want[key])):
-            problems += _record("reachability_controls.%s[%d]" % (key, index), row, expected)
+            problems += _record("reachability_controls.%s[%d]" % (key, index), row, expected, exact=True)
     return problems
 
 
@@ -114,7 +114,7 @@ def validate_handoff(payload):
     if not _same(payload.get("design_gate_sha256"), v.GATE_SHA256):
         problems.append("design_gate_sha256")
     if isinstance(payload.get("inputs"), dict):
-        problems += _record("inputs", payload["inputs"], INPUT_ECHO)
+        problems += _record("inputs", payload["inputs"], INPUT_ECHO, exact=True)
     else:
         problems.append("inputs not an object")
     if isinstance(payload.get("gate_pins"), dict):
@@ -190,7 +190,7 @@ def check_directory(base):
     base = Path(base)
     problems = []
     try:
-        payload = json.loads(_read(base, "verification.json"), parse_constant=_reject)
+        payload = v.strict_loads(_read(base, "verification.json"))
         problems += validate_handoff(payload)
     except (OSError, ValueError) as err:
         problems.append("verification.json unreadable or not strict JSON: %s" % err)

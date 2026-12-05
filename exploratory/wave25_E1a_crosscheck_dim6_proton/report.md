@@ -1,14 +1,16 @@
-# E1a cross-check, revision 4: dimension-6 p -> e+ pi0 corridor
+# E1a cross-check, revision 5: dimension-6 p -> e+ pi0 corridor
 
-Independent recomputation from the frozen `design_gate.json` (revision 4, sha256 `aad1c85892d317e83fdcd9c1871263a4db0aabff9a449e1ae556bea3dd35f0a1`). Stdlib only. Outputs: `verification.json`, `decisions.tsv`, `report.md`. It checks derivations only; the sourced numbers are checked separately.
+Independent recomputation from the frozen `design_gate.json` (revision 5, sha256 `3a7abf054971a37756451b42c1858ad2b53d48cfdae2a0658ebdfdd2e81b26e3`). Stdlib only. Outputs: `verification.json`, `decisions.tsv`, `report.md`. It checks derivations only; the sourced numbers are checked separately.
 
 Builder gate pins: commit d6f2f64, blob `899817eb3065c8edc58caedf7003a09f23157e046e8a66a21f612589d682e93b`. Corridor gate pins: commit e23c9f2, blob `85100942bd78e5fe82268226cba9c3cd861f1dce926f97113a0b07fa4f805c8d`.
+
+Comparisons are exact (revision 5). The limits are the decimal values in the gate, read exactly. An int, Fraction or Decimal lifetime converts exactly. A float converts through its shortest repr, so the float 2.4e34 is the decimal 2.4e34. A float has float precision: its spacing is 4.6e18 yr near 2.4e34 and 9.2e18 yr near 7.8e34, so a float cannot place a lifetime inside a narrower band. Use int, Fraction or Decimal for inputs near a limit.
 
 Absolute partial lifetimes below are conditional on the inherited normalization `tau_ref`, which is not derived here. They are not benchmark predictions: the builder gate v1.4 (commit d6f2f64) forbids a universal normalization.
 
 ## Reachability controls (builder gate d6f2f64)
 
-Each control is classified by this verifier and compared with the builder's expected class, given here in the revision-4 labels (class_vocabulary_map in the gate). The builder's controls are classifier fixtures, not physical predictions. Two of the point rows are boundary cases implied by the builder's rules; their provenance says so.
+Each control is classified by this verifier and compared with the builder's expected class, given here in the revision-5 labels (class_vocabulary_map in the gate). The builder's controls are classifier fixtures, not physical predictions. Two of the point rows are boundary cases implied by the builder's rules; their provenance says so.
 
 | control | input [yr] | expected | got | provenance | reproduced |
 |---|---|---|---|---|---|
@@ -53,7 +55,7 @@ All controls reproduced: yes.
 - Within-tolerance pairwise anchors (not triple meetings): MSSM_1TeV:alpha1=alpha2, MSSM_1TeV:alpha1=alpha3, MSSM_1TeV:alpha2=alpha3.
 - SM non-SUSY within-tolerance anchors: none.
 
-Each class holds only at the stated normalization. The window table gives, for each physical anchor, the range of tau_ref factors over which it stays HYPERK_10YR_FALSIFIABLE. The lower end is open, because tau equal to the Super-Kamiokande limit is AT_THRESHOLD_NOT_EXCLUDED; the upper end is closed, because the within band includes the 10-year sensitivity.
+Each class holds only at the stated normalization. The window table gives, for each physical anchor, the range of tau_ref factors over which it stays HYPERK_10YR_FALSIFIABLE. The lower end is open, because tau equal to the Super-Kamiokande limit is AT_THRESHOLD_NOT_EXCLUDED; the upper end is closed, because the within band includes the 10-year sensitivity. The endpoints are binary64 ratios shown for display; no class depends on them.
 
 ## Anchor table (conditional on tau_ref)
 
@@ -105,13 +107,17 @@ Mass thresholds at which each bound is reached, for each scaling form. Every alp
 
 1. The absolute normalization (tau_ref = 1e35 yr at M_X = 1e16 GeV, alpha_G^-1 = 38) is inherited from Pillar 4. It is not derived from the hadronic matrix element or the renormalization factor, and under the gate's normalization policy it is a sensitivity reference only. The partial lifetime 1/Gamma(p -> e+ pi0) is assumed to be the quantity bounded by tau/B.
 2. The Super-Kamiokande bound 2.4e34 yr at 90% CL (450 kton-years) matches arXiv:2010.16098 in two source checks (boards #240 and #471). This lane has not re-read the paper itself.
-3. The Hyper-Kamiokande 7.8e34 yr at 90% CL for 1.9 Mton-years over 10 years matches arXiv:1805.04163 in two source checks (boards #240 and #471). This lane has not re-read it.
+3. The Hyper-Kamiokande 7.8e34 yr is a projected 90% CL sensitivity for 1.9 Mton-years over 10 years. It matches arXiv:1805.04163v2 in two source checks (boards #240 and #471) and in the full text read for revision 5 (TABLE I p. 17; TABLE XLVIII p. 255).
 4. The 1e35 yr figure is attributed to arXiv:2203.02029v2 at 3.8 Mton-years over 20 years (abstract). The text states no confidence level for it (confidence level not stated), so it is not compared at 90% CL and its scale gain is a reference only. The Pillar 4 label '~10 yr' is inconsistent with the 20-year attribution.
 5. Running is one loop only. The SUSY threshold is set at 1 TeV, so two-loop and threshold effects are not estimated.
 6. The triple tolerance (1.0 in alpha^-1), the normalization band (x3) and the 1 TeV threshold are assumptions. The marginal MSSM anchors depend on them.
 7. Gauge-boson mass matching and the M_X/M_U threshold relation are not derived. The one-loop meeting scale is used as M_X, so anchor lifetimes are conditional on that identification.
 8. Dimension-5 triplet exchange and RPV p -> nubar K+ are outside this check (Lane E1b).
 9. This is a verifier. It does not validate the builder's corridor; it recomputes the same quantities from the frozen inputs.
-10. Revision 1 was committed with its outputs in 47b5574, so its pre-generation freeze cannot be shown from history. Revision 2 was committed alone in 22e07c1, before any revision-2 output. Revision 3 changes labels and scope only; it was committed alone in d974326, before any revision-3 output. Revision 4 changes the boundary labels and adds the closed-interval classes; it was committed alone in d39c50d, before any revision-4 output. The revision-3 statement that its upper edge matched the corridor gate was wrong and is withdrawn.
+10. Revision 1 was committed with its outputs in 47b5574, so its pre-generation freeze cannot be shown from history. Revision 2 was committed alone in 22e07c1, before any revision-2 output. Revision 3 changes labels and scope only; it was committed alone in d974326, before any revision-3 output. Revision 4 changes the boundary labels and adds the closed-interval classes; it was committed alone in d39c50d, before any revision-4 output. The revision-3 statement that its upper edge matched the corridor gate was wrong and is withdrawn. Revision 5 changes the numeric comparison to exact arithmetic and the handoff replay to exact equality for inputs, controls and labels, corrects the Hyper-K citation and the channel wording, and was committed alone in 42d969d, before any revision-5 output.
 11. Closed intervals carry no Hyper-K reach label. The builder gate defines none, so an interval is not classified against the 10-year sensitivity here.
 12. The corridor gate e23c9f2 gives no class for a lifetime equal to the Super-Kamiokande limit. This lane follows the builder gate there (AT_THRESHOLD_NOT_EXCLUDED).
+13. The 10-year Hyper-Kamiokande value is a projected 90% CL sensitivity: TABLE XLVIII labels it 'Sensitivity (90% CL)' and TABLE I labels the same row '90% CL UL'. A point in HYPERK_10YR_FALSIFIABLE is forecast-testable, never a guaranteed exclusion.
+14. Boundary convention. A lifetime exactly at the 10-year sensitivity is HYPERK_10YR_FALSIFIABLE here, following the builder's at-or-below rule. The E-Matrix AMD-06 proton classifier uses a strict less-than against 7.8e34 in its reach test, so a lifetime exactly at 7.8e34 is not counted as reach there. The split is documented, not changed, and it changes no verdict in either lane.
+15. Float intake has float precision. A float lifetime is classed by the decimal of its shortest repr. Integers, Fractions and Decimals are exact; inputs near a limit should use them.
+16. The Hyper-Kamiokande source is TABLE I (p. 17) and TABLE XLVIII (p. 255). Fig. 149 is not cited: its caption, which carries the same exposure phrase, belongs to the neutrino mass-hierarchy and octant figure.

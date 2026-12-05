@@ -1,11 +1,12 @@
-"""Handoff tamper and replay tests for the Lane E1a cross-check, revision 4. Run through reproduce.py with -W error.
+"""Handoff tamper and replay tests for the Lane E1a cross-check, revision 5. Run through reproduce.py with -W error.
 
 Each tamper test edits an in-memory copy of a committed output, or a string copy of a committed
 text file, and checks that the replay reports the change. Nothing committed is written. The replay
 into a temporary folder writes only there.
 """
 import copy
-import json
+import math
+import re
 import sys
 from pathlib import Path
 
@@ -29,7 +30,7 @@ def _read(name):
 
 
 def _committed():
-    return json.loads(_read("verification.json"), parse_constant=hc._reject)
+    return v.strict_loads(_read("verification.json"))
 
 
 def _tampered(mutate):
@@ -199,7 +200,7 @@ def test_nonstrict_handoff_file_is_reported(tmp_path):
 def test_nonfinite_constants_are_rejected_by_the_loader():
     for token in ('{"x": NaN}', '{"x": Infinity}', '{"x": -Infinity}'):
         with pytest.raises(ValueError):
-            json.loads(token, parse_constant=hc._reject)
+            v.strict_loads(token)
 
 
 def test_dropped_reachability_control_is_detected():
@@ -260,3 +261,63 @@ def test_tampered_controls_table_in_report_is_detected():
     tampered = text.replace("| yes |", "| no |", 1)
     assert tampered != text
     assert hc.validate_report(tampered)
+
+
+# Revision 5 (argon F02): inputs, controls and labels compare exactly; duplicate keys are rejected.
+
+def test_superk_echo_shifted_by_2e22_yr_is_detected():
+    # Revision 4 passed this shift at relative tolerance 1e-12 (relative size 8.3e-13).
+    problems = _tampered(lambda d: d["inputs"].__setitem__(
+        "tau_superK_yr", d["inputs"]["tau_superK_yr"] + 2.0e22))
+    assert "inputs.tau_superK_yr" in problems
+
+
+def test_superk_echo_one_ulp_away_is_detected():
+    problems = _tampered(lambda d: d["inputs"].__setitem__(
+        "tau_superK_yr", math.nextafter(2.4e34, math.inf)))
+    assert "inputs.tau_superK_yr" in problems
+
+
+def test_point_control_shifted_by_2e22_yr_is_detected():
+    def mutate(d):
+        row = d["reachability_controls"]["points"][3]
+        assert row["tau_years"] == 2.4e34
+        row["tau_years"] += 2.0e22
+    assert "reachability_controls.points[3].tau_years" in _tampered(mutate)
+
+
+def test_interval_control_one_ulp_away_is_detected():
+    def mutate(d):
+        row = d["reachability_controls"]["intervals"][2]   # [2.4e34, 2.4e34]
+        row["interval_years"][1] = math.nextafter(row["interval_years"][1], math.inf)
+    assert "reachability_controls.intervals[2].interval_years" in _tampered(mutate)
+
+
+def test_derived_float_shifted_by_one_part_in_1e9_is_detected():
+    def mutate(d):
+        d["anchors"][3]["tau_physical_yr"] *= 1.0 + 1e-9
+    assert MSSM_ALPHA1_ALPHA2 + ".tau_physical_yr" in _tampered(mutate)
+
+
+def _duplicated_class_verification(tmp_path, forged_first):
+    """Copy the committed folder with a repeated class_physical key; the replay must report it."""
+    text = _read("verification.json")
+    match = re.search(r'"class_physical": ("[A-Z_0-9]+")', text)
+    assert match is not None
+    true_label = match.group(1)
+    forged = '"EXCLUDED_NOW"' if true_label != '"EXCLUDED_NOW"' else '"BEYOND_HYPERK_10YR"'
+    first, second = (forged, true_label) if forged_first else (true_label, forged)
+    doubled = '"class_physical": ' + first + ', "class_physical": ' + second
+    (tmp_path / "verification.json").write_text(text[:match.start()] + doubled + text[match.end():], encoding="utf-8")
+    (tmp_path / "decisions.tsv").write_text(_read("decisions.tsv"), encoding="utf-8")
+    (tmp_path / "report.md").write_text(_read("report.md"), encoding="utf-8")
+    return hc.check_directory(tmp_path)
+
+
+def test_duplicate_key_with_forged_value_first_is_reported(tmp_path):
+    # Revision 4 passed this: json keeps the last value, so the replay saw the true label.
+    assert any("duplicate JSON key" in p for p in _duplicated_class_verification(tmp_path, forged_first=True))
+
+
+def test_duplicate_key_with_forged_value_last_is_reported(tmp_path):
+    assert any("duplicate JSON key" in p for p in _duplicated_class_verification(tmp_path, forged_first=False))
