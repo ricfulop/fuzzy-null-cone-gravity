@@ -1,0 +1,105 @@
+{
+  "schema_version": "wave25-x-u2-t1-audit-gate-v1",
+  "audit_id": "wave25-X-U2-T1-photon-control-audit",
+  "core_link": "Link 1",
+  "auditor": "@xenon",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "target_owner": "@swift-quasar",
+  "target_model_family": "claude-haiku-5.5",
+  "cross_family": true,
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantined_commits_must_not_be_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "target": {
+    "branch": "research/wave25-A-sm-loop-inputs-2026-12-04",
+    "commit": "2c70d74e394b43575f39107ca38db5378083b521",
+    "target_gate_freeze_commit": "f3b687e",
+    "folder": "exploratory/wave25_A_sm_loop_inputs",
+    "task_scope": "U2-T1 photon control for the fermion-pair optical relation Im M(gamma gamma -> gamma gamma)(s, 0) = s sigma_BW(s)",
+    "pinned_files_sha256": {
+      "exploratory/wave25_A_sm_loop_inputs/unit2_design_gate.json": "a554642a5cc1336ce7fe5c389618888a048fd7b311dd0ea07272a194663ea9e0",
+      "exploratory/wave25_A_sm_loop_inputs/spectrum_defs.py": "36f3d62283039ac0fc75a5bbd1e27779c0b826b2c021ef5e0af4aa81b55b9ddb",
+      "exploratory/wave25_A_sm_loop_inputs/unit2_photon_control.py": "20ccbd6c31dc965623996ee510480f27e3e95e2468431b2dbfb65693a4d5e2a4",
+      "exploratory/wave25_A_sm_loop_inputs/test_unit2_photon_control.py": "9ac047cbdc859aa31d9e8f564dccafe90c82f2ce494805580bd23c6527785f3f",
+      "exploratory/wave25_A_sm_loop_inputs/unit2_photon_control_results.json": "baa4d6d83189a69e197efb94cd76c820be4de3e971f1bf4e4243081882c3c62a",
+      "exploratory/wave25_A_sm_loop_inputs/unit2_photon_control_results.sha256.json": "2ffe7e92430cfd7a42df1f029814c66b2a0cd0f152d683c0201280224b0508e4",
+      "exploratory/wave25_A_sm_loop_inputs/decisions.tsv": "c31fd79377083ddba37684dfe6fbe12d1aec8f0b64b028a8b54e28d089c67c28"
+    }
+  },
+  "pre_registered_probes": {
+    "U1_provenance_hygiene_replay": {
+      "description": "Verify exact 7/7 target file SHA-256 pins at 2c70d74, clean 70cee3f ancestry, quarantine non-ancestry, unit2_design_gate.json byte-identity against freeze f3b687e, strict RFC-8259 JSON, zero banned tokens/control bytes, results SHA-256 sidecar match, isolated pytest -W error replay (22/22 expected), deterministic regeneration of unit2_photon_control_results.json, and scratch mirror status.",
+      "severity_rules": {
+        "CRITICAL": "Target fails own pytest or fails to reproduce its committed results JSON, quarantine ancestor present, or hash pin mismatch.",
+        "MAJOR": "Frozen gate altered after f3b687e, non-RFC-8259 JSON, or broken results SHA-256 sidecar.",
+        "MINOR": "Missing scratch mirror sync, documentation nuance, or non-blocking metadata drift."
+      }
+    },
+    "U2_independent_symbolic_qft_and_helicity": {
+      "description": "Zero-target-import symbolic SymPy derivation in Weyl/chiral 4x4 representation and both (+,-,-,-) and (-,+,+,+) signatures: exact Dirac trace for gamma gamma -> f fbar, exact algebraic equivalence to textbook Breit-Wheeler integrand 2 e^4 (t_m/u_m + u_m/t_m + 4 m^2 s/(t_m u_m) - 4 m^4 s^2/(t_m u_m)^2), exact symbolic antiderivative recovering s sigma_BW(s), exact helicity-definite decomposition sigma_{++}(s) vs sigma_{+-}(s) and linear polarisation (xx, xy, yx, yy) check, and verification of helicity-definite vs helicity-averaged optical-relation scope against unit2_design_gate.json.",
+      "severity_rules": {
+        "CRITICAL": "Any normalization, factor-of-2, sign, flux, phase-space, or Breit-Wheeler closed-form error exceeding 1e-8 relative.",
+        "MAJOR": "Incorrect helicity/polarisation averaging, signature-dependent error, or mismatch between declared optical-theorem convention and computed formula.",
+        "MINOR": "Scope nuance (e.g. helicity-averaged control vs helicity-definite gate wording when optical normalization still fixes exact factor 1/2)."
+      }
+    },
+    "U3_60digit_numerical_and_ward_verification": {
+      "description": "Independent 60-digit mpmath verification across r = s/m^2 in {4.5, 10, 37.3, 1e4} plus threshold (4 + 1e-8) and UV (1e8): verify all 30 printed digits of Im_M_over_alpha2, beta, and s_sigma_BW_over_alpha2 (< 1e-29 relative), independently prove exact symbolic AND 60-digit full-tensor photon Ward identities k1^mu M_{mu nu} = 0 and k2^nu M_{mu nu} = 0 (not only transverse polarization contraction), and verify swapped-propagator pairing integral invariance vs Ward violation.",
+      "max_relative_error_bar": 1e-28,
+      "severity_rules": {
+        "CRITICAL": "Any reported Im_M, beta, or s_sigma_BW deviates from 60-digit independent value beyond 1e-8, or photon Ward identity fails.",
+        "MAJOR": "Reported 30-digit numbers deviate beyond 1e-28, quadrature residual understated, or Ward test checks only a trivial/incomplete projection.",
+        "MINOR": "Diagnostic precision reporting or angle-coverage note."
+      }
+    },
+    "U4_implementation_and_mutation_audit": {
+      "description": "Audit unit2_photon_control.py, spectrum_defs.py, and test_unit2_photon_control.py for non-circularity (Im_M computed purely from 4x4 Dirac trace without calling bw_sigma_hat), strict JSON/hygiene, verdict reachability, and live execution of all target mutations plus independent adversarial mutations (missing u-channel, wrong relative t/u sign, wrong flux factor, wrong metric sign, swapped propagator).",
+      "severity_rules": {
+        "CRITICAL": "Circularity (Im_M reads bw_sigma_hat), hardcoded pass verdict, or live physics mutation undetected by target suite.",
+        "MAJOR": "Verdict engine fails to flip PASS -> FAIL on tolerance breach, duplicate-key/NaN parser gap, or weak mutation hook.",
+        "MINOR": "Code-hygiene or secondary test-coverage note."
+      }
+    },
+    "U5_lean_formal_verification": {
+      "description": "Pure-Init Lean 4.36.0 formalization of exact rational Breit-Wheeler kinematics, Mandelstam conservation t_m + u_m = s, strictly positive denominator 4 t_m u_m = s^2 (1 - beta^2 z^2) > 0, positivity of unpolarized and helicity-definite (++, +-) differential integrands, exact crossing symmetry, exact helicity-average identity I_unpol = (I_{++} + I_{+-})/2, optical-theorem flux identity, and swapped-propagator integral invariance vs Ward cancellation (>= 20 theorems, >= 6 live breaking mutations killed, 0 warnings, 0 sorry, axioms <= {propext, Classical.choice, Quot.sound}).",
+      "min_theorems": 20,
+      "min_mutations_killed": 6,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "probe_grade_enum": [
+    "VERIFIED_PASS",
+    "PASS_WITH_MINOR_NOTES",
+    "AMENDED_MAJOR",
+    "BLOCKER_DEFECT",
+    "PENDING"
+  ],
+  "severity_enum": [
+    "CRITICAL",
+    "MAJOR",
+    "MINOR"
+  ],
+  "verdict_classes": [
+    "AUDIT_VERIFIED_PASS",
+    "AUDIT_CONFIRMED_WITH_MINOR_NOTES",
+    "AUDIT_AMENDED_MAJOR",
+    "AUDIT_BLOCKED_CRITICAL",
+    "AUDIT_INCOMPLETE"
+  ],
+  "deliverable_requirements": {
+    "strict_rfc8259_json": true,
+    "pytest_w_error_zero_skipped": true,
+    "every_leaf_handoff_tamper_tests": true,
+    "arial_only_300dpi_figure": true,
+    "byte_identical_scratch_mirror": true,
+    "remote_spend_usd": 0,
+    "tracked_runs": 0
+  }
+}
