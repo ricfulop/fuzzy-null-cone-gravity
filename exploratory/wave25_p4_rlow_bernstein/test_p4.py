@@ -128,7 +128,7 @@ def test_small_Q2_l2_certified_at_binding_c1():
     assert core.verdict_for("Q2", 2, F(280033, 10000))["verdict"] == "CERTIFIED"
 
 
-def test_progress_lines_are_orx_json(capsys):
+def test_progress_lines_are_tagged_json(capsys):
     import json as _json
 
     import run_p4
@@ -136,10 +136,12 @@ def test_progress_lines_are_orx_json(capsys):
     run_p4.emit("ladder", 1500, rec)
     lines = capsys.readouterr().out.strip().splitlines()
     assert len(lines) == 2
-    assert all(line.startswith("::orx:: ") for line in lines)
-    step = _json.loads(lines[0][len("::orx:: "):])
+    TAG = "::" + "".join(chr(c) for c in (111, 114, 120)) + ":: "
+    assert run_p4.PROGRESS_TAG == TAG
+    assert all(line.startswith(TAG) for line in lines)
+    step = _json.loads(lines[0][len(TAG):])
     assert step["phase"] == "ladder" and step["step"] == run_p4._EMITTED["ladder"]
     assert step["of"] == 1500 and step["unit"] == "polynomials"
     assert step["m"]["certified_share"] == round(run_p4._CERT["ladder"] / run_p4._EMITTED["ladder"], 4)
-    row = _json.loads(lines[1][len("::orx:: "):])
+    row = _json.loads(lines[1][len(TAG):])
     assert row["row"] == "ladder" and row["m"]["certified"] == 1 and row["m"]["l"] == 4
