@@ -1,0 +1,7 @@
+[
+  {"regex": "^STAGE phase=checks step=(?P<step>[0-9]+) of=(?P<of>[0-9]+)$", "phase": "checks", "unit": "checks"},
+  {"regex": "^STAGE phase=solve_abundance step=(?P<step>[0-9]+) of=(?P<of>[0-9]+)$", "phase": "solve_abundance", "unit": "f_a values"},
+  {"regex": "^STAGE phase=audit_export step=(?P<step>[0-9]+) of=(?P<of>[0-9]+)$", "phase": "audit_export", "unit": "handoff"},
+  {"regex": "^ROW phase=propagate step=(?P<step>[0-9]+) of=(?P<of>[0-9]+) fa=(?P<fa_GeV>[0-9.eE+-]+) xi=(?P<fI_over_fa>[0-9.eE+-]+) theta=(?P<theta_i>[0-9.eE+-]+) D=(?P<D>[0-9.eE+-]+) H_iso=(?P<H_iso_GeV>[0-9.eE+-]+) H_pq=(?P<H_PQ_GeV>[0-9.eE+-]+) H_active=(?P<H_active_GeV>[0-9.eE+-]+) r_iso=(?P<r_iso_ceiling>[0-9.eE+-]+) r_active=(?P<r_active_ceiling>[0-9.eE+-]+) pq_limited=(?P<pq_limited>[01]) low=(?P<half_ceiling_verdict>[A-Z_]+) high=(?P<double_ceiling_verdict>[A-Z_]+)$", "phase": "propagate", "row": "corridor", "unit": "rows"},
+  {"regex": "^METRIC name=(?P<name>[A-Za-z_]+) value=(?P<value>[0-9.eE+-]+)$", "phase": "audit_export"}
+]

@@ -1,0 +1,16 @@
+<view headline="max_r_iso_ceiling max_H_iso_GeV">
+  <text>Conditional full-DM misalignment screen: maximum isocurvature-derived r ceiling {max_r_iso_ceiling}; rows with an active PQ ceiling {pq_limited_rows}. This is not a vacuum-level grade.</text>
+  <table name="corridor" columns="fa_GeV fI_over_fa theta_i D H_iso_GeV H_PQ_GeV H_active_GeV r_iso_ceiling r_active_ceiling pq_limited half_ceiling_verdict double_ceiling_verdict" last="12" />
+  <stats of="row_count max_r_iso_ceiling min_H_iso_GeV max_H_iso_GeV pq_limited_rows max_abundance_relative_residual max_response_fd_relative_error" />
+</view>
+<signal name="row_count" label="Corridor rows" digits="0" />
+<signal name="max_r_iso_ceiling" label="Maximum r from CDI ceiling" digits="6" better="higher" />
+<signal name="min_H_iso_GeV" label="Minimum CDI Hubble ceiling (GeV)" digits="3" />
+<signal name="max_H_iso_GeV" label="Maximum CDI Hubble ceiling (GeV)" digits="3" better="higher" />
+<signal name="pq_limited_rows" label="Rows limited by PQ survival" digits="0" />
+<signal name="max_abundance_relative_residual" label="Maximum abundance residual" digits="3" better="lower" />
+<signal name="max_response_fd_relative_error" label="Maximum derivative check error" digits="3" better="lower" />
+<signal name="peak_rss_bytes" label="Peak resident memory (bytes)" digits="0" better="lower" />
+<signal name="load_1m_before" label="Spark 1-minute load before run" digits="2" better="lower" />
+<signal name="mem_available_before_bytes" label="Spark available memory before run (bytes)" digits="0" better="higher" />
+<signal name="memory_guard_minimum_bytes" label="Minimum memory required by guard (bytes)" digits="0" />
