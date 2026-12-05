@@ -58,15 +58,18 @@ def test_prefactor_ppbar_equals_target_identically(name):
 
 
 def test_bracket_factor_lemma_on_free_spinors():
-    """The bracket-to-invariant step: for every pair i < j, <ij>[ij] = -s_ij on free spinors (no on-shell input), and
+    """The bracket-to-invariant step: for every ordered pair i != j (CLASSES uses i > j too, e.g. ("s", 4, 1), @swift-pumice
+    #4018), <ij>[ij] = -s_ij on free spinors (no on-shell input), and
     g1_prefactor_check.value(swap=True) swaps angle <-> square on the same ordered pair, so P Pbar factorizes into
     (<ij>[ij])^p exactly. Expanding the full degree-40 products on the rational parametrization is avoided (D80)."""
     lam = [sp.symbols("a%d_0:2" % i) for i in range(1, 5)]
     lt = [sp.symbols("b%d_0:2" % i) for i in range(1, 5)]
-    for i in range(4):
-        for j in range(i + 1, 4):
-            sij = _ang(lam[i], lam[j]) * _ang(lt[j], lt[i])
-            assert sp.expand(_ang(lam[i], lam[j]) * _ang(lt[i], lt[j]) + sij) == 0
+    used = {(i - 1, j - 1) for _, brs, _ in G.CLASSES.values() for _, i, j, _ in brs}
+    pairs = [(i, j) for i in range(4) for j in range(4) if i != j]
+    assert used <= set(pairs) and any(i > j for i, j in used)
+    for i, j in pairs:
+        sij = _ang(lam[i], lam[j]) * _ang(lt[j], lt[i])
+        assert sp.expand(_ang(lam[i], lam[j]) * _ang(lt[i], lt[j]) + sij) == 0
 
 
 def test_prefactor_symbolic_mutation_fails():
