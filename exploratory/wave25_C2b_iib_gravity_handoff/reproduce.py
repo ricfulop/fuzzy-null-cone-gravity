@@ -63,6 +63,16 @@ def _nonempty_text(row, key):
     return isinstance(row, dict) and isinstance(row.get(key), str) and bool(row[key].strip())
 
 
+def _matches_channel_set(value, expected):
+    return (
+        isinstance(value, list)
+        and bool(value)
+        and all(isinstance(channel, str) and channel.strip() for channel in value)
+        and len(value) == len(set(value))
+        and set(value) == set(expected)
+    )
+
+
 def _template(reason):
     return {"verdict": "TEMPLATE_CHECK_REQUIRED", "reason": reason, "lambda_um": None}
 
@@ -147,13 +157,10 @@ def classify(candidate, gate=None):
         return _template("omitted-mode evidence lacks apparatus coverage")
     channels = coverage["torque_channels"]
     if (
-        not isinstance(channels, list)
-        or not channels
-        or any(not isinstance(channel, str) or not channel.strip() for channel in channels)
-        or len(set(channels)) != len(channels)
+        not _matches_channel_set(channels, gate["constants"]["apparatus_torque_channels"])
         or not _nonempty_text(coverage, "response_fit_id")
     ):
-        return _template("omitted-mode evidence is not bound to identified torque channels and a response fit")
+        return _template("omitted-mode evidence does not cover the declared Eot-Wash torque channels and response fit")
     separation_coverage = interval(coverage, "fitted_separations_um", positive=True)
     lambda_coverage = interval(coverage, "fitted_yukawa_range_um", positive=True)
     required_separations = tuple(Decimal(value) for value in gate["constants"]["apparatus_fitted_separation_um"])
@@ -169,13 +176,20 @@ def classify(candidate, gate=None):
     response = candidate["matched_response"]
     if (
         not isinstance(response, dict)
-        or set(response) != {"status", "kind", "evidence_id", "likelihood_convention"}
+        or set(response) != {"status", "kind", "evidence_id", "likelihood_convention", "response_fit_id", "torque_channels"}
         or response.get("status") != "verified"
         or response.get("kind") != "single_yukawa"
         or response.get("likelihood_convention") != gate["reference_filter"]["likelihood_convention"]
         or not _nonempty_text(response, "evidence_id")
+        or not _nonempty_text(response, "response_fit_id")
+        or not _matches_channel_set(response.get("torque_channels"), gate["constants"]["apparatus_torque_channels"])
     ):
         return _template("apparatus response is not matched to the pinned single-Yukawa likelihood convention")
+    if (
+        coverage["response_fit_id"] != response["response_fit_id"]
+        or set(coverage["torque_channels"]) != set(response["torque_channels"])
+    ):
+        return _template("omitted-mode evidence and single-term response do not share the same fit ID and channel set")
 
     if len(candidate["modes"]) != 1:
         return _template("multi-mode spectrum requires a matched apparatus response")
@@ -232,6 +246,11 @@ def build_handoff():
             "comparison_quantity": "abs_alpha",
             "lambda_min_strict_um": gate["constants"]["single_yukawa_lambda_min_strict_um"],
             "lambda_max_inclusive_um": gate["constants"]["single_yukawa_lambda_max_inclusive_um"],
+        },
+        "apparatus_coverage": {
+            "torque_channels": gate["constants"]["apparatus_torque_channels"],
+            "fitted_separations_um": gate["constants"]["apparatus_fitted_separation_um"],
+            "fitted_yukawa_range_um": gate["constants"]["apparatus_fitted_yukawa_range_um"],
         },
         "controls": controls,
         "new_prospective_tests": gate["limits"]["new_prospective_tests"],

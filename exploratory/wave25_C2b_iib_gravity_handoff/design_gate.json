@@ -22,6 +22,7 @@
     "single_yukawa_required_spin": 2,
     "apparatus_fitted_separation_um": ["52", "3000"],
     "apparatus_fitted_yukawa_range_um": ["5", "9000"],
+    "apparatus_torque_channels": ["18ω", "54ω", "120ω"],
     "flat_circle_first_shell_radius_min_strict_um": "30",
     "flat_circle_first_shell_radius_max_strict_um": "52",
     "flat_circle_first_shell_alpha": "2.666666666666666666666666667"
@@ -37,8 +38,8 @@
     "other_light_forces_complete",
     "omitted_mode_bound"
   ],
-  "single_yukawa_rule": "Use only Lee et al. Fig. 5's 95% abs_alpha likelihood construction, not the distinct signed-positive alpha95 table. The adapter's supported model subset is wholly attractive: signed alpha >= 1 then implies |alpha| >= 1 under that abs_alpha boundary. Apply the limit only when the entire lab-frame wavelength interval lies strictly above 38.6 um and at or below 100 um, the mode has spin 2, and the single-term response is explicitly matched with likelihood_convention=abs_alpha. Wavelength is [hbar_c/E_max, hbar_c/E_min] for a positive lab-frame mass-energy interval [E_min,E_max]. Omitted-mode evidence must bind to the measured torque channels, full fitted separation interval [52,3000] um, and full fitted Yukawa range [5,9000] um.",
-  "template_rule": "Geometry-only or KK-scale-only inputs, an unresolved or multi-mode tower, missing frame conversion or matter overlap provenance, omission evidence scoped only to the 38.6-100 um decision window, another light force, or an unmatched apparatus response return TEMPLATE_CHECK_REQUIRED. The flat-circle first-shell result is not applied by this adapter; it remains a separate leading-mode-only template and does not exclude a full tower.",
+  "single_yukawa_rule": "Use only Lee et al. Fig. 5's 95% abs_alpha likelihood construction, not the distinct signed-positive alpha95 table. The adapter's supported model subset is wholly attractive: signed alpha >= 1 then implies |alpha| >= 1 under that abs_alpha boundary. Apply the limit only when the entire lab-frame wavelength interval lies strictly above 38.6 um and at or below 100 um, the mode has spin 2, and the single-term response is explicitly matched with likelihood_convention=abs_alpha. Wavelength is [hbar_c/E_max, hbar_c/E_min] for a positive lab-frame mass-energy interval [E_min,E_max]. Both the matched response and omitted-mode evidence must identify the same fit ID and all measured torque harmonics {18ω,54ω,120ω}, with full fitted separation interval [52,3000] um and full fitted Yukawa range [5,9000] um.",
+  "template_rule": "Geometry-only or KK-scale-only inputs, an unresolved or multi-mode tower, missing frame conversion or matter overlap provenance, omission evidence scoped only to the 38.6-100 um decision window, a channel set other than {18ω,54ω,120ω}, a response-fit ID mismatch, another light force, or an unmatched apparatus response return TEMPLATE_CHECK_REQUIRED. The flat-circle first-shell result is not applied by this adapter; it remains a separate leading-mode-only template and does not exclude a full tower.",
   "verdicts": [
     "PUBLISHED_SINGLE_YUKAWA_EXCLUSION",
     "NO_EXCLUSION_FROM_THIS_RULE",
@@ -77,7 +78,9 @@
           "status": "verified",
           "kind": "single_yukawa",
           "evidence_id": "synthetic-response-match",
-          "likelihood_convention": "abs_alpha"
+          "likelihood_convention": "abs_alpha",
+          "response_fit_id": "synthetic-full-response-fit",
+          "torque_channels": ["18ω", "54ω", "120ω"]
         },
         "other_light_forces": [],
         "other_light_forces_complete": true,
@@ -86,7 +89,7 @@
           "max_abs_alpha": 0.0,
           "evidence_id": "synthetic-omitted-mode-bound",
           "coverage": {
-            "torque_channels": ["synthetic-harmonic-1", "synthetic-harmonic-2", "synthetic-harmonic-3"],
+            "torque_channels": ["18ω", "54ω", "120ω"],
             "fitted_separations_um": [52, 3000],
             "fitted_yukawa_range_um": [5, 9000],
             "response_fit_id": "synthetic-full-response-fit"
@@ -112,7 +115,7 @@
           {"mode_id": "n1", "spin": 2, "mass_mev": [4.0, 4.8], "alpha_gn_signed": [1.0, 2.0], "visible_matter_overlap": {"attractor": [0.5, 1.0], "test_mass": [0.5, 1.0], "profile_provenance": "synthetic-control-only"}},
           {"mode_id": "n2", "spin": 2, "mass_mev": [8.0, 9.0], "alpha_gn_signed": [1.0, 2.0], "visible_matter_overlap": {"attractor": [0.5, 1.0], "test_mass": [0.5, 1.0], "profile_provenance": "synthetic-control-only"}}
         ],
-        "matched_response": {"status": "unresolved", "kind": "full_tower", "evidence_id": "", "likelihood_convention": "abs_alpha"},
+        "matched_response": {"status": "unresolved", "kind": "full_tower", "evidence_id": "", "likelihood_convention": "abs_alpha", "response_fit_id": "", "torque_channels": []},
         "other_light_forces": [],
         "other_light_forces_complete": true,
         "omitted_mode_bound": {"status": "unresolved", "max_abs_alpha": 2.0, "evidence_id": "", "coverage": {"torque_channels": [], "fitted_separations_um": [52, 3000], "fitted_yukawa_range_um": [38.6, 100], "response_fit_id": ""}}
@@ -142,10 +145,10 @@
             "visible_matter_overlap": {"attractor": [0.9, 1.0], "test_mass": [0.9, 1.0], "profile_provenance": "synthetic-control-only"}
           }
         ],
-        "matched_response": {"status": "verified", "kind": "single_yukawa", "evidence_id": "synthetic-response-match", "likelihood_convention": "abs_alpha"},
+        "matched_response": {"status": "verified", "kind": "single_yukawa", "evidence_id": "synthetic-response-match", "likelihood_convention": "abs_alpha", "response_fit_id": "synthetic-full-response-fit", "torque_channels": ["18ω", "54ω", "120ω"]},
         "other_light_forces": [],
         "other_light_forces_complete": true,
-        "omitted_mode_bound": {"status": "none_in_measured_response", "max_abs_alpha": 0.0, "evidence_id": "synthetic-omitted-mode-bound", "coverage": {"torque_channels": ["synthetic-harmonic-1", "synthetic-harmonic-2", "synthetic-harmonic-3"], "fitted_separations_um": [52, 3000], "fitted_yukawa_range_um": [5, 9000], "response_fit_id": "synthetic-full-response-fit"}}
+        "omitted_mode_bound": {"status": "none_in_measured_response", "max_abs_alpha": 0.0, "evidence_id": "synthetic-omitted-mode-bound", "coverage": {"torque_channels": ["18ω", "54ω", "120ω"], "fitted_separations_um": [52, 3000], "fitted_yukawa_range_um": [5, 9000], "response_fit_id": "synthetic-full-response-fit"}}
       },
       "expected_verdict": "NO_EXCLUSION_FROM_THIS_RULE"
     }

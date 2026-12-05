@@ -34,6 +34,13 @@ def test_likelihood_convention_is_explicit_and_pinned_to_abs_alpha():
     assert handoff["single_yukawa_limit"]["signed_alpha_min_inclusive"] == "1"
 
 
+def test_handoff_pins_apparatus_channels_and_fit_domain():
+    handoff = reproduce.build_handoff()
+    assert handoff["apparatus_coverage"]["torque_channels"] == ["18ω", "54ω", "120ω"]
+    assert handoff["apparatus_coverage"]["fitted_separations_um"] == ["52", "3000"]
+    assert handoff["apparatus_coverage"]["fitted_yukawa_range_um"] == ["5", "9000"]
+
+
 def test_signed_positive_convention_cannot_use_absolute_alpha_crossing():
     case = copy.deepcopy(BASE)
     case["matched_response"]["likelihood_convention"] = "signed_positive"
@@ -70,6 +77,10 @@ def test_boolean_schema_version_is_not_integer_one():
         lambda case: case["omitted_mode_bound"]["coverage"].update({"fitted_yukawa_range_um": [38.6, 100]}),
         lambda case: case["omitted_mode_bound"]["coverage"].update({"torque_channels": []}),
         lambda case: case["omitted_mode_bound"]["coverage"].update({"fitted_separations_um": [52, 100]}),
+        lambda case: case["omitted_mode_bound"]["coverage"].update({"torque_channels": ["unrelated"]}),
+        lambda case: case["omitted_mode_bound"]["coverage"].update({"response_fit_id": "unrelated-fit"}),
+        lambda case: case["matched_response"].update({"torque_channels": ["unrelated"]}),
+        lambda case: case["matched_response"].update({"response_fit_id": "unrelated-fit"}),
     ],
 )
 def test_missing_or_unresolved_physics_routes_to_template(mutation):
