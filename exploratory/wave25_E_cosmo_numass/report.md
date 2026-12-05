@@ -1622,3 +1622,46 @@ Still open in this slice: M20 to M29, M31, M32, M34 to M37, M40 and M41, and the
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (265 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
 -B reproduce_v2.py.
+
+## Reproduce step, slice 2, forty-fifth commit (E-cosmo D106)
+
+Calcite ruled on M20 in three steps. #8947 set the scope: binary64 box-edge and floor comparisons only. #9062 fixed the
+convention: each exact Edge input and the sum are cast to binary64, and x + sqrt(A) + sqrt(B) is evaluated left to right per
+operation. #9082 chose the registration (Choice A): kill set T24, T31_partition, T32, T33 and points, the 21 measured flips
+pinned, the freeze-note flips kept as provenance, the T31_partition expectation moved to seven mutants, and M21 kept for the
+next decision. This commit does that and nothing else.
+
+- **Mutant.** M20 (binary64_box) reads the box-edge and floor comparisons of label, classify_interval and classify_joint in
+  binary64 for that run only (_BINARY64_COMPARE, read by box_sign). The 3x guard, the input validation, the cosmology
+  thresholds and the reported values stay exact.
+- **Kill roster.** KILL_CHECKS is unchanged and M20 adds no check. KILLED_BY and the kill table list M20 as T24,
+  T31_partition, T32, T33 and points. No other mutant's kill set changes.
+- **Measured set.** Under M20, 13 point flips and 8 interval flips move, 21 in all, pinned by a test. T31_partition fails
+  under M20, so its measured set is now M1, M15, M19, M2, M20, M4 and M8 (seven). T31_handoff does not fail under M20, so its
+  measured set stays M5 alone. The base run still has T34_gap_claim as its only FAIL.
+- **Provenance and coverage.** The gate's M20 note lists B01, B04 and B05. They lie inside the 21 flips and are kept as
+  provenance only. The D77 coverage gap is four interval labels that no check reads: I20 (FAIL_OSC to MARGINAL_OSC), I23
+  (MARGINAL_OSC to SURVIVES_OSC_LCDM), I28 (MARGINAL_OSC to FAIL_OSC) and I29 (MARGINAL_OSC to SURVIVES_OSC_LCDM). They are
+  recorded in their own test, and no label check is added (#9126).
+- **Named-role pin (#9249).** Each of the nine v2.9 brackets has width exactly 1e-41. For corner min or best, lo is the
+  outside endpoint and hi the inside endpoint; for corner max, lo is inside and hi outside. The signs of (lo, hi) against
+  their edge are (-1, +1) for all nine. The three T33 rows carry outside_label FAIL_OSC. This is text in the record; no source
+  changes.
+- **Join (#9199).** Each v2.9 boundary-reference id is both an edge-row name and a handoff name. Symbolic equality stays
+  separate from the numeric neighbour replay.
+- **Unchanged.** design_gate_v2_9.json (sha256 b0451d7e6d19b637c3ad623e7aff8e8bd3e7d59be6cafd5bc76bf18dcabbb730), design_gate_v2_8.json, the handoff block (six v2.8 and nine v2.9
+  records) and every other mutant's record. The record differs from D105 only in the decision, the open list and the M20
+  entry.
+
+Results sha256 99823f053c6655c148f36a580f6b330ada4902c3e6c0b952f61c572d6817f641 (was 9ff895732d08b02d5e7f4bb35f5613ccbbedb8e8abbdec0ca542e480420f1770). A fresh build in the verifier reproduces the file byte for byte.
+
+Tests. 272 passed under -W error with 0 skipped, against 265 at D105: six new M20 tests (the switch and the inputs, the exact
+3x guard, the edge formula, the 21 flips, the four unread labels, and the failure counts) and one new parametrized kill-table
+case. The T31_partition test is renamed to say seven mutants.
+
+Still open in this slice: M21 to M29, M31, M32, M34 to M37, M40 and M41, and the gate-owner scope rulings for them. M21 waits
+for review of this record, and #9098 holds its scope preflight.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (272 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1
+python3 -I -B reproduce_v2.py.

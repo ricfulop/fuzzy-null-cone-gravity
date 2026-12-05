@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D105).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D106).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -913,6 +913,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M17", ["T17", "T23", "T28"]),
     ("M18", ["T17", "T23", "T24", "T28"]),
     ("M19", ["T23", "T24", "T31_partition", "T32", "T33", "points"]),
+    ("M20", ["T24", "T31_partition", "T32", "T33", "points"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -2074,6 +2075,122 @@ def test_M19_fails_points_T23_T24_T32_and_T33_only_and_leaves_the_gate_and_the_s
     assert rp._POINT_BOXFREE.get() is False       # run_checks resets the switch
 
 
+# ---------------------------------------------------------------- M20, the box and floor comparisons in binary64 (D106)
+
+# The gate's M20 line is the box-edge and floor comparisons in binary64; its freeze list (B01, B04, B05) is provenance only.
+# calcite #8947 fixes the scope: the classifier's box-edge and decision-floor comparisons (S_min(0), the central floors, the
+# fixed-lightest edges and the joint hull edges) read the sum and the edge in binary64, while the 3x guard, the input checks,
+# the cosmology thresholds and the reported values stay exact. The pinned convention (calcite #9062) casts the exact Edge
+# inputs and the sum to binary64 and evaluates x + sqrt(A) + sqrt(B) left to right. calcite #9082 rules the registration:
+# the kill set is T24, T31_partition, T32, T33 and points, and the 21 live flips below are pinned, with the freeze list kept
+# as provenance. The four interval flips that no check reads (I20, I23, I28, I29) are the D77 coverage gap, recorded
+# separately (calcite #9126); no label check is added here.
+M20_KILLS = ["T24", "T31_partition", "T32", "T33", "points"]
+M20_POINT_FLIPS = ["B01", "B04", "B05", "B17", "B19", "B22", "B23", "B27", "B28", "B30", "I19.p2", "I43.p2", "I43.p9"]
+M20_INTERVAL_FLIPS = ["I20", "I21", "I23", "I24", "I27", "I28", "I29", "I30"]
+M20_FLIPS = sorted(M20_POINT_FLIPS + M20_INTERVAL_FLIPS)
+M20_FREEZE_FLIPS = ["B01", "B04", "B05"]
+M20_UNREAD = {"I20": ("FAIL_OSC", "MARGINAL_OSC"), "I23": ("MARGINAL_OSC", "SURVIVES_OSC_LCDM"),
+              "I28": ("MARGINAL_OSC", "FAIL_OSC"), "I29": ("MARGINAL_OSC", "SURVIVES_OSC_LCDM")}
+
+
+def _m20_on():
+    return rp._BINARY64_COMPARE.set(True)
+
+
+def _m20_off(token):
+    rp._BINARY64_COMPARE.reset(token)
+
+
+def test_M20_the_switch_is_off_outside_a_run_and_inside_one_the_input_checks_and_the_3x_guard_stay_exact(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    assert rp._BINARY64_COMPARE.get() is False
+    token = _m20_on()
+    try:
+        with pytest.raises(ValueError, match="3x guard"):
+            rp.label(F(6, 100), "NO", F(3, 100), th)                    # the 3x guard is exact under M20
+        with pytest.raises(TypeError):
+            rp.label(0.06, "NO", None, th)                              # a binary64 sum is still rejected
+        with pytest.raises(ValueError, match="ordering must be one of"):
+            rp.label(F(6, 100), "XX", None, th)                         # the input guards are kept
+    finally:
+        _m20_off(token)
+    assert rp._BINARY64_COMPARE.get() is False
+
+
+def test_M20_the_3x_guard_is_exact_one_step_below_three_lightest_raises_and_equality_passes(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    just_below = F(6, 100) - F(1, 10 ** 30)
+    assert float(just_below) == float(F(6, 100))                        # a binary64 comparison could not tell them apart
+    with pytest.raises(ValueError, match="3x guard"):
+        rp.label(just_below, "NO", F(2, 100), th)                       # outside a run
+    token = _m20_on()
+    try:
+        with pytest.raises(ValueError, match="3x guard"):
+            rp.label(just_below, "NO", F(2, 100), th)                   # under M20 the guard stays exact
+        rp.label(F(6, 100), "NO", F(2, 100), th)                        # equality passes
+    finally:
+        _m20_off(token)
+    assert rp._BINARY64_COMPARE.get() is False
+
+
+def test_M20_the_binary64_edge_is_the_pinned_float_formula_on_every_candidate_edge_and_both_central_floors(gates):
+    _, gate29 = gates
+    edges = list(rp.candidate_edges(gate29)) + [rp.central_edge("NO"), rp.central_edge("IO")]
+    assert len(edges) == 32
+    for e in edges:
+        assert rp.edge_binary64(e) == float(e.lightest) + math.sqrt(float(e.A)) + math.sqrt(float(e.B)), e.name
+
+
+def test_M20_changes_exactly_the_21_pinned_labels_and_no_joint(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    base = _all_outcomes(gate29, th)
+    token = _m20_on()
+    try:
+        m20 = _all_outcomes(gate29, th)
+    finally:
+        _m20_off(token)
+    flips = sorted(i for i in base if base[i] != m20[i])
+    assert flips == M20_FLIPS
+    joints = {fx["id"] for fx in gate29["interval_fixtures"] if fx.get("kind") == "joint"}
+    assert not joints & set(flips)                                      # none of the twelve joints moves
+    assert set(M20_FREEZE_FLIPS) <= set(M20_FLIPS)                     # the gate's freeze list is provenance; the measured set is wider
+
+
+def test_M20_the_four_unread_interval_labels_move_as_measured_and_are_recorded_separately(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    base = _all_outcomes(gate29, th)
+    token = _m20_on()
+    try:
+        m20 = _all_outcomes(gate29, th)
+    finally:
+        _m20_off(token)
+    for iid, labels in M20_UNREAD.items():
+        assert (base[iid], m20[iid]) == labels, iid                     # the D77 coverage gap: no check reads these labels
+    assert set(M20_UNREAD) <= set(M20_INTERVAL_FLIPS)
+
+
+def test_M20_fails_points_T24_T31_partition_T32_and_T33_only_and_leaves_the_gates_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before28, before29 = copy.deepcopy(gate28), copy.deepcopy(gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M20")
+    assert gate28 == before28 and gate29 == before29                   # the mutant writes nothing into either gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M20_KILLS
+    for name in rp.KILL_CHECKS:
+        if name not in M20_KILLS:
+            assert fails[name] == [], name
+    assert len(fails["points"]) == 13
+    assert len(fails["T24"]) == 7
+    assert len(fails["T32"]) == 6
+    assert len(fails["T31_partition"]) == 5
+    assert len(fails["T33"]) == 3
+    assert rp._BINARY64_COMPARE.get() is False                          # run_checks resets the switch
+
+
 # ---------------------------------------------------------------- M18, the fixed-lightest box-range checks removed (D100)
 
 # The gate's M18 line is classify_interval with no box-range check, and the endpoints read without the box. calcite #8375
@@ -2269,8 +2386,9 @@ PARTITION_BRACKETS = {
 }
 # The subregion probes that sit on the two edge brackets, and the one cell each selects.
 PARTITION_PROBE_CELLS = {"I19.p2": 1, "I19.p3": 3, "I43.p2": 1, "I43.p3": 3, "I43.p8": 5, "I43.p9": 7}
-# The only mutants whose labels move at a breakpoint or a probe, measured at D102. Every other mutant passes this check.
-PARTITION_MEASURED_FAILS = ["M1", "M15", "M19", "M2", "M4", "M8"]
+# The only mutants whose labels move at a breakpoint or a probe, measured at D102, with M20 added at D106 (I19.p2, I43.p2 and
+# I43.p9 move under it). Every other mutant passes this check.
+PARTITION_MEASURED_FAILS = ["M1", "M15", "M19", "M2", "M20", "M4", "M8"]
 
 
 def _partition_record(gate28, th=None):
@@ -2359,7 +2477,7 @@ def test_T31_partition_fails_when_an_expect_moves_and_writes_nothing(gates):
     assert gate28 == before                                                             # the check reads and writes nothing
 
 
-def test_T31_partition_kills_exactly_the_six_mutants_it_measures(gates):
+def test_T31_partition_kills_exactly_the_seven_mutants_it_measures(gates):
     gate28, gate29 = gates
     measured = sorted(m for m in rp.MUTANTS if rp.run_checks(gate28, gate29, m)[0]["T31_partition"])
     assert measured == PARTITION_MEASURED_FAILS

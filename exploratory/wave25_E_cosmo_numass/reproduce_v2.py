@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D102).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D106).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -55,7 +55,7 @@ Scope so far:
     gates by reference (D50), never as a decimal: each record equals its gate entry, rebuilds its radicands and certified
     bracket, and no bracket or long decimal appears in the handoff. It kills M5, the one mutant it measures.
 
-Outside this work (later slices): mutants M20 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M19, M30, M33, M38, M39 and M42 are registered).
+Outside this work (later slices): mutants M21 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M20, M30, M33, M38, M39 and M42 are registered).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
 bracket, and a bracket is used only when Rule E certifies it. Importing this module writes nothing.
@@ -151,6 +151,10 @@ _POINT_BOXFREE = contextvars.ContextVar("e_cosmo_point_boxfree", default=False)
 # sum_hi with the lightest-mass box step off, so the fixed-lightest box-range checks are removed. The sum-only path is
 # unchanged. False outside a run; run_checks sets it for the M18 run only.
 _INTERVAL_BOXFREE = contextvars.ContextVar("e_cosmo_interval_boxfree", default=False)
+# D106: the M20 switch of the run in progress (scope from calcite #8947): the box-edge and floor comparisons of label,
+# classify_interval and classify_joint read the sum and the edge in binary64 (box_sign). The 3x guard, the input checks,
+# the cosmology thresholds and the reported values stay exact. False outside a run; run_checks sets it for the M20 run only.
+_BINARY64_COMPARE = contextvars.ContextVar("e_cosmo_binary64_compare", default=False)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
@@ -206,6 +210,10 @@ CONTACTS = ("gate", "v21")   # gate: the v2.9 contact rule; v21: M15, the v2.1 r
 # "interval_box" (M18, D100; scope calcite #8375) removes the fixed-lightest box-range checks of classify_interval: after the
 # validation and the upper 3x guard, a fixed-lightest interval reads max(sum_lo, 3 x lightest) and sum_hi with the box step
 # off, for that run only (_INTERVAL_BOXFREE). The sum-only path is unchanged.
+# "binary64_box" (M20, D106; scope calcite #8947) reads the box-edge and floor comparisons of label, classify_interval and
+# classify_joint in binary64 for that run only (_BINARY64_COMPARE, read by box_sign): each sum and each edge is a binary64
+# number, and an edge is x + sqrt(A) + sqrt(B) in binary64 arithmetic. The 3x guard, the input checks, the cosmology
+# thresholds and the reported values stay exact.
 MUTANTS = {
     "M43": ("drop", "S_min(IO, 0.0225)"),
     "M44": ("drop", "S_max(NO, 0.022)"),
@@ -240,6 +248,8 @@ MUTANTS = {
                             "read with the box step off, the sum-only path kept"),
     "M19": ("point_box", "the point rule with the lightest-mass box check removed for every label call, the floor and "
                          "the guards kept"),
+    "M20": ("binary64_box", "box-edge and floor comparisons read in binary64: the sum and the edge as binary64 numbers, with "
+                            "the 3x guard, the input checks, the cosmology thresholds and the reported values exact"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -265,7 +275,10 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              # M18 (D100): the live set under the mutant, measured (calcite #8375); not a gate name. T23 joins at D101 (I33, I35 and I36).
              "M18": ["T17", "T23", "T24", "T28"],
              # M19 (D99): the live set under the mutant, measured (calcite #8263); not a gate name. T23 joins at D101 (B26).
-             "M19": ["T23", "T24", "T31_partition", "T32", "T33", "points"]}
+             "M19": ["T23", "T24", "T31_partition", "T32", "T33", "points"],
+             # M20 (D106): the live set under the mutant, measured (calcite #8947 and #9062); not a gate name. Its thirteen
+             # point flips are calcite's list in #9062; its interval flips are read by T24 only where they straddle.
+             "M20": ["T24", "T31_partition", "T32", "T33", "points"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes. T6 joined at D91 with M10:
 # no mutant before M10 changes a guard, so no kill set before D91 changes. T16 joined at D95 with M16: no mutant before M16
@@ -273,7 +286,8 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
 # fixtures B25, B26 and I32 to I37: M17, M18 and M19 move some of them and no other mutant does, so only their
 # kill sets change. T31_partition (D102) joins at D104 on calcite's ruling (#8709): it kills M1, M2, M4, M8, M15 and M19, the
 # six mutants it measures, and no other set changes. T31_handoff (D103) joins at D105 on calcite's ruling (#8813): it kills M5
-# alone, the one mutant it measures, and no other set changes.
+# alone, the one mutant it measures, and no other set changes. M20 (D106) adds no check: the roster is unchanged, and the
+# binary64 switch is off outside an M20 run, so no other kill set changes.
 KILL_CHECKS = ("constants", "rule_b", "T6", "T16", "T31", "T31_partition", "T31_handoff", "T32", "T33", "points", "rows",
                "T34", "T28", "T17", "T24", "T22", "T14", "T23")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -555,6 +569,31 @@ def sign_diff(a, b):
     raise ArithmeticError("two edges are not separated at %d places" % PLACES)
 
 
+# ---------------------------------------------------------------- M20 (D106): box and floor comparisons in binary64
+
+def to_binary64(q):
+    """The binary64 number nearest the exact rational q >= 0 (Python's integer true division rounds correctly)."""
+    return q.numerator / q.denominator
+
+
+def edge_binary64(e):
+    """The value of edge e in binary64 arithmetic: its lightest mass and radicands rounded to binary64, then
+    x + sqrt(A) + sqrt(B) with each operation rounded. Under M6 (linear_floor) a central floor is A + B."""
+    if linear_floor(e):
+        return to_binary64(e.A) + to_binary64(e.B)
+    return to_binary64(e.lightest) + math.sqrt(to_binary64(e.A)) + math.sqrt(to_binary64(e.B))
+
+
+def box_sign(s, e):
+    """Sign of s - e for a box edge or a floor (the classifier's comparisons). Under M20 (D106) the sum, given as a
+    Fraction or an Edge, and the edge e are read in binary64 and compared there; otherwise this is the exact sign_diff."""
+    if not _BINARY64_COMPARE.get():
+        return sign_diff(s, e)
+    a = edge_binary64(s) if isinstance(s, Edge) else to_binary64(s)
+    b = edge_binary64(e) if isinstance(e, Edge) else to_binary64(e)
+    return (a > b) - (a < b)
+
+
 # ---------------------------------------------------------------- evaluation rules 1 to 8
 
 def thresholds(gate):
@@ -582,6 +621,8 @@ def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gat
     sum-only floor are unchanged. _POINT_BOXFREE (M19, D99) skips the lightest-mass box step for every call in the M19 run,
     including the boundary-reference callers and the interval endpoints (classify_interval already applies the same box
     edges, so the interval verdicts do not move); the input guards, the 3x guard and the sum-only floor are unchanged.
+    _BINARY64_COMPARE (M20, D106) reads the box-edge and central-floor comparisons of this call in binary64 (box_sign), for
+    the M20 run only; the 3x guard, the input guards and the kill and survival thresholds stay exact.
     """
     one_of("ordering", ordering, ORDERINGS)
     one_of("cosmology", cosmology, COSMOLOGIES)
@@ -597,17 +638,17 @@ def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gat
     if lightest is not None and sign_diff(s, 3 * lightest) < 0:
         raise ValueError("3x guard: sum below 3 x lightest")
     if lightest is None:
-        c = sign_diff(s, box_edge(ordering, "min", ZERO))          # floor_box3 = S_min(0)
+        c = box_sign(s, box_edge(ordering, "min", ZERO))          # floor_box3 = S_min(0)
         if c < 0 or (c == 0 and not closed):
             return "FAIL_OSC"
     elif box:   # box=False (M17, D98) skips this step for that call only
-        c_lo = sign_diff(s, box_edge(ordering, "min", lightest))
-        c_hi = sign_diff(s, box_edge(ordering, "max", lightest))
+        c_lo = box_sign(s, box_edge(ordering, "min", lightest))
+        c_hi = box_sign(s, box_edge(ordering, "max", lightest))
         if c_lo < 0 or c_hi > 0:
             return "FAIL_OSC"
         if (c_lo == 0 or c_hi == 0) and not closed:
             return "FAIL_OSC"
-    c_central = sign_diff(s, central_edge(ordering))
+    c_central = box_sign(s, central_edge(ordering))
     if c_central < 0 or (c_central == 0 and central_closed):
         if _MARGINAL_CREDIT.get():   # M11 (D92): the survival verdict of the cosmology replaces MARGINAL_OSC
             return "UNRESOLVED_DE" if cosmology == "DE" else "SURVIVES_OSC_LCDM"
@@ -996,11 +1037,11 @@ def classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest, th, compare
         return lo_label
     floor = box_edge(ordering, "min", ZERO if lightest is None else lightest)
     top = None if lightest is None else box_edge(ordering, "max", lightest)
-    if sign_diff(sum_hi, floor) < 0:
+    if box_sign(sum_hi, floor) < 0:
         return "FAIL_OSC"
-    if top is not None and sign_diff(sum_lo, top) > 0:
+    if top is not None and box_sign(sum_lo, top) > 0:
         return "FAIL_OSC"
-    if sign_diff(sum_lo, floor) < 0 or (top is not None and sign_diff(sum_hi, top) > 0):
+    if box_sign(sum_lo, floor) < 0 or (top is not None and box_sign(sum_hi, top) > 0):
         return "UNRESOLVED_INTERVAL"
     # Now sum_lo >= S_min(x), and S_min(x) >= 3 x lightest (each square root in it is at least x), so label's own
     # 3x guard cannot raise at either endpoint.
@@ -1066,9 +1107,9 @@ def classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi
         return classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest_lo, th, contact=contact)
     if _CORNER_CONSENSUS.get():   # M17 (D98): the corner reading, with no hull check, for the M17 run only
         return corner_consensus(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi, th, contact=contact)
-    if sign_diff(sum_hi, box_edge(ordering, "min", lightest_lo, "")) < 0:
+    if box_sign(sum_hi, box_edge(ordering, "min", lightest_lo, "")) < 0:
         return "FAIL_OSC"
-    if sign_diff(sum_lo, box_edge(ordering, "max", lightest_hi, "")) > 0:
+    if box_sign(sum_lo, box_edge(ordering, "max", lightest_hi, "")) > 0:
         return "FAIL_OSC"
     return "UNRESOLVED_INTERVAL"
 
@@ -2069,9 +2110,11 @@ def run_checks(gate28, gate29, mutant=None):
     corner_token = _CORNER_CONSENSUS.set(kind == "corner_joint")
     point_token = _POINT_BOXFREE.set(kind == "point_box")   # M19 (D99): the box step is off for every label call, M19 run only
     interval_token = _INTERVAL_BOXFREE.set(kind == "interval_box")   # M18 (D100): the fixed-lightest box-range checks are off, M18 only
+    box64_token = _BINARY64_COMPARE.set(kind == "binary64_box")   # M20 (D106): the box and floor comparisons read binary64, M20 only
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _BINARY64_COMPARE.reset(box64_token)
         _INTERVAL_BOXFREE.reset(interval_token)
         _POINT_BOXFREE.reset(point_token)
         _CORNER_CONSENSUS.reset(corner_token)
@@ -2179,6 +2222,8 @@ def _run_checks(gate28, gate29, mutant=None):
             pass                                # M18 (D100): classify_interval reads the interval switch, which run_checks sets
         elif kind == "point_box":
             pass                                # M19 (D99): label reads the point-box switch, which run_checks sets
+        elif kind == "binary64_box":
+            pass                                # M20 (D106): label, classify_interval and classify_joint read the box switch
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -2270,7 +2315,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D105",
+        "decision": "D106",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -2298,7 +2343,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M20-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M30, M33, M38, M39 and M42 are "
+        "open_in_slice_1": ["M21-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M30, M33, M38, M39 and M42 are "
                             "registered)"],
     }
 
