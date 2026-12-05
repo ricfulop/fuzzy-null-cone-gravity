@@ -178,6 +178,26 @@ def test_direct_bhsr_near_cutoff_false_exclusions_stay_open() -> None:
         assert _replay_axiverse_subcorridor("bhsr", data, True) == "OPEN"
 
 
+def test_bhsr_exclusion_is_for_the_whole_input_interval() -> None:
+    owner, gate = _load_pinned_axiverse_owner()
+    cases = (
+        (("1e-16", "1e-10"), "OPEN"),
+        (("4.175728116548326e-13", "8.566267727070512e-13"), "EXCLUDED"),
+    )
+    for (lower, upper), expected in cases:
+        owner_cfg = {
+            "applicable": True,
+            "scope_verified": True,
+            "m_a_eV": {"lower": Decimal(lower), "upper": Decimal(upper)},
+            "f_pert_GeV": Decimal("1e16"),
+        }
+        owner_status = owner.evaluate_bhsr(_owner_number_tree(owner_cfg), gate)["status"]
+        mapped = "EXCLUDED" if owner_status == "EXCLUDED_95" else owner_status
+        data = {"applicable": True, "route": "direct", **owner_cfg}
+        assert mapped == expected
+        assert _replay_axiverse_subcorridor("bhsr", data, True) == expected
+
+
 def test_bhsr_efold_corner_uses_exact_strict_rational_boundary() -> None:
     alpha = Fraction(1, 20)
     spin = Fraction(3, 5)
