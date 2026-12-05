@@ -1,9 +1,11 @@
-import json
 from fractions import Fraction
 
 import pytest
 
-from reproduce import FOLDER, HANDOFF, chi_square_cap, draw_floor, encode, handoff, sharp_mixture, verify_handoff
+from reproduce import (
+    FOLDER, HANDOFF, chi_square_cap, decode, draw_floor, encode, handoff,
+    mixture_chi_square, sharp_mixture, verify_handoff,
+)
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -39,10 +41,34 @@ def test_width_and_error_monotone():
     assert draw_floor(moment, 1, Fraction(1, 100)) > draw_floor(moment, 1, error)
 
 
+def test_boolean_query_is_invalid():
+    moment = Fraction(1, 4)
+    with pytest.raises(ValueError, match="cosine width"):
+        chi_square_cap(moment, True)
+    with pytest.raises(ValueError, match="rational error"):
+        draw_floor(moment, 1, False)
+
+
+@pytest.mark.parametrize("masses", [[1, 1], [2, -1], [True, 0], [1]])
+def test_invalid_mixture(masses):
+    with pytest.raises(ValueError, match="mass"):
+        mixture_chi_square(Fraction(1, 4), [-1, 1], masses)
+
+
+def test_mixture_zero_mass_is_allowed():
+    assert mixture_chi_square(Fraction(1, 4), [-1, 1], [1, 0]) == 0
+
+
+@pytest.mark.parametrize("payload", ["NaN", "Infinity", "-Infinity", '{"a": 1, "a": 2}'])
+def test_reject_noninteroperable_json(payload):
+    with pytest.raises(ValueError):
+        decode(payload)
+
+
 def test_every_handoff_field():
     payload = HANDOFF.read_text(encoding="utf-8")
     verify_handoff(payload)
-    data = json.loads(payload)
+    data = decode(payload)
     assert len(data["rows"]) == len(handoff()["rows"]) == 20
     for item in [data, *data["rows"]]:
         for key in item:

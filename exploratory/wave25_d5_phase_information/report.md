@@ -50,6 +50,10 @@ when the sampler has to learn the first harmonic from these draws alone.
 The JSON handoff records the rational information cap and integer draw floor
 for four phase magnitudes and five maximum cosine widths.
 
+The audit follow-up requires rational numeric inputs, checks mixture
+normalization, and rejects nonfinite JSON tokens and duplicate object keys.
+The design and scientific handoff are byte-identical to the tracked snapshot.
+
 ## Honest Open Limits
 
 The lower bound concerns guaranteed sign discrimination for a fixed draw

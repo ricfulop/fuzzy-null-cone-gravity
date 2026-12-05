@@ -18,34 +18,73 @@ def encode(data):
     return json.dumps(data, indent=2, allow_nan=False) + "\n"
 
 
+def reject_constant(value):
+    raise ValueError(f"Invalid JSON constant: {value}")
+
+
+def unique_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def decode(data):
+    return json.loads(data, parse_constant=reject_constant, object_pairs_hook=unique_keys)
+
+
+def is_rational(value):
+    return type(value) in (int, Fraction)
+
+
+def validate_moment(moment):
+    if not is_rational(moment) or not 0 < moment < Fraction(1, 2):
+        raise ValueError("Require a rational moment with 0 < moment < 1/2")
+
+
+def validate_query(moment, width):
+    validate_moment(moment)
+    if not is_rational(width) or not 0 < width <= 2:
+        raise ValueError("Require a rational cosine width with 0 < width <= 2")
+
+
 def likelihood(moment, cosine):
     modulation = 2 * moment * cosine
     return (1 + modulation) / (1 - modulation)
 
 
 def chi_square_cap(moment, width):
-    if not 0 < moment < Fraction(1, 2) or not 0 < width <= 2:
-        raise ValueError("Require 0 < moment < 1/2 and 0 < cosine width <= 2")
+    validate_query(moment, width)
     low = likelihood(moment, 1 - width)
     high = likelihood(moment, 1)
     return (high - low) ** 2 / (4 * low * high)
 
 
 def draw_floor(moment, width, error):
-    if not 0 <= error < Fraction(1, 2):
-        raise ValueError("Require 0 <= error < 1/2")
+    if not is_rational(error) or not 0 <= error < Fraction(1, 2):
+        raise ValueError("Require a rational error with 0 <= error < 1/2")
     return ceil(2 * (1 - 2 * error) ** 2 / chi_square_cap(moment, width))
 
 
 def mixture_chi_square(moment, cosines, masses):
     """Evaluate the actual divergence for a finite conditional mixture."""
+    validate_moment(moment)
+    if not cosines or len(cosines) != len(masses):
+        raise ValueError("Expected matching, nonempty cosine and mass lists")
+    if any(not is_rational(x) or not -1 <= x <= 1 for x in cosines):
+        raise ValueError("Cosines must be rational values in [-1,1]")
+    if any(not is_rational(q) or q < 0 for q in masses) or sum(masses) != 1:
+        raise ValueError("Mixture masses must be nonnegative rationals summing to one")
     ratios = [likelihood(moment, cosine) for cosine in cosines]
-    normalization = sum(mass * ratio for mass, ratio in zip(masses, ratios, strict=True))
+    normalization = sum(mass * ratio for mass, ratio in zip(masses, ratios))
     alternative = [mass * ratio / normalization for mass, ratio in zip(masses, ratios)]
-    return sum((p - q) ** 2 / q for p, q in zip(alternative, masses))
+    return sum((p - q) ** 2 / q for p, q in zip(alternative, masses) if q > 0)
 
 
 def sharp_mixture(moment, width):
+    validate_query(moment, width)
     low = likelihood(moment, 1 - width)
     high = likelihood(moment, 1)
     return mixture_chi_square(
@@ -55,7 +94,7 @@ def sharp_mixture(moment, width):
 
 def handoff():
     raw_gate = GATE.read_bytes()
-    gate = json.loads(raw_gate)
+    gate = decode(raw_gate)
     error = Fraction(gate["target_error"])
     rows = []
     for moment in map(Fraction, gate["moment_magnitudes"]):
@@ -75,7 +114,7 @@ def handoff():
 
 
 def benchmark():
-    gate = json.loads(GATE.read_bytes())
+    gate = decode(GATE.read_bytes())
     rng = Random(gate["checks"]["seed"])
     moments = list(map(Fraction, gate["moment_magnitudes"]))
     widths = list(map(Fraction, gate["cosine_widths"]))
