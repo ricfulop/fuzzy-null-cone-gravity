@@ -335,7 +335,7 @@ def make_fig3(m2: dict, m4: dict) -> list[str]:
     ax2.text(
         0.5,
         0.94,
-        "Erratum-60 registry: 0/7 approved -> LINK1-CONDITIONAL (R01-R04 verified)",
+        "Erratum-60 registry: 0/7 approved -> LINK1-CONDITIONAL (R01-R06 verified)",
         transform=ax2.transAxes,
         ha="center",
         va="top",

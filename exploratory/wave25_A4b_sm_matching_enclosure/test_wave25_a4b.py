@@ -101,7 +101,7 @@ def test_m4_contract_and_live_input_mutations(tmp_path):
     m4 = json.loads((RESULTS_DIR / "m4_results.json").read_text(encoding="utf-8"))
     assert verdict.grade_m4(m4)["grade"] == "CERTIFIED"
     assert m4["mismatched_count"] == 0 and m4["crashed_count"] == 0
-    assert m4["case_count"] == 23
+    assert m4["case_count"] == 24
 
     m3_sha = hashlib.sha256((RESULTS_DIR / "m3_results.json").read_bytes()).hexdigest()
     m3_enc = {"artifact_path": "results/m3_results.json", "artifact_sha256": m3_sha}
@@ -196,24 +196,58 @@ def test_m4_contract_and_live_input_mutations(tmp_path):
     mut10["species"]["w_boson"]["g2"] = 2.8
     assert c5sm.classify_sm_submission(mut10)["status"] == "INVALID"
 
-    # Registry adversarial checks (Krypton #698 finding 4)
+    # Mutate 11 (Krypton #881 trust-boundary probe 1): self-hashed JSON stub claiming min_C0_on_0_10_lower="1"
+    stub_bytes = json.dumps({
+        "continuum_positivity_enclosures": {
+            "per_c1_global_C0_status": {
+                "281/10": {"global_C0_nonnegative_certified": True, "min_C0_on_0_10_lower": "1"}
+            }
+        }
+    }).encode("utf-8")
+    (tmp_path / "stub.json").write_bytes(stub_bytes)
+    stub_sha = hashlib.sha256(stub_bytes).hexdigest()
+    mut11_stub = deepcopy(base)
+    mut11_stub["m_ir_control"]["positivity_enclosure"] = {"artifact_path": "stub.json", "artifact_sha256": stub_sha}
+    assert c5sm.classify_sm_submission(mut11_stub, artifact_root=tmp_path)["code"] == "UNTRUSTED-ENCLOSURE-ARTIFACT"
+    assert c5sm.classify_sm_submission(
+        mut11_stub, artifact_root=tmp_path, trusted_enclosure_sha256={stub_sha}
+    )["code"] == "UNVERIFIED-ENCLOSURE-ARTIFACT"
+
+    # Registry adversarial checks (Krypton #698 finding 4 & #881 trust-boundary probe 2)
     reg_zero = {r: {"status": "APPROVED", "sha256": "0" * 64} for r in c5sm.REQUIRED_ERRATUM60_ROLES}
     assert c5sm.evaluate_erratum60_registry(reg_zero)["link1_global_verdict"] == "LINK1-CONDITIONAL"
-    reg_zero_nofiles = c5sm.evaluate_erratum60_registry(reg_zero, verify_files=False)
+    reg_zero_nofiles = c5sm.evaluate_erratum60_registry(reg_zero, verify_files=False, verify_git_commits=False)
     assert reg_zero_nofiles["link1_global_verdict"] == "LINK1-CONDITIONAL" and reg_zero_nofiles["approved_count"] == 0
 
-    # Real 7-role on-disk verified reachability in tmp_path -> LINK1-PASS
+    # Real ephemeral git repository verifying R04 (LINK1-PASS), R05 (txt + '0000000'), R06 (txt + real commit), and tamper
+    subprocess.run(["git", "-C", str(tmp_path), "init", "-q"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "config", "user.email", "test@local"], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "config", "user.name", "Verifier"], check=True)
+    reg_txt_zero = {}
+    reg_txt_real = {}
     reg_real = {}
     for idx, role in enumerate(c5sm.REQUIRED_ERRATUM60_ROLES, start=1):
-        rel = f"slot_{idx}_{role}.json"
-        raw = json.dumps({"role": role, "idx": idx}).encode("utf-8")
-        (tmp_path / rel).write_bytes(raw)
-        reg_real[role] = {
-            "status": "APPROVED",
-            "sha256": hashlib.sha256(raw).hexdigest(),
-            "artifact_path": rel,
-            "commit": f"deadbe{idx}",
-        }
+        t_rel = f"plain_{idx}.txt"
+        t_raw = f"plain text {idx} {role}\n".encode("utf-8")
+        (tmp_path / t_rel).write_bytes(t_raw)
+        j_rel = f"slot_{idx}_{role}.json"
+        j_raw = json.dumps(
+            {"erratum60_role": role, "approval_status": "APPROVED", "verdict": "CERTIFIED-PASS", "idx": idx},
+            sort_keys=True,
+        ).encode("utf-8")
+        (tmp_path / j_rel).write_bytes(j_raw)
+        reg_txt_zero[role] = {"status": "APPROVED", "sha256": hashlib.sha256(t_raw).hexdigest(), "artifact_path": t_rel, "commit": "0000000"}
+        reg_txt_real[role] = {"status": "APPROVED", "sha256": hashlib.sha256(t_raw).hexdigest(), "artifact_path": t_rel, "commit": ""}
+        reg_real[role] = {"status": "APPROVED", "sha256": hashlib.sha256(j_raw).hexdigest(), "artifact_path": j_rel, "commit": ""}
+    subprocess.run(["git", "-C", str(tmp_path), "add", "."], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "commit", "-q", "-m", "test fixture"], check=True)
+    head_sha = subprocess.run(["git", "-C", str(tmp_path), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    for role in c5sm.REQUIRED_ERRATUM60_ROLES:
+        reg_txt_real[role]["commit"] = head_sha
+        reg_real[role]["commit"] = head_sha
+
+    assert c5sm.evaluate_erratum60_registry(reg_txt_zero, artifact_root=tmp_path)["link1_global_verdict"] == "LINK1-CONDITIONAL"
+    assert c5sm.evaluate_erratum60_registry(reg_txt_real, artifact_root=tmp_path)["link1_global_verdict"] == "LINK1-CONDITIONAL"
     assert c5sm.evaluate_erratum60_registry(reg_real, artifact_root=tmp_path)["link1_global_verdict"] == "LINK1-PASS"
     # Tamper one file on disk -> drops back to LINK1-CONDITIONAL!
     (tmp_path / "slot_1_sm_light_spectrum.json").write_bytes(b"tampered")

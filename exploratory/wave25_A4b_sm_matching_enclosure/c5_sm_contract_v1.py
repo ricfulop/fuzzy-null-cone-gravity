@@ -30,6 +30,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import subprocess
 import tempfile
 
 HERE = Path(__file__).resolve().parent
@@ -75,6 +76,11 @@ def _is_hex(s, min_len: int, max_len: int) -> bool:
 def _is_nondegenerate_sha256(s) -> bool:
     """Valid 64 lowercase hex digest rejecting all-zero and constant/trivial placeholders."""
     return _is_hex(s, 64, 64) and len(set(s)) >= 4
+
+
+def _is_nondegenerate_commit(s) -> bool:
+    """Valid 7-40 lowercase hex commit hash rejecting all-zero / constant placeholders like '0000000'."""
+    return _is_hex(s, 7, 40) and len(set(s)) >= 4
 
 
 def _verdict(status: str, code: str, reason: str, details: dict | None = None) -> dict:
@@ -186,6 +192,62 @@ def _verify_global_c0_on_10_to_inf_exact(c1: Q) -> bool:
     return True
 
 
+def _certify_c0_on_0_to_10_exact(c1: Q) -> tuple[bool, Q, Q]:
+    """Pure exact-rational certification of C_0(b; c1) on ALL of [0, 10].
+
+    Uses exact alternating Bessel series J_0(bp) = sum_{k=0}^K (-1)^k (bp/2)^(2k)/(k!)^2
+    (K = 20) with exact alternating remainder + exact rational Lipschitz L_true = int_0^1 p|phi(p)| dp
+    over N = 80 subintervals. Returns (all_positive, min_lb_on_0_10, C0_at_10_ub).
+    """
+    a_list = _phi_coeffs_exact(c1)
+    q1 = c1
+    q2 = (Q(2100) - Q(51) * c1) / Q(8)
+    q3 = Q(63) * (c1 - Q(60)) / Q(8)
+    if not (q1 > 0 and q1 + q2 + q3 < 0):
+        return False, Q(0), Q(0)
+    # Bisect the unique root of q(p) = q1 + q2*p + q3*p^2 in (0, 1)
+    lo, hi = Q(0), Q(1)
+    for _ in range(16):
+        mid = (lo + hi) / Q(2)
+        if q1 + q2 * mid + q3 * mid * mid > 0:
+            lo = mid
+        else:
+            hi = mid
+
+    def _int_pm_phi(m: int, a: Q, b: Q) -> Q:
+        return sum(a_list[n - 1] * (b ** (n + m + 1) - a ** (n + m + 1)) / Q(n + m + 1) for n in range(1, 7))
+
+    q_mid_ub = max(q1 + q2 * lo + q3 * lo * lo, -(q1 + q2 * hi + q3 * hi * hi))
+    abs_phi_ub = _int_pm_phi(0, Q(0), lo) - _int_pm_phi(0, hi, Q(1)) + q_mid_ub * (hi - lo)
+    l_true_ub = _int_pm_phi(1, Q(0), lo) - _int_pm_phi(1, hi, Q(1)) + q_mid_ub * (hi - lo)
+
+    k_max = 20
+    mu = [sum(a_list[n - 1] / Q(n + 2 * k + 1) for n in range(1, 7)) for k in range(k_max + 1)]
+
+    def _c0_bounds(b_q: Q) -> tuple[Q, Q]:
+        b2 = (b_q * b_q) / Q(4)
+        term = Q(1)
+        acc = Q(0)
+        for k in range(k_max + 1):
+            acc += term * mu[k]
+            if k < k_max:
+                term = -term * b2 / Q((k + 1) * (k + 1))
+        rem = abs_phi_ub * abs(term) * b2 / Q((k_max + 1) * (k_max + 1))
+        return acc - rem, acc + rem
+
+    n_grid = 80
+    h = Q(10, n_grid)
+    min_lb = None
+    for k in range(n_grid):
+        bm = Q(2 * k + 1, 2) * h
+        lb, _ = _c0_bounds(bm)
+        seg_lb = lb - l_true_ub * (h / Q(2))
+        if min_lb is None or seg_lb < min_lb:
+            min_lb = seg_lb
+    _, c0_10_ub = _c0_bounds(Q(10))
+    return (min_lb is not None and min_lb > 0), (min_lb if min_lb is not None else Q(0)), c0_10_ub
+
+
 def _verify_continuum_positivity_on_10_to_bmax_exact(c1: Q, eps: Q, b_max: Q) -> bool:
     """Exact rational continuum verifier proving C_eps(b; c1) > 0 for ALL b in [10, b_max].
 
@@ -259,20 +321,47 @@ def _verify_artifact_file(
     return None, "file_not_found"
 
 
+def _default_trusted_enclosure_digests() -> frozenset[str]:
+    """Verifier-owned trusted M3 enclosure SHA-256 allowlist (pinned to local audited M3 artifact)."""
+    m3_file = RESULTS_DIR / "m3_results.json"
+    if m3_file.is_file():
+        return frozenset({hashlib.sha256(m3_file.read_bytes()).hexdigest()})
+    return frozenset()
+
+
 def _check_enclosure_artifact_0_to_10_and_pair(
     artifact_file: Path,
+    artifact_sha256: str,
     c1: Q,
     eps: Q,
     b_check: Q,
-) -> tuple[bool, str]:
-    """Verify [0, 10] C_0 lower bound > Delta_max and any archived crossing bracket in artifact."""
-    data = json.loads(artifact_file.read_text(encoding="utf-8"))
+    trusted_digests: frozenset[str],
+) -> tuple[bool, str, str]:
+    """Verify trusted enclosure provenance, full M3 schema, live exact [0, 10] replay, and crossing bracket.
+
+    Returns (ok, error_code, message). Never trusts caller-written JSON numbers without independent replay!
+    """
+    if artifact_sha256 not in trusted_digests:
+        return False, "UNTRUSTED-ENCLOSURE-ARTIFACT", "enclosure artifact digest is not in verifier-owned trusted allowlist"
+
+    try:
+        data = json.loads(
+            artifact_file.read_text(encoding="utf-8"),
+            parse_constant=lambda c: (_ for _ in ()).throw(ValueError(f"nonfinite JSON constant {c}")),
+        )
+    except Exception as exc:
+        return False, "UNVERIFIED-ENCLOSURE-ARTIFACT", f"artifact is not strict RFC-8259 JSON: {exc}"
+
+    if not isinstance(data, dict) or data.get("schema") != "wave25-a4b-m3/v1":
+        return False, "UNVERIFIED-ENCLOSURE-ARTIFACT", "artifact schema must be 'wave25-a4b-m3/v1'"
     cp = data.get("continuum_positivity_enclosures")
     if not isinstance(cp, dict):
-        return False, "artifact missing continuum_positivity_enclosures"
+        return False, "UNVERIFIED-ENCLOSURE-ARTIFACT", "artifact missing continuum_positivity_enclosures"
+    if not isinstance(cp.get("dlmf_10_9_10_hankel_identity_checks"), list) or len(cp["dlmf_10_9_10_hankel_identity_checks"]) < 4:
+        return False, "UNVERIFIED-ENCLOSURE-ARTIFACT", "artifact missing DLMF 10.9.10 Hankel identity checks"
     per_c1 = cp.get("per_c1_global_C0_status")
     if not isinstance(per_c1, dict):
-        return False, "artifact missing per_c1_global_C0_status"
+        return False, "UNVERIFIED-ENCLOSURE-ARTIFACT", "artifact missing per_c1_global_C0_status"
 
     # Match c1 rationally (handles '281/10' vs '28.1' etc.)
     c1_entry = None
@@ -281,14 +370,21 @@ def _check_enclosure_artifact_0_to_10_and_pair(
             c1_entry = v
             break
     if not isinstance(c1_entry, dict) or c1_entry.get("global_C0_nonnegative_certified") is not True:
-        return False, f"artifact does not certify global C_0 >= 0 for c1={c1}"
+        return False, "UNVERIFIED-ENCLOSURE-ARTIFACT", f"artifact does not certify global C_0 >= 0 for c1={c1}"
+
+    # Independently replay [0, 10] in exact rational arithmetic (closes #881 self-hashed stub bypass!)
+    ok_0_10, replayed_min_lb, replayed_c0_10_ub = _certify_c0_on_0_to_10_exact(c1)
+    dmax = _delta_max_exact(c1, eps)
+    if not ok_0_10 or replayed_min_lb <= dmax:
+        return False, "BMAX-EXCEEDS-CERTIFIED-ENCLOSURE", f"live exact [0,10] replay failed: min_lb={replayed_min_lb} <= Delta_max={dmax}"
 
     min_0_10_lb = Q(str(c1_entry["min_C0_on_0_10_lower"]))
-    if not (Q(0) < min_0_10_lb <= Q(1)):
-        return False, f"artifact [0,10] lower bound {min_0_10_lb} outside physical (0, 1] range"
-    dmax = _delta_max_exact(c1, eps)
+    if not (Q(0) < min_0_10_lb <= replayed_c0_10_ub):
+        return False, "UNVERIFIED-ENCLOSURE-ARTIFACT", (
+            f"claimed [0,10] lower bound {float(min_0_10_lb):.6g} contradicts live exact C_0(10) <= {float(replayed_c0_10_ub):.6g}"
+        )
     if min_0_10_lb <= dmax:
-        return False, f"artifact [0,10] lower bound {min_0_10_lb} <= Delta_max {dmax}"
+        return False, "BMAX-EXCEEDS-CERTIFIED-ENCLOSURE", f"artifact [0,10] lower bound {min_0_10_lb} <= Delta_max {dmax}"
 
     # If the artifact contains an explicit crossing bracket for this exact (c1, eps), enforce b_check <= b_pos < b*_lo
     for row in cp.get("per_pair", ()):
@@ -305,18 +401,28 @@ def _check_enclosure_artifact_0_to_10_and_pair(
             b_pos_u = row.get("b_pos_certified_upper")
             b_star_lo = row.get("b_star_lower")
             if b_pos_u is None or b_star_lo is None:
-                return False, "artifact marks (c1, eps) uncertified"
+                return False, "BMAX-EXCEEDS-CERTIFIED-ENCLOSURE", "artifact marks (c1, eps) uncertified"
             if b_check > Q(str(b_pos_u)) or b_check >= Q(str(b_star_lo)):
-                return False, (
+                return False, "BMAX-EXCEEDS-CERTIFIED-ENCLOSURE", (
                     f"b={float(b_check):.6g} exceeds certified artifact enclosure "
                     f"b_pos={b_pos_u} (crossing lower bound b*_lo={b_star_lo})"
                 )
-    return True, "ok"
+    return True, "OK", "ok"
 
 
-def classify_sm_submission(record, *, artifact_root: Path | None = None) -> dict:
+def classify_sm_submission(
+    record,
+    *,
+    artifact_root: Path | None = None,
+    trusted_enclosure_sha256: frozenset[str] | set[str] | None = None,
+) -> dict:
     """Fail-closed classifier for a Wave 25 Lane A SM matching/dispersive submission."""
     allowed_roots = (artifact_root,) if artifact_root is not None else (HERE, REPO_ROOT, SCRATCH_ROOT)
+    trusted_digests = (
+        frozenset(trusted_enclosure_sha256)
+        if trusted_enclosure_sha256 is not None
+        else _default_trusted_enclosure_digests()
+    )
     try:
         if not isinstance(record, dict):
             return _verdict("INVALID", "MALFORMED-RECORD", "submission must be a JSON object")
@@ -494,9 +600,11 @@ def classify_sm_submission(record, *, artifact_root: Path | None = None) -> dict
                     "BMAX-EXCEEDS-CERTIFIED-ENCLOSURE",
                     f"b_tail_start={float(b_tail_start):.6g} exceeds exact continuum positive enclosure on [10, b_tail_start]",
                 )
-            ok_art, msg_art = _check_enclosure_artifact_0_to_10_and_pair(art_file, c1, eps, b_tail_start)
+            ok_art, code_art, msg_art = _check_enclosure_artifact_0_to_10_and_pair(
+                art_file, tail_obj["artifact_sha256"], c1, eps, b_tail_start, trusted_digests
+            )
             if not ok_art:
-                return _verdict("REJECT", "BMAX-EXCEEDS-CERTIFIED-ENCLOSURE", msg_art)
+                return _verdict("REJECT", code_art, msg_art)
             admission_mode = "quantitative_tail_budget"
         elif b_max_q is not None:
             # Strict cutoff-only mode: NEVER use asymptotic b_crit_diag to grant PASS!
@@ -518,9 +626,11 @@ def classify_sm_submission(record, *, artifact_root: Path | None = None) -> dict
             )
             if art_file is None:
                 return _verdict("REJECT", "UNVERIFIED-ENCLOSURE-ARTIFACT", f"positivity enclosure artifact invalid: {art_err}")
-            ok_art, msg_art = _check_enclosure_artifact_0_to_10_and_pair(art_file, c1, eps, b_max_q)
+            ok_art, code_art, msg_art = _check_enclosure_artifact_0_to_10_and_pair(
+                art_file, enc["artifact_sha256"], c1, eps, b_max_q, trusted_digests
+            )
             if not ok_art:
-                return _verdict("REJECT", "BMAX-EXCEEDS-CERTIFIED-ENCLOSURE", msg_art)
+                return _verdict("REJECT", code_art, msg_art)
             admission_mode = "verified_continuum_enclosure"
         else:
             return _verdict(
@@ -552,11 +662,59 @@ def classify_sm_submission(record, *, artifact_root: Path | None = None) -> dict
         return _verdict("INVALID", "EXCEPTION-CAUGHT", f"{type(exc).__name__}: {exc}")
 
 
+def _validate_role_approval_payload(raw_bytes: bytes, expected_role: str) -> tuple[bool, str]:
+    """Validate that a role artifact is strict RFC-8259 JSON explicitly bound to expected_role."""
+    try:
+        obj = json.loads(
+            raw_bytes.decode("utf-8"),
+            parse_constant=lambda c: (_ for _ in ()).throw(ValueError(f"nonfinite JSON constant {c}")),
+        )
+    except Exception:
+        return False, "payload_not_strict_json"
+    if not isinstance(obj, dict):
+        return False, "payload_not_json_object"
+    if obj.get("erratum60_role") != expected_role:
+        return False, "payload_role_mismatch"
+    if obj.get("approval_status") != "APPROVED":
+        return False, "payload_not_approved"
+    verdict_s = obj.get("verdict")
+    if not isinstance(verdict_s, str) or not verdict_s.strip():
+        return False, "payload_missing_verdict"
+    v_up = verdict_s.upper()
+    if any(bad in v_up for bad in ("FAIL", "REJECT", "OPEN", "CONDITIONAL", "OBSTRUCT", "INCOMPLETE")):
+        return False, "payload_verdict_not_passing"
+    if not any(good in v_up for good in ("CERTIFIED", "PASS", "APPROVED")):
+        return False, "payload_verdict_not_passing"
+    return True, "ok"
+
+
+def _verify_git_committed_blob(repo_root: Path, commit: str, rel_path: str, expected_sha256: str) -> tuple[bool, bytes | None, str]:
+    """Resolve commit via git cat-file and verify exact committed blob SHA-256."""
+    cp_type = subprocess.run(
+        ["git", "-C", str(repo_root), "cat-file", "-t", commit],
+        capture_output=True,
+        text=True,
+    )
+    if cp_type.returncode != 0 or cp_type.stdout.strip() != "commit":
+        return False, None, "unresolved_git_commit"
+    cp_blob = subprocess.run(
+        ["git", "-C", str(repo_root), "cat-file", "-p", f"{commit}:{rel_path}"],
+        capture_output=True,
+    )
+    if cp_blob.returncode != 0:
+        return False, None, "path_not_in_commit_tree"
+    blob_bytes = cp_blob.stdout
+    if hashlib.sha256(blob_bytes).hexdigest() != expected_sha256:
+        return False, None, "git_blob_sha256_mismatch"
+    return True, blob_bytes, "ok"
+
+
 def evaluate_erratum60_registry(
     registry: dict,
     *,
     artifact_root: Path | None = None,
     verify_files: bool = True,
+    verify_git_commits: bool = True,
 ) -> dict:
     """Evaluate the 7-slot Erratum-60 Link 1 global approval registry (strictly fail-closed).
 
@@ -565,8 +723,10 @@ def evaluate_erratum60_registry(
       - valid 64-hex non-degenerate sha256 (rejects all-zero and trivial placeholder digests)
       - pairwise-distinct sha256 across all 7 roles (no shared digest across distinct roles)
       - role-specific, pairwise-distinct safe relative artifact_path
-      - valid 7-40 hex commit hash
-      - on-disk file existence and exact SHA-256 match (when verify_files=True, default).
+      - valid 7-40 hex non-degenerate commit hash (rejects '0000000' etc.)
+      - real git commit resolution + exact committed blob SHA-256 match (when verify_git_commits=True, default)
+      - on-disk file existence + exact SHA-256 match (when verify_files=True, default)
+      - strict RFC-8259 JSON payload explicitly binding erratum60_role, approval_status='APPROVED', and passing verdict.
     """
     if not isinstance(registry, dict):
         return {
@@ -578,6 +738,7 @@ def evaluate_erratum60_registry(
             "role_audit": {r: "registry_not_mapping" for r in REQUIRED_ERRATUM60_ROLES},
         }
 
+    git_root = artifact_root if artifact_root is not None else REPO_ROOT
     allowed_roots = (artifact_root,) if artifact_root is not None else (REPO_ROOT, HERE, SCRATCH_ROOT)
 
     # First pass: collect digests and paths across roles to detect duplicates
@@ -625,16 +786,35 @@ def evaluate_erratum60_registry(
             role_audit[role] = "duplicate_artifact_path_across_roles"
             continue
         commit = item.get("commit")
-        if not _is_hex(commit, 7, 40):
+        if not _is_nondegenerate_commit(commit):
             missing.append(role)
-            role_audit[role] = "missing_or_invalid_commit"
+            role_audit[role] = "degenerate_or_invalid_commit"
             continue
+
+        verified_bytes = None
         if verify_files:
             resolved, err = _verify_artifact_file(art_path, sha, allowed_roots)
             if resolved is None:
                 missing.append(role)
                 role_audit[role] = err or "artifact_verification_failed"
                 continue
+            verified_bytes = resolved.read_bytes()
+
+        if verify_git_commits:
+            ok_git, blob_bytes, git_err = _verify_git_committed_blob(git_root, commit, art_path, sha)
+            if not ok_git:
+                missing.append(role)
+                role_audit[role] = git_err
+                continue
+            verified_bytes = blob_bytes
+
+        if verified_bytes is not None:
+            ok_pay, pay_err = _validate_role_approval_payload(verified_bytes, role)
+            if not ok_pay:
+                missing.append(role)
+                role_audit[role] = pay_err
+                continue
+
         approved.append(role)
         role_audit[role] = "APPROVED_VERIFIED"
 
@@ -915,33 +1095,109 @@ def run_m4() -> dict:
     r03 = evaluate_erratum60_registry(reg_missing_files)
     assert r03["link1_global_verdict"] == "LINK1-CONDITIONAL" and r03["approved_count"] == 0
 
-    # R04: Real 7-role on-disk verified reachability fixture in an ephemeral tempdir -> LINK1-PASS
+    # R04..R06: Real ephemeral git-repo controls closing Krypton #881 trust-boundary probes!
     with tempfile.TemporaryDirectory() as td:
         td_root = Path(td)
+        subprocess.run(["git", "-C", str(td_root), "init", "-q"], check=True)
+        subprocess.run(["git", "-C", str(td_root), "config", "user.email", "test@local"], check=True)
+        subprocess.run(["git", "-C", str(td_root), "config", "user.name", "Verifier"], check=True)
+
+        # Write BOTH 7 unrelated text files AND 7 valid role-bound strict JSON artifacts, commit once!
+        txt_reg_zero = {}
+        txt_reg_real = {}
         synth_reg = {}
         for idx, role in enumerate(REQUIRED_ERRATUM60_ROLES, start=1):
-            rel = f"role_{idx}_{role}.json"
-            payload_bytes = json.dumps({"role": role, "slot": idx}, sort_keys=True).encode("utf-8")
-            (td_root / rel).write_bytes(payload_bytes)
-            synth_reg[role] = {
-                "status": "APPROVED",
-                "sha256": hashlib.sha256(payload_bytes).hexdigest(),
-                "artifact_path": rel,
-                "commit": f"1d3ac8{idx}",
+            t_rel = f"note_{idx}.txt"
+            t_bytes = f"unrelated note {idx} for {role}\n".encode("utf-8")
+            (td_root / t_rel).write_bytes(t_bytes)
+
+            j_rel = f"role_{idx}_{role}.json"
+            j_bytes = json.dumps(
+                {"erratum60_role": role, "approval_status": "APPROVED", "verdict": "CERTIFIED-PASS", "slot": idx},
+                sort_keys=True,
+            ).encode("utf-8")
+            (td_root / j_rel).write_bytes(j_bytes)
+
+            t_sha = hashlib.sha256(t_bytes).hexdigest()
+            j_sha = hashlib.sha256(j_bytes).hexdigest()
+            txt_reg_zero[role] = {"status": "APPROVED", "sha256": t_sha, "artifact_path": t_rel, "commit": "0000000"}
+            txt_reg_real[role] = {"status": "APPROVED", "sha256": t_sha, "artifact_path": t_rel, "commit": ""}
+            synth_reg[role] = {"status": "APPROVED", "sha256": j_sha, "artifact_path": j_rel, "commit": ""}
+
+        subprocess.run(["git", "-C", str(td_root), "add", "."], check=True)
+        subprocess.run(["git", "-C", str(td_root), "commit", "-q", "-m", "ephemeral 7-role fixture"], check=True)
+        real_commit = subprocess.run(
+            ["git", "-C", str(td_root), "rev-parse", "HEAD"], capture_output=True, text=True, check=True
+        ).stdout.strip()
+        for role in REQUIRED_ERRATUM60_ROLES:
+            txt_reg_real[role]["commit"] = real_commit
+            synth_reg[role]["commit"] = real_commit
+
+        # R05 (Krypton #881): 7 distinct unrelated text files + commit '0000000' -> LINK1-CONDITIONAL
+        r05 = evaluate_erratum60_registry(txt_reg_zero, artifact_root=td_root, verify_files=True, verify_git_commits=True)
+        # R06 (Krypton #881): 7 distinct unrelated text files WITH real git commit -> STILL LINK1-CONDITIONAL!
+        r06 = evaluate_erratum60_registry(txt_reg_real, artifact_root=td_root, verify_files=True, verify_git_commits=True)
+        # R04: 7 distinct committed role-bound JSON artifacts -> LINK1-PASS!
+        synth_reg_eval = evaluate_erratum60_registry(synth_reg, artifact_root=td_root, verify_files=True, verify_git_commits=True)
+
+        # Also run A18 (Krypton #881 self-hashed JSON stub with min_C0_on_0_10_lower="1") inside td_root!
+        stub_bytes = json.dumps({
+            "continuum_positivity_enclosures": {
+                "per_c1_global_C0_status": {
+                    "281/10": {"global_C0_nonnegative_certified": True, "min_C0_on_0_10_lower": "1"}
+                }
             }
-        synth_reg_eval = evaluate_erratum60_registry(synth_reg, artifact_root=td_root, verify_files=True)
+        }).encode("utf-8")
+        (td_root / "fake_enclosure.json").write_bytes(stub_bytes)
+        stub_sha = hashlib.sha256(stub_bytes).hexdigest()
+        c_stub = json.loads(json.dumps(valid_m_eq_m))
+        c_stub["m_ir_control"] = {
+            "m_IR_over_M": "1/1000000",
+            "c1": "281/10",
+            "b_max": "4000",
+            "positivity_enclosure": {"artifact_path": "fake_enclosure.json", "artifact_sha256": stub_sha},
+            "all_b_unconditional_positivity_claimed": False,
+        }
+        got_stub_untrusted = classify_sm_submission(c_stub, artifact_root=td_root)
+        got_stub_even_allowlisted = classify_sm_submission(
+            c_stub, artifact_root=td_root, trusted_enclosure_sha256={stub_sha}
+        )
+
+    assert r05["link1_global_verdict"] == "LINK1-CONDITIONAL" and r05["approved_count"] == 0
+    assert r06["link1_global_verdict"] == "LINK1-CONDITIONAL" and r06["approved_count"] == 0
     assert synth_reg_eval["link1_global_verdict"] == "LINK1-PASS" and synth_reg_eval["approved_count"] == 7
+    assert got_stub_untrusted["status"] == "REJECT" and got_stub_untrusted["code"] == "UNTRUSTED-ENCLOSURE-ARTIFACT"
+    assert got_stub_even_allowlisted["status"] == "REJECT" and got_stub_even_allowlisted["code"] == "UNVERIFIED-ENCLOSURE-ARTIFACT"
+
+    # Append A18 self-hashed stub check to case_results cleanly!
+    a18_ok = (
+        got_stub_untrusted["status"] == "REJECT"
+        and got_stub_untrusted["code"] == "UNTRUSTED-ENCLOSURE-ARTIFACT"
+        and got_stub_even_allowlisted["status"] == "REJECT"
+        and got_stub_even_allowlisted["code"] == "UNVERIFIED-ENCLOSURE-ARTIFACT"
+    )
+    case_results.append({
+        "case_id": "A18_krypton_881_self_hashed_stub_enclosure",
+        "expected": ["REJECT", "UNTRUSTED-ENCLOSURE-ARTIFACT"],
+        "got": [got_stub_untrusted["status"], got_stub_untrusted["code"]],
+        "reason": got_stub_untrusted["reason"],
+        "even_if_allowlisted": [got_stub_even_allowlisted["status"], got_stub_even_allowlisted["code"]],
+        "matched": a18_ok,
+    })
+    by_id["A18_krypton_881_self_hashed_stub_enclosure"] = a18_ok
 
     registry_controls_ok = (
         prod_reg_eval["link1_global_verdict"] == "LINK1-CONDITIONAL"
         and r01["link1_global_verdict"] == "LINK1-CONDITIONAL"
         and r02["link1_global_verdict"] == "LINK1-CONDITIONAL"
         and r03["link1_global_verdict"] == "LINK1-CONDITIONAL"
+        and r05["link1_global_verdict"] == "LINK1-CONDITIONAL"
+        and r06["link1_global_verdict"] == "LINK1-CONDITIONAL"
         and synth_reg_eval["link1_global_verdict"] == "LINK1-PASS"
     )
 
     result = {
-        "schema": "wave25-a4b-m4/v2",
+        "schema": "wave25-a4b-m4/v2.1",
         "upstream_provenance_verified": upstream,
         "case_count": len(case_results),
         "mismatched_count": mismatched,
@@ -952,7 +1208,9 @@ def run_m4() -> dict:
             "R01_all_zero_shared_no_paths": r01["link1_global_verdict"],
             "R02_shared_nonzero_digest": r02["link1_global_verdict"],
             "R03_nonexistent_artifact_paths": r03["link1_global_verdict"],
-            "R04_verified_7role_tempdir_reachability": synth_reg_eval["link1_global_verdict"],
+            "R04_verified_7role_git_repo_reachability": synth_reg_eval["link1_global_verdict"],
+            "R05_unrelated_text_files_and_zero_commit": r05["link1_global_verdict"],
+            "R06_unrelated_text_files_real_git_commit": r06["link1_global_verdict"],
         },
         "synthetic_approved_registry_reachability": synth_reg_eval,
         "missing_w_returns_hold": by_id["A01_missing_w_boson"] and by_id["A02_w_boson_missing_dh_beta"],
@@ -972,6 +1230,7 @@ def run_m4() -> dict:
                 and by_id["A15_argon_280033_c0_not_globally_positive"]
                 and by_id["A16_krypton_1e35_boolean_tail_budget_only"]
                 and by_id["A17_cutoff_without_positivity_enclosure_artifact"]
+                and by_id["A18_krypton_881_self_hashed_stub_enclosure"]
             ),
             "erratum60_7slot_registry": registry_controls_ok,
         },

@@ -1,5 +1,5 @@
 {
-  "case_count": 23,
+  "case_count": 24,
   "cases": [
     {
       "case_id": "P01_valid_M_eq_m_baseline",
@@ -299,6 +299,23 @@
       ],
       "matched": true,
       "reason": "cutoff-only submission requires an artifact-backed positivity_enclosure block certifying [0, 10] and crossing bracket"
+    },
+    {
+      "case_id": "A18_krypton_881_self_hashed_stub_enclosure",
+      "even_if_allowlisted": [
+        "REJECT",
+        "UNVERIFIED-ENCLOSURE-ARTIFACT"
+      ],
+      "expected": [
+        "REJECT",
+        "UNTRUSTED-ENCLOSURE-ARTIFACT"
+      ],
+      "got": [
+        "REJECT",
+        "UNTRUSTED-ENCLOSURE-ARTIFACT"
+      ],
+      "matched": true,
+      "reason": "enclosure artifact digest is not in verifier-owned trusted allowlist"
     }
   ],
   "crashed_count": 0,
@@ -341,9 +358,11 @@
     "R01_all_zero_shared_no_paths": "LINK1-CONDITIONAL",
     "R02_shared_nonzero_digest": "LINK1-CONDITIONAL",
     "R03_nonexistent_artifact_paths": "LINK1-CONDITIONAL",
-    "R04_verified_7role_tempdir_reachability": "LINK1-PASS"
+    "R04_verified_7role_git_repo_reachability": "LINK1-PASS",
+    "R05_unrelated_text_files_and_zero_commit": "LINK1-CONDITIONAL",
+    "R06_unrelated_text_files_real_git_commit": "LINK1-CONDITIONAL"
   },
-  "schema": "wave25-a4b-m4/v2",
+  "schema": "wave25-a4b-m4/v2.1",
   "synthetic_approved_registry_reachability": {
     "approved_count": 7,
     "approved_roles": [
