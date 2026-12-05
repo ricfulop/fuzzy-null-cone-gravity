@@ -1,0 +1,156 @@
+{
+  "schema_version": "wave25_c2c_design_gate_v1",
+  "lane_id": "wave25_C2c_nonclass3_asym_orbifold",
+  "branch": "research/wave25-C2c-nonclass3-asym-orbifold",
+  "core_link": "Link 3 (Compact SM-plus-gravity vacuum — non-Class-3 asymmetric orbifold preflight)",
+  "task_zero_status": "FROZEN_PRE_EXECUTION",
+  "scope_and_disjointness": {
+    "description": "Independent exact-arithmetic, SUGRA, and Pure-Init Lean 4.36.0 preflight of non-Class-3 asymmetric heterotic orbifolds, centered on the zero-geometric-modulus N=1 3-generation SM Narain Z_3 asymmetric orbifold BKK-Z3-L30 (arXiv:1603.08313v1) with explicit non-Class-3 free-fermionic Z_2 x Z_2 Pati-Salam comparison controls (arXiv:2604.07950v2 Classes 0, 1b, 2a).",
+    "disjoint_from": [
+      "Wave 23B (a1c112b0): DFP arXiv:2604.07950v2 Class 3 Eq. (11.5) Table 14 row 1 (excluded under Erratum 49)",
+      "Wave 25 X-C2a (cedd8e7c): Kakushadze-Tye hep-th/9701057v3 Z_6 SU(5)_3 models F1, F2, F5, F6",
+      "Wave 25 C1b F-theory non-toric Z_2 bisection lanes (xenon, prism)"
+    ],
+    "link3_full_pass_granted_ceiling": false,
+    "honest_ceiling_note": "Preflight cannot grant full Link 3 closure on its own: higher-order F-term coefficients, full nonperturbative Kahler stabilization beyond canonical -ln(S+Sbar), and realistic quark Yukawa hierarchy (known Z_3 m_c ~ m_t degeneracy in Sec. 4 of 1603.08313v1) remain explicitly open."
+  },
+  "upstream_pins": {
+    "origin_main_commit": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+    "required_ancestor_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "quarantined_commits": [
+      "c3c4dca",
+      "a0a5f68",
+      "417c8be"
+    ],
+    "wave23b_commit": "a1c112b0ba2416b094043be42872e62e97914bc6",
+    "wave23b_blobs": {
+      "exploratory/wave23_track23b_asymmetric_heterotic_preflight/report.md": {
+        "sha256": "7abf6f523918dc592e661f665b1f1cb91ea2b3ea910dd2c4f71ecc4e775df7d4",
+        "bytes": 19749
+      },
+      "exploratory/wave23_track23b_asymmetric_heterotic_preflight/wave24_handoff.json": {
+        "sha256": "068edf50cadeede4e65fb29f9996713414a2e217554bf84e3a5e42861d08f361",
+        "bytes": 2017
+      }
+    },
+    "xc2a_commit": "cedd8e7c36946e478f482f5198a79c72619169fd",
+    "xc2a_blobs": {
+      "exploratory/wave25_XC2a_kt_asym_orbifold/report.md": {
+        "sha256": "38f8fb6f1e2d79f9122b5e1a59c561ed8b3c9cc1f80b4846e07d8bc306595057",
+        "bytes": 16479
+      },
+      "exploratory/wave25_XC2a_kt_asym_orbifold/design_gate.json": {
+        "sha256": "bbb9b95e58e33214f06052e5e857e85799afc8688639e14ee24d28e8f3442b50",
+        "bytes": 5842
+      }
+    }
+  },
+  "primary_candidate": {
+    "model_id": "BKK_Z3_L30_1603_08313",
+    "citations": [
+      "arXiv:1603.08313v1",
+      "arXiv:1304.5621v1",
+      "arXiv:1311.4687v1"
+    ],
+    "orbifold_order": 3,
+    "spacetime_susy_N": 1,
+    "narain_signature": [22, 6],
+    "narain_lattice_id": "lattice_30_A3x7_U1_E6bar",
+    "u1_lattice_norm_sq": 12,
+    "right_twist_tR": ["0", "1/3", "1/3", "-2/3"],
+    "left_twist_trivial": true,
+    "shift_VL_modular_rule": "3 * (V_L . V_L) in 2Z",
+    "orbifold_gauge_group": "SU(3)_C x SU(2)_L x SU(3)_1 x SU(3)_2 x SU(4) x SU(2)_a x SU(2)_b x U(1)^10",
+    "orbifold_gauge_rank": 22,
+    "effective_gauge_group": "SU(3)_C x SU(2)_L x U(1)_Y x SU(3)_1 x SU(3)_2 x SU(4)",
+    "table1_row_count": 48,
+    "table1_untwisted_rows": 12,
+    "table1_twisted_rows": 36,
+    "uniform_sector_degeneracy": 3,
+    "expected_chiral_generations": 3,
+    "expected_untwisted_geometric_moduli": 0,
+    "expected_nonstandard_neutral_marginal_currents": 0,
+    "gs_delta_sq_exact": "5/12",
+    "hidden_sectors_table2": {
+      "SU(3)_1": {"N_c": 3, "N_f_tree": 9, "role": "ISS_metastable_SUSY_breaking_after_5_flavors_decouple"},
+      "SU(3)_2": {"N_c": 3, "N_f_tree": 6, "role": "racetrack_condensate_1"},
+      "SU(4)": {"N_c": 4, "N_f_tree": 6, "role": "racetrack_condensate_2"}
+    },
+    "racetrack_ReS_window": ["1/2", "7/2"],
+    "table3_ReS_benchmarks": ["1", "4/5", "1/2"],
+    "known_c3_yukawa_caveat": "Z_3 symmetry yields degenerate charm/top mass scale (m_c ~ m_t) per Sec. 4 of arXiv:1603.08313v1."
+  },
+  "comparison_benchmarks_dfp_nonclass3": {
+    "source_arxiv": "arXiv:2604.07950v2",
+    "excluded_class3_reference": "Wave 23B (a1c112b0) / Erratum 49 (Class 3, Eq. 11.5, Table 14 row 1)",
+    "classes": {
+      "DFP_Class0_Sec8": {
+        "real_untwisted_moduli": 12,
+        "moduli_tuple": [4, 4, 4],
+        "table8_sample_size": 1000000000,
+        "n1_heavy_higgs_unique_exophobic": 38,
+        "n0_unique_exophobic": 138,
+        "n0_distinct_vacuum_energies": 75,
+        "structural_limitation": "Zero asymmetric twist; all 12 real geometric moduli remain unstabilized."
+      },
+      "DFP_Class1b_Sec9": {
+        "real_untwisted_moduli": 8,
+        "moduli_tuple": [2, 2, 4],
+        "table9_sample_size": 1000000000,
+        "n1_heavy_higgs_count": 0,
+        "n0_no_fermionic_exotics_count": 26147,
+        "n0_exophobic_count": 0,
+        "table10_distinct_vacuum_energies": 9,
+        "table10_positive_count": 6,
+        "table10_negative_count": 3,
+        "eq915_distinct_from_minus0p0282_row": true,
+        "structural_limitation": "Zero N=1 Heavy-Higgs vacua in Sec. 9 basis; N=0 vacua have O(1e-2) M^4 vacuum energy, dilaton runaway, bosonic exotics, and 8 unstabilized real moduli."
+      },
+      "DFP_Class2a_Sec10": {
+        "real_untwisted_moduli": 4,
+        "moduli_tuple": [0, 0, 4],
+        "table12_sample_size": 1000000000,
+        "n1_heavy_higgs_count": 0,
+        "n0_no_fermionic_exotics_count": 0,
+        "structural_limitation": "Zero N=1 Heavy-Higgs vacua and zero N=0 fermionic-exotic-free vacua in Sec. 10 basis (Eq. 10.22 obstruction)."
+      }
+    }
+  },
+  "allowed_probe_ids": [
+    "P1_narain_spectrum_and_rigidity",
+    "P2_gs_anomalies_and_ky_unification",
+    "P3_dflat_fflat_and_discrete_parity",
+    "P4_holomorphic_masses_and_dilaton_racetrack",
+    "P5_lean_formalization",
+    "P6_repro_hygiene_and_handoff"
+  ],
+  "allowed_probe_grades": [
+    "VERIFIED_PASS",
+    "PASS_CONDITIONAL",
+    "OBSTRUCTED_SCOPED",
+    "FAIL_CONSISTENCY"
+  ],
+  "allowed_model_ids": [
+    "BKK_Z3_L30_1603_08313",
+    "DFP_Class0_Sec8",
+    "DFP_Class1b_Sec9",
+    "DFP_Class2a_Sec10"
+  ],
+  "lean_contract": {
+    "lean_version": "4.36.0",
+    "pure_init_only": true,
+    "min_theorems": 24,
+    "min_live_mutations_killed": 10,
+    "allowed_axioms": ["propext"],
+    "forbidden_axioms": ["Classical.choice", "Quot.sound", "sorryAx"],
+    "max_warnings": 0
+  },
+  "verdict_classes": [
+    "C2C_SURVIVES_PREFLIGHT_CONDITIONAL",
+    "C2C_OBSTRUCTED_SCOPED_SPECTRUM_OR_PARITY",
+    "C2C_OBSTRUCTED_SCOPED_DILATON_OR_HESSIAN",
+    "C2C_OBSTRUCTED_SCOPED_BOTH_C1_AND_C2C4",
+    "C2C_INCOMPLETE_OR_FAILED_CONSISTENCY"
+  ],
+  "synthetic_control_only_verdict": "SYNTHETIC_CONTROL_ONLY"
+}
