@@ -527,6 +527,17 @@ def test_bad_coaudit_field_blocks_promotion(monkeypatch, route, field, value):
     assert h["R_tail_provenance"][route]["audit_ok"] is False and _demoted(h)
 
 
+@pytest.mark.parametrize("route", ["lumen_45fde00c", "vertex_3fcc1d44"])
+@pytest.mark.parametrize("value", [{}, None, [], {"x.py": "ABC"}, {"x.py": "g" * 64}])
+def test_coaudit_without_valid_target_shas_blocks_promotion(monkeypatch, route, value):
+    # swift-krypton #2932 (D36): an empty or malformed target_files_sha256 must not pass vacuously
+    def bad(d):
+        d["routes"][route][0]["target_files_sha256"] = value
+        return d
+    h = _mutate_coaudits(monkeypatch, bad)
+    assert h["R_tail_provenance"][route]["audit_ok"] is False and _demoted(h)
+
+
 def test_lumen_t4_coaudit_must_match_route_artifacts(monkeypatch):
     def bad(d):
         d["routes"]["lumen_45fde00c"][0]["target_files_sha256"]["results/t4_results.json"] = "0" * 64

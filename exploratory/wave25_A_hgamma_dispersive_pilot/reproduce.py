@@ -127,11 +127,15 @@ def route_rungs(name, d):
 def coaudit_ok(c, handoff):
     """One component co-audit record: passing verdict, exact-int 0 CRITICAL / 0 MAJOR / 0 open MINOR, and (where the
     route handoff lists artifact shas) the audited target files equal the route's artifacts."""
+    tf = c.get("target_files_sha256")
     ok = (c.get("verdict") in COAUDIT_OK and all(type(c.get(k)) is int and c[k] == 0
-                                                  for k in ("critical", "major", "minor_open")))
+                                                  for k in ("critical", "major", "minor_open"))
+          # D36 (swift-krypton #2932): a co-audit must bind at least one target file by a 64-hex sha
+          and isinstance(tf, dict) and len(tf) > 0
+          and all(isinstance(h, str) and len(h) == 64 and all(ch in "0123456789abcdef" for ch in h) for h in tf.values()))
     arts = handoff.get("artifact_sha256")
     if arts is not None:
-        ok = ok and all(arts.get(f) == h for f, h in c["target_files_sha256"].items())
+        ok = ok and all(arts.get(f) == h for f, h in tf.items())
     return ok
 
 
