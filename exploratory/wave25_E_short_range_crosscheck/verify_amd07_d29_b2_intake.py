@@ -279,6 +279,30 @@ def b1b_geometry_torsion_cases(cand: dict[str, Any]) -> list[dict[str, Any]]:
     return cases
 
 
+def b1b_flag_cases(cand: dict[str, Any]) -> list[dict[str, Any]]:
+    """Calcite #2539: the direct B1b intake accepts non-bool O7 flags and exports bool(value) (a reading of D29 R1)."""
+    cases: list[dict[str, Any]] = []
+    for field in ("o7_hits_S", "o_plane_disjoint_S"):
+        for suffix, value in (("string_false", "false"), ("int_0", 0), ("int_1", 1), ("null", None)):
+            add_case(
+                cases,
+                f"R1b_direct_b1b_{field}_{suffix}",
+                "R1b",
+                "b1b",
+                {"candidates": [with_fields(cand, **{field: value})]},
+                "reject",
+            )
+    add_case(
+        cases,
+        "R1b_control_o_plane_native_bool_accepted",
+        "control",
+        "b1b",
+        {"candidates": [with_fields(cand, o_plane_disjoint_S=not cand["o_plane_disjoint_S"])]},
+        "accept",
+    )
+    return cases
+
+
 def run(rep: types.ModuleType, payload: dict[str, Any], fn: str = "b2") -> dict[str, Any]:
     try:
         res = rep._evaluate_b1b_torsion_free_handoff(payload) if fn == "b1b" else rep._evaluate_b2_moritz_trilayers(payload)
@@ -297,6 +321,8 @@ def run(rep: types.ModuleType, payload: dict[str, Any], fn: str = "b2") -> dict[
             "exported_parity_t": rec["parity_t"],
             "exported_target_ray": rec["target_ray"],
             "exported_primal_fan": rec["primal_fan_sha256"],
+            "exported_o7_hits_S": rec["o7_hits_S"],
+            "exported_o_plane_disjoint_S": rec["o_plane_disjoint_S"],
             "gate_5_open": rec["gate_5_open"],
         }
     mark = res["marks"][0] if res["marks"] else {}
@@ -617,6 +643,7 @@ def build_report() -> dict[str, Any]:
         + b2_geometry_torsion_cases(template_a)
         + b2_geometry_torsion_cases(template_b)
         + b1b_geometry_torsion_cases(cand_c)
+        + b1b_flag_cases(cand_c)
         + [
             {
                 "name": "R2_full_b1b_KS_74_4_05_duplicate_merges_to_64",

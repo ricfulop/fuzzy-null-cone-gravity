@@ -17,6 +17,7 @@ GAP = "D29 requirement not enforced at matrix 2b51d60f (_evaluate_b2_moritz_tril
 GAP_TORSION = "reading of D29, not an explicit item: torsion metadata native and consistent (calcite #2156)"
 GAP_GRAVITY = "reading of D29, not an explicit item: every row of a duplicate is validated before it merges (calcite #2665)"
 GAP_GRAVITY_CONFLICT = "reading of D29, not an explicit item: a duplicate with a different gravity intake is a conflict and is rejected (calcite #2678)"
+GAP_DIRECT_BOOL = "reading of D29 R1, not an explicit item: native-bool O7 flags on the direct B1b intake (calcite #2539)"
 GATE_SHA = "93481a493c6f70190436f3c4332e25ce3e244cb10c70bc1ba60fe3fdd37b7c42"
 CLASSIFIER_SHA = "e37a1945e40d58078deebb9e7a5655c4e46fe4d543c342e195196c79d3454e69"
 B_TAG = "KS_74_4_05"
@@ -91,7 +92,7 @@ def test_every_unmet_case_is_a_real_acceptance_not_a_probe_artefact(report):
     # A gap only means something if the defective input came back accepted, not rejected or errored.
     assert report["probe_errors"] == []
     assert {c["status"] for c in report["cases"] if not c["met"]} == {"accepted"}
-    assert len(report["unmet"]) == 46
+    assert len(report["unmet"]) == 54
 
 
 def test_live_census_b1(report):
@@ -392,6 +393,34 @@ def test_all_pass_flip_duplicate_is_rejected_at_the_ship(report):
     assert control["status"] == "rejected" and control["met"] is True
     assert control["outcome"]["error"] == "ValueError"
     assert "Conflicting duplicate geometry key" in control["outcome"]["message"]
+
+
+@pytest.mark.xfail(strict=True, reason=GAP_DIRECT_BOOL)
+def test_d29_r1_direct_b1b_flags_must_be_native_bool(report):
+    assert unmet(report, "R1b_direct_b1b_") == []
+
+
+def test_direct_b1b_coerces_non_bool_flags_at_the_ship(report):
+    # Calcite #2539, replicated at 2b51d60f: all 8 non-bool flags are accepted and exported as bool(value).
+    # The cause is the matrix's own bool() on the direct intake (reproduce.py lines 968-969).
+    flags = cases(report, "R1b_direct_b1b_")
+    assert len(flags) == 8 and all(c["status"] == "accepted" for c in flags)
+    exported = {c["name"]: (c["outcome"]["exported_o7_hits_S"], c["outcome"]["exported_o_plane_disjoint_S"]) for c in flags}
+    assert exported == {
+        "R1b_direct_b1b_o7_hits_S_string_false": (True, False),
+        "R1b_direct_b1b_o7_hits_S_int_0": (False, False),
+        "R1b_direct_b1b_o7_hits_S_int_1": (True, False),
+        "R1b_direct_b1b_o7_hits_S_null": (False, False),
+        "R1b_direct_b1b_o_plane_disjoint_S_string_false": (True, True),
+        "R1b_direct_b1b_o_plane_disjoint_S_int_0": (True, False),
+        "R1b_direct_b1b_o_plane_disjoint_S_int_1": (True, True),
+        "R1b_direct_b1b_o_plane_disjoint_S_null": (True, False),
+    }
+
+
+def test_direct_b1b_native_bool_control_is_accepted(report):
+    control = find(report, "R1b_control_o_plane_native_bool_accepted")
+    assert control["status"] == "accepted" and control["met"] is True
 
 
 def test_probe_is_read_only_and_reads_sources_from_git():
