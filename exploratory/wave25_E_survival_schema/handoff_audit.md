@@ -1,12 +1,19 @@
-# E-Schema v3.3.13 handoff audit
+# E-Schema v3.3.14 handoff audit
 
 Date: 2026-12-04  
-Scope: consistent linking and dispatch validation for optional, fully bound typed evidence with status-specific claims for exact direct-BHSR `OPEN` rows. No Link 3 candidate was scored and no compute job was launched.
+Scope: order-independent anchoring and reuse of optional, fully bound typed evidence with status-specific claims for exact direct-BHSR `OPEN` rows. No Link 3 candidate was scored and no compute job was launched.
 
-## v3.3.13 change
+## v3.3.14 change
 
-- Exact direct-BHSR evidence referenced by any check is allowed only on the axiverse current-exclusion check. Its presence triggers owner-assessment validation even if the candidate subcorridor or check-level assessment container is absent; within the assessment, the exact record must be named by `bhsr.evidence_id` and match the sole check-linked exact BHSR record.
-- Exact `OPEN` without evidence remains valid only when no exact BHSR evidence is linked from the check. Exact evidence cannot be attached to another corridor or to a future-sensitivity check. No tests were run for v3.3.13.
+- The axiverse current-exclusion check must anchor each exact BHSR record; its assessment is prevalidated before scanning checks, so future-sensitivity checks may reuse that same record regardless of document order. Future-only citations and substitutions reject. Exact evidence cited from another corridor remains invalid, and linked evidence triggers assessment validation even if assessment containers are absent.
+- An exact `OPEN` may omit typed evidence only when no exact BHSR evidence is linked by any check. No tests were run for v3.3.14.
+
+## Prior v3.3.13 and earlier changes
+
+### v3.3.13 change
+
+- Exact direct-BHSR evidence referenced by any check was initially reserved to the axiverse current-exclusion check; v3.3.14 allows same-record reuse by future checks after current-anchor prevalidation.
+- Exact `OPEN` without evidence remains valid only when no exact BHSR evidence is linked by any check. Exact evidence remains invalid on another corridor or when linked without a valid current anchor.
 
 ## Prior v3.3.12 and earlier changes
 

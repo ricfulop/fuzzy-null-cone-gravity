@@ -59,6 +59,17 @@ def _is_exact_bhsr_evidence_record(record: Any) -> bool:
     )
 
 
+def _exact_bhsr_evidence_ids_linked_by_check(
+    check: dict[str, Any], source_by_id: dict[str, dict[str, Any]]
+) -> list[str]:
+    return [
+        source_id
+        for source_id in check.get("evidence_ids", [])
+        if isinstance(source_id, str)
+        and _is_exact_bhsr_evidence_record(source_by_id.get(source_id))
+    ]
+
+
 def load_schema() -> dict[str, Any]:
     schema = strict_json_loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
@@ -814,9 +825,10 @@ def _axiverse_assessment_errors(
     ):
         errors.append("axiverse_fa_and_superradiance: owner assessment is not bound to the verified candidate parameter set")
 
+    linked_exact_ids = _exact_bhsr_evidence_ids_linked_by_check(check, source_by_id)
     linked_exact_bhsr_ids: list[str] = []
-    for linked_id in check.get("evidence_ids", []):
-        linked_record = source_by_id.get(linked_id) if isinstance(linked_id, str) else None
+    for linked_id in linked_exact_ids:
+        linked_record = source_by_id.get(linked_id)
         linked_typed = (
             linked_record.get("candidate_axiverse_screen")
             if isinstance(linked_record, dict)
@@ -1108,37 +1120,52 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
         if len(check_ids) != len(set(check_ids)):
             errors.append(f"{cid}: check_id values must be unique within a corridor")
 
+        validated_exact_bhsr_ids: set[str] = set()
+        prevalidated_exact_check_ids: set[int] = set()
+        if cid == "axiverse_fa_and_superradiance":
+            for candidate_check in checks:
+                exact_ids = _exact_bhsr_evidence_ids_linked_by_check(candidate_check, source_by_id)
+                if exact_ids and candidate_check.get("purpose") == "current_exclusion":
+                    assessment_errors = _axiverse_assessment_errors(
+                        candidate,
+                        corridor,
+                        candidate_check,
+                        source_by_id,
+                        axiverse_reference,
+                    )
+                    errors.extend(assessment_errors)
+                    if not assessment_errors:
+                        validated_exact_bhsr_ids.update(exact_ids)
+                    prevalidated_exact_check_ids.add(id(candidate_check))
+
         for check in checks:
             check_id = check["check_id"]
             check_status = check["status"]
             purpose = check["purpose"]
-            linked_exact_bhsr = any(
-                _is_exact_bhsr_evidence_record(
-                    source_by_id.get(source_id) if isinstance(source_id, str) else None
-                )
-                for source_id in check.get("evidence_ids", [])
-            )
-            if linked_exact_bhsr and (
-                cid != "axiverse_fa_and_superradiance" or purpose != "current_exclusion"
-            ):
-                errors.append(f"{cid}/{check_id}: exact direct-BHSR evidence can only be linked from the axiverse current-exclusion check")
+            linked_exact_bhsr_ids = _exact_bhsr_evidence_ids_linked_by_check(check, source_by_id)
+            linked_exact_bhsr = bool(linked_exact_bhsr_ids)
+            if linked_exact_bhsr and cid != "axiverse_fa_and_superradiance":
+                errors.append(f"{cid}/{check_id}: exact direct-BHSR evidence can only be anchored in the axiverse corridor")
+            elif linked_exact_bhsr and purpose != "current_exclusion" and not set(linked_exact_bhsr_ids).issubset(validated_exact_bhsr_ids):
+                errors.append(f"{cid}/{check_id}: exact direct-BHSR evidence reuse requires a validated current-exclusion anchor")
             if any(source_id not in source_ids for source_id in check.get("evidence_ids", [])):
                 errors.append(f"{cid}/{check_id}: evidence_ids must resolve to corridor evidence")
             if cid == "axiverse_fa_and_superradiance" and (
                 (purpose == "current_exclusion" and check_status in {"compatible", "incompatible"})
-                or "axiverse_assessment" in check
+                or (purpose == "current_exclusion" and "axiverse_assessment" in check)
                 or (purpose == "current_exclusion" and "axiverse_subcorridors" in candidate_parameters)
-                or linked_exact_bhsr
+                or (purpose == "current_exclusion" and linked_exact_bhsr)
             ):
-                errors.extend(
-                    _axiverse_assessment_errors(
-                        candidate,
-                        corridor,
-                        check,
-                        source_by_id,
-                        axiverse_reference,
+                if id(check) not in prevalidated_exact_check_ids:
+                    errors.extend(
+                        _axiverse_assessment_errors(
+                            candidate,
+                            corridor,
+                            check,
+                            source_by_id,
+                            axiverse_reference,
+                        )
                     )
-                )
             comparison = check.get("comparison")
             box_exclusion = check.get("box_exclusion")
             if comparison:
