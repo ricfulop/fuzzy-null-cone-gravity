@@ -832,3 +832,18 @@ Tests. test_e_cosmo_v2.py collects 126 tests (118 before): eight new (three kill
 Still open in this slice: M1 to M37, M40 and M41 (the classifier thresholds, labels, guards, floors and interval rules, whose kill sets are not yet decided), the D53 partition replay, and the handoff by reference (T31, pending).
 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (148 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, twentieth commit (E-cosmo D80)
+
+Two interval controls that the lane already had as tests are registered as run-level mutants: M13 and M33. Each changes only the argument its check takes, and each is killed alone by the check that reads the fixtures the gate lists as changed:
+
+- **M13** is compare_ends=False in classify_interval: step (iii) returns the label at sum_lo without comparing the endpoints. The gate lists I02 and I13 as changed, and T17 reads them; T17 alone fails (test: the existing T17 control, which moves exactly I02 and I13).
+- **M33** is the clip control of T24: each straddle at a fixed lightest mass is clipped to its closed box edge before classification. The gate lists I11, I12 and I19 as changed, and T24 reads them; T24 alone fails (test: the existing T24 clip control, which moves exactly those three).
+
+Results sha256 60179d0844b672c2e90883fa7fb1a8b120c301c5bd1e9e925f410f54da7d6a2c (was cc3b54dd83cfef792087da7c956e196d2982458066d294092270c6d3ca419d3c). The file changes in three places: the decision field (D80), two mutant entries (M13 with T17, M33 with T24), and the open list, which now reads M1-M12, M15-M29, M31, M32, M34-M37, M40 and M41 (M13, M14, M30, M33, M38, M39 and M42 are registered). The other checks, the pair counts 218 and 232, and the other registered mutants are unchanged; T34_gap_claim is still FAIL, as before.
+
+Tests. test_e_cosmo_v2.py collects 128 tests (126 before): two new kill cases. 150 pass under -W error with 0 skipped.
+
+Still open in this slice: M1 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, and the handoff by reference (T31, pending).
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (150 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.

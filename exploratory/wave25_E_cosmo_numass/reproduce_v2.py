@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D79).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D80).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -44,7 +44,7 @@ Scope so far:
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
 
-Outside this work (later slices): mutants M1 to M37, M40 and M41 (M14, M30, M38, M39 and M42 are registered), the D53 partition
+Outside this work (later slices): mutants M1 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41 (M13, M14, M30, M33, M38, M39 and M42 are registered), the D53 partition
 replay, and the handoff of boundaries by reference (T31, pending).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
@@ -105,6 +105,8 @@ CONTACTS = ("gate", "v21")   # gate: the v2.9 contact rule; v21: M15, the v2.1 r
 # name -> (kind, target). "drop" removes the reference; "open" makes the edge a FAIL at equality, and a tuple target
 # opens each name in it (M38, D79); "centre" makes a sum equal to a central floor MARGINAL_OSC (M42, D79); "render" (M30, D78)
 # shows the reported values as binary64 values, and its target names what is shown.
+# "interval" (M13, D80) skips the endpoint comparison of step (iii) in classify_interval; "clip" (M33, D80) clips
+# each fixed-lightest straddle to its closed box edge before T24 classifies it.
 MUTANTS = {
     "M43": ("drop", "S_min(IO, 0.0225)"),
     "M44": ("drop", "S_max(NO, 0.022)"),
@@ -116,11 +118,14 @@ MUTANTS = {
     "M38": ("open", ("NO box3 floor", "IO box3 floor", "S_min(NO, 0.0225)")),
     "M39": ("open", "S_max(NO, 0.0225)"),
     "M42": ("centre", "NO central floor, IO central floor"),
+    "M13": ("interval", "compare_ends=False"),
+    "M33": ("clip", "straddles clipped to the closed box"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
              "M30": ["T22"],
-             "M38": ["T32"], "M39": ["T32"], "M42": ["T32"]}
+             "M38": ["T32"], "M39": ["T32"], "M42": ["T32"],
+             "M13": ["T17"], "M33": ["T24"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill.
 KILL_CHECKS = ("constants", "rule_b", "T31", "T32", "T33", "points", "T34", "T28", "T17", "T24", "T22")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -1343,6 +1348,8 @@ def run_checks(gate28, gate29, mutant=None):
     refs = list(gate29["boundary_references"])
     closed_for = {}
     central_closed = False
+    compare_ends = True
+    clip = False
     rendering = "exact"
     if mutant is not None:
         kind, target = MUTANTS[mutant]
@@ -1353,6 +1360,10 @@ def run_checks(gate28, gate29, mutant=None):
                 closed_for[name] = False
         elif kind == "centre":
             central_closed = True    # M42: a sum equal to a central floor is MARGINAL_OSC
+        elif kind == "interval":
+            compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
+        elif kind == "clip":
+            clip = True              # M33: each fixed-lightest straddle is clipped before classification
         else:
             rendering = "binary64"    # M30: only the rendering that T22 reads changes
     th = thresholds(gate29)
@@ -1367,8 +1378,8 @@ def run_checks(gate28, gate29, mutant=None):
     fails["T34"], fails["T34_gap_claim"], t34_rows = check_T34(gate29, refs)
     fails["pairs"] = check_pairs(gate28, gate29)
     fails["T28"], joint_outcomes = check_T28(gate29)
-    fails["T17"], interval_outcomes = check_T17(gate29, th)
-    fails["T24"], subregion_outcomes = check_T24(gate29, th)
+    fails["T17"], interval_outcomes = check_T17(gate29, th, compare_ends)
+    fails["T24"], subregion_outcomes = check_T24(gate29, th, clip)
     fails["T14"], flag_record = check_T14(gate29)
     fails["T21"], sum_only_record = check_T21(gate29)
     fails["T22"], reported_record = check_T22(gate29, rendering)
@@ -1420,7 +1431,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D79",
+        "decision": "D80",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -1443,7 +1454,8 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M1-M37, M40 and M41 (M14, M30, M38, M39 and M42 are registered)", "D53 partition replay",
+        "open_in_slice_1": ["M1-M12, M15-M29, M31, M32, M34-M37, M40 and M41 (M13, M14, M30, M33, M38, M39 and M42 are "
+                            "registered)", "D53 partition replay",
                             "handoff by reference (T31, pending)"],
     }
 

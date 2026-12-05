@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D79).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D80).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -893,6 +893,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M46", ["T33"]), ("M47", ["T33"]), ("M48", ["T33"]),
     ("M30", ["T22"]),
     ("M38", ["T32"]), ("M39", ["T32"]), ("M42", ["T32"]),
+    ("M13", ["T17"]), ("M33", ["T24"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
