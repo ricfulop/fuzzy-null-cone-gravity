@@ -1,4 +1,4 @@
-"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948, #1955, #2320, #2338, #2353, #2364, #2476 and #2742; decisions D29 to D38).
+"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948, #1955, #2320, #2338, #2353, #2364, #2476, #2742 and #2914; decisions D29 to D39).
 
 Voxel's export, schema wave25-dual-mirror-fan-crosswalk/v1 from B6b commit fcc57db5, is pinned here byte for byte as
 inputs/voxel_ks74_4_04_dual_mirror_fan_crosswalk.json (sha256 832e4be6...5ddd). The replay checks its fan-level claims
@@ -71,8 +71,8 @@ maximal minors) agree with the lane on every orbit, and its check labels agree w
 75, 3, 5 and 1. The four dependent orbits carry one-dimensional primitive integer relations, and the 2-cone's is the
 circuit (8, -7, -7, 6) of D36. On the critical 2-cone, the normal exponents (4, 0) and (0, 2) and the index 4 of the three
 character differences are exact arithmetic, and so are the discriminant's ratio at the specialization (8, -7, -7, 6, 1, 1)
-and the determinant -37632 of the exported normalized log-Hessian. The analytic type and the sign branches of the
-discriminant stay peer-reported: photon checked the four critical points with SymPy (boards #2515 and #2569), and the
+and the determinant -37632 of the exported normalized log-Hessian. The analytic type of the
+discriminant stays peer-reported, and its sign branches are replayed in D39 below. Photon checked the four critical points with SymPy (boards #2515 and #2569), and the
 1/15 support-minimality claim of #2497 is checked by photon in #2516.
 
 Primal ray list (board #2742, the pinning asked for in #2145; D38): pulsar's artifact at commit 836d600f is pinned as
@@ -89,12 +89,25 @@ and the summary counts agree. The fans behind the digests are not pinned, so the
 and the KS_74_4_28 R69 contraction audit (other polytopes, with no pinned list) stay peer-reported. Of the artifact's
 stated 10 by 100 pairing, 8 by 100 is replayed, since its other two rows are not pinned.
 
+Sign branches (board #2914; D39): the translation by (zeta, zeta, zeta^-2, zeta^2), zeta = exp(2 pi i/16), has exponent
+u = (1, 1, -2, 2), and its character on a monomial w is zeta^(w . u). On the six monomials that is +1 on a, c, (1, -1, -1, -1)
+and (-1, 3, 0, -1), and -1 on the exchanged pair, which is the (1, -1, -1, 1, 1, 1) of the export's order, so the translation
+sends b to -b. The exchange's transpose inverts u, and 2u is not 0 mod 16, so conjugating the exchange by the translation
+changes it. The circuit's multiplier product is +1, so a^8 c^6 / b^14 is unchanged, while s = a^4 c^3 / b^7 changes sign: the
+critical specialization (8, -7, -7, 6, 1, 1) lies on s = -K and its translate (8, 7, 7, 6, 1, 1) on s = +K, with K = 8^4 6^3 / 7^7
+and K^2 the discriminant value. The sign comes from the half-difference (b1 - b2)/2 = (0, 0, 0, -4), whose character is -1,
+while the midpoint m that carries the relation has trivial character, k(m) = 0. The sixteenth-root translations that commute with the exchange are exactly those with fourth
+coordinate 1, that is exponent 0 mod 16. The five coefficient weights (a, m, c, u1, u2), with m the midpoint of the pair, have
+affine kernel spanned by (4, -7, 3, 0, 0), but their affine invariant factors are (1, 1, 1, 4), not the (1, 1, 2, 4) stated at
+#2914, so that Smith claim is not reproduced. The torus-isomorphism argument and the complete invariant as an orbit statement
+stay peer-reported.
+
 Not replayed: voxel's chamber-level claims (board #1953: Mori chambers), photon's GV continuation across the wall
 (board #1975), the flop-freeness and Kahler-cone conclusion drawn from it (board #1980), period and flux transport
 (boards #1991, #1996 and #2009), and the flux-box claims of board #2029. Those rest on B6b's toric
 and GLSM code and on the primal fan, which this lane does not pin, so they stay peer-reported. The primal R11 and R13 claims of board #2029 are replayed in D38 only against the pinned primal list: the fan behind them is not pinned, so the star adjacency and the fan digests stay peer-reported. The genericity and Bertini steps of boards #2320 and #2338 are not replayed. The discriminant of board #2389 is
-replayed in D37 only as exact arithmetic on the pinned export; its analytic type and sign branches stay with photon's
-SymPy checks (boards #2437, #2515 and #2569).
+replayed in D37 only as exact arithmetic on the pinned export; its analytic type stays with photon's
+SymPy checks (boards #2437, #2515 and #2569), and the translation step of #2914 is replayed in D39 as exact arithmetic only.
 """
 
 from __future__ import annotations
@@ -151,6 +164,8 @@ PRIMAL_SHA256 = "a479941ad7f5efcc267900f8fc81d557e5a684c8bd566faa7c979349c7fa67b
 PRIMAL_SCHEMA = "wave25_B2_case1_crosswalk_and_primal_rays_v1"
 MARKS = HERE / "inputs" / "prism_b1b_case1_p2_marks.json"  # the Case I marks that the primal artifact cites by digest
 MARKS_SHA256 = "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb"
+TRANSLATION = (1, 1, -2, 2)  # board #2914: (zeta, zeta, zeta^-2, zeta^2) as exponents of zeta = exp(2 pi i/16)
+ZETA_ORDER = 16
 
 
 def _det(rows):
@@ -348,6 +363,22 @@ def _minors_gcd(rows, size):
         for cols in itertools.combinations(range(4), size):
             g = math.gcd(g, abs(_det([[row[c] for c in cols] for row in chosen])))
     return g
+
+
+def _invariant_factors(matrix):
+    """The nonzero invariant factors of an integer matrix, from its determinantal divisors: d_k is the gcd of the k x k
+    minors and the k-th factor is d_k / d_(k-1). The factors stop at the rank."""
+    factors, previous = [], 1
+    for size in range(1, min(len(matrix), len(matrix[0])) + 1):
+        divisor = 0
+        for rows in itertools.combinations(range(len(matrix)), size):
+            for cols in itertools.combinations(range(len(matrix[0])), size):
+                divisor = math.gcd(divisor, abs(_det([[matrix[r][c] for c in cols] for r in rows])))
+        if divisor == 0:
+            break
+        factors.append(divisor // previous)
+        previous = divisor
+    return tuple(factors)
 
 
 def _first_order_ray(orbit, monomials):
@@ -788,6 +819,94 @@ def replay_six_monomial(six, export):
     return results
 
 
+def replay_sign_branches(six, translation=TRANSLATION):
+    """Replay the exact part of voxel's sign-branch claim (board #2914; D39) on the pinned six-monomial export: the
+    characters of the translation on the six monomials, the exchange's action on the translation's exponent, the circuit's
+    invariance, the two specializations on the branches s = -K and s = +K of a^4 c^3 / b^7, the affine kernel of the five
+    coefficient weights, and the commuting translations. The torus-isomorphism argument, the complete invariant as an orbit
+    statement and the analytic type are not replayed. Returns (name, passed, detail) triples."""
+    results = []
+
+    def check(name, passed, detail=""):
+        results.append((name, bool(passed), detail))
+
+    T = _ints(EXCHANGE)
+    transposed = _transpose(T)
+    support = [tuple(int(x) for x in w) for w in six["support_in_common_frame"]]
+    disc = six["discriminant"]
+    roles = disc["coefficient_roles"]
+    a, c = int(roles["a"]), int(roles["c"])
+    b = [int(k) for k in roles["b"]]
+    spec = [int(x) for x in disc["critical_specialization"]["support_coefficients"]]
+    u = tuple(int(x) for x in translation)
+
+    multipliers = []
+    for w in support:
+        residue = _dot(w, u) % ZETA_ORDER
+        multipliers.append(1 if residue == 0 else (-1 if residue == ZETA_ORDER // 2 else None))
+    check("the translation (zeta, zeta, zeta^-2, zeta^2), zeta = exp(2 pi i/16), multiplies the six monomials by "
+          "(1, -1, -1, 1, 1, 1) in the export's order, so it sends the pair's coefficients to their negatives",
+          multipliers == [1, -1, -1, 1, 1, 1] and [i for i, mu in enumerate(multipliers) if mu == -1] == b, multipliers)
+
+    swapped = (_dual_action(T, support[b[0]]) == support[b[1]]
+               and _dual_action(T, support[b[1]]) == support[b[0]])
+    fixed = all(_dual_action(T, w) == w for i, w in enumerate(support) if i not in b)
+    inverted = _dual_action(transposed, u) == tuple(-x for x in u)
+    doubled = [(2 * x) % ZETA_ORDER for x in u]
+    check("the exchange swaps the pair and fixes the other four monomials, its transpose inverts the translation "
+          "(T^T u = -u), and 2u is not 0 mod 16, so conjugating the exchange by the translation changes it",
+          swapped and fixed and inverted and any(doubled), doubled)
+
+    mult_of = dict(zip(support, multipliers))
+    sign = 1
+    for w, weight in SIX_CIRCUIT.items():
+        if mult_of.get(w) == -1 and weight % 2:
+            sign = -sign
+    check("the circuit (8, -7, -7, 6) has multiplier product +1 under the translation, so a^8 c^6 / (b1 b2)^7 and "
+          "the discriminant condition are unchanged",
+          sign == 1 and None not in multipliers and all(w in mult_of for w in SIX_CIRCUIT), sign)
+
+    K = Fraction(8 ** 4 * 6 ** 3, 7 ** 7)
+    value = Fraction(782757789696, 678223072849)
+
+    def branch(sp):
+        return Fraction(sp[a] ** 4 * sp[c] ** 3, sp[b[0]] ** 7)
+
+    def discriminant(sp):
+        return Fraction(sp[a] ** 8 * sp[c] ** 6, sp[b[0]] ** 14)
+
+    translated = [mu * s if mu in (1, -1) else None for mu, s in zip(multipliers, spec)]
+    check("the critical specialization (8, -7, -7, 6, 1, 1) and its translate (8, 7, 7, 6, 1, 1), in the export's order, "
+          "lie on the sign branches s = -K and s = +K of a^4 c^3 / b^7 with K = 8^4 6^3 / 7^7, and share the "
+          "discriminant value 782757789696/678223072849",
+          spec == [8, -7, -7, 6, 1, 1] and spec[b[0]] == spec[b[1]] and None not in translated
+          and translated == [8, 7, 7, 6, 1, 1] and branch(spec) == -K and branch(translated) == K
+          and discriminant(spec) == discriminant(translated) == value and K * K == value, translated)
+
+    summed = [support[b[0]][i] + support[b[1]][i] for i in range(4)]
+    midpoint = tuple(x // 2 for x in summed)
+    others = [w for i, w in enumerate(support) if i not in (a, c, b[0], b[1])]
+    weights = [support[a], midpoint, support[c]] + others
+    affine = [[w[i] for w in weights] for i in range(4)] + [[1] * len(weights)]
+    rel = (4, -7, 3, 0, 0)
+    kernel_ok = (all(x % 2 == 0 for x in summed) and len(weights) == 5 and sum(rel) == 0
+                 and math.gcd(*[abs(x) for x in rel]) == 1
+                 and all(sum(rel[j] * weights[j][i] for j in range(5)) == 0 for i in range(4))
+                 and _rank(affine) == 4)
+    factors = _invariant_factors(affine)
+    check("the five coefficient weights (a, m, c, u1, u2), with m the midpoint of the exchanged pair, have affine kernel "
+          "spanned by the primitive relation (4, -7, 3, 0, 0), so the invariant monomials are the powers of a^4 c^3 / b^7",
+          kernel_ok, "invariant factors " + str(factors) + ("" if factors == (1, 1, 2, 4)
+                                                             else ", not the (1, 1, 2, 4) stated at #2914"))
+
+    commuting = [v for v in itertools.product(range(ZETA_ORDER), repeat=4)
+                 if all((x - y) % ZETA_ORDER == 0 for x, y in zip(_dual_action(transposed, v), v))]
+    check("the sixteenth-root translations that commute with the exchange are exactly those with fourth coordinate 1, "
+          "that is fourth exponent 0 mod 16: 4096 of 65536",
+          len(commuting) == ZETA_ORDER ** 3 and all(v[3] % ZETA_ORDER == 0 for v in commuting), len(commuting))
+    return results
+
+
 def replay_primal(primal, marks):
     """Replay pulsar's primal ray list for KS_74_4_04 (board #2742, artifact at commit 836d600f; D38) against the lane's
     own polytope of the pinned active rays, the pinned exchange and the pinned Case I marks. The fans behind the digests
@@ -943,7 +1062,7 @@ def replay(export_path=EXPORT, bridge_path=BRIDGE, handoff_path=HANDOFF, six_pat
     primal = sj.load(str(primal_path))
     marks = sj.load(str(marks_path))
     return (digests + replay_objects(export, bridge, handoff) + replay_six_monomial(six, export)
-            + replay_primal(primal, marks))
+            + replay_sign_branches(six) + replay_primal(primal, marks))
 
 
 def main():

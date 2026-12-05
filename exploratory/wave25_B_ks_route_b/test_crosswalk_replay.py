@@ -1,4 +1,4 @@
-"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948, #1955, #1961, #1980, #2029, #2045, #2151, #2186, #2261, #2291, #2320, #2338, #2353, #2364 and #2476; decisions D29 to D37).
+"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948, #1955, #1961, #1980, #2029, #2045, #2151, #2186, #2261, #2291, #2320, #2338, #2353, #2364, #2476, #2742 and #2914; decisions D29 to D39).
 
 The replay pins the export byte for byte and checks its fan-level claims against the lane's own inputs. Each mutation
 below changes one thing in a copy of the export, and the replay must then report a failure on the named check.
@@ -40,12 +40,12 @@ def test_export_bytes_are_the_pinned_bytes():
 def test_replay_passes_every_check_on_the_pinned_inputs():
     results = cw.replay()
     assert _failed(results) == []
-    assert len(results) == 103
+    assert len(results) == 109
 
 
 def test_main_reports_pass_and_returns_zero(capsys):
     assert cw.main() == 0
-    assert "crosswalk replay: PASS | checks 103/103" in capsys.readouterr().out
+    assert "crosswalk replay: PASS | checks 109/109" in capsys.readouterr().out
 
 
 def test_mutation_dropping_a_target_cone_breaks_the_count_and_the_pseudomanifold():
@@ -741,3 +741,60 @@ def test_mutation_pairing_non_exchanged_indices_is_caught():
 
     failed = _six_mutated(mutate)
     assert any("the coefficient-equality indices name an exchanged pair" in name for name in failed)
+
+
+def test_invariant_factors_of_small_matrices():
+    assert cw._invariant_factors([[2, 0], [0, 4]]) == (2, 4)
+    assert cw._invariant_factors([[2, 4], [6, 8]]) == (2, 4)
+    assert cw._invariant_factors([[1, 2], [2, 4]]) == (1,)
+    assert cw._invariant_factors([[1, 0, 0], [0, 1, 0], [0, 0, 0]]) == (1, 1)
+
+
+def _sign_failed(translation=cw.TRANSLATION, mutate=lambda six: None):
+    _, six = _six_objects()
+    mutate(six)
+    return _failed(cw.replay_sign_branches(six, translation))
+
+
+def test_the_sign_branch_checks_pass_on_the_pinned_inputs_by_name():
+    _, six = _six_objects()
+    results = cw.replay_sign_branches(six)
+    prefixes = (
+        "the translation (zeta, zeta, zeta^-2, zeta^2)",
+        "the exchange swaps the pair and fixes the other four monomials",
+        "the circuit (8, -7, -7, 6) has multiplier product +1",
+        "the critical specialization (8, -7, -7, 6, 1, 1)",
+        "the five coefficient weights (a, m, c, u1, u2)",
+        "the sixteenth-root translations that commute with the exchange",
+    )
+    assert len(results) == len(prefixes) == 6
+    for prefix, (name, passed, _) in zip(prefixes, results):
+        assert name.startswith(prefix) and passed is True, name
+
+
+def test_mutation_translating_by_a_different_exponent_is_caught():
+    failed = _sign_failed(translation=(1, 1, -2, 1))
+    assert any("the translation (zeta, zeta, zeta^-2, zeta^2)" in name for name in failed)
+    assert any("the exchange swaps the pair and fixes the other four monomials" in name for name in failed)
+
+
+def test_mutation_translation_that_fixes_the_pair_is_caught():
+    failed = _sign_failed(translation=(2, 2, -4, 4))
+    assert any("the translation (zeta, zeta, zeta^-2, zeta^2)" in name for name in failed)
+    assert any("the critical specialization (8, -7, -7, 6, 1, 1)" in name for name in failed)
+
+
+def test_mutation_unequal_pair_in_the_specialization_is_caught():
+    def mutate(six):
+        six["discriminant"]["critical_specialization"]["support_coefficients"][2] = 7
+
+    failed = _sign_failed(mutate=mutate)
+    assert any("the critical specialization (8, -7, -7, 6, 1, 1)" in name for name in failed)
+
+
+def test_mutation_moving_the_discriminant_constant_is_caught():
+    def mutate(six):
+        six["discriminant"]["critical_specialization"]["support_coefficients"][3] = 5
+
+    failed = _sign_failed(mutate=mutate)
+    assert any("the critical specialization (8, -7, -7, 6, 1, 1)" in name for name in failed)
