@@ -1,0 +1,8 @@
+id	stage	choice	rationale	reference
+D01	gate	Anchor audit branch at origin/main 70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca	Matches Wave 25 clean baseline; verified non-ancestor of quarantined commits c3c4dca, a0a5f68, 417c8be.	Erratum 7, Wave 25 brief
+D02	gate	Pair Gemini-family auditor against Claude-Opus builders (photon and cipher)	Satisfies strict cross-family independent audit requirement; disjoint from Claude-family G0a-c Lean check.	Erratum 20, Erratum 36, Director Steer #42
+D03	gate	Zero code import from builder commits; independent scratch derivations only	Prevents shared-implementation errors (5 of 8 planted errors passed single-engine checks in 17D).	Erratum 20, X24G protocol
+D04	gate	Include explicit first-principles Dirac stress-tensor attraction sign check in T1	Closes photon A3a honest open limit where fermion attraction relied on phase convention D08.	Board #112, Erratum 60
+D05	gate	Include exact polarization-tensor resolution of HMRV factor-16 clash in T3	Resolves eq. (3.60) (176/45) vs Table 3 (11/45) ambiguity before G2 SM-box verdict locks in.	HMRV 2203.08164v2, Board #59, #72
+D06	gate	Verify G1 R_low by two independent engines: exact Bernstein-rational (Ig1) and python-flint Arb ball quadrature (Ig2)	Avoids reusing cipher's Taylor K=60 bound alone and independently checks remainder rigor.	Erratum 2, Erratum 17, Board #99
+D07	gate	Freeze all four audit verdict classes as strictly grade-computed with synthetic reachability controls	Enforces Errata 33 and 51 so no verdict is unreachable or hard-coded.	Erratum 33, Erratum 51
