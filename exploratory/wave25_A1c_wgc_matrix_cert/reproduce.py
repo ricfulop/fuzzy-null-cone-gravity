@@ -54,6 +54,39 @@ KS_B = (3, 4, 5, 6, 7, 8)
 BANNED_TOKEN = chr(111) + chr(114) + chr(120)
 _CTRL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 
+# External code-level SHA-256 pins outside wave25_handoff.json (closes @cipher #10079/#10105(a),
+# @calcite #10066, @helix #10090: blocks self-referential --write-handoff E2/E1/Lean forgery).
+PINNED_E1_RESULTS_SHA256 = "c4ee9e701b65b25451a36c60295f78deb1497be727fbbdf61309be7110e3fdf0"
+PINNED_E2_RESULTS_SHA256 = "9745acefe61c2fbc19466a56f21892b65e41ba447ee01ecc7b4c4aea2012dc7c"
+PINNED_LEAN_SRC_SHA256 = "d484982e032d1a7e06aa4e80331a862660d677f49ceb0b7424f79443b81952f3"
+
+
+def _sqrt_q_ub(q: Q, bits: int = 80) -> Q:
+    """Provable exact rational upper bound on sqrt(q) for q >= 0 via integer isqrt."""
+    if q == 0:
+        return Q(0)
+    _req(q > 0, f"_sqrt_q_ub called on negative {q}")
+    scaled = (q.numerator << (2 * bits)) // q.denominator
+    s = math.isqrt(scaled)
+    while s * s * q.denominator < (q.numerator << (2 * bits)):
+        s += 1
+    out = Q(s, 1 << bits)
+    assert out * out >= q
+    return out
+
+
+def _verify_external_artifact_pins() -> None:
+    """Verify frozen E1/E2/Lean artifacts on disk match external code pins outside handoff."""
+    pin_map = [
+        (RESULTS / "e1_five_sum_rule_algebra.json", PINNED_E1_RESULTS_SHA256, "results/e1_five_sum_rule_algebra.json"),
+        (RESULTS / "e2_wgc_matrix_allspin.json", PINNED_E2_RESULTS_SHA256, "results/e2_wgc_matrix_allspin.json"),
+        (LEAN_FILE, PINNED_LEAN_SRC_SHA256, "lean/AuditA1cWgcMatrix.lean"),
+    ]
+    for path, exp_sha, label in pin_map:
+        _req(path.is_file(), f"Missing externally pinned artifact: {label}")
+        got = hashlib.sha256(path.read_bytes()).hexdigest()
+        _req(got == exp_sha, f"External SHA-256 pin mismatch on {label}: got {got}, expected {exp_sha}")
+
 
 def _fail(msg: str) -> None:
     raise RuntimeError(f"[REPRODUCE-FAIL] {msg}")
@@ -260,11 +293,16 @@ def _check_git_provenance(gate: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
 
 
 def _scan_hygiene() -> tuple[bool, list[str]]:
-    """Verify zero banned 3-letter tokens, zero control bytes, and zero user host paths
-    (excluding frozen Task-0 design_gate.json's scratch_mirror_dir)."""
+    """Verify zero banned 3-letter tokens, zero control bytes, and zero host/temp paths
+    across ALL non-frozen lane files (excluding byte-immutable Task-0 design_gate.json:7)."""
     hits: list[str] = []
     exts = {".json", ".md", ".py", ".lean", ".tsv"}
-    host_prefix = "/" + "Users" + "/"
+    host_prefixes = (
+        "/" + "Users" + "/",
+        "/" + "var" + "/folders/",
+        "/" + "private" + "/tmp/",
+        "/" + "home" + "/",
+    )
     for p in sorted(LANE.rglob("*")):
         if not p.is_file() or "__pycache__" in p.parts:
             continue
@@ -276,8 +314,10 @@ def _scan_hygiene() -> tuple[bool, list[str]]:
             hits.append(f"banned_token:{rel}")
         if _CTRL_RE.search(txt):
             hits.append(f"control_byte:{rel}")
-        if rel != "design_gate.json" and host_prefix in txt:
-            hits.append(f"host_path:{rel}")
+        if rel != "design_gate.json":
+            for hp in host_prefixes:
+                if hp in txt:
+                    hits.append(f"host_path({hp}):{rel}")
     return (len(hits) == 0), hits
 
 
@@ -577,33 +617,51 @@ def _verify_e3_replay(e3: dict[str, Any], e2: dict[str, Any], gate: dict[str, An
             c_eff = _dyadic_to_q(pb["c_eff_scalar_lb"], "lower")
             _req(c_eff <= (Q(1) - eps_b2) * A_lb, f"E3 IR {sch}/{bname} c_eff exceeds (1-eps)*A_floor")
 
-            # Exact pure-Fraction E2-derived IR loss floor (blocks coherent delta_tot shrinking!):
+            # Exact pure-Fraction E2-derived IR loss replay INCLUDING b^4 and b^6 terms
+            # AND exact finite-IR 2x2 matrix determinant replay on both matrix routes
+            # (closes @nickel #10070, @calcite #10096, @krypton #10103, @cipher #10105(c)-(d)!):
             coeffs = eb["coefficients_exact"]
-            mg_lb = abs(Q(coeffs["cg"][0]))
-            mf_lb = abs(Q(coeffs["cf"][0]))
-            mh_lb = abs(Q(coeffs["ch"][0]))
-            m0_lb = abs(Q(coeffs["c0"][0]))
-            mb_lb = abs(Q(coeffs["cb"][0]))
-            _req(_dyadic_to_q(pb["M_g_ub"], "upper") >= mg_lb, f"E3 IR {sch}/{bname} M_g_ub below |cg[0]|")
-            _req(_dyadic_to_q(pb["M_f_ub"], "upper") >= mf_lb, f"E3 IR {sch}/{bname} M_f_ub below |cf[0]|")
-            _req(_dyadic_to_q(pb["M_h_ub"], "upper") >= mh_lb, f"E3 IR {sch}/{bname} M_h_ub below |ch[0]|")
-            _req(_dyadic_to_q(pb["M_0_ub"], "upper") >= m0_lb, f"E3 IR {sch}/{bname} M_0_ub below |c0[0]|")
-            _req(_dyadic_to_q(pb["M_b_ub"], "upper") >= mb_lb, f"E3 IR {sch}/{bname} M_b_ub below |cb[0]|")
-            dconst_exact_lb = (
-                mg_lb * e2_q / Q(2) * (Q(1) + e2_q) / ome2_sq_q
-                + mf_lb * e2_q / Q(2) * (Q(2) + e2_q + Q(4) * e2_q * e2_q) / (Q(2) * ome2_sq_q)
-                + m0_lb * (e2_q * e2_q) / Q(4) * (Q(2) + Q(8) * e2_q) / ome2_sq_q
-                + mb_lb * (e2_q * e2_q) / Q(4) * (Q(2) + Q(8) * e2_q * e2_q) / (Q(4) * ome2_sq_q)
-            )
-            dconst_ub = _dyadic_to_q(pb["delta_const_diag_ub"], "upper")
-            dtot = _dyadic_to_q(pb["delta_tot_diag_at_b_tilde_max_ub"], "upper")
-            _req(dconst_ub >= dconst_exact_lb, f"E3 IR {sch}/{bname} delta_const_diag_ub below exact E2-derived IR loss")
-            _req(dtot >= dconst_ub, f"E3 IR {sch}/{bname} delta_tot_diag_ub below delta_const_diag_ub")
+            cg_q = [Q(s) for s in coeffs["cg"]]
+            cf_q = [Q(s) for s in coeffs["cf"]]
+            ch_q = [Q(s) for s in coeffs["ch"]]
+            c0_q = [Q(s) for s in coeffs["c0"]]
+            cb_q = [Q(s) for s in coeffs["cb"]]
+            Mg_ub = _dyadic_to_q(pb["M_g_ub"], "upper")
+            Mf_ub = _dyadic_to_q(pb["M_f_ub"], "upper")
+            Mh_ub = _dyadic_to_q(pb["M_h_ub"], "upper")
+            M0_ub = _dyadic_to_q(pb["M_0_ub"], "upper")
+            Mb_ub = _dyadic_to_q(pb["M_b_ub"], "upper")
+            _req(Mg_ub >= abs(cg_q[0]), f"E3 IR {sch}/{bname} M_g_ub below |cg[0]|")
+            _req(Mf_ub >= abs(cf_q[0]), f"E3 IR {sch}/{bname} M_f_ub below |cf[0]|")
+            _req(Mh_ub >= abs(ch_q[0]), f"E3 IR {sch}/{bname} M_h_ub below |ch[0]|")
+            _req(M0_ub >= abs(c0_q[0]), f"E3 IR {sch}/{bname} M_0_ub below |c0[0]|")
+            _req(Mb_ub >= abs(cb_q[0]), f"E3 IR {sch}/{bname} M_b_ub below |cb[0]|")
 
+            ome4_q = Q(1) - e2_q * e2_q
+            nu_min_q = Q(e2["l_cut"] + 1) + Q(1, 2)
             bt = _dyadic_to_q(pb["b_tilde_max_lb"], "lower")
             bp = _dyadic_to_q(pb["b_phys_max_GeV_inv_lb"], "lower")
             nu_lb = _dyadic_to_q(pb["nu_all_x_ceiling_lb"], "lower")
             flr = _dyadic_to_q(pb["certified_scalar_floor_at_b_tilde_max_lb"], "lower")
+
+            dconst_exact = (
+                Mg_ub * e2_q / Q(2) * (Q(1) + e2_q) / ome2_sq_q
+                + Mf_ub * e2_q / Q(2) * (Q(2) + e2_q + Q(4) * e2_q * e2_q) / (Q(2) * ome2_sq_q)
+                + M0_ub * (e2_q * e2_q) / Q(4) * (Q(2) + Q(8) * e2_q) / ome2_sq_q
+                + Mb_ub * (e2_q * e2_q) / Q(4) * (Q(2) + Q(8) * e2_q * e2_q) / (Q(4) * ome2_sq_q)
+            )
+            c_b4_exact = (
+                M0_ub * (eps_q ** 6) / (Q(6) * ome2_q)
+                + Mb_ub * (eps_q ** 8) / (Q(32) * ome2_q)
+            ) / (Q(16) * nu_min_q * nu_min_q)
+            c_b6_exact = (Mf_ub * (eps_q ** 8) / (Q(8) * ome4_q)) / (Q(64) * (nu_min_q ** 4))
+            dtot_exact = dconst_exact + c_b4_exact * (bt ** 4) + c_b6_exact * (bt ** 6)
+
+            dconst_ub = _dyadic_to_q(pb["delta_const_diag_ub"], "upper")
+            dtot = _dyadic_to_q(pb["delta_tot_diag_at_b_tilde_max_ub"], "upper")
+            _req(dconst_ub >= dconst_exact, f"E3 IR {sch}/{bname} delta_const_diag_ub below exact E2-derived IR loss")
+            _req(dtot >= dtot_exact,
+                 f"E3 IR {sch}/{bname} delta_tot_diag_ub below exact E2-derived IR loss (incl. b^4, b^6)")
             _req(bt > Q(eb["t3_b_tail"]), f"E3 IR {sch}/{bname} b_tilde <= b_tail")
             _req(flr <= c_eff / (bt ** 3), f"E3 IR {sch}/{bname} floor exceeds c_eff / b_tilde^3")
             _req(dtot < flr, f"E3 IR {sch}/{bname} IR truncation inequality violated: {dtot} >= {flr}")
@@ -612,6 +670,34 @@ def _verify_e3_replay(e3: dict[str, Any], e2: dict[str, Any], gate: dict[str, An
                  f"E3 IR {sch}/{bname} nu_all_x_ceiling_lb exceeds b_tilde / (2*asin(sqrt(x0)))")
             _req(type(pb["certified_ir_pass"]) is bool and pb["certified_ir_pass"] is True,
                  f"E3 IR {sch}/{bname} certified_ir_pass not True")
+
+            if eb["matrix_psd_certified"]:
+                eps11p_q = _dyadic_to_q(pb["band2_eps11p_ub"], "upper")
+                eps22_q = _dyadic_to_q(pb["band2_eps22_ub"], "upper")
+                eps_h_q = _dyadic_to_q(pb["band2_eps_h_ub"], "upper")
+                _req(Q(0) <= eps11p_q <= eps_b2 and Q(0) <= eps22_q <= eps_b2 and Q(0) <= eps_h_q <= eps_b2,
+                     f"E3 IR {sch}/{bname} channel-resolved band2 eps out of [0, band2_eps_max]")
+                dconst_h_exact = Mh_ub * (eps_q ** 3) / Q(3) * (Q(2) + e2_q) / (Q(4) * ome2_sq_q)
+                c_b6_h_exact = (Mh_ub * (eps_q ** 9) / (Q(36) * ome4_q)) / (Q(64) * (nu_min_q ** 4))
+                dtot_h_exact = dconst_h_exact + c_b6_h_exact * (bt ** 6)
+                dconst_h_ub = _dyadic_to_q(pb["delta_const_h_ub"], "upper")
+                dtot_h_ub = _dyadic_to_q(pb["delta_tot_h_at_b_tilde_max_ub"], "upper")
+                _req(dconst_h_ub >= dconst_h_exact, f"E3 IR {sch}/{bname} delta_const_h_ub below exact bound")
+                _req(dtot_h_ub >= dtot_h_exact, f"E3 IR {sch}/{bname} delta_tot_h_ub below exact bound")
+
+                a11p_q = Q(3) * (cg_q[0] + cf_q[0]) - (cg_q[1] + cf_q[1])
+                a22_q = Q(3) * cg_q[0] - cg_q[1]
+                a12_q = Q(3, 2) * ch_q[0]
+                A_href_ub = _sqrt_q_ub(a11p_q * a22_q)
+                A1_eff_q = (Q(1) - eps11p_q) * a11p_q
+                A2_eff_q = (Q(1) - eps22_q) * a22_q
+                Ah_eff_ub = abs(a12_q) + eps_h_q * A_href_ub
+                bt3 = bt ** 3
+                k1_lb = A1_eff_q / bt3 - dtot
+                k2_lb = A2_eff_q / bt3 - dtot
+                kh_ub = Ah_eff_ub / bt3 + dtot_h_ub
+                _req(k1_lb > 0 and k2_lb > 0 and (k1_lb * k2_lb > kh_ub * kh_ub),
+                     f"E3 IR {sch}/{bname} finite-IR 2x2 matrix determinant violated at b_tilde_max")
             if min_bt is None or bt < min_bt:
                 min_bt = bt
             if min_bp is None or bp < min_bp:
@@ -683,6 +769,7 @@ def build_handoff(
         e3 = V.load_strict_json(RESULTS / "e3_sm_rn_wgc_and_ir.json")
         e4 = V.load_strict_json(RESULTS / "lean_status.json")
         _verify_decisions_tsv()
+        _verify_external_artifact_pins()
         _verify_e1_replay(e1, gate)
         _verify_e2_replay(e2, gate)
         _verify_e3_replay(e3, e2, gate)
@@ -782,6 +869,7 @@ def build_handoff(
             "spins_odd_verified": e1["spins_odd_verified"],
         },
         "e2_summary": {
+            "all_spin_t2_t3_custody": "producer_certified_arb_616s_pending_independent_e2_rerun",
             "l_cut": e2["l_cut"],
             "x0_rational": e2["x0_rational"],
             "benchmarks": bench_summary,
@@ -885,7 +973,10 @@ def verify_handoff_file(
         _req(type(gp.get("head")) is str and bool(re.fullmatch(r"[0-9a-f]{40}", gp["head"])),
              "Handoff git_provenance head invalid")
         _req(gp["head"] != "0" * 40, "Handoff git_provenance head cannot be all-zero")
-        if expected_handoff.get("git_provenance", {}).get("mode") == "git_worktree":
+        if (
+            expected_handoff.get("git_provenance", {}).get("mode") == "git_worktree"
+            and gp["head"] != expected_handoff["git_provenance"].get("head")
+        ):
             r_h = subprocess.run(
                 ["git", "-C", str(LANE), "merge-base", "--is-ancestor", gp["head"], "HEAD"],
                 capture_output=True, text=True, check=False,
@@ -913,6 +1004,7 @@ def check_all(handoff_path: Path | None = None) -> dict[str, Any]:
     e4 = V.load_strict_json(RESULTS / "lean_status.json")
 
     _verify_decisions_tsv()
+    _verify_external_artifact_pins()
     _verify_e1_replay(e1, gate)
     _verify_e2_replay(e2, gate)
     _verify_e3_replay(e3, e2, gate)

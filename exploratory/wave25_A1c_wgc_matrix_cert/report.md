@@ -43,7 +43,7 @@ Key verified deliverables across Stages `E1`–`E5`:
    - Certified finite-IR impact-parameter ceilings `b_tilde_max` directly consuming Stage `E2`'s lossless `large_b_scalar_floor_lb` and `t3_band2_eps_max_ub` across all 3 Wave 25 `A5` shared `m_IR/M` scales (`H0/m_e`, `1e-10`, `1e-6`), exceeding the `A5` `@lumen` R2 binding caps by **`>= 7.87x`** on every scale even under the conservative minimum across all 6 benchmarks.
 
 4. **Stage E4 (Pure-`Init` Lean 4.36.0 Formal Audit):**
-   - `lean/AuditA1cWgcMatrix.lean` (`sha256: 4caf534cec58f123607dbf748ce1fb46a461e8d268a33f55a01a70fb2547ffd8`) compiles cleanly with Lean `4.36.0`, exact imports `["Init"]`, **26 theorems** (**10 axiom-free**, remaining 16 using only standard `{propext, Classical.choice, Quot.sound}`), **0 warnings**, **0 `sorry`/`admit`**, **0 `native_decide`**, and **12/12 live mutations rejected**.
+   - `lean/AuditA1cWgcMatrix.lean` (`sha256: d484982e032d1a7e06aa4e80331a862660d677f49ceb0b7424f79443b81952f3`) compiles cleanly with Lean `4.36.0`, exact imports `["Init"]`, **26 theorems** (**10 axiom-free**, remaining 16 using only standard `{propext, Classical.choice, Quot.sound}`), **0 warnings**, **0 `sorry`/`admit`**, **0 `native_decide`**, and **12/12 live mutations rejected**.
 
 5. **Stage E5 (Publication Figures, Fail-Closed Pure-Stdlib Replay & 100% Leaf-Tamper Tests):**
    - Generated 2 300-DPI PNG+PDF figures verified **100% Arial-only** by live `pdffonts`.
@@ -145,7 +145,7 @@ Using Stage `E2`'s exact exported `large_b_scalar_floor_lb` and `t3_band2_eps_ma
 
 ## 5. Stage E4: Pure-`Init` Lean 4.36.0 Formal Audit
 
-`lean/AuditA1cWgcMatrix.lean` (`sha256: 4caf534cec58f123607dbf748ce1fb46a461e8d268a33f55a01a70fb2547ffd8`) was compiled and audited by `lean_verify.py` (`results/lean_status.json`, `61.84s`):
+`lean/AuditA1cWgcMatrix.lean` (`sha256: d484982e032d1a7e06aa4e80331a862660d677f49ceb0b7424f79443b81952f3`) was compiled and audited by `lean_verify.py` (`results/lean_status.json`, `38.79s`, zero host/temp paths):
 
 - **Toolchain & Hygiene:** Lean `4.36.0`, exact imports `["Init"]`, `0` warnings, `0` `sorry`/`admit`, `0` `native_decide`, `0` custom `axiom` declarations, allowed axioms only (`Classical.choice`, `Quot.sound`, `propext`).
 - **Theorem Inventory (`26` theorems total, `10` axiom-free):**
@@ -181,6 +181,7 @@ PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 nice -n 19 python3 -B \
 ```
 
 **Verifier Scope & Custody Notes (Cross-Family Audit Clarifications):**
-- Zero hardcoded user paths hold across **all non-frozen lane files**; the frozen Task-0 `design_gate.json:7` (`be4383af`, byte-immutable) retains its original `scratch_mirror_dir` metadata path.
-- `reproduce.py --check` enforces strict JSON-typed deep equality (`bool` vs `int` preserved), exact pure-`Fraction` replay of all 6 functionals' moments/floors, in-domain `T4` & Band-2 endpoint ceilings on `r_low_min_*_lb` and `t3_min_*_lb`, E2-derived IR `delta_const` & `2*atan(1/3)` `nu_all_x` bounds, and Machin-`pi` 3-roster SM replay. Independent interval-floor recomputation of `R_low`/`T2`/`T3` requires running `certify_wgc_matrix_allspin.py` (`~616s` Arb), and standalone `.git`-less mirrors treat `git_provenance` as recorded metadata; downstream intake must therefore pin the frozen `wave25_handoff.json` and `results/e2_wgc_matrix_allspin.json` SHA-256 digests alongside the signed-off commit.
+- **Host/temp path scope (`#10061`, `#10073`, `#10105(e)`):** Zero host-home or OS temp directory paths appear in **any non-frozen lane file** (including regenerated `results/lean_status.json`); the byte-immutable Task-0 `design_gate.json:7` (`be4383af`) retains its original `scratch_mirror_dir` metadata path.
+- **External SHA-256 pins & producer-certified E2 custody (`#10066`, `#10079`, `#10090`, `#10105(a)-(b)`):** `reproduce.py` pins the frozen SHA-256 digests of `results/e1_five_sum_rule_algebra.json` (`c4ee9e70…`), `results/e2_wgc_matrix_allspin.json` (`9745acef…`), and `lean/AuditA1cWgcMatrix.lean` (`d484982e…`) externally outside `wave25_handoff.json`. The all-spin `R_low`/`T2`/`T3` positivity & 2x2 matrix determinants in Stage `E2` are explicitly labeled **`producer_certified_arb_616s_pending_independent_e2_rerun`** in `wave25_handoff.json` until independently rerun (`~616s` Arb).
+- **Standalone E3 finite-IR scalar & matrix replay (`#10070`, `#10082`, `#10096`, `#10103`, `#10105(c)-(d)`):** `results/e3_sm_rn_wgc_and_ir.json` exports the channel-resolved Band-2 bounds (`band2_eps11p_ub <= 0.02372`, `band2_eps22_ub <= 0.52512`, `band2_eps_h_ub <= 0.11387` on `lin_beta_matrix`, strictly below the `0.17101` threshold) and `delta_{const,tot}_h` bounds; `reproduce.py --check` independently replays the exact pure-`Fraction` constant + `b^4` + `b^6` losses and exact 2x2 finite-IR determinant inequalities across all 18 scalar and all 6 matrix endpoints.
 

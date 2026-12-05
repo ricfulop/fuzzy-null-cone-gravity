@@ -116,14 +116,14 @@ theorem thm08_ibeta2_chu_vandermonde_all_spins (l : Nat) (s : Int) :
 -- Section 2: Exact Z_2 x Z_2 Electromagnetic / Parity Duality & RN-WGC Scaling
 -- ============================================================================
 
-/-- Thm 9 (axiom-free): Electromagnetic duality `phi_f -> -phi_f` swaps `l = 0` channels
+/-- Thm 9: Electromagnetic duality `phi_f -> -phi_f` swaps `l = 0` channels
     `V^0_0` and `V^-_0`. -/
 theorem thm09_z2_em_duality_swaps_l0 (mg mf m1f x : Int) :
     (mg + (-mf) + 3 * x * (-m1f) = mg - mf - 3 * x * m1f)
     ∧ (mg - (-mf) - 3 * x * (-m1f) = mg + mf + 3 * x * m1f) := by
   grind
 
-/-- Thm 10 (axiom-free): Electromagnetic duality `phi_f -> -phi_f` swaps `V^+_{11}` and `V^-`
+/-- Thm 10: Electromagnetic duality `phi_f -> -phi_f` swaps `V^+_{11}` and `V^-`
     at every even spin `l >= 2` while preserving `V^+_{22}`, `V^+_{12}`, and `V^o`. -/
 theorem thm10_z2_em_duality_swaps_even_v11_vm (kg kf k0 kb : Int) :
     (kg + (-kf) + k0 + kb = kg - kf + k0 + kb)
@@ -494,7 +494,7 @@ theorem thm25_bernstein_quartic_convex_hull
     grind
   omega
 
-/-- Thm 26 (axiom-free): IR-truncation floor monotonicity: if `K * b3 >= F` and `Delta * b3 < F`
+/-- Thm 26: IR-truncation floor monotonicity: if `K * b3 >= F` and `Delta * b3 < F`
     with `b3 > 0`, then `(K - Delta) * b3 > 0`, hence `K - Delta > 0`. -/
 theorem thm26_ir_truncation_floor_monotonicity (K Delta F b3 : Int)
     (hb : b3 > 0) (hK : K * b3 >= F) (hD : Delta * b3 < F) :

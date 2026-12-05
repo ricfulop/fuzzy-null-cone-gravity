@@ -250,7 +250,7 @@ def test_live_adversarial_replay_tamper_controls(tmp_path: Path) -> None:
     pb = m_e3b["ir_impact_parameter_ceilings"]["1e-6"]["per_benchmark"]["pure_g2_sharp"]
     pb["b_tilde_max_lb"]["exp"] += 1
     pb["b_tilde_max_lb"]["float_outward"] *= 2.0
-    with pytest.raises(RuntimeError, match="floor exceeds c_eff / b_tilde\\^3|IR truncation inequality"):
+    with pytest.raises(RuntimeError, match="incl\\. b\\^4, b\\^6|floor exceeds c_eff / b_tilde\\^3|IR truncation inequality"):
         R._verify_e3_replay(m_e3b, e2, GATE)
 
     # Control 7: E3 missing hadronic roster
@@ -313,6 +313,34 @@ def test_live_adversarial_replay_tamper_controls(tmp_path: Path) -> None:
     m_e2e["benchmarks"]["lin_beta_matrix"]["t3_min_det_lb"] = {"man": "1", "exp": 100, "float_outward": float(2 ** 100)}
     with pytest.raises(RuntimeError, match="t3_min_det_lb exceeds"):
         R._verify_e2_replay(m_e2e, GATE)
+
+    # Control 15 (@nickel #10070 exact probe: raise pure_g2_sharp 1e-6 b_tilde to 7875.43791 & set dtot = dconst!):
+    m_e3g = copy.deepcopy(e3)
+    pb_g = m_e3g["ir_impact_parameter_ceilings"]["1e-6"]["per_benchmark"]["pure_g2_sharp"]
+    # 7875.43791 ~ 126007 / 16 = 7875.4375 (exact dyadic > 7717.92915)
+    bt_new = Q(126007, 16)
+    pb_g["b_tilde_max_lb"] = {"man": "126007", "exp": -4, "float_outward": float(bt_new)}
+    c_eff_q = Q(int(pb_g["c_eff_scalar_lb"]["man"])) * (Q(2) ** pb_g["c_eff_scalar_lb"]["exp"])
+    flr_new_f = math.nextafter(float(c_eff_q / (bt_new ** 3)), -math.inf)
+    flr_m, flr_e = math.frexp(flr_new_f)
+    pb_g["certified_scalar_floor_at_b_tilde_max_lb"] = {
+        "man": str(int(flr_m * (2 ** 53))), "exp": flr_e - 53, "float_outward": math.nextafter(flr_new_f, -math.inf),
+    }
+    pb_g["delta_tot_diag_at_b_tilde_max_ub"] = copy.deepcopy(pb_g["delta_const_diag_ub"])
+    with pytest.raises(RuntimeError, match="incl\\. b\\^4, b\\^6"):
+        R._verify_e3_replay(m_e3g, e2, GATE)
+
+    # Control 16 (@calcite #10096 / @krypton #10103 matrix finite-IR det guard: inflate lin_beta eps_h -> aggregate):
+    m_e3h = copy.deepcopy(e3)
+    pb_h = m_e3h["ir_impact_parameter_ceilings"]["1e-6"]["per_benchmark"]["lin_beta_matrix"]
+    pb_h["band2_eps_h_ub"] = copy.deepcopy(pb_h["band2_eps_max_from_e2_ub"])
+    with pytest.raises(RuntimeError, match="finite-IR 2x2 matrix determinant violated"):
+        R._verify_e3_replay(m_e3h, e2, GATE)
+
+    # Control 17 (@cipher #10105(a) external SHA-256 code pins match disk):
+    assert R.PINNED_E2_RESULTS_SHA256 == hashlib.sha256((RESULTS / "e2_wgc_matrix_allspin.json").read_bytes()).hexdigest()
+    assert R.PINNED_E1_RESULTS_SHA256 == hashlib.sha256((RESULTS / "e1_five_sum_rule_algebra.json").read_bytes()).hexdigest()
+    assert R.PINNED_LEAN_SRC_SHA256 == hashlib.sha256((LANE / "lean" / "AuditA1cWgcMatrix.lean").read_bytes()).hexdigest()
 
 
 def test_lean_verify_portable_binary_and_version_guards(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

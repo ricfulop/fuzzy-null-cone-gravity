@@ -32,16 +32,20 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import sys
 import time
 from fractions import Fraction as Q
 from pathlib import Path
 from typing import Any
 
+LANE = Path(__file__).resolve().parent
+if str(LANE) not in sys.path:
+    sys.path.insert(0, str(LANE))
+
 from flint import arb, arb_poly, ctx, fmpq
 
 import verdict as V
 
-LANE = Path(__file__).resolve().parent
 INPUTS = LANE / "inputs"
 RESULTS = LANE / "results"
 RESULTS.mkdir(parents=True, exist_ok=True)
@@ -351,11 +355,24 @@ def compute_ir_ceiling_for_benchmark(
     c0_q = [Q(s) for s in coeffs["c0"]]
     cb_q = [Q(s) for s in coeffs["cb"]]
 
-    Mg = sup_abs_poly_div_pk(cg_q, KS_G, 1, eps)
-    Mf = sup_abs_poly_div_pk(cf_q, KS_F, 1, eps)
-    Mh = sup_abs_poly_div_pk(ch_q, KS_H, 2, eps)
-    M0 = sup_abs_poly_div_pk(c0_q, KS_0, 1, eps)
-    Mb = sup_abs_poly_div_pk(cb_q, KS_B, 3, eps)
+    Mg_raw = sup_abs_poly_div_pk(cg_q, KS_G, 1, eps)
+    Mf_raw = sup_abs_poly_div_pk(cf_q, KS_F, 1, eps)
+    Mh_raw = sup_abs_poly_div_pk(ch_q, KS_H, 2, eps)
+    M0_raw = sup_abs_poly_div_pk(c0_q, KS_0, 1, eps)
+    Mb_raw = sup_abs_poly_div_pk(cb_q, KS_B, 3, eps)
+
+    # Export upward dyadic polynomial norms FIRST and derive all IR losses directly from them,
+    # guaranteeing exact zero-slop pure-Fraction replay in reproduce.py at every m_IR/M scale!
+    d_Mg = arb_to_dyadic(Mg_raw, "upper")
+    d_Mf = arb_to_dyadic(Mf_raw, "upper")
+    d_Mh = arb_to_dyadic(Mh_raw, "upper")
+    d_M0 = arb_to_dyadic(M0_raw, "upper")
+    d_Mb = arb_to_dyadic(Mb_raw, "upper")
+    Mg = _arb_q(_dyadic_to_q(d_Mg))
+    Mf = _arb_q(_dyadic_to_q(d_Mf))
+    Mh = _arb_q(_dyadic_to_q(d_Mh))
+    M0 = _arb_q(_dyadic_to_q(d_M0))
+    Mb = _arb_q(_dyadic_to_q(d_Mb))
 
     e2 = eps * eps
     ome2 = arb(1) - e2
@@ -430,6 +447,9 @@ def compute_ir_ceiling_for_benchmark(
     A2_eff = ((arb(1) - eps_b2_ub) * _arb_q(a22_q)).lower()
     A_href = (_arb_q(a11p_q) * _arb_q(a22_q)).sqrt()
     Ah_coarse = (abs(_arb_q(a12_q)) + eps_b2_ub * A_href).upper()
+    d_eps11p = brow["t3_band2_eps_max_ub"]
+    d_eps22 = brow["t3_band2_eps_max_ub"]
+    d_eps_h = brow["t3_band2_eps_max_ub"]
     if mat_req and (A1_eff * A2_eff - Ah_coarse * Ah_coarse).lower() <= arb(0):
         # Exact channel-resolved Band-2 (eps11p, eps22, eps_h) from Stage E2's rigorous Arb certifier
         # (zero heuristics: resolves e.g. lin_beta_matrix where eps22=0.525 while eps_h is much tighter!).
@@ -459,9 +479,12 @@ def compute_ir_ceiling_for_benchmark(
             x0_q,
         )
         assert t3_re["certified"] is True
-        eps11p_ub = _arb_q(_dyadic_to_q(t3_re["band2_eps11p_ub"]))
-        eps22_ub = _arb_q(_dyadic_to_q(t3_re["band2_eps22_ub"]))
-        eps_h_ub = _arb_q(_dyadic_to_q(t3_re["band2_eps_h_ub"]))
+        d_eps11p = t3_re["band2_eps11p_ub"]
+        d_eps22 = t3_re["band2_eps22_ub"]
+        d_eps_h = t3_re["band2_eps_h_ub"]
+        eps11p_ub = _arb_q(_dyadic_to_q(d_eps11p))
+        eps22_ub = _arb_q(_dyadic_to_q(d_eps22))
+        eps_h_ub = _arb_q(_dyadic_to_q(d_eps_h))
         assert eps11p_ub <= eps_b2_ub and eps22_ub <= eps_b2_ub and eps_h_ub <= eps_b2_ub
         A1_eff = ((arb(1) - eps11p_ub) * _arb_q(a11p_q)).lower()
         A2_eff = ((arb(1) - eps22_ub) * _arb_q(a22_q)).lower()
@@ -511,13 +534,13 @@ def compute_ir_ceiling_for_benchmark(
     b_phys_lb = (bt_ex / M_GeV).lower()
     nu_ceil_lb = (bt_ex / (arb(2) * asin_sx0)).lower()
 
-    return {
+    out_row: dict[str, Any] = {
         "benchmark": bname,
-        "M_g_ub": arb_to_dyadic(Mg, "upper"),
-        "M_f_ub": arb_to_dyadic(Mf, "upper"),
-        "M_h_ub": arb_to_dyadic(Mh, "upper"),
-        "M_0_ub": arb_to_dyadic(M0, "upper"),
-        "M_b_ub": arb_to_dyadic(Mb, "upper"),
+        "M_g_ub": d_Mg,
+        "M_f_ub": d_Mf,
+        "M_h_ub": d_Mh,
+        "M_0_ub": d_M0,
+        "M_b_ub": d_Mb,
         "large_b_scalar_floor_from_e2_lb": brow["large_b_scalar_floor_lb"],
         "band2_eps_max_from_e2_ub": brow["t3_band2_eps_max_ub"],
         "c_eff_scalar_lb": arb_to_dyadic(c_eff_scalar_lb, "lower"),
@@ -532,6 +555,13 @@ def compute_ir_ceiling_for_benchmark(
         "matrix_det_survives_at_b_tilde_max": ok_mat,
         "certified_ir_pass": bool(ok_sc and ok_mat),
     }
+    if mat_req:
+        out_row["band2_eps11p_ub"] = d_eps11p
+        out_row["band2_eps22_ub"] = d_eps22
+        out_row["band2_eps_h_ub"] = d_eps_h
+        out_row["delta_const_h_ub"] = arb_to_dyadic(delta_const_h, "upper")
+        out_row["delta_tot_h_at_b_tilde_max_ub"] = arb_to_dyadic(dtot_h, "upper")
+    return out_row
 
 
 def main() -> None:
