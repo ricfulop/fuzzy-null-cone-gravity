@@ -257,7 +257,7 @@ def test_voxel_3500_3569_3605_3667_swift_krypton_3628_3685_support_lmi_and_v_sca
         ([1, 0, -1], e8 / 2, 0),
     ]
     r_3500 = certify_divisor_coord_fourier_isolation_exact(
-        terms_3500, _eye(3), [1, 0, 0], s_variation_L1=Fraction(2), T_forced=Fraction(10)
+        terms_3500, _eye(3), [1, 0, 0], s_variation_L1=Fraction(2), T_forced=Fraction(10), u_budget_forced=Fraction(1)
     )
     assert r_3500["delta_H_lmi_exact"] == 2 * e8
     assert r_3500["lmi_positivity_pass"] is True
@@ -649,9 +649,22 @@ def test_voxel_3637_exact_rational_bhsr_edge_no_binary64_collapse() -> None:
 
 
 def test_nickel_3643_calcite_3666_3719_3760_swift_krypton_3722_acyclic_3layer_manifest() -> None:
+    PIN_106 = (
+        "KS_106_4_17_CASE1_P2_R19_ef94b3dd",
+        "ef94b3dd44968f1de5a15cee5294b9ac15a699b9939bcbc0785f35807c3a14ef",
+        "dP0",
+        "42d51a597122bffcd9f4e98df1a272b3668a267601427c50b2bc5cb40d3a4661",
+    )
+    PIN_74 = (
+        "KS_74_4_04_CASE1_R11_782c8242",
+        "782c824266ef7fb4ba9aa436f6ea3c173172ed2c24586b38d4b9bc04cfda35fa",
+        "dP0",
+        "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb",
+    )
+
     def _build_bundle(
         n_modes: int,
-        cand_id: str | None = None,
+        geo_pin: tuple[str, str, str, str] | None = None,
         mode_overrides: dict[int, dict[str, object]] | None = None,
         corr_overrides: dict[str, dict[str, object]] | None = None,
         *,
@@ -659,8 +672,7 @@ def test_nickel_3643_calcite_3666_3719_3760_swift_krypton_3722_acyclic_3layer_ma
         h11_override: object = None,
         num_mode_rows: int | None = None,
     ):
-        if cand_id is None:
-            cand_id = "KS_106_4_17_R19_D08_CONTROL" if n_modes == 105 else f"KS_{n_modes + 1}_4_04_R11_D08_CONTROL"
+        cand_id, fan_sha, s_type, src_sha = geo_pin if geo_pin is not None else (PIN_106 if n_modes == 105 else PIN_74)
         mode_overrides = mode_overrides or {}
         corr_overrides = corr_overrides or {}
         n_rows = n_modes if num_mode_rows is None else num_mode_rows
@@ -703,6 +715,9 @@ def test_nickel_3643_calcite_3666_3719_3760_swift_krypton_3722_acyclic_3layer_ma
 
         manifest_doc: dict[str, object] = {
             "candidate_id": cand_id,
+            "primal_fan_sha256": fan_sha,
+            "S_type": s_type,
+            "source_handoff_sha256": src_sha,
             "expected_bulk_modes": n_modes,
             "solution_sha256": sol_sha,
             "expected_corridor_evidence_sha256": exp_corr_shas,
@@ -713,43 +728,37 @@ def test_nickel_3643_calcite_3666_3719_3760_swift_krypton_3722_acyclic_3layer_ma
         man_sha = hashlib.sha256(man_bytes).hexdigest()
         return man_bytes, man_sha, sol_bytes, corr_blobs
 
-    # 1. Parameterized mode count (#3722): 105-mode KS_106_4_17 clean bundle -> SURVIVES_DAY0!
-    man_b, man_sha, sol_b, corr_b = _build_bundle(105, cand_id="KS_106_4_17_R19_D08_CONTROL")
+    # 1. Upstream-geometry-bound 105-mode KS_106_4_17 clean bundle (#3722/#4067/#4176/#4273) -> SURVIVES_DAY0!
+    man_b, man_sha, sol_b, corr_b = _build_bundle(105, geo_pin=PIN_106)
     r_ok = reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), man_b, man_sha, sol_b, corr_b)
     assert r_ok["verdict"] == "FULL_C1_C2_LINK4_SURVIVES_DAY0"
+    assert r_ok["acyclic_manifest_audit"]["upstream_geometry_registry_bound"] is True
     assert r_ok["acyclic_manifest_audit"]["expected_bulk_modes"] == 105
     assert r_ok["acyclic_manifest_audit"]["frozen_73mod_scope_match"] is False
 
-    # 1b. #4066 (@calcite): mandatory native-int h11 validated against canonical polytope BEFORE h11 - 1!
-    # Omitting h11 on a 1-mode synthetic KS_106_4_17 bundle MUST fail closed!
-    m_noh11, m_noh11_sha, s_1, c_1 = _build_bundle(
-        1, cand_id="KS_106_4_17_R19_D08_CONTROL", include_h11=False
-    )
+    # 1b. #4066 / #4067 / #4273: omitted h11, self-declared h11=105/2, incomplete 1-mode, & fake KS_2_4_17 relabeling ALL REJECTED!
+    m_noh11, m_noh11_sha, s_1, c_1 = _build_bundle(1, geo_pin=PIN_106, include_h11=False)
     with pytest.raises(ValueError, match="missing mandatory native-int h11"):
         reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), m_noh11, m_noh11_sha, s_1, c_1)
-    # Self-declaring h11=2 on KS_106_4_17 MUST fail canonical polytope validation!
-    m_badh11, m_badh11_sha, s_2, c_2 = _build_bundle(
-        1, cand_id="KS_106_4_17_R19_D08_CONTROL", h11_override=2
-    )
-    with pytest.raises(ValueError, match="disagrees with canonical candidate polytope h11"):
-        reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), m_badh11, m_badh11_sha, s_2, c_2)
-    # Passing h11=106 with only 1 mode row MUST hold OPEN (incomplete ledger, never SURVIVES_DAY0!)
-    m_inc, m_inc_sha, s_inc, c_inc = _build_bundle(
-        105, cand_id="KS_106_4_17_R19_D08_CONTROL", num_mode_rows=1
-    )
+    m_trunc, m_trunc_sha, s_trunc, c_trunc = _build_bundle(104, geo_pin=PIN_106, h11_override=105)
+    with pytest.raises(ValueError, match="disagrees with pinned upstream geometry h11"):
+        reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), m_trunc, m_trunc_sha, s_trunc, c_trunc)
+    m_inc, m_inc_sha, s_inc, c_inc = _build_bundle(105, geo_pin=PIN_106, num_mode_rows=1)
     r_inc = reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), m_inc, m_inc_sha, s_inc, c_inc)
     assert r_inc["verdict"] != "FULL_C1_C2_LINK4_SURVIVES_DAY0"
     assert r_inc["acyclic_manifest_audit"]["full_mode_ledger"] is False
-    # Non-KS candidate ID without explicit caller expected_h11 MUST fail closed!
-    m_nonks, m_nonks_sha, s_nonks, c_nonks = _build_bundle(1, cand_id="SYNTHETIC_TORIC_CONTROL_A1")
-    with pytest.raises(ValueError, match="requires explicit caller expected_h11"):
-        reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), m_nonks, m_nonks_sha, s_nonks, c_nonks)
+    # #4273 (@swift-voxel): freshly hashed synthetic relabeled KS_2_4_17 or KS_105_4_17 REJECTED against code-pinned registry!
+    m_fake, m_fake_sha, s_fake, c_fake = _build_bundle(
+        1, geo_pin=("KS_2_4_17_CASE1_P2_R19_FAKE", PIN_106[1], PIN_106[2], PIN_106[3])
+    )
+    with pytest.raises(ValueError, match="not found in code-pinned upstream geometry registry"):
+        reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), m_fake, m_fake_sha, s_fake, c_fake)
 
     # 2. #3643 + #3637: exact Cyg_X1_Cnsrv threshold exclusion + joint (mass, status) swap -> REJECTED!
     f_cyg_above = "43183203011870.9882660889040716324322002739"
     man_ex, man_ex_sha, sol_ex, corr_ex = _build_bundle(
         73,
-        cand_id="KS_74_4_04_R11_D08_CONTROL",
+        geo_pin=PIN_74,
         mode_overrides={72: {"m_a_eV": "6.5e-13", "f_pert_GeV": f_cyg_above, "bhsr_status": "EXCLUDED_95"}},
     )
     r_ex = reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), man_ex, man_ex_sha, sol_ex, corr_ex)
@@ -757,7 +766,7 @@ def test_nickel_3643_calcite_3666_3719_3760_swift_krypton_3722_acyclic_3layer_ma
     assert r_ex["acyclic_manifest_audit"]["decisive_excluded_modes"] == [
         {"mode_id": 72, "exact_excluding_bhs": ["Cyg_X1_Cnsrv"]}
     ]
-    _, _, sol_swapped, _ = _build_bundle(73, cand_id="KS_74_4_04_R11_D08_CONTROL")  # mass 72 changed to 1e-22 AND status to WITHIN_SCREEN!
+    _, _, sol_swapped, _ = _build_bundle(73, geo_pin=PIN_74)
     with pytest.raises(ValueError, match="Solution bytes SHA mismatch"):
         reduce_b8b_from_acyclic_manifest(_done_tasks(), _certified_bulk_gates(), man_ex, man_ex_sha, sol_swapped, corr_ex)
 
@@ -771,8 +780,7 @@ def test_nickel_3643_calcite_3666_3719_3760_swift_krypton_3722_acyclic_3layer_ma
 
     # 4. #3719 duplicate status key in corridor blob -> rejected by strict JSON!
     dup_corr = dict(corr_b)
-    dup_blob = b'{"corridor_id":"short_range_gravity","candidate_id":"KS_106_4_17_R19_D08_CONTROL","solution_sha256":"' + hashlib.sha256(sol_b).hexdigest().encode() + b'","status":"EXCLUDED","status":"SURVIVES_DAY0","verified":true}\n'
-    # Even if manifest pins dup_blob's SHA, strict JSON parser rejects duplicate key!
+    dup_blob = b'{"corridor_id":"short_range_gravity","candidate_id":"KS_106_4_17_CASE1_P2_R19_ef94b3dd","solution_sha256":"' + hashlib.sha256(sol_b).hexdigest().encode() + b'","status":"EXCLUDED","status":"SURVIVES_DAY0","verified":true}\n'
     man_dup_doc = json.loads(man_b.decode("utf-8"))
     man_dup_doc["expected_corridor_evidence_sha256"]["short_range_gravity"] = hashlib.sha256(dup_blob).hexdigest()
     man_dup_b = _dump_canonical(man_dup_doc)

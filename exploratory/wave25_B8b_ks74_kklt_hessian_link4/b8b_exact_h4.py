@@ -39,7 +39,12 @@ from verdict import REQUIRED_GATES, reduce_b8b_verdict
 
 PINNED_BHSR_DESIGN_GATE_SHA256 = "b01857af259bd12ed67b08492c5b3ba8b603afdcd0c855a3af1cff7559709268"
 PINNED_BHSR_VERDICT_PY_SHA256 = "ffd5783cc0cdd5a2ea4d44e7257ac67fced3383b3589a4beaf49e52cde3aafc2"
+PINNED_B1B_CASE1_MARKS_RELPATH = "wave25-B1b-moritz-trilayer-screen-2026-12-04/case1_p2_marks.json"
+PINNED_B1B_CASE1_MARKS_SHA256 = "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb"
+PINNED_B1C_RESULTS_RELPATH = "wave25-B1c-high-L-ks-screen-2026-12-04/results/b1c_results.json"
+PINNED_B1C_RESULTS_SHA256 = "42d51a597122bffcd9f4e98df1a272b3668a267601427c50b2bc5cb40d3a4661"
 DEFAULT_SCRATCH_ROOT = Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
+_GEOMETRY_REGISTRY_CACHE: dict[str, dict[tuple[str, str, str], dict[str, Any]]] = {}
 
 REQUIRED_NON_AXION_CORRIDORS: frozenset[str] = frozenset(
     {
@@ -127,21 +132,78 @@ def to_exact_fraction(val: Any, *, allow_float: bool = False) -> Fraction:
     raise TypeError(f"Expected exact rational representation (int/Fraction/Decimal/str), got {type(val).__name__}")
 
 
-def _check_symmetric(A: list[list[Fraction]]) -> int:
-    n = len(A)
-    for i in range(n):
-        if len(A[i]) != n:
-            raise ValueError("Matrix must be square")
-        for j in range(i + 1, n):
-            if A[i][j] != A[j][i]:
-                raise ValueError(f"Matrix is not symmetric at ({i},{j})")
-    return n
+def _normalize_exact_vector(
+    vec: Any,
+    *,
+    expected_len: int | None = None,
+    require_nonzero: bool = False,
+    name: str = "vector",
+) -> list[Fraction]:
+    """Normalize a 1D sequence into exact Fraction entries with strict length validation (#4074/#4171)."""
+    if not isinstance(vec, (list, tuple)):
+        raise TypeError(f"{name} must be a list or tuple, got {type(vec).__name__}")
+    out = [to_exact_fraction(x) for x in vec]
+    if expected_len is not None and len(out) != expected_len:
+        raise ValueError(f"{name} length mismatch: expected {expected_len}, got {len(out)}")
+    if require_nonzero and all(x == 0 for x in out):
+        raise ValueError(f"{name} must be nonzero")
+    return out
 
 
-def mat_is_exact_spd(A: list[list[Fraction]]) -> bool:
-    """Certify exact strict positive definiteness via Fraction LDL^T (zero floats/sqrt, #3511/#3573)."""
-    n = _check_symmetric(A)
-    M = [row[:] for row in A]
+def _normalize_exact_matrix(
+    A: Any,
+    *,
+    require_square: bool = True,
+    require_symmetric: bool = False,
+    expected_dim: int | None = None,
+    allow_empty: bool = False,
+    name: str = "matrix",
+) -> list[list[Fraction]]:
+    """Normalize a 2D matrix into exact Fraction entries with strict shape/symmetry guards (#4074/#4096/#4124/#4146/#4171)."""
+    if not isinstance(A, (list, tuple)):
+        raise TypeError(f"{name} must be a list or tuple of rows, got {type(A).__name__}")
+    m = len(A)
+    if m == 0:
+        if not allow_empty:
+            raise ValueError(f"{name} must be non-empty")
+        if expected_dim is not None and expected_dim != 0:
+            raise ValueError(f"{name} dimension mismatch: expected {expected_dim}, got 0")
+        return []
+    rows: list[list[Fraction]] = []
+    n_cols: int | None = None
+    for i, row in enumerate(A):
+        if not isinstance(row, (list, tuple)):
+            raise TypeError(f"{name} row {i} must be a list or tuple")
+        if n_cols is None:
+            n_cols = len(row)
+        elif len(row) != n_cols:
+            raise ValueError(f"{name} is ragged at row {i}: expected {n_cols} cols, got {len(row)}")
+        rows.append([to_exact_fraction(x) for x in row])
+    assert n_cols is not None
+    if require_square and m != n_cols:
+        raise ValueError(f"{name} must be square, got {m}x{n_cols}")
+    if expected_dim is not None:
+        if m != expected_dim or (require_square and n_cols != expected_dim):
+            raise ValueError(f"{name} dimension mismatch: expected {expected_dim}x{expected_dim}, got {m}x{n_cols}")
+    if require_symmetric:
+        if m != n_cols:
+            raise ValueError(f"{name} must be square to be symmetric, got {m}x{n_cols}")
+        for i in range(m):
+            for j in range(i + 1, m):
+                if rows[i][j] != rows[j][i]:
+                    raise ValueError(f"{name} is not symmetric at ({i},{j})")
+    return rows
+
+
+def _check_symmetric(A: list[list[Any]], *, expected_dim: int | None = None, name: str = "matrix") -> int:
+    M = _normalize_exact_matrix(A, require_square=True, require_symmetric=True, expected_dim=expected_dim, allow_empty=True, name=name)
+    return len(M)
+
+
+def mat_is_exact_spd(A: list[list[Any]]) -> bool:
+    """Certify exact strict positive definiteness via Fraction LDL^T (zero floats/sqrt, #3511/#3573/#4074)."""
+    M = _normalize_exact_matrix(A, require_square=True, require_symmetric=True, allow_empty=True, name="A")
+    n = len(M)
     for k in range(n):
         d = M[k][k]
         if d <= 0:
@@ -155,10 +217,10 @@ def mat_is_exact_spd(A: list[list[Fraction]]) -> bool:
     return True
 
 
-def mat_is_exact_psd(A: list[list[Fraction]]) -> bool:
-    """Certify exact positive semidefiniteness via Fraction Schur complement (handles rank-deficient PSD)."""
-    n = _check_symmetric(A)
-    M = [row[:] for row in A]
+def mat_is_exact_psd(A: list[list[Any]]) -> bool:
+    """Certify exact positive semidefiniteness via Fraction Schur complement (handles rank-deficient PSD, #4096)."""
+    M = _normalize_exact_matrix(A, require_square=True, require_symmetric=True, allow_empty=True, name="A")
+    n = len(M)
     for k in range(n):
         d = M[k][k]
         if d < 0:
@@ -177,10 +239,10 @@ def mat_is_exact_psd(A: list[list[Fraction]]) -> bool:
     return True
 
 
-def mat_exact_inertia(A: list[list[Fraction]]) -> tuple[int, int, int]:
+def mat_exact_inertia(A: list[list[Any]]) -> tuple[int, int, int]:
     """Compute exact (n_pos, n_zero, n_neg) inertia of symmetric Fraction matrix via exact congruence (#3767/#3829/#3873)."""
-    n = _check_symmetric(A)
-    M = [row[:] for row in A]
+    M = _normalize_exact_matrix(A, require_square=True, require_symmetric=True, allow_empty=True, name="A")
+    n = len(M)
     active = list(range(n))
     n_pos = 0
     n_zero = 0
@@ -232,12 +294,12 @@ def mat_exact_inertia(A: list[list[Fraction]]) -> tuple[int, int, int]:
     return (n_pos, n_zero, n_neg)
 
 
-def rational_solve(A: list[list[Fraction]], b: list[Fraction]) -> list[Fraction]:
-    """Exact Gaussian elimination over Fraction for nonsingular square A x = b."""
-    n = len(A)
-    if len(b) != n:
-        raise ValueError("Dimension mismatch in rational_solve")
-    M = [A[i][:] + [b[i]] for i in range(n)]
+def rational_solve(A: list[list[Any]], b: list[Any]) -> list[Fraction]:
+    """Exact Gaussian elimination over Fraction for nonsingular square A x = b (#4124/#4171)."""
+    A_norm = _normalize_exact_matrix(A, require_square=True, require_symmetric=False, allow_empty=True, name="A")
+    n = len(A_norm)
+    b_norm = _normalize_exact_vector(b, expected_len=n, name="b")
+    M = [A_norm[i][:] + [b_norm[i]] for i in range(n)]
     for col in range(n):
         piv = None
         for r in range(col, n):
@@ -259,13 +321,13 @@ def rational_solve(A: list[list[Fraction]], b: list[Fraction]) -> list[Fraction]
     return [M[i][n] for i in range(n)]
 
 
-def rational_nullspace(A: list[list[Fraction]]) -> list[list[Fraction]]:
-    """Exact RREF over Fraction returning basis vectors spanning ker(A) (each vector length n_cols)."""
-    if not A:
+def rational_nullspace(A: list[list[Any]]) -> list[list[Fraction]]:
+    """Exact RREF over Fraction returning basis vectors spanning ker(A) (each vector length n_cols, #4146)."""
+    M = _normalize_exact_matrix(A, require_square=False, require_symmetric=False, allow_empty=True, name="A")
+    if not M:
         return []
-    m = len(A)
-    n = len(A[0])
-    M = [row[:] for row in A]
+    m = len(M)
+    n = len(M[0])
     piv_cols: list[int] = []
     r = 0
     for c in range(n):
@@ -325,13 +387,14 @@ def _mat_add_scaled(
     return [[scale_a * A[i][j] + scale_b * B[i][j] for j in range(n)] for i in range(n)]
 
 
-def rational_sqrt_upper(x: Fraction, bits: int = 80) -> Fraction:
+def rational_sqrt_upper(x: Any, bits: int = 80) -> Fraction:
     """Certified exact rational upper bound r >= sqrt(x) with r^2 >= x (zero floats)."""
-    if x < 0:
+    xf = to_exact_fraction(x)
+    if xf < 0:
         raise ValueError("Cannot upper-bound sqrt of negative Fraction")
-    if x == 0:
+    if xf == 0:
         return Fraction(0)
-    p, q = x.numerator, x.denominator
+    p, q = xf.numerator, xf.denominator
     prod = p * q
     shift = max(0, bits - (prod.bit_length() // 2) + 2)
     scaled = prod << (2 * shift)
@@ -339,27 +402,55 @@ def rational_sqrt_upper(x: Fraction, bits: int = 80) -> Fraction:
     if root * root < scaled:
         root += 1
     r = Fraction(root, q << shift)
-    assert r * r >= x
+    assert r * r >= xf
     return r
 
 
-def rational_sqrt_lower(x: Fraction, bits: int = 80) -> Fraction:
+def rational_sqrt_lower(x: Any, bits: int = 80) -> Fraction:
     """Certified exact rational lower bound r <= sqrt(x) with r^2 <= x (zero floats)."""
-    if x < 0:
+    xf = to_exact_fraction(x)
+    if xf < 0:
         raise ValueError("Cannot lower-bound sqrt of negative Fraction")
-    if x == 0:
+    if xf == 0:
         return Fraction(0)
-    p, q = x.numerator, x.denominator
+    p, q = xf.numerator, xf.denominator
     prod = p * q
     shift = max(0, bits - (prod.bit_length() // 2) + 2)
     scaled = prod << (2 * shift)
     root = math.isqrt(scaled)
     r = Fraction(root, q << shift)
-    assert r * r <= x
+    assert r * r <= xf
     return r
 
 
-def exact_sum_sqrt_le(u: Fraction, v: Fraction, t: Fraction) -> bool:
+def rational_exp_upper_exact(x: Any, n_terms: int = 10) -> Fraction:
+    """Certified exact rational upper bound E^+(x) >= exp(x) for x >= 0 via Taylor + geometric tail & dyadic halving (#4193/#4256)."""
+    if type(n_terms) is not int or n_terms < 1:
+        raise ValueError(f"n_terms must be native int >= 1, got {n_terms!r}")
+    xf = to_exact_fraction(x)
+    if xf < 0:
+        raise ValueError("rational_exp_upper_exact requires x >= 0")
+    if xf == 0:
+        return Fraction(1)
+    m = 0
+    xm = xf
+    while xm > Fraction(1, 2):
+        xm /= 2
+        m += 1
+    s_n = Fraction(1)
+    term = Fraction(1)
+    for k in range(1, n_terms + 1):
+        term = term * xm / k
+        s_n += term
+    next_term = term * xm / (n_terms + 1)
+    tail = next_term / (Fraction(1) - xm / (n_terms + 2))
+    out = s_n + tail
+    for _ in range(m):
+        out = out * out
+    return out
+
+
+def exact_sum_sqrt_le(u: Any, v: Any, t: Any) -> bool:
     """Exact sqrt-free test of sqrt(u) + sqrt(v) <= t for nonnegative rationals u, v, t (#3823 + #3868).
 
     Enforces u >= 0, v >= 0, t >= 0 BEFORE checking r := t^2 - u - v >= 0 and r^2 >= 4*u*v.
@@ -373,38 +464,50 @@ def exact_sum_sqrt_le(u: Fraction, v: Fraction, t: Fraction) -> bool:
     return bool(r >= 0 and (r * r >= 4 * u_f * v_f))
 
 
-def certify_lmi_bound_exact(H0: list[list[Fraction]], M: list[list[Fraction]], rel_bits: int = 40) -> Fraction:
-    """Certify tight exact rational c >= 0 such that -c*H0 <= M <= c*H0 via exact Fraction PSD checks (#3500)."""
-    n = _check_symmetric(H0)
-    _check_symmetric(M)
-    if n == 0 or all(M[i][j] == 0 for i in range(n) for j in range(n)):
+def exact_sum_sqrt_lt(u: Any, v: Any, t: Any) -> bool:
+    """Strict exact sqrt-free test of sqrt(u) + sqrt(v) < t for nonnegative u, v and t > 0 (#4256)."""
+    u_f = to_exact_fraction(u)
+    v_f = to_exact_fraction(v)
+    t_f = to_exact_fraction(t)
+    if u_f < 0 or v_f < 0 or t_f <= 0:
+        raise ValueError("exact_sum_sqrt_lt requires u >= 0, v >= 0, t > 0")
+    r = t_f * t_f - u_f - v_f
+    return bool(r > 0 and (r * r > 4 * u_f * v_f))
+
+
+def certify_lmi_bound_exact(H0: list[list[Any]], M: list[list[Any]], rel_bits: int = 40) -> Fraction:
+    """Certify tight exact rational c >= 0 such that -c*H0 <= M <= c*H0 via exact Fraction PSD checks (#3500/#4124/#4171)."""
+    H0_f = _normalize_exact_matrix(H0, require_square=True, require_symmetric=True, allow_empty=True, name="H0")
+    n = len(H0_f)
+    M_f = _normalize_exact_matrix(M, require_square=True, require_symmetric=True, expected_dim=n, allow_empty=True, name="M")
+    if n == 0 or all(M_f[i][j] == 0 for i in range(n) for j in range(n)):
         return Fraction(0)
-    if not mat_is_exact_spd(H0):
+    if not mat_is_exact_spd(H0_f):
         raise ValueError("H0 must be strictly positive definite for LMI certification")
     if n == 1:
-        exact_c = abs(M[0][0] / H0[0][0])
-        assert mat_is_exact_psd(_mat_add_scaled(H0, M, exact_c, Fraction(-1)))
-        assert mat_is_exact_psd(_mat_add_scaled(H0, M, exact_c, Fraction(1)))
+        exact_c = abs(M_f[0][0] / H0_f[0][0])
+        assert mat_is_exact_psd(_mat_add_scaled(H0_f, M_f, exact_c, Fraction(-1)))
+        assert mat_is_exact_psd(_mat_add_scaled(H0_f, M_f, exact_c, Fraction(1)))
         return exact_c
-    Hinv_M_cols = [rational_solve(H0, [M[i][j] for i in range(n)]) for j in range(n)]
+    Hinv_M_cols = [rational_solve(H0_f, [M_f[i][j] for i in range(n)]) for j in range(n)]
     tr_sq = Fraction(0)
     for i in range(n):
         for j in range(n):
             tr_sq += Hinv_M_cols[j][i] * Hinv_M_cols[i][j]
     hi = rational_sqrt_upper(tr_sq, bits=40)
-    assert mat_is_exact_psd(_mat_add_scaled(H0, M, hi, Fraction(-1)))
-    assert mat_is_exact_psd(_mat_add_scaled(H0, M, hi, Fraction(1)))
+    assert mat_is_exact_psd(_mat_add_scaled(H0_f, M_f, hi, Fraction(-1)))
+    assert mat_is_exact_psd(_mat_add_scaled(H0_f, M_f, hi, Fraction(1)))
     lo = Fraction(0)
     for _ in range(rel_bits):
         mid = (lo + hi) / 2
-        if mat_is_exact_psd(_mat_add_scaled(H0, M, mid, Fraction(-1))) and mat_is_exact_psd(
-            _mat_add_scaled(H0, M, mid, Fraction(1))
+        if mat_is_exact_psd(_mat_add_scaled(H0_f, M_f, mid, Fraction(-1))) and mat_is_exact_psd(
+            _mat_add_scaled(H0_f, M_f, mid, Fraction(1))
         ):
             hi = mid
         else:
             lo = mid
-    assert mat_is_exact_psd(_mat_add_scaled(H0, M, hi, Fraction(-1)))
-    assert mat_is_exact_psd(_mat_add_scaled(H0, M, hi, Fraction(1)))
+    assert mat_is_exact_psd(_mat_add_scaled(H0_f, M_f, hi, Fraction(-1)))
+    assert mat_is_exact_psd(_mat_add_scaled(H0_f, M_f, hi, Fraction(1)))
     return hi
 
 
@@ -452,17 +555,19 @@ def merge_exact_fourier_terms(
 
 def certify_fourier_support_components_exact(
     terms: list[tuple[list[Any], Any, Any]],
-    G_metric: list[list[Fraction]],
+    G_metric: list[list[Any]],
 ) -> dict[str, Any]:
     """Basis-independent Fourier support-graph separation in divisor coordinates (#3569/#3605/#3628)."""
-    if not mat_is_exact_spd(G_metric):
+    G_f = _normalize_exact_matrix(G_metric, require_square=True, require_symmetric=True, name="G_metric")
+    if not mat_is_exact_spd(G_f):
         raise ValueError("Kinetic metric G_metric must be exact SPD")
+    n_dim = len(G_f)
     merged = merge_exact_fourier_terms(terms)
     m = len(merged)
     if m == 0:
         return {"n_merged_terms": 0, "components": []}
-    qs = [list(t[0]) for t in merged]
-    Ginv_qs = [rational_solve(G_metric, q) for q in qs]
+    qs = [_normalize_exact_vector(list(t[0]), expected_len=n_dim, name="q") for t in merged]
+    Ginv_qs = [rational_solve(G_f, q) for q in qs]
 
     adj: list[list[int]] = [[] for _ in range(m)]
     for i in range(m):
@@ -504,27 +609,31 @@ def certify_fourier_support_components_exact(
 
 def certify_divisor_coord_fourier_isolation_exact(
     terms: list[tuple[list[Any], Any, Any]],
-    G_metric: list[list[Fraction]],
+    G_metric: list[list[Any]],
     v_dir: list[Any],
     delta_force: Fraction = Fraction(1, 10**6),
     delta_spectator_hess: Fraction = Fraction(1, 10**6),
     s_variation_L1: Any | None = None,
     T_forced: Any | None = None,
     u0_forced: Any = Fraction(0),
+    u_budget_forced: Any | None = None,
 ) -> dict[str, Any]:
-    """100% Exact-Fraction, Divisor-Coordinate, Sqrt-Free Fixed-Saxion H4 Certificate."""
-    n = _check_symmetric(G_metric)
-    if not mat_is_exact_spd(G_metric):
+    """100% Exact-Fraction, Divisor-Coordinate, Sqrt-Free Fixed-Saxion H4 Certificate (#4170/#4174/#4193)."""
+    G_f = _normalize_exact_matrix(G_metric, require_square=True, require_symmetric=True, name="G_metric")
+    n = len(G_f)
+    if not mat_is_exact_spd(G_f):
         raise ValueError("G_metric must be exact SPD")
-    v = [to_exact_fraction(x) for x in v_dir]
-    if len(v) != n or all(x == 0 for x in v):
-        raise ValueError("v_dir must be a nonzero vector of length n")
+    v = _normalize_exact_vector(v_dir, expected_len=n, require_nonzero=True, name="v_dir")
 
-    Gv = _mat_vec(G_metric, v)
+    Gv = _mat_vec(G_f, v)
     g_norm = _vec_dot(v, Gv)
     assert g_norm > 0
 
     merged = merge_exact_fourier_terms(terms)
+    for q_tup, _, _ in merged:
+        if len(q_tup) != n:
+            raise ValueError(f"Wavevector length mismatch: expected {n}, got {len(q_tup)}")
+    G_metric = G_f
     grad0 = [Fraction(0)] * n
     H0 = [[Fraction(0)] * n for _ in range(n)]
     M_v = Fraction(0)
@@ -627,16 +736,35 @@ def certify_divisor_coord_fourier_isolation_exact(
         reasons.append("H_perp_0_not_exact_spd")
 
     B_gronwall: Fraction | None = None
-    forced_u_upper_float: float | None = None
+    forced_u_upper_exact: Fraction | None = None
+    finite_time_trajectory_certified = False
     if s_variation_L1 is not None and lmi_pass and delta_H < 1:
-        B_gronwall = (L_s_hat * to_exact_fraction(s_variation_L1)) / (Fraction(1) - delta_H)
-        if T_forced is not None:
-            forced_u_upper_float = math.exp(0.5 * float(B_gronwall)) * float(
-                to_exact_fraction(u0_forced) + to_exact_fraction(T_forced) * R_force
-            )
+        s_var_q = to_exact_fraction(s_variation_L1)
+        if s_var_q < 0:
+            raise ValueError("s_variation_L1 must be non-negative")
+        B_gronwall = (L_s_hat * s_var_q) / (Fraction(1) - delta_H)
+    if T_forced is not None or u_budget_forced is not None:
+        # Finite-time forced spectator response gate (#4170/#4174/#4193): 100% exact rational exp(B/2) & strict containment!
+        if T_forced is None or s_variation_L1 is None or u_budget_forced is None:
+            reasons.append("incomplete_finite_time_trajectory_specification")
+        elif B_gronwall is None or delta_H >= 1:
+            reasons.append("spectator_lmi_failed_for_finite_time_bound")
+        else:
+            T_q = to_exact_fraction(T_forced)
+            u0_q = to_exact_fraction(u0_forced)
+            u_bud_q = to_exact_fraction(u_budget_forced)
+            if T_q < 0 or u0_q < 0 or u_bud_q <= 0:
+                raise ValueError("Require T_forced >= 0, u0_forced >= 0, u_budget_forced > 0")
+            exp_hi = rational_exp_upper_exact(B_gronwall / 2)
+            forced_u_upper_exact = exp_hi * (u0_q + T_q * R_force)
+            if (forced_u_upper_exact * forced_u_upper_exact) >= (Fraction(1) - delta_H) * (u_bud_q * u_bud_q):
+                reasons.append("finite_time_spectator_response_budget_exceeded")
+            else:
+                finite_time_trajectory_certified = True
 
+    isolated = len(reasons) == 0
     return {
-        "decisive_certificate": True,
+        "decisive_certificate": isolated,
         "exact_fraction_zero_sqrt": True,
         "g_norm": g_norm,
         "M_v_exact": M_v,
@@ -647,8 +775,9 @@ def certify_divisor_coord_fourier_isolation_exact(
         "L_s_hat_gronwall_exact": L_s_hat,
         "lmi_positivity_pass": lmi_pass,
         "B_gronwall_exact": B_gronwall,
-        "forced_u_upper_float": forced_u_upper_float,
-        "fixed_saxion_potential_isolated": len(reasons) == 0,
+        "forced_u_upper_exact": forced_u_upper_exact,
+        "finite_time_trajectory_certified": finite_time_trajectory_certified,
+        "fixed_saxion_potential_isolated": isolated,
         "failure_reasons": reasons,
     }
 
@@ -686,8 +815,8 @@ def certify_quartic_interval_enclosure_exact(
 
 
 def certify_divisor_coord_saxion_exact(
-    G_s: list[list[Fraction]],
-    H_s: list[list[Fraction]],
+    G_s: list[list[Any]],
+    H_s: list[list[Any]],
     C_vec: list[Any],
     g_prime_vec: list[Any],
     m_ax_sq: Any,
@@ -699,9 +828,10 @@ def certify_divisor_coord_saxion_exact(
     tol_disp: Any = Fraction(1, 10),
     tol_ft_amp: Any = Fraction(1, 10),
 ) -> dict[str, Any]:
-    """100% Exact-Fraction, Divisor-Coordinate, Sqrt-Free Steady & Finite-Time Saxion Certificate."""
-    n = _check_symmetric(G_s)
-    _check_symmetric(H_s)
+    """100% Exact-Fraction, Divisor-Coordinate, Sqrt-Free Steady & Finite-Time Saxion Certificate (#4074/#4171)."""
+    G_s = _normalize_exact_matrix(G_s, require_square=True, require_symmetric=True, name="G_s")
+    n = len(G_s)
+    H_s = _normalize_exact_matrix(H_s, require_square=True, require_symmetric=True, expected_dim=n, name="H_s")
     if not mat_is_exact_spd(G_s):
         raise ValueError("G_s must be exact SPD")
     if not mat_is_exact_spd(H_s):
@@ -717,8 +847,8 @@ def certify_divisor_coord_saxion_exact(
     if lam >= 0:
         raise ValueError("lambda_frozen must be negative")
 
-    C = [to_exact_fraction(x) for x in C_vec]
-    gp = [to_exact_fraction(x) for x in g_prime_vec]
+    C = _normalize_exact_vector(C_vec, expected_len=n, name="C_vec")
+    gp = _normalize_exact_vector(g_prime_vec, expected_len=n, name="g_prime_vec")
     b0 = [m2 * gp[i] - C[i] for i in range(n)]
     b2m = [m2 * gp[i] + C[i] for i in range(n)]
     A2_4 = (A * A) / 4
@@ -830,19 +960,20 @@ def certify_divisor_coord_saxion_exact(
 
 
 def certify_eigenpair_residual_and_drift_exact(
-    H: list[list[Fraction]],
-    G: list[list[Fraction]],
+    H: list[list[Any]],
+    G: list[list[Any]],
     v_approx: list[Any],
     mu_approx: Any,
     delta_gap: Any,
     wavevectors: list[list[Any]],
 ) -> dict[str, Any]:
-    """Certify isolated generalized eigenpair residual & frequency-drift bounds without Cholesky/sqrt (#3767/#3785)."""
-    n = _check_symmetric(H)
-    _check_symmetric(G)
+    """Certify isolated generalized eigenpair residual & frequency-drift bounds without Cholesky/sqrt (#3767/#3785/#4074/#4171)."""
+    H = _normalize_exact_matrix(H, require_square=True, require_symmetric=True, name="H")
+    n = len(H)
+    G = _normalize_exact_matrix(G, require_square=True, require_symmetric=True, expected_dim=n, name="G")
     if not mat_is_exact_spd(G):
         raise ValueError("G must be exact SPD")
-    v = [to_exact_fraction(x) for x in v_approx]
+    v = _normalize_exact_vector(v_approx, expected_len=n, require_nonzero=True, name="v_approx")
     mu = to_exact_fraction(mu_approx)
     delta = to_exact_fraction(delta_gap)
     if delta <= 0:
@@ -864,11 +995,11 @@ def certify_eigenpair_residual_and_drift_exact(
     vec_err_G_sq_upper = (2 * g_norm * eta_sq) / delta_sq if certified else None
     freq_drift_sq_uppers: list[Fraction] | None = None
     freq_drift_uppers: list[Fraction] | None = None
+    q_norms = [_normalize_exact_vector(q_raw, expected_len=n, name="wavevector") for q_raw in wavevectors]
     if certified:
         freq_drift_sq_uppers = []
         freq_drift_uppers = []
-        for q_raw in wavevectors:
-            q = [to_exact_fraction(x) for x in q_raw]
+        for q in q_norms:
             q_Ginv_q = _vec_dot(q, rational_solve(G, q))
             d_sq = (2 * g_norm * q_Ginv_q * eta_sq) / delta_sq
             freq_drift_sq_uppers.append(d_sq)
@@ -886,16 +1017,17 @@ def certify_eigenpair_residual_and_drift_exact(
 
 
 def certify_growing_drive_divisor_coord_exact(
-    G_s: list[list[Fraction]],
-    H_s: list[list[Fraction]],
+    G_s: list[list[Any]],
+    H_s: list[list[Any]],
     b_covec: list[Any],
     rho_lower: Any,
     I_int: Any,
     tol_amp: Any = Fraction(1, 10),
 ) -> dict[str, Any]:
     """100% Exact-Fraction, Sqrt-Free Divisor-Coordinate Growing-Drive Saxion Bound (#3328 + #3750)."""
-    _check_symmetric(G_s)
-    _check_symmetric(H_s)
+    G_s = _normalize_exact_matrix(G_s, require_square=True, require_symmetric=True, name="G_s")
+    n = len(G_s)
+    H_s = _normalize_exact_matrix(H_s, require_square=True, require_symmetric=True, expected_dim=n, name="H_s")
     if not mat_is_exact_spd(G_s):
         raise ValueError("G_s must be exact SPD")
     rho = to_exact_fraction(rho_lower)
@@ -905,7 +1037,7 @@ def certify_growing_drive_divisor_coord_exact(
         raise ValueError("Require rho > 0, I_int >= 0, tol_amp >= 0")
     if not mat_is_exact_psd(_mat_add_scaled(H_s, G_s, Fraction(1), -(rho * rho))):
         raise ValueError("Certified H_s >= rho^2 G_s failed for supplied rho_lower")
-    b = [to_exact_fraction(x) for x in b_covec]
+    b = _normalize_exact_vector(b_covec, expected_len=n, name="b_covec")
     b_Ginv_b = _vec_dot(b, rational_solve(G_s, b))
     amp_sq_upper = (I_val * I_val * b_Ginv_b) / (rho * rho)
     return {
@@ -917,18 +1049,19 @@ def certify_growing_drive_divisor_coord_exact(
 
 
 def certify_force_projection_leakage_exact(
-    G: list[list[Fraction]],
+    G: list[list[Any]],
     v_approx: list[Any],
     beta_covec: list[Any],
     eta_sq: Any,
     delta_gap_sq: Any,
 ) -> dict[str, Any]:
     """Exact squared nominal spectator projection & eigenvector-drift force leakage (#3834 + #3851)."""
-    _check_symmetric(G)
+    G = _normalize_exact_matrix(G, require_square=True, require_symmetric=True, name="G")
+    n = len(G)
     if not mat_is_exact_spd(G):
         raise ValueError("G must be exact SPD")
-    v = [to_exact_fraction(x) for x in v_approx]
-    beta = [to_exact_fraction(x) for x in beta_covec]
+    v = _normalize_exact_vector(v_approx, expected_len=n, require_nonzero=True, name="v_approx")
+    beta = _normalize_exact_vector(beta_covec, expected_len=n, name="beta_covec")
     eta2 = to_exact_fraction(eta_sq)
     d2 = to_exact_fraction(delta_gap_sq)
     if eta2 < 0 or d2 <= 0:
@@ -948,8 +1081,8 @@ def certify_force_projection_leakage_exact(
 
 
 def certify_spectator_floor_lmi_exact(
-    G: list[list[Fraction]],
-    H0: list[list[Fraction]],
+    G: list[list[Any]],
+    H0: list[list[Any]],
     v_approx: list[Any],
     h_floor: Any,
     ell_slack: Any,
@@ -957,11 +1090,12 @@ def certify_spectator_floor_lmi_exact(
     delta_gap_sq: Any,
 ) -> dict[str, Any]:
     """Certify true spectator floor h_{min,perp} = h - ell*(eta^2/delta^2) > 0 via H0 - h*G + ell*A_v >= 0 (#3887)."""
-    n = _check_symmetric(G)
-    _check_symmetric(H0)
+    G = _normalize_exact_matrix(G, require_square=True, require_symmetric=True, name="G")
+    n = len(G)
+    H0 = _normalize_exact_matrix(H0, require_square=True, require_symmetric=True, expected_dim=n, name="H0")
     if not mat_is_exact_spd(G):
         raise ValueError("G must be exact SPD")
-    v = [to_exact_fraction(x) for x in v_approx]
+    v = _normalize_exact_vector(v_approx, expected_len=n, require_nonzero=True, name="v_approx")
     h = to_exact_fraction(h_floor)
     ell = to_exact_fraction(ell_slack)
     eta2 = to_exact_fraction(eta_sq)
@@ -983,9 +1117,9 @@ def certify_spectator_floor_lmi_exact(
 
 
 def certify_rank_one_slack_hessian_leakage_exact(
-    G: list[list[Fraction]],
-    H0: list[list[Fraction]],
-    C_harmonic: list[list[Fraction]],
+    G: list[list[Any]],
+    H0: list[list[Any]],
+    C_harmonic: list[list[Any]],
     v_approx: list[Any],
     h_min: Any,
     c_slack: Any,
@@ -998,13 +1132,14 @@ def certify_rank_one_slack_hessian_leakage_exact(
     mu_approx: Any | None = None,
     delta_gap: Any | None = None,
 ) -> dict[str, Any]:
-    """Exact quadratic-in-angle Hessian leakage bound via rank-one axial slack A_v (#3856 + #3869 + #3887)."""
-    n = _check_symmetric(G)
-    _check_symmetric(H0)
-    _check_symmetric(C_harmonic)
+    """Exact quadratic-in-angle Hessian leakage bound via rank-one axial slack A_v (#3856 + #3869 + #3887 + #3907)."""
+    G = _normalize_exact_matrix(G, require_square=True, require_symmetric=True, name="G")
+    n = len(G)
+    H0 = _normalize_exact_matrix(H0, require_square=True, require_symmetric=True, expected_dim=n, name="H0")
+    C_harmonic = _normalize_exact_matrix(C_harmonic, require_square=True, require_symmetric=True, expected_dim=n, name="C_harmonic")
     if not mat_is_exact_spd(G):
         raise ValueError("G must be exact SPD")
-    v = [to_exact_fraction(x) for x in v_approx]
+    v = _normalize_exact_vector(v_approx, expected_len=n, require_nonzero=True, name="v_approx")
     hm_in = to_exact_fraction(h_min)
     c = to_exact_fraction(c_slack)
     kap = to_exact_fraction(kappa_slack)
@@ -1061,21 +1196,22 @@ def certify_rank_one_slack_hessian_leakage_exact(
 
 
 def certify_approx_plane_spectator_floor_exact(
-    G: list[list[Fraction]],
-    H0: list[list[Fraction]],
+    G: list[list[Any]],
+    H0: list[list[Any]],
     v_approx: list[Any],
     mu_approx: Any,
     lam1_lo: Any,
     h_exact_plane: Any,
 ) -> dict[str, Any]:
     """Certify exact-plane spectator floor h on w^perp_G AND reduced floor h-(h-lam1_lo)*s^2 on v^perp_G (#3895/#3907/#3908)."""
-    n = _check_symmetric(G)
-    _check_symmetric(H0)
+    G = _normalize_exact_matrix(G, require_square=True, require_symmetric=True, name="G")
+    n = len(G)
+    H0 = _normalize_exact_matrix(H0, require_square=True, require_symmetric=True, expected_dim=n, name="H0")
     if not mat_is_exact_spd(G):
         raise ValueError("G must be exact SPD")
     if not mat_is_exact_spd(H0):
         raise ValueError("H0 must be exact SPD (#3907)")
-    v = [to_exact_fraction(x) for x in v_approx]
+    v = _normalize_exact_vector(v_approx, expected_len=n, require_nonzero=True, name="v_approx")
     mu = to_exact_fraction(mu_approx)
     l1_lo = to_exact_fraction(lam1_lo)
     h = to_exact_fraction(h_exact_plane)
@@ -1111,7 +1247,7 @@ def certify_approx_plane_spectator_floor_exact(
 
 
 def certify_directional_frequency_drift_exact(
-    G: list[list[Fraction]],
+    G: list[list[Any]],
     v_approx: list[Any],
     q_covec: list[Any],
     sin_upper: Any,
@@ -1119,11 +1255,12 @@ def certify_directional_frequency_drift_exact(
     budget_d: Any | None = None,
 ) -> dict[str, Any]:
     """Sqrt-free directional frequency drift |q^T(w-v)| <= sqrt(g q_perp^T G^-1 q_perp s^2) + |q^T v| s^2/(1+c_lo) (#3905)."""
-    n = _check_symmetric(G)
+    G = _normalize_exact_matrix(G, require_square=True, require_symmetric=True, name="G")
+    n = len(G)
     if not mat_is_exact_spd(G):
         raise ValueError("G must be exact SPD")
-    v = [to_exact_fraction(x) for x in v_approx]
-    q = [to_exact_fraction(x) for x in q_covec]
+    v = _normalize_exact_vector(v_approx, expected_len=n, require_nonzero=True, name="v_approx")
+    q = _normalize_exact_vector(q_covec, expected_len=n, name="q_covec")
     s = to_exact_fraction(sin_upper)
     c_lo = to_exact_fraction(cos_lower)
     if s < 0 or s >= 1 or c_lo < 0 or c_lo * c_lo > Fraction(1) - s * s:
@@ -1157,33 +1294,172 @@ def certify_directional_frequency_drift_exact(
     }
 
 
+def certify_angle_cone_anchor_upper_exact(
+    G: list[list[Any]],
+    v_approx: list[Any],
+    q_anchor: list[Any],
+    sin_upper: Any,
+    anchor_freq_upper: Any | None = None,
+) -> dict[str, Any]:
+    """Exact angle-cone check for max_{sin theta <= s} |q_*^T w| (#4089/#4110)."""
+    G = _normalize_exact_matrix(G, require_square=True, require_symmetric=True, name="G")
+    n = len(G)
+    if not mat_is_exact_spd(G):
+        raise ValueError("G must be exact SPD")
+    v = _normalize_exact_vector(v_approx, expected_len=n, require_nonzero=True, name="v_approx")
+    q_star = _normalize_exact_vector(q_anchor, expected_len=n, name="q_anchor")
+    s = to_exact_fraction(sin_upper)
+    if s < 0 or s > 1:
+        raise ValueError("Require 0 <= sin_upper <= 1")
+
+    Gv = _mat_vec(G, v)
+    g_norm = _vec_dot(v, Gv)
+    A = abs(_vec_dot(q_star, v))
+    A2 = A * A
+    total_sq = g_norm * _vec_dot(q_star, rational_solve(G, q_star))
+    B2 = total_sq - A2
+    if B2 < 0:
+        B2 = Fraction(0)
+    s2 = s * s
+    interior_max = B2 <= s2 * total_sq
+
+    if interior_max:
+        derived_upper = rational_sqrt_upper(total_sq, bits=60)
+    else:
+        derived_upper = rational_sqrt_upper(A2 * (Fraction(1) - s2), bits=60) + rational_sqrt_upper(B2 * s2, bits=60)
+
+    certified: bool | None = None
+    if anchor_freq_upper is not None:
+        w_hi = to_exact_fraction(anchor_freq_upper)
+        if w_hi < 0:
+            raise ValueError("anchor_freq_upper must be non-negative")
+        if interior_max:
+            certified = bool(w_hi * w_hi >= total_sq)
+        else:
+            certified = exact_sum_sqrt_le(A2 * (Fraction(1) - s2), B2 * s2, w_hi)
+    return {
+        "exact_fraction_zero_sqrt": True,
+        "A_exact": A,
+        "B_sq_exact": B2,
+        "interior_maximizer": interior_max,
+        "derived_anchor_upper_rational": derived_upper,
+        "anchor_upper_certified": certified,
+    }
+
+
+def certify_angle_cone_dc_lower_exact(
+    G: list[list[Any]],
+    v_approx: list[Any],
+    q_covec: list[Any],
+    sin_upper: Any,
+    d_lower: Any,
+) -> dict[str, Any]:
+    """Exact sqrt-free angle-cone lower bound |q^T w| >= d > 0 via R = A^2(1-s^2)-d^2-B^2 s^2 >= 0 & R^2 >= 4 d^2 B^2 s^2 (#4131)."""
+    G = _normalize_exact_matrix(G, require_square=True, require_symmetric=True, name="G")
+    n = len(G)
+    if not mat_is_exact_spd(G):
+        raise ValueError("G must be exact SPD")
+    v = _normalize_exact_vector(v_approx, expected_len=n, require_nonzero=True, name="v_approx")
+    q = _normalize_exact_vector(q_covec, expected_len=n, name="q_covec")
+    s = to_exact_fraction(sin_upper)
+    d = to_exact_fraction(d_lower)
+    if s < 0 or s > 1 or d <= 0:
+        raise ValueError("Require 0 <= sin_upper <= 1 and d_lower > 0")
+
+    Gv = _mat_vec(G, v)
+    g_norm = _vec_dot(v, Gv)
+    A = abs(_vec_dot(q, v))
+    A2 = A * A
+    total_sq = g_norm * _vec_dot(q, rational_solve(G, q))
+    B2 = max(Fraction(0), total_sq - A2)
+    s2 = s * s
+    d2 = d * d
+    R = A2 * (Fraction(1) - s2) - d2 - B2 * s2
+    certified = bool(R >= 0 and R * R >= 4 * d2 * B2 * s2)
+    return {
+        "exact_fraction_zero_sqrt": True,
+        "A_exact": A,
+        "B_sq_exact": B2,
+        "R_exact": R,
+        "dc_lower_bound_certified": certified,
+    }
+
+
+def certify_folded_real_harmonic_gap_exact(
+    G: list[list[Any]],
+    v_approx: list[Any],
+    q1: list[Any],
+    q2: list[Any],
+    sin_upper: Any,
+    d_lower: Any,
+) -> dict[str, Any]:
+    """Certify folded real harmonic gap ||q1^T w| - |q2^T w|| >= d_lower on the angle cone via both q1-q2 and q1+q2 (#4145)."""
+    G = _normalize_exact_matrix(G, require_square=True, require_symmetric=True, name="G")
+    n = len(G)
+    q1_f = _normalize_exact_vector(q1, expected_len=n, name="q1")
+    q2_f = _normalize_exact_vector(q2, expected_len=n, name="q2")
+    q_diff = [q1_f[i] - q2_f[i] for i in range(n)]
+    q_sum = [q1_f[i] + q2_f[i] for i in range(n)]
+    c_diff = certify_angle_cone_dc_lower_exact(G, v_approx, q_diff, sin_upper, d_lower)
+    c_sum = certify_angle_cone_dc_lower_exact(G, v_approx, q_sum, sin_upper, d_lower)
+    return {
+        "exact_fraction_zero_sqrt": True,
+        "diff_gap_certified": c_diff["dc_lower_bound_certified"],
+        "sum_gap_certified": c_sum["dc_lower_bound_certified"],
+        "folded_gap_certified": bool(c_diff["dc_lower_bound_certified"] and c_sum["dc_lower_bound_certified"]),
+    }
+
+
+def fold_real_harmonic_sign(
+    q_covec: list[Any], C_coeff: Any, S_coeff: Any, sign_sigma: int
+) -> tuple[list[Fraction], Fraction, Fraction]:
+    """Fixed-sign real harmonic folding (q, C, S) -> (sigma*q, C, sigma*S) valid across q^T w = 0 (#4160)."""
+    if sign_sigma not in (-1, 1) or type(sign_sigma) is not int:
+        raise ValueError(f"sign_sigma must be native int +1 or -1, got {sign_sigma!r}")
+    q_f = _normalize_exact_vector(q_covec, name="q_covec")
+    C_f = to_exact_fraction(C_coeff)
+    S_f = to_exact_fraction(S_coeff)
+    return ([sign_sigma * x for x in q_f], C_f, sign_sigma * S_f)
+
+
 def certify_relative_phase_bucket_exact(
-    G: list[list[Fraction]],
+    G: list[list[Any]],
     v_approx: list[Any],
     bucket_terms: list[tuple[list[Any], Any]],
     q_anchor: list[Any],
     L_max: Any,
     sin_upper: Any,
     cos_lower: Any,
-    anchor_freq_upper: Any,
+    anchor_freq_upper: Any | None = None,
 ) -> dict[str, Any]:
-    """Relative phase grouping for bucket norm, variation, & Hessian derivative over |s| <= L_max (#3915 + #3925)."""
-    n = _check_symmetric(G)
+    """Relative phase grouping for bucket norm, variation, & Hessian derivative with checked angle-cone anchor (#3915/#3925/#4089/#4110)."""
+    G = _normalize_exact_matrix(G, require_square=True, require_symmetric=True, name="G")
+    n = len(G)
     if not mat_is_exact_spd(G):
         raise ValueError("G must be exact SPD")
-    v = [to_exact_fraction(x) for x in v_approx]
-    q_star = [to_exact_fraction(x) for x in q_anchor]
+    v = _normalize_exact_vector(v_approx, expected_len=n, require_nonzero=True, name="v_approx")
+    q_star = _normalize_exact_vector(q_anchor, expected_len=n, name="q_anchor")
     L = to_exact_fraction(L_max)
-    w_star_hi = to_exact_fraction(anchor_freq_upper)
-    if L < 0 or w_star_hi < 0:
-        raise ValueError("Require L_max >= 0 and anchor_freq_upper >= 0")
+    if L < 0:
+        raise ValueError("Require L_max >= 0")
+
+    # Certify or derive anchor_freq_upper on the angle cone (#4089/#4110) — never accept an unchecked lower value!
+    cone_anchor = certify_angle_cone_anchor_upper_exact(G, v, q_star, sin_upper, anchor_freq_upper)
+    if anchor_freq_upper is None:
+        w_star_hi = cone_anchor["derived_anchor_upper_rational"]
+    else:
+        if cone_anchor["anchor_upper_certified"] is not True:
+            raise ValueError(
+                f"Supplied anchor_freq_upper={anchor_freq_upper!r} fails exact angle-cone upper bound (#4089/#4110)"
+            )
+        w_star_hi = to_exact_fraction(anchor_freq_upper)
 
     B_sum = Fraction(0)
     E_phase = Fraction(0)
     sum_Bj_dj = Fraction(0)
     term_drifts: list[Fraction] = []
     for q_raw, B_raw in bucket_terms:
-        qj = [to_exact_fraction(x) for x in q_raw]
+        qj = _normalize_exact_vector(q_raw, expected_len=n, name="bucket_q")
         Bj = to_exact_fraction(B_raw)
         B_sum += Bj
         dq = [qj[i] - q_star[i] for i in range(n)]
@@ -1199,6 +1475,7 @@ def certify_relative_phase_bucket_exact(
     derivative_upper = w_star_hi * bucket_norm_upper + sum_Bj_dj
     return {
         "exact_fraction_zero_sqrt": True,
+        "certified_anchor_freq_upper": w_star_hi,
         "B_sum_exact": B_sum,
         "term_relative_freq_uppers": term_drifts,
         "E_phase_exact": E_phase,
@@ -1209,29 +1486,30 @@ def certify_relative_phase_bucket_exact(
 
 
 def certify_charge_lattice_bucket_second_order_exact(
-    G: list[list[Fraction]],
+    G: list[list[Any]],
     v_approx: list[Any],
     bucket_terms: list[tuple[list[Any], Any]],
     q_anchor: list[Any],
     L_max: Any,
     sin_upper: Any,
     cos_lower: Any,
-    anchor_freq_upper: Any,
+    anchor_freq_upper: Any | None = None,
 ) -> dict[str, Any]:
-    """2nd-order charge-lattice bucket certificate with exact T_1 = sum B_j (q_j - q_*) (#3933/#3957/#3958)."""
-    n = _check_symmetric(G)
+    """2nd-order charge-lattice bucket certificate with exact T_1 = sum B_j (q_j - q_*) & checked cone anchor (#3933/#3957/#3958/#4089/#4110)."""
+    G = _normalize_exact_matrix(G, require_square=True, require_symmetric=True, name="G")
+    n = len(G)
     if not mat_is_exact_spd(G):
         raise ValueError("G must be exact SPD")
-    v = [to_exact_fraction(x) for x in v_approx]
-    q_star = [to_exact_fraction(x) for x in q_anchor]
+    v = _normalize_exact_vector(v_approx, expected_len=n, require_nonzero=True, name="v_approx")
+    q_star = _normalize_exact_vector(q_anchor, expected_len=n, name="q_anchor")
     L = to_exact_fraction(L_max)
-    w_star_hi = to_exact_fraction(anchor_freq_upper)
-    if L < 0 or w_star_hi < 0:
-        raise ValueError("Require L_max >= 0 and anchor_freq_upper >= 0")
+    if L < 0:
+        raise ValueError("Require L_max >= 0")
 
     first_order = certify_relative_phase_bucket_exact(
-        G, v, bucket_terms, q_star, L, sin_upper, cos_lower, w_star_hi
+        G, v, bucket_terms, q_star, L, sin_upper, cos_lower, anchor_freq_upper
     )
+    w_star_hi = first_order["certified_anchor_freq_upper"]
     B_sum = first_order["B_sum_exact"]
     term_drifts = first_order["term_relative_freq_uppers"]
 
@@ -1239,7 +1517,7 @@ def certify_charge_lattice_bucket_second_order_exact(
     T1 = [Fraction(0)] * n
     D2 = Fraction(0)
     for (q_raw, B_raw), dj in zip(bucket_terms, term_drifts):
-        qj = [to_exact_fraction(x) for x in q_raw]
+        qj = _normalize_exact_vector(q_raw, expected_len=n, name="bucket_q")
         Bj = to_exact_fraction(B_raw)
         for k in range(n):
             T1[k] += Bj * (qj[k] - q_star[k])
@@ -1258,6 +1536,7 @@ def certify_charge_lattice_bucket_second_order_exact(
     deriv_2nd = w_star_hi * (abs_B + E2) + S1_upper + L * D2
     return {
         "exact_fraction_zero_sqrt": True,
+        "certified_anchor_freq_upper": w_star_hi,
         "B_sum_exact": B_sum,
         "T1_divisor_coords_exact": T1,
         "T1_identically_zero": t1_zero,
@@ -1316,6 +1595,196 @@ def certify_centered_binomial_bucket_quadrature_exact(
         "variation_upper_rational": rational_sqrt_upper(var_sq, bits=60),
         "derivative_sq_upper_exact": deriv_sq,
         "derivative_upper_rational": rational_sqrt_upper(deriv_sq, bits=60),
+    }
+
+
+def certify_nonlinear_spectator_tube_bootstrap_exact(
+    d_radius: Any,
+    kappa_lo: Any,
+    L_tube: Any,
+    s_variation_L1: Any,
+    T_duration: Any,
+    R_force_sq_upper: Any,
+    y0_H0_sq: Any,
+    ydot0_G_sq: Any,
+    *,
+    kappa_hi: Any | None = None,
+    exp_terms: int = 10,
+) -> dict[str, Any]:
+    """100% Exact-Fraction, Sqrt-Free Nonlinear Spectator Tube Bootstrap (#4220/#4256).
+
+    Enforces explicit initial containment y0_H0_sq < d^2 (blocking periodic-well false passes),
+    exact rational exp(B_tube/2) via rational_exp_upper_exact (#4193/#4256), and strict sqrt-free
+    first-exit test r := t^2 - a - b > 0 and r^2 > 4 a b where t^2 = kappa_lo d^2 / (E^+)^2,
+    a = u_{0,hi}^2, b = T^2 R_force^2.
+    """
+    d = to_exact_fraction(d_radius)
+    kap = to_exact_fraction(kappa_lo)
+    L_val = to_exact_fraction(L_tube)
+    s_var = to_exact_fraction(s_variation_L1)
+    T = to_exact_fraction(T_duration)
+    R2 = to_exact_fraction(R_force_sq_upper)
+    y0_sq = to_exact_fraction(y0_H0_sq)
+    ydot0_sq = to_exact_fraction(ydot0_G_sq)
+    if d <= 0 or kap <= 0 or L_val < 0 or s_var < 0 or T < 0 or R2 < 0 or y0_sq < 0 or ydot0_sq < 0:
+        raise ValueError("Invalid parameter sign in nonlinear spectator tube bootstrap")
+
+    d2 = d * d
+    initially_contained = y0_sq < d2
+    if not initially_contained:
+        return {
+            "exact_fraction_zero_sqrt": True,
+            "initially_contained": False,
+            "no_exit_certified": False,
+            "failure_reason": "initial_state_outside_tube_y0_H0_sq_ge_d_sq",
+        }
+
+    if y0_sq == 0:
+        u0_sq_hi = ydot0_sq
+    else:
+        if kappa_hi is None:
+            raise ValueError("kappa_hi required when y0_H0_sq > 0 to upper-bound initial tube potential 2U(0) <= kappa_hi*y0_H0_sq")
+        kap_hi = to_exact_fraction(kappa_hi)
+        if kap_hi < kap:
+            raise ValueError("kappa_hi must satisfy kappa_hi >= kappa_lo")
+        u0_sq_hi = ydot0_sq + kap_hi * y0_sq
+
+    B_half = (L_val * s_var) / (2 * kap)
+    E_plus = rational_exp_upper_exact(B_half, n_terms=exp_terms)
+    t_sq = (kap * d2) / (E_plus * E_plus)
+    a = u0_sq_hi
+    b = (T * T) * R2
+    r = t_sq - a - b
+    no_exit = bool(r > 0 and (r * r > 4 * a * b))
+    return {
+        "exact_fraction_zero_sqrt": True,
+        "initially_contained": True,
+        "u0_sq_hi_exact": a,
+        "T_sq_R_sq_exact": b,
+        "E_plus_exact": E_plus,
+        "t_sq_threshold_exact": t_sq,
+        "margin_r_exact": r,
+        "no_exit_certified": no_exit,
+        "failure_reason": None if no_exit else "tube_first_exit_budget_exceeded",
+    }
+
+
+def certify_fourier_tube_curvature_bounds_exact(
+    H0_spec: list[list[Any]],
+    d_radius: Any,
+    harmonic_terms: list[tuple[Any, ...]],
+    *,
+    axis_delta_H0: Any = Fraction(0),
+    axis_deriv_L0: Any = Fraction(0),
+    axis_deriv_terms: list[tuple[Any, ...]] | None = None,
+) -> dict[str, Any]:
+    """Certify tube curvature floor kappa_lo & axis-derivative bound L_tube on ||y||_{H0} <= d (#4238/#4258).
+
+    Each harmonic term is (p_spec, U_C_nonneg, U_S_or_signed[, is_signed_constant_bool]).
+    When all signed sine terms satisfy sum_p S_p p^{otimes 3} == 0 identically (#4258),
+    uses the tighter cubic remainder (d^3/6) sum |S_p| ell_p^{5/2} instead of termwise linear bounds.
+    """
+    H0_f = _normalize_exact_matrix(H0_spec, require_square=True, require_symmetric=True, name="H0_spec")
+    m = len(H0_f)
+    if not mat_is_exact_spd(H0_f):
+        raise ValueError("H0_spec must be exact SPD")
+    d = to_exact_fraction(d_radius)
+    if d < 0:
+        raise ValueError("d_radius must be non-negative")
+    d2 = d * d
+    d3 = d2 * d
+    delta0 = to_exact_fraction(axis_delta_H0)
+    L0 = to_exact_fraction(axis_deriv_L0)
+    if delta0 < 0 or L0 < 0:
+        raise ValueError("axis_delta_H0 and axis_deriv_L0 must be non-negative")
+
+    def _eval_term_list(term_list: list[tuple[Any, ...]]) -> dict[str, Any]:
+        cos_change = Fraction(0)
+        sin_unsigned_change = Fraction(0)
+        signed_sin_entries: list[tuple[list[Fraction], Fraction, Fraction]] = []
+        for entry in term_list:
+            if len(entry) == 3:
+                p_raw, uc_raw, us_raw = entry
+                is_signed = False
+            elif len(entry) == 4:
+                p_raw, uc_raw, us_raw, is_signed = entry
+                if type(is_signed) is not bool:
+                    raise TypeError("is_signed_constant flag must be strictly bool")
+            else:
+                raise ValueError("Each harmonic term must be a 3-tuple or 4-tuple")
+            p = _normalize_exact_vector(p_raw, expected_len=m, name="p_spec")
+            uc = to_exact_fraction(uc_raw)
+            us = to_exact_fraction(us_raw)
+            if uc < 0:
+                raise ValueError("U_C bound must be non-negative")
+            ell = _vec_dot(p, rational_solve(H0_f, p))
+            cos_change += ell * uc * min(Fraction(2), (d2 * ell) / 2)
+            if is_signed:
+                signed_sin_entries.append((p, us, ell))
+            else:
+                if us < 0:
+                    raise ValueError("Unsigned U_S bound must be non-negative")
+                d_sqrt_ell = rational_sqrt_upper(d2 * ell, bits=60)
+                sin_unsigned_change += ell * us * min(Fraction(1), d_sqrt_ell)
+
+        sin_signed_linear = Fraction(0)
+        for _, us_s, ell in signed_sin_entries:
+            d_sqrt_ell = rational_sqrt_upper(d2 * ell, bits=60)
+            sin_signed_linear += ell * abs(us_s) * min(Fraction(1), d_sqrt_ell)
+
+        t3_vanishes = False
+        sin_signed_cubic: Fraction | None = None
+        if signed_sin_entries:
+            t3_zero = True
+            for i in range(m):
+                for j in range(i, m):
+                    for k in range(j, m):
+                        acc = sum((us_s * p[i] * p[j] * p[k] for p, us_s, _ in signed_sin_entries), Fraction(0))
+                        if acc != 0:
+                            t3_zero = False
+                            break
+                    if not t3_zero:
+                        break
+                if not t3_zero:
+                    break
+            t3_vanishes = t3_zero
+            if t3_vanishes:
+                sin_signed_cubic = Fraction(0)
+                for _, us_s, ell in signed_sin_entries:
+                    sqrt_ell = rational_sqrt_upper(ell, bits=60)
+                    sin_signed_cubic += (d3 * abs(us_s) * ell * ell * sqrt_ell) / 6
+
+        sin_signed_best = (
+            min(sin_signed_linear, sin_signed_cubic) if sin_signed_cubic is not None else sin_signed_linear
+        )
+        return {
+            "cos_change": cos_change,
+            "sin_unsigned_change": sin_unsigned_change,
+            "sin_signed_linear": sin_signed_linear,
+            "sin_signed_cubic": sin_signed_cubic,
+            "t3_tensor_vanishes": t3_vanishes,
+            "total_tube_change": cos_change + sin_unsigned_change + sin_signed_best,
+        }
+
+    curv = _eval_term_list(harmonic_terms)
+    kappa_lo_cert = Fraction(1) - delta0 - curv["total_tube_change"]
+
+    L_tube_cert: Fraction | None = None
+    deriv_info: dict[str, Any] | None = None
+    if axis_deriv_terms is not None:
+        deriv_info = _eval_term_list(axis_deriv_terms)
+        L_tube_cert = L0 + deriv_info["total_tube_change"]
+
+    return {
+        "exact_fraction_zero_sqrt": True,
+        "curvature_tube_change_exact": curv["total_tube_change"],
+        "curvature_t3_tensor_vanishes": curv["t3_tensor_vanishes"],
+        "curvature_sin_signed_linear_exact": curv["sin_signed_linear"],
+        "curvature_sin_signed_cubic_exact": curv["sin_signed_cubic"],
+        "kappa_lo_exact": kappa_lo_cert,
+        "kappa_positive": bool(kappa_lo_cert > 0),
+        "L_tube_exact": L_tube_cert,
+        "deriv_tube_info": deriv_info,
     }
 
 
@@ -1542,15 +2011,60 @@ def evaluate_bhsr_exact_rational(
 # Acyclic 3-Layer Byte-Bound Manifest & Ledger Reducer (#3643/#3666/#3719/#3722/#3760/#3774)
 # ---------------------------------------------------------------------------
 
-def _parse_canonical_ks_h11(candidate_id: str) -> int | None:
-    """Extract canonical Hodge h^{1,1} from KS_<h11>_<h21>_<idx>... candidate identifiers (#4066)."""
-    m = re.match(r"^KS_(\d+)_(\d+)_(\d+)(?:_|$)", candidate_id)
-    if not m:
-        return None
-    h11 = int(m.group(1))
-    if h11 <= 1:
-        raise ValueError(f"Invalid canonical KS h11={h11} in candidate_id={candidate_id!r}")
-    return h11
+def load_pinned_upstream_geometry_registry(
+    scratch_root: Path = DEFAULT_SCRATCH_ROOT,
+) -> dict[tuple[str, str, str], dict[str, Any]]:
+    """Load & SHA-256-verify code-pinned upstream B1b/B1c geometry registry keyed by (mark_id, primal_fan_sha256, S_type) (#4067/#4176/#4273)."""
+    key = str(Path(scratch_root).resolve())
+    if key in _GEOMETRY_REGISTRY_CACHE:
+        return _GEOMETRY_REGISTRY_CACHE[key]
+
+    registry: dict[tuple[str, str, str], dict[str, Any]] = {}
+
+    b1b_path = Path(scratch_root) / PINNED_B1B_CASE1_MARKS_RELPATH
+    b1b_raw = b1b_path.read_bytes()
+    if hashlib.sha256(b1b_raw).hexdigest() != PINNED_B1B_CASE1_MARKS_SHA256:
+        raise ValueError("Pinned B1b case1_p2_marks.json SHA-256 mismatch")
+    b1b_doc = loads_strict_json_decimal(b1b_raw.decode("utf-8"))
+    for mark in b1b_doc["case1_marks"]:
+        mid = str(mark["id"])
+        fsha = str(mark["primal_fan_sha256"])
+        stype = str(mark["S_type"])
+        h11 = mark["h11"]
+        if type(h11) is not int or h11 <= 1:
+            raise ValueError(f"Invalid upstream B1b h11 for {mid}: {h11!r}")
+        registry[(mid, fsha, stype)] = {
+            "mark_id": mid,
+            "primal_fan_sha256": fsha,
+            "S_type": stype,
+            "h11": h11,
+            "source_lane": "B1b_2ed764ad",
+            "source_handoff_sha256": PINNED_B1B_CASE1_MARKS_SHA256,
+        }
+
+    b1c_path = Path(scratch_root) / PINNED_B1C_RESULTS_RELPATH
+    b1c_raw = b1c_path.read_bytes()
+    if hashlib.sha256(b1c_raw).hexdigest() != PINNED_B1C_RESULTS_SHA256:
+        raise ValueError("Pinned B1c b1c_results.json SHA-256 mismatch")
+    b1c_doc = loads_strict_json_decimal(b1c_raw.decode("utf-8"))
+    for mark in b1c_doc["P2_high_L_moritz_trilayer_screen"]["certified_case1_marks"]:
+        mid = str(mark["mark_id"])
+        fsha = str(mark["primal_fan_sha256"])
+        stype = str(mark["S_type"])
+        h11 = mark["h11"]
+        if type(h11) is not int or h11 <= 1:
+            raise ValueError(f"Invalid upstream B1c h11 for {mid}: {h11!r}")
+        registry[(mid, fsha, stype)] = {
+            "mark_id": mid,
+            "primal_fan_sha256": fsha,
+            "S_type": stype,
+            "h11": h11,
+            "source_lane": "B1c_8509785a",
+            "source_handoff_sha256": PINNED_B1C_RESULTS_SHA256,
+        }
+
+    _GEOMETRY_REGISTRY_CACHE[key] = registry
+    return registry
 
 
 def reduce_b8b_from_acyclic_manifest(
@@ -1561,21 +2075,18 @@ def reduce_b8b_from_acyclic_manifest(
     solution_bytes: bytes,
     corridor_evidence_blobs: dict[str, bytes],
     *,
-    expected_h11: int | None = None,
+    scratch_root: Path = DEFAULT_SCRATCH_ROOT,
+    geometry_registry: dict[tuple[str, str, str], dict[str, Any]] | None = None,
+    allow_synthetic_expected_h11: int | None = None,
     bhsr_owner_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """Fail-closed acyclic 3-layer byte-bound Link 4 ledger reducer (#3637/#3643/#3666/#3719/#3722/#3760/#3774/#4066).
+    """Fail-closed acyclic 3-layer byte-bound Link 4 ledger reducer (#3637/#3643/#3666/#3719/#3722/#3760/#3774/#4066/#4067/#4176/#4273).
 
-    Acyclic 3-layer trust chain:
-      Layer 1: `solution_bytes` (pure physics spectrum + mode certificates) -> `solution_sha256`.
-      Layer 2: `corridor_evidence_blobs[cid]` (each non-axion corridor artifact committing to
-               `corridor_id, candidate_id, solution_sha256, status, verified`) -> `corridor_sha256[cid]`.
-      Layer 3: `manifest_bytes` (outer manifest committing to `candidate_id, h11, expected_bulk_modes,
-               solution_sha256, expected_corridor_evidence_sha256`) -> `expected_manifest_sha256`.
-    Enforces mandatory native-int `h11` validated against the canonical candidate/polytope (and caller
-    `expected_h11` when supplied or required for non-KS IDs) before deriving `expected_bulk_modes = h11 - 1`
-    (#4066), replays exact-rational direct BHSR (`evaluate_bhsr_exact_rational`), and derives every
-    non-axion corridor verdict directly from hashed `corridor_evidence_blobs` pinned in `manifest_bytes`.
+    Production path (`allow_synthetic_expected_h11=None`) binds `(candidate_id, primal_fan_sha256,
+    S_type, source_handoff_sha256)` directly against the SHA-256-verified code-pinned upstream
+    geometry registry (`B1b` `f98c46a1...` + `B1c` `42d51a59...`) and derives `h11` &
+    `expected_bulk_modes = h11 - 1` strictly from that upstream record — rejecting omitted `h11`,
+    mismatched `h11`, fan/surface swaps, AND relabeled synthetic IDs like `KS_2_4_17` or `KS_105_4_17`.
     """
     if not _is_valid_sha256(expected_manifest_sha256):
         raise ValueError(f"Invalid expected_manifest_sha256: {expected_manifest_sha256!r}")
@@ -1591,33 +2102,63 @@ def reduce_b8b_from_acyclic_manifest(
     if not _is_valid_candidate_id(candidate_id):
         raise ValueError(f"Invalid or placeholder manifest candidate_id: {candidate_id!r}")
 
-    # Mandatory native-int h11 validated against canonical candidate/polytope BEFORE deriving h11 - 1 (#4066)
     if "h11" not in manifest:
-        raise ValueError("Manifest missing mandatory native-int h11 (#4066)")
-    h11 = manifest["h11"]
-    if type(h11) is not int or h11 <= 1:
-        raise ValueError(f"Manifest h11 must be native int > 1, got {h11!r}")
-    canonical_h11 = _parse_canonical_ks_h11(candidate_id)
-    if expected_h11 is not None:
-        if type(expected_h11) is not int or expected_h11 <= 1:
-            raise ValueError(f"Caller expected_h11 must be native int > 1, got {expected_h11!r}")
-        if h11 != expected_h11:
-            raise ValueError(f"Manifest h11 ({h11}) != caller expected_h11 ({expected_h11})")
-    if canonical_h11 is not None:
-        if h11 != canonical_h11:
+        raise ValueError("Manifest missing mandatory native-int h11 (#4066/#4067)")
+    h11_manifest = manifest["h11"]
+    if type(h11_manifest) is not int or h11_manifest <= 1:
+        raise ValueError(f"Manifest h11 must be native int > 1, got {h11_manifest!r}")
+
+    upstream_bound = False
+    bound_fan_sha: str | None = None
+    bound_s_type: str | None = None
+    bound_source_handoff_sha: str | None = None
+
+    if allow_synthetic_expected_h11 is None:
+        # Production path: bind (candidate_id, primal_fan_sha256, S_type, source_handoff_sha256) to code-pinned upstream geometry!
+        fan_sha = manifest.get("primal_fan_sha256")
+        s_type = manifest.get("S_type")
+        src_sha = manifest.get("source_handoff_sha256")
+        if not _is_valid_sha256(fan_sha):
+            raise ValueError(f"Manifest missing valid 64-hex primal_fan_sha256 for upstream geometry binding: {fan_sha!r}")
+        if not isinstance(s_type, str) or not s_type:
+            raise ValueError(f"Manifest missing valid S_type for upstream geometry binding: {s_type!r}")
+        if not _is_valid_sha256(src_sha):
+            raise ValueError(f"Manifest missing valid 64-hex source_handoff_sha256: {src_sha!r}")
+
+        reg = geometry_registry if geometry_registry is not None else load_pinned_upstream_geometry_registry(scratch_root)
+        reg_key = (candidate_id, fan_sha, s_type)
+        if reg_key not in reg:
             raise ValueError(
-                f"Manifest h11 ({h11}) disagrees with canonical candidate polytope h11 ({canonical_h11}) for {candidate_id!r}"
+                f"Candidate geometry key {reg_key!r} not found in code-pinned upstream geometry registry (#4067/#4176/#4273)"
             )
-    elif expected_h11 is None:
-        raise ValueError(
-            f"Non-KS candidate_id {candidate_id!r} requires explicit caller expected_h11 validation (#4066)"
-        )
+        reg_entry = reg[reg_key]
+        if src_sha != reg_entry["source_handoff_sha256"]:
+            raise ValueError(
+                f"Manifest source_handoff_sha256 ({src_sha}) != pinned upstream ({reg_entry['source_handoff_sha256']})"
+            )
+        h11 = int(reg_entry["h11"])
+        if h11_manifest != h11:
+            raise ValueError(
+                f"Manifest h11 ({h11_manifest}) disagrees with pinned upstream geometry h11 ({h11}) for {candidate_id!r}"
+            )
+        upstream_bound = True
+        bound_fan_sha = fan_sha
+        bound_s_type = s_type
+        bound_source_handoff_sha = src_sha
+    else:
+        if type(allow_synthetic_expected_h11) is not int or allow_synthetic_expected_h11 <= 1:
+            raise ValueError(f"allow_synthetic_expected_h11 must be native int > 1, got {allow_synthetic_expected_h11!r}")
+        if h11_manifest != allow_synthetic_expected_h11:
+            raise ValueError(
+                f"Manifest h11 ({h11_manifest}) != allow_synthetic_expected_h11 ({allow_synthetic_expected_h11})"
+            )
+        h11 = allow_synthetic_expected_h11
 
     derived_bulk_modes = h11 - 1
     expected_bulk_modes = manifest.get("expected_bulk_modes")
     if type(expected_bulk_modes) is not int or expected_bulk_modes != derived_bulk_modes:
         raise ValueError(
-            f"Manifest expected_bulk_modes ({expected_bulk_modes!r}) != canonical h11 - 1 ({derived_bulk_modes})"
+            f"Manifest expected_bulk_modes ({expected_bulk_modes!r}) != upstream h11 - 1 ({derived_bulk_modes})"
         )
 
     expected_sol_sha = manifest.get("solution_sha256")
@@ -1767,6 +2308,11 @@ def reduce_b8b_from_acyclic_manifest(
     out = reduce_b8b_verdict(task_status, gates)
     out["acyclic_manifest_audit"] = {
         "candidate_id": candidate_id,
+        "upstream_geometry_registry_bound": upstream_bound,
+        "primal_fan_sha256": bound_fan_sha,
+        "S_type": bound_s_type,
+        "source_handoff_sha256": bound_source_handoff_sha,
+        "h11_derived": h11,
         "expected_bulk_modes": expected_bulk_modes,
         "frozen_73mod_scope_match": expected_bulk_modes == 73,
         "manifest_sha256": actual_manifest_sha,
