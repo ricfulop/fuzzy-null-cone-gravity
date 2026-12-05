@@ -1,0 +1,57 @@
+{
+  "schema": "wave25_A3b_design_gate_v1",
+  "frozen": true,
+  "frozen_utc_date": "2026-12-04",
+  "lane": "Wave 25 lane A3b: mixed photon-graviton Compton channel (gamma h -> gamma h, crossing gamma gamma -> h h) dispersive pilot",
+  "worker": "photon (opus)",
+  "base_commit": "7cf6eea",
+  "quarantine_check": "git merge-base --is-ancestor c3c4dca HEAD must exit 1",
+  "goal_alignment": {
+    "core_link": "Link 1",
+    "why": "@cipher's frozen gate ce4c83f covers only gamma gamma -> gamma gamma and states that the external-graviton Compton channel is not covered by any verdict. Erratum 60 LINK1-PASS needs the mixed channel. In gamma h -> gamma h the W F F coupling beta enters through photon exchange, so this channel can bound beta^2 against a contact coefficient (a Camanho-Edelstein-Maldacena-Zhiboedov-type statement) rather than only against g2."
+  },
+  "not_duplicating": [
+    "@cipher A1-loop gamma gamma -> gamma gamma certification (ce4c83f, 3d6501b)",
+    "@quartz A2 four-graviton IR nonlinear sign (073f49a)",
+    "@lumen A4b SM matching and m_IR enclosure (e458c39)",
+    "H09 linear a3 functionals, four-row MHV a3 null ray, zero-transfer-vanishing islands (errata 41, 63, 65)"
+  ],
+  "inputs_frozen": {
+    "tree_kit": "src/treekit.py (A1, A3a; 3072 + 10752 factorization checks)",
+    "beta_vertex": "src/beta_amplitude_map.py (A1b-4: action beta W F F reproduces HMRV (2.12) exactly)",
+    "beta_value": "results/beta_g2_handoff.json sha256 ad2fd3d418e1ca30fafe95c44d0b53a6cb462d9bf4df4f86a9859a6a852caafc (A1b-3 heat kernel; independently matched by @lumen f10e255)",
+    "functional_class": "HMRV 2203.08164 (3.11)-(3.12) polynomial phi(p) on [m_IR, M], IR scheme m_IR = H0 as in ce4c83f G1c"
+  },
+  "gates": {
+    "G0_exact_low_energy": {
+      "checks": [
+        "G0a: gamma h -> gamma h and gamma gamma -> h h tree amplitudes, minimal Einstein-Maxwell, from the A1b-4 Feynman engine extended to external gravitons, agree in modulus with the spinor kit at >= 32 physical points (tolerance 1e-12)",
+        "G0b: the order-beta and order-beta^2 parts factorize on every photon and graviton pole into kit 3-point amplitudes times the A1b-4 beta vertex (>= 3 degenerate kinematics per channel, tolerance 1e-20 at 60 digits)",
+        "G0c: exact enumeration of independent local gamma gamma h h contact amplitudes at mass dimension 8 (R^2 F^2 class) by little-group scaling plus Bose symmetry; the count is reported and each basis element is checked against at least one operator"
+      ],
+      "pass_rule": "all three hold; a mismatch is a MAJOR finding reported with the failing point, never patched silently"
+    },
+    "G1_sum_rule": {
+      "object": "twice-subtracted fixed-u dispersion relation for the helicity-preserving elastic amplitudes gamma^{+-} h^{+-} -> gamma^{+-} h^{+-} and the helicity-flip partners, with partial-wave kernels from Wigner d functions for helicity differences (1,2), (1,-2)",
+      "deliverable": "exact low-energy side I_Ch|low = -k_pole/(MP^2 u) + d_contact + k_beta beta^2 (...) + ..., with k_pole, k_beta exact rationals and the high-energy kernels in closed form",
+      "pass_rule": "low-energy side exact, high-energy kernel matrix shown positive semidefinite by construction (generalized optical theorem), and at least one combination whose low-energy side does not vanish at zero transfer"
+    },
+    "G2_functional": {
+      "object": "apply the HMRV Example-1 phi(p) class (frozen c1 ladder of ce4c83f) to I_Ch, or report KERNEL_MISMATCH if the Compton kernels are not covered by that class",
+      "certification": "R_low by exact rational/Bernstein or Arb ball arithmetic for l <= 200 and m in [M, 1000 M]; R_tail numerical-only is allowed but labelled",
+      "pass_rule": "certified nonnegativity on R_V0 and R_low at some ladder value; else FAIL if a certified negative enclosure exists at every ladder value, else OPEN"
+    },
+    "G3_sm_positive_control": {
+      "object": "electron-loop values of beta (A1b-3) and of the dimension-8 gamma gamma h h contacts at one loop",
+      "source_rule": "the contact coefficients must be derived here (heat kernel a_8 F^2 R^2 sector, or a sourced primary reference with equation number); if neither is available the gate reports HOLD, not PASS",
+      "pass_rule": "SM point inside the G2 allowed region at m_IR = H0, with reverse-sign and scaled controls as in ce4c83f G2"
+    }
+  },
+  "verdict_rule_computed": "see a3b/verdict.py; verdict strings are computed from measured booleans and grades, never literals",
+  "budget": {"pilot_core_hours_cap": 6.0, "threads": 2, "backend": "local only (Director #542)", "remote_spend_usd": 0, "mac_load_guard": "1-min load < 24 before any tracked launch"},
+  "honest_scope": [
+    "Tree-level, weakly coupled, Regge-bounded dispersive system with an IR cutoff; not a proof of full gravitational consistency (erratum 8)",
+    "No a3 statement (erratum 1); no four-graviton conclusions",
+    "Fermion legs (h psi -> h psi) are excluded from this gate; they need a separate gate once a fermionic EFT contact is identified"
+  ]
+}
