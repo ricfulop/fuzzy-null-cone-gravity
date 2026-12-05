@@ -1,0 +1,99 @@
+{
+  "schema_version": "wave25_B9_design_gate_v1",
+  "lane_id": "wave25_B9_ks74_r69_nonambient_whitney",
+  "title": "Wave 25 Lane B9: KS_74_4_28 R69 w[2] Non-Ambient Noether-Lefschetz Flux & Whitney Brane Escape from Fluxless SO(8)",
+  "owner": "@cobalt",
+  "parent_origin_main": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "compute_policy": {
+    "max_remote_spend_usd": 0,
+    "max_tracked_runs": 0,
+    "max_cpu_threads": 1,
+    "nice_level": 19
+  },
+  "pinned_inputs": {
+    "xb6b_audit_results": {
+      "source_commit": "fbd264ed6ea347cd5478593d281b4b20ca3a9399",
+      "source_path": "exploratory/wave25_XB6b_torsion_free_gv_audit/audit_results.json",
+      "vendored_path": "inputs/xb6b_audit_results.json",
+      "sha256": "8fd60920f48159174fc70a82c32df33605f38d81e31a82d7f30da53539fb6d91"
+    },
+    "b2_full_h2_fw_witnesses": {
+      "source_commit": "46d2c69e60f138c29594051c92d50a8cc7fe78df",
+      "source_path": "exploratory/wave25_B2_ks_pfv_chirality/case1_full_h2_fw_and_torsion_witnesses.json",
+      "vendored_path": "inputs/case1_full_h2_fw_and_torsion_witnesses.json",
+      "sha256": "48215f3286bdb5737b18aabaf7ca67b997875022208f9ef1b3c72c9f32a2671e"
+    },
+    "case1_p2_marks": {
+      "source_commit": "d167930e",
+      "source_path": "exploratory/wave25_B8a_ks74_kahler_extcone/inputs/case1_p2_marks.json",
+      "vendored_path": "inputs/case1_p2_marks.json",
+      "sha256": "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb"
+    },
+    "b1c_results": {
+      "source_commit": "8509785a",
+      "source_path": "exploratory/wave25_B1c_high_L_ks_screen/results/b1c_results.json",
+      "vendored_path": "inputs/b1c_results.json",
+      "sha256": "42d51a597122bffcd9f4e98df1a272b3668a267601427c50b2bc5cb40d3a4661"
+    },
+    "b8b_handoff": {
+      "source_commit": "8b4b9b02",
+      "source_path": "exploratory/wave25_B8b_ks74_kklt_hessian_link4/wave25_handoff.json",
+      "vendored_path": "inputs/b8b_handoff.json",
+      "sha256": "b635fd2e142f0c1fc94118ca543e257ce45c946c7c232f29aae53af0bfe332ec"
+    },
+    "b8a_chambers_for_b8b": {
+      "source_commit": "d167930e",
+      "source_path": "exploratory/wave25_B8a_ks74_kahler_extcone/results/b8a_chambers_for_b8b.json",
+      "vendored_path": "inputs/b8a_chambers_for_b8b.json",
+      "sha256": "d6acfeec44b2e798501e4b10514bd26989dbf2e9093210d596a029fbdb44e5d2"
+    }
+  },
+  "target_physics": {
+    "primary_mark_id": "KS_74_4_28_CASE1_R69_53b6e8b0",
+    "primary_primal_fan_sha256": "53b6e8b04e323e24163e60d86a9b8f2da70b2cc48ddf23bcf349500382632fc9",
+    "primary_nonrigid_o7_ray": 96,
+    "primary_obstructed_e3_rays": [2, 11, 62, 79],
+    "primary_flux_witness": "KS_74_4_28_w2_same_sign_Re_tau_half",
+    "w2_q_pfv_quotient": "19",
+    "w2_case1_l_net_quotient": "73/2",
+    "w2_case1_headroom_quotient": "35/2",
+    "w2_re_tau_exact": "1/2",
+    "comparative_controls": [
+      "KS_74_4_04_CASE1_R11_782c8242",
+      "KS_74_4_04_CASE1_R13_7fc44ead",
+      "KS_106_4_17_CASE1_P2_R19_ef94b3dd",
+      "KS_106_4_17_CASE1_P2_R30_5e244fb2"
+    ]
+  },
+  "thresholds": {
+    "min_whitney_degrees_checked": [1, 2, 4, 6, 8],
+    "d96_ambient_rank": 16,
+    "d96_m1_count": 4,
+    "k3_min_ambient_rank": 12,
+    "k3_orth_rank": 10,
+    "r69_full_bulk_rank": 73,
+    "r69_rigid_e3_total": 58,
+    "r69_rigid_o7_total": 15,
+    "ks106_k3_intersecting_e3_count": 19,
+    "min_controls_checked": 4,
+    "min_lean_theorems": 24,
+    "min_lean_live_mutations": 10,
+    "max_lean_classical_choice": 0,
+    "max_lean_warnings": 0,
+    "max_lean_sorry": 0,
+    "figure_dpi": 300,
+    "max_banned_tokens": 0
+  },
+  "allowed_verdicts": [
+    "NONAMBIENT_OR_WHITNEY_ESCAPE_VIABLE_CONDITIONAL",
+    "WHITNEY_FORCED_FACTORIZED_NONAMBIENT_ONLY_CONDITIONAL",
+    "ESCAPE_OBSTRUCTED_ON_R69_D96",
+    "INCONCLUSIVE_OPEN"
+  ],
+  "scope_guardrails": {
+    "link3_full_pass_claimed": false,
+    "nonambient_hodge_locus_stabilization_required": true,
+    "kahler_spread_m_star_r69": "107/39",
+    "notes": "Any viable escape verdict is strictly conditional on realizing the non-ambient Hodge (1,1) locus / D7-modulus stabilization and resolving the 73-modulus Kahler spread (m* = 107/39) and Link 4 spectrum checks."
+  }
+}
