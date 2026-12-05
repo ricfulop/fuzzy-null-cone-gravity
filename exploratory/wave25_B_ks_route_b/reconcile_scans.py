@@ -4,10 +4,12 @@ Pinned inputs, all in this folder:
   census_hodge_pairs.json                          B3 census: 30,108 pairs, 473,800,776 rows
   inputs/b1_catalog_table_57e4b969.tsv             B1 root catalogue (run 57e4b969, commit 58bd369)
   inputs/pulsar_e0375d0_stage1_pfv_results.json    B2 Stage 1 export (git blob 5ee79d6d)
+  inputs/pulsar_79f0d31_b2_handoff.json            B2 handoff v2 (git blob 04ea14e8), the Lefschetz split
 
 Writes scan_reconciliation.json (strict RFC-8259). Every count is exact. Favourability is not
 computed: B1's favorable flag is read as recorded and B2's selection as exported. Coverage is
-stated against catalogue rows only.
+stated against catalogue rows only. Each B2 polytope carries its benchmark L beside the split
+L_true that the handoff or a cited board post fixes; the benchmark remains the L_budget field.
 
   python3 -I reconcile_scans.py           write scan_reconciliation.json
   python3 -I reconcile_scans.py --check   exit 1 when the committed file is not a fresh build
@@ -84,10 +86,13 @@ def read_b2_polytopes(path: str = B2_EXPORT) -> list:
     return rb._strict_load(path)["polytopes"]
 
 
-def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: list | None = None) -> dict:
+def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: list | None = None,
+          handoff: dict | None = None) -> dict:
     census = read_census_table() if census is None else census
     b1_rows = read_b1_rows() if b1_rows is None else b1_rows
     b2_polys = read_b2_polytopes() if b2_polys is None else b2_polys
+    handoff = rb._strict_load(rb.HANDOFF) if handoff is None else handoff
+    split = rb.lefschetz_split(b2_polys, handoff)
 
     # B1: rows per (h11, h21), checked against the census
     b1_count: dict = {}
@@ -115,12 +120,13 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
     absent_from_b1 = sorted(k for k in universe if k not in b1_count)
     b1_outside = sorted(k for k in b1_count if k not in universe)
 
-    # B2: the exported Stage 1 polytopes
+    # B2: the exported Stage 1 polytopes, each beside its Lefschetz split
     b2_count: dict = {}
     b2_entries = []
     for p in b2_polys:
-        key = (int(p["h11"]), int(p["h21"]))
+        key = (rb._int(p["h11"]), rb._int(p["h21"]))
         b2_count[key] = b2_count.get(key, 0) + 1
+        s = split[p["id"]]
         b2_entries.append({
             "id": p["id"],
             "h11": key[0],
@@ -128,7 +134,12 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
             "L_budget": p["L_budget"],
             "L_matches_benchmark": rb._frac(p["L_budget"]) == _benchmark(*key),
             "L_convention_assumes_h21_plus_0": "h21_plus=0" in p["L_convention"],
-            "certified_pfv_count": int(p["certified_pfv_count"]),
+            "certified_pfv_count": rb._int(p["certified_pfv_count"]),
+            "h21_plus_exact": s["h21_plus_exact"],
+            "h21_plus_lower_bound": s["h21_plus_lower_bound"],
+            "L_true_exact": s["L_true_exact"],
+            "L_true_upper_bound": s["L_true_upper_bound"],
+            "L_split_source": s["source"],
         })
     b2_entries.sort(key=lambda e: e["id"])
     ids = {e["id"] for e in b2_entries}
@@ -149,13 +160,16 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
     b1_sha = rb.sha256_file(B1_TABLE)
     b2_sha = rb.sha256_file(B2_EXPORT)
     b2_blob = rb.git_blob_sha1(B2_EXPORT)
+    handoff_sha = rb.sha256_file(rb.HANDOFF)
+    handoff_blob = rb.git_blob_sha1(rb.HANDOFF)
 
     return {
         "schema": "wave25_B_scan_reconciliation/1",
         "lane": "wave25_B_ks_route_b",
         "scope": ("Coverage of the B1 and B2 scans against census catalogue rows. Exact counts only. "
                   "Favourability is not computed: B1's favorable flag is read as recorded and B2's "
-                  "selection as exported."),
+                  "selection as exported. Each B2 polytope carries the benchmark L_budget beside its "
+                  "sourced Lefschetz split L_true."),
         "inputs": {
             "census": {"file": "census_hodge_pairs.json", "pairs": len(census), "rows": sum(census.values())},
             "b1_catalog": {
@@ -169,6 +183,13 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
                 "sha256": b2_sha,
                 "git_blob": b2_blob,
                 "pin_matches": b2_sha == rb.EXPECTED_INPUT_SHA256 and b2_blob == rb.EXPECTED_GIT_BLOB,
+            },
+            "b2_handoff": {
+                "file": "inputs/pulsar_79f0d31_b2_handoff.json",
+                "sha256": handoff_sha,
+                "git_blob": handoff_blob,
+                "pin_matches": handoff_sha == rb.EXPECTED_HANDOFF_SHA256 and handoff_blob == rb.EXPECTED_HANDOFF_GIT_BLOB,
+                "source": "B2 handoff v2, commit 79f0d31 (pulsar)",
             },
         },
         "b1": {
@@ -187,6 +208,11 @@ def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: lis
                 "mismatched_pairs": [list(k) for k in frozen_mismatch],
                 "pair_cap": B1_PAIR_CAP,
                 "predicted_rows": sum(predicted.values()),
+            },
+            "L_split": {
+                "h21_plus_column_in_b1_table": any("h21_plus" in row for row in b1_rows),
+                "rows_with_h21_plus_recorded": sum(1 for row in b1_rows if row.get("h21_plus")),
+                "note": "The B1 table records the benchmark L_budget only, so B1 rows carry no L_true.",
             },
         },
         "universe": {

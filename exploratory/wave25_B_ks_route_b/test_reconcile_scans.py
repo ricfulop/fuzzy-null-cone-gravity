@@ -179,3 +179,38 @@ def test_mutation_a_tighter_cap_breaks_the_reproduction():
     counts = _b1_counts()
     assert rc.predict_b1_counts(census, pair_cap=14) != counts
     assert rc.predict_b1_counts(census, h21_cap=79) != counts
+
+
+# ---- the Lefschetz split beside the benchmark L (audit X07) ----------------------------
+
+
+def _b2_entry(doc: dict, pid: str) -> dict:
+    return next(e for e in doc["b2"]["polytopes"] if e["id"] == pid)
+
+
+def test_b2_entries_carry_the_sourced_split_beside_the_benchmark():
+    doc = rc.build()
+    champion = _b2_entry(doc, "ks_h60_4_a4c5f7b3b568")
+    assert (champion["L_budget"], champion["h21_plus_exact"], champion["L_true_exact"]) == ("33", 1, "32")
+    second = _b2_entry(doc, "ks_h61_4_2f7f7313ad51")
+    assert second["L_budget"] == "67/2"
+    assert (second["h21_plus_exact"], second["h21_plus_lower_bound"], second["L_true_upper_bound"]) == (
+        None, 2, "63/2")
+    assert all(e["L_true_upper_bound"] is not None for e in doc["b2"]["polytopes"])
+
+
+def test_b1_rows_record_no_split():
+    doc = rc.build()
+    assert doc["b1"]["L_split"]["h21_plus_column_in_b1_table"] is False
+    assert doc["b1"]["L_split"]["rows_with_h21_plus_recorded"] == 0
+
+
+def test_the_split_follows_the_handoff():
+    handoff = copy.deepcopy(rb._strict_load(rb.HANDOFF))
+    handoff["b1_orientifold_updates"]["ks_h60_4_a4c5f7b3b568"]["h21_plus_B1_sign_flip"] = 0
+    doc = rc.build(handoff=handoff)
+    assert _b2_entry(doc, "ks_h60_4_a4c5f7b3b568")["L_true_exact"] == "33"
+
+
+def test_the_handoff_pin_is_recorded_and_matches():
+    assert rc.build()["inputs"]["b2_handoff"]["pin_matches"] is True

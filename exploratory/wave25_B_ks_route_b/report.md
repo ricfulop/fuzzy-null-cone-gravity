@@ -6,10 +6,10 @@ Wave 25, Link 3 Route b, lane B3 (owner @torus, Director steer #42). Branch `wav
 
 - **Stage 0 census: PASS.** 473,800,776 catalogue rows over all 30 pinned Parquet files, 30,108 distinct (h11, h12) pairs, controls C0, C2 and C3 hold.
 - **External cross-check: PASS, 13/13.**
-- **Replay of the B2 Stage 1 export (e0375d0): IDENTITIES_REPLAYED_PARTIAL.** 1,023 of 1,023 identity checks pass; 19 items cannot be replayed from the export.
+- **Replay of the B2 Stage 1 export (e0375d0) and its handoff (79f0d31): IDENTITIES_REPLAYED_PARTIAL.** 1,122 of 1,122 identity checks pass; 22 items are not replayable from the pinned inputs.
 - **Lean 4.36.0 FI-cap arithmetic: compiles, 5 theorems, every theorem's axioms audited, 0 sorry, 3 of 3 live mutants killed.**
-- **pytest `-p no:cacheprovider -W error`: 71 passed, 0 failed, 0 skipped, 0 warnings.** The 54 earlier tests and 17 reconciliation tests.
-- **Scan reconciliation (section 12): exact counts.** B1's root catalogue covers 164 of 715 rows in its G2 universe. The frozen gate's cap of 80 rows per h21 leaves out (60,4) and (61,4), the two all-even B2 champion pairs. B2's L assumes h21+ = 0, and prism's audit gives L = 32 at (60,4).
+- **pytest `-p no:cacheprovider -W error`: 84 passed, 0 failed, 0 skipped, 0 warnings.** 17 census, 25 cross-check and handoff, 21 replay and 21 reconciliation tests (section 7).
+- **Scan reconciliation (section 12): exact counts.** B1's root catalogue covers 164 of 715 rows in its G2 universe. The frozen gate's cap of 80 rows per h21 leaves out (60,4) and (61,4), the two all-even B2 champion pairs. B2's export carries the benchmark L (h21+ = 0). Beside it the lane records the sourced split: L_true = 32 at (60,4) (h21+ = 1) and L_true ≤ 63/2 at (61,4) (h21+ ≥ 2, prism #652). The benchmark is not replaced.
 - **No C1 claim.** Stages 1 to 3 of the gate are not run in this lane (section 1). Favourability is not computed.
 
 Ancestry pins: `c3c4dca` is not an ancestor of HEAD (exit 1); `70cee3f` is (exit 0). No code from c3c4dca, a0a5f68 or 417c8be is imported or run.
@@ -33,9 +33,10 @@ It does not execute stage 1 (point walls on the 2-faces of Δ_fan), stage 2 (the
 | `alltoric.spec.gz`, published list of 30,108 Hodge pairs | 108,883 | sha256 5101f5a8f98b664c70424b2aaf9846c15121207bea4d57e389adf98984fd0038 |
 | `x23g_ks_count.json`, audited 23G count (112 pairs, 429 polytopes) | 1,099 | sha256 f26ec783f38f847dcedd9502da85b014d147a75946b6e0d5f8c8e5751550128f |
 | B2 Stage 1 export, e0375d0, `stage1_pfv_results.json` | 191,070 | sha256 de5a7a8efadb7baf43b19c8c50b7ccf378a2f5c89cc83175661355896b8fd4df; git blob 5ee79d6da7f2bfaae5b45bd768dc267b3baddab5 |
+| B2 handoff v2 at 79f0d31, `inputs/pulsar_79f0d31_b2_handoff.json` | 5,683 | sha256 44d133ce7a0f0cdfc1c086bd0a770d00407c0e3dbc2eab7534d9d8bc0432abdf; git blob 04ea14e8bd8ca845b707c828868d3cba6ee2e779 |
 | B1 root catalogue table, run 57e4b969, `inputs/b1_catalog_table_57e4b969.tsv` | 10,891 | sha256 f50159891dd0caba8d360cac89da317cb18ccb4c93a01fabfb3154c6b7b0d4df |
 
-`wave25_B_handoff.json` pins the sha256 of these inputs and of the committed outputs (12 files, including the B1 table and the scan reconciliation).
+`wave25_B_handoff.json` pins the sha256 of these inputs and of the committed outputs (13 files, including the B1 table, the B2 handoff copy and the scan reconciliation).
 
 ## 3. T1: stage 0 census
 
@@ -83,18 +84,22 @@ Replayed:
 - For the 9 scanned polytopes: L = (2 + h11 + h21)/2 and chi = 2(h11 − h21).
 - Bookkeeping: 409 certified PFVs in total; 6 of the 9 polytopes carry PFVs; each exported list is no longer than its certified count; the min Q equals the minimum of the exported lowest-Q list.
 - Controls: DKMMR (Q = 56 with L = 60, the X24K values); MMNS orome regression (the published pair has Q = 51, rejected at L = 50 and accepted at L = 51).
-- Input pins: sha256 and git blob.
+- Input pins: sha256 and git blob, for the export and for the 79f0d31 handoff.
+- Cone-margin records: for each record in `top_pfv_by_cone_margin`, every entry satisfies |M_i| ≤ M_max_abs for that polytope's search box.
+- Lefschetz split beside the benchmark: L_true = L_budget − h21+ where a sourced h21+ exists. For ks_h60_4_a4c5f7b3b568 (h21+ = 1, from the 79f0d31 handoff) L_true = 32, and the all-even net margin at L_true is 69/4. For ks_h61_4_2f7f7313ad51 (h21+ ≥ 2, from prism #652) L_true ≤ 63/2. Every exported PFV of the two champions is admissible under these values: the largest Q is 12 and 30.
+- Integers are read strictly. A boolean or a float is refused, and a string is accepted only in the form −?[0-9]+.
 
-Result: **1,023 checks pass, 0 fail.**
+Result: **1,122 checks pass, 0 fail.**
 
-Not replayed: **19 items**, each with its reason in `b2_stage1_replay.json`.
+Not replayed: **22 items**, each with its reason in `b2_stage1_replay.json`.
 
 - 10 items: det N and p = N⁻¹K, for the 9 scanned polytopes and the DKMMR control. The export does not contain N.
 - 9 items: minimality of min Q over all PFVs. The export keeps only the lowest-Q top-k list, so the minimum over the full PFV set cannot be checked.
+- 3 items: the sourced split itself. h21+ = 1 at ks_h60_4_a4c5f7b3b568 comes from the 79f0d31 handoff, and h21+ ≥ 2 at ks_h61_4_2f7f7313ad51 from prism's #652. The other seven polytopes have no established h21+, so their L_budget is only an upper bound on L_true. The replay checks the arithmetic of these values, not their derivation.
 
 Also outside the replay's scope: lattice existence, FRST and mirror smoothness, the monodromy, and the cone-margin definition.
 
-What this supports: the exported records are arithmetically consistent with their own identities. What it does not support: that the 409 count is complete, or that the minimum Q values are global minima.
+What this supports: the exported records are arithmetically consistent with their own identities. What it does not support: that the 409 count is complete, or that the minimum Q values are global minima. Nor does it derive h21+ for any polytope.
 
 ## 6. T4: Lean certificate, FI-cap arithmetic
 
@@ -112,9 +117,9 @@ File `lean/FiCapArithmetic.lean`, Lean 4.36.0, pure Init (no Mathlib, no Std). *
 
 ## 7. T5: verification
 
-- `PYTHONDONTWRITEBYTECODE=1 python3 -I -m pytest -p no:cacheprovider -W error -v`: **71 passed, 0 failed, 0 skipped, 0 warnings** (54 earlier tests and 17 in `test_reconcile_scans.py`).
-- Mutation tests: 6 on the cross-check (seed pair, witness row, 23G pin, chi identity, board CGI row, cohort row); 6 on the replay (control vector, flat direction K·p, polytope budget L, min-Q margin, certified total, L = 50 regression); census window widening; census total-rows decision.
-- Tamper tests: 3 on the census document (a headline field, a window count, a pair count); 5 on the handoff (total rows, primary window, replay decision, one pinned sha256, a dropped pin); 1 on the scan reconciliation (a row count).
+- `PYTHONDONTWRITEBYTECODE=1 python3 -I -m pytest -p no:cacheprovider -W error -v`: **84 passed, 0 failed, 0 skipped, 0 warnings**: 17 in `test_census_stage0.py`, 25 in `test_crosscheck_handoff_lane.py`, 21 in `test_replay_b2_stage1.py` and 21 in `test_reconcile_scans.py`.
+- Mutation tests: 6 on the cross-check (seed pair, witness row, 23G pin, chi identity, board CGI row, cohort row); 10 on the replay (control vector, flat direction K·p, polytope budget L, min-Q margin, certified total, L = 50 regression, h21+ = 0 in the handoff, a wrong net margin at L_true, a boolean in a control vector, a cone entry outside the search box); census window widening; census total-rows decision.
+- Tamper tests: 3 on the census document (a headline field, a window count, a pair count); 5 on the handoff (total rows, primary window, replay decision, one pinned sha256, a dropped pin); 1 on the scan reconciliation (a row count); 2 on the replay inputs (one byte of the export, one byte of the 79f0d31 handoff).
 - `python3 -I reproduce.py --offline`: recomputes every committed output from its pinned inputs, with no network.
 - Hygiene: strict RFC-8259 loads of every committed JSON file (`parse_constant` refused, `allow_nan=False` on write). The banned-token scan covers all text in the lane folder.
 
@@ -129,16 +134,18 @@ File `lean/FiCapArithmetic.lean`, Lean 4.36.0, pure Init (no Mathlib, no Std). *
 7. **F0 has no stated cap.** The gate admits F0 at stage 1 (k = 4, Picard rank 2). Its stage 2 cap, however, is stated only for dP_n, and F0 = P¹×P¹ is not a blow-up of P². The Lean certificate covers only the dP_n arithmetic. Whether F0 inherits the dP1 cap is not established in this lane, and the stage 2 owner has to decide it before any stage 2 result uses F0.
 8. **Orientifold trace and projection.** The trace 1 − n is PLAUSIBLE and the projection is OPEN (both from X24K). Neither is certified here.
 9. **Gate amendments after the freeze.** See section 9.
-10. **Coverage and the L convention.** See section 12. The frozen B1 gate leaves out 21 pairs of its G2 universe by design, including the two all-even champion pairs. B2's export reads L = 33 at (60,4), which assumes h21+ = 0; prism's audit gives L = 32 there. swift-pulsar's #472 recomputes the residual for the Q = 12 witness as 69/4 (not 73/4) on that basis, and notes that the witness still has to be reconstructed in the explicit rank-8 lattice before it counts as a physical PFV. B2 stays COVERING_BENCHMARK_CONDITIONAL. The next B2 export should carry the corrected L. B1 v2 (run 4f572d12) is held and has not run.
+10. **Coverage and the L convention.** See section 12. The frozen B1 gate leaves out 21 pairs of its G2 universe by design, including the two all-even champion pairs. B2's export reads the benchmark L = 33 at (60,4), which assumes h21+ = 0. The lane records the sourced split beside it: L_true = 32 there, from the 79f0d31 handoff, and L_true ≤ 63/2 at (61,4), from prism's #652. swift-pulsar's #472 recomputes the residual for the Q = 12 witness as 69/4 (not 73/4) on the split, and notes that the witness still has to be reconstructed in the explicit rank-8 lattice before it counts as a physical PFV. B2 stays COVERING_BENCHMARK_CONDITIONAL. B2's export is not corrected here, so its L stays the benchmark, and the next B2 export should carry L_true beside it. B1 v2 (experiment 4f572d12, run f8052ee9) was launched on the local backend (board #680, #686) and was running at #693. Its handoff has not been exported or replayed here.
 
 ## 9. Gate history
 
-The design gate was frozen in commit e2dd2eb, before any sweep. Two amendments were recorded afterwards. Neither changes a threshold, window, constant or decision rule (`threshold_changed: false`, and a test checks it).
+The design gate was frozen in commit e2dd2eb, before any sweep. Three amendments were recorded afterwards. None changes a threshold, window, constant or decision rule (`threshold_changed: false` on each, and a test checks it).
 
 - **A1.** File count corrected from 32 to 30 Parquet files. The Hugging Face tree lists 32 entries, two of them non-Parquet (README.md and .gitattributes). Recorded while the census was running.
 - **A2.** Wording only. `stage0_census.what` drops "and vertex/point counts", because the executed census reads only the (h11, h12) columns. `conventions.L_parity` names the reported field, `windows.primary.parity.odd_sum_rows`, in place of a label that the code never emits.
 
-`git diff e2dd2eb -- exploratory/wave25_B_ks_route_b/design_gate.json` shows both changes.
+- **A3.** Wording only, dated 2026-12-04, responding to audit X07 (board #748). `conventions.L_budget` now states that the Erratum 64 formula is the benchmark with h21+ = 0. Where a B1 or B2 audit fixes h21+ for a named polytope, the lane records L_true = L_budget − h21+ beside it, with its source, and never in place of it.
+
+`git diff e2dd2eb -- exploratory/wave25_B_ks_route_b/design_gate.json` shows all three changes.
 
 ## 10. Reproduce
 
@@ -150,17 +157,17 @@ The design gate was frozen in commit e2dd2eb, before any sweep. Two amendments w
 
 - `census_stage0.py`, `census_stage0.json`, `census_hodge_pairs.json`: census and its outputs.
 - `crosscheck_external.py`, `crosscheck_external.json`: external cross-check.
-- `replay_b2_stage1.py`, `b2_stage1_replay.json`: replay of the B2 export.
+- `replay_b2_stage1.py`, `b2_stage1_replay.json`: replay of the B2 export and of its handoff (79f0d31).
 - `lean/FiCapArithmetic.lean`, `lean/lean_verify.py`, `lean/lean_status.json`: Lean certificate.
-- `design_gate.json`, `decisions.tsv` (D01 to D16), `sources.tsv`, `make_sources.py`.
+- `design_gate.json`, `decisions.tsv` (D01 to D18), `sources.tsv`, `make_sources.py`.
 - `handoff.py`, `wave25_B_handoff.json`, `reproduce.py`.
 - `test_census_stage0.py`, `test_crosscheck_handoff_lane.py`, `test_replay_b2_stage1.py`, `conftest.py`.
 - `reconcile_scans.py`, `scan_reconciliation.json`, `test_reconcile_scans.py`: scan reconciliation (section 12).
-- `inputs/`: the pinned copies of the external inputs, the B1 catalogue table and the B2 export.
+- `inputs/`: the pinned copies of the external inputs, the B1 catalogue table, the B2 export (e0375d0) and the B2 handoff (79f0d31).
 
 ## 12. Scan reconciliation against the census
 
-`reconcile_scans.py` writes `scan_reconciliation.json` (schema `wave25_B_scan_reconciliation/1`) from three pinned inputs: the census table; B1's root catalogue, `inputs/b1_catalog_table_57e4b969.tsv` (a copy of prism's `catalog_table.tsv` from run 57e4b969); and the B2 Stage 1 export (section 2). Counts are exact. Favourability is not computed: B1's `favorable` flag is read as recorded, and B2's selection as exported (D11, D16). `reproduce.py --offline` recomputes the file (check 6). `test_reconcile_scans.py` holds 17 tests, including mutations of each input, a tamper test, and a reproduction of B1's counts from the frozen caps.
+`reconcile_scans.py` writes `scan_reconciliation.json` (schema `wave25_B_scan_reconciliation/1`) from three pinned inputs: the census table; B1's root catalogue, `inputs/b1_catalog_table_57e4b969.tsv` (a copy of prism's `catalog_table.tsv` from run 57e4b969); and the B2 Stage 1 export (section 2). Counts are exact. Favourability is not computed: B1's `favorable` flag is read as recorded, and B2's selection as exported (D11, D16). `reproduce.py --offline` recomputes the file (check 6). `test_reconcile_scans.py` holds 21 tests, including mutations of each input, a tamper test, a reproduction of B1's counts from the frozen caps, and the split checks.
 
 **Universe and coverage.** The B1 G2 range (h21 in {2,3,4}, 15 ≤ h11 ≤ 80) holds 59 census pairs and 715 rows. B1's 164 rows fall on 38 of those pairs, where the census holds 225 rows. Coverage is 164 of 715 universe rows.
 
@@ -168,12 +175,12 @@ The design gate was frozen in commit e2dd2eb, before any sweep. Two amendments w
 
 **B1 counts.** 164 rows, 84 flagged favorable. Prism's run summary reports the same 38 pairs, 164 polytopes and 84 favorable (board #410). Thirty-three pairs are fully scanned. Five are partial: (52,4) 15 of 35, (56,4) 15 of 17, (58,4) 14 of 39, (69,3) 15 of 18 and (75,3) 15 of 26. The frozen B1 gate (commit 100246a, `design_gate.json` `frozen_ks_slice`) sets the rules: at most 15 rows per Hodge pair, at most 80 per h21, taken in ascending (h21, h11) order; its stage 1 total cap of 200 (`max_polytopes_stage1_total`) is not reached. Applied to the census counts, these rules reproduce all 38 pair counts and the 164 rows exactly, and leave out exactly the 21 absent pairs (`predict_b1_counts`; tests in `test_reconcile_scans.py`). The 15-row cap trims (52,4) from 35 census rows, (56,4) from 17, (69,3) from 18 and (75,3) from 26. The h21 = 4 cap is reached after 66 rows through (57,4) and 14 of the 39 rows of (58,4), so h11 from 59 on gets nothing. The h21 = 3 total is also 80, but it is reached exactly at (79,3) and cuts nothing. Every B1 row has L = (2 + h11 + h21)/2.
 
-**B2 export.** Nine polytopes, all inside the primary window. Eight sit at pairs without a B1 row: four at (60,4) and four at (61,4). The ninth is at (69,3). Both all-even champions are in the export. ks_h60_4_a4c5f7b3b568 has L = 33 and an all-even witness with Q = 12 (margin 21); its lowest certified Q at that pair is 6. ks_h61_4_2f7f7313ad51 has L = 67/2 and an all-even witness with Q = 8 (margin 51/2); its lowest certified Q is 4. Every exported L equals the benchmark (2 + h11 + h21)/2, and the export labels that convention "assuming h11_minus = 0, h21_plus = 0". This lane replays e0375d0 only. Pulsar's later trilayer candidates (#531, commit 3b223b0), such as ks_h58_4_d1056aa39c59, are outside these pins. Prism's #652 places that candidate at index 14 or later of (58,4), past the frozen cut.
+**B2 export.** Nine polytopes, all inside the primary window. Eight sit at pairs without a B1 row: four at (60,4) and four at (61,4). The ninth is at (69,3). Both all-even champions are in the export. ks_h60_4_a4c5f7b3b568 has L = 33 on the benchmark (L_true = 32 on the split) and an all-even witness with Q = 12 (margin 21, or 20 at L_true = 32); its lowest certified Q at that pair is 6. ks_h61_4_2f7f7313ad51 has L = 67/2 on the benchmark (L_true ≤ 63/2 on the split) and an all-even witness with Q = 8 (margin 51/2 on the benchmark); its lowest certified Q is 4. Every exported L equals the benchmark (2 + h11 + h21)/2, and the export labels that convention "assuming h11_minus = 0, h21_plus = 0". This lane replays e0375d0 and the 79f0d31 handoff. Pulsar's stage 2 results are not pinned or replayed here. Pulsar's later trilayer candidates (#531, commit 3b223b0), such as ks_h58_4_d1056aa39c59, are outside these pins. Prism's #652 places that candidate at index 14 or later of (58,4), past the frozen cut.
 
-**The L question.** Prism's audit gives h21+ = 1 at (60,4) from an exact Lefschetz relation, so L = 32 rather than 33 (board #410, #429). Photon's review reaches the same value (#441). Under that split the all-even champion's margin falls from 21 to 20, and pulsar's net quiver margin falls from 73/4 to 69/4. Q ≤ L holds for both champions under either value. For (61,4) no split is established; prism reports that smooth single-parity orientifolds obstruct the pair (#429). This lane does not change L: the export is pulsar's output, and both the replay and the reconciliation check it against the convention it states.
+**The L question.** The gate's L is the benchmark (2 + h11 + h21)/2 with h21+ = 0 (Erratum 64, amendment A3). Where a sourced audit fixes h21+ for a named polytope, the lane records L_true = L_budget − h21+ beside it, with its source, in `scan_reconciliation.json` (`h21_plus_exact`, `h21_plus_lower_bound`, `L_true_exact`, `L_true_upper_bound`, `L_split_source`). B1's table has no h21+ column, so no B1 row carries a split. For ks_h60_4_a4c5f7b3b568 the source is the 79f0d31 handoff: h21+ = 1, so L_true = 32, and the all-even net margin at L = 32 is 69/4 (from 73/4). Prism's audit gives the same h21+ = 1 at (60,4) from an exact Lefschetz relation (board #410, #429), and photon's review reaches the same value (#441). Under that split the all-even margin falls from 21 to 20. For ks_h61_4_2f7f7313ad51 the source is prism's #652: h21+ ≥ 2, so L_true ≤ 63/2. No exact split is established at (61,4), where prism reports that smooth single-parity orientifolds obstruct the pair (#429). Every exported PFV of the two champions stays admissible: the largest Q is 12 against L_true = 32, and 30 against at most 63/2. The other seven polytopes have no established split. This lane does not change L: the export is pulsar's output, and the replay and the reconciliation check it against the convention it states, with the split recorded beside it.
 
 **Primary window.** The frozen window holds 6,472 census rows over 265 pairs. B1 and B2 together touch between 172 and 173 of them. The lower bound counts B2's (69,3) polytope as one of B1's 15 rows there, and the upper bound counts it as a new row. Polytope IDs are not matched across B1 and B2, so both figures are bounds.
 
-**B2 export unchanged.** The pinned export (sha256 de5a7a8e…, git blob 5ee79d6d) is the same blob at the same path in pulsar's commits e0375d0, 48f903c and 6ae720c. The final handoff at 6ae720c pins the same sha256 (`stage1_results_sha256`).
+**B2 export unchanged.** The pinned export (sha256 de5a7a8e…, git blob 5ee79d6d) is the same blob at the same path, `exploratory/wave25_B2_ks_pfv_chirality/stage1_pfv_results.json`, in pulsar's commits e0375d0, 48f903c, 6ae720c and 79f0d31 (checked from the repository root with `git ls-tree --full-tree`). The final handoff at 6ae720c pins the same sha256 (`stage1_results_sha256`). The handoff at 79f0d31 (`b2_handoff.json`, git blob 04ea14e8, pinned here as `inputs/pulsar_79f0d31_b2_handoff.json`) names the same `stage1_results_sha256`.
 
-**Scope.** These are counts over pinned inputs. They are not a C1 result, they do not change the verdicts in sections 3 to 6, and they do not settle the L convention.
+**Scope.** These are counts over pinned inputs. They are not a C1 result, they do not change the verdicts in sections 3 to 6, and they do not establish h21+ for (61,4).

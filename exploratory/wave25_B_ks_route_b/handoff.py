@@ -33,6 +33,7 @@ PINNED_FILES = [
     "inputs/alltoric.spec.gz",
     "inputs/x23g_ks_count.json",
     "inputs/pulsar_e0375d0_stage1_pfv_results.json",
+    "inputs/pulsar_79f0d31_b2_handoff.json",
     "inputs/b1_catalog_table_57e4b969.tsv",
     "scan_reconciliation.json",
 ]

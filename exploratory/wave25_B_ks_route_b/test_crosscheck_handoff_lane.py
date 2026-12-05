@@ -238,7 +238,7 @@ def test_gate_amendments_do_not_change_thresholds():
     gate = _load(HERE / "design_gate.json")
     assert gate["status"] == "FROZEN_BEFORE_ANY_SWEEP"
     assert all(a["threshold_changed"] is False for a in gate["gate_amendments"])
-    assert [a["id"] for a in gate["gate_amendments"]] == ["A1", "A2"]
+    assert [a["id"] for a in gate["gate_amendments"]] == ["A1", "A2", "A3"]
     assert gate["primary_window"]["h12_max"] == 5
     assert gate["primary_window"]["h11_min"] == 2
 

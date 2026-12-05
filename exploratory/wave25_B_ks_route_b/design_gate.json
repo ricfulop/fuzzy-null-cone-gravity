@@ -12,7 +12,7 @@
     "catalogue": "Kreuzer-Skarke 4D reflexive polytopes (hep-th/0002240), Hugging Face dataset calabi-yau-data/polytopes-4d, licence CC-BY-SA-4.0, 30 Parquet files (15,773,290,651 bytes), tree pinned in sources.tsv and inputs/hf_tree_polytopes4d.json",
     "dataset_polytope": "Delta_ds, the vertices column (normal form); point_count = l(Delta_ds); h12 = h21 of the hypersurface X",
     "fan_polytope": "Delta_fan = dual(Delta_ds); its nonzero lattice points are the toric divisors, dual_point_count = l(Delta_fan); h11 = dual_point_count - 5 - sum of facet-interior corrections (checked against the (101,1) and (1,101) quintic-mirror rows before use)",
-    "L_budget": "L = (2 + h11 + h21)/2, chamber-independent when h11_minus = 0 (erratum 64). Positive control: the orome seed has h11 = 93 and L = 50, so h21 = 5",
+    "L_budget": "L = (2 + h11 + h21)/2, chamber-independent when h11_minus = 0 (erratum 64). This is the benchmark, with h21_plus = 0. Where a B1 or B2 audit fixes h21_plus for a named polytope, the lane records L_true = L_budget - h21_plus beside it with its source, and never in place of it. Positive control: the orome seed has h11 = 93 and L = 50, so h21 = 5",
     "L_parity": "L is a Fraction. When h11 + h21 is odd, L is a half-integer: such candidates are counted, are never gated, and are never rounded. The odd-sum count of the primary window is reported in census_stage0.json as windows.primary.parity.odd_sum_rows."
   },
   "stage0_census": {
@@ -88,6 +88,13 @@
       "change": "Wording only. stage0_census.what drops the phrase 'and vertex/point counts': the executed census reads only the (h11, h12) columns, and no check uses a vertex or point count. conventions.L_parity names the reported field windows.primary.parity.odd_sum_rows instead of a label, L_PARITY_ODD, that the code never emits.",
       "threshold_changed": false,
       "made_while": "edited in the working tree after the freeze commit e2dd2eb and recorded in the lane commit that adds this amendment; no check, window, constant or decision rule changed"
+    },
+    {
+      "id": "A3",
+      "date": "2026-12-04",
+      "change": "Wording only. conventions.L_budget states the benchmark and records the Lefschetz split beside it: where a B1 or B2 audit fixes h21_plus for a named polytope, L_true = L_budget - h21_plus is recorded with its source, not in place of L_budget. Responds to audit finding X07 (swift-photon, board #748). The B2 handoff v2 (commit 79f0d31) supplies the exact value for ks_h60_4_a4c5f7b3b568, and prism's #652 supplies a lower bound for ks_h61_4_2f7f7313ad51.",
+      "threshold_changed": false,
+      "made_while": "recorded in the lane commit that adds this amendment, after the B1 and B2 sources converged on L_true = 32 for ks_h60_4_a4c5f7b3b568; no threshold, window, constant or decision rule changed, and the replay gained checks for the recorded split"
     }
   ],
   "non_goals": [

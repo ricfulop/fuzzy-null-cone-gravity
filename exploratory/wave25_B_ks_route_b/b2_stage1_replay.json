@@ -2,9 +2,14 @@
  "schema": "wave25_B_b2_stage1_replay/1",
  "replays": "exploratory/wave25_B2_ks_pfv_chirality/stage1_pfv_results.json at commit e0375d0",
  "input_sha256": "de5a7a8efadb7baf43b19c8c50b7ccf378a2f5c89cc83175661355896b8fd4df",
+ "handoff": {
+  "file": "inputs/pulsar_79f0d31_b2_handoff.json",
+  "sha256": "44d133ce7a0f0cdfc1c086bd0a770d00407c0e3dbc2eab7534d9d8bc0432abdf",
+  "source": "exploratory/wave25_B2_ks_pfv_chirality/b2_handoff.json at commit 79f0d31 (wave25_B2_handoff_v2)"
+ },
  "exported_stage1_verdict": "B2-PFV-FOUND",
- "checks_total": 1023,
- "checks_passed": 1023,
+ "checks_total": 1122,
+ "checks_passed": 1122,
  "checks_failed": 0,
  "failed": [],
  "not_replayed": [
@@ -83,8 +88,94 @@
   {
    "name": "ks_h61_4_5c2b26a99ad9: det N and p = N^-1 K",
    "reason": "N is not exported"
+  },
+  {
+   "name": "ks_h60_4_a4c5f7b3b568: h21_plus = 1 is a B1 sign-flip audit result",
+   "reason": "sourced from the handoff, not replayed"
+  },
+  {
+   "name": "ks_h61_4_2f7f7313ad51: h21_plus >= 2 is prism #652",
+   "reason": "sourced from the board, not replayed"
+  },
+  {
+   "name": "h21_plus for the other seven polytopes",
+   "reason": "not established; their L_budget is only an upper bound on L_true"
   }
  ],
+ "lefschetz_split": {
+  "ks_h69_3_f4916d38e121": {
+   "L_benchmark": "37",
+   "h21_plus_exact": null,
+   "h21_plus_lower_bound": 0,
+   "L_true_exact": null,
+   "L_true_upper_bound": "37",
+   "source": "not established: h21_plus >= 0"
+  },
+  "ks_h60_4_c63640a8080b": {
+   "L_benchmark": "33",
+   "h21_plus_exact": null,
+   "h21_plus_lower_bound": 0,
+   "L_true_exact": null,
+   "L_true_upper_bound": "33",
+   "source": "not established: h21_plus >= 0"
+  },
+  "ks_h60_4_f81a935fa423": {
+   "L_benchmark": "33",
+   "h21_plus_exact": null,
+   "h21_plus_lower_bound": 0,
+   "L_true_exact": null,
+   "L_true_upper_bound": "33",
+   "source": "not established: h21_plus >= 0"
+  },
+  "ks_h60_4_a4c5f7b3b568": {
+   "L_benchmark": "33",
+   "h21_plus_exact": 1,
+   "h21_plus_lower_bound": 1,
+   "L_true_exact": "32",
+   "L_true_upper_bound": "32",
+   "source": "handoff v2 (79f0d31) b1_orientifold_updates, h21_plus_B1_sign_flip"
+  },
+  "ks_h60_4_95bfa78f9408": {
+   "L_benchmark": "33",
+   "h21_plus_exact": null,
+   "h21_plus_lower_bound": 0,
+   "L_true_exact": null,
+   "L_true_upper_bound": "33",
+   "source": "not established: h21_plus >= 0"
+  },
+  "ks_h61_4_b48650a8b309": {
+   "L_benchmark": "67/2",
+   "h21_plus_exact": null,
+   "h21_plus_lower_bound": 0,
+   "L_true_exact": null,
+   "L_true_upper_bound": "67/2",
+   "source": "not established: h21_plus >= 0"
+  },
+  "ks_h61_4_19e9cc73d5f0": {
+   "L_benchmark": "67/2",
+   "h21_plus_exact": null,
+   "h21_plus_lower_bound": 0,
+   "L_true_exact": null,
+   "L_true_upper_bound": "67/2",
+   "source": "not established: h21_plus >= 0"
+  },
+  "ks_h61_4_2f7f7313ad51": {
+   "L_benchmark": "67/2",
+   "h21_plus_exact": null,
+   "h21_plus_lower_bound": 2,
+   "L_true_exact": null,
+   "L_true_upper_bound": "63/2",
+   "source": "prism #652: min n_even = 3 forces h21_plus >= 2 (not in the pinned handoff)"
+  },
+  "ks_h61_4_5c2b26a99ad9": {
+   "L_benchmark": "67/2",
+   "h21_plus_exact": null,
+   "h21_plus_lower_bound": 0,
+   "L_true_exact": null,
+   "L_true_upper_bound": "67/2",
+   "source": "not established: h21_plus >= 0"
+  }
+ },
  "decision": "IDENTITIES_REPLAYED_PARTIAL",
- "scope": "Exact definitional identities and bookkeeping only. Lattice existence, FRST and monodromy certificates, det N and the cone-margin definition are not replayed here."
+ "scope": "Exact definitional identities and bookkeeping only. Lattice existence, FRST and monodromy certificates, det N and the cone-margin definition are not replayed here. The Lefschetz split is copied from the handoff and checked against the export; its h21_plus values are sourced, not derived here."
 }
