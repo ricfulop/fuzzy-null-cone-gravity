@@ -678,3 +678,19 @@ def test_a_positive_definite_covariance_with_real_correlation_is_still_accepted(
     assert gate._positive_definite_pair(np.array(fit["cov"]), np.array(fit["hessian"])) is True
     assert gate.g2a_checks(fit, d)["cov_is_twice_inverse_hessian"] is True
     assert gate.judge_g2a(fit, d) == "PASS"
+
+
+def test_g2b_preconditions_are_frozen_inside_the_nuisance_box():
+    d = _design()
+    spec = d["calibration_targets"]["G2b"]
+    pre = spec["numerical_preconditions"]
+    assert pre["amendment"] == "A07"
+    assert any(a["id"] == "A07" and a["before_calibration_fit"] is True for a in d["amendments"])
+    (om_lo, om_hi), (h_lo, h_hi) = d["nuisance"]["omega_m_box"], d["nuisance"]["h_box"]
+    assert len(pre["nelder_mead_starts"]) == 4
+    for om, h, omega_b in pre["nelder_mead_starts"]:
+        assert om_lo < om < om_hi and h_lo < h < h_hi and omega_b > 0.0
+    assert len(pre["nelder_mead_simplex_steps"]) == 3 and all(step > 0.0 for step in pre["nelder_mead_simplex_steps"])
+    assert len(pre["hessian_steps"]) == 3 and all(step > 0.0 for step in pre["hessian_steps"])
+    assert pre["starts_chi2_agreement_abs"] > 0.0
+    assert spec["tolerance_sigma"] == 0.5
