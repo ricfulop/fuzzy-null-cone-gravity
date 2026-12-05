@@ -1,9 +1,11 @@
 """G2a calibration: flat LCDM, BAO-only, on the DESI DR2 13-point Gaussian (E-BAO gate).
 
-Free parameters are (Omega_m, P = h r_d), with Omega_r at h_fid (amendment A05). The MAP is
-the best of the Nelder-Mead starts frozen in design_gate.json. The Hessian of chi2 is taken by
-central differences, and Cov = 2 H^-1. verdict.g2a_checks grades the stored numbers against
-the frozen G2a rules and the A06 solver checks. Running this file rewrites calibration_status.json.
+Free parameters are (Omega_m, P = h r_d), with Omega_r at h_fid (amendment A05). The MAP is the best of the Nelder-Mead
+starts frozen in design_gate.json. The objective, its central-difference gradient and its Hessian are verdict.g2a_objective,
+central_gradient and central_hessian, and Cov = 2 H^-1. verdict.g2a_checks grades the stored numbers against the frozen G2a
+rules, the A06 solver checks and the objective replay, which recomputes chi2_min, the gradient, the Hessian, the Newton step,
+the double-step sigmas and each start's chi2 at the stored MAP and endpoints (board #3375). Running this file rewrites
+calibration_status.json.
 """
 
 import sys
@@ -20,48 +22,13 @@ sys.path.insert(0, str(HERE))
 import bao_model as bm  # noqa: E402
 import verdict as gate  # noqa: E402
 
-MEAN_PATH = HERE / "data" / "desi_gaussian_bao_ALL_GCcomb_mean.txt"
-COV_PATH = HERE / "data" / "desi_gaussian_bao_ALL_GCcomb_cov.txt"
-
-
-def _objective(rows, data, cov_inv, orr, omega_m_box):
-    lo, hi = omega_m_box
-
-    def objective(x):
-        om, p = float(x[0]), float(x[1])
-        if not (lo <= om <= hi) or not (p > 0.0):
-            return 1.0e30  # outside the frozen nuisance box, so never the MAP
-        return bm.chi2(bm.bao_vector(rows, om, p, orr), data, cov_inv)
-
-    return objective
-
-
-def _unit_steps(steps):
-    return np.array([steps[0], 0.0]), np.array([0.0, steps[1]])
-
-
-def _gradient(f, x, steps):
-    e1, e2 = _unit_steps(steps)
-    return np.array(
-        [(f(x + e1) - f(x - e1)) / (2.0 * steps[0]), (f(x + e2) - f(x - e2)) / (2.0 * steps[1])]
-    )
-
-
-def _hessian(f, x, steps):
-    e1, e2 = _unit_steps(steps)
-    f0 = f(x)
-    hxx = (f(x + e1) - 2.0 * f0 + f(x - e1)) / steps[0] ** 2
-    hpp = (f(x + e2) - 2.0 * f0 + f(x - e2)) / steps[1] ** 2
-    hxp = (f(x + e1 + e2) - f(x + e1 - e2) - f(x - e1 + e2) + f(x - e1 - e2)) / (4.0 * steps[0] * steps[1])
-    return np.array([[hxx, hxp], [hxp, hpp]])
-
 
 def fit_lcdm_bao_only(rows, data, cov_inv, orr, design):
     """Multi-start MAP, Hessian covariance and A06 solver quantities for one Omega_r value."""
     pre = design["calibration_targets"]["G2a"]["numerical_preconditions"]
     starts = [np.array(s, dtype=float) for s in pre["nelder_mead_starts"]]
     steps = (float(pre["hessian_steps"][0]), float(pre["hessian_steps"][1]))
-    objective = _objective(rows, data, cov_inv, orr, design["nuisance"]["omega_m_box"])
+    objective = gate.g2a_objective(rows, data, cov_inv, orr, design)
     runs = []
     for x0 in starts:
         simplex = np.array([x0, x0 + np.array([0.02, 0.0]), x0 + np.array([0.0, 2.0])])
@@ -81,14 +48,14 @@ def fit_lcdm_bao_only(rows, data, cov_inv, orr, design):
         )
     best = min(runs, key=lambda run: run["chi2"])
     x_hat = np.array(best["x"], dtype=float)
-    hess = _hessian(objective, x_hat, steps)
+    hess = gate.central_hessian(objective, x_hat, steps)
     if not np.all(np.linalg.eigvalsh(hess) > 0.0):
         raise RuntimeError("Hessian of chi2 is not positive definite at the MAP")
     cov = 2.0 * np.linalg.inv(hess)
     sigma = np.sqrt(np.diag(cov))
-    grad = _gradient(objective, x_hat, steps)
+    grad = gate.central_gradient(objective, x_hat, steps)
     newton = -np.linalg.solve(hess, grad)
-    hess_double = _hessian(objective, x_hat, (2.0 * steps[0], 2.0 * steps[1]))
+    hess_double = gate.central_hessian(objective, x_hat, (2.0 * steps[0], 2.0 * steps[1]))
     sigma_double = np.sqrt(np.diag(2.0 * np.linalg.inv(hess_double)))
     return {
         "omega_r": float(orr),
@@ -109,9 +76,7 @@ def fit_lcdm_bao_only(rows, data, cov_inv, orr, design):
 
 
 def build_record(design):
-    rows = gate.read_mean_rows(MEAN_PATH)
-    data = np.array([row[1] for row in rows], dtype=float)
-    cov_inv = bm.inverse_covariance(gate.read_covariance(COV_PATH))
+    rows, data, cov_inv, _ = gate.bao_replay_inputs(design)
     nr = design["neutrino_radiation"]
     h_fid = float(design["nuisance"]["h_fid_bao_only"])
 

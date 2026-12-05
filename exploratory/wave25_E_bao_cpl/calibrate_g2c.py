@@ -11,7 +11,7 @@ The field correlation_omega_m_p is the p-digit quotient of the stored sigmas (A1
 division of Cov_12 by the product of the two stored sigmas. It is not the correctly rounded correlation of Cov,
 c_12 / sqrt(c_11 c_22), and the two can differ in the last digit. For Cov = [[2, 1], [1, 3]] at p = 40 the quotient
 ends in ...986609, and the correctly rounded value ends in ...986610.
-The objective, its central-difference gradient and its Hessian are verdict.g2c_objective, g2c_gradient and g2c_hessian. The
+The objective, its central-difference gradient and its Hessian are verdict.g2c_objective, central_gradient and central_hessian. The
 judge replays the same functions at the stored MAP and endpoints (board #3335), so the record is checked against the frozen
 objective and not only against its own numbers.
 """
@@ -44,7 +44,7 @@ def fit_wcdm_bao_only(rows, data, cov_inv, orr, design):
     objective = gate.g2c_objective(rows, data, cov_inv, orr, design)
     runs = []
     for x0 in starts:
-        simplex = np.array([x0] + [x0 + gate.g2c_unit(i, simplex_steps[i]) for i in range(N_PARAMETERS)])
+        simplex = np.array([x0] + [x0 + gate.unit_step(N_PARAMETERS, i, simplex_steps[i]) for i in range(N_PARAMETERS)])
         res = minimize(
             objective,
             x0,
@@ -61,7 +61,7 @@ def fit_wcdm_bao_only(rows, data, cov_inv, orr, design):
         )
     best = min(runs, key=lambda run: run["chi2"])
     x_hat = np.array(best["x"], dtype=float)
-    hess = gate.g2c_hessian(objective, x_hat, steps)
+    hess = gate.central_hessian(objective, x_hat, steps)
     h_text = [[str(Decimal.from_float(float(v))) for v in row] for row in hess]
     h_exact = [[Fraction(Decimal(text)) for text in row] for row in h_text]
     factor = gate._exact_ldl(h_exact)
@@ -74,13 +74,13 @@ def fit_wcdm_bao_only(rows, data, cov_inv, orr, design):
     sigma_text = [str(gate.decimal_sqrt(cov_text[i][i], p)) for i in range(N_PARAMETERS)]
     rho = Fraction(Decimal(cov_text[0][1])) / (Fraction(Decimal(sigma_text[0])) * Fraction(Decimal(sigma_text[1])))
     rho_text = str(gate.round_fraction(rho, p))
-    grad = gate.g2c_gradient(objective, x_hat, steps)
+    grad = gate.central_gradient(objective, x_hat, steps)
     grad_exact = [Fraction(float(v)) for v in grad]
     newton = [
         float(-sum((inverse[i][j] * grad_exact[j] for j in range(N_PARAMETERS)), Fraction(0)))
         for i in range(N_PARAMETERS)
     ]
-    hess_double = gate.g2c_hessian(objective, x_hat, [2.0 * s for s in steps])
+    hess_double = gate.central_hessian(objective, x_hat, [2.0 * s for s in steps])
     sigma_double = np.sqrt(np.diag(2.0 * np.linalg.inv(hess_double)))
     diagnostics = gate.g2c_diagnostics(h_exact, k, p, inverse, np.linalg.eigvalsh(hess))
     fit = {
@@ -105,7 +105,7 @@ def fit_wcdm_bao_only(rows, data, cov_inv, orr, design):
 
 
 def build_record(design):
-    rows, data, cov_inv, orr = gate.g2c_replay_inputs(design)
+    rows, data, cov_inv, orr = gate.bao_replay_inputs(design)
     h_fid = float(design["nuisance"]["h_fid_bao_only"])
     fit, diagnostics = fit_wcdm_bao_only(rows, data, cov_inv, orr, design)
     fit["h_fid"] = h_fid

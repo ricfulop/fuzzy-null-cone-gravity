@@ -410,7 +410,8 @@ def _starts_like(pre, om, p):
 
 
 def _fit_like(om, p, s_om, s_p, starts=None, newton=(0.0, 0.0), double=None):
-    """A fit dict whose record guards all hold: Cov, correlation and Hessian agree with the sigmas."""
+    """A fit dict whose record guards all hold: Cov, correlation and Hessian agree with the sigmas. No objective stands behind
+    it, so its replay keys are False (board #3375); the rule keys are what a test of the rules reads."""
     d = _design()
     pre = d["calibration_targets"]["G2a"]["numerical_preconditions"]
     if starts is None:
@@ -432,30 +433,37 @@ def _fit_like(om, p, s_om, s_p, starts=None, newton=(0.0, 0.0), double=None):
         "correlation": 0.0,
         "cov": [[s_om * s_om, 0.0], [0.0, s_p * s_p]],
         "hessian": [[2.0 / (s_om * s_om), 0.0], [0.0, 2.0 / (s_p * s_p)]],
+        "gradient": [0.0, 0.0],
     }
 
 
 def test_g2a_judge_applies_the_frozen_rules_at_their_edges():
+    """Each frozen G2a rule at its edge, read from its own key. A synthetic fit has no objective behind it, so its replay keys
+    are False, and the edges are judged through the rule keys (board #3375)."""
     d = _design()
     spec = d["calibration_targets"]["G2a"]
     pre = spec["numerical_preconditions"]
     (om_t, om_sd), (p_t, p_sd) = spec["targets"]["Omega_m"], spec["targets"]["h_r_d_mpc"]
-    judge = gate.judge_g2a
-    assert judge(_fit_like(om_t + 0.49 * om_sd, p_t - 0.49 * p_sd, om_sd, p_sd), d) == "PASS"
-    assert judge(_fit_like(om_t + 0.51 * om_sd, p_t, om_sd, p_sd), d) == "FAIL"
-    assert judge(_fit_like(om_t, p_t + 0.51 * p_sd, om_sd, p_sd), d) == "FAIL"
-    assert judge(_fit_like(om_t, p_t, 0.84 * om_sd, p_sd), d) == "FAIL"
-    assert judge(_fit_like(om_t, p_t, 0.86 * om_sd, p_sd), d) == "PASS"
-    assert judge(_fit_like(om_t, p_t, 1.16 * om_sd, p_sd), d) == "FAIL"
-    assert judge(_fit_like(om_t, p_t, om_sd, 1.16 * p_sd), d) == "FAIL"
-    assert judge(_fit_like(float("nan"), p_t, om_sd, p_sd), d) == "FAIL"
+
+    def rules(fit):
+        return gate.g2a_checks(fit, d)
+
+    inside = rules(_fit_like(om_t + 0.49 * om_sd, p_t - 0.49 * p_sd, om_sd, p_sd))
+    assert inside["map_omega_m_within_tolerance"] is True and inside["map_h_r_d_within_tolerance"] is True
+    assert rules(_fit_like(om_t + 0.51 * om_sd, p_t, om_sd, p_sd))["map_omega_m_within_tolerance"] is False
+    assert rules(_fit_like(om_t, p_t + 0.51 * p_sd, om_sd, p_sd))["map_h_r_d_within_tolerance"] is False
+    assert rules(_fit_like(om_t, p_t, 0.84 * om_sd, p_sd))["sigma_omega_m_ratio_in_window"] is False
+    assert rules(_fit_like(om_t, p_t, 0.86 * om_sd, p_sd))["sigma_omega_m_ratio_in_window"] is True
+    assert rules(_fit_like(om_t, p_t, 1.16 * om_sd, p_sd))["sigma_omega_m_ratio_in_window"] is False
+    assert rules(_fit_like(om_t, p_t, om_sd, 1.16 * p_sd))["sigma_h_r_d_ratio_in_window"] is False
+    assert rules(_fit_like(float("nan"), p_t, om_sd, p_sd))["map_omega_m_within_tolerance"] is False
     off_map = _starts_like(pre, om_t + 0.5 * om_sd, p_t)
-    assert judge(_fit_like(om_t, p_t, om_sd, p_sd, starts=off_map), d) == "FAIL"
+    assert rules(_fit_like(om_t, p_t, om_sd, p_sd, starts=off_map))["starts_converged_and_agree"] is False
     unconverged = _starts_like(pre, om_t, p_t)
     unconverged[0]["success"] = False
-    assert judge(_fit_like(om_t, p_t, om_sd, p_sd, starts=unconverged), d) == "FAIL"
-    assert judge(_fit_like(om_t, p_t, om_sd, p_sd, newton=(0.01 * om_sd, 0.0)), d) == "FAIL"
-    assert judge(_fit_like(om_t, p_t, om_sd, p_sd, double=(1.001 * om_sd, p_sd)), d) == "FAIL"
+    assert rules(_fit_like(om_t, p_t, om_sd, p_sd, starts=unconverged))["starts_converged_and_agree"] is False
+    assert rules(_fit_like(om_t, p_t, om_sd, p_sd, newton=(0.01 * om_sd, 0.0)))["newton_step_small"] is False
+    assert rules(_fit_like(om_t, p_t, om_sd, p_sd, double=(1.001 * om_sd, p_sd)))["sigma_stable_at_double_step"] is False
 
 
 def test_g2a_record_is_strict_current_and_self_consistent():
@@ -526,6 +534,7 @@ EXPECTED_G2A_CHECKS = {
     "hessian_positive_definite",
     "sigma_and_correlation_match_cov",
     "cov_is_twice_inverse_hessian",
+    *gate.G2A_REPLAY_KEYS,
     "all",
 }
 
@@ -568,14 +577,22 @@ MUTATIONS = [
     ("Hessian steps [99, 99]", _setter(("steps",), [99, 99]), {"hessian_steps_are_the_frozen_steps"}),
     ("Omega_r 0.5", _setter(("omega_r",), 0.5), {"omega_r_is_the_frozen_h_fid_value"}),
     ("h_fid 0.70", _setter(("h_fid",), 0.70), {"omega_r_is_the_frozen_h_fid_value"}),
-    ("chi2_min -999", _setter(("chi2_min",), -999.0), {"chi2_min_is_finite_and_non_negative"}),
+    (
+        "chi2_min -999",
+        _setter(("chi2_min",), -999.0),
+        {"chi2_min_is_finite_and_non_negative", "chi2_min_is_the_objective_at_map"},
+    ),
     (
         "cov 1e9 diagonal",
         _setter(("cov",), [[1e9, 0.0], [0.0, 1e9]]),
         {"sigma_and_correlation_match_cov", "cov_is_twice_inverse_hessian"},
     ),
     ("correlation +0.924", _setter(("correlation",), 0.924), {"sigma_and_correlation_match_cov"}),
-    ("Hessian doubled", _double_hessian, {"cov_is_twice_inverse_hessian"}),
+    (
+        "Hessian doubled",
+        _double_hessian,
+        {"cov_is_twice_inverse_hessian", "hessian_is_the_objective_hessian_at_map"},
+    ),
     (
         "sigma_omega_m halved alone",
         _halve_sigma_omega_m,
@@ -698,13 +715,92 @@ def test_an_indefinite_covariance_is_refused_though_the_consistency_guards_pass(
     assert gate.judge_g2a(fit, d) == "FAIL"
 
 
-def test_a_positive_definite_covariance_with_real_correlation_is_still_accepted():
+def test_a_positive_definite_covariance_with_real_correlation_passes_the_covariance_checks():
+    """The covariance guards accept a correlated positive-definite pair. The objective replay still refuses the record, because
+    this Hessian is not the frozen objective's at the stored MAP (board #3375)."""
     d = _design()
     fit = _correlated_fit(0.5)
     assert gate._hessian_is_symmetric_positive_definite(fit["hessian"]) is True
     assert gate._cov_is_twice_inverse_hessian_n(fit["cov"], fit["hessian"]) is True
-    assert gate.g2a_checks(fit, d)["cov_is_twice_inverse_hessian"] is True
-    assert gate.judge_g2a(fit, d) == "PASS"
+    checks = gate.g2a_checks(fit, d)
+    assert checks["cov_is_twice_inverse_hessian"] is True
+    assert checks["hessian_is_the_objective_hessian_at_map"] is False
+    assert gate.judge_g2a(fit, d) == "FAIL"
+
+
+def _ulp_up(*path):
+    """A mutation: the stored value at path, moved up by one binary64 unit in the last place."""
+
+    def mutate(fit):
+        value = fit
+        for key in path:
+            value = value[key]
+        _set_path(fit, path, math.nextafter(value, math.inf))
+
+    return mutate
+
+
+ULP_TAMPERS = [
+    ("chi2_min", _ulp_up("chi2_min"), "chi2_min_is_the_objective_at_map"),
+    ("gradient", _ulp_up("gradient", 0), "gradient_is_the_objective_gradient_at_map"),
+    ("hessian", _ulp_up("hessian", 0, 0), "hessian_is_the_objective_hessian_at_map"),
+    ("newton step", _ulp_up("newton_step", 0), "newton_step_is_the_objective_newton_step_at_map"),
+    ("double-step sigma", _ulp_up("sigma_at_double_step", 0), "sigma_at_double_step_is_the_objective_double_step_sigma"),
+    ("start chi2", _ulp_up("starts", 0, "chi2"), "starts_chi2_are_the_objective_at_their_endpoints"),
+]
+
+
+@pytest.mark.parametrize("label, mutate, key", ULP_TAMPERS, ids=[t[0] for t in ULP_TAMPERS])
+def test_a_one_ulp_change_to_a_replayed_quantity_is_refused_by_its_replay_key(label, mutate, key):
+    d = _design()
+    fit = _stored_fit()
+    mutate(fit)
+    checks = gate.g2a_checks(fit, d)
+    assert checks[key] is False, label
+    assert checks["all"] is False
+    assert gate.judge_g2a(fit, d) == "FAIL"
+
+
+def test_a_moved_map_with_its_own_chi2_is_refused_by_the_derivative_keys():
+    """A chi2 replay alone accepts a MAP moved within tolerance_sigma, when chi2_min is set to the objective there. The gradient,
+    the Hessian, the Newton step and the double-step sigmas still belong to the original MAP, so they refuse it (board #3375)."""
+    d = _design()
+    fit = _stored_fit()
+    fit["omega_m_map"] = fit["omega_m_map"] + 0.4 * fit["sigma_omega_m"]  # 0.4 fitted sigma; the target tolerance is 0.5 sigma
+    rows, data, cov_inv, orr = gate.bao_replay_inputs(d)
+    objective = gate.g2a_objective(rows, data, cov_inv, orr, d)
+    fit["chi2_min"] = float(objective(np.array([fit["omega_m_map"], fit["p_map_mpc"]])))
+    checks = gate.g2a_checks(fit, d)
+    assert checks["map_omega_m_within_tolerance"] is True
+    assert checks["chi2_min_is_the_objective_at_map"] is True
+    assert checks["gradient_is_the_objective_gradient_at_map"] is False
+    assert checks["newton_step_is_the_objective_newton_step_at_map"] is False
+    assert gate.judge_g2a(fit, d) == "FAIL"
+
+
+def test_a_map_outside_the_omega_m_box_fails_every_replay_key_without_raising():
+    d = _design()
+    fit = _stored_fit()
+    fit["omega_m_map"] = 0.99  # outside the Omega_m box [0.05, 0.95], where the objective is constant and has no replay
+    checks = gate.g2a_checks(fit, d)
+    assert all(checks[name] is False for name in gate.G2A_REPLAY_KEYS)
+    assert gate.judge_g2a(fit, d) == "FAIL"
+
+
+def test_a_forged_g2a_chi2_min_cannot_leave_the_g2c_window_graded(tmp_path, monkeypatch):
+    """Krypton, board #3375: a G2a chi2_min moved by -0.05, with its checks and grade regenerated, used to grade the G2c window
+    through the G2a reference. The objective replay now grades that G2a record FAIL, so the window waits for a PASS."""
+    d = _design()
+    record = gate.load_json_strict(gate.CALIBRATION_PATH)
+    record["fit"]["chi2_min"] = record["fit"]["chi2_min"] - 0.05
+    record["checks"] = gate.g2a_checks(record["fit"], d)
+    record["grade"] = gate.judge_g2a(record["fit"], d)
+    target = tmp_path / "calibration_status.json"
+    gate.dump_json_strict(record, target)
+    monkeypatch.setattr(gate, "CALIBRATION_PATH", target)
+    grade, evidence = gate.grade_g2c(d)
+    assert grade == "PENDING"
+    assert "G2a reference is FAIL" in evidence["reason"]
 
 
 def test_g2b_preconditions_are_frozen_inside_the_nuisance_box():
@@ -1647,7 +1743,7 @@ def test_a14_the_covariance_symmetry_guard_of_g2a_is_two_way_as_in_a11_and_a12(p
     assert gate._cov_matches_sigmas(record(c_po)) is False
 
 
-def test_a14_the_portable_one_ulp_g2a_fixture_of_board_2336_passes_and_is_not_exactly_symmetric():
+def test_a14_the_portable_one_ulp_g2a_fixture_of_board_2336_passes_the_covariance_rules_and_is_not_exactly_symmetric():
     # Board #2336 (krypton): the archived G2a Hessian with H[1][1] set from a hex literal, and a Cov pair one ulp apart,
     # stored as hex literals so the replay does not depend on the rounding of a linked LAPACK inverse. A12 and A14 grade it
     # PASS; A13 failed it on cov_is_twice_inverse_hessian alone.
@@ -1669,8 +1765,11 @@ def test_a14_the_portable_one_ulp_g2a_fixture_of_board_2336_passes_and_is_not_ex
     assert checks["cov_is_twice_inverse_hessian"] is True
     assert checks["hessian_exactly_symmetric"] is True
     assert checks["hessian_positive_definite"] is True
-    assert checks["all"] is True
-    assert gate.judge_g2a(fit, d) == "PASS"
+    # The fixture's H[1][1] is not the frozen objective's at the MAP, so the replay refuses it (board #3375). The covariance
+    # rules of A12 and A14 still pass, and the Hessian replay key is the only failure.
+    failing = {name for name, ok in checks.items() if name != "all" and ok is not True}
+    assert failing == {"hessian_is_the_objective_hessian_at_map"}, failing
+    assert gate.judge_g2a(fit, d) == "FAIL"
 
 
 # --- A15: exact-decimal G2c record, recorded before any G2c fit. G2a and G2b are unchanged. -----------------------------

@@ -369,11 +369,13 @@ def _cov_is_twice_inverse_hessian(fit):
 
 
 def g2a_checks(fit, design):
-    """Each frozen G2a rule, A06 solver check and record guard as a boolean, from the stored fit numbers only.
+    """Each frozen G2a rule, A06 solver check and record guard as a boolean, from the stored fit numbers and the frozen objective.
 
     The record guards (audit #1069) tie the record to the frozen starts, Hessian steps and h_fid, and check
-    that Cov agrees with its own sigmas, correlation and Hessian. A missing key raises. A bool, or a value of
-    the wrong shape, raises as a malformed record. A non-finite number fails every comparison it enters.
+    that Cov agrees with its own sigmas, correlation and Hessian. The replay keys (board #3375) recompute chi2_min, the
+    gradient, the Hessian, the Newton step, the double-step sigmas and each start's chi2 from the frozen objective at the
+    stored MAP and endpoints, and compare each exactly. A missing key raises. A bool, or a value of the wrong shape, raises
+    as a malformed record. A non-finite number fails every comparison it enters.
     """
     spec = design["calibration_targets"]["G2a"]
     pre = spec["numerical_preconditions"]
@@ -390,6 +392,8 @@ def g2a_checks(fit, design):
         raise ValueError("starts must be a list of Nelder-Mead runs")
     run_start = [_pair(run["start"], "start") for run in runs]
     run_x = [_pair(run["x"], "x") for run in runs]
+    run_chi2 = [_real(run["chi2"], "chi2") for run in runs]
+    grad = _pair(fit["gradient"], "gradient")
     frozen_starts = [_pair(start, "nelder_mead_starts") for start in pre["nelder_mead_starts"]]
     frozen_steps = _pair(pre["hessian_steps"], "hessian_steps")
     checks = {
@@ -417,8 +421,80 @@ def g2a_checks(fit, design):
         "sigma_and_correlation_match_cov": _cov_matches_sigmas(fit),
         "cov_is_twice_inverse_hessian": _cov_is_twice_inverse_hessian(fit),
     }
+    replay = _g2a_replay(design, (om, p), run_x, frozen_steps)
+    checks.update(
+        _g2a_replay_checks(
+            replay,
+            {
+                "chi2": chi2_min,
+                "gradient": np.array(grad),
+                "hessian": np.array(_matrix2(fit["hessian"], "hessian")),
+                "newton": np.array((newton_om, newton_p)),
+                "sigma_double": np.array((s2_om, s2_p)),
+                "start_chi2": run_chi2,
+            },
+        )
+    )
     checks["all"] = all(checks.values())
     return checks
+
+
+G2A_REPLAY_KEYS = (
+    "chi2_min_is_the_objective_at_map",
+    "gradient_is_the_objective_gradient_at_map",
+    "hessian_is_the_objective_hessian_at_map",
+    "newton_step_is_the_objective_newton_step_at_map",
+    "sigma_at_double_step_is_the_objective_double_step_sigma",
+    "starts_chi2_are_the_objective_at_their_endpoints",
+)
+
+
+def _g2a_replay(design, mapped, endpoints, steps):
+    """The G2a objective of g2a_objective, replayed at the stored MAP and endpoints with the producer's functions. Returns None
+    when the MAP is outside the Omega_m box or P <= 0: there the objective is the constant G2C_OUTSIDE, with no derivative."""
+    om, p = mapped
+    lo, hi = design["nuisance"]["omega_m_box"]
+    if not (lo <= om <= hi and p > 0.0):
+        return None
+    rows, data, cov_inv, orr = bao_replay_inputs(design)
+    objective = g2a_objective(rows, data, cov_inv, orr, design)
+    x = np.array(mapped, dtype=float)
+    with np.errstate(all="ignore"):
+        return {
+            "chi2": objective(x),
+            "gradient": central_gradient(objective, x, steps),
+            "hessian": central_hessian(objective, x, steps),
+            "hessian_double": central_hessian(objective, x, [2.0 * s for s in steps]),
+            "endpoints": [objective(np.array(point, dtype=float)) for point in endpoints],
+        }
+
+
+def _g2a_replay_checks(replay, stored):
+    """The G2a replay keys (board #3375). Each stored quantity is compared exactly, as binary64 values, with the same quantity
+    recomputed from the frozen objective. A replay of None, from a MAP outside the region, gives False for every key. A Hessian
+    that cannot be inverted gives False for the two keys that invert it, and a NaN never compares equal."""
+    if replay is None:
+        return {name: False for name in G2A_REPLAY_KEYS}
+    with np.errstate(all="ignore"):
+        try:
+            newton_ok = bool(np.array_equal(-np.linalg.solve(replay["hessian"], replay["gradient"]), stored["newton"]))
+            sigma_ok = bool(
+                np.array_equal(np.sqrt(np.diag(2.0 * np.linalg.inv(replay["hessian_double"]))), stored["sigma_double"])
+            )
+        except np.linalg.LinAlgError:
+            newton_ok = sigma_ok = False
+        return {
+            "chi2_min_is_the_objective_at_map": bool(replay["chi2"] == stored["chi2"]),
+            "gradient_is_the_objective_gradient_at_map": bool(np.array_equal(replay["gradient"], stored["gradient"])),
+            "hessian_is_the_objective_hessian_at_map": bool(np.array_equal(replay["hessian"], stored["hessian"])),
+            "newton_step_is_the_objective_newton_step_at_map": newton_ok,
+            "sigma_at_double_step_is_the_objective_double_step_sigma": sigma_ok,
+            "starts_chi2_are_the_objective_at_their_endpoints": bool(
+                len(stored["start_chi2"]) > 0
+                and len(replay["endpoints"]) == len(stored["start_chi2"])
+                and all(value == c for value, c in zip(replay["endpoints"], stored["start_chi2"]))
+            ),
+        }
 
 
 def judge_g2a(fit, design):
@@ -906,9 +982,9 @@ def _delta_chi2_in_window(delta, design):
     return bool(math.isfinite(delta) and lo <= delta <= hi)
 
 
-def g2c_replay_inputs(design):
-    """The frozen inputs of the A08 objective (A05): the DR2 rows, the inverse covariance, and Omega_r at the frozen h_fid. The
-    producer and the judge both read them here, so the replay uses the same numbers (board #3335)."""
+def bao_replay_inputs(design):
+    """The frozen inputs of the BAO objectives (A05): the DR2 rows, the inverse covariance, and Omega_r at the frozen h_fid. The
+    G2a and G2c producers and the judge all read them here, so each replay uses the same numbers (boards #3335, #3375)."""
     bm = _bao_model()
     rows = read_mean_rows(G2C_MEAN_PATH)
     data = np.array([row[1] for row in rows], dtype=float)
@@ -938,31 +1014,50 @@ def g2c_objective(rows, data, cov_inv, orr, design):
     return objective
 
 
-def g2c_unit(index, step):
-    e = np.zeros(G2C_N_PARAMETERS)
+def g2a_objective(rows, data, cov_inv, orr, design):
+    """The flat LCDM objective of calibrate_g2.py: the chi2 of the BAO-only prediction at x = (Omega_m, P), with Omega_r at the
+    frozen h_fid and the default w0 = -1, wa = 0. It is G2C_OUTSIDE outside the Omega_m box or for P <= 0. The producer and the
+    judge both call this function, so the replay evaluates the producer's objective (board #3375)."""
+    bm = _bao_model()
+    lo, hi = design["nuisance"]["omega_m_box"]
+
+    def objective(x):
+        om, p = float(x[0]), float(x[1])
+        if not (lo <= om <= hi) or not (p > 0.0):
+            return G2C_OUTSIDE
+        return bm.chi2(bm.bao_vector(rows, om, p, orr), data, cov_inv)
+
+    return objective
+
+
+def unit_step(n, index, step):
+    """The n-vector with step in position index and zero elsewhere."""
+    e = np.zeros(n)
     e[index] = step
     return e
 
 
-def g2c_gradient(f, x, steps):
-    """Central differences at the frozen steps, in the producer's order of operations."""
-    grad = np.empty(G2C_N_PARAMETERS)
-    for i in range(G2C_N_PARAMETERS):
-        e = g2c_unit(i, steps[i])
+def central_gradient(f, x, steps):
+    """Central differences at the frozen steps, in the producer's order of operations, for x of any length."""
+    n = len(x)
+    grad = np.empty(n)
+    for i in range(n):
+        e = unit_step(n, i, steps[i])
         grad[i] = (f(x + e) - f(x - e)) / (2.0 * steps[i])
     return grad
 
 
-def g2c_hessian(f, x, steps):
-    """Central second differences at the frozen steps, in the producer's order of operations."""
+def central_hessian(f, x, steps):
+    """Central second differences at the frozen steps, in the producer's order of operations, for x of any length."""
+    n = len(x)
     f0 = f(x)
-    hess = np.empty((G2C_N_PARAMETERS, G2C_N_PARAMETERS))
-    for i in range(G2C_N_PARAMETERS):
-        e = g2c_unit(i, steps[i])
+    hess = np.empty((n, n))
+    for i in range(n):
+        e = unit_step(n, i, steps[i])
         hess[i, i] = (f(x + e) - 2.0 * f0 + f(x - e)) / steps[i] ** 2
-    for i in range(G2C_N_PARAMETERS):
-        for j in range(i + 1, G2C_N_PARAMETERS):
-            ei, ej = g2c_unit(i, steps[i]), g2c_unit(j, steps[j])
+    for i in range(n):
+        for j in range(i + 1, n):
+            ei, ej = unit_step(n, i, steps[i]), unit_step(n, j, steps[j])
             value = (f(x + ei + ej) - f(x + ei - ej) - f(x - ei + ej) + f(x - ei - ej)) / (4.0 * steps[i] * steps[j])
             hess[i, j] = value
             hess[j, i] = value
@@ -979,13 +1074,13 @@ def _g2c_replay(design, mapped, endpoints, steps):
     Returns None when the MAP is outside the region, where the objective is the constant G2C_OUTSIDE and has no derivative."""
     if not _map_inside_prior_box(*mapped, design):
         return None
-    rows, data, cov_inv, orr = g2c_replay_inputs(design)
+    rows, data, cov_inv, orr = bao_replay_inputs(design)
     objective = g2c_objective(rows, data, cov_inv, orr, design)
     x = np.array(mapped, dtype=float)
     return {
         "chi2": objective(x),
-        "gradient": g2c_gradient(objective, x, steps),
-        "hessian": g2c_hessian(objective, x, steps),
+        "gradient": central_gradient(objective, x, steps),
+        "hessian": central_hessian(objective, x, steps),
         "endpoints": [objective(np.array(point, dtype=float)) for point in endpoints],
     }
 
