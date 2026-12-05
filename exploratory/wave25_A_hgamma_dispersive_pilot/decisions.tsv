@@ -6,3 +6,5 @@ D04	IR scheme: m_IR = H0 (Planck 2018) lower limit plus b<=b_max probe restricti
 D05	M = m_e, MP reduced, alpha(0)	Lightest charged state sets the photon EFT cutoff; HMRV convention 8 pi G = 1/MP^2
 D06	Hadrons boxed between perturbative quarks and charged pi/K sQED	Light-quark loops non-perturbative; suppressed by (m_e/m_pi)^4 so a box suffices
 D07	Paper PDF kept out of repo; only URL and sha256 recorded	Redistribution; provenance via hash
+D08	R_tail split as C_inf(b) (l=infinity Bessel limit) plus finite-l correction	Numerics show finite-l values exceed C_inf by O(l^-4) at the critical b; the l=infinity limit is binding
+D09	C_inf evaluated by Bessel/Struve recursion I_n=J1/b+(n-1)J0/b^2-(n-1)^2 I_{n-2}/b^2	Quadrature of oscillatory J0 too slow at b>300; closed form matches quadrature to 16 digits
