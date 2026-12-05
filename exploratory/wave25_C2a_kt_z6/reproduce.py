@@ -7,8 +7,10 @@ import hashlib
 import json
 import os
 import platform
+import re
 import resource
 import socket
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -22,7 +24,7 @@ SOURCE_PATH = HERE / "source_table_f1.json"
 RESULTS_PATH = HERE / "results.json"
 HANDOFF_PATH = HERE / "handoff.json"
 EXPECTED_SOURCE_SHA256 = "d16d6dd9daef822bf11cef510989a1c2852b57a4f7fdd5caa07a6cf80b8d42fa"
-EXPECTED_PLAN_SHA256 = "a55064d4941c4ee6ab876eaf1807b9d2a0fb1209248ec89eaa36e5a8bc29815e"
+EXPECTED_PLAN_SHA256 = "f38509f56a193983e9753b184adecc760e5592b057842a99982156f1e055bdd4"
 MIB = 1024 * 1024
 
 
@@ -142,9 +144,9 @@ def summarize_source(source: dict[str, Any]) -> dict[str, Any]:
 
 
 def validate_frozen_inputs(gate: dict[str, Any], plan: dict[str, Any], source_bytes: bytes) -> None:
-    if gate.get("design_gate_revision") != 3:
-        raise AuditError("design gate revision 3 is required")
-    if plan.get("frozen_gate_revision") != 3 or plan.get("experiment") != "wave25-C2a-G0-F1-table-v-chiral-index":
+    if gate.get("design_gate_revision") != 4:
+        raise AuditError("design gate revision 4 is required")
+    if plan.get("frozen_gate_revision") != 4 or plan.get("experiment") != "wave25-C2a-G0-F1-table-v-chiral-index":
         raise AuditError("run plan does not match the frozen G0 experiment")
     if sha256_bytes(source_bytes) != EXPECTED_SOURCE_SHA256:
         raise AuditError("source table bytes differ from the pre-registered SHA-256")
@@ -194,8 +196,21 @@ def validate_handoff(handoff: dict[str, Any], expected_summary: dict[str, Any]) 
         raise AuditError("handoff summary mismatch")
     if payload.get("broader_g0_status") != "OPEN":
         raise AuditError("broader G0 must remain OPEN")
-    if not isinstance(payload.get("runtime_guard"), dict):
+    runtime_guard = payload.get("runtime_guard")
+    if not isinstance(runtime_guard, dict):
         raise AuditError("handoff must carry the in-process runtime guard record")
+    if runtime_guard.get("backend") != "local" or runtime_guard.get("platform") != "Darwin arm64":
+        raise AuditError("handoff runtime guard must record the approved local platform")
+    threads = runtime_guard.get("threads")
+    max_threads = runtime_guard.get("max_threads_per_run")
+    if not _is_int(threads) or not _is_int(max_threads) or threads < 1 or max_threads != 2 or threads > max_threads:
+        raise AuditError("handoff runtime guard must record the frozen two-thread cap")
+    for field, floor in (("cpu_idle_pct", 15.0), ("memory_free_pct", 25.0)):
+        value = runtime_guard.get(field)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or value < floor or value > 100.0:
+            raise AuditError(f"handoff runtime guard violates the {field} floor")
+    if runtime_guard.get("cpu_idle_min_pct") != 15.0 or runtime_guard.get("memory_free_min_pct") != 25.0:
+        raise AuditError("handoff runtime guard thresholds differ from the frozen local gate")
     if not _is_int(payload.get("peak_rss_bytes")) or payload["peak_rss_bytes"] <= 0:
         raise AuditError("handoff must carry a positive measured peak RSS")
     if not isinstance(payload.get("elapsed_seconds"), (int, float)) or payload["elapsed_seconds"] < 0:
@@ -225,31 +240,51 @@ def make_handoff(summary: dict[str, Any], gate_hash: str, plan_hash: str, source
     return {"payload": payload, "payload_sha256": _payload_digest(payload)}
 
 
-def _read_mem_available_bytes() -> int:
+def _run_telemetry_command(command: list[str]) -> str:
     try:
-        for line in Path("/proc/meminfo").read_text(encoding="ascii").splitlines():
-            if line.startswith("MemAvailable:"):
-                return int(line.split()[1]) * 1024
-    except (OSError, ValueError, IndexError) as exc:
-        raise PreflightBlocked(f"cannot read in-process MemAvailable: {exc}") from exc
-    raise PreflightBlocked("MemAvailable is absent from /proc/meminfo")
+        result = subprocess.run(command, capture_output=True, text=True, check=True, timeout=10)
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise PreflightBlocked(f"telemetry command failed ({' '.join(command)}): {exc}") from exc
+    return result.stdout + "\n" + result.stderr
 
 
-def _read_loadavg_1m() -> float:
-    try:
-        return float(Path("/proc/loadavg").read_text(encoding="ascii").split()[0])
-    except (OSError, ValueError, IndexError) as exc:
-        raise PreflightBlocked(f"cannot read load average: {exc}") from exc
+def parse_cpu_idle_pct(output: str) -> float:
+    for line in output.splitlines():
+        if line.strip().startswith("CPU usage:"):
+            match = re.search(r"([0-9]+(?:\.[0-9]+)?)%\s*idle\b", line)
+            if match is None:
+                break
+            value = float(match.group(1))
+            if 0.0 <= value <= 100.0:
+                return value
+            break
+    raise PreflightBlocked("top output has no valid CPU idle percentage")
+
+
+def parse_memory_free_pct(output: str) -> float:
+    for line in output.splitlines():
+        match = re.search(r"System-wide memory free percentage:\s*([0-9]+(?:\.[0-9]+)?)%", line)
+        if match is not None:
+            value = float(match.group(1))
+            if 0.0 <= value <= 100.0:
+                return value
+            break
+    raise PreflightBlocked("memory_pressure output has no valid system-wide free percentage")
 
 
 def _peak_rss_bytes() -> int:
-    try:
-        for line in Path("/proc/self/status").read_text(encoding="ascii").splitlines():
-            if line.startswith("VmHWM:"):
-                return int(line.split()[1]) * 1024
-    except (OSError, ValueError, IndexError):
-        pass
-    return int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024)
+    if platform.system() == "Linux":
+        try:
+            for line in Path("/proc/self/status").read_text(encoding="ascii").splitlines():
+                if line.startswith("VmHWM:"):
+                    return int(line.split()[1]) * 1024
+        except (OSError, ValueError, IndexError):
+            pass
+        return int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024)
+    if platform.system() == "Darwin":
+        # macOS reports ru_maxrss in bytes; Linux reports KiB.
+        return int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+    raise PreflightBlocked(f"peak RSS units are not defined for {platform.system()}")
 
 
 def runtime_preflight(plan: dict[str, Any]) -> dict[str, Any]:
@@ -259,26 +294,41 @@ def runtime_preflight(plan: dict[str, Any]) -> dict[str, Any]:
     system = platform.system()
     machine = platform.machine().lower()
     hostname = socket.gethostname()
-    if system != "Linux" or machine not in {"aarch64", "arm64"} or hostname != run.get("expected_host_identity"):
-        raise PreflightBlocked(f"wrong runner identity/platform: {hostname} {system}/{machine}")
-    load_1m = _read_loadavg_1m()
-    if load_1m > float(run["loadavg_1m_max"]):
-        raise PreflightBlocked(f"load average {load_1m:.2f} exceeds {run['loadavg_1m_max']}")
-    mem_available = _read_mem_available_bytes()
-    estimated_peak = int(run["estimated_peak_rss_mib"]) * MIB
-    minimum_available = int(run["minimum_mem_available_multiple"]) * estimated_peak
-    if mem_available < minimum_available:
-        raise PreflightBlocked(
-            f"MemAvailable {mem_available / MIB:.1f} MiB is below {minimum_available / MIB:.1f} MiB guard"
-        )
+    if run.get("backend") != "local":
+        raise PreflightBlocked("revision-4 preflight requires an explicit local backend")
+    if system != "Darwin" or machine not in {"arm64", "aarch64"}:
+        raise PreflightBlocked(f"wrong local runner platform: {hostname} {system}/{machine}")
+    threads = run.get("threads")
+    max_threads = run.get("max_threads_per_run")
+    if not _is_int(threads) or not _is_int(max_threads) or threads < 1 or max_threads != 2 or threads > max_threads:
+        raise PreflightBlocked("thread policy must be a positive integer capped at two per run")
+    cpu_floor = run.get("cpu_idle_min_pct")
+    memory_floor = run.get("memory_free_min_pct")
+    if (
+        isinstance(cpu_floor, bool) or not isinstance(cpu_floor, (int, float)) or cpu_floor != 15.0
+        or isinstance(memory_floor, bool) or not isinstance(memory_floor, (int, float)) or memory_floor != 25.0
+    ):
+        raise PreflightBlocked("local telemetry thresholds differ from the frozen 15% CPU / 25% memory gate")
+    cpu_command = run.get("cpu_telemetry_command")
+    memory_command = run.get("memory_telemetry_command")
+    if cpu_command != ["top", "-l", "1", "-n", "0"] or memory_command != ["memory_pressure"]:
+        raise PreflightBlocked("local telemetry commands differ from the frozen gate")
+    cpu_idle_pct = parse_cpu_idle_pct(_run_telemetry_command(cpu_command))
+    if cpu_idle_pct < float(cpu_floor):
+        raise PreflightBlocked(f"CPU idle {cpu_idle_pct:.2f}% is below {cpu_floor:.2f}% guard")
+    memory_free_pct = parse_memory_free_pct(_run_telemetry_command(memory_command))
+    if memory_free_pct < float(memory_floor):
+        raise PreflightBlocked(f"system-wide free memory {memory_free_pct:.2f}% is below {memory_floor:.2f}% guard")
     return {
         "hostname": hostname,
         "platform": f"{system} {machine}",
-        "threads": 1,
-        "loadavg_1m": load_1m,
-        "loadavg_1m_max": float(run["loadavg_1m_max"]),
-        "mem_available_mib_start": round(mem_available / MIB, 3),
-        "minimum_mem_available_mib": round(minimum_available / MIB, 3),
+        "backend": "local",
+        "threads": threads,
+        "max_threads_per_run": max_threads,
+        "cpu_idle_pct": cpu_idle_pct,
+        "cpu_idle_min_pct": float(cpu_floor),
+        "memory_free_pct": memory_free_pct,
+        "memory_free_min_pct": float(memory_floor),
         "estimated_peak_rss_mib": int(run["estimated_peak_rss_mib"]),
     }
 
@@ -293,15 +343,15 @@ def _orx_report(phase: str, step: int, of: int, unit: str, measures: dict[str, A
 def run_audit() -> dict[str, Any]:
     started = time.monotonic()
     plan = load_json(PLAN_PATH)
-    preflight = runtime_preflight(plan)
-    _orx_report("guard", 1, 1, "preflight_checks", {
-        "loadavg_1m": preflight["loadavg_1m"],
-        "mem_available_mib": preflight["mem_available_mib_start"],
-        "peak_rss_mib": 0.0,
-    })
     gate = load_json(GATE_PATH)
     source_bytes = SOURCE_PATH.read_bytes()
     validate_frozen_inputs(gate, plan, source_bytes)
+    preflight = runtime_preflight(plan)
+    _orx_report("guard", 1, 1, "preflight_checks", {
+        "cpu_idle_pct": preflight["cpu_idle_pct"],
+        "memory_free_pct": preflight["memory_free_pct"],
+        "peak_rss_mib": 0.0,
+    })
     source = json.loads(source_bytes.decode("utf-8"), object_pairs_hook=_unique_object)
     if not isinstance(source, dict):
         raise AuditError("source table must be a JSON object")
@@ -336,6 +386,8 @@ def run_audit() -> dict[str, Any]:
     validate_handoff(handoff, core_summary)
     _orx_report("export", 1, 1, "handoff", {
         "partial_g0_pass": 1,
+        "cpu_idle_pct": preflight["cpu_idle_pct"],
+        "memory_free_pct": preflight["memory_free_pct"],
         "net_10_families": summary["net_10_families"],
         "net_bar5_families": summary["net_bar5_families"],
         "vectorlike_5_pairs": summary["vectorlike_5_pairs"],

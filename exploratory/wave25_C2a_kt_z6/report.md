@@ -14,8 +14,8 @@ The table gives 6 left-handed \(10\)'s and 3 \(\overline{10}\)'s; its five-dimen
 
 This is a bounded source-table arithmetic check, not a new spectrum derivation. A pass advances only this slice of G0. The complete spectrum, U(1) Green–Schwarz/Stueckelberg mass map, exact matter parity, symmetry-breaking VEVs, and C1 modulus stabilization remain OPEN. No dimension-five proton-safety claim follows.
 
-The tracked run uses one CPU thread on Spark host `spark-0808` and backs off unless its in-process 1-minute load is at most 24 and `MemAvailable` is at least twice the frozen 64 MiB estimated peak RSS. Peak RSS is included in the strict-JSON handoff. No GPU or cloud spend is used.
+Gate amendment 03 routes the tracked run explicitly to `--backend local` while Spark SSH is paused. The runner caps itself at one CPU thread (hard limit two) and checks Darwin arm64, CPU idle of at least 15% from `top -l 1 -n 0`, and system-wide free memory of at least 25% from `memory_pressure` before the audit. The live swarm slot count and B1 v2/B5 priority must be checked immediately before submission. It records both telemetry values and peak RSS in the strict-JSON handoff; raw macOS load average is not an admission metric. No run has been launched under revision 4; no GPU or cloud spend is used.
 
 ## Run status
 
-Gate revision 3 is frozen. The required local preflight suite reports 14 passed, 0 failed, 0 skipped, and 0 warnings, including live mutations and handoff tamper checks. The source data, run plan, runner, and suite are committed before the tracked run. Awaiting its result; this report does not treat the frozen expected values as a measured run outcome.
+Gate revision 4 is frozen at commit `4910453`; the local preflight implementation now passes 32 tests with 0 failures, skips, or warnings, including guard mutations and handoff-tamper checks. No tracked run has been launched. Submission remains behind the Director's B1 v2/B5 priority and requires a fresh `swarm_who` slot check plus CPU-idle and memory-pressure thresholds. The frozen expected integers are not a measured run outcome.
