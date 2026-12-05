@@ -36,7 +36,7 @@
   "stages": {
     "S0_calibration": "Rebuild aule/AdS, orome/AdS, manwe/AdS from pinned MMNS data; verify Hodge (h11,h21), published O7/O3 counts, strict-ready P2 counts (300, 312, 37), and published r >= 2 negative control.",
     "S1_frst_and_adjacency_screen": "For all 649 strict-ready P2 triangles across aule, orome, manwe: lift using exact integer/rational height vector h(p) forcing the P2 star (a,b,s),(b,c,s),(c,a,s), certify every 4-cone of the resulting FRST by exact hyperplane inequality, verify 2-face P2 topology, check 2-cone disjointness against published rigid condensers and O7 divisors.",
-    "S2_exact_ring_contraction_fw": "Run full exact rational intersection Ring, S^3=9, c2.S=3, r=1, exact disjoint-condenser rank d_pub == h11-1, exact ambient-nef contraction_cert + isolation (killed_surfaces == [] and forced_surfaces_exact == []), O7 intersection check, and Z/2 Freed-Witten B-field linear system over GF(2) on all S1 full-disjoint candidates plus at least 15 deterministic sample chambers (5 per polytope) to characterize failure mechanisms."
+    "S2_exact_ring_contraction_fw": "Run full exact rational intersection Ring, S^3=9, c2.S=-6 (chi_top=3, chi_O=1), r=1, exact disjoint-condenser rank d_pub == h11-1, exact ambient-nef contraction_cert + isolation (killed_surfaces == [] and forced_surfaces_exact == []), O7 intersection check, and Z/2 Freed-Witten B-field linear system over GF(2) on all S1 full-disjoint candidates plus at least 15 deterministic sample chambers (5 per polytope) to characterize failure mechanisms."
   },
   "compute_limits": {
     "backend": "local CPU or ssh spark-0808, 1 heavy job, <= 2 threads",
