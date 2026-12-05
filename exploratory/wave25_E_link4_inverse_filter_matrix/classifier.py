@@ -1,19 +1,18 @@
-"""Frozen multi-corridor fail-closed Active Inverse Filter classifier (Wave 25 E-Matrix, AMD-08).
+"""Frozen multi-corridor fail-closed Active Inverse Filter classifier (Wave 25 E-Matrix, AMD-09).
 
 Reconciles all seven audited Wave 25 Link 4 corridors into one deterministic,
 pure-Python evaluator feeding backward as a Day-0 triage filter for Link 3
 compactification candidates (B1/B1b/B2/B5, C1, C2a, C2b, C3), enforcing exact parity
-with audited corridor gates including 7887dd4 (E-Axiverse-fa: exact-Decimal ULA Table 2
-matcher #1442/#1469 + evaluation_method metadata #2692, 64-digit outward directed-rounding
-3-region BHSR enclosure + direct-mass exact-Decimal 3-region guard #1522/#1539/#1555/
-#1575/#1586/#1727/#1755/#1771/#1782/#1794, and exact-Fraction QCD DFSZ/KSVZ with strict
-local_dm_fraction == 1 #1696/#1697/#1706/#1711), 86c0d34/6dd9851 (E-short-range-gravity
-v4/v4.1 with shared Mapping validator & type-tagged canonical signature #2665/#2678/#2694/
-#2709/#2723), E-cosmo design_gate_v2_8.json (2e34d2bf: exact Rule 1 3*x, Rule E x=0
-floors, closed-box point test, FAIL_OSC empty paired box, unclipped UNRESOLVED_INTERVAL +
-symbolic Rule B edge references #2728), E1a/E1b exact Fraction rational support +
-classify_proton_dim5_json + dumps_strict_json_decimal (#1699/#1757/#1791), and B2/B1b
-provenance integrity (#2148/#2156/#2530/#2539/#2599/#2652/#2665/#2749).
+with audited corridor gates including 7887dd4/036e2c03 (E-Axiverse-fa: exact-Fraction
+direct BHSR exact_rational_direct_bhsr_v1 eliminating binary64 boundaries/tie-windows/
+quench brackets #3175/#3248/#3267/#3999/#4094/#4602/#4852, 64-digit outward 3-region
+log-space BHSR enclosure + direct-mass precedence, exact-Decimal ULA Table 2 + metadata,
+and exact-Fraction QCD DFSZ/KSVZ with strict local_dm_fraction == 1), 86c0d34/6dd9851
+(E-short-range-gravity v4/v4.1 with shared Mapping validator & tagged-null canonical
+signature #2665/#2678/#2694/#2709/#2723/#3102), E-cosmo v2.8/v2.9 (2e34d2bf/445f7f7e:
+lossless exact-Decimal sum_eV_exact/lightest_eV_exact echoes with safe None on float
+overflow/underflow #3009/#3027/#3059 + exact Rule 1/Rule E/Rule B), E1a/E1b exact
+Fraction rational support + strict JSON entrypoints, and E-Schema 4986069a (v3.3.18).
 """
 
 from __future__ import annotations
@@ -1128,6 +1127,231 @@ def _ln_bhsr_mass_hi_dec60(tau_lo_d: Decimal, lam_hi_d: Decimal) -> Decimal:
     return _ln_bhsr_mass_enclosure_64(tau_lo_d, tau_lo_d, lam_hi_d, lam_hi_d)[1]
 
 
+def _alpha_strict_lt_kerr_omega_exact(alpha: Fraction, spin: Fraction) -> bool:
+    """Exact square-root-free predicate for alpha < spin / (2 * (1 + sqrt(1 - spin^2)))."""
+    rhs = spin - 2 * alpha
+    return rhs > 0 and 4 * alpha * alpha * (1 - spin * spin) < rhs * rhs
+
+
+def _alpha_le_kerr_omega_exact(alpha: Fraction, spin: Fraction) -> bool:
+    """Exact square-root-free predicate for alpha <= spin / (2 * (1 + sqrt(1 - spin^2)))."""
+    rhs = spin - 2 * alpha
+    return rhs > 0 and 4 * alpha * alpha * (1 - spin * spin) <= rhs * rhs
+
+
+def _efold_corner_exceeds_exact(
+    alpha: Fraction,
+    spin: Fraction,
+    amplitude: Fraction,
+    requirement: Fraction,
+) -> bool:
+    """Exact square-root-free predicate for Gamma_211 * t_eff > requirement."""
+    if not (alpha > 0 and 0 < spin < 1 and amplitude > 0 and requirement >= 0):
+        return False
+    b = amplitude * (spin - 2 * alpha) - requirement
+    k = 2 * amplitude * alpha
+    return b > 0 and b * b > k * k * (1 - spin * spin)
+
+
+def _evaluate_bhsr_boxes_exact_rational(
+    m_lo: Fraction,
+    m_hi: Fraction,
+    f_lo: Fraction,
+    f_hi: Fraction,
+    constants: Mapping[str, Any] = AXIVERSE_7887DD4_CONSTANTS,
+    rules: Mapping[str, Any] = AXIVERSE_7887DD4_BHSR_RULES,
+    catalog: Mapping[str, Mapping[str, Any]] = AXIVERSE_7887DD4_BH_CATALOG,
+) -> dict[str, Any]:
+    """Exact-Fraction direct BHSR box evaluator matching exact_rational_direct_bhsr_v1."""
+    if m_lo <= 0 or m_hi < m_lo or f_lo <= 0 or f_hi < f_lo:
+        raise ValueError(
+            f"BHSR m_a_eV and f_pert_GeV must be strictly positive intervals: "
+            f"m=[{m_lo}, {m_hi}], f=[{f_lo}, {f_hi}]"
+        )
+
+    def _q(val: Any, label: str) -> Fraction:
+        return _finite_exact_rational(val, label, allow_float=True)
+
+    e_sun = _q(constants["solar_gravitational_energy_eV"], "constants.solar_gravitational_energy_eV")
+    hbar = _q(constants["hbar_eV_s"], "constants.hbar_eV_s")
+    sec_yr = _q(constants["sec_per_julian_year"], "constants.sec_per_julian_year")
+    t_sal = _q(constants["salpeter_timescale_yr"], "constants.salpeter_timescale_yr")
+
+    alpha_m1_cap = _q(rules["m1_perturbative_alpha_max"], "rules.m1_perturbative_alpha_max")
+    alpha_ext_cap = _q(rules["extended_alpha_max"], "rules.extended_alpha_max")
+    efold_req = _q(rules["efold_requirement"], "rules.efold_requirement")
+    bin_pref = _q(rules["binary_disruption_prefactor"], "rules.binary_disruption_prefactor")
+    safety_hi = _q(rules["f_CD_safety_margin_factor"], "rules.f_CD_safety_margin_factor")
+    quench_lo = _q(rules["quenched_safety_factor_below_f_CD"], "rules.quenched_safety_factor_below_f_CD")
+    a_max_cap = _q(rules["a_max_physical_cap"], "rules.a_max_physical_cap")
+    f_ref = _q(rules["f_CD_reference_GeV"], "rules.f_CD_reference_GeV")
+    t_ref = _q(rules["f_CD_t_ref_yr"], "rules.f_CD_t_ref_yr")
+    mu_ref = _q(rules["f_CD_mu_ref_eV"], "rules.f_CD_mu_ref_eV")
+    alpha_ref = _q(rules["f_CD_alpha_ref"], "rules.f_CD_alpha_ref")
+    a_ref = _q(rules["f_CD_a_ref"], "rules.f_CD_a_ref")
+    ext_f_floor = _q(
+        rules["stellar_extended_f_pert_sensitivity_floor_GeV"],
+        "rules.stellar_extended_f_pert_sensitivity_floor_GeV",
+    )
+
+    conservative_bhs = sorted(
+        (k, v) for k, v in catalog.items() if isinstance(v, Mapping) and v.get("role") == "conservative_day0_screen"
+    )
+    excluding_bhs: list[str] = []
+    straddling_bhs: list[str] = []
+    extended_m_bhs: list[str] = []
+    all_quenched = True
+    f_lo_p4 = f_lo**4
+    f_hi_p4 = f_hi**4
+    safety_hi_p4 = safety_hi**4
+    quench_lo_p4 = quench_lo**4
+
+    for bh_name, bh in conservative_bhs:
+        m_c = _q(bh["mass_Msun"], f"{bh_name}.mass_Msun")
+        m_bh_lo = m_c - _q(bh["mass_err_minus"], f"{bh_name}.mass_err_minus")
+        m_bh_hi = m_c + _q(bh["mass_err_plus"], f"{bh_name}.mass_err_plus")
+        spin_raw = bh["spin_lower_2sigma"] if "spin_lower_2sigma" in bh else bh["spin_lower_3sigma"]
+        a_lo = _q(spin_raw, f"{bh_name}.spin_lower")
+        t_eff = min(_q(bh["age_low_yr"], f"{bh_name}.age_low_yr"), t_sal)
+        t_hi = min(_q(bh["age_high_yr"], f"{bh_name}.age_high_yr"), t_sal)
+        p_orb = _q(bh["P_orb_days"], f"{bh_name}.P_orb_days")
+        m_comp_hi = _q(bh["M_comp_Msun"], f"{bh_name}.M_comp_Msun") + _q(
+            bh.get("M_comp_err_plus", 0), f"{bh_name}.M_comp_err_plus"
+        )
+
+        alpha_box_lo = m_lo * m_bh_lo / e_sun
+        alpha_box_hi = m_hi * m_bh_hi / e_sun
+        bin_lo_p9 = (bin_pref**9) * (m_bh_lo**2) / (p_orb**2) / a_lo * (1 + m_comp_hi / m_bh_lo)
+        bin_hi_any_p9 = (bin_pref**9) * (m_bh_hi**2) / (p_orb**2) / a_max_cap
+
+        corner_ok: list[bool] = []
+        for m_ax in (m_lo, m_hi):
+            for m_bh in (m_bh_lo, m_bh_hi):
+                al = m_ax * m_bh / e_sun
+                amp = (al**8) * m_ax * t_eff * sec_yr / (24 * hbar)
+                corner_ok.append(_efold_corner_exceeds_exact(al, a_lo, amp, efold_req))
+
+        fcd_worst_p4 = (
+            (f_ref**4)
+            * ((t_ref / t_eff) ** 2)
+            * ((mu_ref / m_lo) ** 2)
+            * ((alpha_ref / alpha_box_lo) ** 10)
+            * ((a_ref / a_lo) ** 3)
+        )
+        fcd_best_p4 = (
+            (f_ref**4)
+            * ((t_ref / t_hi) ** 2)
+            * ((mu_ref / m_hi) ** 2)
+            * ((alpha_ref / alpha_box_hi) ** 10)
+            * ((a_ref / a_max_cap) ** 3)
+        )
+
+        if not (f_hi_p4 < quench_lo_p4 * fcd_best_p4):
+            all_quenched = False
+
+        in_full_m1 = (
+            alpha_box_hi <= alpha_m1_cap
+            and _alpha_strict_lt_kerr_omega_exact(alpha_box_hi, a_lo)
+            and (alpha_box_lo**9 >= bin_lo_p9)
+            and all(corner_ok)
+        )
+        if in_full_m1 and (f_lo_p4 > safety_hi_p4 * fcd_worst_p4):
+            excluding_bhs.append(bh_name)
+
+        mass_overlaps_m1 = (
+            (alpha_box_hi**9 >= bin_hi_any_p9)
+            and (alpha_box_lo <= alpha_m1_cap)
+            and _alpha_le_kerr_omega_exact(alpha_box_lo, a_lo)
+        )
+        if mass_overlaps_m1 and any(corner_ok) and (f_hi_p4 >= quench_lo_p4 * fcd_best_p4):
+            if bh_name not in excluding_bhs:
+                straddling_bhs.append(bh_name)
+
+        if alpha_box_lo > alpha_m1_cap and alpha_box_hi <= alpha_ext_cap and f_lo >= ext_f_floor:
+            extended_m_bhs.append(bh_name)
+
+    if excluding_bhs:
+        return {
+            "status": RAW_7887DD4_TO_SLOT["EXCLUDED_95"],
+            "raw_7887dd4_status": "EXCLUDED_95",
+            "reason": f"Conservative exact-rational m=1 BHSR exclusion by {excluding_bhs}.",
+            "excluding_bhs": excluding_bhs,
+            "sensitivity_followup_required": False,
+            "evaluation_method": "exact_rational_direct_bhsr_v1",
+        }
+
+    smbh_lo, smbh_hi = (_q(x, "rules.smbh_reference_band_eV") for x in rules["smbh_reference_band_eV"])
+    st_lo, st_hi = (_q(x, "rules.stellar_full_sensitivity_band_eV") for x in rules["stellar_full_sensitivity_band_eV"])
+    smbh_f_floor = _q(rules["smbh_f_pert_sensitivity_floor_GeV"], "rules.smbh_f_pert_sensitivity_floor_GeV")
+
+    disjoint_smbh = m_hi < smbh_lo or m_lo > smbh_hi
+    disjoint_stellar = m_hi < st_lo or m_lo > st_hi
+
+    if disjoint_smbh and disjoint_stellar:
+        return {
+            "status": RAW_7887DD4_TO_SLOT["WITHIN_SCREEN"],
+            "raw_7887dd4_status": "WITHIN_SCREEN",
+            "reason": "Mass interval lies outside both SMBH and stellar BHSR bands (exact rational).",
+            "sensitivity_followup_required": False,
+            "evaluation_method": "exact_rational_direct_bhsr_v1",
+        }
+
+    if disjoint_smbh and conservative_bhs and all_quenched:
+        return {
+            "status": RAW_7887DD4_TO_SLOT["WITHIN_SCREEN"],
+            "raw_7887dd4_status": "WITHIN_SCREEN",
+            "reason": "Deeply self-interaction quenched below 0.05 * f_CD_min across all BHs (exact rational).",
+            "sensitivity_followup_required": False,
+            "evaluation_method": "exact_rational_direct_bhsr_v1",
+        }
+
+    if disjoint_stellar and f_hi < smbh_f_floor:
+        return {
+            "status": RAW_7887DD4_TO_SLOT["WITHIN_SCREEN"],
+            "raw_7887dd4_status": "WITHIN_SCREEN",
+            "reason": "Below SMBH self-interaction threshold f_pert < 1e15 GeV and outside stellar band (exact rational).",
+            "sensitivity_followup_required": False,
+            "evaluation_method": "exact_rational_direct_bhsr_v1",
+        }
+
+    if straddling_bhs:
+        return {
+            "status": RAW_7887DD4_TO_SLOT["OPEN"],
+            "raw_7887dd4_status": "OPEN",
+            "reason": f"Interval overlaps or straddles conservative m=1 boundary for {straddling_bhs}.",
+            "straddling_bhs": straddling_bhs,
+            "sensitivity_followup_required": False,
+            "evaluation_method": "exact_rational_direct_bhsr_v1",
+        }
+
+    if m_lo >= smbh_lo and m_hi <= smbh_hi and f_lo >= smbh_f_floor:
+        return {
+            "status": RAW_7887DD4_TO_SLOT["FLAGGED_SENSITIVITY"],
+            "raw_7887dd4_status": "FLAGGED_SENSITIVITY",
+            "reason": "Lies in SMBH sensitivity band with exact f_pert >= 1e15 GeV (not a Day-0 exclusion).",
+            "sensitivity_followup_required": True,
+            "evaluation_method": "exact_rational_direct_bhsr_v1",
+        }
+
+    if extended_m_bhs:
+        return {
+            "status": RAW_7887DD4_TO_SLOT["FLAGGED_SENSITIVITY"],
+            "raw_7887dd4_status": "FLAGGED_SENSITIVITY",
+            "reason": f"Lies in extended m>=2 regime (0.15 < alpha <= 0.66) for {extended_m_bhs}.",
+            "extended_bhs": extended_m_bhs,
+            "sensitivity_followup_required": True,
+            "evaluation_method": "exact_rational_direct_bhsr_v1",
+        }
+
+    return {
+        "status": RAW_7887DD4_TO_SLOT["OPEN"],
+        "raw_7887dd4_status": "OPEN",
+        "reason": "Straddles sensitivity band boundary or intermediate quenching margin.",
+        "sensitivity_followup_required": False,
+        "evaluation_method": "exact_rational_direct_bhsr_v1",
+    }
+
+
 def _evaluate_bhsr_boxes(
     m_lo: float,
     m_hi: float,
@@ -1329,8 +1553,11 @@ def classify_axiverse_bhsr(
     *,
     tau_a: Any = None,
     instanton_prefactor_GeV: Any = None,
+    strict_decimal: bool = False,
 ) -> dict[str, Any]:
-    """BHSR & instanton f_a filter with 64-digit outward 3-region enclosure & strict direct precedence."""
+    """BHSR & instanton f_a filter with exact-Fraction direct evaluator & 64-digit outward 3-region log enclosure."""
+    if type(strict_decimal) is not bool:
+        raise TypeError(f"strict_decimal must be bool, got {type(strict_decimal).__name__}")
     if type(scope_verified) is not bool or scope_verified is not True:
         return {
             "status": "OPEN",
@@ -1339,57 +1566,93 @@ def classify_axiverse_bhsr(
             "sensitivity_followup_required": False,
         }
 
-    # Parse direct mass/f_pert bounds in exact Decimal FIRST so reversed/non-positive edges are never dropped (#1539, #1569).
-    m_bounds_d = _interval_lo_hi_decimal(m_a_lo_eV, m_a_hi_eV, name="m_a_eV")
-    f_bounds_d = _interval_lo_hi_decimal(f_pert_lo_GeV, f_pert_hi_GeV, name="f_pert_GeV")
+    allow_float = not strict_decimal
+    uses_fraction = any(isinstance(v, Fraction) for v in (m_a_lo_eV, m_a_hi_eV, f_pert_lo_GeV, f_pert_hi_GeV))
 
-    if m_bounds_d is not None and f_bounds_d is not None:
-        m_lo_d, m_hi_d = m_bounds_d
-        f_lo_d, f_hi_d = f_bounds_d
-        assert m_hi_d is not None and f_hi_d is not None
-        if m_lo_d <= Decimal(0) or f_lo_d <= Decimal(0):
-            raise ValueError(
-                f"BHSR m_a_eV and f_pert_GeV must be strictly positive: m=[{m_lo_d},{m_hi_d}], f=[{f_lo_d},{f_hi_d}]"
+    # Parse direct mass/f_pert bounds FIRST so reversed/non-positive edges are never dropped (#1539, #1569).
+    if uses_fraction:
+        m_bounds_q = _interval_lo_hi_rational(m_a_lo_eV, m_a_hi_eV, allow_float=allow_float, name="m_a_eV")
+        f_bounds_q = _interval_lo_hi_rational(f_pert_lo_GeV, f_pert_hi_GeV, allow_float=allow_float, name="f_pert_GeV")
+        if m_bounds_q is not None and f_bounds_q is not None:
+            m_lo_q, m_hi_q = m_bounds_q
+            f_lo_q, f_hi_q = f_bounds_q
+            assert m_hi_q is not None and f_hi_q is not None
+            if m_lo_q <= 0 or f_lo_q <= 0:
+                raise ValueError(
+                    f"BHSR m_a_eV and f_pert_GeV must be strictly positive: m=[{m_lo_q},{m_hi_q}], f=[{f_lo_q},{f_hi_q}]"
+                )
+            disjoint_region_q: str | None = None
+            if m_hi_q < Fraction(BHSR_SMBH_LO_D):
+                disjoint_region_q = "below_smbh_2p6e_21_eV"
+            elif m_lo_q > Fraction(BHSR_SMBH_HI_D) and m_hi_q < Fraction(BHSR_STELLAR_LO_D):
+                disjoint_region_q = "inter_band_gap_9p6e_17_to_1e_14_eV"
+            elif m_lo_q > Fraction(BHSR_STELLAR_HI_D):
+                disjoint_region_q = "above_stellar_1e_10_eV"
+            if disjoint_region_q is not None:
+                return {
+                    "status": RAW_7887DD4_TO_SLOT["WITHIN_SCREEN"],
+                    "raw_7887dd4_status": "WITHIN_SCREEN",
+                    "reason": (
+                        f"Exact rational mass interval certified wholly inside single disjoint region {disjoint_region_q} "
+                        "outside both SMBH and stellar BHSR bands."
+                    ),
+                    "sensitivity_followup_required": False,
+                    "exact_decimal_disjoint_certified": True,
+                    "disjoint_region": disjoint_region_q,
+                    "evaluation_method": "exact_rational_direct_bhsr_v1",
+                }
+            return _evaluate_bhsr_boxes_exact_rational(m_lo_q, m_hi_q, f_lo_q, f_hi_q)
+    else:
+        m_bounds_d = _interval_lo_hi_decimal(m_a_lo_eV, m_a_hi_eV, allow_float=allow_float, name="m_a_eV")
+        f_bounds_d = _interval_lo_hi_decimal(f_pert_lo_GeV, f_pert_hi_GeV, allow_float=allow_float, name="f_pert_GeV")
+
+        if m_bounds_d is not None and f_bounds_d is not None:
+            m_lo_d, m_hi_d = m_bounds_d
+            f_lo_d, f_hi_d = f_bounds_d
+            assert m_hi_d is not None and f_hi_d is not None
+            if m_lo_d <= Decimal(0) or f_lo_d <= Decimal(0):
+                raise ValueError(
+                    f"BHSR m_a_eV and f_pert_GeV must be strictly positive: m=[{m_lo_d},{m_hi_d}], f=[{f_lo_d},{f_hi_d}]"
+                )
+
+            # Single-region exact Decimal whole-box disjointness before rational conversion (#1522, #1555, #1575, #1586).
+            disjoint_region: str | None = None
+            if m_hi_d < BHSR_SMBH_LO_D:
+                disjoint_region = "below_smbh_2p6e_21_eV"
+            elif m_lo_d > BHSR_SMBH_HI_D and m_hi_d < BHSR_STELLAR_LO_D:
+                disjoint_region = "inter_band_gap_9p6e_17_to_1e_14_eV"
+            elif m_lo_d > BHSR_STELLAR_HI_D:
+                disjoint_region = "above_stellar_1e_10_eV"
+
+            if disjoint_region is not None:
+                return {
+                    "status": RAW_7887DD4_TO_SLOT["WITHIN_SCREEN"],
+                    "raw_7887dd4_status": "WITHIN_SCREEN",
+                    "reason": (
+                        f"Exact Decimal mass interval certified wholly inside single disjoint region {disjoint_region} "
+                        "outside both SMBH and stellar BHSR bands."
+                    ),
+                    "sensitivity_followup_required": False,
+                    "exact_decimal_disjoint_certified": True,
+                    "disjoint_region": disjoint_region,
+                    "evaluation_method": "exact_rational_direct_bhsr_v1",
+                }
+
+            if max(abs(x.adjusted()) for x in (m_lo_d, m_hi_d, f_lo_d, f_hi_d)) > 300:
+                return {
+                    "status": RAW_7887DD4_TO_SLOT["OPEN"],
+                    "raw_7887dd4_status": "OPEN",
+                    "reason": "Extreme exponent in direct BHSR evaluation outside exact rational exponent cap (fail-closed OPEN).",
+                    "sensitivity_followup_required": False,
+                    "evaluation_method": "exact_rational_direct_bhsr_v1",
+                }
+
+            return _evaluate_bhsr_boxes_exact_rational(
+                Fraction(m_lo_d),
+                Fraction(m_hi_d),
+                Fraction(f_lo_d),
+                Fraction(f_hi_d),
             )
-
-        # Single-region exact Decimal whole-box disjointness before binary64 conversion (#1522, #1555, #1575, #1586).
-        disjoint_region: str | None = None
-        if m_hi_d < BHSR_SMBH_LO_D:
-            disjoint_region = "below_smbh_2p6e_21_eV"
-        elif m_lo_d > BHSR_SMBH_HI_D and m_hi_d < BHSR_STELLAR_LO_D:
-            disjoint_region = "inter_band_gap_9p6e_17_to_1e_14_eV"
-        elif m_lo_d > BHSR_STELLAR_HI_D:
-            disjoint_region = "above_stellar_1e_10_eV"
-
-        if disjoint_region is not None:
-            return {
-                "status": RAW_7887DD4_TO_SLOT["WITHIN_SCREEN"],
-                "raw_7887dd4_status": "WITHIN_SCREEN",
-                "reason": (
-                    f"Exact Decimal mass interval certified wholly inside single disjoint region {disjoint_region} "
-                    "outside both SMBH and stellar BHSR bands."
-                ),
-                "sensitivity_followup_required": False,
-                "exact_decimal_disjoint_certified": True,
-                "disjoint_region": disjoint_region,
-            }
-
-        exact_disjoint_smbh = (m_hi_d < BHSR_SMBH_LO_D) or (m_lo_d > BHSR_SMBH_HI_D)
-        exact_disjoint_stellar = (m_hi_d < BHSR_STELLAR_LO_D) or (m_lo_d > BHSR_STELLAR_HI_D)
-        exact_in_smbh_band = (
-            m_lo_d >= BHSR_SMBH_LO_D and m_hi_d <= BHSR_SMBH_HI_D and f_lo_d >= BHSR_SMBH_F_FLOOR_D
-        )
-        m_lo, m_hi = float(m_lo_d), float(m_hi_d)
-        f_lo, f_hi = float(f_lo_d), float(f_hi_d)
-        return _evaluate_bhsr_boxes(
-            m_lo,
-            m_hi,
-            f_lo,
-            f_hi,
-            exact_disjoint_smbh=exact_disjoint_smbh,
-            exact_disjoint_stellar=exact_disjoint_stellar,
-            exact_in_smbh_band=exact_in_smbh_band,
-        )
 
     if tau_a is not None:
         if instanton_prefactor_GeV is None:
@@ -1399,9 +1662,9 @@ def classify_axiverse_bhsr(
                 "reason": "geometry_only_tau_a_missing_instanton_prefactor",
                 "sensitivity_followup_required": False,
             }
-        tau_d = _parse_scalar_or_interval_decimal(tau_a, "bhsr.tau_a", positive=True)
+        tau_d = _parse_scalar_or_interval_decimal(tau_a, "bhsr.tau_a", positive=True, allow_float=allow_float)
         lam_d = _parse_scalar_or_interval_decimal(
-            instanton_prefactor_GeV, "bhsr.instanton_prefactor_GeV", positive=True
+            instanton_prefactor_GeV, "bhsr.instanton_prefactor_GeV", positive=True, allow_float=allow_float
         )
         if tau_d[0] < INV_PI_LO_64:
             raise ValueError(f"tau_a must be >= 1/pi for stretched monotonic map, got {tau_d[0]}")
@@ -1667,6 +1930,34 @@ def classify_axiverse_ula(
     }
 
 
+def _parse_scalar_or_interval_rational_or_decimal(
+    val: Any,
+    name: str,
+    *,
+    positive: bool = True,
+    allow_float: bool = True,
+) -> tuple[Fraction | Decimal, Fraction | Decimal]:
+    if isinstance(val, Fraction) or (
+        isinstance(val, (list, tuple)) and any(isinstance(x, Fraction) for x in val)
+    ):
+        if isinstance(val, (list, tuple)):
+            if len(val) != 2:
+                raise ValueError(f"{name} interval must have length 2, got {len(val)}")
+            lo = _finite_exact_rational(val[0], f"{name}[0]", allow_float=allow_float)
+            hi = _finite_exact_rational(val[1], f"{name}[1]", allow_float=allow_float)
+        else:
+            lo = _finite_exact_rational(val, name, allow_float=allow_float)
+            hi = lo
+        if positive and lo <= 0:
+            raise ValueError(f"{name} must be strictly positive, got {lo}")
+        if not positive and lo < 0:
+            raise ValueError(f"{name} must be non-negative, got {lo}")
+        if lo > hi:
+            raise ValueError(f"{name} lower bound {lo} exceeds upper bound {hi}")
+        return (lo, hi)
+    return _parse_scalar_or_interval_decimal(val, name, positive=positive, allow_float=allow_float)
+
+
 def evaluate_axiverse_7887dd4_bundle(candidate: Mapping[str, Any]) -> dict[str, Any]:
     """Evaluate full 7887dd4 (BHSR + QCD cooling + ULA) bundle and reduce to both schemas."""
     bhsr_cfg = candidate.get("bhsr", {"applicable": False})
@@ -1684,12 +1975,12 @@ def evaluate_axiverse_7887dd4_bundle(candidate: Mapping[str, Any]) -> dict[str, 
         m_raw = bhsr_cfg.get("m_a_eV")
         f_raw = bhsr_cfg.get("f_pert_GeV")
         m_lo, m_hi = (
-            _parse_scalar_or_interval_decimal(m_raw, "bhsr.m_a_eV", positive=True)
+            _parse_scalar_or_interval_rational_or_decimal(m_raw, "bhsr.m_a_eV", positive=True)
             if m_raw is not None
             else (None, None)
         )
         f_lo, f_hi = (
-            _parse_scalar_or_interval_decimal(f_raw, "bhsr.f_pert_GeV", positive=True)
+            _parse_scalar_or_interval_rational_or_decimal(f_raw, "bhsr.f_pert_GeV", positive=True)
             if f_raw is not None
             else (None, None)
         )
@@ -1910,6 +2201,16 @@ def _ecosmo_symbolic_subregions(
     return crossings
 
 
+def _ecosmo_float_echo(val: Decimal | None) -> tuple[float | None, bool | None]:
+    """Return finite binary64 echo or (None, False) when Decimal underflows to 0.0 or overflows to inf."""
+    if val is None:
+        return (None, None)
+    f = float(val)
+    if not math.isfinite(f) or (val != Decimal(0) and f == 0.0):
+        return (None, False)
+    return (f, True)
+
+
 def evaluate_ecosmo_v2_point(
     ordering: Any,
     sum_eV: Any,
@@ -1917,7 +2218,7 @@ def evaluate_ecosmo_v2_point(
     cosmology: Any = "LCDM",
     lightest_eV: Any = None,
 ) -> dict[str, Any]:
-    """Exact E-cosmo v2.8 (2e34d2bf) scalar evaluator using Rule 1 3*x, closed 3-sigma box, & Rule E."""
+    """Exact E-cosmo v2.8/v2.9 scalar evaluator with lossless Decimal echo & safe float overflow/underflow."""
     if ordering not in ("NO", "IO"):
         raise ValueError(f"ordering must be 'NO' or 'IO', got {ordering!r}")
     if cosmology not in ("LCDM", "DE"):
@@ -1925,11 +2226,15 @@ def evaluate_ecosmo_v2_point(
     s_val = _finite_decimal(sum_eV, "sum_mnu_eV")
     if s_val < Decimal(0):
         raise ValueError(f"sum_mnu_eV must be non-negative, got {s_val}")
+    if s_val == Decimal(0) and s_val.is_signed():
+        s_val = Decimal(0)
     l_val: Decimal | None = None
     if lightest_eV is not None:
         l_val = _finite_decimal(lightest_eV, "lightest_eV")
         if l_val < Decimal(0):
             raise ValueError(f"lightest_eV must be non-negative, got {l_val}")
+        if l_val == Decimal(0) and l_val.is_signed():
+            l_val = Decimal(0)
         if Fraction(s_val) < 3 * Fraction(l_val):
             raise ValueError(f"sum_mnu_eV ({s_val}) cannot be below 3 * lightest_eV ({l_val})")
 
@@ -1959,15 +2264,23 @@ def evaluate_ecosmo_v2_point(
     else:
         disp = "SURVIVES_OSC_LCDM"
 
+    s_float, s_repr = _ecosmo_float_echo(s_val)
+    l_float, l_repr = _ecosmo_float_echo(l_val)
+
     return {
         "status": ECOSMO_V2_TO_SLOT[disp],
         "raw_ecosmo_v2_status": disp,
         "ordering": ordering,
         "cosmology": cosmology,
-        "sum_eV": float(s_val),
-        "lightest_eV": float(l_val) if l_val is not None else None,
+        "sum_eV": s_float,
+        "sum_eV_exact": str(s_val),
+        "sum_eV_float_representable": s_repr,
+        "lightest_eV": l_float,
+        "lightest_eV_exact": str(l_val) if l_val is not None else None,
+        "lightest_eV_float_representable": l_repr,
         "flags": flags,
         "exact_edge_policy": "strict_contact_unresolved_and_closed_box_per_ecosmo_v2_8",
+        "exact_echo_policy": "lossless_decimal_strings_with_null_on_float_overflow_or_underflow_per_amd09",
     }
 
 
@@ -2258,28 +2571,38 @@ def _tag_gravity_meta(val: Any) -> tuple[str, Any]:
     return (type(val).__name__, str(val))
 
 
+def _tag_gravity_endpoint(val: Any, name: str) -> tuple[str, Any]:
+    """Preserve explicit null endpoints alongside rational values in gravity signatures (#3102)."""
+    if val is None:
+        return ("null", None)
+    q = _finite_exact_rational(val, name)
+    return ("rat", (q.numerator, q.denominator))
+
+
 def canonical_short_range_gravity_signature(
     payload: Mapping[str, Any],
     *,
     allow_prematched_fixture_defaults: bool = False,
 ) -> tuple[Any, ...]:
-    """Validate gravity Mapping and return an alias/precision-safe, type-tagged signature (#2694/#2709/#2723)."""
+    """Validate gravity Mapping and return an alias/precision/null-safe, type-tagged signature (#2694/#2709/#2723/#3102)."""
     res = classify_short_range_gravity_mapping(
         payload, allow_prematched_fixture_defaults=allow_prematched_fixture_defaults
     )
     alpha = payload.get("alpha")
     if isinstance(alpha, list):
-        a0 = _finite_exact_rational(alpha[0], "alpha[0]")
-        a1 = _finite_exact_rational(alpha[1], "alpha[1]")
-        alpha_canon: Any = (("rat", (a0.numerator, a0.denominator)), ("rat", (a1.numerator, a1.denominator)))
+        alpha_canon: Any = (
+            _tag_gravity_endpoint(alpha[0], "alpha[0]"),
+            _tag_gravity_endpoint(alpha[1], "alpha[1]"),
+        )
     else:
         alpha_canon = ("none", None)
 
     lam = payload["range_um"] if "range_um" in payload else payload.get("lambda_um")
     if isinstance(lam, list):
-        l0 = _finite_exact_rational(lam[0], "range_um[0]")
-        l1 = _finite_exact_rational(lam[1], "range_um[1]")
-        lam_canon: Any = (("rat", (l0.numerator, l0.denominator)), ("rat", (l1.numerator, l1.denominator)))
+        lam_canon: Any = (
+            _tag_gravity_endpoint(lam[0], "range_um[0]"),
+            _tag_gravity_endpoint(lam[1], "range_um[1]"),
+        )
     else:
         lam_canon = ("none", None)
 

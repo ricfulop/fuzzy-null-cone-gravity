@@ -1,4 +1,4 @@
-"""Gate validation and reconciled multi-corridor adversarial tests (Wave 25 E-Matrix, AMD-08)."""
+"""Gate validation and reconciled multi-corridor adversarial tests (Wave 25 E-Matrix, AMD-09)."""
 
 from __future__ import annotations
 
@@ -79,7 +79,16 @@ def test_design_gate_schema_amd01_and_classifier_sha() -> None:
     assert amd07["prior_amd06_freeze"]["freeze_commit"] == "1cc8bc7158aee678df944f153c3df0b21b542bbf"
     amd08 = gate["amendment_history"]["AMD-08"]
     assert amd08["prior_amd07_freeze"]["freeze_commit"] == "e8927e35b80629b7fb5bd86c1c13a70ace5eeb42"
-    assert "c5d2a44" in gate["disjoint_scope_boundaries"]["e_schema_owned_by_swift_lumen"]
+    amd09 = gate["amendment_history"]["AMD-09"]
+    assert amd09["prior_amd08_freeze"]["freeze_commit"] == "d84efda90e1fc72621845edd8234569cda7f75aa"
+    pins = amd09["upstream_pins"]
+    assert pins["e_schema_v3318"]["commit"] == "4986069a1aeb6ec422316f3a780688db919adb35"
+    assert pins["e_schema_v3318"]["validate_py_sha256"] == "1e13706618dc1f4a68dec30b1d88a61da517c286f944d9f8f42284726256949f"
+    assert pins["e_schema_v3318"]["test_schema_py_sha256"] == "e3688f83e03a58fd35b41e4ba69b4c217d58916d38caf267fc9e82cad6b33a63"
+    assert pins["e_schema_v3318"]["schema_json_sha256"] == "5586f74cf5917dc7b2fa5b3f548096fc9e27e68c753910a5534f4eb206732cb8"
+    assert pins["e_cosmo_v29"]["design_gate_v2_9_sha256"] == "b0451d7e6d19b637c3ad623e7aff8e8bd3e7d59be6cafd5bc76bf18dcabbb730"
+    assert pins["b8b_d12_physical_only"]["synthetic_h4_excluded"] is True
+    assert "4986069a" in gate["disjoint_scope_boundaries"]["e_schema_owned_by_swift_lumen"]
 
     clf_bytes = (TRACK_DIR / "classifier.py").read_bytes()
     actual_sha = hashlib.sha256(clf_bytes).hexdigest()
@@ -89,7 +98,7 @@ def test_design_gate_schema_amd01_and_classifier_sha() -> None:
 
 def test_decisions_tsv_and_repo_hygiene() -> None:
     lines = (TRACK_DIR / "decisions.tsv").read_text(encoding="utf-8").splitlines()
-    assert len(lines) >= 27
+    assert len(lines) >= 42
     assert lines[0].split("\t") == [
         "id",
         "decision",
@@ -225,9 +234,14 @@ def test_bhsr_7887dd4_parity_qcd_ula_and_thermal_contacts() -> None:
     assert res_d["raw_7887dd4_status"] == "EXCLUDED_95"
     assert {"GRS_1915_105", "M33_X7"}.issubset(set(res_d["excluding_bhs"]))
 
-    # Exact f_lo == 2*f_CD boundary contact stays non-excluded (OPEN); strictly > excludes
+    # Exact 20-decimal bracket around 2*f_CD(m=2e-13, Cyg_X1_Cnsrv): lo -> OPEN, hi -> EXCLUDED; binary64 2.0*f_cd > exact
+    f_cyg_exact_lo = Decimal("1482398390891883.76907183316008400674")
+    f_cyg_exact_hi = Decimal("1482398390891883.76907183316008400675")
     f_cyg_boundary = 2.0 * clf.f_cd_spindown_cutoff_GeV(2.0e-13, 19.0, 0.85, 4800000.0)
-    assert clf.classify_axiverse_bhsr(2.0e-13, 2.0e-13, f_cyg_boundary, f_cyg_boundary, True)["status"] == "OPEN"
+    assert float(f_cyg_exact_lo) == float(f_cyg_exact_hi) < f_cyg_boundary
+    assert clf.classify_axiverse_bhsr(Decimal("2e-13"), Decimal("2e-13"), f_cyg_exact_lo, f_cyg_exact_lo, True)["status"] == "OPEN"
+    assert clf.classify_axiverse_bhsr(Decimal("2e-13"), Decimal("2e-13"), f_cyg_exact_hi, f_cyg_exact_hi, True)["status"] == "EXCLUDED"
+    assert clf.classify_axiverse_bhsr(2.0e-13, 2.0e-13, f_cyg_boundary, f_cyg_boundary, True)["status"] == "EXCLUDED"
     assert (
         clf.classify_axiverse_bhsr(
             2.0e-13, 2.0e-13, f_cyg_boundary * (1.0 + 1e-12), f_cyg_boundary * (1.0 + 1e-12), True
@@ -934,3 +948,141 @@ def test_amd08_gravity_mapping_signature_e1b_json_and_fraction() -> None:
     dec_obj = {"b": [Decimal("0.999999999999999999999"), Decimal("100.0000000000000000001")], "a": True}
     raw_dec = clf.dumps_strict_json_decimal(dec_obj)
     assert clf.loads_strict_json_decimal(raw_dec) == dec_obj
+
+
+def test_amd09_exact_rational_bhsr_edges_tie_window_and_voxel3248_brackets() -> None:
+    from fractions import Fraction
+
+    # Binary64 floor & window at 1e14 GeV (#3999, #4094) + Cyg_X1_Cnsrv quench edge at 6.5e-13 (#4106, #4192)
+    m_pt = Decimal("5e-12")
+    assert clf.classify_axiverse_bhsr(m_pt, m_pt, Decimal("99999999999999.99999999999999999999"), Decimal("99999999999999.99999999999999999999"), True)["raw_7887dd4_status"] == "OPEN"
+    assert clf.classify_axiverse_bhsr(m_pt, m_pt, Decimal("99999999999999.9922"), Decimal("99999999999999.9922"), True)["raw_7887dd4_status"] == "OPEN"
+    assert clf.classify_axiverse_bhsr(m_pt, m_pt, Decimal("100000000000000"), Decimal("100000000000000"), True)["raw_7887dd4_status"] == "FLAGGED_SENSITIVITY"
+
+    m_q = Decimal("6.5e-13")
+    q_cyg = Decimal("451886461784.481345479206084931764635811727")
+    q_below = Decimal("451886461784.481345479206084931754635811727")
+    q_above = Decimal("451886461784.481345479206084931774635811727")
+    assert clf.classify_axiverse_bhsr(m_q, m_q, q_below, q_below, True)["raw_7887dd4_status"] == "WITHIN_SCREEN"
+    assert clf.classify_axiverse_bhsr(m_q, m_q, q_cyg, q_cyg, True)["raw_7887dd4_status"] == "WITHIN_SCREEN"
+    assert clf.classify_axiverse_bhsr(m_q, m_q, q_above, q_above, True)["raw_7887dd4_status"] == "OPEN"
+
+    # Exclusion edge at 6.5e-13 eV (#3175)
+    x_below = Decimal("43183203011870.9882660889040716324122002739")
+    x_above = Decimal("43183203011870.9882660889040716324322002739")
+    r_x_lo = clf.classify_axiverse_bhsr(m_q, m_q, x_below, x_below, True)
+    r_x_hi = clf.classify_axiverse_bhsr(m_q, m_q, x_above, x_above, True)
+    assert r_x_lo["raw_7887dd4_status"] == "OPEN"
+    assert r_x_hi["raw_7887dd4_status"] == "EXCLUDED_95" and r_x_hi["excluding_bhs"] == ["Cyg_X1_Cnsrv"]
+
+    # SMBH floor & binary64 tie window [1e15 - 1/16, 1e15) (#3267, #4602, #4852) across all 3 SMBH masses
+    smbh_masses = (Decimal("2.6e-21"), Decimal("1e-18"), Decimal("9.6e-17"))
+    smbh_below = Decimal("999999999999999.99999999999999999999")
+    tie_below = Decimal("999999999999999.93749999999999999999")
+    tie_half = Decimal("999999999999999.9375")
+    tie_mid = Decimal("999999999999999.96875")
+    tie_above = Decimal("999999999999999.93750000000000000001")
+    for m_s in smbh_masses:
+        for f_ok in (smbh_below, tie_below, tie_half, tie_mid, tie_above):
+            r = clf.classify_axiverse_bhsr(m_s, m_s, f_ok, f_ok, True)
+            assert r["raw_7887dd4_status"] == "WITHIN_SCREEN"
+            assert r["evaluation_method"] == "exact_rational_direct_bhsr_v1"
+        assert clf.classify_axiverse_bhsr(m_s, m_s, tie_below, tie_half, True)["raw_7887dd4_status"] == "WITHIN_SCREEN"
+        assert clf.classify_axiverse_bhsr(m_s, m_s, tie_half, tie_above, True)["raw_7887dd4_status"] == "WITHIN_SCREEN"
+        assert clf.classify_axiverse_bhsr(m_s, m_s, tie_half, Decimal("1e15"), True)["raw_7887dd4_status"] == "OPEN"
+        r_frac = clf.classify_axiverse_bhsr(m_s, m_s, Fraction(10**15) - Fraction(1, 16), Fraction(10**15) - Fraction(1, 16), True, strict_decimal=True)
+        assert r_frac["raw_7887dd4_status"] == "WITHIN_SCREEN"
+
+    # All 19 #3248 exclusion, quench, and Salpeter-cap points from b9a2479d
+    pts_3248 = [
+        ("5e-13", "94873497017080.5612205973222453764315082", "OPEN", []),
+        ("5e-13", "94873497017080.5612205973222453764316024", "EXCLUDED_95", ["Cyg_X1_Cnsrv"]),
+        ("8e-13", "23162474857685.6838917473931263126052867", "OPEN", []),
+        ("8e-13", "23162474857685.6838917473931263126053808", "EXCLUDED_95", ["Cyg_X1_Cnsrv"]),
+        ("1e-12", "12777993063684.3060296440808835464952432", "OPEN", []),
+        ("1e-12", "12777993063684.3060296440808835464953374", "EXCLUDED_95", ["GRS_1915_105"]),
+        ("1e-12", "42214737069395.5922027158906130641849721", "EXCLUDED_95", ["GRS_1915_105"]),
+        ("1e-12", "42214737069395.5922027158906130641850662", "EXCLUDED_95", ["GRS_1915_105", "M33_X7"]),
+        ("1.2e-12", "7394671911854.3437671551394002005180641", "OPEN", []),
+        ("1.2e-12", "7394671911854.3437671551394002005181582", "EXCLUDED_95", ["GRS_1915_105"]),
+        ("1.2e-12", "66830210687399.3319031072496524562907441", "EXCLUDED_95", ["GRS_1915_105", "LMC_X1"]),
+        ("1.2e-12", "66830210687399.3319031072496524562908382", "EXCLUDED_95", ["GRO_J1655_40", "GRS_1915_105", "LMC_X1"]),
+        ("1.5e-12", "21552114008832.1920492258657505241387540", "OPEN", []),
+        ("1.5e-12", "21552114008832.1920492258657505241388481", "EXCLUDED_95", ["LMC_X1"]),
+        ("2e-12", "14435325508478.2556910711659249305587103", "OPEN", []),
+        ("2e-12", "14435325508478.2556910711659249305588044", "EXCLUDED_95", ["GRO_J1655_40"]),
+        ("1e-12", "124099319567.5631895022269710743857900", "WITHIN_SCREEN", []),
+        ("1e-12", "124099319567.5631895022269710743858842", "OPEN", []),
+        ("1e-12", "16286381644.1826667771962441190905455658", "WITHIN_SCREEN", []),
+    ]
+    for m_s, f_s, exp_raw, exp_bhs in pts_3248:
+        res = clf.classify_axiverse_bhsr(Decimal(m_s), Decimal(m_s), Decimal(f_s), Decimal(f_s), True, strict_decimal=True)
+        assert res["raw_7887dd4_status"] == exp_raw
+        assert sorted(res.get("excluding_bhs") or []) == sorted(exp_bhs)
+        assert res["evaluation_method"] == "exact_rational_direct_bhsr_v1"
+
+    with pytest.raises(TypeError, match="strict_decimal=True"):
+        clf.classify_axiverse_bhsr(1e-12, 1e-12, Decimal("1e16"), Decimal("1e16"), True, strict_decimal=True)
+
+
+def test_amd09_ecosmo_exact_decimal_echo_underflow_overflow_and_t33_named_roles() -> None:
+    edge = Decimal("0.101")
+    near = Decimal("1e-24")
+    below = clf.evaluate_ecosmo_v2_point("NO", edge - near)
+    above = clf.evaluate_ecosmo_v2_point("NO", edge + near)
+    assert below["raw_ecosmo_v2_status"] == "SURVIVES_OSC_LCDM"
+    assert above["raw_ecosmo_v2_status"] == "UNRESOLVED_CONVENTION"
+    assert below["sum_eV_exact"] != above["sum_eV_exact"]
+    assert below["sum_eV_float_representable"] is True
+
+    zero_pt = clf.evaluate_ecosmo_v2_point("NO", Decimal("0"))
+    assert zero_pt["sum_eV"] == 0.0 and zero_pt["sum_eV_float_representable"] is True and zero_pt["sum_eV_exact"] == "0"
+
+    tiny = clf.evaluate_ecosmo_v2_point("NO", Decimal("1e-400"), lightest_eV=Decimal("1e-401"))
+    assert tiny["sum_eV"] is None and tiny["sum_eV_float_representable"] is False and tiny["sum_eV_exact"] == "1E-400"
+    assert tiny["lightest_eV"] is None and tiny["lightest_eV_float_representable"] is False and tiny["lightest_eV_exact"] == "1E-401"
+    assert clf.dumps_strict_json(tiny)
+
+    huge = clf.evaluate_ecosmo_v2_point("NO", Decimal("1e401"), lightest_eV=Decimal("1e400"))
+    assert huge["sum_eV"] is None and huge["sum_eV_float_representable"] is False
+    assert huge["lightest_eV"] is None and huge["lightest_eV_float_representable"] is False
+    assert clf.dumps_strict_json(huge)
+
+    # All 3 T33 edges in both numeric (lo, hi) order and named (outside, inside) roles (@calcite #9249)
+    t33_specs = [
+        ("S_min(IO, 0.0225)", "IO", "min", "0.0225", "0.12995900992914688563471527454828623050804", "0.12995900992914688563471527454828623050805", ("FAIL_OSC", "SURVIVES_OSC_LCDM")),
+        ("S_max(NO, 0.022)", "NO", "max", "0.022", "0.10109455007006113415229860384593750575124", "0.10109455007006113415229860384593750575125", ("FAIL_OSC", "UNRESOLVED_CONVENTION")),
+        ("S_max(IO, 0.0225)", "IO", "max", "0.0225", "0.13238268015977133671650829569276814529922", "0.13238268015977133671650829569276814529923", ("FAIL_OSC", "SURVIVES_OSC_LCDM")),
+    ]
+    for _, ord_k, corner_k, ml_s, lo_s, hi_s, (exp_out, exp_in) in t33_specs:
+        ml_d, lo_d, hi_d = Decimal(ml_s), Decimal(lo_s), Decimal(hi_s)
+        assert clf.compare_sum_vs_splitting_corner_exact(ord_k, corner_k, lo_d, ml_d) == -1
+        assert clf.compare_sum_vs_splitting_corner_exact(ord_k, corner_k, hi_d, ml_d) == 1
+        lo_lbl = clf.evaluate_ecosmo_v2_point(ord_k, lo_d, lightest_eV=ml_d)["raw_ecosmo_v2_status"]
+        hi_lbl = clf.evaluate_ecosmo_v2_point(ord_k, hi_d, lightest_eV=ml_d)["raw_ecosmo_v2_status"]
+        outside_lbl, inside_lbl = (lo_lbl, hi_lbl) if corner_k == "min" else (hi_lbl, lo_lbl)
+        assert (outside_lbl, inside_lbl) == (exp_out, exp_in)
+
+
+def test_amd09_gravity_tagged_null_endpoint_signatures() -> None:
+    base = {
+        "model": "single_yukawa",
+        "matched_single_yukawa": True,
+        "construction": clf.LEE_CONSTRUCTION_ID,
+        "harmonics_complete": True,
+    }
+    cases = [
+        dict(base, alpha=[None, 1], range_um=[50, 50]),
+        dict(base, alpha=[1, None], range_um=[50, 50]),
+        dict(base, alpha=[1, 1], range_um=[None, 50]),
+        dict(base, alpha=[1, 1], range_um=[50, None]),
+        dict(base, alpha=[1, 1], range_um=[None, None]),
+    ]
+    sigs = [clf.canonical_short_range_gravity_signature(p) for p in cases]
+    for p in cases:
+        assert clf.classify_short_range_gravity_mapping(p)["status"] == "TEMPLATE_CHECK_REQUIRED"
+    assert len(set(sigs)) == len(cases)
+    alias = dict(base, alpha=[Decimal("1.0"), Decimal("1e0")], lambda_um=[None, Decimal("5e1")])
+    assert clf.canonical_short_range_gravity_signature(cases[2]) == clf.canonical_short_range_gravity_signature(alias)
+    omitted = dict(base, alpha=[1, 1])
+    assert clf.canonical_short_range_gravity_signature(cases[4]) != clf.canonical_short_range_gravity_signature(omitted)

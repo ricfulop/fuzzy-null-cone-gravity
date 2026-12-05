@@ -109,11 +109,80 @@
         "final_commit": "2b51d60f502241b4192f1bb3511b2fcef3fb1862",
         "freeze_commit": "e8927e35b80629b7fb5bd86c1c13a70ace5eeb42"
       }
+    },
+    "AMD-09": {
+      "closes_findings": [
+        "Exact-Fraction direct BHSR evaluator exact_rational_direct_bhsr_v1 closing binary64 threshold, SMBH floor tie-window 1e15 - 1/16, quench-edge & #3248 bracket gaps (#3175/#3248/#3267/#3999/#4094/#4106/#4192/#4602/#4852/#4894/#4986)",
+        "Lossless E-cosmo v2/v2.9 point output echoes (sum_eV_exact, lightest_eV_exact, representability flags) with safe None on binary64 overflow/underflow under strict RFC-8259 JSON (#3009/#3027/#3049/#3059)",
+        "E-cosmo v2.9 (445f7f7e / D105 22c19df6) boundary_references join & strict separation of symbolic closed-edge reconstruction vs 41-place numeric strict-neighbour replay in named (outside, inside) vs numeric (lo, hi) roles (#3327/#9150/#9199/#9249)",
+        "Tagged-null per-endpoint gravity canonical signatures preserving partial alpha/range_um [None, x] lists without TypeError (#3102)",
+        "B2 Layer 1+2 source_handoff_sha256 upstream provenance binding across B1, B1b, SL4Z bridge, Case 1 P2, and B1c via mark_id (#3228/#3285/#3906)",
+        "E-Schema v3.3.18 Option A pin at 4986069a (validate.py 1e137066..., test_schema.py e3688f83..., schema.json 5586f74c..., 291 tests; #9110/#9202/#9234)",
+        "Link 3 registry intake: B8a D05 (d167930e), B8b D12 physical-only (8b4b9b02, b635fd2e, synthetic H4 excluded per #9241), B8c D09 (891bc31c), B1c (8509785a P2/dP0 105/105 vs dP1/F0 104/105 & K3-E3 / non-ambient disclosures #9137/#9066/#9068/#9155/#9250), B6b (fcc57db5) + X-B6b (fbd264ed) KS_74_4_28 w[2] c0_init_exact=10 vs relative phase 1/2 (#9144/#9174)"
+      ],
+      "prior_amd08_freeze": {
+        "classifier_sha256": "24d835cdf4422721a8b69ce76da5aa973dd99956189743fee1815c9f2f32acf2",
+        "design_gate_sha256": "0c014fd052955fb4b4ccbf5184a829acb62b2c9d4c7caa64aa63d27e6b8c3848",
+        "final_commit": "9e75dfed4a02ea4dcd58aa3826f2be2b9508f097",
+        "freeze_commit": "d84efda90e1fc72621845edd8234569cda7f75aa"
+      },
+      "upstream_pins": {
+        "b1c_high_l": {
+          "b1c_results_sha256": "42d51a597122bffcd9f4e98df1a272b3668a267601427c50b2bc5cb40d3a4661",
+          "commit": "8509785ab9b1ae1df4d20b259e94ad045a0de080",
+          "wave25_b1c_handoff_sha256": "5bd80caeb8c19a82441b7f018002a5d5bda264523845d544b3c2485f80176a36"
+        },
+        "b2_raw_upstream_handoffs": {
+          "b1_to_b2_handoff_sha256": "142e3ff76f154ac7cb28faf4210bbea83fded77785b698a1e6d3461862aacd1b",
+          "b1b_to_b2_handoff_sha256": "bbb78f428d014a9a4d165ef5c48e52717ee0a07c2ded032a8f68343068faf1c8",
+          "sl4z_bridge_ks74_4_04_sha256": "d6fcedc1a3d5d58a98e2e02cc1c60b0feef1c2e7e69bb12b5b8087b9b04b0a2e"
+        },
+        "b6b": {
+          "b6b_results_sha256": "9bff0b5affbcb4b0fcd2897957d186177d1e73613032385870fa8cc045df4673",
+          "commit": "fcc57db550f813711abfab5f8b0baecd0a47db9b"
+        },
+        "b8a_d05": {
+          "commit": "d167930e13e7775127a4e4cde0522ef979fb3ed6",
+          "wave25_handoff_sha256": "ad21ddd4d9cbd3a7012ce5ae45f21a18ad8395ac972faa93ff79e56d723a4b63"
+        },
+        "b8b_d12_physical_only": {
+          "commit": "8b4b9b02e862283cb1cf9dfd8f1a01f41b2df987",
+          "synthetic_h4_excluded": true,
+          "wave25_handoff_sha256": "b635fd2e142f0c1fc94118ca543e257ce45c946c7c232f29aae53af0bfe332ec"
+        },
+        "b8c_d09": {
+          "commit": "891bc31c10a5030e1ac6c4f95f994ec0e35b80a5",
+          "wave25_b8c_handoff_sha256": "2098e1dac8fbc4eb7cb2249525c5b1787e268110bde83313137b71023027b6f4"
+        },
+        "e_axiverse_fa": {
+          "commit": "036e2c034e457dfca84dd95d1fc9cbdd859c63d8",
+          "design_gate_sha256": "b01857af259bd12ed67b08492c5b3ba8b603afdcd0c855a3af1cff7559709268",
+          "verdict_py_sha256": "ffd5783cc0cdd5a2ea4d44e7257ac67fced3383b3589a4beaf49e52cde3aafc2"
+        },
+        "e_cosmo_v29": {
+          "design_gate_v2_9_sha256": "b0451d7e6d19b637c3ad623e7aff8e8bd3e7d59be6cafd5bc76bf18dcabbb730",
+          "gate_commit": "445f7f7ef0420abbfe278b576e9859fecaaaf481",
+          "preflight_commit": "22c19df66aa4ed21cf7b64772e74e3f285847129",
+          "reproduce_v2_slice1_sha256": "9ff895732d08b02d5e7f4bb35f5613ccbbedb8e8abbdec0ca542e480420f1770",
+          "slice_2_M20_M41_status": "PENDING_UPSTREAM_SLICE2"
+        },
+        "e_schema_v3318": {
+          "commit": "4986069a1aeb6ec422316f3a780688db919adb35",
+          "schema_json_sha256": "5586f74cf5917dc7b2fa5b3f548096fc9e27e68c753910a5534f4eb206732cb8",
+          "test_schema_py_sha256": "e3688f83e03a58fd35b41e4ba69b4c217d58916d38caf267fc9e82cad6b33a63",
+          "tests_passed": 291,
+          "validate_py_sha256": "1e13706618dc1f4a68dec30b1d88a61da517c286f944d9f8f42284726256949f"
+        },
+        "xb6b": {
+          "audit_results_sha256": "8fd60920f48159174fc70a82c32df33605f38d81e31a82d7f30da53539fb6d91",
+          "commit": "fbd264ed6ea347cd5478593d281b4b20ca3a9399"
+        }
+      }
     }
   },
   "classifier_code": {
     "path": "classifier.py",
-    "sha256": "24d835cdf4422721a8b69ce76da5aa973dd99956189743fee1815c9f2f32acf2"
+    "sha256": "27b666c5becefdc4032e5a7cd862a516f758ea5c6bc6f6c057a65d7bc83bc7cb"
   },
   "compute_guardrails": {
     "backend": "local_cpu",
@@ -134,7 +203,7 @@
   },
   "core_link": "Link 4 -> Link 3 Active Inverse Filter Synthesis (Errata 36, 65, 67)",
   "disjoint_scope_boundaries": {
-    "e_schema_owned_by_swift_lumen": "exploratory/wave25_E_survival_schema/ (JSON schema specification & v3.1.0 validator, commit c5d2a44)",
+    "e_schema_owned_by_swift_lumen": "exploratory/wave25_E_survival_schema/ (JSON schema specification & v3.3.18 Option A pin at commit 4986069a1aeb6ec422316f3a780688db919adb35; validate.py 1e13706618dc1f4a68dec30b1d88a61da517c286f944d9f8f42284726256949f, test_schema.py e3688f83e03a58fd35b41e4ba69b4c217d58916d38caf267fc9e82cad6b33a63, schema.json 5586f74cf5917dc7b2fa5b3f548096fc9e27e68c753910a5534f4eb206732cb8; supersedes c5d2a44)",
     "individual_corridors": "Consumed read-only from audited Wave 25 Link 4 commits with zero edits to sibling branches",
     "this_track_owned": "Unified multi-corridor fail-closed Day-0 evaluator combining all 7 audited Link 4 bug fixes into quantitative survival corridors & conditional kill-boxes across all 5 Link 3 model classes, Lean 4.36.0 pure-Init formalization, and master survival matrix figure"
   },
@@ -142,7 +211,11 @@
     "Gate 5 remains OPEN until a stabilized Link 3 vacuum supplies full UV-to-IR EFT intervals (GUT scale / X-boson mass, proton decay operator coefficients, H_*, tau_a, Lambda_UV, reheating T_rh, and Yukawa 5th-force couplings).",
     "Zero Link 3 compactifications are claimed to pass Gate 5 prematurely; C2b Polytope 249 exports and KS Route b champions map fail-closed to OPEN or UNRESOLVED_OR_OPEN where open slots exist.",
     "Short-range gravity non-exclusion in (38.6, 100] um emits OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW and forbids COMPATIBLE/OPEN; therefore SURVIVES_DAY0 is unreachable by design from the bounded gravity rule alone (#591, #705).",
-    "Non-positive or sign-uncertain Yukawa alpha (alpha_lo <= 0) routes fail-closed to TEMPLATE_CHECK_REQUIRED (#587, #684), and non-positive lambda_um or proton lifetimes raise ValueError."
+    "Non-positive or sign-uncertain Yukawa alpha (alpha_lo <= 0) routes fail-closed to TEMPLATE_CHECK_REQUIRED (#587, #684), and non-positive lambda_um or proton lifetimes raise ValueError.",
+    "E-cosmo v2.9 Slice 2 (M20..M41 mutant certification at D106) remains PENDING upstream run completion; D105 (22c19df6, reproduce_v2_slice1.json 9ff89573..., 265/265) serves as the preflight pin.",
+    "B8b D12 (8b4b9b02) is ingested strictly from the physical handoff b635fd2e (OBSTRUCTED_NEUTRAL_RANK_OR_ALIGNMENT, gate_5_credit=OPEN); H4 synthetic survival fixtures (105/73 modes) remain excluded pending B8b D13 trust-boundary closure (#9100/#9185/#9241).",
+    "B1c (8509785a) 105/105 Freed-Witten rank applies strictly to P2/dP0 rows R19 and R30 (dP1 and F0 rows stand at 104/105 with L_all OPEN per #9137), with K3-E3 19-curve primitivity and non-ambient bundle/flux caveats tracked separately (#9066/#9068/#9155/#9250).",
+    "E-Schema v3.3.18 is pinned at Option A commit 4986069a (scanner unchanged, 9 new root-boundary regressions); root-scan expansion remains deferred to a future v3.3.19 amendment."
   ],
   "link3_model_classes": {
     "C1_Ftheory_Z2_Bisection": {
@@ -186,9 +259,15 @@
         "65ef8a5",
         "dfcab6f",
         "59b5c98",
-        "836d600f"
+        "836d600f",
+        "d167930e",
+        "8b4b9b02",
+        "891bc31c",
+        "8509785a",
+        "fcc57db5",
+        "fbd264ed"
       ],
-      "summary": "Kreuzer-Skarke favorable P2/dP1/F0 orientifolds + PFVs (live B1b->B2 59b5c98 b72cf93d: 3 torsion-free det=1 CY3s [KS_74_4_05, KS_74_4_28, KS_74_4_04], 10 marks, 64 witness rows / 32 distinct flux tuples, Case II s_is_o7=False/None OPEN + B2 Case I P2 836d600f c25d95e5: 11 marks, 11 s_is_o7=True, 5 CY3s [7 index-1 + 4 index-2], 193 appearances / 104 distinct flux tuples + B2 index-2 trilayers KS_75_3_08 [2 PFVs] & KS_59_3_02 [70 PFVs] fail-closed; ks_h60_4 & ks_h61_4 open)"
+      "summary": "Kreuzer-Skarke favorable P2/dP1/F0 orientifolds + PFVs (B1b->B2 59b5c98 b72cf93d + Case I P2 836d600f c25d95e5; plus Link 3 closeouts B8a D05 d167930e [OBSTRUCTED_SCOPED_KAHLER_ALIGNMENT], B8b D12 8b4b9b02 physical handoff b635fd2e [OBSTRUCTED_NEUTRAL_RANK_OR_ALIGNMENT, gate_5_credit=OPEN, synthetic H4 excluded], B8c D09 891bc31c, B1c 8509785a KS_106_4_17 [P2/dP0 105/105 vs dP1/F0 104/105 L_all OPEN], and B6b fcc57db5 / X-B6b fbd264ed KS_74_4_28 w[2]); all Gate 5 OPEN"
     }
   },
   "model_family": "Gemini",
@@ -202,8 +281,8 @@
     ],
     "handoff": "matrix_handoff.json",
     "lean_file": "lean/InverseFilterMatrix.lean",
-    "lean_min_mutations_killed": 21,
-    "lean_min_theorems": 42,
+    "lean_min_mutations_killed": 24,
+    "lean_min_theorems": 46,
     "report": "report.md",
     "reproduce": "reproduce.py",
     "results": "results/survival_matrix.json",
@@ -222,7 +301,7 @@
         "2301.08361v2"
       ],
       "audit_provenance": "@swift-krypton 7887dd4 + @voxel AMD-01 #339 + #514 rank-N_c guard + @swift-krypton #684/#1575/#1586/#1706/#2692 + @swift-boron #1258 scope clarification + @voxel #1469/#1522/#1697/#1711/#1764/#1778/#2680 + @nickel #1457/#1513/#1539/#1555/#1696/#1727/#1755/#1771/#1782/#1794 + @swift-krypton #1442/#1500",
-      "rule": "Exact 7887dd4 5-BH conservative m=1 Detweiler/2*f_CD/0.05*f_CD evaluation + strict Python scope_verified is True + direct-mass precedence over tau_a (#1569) & exact-Decimal whole-box 3-region disjointness + ambient-independent 64-digit outward directed-rounding 3-region log-space enclosure (<2.6e-21, (9.6e-17, 1e-14), >1e-10 eV) + 1/pi strip & DecimalException fail-closed OPEN + outward binary64 band fallback guard + exact-Decimal ULA Table 2 (evaluation_method='exact_decimal_ula_table2_v1') + exact-Fraction QCD KSVZ 16 meV & ADMX DFSZ [2.66, 3.31] ueV requiring exact local_dm_fraction == 1 (evaluation_method='exact_fraction_qcd_axion_v1')"
+      "rule": "Exact 7887dd4/036e2c03 5-BH conservative m=1 Detweiler/2*f_CD/0.05*f_CD evaluation via pure-Fraction direct evaluator (evaluation_method=exact_rational_direct_bhsr_v1, square-root-free Kerr/tidal/e-fold predicates, f_CD^4 thresholds, SMBH 1e15 GeV & tie-window 1e15 - 1/16 separation, optional Fraction/strict_decimal) + strict Python scope_verified is True + direct-mass precedence over tau_a (#1569) + ambient-independent 64-digit outward directed-rounding 3-region log-space enclosure (<2.6e-21, (9.6e-17, 1e-14), >1e-10 eV) + 1/pi strip & DecimalException fail-closed OPEN + exact-Decimal ULA Table 2 + exact-Fraction QCD KSVZ 16 meV & DFSZ"
     },
     "cosmological_neutrino_mass_sum": {
       "arxiv": [
@@ -230,7 +309,7 @@
         "2410.05380"
       ],
       "audit_provenance": "@lattice 2e34d2bf design_gate_v2_8.json (sha256 befaacb76bb10dc9, 29 rows, 203 flags, 30 box_fixtures, 43 interval_fixtures, 14 subregion_probes, 6 boundary_references; v1/v2.2 superseded) + @calcite #926/#951/#2728 + @swift-krypton #451/#813/#967 + @helix #820",
-      "rule": "arXiv:2503.14744v3 p. 14 two-tier NuFIT 6.0 IC24 corridor aligned with E-cosmo v2.8 (2e34d2bf): exact Fraction 3*x Rule 1 guard, closed 3-sigma box [S_min(x), S_max(x)] test BEFORE kills/DE on point calls (outside -> FAIL_OSC), exact Rule E x=0 sum-only floors, UNRESOLVED_CONTACT at exact 0.101/0.133 or 0.023/0.024, UNRESOLVED_CONVENTION in (0.101, 0.105] NO / (0.133, 0.135] IO, KILLED_OSC_95 > 0.105/0.135 or m_l > 0.023/0.024, wholly outside intervals/joint hulls -> FAIL_OSC (D38), edge straddles & joint boxes -> unclipped UNRESOLVED_INTERVAL (D38) with Rule B symbolic boundary references incl. I05/I11 (#2728)"
+      "rule": "arXiv:2503.14744v3 p. 14 two-tier NuFIT 6.0 IC24 corridor aligned with E-cosmo v2.8/v2.9 (2e34d2bf/445f7f7e): exact Fraction 3*x Rule 1 guard, closed 3-sigma box [S_min(x), S_max(x)] test BEFORE kills/DE on point calls, exact Rule E x=0 sum-only floors, lossless sum_eV_exact/lightest_eV_exact echoes with safe None on binary64 overflow/underflow (#3009/#3027/#3059), UNRESOLVED_CONTACT at 0.101/0.133 or 0.023/0.024, UNRESOLVED_CONVENTION, KILLED_OSC_95, FAIL_OSC wholly outside boxes/hulls, unclipped UNRESOLVED_INTERVAL on straddles/joint boxes + v2.9 boundary_references join separating symbolic closed-edge reconstruction from 41-place strict-neighbour replay (#9199/#9249)"
     },
     "primordial_r_and_axion_cdi": {
       "arxiv": [
@@ -263,7 +342,7 @@
         "2002.11761"
       ],
       "audit_provenance": "@calcite v4/v4.1 86c0d34/6dd9851 (gate fac4c5fe, #479/#503/#705/#890/#916/#1007/#1021/#1081/#1116/#1193/#2665/#2678/#2694/#2709) + @swift-nickel #2723 + @basalt #587 + @argon #898 + @swift-argon 381bd8cc + @swift-boron #965/#998/#1161/#2749 + @voxel #1194",
-      "rule": "Conjunctive 2D box [1, inf) x (38.6, 100] um using exact Decimal comparisons end-to-end (including loads_strict_json_decimal sibling intake & shared Mapping validator without float round-trip #2694/#2709), attractive a_lo > 0, every supplied lambda endpoint > 0, conflicting range_um/lambda_um aliases rejected via ValueError while canonical alias signatures preserve bool!=int & exact Fraction equality (#2709/#2723), ALLOWED_GRAVITY_JSON_KEYS whitelist rejecting flattened mark keys (#1081), strict 3-field explicit evidence default requiring matched_single_yukawa, construction, and harmonics_complete with allow_prematched_fixture_defaults=True scoped opt-in (#1193/#1194), explicit non-single_yukawa model labels routed fail-closed to TEMPLATE_CHECK_REQUIRED (#1007), complete {18w,54w,120w} harmonics, 7/7 raw-JSON fixture parity; disjoint stays OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW and COMPATIBLE/OPEN are forbidden"
+      "rule": "Conjunctive 2D box [1, inf) x (38.6, 100] um using exact Decimal comparisons end-to-end (including loads_strict_json_decimal sibling intake & shared Mapping validator without float round-trip #2694/#2709), attractive a_lo > 0, every supplied lambda > 0, conflicting range_um/lambda_um aliases rejected via ValueError while canonical alias signatures preserve bool!=int, exact Fraction equality, and tagged-null per-endpoint representation (#3102), ALLOWED_GRAVITY_JSON_KEYS whitelist, strict 3-field explicit evidence default, non-single_yukawa fail-closed TEMPLATE_CHECK_REQUIRED, 7/7 raw-JSON fixture parity"
     },
     "thermal_axiverse_and_modulus_dneff": {
       "arxiv": [
