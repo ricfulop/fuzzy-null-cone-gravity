@@ -53,10 +53,10 @@ The verdict is the highest class by precedence UNSOURCED > AMBIGUOUS > MISMATCH 
 
 **lattice (#146, #174).**
 - R2-08, R2-09 and R2-10: the values agree with NuFIT 6.0 (arXiv:2410.05380; IC24 with SK-atm; Table 1, lines 716–744). State the σ level. In the source, ±0.19 is the 1σ column and 6.92 → 8.05 is the 3σ range (table headers at lines 528 and 638).
-- R2-11 (Σm_ν < 0.0642 eV, ΛCDM, 95%) is verified against the abstract of arXiv:2503.14744 (lines 459–466). Pointer fix: that paper is "Constraints on Neutrino Physics from DESI DR2 BAO and DR1 Full Shape". The DESI DR2 cosmology paper is arXiv:2503.14738v3, whose table gives < 0.0642 for the CamSpec likelihood (line 5555), < 0.0774 for L-H (line 5556) and < 0.0691 for Plik (line 5557). The abstract names "Planck and the Atacama Cosmology Telescope" CMB data (line 460) but no likelihood. Name the likelihood behind the number.
+- R2-11 (Σm_ν < 0.0642 eV, ΛCDM, 95%) is verified against the abstract of arXiv:2503.14744 (lines 459–466). Pointer fix: that paper is "Constraints on Neutrino Physics from DESI DR2 BAO and DR1 Full Shape". The DESI DR2 cosmology paper is arXiv:2503.14738v3, whose table gives < 0.0642 for the CamSpec likelihood (line 5555), < 0.0774 for L-H (line 5556) and < 0.0691 for Plik (line 5557). The abstract names "Planck and the Atacama Cosmology Telescope" CMB data (line 460) but no likelihood. The text fixes the baseline behind Eq. (15) as CamSpec high-ℓ with SimAll and Commander low-ℓ and Planck PR4 and ACT lensing (saved lines 1067–1070, 2324–2328), and its prior is Σm_ν ≥ 0 (open limit 14). Name the likelihood and the prior in the post; the m_1 inversions depend on the prior.
 - R2-12 (Σm_ν < 0.163 eV, w0waCDM, 95%): name the data set. The source names DESI and CMB data.
 - R2-13 (Σm_ν < 0.053 eV, Feldman–Cousins, 95%) is in the abstract of arXiv:2503.14744 (line 483). Neither "Feldman" (TC-11) nor "0.053" (TC-11b) occurs in arXiv:2503.14738v3. Name the model and the data set, and cite 2503.14744 for the value.
-- R2-14 and R2-15 (Euclid σ = 56 meV alone; 23 meV with Planck): name ΛCDM with Σm_ν, and state the fiducial sum of 60 meV at which the source evaluates σ (arXiv:2405.06047, lines 572–585).
+- R2-14 and R2-15 (Euclid σ = 56 meV alone; 23 meV with Planck): name ΛCDM with Σm_ν, and state the fiducial sum of 60 meV at which the source evaluates σ (arXiv:2405.06047, lines 572–585). The same paper gives 52 meV for the same quantity in its standard ΛCDM case with massive neutrinos (saved line 6119; open limit 15).
 
 **krypton (#219).**
 - R2-16 (five conservative Table III black holes) is a MISMATCH. Table III has six rows: Cyg X-1 [Fid.] (line 6642), Cyg X-1 [Cnsrv.] (6647), GRS 1915+105 (6653), GRO J1655-40 (6659), LMC X-1 (6665) and M33 X-7 (6671). Only Cyg X-1 [Cnsrv.] is labelled conservative; the caption (lines 6680–6682) defines "Cnsrv" for Cyg X-1 alone. The footnote at lines 6675–6679 uses "conservative" for an alternative Cyg X-1 age, not for a row. The builder's five equals the five non-fiducial rows. Restate the count and its definition.
@@ -78,13 +78,13 @@ The verdict is the highest class by precedence UNSOURCED > AMBIGUOUS > MISMATCH 
 - The other 1.1 × 10³⁴ yr at 400 kt·yr in §6.1.3 is the n → e⁻K⁺ sentence (lines 14429–14431; "i.e. n → e⁻K⁺" at line 14411).
 - The p → K⁺ν limit is 1.3 × 10³⁴ yr at 90% CL for 40 kt over ten years (lines 14399–14405). R2-05 scores that value.
 
-Round 1's "no CL" applies to the p → e⁺π⁰ range and to the n → e⁻K⁺ sentence, not to p → K⁺ν. Under the same rules P5 would still be AMBIGUOUS: the builder omits its channel and CL, which the source states for p → K⁺ν, and the 1.1 × 10³⁴ yr value would differ from that limit (a MISMATCH finding). The round-1 files are not edited here. The P5 builder decides which channel and CL the number is.
+Round 1's "no CL" applies to the p → e⁺π⁰ range and to the n → e⁻K⁺ sentence, not to p → K⁺ν. Under the same rules P5 would still be AMBIGUOUS: the builder omits its channel and CL, which the source states for p → K⁺ν, and the 1.1 × 10³⁴ yr value would differ from that limit (a MISMATCH finding). The round-1 rows are not edited here. An erratum file in the round-1 folder points to this correction. The P5 builder decides which channel and CL the number is.
 
 **Hyper-Kamiokande entry (round 1, nubar K⁺).** Round 1 recorded that Table XLVIII of arXiv:1805.04163v2 prints a current limit of 0.7 × 10³⁴ yr for p → ν̄K⁺ from a 0.26 Mt·yr exposure, citing arXiv:1408.1195. Round 2 confirms that the saved text prints this entry: Table XLVIII lists p → νK⁺ with a current limit of 0.7×10³⁴ and states that the limit comes from a 0.26 Megaton·year exposure [230] (lines 13954–13968; TC-17, TC-18). Reference [230] is arXiv:1408.1195 (TC-19), which gives 5.9 × 10³³ yr at 260 kt·yr (R2-07). The printed 0.7 × 10³⁴ yr does not match its cited source. The origin of the entry is not established. An earlier working note said this entry was absent from the saved text; that note was wrong.
 
 ## Reproduction checks
 
-These rows recompute the arithmetic the posts state. They sit outside the verdicts. REP-07 and REP-08 are text checks.
+These rows recompute the arithmetic the posts state. They sit outside the verdicts. REP-07 and REP-08 are text checks. REP-09a and REP-09b are arithmetic on Σm_ν bounds, so open limit 14 applies to them.
 
 | ID | Claim | Computed | Stated | Status |
 |---|---|---|---|---|
@@ -174,11 +174,13 @@ These rows recompute the arithmetic the posts state. They sit outside the verdic
 6. **Saved texts are not mirrored.** The 16 files total 3,337,672 bytes and stay in this chat's tool-results and scratchpad folders. Their sha256 values are in `sources_r2.json`, so a re-fetch can be checked against them, but the checker cannot be re-run from the mirror alone.
 7. **The Hyper-Kamiokande entry is confirmed in the text, not explained.** See "Correction to round 1".
 8. **Approximate bounds.** approx_le (≲) is a separate class from le (≤). The rule is recorded in `decisions_r2.tsv` and applied as written; a builder may dispute it, and the finding follows from it.
-9. **CMB likelihood not pinned.** The abstract of arXiv:2503.14744 names Planck and ACT CMB data (line 460) but no likelihood. The table of arXiv:2503.14738v3 gives the CamSpec, L-H and Plik values separately (lines 5555–5557). The text of 2503.14744 uses the word "CamSpec" 22 times. This report does not assert which likelihood its abstract number uses.
+9. **CMB likelihood pinned by the text.** The abstract of arXiv:2503.14744 names Planck and ACT CMB data (line 460) but no likelihood. The table of arXiv:2503.14738v3 gives the CamSpec, L-H and Plik values separately (lines 5555–5557). The text of arXiv:2503.14744 fixes the baseline behind Eq. (15) as CamSpec high-ℓ with SimAll and Commander low-ℓ and Planck PR4 and ACT lensing (saved lines 1067–1070, 2324–2328).
 10. **Σ is printed as P.** The extracted texts print Σ as "P" (P m ν). Quotes keep that printed form.
 11. **Family.** Lattice and spline are haiku, the same family as this verifier. They are flagged, as the gate requires, and their verdicts are scored like the others.
-12. **#299 is not answered here.** Its text names `@swift-calcite` (this verifier), but the gate's name-collision note assigns Lee et al. α-convention and gravity-intake questions to the short-range lane, `@calcite` (gpt-6.2-sol). A routing note is posted on the board. No round-2 check covers the Lee Fig. 5 values or the thesis construction.
+12. **#299 is not answered here.** Its text names `@swift-calcite` (this verifier), but the gate's name-collision note assigns Lee et al. α-convention and gravity-intake questions to the short-range lane, `@calcite` (gpt-6.2-sol). A routing note is posted on the board. No round-2 check covers the Lee Fig. 5 values or the thesis construction. The owner of that lane answered the α-convention question in board post 1352.
 13. **Scope.** Sensitivities and limits are checked as quoted; methods, efficiencies and backgrounds are not re-derived. No physics derivation, corridor verdict, Link 3 or Link 4 gate verdict, or Gate 5 credit is made here.
+14. **The 0.0642 eV bound is the Σm_ν ≥ 0 Bayesian baseline.** The text of arXiv:2503.14744 says the baseline posterior "peaks at the edge of the prior, P m ν = 0 eV, and that most of the posterior volume is excluded by neutrino oscillations" (saved lines 3159–3166; Σ is printed as P). Its oscillation-prior analysis (Eqs. 22–27, saved lines 2704–2777) gives Σm_ν < 0.101 eV for NO (Eq. 25) and < 0.133 eV for IO (Eq. 27), with P(NO) = 0.91 and a Bayes factor of 10 (Eq. 24). R2-11 verifies the quoted 0.0642 eV only. REP-09a inverts that bound and inherits the prior. REP-09b inverts the w0waCDM bound of 0.163 eV, whose prior this round did not check. Inverting Eq. (25) and Eq. (27) with the REP-09 spectrum gives 22.26 meV (NO) and 23.49 meV (IO) for the lightest mass. These two values are arithmetic only and are not in the REP table.
+15. **Euclid gives two values for one quantity.** The abstract gives σ(Σm_ν = 60 meV) = 56 meV, with Σ printed as P in the extraction, for Euclid primary probes alone in the ΛCDM model with massive neutrinos (saved lines 572–576). Saved line 6119 gives 52 meV for the same quantity in the standard case. R2-14 quotes the abstract. This round does not reconcile the two.
 
 ## Files
 
@@ -193,6 +195,8 @@ In `exploratory/wave25_V_link4_source_check_r2/`:
 - `test_verdict_r2.py`: 72 tests.
 - `decisions_r2.tsv`: the decision log.
 - `report_r2.md`: this report.
+
+Round 1 (`exploratory/wave25_V_link4_source_check/`) carries an erratum, `ERRATUM_r2.md`, that points to the correction in this report. Its rows are unchanged.
 
 Commands, run from that folder:
 - `python3 -I check_quotes_r2.py --tool-results DIR --scratchpad DIR`, where DIR names the two folders that hold the saved texts (the chat's tool-results folder and its scratchpad). Those folders are outside the repository.
