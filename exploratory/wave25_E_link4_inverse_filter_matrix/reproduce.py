@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import copy
 import decimal
+from fractions import Fraction
 import hashlib
 import math
 import pathlib
@@ -27,8 +28,8 @@ if str(TRACK_DIR) not in sys.path:
 import classifier as clf  # noqa: E402
 import lean_check  # noqa: E402
 
-EXPECTED_GATE_SHA256 = "0c014fd052955fb4b4ccbf5184a829acb62b2c9d4c7caa64aa63d27e6b8c3848"
-EXPECTED_CLASSIFIER_SHA256 = "24d835cdf4422721a8b69ce76da5aa973dd99956189743fee1815c9f2f32acf2"
+EXPECTED_GATE_SHA256 = "8f14c13a329eaa2e7b58db07292dc68a89f5ad05d6ac32c043e979e64a7b35b8"
+EXPECTED_CLASSIFIER_SHA256 = "27b666c5becefdc4032e5a7cd862a516f758ea5c6bc6f6c057a65d7bc83bc7cb"
 
 _FAN_SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
@@ -40,13 +41,22 @@ INGESTED_REL_PATHS: dict[str, str] = {
     "B1b_to_B2_handoff": "wave25-B1b-moritz-trilayer-screen-2026-12-04/b1b_to_b2_handoff.json",
     "B1b_sl4z_bridge": "wave25-B1b-moritz-trilayer-screen-2026-12-04/sl4z_bridge_ks74_4_04.json",
     "B2_handoff": "wave25-B2-ks-pfv-chirality-2026-12-04/b2_handoff.json",
+    "B2_b1_to_b2_handoff": "wave25-B1-ks-geom-fi-screen-2026-12-04/b1_to_b2_handoff.json",
     "B2_b1_trilayer_evaluated": "wave25-B2-ks-pfv-chirality-2026-12-04/b1_handoff_evaluated.json",
     "B2_b1b_trilayer_evaluated": "wave25-B2-ks-pfv-chirality-2026-12-04/b1b_handoff_evaluated.json",
+    "B2_case1_p2_marks": "wave25-B1b-moritz-trilayer-screen-2026-12-04/case1_p2_marks.json",
     "B2_case1_p2_evaluated": "wave25-B2-ks-pfv-chirality-2026-12-04/case1_p2_handoff_evaluated.json",
     "C1_p5_chirality": "wave25-C1-z2-bisection-2026-12-04/p5_chirality_results.json",
     "C2b_link4_handoff": "wave25-C2b-nondiagonal-fibered-iib-2026-12-04/link4_handoff.json",
     "C3_handoff": "wave25-C3-z3-z4-multisection-2026-12-04/handoff.json",
     "C2a_design_gate": "wave25-C2a-kt-z6-2026-12-04/design_gate.json",
+    "B8a_d05_handoff": "wave25-B8a-ks74-kahler-extcone-2026-12-05/wave25_handoff.json",
+    "B8b_d14_handoff": "wave25-B8b-ks74-kklt-hessian-link4-2026-12-05/wave25_handoff.json",
+    "B8c_d09_handoff": "wave25-B8c-flux-alpha-prime-control-2026-12-05/wave25_b8c_handoff.json",
+    "B1c_handoff": "wave25-B1c-high-L-ks-screen-2026-12-04/wave25_b1c_handoff.json",
+    "B1c_results": "wave25-B1c-high-L-ks-screen-2026-12-04/results/b1c_results.json",
+    "B6b_results": "wave25-B6b-torsion-free-gv-2026-12-04/results/b6b_results.json",
+    "XB6b_audit_results": "wave25-XB6b-torsion-free-gv-audit-2026-12-05/audit_results.json",
     "gravity_12_fixtures": "wave25-E-short-range-gravity-box-fixtures-2026-12-04.json",
     "gravity_raw_json_7_fixtures": "wave25-E-short-range-gravity-raw-json-fixtures-2026-12-04.json",
     "gravity_v4_design_gate": "wave25-E-short-range-gravity-v4-2026-12-04/design_gate.json",
@@ -55,6 +65,9 @@ INGESTED_REL_PATHS: dict[str, str] = {
     "E_axiverse_fa_design_gate": "wave25-E-axiverse-fa-superradiance-2026-12-04/design_gate.json",
     "E_axiverse_fa_handoff": "wave25-E-axiverse-fa-superradiance-2026-12-04/handoff.json",
     "E_cosmo_v2_8_design_gate": "wave25-E-cosmo-numass-2026-12-04/design_gate_v2_8.json",
+    "E_cosmo_v2_9_design_gate": "wave25-E-cosmo-numass-2026-12-04/design_gate_v2_9.json",
+    "E_schema_v3_3_18_schema": "wave25_E_survival_schema/schema.json",
+    "E_schema_v3_3_18_axiverse_ref": "wave25_E_survival_schema/source/axiverse_reference.json",
     "XE_axion_iso_handoff": "wave25-XE-axion-isocurvature-audit-2026-12-04/audit_handoff.json",
 }
 
@@ -800,8 +813,11 @@ def _validate_torsion_pair(
     return pair
 
 
-def _evaluate_b2_moritz_trilayers(b2_eval: dict[str, Any]) -> dict[str, Any]:
-    """Fail-closed intake of B1/B1b -> B2 Moritz trilayers with R2b/R2c/R6/witness/pair hardening."""
+def _reduce_b2_moritz_trilayer_rows(b2_eval: dict[str, Any] | list[dict[str, Any]]) -> dict[str, Any]:
+    """Fail-closed row-level reducer for B1/B1b -> B2 Moritz trilayers with Layer 1 top-vs-provenance binding."""
+    rows_input = b2_eval if isinstance(b2_eval, list) else b2_eval["results"]
+    if not isinstance(rows_input, list):
+        raise TypeError(f"results must be a list of dicts, got {type(rows_input).__name__}")
     marks_out: list[dict[str, Any]] = []
     seen_geom: dict[tuple[str, str, tuple[int, ...], int, str], dict[str, Any]] = {}
     seen_vertex_torsion: dict[str, tuple[int, bool]] = {}
@@ -814,7 +830,7 @@ def _evaluate_b2_moritz_trilayers(b2_eval: dict[str, Any]) -> dict[str, Any]:
     all_trilayer_reconciled = True
     all_fail_closed = True
 
-    for row in b2_eval["results"]:
+    for row in rows_input:
         o7_hits_raw = row.get("o7_hits_S")
         if type(o7_hits_raw) is not bool:
             raise TypeError(f"o7_hits_S must be native bool, got {o7_hits_raw!r}")
@@ -890,18 +906,73 @@ def _evaluate_b2_moritz_trilayers(b2_eval: dict[str, Any]) -> dict[str, Any]:
             "b2.row",
         )
 
-        # Validate source_record_ids & index-aligned source_provenance_paths (#2530/#2652).
-        raw_sids = row.get("source_record_ids", prov.get("source_record_ids", [row["polytope_id"]]))
-        if not isinstance(raw_sids, list) or not raw_sids or not all(isinstance(x, str) and x for x in raw_sids):
-            raise TypeError(f"source_record_ids must be non-empty list of non-empty str, got {raw_sids!r}")
-        raw_paths = row.get("source_provenance_paths", prov.get("source_provenance_paths"))
-        if raw_paths is not None:
-            if not isinstance(raw_paths, list) or not all(isinstance(x, str) and x for x in raw_paths):
-                raise TypeError(f"source_provenance_paths must be list of non-empty str, got {raw_paths!r}")
-            if len(raw_paths) != len(raw_sids):
+        # Layer 1: validate source_record_ids & source_provenance_paths and enforce top vs b1_mark_provenance agreement (#2530/#2652/#3228).
+        def _validate_nonempty_str_list(val: Any, field_name: str) -> list[str]:
+            if not isinstance(val, list) or not val or not all(isinstance(x, str) and x for x in val):
+                raise TypeError(f"{field_name} must be non-empty list of non-empty str, got {val!r}")
+            return list(val)
+
+        has_top_sids = "source_record_ids" in row
+        has_prov_sids = "source_record_ids" in prov
+        has_top_paths = "source_provenance_paths" in row
+        has_prov_paths = "source_provenance_paths" in prov
+
+        if has_top_sids and has_prov_sids:
+            top_sids = _validate_nonempty_str_list(row["source_record_ids"], "source_record_ids")
+            prov_sids = _validate_nonempty_str_list(prov["source_record_ids"], "b1_mark_provenance.source_record_ids")
+        elif has_top_sids or has_prov_sids:
+            if prov:
+                raise ValueError("Asymmetric source_record_ids between top-level and b1_mark_provenance")
+            only_sids = _validate_nonempty_str_list(
+                row["source_record_ids"] if has_top_sids else prov["source_record_ids"],
+                "source_record_ids",
+            )
+            top_sids = only_sids
+            prov_sids = only_sids
+        else:
+            top_sids = [row["polytope_id"]]
+            prov_sids = top_sids
+
+        if has_top_paths and has_prov_paths:
+            top_paths = _validate_nonempty_str_list(row["source_provenance_paths"], "source_provenance_paths")
+            prov_paths = _validate_nonempty_str_list(prov["source_provenance_paths"], "b1_mark_provenance.source_provenance_paths")
+            if len(top_paths) != len(top_sids):
                 raise ValueError(
-                    f"source_record_ids len {len(raw_sids)} != source_provenance_paths len {len(raw_paths)}"
+                    f"source_record_ids len {len(top_sids)} != source_provenance_paths len {len(top_paths)}"
                 )
+            if len(prov_paths) != len(prov_sids):
+                raise ValueError(
+                    f"b1_mark_provenance source_record_ids len {len(prov_sids)} != source_provenance_paths len {len(prov_paths)}"
+                )
+        elif has_top_paths or has_prov_paths:
+            if prov:
+                raise ValueError("Asymmetric source_provenance_paths between top-level and b1_mark_provenance")
+            only_paths = _validate_nonempty_str_list(
+                row["source_provenance_paths"] if has_top_paths else prov["source_provenance_paths"],
+                "source_provenance_paths",
+            )
+            if len(only_paths) != len(top_sids):
+                raise ValueError(
+                    f"source_record_ids len {len(top_sids)} != source_provenance_paths len {len(only_paths)}"
+                )
+            top_paths = only_paths
+            prov_paths = only_paths
+        else:
+            top_paths = None
+            prov_paths = None
+
+        if top_sids != prov_sids:
+            raise ValueError(
+                f"Conflicting source_record_ids between top ({top_sids!r}) and b1_mark_provenance ({prov_sids!r})"
+            )
+        if top_paths != prov_paths:
+            raise ValueError(
+                f"Conflicting source_provenance_paths between top ({top_paths!r}) and b1_mark_provenance ({prov_paths!r})"
+            )
+
+        raw_sids = top_sids
+        raw_paths = top_paths
+        if raw_paths is not None:
             row_pairs: list[tuple[str, str | None]] = list(zip(raw_sids, raw_paths))
         else:
             row_pairs = [(sid, None) for sid in raw_sids]
@@ -1063,8 +1134,172 @@ def _evaluate_b2_moritz_trilayers(b2_eval: dict[str, Any]) -> dict[str, Any]:
         "trilayer_mirror_lattice_indices": trilayer_indices,
         "all_fail_closed": all_fail_closed,
         "zero_gate5_credits": all(r["gate_5_open"] is True for r in marks_out),
+        "layer1_top_vs_provenance_verified": True,
         "marks": marks_out,
     }
+
+
+PINNED_B2_UPSTREAM_SOURCES: dict[str, str] = {
+    "142e3ff76f154ac7cb28faf4210bbea83fded77785b698a1e6d3461862aacd1b": "wave25-B1-ks-geom-fi-screen-2026-12-04/b1_to_b2_handoff.json",
+    "bbb78f428d014a9a4d165ef5c48e52717ee0a07c2ded032a8f68343068faf1c8": "wave25-B1b-moritz-trilayer-screen-2026-12-04/b1b_to_b2_handoff.json",
+    "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb": "wave25-B1b-moritz-trilayer-screen-2026-12-04/case1_p2_marks.json",
+}
+
+PINNED_B2_BRIDGE_SOURCES: dict[str, str] = {
+    "d6fcedc1a3d5d58a98e2e02cc1c60b0feef1c2e7e69bb12b5b8087b9b04b0a2e": "wave25-B1b-moritz-trilayer-screen-2026-12-04/sl4z_bridge_ks74_4_04.json",
+}
+
+_B2_CANDIDATE_PATH_RE = re.compile(r"^candidates\[(\d+)\](\.f0_o7_disjoint_mark)?$")
+_B2_CASE1_PATH_RE = re.compile(r"^case1_marks\[(\d+)\]$")
+
+
+def _canonical_b2_vertex_hash(rec: dict[str, Any]) -> str:
+    """Compute canonical B2 vertex hash ks_h{h11}_{h21}_{sha256[:12]} from dual_vertices_M (#2560)."""
+    dual_verts = rec.get("dual_vertices_M")
+    if not isinstance(dual_verts, list) or not dual_verts:
+        raise ValueError(f"Upstream record {rec.get('id')!r} missing dual_vertices_M")
+    verts = sorted(tuple(int(x) for x in v) for v in dual_verts)
+    digest = hashlib.sha256(repr(verts).encode("utf-8")).hexdigest()[:12]
+    return f"ks_h{int(rec['h11'])}_{int(rec['h21'])}_{digest}"
+
+
+def _upstream_b2_parity(rec: dict[str, Any]) -> list[int]:
+    """Extract 4-bit orientifold parity_t from B1b/bridge/Case1 top-level or B1 recommended_orientifold."""
+    parity = rec["parity_t"] if "parity_t" in rec else (rec.get("recommended_orientifold") or {}).get("parity_t")
+    if not isinstance(parity, list) or len(parity) != 4:
+        raise ValueError(f"Upstream record {rec.get('id')!r} missing valid 4-element parity_t: {parity!r}")
+    return [int(x) for x in parity]
+
+
+def _load_pinned_scratch_json(rel_path: str, expected_sha256: str) -> dict[str, Any]:
+    raw = (SCRATCH_ROOT / rel_path).read_bytes()
+    actual_sha = hashlib.sha256(raw).hexdigest()
+    if actual_sha != expected_sha256:
+        raise ValueError(f"Pinned upstream file {rel_path} SHA mismatch: {actual_sha} != {expected_sha256}")
+    return clf.loads_strict_json_decimal(raw.decode("utf-8"))
+
+
+def _resolve_b2_upstream_record(
+    path_str: str,
+    primary_doc: dict[str, Any],
+    bridge_docs_by_name: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    if ":" in path_str:
+        fname, field = path_str.split(":", 1)
+        if fname not in bridge_docs_by_name:
+            raise ValueError(f"Unpinned or undeclared B2 bridge source in path {path_str!r}")
+        bridge_doc = bridge_docs_by_name[fname]
+        if field not in bridge_doc or not isinstance(bridge_doc[field], dict):
+            raise ValueError(f"Bridge path field {path_str!r} missing in {fname}")
+        rec = bridge_doc[field]
+        if "target_b2_id" in bridge_doc and bridge_doc["target_b2_id"] != rec.get("b2_vertex_hash_id"):
+            raise ValueError(f"Bridge target_b2_id {bridge_doc['target_b2_id']!r} != {rec.get('b2_vertex_hash_id')!r}")
+        return rec
+    m_cand = _B2_CANDIDATE_PATH_RE.fullmatch(path_str)
+    if m_cand:
+        idx = int(m_cand.group(1))
+        cands = primary_doc.get("candidates")
+        if not isinstance(cands, list) or idx >= len(cands):
+            raise ValueError(f"Out-of-range B2 candidate path {path_str!r}")
+        cand = cands[idx]
+        if m_cand.group(2):
+            sub = cand.get("f0_o7_disjoint_mark")
+            if not isinstance(sub, dict):
+                raise ValueError(f"Missing f0_o7_disjoint_mark at {path_str!r}")
+            return sub
+        return cand
+    m_case1 = _B2_CASE1_PATH_RE.fullmatch(path_str)
+    if m_case1:
+        idx = int(m_case1.group(1))
+        marks = primary_doc.get("case1_marks")
+        if not isinstance(marks, list) or idx >= len(marks):
+            raise ValueError(f"Out-of-range Case 1 P2 mark path {path_str!r}")
+        return marks[idx]
+    raise ValueError(f"Unrecognized B2 source_provenance_paths entry {path_str!r}")
+
+
+def _evaluate_b2_moritz_trilayers(
+    b2_eval: dict[str, Any],
+    *,
+    upstream_sources: dict[str, dict[str, Any]] | None = None,
+    bridge_sources: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Fail-closed intake of B1/B1b/Case-I -> B2 Moritz trilayers with mandatory Layer 1 + Layer 2 upstream binding."""
+    if not isinstance(b2_eval, dict):
+        raise TypeError(f"b2_eval must be a dict, got {type(b2_eval).__name__}")
+    src_sha = b2_eval.get("source_handoff_sha256")
+    if not isinstance(src_sha, str) or _FAN_SHA256_RE.fullmatch(src_sha) is None:
+        raise ValueError(f"B2 evaluated payload requires valid 64-hex source_handoff_sha256, got {src_sha!r}")
+    if src_sha not in PINNED_B2_UPSTREAM_SOURCES:
+        raise ValueError(f"Unpinned B2 source_handoff_sha256: {src_sha!r}")
+
+    extra_sources = b2_eval.get("extra_mark_sources", [])
+    if not isinstance(extra_sources, list):
+        raise TypeError(f"extra_mark_sources must be list, got {type(extra_sources).__name__}")
+
+    bridge_docs_by_name: dict[str, dict[str, Any]] = {}
+    bridge_shas: list[str] = []
+    for entry in extra_sources:
+        if not isinstance(entry, dict):
+            raise TypeError(f"extra_mark_sources entry must be dict, got {type(entry).__name__}")
+        b_sha = entry.get("sha256")
+        if not isinstance(b_sha, str) or b_sha not in PINNED_B2_BRIDGE_SOURCES:
+            raise ValueError(f"Unpinned B2 bridge source SHA-256: {b_sha!r}")
+        bridge_rel = PINNED_B2_BRIDGE_SOURCES[b_sha]
+        bridge_name = pathlib.Path(bridge_rel).name
+        if bridge_sources is not None and b_sha in bridge_sources:
+            bridge_doc = bridge_sources[b_sha]
+        else:
+            bridge_doc = _load_pinned_scratch_json(bridge_rel, b_sha)
+        bridge_docs_by_name[bridge_name] = bridge_doc
+        bridge_shas.append(b_sha)
+
+    if upstream_sources is not None and src_sha in upstream_sources:
+        primary_doc = upstream_sources[src_sha]
+    else:
+        primary_doc = _load_pinned_scratch_json(PINNED_B2_UPSTREAM_SOURCES[src_sha], src_sha)
+
+    reduced = _reduce_b2_moritz_trilayer_rows(b2_eval)
+
+    pairs_verified = 0
+    for row in b2_eval["results"]:
+        raw_sids = row.get("source_record_ids")
+        raw_paths = row.get("source_provenance_paths")
+        if not isinstance(raw_sids, list) or not isinstance(raw_paths, list) or len(raw_sids) != len(raw_paths):
+            raise ValueError(f"Row {row.get('id')!r} missing index-aligned source_record_ids/source_provenance_paths for Layer 2")
+        mk = row["b1_mark_key"]
+        for rid, path_str in zip(raw_sids, raw_paths):
+            rec = _resolve_b2_upstream_record(path_str, primary_doc, bridge_docs_by_name)
+            if rec.get("id") != rid:
+                raise ValueError(f"Layer 2 id mismatch at {path_str}: upstream {rec.get('id')!r} != evaluated {rid!r}")
+            recomputed_vhash = _canonical_b2_vertex_hash(rec)
+            if recomputed_vhash != row["b2_vertex_hash_id"] or recomputed_vhash != mk["b2_vertex_hash_id"]:
+                raise ValueError(
+                    f"Layer 2 canonical vertex hash mismatch for {rid}: upstream {recomputed_vhash} != {row['b2_vertex_hash_id']}"
+                )
+            if "b2_vertex_hash_id" in rec and rec["b2_vertex_hash_id"] != recomputed_vhash:
+                raise ValueError(
+                    f"Layer 2 stored upstream b2_vertex_hash_id {rec['b2_vertex_hash_id']!r} != recomputed {recomputed_vhash!r}"
+                )
+            for field in ("primal_fan_sha256", "target_ray", "S_type"):
+                if rec.get(field) != mk.get(field):
+                    raise ValueError(f"Layer 2 {field} mismatch for {rid}: {rec.get(field)!r} != {mk.get(field)!r}")
+            if _upstream_b2_parity(rec) != mk["parity_t"]:
+                raise ValueError(f"Layer 2 parity_t mismatch for {rid}: {_upstream_b2_parity(rec)!r} != {mk['parity_t']!r}")
+            for h_field in ("h11", "h21", "h21_minus"):
+                if type(rec.get(h_field)) is not int or rec[h_field] != row[h_field]:
+                    raise ValueError(f"Layer 2 {h_field} mismatch for {rid}: {rec.get(h_field)!r} != {row[h_field]!r}")
+            if rec.get("o7_hits_S") is not row["o7_hits_S"]:
+                raise ValueError(f"Layer 2 o7_hits_S mismatch for {rid}: {rec.get('o7_hits_S')!r} != {row['o7_hits_S']!r}")
+            if "s_is_o7" in rec and rec["s_is_o7"] is not row["s_is_o7"]:
+                raise ValueError(f"Layer 2 s_is_o7 mismatch for {rid}: {rec.get('s_is_o7')!r} != {row['s_is_o7']!r}")
+            pairs_verified += 1
+
+    reduced["layer2_upstream_binding_verified"] = True
+    reduced["upstream_source_handoff_sha256"] = src_sha
+    reduced["upstream_bridge_sha256s"] = sorted(bridge_shas)
+    reduced["upstream_provenance_pairs_verified"] = pairs_verified
+    return reduced
 
 
 def _evaluate_b1b_torsion_free_handoff(b1b_data: dict[str, Any]) -> dict[str, Any]:
@@ -1391,6 +1626,105 @@ def _replay_ecosmo_v2_parity(ecosmo_gate: dict[str, Any]) -> dict[str, Any]:
         if out["raw_ecosmo_v2_status"] == pr["expect"]:
             probe_passed += 1
 
+    # 7. Replay all v2.9 boundary_references (9 symbolic irrational edges & 41-place brackets, 3 T33).
+    #    Invariant: keep zero bare Name uses of `ecosmo_gate` (direct Subscript accesses only).
+    try:
+        boundary_refs = ecosmo_gate["boundary_references"]
+    except KeyError:
+        boundary_refs = []
+    try:
+        t33_kills = ecosmo_gate["t33_edge_kills"]
+    except KeyError:
+        t33_kills = {}
+
+    def _is_rational_square(q: Fraction) -> bool:
+        return q >= 0 and math.isqrt(q.numerator) ** 2 == q.numerator and math.isqrt(q.denominator) ** 2 == q.denominator
+
+    def _side_verdict_token(text: str) -> str:
+        for tok in ("SURVIVES_OSC_LCDM", "UNRESOLVED_CONVENTION", "MARGINAL_OSC", "FAIL_OSC"):
+            if tok in text:
+                return tok
+        raise ValueError(f"No recognized verdict token in boundary_reference text: {text!r}")
+
+    ulp41 = decimal.Decimal("1e-41")
+    t33_ids = {"S_min(IO, 0.0225)", "S_max(NO, 0.022)", "S_max(IO, 0.0225)"}
+    brefs_results: list[dict[str, Any]] = []
+    brefs_passed = 0
+    t33_passed = 0
+    t33_seen = 0
+    for br in boundary_refs:
+        bid = br["id"]
+        ord_s = br["ordering"]
+        corner = br["corner"]
+        ml_str = br["lightest_eV"]
+        ml_d = decimal.Decimal(ml_str)
+        ml_f = Fraction(ml_str)
+        d1_f, d2_f = clf.NUFIT6_IC24_SPLITTING_BOX_3SIGMA_FRAC[ord_s][corner]
+
+        if "radicands_with_x2" in br:
+            rads_f = [Fraction(r) for r in br["radicands_with_x2"]]
+            offsets_match = sorted(r - ml_f * ml_f for r in rads_f) == sorted((d1_f, d2_f))
+        else:
+            rads_f = [Fraction(s) for s in br["splittings"]]
+            offsets_match = ml_f == 0 and sorted(rads_f) == sorted((d1_f, d2_f))
+        non_square = len(rads_f) == 2 and not any(_is_rational_square(r) for r in rads_f)
+
+        with decimal.localcontext() as ctx:
+            ctx.prec = 90
+            d1_d = decimal.Decimal(d1_f.numerator) / decimal.Decimal(d1_f.denominator)
+            d2_d = decimal.Decimal(d2_f.numerator) / decimal.Decimal(d2_f.denominator)
+            edge_d = ml_d + (ml_d * ml_d + d1_d).sqrt() + (ml_d * ml_d + d2_d).sqrt()
+            lo_41 = edge_d.quantize(ulp41, rounding=decimal.ROUND_FLOOR)
+            hi_41 = lo_41 + ulp41
+
+        lo_cmp = clf.compare_sum_vs_splitting_corner_exact(ord_s, corner, lo_41, ml_d)
+        hi_cmp = clf.compare_sum_vs_splitting_corner_exact(ord_s, corner, hi_41, ml_d)
+        lo_status = clf.evaluate_ecosmo_v2_point(ord_s, lo_41, cosmology="LCDM", lightest_eV=ml_d)["raw_ecosmo_v2_status"]
+        hi_status = clf.evaluate_ecosmo_v2_point(ord_s, hi_41, cosmology="LCDM", lightest_eV=ml_d)["raw_ecosmo_v2_status"]
+        outside_status, inside_status = (lo_status, hi_status) if corner in ("min", "best") else (hi_status, lo_status)
+        if "outside_verdict" in br:
+            expected_outside = br["outside_verdict"]
+            expected_inside = br["edge_verdict"]
+        else:
+            expected_outside = _side_verdict_token(br["FAIL_side"])
+            expected_inside = _side_verdict_token(br["in_box_side"])
+
+        ok_br = (
+            offsets_match
+            and non_square
+            and (hi_41 - lo_41 == ulp41)
+            and lo_cmp == -1
+            and hi_cmp == 1
+            and outside_status == expected_outside
+            and inside_status == expected_inside
+        )
+        if ok_br:
+            brefs_passed += 1
+        if bid in t33_ids:
+            t33_seen += 1
+            if ok_br and outside_status == "FAIL_OSC":
+                t33_passed += 1
+        brefs_results.append(
+            {
+                "id": bid,
+                "ordering": ord_s,
+                "corner": corner,
+                "lightest_eV": ml_str,
+                "lo_41_eV": str(lo_41),
+                "hi_41_eV": str(hi_41),
+                "lo_cmp": lo_cmp,
+                "hi_cmp": hi_cmp,
+                "lo_status": lo_status,
+                "hi_status": hi_status,
+                "outside_status": outside_status,
+                "inside_status": inside_status,
+                "expected_outside": expected_outside,
+                "expected_inside": expected_inside,
+                "non_square_radicands": non_square,
+                "match": ok_br,
+            }
+        )
+
     all_fixtures_total = (
         len(ecosmo_gate["rows"])
         + len(ecosmo_gate["box_fixtures"])
@@ -1400,7 +1734,7 @@ def _replay_ecosmo_v2_parity(ecosmo_gate: dict[str, Any]) -> dict[str, Any]:
     all_fixtures_passed = rows_passed + box_passed + iv_passed + probe_passed
 
     return {
-        "gate_version": "v2.8",
+        "gate_version": "v2.9" if t33_seen == 3 and len(boundary_refs) == 9 else "v2.8",
         "thresholds_exact_match": thr_match,
         "sum_only_floors_passed": sum_floors_passed,
         "sum_only_floors_total": 4,
@@ -1422,6 +1756,14 @@ def _replay_ecosmo_v2_parity(ecosmo_gate: dict[str, Any]) -> dict[str, Any]:
         "subregion_probes_passed": probe_passed,
         "all_v2_8_expectations_total": all_fixtures_total,
         "all_v2_8_expectations_passed": all_fixtures_passed,
+        "boundary_references_total": len(boundary_refs),
+        "boundary_references_passed": brefs_passed,
+        "boundary_references_t33_total": t33_seen,
+        "boundary_references_t33_passed": t33_passed,
+        "t33_edge_kills_present": bool(t33_kills),
+        "all_v2_9_expectations_total": all_fixtures_total + len(boundary_refs),
+        "all_v2_9_expectations_passed": all_fixtures_passed + brefs_passed,
+        "boundary_references": brefs_results,
         "t24_symbolic_crossings_total": symbolic_crossings_total,
     }
 
@@ -1584,12 +1926,12 @@ def _replay_amd07_hardening(b1b_eval: dict[str, Any]) -> dict[str, Any]:
     m_o7_asym = copy.deepcopy(b1b_eval)
     m_o7_asym["results"][t_idx]["s_is_o7"] = True
     try:
-        _evaluate_b2_moritz_trilayers(m_o7_asym)
+        _reduce_b2_moritz_trilayer_rows(m_o7_asym)
     except ValueError:
         b2_caught += 1
     m_exact_dup = copy.deepcopy(b1b_eval)
     m_exact_dup["results"].append(copy.deepcopy(m_exact_dup["results"][t_idx]))
-    dup_res = _evaluate_b2_moritz_trilayers(m_exact_dup)
+    dup_res = _reduce_b2_moritz_trilayer_rows(m_exact_dup)
     if dup_res["marks_evaluated"] == 10 and dup_res["trilayer_pfv_appearances_across_marks"] == 64:
         b2_caught += 1
     m_relab_dup = copy.deepcopy(b1b_eval)
@@ -1601,7 +1943,7 @@ def _replay_amd07_hardening(b1b_eval: dict[str, Any]) -> dict[str, Any]:
         dup_row["b1_mark_provenance"]["s_is_o7"] = True
     m_relab_dup["results"].append(dup_row)
     try:
-        _evaluate_b2_moritz_trilayers(m_relab_dup)
+        _reduce_b2_moritz_trilayer_rows(m_relab_dup)
     except ValueError:
         b2_caught += 1
 
@@ -1617,7 +1959,7 @@ def _replay_amd07_hardening(b1b_eval: dict[str, Any]) -> dict[str, Any]:
         (_mutate_w0(lambda w: w["M"].pop()), ValueError),
     ):
         try:
-            _evaluate_b2_moritz_trilayers(mut_doc)
+            _reduce_b2_moritz_trilayer_rows(mut_doc)
         except exc_t:
             b2_caught += 1
 
@@ -1678,13 +2020,15 @@ def _replay_amd08_hardening(b1b_eval: dict[str, Any], b1b_raw: dict[str, Any]) -
     ]
     qcd_ula_passed = sum(1 for c in qcd_checks if c)
 
-    # Provenance & witness checks against KS_74_4_05 & raw B1b
+    # Provenance & witness checks against KS_74_4_05 & raw B1b (row-reducer layer)
     prov_passed = 0
     row_b = copy.deepcopy(next(r for r in b1b_eval["results"] if r["polytope_id"] == "KS_74_4_05"))
     alias_b = copy.deepcopy(row_b)
     alias_b["source_record_ids"] = ["KS_74_3_99_ALIAS"]
     alias_b["source_provenance_paths"] = ["candidates[5]"]
-    merged_pairs = _evaluate_b2_moritz_trilayers({"results": [copy.deepcopy(row_b), alias_b]})
+    alias_b["b1_mark_provenance"]["source_record_ids"] = ["KS_74_3_99_ALIAS"]
+    alias_b["b1_mark_provenance"]["source_provenance_paths"] = ["candidates[5]"]
+    merged_pairs = _reduce_b2_moritz_trilayer_rows({"results": [copy.deepcopy(row_b), alias_b]})
     m0 = merged_pairs["marks"][0]
     if m0["source_provenance_pairs"] == [["KS_74_4_05", "candidates[0]"], ["KS_74_3_99_ALIAS", "candidates[5]"]]:
         prov_passed += 1
@@ -1704,7 +2048,7 @@ def _replay_amd08_hardening(b1b_eval: dict[str, Any], b1b_raw: dict[str, Any]) -
         else:
             w["checks"]["cone_interior"] = False
         try:
-            _evaluate_b2_moritz_trilayers({"results": [copy.deepcopy(row_b), m_w]})
+            _reduce_b2_moritz_trilayer_rows({"results": [copy.deepcopy(row_b), m_w]})
         except ValueError:
             prov_passed += 1
 
@@ -1741,7 +2085,7 @@ def _replay_amd08_hardening(b1b_eval: dict[str, Any], b1b_raw: dict[str, Any]) -
     for kind, pl, exc_types in r2_muts:
         try:
             if kind == "b2":
-                _evaluate_b2_moritz_trilayers(pl)
+                _reduce_b2_moritz_trilayer_rows(pl)
             else:
                 _evaluate_b1b_torsion_free_handoff(pl)
         except exc_types:
@@ -1762,6 +2106,388 @@ def _replay_amd08_hardening(b1b_eval: dict[str, Any], b1b_raw: dict[str, Any]) -
         "b2_b1b_provenance_total": 1 + 5 + len(r2_muts),
         "e1b_json_decimal_passed": sum(1 for c in e1b_checks if c),
         "e1b_json_decimal_total": len(e1b_checks),
+    }
+
+
+def _verify_e_schema_4986069a_pins(ingested: dict[str, Any]) -> dict[str, Any]:
+    """Verify E-Schema v3.3.18 (4986069a) schema, axiverse_reference, validate.py, and 7887dd4/036e2c03 pins."""
+    expected_schema_sha = "5586f74cf5917dc7b2fa5b3f548096fc9e27e68c753910a5534f4eb206732cb8"
+    expected_axref_sha = "ae9403248172efff46eda9e6544c62a82a4c13b1fd60957b5ca6e531070bab9d"
+    expected_val_sha = "1e13706618dc1f4a68dec30b1d88a61da517c286f944d9f8f42284726256949f"
+
+    schema_item = ingested["E_schema_v3_3_18_schema"]
+    axref_item = ingested["E_schema_v3_3_18_axiverse_ref"]
+    if schema_item["sha256"] != expected_schema_sha:
+        raise ValueError(f"E-Schema schema.json SHA mismatch: {schema_item['sha256']} != {expected_schema_sha}")
+    if axref_item["sha256"] != expected_axref_sha:
+        raise ValueError(f"E-Schema axiverse_reference.json SHA mismatch: {axref_item['sha256']} != {expected_axref_sha}")
+
+    val_raw = (SCRATCH_ROOT / "wave25_E_survival_schema" / "source" / "validate.py").read_bytes()
+    val_sha = hashlib.sha256(val_raw).hexdigest()
+    if val_sha != expected_val_sha:
+        raise ValueError(f"E-Schema validate.py SHA mismatch: {val_sha} != {expected_val_sha}")
+
+    axref = axref_item["data"]
+    if axref.get("owner_commit") != "7887dd4":
+        raise ValueError(f"Expected literal validate.py owner_commit='7887dd4', got {axref.get('owner_commit')!r}")
+    if axref.get("reference_id") != "e_axiverse_fa_7887dd4":
+        raise ValueError(f"Expected reference_id='e_axiverse_fa_7887dd4', got {axref.get('reference_id')!r}")
+    if axref.get("handoff_sha256") != ingested["E_axiverse_fa_handoff"]["sha256"]:
+        raise ValueError("axiverse_reference handoff_sha256 disagrees with ingested E_axiverse_fa_handoff")
+    if axref.get("design_gate_sha256") != ingested["E_axiverse_fa_design_gate"]["sha256"]:
+        raise ValueError("axiverse_reference design_gate_sha256 disagrees with ingested E_axiverse_fa_design_gate")
+    tau_min = axref["subcorridors"]["bhsr"]["tau_a_min_for_bhsr"]
+    if tau_min != "0.31830988618379067153776752674502872406891929148092":
+        raise ValueError(f"Unexpected tau_a_min_for_bhsr: {tau_min!r}")
+
+    return {
+        "target_commit": "4986069a1aeb6ec422316f3a780688db919adb35",
+        "schema_version": "v3.3.18",
+        "schema_json_sha256": schema_item["sha256"],
+        "axiverse_reference_json_sha256": axref_item["sha256"],
+        "validate_py_sha256": val_sha,
+        "literal_owner_commit": axref["owner_commit"],
+        "literal_reference_id": axref["reference_id"],
+        "signoff_commit": "036e2c03",
+        "signoff_owner": "@swift-krypton",
+        "verified": True,
+    }
+
+
+def _evaluate_link3_wave25_registry(ingested: dict[str, Any]) -> dict[str, Any]:
+    """Fail-closed physical-only registry across Wave 25 Link 3 lanes (B8a, B8b D12/D14, B8c, B1c, B6b/X-B6b)."""
+    b8a = ingested["B8a_d05_handoff"]["data"]
+    if (
+        b8a["verdict"] != "OBSTRUCTED_SCOPED_KAHLER_ALIGNMENT"
+        or b8a["link3_full_pass_claimed"] is not False
+        or b8a["link4_gate5_claimed"] is not False
+    ):
+        raise ValueError(f"Unexpected B8a D05 state: {b8a.get('verdict')!r}")
+
+    b8b = ingested["B8b_d14_handoff"]["data"]
+    if (
+        b8b["verdict"] != "OBSTRUCTED_NEUTRAL_RANK_OR_ALIGNMENT"
+        or b8b["gate_5_credit"] != "OPEN"
+        or b8b["link3_full_pass_claimed"] is not False
+        or b8b["link4_day0_pass_claimed"] is not False
+        or b8b["key_verified_metrics"]["h4_fabricated_proxy_spectrum_used"] is not False
+        or b8b["physics_gates"]["hessian_146x146_fd_verified_pos_def"] is not False
+        or b8b["physics_gates"]["link4_all_73_modes_and_corridors_survives_day0"] is not False
+    ):
+        raise ValueError(f"Unexpected B8b D14 physical-only state: {b8b.get('verdict')!r}")
+    if b8b["co_lane_final_pins"]["XB6b_audit_results"]["sha256"] != ingested["XB6b_audit_results"]["sha256"]:
+        raise ValueError("B8b co_lane_final_pins XB6b SHA mismatch against ingested XB6b audit")
+
+    b8c = ingested["B8c_d09_handoff"]["data"]
+    if (
+        b8c["alpha_prime_gv_control_certified"] is not False
+        or b8c["link3_full_pass_claimed"] is not False
+        or b8c["link4_day0_pass_claimed"] is not False
+        or b8c["verdict_ks74_04"]["verdict"] != "FLUX_BOUND_AND_ALPHA_PRIME_OBSTRUCTED"
+        or b8c["verdict_ks106_4_17_conditional"]["verdict"] != "FLUX_BOUND_AND_CONTROLS_CONDITIONAL"
+    ):
+        raise ValueError("Unexpected B8c D09 state")
+
+    b1c = ingested["B1c_handoff"]["data"]
+    b1c_res = ingested["B1c_results"]["data"]
+    if (
+        b1c["verdict"] != "B1C-HIGH-L-CASE1-ALL-EVEN-HKTY-PASS"
+        or b1c["link3_full_pass_claimed"] is not False
+        or b1c["link4_gate5_claimed"] is not False
+        or b1c["summary_metrics"]["link4_all_5_slots_open"] is not True
+    ):
+        raise ValueError(f"Unexpected B1c state: {b1c.get('verdict')!r}")
+    all_even = b1c_res["P3_ks106_4_17_exact_hkty_gv"]["all_even_finalists"]
+    if len(all_even) != 2:
+        raise ValueError(f"Expected 2 B1c all_even_finalists, got {len(all_even)}")
+
+    b6b = ingested["B6b_results"]["data"]
+    xb6b = ingested["XB6b_audit_results"]["data"]
+    if (
+        b6b["overall_verdict"] != "B6B-EXACT-HKTY-RACETRACK-CANDIDATE"
+        or b6b["summary_counts"]["bad_integrability_count"] != 0
+        or b6b["summary_counts"]["non_integer_gv_count"] != 0
+    ):
+        raise ValueError(f"Unexpected B6b state: {b6b.get('overall_verdict')!r}")
+    if xb6b["verdict_summary"]["verdict"] != "AUDIT_AMENDED_MAJOR":
+        raise ValueError(f"Unexpected X-B6b verdict: {xb6b['verdict_summary']!r}")
+
+    return {
+        "lanes_verified": 5,
+        "physical_only": True,
+        "synthetic_h4_excluded": True,
+        "all_link3_full_pass_claimed_false": True,
+        "all_gate_5_open": True,
+        "lanes": {
+            "B8a_D05": {
+                "commit": "d167930e",
+                "sha256": ingested["B8a_d05_handoff"]["sha256"],
+                "verdict": b8a["verdict"],
+                "link3_full_pass_claimed": False,
+                "link4_gate5_claimed": False,
+            },
+            "B8b_D12_D14": {
+                "commit1_d12_commit": "8b4b9b02",
+                "commit1_d12_sha256": "b635fd2e142fb7be11e40ef29e653a7a265f26b36cd3a2c902a5f6f3c95f6b97",
+                "live_d14_commit": "9de0193a",
+                "live_d14_sha256": ingested["B8b_d14_handoff"]["sha256"],
+                "verdict": b8b["verdict"],
+                "gate_5_credit": b8b["gate_5_credit"],
+                "h4_fabricated_proxy_spectrum_used": False,
+                "synthetic_h4_excluded": True,
+                "link3_full_pass_claimed": False,
+                "link4_day0_pass_claimed": False,
+            },
+            "B8c_D09": {
+                "commit": "891bc31c",
+                "sha256": ingested["B8c_d09_handoff"]["sha256"],
+                "verdict_ks74_04": b8c["verdict_ks74_04"]["verdict"],
+                "verdict_ks106_4_17_conditional": b8c["verdict_ks106_4_17_conditional"]["verdict"],
+                "alpha_prime_gv_control_certified": False,
+                "link3_full_pass_claimed": False,
+                "link4_day0_pass_claimed": False,
+            },
+            "B1c": {
+                "commit": "8509785a",
+                "handoff_sha256": ingested["B1c_handoff"]["sha256"],
+                "results_sha256": ingested["B1c_results"]["sha256"],
+                "verdict": b1c["verdict"],
+                "all_even_finalists_count": len(all_even),
+                "w72_w73_multi_shell_w0_dkm": [float(f["multi_shell_li2"]["w0_dkm"]) for f in all_even],
+                "rank_caveat": "P2/dP0 105/105 full-rank vs dP1/F0 104/105 (#9137)",
+                "link3_full_pass_claimed": False,
+                "link4_gate5_claimed": False,
+            },
+            "B6b_XB6b": {
+                "b6b_commit": "fcc57db5",
+                "b6b_results_sha256": ingested["B6b_results"]["sha256"],
+                "b6b_verdict": b6b["overall_verdict"],
+                "exact_hkty_weak_gs_small_w0_count": int(b6b["summary_counts"]["exact_hkty_weak_gs_small_w0_count"]),
+                "xb6b_commit": "fbd264ed",
+                "xb6b_audit_sha256": ingested["XB6b_audit_results"]["sha256"],
+                "xb6b_verdict": xb6b["verdict_summary"]["verdict"],
+                "xb6b_counts": xb6b["verdict_summary"]["counts"],
+                "b6b_amd01_status": "05117979_awaiting_spline_audit_not_promoted",
+            },
+        },
+    }
+
+
+def _replay_amd09_hardening(
+    b1_eval: dict[str, Any],
+    b1b_eval: dict[str, Any],
+    case1_eval: dict[str, Any],
+    ecosmo_v2_parity: dict[str, Any],
+    ingested: dict[str, Any],
+) -> dict[str, Any]:
+    """Replay AMD-09 exact-Fraction BHSR, lossless E-cosmo echo, tagged-null gravity, and B2 Layer 1+2 binding."""
+    from decimal import Decimal
+
+    bhsr_passed = 0
+    bhsr_total = 0
+
+    # 1. Binary64 1e14 GeV window, 6.5e-13 Cyg quench/exclusion, SMBH [1e15 - 1/16, 1e15) tie-window, and 19 #3248 points.
+    bhsr_cases = [
+        (Decimal("5e-12"), Decimal("5e-12"), Decimal("99999999999999.99999999999999999999"), Decimal("99999999999999.99999999999999999999"), "OPEN", []),
+        (Decimal("5e-12"), Decimal("5e-12"), Decimal("99999999999999.9922"), Decimal("99999999999999.9922"), "OPEN", []),
+        (Decimal("5e-12"), Decimal("5e-12"), Decimal("100000000000000"), Decimal("100000000000000"), "FLAGGED_SENSITIVITY", []),
+        (Decimal("6.5e-13"), Decimal("6.5e-13"), Decimal("451886461784.481345479206084931754635811727"), Decimal("451886461784.481345479206084931754635811727"), "WITHIN_SCREEN", []),
+        (Decimal("6.5e-13"), Decimal("6.5e-13"), Decimal("451886461784.481345479206084931764635811727"), Decimal("451886461784.481345479206084931764635811727"), "WITHIN_SCREEN", []),
+        (Decimal("6.5e-13"), Decimal("6.5e-13"), Decimal("451886461784.481345479206084931774635811727"), Decimal("451886461784.481345479206084931774635811727"), "OPEN", []),
+        (Decimal("6.5e-13"), Decimal("6.5e-13"), Decimal("43183203011870.9882660889040716324122002739"), Decimal("43183203011870.9882660889040716324122002739"), "OPEN", []),
+        (Decimal("6.5e-13"), Decimal("6.5e-13"), Decimal("43183203011870.9882660889040716324322002739"), Decimal("43183203011870.9882660889040716324322002739"), "EXCLUDED_95", ["Cyg_X1_Cnsrv"]),
+    ]
+    pts_3248 = [
+        ("5e-13", "94873497017080.5612205973222453764315082", "OPEN", []),
+        ("5e-13", "94873497017080.5612205973222453764316024", "EXCLUDED_95", ["Cyg_X1_Cnsrv"]),
+        ("8e-13", "23162474857685.6838917473931263126052867", "OPEN", []),
+        ("8e-13", "23162474857685.6838917473931263126053808", "EXCLUDED_95", ["Cyg_X1_Cnsrv"]),
+        ("1e-12", "12777993063684.3060296440808835464952432", "OPEN", []),
+        ("1e-12", "12777993063684.3060296440808835464953374", "EXCLUDED_95", ["GRS_1915_105"]),
+        ("1e-12", "42214737069395.5922027158906130641849721", "EXCLUDED_95", ["GRS_1915_105"]),
+        ("1e-12", "42214737069395.5922027158906130641850662", "EXCLUDED_95", ["GRS_1915_105", "M33_X7"]),
+        ("1.2e-12", "7394671911854.3437671551394002005180641", "OPEN", []),
+        ("1.2e-12", "7394671911854.3437671551394002005181582", "EXCLUDED_95", ["GRS_1915_105"]),
+        ("1.2e-12", "66830210687399.3319031072496524562907441", "EXCLUDED_95", ["GRS_1915_105", "LMC_X1"]),
+        ("1.2e-12", "66830210687399.3319031072496524562908382", "EXCLUDED_95", ["GRO_J1655_40", "GRS_1915_105", "LMC_X1"]),
+        ("1.5e-12", "21552114008832.1920492258657505241387540", "OPEN", []),
+        ("1.5e-12", "21552114008832.1920492258657505241388481", "EXCLUDED_95", ["LMC_X1"]),
+        ("2e-12", "14435325508478.2556910711659249305587103", "OPEN", []),
+        ("2e-12", "14435325508478.2556910711659249305588044", "EXCLUDED_95", ["GRO_J1655_40"]),
+        ("1e-12", "124099319567.5631895022269710743857900", "WITHIN_SCREEN", []),
+        ("1e-12", "124099319567.5631895022269710743858842", "OPEN", []),
+        ("1e-12", "16286381644.1826667771962441190905455658", "WITHIN_SCREEN", []),
+    ]
+    for m_s, f_s, exp_raw, exp_bhs in pts_3248:
+        bhsr_cases.append((Decimal(m_s), Decimal(m_s), Decimal(f_s), Decimal(f_s), exp_raw, exp_bhs))
+
+    for m_lo, m_hi, f_lo, f_hi, exp_raw, exp_bhs in bhsr_cases:
+        bhsr_total += 1
+        res = clf.classify_axiverse_bhsr(m_lo, m_hi, f_lo, f_hi, True, strict_decimal=True)
+        if (
+            res["raw_7887dd4_status"] == exp_raw
+            and sorted(res.get("excluding_bhs") or []) == sorted(exp_bhs)
+            and res["evaluation_method"] == "exact_rational_direct_bhsr_v1"
+        ):
+            bhsr_passed += 1
+
+    smbh_below = Decimal("999999999999999.99999999999999999999")
+    tie_below = Decimal("999999999999999.93749999999999999999")
+    tie_half = Decimal("999999999999999.9375")
+    tie_mid = Decimal("999999999999999.96875")
+    tie_above = Decimal("999999999999999.93750000000000000001")
+    for m_s in (Decimal("2.6e-21"), Decimal("1e-18"), Decimal("9.6e-17")):
+        for f_ok in (smbh_below, tie_below, tie_half, tie_mid, tie_above):
+            bhsr_total += 1
+            r = clf.classify_axiverse_bhsr(m_s, m_s, f_ok, f_ok, True, strict_decimal=True)
+            if r["raw_7887dd4_status"] == "WITHIN_SCREEN" and r["evaluation_method"] == "exact_rational_direct_bhsr_v1":
+                bhsr_passed += 1
+        bhsr_total += 1
+        if clf.classify_axiverse_bhsr(m_s, m_s, tie_half, Decimal("1e15"), True, strict_decimal=True)["raw_7887dd4_status"] == "OPEN":
+            bhsr_passed += 1
+
+    # 2. Lossless E-cosmo decimal echo + binary64 underflow/overflow guard (5 checks)
+    ecosmo_echo_passed = 0
+    near = Decimal("1e-24")
+    e_lo = clf.evaluate_ecosmo_v2_point("NO", Decimal("0.101") - near)
+    e_hi = clf.evaluate_ecosmo_v2_point("NO", Decimal("0.101") + near)
+    zero_pt = clf.evaluate_ecosmo_v2_point("NO", Decimal("0"))
+    tiny_pt = clf.evaluate_ecosmo_v2_point("NO", Decimal("1e-400"), lightest_eV=Decimal("1e-401"))
+    huge_pt = clf.evaluate_ecosmo_v2_point("NO", Decimal("1e401"), lightest_eV=Decimal("1e400"))
+    if e_lo["raw_ecosmo_v2_status"] == "SURVIVES_OSC_LCDM" and e_hi["raw_ecosmo_v2_status"] == "UNRESOLVED_CONVENTION" and e_lo["sum_eV_exact"] != e_hi["sum_eV_exact"]:
+        ecosmo_echo_passed += 1
+    if zero_pt["sum_eV"] == 0.0 and zero_pt["sum_eV_float_representable"] is True and zero_pt["sum_eV_exact"] == "0":
+        ecosmo_echo_passed += 1
+    if tiny_pt["sum_eV"] is None and tiny_pt["sum_eV_float_representable"] is False and tiny_pt["sum_eV_exact"] == "1E-400":
+        ecosmo_echo_passed += 1
+    if huge_pt["sum_eV"] is None and huge_pt["sum_eV_float_representable"] is False and huge_pt["lightest_eV"] is None:
+        ecosmo_echo_passed += 1
+    if clf.dumps_strict_json(tiny_pt) and clf.dumps_strict_json(huge_pt):
+        ecosmo_echo_passed += 1
+
+    # 3. Gravity tagged-null endpoint signatures (3 checks)
+    grav_sig_passed = 0
+    g_base = {
+        "model": "single_yukawa",
+        "matched_single_yukawa": True,
+        "construction": clf.LEE_CONSTRUCTION_ID,
+        "harmonics_complete": True,
+    }
+    g_cases = [
+        dict(g_base, alpha=[None, 1], range_um=[50, 50]),
+        dict(g_base, alpha=[1, None], range_um=[50, 50]),
+        dict(g_base, alpha=[1, 1], range_um=[None, 50]),
+        dict(g_base, alpha=[1, 1], range_um=[50, None]),
+        dict(g_base, alpha=[1, 1], range_um=[None, None]),
+    ]
+    if len({clf.canonical_short_range_gravity_signature(p) for p in g_cases}) == 5 and all(
+        clf.classify_short_range_gravity_mapping(p)["status"] == "TEMPLATE_CHECK_REQUIRED" for p in g_cases
+    ):
+        grav_sig_passed += 1
+    g_alias = dict(g_base, alpha=[Decimal("1.0"), Decimal("1e0")], lambda_um=[None, Decimal("5e1")])
+    if clf.canonical_short_range_gravity_signature(g_cases[2]) == clf.canonical_short_range_gravity_signature(g_alias):
+        grav_sig_passed += 1
+    if clf.canonical_short_range_gravity_signature(g_cases[4]) != clf.canonical_short_range_gravity_signature(dict(g_base, alpha=[1, 1])):
+        grav_sig_passed += 1
+
+    # 4. B2 Layer 1 + mandatory Layer 2 upstream tamper rejections (8 checks)
+    b2_layer_passed = 0
+    b1b_sha = b1b_eval["source_handoff_sha256"]
+    b1b_raw_doc = ingested["B1b_to_B2_handoff"]["data"]
+    sl4z_sha = ingested["B1b_sl4z_bridge"]["sha256"]
+    sl4z_doc = ingested["B1b_sl4z_bridge"]["data"]
+    row_04 = copy.deepcopy(next(r for r in b1b_eval["results"] if r["polytope_id"] == "KS_74_4_04"))
+
+    # (a) missing source_handoff_sha256
+    no_sha = copy.deepcopy(b1b_eval)
+    no_sha.pop("source_handoff_sha256")
+    try:
+        _evaluate_b2_moritz_trilayers(no_sha)
+    except ValueError:
+        b2_layer_passed += 1
+
+    # (b) unknown source_handoff_sha256
+    bad_sha = copy.deepcopy(b1b_eval)
+    bad_sha["source_handoff_sha256"] = "0" * 64
+    try:
+        _evaluate_b2_moritz_trilayers(bad_sha)
+    except ValueError:
+        b2_layer_passed += 1
+
+    # (c) bad bridge SHA in extra_mark_sources
+    bad_bridge = copy.deepcopy(b1b_eval)
+    bad_bridge["extra_mark_sources"][0]["sha256"] = "1" * 64
+    try:
+        _evaluate_b2_moritz_trilayers(bad_bridge)
+    except ValueError:
+        b2_layer_passed += 1
+
+    # (d) Layer 1 top-only KS_74_4_04 swap
+    top_swap = copy.deepcopy(row_04)
+    top_swap["source_provenance_paths"].reverse()
+    try:
+        _reduce_b2_moritz_trilayer_rows({"results": [top_swap]})
+    except ValueError:
+        b2_layer_passed += 1
+
+    # (e) Layer 2 both-copies KS_74_4_04 swap WITH pinned B1b SHA
+    both_swap = copy.deepcopy(row_04)
+    both_swap["source_provenance_paths"].reverse()
+    both_swap["b1_mark_provenance"]["source_provenance_paths"].reverse()
+    try:
+        _evaluate_b2_moritz_trilayers({"source_handoff_sha256": b1b_sha, "results": [both_swap]})
+    except ValueError:
+        b2_layer_passed += 1
+
+    # (f) Layer 2 forged non-upstream both-copies alias WITH pinned B1b SHA
+    forged_alias = copy.deepcopy(next(r for r in b1b_eval["results"] if r["polytope_id"] == "KS_74_4_05"))
+    forged_alias["source_record_ids"] = ["KS_74_3_99_ALIAS"]
+    forged_alias["source_provenance_paths"] = ["candidates[5]"]
+    forged_alias["b1_mark_provenance"]["source_record_ids"] = ["KS_74_3_99_ALIAS"]
+    forged_alias["b1_mark_provenance"]["source_provenance_paths"] = ["candidates[5]"]
+    try:
+        _evaluate_b2_moritz_trilayers({"source_handoff_sha256": b1b_sha, "results": [forged_alias]})
+    except ValueError:
+        b2_layer_passed += 1
+
+    # (g) Layer 2 tampered b2_vertex_hash_id WITH pinned B1b SHA
+    bad_vhash = copy.deepcopy(next(r for r in b1b_eval["results"] if r["polytope_id"] == "KS_74_4_05"))
+    bad_vhash["b2_vertex_hash_id"] = "ks_h74_4_000000000000"
+    bad_vhash["b1_mark_key"]["b2_vertex_hash_id"] = "ks_h74_4_000000000000"
+    try:
+        _evaluate_b2_moritz_trilayers({"source_handoff_sha256": b1b_sha, "results": [bad_vhash]})
+    except ValueError:
+        b2_layer_passed += 1
+
+    # (h) Layer 2 upstream dual_vertices_M mutation rejected
+    mut_raw = copy.deepcopy(b1b_raw_doc)
+    mut_raw["candidates"][0]["dual_vertices_M"][0][0] += 1
+    try:
+        _evaluate_b2_moritz_trilayers(
+            b1b_eval,
+            upstream_sources={b1b_sha: mut_raw},
+            bridge_sources={sl4z_sha: sl4z_doc},
+        )
+    except ValueError:
+        b2_layer_passed += 1
+
+    # Also verify live pair sums (9 B1 + 11 B1b + 11 Case1 = 31) and E-cosmo v2.9 boundary refs (9/9)
+    total_live_pairs = sum(
+        sum(len(r["source_record_ids"]) for r in doc["results"])
+        for doc in (b1_eval, b1b_eval, case1_eval)
+    )
+    return {
+        "bhsr_exact_rational_passed": bhsr_passed,
+        "bhsr_exact_rational_total": bhsr_total,
+        "ecosmo_lossless_echo_passed": ecosmo_echo_passed,
+        "ecosmo_lossless_echo_total": 5,
+        "gravity_tagged_null_sig_passed": grav_sig_passed,
+        "gravity_tagged_null_sig_total": 3,
+        "b2_layer1_layer2_tamper_passed": b2_layer_passed,
+        "b2_layer1_layer2_tamper_total": 8,
+        "live_b2_upstream_pairs_verified": total_live_pairs,
+        "ecosmo_v29_boundary_refs_passed": ecosmo_v2_parity["boundary_references_passed"],
+        "ecosmo_v29_boundary_refs_total": ecosmo_v2_parity["boundary_references_total"],
     }
 
 
@@ -1791,14 +2517,36 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     bhsr_union = ingested["E_axiverse_fa_handoff"]["data"]["bhsr_conservative_union"]
     bhsr_bands = _compute_bhsr_kill_bands(float(bhsr_union["m_min_eV"]), float(bhsr_union["m_max_eV"]))
     bhsr_parity = _replay_bhsr_7887dd4_parity(ingested["E_axiverse_fa_design_gate"]["data"])
-    ecosmo_v2_parity = _replay_ecosmo_v2_parity(ingested["E_cosmo_v2_8_design_gate"]["data"])
+    ecosmo_v2_parity = _replay_ecosmo_v2_parity(ingested["E_cosmo_v2_9_design_gate"]["data"])
     decimal_replay = _replay_decimal_precision_fixtures(ingested["gravity_raw_json_7_fixtures"]["data"])
-    b2_trilayer_cascade = _evaluate_b2_moritz_trilayers(ingested["B2_b1_trilayer_evaluated"]["data"])
-    b2_b1b_evaluated_cascade = _evaluate_b2_moritz_trilayers(ingested["B2_b1b_trilayer_evaluated"]["data"])
-    b2_case1_p2_evaluated_cascade = _evaluate_b2_moritz_trilayers(ingested["B2_case1_p2_evaluated"]["data"])
+    b2_upstream_map = {
+        ingested["B2_b1_to_b2_handoff"]["sha256"]: ingested["B2_b1_to_b2_handoff"]["data"],
+        ingested["B1b_to_B2_handoff"]["sha256"]: ingested["B1b_to_B2_handoff"]["data"],
+        ingested["B2_case1_p2_marks"]["sha256"]: ingested["B2_case1_p2_marks"]["data"],
+    }
+    b2_bridge_map = {
+        ingested["B1b_sl4z_bridge"]["sha256"]: ingested["B1b_sl4z_bridge"]["data"],
+    }
+    b2_trilayer_cascade = _evaluate_b2_moritz_trilayers(
+        ingested["B2_b1_trilayer_evaluated"]["data"],
+        upstream_sources=b2_upstream_map,
+        bridge_sources=b2_bridge_map,
+    )
+    b2_b1b_evaluated_cascade = _evaluate_b2_moritz_trilayers(
+        ingested["B2_b1b_trilayer_evaluated"]["data"],
+        upstream_sources=b2_upstream_map,
+        bridge_sources=b2_bridge_map,
+    )
+    b2_case1_p2_evaluated_cascade = _evaluate_b2_moritz_trilayers(
+        ingested["B2_case1_p2_evaluated"]["data"],
+        upstream_sources=b2_upstream_map,
+        bridge_sources=b2_bridge_map,
+    )
     b1b_torsion_free_cascade = _evaluate_b1b_torsion_free_handoff(ingested["B1b_to_B2_handoff"]["data"])
     corridors_50d = _compute_corridors_50d()
     link3_matrix = _evaluate_link3_classes(ingested)
+    link3_wave25_registry = _evaluate_link3_wave25_registry(ingested)
+    e_schema_4986069a = _verify_e_schema_4986069a_pins(ingested)
     gravity_replay = _replay_gravity_fixtures(
         ingested["gravity_12_fixtures"]["data"],
         ingested["gravity_v4_design_gate"]["data"],
@@ -1810,6 +2558,13 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     amd08_replay = _replay_amd08_hardening(
         ingested["B2_b1b_trilayer_evaluated"]["data"],
         ingested["B1b_to_B2_handoff"]["data"],
+    )
+    amd09_replay = _replay_amd09_hardening(
+        ingested["B2_b1_trilayer_evaluated"]["data"],
+        ingested["B2_b1b_trilayer_evaluated"]["data"],
+        ingested["B2_case1_p2_evaluated"]["data"],
+        ecosmo_v2_parity,
+        ingested,
     )
 
     # Cross-check against X-E-AxionIso audited counterexample (69f07a4)
@@ -1834,6 +2589,8 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         "classifier_sha256": clf_sha,
         "ingested_artifacts": ingested_manifest,
         "link3_model_class_matrix": link3_matrix,
+        "link3_wave25_registry": link3_wave25_registry,
+        "e_schema_4986069a_pins": e_schema_4986069a,
         "backward_day0_corridors_50d": {
             "e3_unquenched_bhsr_tau_kill_bands": bhsr_bands,
             "tensor_cdi_neutrino_ceilings": corridors_50d,
@@ -1856,6 +2613,7 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         "stress_benchmark_10k": stress_10k,
         "amd07_hardening_replay": amd07_replay,
         "amd08_hardening_replay": amd08_replay,
+        "amd09_hardening_replay": amd09_replay,
         "lean_summary": {
             "exit_code": lean_status["exit_code"],
             "warning_count": lean_status["warning_count"],
@@ -1883,12 +2641,16 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
             "results/lean_status.json": hashlib.sha256(lean_text.encode("utf-8")).hexdigest(),
         },
         "policy_contracts": {
-            "gravity_raw_json_default_mode": "strict_explicit_3_evidence_fields_and_shared_mapping_signature",
-            "ecosmo_empty_paired_splitting_box": "FAIL_OSC_outside_closed_nufit6_box_per_ecosmo_v2_8_d38",
-            "ecosmo_nonempty_joint_box_clipping": "unclipped_UNRESOLVED_INTERVAL_with_symbolic_rule_b_edges_per_ecosmo_v2_8_d38",
-            "axiverse_bhsr_large_tau_disjoint_mass": "outward_64_digit_3_region_enclosure_plus_direct_decimal_and_1_over_pi_strip_OPEN",
+            "gravity_raw_json_default_mode": "strict_explicit_3_evidence_fields_and_shared_mapping_signature_with_tagged_null_endpoints",
+            "ecosmo_empty_paired_splitting_box": "FAIL_OSC_outside_closed_nufit6_box_per_ecosmo_v2_9_d105",
+            "ecosmo_nonempty_joint_box_clipping": "unclipped_UNRESOLVED_INTERVAL_with_symbolic_rule_b_edges_and_41place_boundary_roles",
+            "ecosmo_lossless_numeric_echo": "exact_decimal_strings_with_float_representability_guard_zero_underflow_overflow_safe",
+            "axiverse_bhsr_large_tau_disjoint_mass": "outward_64_digit_3_region_enclosure_and_1_over_pi_strip_OPEN",
+            "axiverse_bhsr_direct": "exact_rational_direct_bhsr_v1_fourth_power_and_smbh_floor_tie_window_exact",
             "e1a_e1b_strict_decimal_and_fraction": "exact_Fraction_comparisons_classify_proton_dim5_json_and_dumps_strict_json_decimal",
-            "b2_mark_identity_and_witness_validation": "r2b_geom_r2c_torsion_r6_gravity_signature_witness_cert_and_aligned_pairs",
+            "b2_layer1_and_layer2_upstream_binding": "mandatory_source_handoff_sha256_sl4z_bridge_top_vs_provenance_and_31_pair_canonical_vertex_hash",
+            "e_schema_v3_3_18_4986069a": "validate_py_1e137066_owner_commit_7887dd4_literal_and_036e2c03_signoff",
+            "link3_wave25_physical_only_registry": "b8a_d05_b8b_d12_d14_b8c_d09_b1c_b6b_xb6b_synthetic_h4_excluded_gate5_OPEN",
             "numeric_precision_scope": {
                 "exact_decimal_or_fraction": [
                     "short_range_gravity_2d_box",
@@ -1897,11 +2659,12 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
                     "proton_dim6_p_epio",
                     "proton_dim5_p_Knu",
                     "primordial_r_bk18",
+                    "axiverse_bhsr_direct_7887dd4",
                     "axiverse_ula_table2_7887dd4",
                     "axiverse_qcd_axion_7887dd4",
                 ],
                 "outward_64digit_log_or_decimal_then_binary64": [
-                    "axiverse_bhsr_7887dd4",
+                    "axiverse_bhsr_log_tau_iib_instanton_7887dd4",
                     "harmonic_axion_cdi",
                 ],
             },
@@ -1948,6 +2711,28 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
             "ecosmo_v2_8_expectations_passed": ecosmo_v2_parity["all_v2_8_expectations_passed"],
             "ecosmo_v2_8_expectations_total": ecosmo_v2_parity["all_v2_8_expectations_total"],
             "ecosmo_v2_8_t24_symbolic_crossings": ecosmo_v2_parity["t24_symbolic_crossings_total"],
+            "ecosmo_v2_9_boundary_refs_passed": ecosmo_v2_parity["boundary_references_passed"],
+            "ecosmo_v2_9_boundary_refs_total": ecosmo_v2_parity["boundary_references_total"],
+            "ecosmo_v2_9_t33_passed": ecosmo_v2_parity["boundary_references_t33_passed"],
+            "ecosmo_v2_9_t33_total": ecosmo_v2_parity["boundary_references_t33_total"],
+            "ecosmo_v2_9_expectations_passed": ecosmo_v2_parity["all_v2_9_expectations_passed"],
+            "ecosmo_v2_9_expectations_total": ecosmo_v2_parity["all_v2_9_expectations_total"],
+            "b2_upstream_pairs_verified": (
+                b2_trilayer_cascade["upstream_provenance_pairs_verified"]
+                + b2_b1b_evaluated_cascade["upstream_provenance_pairs_verified"]
+                + b2_case1_p2_evaluated_cascade["upstream_provenance_pairs_verified"]
+            ),
+            "e_schema_4986069a_verified": e_schema_4986069a["verified"],
+            "link3_registry_lanes_verified": link3_wave25_registry["lanes_verified"],
+            "ingested_artifacts_verified": len(ingested_manifest),
+            "amd09_bhsr_exact_rational_passed": amd09_replay["bhsr_exact_rational_passed"],
+            "amd09_bhsr_exact_rational_total": amd09_replay["bhsr_exact_rational_total"],
+            "amd09_ecosmo_lossless_echo_passed": amd09_replay["ecosmo_lossless_echo_passed"],
+            "amd09_ecosmo_lossless_echo_total": amd09_replay["ecosmo_lossless_echo_total"],
+            "amd09_gravity_tagged_null_sig_passed": amd09_replay["gravity_tagged_null_sig_passed"],
+            "amd09_gravity_tagged_null_sig_total": amd09_replay["gravity_tagged_null_sig_total"],
+            "amd09_b2_layer1_layer2_tamper_passed": amd09_replay["b2_layer1_layer2_tamper_passed"],
+            "amd09_b2_layer1_layer2_tamper_total": amd09_replay["b2_layer1_layer2_tamper_total"],
             "gravity_fixtures_passed": gravity_replay["cases_passed"],
             "gravity_fixtures_total": gravity_replay["cases_total"],
             "gravity_v4_controls_passed": gravity_replay["v4_controls_passed"],

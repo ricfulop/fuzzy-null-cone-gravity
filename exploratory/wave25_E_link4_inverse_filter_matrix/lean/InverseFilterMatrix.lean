@@ -573,7 +573,64 @@ theorem b2_dedup_validates_gravity_and_rejects_cert_conflict :
     b2DedupAccept true true false false = false := by
   decide
 
+def classifySmbhFloorScaled (scopeVerified belowSmbhFloor tieInWindow : Bool) : SlotStatus :=
+  if !scopeVerified then SlotStatus.openSlot
+  else if belowSmbhFloor then SlotStatus.compatible
+  else if tieInWindow then SlotStatus.openBounded
+  else SlotStatus.excluded
+
+-- (43) BHSR SMBH threshold: strictly below floor clears (even in float tie-window) and tie-window at/above floor stays openBounded (AMD-09).
+theorem bhsr_smbh_tie_window_below_floor_clears :
+    classifySmbhFloorScaled true true true = SlotStatus.compatible ∧
+    classifySmbhFloorScaled true true false = SlotStatus.compatible ∧
+    classifySmbhFloorScaled true false true = SlotStatus.openBounded ∧
+    classifySmbhFloorScaled true false false = SlotStatus.excluded ∧
+    classifySmbhFloorScaled false true true = SlotStatus.openSlot := by
+  decide
+
+-- (44) Exact positive Int fourth-power monotonicity used in BHSR (M_Pl/f_a)^4 bounds without float precision loss (AMD-09).
+theorem bhsr_exact_fourth_power_order (a b : Int) (ha : 0 < a) (hab : a < b) :
+    a * a * a * a < b * b * b * b := by
+  have hb : 0 < b := Int.lt_trans ha hab
+  have h2 : a * a < b * b :=
+    Int.lt_trans (Int.mul_lt_mul_of_pos_right hab ha) (Int.mul_lt_mul_of_pos_left hab hb)
+  have ha2 : 0 < a * a := Int.mul_pos ha ha
+  have hb2 : 0 < b * b := Int.mul_pos hb hb
+  have h3 : a * a * a < b * b * b :=
+    Int.lt_trans (Int.mul_lt_mul_of_pos_right h2 ha) (Int.mul_lt_mul_of_pos_left hab hb2)
+  have ha3 : 0 < a * a * a := Int.mul_pos ha2 ha
+  have hb3 : 0 < b * b * b := Int.mul_pos hb2 hb
+  exact Int.lt_trans (Int.mul_lt_mul_of_pos_right h3 ha) (Int.mul_lt_mul_of_pos_left hab hb3)
+
+def ecosmoFloatEchoSafe (decimalExact floatRepresentable : Bool) : Bool :=
+  decimalExact && floatRepresentable
+
+-- (45) E-cosmo lossless numeric echo requires both exact decimal parsing and binary64 representability (AMD-09).
+theorem ecosmo_lossless_echo_underflow_overflow_safe :
+    ecosmoFloatEchoSafe true true = true ∧
+    ecosmoFloatEchoSafe true false = false ∧
+    ecosmoFloatEchoSafe false true = false ∧
+    ecosmoFloatEchoSafe false false = false := by
+  decide
+
+def b2Layer2Accept (shaBound bridgeBound idMatch vertexHashMatch geomMatch : Bool) : Bool :=
+  shaBound && bridgeBound && idMatch && vertexHashMatch && geomMatch
+
+-- (46) B2 Layer 2 mandatory upstream handoff binding rejects unpinned hashes, missing SL4Z bridges, swapped row ids, vertex-hash aliasing, and geometry drift (AMD-09).
+theorem b2_layer2_upstream_binding_rejects_swap_and_alias :
+    b2Layer2Accept true true true true true = true ∧
+    b2Layer2Accept false true true true true = false ∧
+    b2Layer2Accept true false true true true = false ∧
+    b2Layer2Accept true true false true true = false ∧
+    b2Layer2Accept true true true false true = false ∧
+    b2Layer2Accept true true true true false = false := by
+  decide
+
 #print axioms bhsr_three_region_disjoint_no_endpoint_mix
 #print axioms qcd_dfsz_requires_exact_unit_dm_fraction
 #print axioms ecosmo_v2_8_outside_box_fail_osc_and_straddle_unclipped
 #print axioms b2_dedup_validates_gravity_and_rejects_cert_conflict
+#print axioms bhsr_smbh_tie_window_below_floor_clears
+#print axioms bhsr_exact_fourth_power_order
+#print axioms ecosmo_lossless_echo_underflow_overflow_safe
+#print axioms b2_layer2_upstream_binding_rejects_swap_and_alias

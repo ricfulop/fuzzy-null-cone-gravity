@@ -1,4 +1,4 @@
-"""Compile pure-Init Lean 4.36.0 theorems and run 21 live Lean mutation checks."""
+"""Compile pure-Init Lean 4.36.0 theorems and run 24 live Lean mutation checks."""
 
 from __future__ import annotations
 
@@ -180,6 +180,21 @@ def check_lean() -> dict[str, Any]:
             "M21_b2_dedup_skips_second_row_gravity",
             r"if !gravityValid \|\| !keysConsistent then false",
             "if (!gravityValid && geomNew) || !keysConsistent then false",
+        ),
+        (
+            "M22_bhsr_tie_window_masks_below_smbh_floor",
+            r"  else if belowSmbhFloor then SlotStatus\.compatible\n  else if tieInWindow then SlotStatus\.openBounded",
+            "  else if tieInWindow then SlotStatus.openBounded\n  else if belowSmbhFloor then SlotStatus.compatible",
+        ),
+        (
+            "M23_ecosmo_echo_allows_nonrepresentable_float",
+            r"  decimalExact && floatRepresentable",
+            "  decimalExact",
+        ),
+        (
+            "M24_b2_layer2_skips_id_or_vertex_hash",
+            r"  shaBound && bridgeBound && idMatch && vertexHashMatch && geomMatch",
+            "  shaBound && bridgeBound && geomMatch",
         ),
     ]
 

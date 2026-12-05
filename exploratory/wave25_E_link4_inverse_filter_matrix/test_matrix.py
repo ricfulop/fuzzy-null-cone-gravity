@@ -1,6 +1,8 @@
-"""Full verification, figure, and exhaustive leaf-tamper test suite for Wave 25 E-Matrix (AMD-08)."""
+"""Full verification, figure, and exhaustive leaf-tamper test suite for Wave 25 E-Matrix (AMD-09)."""
 
 from __future__ import annotations
+
+import ast
 
 import copy
 import hashlib
@@ -71,12 +73,16 @@ def validate_handoff(
 
     pc = handoff.get("policy_contracts")
     expected_pc = {
-        "gravity_raw_json_default_mode": "strict_explicit_3_evidence_fields_and_shared_mapping_signature",
-        "ecosmo_empty_paired_splitting_box": "FAIL_OSC_outside_closed_nufit6_box_per_ecosmo_v2_8_d38",
-        "ecosmo_nonempty_joint_box_clipping": "unclipped_UNRESOLVED_INTERVAL_with_symbolic_rule_b_edges_per_ecosmo_v2_8_d38",
-        "axiverse_bhsr_large_tau_disjoint_mass": "outward_64_digit_3_region_enclosure_plus_direct_decimal_and_1_over_pi_strip_OPEN",
+        "gravity_raw_json_default_mode": "strict_explicit_3_evidence_fields_and_shared_mapping_signature_with_tagged_null_endpoints",
+        "ecosmo_empty_paired_splitting_box": "FAIL_OSC_outside_closed_nufit6_box_per_ecosmo_v2_9_d105",
+        "ecosmo_nonempty_joint_box_clipping": "unclipped_UNRESOLVED_INTERVAL_with_symbolic_rule_b_edges_and_41place_boundary_roles",
+        "ecosmo_lossless_numeric_echo": "exact_decimal_strings_with_float_representability_guard_zero_underflow_overflow_safe",
+        "axiverse_bhsr_large_tau_disjoint_mass": "outward_64_digit_3_region_enclosure_and_1_over_pi_strip_OPEN",
+        "axiverse_bhsr_direct": "exact_rational_direct_bhsr_v1_fourth_power_and_smbh_floor_tie_window_exact",
         "e1a_e1b_strict_decimal_and_fraction": "exact_Fraction_comparisons_classify_proton_dim5_json_and_dumps_strict_json_decimal",
-        "b2_mark_identity_and_witness_validation": "r2b_geom_r2c_torsion_r6_gravity_signature_witness_cert_and_aligned_pairs",
+        "b2_layer1_and_layer2_upstream_binding": "mandatory_source_handoff_sha256_sl4z_bridge_top_vs_provenance_and_31_pair_canonical_vertex_hash",
+        "e_schema_v3_3_18_4986069a": "validate_py_1e137066_owner_commit_7887dd4_literal_and_036e2c03_signoff",
+        "link3_wave25_physical_only_registry": "b8a_d05_b8b_d12_d14_b8c_d09_b1c_b6b_xb6b_synthetic_h4_excluded_gate5_OPEN",
         "numeric_precision_scope": {
             "exact_decimal_or_fraction": [
                 "short_range_gravity_2d_box",
@@ -85,11 +91,12 @@ def validate_handoff(
                 "proton_dim6_p_epio",
                 "proton_dim5_p_Knu",
                 "primordial_r_bk18",
+                "axiverse_bhsr_direct_7887dd4",
                 "axiverse_ula_table2_7887dd4",
                 "axiverse_qcd_axion_7887dd4",
             ],
             "outward_64digit_log_or_decimal_then_binary64": [
-                "axiverse_bhsr_7887dd4",
+                "axiverse_bhsr_log_tau_iib_instanton_7887dd4",
                 "harmonic_axion_cdi",
             ],
         },
@@ -100,6 +107,8 @@ def validate_handoff(
     hl = handoff["headline"]
     assert isinstance(hl, dict)
     l3_rows = matrix_doc["link3_model_class_matrix"]
+    l3_reg = matrix_doc["link3_wave25_registry"]
+    esch = matrix_doc["e_schema_4986069a_pins"]
     bhsr_p = matrix_doc["bhsr_7887dd4_parity"]
     ecosmo_p = matrix_doc["ecosmo_v2_parity"]
     dec_p = matrix_doc["decimal_precision_replay"]
@@ -112,6 +121,7 @@ def validate_handoff(
     f01 = matrix_doc["xe_axion_iso_f01_replay"]
     amd07 = matrix_doc["amd07_hardening_replay"]
     amd08 = matrix_doc["amd08_hardening_replay"]
+    amd09 = matrix_doc["amd09_hardening_replay"]
     expected_hl = {
         "corridors_reconciled": len(clf.CORRIDOR_IDS),
         "link3_classes_evaluated": len(l3_rows),
@@ -152,6 +162,28 @@ def validate_handoff(
         "ecosmo_v2_8_expectations_passed": ecosmo_p["all_v2_8_expectations_passed"],
         "ecosmo_v2_8_expectations_total": ecosmo_p["all_v2_8_expectations_total"],
         "ecosmo_v2_8_t24_symbolic_crossings": ecosmo_p["t24_symbolic_crossings_total"],
+        "ecosmo_v2_9_boundary_refs_passed": ecosmo_p["boundary_references_passed"],
+        "ecosmo_v2_9_boundary_refs_total": ecosmo_p["boundary_references_total"],
+        "ecosmo_v2_9_t33_passed": ecosmo_p["boundary_references_t33_passed"],
+        "ecosmo_v2_9_t33_total": ecosmo_p["boundary_references_t33_total"],
+        "ecosmo_v2_9_expectations_passed": ecosmo_p["all_v2_9_expectations_passed"],
+        "ecosmo_v2_9_expectations_total": ecosmo_p["all_v2_9_expectations_total"],
+        "b2_upstream_pairs_verified": (
+            trilayer_p["upstream_provenance_pairs_verified"]
+            + b1b_b2_p["upstream_provenance_pairs_verified"]
+            + case1_p["upstream_provenance_pairs_verified"]
+        ),
+        "e_schema_4986069a_verified": esch["verified"],
+        "link3_registry_lanes_verified": l3_reg["lanes_verified"],
+        "ingested_artifacts_verified": len(matrix_doc["ingested_artifacts"]),
+        "amd09_bhsr_exact_rational_passed": amd09["bhsr_exact_rational_passed"],
+        "amd09_bhsr_exact_rational_total": amd09["bhsr_exact_rational_total"],
+        "amd09_ecosmo_lossless_echo_passed": amd09["ecosmo_lossless_echo_passed"],
+        "amd09_ecosmo_lossless_echo_total": amd09["ecosmo_lossless_echo_total"],
+        "amd09_gravity_tagged_null_sig_passed": amd09["gravity_tagged_null_sig_passed"],
+        "amd09_gravity_tagged_null_sig_total": amd09["gravity_tagged_null_sig_total"],
+        "amd09_b2_layer1_layer2_tamper_passed": amd09["b2_layer1_layer2_tamper_passed"],
+        "amd09_b2_layer1_layer2_tamper_total": amd09["b2_layer1_layer2_tamper_total"],
         "gravity_fixtures_passed": grav["cases_passed"],
         "gravity_fixtures_total": grav["cases_total"],
         "gravity_v4_controls_passed": grav["v4_controls_passed"],
@@ -223,14 +255,14 @@ def test_lean_certificate_clean_and_mutations_killed() -> None:
     assert lean_doc["has_native_decide"] is False
     assert lean_doc["pure_init_only"] is True
     assert lean_doc["allowed_axioms_only"] is True
-    assert lean_doc["theorem_count"] == 42
-    assert lean_doc["mutations_total"] == 21
-    assert lean_doc["mutations_killed"] == 21
+    assert lean_doc["theorem_count"] == 46
+    assert lean_doc["mutations_total"] == 24
+    assert lean_doc["mutations_killed"] == 24
 
 
 def test_matrix_results_fixtures_parity_and_stress() -> None:
     m = clf.load_strict_json(str(TRACK_DIR / "results" / "survival_matrix.json"))
-    assert len(m["ingested_artifacts"]) == 19
+    assert len(m["ingested_artifacts"]) == 31
     assert "wave25-E-cosmo-numass-2026-12-04/handoff.json" not in {
         v["path"] for v in m["ingested_artifacts"].values()
     }
@@ -294,7 +326,7 @@ def test_matrix_results_fixtures_parity_and_stress() -> None:
     assert bhsr_p["counterexamples_684_passed"] == 4
 
     ecosmo_p = m["ecosmo_v2_parity"]
-    assert ecosmo_p["gate_version"] == "v2.8"
+    assert ecosmo_p["gate_version"] == "v2.9"
     assert ecosmo_p["thresholds_exact_match"] is True
     assert ecosmo_p["sum_only_floors_total"] == 4
     assert ecosmo_p["sum_only_floors_passed"] == 4
@@ -316,6 +348,12 @@ def test_matrix_results_fixtures_parity_and_stress() -> None:
     assert ecosmo_p["all_v2_8_expectations_total"] == 116
     assert ecosmo_p["all_v2_8_expectations_passed"] == 116
     assert ecosmo_p["t24_symbolic_crossings_total"] == 12
+    assert ecosmo_p["boundary_references_total"] == 9
+    assert ecosmo_p["boundary_references_passed"] == 9
+    assert ecosmo_p["boundary_references_t33_total"] == 3
+    assert ecosmo_p["boundary_references_t33_passed"] == 3
+    assert ecosmo_p["all_v2_9_expectations_total"] == 125
+    assert ecosmo_p["all_v2_9_expectations_passed"] == 125
 
     grav = m["gravity_conformance_replay"]
     assert grav["cases_total"] == 12
@@ -367,6 +405,24 @@ def test_matrix_results_fixtures_parity_and_stress() -> None:
         "e1b_json_decimal_passed": 3,
         "e1b_json_decimal_total": 3,
     }
+    assert m["amd09_hardening_replay"] == {
+        "bhsr_exact_rational_passed": 45,
+        "bhsr_exact_rational_total": 45,
+        "ecosmo_lossless_echo_passed": 5,
+        "ecosmo_lossless_echo_total": 5,
+        "gravity_tagged_null_sig_passed": 3,
+        "gravity_tagged_null_sig_total": 3,
+        "b2_layer1_layer2_tamper_passed": 8,
+        "b2_layer1_layer2_tamper_total": 8,
+        "live_b2_upstream_pairs_verified": 31,
+        "ecosmo_v29_boundary_refs_passed": 9,
+        "ecosmo_v29_boundary_refs_total": 9,
+    }
+    assert m["e_schema_4986069a_pins"]["verified"] is True
+    assert m["e_schema_4986069a_pins"]["literal_owner_commit"] == "7887dd4"
+    assert m["e_schema_4986069a_pins"]["signoff_commit"] == "036e2c03"
+    reg = m["link3_wave25_registry"]
+    assert reg["lanes_verified"] == 5 and reg["synthetic_h4_excluded"] is True and reg["all_gate_5_open"] is True
 
 
 def test_figure_300dpi_and_arial_only_pdf() -> None:
@@ -469,35 +525,38 @@ def test_calcite_1044_and_voxel_1064_b2_mark_key_and_witness_mutations() -> None
     b2_eval = clf.loads_strict_json_decimal(b2_eval_path.read_text(encoding="utf-8"))
     base = rep._evaluate_b2_moritz_trilayers(b2_eval)
     assert base["marks_evaluated"] == 9
+    assert base["layer1_top_vs_provenance_verified"] is True
+    assert base["layer2_upstream_binding_verified"] is True
+    assert base["upstream_provenance_pairs_verified"] == 9
     assert base["trilayer_pfv_appearances_across_marks"] == 72
     assert base["trilayer_distinct_vertex_flux_tuples"] == 72
     assert base["all_trilayer_witness_counts_reconciled"] is True
 
-    # #1044: all 5/5 valid consistent mutations on KS_59_3_02 MUST alter the cascade output
+    # #1044: all 5/5 valid consistent mutations on KS_59_3_02 MUST alter the row-reducer output
     m1 = copy.deepcopy(b2_eval)
     m1["results"][1]["S_type"] = "F0"
     m1["results"][1]["b1_mark_key"]["S_type"] = "F0"
     m1["results"][1]["b1_mark_provenance"]["S_type"] = "F0"
-    assert rep._evaluate_b2_moritz_trilayers(m1)["marks"][1]["S_type"] == "F0"
+    assert rep._reduce_b2_moritz_trilayer_rows(m1)["marks"][1]["S_type"] == "F0"
 
     m2 = copy.deepcopy(b2_eval)
     m2["results"][1]["b1_mark_key"]["primal_fan_sha256"] = "0" * 64
     m2["results"][1]["b1_mark_provenance"]["primal_fan_sha256"] = "0" * 64
-    assert rep._evaluate_b2_moritz_trilayers(m2)["marks"][1]["primal_fan_sha256"] == "0" * 64
+    assert rep._reduce_b2_moritz_trilayer_rows(m2)["marks"][1]["primal_fan_sha256"] == "0" * 64
 
     m3 = copy.deepcopy(b2_eval)
     m3["results"][1]["b1_mark_key"]["parity_t"] = [1, 0, 1, 0]
     m3["results"][1]["b1_mark_provenance"]["parity_t"] = [1, 0, 1, 0]
-    assert rep._evaluate_b2_moritz_trilayers(m3)["marks"][1]["parity_t"] == [1, 0, 1, 0]
+    assert rep._reduce_b2_moritz_trilayer_rows(m3)["marks"][1]["parity_t"] == [1, 0, 1, 0]
 
     m4 = copy.deepcopy(b2_eval)
     m4["results"][1]["b1_mark_key"]["target_ray"] = 99
     m4["results"][1]["b1_mark_provenance"]["target_ray"] = 99
-    assert rep._evaluate_b2_moritz_trilayers(m4)["marks"][1]["target_ray"] == 99
+    assert rep._reduce_b2_moritz_trilayer_rows(m4)["marks"][1]["target_ray"] == 99
 
     m5 = copy.deepcopy(b2_eval)
     m5["results"][1]["all_certified_pfv_witnesses"] = []
-    res_m5 = rep._evaluate_b2_moritz_trilayers(m5)
+    res_m5 = rep._reduce_b2_moritz_trilayer_rows(m5)
     assert res_m5["trilayer_pfv_appearances_across_marks"] == 2
     assert res_m5["trilayer_distinct_vertex_flux_tuples"] == 2
     assert res_m5["all_trilayer_witness_counts_reconciled"] is False
@@ -508,7 +567,7 @@ def test_calcite_1044_and_voxel_1064_b2_mark_key_and_witness_mutations() -> None
         m_bad_bool = copy.deepcopy(b2_eval)
         m_bad_bool["results"][0][bad_field] = bad_val
         with pytest.raises(TypeError, match="must be native bool"):
-            rep._evaluate_b2_moritz_trilayers(m_bad_bool)
+            rep._reduce_b2_moritz_trilayer_rows(m_bad_bool)
 
     # @voxel #1064: 2 synthetic surface marks sharing 1 vertex/flux tuple -> 2 appearances, 1 distinct PFV, 0 G5 credits
     shared_w = copy.deepcopy(b2_eval["results"][0]["all_certified_pfv_witnesses"][:1])
@@ -524,7 +583,7 @@ def test_calcite_1044_and_voxel_1064_b2_mark_key_and_witness_mutations() -> None
     row_b["b1_mark_provenance"]["S_type"] = "F0"
     row_b["certified_pfv_count"] = 1
     row_b["all_certified_pfv_witnesses"] = copy.deepcopy(shared_w)
-    probe = rep._evaluate_b2_moritz_trilayers({"results": [row_a, row_b]})
+    probe = rep._reduce_b2_moritz_trilayer_rows({"results": [row_a, row_b]})
     assert probe["marks_evaluated"] == 2
     assert probe["distinct_mark_geometry_tuples"] == 2
     assert probe["trilayer_pfv_appearances_across_marks"] == 2
@@ -567,12 +626,12 @@ def test_amd07_calcite_1468_1497_b2_identity_and_witness_mutations() -> None:
     m_asym = copy.deepcopy(b1b_eval)
     m_asym["results"][target_idx]["s_is_o7"] = True
     with pytest.raises(ValueError, match="Conflicting s_is_o7"):
-        rep._evaluate_b2_moritz_trilayers(m_asym)
+        rep._reduce_b2_moritz_trilayer_rows(m_asym)
 
     # #1468 mutation 2: exact duplicate merges cleanly on full 5-tuple geometry key without inflating counts
     m_dup = copy.deepcopy(b1b_eval)
     m_dup["results"].append(copy.deepcopy(m_dup["results"][target_idx]))
-    res_dup = rep._evaluate_b2_moritz_trilayers(m_dup)
+    res_dup = rep._reduce_b2_moritz_trilayer_rows(m_dup)
     assert res_dup["marks_evaluated"] == 10
     assert res_dup["trilayer_pfv_appearances_across_marks"] == 64
     assert res_dup["trilayer_distinct_vertex_flux_tuples"] == 32
@@ -588,7 +647,7 @@ def test_amd07_calcite_1468_1497_b2_identity_and_witness_mutations() -> None:
         dup_row["b1_mark_provenance"]["s_is_o7"] = True
     m_conflict["results"].append(dup_row)
     with pytest.raises(ValueError, match="Conflicting duplicate geometry key"):
-        rep._evaluate_b2_moritz_trilayers(m_conflict)
+        rep._reduce_b2_moritz_trilayer_rows(m_conflict)
 
     # #1497 mutations 1-4: non-int Decimal('4.9'), str '2', bool True, and wrong-length M vector
     muts = [
@@ -601,7 +660,7 @@ def test_amd07_calcite_1468_1497_b2_identity_and_witness_mutations() -> None:
         m_w = copy.deepcopy(b1b_eval)
         fn(m_w["results"][target_idx]["all_certified_pfv_witnesses"][0])
         with pytest.raises(exc_type):
-            rep._evaluate_b2_moritz_trilayers(m_w)
+            rep._reduce_b2_moritz_trilayer_rows(m_w)
 
 
 def test_amd08_b2_b1b_provenance_r2b_r2c_r6_witness_and_pairs() -> None:
@@ -623,8 +682,10 @@ def test_amd08_b2_b1b_provenance_r2b_r2c_r6_witness_and_pairs() -> None:
     alias_b = copy.deepcopy(row_b)
     alias_b["source_record_ids"] = ["KS_74_3_99_ALIAS"]
     alias_b["source_provenance_paths"] = ["candidates[5]"]
-    m_fwd = rep._evaluate_b2_moritz_trilayers({"results": [copy.deepcopy(row_b), copy.deepcopy(alias_b)]})["marks"][0]
-    m_rev = rep._evaluate_b2_moritz_trilayers({"results": [copy.deepcopy(alias_b), copy.deepcopy(row_b)]})["marks"][0]
+    alias_b["b1_mark_provenance"]["source_record_ids"] = ["KS_74_3_99_ALIAS"]
+    alias_b["b1_mark_provenance"]["source_provenance_paths"] = ["candidates[5]"]
+    m_fwd = rep._reduce_b2_moritz_trilayer_rows({"results": [copy.deepcopy(row_b), copy.deepcopy(alias_b)]})["marks"][0]
+    m_rev = rep._reduce_b2_moritz_trilayer_rows({"results": [copy.deepcopy(alias_b), copy.deepcopy(row_b)]})["marks"][0]
     assert m_fwd["source_provenance_pairs"] == [["KS_74_4_05", "candidates[0]"], ["KS_74_3_99_ALIAS", "candidates[5]"]]
     assert m_rev["source_provenance_pairs"] == [["KS_74_3_99_ALIAS", "candidates[5]"], ["KS_74_4_05", "candidates[0]"]]
 
@@ -644,14 +705,14 @@ def test_amd08_b2_b1b_provenance_r2b_r2c_r6_witness_and_pairs() -> None:
         else:
             w["checks"]["cone_interior"] = False
         with pytest.raises(ValueError, match="Conflicting duplicate"):
-            rep._evaluate_b2_moritz_trilayers({"results": [copy.deepcopy(row_b), row_mut]})
+            rep._reduce_b2_moritz_trilayer_rows({"results": [copy.deepcopy(row_b), row_mut]})
 
     # #2665/#2678: malformed or conflicting gravity intake rejected in BOTH duplicate orders, while range_um==lambda_um merges
     row_bad_g = copy.deepcopy(row_b)
     row_bad_g["short_range_gravity_intake"]["unsupported_field"] = 1
     for pair in ([copy.deepcopy(row_b), row_bad_g], [row_bad_g, copy.deepcopy(row_b)]):
         with pytest.raises(ValueError, match="Unexpected keys"):
-            rep._evaluate_b2_moritz_trilayers({"results": pair})
+            rep._reduce_b2_moritz_trilayer_rows({"results": pair})
 
     row_matched_g = copy.deepcopy(row_b)
     row_matched_g["short_range_gravity_intake"] = {
@@ -664,7 +725,7 @@ def test_amd08_b2_b1b_provenance_r2b_r2c_r6_witness_and_pairs() -> None:
     }
     for pair in ([copy.deepcopy(row_b), copy.deepcopy(row_matched_g)], [copy.deepcopy(row_matched_g), copy.deepcopy(row_b)]):
         with pytest.raises(ValueError, match="Conflicting duplicate"):
-            rep._evaluate_b2_moritz_trilayers({"results": pair})
+            rep._reduce_b2_moritz_trilayer_rows({"results": pair})
 
     row_alias_g = copy.deepcopy(row_matched_g)
     row_alias_g["short_range_gravity_intake"] = {
@@ -675,12 +736,12 @@ def test_amd08_b2_b1b_provenance_r2b_r2c_r6_witness_and_pairs() -> None:
         "alpha": [Decimal("1.0"), 1],
         "lambda_um": [Decimal("5e1"), Decimal("50.0")],
     }
-    alias_grav_res = rep._evaluate_b2_moritz_trilayers({"results": [copy.deepcopy(row_matched_g), row_alias_g]})
+    alias_grav_res = rep._reduce_b2_moritz_trilayer_rows({"results": [copy.deepcopy(row_matched_g), row_alias_g]})
     assert alias_grav_res["marks_evaluated"] == 1
 
     # R2b & R2c across B2 and direct B1b + #2539 native bool checks + Case I live replay
     with pytest.raises(ValueError, match="contradictory torsion"):
-        rep._evaluate_b2_moritz_trilayers({"results": [{**copy.deepcopy(row_b), "mirror_lattice_index": 2}]})
+        rep._reduce_b2_moritz_trilayer_rows({"results": [{**copy.deepcopy(row_b), "mirror_lattice_index": 2}]})
     with pytest.raises(TypeError, match="native bool"):
         rep._evaluate_b1b_torsion_free_handoff({"candidates": [{**copy.deepcopy(cand_b), "o_plane_disjoint_S": 1}]})
     with pytest.raises(ValueError, match="Conflicting torsion metadata"):
@@ -690,8 +751,81 @@ def test_amd08_b2_b1b_provenance_r2b_r2c_r6_witness_and_pairs() -> None:
         row_b_diff_t["b1_mark_provenance"]["S_type"] = "F0"
         row_b_diff_t["mirror_lattice_index"] = 2
         row_b_diff_t["mirror_torsion_free"] = False
-        rep._evaluate_b2_moritz_trilayers({"results": [copy.deepcopy(row_b), row_b_diff_t]})
+        rep._reduce_b2_moritz_trilayer_rows({"results": [copy.deepcopy(row_b), row_b_diff_t]})
 
     c1_res = rep._evaluate_b2_moritz_trilayers(case1_eval)
     assert c1_res["marks_evaluated"] == 11 and c1_res["case_i_s_is_o7_true_count"] == 11
+    assert c1_res["upstream_provenance_pairs_verified"] == 11
     assert c1_res["zero_gate5_credits"] is True
+
+
+def test_amd09_b2_layer1_layer2_v29_boundary_and_link3_registry() -> None:
+    # 1. Layer 1 + Layer 2 mandatory binding across all 31 upstream pairs (B1=9, B1b=11, Case1P2=11)
+    b1_eval = clf.load_strict_json_decimal(str(rep.SCRATCH_ROOT / rep.INGESTED_REL_PATHS["B2_b1_trilayer_evaluated"]))
+    b1b_eval = clf.load_strict_json_decimal(str(rep.SCRATCH_ROOT / rep.INGESTED_REL_PATHS["B2_b1b_trilayer_evaluated"]))
+    case1_eval = clf.load_strict_json_decimal(str(rep.SCRATCH_ROOT / rep.INGESTED_REL_PATHS["B2_case1_p2_evaluated"]))
+    assert rep._evaluate_b2_moritz_trilayers(b1_eval)["upstream_provenance_pairs_verified"] == 9
+    assert rep._evaluate_b2_moritz_trilayers(b1b_eval)["upstream_provenance_pairs_verified"] == 11
+    assert rep._evaluate_b2_moritz_trilayers(case1_eval)["upstream_provenance_pairs_verified"] == 11
+
+    row_04 = copy.deepcopy(next(r for r in b1b_eval["results"] if r["polytope_id"] == "KS_74_4_04"))
+    top_only = copy.deepcopy(row_04)
+    top_only["source_provenance_paths"].reverse()
+    with pytest.raises(ValueError, match="Conflicting source_provenance_paths"):
+        rep._reduce_b2_moritz_trilayer_rows({"results": [top_only]})
+
+    both_swap = copy.deepcopy(row_04)
+    both_swap["source_provenance_paths"].reverse()
+    both_swap["b1_mark_provenance"]["source_provenance_paths"].reverse()
+    with pytest.raises(ValueError, match="Layer 2 id mismatch"):
+        rep._evaluate_b2_moritz_trilayers({"source_handoff_sha256": b1b_eval["source_handoff_sha256"], "results": [both_swap]})
+
+    forged = copy.deepcopy(next(r for r in b1b_eval["results"] if r["polytope_id"] == "KS_74_4_05"))
+    forged["source_record_ids"] = ["KS_74_3_99_ALIAS"]
+    forged["source_provenance_paths"] = ["candidates[5]"]
+    forged["b1_mark_provenance"]["source_record_ids"] = ["KS_74_3_99_ALIAS"]
+    forged["b1_mark_provenance"]["source_provenance_paths"] = ["candidates[5]"]
+    with pytest.raises(ValueError, match="Out-of-range|Layer 2"):
+        rep._evaluate_b2_moritz_trilayers({"source_handoff_sha256": b1b_eval["source_handoff_sha256"], "results": [forged]})
+
+    # 2. _replay_ecosmo_v2_parity AST invariant: reads boundary_references via Subscript with zero bare Name uses
+    tree = ast.parse((TRACK_DIR / "reproduce.py").read_text(encoding="utf-8"))
+    fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "_replay_ecosmo_v2_parity")
+    sub_keys = {
+        n.slice.value
+        for n in ast.walk(fn)
+        if isinstance(n, ast.Subscript)
+        and isinstance(n.value, ast.Name)
+        and n.value.id == "ecosmo_gate"
+        and isinstance(n.slice, ast.Constant)
+    }
+    sub_count = sum(
+        1
+        for n in ast.walk(fn)
+        if isinstance(n, ast.Subscript) and isinstance(n.value, ast.Name) and n.value.id == "ecosmo_gate"
+    )
+    name_count = sum(1 for n in ast.walk(fn) if isinstance(n, ast.Name) and n.id == "ecosmo_gate")
+    assert "boundary_references" in sub_keys
+    assert name_count - sub_count == 0
+
+    v29_gate = clf.load_strict_json_decimal(str(rep.SCRATCH_ROOT / rep.INGESTED_REL_PATHS["E_cosmo_v2_9_design_gate"]))
+    v29_rep = rep._replay_ecosmo_v2_parity(v29_gate)
+    assert (v29_rep["boundary_references_passed"], v29_rep["boundary_references_total"]) == (9, 9)
+    assert (v29_rep["boundary_references_t33_passed"], v29_rep["boundary_references_t33_total"]) == (3, 3)
+
+    # 3. Repository hygiene: zero banned 3-letter tokens across tracked files
+    banned = chr(111) + chr(114) + chr(120)
+    for rel in (
+        "classifier.py",
+        "design_gate.json",
+        "decisions.tsv",
+        "reproduce.py",
+        "lean_check.py",
+        "make_figure.py",
+        "test_gate.py",
+        "test_matrix.py",
+        "report.md",
+        "lean/InverseFilterMatrix.lean",
+    ):
+        txt = (TRACK_DIR / rel).read_text(encoding="utf-8").lower()
+        assert banned not in txt, f"Banned token in {rel}"
