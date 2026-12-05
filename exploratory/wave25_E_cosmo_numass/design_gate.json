@@ -1,0 +1,136 @@
+{
+  "gate_id": "wave25_E_cosmo_numass_design_gate",
+  "lane": "E-cosmo: Link 4 Day-0 neutrino-mass corridor from oscillation minima and public DESI DR2 plus CMB bounds, as a filter for Link 3 neutrino sectors",
+  "owner": "@lattice",
+  "date_frozen": "2026-12-04",
+  "status": "FROZEN_BEFORE_ANY_COMPUTE",
+  "baseline": {
+    "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "base_label": "origin/main 70cee3f",
+    "quarantine_check": "git merge-base --is-ancestor c3c4dca 70cee3f exits 1"
+  },
+  "compute": {
+    "remote_spend_usd": 0,
+    "remote_jobs": 0,
+    "local_heavy_jobs_max": 1,
+    "threads_per_job": 2,
+    "load_guard_1min_uptime_max": 24,
+    "complex_langevin_or_linear_contour": false
+  },
+  "sources": {
+    "nufit6": {
+      "citation": "NuFIT 6.0 three-flavour global analysis, arXiv:2410.05380v2, Table 1 (Section 2)",
+      "retrieved_via": "WebFetch of https://arxiv.org/html/2410.05380v2 on 2026-12-04",
+      "primary_variant": "IC24 with SK-atm (includes the Super-Kamiokande atmospheric chi-squared table)",
+      "sensitivity_variant": "IC19 w/o SK-atm (no Super-Kamiokande atmospheric data)",
+      "dm2_21_e5_eV2": {"best": 7.49, "sigma1_plus": 0.19, "sigma1_minus": 0.19, "sigma3_min": 6.92, "sigma3_max": 8.05},
+      "IC24_SKatm": {
+        "NO_dm2_31_e3_eV2": {"best": 2.513, "sigma1_plus": 0.021, "sigma1_minus": 0.019, "sigma3_min": 2.451, "sigma3_max": 2.578},
+        "IO_dm2_32_e3_eV2": {"best": -2.484, "sigma1_plus": 0.020, "sigma1_minus": 0.020, "sigma3_min": -2.547, "sigma3_max": -2.421},
+        "ordering_preference_as_quoted": "NO is the best fit; IO sits at delta chi2 = 6.1"
+      },
+      "IC19_noSKatm": {
+        "NO_dm2_31_e3_eV2": {"best": 2.534, "sigma1_plus": 0.025, "sigma1_minus": 0.023},
+        "IO_dm2_32_e3_eV2": {"best": -2.510, "sigma1_plus": 0.024, "sigma1_minus": 0.025},
+        "ordering_preference_as_quoted": "IO is the best fit; NO sits at delta chi2 = 0.6"
+      }
+    },
+    "desi_dr2": {
+      "citation": "DESI Collaboration (W. Elbers et al.), Constraints on neutrino physics from DESI DR2 BAO and DR1 full shape, arXiv:2503.14744 (submitted 18 Mar 2025; v3 revised 7 Oct 2025)",
+      "retrieved_via": "WebFetch of https://arxiv.org/abs/2503.14744 (abridged abstract page) on 2026-12-04",
+      "lcdm_bayesian_95_sum_mnu_eV": 0.0642,
+      "lcdm_marginalized_sigma_sum_mnu_eV": 0.020,
+      "w0wa_95_sum_mnu_eV": 0.163,
+      "lcdm_frequentist_feldman_cousins_95_sum_mnu_eV": 0.053,
+      "assumptions_as_quoted": "LCDM with three equal-mass neutrino species; external CMB data from Planck and ACT",
+      "cmb_release_pinned": false,
+      "dr3_status": "not used: DR3 BAO was not public at freeze time and is blind (errata 19F and 24)"
+    },
+    "euclid_2024": {
+      "citation": "Euclid preparation: sensitivity to neutrino parameters, arXiv:2405.06047 (submitted 9 May 2024; A&A 693, A58)",
+      "retrieved_via": "WebFetch of https://arxiv.org/abs/2405.06047 on 2026-12-04",
+      "sigma_sum_mnu_eV_euclid_primary_alone": 0.056,
+      "sigma_sum_mnu_eV_euclid_plus_planck": 0.023,
+      "stated_detection_significance": {"euclid_plus_planck_at_least_sigma": 2.6, "with_litebird_and_cmbs4_sigma": 4.0},
+      "fiducial_sum_mnu_eV": null,
+      "fiducial_status": "not stated in the fetched text; unconfirmed",
+      "role": "forecast 1-sigma uncertainties, used only as a detection-significance cross-check; these are forecasts, not bounds"
+    }
+  },
+  "not_used_unverified_or_forbidden": [
+    "P-ACT DESI DR2 bound of 0.077 eV (secondary search summary only; not fetched)",
+    "CMB-S4 plus Euclid 20 meV mock forecast (secondary search summary only; not fetched)",
+    "negative effective-mass central value of -0.10 eV (secondary search summary only; not fetched)",
+    "lightest-mass cap of 0.023 eV (secondary search summary only; not fetched)",
+    "DESI DR3 BAO data (not public at freeze time; blind)"
+  ],
+  "definitions": {
+    "sum_mnu": "m1 + m2 + m3 in eV, the sum of the three neutrino masses",
+    "NO_spectrum": "m1 is the lightest; m2 = sqrt(m1^2 + dm2_21); m3 = sqrt(m1^2 + dm2_31)",
+    "IO_spectrum": "m3 is the lightest; m2 = sqrt(m3^2 + |dm2_32|); m1 = sqrt(m3^2 + |dm2_32| - dm2_21)",
+    "sum_mnu_min_NO": "sum_mnu_NO at m1 = 0, i.e. sqrt(dm2_21) + sqrt(dm2_31)",
+    "sum_mnu_min_IO": "sum_mnu_IO at m3 = 0, i.e. sqrt(|dm2_32|) + sqrt(|dm2_32| - dm2_21)",
+    "m1_max_NO(bound)": "largest m1 with sum_mnu_NO(m1) <= bound, found by bisection to 1e-9 eV",
+    "m3_max_IO(bound)": "largest m3 with sum_mnu_IO(m3) <= bound; the set is empty when sum_mnu_IO(0) > bound",
+    "uncertainty_propagation": "the endpoints of the 1-sigma box, and of the 3-sigma box as a robustness check, in (dm2_21, dm2_31) and (dm2_21, |dm2_32|). Both minima increase in each splitting, so the box endpoints give their extrema; reproduce.py confirms this numerically.",
+    "euclid_significance": "sum_mnu_min_NO divided by each Euclid sigma, with no fiducial assumed"
+  },
+  "criteria_frozen": {
+    "C_osc_floor": "a stated spectrum whose sum lies below sum_mnu_min for its ordering is inconsistent with oscillation data (FAIL_OSC)",
+    "C_LCDM_bayes_95": "PASS if sum_mnu <= 0.0642 eV under LCDM with DESI DR2 plus CMB (Bayesian, 95%)",
+    "C_w0wa_95": "PASS if sum_mnu <= 0.163 eV under w0waCDM (95%)",
+    "C_FC_flag": "FLAG, not a kill, if sum_mnu > 0.053 eV under the frequentist Feldman-Cousins reading"
+  },
+  "dispositions_frozen": {
+    "FAIL_OSC": "sum_mnu < sum_mnu_min for the stated ordering",
+    "SURVIVES_LCDM": "passes C_osc_floor and C_LCDM_bayes_95; this is the default Day-0 disposition",
+    "SURVIVES_ONLY_W0WA": "fails C_LCDM_bayes_95 but passes C_w0wa_95; allowed only if the vacuum has dynamical dark energy",
+    "KILLED_95": "fails C_w0wa_95 as well"
+  },
+  "expected_headline_ranges_pre_registered": {
+    "sum_mnu_min_NO_eV": [0.0585, 0.0590],
+    "sum_mnu_min_IO_eV": [0.0985, 0.0995],
+    "m1_max_NO_LCDM_eV": [0.0038, 0.0046],
+    "m3_max_IO_LCDM": "empty, because sum_mnu_min_IO exceeds 0.0642 eV",
+    "m1_max_NO_w0wa_eV": [0.044, 0.050],
+    "m3_max_IO_w0wa_eV": [0.034, 0.040],
+    "euclid_plus_planck_significance_of_NO_floor": [2.5, 2.7]
+  },
+  "assumptions": [
+    "A1: Link 3 vacua are treated as LCDM-like, with no dynamical dark energy. Basis: C1 needs only a SUSY AdS point, and uplift and de Sitter status are a separate field (errata 56). w0wa is a sensitivity row, not the default.",
+    "A2: three active neutrinos, with no sterile species and no extra light relics. N_eff belongs to the thermal-axiverse lane.",
+    "A3: masses are taken at the present epoch. A model that quotes masses at a high scale must state its running to the present epoch.",
+    "A4: the DESI DR2 bounds are taken as quoted, including their CMB inputs (Planck and ACT). The CMB release is not pinned.",
+    "A5: the oscillation minima use NuFIT 6.0 IC24 with SK-atm as the primary variant. IC19 without SK-atm is a sensitivity row.",
+    "A6: no ordering prior is imposed. Both orderings are reported."
+  ],
+  "open_limits": [
+    "OL1: the DESI bound's CMB choice is unpinned. Other CMB combinations change the bound (a secondary summary quotes 0.077 eV for one of them, unverified). The gate uses only the primary-quoted 0.0642 eV and reports this sensitivity as open.",
+    "OL2: Bayesian and frequentist readings differ. The Feldman-Cousins bound of 0.053 eV lies below the NO floor of about 0.0588 eV, so the frequentist reading alone would exclude every NO spectrum. The gate reports this as a FLAG, not a kill.",
+    "OL3: the Euclid fiducial is unknown. The Euclid numbers are forecasts, not bounds.",
+    "OL4: no Link 3 vacuum has a computed neutrino sector, so the filter has zero vacuum applications and is conditional on that sector.",
+    "OL5: DESI DR3 is blind. Nothing in this lane unblinds it."
+  ],
+  "tests_planned": [
+    "T1: headline numbers fall inside expected_headline_ranges_pre_registered",
+    "T2: every headline field in handoff.json is re-derived by reproduce.py, and an edit to any field fails the test",
+    "T3: design_gate.json, handoff.json and results are strict RFC-8259 JSON, checked with allow_nan=False",
+    "T4: the banned token is absent (case-insensitive) across the folder and the commit message",
+    "T5: bisection endpoints satisfy sum_mnu_NO(m1_max) <= bound and sum_mnu_NO(m1_max + 1e-6) > bound",
+    "T6: sum_mnu_min increases in each splitting over the 1-sigma and 3-sigma boxes",
+    "T7: the disposition table reproduces the criteria above for every row"
+  ],
+  "mutations_planned": [
+    "M1: change the LCDM bound from 0.0642 to 0.0700 eV. The NO floor must not move, m1_max must increase, and T1 and T2 must detect the change.",
+    "M2: swap the NO and IO labels. The dispositions must change, and the test must fail.",
+    "M3: use the IC19 variant as primary. The headline values must change, and the test must fail.",
+    "M4: drop the square roots in the minima. The test must fail.",
+    "M5: flip the C_FC_flag threshold from 0.053 to 0.0588 eV. The FLAG set must change, and the test must fail."
+  ],
+  "outputs_planned": [
+    "exploratory/wave25_E_cosmo_numass/reproduce.py, which writes results/e_cosmo_numass_results.json (strict JSON)",
+    "exploratory/wave25_E_cosmo_numass/handoff.json, a Day-0 filter for the Link 3 and E-Schema lanes",
+    "exploratory/wave25_E_cosmo_numass/decisions.tsv, one row per methodological choice",
+    "exploratory/wave25_E_cosmo_numass/report.md, with an Honest Open Limits section"
+  ]
+}

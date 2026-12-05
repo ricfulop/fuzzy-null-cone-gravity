@@ -1,0 +1,8 @@
+decision_id	date	choice	rationale	rejected_alternatives
+D01	2026-12-04	Primary oscillation variant is NuFIT 6.0 IC24 with SK-atm	Includes Super-Kamiokande atmospheric data and has NO as the best fit	IC19 without SK-atm as primary (kept as the sensitivity variant)
+D02	2026-12-04	Default cosmology is LCDM with the DESI DR2 plus CMB Bayesian 95 percent bound of 0.0642 eV	Primary headline quoted in the paper; Link 3 vacua are taken as LCDM-like (assumption A1)	w0wa bound of 0.163 eV as default (kept as a sensitivity row)
+D03	2026-12-04	Feldman-Cousins bound of 0.053 eV is a FLAG, not a kill	Statistics-dependent; it lies below the NO floor of about 0.0588 eV, so it is reported as a tension	Hard kill of every NO spectrum on the frequentist bound
+D04	2026-12-04	Uncertainty propagation uses the endpoints of the 1-sigma and 3-sigma boxes	Both minima increase in each splitting, so the endpoints give the extrema	Monte Carlo sampling (may be added later as a cross-check only)
+D05	2026-12-04	Euclid sigmas are a detection-significance cross-check only	They are forecasts with unconfirmed fiducials, not bounds	Using Euclid sigmas to set an exclusion threshold
+D06	2026-12-04	Lightest-mass ceilings m1_max and m3_max come from bisection on the sum-of-masses bound	Yields a derived corridor on the lightest state, which is the model-relevant quantity	Assuming m1 = 0 only (kept as the floor)
+D07	2026-12-04	DR3 is excluded and secondary-summary numbers are excluded from the gate	DR3 is blind; the secondary values are not verified against primary sources	Using unverified secondary values
