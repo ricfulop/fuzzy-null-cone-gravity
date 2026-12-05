@@ -1,0 +1,303 @@
+{
+  "audit_id": "wave25_X_E_qcd_audit",
+  "findings": [
+    {
+      "id": "Q1-F1",
+      "live_in_b5df557": true,
+      "location": "reproduce.py:21,355-356",
+      "severity": "CRITICAL",
+      "summary": "build_handoff() hardcodes superseded rev-1 gate_sha256 (7f5526c63626...) and frozen_gate_commit ('87c2771') instead of active rev-2 design_gate.json SHA-256 (9140dc16c2a6...) and commit '0b6a2d4'. STILL UNFIXED IN LIVE TIP b5df557 (live_stale_sha_bug=True)."
+    },
+    {
+      "id": "Q1-F2",
+      "live_in_b5df557": false,
+      "location": "gate_contract.py:16,reproduce.py:446,459",
+      "severity": "MAJOR",
+      "summary": "At pinned 0b6a2d4, parse_strict_json accepts duplicate keys (rejected=False) and reproduce.py uses raw json.load (present=True). CLOSED in live tip b5df557 (dup_rejected=True, raw_json_load=False)."
+    },
+    {
+      "id": "Q2-F1",
+      "live_in_b5df557": false,
+      "location": "verdict.py:45,test_gate.py:72",
+      "severity": "CRITICAL",
+      "summary": "At pinned 0b6a2d4, verdict.py ignores rev-2 D13 strict CDI boundary tolerance (1e-12): exact_contact='CONDITIONAL_SURVIVES', -5e-13='CONDITIONAL_SURVIVES', +5e-13='EXCLUDED_BY_CDI' (should all be 'UNDETERMINED'). CLOSED in live tip b5df557 (d13_live_pass=True)."
+    },
+    {
+      "id": "Q2-F2",
+      "live_in_b5df557": false,
+      "location": "verdict.py:24",
+      "severity": "CRITICAL",
+      "summary": "At pinned 0b6a2d4, verdict.py rejects JSON n_II=1.0 as 'INVALID', violating D14. CLOSED in live tip b5df557 (d14_live_pass=True)."
+    },
+    {
+      "id": "Q2-F3",
+      "live_in_b5df557": true,
+      "location": "verdict.py:12-69",
+      "severity": "MINOR",
+      "summary": "classify_point accepts arbitrary D decoupled from f_a_GeV (e.g. D=1e-9 at f_a=1e12 GeV where true D=2.3567 -> CONDITIONAL_SURVIVES) despite design_gate.json INVALID prose mentioning algebraic consistency checks; STILL PRESENT in b5df557 (document as caller-supplied D or validate D against solve_theta(f_a))."
+    },
+    {
+      "id": "Q3-F1",
+      "live_in_b5df557": true,
+      "location": "reproduce.py:55",
+      "severity": "MINOR",
+      "summary": "abundance_response() hardcodes (7.0/3.0) instead of 2.0*gate['fixed_inputs']['anharmonic_exponent']: exact at frozen 7/6 (564-row max rel diff <= 1.03e-09), but mutating anharmonic_exponent=1.5 produces 0.1253 analytic-vs-FD error (still present in b5df557)."
+    },
+    {
+      "id": "Q3-F0",
+      "live_in_b5df557": true,
+      "location": "reproduce.py:34-81",
+      "severity": "MAJOR",
+      "summary": "Hilltop float64 conditioning loss at f_a=1e10 GeV (pi - theta_i = 4.593e-06, |d ln D / d theta| ~ 2.18e5): although target passes its own 1e-10 Omega_DM residual gate and gets theta_i to 7.1e-16 rel (2.22e-15 abs), evaluating 1-(theta/pi)^2 and terminating at hi-lo<=1e-14 amplifies error to D_rel=5.164e-10, H_iso_rel=5.164e-10, r_iso_rel=1.033e-09 (exceeding our frozen 1e-11 audit bar; fixable to ~1e-15 by bisecting in delta = pi - theta)."
+    }
+  ],
+  "live_tip_b5df557_open_finding_ids": [
+    "Q1-F1",
+    "Q2-F3",
+    "Q3-F1",
+    "Q3-F0"
+  ],
+  "live_tip_checked_commit": "b5df557341d5992231d01bf32ac26d4e1c52a737",
+  "pinned_sha256_verified_count": 12,
+  "pinned_target_commit": "0b6a2d40af1bdb855ca8af5fd06ee0cdf93f11f2",
+  "probes": {
+    "Q1_primary_source_and_provenance": {
+      "findings": [
+        {
+          "id": "Q1-F1",
+          "live_in_b5df557": true,
+          "location": "reproduce.py:21,355-356",
+          "severity": "CRITICAL",
+          "summary": "build_handoff() hardcodes superseded rev-1 gate_sha256 (7f5526c63626...) and frozen_gate_commit ('87c2771') instead of active rev-2 design_gate.json SHA-256 (9140dc16c2a6...) and commit '0b6a2d4'. STILL UNFIXED IN LIVE TIP b5df557 (live_stale_sha_bug=True)."
+        },
+        {
+          "id": "Q1-F2",
+          "live_in_b5df557": false,
+          "location": "gate_contract.py:16,reproduce.py:446,459",
+          "severity": "MAJOR",
+          "summary": "At pinned 0b6a2d4, parse_strict_json accepts duplicate keys (rejected=False) and reproduce.py uses raw json.load (present=True). CLOSED in live tip b5df557 (dup_rejected=True, raw_json_load=False)."
+        }
+      ],
+      "grade": "BLOCKER_DEFECT",
+      "primary_pdf_checks": {
+        "eq_2_9_exponent_7_over_6": true,
+        "eq_2_9_fa_ref_1e12": true,
+        "eq_2_9_prefactor_0_27": true,
+        "inherited_As_vs_table4_rel_diff": 0.001476471218870958,
+        "table_2_planck_nII1_beta_iso_star_0_0245": true,
+        "table_4_planck_nII1_As_from_ln10e10As_3_046": true,
+        "table_4_planck_nII1_h_0_6737": true,
+        "table_4_planck_nII1_omega_c_h2_0_1194": true
+      },
+      "probe": "Q1_primary_source_and_provenance",
+      "provenance_checks": {
+        "actual_rev2_gate_sha256": "9140dc16c2a6875cd4642c6f59156718cb0d9bf0bbe2d6cf1d581791e1b5c669",
+        "live_b5df557_duplicate_key_rejected": true,
+        "live_b5df557_handoff_commit": "87c2771",
+        "live_b5df557_handoff_gate_sha256": "7f5526c636266544bd9417532fd96c7ddc9cc201943fdbf0c0cf46ad2a61b147",
+        "live_b5df557_raw_json_load": false,
+        "live_b5df557_stale_commit_bug": true,
+        "live_b5df557_stale_sha_bug": true,
+        "pinned_0b6a2d4_handoff_commit": "87c2771",
+        "pinned_0b6a2d4_handoff_gate_sha256": "7f5526c636266544bd9417532fd96c7ddc9cc201943fdbf0c0cf46ad2a61b147",
+        "pinned_duplicate_key_rejected": false,
+        "pinned_raw_json_load": true,
+        "pinned_stale_commit_bug": true,
+        "pinned_stale_sha_bug": true
+      }
+    },
+    "Q2_verdict_and_boundary_contract": {
+      "d13_closed_in_b5df557": true,
+      "d14_closed_in_b5df557": true,
+      "findings": [
+        {
+          "id": "Q2-F1",
+          "live_in_b5df557": false,
+          "location": "verdict.py:45,test_gate.py:72",
+          "severity": "CRITICAL",
+          "summary": "At pinned 0b6a2d4, verdict.py ignores rev-2 D13 strict CDI boundary tolerance (1e-12): exact_contact='CONDITIONAL_SURVIVES', -5e-13='CONDITIONAL_SURVIVES', +5e-13='EXCLUDED_BY_CDI' (should all be 'UNDETERMINED'). CLOSED in live tip b5df557 (d13_live_pass=True)."
+        },
+        {
+          "id": "Q2-F2",
+          "live_in_b5df557": false,
+          "location": "verdict.py:24",
+          "severity": "CRITICAL",
+          "summary": "At pinned 0b6a2d4, verdict.py rejects JSON n_II=1.0 as 'INVALID', violating D14. CLOSED in live tip b5df557 (d14_live_pass=True)."
+        },
+        {
+          "id": "Q2-F3",
+          "live_in_b5df557": true,
+          "location": "verdict.py:12-69",
+          "severity": "MINOR",
+          "summary": "classify_point accepts arbitrary D decoupled from f_a_GeV (e.g. D=1e-9 at f_a=1e12 GeV where true D=2.3567 -> CONDITIONAL_SURVIVES) despite design_gate.json INVALID prose mentioning algebraic consistency checks; STILL PRESENT in b5df557 (document as caller-supplied D or validate D against solve_theta(f_a))."
+        }
+      ],
+      "grade": "BLOCKER_DEFECT",
+      "live_b5df557_outcomes": {
+        "above_within_tol_5e13": "UNDETERMINED",
+        "below_within_tol_5e13": "UNDETERMINED",
+        "clear_above_2e12": "EXCLUDED_BY_CDI",
+        "clear_below_2e12": "CONDITIONAL_SURVIVES",
+        "exact_contact": "UNDETERMINED",
+        "inconsistent_D_1e_9_at_fa_1e12": "CONDITIONAL_SURVIVES",
+        "n_II_1_0001": "UNDETERMINED",
+        "n_II_bool_True": "INVALID",
+        "n_II_float_1_0": "CONDITIONAL_SURVIVES",
+        "pq_exact_boundary": "PQ_RESTORED"
+      },
+      "pinned_0b6a2d4_outcomes": {
+        "above_within_tol_5e13": "EXCLUDED_BY_CDI",
+        "below_within_tol_5e13": "CONDITIONAL_SURVIVES",
+        "clear_above_2e12": "EXCLUDED_BY_CDI",
+        "clear_below_2e12": "CONDITIONAL_SURVIVES",
+        "exact_contact": "CONDITIONAL_SURVIVES",
+        "inconsistent_D_1e_9_at_fa_1e12": "CONDITIONAL_SURVIVES",
+        "n_II_1_0001": "INVALID",
+        "n_II_bool_True": "INVALID",
+        "n_II_float_1_0": "INVALID",
+        "pq_exact_boundary": "PQ_RESTORED"
+      },
+      "probe": "Q2_verdict_and_boundary_contract"
+    },
+    "Q3_50digit_misalignment_and_harmonic_variance": {
+      "exponent_mutation_check": {
+        "hardcoded_7_over_3_defect": true,
+        "rel_err_live_b5df557": 0.1253101808363362,
+        "rel_err_pinned_0b6a2d4": 0.1253101808363362
+      },
+      "findings": [
+        {
+          "id": "Q3-F1",
+          "live_in_b5df557": true,
+          "location": "reproduce.py:55",
+          "severity": "MINOR",
+          "summary": "abundance_response() hardcodes (7.0/3.0) instead of 2.0*gate['fixed_inputs']['anharmonic_exponent']: exact at frozen 7/6 (564-row max rel diff <= 1.03e-09), but mutating anharmonic_exponent=1.5 produces 0.1253 analytic-vs-FD error (still present in b5df557)."
+        },
+        {
+          "id": "Q3-F0",
+          "live_in_b5df557": true,
+          "location": "reproduce.py:34-81",
+          "severity": "MAJOR",
+          "summary": "Hilltop float64 conditioning loss at f_a=1e10 GeV (pi - theta_i = 4.593e-06, |d ln D / d theta| ~ 2.18e5): although target passes its own 1e-10 Omega_DM residual gate and gets theta_i to 7.1e-16 rel (2.22e-15 abs), evaluating 1-(theta/pi)^2 and terminating at hi-lo<=1e-14 amplifies error to D_rel=5.164e-10, H_iso_rel=5.164e-10, r_iso_rel=1.033e-09 (exceeding our frozen 1e-11 audit bar; fixable to ~1e-15 by bisecting in delta = pi - theta)."
+        }
+      ],
+      "grade": "BLOCKER_DEFECT",
+      "harmonic_vs_linear": {
+        "high_HI_beta_harmonic": 0.9999999989497912,
+        "high_HI_beta_linear": 0.9999999999924918,
+        "high_HI_test_s": 8.362054031299467,
+        "high_HI_var_harmonic": 1.999602401996599,
+        "high_HI_var_linear": 279.6957904894866,
+        "max_rel_diff_on_cdi_ceiling": 1.9778312123379297e-11,
+        "max_s_on_cdi_ceiling": 3.6311900825787144e-06,
+        "verdict_flip_at_full_dm": false
+      },
+      "hilltop_min_pi_minus_theta_at_1e10": 4.593408365526396e-06,
+      "max_rel_errors_564_rows": {
+        "D": 5.163837788619873e-10,
+        "H_PQ_ceiling_GeV": 3.115876001809876e-16,
+        "H_active_ceiling_GeV": 5.163839505445816e-10,
+        "H_iso_GeV": 5.163839505445816e-10,
+        "r_active_ceiling": 1.0327680730509418e-09,
+        "r_iso_ceiling": 1.0327680730509418e-09,
+        "theta_i": 2.118398279009156e-12
+      },
+      "portability_ref_max_rel_diffs": {
+        "D": 1.3190514213395122e-15,
+        "H_PQ_ceiling_GeV": 1.5542474911317904e-16,
+        "H_iso_GeV": 1.3468082725406672e-15,
+        "omega_dm": 2.1101289801655418e-16,
+        "r_iso_ceiling": 2.973791206703018e-15,
+        "theta_i": 1.5401783115132883e-15
+      },
+      "pq_limited_mismatches": 0,
+      "pq_limited_rows_total": 0,
+      "probe": "Q3_50digit_misalignment_and_harmonic_variance",
+      "rows_verified": 564,
+      "sec51_benchmarks": {
+        "fa_1e10_xi1": {
+          "D": 18482.534421103937,
+          "H_iso_GeV": 24.68865309444385,
+          "r_iso_ceiling": 9.919911991669263e-27,
+          "theta_i": 3.141588060181428
+        },
+        "fa_1e12_xi1": {
+          "D": 2.3567121180109822,
+          "H_iso_GeV": 19362096.75935592,
+          "r_iso_ceiling": 6.101235614385629e-15,
+          "theta_i": 0.9370927516792598
+        },
+        "fa_1e17_xi1": {
+          "D": 1672.4110889848007,
+          "H_iso_GeV": 2728449264.8619347,
+          "r_iso_ceiling": 1.2115596177971457e-10,
+          "theta_i": 0.0011958784244361067
+        },
+        "fa_1p3e10_xi1": {
+          "D": 1009.0020752220248,
+          "H_iso_GeV": 587.909142492941,
+          "r_iso_ceiling": 5.625141508604896e-24,
+          "theta_i": 3.141483213880794
+        },
+        "fa_2p5e10_xi1": {
+          "D": 13.209920774365491,
+          "H_iso_GeV": 86357.2326478753,
+          "r_iso_ceiling": 1.2136975015562917e-19,
+          "theta_i": 3.124906041145735
+        }
+      }
+    },
+    "Q4_headroom_guards_and_handoff_integrity": {
+      "findings": [],
+      "grade": "VERIFIED_PASS",
+      "handoff_tamper_checks": {
+        "changed_leaf_rejected": true,
+        "extra_key_rejected": true,
+        "identical_passes": true,
+        "missing_key_rejected": true,
+        "nan_leaf_rejected": true
+      },
+      "malformed_headroom_rejected": {
+        "missing_idle": true,
+        "missing_mem": true,
+        "pct_gt_100": true
+      },
+      "parsed_sample_headroom": {
+        "cpu_idle_pct": 27.27,
+        "memory_free_pct": 66.0
+      },
+      "probe": "Q4_headroom_guards_and_handoff_integrity"
+    }
+  },
+  "severity_counts_on_pinned_0b6a2d4": {
+    "CRITICAL": 3,
+    "MAJOR": 2,
+    "MINOR": 2
+  },
+  "verdict_provisional_before_Q5": {
+    "amended_probes": [],
+    "blocking_probes": [
+      "Q1_primary_source_and_provenance",
+      "Q2_verdict_and_boundary_contract",
+      "Q3_50digit_misalignment_and_harmonic_variance"
+    ],
+    "counts": {
+      "BLOCKER_DEFECT": 3,
+      "OPEN": 1,
+      "PASS_WITH_AMENDMENTS": 0,
+      "VERIFIED_PASS": 1
+    },
+    "open_probes": [
+      "Q5_lean4_formalization"
+    ],
+    "overall_verdict": "HOLD_PRESWEEP_FIXES_REQUIRED",
+    "probe_grades": {
+      "Q1_primary_source_and_provenance": "BLOCKER_DEFECT",
+      "Q2_verdict_and_boundary_contract": "BLOCKER_DEFECT",
+      "Q3_50digit_misalignment_and_harmonic_variance": "BLOCKER_DEFECT",
+      "Q4_headroom_guards_and_handoff_integrity": "VERIFIED_PASS",
+      "Q5_lean4_formalization": "OPEN"
+    },
+    "reason": "Blocking pre-sweep defect(s) verified in: Q1_primary_source_and_provenance, Q2_verdict_and_boundary_contract, Q3_50digit_misalignment_and_harmonic_variance"
+  }
+}
