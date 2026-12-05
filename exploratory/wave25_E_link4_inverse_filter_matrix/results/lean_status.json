@@ -24,6 +24,9 @@
       "Classical.choice",
       "Quot.sound"
     ],
+    "bhsr_log_disjoint_and_nonfinite_safe": [
+      "propext"
+    ],
     "bhsr_unverified_always_open": [],
     "box_closed_upper_1000_contained": [],
     "box_contained_implies_intersects": [
@@ -109,13 +112,16 @@
     "thermal_exact_contacts_unresolved": [],
     "thermal_open_upper_above_17_excluded": [
       "propext"
+    ],
+    "ula_off_grid_or_nondegenerate_never_excludes": [
+      "propext"
     ]
   },
   "exit_code": 0,
   "has_native_decide": false,
   "has_sorry": false,
   "lean_file": "lean/InverseFilterMatrix.lean",
-  "lean_file_sha256": "86a0dac5d1dc6facdd826a5e235b0c4a1009ba4a5c3f2edc762b48304e0a36d2",
+  "lean_file_sha256": "f07fedb4937c072592d81f81d11152c7918af9858e8c6fc8d042d1a7f80a89c7",
   "lean_version": "4.36.0",
   "mutations": [
     {
@@ -192,13 +198,23 @@
       "exit_code": 1,
       "id": "M15_empty_paired_box_claims_excluded",
       "killed": true
+    },
+    {
+      "exit_code": 1,
+      "id": "M16_ula_off_grid_allows_exclusion",
+      "killed": true
+    },
+    {
+      "exit_code": 1,
+      "id": "M17_bhsr_nonfinite_claims_excluded",
+      "killed": true
     }
   ],
-  "mutations_killed": 15,
-  "mutations_total": 15,
+  "mutations_killed": 17,
+  "mutations_total": 17,
   "pure_init_only": true,
   "schema": "wave25-E-matrix-lean-status/1",
-  "theorem_count": 36,
+  "theorem_count": 38,
   "theorems": [
     "aggregate_append_excluded",
     "aggregate_excluded_dominates",
@@ -206,6 +222,7 @@
     "aggregate_survives_iff_all_compatible",
     "aggregate_with_bounded_gravity_never_survives",
     "bhsr_7887dd4_conservative_union_and_ksvz_order",
+    "bhsr_log_disjoint_and_nonfinite_safe",
     "bhsr_unverified_always_open",
     "box_closed_upper_1000_contained",
     "box_contained_implies_intersects",
@@ -235,7 +252,8 @@
     "paired_empty_splitting_box_gives_no_exclusion_credit",
     "thermal_below_17_compatible",
     "thermal_exact_contacts_unresolved",
-    "thermal_open_upper_above_17_excluded"
+    "thermal_open_upper_above_17_excluded",
+    "ula_off_grid_or_nondegenerate_never_excludes"
   ],
   "unique_axioms": [
     "Classical.choice",

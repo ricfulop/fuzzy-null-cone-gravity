@@ -9,6 +9,7 @@ Run:
 from __future__ import annotations
 
 import argparse
+import copy
 import decimal
 import hashlib
 import math
@@ -25,8 +26,8 @@ if str(TRACK_DIR) not in sys.path:
 import classifier as clf  # noqa: E402
 import lean_check  # noqa: E402
 
-EXPECTED_GATE_SHA256 = "e8a5632959c6b5b429e49e127b158a62ad6b553a68852393c6653b1ac22b93d0"
-EXPECTED_CLASSIFIER_SHA256 = "e8ba7b61faa771604b40e1cb80de76cb6a53dd4fcefa4e1a2e9a901ab3dc88e7"
+EXPECTED_GATE_SHA256 = "93481a493c6f70190436f3c4332e25ce3e244cb10c70bc1ba60fe3fdd37b7c42"
+EXPECTED_CLASSIFIER_SHA256 = "e37a1945e40d58078deebb9e7a5655c4e46fe4d543c342e195196c79d3454e69"
 
 OUT_MATRIX = TRACK_DIR / "results" / "survival_matrix.json"
 OUT_LEAN = TRACK_DIR / "results" / "lean_status.json"
@@ -715,9 +716,9 @@ def _replay_decimal_precision_fixtures(raw_json_fixtures: dict[str, Any]) -> dic
 
 
 def _evaluate_b2_moritz_trilayers(b2_eval: dict[str, Any]) -> dict[str, Any]:
-    """Fail-closed intake of B1/B1b -> B2 Moritz trilayers with strict bool Case I/II s_is_o7 & witness reconciliation."""
+    """Fail-closed intake of B1/B1b -> B2 Moritz trilayers with O7 consistency, 5-tuple dedup, and witness validation."""
     marks_out: list[dict[str, Any]] = []
-    distinct_mark_tuples: set[tuple[str, str, tuple[int, ...], int, str]] = set()
+    seen_geom: dict[tuple[str, str, tuple[int, ...], int, str], dict[str, Any]] = {}
     distinct_vertex_flux_tuples: set[tuple[str, tuple[int, ...], tuple[int, ...]]] = set()
     distinct_polytopes_with_pfv: set[str] = set()
     trilayer_declared_pfv_count = 0
@@ -734,6 +735,85 @@ def _evaluate_b2_moritz_trilayers(b2_eval: dict[str, Any]) -> dict[str, Any]:
         s_is_o7_raw = row.get("s_is_o7")
         if s_is_o7_raw is not None and type(s_is_o7_raw) is not bool:
             raise TypeError(f"s_is_o7 must be native bool or None, got {s_is_o7_raw!r}")
+
+        for sec_name in ("b1_mark_key", "b1_mark_provenance"):
+            sec = row.get(sec_name)
+            if isinstance(sec, dict):
+                for fk, top_val in (("o7_hits_S", o7_hits_raw), ("s_is_o7", s_is_o7_raw)):
+                    if fk in sec:
+                        sec_val = sec[fk]
+                        if type(sec_val) is not type(top_val) or sec_val != top_val:
+                            raise ValueError(
+                                f"Conflicting {fk} between top ({top_val!r}) and {sec_name} ({sec_val!r})"
+                            )
+
+        h21m = row.get("h21_minus")
+        if type(h21m) is not int or h21m <= 0:
+            raise TypeError(f"h21_minus must be positive native int, got {h21m!r}")
+
+        prov = row.get("b1_mark_provenance", {})
+        mk = row.get("b1_mark_key", {})
+        primal_fan_sha256 = str(prov.get("primal_fan_sha256", mk.get("primal_fan_sha256", "")))
+        parity_t = [int(x) for x in prov.get("parity_t", mk.get("parity_t", []))]
+        target_ray = int(prov.get("target_ray", mk.get("target_ray", -1)))
+        s_type = str(row.get("S_type", ""))
+        mirror_idx = int(row.get("mirror_lattice_index", -1))
+        mirror_tf = bool(row.get("mirror_torsion_free", False))
+        source_record_ids = [
+            str(x) for x in row.get("source_record_ids", prov.get("source_record_ids", [row["polytope_id"]]))
+        ]
+
+        witnesses = row.get("all_certified_pfv_witnesses", [])
+        if not isinstance(witnesses, list):
+            raise TypeError("all_certified_pfv_witnesses must be list")
+        passing_list: list[tuple[tuple[int, ...], tuple[int, ...]]] = []
+        for w in witnesses:
+            if not isinstance(w, dict):
+                raise TypeError("witness entry must be dict")
+            ap = w.get("all_pass")
+            if type(ap) is not bool:
+                raise TypeError(f"witness all_pass must be native bool, got {ap!r}")
+            if ap is not True:
+                continue
+            for vec_name in ("M", "K_std"):
+                vec = w.get(vec_name)
+                if not isinstance(vec, list) or len(vec) != h21m:
+                    raise ValueError(
+                        f"witness {vec_name} must be list of length h21_minus={h21m}, got {vec!r}"
+                    )
+                for comp in vec:
+                    if type(comp) is not int:
+                        raise TypeError(
+                            f"witness {vec_name} component must be native int, got {type(comp).__name__} ({comp!r})"
+                        )
+            passing_list.append((tuple(w["M"]), tuple(w["K_std"])))
+        mark_mk = set(passing_list)
+
+        is_trilayer = row.get("lcs_pfv_scope") == "CERTIFIED_H3_MINUS_LCS_TRILAYER"
+        declared_cnt = int(row["certified_pfv_count"])
+        geom_key = (
+            row["b2_vertex_hash_id"],
+            primal_fan_sha256,
+            tuple(parity_t),
+            target_ray,
+            s_type,
+        )
+        sig = (
+            o7_hits_raw,
+            s_is_o7_raw,
+            row["lcs_pfv_scope"],
+            declared_cnt,
+            tuple(sorted(mark_mk)),
+        )
+        if geom_key in seen_geom:
+            if seen_geom[geom_key]["sig"] != sig:
+                raise ValueError(f"Conflicting duplicate geometry key {geom_key!r}")
+            existing_entry = seen_geom[geom_key]["out_entry"]
+            for sid in source_record_ids:
+                if sid not in existing_entry["source_record_ids"]:
+                    existing_entry["source_record_ids"].append(sid)
+            continue
+
         if s_is_o7_raw is True:
             case_i_s_is_o7_true_count += 1
 
@@ -756,31 +836,6 @@ def _evaluate_b2_moritz_trilayers(b2_eval: dict[str, Any]) -> dict[str, Any]:
         ):
             all_fail_closed = False
 
-        prov = row.get("b1_mark_provenance", {})
-        mk = row.get("b1_mark_key", {})
-        primal_fan_sha256 = str(prov.get("primal_fan_sha256", mk.get("primal_fan_sha256", "")))
-        parity_t = [int(x) for x in prov.get("parity_t", mk.get("parity_t", []))]
-        target_ray = int(prov.get("target_ray", mk.get("target_ray", -1)))
-        s_type = str(row.get("S_type", ""))
-        mirror_idx = int(row.get("mirror_lattice_index", -1))
-        mirror_tf = bool(row.get("mirror_torsion_free", False))
-        source_record_ids = [str(x) for x in row.get("source_record_ids", prov.get("source_record_ids", [row["polytope_id"]]))]
-        distinct_mark_tuples.add(
-            (row["b2_vertex_hash_id"], primal_fan_sha256, tuple(parity_t), target_ray, s_type)
-        )
-
-        witnesses = row.get("all_certified_pfv_witnesses", [])
-        passing = [
-            w
-            for w in witnesses
-            if isinstance(w, dict)
-            and w.get("all_pass") is True
-            and isinstance(w.get("M"), list)
-            and isinstance(w.get("K_std"), list)
-        ]
-        mark_mk = {(tuple(int(x) for x in w["M"]), tuple(int(x) for x in w["K_std"])) for w in passing}
-        is_trilayer = row.get("lcs_pfv_scope") == "CERTIFIED_H3_MINUS_LCS_TRILAYER"
-        declared_cnt = int(row["certified_pfv_count"])
         reconciled = len(mark_mk) == declared_cnt if is_trilayer else True
         if is_trilayer:
             trilayer_declared_pfv_count += declared_cnt
@@ -793,35 +848,35 @@ def _evaluate_b2_moritz_trilayers(b2_eval: dict[str, Any]) -> dict[str, Any]:
             for m_vec, k_vec in mark_mk:
                 distinct_vertex_flux_tuples.add((row["b2_vertex_hash_id"], m_vec, k_vec))
 
-        marks_out.append(
-            {
-                "polytope_id": row["polytope_id"],
-                "source_record_ids": source_record_ids,
-                "b2_vertex_hash_id": row["b2_vertex_hash_id"],
-                "S_type": s_type,
-                "primal_fan_sha256": primal_fan_sha256,
-                "parity_t": parity_t,
-                "target_ray": target_ray,
-                "mirror_lattice_index": mirror_idx,
-                "mirror_torsion_free": mirror_tf,
-                "o7_hits_S": o7_hits_raw,
-                "s_is_o7": s_is_o7_raw,
-                "lcs_pfv_scope": row["lcs_pfv_scope"],
-                "L_budget": str(row["L_budget"]),
-                "certified_pfv_count": declared_cnt,
-                "stored_witness_count": len(passing),
-                "distinct_mk_witness_count": len(mark_mk),
-                "witness_count_reconciled": reconciled,
-                "min_Q_PFV": float(row["min_Q_PFV"]) if isinstance(row["min_Q_PFV"], decimal.Decimal) else row["min_Q_PFV"],
-                "gravity_slot": corr["short_range_gravity_2d_box"]["status"],
-                "aggregate_status": agg["aggregate_status"],
-                "gate_5_open": agg["gate_5_open"],
-            }
-        )
+        out_entry = {
+            "polytope_id": row["polytope_id"],
+            "source_record_ids": list(dict.fromkeys(source_record_ids)),
+            "b2_vertex_hash_id": row["b2_vertex_hash_id"],
+            "S_type": s_type,
+            "primal_fan_sha256": primal_fan_sha256,
+            "parity_t": parity_t,
+            "target_ray": target_ray,
+            "mirror_lattice_index": mirror_idx,
+            "mirror_torsion_free": mirror_tf,
+            "o7_hits_S": o7_hits_raw,
+            "s_is_o7": s_is_o7_raw,
+            "lcs_pfv_scope": row["lcs_pfv_scope"],
+            "L_budget": str(row["L_budget"]),
+            "certified_pfv_count": declared_cnt,
+            "stored_witness_count": len(passing_list),
+            "distinct_mk_witness_count": len(mark_mk),
+            "witness_count_reconciled": reconciled,
+            "min_Q_PFV": float(row["min_Q_PFV"]) if isinstance(row["min_Q_PFV"], decimal.Decimal) else row["min_Q_PFV"],
+            "gravity_slot": corr["short_range_gravity_2d_box"]["status"],
+            "aggregate_status": agg["aggregate_status"],
+            "gate_5_open": agg["gate_5_open"],
+        }
+        seen_geom[geom_key] = {"sig": sig, "out_entry": out_entry}
+        marks_out.append(out_entry)
 
     return {
         "marks_evaluated": len(marks_out),
-        "distinct_mark_geometry_tuples": len(distinct_mark_tuples),
+        "distinct_mark_geometry_tuples": len(seen_geom),
         "certified_trilayer_marks": sum(
             1 for r in marks_out if r["lcs_pfv_scope"] == "CERTIFIED_H3_MINUS_LCS_TRILAYER"
         ),
@@ -1201,6 +1256,152 @@ def _stress_benchmark_10k() -> dict[str, Any]:
     }
 
 
+def _replay_amd07_hardening(b1b_eval: dict[str, Any]) -> dict[str, Any]:
+    """Verify AMD-07 ULA exact-Decimal (63), BHSR log/overflow (12), B2 mutations (7), & proton strict (4)."""
+    # 1. 63/63 ULA checks (#1469/#1442)
+    ula_passed = 0
+    eps = decimal.Decimal("1e-18")
+    for m_d, lim_d in zip(clf.AXIVERSE_7887DD4_ULA_MASSES_D, clf.AXIVERSE_7887DD4_ULA_LIMITS_D):
+        for factor in (decimal.Decimal("1.00000000000000001"), decimal.Decimal("0.99999999999999999")):
+            out = clf.classify_axiverse_ula(
+                {"applicable": True, "scope_verified": True, "m_a_eV": m_d * factor, "omega_a_h2": lim_d * decimal.Decimal("2")},
+                strict_decimal=True,
+            )
+            if out["raw_7887dd4_status"] == "OPEN":
+                ula_passed += 1
+        if clf.classify_axiverse_ula(
+            {"applicable": True, "scope_verified": True, "m_a_eV": m_d, "omega_a_h2": lim_d - eps},
+            strict_decimal=True,
+        )["raw_7887dd4_status"] == "WITHIN_SCREEN":
+            ula_passed += 1
+        if clf.classify_axiverse_ula(
+            {"applicable": True, "scope_verified": True, "m_a_eV": m_d, "omega_a_h2": lim_d},
+            strict_decimal=True,
+        )["raw_7887dd4_status"] == "OPEN":
+            ula_passed += 1
+        if clf.classify_axiverse_ula(
+            {"applicable": True, "scope_verified": True, "m_a_eV": m_d, "omega_a_h2": lim_d + eps},
+            strict_decimal=True,
+        )["raw_7887dd4_status"] == "EXCLUDED_95":
+            ula_passed += 1
+        if clf.classify_axiverse_ula(
+            {"applicable": True, "scope_verified": True, "m_a_eV": [m_d, m_d], "omega_a_h2": lim_d * decimal.Decimal("2")},
+            strict_decimal=True,
+        )["raw_7887dd4_status"] == "EXCLUDED_95":
+            ula_passed += 1
+        if clf.classify_axiverse_ula(
+            {
+                "applicable": True,
+                "scope_verified": True,
+                "m_a_eV": [m_d, m_d * decimal.Decimal("1.00000000000000001")],
+                "omega_a_h2": lim_d * decimal.Decimal("2"),
+            },
+            strict_decimal=True,
+        )["raw_7887dd4_status"] == "OPEN":
+            ula_passed += 1
+
+    # 2. 12/12 BHSR large-tau log-space & non-finite guards (#1500/#1457/#1513)
+    bhsr_passed = 0
+    for tau_val in (80, 85, 100, 103, 104, 105, 240, 1000):
+        out = clf.classify_axiverse_bhsr(scope_verified=True, tau_a=decimal.Decimal(tau_val), instanton_prefactor_GeV=decimal.Decimal("1e4"))
+        if out["raw_7887dd4_status"] == "WITHIN_SCREEN" and out.get("log_space_disjoint_certified") is True:
+            bhsr_passed += 1
+    if (
+        clf.classify_axiverse_bhsr(
+            scope_verified=True,
+            tau_a=decimal.Decimal("15.6419065132694225143531"),
+            instanton_prefactor_GeV=decimal.Decimal("1e4"),
+        ).get("log_space_disjoint_certified")
+        is not True
+    ):
+        bhsr_passed += 1
+    if (
+        clf.classify_axiverse_bhsr(
+            scope_verified=True,
+            tau_a=decimal.Decimal("15.6419065132694225143532"),
+            instanton_prefactor_GeV=decimal.Decimal("1e4"),
+        ).get("log_space_disjoint_certified")
+        is True
+    ):
+        bhsr_passed += 1
+    for t_iv, l_val in (([decimal.Decimal("1"), decimal.Decimal("240")], decimal.Decimal("1e4")), ([decimal.Decimal("20"), decimal.Decimal("105")], decimal.Decimal("1e16"))):
+        if clf.classify_axiverse_bhsr(scope_verified=True, tau_a=t_iv, instanton_prefactor_GeV=l_val)["raw_7887dd4_status"] == "OPEN":
+            bhsr_passed += 1
+
+    # 3. 7/7 B2 O7/duplicate/witness mutations (#1468 + #1497)
+    b2_caught = 0
+    t_idx = next(i for i, r in enumerate(b1b_eval["results"]) if r.get("certified_pfv_count") == 3)
+    m_o7_asym = copy.deepcopy(b1b_eval)
+    m_o7_asym["results"][t_idx]["s_is_o7"] = True
+    try:
+        _evaluate_b2_moritz_trilayers(m_o7_asym)
+    except ValueError:
+        b2_caught += 1
+    m_exact_dup = copy.deepcopy(b1b_eval)
+    m_exact_dup["results"].append(copy.deepcopy(m_exact_dup["results"][t_idx]))
+    dup_res = _evaluate_b2_moritz_trilayers(m_exact_dup)
+    if dup_res["marks_evaluated"] == 10 and dup_res["trilayer_pfv_appearances_across_marks"] == 64:
+        b2_caught += 1
+    m_relab_dup = copy.deepcopy(b1b_eval)
+    dup_row = copy.deepcopy(m_relab_dup["results"][t_idx])
+    dup_row["s_is_o7"] = True
+    if isinstance(dup_row.get("b1_mark_key"), dict) and "s_is_o7" in dup_row["b1_mark_key"]:
+        dup_row["b1_mark_key"]["s_is_o7"] = True
+    if isinstance(dup_row.get("b1_mark_provenance"), dict) and "s_is_o7" in dup_row["b1_mark_provenance"]:
+        dup_row["b1_mark_provenance"]["s_is_o7"] = True
+    m_relab_dup["results"].append(dup_row)
+    try:
+        _evaluate_b2_moritz_trilayers(m_relab_dup)
+    except ValueError:
+        b2_caught += 1
+
+    def _mutate_w0(fn: Any) -> dict[str, Any]:
+        c = copy.deepcopy(b1b_eval)
+        fn(c["results"][t_idx]["all_certified_pfv_witnesses"][0])
+        return c
+
+    for mut_doc, exc_t in (
+        (_mutate_w0(lambda w: w["M"].__setitem__(0, decimal.Decimal("4.9"))), TypeError),
+        (_mutate_w0(lambda w: w["K_std"].__setitem__(0, "2")), TypeError),
+        (_mutate_w0(lambda w: w["K_std"].__setitem__(0, True)), TypeError),
+        (_mutate_w0(lambda w: w["M"].pop()), ValueError),
+    ):
+        try:
+            _evaluate_b2_moritz_trilayers(mut_doc)
+        except exc_t:
+            b2_caught += 1
+
+    # 4. 4/4 Proton dim-6 strict Decimal & HK10 separation checks (#1426/#1510)
+    proton_passed = 0
+    below_d = decimal.Decimal("2.4e34") - decimal.Decimal("1e18")
+    if clf.classify_proton_dim6(below_d, below_d, strict_decimal=True)["status"] == "EXCLUDED":
+        proton_passed += 1
+    try:
+        clf.classify_proton_dim6(float(below_d), float(below_d), strict_decimal=True)
+    except TypeError:
+        proton_passed += 1
+    if (
+        clf.classify_proton_dim6_json(
+            '{"tau_p_epio_yr": [23999999999999999000000000000000000, 23999999999999999000000000000000000]}'
+        )["status"]
+        == "EXCLUDED"
+    ):
+        proton_passed += 1
+    if clf.classify_proton_dim6(decimal.Decimal("7.8e34"), decimal.Decimal("7.8e34"), strict_decimal=True)["hk_10yr_7p8e34_within_reach"] is False:
+        proton_passed += 1
+
+    return {
+        "ula_exact_decimal_passed": ula_passed,
+        "ula_exact_decimal_total": 63,
+        "bhsr_large_tau_passed": bhsr_passed,
+        "bhsr_large_tau_total": 12,
+        "b2_mutations_caught": b2_caught,
+        "b2_mutations_total": 7,
+        "proton_dim6_strict_passed": proton_passed,
+        "proton_dim6_strict_total": 4,
+    }
+
+
 def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     gate_bytes = (TRACK_DIR / "design_gate.json").read_bytes()
     clf_bytes = (TRACK_DIR / "classifier.py").read_bytes()
@@ -1241,6 +1442,7 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     )
     gravity_replay["v4p1_gaussian_window_coverage_percent"] = float(ingested["gravity_v4p1_handoff"]["data"]["single_yukawa"]["gaussian_window_coverage_percent"])
     stress_10k = _stress_benchmark_10k()
+    amd07_replay = _replay_amd07_hardening(ingested["B2_b1b_trilayer_evaluated"]["data"])
 
     # Cross-check against X-E-AxionIso audited counterexample (69f07a4)
     xe_iso = ingested["XE_axion_iso_handoff"]["data"]["headline"]
@@ -1283,6 +1485,7 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         "b1b_torsion_free_cascade": b1b_torsion_free_cascade,
         "gravity_conformance_replay": gravity_replay,
         "stress_benchmark_10k": stress_10k,
+        "amd07_hardening_replay": amd07_replay,
         "lean_summary": {
             "exit_code": lean_status["exit_code"],
             "warning_count": lean_status["warning_count"],
@@ -1313,6 +1516,9 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
             "gravity_raw_json_default_mode": "strict_explicit_3_evidence_fields_required_no_implicit_defaults",
             "ecosmo_empty_paired_splitting_box": "UNRESOLVED_INTERVAL_no_exclusion_credit_matching_v2_2_T17",
             "ecosmo_nonempty_joint_box_clipping": "exact_Fraction_clipped_feasible_axes_beyond_v2_2_deferred_joint",
+            "axiverse_bhsr_large_tau_disjoint_mass": "60_digit_decimal_log_space_below_2p6e_21_eV_plus_nonfinite_fail_closed_OPEN",
+            "e1a_hk10_convention_separation": "E1a_rev4_fa8f21fe_uses_le_7p8e34_vs_EMatrix_strict_lt_7p8e34_with_strict_decimal_and_json_guard",
+            "b2_mark_identity_and_witness_validation": "redundant_o7_consistency_5tuple_dedup_conflict_reject_native_int_rank_h21_minus",
             "numeric_precision_scope": {
                 "exact_decimal_or_fraction": [
                     "short_range_gravity_2d_box",
@@ -1321,9 +1527,10 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
                     "proton_dim6_p_epio",
                     "proton_dim5_p_Knu",
                     "primordial_r_bk18",
+                    "axiverse_ula_table2_7887dd4",
                 ],
                 "decimal_intake_binary64_evaluator": [
-                    "axiverse_fa_and_superradiance_7887dd4",
+                    "axiverse_bhsr_in_band_and_qcd_7887dd4",
                     "harmonic_axion_cdi",
                 ],
             },
@@ -1377,6 +1584,14 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
             "lean_theorem_count": lean_status["theorem_count"],
             "lean_mutations_killed": lean_status["mutations_killed"],
             "lean_warning_count": lean_status["warning_count"],
+            "amd07_ula_exact_passed": amd07_replay["ula_exact_decimal_passed"],
+            "amd07_ula_exact_total": amd07_replay["ula_exact_decimal_total"],
+            "amd07_bhsr_large_tau_passed": amd07_replay["bhsr_large_tau_passed"],
+            "amd07_bhsr_large_tau_total": amd07_replay["bhsr_large_tau_total"],
+            "amd07_b2_mutations_caught": amd07_replay["b2_mutations_caught"],
+            "amd07_b2_mutations_total": amd07_replay["b2_mutations_total"],
+            "amd07_proton_dim6_strict_passed": amd07_replay["proton_dim6_strict_passed"],
+            "amd07_proton_dim6_strict_total": amd07_replay["proton_dim6_strict_total"],
         },
     }
 

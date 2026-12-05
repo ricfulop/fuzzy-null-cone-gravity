@@ -494,3 +494,32 @@ theorem paired_empty_splitting_box_gives_no_exclusion_credit (inner : SlotStatus
 #print axioms e1b_hk_strictly_extends_dune
 #print axioms gravity_missing_evidence_never_excludes
 #print axioms paired_empty_splitting_box_gives_no_exclusion_credit
+
+def classifyUlaExactGrid (isExactGrid isDegenerateMass omGtLim omLtLim : Bool) : SlotStatus :=
+  if !isExactGrid || !isDegenerateMass then SlotStatus.openSlot
+  else if omGtLim then SlotStatus.excluded
+  else if omLtLim then SlotStatus.compatible
+  else SlotStatus.openSlot
+
+-- (37) Off-grid or non-degenerate-mass ULA predictions always remain OPEN and never exclude (#1442/#1469).
+theorem ula_off_grid_or_nondegenerate_never_excludes (omGtLim omLtLim : Bool) :
+    classifyUlaExactGrid false true omGtLim omLtLim = SlotStatus.openSlot ∧
+    classifyUlaExactGrid true false omGtLim omLtLim = SlotStatus.openSlot ∧
+    classifyUlaExactGrid false true omGtLim omLtLim ≠ SlotStatus.excluded ∧
+    classifyUlaExactGrid true false omGtLim omLtLim ≠ SlotStatus.excluded := by
+  simp [classifyUlaExactGrid]
+
+def classifyBhsrLogGuard (logBelowMinBand hasNonFinite : Bool) (inner : SlotStatus) : SlotStatus :=
+  if logBelowMinBand then SlotStatus.compatible
+  else if hasNonFinite then SlotStatus.openSlot
+  else inner
+
+-- (38) Large-tau BHSR log-space disjoint mass certifies compatible, and non-finite binary64 boxes stay OPEN (#1457/#1500/#1513).
+theorem bhsr_log_disjoint_and_nonfinite_safe (hasNonFinite : Bool) (inner : SlotStatus) :
+    classifyBhsrLogGuard true hasNonFinite inner = SlotStatus.compatible ∧
+    classifyBhsrLogGuard false true inner = SlotStatus.openSlot ∧
+    classifyBhsrLogGuard false true inner ≠ SlotStatus.excluded := by
+  simp [classifyBhsrLogGuard]
+
+#print axioms ula_off_grid_or_nondegenerate_never_excludes
+#print axioms bhsr_log_disjoint_and_nonfinite_safe

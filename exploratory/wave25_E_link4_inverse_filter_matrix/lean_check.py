@@ -151,6 +151,16 @@ def check_lean() -> dict[str, Any]:
             r"if !boxFeasible then SlotStatus\.unresolved",
             "if !boxFeasible then SlotStatus.excluded",
         ),
+        (
+            "M16_ula_off_grid_allows_exclusion",
+            r"if !isExactGrid \|\| !isDegenerateMass then SlotStatus\.openSlot",
+            "if !isDegenerateMass then SlotStatus.openSlot",
+        ),
+        (
+            "M17_bhsr_nonfinite_claims_excluded",
+            r"else if hasNonFinite then SlotStatus\.openSlot",
+            "else if hasNonFinite then SlotStatus.excluded",
+        ),
     ]
 
     mutation_results: list[dict[str, Any]] = []

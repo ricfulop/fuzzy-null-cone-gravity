@@ -1,4 +1,4 @@
-"""Full verification, figure, and exhaustive leaf-tamper test suite for Wave 25 E-Matrix (AMD-06)."""
+"""Full verification, figure, and exhaustive leaf-tamper test suite for Wave 25 E-Matrix (AMD-07)."""
 
 from __future__ import annotations
 
@@ -74,6 +74,9 @@ def validate_handoff(
         "gravity_raw_json_default_mode": "strict_explicit_3_evidence_fields_required_no_implicit_defaults",
         "ecosmo_empty_paired_splitting_box": "UNRESOLVED_INTERVAL_no_exclusion_credit_matching_v2_2_T17",
         "ecosmo_nonempty_joint_box_clipping": "exact_Fraction_clipped_feasible_axes_beyond_v2_2_deferred_joint",
+        "axiverse_bhsr_large_tau_disjoint_mass": "60_digit_decimal_log_space_below_2p6e_21_eV_plus_nonfinite_fail_closed_OPEN",
+        "e1a_hk10_convention_separation": "E1a_rev4_fa8f21fe_uses_le_7p8e34_vs_EMatrix_strict_lt_7p8e34_with_strict_decimal_and_json_guard",
+        "b2_mark_identity_and_witness_validation": "redundant_o7_consistency_5tuple_dedup_conflict_reject_native_int_rank_h21_minus",
         "numeric_precision_scope": {
             "exact_decimal_or_fraction": [
                 "short_range_gravity_2d_box",
@@ -82,9 +85,10 @@ def validate_handoff(
                 "proton_dim6_p_epio",
                 "proton_dim5_p_Knu",
                 "primordial_r_bk18",
+                "axiverse_ula_table2_7887dd4",
             ],
             "decimal_intake_binary64_evaluator": [
-                "axiverse_fa_and_superradiance_7887dd4",
+                "axiverse_bhsr_in_band_and_qcd_7887dd4",
                 "harmonic_axion_cdi",
             ],
         },
@@ -104,6 +108,7 @@ def validate_handoff(
     grav = matrix_doc["gravity_conformance_replay"]
     stress = matrix_doc["stress_benchmark_10k"]
     f01 = matrix_doc["xe_axion_iso_f01_replay"]
+    amd07 = matrix_doc["amd07_hardening_replay"]
     expected_hl = {
         "corridors_reconciled": len(clf.CORRIDOR_IDS),
         "link3_classes_evaluated": len(l3_rows),
@@ -151,6 +156,14 @@ def validate_handoff(
         "lean_theorem_count": lean_doc["theorem_count"],
         "lean_mutations_killed": lean_doc["mutations_killed"],
         "lean_warning_count": lean_doc["warning_count"],
+        "amd07_ula_exact_passed": amd07["ula_exact_decimal_passed"],
+        "amd07_ula_exact_total": amd07["ula_exact_decimal_total"],
+        "amd07_bhsr_large_tau_passed": amd07["bhsr_large_tau_passed"],
+        "amd07_bhsr_large_tau_total": amd07["bhsr_large_tau_total"],
+        "amd07_b2_mutations_caught": amd07["b2_mutations_caught"],
+        "amd07_b2_mutations_total": amd07["b2_mutations_total"],
+        "amd07_proton_dim6_strict_passed": amd07["proton_dim6_strict_passed"],
+        "amd07_proton_dim6_strict_total": amd07["proton_dim6_strict_total"],
     }
     if set(hl.keys()) != set(expected_hl.keys()):
         raise ValueError("headline keys mismatch")
@@ -193,9 +206,9 @@ def test_lean_certificate_clean_and_mutations_killed() -> None:
     assert lean_doc["has_native_decide"] is False
     assert lean_doc["pure_init_only"] is True
     assert lean_doc["allowed_axioms_only"] is True
-    assert lean_doc["theorem_count"] == 36
-    assert lean_doc["mutations_total"] == 15
-    assert lean_doc["mutations_killed"] == 15
+    assert lean_doc["theorem_count"] == 38
+    assert lean_doc["mutations_total"] == 17
+    assert lean_doc["mutations_killed"] == 17
 
 
 def test_matrix_results_fixtures_parity_and_stress() -> None:
@@ -296,6 +309,17 @@ def test_matrix_results_fixtures_parity_and_stress() -> None:
 
     assert m["xe_axion_iso_f01_replay"]["status"] == "COMPATIBLE"
     assert m["xe_axion_iso_f01_replay"]["rel_diff"] < 1e-15
+
+    assert m["amd07_hardening_replay"] == {
+        "ula_exact_decimal_passed": 63,
+        "ula_exact_decimal_total": 63,
+        "bhsr_large_tau_passed": 12,
+        "bhsr_large_tau_total": 12,
+        "b2_mutations_caught": 7,
+        "b2_mutations_total": 7,
+        "proton_dim6_strict_passed": 4,
+        "proton_dim6_strict_total": 4,
+    }
 
 
 def test_figure_300dpi_and_arial_only_pdf() -> None:
@@ -474,3 +498,51 @@ def test_calcite_1081_1116_live_b1b_cascade_and_flattened_rejection() -> None:
         )
         with pytest.raises(ValueError, match="Unexpected keys"):
             clf.classify_short_range_gravity_json(payload)
+
+
+def test_amd07_calcite_1468_1497_b2_identity_and_witness_mutations() -> None:
+    from decimal import Decimal
+
+    b1b_eval_path = rep.SCRATCH_ROOT / rep.INGESTED_REL_PATHS["B2_b1b_trilayer_evaluated"]
+    b1b_eval = clf.loads_strict_json_decimal(b1b_eval_path.read_text(encoding="utf-8"))
+    target_idx = next(i for i, r in enumerate(b1b_eval["results"]) if r.get("certified_pfv_count") == 3)
+
+    # #1468 mutation 1: asymmetric top-only s_is_o7 flip rejected against b1_mark_key / b1_mark_provenance
+    m_asym = copy.deepcopy(b1b_eval)
+    m_asym["results"][target_idx]["s_is_o7"] = True
+    with pytest.raises(ValueError, match="Conflicting s_is_o7"):
+        rep._evaluate_b2_moritz_trilayers(m_asym)
+
+    # #1468 mutation 2: exact duplicate merges cleanly on full 5-tuple geometry key without inflating counts
+    m_dup = copy.deepcopy(b1b_eval)
+    m_dup["results"].append(copy.deepcopy(m_dup["results"][target_idx]))
+    res_dup = rep._evaluate_b2_moritz_trilayers(m_dup)
+    assert res_dup["marks_evaluated"] == 10
+    assert res_dup["trilayer_pfv_appearances_across_marks"] == 64
+    assert res_dup["trilayer_distinct_vertex_flux_tuples"] == 32
+    assert res_dup["case_i_s_is_o7_true_count"] == 0
+
+    # #1468 mutation 3: duplicate relabeled consistently to Case I conflicts with original record -> ValueError
+    m_conflict = copy.deepcopy(b1b_eval)
+    dup_row = copy.deepcopy(m_conflict["results"][target_idx])
+    dup_row["s_is_o7"] = True
+    if isinstance(dup_row.get("b1_mark_key"), dict) and "s_is_o7" in dup_row["b1_mark_key"]:
+        dup_row["b1_mark_key"]["s_is_o7"] = True
+    if isinstance(dup_row.get("b1_mark_provenance"), dict) and "s_is_o7" in dup_row["b1_mark_provenance"]:
+        dup_row["b1_mark_provenance"]["s_is_o7"] = True
+    m_conflict["results"].append(dup_row)
+    with pytest.raises(ValueError, match="Conflicting duplicate geometry key"):
+        rep._evaluate_b2_moritz_trilayers(m_conflict)
+
+    # #1497 mutations 1-4: non-int Decimal('4.9'), str '2', bool True, and wrong-length M vector
+    muts = [
+        (lambda w: w["M"].__setitem__(0, Decimal("4.9")), TypeError),
+        (lambda w: w["K_std"].__setitem__(0, "2"), TypeError),
+        (lambda w: w["K_std"].__setitem__(0, True), TypeError),
+        (lambda w: w["M"].pop(), ValueError),
+    ]
+    for fn, exc_type in muts:
+        m_w = copy.deepcopy(b1b_eval)
+        fn(m_w["results"][target_idx]["all_certified_pfv_witnesses"][0])
+        with pytest.raises(exc_type):
+            rep._evaluate_b2_moritz_trilayers(m_w)
