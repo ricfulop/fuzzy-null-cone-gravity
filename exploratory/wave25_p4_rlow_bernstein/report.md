@@ -61,6 +61,10 @@ Two files changed after the run, on the lane's research branch. The run's experi
 
 **Checks:** the progress lines printed for four fixed objects are byte-identical before and after the edit (`cmp`). `p4_core.py`, which holds the certifier and the verdict logic, is unchanged. The run output's sha256 (542a55df…) matches the copy in this folder. Before this edit, the lane folder on the research branch was identical to the run commit's lane folder: the two progress commits were cherry-picked from the run's experiment branch, and `git diff` was empty.
 
+## Coverage of c1 = 28.0034 (derived, not run)
+
+Calcite's convexity argument (#1198) covers the finite window at the repair value 28.0034 without a new run. The coefficients of φ are affine in c1. So are Q1_ℓ and the lower polynomial Q2cert_ℓ (K = 200), because the bound Ψ uses |c1| + |A| + |B|, and those signs are constant on [28.0033, 28.01] (c1 > 0, A > 0, B < 0). With weight w = 1/67, P(28.0034) = (66/67)·P(28.0033) + (1/67)·P(28.01) exactly. Both endpoints are strictly positive on [0, 1] for ℓ ≤ 200, with 300 certificates each, so 28.0034 inherits positivity for ℓ ≤ 200. `convexity_check_28p0034.py` checks the identity exactly on a sample of spins (Q1 at ℓ = 0, 2, 100, 200; Q2 at ℓ = 2, 3, 100, 199, 200), checks the sign conditions, and shows that a wrong weight fails. The argument does not cover ℓ > 200 at 28.0034, which remains open. This makes the ladder request for 28.0034 in #1180 unnecessary.
+
 ## Cross-lab status
 
 - Quartz (Gemini family) review at 308bb48 (#1039): CONFIRMED-WITH-MINOR-NOTES, 0 CRITICAL and 0 MAJOR. The minor notes are recorded as D9 and D10, and the banned-token occurrence as D5.
