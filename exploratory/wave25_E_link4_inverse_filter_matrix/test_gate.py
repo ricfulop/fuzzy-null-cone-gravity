@@ -1,4 +1,4 @@
-"""Gate validation and reconciled multi-corridor adversarial tests (Wave 25 E-Matrix, AMD-01)."""
+"""Gate validation and reconciled multi-corridor adversarial tests (Wave 25 E-Matrix, AMD-02)."""
 
 from __future__ import annotations
 
@@ -64,6 +64,9 @@ def test_design_gate_schema_amd01_and_classifier_sha() -> None:
 
     amd01 = gate["amendment_history"]["AMD-01"]
     assert amd01["prior_unit1_freeze"]["commit"] == "a80d946eae693e4b02bef430866f7cdac7bf180f"
+    amd02 = gate["amendment_history"]["AMD-02"]
+    assert amd02["prior_amd01_freeze"]["freeze_commit"] == "0db012925f78d90505f0713755f0ad5646c0e1a9"
+    assert "742f38e" in gate["disjoint_scope_boundaries"]["e_schema_owned_by_swift_lumen"]
 
     clf_bytes = (TRACK_DIR / "classifier.py").read_bytes()
     actual_sha = hashlib.sha256(clf_bytes).hexdigest()
@@ -73,7 +76,7 @@ def test_design_gate_schema_amd01_and_classifier_sha() -> None:
 
 def test_decisions_tsv_and_repo_hygiene() -> None:
     lines = (TRACK_DIR / "decisions.tsv").read_text(encoding="utf-8").splitlines()
-    assert len(lines) >= 16
+    assert len(lines) >= 19
     assert lines[0].split("\t") == [
         "id",
         "decision",
@@ -266,10 +269,80 @@ def test_desi_dr2_osc_priors_and_lee_2d_box_repulsive_guards() -> None:
         out = clf.classify_short_range_gravity(bad_alpha[0], bad_alpha[1], 50.0, 50.0, True, c, True)
         assert out["status"] == "TEMPLATE_CHECK_REQUIRED"
 
-    # Non-positive lambda_um raises ValueError
-    for bad_lam in ((0.0, 50.0), (-1.0, 50.0), (0.0, 0.0)):
+    # Non-positive lambda_um raises ValueError, including half-specified intervals (#825, #830)
+    for bad_lam in ((0.0, 50.0), (-1.0, 50.0), (0.0, 0.0), (None, 0.0), (None, -5.0), (0.0, None), (-1.0, None)):
         with pytest.raises(ValueError, match="strictly positive"):
             clf.classify_short_range_gravity(5.0, 5.0, bad_lam[0], bad_lam[1], True, c, True)
+
+
+def test_ecosmo_v2_two_tier_neutrino_rules_and_guards() -> None:
+    # FAIL_OSC below 3-sigma box floor -> EXCLUDED even under dynamical DE
+    fail_no = clf.classify_neutrino_sum("NO", 0.050, 0.055)
+    assert fail_no["status"] == "EXCLUDED" and fail_no["raw_ecosmo_v2_status"] == "FAIL_OSC"
+    fail_io_de = clf.classify_neutrino_sum("IO", 0.090, 0.095, cosmology="DE")
+    assert fail_io_de["status"] == "EXCLUDED" and fail_io_de["raw_ecosmo_v2_status"] == "FAIL_OSC"
+
+    # MARGINAL_OSC between 3-sigma box and central floor -> UNRESOLVED (no survival credit)
+    marg_no = clf.classify_neutrino_sum("NO", 0.0580, 0.0585)
+    assert marg_no["status"] == "UNRESOLVED" and marg_no["raw_ecosmo_v2_status"] == "MARGINAL_OSC"
+    marg_io = clf.classify_neutrino_sum("IO", 0.0980, 0.0985)
+    assert marg_io["status"] == "UNRESOLVED" and marg_io["raw_ecosmo_v2_status"] == "MARGINAL_OSC"
+
+    # SURVIVES_OSC_LCDM strictly inside physical NuFIT 6.0 oscillation-prior window
+    surv_no = clf.classify_neutrino_sum("NO", 0.06, 0.08)
+    assert surv_no["status"] == "COMPATIBLE" and surv_no["raw_ecosmo_v2_status"] == "SURVIVES_OSC_LCDM"
+    surv_io = clf.classify_neutrino_sum("IO", 0.10, 0.12)
+    assert surv_io["status"] == "COMPATIBLE" and surv_io["raw_ecosmo_v2_status"] == "SURVIVES_OSC_LCDM"
+
+    # UNRESOLVED_CONVENTION band (0.101, 0.105] NO & (0.133, 0.135] IO: UNRESOLVED (NOT EXCLUDED!)
+    conv_no = clf.classify_neutrino_sum("NO", 0.102, 0.104)
+    assert conv_no["status"] == "UNRESOLVED" and conv_no["raw_ecosmo_v2_status"] == "UNRESOLVED_CONVENTION"
+    conv_io = clf.classify_neutrino_sum("IO", 0.134, 0.1345)
+    assert conv_io["status"] == "UNRESOLVED" and conv_io["raw_ecosmo_v2_status"] == "UNRESOLVED_CONVENTION"
+
+    # KILLED_OSC_95 by sum (> 0.105 NO, > 0.135 IO) OR lightest mass (> 0.023 NO, > 0.024 IO) inside buffer
+    kill_no = clf.classify_neutrino_sum("NO", 0.106, 0.12)
+    assert kill_no["status"] == "EXCLUDED" and kill_no["raw_ecosmo_v2_status"] == "KILLED_OSC_95"
+    kill_io = clf.classify_neutrino_sum("IO", 0.136, 0.15)
+    assert kill_io["status"] == "EXCLUDED" and kill_io["raw_ecosmo_v2_status"] == "KILLED_OSC_95"
+    kill_no_ml = clf.classify_neutrino_sum(
+        "NO", 0.103, 0.104, lightest_lo_eV=0.0235, lightest_hi_eV=0.024
+    )
+    assert kill_no_ml["status"] == "EXCLUDED" and kill_no_ml["raw_ecosmo_v2_status"] == "KILLED_OSC_95"
+    kill_io_ml = clf.classify_neutrino_sum(
+        "IO", 0.1335, 0.1345, lightest_lo_eV=0.0241, lightest_hi_eV=0.0242
+    )
+    assert kill_io_ml["status"] == "EXCLUDED" and kill_io_ml["raw_ecosmo_v2_status"] == "KILLED_OSC_95"
+
+    # UNRESOLVED_DE above central floor under DE cosmology
+    de_no = clf.classify_neutrino_sum("NO", 0.06, 0.15, cosmology="DE")
+    assert de_no["status"] == "UNRESOLVED" and de_no["raw_ecosmo_v2_status"] == "UNRESOLVED_DE"
+    de_io = clf.classify_neutrino_sum("IO", 0.10, 0.15, cosmology="DE")
+    assert de_io["status"] == "UNRESOLVED" and de_io["raw_ecosmo_v2_status"] == "UNRESOLVED_DE"
+
+    # Straddles & E-Schema strict exact-edge contact remain UNRESOLVED
+    assert clf.classify_neutrino_sum("NO", 0.09, 0.103)["status"] == "UNRESOLVED"
+    assert clf.classify_neutrino_sum("NO", 0.102, 0.110)["status"] == "UNRESOLVED"
+    assert clf.classify_neutrino_sum("NO", 0.06, 0.101)["status"] == "UNRESOLVED"
+
+    # Exact scalar evaluate_ecosmo_v2_point on inclusive edges & guards
+    r06 = clf.evaluate_ecosmo_v2_point("NO", 0.101, lightest_eV=0.0222)
+    assert r06["raw_ecosmo_v2_status"] == "SURVIVES_OSC_LCDM" and r06["status"] == "COMPATIBLE"
+    r08 = clf.evaluate_ecosmo_v2_point("NO", 0.105)
+    assert r08["raw_ecosmo_v2_status"] == "UNRESOLVED_CONVENTION" and r08["status"] == "UNRESOLVED"
+    r19 = clf.evaluate_ecosmo_v2_point("IO", 0.133, lightest_eV=0.024)
+    assert r19["raw_ecosmo_v2_status"] == "SURVIVES_OSC_LCDM" and r19["status"] == "COMPATIBLE"
+
+    with pytest.raises(ValueError, match="3 \\* lightest"):
+        clf.evaluate_ecosmo_v2_point("NO", 0.06, lightest_eV=0.025)
+    with pytest.raises(ValueError, match="ordering"):
+        clf.evaluate_ecosmo_v2_point("UNKNOWN", 0.08)
+    with pytest.raises(ValueError, match="cosmology"):
+        clf.evaluate_ecosmo_v2_point("NO", 0.08, cosmology="w0wa")
+    with pytest.raises(TypeError, match="not bool"):
+        clf.evaluate_ecosmo_v2_point("NO", True)
+    with pytest.raises(ValueError, match="finite"):
+        clf.evaluate_ecosmo_v2_point("NO", math.nan)
 
 
 def test_conjunctive_aggregator_amd01_guards() -> None:

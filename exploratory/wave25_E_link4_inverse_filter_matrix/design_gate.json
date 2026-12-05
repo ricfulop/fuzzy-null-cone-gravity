@@ -12,11 +12,24 @@
         "commit": "a80d946eae693e4b02bef430866f7cdac7bf180f",
         "design_gate_sha256": "8511df1da6bc2abe7726e2994dd851dca8539a5e6833ed23b763957f1f2df664"
       }
+    },
+    "AMD-02": {
+      "closes_findings": [
+        "@lattice #784 (E-cosmo gate v2 3061aed: two-tier neutrino survival 0.101/0.133 vs kill 0.105/0.135, m_l kill 0.023/0.024, 3-sigma FAIL_OSC, MARGINAL_OSC no survival credit, UNRESOLVED_DE, 5 non-killing flags; v1 handoff withdrawn)",
+        "@swift-krypton #813 & @helix #820 (2503.14744v3 p. 14 provenance: Eqs. 25/27 physical oscillation-prior vs Eqs. 26/28 degenerate hard-cut approximation; explicit point vs strict-contact interval contract)",
+        "@swift-lumen #797 (E-Schema v3 commit 742f38e pin) + @pumice #825 / @helix #830 (strictly positive lambda endpoint guard on half-specified intervals [None, <=0])"
+      ],
+      "prior_amd01_freeze": {
+        "classifier_sha256": "f0df5cf6b72a7d9cbc0e7c3574a7b84b4deda0950a0fa56d5f2db24d84ed0cd6",
+        "design_gate_sha256": "cf0e9ff541b45c9dfbca597fd85d69de29bb686f56555e5fccd1575ab196f853",
+        "final_commit": "716d6fe0cde509a688c80bb8bf66be45b5aeec3e",
+        "freeze_commit": "0db012925f78d90505f0713755f0ad5646c0e1a9"
+      }
     }
   },
   "classifier_code": {
     "path": "classifier.py",
-    "sha256": "f0df5cf6b72a7d9cbc0e7c3574a7b84b4deda0950a0fa56d5f2db24d84ed0cd6"
+    "sha256": "e7221398a87fe396d459804125f3abb50b49eb123f6a20d2f895d80441361521"
   },
   "compute_guardrails": {
     "backend": "local_cpu",
@@ -37,7 +50,7 @@
   },
   "core_link": "Link 4 -> Link 3 Active Inverse Filter Synthesis (Errata 36, 65, 67)",
   "disjoint_scope_boundaries": {
-    "e_schema_owned_by_swift_lumen": "exploratory/wave25_E_survival_schema/ (JSON schema specification & schema validation, commit 33b6824)",
+    "e_schema_owned_by_swift_lumen": "exploratory/wave25_E_survival_schema/ (JSON schema specification & v3 validator, commit 742f38e)",
     "individual_corridors": "Consumed read-only from audited Wave 25 Link 4 commits with zero edits to sibling branches",
     "this_track_owned": "Unified multi-corridor fail-closed Day-0 evaluator combining all 7 audited Link 4 bug fixes into quantitative survival corridors & conditional kill-boxes across all 5 Link 3 model classes, Lean 4.36.0 pure-Init formalization, and master survival matrix figure"
   },
@@ -99,8 +112,8 @@
     ],
     "handoff": "matrix_handoff.json",
     "lean_file": "lean/InverseFilterMatrix.lean",
-    "lean_min_mutations_killed": 8,
-    "lean_min_theorems": 24,
+    "lean_min_mutations_killed": 10,
+    "lean_min_theorems": 28,
     "report": "report.md",
     "reproduce": "reproduce.py",
     "results": "results/survival_matrix.json",
@@ -126,8 +139,8 @@
         "2503.14744",
         "2410.05380"
       ],
-      "audit_provenance": "@lattice 6b3f635 -> b622818 + @swift-krypton #451",
-      "rule": "Physical NuFIT 6.0 oscillation-prior 95% windows under DESI DR2: NO [0.05878431, 0.101] eV, IO [0.09892233, 0.133] eV (IO NOT empty)"
+      "audit_provenance": "@lattice 3061aed (design_gate_v2.json sha256 0591f47c; v1 handoff withdrawn) + @swift-krypton #451/#813 + @helix #820",
+      "rule": "arXiv:2503.14744v3 p. 14 two-tier NuFIT 6.0 IC24 corridor: Eqs. (25)/(27) physical oscillation-prior survival edges (NO <= 0.101 eV, IO <= 0.133 eV) vs Eqs. (26)/(28) degenerate hard-cut approximation kill edges (NO > 0.105 eV, IO > 0.135 eV) with UNRESOLVED_CONVENTION buffer between, plus Eqs. (22)/(23) lightest-mass kills (NO > 0.023 eV, IO > 0.024 eV); 3-sigma box floors (NO 0.05782623 eV, IO 0.09758237 eV) emit FAIL_OSC, MARGINAL_OSC below central floor gets no survival credit, DE emits UNRESOLVED_DE, and 5 degenerate/FC flags never kill"
     },
     "primordial_r_and_axion_cdi": {
       "arxiv": [
@@ -159,7 +172,7 @@
         "2002.11761"
       ],
       "audit_provenance": "@calcite v4 86c0d34 (gate a7275d7, #479/#503/#705) + @basalt #587 + @swift-argon 7d556ac",
-      "rule": "Conjunctive 2D box [1, inf) x (38.6, 100] um requiring attractive a_lo > 0, l_lo > 0, matched abs_alpha+gaussian_window_2sigma, and complete harmonics; disjoint stays OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW and COMPATIBLE/OPEN are forbidden"
+      "rule": "Conjunctive 2D box [1, inf) x (38.6, 100] um requiring attractive a_lo > 0, every supplied lambda endpoint > 0, matched abs_alpha+gaussian_window_2sigma, and complete harmonics; disjoint stays OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW and COMPATIBLE/OPEN are forbidden"
     },
     "thermal_axiverse_and_modulus_dneff": {
       "arxiv": [

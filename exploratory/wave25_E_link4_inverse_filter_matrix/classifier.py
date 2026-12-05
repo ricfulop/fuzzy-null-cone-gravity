@@ -1,10 +1,10 @@
-"""Frozen multi-corridor fail-closed Active Inverse Filter classifier (Wave 25 E-Matrix, AMD-01).
+"""Frozen multi-corridor fail-closed Active Inverse Filter classifier (Wave 25 E-Matrix, AMD-02).
 
 Reconciles all seven audited Wave 25 Link 4 corridors into one deterministic,
 pure-Python evaluator feeding backward as a Day-0 triage filter for Link 3
 compactification candidates (B1/B2/B5, C1, C2a, C2b, C3), enforcing exact parity
-with audited corridor gates including 7887dd4 (E-Axiverse-fa) and 86c0d34
-(E-short-range-gravity v4).
+with audited corridor gates including 7887dd4 (E-Axiverse-fa), 86c0d34
+(E-short-range-gravity v4), and 3061aed (E-cosmo v2).
 """
 
 from __future__ import annotations
@@ -64,10 +64,51 @@ DEFAULT_A_S: float = 2.1e-9
 
 THERMAL_DNEFF_UPPER_95: float = 0.17
 
+NEUTRINO_NO_BOX3_FLOOR_EV: float = 0.057826228915180425
 NEUTRINO_NO_FLOOR_EV: float = 0.05878431004734465
 NEUTRINO_NO_CEIL_EV: float = 0.101
+NEUTRINO_NO_KILL_CEIL_EV: float = 0.105
+NEUTRINO_NO_LIGHTEST_KILL_EV: float = 0.023
+
+NEUTRINO_IO_BOX3_FLOOR_EV: float = 0.09758237272825773
 NEUTRINO_IO_FLOOR_EV: float = 0.09892232664659655
 NEUTRINO_IO_CEIL_EV: float = 0.133
+NEUTRINO_IO_KILL_CEIL_EV: float = 0.135
+NEUTRINO_IO_LIGHTEST_KILL_EV: float = 0.024
+
+ECOSMO_V2_THRESHOLDS: dict[str, dict[str, float]] = {
+    "NO": {
+        "floor_box3": NEUTRINO_NO_BOX3_FLOOR_EV,
+        "floor_central": NEUTRINO_NO_FLOOR_EV,
+        "survival_edge": NEUTRINO_NO_CEIL_EV,
+        "kill_sum": NEUTRINO_NO_KILL_CEIL_EV,
+        "kill_lightest": NEUTRINO_NO_LIGHTEST_KILL_EV,
+    },
+    "IO": {
+        "floor_box3": NEUTRINO_IO_BOX3_FLOOR_EV,
+        "floor_central": NEUTRINO_IO_FLOOR_EV,
+        "survival_edge": NEUTRINO_IO_CEIL_EV,
+        "kill_sum": NEUTRINO_IO_KILL_CEIL_EV,
+        "kill_lightest": NEUTRINO_IO_LIGHTEST_KILL_EV,
+    },
+}
+
+ECOSMO_V2_FLAG_THRESHOLDS: dict[str, float] = {
+    "flag_fc_0p053": 0.053,
+    "flag_wcdm_desy5_degenerate_0p0586": 0.0586,
+    "flag_lcdm_degenerate_0p0642": 0.0642,
+    "flag_w0wa_desy5_degenerate_0p129": 0.129,
+    "flag_w0wa_degenerate_0p163": 0.163,
+}
+
+ECOSMO_V2_TO_SLOT: dict[str, str] = {
+    "FAIL_OSC": "EXCLUDED",
+    "KILLED_OSC_95": "EXCLUDED",
+    "SURVIVES_OSC_LCDM": "COMPATIBLE",
+    "MARGINAL_OSC": "UNRESOLVED",
+    "UNRESOLVED_CONVENTION": "UNRESOLVED",
+    "UNRESOLVED_DE": "UNRESOLVED",
+}
 
 LEE_ALPHA_MIN: float = 1.0
 LEE_LAMBDA_OPEN_LO_UM: float = 38.6
@@ -1096,43 +1137,165 @@ def classify_thermal_dneff(dneff_lo: Any, dneff_hi: Any) -> dict[str, Any]:
     }
 
 
-def classify_neutrino_sum(ordering: Any, sum_lo_eV: Any, sum_hi_eV: Any) -> dict[str, Any]:
-    """DESI DR2 oscillation-prior neutrino mass sum 95% bounds (NO < 0.101, IO < 0.133)."""
-    bounds = _interval_lo_hi(sum_lo_eV, sum_hi_eV, name="sum_mnu_eV")
-    if ordering not in ("NO", "IO") or bounds is None:
+def evaluate_ecosmo_v2_point(
+    ordering: Any,
+    sum_eV: Any,
+    *,
+    cosmology: Any = "LCDM",
+    lightest_eV: Any = None,
+) -> dict[str, Any]:
+    """Exact E-cosmo v2 (3061aed) scalar evaluator with inclusive survival edges."""
+    if ordering not in ("NO", "IO"):
+        raise ValueError(f"ordering must be 'NO' or 'IO', got {ordering!r}")
+    if cosmology not in ("LCDM", "DE"):
+        raise ValueError(f"cosmology must be 'LCDM' or 'DE', got {cosmology!r}")
+    s_val = _finite_float(sum_eV, "sum_mnu_eV")
+    if s_val < 0.0:
+        raise ValueError(f"sum_mnu_eV must be non-negative, got {s_val}")
+    l_val: float | None = None
+    if lightest_eV is not None:
+        l_val = _finite_float(lightest_eV, "lightest_eV")
+        if l_val < 0.0:
+            raise ValueError(f"lightest_eV must be non-negative, got {l_val}")
+        if s_val < 3.0 * l_val:
+            raise ValueError(f"sum_mnu_eV ({s_val}) cannot be below 3 * lightest_eV ({l_val})")
+
+    thr = ECOSMO_V2_THRESHOLDS[ordering]
+    flags = {name: (s_val > val) for name, val in ECOSMO_V2_FLAG_THRESHOLDS.items()}
+
+    if s_val < thr["floor_box3"]:
+        disp = "FAIL_OSC"
+    elif s_val < thr["floor_central"]:
+        disp = "MARGINAL_OSC"
+    elif cosmology == "DE":
+        disp = "UNRESOLVED_DE"
+    elif s_val > thr["kill_sum"] or (l_val is not None and l_val > thr["kill_lightest"]):
+        disp = "KILLED_OSC_95"
+    elif s_val > thr["survival_edge"]:
+        disp = "UNRESOLVED_CONVENTION"
+    else:
+        disp = "SURVIVES_OSC_LCDM"
+
+    return {
+        "status": ECOSMO_V2_TO_SLOT[disp],
+        "raw_ecosmo_v2_status": disp,
+        "ordering": ordering,
+        "cosmology": cosmology,
+        "sum_eV": s_val,
+        "lightest_eV": l_val,
+        "flags": flags,
+        "exact_edge_policy": "inclusive_survival_per_ecosmo_v2",
+    }
+
+
+def classify_neutrino_sum(
+    ordering: Any,
+    sum_lo_eV: Any,
+    sum_hi_eV: Any,
+    *,
+    cosmology: Any = "LCDM",
+    lightest_lo_eV: Any = None,
+    lightest_hi_eV: Any = None,
+) -> dict[str, Any]:
+    """DESI DR2 oscillation-prior neutrino mass sum two-tier corridor (E-cosmo v2 + E-Schema)."""
+    if cosmology not in ("LCDM", "DE"):
+        raise ValueError(f"cosmology must be 'LCDM' or 'DE', got {cosmology!r}")
+    if ordering is None:
         return {
             "status": "UNRESOLVED",
+            "raw_ecosmo_v2_status": "UNRESOLVED_MISSING",
             "reason": "missing_ordering_or_mass_interval",
+            "cosmology": cosmology,
+        }
+    if ordering not in ("NO", "IO"):
+        raise ValueError(f"ordering must be 'NO', 'IO', or None, got {ordering!r}")
+
+    bounds = _interval_lo_hi(sum_lo_eV, sum_hi_eV, name="sum_mnu_eV")
+    if bounds is None:
+        return {
+            "status": "UNRESOLVED",
+            "raw_ecosmo_v2_status": "UNRESOLVED_MISSING",
+            "reason": "missing_ordering_or_mass_interval",
+            "ordering": ordering,
+            "cosmology": cosmology,
         }
     lo, hi = bounds
     assert hi is not None
     if lo < 0.0:
         raise ValueError(f"sum_mnu_eV cannot be negative: [{lo}, {hi}]")
 
-    if ordering == "NO":
-        floor, ceil = NEUTRINO_NO_FLOOR_EV, NEUTRINO_NO_CEIL_EV
-    else:
-        floor, ceil = NEUTRINO_IO_FLOOR_EV, NEUTRINO_IO_CEIL_EV
+    l_lo: float | None = None
+    l_hi: float | None = None
+    if lightest_lo_eV is not None or lightest_hi_eV is not None:
+        if lightest_lo_eV is None or lightest_hi_eV is None:
+            raise ValueError("lightest_lo_eV and lightest_hi_eV must both be provided when either is non-None")
+        l_lo = _finite_float(lightest_lo_eV, "lightest_eV.lo")
+        l_hi = _finite_float(lightest_hi_eV, "lightest_eV.hi")
+        if l_lo < 0.0:
+            raise ValueError(f"lightest_eV cannot be negative: [{l_lo}, {l_hi}]")
+        if l_lo > l_hi:
+            raise ValueError(f"lightest_eV lower bound {l_lo} exceeds upper bound {l_hi}")
+        if hi < 3.0 * l_lo:
+            raise ValueError(f"sum_mnu_eV upper bound ({hi}) cannot be below 3 * lightest_lo_eV ({l_lo})")
 
-    if hi < floor:
+    thr = ECOSMO_V2_THRESHOLDS[ordering]
+    f_box3 = thr["floor_box3"]
+    f_cent = thr["floor_central"]
+    s_edge = thr["survival_edge"]
+    k_sum = thr["kill_sum"]
+    k_light = thr["kill_lightest"]
+
+    if hi < f_box3:
         status = "EXCLUDED"
-        reason = "upper_below_oscillation_floor"
-    elif lo > ceil:
+        raw_status = "FAIL_OSC"
+        reason = "upper_below_oscillation_3sigma_box_floor"
+    elif lo >= f_box3 and hi < f_cent:
+        status = "UNRESOLVED"
+        raw_status = "MARGINAL_OSC"
+        reason = "marginal_osc_between_box3_and_central_floor_no_survival_credit"
+    elif lo < f_cent:
+        status = "UNRESOLVED"
+        raw_status = "UNRESOLVED_INTERVAL_STRADDLE"
+        reason = "lower_below_central_oscillation_floor"
+    elif cosmology == "DE":
+        status = "UNRESOLVED"
+        raw_status = "UNRESOLVED_DE"
+        reason = "dynamical_de_no_oscillation_prior_ceiling_registered"
+    elif lo > k_sum or (l_lo is not None and l_lo > k_light):
         status = "EXCLUDED"
-        reason = "lower_above_desi_dr2_osc_prior_95_ceiling"
-    elif lo > floor and hi < ceil:
+        raw_status = "KILLED_OSC_95"
+        reason = "lower_above_two_tier_kill_ceiling_or_lightest_mass_limit"
+    elif lo > s_edge and hi <= k_sum and (l_hi is None or l_hi < k_light):
+        status = "UNRESOLVED"
+        raw_status = "UNRESOLVED_CONVENTION"
+        reason = "between_osc_prior_eq25_27_survival_and_degenerate_hard_cut_eq26_28_kill"
+    elif lo > f_cent and hi < s_edge and (l_hi is None or l_hi < k_light):
         status = "COMPATIBLE"
+        raw_status = "SURVIVES_OSC_LCDM"
         reason = "strictly_inside_physical_osc_prior_window"
     else:
         status = "UNRESOLVED"
-        reason = "contacts_or_straddles_floor_or_ceiling"
+        raw_status = "UNRESOLVED_BOUNDARY_OR_STRADDLE"
+        reason = "contacts_or_straddles_floor_survival_or_kill_boundary"
 
+    flags_upper = {name: (hi > val) for name, val in ECOSMO_V2_FLAG_THRESHOLDS.items()}
+    flags_guaranteed = {name: (lo > val) for name, val in ECOSMO_V2_FLAG_THRESHOLDS.items()}
     return {
         "status": status,
+        "raw_ecosmo_v2_status": raw_status,
         "reason": reason,
         "ordering": ordering,
-        "floor_eV": floor,
-        "ceiling_eV": ceil,
+        "cosmology": cosmology,
+        "floor_box3_eV": f_box3,
+        "floor_central_eV": f_cent,
+        "floor_eV": f_cent,
+        "survival_edge_eV": s_edge,
+        "ceiling_eV": s_edge,
+        "kill_sum_eV": k_sum,
+        "kill_lightest_eV": k_light,
+        "flags_upper": flags_upper,
+        "flags_guaranteed": flags_guaranteed,
+        "exact_edge_policy": "strict_contact_unresolved_per_eschema",
     }
 
 
@@ -1146,10 +1309,12 @@ def classify_short_range_gravity(
     harmonics_complete: Any,
 ) -> dict[str, Any]:
     """Lee et al. 2020 exact 2D box [1, inf) x (38.6, 100] um under single-Yukawa match."""
+    if lam_lo_um is not None:
+        _positive_finite(lam_lo_um, "short_range_lambda_um.lo")
+    if lam_hi_um is not None:
+        _positive_finite(lam_hi_um, "short_range_lambda_um.hi")
     a_bounds = _interval_lo_hi(alpha_lo, alpha_hi, name="short_range_alpha")
     l_bounds = _interval_lo_hi(lam_lo_um, lam_hi_um, name="short_range_lambda_um")
-    if l_bounds is not None and l_bounds[0] <= 0.0:
-        raise ValueError(f"short_range_lambda_um must be strictly positive: [{l_bounds[0]}, {l_bounds[1]}]")
 
     if (
         type(matched_single_yukawa) is not bool
