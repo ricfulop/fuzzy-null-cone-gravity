@@ -1,12 +1,14 @@
 """Offline deterministic checker and rebuilder for Wave 25 Lane B6b (B6b-AMD-01).
 
-Closes XB6B-M2, @swift-prism #4548, and @spline #9394/#9655: verifies frozen Task-0
-immutability, all 4/4 pinned_inputs SHA-256 digests (including sl4z_bridge_ks74_4_04.json),
-amendment_01.json, verdict_guarded.py, Arial-only 300-dpi deterministic figures, all
-leaves of wave25_b6b_handoff.json via deterministic build_expected_handoff reconstruction,
-and witness-to-chamber/summary/verdict PFV recounting in --check-custody-only mode;
-full --check mode additionally recomputes all 4,349 GV/geometry chamber fields, 100
-witness records, diagnostic_leads_1297, and live Lean 4.36.0 (26 thms / 10 mutants).
+Closes XB6B-M2, @swift-prism #4548, and @spline #9394/#9655/#9736/#9851: verifies
+frozen Task-0 7-file immutability (plus append-only decisions.tsv), all 4/4 pinned_inputs
+SHA-256 digests (including sl4z_bridge_ks74_4_04.json), amendment_01.json, verdict_guarded.py,
+pinned PNG/PDF SHA-256 bytes plus 300-dpi and Arial-only font checks, all leaves of
+wave25_b6b_handoff.json via deterministic build_expected_handoff reconstruction, and
+witness-to-chamber/summary/verdict PFV recounting in --check-custody-only mode; full --check
+mode additionally recomputes all 4,349 lattice classes (555 nonzero GV classes), geometry
+chamber fields, 100 witness records, diagnostic_leads_1297, and live Lean 4.36.0
+(26 thms / 10 mutants).
 """
 
 from __future__ import annotations

@@ -238,11 +238,25 @@ def test_xb6b_m4_strict_json_control_bytes_and_figure(tmp_path: pathlib.Path, mo
     assert png_1.read_bytes() == png_2.read_bytes() == (ROOT / "figures" / "b6b_torsion_free_hkty_gv.png").read_bytes()
     assert pdf_1.read_bytes() == pdf_2.read_bytes() == (ROOT / "figures" / "b6b_torsion_free_hkty_gv.pdf").read_bytes()
 
-    # Verify missing Lean fails with a clear RuntimeError (not a bare FileNotFoundError)
+    # Verify missing Lean and wrong-version Lean both fail with clear RuntimeErrors
     monkeypatch.setenv("LEAN_BIN", "")
     monkeypatch.setenv("PATH", "")
     monkeypatch.setenv("HOME", str(tmp_path / "no_elan_home"))
     with pytest.raises(RuntimeError, match="Lean 4.36.0 binary unavailable"):
+        lean_verify.resolve_lean_bin()
+
+    fake_lean_dir = tmp_path / "fake_lean_bin"
+    fake_lean_dir.mkdir()
+    fake_lean = fake_lean_dir / "lean"
+    fake_lean.write_text("#!/bin/sh\necho 'Lean (version 4.99.0, mock, Release)'\n", encoding="utf-8")
+    fake_lean.chmod(0o755)
+    monkeypatch.setenv("PATH", str(fake_lean_dir))
+    with pytest.raises(RuntimeError, match="Expected Lean 4.36.0"):
+        lean_verify.resolve_lean_bin()
+
+    monkeypatch.setenv("PATH", "")
+    monkeypatch.setenv("LEAN_BIN", str(fake_lean))
+    with pytest.raises(RuntimeError, match="Expected Lean 4.36.0"):
         lean_verify.resolve_lean_bin()
 
 

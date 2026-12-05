@@ -14,27 +14,52 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 SOURCE = HERE / "B6bCert.lean"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+EXPECTED_LEAN_VERSION = "4.36.0"
+
+
+def _probe_lean_version(bin_path: str) -> str:
+    env = dict(os.environ, ELAN_OFFLINE="1")
+    res = subprocess.run([bin_path, "--version"], capture_output=True, text=True, env=env, check=False)
+    out = (res.stdout + "\n" + res.stderr).strip()
+    if res.returncode != 0:
+        raise RuntimeError(f"Lean binary {bin_path!r} failed `--version` (rc={res.returncode}): {out}")
+    m = re.search(r"\bversion\s+([0-9]+\.[0-9]+\.[0-9]+)\b", out)
+    if not m:
+        raise RuntimeError(f"Could not parse Lean version from {bin_path!r}: {out!r}")
+    ver = m.group(1)
+    if ver != EXPECTED_LEAN_VERSION:
+        raise RuntimeError(f"Expected Lean {EXPECTED_LEAN_VERSION} at {bin_path!r}, found {ver!r}")
+    return ver
+
+
+def resolve_lean_with_version() -> tuple[str, str]:
+    env_bin = os.environ.get("LEAN_BIN")
+    if env_bin:
+        resolved = env_bin if pathlib.Path(env_bin).is_file() else shutil.which(env_bin)
+        if not resolved:
+            raise RuntimeError(
+                f"Lean {EXPECTED_LEAN_VERSION} binary unavailable at LEAN_BIN={env_bin!r}; "
+                "set a valid LEAN_BIN or add `lean` to PATH"
+            )
+        return resolved, _probe_lean_version(resolved)
+
+    home_bin = pathlib.Path.home() / ".elan" / "toolchains" / f"leanprover--lean4---v{EXPECTED_LEAN_VERSION}" / "bin" / "lean"
+    if home_bin.is_file():
+        return str(home_bin), _probe_lean_version(str(home_bin))
+
+    which_bin = shutil.which("lean")
+    if which_bin:
+        return which_bin, _probe_lean_version(which_bin)
+
+    raise RuntimeError(
+        f"Lean {EXPECTED_LEAN_VERSION} binary unavailable (checked LEAN_BIN, "
+        f"~/.elan/toolchains/leanprover--lean4---v{EXPECTED_LEAN_VERSION}/bin/lean, and PATH); "
+        f"install Lean {EXPECTED_LEAN_VERSION} or set LEAN_BIN"
+    )
 
 
 def resolve_lean_bin() -> str:
-    env_bin = os.environ.get("LEAN_BIN")
-    if env_bin:
-        if pathlib.Path(env_bin).is_file():
-            return env_bin
-        which_env = shutil.which(env_bin)
-        if which_env:
-            return which_env
-        raise RuntimeError(f"Lean 4.36.0 binary unavailable at LEAN_BIN={env_bin!r}; set a valid LEAN_BIN or add `lean` to PATH")
-    which_bin = shutil.which("lean")
-    if which_bin:
-        return which_bin
-    home_bin = pathlib.Path.home() / ".elan" / "toolchains" / "leanprover--lean4---v4.36.0" / "bin" / "lean"
-    if home_bin.is_file():
-        return str(home_bin)
-    raise RuntimeError(
-        "Lean 4.36.0 binary unavailable (checked LEAN_BIN, PATH, and ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean); "
-        "install Lean 4.36.0 or set LEAN_BIN"
-    )
+    return resolve_lean_with_version()[0]
 
 MUTANTS = [
     (
@@ -90,14 +115,16 @@ MUTANTS = [
 ]
 
 
-def _run_lean(path: pathlib.Path) -> subprocess.CompletedProcess[str]:
+def _run_lean(path: pathlib.Path, lean_bin: str | None = None) -> subprocess.CompletedProcess[str]:
     env = dict(os.environ, ELAN_OFFLINE="1")
-    return subprocess.run([resolve_lean_bin(), str(path)], capture_output=True, text=True, env=env, check=False)
+    cmd = lean_bin or resolve_lean_bin()
+    return subprocess.run([cmd, str(path)], capture_output=True, text=True, env=env, check=False)
 
 
 def verify_lean(out_path: pathlib.Path | None = None) -> dict[str, object]:
+    lean_bin, lean_version = resolve_lean_with_version()
     text = SOURCE.read_text(encoding="utf-8")
-    res = _run_lean(SOURCE)
+    res = _run_lean(SOURCE, lean_bin=lean_bin)
     out = res.stdout + res.stderr
 
     axioms: dict[str, list[str]] = {}
@@ -126,7 +153,7 @@ def verify_lean(out_path: pathlib.Path | None = None) -> dict[str, object]:
                 raise RuntimeError(f"Mutant anchor not unique: {label}")
             mpath = pathlib.Path(scratch) / f"{label}.lean"
             mpath.write_text(text.replace(old, new, 1), encoding="utf-8")
-            mres = _run_lean(mpath)
+            mres = _run_lean(mpath, lean_bin=lean_bin)
             mutants_report.append({"mutant": label, "killed": mres.returncode != 0})
 
     killed = sum(1 for m in mutants_report if m["killed"])
@@ -142,7 +169,7 @@ def verify_lean(out_path: pathlib.Path | None = None) -> dict[str, object]:
         and killed == len(MUTANTS)
     )
     payload = {
-        "lean_version": "4.36.0",
+        "lean_version": lean_version,
         "pure_init": True,
         "theorem_count": len(theorems),
         "theorems": theorems,
