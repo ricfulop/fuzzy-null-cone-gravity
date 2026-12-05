@@ -125,6 +125,19 @@ def run_crosscheck(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
         for entry in dm.values():
             assert sum((Fraction(v) for _, v in entry["sparse_lambda"]), Fraction(0)) == Fraction(entry["min_t_lower_bound"])
 
+    # Verify exact Fraction homogeneous R11 ratios (CY=78, KV=472/69) & 11/11 B1b marks
+    assert c2["ks74_04_r11"]["max_t_ratio_scope"] == "exact_fraction_farkas_and_primal_certified_fixed_r11_cone"
+    hom = _strict_loads((res_dir / "c2_homogeneous_exact_duals.json").read_text(encoding="utf-8"))
+    for key, exp_worst in [("homogeneous_CY", Fraction(78)), ("homogeneous_KV", Fraction(472, 69))]:
+        blk = hom[key]
+        assert len(blk["duals_730"]) == 730 and len(blk["primal_witnesses_5"]) == 5
+        for _, _, _, mu_s, nz_pos in blk["duals_730"]:
+            assert all(Fraction(v) > 0 for _, v in nz_pos)
+            assert Fraction(mu_s) <= exp_worst
+        assert Fraction(c2["ks74_04_r11"]["max_t_ratio_homogeneous"][key]["worst_N_b_abs_tb_over_t_astar_exact"]) == exp_worst
+    assert len(c2["all_11_b1b_marks_exact_m_duals"]) == 11
+    assert sum(1 for m in c2["all_11_b1b_marks_exact_m_duals"] if m["triangulation_independent_obstructed"]) == 9
+
     # 3. C3 pure-stdlib rational BBHL verification (exact rational Machin + Apery series!)
     pi_q = _pi_rational()
     z3_q = _zeta3_rational()
@@ -137,6 +150,12 @@ def run_crosscheck(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
         xi_q = -Fraction(chi) * z3_q / (2 * (2 * pi_q) ** 3)
         rel = abs(float(xi_q) - float(val)) / abs(float(xi_q))
         assert rel < 1e-14, f"BBHL mismatch chi={chi}: rel={rel}"
+    for row in c3["expects_from_B8c_ks74_04"] + c3["expects_from_B8c_ks106_17_conditional"]:
+        assert row["V_min_for_alpha_prime_0p05_outward_upper"] >= row["V_min_for_alpha_prime_0p05"]
+        assert row["worldsheet_volume_frame_assumption"] == "string_frame_t_s"
+    for row in c3["expects_from_B8c_ks106_17_conditional"]:
+        assert row["primal_r19_r30_binding_verified"] is False
+        assert row["mirror_chamber_binding_verified"] is True
 
     # 4. C4 pure-stdlib check against raw B1c b1c_results.json (KS_106_4_17 R19/R30 + minors gcd=2 + 1:2:3 ladder)
     b1c_raw = (SCRATCH_ROOT / "wave25-B1c-high-L-ks-screen-2026-12-04/results/b1c_results.json").read_bytes()

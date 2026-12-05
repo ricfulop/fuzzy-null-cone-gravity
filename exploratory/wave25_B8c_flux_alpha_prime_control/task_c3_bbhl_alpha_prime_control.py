@@ -8,6 +8,7 @@ and exports B8b-compatible interface records (expects_from_B8c) without claiming
 from __future__ import annotations
 
 import hashlib
+import math
 from pathlib import Path
 from typing import Any
 
@@ -29,19 +30,31 @@ def _load_pinned_scratch(relpath: str, expected_sha: str) -> Any:
     return loads_strict_json(raw.decode("utf-8"))
 
 
+def _outward_upper_float(x: mp.mpf, decimals: int = 9) -> float:
+    """Return a float strictly >= exact 80-digit x both in binary64 and JSON decimal text."""
+    scale = mp.mpf(10) ** decimals
+    v = float(mp.ceil(x * scale) / scale)
+    while mp.mpf(v) < x or mp.mpf(repr(v)) < x:
+        v = math.nextafter(v, math.inf)
+    return v
+
+
 def _eval_bbhl_and_lvs_derivative(chi: int, g_s: mp.mpf, V_probe: mp.mpf) -> dict[str, Any]:
     """Evaluate exact 80-digit BBHL xi, xi_hat, LVS potential sign, and minimum controlled volume."""
     mp.mp.dps = 80
     xi = -mp.mpf(chi) * mp.zeta(3) / (2 * (2 * mp.pi) ** 3)
     xi_hat = xi / (g_s ** mp.mpf("1.5"))
-    # Exact tree+BBHL no-scale residual scalar potential coeff (positive iff xi_hat > 0):
+    # Exact tree+BBHL no-scale residual scalar potential term (positive iff xi_hat > 0):
     # V_BBHL / (g_s |W_0|^2 / (8 pi)) = 3 * xi_hat * (V^2 + 7*V*xi_hat + xi_hat^2) / ((V - xi_hat)*(2V + xi_hat)^2)
-    # Wait: check sign in V_probe >> |xi_hat|: numerator -> 3 * xi_hat * V^2 < 0 when xi_hat < 0!
+    # In the controlled V >> |xi_hat| (V > 7|xi_hat|) regime, numerator -> 3 * xi_hat * V^2 < 0 when xi_hat < 0.
     num = 3 * xi_hat * (V_probe**2 + 7 * V_probe * xi_hat + xi_hat**2)
     den = (V_probe - xi_hat) * (2 * V_probe + xi_hat) ** 2
     lvs_nsb = num / den
-    # With a single nonperturbative term A e^{-a tau_s} and tau_s > 0, LVS requires xi_hat > 0 so that
-    # dV/dV = 0 balances +e^{-a tau_s}/V^3 against -xi_hat/V^3 (for xi_hat < 0 both dominant terms are negative -> runaway!).
+    # In standard BBHL LVS (hep-th/0502058), integrating out a small blow-up cycle tau_s gives
+    # V_LVS ~ -alpha*(ln V)^(3/2)/V^3 + beta*xi_hat/V^3; stabilizing at large V requires xi_hat > 0
+    # so the positive +beta*xi_hat/V^3 barrier balances the negative nonperturbative -alpha*(ln V)^(3/2)/V^3 term.
+    # For xi_hat < 0 (chi > 0), both terms are negative, ruling out standard positive-xi BBHL LVS (non-BBHL
+    # mechanisms such as string-loop or F^4/R^4 corrections are outside this scope).
     eps_alpha_prime = abs(xi_hat) / (2 * V_probe)
     V_min_for_5pct = abs(xi_hat) / mp.mpf("0.1")  # |xi_hat|/(2V) <= 0.05 <=> V >= 10*|xi_hat|
     V_min_for_1pct = abs(xi_hat) / mp.mpf("0.02")
@@ -55,10 +68,15 @@ def _eval_bbhl_and_lvs_derivative(chi: int, g_s: mp.mpf, V_probe: mp.mpf) -> dic
         "V_probe": float(V_probe),
         "bbhl_nsb_at_V_probe": float(lvs_nsb),
         "lvs_alpha_prime3_sign_obstructed": bool(xi_hat < 0 and lvs_nsb < 0),
+        "lvs_obstruction_scope": "Applies strictly to standard positive-xi BBHL LVS (hep-th/0502058); non-BBHL stabilization (g_s-loop, F^4/R^4) is outside this scope.",
         "eps_alpha_prime_at_V_probe": float(eps_alpha_prime),
         "V_min_for_eps_le_0p05": float(V_min_for_5pct),
+        "V_min_for_eps_le_0p05_outward_upper": _outward_upper_float(V_min_for_5pct),
+        "V_min_for_eps_le_0p05_40d": mp.nstr(V_min_for_5pct, 40),
         "V_min_for_eps_le_0p01": float(V_min_for_1pct),
+        "V_min_for_eps_le_0p01_outward_upper": _outward_upper_float(V_min_for_1pct),
         "singular_pole_V_crit": float(abs(xi_hat) / 2),
+        "_v_min_5pct_mp": V_min_for_5pct,
     }
 
 
@@ -66,16 +84,17 @@ def run_task_c3(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
     mp.mp.dps = 80
     gate = loads_strict_json((lane_dir / "design_gate.json").read_text(encoding="utf-8"))
     thresh = gate["verification_thresholds"]
-    max_eps = float(thresh["alpha_prime_bbhl_max_xi_hat_over_2V"])
-    max_ws = float(thresh["worldsheet_max_exp_neg_2pi_cmin"])
+    max_eps = mp.mpf(str(thresh["alpha_prime_bbhl_max_xi_hat_over_2V"]))
+    max_ws = mp.mpf(str(thresh["worldsheet_max_exp_neg_2pi_cmin"]))
 
     c1 = loads_strict_json((lane_dir / "results" / "c1_flux_binding.json").read_text(encoding="utf-8"))
-    c2 = loads_strict_json((lane_dir / "results" / "c2_m_lattice_obstructions.json").read_text(encoding="utf-8"))
     b1c_r = _load_pinned_scratch(B1C_RESULTS_REL, B1C_RESULTS_SHA256)
 
-    # Worldsheet instanton suppression bound for stretched curve c_min >= 1: e^{-2*pi} < 0.01
-    ws_c1 = float(mp.exp(-2 * mp.pi))
-    assert ws_c1 < max_ws
+    # Worldsheet instanton suppression bound for stretched curve c_min >= 1 in STRING frame: e^{-2*pi} < 0.01
+    ws_c1_mp = mp.exp(-2 * mp.pi)
+    assert ws_c1_mp < max_ws
+    ws_c1 = float(ws_c1_mp)
+    ln_100 = mp.log(100)
 
     # 1. Evaluate all 5 key B6b KS_74_4_04 witnesses (w[8,9,12,13,17]) at CY_min = 2.0063568e7 and KV_min = 1.873145e9
     V_cy_min = mp.mpf("20063568.482")
@@ -88,7 +107,9 @@ def run_task_c3(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
         eval_cy = _eval_bbhl_and_lvs_derivative(140, gs, V_cy_min)
         eval_kv = _eval_bbhl_and_lvs_derivative(140, gs, V_kv_min)
         assert eval_cy["lvs_alpha_prime3_sign_obstructed"] is True
-        assert eval_cy["eps_alpha_prime_at_V_probe"] < max_eps
+        assert mp.mpf(str(eval_cy["eps_alpha_prime_at_V_probe"])) < max_eps
+        t_e_cut = ln_100 / (2 * mp.pi * mp.sqrt(gs))
+        ws_te1 = mp.exp(-2 * mp.pi * mp.sqrt(gs))
         # Per B8b expects_from_B8c interface:
         b6b_exports.append(
             {
@@ -100,6 +121,8 @@ def run_task_c3(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
                 "case_i_margin": bw["case_i_margin"],
                 "completeness_tier": bw["completeness_tier"],
                 "fan_binding_verified": c1["fan_binding_verified"],
+                "fan_binding_scope": "primal_R11_782c8242_plus_R13_7fc44ead",
+                "primal_r11_r13_binding_verified": True,
                 "xi_bbhl": eval_cy["xi_bbhl"],
                 "xi_hat": eval_cy["xi_hat"],
                 "bbhl_lvs_obstructed": True,
@@ -107,7 +130,13 @@ def run_task_c3(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
                 "eps_alpha_prime_if_V_cy_min": eval_cy["eps_alpha_prime_at_V_probe"],
                 "eps_alpha_prime_if_V_kv_min": eval_kv["eps_alpha_prime_at_V_probe"],
                 "V_min_for_alpha_prime_0p05": eval_cy["V_min_for_eps_le_0p05"],
+                "V_min_for_alpha_prime_0p05_outward_upper": eval_cy["V_min_for_eps_le_0p05_outward_upper"],
+                "V_min_for_alpha_prime_0p05_40d": eval_cy["V_min_for_eps_le_0p05_40d"],
+                "worldsheet_volume_frame_assumption": "string_frame_t_s",
                 "worldsheet_exp_neg_2pi_at_cmin_1": ws_c1,
+                "worldsheet_einstein_t_E_cutoff_for_0p01": float(t_e_cut),
+                "worldsheet_einstein_exp_at_t_E_1": float(ws_te1),
+                "total_primal_gv_and_loop_control_certified": False,
                 "alpha_prime_gv_control_certified": False,
                 "control_note": "No aligned stabilized KKLT/LVS chamber exists on KS_74_4_04 (C2 101/3 + chi=+140 negative-xi BBHL).",
             }
@@ -123,7 +152,10 @@ def run_task_c3(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
         gs = mp.mpf(str(ms["gs"]))
         ev_106 = _eval_bbhl_and_lvs_derivative(204, gs, mp.mpf("10000"))
         assert ev_106["lvs_alpha_prime3_sign_obstructed"] is True
-        eps_at_v200 = abs(ev_106["xi_hat"]) / 400.0
+        # Exact 80-digit check at synthetic V=200: V >= V_min_5pct (<=> |xi_hat|/400 <= 0.05)
+        passes_v200 = bool(mp.mpf("200") >= ev_106["_v_min_5pct_mp"])
+        t_e_cut = ln_100 / (2 * mp.pi * mp.sqrt(gs))
+        ws_te1 = mp.exp(-2 * mp.pi * mp.sqrt(gs))
         b1c_exports.append(
             {
                 "witness_index": idx_106,
@@ -135,20 +167,33 @@ def run_task_c3(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
                 "case_i_margin": str(w["case_I_su7_so3_headroom"]),
                 "all_even_both": bool(w["all_even_both"]),
                 "fan_binding_verified": True,
+                "fan_binding_scope": "15_cone_mirror_chamber_from_B1c_not_primal_R19_R30",
+                "mirror_chamber_binding_verified": True,
+                "primal_r19_r30_binding_verified": False,
                 "xi_bbhl": ev_106["xi_bbhl"],
                 "xi_hat": ev_106["xi_hat"],
                 "bbhl_lvs_obstructed": True,
                 "V_min_for_alpha_prime_0p05": ev_106["V_min_for_eps_le_0p05"],
-                "passes_alpha_prime_0p05_at_synthetic_V200": bool(eps_at_v200 <= max_eps),
+                "V_min_for_alpha_prime_0p05_outward_upper": ev_106["V_min_for_eps_le_0p05_outward_upper"],
+                "V_min_for_alpha_prime_0p05_40d": ev_106["V_min_for_eps_le_0p05_40d"],
+                "passes_alpha_prime_0p05_at_synthetic_V200": passes_v200,
+                "worldsheet_volume_frame_assumption": "string_frame_t_s",
                 "worldsheet_exp_neg_2pi_at_cmin_1": ws_c1,
+                "worldsheet_einstein_t_E_cutoff_for_0p01": float(t_e_cut),
+                "worldsheet_einstein_exp_at_t_E_1": float(ws_te1),
+                "total_primal_gv_and_loop_control_certified": False,
                 "alpha_prime_gv_control_certified": False,
                 "control_note": "Conditional on B8a/B8b 106-modulus non-uniform Kahler/Hessian stabilization.",
             }
         )
 
-    # 3. Also evaluate chi=+112 (KS_59_3_02) and chi=+220 (KS_114_4_05) reference xi_BBHL
-    xi_59 = _eval_bbhl_and_lvs_derivative(112, mp.mpf("0.15"), mp.mpf("1000"))
-    xi_114 = _eval_bbhl_and_lvs_derivative(220, mp.mpf("0.15"), mp.mpf("1000"))
+    # 3. Also evaluate chi=+112 (KS_59_3_02) and chi=+220 (KS_114_4_05) reference xi_BBHL (strip private _v_min_5pct_mp)
+    def _clean(d: dict[str, Any]) -> dict[str, Any]:
+        return {k: v for k, v in d.items() if not k.startswith("_")}
+
+    ref_04_w8 = _clean(_eval_bbhl_and_lvs_derivative(140, mp.mpf(str(b6b_map[8]["g_s"])), V_cy_min))
+    xi_59 = _clean(_eval_bbhl_and_lvs_derivative(112, mp.mpf("0.15"), mp.mpf("1000")))
+    xi_114 = _clean(_eval_bbhl_and_lvs_derivative(220, mp.mpf("0.15"), mp.mpf("1000")))
 
     # Guarded verdict for KS_74_4_04 vs conditional KS_106_4_17
     tasks_done = {t: "COMPLETED" for t in gate["required_tasks"]}
@@ -160,13 +205,14 @@ def run_task_c3(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
     return {
         "schema": "wave25_B8c_task_c3_bbhl_alpha_prime_control_v1",
         "working_precision_dps": 80,
+        "worldsheet_control_frame": "string_frame_t_s",
         "worldsheet_exp_neg_2pi_at_cmin_1": ws_c1,
         "thresholds": {
-            "alpha_prime_bbhl_max_xi_hat_over_2V": max_eps,
-            "worldsheet_max_exp_neg_2pi_cmin": max_ws,
+            "alpha_prime_bbhl_max_xi_hat_over_2V": float(max_eps),
+            "worldsheet_max_exp_neg_2pi_cmin": float(max_ws),
         },
         "bbhl_reference_champions": {
-            "KS_74_4_04_chi_140_w8": _eval_bbhl_and_lvs_derivative(140, mp.mpf(str(b6b_map[8]["g_s"])), V_cy_min),
+            "KS_74_4_04_chi_140_w8": ref_04_w8,
             "KS_106_4_17_chi_204_w4": b1c_exports[0],
             "KS_59_3_02_chi_112": xi_59,
             "KS_114_4_05_chi_220": xi_114,

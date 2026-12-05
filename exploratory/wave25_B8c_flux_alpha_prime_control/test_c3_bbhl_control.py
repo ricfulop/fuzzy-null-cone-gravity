@@ -30,16 +30,37 @@ def test_c3_matches_disk_and_negative_xi_bbhl() -> None:
         "Q_PFV",
         "case_i_margin",
         "fan_binding_verified",
+        "fan_binding_scope",
         "xi_bbhl",
+        "V_min_for_alpha_prime_0p05_outward_upper",
+        "worldsheet_volume_frame_assumption",
+        "worldsheet_einstein_t_E_cutoff_for_0p01",
         "alpha_prime_gv_control_certified",
     }
     assert len(out["expects_from_B8c_ks106_17_conditional"]) == 12
-    for row in out["expects_from_B8c_ks74_04"] + out["expects_from_B8c_ks106_17_conditional"]:
+    for row in out["expects_from_B8c_ks74_04"]:
         assert req_keys <= set(row)
         assert row["fan_binding_verified"] is True
+        assert row["primal_r11_r13_binding_verified"] is True
+        assert row["alpha_prime_gv_control_certified"] is False
+    for row in out["expects_from_B8c_ks106_17_conditional"]:
+        assert req_keys <= set(row)
+        assert row["fan_binding_verified"] is True
+        assert row["mirror_chamber_binding_verified"] is True
+        assert row["primal_r19_r30_binding_verified"] is False
         assert row["alpha_prime_gv_control_certified"] is False
 
-    # Verify krypton #3801 1:2:3 dilaton ladder BBHL V_min thresholds and synthetic V=200 FAIL/PASS/PASS
+    # Verify @nickel #3973 outward-upper guarantee (binary64 AND JSON decimal >= exact 80-digit floor)
+    mp.mp.dps = 80
+    for row in out["expects_from_B8c_ks74_04"] + out["expects_from_B8c_ks106_17_conditional"]:
+        v_exact = mp.mpf(row["V_min_for_alpha_prime_0p05_40d"])
+        v_up = row["V_min_for_alpha_prime_0p05_outward_upper"]
+        assert mp.mpf(v_up) >= v_exact
+        assert mp.mpf(repr(v_up)) >= v_exact
+        assert row["worldsheet_volume_frame_assumption"] == "string_frame_t_s"
+        assert row["total_primal_gv_and_loop_control_certified"] is False
+
+    # Verify @krypton #3801 & @voxel #3975 1:2:3 dilaton ladder BBHL V_min, Einstein cutoffs, and V=200 FAIL/PASS/PASS
     by_idx = {r["witness_index"]: r for r in out["expects_from_B8c_ks106_17_conditional"]}
     assert abs(by_idx[14]["V_min_for_alpha_prime_0p05"] - 326.3959505683) < 1e-6
     assert abs(by_idx[72]["V_min_for_alpha_prime_0p05"] - 115.3983949993) < 1e-6
@@ -47,6 +68,10 @@ def test_c3_matches_disk_and_negative_xi_bbhl() -> None:
     assert by_idx[14]["passes_alpha_prime_0p05_at_synthetic_V200"] is False
     assert by_idx[72]["passes_alpha_prime_0p05_at_synthetic_V200"] is True
     assert by_idx[4]["passes_alpha_prime_0p05_at_synthetic_V200"] is True
+    assert abs(by_idx[14]["worldsheet_einstein_t_E_cutoff_for_0p01"] - 2.96246) < 1e-4
+    assert abs(by_idx[72]["worldsheet_einstein_t_E_cutoff_for_0p01"] - 2.09477) < 1e-4
+    assert abs(by_idx[4]["worldsheet_einstein_t_E_cutoff_for_0p01"] - 1.71038) < 1e-4
+    assert by_idx[14]["worldsheet_einstein_exp_at_t_E_1"] > 0.20
 
     assert out["chamber_verdicts_preview"]["KS_74_4_04"]["verdict"] == "FLUX_BOUND_AND_ALPHA_PRIME_OBSTRUCTED"
     assert out["chamber_verdicts_preview"]["KS_106_4_17"]["verdict"] == "FLUX_BOUND_AND_CONTROLS_CONDITIONAL"

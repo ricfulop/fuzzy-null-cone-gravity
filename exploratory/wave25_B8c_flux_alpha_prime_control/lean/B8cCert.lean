@@ -231,7 +231,7 @@ theorem thm13_ray16_cy_8row_farkas_certificate (t : Vec8)
 
 theorem thm14_pfaffian_exponent_lower_bound :
     (2 * 31415 * 98 * 100 - 436 * 3 * 10000 > 87 * 23026 * 3 * 100) ∧
-    (2 * 31415 * 98 * 43956 - 436 * 3 * 1000000 > 389 * 23026 * 3 * 10000) := by
+    (2 * 31415 * 98 * 43951 - 436 * 3 * 1000000 > 389 * 23026 * 3 * 10000) := by
   decide
 
 theorem thm15_bbhl_negative_xi_enclosure :

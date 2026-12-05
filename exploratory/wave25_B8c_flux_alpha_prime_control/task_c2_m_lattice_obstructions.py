@@ -14,7 +14,9 @@ from itertools import combinations
 from pathlib import Path
 from typing import Any
 
+import mpmath as mp
 import numpy as np
+from scipy.linalg import qr
 from scipy.optimize import linprog
 from scipy.spatial import ConvexHull
 
@@ -84,13 +86,19 @@ def _solve_q(a: list[list[Any]], b: list[Any]) -> list[Fraction]:
         piv = next((r for r in range(col, n) if m[r][col] != 0), None)
         if piv is None:
             raise ValueError("singular linear system")
-        m[col], m[piv] = m[piv], m[col]
+        if piv != col:
+            m[col], m[piv] = m[piv], m[col]
         p = m[col][col]
-        m[col] = [x / p for x in m[col]]
+        prow = [x / p for x in m[col]]
+        m[col] = prow
+        nz_cols = [j for j, y in enumerate(prow) if y != 0]
         for r in range(n):
-            if r != col and m[r][col]:
+            if r != col:
                 f = m[r][col]
-                m[r] = [x - f * y for x, y in zip(m[r], m[col])]
+                if f:
+                    mrow = m[r]
+                    for j in nz_cols:
+                        mrow[j] -= f * prow[j]
     return [m[r][n] for r in range(n)]
 
 
@@ -334,7 +342,252 @@ def _exact_farkas_dual(A_frac: list[list[Fraction]], col_idx: int) -> tuple[list
     return witness, sum(lam_nz, Fraction(0))
 
 
-def run_task_c2(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
+def _enum_canonical_from_dual_vertices(
+    dual_verts: list[list[int]],
+) -> tuple[list[tuple[int, int, int, int]], list[int]]:
+    """Reconstruct exact canonical primal lattice points N and non-facet-interior active rays."""
+    m_np = np.array(dual_verts, dtype=float)
+    bnds: list[tuple[int, int]] = []
+    for k in range(4):
+        c = np.zeros(4)
+        c[k] = 1.0
+        r_min = linprog(c, A_ub=-m_np, b_ub=np.ones(len(m_np)), bounds=[(None, None)] * 4, method="highs")
+        r_max = linprog(-c, A_ub=-m_np, b_ub=np.ones(len(m_np)), bounds=[(None, None)] * 4, method="highs")
+        bnds.append((int(np.floor(r_min.fun + 1e-9)), int(np.ceil(-r_max.fun - 1e-9))))
+    pts: list[tuple[int, int, int, int]] = []
+    tight_cnt: dict[tuple[int, int, int, int], int] = {}
+    for x0 in range(bnds[0][0], bnds[0][1] + 1):
+        for x1 in range(bnds[1][0], bnds[1][1] + 1):
+            for x2 in range(bnds[2][0], bnds[2][1] + 1):
+                for x3 in range(bnds[3][0], bnds[3][1] + 1):
+                    if (x0, x1, x2, x3) == (0, 0, 0, 0):
+                        continue
+                    dots = [m[0] * x0 + m[1] * x1 + m[2] * x2 + m[3] * x3 for m in dual_verts]
+                    if all(d >= -1 for d in dots):
+                        pt = (x0, x1, x2, x3)
+                        pts.append(pt)
+                        tight_cnt[pt] = sum(1 for d in dots if d == -1)
+    pts_sorted = [(0, 0, 0, 0)] + sorted(pts)
+    active = [i for i, p in enumerate(pts_sorted) if i > 0 and tight_cnt[p] >= 2]
+    return pts_sorted, active
+
+
+_B1B_CERTIFIED_M_DUALS: dict[tuple[str, int, str], tuple[int, int, int, int]] = {
+    ("KS_74_4_04", 11, "782c824266ef7fb4ba9aa436f6ea3c173172ed2c24586b38d4b9bc04cfda35fa"): (1, 1, 0, 0),
+    ("KS_74_4_04", 13, "7fc44eadfb20933eae12e11d5070486a3a7d19d4f76d1fe4cb119227fe28071e"): (1, 1, 0, 0),
+    ("KS_74_4_05", 20, "0025d17b050ccc6447728ccb163a0f63e4b1ca838e8094fd4c1fafe1e374af38"): (4, 3, 0, 1),
+    ("KS_74_4_05", 18, "d1fe15274a4c217ef83359f155f3f7dd77a18b9a860b613f7901abc4e0362117"): (1, 1, 0, 0),
+    ("KS_74_4_28", 69, "53b6e8b04e323e24163e60d86a9b8f2da70b2cc48ddf23bcf349500382632fc9"): (2, -1, 1, 2),
+    ("KS_74_4_29", 52, "303c02cf4c114ee393c663e23f12977ac59268e8be34be0e84eb4e508f9c3d78"): (2, 1, 0, 1),
+    ("KS_74_4_29", 52, "679d50942ff28ff75239d0c286224c57380b256601d7096806a2bdc80dbdc503"): (3, 2, 0, 1),
+    ("KS_75_3_08", 11, "7ca1d8c1f86d828a14faafcac6e2376377c3f47352e8cecc0f13f728d205db20"): (1, 1, 0, 0),
+    ("KS_75_3_08", 13, "28674cd56bd44c2f6aba286c196bbb2660de4a2dd3bed5741290169138fed7b6"): (1, 1, 0, 0),
+}
+
+
+def _certify_all_11_b1b_marks(b1bm: dict[str, Any]) -> list[dict[str, Any]]:
+    """Certify exact Fraction M-dual spreads across all 9/9 h11>=74 B1b marks + 2 KS_59_3_02 controls."""
+    records: list[dict[str, Any]] = []
+    for mk in b1bm["case1_marks"]:
+        pid = str(mk["parent_polytope_id"])
+        s_ray = int(mk["target_ray"])
+        fsha = str(mk["primal_fan_sha256"])
+        pts, active = _enum_canonical_from_dual_vertices(mk["dual_vertices_M"])
+        t_par = tuple(int(x) for x in mk["parity_t"])
+        meet_s = sorted(int(x) for x in mk["star_verts"])
+        o7_all = sorted(i for i in active if tuple(c & 1 for c in pts[i]) == t_par)
+        snf_m = _snf_diag(mk["dual_vertices_M"])
+        if pid == "KS_59_3_02":
+            assert snf_m == [1, 1, 1, 2]
+            records.append(
+                {
+                    "polytope_id": pid,
+                    "target_ray": s_ray,
+                    "primal_fan_sha256": fsha,
+                    "h11": int(mk["h11"]),
+                    "mirror_snf": snf_m,
+                    "active_count": len(active),
+                    "m_star": None,
+                    "kklt_6_1_spread_exact": "1",
+                    "triangulation_independent_obstructed": False,
+                    "note": "Index-2 mirror lattice control; 58/58 shifted rank allows aligned solution.",
+                }
+            )
+            continue
+        assert snf_m == [1, 1, 1, int(mk["mirror_lattice_index"])]
+        k3_cands = [r for r in active if pts[r][0] > 0]
+        assert len(k3_cands) == 1
+        k3_ray = k3_cands[0]
+        so8s = sorted(r for r in o7_all if r != s_ray and r != k3_ray)
+        e3s = sorted(r for r in active if r not in set(o7_all) | set(meet_s) | {k3_ray})
+        m_star = _B1B_CERTIFIED_M_DUALS[(pid, s_ray, fsha)]
+        w = lambda r: sum(m_star[k] * pts[r][k] for k in range(4))
+        assert all(w(r) <= 0 for r in [s_ray] + meet_s + [k3_ray])
+        pos_e3 = [r for r in e3s if w(r) > 0]
+        pos_so8 = [r for r in so8s if w(r) > 0]
+        pos_sum = sum(w(r) for r in pos_e3) + 6 * sum(w(r) for r in pos_so8)
+        neg_sum = sum(-w(r) for r in e3s if w(r) < 0) + 6 * sum(-w(r) for r in so8s if w(r) < 0)
+        assert pos_sum > 0 and neg_sum > pos_sum
+        spread = Fraction(neg_sum, pos_sum)
+        rem_rays = len(active) - (len(pos_e3) + len(pos_so8))
+        assert rem_rays < int(mk["h11"])
+        records.append(
+            {
+                "polytope_id": pid,
+                "target_ray": s_ray,
+                "primal_fan_sha256": fsha,
+                "h11": int(mk["h11"]),
+                "mirror_snf": snf_m,
+                "active_count": len(active),
+                "k3_ray": k3_ray,
+                "complementary_det_picZ_index": abs(int(_det_q([list(pts[v]) for v in (meet_s + [k3_ray])]))),
+                "m_star": list(m_star),
+                "pos_e3_count": len(pos_e3),
+                "pos_so8_count": len(pos_so8),
+                "pos_bulk_N_weight_sum": pos_sum,
+                "neg_bulk_N_weight_sum": neg_sum,
+                "kklt_6_1_spread_exact": str(spread),
+                "kklt_6_1_spread_float": float(spread),
+                "pigeonhole_remaining_rays": rem_rays,
+                "triangulation_independent_obstructed": True,
+            }
+        )
+    return records
+
+
+def _verify_homogeneous_exact_cone(
+    W_frac: list[list[Fraction]],
+    div74: list[int],
+    payload: dict[str, Any],
+) -> dict[str, Any]:
+    """Pure-Fraction verification of all 730 Farkas duals & 5 exact primal witnesses (zero linprog)."""
+    duals = payload["duals_730"]
+    primals = payload["primal_witnesses_5"]
+    assert len(duals) == 730 and len(primals) == 5
+    seen_cases: set[tuple[int, int, int]] = set()
+    best_by_a: dict[int, Fraction] = {a: Fraction(0) for a in (78, 79, 80, 81, 82)}
+    for a_star, ray_b, sgn, mu_s, nz_pos in duals:
+        assert a_star in best_by_a and sgn in (1, -1)
+        assert (a_star, ray_b, sgn) not in seen_cases
+        seen_cases.add((a_star, ray_b, sgn))
+        ia = div74.index(a_star)
+        ib = div74.index(ray_b)
+        assert ib < 73
+        Nb = Fraction(1 if ib < 58 else 6)
+        mu = Fraction(mu_s)
+        acc = [Fraction(0)] * 74
+        for ri, val_s in nz_pos:
+            v = Fraction(val_s)
+            assert v > 0
+            row = W_frac[ri]
+            for j in range(74):
+                if row[j]:
+                    acc[j] += v * row[j]
+        for j in range(74):
+            exp = (mu if j == ia else Fraction(0)) - (sgn * Nb if j == ib else Fraction(0))
+            assert acc[j] == exp
+        if mu > best_by_a[a_star]:
+            best_by_a[a_star] = mu
+    assert len(seen_cases) == 730
+
+    worst_all = Fraction(0)
+    per_a_exact: dict[str, str] = {}
+    per_a_float: dict[str, float] = {}
+    for a_star in (78, 79, 80, 81, 82):
+        pw = primals[str(a_star)]
+        ia = div74.index(a_star)
+        ib = div74.index(int(pw["ray"]))
+        Nb = Fraction(1 if ib < 58 else 6)
+        sgn = int(pw["sgn"])
+        t_vec = [Fraction(x) for x in pw["t_74"]]
+        assert len(t_vec) == 74 and t_vec[ia] == Fraction(1)
+        for row in W_frac:
+            assert sum((row[j] * t_vec[j] for j in range(74) if row[j]), Fraction(0)) >= 0
+        attained = sgn * Nb * t_vec[ib]
+        assert attained == best_by_a[a_star] == Fraction(pw["val"])
+        per_a_exact[str(a_star)] = str(attained)
+        per_a_float[str(a_star)] = round(float(attained), 6)
+        if attained > worst_all:
+            worst_all = attained
+
+    return {
+        "worst_N_b_abs_tb_over_t_astar_exact": str(worst_all),
+        "worst_N_b_abs_tb_over_t_astar": round(float(worst_all), 6),
+        "per_a_star_exact": per_a_exact,
+        "per_a_star": per_a_float,
+        "exact_duals_verified": "730/730",
+        "exact_primals_verified": "5/5",
+    }
+
+
+def _solve_homogeneous_exact_cone(W_frac: list[list[Fraction]], div74: list[int]) -> dict[str, Any]:
+    """Compute all 730 exact Fraction Farkas duals & 5 exact Fraction primal witnesses."""
+    W_np = np.array([[float(x) for x in r] for r in W_frac], dtype=float)
+    duals: list[list[Any]] = []
+    primals: dict[str, Any] = {}
+    for a_star in (78, 79, 80, 81, 82):
+        ia = div74.index(a_star)
+        eq_row = np.zeros(74)
+        eq_row[ia] = 1.0
+        best_a = Fraction(0)
+        best_x = None
+        best_ib = None
+        for ib in range(73):
+            Nb = Fraction(1 if ib < 58 else 6)
+            for sgn in (1, -1):
+                c1 = np.zeros(74)
+                c1[ib] = -float(Nb) * sgn
+                res = linprog(
+                    c1,
+                    A_ub=-W_np,
+                    b_ub=np.zeros(len(W_np)),
+                    A_eq=[eq_row],
+                    b_eq=[1.0],
+                    bounds=[(None, None)] * 74,
+                    method="highs",
+                )
+                assert res.status == 0
+                marg = -res.ineqlin.marginals
+                nz = [i for i, m in enumerate(marg) if m > 1e-10]
+                m_sub = np.vstack([-eq_row, W_np[nz]])
+                _, r_s, p_s = qr(m_sub.T, pivoting=True)
+                rk = int(np.sum(np.abs(np.diag(r_s)) > 1e-8))
+                if rk < len(nz) + 1:
+                    keep_nz = [nz[idx - 1] for idx in p_s[:rk] if idx > 0]
+                    if 0 not in p_s[:rk]:
+                        keep_nz = keep_nz[: rk - 1]
+                    nz = keep_nz
+                cols = [[W_frac[i][j] for i in nz] + [Fraction(-1) if j == ia else Fraction(0)] for j in range(74)]
+                _, _, p2 = qr(np.array([[float(x) for x in row] for row in cols]).T, pivoting=True)
+                piv = sorted(int(x) for x in p2[: len(nz) + 1])
+                sol = _solve_q([cols[r_i] for r_i in piv], [-sgn * Nb if r_i == ib else Fraction(0) for r_i in piv])
+                lams, mu = sol[:-1], sol[-1]
+                assert all(x >= 0 for x in lams)
+                duals.append([a_star, div74[ib], sgn, str(mu), [[nz[k], str(lams[k])] for k in range(len(nz)) if lams[k] > 0]])
+                if mu > best_a:
+                    best_a = mu
+                    best_x = res.x.copy()
+                    best_ib = (ib, sgn)
+        assert best_x is not None and best_ib is not None
+        slacks = W_np @ best_x
+        tight_rows = [i for i, s in enumerate(slacks) if abs(s) < 1e-9]
+        cand_rows = [([Fraction(1) if j == ia else Fraction(0) for j in range(74)], Fraction(1))] + [
+            (W_frac[i], Fraction(0)) for i in tight_rows
+        ]
+        _, _, pp = qr(np.array([[float(x) for x in r] for r, _ in cand_rows]).T, pivoting=True)
+        idx_p = sorted(int(x) for x in pp[:74])
+        t_exact = _solve_q([cand_rows[k][0] for k in idx_p], [cand_rows[k][1] for k in idx_p])
+        ib0, sgn0 = best_ib
+        primals[str(a_star)] = {
+            "ray": div74[ib0],
+            "sgn": sgn0,
+            "val": str(best_a),
+            "t_74": [str(x) for x in t_exact],
+        }
+    return {"duals_730": duals, "primal_witnesses_5": primals}
+
+
+def run_task_c2(lane_dir: Path = LANE_DIR, recompute_homogeneous: bool = False) -> dict[str, Any]:
     gate = loads_strict_json((lane_dir / "design_gate.json").read_text(encoding="utf-8"))
     pins = gate["upstream_immutable_pins"]
     b2c = _load_pinned_scratch(pins["B2_case1_crosswalk_json"]["scratch_relpath"], pins["B2_case1_crosswalk_json"]["sha256"])
@@ -381,7 +634,6 @@ def run_task_c2(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
     assert (sum_e3_pos, sum_e3_neg, sum_so8_neg) == (6, 70, 22)
     e3_only_spread = Fraction(sum_e3_neg, sum_e3_pos)  # 35/3
     kklt_spread = Fraction(sum_e3_neg + 6 * sum_so8_neg, sum_e3_pos)  # 101/3
-    all_rigid_spread = Fraction(sum_e3_neg + sum_so8_neg, sum_e3_pos)  # 46/3 -> wait: + meet_S(6)? Wait 70+22=92/6=46/3; plus S(2)+meet_S(6)=100/6; all 77 rigid includes meet_S(6)+S(2)+E3(70)+SO8(22)
     assert e3_only_spread == Fraction(35, 3) and kklt_spread == Fraction(101, 3)
 
     # Pigeonhole rank 78 - 5 = 73 < 74 + SNF([2,5,32,99]) index = 6
@@ -426,54 +678,52 @@ def run_task_c2(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
         farkas_kv[str(r)] = {"min_t_lower_bound": str(tk), "nnz": len(wk), "sparse_lambda": wk}
         farkas_cy[str(r)] = {"min_t_lower_bound": str(tc), "nnz": len(wc), "sparse_lambda": wc}
 
-    # Homogeneous max_b (N_b |t^b| / t^{a*}) on deduplicated W_kv_74 and W_ce_74
-    def _dedup(rows_frac: list[list[Fraction]]) -> np.ndarray:
-        seen: set[tuple[float, ...]] = set()
-        out_r = []
-        for row in rows_frac:
-            arr = np.array([float(x) for x in row], dtype=float)
-            nrm = float(np.linalg.norm(arr))
-            if nrm == 0.0:
-                continue
-            key = tuple(np.round(arr / nrm, 9))
-            if key not in seen:
-                seen.add(key)
-                out_r.append(arr / nrm)
-        return np.array(out_r, dtype=float)
+    # Exact 730/730 homogeneous Farkas duals + 5/5 primal witnesses for BOTH CY and KV (closing @krypton #3979!)
+    hom_path = lane_dir / "results" / "c2_homogeneous_exact_duals.json"
+    if recompute_homogeneous or not hom_path.exists():
+        hom_payload = {
+            "schema": "wave25_B8c_c2_homogeneous_exact_duals_v1",
+            "div74_ray_order": div74,
+            "homogeneous_CY": _solve_homogeneous_exact_cone(W_ce_74, div74),
+            "homogeneous_KV": _solve_homogeneous_exact_cone(W_kv_74, div74),
+        }
+        (lane_dir / "results").mkdir(exist_ok=True)
+        hom_path.write_text(dumps_strict_json(hom_payload), encoding="utf-8")
+    else:
+        hom_payload = loads_strict_json(hom_path.read_text(encoding="utf-8"))
 
-    W_kv_np = _dedup(W_kv_74)
-    W_ce_np = _dedup(W_ce_74)
-    max_t_ratio = {}
-    for cname, W_np in [("homogeneous_KV", W_kv_np), ("homogeneous_CY", W_ce_np)]:
-        worst = 0.0
-        per_a = {}
-        for a_star in [78, 79, 80, 81, 82]:
-            ia = div74.index(a_star)
-            eq_row = np.zeros(74); eq_row[ia] = 1.0
-            best_b = 0.0
-            for ib in range(73):
-                Nb = 1.0 if ib < 58 else 6.0
-                c1 = np.zeros(74); c1[ib] = -Nb
-                c2 = np.zeros(74); c2[ib] = Nb
-                r1 = linprog(c1, A_ub=-W_np, b_ub=np.zeros(len(W_np)), A_eq=[eq_row], b_eq=[1.0], bounds=[(None, None)] * 74, method="highs")
-                r2 = linprog(c2, A_ub=-W_np, b_ub=np.zeros(len(W_np)), A_eq=[eq_row], b_eq=[1.0], bounds=[(None, None)] * 74, method="highs")
-                v = max(-r1.fun if r1.status == 0 else np.inf, -r2.fun if r2.status == 0 else np.inf)
-                best_b = max(best_b, v)
-            per_a[str(a_star)] = round(best_b, 6)
-            worst = max(worst, best_b)
-        max_t_ratio[cname] = {"worst_N_b_abs_tb_over_t_astar": round(worst, 6), "per_a_star": per_a}
+    hom_cy_stats = _verify_homogeneous_exact_cone(W_ce_74, div74, hom_payload["homogeneous_CY"])
+    hom_kv_stats = _verify_homogeneous_exact_cone(W_kv_74, div74, hom_payload["homogeneous_KV"])
+    assert hom_cy_stats["worst_N_b_abs_tb_over_t_astar_exact"] == "78"
+    assert hom_kv_stats["worst_N_b_abs_tb_over_t_astar_exact"] == "472/69"
+    hom_sha = hashlib.sha256(hom_path.read_bytes()).hexdigest()
 
-    # Exact Pfaffian ratio lower bounds |A_{a*}/A_{b*}| >= exp(2*pi*(98/3)*tau_min - ln(max_t_ratio))
-    ln_t_cy = math.log(max_t_ratio["homogeneous_CY"]["worst_N_b_abs_tb_over_t_astar"])
-    ln_t_kv = math.log(max_t_ratio["homogeneous_KV"]["worst_N_b_abs_tb_over_t_astar"])
-    delta_tau_1 = 2.0 * math.pi * (98.0 / 3.0) * 1.0
-    delta_tau_w8 = 2.0 * math.pi * (98.0 / 3.0) * 4.3956  # ln(1/1.015344e-12)/(2*pi)
-    log10_A_tau1_cy = (delta_tau_1 - ln_t_cy) / math.log(10.0)
-    log10_A_w8_cy = (delta_tau_w8 - ln_t_cy) / math.log(10.0)
+    max_t_ratio = {
+        "homogeneous_KV": hom_kv_stats,
+        "homogeneous_CY": hom_cy_stats,
+    }
+
+    # 80-digit mpmath evaluation using exact Fraction ratio 78 (CY) and 472/69 (KV)
+    mp.mp.dps = 80
+    r_cy_exact = mp.mpf(78)
+    r_kv_exact = mp.mpf(472) / mp.mpf(69)
+    ln_t_cy = mp.log(r_cy_exact)
+    ln_t_kv = mp.log(r_kv_exact)
+    delta_tau_1 = 2 * mp.pi * (mp.mpf(98) / mp.mpf(3)) * mp.mpf(1)
+    tau_w8 = mp.log(mp.mpf(1) / mp.mpf("1.015344e-12")) / (2 * mp.pi)
+    delta_tau_w8 = 2 * mp.pi * (mp.mpf(98) / mp.mpf(3)) * tau_w8
+    log10_exp_action_tau1 = delta_tau_1 / mp.log(10)
+    log10_exp_action_w8 = delta_tau_w8 / mp.log(10)
+    log10_A_tau1_cy = (delta_tau_1 - ln_t_cy) / mp.log(10)
+    log10_A_w8_cy = (delta_tau_w8 - ln_t_cy) / mp.log(10)
     # Compound #3052 ray-82 flux suppression (e^{-pi/0.1669782306} = 6.75e-9 -> +8.17 in log10!)
-    supp_log10 = (math.pi / 0.1669782306) / math.log(10.0)
+    supp_log10 = (mp.pi / mp.mpf("0.1669782306")) / mp.log(10)
 
-    # 3. Also verify KS_59_3_02 R7/R27 dual SNF=(1,1,1,2) from B1b case1_p2_marks
+    # 3. Exact Fraction M-equivalence certification across ALL 11/11 B1b marks (5/5 distinct det=1 champions + KS_59_3_02)
+    b1b_all11 = _certify_all_11_b1b_marks(b1bm)
+    assert len(b1b_all11) == 11
+    h11_ge_74_obs = [rec for rec in b1b_all11 if rec["triangulation_independent_obstructed"]]
+    assert len(h11_ge_74_obs) == 9
     mark59 = next(m for m in b1bm["case1_marks"] if m["parent_polytope_id"] == "KS_59_3_02")
     snf59 = _snf_diag(mark59["dual_vertices_M"])
     assert snf59 == [1, 1, 1, 2]
@@ -499,15 +749,25 @@ def run_task_c2(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
             "contracted_bulk_cy_rows": len(A_bulk_cy),
             "farkas_duals_contracted_kv": farkas_kv,
             "farkas_duals_contracted_cy": farkas_cy,
+            "homogeneous_exact_duals_json_sha256": hom_sha,
             "max_t_ratio_homogeneous": max_t_ratio,
+            "max_t_ratio_scope": "exact_fraction_farkas_and_primal_certified_fixed_r11_cone",
+            "exact_instanton_action_ratio_log10": {
+                "tau_min_1": round(float(log10_exp_action_tau1), 3),
+                "tau_w8_exact": round(float(tau_w8), 6),
+                "tau_min_w8": round(float(log10_exp_action_w8), 3),
+                "scope": "Exact from m*=(1,1,0,0) 101/3 spread without fixed-cone t-ratio factor.",
+            },
             "pfaffian_log10_lower_bounds": {
-                "tau_min_1_CY": round(log10_A_tau1_cy, 3),
-                "tau_min_1_KV": round((delta_tau_1 - ln_t_kv) / math.log(10.0), 3),
-                "tau_min_4p3956_w8_CY": round(log10_A_w8_cy, 3),
-                "tau_min_1_CY_with_3052_ray82_suppression": round(log10_A_tau1_cy + supp_log10, 3),
-                "tau_min_4p3956_w8_CY_with_3052_ray82_suppression": round(log10_A_w8_cy + supp_log10, 3),
+                "tau_min_1_CY": round(float(log10_A_tau1_cy), 3),
+                "tau_min_1_KV": round(float((delta_tau_1 - ln_t_kv) / mp.log(10)), 3),
+                "tau_min_w8_CY": round(float(log10_A_w8_cy), 3),
+                "tau_min_1_CY_with_3052_ray82_suppression": round(float(log10_A_tau1_cy + supp_log10), 3),
+                "tau_min_w8_CY_with_3052_ray82_suppression": round(float(log10_A_w8_cy + supp_log10), 3),
+                "scope": "Combines exact m*=(1,1,0,0) with exact Fraction fixed-R11-cone t-ratio (CY=78, KV=472/69; 1460/1460 duals + 10/10 primals); physical Pfaffian prefactor bound assumes fixed-cone holomorphic O(t^b) scaling.",
             },
         },
+        "all_11_b1b_marks_exact_m_duals": b1b_all11,
         "ks59_03_02_mirror_snf": snf59,
         "all_4_r11_neutral_masks_farkas_excluded_on_contracted_bulk": True,
     }
@@ -515,20 +775,25 @@ def run_task_c2(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
 
 
 if __name__ == "__main__":
+    import sys
+
+    recomp = "--recompute-homogeneous" in sys.argv
     res_dir = LANE_DIR / "results"
     res_dir.mkdir(exist_ok=True)
-    out = run_task_c2(LANE_DIR)
+    out = run_task_c2(LANE_DIR, recompute_homogeneous=recomp)
     (res_dir / "c2_m_lattice_obstructions.json").write_text(dumps_strict_json(out), encoding="utf-8")
     r = out["ks74_04_r11"]
     print(
         "C2 OK:",
         "spread=",
         r["kklt_6_1_spread_exact"],
-        "| KV t82>=",
-        r["farkas_duals_contracted_kv"]["82"]["min_t_lower_bound"],
-        "| CY t82>=",
-        r["farkas_duals_contracted_cy"]["82"]["min_t_lower_bound"],
+        "| hom_CY=",
+        r["max_t_ratio_homogeneous"]["homogeneous_CY"]["worst_N_b_abs_tb_over_t_astar_exact"],
+        "| hom_KV=",
+        r["max_t_ratio_homogeneous"]["homogeneous_KV"]["worst_N_b_abs_tb_over_t_astar_exact"],
+        "| B1b_obstructed=",
+        sum(1 for x in out["all_11_b1b_marks_exact_m_duals"] if x["triangulation_independent_obstructed"]),
         "| log10_A(tau=1,w8)=",
         r["pfaffian_log10_lower_bounds"]["tau_min_1_CY"],
-        r["pfaffian_log10_lower_bounds"]["tau_min_4p3956_w8_CY"],
+        r["pfaffian_log10_lower_bounds"]["tau_min_w8_CY"],
     )

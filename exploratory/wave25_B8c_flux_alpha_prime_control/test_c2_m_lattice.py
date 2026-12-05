@@ -101,11 +101,57 @@ def test_c2_m_lattice_and_16_farkas_duals_exact() -> None:
             if r_str in expected:
                 assert entry["min_t_lower_bound"] == expected[r_str]
 
-    # Verify Pfaffian bounds & cross-check B8a K2a if present in scratch
+    # Verify ALL 1,460/1,460 exact Fraction homogeneous Farkas duals & 10/10 exact primal witnesses (zero linprog!)
+    assert r["max_t_ratio_scope"] == "exact_fraction_farkas_and_primal_certified_fixed_r11_cone"
+    hom_path = LANE_DIR / "results" / "c2_homogeneous_exact_duals.json"
+    assert hashlib.sha256(hom_path.read_bytes()).hexdigest() == r["homogeneous_exact_duals_json_sha256"]
+    hom_data = loads_strict_json(hom_path.read_text(encoding="utf-8"))
+    for key, W_full, exp_per_a, exp_worst in [
+        ("homogeneous_CY", W_cx_74 + W_eff_74, {"78": "68", "79": "52", "80": "78", "81": "116/5", "82": "39"}, "78"),
+        ("homogeneous_KV", W_kv_74, {"78": "114/17", "79": "472/69", "80": "114/17", "81": "472/69", "82": "171/34"}, "472/69"),
+    ]:
+        blk = hom_data[key]
+        assert len(blk["duals_730"]) == 730 and len(blk["primal_witnesses_5"]) == 5
+        best_a: dict[int, Fraction] = {a: Fraction(0) for a in (78, 79, 80, 81, 82)}
+        seen = set()
+        for a_star, ray_b, sgn, mu_s, nz_pos in blk["duals_730"]:
+            assert (a_star, ray_b, sgn) not in seen
+            seen.add((a_star, ray_b, sgn))
+            ia, ib = div74.index(a_star), div74.index(ray_b)
+            Nb = Fraction(1 if ib < 58 else 6)
+            mu = Fraction(mu_s)
+            acc = [Fraction(0)] * 74
+            for ri, val_s in nz_pos:
+                v = Fraction(val_s)
+                assert v > 0
+                row = W_full[ri]
+                for j in range(74):
+                    if row[j]:
+                        acc[j] += v * row[j]
+            for j in range(74):
+                assert acc[j] == ((mu if j == ia else Fraction(0)) - (sgn * Nb if j == ib else Fraction(0)))
+            if mu > best_a[a_star]:
+                best_a[a_star] = mu
+        for a_star in (78, 79, 80, 81, 82):
+            assert best_a[a_star] == Fraction(exp_per_a[str(a_star)])
+            pw = blk["primal_witnesses_5"][str(a_star)]
+            ia, ib = div74.index(a_star), div74.index(int(pw["ray"]))
+            Nb = Fraction(1 if ib < 58 else 6)
+            t_vec = [Fraction(x) for x in pw["t_74"]]
+            assert t_vec[ia] == Fraction(1)
+            for row in W_full:
+                assert sum((row[j] * t_vec[j] for j in range(74) if row[j]), Fraction(0)) >= 0
+            assert int(pw["sgn"]) * Nb * t_vec[ib] == Fraction(exp_per_a[str(a_star)])
+        assert r["max_t_ratio_homogeneous"][key]["worst_N_b_abs_tb_over_t_astar_exact"] == exp_worst
+
+    # Verify all 11/11 B1b marks & cross-check B8a K2a if present in scratch
+    assert len(disk["all_11_b1b_marks_exact_m_duals"]) == 11
+    obs_9 = [m for m in disk["all_11_b1b_marks_exact_m_duals"] if m["triangulation_independent_obstructed"]]
+    assert len(obs_9) == 9
     pf = r["pfaffian_log10_lower_bounds"]
     assert pf["tau_min_1_CY"] > 87.0
-    assert pf["tau_min_4p3956_w8_CY"] > 389.0
-    assert pf["tau_min_4p3956_w8_CY_with_3052_ray82_suppression"] > 398.0
+    assert pf["tau_min_w8_CY"] > 389.0
+    assert pf["tau_min_w8_CY_with_3052_ray82_suppression"] > 398.0
 
     k2a_path = SCRATCH_ROOT / "wave25-B8a-ks74-kahler-extcone-2026-12-05/results/k2a_lin_equiv_all11.json"
     if k2a_path.exists():
@@ -115,3 +161,9 @@ def test_c2_m_lattice_and_16_farkas_duals_exact() -> None:
         assert hs["KS_74_4_04_R11_dual_m"] == r["m_star"]
         assert hs["KS_59_3_02_R7_exact_spread"] == "1"
         assert hs["KS_59_3_02_R7_forced_comp"] == ["3", "3", "3", "120"]
+        for mine, theirs in zip(disk["all_11_b1b_marks_exact_m_duals"], k2a["records"]):
+            assert mine["polytope_id"] == theirs["parent_polytope_id"]
+            assert mine["target_ray"] == theirs["target_ray"]
+            assert mine["kklt_6_1_spread_exact"] == theirs["exact_min_kklt_spread"]
+            if mine["triangulation_independent_obstructed"]:
+                assert mine["m_star"] == theirs["exact_dual_certificate"]["m"]
