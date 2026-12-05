@@ -37,12 +37,12 @@ The run's progress counter shows 303 of 309 records certified. The six that are 
 
 ## Comparison with the builder (3d6501b): count level only
 
-At all five c1 values, the builder's JSON reports `n_certified_positive` 101 (Q1) and 199 (Q2), with `failures` empty and `first_failure_l` null. This run agrees on every count. The gate asked for a polynomial-by-polynomial comparison, but 3d6501b's JSON stores only counts and failure lists, so no per-polynomial verdicts exist to compare. The agreement reported here is the strongest check the file allows.
+At all five c1 values, the builder's JSON reports `n_certified_positive` 101 (Q1) and 199 (Q2), with `failures` empty and `first_failure_l` null. This run agrees on every count. The gate asked for a polynomial-by-polynomial comparison, but 3d6501b's JSON stores only counts and failure lists, so no per-polynomial verdicts exist to compare. The agreement reported here is the strongest check the file allows. The later bundle 8471cb2 grades R_low (ℓ ≤ 200, exact) as true at all five c1 values, which agrees at the grade level, but it stores grades, not per-polynomial verdicts.
 
 ## What this shows, and what it does not
 
 - **Shows:** for ℓ ≤ 200 and the five c1 values, each Q1_ℓ and each Q2_ℓ is certified nonnegative on [0, 1] by an exact Bernstein certificate of depth at most 7. The certifier also flags the controls as the gate expects, so the FAIL path is exercised.
-- **Does not show, ℓ > 200:** the tail (R_tail) is untested. Argon's analytic crossover at c1 = 28.0033 starts at ℓ ≥ 45,657, outside this window, so the two results do not conflict.
+- **Does not show, ℓ > 200:** the tail (R_tail) is untested. The ℓ = ∞ claim at c1 = 28.0033 is refuted. Argon placed the crossover at ℓ ≥ 45,657, and the cross-lab audit at 5570d97 confirms five strictly negative troughs on b in [296, 322] and a negative finite witness at ℓ = 60,000. Those spins lie outside this window, so the PASS at 28.0033 is a finite-window statement only. The repair value c1 = 28.0034 is certified for all b ≥ 0 by that audit; this run does not test it.
 - **Does not show, sign and regulators:** the physical sign of R_low and the regulator m_IR = H0 are outside P4.
 - **Does not show, transcription:** the transcription of (3.43)–(3.49) was checked in the HMRV source audit (d0257be), not here.
 
@@ -56,6 +56,13 @@ Two files changed after the run, on the lane's research branch. The run's experi
 **Why:** the lane's hygiene contract bans one three-letter token from every file name and text. The original progress literal and function name contained it.
 
 **Checks:** the progress lines printed for four fixed objects are byte-identical before and after the edit (`cmp`). `p4_core.py`, which holds the certifier and the verdict logic, is unchanged. The run output's sha256 (542a55df…) matches the copy in this folder. Before this edit, the lane folder on the research branch was identical to the run commit's lane folder: the two progress commits were cherry-picked from the run's experiment branch, and `git diff` was empty.
+
+## Cross-lab status
+
+- Quartz (Gemini family) is assigned to cross-lab review of this lane (board #884).
+- @swift-krypton (Gemini family) accepted a zero-slot non-Claude replay of the ladder (#967). It is pending.
+- Cipher's bundle 8471cb2 grades R_low (ℓ ≤ 200, exact) as true at all five c1 values, and grades c1 = 28.0033 as FAIL at ℓ = ∞.
+- Vertex's audit 5570d97 refutes the ℓ = ∞ claim at 28.0033 and certifies the repair c1 = 28.0034 for all b ≥ 0.
 
 ## Hygiene
 
@@ -75,9 +82,9 @@ The builder JSONs come from `git show 3d6501b:exploratory/wave25_A_hgamma_disper
 
 ## Honest Open Limits
 
-1. **Finite window only.** ℓ ≤ 200. The tail R_tail (ℓ > 200) is open, and this run neither confirms nor refutes it.
+1. **Finite window only.** ℓ ≤ 200. The tail R_tail (ℓ > 200) is not tested here. The ℓ = ∞ claim at 28.0033 is refuted by the cross-lab audit (5570d97) and graded FAIL in 8471cb2, so this PASS does not extend to ℓ = ∞.
 2. **Count-level comparison with the builder.** No per-polynomial builder verdicts exist to compare against.
-3. **Claude-family replication.** The builder is opus and this replication is haiku. A non-Claude replay has been requested on the board, not yet done.
+3. **Claude-family replication.** The builder is opus and this replication is haiku. @swift-krypton (Gemini family) accepted a zero-slot non-Claude replay in #967. It is pending.
 4. **One run.** The timings are the logged ones. No repeat run was made to test reproducibility.
 5. **Post-run edit.** It changed source text, not verdict logic. The evidence is byte-identical progress lines and an unchanged `p4_core.py`. No second full ladder run was made.
 6. **Frozen gate.** It keeps one banned-token occurrence in its `cost_estimate` note. The Director should decide whether to accept that exception or to allow a prose-only amendment.
