@@ -2070,6 +2070,20 @@ def test_weak_coupling_aliases_do_not_classify_neutral_tables() -> None:
         },
         {
             "payload": {
+                "Coupling-GeV": None,
+                "coupling_GeV": "1e16",
+                "records": [{"m_a_eV": "6.5e-13"}],
+            }
+        },
+        {
+            "payload": {
+                "coupling_GeV": "1e16",
+                "Coupling-GeV": None,
+                "records": [{"m_a_eV": "6.5e-13"}],
+            }
+        },
+        {
+            "payload": {
                 "coupling": "1e16",
                 "records": [{"m_a_eV": "6.5e-13"}],
             }
@@ -2078,6 +2092,30 @@ def test_weak_coupling_aliases_do_not_classify_neutral_tables() -> None:
             "payload": {
                 "couplings": "1e16",
                 "records": [{"m_a_eV": "6.5e-13"}],
+            }
+        },
+        {
+            "payload": {
+                "coupling_GeV": "1e16",
+                "rows": {"0": {"m_a_eV": "6.5e-13"}},
+            }
+        },
+        {
+            "payload": {
+                "coupling_GeV": "1e16",
+                "axion_data": {"mass_eV": "6.5e-13"},
+            }
+        },
+        {
+            "payload": {
+                "coupling_GeV": "1e16",
+                "records": {"records": [{"params": {"m_a_eV": "6.5e-13"}}]},
+            }
+        },
+        {
+            "payload": {
+                "coupling_GeV": "1e16",
+                "records": [{"params": {"m_a_eV": "6.5e-13"}}],
             }
         },
     ],
@@ -2093,8 +2131,14 @@ def test_weak_coupling_aliases_do_not_classify_neutral_tables() -> None:
         "inherited-axion-mass-plus-weak-child-coupling",
         "parent-singular-unit-coupling-plus-axion-child",
         "parent-plural-unit-coupling-plus-axion-child",
+        "non-null-coupling-survives-null-case-collision",
+        "non-null-coupling-survives-reversed-null-case-collision",
         "parent-scalar-coupling-plus-axion-child",
         "parent-scalar-couplings-plus-axion-child",
+        "parent-coupling-with-indexed-row-map",
+        "parent-coupling-with-axion-data-dict",
+        "parent-coupling-with-nested-collection-path",
+        "parent-coupling-with-nested-mass-in-row",
     ],
 )
 def test_axion_mass_coupling_pairs_are_checked_within_rows_and_immediate_collections(
@@ -2113,6 +2157,11 @@ def test_axion_mass_coupling_pairs_are_checked_within_rows_and_immediate_collect
     [
         {"records": [{"m_a_eV": "6.5e-13", "f_GeV": "1e16"}]},
         {"coupling_GeV": "1e16", "records": [{"mass_eV": "0.05"}]},
+        {"coupling_GeV": None, "records": [{"m_a_eV": "6.5e-13"}]},
+        {
+            "coupling_GeV": "1e16",
+            "axiverse_axion_note": {"mass_eV": "6.5e-13"},
+        },
         {
             "coupling_GeV": "1e16",
             "group": {"records": [{"m_a_eV": "6.5e-13"}]},
@@ -2125,6 +2174,8 @@ def test_axion_mass_coupling_pairs_are_checked_within_rows_and_immediate_collect
     ids=[
         "f-gev-does-not-activate-special-pair",
         "neutral-weak-parent-and-child-pair-remain-accepted",
+        "null-parent-coupling-does-not-inherit",
+        "weak-parent-is-not-paired-into-note-metadata",
         "weak-parent-does-not-cross-group-dict",
         "axion-mass-does-not-cross-group-dict",
     ],

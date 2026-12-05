@@ -882,13 +882,14 @@ def _has_unreplayed_bhsr_mode_ledger(value: Any) -> bool:
                 (str(key).lower().replace("-", "_"), child)
                 for key, child in node.items()
             ]
-            direct_keys = {key for key, _ in norm_items}
-            direct_inherited_keys = set(direct_keys.intersection(field_keys))
-            direct_inherited_keys.difference_update(
+            direct_inherited_keys = {
                 key
                 for key, child in norm_items
-                if key in _BHSR_GENERIC_WEAK_COUPLING_KEYS and child is None
-            )
+                # Filter each normalized occurrence before set conversion so
+                # a null case-variant cannot erase a populated alias.
+                if key in field_keys
+                and not (key in _BHSR_GENERIC_WEAK_COUPLING_KEYS and child is None)
+            }
             scalar_coupling_aliases = (
                 frozenset({"coupling_gev"})
                 if any(
@@ -921,7 +922,13 @@ def _has_unreplayed_bhsr_mode_ledger(value: Any) -> bool:
                 ) and not note_status_only
                 if attached_ledger_key and child not in (None, [], {}, ""):
                     return True
-                child_collection_context = bool(context_tokens.intersection(collection_tokens))
+                # Use the current child key rather than ancestor path tokens:
+                # a note below an axion/spectrum container is metadata, not a
+                # new collection edge for inherited fields.
+                child_collection_context = (
+                    bool(key_tokens.intersection(collection_tokens))
+                    and not bool(key_tokens.intersection({"note", "notes"}))
+                )
                 inherited_axion_fields = (
                     bool(child_inherited.intersection(strong_keys | _BHSR_TAU_KEYS))
                     or axion_context
@@ -929,18 +936,18 @@ def _has_unreplayed_bhsr_mode_ledger(value: Any) -> bool:
                 inherited_generic_coupling = bool(
                     child_inherited.intersection(_BHSR_GENERIC_WEAK_COUPLING_KEYS)
                 )
-                # Carry weak generic coupling fields only across collection
-                # edges. Each child row still needs axion or mode evidence,
-                # such as an explicit axion-mass alias, to reject.
-                child_keys = (
-                    child_inherited
-                    if (
-                        isinstance(child, (dict, list))
-                        and child_collection_context
-                        and (inherited_axion_fields or inherited_generic_coupling)
-                    )
-                    else frozenset()
-                )
+                # In the weak-only path, carry only the coupling aliases, not
+                # unrelated parent mass fields. Preserve the full key set for
+                # explicit axion or strong-field inheritance. Each weak child
+                # row still needs axion or mode evidence to reject.
+                child_keys = frozenset()
+                if isinstance(child, (dict, list)) and child_collection_context:
+                    if inherited_axion_fields:
+                        child_keys = child_inherited
+                    elif inherited_generic_coupling:
+                        child_keys = frozenset(
+                            child_inherited.intersection(_BHSR_GENERIC_WEAK_COUPLING_KEYS)
+                        )
                 child_mode_context = bool(key_tokens.intersection({"mode", "modes"}))
                 if visit(
                     child,
