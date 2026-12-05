@@ -8,11 +8,12 @@
   "amendment_06_sha256": "5f05871739a8d228fa018c55047d254b49b01a202c35574fa74ba4a14c3634ad",
   "amendment_07_sha256": "f8555eff666872a7634c02a6025a0ee07b931c399aca8c398ec28ea493c29f74",
   "amendment_08_sha256": "cb560cdb2009e2a0bdb91798feedfef9d8f8f43294454e3fc51186e89ee0cbb8",
+  "amendment_09_sha256": "07a85359ead7ed0ca74785cd656f311c3e15a10363bf303e10be6d5bb6449b15",
   "artifact_sha256": {
     "c1_convention_harmonization.py": "b62a3a352ec96f7cb0708cdb4757cc07bb0b5c3150b474dd1a2728d154ee5f27",
     "c2_joint_block_psd_1loop.py": "b282dc6ab3afea8f5e775a051115ccec4780e08a7dbe37162d272f93f77d3955",
     "c3_common_functional_corridor.py": "021115a3ddee82ee691bc7c66013b8979e43fae0269dcd70e835662678c1a7bf",
-    "c4_cross_channel_gap_ledger.py": "a96040ef7168f753551fec746029f4fe40a67da29a6196b483963d1fa9cae1ae",
+    "c4_cross_channel_gap_ledger.py": "9be4e9c9572b6cd90abfdc9ccba58eff63ad0e6f0ad52e03464a1854975bb4bf",
     "conftest.py": "f042ac62b901950eee69180627ea90cb529bce537bb37372b5ff7bc62ade7fd3",
     "decisions.tsv": "e039b588c78bb5bf5d4d923e40fae906670cc29dc0bdc628da62fbe8d3b79341",
     "design_gate.json": "be7bd544a8e15166c0b4a205da07c57cc1c119c4aaea3200b4d0e055e87fdb52",
@@ -24,6 +25,7 @@
     "design_gate_amendment_06.json": "5f05871739a8d228fa018c55047d254b49b01a202c35574fa74ba4a14c3634ad",
     "design_gate_amendment_07.json": "f8555eff666872a7634c02a6025a0ee07b931c399aca8c398ec28ea493c29f74",
     "design_gate_amendment_08.json": "cb560cdb2009e2a0bdb91798feedfef9d8f8f43294454e3fc51186e89ee0cbb8",
+    "design_gate_amendment_09.json": "07a85359ead7ed0ca74785cd656f311c3e15a10363bf303e10be6d5bb6449b15",
     "figures.py": "2642452d0553a86393661cef410762028df1188023478de338607ce2e2deb789",
     "figures/fig1_a5_1loop_block_psd_and_controls.pdf": "58288e2c1ed46526cdccb612b40c1fd33f9c4f24618aeeb2d71ca70060b06310",
     "figures/fig1_a5_1loop_block_psd_and_controls.png": "f18e53e7dba5d9da2aff23b20a643e7bfdda37e4b6202bc6ff38cff3f0d2f45f",
@@ -32,16 +34,16 @@
     "lean/CommonCrossChannel.lean": "ecf29b6ad62480f866833d61441499f97bf6a4d662a98e93909e1404201be8f5",
     "lean_verify.py": "966570908ba433be1caba10ce17280a5a8b63b23e2cc754db0bd2ad4af57144e",
     "provenance/manifest.json": "293639339f9fd3012ec87f5053f028a19ad100d09565941736ff7c40c4c5ef64",
-    "reproduce.py": "0910a8a112c687edde0f85426ba8e75fb99386067a0059566811e7a774845f56",
+    "reproduce.py": "1c6b234727234eabd1cb5de43678c119c35a96aaf4f9eedfd5b1454d50f69a01",
     "results/c1_results.json": "fb3b3cbee2e4bd424ac12cfa88fe976252633fa51b29504b250e8d3a965cf687",
     "results/c2_results.json": "619180e2688bd959c0ba59207de11deda79c7b54691125e044c205ba6ff45b04",
     "results/c3_results.json": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3",
-    "results/c4_results.json": "5ad33815b34146067599a59f258e598a85ba994fa31719518701b67d73b7b491",
+    "results/c4_results.json": "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0",
     "results/c5_lean_status.json": "ac595b1b20b570227f82f2a6ae3d235f139203aca24d5f7e94d01d7efe32b56b",
     "test_gate.py": "b8e9e2bd59e1272d004b6acbe4d708b9e05a045bb50d704039165a23c20dc613",
-    "test_gate_amendment_01.py": "b40e84f0db76a034a2953c7355e9cd4ac5c8b315330cba63c75bc33e90ba0e80",
+    "test_gate_amendment_01.py": "b393d9606de98332f610e9c490994946d9fe8512cf640b4aa57e5cd59cfbbe5e",
     "verdict.py": "0341e9d534cc9853a1a9c13481c610af820d29c2a9cebc890fe790bfe94042e1",
-    "verdict_guarded.py": "8d372574cc9ec2380882c0b68216f8734c2a9758084cc30c6c79902b838d470f"
+    "verdict_guarded.py": "361a2b8ac3204b11fc6703d67a4bac82d7ddb28175eb8aa8f82f4679263540d9"
   },
   "c2_1loop_block_psd_summary": {
     "arb_55digit_enclosures_passed": "21/21",
@@ -122,16 +124,17 @@
     "withheld_unproved_channels": []
   },
   "c4_adversarial_and_blockers": {
-    "a3b_hgamma_confirmed_intake_summary": "G0b pole factorization PASS (D97 a00d0e65); G1 structural grade PASS (D41; projection and Regge premises); G2-G3 open; h-gamma not vendored, gate dual-key with @cipher withheld; guarded reducer A3B-OPEN; nothing from A3b enters the common slice.",
-    "a3b_hgamma_scope_verbatim": "not vendored (A3b G0b closed D97 a00d0e65; G1 structure PASS D41; G2-G3 open; gate dual-key with @cipher not granted)",
-    "c4_ledgers_match_pinned_amendment_06_07": true,
+    "a3b_hgamma_confirmed_intake_summary": "G0b pole factorization PASS (D97 a00d0e65); G1 structural grade PASS (D41; projection and Regge premises); G2 FAIL (frozen HMRV Example-1 phi class and c1<=30 ladder, D99 a0a2ad91 / D100 49442fe1, co-signed @cipher #9690/#9728, replayed @pumice #9725); G3 not run; h-gamma not vendored, no h-gamma Link 1 key; guarded reducer A3B-FAIL-NO-FUNCTIONAL; nothing from A3b enters the common slice.",
+    "a3b_hgamma_scope_verbatim": "not vendored (A3b G2 FAIL, frozen HMRV Example-1 phi class, D99 a0a2ad91; verdict A3B-FAIL-NO-FUNCTIONAL; G0b closed D97, G1 structure PASS D41, G3 not run; no hgamma Link 1 key)",
+    "c3_5ch_closure_derived_from_c3_and_schemes": true,
+    "c4_ledgers_match_pinned_amendment_09": true,
     "closed_blocker_ids": [
       "L1-OPEN-04",
       "L1-OPEN-07"
     ],
     "ex2_closure_derived_from_c1_and_provenance": true,
-    "mutations_killed": 28,
-    "mutations_total": 28,
+    "mutations_killed": 30,
+    "mutations_total": 30,
     "open_blocker_ids": [
       "L1-OPEN-01",
       "L1-OPEN-02",
@@ -195,7 +198,7 @@
     "C5": "CERTIFIED",
     "C6": "CERTIFIED"
   },
-  "guarded_verdict_py_sha256": "8d372574cc9ec2380882c0b68216f8734c2a9758084cc30c6c79902b838d470f",
+  "guarded_verdict_py_sha256": "361a2b8ac3204b11fc6703d67a4bac82d7ddb28175eb8aa8f82f4679263540d9",
   "harmonized_conventions": {
     "beta_L_MP_per_alpha_pi_m2": {
       "complex_scalar": "-1/720",

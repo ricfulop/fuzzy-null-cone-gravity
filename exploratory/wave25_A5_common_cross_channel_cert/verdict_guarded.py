@@ -1,4 +1,4 @@
-"""Guarded verdict wrapper for Wave 25 A5 (Design Gate Amendments 01–06).
+"""Guarded verdict wrapper for Wave 25 A5 (Design Gate Amendments 01–09).
 
 Wraps the frozen Task 0 engine (`verdict.py`, commit `13366863`, sha256 `0341e9d5...`)
 without modifying a single byte of the frozen gate, closing all pre-code and post-ship peer reviews:
@@ -209,9 +209,104 @@ MIN_GUARDED_MUTATIONS = 10
 REQUIRED_OPEN_BLOCKER_IDS = ("L1-OPEN-01", "L1-OPEN-02", "L1-OPEN-03", "L1-OPEN-05", "L1-INFO-06")
 REQUIRED_CLOSED_BLOCKER_IDS = ("L1-OPEN-04", "L1-OPEN-07")
 REQUIRED_A3B_HGAMMA_SCOPE_VERBATIM = (
-    "not vendored (A3b G0b closed D97 a00d0e65; G1 structure PASS D41; G2-G3 open; gate dual-key with @cipher not granted)"
+    "not vendored (A3b G2 FAIL, frozen HMRV Example-1 phi class, D99 a0a2ad91; "
+    "verdict A3B-FAIL-NO-FUNCTIONAL; G0b closed D97, G1 structure PASS D41, "
+    "G3 not run; no hgamma Link 1 key)"
 )
-REQUIRED_A3B_HGAMMA_STATUS = "OPEN_G2_G3_AND_DUAL_KEY_NOT_GRANTED"
+REQUIRED_A3B_HGAMMA_STATUS = "OPEN_G2_FAIL_NO_HGAMMA_KEY"
+REQUIRED_A3B_HGAMMA_CONFIRMED_INTAKE_SUMMARY = (
+    "G0b pole factorization PASS (D97 a00d0e65); G1 structural grade PASS "
+    "(D41; projection and Regge premises); G2 FAIL (frozen HMRV Example-1 "
+    "phi class and c1<=30 ladder, D99 a0a2ad91 / D100 49442fe1, co-signed "
+    "@cipher #9690/#9728, replayed @pumice #9725); G3 not run; h-gamma not "
+    "vendored, no h-gamma Link 1 key; guarded reducer A3B-FAIL-NO-FUNCTIONAL; "
+    "nothing from A3b enters the common slice."
+)
+EXPECTED_OPEN_LINK1_BLOCKERS: tuple[dict[str, str], ...] = (
+    {
+        "id": "L1-OPEN-01",
+        "lane": (
+            "A3b h-gamma (D99 a0a2ad91 / D100 49442fe1; verdict d946dd95..., "
+            "report c5d69be9...; G0 PASS, G1 PASS, G2 FAIL, G3 OPEN -> A3B-FAIL-NO-FUNCTIONAL)"
+        ),
+        "status": REQUIRED_A3B_HGAMMA_STATUS,
+        "description": REQUIRED_A3B_HGAMMA_SCOPE_VERBATIM,
+    },
+    {
+        "id": "L1-OPEN-02",
+        "lane": "A3f D08 finite-window pin (7cb5f42a, 1539aa8f...); all-spin flat-space h-psi closed separately by A3g D04/D05 (cedb7467, eeb8c9ba...)",
+        "status": "OPEN_A3F_HISTORICAL_SCOPE_SUPERSEDED_FOR_HPSI_BMAX_BY_A3G",
+        "description": (
+            "Original pinned A3f D08 (7cb5f42a, 1539aa8f...) certifies the finite window "
+            "(112 (beta,k) pairs, 57 distinct J) with U2_uniform_all_spin_tail_certified=false. "
+            "Uniform all-spin h-psi continuum positivity (J >= 3/2) and flat-space b_max are now "
+            "closed by triple-audited A3g D04/D05 (cc5225e2/cedb7467, eeb8c9ba...); A3f D08 stays "
+            "pinned untouched for U0/U1/finite-window provenance."
+        ),
+    },
+    {
+        "id": "L1-OPEN-03",
+        "lane": "hh nonlinear B4 R^4 (g0) continuum (A2c B2 closed 4e740427...; A2d D06 0a64e2c9 closed flat-space R^3/B4_imp)",
+        "status": "OPEN_R4_G0_SEPARATE",
+        "description": (
+            "A2c certifies twice-subtracted B2 continuum positivity (4e740427...) and 4-auditor "
+            "A2d D06 (0a64e2c9, dcc37b5b...) certifies flat-space R^3/B4_imp (F_g3_imp, F_g4_imp) "
+            "all-spin continuum positivity & b_max; four-times-subtracted nonlinear R^4 (g0) "
+            "continuum positivity remains separate."
+        ),
+    },
+    {
+        "id": "L1-OPEN-05",
+        "lane": "Full non-perturbative coupled 4-channel SDP (Lane A D02 closed as S1 mu_IR=1 GeV #3485/#3516/#3529)",
+        "status": "OPEN",
+        "description": (
+            "Lane A IR-scheme ruling D02 is closed as S1 (mu_IR=1 GeV) with recorded caveats; "
+            "full non-perturbative coupled 4-channel (gg, hg, hpsi, hh) multi-functional SDP "
+            "beyond A5's harmonized 5-channel single-functional common slice and exact 1-loop "
+            "single-measure block-PSD remains open."
+        ),
+    },
+    {
+        "id": "L1-INFO-06",
+        "lane": "A4b M1 Amendment A1 (lumen, label-only)",
+        "status": "OPEN_LABEL_ONLY",
+        "description": (
+            "Frozen m1_results.json keys bds08_180_units_xi0 / bds08_eq16_and_eq55_exact carry "
+            "L_E sign; logged for next M1 revision (#1674/#1707), zero numeric effect."
+        ),
+    },
+)
+EXPECTED_CLOSED_LINK1_BLOCKERS: tuple[dict[str, str], ...] = (
+    {
+        "id": "L1-OPEN-04",
+        "lane": "X-A1-Ex2-BetaG2 D07 (@vertex 8d28dc9d, handoff 907d22a5...; @cipher #9358 be2329c0 / v2 24444f96 ledger 33807fbc...)",
+        "status": "CLOSED_AUDITED_CONFIRMED_WITH_NOTES_8d28dc9d",
+        "description": (
+            "D11 block from b41d2f50 (3983d282..., unchanged) lifted by @cipher D13 (#9358) & "
+            "v2 ledger 24444f96 (33807fbc...): verdict_at_d07=AUDIT_CONFIRMED_WITH_NOTES, "
+            "open_findings=[], F01-F07 & I01 closed, F03_handoff_sha_matches_blob=true against "
+            "independently hashed vendored 8d28dc9d handoff 907d22a5... (link1_pass_claimed=false). "
+            "Preserves S1/S2 scope notes (P5c scalar/dyadic consistency supplemented by coordinated "
+            "peer replays #9252/#9229/#9310/#9321; D07 Jet2D integrals not replayed independently, "
+            "bounded by audit clean-room K_tot < 102.5). Downstream A1-loop intake remains separate "
+            "from A5's pinned cipher_a1_loop.json (63fc1e6c...)."
+        ),
+    },
+    {
+        "id": "L1-OPEN-07",
+        "lane": "A5 C3 5-channel impact-parameter caps for hh (A2d D06 0a64e2c9) & hpsi (A3g D04/D05 cc5225e2/cedb7467)",
+        "status": "CLOSED_BY_AMENDMENT_06",
+        "description": (
+            "Closed by code-pinning 4-auditor non-Gemini signed-off A2d D06 (0a64e2c9, dcc37b5b..., "
+            "hh B_raw==B = 32352662580064876080291995 / 2991706 / 6444, 12.74x above Lumen R2) and "
+            "triple-audited A3g D04/D05 (cc5225e2/cedb7467, eeb8c9ba..., hpsi B_tilde = "
+            "84390605673628285723165964 / 7803747 / 16812, B_raw = B_tilde - 1, 33.23x/34.55x above "
+            "Lumen R2) with per-channel delta_IR separation, Machin pi_lo G1->G2 check, and explicit "
+            "per-route raw Mb caps. Promotes C3 CONDITIONAL -> CERTIFIED and A5 A5-PARTIAL-CHANNELS -> "
+            "A5-CERTIFIED-COMMON-SLICE (slot=CERTIFIED-SLICE) while keeping link1_full_pass_granted=false."
+        ),
+    },
+)
 PUMICE_COUNTEREXAMPLE_DET = Q(-95, 256)
 PUMICE_3X3_COUNTEREXAMPLE_DET = Q(-49, 32)
 PUMICE_3185_J0_4_UPPER = Q(-39407, 99225)
@@ -372,7 +467,15 @@ def grade_c1_guarded(m: dict | None) -> dict:
             f"all_pins_match_frozen_or_promoted must be bool, got {m['all_pins_match_frozen_or_promoted']!r}",
         )
 
+    if "ex2_intake_ok" in m and m["ex2_intake_ok"] is not True:
+        return _res(
+            "OBSTRUCTED",
+            f"X-A1-Ex2 D07 intake check failed: ex2_intake_ok={m['ex2_intake_ok']!r} (#9595/#9606/#9742)",
+        )
+
     missing: list[str] = []
+    if "ex2_intake_ok" not in m:
+        missing.append("ex2_intake_ok_missing")
     if m.get("all_pins_match_frozen_or_promoted") is not True:
         missing.append("all_pins_match_frozen_or_promoted_missing")
     if m.get("beta_w_sourced_to_helix_xa4b_and_a4b") is not True:
@@ -956,48 +1059,40 @@ def grade_c4_guarded(m: dict | None) -> dict:
         if m.get(flag) is not True:
             missing.append(flag)
 
-    # Enforce open/closed Link 1 blocker ledger integrity (closes @pumice #9520/#9609 & @swift-quasar #9646):
-    if "open_link1_blockers_ledger" in m:
-        ob = m["open_link1_blockers_ledger"]
-        if not isinstance(ob, list) or not all(isinstance(row, dict) for row in ob):
-            return _res("OBSTRUCTED", "open_link1_blockers_ledger must be a list of dicts (#9520)")
-        ob_ids_list = [row.get("id") for row in ob]
-        if len(ob_ids_list) != len(set(ob_ids_list)):
-            return _res("OBSTRUCTED", "duplicate blocker id in open_link1_blockers_ledger (#9609)")
-        ob_by_id = {row.get("id"): row for row in ob}
-        if set(ob_by_id.keys()) != set(REQUIRED_OPEN_BLOCKER_IDS):
-            return _res(
-                "OBSTRUCTED",
-                f"open_link1_blockers_ledger IDs {sorted(ob_by_id.keys())} != required {list(REQUIRED_OPEN_BLOCKER_IDS)} (#9520/#9609)",
-            )
-        if ob_by_id["L1-OPEN-01"].get("status") != REQUIRED_A3B_HGAMMA_STATUS:
-            return _res(
-                "OBSTRUCTED",
-                f"L1-OPEN-01 status {ob_by_id['L1-OPEN-01'].get('status')!r} != {REQUIRED_A3B_HGAMMA_STATUS!r} (#9609)",
-            )
-        hgamma_desc = str(ob_by_id["L1-OPEN-01"].get("description", ""))
-        if REQUIRED_A3B_HGAMMA_SCOPE_VERBATIM not in hgamma_desc:
-            return _res(
-                "OBSTRUCTED",
-                "L1-OPEN-01 description must carry verbatim @photon #9064 h-gamma scope string (#9409/#9415/#9609)",
-            )
-    if "a3b_hgamma_scope_verbatim" in m and m["a3b_hgamma_scope_verbatim"] != REQUIRED_A3B_HGAMMA_SCOPE_VERBATIM:
+    # Enforce exact full-row Link 1 blocker ledger & A3b D99 G2 FAIL scope integrity
+    # (closes @pumice #9520/#9609/#9725, @calcite #9676/#9696, @cipher #9700/#9728,
+    # @helix #9702(d), @photon #9718/#9743):
+    # - Absent key degrades to CONDITIONAL (NEVER CERTIFIED, closing #9702(d) while preserving
+    #   legacy frozen-fixture CONDITIONAL behavior).
+    # - Present key deviating in ANY row/field/order/appended text OBSTRUCTS immediately!
+    if "open_link1_blockers_ledger" not in m:
+        missing.append("missing_open_link1_blockers_ledger")
+    elif m["open_link1_blockers_ledger"] != list(EXPECTED_OPEN_LINK1_BLOCKERS):
         return _res(
             "OBSTRUCTED",
-            "a3b_hgamma_scope_verbatim deviates from verbatim @photon #9064 string (#9609)",
+            "open_link1_blockers_ledger does not match exact pinned Amendment 09 rows (#9520/#9609/#9676/#9700/#9718/#9728)",
         )
-    if "closed_link1_blockers_ledger" in m:
-        cb = m["closed_link1_blockers_ledger"]
-        if not isinstance(cb, list) or not all(isinstance(row, dict) for row in cb):
-            return _res("OBSTRUCTED", "closed_link1_blockers_ledger must be a list of dicts (#9520)")
-        cb_ids_list = [row.get("id") for row in cb]
-        if len(cb_ids_list) != len(set(cb_ids_list)):
-            return _res("OBSTRUCTED", "duplicate blocker id in closed_link1_blockers_ledger (#9609)")
-        if set(cb_ids_list) != set(REQUIRED_CLOSED_BLOCKER_IDS):
-            return _res(
-                "OBSTRUCTED",
-                f"closed_link1_blockers_ledger IDs {sorted(set(cb_ids_list))} != required {list(REQUIRED_CLOSED_BLOCKER_IDS)} (#9520/#9609)",
-            )
+    if "closed_link1_blockers_ledger" not in m:
+        missing.append("missing_closed_link1_blockers_ledger")
+    elif m["closed_link1_blockers_ledger"] != list(EXPECTED_CLOSED_LINK1_BLOCKERS):
+        return _res(
+            "OBSTRUCTED",
+            "closed_link1_blockers_ledger does not match exact pinned Amendment 09 rows (#9520/#9609/#9676/#9696)",
+        )
+    if "a3b_hgamma_scope_verbatim" not in m:
+        missing.append("missing_a3b_hgamma_scope_verbatim")
+    elif m["a3b_hgamma_scope_verbatim"] != REQUIRED_A3B_HGAMMA_SCOPE_VERBATIM:
+        return _res(
+            "OBSTRUCTED",
+            "a3b_hgamma_scope_verbatim deviates from exact pinned D99 G2 FAIL string (#9700/#9718/#9728/#9743)",
+        )
+    if "a3b_hgamma_confirmed_intake_summary" not in m:
+        missing.append("missing_a3b_hgamma_confirmed_intake_summary")
+    elif m["a3b_hgamma_confirmed_intake_summary"] != REQUIRED_A3B_HGAMMA_CONFIRMED_INTAKE_SUMMARY:
+        return _res(
+            "OBSTRUCTED",
+            "a3b_hgamma_confirmed_intake_summary deviates from exact pinned D99 A3B-FAIL-NO-FUNCTIONAL summary (#9743)",
+        )
 
     if missing:
         return _worse(base, _res("CONDITIONAL", f"C4 guarded checks incomplete: {missing}", {"missing": missing}))
@@ -1054,10 +1149,15 @@ def grade_c6_guarded(m: dict | None) -> dict:
             f"vendored_provenance_verified must be explicit bool True, got {m['vendored_provenance_verified']!r} (#9530)",
         )
 
+    missing_c6: list[str] = []
     if m.get("frozen_gate_13366863_unchanged") is not True:
+        missing_c6.append("frozen_gate_13366863_unchanged")
+    if "vendored_provenance_verified" not in m:
+        missing_c6.append("vendored_provenance_verified")
+    if missing_c6:
         return _worse(
             base,
-            _res("CONDITIONAL", "frozen 13366863 gate immutability not verified", {"missing": ["frozen_gate_13366863_unchanged"]}),
+            _res("CONDITIONAL", f"C6 guarded checks incomplete: {missing_c6} (#9722)", {"missing": missing_c6}),
         )
     return base
 
@@ -1101,7 +1201,7 @@ def evaluate_all_guarded(
         slot_status = "PARTIAL"
 
     return {
-        "amendment": "design_gate_amendment_08",
+        "amendment": "design_gate_amendment_09",
         "grades": grades,
         "frozen_base_verdict": frozen_base_verdict,
         "a5_verdict": a5_verdict,

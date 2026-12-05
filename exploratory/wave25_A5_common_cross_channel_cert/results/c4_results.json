@@ -1,6 +1,6 @@
 {
-  "a3b_hgamma_confirmed_intake_summary": "G0b pole factorization PASS (D97 a00d0e65); G1 structural grade PASS (D41; projection and Regge premises); G2-G3 open; h-gamma not vendored, gate dual-key with @cipher withheld; guarded reducer A3B-OPEN; nothing from A3b enters the common slice.",
-  "a3b_hgamma_scope_verbatim": "not vendored (A3b G0b closed D97 a00d0e65; G1 structure PASS D41; G2-G3 open; gate dual-key with @cipher not granted)",
+  "a3b_hgamma_confirmed_intake_summary": "G0b pole factorization PASS (D97 a00d0e65); G1 structural grade PASS (D41; projection and Regge premises); G2 FAIL (frozen HMRV Example-1 phi class and c1<=30 ladder, D99 a0a2ad91 / D100 49442fe1, co-signed @cipher #9690/#9728, replayed @pumice #9725); G3 not run; h-gamma not vendored, no h-gamma Link 1 key; guarded reducer A3B-FAIL-NO-FUNCTIONAL; nothing from A3b enters the common slice.",
+  "a3b_hgamma_scope_verbatim": "not vendored (A3b G2 FAIL, frozen HMRV Example-1 phi class, D99 a0a2ad91; verdict A3B-FAIL-NO-FUNCTIONAL; G0b closed D97, G1 structure PASS D41, G3 not run; no hgamma Link 1 key)",
   "closed_link1_blockers_ledger": [
     {
       "description": "D11 block from b41d2f50 (3983d282..., unchanged) lifted by @cipher D13 (#9358) & v2 ledger 24444f96 (33807fbc...): verdict_at_d07=AUDIT_CONFIRMED_WITH_NOTES, open_findings=[], F01-F07 & I01 closed, F03_handoff_sha_matches_blob=true against independently hashed vendored 8d28dc9d handoff 907d22a5... (link1_pass_claimed=false). Preserves S1/S2 scope notes (P5c scalar/dyadic consistency supplemented by coordinated peer replays #9252/#9229/#9310/#9321; D07 Jet2D integrals not replayed independently, bounded by audit clean-room K_tot < 102.5). Downstream A1-loop intake remains separate from A5's pinned cipher_a1_loop.json (63fc1e6c...).",
@@ -26,7 +26,7 @@
   "gate": "C4",
   "guarded_grade": {
     "grade": "CERTIFIED",
-    "reason": "all 28/28 cross-channel mutations killed and open Link 1 blockers disclosed"
+    "reason": "all 30/30 cross-channel mutations killed and open Link 1 blockers disclosed"
   },
   "link1_pass_forged": false,
   "mutation_battery": [
@@ -270,7 +270,7 @@
       "killed": true,
       "note": "Deleting L1-OPEN-01 (withheld h-gamma) or L1-OPEN-04 from C4 blocker ledgers OBSTRUCTS C4 & rebuilt handoff verification (#9520).",
       "observed_grade": "OBSTRUCTED",
-      "observed_reason": "open_link1_blockers_ledger IDs ['L1-INFO-06', 'L1-OPEN-02', 'L1-OPEN-03', 'L1-OPEN-05'] != required ['L1-OPEN-01', 'L1-OPEN-02', 'L1-OPEN-03', 'L1-OPEN-05', 'L1-INFO-06'] (#9520/#9609)",
+      "observed_reason": "open_link1_blockers_ledger does not match exact pinned Amendment 09 rows (#9520/#9609/#9676/#9700/#9718/#9728)",
       "target_gate": "C4"
     },
     {
@@ -281,18 +281,36 @@
       "observed_grade": "OBSTRUCTED",
       "observed_reason": "7/7 coherent-tamper Ex2 content controls (re-pinned in manifest & Amd-06) flip ex2_intake_ok=False & C1 OBSTRUCTED (#9595)",
       "target_gate": "C1"
+    },
+    {
+      "expected_grade": "CONDITIONAL",
+      "id": "M29_pumice_9712_calcite_9721_helix_9729_single_route_l1_open_07_withdrawal",
+      "killed": true,
+      "note": "Withdrawing hh or hpsi in any scheme updates certified/withheld lists, reopens L1-OPEN-07 live, and fails rebuilt handoff verification (#9712/#9721/#9729).",
+      "observed_grade": "CONDITIONAL",
+      "observed_reason": "6/6 single-scheme hh/hpsi withdrawals strip channel from certified_channels, reopen L1-OPEN-07, & fail verify_handoff_payload (#9712/#9721/#9729/#9742)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M30_cipher_9700_helix_9702_calcite_9696_quasar_9722_exact_c4_c6_guards",
+      "killed": true,
+      "note": "Appended grant text (#9700), overlap (#9676), and L1-OPEN-04 status flip (#9696) OBSTRUCT; deleted C4 ledgers (#9702d) & omitted C6 provenance (#9722) degrade to CONDITIONAL and fail rebuilt verify.",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "5/5 exact-row & required-key guards caught (#9700 appended grant, #9676 overlap, #9696 status flip, #9702(d) deleted ledgers, #9722 omitted C6 provenance)",
+      "target_gate": "C4+C6"
     }
   ],
   "mutation_escaped": false,
-  "mutations_passed": 28,
-  "mutations_total": 28,
+  "mutations_passed": 30,
+  "mutations_total": 30,
   "open_blockers_disclosed": true,
   "open_link1_blockers_ledger": [
     {
-      "description": "not vendored (A3b G0b closed D97 a00d0e65; G1 structure PASS D41; G2-G3 open; gate dual-key with @cipher not granted). G0b is tree-level factorization only and gives no dispersive beta bound; @cipher #9358 confirms the A3b h-gamma key remains withheld.",
+      "description": "not vendored (A3b G2 FAIL, frozen HMRV Example-1 phi class, D99 a0a2ad91; verdict A3B-FAIL-NO-FUNCTIONAL; G0b closed D97, G1 structure PASS D41, G3 not run; no hgamma Link 1 key)",
       "id": "L1-OPEN-01",
-      "lane": "A3b h-gamma (photon report b28dd83b; G0b closed D97 a00d0e65, 268/268 #9165; G0c dim=6 be1a873f...; G1 PASS D41; G2-G3 open)",
-      "status": "OPEN_G2_G3_AND_DUAL_KEY_NOT_GRANTED"
+      "lane": "A3b h-gamma (D99 a0a2ad91 / D100 49442fe1; verdict d946dd95..., report c5d69be9...; G0 PASS, G1 PASS, G2 FAIL, G3 OPEN -> A3B-FAIL-NO-FUNCTIONAL)",
+      "status": "OPEN_G2_FAIL_NO_HGAMMA_KEY"
     },
     {
       "description": "Original pinned A3f D08 (7cb5f42a, 1539aa8f...) certifies the finite window (112 (beta,k) pairs, 57 distinct J) with U2_uniform_all_spin_tail_certified=false. Uniform all-spin h-psi continuum positivity (J >= 3/2) and flat-space b_max are now closed by triple-audited A3g D04/D05 (cc5225e2/cedb7467, eeb8c9ba...); A3f D08 stays pinned untouched for U0/U1/finite-window provenance.",
@@ -383,6 +401,6 @@
   "pumice_3x3_counterexample_det": "-49/32",
   "pumice_counterexample_det": "-95/256",
   "pumice_neg95_over_256_negative_control_passed": true,
-  "schema_version": "wave25-a5-c4-v4",
+  "schema_version": "wave25-a5-c4-v5",
   "wrong_beta_w_attribution_rejected": true
 }

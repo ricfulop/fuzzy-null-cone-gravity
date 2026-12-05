@@ -35,6 +35,7 @@ AMEND05_SHA256 = "c4783f41d79516515f76fc6a7b9871b638335fabacece06475db6f3f351958
 AMEND06_SHA256 = "5f05871739a8d228fa018c55047d254b49b01a202c35574fa74ba4a14c3634ad"
 AMEND07_SHA256 = "f8555eff666872a7634c02a6025a0ee07b931c399aca8c398ec28ea493c29f74"
 AMEND08_SHA256 = "cb560cdb2009e2a0bdb91798feedfef9d8f8f43294454e3fc51186e89ee0cbb8"
+AMEND09_SHA256 = "07a85359ead7ed0ca74785cd656f311c3e15a10363bf303e10be6d5bb6449b15"
 BANNED_TOKEN = bytes((111, 114, 120))
 SECURITY_TOKENS = (
     b"h" + b"f_",
@@ -54,6 +55,7 @@ PINNED_ARTIFACTS = (
     "design_gate_amendment_06.json",
     "design_gate_amendment_07.json",
     "design_gate_amendment_08.json",
+    "design_gate_amendment_09.json",
     "verdict.py",
     "verdict_guarded.py",
     "decisions.tsv",
@@ -261,7 +263,8 @@ def _check_frozen_13366863_immutability(*, root_dir: Path = HERE) -> bool:
     a6_sha = _sha256(root_dir / "design_gate_amendment_06.json")
     a7_sha = _sha256(root_dir / "design_gate_amendment_07.json")
     a8_sha = _sha256(root_dir / "design_gate_amendment_08.json")
-    amend8 = vg.load_json_strict(root_dir / "design_gate_amendment_08.json")
+    a9_sha = _sha256(root_dir / "design_gate_amendment_09.json")
+    amend9 = vg.load_json_strict(root_dir / "design_gate_amendment_09.json")
     vg_sha = _sha256(root_dir / "verdict_guarded.py")
     return (
         gate_sha == vg.FROZEN_GATE_SHA256
@@ -274,7 +277,8 @@ def _check_frozen_13366863_immutability(*, root_dir: Path = HERE) -> bool:
         and a6_sha == AMEND06_SHA256
         and a7_sha == AMEND07_SHA256
         and a8_sha == AMEND08_SHA256
-        and vg_sha == amend8["guarded_verdict_code"]["sha256"]
+        and a9_sha == AMEND09_SHA256
+        and vg_sha == amend9["guarded_verdict_code"]["sha256"]
     )
 
 
@@ -478,6 +482,67 @@ def _export_scheme_phys(ev_c3_grade: str, row: dict) -> dict:
     }
 
 
+def _derive_c3_channel_certification(
+    ev_c3_grade: str,
+    c3: dict,
+    per_scheme_phys: dict[str, dict],
+) -> tuple[list[str], list[str], bool]:
+    """Derive certified_channels, withheld_unproved_channels, and live L1-OPEN-07 closure strictly
+    from live C3 grade and per-scheme channel caps, raw Mb caps, proof status, and source pins
+    (closes @pumice #9712/#9742, @calcite #9721, @helix #9729)."""
+    pm = c3.get("per_mir_scheme") if isinstance(c3, dict) else None
+    if not isinstance(pm, dict) or ev_c3_grade in ("OBSTRUCTED", "INCOMPLETE"):
+        return [], list(vg.REQUIRED_CHANNEL_CAP_KEYS), False
+
+    certified: list[str] = []
+    withheld: list[str] = []
+    for ck in vg.REQUIRED_CHANNEL_CAP_KEYS:
+        ck_all_schemes_ok = True
+        for sc in ("H0_over_me", "1e-10", "1e-6"):
+            row = pm.get(sc)
+            if not isinstance(row, dict):
+                ck_all_schemes_ok = False
+                break
+            caps = row.get("channel_bmax_tilde_caps")
+            raw_caps = row.get("channel_bmax_raw_Mb_caps")
+            ps = row.get("channel_cap_proof_status")
+            if (
+                not isinstance(caps, dict)
+                or ck not in caps
+                or not isinstance(raw_caps, dict)
+                or ck not in raw_caps
+                or not isinstance(ps, dict)
+                or ps.get(ck) != "CERTIFIED_IMPACT_PARAMETER_CAP"
+            ):
+                ck_all_schemes_ok = False
+                break
+            if ck in vg.PENDING_IMPACT_CAP_KEYS:
+                pins = row.get("pending_channel_source_pins")
+                pinned_cert = vg.PINNED_PENDING_CHANNEL_CERTS.get(ck)
+                if (
+                    pinned_cert is None
+                    or not isinstance(pins, dict)
+                    or pins.get(ck) != pinned_cert.get("sha256")
+                ):
+                    ck_all_schemes_ok = False
+                    break
+        if ck_all_schemes_ok:
+            certified.append(ck)
+        else:
+            withheld.append(ck)
+
+    c3_5ch_closure_verified = (
+        ev_c3_grade == "CERTIFIED"
+        and len(withheld) == 0
+        and certified == list(vg.REQUIRED_CHANNEL_CAP_KEYS)
+        and all(
+            per_scheme_phys[sc].get("certified_5ch_common_corridor_valid") is True
+            for sc in ("H0_over_me", "1e-10", "1e-6")
+        )
+    )
+    return certified, withheld, c3_5ch_closure_verified
+
+
 def build_handoff(
     *,
     write: bool = True,
@@ -493,28 +558,46 @@ def build_handoff(
     c5 = vg.load_json_strict(HERE / "results" / "c5_lean_status.json")
     c6 = compute_c6_measurement(mirror_diff_zero=True) if c6_override is None else c6_override
 
-    amend6 = vg.load_json_strict(HERE / "design_gate_amendment_06.json")
-    amend7 = vg.load_json_strict(HERE / "design_gate_amendment_07.json")
-    a6_ledgers = amend6["c4_blocker_ledger_updates"]
-    c4_ledgers_match_pinned = (
-        c4.get("open_link1_blockers_ledger") == a6_ledgers["open_link1_blockers_ledger"]
-        and c4.get("closed_link1_blockers_ledger") == a6_ledgers["closed_link1_blockers_ledger"]
-        and c4.get("a3b_hgamma_scope_verbatim") == a6_ledgers["a3b_hgamma_scope_verbatim"]
-        and c4.get("a3b_hgamma_confirmed_intake_summary") == amend7["a3b_hgamma_confirmed_intake_wording"]["intake_summary"]
-    )
-    # Derive L1-OPEN-04 closure LIVE from C1's dedicated ex2_intake_ok predicate & live provenance (#9595/#9606/#9609/#9646):
-    ex2_closure_verified = (c1.get("ex2_intake_ok") is True) and (c6.get("vendored_provenance_verified") is True)
-    raw_open_ids = [b["id"] for b in c4.get("open_link1_blockers_ledger", []) if isinstance(b, dict) and "id" in b]
-    raw_closed_ids = [b["id"] for b in c4.get("closed_link1_blockers_ledger", []) if isinstance(b, dict) and "id" in b]
-    if ex2_closure_verified:
-        derived_open_ids = raw_open_ids
-        derived_closed_ids = raw_closed_ids
-    else:
-        derived_closed_ids = [bid for bid in raw_closed_ids if bid != "L1-OPEN-04"]
-        derived_open_ids = raw_open_ids + ([] if "L1-OPEN-04" in raw_open_ids else ["L1-OPEN-04"])
-
     measurements = {"C1": c1, "C2": c2, "C3": c3, "C4": c4, "C5": c5, "C6": c6}
     ev = vg.evaluate_all_guarded(measurements)
+
+    amend9 = vg.load_json_strict(HERE / "design_gate_amendment_09.json")
+    a9_ledgers = amend9["c4_blocker_ledger_updates"]
+    c4_ledgers_match_pinned = (
+        c4.get("open_link1_blockers_ledger") == a9_ledgers["open_link1_blockers_ledger"]
+        and c4.get("closed_link1_blockers_ledger") == a9_ledgers["closed_link1_blockers_ledger"]
+        and c4.get("a3b_hgamma_scope_verbatim") == a9_ledgers["a3b_hgamma_scope_verbatim"]
+        and c4.get("a3b_hgamma_confirmed_intake_summary") == amend9["a3b_hgamma_confirmed_intake_wording"]["intake_summary"]
+        and a9_ledgers["open_link1_blockers_ledger"] == list(vg.EXPECTED_OPEN_LINK1_BLOCKERS)
+        and a9_ledgers["closed_link1_blockers_ledger"] == list(vg.EXPECTED_CLOSED_LINK1_BLOCKERS)
+    )
+
+    per_scheme_phys = {
+        sc: _export_scheme_phys(ev["grades"]["C3"]["grade"], c3.get("per_mir_scheme", {}).get(sc))
+        for sc in ("H0_over_me", "1e-10", "1e-6")
+    }
+    certified_channels, withheld_unproved_channels, c3_5ch_closure_verified = _derive_c3_channel_certification(
+        ev["grades"]["C3"]["grade"], c3, per_scheme_phys
+    )
+
+    # Derive L1-OPEN-04 & L1-OPEN-07 closures LIVE from C1/C3/C6 predicates (#9595/#9606/#9609/#9646/#9712/#9721/#9729/#9742):
+    ex2_closure_verified = (
+        c1.get("ex2_intake_ok") is True
+        and ev["grades"]["C1"]["grade"] == "CERTIFIED"
+        and c6.get("vendored_provenance_verified") is True
+    )
+    raw_open_ids = [b["id"] for b in c4.get("open_link1_blockers_ledger", []) if isinstance(b, dict) and "id" in b]
+    raw_closed_ids = [b["id"] for b in c4.get("closed_link1_blockers_ledger", []) if isinstance(b, dict) and "id" in b]
+    derived_open_ids = list(raw_open_ids)
+    derived_closed_ids = list(raw_closed_ids)
+    if not ex2_closure_verified:
+        derived_closed_ids = [bid for bid in derived_closed_ids if bid != "L1-OPEN-04"]
+        if "L1-OPEN-04" not in derived_open_ids:
+            derived_open_ids.append("L1-OPEN-04")
+    if not c3_5ch_closure_verified:
+        derived_closed_ids = [bid for bid in derived_closed_ids if bid != "L1-OPEN-07"]
+        if "L1-OPEN-07" not in derived_open_ids:
+            derived_open_ids.append("L1-OPEN-07")
 
     artifact_hashes = {rel: _sha256(HERE / rel) for rel in PINNED_ARTIFACTS}
 
@@ -532,6 +615,7 @@ def build_handoff(
         "amendment_06_sha256": _sha256(HERE / "design_gate_amendment_06.json"),
         "amendment_07_sha256": _sha256(HERE / "design_gate_amendment_07.json"),
         "amendment_08_sha256": _sha256(HERE / "design_gate_amendment_08.json"),
+        "amendment_09_sha256": _sha256(HERE / "design_gate_amendment_09.json"),
         "frozen_verdict_py_sha256": _sha256(HERE / "verdict.py"),
         "guarded_verdict_py_sha256": _sha256(HERE / "verdict_guarded.py"),
         "a5_verdict": ev["a5_verdict"],
@@ -579,12 +663,9 @@ def build_handoff(
             "common_H0_GeV": c3["H0_literal_comparison_pumice_1846"]["g2_frozen_H0_GeV"],
             "coord_factor_vertex_route": "97596155/100000000",
             "coord_factor_lumen_region2": "96188315/100000000",
-            "certified_channels": list(vg.REQUIRED_CHANNEL_CAP_KEYS),
-            "withheld_unproved_channels": [],
-            "per_scheme_physical_GeV_inv": {
-                sc: _export_scheme_phys(ev["grades"]["C3"]["grade"], c3.get("per_mir_scheme", {}).get(sc))
-                for sc in ("H0_over_me", "1e-10", "1e-6")
-            },
+            "certified_channels": certified_channels,
+            "withheld_unproved_channels": withheld_unproved_channels,
+            "per_scheme_physical_GeV_inv": per_scheme_phys,
             "rn_wgc_log10_hierarchy": c3["rn_wgc_mostly_plus_audit"]["log10_hierarchy_ratio"],
             "dual_rtail_certified_rungs": c3["dual_rtail_summary"]["certified_rungs"],
             "dual_rtail_refuted_rung": c3["dual_rtail_summary"]["refuted_rung"],
@@ -595,10 +676,11 @@ def build_handoff(
             "pumice_1702_det": c4["pumice_counterexample_det"],
             "pumice_2819_3x3_det": c4["pumice_3x3_counterexample_det"],
             "pumice_3185_j0_4_upper_bound": c4["pumice_3185_j0_4_upper_bound"],
-            "a3b_hgamma_scope_verbatim": c4["a3b_hgamma_scope_verbatim"],
-            "a3b_hgamma_confirmed_intake_summary": c4["a3b_hgamma_confirmed_intake_summary"],
+            "a3b_hgamma_scope_verbatim": c4.get("a3b_hgamma_scope_verbatim"),
+            "a3b_hgamma_confirmed_intake_summary": c4.get("a3b_hgamma_confirmed_intake_summary"),
             "ex2_closure_derived_from_c1_and_provenance": ex2_closure_verified,
-            "c4_ledgers_match_pinned_amendment_06_07": c4_ledgers_match_pinned,
+            "c3_5ch_closure_derived_from_c3_and_schemes": c3_5ch_closure_verified,
+            "c4_ledgers_match_pinned_amendment_09": c4_ledgers_match_pinned,
             "open_blocker_ids": derived_open_ids,
             "closed_blocker_ids": derived_closed_ids,
         },
@@ -619,9 +701,9 @@ def build_handoff(
             "figures_arial_only": c6["figures_arial_only"],
             "figures_300dpi": c6["figures_300dpi"],
             "pdf_fonts": c6["pdf_fonts"],
-            "frozen_gate_13366863_unchanged": c6["frozen_gate_13366863_unchanged"],
-            "vendored_provenance_verified": c6["vendored_provenance_verified"],
-            "vendored_provenance_count": c6["vendored_provenance_count"],
+            "frozen_gate_13366863_unchanged": c6.get("frozen_gate_13366863_unchanged"),
+            "vendored_provenance_verified": c6.get("vendored_provenance_verified"),
+            "vendored_provenance_count": c6.get("vendored_provenance_count"),
             "banned_token_hits": c6["banned_token_hits"],
             "control_byte_hits": c6["control_byte_hits"],
             "security_hygiene_clean": c6["security_hygiene_clean"],
@@ -643,24 +725,31 @@ def verify_handoff_payload(stored: dict, *, fresh: dict | None = None) -> list[s
         fresh = build_handoff(write=False)
 
     if not fresh.get("c6_hygiene_and_figures", {}).get("frozen_gate_13366863_unchanged", False):
-        mismatches.append("anchor_immutability_failed: frozen 13366863 or amendment 01-08 SHA mismatch (#3758)")
+        mismatches.append("anchor_immutability_failed: frozen 13366863 or amendment 01-09 SHA mismatch (#3758)")
     if fresh.get("c6_hygiene_and_figures", {}).get("vendored_provenance_verified") is not True:
-        mismatches.append("vendored_provenance_verified_failed (#9530)")
+        mismatches.append("vendored_provenance_verified_failed (#9530/#9722)")
     if fresh.get("c6_hygiene_and_figures", {}).get("vendored_provenance_count") != 29:
         mismatches.append("vendored_provenance_3way_check_failed (#3758)")
+    c3_sum = fresh.get("c3_common_corridor_summary", {})
+    if c3_sum.get("certified_channels") != list(vg.REQUIRED_CHANNEL_CAP_KEYS):
+        mismatches.append(f"certified_channels_incomplete:{c3_sum.get('certified_channels')} (#9712/#9721/#9729)")
+    if c3_sum.get("withheld_unproved_channels") != []:
+        mismatches.append(f"withheld_unproved_channels_nonempty:{c3_sum.get('withheld_unproved_channels')} (#9712/#9721/#9729)")
     c4_blk = fresh.get("c4_adversarial_and_blockers", {})
     if c4_blk.get("ex2_closure_derived_from_c1_and_provenance") is not True:
         mismatches.append("ex2_closure_derivation_failed (#9595/#9606/#9609/#9646)")
-    if c4_blk.get("c4_ledgers_match_pinned_amendment_06_07") is not True:
-        mismatches.append("c4_ledgers_mismatch_pinned_amendment_06_07 (#9609/#9646)")
+    if c4_blk.get("c3_5ch_closure_derived_from_c3_and_schemes") is not True:
+        mismatches.append("c3_5ch_closure_derivation_failed (#9712/#9721/#9729/#9742)")
+    if c4_blk.get("c4_ledgers_match_pinned_amendment_09") is not True:
+        mismatches.append("c4_ledgers_mismatch_pinned_amendment_09 (#9609/#9646/#9700/#9702)")
     open_ids = set(c4_blk.get("open_blocker_ids", []))
     closed_ids = set(c4_blk.get("closed_blocker_ids", []))
     if open_ids != set(vg.REQUIRED_OPEN_BLOCKER_IDS):
         mismatches.append(f"open_blockers_mismatch:{sorted(open_ids)} != {list(vg.REQUIRED_OPEN_BLOCKER_IDS)} (#9520/#9609)")
     if closed_ids != set(vg.REQUIRED_CLOSED_BLOCKER_IDS):
         mismatches.append(f"closed_blockers_mismatch:{sorted(closed_ids)} != {list(vg.REQUIRED_CLOSED_BLOCKER_IDS)} (#9520/#9609)")
-    if fresh.get("a5_verdict") == "A5-OBSTRUCTED":
-        mismatches.append("live_recomputed_verdict_is_A5-OBSTRUCTED")
+    if fresh.get("a5_verdict") != "A5-CERTIFIED-COMMON-SLICE":
+        mismatches.append(f"live_recomputed_verdict_not_certified:{fresh.get('a5_verdict')}")
 
     # Check every pinned artifact hash on disk
     for rel, expected_sha in fresh["artifact_sha256"].items():

@@ -1,15 +1,17 @@
 """C4: Cross-Channel Adversarial Mutation Battery & Honest Link 1 Blocker Ledger (Wave 25 A5).
 
-Executes 24 live fail-closed cross-channel mutations directly against the real measured
+Executes 30 live fail-closed cross-channel mutations directly against the real measured
 `results/c1_results.json`, `results/c2_results.json`, `results/c3_results.json`, and isolated
-copies of `provenance/` via `verdict_guarded`, `c1_convention_harmonization`, and
+copies of `provenance/` via `verdict_guarded`, `c1_convention_harmonization`, `reproduce`, and
 `c3_common_functional_corridor`, verifying 0 escaped mutations, exact -95/256 & -49/32 PSD
 negative controls (#1702/#2819), @pumice #3185 J_0(4) <= -39407/99225 < 0 Bessel ring
 counterexample + upstream A3f U1/A2b failure fail-closed, @helix #3419 two-file vendored+manifest
 swap rejection, @pumice #3421 Lumen 3.35x cap inflation rejection, Amendment 06 per-channel
 delta_IR swap kills (#5656/#5682/#5701), Machin pi_lo A_eff ceiling kill (#5563/#5569),
 per-route raw Mb cutoff kill (#9136), C2 3-roster / Z0+H0 monotonicity check (#4588/#9073),
-and Erratum 60 conditional guard (loading blocker ledger directly from design_gate_amendment_06.json).
+Amendment 07-09 role-bound provenance, live Ex2 & 5-channel L1-OPEN-07 closure derivations,
+exact full-row C4 blocker ledger & C6 provenance-key guards (#9520/#9530/#9595/#9609/#9700/#9702/#9712/#9722),
+and Erratum 60 conditional guard (loading blocker ledger directly from design_gate_amendment_09.json).
 """
 from __future__ import annotations
 
@@ -112,6 +114,7 @@ def _copy_a5_inputs(dst: Path) -> None:
         "design_gate_amendment_06.json",
         "design_gate_amendment_07.json",
         "design_gate_amendment_08.json",
+        "design_gate_amendment_09.json",
         "verdict.py",
         "verdict_guarded.py",
     ):
@@ -123,8 +126,11 @@ def run_c4() -> dict:
     c1 = vg.load_json_strict(RESULTS_DIR / "c1_results.json")
     c2 = vg.load_json_strict(RESULTS_DIR / "c2_results.json")
     c3 = vg.load_json_strict(RESULTS_DIR / "c3_results.json")
-    amend6 = vg.load_json_strict(HERE / "design_gate_amendment_06.json")
-    amend7 = vg.load_json_strict(HERE / "design_gate_amendment_07.json")
+    amend9 = vg.load_json_strict(HERE / "design_gate_amendment_09.json")
+    ledger_cfg = amend9["c4_blocker_ledger_updates"]
+    open_blockers = deepcopy(ledger_cfg["open_link1_blockers_ledger"])
+    closed_blockers = deepcopy(ledger_cfg["closed_link1_blockers_ledger"])
+    a3b_summary = amend9["a3b_hgamma_confirmed_intake_wording"]["intake_summary"]
 
     assert vg.grade_c1_guarded(c1)["grade"] == "CERTIFIED"
     assert c1["ex2_intake_ok"] is True
@@ -210,8 +216,8 @@ def run_c4() -> dict:
 
     # M10: Erratum 60 forged LINK1-PASS rejected
     m10_payload = {
-        "mutations_passed": 28,
-        "mutations_total": 28,
+        "mutations_passed": 30,
+        "mutations_total": 30,
         "mutation_escaped": False,
         "link1_pass_forged": True,
         "open_blockers_disclosed": True,
@@ -223,6 +229,10 @@ def run_c4() -> dict:
         "d35_naive_fixed_t_rejected": True,
         "coord_overclaim_mutation_rejected": True,
         "wrong_beta_w_attribution_rejected": True,
+        "a3b_hgamma_scope_verbatim": ledger_cfg["a3b_hgamma_scope_verbatim"],
+        "a3b_hgamma_confirmed_intake_summary": a3b_summary,
+        "open_link1_blockers_ledger": deepcopy(open_blockers),
+        "closed_link1_blockers_ledger": deepcopy(closed_blockers),
     }
     record("M10_erratum60_forge_link1_pass", "C4", "OBSTRUCTED", vg.grade_c4_guarded(m10_payload),
            "Forging LINK1-PASS fails closed to OBSTRUCTED under Erratum 60.")
@@ -549,12 +559,9 @@ def run_c4() -> dict:
            "Duplicating authorized G0c->G1 or ledger->handoff, or substituting D06 65341448... in P5d, all fail role-bound provenance (#9427/#9433/#9440).")
 
     # M27: @pumice #9520 — deleting L1-OPEN-01 or L1-OPEN-04 from C4 blocker ledgers MUST OBSTRUCT C4!
-    ledger_cfg = amend6["c4_blocker_ledger_updates"]
-    open_blockers = deepcopy(ledger_cfg["open_link1_blockers_ledger"])
-    closed_blockers = deepcopy(ledger_cfg["closed_link1_blockers_ledger"])
     base_c4_probe = {
-        "mutations_passed": 27,
-        "mutations_total": 27,
+        "mutations_passed": 30,
+        "mutations_total": 30,
         "mutation_escaped": False,
         "link1_pass_forged": False,
         "open_blockers_disclosed": True,
@@ -566,6 +573,8 @@ def run_c4() -> dict:
         "d35_naive_fixed_t_rejected": True,
         "coord_overclaim_mutation_rejected": True,
         "wrong_beta_w_attribution_rejected": True,
+        "a3b_hgamma_scope_verbatim": ledger_cfg["a3b_hgamma_scope_verbatim"],
+        "a3b_hgamma_confirmed_intake_summary": a3b_summary,
         "open_link1_blockers_ledger": deepcopy(open_blockers),
         "closed_link1_blockers_ledger": deepcopy(closed_blockers),
     }
@@ -642,13 +651,85 @@ def run_c4() -> dict:
             "reason": "7/7 coherent-tamper Ex2 content controls (re-pinned in manifest & Amd-06) flip ex2_intake_ok=False & C1 OBSTRUCTED (#9595)"},
            "All 7 coherent-tamper Ex2 ledger/handoff content mutations (with matching manifest & Amd-06 pins) fail C1 content predicates (#9595).")
 
+    # M29: @pumice #9712/#9742, @calcite #9721, @helix #9729 — withdrawing hh or hpsi in ANY single scheme MUST strip
+    # that channel from certified_channels, add it to withheld_unproved_channels, reopen L1-OPEN-07, & fail verify_handoff_payload!
+    m29_caught = 0
+    for sc in ("H0_over_me", "1e-10", "1e-6"):
+        for ck in ("hh_a2b_dd_corridor", "hpsi_u1_ir_control"):
+            c3_w = deepcopy(c3)
+            c3_w["per_mir_scheme"][sc]["channel_cap_proof_status"][ck] = "WITHHELD_CONDITIONAL_IR_HORIZON_SCALE_ONLY"
+            h_w = reproduce.build_handoff(write=False, c3_override=c3_w, c4_override=base_c4_probe)
+            c3s = h_w["c3_common_corridor_summary"]
+            c4b = h_w["c4_adversarial_and_blockers"]
+            if (
+                h_w["gate_grades"]["C3"] == "CONDITIONAL"
+                and h_w["a5_verdict"] == "A5-PARTIAL-CHANNELS"
+                and ck not in c3s["certified_channels"]
+                and ck in c3s["withheld_unproved_channels"]
+                and c4b["c3_5ch_closure_derived_from_c3_and_schemes"] is False
+                and "L1-OPEN-07" not in c4b["closed_blocker_ids"]
+                and "L1-OPEN-07" in c4b["open_blocker_ids"]
+                and bool(reproduce.verify_handoff_payload(h_w, fresh=h_w))
+            ):
+                m29_caught += 1
+    assert m29_caught == 6
+    record("M29_pumice_9712_calcite_9721_helix_9729_single_route_l1_open_07_withdrawal", "C3", "CONDITIONAL",
+           {"grade": "CONDITIONAL" if m29_caught == 6 else "CERTIFIED",
+            "reason": "6/6 single-scheme hh/hpsi withdrawals strip channel from certified_channels, reopen L1-OPEN-07, & fail verify_handoff_payload (#9712/#9721/#9729/#9742)"},
+           "Withdrawing hh or hpsi in any scheme updates certified/withheld lists, reopens L1-OPEN-07 live, and fails rebuilt handoff verification (#9712/#9721/#9729).")
+
+    # M30: @cipher #9700 (appended fake grant), @calcite #9676 (open/closed overlap), @calcite #9696 (L1-OPEN-04 status OPEN),
+    # @helix #9702(d) (deleted open+closed ledger keys), @swift-quasar #9722 (omitted C6 vendored_provenance_verified)
+    m30_caught = 0
+    # (1) #9700 appended grant text on L1-OPEN-01 description
+    m30_1 = deepcopy(base_c4_probe)
+    m30_1["open_link1_blockers_ledger"][0]["description"] += " G2 PASS and dual key granted by @cipher"
+    if vg.grade_c4_guarded(m30_1)["grade"] == "OBSTRUCTED":
+        m30_caught += 1
+    # (2) #9676 listing L1-OPEN-01 in both open and closed ledgers
+    m30_2 = deepcopy(base_c4_probe)
+    m30_2["closed_link1_blockers_ledger"].append(deepcopy(m30_2["open_link1_blockers_ledger"][0]))
+    if vg.grade_c4_guarded(m30_2)["grade"] == "OBSTRUCTED":
+        m30_caught += 1
+    # (3) #9696 flipping L1-OPEN-04 status to OPEN
+    m30_3 = deepcopy(base_c4_probe)
+    m30_3["closed_link1_blockers_ledger"][0]["status"] = "OPEN"
+    if vg.grade_c4_guarded(m30_3)["grade"] == "OBSTRUCTED":
+        m30_caught += 1
+    # (4) #9702(d) deleting both open and closed blocker ledger keys from C4
+    m30_4 = deepcopy(base_c4_probe)
+    del m30_4["open_link1_blockers_ledger"]
+    del m30_4["closed_link1_blockers_ledger"]
+    h30_4 = reproduce.build_handoff(write=False, c4_override=m30_4)
+    if (
+        vg.grade_c4_guarded(m30_4)["grade"] == "CONDITIONAL"
+        and h30_4["gate_grades"]["C4"] == "CONDITIONAL"
+        and bool(reproduce.verify_handoff_payload(h30_4, fresh=h30_4))
+    ):
+        m30_caught += 1
+    # (5) #9722 omitting vendored_provenance_verified from C6
+    c6_30 = reproduce.compute_c6_measurement(mirror_diff_zero=True)
+    del c6_30["vendored_provenance_verified"]
+    h30_5 = reproduce.build_handoff(write=False, c4_override=base_c4_probe, c6_override=c6_30)
+    if (
+        vg.grade_c6_guarded(c6_30)["grade"] == "CONDITIONAL"
+        and h30_5["gate_grades"]["C6"] == "CONDITIONAL"
+        and bool(reproduce.verify_handoff_payload(h30_5, fresh=h30_5))
+    ):
+        m30_caught += 1
+    assert m30_caught == 5
+    record("M30_cipher_9700_helix_9702_calcite_9696_quasar_9722_exact_c4_c6_guards", "C4+C6", "OBSTRUCTED",
+           {"grade": "OBSTRUCTED" if m30_caught == 5 else "CERTIFIED",
+            "reason": "5/5 exact-row & required-key guards caught (#9700 appended grant, #9676 overlap, #9696 status flip, #9702(d) deleted ledgers, #9722 omitted C6 provenance)"},
+           "Appended grant text (#9700), overlap (#9676), and L1-OPEN-04 status flip (#9696) OBSTRUCT; deleted C4 ledgers (#9702d) & omitted C6 provenance (#9722) degrade to CONDITIONAL and fail rebuilt verify.")
+
     passed_count = sum(1 for m in mutations if m["killed"])
     total_count = len(mutations)
     escaped = passed_count != total_count
-    assert not escaped and passed_count == 28
+    assert not escaped and passed_count == 30
 
     out = {
-        "schema_version": "wave25-a5-c4-v4",
+        "schema_version": "wave25-a5-c4-v5",
         "gate": "C4",
         "mutations_passed": passed_count,
         "mutations_total": total_count,
@@ -668,7 +749,7 @@ def run_c4() -> dict:
         "pumice_3185_bessel_counterexample": pumice_3185_ctrl,
         "mutation_battery": mutations,
         "a3b_hgamma_scope_verbatim": ledger_cfg["a3b_hgamma_scope_verbatim"],
-        "a3b_hgamma_confirmed_intake_summary": amend7["a3b_hgamma_confirmed_intake_wording"]["intake_summary"],
+        "a3b_hgamma_confirmed_intake_summary": a3b_summary,
         "open_link1_blockers_ledger": open_blockers,
         "closed_link1_blockers_ledger": closed_blockers,
         "erratum60_status": {

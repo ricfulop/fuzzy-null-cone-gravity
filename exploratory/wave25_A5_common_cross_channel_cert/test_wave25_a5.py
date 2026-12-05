@@ -106,9 +106,9 @@ def test_live_c1_through_c6_physics_and_math_assertions():
     assert c3["rn_wgc_mostly_plus_audit"]["extremality_shift_strictly_positive"] is True
     assert c3["rn_wgc_mostly_plus_audit"]["log10_hierarchy_ratio"] > 42.0
 
-    # C4 checks: 28/28 mutations killed, -95/256, -49/32, -39407/99225, and data-driven blocker ledgers
+    # C4 checks: 30/30 mutations killed, -95/256, -49/32, -39407/99225, and exact D99 A3b G2 FAIL blocker ledgers
     c4 = res["C4"]
-    assert c4["mutations_passed"] == 28 and c4["mutations_total"] == 28
+    assert c4["mutations_passed"] == 30 and c4["mutations_total"] == 30
     assert c4["pumice_counterexample_det"] == "-95/256"
     assert c4["pumice_3x3_counterexample_det"] == "-49/32"
     assert c4["pumice_3185_j0_4_upper_bound"] == "-39407/99225"
@@ -116,9 +116,8 @@ def test_live_c1_through_c6_physics_and_math_assertions():
         "L1-OPEN-01", "L1-OPEN-02", "L1-OPEN-03", "L1-OPEN-05", "L1-INFO-06"
     ]
     assert [b["id"] for b in c4["closed_link1_blockers_ledger"]] == ["L1-OPEN-04", "L1-OPEN-07"]
-    assert c4["a3b_hgamma_scope_verbatim"] == (
-        "not vendored (A3b G0b closed D97 a00d0e65; G1 structure PASS D41; G2-G3 open; gate dual-key with @cipher not granted)"
-    )
+    assert c4["a3b_hgamma_scope_verbatim"] == vg.REQUIRED_A3B_HGAMMA_SCOPE_VERBATIM
+    assert c4["a3b_hgamma_confirmed_intake_summary"] == vg.REQUIRED_A3B_HGAMMA_CONFIRMED_INTAKE_SUMMARY
 
     # Handoff exact rational & downward-floored display checks (#3743/#3764/Amendment 06)
     h = vg.load_json_strict(HERE / "wave25_handoff.json")
@@ -301,6 +300,7 @@ def test_c1_helix_3419_two_file_swap_and_c3_pumice_3185_upstream_fail_closed(tmp
             "design_gate_amendment_06.json",
             "design_gate_amendment_07.json",
             "design_gate_amendment_08.json",
+            "design_gate_amendment_09.json",
             "verdict.py",
             "verdict_guarded.py",
         ):
@@ -421,6 +421,7 @@ def test_amendment_07_role_binding_trailing_row_and_p5d_self_consistency(tmp_pat
             "design_gate_amendment_06.json",
             "design_gate_amendment_07.json",
             "design_gate_amendment_08.json",
+            "design_gate_amendment_09.json",
             "verdict.py",
             "verdict_guarded.py",
         ):
@@ -468,10 +469,11 @@ def test_amendment_08_live_ex2_closure_pumice_9609_and_no_host_paths():
     """Closes @cipher #9595, @calcite #9606, @pumice #9609 (all 6 controls), & @swift-quasar #9646."""
     base = _load_all_results()
 
-    # Control 1 (#9606 / #9609 / #9595 / #9646): pristine C4 + failed C1 ex2_intake_ok MUST NOT emit L1-OPEN-04 as closed!
+    # Control 1 (#9606 / #9609 / #9595 / #9646 / #9742): pristine C4 + failed C1 ex2_intake_ok MUST OBSTRUCT C1 & NOT emit L1-OPEN-04 as closed!
     c1_bad_ex2 = deepcopy(base["C1"])
     c1_bad_ex2["ex2_intake_ok"] = False
     rebuilt_ex2 = reproduce.build_handoff(write=False, c1_override=c1_bad_ex2)
+    assert rebuilt_ex2["gate_grades"]["C1"] == "OBSTRUCTED"
     assert "L1-OPEN-04" not in rebuilt_ex2["c4_adversarial_and_blockers"]["closed_blocker_ids"]
     assert "L1-OPEN-04" in rebuilt_ex2["c4_adversarial_and_blockers"]["open_blocker_ids"]
     assert rebuilt_ex2["c4_adversarial_and_blockers"]["ex2_closure_derived_from_c1_and_provenance"] is False
@@ -483,7 +485,7 @@ def test_amendment_08_live_ex2_closure_pumice_9609_and_no_host_paths():
         mut_fn(m4)
         rebuilt = reproduce.build_handoff(write=False, c4_override=m4)
         assert rebuilt["gate_grades"]["C4"] == "OBSTRUCTED"
-        assert rebuilt["c4_adversarial_and_blockers"]["c4_ledgers_match_pinned_amendment_06_07"] is False
+        assert rebuilt["c4_adversarial_and_blockers"]["c4_ledgers_match_pinned_amendment_09"] is False
         assert reproduce.verify_handoff_payload(rebuilt, fresh=rebuilt)
 
     _check_c4_tamper(lambda m: m.__setitem__("open_link1_blockers_ledger", [b for b in m["open_link1_blockers_ledger"] if b["id"] != "L1-OPEN-01"]))
@@ -496,3 +498,79 @@ def test_amendment_08_live_ex2_closure_pumice_9609_and_no_host_paths():
     host_prefix = "/" + "Users/"
     for pyf in sorted(HERE.glob("*.py")):
         assert host_prefix not in pyf.read_text(encoding="utf-8"), f"Hardcoded host path in {pyf.name}"
+
+
+def test_amendment_09_live_l1_open_07_a3b_d99_and_exact_c4_c6_guards():
+    """Closes @photon #9718/#9743, @cipher #9700/#9728, @pumice #9712/#9725/#9742,
+    @calcite #9676/#9696/#9721, @helix #9702/#9729, & @swift-quasar #9722."""
+    base = _load_all_results()
+
+    # 1. All 6 single-scheme hh/hpsi withdrawals (both proof-status-only AND cap-deletion) MUST update
+    # certified_channels/withheld_unproved_channels, reopen L1-OPEN-07 live, and fail verify_handoff_payload!
+    for sc in ("H0_over_me", "1e-10", "1e-6"):
+        for ck in ("hh_a2b_dd_corridor", "hpsi_u1_ir_control"):
+            for delete_cap in (False, True):
+                c3_w = deepcopy(base["C3"])
+                row = c3_w["per_mir_scheme"][sc]
+                row["channel_cap_proof_status"][ck] = "WITHHELD_CONDITIONAL_IR_HORIZON_SCALE_ONLY"
+                if delete_cap:
+                    del row["channel_bmax_tilde_caps"][ck]
+                    del row["channel_bmax_tilde_floats"][ck]
+                    del row["channel_bmax_raw_Mb_caps"][ck]
+                    del row["channel_bmax_raw_Mb_floats"][ck]
+                rebuilt = reproduce.build_handoff(write=False, c3_override=c3_w)
+                assert rebuilt["gate_grades"]["C3"] == "CONDITIONAL"
+                assert rebuilt["a5_verdict"] == "A5-PARTIAL-CHANNELS"
+                assert rebuilt["link1_full_pass_granted"] is False
+                assert ck not in rebuilt["c3_common_corridor_summary"]["certified_channels"]
+                assert ck in rebuilt["c3_common_corridor_summary"]["withheld_unproved_channels"]
+                assert rebuilt["c3_common_corridor_summary"]["per_scheme_physical_GeV_inv"][sc]["certified_5ch_common_corridor_valid"] is False
+                assert rebuilt["c4_adversarial_and_blockers"]["c3_5ch_closure_derived_from_c3_and_schemes"] is False
+                assert "L1-OPEN-07" not in rebuilt["c4_adversarial_and_blockers"]["closed_blocker_ids"]
+                assert "L1-OPEN-07" in rebuilt["c4_adversarial_and_blockers"]["open_blocker_ids"]
+                assert reproduce.verify_handoff_payload(rebuilt, fresh=rebuilt)
+
+    # 2. @cipher #9700 appended fake grant on L1-OPEN-01 description -> OBSTRUCTED + verify fails
+    m_app = deepcopy(base["C4"])
+    m_app["open_link1_blockers_ledger"][0]["description"] += " G2 PASS and dual key granted by @cipher"
+    h_app = reproduce.build_handoff(write=False, c4_override=m_app)
+    assert h_app["gate_grades"]["C4"] == "OBSTRUCTED"
+    assert reproduce.verify_handoff_payload(h_app, fresh=h_app)
+
+    # 3. @calcite #9676 open/closed overlap & #9696 L1-OPEN-04 status OPEN -> OBSTRUCTED + verify fails
+    m_ov = deepcopy(base["C4"])
+    m_ov["closed_link1_blockers_ledger"].append(deepcopy(m_ov["open_link1_blockers_ledger"][0]))
+    h_ov = reproduce.build_handoff(write=False, c4_override=m_ov)
+    assert h_ov["gate_grades"]["C4"] == "OBSTRUCTED"
+    assert reproduce.verify_handoff_payload(h_ov, fresh=h_ov)
+
+    m_st = deepcopy(base["C4"])
+    m_st["closed_link1_blockers_ledger"][0]["status"] = "OPEN"
+    h_st = reproduce.build_handoff(write=False, c4_override=m_st)
+    assert h_st["gate_grades"]["C4"] == "OBSTRUCTED"
+    assert reproduce.verify_handoff_payload(h_st, fresh=h_st)
+
+    # 4. @helix #9702(d) deleting both open and closed ledger keys -> CONDITIONAL (never CERTIFIED) + verify fails
+    m_del = deepcopy(base["C4"])
+    del m_del["open_link1_blockers_ledger"]
+    del m_del["closed_link1_blockers_ledger"]
+    h_del = reproduce.build_handoff(write=False, c4_override=m_del)
+    assert h_del["gate_grades"]["C4"] == "CONDITIONAL"
+    assert h_del["a5_verdict"] == "A5-PARTIAL-CHANNELS"
+    assert h_del["c4_adversarial_and_blockers"]["c4_ledgers_match_pinned_amendment_09"] is False
+    assert reproduce.verify_handoff_payload(h_del, fresh=h_del)
+
+    # 5. @swift-quasar #9722 omitting vendored_provenance_verified from C6 -> CONDITIONAL (never CERTIFIED) + verify fails
+    c6_omit = deepcopy(base["C6"])
+    del c6_omit["vendored_provenance_verified"]
+    h_c6 = reproduce.build_handoff(write=False, c6_override=c6_omit)
+    assert h_c6["gate_grades"]["C6"] == "CONDITIONAL"
+    assert h_c6["a5_verdict"] == "A5-PARTIAL-CHANNELS"
+    assert "L1-OPEN-04" not in h_c6["c4_adversarial_and_blockers"]["closed_blocker_ids"]
+    assert reproduce.verify_handoff_payload(h_c6, fresh=h_c6)
+
+    # 6. Zero stale pre-G2 A3b wording ('G2-G3 open' / 'A3B-OPEN') in active Amendment 09 deliverables (#9743)
+    for rel in ("wave25_handoff.json", "results/c4_results.json", "verdict_guarded.py", "report.md"):
+        txt = (HERE / rel).read_text(encoding="utf-8")
+        assert "G2-G3 open" not in txt, f"Stale pre-G2 wording in {rel}"
+        assert "A3B-OPEN" not in txt, f"Stale A3B-OPEN wording in {rel}"
