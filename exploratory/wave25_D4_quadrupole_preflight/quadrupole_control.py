@@ -81,6 +81,8 @@ def validate_gate(gate: dict) -> None:
         or "equal positive counts" not in phase_guard
         or "n_invalid==0" not in phase_guard
         or "pooled check" not in phase_guard
+        or "D4 validator pins this consumption requirement" not in phase_guard
+        or "row-level enforcement belongs to the D3 checkpoint consumer" not in phase_guard
     ):
         raise ValueError("D3 D4/D5 block-validity gate changed")
     if "Tr(exp(i p X_3) {X_a,X_b})/(2N)" not in momentum["operator_W"]:
