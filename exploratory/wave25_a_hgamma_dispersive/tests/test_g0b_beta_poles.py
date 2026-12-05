@@ -285,6 +285,43 @@ def test_photon_pole_record_dps40_after_d77():
     assert old["beta_linear_rel"] == d["beta_linear_rel"] and old["c2_imag"] == d["c2_imag"].lstrip("-")
 
 
+PHOTON_DPS60_SHA256 = {11: "2be70c85f74e235d9cd77250d584d92aae4614d5bbb4839d9484ab190292d416",  # D95
+                       17: "9d5c3b5bb83bbd83b36ab6e74fb6465828b2288980efa2ffdffc3fa391cb8cb3",  # D95
+                       23: "aae562e61017b731d9c52d8b5e8b1237b2493772ade2bd3bd4d7dda59930ab21"}  # D95
+
+
+def test_photon_pole_records_dps60():
+    """D95: elastic s12 photon pole at 60 digits per seed, bound to the D73 dps-40 graviton record (independent pin)
+    and regraded here from the printed fields. Refs (k+1)%4 put two linear photon denominators at z0 (@argon #5066,
+    @helix #5083), about 8 digits at r = 1e-4, so the residuals sit near 1e-55, far inside 1e-20."""
+    import hashlib
+    for seed, sha in PHOTON_DPS60_SHA256.items():
+        name = "a3b_g0b_beta_photon_pole_dps60.json" if seed == 11 else f"a3b_g0b_beta_photon_pole_dps60_seed{seed}.json"
+        with open(os.path.join(HERE, "results", name), "rb") as f:
+            raw = f.read()
+        assert hashlib.sha256(raw).hexdigest() == sha
+        d = strict_json.loads(raw.decode("utf-8"))
+        assert d["dps"] == 60 and d["seed"] == seed and d["circle_radius_rel"] == "1e-4"
+        assert d["config_all_out"] == [-1, -2, 1, 2] and d["pass_1e-20"] is True
+        assert mp.mpf(d["beta0_ratio_minus_1_abs"]) < mp.mpf("1e-50") and mp.mpf(d["beta_linear_rel"]) < mp.mpf("1e-50")
+        assert mp.mpf(d["c2_real"]) == 1 and abs(mp.mpf(d["c2_imag"])) < mp.mpf("1e-50")
+        g = _regrade(d)
+        assert g["pass_1e-20"] and g["c2_consistent_with_graviton_1e-18"]
+        assert g["graviton_rows_equal_1e-18"] and g["graviton_rows_conjugate_1e-18"]
+
+
+def test_photon_pole_records_dps60_sign_flip_fails():
+    """Mutation: the same record with c2 = -1. pass_1e-20 is sign-blind by design (modulus guard |c2| = 1, @pumice
+    #3357), so the flip must be caught by c2 = c_mm c_pp against the pinned graviton rows, which test_photon_pole_records_
+    dps60 requires; a beta0 ratio of -1 must fail pass_1e-20 itself."""
+    with open(os.path.join(HERE, "results", "a3b_g0b_beta_photon_pole_dps60.json"), "rb") as f:
+        d = strict_json.loads(f.read().decode("utf-8"))
+    flipped = dict(d, c2_real="-1.0")
+    g = _regrade(flipped)
+    assert g["pass_1e-20"] and not g["c2_consistent_with_graviton_1e-18"]
+    assert not _regrade(dict(d, beta0_ratio_minus_1_abs="2"))["pass_1e-20"]
+
+
 def _graviton_record_strict_pass(d):
     """D84: regrade a stored graviton record with the signed rule (every row c = +1 to 1e-20), from its printed fields."""
     mp.mp.dps = max(40, int(d["dps"]))
