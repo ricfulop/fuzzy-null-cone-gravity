@@ -16,10 +16,10 @@ FROZEN_GATE_SHA256 = "90f502c34c53f2203e28797c5767b556f2c31c83d1553a3f047bed8358
 VALID_CHECK_STATUSES = frozenset({"PASS", "FAIL", "OPEN"})
 
 
-def load_gate_bytes(raw: bytes) -> tuple[dict, str]:
-    """Parse a gate byte-for-byte, rejecting duplicate keys and non-finite JSON."""
+def _load_object_bytes(raw: bytes, label: str) -> dict:
+    """Parse one JSON object, rejecting duplicate keys and non-finite numbers."""
     if not isinstance(raw, bytes):
-        raise TypeError("gate input must be raw bytes")
+        raise TypeError(f"{label} input must be raw bytes")
 
     def unique_object(pairs):
         obj = {}
@@ -38,24 +38,33 @@ def load_gate_bytes(raw: bytes) -> tuple[dict, str]:
         parse_constant=reject_constant,
     )
     if not isinstance(data, dict):
-        raise ValueError("gate JSON root must be an object")
+        raise ValueError(f"{label} JSON root must be an object")
+    return data
+
+
+def load_gate_bytes(raw: bytes) -> tuple[dict, str]:
+    """Parse the frozen gate and return its digest over the original bytes."""
+    data = _load_object_bytes(raw, "gate")
     return data, hashlib.sha256(raw).hexdigest()
 
 
-def evaluate(gate_raw: bytes, handoff: Mapping) -> dict:
+def load_handoff_bytes(raw: bytes) -> dict:
+    """Parse handoff JSON strictly before any gate decision is made."""
+    return _load_object_bytes(raw, "handoff")
+
+
+def evaluate(gate_raw: bytes, handoff_raw: bytes) -> dict:
     """Classify a check handoff as PASS, HOLD, or FAIL.
 
     Missing registered results remain HOLD. A certified failed check is FAIL.
     The only PASS label is the scoped candidate label in the frozen gate.
     Provenance or scope violations fail closed.
     """
-    if not isinstance(handoff, Mapping):
-        return _result("FAIL", "malformed gate or handoff")
-
     try:
         gate, gate_sha256 = load_gate_bytes(gate_raw)
-    except (TypeError, UnicodeDecodeError, ValueError, json.JSONDecodeError):
-        return _result("FAIL", "gate is not strict valid JSON")
+        handoff = load_handoff_bytes(handoff_raw)
+    except (TypeError, UnicodeDecodeError, ValueError):
+        return _result("FAIL", "gate or handoff is not strict valid JSON")
 
     if (gate.get("gate_id") != FROZEN_GATE_ID
             or gate_sha256 != FROZEN_GATE_SHA256
