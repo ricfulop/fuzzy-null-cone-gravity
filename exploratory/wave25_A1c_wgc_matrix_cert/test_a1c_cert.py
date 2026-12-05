@@ -1,0 +1,259 @@
+"""Comprehensive end-to-end & adversarial tamper test suite for Wave 25 Lane A1c.
+
+Verifies:
+  1. Frozen Task-0 byte-immutability of design_gate.json (6e2d80c3...) and verdict.py (9391a86d...).
+  2. Live Stages E1..E5 all CERTIFIED and overall verdict == A1C_UNCONDITIONAL_WGC_MATRIX_CERTIFIED
+     with link1_pass_claimed is False and link1_full_pass_granted is False.
+  3. Complete pure-stdlib reproduce.py --check PASS.
+  4. 100% EVERY-SCALAR-LEAF tamper coverage on wave25_handoff.json (mutating ANY single leaf
+     scalar in wave25_handoff.json causes reproduce.check_all to fail closed!).
+  5. Live targeted adversarial tamper controls on Stage E2/E3/E4/E5 JSONs (in-memory / tmp copies):
+     - #5685 honest_scope_disclosures tamper
+     - E2 c1_eff / Bug #2 / Bug #3 / beta^2 / large_b_scalar_floor replay tamper
+     - E2 inward dyadic rounding tamper (binary64 and decimal-repr)
+     - E2 matrix_det_mutation_control tamper
+     - E2 -> E3 cross-stage floor unbinding tamper
+     - E3 IR truncation inequality violation tamper (doubling b_tilde_max)
+     - E3 missing hadronic roster / dual-normalization tamper
+     - E4 Lean SHA / theorem_count tamper
+     - E5 non-Arial font tamper
+"""
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import math
+import subprocess
+from fractions import Fraction as Q
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+import reproduce as R
+import verdict as V
+
+LANE = Path(__file__).resolve().parent
+RESULTS = LANE / "results"
+GATE = V.load_strict_json(LANE / "design_gate.json")
+
+FROZEN_DESIGN_GATE_SHA256 = "6e2d80c3"
+FROZEN_VERDICT_PY_SHA256 = "9391a86d"
+
+
+def _iter_scalar_leaf_paths(obj: Any, prefix: tuple[Any, ...] = ()) -> list[tuple[Any, ...]]:
+    """Collect paths to every scalar leaf (bool, int, float, str) in a nested JSON object."""
+    leaves: list[tuple[Any, ...]] = []
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            leaves.extend(_iter_scalar_leaf_paths(v, prefix + (k,)))
+    elif isinstance(obj, list):
+        for idx, v in enumerate(obj):
+            leaves.extend(_iter_scalar_leaf_paths(v, prefix + (idx,)))
+    else:
+        leaves.append(prefix)
+    return leaves
+
+
+def _get_path(obj: Any, path: tuple[Any, ...]) -> Any:
+    cur = obj
+    for k in path:
+        cur = cur[k]
+    return cur
+
+
+def _set_path(obj: Any, path: tuple[Any, ...], val: Any) -> None:
+    cur = obj
+    for k in path[:-1]:
+        cur = cur[k]
+    cur[path[-1]] = val
+
+
+def _mutate_scalar(v: Any) -> Any:
+    if type(v) is bool:
+        return not v
+    if type(v) is int:
+        return v + 1 if v != -1 else 0
+    if type(v) is float:
+        return math.nextafter(v, math.inf) if v >= 0 else math.nextafter(v, -math.inf)
+    if type(v) is str:
+        if v == "0":
+            return "1"
+        return v + "_TAMPER"
+    return "TAMPER"
+
+
+def test_frozen_design_gate_and_verdict_byte_immutable() -> None:
+    dg_sha = hashlib.sha256((LANE / "design_gate.json").read_bytes()).hexdigest()
+    vp_sha = hashlib.sha256((LANE / "verdict.py").read_bytes()).hexdigest()
+    assert dg_sha.startswith(FROZEN_DESIGN_GATE_SHA256), f"design_gate.json modified! {dg_sha}"
+    assert vp_sha.startswith(FROZEN_VERDICT_PY_SHA256), f"verdict.py modified! {vp_sha}"
+    # If inside a git worktree, also confirm 0-byte diff vs Task-0 freeze commit be4383af
+    probe = subprocess.run(
+        ["git", "-C", str(LANE), "rev-parse", "--is-inside-work-tree"],
+        capture_output=True, text=True, check=False,
+    )
+    if probe.returncode == 0 and probe.stdout.strip() == "true":
+        diff = subprocess.run(
+            ["git", "-C", str(LANE), "diff", "be4383af", "--", "design_gate.json", "verdict.py"],
+            capture_output=True, text=True, check=True,
+        )
+        assert diff.stdout == "", f"Frozen Task-0 files modified relative to be4383af:\n{diff.stdout}"
+
+
+def test_all_five_stages_certified_and_reproduce_check_passes() -> None:
+    h = R.check_all()
+    assert h["track_verdict"] == "A1C_UNCONDITIONAL_WGC_MATRIX_CERTIFIED"
+    assert h["stage_statuses"] == {
+        "E1": "CERTIFIED",
+        "E2": "CERTIFIED",
+        "E3": "CERTIFIED",
+        "E4": "CERTIFIED",
+        "E5": "CERTIFIED",
+    }
+    assert h["link1_pass_claimed"] is False
+    assert h["link1_full_pass_granted"] is False
+    assert h["honest_scope_disclosures"] == GATE["stage_thresholds"]["E5_packaging_and_honest_scope"]["honest_scope_disclosures_required"]
+
+
+def test_e2_all_six_benchmarks_beat_frozen_gate_thresholds_and_mutation_control() -> None:
+    e2 = V.load_strict_json(RESULTS / "e2_wgc_matrix_allspin.json")
+    bm = e2["benchmarks"]
+    assert Q(bm["pure_g2_sharp"]["c1_eff_exact_rational"]) < Q(26)
+    assert Q(bm["pure_g2_sharp"]["c1_eff_exact_rational"]) < Q(2801, 100)
+    assert Q(bm["wgc_electric_f3_free"]["c1_eff_exact_rational"]) < Q(32)
+    assert Q(bm["wgc_ray_half_f3_free"]["c1_eff_exact_rational"]) < Q(29)
+    assert Q(bm["wgc_ray_three_quarter_f3_free"]["c1_eff_exact_rational"]) < Q(61, 2)
+    assert Q(bm["lin_beta_matrix"]["c1_eff_exact_rational"]) < Q(26)
+    assert Q(2671, 10) / Q(bm["lin_beta_matrix"]["c1_eff_exact_rational"]) > Q(14)
+    assert Q(bm["full_rn_wgc_matrix"]["c1_eff_exact_rational"]) < Q(105)
+    assert Q(bm["full_rn_wgc_matrix"]["c1_eff_exact_rational"]) / Q(4) < Q(20)
+
+    mc = e2["matrix_det_mutation_control"]
+    assert mc["certified"] is False
+    assert mc["diagonals_still_positive"] is True
+    assert mc["rejected_as_expected"] is True
+    assert mc["reason"] == "matrix_det_nonpositive"
+
+
+def test_e3_three_rosters_dual_normalizations_and_ir_ceilings() -> None:
+    e3 = V.load_strict_json(RESULTS / "e3_sm_rn_wgc_and_ir.json")
+    assert set(e3["sm_hadronic_rosters"].keys()) == {
+        "hadronic_piK",
+        "sm_light_spectrum_v1_msbar_uds",
+        "quark_uds_constituent_proxy",
+    }
+    assert e3["max_sm_recomp_rel_err"] <= 1e-13
+    for sch in ("H0_over_me", "1e-10", "1e-6"):
+        row = e3["ir_impact_parameter_ceilings"][sch]
+        assert row["a1c_min_b_tilde_exceeds_a5_binding_cap"] is True
+        assert row["ratio_a1c_min_b_tilde_over_a5_cap"] > 1.0
+
+
+def test_e4_lean4_pure_init_and_100pct_mutations_rejected() -> None:
+    e4 = V.load_strict_json(RESULTS / "lean_status.json")
+    assert e4["lean_version"] == "4.36.0"
+    assert e4["imports"] == ["Init"]
+    assert set(e4["used_axioms"]) <= {"propext", "Classical.choice", "Quot.sound"}
+    assert e4["theorem_count"] >= 22
+    assert e4["axiom_free_theorem_count"] >= 6
+    assert e4["mutations_total"] >= 10
+    assert e4["mutations_rejected"] == e4["mutations_total"]
+    assert e4["zero_warnings"] is True
+    assert e4["zero_sorry_or_admit"] is True
+    assert e4["zero_native_decide"] is True
+
+
+def test_100pct_every_scalar_leaf_tamper_on_handoff_caught(tmp_path: Path) -> None:
+    """Mutating EVERY SINGLE scalar leaf in wave25_handoff.json (zero exclusions: 100.0%
+    leaf coverage!) MUST cause reproduce.verify_handoff_file (invoked by reproduce.check_all)
+    to fail closed!
+    """
+    base = R.check_all()
+    expected = R.build_handoff()
+    checked = _iter_scalar_leaf_paths(base)
+    assert len(checked) >= 200, f"Unexpectedly few handoff leaves: {len(checked)}"
+
+    tmp_h = tmp_path / "tampered_handoff.json"
+    uncaught: list[tuple[Any, ...]] = []
+    for path in checked:
+        mut = copy.deepcopy(base)
+        old = _get_path(mut, path)
+        _set_path(mut, path, _mutate_scalar(old))
+        tmp_h.write_text(json.dumps(mut), encoding="utf-8")
+        try:
+            R.verify_handoff_file(tmp_h, expected, GATE)
+            uncaught.append(path)
+        except Exception:
+            pass
+    assert not uncaught, f"Uncaught handoff leaf tampers: {uncaught}"
+
+
+def test_live_adversarial_replay_tamper_controls(tmp_path: Path) -> None:
+    """Targeted live controls proving reproduce._verify_e* catches every subtle forgery class."""
+    e1 = V.load_strict_json(RESULTS / "e1_five_sum_rule_algebra.json")
+    e2 = V.load_strict_json(RESULTS / "e2_wgc_matrix_allspin.json")
+    e3 = V.load_strict_json(RESULTS / "e3_sm_rn_wgc_and_ir.json")
+    e4 = V.load_strict_json(RESULTS / "lean_status.json")
+
+    # Control 1: E1 printed double-pole residue tampered
+    m_e1 = copy.deepcopy(e1)
+    m_e1["ibeta2_3_double_pole_witnesses"]["2"]["printed_double_pole_coeff"] = "0"
+    with pytest.raises(RuntimeError, match="Stage E1 failed|pole coeff != 1/2"):
+        R._verify_e1_replay(m_e1, GATE)
+
+    # Control 2: E2 rational coefficient tampered -> pure-Fraction moment replay catches even if booleans stay True!
+    m_e2a = copy.deepcopy(e2)
+    m_e2a["benchmarks"]["wgc_electric_f3_free"]["coefficients_exact"]["cf"][0] = "1"
+    with pytest.raises(RuntimeError, match="replay mismatch|Bug|mu1_f"):
+        R._verify_e2_replay(m_e2a, GATE)
+
+    # Control 3: E2 inward dyadic rounding on large_b_scalar_floor_lb
+    m_e2b = copy.deepcopy(e2)
+    d = m_e2b["benchmarks"]["pure_g2_sharp"]["large_b_scalar_floor_lb"]
+    d["float_outward"] = math.nextafter(d["float_outward"], math.inf)
+    with pytest.raises(RuntimeError, match="Stage E2 failed|inward_rounding"):
+        R._verify_e2_replay(m_e2b, GATE)
+
+    # Control 4: E2 band2_eps_max_ub >= 0.85
+    m_e2c = copy.deepcopy(e2)
+    m_e2c["benchmarks"]["lin_beta_matrix"]["t3_band2_eps_max_ub"] = {"man": "9", "exp": -3, "float_outward": 1.125}
+    with pytest.raises(RuntimeError, match="band2_eps_max_ub out of range"):
+        R._verify_e2_replay(m_e2c, GATE)
+
+    # Control 5: E2 -> E3 cross-stage floor unbinding tamper
+    m_e3a = copy.deepcopy(e3)
+    m_e3a["ir_impact_parameter_ceilings"]["H0_over_me"]["per_benchmark"]["pure_g2_sharp"]["large_b_scalar_floor_from_e2_lb"] = {
+        "man": "1", "exp": 0, "float_outward": 1.0,
+    }
+    with pytest.raises(RuntimeError, match="unbound from E2"):
+        R._verify_e3_replay(m_e3a, e2, GATE)
+
+    # Control 6: E3 IR truncation inequality violated (inflating b_tilde_max by 2x!)
+    m_e3b = copy.deepcopy(e3)
+    pb = m_e3b["ir_impact_parameter_ceilings"]["1e-6"]["per_benchmark"]["pure_g2_sharp"]
+    pb["b_tilde_max_lb"]["exp"] += 1
+    pb["b_tilde_max_lb"]["float_outward"] *= 2.0
+    with pytest.raises(RuntimeError, match="floor exceeds c_eff / b_tilde\\^3|IR truncation inequality"):
+        R._verify_e3_replay(m_e3b, e2, GATE)
+
+    # Control 7: E3 missing hadronic roster
+    m_e3c = copy.deepcopy(e3)
+    del m_e3c["sm_hadronic_rosters"]["quark_uds_constituent_proxy"]
+    with pytest.raises(RuntimeError, match="roster set mismatch"):
+        R._verify_e3_replay(m_e3c, e2, GATE)
+
+    # Control 8: E4 Lean SHA mismatch
+    m_e4 = copy.deepcopy(e4)
+    m_e4["lean_file_sha256"] = "0" * 64
+    with pytest.raises(RuntimeError, match="lean_file_sha256 mismatch"):
+        R._verify_e4_replay(m_e4, GATE)
+
+    # Control 9 (#5685 guard): honest_scope_disclosures tampered in handoff
+    m_h = copy.deepcopy(V.load_strict_json(LANE / "wave25_handoff.json"))
+    m_h["honest_scope_disclosures"] = ["truncated"]
+    tmp_p = tmp_path / "_tmp_test_5685.json"
+    tmp_p.write_text(json.dumps(m_h), encoding="utf-8")
+    with pytest.raises(RuntimeError, match="honest_scope_disclosures mismatch"):
+        R.check_all(handoff_path=tmp_p)

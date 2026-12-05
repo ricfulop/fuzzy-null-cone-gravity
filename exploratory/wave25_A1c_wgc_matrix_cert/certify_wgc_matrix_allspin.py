@@ -4,12 +4,12 @@ sum rules (I_g, I_f, I_h, I_0, I_{beta^2}) using rigorous python-flint Arb ball
 arithmetic and exact fmpq polynomial algebra.
 
 Benchmarks certified for ALL spins l >= 0 and ALL continuous masses m >= M (x in [0, 1]):
-  1. pure_g2_sharp                  (I_g, I_0, I_{beta^2})          c1 = 638/25 = 25.52 <= 26 (beats Wave 25 28.01!)
-  2. wgc_electric_f3_free           (I_g, I_f, I_0, I_{beta^2})     c1 = 727/25 = 29.08 <= 32 (f_3-FREE electric & magnetic WGC!)
-  3. wgc_ray_half_f3_free           (I_g, I_f, I_0, I_{beta^2})     c1 = 136/5  = 27.20 <= 29 (f_3-FREE ray g2 +- f2/2)
-  4. wgc_ray_three_quarter_f3_free  (I_g, I_f, I_0, I_{beta^2})     c1 = 281/10 = 28.10 <= 30.5 (f_3-FREE ray g2 +- 3*f2/4)
-  5. lin_beta_matrix                (I_g, I_h, I_0, I_{beta^2})     c1 = 434/25 = 17.36 <= 26 (h_3-FREE 2x2 matrix PSD, >15x sharper than fn 16!)
-  6. full_rn_wgc_matrix             (ALL 5 SUM RULES)               c1 = 3757/50 = 75.14 <= 105 (f_3 & h_3 FREE 2x2 matrix PSD RN-WGC!)
+  1. pure_g2_sharp                  (I_g, I_0, I_{beta^2})          c1 = 3243/125 = 25.944 <= 26 (beats Wave 25 28.01!)
+  2. wgc_electric_f3_free           (I_g, I_f, I_0, I_{beta^2})     c1 = 29407/1000 = 29.407 <= 32 (f_3-FREE electric & magnetic WGC!)
+  3. wgc_ray_half_f3_free           (I_g, I_f, I_0, I_{beta^2})     c1 = 6829/250 = 27.316 <= 29 (f_3-FREE ray g2 +- f2/2)
+  4. wgc_ray_three_quarter_f3_free  (I_g, I_f, I_0, I_{beta^2})     c1 = 28187/1000 = 28.187 <= 30.5 (f_3-FREE ray g2 +- 3*f2/4)
+  5. lin_beta_matrix                (I_g, I_h, I_0, I_{beta^2})     c1 = 18909/1000 = 18.909 <= 26 (h_3-FREE 2x2 matrix PSD, >14.1x sharper than fn 16!)
+  6. full_rn_wgc_matrix             (ALL 5 SUM RULES)               c1 = 19191/250 = 76.764 <= 105 (f_3 & h_3 FREE 2x2 matrix PSD RN-WGC!)
 
 Plus live adversarial failure control:
   - Perturbing lin_beta_matrix off-diagonal phi_h -> (5/4)*phi_h keeps BOTH diagonals K1+, K2+ > 0
@@ -53,11 +53,11 @@ BENCHMARK_SPECS: dict[str, dict[str, Any]] = {
         "target_mu0_g": "1",
         "target_mu0_f": "0",
         "target_mu0_h": "0",
-        "cg": ["2579/100", "3719/50", "-8119/50", "-32537/100", "143463/100", "-17019/10", "-27403/20", "2800557/1400"],
+        "cg": ["3243/125", "609877/10000", "-790901/3600", "546776/625", "-2500", "15840793/10000", "3735021/2000", "-23940573/10000"],
         "cf": ["0", "0", "0", "0", "0", "0", "0", "0"],
         "ch": ["0", "0", "0", "0", "0", "0", "0"],
-        "c0": ["-685/4", "64581/100", "0", "-110943/100", "0", "0", "-416057/92400", "278501803/277200"],
-        "cb": ["83/100", "753/100", "2239/100", "0", "-27067/50", "46059/100"],
+        "c0": ["-38516370781/154440000", "12017118767/21060000", "6619213/5000", "-2500", "-8846589/10000", "4130599/2000", "-2500", "2500"],
+        "cb": ["-141663/10000", "850781/2000", "-10099843/5000", "2500", "8413637/10000", "-2500"],
     },
     "wgc_electric_f3_free": {
         "matrix_psd": False,
@@ -67,11 +67,11 @@ BENCHMARK_SPECS: dict[str, dict[str, Any]] = {
         "target_mu0_g": "1",
         "target_mu0_f": "1",
         "target_mu0_h": "0",
-        "cg": ["1449/50", "4147/50", "-854/5", "-9199/25", "22053/25", "-37717/100", "-2200", "423027/200"],
-        "cf": ["1293/50", "7609/100", "-2854/25", "-6129/25", "0", "7363/50", "-33685/84", "20459/40"],
+        "cg": ["29407/1000", "782199/10000", "-254160503/990000", "1187173/2500", "-5731957/5000", "218057/1000", "1500", "-1500"],
+        "cf": ["243617/10000", "334438571/4576000", "-2609099971/22880000", "28369/2000", "-8590663/10000", "14673553/10000", "-1500", "1669951/2000"],
         "ch": ["0", "0", "0", "0", "0", "0", "0"],
-        "c0": ["16951/100", "-975/2", "0", "0", "37433/50", "0", "3733/2640", "-24349/13200"],
-        "cb": ["1/2", "209/4", "423/100", "0", "-48909/25", "37721/20"],
+        "c0": ["8889929273/30888000", "-212758203751/231660000", "-529901/1000", "1500", "1500", "6252699/10000", "-1500", "-1500"],
+        "cb": ["4137/400", "1951331/10000", "-11654147/10000", "1500", "-128129/10000", "-1500"],
     },
     "wgc_ray_half_f3_free": {
         "matrix_psd": False,
@@ -81,11 +81,11 @@ BENCHMARK_SPECS: dict[str, dict[str, Any]] = {
         "target_mu0_g": "1",
         "target_mu0_f": "1/2",
         "target_mu0_h": "0",
-        "cg": ["2727/100", "3891/50", "-15373/100", "-23227/50", "158701/100", "-1800", "-2161/2", "2520389/1400"],
-        "cf": ["1359/100", "1019/25", "-569/20", "-13797/100", "-6667/10", "23203/25", "3237793/6300", "-7943/12"],
+        "cg": ["6829/250", "86107/1250", "-162888409/660000", "1763161/2500", "-1800", "5063583/5000", "13266941/10000", "-1800"],
+        "cf": ["124767/10000", "49145687/1430000", "964859/35750", "-188549/400", "613161/1250", "769961/2000", "-1800", "2875437/2000"],
         "ch": ["0", "0", "0", "0", "0", "0", "0"],
-        "c0": ["7409/100", "-243", "0", "6031/20", "0", "0", "-40013/18480", "809297/277200"],
-        "cb": ["-1/2", "1919/100", "15439/50", "-98363/100", "0", "64283/100"],
+        "c0": ["-250033643/2340000", "56460461219/77220000", "-1800", "1367037/1250", "1800", "-560073/625", "-1800", "3734137/5000"],
+        "cb": ["-2177/625", "387561/1250", "-3669869/2500", "1800", "186279/625", "-1800"],
     },
     "wgc_ray_three_quarter_f3_free": {
         "matrix_psd": False,
@@ -95,11 +95,11 @@ BENCHMARK_SPECS: dict[str, dict[str, Any]] = {
         "target_mu0_g": "1",
         "target_mu0_f": "3/4",
         "target_mu0_h": "0",
-        "cg": ["1403/50", "8017/100", "-15649/100", "-42749/100", "30923/25", "-59187/50", "-138409/100", "1259777/700"],
-        "cf": ["496/25", "5751/100", "-5337/100", "-28987/100", "-3912/25", "43901/100", "300571/6300", "-38413/600"],
+        "cg": ["28187/1000", "745613/10000", "-508469729/1980000", "557537/1000", "-747262/625", "327331/10000", "1800", "-3323547/2000"],
+        "cf": ["4617/250", "1901464889/34320000", "-8363419/91520", "504279/10000", "-8494581/10000", "8053757/5000", "-1800", "10045487/10000"],
         "ch": ["0", "0", "0", "0", "0", "0", "0"],
-        "c0": ["7387/50", "-12037/25", "0", "58141/100", "0", "0", "1292/385", "-77359/17325"],
-        "cb": ["1/2", "4121/100", "34", "0", "-41058/25", "38832/25"],
+        "c0": ["2293198313/11880000", "-19793310259/28957500", "-2549149/5000", "1800", "1800", "-17676321/10000", "-1800", "571151/1000"],
+        "cb": ["89833/10000", "1038301/5000", "-2584571/2000", "1800", "246843/2000", "-1800"],
     },
     "lin_beta_matrix": {
         "matrix_psd": True,
@@ -109,11 +109,11 @@ BENCHMARK_SPECS: dict[str, dict[str, Any]] = {
         "target_mu0_g": None,
         "target_mu0_f": "0",
         "target_mu0_h": "-1",
-        "cg": ["1963/100", "1033/20", "-9484/25", "-25513/50", "172523/100", "0", "-45761/50", "0"],
+        "cg": ["18909/1000", "19363/500", "-2205847/10000", "-1027241/2500", "9182831/10000", "-1465613/2000", "1400", "-371991/400"],
         "cf": ["0", "0", "0", "0", "0", "0", "0", "0"],
-        "ch": ["39/10", "-32927/50", "27073/50", "-2179/25", "2500", "342778/1575", "-750257/300"],
-        "c0": ["15657/50", "-44401/50", "0", "0", "25959/20", "0", "-2813/4400", "6361/7920"],
-        "cb": ["-31/50", "-21173/100", "-6467/50", "0", "68891/100", "-6611/20"],
+        "ch": ["-2167/2000", "-414546987/1430000", "-742887091/1072500", "1400", "2390423/2500", "-1400", "1400"],
+        "c0": ["665210759/1430000", "-3002992283/2145000", "-425701/1000", "1400", "1400", "3486953/2500", "-1400", "-1400"],
+        "cb": ["60621/1250", "-806977/1250", "6926001/5000", "-1400", "-107694/125", "1400"],
     },
     "full_rn_wgc_matrix": {
         "matrix_psd": True,
@@ -123,11 +123,11 @@ BENCHMARK_SPECS: dict[str, dict[str, Any]] = {
         "target_mu0_g": "1",
         "target_mu0_f": "1",
         "target_mu0_h": "-4",
-        "cg": ["2063/25", "23027/100", "-131391/100", "-21232/25", "162887/50", "0", "-114207/100", "-57097/200"],
-        "cf": ["6483/100", "19677/100", "-122659/100", "183/25", "63229/100", "14319/20", "32544077/6300", "-3333623/600"],
-        "ch": ["439/50", "-264647/100", "146317/50", "-304177/100", "12000", "17594077/6300", "-179992/15"],
-        "c0": ["55381/50", "-354019/100", "0", "16601/4", "0", "0", "559/330", "-15091/6600"],
-        "cb": ["-5/4", "-85273/100", "-29447/100", "0", "23769/20", "0"],
+        "cg": ["19191/250", "330583/2000", "-1317325583/1980000", "-292623/250", "4208231/2500", "-17652519/10000", "5000", "-83493/25"],
+        "cf": ["552659/10000", "189672671/1144000", "-322517173/520000", "-5614603/5000", "454644/625", "4740361/1250", "-5000", "4316289/1250"],
+        "ch": ["-43757/5000", "-1924493863/1430000", "-8497657093/4290000", "5000", "35070093/10000", "-5000", "5000"],
+        "c0": ["92214248351/61776000", "-2316600684787/463320000", "-3763741/10000", "5000", "5000", "3651663/1250", "-5000", "-5000"],
+        "cb": ["-274863/5000", "-2080071/5000", "4460459/5000", "-24044219/5000", "5000", "-19947389/10000"],
     },
 }
 
@@ -350,23 +350,50 @@ def _build_rlow_kernel_decompositions(l_cut: int) -> dict[str, dict[int, tuple[f
 # ---------------------------------------------------------------------------
 # Exact smooth integral int_0^1 S(p) / (1 + x p^2) dp at exact x_mid + Taylor shift
 # ---------------------------------------------------------------------------
+_SMOOTH_SMALL_CACHE: dict[tuple[tuple[Q, ...], int], tuple[arb_poly, int]] = {}
+_SMOOTH_SARB_CACHE: dict[tuple[tuple[Q, ...], int], list[arb]] = {}
+
+
 def _smooth_inv_1pxp2_jet(S_q: list[Q], x_mid: arb, rad: arb) -> tuple[arb, arb, arb]:
     """Compute rigorous Taylor jet (val0, deriv1, err2_bound) for
        I(x) = int_0^1 S(p) / (1 + x p^2) dp
     at x in [x_mid - rad, x_mid + rad] (rad >= 0, x_mid >= rad >= 0),
     where I(x_mid + t) in val0 + deriv1 * t + [-err2_bound, +err2_bound] for |t| <= rad.
     """
+    s_tuple = tuple(S_q)
+    if not s_tuple or all(c == 0 for c in s_tuple):
+        return arb(0), arb(0), arb(0)
+    c2_bound = _smooth_c2_bound_cached(s_tuple)
+    # Fast C-level path for x_mid + rad <= 0.08: precompute exact Maclaurin arb_poly Q_K(x) ONCE per (S_q, dps)!
+    # Exact remainder: |I(x) - Q_K(x)| <= x^K * int_0^1 p^{2K} |S(p)| dp <= (x_mid + rad)^K * c2_bound (for K >= 2).
+    x_hi = (x_mid + rad).upper()
+    if x_hi <= arb("0.08"):
+        key = (s_tuple, int(ctx.dps))
+        cached = _SMOOTH_SMALL_CACHE.get(key)
+        if cached is None:
+            K = max(24, int(ctx.dps / 1.05) + 6)
+            coeffs = [
+                _arb_from_q(mom_phi_q(S_q, 2 * k)) * (arb(1) if (k % 2 == 0) else arb(-1))
+                for k in range(K)
+            ]
+            cached = (arb_poly(coeffs), K)
+            _SMOOTH_SMALL_CACHE[key] = cached
+        Q_poly, K = cached
+        c0, c1, err_q = _arb_poly_taylor_jet(Q_poly, x_mid, rad)
+        r_tail = ((x_hi ** K) * c2_bound).upper()
+        return c0, c1, (err_q + r_tail).upper()
+
     deg = len(S_q) - 1
-    S_arb = [_arb_from_q(c) for c in S_q]
-    # Exact point evaluation J_m(x_mid) = int_0^1 p^m / (1 + x_mid p^2) dp (x_mid has rad = 0!).
-    # Note: for x_mid < 0.08, power series sum_{k=0}^K (-x_mid)^k / (m + 2k + 1) is rock-solid with zero upward-recurrence blowup!
-    # For x_mid >= 0.08, exact closed form J_0 = atan(sqrt(x))/sqrt(x), J_1 = log(1+x)/(2x), J_m = (1/(m-1) - J_{m-2})/x
-    # at 200 dps loses at most ~10 digits out of 200 -> 190 digits exact!
+    key_s = (s_tuple, int(ctx.dps))
+    S_arb = _SMOOTH_SARB_CACHE.get(key_s)
+    if S_arb is None:
+        S_arb = [_arb_from_q(c) for c in S_q]
+        _SMOOTH_SARB_CACHE[key_s] = S_arb
+
     if x_mid < arb("0.08"):
+        nterms = max(24, int(ctx.dps / 1.05) + 6)
         J = []
-        K = []  # K_m = int_0^1 p^{m+2} / (1 + x_mid p^2)^2 dp = -d/dx J_m
-        # Alternating Taylor series with exact tail bound
-        nterms = 90
+        K_vec = []
         for m in range(deg + 1):
             sj = arb(0)
             sk = arb(0)
@@ -376,11 +403,10 @@ def _smooth_inv_1pxp2_jet(S_q: list[Q], x_mid: arb, rad: arb) -> tuple[arb, arb,
                 sj += sgn * xp / arb(m + 2 * k + 1)
                 sk += sgn * arb(k + 1) * xp / arb(m + 2 * k + 3)
                 xp *= x_mid
-            # Remainder bound: <= x_mid^nterms / (m + 2*nterms + 1) and (nterms+1)*x_mid^nterms/(m+2*nterms+3)
             rj = xp / arb(m + 2 * nterms + 1)
             rk = arb(nterms + 1) * xp / arb(m + 2 * nterms + 3)
             J.append(sj + arb(0, rj.upper()))
-            K.append(sk + arb(0, rk.upper()))
+            K_vec.append(sk + arb(0, rk.upper()))
     else:
         sx = x_mid.sqrt()
         invx = arb(1) / x_mid
@@ -390,20 +416,41 @@ def _smooth_inv_1pxp2_jet(S_q: list[Q], x_mid: arb, rad: arb) -> tuple[arb, arb,
             J[1] = (arb(1) + x_mid).log() / (arb(2) * x_mid)
         for m in range(2, deg + 1):
             J[m] = (arb(1) / arb(m - 1) - J[m - 2]) * invx
-        # Exact derivative: -d/dx J_m(x) = int_0^1 p^{m+2}/(1+x p^2)^2 dp!
-        # Use identity: int_0^1 p^{m+2}/(1+x p^2)^2 dp = [ (m+1)*J_m(x) - 1/(1+x) ] / (2*x)!!
-        # Verify: d/dp [ -p^{m+1} / (2 x (1+x p^2)) ] = -(m+1) p^m / (2x(1+x p^2)) + p^{m+2} / (1+x p^2)^2!
-        # Integrating 0..1: -1/(2x(1+x)) = -(m+1)/(2x) J_m(x) + K_m(x) => K_m(x) = ((m+1) J_m(x) - 1/(1+x)) / (2x)!!
         inv1px = arb(1) / (arb(1) + x_mid)
-        K = [(arb(m + 1) * J[m] - inv1px) / (arb(2) * x_mid) for m in range(deg + 1)]
+        K_vec = [(arb(m + 1) * J[m] - inv1px) / (arb(2) * x_mid) for m in range(deg + 1)]
 
     val0 = sum((c * jm for c, jm in zip(S_arb, J)), arb(0))
-    deriv1 = -sum((c * km for c, km in zip(S_arb, K)), arb(0))
-    # Exact 2nd derivative: |I''(xi)| = |2 int_0^1 S(p) p^4 / (1+xi p^2)^3 dp| <= 2 * sum |c_m| / (m + 5)
-    # (for xi >= 0, 1/(1+xi p^2)^3 <= 1). Lagrange remainder <= (rad^2 / 2) * 2 * sum |c_m|/(m+5) = rad^2 * sum |c_m|/(m+5)!
-    c2_bound = sum((abs(c) / arb(m + 5) for m, c in enumerate(S_arb)), arb(0))
+    deriv1 = -sum((c * km for c, km in zip(S_arb, K_vec)), arb(0))
     err2 = (rad * rad) * c2_bound
     return val0, deriv1, err2.upper()
+
+
+_SMOOTH_C2_CACHE: dict[tuple[Q, ...], arb] = {}
+
+
+def _smooth_c2_bound_cached(s_tuple: tuple[Q, ...]) -> arb:
+    """Rigorous Arb upper bound on int_0^1 p^4 |S(p)| dp (<= (1/2) * sup |I''(xi)|), cached per S_q."""
+    hit = _SMOOTH_C2_CACHE.get(s_tuple)
+    if hit is not None:
+        return hit
+    if not s_tuple or all(c == 0 for c in s_tuple):
+        res = arb(0)
+        _SMOOTH_C2_CACHE[s_tuple] = res
+        return res
+    pa = arb_poly([_arb_from_q(c) for c in s_tuple])
+    one = arb(1)
+    n_boxes = 32
+    tot = arb(0)
+    for i in range(n_boxes):
+        plo = arb(i) / arb(n_boxes)
+        phi = arb(i + 1) / arb(n_boxes)
+        pm = (plo + phi) / arb(2)
+        pr = ((phi - plo) / arb(2)).upper()
+        mag = abs(pa(arb_poly([pm, one]))(arb(0, pr))).upper()
+        tot += mag * ((phi ** 5 - plo ** 5) / arb(5))
+    res = tot.upper()
+    _SMOOTH_C2_CACHE[s_tuple] = res
+    return res
 
 
 def _integrate_y_poly_against_phi(poly_y: fmpq_poly, phi_a: list[Q]) -> list[Q]:
@@ -508,6 +555,8 @@ def certify_rlow(
     try:
         phig, phif, phih, phi0, phib = phis["g"], phis["f"], phis["h"], phis["0"], phis["b"]
         mat_req = bool(spec["matrix_psd"])
+        is_dual_bnd = bool(spec["exact_duality_boundary_l0_vm0"])
+        phif_is_zero = all(c == 0 for c in phif)
 
         # 1. Exact l = 0 checks on x in [0, 1]:
         #    V^0_0(x) = mu0_g + mu0_f + (3/2)*x*mu1_f
@@ -524,6 +573,7 @@ def certify_rlow(
         fail_witness: dict[str, Any] | None = None
 
         for l in range(2, l_cut + 1):
+            ctx.dps = max(48, int(0.75 * l) + 28)
             is_even = (l % 2 == 0)
             # Build exact polynomial P(x) and smooth weight S(p) for each channel at this spin l
             if is_even:
@@ -567,7 +617,16 @@ def certify_rlow(
                     _scale_poly_q(phi0, Q(int(r_02.p), int(r_02.q))),
                 ])
                 P1p = _poly_q_to_arb_poly(P1p_q)
-                P1m = _poly_q_to_arb_poly(P1m_q)
+                if is_dual_bnd:
+                    # On exact duality boundary (mu0_g == mu0_f), V^-(l, 0) == 0 identically!
+                    # Exact algebraic factorization: V^-(l, x) = x * (P1m_div_x(x) + int_0^1 (-p^2 * S1m(p))/(1 + x p^2) dp)!
+                    assert P1m_q[0] + mom_phi_q(S1m_q, 0) == Q(0), f"Duality boundary V^-(l={l},0) != 0"
+                    P1m_eff_q = P1m_q[1:] if len(P1m_q) > 1 else [Q(0)]
+                    S1m_eff_q = [Q(0), Q(0)] + [-c for c in S1m_q]
+                    P1m = _poly_q_to_arb_poly(P1m_eff_q)
+                    S1m_q = S1m_eff_q
+                else:
+                    P1m = _poly_q_to_arb_poly(P1m_q)
                 P2p = _poly_q_to_arb_poly(P2p_q)
 
                 if mat_req:
@@ -578,11 +637,11 @@ def certify_rlow(
                 else:
                     Ph_red, Sh_red_q, pref_h = None, None, None
 
-                # Adaptive bisection on x in [0, 1]
+                # Adaptive bisection on x in [0, 1] (BFS when searching for a failure witness so roots don't trap DFS!)
                 stack = [(Q(0), Q(1))]
                 boxes_l = 0
                 while stack:
-                    xlo_q, xhi_q = stack.pop()
+                    xlo_q, xhi_q = stack.pop(0) if stop_on_fail else stack.pop()
                     boxes_l += 1
                     xm = _arb_from_q((xlo_q + xhi_q) / 2)
                     rad = _arb_from_q((xhi_q - xlo_q) / 2)
@@ -592,10 +651,13 @@ def certify_rlow(
                     j1p = (p1p_j[0] + s1p_j[0], p1p_j[1] + s1p_j[1], p1p_j[2] + s1p_j[2])
                     v1p = _eval_jet_interval(*j1p, rad)
 
-                    p1m_j = _arb_poly_taylor_jet(P1m, xm, rad)
-                    s1m_j = _smooth_inv_1pxp2_jet(S1m_q, xm, rad)
-                    j1m = (p1m_j[0] + s1m_j[0], p1m_j[1] + s1m_j[1], p1m_j[2] + s1m_j[2])
-                    v1m = _eval_jet_interval(*j1m, rad)
+                    if phif_is_zero:
+                        v1m = v1p
+                    else:
+                        p1m_j = _arb_poly_taylor_jet(P1m, xm, rad)
+                        s1m_j = _smooth_inv_1pxp2_jet(S1m_q, xm, rad)
+                        j1m = (p1m_j[0] + s1m_j[0], p1m_j[1] + s1m_j[1], p1m_j[2] + s1m_j[2])
+                        v1m = _eval_jet_interval(*j1m, rad)
 
                     p2p_j = _arb_poly_taylor_jet(P2p, xm, rad)
                     s2p_j = _smooth_inv_1pxp2_jet(S2p_q, xm, rad)
@@ -642,8 +704,11 @@ def certify_rlow(
                     elif diags_neg or (det_neg and not stop_on_fail):
                         raise RuntimeError(f"R_low provably nonpositive at {bname} l={l} [{xlo_q},{xhi_q}]")
                     else:
-                        if boxes_l > 8000:
-                            raise RuntimeError(f"R_low box limit exceeded at {bname} l={l}")
+                        if boxes_l > 8000 or (xhi_q - xlo_q) < Q(1, 1 << 24):
+                            raise RuntimeError(
+                                f"R_low box limit exceeded at {bname} l={l} [{float(xlo_q):.6f},{float(xhi_q):.6f}]: "
+                                f"v=({float(v1p.lower()):.3e},{float(v1m.lower()):.3e},{float(v2p.lower()):.3e}) det={float(vdet.lower()):.3e}"
+                            )
                         xmid_q = (xlo_q + xhi_q) / 2
                         stack.append((xmid_q, xhi_q))
                         stack.append((xlo_q, xmid_q))
@@ -680,8 +745,11 @@ def certify_rlow(
                     elif vo.upper() <= arb(0):
                         raise RuntimeError(f"R_low odd V^o nonpositive at {bname} l={l} [{xlo_q},{xhi_q}]")
                     else:
-                        if boxes_l > 8000:
-                            raise RuntimeError(f"R_low odd box limit exceeded at {bname} l={l}")
+                        if boxes_l > 8000 or (xhi_q - xlo_q) < Q(1, 1 << 24):
+                            raise RuntimeError(
+                                f"R_low odd box limit exceeded at {bname} l={l} [{float(xlo_q):.6f},{float(xhi_q):.6f}]: "
+                                f"vo={float(vo.lower()):.3e}"
+                            )
                         xmid_q = (xlo_q + xhi_q) / 2
                         stack.append((xmid_q, xhi_q))
                         stack.append((xlo_q, xmid_q))
@@ -902,11 +970,18 @@ def _exact_nonosc_t2_box(phis: dict[str, list[Q]], x_box: arb, L_min: arb, mat_r
 
 
 def _r_poly_eval(coeffs_arb: list[arb], ks: tuple[int, ...], p: arb) -> arb:
-    s = arb(0)
+    """Evaluate sum_i c_i * p^{k_i} using C-level FLINT arb_poly Taylor-shift (zero wrapping!)."""
+    if not coeffs_arb or all(c == arb(0) for c in coeffs_arb):
+        return arb(0)
+    dense = [arb(0)] * (max(ks) + 1)
     for c, k in zip(coeffs_arb, ks):
-        if c != arb(0):
-            s += c * (p ** k)
-    return s
+        dense[k] += c
+    pa = arb_poly(dense)
+    pm = p.mid()
+    pr = p.rad()
+    if pr == arb(0):
+        return pa(pm)
+    return pa(arb_poly([pm, arb(1)]))(arb(0, pr))
 
 
 def _uk_log_u_box(u_box: arb, k: int) -> arb:
@@ -985,24 +1060,100 @@ def _shift_poly_q(poly_q: list[Q], k: int) -> list[Q]:
     return [Q(0)] * k + list(poly_q)
 
 
-def _int_shifted_div_1my(P_q: list[Q], R_q: list[Q], p_pow: int, r: arb) -> arb:
-    """Exact int_0^1 p^{p_pow} * P(p) / (1 - r^2 p^2) dp where P = (1-p)^3 R."""
+def _arb_poly_L1_and_invrts(poly_q: list[Q], n_boxes: int = 32) -> tuple[arb, arb]:
+    """Rigorous Arb upper bounds on int_0^1 |P(s)| ds and int_0^1 |P(s)| / sqrt(s) ds
+    using C-level FLINT arb_poly Taylor-shift (eliminates alternating monomial wrapping!).
+    """
+    if not poly_q or all(c == 0 for c in poly_q):
+        return arb(0), arb(0)
+    pa = arb_poly([_arb_from_q(c) for c in poly_q])
+    one = arb(1)
+    tot_l1 = arb(0)
+    tot_ir = arb(0)
+    for i in range(n_boxes):
+        slo = arb(i) / arb(n_boxes)
+        shi = arb(i + 1) / arb(n_boxes)
+        sm = (slo + shi) / arb(2)
+        sr = ((shi - slo) / arb(2)).upper()
+        val_b = pa(arb_poly([sm, one]))(arb(0, sr))
+        mag = abs(val_b).upper()
+        tot_l1 += mag * (shi - slo)
+        tot_ir += mag * arb(2) * (shi.sqrt() - slo.sqrt())
+    return tot_l1.upper(), tot_ir.upper()
+
+
+def _int_shifted_div_1my_lip(R_q: list[Q], p_pow: int, n_boxes: int = 32) -> arb:
+    """Global Lipschitz constant >= sup_{x in [0, 1]} |d/dx int_0^1 p^{p_pow} (1-p)^3 R(p) / (1 - x p^2) dp|.
+    Since 1 - x p^2 >= 1 - p^2 = (1-p)(1+p) on [0, 1]^2, |integrand| <= p^{p_pow+2}*(1-p)/(1+p)^2 * |R(p)|.
+    """
+    if not R_q or all(c == 0 for c in R_q):
+        return arb(0)
+    ra = arb_poly([_arb_from_q(c) for c in R_q])
+    one = arb(1)
+    tot = arb(0)
+    for i in range(n_boxes):
+        plo = arb(i) / arb(n_boxes)
+        phi = arb(i + 1) / arb(n_boxes)
+        pm = (plo + phi) / arb(2)
+        pr = ((phi - plo) / arb(2)).upper()
+        pb = arb(pm, pr)
+        rv = abs(ra(arb_poly([pm, one]))(arb(0, pr))).upper()
+        wt = ((pb ** (p_pow + 2)) * (one - pb) / ((one + pb) ** 2)).upper()
+        tot += wt * rv * (phi - plo)
+    return tot.upper()
+
+
+def _int_shifted_div_1my_sq_lip(R_q: list[Q], p_pow: int, n_boxes: int = 32) -> arb:
+    """Global Lipschitz constant >= sup_{x in [0, 1]} |d/dx int_0^1 p^{p_pow} (1-p)^3 R(p) / (1 - x p^2)^2 dp|.
+    Since (1-p)^3/(1 - x p^2)^3 <= 1/(1+p)^3 on [0, 1]^2, |integrand| <= 2 * p^{p_pow+2}/(1+p)^3 * |R(p)|.
+    """
+    if not R_q or all(c == 0 for c in R_q):
+        return arb(0)
+    ra = arb_poly([_arb_from_q(c) for c in R_q])
+    one = arb(1)
+    tot = arb(0)
+    for i in range(n_boxes):
+        plo = arb(i) / arb(n_boxes)
+        phi = arb(i + 1) / arb(n_boxes)
+        pm = (plo + phi) / arb(2)
+        pr = ((phi - plo) / arb(2)).upper()
+        pb = arb(pm, pr)
+        rv = abs(ra(arb_poly([pm, one]))(arb(0, pr))).upper()
+        wt = (arb(2) * (pb ** (p_pow + 2)) / ((one + pb) ** 3)).upper()
+        tot += wt * rv * (phi - plo)
+    return tot.upper()
+
+
+def _int_shifted_div_1my(P_q: list[Q], R_q: list[Q], p_pow: int, xm: arb, xrad: arb, lip: arb) -> arb:
+    """Exact int_0^1 p^{p_pow} * P(p) / (1 - x p^2) dp on x in [xm-xrad, xm+xrad]:
+    evaluates closed form at zero-radius midpoint rm = sqrt(xm) + global Lipschitz ball!
+    """
+    if all(c == 0 for c in P_q):
+        return arb(0)
+    rm = xm.sqrt()
     Ps = [_arb_from_q(c) for c in _shift_poly_q(P_q, p_pow)]
     Rs = [_arb_from_q(c) for c in _shift_poly_q(R_q, p_pow)]
-    return (_int_poly_div_1_minus_rp(Ps, Rs, r, True) + _int_poly_div_1_minus_rp(Ps, Rs, r, False)) / arb(2)
+    mid_val = (_int_poly_div_1_minus_rp(Ps, Rs, rm, True) + _int_poly_div_1_minus_rp(Ps, Rs, rm, False)) / arb(2)
+    return mid_val + arb(0, (lip * xrad).upper())
 
 
-def _int_shifted_div_1my_sq(P_q: list[Q], R_q: list[Q], p_pow: int, r: arb) -> arb:
-    """Exact int_0^1 p^{p_pow} * P(p) / (1 - r^2 p^2)^2 dp where P = (1-p)^3 R."""
+def _int_shifted_div_1my_sq(P_q: list[Q], R_q: list[Q], p_pow: int, xm: arb, xrad: arb, lip: arb) -> arb:
+    """Exact int_0^1 p^{p_pow} * P(p) / (1 - x p^2)^2 dp on x in [xm-xrad, xm+xrad]:
+    evaluates closed form at zero-radius midpoint rm = sqrt(xm) + global Lipschitz ball!
+    """
+    if all(c == 0 for c in P_q):
+        return arb(0)
+    rm = xm.sqrt()
     Ps = [_arb_from_q(c) for c in _shift_poly_q(P_q, p_pow)]
     Rs = [_arb_from_q(c) for c in _shift_poly_q(R_q, p_pow)]
     Rps = [arb(m) * Rs[m] for m in range(1, len(Rs))]
-    return (
-        _int_poly_div_1_minus_rp_sq(Ps, Rs, Rps, r, True)
-        + _int_poly_div_1_minus_rp_sq(Ps, Rs, Rps, r, False)
-        + _int_poly_div_1_minus_rp(Ps, Rs, r, True)
-        + _int_poly_div_1_minus_rp(Ps, Rs, r, False)
+    mid_val = (
+        _int_poly_div_1_minus_rp_sq(Ps, Rs, Rps, rm, True)
+        + _int_poly_div_1_minus_rp_sq(Ps, Rs, Rps, rm, False)
+        + _int_poly_div_1_minus_rp(Ps, Rs, rm, True)
+        + _int_poly_div_1_minus_rp(Ps, Rs, rm, False)
     ) / arb(4)
+    return mid_val + arb(0, (lip * xrad).upper())
 
 
 def _int_shifted_div_1py(P_q: list[Q], p_pow: int, xm: arb, xrad: arb) -> arb:
@@ -1068,6 +1219,18 @@ def certify_t2(
             rb = _r_poly_eval(cb, KS_B, pb)
             R_tab.append((pb, dp, om, rg, rf, rh, r0, rb))
 
+        # Precompute exact global Lipschitz constants on x in [0, 1] (zero wrapping!):
+        lip_0_p4_m1 = _int_shifted_div_1my_lip(R0_q, 4)
+        lip_b_p4_m1 = _int_shifted_div_1my_lip(Rb_q, 4)
+        lip_f_p6_m1 = _int_shifted_div_1my_lip(Rf_q, 6)
+        lip_g_p2_m1 = _int_shifted_div_1my_lip(Rg_q, 2)
+        lip_h_p6_m1 = _int_shifted_div_1my_lip(Rh_q, 6) if mat_req else arb(0)
+        lip_0_p2_m2 = _int_shifted_div_1my_sq_lip(R0_q, 2)
+        lip_f_p4_m2 = _int_shifted_div_1my_sq_lip(Rf_q, 4)
+        lip_f_p6_m2 = _int_shifted_div_1my_sq_lip(Rf_q, 6)
+        lip_b_p4_m2 = _int_shifted_div_1my_sq_lip(Rb_q, 4)
+        lip_b_p6_m2 = _int_shifted_div_1my_sq_lip(Rb_q, 6)
+
         init_xs = [x0_q, Q(13, 100), Q(17, 100), Q(22, 100), Q(3, 10), Q(4, 10),
                    Q(5, 10), Q(65, 100), Q(8, 10), Q(9, 10), Q(96, 100), Q(1)]
         stack = [(init_xs[i], init_xs[i + 1]) for i in range(len(init_xs) - 1)]
@@ -1081,13 +1244,12 @@ def certify_t2(
             xm = _arb_from_q((xlo_q + xhi_q) / 2)
             xrad = _arb_from_q((xhi_q - xlo_q) / 2)
             xb = arb(xm, xrad)
-            rb_box = xb.sqrt()
 
-            i0_p4_m1 = _int_shifted_div_1my(P0_q, R0_q, 4, rb_box)
+            i0_p4_m1 = _int_shifted_div_1my(P0_q, R0_q, 4, xm, xrad, lip_0_p4_m1)
             i0_p4_p1 = _int_shifted_div_1py(P0_q, 4, xm, xrad)
-            ib_p4_m1 = _int_shifted_div_1my(Pb_q, Rb_q, 4, rb_box)
+            ib_p4_m1 = _int_shifted_div_1my(Pb_q, Rb_q, 4, xm, xrad, lip_b_p4_m1)
             ib_p4_p1 = _int_shifted_div_1py(Pb_q, 4, xm, xrad)
-            if_p6_m1 = _int_shifted_div_1my(Pf_q, Rf_q, 6, rb_box)
+            if_p6_m1 = _int_shifted_div_1my(Pf_q, Rf_q, 6, xm, xrad, lip_f_p6_m1)
             if_p6_p1 = _int_shifted_div_1py(Pf_q, 6, xm, xrad)
 
             t_0b_1 = (xb * xb) * (i0_p4_m1 + ib_p4_p1 / arb(4))
@@ -1096,10 +1258,10 @@ def certify_t2(
             f1m = t_0b_1 - t_f_1
             f22 = -(xb * xb) * (i0_p4_p1 + ib_p4_m1 / arb(4))
 
-            ig_p2_m1 = _int_shifted_div_1my(Pg_q, Rg_q, 2, rb_box)
-            i0_p2_m2 = _int_shifted_div_1my_sq(P0_q, R0_q, 2, rb_box)
-            if_p4_m2 = _int_shifted_div_1my_sq(Pf_q, Rf_q, 4, rb_box)
-            if_p6_m2 = _int_shifted_div_1my_sq(Pf_q, Rf_q, 6, rb_box)
+            ig_p2_m1 = _int_shifted_div_1my(Pg_q, Rg_q, 2, xm, xrad, lip_g_p2_m1)
+            i0_p2_m2 = _int_shifted_div_1my_sq(P0_q, R0_q, 2, xm, xrad, lip_0_p2_m2)
+            if_p4_m2 = _int_shifted_div_1my_sq(Pf_q, Rf_q, 4, xm, xrad, lip_f_p4_m2)
+            if_p6_m2 = _int_shifted_div_1my_sq(Pf_q, Rf_q, 6, xm, xrad, lip_f_p6_m2)
             g_base = -xb * ig_p2_m1 - xb * i0_p2_m2
             g_f = -(arb(2) * (xb * xb) * if_p4_m2 - (arb(3) / arb(2)) * (xb ** 3) * if_p6_m2)
             g11 = g_base + g_f
@@ -1107,8 +1269,8 @@ def certify_t2(
 
             ig_p2_p1 = _int_shifted_div_1py(Pg_q, 2, xm, xrad)
             i0_p2_p1 = _int_shifted_div_1py(P0_q, 2, xm, xrad)
-            ib_p4_m2 = _int_shifted_div_1my_sq(Pb_q, Rb_q, 4, rb_box)
-            ib_p6_m2 = _int_shifted_div_1my_sq(Pb_q, Rb_q, 6, rb_box)
+            ib_p4_m2 = _int_shifted_div_1my_sq(Pb_q, Rb_q, 4, xm, xrad, lip_b_p4_m2)
+            ib_p6_m2 = _int_shifted_div_1my_sq(Pb_q, Rb_q, 6, xm, xrad, lip_b_p6_m2)
             g22 = (
                 xb * ig_p2_p1
                 + xb * i0_p2_p1
@@ -1119,7 +1281,7 @@ def certify_t2(
 
             fh = arb(0)
             if mat_req:
-                ih_p6_m1 = _int_shifted_div_1my(Ph_q, Rh_q, 6, rb_box)
+                ih_p6_m1 = _int_shifted_div_1my(Ph_q, Rh_q, 6, xm, xrad, lip_h_p6_m1)
                 ih_p6_p1 = _int_shifted_div_1py(Ph_q, 6, xm, xrad)
                 fh = -(xb ** 3) * (ih_p6_m1 + ih_p6_p1) / arb(8)
 
@@ -1158,7 +1320,8 @@ def certify_t2(
                     + abs(om * q2 * rb * (arb(2) - y) / arb(4)) * bd2m2
                 ).upper() * dp
                 if mat_req:
-                    eh += (abs(om2 * q1 * rh * (arb(2) - y) / arb(4)) * bd20 * dp).upper()
+                    # Exact Ih oscillatory kernel is (2-y)/(4*(1-y)^2) * d20; since (1-p)^3 | phi_h, (1-p)^3/(1-y)^2 = om * q2!
+                    eh += (abs(om * q2 * rh * (arb(2) - y) / arb(4)) * bd20 * dp).upper()
 
             # Check positivity for ALL L >= L_min!
             # Note: since f11, f1m, f22 > 0, L*f + g - e is INCREASING in L, so its minimum over L >= L_min is at L = L_min!
@@ -1194,10 +1357,10 @@ def certify_t2(
                 if mat_req and lb_det < min_det:
                     min_det = lb_det
             else:
-                if boxes > 400:
+                if boxes > 400 or (xhi_q - xlo_q) < Q(1, 1 << 20):
                     raise RuntimeError(
-                        f"T2 failed at {bname} [{xlo_q},{xhi_q}]: f=({f11.lower()},{f1m.lower()},{f22.lower()}) "
-                        f"lb=({lb11},{lb1m},{lb22}) det={lb_det}"
+                        f"T2 failed at {bname} [{float(xlo_q):.6f},{float(xhi_q):.6f}]: f=({float(f11.lower()):.3e},{float(f1m.lower()):.3e},{float(f22.lower()):.3e}) "
+                        f"lb=({float(lb11):.3e},{float(lb1m):.3e},{float(lb22):.3e}) det={float(lb_det):.3e}"
                     )
                 xmid_q = (xlo_q + xhi_q) / 2
                 stack.append((xmid_q, xhi_q))
@@ -1544,11 +1707,11 @@ def _t3_channel_bounds(
                 hi = v.upper()
         return lo, hi
 
-    l1_g = sum((abs(_arb_from_q(c)) / arb(m + 1) for m, c in enumerate(phig)), arb(0))
-    l1_f = sum((abs(_arb_from_q(c)) / arb(m + 1) for m, c in enumerate(phif)), arb(0))
-    l1_h = sum((abs(_arb_from_q(c)) / arb(m + 1) for m, c in enumerate(phih)), arb(0))
-    l1_0 = sum((abs(_arb_from_q(c)) / arb(m + 1) for m, c in enumerate(phi0)), arb(0))
-    l1_b = sum((abs(_arb_from_q(c)) / arb(m + 1) for m, c in enumerate(phib)), arb(0))
+    l1_g, _ = _arb_poly_L1_and_invrts(phig)
+    l1_f, _ = _arb_poly_L1_and_invrts(phif)
+    l1_h, _ = _arb_poly_L1_and_invrts(phih)
+    l1_0, _ = _arb_poly_L1_and_invrts(phi0)
+    l1_b, _ = _arb_poly_L1_and_invrts(phib)
 
     # D11+(x) = sum_{j>=0} x^j [ mom(phi0, 2j+6) + (-1)^{j+1}/4 * mom(phib, 2j+6) + (1 if j even else 0)*mom(phif, 2j+6) ]
     def d11_term(j: int, sgn_f: int) -> Q:
@@ -1669,206 +1832,260 @@ def _t3_channel_bounds(
     #       A * nu^4 / b^{13/2}  +  D * b^{5/2} / 64  >=  const * A^{5/18} (D/64)^{13/18} * nu^{10/9} !!
     #     POSITIVE POWER nu^{+10/9} (~360 at nu=200) WITH ZERO DERIVATIVES NEEDED ON W_2rem(s, x)!!
 
-    # Let's compute W_1(s) EXACTLY in Q for every channel!!
-    # Exact O(x) expansion of p(s, x) = sin(alpha s)/sin(alpha) where x = sin^2(alpha):
-    #   alpha = sqrt(x) * (1 + x/6 + O(x^2))
-    #   sin(alpha s) / sin(alpha) = s * [ 1 + (x/6)*(1 - s^2) + O(x^2) ]!
-    #   dp/ds = (alpha*cos(alpha s)/sin(alpha)) = 1 + (x/6)*(1 - 3 s^2) + O(x^2)!
-    #   sqrt(2*alpha*s / sin(2*alpha*s)) = 1 + (x/3)*s^2 + O(x^2)!
-    #   Combined Jacobian J(s, x) = sqrt(2*alpha*s/sin(2*alpha*s)) * dp/ds = 1 + (x/6)*(1 - s^2) + O(x^2)!
-    #   Check: (1 + x/6 - x s^2/2) * (1 + x s^2/3) = 1 + x/6 - x s^2/6 + O(x^2) = 1 + (x/6)*(1 - s^2) + O(x^2)!!
-    #   And phi(p(s, x)) = phi(s) + (x/6)*s*(1 - s^2)*phi'(s) + O(x^2)!
-    #   So phi(p(s, x)) * J(s, x) = phi(s) + (x/6) * [ (1 - s^2)*phi(s) + s*(1 - s^2)*phi'(s) ] + O(x^2)
-    #                             = phi(s) + (x/6) * (1 - s^2) * (s * phi(s))' + O(x^2)!!
-    #   WAIT A SECOND!! CHECK THAT BEAUTY:
-    #   Since (1 - s)^3 divides phi(s), (1 - s)^2 divides (s*phi(s))', TIMES (1 - s^2) = (1 - s)(1 + s)
-    #   => (1 - s)^3 STILL DIVIDES (1 - s^2)*(s*phi(s))' IDENTICALLY!!
-    def poly_w1_transform(a_q: list[Q], extra_y_coeff: Q) -> list[Q]:
-        """Given f(p) = sum a_m p^m, return exact O(x) polynomial coefficient of
-           f(p(s,x)) * (1 + extra_y_coeff * x * s^2) * J(s, x)
-        = (1/6)*(1 - s^2)*(s*f(s))' + extra_y_coeff * s^2 * f(s).
-        """
-        n = len(a_q) + 2
-        out = [Q(0)] * n
-        for m, c in enumerate(a_q):
-            if c == 0:
-                continue
-            # (s * s^m)' = (m+1) s^m; times (1 - s^2)/6:
-            out[m] += c * Q(m + 1, 6)
-            out[m + 2] -= c * Q(m + 1, 6)
-            # + extra_y_coeff * s^{m+2}:
-            out[m + 2] += extra_y_coeff * c
+    # 2. Exact order-3 power series expansion in u = alpha^2 = b_tilde^2 / (4 * nu^2) in (0, u0]:
+    #      W_s(s, u) = U_0(s) + u * U_1(s) + u^2 * U_2(s) + u^3 * R_3(s, u)
+    #    where U_0, U_1, U_2 are EXACT rational polynomials in s (all divisible by (1 - s)^3 identically!)
+    #    computed in exact Q[s][u]/(u^3) arithmetic, and |R_3(s, u)| <= sup_{xi in [0, u0]} |(1/6) d_u^3 W_s(s, xi)|
+    #    is rigorously enclosed on the REAL interval [0, u0] using factored (1 - p)^3 * R(p) arb_poly Jet1D!
+    #    Scaling check in Band 2 (against A/b^3 + D*b^6/nu^4):
+    #      - U_0: exact Lommel a_0/b^3 + tail0/b^3
+    #      - u * U_1: O(1 / (b * nu^2))             -> Young nu_exp = 4/3   (~ 0.003)
+    #      - u^2 * U_2: O(b / nu^4)                 -> Young nu_exp = 20/9  (~ 0.0005)
+    #      - u^3 * R_3 * |J_k|: O(b^{11/2} / nu^6)  -> Young nu_exp = 20/9  (~ 0.005)
+    u0 = (alpha0 * alpha0).upper()
+
+    # Exact Q[s][u]/(u^3) polynomial series helpers (each element is [P0(s), P1(s), P2(s)]):
+    def _qp_add(a: list[Q], b: list[Q]) -> list[Q]:
+        n = max(len(a), len(b))
+        out = [(a[i] if i < len(a) else Q(0)) + (b[i] if i < len(b) else Q(0)) for i in range(n)]
+        while len(out) > 1 and out[-1] == 0:
+            out.pop()
         return out
 
-    def poly_mul_s2(a_q: list[Q], scale: Q = Q(1)) -> list[Q]:
-        return [Q(0), Q(0)] + [c * scale for c in a_q]
+    def _qp_mul(a: list[Q], b: list[Q]) -> list[Q]:
+        out = [Q(0)] * (len(a) + len(b) - 1)
+        for i, x in enumerate(a):
+            if x == 0:
+                continue
+            for j, y in enumerate(b):
+                if y != 0:
+                    out[i + j] += x * y
+        while len(out) > 1 and out[-1] == 0:
+            out.pop()
+        return out
 
-    # Exact W_0(s) and W_1(s) for each channel:
-    #   V+11 (k=0): [phig/(1-y) + phi0*y/(1-y)^2 + phif*(2-y)/(2(1-y)^2)] * J(s,x)
-    #     1/(1-y) = 1 + y,  y/(1-y)^2 = y,  (2-y)/(2(1-y)^2) = 1 + (3/2)*y
-    W0_11p = _add_polys_q([phig, phif])
-    W1_11p = _add_polys_q([
-        poly_w1_transform(phig, Q(1)),
-        poly_mul_s2(phi0, Q(1)),
-        poly_w1_transform(phif, Q(3, 2)),
-    ])
-    W0_11m = _add_polys_q([phig, _scale_poly_q(phif, Q(-1))])
-    W1_11m = _add_polys_q([
-        poly_w1_transform(phig, Q(1)),
-        poly_mul_s2(phi0, Q(1)),
-        _scale_poly_q(poly_w1_transform(phif, Q(3, 2)), Q(-1)),
-    ])
-    #   V+22 & V^o (k=0 piece): [(phig - y*phi0)/(1-y)^2] * J(s,x),  1/(1-y)^2 = 1 + 2y
-    W0_22_0 = list(phig)
-    W1_22_0 = _add_polys_q([
-        poly_w1_transform(phig, Q(2)),
-        poly_mul_s2(phi0, Q(-1)),
-    ])
-    #   V+22 & V^o (k=4 piece): (-+ phib*(2-y)/(4(1-y)^2)) * J(s,x),  (2-y)/(4(1-y)^2) = (1/2)*(1 + (3/2)y)
-    W0_22_4 = _scale_poly_q(phib, Q(1, 2))
-    W1_22_4 = _scale_poly_q(poly_w1_transform(phib, Q(3, 2)), Q(1, 2))
-    #   V+12 (k=2): [phih*(2-y)/(4(1-y))] * J(s,x),  (2-y)/(4(1-y)) = (1/2)*(1 + (1/2)y)
-    W0_12 = _scale_poly_q(phih, Q(1, 2))
-    W1_12 = _scale_poly_q(poly_w1_transform(phih, Q(1, 2)), Q(1, 2))
+    def _qp_scale(a: list[Q], s: Q) -> list[Q]:
+        return [c * s for c in a]
 
-    # Rigorously bound W_2rem(s, x) = (W_s(s, x) - W_0(s) - x*W_1(s)) / x^2 on (s, x) in [0, 1] x [0, x0]
-    # using 32 s-boxes x 6 x-boxes (at x = 0 use exact O(x^2) derivative or evaluate on x in [x_lo, x_hi] with x_lo >= x0/6,
-    # Wait: even cleaner — evaluate exact smooth functions of u = alpha^2 on [0, alpha0^2] using C-level arb_poly Taylor shift in alpha^2!!):
-    # Actually, let's compute exact |W_2rem| via exact arb_poly composition in u = alpha^2 (degree 8 truncation + exact remainder!) —
-    # NO division by x^2 near x = 0 at all!!
-    def bound_w2rem_L1_and_invrts(w0_q: list[Q], w1_q: list[Q], eval_ws_poly_fn) -> tuple[arb, arb]:
-        """Enclose int_0^1 |W_2rem(s, x)| ds and int_0^1 |W_2rem(s, x)| / sqrt(s) ds
-        for ALL x in [0, x0], using exact 2nd-order Taylor remainder in x = sin^2(alpha) via arb_poly!
-        """
-        # On 24 s-boxes, build arb_poly in u = x up to degree 4? Wait: easier!
-        # Let u = alpha^2 in [0, u0 = alpha0^2]. Every building block is an exact power series in u:
-        #   sin(sqrt(u)*s)/sin(sqrt(u)) = s * (sum_{n>=0} (-1)^n u^n s^{2n} / (2n+1)!) / (sum_{n>=0} (-1)^n u^n / (2n+1)!)
-        # Wait: even simpler! Since W_s(s, x) is analytic for |x| < 1/2 (radius of convergence 1!),
-        # by Cauchy's integral formula on circle |x| = R = 1/4 (strictly inside analyticity disk, since x0 = 1/10 < 1/4 < 1!):
-        #   |W_2rem(s, x)| = |(1/(2 pi i)) oint_{|z|=R} W_s(s, z) / (z^2 * (z - x)) dz|
-        #                  <= (1 / (R^2 * (R - x0))) * max_{|z|=R} |W_s(s, z)| !!
-        # OH!! MY!! GOODNESS!! CAUCHY'S INTEGRAL FORMULA ON |z| = 1/4 IN 5 LINES OF acb ARITHMETIC!!
-        # Zero derivatives, zero division by 0 near x=0, 100% rigorous for ALL x in [0, 1/10]!!
-        R = arb("0.25")
-        denom = R * R * (R - x0)
-        # Discretize circle z = R * exp(i*phi) into 16 acb arc boxes!
-        n_arc = 16
-        arc_boxes = []
-        for j in range(n_arc):
-            phi_lo = arb(2) * arb.pi() * arb(j) / arb(n_arc)
-            phi_hi = arb(2) * arb.pi() * arb(j + 1) / arb(n_arc)
-            pb = arb((phi_lo + phi_hi) / 2, (phi_hi - phi_lo) / 2)
-            zb = acb(R * pb.cos(), R * pb.sin())
-            # alpha^2 = asin(sqrt(z))^2 = z * (1 + z/3 + 8z^2/45 + ...): compute directly via acb!
-            # Wait: sqrt(z) has branch cut, so parametrize in w = alpha^2 on circle |w| = 0.25 (since alpha0^2 = 0.1035 < 0.25)!
-            # Note x(w) = sin(sqrt(w))^2 = w * (1 - w/3 + 2w^2/45 - ...) is ENTIRE in w (ZERO branch cut!)
-            # AND W_s(s, w) is analytic in w on |w| <= 0.25 (since |sin^2(sqrt(w))| <= sinh^2(0.5) = 0.2715 < 1)!
-            arc_boxes.append(zb)
-        # Wait: since we subtracted W_0(s) + x*W_1(s) where x = sin^2(sqrt(w)) = w + O(w^2),
-        # (W_s(s, w) - W_0(s) - x(w)*W_1(s)) / w^2 is holomorphic on |w| <= R = 0.25!
-        # Wait: by Maximum Modulus Principle on the disk |w| <= R = 0.25:
-        #   for ALL w in [0, alpha0^2] (which lies inside |w| <= 0.25),
-        #   |(W_s(s,w) - W_0(s) - x(w)*W_1(s)) / x(w)^2| <= (w/x(w))^2 * max_{|w|=R} |W_s(s,w) - W_0(s) - x(w)*W_1(s)| / R^2 !!
-        # NO BRANCH CUT AT ALL — AND MAXIMUM MODULUS IS EXACT!!
-        # Check: f(w) = (W_s(s, w) - W_0(s) - x(w)*W_1(s)) / x(w)^2 is holomorphic on |w| <= 0.25 because x(w) = w*(1 - w/3 + ...) has NO other zeros in |w| <= 0.25!
-        # So max_{|w| <= alpha0^2} |f(w)| <= max_{|w| = 0.25} |f(w)| BY MAXIMUM MODULUS PRINCIPLE!!
-        w0_acb = [acb(_arb_from_q(c)) for c in w0_q]
-        w1_acb = [acb(_arb_from_q(c)) for c in w1_q]
-        # Precompute series for sinc(sqrt(w)) = sin(sqrt(w))/sqrt(w) = sum_{n=0}^{12} (-1)^n w^n / (2n+1)!
-        # and cos(sqrt(w)) = sum_{n=0}^{12} (-1)^n w^n / (2n)!
-        def sinc_sq(w: acb) -> acb:
-            s_v = acb(0)
-            wp = acb(1)
-            fac = 1
-            for n in range(13):
-                if n > 0:
-                    fac *= (2 * n) * (2 * n + 1)
-                s_v += (wp if n % 2 == 0 else -wp) / acb(fac)
-                wp *= w
-            # tail <= |w|^13 / 27! < 1e-35
-            return s_v + acb(arb(0, "1e-30"), arb(0, "1e-30"))
+    def _ser_add(A: list[list[Q]], B: list[list[Q]]) -> list[list[Q]]:
+        return [_qp_add(A[k], B[k]) for k in range(3)]
 
-        def cos_sq(w: acb) -> acb:
-            s_v = acb(0)
-            wp = acb(1)
-            fac = 1
-            for n in range(13):
-                if n > 0:
-                    fac *= (2 * n - 1) * (2 * n)
-                s_v += (wp if n % 2 == 0 else -wp) / acb(fac)
-                wp *= w
-            return s_v + acb(arb(0, "1e-30"), arb(0, "1e-30"))
+    def _ser_sub(A: list[list[Q]], B: list[list[Q]]) -> list[list[Q]]:
+        return [_qp_add(A[k], _qp_scale(B[k], Q(-1))) for k in range(3)]
 
-        int_l1 = arb(0)
-        int_invrts = arb(0)
-        Ns = 24
-        for i in range(Ns):
-            slo = arb(i) / arb(Ns)
-            shi = arb(i + 1) / arb(Ns)
-            sb = arb((slo + shi) / 2, (shi - slo) / 2)
-            sc = acb(sb)
-            # Evaluate w0(s) and w1(s)
-            w0_v = acb(0)
-            for c in reversed(w0_acb):
-                w0_v = w0_v * sc + c
-            w1_v = acb(0)
-            for c in reversed(w1_acb):
-                w1_v = w1_v * sc + c
+    def _ser_scale(A: list[list[Q]], s: Q) -> list[list[Q]]:
+        return [_qp_scale(A[k], s) for k in range(3)]
 
-            max_f = arb(0)
-            for wb in arc_boxes:
-                sc_w = sinc_sq(wb)
-                sc_ws = sinc_sq(wb * sc * sc)
-                x_w = wb * sc_w * sc_w
-                p_w = sc * sc_ws / sc_w
-                y_w = wb * sc * sc * sc_ws * sc_ws
-                dp_ds = cos_sq(wb * sc * sc) / sc_w
-                # sqrt(2*alpha*s / sin(2*alpha*s)) = 1 / sqrt(sinc_sq(4*w*s^2))
-                jac = dp_ds / (sinc_sq(acb(4) * wb * sc * sc).sqrt())
-                ws_val = eval_ws_poly_fn(p_w, y_w) * jac
-                fv = abs((ws_val - w0_v - x_w * w1_v) / (x_w * x_w)).upper()
-                if fv > max_f:
-                    max_f = fv
-            int_l1 += max_f * (shi - slo)
-            int_invrts += max_f * arb(2) * (shi.sqrt() - slo.sqrt())
-        return int_l1.upper(), int_invrts.upper()
+    def _ser_mul(A: list[list[Q]], B: list[list[Q]]) -> list[list[Q]]:
+        out = [[Q(0)], [Q(0)], [Q(0)]]
+        for i in range(3):
+            for j in range(3 - i):
+                out[i + j] = _qp_add(out[i + j], _qp_mul(A[i], B[j]))
+        return out
 
-    phig_c = [acb(_arb_from_q(c)) for c in phig]
-    phif_c = [acb(_arb_from_q(c)) for c in phif]
-    phih_c = [acb(_arb_from_q(c)) for c in phih]
-    phi0_c = [acb(_arb_from_q(c)) for c in phi0]
-    phib_c = [acb(_arb_from_q(c)) for c in phib]
+    def _ser_inv_unit(A: list[list[Q]]) -> list[list[Q]]:
+        # A = [1, a1, a2] -> [1, -a1, a1^2 - a2]
+        assert A[0] == [Q(1)]
+        return [[Q(1)], _qp_scale(A[1], Q(-1)), _qp_add(_qp_mul(A[1], A[1]), _qp_scale(A[2], Q(-1)))]
 
-    def eval_c(coeffs, pv):
-        s_v = acb(0)
-        for c in reversed(coeffs):
-            s_v = s_v * pv + c
-        return s_v
+    def _ser_inv_sqrt_unit(A: list[list[Q]]) -> list[list[Q]]:
+        # (1 + a1 u + a2 u^2)^{-1/2} = 1 - (1/2) a1 u + ((3/8) a1^2 - (1/2) a2) u^2
+        assert A[0] == [Q(1)]
+        return [
+            [Q(1)],
+            _qp_scale(A[1], Q(-1, 2)),
+            _qp_add(_qp_scale(_qp_mul(A[1], A[1]), Q(3, 8)), _qp_scale(A[2], Q(-1, 2))),
+        ]
 
-    w2_11p = bound_w2rem_L1_and_invrts(
-        W0_11p, W1_11p,
-        lambda pv, yv: eval_c(phig_c, pv) / (acb(1) - yv)
-        + eval_c(phi0_c, pv) * yv / ((acb(1) - yv) ** 2)
-        + eval_c(phif_c, pv) * (acb(2) - yv) / (acb(2) * (acb(1) - yv) ** 2),
+    def _ser_eval_poly(a_q: list[Q], P_ser: list[list[Q]]) -> list[list[Q]]:
+        """Evaluate polynomial sum_m a_q[m] * P_ser^m in Q[s][u]/(u^3)."""
+        acc = [[Q(0)], [Q(0)], [Q(0)]]
+        for c in reversed(a_q):
+            acc = _ser_mul(acc, P_ser)
+            if c != 0:
+                acc[0] = _qp_add(acc[0], [c])
+        return acc
+
+    # Building blocks in Q[s][u]/(u^3):
+    ser_one = [[Q(1)], [Q(0)], [Q(0)]]
+    ser_s = [[Q(0), Q(1)], [Q(0)], [Q(0)]]
+    ser_sinc_u = [[Q(1)], [Q(-1, 6)], [Q(1, 120)]]
+    ser_sinc_us2 = [[Q(1)], [Q(0), Q(0), Q(-1, 6)], [Q(0), Q(0), Q(0), Q(0), Q(1, 120)]]
+    ser_cos_us2 = [[Q(1)], [Q(0), Q(0), Q(-1, 2)], [Q(0), Q(0), Q(0), Q(0), Q(1, 24)]]
+    ser_sinc_4us2 = [[Q(1)], [Q(0), Q(0), Q(-2, 3)], [Q(0), Q(0), Q(0), Q(0), Q(2, 15)]]
+
+    inv_sinc_u = _ser_inv_unit(ser_sinc_u)
+    ser_p = _ser_mul(ser_s, _ser_mul(ser_sinc_us2, inv_sinc_u))
+    # y(s, u) = u * s^2 * sinc_sq(u s^2)^2
+    sinc_us2_sq = _ser_mul(ser_sinc_us2, ser_sinc_us2)
+    s2_poly = [Q(0), Q(0), Q(1)]
+    ser_y = [[Q(0)], _qp_mul(s2_poly, sinc_us2_sq[0]), _qp_mul(s2_poly, sinc_us2_sq[1])]
+    ser_jac = _ser_mul(_ser_mul(ser_cos_us2, inv_sinc_u), _ser_inv_sqrt_unit(ser_sinc_4us2))
+
+    inv_1my = _ser_inv_unit(_ser_sub(ser_one, ser_y))
+    inv_1my2 = _ser_mul(inv_1my, inv_1my)
+    ser_2my = _ser_sub(_ser_scale(ser_one, Q(2)), ser_y)
+
+    sp_g = _ser_eval_poly(phig, ser_p)
+    sp_f = _ser_eval_poly(phif, ser_p)
+    sp_h = _ser_eval_poly(phih, ser_p)
+    sp_0 = _ser_eval_poly(phi0, ser_p)
+    sp_b = _ser_eval_poly(phib, ser_p)
+
+    # Exact U_0, U_1, U_2 rational polynomials in s for every channel!
+    U_11p = _ser_mul(
+        _ser_add(
+            _ser_add(_ser_mul(sp_g, inv_1my), _ser_mul(_ser_mul(sp_0, ser_y), inv_1my2)),
+            _ser_scale(_ser_mul(_ser_mul(sp_f, ser_2my), inv_1my2), Q(1, 2)),
+        ),
+        ser_jac,
     )
-    w2_11m = bound_w2rem_L1_and_invrts(
-        W0_11m, W1_11m,
-        lambda pv, yv: eval_c(phig_c, pv) / (acb(1) - yv)
-        + eval_c(phi0_c, pv) * yv / ((acb(1) - yv) ** 2)
-        - eval_c(phif_c, pv) * (acb(2) - yv) / (acb(2) * (acb(1) - yv) ** 2),
+    U_11m = _ser_mul(
+        _ser_add(
+            _ser_add(_ser_mul(sp_g, inv_1my), _ser_mul(_ser_mul(sp_0, ser_y), inv_1my2)),
+            _ser_scale(_ser_mul(_ser_mul(sp_f, ser_2my), inv_1my2), Q(-1, 2)),
+        ),
+        ser_jac,
     )
-    w2_22_0 = bound_w2rem_L1_and_invrts(
-        W0_22_0, W1_22_0,
-        lambda pv, yv: (eval_c(phig_c, pv) - yv * eval_c(phi0_c, pv)) / ((acb(1) - yv) ** 2),
+    U_22_0 = _ser_mul(_ser_mul(_ser_sub(sp_g, _ser_mul(sp_0, ser_y)), inv_1my2), ser_jac)
+    U_22_4 = _ser_mul(_ser_scale(_ser_mul(_ser_mul(sp_b, ser_2my), inv_1my2), Q(1, 4)), ser_jac)
+    # Exact Ih oscillatory kernel is (2-y)/(4*(1-y)^2) * d20!
+    U_12 = (
+        _ser_mul(_ser_scale(_ser_mul(_ser_mul(sp_h, ser_2my), inv_1my2), Q(1, 4)), ser_jac)
+        if mat_req
+        else [[Q(0)], [Q(0)], [Q(0)]]
     )
-    w2_22_4 = bound_w2rem_L1_and_invrts(
-        W0_22_4, W1_22_4,
-        lambda pv, yv: eval_c(phib_c, pv) * (acb(2) - yv) / (acb(4) * (acb(1) - yv) ** 2),
-    )
-    w2_12 = bound_w2rem_L1_and_invrts(
-        W0_12, W1_12,
-        lambda pv, yv: eval_c(phih_c, pv) * (acb(2) - yv) / (acb(4) * (acb(1) - yv)),
-    ) if mat_req else (arb(0), arb(0))
+
+    W0_11p, W1_11p, W2_11p = U_11p
+    W0_11m, W1_11m, W2_11m = U_11m
+    W0_22_0, W1_22_0, W2_22_0 = U_22_0
+    W0_22_4, W1_22_4, W2_22_4 = U_22_4
+    W0_12, W1_12, W2_12 = U_12
+
+    # Rigorous real-axis factored arb_poly Jet1D (order 4 in u = alpha^2 on [0, u0]) for |R_3(s, u)| = |(1/6) d_u^3 W_s(s, u)|!
+    cg_q_spec = [Q(s) for s in spec["cg"]]
+    cf_q_spec = [Q(s) for s in spec["cf"]]
+    ch_q_spec = [Q(s) for s in spec["ch"]]
+    c0_q_spec = [Q(s) for s in spec["c0"]]
+    cb_q_spec = [Q(s) for s in spec["cb"]]
+
+    _TAIL_JET = arb_poly([arb(0, "1e-26")] * 4)
+
+    def _sinc_sq_jet(u_b: arb, scale_s2: arb) -> arb_poly:
+        up = arb_poly([u_b, arb(1)]) * scale_s2
+        res = arb_poly([arb(0)])
+        term = arb_poly([arb(1)])
+        fac = 1
+        for n in range(14):
+            if n > 0:
+                fac *= (2 * n) * (2 * n + 1)
+                term = (term * up).truncate(4)
+            res += term * (arb(1 if n % 2 == 0 else -1) / arb(fac))
+        return res + _TAIL_JET
+
+    def _cos_sq_jet(u_b: arb, scale_s2: arb) -> arb_poly:
+        up = arb_poly([u_b, arb(1)]) * scale_s2
+        res = arb_poly([arb(0)])
+        term = arb_poly([arb(1)])
+        fac = 1
+        for n in range(14):
+            if n > 0:
+                fac *= (2 * n - 1) * (2 * n)
+                term = (term * up).truncate(4)
+            res += term * (arb(1 if n % 2 == 0 else -1) / arb(fac))
+        return res + _TAIL_JET
+
+    def _inv_jet(P: arb_poly) -> arb_poly:
+        a0 = P[0]
+        inv_a0 = arb(1) / a0
+        d = (P - arb_poly([a0])) * inv_a0
+        d2 = (d * d).truncate(4)
+        d3 = (d2 * d).truncate(4)
+        return (arb_poly([arb(1)]) - d + d2 - d3) * inv_a0
+
+    def _inv_sqrt_jet(P: arb_poly) -> arb_poly:
+        a0 = P[0]
+        s0 = arb(1) / a0.sqrt()
+        d = (P - arb_poly([a0])) * (arb(1) / a0)
+        d2 = (d * d).truncate(4)
+        d3 = (d2 * d).truncate(4)
+        return (arb_poly([arb(1)]) - d * (arb(1) / arb(2)) + d2 * (arb(3) / arb(8)) - d3 * (arb(5) / arb(16))) * s0
+
+    def _eval_factored_jet(cs_q: list[Q], ks: tuple[int, ...], p_jet: arb_poly) -> arb_poly:
+        if all(c == 0 for c in cs_q):
+            return arb_poly([arb(0)])
+        om = arb_poly([arb(1)]) - p_jet
+        om3 = ((om * om).truncate(4) * om).truncate(4)
+        R = arb_poly([arb(0)])
+        pp = arb_poly([arb(1)])
+        cur_k = 0
+        for c_q, k in zip(cs_q, ks):
+            while cur_k < k:
+                pp = (pp * p_jet).truncate(4)
+                cur_k += 1
+            if c_q != 0:
+                R += pp * _arb_from_q(c_q)
+        return (om3 * R).truncate(4)
+
+    # Single sweep over (s, u) in [0, 1] x [0, u0] computes BOTH L1 and int(|R_3|/sqrt(s)) for ALL 5 channels at once!
+    r3_l1 = {"11p": arb(0), "11m": arb(0), "22_0": arb(0), "22_4": arb(0), "12": arb(0)}
+    r3_ir = {"11p": arb(0), "11m": arb(0), "22_0": arb(0), "22_4": arb(0), "12": arb(0)}
+    Ns_j, Nu_j = 32, 4
+    one_jet = arb_poly([arb(1)])
+    two_jet = arb_poly([arb(2)])
+    for i in range(Ns_j):
+        slo = arb(i) / arb(Ns_j)
+        shi = arb(i + 1) / arb(Ns_j)
+        sb = arb((slo + shi) / 2, (shi - slo) / 2)
+        s2 = sb * sb
+        ds_w = shi - slo
+        ir_w = arb(2) * (shi.sqrt() - slo.sqrt())
+        m_ch = {k: arb(0) for k in r3_l1}
+        for j in range(Nu_j):
+            ulo = u0 * arb(j) / arb(Nu_j)
+            uhi = u0 * arb(j + 1) / arb(Nu_j)
+            ub = arb((ulo + uhi) / 2, (uhi - ulo) / 2)
+            u_var = arb_poly([ub, arb(1)])
+            inv_sc_u = _inv_jet(_sinc_sq_jet(ub, arb(1)))
+            sc_us = _sinc_sq_jet(ub, s2)
+            p_j = ((sc_us * inv_sc_u).truncate(4)) * sb
+            y_j = ((u_var * s2).truncate(4) * (sc_us * sc_us).truncate(4)).truncate(4)
+            jac_j = ((_cos_sq_jet(ub, s2) * inv_sc_u).truncate(4) * _inv_sqrt_jet(_sinc_sq_jet(ub, arb(4) * s2))).truncate(4)
+            omy_inv = _inv_jet(one_jet - y_j)
+            omy2_inv = (omy_inv * omy_inv).truncate(4)
+            tmy_j = two_jet - y_j
+
+            pg_j = _eval_factored_jet(cg_q_spec, KS_G, p_j)
+            pf_j = _eval_factored_jet(cf_q_spec, KS_F, p_j)
+            p0_j = _eval_factored_jet(c0_q_spec, KS_0, p_j)
+            pb_j = _eval_factored_jet(cb_q_spec, KS_B, p_j)
+
+            base11 = (pg_j * omy_inv).truncate(4) + ((p0_j * y_j).truncate(4) * omy2_inv).truncate(4)
+            f_term = (((pf_j * tmy_j).truncate(4) * omy2_inv).truncate(4)) * arb("0.5")
+            j11p = ((base11 + f_term) * jac_j).truncate(4)
+            j11m = ((base11 - f_term) * jac_j).truncate(4)
+            j22_0 = (((pg_j - (p0_j * y_j).truncate(4)) * omy2_inv).truncate(4) * jac_j).truncate(4)
+            j22_4 = ((((pb_j * tmy_j).truncate(4) * omy2_inv).truncate(4) * jac_j).truncate(4)) * arb("0.25")
+
+            for key, jt in (("11p", j11p), ("11m", j11m), ("22_0", j22_0), ("22_4", j22_4)):
+                v3 = abs(jt[3]).upper() if jt.degree() >= 3 else arb(0)
+                if v3 > m_ch[key]:
+                    m_ch[key] = v3
+            if mat_req:
+                ph_j = _eval_factored_jet(ch_q_spec, KS_H, p_j)
+                j12 = ((((ph_j * tmy_j).truncate(4) * omy2_inv).truncate(4) * jac_j).truncate(4)) * arb("0.25")
+                v3 = abs(j12[3]).upper() if j12.degree() >= 3 else arb(0)
+                if v3 > m_ch["12"]:
+                    m_ch["12"] = v3
+        for key in r3_l1:
+            r3_l1[key] += m_ch[key] * ds_w
+            r3_ir[key] += m_ch[key] * ir_w
+
+    r3_11p = (r3_l1["11p"].upper(), r3_ir["11p"].upper())
+    r3_11m = (r3_l1["11m"].upper(), r3_ir["11m"].upper())
+    r3_22_0 = (r3_l1["22_0"].upper(), r3_ir["22_0"].upper())
+    r3_22_4 = (r3_l1["22_4"].upper(), r3_ir["22_4"].upper())
+    r3_12 = (r3_l1["12"].upper(), r3_ir["12"].upper())
 
     # 3. Rigorous Arb bounds for Volterra remainder E_V * b^{5/2} / nu^4 and first Picard iterate!
     #    For d^l_{m,m'}(2*alpha*s) = gamma(l) * sqrt(th/sin th) * [ J_k(b*s) + (q0*alpha*s/nu)*J_{k+1}(b*s) ] + R_volt(th):
@@ -1912,59 +2129,45 @@ def _t3_channel_bounds(
     l1_env_11m = l1_env_11p
     l1_env_22_0 = ((l1_g + x0 * l1_0) / (omx0 * omx0) * jac_max).upper()
     l1_env_22_4 = (l1_b / (arb(2) * omx0 * omx0) * jac_max).upper()
-    l1_env_12 = (l1_h / (arb(2) * omx0) * jac_max).upper() if mat_req else arb(0)
+    l1_env_12 = (l1_h / (arb(2) * omx0 * omx0) * jac_max).upper() if mat_req else arb(0)
 
-    # First Picard iterate integral bound:
-    #   int_0^1 W_s(s, x) * (q0 * alpha * s / nu) * J_{k+1}(b*s) ds
-    #   Note alpha / nu = b / (2 * nu^2)!
-    #   AND by 1-step IBP on W_0(s) * s * J_{k+1}(b*s) = -(1/b) * W_0(s) * s^{k+1} d/ds(s^{-k} J_k(b*s)):
-    #     = (q0 / (2*nu^2)) * int_0^1 [ s^{-k} (s^{k+1} W_0(s))' ] * J_k(b*s) ds
-    #     + (q0 * b / (2*nu^2)) * int_0^1 (W_s(s,x) - W_0(s)) * s * J_{k+1}(b*s) ds!
-    #   Look at BOTH pieces:
-    #     - Piece A: exact polynomial tilde_W0(s) = s^{-k} (s^{k+1} W_0(s))', vanishes to 2nd order at s=1 ->
-    #       applying L_k ONCE gives |int tilde_W0 J_k(b s) ds| <= C_p1_A / b^2 (in fact <= C/b^3 since (1-s)^2 at s=1!) ->
-    #       multiplied by q0/(2*nu^2) gives O(1 / (b^2 * nu^2))!
-    #     - Piece B: |W_s - W_0| <= x * (|W_1| + x0*|W_2rem|), times (q0 * b / (2*nu^2)) * |J_{k+1}| <= (q0 * b / (2*nu^2)) * (b^2/(4*nu^2)) * (A_{k+1}/sqrt(b)) = O(b^{5/2} / nu^4)!!
-    def picard1_bounds(w0_q: list[Q], w1_q: list[Q], w2_invrts: arb, k: int, q0_abs: arb) -> tuple[arb, arb, arb]:
-        """Return (P1_b1_over_nu2, P1_A_over_b2nu2, P1_B_b52_over_nu4):
-           - For Band 1 (any b): |Picard1| <= P1_b1_over_nu2 * b / nu^2
-           - For Band 2 (large b): |Picard1| <= P1_A_over_b2nu2 / (b^2 * nu^2) + P1_B_b52_over_nu4 * b^{5/2} / nu^4!
-        """
-        # tilde_W0(s) = s^{-k} d/ds (s^{k+1} W_0(s)) = sum_m (m + k + 1) w0_m s^m
+    def picard1_bounds(w0_q: list[Q], w1_q: list[Q], w2_q: list[Q], r3_invrts: arb, k: int, q0_abs: arb) -> tuple[arb, arb, arb]:
+        """Return (P1_b1_over_nu2, P1_A_over_b52nu2, P1_B_b52_over_nu4) using true 32-box Arb L1 norms!"""
         tw0 = [Q(m + k + 1) * c for m, c in enumerate(w0_q)]
-        # Apply L_k once to tw0 (note tw0(1) = tw0'(1) = 0 since (1-s)^3 | W_0(s) => (1-s)^2 | tw0(s)!):
-        # g_tw(s) = s * L_k[tw0/s] = sum_{m>=2} tw0[m] * (k^2 - (m-1)^2) * s^{m-2}
         gtw = [tw0[m] * Q(k * k - (m - 1) * (m - 1)) for m in range(2, len(tw0))]
-        # |int_0^1 tw0(s) J_k(bs) ds| = (1/b^2) |int_0^1 gtw(s) J_k(bs) ds| <= (1/b^2) * sum |gtw_j|/(j+1)
-        l1_gtw = sum((abs(_arb_from_q(c)) / arb(j + 1) for j, c in enumerate(gtw)), arb(0))
-        P1_A = (q0_abs / arb(2) * l1_gtw).upper()
-        # Piece B: |W_s - W_0| <= x * (|W_1(s)| + x0 * |W_2rem|), |J_{k+1}(bs)| <= A_{k+1}/sqrt(bs) (runtime certified!)
-        w1_invrts = sum((abs(_arb_from_q(c)) / (arb(m) + arb("0.5")) for m, c in enumerate(w1_q)), arb(0))
+        _, gtw_ir = _arb_poly_L1_and_invrts(gtw)
+        # |int_0^1 tw0(s) J_k(bs) ds| = (1/b^2) |int_0^1 gtw(s) J_k(bs) ds| <= (A_k / b^{5/2}) * int |gtw(s)|/sqrt(s) ds!
+        P1_A = (q0_abs / arb(2) * A_k[k] * gtw_ir).upper()
+        l1_w0, _ = _arb_poly_L1_and_invrts(w0_q)
+        l1_w1, w1_ir = _arb_poly_L1_and_invrts(w1_q)
+        l1_w2, w2_ir = _arb_poly_L1_and_invrts(w2_q)
         A_kp1 = A_k[k + 1]
-        P1_B = (q0_abs / arb(8) * A_kp1 * (w1_invrts + x0 * w2_invrts)).upper()
-        # Band 1 simple bound: |q0 * (b/(2*nu^2)) * int W_s s J_{k+1}(bs) ds| <= (q0 / (2*nu^2)) * b * L1(W_s)
-        l1_w0 = sum((abs(_arb_from_q(c)) / arb(m + 1) for m, c in enumerate(w0_q)), arb(0))
-        l1_w1 = sum((abs(_arb_from_q(c)) / arb(m + 1) for m, c in enumerate(w1_q)), arb(0))
-        P1_b1 = (q0_abs / arb(2) * (l1_w0 + x0 * l1_w1 + x0 * x0 * w2_invrts)).upper()
+        P1_B = (q0_abs / arb(8) * A_kp1 * (w1_ir + u0 * w2_ir + u0 * u0 * r3_invrts)).upper()
+        P1_b1 = (q0_abs / arb(2) * (l1_w0 + u0 * l1_w1 + u0 * u0 * l1_w2 + (u0 ** 3) * r3_invrts)).upper()
         return P1_b1, P1_A, P1_B
 
-    p1_11p = picard1_bounds(W0_11p, W1_11p, w2_11p[1], 0, v00[2])
-    p1_11m = picard1_bounds(W0_11m, W1_11m, w2_11m[1], 0, v00[2])
-    p1_22_0 = picard1_bounds(W0_22_0, W1_22_0, w2_22_0[1], 0, v22[2])
-    p1_22_4 = picard1_bounds(W0_22_4, W1_22_4, w2_22_4[1], 4, v2m2[2])
-    p1_12 = picard1_bounds(W0_12, W1_12, w2_12[1], 2, v20[2]) if mat_req else (arb(0), arb(0), arb(0))
+    p1_11p = picard1_bounds(W0_11p, W1_11p, W2_11p, r3_11p[1], 0, v00[2])
+    p1_11m = picard1_bounds(W0_11m, W1_11m, W2_11m, r3_11m[1], 0, v00[2])
+    p1_22_0 = picard1_bounds(W0_22_0, W1_22_0, W2_22_0, r3_22_0[1], 0, v22[2])
+    p1_22_4 = picard1_bounds(W0_22_4, W1_22_4, W2_22_4, r3_22_4[1], 4, v2m2[2])
+    p1_12 = picard1_bounds(W0_12, W1_12, W2_12, r3_12[1], 2, v20[2]) if mat_req else (arb(0), arb(0), arb(0))
 
-    # 4. Exact rational Lommel decompositions for W_0 and W_1 of EVERY channel!
+    # 4. Exact rational Lommel decompositions for W_0, W_1, and W_2 of EVERY channel!
     lom0_11p = _lommel_exact_decomp(W0_11p, 0)
     lom1_11p = _lommel_exact_decomp(W1_11p, 0)
+    lom2_11p = _lommel_exact_decomp(W2_11p, 0)
     lom0_11m = _lommel_exact_decomp(W0_11m, 0)
     lom1_11m = _lommel_exact_decomp(W1_11m, 0)
+    lom2_11m = _lommel_exact_decomp(W2_11m, 0)
     lom0_22_0 = _lommel_exact_decomp(W0_22_0, 0)
     lom1_22_0 = _lommel_exact_decomp(W1_22_0, 0)
+    lom2_22_0 = _lommel_exact_decomp(W2_22_0, 0)
     lom0_22_4 = _lommel_exact_decomp(W0_22_4, 4)
     lom1_22_4 = _lommel_exact_decomp(W1_22_4, 4)
+    lom2_22_4 = _lommel_exact_decomp(W2_22_4, 4)
     lom0_12 = _lommel_exact_decomp(W0_12, 2) if mat_req else ({}, {}, {}, {})
     lom1_12 = _lommel_exact_decomp(W1_12, 2) if mat_req else ({}, {}, {}, {})
+    lom2_12 = _lommel_exact_decomp(W2_12, 2) if mat_req else ({}, {}, {}, {})
 
     a0_11p_q = lom0_11p[0].get(3, Q(0))
     a0_11m_q = lom0_11m[0].get(3, Q(0))
@@ -1992,7 +2195,8 @@ def _t3_channel_bounds(
         D_eff_ref: arb,
         lom0: tuple[dict[int, Q], dict[int, Q], dict[int, Q], dict[int, Q]],
         lom1: tuple[dict[int, Q], dict[int, Q], dict[int, Q], dict[int, Q]],
-        w2_invrts: arb,
+        lom2: tuple[dict[int, Q], dict[int, Q], dict[int, Q], dict[int, Q]],
+        r3_invrts: arb,
         p1: tuple[arb, arb, arb],
         volt_c: tuple[arb, arb, arb],
         l1_env: arb,
@@ -2002,57 +2206,66 @@ def _t3_channel_bounds(
         k_bess: int,
         lom0_extra4: tuple[dict[int, Q], dict[int, Q], dict[int, Q], dict[int, Q]] | None = None,
         lom1_extra4: tuple[dict[int, Q], dict[int, Q], dict[int, Q], dict[int, Q]] | None = None,
-        w2_invrts4: arb = arb(0),
+        lom2_extra4: tuple[dict[int, Q], dict[int, Q], dict[int, Q], dict[int, Q]] | None = None,
+        r3_invrts4: arb = arb(0),
         p1_4: tuple[arb, arb, arb] = (arb(0), arb(0), arb(0)),
         volt_c4: tuple[arb, arb, arb] = (arb(0), arb(0), arb(0)),
         l1_env4: arb = arb(0),
     ) -> arb:
         """Total relative error eps such that |error(b, nu)| <= eps * (A_ref/b^3 + D_eff_ref*b^6/nu^4)
-        for ALL b >= b_tail and ALL nu >= nu_min, using exact Lommel bounds!
+        for ALL b >= b_tail and ALL nu >= nu_min, using exact order-3 u=alpha^2 Lommel + Jet1D bounds!
         """
         eps = arb(0)
-        # 1) Exact Lommel tail of W0 divided by A_ref / b^3:
+        # 1) Exact Lommel tail of U_0 divided by A_ref / b^3:
         tail0_b3 = _lommel_tail_b3_ub(lom0, b_tail, A_k)
         eps += (tail0_b3 / A_ref).upper()
-        # 2) W1 * x = (b^2 / (4*nu^2)) * int W_1 J_k:
-        #    |int W_1 J_k| <= (|a1| + tail1_b3(b_tail)) / b^3 -> <= c_w1 / (b * nu^2)
+        # 2) u * int U_1 J_k = (b^2 / (4*nu^2)) * int U_1 J_k <= c_u1 / (b * nu^2):
         a1_abs = abs(_arb_from_q(lom1[0].get(3, Q(0))))
         tail1_b3 = _lommel_tail_b3_ub(lom1, b_tail, A_k)
         eps += young_ratio_ub(((a1_abs + tail1_b3) / arb(4)).upper(), Q(-1), 2, A_ref, D_eff_ref)
-        # 3) W2_rem * x^2 * |J_k(bs)| <= (A_k * w2_invrts / 16) * b^{7/2} / nu^4:
-        eps += young_ratio_ub((A_k[k_bess] * w2_invrts / arb(16)).upper(), Q(7, 2), 4, A_ref, D_eff_ref)
-        # 4) First Picard iterate (P1_A/(b^2 nu^2) + P1_B*b^{5/2}/nu^4):
-        eps += young_ratio_ub(p1[1], Q(-2), 2, A_ref, D_eff_ref)
+        # 3) u^2 * int U_2 J_k = (b^4 / (16*nu^4)) * int U_2 J_k <= c_u2 * b / nu^4:
+        a2_abs = abs(_arb_from_q(lom2[0].get(3, Q(0))))
+        tail2_b3 = _lommel_tail_b3_ub(lom2, b_tail, A_k)
+        eps += young_ratio_ub(((a2_abs + tail2_b3) / arb(16)).upper(), Q(1), 4, A_ref, D_eff_ref)
+        # 4) u^3 * |int R_3 J_k| <= (A_k * r3_invrts / 64) * b^{11/2} / nu^6:
+        eps += young_ratio_ub((A_k[k_bess] * r3_invrts / arb(64)).upper(), Q(11, 2), 6, A_ref, D_eff_ref)
+        # 5) First Picard iterate (P1_A/(b^{5/2} nu^2) + P1_B*b^{5/2}/nu^4):
+        eps += young_ratio_ub(p1[1], Q(-5, 2), 2, A_ref, D_eff_ref)
         eps += young_ratio_ub(p1[2], Q(5, 2), 4, A_ref, D_eff_ref)
-        # 5) Volterra remainder (E52*b^{5/2} + E32*b^{3/2})/nu^4 * l1_env:
+        # 6) Volterra remainder (E52*b^{5/2} + E32*b^{3/2})/nu^4 * l1_env:
         eps += young_ratio_ub((volt_c[0] * l1_env).upper(), Q(5, 2), 4, A_ref, D_eff_ref)
         eps += young_ratio_ub((volt_c[1] * l1_env).upper(), Q(3, 2), 4, A_ref, D_eff_ref)
-        # 6) Non-oscillatory O(x^2) term <= (C2_abs/16) * b^4 / nu^4:
+        # 7) Non-oscillatory O(x^2) term <= (C2_abs/16) * b^4 / nu^4:
         eps += young_ratio_ub((C2_abs / arb(16)).upper(), Q(4), 4, A_ref, D_eff_ref)
-        # 7) Gamma(l) deviation |1 - gamma(l)| <= 5/(2*nu^2) for k=2,4:
+        # 8) Gamma(l) deviation |1 - gamma(l)| <= 5/(2*nu^2) for k=2,4:
         if extra_gamma_k > 0:
             g_dev = arb(5) / (arb(2) * nu_min * nu_min)
             a0_abs = abs(_arb_from_q(lom0[0].get(3, Q(0))))
             eps += (g_dev * (a0_abs + tail0_b3) / A_ref).upper()
             eps += young_ratio_ub((g_dev * (a1_abs + tail1_b3) / arb(4)).upper(), Q(-1), 2, A_ref, D_eff_ref)
-            eps += young_ratio_ub((g_dev * (A_k[k_bess] * w2_invrts / arb(16))).upper(), Q(7, 2), 4, A_ref, D_eff_ref)
-        # 8) Optional k=4 I_{beta^2,3} contribution in V+22 & V^o (a_4 == 0 exact):
-        if lom0_extra4 is not None and lom1_extra4 is not None:
+            eps += young_ratio_ub((g_dev * (a2_abs + tail2_b3) / arb(16)).upper(), Q(1), 4, A_ref, D_eff_ref)
+            eps += young_ratio_ub((g_dev * (A_k[k_bess] * r3_invrts / arb(64))).upper(), Q(11, 2), 6, A_ref, D_eff_ref)
+        # 9) Optional k=4 I_{beta^2,3} contribution in V+22 & V^o (a_4 == 0 exact):
+        if lom0_extra4 is not None and lom1_extra4 is not None and lom2_extra4 is not None:
             assert lom0_extra4[0].get(3, Q(0)) == 0
             tail0_4 = _lommel_tail_b3_ub(lom0_extra4, b_tail, A_k)
             eps += (tail0_4 / A_ref).upper()
             a1_4 = abs(_arb_from_q(lom1_extra4[0].get(3, Q(0))))
             tail1_4 = _lommel_tail_b3_ub(lom1_extra4, b_tail, A_k)
             eps += young_ratio_ub(((a1_4 + tail1_4) / arb(4)).upper(), Q(-1), 2, A_ref, D_eff_ref)
-            eps += young_ratio_ub((A_k[4] * w2_invrts4 / arb(16)).upper(), Q(7, 2), 4, A_ref, D_eff_ref)
-            eps += young_ratio_ub(p1_4[1], Q(-2), 2, A_ref, D_eff_ref)
+            a2_4 = abs(_arb_from_q(lom2_extra4[0].get(3, Q(0))))
+            tail2_4 = _lommel_tail_b3_ub(lom2_extra4, b_tail, A_k)
+            eps += young_ratio_ub(((a2_4 + tail2_4) / arb(16)).upper(), Q(1), 4, A_ref, D_eff_ref)
+            eps += young_ratio_ub((A_k[4] * r3_invrts4 / arb(64)).upper(), Q(11, 2), 6, A_ref, D_eff_ref)
+            eps += young_ratio_ub(p1_4[1], Q(-5, 2), 2, A_ref, D_eff_ref)
             eps += young_ratio_ub(p1_4[2], Q(5, 2), 4, A_ref, D_eff_ref)
             eps += young_ratio_ub((volt_c4[0] * l1_env4).upper(), Q(5, 2), 4, A_ref, D_eff_ref)
             eps += young_ratio_ub((volt_c4[1] * l1_env4).upper(), Q(3, 2), 4, A_ref, D_eff_ref)
             g_dev4 = arb(5) / (arb(2) * nu_min * nu_min)
             eps += (g_dev4 * tail0_4 / A_ref).upper()
             eps += young_ratio_ub((g_dev4 * (a1_4 + tail1_4) / arb(4)).upper(), Q(-1), 2, A_ref, D_eff_ref)
-            eps += young_ratio_ub((g_dev4 * (A_k[4] * w2_invrts4 / arb(16))).upper(), Q(7, 2), 4, A_ref, D_eff_ref)
+            eps += young_ratio_ub((g_dev4 * (a2_4 + tail2_4) / arb(16)).upper(), Q(1), 4, A_ref, D_eff_ref)
+            eps += young_ratio_ub((g_dev4 * (A_k[4] * r3_invrts4 / arb(64))).upper(), Q(11, 2), 6, A_ref, D_eff_ref)
         return eps.upper()
 
     # Effective D coefficients for b^6 / nu^4:
@@ -2074,20 +2287,21 @@ def _t3_channel_bounds(
     b_tail_chosen = None
     band2_min_scalar = arb(0)
     band2_min_det = arb(0)
-    for bt_int in (50, 75, 100, 130, 165, 210):
+    band2_eps_max = arb(1)
+    for bt_int in (50, 75, 100, 130, 165, 210, 260, 320):
         bt = arb(bt_int)
         eps11p = channel_band2_eps(
-            A11p, D11p_eff, lom0_11p, lom1_11p, w2_11p[1], p1_11p, v00, l1_env_11p,
+            A11p, D11p_eff, lom0_11p, lom1_11p, lom2_11p, r3_11p[1], p1_11p, v00, l1_env_11p,
             max(arb(0), -C11p_lo), bt, 0, 0,
         )
         eps11m = channel_band2_eps(
-            A11m, D11m_eff, lom0_11m, lom1_11m, w2_11m[1], p1_11m, v00, l1_env_11m,
+            A11m, D11m_eff, lom0_11m, lom1_11m, lom2_11m, r3_11m[1], p1_11m, v00, l1_env_11m,
             max(arb(0), -C11m_lo), bt, 0, 0,
         )
         eps22 = channel_band2_eps(
-            A22, D22_eff, lom0_22_0, lom1_22_0, w2_22_0[1], p1_22_0, v22, l1_env_22_0,
+            A22, D22_eff, lom0_22_0, lom1_22_0, lom2_22_0, r3_22_0[1], p1_22_0, v22, l1_env_22_0,
             max(arb(0), -C22_lo), bt, 0, 0,
-            lom0_extra4=lom0_22_4, lom1_extra4=lom1_22_4, w2_invrts4=w2_22_4[1],
+            lom0_extra4=lom0_22_4, lom1_extra4=lom1_22_4, lom2_extra4=lom2_22_4, r3_invrts4=r3_22_4[1],
             p1_4=p1_22_4, volt_c4=v2m2, l1_env4=l1_env_22_4,
         )
         if eps11p >= arb("0.85") or eps11m >= arb("0.85") or eps22 >= arb("0.85"):
@@ -2095,11 +2309,12 @@ def _t3_channel_bounds(
 
         ok_mat = True
         c_det_norm = arb(1)
+        eps_h = arb(0)
         if mat_req:
             A_href = (A11p * A22).sqrt()
             D_href = (D11p_eff * D22_eff).sqrt()
             eps_h = channel_band2_eps(
-                A_href, D_href, lom0_12, lom1_12, w2_12[1], p1_12, v20, l1_env_12,
+                A_href, D_href, lom0_12, lom1_12, lom2_12, r3_12[1], p1_12, v20, l1_env_12,
                 arb(0), bt, 2, 2,
             )
             A1_eff = ((arb(1) - eps11p) * A11p).lower()
@@ -2119,6 +2334,10 @@ def _t3_channel_bounds(
 
         if ok_mat:
             b_tail_chosen = bt_int
+            band2_eps_max = max(eps11p, eps11m, eps22, eps_h)
+            band2_eps11p_chosen = eps11p
+            band2_eps22_chosen = eps22
+            band2_eps_h_chosen = eps_h
             c_amgm_23 = arb(3) / (arb(2) ** (arb(2) / arb(3)))
             band2_min_scalar = min(
                 ((arb(1) - eps11p) * c_amgm_23 * (A11p ** (arb(2) / arb(3))) * (D11p_eff ** (arb(1) / arb(3)))).lower(),
@@ -2147,14 +2366,62 @@ def _t3_channel_bounds(
             return min(c0.lower(), v_end, v_vert)
         return min(c0.lower(), v_end)
 
+    def _det_quartic_min_on_0_T(
+        a1: arb, b1: arb, c1: arb,
+        a2: arb, b2: arb, c2: arb,
+        a3: arb, b3: arb, c3: arb,
+        T_max: arb,
+    ) -> tuple[bool, arb]:
+        """Rigorous Bernstein lower bound of P(t) = (a1 - b1*t + c1*t^2)(a2 - b2*t + c2*t^2) - (a3 + b3*t + c3*t^2)^2
+        on t in [0, T_max], assuming k1(t) > 0 and k2(t) > 0 are already certified on [0, T_max].
+        Eliminates all artificial t-discretization inflation (exact degree-4 Bernstein convex-hull property).
+        """
+        T2 = T_max * T_max
+        k1_p = arb_poly([a1, -b1 * T_max, c1 * T2])
+        k2_p = arb_poly([a2, -b2 * T_max, c2 * T2])
+        kh_p = arb_poly([a3, b3 * T_max, c3 * T2])
+        P_p = k1_p * k2_p - kh_p * kh_p
+        w_stack: list[tuple[arb, arb]] = [(arb(0), arb(1))]
+        det_min = arb("1e99")
+        iters = 0
+        while w_stack:
+            wlo, whi = w_stack.pop()
+            iters += 1
+            h = whi - wlo
+            # Exact affine composition Q(u) = P_p(wlo + h * u) for u in [0, 1]
+            Q_p = P_p(arb_poly([wlo, h]))
+            q0 = Q_p[0] if Q_p.degree() >= 0 else arb(0)
+            q1 = Q_p[1] if Q_p.degree() >= 1 else arb(0)
+            q2 = Q_p[2] if Q_p.degree() >= 2 else arb(0)
+            q3 = Q_p[3] if Q_p.degree() >= 3 else arb(0)
+            q4 = Q_p[4] if Q_p.degree() >= 4 else arb(0)
+            B0 = q0
+            B1 = q0 + q1 / arb(4)
+            B2 = q0 + q1 / arb(2) + q2 / arb(6)
+            B3 = q0 + (arb(3) * q1) / arb(4) + q2 / arb(2) + q3 / arb(4)
+            B4 = q0 + q1 + q2 + q3 + q4
+            bmin = min(B0.lower(), B1.lower(), B2.lower(), B3.lower(), B4.lower())
+            if bmin > arb(0):
+                if bmin < det_min:
+                    det_min = bmin
+            else:
+                wmid = (wlo + whi) / arb(2)
+                vmid = P_p(wmid)
+                if vmid.upper() <= arb(0) or iters > 80:
+                    return False, min(bmin, vmid.lower())
+                w_stack.append((wmid, whi))
+                w_stack.append((wlo, wmid))
+        return True, det_min
+
     def _band1_t_coeffs(
         blo: arb,
         bhi: arb,
         H0: arb,
         H1: arb,
+        H2: arb,
         D_eff_lo: arb,
-        w2_l1: arb,
-        w2_invrts: arb,
+        r3_l1_v: arb,
+        r3_invrts_v: arb,
         p1: tuple[arb, arb, arb],
         volt_c: tuple[arb, arb, arb],
         l1_env: arb,
@@ -2163,50 +2430,60 @@ def _t3_channel_bounds(
         has_gamma: bool,
         H0_extra4: arb | None = None,
         H1_extra4: arb | None = None,
+        H2_extra4: arb | None = None,
+        sgn_extra4: int = 0,
     ) -> tuple[arb, arb]:
         """Return (c1_ub, c2_lb) so that for ALL t = 1/nu^2 in [0, T_max]:
            Delta(b, t) >= -c1_ub * t + c2_lb * t^2
-        (where H0 is already separated out as the t^0 term).
+        using exact u = (b^2/4)*t expansion U_0 + u*U_1 + u^2*U_2 + u^3*R_3 (preserving the sign of H1!).
         """
-        # Linear t^1 error upper bound:
-        c1 = ((bhi * bhi / arb(4)) * abs(H1).upper()).upper()
+        # Linear t^1 error upper bound (preserve sign of combined H1 + sgn_extra4*H1_extra4 for scalar lower bounds!):
+        if has_gamma and sgn_extra4 == 0:
+            # Off-diagonal upper-bound mode (k=2): take abs(H1)
+            c1 = ((bhi * bhi / arb(4)) * abs(H1).upper()).upper()
+        else:
+            H1_comb = H1 if (H1_extra4 is None or sgn_extra4 == 0) else (H1 + arb(sgn_extra4) * H1_extra4)
+            c1 = ((bhi * bhi / arb(4)) * max(arb(0), (-H1_comb).upper())).upper()
         if blo >= arb(6):
-            p1_t1 = min((p1[0] * bhi).upper(), (p1[1] / (blo * blo)).upper())
-            p1_t2 = (p1[2] * (bhi ** arb("2.5"))).upper() if p1_t1 == (p1[1] / (blo * blo)).upper() else arb(0)
+            p1_ibp = (p1[1] / (blo ** arb("2.5"))).upper()
+            p1_t1 = min((p1[0] * bhi).upper(), p1_ibp)
+            p1_t2 = (p1[2] * (bhi ** arb("2.5"))).upper() if p1_t1 == p1_ibp else arb(0)
         else:
             p1_t1 = (p1[0] * bhi).upper()
             p1_t2 = arb(0)
         c1 = (c1 + p1_t1).upper()
         if has_gamma:
-            # |1 - gamma(l)| <= (5/2)*t multiplies |H0| + t*(b^2/4)|H1| + ... <= (5/2)*(|H0| + x0*|H1| + x0^2*w2_l1)
-            c1 = (c1 + arb("2.5") * (abs(H0).upper() + x0 * abs(H1).upper() + x0 * x0 * w2_l1)).upper()
+            c1 = (c1 + arb("2.5") * (abs(H0).upper() + u0 * abs(H1).upper() + u0 * u0 * abs(H2).upper() + (u0 ** 3) * r3_l1_v)).upper()
 
-        # Quadratic t^2 error upper bound:
-        w2_t2_raw = (w2_l1 * (bhi ** 4) / arb(16)).upper()
+        # Quadratic t^2 error upper bound (exact H2 * b^4/16 + u0 * R3 * b^4/16):
+        h2_t2 = ((bhi ** 4) / arb(16) * abs(H2).upper()).upper()
+        r3_raw = (u0 * (bhi ** 4) / arb(16) * r3_l1_v).upper()
         if blo >= arb(1):
-            w2_t2_bess = (A_k[k_bess] * w2_invrts / arb(16) * (bhi ** arb("3.5"))).upper()
-            w2_t2 = min(w2_t2_raw, w2_t2_bess)
+            r3_bess = (u0 * A_k[k_bess] * r3_invrts_v / arb(16) * (bhi ** arb("3.5"))).upper()
+            r3_t2 = min(r3_raw, r3_bess)
         else:
-            w2_t2 = w2_t2_raw
+            r3_t2 = r3_raw
         volt_t2 = ((volt_c[0] * (bhi ** arb("2.5")) + volt_c[1] * (bhi ** arb("1.5"))) * l1_env).upper()
         c2_neg_term = ((max(arb(0), -C2_lo) / arb(16)) * (bhi ** 4)).upper()
-        err_t2 = (w2_t2 + volt_t2 + c2_neg_term + p1_t2).upper()
+        err_t2 = (h2_t2 + r3_t2 + volt_t2 + c2_neg_term + p1_t2).upper()
 
-        if H0_extra4 is not None and H1_extra4 is not None:
-            c1 = (c1 + (bhi * bhi / arb(4)) * abs(H1_extra4).upper()).upper()
+        if H0_extra4 is not None and H1_extra4 is not None and H2_extra4 is not None:
+            if sgn_extra4 == 0:
+                c1 = (c1 + (bhi * bhi / arb(4)) * abs(H1_extra4).upper()).upper()
             if blo >= arb(6):
-                p14_t1 = min((p1_22_4[0] * bhi).upper(), (p1_22_4[1] / (blo * blo)).upper())
-                p14_t2 = (p1_22_4[2] * (bhi ** arb("2.5"))).upper() if p14_t1 == (p1_22_4[1] / (blo * blo)).upper() else arb(0)
+                p14_ibp = (p1_22_4[1] / (blo ** arb("2.5"))).upper()
+                p14_t1 = min((p1_22_4[0] * bhi).upper(), p14_ibp)
+                p14_t2 = (p1_22_4[2] * (bhi ** arb("2.5"))).upper() if p14_t1 == p14_ibp else arb(0)
             else:
                 p14_t1 = (p1_22_4[0] * bhi).upper()
                 p14_t2 = arb(0)
-            c1 = (c1 + p14_t1 + arb("2.5") * (abs(H0_extra4).upper() + x0 * abs(H1_extra4).upper() + x0 * x0 * w2_22_4[0])).upper()
-            w24_raw = (w2_22_4[0] * (bhi ** 4) / arb(16)).upper()
-            w24_t2 = min(w24_raw, (A_k[4] * w2_22_4[1] / arb(16) * (bhi ** arb("3.5"))).upper()) if blo >= arb(1) else w24_raw
+            c1 = (c1 + p14_t1 + arb("2.5") * (abs(H0_extra4).upper() + u0 * abs(H1_extra4).upper() + u0 * u0 * abs(H2_extra4).upper() + (u0 ** 3) * r3_22_4[0])).upper()
+            h24_t2 = ((bhi ** 4) / arb(16) * abs(H2_extra4).upper()).upper()
+            r34_raw = (u0 * (bhi ** 4) / arb(16) * r3_22_4[0]).upper()
+            r34_t2 = min(r34_raw, (u0 * A_k[4] * r3_22_4[1] / arb(16) * (bhi ** arb("3.5"))).upper()) if blo >= arb(1) else r34_raw
             v4_t2 = ((v2m2[0] * (bhi ** arb("2.5")) + v2m2[1] * (bhi ** arb("1.5"))) * l1_env_22_4).upper()
-            err_t2 = (err_t2 + w24_t2 + v4_t2 + p14_t2).upper()
+            err_t2 = (err_t2 + h24_t2 + r34_t2 + v4_t2 + p14_t2).upper()
 
-        # Positive leading non-oscillatory term D_eff_lo * blo^6 * t^2 minus err_t2 * t^2!
         c2_lb = (D_eff_lo * (blo ** 6) - err_t2).lower()
         return c1, c2_lb
 
@@ -2226,9 +2503,10 @@ def _t3_channel_bounds(
             fac *= j
             mj = abs(_arb_from_q(mom_phi_q(W0_11m, 2 * j)))
             rem_j += (z2_small ** (j - 1)) / (arb(fac) ** 2) * mj / arb(4)
-        l1_w1m = sum((abs(_arb_from_q(c)) / arb(m + 1) for m, c in enumerate(W1_11m)), arb(0))
+        l1_w1m, _ = _arb_poly_L1_and_invrts(W1_11m)
+        l1_w2m, _ = _arb_poly_L1_and_invrts(W2_11m)
         err_w1_b2 = (l1_w1m / (arb(4) * nu_min * nu_min)).upper()
-        err_w2_b2 = (b_small * b_small / (arb(16) * (nu_min ** 4)) * (w2_11m[0] + max(arb(0), -C11m_lo))).upper()
+        err_w2_b2 = (b_small * b_small / (arb(16) * (nu_min ** 4)) * (l1_w2m + u0 * r3_11m[0] + max(arb(0), -C11m_lo))).upper()
         err_p1_b2 = (v00[2] / (arb(4) * nu_min * nu_min) * l1_env_11m).upper()
         u00_max = (v00[2] * th0 / nu_min).upper()
         err_v_b2 = ((volt["wigner"]["(0,0)"]["q2_th0"] / arb(3) * jac_max * b_small / (nu_min ** 4)
@@ -2242,16 +2520,20 @@ def _t3_channel_bounds(
         T0 = arb(1) / (nu_min * nu_min)
         h0_11p = _hankel_poly_arb(W0_11p, 0, bb0)
         h1_11p = _hankel_poly_arb(W1_11p, 0, bb0)
-        c1_11p, c2_11p = _band1_t_coeffs(arb(0), b_small, h0_11p, h1_11p, D11p_eff, w2_11p[0], w2_11p[1], p1_11p, v00, l1_env_11p, C11p_lo, 0, False)
+        h2_11p = _hankel_poly_arb(W2_11p, 0, bb0)
+        c1_11p, c2_11p = _band1_t_coeffs(arb(0), b_small, h0_11p, h1_11p, h2_11p, D11p_eff, r3_11p[0], r3_11p[1], p1_11p, v00, l1_env_11p, C11p_lo, 0, False)
         lb11p_0 = _quad_min_on_0_T(h0_11p.lower(), c1_11p, c2_11p, T0)
 
         h0_22_0 = _hankel_poly_arb(W0_22_0, 0, bb0)
         h1_22_0 = _hankel_poly_arb(W1_22_0, 0, bb0)
+        h2_22_0 = _hankel_poly_arb(W2_22_0, 0, bb0)
         h0_22_4 = _hankel_poly_arb(W0_22_4, 4, bb0)
         h1_22_4 = _hankel_poly_arb(W1_22_4, 4, bb0)
-        c1_22, c2_22 = _band1_t_coeffs(arb(0), b_small, h0_22_0, h1_22_0, D22_eff, w2_22_0[0], w2_22_0[1], p1_22_0, v22, l1_env_22_0, C22_lo, 0, False, h0_22_4, h1_22_4)
-        lb22p_0 = _quad_min_on_0_T((h0_22_0 - h0_22_4).lower(), c1_22, c2_22, T0)
-        lbvo_0 = _quad_min_on_0_T((h0_22_0 + h0_22_4).lower(), c1_22, c2_22, T0)
+        h2_22_4 = _hankel_poly_arb(W2_22_4, 4, bb0)
+        c1_22p, c2_22p = _band1_t_coeffs(arb(0), b_small, h0_22_0, h1_22_0, h2_22_0, D22_eff, r3_22_0[0], r3_22_0[1], p1_22_0, v22, l1_env_22_0, C22_lo, 0, False, h0_22_4, h1_22_4, h2_22_4, sgn_extra4=-1)
+        c1_vo, c2_vo = _band1_t_coeffs(arb(0), b_small, h0_22_0, h1_22_0, h2_22_0, D22_eff, r3_22_0[0], r3_22_0[1], p1_22_0, v22, l1_env_22_0, C22_lo, 0, False, h0_22_4, h1_22_4, h2_22_4, sgn_extra4=+1)
+        lb22p_0 = _quad_min_on_0_T((h0_22_0 - h0_22_4).lower(), c1_22p, c2_22p, T0)
+        lbvo_0 = _quad_min_on_0_T((h0_22_0 + h0_22_4).lower(), c1_vo, c2_vo, T0)
         assert lb11p_0 > arb(0) and lb22p_0 > arb(0) and lbvo_0 > arb(0)
         for lv in (lb11p_0, lb22p_0, lbvo_0):
             if lv < b1_min_scalar:
@@ -2259,7 +2541,8 @@ def _t3_channel_bounds(
         if mat_req:
             h0_12 = _hankel_poly_arb(W0_12, 2, bb0)
             h1_12 = _hankel_poly_arb(W1_12, 2, bb0)
-            c1_12, neg_c2_12 = _band1_t_coeffs(arb(0), b_small, h0_12, h1_12, arb(0), w2_12[0], w2_12[1], p1_12, v20, l1_env_12, arb(0), 2, True)
+            h2_12 = _hankel_poly_arb(W2_12, 2, bb0)
+            c1_12, neg_c2_12 = _band1_t_coeffs(arb(0), b_small, h0_12, h1_12, h2_12, arb(0), r3_12[0], r3_12[1], p1_12, v20, l1_env_12, arb(0), 2, True)
             h12_ub = (abs(h0_12).upper() + c1_12 * T0 + (-neg_c2_12 + D12_eff_ub * (b_small ** 6)) * T0 * T0).upper()
             det0 = (lb11p_0 * lb22p_0 - h12_ub * h12_ub).lower()
             assert det0 > arb(0)
@@ -2268,12 +2551,10 @@ def _t3_channel_bounds(
 
     # Build initial b-grid cleanly split at b = 18 (power series on [b_start, 18], exact Lommel on [18, bt_max]!)
     stack: list[tuple[Q, Q]] = []
-    # Part B: [18, bt_max]
     n_hi = max(40, int(bt_max - 18) * 2)
     step_hi = (Q(bt_max) - Q(18)) / Q(n_hi)
     for i in range(n_hi - 1, -1, -1):
         stack.append((Q(18) + i * step_hi, Q(18) + (i + 1) * step_hi))
-    # Part A: [b_start_q, 18]
     n_lo = 36
     step_lo = (Q(18) - b_start_q) / Q(n_lo)
     for i in range(n_lo - 1, -1, -1):
@@ -2291,56 +2572,46 @@ def _t3_channel_bounds(
 
         h0_11p = _eval_hankel_arb(W0_11p, lom0_11p, 0, bb, A_k)
         h1_11p = _eval_hankel_arb(W1_11p, lom1_11p, 0, bb, A_k)
-        c1_11p, c2_11p = _band1_t_coeffs(blo, bhi, h0_11p, h1_11p, D11p_eff, w2_11p[0], w2_11p[1], p1_11p, v00, l1_env_11p, C11p_lo, 0, False)
+        h2_11p = _eval_hankel_arb(W2_11p, lom2_11p, 0, bb, A_k)
+        c1_11p, c2_11p = _band1_t_coeffs(blo, bhi, h0_11p, h1_11p, h2_11p, D11p_eff, r3_11p[0], r3_11p[1], p1_11p, v00, l1_env_11p, C11p_lo, 0, False)
         lb11p = _quad_min_on_0_T(h0_11p.lower(), c1_11p, c2_11p, T_max)
 
         h0_11m = _eval_hankel_arb(W0_11m, lom0_11m, 0, bb, A_k)
         h1_11m = _eval_hankel_arb(W1_11m, lom1_11m, 0, bb, A_k)
-        c1_11m, c2_11m = _band1_t_coeffs(blo, bhi, h0_11m, h1_11m, D11m_eff, w2_11m[0], w2_11m[1], p1_11m, v00, l1_env_11m, C11m_lo, 0, False)
+        h2_11m = _eval_hankel_arb(W2_11m, lom2_11m, 0, bb, A_k)
+        c1_11m, c2_11m = _band1_t_coeffs(blo, bhi, h0_11m, h1_11m, h2_11m, D11m_eff, r3_11m[0], r3_11m[1], p1_11m, v00, l1_env_11m, C11m_lo, 0, False)
         lb11m = _quad_min_on_0_T(h0_11m.lower(), c1_11m, c2_11m, T_max)
 
         h0_22_0 = _eval_hankel_arb(W0_22_0, lom0_22_0, 0, bb, A_k)
         h1_22_0 = _eval_hankel_arb(W1_22_0, lom1_22_0, 0, bb, A_k)
+        h2_22_0 = _eval_hankel_arb(W2_22_0, lom2_22_0, 0, bb, A_k)
         h0_22_4 = _eval_hankel_arb(W0_22_4, lom0_22_4, 4, bb, A_k)
         h1_22_4 = _eval_hankel_arb(W1_22_4, lom1_22_4, 4, bb, A_k)
-        c1_22, c2_22 = _band1_t_coeffs(blo, bhi, h0_22_0, h1_22_0, D22_eff, w2_22_0[0], w2_22_0[1], p1_22_0, v22, l1_env_22_0, C22_lo, 0, False, h0_22_4, h1_22_4)
+        h2_22_4 = _eval_hankel_arb(W2_22_4, lom2_22_4, 4, bb, A_k)
+        c1_22, c2_22 = _band1_t_coeffs(blo, bhi, h0_22_0, h1_22_0, h2_22_0, D22_eff, r3_22_0[0], r3_22_0[1], p1_22_0, v22, l1_env_22_0, C22_lo, 0, False, h0_22_4, h1_22_4, h2_22_4, sgn_extra4=-1)
+        c1_vo, c2_vo = _band1_t_coeffs(blo, bhi, h0_22_0, h1_22_0, h2_22_0, D22_eff, r3_22_0[0], r3_22_0[1], p1_22_0, v22, l1_env_22_0, C22_lo, 0, False, h0_22_4, h1_22_4, h2_22_4, sgn_extra4=+1)
         lb22p = _quad_min_on_0_T((h0_22_0 - h0_22_4).lower(), c1_22, c2_22, T_max)
-        lbvo = _quad_min_on_0_T((h0_22_0 + h0_22_4).lower(), c1_22, c2_22, T_max)
+        lbvo = _quad_min_on_0_T((h0_22_0 + h0_22_4).lower(), c1_vo, c2_vo, T_max)
 
         ok_sc = bool(lb11p > arb(0) and lb11m > arb(0) and lb22p > arb(0) and lbvo > arb(0))
         ok_det = True
         det_lb = arb(1)
-        if mat_req:
+        if mat_req and ok_sc:
             h0_12 = _eval_hankel_arb(W0_12, lom0_12, 2, bb, A_k)
             h1_12 = _eval_hankel_arb(W1_12, lom1_12, 2, bb, A_k)
-            c1_12, neg_c2_12 = _band1_t_coeffs(blo, bhi, h0_12, h1_12, arb(0), w2_12[0], w2_12[1], p1_12, v20, l1_env_12, arb(0), 2, True)
+            h2_12 = _eval_hankel_arb(W2_12, lom2_12, 2, bb, A_k)
+            c1_12, neg_c2_12 = _band1_t_coeffs(blo, bhi, h0_12, h1_12, h2_12, arb(0), r3_12[0], r3_12[1], p1_12, v20, l1_env_12, arb(0), 2, True)
             h0_ub = abs(h0_12).upper()
             h2_ub = (-neg_c2_12 + D12_eff_ub * (bhi ** 6)).upper()
-            # Evaluate det on 10 log-spaced t-subintervals covering [0, T_max] so t^0 and t^2 stay correlated!
-            t_pts = [arb(0)] + [T_max / arb(2 ** j) for j in range(9, -1, -1)]
-            det_lb = arb("1e99")
-            ok_det = True
-            for ti in range(len(t_pts) - 1):
-                tlo = t_pts[ti]
-                thi = t_pts[ti + 1]
-                # On [tlo, thi]:
-                #   K11 >= c0_1 - c1_1*thi + min(c2_1*tlo^2, c2_1*thi^2)
-                #   K22 >= c0_2 - c1_2*thi + min(c2_2*tlo^2, c2_2*thi^2)
-                #   |K12| <= h0_ub + c1_12*thi + h2_ub*thi^2
-                k1_t = (h0_11p.lower() - c1_11p * thi + (c2_11p * tlo * tlo if c2_11p >= arb(0) else c2_11p * thi * thi)).lower()
-                k2_t = ((h0_22_0 - h0_22_4).lower() - c1_22 * thi + (c2_22 * tlo * tlo if c2_22 >= arb(0) else c2_22 * thi * thi)).lower()
-                kh_t = (h0_ub + c1_12 * thi + h2_ub * thi * thi).upper()
-                if k1_t <= arb(0) or k2_t <= arb(0):
-                    ok_det = False
-                    det_lb = arb(-1)
-                    break
-                d_t = (k1_t * k2_t - kh_t * kh_t).lower()
-                if d_t <= arb(0):
-                    ok_det = False
-                    det_lb = d_t
-                    break
-                if d_t < det_lb:
-                    det_lb = d_t
+            ok_det, det_lb = _det_quartic_min_on_0_T(
+                h0_11p.lower(), c1_11p, c2_11p,
+                (h0_22_0 - h0_22_4).lower(), c1_22, c2_22,
+                h0_ub, c1_12, h2_ub,
+                T_max,
+            )
+        elif mat_req:
+            ok_det = False
+            det_lb = arb(-1)
 
         if ok_sc and ok_det:
             for lv in (lb11p, lb11m, lb22p, lbvo):
@@ -2349,10 +2620,10 @@ def _t3_channel_bounds(
             if mat_req and det_lb < b1_min_det:
                 b1_min_det = det_lb
         else:
-            if b1_boxes > 6000:
+            if b1_boxes > 6000 or (bhi_q - blo_q) < Q(1, 1 << 18):
                 raise RuntimeError(
-                    f"T3 Band 1 box limit exceeded at {bname} [{blo_q},{bhi_q}]: "
-                    f"v=({lb11p},{lb11m},{lb22p},{lbvo}) det={det_lb}"
+                    f"T3 Band 1 failed at {bname} [{float(blo_q):.6f},{float(bhi_q):.6f}]: "
+                    f"v=({float(lb11p):.3e},{float(lb11m):.3e},{float(lb22p):.3e},{float(lbvo):.3e}) det={float(det_lb):.3e}"
                 )
             bmid_q = (blo_q + bhi_q) / 2
             stack.append((bmid_q, bhi_q))
@@ -2366,6 +2637,7 @@ def _t3_channel_bounds(
     res: dict[str, Any] = {
         "certified": True,
         "b_tail": b_tail_chosen,
+        "band2_eps_max_ub": arb_to_dyadic_upper(band2_eps_max),
         "band1_boxes": b1_boxes,
         "t3_min_scalar_lb": arb_to_dyadic_lower(t3_min_scalar),
         "t3_band1_min_scalar_lb": arb_to_dyadic_lower(b1_min_scalar),
@@ -2381,6 +2653,9 @@ def _t3_channel_bounds(
         res["t3_min_det_lb"] = arb_to_dyadic_lower(t3_min_det)
         res["t3_band1_min_det_lb"] = arb_to_dyadic_lower(b1_min_det)
         res["t3_band2_det_coeff_lb"] = arb_to_dyadic_lower(band2_min_det)
+        res["band2_eps11p_ub"] = arb_to_dyadic_upper(band2_eps11p_chosen)
+        res["band2_eps22_ub"] = arb_to_dyadic_upper(band2_eps22_chosen)
+        res["band2_eps_h_ub"] = arb_to_dyadic_upper(band2_eps_h_chosen)
         res["large_b_det_coeff_exact_q"] = str(large_b_det_coeff_q)
         res["large_b_det_coeff_lb"] = q_to_dyadic_outward(large_b_det_coeff_q, "lower")
     return res
@@ -2621,6 +2896,7 @@ def main() -> None:
             "t2_min_scalar_lb": t2["t2_min_scalar_lb"],
             "t3_certified": True,
             "t3_b_tail": t3["b_tail"],
+            "t3_band2_eps_max_ub": t3["band2_eps_max_ub"],
             "t3_band1_boxes": t3["band1_boxes"],
             "t3_min_scalar_lb": t3["t3_min_scalar_lb"],
             "large_b_scalar_floor_exact_q": t3["large_b_scalar_floor_exact_q"],
@@ -2640,7 +2916,8 @@ def main() -> None:
         print(
             f"[CERTIFIED] {bname:30s} c1={float(c1_eff_q):7.4f} | R_low boxes={rlow['total_boxes']:4d} "
             f"| T2 boxes={t2['boxes']:2d} | T3 b_tail={t3['b_tail']:3d} boxes={t3['band1_boxes']:3d} "
-            f"| {time.time() - tb0:.2f}s"
+            f"| {time.time() - tb0:.2f}s",
+            flush=True,
         )
 
     # Live adversarial failure control: scale lin_beta_matrix phi_h -> (5/4)*phi_h

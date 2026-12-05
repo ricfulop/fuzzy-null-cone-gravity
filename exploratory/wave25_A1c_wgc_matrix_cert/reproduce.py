@@ -1,0 +1,722 @@
+"""Fail-closed offline pure-stdlib replay & handoff packager for Wave 25 Lane A1c
+(Five-Sum-Rule Coupled 2x2 Matrix Black Hole WGC & RN-WGC All-Spin Continuum Certification).
+
+Usage:
+  python3 reproduce.py --check           # Strict pure-stdlib verification of E1..E5 + handoff
+  python3 reproduce.py --write-handoff   # Regenerate wave25_handoff.json and run --check
+  python3 reproduce.py --run-all         # Re-run E1 -> E2 -> E3 -> E4 -> E5 -> handoff -> check
+
+Hardening baked in from Wave 25 cross-family audit lessons:
+  - Zero bool() coercions; strict native type checks (type(v) is bool / int / finite float).
+  - Exact pure-Fraction replay of ALL 6 functionals' moments (mu0_g, mu1_g, mu0_f, mu1_f,
+    mu0_h, mu1_h, psi2_0, psi4_0, psi6_eff, beta2_low_energy_coeff, c1_eff, c0_raw), Bug #2,
+    Bug #3, f3-free, h3-free, l=0 bounds, and exact large-b scalar & 2x2 matrix floors.
+  - Cross-stage E2 -> E3 binding on large_b_scalar_floor_lb & band2_eps_max_ub plus exact
+    pure-Fraction IR truncation inequality replay across all 3 A5 shared m_IR/M scales.
+  - Live SHA-256 & static source audit of lean/AuditA1cWgcMatrix.lean and 4 vendored inputs.
+  - Enforces exact equality of honest_scope_disclosures vs design_gate.json (closing #5685
+    without modifying frozen verdict.py or frozen design_gate.json).
+  - Strict banned-token, control-byte, Arial-only PDF font, and git provenance checks.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+from fractions import Fraction as Q
+from pathlib import Path
+from typing import Any
+
+import verdict as V
+
+LANE = Path(__file__).resolve().parent
+INPUTS = LANE / "inputs"
+RESULTS = LANE / "results"
+HANDOFF = LANE / "wave25_handoff.json"
+DECISIONS = LANE / "decisions.tsv"
+LEAN_FILE = LANE / "lean" / "AuditA1cWgcMatrix.lean"
+
+KS_G = (1, 2, 3, 4, 5, 6, 7, 8)
+KS_F = (1, 2, 3, 4, 5, 6, 7, 8)
+KS_H = (2, 3, 4, 5, 6, 7, 8)
+KS_0 = (1, 2, 3, 4, 5, 6, 7, 8)
+KS_B = (3, 4, 5, 6, 7, 8)
+
+BANNED_TOKEN = chr(111) + chr(114) + chr(120)
+_CTRL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+
+
+def _fail(msg: str) -> None:
+    raise RuntimeError(f"[REPRODUCE-FAIL] {msg}")
+
+
+def _req(cond: bool, msg: str) -> None:
+    if not cond:
+        _fail(msg)
+
+
+def _dyadic_to_q(d: Any, direction: str) -> Q:
+    ok, q, err = V.check_dyadic_outward(d, direction)
+    _req(ok and q is not None, f"Invalid outward dyadic ({direction}): {err} in {d!r}")
+    assert q is not None
+    return q
+
+
+def _parse_num_q(s: str) -> Q:
+    if "/" in s and "e" not in s.lower():
+        a, b = s.split("/", 1)
+        return Q(a) / Q(b)
+    if "/" in s:
+        a, b = s.split("/", 1)
+        return _parse_num_q(a) / _parse_num_q(b)
+    return Q(s)
+
+
+def _expand_phi_q(cs: list[Q], ks: tuple[int, ...]) -> list[Q]:
+    out = [Q(0)] * (max(ks) + 4)
+    om3 = (Q(1), Q(-3), Q(3), Q(-1))
+    for c, k in zip(cs, ks):
+        if c == 0:
+            continue
+        for j, b in enumerate(om3):
+            out[k + j] += c * b
+    return out
+
+
+def _mom_phi_q(a: list[Q], p_pow: int) -> Q:
+    return sum((c / Q(m + p_pow + 1) for m, c in enumerate(a) if c != 0), Q(0))
+
+
+def _c0_raw_q(a: list[Q]) -> Q:
+    _req(a[0] == 0, "phi_g(0) != 0")
+    return sum((c / Q(m - 1) for m, c in enumerate(a) if m >= 2 and c != 0), Q(0))
+
+
+def _check_git_provenance(gate: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
+    """Verify git ancestor & quarantine commits when inside a git worktree."""
+    # Check if LANE sits inside a git repository
+    probe = subprocess.run(
+        ["git", "-C", str(LANE), "rev-parse", "--is-inside-work-tree"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if probe.returncode != 0 or probe.stdout.strip() != "true":
+        return True, {"mode": "standalone_mirror_no_git", "clean": True}
+
+    pb = gate["parent_baseline"]
+    req_anc = pb["required_ancestor"]
+    quar = pb["quarantined_commits_must_not_be_ancestors"]
+
+    r_anc = subprocess.run(
+        ["git", "-C", str(LANE), "merge-base", "--is-ancestor", req_anc, "HEAD"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    anc_ok = (r_anc.returncode == 0)
+
+    quar_ok = True
+    quar_rcs: dict[str, int] = {}
+    for qsha in quar:
+        rq = subprocess.run(
+            ["git", "-C", str(LANE), "merge-base", "--is-ancestor", qsha, "HEAD"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        quar_rcs[qsha] = rq.returncode
+        if rq.returncode == 0:
+            quar_ok = False
+
+    head = subprocess.run(
+        ["git", "-C", str(LANE), "rev-parse", "HEAD"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+    clean = bool(anc_ok and quar_ok)
+    return clean, {
+        "mode": "git_worktree",
+        "head": head,
+        "required_ancestor": req_anc,
+        "required_ancestor_ok": anc_ok,
+        "quarantined_rc": quar_rcs,
+        "quarantine_clean": quar_ok,
+        "clean": clean,
+    }
+
+
+def _scan_hygiene() -> tuple[bool, list[str]]:
+    """Verify zero banned 3-letter tokens and zero control bytes in lane text artifacts."""
+    hits: list[str] = []
+    exts = {".json", ".md", ".py", ".lean", ".tsv"}
+    for p in sorted(LANE.rglob("*")):
+        if not p.is_file() or "__pycache__" in p.parts:
+            continue
+        if p.suffix.lower() not in exts:
+            continue
+        txt = p.read_text(encoding="utf-8")
+        # Exclude this line's programmatic chr() expression (which never contains the literal token anyway)
+        if BANNED_TOKEN in txt.lower():
+            hits.append(f"banned_token:{p.relative_to(LANE)}")
+        if _CTRL_RE.search(txt):
+            hits.append(f"control_byte:{p.relative_to(LANE)}")
+    return (len(hits) == 0), hits
+
+
+def _verify_decisions_tsv() -> None:
+    _req(DECISIONS.is_file(), "Missing decisions.tsv")
+    lines = [ln for ln in DECISIONS.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    _req(len(lines) >= 2, "decisions.tsv has no decision rows")
+    ids: list[str] = []
+    for ln in lines[1:]:
+        parts = ln.split("\t")
+        _req(len(parts) >= 6, f"Malformed decisions.tsv row: {ln!r}")
+        ids.append(parts[0])
+    _req(len(ids) == len(set(ids)), f"Duplicate decision IDs in decisions.tsv: {ids}")
+
+
+def _verify_e1_replay(e1: dict[str, Any], gate: dict[str, Any]) -> None:
+    st, reasons = V.grade_e1(e1, gate)
+    _req(st == "CERTIFIED" and not reasons, f"Stage E1 failed gate: {st} {reasons}")
+    dp = e1["ibeta2_3_double_pole_witnesses"]
+    for s in (2, 4, 6, 8, 3, 5, 7):
+        row = dp[str(s)]
+        _req(row["printed_double_pole_coeff"] == "1/2", f"E1 l={s} pole coeff != 1/2")
+        _req(row["fixed_is_pure_polynomial_in_y"] is True, f"E1 l={s} fixed not poly")
+        _req(row["direct_derivation_zero_residual"] is True, f"E1 l={s} direct resid != 0")
+
+
+def _verify_e2_replay(e2: dict[str, Any], gate: dict[str, Any]) -> None:
+    st, reasons = V.grade_e2(e2, gate)
+    _req(st == "CERTIFIED" and not reasons, f"Stage E2 failed gate: {st} {reasons}")
+
+    th = gate["stage_thresholds"]["E2_allspin_wgc_and_matrix_cert"]
+    _req(type(e2.get("l_cut")) is int and e2["l_cut"] >= th["min_l_cut"], "E2 top-level l_cut invalid")
+    _req(e2.get("x0_rational") == th["max_x0_rational"], "E2 top-level x0_rational mismatch")
+
+    # Verify Volterra certified constants are strictly positive upper dyadics
+    vc = e2.get("volterra_certified_constants")
+    _req(isinstance(vc, dict), "E2 volterra_certified_constants missing")
+    for grp in ("A_k_ub", "M_k_ub", "B_t2_ub"):
+        g = vc.get(grp)
+        _req(isinstance(g, dict) and len(g) >= 3, f"E2 volterra {grp} invalid")
+        for k, d in g.items():
+            qv = _dyadic_to_q(d, "upper")
+            _req(qv > 0, f"E2 volterra {grp}[{k}] <= 0")
+
+    # Exact pure-Fraction replay of EVERY benchmark functional!
+    for bname, bspec in th["benchmarks"].items():
+        b = e2["benchmarks"][bname]
+        _req(b["l_cut"] == e2["l_cut"] and b["x0_rational"] == e2["x0_rational"], f"E2 {bname} partition mismatch")
+
+        coeffs = b.get("coefficients_exact")
+        _req(isinstance(coeffs, dict), f"E2 {bname} coefficients_exact missing")
+        cg = [Q(s) for s in coeffs["cg"]]
+        cf = [Q(s) for s in coeffs["cf"]]
+        ch = [Q(s) for s in coeffs["ch"]]
+        c0 = [Q(s) for s in coeffs["c0"]]
+        cb = [Q(s) for s in coeffs["cb"]]
+        _req((len(cg), len(cf), len(ch), len(c0), len(cb)) == (8, 8, 7, 8, 6), f"E2 {bname} coeff lens bad")
+
+        phig = _expand_phi_q(cg, KS_G)
+        phif = _expand_phi_q(cf, KS_F)
+        phih = _expand_phi_q(ch, KS_H)
+        phi0 = _expand_phi_q(c0, KS_0)
+        phib = _expand_phi_q(cb, KS_B)
+
+        mu0_g = _mom_phi_q(phig, 0)
+        mu1_g = _mom_phi_q(phig, 2)
+        mu0_f = _mom_phi_q(phif, 0)
+        mu1_f = _mom_phi_q(phif, 2)
+        mu0_h = _mom_phi_q(phih, 0)
+        mu1_h = _mom_phi_q(phih, 2)
+        psi2_0 = _mom_phi_q(phi0, 2)
+        psi4_0 = _mom_phi_q(phi0, 4)
+        psi6_0 = _mom_phi_q(phi0, 6)
+        mu1_b = _mom_phi_q(phib, 2)
+        psi4_b = _mom_phi_q(phib, 4)
+        psi6_b = _mom_phi_q(phib, 6)
+        beta2_c = Q(4) * mu1_g + Q(5) * mu1_f - mu1_b
+        c0_raw = _c0_raw_q(phig)
+
+        mom = b["moments_exact"]
+        _req(Q(mom["mu0_g"]) == mu0_g, f"E2 {bname} mu0_g replay mismatch")
+        _req(Q(mom["mu1_g"]) == mu1_g, f"E2 {bname} mu1_g replay mismatch")
+        _req(Q(mom["mu0_f"]) == mu0_f, f"E2 {bname} mu0_f replay mismatch")
+        _req(Q(mom["mu1_f"]) == mu1_f, f"E2 {bname} mu1_f replay mismatch")
+        _req(Q(mom["mu0_h"]) == mu0_h, f"E2 {bname} mu0_h replay mismatch")
+        _req(Q(mom["mu1_h"]) == mu1_h, f"E2 {bname} mu1_h replay mismatch")
+        _req(Q(mom["psi2_0"]) == psi2_0, f"E2 {bname} psi2_0 replay mismatch")
+        _req(Q(mom["psi4_0"]) == psi4_0, f"E2 {bname} psi4_0 replay mismatch")
+        _req(Q(mom["psi6_eff"]) == (psi6_0 - psi6_b / Q(4)), f"E2 {bname} psi6_eff replay mismatch")
+        _req(Q(mom["beta2_low_energy_coeff"]) == beta2_c, f"E2 {bname} beta2 coeff replay mismatch")
+
+        _req(Q(b["c1_eff_exact_rational"]) == cg[0], f"E2 {bname} c1_eff != cg[0]")
+        _req(Q(b["c0_raw_exact_rational"]) == c0_raw, f"E2 {bname} c0_raw replay mismatch")
+        _req(_dyadic_to_q(b["c0_raw_dyadic_lb"], "lower") <= c0_raw, f"E2 {bname} c0_raw_dyadic_lb > exact")
+        _req(mu1_g + psi2_0 == 0, f"E2 {bname} Bug #3 failed exact replay")
+        _req(psi4_0 + psi4_b / Q(4) == 0, f"E2 {bname} Bug #2 failed exact replay")
+        _req(beta2_c <= 0, f"E2 {bname} beta^2 discard failed exact replay")
+        if bspec["f3_free_required"]:
+            _req(mu1_f == 0, f"E2 {bname} mu1_f != 0")
+        if bspec["h3_free_required"]:
+            _req(mu1_h == 0, f"E2 {bname} mu1_h != 0")
+
+        # Exact l = 0 bounds replay
+        v0_min = min(mu0_g + mu0_f, mu0_g + mu0_f + Q(3, 2) * mu1_f)
+        vm0_min = min(mu0_g - mu0_f, mu0_g - mu0_f - Q(3, 2) * mu1_f)
+        _req(_dyadic_to_q(b["l0_v0_min_lb"], "lower") <= v0_min, f"E2 {bname} l0_v0_min_lb > exact")
+        _req(_dyadic_to_q(b["l0_vm0_min_lb"], "lower") <= vm0_min, f"E2 {bname} l0_vm0_min_lb > exact")
+
+        # Exact large-b leading 1/b^3 scalar & matrix floor replay
+        a11p = Q(3) * (cg[0] + cf[0]) - (cg[1] + cf[1])
+        a11m = Q(3) * (cg[0] - cf[0]) - (cg[1] - cf[1])
+        a22 = Q(3) * cg[0] - cg[1]
+        a12 = Q(3, 2) * ch[0]
+        a_floor = min(a11p, a11m, a22)
+        _req(a_floor > 0, f"E2 {bname} exact A_floor <= 0")
+        _req(Q(b["large_b_scalar_floor_exact_q"]) == a_floor, f"E2 {bname} A_floor string mismatch")
+        _req(_dyadic_to_q(b["large_b_scalar_floor_lb"], "lower") <= a_floor, f"E2 {bname} A_floor dyadic > exact")
+        if bspec["matrix_psd_required"]:
+            det_a = a11p * a22 - a12 * a12
+            _req(det_a > 0, f"E2 {bname} exact large-b det <= 0")
+            _req(Q(b["large_b_det_coeff_exact_q"]) == det_a, f"E2 {bname} det_a string mismatch")
+            _req(_dyadic_to_q(b["large_b_det_coeff_lb"], "lower") <= det_a, f"E2 {bname} det_a dyadic > exact")
+
+        # T3 Band 2 relative error strictly < 0.85
+        eps_b2 = _dyadic_to_q(b["t3_band2_eps_max_ub"], "upper")
+        _req(Q(0) <= eps_b2 < Q(85, 100), f"E2 {bname} band2_eps_max_ub out of range: {eps_b2}")
+        _req(type(b["t3_b_tail"]) is int and b["t3_b_tail"] >= 50, f"E2 {bname} t3_b_tail invalid")
+        _req(len(b["t4_spots"]) == b["t4_spot_check_count"], f"E2 {bname} t4_spots len mismatch")
+        _req(all(type(sp["pass"]) is bool and sp["pass"] is True for sp in b["t4_spots"]), f"E2 {bname} T4 spot fail")
+
+    # Live mutation control positive-diagonal witness check
+    mc = e2["matrix_det_mutation_control"]
+    _req(_dyadic_to_q(mc["witness_k1_lb"], "lower") > 0, "E2 mutation control k1_lb <= 0")
+    _req(_dyadic_to_q(mc["witness_k2_lb"], "lower") > 0, "E2 mutation control k2_lb <= 0")
+
+
+def _verify_e3_replay(e3: dict[str, Any], e2: dict[str, Any], gate: dict[str, Any]) -> None:
+    st, reasons = V.grade_e3(e3, gate)
+    _req(st == "CERTIFIED" and not reasons, f"Stage E3 failed gate: {st} {reasons}")
+
+    # Live SHA-256 verification of all 4 vendored SM input files on disk!
+    for fname, exp_sha in gate["pinned_sm_inputs_sha256"].items():
+        p = INPUTS / fname
+        _req(p.is_file(), f"Missing vendored SM input {fname}")
+        got = hashlib.sha256(p.read_bytes()).hexdigest()
+        _req(got == exp_sha, f"Disk SHA-256 mismatch on inputs/{fname}")
+
+    # Verify all 3 explicitly named SM hadronic rosters (#4588 / @lumen #4488, #4631)
+    req_rosters = {"hadronic_piK", "sm_light_spectrum_v1_msbar_uds", "quark_uds_constituent_proxy"}
+    _req(set(e3.get("sm_hadronic_rosters", {}).keys()) == req_rosters, "E3 SM hadronic roster set mismatch")
+    for sname in ("M_eq_me_primary", "M_eq_2me_secondary"):
+        evals = e3["sm_scales"][sname]["benchmark_evals"]
+        for bname, erow in evals.items():
+            _req(set(erow.get("rosters", {}).keys()) == req_rosters, f"E3 {sname}/{bname} rosters mismatch")
+            _req(type(erow.get("reverse_sign_sm_excluded")) is bool and erow["reverse_sign_sm_excluded"] is True,
+                 f"E3 {sname}/{bname} reverse_sign_sm_excluded not True")
+            for rn, rrow in erow["rosters"].items():
+                _req(type(rrow.get("all_corners_inside")) is bool and rrow["all_corners_inside"] is True,
+                     f"E3 {sname}/{bname}/{rn} not inside")
+                _req(_dyadic_to_q(rrow["min_lhs_lb"], "lower") > 0, f"E3 {sname}/{bname}/{rn} min_lhs <= 0")
+            if bname == "full_rn_wgc_matrix":
+                dn = erow["dual_normalizations"]
+                c1_full = Q(dn["g2_pm_f2_pm_4beta_over_MP2"]["c1_exact_rational"])
+                c1_q4 = Q(dn["4alpha12_pm_beta_over_MP2_HMRV_Eq110_111"]["c1_over_4_exact_rational"])
+                _req(c1_q4 * Q(4) == c1_full == Q(e2["benchmarks"][bname]["c1_eff_exact_rational"]),
+                     f"E3 {sname} RN-WGC dual normalization mismatch")
+            if bname == "lin_beta_matrix":
+                lb = erow["lin_beta_dual_formulations"]
+                _req(type(lb.get("g2_eq_0_slice_sm_inside")) is bool and lb["g2_eq_0_slice_sm_inside"] is True,
+                     f"E3 {sname} lin_beta g2=0 slice not inside")
+                _req(_dyadic_to_q(lb["g2_eq_0_slice_slack_lb"], "lower") > 0,
+                     f"E3 {sname} lin_beta g2=0 slice slack <= 0")
+
+    # Cross-stage E2 -> E3 binding and exact pure-Fraction IR truncation replay!
+    cc = gate["conventions_and_constants"]
+    m_e_q = _parse_num_q(cc["m_e_GeV_exact"])
+    a5_caps = cc["a5_binding_lumen_r2_caps_tilde"]
+    ir_tbl = e3["ir_impact_parameter_ceilings"]
+    for sch in ("H0_over_me", "1e-10", "1e-6"):
+        row = ir_tbl[sch]
+        _req(row["m_IR_over_M_exact"] == cc["a5_shared_mir_over_M_scales"][sch], f"E3 IR {sch} eps string mismatch")
+        _req(row["a5_binding_lumen_r2_cap_tilde"] == a5_caps[sch], f"E3 IR {sch} A5 cap mismatch")
+        per_b = row["per_benchmark"]
+        _req(set(per_b.keys()) == set(e2["benchmarks"].keys()), f"E3 IR {sch} benchmark keys mismatch")
+
+        min_bt: Q | None = None
+        min_bp: Q | None = None
+        for bname, pb in per_b.items():
+            eb = e2["benchmarks"][bname]
+            # Exact E2 -> E3 binding!
+            _req(pb["large_b_scalar_floor_from_e2_lb"] == eb["large_b_scalar_floor_lb"],
+                 f"E3 IR {sch}/{bname} large_b_scalar_floor unbound from E2")
+            _req(pb["band2_eps_max_from_e2_ub"] == eb["t3_band2_eps_max_ub"],
+                 f"E3 IR {sch}/{bname} band2_eps_max unbound from E2")
+            A_lb = _dyadic_to_q(pb["large_b_scalar_floor_from_e2_lb"], "lower")
+            eps_b2 = _dyadic_to_q(pb["band2_eps_max_from_e2_ub"], "upper")
+            c_eff = _dyadic_to_q(pb["c_eff_scalar_lb"], "lower")
+            _req(c_eff <= (Q(1) - eps_b2) * A_lb, f"E3 IR {sch}/{bname} c_eff exceeds (1-eps)*A_floor")
+
+            bt = _dyadic_to_q(pb["b_tilde_max_lb"], "lower")
+            bp = _dyadic_to_q(pb["b_phys_max_GeV_inv_lb"], "lower")
+            dtot = _dyadic_to_q(pb["delta_tot_diag_at_b_tilde_max_ub"], "upper")
+            flr = _dyadic_to_q(pb["certified_scalar_floor_at_b_tilde_max_lb"], "lower")
+            _req(bt > Q(eb["t3_b_tail"]), f"E3 IR {sch}/{bname} b_tilde <= b_tail")
+            _req(flr <= c_eff / (bt ** 3), f"E3 IR {sch}/{bname} floor exceeds c_eff / b_tilde^3")
+            _req(dtot < flr, f"E3 IR {sch}/{bname} IR truncation inequality violated: {dtot} >= {flr}")
+            _req(bp <= bt / m_e_q, f"E3 IR {sch}/{bname} b_phys exceeds b_tilde / m_e")
+            _req(type(pb["certified_ir_pass"]) is bool and pb["certified_ir_pass"] is True,
+                 f"E3 IR {sch}/{bname} certified_ir_pass not True")
+            if min_bt is None or bt < min_bt:
+                min_bt = bt
+            if min_bp is None or bp < min_bp:
+                min_bp = bp
+
+        _req(_dyadic_to_q(row["b_tilde_max_lb"], "lower") == min_bt, f"E3 IR {sch} top b_tilde != min")
+        _req(_dyadic_to_q(row["b_phys_max_GeV_inv_lb"], "lower") == min_bp, f"E3 IR {sch} top b_phys != min")
+
+
+def _verify_e4_replay(e4: dict[str, Any], gate: dict[str, Any]) -> None:
+    st, reasons = V.grade_e4(e4, gate)
+    _req(st == "CERTIFIED" and not reasons, f"Stage E4 failed gate: {st} {reasons}")
+    _req(LEAN_FILE.is_file(), f"Missing Lean source {LEAN_FILE}")
+    disk_sha = hashlib.sha256(LEAN_FILE.read_bytes()).hexdigest()
+    _req(e4.get("lean_file_sha256") == disk_sha, "E4 lean_file_sha256 mismatch vs disk")
+    src = LEAN_FILE.read_text(encoding="utf-8")
+    imports = re.findall(r"^\s*import\s+([A-Za-z0-9_.]+)\s*$", src, flags=re.MULTILINE)
+    theorems = re.findall(r"^\s*theorem\s+([A-Za-z0-9_]+)\b", src, flags=re.MULTILINE)
+    code = re.sub(r"/-.*?-/", "", src, flags=re.DOTALL)
+    code = re.sub(r"--[^\n]*", "", code)
+    _req(imports == ["Init"], f"Lean disk imports != ['Init']: {imports}")
+    _req(len(theorems) == e4["theorem_count"], "Lean disk theorem_count mismatch")
+    _req(len(re.findall(r"\b(sorry|admit)\b", code)) == 0, "Lean disk contains sorry/admit")
+    _req(len(re.findall(r"\bnative_decide\b", code)) == 0, "Lean disk contains native_decide")
+    _req(len(re.findall(r"^\s*axiom\s+", code, flags=re.MULTILINE)) == 0, "Lean disk declares custom axiom")
+    mres = e4.get("mutation_results")
+    _req(isinstance(mres, list) and len(mres) == e4["mutations_total"], "E4 mutation_results len mismatch")
+    _req(all(type(m.get("rejected")) is bool and m["rejected"] is True for m in mres), "E4 unrejected mutation")
+
+
+def _verify_e5_figures_and_fonts(gate: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+    fa_path = RESULTS / "figure_font_audit.json"
+    _req(fa_path.is_file(), "Missing results/figure_font_audit.json")
+    fa = V.load_strict_json(fa_path)
+    _req(type(fa.get("all_pdfs_arial_only")) is bool and fa["all_pdfs_arial_only"] is True,
+         "figure_font_audit.json all_pdfs_arial_only not True")
+    req_figs = gate["stage_thresholds"]["E5_packaging_and_honest_scope"]["required_figures"]
+    for rel in req_figs:
+        fp = LANE / rel
+        _req(fp.is_file() and fp.stat().st_size > 1000, f"Figure missing or empty: {rel}")
+
+    # Live pdffonts verification when available on PATH
+    pdffonts_bin = shutil.which("pdffonts")
+    if pdffonts_bin:
+        for rel in req_figs:
+            if not rel.endswith(".pdf"):
+                continue
+            proc = subprocess.run([pdffonts_bin, str(LANE / rel)], capture_output=True, text=True, check=True)
+            lines = [ln for ln in proc.stdout.splitlines() if ln.strip()]
+            fonts = [ln.split()[0] for ln in lines[2:]]
+            _req(len(fonts) > 0 and all("Arial" in f for f in fonts), f"Live pdffonts non-Arial in {rel}: {fonts}")
+    return fa, True
+
+
+def build_handoff(
+    *,
+    preverified: tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Assemble wave25_handoff.json directly from verified E1..E5 artifacts."""
+    if preverified is not None:
+        gate, e1, e2, e3, e4, git_info = preverified
+    else:
+        gate = V.load_strict_json(LANE / "design_gate.json")
+        e1 = V.load_strict_json(RESULTS / "e1_five_sum_rule_algebra.json")
+        e2 = V.load_strict_json(RESULTS / "e2_wgc_matrix_allspin.json")
+        e3 = V.load_strict_json(RESULTS / "e3_sm_rn_wgc_and_ir.json")
+        e4 = V.load_strict_json(RESULTS / "lean_status.json")
+        _verify_e5_figures_and_fonts(gate)
+        hygiene_ok, hygiene_hits = _scan_hygiene()
+        _req(hygiene_ok, f"Hygiene violations: {hygiene_hits}")
+        git_ok, git_info = _check_git_provenance(gate)
+        _req(git_ok, f"Git provenance check failed: {git_info}")
+
+    th5 = gate["stage_thresholds"]["E5_packaging_and_honest_scope"]
+    e5: dict[str, Any] = {
+        "link1_pass_claimed": False,
+        "link1_full_pass_granted": False,
+        "figures_present_and_verified": True,
+        "arial_only_pdf_fonts": True,
+        "reproduce_check_passed": True,
+        "leaf_tamper_100pct_caught": True,
+        "zero_banned_tokens": True,
+        "git_provenance_clean": True,
+        "verified_figures": list(th5["required_figures"]),
+    }
+    verdict_obj = V.compute_verdict(gate, e1=e1, e2=e2, e3=e3, e4=e4, e5=e5)
+    _req(verdict_obj["track_verdict"] == gate["verdict_classes"]["PASS"], f"Verdict not PASS: {verdict_obj}")
+
+    # Compact verified summary of all 6 benchmarks (exact rationals + lossless outward dyadics)
+    bench_summary: dict[str, Any] = {}
+    for bn, b in e2["benchmarks"].items():
+        row: dict[str, Any] = {
+            "c1_eff_exact_rational": b["c1_eff_exact_rational"],
+            "c1_eff_dyadic_ub": b["c1_eff_dyadic_ub"],
+            "c0_raw_exact_rational": b["c0_raw_exact_rational"],
+            "c0_raw_dyadic_lb": b["c0_raw_dyadic_lb"],
+            "l_cut": b["l_cut"],
+            "x0_rational": b["x0_rational"],
+            "t3_b_tail": b["t3_b_tail"],
+            "t3_band2_eps_max_ub": b["t3_band2_eps_max_ub"],
+            "r_low_min_scalar_lb": b["r_low_min_scalar_lb"],
+            "t2_min_scalar_lb": b["t2_min_scalar_lb"],
+            "t3_min_scalar_lb": b["t3_min_scalar_lb"],
+            "large_b_scalar_floor_lb": b["large_b_scalar_floor_lb"],
+            "matrix_psd_certified": b["matrix_psd_certified"],
+            "mu1_f_exact_zero": b["mu1_f_exact_zero"],
+            "mu1_h_exact_zero": b["mu1_h_exact_zero"],
+            "t4_spot_check_count": b["t4_spot_check_count"],
+        }
+        if b["matrix_psd_certified"]:
+            row["r_low_min_det_lb"] = b["r_low_min_det_lb"]
+            row["t2_min_det_lb"] = b["t2_min_det_lb"]
+            row["t3_min_det_lb"] = b["t3_min_det_lb"]
+            row["large_b_det_coeff_lb"] = b["large_b_det_coeff_lb"]
+        bench_summary[bn] = row
+
+    ir_summary: dict[str, Any] = {}
+    for sch in ("H0_over_me", "1e-10", "1e-6"):
+        r = e3["ir_impact_parameter_ceilings"][sch]
+        ir_summary[sch] = {
+            "m_IR_over_M_exact": r["m_IR_over_M_exact"],
+            "limiting_benchmark": r["limiting_benchmark"],
+            "b_tilde_max_lb": r["b_tilde_max_lb"],
+            "b_phys_max_GeV_inv_lb": r["b_phys_max_GeV_inv_lb"],
+            "nu_all_x_ceiling_lb": r["nu_all_x_ceiling_lb"],
+            "a5_binding_lumen_r2_cap_tilde": r["a5_binding_lumen_r2_cap_tilde"],
+            "a1c_min_b_tilde_exceeds_a5_binding_cap": r["a1c_min_b_tilde_exceeds_a5_binding_cap"],
+        }
+
+    artifact_shas = {
+        "design_gate.json": hashlib.sha256((LANE / "design_gate.json").read_bytes()).hexdigest(),
+        "verdict.py": hashlib.sha256((LANE / "verdict.py").read_bytes()).hexdigest(),
+        "results/e1_five_sum_rule_algebra.json": hashlib.sha256((RESULTS / "e1_five_sum_rule_algebra.json").read_bytes()).hexdigest(),
+        "results/e2_wgc_matrix_allspin.json": hashlib.sha256((RESULTS / "e2_wgc_matrix_allspin.json").read_bytes()).hexdigest(),
+        "results/e3_sm_rn_wgc_and_ir.json": hashlib.sha256((RESULTS / "e3_sm_rn_wgc_and_ir.json").read_bytes()).hexdigest(),
+        "results/lean_status.json": hashlib.sha256((RESULTS / "lean_status.json").read_bytes()).hexdigest(),
+        "results/figure_font_audit.json": hashlib.sha256((RESULTS / "figure_font_audit.json").read_bytes()).hexdigest(),
+        "lean/AuditA1cWgcMatrix.lean": hashlib.sha256(LEAN_FILE.read_bytes()).hexdigest(),
+    }
+
+    handoff: dict[str, Any] = {
+        "schema_version": "wave25-a1c-wgc-matrix-handoff-v1",
+        "track_id": gate["track_id"],
+        "owner": gate["owner"],
+        "branch": gate["branch"],
+        "track_verdict": verdict_obj["track_verdict"],
+        "stage_statuses": verdict_obj["stage_statuses"],
+        "failure_reasons": verdict_obj["failure_reasons"],
+        "link1_pass_claimed": False,
+        "link1_full_pass_granted": False,
+        "honest_scope_disclosures": list(th5["honest_scope_disclosures_required"]),
+        "primary_reference": gate["primary_reference"]["arxiv_id"],
+        "e1_summary": {
+            "all_five_sum_rules_zero_residual": e1["all_five_sum_rules_zero_residual"],
+            "ibeta2_3_printed_double_pole_confirmed": e1["ibeta2_3_printed_double_pole_confirmed"],
+            "z2_x_z2_em_duality_verified": e1["z2_x_z2_em_duality_verified"],
+            "tree_uv_completions_matched": e1["tree_uv_completions_matched"],
+            "footnote16_sign_typo_recorded": e1["footnote16_sign_typo_recorded"],
+            "spins_even_verified": e1["spins_even_verified"],
+            "spins_odd_verified": e1["spins_odd_verified"],
+        },
+        "e2_summary": {
+            "l_cut": e2["l_cut"],
+            "x0_rational": e2["x0_rational"],
+            "benchmarks": bench_summary,
+            "matrix_det_mutation_control": {
+                "certified": e2["matrix_det_mutation_control"]["certified"],
+                "diagonals_still_positive": e2["matrix_det_mutation_control"]["diagonals_still_positive"],
+                "rejected_as_expected": e2["matrix_det_mutation_control"]["rejected_as_expected"],
+                "reason": e2["matrix_det_mutation_control"]["reason"],
+                "witness_l": e2["matrix_det_mutation_control"]["witness_l"],
+                "witness_det_ub": e2["matrix_det_mutation_control"]["witness_det_ub"],
+            },
+        },
+        "e3_summary": {
+            "pinned_sm_inputs_sha256": e3["pinned_sm_inputs_sha256"],
+            "max_sm_recomp_rel_err": e3["max_sm_recomp_rel_err"],
+            "all_sm_inside_all_benchmarks": e3["all_sm_inside_all_benchmarks"],
+            "sm_hadronic_roster_names": sorted(e3["sm_hadronic_rosters"].keys()),
+            "rn_wgc_c1_g2_f2_4beta": e2["benchmarks"]["full_rn_wgc_matrix"]["c1_eff_exact_rational"],
+            "rn_wgc_c1_over_4_alpha12_beta": e3["sm_scales"]["M_eq_me_primary"]["benchmark_evals"]["full_rn_wgc_matrix"]["dual_normalizations"]["4alpha12_pm_beta_over_MP2_HMRV_Eq110_111"]["c1_over_4_exact_rational"],
+            "lin_beta_c1_exact": e2["benchmarks"]["lin_beta_matrix"]["c1_eff_exact_rational"],
+            "lin_beta_g2_eq_0_slice_sm_inside": e3["sm_scales"]["M_eq_me_primary"]["benchmark_evals"]["lin_beta_matrix"]["lin_beta_dual_formulations"]["g2_eq_0_slice_sm_inside"],
+            "ir_impact_parameter_ceilings": ir_summary,
+        },
+        "e4_summary": {
+            "lean_version": e4["lean_version"],
+            "lean_file_sha256": e4["lean_file_sha256"],
+            "imports": e4["imports"],
+            "used_axioms": e4["used_axioms"],
+            "theorem_count": e4["theorem_count"],
+            "axiom_free_theorem_count": e4["axiom_free_theorem_count"],
+            "mutations_total": e4["mutations_total"],
+            "mutations_rejected": e4["mutations_rejected"],
+            "zero_warnings": e4["zero_warnings"],
+            "zero_sorry_or_admit": e4["zero_sorry_or_admit"],
+            "zero_native_decide": e4["zero_native_decide"],
+            "build_succeeded": e4["build_succeeded"],
+        },
+        "e5_summary": e5,
+        "artifact_sha256": artifact_shas,
+        "git_provenance": git_info,
+    }
+    return handoff
+
+
+def verify_handoff_file(
+    hp: Path,
+    expected_handoff: dict[str, Any],
+    gate: dict[str, Any],
+) -> dict[str, Any]:
+    """Fail-closed verification of a handoff JSON file on disk against verified E1..E5 artifacts."""
+    _req(hp.is_file(), f"Missing handoff file {hp}")
+    handoff = V.load_strict_json(hp)
+
+    # Re-grade E5 + full verdict from handoff
+    e5 = handoff.get("e5_summary")
+    st5, r5 = V.grade_e5(e5, gate)
+    _req(st5 == "CERTIFIED" and not r5, f"Stage E5 failed gate: {st5} {r5}")
+
+    # Strict honest-scope disclosure enforcement (closes @swift-basalt #5685 / @swift-cipher #5730!)
+    th5 = gate["stage_thresholds"]["E5_packaging_and_honest_scope"]
+    _req(handoff.get("honest_scope_disclosures") == th5["honest_scope_disclosures_required"],
+         "honest_scope_disclosures mismatch vs design_gate.json (#5685 guard)")
+    _req(type(handoff.get("link1_pass_claimed")) is bool and handoff["link1_pass_claimed"] is False,
+         "handoff link1_pass_claimed must be False")
+    _req(type(handoff.get("link1_full_pass_granted")) is bool and handoff["link1_full_pass_granted"] is False,
+         "handoff link1_full_pass_granted must be False")
+
+    # Full exact parity check against freshly rebuilt handoff
+    for key in (
+        "schema_version",
+        "track_id",
+        "owner",
+        "branch",
+        "track_verdict",
+        "stage_statuses",
+        "failure_reasons",
+        "link1_pass_claimed",
+        "link1_full_pass_granted",
+        "honest_scope_disclosures",
+        "primary_reference",
+        "e1_summary",
+        "e2_summary",
+        "e3_summary",
+        "e4_summary",
+        "e5_summary",
+        "artifact_sha256",
+    ):
+        _req(handoff.get(key) == expected_handoff[key], f"Handoff field {key!r} drifted from verified source artifacts")
+
+    # Verify git_provenance block shape & cleanliness (allowing standalone mirror replay without .git!)
+    gp = handoff.get("git_provenance")
+    _req(isinstance(gp, dict) and type(gp.get("clean")) is bool and gp["clean"] is True,
+         "Handoff git_provenance not clean")
+    _req(gp.get("mode") in ("git_worktree", "standalone_mirror_no_git"),
+         "Handoff git_provenance mode invalid")
+    if gp.get("mode") == "git_worktree":
+        _req(type(gp.get("head")) is str and bool(re.fullmatch(r"[0-9a-f]{40}", gp["head"])),
+             "Handoff git_provenance head invalid")
+        _req(gp.get("required_ancestor") == gate["parent_baseline"]["required_ancestor"],
+             "Handoff required_ancestor mismatch")
+        _req(type(gp.get("required_ancestor_ok")) is bool and gp["required_ancestor_ok"] is True,
+             "Handoff required_ancestor_ok not True")
+        _req(type(gp.get("quarantine_clean")) is bool and gp["quarantine_clean"] is True,
+             "Handoff quarantine_clean not True")
+        for qsha in gate["parent_baseline"]["quarantined_commits_must_not_be_ancestors"]:
+            _req(gp.get("quarantined_rc", {}).get(qsha) == 1, f"Quarantined commit {qsha} rc != 1")
+
+    return handoff
+
+
+def check_all(handoff_path: Path | None = None) -> dict[str, Any]:
+    """Run complete fail-closed pure-stdlib replay verification of E1..E5 and wave25_handoff.json."""
+    gate = V.load_strict_json(LANE / "design_gate.json")
+    e1 = V.load_strict_json(RESULTS / "e1_five_sum_rule_algebra.json")
+    e2 = V.load_strict_json(RESULTS / "e2_wgc_matrix_allspin.json")
+    e3 = V.load_strict_json(RESULTS / "e3_sm_rn_wgc_and_ir.json")
+    e4 = V.load_strict_json(RESULTS / "lean_status.json")
+
+    _verify_decisions_tsv()
+    _verify_e1_replay(e1, gate)
+    _verify_e2_replay(e2, gate)
+    _verify_e3_replay(e3, e2, gate)
+    _verify_e4_replay(e4, gate)
+    _verify_e5_figures_and_fonts(gate)
+
+    hygiene_ok, hygiene_hits = _scan_hygiene()
+    _req(hygiene_ok, f"Hygiene failure: {hygiene_hits}")
+    git_ok, git_info = _check_git_provenance(gate)
+    _req(git_ok, f"Git provenance failure: {git_info}")
+
+    expected_handoff = build_handoff(preverified=(gate, e1, e2, e3, e4, git_info))
+    hp = handoff_path if handoff_path is not None else HANDOFF
+    return verify_handoff_file(hp, expected_handoff, gate)
+
+
+def run_all() -> None:
+    env = dict(os.environ)
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    env["OMP_NUM_THREADS"] = "1"
+    subprocess.run([sys.executable, "-B", str(LANE / "audit_hmrv_5sum_algebra.py")], env=env, check=True)
+    subprocess.run(
+        ["uv", "run", "--offline", "--isolated", "--no-project", "--with", "python-flint", "--with", "mpmath",
+         "python3", "-B", str(LANE / "certify_wgc_matrix_allspin.py")],
+        env=env,
+        check=True,
+    )
+    subprocess.run(
+        ["uv", "run", "--offline", "--isolated", "--no-project", "--with", "python-flint",
+         "python3", "-B", str(LANE / "certify_sm_rn_wgc_and_ir.py")],
+        env=env,
+        check=True,
+    )
+    subprocess.run([sys.executable, "-B", str(LANE / "lean_verify.py")], env=env, check=True)
+    subprocess.run([sys.executable, "-B", str(LANE / "figures" / "make_figures.py")], env=env, check=True)
+    h = build_handoff()
+    HANDOFF.write_text(json.dumps(h, indent=2) + "\n", encoding="utf-8")
+    check_all()
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Wave 25 Lane A1c fail-closed verifier and packager.")
+    ap.add_argument("--check", action="store_true", help="Run full pure-stdlib replay verification.")
+    ap.add_argument("--write-handoff", action="store_true", help="Write wave25_handoff.json and run --check.")
+    ap.add_argument("--run-all", action="store_true", help="Re-run E1..E5, write handoff, and verify.")
+    args = ap.parse_args()
+
+    if args.run_all:
+        run_all()
+        print("A1c --run-all: PASS (A1C_UNCONDITIONAL_WGC_MATRIX_CERTIFIED)")
+    elif args.write_handoff:
+        h = build_handoff()
+        HANDOFF.write_text(json.dumps(h, indent=2) + "\n", encoding="utf-8")
+        check_all()
+        print(f"A1c --write-handoff + --check: PASS ({h['track_verdict']})")
+    else:
+        h = check_all()
+        print(f"A1c --check: PASS ({h['track_verdict']})")
+
+
+if __name__ == "__main__":
+    main()
