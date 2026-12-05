@@ -678,15 +678,53 @@ def run_probe_p3(mods: dict[str, Any]) -> dict[str, Any]:
     )
     cancel_overflow_defect = cancel_status == "OK" and cancel_c_abs > 1e10
 
-    # 5. Hardcoded N=5/10 divisors check at N=4 + zero-norm x crash
+    # 5. Nickel #700 + Basalt #689 supplemental two-block additivity fixture:
+    #    Block 1 (size 2): phases (1, -1), Q(p=0.25) = (0, H) with H=diag(1/2,-1/2,0)
+    #      -> D_1 = 0, U1_plus = U1_minus = -H, M_1 = -1/2
+    #    Block 2 (size 2): phases (1, 1), Q(p=0.25) = (0, 0)
+    #      -> D_2 = 2, U2_plus = U2_minus = 0, M_2 = 0
+    #    Exact pooled: D=2, U_plus=U_minus=-H, M=-1/2, tr(U_- U_+)=1/2 -> C = -1/4 - 1/8 = -3/8.
+    #    Target d4c_export drops 'momenta' on Block 1 -> pooling exported blocks gives C = 0!
+    add_size = 2
+    add_side = np.zeros((4, sc.ROW_LENGTH), dtype=np.complex128)
+    add_side[:, 0] = [1.0, -1.0, 1.0, 1.0]
+    add_side[1, 1 + 1 * 6 + 0] = 0.5   # (0,0) of H at p=0.25
+    add_side[1, 1 + 1 * 6 + 3] = -0.5  # (1,1) of H at p=0.25
+    fake_add_chain = {
+        "rows": np.zeros((burn + 4, len(rp.ROW_FIELDS)), dtype=np.float64),
+        "side_rows": add_side,
+        "side_ids": np.arange(burn + 1, burn + 5, dtype=int),
+    }
+    add_export = rp.d4c_export(fake_add_chain, add_size)
+    blk1_has_momenta = "momenta" in add_export[0]
+    # Exact pooled C directly from raw 4 rows via sidecar.aggregate:
+    exact_pooled_c = complex(sc.aggregate(add_side)["per_momentum"][1]["C"])
+    # Pooled C using only exported blocks that carry 'momenta' (what a downstream consumer gets):
+    d_pool = sum(complex(*b["D"]) for b in add_export)
+    m_pool = sum(complex(*b["momenta"][1]["M"]) for b in add_export if "momenta" in b)
+    up_pool = sum(
+        np.array([[complex(*e) for e in row] for row in b["momenta"][1]["U_plus"]])
+        for b in add_export
+        if "momenta" in b
+    )
+    um_pool = sum(
+        np.array([[complex(*e) for e in row] for row in b["momenta"][1]["U_minus"]])
+        for b in add_export
+        if "momenta" in b
+    )
+    exported_pooled_c = m_pool / d_pool - complex(np.trace(um_pool @ up_pool)) / (d_pool**2)
+    zero_block_drop_sums_defect = (
+        (not blk1_has_momenta)
+        and abs(exact_pooled_c - (-0.375)) < 1e-14
+        and abs(exported_pooled_c - 0.0) < 1e-14
+    )
+
+    # 6. Hardcoded N=5/10 divisors check at N=4 + zero-norm x crash
     basis4 = su_n_orthonormal_basis(4)
     x4 = rng.normal(0.0, 0.5, (10, basis4.shape[0]))
     row4_target = sc.sidecar_row(x4, basis4, w0)
     row4_indep = independent_d4c_row(x4, basis4, w0)
     n4_hardcode_max_diff = float(np.max(np.abs(row4_target[1:] - row4_indep[1:])))
-    # Ratio check: since X_target = sqrt(5/4) X_true and w_target = (8/10) * (5/4) * w_true = 1.0 * w_true?
-    # WAIT: check X_3 inside exp(i p X_3)!! X_target = sqrt(5/4) X_true rescales p -> sqrt(5/4) p!
-    # At p=0, (5/4) / (10/8) = 1.0 cancels in Q(0), while for p > 0 exp(i p X_3) is WRONG by sqrt(5/4)!
     n4_p0_diff = float(np.max(np.abs(row4_target[1:7] - row4_indep[1:7])))
     n4_p_nonzero_diff = float(np.max(np.abs(row4_target[7:] - row4_indep[7:])))
     n4_hardcode_defect = n4_p_nonzero_diff > 1e-3
@@ -724,6 +762,20 @@ def run_probe_p3(mods: dict[str, Any]) -> dict[str, Any]:
                 ),
             }
         )
+    if zero_block_drop_sums_defect:
+        findings.append(
+            {
+                "id": "P3-F4",
+                "severity": "MAJOR",
+                "location": "run_pilot.py:549-552",
+                "summary": (
+                    "HOLD-ZERO-DENOMINATOR returns early without emitting raw additive sums (U_plus, U_minus, M): "
+                    "on nickel's #700 two-block fixture (Block 1 D=0, U_pm=-H, M=-1/2; Block 2 D=2, Q=0), "
+                    f"exact pooled C={exact_pooled_c.real:.6f} (-3/8) silently becomes {exported_pooled_c.real:.6f} (0) "
+                    "when pooling exported block records (corroborating #689 MAJOR-2 and #700)."
+                ),
+            }
+        )
     if n4_hardcode_defect or zero_x_exc is not None:
         findings.append(
             {
@@ -757,6 +809,10 @@ def run_probe_p3(mods: dict[str, Any]) -> dict[str, Any]:
             "cancel_export_status": cancel_status,
             "cancel_export_abs_C": float(cancel_c_abs),
             "cancel_overflow_defect": cancel_overflow_defect,
+            "nickel_700_block1_has_momenta": blk1_has_momenta,
+            "nickel_700_exact_pooled_C": [float(exact_pooled_c.real), float(exact_pooled_c.imag)],
+            "nickel_700_exported_pooled_C": [float(exported_pooled_c.real), float(exported_pooled_c.imag)],
+            "zero_block_drop_sums_defect": zero_block_drop_sums_defect,
             "n4_hardcoded_p0_diff": n4_p0_diff,
             "n4_hardcoded_p_nonzero_diff": n4_p_nonzero_diff,
             "n4_hardcoded_max_diff": n4_hardcode_max_diff,
