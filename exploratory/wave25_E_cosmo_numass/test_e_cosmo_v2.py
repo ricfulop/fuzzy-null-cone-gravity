@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D88).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D89).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -902,6 +902,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M5", ["T22", "T24", "T32", "T34", "points", "rule_b"]),
     ("M6", ["T22", "T24", "T32", "T34", "points", "rows"]),
     ("M7", ["T14"]),
+    ("M8", ["T17", "T24", "T28", "points", "rows"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -1423,6 +1424,80 @@ def test_D88_run_checks_does_not_write_the_module_pair(gates):
     rp.run_checks(gate28, gate29, "M5")
     rp.run_checks(gate28, gate29, "M6")
     assert (rp.CENTRAL_IC19, rp.CENTRAL_LINEAR) == (False, False)
+
+
+# ---------------------------------------------------------------- M8, the NO and IO labels swapped at the fixture dispatch (D89)
+
+# The gate's M8 line (design_gate_v2_9.json, line 1471) names these 18 rows. R22 changes too: the replays (#6896, #6924,
+# #7037) and this lane flip it, so the M8 record names 19 rows.
+M8_GATE_ROWS = ["R02", "R03", "R04", "R06", "R07", "R08", "R09", "R10", "R11", "R12", "R14", "R15", "R16", "R18", "R19",
+                "R20", "R28", "R29"]
+M8_ROWS = sorted(M8_GATE_ROWS + ["R22"])
+
+
+def test_M8_the_dispatch_is_the_identity_outside_a_run_and_the_other_ordering_inside_one():
+    assert [rp.dispatch_ordering(o) for o in ("NO", "IO")] == ["NO", "IO"]
+    token = rp._ORDERING_SWAP.set(True)
+    try:
+        assert [rp.dispatch_ordering(o) for o in ("NO", "IO")] == ["IO", "NO"]
+        assert rp.dispatch_ordering("XX") == "XX"    # an ordering that is neither NO nor IO is left for step 1
+    finally:
+        rp._ORDERING_SWAP.reset(token)
+    assert rp.dispatch_ordering("NO") == "NO"
+
+
+def test_M8_gives_each_point_and_interval_fixture_the_label_of_the_other_ordering(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    other = rp.OTHER_ORDERING
+    points = gate29["box_fixtures"] + gate29["rows"] + gate29["subregion_probes"]
+    intervals = [fx for fx in gate29["interval_fixtures"] if fx["kind"] == "interval"]
+    token = rp._ORDERING_SWAP.set(True)
+    try:
+        swapped_points = [rp.point_outcome(p, th)[0] for p in points]
+        swapped_intervals = [rp.interval_outcome(fx, th)[0] for fx in intervals]
+    finally:
+        rp._ORDERING_SWAP.reset(token)
+    direct_points, direct_intervals = [], []
+    for p in points:
+        lightest = None if p.get("lightest_eV") is None else rp.dec_fraction(p["lightest_eV"])
+        try:
+            direct_points.append(rp.label(rp.dec_fraction(p["sum_eV"]), other[p["ordering"]], lightest, th,
+                                          p["cosmology"]))
+        except ValueError:
+            direct_points.append(rp.RAISE)
+    for fx in intervals:
+        lightest = None if fx.get("lightest_eV") is None else rp.dec_fraction(fx["lightest_eV"])
+        sum_lo, sum_hi = rp.dec_fraction(fx["sum_lo_eV"]), rp.dec_fraction(fx["sum_hi_eV"])
+        try:
+            direct_intervals.append(rp.classify_interval(other[fx["ordering"]], fx["cosmology"], sum_lo, sum_hi,
+                                                         lightest, th))
+        except ValueError:
+            direct_intervals.append(rp.RAISE)
+    assert swapped_points == direct_points
+    assert swapped_intervals == direct_intervals
+
+
+def test_M8_flips_the_counts_the_replays_measured_and_names_exactly_the_nineteen_rows(gates):
+    gate28, gate29 = gates
+    fails, _ = rp.run_checks(gate28, gate29, "M8")
+    assert len(fails["points"]) == 25      # 17 box fixtures and 8 subregion probes (#6924, #6964, #7213)
+    assert len(fails["rows"]) == 19
+    assert len(fails["T17"]) == 12         # #6964, #7213
+    assert len(fails["T24"]) == 18
+    assert len(fails["T28"]) == 3
+    assert sorted(item.split(":")[0] for item in fails["rows"]) == M8_ROWS
+    assert set(M8_ROWS) - set(M8_GATE_ROWS) == {"R22"}   # the gate's M8 line omits R22 (#6896, #6924, #7007, #7037)
+
+
+def test_M8_leaves_the_gate_the_box_edges_the_floors_and_T14_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M8")
+    assert gate29 == before                 # the mutant writes nothing into the gate
+    for name in ("constants", "rule_b", "T31", "T32", "T33", "T34", "T21", "T22", "T14"):
+        assert fails[name] == [], name
+    assert rp._ORDERING_SWAP.get() is False  # run_checks resets the swap on return
 
 
 # ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)

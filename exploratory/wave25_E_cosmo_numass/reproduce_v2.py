@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D88).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D89).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -44,7 +44,7 @@ Scope so far:
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
 
-Outside this work (later slices): mutants M8 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M13, M14, M30, M33, M38, M39 and M42 are registered), the D53 partition
+Outside this work (later slices): mutants M9 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M8, M13, M14, M30, M33, M38, M39 and M42 are registered), the D53 partition
 replay, and the handoff of boundaries by reference (T31, pending).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
@@ -102,6 +102,9 @@ CENTRAL_LINEAR = False
 # D88: the (IC19, linear) pair of the run_checks call in progress, held per context. A nested or overlapping call cannot
 # change the pair of the run it sits inside, because each context has its own value. None outside a run.
 _FLOOR_MODE = contextvars.ContextVar("e_cosmo_floor_mode", default=None)
+# D89: the M8 ordering swap of the run in progress, False outside a run. run_checks sets it for the M8 run only.
+_ORDERING_SWAP = contextvars.ContextVar("e_cosmo_ordering_swap", default=False)
+OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
 CENTRAL_TEXT = ("NO: a 7.49e-5, b 2.513e-3", "IO: c 2.484e-3, a 7.49e-5")
@@ -132,6 +135,9 @@ CONTACTS = ("gate", "v21")   # gate: the v2.9 contact rule; v21: M15, the v2.1 r
 # central floor sees it. The radicands are unchanged, so check_rule_b, which reads them, does not fire.
 # "flag" (M7, D87) moves the flag_fc_0p053 threshold to the target for check_T14 only. No label reads a flag, so only
 # the flag record of R02 and R28 changes.
+# "swap" (M8, D89) classifies each fixture with the other ordering's edges and thresholds, for that run only: run_checks
+# sets _ORDERING_SWAP, and the fixture entry points read it through dispatch_ordering. The box edges, the floors and the
+# T21 and T22 readers are not fixtures, so they are not swapped.
 MUTANTS = {
     "M43": ("drop", "S_min(IO, 0.0225)"),
     "M44": ("drop", "S_max(NO, 0.022)"),
@@ -152,6 +158,7 @@ MUTANTS = {
     "M5": ("ic19", "central floors from the IC19 best fits: NO b 2.534e-3, IO c 2.510e-3"),
     "M6": ("linear", "central floors without square roots: NO a + b, IO c + (c - a)"),
     "M7": ("flag", "0.0588"),
+    "M8": ("swap", "NO and IO labels swapped at the fixture dispatch"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -164,7 +171,8 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              "M4": ["T17", "T22", "T24", "T32", "T33", "points", "rows"],
              "M5": ["T22", "T24", "T32", "T34", "points", "rule_b"],
              "M6": ["T22", "T24", "T32", "T34", "points", "rows"],
-             "M7": ["T14"]}
+             "M7": ["T14"],
+             "M8": ["T17", "T24", "T28", "points", "rows"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes.
 KILL_CHECKS = ("constants", "rule_b", "T31", "T32", "T33", "points", "rows", "T34", "T28", "T17", "T24", "T22", "T14")
@@ -356,6 +364,14 @@ def floor_mode():
     context (D88), or the module pair when no run is in progress, which the direct readers and their tests use."""
     mode = _FLOOR_MODE.get()
     return (CENTRAL_IC19, CENTRAL_LINEAR) if mode is None else mode
+
+
+def dispatch_ordering(ordering):
+    """The ordering whose edges and thresholds classify a fixture: its own, or under M8 (D89) the other one. An ordering
+    that is neither NO nor IO is returned unchanged, so step 1 still refuses it."""
+    if _ORDERING_SWAP.get() and ordering in OTHER_ORDERING:
+        return OTHER_ORDERING[ordering]
+    return ordering
 
 
 def central_edge(ordering):
@@ -618,7 +634,7 @@ def check_points(gate, th):
         s = dec_fraction(fx["sum_eV"])
         lt = None if fx["lightest_eV"] is None else dec_fraction(fx["lightest_eV"])
         try:
-            got = label(s, fx["ordering"], lt, th, cosmology=fx["cosmology"])
+            got = label(s, dispatch_ordering(fx["ordering"]), lt, th, cosmology=fx["cosmology"])
         except ValueError:
             got = RAISE
         n += 1
@@ -903,7 +919,7 @@ def joint_outcome(fx, guard_bound="lo", th=None, contact="gate"):
         hi = None if fx.get("lightest_hi_eV") is None else dec_fraction(fx["lightest_hi_eV"])
     sum_lo, sum_hi = dec_fraction(fx["sum_lo_eV"]), dec_fraction(fx["sum_hi_eV"])
     try:
-        label = classify_joint(fx["ordering"], fx["cosmology"], sum_lo, sum_hi, lo, hi, guard_bound=guard_bound, th=th,
+        label = classify_joint(dispatch_ordering(fx["ordering"]), fx["cosmology"], sum_lo, sum_hi, lo, hi, guard_bound=guard_bound, th=th,
                                contact=contact)
     except ValueError as err:
         return RAISE, str(err)
@@ -948,7 +964,7 @@ def interval_outcome(fx, th, compare_ends=True, contact="gate"):
     lightest = None if fx.get("lightest_eV") is None else dec_fraction(fx["lightest_eV"])
     sum_lo, sum_hi = dec_fraction(fx["sum_lo_eV"]), dec_fraction(fx["sum_hi_eV"])
     try:
-        out = classify_interval(fx["ordering"], fx["cosmology"], sum_lo, sum_hi, lightest, th,
+        out = classify_interval(dispatch_ordering(fx["ordering"]), fx["cosmology"], sum_lo, sum_hi, lightest, th,
                                 compare_ends=compare_ends, contact=contact)
     except ValueError as err:
         return RAISE, str(err)
@@ -989,7 +1005,7 @@ def clipped_interval_outcome(fx, th):
     to the closed box (to S_min(x) from below, and to S_max(x) from above) before classification. A sum-only interval is
     not clipped, because M33 names fixed lightest masses only. A clipped end moves to the 41-place enclosure of its box
     edge, just inside the box. The gate forbids clipping (T24), so this is a negative control."""
-    ordering = fx["ordering"]
+    ordering = dispatch_ordering(fx["ordering"])
     lightest = None if fx.get("lightest_eV") is None else dec_fraction(fx["lightest_eV"])
     sum_lo, sum_hi = dec_fraction(fx["sum_lo_eV"]), dec_fraction(fx["sum_hi_eV"])
     if lightest is not None:
@@ -1011,7 +1027,7 @@ def point_outcome(p, th, contact="gate"):
     lightest = None if p.get("lightest_eV") is None else dec_fraction(p["lightest_eV"])
     s = dec_fraction(p["sum_eV"])
     try:
-        out = label(s, p["ordering"], lightest, th, p["cosmology"], contact=contact)
+        out = label(s, dispatch_ordering(p["ordering"]), lightest, th, p["cosmology"], contact=contact)
     except ValueError as err:
         return RAISE, str(err)
     return out, None
@@ -1460,9 +1476,11 @@ def run_checks(gate28, gate29, mutant=None):
     does not write the module pair."""
     kind = None if mutant is None else MUTANTS[mutant][0]
     token = _FLOOR_MODE.set((kind == "ic19", kind == "linear"))
+    swap_token = _ORDERING_SWAP.set(kind == "swap")
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _ORDERING_SWAP.reset(swap_token)
         _FLOOR_MODE.reset(token)
 
 
@@ -1502,6 +1520,8 @@ def _run_checks(gate28, gate29, mutant=None):
             flag_override = {M7_FLAG: dec_fraction(target)}   # M7 (D87): only check_T14 reads the moved threshold
         elif kind == "linear":
             pass                                # M6 (D86): the floor readers read the linear switch, which run_checks sets (D88)
+        elif kind == "swap":
+            pass                                # M8 (D89): the fixture entry points read the swap, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -1582,7 +1602,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D87",
+        "decision": "D89",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -1605,7 +1625,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M8-M12, M15-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M13, M14, M30, M33, M38, M39 and M42 are "
+        "open_in_slice_1": ["M9-M12, M15-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M13, M14, M30, M33, M38, M39 and M42 are "
                             "registered)", "D53 partition replay",
                             "handoff by reference (T31, pending)"],
     }

@@ -1025,3 +1025,42 @@ whether T1 reads them; this commit does not add T1.
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (190 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
 -B reproduce_v2.py.
+
+## Reproduce step, slice 2, twenty-ninth commit (E-cosmo D89)
+
+M8 is registered: the NO and IO labels are swapped at the fixture dispatch (gate v2.9, the M8 line, kind swap). Its kill set
+is T17, T24, T28, points and rows, and its record names 19 rows:
+
+- **M8** (kind "swap") sets the swap context variable _ORDERING_SWAP for its run only, as D88 does for the floor pair. The
+  five fixture entry points read the ordering through dispatch_ordering: check_points, point_outcome (the rows and the
+  subregion probes), interval_outcome, joint_outcome and clipped_interval_outcome. Each fixture is then classified with the
+  other ordering's box edges, central floor and thresholds, through label, classify_interval or classify_joint. The swap is
+  applied at the entry points only, so the classifier's own delegation (I35) is not swapped twice.
+- **Counts.** points 25 (17 of the 30 box fixtures and 8 of the 14 subregion probes), rows 19, T17 12 (I02, I03, I05, I07,
+  I09, I10, I11, I12, I13, I14, I16, I17), T24 18, and T28 3 (I07, I09, I16). The preflight and the replays measured the same
+  figures (#6924, #6964, #7213).
+- **Rows.** The gate's M8 line lists 18 rows, R02 to R29 without R22. The lane's record is those 18 plus R22 (R02, R03, R04,
+  R06, R07, R08, R09, R10, R11, R12, R14, R15, R16, R18, R19, R20, R22, R28, R29). The test asserts that R22 is the only
+  difference from the gate's list. The replays agree (#6896, #6924, #7037; #7190). The gate's annotation needs the
+  correction; this commit does not edit the gate.
+- **Unchanged.** The box edges (T32, T33, T34), the floors, rule_b, T31, T21, T22 and T14 do not move, and the gate equals its
+  deep copy after the run. Outside a run the swap is off (test: the identity). Pumice's composition of M8 with M7 (#7213) is a
+  probe, not a registered mutant, and is not part of this commit.
+
+Results sha256 51b36a9f4f17797f21b1aa57eb7e82d8ff4036829f55ac9049247c93d857844e (was
+b0438856d42ced07cdf4992d332e582819a41b4bd29782773d578349aa75e801). Against D88 the file differs in three places: the decision
+field (D89), the M8 entry (expected and kills T17, T24, T28, points and rows; as_expected true), and the open list (M9 to M12
+and the rest). All 20 mutants are as expected, and the baseline is unchanged (only T34_gap_claim is FAIL).
+
+Tests. test_e_cosmo_v2.py collects 173 tests (168 before): one parametrized kill case (M8) and four new tests (the dispatch
+identity, the per-fixture labels of the other ordering, the counts and the 19 rows, and the gate and floors unchanged). 173 v2
+and 22 v1 tests pass under -W error with 0 skipped (195 in total). Regenerate the results before the suite.
+
+Still open in this slice: M9 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, the handoff by
+reference (T31, pending), and the T1 check named by the gate for M5 and M6. The historical T1 values are in
+design_gate_v2_3.json lines 269-286 and are not yet pinned by reproduce_v2.py; the gate owner decides whether T1 reads them.
+For the gate owner: the M8 annotation omits R22.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (195 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
+-B reproduce_v2.py.
