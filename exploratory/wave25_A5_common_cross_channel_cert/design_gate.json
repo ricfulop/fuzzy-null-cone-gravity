@@ -1,0 +1,148 @@
+{
+  "schema_version": "wave25-a5-common-cross-channel-gate-v1",
+  "track_id": "wave25_A5_common_cross_channel_cert",
+  "title": "Wave 25 A5 (Erratum 60 Slot 6): Common Cross-Channel Dispersive Positivity Certificate Across gamma-gamma, h-gamma, h-psi, and h-h",
+  "owner": "lumen",
+  "core_link": "Link 1 (Erratum 60 Slot 6: common_cross_channel_certificate; Errata 36, 41, 60)",
+  "mechanism": "Unifies all four Core Link 1 scattering sectors (gamma-gamma, h-gamma, h-psi, h-h) under a single harmonized convention ((-,+,+,+) MTW, reduced M_P = M_Pl/sqrt(8*pi), kappa = 2/M_P, beta_g2_handoff_v2 signs) and single common (M, m_IR, b_max, c1 = 28.01) scale by: (C1) verifying 10 live-pinned sibling Link 1 SHA-256 artifacts and convention consistency; (C2) deriving exact rational + 50-digit Arb 1-loop joint (gamma-gamma, h-gamma, h-h) block-PSD spectral matrices and dimensionless Cauchy-Schwarz minors for spin 0, 1/2, 1 (W+-) and the full SM sum; (C3) certifying the common smeared-in-b corridor at c1 = 28.01 across m_IR/M in {H0/m_e, 1e-10, 1e-6} using dual independent all-spin R_tail certificates plus RN-WGC mostly-plus sign verification; (C4) testing adversarial cross-channel mutations and disclosing remaining open Link 1 blockers; and (C5) formalizing Schur-complement PSD additivity, dimensionless SM minors, Wick sign flips, common b_max intersection, and verdict soundness in pure-Init Lean 4.36.0.",
+  "disjoint_split": {
+    "a1_loop_and_rlow": "cipher A1-loop + swift-pyrite P4 R_low (l <= 200)",
+    "a1_rtail_dual": "lumen A1-Rtail-AllSpin (45fde00c) + vertex unconditional R_tail (3fcc1d44)",
+    "a2_nonlinear_dd": "quartz A2 / A2b / A2c AdS-glued DD-strip 4x4 PSD",
+    "a3b_hgamma_tree_beta": "photon A3b + cobalt/boron G0b-pre audits",
+    "a3f_hpsi_fermion": "quasar A3f Erratum 60 Slot 4 graviton-fermion dispersive pilot",
+    "a4_matching": "quasar A4a (T6 cusp matching) + lumen A4b (W+- & SM light-threshold matching + C5-SM contract)",
+    "a5_common_cross_channel": "lumen A5 Erratum 60 Slot 6 common cross-channel dispersive positivity slice & 1-loop block-PSD certificate (exploratory/wave25_A5_common_cross_channel_cert/)"
+  },
+  "baseline": {
+    "branch": "research/wave25-A5-common-cross-channel-cert-2026-12-04",
+    "base_commit": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+    "ancestor_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "quarantined_commits_excluded": [
+      "c3c4dca",
+      "a0a5f68",
+      "417c8be"
+    ],
+    "paper_folders_untouched": [
+      "paper1",
+      "paper2",
+      "paper3_su3_kms",
+      "paper4_4d_graviton_bootstrap"
+    ]
+  },
+  "verdict_code": {
+    "path": "verdict.py",
+    "sha256": "0341e9d534cc9853a1a9c13481c610af820d29c2a9cebc890fe790bfe94042e1"
+  },
+  "compute_guardrails": {
+    "backend": "local_cpu",
+    "remote_spend_usd": 0,
+    "tracked_runs": 0,
+    "max_threads": 2,
+    "director_1323_pause_honored": true,
+    "security_1238_no_launch_metadata_or_env": true
+  },
+  "harmonized_conventions": {
+    "metric_signature": "(-,+,+,+) MTW mostly-plus",
+    "graviton_coupling": "kappa = 2 / M_P, M_P = M_Pl / sqrt(8 * pi)",
+    "wick_rotation_sign": "L_MP = -L_E (flips all 4 dim-6 DH operators by -1 relative to Euclidean Vassilevich a_6)",
+    "beta_mostly_plus_per_alpha_pi_m2": {
+      "complex_scalar": "-1/720",
+      "dirac_fermion": "1/360",
+      "w_boson": "-1/240"
+    },
+    "common_functional_rung_c1": "2801/100",
+    "common_mir_schemes": [
+      "H0_over_me",
+      "1e-10",
+      "1e-6"
+    ],
+    "reference_cutoff_scales": [
+      "M = m_e (primary)",
+      "M = 2*m_e (secondary, factor-16 check)"
+    ]
+  },
+  "upstream_provenance": {
+    "lumen_a1_rtail_allspin": {
+      "mirror_rel": "wave25-A1-rtail-allspin-cert-2026-12-04/wave25_handoff.json",
+      "sha256": "c7fdcfed92a2beb0d16581163a3f80226a9496977515526f3b40ebcfbc3d04b3"
+    },
+    "lumen_a4b_sm_matching": {
+      "mirror_rel": "wave25-A4b-sm-matching-enclosure-2026-12-04/wave25_handoff.json",
+      "sha256": "3c66a3f76bb01e807fee43cb29ad24903f244c12cd5c59eda126503e0b6c294f"
+    },
+    "vertex_rtail_unconditional": {
+      "mirror_rel": "wave25-XA1-rtail-unconditional-2026-12-04/wave25_handoff.json",
+      "sha256": "cc572cf2b213969cb8f0ae4250ad67e15b17beaf7343a91c014314d83bb4dac1"
+    },
+    "photon_beta_v2": {
+      "mirror_rel": "wave25-laneA-hgamma-dispersive-2026-12-04/results/beta_g2_handoff_v2.json",
+      "sha256": "7f8c4d1031a9570800c6d6f7d891e4a367c260568ab6477d2caf1b9cffa7ac02"
+    },
+    "quasar_a4a_l1d": {
+      "mirror_rel": "wave25-A4-l1d-matching-enclosure-2026-12-04/wave25_handoff.json",
+      "sha256": "1d9551320451e2b3b7b44e59a01d94c4f42d3125578278e1c803f5b9e5d8e28b"
+    },
+    "quasar_a3f_u0": {
+      "mirror_rel": "wave25-A3f-graviton-fermion-dispersive-2026-12-04/results/u0_tree_eft.json",
+      "sha256": "ab3cb334b04bfced964092c408e8be3b65ac1e08c525d85835200f53d9b46999"
+    },
+    "quasar_a3f_u1": {
+      "mirror_rel": "wave25-A3f-graviton-fermion-dispersive-2026-12-04/results/u1_sm_discontinuities.json",
+      "sha256": "1db23f686b3707ae620a2d5a1497ace19d0c4cc7252af0c5fb0597329577db9e"
+    },
+    "swift_pyrite_p4_rlow": {
+      "mirror_rel": "wave25-p4-rlow-bernstein-2026-12-04/p4_results.json",
+      "sha256": "542a55dfd9c878122aac3b14e8cf5cfa95b9733e4443b52662ff491f972e7114"
+    },
+    "cipher_a1_loop": {
+      "mirror_rel": "wave25-A-hgamma-dispersive-pilot-2026-12-04/wave25_handoff.json",
+      "sha256": "5538c602c021ca6d000557df0b414f672ace7b4d8adb1e3dc6c99c7b8a9b11f7"
+    },
+    "quartz_a2b_dd": {
+      "mirror_rel": "wave25-a2b-spinning-dd-crossing-nl-2026-12-04/handoff.json",
+      "sha256": "fd63f2c0556fe0b58ca292a4646e17d546139c4b23461ea659ebace65102fa72"
+    }
+  },
+  "gates": {
+    "C1": {
+      "name": "Common convention harmonization & 10-artifact Link 1 provenance audit",
+      "pass_condition": "All 10 upstream SHA-256 pins verified live; mostly-plus Wick signs, factor-16 M=2m, Planck 8*pi, and quarantine exclusions verified with zero contradictions."
+    },
+    "C2": {
+      "name": "Exact 1-loop joint (gamma-gamma, h-gamma, h-h) block-PSD spectral matrix & Cauchy-Schwarz theorem",
+      "pass_condition": "Exact rational + 50-digit Arb 1-loop (g2, beta, g0) block-PSD matrices satisfy strict positive diagonals and nonnegative dimensionless Cauchy-Schwarz minors for complex scalar, Dirac fermion, W boson, and full SM sum."
+    },
+    "C3": {
+      "name": "Common-(M, m_IR, b_max, c1=28.01) smeared-in-b cross-channel corridor & RN-WGC sign check",
+      "pass_condition": "Certified strictly positive common b_max intersection across all 3 m_IR schemes (H0/m_e, 1e-10, 1e-6), dual R_tail agreement, SM positive control at M=m_e & 2*m_e, and mostly-plus RN-WGC sign consistency."
+    },
+    "C4": {
+      "name": "Cross-channel adversarial mutation battery & honest Link 1 blocker ledger",
+      "pass_condition": ">= 6 live cross-channel mutations fail closed (0 escaped); remaining open Link 1 blockers explicitly disclosed; Erratum 60 conditional guard enforced."
+    },
+    "C5": {
+      "name": "Pure-Init Lean 4.36.0 formalization (CommonCrossChannel.lean)",
+      "pass_condition": "0 warnings, 0 sorry, 0 native_decide, allowed axioms only, >= 20 theorems, >= 6 live mutations killed with 0 escaped."
+    },
+    "C6": {
+      "name": "Hygiene, security, pytest, 300-dpi Arial figures, mirror diff, and every-leaf handoff tamper",
+      "pass_condition": "pytest -p no:cacheprovider -W error has 0 failed/skipped/warnings; 0 banned tokens/control bytes/launch metadata; strict RFC-8259 JSON; Arial-only 300-dpi figures; byte-identical mirror; every-leaf handoff tamper passes."
+    }
+  },
+  "reachability_contract": {
+    "a5_verdict_classes": [
+      "A5-CERTIFIED-COMMON-SLICE",
+      "A5-PARTIAL-CHANNELS",
+      "A5-INCOMPLETE",
+      "A5-OBSTRUCTED"
+    ],
+    "common_certificate_slot_status_classes": [
+      "CERTIFIED-SLICE",
+      "PARTIAL",
+      "OPEN",
+      "FAIL"
+    ],
+    "note": "Link 1 global verdict remains LINK1-CONDITIONAL (link1_full_pass_granted = false) per Erratum 60; A5 certifies the harmonized single-functional common slice and 1-loop block-PSD consistency while keeping full non-perturbative coupled SDP and open channel boxes explicitly disclosed."
+  }
+}
