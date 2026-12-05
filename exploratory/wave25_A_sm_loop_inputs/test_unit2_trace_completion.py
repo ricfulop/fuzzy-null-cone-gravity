@@ -225,6 +225,15 @@ def test_fit_cG_halves_when_the_hgg_trace_term_is_doubled(monkeypatch):
     assert abs(cg - mp.mpf("0.5")) <= TOL
 
 
+def test_fit_condition_is_lambda_max_over_lambda_min_not_trace_squared_over_det():
+    # The reported cond(A^T A) is lambda_max / lambda_min = 54.5033967736... (replayed independently by
+    # swift-vertex, #2370). The ratio trace^2 / det equals kappa + 2 + 1/kappa = 56.5217..., a different number.
+    _, _, cond = tc.solve_coefficients(tc.graviton_ward_configs() + tc.photon_ward_configs())
+    kappa = mp.mpf("54.503396773598")
+    assert abs(cond - kappa) <= mp.mpf("1e-9")
+    assert abs(cond - (kappa + 2 + 1 / kappa)) >= 1
+
+
 @pytest.mark.parametrize("coeffs", [(1, 1, 0), (1, 1, -1), (0, 1, 1), (1, 0, 1), (2, 1, 1)])
 def test_each_mutated_trace_coefficient_is_caught(coeffs):
     assert _worst(tc.graviton_ward_configs(), coeffs) >= MUT_MIN
