@@ -23,7 +23,7 @@ def _probe_lean_version(bin_path: str) -> str:
     out = (res.stdout + "\n" + res.stderr).strip()
     if res.returncode != 0:
         raise RuntimeError(f"Lean binary {bin_path!r} failed `--version` (rc={res.returncode}): {out}")
-    m = re.search(r"\bversion\s+([0-9]+\.[0-9]+\.[0-9]+)\b", out)
+    m = re.search(r"\(version\s+([^,\s)]+)", out)
     if not m:
         raise RuntimeError(f"Could not parse Lean version from {bin_path!r}: {out!r}")
     ver = m.group(1)

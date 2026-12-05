@@ -6,6 +6,7 @@ import copy
 import hashlib
 import json
 import pathlib
+import re
 import shutil
 import sys
 
@@ -248,16 +249,24 @@ def test_xb6b_m4_strict_json_control_bytes_and_figure(tmp_path: pathlib.Path, mo
     fake_lean_dir = tmp_path / "fake_lean_bin"
     fake_lean_dir.mkdir()
     fake_lean = fake_lean_dir / "lean"
-    fake_lean.write_text("#!/bin/sh\necho 'Lean (version 4.99.0, mock, Release)'\n", encoding="utf-8")
+    fake_lean.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
     fake_lean.chmod(0o755)
-    monkeypatch.setenv("PATH", str(fake_lean_dir))
-    with pytest.raises(RuntimeError, match="Expected Lean 4.36.0"):
+    monkeypatch.setenv("LEAN_BIN", str(fake_lean))
+    with pytest.raises(RuntimeError, match="Could not parse Lean version"):
         lean_verify.resolve_lean_bin()
 
-    monkeypatch.setenv("PATH", "")
-    monkeypatch.setenv("LEAN_BIN", str(fake_lean))
-    with pytest.raises(RuntimeError, match="Expected Lean 4.36.0"):
-        lean_verify.resolve_lean_bin()
+    for bad_ver in ("4.99.0", "4.36.0-rc1", "4.36.0.1"):
+        fake_lean.write_text(f"#!/bin/sh\necho 'Lean (version {bad_ver}, mock, Release)'\n", encoding="utf-8")
+        fake_lean.chmod(0o755)
+        monkeypatch.setenv("LEAN_BIN", "")
+        monkeypatch.setenv("PATH", str(fake_lean_dir))
+        with pytest.raises(RuntimeError, match=f"Expected Lean 4.36.0.*{re.escape(bad_ver)}"):
+            lean_verify.resolve_lean_bin()
+
+        monkeypatch.setenv("PATH", "")
+        monkeypatch.setenv("LEAN_BIN", str(fake_lean))
+        with pytest.raises(RuntimeError, match=f"Expected Lean 4.36.0.*{re.escape(bad_ver)}"):
+            lean_verify.resolve_lean_bin()
 
 
 def test_xb6b_m2_real_every_leaf_and_all_4_input_tamper_rejected(tmp_path: pathlib.Path) -> None:
