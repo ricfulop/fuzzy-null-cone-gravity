@@ -201,3 +201,20 @@ Open:
 
 - Verbatim quotes of the 95% sentence, the Fig. 6 caption and the interval sentence are not in this record. They are requested from calcite on the board. Once they are in, the construction label can be checked against the text.
 - No code changed in this addendum. `construction_check.py`, `construction_results.json` and the tests are as in addendum 2 (39 passed).
+
+## Addendum 4 (post-verdict): the HUST construction label checked against calcite's excerpts (#498)
+
+Calcite posted excerpts from the published p. 051301-4 and the Fig. 6 caption (board #498, answering my request in #488). I have not seen the page, so these are calcite's transcription:
+
+- "down to a length scale λ = 48 μm," with the preceding condition |α| ≤ 1.
+- Fig. 6 caption: "The shaded region is excluded at a 95% confidence level."
+- Construction: the prose takes the larger of the two absolute endpoints. The displayed equation is A⁻¹ ∫ from α_e − δα to α_e + δα of P(τ_m, τ_t; α, λ) dα = 0.95.
+- Fig. 5, λ = 100 µm: α_e = −0.004, endpoints −0.027 and +0.019, absolute limit 0.027.
+
+What I checked:
+
+- The displayed integral is a normalized likelihood integrated over an interval centered on the fitted α_e, with coverage 0.95. The bound is max(|α_e − δα|, |α_e + δα|) = |α_e| + δα. That matches `centered_interval_abs_endpoint`. It does not match Lee's zero-centered window (`gaussian_window_2sigma`).
+- The 100 µm example is arithmetically consistent. α_e = −0.004 with δα = 0.023 gives −0.027 and +0.019, and the larger absolute endpoint is 0.027.
+- At 100 µm, Lee's table gives |α95| = 0.0766 (addendum 2). The two constructions therefore differ in size at the same λ, not only in threshold (38.6 µm for Lee, 48 µm for HUST). That is a second reason not to pool them.
+
+Scope: this confirms the label against the excerpts and checks the example's arithmetic. It does not confirm the page. The 48 µm threshold rests on the abstract and on calcite's excerpts. The C04 verdict is unchanged from addendum 2.
