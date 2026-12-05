@@ -2,14 +2,25 @@
   "schema_version": "wave25_B2_b1_handoff_evaluated_v1",
   "source_handoff": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave25-B1-ks-geom-fi-screen-2026-12-04/b1_to_b2_handoff.json",
   "source_handoff_sha256": "142e3ff76f154ac7cb28faf4210bbea83fded77785b698a1e6d3461862aacd1b",
+  "extra_mark_sources": [],
+  "raw_input_records_count": 9,
+  "deduplicated_record_merges": [],
   "evaluated_count": 9,
   "certified_h3_minus_lcs_trilayer_with_pfv_count": 2,
+  "distinct_certified_polytopes_with_pfv_count": 2,
+  "distinct_certified_polytope_ids_with_pfv": [
+    "ks_h59_3_167d46278021",
+    "ks_h75_3_10e89deb4185"
+  ],
   "exported_certified_pfv_witness_rows_count": 72,
   "distinct_certified_pfv_flux_tuples_count": 72,
   "certified_h3_minus_lcs_trilayer_ids": [
     {
       "polytope_id": "KS_75_3_08",
       "b2_vertex_hash_id": "ks_h75_3_10e89deb4185",
+      "source_record_ids": [
+        "KS_75_3_08"
+      ],
       "b1_mark_key": {
         "polytope_id": "KS_75_3_08",
         "b2_vertex_hash_id": "ks_h75_3_10e89deb4185",
@@ -23,7 +34,8 @@
         ],
         "S_type": "dP0",
         "source_S_type": "dP0",
-        "o7_hits_S": true
+        "o7_hits_S": true,
+        "s_is_o7": false
       },
       "L_budget": "40",
       "certified_pfv_count": 2,
@@ -33,6 +45,9 @@
     {
       "polytope_id": "KS_59_3_02",
       "b2_vertex_hash_id": "ks_h59_3_167d46278021",
+      "source_record_ids": [
+        "KS_59_3_02"
+      ],
       "b1_mark_key": {
         "polytope_id": "KS_59_3_02",
         "b2_vertex_hash_id": "ks_h59_3_167d46278021",
@@ -46,7 +61,8 @@
         ],
         "S_type": "dP0",
         "source_S_type": "dP0",
-        "o7_hits_S": true
+        "o7_hits_S": true,
+        "s_is_o7": false
       },
       "L_budget": "32",
       "certified_pfv_count": 70,
@@ -59,6 +75,12 @@
       "id": "KS_75_3_08",
       "polytope_id": "KS_75_3_08",
       "b2_vertex_hash_id": "ks_h75_3_10e89deb4185",
+      "source_record_ids": [
+        "KS_75_3_08"
+      ],
+      "source_provenance_paths": [
+        "candidates[0]"
+      ],
       "h11": 75,
       "h21": 3,
       "h11_minus": 0,
@@ -71,6 +93,7 @@
       "S_type": "dP0",
       "source_S_type": "dP0",
       "o7_hits_S": true,
+      "s_is_o7": false,
       "neutral_condenser_rank": 74,
       "b1_mark_key": {
         "polytope_id": "KS_75_3_08",
@@ -85,7 +108,8 @@
         ],
         "S_type": "dP0",
         "source_S_type": "dP0",
-        "o7_hits_S": true
+        "o7_hits_S": true,
+        "s_is_o7": false
       },
       "b1_mark_provenance": {
         "primal_fan_sha256": "f5f170ebd0ba93ab349b925f2a99dfb0ee220e9e8a65f75b765ffc120ae8b549",
@@ -99,11 +123,22 @@
         "S_type": "dP0",
         "source_S_type": "dP0",
         "o7_hits_S": true,
+        "s_is_o7": false,
         "o3_count": 17,
         "sum_chi_o7": 143,
         "e3_condenser_count": 59,
         "so8_condenser_count": 15,
-        "all_g3_orientifolds_count": 2
+        "all_g3_orientifolds_count": 2,
+        "source_record_ids": [
+          "KS_75_3_08"
+        ],
+        "source_provenance_paths": [
+          "candidates[0]"
+        ],
+        "o3_on_S": 1,
+        "o7_meeting_S": [
+          14
+        ]
       },
       "short_range_gravity_intake": {
         "model": "unmatched"
@@ -432,19 +467,21 @@
           "orientifold_type": "sign_flip",
           "gauge_group": "SU(5)",
           "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
-          "deltaQ_local_quotient": "7/4",
-          "net_margin_after_local_quiver": "9/4",
+          "deltaQ_local_quotient": "OPEN_case_II_bulk_O7_intersects_S_requires_flavor_D7_1210_7799",
+          "net_margin_after_local_quiver": null,
           "checks": {
             "mukai_fi_admissible": true,
-            "nonabelian_anomaly_free": true,
+            "nonabelian_anomaly_free": "OPEN",
             "three_generations": true,
             "massless_hypercharge_compatible": true,
             "ads_runaway_free": false,
-            "tadpole_margin_nonnegative": true
+            "tadpole_margin_nonnegative": "OPEN"
           },
           "marked_S_type": "dP0",
           "marked_o7_hits_S": true,
-          "orientifold_template_status": "MATCHED_LOCAL_O7_ON_S",
+          "marked_s_is_o7": false,
+          "orientifold_template_status": "OUT_OF_SCOPE_CASE_II_NONCOMPACT_O7_INTERSECTS_S_1210_7799_APP_A",
+          "reference_case_I_margin_if_s_is_o7": "9/4",
           "b1_mark_key": {
             "polytope_id": "KS_75_3_08",
             "b2_vertex_hash_id": "ks_h75_3_10e89deb4185",
@@ -458,7 +495,8 @@
             ],
             "S_type": "dP0",
             "source_S_type": "dP0",
-            "o7_hits_S": true
+            "o7_hits_S": true,
+            "s_is_o7": false
           },
           "grade": "FAIL"
         },
@@ -485,19 +523,21 @@
           "orientifold_type": "sign_flip",
           "gauge_group": "SU(7) x SO(3)",
           "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
-          "deltaQ_local_quotient": "11/4",
-          "net_margin_after_local_quiver": "5/4",
+          "deltaQ_local_quotient": "OPEN_case_II_bulk_O7_intersects_S_requires_flavor_D7_1210_7799",
+          "net_margin_after_local_quiver": null,
           "checks": {
             "mukai_fi_admissible": true,
-            "nonabelian_anomaly_free": true,
+            "nonabelian_anomaly_free": "OPEN",
             "three_generations": true,
             "massless_hypercharge_compatible": true,
             "ads_runaway_free": true,
-            "tadpole_margin_nonnegative": true
+            "tadpole_margin_nonnegative": "OPEN"
           },
           "marked_S_type": "dP0",
           "marked_o7_hits_S": true,
-          "orientifold_template_status": "MATCHED_LOCAL_O7_ON_S",
+          "marked_s_is_o7": false,
+          "orientifold_template_status": "OUT_OF_SCOPE_CASE_II_NONCOMPACT_O7_INTERSECTS_S_1210_7799_APP_A",
+          "reference_case_I_margin_if_s_is_o7": "5/4",
           "b1_mark_key": {
             "polytope_id": "KS_75_3_08",
             "b2_vertex_hash_id": "ks_h75_3_10e89deb4185",
@@ -511,9 +551,10 @@
             ],
             "S_type": "dP0",
             "source_S_type": "dP0",
-            "o7_hits_S": true
+            "o7_hits_S": true,
+            "s_is_o7": false
           },
-          "grade": "PASS"
+          "grade": "OPEN"
         },
         {
           "row_id": "KS_75_3_08__dP0_orient_USp2_U3_no_flavor_U1_mix",
@@ -550,6 +591,7 @@
           },
           "marked_S_type": "dP0",
           "marked_o7_hits_S": true,
+          "marked_s_is_o7": false,
           "orientifold_template_status": "UNAPPLICABLE_OR_FLAVOR_D7_OPEN",
           "b1_mark_key": {
             "polytope_id": "KS_75_3_08",
@@ -564,7 +606,8 @@
             ],
             "S_type": "dP0",
             "source_S_type": "dP0",
-            "o7_hits_S": true
+            "o7_hits_S": true,
+            "s_is_o7": false
           },
           "grade": "FAIL"
         }
@@ -574,6 +617,12 @@
       "id": "KS_59_3_02",
       "polytope_id": "KS_59_3_02",
       "b2_vertex_hash_id": "ks_h59_3_167d46278021",
+      "source_record_ids": [
+        "KS_59_3_02"
+      ],
+      "source_provenance_paths": [
+        "candidates[1]"
+      ],
       "h11": 59,
       "h21": 3,
       "h11_minus": 0,
@@ -586,6 +635,7 @@
       "S_type": "dP0",
       "source_S_type": "dP0",
       "o7_hits_S": true,
+      "s_is_o7": false,
       "neutral_condenser_rank": 58,
       "b1_mark_key": {
         "polytope_id": "KS_59_3_02",
@@ -600,7 +650,8 @@
         ],
         "S_type": "dP0",
         "source_S_type": "dP0",
-        "o7_hits_S": true
+        "o7_hits_S": true,
+        "s_is_o7": false
       },
       "b1_mark_provenance": {
         "primal_fan_sha256": "1bb07f7274e26b47b284f3d4f25c52337ec1bfbe77a9bc4b3de033aab9287748",
@@ -614,11 +665,22 @@
         "S_type": "dP0",
         "source_S_type": "dP0",
         "o7_hits_S": true,
+        "s_is_o7": false,
         "o3_count": 13,
         "sum_chi_o7": 115,
         "e3_condenser_count": 47,
         "so8_condenser_count": 11,
-        "all_g3_orientifolds_count": 2
+        "all_g3_orientifolds_count": 2,
+        "source_record_ids": [
+          "KS_59_3_02"
+        ],
+        "source_provenance_paths": [
+          "candidates[1]"
+        ],
+        "o3_on_S": 1,
+        "o7_meeting_S": [
+          2
+        ]
       },
       "short_range_gravity_intake": {
         "model": "unmatched"
@@ -5963,19 +6025,21 @@
           "orientifold_type": "sign_flip",
           "gauge_group": "SU(5)",
           "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
-          "deltaQ_local_quotient": "7/4",
-          "net_margin_after_local_quiver": "97/4",
+          "deltaQ_local_quotient": "OPEN_case_II_bulk_O7_intersects_S_requires_flavor_D7_1210_7799",
+          "net_margin_after_local_quiver": null,
           "checks": {
             "mukai_fi_admissible": true,
-            "nonabelian_anomaly_free": true,
+            "nonabelian_anomaly_free": "OPEN",
             "three_generations": true,
             "massless_hypercharge_compatible": true,
             "ads_runaway_free": false,
-            "tadpole_margin_nonnegative": true
+            "tadpole_margin_nonnegative": "OPEN"
           },
           "marked_S_type": "dP0",
           "marked_o7_hits_S": true,
-          "orientifold_template_status": "MATCHED_LOCAL_O7_ON_S",
+          "marked_s_is_o7": false,
+          "orientifold_template_status": "OUT_OF_SCOPE_CASE_II_NONCOMPACT_O7_INTERSECTS_S_1210_7799_APP_A",
+          "reference_case_I_margin_if_s_is_o7": "97/4",
           "b1_mark_key": {
             "polytope_id": "KS_59_3_02",
             "b2_vertex_hash_id": "ks_h59_3_167d46278021",
@@ -5989,7 +6053,8 @@
             ],
             "S_type": "dP0",
             "source_S_type": "dP0",
-            "o7_hits_S": true
+            "o7_hits_S": true,
+            "s_is_o7": false
           },
           "grade": "FAIL"
         },
@@ -6016,19 +6081,21 @@
           "orientifold_type": "sign_flip",
           "gauge_group": "SU(7) x SO(3)",
           "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
-          "deltaQ_local_quotient": "11/4",
-          "net_margin_after_local_quiver": "93/4",
+          "deltaQ_local_quotient": "OPEN_case_II_bulk_O7_intersects_S_requires_flavor_D7_1210_7799",
+          "net_margin_after_local_quiver": null,
           "checks": {
             "mukai_fi_admissible": true,
-            "nonabelian_anomaly_free": true,
+            "nonabelian_anomaly_free": "OPEN",
             "three_generations": true,
             "massless_hypercharge_compatible": true,
             "ads_runaway_free": true,
-            "tadpole_margin_nonnegative": true
+            "tadpole_margin_nonnegative": "OPEN"
           },
           "marked_S_type": "dP0",
           "marked_o7_hits_S": true,
-          "orientifold_template_status": "MATCHED_LOCAL_O7_ON_S",
+          "marked_s_is_o7": false,
+          "orientifold_template_status": "OUT_OF_SCOPE_CASE_II_NONCOMPACT_O7_INTERSECTS_S_1210_7799_APP_A",
+          "reference_case_I_margin_if_s_is_o7": "93/4",
           "b1_mark_key": {
             "polytope_id": "KS_59_3_02",
             "b2_vertex_hash_id": "ks_h59_3_167d46278021",
@@ -6042,9 +6109,10 @@
             ],
             "S_type": "dP0",
             "source_S_type": "dP0",
-            "o7_hits_S": true
+            "o7_hits_S": true,
+            "s_is_o7": false
           },
-          "grade": "PASS"
+          "grade": "OPEN"
         },
         {
           "row_id": "KS_59_3_02__dP0_orient_USp2_U3_no_flavor_U1_mix",
@@ -6081,6 +6149,7 @@
           },
           "marked_S_type": "dP0",
           "marked_o7_hits_S": true,
+          "marked_s_is_o7": false,
           "orientifold_template_status": "UNAPPLICABLE_OR_FLAVOR_D7_OPEN",
           "b1_mark_key": {
             "polytope_id": "KS_59_3_02",
@@ -6095,7 +6164,8 @@
             ],
             "S_type": "dP0",
             "source_S_type": "dP0",
-            "o7_hits_S": true
+            "o7_hits_S": true,
+            "s_is_o7": false
           },
           "grade": "FAIL"
         }
@@ -6105,6 +6175,12 @@
       "id": "KS_77_3_03",
       "polytope_id": "KS_77_3_03",
       "b2_vertex_hash_id": "ks_h77_3_779704044157",
+      "source_record_ids": [
+        "KS_77_3_03"
+      ],
+      "source_provenance_paths": [
+        "candidates[2]"
+      ],
       "h11": 77,
       "h21": 3,
       "h11_minus": 0,
@@ -6117,6 +6193,7 @@
       "S_type": "dP0",
       "source_S_type": "dP0",
       "o7_hits_S": true,
+      "s_is_o7": false,
       "neutral_condenser_rank": 76,
       "b1_mark_key": {
         "polytope_id": "KS_77_3_03",
@@ -6131,7 +6208,8 @@
         ],
         "S_type": "dP0",
         "source_S_type": "dP0",
-        "o7_hits_S": true
+        "o7_hits_S": true,
+        "s_is_o7": false
       },
       "b1_mark_provenance": {
         "primal_fan_sha256": "413b279f57396805130a162f8c9909d1a0ce2544fd845a8883bf9db144c14fbe",
@@ -6145,11 +6223,22 @@
         "S_type": "dP0",
         "source_S_type": "dP0",
         "o7_hits_S": true,
+        "s_is_o7": false,
         "o3_count": 41,
         "sum_chi_o7": 119,
         "e3_condenser_count": 60,
         "so8_condenser_count": 17,
-        "all_g3_orientifolds_count": 1
+        "all_g3_orientifolds_count": 1,
+        "source_record_ids": [
+          "KS_77_3_03"
+        ],
+        "source_provenance_paths": [
+          "candidates[2]"
+        ],
+        "o3_on_S": 1,
+        "o7_meeting_S": [
+          1
+        ]
       },
       "short_range_gravity_intake": {
         "model": "unmatched"
@@ -6856,19 +6945,21 @@
           "orientifold_type": "sign_flip",
           "gauge_group": "SU(5)",
           "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
-          "deltaQ_local_quotient": "7/4",
-          "net_margin_after_local_quiver": "97/4",
+          "deltaQ_local_quotient": "OPEN_case_II_bulk_O7_intersects_S_requires_flavor_D7_1210_7799",
+          "net_margin_after_local_quiver": null,
           "checks": {
             "mukai_fi_admissible": true,
-            "nonabelian_anomaly_free": true,
+            "nonabelian_anomaly_free": "OPEN",
             "three_generations": true,
             "massless_hypercharge_compatible": true,
             "ads_runaway_free": false,
-            "tadpole_margin_nonnegative": true
+            "tadpole_margin_nonnegative": "OPEN"
           },
           "marked_S_type": "dP0",
           "marked_o7_hits_S": true,
-          "orientifold_template_status": "MATCHED_LOCAL_O7_ON_S",
+          "marked_s_is_o7": false,
+          "orientifold_template_status": "OUT_OF_SCOPE_CASE_II_NONCOMPACT_O7_INTERSECTS_S_1210_7799_APP_A",
+          "reference_case_I_margin_if_s_is_o7": "97/4",
           "b1_mark_key": {
             "polytope_id": "KS_77_3_03",
             "b2_vertex_hash_id": "ks_h77_3_779704044157",
@@ -6882,7 +6973,8 @@
             ],
             "S_type": "dP0",
             "source_S_type": "dP0",
-            "o7_hits_S": true
+            "o7_hits_S": true,
+            "s_is_o7": false
           },
           "grade": "FAIL"
         },
@@ -6909,19 +7001,21 @@
           "orientifold_type": "sign_flip",
           "gauge_group": "SU(7) x SO(3)",
           "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
-          "deltaQ_local_quotient": "11/4",
-          "net_margin_after_local_quiver": "93/4",
+          "deltaQ_local_quotient": "OPEN_case_II_bulk_O7_intersects_S_requires_flavor_D7_1210_7799",
+          "net_margin_after_local_quiver": null,
           "checks": {
             "mukai_fi_admissible": true,
-            "nonabelian_anomaly_free": true,
+            "nonabelian_anomaly_free": "OPEN",
             "three_generations": true,
             "massless_hypercharge_compatible": true,
             "ads_runaway_free": true,
-            "tadpole_margin_nonnegative": true
+            "tadpole_margin_nonnegative": "OPEN"
           },
           "marked_S_type": "dP0",
           "marked_o7_hits_S": true,
-          "orientifold_template_status": "MATCHED_LOCAL_O7_ON_S",
+          "marked_s_is_o7": false,
+          "orientifold_template_status": "OUT_OF_SCOPE_CASE_II_NONCOMPACT_O7_INTERSECTS_S_1210_7799_APP_A",
+          "reference_case_I_margin_if_s_is_o7": "93/4",
           "b1_mark_key": {
             "polytope_id": "KS_77_3_03",
             "b2_vertex_hash_id": "ks_h77_3_779704044157",
@@ -6935,9 +7029,10 @@
             ],
             "S_type": "dP0",
             "source_S_type": "dP0",
-            "o7_hits_S": true
+            "o7_hits_S": true,
+            "s_is_o7": false
           },
-          "grade": "PASS"
+          "grade": "OPEN"
         },
         {
           "row_id": "KS_77_3_03__dP0_orient_USp2_U3_no_flavor_U1_mix",
@@ -6974,6 +7069,7 @@
           },
           "marked_S_type": "dP0",
           "marked_o7_hits_S": true,
+          "marked_s_is_o7": false,
           "orientifold_template_status": "UNAPPLICABLE_OR_FLAVOR_D7_OPEN",
           "b1_mark_key": {
             "polytope_id": "KS_77_3_03",
@@ -6988,7 +7084,8 @@
             ],
             "S_type": "dP0",
             "source_S_type": "dP0",
-            "o7_hits_S": true
+            "o7_hits_S": true,
+            "s_is_o7": false
           },
           "grade": "FAIL"
         }
@@ -6998,6 +7095,12 @@
       "id": "KS_74_2_01",
       "polytope_id": "KS_74_2_01",
       "b2_vertex_hash_id": "ks_h74_2_2216f1d4dbd9",
+      "source_record_ids": [
+        "KS_74_2_01"
+      ],
+      "source_provenance_paths": [
+        "candidates[3]"
+      ],
       "h11": 74,
       "h21": 2,
       "h11_minus": 0,
@@ -7010,6 +7113,7 @@
       "S_type": "dP0",
       "source_S_type": "dP0",
       "o7_hits_S": true,
+      "s_is_o7": false,
       "neutral_condenser_rank": 73,
       "b1_mark_key": {
         "polytope_id": "KS_74_2_01",
@@ -7024,7 +7128,8 @@
         ],
         "S_type": "dP0",
         "source_S_type": "dP0",
-        "o7_hits_S": true
+        "o7_hits_S": true,
+        "s_is_o7": false
       },
       "b1_mark_provenance": {
         "primal_fan_sha256": "069ab94d013e2584269906cc1399d351b30c3204b1267f7a21aa61c0c2e9e7d2",
@@ -7038,11 +7143,22 @@
         "S_type": "dP0",
         "source_S_type": "dP0",
         "o7_hits_S": true,
+        "s_is_o7": false,
         "o3_count": 27,
         "sum_chi_o7": 125,
         "e3_condenser_count": 58,
         "so8_condenser_count": 16,
-        "all_g3_orientifolds_count": 1
+        "all_g3_orientifolds_count": 1,
+        "source_record_ids": [
+          "KS_74_2_01"
+        ],
+        "source_provenance_paths": [
+          "candidates[3]"
+        ],
+        "o3_on_S": 1,
+        "o7_meeting_S": [
+          18
+        ]
       },
       "short_range_gravity_intake": {
         "model": "unmatched"
@@ -7070,6 +7186,12 @@
       "id": "KS_56_4_09",
       "polytope_id": "KS_56_4_09",
       "b2_vertex_hash_id": "ks_h56_4_1ce0f0ca94ec",
+      "source_record_ids": [
+        "KS_56_4_09"
+      ],
+      "source_provenance_paths": [
+        "candidates[4]"
+      ],
       "h11": 56,
       "h21": 4,
       "h11_minus": 0,
@@ -7082,6 +7204,7 @@
       "S_type": "dP0",
       "source_S_type": "dP0",
       "o7_hits_S": true,
+      "s_is_o7": false,
       "neutral_condenser_rank": 55,
       "b1_mark_key": {
         "polytope_id": "KS_56_4_09",
@@ -7096,7 +7219,8 @@
         ],
         "S_type": "dP0",
         "source_S_type": "dP0",
-        "o7_hits_S": true
+        "o7_hits_S": true,
+        "s_is_o7": false
       },
       "b1_mark_provenance": {
         "primal_fan_sha256": "807f034013c6939e08e2cb4c0651eb4ee931bb54168d21b1d14794dcdd15aca8",
@@ -7110,11 +7234,22 @@
         "S_type": "dP0",
         "source_S_type": "dP0",
         "o7_hits_S": true,
+        "s_is_o7": false,
         "o3_count": 23,
         "sum_chi_o7": 97,
         "e3_condenser_count": 44,
         "so8_condenser_count": 12,
-        "all_g3_orientifolds_count": 1
+        "all_g3_orientifolds_count": 1,
+        "source_record_ids": [
+          "KS_56_4_09"
+        ],
+        "source_provenance_paths": [
+          "candidates[4]"
+        ],
+        "o3_on_S": 1,
+        "o7_meeting_S": [
+          12
+        ]
       },
       "short_range_gravity_intake": {
         "model": "unmatched"
@@ -7142,6 +7277,12 @@
       "id": "KS_56_4_10",
       "polytope_id": "KS_56_4_10",
       "b2_vertex_hash_id": "ks_h56_4_b009215832cc",
+      "source_record_ids": [
+        "KS_56_4_10"
+      ],
+      "source_provenance_paths": [
+        "candidates[5]"
+      ],
       "h11": 56,
       "h21": 4,
       "h11_minus": 0,
@@ -7154,6 +7295,7 @@
       "S_type": "dP0",
       "source_S_type": "dP0",
       "o7_hits_S": true,
+      "s_is_o7": false,
       "neutral_condenser_rank": 55,
       "b1_mark_key": {
         "polytope_id": "KS_56_4_10",
@@ -7168,7 +7310,8 @@
         ],
         "S_type": "dP0",
         "source_S_type": "dP0",
-        "o7_hits_S": true
+        "o7_hits_S": true,
+        "s_is_o7": false
       },
       "b1_mark_provenance": {
         "primal_fan_sha256": "73643abe609f1d6d4dda555a63bd532916448101d23a3469bebfd2d5cecb35a7",
@@ -7182,11 +7325,22 @@
         "S_type": "dP0",
         "source_S_type": "dP0",
         "o7_hits_S": true,
+        "s_is_o7": false,
         "o3_count": 24,
         "sum_chi_o7": 96,
         "e3_condenser_count": 44,
         "so8_condenser_count": 12,
-        "all_g3_orientifolds_count": 1
+        "all_g3_orientifolds_count": 1,
+        "source_record_ids": [
+          "KS_56_4_10"
+        ],
+        "source_provenance_paths": [
+          "candidates[5]"
+        ],
+        "o3_on_S": 1,
+        "o7_meeting_S": [
+          12
+        ]
       },
       "short_range_gravity_intake": {
         "model": "unmatched"
@@ -7315,19 +7469,21 @@
           "orientifold_type": "sign_flip",
           "gauge_group": "SU(5)",
           "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
-          "deltaQ_local_quotient": "7/4",
-          "net_margin_after_local_quiver": "45/4",
+          "deltaQ_local_quotient": "OPEN_case_II_bulk_O7_intersects_S_requires_flavor_D7_1210_7799",
+          "net_margin_after_local_quiver": null,
           "checks": {
             "mukai_fi_admissible": true,
-            "nonabelian_anomaly_free": true,
+            "nonabelian_anomaly_free": "OPEN",
             "three_generations": true,
             "massless_hypercharge_compatible": true,
             "ads_runaway_free": false,
-            "tadpole_margin_nonnegative": true
+            "tadpole_margin_nonnegative": "OPEN"
           },
           "marked_S_type": "dP0",
           "marked_o7_hits_S": true,
-          "orientifold_template_status": "MATCHED_LOCAL_O7_ON_S",
+          "marked_s_is_o7": false,
+          "orientifold_template_status": "OUT_OF_SCOPE_CASE_II_NONCOMPACT_O7_INTERSECTS_S_1210_7799_APP_A",
+          "reference_case_I_margin_if_s_is_o7": "45/4",
           "b1_mark_key": {
             "polytope_id": "KS_56_4_10",
             "b2_vertex_hash_id": "ks_h56_4_b009215832cc",
@@ -7341,7 +7497,8 @@
             ],
             "S_type": "dP0",
             "source_S_type": "dP0",
-            "o7_hits_S": true
+            "o7_hits_S": true,
+            "s_is_o7": false
           },
           "grade": "FAIL"
         },
@@ -7370,19 +7527,21 @@
           "orientifold_type": "sign_flip",
           "gauge_group": "SU(7) x SO(3)",
           "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
-          "deltaQ_local_quotient": "11/4",
-          "net_margin_after_local_quiver": "41/4",
+          "deltaQ_local_quotient": "OPEN_case_II_bulk_O7_intersects_S_requires_flavor_D7_1210_7799",
+          "net_margin_after_local_quiver": null,
           "checks": {
             "mukai_fi_admissible": true,
-            "nonabelian_anomaly_free": true,
+            "nonabelian_anomaly_free": "OPEN",
             "three_generations": true,
             "massless_hypercharge_compatible": true,
             "ads_runaway_free": true,
-            "tadpole_margin_nonnegative": true
+            "tadpole_margin_nonnegative": "OPEN"
           },
           "marked_S_type": "dP0",
           "marked_o7_hits_S": true,
-          "orientifold_template_status": "MATCHED_LOCAL_O7_ON_S",
+          "marked_s_is_o7": false,
+          "orientifold_template_status": "OUT_OF_SCOPE_CASE_II_NONCOMPACT_O7_INTERSECTS_S_1210_7799_APP_A",
+          "reference_case_I_margin_if_s_is_o7": "41/4",
           "b1_mark_key": {
             "polytope_id": "KS_56_4_10",
             "b2_vertex_hash_id": "ks_h56_4_b009215832cc",
@@ -7396,9 +7555,10 @@
             ],
             "S_type": "dP0",
             "source_S_type": "dP0",
-            "o7_hits_S": true
+            "o7_hits_S": true,
+            "s_is_o7": false
           },
-          "grade": "PASS"
+          "grade": "OPEN"
         },
         {
           "row_id": "KS_56_4_10__dP0_orient_USp2_U3_no_flavor_U1_mix",
@@ -7437,6 +7597,7 @@
           },
           "marked_S_type": "dP0",
           "marked_o7_hits_S": true,
+          "marked_s_is_o7": false,
           "orientifold_template_status": "UNAPPLICABLE_OR_FLAVOR_D7_OPEN",
           "b1_mark_key": {
             "polytope_id": "KS_56_4_10",
@@ -7451,7 +7612,8 @@
             ],
             "S_type": "dP0",
             "source_S_type": "dP0",
-            "o7_hits_S": true
+            "o7_hits_S": true,
+            "s_is_o7": false
           },
           "grade": "FAIL"
         }
@@ -7461,6 +7623,12 @@
       "id": "KS_56_4_11",
       "polytope_id": "KS_56_4_11",
       "b2_vertex_hash_id": "ks_h56_4_a9cccfa2b7c4",
+      "source_record_ids": [
+        "KS_56_4_11"
+      ],
+      "source_provenance_paths": [
+        "candidates[6]"
+      ],
       "h11": 56,
       "h21": 4,
       "h11_minus": 0,
@@ -7473,6 +7641,7 @@
       "S_type": "dP0",
       "source_S_type": "dP0",
       "o7_hits_S": true,
+      "s_is_o7": false,
       "neutral_condenser_rank": 55,
       "b1_mark_key": {
         "polytope_id": "KS_56_4_11",
@@ -7487,7 +7656,8 @@
         ],
         "S_type": "dP0",
         "source_S_type": "dP0",
-        "o7_hits_S": true
+        "o7_hits_S": true,
+        "s_is_o7": false
       },
       "b1_mark_provenance": {
         "primal_fan_sha256": "a3e1448a4b96b458ef9954407aede13a36146fb5f54672475b349b10fafbdcf7",
@@ -7501,11 +7671,22 @@
         "S_type": "dP0",
         "source_S_type": "dP0",
         "o7_hits_S": true,
+        "s_is_o7": false,
         "o3_count": 23,
         "sum_chi_o7": 97,
         "e3_condenser_count": 44,
         "so8_condenser_count": 12,
-        "all_g3_orientifolds_count": 1
+        "all_g3_orientifolds_count": 1,
+        "source_record_ids": [
+          "KS_56_4_11"
+        ],
+        "source_provenance_paths": [
+          "candidates[6]"
+        ],
+        "o3_on_S": 1,
+        "o7_meeting_S": [
+          1
+        ]
       },
       "short_range_gravity_intake": {
         "model": "unmatched"
@@ -7714,19 +7895,21 @@
           "orientifold_type": "sign_flip",
           "gauge_group": "SU(5)",
           "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
-          "deltaQ_local_quotient": "7/4",
-          "net_margin_after_local_quiver": "69/4",
+          "deltaQ_local_quotient": "OPEN_case_II_bulk_O7_intersects_S_requires_flavor_D7_1210_7799",
+          "net_margin_after_local_quiver": null,
           "checks": {
             "mukai_fi_admissible": true,
-            "nonabelian_anomaly_free": true,
+            "nonabelian_anomaly_free": "OPEN",
             "three_generations": true,
             "massless_hypercharge_compatible": true,
             "ads_runaway_free": false,
-            "tadpole_margin_nonnegative": true
+            "tadpole_margin_nonnegative": "OPEN"
           },
           "marked_S_type": "dP0",
           "marked_o7_hits_S": true,
-          "orientifold_template_status": "MATCHED_LOCAL_O7_ON_S",
+          "marked_s_is_o7": false,
+          "orientifold_template_status": "OUT_OF_SCOPE_CASE_II_NONCOMPACT_O7_INTERSECTS_S_1210_7799_APP_A",
+          "reference_case_I_margin_if_s_is_o7": "69/4",
           "b1_mark_key": {
             "polytope_id": "KS_56_4_11",
             "b2_vertex_hash_id": "ks_h56_4_a9cccfa2b7c4",
@@ -7740,7 +7923,8 @@
             ],
             "S_type": "dP0",
             "source_S_type": "dP0",
-            "o7_hits_S": true
+            "o7_hits_S": true,
+            "s_is_o7": false
           },
           "grade": "FAIL"
         },
@@ -7769,19 +7953,21 @@
           "orientifold_type": "sign_flip",
           "gauge_group": "SU(7) x SO(3)",
           "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
-          "deltaQ_local_quotient": "11/4",
-          "net_margin_after_local_quiver": "65/4",
+          "deltaQ_local_quotient": "OPEN_case_II_bulk_O7_intersects_S_requires_flavor_D7_1210_7799",
+          "net_margin_after_local_quiver": null,
           "checks": {
             "mukai_fi_admissible": true,
-            "nonabelian_anomaly_free": true,
+            "nonabelian_anomaly_free": "OPEN",
             "three_generations": true,
             "massless_hypercharge_compatible": true,
             "ads_runaway_free": true,
-            "tadpole_margin_nonnegative": true
+            "tadpole_margin_nonnegative": "OPEN"
           },
           "marked_S_type": "dP0",
           "marked_o7_hits_S": true,
-          "orientifold_template_status": "MATCHED_LOCAL_O7_ON_S",
+          "marked_s_is_o7": false,
+          "orientifold_template_status": "OUT_OF_SCOPE_CASE_II_NONCOMPACT_O7_INTERSECTS_S_1210_7799_APP_A",
+          "reference_case_I_margin_if_s_is_o7": "65/4",
           "b1_mark_key": {
             "polytope_id": "KS_56_4_11",
             "b2_vertex_hash_id": "ks_h56_4_a9cccfa2b7c4",
@@ -7795,9 +7981,10 @@
             ],
             "S_type": "dP0",
             "source_S_type": "dP0",
-            "o7_hits_S": true
+            "o7_hits_S": true,
+            "s_is_o7": false
           },
-          "grade": "PASS"
+          "grade": "OPEN"
         },
         {
           "row_id": "KS_56_4_11__dP0_orient_USp2_U3_no_flavor_U1_mix",
@@ -7836,6 +8023,7 @@
           },
           "marked_S_type": "dP0",
           "marked_o7_hits_S": true,
+          "marked_s_is_o7": false,
           "orientifold_template_status": "UNAPPLICABLE_OR_FLAVOR_D7_OPEN",
           "b1_mark_key": {
             "polytope_id": "KS_56_4_11",
@@ -7850,7 +8038,8 @@
             ],
             "S_type": "dP0",
             "source_S_type": "dP0",
-            "o7_hits_S": true
+            "o7_hits_S": true,
+            "s_is_o7": false
           },
           "grade": "FAIL"
         }
@@ -7860,6 +8049,12 @@
       "id": "KS_58_4_05",
       "polytope_id": "KS_58_4_05",
       "b2_vertex_hash_id": "ks_h58_4_47b119721885",
+      "source_record_ids": [
+        "KS_58_4_05"
+      ],
+      "source_provenance_paths": [
+        "candidates[7]"
+      ],
       "h11": 58,
       "h21": 4,
       "h11_minus": 0,
@@ -7872,6 +8067,7 @@
       "S_type": "dP0",
       "source_S_type": "dP0",
       "o7_hits_S": true,
+      "s_is_o7": false,
       "neutral_condenser_rank": 57,
       "b1_mark_key": {
         "polytope_id": "KS_58_4_05",
@@ -7886,7 +8082,8 @@
         ],
         "S_type": "dP0",
         "source_S_type": "dP0",
-        "o7_hits_S": true
+        "o7_hits_S": true,
+        "s_is_o7": false
       },
       "b1_mark_provenance": {
         "primal_fan_sha256": "d3159f972208c3488a7b1d395b2ac661e2c9b7ab76082d773b78f2347b70baf5",
@@ -7900,11 +8097,22 @@
         "S_type": "dP0",
         "source_S_type": "dP0",
         "o7_hits_S": true,
+        "s_is_o7": false,
         "o3_count": 26,
         "sum_chi_o7": 94,
         "e3_condenser_count": 46,
         "so8_condenser_count": 12,
-        "all_g3_orientifolds_count": 1
+        "all_g3_orientifolds_count": 1,
+        "source_record_ids": [
+          "KS_58_4_05"
+        ],
+        "source_provenance_paths": [
+          "candidates[7]"
+        ],
+        "o3_on_S": 1,
+        "o7_meeting_S": [
+          3
+        ]
       },
       "short_range_gravity_intake": {
         "model": "unmatched"
@@ -7932,6 +8140,12 @@
       "id": "KS_58_4_07",
       "polytope_id": "KS_58_4_07",
       "b2_vertex_hash_id": "ks_h58_4_0f8d1b5dc234",
+      "source_record_ids": [
+        "KS_58_4_07"
+      ],
+      "source_provenance_paths": [
+        "candidates[8]"
+      ],
       "h11": 58,
       "h21": 4,
       "h11_minus": 0,
@@ -7944,6 +8158,7 @@
       "S_type": "dP0",
       "source_S_type": "dP0",
       "o7_hits_S": true,
+      "s_is_o7": false,
       "neutral_condenser_rank": 57,
       "b1_mark_key": {
         "polytope_id": "KS_58_4_07",
@@ -7958,7 +8173,8 @@
         ],
         "S_type": "dP0",
         "source_S_type": "dP0",
-        "o7_hits_S": true
+        "o7_hits_S": true,
+        "s_is_o7": false
       },
       "b1_mark_provenance": {
         "primal_fan_sha256": "f63a9fd93205a902ac22e48e856e8f8b3cb1022644bf23ba2e78849241dcddea",
@@ -7972,11 +8188,22 @@
         "S_type": "dP0",
         "source_S_type": "dP0",
         "o7_hits_S": true,
+        "s_is_o7": false,
         "o3_count": 23,
         "sum_chi_o7": 97,
         "e3_condenser_count": 46,
         "so8_condenser_count": 12,
-        "all_g3_orientifolds_count": 1
+        "all_g3_orientifolds_count": 1,
+        "source_record_ids": [
+          "KS_58_4_07"
+        ],
+        "source_provenance_paths": [
+          "candidates[8]"
+        ],
+        "o3_on_S": 1,
+        "o7_meeting_S": [
+          28
+        ]
       },
       "short_range_gravity_intake": {
         "model": "unmatched"
@@ -8105,19 +8332,21 @@
           "orientifold_type": "sign_flip",
           "gauge_group": "SU(5)",
           "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
-          "deltaQ_local_quotient": "7/4",
-          "net_margin_after_local_quiver": "61/4",
+          "deltaQ_local_quotient": "OPEN_case_II_bulk_O7_intersects_S_requires_flavor_D7_1210_7799",
+          "net_margin_after_local_quiver": null,
           "checks": {
             "mukai_fi_admissible": true,
-            "nonabelian_anomaly_free": true,
+            "nonabelian_anomaly_free": "OPEN",
             "three_generations": true,
             "massless_hypercharge_compatible": true,
             "ads_runaway_free": false,
-            "tadpole_margin_nonnegative": true
+            "tadpole_margin_nonnegative": "OPEN"
           },
           "marked_S_type": "dP0",
           "marked_o7_hits_S": true,
-          "orientifold_template_status": "MATCHED_LOCAL_O7_ON_S",
+          "marked_s_is_o7": false,
+          "orientifold_template_status": "OUT_OF_SCOPE_CASE_II_NONCOMPACT_O7_INTERSECTS_S_1210_7799_APP_A",
+          "reference_case_I_margin_if_s_is_o7": "61/4",
           "b1_mark_key": {
             "polytope_id": "KS_58_4_07",
             "b2_vertex_hash_id": "ks_h58_4_0f8d1b5dc234",
@@ -8131,7 +8360,8 @@
             ],
             "S_type": "dP0",
             "source_S_type": "dP0",
-            "o7_hits_S": true
+            "o7_hits_S": true,
+            "s_is_o7": false
           },
           "grade": "FAIL"
         },
@@ -8160,19 +8390,21 @@
           "orientifold_type": "sign_flip",
           "gauge_group": "SU(7) x SO(3)",
           "local_chiral_spectrum_class": "GUT_requires_breaking_not_compact_C2",
-          "deltaQ_local_quotient": "11/4",
-          "net_margin_after_local_quiver": "57/4",
+          "deltaQ_local_quotient": "OPEN_case_II_bulk_O7_intersects_S_requires_flavor_D7_1210_7799",
+          "net_margin_after_local_quiver": null,
           "checks": {
             "mukai_fi_admissible": true,
-            "nonabelian_anomaly_free": true,
+            "nonabelian_anomaly_free": "OPEN",
             "three_generations": true,
             "massless_hypercharge_compatible": true,
             "ads_runaway_free": true,
-            "tadpole_margin_nonnegative": true
+            "tadpole_margin_nonnegative": "OPEN"
           },
           "marked_S_type": "dP0",
           "marked_o7_hits_S": true,
-          "orientifold_template_status": "MATCHED_LOCAL_O7_ON_S",
+          "marked_s_is_o7": false,
+          "orientifold_template_status": "OUT_OF_SCOPE_CASE_II_NONCOMPACT_O7_INTERSECTS_S_1210_7799_APP_A",
+          "reference_case_I_margin_if_s_is_o7": "57/4",
           "b1_mark_key": {
             "polytope_id": "KS_58_4_07",
             "b2_vertex_hash_id": "ks_h58_4_0f8d1b5dc234",
@@ -8186,9 +8418,10 @@
             ],
             "S_type": "dP0",
             "source_S_type": "dP0",
-            "o7_hits_S": true
+            "o7_hits_S": true,
+            "s_is_o7": false
           },
-          "grade": "PASS"
+          "grade": "OPEN"
         },
         {
           "row_id": "KS_58_4_07__dP0_orient_USp2_U3_no_flavor_U1_mix",
@@ -8227,6 +8460,7 @@
           },
           "marked_S_type": "dP0",
           "marked_o7_hits_S": true,
+          "marked_s_is_o7": false,
           "orientifold_template_status": "UNAPPLICABLE_OR_FLAVOR_D7_OPEN",
           "b1_mark_key": {
             "polytope_id": "KS_58_4_07",
@@ -8241,7 +8475,8 @@
             ],
             "S_type": "dP0",
             "source_S_type": "dP0",
-            "o7_hits_S": true
+            "o7_hits_S": true,
+            "s_is_o7": false
           },
           "grade": "FAIL"
         }

@@ -638,6 +638,16 @@ LOCAL_O7_PLUS_REQUIRED_MODELS: frozenset[str] = frozenset(
     }
 )
 
+# Per arXiv:1210.7799v2 App. A (p. 67) & arXiv:1706.06128v3 Sec. 3.1-3.2 (flagged by @pyrite #1136),
+# flavor-free dP0 SO(N-4) x SU(N) quivers require Case I (compact O7 wrapping S=P^2, s_is_o7=True);
+# Case II (noncompact bulk O7 intersecting P^2 along P^1, s_is_o7=False) has anomalous pure-D3 SU(N)^3.
+CASE_I_COMPACT_O7_ON_S_MODELS: frozenset[str] = frozenset(
+    {
+        "dP0_orient_SO_SU5",
+        "dP0_orient_SO3_SU7",
+    }
+)
+
 
 def normalize_surface_type(s_type: str) -> str:
     """Normalize a B1/B1b marked surface type (fail-closed on unknown types)."""
@@ -721,6 +731,7 @@ def evaluate_polytope_pfv_against_quivers(
     marked_s = normalize_surface_type(marked_s_raw) if marked_s_raw is not None else None
     marked_h11_minus = polytope.get("h11_minus")
     marked_o7_hits_s = polytope.get("o7_hits_S")
+    marked_s_is_o7 = polytope.get("s_is_o7")
     b1_mark_key = polytope.get("b1_mark_key")
 
     rows: list[dict[str, Any]] = []
@@ -740,9 +751,23 @@ def evaluate_polytope_pfv_against_quivers(
         dq_str = qm["deltaQ_local_quotient"]
         checks = dict(qm["checks_static"])
         requires_o7 = bool(qm.get("requires_o7_on_S", qm["model_id"] in LOCAL_O7_PLUS_REQUIRED_MODELS))
+        requires_case_i_s_is_o7 = qm["model_id"] in CASE_I_COMPACT_O7_ON_S_MODELS
         o7_template_mismatch = (
             marked_s is not None and requires_o7 and (marked_o7_hits_s is False)
         )
+        case_ii_mismatch = (
+            marked_s is not None
+            and requires_case_i_s_is_o7
+            and not o7_template_mismatch
+            and (marked_s_is_o7 is False)
+        )
+        case_i_unspecified = (
+            marked_s is not None
+            and requires_case_i_s_is_o7
+            and not o7_template_mismatch
+            and (marked_s_is_o7 is None)
+        )
+        ref_case_i_margin: str | None = None
 
         if o7_template_mismatch:
             # @voxel #1045: local O7+ charge completion is out of scope for O7-disjoint marks
@@ -750,6 +775,23 @@ def evaluate_polytope_pfv_against_quivers(
             checks["tadpole_margin_nonnegative"] = "OPEN"
             net_margin = None
             template_status = "OUT_OF_SCOPE_O7_DISJOINT_MARK_NO_LOCAL_O7_PLUS"
+        elif case_ii_mismatch:
+            # @pyrite #1136 & arXiv:1210.7799v2 App. A (p. 67): bulk O7 intersecting P^2 along P^1
+            # is Case II (noncompact O7, anomalous pure-D3 SU(N)^3 without flavor D7 branes).
+            ref_case_i_margin = str(margin - Fraction(dq_str))
+            dq_str = "OPEN_case_II_bulk_O7_intersects_S_requires_flavor_D7_1210_7799"
+            checks["nonabelian_anomaly_free"] = "OPEN"
+            checks["tadpole_margin_nonnegative"] = "OPEN"
+            net_margin = None
+            template_status = "OUT_OF_SCOPE_CASE_II_NONCOMPACT_O7_INTERSECTS_S_1210_7799_APP_A"
+        elif case_i_unspecified:
+            # Fail closed when s_is_o7 is omitted on a marked dP0 record
+            ref_case_i_margin = str(margin - Fraction(dq_str))
+            dq_str = "OPEN_s_is_o7_unspecified_case_I_vs_II_unverified"
+            checks["nonabelian_anomaly_free"] = "OPEN"
+            checks["tadpole_margin_nonnegative"] = "OPEN"
+            net_margin = None
+            template_status = "OPEN_S_IS_O7_UNSPECIFIED_CASE_I_VS_II"
         elif dq_str in ("NA", "OPEN_requires_flavor_D7"):
             checks["tadpole_margin_nonnegative"] = False if dq_str == "NA" else "OPEN"
             net_margin = None
@@ -761,6 +803,9 @@ def evaluate_polytope_pfv_against_quivers(
                 # Budget L=(2+h11+h21)/2 assumes h11_minus=0; exchange orientifold L requires B1 involution!
                 checks["tadpole_margin_nonnegative"] = "OPEN"
                 template_status = "OPEN_EXCHANGE_INVOLUTION_REQUIRED"
+            elif marked_s is not None and requires_case_i_s_is_o7 and marked_s_is_o7 is True:
+                checks["tadpole_margin_nonnegative"] = (net_margin >= 0)
+                template_status = "MATCHED_CASE_I_COMPACT_O7_WRAPS_S"
             else:
                 checks["tadpole_margin_nonnegative"] = (net_margin >= 0)
                 template_status = (
@@ -791,7 +836,10 @@ def evaluate_polytope_pfv_against_quivers(
         if marked_s is not None:
             row["marked_S_type"] = marked_s
             row["marked_o7_hits_S"] = marked_o7_hits_s
+            row["marked_s_is_o7"] = marked_s_is_o7
             row["orientifold_template_status"] = template_status
+            if ref_case_i_margin is not None:
+                row["reference_case_I_margin_if_s_is_o7"] = ref_case_i_margin
             if b1_mark_key is not None:
                 row["b1_mark_key"] = b1_mark_key
         rows.append(row)

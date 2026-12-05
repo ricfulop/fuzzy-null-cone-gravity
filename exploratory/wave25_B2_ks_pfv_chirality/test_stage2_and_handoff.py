@@ -405,9 +405,12 @@ def test_b1_v2_evaluated_certified_h3_minus_trilayers_replay() -> None:
         assert sum(Fraction(k) * pv for k, pv in zip(w["K_pub"], p_w)) == 0
         assert Fraction(-sum(m * k for m, k in zip(w["M"], w["K_pub"])), 2) == Fraction(w["Q_PFV"])
     assert r59["all_even_pfv_count"] >= 1 and r59["all_even_min_Q_PFV"] == "12"
-    qpass59 = [q for q in r59["quiver_rows"] if q["grade"] == "PASS"]
-    assert len(qpass59) == 1 and qpass59[0]["quiver_model_id"] == "dP0_orient_SO3_SU7"
-    assert qpass59[0]["net_margin_after_local_quiver"] == "93/4"
+    qsu7_59 = next(q for q in r59["quiver_rows"] if q["quiver_model_id"] == "dP0_orient_SO3_SU7")
+    assert qsu7_59["grade"] == "OPEN"
+    assert qsu7_59["marked_s_is_o7"] is False
+    assert qsu7_59["orientifold_template_status"] == "OUT_OF_SCOPE_CASE_II_NONCOMPACT_O7_INTERSECTS_S_1210_7799_APP_A"
+    assert qsu7_59["net_margin_after_local_quiver"] is None
+    assert qsu7_59["reference_case_I_margin_if_s_is_o7"] == "93/4"
 
     # KS_75_3_08 = ks_h75_3_10e89deb4185: ALL 2 PFVs exported + B1 mark provenance
     r75 = by_id["KS_75_3_08"]
@@ -429,9 +432,12 @@ def test_b1_v2_evaluated_certified_h3_minus_trilayers_replay() -> None:
         p_w = [Fraction(x) for x in w["p"]]
         assert int(det_q(N)) == w["det_N"]
         assert [sum(Fraction(N[i][j]) * p_w[j] for j in range(3)) for i in range(3)] == [Fraction(k) for k in w["K_pub"]]
-    qpass75 = [q for q in r75["quiver_rows"] if q["grade"] == "PASS"]
-    assert len(qpass75) == 1 and qpass75[0]["quiver_model_id"] == "dP0_orient_SO3_SU7"
-    assert qpass75[0]["net_margin_after_local_quiver"] == "5/4"
+    qsu7_75 = next(q for q in r75["quiver_rows"] if q["quiver_model_id"] == "dP0_orient_SO3_SU7")
+    assert qsu7_75["grade"] == "OPEN"
+    assert qsu7_75["marked_s_is_o7"] is False
+    assert qsu7_75["orientifold_template_status"] == "OUT_OF_SCOPE_CASE_II_NONCOMPACT_O7_INTERSECTS_S_1210_7799_APP_A"
+    assert qsu7_75["net_margin_after_local_quiver"] is None
+    assert qsu7_75["reference_case_I_margin_if_s_is_o7"] == "5/4"
 
 
 def test_b1b_surface_type_and_o7_template_dispatch_guards(tmp_path: Path) -> None:
@@ -495,6 +501,7 @@ def test_b1b_surface_type_and_o7_template_dispatch_guards(tmp_path: Path) -> Non
         "polytope_id": "KS_74_4_01",
         "S_type": "P2",
         "o7_hits_S": True,
+        "s_is_o7": True,
     }
     cand_f0_o7_disjoint = {
         **base_cand,
@@ -550,13 +557,13 @@ def test_b1b_surface_type_and_o7_template_dispatch_guards(tmp_path: Path) -> Non
     assert set(r_p2["short_range_gravity_intake"].keys()) == {"model"}
     assert set(r_f0["short_range_gravity_intake"].keys()) == {"model"}
 
-    # P2 mark: ONLY dP0 quiver rows, SU(7)xSO(3) PASS with +121/4
+    # P2 mark (Case I, s_is_o7=True): ONLY dP0 quiver rows, SU(7)xSO(3) PASS with +121/4
     assert len(r_p2["quiver_rows"]) == 3
     assert all(q["S_type"] == "dP0" for q in r_p2["quiver_rows"])
     p2_su7 = next(q for q in r_p2["quiver_rows"] if q["quiver_model_id"] == "dP0_orient_SO3_SU7")
     assert p2_su7["grade"] == "PASS"
     assert p2_su7["net_margin_after_local_quiver"] == "121/4"
-    assert p2_su7["orientifold_template_status"] == "MATCHED_LOCAL_O7_ON_S"
+    assert p2_su7["orientifold_template_status"] == "MATCHED_CASE_I_COMPACT_O7_WRAPS_S"
 
     # O7-disjoint F0 mark: ZERO dP0 rows; ONLY F0 row with O7+ margin strictly OPEN & mod-2 FAIL
     assert len(r_f0["quiver_rows"]) == 1
@@ -609,3 +616,82 @@ def test_b1b_surface_type_and_o7_template_dispatch_guards(tmp_path: Path) -> Non
     )
     with pytest.raises(ValueError, match="Unsupported surface type"):
         run_b1_handoff(in_bad, tmp_path / "out_bad.json")
+
+    # Conflicting top-level vs recommended_orientifold parity_t must fail closed (@voxel #1167)
+    in_bad_p = tmp_path / "b1b_bad_parity.json"
+    in_bad_p.write_text(
+        json.dumps(
+            {
+                "candidates": [
+                    {
+                        **cand_p2_o7,
+                        "parity_t": [1, 1, 1, 1],
+                        "recommended_orientifold": {"parity_t": [1, 1, 1, 0]},
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="conflicting parity_t"):
+        run_b1_handoff(in_bad_p, tmp_path / "out_bad_p.json")
+
+
+def test_b1b_evaluated_torsion_free_trilayers_and_dedup_replay() -> None:
+    """Verify live B1b (dfcab6f/3c81f81b) -> B2 evaluation across all 10 torsion-free det=1 marks."""
+    from toric_mirror import det_q
+
+    ev_path = ROOT / "b1b_handoff_evaluated.json"
+    ev = json.loads(ev_path.read_text(encoding="utf-8"))
+    json.dumps(ev, allow_nan=False)
+
+    assert ev["raw_input_records_count"] == 11
+    assert len(ev["deduplicated_record_merges"]) == 1
+    assert ev["deduplicated_record_merges"][0]["primary_id"] == "KS_74_4_04"
+    assert ev["deduplicated_record_merges"][0]["merged_id"] == "KS_74_4_04_F0"
+    assert ev["evaluated_count"] == len(ev["results"]) == 10
+    assert ev["certified_h3_minus_lcs_trilayer_with_pfv_count"] == 6
+    assert ev["distinct_certified_polytopes_with_pfv_count"] == 3
+    assert ev["exported_certified_pfv_witness_rows_count"] == 64
+    assert ev["distinct_certified_pfv_flux_tuples_count"] == 32
+
+    by_id = {r["polytope_id"]: r for r in ev["results"]}
+    assert set(by_id["KS_74_4_04"]["source_record_ids"]) == {"KS_74_4_04", "KS_74_4_04_F0"}
+
+    # Every single B1b mark must be torsion-free (index=1), exact LCS trilayer, 1-key gravity unmatched
+    total_w = 0
+    for pid, rec in by_id.items():
+        assert rec["mirror_lattice_index"] == 1
+        assert rec["mirror_torsion_free"] is True
+        assert rec["lcs_pfv_scope"] == "CERTIFIED_H3_MINUS_LCS_TRILAYER"
+        assert rec["short_range_gravity_intake"] == {"model": "unmatched"}
+        assert set(rec["short_range_gravity_intake"].keys()) == {"model"}
+        assert rec["b1_mark_key"]["parity_t"] is not None
+        for w in rec["all_certified_pfv_witnesses"]:
+            N = w["N_matrix"]
+            p_w = [Fraction(x) for x in w["p"]]
+            assert int(det_q(N)) == w["det_N"]
+            assert [sum(Fraction(N[i][j]) * p_w[j] for j in range(4)) for i in range(4)] == [
+                Fraction(k) for k in w["K_pub"]
+            ]
+            assert sum(Fraction(k) * pv for k, pv in zip(w["K_pub"], p_w)) == 0
+            assert Fraction(-sum(m * k for m, k in zip(w["M"], w["K_pub"])), 2) == Fraction(w["Q_PFV"])
+            total_w += 1
+        if rec["S_type"] == "F0" and rec.get("quiver_rows"):
+            assert len(rec["quiver_rows"]) == 1
+            q = rec["quiver_rows"][0]
+            assert q["S_type"] == "F0" and q["grade"] == "FAIL"
+            assert q["orientifold_template_status"] == "OUT_OF_SCOPE_O7_DISJOINT_MARK_NO_LOCAL_O7_PLUS"
+            assert q["net_margin_after_local_quiver"] is None
+        if rec["S_type"] == "dP0" and rec.get("quiver_rows"):
+            assert len(rec["quiver_rows"]) == 3 and all(q["S_type"] == "dP0" for q in rec["quiver_rows"])
+            qsu7 = next(q for q in rec["quiver_rows"] if q["quiver_model_id"] == "dP0_orient_SO3_SU7")
+            assert qsu7["grade"] == "OPEN"
+            assert qsu7["net_margin_after_local_quiver"] is None
+
+    assert total_w == 64
+    assert by_id["KS_74_4_05"]["certified_pfv_count"] == 3 and by_id["KS_74_4_05"]["min_Q_PFV"] == "9"
+    assert by_id["KS_74_4_28"]["certified_pfv_count"] == 15 and by_id["KS_74_4_28"]["min_Q_PFV"] == "12"
+    assert by_id["KS_74_4_04"]["certified_pfv_count"] == 14 and by_id["KS_74_4_04"]["min_Q_PFV"] == "10"
+    assert by_id["KS_74_4_04"]["all_even_pfv_count"] == 2 and by_id["KS_74_4_04"]["all_even_min_Q_PFV"] == "20"
+    assert by_id["KS_74_4_04_P2"]["certified_pfv_count"] == 14 and by_id["KS_74_4_04_P2"]["min_Q_PFV"] == "10"
