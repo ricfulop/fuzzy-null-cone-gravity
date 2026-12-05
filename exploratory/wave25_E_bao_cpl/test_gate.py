@@ -1148,4 +1148,68 @@ def test_a09_extreme_scales_are_judged_without_warnings(h_scale, cov_scale, expe
 
 
 def test_a09_a_non_finite_newton_reference_is_refused_without_a_warning():
-    assert gate._newton_is_minus_hinv_gradient([0.0, 0.0], (1e-308 * np.eye(2)).tolist(), [1e10, 1e10]) is False
+    assert gate._newton_is_minus_hinv_gradient([0.0, 0.0], (1e-308 * np.eye(2)).tolist(), [1e300, 1e300]) is False
+
+
+# --- A10: scale-free Newton-consistency check for the G2b record -----------------------------------
+
+
+def test_a10_is_recorded_before_the_g2c_fit():
+    a10 = [a for a in _design()["amendments"] if a["id"] == "A10"]
+    assert len(a10) == 1
+    assert a10[0]["pre_grid"] is True and a10[0]["before_calibration_fit"] is True
+    assert set(a10[0]["amends"]) == {"calibration_targets.G2b", "gates.G2b"}
+
+
+def test_a10_tolerance_is_the_frozen_bound():
+    assert gate.NEWTON_RESIDUAL_TOLERANCE == 1e-9
+
+
+def test_a10_archived_g2b_newton_step_passes_the_residual_guard():
+    fit = gate.load_json_strict(gate.CALIBRATION_G2B_PATH)["fit"]
+    assert gate._newton_is_minus_hinv_gradient(fit["newton_step"], fit["hessian"], fit["gradient"]) is True
+
+
+@pytest.mark.parametrize("k", [0, 39, 40, 100, 300])
+def test_a10_a_doubled_third_component_is_refused_at_every_unit_scale(k):
+    # H = I, grad = (-t, 0, -t) with t = 2**-24. Under the exact reparameterisation q3 = 2**-k x3 the Hessian, the
+    # gradient and the step transform together, so the residual does not move and the doubled step must fail at
+    # every scale. The power-of-two arithmetic is exact.
+    t = 2.0 ** -24
+    hess = np.diag([1.0, 1.0, 4.0 ** k]).tolist()
+    grad = [-t, 0.0, -t * 2.0 ** k]
+    consistent = [t, 0.0, t * 2.0 ** (-k)]
+    doubled = [t, 0.0, 2.0 * t * 2.0 ** (-k)]
+    assert gate._newton_is_minus_hinv_gradient(consistent, hess, grad) is True
+    assert gate._newton_is_minus_hinv_gradient(doubled, hess, grad) is False
+
+
+@pytest.mark.parametrize("s", [1e-300, 1.0, 1e300])
+def test_a10_the_guard_judges_the_same_at_extreme_common_scales(s):
+    t = 2.0 ** -24
+    eye = np.eye(3).tolist()
+    grad = [-s * t, 0.0, -s * t]
+    assert gate._newton_is_minus_hinv_gradient([s * t, 0.0, s * t], eye, grad) is True
+    assert gate._newton_is_minus_hinv_gradient([s * t, 0.0, 2.0 * s * t], eye, grad) is False
+
+
+def test_a10_a_zero_gradient_requires_a_zero_step():
+    eye = np.eye(3).tolist()
+    assert gate._newton_is_minus_hinv_gradient([0.0, 0.0, 0.0], eye, [0.0, 0.0, 0.0]) is True
+    assert gate._newton_is_minus_hinv_gradient([1e-300, 0.0, 0.0], eye, [0.0, 0.0, 0.0]) is False
+
+
+def test_a10_a_vanished_transformed_gradient_is_refused():
+    # b = L^-1 grad underflows to zero at H = 1e300 I, so the step cannot be judged and is refused
+    hess = (1e300 * np.eye(3)).tolist()
+    assert gate._newton_is_minus_hinv_gradient([0.0, 0.0, 0.0], hess, [1e-300, 0.0, 0.0]) is False
+
+
+def test_a10_an_extreme_hessian_is_refused_by_the_g2b_checks_without_a_warning():
+    fit = _stored_g2b_fit()
+    fit["hessian"] = (1e-308 * np.eye(3)).tolist()
+    fit["cov"] = (1e308 * np.eye(3)).tolist()
+    checks = gate.g2b_checks(fit, _design())
+    assert checks["cov_is_twice_inverse_hessian"] is False
+    assert checks["newton_step_is_minus_hinv_gradient"] is False
+    assert checks["all"] is False

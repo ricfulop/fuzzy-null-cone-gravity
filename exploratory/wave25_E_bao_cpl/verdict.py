@@ -430,19 +430,45 @@ def _cov_is_twice_inverse_hessian_n(cov, hess):
     return bool(residual <= COV_CONGRUENCE_TOLERANCE)
 
 
+NEWTON_RESIDUAL_TOLERANCE = 1e-9  # relative bound on the Hessian-normalized Newton residual (A10), not a physics threshold
+
+
 def _newton_is_minus_hinv_gradient(newton, hess, grad):
-    """A07 check (ii), second part: the stored Newton step is minus H^-1 times the stored gradient, to 1e-9 relative."""
+    """A07 check (ii), second part, in the scale-free form of A10: the stored Newton step solves H step = -grad.
+
+    With H = L L^T (Cholesky), the step solves the system when a + b = 0, where a = L^T step and b = L^-1 grad. Under a
+    diagonal rescaling of the parameters a and b are unchanged, so the residual ||a + b|| / ||b|| is dimensionless, and a
+    small component cannot hide behind the largest one. Both vectors are divided by a common scale before the norms,
+    which are taken with math.hypot, so binary64 neither overflows nor underflows. A zero gradient needs a zero step.
+    H is factored, never inverted.
+    """
     if not _all_finite(newton, hess, grad):
         return False
+    d = np.asarray(newton, dtype=float)
+    g = np.asarray(grad, dtype=float)
+    if not np.any(g != 0.0):
+        return bool(np.all(d == 0.0))
+    mat_h = np.asarray(hess, dtype=float)
     try:
         with np.errstate(over="raise", invalid="raise"):
-            expected = -np.linalg.solve(np.asarray(hess, dtype=float), np.asarray(grad, dtype=float))
+            if not np.allclose(mat_h, mat_h.T, rtol=1e-9, atol=0.0):
+                return False
+            factor = np.linalg.cholesky(mat_h)
+            a = factor.T @ d
+            b = np.linalg.solve(factor, g)
     except (FloatingPointError, np.linalg.LinAlgError):
         return False
-    if not _all_finite(expected):
+    if not _all_finite(a, b):
         return False
-    scale = float(np.max(np.abs(expected)))
-    return bool(np.allclose(np.asarray(newton, dtype=float), expected, rtol=1e-9, atol=1e-12 * scale))
+    scale = max(float(np.max(np.abs(a))), float(np.max(np.abs(b))))
+    if not (scale > 0.0 and math.isfinite(scale)):
+        return False
+    a_s, b_s = a / scale, b / scale
+    b_norm = math.hypot(*b_s)
+    if b_norm == 0.0:
+        return False  # the transformed gradient vanished, so the step cannot be judged
+    residual = math.hypot(*(a_s + b_s)) / b_norm
+    return bool(residual <= NEWTON_RESIDUAL_TOLERANCE)
 
 
 def _sigmas_match_cov_diagonal(sigmas, cov):
