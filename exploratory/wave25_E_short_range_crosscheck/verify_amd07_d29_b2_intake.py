@@ -315,6 +315,8 @@ def run(rep: types.ModuleType, payload: dict[str, Any], fn: str = "b2") -> dict[
         "exported_S_type": mark.get("S_type"),
         "mark_sources": [[m["polytope_id"], list(m["source_record_ids"])] for m in res["marks"]],
         "mark_pairs": [[m["polytope_id"], list(m["source_record_ids"]), m.get("source_provenance_paths")] for m in res["marks"]],
+        "gravity_slot": mark.get("gravity_slot"),
+        "aggregate_status": mark.get("aggregate_status"),
         "gate_5_open": mark.get("gate_5_open"),
     }
 
@@ -482,6 +484,8 @@ def mutate_witness(row: dict[str, Any], widx: int, name: str) -> dict[str, Any]:
         w["Q_PFV"] = "8"
     elif name == "all_pass_contradiction":
         w["checks"]["cone_interior"] = False  # all_pass stays True
+    elif name == "all_pass_flip":
+        w["all_pass"] = False  # control (voxel #2688): the passing set shrinks, so the duplicate signature must see it
     elif name == CONTROL_MUTATION:
         w["K_std"][0] = int(w["K_std"][0]) + 1000  # moves the (vertex, M, K_std) flux tuple; visible beside the clean row
     else:
@@ -546,6 +550,38 @@ def gravity_order_cases(row: dict[str, Any]) -> list[dict[str, Any]]:
             "requirement": "R6",
             "expect": "reject",
             "payload": {"results": [copy.deepcopy(malformed), copy.deepcopy(row)]},
+        },
+    ]
+
+
+def gravity_conflict_cases(row: dict[str, Any], lee_id: str) -> list[dict[str, Any]]:
+    # Calcite #2678: two individually valid gravity intakes on one key. The merge never classifies the second row,
+    # so the first row's gravity status and aggregate survive, and the order of the pair decides the result.
+    unmatched = copy.deepcopy(row)
+    unmatched["short_range_gravity_intake"] = {"model": "unmatched"}
+    matched = copy.deepcopy(row)
+    matched["short_range_gravity_intake"] = {
+        "model": "single_yukawa",
+        "matched_single_yukawa": True,
+        "construction": lee_id,
+        "harmonics_complete": True,
+        "alpha": [1, 1],
+        "range_um": [50, 50],
+    }
+    return [
+        {
+            "name": "R2_gravity_conflict_unmatched_then_matched_rejected",
+            "fn": "b2",
+            "requirement": "R2",
+            "expect": "reject",
+            "payload": {"results": [copy.deepcopy(unmatched), copy.deepcopy(matched)]},
+        },
+        {
+            "name": "R2_gravity_conflict_matched_then_unmatched_rejected",
+            "fn": "b2",
+            "requirement": "R2",
+            "expect": "reject",
+            "payload": {"results": [copy.deepcopy(matched), copy.deepcopy(unmatched)]},
         },
     ]
 
@@ -615,6 +651,16 @@ def build_report() -> dict[str, Any]:
                 for name in WITNESS_MUTATIONS
             ],
             *gravity_order_cases(template_b),
+            *gravity_conflict_cases(template_b, clf.LEE_CONSTRUCTION_ID),
+            {
+                "name": "R2_control_witness_all_pass_flip_duplicate_rejected",
+                "fn": "b2",
+                "requirement": "R2",
+                "expect": "reject",
+                "payload": {
+                    "results": [copy.deepcopy(template_b), mutate_witness(template_b, passing_index(template_b), "all_pass_flip")]
+                },
+            },
         ]
     )
 

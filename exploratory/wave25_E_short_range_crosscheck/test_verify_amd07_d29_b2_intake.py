@@ -16,6 +16,7 @@ import verify_amd07_d29_b2_intake as probe
 GAP = "D29 requirement not enforced at matrix 2b51d60f (_evaluate_b2_moritz_trilayers)"
 GAP_TORSION = "reading of D29, not an explicit item: torsion metadata native and consistent (calcite #2156)"
 GAP_GRAVITY = "reading of D29, not an explicit item: every row of a duplicate is validated before it merges (calcite #2665)"
+GAP_GRAVITY_CONFLICT = "reading of D29, not an explicit item: a duplicate with a different gravity intake is a conflict and is rejected (calcite #2678)"
 GATE_SHA = "93481a493c6f70190436f3c4332e25ce3e244cb10c70bc1ba60fe3fdd37b7c42"
 CLASSIFIER_SHA = "e37a1945e40d58078deebb9e7a5655c4e46fe4d543c342e195196c79d3454e69"
 B_TAG = "KS_74_4_05"
@@ -90,7 +91,7 @@ def test_every_unmet_case_is_a_real_acceptance_not_a_probe_artefact(report):
     # A gap only means something if the defective input came back accepted, not rejected or errored.
     assert report["probe_errors"] == []
     assert {c["status"] for c in report["cases"] if not c["met"]} == {"accepted"}
-    assert len(report["unmet"]) == 44
+    assert len(report["unmet"]) == 46
 
 
 def test_live_census_b1(report):
@@ -366,6 +367,31 @@ def test_r6_malformed_first_row_is_rejected_while_malformed_second_row_is_skippe
     assert second["status"] == "accepted"
     assert first["status"] == "rejected" and first["outcome"]["error"] == "ValueError"
     assert "unsupported_field" in first["outcome"]["message"]
+
+
+@pytest.mark.xfail(strict=True, reason=GAP_GRAVITY_CONFLICT)
+def test_d29_r2_conflicting_gravity_intakes_rejected_in_both_orders(report):
+    assert unmet(report, "R2_gravity_conflict_") == []
+
+
+def test_merged_gravity_follows_the_first_row_at_the_ship(report):
+    # Calcite #2678 and voxel #2696: the duplicate merges silently, and its gravity status and aggregate are the first row's.
+    unmatched_first = find(report, "R2_gravity_conflict_unmatched_then_matched_rejected")["outcome"]
+    matched_first = find(report, "R2_gravity_conflict_matched_then_unmatched_rejected")["outcome"]
+    assert unmatched_first["status"] == matched_first["status"] == "accepted"
+    assert unmatched_first["marks_evaluated"] == matched_first["marks_evaluated"] == 1
+    assert (unmatched_first["gravity_slot"], unmatched_first["aggregate_status"]) == ("TEMPLATE_CHECK_REQUIRED", "UNRESOLVED_OR_OPEN")
+    assert (matched_first["gravity_slot"], matched_first["aggregate_status"]) == ("EXCLUDED", "EXCLUDED_DAY0")
+    assert unmatched_first["gate_5_open"] is True and matched_first["gate_5_open"] is True
+
+
+def test_all_pass_flip_duplicate_is_rejected_at_the_ship(report):
+    # Voxel #2688: a flipped all_pass changes the passing set, which the duplicate signature sees. It is the control
+    # beside the certificate edits that the same signature merges silently.
+    control = find(report, "R2_control_witness_all_pass_flip_duplicate_rejected")
+    assert control["status"] == "rejected" and control["met"] is True
+    assert control["outcome"]["error"] == "ValueError"
+    assert "Conflicting duplicate geometry key" in control["outcome"]["message"]
 
 
 def test_probe_is_read_only_and_reads_sources_from_git():
