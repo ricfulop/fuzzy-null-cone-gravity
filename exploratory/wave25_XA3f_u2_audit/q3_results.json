@@ -1,0 +1,177 @@
+{
+ "J_range": [
+  "3/2",
+  "115/2"
+ ],
+ "N_geom": 16,
+ "Q3_pass": true,
+ "construction_matches_quadrature": true,
+ "distinct_J_certified": 57,
+ "k_max": 55,
+ "mutation_alpha_4_10_k6_beta5": {
+  "certified": false,
+  "exact_negative_witness": {
+   "value_float": -3.492888098850622e-06,
+   "x": "24/25"
+  },
+  "reason": "nonpositive_endpoint"
+ },
+ "mutation_rejected": true,
+ "ortho_c1_free_alpha_3_10": {
+  "all_certified": true,
+  "channels": 112,
+  "exact_bernstein_lb_min": 4.238277828324288e-06,
+  "per_beta": {
+   "beta_3": {
+    "certified": 56,
+    "max_depth": 1,
+    "max_leaves": 2,
+    "tail_ub": "77/11676942336000",
+    "tail_ub_float": 6.594192022564767e-12,
+    "target_lb_le_true_min": true,
+    "target_min_iv_lb": 1.2548825196654037e-06,
+    "target_tail_ub": 6.594192022564767e-12,
+    "true_min": "4.46369455489e-6",
+    "true_min_at": {
+     "J": "113/2",
+     "k": 55,
+     "x": "1.0"
+    }
+   },
+   "beta_5": {
+    "certified": 56,
+    "max_depth": 1,
+    "max_leaves": 2,
+    "tail_ub": "539/62277025792000",
+    "tail_ub_float": 8.654877029616257e-12,
+    "target_lb_le_true_min": true,
+    "target_min_iv_lb": 5.469176726323656e-07,
+    "target_tail_ub": 8.654877029616257e-12,
+    "true_min": "4.23827782832e-6",
+    "true_min_at": {
+     "J": "115/2",
+     "k": 55,
+     "x": "1.0"
+    }
+   }
+  },
+  "target_all_certified": true,
+  "target_lb_le_true_min": true,
+  "target_min_iv_lb": 5.469176726323656e-07,
+  "target_min_iv_lb_location": {
+   "J_half_int": "49/2",
+   "beta": 5,
+   "k": 22
+  },
+  "true_min": "4.23827782832e-6",
+  "true_min_location": {
+   "J": "115/2",
+   "beta": 5,
+   "k": 55,
+   "x": "1.0"
+  }
+ },
+ "probe": "Q3",
+ "pure_positive_alpha_7_10": {
+  "all_certified": true,
+  "channels": 112,
+  "exact_bernstein_lb_min": 3.0770963329650216e-06,
+  "per_beta": {
+   "beta_3": {
+    "certified": 56,
+    "max_depth": 1,
+    "max_leaves": 2,
+    "tail_ub": "7/4831838208000",
+    "tail_ub_float": 1.448724004957411e-12,
+    "target_lb_le_true_min": true,
+    "target_min_iv_lb": 2.694362493809596e-06,
+    "target_tail_ub": 1.448724004957411e-12,
+    "true_min": "3.2383113008e-6",
+    "true_min_at": {
+     "J": "113/2",
+     "k": 55,
+     "x": "1.0"
+    }
+   },
+   "beta_5": {
+    "certified": 56,
+    "max_depth": 1,
+    "max_leaves": 2,
+    "tail_ub": "49/25769803776000",
+    "tail_ub_float": 1.9014502565066018e-12,
+    "target_lb_le_true_min": true,
+    "target_min_iv_lb": 2.548390125479602e-06,
+    "target_tail_ub": 1.9014502565066018e-12,
+    "true_min": "3.07709633297e-6",
+    "true_min_at": {
+     "J": "115/2",
+     "k": 55,
+     "x": "1.0"
+    }
+   }
+  },
+  "target_all_certified": true,
+  "target_lb_le_true_min": true,
+  "target_min_iv_lb": 2.548390125479602e-06,
+  "target_min_iv_lb_location": {
+   "J_half_int": "115/2",
+   "beta": 5,
+   "k": 55
+  },
+  "true_min": "3.07709633297e-6",
+  "true_min_location": {
+   "J": "115/2",
+   "beta": 5,
+   "k": 55,
+   "x": "1.0"
+  }
+ },
+ "quadrature_checks": [
+  {
+   "beta": 3,
+   "config": "pure_positive_alpha_7_10",
+   "k": 0,
+   "poly_vs_quad_abs": 1.044048714879764e-53,
+   "untruncated_minus_poly": -6.937250331266189e-18,
+   "within_tail": true,
+   "x": "1"
+  },
+  {
+   "beta": 5,
+   "config": "pure_positive_alpha_7_10",
+   "k": 7,
+   "poly_vs_quad_abs": 1.044048714879764e-53,
+   "untruncated_minus_poly": -5.0461476098978913e-20,
+   "within_tail": true,
+   "x": "0.83"
+  },
+  {
+   "beta": 5,
+   "config": "ortho_c1_free_alpha_3_10",
+   "k": 6,
+   "poly_vs_quad_abs": 6.068533155238628e-53,
+   "untruncated_minus_poly": 4.4296181978744825e-18,
+   "within_tail": true,
+   "x": "1"
+  },
+  {
+   "beta": 3,
+   "config": "ortho_c1_free_alpha_3_10",
+   "k": 30,
+   "poly_vs_quad_abs": 3.281640870001138e-50,
+   "untruncated_minus_poly": 3.219886825973169e-26,
+   "within_tail": true,
+   "x": "0.41"
+  },
+  {
+   "beta": 5,
+   "config": "ortho_c1_free_alpha_3_10",
+   "k": 55,
+   "poly_vs_quad_abs": 1.7939147897375641e-37,
+   "untruncated_minus_poly": -8.257334807585585e-20,
+   "within_tail": true,
+   "x": "0.97"
+  }
+ ],
+ "target_commit": "c47d25b6"
+}
