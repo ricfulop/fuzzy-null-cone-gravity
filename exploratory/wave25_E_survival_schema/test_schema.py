@@ -996,7 +996,16 @@ def test_short_range_template_evidence_must_match_candidate_class_scope() -> Non
         validate_document(document)
 
 
-@pytest.mark.parametrize("lambda_um", [-50.0, 0.0, {"lower": -1.0, "upper": 50.0}])
+@pytest.mark.parametrize(
+    "lambda_um",
+    [
+        -50.0,
+        0.0,
+        {"lower": -1.0, "upper": 50.0},
+        {"lower": None, "upper": -10.0},
+        {"lower": None, "upper": 0.0},
+    ],
+)
 def test_short_range_nonpositive_wavelength_stays_unresolved(lambda_um: object) -> None:
     document = synthetic_candidate()
     document["candidate"]["parameters"]["short_range_alpha"] = 2.0
@@ -1691,6 +1700,91 @@ def test_decisive_aggregate_recomputes_candidate_parameter_digest() -> None:
     document["candidate"]["parameter_set_sha256"] = "0" * 64
     with pytest.raises(ValueError, match="parameter_set_sha256 must match"):
         validate_document(document)
+
+
+@pytest.mark.parametrize(
+    ("field", "payload"),
+    [
+        (
+            "bhsr_rows",
+            [{"m_a_eV": "6.5e-13", "f_pert_GeV": "1e16"}],
+        ),
+        (
+            "bhsr_rows",
+            [
+                {"m_a_eV": "6.5e-13", "f_pert_GeV": "1e16"},
+                {"kind": "summary", "n_modes": 73},
+            ],
+        ),
+        (
+            "bhsr_rows",
+            [{"mass_eV": "6.5e-13", "f_a_GeV": "1e16"}],
+        ),
+        (
+            "bhsr_table",
+            {
+                "72": {"m_eV": "6.5e-13", "f_GeV": "1e16"},
+                "73": {"m_a_eV": "1e-12", "f_pert_GeV": "1e16"},
+            },
+        ),
+        (
+            "axions",
+            [
+                {"mass_eV": "6.5e-13", "f_a_GeV": "1e16"},
+                {"m_a_eV": "1e-12", "f_pert_GeV": "1e16"},
+            ],
+        ),
+        (
+            "payload",
+            {"records": [{"mass": "6.5e-13", "f_a": "1e16"}]},
+        ),
+        (
+            "bhsr_mode_ledger",
+            [
+                {"tau_a": "27", "instanton_prefactor_GeV": "1e16"},
+                {"tau_a": "31", "instanton_prefactor_GeV": "1e16"},
+            ],
+        ),
+    ],
+    ids=[
+        "singleton-row", "mixed-rows", "fa-alias", "dict-of-dicts", "neutral-axions",
+        "neutral-nested-record", "tau-instanton",
+    ],
+)
+def test_surviving_aggregate_rejects_unreplayed_bhsr_mode_shapes(field: str, payload: object) -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"][field] = payload
+    _rebind_axiverse_parameter_digest(document)
+    with pytest.raises(ValueError, match="survives_day0 aggregate cannot include an unreplayed BHSR mode ledger"):
+        validate_document(document)
+
+
+def test_corridor_evidence_ledger_reference_cannot_support_survival() -> None:
+    document = synthetic_candidate()
+    axiverse = next(
+        corridor
+        for corridor in document["corridors"]
+        if corridor["corridor_id"] == "axiverse_fa_and_superradiance"
+    )
+    axiverse["evidence"].append(
+        {
+            "kind": "peer_artifact",
+            "identifier": "bhsr_mode_ledger_73",
+            "locator": "b8b_73mode_bhsr_ledger.json",
+            "claim": "Unreplayed 73-mode BHSR spectrum ledger including mode 72.",
+            "sha256": "a" * 64,
+        }
+    )
+    with pytest.raises(ValueError, match="survives_day0 aggregate cannot include an unreplayed BHSR mode ledger"):
+        validate_document(document)
+
+
+def test_axiverse_model_metadata_does_not_look_like_a_mode_ledger() -> None:
+    document = synthetic_candidate()
+    _install_all_axiverse_subcorridors_survive(document)
+    document["candidate"]["parameters"]["axiverse_model"] = {"family": "single_field_kklt"}
+    _rebind_axiverse_parameter_digest(document)
+    validate_document(document)
 
 
 @pytest.mark.parametrize("corridor_id, parameters", [

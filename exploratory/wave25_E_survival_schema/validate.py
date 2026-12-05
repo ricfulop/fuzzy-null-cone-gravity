@@ -6,6 +6,7 @@ import hashlib
 import importlib.util
 import json
 import math
+import re
 from decimal import Decimal
 from fractions import Fraction
 from functools import lru_cache
@@ -641,52 +642,56 @@ def _direct_bhsr_exclusion_witnesses(
 
 
 def _looks_like_bhsr_mode_rows(value: Any) -> bool:
-    if not isinstance(value, list) or len(value) < 2:
+    if isinstance(value, dict):
+        row_keys = {str(key).lower().replace("-", "_") for key in value}
+    elif isinstance(value, list) and value:
+        row_keys = {
+            str(key).lower().replace("-", "_")
+            for row in value
+            if isinstance(row, dict)
+            for key in row
+        }
+    else:
         return False
-    row_keys = {
-        key
-        for row in value
-        if isinstance(row, dict)
-        for key in row
-    }
     mass_keys = {
-        "m_a_eV", "mass_eV", "mass", "m_a_lo_eV", "m_a_hi_eV",
-        "m_a_lower_eV", "m_a_upper_eV", "mass_lo_eV", "mass_hi_eV",
-        "mass_lower_eV", "mass_upper_eV", "m_a_eV_interval", "mass_eV_interval",
-        "m_a_interval_eV", "m_a_range_eV", "m_a_bounds_eV", "mass_interval_eV",
-        "mass_range_eV", "mass_bounds_eV",
+        "m_a_ev", "mass_ev", "m_ev", "mass", "m_a", "axion_mass_ev",
+        "m_a_lo_ev", "m_a_hi_ev", "m_a_lower_ev", "m_a_upper_ev",
+        "mass_lo_ev", "mass_hi_ev", "mass_lower_ev", "mass_upper_ev",
+        "m_lo_ev", "m_hi_ev", "mass_min_ev", "mass_max_ev",
+        "m_a_ev_interval", "mass_ev_interval", "m_a_interval_ev", "m_a_range_ev",
+        "m_a_bounds_ev", "mass_interval_ev", "mass_range_ev", "mass_bounds_ev",
+        "m_a_interval", "m_a_range", "m_a_bounds", "mass_interval", "mass_range",
     }
     coupling_keys = {
-        "f_pert_GeV", "fpert_GeV", "f_a_GeV", "f_a_lo_GeV", "f_a_hi_GeV",
-        "f_a_lower_GeV", "f_a_upper_GeV", "f_pert_lo_GeV", "f_pert_hi_GeV",
-        "f_pert_lower_GeV", "f_pert_upper_GeV", "f_a_GeV_interval",
-        "f_pert_GeV_interval", "decay_constant_GeV", "coupling_GeV",
-        "f_a_interval_GeV", "f_a_range_GeV", "f_a_bounds_GeV",
-        "f_pert_interval_GeV", "f_pert_range_GeV", "f_pert_bounds_GeV",
+        "f_pert_gev", "fpert_gev", "f_a_gev", "f_gev", "f_pert", "f_a",
+        "f_a_lo_gev", "f_a_hi_gev", "f_a_lower_gev", "f_a_upper_gev",
+        "f_pert_lo_gev", "f_pert_hi_gev", "f_pert_lower_gev", "f_pert_upper_gev",
+        "f_a_lower", "f_a_upper", "f_pert_lower", "f_pert_upper",
+        "f_a_gev_interval", "f_pert_gev_interval", "decay_constant_gev",
+        "coupling_gev", "f_a_interval_gev", "f_a_range_gev", "f_a_bounds_gev",
+        "f_pert_interval_gev", "f_pert_range_gev", "f_pert_bounds_gev",
     }
     if mass_keys.intersection(row_keys) and coupling_keys.intersection(row_keys):
         return True
-    return {"tau_a", "instanton_prefactor_GeV"}.issubset(row_keys)
+    return {"tau_a", "instanton_prefactor_gev"}.issubset(row_keys)
 
 
 def _has_unreplayed_bhsr_mode_ledger(value: Any) -> bool:
-    """Find an attached multi-mode BHSR payload that has no registered replay contract."""
-    mode_tokens = ("mode", "spectrum", "ledger", "axion")
+    """Find an unregistered mass/coupling payload outside scalar owner inputs."""
 
     def visit(node: Any, path: tuple[str, ...]) -> bool:
-        bhsr_context = any("bhsr" in part or "axiverse" in part for part in path)
-        named_mode_context = any(
-            token in part for part in path for token in mode_tokens
-        )
-        if _looks_like_bhsr_mode_rows(node) and (bhsr_context or named_mode_context):
+        if path and path[-1] == "axiverse_subcorridors":
+            return False
+        # These scalar, owner-replayed rows have their own exact status checks.
+        # Every other matching shape is caller-supplied data with no replay binding,
+        # even when it is hidden under a neutral key or a mixed/singleton container.
+        if _looks_like_bhsr_mode_rows(node):
             return True
         if isinstance(node, dict):
             for key, child in node.items():
                 normalized = str(key).lower().replace("-", "_")
-                has_mode_marker = any(token in normalized for token in mode_tokens)
-                has_axiverse_marker = "bhsr" in normalized or "axiverse" in normalized or bhsr_context
-                if has_mode_marker and has_axiverse_marker and isinstance(child, (dict, list)):
-                    return True
+                if normalized == "axiverse_subcorridors":
+                    continue
                 if visit(child, path + (normalized,)):
                     return True
         elif isinstance(node, list):
@@ -694,6 +699,28 @@ def _has_unreplayed_bhsr_mode_ledger(value: Any) -> bool:
         return False
 
     return visit(value, ())
+
+
+def _corridor_evidence_references_unreplayed_bhsr_ledger(corridor: dict[str, Any]) -> bool:
+    evidence = corridor.get("evidence")
+    if not isinstance(evidence, list):
+        return False
+    for record in evidence:
+        if not isinstance(record, dict):
+            continue
+        text = " ".join(
+            record[field]
+            for field in ("identifier", "locator", "claim")
+            if isinstance(record.get(field), str)
+        ).lower()
+        tokens = set(re.findall(r"[a-z0-9]+", text))
+        has_axion_context = bool(tokens.intersection({"bhsr", "axiverse", "axion", "axions"}))
+        has_ledger_shape = bool(
+            tokens.intersection({"ledger", "ledgers", "mode", "modes", "spectrum", "spectra"})
+        )
+        if has_axion_context and has_ledger_shape:
+            return True
+    return False
 
 
 def _replay_axiverse_subcorridor(subcorridor_id: str, data: dict[str, Any], scope_verified: Any) -> str:
@@ -1226,11 +1253,15 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
         if candidate.get("parameter_set_sha256") != actual_parameter_digest:
             errors.append("decisive aggregate parameter_set_sha256 must match candidate.parameters")
     corridors = document["corridors"]
-    if document["aggregate"]["status"] == "survives_day0" and any(
-        _has_unreplayed_bhsr_mode_ledger(corridor) for corridor in corridors
+    if document["aggregate"]["status"] == "survives_day0" and (
+        _has_unreplayed_bhsr_mode_ledger(candidate_parameters)
+        or any(
+            _corridor_evidence_references_unreplayed_bhsr_ledger(corridor)
+            for corridor in corridors
+        )
     ):
         errors.append(
-            "survives_day0 aggregate cannot include a corridor-attached BHSR mode ledger without a registered replay"
+            "survives_day0 aggregate cannot include an unreplayed BHSR mode ledger in candidate parameters or corridor evidence"
         )
     ids = [corridor["corridor_id"] for corridor in corridors]
     if set(ids) != CORRIDOR_IDS or len(ids) != len(CORRIDOR_IDS):
