@@ -2,7 +2,7 @@
   "lane": "wave25_D_su5_readiness",
   "errata_for": "design_gate.json",
   "errata_for_sha256": "4e58b27e89186d1a324244fd2751e2fdbeb069d775e9417b9dcdef0facbe1559",
-  "note": "Errata record only. design_gate.json (frozen at 3adea8e) is not edited, and results.json is unchanged. Each item quotes the frozen text, states the reading the code enforces, and names who must ratify it.",
+  "note": "Errata and ratification record. design_gate.json (frozen at 3adea8e) is not edited, and results.json is unchanged. Each item quotes the frozen text, states the reading the code enforces, and names who must ratify it. pilot_interpretations records the Director's ratification of the pilot amendment interpretations; the amendment files are unchanged.",
   "items": [
     {
       "id": "EG-1",
@@ -15,5 +15,78 @@
       "effect_on_frozen_headline": "results.json pilot_overall = CONDITIONAL. stress_20 and measured_su3 are BLOCKED-MIXING under both cost laws (results.json pilot_rows_7_15), so the enforced rule gives CONDITIONAL. The literal READY sentence would give READY.",
       "status": "Ratified by photon (#1799) and by the Director (#2784). Neither the frozen gate nor results.json changes."
     }
-  ]
+  ],
+  "pilot_interpretations": {
+    "ratified_by": "Director, #3087",
+    "status": "RATIFIED. The interpretations are those stated in pilot/amendment_3.json (I1-I9) and pilot/amendment_4.json (I10); those files are unchanged.",
+    "endorsements": [
+      "xenon #2812: re-audit PASS of e6a7a4ae, 12/12 defects closed, 105 pilot and 60 root tests",
+      "basalt #2873: cross-family PASS of e6a7a4ae",
+      "xenon #2862: classification safety of the BUDGET-STOP path"
+    ],
+    "code_audited": "e6a7a4ae. HEAD 1035fa15 changes only the EG-1 status line in this file.",
+    "launch": "HOLD. Tracked local launches (#1323) and Spark SSH (#411) remain paused pending the user's reply on #1235. Ratification does not authorise a launch.",
+    "items": [
+      {
+        "id": "I1",
+        "source": "pilot/amendment_3.json",
+        "status": "RATIFIED",
+        "what": "Estimate floor: estimate = max(1.5e9, 1.5 x the largest measured peak)."
+      },
+      {
+        "id": "I2",
+        "source": "pilot/amendment_3.json",
+        "status": "RATIFIED",
+        "what": "An undefined tau gives TAU-UNDEFINED, which the verdict reads as INCOMPLETE."
+      },
+      {
+        "id": "I3",
+        "source": "pilot/amendment_3.json",
+        "status": "RATIFIED",
+        "what": "Zero-denominator threshold |D| <= 1e-12, the Track 24I stability threshold."
+      },
+      {
+        "id": "I4",
+        "source": "pilot/amendment_3.json",
+        "status": "RATIFIED",
+        "what": "Sidecar normalisations generalised to N: R^2 divides by N and W by 2N, equal to the frozen /5 and /10 at N = 5. Only N = 5 is run."
+      },
+      {
+        "id": "I5",
+        "source": "pilot/amendment_3.json",
+        "status": "RATIFIED",
+        "what": "Unreadable host readings stop the run as INCOMPLETE, with no back-off sleep."
+      },
+      {
+        "id": "I6",
+        "source": "pilot/amendment_3.json",
+        "status": "RATIFIED",
+        "what": "An empty block reports D = 0, zero additive sums, C null and HOLD-EMPTY-BLOCK."
+      },
+      {
+        "id": "I7",
+        "source": "pilot/amendment_3.json",
+        "status": "RATIFIED",
+        "what": "Malformed decide() input gives INCOMPLETE."
+      },
+      {
+        "id": "I8",
+        "source": "pilot/amendment_3.json",
+        "status": "RATIFIED",
+        "what": "The load gate also runs before pre-flight."
+      },
+      {
+        "id": "I9",
+        "source": "pilot/amendment_3.json",
+        "status": "RATIFIED",
+        "what": "Non-finite values in the results are recorded as null and make the run INCOMPLETE."
+      },
+      {
+        "id": "I10",
+        "source": "pilot/amendment_4.json",
+        "status": "RATIFIED",
+        "what": "A negative SNR lies outside the domain [0, inf) and gives INCOMPLETE."
+      }
+    ]
+  }
 }
