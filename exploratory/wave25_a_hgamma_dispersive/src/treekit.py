@@ -10,9 +10,14 @@ Three-point minimal couplings (unique by little group + dimension):
   sum h < 0 : M3 = (kappa/2) <12>^(h3-h1-h2) <23>^(h1-h2-h3) <31>^(h2-h3-h1)
   sum h > 0 : M3 = (kappa/2) [12]^(h1+h2-h3) [23]^(h2+h3-h1) [31]^(h3+h1-h2)
 allowed only for species {h,h,h} or {g,g,h} with |sum h| = 2 (one universal coupling),
-times a vertex sign ETA_PHOTON = -1 on {g,g,h}.  That sign is a phase convention: with it,
+times a vertex sign ETA_PHOTON = -1
+ETA_FERMION = 1
+ETA_FERMION_ANTI_MHV = -1 on {g,g,h}.  That sign is a phase convention: with it,
 every channel of every amplitude below obeys the single rule
-    <ij>[ji] M4 -> sum_X M3(i,j,X) M3(-X,k,m)   as  s_ij -> 0,
+    <ij>[ji] M4 -> sum_X phi_X M3(i,j,X) M3(-X,k,m)   as  s_ij -> 0,
+with phi_X = 1 for bosonic X and phi_X = i^(-2 h_X) for an internal fermion (h_X its
+helicity as outgoing from the left vertex).  Helicity-1/2 fermions ('f') carry the same
+universal coupling; the anti-MHV ffh vertex has the extra sign ETA_FERMION_ANTI_MHV = -1.
 and all four elastic helicity-preserving forward limits equal +(kappa/2)^2 s^2/(-t)
 (universal attraction = equivalence principle), both checked in tests/test_treekit.py.
 
@@ -21,11 +26,15 @@ Four-point formulas under test (amp4 below), s = s12, t = s13, u = s14 in the la
 from __future__ import annotations
 
 import itertools
+from fractions import Fraction
 
 import mpmath as mp
 
-HEL = {"h": (2, -2), "g": (1, -1)}
+HALF = Fraction(1, 2)
+HEL = {"h": (2, -2), "g": (1, -1), "f": (HALF, -HALF)}
 ETA_PHOTON = -1
+ETA_FERMION = 1
+ETA_FERMION_ANTI_MHV = -1
 
 
 def ang(l, i, j):
@@ -43,18 +52,27 @@ def mand(l, lt, i, j):
 def m3(species, hels, l, lt):
     """Minimal three-point amplitude, kappa/2 = 1. l, lt: lists of three 2-spinors."""
     sp = sorted(species)
-    if sp not in (["h", "h", "h"], ["g", "g", "h"]):
+    if sp not in (["h", "h", "h"], ["g", "g", "h"], ["f", "f", "h"]):
         return mp.mpc(0)
     h1, h2, h3 = hels
     tot = h1 + h2 + h3
     if abs(tot) != 2:
         return mp.mpc(0)
-    eta = ETA_PHOTON if sp == ["g", "g", "h"] else 1
+    eta = {"g": ETA_PHOTON, "f": ETA_FERMION}.get(sp[0], 1)
     if tot < 0:
+        e = [_int(h3 - h1 - h2), _int(h1 - h2 - h3), _int(h2 - h3 - h1)]
         a12, a23, a31 = ang(l, 0, 1), ang(l, 1, 2), ang(l, 2, 0)
-        return eta * a12 ** (h3 - h1 - h2) * a23 ** (h1 - h2 - h3) * a31 ** (h2 - h3 - h1)
+        return eta * a12 ** e[0] * a23 ** e[1] * a31 ** e[2]
+    if sp[0] == "f":
+        eta *= ETA_FERMION_ANTI_MHV
+    e = [_int(h1 + h2 - h3), _int(h2 + h3 - h1), _int(h3 + h1 - h2)]
     s12, s23, s31 = sq(lt, 0, 1), sq(lt, 1, 2), sq(lt, 2, 0)
-    return eta * s12 ** (h1 + h2 - h3) * s23 ** (h2 + h3 - h1) * s31 ** (h3 + h1 - h2)
+    return eta * s12 ** e[0] * s23 ** e[1] * s31 ** e[2]
+
+
+def _int(x):
+    assert Fraction(x).denominator == 1, x
+    return int(x)
 
 
 # ---------------------------------------------------------------------------
@@ -84,6 +102,21 @@ def _gh(l, lt, a, b, c, d):
     return -ang(l, a, b) ** 4 * sq(lt, a, d) ** 2 * sq(lt, c, d) ** 2 / (s * t * u)
 
 
+def _fh(l, lt, a, b, c, d):
+    # a = f-, b = h-, c = f+, d = h+  (gravitational Compton of a helicity-1/2 fermion)
+    s, t, u = mand(l, lt, a, b), mand(l, lt, a, c), mand(l, lt, a, d)
+    return SIGMA_FH * ang(l, a, b) ** 4 * sq(lt, a, d) ** 3 * sq(lt, c, d) / (s * t * u)
+
+
+def _fg(l, lt, a, b, c, d):
+    # a = f-, b = g-, c = f+, d = g+  (neutral fermion, graviton exchange in the f-f channel)
+    return SIGMA_FG * ang(l, a, b) ** 2 * sq(lt, a, d) * sq(lt, c, d) / mand(l, lt, a, c)
+
+
+SIGMA_FH = 1
+SIGMA_FG = 1
+
+
 def amp4(species, hels, l, lt):
     """Tree four-point amplitude for any species/helicity assignment (kappa/2 = 1).
 
@@ -91,6 +124,8 @@ def amp4(species, hels, l, lt):
     no polynomial term of mass dimension 2 has the required little-group weights).
     """
     idx = range(4)
+    if "f" in species:
+        return _amp4_fermion(species, hels, l, lt)
     neg = [i for i in idx if hels[i] < 0]
     pos = [i for i in idx if hels[i] > 0]
     if len(neg) != 2 or len(pos) != 2:
@@ -109,6 +144,20 @@ def amp4(species, hels, l, lt):
     c = next(i for i in pos if species[i] == "g")
     d = next(i for i in pos if species[i] == "h")
     return _gh(l, lt, a, b, c, d)
+
+
+def _amp4_fermion(species, hels, l, lt):
+    fs = [i for i in range(4) if species[i] == "f"]
+    if len(fs) != 2:
+        return mp.mpc(0)  # four-fermion and odd-fermion assignments: out of scope / zero
+    a = next((i for i in fs if hels[i] < 0), None)
+    c = next((i for i in fs if hels[i] > 0), None)
+    bos = [i for i in range(4) if i not in fs]
+    b = next((i for i in bos if hels[i] < 0), None)
+    d = next((i for i in bos if hels[i] > 0), None)
+    if None in (a, b, c, d) or species[b] != species[d]:
+        return mp.mpc(0)
+    return (_fh if species[b] == "h" else _fg)(l, lt, a, b, c, d)
 
 
 # ---------------------------------------------------------------------------
@@ -165,13 +214,14 @@ def residue(species, hels, l, lt, i, j, kind):
     lX, ltX = [I * lp[0], I * lp[1]], [I * ltp[0], I * ltp[1]]  # momentum -P
     lY, ltY = lp, ltp  # momentum +P
     tot = mp.mpc(0)
-    for sx in ("h", "g"):
+    for sx in ("h", "g", "f"):
         for hx in HEL[sx]:
             left = m3([species[i], species[j], sx], [hels[i], hels[j], hx],
                       [l[i], l[j], lX], [lt[i], lt[j], ltX]) if not _deg3(kind, hx, hels[i], hels[j], "L") else mp.mpc(0)
             right = m3([sx, species[k], species[m]], [-hx, hels[k], hels[m]],
                        [lY, l[k], l[m]], [ltY, lt[k], lt[m]]) if not _deg3(kind, -hx, hels[k], hels[m], "R") else mp.mpc(0)
-            tot += left * right
+            phase = (mp.mpc(0, 1) ** _int(-2 * hx)) if sx == "f" else 1
+            tot += phase * left * right
     return tot
 
 
@@ -209,9 +259,11 @@ def physical_kinematics(E, theta, phi=0.3):
     return l, lt
 
 
-def all_assignments():
+def all_assignments(alphabet="hg", max_fermions=4):
     out = []
-    for species in itertools.product("hg", repeat=4):
+    for species in itertools.product(alphabet, repeat=4):
+        if species.count("f") > max_fermions:
+            continue
         for hels in itertools.product(*[HEL[s] for s in species]):
             out.append((list(species), list(hels)))
     return out

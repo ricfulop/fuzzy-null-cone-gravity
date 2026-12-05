@@ -20,6 +20,19 @@ Checks (numerical at 60 digits, `results/a1_treekit_checks.json`):
 - **VERIFIED_PASS: equivalence principle and attraction.** For hh, gg, gh and hg elastic helicity-preserving scattering, both incoming helicities give the forward ratio M·(−t)/s² = +1.000000000000 (|Im| < 10⁻⁷³) at t/s = −2.5×10⁻²⁵. This is the universal Newtonian pole (κ/2)² s²/(−t). It is the IR obstruction that any D = 4 mixed-channel dispersive functional must regulate (unit A2).
 - **Mutation tests.** Flipping the Compton sign destroys attraction and factorization. Flipping the photon-vertex phase destroys factorization.
 
+## Unit A3a: helicity-½ extension (graviton–fermion channel): VERIFIED_PASS
+
+New amplitudes (fermion f, all outgoing; s = s₁₂, t = s₁₃, u = s₁₄):
+
+| Process | Amplitude |
+|---|---|
+| M(1f⁻,2h⁻,3f⁺,4h⁺) (gravitational fermion Compton) | ⟨12⟩⁴[14]³[34] / (s t u) |
+| M(1f⁻,2g⁻,3f⁺,4g⁺) (neutral fermion, graviton exchange) | ⟨12⟩²[14][34] / t |
+
+- **VERIFIED_PASS: factorization.** 896 two-fermion assignments × 12 = 10,752 channel checks, max relative error 1.75×10⁻²⁷. 288 residues are nonzero and 48 amplitudes are nonzero (24 ffhh, 24 ffgg). The conventions are in D07.
+- **VERIFIED_PASS (modulus) / convention (phase): forward limit.** All 16 elastic helicity-preserving configurations (fh, hf, fg, gf) have |M·(−t)/s²| = 1. One in-state phase i^{2h_in} makes all 16 equal to +1 (D08). The spin-½ coupling is therefore universal. The attraction sign for fermions rests on that stated state-phase convention, not on an independent derivation.
+- **Mutations.** Flipping the anti-MHV ffh sign breaks factorization. Flipping the Compton sign breaks the forward test.
+
 ## Plan (not yet run)
 
 - **A2:** a frozen `design_gate.json` for the IR-regulated, impact-parameter-smeared mixed hγ positivity functional. It adds the EFT data: RF F non-minimal γγh coupling, F⁴ (a₁, a₂), R²F², and R³ (a₃ enters only quadratically; see H09 and errata 63/65). It also adds an SM positive control: the electron-loop Euler–Heisenberg and Drummond–Hathrell coefficients.
@@ -27,6 +40,7 @@ Checks (numerical at 60 digits, `results/a1_treekit_checks.json`):
 
 ## Honest Open Limits
 
+- A3a covers neutral helicity-½ legs only: no four-fermion amplitudes and no QED vertex.
 - A1 is tree level and minimal coupling only. It contains no SM loops and no EFT coefficients yet.
 - These checks are high-precision numerics, not exact symbolic proofs, although the 10⁻²⁷ residual leaves no ambiguity.
 - No positivity statement is made yet. Link 1 stays PARTIAL.

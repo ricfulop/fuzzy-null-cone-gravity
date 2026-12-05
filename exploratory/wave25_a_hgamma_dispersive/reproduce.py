@@ -16,6 +16,11 @@ def build():
         "unit": "A1 tree kit (minimal Einstein-Maxwell, kappa/2 = 1)",
         "factorization": checks.factorization_sweep(),
         "forward_limit_ratio": checks.forward_sweep(),
+        "a3a_fermion": {
+            "unit": "A3a helicity-1/2 extension (graviton-fermion Compton, f g -> f g via graviton)",
+            "factorization": checks.factorization_sweep(alphabet="hgf", fermion_only=True),
+            "forward_limit_ratio_phased": checks.fermion_forward_sweep(),
+        },
     }
 
 

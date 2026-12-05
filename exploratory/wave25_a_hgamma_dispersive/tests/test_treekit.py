@@ -95,3 +95,39 @@ def test_hygiene_banned_token_and_json():
                 assert BANNED.encode() not in fh.read().lower(), p
             if f.endswith(".json"):
                 _strict_load(p)
+
+
+# ----------------------------------------------------------------- unit A3a (fermions)
+
+def test_a3a_fermion_factorization(fresh):
+    f = fresh["a3a_fermion"]["factorization"]
+    assert f["n_assignments"] == 896
+    assert f["n_channel_checks"] == 10752
+    assert f["n_nonzero_residues"] == 288
+    assert f["n_nonzero_amplitudes"] == 48  # 24 ffhh + 24 ffgg
+    assert f["max_rel_residue_error"] < 1e-20
+
+
+def test_a3a_fermion_forward_uniform_phase(fresh):
+    vals = fresh["a3a_fermion"]["forward_limit_ratio_phased"]
+    assert len(vals) == 16
+    for key, (re, im) in vals.items():
+        assert abs(re - 1.0) < 1e-12 and abs(im) < 1e-12, key
+
+
+def test_a3a_tamper_detected(fresh):
+    data = copy.deepcopy(_strict_load(RESULT))
+    data["a3a_fermion"]["factorization"]["n_nonzero_amplitudes"] = 47
+    assert data != json.loads(json.dumps(fresh, sort_keys=True))
+
+
+def test_a3a_mutation_antimhv_sign(monkeypatch):
+    monkeypatch.setattr(T, "ETA_FERMION_ANTI_MHV", 1)
+    fac = checks.factorization_sweep(alphabet="hgf", fermion_only=True)
+    assert fac["max_rel_residue_error"] > 0.5
+
+
+def test_a3a_mutation_compton_sign(monkeypatch):
+    monkeypatch.setattr(T, "SIGMA_FH", -1)
+    fwd = checks.fermion_forward_sweep()
+    assert fwd["fhfh:++"][0] < 0
