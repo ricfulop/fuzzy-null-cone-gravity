@@ -172,6 +172,53 @@ def test_k2a_primal_witness_replay_krypton_3610() -> None:
     assert max(ratios) == R_star
 
 
+def test_k2a_all11_exact_fraction_strong_duality_primal_and_dual() -> None:
+    """Zero-LP exact-Fraction strong-duality replay (R_primal == R_dual == R*) across ALL 11/11 B1b Case I marks."""
+    import probe_k2a_lin_equiv as k2a_mod
+
+    _, k2a, _, _, _ = _load_results()
+    _, blobs, _ = pl.verify_and_load_pinned_inputs(LANE_DIR)
+    marks_by_id = {m["id"]: m for m in blobs["B1b_case1_marks"]["case1_marks"]}
+    assert len(k2a["records"]) == 11
+
+    for rec in k2a["records"]:
+        mid = rec["mark_id"]
+        mark = marks_by_id[mid]
+        pts, active = k2a_mod.enumerate_active_rays_from_dual(mark["dual_vertices_M"])
+        rS = int(rec["target_ray"])
+        star = [int(x) for x in rec["star_verts"]]
+        k3 = int(rec["k3_ray"])
+        pt = [int(x) for x in rec["parity_t"]]
+        o7 = {r for r in active if all((pts[r][k] - pt[k]) % 2 == 0 for k in range(4))}
+        so8 = [r for r in o7 if r != rS and r != k3]
+        e3 = [r for r in active if r not in o7 and r not in star and r != k3]
+        comp = list(star) + [k3]
+        non_bulk = [rS] + comp
+
+        R_star = Fraction(rec["exact_min_kklt_spread"])
+        pw = rec["exact_primal_witness"]
+        assert pw["exact_strong_duality_certified"] is True, mid
+        tau = {int(k): Fraction(v) for k, v in pw["tau_by_ray"].items()}
+        assert set(tau.keys()) == set(active), mid
+        assert tau[rS] == 0, mid
+        assert all(tau[r] >= 0 for r in comp), mid
+        for coord in range(4):
+            assert sum(Fraction(pts[r][coord]) * tau[r] for r in active) == 0, (mid, coord)
+        ratios = [tau[r] / Fraction(6) for r in so8] + [tau[r] for r in e3]
+        assert min(ratios) == Fraction(1), mid
+        assert max(ratios) == R_star, mid
+
+        if R_star > 1:
+            dc = rec["exact_dual_certificate"]
+            m = [int(x) for x in dc["m"]]
+            recheck = k2a_mod.certify_dual_character(pts, m, so8, e3, non_bulk)
+            assert recheck["admissible_non_bulk_le_0"] is True, mid
+            assert Fraction(recheck["certified_ratio_exact"]) == R_star, mid
+        else:
+            assert rec["exact_dual_certificate"] is None, mid
+            assert R_star == Fraction(1), mid
+
+
 def test_k2b_stretched_tips_and_concave_kkt_certificates() -> None:
     gate, _, k14, _, _ = _load_results()
     k2b = k14["K2_alignment"]["K2b_chambers"]

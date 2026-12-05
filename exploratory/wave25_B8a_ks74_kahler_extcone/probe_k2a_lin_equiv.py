@@ -107,6 +107,77 @@ def exact_solve_4x4(cols: list[tuple[int, int, int, int]], rhs: list[int]) -> tu
     return int(det), [A[r][4] for r in range(4)]
 
 
+def _solve_rref_q(A: list[list[Fraction]], b: list[Fraction]) -> list[Fraction] | None:
+    """Solve m x n exact rational linear system A x = b assuming full column rank (n <= m)."""
+    if not A or not A[0]:
+        return [] if all(v == 0 for v in b) else None
+    m = len(A)
+    n = len(A[0])
+    M = [list(A[r]) + [b[r]] for r in range(m)]
+    row = 0
+    piv_cols: list[int] = []
+    for col in range(n):
+        piv = next((r for r in range(row, m) if M[r][col] != 0), None)
+        if piv is None:
+            continue
+        M[row], M[piv] = M[piv], M[row]
+        pv = M[row][col]
+        M[row] = [x / pv for x in M[row]]
+        for r in range(m):
+            if r != row and M[r][col] != 0:
+                f = M[r][col]
+                M[r] = [M[r][c] - f * M[row][c] for c in range(n + 1)]
+        piv_cols.append(col)
+        row += 1
+        if row == m:
+            break
+    if len(piv_cols) != n:
+        return None
+    for r in range(n, m):
+        if M[r][n] != 0:
+            return None
+    return [M[i][n] for i in range(n)]
+
+
+def certify_primal_witness(
+    pts: list[tuple[int, int, int, int]],
+    active: list[int],
+    rS: int,
+    so8: list[int],
+    e3: list[int],
+    comp: list[int],
+    R_star: Fraction,
+    tau: dict[int, Fraction],
+    basic_rays: list[int],
+) -> dict[str, Any]:
+    """Independently certify an exact-Fraction primal witness tau attaining R <= R_star at tau_S = 0."""
+    if set(tau.keys()) != set(active):
+        raise RuntimeError("Primal witness ray set mismatch with active rays")
+    if tau[rS] != 0:
+        raise RuntimeError(f"Expected tau_S == 0 on primal witness, got {tau[rS]}")
+    for r in comp:
+        if tau[r] < 0:
+            raise RuntimeError(f"Negative companion volume on ray {r}: {tau[r]}")
+    for coord in range(4):
+        bal = sum(Fraction(pts[r][coord]) * tau[r] for r in active)
+        if bal != 0:
+            raise RuntimeError(f"Primal witness linear-equivalence mismatch at coord {coord}: {bal}")
+    ratios = [tau[r] / Fraction(6) for r in so8] + [tau[r] for r in e3]
+    r_min = min(ratios)
+    r_max = max(ratios)
+    if r_min != Fraction(1) or r_max != R_star:
+        raise RuntimeError(f"Primal witness spread mismatch: min={r_min}, max={r_max}, expected 1..{R_star}")
+    return {
+        "tau_S_exact": "0",
+        "basic_rays": list(basic_rays),
+        "primal_min_ratio_exact": str(r_min),
+        "primal_max_ratio_exact": str(r_max),
+        "linear_equivalence_residual_exact": ["0", "0", "0", "0"],
+        "exact_strong_duality_certified": True,
+        "tau_by_ray": {str(r): (str(int(tau[r])) if tau[r].denominator == 1 else str(tau[r])) for r in active},
+    }
+
+
 def _rationalize_dual_m(y: np.ndarray, max_den: int = 1000) -> list[int]:
     """Convert floating dual vector y in R^4 to a primitive integer character m in Z^4."""
     nz = [abs(float(v)) for v in y if abs(float(v)) > 1e-10]
@@ -258,7 +329,9 @@ def analyze_case1_mark(mark: dict[str, Any]) -> dict[str, Any]:
     if not res_S0.success:
         raise RuntimeError(f"Contracted tau_S=0 LP failed on {mark['id']}: {res_S0.message}")
 
-    # 3. Extract and exact-Fraction-certify the dual character m* from HiGHS equality marginals
+    # 3. Extract and exact-Fraction-certify BOTH the dual character m* (R >= R*)
+    #    AND an exact-Fraction primal witness tau (R <= R* at tau_S = 0), certifying
+    #    strong LP duality R_primal == R_dual == R* over Q with zero float reliance!
     dual_y = np.array(res_free.eqlin.marginals, dtype=float)
     dual_cert: dict[str, Any] | None = None
     if res_free.fun > 1.0 + 1e-9:
@@ -270,18 +343,59 @@ def analyze_case1_mark(mark: dict[str, Any]) -> dict[str, Any]:
                 break
         if dual_cert is None:
             raise RuntimeError(f"Could not rationalize exact dual m* for {mark['id']} (R*={res_free.fun})")
-        exact_R_star = dual_cert["certified_ratio_exact"]
+        R_star_q = Fraction(dual_cert["certified_ratio_exact"])
+        exact_R_star = str(R_star_q)
+
+        # Build exact-Fraction primal witness on hyperplane <m*, v_r> = 0 from tau_S=0 basic support
+        m_star = dual_cert["m"]
+        x_s0 = res_S0.x
+        tau_q: dict[int, Fraction] = {rS: Fraction(0)}
+        basic_spec: list[tuple[int, Fraction, Fraction | None]] = []
+        for i, r in enumerate(bulk):
+            w = sum(m_star[k] * pts[r][k] for k in range(4))
+            lb = Fraction(Ns[i])
+            ub = Fraction(Ns[i]) * R_star_q
+            if w > 0:
+                tau_q[r] = ub
+            elif w < 0:
+                tau_q[r] = lb
+            else:
+                if abs(float(x_s0[i]) - float(lb)) < 1e-6:
+                    tau_q[r] = lb
+                elif abs(float(x_s0[i]) - float(ub)) < 1e-6:
+                    tau_q[r] = ub
+                else:
+                    basic_spec.append((r, lb, ub))
+        for j, r in enumerate(comp):
+            w = sum(m_star[k] * pts[r][k] for k in range(4))
+            val_x = float(x_s0[n_b + 1 + j])
+            if w < 0 or val_x < 1e-6:
+                tau_q[r] = Fraction(0)
+            else:
+                basic_spec.append((r, Fraction(0), None))
+        rhs_b = [-sum(Fraction(pts[r][k]) * tau_q[r] for r in tau_q) for k in range(4)]
+        A_b = [[Fraction(pts[b[0]][k]) for b in basic_spec] for k in range(4)]
+        sol_b = _solve_rref_q(A_b, rhs_b)
+        if sol_b is None:
+            raise RuntimeError(f"Exact primal witness linear solve failed on {mark['id']}")
+        for (r, lb, ub), val in zip(basic_spec, sol_b):
+            if val < lb or (ub is not None and val > ub):
+                raise RuntimeError(f"Exact primal witness out of bounds on {mark['id']} ray {r}: {val}")
+            tau_q[r] = val
+        primal_cert = certify_primal_witness(
+            pts, active, rS, so8, e3, comp, R_star_q, tau_q, [b[0] for b in basic_spec]
+        )
     else:
+        R_star_q = Fraction(1)
         exact_R_star = "1"
-        # Verify the primal uniform (6,1) point satisfies sum v_r tau_r == 0 EXACTLY over Fraction!
-        check_vec = [
-            sum(Fraction(pts[r][k]) * Fraction(6) for r in so8)
-            + sum(Fraction(pts[r][k]) * Fraction(1) for r in e3)
-            + sum(Fraction(pts[comp[j]][k]) * comp_61[j] for j in range(4))
-            for k in range(4)
-        ]
-        if any(v != 0 for v in check_vec):
-            raise RuntimeError(f"Exact R*=1 primal balance check failed on {mark['id']}: {check_vec}")
+        tau_q = {rS: Fraction(0)}
+        for r in so8:
+            tau_q[r] = Fraction(6)
+        for r in e3:
+            tau_q[r] = Fraction(1)
+        for j, r in enumerate(comp):
+            tau_q[r] = comp_61[j]
+        primal_cert = certify_primal_witness(pts, active, rS, so8, e3, comp, R_star_q, tau_q, [])
 
     return {
         "mark_id": mark["id"],
@@ -307,8 +421,9 @@ def analyze_case1_mark(mark: dict[str, Any]) -> dict[str, Any]:
         "lp_min_kklt_spread_tauS_ge_0": float(res_free.fun),
         "lp_min_kklt_spread_tauS_eq_0": float(res_S0.fun),
         "exact_min_kklt_spread": exact_R_star,
-        "triangulation_independent_obstructed": bool(res_free.fun > 1.0 + 1e-9),
+        "triangulation_independent_obstructed": bool(R_star_q > Fraction(1)),
         "exact_dual_certificate": dual_cert,
+        "exact_primal_witness": primal_cert,
     }
 
 
