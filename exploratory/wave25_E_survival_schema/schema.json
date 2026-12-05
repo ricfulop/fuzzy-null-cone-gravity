@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fuzzy-null-cone-gravity:wave25:day0-survival-filter:1.0.0",
+  "title": "Wave 25 Link 4 Day-0 Survival Filter",
+  "description": "Evidence-bearing envelope for model-class-specific Link 4 corridors. Scientific limits are supplied by corridor owners; this schema does not invent or combine them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "candidate", "protocol", "corridors", "aggregate", "limitations"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "candidate": {"$ref": "#/$defs/candidate"},
+    "protocol": {"$ref": "#/$defs/protocol"},
+    "corridors": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {"$ref": "#/$defs/corridor"}
+    },
+    "aggregate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "rule_version", "required_corridors"],
+      "properties": {
+        "status": {"enum": ["excluded", "survives_day0", "unresolved"]},
+        "rule_version": {"const": "1.0.0"},
+        "required_corridors": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/corridor_id"}
+        },
+        "exclusion_reasons": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "$defs": {
+    "corridor_id": {
+      "enum": [
+        "proton_decay",
+        "primordial_r_and_axion_isocurvature",
+        "thermal_axiverse_delta_neff",
+        "bao_and_neutrino_mass",
+        "short_range_gravity"
+      ]
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "model_class", "class_scope", "parameters", "parameter_set_sha256"],
+      "properties": {
+        "candidate_id": {"type": "string", "minLength": 1},
+        "model_class": {"type": "string", "minLength": 1},
+        "class_scope": {"type": "string", "minLength": 1},
+        "parameters": {"type": "object"},
+        "parameter_set_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assessment_date", "assessor", "errata_snapshot", "source_commit"],
+      "properties": {
+        "assessment_date": {"type": "string", "format": "date"},
+        "assessor": {"type": "string", "minLength": 1},
+        "errata_snapshot": {"const": "1-67"},
+        "source_commit": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"}
+      }
+    },
+    "corridor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["corridor_id", "owner", "version", "required", "applicability", "status", "scope", "checks", "evidence"],
+      "properties": {
+        "corridor_id": {"$ref": "#/$defs/corridor_id"},
+        "owner": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "required": {"type": "boolean"},
+        "applicability": {"enum": ["in_scope", "out_of_scope", "unknown"]},
+        "status": {"enum": ["compatible", "incompatible", "unresolved", "not_applicable"]},
+        "scope": {"type": "string", "minLength": 1},
+        "scope_reason": {"type": "string", "minLength": 1},
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/check"}
+        },
+        "evidence": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/evidence"}
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"applicability": {"const": "out_of_scope"}}, "required": ["applicability"]},
+          "then": {"required": ["scope_reason"], "properties": {"status": {"const": "not_applicable"}}}
+        },
+        {
+          "if": {"properties": {"applicability": {"const": "unknown"}}, "required": ["applicability"]},
+          "then": {"properties": {"status": {"const": "unresolved"}}}
+        },
+        {
+          "if": {"properties": {"status": {"enum": ["compatible", "incompatible"]}}, "required": ["status"]},
+          "then": {"properties": {"evidence": {"minItems": 1}}}
+        }
+      ]
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["check_id", "status", "description", "assumptions"],
+      "properties": {
+        "check_id": {"type": "string", "minLength": 1},
+        "status": {"enum": ["compatible", "incompatible", "unresolved", "not_applicable"]},
+        "description": {"type": "string", "minLength": 1},
+        "assumptions": {"type": "array", "items": {"type": "string"}},
+        "comparison": {"$ref": "#/$defs/comparison"},
+        "evidence_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"enum": ["compatible", "incompatible"]}}, "required": ["status"]},
+          "then": {
+            "required": ["comparison", "evidence_ids"],
+            "properties": {"evidence_ids": {"minItems": 1}}
+          }
+        }
+      ]
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lhs", "operator", "rhs", "unit", "interpretation"],
+      "properties": {
+        "lhs": {"type": "number"},
+        "operator": {"enum": ["<", "<=", "=", ">=", ">", "in", "not_in"]},
+        "rhs": {},
+        "unit": {"type": "string", "minLength": 1},
+        "interpretation": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"operator": {"enum": ["in", "not_in"]}}, "required": ["operator"]},
+          "then": {"properties": {"rhs": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}}},
+          "else": {"properties": {"rhs": {"type": "number"}}}
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "identifier", "locator", "claim"],
+      "properties": {
+        "kind": {"enum": ["primary_literature", "data_release", "peer_artifact", "internal_derivation"]},
+        "identifier": {"type": "string", "minLength": 1},
+        "locator": {"type": "string", "minLength": 1},
+        "claim": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

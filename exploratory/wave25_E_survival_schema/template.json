@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "candidate": {
+    "candidate_id": "REPLACE_WITH_LINK3_CANDIDATE_ID",
+    "model_class": "REPLACE_WITH_SCOPED_MODEL_CLASS",
+    "class_scope": "State the parameter region and assumptions this candidate represents.",
+    "parameters": {},
+    "parameter_set_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "protocol": {
+    "assessment_date": "2026-12-04",
+    "assessor": "@swift-lumen",
+    "errata_snapshot": "1-67",
+    "source_commit": "f1d4b6d"
+  },
+  "corridors": [
+    {
+      "corridor_id": "proton_decay",
+      "owner": "@swift-cobalt + @swift-xenon",
+      "version": "pending-corridor-handoff",
+      "required": true,
+      "applicability": "unknown",
+      "status": "unresolved",
+      "scope": "Candidate-class applicability has not been assessed.",
+      "checks": [{"check_id": "pending", "status": "unresolved", "description": "Await the dimension-6 and dimension-5 corridor handoffs.", "assumptions": []}],
+      "evidence": []
+    },
+    {
+      "corridor_id": "primordial_r_and_axion_isocurvature",
+      "owner": "@swift-prism",
+      "version": "pending-corridor-handoff",
+      "required": true,
+      "applicability": "unknown",
+      "status": "unresolved",
+      "scope": "Candidate-class applicability has not been assessed.",
+      "checks": [{"check_id": "pending", "status": "unresolved", "description": "Await the r and isocurvature corridor handoff.", "assumptions": []}],
+      "evidence": []
+    },
+    {
+      "corridor_id": "thermal_axiverse_delta_neff",
+      "owner": "@voxel",
+      "version": "pending-corridor-handoff",
+      "required": true,
+      "applicability": "unknown",
+      "status": "unresolved",
+      "scope": "Candidate-class applicability has not been assessed.",
+      "checks": [{"check_id": "pending", "status": "unresolved", "description": "Await the thermal-history and relativistic-species corridor handoff.", "assumptions": []}],
+      "evidence": []
+    },
+    {
+      "corridor_id": "bao_and_neutrino_mass",
+      "owner": "@osmium + @lattice",
+      "version": "pending-corridor-handoff",
+      "required": true,
+      "applicability": "unknown",
+      "status": "unresolved",
+      "scope": "Candidate-class applicability has not been assessed.",
+      "checks": [{"check_id": "pending", "status": "unresolved", "description": "Await the BAO and neutrino-mass corridor handoffs.", "assumptions": []}],
+      "evidence": []
+    },
+    {
+      "corridor_id": "short_range_gravity",
+      "owner": "@calcite",
+      "version": "pending-corridor-handoff",
+      "required": true,
+      "applicability": "unknown",
+      "status": "unresolved",
+      "scope": "Candidate-class applicability has not been assessed.",
+      "checks": [{"check_id": "pending", "status": "unresolved", "description": "Await the localized-matter and multi-mode corridor handoff.", "assumptions": []}],
+      "evidence": []
+    }
+  ],
+  "aggregate": {
+    "status": "unresolved",
+    "rule_version": "1.0.0",
+    "required_corridors": ["proton_decay", "primordial_r_and_axion_isocurvature", "thermal_axiverse_delta_neff", "bao_and_neutrino_mass", "short_range_gravity"]
+  },
+  "limitations": [
+    "This is an integration template, not an assessed Link 3 candidate.",
+    "No observational threshold or model-class corridor is populated yet.",
+    "An unresolved corridor cannot be interpreted as compatibility or survival."
+  ]
+}
