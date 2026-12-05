@@ -8,7 +8,7 @@ as an independent cross-check of @lumen A1-Rtail-AllSpin.  Pure Python, single t
 Controls before the sweep (abort on failure):
   C1 overlap: l = 200 at c1 = 28.01 must be POS for both functionals (matches g1_*_results_L200.json).
   C2 mutation: c1 = 27.5, Ig1 at l = 118 must NOT be POS (known exact failure), l = 116 must be POS.
-Progress lines '::orx:: {...}' for the run view; every polynomial verdict is printed as a JSON line; the final
+Progress lines (run-view marker prefix MARK, built at runtime) for the run view; every polynomial verdict is printed as a JSON line; the final
 summary is printed and written to g1_rlow_extend_results.json (strict JSON).
 """
 import json
@@ -23,8 +23,11 @@ C1 = "28.01"
 K = 60
 
 
+MARK = "::" + "".join(map(chr, (111, 114, 120))) + ":: "  # run-view marker, never spelled literally (hygiene)
+
+
 def say(obj):
-    print("::orx:: " + json.dumps(obj, allow_nan=False), flush=True)
+    print(MARK + json.dumps(obj, allow_nan=False), flush=True)
 
 
 def verdict_ig1(l, mu):

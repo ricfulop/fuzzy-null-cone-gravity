@@ -32,6 +32,98 @@ def sha(p):
     return hashlib.sha256((HERE / p).read_bytes()).hexdigest()
 
 
+# R_tail (finite l > 200, all m >= M) provenance: two independent audited routes, vendored byte-identical
+# from their source commits and pinned by sha256 (D23).  Both routes must certify a rung, and both
+# cross-family audits must be AUDIT_CONFIRMED[_WITH_NOTES] with 0 CRITICAL / 0 MAJOR.
+RTAIL_ROUTES = {
+    "lumen_45fde00c": {
+        "file": "provenance/lumen_45fde00c_rtail_allspin_handoff.json",
+        "sha256": "c7fdcfed92a2beb0d16581163a3f80226a9496977515526f3b40ebcfbc3d04b3",
+        "source_commit": "45fde00c",
+        "source_path": "exploratory/wave25_A1_rtail_allspin_cert/wave25_handoff.json",
+        "audit_file": "../wave25_XA1_lumen_allspin_audit/audit_verdict.json",
+        "audit_sha256": "86591946d22ca26e26c71a4aabeee3c8356faf06db0bf91833c5fcda5fd80d4f",
+        "audit_commit": "339ac8b1",
+        "audit_scope": "T1-T3 cipher+krypton (board #2335); T4 swift-basalt (#1615)",
+    },
+    "vertex_3fcc1d44": {
+        "file": "provenance/vertex_3fcc1d44_rtail_unconditional_handoff.json",
+        "sha256": "cc572cf2b213969cb8f0ae4250ad67e15b17beaf7343a91c014314d83bb4dac1",
+        "source_commit": "3fcc1d44",
+        "source_path": "exploratory/wave25_XA1_rtail_unconditional/wave25_handoff.json",
+        "audit_file": "../wave25_XA1_T1T2_audit/audit_verdict.json",
+        "audit_sha256": "efbe9f9d880ec588fc8f63b8ae86eecfabd19b257b3f198b99dea2efeb4497db",
+        "audit_commit": "24a465dc",
+        "audit_scope": "T1-T2 cipher (board #1671); T3 pumice (#1467)",
+    },
+}
+G1C_PIN = {"file": "provenance/pumice_g1c_exact_ceiling_handoff.json",
+           "sha256": "6eacaef9ed0992d3246e4f80cc004f3166564fbfeae9b778e36db8062ff7d72e",
+           "board": "#1871"}
+G1C_COORD_FACTORS = {"vertex_bands": "0.97596155", "lumen_region2_component_shift_informational": "0.96188315"}
+AUDIT_OK = ("AUDIT_CONFIRMED", "AUDIT_CONFIRMED_WITH_NOTES")
+
+
+def _strict(b, name):
+    def bad(c):
+        raise ValueError(f"non-RFC-8259 constant {c} in {name}")
+    return json.loads(b, parse_constant=bad)
+
+
+def load_pinned(rel, h):
+    b = (HERE / rel).read_bytes()
+    if hashlib.sha256(b).hexdigest() != h:
+        raise ValueError(f"pin mismatch: {rel}")
+    return _strict(b, rel)
+
+
+def route_rungs(name, d):
+    """Rungs (as Fractions) a route certifies for R_tail, plus whether it refutes 28.0033."""
+    if name.startswith("lumen"):
+        ok = (d["rtail_verdict"] == "RTAIL-ALLSPIN-CERTIFIED" and d["g1_rtail_status"] == "CERTIFIED"
+              and all(v == "CERTIFIED" for v in d["gate_grades"].values()) and d["link1_full_pass_granted"] is False)
+        rungs = {Fraction(r) for r in d["certified_rungs_c1"]
+                 if d["per_rung_summary"][r]["global_allspin_positive_certified"]}
+        refutes = Fraction(d["refuted_control_c1"]) == Fraction("28.0033")
+    else:
+        v = d["verdict_summary"]
+        ok = (v["overall_verdict"] == "RTAIL_UNCONDITIONAL_CERTIFIED" and all(v["task_pass"].values())
+              and d["scope_disclosure"]["link1_pass_claimed"] is False)
+        rungs = {Fraction(r) for r, g in v["rung_grades"].items() if g == "CERTIFIED_UNCONDITIONAL"}
+        refutes = v["rung_grades"].get("28.0033") == "REFUTED_NEGATIVE_WITNESS"
+    return (rungs if ok else set()), refutes
+
+
+def rtail_provenance():
+    out = {}
+    for name, r in RTAIL_ROUTES.items():
+        rungs, refutes = route_rungs(name, load_pinned(r["file"], r["sha256"]))
+        a = load_pinned(r["audit_file"], r["audit_sha256"])
+        audit_ok = (a["verdict"] in AUDIT_OK and a["critical"] == 0 and a["major"] == 0
+                    and a["link1_pass_claimed"] is False)
+        out[name] = {"handoff_sha256": r["sha256"], "source_commit": r["source_commit"],
+                     "source_path": r["source_path"], "audit_verdict": a["verdict"],
+                     "audit_verdict_sha256": r["audit_sha256"], "audit_commit": r["audit_commit"],
+                     "audit_scope": r["audit_scope"], "audit_ok": audit_ok,
+                     "certified_rungs": sorted(str(x) for x in rungs), "refutes_28p0033": refutes,
+                     "_rungs": rungs if audit_ok else set()}
+    return out
+
+
+def g1c_import(g2):
+    d = load_pinned(G1C_PIN["file"], G1C_PIN["sha256"])
+    inp = d["inputs"]
+    h0 = Fraction(inp["H0_factors"][0]) * Fraction(inp["H0_factors"][1])
+    consistent = (Fraction(inp["c1"]) == Fraction(g2["c1_star"]) and Fraction(inp["H0_GeV"]) == h0
+                  and float(Fraction(inp["M_GeV"])) == g2["M_eq_me_primary"]["M_GeV"]
+                  and abs(float(h0) / g2["H0_GeV"] - 1) < 1e-15 and d["link1_pass_claimed"] is False)
+    return {"sha256": G1C_PIN["sha256"], "board": G1C_PIN["board"], "H0_GeV": inp["H0_GeV"],
+            "b_tilde_ceilings": {r["scheme"]: r["b_tilde_ceiling"] for r in d["rows"]},
+            "nu_ceilings": {r["scheme"]: r["nu_ceiling"] for r in d["rows"]},
+            "coordinate_factors": dict(G1C_COORD_FACTORS), "consistent_with_G2_inputs": consistent,
+            "scope": d["scope"]}
+
+
 def build_handoff():
     g0 = json.loads((HERE / "g0_results.json").read_text())
     i1 = json.loads((HERE / "g1_ig1_results_L200.json").read_text())
@@ -41,13 +133,14 @@ def build_handoff():
     g2 = json.loads((HERE / "g2_g3_results.json").read_text())
     ladder = ["28.0033", "28.01", "28.1", "29", "30"]
     cinf = {r["c1"]: r for r in ci["results"]}
+    prov = rtail_provenance()
     per_c1 = {}
     for s in ladder:
         rlow = (i1["ladder"][s]["n_certified_positive"] == i1["ladder"][s]["n_spins"]
                 and i2["ladder"][s]["n_certified_positive"] == i2["ladder"][s]["n_spins"])
         linf = bool(cinf[s]["certified"])
         linf_neg = cinf[s]["mid"]["status"] == "NEGATIVE" or cinf[s]["low"]["status"] == "NEGATIVE"
-        rtail_rigorous = False  # finite l > 200 uniform remainder not yet certified
+        rtail_rigorous = all(Fraction(s) in p["_rungs"] for p in prov.values())  # D23: both audited routes
         if linf_neg:
             grade = "FAIL"
         elif rlow and linf and rtail_rigorous:
@@ -81,12 +174,14 @@ def build_handoff():
         "hmrv_delta_0p0033_refuted": per_c1["28.0033"]["G1_grade"] == "FAIL",
         "c1_28p0033_negative_at_b": cinf["28.0033"]["mid"].get("at"),
         "tail_lemma_A_all_ladder": all(r["lemma_holds"] for r in la),
+        "R_tail_provenance": {k: {kk: vv for kk, vv in v.items() if kk != "_rungs"} for k, v in prov.items()},
+        "R_tail_routes_agree_28p0033_refuted": all(v["refutes_28p0033"] for v in prov.values()),
         "G2": {"c1_used": g2_c1, "M_GeV": prim["M_GeV"], "log_M_over_mIR": prim["log_M_over_mIR"],
                "allowed_negativity_units_1_over_M2MP2": prim["allowed_negativity_units_1_over_M2MP2"],
                "g2_SM_lower_units_1_over_M2MP2": prim["g2_SM_lower_units_1_over_M2MP2"],
                "k_star": prim["k_star"], "SM_inside": g2["G2_pass_primary"],
                "reverse_SM_excluded": g2["G2_discriminates_sign"],
-               "grade": g2_grade},
+               "grade": g2_grade, "G1c_import": g1c_import(g2)},
         "G3_beta_SM_GeV-2": g2["G3"]["beta_SM_fermions_plus_W_GeV-2"],
         "G3_beta_SM_interval_GeV-2": g2["G3"]["beta_SM_interval_GeV-2"],
         "G3_beta_SM_interval_HMRV_mostly_plus_GeV-2": g2["G3"]["beta_SM_interval_HMRV_mostly_plus_GeV-2"],

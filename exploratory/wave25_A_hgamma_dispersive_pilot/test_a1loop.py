@@ -9,6 +9,7 @@ import hashlib
 import json
 import math
 import shutil
+import subprocess
 import sys
 from fractions import Fraction as Fr
 from pathlib import Path
@@ -110,8 +111,13 @@ def test_g3_interval_and_per_poly_dump():
 def test_handoff_matches_rebuild():
     assert _load("wave25_handoff.json") == json.loads(json.dumps(reproduce.build_handoff(), allow_nan=False))
     h = _load("wave25_handoff.json")
-    assert h["c1_star"] == "28.01" and h["G1_per_c1"]["28.01"]["G1_grade"] == "CERTIFIED-FINITE"
-    assert h["G2"]["grade"] == "PASS-CONDITIONAL-ON-R_TAIL"
+    assert h["c1_star"] == "28.01"
+    assert {c: h["G1_per_c1"][c]["G1_grade"] for c in LADDER} == {
+        "28.0033": "FAIL", "28.01": "CERTIFIED", "28.1": "CERTIFIED", "29": "CERTIFIED", "30": "CERTIFIED"}
+    assert h["G2"]["grade"] == "PASS" and h["G2"]["c1_used"] == "28.01"
+    assert h["R_tail_routes_agree_28p0033_refuted"] is True
+    assert h["G2"]["G1c_import"]["consistent_with_G2_inputs"] is True
+    assert h["G2"]["G1c_import"]["H0_GeV"] == "1.43692352e-42"
     assert h["hmrv_delta_0p0033_refuted"] is True and h["link1_pass_claimed"] is False
     assert h["remote_spend_usd"] == 0
 
@@ -178,8 +184,11 @@ def test_tamper_input_pin_detected(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("path,value", [
-    (("G2", "grade"), "PASS"),
-    (("G1_per_c1", "28.01", "G1_grade"), "CERTIFIED"),
+    (("G2", "grade"), "PASS-CONDITIONAL-ON-R_TAIL"),
+    (("G1_per_c1", "28.01", "G1_grade"), "CERTIFIED-FINITE"),
+    (("G1_per_c1", "30", "R_tail_finite_l_gt_200_rigorous"), False),
+    (("R_tail_provenance", "vertex_3fcc1d44", "audit_ok"), False),
+    (("G2", "G1c_import", "H0_GeV"), "1.4369e-42"),
     (("G1_per_c1", "28.0033", "G1_grade"), "CERTIFIED-FINITE"),
     (("link1_pass_claimed",), True),
     (("c1_star",), "28.0033"),
@@ -191,6 +200,84 @@ def test_tamper_handoff_detected(path, value):
         node = node[k]
     node[path[-1]] = value
     assert h != json.loads(json.dumps(reproduce.build_handoff(), allow_nan=False))
+
+
+# ---------------------------------------------------------------- R_tail provenance (D23)
+@pytest.mark.parametrize("name", sorted(reproduce.RTAIL_ROUTES))
+def test_rtail_vendored_handoff_equals_source_commit(name):
+    r = reproduce.RTAIL_ROUTES[name]
+    src = subprocess.run(["git", "show", f"{r['source_commit']}:{r['source_path']}"], cwd=HERE,
+                         capture_output=True, check=True).stdout
+    assert hashlib.sha256(src).hexdigest() == r["sha256"] == hashlib.sha256((HERE / r["file"]).read_bytes()).hexdigest()
+
+
+@pytest.mark.parametrize("name", sorted(reproduce.RTAIL_ROUTES))
+def test_rtail_audit_verdict_committed_at_audit_commit(name):
+    r = reproduce.RTAIL_ROUTES[name]
+    rel = (HERE / r["audit_file"]).resolve().relative_to(HERE.parents[1])
+    src = subprocess.run(["git", "show", f"{r['audit_commit']}:{rel.as_posix()}"], cwd=HERE,
+                         capture_output=True, check=True).stdout
+    assert hashlib.sha256(src).hexdigest() == r["audit_sha256"]
+
+
+def test_tamper_rtail_pin_detected(monkeypatch):
+    routes = copy.deepcopy(reproduce.RTAIL_ROUTES)
+    routes["lumen_45fde00c"]["sha256"] = "0" * 64
+    monkeypatch.setattr(reproduce, "RTAIL_ROUTES", routes)
+    with pytest.raises(ValueError, match="pin mismatch"):
+        reproduce.build_handoff()
+
+
+def test_tamper_g1c_pin_detected(monkeypatch):
+    monkeypatch.setattr(reproduce, "G1C_PIN", {**reproduce.G1C_PIN, "sha256": "f" * 64})
+    with pytest.raises(ValueError, match="pin mismatch"):
+        reproduce.build_handoff()
+
+
+def test_mutation_one_route_drops_rung_reverts_to_finite(monkeypatch):
+    orig = reproduce.route_rungs
+
+    def drop(name, d):
+        rungs, ref = orig(name, d)
+        return (rungs - {Fr("28.01")} if name.startswith("vertex") else rungs), ref
+    monkeypatch.setattr(reproduce, "route_rungs", drop)
+    h = reproduce.build_handoff()
+    assert h["G1_per_c1"]["28.01"]["G1_grade"] == "CERTIFIED-FINITE"
+    assert h["G1_per_c1"]["28.1"]["G1_grade"] == "CERTIFIED"
+    assert h["G2"]["grade"] == "PASS-CONDITIONAL-ON-R_TAIL"
+
+
+def test_mutation_audit_major_finding_blocks_promotion(monkeypatch):
+    orig = reproduce.load_pinned
+
+    def bad_audit(rel, h):
+        d = orig(rel, h)
+        return {**d, "major": 1} if rel.endswith("wave25_XA1_lumen_allspin_audit/audit_verdict.json") else d
+    monkeypatch.setattr(reproduce, "load_pinned", bad_audit)
+    h = reproduce.build_handoff()
+    assert h["R_tail_provenance"]["lumen_45fde00c"]["audit_ok"] is False
+    assert all(h["G1_per_c1"][c]["G1_grade"] in ("CERTIFIED-FINITE", "FAIL") for c in LADDER)
+    assert h["G2"]["grade"] == "PASS-CONDITIONAL-ON-R_TAIL"
+
+
+def test_mutation_refuted_rung_stays_fail_even_if_route_claims_it(monkeypatch):
+    orig = reproduce.route_rungs
+    monkeypatch.setattr(reproduce, "route_rungs", lambda n, d: (orig(n, d)[0] | {Fr("28.0033")}, orig(n, d)[1]))
+    h = reproduce.build_handoff()
+    assert h["G1_per_c1"]["28.0033"]["G1_grade"] == "FAIL" and h["c1_star"] == "28.01"
+
+
+def test_mutation_g1c_h0_mismatch_flagged(monkeypatch):
+    orig = reproduce.load_pinned
+
+    def bad(rel, h):
+        d = orig(rel, h)
+        if rel == reproduce.G1C_PIN["file"]:
+            d = copy.deepcopy(d)
+            d["inputs"]["H0_GeV"] = "1.4369e-42"
+        return d
+    monkeypatch.setattr(reproduce, "load_pinned", bad)
+    assert reproduce.build_handoff()["G2"]["G1c_import"]["consistent_with_G2_inputs"] is False
 
 
 def test_handoff_input_shas_match_pins():

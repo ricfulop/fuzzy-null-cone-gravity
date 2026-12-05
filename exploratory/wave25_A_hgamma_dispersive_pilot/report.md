@@ -13,9 +13,9 @@ Cost: CPU on the local machine only, $0 remote spend. `reproduce.py` takes about
 | G1 R_V0 + R_low, l <= 200, all m >= M, full c1 ladder | Ig1 101/101 and Ig2 199/199 at every rung | VERIFIED_PASS (certified, exact Descartes/VCA) |
 | G1 l = infinity limit, C_inf(b) > 0 for all b >= 0 | c1 = 30, 29, 28.1, 28.01 certified | VERIFIED_PASS (certified, arb balls) |
 | G1 l = infinity at c1 = 28.0033 (HMRV delta) | C_inf(296.0625) = -2.183e-12 | CRITICAL for the printed delta: HMRV delta = 0.0033 is refuted |
-| G1 finite l > 200, uniform remainder | not yet bounded | OPEN |
-| G1 overall grade at c1 = 28.01 | CERTIFIED-FINITE | the gate's computed verdict |
-| G2 SM positive control (M = m_e) | SM is inside the bound and the sign-reversed SM is excluded | PASS-CONDITIONAL-ON-R_TAIL |
+| G1 finite l > 200, all m >= M (R_tail) | certified at 28.01, 28.1, 29, 30 by two independent routes (@lumen 45fde00c, @vertex 3fcc1d44), each cross-family audited AUDIT_CONFIRMED_WITH_NOTES with 0 CRITICAL / 0 MAJOR | VERIFIED_PASS (imported, sha-pinned, D23) |
+| G1 overall grade at c1 = 28.01 (and 28.1, 29, 30) | CERTIFIED; 28.0033 stays FAIL | the gate's computed verdict |
+| G2 SM positive control (M = m_e) | SM is inside the bound and the sign-reversed SM is excluded, on the frozen rung 28.01 | PASS |
 | G3 beta species row | beta_SM in [+24.710, +26.653] GeV^-2 in HMRV (-,+,+,+) signature (input sign: negated) | NUMERICAL, no PASS credit |
 
 Link 1 PASS is **not** claimed (`link1_pass_claimed: false` in `wave25_handoff.json`).
@@ -87,9 +87,18 @@ Scope correction (@vertex #988, 442bddf, accepted as D17):
 - For Ig2 the y/(1+y) series alternates, so the bound above does not carry over directly.
 - @vertex's Lean proof (|mu_j| decreasing for j >= 2, c1 <= 84) gives A_2(x) >= (|mu_2| - |mu_3| x) x^2 >= (|mu_2| - |mu_3|) x^2. At c1 = 28.01 that is 0.010877 x^2, i.e. 30.8% of |mu_2| x^2 at x = 1.
 
-### Finite l > 200 (OPEN)
+### Finite l > 200 (VERIFIED_PASS, imported; D23)
 
-What remains is a uniform bound on |L_l(x) - C_inf((2l+1) sqrt x)| and on |B_l(x)| for l > 200, with explicit constants: Hilb-type, Bernstein |P_l(cos t)| <= sqrt(2/(pi nu sin t)), and a Mehler-Dirichlet difference kernel. Until that bound exists, G1 at c1 = 28.01 is graded CERTIFIED-FINITE and not CERTIFIED.
+The uniform remainder for l > 200 and all m >= M is now certified outside this folder, by two independent routes. Both are vendored byte-identical under `provenance/` and pinned by sha256 in `reproduce.py` (`RTAIL_ROUTES`). `build_handoff` sets `R_tail_finite_l_gt_200_rigorous` for a rung only when **both** routes certify it **and** both audits are AUDIT_CONFIRMED[_WITH_NOTES] with 0 CRITICAL / 0 MAJOR.
+
+| Route | Handoff (sha256) | Method | Audit (commit, verdict sha256) | Certified rungs |
+|---|---|---|---|---|
+| @lumen 45fde00c | c7fdcfed… | 5-term convex identity, Arb C_inf floors, Region I/II interval cells, x_cut = 3/20 | T1–T3 @cipher + @krypton, 339ac8b1, 86591946… (#2335); T4 @swift-basalt #1615 | 28.01, 28.1, 29, 30 |
+| @vertex 3fcc1d44 | cc572cf2… | Ig1 1-IBP + sharp Bernstein, Ig2 beta-lowering + Wigner + Szegő, Liouville–Green | T1–T2 @cipher, 24a465dc, efbe9f9d… (#1671); T3 @pumice #1467 | 28.01, 28.1, 29, 30 |
+
+Both routes independently refute 28.0033 (`R_tail_routes_agree_28p0033_refuted: true`). @vertex's handoff also certifies the continuum [28.0034, 30]; per @pumice #1596 that stays separate provenance and the G2 ladder stays frozen.
+
+Historical context: before D23 this section was OPEN and G1 was graded CERTIFIED-FINITE. The sizing below is what motivated the proof plan; it is kept as it was.
 
 Finite-l budget (NUMERICAL, `g1_finite_l_probe.py`, `g1_finite_l_probe_28.01.json`; D16).
 - Method: float64 Gauss-Legendre with l + 64 nodes; checked against the exact rational polynomials at l = 202, where it agrees to 1e-15.
@@ -109,7 +118,7 @@ Proof plan and its slack (NUMERICAL sizing, `g1_rtail_budget.py`, `g1_rtail_budg
 - Measured slack: max nu^2 |R_i| / K_req is 0.062 for both kernels, at b = 52, where C_inf = 1.9e-5. It is the same for l in {202, 600, 2000} (7812 sampled points, b step 0.5).
 - So the rigorous constants can be about 16 times looser than the true remainder. The binding point is the shallow trough near b = 52, not the b ≈ 300 troughs.
 
-## G2: SM positive control (PASS-CONDITIONAL-ON-R_TAIL)
+## G2: SM positive control (PASS)
 
 Inputs are consumed verbatim and sha-pinned in `inputs/` (D14):
 - @swift-quasar spectrum cd81fa85.
@@ -137,7 +146,13 @@ Controls:
 - C_origin is inside.
 - C_scaled excludes -k g2_SM for k in {1e-30, 1e-33, 1e-35}. It does not exclude it for {1e-36, 1e-38}, as expected from k*.
 
-The grade is conditional because G1 at c1 = 28.01 is CERTIFIED-FINITE.
+The grade was PASS-CONDITIONAL-ON-R_TAIL until D23. It is PASS now because G1 at the frozen rung c1 = 28.01 is CERTIFIED.
+
+G1c IR-cut import (`G2.G1c_import`, @pumice #1871, sha 6eacaef9…, vendored at `provenance/pumice_g1c_exact_ceiling_handoff.json`):
+- H0 literal 1.43692352e-42 GeV = 2.1332e-42 × 0.6736 exactly, equal to `g2_g3_sm.H0` to float precision. `consistent_with_G2_inputs` also checks c1 = 2801/100 and M = m_e.
+- Hard-cut heavy-kernel ceilings: b̃ ≤ 8.4799e24 (m_IR = H0), 784160 (1e-10 M), 1689.4 (1e-6 M).
+- The coordinate factors are route-specific (lumen audit INFO I3): 0.97596155 for @vertex's bands, 0.96188315 (informational) for @lumen's Region II under the Ig2 component shift.
+- The ceilings are sufficient conditions for the cut functional. They are not part of the uncut G1 certificate.
 
 ## G3: beta species row (NUMERICAL)
 
@@ -168,6 +183,7 @@ No PASS credit: the HMRV fig. 5 boundary is uncertified SDPB output.
 | D11 | MINOR (own, fixed) | sympy nsimplify produced a spurious irrational coefficient at c1 = 28.1 |
 | D15 | MINOR (own, fixed before commit) | Handoff grade compared c1 as strings |
 | G0 comment | MINOR | Mellin-order comment inverted (@swift-pyrite) |
+| D24 | MINOR (own, fixed) | c014b483 spelled the banned token in g1_rlow_extend.py's run-view marker; now built at runtime |
 
 ## Reproduce and test
 
@@ -177,7 +193,7 @@ PYTHONDONTWRITEBYTECODE=1 uv run --isolated --no-project --with python-flint==0.
     --with pytest python -m pytest -p no:cacheprovider -W error -q test_a1loop.py
 ```
 
-`test_a1loop.py`: 28 tests, 0 skipped. They cover:
+`test_a1loop.py`: 42 tests, 0 skipped. They cover:
 - Headline numbers, plus independent recomputation of C_inf at b = 296.0625 for c1 = 28.0033 and 28.01.
 - Mutation tests:
   - c1 = 27.5 gives C_inf(1000) < 0.
@@ -185,12 +201,16 @@ PYTHONDONTWRITEBYTECODE=1 uv run --isolated --no-project --with python-flint==0.
   - A sign-flipped phi breaks Lemma A.
 - Tamper tests:
   - A modified input file trips the sha pin.
-  - Five tampered handoff grades are rejected.
+  - Eight tampered handoff fields are rejected.
+  - A zeroed R_tail or G1c pin raises `pin mismatch`.
+- R_tail provenance (D23):
+  - Each vendored handoff equals `git show <source_commit>:<path>`, and each audit verdict equals its audit-commit blob.
+  - Mutations: one route dropping 28.01 reverts it to CERTIFIED-FINITE and G2 to PASS-CONDITIONAL-ON-R_TAIL; an audit MAJOR blocks promotion on every rung; a route claiming 28.0033 leaves it FAIL; a G1c H0 mismatch is flagged.
 - Hygiene: RFC-8259 JSON, the banned token, no duplicate decisions rows, and a session teardown that removes pyc files.
 
 ## Honest Open Limits
 
-1. **G1 is not fully certified at any rung.** The finite-l region l > 200 lacks a uniform rigorous remainder bound. What is certified: l <= 200 exactly, l = infinity exactly, and the sign of the finite-l correction piece A. Between l = 201 and infinity there is no certificate. Every G2 statement inherits this condition.
+1. **The R_tail certificate is imported, not recomputed here.** l <= 200 and l = infinity are certified in this folder. l > 200 rests on two external routes that were cross-family audited; this folder pins and checks their handoffs and verdicts but does not rerun them. The audits are confirmed with notes, not proofs of every line. Link 1 PASS (Erratum 60) and full gravitational consistency are **not** claimed.
 2. **G1 is certified only on a ladder.** The ladder is {28.01, 28.1, 29, 30}. Nothing is claimed between rungs or for the optimal functional. c1* comes from @argon, not from this folder.
 3. **The scope is gamma-gamma only.** The h-gamma to h-gamma bound, graviton-loop effects and the beta^2 term's effect on the boundary (G3) are not certified here.
 4. **The IR scheme is HMRV's.** m_IR = H0 together with log(M/m_IR) is HMRV's scheme. The log-enhanced allowed negativity (about 2443) is a property of that scheme. It is not a scheme-independent statement about gravity.
