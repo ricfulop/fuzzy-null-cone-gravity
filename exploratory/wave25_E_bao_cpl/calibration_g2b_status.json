@@ -1,0 +1,158 @@
+{
+  "checks": {
+    "all": true,
+    "chi2_min_is_finite_and_non_negative": true,
+    "cov_is_twice_inverse_hessian": true,
+    "hessian_steps_are_the_frozen_steps": true,
+    "hessian_symmetric_positive_definite": true,
+    "map_h0_within_tolerance": true,
+    "map_inside_nuisance_box": true,
+    "map_omega_m_within_tolerance": true,
+    "newton_step_is_minus_hinv_gradient": true,
+    "newton_step_small": true,
+    "sigma_stable_at_double_step": true,
+    "sigmas_match_cov_diagonal": true,
+    "simplex_steps_are_the_frozen_steps": true,
+    "starts_are_the_frozen_starts": true,
+    "starts_chi2_agree_with_map": true,
+    "starts_converged_and_agree": true
+  },
+  "fit": {
+    "chi2_min": 10.283602589568943,
+    "cov": [
+      [
+        7.422807999820134e-05,
+        6.430981379220044e-08,
+        2.078561209921976e-09
+      ],
+      [
+        6.430981379220044e-08,
+        2.933126451943503e-05,
+        2.2592230218836937e-06
+      ],
+      [
+        2.078561209921976e-09,
+        2.2592230218836937e-06,
+        3.024991392254083e-07
+      ]
+    ],
+    "gradient": [
+      5.9639404526024e-06,
+      1.6758239240743933e-05,
+      -0.00023008883687225534
+    ],
+    "h_map": 0.6849755041024649,
+    "hessian": [
+      [
+        26944.055839805966,
+        -105.51233220468247,
+        602.8811228020458
+      ],
+      [
+        -105.51233220468247,
+        160537.29817500082,
+        -1198976.4384878753
+      ],
+      [
+        602.8811228020458,
+        -1198976.4384878753,
+        15566172.953285217
+      ]
+    ],
+    "newton_step": [
+      -2.2164565726708933e-10,
+      1.3949054695014976e-11,
+      1.586433939251308e-11
+    ],
+    "omega_b_map": 0.02218004180745517,
+    "omega_m_map": 0.2971466889871389,
+    "sigma_at_double_step": [
+      0.008615572067035141,
+      0.005415834710732333,
+      0.0005499992228692377
+    ],
+    "sigma_h": 0.005415834609682521,
+    "sigma_omega_b": 0.0005499992174770872,
+    "sigma_omega_m": 0.008615571948408379,
+    "simplex_steps": [
+      0.02,
+      0.02,
+      0.0005
+    ],
+    "starts": [
+      {
+        "chi2": 10.283602589569005,
+        "start": [
+          0.2,
+          0.62,
+          0.0215
+        ],
+        "success": true,
+        "x": [
+          0.2971466883034519,
+          0.684975503609305,
+          0.02218004184227356
+        ]
+      },
+      {
+        "chi2": 10.283602589568943,
+        "start": [
+          0.3,
+          0.68,
+          0.0222
+        ],
+        "success": true,
+        "x": [
+          0.2971466889871389,
+          0.6849755041024649,
+          0.02218004180745517
+        ]
+      },
+      {
+        "chi2": 10.283602589568975,
+        "start": [
+          0.4,
+          0.74,
+          0.023
+        ],
+        "success": true,
+        "x": [
+          0.29714668726148075,
+          0.6849755035640912,
+          0.022180041768663908
+        ]
+      },
+      {
+        "chi2": 10.283602589568961,
+        "start": [
+          0.25,
+          0.66,
+          0.0218
+        ],
+        "success": true,
+        "x": [
+          0.2971466885130205,
+          0.6849755032436673,
+          0.022180041767177187
+        ]
+      }
+    ],
+    "steps": [
+      1e-05,
+      1e-05,
+      1e-06
+    ]
+  },
+  "grade": "PASS",
+  "inputs": {
+    "bao_model.py": "495042f5b81c184ebd0fbffca67a1103a74a2e805dd29bc9e5042ec964c3aadb",
+    "calibrate_g2b.py": "a38f9f879fa6d6c5464960c0959d1bce16ccccfbecb47ff5f9195247e61bcf0d",
+    "data/desi_gaussian_bao_ALL_GCcomb_cov.txt": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+    "data/desi_gaussian_bao_ALL_GCcomb_mean.txt": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+    "design_gate.json": "d5c446ea997c463ff485f0fb176899afcff28bee5ca329d77d610162fb04e331"
+  },
+  "lane": "E-BAO",
+  "model": "flat LCDM with the BBN prior: (Omega_m, h, omega_b) free, h r_d = h rd_fit(omega_b, Omega_m h^2 - omega_nu, N_eff) at bracket factor 1.00, Omega_r at the sampled h (A07), BBN term on omega_b, DESI DR2 13-point Gaussian mean and covariance",
+  "schema": "wave25-E-bao-cpl/calibration-g2b/v1",
+  "stage": "G2b"
+}

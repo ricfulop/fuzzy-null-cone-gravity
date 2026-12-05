@@ -54,6 +54,8 @@ TOP_LEVEL_FILES = {
     "bao_model.py",
     "calibrate_g2.py",
     "calibration_status.json",
+    "calibrate_g2b.py",
+    "calibration_g2b_status.json",
 }
 DATA_FILES = {"desi_gaussian_bao_ALL_GCcomb_mean.txt", "desi_gaussian_bao_ALL_GCcomb_cov.txt"}
 
@@ -694,3 +696,348 @@ def test_g2b_preconditions_are_frozen_inside_the_nuisance_box():
     assert len(pre["hessian_steps"]) == 3 and all(step > 0.0 for step in pre["hessian_steps"])
     assert pre["starts_chi2_agreement_abs"] > 0.0
     assert spec["tolerance_sigma"] == 0.5
+
+
+G2B_MAP = (0.2977, 0.6851, 0.02218)
+G2B_SDS = (0.0086, 0.0058, 0.00055)
+EXPECTED_G2B_CHECKS = {
+    "map_omega_m_within_tolerance",
+    "map_h0_within_tolerance",
+    "starts_converged_and_agree",
+    "starts_chi2_agree_with_map",
+    "newton_step_small",
+    "newton_step_is_minus_hinv_gradient",
+    "sigma_stable_at_double_step",
+    "hessian_symmetric_positive_definite",
+    "starts_are_the_frozen_starts",
+    "hessian_steps_are_the_frozen_steps",
+    "simplex_steps_are_the_frozen_steps",
+    "map_inside_nuisance_box",
+    "chi2_min_is_finite_and_non_negative",
+    "sigmas_match_cov_diagonal",
+    "cov_is_twice_inverse_hessian",
+    "all",
+}
+
+
+def _stored_g2b_fit():
+    """A deep copy of the stored G2b fit, so that a test can alter one field without touching the record."""
+    return copy.deepcopy(gate.load_json_strict(gate.CALIBRATION_G2B_PATH)["fit"])
+
+
+def _g2b_starts(mapped):
+    pre = _design()["calibration_targets"]["G2b"]["numerical_preconditions"]
+    return [{"start": list(s), "x": list(mapped), "chi2": 0.0, "success": True} for s in pre["nelder_mead_starts"]]
+
+
+def _g2b_fit(mapped=G2B_MAP, sds=G2B_SDS, hess=None, starts=None, newton=None, double=None, chi2_min=0.0):
+    """A G2b fit dict whose record guards hold by construction: Cov = 2 H^-1 with H = diag(2 / sd^2) unless hess is
+    given, and the gradient is -H times the Newton step, so the stored Newton step is exactly -H^-1 times the gradient."""
+    pre = _design()["calibration_targets"]["G2b"]["numerical_preconditions"]
+    sd = np.array(sds, dtype=float)
+    h_mat = np.diag(2.0 / sd**2) if hess is None else np.array(hess, dtype=float)
+    step = np.zeros(3) if newton is None else np.array(newton, dtype=float)
+    grad = -h_mat @ step
+    cov = 2.0 * np.linalg.inv(h_mat)
+    cov = 0.5 * (cov + cov.T)
+    return {
+        "omega_m_map": float(mapped[0]),
+        "h_map": float(mapped[1]),
+        "omega_b_map": float(mapped[2]),
+        "chi2_min": float(chi2_min),
+        "sigma_omega_m": float(sds[0]),
+        "sigma_h": float(sds[1]),
+        "sigma_omega_b": float(sds[2]),
+        "cov": cov.tolist(),
+        "hessian": h_mat.tolist(),
+        "gradient": grad.tolist(),
+        "newton_step": step.tolist(),
+        "starts": _g2b_starts(mapped) if starts is None else starts,
+        "steps": list(pre["hessian_steps"]),
+        "simplex_steps": list(pre["nelder_mead_simplex_steps"]),
+        "sigma_at_double_step": [float(v) for v in (sds if double is None else double)],
+    }
+
+
+def test_g2b_judge_applies_the_frozen_rules_at_their_edges():
+    d = _design()
+    spec = d["calibration_targets"]["G2b"]
+    (om_t, om_sd), (h0_t, h0_sd) = spec["targets"]["Omega_m"], spec["targets"]["H0"]
+    sds = (om_sd, h0_sd / 100.0, G2B_SDS[2])
+    judge = gate.judge_g2b
+    centre = (om_t, h0_t / 100.0, G2B_MAP[2])
+    assert judge(_g2b_fit(centre, sds), d) == "PASS"
+    # map rule: MAP within 0.5 target sigma of Omega_m and of H0 = 100 h
+    assert judge(_g2b_fit((om_t + 0.49 * om_sd, (h0_t - 0.49 * h0_sd) / 100.0, G2B_MAP[2]), sds), d) == "PASS"
+    assert judge(_g2b_fit((om_t + 0.51 * om_sd, h0_t / 100.0, G2B_MAP[2]), sds), d) == "FAIL"
+    assert judge(_g2b_fit((om_t, (h0_t + 0.51 * h0_sd) / 100.0, G2B_MAP[2]), sds), d) == "FAIL"
+    # A07 (i): every start converged and within 0.001 fitted sigma of the MAP
+    near = _g2b_starts(centre)
+    near[0]["x"][2] += 0.0009 * sds[2]
+    assert judge(_g2b_fit(centre, sds, starts=near), d) == "PASS"
+    far = _g2b_starts(centre)
+    far[0]["x"][2] += 0.0011 * sds[2]
+    assert judge(_g2b_fit(centre, sds, starts=far), d) == "FAIL"
+    off = _g2b_starts(centre)
+    off[0]["x"][0] += 0.5 * sds[0]
+    assert judge(_g2b_fit(centre, sds, starts=off), d) == "FAIL"
+    unconverged = _g2b_starts(centre)
+    unconverged[0]["success"] = False
+    assert judge(_g2b_fit(centre, sds, starts=unconverged), d) == "FAIL"
+    # A07 (v): every start's chi2 within 1e-6 of the MAP chi2
+    chi = _g2b_starts(centre)
+    chi[1]["chi2"] = 5e-7
+    assert judge(_g2b_fit(centre, sds, starts=chi), d) == "PASS"
+    chi[1]["chi2"] = 2e-6
+    assert judge(_g2b_fit(centre, sds, starts=chi), d) == "FAIL"
+    # A07 (ii): Newton step below 0.001 fitted sigma in each parameter
+    assert judge(_g2b_fit(centre, sds, newton=(0.0009 * sds[0], 0.0, 0.0)), d) == "PASS"
+    assert judge(_g2b_fit(centre, sds, newton=(0.0011 * sds[0], 0.0, 0.0)), d) == "FAIL"
+    # A07 (iii): sigmas at doubled Hessian steps agree to 1e-4 relative
+    assert judge(_g2b_fit(centre, sds, double=(sds[0] * 1.00009, sds[1], sds[2])), d) == "PASS"
+    assert judge(_g2b_fit(centre, sds, double=(sds[0] * 1.0002, sds[1], sds[2])), d) == "FAIL"
+    assert judge(_g2b_fit(centre, sds, chi2_min=float("nan")), d) == "FAIL"
+
+
+def test_an_indefinite_g2b_hessian_is_refused_by_the_positive_definite_rules():
+    d = _design()
+    hess = [[2.0, 3.0, 0.0], [3.0, 2.0, 0.0], [0.0, 0.0, 1.0]]
+    fit = _g2b_fit(G2B_MAP, G2B_SDS, hess=hess)
+    checks = gate.g2b_checks(fit, d)
+    assert checks["hessian_symmetric_positive_definite"] is False
+    assert checks["cov_is_twice_inverse_hessian"] is False
+    assert gate.judge_g2b(fit, d) == "FAIL"
+
+
+def test_g2b_judge_on_the_stored_record_is_the_full_named_check_set():
+    checks = gate.g2b_checks(_stored_g2b_fit(), _design())
+    assert set(checks) == EXPECTED_G2B_CHECKS
+    assert all(value is True for value in checks.values())
+
+
+def test_g2b_record_is_strict_current_and_self_consistent():
+    d = _design()
+    record = gate.load_json_strict(gate.CALIBRATION_G2B_PATH)
+    assert record["schema"] == gate.CALIBRATION_G2B_SCHEMA and record["stage"] == "G2b"
+    assert record["inputs"] == {name: gate.sha256_of(HERE / name) for name in gate.G2B_INPUTS}
+    assert record["checks"] == gate.g2b_checks(record["fit"], d)
+    assert record["grade"] == gate.judge_g2b(record["fit"], d)
+    assert gate.grade_g2b(d)[0] == record["grade"]
+
+
+def test_g2b_is_wired_into_the_grade_map():
+    d = _design()
+    grades, evidence = gate.compute_grades(d)
+    assert grades["G2b"] == gate.grade_g2b(d)[0]
+    assert evidence["G2b"]["checks"] == gate.g2b_checks(_stored_g2b_fit(), d)
+
+
+def test_g2b_fit_reproduces_the_stored_record_to_1e6():
+    import calibrate_g2b
+
+    d = _design()
+    stored = gate.load_json_strict(gate.CALIBRATION_G2B_PATH)
+    fresh = calibrate_g2b.build_record(d)
+    for key in ("omega_m_map", "h_map", "omega_b_map", "sigma_omega_m", "sigma_h", "sigma_omega_b", "chi2_min"):
+        assert abs(fresh["fit"][key] - stored["fit"][key]) < 1e-6 * max(1.0, abs(stored["fit"][key])), key
+    assert fresh["checks"] == stored["checks"]
+    assert fresh["grade"] == stored["grade"]
+    assert fresh["inputs"] == stored["inputs"]
+
+
+def test_stale_g2b_record_is_pending_not_graded(tmp_path, monkeypatch):
+    d = _design()
+    record = gate.load_json_strict(gate.CALIBRATION_G2B_PATH)
+    record["inputs"]["bao_model.py"] = "0" * 64
+    target = tmp_path / "calibration_g2b_status.json"
+    gate.dump_json_strict(record, target)
+    monkeypatch.setattr(gate, "CALIBRATION_G2B_PATH", target)
+    grade, evidence = gate.grade_g2b(d)
+    assert grade == "PENDING" and "bao_model.py" in evidence["reason"]
+    assert gate.compute_grades(d)[0]["G2b"] == "PENDING"
+
+
+def test_missing_g2b_record_is_pending(tmp_path, monkeypatch):
+    monkeypatch.setattr(gate, "CALIBRATION_G2B_PATH", tmp_path / "absent.json")
+    assert gate.grade_g2b(_design())[0] == "PENDING"
+
+
+def test_g2b_record_that_disagrees_with_its_numbers_is_refused(tmp_path, monkeypatch):
+    record = gate.load_json_strict(gate.CALIBRATION_G2B_PATH)
+    record["grade"] = "FAIL" if record["grade"] == "PASS" else "PASS"
+    target = tmp_path / "calibration_g2b_status.json"
+    gate.dump_json_strict(record, target)
+    monkeypatch.setattr(gate, "CALIBRATION_G2B_PATH", target)
+    with pytest.raises(ValueError):
+        gate.grade_g2b(_design())
+
+
+def test_a_truncated_g2b_record_is_refused_when_its_stored_checks_are_kept(tmp_path, monkeypatch):
+    record = gate.load_json_strict(gate.CALIBRATION_G2B_PATH)
+    record["fit"]["starts"] = record["fit"]["starts"][:1]
+    target = tmp_path / "calibration_g2b_status.json"
+    gate.dump_json_strict(record, target)
+    monkeypatch.setattr(gate, "CALIBRATION_G2B_PATH", target)
+    with pytest.raises(ValueError):
+        gate.grade_g2b(_design())
+
+
+def test_a_tampered_g2b_fit_cannot_grade_pass_even_with_matching_stored_checks(tmp_path, monkeypatch):
+    d = _design()
+    record = gate.load_json_strict(gate.CALIBRATION_G2B_PATH)
+    record["fit"]["starts"] = record["fit"]["starts"][:1]
+    record["checks"] = gate.g2b_checks(record["fit"], d)
+    record["grade"] = gate.judge_g2b(record["fit"], d)
+    target = tmp_path / "calibration_g2b_status.json"
+    gate.dump_json_strict(record, target)
+    monkeypatch.setattr(gate, "CALIBRATION_G2B_PATH", target)
+    grade, evidence = gate.grade_g2b(d)
+    assert grade == "FAIL"
+    assert evidence["checks"]["starts_are_the_frozen_starts"] is False
+
+
+def _g2b_first_start_moved(fit):
+    fit["starts"][0]["start"] = [0.21, 0.62, 0.0215]
+
+
+def _g2b_starts_cut_to_one(fit):
+    fit["starts"] = fit["starts"][:1]
+
+
+def _g2b_first_chi2_off(fit):
+    fit["starts"][0]["chi2"] += 1e-3
+
+
+def _g2b_first_x_displaced(fit):
+    fit["starts"][0]["x"][0] += 0.5 * fit["sigma_omega_m"]
+
+
+def _g2b_first_no_success(fit):
+    fit["starts"][0]["success"] = False
+
+
+def _g2b_first_success_as_int(fit):
+    fit["starts"][0]["success"] = 1
+
+
+def _g2b_gradient_off(fit):
+    fit["gradient"][0] += 1e-3
+
+
+def _g2b_newton_large(fit):
+    fit["newton_step"][0] = 0.01 * fit["sigma_omega_m"]
+
+
+def _g2b_double_step_off(fit):
+    fit["sigma_at_double_step"][0] *= 1.001
+
+
+def _g2b_sigma_omega_m_halved(fit):
+    fit["sigma_omega_m"] *= 0.5
+
+
+def _g2b_hessian_doubled(fit):
+    fit["hessian"] = [[2.0 * value for value in row] for row in fit["hessian"]]
+
+
+def _g2b_cov_off_diagonal(fit):
+    fit["cov"][0][1] += 1e-6
+
+
+def _g2b_chi2_negative(fit):
+    fit["chi2_min"] = -999.0
+
+
+# Each mutation of the stored G2b fit fails exactly the named check(s), and nothing else.
+G2B_MUTATIONS = [
+    ("first start moved off the frozen start", _g2b_first_start_moved, {"starts_are_the_frozen_starts"}),
+    ("start list cut to one run", _g2b_starts_cut_to_one, {"starts_are_the_frozen_starts"}),
+    ("Hessian steps [99, 99, 99]", _setter(("steps",), [99.0, 99.0, 99.0]), {"hessian_steps_are_the_frozen_steps"}),
+    (
+        "simplex steps [0.02, 0.02, 0.001]",
+        _setter(("simplex_steps",), [0.02, 0.02, 0.001]),
+        {"simplex_steps_are_the_frozen_steps"},
+    ),
+    ("first run chi2 off by 1e-3", _g2b_first_chi2_off, {"starts_chi2_agree_with_map"}),
+    (
+        "chi2_min -999",
+        _g2b_chi2_negative,
+        {"chi2_min_is_finite_and_non_negative", "starts_chi2_agree_with_map"},
+    ),
+    ("first run x displaced by half a sigma", _g2b_first_x_displaced, {"starts_converged_and_agree"}),
+    ("first run reports no success", _g2b_first_no_success, {"starts_converged_and_agree"}),
+    ("first run success as integer 1", _g2b_first_success_as_int, {"starts_converged_and_agree"}),
+    ("gradient[0] off by 1e-3", _g2b_gradient_off, {"newton_step_is_minus_hinv_gradient"}),
+    (
+        "Newton step 0.01 sigma in Omega_m",
+        _g2b_newton_large,
+        {"newton_step_small", "newton_step_is_minus_hinv_gradient"},
+    ),
+    ("double-step sigma of Omega_m off by 0.1 percent", _g2b_double_step_off, {"sigma_stable_at_double_step"}),
+    (
+        "sigma_omega_m halved alone",
+        _g2b_sigma_omega_m_halved,
+        {"sigmas_match_cov_diagonal", "sigma_stable_at_double_step"},
+    ),
+    (
+        "Hessian doubled",
+        _g2b_hessian_doubled,
+        {"cov_is_twice_inverse_hessian", "newton_step_is_minus_hinv_gradient"},
+    ),
+    ("Cov off-diagonal moved alone", _g2b_cov_off_diagonal, {"cov_is_twice_inverse_hessian"}),
+]
+
+
+@pytest.mark.parametrize("label, mutate, expected", G2B_MUTATIONS, ids=[m[0] for m in G2B_MUTATIONS])
+def test_each_g2b_record_mutation_is_caught_by_its_named_check(label, mutate, expected):
+    d = _design()
+    fit = _stored_g2b_fit()
+    mutate(fit)
+    checks = gate.g2b_checks(fit, d)
+    failing = {name for name, ok in checks.items() if name != "all" and ok is not True}
+    assert failing == expected, label
+    assert checks["all"] is False
+    assert gate.judge_g2b(fit, d) == "FAIL"
+
+
+G2B_BOOL_PATHS = [
+    ("omega_m_map", ("omega_m_map",)),
+    ("h_map", ("h_map",)),
+    ("omega_b_map", ("omega_b_map",)),
+    ("sigma_h", ("sigma_h",)),
+    ("chi2_min", ("chi2_min",)),
+    ("gradient", ("gradient", 0)),
+    ("newton_step", ("newton_step", 1)),
+    ("sigma_at_double_step", ("sigma_at_double_step", 0)),
+    ("steps", ("steps", 0)),
+    ("simplex_steps", ("simplex_steps", 0)),
+    ("cov", ("cov", 0, 1)),
+    ("hessian", ("hessian", 1, 1)),
+    ("start coordinate", ("starts", 0, "start", 1)),
+    ("run x", ("starts", 2, "x", 0)),
+    ("run chi2", ("starts", 0, "chi2")),
+]
+
+
+@pytest.mark.parametrize("path", [p for _, p in G2B_BOOL_PATHS], ids=[i for i, _ in G2B_BOOL_PATHS])
+def test_a_bool_where_a_g2b_number_belongs_is_refused_as_malformed(path):
+    fit = _stored_g2b_fit()
+    _set_path(fit, path, True)
+    with pytest.raises(ValueError):
+        gate.g2b_checks(fit, _design())
+
+
+NON_FINITE_G2B = [
+    (("chi2_min",), float("nan")),
+    (("sigma_h",), float("nan")),
+    (("cov", 0, 0), float("inf")),
+    (("hessian", 1, 1), float("nan")),
+    (("gradient", 0), float("inf")),
+]
+
+
+@pytest.mark.parametrize("path, value", NON_FINITE_G2B)
+def test_a_non_finite_g2b_record_value_fails_closed(path, value):
+    fit = _stored_g2b_fit()
+    _set_path(fit, path, value)
+    assert gate.judge_g2b(fit, _design()) == "FAIL"

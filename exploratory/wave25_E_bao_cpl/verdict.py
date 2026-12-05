@@ -2,7 +2,8 @@
 
 Lane E-BAO, wave 25. Running this file rewrites gate_status.json. It evaluates
 G0 (data pins) and G1 (Planck sound-horizon anchor) are evaluated here. G2a is graded
-from calibration_status.json, written by calibrate_g2.py. G2b-c (calibration fits),
+from calibration_status.json, written by calibrate_g2.py, and G2b from
+calibration_g2b_status.json, written by calibrate_g2b.py. G2c (calibration fit),
 G3 (r_d bracket) and G4 (grid closure) stay PENDING until the model and the
 (w0, wa) map exist. The verdict map is driven by grades; test_gate.py checks
 its reachability and its single-grade flips.
@@ -48,6 +49,15 @@ G2A_INPUTS = (
     "data/desi_gaussian_bao_ALL_GCcomb_cov.txt",
     "bao_model.py",
     "calibrate_g2.py",
+)
+CALIBRATION_G2B_PATH = HERE / "calibration_g2b_status.json"
+CALIBRATION_G2B_SCHEMA = "wave25-E-bao-cpl/calibration-g2b/v1"
+G2B_INPUTS = (
+    "design_gate.json",
+    "data/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+    "data/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+    "bao_model.py",
+    "calibrate_g2b.py",
 )
 PENDING_REASON = {
     "G2a": "LCDM BAO-only calibration fit not yet run",
@@ -365,20 +375,199 @@ def grade_g2a(design):
     }
 
 
+def _vector_n(value, n, name):
+    if not isinstance(value, (list, tuple)) or len(value) != n:
+        raise ValueError(name + " must be a list of " + str(n) + " real numbers")
+    return tuple(_real(item, name) for item in value)
+
+
+def _matrix_n(value, n, name):
+    if not isinstance(value, (list, tuple)) or len(value) != n:
+        raise ValueError(name + " must be a " + str(n) + " x " + str(n) + " list")
+    return tuple(_vector_n(row, n, name) for row in value)
+
+
+def _all_finite(*values):
+    return all(bool(np.all(np.isfinite(np.asarray(value, dtype=float)))) for value in values)
+
+
+def _hessian_is_symmetric_positive_definite(hess):
+    """A07 check (iv): the stored Hessian of chi2 is symmetric, and all its eigenvalues are positive."""
+    if not _all_finite(hess):
+        return False
+    mat = np.asarray(hess, dtype=float)
+    if not np.allclose(mat, mat.T, rtol=1e-9, atol=0.0):
+        return False
+    return bool(np.all(np.linalg.eigvalsh(mat) > 0.0))
+
+
+def _cov_is_twice_inverse_hessian_n(cov, hess):
+    """Cov = 2 H^-1 with H the Hessian of chi2. Cov is symmetric and positive definite, and H is positive definite."""
+    if not _all_finite(cov, hess):
+        return False
+    mat_c = np.asarray(cov, dtype=float)
+    try:
+        expected = 2.0 * np.linalg.inv(np.asarray(hess, dtype=float))
+    except np.linalg.LinAlgError:
+        return False
+    scale = float(np.max(np.abs(expected)))
+    if not bool(np.allclose(mat_c, expected, rtol=1e-9, atol=1e-12 * scale)):
+        return False
+    if not np.allclose(mat_c, mat_c.T, rtol=1e-9, atol=0.0):
+        return False
+    try:
+        np.linalg.cholesky(mat_c)
+    except np.linalg.LinAlgError:
+        return False
+    return _hessian_is_symmetric_positive_definite(hess)
+
+
+def _newton_is_minus_hinv_gradient(newton, hess, grad):
+    """A07 check (ii), second part: the stored Newton step is minus H^-1 times the stored gradient, to 1e-9 relative."""
+    if not _all_finite(newton, hess, grad):
+        return False
+    try:
+        expected = -np.linalg.solve(np.asarray(hess, dtype=float), np.asarray(grad, dtype=float))
+    except np.linalg.LinAlgError:
+        return False
+    scale = float(np.max(np.abs(expected)))
+    return bool(np.allclose(np.asarray(newton, dtype=float), expected, rtol=1e-9, atol=1e-12 * scale))
+
+
+def _sigmas_match_cov_diagonal(sigmas, cov):
+    """Each stored sigma is positive and equals the square root of the matching diagonal entry of Cov."""
+    for k, sigma in enumerate(sigmas):
+        variance = cov[k][k]
+        if not (sigma > 0.0 and math.isfinite(variance) and variance > 0.0):
+            return False
+        if not _close(sigma, math.sqrt(variance), 1e-9):
+            return False
+    return True
+
+
+def _map_inside_nuisance_box(om, h, omega_b, design):
+    """Record guard: the MAP lies inside the frozen Omega_m and h boxes, and omega_b and omega_bc are positive.
+    The producer's objective returns 1e30 outside these, so a MAP there can only come from a damaged record."""
+    nr = design["neutrino_radiation"]
+    (om_lo, om_hi), (h_lo, h_hi) = design["nuisance"]["omega_m_box"], design["nuisance"]["h_box"]
+    omega_nu = nr["sigma_m_nu_ev"] / nr["omega_nu_per_ev"]
+    return bool(om_lo <= om <= om_hi and h_lo <= h <= h_hi and omega_b > 0.0 and om * h * h - omega_nu > 0.0)
+
+
+def g2b_checks(fit, design):
+    """Each frozen G2b rule, A07 solver check and record guard as a boolean, from the stored fit numbers only.
+
+    The G2b rule is the MAP of (Omega_m, H0 = 100 h) within 0.5 target sigma of both targets. A07 checks (i) to (v)
+    guard the solver: the starts, the Newton step and its gradient, the double step, the Hessian, and the starts chi2.
+    The other checks are record guards. They tie the record to the frozen starts and steps, check that the MAP is
+    admissible, and check that Cov agrees with its sigmas and with the Hessian. A missing key raises. A bool, or a value
+    of the wrong shape, raises as a malformed record. A non-finite number fails every comparison it enters.
+    """
+    spec = design["calibration_targets"]["G2b"]
+    pre = spec["numerical_preconditions"]
+    (om_target, om_sd), (h0_target, h0_sd) = spec["targets"]["Omega_m"], spec["targets"]["H0"]
+    tol = spec["tolerance_sigma"]
+    om = _real(fit["omega_m_map"], "omega_m_map")
+    h = _real(fit["h_map"], "h_map")
+    omega_b = _real(fit["omega_b_map"], "omega_b_map")
+    sigmas = (
+        _real(fit["sigma_omega_m"], "sigma_omega_m"),
+        _real(fit["sigma_h"], "sigma_h"),
+        _real(fit["sigma_omega_b"], "sigma_omega_b"),
+    )
+    chi2_min = _real(fit["chi2_min"], "chi2_min")
+    runs = fit["starts"]
+    if not isinstance(runs, list):
+        raise ValueError("starts must be a list of Nelder-Mead runs")
+    run_start = [_vector_n(run["start"], 3, "start") for run in runs]
+    run_x = [_vector_n(run["x"], 3, "x") for run in runs]
+    run_chi2 = [_real(run["chi2"], "chi2") for run in runs]
+    run_success = [run["success"] for run in runs]
+    cov = _matrix_n(fit["cov"], 3, "cov")
+    hess = _matrix_n(fit["hessian"], 3, "hessian")
+    grad = _vector_n(fit["gradient"], 3, "gradient")
+    newton = _vector_n(fit["newton_step"], 3, "newton_step")
+    sigma_double = _vector_n(fit["sigma_at_double_step"], 3, "sigma_at_double_step")
+    steps = _vector_n(fit["steps"], 3, "steps")
+    simplex = _vector_n(fit["simplex_steps"], 3, "simplex_steps")
+    mapped = (om, h, omega_b)
+    frozen_starts = [_vector_n(start, 3, "nelder_mead_starts") for start in pre["nelder_mead_starts"]]
+    frozen_steps = _vector_n(pre["hessian_steps"], 3, "hessian_steps")
+    frozen_simplex = _vector_n(pre["nelder_mead_simplex_steps"], 3, "nelder_mead_simplex_steps")
+    checks = {
+        "map_omega_m_within_tolerance": abs(om - om_target) <= tol * om_sd,
+        "map_h0_within_tolerance": abs(100.0 * h - h0_target) <= tol * h0_sd,
+        "starts_converged_and_agree": bool(runs)
+        and all(success is True for success in run_success)
+        and all(abs(x[k] - mapped[k]) <= pre["start_agreement_sigma"] * sigmas[k] for x in run_x for k in range(3)),
+        "starts_chi2_agree_with_map": bool(runs)
+        and all(abs(c - chi2_min) <= pre["starts_chi2_agreement_abs"] for c in run_chi2),
+        "newton_step_small": all(abs(newton[k]) <= pre["newton_step_sigma"] * sigmas[k] for k in range(3)),
+        "newton_step_is_minus_hinv_gradient": _newton_is_minus_hinv_gradient(newton, hess, grad),
+        "sigma_stable_at_double_step": all(
+            abs(sigma_double[k] - sigmas[k]) <= pre["sigma_double_step_relative"] * sigmas[k] for k in range(3)
+        ),
+        "hessian_symmetric_positive_definite": _hessian_is_symmetric_positive_definite(hess),
+        "starts_are_the_frozen_starts": run_start == frozen_starts,
+        "hessian_steps_are_the_frozen_steps": steps == frozen_steps,
+        "simplex_steps_are_the_frozen_steps": simplex == frozen_simplex,
+        "map_inside_nuisance_box": _map_inside_nuisance_box(om, h, omega_b, design),
+        "chi2_min_is_finite_and_non_negative": math.isfinite(chi2_min) and chi2_min >= 0.0,
+        "sigmas_match_cov_diagonal": _sigmas_match_cov_diagonal(sigmas, cov),
+        "cov_is_twice_inverse_hessian": _cov_is_twice_inverse_hessian_n(cov, hess),
+    }
+    checks["all"] = all(checks.values())
+    return checks
+
+
+def judge_g2b(fit, design):
+    return "PASS" if g2b_checks(fit, design)["all"] else "FAIL"
+
+
+def grade_g2b(design):
+    """G2b from calibration_g2b_status.json. No record or stale inputs give PENDING. A record that disagrees with its own numbers raises."""
+    if not CALIBRATION_G2B_PATH.exists():
+        return "PENDING", {"reason": PENDING_REASON["G2b"]}
+    record = load_json_strict(CALIBRATION_G2B_PATH)
+    if record.get("schema") != CALIBRATION_G2B_SCHEMA or record.get("stage") != "G2b":
+        raise ValueError("calibration_g2b_status.json is not a G2b record")
+    inputs = record["inputs"]
+    if set(inputs) != set(G2B_INPUTS):
+        raise ValueError("G2b record must carry exactly the hashes: " + ", ".join(G2B_INPUTS))
+    stale = [name for name in G2B_INPUTS if sha256_of(HERE / name) != inputs[name]]
+    if stale:
+        return "PENDING", {"reason": "stale G2b record, inputs changed since the fit: " + ", ".join(stale)}
+    checks = g2b_checks(record["fit"], design)
+    grade = "PASS" if checks["all"] else "FAIL"
+    if record["grade"] != grade or record["checks"] != checks:
+        raise ValueError("G2b record disagrees with its own stored numbers")
+    fit = record["fit"]
+    return grade, {
+        "checks": checks,
+        "omega_m_map": fit["omega_m_map"],
+        "h_map": fit["h_map"],
+        "H0_map": 100.0 * fit["h_map"],
+        "omega_b_map": fit["omega_b_map"],
+        "sigma_omega_m": fit["sigma_omega_m"],
+        "sigma_H0": 100.0 * fit["sigma_h"],
+    }
+
+
 def compute_grades(design):
     g0, e0 = grade_g0(design)
     g1, e1 = grade_g1(design)
     g2a, e2a = grade_g2a(design)
+    g2b, e2b = grade_g2b(design)
     grades = {
         "G0": g0,
         "G1": g1,
         "G2a": g2a,
-        "G2b": "PENDING",
+        "G2b": g2b,
         "G2c": "PENDING",
         "G3": "PENDING",
         "G4": "PENDING",
     }
-    return grades, {"G0": e0, "G1": e1, "G2a": e2a}
+    return grades, {"G0": e0, "G1": e1, "G2a": e2a, "G2b": e2b}
 
 
 def _check_region(region):
