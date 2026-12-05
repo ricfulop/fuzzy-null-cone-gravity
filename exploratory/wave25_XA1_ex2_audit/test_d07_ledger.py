@@ -115,3 +115,52 @@ def test_tampered_vendored_blob_raises(tmp_path, capsys):
     with pytest.raises(ValueError, match="does not match its 8d28dc9d pin"):
         mod.main()
     assert not (tmp_path / "d07_reaudit_ledger.json").exists()
+
+
+# P5 evidence records (@swift-boron #9556, @calcite #9526/#9625): the ledger reads P5d_pass as recorded, so these
+# tests pin the three committed P5 records (#9466) and re-derive P5d_pass from P5d's own fields, using the producer
+# rule in p5d_d07_isolated_checks.py. The ledger bytes (33807fbc) are unchanged.
+P5_RECORD_PINS = {
+    "p5c_results_8d28dc9d.json": "38031f18657817daef2edd146abe1093c53d2fef3fc1b49d556155a35174d745",
+    "p5d_results_8d28dc9d.json": "4db14eb7f0f80f2ec8fc99897c7004ec554052d4877253d13be1fabd7a0ea822",
+    "p5b_results_8d28dc9d.json": "0b68a6020a41bc803431849ed25a648a17959e1742ce4c7061ad2ffa77f2677a",
+}
+
+
+def _p5d_rederived(d):
+    rc = d["ancestry_rc"]
+    anc = all(rc[c] == 0 for c in ("70cee3ff", "d8fe83d7", "6503cf13")) and all(
+        rc[c] == 1 for c in ("c3c4dca", "a0a5f68", "417c8be"))
+    s = d["pytest_summary"]
+    return bool(anc and d["ancestry_ok"] is True and all(v is True for v in d["frozen_byte_identical_to_base"].values())
+                and set(d["frozen_byte_identical_to_base"]) == {"design_gate.json", "verdict.py"}
+                and d["design_gate_amendment01_sha_ok"] is True and d["changed_outside_target"] == []
+                and d["pytest_rc"] == 0 and "passed" in s and "skipped" not in s and "failed" not in s
+                and d["reproduce_check_rc"] == 0 and d["copy_unchanged_after_runs"] is True
+                and d["handoff_overall_verdict"] == "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS")
+
+
+def test_p5_records_match_pins():
+    for name, sha in P5_RECORD_PINS.items():
+        assert hashlib.sha256((HERE / name).read_bytes()).hexdigest() == sha
+
+
+def test_committed_p5d_record_is_self_consistent():
+    d = json.loads((HERE / "p5d_results_8d28dc9d.json").read_text())
+    assert d["P5d_pass"] is True and _p5d_rederived(d) is True
+    assert d["pytest_summary"].startswith("17 passed")  # the ledger's I02 note quotes this count
+
+
+@pytest.mark.parametrize("field,value", [
+    ("pytest_rc", 1), ("pytest_summary", "16 passed, 1 skipped in 1.8s"), ("pytest_summary", "1 failed, 16 passed"),
+    ("reproduce_check_rc", 1), ("changed_outside_target", ["paper1/main.tex"]), ("copy_unchanged_after_runs", False),
+    ("ancestry_rc", {"70cee3ff": 0, "d8fe83d7": 0, "6503cf13": 0, "c3c4dca": 0, "a0a5f68": 1, "417c8be": 1}),
+    ("frozen_byte_identical_to_base", {"design_gate.json": True, "verdict.py": False}),
+    ("design_gate_amendment01_sha_ok", False), ("handoff_overall_verdict", "EX2_CONDITIONAL"),
+])
+def test_contradictory_p5d_record_is_detected(field, value):
+    d = json.loads((HERE / "p5d_results_8d28dc9d.json").read_text())
+    d[field] = value  # P5d_pass stays true: the record now contradicts itself
+    assert d["P5d_pass"] is True and _p5d_rederived(d) is False
+    raw = (json.dumps(d, indent=1, sort_keys=True, allow_nan=False) + "\n").encode()
+    assert hashlib.sha256(raw).hexdigest() != P5_RECORD_PINS["p5d_results_8d28dc9d.json"]
