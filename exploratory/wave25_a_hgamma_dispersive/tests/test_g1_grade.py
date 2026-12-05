@@ -11,7 +11,7 @@ import run_g1 as G  # noqa: E402
 
 def test_serialized_equals_live_and_pass():
     with open(os.path.join(HERE, "results", "a3b_g1.json")) as f:
-        stored = json.load(f, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)))
+        stored = json.load(f, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(c)), object_pairs_hook=G._no_dup)
     ev = G.evidence()
     assert stored["evidence"] == ev and stored["G1_grade"] == G.grade_from(ev) == "PASS"
     assert ev["zero_transfer_beta_part_at_t0"] == "4*a*beta**2"

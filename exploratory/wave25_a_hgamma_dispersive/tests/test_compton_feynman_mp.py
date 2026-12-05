@@ -126,3 +126,19 @@ def test_constants_check_mutation():
     bad = 0.1  # e.g. a coupling typed as a decimal
     f = Fraction(bad)
     assert not (f.denominator & (f.denominator - 1) == 0 and f.denominator <= 2 ** 4)
+
+
+INJECTIONS = ["1e-1", ".1", "1. / 10", "(1 / 10)", "np.sqrt(2)", "np.pi / np.pi", "0.1", "float(2)", "math.pi"]
+
+
+def test_ast_audit_clean_and_catches_injections():
+    """@helix #2054: the scan itself is mutation-tested on the real build() text, one injection at a time."""
+    _, text = M.build()
+    assert M.audit_constants(text) == []
+    anchor = "Ci = -1j * (KAPPA / 2)"
+    assert text.count(anchor) == 1
+    for inj in INJECTIONS:
+        bad = text.replace(anchor, f"Ci = -1j * ({inj}) * (KAPPA / 2)")
+        assert M.audit_constants(bad), inj
+    ok = text.replace(anchor, "Ci = -1j * (2.5E-1 * 4) * (KAPPA / 2)")  # dyadic literal stays allowed
+    assert M.audit_constants(ok) == []

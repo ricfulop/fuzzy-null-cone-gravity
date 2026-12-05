@@ -44,8 +44,13 @@ def evidence():
     L1 = sp.sympify(low["sum_rules"]["n1"]["low_side_small_arc"], locals=ns)
     combo = sp.simplify(L1 + a * L0)
     beta_part_t0 = sp.simplify(sp.limit(combo - L1, t, 0))
-    # cut weights of K_a at t = 0 for M2 = 1, a = 1/2 (inside the window), at s = u = 1 and 10^3
-    w = [(sv + sp.Rational(1, 2), sv + 0 - sp.Rational(1, 2)) for sv in (1, 1000)]
+    # cut weights of K_a over the whole window (@helix #2096): s' = M2 + X (X >= 0), w = 2 M2 + t > 0,
+    # a = -M2 + y w (0 < y < 1); then s' + a = X + y w and s' + t - a = X + (1 - y) w identically
+    X, y, wv = sp.symbols("X y w", positive=True)
+    sprime, tt = M2 + X, wv - 2 * M2
+    aa = -M2 + y * wv
+    window_ok = (sp.simplify((sprime + aa) - (X + y * wv)) == 0
+                 and sp.simplify((sprime + tt - aa) - (X + (1 - y) * wv)) == 0)
     key = "d_over_half_angle_polynomial_in_cos_J_le_%d" % ker["J_max_checked"]
     offdiag_t0 = all(sp.sin(0) ** r["half_angle_powers_sin_cos"][0] == 0
                      for r in ker["classes"].values() if r["lambda_in_out"][0] != r["lambda_in_out"][1])
@@ -59,7 +64,7 @@ def evidence():
         "zero_transfer_low_side": str(combo),
         "zero_transfer_beta_part_at_t0": str(beta_part_t0),
         "zero_transfer_beta_part_nonzero": beta_part_t0 != 0,
-        "cut_weights_positive_inside_window": all(x > 0 and y > 0 for x, y in w),
+        "cut_weights_positive_inside_window": bool(window_ok),
         "forward_offdiagonal_kernels_vanish": offdiag_t0,
     }
 

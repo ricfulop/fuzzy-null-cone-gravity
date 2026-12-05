@@ -104,3 +104,49 @@ def build():
     mod.__dict__["nilmul"] = None  # bound by make_fast before any call
     exec(compile(text, SRC + " [mp]", "exec"), mod.__dict__)
     return make_fast(mod), text
+
+
+NP_ALLOWED = {"array", "conj", "diag", "einsum", "eye", "linalg", "linalg.det", "outer", "trace", "zeros"}
+
+
+def path_text(text):
+    """Engine text without the G0a sweep() sample points (non-path data)."""
+    i = text.index("def sweep(")
+    j = text.find("\ndef ", i + 1)
+    return text[:i] + (text[j:] if j >= 0 else "")
+
+
+def audit_constants(text):
+    """AST audit of the amplitude path (D49, @helix #2054): every float/complex literal is dyadic with denominator
+    <= 16; no division of two numeric literals (folds in binary64); np attributes only from NP_ALLOWED; the names
+    math and float are refused. Returns a list of problems (empty = clean)."""
+    import ast
+    from fractions import Fraction
+
+    def num(n):
+        return isinstance(n, ast.Constant) and isinstance(n.value, (int, float, complex)) and not isinstance(n.value, bool)
+
+    def numexpr(n):
+        return num(n) or (isinstance(n, ast.UnaryOp) and num(n.operand))
+
+    probs = []
+    for n in ast.walk(ast.parse(path_text(text))):
+        if isinstance(n, ast.Constant) and isinstance(n.value, (float, complex)) and not isinstance(n.value, bool):
+            for part in ((n.value.real, n.value.imag) if isinstance(n.value, complex) else (n.value,)):
+                f = Fraction(part)
+                if f.denominator & (f.denominator - 1) or f.denominator > 16 or abs(f.numerator) > 2 ** 10:
+                    probs.append(f"non-dyadic literal {n.value!r} at line {n.lineno}")
+        if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Div) and numexpr(n.left) and numexpr(n.right):
+            probs.append(f"numeric literal division at line {n.lineno}")
+        if isinstance(n, ast.Name) and n.id in ("math", "float"):
+            probs.append(f"forbidden name {n.id} at line {n.lineno}")
+        if isinstance(n, ast.Attribute):
+            chain, base = [], n
+            while isinstance(base, ast.Attribute):
+                chain.append(base.attr)
+                base = base.value
+            if isinstance(base, ast.Name) and base.id == "np":
+                name = ".".join(reversed(chain))
+                if name not in NP_ALLOWED:
+                    probs.append(f"np.{name} not allowed at line {n.lineno}")
+    return sorted(set(probs))
