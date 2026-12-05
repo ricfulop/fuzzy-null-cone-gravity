@@ -72,6 +72,16 @@ AUDIT_OK = ("AUDIT_CONFIRMED", "AUDIT_CONFIRMED_WITH_NOTES")
 COAUDIT_PIN = {"file": "provenance/coaudit_signoffs.json",
                "sha256": "8d6925c4e13a1a674c45d49fcc220f8a1960eff380d1c5402a48ddda111d52cc"}
 COAUDIT_OK = ("PASS", "VERIFIED_PASS")
+# D37 (pumice #2978): exact audited file set and digests per (route, task), bound in code independently of the record
+COAUDIT_EXPECTED_FILES = {
+    ("lumen_45fde00c", "T4"): {
+        "t4_region2_small_x_arb.py": "c2a537da90a95454138ff4d2415da3386ffd7429dadc257ced9a8bc3520999c1",
+        "results/t4_results.json": "1d89a981eff48b5d5b90c12c3e24062f6cff232087a487608351955710512260"},
+    ("vertex_3fcc1d44", "T3"): {
+        "certify_rtail_unconditional.py": "56e477d9a2e03f57cf4e0cdcb97933cfa977dade8ac0e7fd6d6aec56faca7642",
+        "results/rtail_unconditional_results.json": "37af874e8636954d94f2a5c009db48b653dd70a3f7b5defe23fe2d1a251e393f",
+        "AuditRtailUnconditional.lean": "8be4fb9db9d664900b932f2a42436e9c6a4b2ec8bef5c282c6bc8a36895019b9"},
+}
 RLOW_L = 200  # frozen R_low spin cutoff (header "L" of both g1_*_results_L200.json)
 RLOW_IG2_K = 60  # frozen Ig2 lower-bound remainder order (header "K_remainder")
 RLOW_COUNTS = {"Ig1": 101, "Ig2": 199}  # Ig1: even l in [0, 200] (l = 0 row is the constant 1); Ig2: all l in [2, 200]; L = 200 (frozen)
@@ -124,7 +134,7 @@ def route_rungs(name, d):
     return (rungs if ok else set()), refutes
 
 
-def coaudit_ok(c, handoff):
+def coaudit_ok(c, handoff, route=None):
     """One component co-audit record: passing verdict, exact-int 0 CRITICAL / 0 MAJOR / 0 open MINOR, and (where the
     route handoff lists artifact shas) the audited target files equal the route's artifacts."""
     tf = c.get("target_files_sha256")
@@ -133,6 +143,8 @@ def coaudit_ok(c, handoff):
           # D36 (swift-krypton #2932): a co-audit must bind at least one target file by a 64-hex sha
           and isinstance(tf, dict) and len(tf) > 0
           and all(isinstance(h, str) and len(h) == 64 and all(ch in "0123456789abcdef" for ch in h) for h in tf.values()))
+    if route is not None:
+        ok = ok and tf == COAUDIT_EXPECTED_FILES.get((route, c.get("task")))  # D37: exact set and digests
     arts = handoff.get("artifact_sha256")
     if arts is not None:
         ok = ok and all(arts.get(f) == h for f, h in tf.items())
@@ -147,9 +159,9 @@ def rtail_provenance():
         rungs, refutes = route_rungs(name, hd)
         a = load_pinned(r["audit_file"], r["audit_sha256"])
         cos = co.get(name, [])
-        cos_ok = [coaudit_ok(c, hd) for c in cos]
+        cos_ok = [coaudit_ok(c, hd, name) for c in cos]
         covered = set(r["audit_tasks"]) | {c["task"] for c, k in zip(cos, cos_ok) if k}
-        audit_ok = (a["verdict"] in AUDIT_OK and a["critical"] == 0 and a["major"] == 0
+        audit_ok = (a["verdict"] in AUDIT_OK and all(type(a.get(k)) is int and a[k] == 0 for k in ("critical", "major"))
                     and a["link1_pass_claimed"] is False
                     and all(cos_ok) and set(r["required_tasks"]) <= covered)
         out[name] = {"handoff_sha256": r["sha256"], "source_commit": r["source_commit"],

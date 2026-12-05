@@ -538,6 +538,42 @@ def test_coaudit_without_valid_target_shas_blocks_promotion(monkeypatch, route, 
     assert h["R_tail_provenance"][route]["audit_ok"] is False and _demoted(h)
 
 
+@pytest.mark.parametrize("route,edit", [
+    ("lumen_45fde00c", lambda tf: tf.pop("results/t4_results.json")),
+    ("vertex_3fcc1d44", lambda tf: tf.update({"certify_rtail_unconditional.py": "a" * 64})),
+    ("vertex_3fcc1d44", lambda tf: (tf.clear(), tf.update({"missing.py": "b" * 64}))),
+    ("vertex_3fcc1d44", lambda tf: tf.update({"extra.py": "c" * 64})),
+])
+def test_coaudit_file_set_bound_in_code(monkeypatch, route, edit):
+    # pumice #2978 (D37): omitted file, wrong 64-hex digest, substituted or extra file all fail closed
+    def bad(d):
+        edit(d["routes"][route][0]["target_files_sha256"])
+        return d
+    h = _mutate_coaudits(monkeypatch, bad)
+    assert h["R_tail_provenance"][route]["audit_ok"] is False and _demoted(h)
+
+
+def test_coaudit_expected_files_equal_record():
+    rec = _load(reproduce.COAUDIT_PIN["file"])["routes"]
+    for (route, task), files in reproduce.COAUDIT_EXPECTED_FILES.items():
+        assert [c["target_files_sha256"] for c in rec[route] if c["task"] == task] == [files]
+
+
+@pytest.mark.parametrize("route", ["lumen_45fde00c", "vertex_3fcc1d44"])
+@pytest.mark.parametrize("field,value", [("critical", False), ("major", False), ("major", 0.0), ("major", "0")])
+def test_main_audit_counts_must_be_exact_int(monkeypatch, route, field, value):
+    # quasar #2974 (D37): main-audit counts get the same exact-int rule as co-audits
+    orig = reproduce.load_pinned
+    target = reproduce.RTAIL_ROUTES[route]["audit_file"]
+
+    def bad(rel, h):
+        d = orig(rel, h)
+        return {**d, field: value} if rel == target else d
+    monkeypatch.setattr(reproduce, "load_pinned", bad)
+    h = reproduce.build_handoff()
+    assert h["R_tail_provenance"][route]["audit_ok"] is False and _demoted(h)
+
+
 def test_lumen_t4_coaudit_must_match_route_artifacts(monkeypatch):
     def bad(d):
         d["routes"]["lumen_45fde00c"][0]["target_files_sha256"]["results/t4_results.json"] = "0" * 64
