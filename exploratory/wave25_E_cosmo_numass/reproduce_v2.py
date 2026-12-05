@@ -666,26 +666,11 @@ def check_T34(gate, refs):
 
 
 def uncovered_lightests(gate):
-    """Lightest masses that non-raising fixtures use and that box_edges_decimal does not list."""
+    """Lightest masses at which a reached comparison happens (reached_keys) and that box_edges_decimal does not list.
+    A mass that only names a joint's hull end which no comparison reaches (I42's upper end) is not counted (D59)."""
     table = gate["derived_expected"]["box_edges_decimal"]
     listed = {(o, dec_fraction(t)) for o in table for t in table[o]}
-    out = set()
-    for fx in gate["box_fixtures"] + gate["rows"] + gate["subregion_probes"]:
-        if fx.get("expect") != RAISE and fx.get("lightest_eV") is not None:
-            x = dec_fraction(fx["lightest_eV"])
-            if x > 0 and (fx["ordering"], x) not in listed:
-                out.add((fx["ordering"], exact_decimal(x)))
-    for iv in gate["interval_fixtures"]:
-        if iv["expect"] == RAISE:
-            continue
-        if "lightest_eV" in iv:
-            values = [] if iv["lightest_eV"] is None else [iv["lightest_eV"]]
-        else:
-            values = [iv["lightest_lo_eV"], iv["lightest_hi_eV"]]
-        for v in values:
-            x = dec_fraction(v)
-            if x > 0 and (iv["ordering"], x) not in listed:
-                out.add((iv["ordering"], exact_decimal(x)))
+    out = {(o, exact_decimal(x)) for o, _corner, x in reached_keys(gate) if x > 0 and (o, x) not in listed}
     return sorted(out)
 
 
@@ -766,7 +751,7 @@ def build_report():
         "mutants": {m: {"kills": mutant_results[m], "expected": KILLED_BY[m],
                         "as_expected": mutant_results[m] == KILLED_BY[m]} for m in MUTANTS},
         "claims": claims,
-        "table_coverage": {"used_by_non_raising_fixtures_not_in_box_edges_decimal": [
+        "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
         "open_in_slice_1": ["T17", "T24", "T25", "T28", "T14", "T21", "T22", "M1-M42", "D53 partition replay",

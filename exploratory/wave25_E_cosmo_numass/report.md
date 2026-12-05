@@ -531,3 +531,13 @@ Results (PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py):
 Open in slice 1: interval rules (T17, T24, T25), joint rule (T28), flags (T14), sum-only floor verdicts (T21, T22), mutants M1 to M42, the D53 partition replay, the T32 and T33 pair-count reading (for the gate owner to confirm, see the table), the labels of the 29 rows, and the handoff by reference (T31). The reproduce step is not complete.
 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (75 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 1, third commit (E-cosmo D59)
+
+Table coverage now counts only the masses that a reached comparison uses. uncovered_lightests reads reached_keys. The phantom mass NO 0.0225+4e-30 is named by joint I42 as its upper hull end, but I42's lower test fails first, so no comparison uses that end and it drops out of the list (board 3902). The two masses that remain are not listed in box_edges_decimal: NO 0.0225+3e-30, reached through I42's lower end, and NO 0.0231, reached through B12. D57 finding 3 stands for these two and is corrected for the phantom only. The report key is renamed reached_masses_not_in_box_edges_decimal.
+
+No count, verdict or gate changes: 30 candidates, 29 reached, footprint 9, pairs 218 and 232 under the raw reading, and the T34 gap check still FAILS at 1.63049977e-4 eV. test_e_cosmo_v2.py has 54 tests and test_e_cosmo.py keeps 22; 76 pass under -W error with 0 skipped.
+
+Next, in slice 2: the joint rule (T28, classify_joint, with the equal-lightest delegation for I35), the interval rules (T17, T24, T25), the flags (T14), the sum-only verdicts (T21, T22), mutants M1 to M42, the D53 replay and the T31 handoff by reference.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (76 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.

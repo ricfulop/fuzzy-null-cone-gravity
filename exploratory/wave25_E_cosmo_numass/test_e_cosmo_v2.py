@@ -328,6 +328,11 @@ def test_huge_exponent_reads_as_a_finite_decimal():
     assert isinstance(big["tiny"], Decimal) and big["tiny"].is_finite()
 
 
+def test_table_coverage_names_only_masses_a_reached_comparison_uses(gates):
+    _, gate29 = gates
+    assert rp.uncovered_lightests(gate29) == [("NO", "0.022500000000000000000000000003"), ("NO", "0.0231")]
+
+
 # ---------------------------------------------------------------- mutants M43 to M48
 
 @pytest.mark.parametrize("mutant, kills", [
