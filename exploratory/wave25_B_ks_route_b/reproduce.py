@@ -12,7 +12,8 @@
   3. crosscheck_external.json recomputes exactly from its pinned inputs;
   4. b2_stage1_replay.json recomputes exactly from the pinned B2 export;
   5. wave25_B_handoff.json verifies its headline fields and every sha256 pin;
-  6. scan_reconciliation.json recomputes from its pinned B1, B2, B1 v2 and B1b inputs.
+  6. scan_reconciliation.json recomputes from its pinned B1, B2, B1 v2 and B1b inputs;
+  7. the crosswalk replay of D29 to D39 passes, and each pinned voxel, pulsar and prism input has its digest.
 """
 
 from __future__ import annotations
@@ -27,6 +28,7 @@ if HERE not in sys.path:
 
 import census_stage0 as cs  # noqa: E402
 import crosscheck_external as xc  # noqa: E402
+import crosswalk_replay as cw  # noqa: E402
 import handoff as hf  # noqa: E402
 import reconcile_scans as rc  # noqa: E402
 import replay_b2_stage1 as rb  # noqa: E402
@@ -46,6 +48,19 @@ def check_gate() -> dict:
     if gate["primary_window"]["h11_min"] != cs.PRIMARY_WINDOW["h11_min"]:
         raise SystemExit("primary window lower bound differs from the frozen gate")
     return gate
+
+
+def crosswalk_problems() -> list:
+    """Replay the D29 to D39 crosswalk. Return each failed check, or the refusal of a pinned input whose bytes changed."""
+    try:
+        results = cw.replay()
+    except ValueError as error:
+        return [str(error)]
+    failed = []
+    for name, passed, detail in results:
+        if not passed:
+            failed.append(name if detail == "" else "%s | %s" % (name, detail))
+    return failed
 
 
 def offline() -> list:
@@ -74,6 +89,7 @@ def offline() -> list:
 
     problems += ["handoff: " + p for p in hf.verify()]
     problems += ["scan reconciliation: " + p for p in rc.verify()]
+    problems += ["crosswalk replay: " + p for p in crosswalk_problems()]
     return problems
 
 
@@ -89,6 +105,9 @@ def summary() -> None:
     rp = _strict(os.path.join(HERE, "b2_stage1_replay.json"))
     print("B2 stage 1 replay", rp["decision"], "| checks", rp["checks_total"], "failed", rp["checks_failed"],
           "| not replayed", len(rp["not_replayed"]))
+    results = cw.replay()
+    passed = sum(1 for _, ok, _ in results if ok)
+    print("crosswalk replay", "PASS" if passed == len(results) else "FAIL", "| checks %d/%d" % (passed, len(results)))
 
 
 def live() -> None:

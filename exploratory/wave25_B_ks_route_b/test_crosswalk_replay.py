@@ -1,4 +1,4 @@
-"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948, #1955, #1961, #1980, #2029, #2045, #2151, #2186, #2261, #2291, #2320, #2338, #2353, #2364, #2476, #2742 and #2914; decisions D29 to D39).
+"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948, #1955, #1961, #1980, #2029, #2045, #2151, #2186, #2261, #2291, #2320, #2338, #2353, #2364, #2476, #2742 and #2914; decisions D29 to D41).
 
 The replay pins the export byte for byte and checks its fan-level claims against the lane's own inputs. Each mutation
 below changes one thing in a copy of the export, and the replay must then report a failure on the named check.
@@ -798,3 +798,28 @@ def test_mutation_moving_the_discriminant_constant_is_caught():
 
     failed = _sign_failed(mutate=mutate)
     assert any("the critical specialization (8, -7, -7, 6, 1, 1)" in name for name in failed)
+
+
+def test_reproduce_runs_the_crosswalk_replay_on_the_pinned_inputs():
+    import reproduce as rp
+
+    assert rp.crosswalk_problems() == []
+
+
+def test_reproduce_reports_each_failed_crosswalk_check(monkeypatch):
+    import reproduce as rp
+
+    monkeypatch.setattr(cw, "replay", lambda *args, **kwargs: [("forced check", False, "forced detail")])
+    assert rp.crosswalk_problems() == ["forced check | forced detail"]
+
+
+def test_reproduce_reports_a_changed_pinned_input_instead_of_passing(monkeypatch):
+    import reproduce as rp
+
+    message = "voxel_ks74_4_04_six_monomial_even_mirror.json: sha256 0 is not the pinned 1"
+
+    def refuse(*args, **kwargs):
+        raise ValueError(message)
+
+    monkeypatch.setattr(cw, "replay", refuse)
+    assert rp.crosswalk_problems() == [message]

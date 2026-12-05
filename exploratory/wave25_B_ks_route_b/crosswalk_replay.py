@@ -1,4 +1,4 @@
-"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948, #1955, #2320, #2338, #2353, #2364, #2476, #2742 and #2914; decisions D29 to D39).
+"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948, #1955, #2320, #2338, #2353, #2364, #2476, #2742 and #2914; decisions D29 to D41).
 
 Voxel's export, schema wave25-dual-mirror-fan-crosswalk/v1 from B6b commit fcc57db5, is pinned here byte for byte as
 inputs/voxel_ks74_4_04_dual_mirror_fan_crosswalk.json (sha256 832e4be6...5ddd). The replay checks its fan-level claims
@@ -82,7 +82,10 @@ lattice points of the polytope cut out by the pinned active rays, with the origi
 order. Its seven dual vertices are the facet-defining active rays, and the 78 points on two or more facets are the rays,
 leaving 21 in the relative interior of a facet. The exchange permutes the list with 18 fixed points, the pairing identity
 holds for the eight pinned rays, and (1, 1, 1, 1) is preserved mod 2. Points 11 and 13, (-1, -1, 1, 1) and (-1, -1, 1, 3),
-are exchanged by T, and their star lists sit at the listed coordinates with T carrying each star onto the other. The five
+are exchanged by T, and their star lists, as lists of ray indices, sit at the listed coordinates with T carrying each list onto
+the other. That is a statement about the index labels only (D41). Board #3070 rebuilds both canonical fan hashes from this
+ray pin and reports that the transported exchange keeps only 77 maximal cones and does not carry the bulk intersection
+tensor; that is peer-reported here, since no cones or cubic data are pinned. The five
 KS_74_4_04 crosswalk records put their target rays and star vertices at the listed coordinates, all on rays. The four
 matched records join the pinned marks on the full 64-hex digest, the three unmatched digests appear in no pinned mark,
 and the summary counts agree. The fans behind the digests are not pinned, so the star adjacency, the KS_74_4_05 records
@@ -105,7 +108,7 @@ stay peer-reported.
 Not replayed: voxel's chamber-level claims (board #1953: Mori chambers), photon's GV continuation across the wall
 (board #1975), the flop-freeness and Kahler-cone conclusion drawn from it (board #1980), period and flux transport
 (boards #1991, #1996 and #2009), and the flux-box claims of board #2029. Those rest on B6b's toric
-and GLSM code and on the primal fan, which this lane does not pin, so they stay peer-reported. The primal R11 and R13 claims of board #2029 are replayed in D38 only against the pinned primal list: the fan behind them is not pinned, so the star adjacency and the fan digests stay peer-reported. The genericity and Bertini steps of boards #2320 and #2338 are not replayed. The discriminant of board #2389 is
+and GLSM code and on the primal fan, which this lane does not pin, so they stay peer-reported. The primal R11 and R13 claims of board #2029 are replayed in D38 only against the pinned primal list: the fan behind them is not pinned, so the star adjacency and the fan digests stay peer-reported. Board #3070's findings on the same exchange (462 of 678 cubic entries and 45 of 74 c2 pairings differ after transport) are peer-reported for the same reason. The genericity and Bertini steps of boards #2320 and #2338 are not replayed. The discriminant of board #2389 is
 replayed in D37 only as exact arithmetic on the pinned export; its analytic type stays with photon's
 SymPy checks (boards #2437, #2515 and #2569), and the translation step of #2914 is replayed in D39 as exact arithmetic only.
 """

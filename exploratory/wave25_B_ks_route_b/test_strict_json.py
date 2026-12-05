@@ -1,6 +1,7 @@
 """Strict JSON intake for the B3 lane (boards #1481 and #1499).
 
-The shared loader refuses a repeated key at any depth, NaN and Infinity, and a number that overflows binary64. Each
+The shared loader refuses a repeated key at any depth, NaN and Infinity, a number that overflows binary64, and a nonzero
+number that underflows to zero. Each
 production reader goes through it, and every JSON file the lane ships loads clean under the same rules.
 """
 
@@ -21,6 +22,7 @@ HERE = Path(cs.HERE)
 
 REPEATED_KEYS = ['{"a": 1, "a": 2}', '{"outer": {"b": 1, "b": 1}}', '[{"c": 1}, {"d": 2, "d": 3}]']
 NON_FINITE = ['{"x": NaN}', '{"x": Infinity}', '{"x": -Infinity}', "[1e400]", "[-1e400]"]
+UNDERFLOWING = ["[1e-400]", "[-1e-400]", '{"x": 2.5e-400}']
 
 READERS = [
     ("replay_b2_stage1._strict_load", rb._strict_load),
@@ -41,6 +43,16 @@ def test_loads_refuses_a_repeated_key_at_any_depth(text):
 def test_loads_refuses_non_finite_values(text):
     with pytest.raises(ValueError, match="non-RFC-8259 constant|overflows binary64"):
         sj.loads(text)
+
+
+@pytest.mark.parametrize("text", UNDERFLOWING)
+def test_loads_refuses_a_nonzero_literal_that_underflows_to_zero(text):
+    with pytest.raises(ValueError, match="underflows to zero"):
+        sj.loads(text)
+
+
+def test_loads_keeps_zero_literals_and_nonzero_values_that_stay_nonzero():
+    assert sj.loads("[0e-400, -0.0, 0.0E+5, 1e-300, 0.5]") == [0.0, -0.0, 0.0, 1e-300, 0.5]
 
 
 def test_loads_keeps_the_values_of_clean_json():
