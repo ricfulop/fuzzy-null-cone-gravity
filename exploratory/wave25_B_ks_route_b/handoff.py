@@ -33,6 +33,8 @@ PINNED_FILES = [
     "inputs/alltoric.spec.gz",
     "inputs/x23g_ks_count.json",
     "inputs/pulsar_e0375d0_stage1_pfv_results.json",
+    "inputs/b1_catalog_table_57e4b969.tsv",
+    "scan_reconciliation.json",
 ]
 
 
@@ -108,7 +110,7 @@ def build(path: str = HANDOFF) -> dict:
         "headline": headline(census, crosscheck, live_replay, lean),
         "pinned_sha256": {name: sha256_file(os.path.join(HERE, name)) for name in PINNED_FILES},
         "replay": "python3 -I reproduce.py --offline (no network). --live re-runs the census and rebuilds the pins.",
-        "scope": "Inventory, external cross-check, and identity replay only. No stage 1 to stage 3 result and no C1 claim.",
+        "scope": "Inventory, external cross-check, identity replay and scan reconciliation only. No stage 1 to stage 3 result and no C1 claim.",
     }
     with open(path, "w", encoding="utf-8") as handle:
         json.dump(doc, handle, indent=1, allow_nan=False, ensure_ascii=False)

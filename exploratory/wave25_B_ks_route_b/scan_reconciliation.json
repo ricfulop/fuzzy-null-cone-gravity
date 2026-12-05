@@ -1,0 +1,308 @@
+{
+ "b1": {
+  "census_rows_at_its_pairs": 225,
+  "favorable_true": 84,
+  "h21_values": [
+   2,
+   3,
+   4
+  ],
+  "pairs": 38,
+  "pairs_absent_from_census": [],
+  "pairs_fully_scanned": 33,
+  "pairs_partially_scanned": [
+   {
+    "census_rows": 35,
+    "h11": 52,
+    "h21": 4,
+    "scanned": 15
+   },
+   {
+    "census_rows": 17,
+    "h11": 56,
+    "h21": 4,
+    "scanned": 15
+   },
+   {
+    "census_rows": 39,
+    "h11": 58,
+    "h21": 4,
+    "scanned": 14
+   },
+   {
+    "census_rows": 18,
+    "h11": 69,
+    "h21": 3,
+    "scanned": 15
+   },
+   {
+    "census_rows": 26,
+    "h11": 75,
+    "h21": 3,
+    "scanned": 15
+   }
+  ],
+  "rows": 164,
+  "rows_inside_primary_window": 164,
+  "rows_off_benchmark_L": []
+ },
+ "b2": {
+  "census_rows_at_its_pairs": 60,
+  "champions_found": [
+   "ks_h60_4_a4c5f7b3b568",
+   "ks_h61_4_2f7f7313ad51"
+  ],
+  "pairs": [
+   {
+    "census_rows": 31,
+    "h11": 60,
+    "h21": 4,
+    "present_in_b1": false,
+    "scanned": 4
+   },
+   {
+    "census_rows": 11,
+    "h11": 61,
+    "h21": 4,
+    "present_in_b1": false,
+    "scanned": 4
+   },
+   {
+    "census_rows": 18,
+    "h11": 69,
+    "h21": 3,
+    "present_in_b1": true,
+    "scanned": 1
+   }
+  ],
+  "polytopes": [
+   {
+    "L_budget": "33",
+    "L_convention_assumes_h21_plus_0": true,
+    "L_matches_benchmark": true,
+    "certified_pfv_count": 0,
+    "h11": 60,
+    "h21": 4,
+    "id": "ks_h60_4_95bfa78f9408"
+   },
+   {
+    "L_budget": "33",
+    "L_convention_assumes_h21_plus_0": true,
+    "L_matches_benchmark": true,
+    "certified_pfv_count": 248,
+    "h11": 60,
+    "h21": 4,
+    "id": "ks_h60_4_a4c5f7b3b568"
+   },
+   {
+    "L_budget": "33",
+    "L_convention_assumes_h21_plus_0": true,
+    "L_matches_benchmark": true,
+    "certified_pfv_count": 3,
+    "h11": 60,
+    "h21": 4,
+    "id": "ks_h60_4_c63640a8080b"
+   },
+   {
+    "L_budget": "33",
+    "L_convention_assumes_h21_plus_0": true,
+    "L_matches_benchmark": true,
+    "certified_pfv_count": 3,
+    "h11": 60,
+    "h21": 4,
+    "id": "ks_h60_4_f81a935fa423"
+   },
+   {
+    "L_budget": "67/2",
+    "L_convention_assumes_h21_plus_0": true,
+    "L_matches_benchmark": true,
+    "certified_pfv_count": 0,
+    "h11": 61,
+    "h21": 4,
+    "id": "ks_h61_4_19e9cc73d5f0"
+   },
+   {
+    "L_budget": "67/2",
+    "L_convention_assumes_h21_plus_0": true,
+    "L_matches_benchmark": true,
+    "certified_pfv_count": 139,
+    "h11": 61,
+    "h21": 4,
+    "id": "ks_h61_4_2f7f7313ad51"
+   },
+   {
+    "L_budget": "67/2",
+    "L_convention_assumes_h21_plus_0": true,
+    "L_matches_benchmark": true,
+    "certified_pfv_count": 0,
+    "h11": 61,
+    "h21": 4,
+    "id": "ks_h61_4_5c2b26a99ad9"
+   },
+   {
+    "L_budget": "67/2",
+    "L_convention_assumes_h21_plus_0": true,
+    "L_matches_benchmark": true,
+    "certified_pfv_count": 8,
+    "h11": 61,
+    "h21": 4,
+    "id": "ks_h61_4_b48650a8b309"
+   },
+   {
+    "L_budget": "37",
+    "L_convention_assumes_h21_plus_0": true,
+    "L_matches_benchmark": true,
+    "certified_pfv_count": 8,
+    "h11": 69,
+    "h21": 3,
+    "id": "ks_h69_3_f4916d38e121"
+   }
+  ],
+  "rows_outside_b1_pairs": 8
+ },
+ "inputs": {
+  "b1_catalog": {
+   "file": "inputs/b1_catalog_table_57e4b969.tsv",
+   "pin_matches": true,
+   "sha256": "f50159891dd0caba8d360cac89da317cb18ccb4c93a01fabfb3154c6b7b0d4df",
+   "source": "B1 root run 57e4b969, commit 58bd369, catalog_table.tsv"
+  },
+  "b2_export": {
+   "file": "inputs/pulsar_e0375d0_stage1_pfv_results.json",
+   "git_blob": "5ee79d6da7f2bfaae5b45bd768dc267b3baddab5",
+   "pin_matches": true,
+   "sha256": "de5a7a8efadb7baf43b19c8c50b7ccf378a2f5c89cc83175661355896b8fd4df"
+  },
+  "census": {
+   "file": "census_hodge_pairs.json",
+   "pairs": 30108,
+   "rows": 473800776
+  }
+ },
+ "lane": "wave25_B_ks_route_b",
+ "primary_window": {
+  "b1_rows": 164,
+  "b2_rows": 9,
+  "census_pairs": 265,
+  "census_rows": 6472,
+  "distinct_scanned_lower": 172,
+  "distinct_scanned_upper": 173
+ },
+ "schema": "wave25_B_scan_reconciliation/1",
+ "scope": "Coverage of the B1 and B2 scans against census catalogue rows. Exact counts only. Favourability is not computed: B1's favorable flag is read as recorded and B2's selection as exported.",
+ "universe": {
+  "b1_pairs_inside": 38,
+  "b1_pairs_outside": [],
+  "b1_rows_inside": 164,
+  "definition": "h21 in {2,3,4} and 15 <= h11 <= 80 (B1 G2 range)",
+  "pairs": 59,
+  "pairs_absent_from_b1": [
+   [
+    59,
+    4,
+    2
+   ],
+   [
+    60,
+    4,
+    31
+   ],
+   [
+    61,
+    4,
+    11
+   ],
+   [
+    62,
+    4,
+    22
+   ],
+   [
+    63,
+    4,
+    1
+   ],
+   [
+    64,
+    4,
+    101
+   ],
+   [
+    65,
+    4,
+    6
+   ],
+   [
+    66,
+    4,
+    26
+   ],
+   [
+    67,
+    4,
+    13
+   ],
+   [
+    68,
+    4,
+    58
+   ],
+   [
+    69,
+    4,
+    2
+   ],
+   [
+    70,
+    4,
+    51
+   ],
+   [
+    71,
+    4,
+    5
+   ],
+   [
+    72,
+    4,
+    33
+   ],
+   [
+    73,
+    4,
+    11
+   ],
+   [
+    74,
+    4,
+    30
+   ],
+   [
+    76,
+    4,
+    49
+   ],
+   [
+    77,
+    4,
+    2
+   ],
+   [
+    78,
+    4,
+    15
+   ],
+   [
+    79,
+    4,
+    2
+   ],
+   [
+    80,
+    4,
+    19
+   ]
+  ],
+  "rows": 715
+ }
+}

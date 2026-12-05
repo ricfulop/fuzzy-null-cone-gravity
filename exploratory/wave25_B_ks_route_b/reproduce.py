@@ -11,7 +11,8 @@
   2. census_stage0.json recomputes exactly from census_hodge_pairs.json;
   3. crosscheck_external.json recomputes exactly from its pinned inputs;
   4. b2_stage1_replay.json recomputes exactly from the pinned B2 export;
-  5. wave25_B_handoff.json verifies its headline fields and every sha256 pin.
+  5. wave25_B_handoff.json verifies its headline fields and every sha256 pin;
+  6. scan_reconciliation.json recomputes from its pinned B1 and B2 inputs.
 """
 
 from __future__ import annotations
@@ -28,6 +29,7 @@ if HERE not in sys.path:
 import census_stage0 as cs  # noqa: E402
 import crosscheck_external as xc  # noqa: E402
 import handoff as hf  # noqa: E402
+import reconcile_scans as rc  # noqa: E402
 import replay_b2_stage1 as rb  # noqa: E402
 
 
@@ -75,6 +77,7 @@ def offline() -> list:
         problems.append("b2 replay has failing checks")
 
     problems += ["handoff: " + p for p in hf.verify()]
+    problems += ["scan reconciliation: " + p for p in rc.verify()]
     return problems
 
 

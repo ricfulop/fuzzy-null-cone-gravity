@@ -1,0 +1,226 @@
+"""Reconcile the Route b scans of B1 (prism) and B2 (pulsar) against the B3 census.
+
+Pinned inputs, all in this folder:
+  census_hodge_pairs.json                          B3 census: 30,108 pairs, 473,800,776 rows
+  inputs/b1_catalog_table_57e4b969.tsv             B1 root catalogue (run 57e4b969, commit 58bd369)
+  inputs/pulsar_e0375d0_stage1_pfv_results.json    B2 Stage 1 export (git blob 5ee79d6d)
+
+Writes scan_reconciliation.json (strict RFC-8259). Every count is exact. Favourability is not
+computed: B1's favorable flag is read as recorded and B2's selection as exported. Coverage is
+stated against catalogue rows only.
+
+  python3 -I reconcile_scans.py           write scan_reconciliation.json
+  python3 -I reconcile_scans.py --check   exit 1 when the committed file is not a fresh build
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import os
+import sys
+from fractions import Fraction
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+import replay_b2_stage1 as rb  # noqa: E402
+
+CENSUS = os.path.join(HERE, "census_hodge_pairs.json")
+B1_TABLE = os.path.join(HERE, "inputs", "b1_catalog_table_57e4b969.tsv")
+B2_EXPORT = rb.INPUT
+OUT = os.path.join(HERE, "scan_reconciliation.json")
+
+B1_TABLE_SHA256 = "f50159891dd0caba8d360cac89da317cb18ccb4c93a01fabfb3154c6b7b0d4df"
+PRIMARY_WINDOW = {"h11_min": 2, "h12_max": 5}  # design_gate.json primary_window
+B1_H21 = (2, 3, 4)  # small h21 in the B1 gate (steer 42)
+B1_H11 = (15, 80)  # B1 G2 range (board post 203)
+B2_CHAMPIONS = ("ks_h60_4_a4c5f7b3b568", "ks_h61_4_2f7f7313ad51")  # board post 409
+
+
+def _in_window(h11: int, h12: int) -> bool:
+    return h11 >= PRIMARY_WINDOW["h11_min"] and h12 <= PRIMARY_WINDOW["h12_max"]
+
+
+def _benchmark(h11: int, h21: int) -> Fraction:
+    """The Lefschetz benchmark (2 + h11 + h21) / 2 that B1 and B2 both print as L."""
+    return Fraction(2 + h11 + h21, 2)
+
+
+def read_census_table(path: str = CENSUS) -> dict:
+    doc = rb._strict_load(path)
+    return {(int(a), int(b)): int(c) for a, b, c in doc["pairs"]}
+
+
+def read_b1_rows(path: str = B1_TABLE) -> list:
+    with open(path, "r", encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle, delimiter="\t"))
+
+
+def read_b2_polytopes(path: str = B2_EXPORT) -> list:
+    return rb._strict_load(path)["polytopes"]
+
+
+def build(census: dict | None = None, b1_rows: list | None = None, b2_polys: list | None = None) -> dict:
+    census = read_census_table() if census is None else census
+    b1_rows = read_b1_rows() if b1_rows is None else b1_rows
+    b2_polys = read_b2_polytopes() if b2_polys is None else b2_polys
+
+    # B1: rows per (h11, h21), checked against the census
+    b1_count: dict = {}
+    favorable = 0
+    off_benchmark = []
+    for row in b1_rows:
+        key = (int(row["h11"]), int(row["h21"]))
+        b1_count[key] = b1_count.get(key, 0) + 1
+        if row["favorable"] == "True":
+            favorable += 1
+        if rb._frac(row["L_budget"]) != _benchmark(*key):
+            off_benchmark.append(row["polytope_id"])
+    absent_from_census = sorted(k for k in b1_count if k not in census)
+    partial = [
+        {"h11": k[0], "h21": k[1], "scanned": b1_count[k], "census_rows": census[k]}
+        for k in sorted(b1_count)
+        if k in census and b1_count[k] != census[k]
+    ]
+    b1_in_window = sum(v for k, v in b1_count.items() if _in_window(*k))
+
+    # The G2 universe of B1: small h21 and 15 <= h11 <= 80
+    universe = {k: v for k, v in census.items() if k[1] in B1_H21 and B1_H11[0] <= k[0] <= B1_H11[1]}
+    absent_from_b1 = sorted(k for k in universe if k not in b1_count)
+    b1_outside = sorted(k for k in b1_count if k not in universe)
+
+    # B2: the exported Stage 1 polytopes
+    b2_count: dict = {}
+    b2_entries = []
+    for p in b2_polys:
+        key = (int(p["h11"]), int(p["h21"]))
+        b2_count[key] = b2_count.get(key, 0) + 1
+        b2_entries.append({
+            "id": p["id"],
+            "h11": key[0],
+            "h21": key[1],
+            "L_budget": p["L_budget"],
+            "L_matches_benchmark": rb._frac(p["L_budget"]) == _benchmark(*key),
+            "L_convention_assumes_h21_plus_0": "h21_plus=0" in p["L_convention"],
+            "certified_pfv_count": int(p["certified_pfv_count"]),
+        })
+    b2_entries.sort(key=lambda e: e["id"])
+    ids = {e["id"] for e in b2_entries}
+    b2_pairs = [
+        {"h11": k[0], "h21": k[1], "scanned": b2_count[k], "census_rows": census.get(k, 0),
+         "present_in_b1": k in b1_count}
+        for k in sorted(b2_count)
+    ]
+    b2_rows_outside_b1 = sum(v for k, v in b2_count.items() if k not in b1_count)
+    b2_in_window = sum(v for k, v in b2_count.items() if _in_window(*k))
+
+    # Primary window of the frozen gate (h11 >= 2, h12 <= 5)
+    window_rows = sum(v for k, v in census.items() if _in_window(*k))
+    window_pairs = sum(1 for k in census if _in_window(*k))
+    lower = b1_in_window + b2_rows_outside_b1
+    upper = b1_in_window + sum(b2_count.values())
+
+    b1_sha = rb.sha256_file(B1_TABLE)
+    b2_sha = rb.sha256_file(B2_EXPORT)
+    b2_blob = rb.git_blob_sha1(B2_EXPORT)
+
+    return {
+        "schema": "wave25_B_scan_reconciliation/1",
+        "lane": "wave25_B_ks_route_b",
+        "scope": ("Coverage of the B1 and B2 scans against census catalogue rows. Exact counts only. "
+                  "Favourability is not computed: B1's favorable flag is read as recorded and B2's "
+                  "selection as exported."),
+        "inputs": {
+            "census": {"file": "census_hodge_pairs.json", "pairs": len(census), "rows": sum(census.values())},
+            "b1_catalog": {
+                "file": "inputs/b1_catalog_table_57e4b969.tsv",
+                "sha256": b1_sha,
+                "pin_matches": b1_sha == B1_TABLE_SHA256,
+                "source": "B1 root run 57e4b969, commit 58bd369, catalog_table.tsv",
+            },
+            "b2_export": {
+                "file": "inputs/pulsar_e0375d0_stage1_pfv_results.json",
+                "sha256": b2_sha,
+                "git_blob": b2_blob,
+                "pin_matches": b2_sha == rb.EXPECTED_INPUT_SHA256 and b2_blob == rb.EXPECTED_GIT_BLOB,
+            },
+        },
+        "b1": {
+            "rows": len(b1_rows),
+            "pairs": len(b1_count),
+            "favorable_true": favorable,
+            "h21_values": sorted({k[1] for k in b1_count}),
+            "pairs_absent_from_census": [list(k) for k in absent_from_census],
+            "census_rows_at_its_pairs": sum(census.get(k, 0) for k in b1_count),
+            "pairs_fully_scanned": sum(1 for k in b1_count if census.get(k) == b1_count[k]),
+            "pairs_partially_scanned": partial,
+            "rows_off_benchmark_L": off_benchmark,
+            "rows_inside_primary_window": b1_in_window,
+        },
+        "universe": {
+            "definition": "h21 in {2,3,4} and 15 <= h11 <= 80 (B1 G2 range)",
+            "pairs": len(universe),
+            "rows": sum(universe.values()),
+            "b1_pairs_inside": sum(1 for k in b1_count if k in universe),
+            "b1_rows_inside": sum(v for k, v in b1_count.items() if k in universe),
+            "b1_pairs_outside": [list(k) for k in b1_outside],
+            "pairs_absent_from_b1": [[k[0], k[1], universe[k]] for k in absent_from_b1],
+        },
+        "b2": {
+            "polytopes": b2_entries,
+            "pairs": b2_pairs,
+            "champions_found": [c for c in B2_CHAMPIONS if c in ids],
+            "census_rows_at_its_pairs": sum(census.get(k, 0) for k in b2_count),
+            "rows_outside_b1_pairs": b2_rows_outside_b1,
+        },
+        "primary_window": {
+            "census_rows": window_rows,
+            "census_pairs": window_pairs,
+            "b1_rows": b1_in_window,
+            "b2_rows": b2_in_window,
+            "distinct_scanned_lower": lower,
+            "distinct_scanned_upper": upper,
+        },
+    }
+
+
+def _dump(doc: dict) -> str:
+    return json.dumps(doc, indent=1, sort_keys=True, allow_nan=False, ensure_ascii=False) + "\n"
+
+
+def write(path: str = OUT) -> dict:
+    doc = build()
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(_dump(doc))
+    return doc
+
+
+def verify(path: str = OUT) -> list:
+    committed = rb._strict_load(path)
+    if committed != build():
+        return ["scan_reconciliation.json differs from a fresh build from its pinned inputs"]
+    return []
+
+
+def main(argv: list | None = None) -> int:
+    args = sys.argv[1:] if argv is None else argv
+    if "--check" in args:
+        problems = verify()
+        for line in problems:
+            print("MISMATCH", line)
+        print("scan reconciliation:", "PASS" if not problems else "FAIL (%d)" % len(problems))
+        return 1 if problems else 0
+    doc = write()
+    print("wrote", OUT)
+    print("B1 rows %d over %d pairs; census rows at those pairs %d" % (
+        doc["b1"]["rows"], doc["b1"]["pairs"], doc["b1"]["census_rows_at_its_pairs"]))
+    print("primary window: distinct scanned between %d and %d of %d" % (
+        doc["primary_window"]["distinct_scanned_lower"], doc["primary_window"]["distinct_scanned_upper"],
+        doc["primary_window"]["census_rows"]))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
