@@ -1,4 +1,4 @@
-"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948, #1955, #2320, #2338, #2353 and #2364; decisions D29 to D36).
+"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948, #1955, #2320, #2338, #2353, #2364 and #2476; decisions D29 to D37).
 
 Voxel's export, schema wave25-dual-mirror-fan-crosswalk/v1 from B6b commit fcc57db5, is pinned here byte for byte as
 inputs/voxel_ks74_4_04_dual_mirror_fan_crosswalk.json (sha256 832e4be6...5ddd). The replay checks its fan-level claims
@@ -60,14 +60,27 @@ D35 with (-1, -1, -1, 0) added, the two fans carry 84 orbits in all. Seven orbit
 five carry none of the six: two of dimension 3 and three of dimension 4. Each of the five is saturated and has a normal
 ray with exactly one first-order monomial. Of the 79 orbits with a surviving monomial, 75 have affinely independent
 supports. The other four each have one affine relation, and the 2-cone's is the circuit (8, -7, -7, 6). Its circuit
-number is 8^8 6^6 / 7^14 = 782757789696 / 678223072849, which is not 1. The Hessian and the discriminant of the six-monomial
-section (board #2389, checked by photon in #2437) are not replayed, nor are the Jacobian and fiber statements of #2363.
+number is 8^8 6^6 / 7^14 = 782757789696 / 678223072849, which is not 1. The discriminant of the six-monomial section (board #2389,
+checked by photon in #2437) is taken up in D37. The Jacobian and fiber statements of #2363 are not replayed.
+
+Six-monomial export (board #2476; D37): voxel's export of the six-monomial even section is pinned as
+inputs/voxel_ks74_4_04_six_monomial_even_mirror.json (sha256 0e051ec8...beb9, 42,904 bytes) and checked orbit by orbit
+against the lane's own computation. Its crosswalk digest is the pinned crosswalk export. Its 84 cones are the lane's 84
+toric orbits, each listed in the fans its phases name. Its surviving indices and saturation indices (the gcd of the
+maximal minors) agree with the lane on every orbit, and its check labels agree with the surviving monomials, with counts
+75, 3, 5 and 1. The four dependent orbits carry one-dimensional primitive integer relations, and the 2-cone's is the
+circuit (8, -7, -7, 6) of D36. On the critical 2-cone, the normal exponents (4, 0) and (0, 2) and the index 4 of the three
+character differences are exact arithmetic, and so are the discriminant's ratio at the specialization (8, -7, -7, 6, 1, 1)
+and the determinant -37632 of the exported normalized log-Hessian. The analytic type and the sign branches of the
+discriminant stay peer-reported: photon checked the four critical points with SymPy (boards #2515 and #2569), and the
+1/15 support-minimality claim of #2497 is checked by photon in #2516.
 
 Not replayed: voxel's chamber-level claims (board #1953: Mori chambers), photon's GV continuation across the wall
 (board #1975), the flop-freeness and Kahler-cone conclusion drawn from it (board #1980), period and flux transport
 (boards #1991, #1996 and #2009), and the flux-box and primal R11 and R13 claims of board #2029. Those rest on B6b's toric
-and GLSM code and on the primal fan, which this lane does not pin, so they stay peer-reported. The genericity and Bertini steps of boards #2320 and #2338 are not replayed, and neither is
-the discriminant of board #2389 with its Hessian, which photon checked with SymPy (board #2437).
+and GLSM code and on the primal fan, which this lane does not pin, so they stay peer-reported. The genericity and Bertini steps of boards #2320 and #2338 are not replayed. The discriminant of board #2389 is
+replayed in D37 only as exact arithmetic on the pinned export; its analytic type and sign branches stay with photon's
+SymPy checks (boards #2437, #2515 and #2569).
 """
 
 from __future__ import annotations
@@ -109,6 +122,16 @@ RESIDUAL_BASE = (-1, 0, -1, -1)  # board #2338's p0: the odd pairs are divided b
 SECTION_FIVE = frozenset({(1, -1, -1, -1), (-1, 3, 0, -1), (-1, -1, 6, 7), (-1, -1, 2, -1), (-1, -1, 2, 7)})  # board #2320
 SECTION_SIX = SECTION_FIVE | {(-1, -1, -1, 0)}  # board #2353: the five monomials, with (-1, -1, -1, 0) added
 SIX_CIRCUIT = {(-1, -1, -1, 0): 8, (-1, -1, 2, -1): -7, (-1, -1, 2, 7): -7, (-1, -1, 6, 7): 6}  # board #2364's relation
+SIX_EXPORT = HERE / "inputs" / "voxel_ks74_4_04_six_monomial_even_mirror.json"  # board #2476, pinned by the digest below
+SIX_EXPORT_SHA256 = "0e051ec84f3089515396657ed920655fdaa5108a84daf189dec9af569582beb9"
+SIX_SCHEMA = "wave25-ks74-4-04-six-monomial-even-mirror/v1"
+SIX_CONDITION = "a^8 c^6 / b^14 = 782757789696/678223072849"
+SIX_LABEL_COUNTS = {
+    "independent_affine_columns": 75,
+    "relation_forces_zero_monomial_value": 3,
+    "unique_normal_linear_term": 5,
+    "unit_coefficient_circuit_product_nonunit": 1,
+}
 
 
 def _det(rows):
@@ -598,7 +621,155 @@ def replay_objects(export, bridge, handoff):
     return results
 
 
-def replay(export_path=EXPORT, bridge_path=BRIDGE, handoff_path=HANDOFF):
+def _gcd_index(rays):
+    """The index of the lattice spanned by the rays in its saturation: the gcd of their maximal minors, 1 for the zero cone."""
+    rows = sorted(rays)
+    return 1 if not rows else _minors_gcd(rows, len(rows))
+
+
+def replay_six_monomial(six, export):
+    """Replay voxel's six-monomial even-mirror export (board #2476; D37) orbit by orbit against the lane's own cones,
+    surviving monomials, cone minors and circuit. Returns (name, passed, detail) triples; every count is exact."""
+    results = []
+
+    def check(name, passed, detail=""):
+        results.append((name, bool(passed), detail))
+
+    T = _ints(EXCHANGE)
+    U = _ints(export["frame_map"]["matrix_U"])
+    mapped = {frozenset(_vecmat(r, U) for r in c) for c in _cones(export["source_mirror_fan"])}
+    target = {frozenset(c) for c in _cones(export["target_mirror_fan"])}
+    src_orbits, tgt_orbits = _faces(mapped), _faces(target)
+    union = src_orbits | tgt_orbits
+
+    orbits = six["orbit_checks"]
+    support = tuple(tuple(int(x) for x in w) for w in six["support_in_common_frame"])
+    cones = [frozenset(tuple(int(x) for x in r) for r in o["cone_rays_target_frame"]) for o in orbits]
+    six_points = sorted(SECTION_SIX)
+
+    check("the six-monomial export has the pinned schema and crosswalk digest, with 84 orbit entries",
+          six.get("schema") == SIX_SCHEMA and six["crosswalk_source"]["sha256"] == EXPORT_SHA256 and len(orbits) == 84,
+          len(orbits))
+    check("its support is the six monomials of SECTION_SIX, and its unit witness has six coefficients equal to 1",
+          frozenset(support) == SECTION_SIX and len(support) == 6
+          and [int(c) for c in six["unit_witness_support_coefficients"]] == [1] * 6, len(support))
+    i, j = (int(k) for k in six["coefficient_equality_on_exchanged_support_indices"])
+    check("the coefficient-equality indices name an exchanged pair that T swaps",
+          support[i] != support[j] and _dual_action(T, support[i]) == support[j]
+          and _dual_action(T, support[j]) == support[i], (support[i], support[j]))
+    check("the dual and mirror row actions are the transpose of T and T itself, in the lane's convention",
+          _ints(six["dual_monomial_row_action"]) == _transpose(T) and _ints(six["mirror_ray_row_action"]) == T)
+    phases_ok = all(
+        set(o["phases"]) == (({"source"} if t in src_orbits else set()) | ({"target"} if t in tgt_orbits else set()))
+        for o, t in zip(orbits, cones))
+    check("the 84 exported cones are the lane's 84 toric orbits, each listed in the fans its phases name",
+          len(set(cones)) == 84 and set(cones) == union and phases_ok, len(union))
+    check("for each of the 84 orbits the exported surviving indices name exactly the six-monomial survivors",
+          all({support[int(k)] for k in o["surviving_support_indices_zero_based"]} == set(_monomials(six_points, t))
+              for o, t in zip(orbits, cones)),
+          sum(1 for t in cones if _monomials(six_points, t)))
+    indices = [_gcd_index(t) for t in cones]
+    check("each exported saturation index is the gcd of the maximal minors of its cone, and 19 cones are singular",
+          [int(o["saturation_index"]) for o in orbits] == indices and sum(1 for k in indices if k > 1) == 19,
+          sorted(Counter(indices).items()))
+
+    labels = Counter()
+    label_ok = True
+    for o, t in zip(orbits, cones):
+        labels[o["check"]] += 1
+        survivors = _monomials(six_points, t)
+        if not survivors:
+            expected = "unique_normal_linear_term"
+        elif _affine_rank(survivors) == len(survivors):
+            expected = "independent_affine_columns"
+        elif any(int(c) == 0 for c in o.get("primitive_affine_relation", [])):
+            expected = "relation_forces_zero_monomial_value"
+        else:
+            expected = "unit_coefficient_circuit_product_nonunit"
+        label_ok = label_ok and o["check"] == expected
+    exported_counts = {k: int(v) for k, v in six["unit_witness_smoothness_check_counts"].items()}
+    check("each orbit carries the label its surviving monomials dictate, and the counts are 75, 3, 5 and 1",
+          label_ok and dict(labels) == SIX_LABEL_COUNTS and exported_counts == SIX_LABEL_COUNTS, dict(labels))
+
+    first = []
+    for o in orbits:
+        if o["check"] != "unique_normal_linear_term":
+            continue
+        rays = [tuple(int(x) for x in r) for r in o["cone_rays_target_frame"]]
+        expo = tuple(int(x) for x in o["normal_linear_exponents"])
+        w = support[int(o["support_index_zero_based"])]
+        first.append(tuple(1 + _dot(w, r) for r in rays) == expo and sum(expo) == 1 and set(expo) <= {0, 1}
+                     and sum(1 for u in six_points if tuple(1 + _dot(u, r) for r in rays) == expo) == 1
+                     and not o["surviving_support_indices_zero_based"])
+    check("each unique-first-order orbit names its one six-monomial with a unit normal exponent, and no survivor",
+          len(first) == 5 and all(first), len(first))
+
+    relations = []
+    for o in orbits:
+        if o["check"] not in ("relation_forces_zero_monomial_value", "unit_coefficient_circuit_product_nonunit"):
+            continue
+        idx = [int(k) for k in o["surviving_support_indices_zero_based"]]
+        rel = [int(c) for c in o.get("primitive_affine_relation", [])]
+        pts = [support[k] for k in idx]
+        affine = sum(rel) == 0 and all(sum(c * w[m] for c, w in zip(rel, pts)) == 0 for m in range(4))
+        relations.append(len(rel) == len(pts) and affine and math.gcd(*[abs(c) for c in rel]) == 1
+                         and _affine_rank(pts) == len(pts) - 1)
+    check("each dependent orbit's primitive affine relation is a one-dimensional integer relation on its survivors",
+          len(relations) == 4 and all(relations), len(relations))
+
+    two = [o for o in orbits if o["check"] == "unit_coefficient_circuit_product_nonunit"]
+    circuit = Fraction(8 ** 8 * 6 ** 6, 7 ** 14)
+    two_relation = {}
+    if len(two) == 1:
+        two_relation = {support[int(k)]: int(c) for k, c in
+                        zip(two[0]["surviving_support_indices_zero_based"], two[0].get("primitive_affine_relation", []))}
+    check("the 2-cone's relation is the circuit (8, -7, -7, 6) of D36, and its circuit product is 8^8 6^6 / 7^14, not 1",
+          len(two) == 1 and two_relation == SIX_CIRCUIT and two[0].get("circuit_product") == "782757789696/678223072849"
+          and circuit == Fraction(782757789696, 678223072849) and circuit != 1, str(circuit))
+
+    disc = six["discriminant"]
+    roles = disc["coefficient_roles"]
+    a, c = int(roles["a"]), int(roles["c"])
+    b = [int(k) for k in roles["b"]]
+    spec = [int(x) for x in disc["critical_specialization"]["support_coefficients"]]
+    check("the discriminant's a, b and c are the monomials (-1, -1, -1, 0), the exchanged pair and (-1, -1, 6, 7), under the stated condition",
+          disc["condition"] == SIX_CONDITION and support[a] == (-1, -1, -1, 0) and support[c] == (-1, -1, 6, 7)
+          and [support[k] for k in b] == [(-1, -1, 2, -1), (-1, -1, 2, 7)], [support[k] for k in (a, *b, c)])
+    check("the critical specialization has a = 8, b = -7, c = 6 and unit coefficients elsewhere, and satisfies the condition",
+          spec[:4] == [8, -7, -7, 6] and spec[4:] == [1, 1] and spec[b[0]] == spec[b[1]]
+          and Fraction(spec[a] ** 8 * spec[c] ** 6, spec[b[0]] ** 14) == Fraction(782757789696, 678223072849), spec)
+
+    crit_rays = [tuple(int(x) for x in r) for r in disc["cone_rays_target_frame"]]
+    crit = frozenset(crit_rays)
+    check("the critical 2-cone is one of the 84 orbits, and the discriminant's relation is that orbit's relation",
+          crit in cones and orbits[cones.index(crit)].get("primitive_affine_relation") == disc["primitive_relation"]
+          and [int(c) for c in disc["primitive_relation"]] == [8, -7, -7, 6], str(sorted(crit_rays)))
+    exps = {str(k): [1 + _dot(support[k], r) for r in crit_rays] for k in (4, 5)}
+    exported = {k: [int(x) for x in v] for k, v in disc["other_support_normal_exponents_on_cone"].items()}
+    check("on the critical cone the other two monomials have normal exponents (4, 0) and (0, 2), as exported",
+          exps == {"4": [4, 0], "5": [0, 2]} and exported == exps, exps)
+    diffs = [tuple(support[k][m] - support[0][m] for m in range(4)) for k in (1, 2, 3)]
+    minors = [abs(p[2] * q[3] - p[3] * q[2]) for p, q in itertools.combinations(diffs, 2)]
+    check("the three character differences from (-1, -1, -1, 0) lie in the critical orbit's lattice and span index 4, as exported",
+          all(_dot(d, r) == 0 for d in diffs for r in crit_rays) and math.gcd(*minors) == 4
+          and int(disc["tangent_character_index"]) == 4, math.gcd(*minors))
+    H = [[int(x) for x in row] for row in disc["log_hessian_normalized_at_monomial_values_relation"]]
+    det = H[0][0] * H[1][1] - H[0][1] * H[1][0]
+    check("the exported normalized log-Hessian has determinant -37632 (arithmetic on the exported matrix only)",
+          det == int(disc["log_hessian_det"]) == -37632, det)
+    unit = [int(x) for x in six["unit_witness_support_coefficients"]]
+    unit_ratio = Fraction(unit[a] ** 8 * unit[c] ** 6, unit[b[0]] ** 14)
+    check("the all-unit witness is off the discriminant: its ratio is 1, which differs from 782757789696/678223072849",
+          unit_ratio == 1 and unit_ratio != Fraction(782757789696, 678223072849), str(unit_ratio))
+
+    singular = [t for t in cones if _gcd_index(t) > 1]
+    survivor_counts = Counter(len(_monomials(six_points, t)) for t in singular)
+    check("each of the 19 singular cones carries exactly one six-monomial survivor, so the unit section restricts to a nonvanishing monomial there",
+          len(singular) == 19 and survivor_counts == Counter({1: 19}), sorted(survivor_counts.items()))
+    return results
+
+
+def replay(export_path=EXPORT, bridge_path=BRIDGE, handoff_path=HANDOFF, six_path=SIX_EXPORT):
     """Replay the export. Refuses an export whose bytes are not the pinned bytes."""
     digest = hashlib.sha256(Path(export_path).read_bytes()).hexdigest()
     if digest != EXPORT_SHA256:
@@ -615,7 +786,11 @@ def replay(export_path=EXPORT, bridge_path=BRIDGE, handoff_path=HANDOFF):
         pinned_by_export = export["source_input_sha256"][key]
         digests.append((f"B6b's {label} digest equals the lane's {label} file", local == pinned_by_export,
                         local[:8]))
-    return digests + replay_objects(export, bridge, handoff)
+    six_digest = hashlib.sha256(Path(six_path).read_bytes()).hexdigest()
+    if six_digest != SIX_EXPORT_SHA256:
+        raise ValueError(f"{Path(six_path).name}: sha256 {six_digest} is not the pinned {SIX_EXPORT_SHA256}")
+    six = sj.load(str(six_path))
+    return digests + replay_objects(export, bridge, handoff) + replay_six_monomial(six, export)
 
 
 def main():

@@ -1,4 +1,4 @@
-"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948, #1955, #1961, #1980, #2029, #2045, #2151, #2186, #2261, #2291, #2320, #2338, #2353 and #2364; decisions D29 to D36).
+"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948, #1955, #1961, #1980, #2029, #2045, #2151, #2186, #2261, #2291, #2320, #2338, #2353, #2364 and #2476; decisions D29 to D37).
 
 The replay pins the export byte for byte and checks its fan-level claims against the lane's own inputs. Each mutation
 below changes one thing in a copy of the export, and the replay must then report a failure on the named check.
@@ -40,12 +40,12 @@ def test_export_bytes_are_the_pinned_bytes():
 def test_replay_passes_every_check_on_the_pinned_inputs():
     results = cw.replay()
     assert _failed(results) == []
-    assert len(results) == 60
+    assert len(results) == 79
 
 
 def test_main_reports_pass_and_returns_zero(capsys):
     assert cw.main() == 0
-    assert "crosswalk replay: PASS | checks 60/60" in capsys.readouterr().out
+    assert "crosswalk replay: PASS | checks 79/79" in capsys.readouterr().out
 
 
 def test_mutation_dropping_a_target_cone_breaks_the_count_and_the_pseudomanifold():
@@ -422,3 +422,144 @@ def test_rank_and_minor_gcds_on_small_matrices():
     assert cw._minors_gcd([(2, 0, 0, 0), (0, 3, 0, 0)], 1) == 1
     assert cw._minors_gcd([(2, 0, 0, 0), (0, 2, 0, 0)], 2) == 4
     assert cw._affine_rank([(0, 0, 0, 0), (1, 0, 0, 0)]) == 2
+
+
+def test_six_monomial_export_bytes_are_the_pinned_bytes():
+    data = cw.SIX_EXPORT.read_bytes()
+    assert hashlib.sha256(data).hexdigest() == cw.SIX_EXPORT_SHA256
+    assert len(data) == 42904
+
+
+def test_six_monomial_export_with_other_bytes_is_refused(tmp_path):
+    tampered = tmp_path / "six.json"
+    tampered.write_bytes(cw.SIX_EXPORT.read_bytes() + b" ")
+    with pytest.raises(ValueError, match="is not the pinned"):
+        cw.replay(six_path=tampered)
+
+
+def _six_objects():
+    return sj.load(str(cw.EXPORT)), sj.load(str(cw.SIX_EXPORT))
+
+
+def _six_mutated(mutate):
+    export, six = _six_objects()
+    mutate(six)
+    return _failed(cw.replay_six_monomial(six, export))
+
+
+def test_the_six_monomial_checks_pass_on_the_pinned_inputs_by_name():
+    passed = {name: ok for name, ok, _ in cw.replay()}
+    for name in (
+        "the six-monomial export has the pinned schema and crosswalk digest, with 84 orbit entries",
+        "the 84 exported cones are the lane's 84 toric orbits, each listed in the fans its phases name",
+        "each exported saturation index is the gcd of the maximal minors of its cone, and 19 cones are singular",
+        "each orbit carries the label its surviving monomials dictate, and the counts are 75, 3, 5 and 1",
+        "the 2-cone's relation is the circuit (8, -7, -7, 6) of D36, and its circuit product is 8^8 6^6 / 7^14, not 1",
+        "the discriminant's a, b and c are the monomials (-1, -1, -1, 0), the exchanged pair and (-1, -1, 6, 7), under the stated condition",
+        "the critical specialization has a = 8, b = -7, c = 6 and unit coefficients elsewhere, and satisfies the condition",
+        "the exported normalized log-Hessian has determinant -37632 (arithmetic on the exported matrix only)",
+        "each of the 19 singular cones carries exactly one six-monomial survivor, so the unit section restricts to a nonvanishing monomial there",
+    ):
+        assert passed[name] is True, name
+
+
+def test_gcd_index_of_small_cones():
+    assert cw._gcd_index(frozenset()) == 1
+    assert cw._gcd_index(cw.IDENTITY4) == 1
+    assert cw._gcd_index(((1, 0, 0, 0), (1, 2, 0, 0))) == 2
+
+
+def test_mutation_understating_a_saturation_index_breaks_the_gcd_check():
+    def mutate(six):
+        orbit = next(o for o in six["orbit_checks"] if int(o["saturation_index"]) == 1)
+        orbit["saturation_index"] = 2
+
+    failed = _six_mutated(mutate)
+    assert any("each exported saturation index is the gcd" in name for name in failed)
+
+
+def test_mutation_dropping_a_surviving_index_breaks_the_survivor_check():
+    def mutate(six):
+        orbit = next(o for o in six["orbit_checks"] if len(o["surviving_support_indices_zero_based"]) >= 2)
+        orbit["surviving_support_indices_zero_based"] = orbit["surviving_support_indices_zero_based"][1:]
+
+    failed = _six_mutated(mutate)
+    assert any("the exported surviving indices name exactly the six-monomial survivors" in name for name in failed)
+
+
+def test_mutation_relabelling_the_circuit_orbit_breaks_the_label_counts():
+    def mutate(six):
+        orbit = next(o for o in six["orbit_checks"] if o["check"] == "unit_coefficient_circuit_product_nonunit")
+        orbit["check"] = "independent_affine_columns"
+
+    failed = _six_mutated(mutate)
+    assert any("each orbit carries the label its surviving monomials dictate" in name for name in failed)
+
+
+def test_mutation_breaking_the_circuit_relation_is_caught():
+    def mutate(six):
+        orbit = next(o for o in six["orbit_checks"] if o["check"] == "unit_coefficient_circuit_product_nonunit")
+        orbit["primitive_affine_relation"][3] = 5
+
+    failed = _six_mutated(mutate)
+    assert any("the 2-cone's relation is the circuit" in name for name in failed)
+    assert any("each dependent orbit's primitive affine relation" in name for name in failed)
+
+
+def test_mutation_changing_the_discriminant_condition_is_caught():
+    def mutate(six):
+        six["discriminant"]["condition"] = "a^8 c^6 / b^14 = 1"
+
+    failed = _six_mutated(mutate)
+    assert any("the discriminant's a, b and c are the monomials" in name for name in failed)
+
+
+def test_mutation_changing_a_hessian_entry_is_caught():
+    def mutate(six):
+        six["discriminant"]["log_hessian_normalized_at_monomial_values_relation"][0][0] = 169
+
+    failed = _six_mutated(mutate)
+    assert any("the exported normalized log-Hessian has determinant" in name for name in failed)
+
+
+def test_mutation_moving_the_unit_witness_off_the_all_ones_point_is_caught():
+    def mutate(six):
+        six["unit_witness_support_coefficients"][0] = 2
+
+    failed = _six_mutated(mutate)
+    assert any("its unit witness has six coefficients equal to 1" in name for name in failed)
+    assert any("the all-unit witness is off the discriminant" in name for name in failed)
+
+
+def test_mutation_dropping_a_ray_from_the_critical_cone_is_caught():
+    def mutate(six):
+        six["discriminant"]["cone_rays_target_frame"] = six["discriminant"]["cone_rays_target_frame"][:1]
+
+    failed = _six_mutated(mutate)
+    assert any("the critical 2-cone is one of the 84 orbits" in name for name in failed)
+    assert any("on the critical cone the other two monomials" in name for name in failed)
+
+
+def test_mutation_using_the_mirror_action_as_the_dual_action_is_caught():
+    def mutate(six):
+        six["dual_monomial_row_action"] = six["mirror_ray_row_action"]
+
+    failed = _six_mutated(mutate)
+    assert any("the dual and mirror row actions are the transpose of T" in name for name in failed)
+
+
+def test_mutation_raising_a_first_order_exponent_is_caught():
+    def mutate(six):
+        orbit = next(o for o in six["orbit_checks"] if o["check"] == "unique_normal_linear_term")
+        orbit["normal_linear_exponents"][0] = 2
+
+    failed = _six_mutated(mutate)
+    assert any("each unique-first-order orbit names its one six-monomial" in name for name in failed)
+
+
+def test_mutation_pairing_non_exchanged_indices_is_caught():
+    def mutate(six):
+        six["coefficient_equality_on_exchanged_support_indices"] = [0, 1]
+
+    failed = _six_mutated(mutate)
+    assert any("the coefficient-equality indices name an exchanged pair" in name for name in failed)
