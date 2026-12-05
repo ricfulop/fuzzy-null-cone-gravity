@@ -63,7 +63,7 @@ The single source of truth is `spectrum_defs.py`. The builder `build_inputs.py` 
 
 - `sm_light_spectrum_v1.json` with `sm_light_spectrum_v1.sha256.json`: the light-spectrum declaration, consumed by Lane A and the gate owner.
 - `controls.json` with `controls.sha256.json`: the T3 to T6 control values.
-- `design_gate.json` (frozen in commit edcef8f, before any computation) and `decisions.tsv` (15 rows, D01 to D15, no duplicates).
+- `design_gate.json` (frozen in commit edcef8f, before any computation) and `decisions.tsv` (16 rows, D01 to D16, no duplicates).
 - `unit2_trace_completion_results.json` with `unit2_trace_completion_results.sha256.json` (sha256 5c3563116333000d158bdea95056cc731b76bba679a9baf00d40461a4eda9e4a): the U2-T2b record, described in the Unit 2 section.
 
 ## Honest Open Limits
