@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "experiment": "wave25-C2a-G0-F1-table-v-chiral-index",
+  "frozen_gate_revision": 3,
+  "run_count": 1,
+  "hypothesis": "An exact transcription of the F1 SU(5)-charged Table V rows reproduces three net 10+bar5 families and zero SU(5)^3 anomaly.",
+  "inputs": [
+    "design_gate.json",
+    "source_table_f1.json"
+  ],
+  "input_sha256": {
+    "source_table_f1.json": "d16d6dd9daef822bf11cef510989a1c2852b57a4f7fdd5caa07a6cf80b8d42fa"
+  },
+  "primary_source": {
+    "arxiv_id": "hep-th/9701057v3",
+    "table": "V",
+    "human_page": 25,
+    "pdf_sha256": "668a9918a5b45d7324425f256e97e362cdbbefaffeb34fb31e350bde6e39c28c"
+  },
+  "frozen_expected": {
+    "left_10": 6,
+    "left_bar10": 3,
+    "left_5": 9,
+    "left_bar5": 12,
+    "net_10_families": 3,
+    "net_bar5_families": 3,
+    "vectorlike_5_pairs": 9,
+    "su5_cubic_anomaly_coefficient": 0,
+    "u1_charge_coordinates_per_row": 4,
+    "all_charge_coordinates_integral": true
+  },
+  "run": {
+    "backend": "ssh",
+    "host": "100.76.107.42",
+    "expected_host_identity": "spark-0808",
+    "platform": "Linux aarch64",
+    "threads": 1,
+    "cloud_spend_usd": 0,
+    "loadavg_1m_max": 24.0,
+    "estimated_peak_rss_mib": 64,
+    "minimum_mem_available_multiple": 2,
+    "memory_guard_before_audit": true,
+    "peak_rss_recorded": true
+  },
+  "stages": [
+    {"phase": "guard", "of": 1, "unit": "preflight_checks"},
+    {"phase": "audit", "of": 8, "unit": "source_rows"},
+    {"phase": "export", "of": 1, "unit": "handoff"}
+  ],
+  "stop_rules": [
+    "Stop before source arithmetic if host identity, platform, load, or memory preflight fails.",
+    "Report SCOPED_FAIL on any source-row hash or expected-index mismatch; do not infer a parity or stabilization verdict."
+  ],
+  "outputs": ["results.json", "handoff.json", "stdout JSON summary"]
+}

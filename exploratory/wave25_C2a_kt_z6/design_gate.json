@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "design_gate_revision": 2,
+  "design_gate_revision": 3,
   "wave": "25",
   "lane": "C2a",
   "title": "Kakushadze-Tye asymmetric Z6 F1 heterotic model: C1 plus exact matter-parity feasibility",
-  "status_at_freeze": "DESIGN_FROZEN_NO_SWEEP_REVISION_1",
+  "status_at_freeze": "G0_TABLE_V_PARTIAL_AUDIT_FROZEN_REVISION_3",
   "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
-  "supersedes_gate_commit": "3d2eee9",
+  "supersedes_gate_commit": "cdfdf19",
   "quarantine_check": {
     "forbidden_ancestor": "c3c4dca",
     "merge_base_is_ancestor_exit_code": 1
@@ -64,12 +64,47 @@
     "C1_AND_C2_PATH_GO": "G0, G1, and G2 all PASS for the same frozen F1 construction and compatible symmetry-breaking path.",
     "do_not_promote": "Any OPEN gate keeps its corresponding link OPEN. A scoped failure does not kill other asymmetric-orbifold bases or the broader heterotic branch."
   },
+  "g0_table_v_partial_audit": {
+    "status": "FROZEN_BEFORE_RUN",
+    "question": "Does an exact encoding of the SU(5)-charged F1 Table V multiplets reproduce the source's three-family chiral indices and SU(5)^3 anomaly cancellation?",
+    "scope": "Only SU(5)-charged entries in the F1 column of Table V (human page 25), including their sector, multiplicity, conjugation, and integral U(1)^4 charge vector. The adjoint 24 is recorded as a neutral control. SU(5)-singlet and SU(3)-charged rows are excluded.",
+    "source": "Kakushadze and Tye, hep-th/9701057v3, Table V, p. 25; arXiv PDF SHA-256 is recorded in source_table_f1.json.",
+    "frozen_input_sha256": {
+      "source_table_f1.json": "d16d6dd9daef822bf11cef510989a1c2852b57a4f7fdd5caa07a6cf80b8d42fa",
+      "g0_run_plan.json": "a55064d4941c4ee6ab876eaf1807b9d2a0fb1209248ec89eaa36e5a8bc29815e"
+    },
+    "frozen_expected": {
+      "left_10": 6,
+      "left_bar10": 3,
+      "left_5": 9,
+      "left_bar5": 12,
+      "net_10_families": 3,
+      "net_bar5_families": 3,
+      "vectorlike_5_pairs": 9,
+      "su5_cubic_anomaly_coefficient": 0,
+      "u1_charge_coordinates_per_row": 4,
+      "all_charge_coordinates_integral": true
+    },
+    "pass": "The transcribed charged rows match the pinned Table V source record, both chiral indices equal three, the nine vectorlike 5+bar5 pairs are recovered, every charge vector has four integer coordinates, and the net SU(5)^3 anomaly is zero.",
+    "fail": "Any frozen source-row mismatch, wrong chiral index, nonintegral/wrong-length charge vector, or nonzero net SU(5)^3 anomaly.",
+    "scope_limit": "A pass certifies only this bounded Table V arithmetic/source transcription. G0 remains partial; it does not establish the complete F1 spectrum, the GS/Stueckelberg map, an exact matter-parity remnant, couplings, or C1 stabilization."
+  },
   "run_policy": {
-    "runs_authorized_by_this_gate": false,
+    "runs_authorized_by_this_gate": true,
     "remote_spend_usd": 0,
-    "gpu": "not authorized; no remote or DGX job",
-    "local_sweeps": "none before this revision is committed; any later computation must be a deterministic bounded spectrum/coupling audit with its own explicit run plan",
-    "parallelism": "at most one heavy local job and at most two threads per job, subject to the Mac load guard",
+    "gpu": "not used; this is a deterministic CPU-only source-table audit",
+    "backend": "tracked SSH job on the user's DGX Spark host 100.76.107.42 (spark-0808), as permitted by Director steer #143; no cloud spend",
+    "launch_unit": "One run of the frozen G0 Table V partial audit only; no candidate scan, parameter sweep, sampling, or model inference.",
+    "runtime_guards": {
+      "threads_per_job": 1,
+      "loadavg_1m_max": 24.0,
+      "estimated_peak_rss_mib": 64,
+      "minimum_mem_available_multiple": 2,
+      "check_in_process_before_audit": true,
+      "record_peak_rss": true,
+      "target_platform": "Linux aarch64"
+    },
+    "parallelism": "At most one heavy job in this track; one CPU thread. On spark-0808, obey the in-process MemAvailable >= 2 x estimated peak RSS and load guards; abort before the audit if either fails.",
     "prohibited": [
       "Do not import, copy, or execute quarantined c3c4dca or its descendants.",
       "Do not edit paper1, paper2, paper3_su3_kms, or paper4_4d_graviton_bootstrap.",
