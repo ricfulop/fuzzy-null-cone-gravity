@@ -56,10 +56,11 @@
       "source": "arXiv:2203.02029v2",
       "title": null,
       "checks": ["R2-03"],
-      "text_checks": [],
+      "text_checks": ["TC-20", "TC-21", "TC-22", "TC-23"],
       "fetches": [
         {"method": "curl of the arXiv abstract page (saved)", "date": "2026-12-04", "root": "scratchpad", "file": "fetch_r2_arxiv_2203_02029_abs/abs.html", "bytes": 41413, "sha256": "b8b5e49a8a7e3b03790b3265705291378dcb242d0104e95896f50b417204ce99", "inline": false},
-        {"method": "alphaXiv get_paper_content, fullText; returned inline in this session and not saved (the Sec. II sentence and the PDF abstract wording)", "date": "2026-12-04", "root": null, "file": null, "bytes": null, "sha256": null, "inline": true}
+        {"method": "alphaXiv get_paper_content, fullText; returned inline in this session and not saved (the Sec. II sentence and the PDF abstract wording); superseded by the saved PDF text on the next line, which no check takes from this return", "date": "2026-12-04", "root": null, "file": null, "bytes": null, "sha256": null, "inline": true},
+        {"method": "curl of the arXiv PDF arXiv:2203.02029v2 (saved as paper.pdf, 1163116 bytes, sha256 f72d31165804e4f5af4c03d5a8b19fc669de560d286104d87c5cd7e73a465150); pdftotext text saved as paper_raw.txt; exposure sentence at lines 36-37 and Sec. II sensitivity sentence at line 125 (PDF page 4)", "date": "2026-12-04", "root": "scratchpad", "file": "fetch_r2_arxiv_2203_02029v2_pdf/paper_raw.txt", "bytes": 22860, "sha256": "09b00b0b61098b4655132c5163f3cabbf8ab55b1713ec6eb9ad8b95b32ad0301", "inline": false}
       ]
     },
     {

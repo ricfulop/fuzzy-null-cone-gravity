@@ -40,6 +40,12 @@
       "sha256": "b8b5e49a8a7e3b03790b3265705291378dcb242d0104e95896f50b417204ce99"
     },
     {
+      "retrieval": "RR05",
+      "file": "scratchpad/fetch_r2_arxiv_2203_02029v2_pdf/paper_raw.txt",
+      "bytes": 22860,
+      "sha256": "09b00b0b61098b4655132c5163f3cabbf8ab55b1713ec6eb9ad8b95b32ad0301"
+    },
+    {
       "retrieval": "RR06",
       "file": "tool-results/mcp-alphaxiv-get_paper_content-1796431710858-gpi62h.txt",
       "bytes": 79998,
@@ -167,17 +173,17 @@
       "segments": [
         {
           "index": 1,
-          "text": "HK is expected to acquire an unprecedented exposure of 3.8 Mton-year over a period of 20 years starting in 2027.",
+          "text": "HK is expected to acquire an unprecedented exposure of 3.8 Mton-year over a period of 20 years",
           "status": "FOUND",
-          "file": "scratchpad/fetch_r2_arxiv_2203_02029_abs/abs.html",
-          "position": 915
+          "file": "scratchpad/fetch_r2_arxiv_2203_02029v2_pdf/paper_raw.txt",
+          "position": 1349
         },
         {
           "index": 2,
-          "text": "[inline] With 20 years of data, Hyper-K will reach a proton decay sensitivity of 10^35 years for p \u2192 \u03c00 e+",
-          "status": "INLINE",
-          "file": null,
-          "position": null
+          "text": "With 20 years of data, Hyper-K will reach a proton decay sensitivity of 10^35 years for p \u2192 \u03c00 e+",
+          "status": "FOUND",
+          "file": "scratchpad/fetch_r2_arxiv_2203_02029v2_pdf/paper_raw.txt",
+          "position": 4457
         }
       ],
       "journal_line": null,
@@ -1006,16 +1012,64 @@
           "position": 525491
         }
       ]
+    },
+    {
+      "id": "TC-20",
+      "supports": "R2-03 (Sec. II sensitivity sentence: 10^35 yr for p -> e+ pi0, PDF page 4, no CL)",
+      "retrieval": "RR05",
+      "mode": "found",
+      "status": "LOCATED",
+      "segments": [
+        {
+          "index": 1,
+          "text": "With 20 years of data, Hyper-K will reach a proton decay sensitivity of 10^35 years for p \u2192 \u03c00 e+",
+          "status": "FOUND",
+          "file": "scratchpad/fetch_r2_arxiv_2203_02029v2_pdf/paper_raw.txt",
+          "position": 4457
+        }
+      ]
+    },
+    {
+      "id": "TC-21",
+      "supports": "R2-03 (exposure sentence, Introduction, lines 36-37)",
+      "retrieval": "RR05",
+      "mode": "found",
+      "status": "LOCATED",
+      "segments": [
+        {
+          "index": 1,
+          "text": "HK is expected to acquire an unprecedented exposure of 3.8 Mton-year over a period of 20 years",
+          "status": "FOUND",
+          "file": "scratchpad/fetch_r2_arxiv_2203_02029_abs/abs.html",
+          "position": 915
+        }
+      ]
+    },
+    {
+      "id": "TC-22",
+      "supports": "R2-03 (no 90% figure in the saved RR05 texts, so the sensitivity carries no stated CL)",
+      "retrieval": "RR05",
+      "mode": "absent",
+      "status": "ABSENT_CONFIRMED",
+      "files_with_text": []
+    },
+    {
+      "id": "TC-23",
+      "supports": "R2-03 (no confidence-level wording in the saved RR05 texts)",
+      "retrieval": "RR05",
+      "mode": "absent",
+      "status": "ABSENT_CONFIRMED",
+      "files_with_text": []
     }
   ],
   "summary": {
-    "quote_segments_found": 43,
-    "quote_segments_inline": 1,
+    "quote_segments_found": 44,
+    "quote_segments_inline": 0,
     "quote_segments_not_found": 0,
     "quote_checks_ok": 24,
     "quote_checks_flagged": 0,
-    "text_checks_located": 17,
-    "text_checks_absent_confirmed": 5,
+    "text_checks_located": 19,
+    "text_checks_absent_confirmed": 7,
     "text_checks_failed": 0
   }
 }

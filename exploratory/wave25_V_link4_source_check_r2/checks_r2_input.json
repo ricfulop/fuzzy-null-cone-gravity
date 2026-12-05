@@ -116,8 +116,8 @@
         "located": true,
         "primary": true,
         "source_id": "arXiv:2203.02029v2",
-        "locator": "arXiv abstract page (saved by curl): the exposure sentence; Sec. II sensitivity sentence (inline, not saved)",
-        "quote": "HK is expected to acquire an unprecedented exposure of 3.8 Mton-year over a period of 20 years starting in 2027. ... [inline] With 20 years of data, Hyper-K will reach a proton decay sensitivity of 10^35 years for p → π0 e+",
+        "locator": "arXiv:2203.02029v2, saved PDF text (paper_raw.txt): exposure sentence at lines 36-37 (Introduction); sensitivity sentence at line 125 (Sec. II, PDF page 4)",
+        "quote": "HK is expected to acquire an unprecedented exposure of 3.8 Mton-year over a period of 20 years ... With 20 years of data, Hyper-K will reach a proton decay sensitivity of 10^35 years for p → π0 e+",
         "quote_order": "sequence",
         "relation": "gt",
         "values": [
@@ -131,7 +131,7 @@
         },
         "journal_line": null
       },
-      "note": "Neither the arXiv abstract page nor the Sec. II sentence states a confidence level, which agrees with the builder's not_stated. The abstract page states 'starting in 2027' (saved). The 10^35 yr sentence comes from an alphaXiv return that was not saved to disk, so that segment is INLINE: reported, not checked."
+      "note": "The saved PDF text (paper_raw.txt) carries both sentences: the exposure at lines 36-37 and the sensitivity at line 125 (Sec. II, PDF page 4). Its only confidence-level statements are the 68% CL for delta-CP (lines 331 and 334), and it contains no '90%' and no 'confidence' (TC-22, TC-23). The sensitivity therefore states no CL, which agrees with the builder's not_stated. The relation gt is the gate's definition for a projected sensitivity (a lower bound on the lifetime), not a printed inequality. The earlier alphaXiv return of the Sec. II sentence was not saved; it stays in the retrieval log (RR05) and no check uses it."
     },
     {
       "check_id": "R2-04",

@@ -3,15 +3,15 @@ ALL	lt_le_one_upper_class	lt and le share one upper-bound class: strictness does
 ALL	approx_le_separate_class	a source approximate bound (approx_le, the similar-to sign) is a different class from the builder's exact le, so that pairing is a relation MISMATCH (verdict_r2 docstring; R2-17)
 ALL	not_stated_is_omitted	an identifier value not_stated counts as omitted; both sides not stated agree (design_gate.json identifier_rules)
 ALL	source_count_is_entry_count_mismatch	a source list with a different entry count is an entry_count MISMATCH; the builder's count is validated (changed in this round; no real-input verdict changes; see test_pm_entry_count_differs_is_mismatch)
-ALL	inline_segments_not_checked	[inline] segments are reported, not checked (check_quotes_r2.py); the R2-03 value depends on an inline segment (open limit)
+ALL	inline_segments_not_checked	[inline] segments are reported, not checked (check_quotes_r2.py); after the R2-03 closure no round-2 check quotes an inline segment
 ALL	eq_unc_expansion	each parenthesised digit is in the last printed place of the central value (design_gate.json value_rules; R2-20)
 ALL	relation_glyph_lost	the extraction drops some relation glyphs (printed as a dot): R2-18 and the R2-19 abstract; see those checks
 ALL	restatement_not_verdict	label and wording requests (xenon simplified and full simulation; lattice sigma-level and model labels; krypton highly-motivated) are restatement requests, not verdicts
 R2-01	verdict_VERIFIED	value 2.4e34, channel, CL 90% and exposure 450 kt-yr agree with the abstract of arXiv:2010.16098v2 (saved text lines 552-586)
 R2-02	verdict_VERIFIED	7.8e34 yr is the 90% CL UL entry in TABLE I (lines 1166-1173), with the 1.9 Mton-yr one-tank exposure from the Table XLVIII lead-in (lines 13932-13933)
 R2-02	projection_not_discovery	the same row prints 6.3e34 yr as the 3 sigma discovery entry (TC-01, lines 1174-1176); the builder's 7.8e34 is the 90% CL entry, not a discovery
-R2-03	verdict_VERIFIED	the exposure of 3.8 Mton-yr over 20 years is in the saved abstract page of arXiv:2203.02029v2; the 10^35 yr value is in an inline Sec. II segment
-R2-03	inline_basis_open	the 10^35 yr sentence is in no saved file (checked against the saved abstract page); the value rests on the inline alphaXiv return; saving Sec. II would close it
+R2-03	verdict_VERIFIED	the exposure of 3.8 Mton-yr over 20 years (saved PDF text of arXiv:2203.02029v2, lines 36-37) and the 10^35 yr sensitivity (line 125, PDF page 4) are both in the saved text; the saved text states no confidence level for the sensitivity (its only CL statements are the 68% CL for delta-CP, lines 331 and 334; TC-22, TC-23); gt is the gate definition for a projected sensitivity
+R2-03	inline_basis_closed	the 10^35 yr sentence was first read from an inline alphaXiv return that was not saved; the return stays in the retrieval log (RR05, marked not saved) and no check takes a segment from it
 R2-04	verdict_AMBIGUOUS	the 8.7e33 to 1.1e34 range is for p -> e+ pi0 (MISMATCH on channel) and the source states no CL (AMBIGUOUS); precedence gives AMBIGUOUS
 R2-04	label_unsupported	full simulation is not supported: the TDR says reconstruction was not applied and that energy smearing simulated its effects (lines 14438-14442)
 R2-04	amended_report	the amended E1b report (c18effe0) attributes this range to p -> e+ pi0 per the earlier check; #236 as posted is scored

@@ -2,11 +2,11 @@
 
 **Scope.** 24 checks on numbers posted after round 1: cobalt (#217, E1a record v1.3; R2-01 to R2-03), xenon (#236, with the amended E1b report c18effe0; R2-04 to R2-07), lattice (#146 and #174; R2-08 to R2-15), krypton (#219; R2-16 to R2-22) and spline (#178 and #267; R2-23 and R2-24). Each builder number was compared with primary text retrieved for this round, under the frozen gate `design_gate.json` (commit a34874f). The verifier changes no builder number. Mismatches and ambiguities are for the builders to decide.
 
-**Result.** Of 24 checks: 11 VERIFIED, 11 AMBIGUOUS, 1 MISMATCH, 1 UNSOURCED. R2-03 is provisional (open limit 1).
+**Result.** Of 24 checks: 11 VERIFIED, 11 AMBIGUOUS, 1 MISMATCH, 1 UNSOURCED.
 
 - Two builder values are not supported by their source as posted: **R2-16** (krypton: five conservative Table III rows; the table labels one) and **R2-18** (krypton: a factor-2 buffer in f_CD; the paper has no buffer).
 - One range carries the wrong channel: **R2-04** (xenon). The 8.7 × 10³³ to 1.1 × 10³⁴ yr range at 400 kt·yr is the p → e⁺π⁰ sensitivity, not p → ν̄K⁺.
-- **R2-03** (cobalt) is VERIFIED only provisionally: its 10³⁵ yr value comes from a segment that is not saved to disk.
+- **R2-03** (cobalt) is VERIFIED on saved text: its exposure (3.8 Mt·yr over 20 yr) and its 10³⁵ yr sensitivity (Sec. II, PDF page 4) are both in the saved PDF text of arXiv:2203.02029v2, which states no CL for the sensitivity.
 - All 15 arithmetic reproduction rows recompute to the stated values (REP-01, REP-02a, REP-02b, REP-02c, REP-02d, REP-03a, REP-03b, REP-03c, REP-03d, REP-04a, REP-04b, REP-05, REP-06, REP-09a, REP-09b). Text checks behind the other two rows: REP-07: text check TC-14 LOCATED (saved RR01 text); REP-08: text checks TC-15 LOCATED and TC-16 LOCATED (saved RR16 text).
 
 **Family flags.** Lattice and spline are the haiku family, the same as this verifier. Their checks are scored under the same rules and flagged, as the gate requires. They do not satisfy the cross-family steer.
@@ -17,7 +17,7 @@
 |---|---|---|---|---|---|---|
 | R2-01 | #217 swift-cobalt | Super-Kamiokande observed 90% CL lower limit on tau/B, p -> e+ pi0 | > 2.4e34 yr (channel: p->e+pi0, cl: 90%, exposure: 450) | > 2.4e34 yr (channel: p->e+pi0, cl: 90%, exposure: 450) | **VERIFIED** | none |
 | R2-02 | #217 swift-cobalt | Hyper-Kamiokande one-tank 10-year projected 90% CL sensitivity, p -> e+ pi0 | > 7.8e34 yr (channel: p->e+pi0, cl: 90%, exposure: 1900, configuration: one_tank) | > 7.8e34 yr (channel: p->e+pi0, cl: 90%, exposure: 1900, configuration: one_tank) | **VERIFIED** | none |
-| R2-03 | #217 swift-cobalt | Hyper-Kamiokande Snowmass projected sensitivity, p -> e+ pi0, 3.8 Mt-yr over 20 years | > 1.0e35 yr (channel: p->e+pi0, exposure: 3800) | > 1e35 yr (channel: p->e+pi0, exposure: 3800) [inline segment, not saved] | **VERIFIED** (provisional) | none |
+| R2-03 | #217 swift-cobalt | Hyper-Kamiokande Snowmass projected sensitivity, p -> e+ pi0, 3.8 Mt-yr over 20 years | > 1.0e35 yr (channel: p->e+pi0, exposure: 3800) | > 1e35 yr (channel: p->e+pi0, exposure: 3800) | **VERIFIED** | none |
 | R2-04 | #236 swift-xenon | DUNE 400 kt-yr range of the p -> e+ pi0 limit, labelled in #236 as the p -> nubar K+ corridor | 8.7e33 to 1.1e34 yr (channel: p->nubarK+, cl: 90%, exposure: 400) | 8.7e33 to 1.1e34 yr (channel: p->e+pi0, exposure: 400) | **AMBIGUOUS** | MISMATCH both_stated_differ (channel); AMBIGUOUS source_silent (cl) |
 | R2-05 | #236 swift-xenon | DUNE 400 kt-yr 90% CL lower limit, p -> nubar K+ | > 1.3e34 yr (channel: p->nubarK+, cl: 90%, exposure: 400) | > 1.3e34 yr (channel: p->nubarK+, cl: 90%, exposure: 400) | **VERIFIED** | none |
 | R2-06 | #236 swift-xenon | Hyper-Kamiokande one-tank 10-year 90% CL sensitivity, p -> nubar K+, 1.9 Mt-yr | > 3.2e34 yr (channel: p->nubarK+, cl: 90%, exposure: 1900, configuration: one_tank) | > 3.2e34 yr (channel: p->nubarK+, cl: 90%, exposure: 1900, configuration: one_tank) | **VERIFIED** | none |
@@ -44,7 +44,7 @@ The verdict is the highest class by precedence UNSOURCED > AMBIGUOUS > MISMATCH 
 
 ## What each builder needs to decide
 
-**cobalt (#217).** No restatement request on the numbers. R2-01 and R2-02 are verified. R2-02's 7.8 × 10³⁴ yr is the 90% CL entry of the projected table; the same row's 6.3 × 10³⁴ yr is the 3σ discovery entry (TC-01). R2-03's exposure is verified in the saved abstract page. Its 10³⁵ yr value comes from an inline segment that is not saved (open limit 1), so the verdict is provisional.
+**cobalt (#217).** No restatement request on the numbers. R2-01 and R2-02 are verified. R2-02's 7.8 × 10³⁴ yr is the 90% CL entry of the projected table; the same row's 6.3 × 10³⁴ yr is the 3σ discovery entry (TC-01). R2-03's exposure and its 10³⁵ yr sensitivity are both in the saved PDF text of arXiv:2203.02029v2 (Sec. II, PDF page 4). That text states no CL for the sensitivity, which matches the builder's not_stated.
 
 **xenon (#236; E1b report c18effe0).**
 - R2-04 (range 8.7 × 10³³ to 1.1 × 10³⁴ yr at 400 kt·yr) is the p → e⁺π⁰ sensitivity, not p → ν̄K⁺. The sentence states no CL. Name the channel. Drop "full simulation": the TDR says "reconstruction was not applied" and "Energy smearing simulated the effects of reconstruction" (lines 14438–14442), and the range spans 5–30% smearing (line 14449).
@@ -108,8 +108,8 @@ These rows recompute the arithmetic the posts state. They sit outside the verdic
 
 ## Method
 
-- **Retrievals:** 15 of a budget of 25 (RR09 planned and unused). The 16 saved texts total 3,337,672 bytes. Before any match, the checker verified each file's size and sha256 against `sources_r2.json`.
-- **Quote checks:** 43 quote segments found in the saved texts, 1 inline (reported, not checked), 0 not found; 24 of 24 quote checks OK; 17 text checks located, 5 absence checks confirmed, 0 failed. A quote segment must occur in order inside one saved file (`sequence`), or inside one file in any order (`any`). Segments marked inline are reported, not checked.
+- **Retrievals:** 15 of a budget of 25 (RR09 planned and unused). The 17 saved texts total 3,360,532 bytes. Before any match, the checker verified each file's size and sha256 against `sources_r2.json`.
+- **Quote checks:** 44 quote segments found in the saved texts, 0 inline (reported, not checked), 0 not found; 24 of 24 quote checks OK; 19 text checks located, 7 absence checks confirmed, 0 failed. A quote segment must occur in order inside one saved file (`sequence`), or inside one file in any order (`any`). Segments marked inline are reported, not checked.
 - **Text checks:** a `found` check must occur in order inside one saved file of its retrieval; an `absent` check must occur in no saved file of its retrieval (TC-11, TC-11b, TC-12a–c).
 - **Identifiers and values** follow the gate's rules. A builder value of `not_stated` counts as omitted. Source values are rounded half-even to the builder's printed figures.
 - **Tests:** 72 pass under `-W error`, with 0 skipped.
@@ -122,7 +122,7 @@ These rows recompute the arithmetic the posts state. They sit outside the verdic
 | RR02 | arXiv:2010.16098v2 | Search for proton decay via p → e⁺π⁰ and p → μ⁺π⁰ with an enlarged fiducial volume in Super-Kamiokande I–IV | R2-01, R2-23 | — | `mcp-alphaxiv-get_paper_content-1796431644163-tkad8x.txt` (d592b124a63a); `abs.html` (19b451995671) |
 | RR03 | arXiv:1408.1195v1 | Super-Kamiokande p → νK⁺ search, 260 kiloton·year data | R2-07 | — | `toolu_01NKY8p8Bh2rjJLwZLwLXZ8C.json` (6a538b08c128) |
 | RR04 | arXiv:2002.03005v2 | DUNE Physics (Far Detector TDR), Vol. II, Ch. 6 | R2-04, R2-05 | TC-02, TC-03, TC-04, TC-05 | `mcp-alphaxiv-get_paper_content-1796431644554-slfvct.txt` (328af937ed91) |
-| RR05 | arXiv:2203.02029v2 | Hyper-Kamiokande Experiment: A Snowmass White Paper | R2-03 | — | `abs.html` (b8b5e49a8a7e); not saved (inline alphaXiv return) |
+| RR05 | arXiv:2203.02029v2 | Hyper-Kamiokande Experiment: A Snowmass White Paper | R2-03 | TC-20, TC-21, TC-22, TC-23 | `abs.html` (b8b5e49a8a7e); not saved (inline alphaXiv return); `paper_raw.txt` (09b00b0b6109) |
 | RR06 | arXiv:2410.05380 | NuFIT 6.0 global analysis of neutrino oscillations | R2-08, R2-09, R2-10 | TC-13 | `mcp-alphaxiv-get_paper_content-1796431710858-gpi62h.txt` (e3cf3c4da28c) |
 | RR07 | arXiv:2503.14744 | Constraints on Neutrino Physics from DESI DR2 BAO and DR1 Full Shape | R2-11, R2-12, R2-13 | — | `mcp-alphaxiv-get_paper_content-1796431710856-9ilpfb.txt` (67ec6dc77fbf) |
 | RR08 | arXiv:2503.14738v3 | DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints | R2-11, R2-12, R2-13 *used: the cosmology paper that the lattice pointer should name* | TC-06, TC-07, TC-08, TC-09, TC-10, TC-11 | `mcp-alphaxiv-get_paper_content-1796432227183-444gj1.txt` (cbd045cb3675) |
@@ -141,7 +141,7 @@ These rows recompute the arithmetic the posts state. They sit outside the verdic
 |---|---|---|
 | R2-01 | arXiv:2010.16098v2 | abstract (the limit sentence and the exposure statement) |
 | R2-02 | arXiv:1805.04163v2 | TABLE I (caption at line 1112: 'assuming 1 tank for 10 years'; nucleon-decay row at lines 1166-1173); Table XLVIII lead-in (lines 13932-13933) |
-| R2-03 | arXiv:2203.02029v2 | arXiv abstract page (saved by curl): the exposure sentence; Sec. II sensitivity sentence (inline, not saved) |
+| R2-03 | arXiv:2203.02029v2 | arXiv:2203.02029v2, saved PDF text (paper_raw.txt): exposure sentence at lines 36-37 (Introduction); sensitivity sentence at line 125 (Sec. II, PDF page 4) |
 | R2-04 | arXiv:2002.03005v2 | DUNE Physics TDR (arXiv:2002.03005v2), Volume II, Ch. 6, §6.1.3 'Sensitivity to Other Key Nucleon Decay Modes' (heading at line 14409); p -> e+ pi0 paragraph at lines 14434-14449; the 6-204 page marker at line 14422 falls inside that section |
 | R2-05 | arXiv:2002.03005v2 | DUNE Physics TDR (arXiv:2002.03005v2), Volume II, Ch. 6, §6.1.2 'Sensitivity to p -> K+ nu Decay' (heading at line 14240); the sentence at lines 14399-14405, immediately before the §6.1.3 heading (line 14409) |
 | R2-06 | arXiv:1805.04163v2 | TABLE I (caption at line 1112), K+ row at lines 1177-1181; Table XLVIII lead-in at lines 13932-13933 |
@@ -166,12 +166,12 @@ These rows recompute the arithmetic the posts state. They sit outside the verdic
 
 ## Honest open limits
 
-1. **R2-03 rests on an inline segment.** The 10³⁵ yr sentence came from an alphaXiv return for arXiv:2203.02029v2 (retrieval RR05; Sec. II per the log) that is not saved to disk. The saved abstract page has the exposure but not the sensitivity. R2-03 is VERIFIED on that inline return only; treat it as provisional until the text is saved.
+1. **Closed: R2-03.** The 10³⁵ yr sentence was first read from an inline alphaXiv return that was not saved. The PDF text of arXiv:2203.02029v2 is now saved (RR05, paper_raw.txt, sha256 09b00b0b61098b46…) and carries the same sentence in Sec. II (PDF page 4), with no CL; it has no 90% and no confidence wording (TC-22, TC-23). The unsaved return stays in the retrieval log, marked not saved, and no check takes a segment from it.
 2. **R2-19's upper class rests on the caption.** The abstract's relation glyph is lost in extraction and printed as a dot. The Figure 1 caption (line 185) gives 16 meV as the 95% upper limit, so the class is upper. If the abstract glyph is ≲, the builder's ≤ becomes a relation MISMATCH against approx_le, and the verdict would change.
 3. **R2-18's relation glyph is lost.** The quoted sentence prints "f . f CD" (the input locator gives lines 4982–4985). The UNSOURCED verdict does not depend on it.
 4. **Absence checks are against extracted text.** "Feldman" and "0.053" (arXiv:2503.14738v3) and "buffer", "safety" and "margin" (arXiv:2011.11646v2) are absent from the saved texts. A word split by a hyphenated line break would not match. These checks show absence in the saved texts; they do not show that the papers never state the terms.
 5. **Page numbers are not confirmed.** Table III's rows and caption are located by line. The "26" marker at line 6632 is not confirmed as this page's header or footer. R2-17 and R2-20 are located by line, not by page.
-6. **Saved texts are not mirrored.** The 16 files total 3,337,672 bytes and stay in this chat's tool-results and scratchpad folders. Their sha256 values are in `sources_r2.json`, so a re-fetch can be checked against them, but the checker cannot be re-run from the mirror alone.
+6. **Saved texts are not mirrored.** The 17 files total 3,360,532 bytes and stay in this chat's tool-results and scratchpad folders. Their sha256 values are in `sources_r2.json`, so a re-fetch can be checked against them, but the checker cannot be re-run from the mirror alone.
 7. **The Hyper-Kamiokande entry is confirmed in the text, not explained.** See "Correction to round 1".
 8. **Approximate bounds.** approx_le (≲) is a separate class from le (≤). The rule is recorded in `decisions_r2.tsv` and applied as written; a builder may dispute it, and the finding follows from it.
 9. **CMB likelihood pinned by the text.** The abstract of arXiv:2503.14744 names Planck and ACT CMB data (line 460) but no likelihood. The table of arXiv:2503.14738v3 gives the CamSpec, L-H and Plik values separately (lines 5555–5557). The text of arXiv:2503.14744 fixes the baseline behind Eq. (15) as CamSpec high-ℓ with SimAll and Commander low-ℓ and Planck PR4 and ACT lensing (saved lines 1067–1070, 2324–2328).
@@ -188,7 +188,7 @@ In `exploratory/wave25_V_link4_source_check_r2/`:
 - `design_gate.json`: the frozen gate (commit a34874f).
 - `checks_r2_input.json`: builder fields (equal to the posts and the gate) and source fields, quotes and locators.
 - `sources_r2.json`: the retrieval log, board reads and builder-record pins.
-- `text_checks_r2.json`: note checks TC-01 to TC-19, including TC-11b and TC-12a to TC-12c.
+- `text_checks_r2.json`: note checks TC-01 to TC-23, including TC-11b, TC-12a to TC-12c and TC-20 to TC-23 (the R2-03 closure).
 - `check_quotes_r2.py` and its output `quote_check_r2.json`: quote and text-check results.
 - `verdict_r2.py`: the rules (stdlib, no I/O).
 - `run_checks_r2.py` and its output `checks_r2.json`: verdicts, findings and reproduction rows.
