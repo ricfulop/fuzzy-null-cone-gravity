@@ -1,9 +1,15 @@
-# E-Schema v3.3.6 handoff audit
+# E-Schema v3.3.7 handoff audit
 
 Date: 2026-12-04  
-Scope: named-witness provenance for exact-rational direct BHSR exclusions added after the v3.3.5 review. No Link 3 candidate was scored and no compute job was launched.
+Scope: strict helper-level applicability and scope guards for exact-rational direct BHSR exclusions. No Link 3 candidate was scored and no compute job was launched.
 
-## v3.3.6 change
+## v3.3.7 change
+
+- The exact direct-BHSR replay helper now requires the literal boolean `applicable: true` and `scope_verified is True` before evaluating witnesses.
+- The explicit `applicable: false` case still returns `NOT_APPLICABLE`; missing or malformed applicability and every unverified scope value return `OPEN`.
+- This aligns direct helper calls with the full-document fail-closed contract. No tests were run for v3.3.7.
+
+## Prior v3.3.6 change
 
 - Exact direct-BHSR replay now evaluates every conservative catalog entry independently and produces a deterministic named witness list.
 - Decisive candidate data and typed evidence must carry the same complete, duplicate-free `exact_excluding_bhs` list under `exact_rational_direct_bhsr_v1`; omission, duplication, a role mismatch, or an unsupported name leaves the result open. The list is covered by the candidate parameter digest.

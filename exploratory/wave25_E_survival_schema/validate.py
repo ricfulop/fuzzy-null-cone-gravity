@@ -611,7 +611,13 @@ def _replay_axiverse_subcorridor(subcorridor_id: str, data: dict[str, Any], scop
     ):
         return "OPEN"
     if evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD:
-        if subcorridor_id != "bhsr" or data.get("route") != "direct":
+        if (
+            type(data.get("applicable")) is not bool
+            or data["applicable"] is not True
+            or scope_verified is not True
+            or subcorridor_id != "bhsr"
+            or data.get("route") != "direct"
+        ):
             return "OPEN"
         catalog = gate["primary_sources"]["bhsr_stellar_catalog"]
         candidate_bhs = [
