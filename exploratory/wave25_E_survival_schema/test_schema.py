@@ -2005,6 +2005,139 @@ def test_weak_coupling_aliases_do_not_classify_neutral_tables() -> None:
 
 
 @pytest.mark.parametrize(
+    "parameters",
+    [
+        {"payload": {"records": [{"m_a_eV": "6.5e-13", "coupling_GeV": "1e16"}]}},
+        {"payload": {"records": [{"m_a_eV": "6.5e-13", "couplings_GeV": "1e16"}]}},
+        {
+            "payload": {
+                "records": [
+                    {"masses": [{"m_a_eV": "6.5e-13"}], "coupling_GeV": "1e16"}
+                ]
+            }
+        },
+        {
+            "payload": {
+                "records": [
+                    {"mass_eV": "6.5e-13", "couplings": [{"f_pert_GeV": "1e16"}]}
+                ]
+            }
+        },
+        {
+            "payload": {
+                "records": [
+                    {"masses": "6.5e-13", "couplings": [{"f_pert_GeV": "1e16"}]}
+                ]
+            }
+        },
+        {
+            "axion_data": {
+                "records": [
+                    {"masses": [{"mass_eV": "6.5e-13"}], "coupling": "1e16"}
+                ]
+            }
+        },
+        {
+            "axion_data": {
+                "records": [
+                    {"masses": "6.5e-13", "couplings": [{"f_pert_GeV": "1e16"}]}
+                ]
+            }
+        },
+        {
+            "payload": {
+                "masses_eV": ["6.5e-13"],
+                "records": [{"f_pert_GeV": "1e16"}],
+            }
+        },
+        {
+            "payload": {
+                "m_a_eV": "6.5e-13",
+                "records": [{"coupling_GeV": "1e16"}],
+            }
+        },
+        {
+            "payload": {
+                "coupling_GeV": "1e16",
+                "records": [{"m_a_eV": "6.5e-13"}],
+            }
+        },
+        {
+            "payload": {
+                "couplings_GeV": "1e16",
+                "records": [{"m_a_eV": "6.5e-13"}],
+            }
+        },
+        {
+            "payload": {
+                "coupling": "1e16",
+                "records": [{"m_a_eV": "6.5e-13"}],
+            }
+        },
+        {
+            "payload": {
+                "couplings": "1e16",
+                "records": [{"m_a_eV": "6.5e-13"}],
+            }
+        },
+    ],
+    ids=[
+        "explicit-axion-mass-plus-singular-weak-coupling",
+        "explicit-axion-mass-plus-plural-weak-coupling",
+        "wrapped-axion-mass-plus-weak-coupling",
+        "mixed-weak-mass-and-strong-coupling-wrapper",
+        "mixed-scalar-mass-and-strong-coupling-wrapper",
+        "axion-context-list-mass-and-scalar-coupling",
+        "axion-context-scalar-mass-and-list-coupling",
+        "inherited-masses-ev-plus-strong-child-coupling",
+        "inherited-axion-mass-plus-weak-child-coupling",
+        "parent-singular-unit-coupling-plus-axion-child",
+        "parent-plural-unit-coupling-plus-axion-child",
+        "parent-scalar-coupling-plus-axion-child",
+        "parent-scalar-couplings-plus-axion-child",
+    ],
+)
+def test_axion_mass_coupling_pairs_are_checked_within_rows_and_immediate_collections(
+    parameters: dict,
+) -> None:
+    document = synthetic_candidate()
+    candidate_parameters = document["candidate"]["parameters"]
+    candidate_parameters.update(parameters)
+    document["candidate"]["parameter_set_sha256"] = _parameter_digest(candidate_parameters)
+    with pytest.raises(ValueError, match="survives_day0 aggregate cannot include an unreplayed BHSR mode ledger"):
+        validate_document(document)
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"records": [{"m_a_eV": "6.5e-13", "f_GeV": "1e16"}]},
+        {"coupling_GeV": "1e16", "records": [{"mass_eV": "0.05"}]},
+        {
+            "coupling_GeV": "1e16",
+            "group": {"records": [{"m_a_eV": "6.5e-13"}]},
+        },
+        {
+            "m_a_eV": "6.5e-13",
+            "group": {"records": [{"coupling_GeV": "1e16"}]},
+        },
+    ],
+    ids=[
+        "f-gev-does-not-activate-special-pair",
+        "neutral-weak-parent-and-child-pair-remain-accepted",
+        "weak-parent-does-not-cross-group-dict",
+        "axion-mass-does-not-cross-group-dict",
+    ],
+)
+def test_documented_weak_pair_and_grouping_limits_remain_accepted(payload: dict) -> None:
+    document = synthetic_candidate()
+    parameters = document["candidate"]["parameters"]
+    parameters["payload"] = payload
+    document["candidate"]["parameter_set_sha256"] = _parameter_digest(parameters)
+    validate_document(document)
+
+
+@pytest.mark.parametrize(
     ("identifier", "locator", "claim"),
     [
         (
