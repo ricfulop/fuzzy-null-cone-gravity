@@ -91,6 +91,7 @@ def test_fixed_plane_grid_and_d4c_row_contract_are_pinned():
     assert spec["momentum_grid_dimensionless"] == [0, 0.25, 0.5, 1, 2, 4]
     assert spec["sidecar_layout"]["complex128_values_per_sample"] == 37
     assert "max(50, ceil(20*tau_max))" in spec["sidecar_layout"]["block_id"]
+    assert "|w_i|<=1+1e-8" in spec["sidecar_layout"]["phase_weight_envelope_guard"]
     assert spec["operator_Q"].startswith("Q_ab(p) = W_ab(p) - delta_ab")
 
 
@@ -127,6 +128,26 @@ def test_mutated_necessary_signal_phase_ceiling_is_rejected():
         "If p^2 |C(p)|>=1, then |z|<=|p|."
     )
     with pytest.raises(ValueError, match="necessary phase ceiling changed"):
+        validate_gate(mutated)
+
+
+def test_mutated_zero_denominator_accumulator_control_is_rejected():
+    gate = strict_json(HERE / "design_gate.json")
+    mutated = deepcopy(gate)
+    mutated["fixed_plane_observable"]["zero_denominator_control"]["pooled_values"] = (
+        "D=0, M=-1/2, tr(U_minus U_plus)=1/2, A=0."
+    )
+    with pytest.raises(ValueError, match="zero-denominator accumulator control changed"):
+        validate_gate(mutated)
+
+
+def test_mutated_phase_weight_envelope_guard_is_rejected():
+    gate = strict_json(HERE / "design_gate.json")
+    mutated = deepcopy(gate)
+    mutated["fixed_plane_observable"]["sidecar_layout"]["phase_weight_envelope_guard"] = (
+        "Phase rows may be used without a modulus check."
+    )
+    with pytest.raises(ValueError, match="phase-weight envelope guard changed"):
         validate_gate(mutated)
 
 
@@ -203,17 +224,46 @@ def test_finite_sample_pairwise_identity_and_two_thirds_tight_case():
                 )
                 pairwise += weights[i] * weights[j] * diff_norm_sq
         pairwise /= 2 * n * n
-        assert abs(z * z * stats["C"] - pairwise) < 1e-14
-        assert abs(z) ** 2 * abs(stats["C"]) <= 2.0 / 3.0 + 1e-14
+        assert abs(stats["A"] - pairwise) < 1e-14
+        assert abs(z * z * stats["C"] - stats["A"]) < 1e-14
+        assert abs(stats["A"]) <= 2.0 / 3.0 + 1e-14
 
-    with pytest.raises(ValueError, match="phase denominator is zero"):
-        aggregate_sufficient_statistics(
-            [(1 + 0j, q_values[0], q_values[0]), (-1 + 0j, q_values[1], q_values[1])]
-        )
     unweighted = aggregate_sufficient_statistics(
         [(1 + 0j, q, q) for q in q_values]
     )
     assert abs(unweighted["C"] - 2.0 / 3.0) < 1e-14
+
+
+def test_zero_denominator_retains_division_free_A_and_null_C():
+    h = [[0j, 0j, 0j], [0j, 0j, 0j], [0j, 0j, 0j]]
+    h[0][0] = 0.5
+    h[1][1] = -0.5
+    zero = [[0j for _ in range(3)] for _ in range(3)]
+    stats = aggregate_sufficient_statistics([(1, zero, zero), (-1, h, h)])
+    assert stats["D"] == 0
+    assert stats["M"] == -0.5
+    assert sum(
+        stats["U_minus"][i][j] * stats["U_plus"][j][i]
+        for i in range(3)
+        for j in range(3)
+    ) == 0.5
+    assert stats["A"] == -0.125
+    assert stats["C"] is None
+
+
+def test_phase_weight_tolerance_adjusts_the_accumulator_ceiling():
+    q_values = []
+    for axis in range(3):
+        q = [[0j for _ in range(3)] for _ in range(3)]
+        for diagonal in range(3):
+            q[diagonal][diagonal] = (2.0 / 3.0) if diagonal == axis else (-1.0 / 3.0)
+        q_values.append(q)
+    tau = 1e-8
+    weight = 1.0 + tau
+    stats = aggregate_sufficient_statistics([(weight, q, q) for q in q_values])
+    ceiling = (2.0 / 3.0) * (1.0 + tau) ** 2
+    assert abs(stats["A"] - ceiling) < 1e-14
+    assert abs(stats["A"]) <= ceiling + 1e-14
 
 
 def test_pairwise_identity_handles_complex_symmetric_q_values():
@@ -247,5 +297,6 @@ def test_pairwise_identity_handles_complex_symmetric_q_values():
     pairwise /= 2 * len(samples) ** 2
     z = stats["D"] / len(samples)
     assert any(q_values[1][i][i].imag != 0.0 for i in range(3))
-    assert abs(z * z * stats["C"] - pairwise) < 1e-14
-    assert abs(z) ** 2 * abs(stats["C"]) <= 2.0 / 3.0 + 1e-14
+    assert abs(stats["A"] - pairwise) < 1e-14
+    assert abs(z * z * stats["C"] - stats["A"]) < 1e-14
+    assert abs(stats["A"]) <= 2.0 / 3.0 + 1e-14

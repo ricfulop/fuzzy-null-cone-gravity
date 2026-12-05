@@ -43,6 +43,7 @@
       "ordering": "anchored phase first, followed by the six upper-triangle Q_ab(p) entries in grid order; pairs (00,01,02,11,12,22).",
       "sample_id": "global sweep index within each start; retain post-burn numerical_failure=0 rows only.",
       "block_id": "Assign during final aggregation with B=max(50, ceil(20*tau_max)) post-burn measurements per block; tau_max is the largest integrated autocorrelation time for that start. Never assign during sampling.",
+      "phase_weight_envelope_guard": "Before applying the pairwise envelope, require every included w_i to be finite and |w_i|<=1+1e-8; invalid phase rows are flagged and do not receive an envelope pass.",
       "aggregation_fields": ["count", "D", "U_plus", "U_minus", "M"],
       "complex_serialization": "Store each complex sum as [Re, Im]."
     },
@@ -50,6 +51,11 @@
       "fixture": "Two one-sample blocks at p=0.25 with H=diag(1/2,-1/2,0): (w,Q_plus,Q_minus)=(1,0,0) and (i,iH,-iH).",
       "pooled_values": "D=1+i, U_plus=-H, U_minus=H, M=i/2, C=1/4.",
       "negative_control": "Conjugating the reweighted plus mean instead of using the separately weighted minus mean yields i/4 and must fail."
+    },
+    "zero_denominator_control": {
+      "fixture": "Two rows with Q=(0,H), weights w=(1,-1), and H=diag(1/2,-1/2,0).",
+      "pooled_values": "D=0, M=-1/2, tr(U_minus U_plus)=1/2, A=(D*M-tr(U_minus U_plus))/n^2=-1/8.",
+      "interpretation": "The division-free A bound remains applicable; C is undefined and must be serialized null with HOLD."
     },
     "source_provenance": {
       "prior_D4_observable_commit": "72d93768c6f18caafc1f630e3daf2c18cf7cee9a",
@@ -90,9 +96,9 @@
       "An N-matched conversion from dimensionless p on X_3 to physical momentum, plus controls for scalar/vector contamination and held-out scales."
     ],
     "pointwise_quadrupole_norm_bound": "For real p, diagonalizing Hermitian X_3 gives Q(p)=sum_i exp(i p lambda_i) STF(G_i), where G_i are real PSD 3x3 Gram matrices, t_i=tr G_i, and sum_i t_i<=1. Since ||STF(G_i)||_F^2<=2 t_i^2/3, the triangle inequality yields ||Q(p)||_F^2<=2/3.",
-    "analytic_bound_for_current_Q": "For n finite samples with unit-modulus phase weights |w_i|=1 and z=D/n with D!=0, z^2 C(p)=(1/(2 n^2)) sum_{i,j} w_i w_j ||Q_i-Q_j||_F^2, with Q_minus=Q_plus^dagger. This is the exact independent-draw-with-replacement identity; Var_PQ(Q)=E_PQ||Q-E_PQ Q||_F^2, hence |z|^2 |C(p)|<=Var_PQ(Q(p))<=2/3.",
-    "phase_floor_implication": "If ell_N is an independently validated lower bound ell_N<=|z_N| and |p_N|/ell_N->0, then p_N^2|C_N(p_N)|<=(2/3)(|p_N|/ell_N)^2->0.",
-    "necessary_signal_phase_ceiling": "If p^2 |C(p)|>=1, then |z|<=sqrt(2/3)|p|; ceilings are 0.204124 at p=0.25 and 0.408248 at p=0.5.",
+    "analytic_bound_for_current_Q": "For n finite rows with Q_minus=Q_plus^dagger, define A=(D*M-tr(U_minus U_plus))/n^2. The exact identity is A=(1/(2 n^2)) sum_{i,j} w_i w_j ||Q_i-Q_j||_F^2 and uses no division by D. If all weights are finite and |w_i|<=1+tau, then |A|<=2/3*(1+tau)^2; exact unit weights give 2/3. When D!=0, z=D/n and A=z^2*C(p). When D=0, C is undefined but A remains bounded.",
+    "phase_floor_implication": "For D!=0, if all weights satisfy |w_i|<=1+tau and ell_N is an independently validated lower bound ell_N<=|z_N| with |p_N|/ell_N->0, then p_N^2|C_N(p_N)|<=(2/3)(1+tau)^2(|p_N|/ell_N)^2->0.",
+    "necessary_signal_phase_ceiling": "If p^2 |C(p)|>=1, then |z|<=sqrt(2/3)*(1+tau)|p|. For tau=0 the ceilings are 0.204124 at p=0.25 and 0.408248 at p=0.5; tau=1e-8 multiplies them by 1.00000001.",
     "pole_interpretation": "For nonzero z, the fixed-normalization Q cannot have a nonzero massless 1/p^2 residue along a sequence with an independently validated phase floor ell_N<=|z_N| and |p_N|/ell_N->0. Without such phase control this bound is inconclusive; it still does not identify Q as a physical graviton source.",
     "prohibited_inference": "Do not fit the six-point geometry diagnostic as a graviton pole or propagation speed. A matched physical source must be derived separately.",
     "real_time_gate": "A Euclidean candidate requires a justified Euclidean-to-Lorentzian continuation or an independent Lorentzian observable before real-time propagation language.",

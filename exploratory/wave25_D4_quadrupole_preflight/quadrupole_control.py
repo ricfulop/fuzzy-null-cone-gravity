@@ -70,6 +70,9 @@ def validate_gate(gate: dict) -> None:
     block_rule = momentum["sidecar_layout"]["block_id"]
     if "max(50, ceil(20*tau_max))" not in block_rule or "never assign during sampling" not in block_rule.lower():
         raise ValueError("post-burn block assignment rule changed")
+    phase_guard = momentum["sidecar_layout"]["phase_weight_envelope_guard"]
+    if "finite" not in phase_guard or "|w_i|<=1+1e-8" not in phase_guard:
+        raise ValueError("phase-weight envelope guard changed")
     if "Tr(exp(i p X_3) {X_a,X_b})/(2N)" not in momentum["operator_W"]:
         raise ValueError("fixed-plane insertion changed")
     prior = gate["prior_D4_synthetic_controls"]
@@ -83,17 +86,22 @@ def validate_gate(gate: dict) -> None:
     }
     if any(prior.get(key) != value for key, value in expected_prior.items()):
         raise ValueError("prior D4 control result changed")
+    zero_d = momentum["zero_denominator_control"]
+    if zero_d["pooled_values"] != "D=0, M=-1/2, tr(U_minus U_plus)=1/2, A=(D*M-tr(U_minus U_plus))/n^2=-1/8.":
+        raise ValueError("zero-denominator accumulator control changed")
+    if "C is undefined" not in zero_d["interpretation"] or "HOLD" not in zero_d["interpretation"]:
+        raise ValueError("zero-denominator covariance must remain unresolved")
     future = gate["future_physical_graviton_gate"]
     if "||Q(p)||_F^2<=2/3" not in future["pointwise_quadrupole_norm_bound"]:
         raise ValueError("pointwise quadrupole norm bound changed")
     pairwise_bound = future["analytic_bound_for_current_Q"]
-    if "z^2 C(p)" not in pairwise_bound or "with-replacement identity" not in pairwise_bound:
+    if "A=(D*M-tr(U_minus U_plus))/n^2" not in pairwise_bound or "no division by D" not in pairwise_bound:
         raise ValueError("finite-sample pairwise identity changed")
-    if "|z|^2 |C(p)|<=Var_PQ(Q(p))<=2/3" not in pairwise_bound:
+    if "|A|<=2/3*(1+tau)^2" not in pairwise_bound or "When D=0, C is undefined" not in pairwise_bound:
         raise ValueError("phase-weighted variance bound changed")
     phase_ceiling = future["necessary_signal_phase_ceiling"]
     if (
-        "sqrt(2/3)|p|" not in phase_ceiling
+        "sqrt(2/3)*(1+tau)|p|" not in phase_ceiling
         or "0.204124" not in phase_ceiling
         or "0.408248" not in phase_ceiling
     ):
@@ -115,22 +123,34 @@ def _trace_product(left, right):
 
 
 def aggregate_sufficient_statistics(samples):
-    """Pool (weight, Q_plus, Q_minus) rows before forming the connected ratio."""
+    """Pool rows; retain the division-free accumulator when the phase sum vanishes."""
     d = 0j
     u_plus = _zero3()
     u_minus = _zero3()
     m = 0j
+    count = 0
     for weight, q_plus, q_minus in samples:
+        count += 1
         d += weight
         for i in range(3):
             for j in range(3):
                 u_plus[i][j] += weight * q_plus[i][j]
                 u_minus[i][j] += weight * q_minus[i][j]
         m += weight * _trace_product(q_minus, q_plus)
-    if d == 0:
-        raise ValueError("phase denominator is zero")
-    c = m / d - _trace_product(u_minus, u_plus) / d**2
-    return {"D": d, "U_plus": u_plus, "U_minus": u_minus, "M": m, "C": c}
+    if count == 0:
+        raise ValueError("no samples")
+    paired = _trace_product(u_minus, u_plus)
+    a = (d * m - paired) / count**2
+    c = None if d == 0 else m / d - paired / d**2
+    return {
+        "count": count,
+        "D": d,
+        "U_plus": u_plus,
+        "U_minus": u_minus,
+        "M": m,
+        "A": a,
+        "C": c,
+    }
 
 
 def conjugated_plus_mean_mutant(stats):
