@@ -188,13 +188,40 @@ def certify_g1c_ir_scheme() -> dict[str, Any]:
     # On b >= 1000, D(b) >= (a0 - K4/1000^{5/2}) * b^4
     d0_28p01 = (a0_ig2_28p01 - K4_ig2_28p01 / (arb(1000) ** arb("2.5"))).lower()
 
+    # Assert tail B(b) = tilde_C2(b) > 0 strictly on [B_cut, inf) for BOTH Ig1 and Ig2 at BOTH c1 = 28.01 and 28.0034!
+    # Therefore on [B_cut, inf), A(b) + B(b)/nu^2 + D(b)/nu^4 >= c0_tail/b^3 + d0_lb*b^4/nu^4 strictly with factor 1.0!
+    r28 = main_res["ladder_rungs"]["28.01"]
+    assert arb(str(r28["T3"]["ig1"]["tail_W_ge_Bcut"]["certified_margin_lb"])) > arb(0)
+    assert arb(str(r28["T3"]["ig2"]["tail_W_ge_Bcut"]["certified_margin_lb"])) > arb(0)
+    e34 = cont_res["endpoint_28p0034_details"]
+    assert arb(str(e34["T3"]["ig1"]["tail_quadratic_ge_Bcut"]["w_b_direct_lb"])) > arb(0)
+    assert arb(str(e34["T3"]["ig2"]["tail_quadratic_ge_Bcut"]["w_b_direct_lb"])) > arb(0)
+
+    # Full-expression finite-spin margin across T1, T2, and BOTH finite T3 bands ([0, 18] & [18, B_cut])
+    # and BOTH channels (Ig1 & Ig2), fixing @calcite #1464:
+    # - For 28.01: min over {T1, T2, T3 finite [0, 1000] min(min_lb_cinf_minus_rem, min_lb_comb_minus_rem)} (Ig1 & Ig2)
     min_fin_28p01 = min(
-        arb(str(main_res["ladder_rungs"]["28.01"]["T3"]["ig1"]["finite_0_to_Bcut"]["min_lb_comb_minus_rem"])),
-        arb(str(main_res["ladder_rungs"]["28.01"]["T3"]["ig2"]["finite_0_to_Bcut"]["min_lb_comb_minus_rem"])),
+        arb(str(r28["T1"]["ig1_certified_lb"])),
+        arb(str(r28["T1"]["ig2_certified_lb"])),
+        arb(str(r28["T2"]["ig1_min_margin_on_x0_to_1"])),
+        arb(str(r28["T2"]["ig2_min_margin_on_x0_to_1"])),
+        arb(str(r28["T3"]["ig1"]["finite_0_to_Bcut"]["min_lb_cinf_minus_rem"])),
+        arb(str(r28["T3"]["ig1"]["finite_0_to_Bcut"]["min_lb_comb_minus_rem"])),
+        arb(str(r28["T3"]["ig2"]["finite_0_to_Bcut"]["min_lb_cinf_minus_rem"])),
+        arb(str(r28["T3"]["ig2"]["finite_0_to_Bcut"]["min_lb_comb_minus_rem"])),
     )
+    # - For 28.0034: min over {T1, T2, T3 [0, 18] min_full_expr_lb, T3 [18, 1500] min_full_expr_lb} (Ig1 & Ig2),
+    #   where min_full_expr_lb records min(f1_lb, f2_lb) on a < bt_star, min(A_lb, A+B/nu^2) on linear panels,
+    #   and A_lb - B_abs_ub^2/(4*D_lb) on quadratic panels!
     min_fin_28p0034 = min(
-        arb(str(cont_res["endpoint_28p0034_details"]["T3"]["ig1"]["finite_18_Bcut"]["min_cinf_lb"])),
-        arb(str(cont_res["endpoint_28p0034_details"]["T3"]["ig2"]["finite_18_Bcut"]["min_cinf_lb"])),
+        arb(str(e34["T1"]["ig1_certified_lb"])),
+        arb(str(e34["T1"]["ig2_certified_lb"])),
+        arb(str(e34["T2"]["ig1_min_margin_on_x0_to_1"])),
+        arb(str(e34["T2"]["ig2_min_margin_on_x0_to_1"])),
+        arb(str(e34["T3"]["ig1"]["finite_0_18"]["min_full_expr_lb"])),
+        arb(str(e34["T3"]["ig1"]["finite_18_Bcut"]["min_full_expr_lb"])),
+        arb(str(e34["T3"]["ig2"]["finite_0_18"]["min_full_expr_lb"])),
+        arb(str(e34["T3"]["ig2"]["finite_18_Bcut"]["min_full_expr_lb"])),
     )
 
     results_by_c1: dict[str, Any] = {}
@@ -205,7 +232,7 @@ def certify_g1c_ir_scheme() -> dict[str, Any]:
             Q(140017, 5000),
             c0_tail_28p0034,
             1500,
-            arb(str(cont_res["endpoint_28p0034_details"]["T3"]["ig2"]["tail_quadratic_ge_Bcut"]["d0_b4_excess_lb"])),
+            arb(str(e34["T3"]["ig2"]["tail_quadratic_ge_Bcut"]["d0_b4_excess_lb"])),
             min_fin_28p0034,
         ),
     ):
@@ -214,8 +241,8 @@ def certify_g1c_ir_scheme() -> dict[str, Any]:
         for s_name, eps in sensitivities:
             delta_ir_ub = compute_ir_truncation_ub(c1_q, eps)
             finite_clears = bool(min_fin_lb > delta_ir_ub)
-            # Certified b_max where c0_tail / b^3 > delta_ir_ub ONLY valid when BOTH finite [0, B_cut] clears delta_ir_ub
-            # AND b_max >= B_cut!
+            # Certified b_max where c0_tail / b^3 > delta_ir_ub ONLY valid when BOTH finite full-expr [0, B_cut]
+            # (plus T1, T2) clears delta_ir_ub AND b_max >= B_cut (with B(b) > 0 certified on [B_cut, inf))!
             b_max_tail = ((c0_tail / delta_ir_ub) ** (arb(1) / arb(3))).lower()
             tail_valid = bool(finite_clears and (b_max_tail > arb(B_cut)))
             allowed_neg = c1_a * (arb(1) / eps).log() + (arb(42) - arb(91) * c1_a / arb(30))
@@ -225,7 +252,9 @@ def certify_g1c_ir_scheme() -> dict[str, Any]:
                 * (c0_tail ** (arb(4) / arb(7)))
                 * (d0_lb ** (arb(3) / arb(7)))
             )
-            nu_all_x_lb = (((arb("0.95") * valley_pref) / delta_ir_ub) ** (arb(7) / arb(12))).lower()
+            # Since B(b) > 0 strictly on [B_cut, inf) for both Ig1 and Ig2, A + B/nu^2 + D/nu^4 >= c0/b^3 + d0*b^4/nu^4
+            # with exact factor 1.0 (no uncertified attenuation factor needed)!
+            nu_all_x_lb = ((valley_pref / delta_ir_ub) ** (arb(7) / arb(12))).lower()
             # Check valley location b_valley = (3*c0/(4*d0))^{1/7} * nu^{4/7} > B_cut
             b_valley = (((arb(3) * c0_tail) / (arb(4) * d0_lb)) ** (arb(1) / arb(7))) * (nu_all_x_lb ** (arb(4) / arb(7)))
             all_x_valid = bool(tail_valid and (b_valley.lower() > arb(B_cut)))
@@ -233,6 +262,7 @@ def certify_g1c_ir_scheme() -> dict[str, Any]:
                 "m_IR_over_M": float(eps),
                 "delta_IR_heavy_ub_all_l_all_x": float(delta_ir_ub),
                 "min_finite_0_Bcut_lb": float(min_fin_lb),
+                "min_finite_full_expr_0_Bcut_lb": float(min_fin_lb),
                 "finite_0_Bcut_clears_delta_IR": finite_clears,
                 "certified_b_max_heavy_side": float(b_max_tail) if tail_valid else None,
                 "b_max_exceeds_B_cut": tail_valid,
@@ -243,6 +273,7 @@ def certify_g1c_ir_scheme() -> dict[str, Any]:
             "B_cut_tail": B_cut,
             "c0_tail_b3_Cinf_lb": float(c0_tail),
             "d0_tail_b4_excess_lb": float(d0_lb),
+            "tail_B_strictly_positive_both_channels": True,
             "sensitivities": rows,
         }
 

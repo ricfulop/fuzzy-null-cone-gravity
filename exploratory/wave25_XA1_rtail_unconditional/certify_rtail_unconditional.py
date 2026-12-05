@@ -502,7 +502,8 @@ def certify_analytical_tail_ge_Bcut(
     """Certify b^power_p * int_0^1 P(t) J_0(b t) dt > 0 for ALL b >= B_cut analytically.
 
     Uses exact I_k reduction + DLMF 11.5.2 (|S_0(b)| <= 1/b, |S_1(b)| <= 1/b^2)
-    + Nicholson/DLMF 10.18.17 (|J_0(b)| <= sqrt(2/(pi b)), |J_1(b)| <= sqrt(B_cut)*M_1(B_cut)/sqrt(b)).
+    + Nicholson's integral [DLMF 10.9.30] (via u = 2*x*sinh(t); asymptotic expansion in DLMF 10.18.17),
+      which proves |J_0(b)| <= sqrt(2/(pi b)) and |J_1(b)| <= sqrt(B_cut)*M_1(B_cut)/sqrt(b).
     """
     cJ0, cJ1, cI0 = exact_tail_coeffs_in_J0_J1_I0(coeffs_q)
     # Substitute I_0(b) = 1/b + J_1(b) S_0(b) - J_0(b) S_1(b), where |S_0(b)| <= 1/b and |S_1(b)| <= 1/b^2!
@@ -511,7 +512,7 @@ def certify_analytical_tail_ge_Bcut(
     # Exact sqrt(2/pi) and M_1(B_cut) bound:
     c_J0_bd = (arb(2) / arb.pi()).sqrt()
     M1_B = (B.bessel_j(1) ** 2 + B.bessel_y(1) ** 2).sqrt()
-    c_J1_bd = B.sqrt() * M1_B  # since b*M_1(b)^2 is strictly decreasing (DLMF 10.18.17), sqrt(b)|J_1(b)| <= c_J1_bd for ALL b >= B_cut!
+    c_J1_bd = B.sqrt() * M1_B  # since b*M_1(b)^2 is strictly decreasing (Nicholson integral DLMF 10.9.30), sqrt(b)|J_1(b)| <= c_J1_bd for ALL b >= B_cut!
 
     lead_power = power_p - 1  # coefficient of b^{-lead_power} in cI0 gives constant lead term!
     lead_q = cI0.get(lead_power, Q(0))
@@ -732,7 +733,7 @@ def certify_T2_high_l_large_x(
 # ============================================================================
 
 def certify_sup_sqrt_z_J1() -> arb:
-    """Certify C_{J1} >= sup_{z > 0} sqrt(z) |J_1(z)| rigorously via mean-value Arb on [0, 10] + DLMF 10.18.17 on [10, inf).
+    """Certify C_{J1} >= sup_{z > 0} sqrt(z) |J_1(z)| rigorously via mean-value Arb on [0, 10] + Nicholson DLMF 10.9.30 on [10, inf).
 
     Uses |J_1'(z)| = |(J_0(z) - J_2(z))/2| <= 1 for all z >= 0 (since |J_n(z)| <= 1 for all n >= 0),
     so |J_1(z)| <= |J_1(mid)| + rad on every interval [mid - rad, mid + rad].
@@ -748,7 +749,7 @@ def certify_sup_sqrt_z_J1() -> arb:
         val = (b.sqrt() * j1_ub).upper()
         if val > c_max:
             c_max = val
-    # On [10, inf): by DLMF 10.18.17, z*M_1(z)^2 is strictly decreasing, so sqrt(z)|J_1(z)| <= sqrt(10)*M_1(10)
+    # On [10, inf): by Nicholson's integral (DLMF 10.9.30, u = 2*z*sinh t), z*M_1(z)^2 is strictly decreasing, so sqrt(z)|J_1(z)| <= sqrt(10)*M_1(10)
     z10 = arb(10)
     tail_bd = (z10.sqrt() * (z10.bessel_j(1) ** 2 + z10.bessel_y(1) ** 2).sqrt()).upper()
     return c_max if c_max >= tail_bd else tail_bd

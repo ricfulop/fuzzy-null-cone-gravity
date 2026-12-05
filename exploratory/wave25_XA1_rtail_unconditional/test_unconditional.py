@@ -89,6 +89,10 @@ def test_continuum_28p0034_to_30_quadratic_discriminant_certified() -> None:
     assert t3["ig2"]["certified"] is True
     assert t3["ig2"]["finite_18_Bcut"]["min_disc_ratio_4AD_over_B2"] > 1e5
     assert t3["ig2"]["tail_quadratic_ge_Bcut"]["discriminant_ratio_4AD_over_B2"] > 1e9
+    for ch in ("ig1", "ig2"):
+        for band in ("finite_0_18", "finite_18_Bcut"):
+            assert t3[ch][band]["min_full_expr_lb"] > 0.0
+            assert t3[ch][band]["min_full_expr_lb"] <= t3[ch][band]["min_cinf_lb"]
     spots = c["direct_quadrature_spotchecks_28p0034"]
     assert len(spots) == 6
     assert all(s["strictly_positive"] and s["exact_quadrature"] > 0.0 for s in spots)
@@ -96,6 +100,7 @@ def test_continuum_28p0034_to_30_quadratic_discriminant_certified() -> None:
 
 def test_p4_seam_equivalence_and_g1c_all_spin_ir_scheme() -> None:
     g = _load(RESULTS / "g1c_ir_and_seam.json")
+    c = _load(RESULTS / "continuum_28p0034_to_30.json")
     s = g["seam_equivalence"]
     assert s["phi_coeffs_exact_match"] is True
     assert s["q1_at_x0_equals_1_all_checked"] is True
@@ -103,15 +108,28 @@ def test_p4_seam_equivalence_and_g1c_all_spin_ir_scheme() -> None:
     assert s["q2_all_bracketed_by_p4_Q2cert_and_U"] is True
     assert s["max_wigner_d_2_2_sampled"] <= 1.0 + 1e-12
 
-    s28 = g["g1c_all_spin_ir_scheme"]["28.01"]["sensitivities"]
+    g28 = g["g1c_all_spin_ir_scheme"]["28.01"]
+    assert g28["tail_B_strictly_positive_both_channels"] is True
+    s28 = g28["sensitivities"]
     assert s28["H0_over_me"]["b_max_exceeds_B_cut"] is True
     assert s28["H0_over_me"]["certified_b_max_heavy_side"] > 8.0e24
-    assert s28["H0_over_me"]["certified_all_x_spin_ceiling_nu"] > 2.0e43
+    assert s28["H0_over_me"]["certified_all_x_spin_ceiling_nu"] > 2.5e43
     assert s28["1e-10"]["certified_b_max_heavy_side"] > 7.5e5
     assert s28["1e-6"]["certified_b_max_heavy_side"] > 1.6e3
 
-    # At c1 = 28.0034, eps = 1e-6 must fail closed on finite [0, 1500] (trough 7.26e-14 < 1.40e-11)!
-    s34 = g["g1c_all_spin_ir_scheme"]["28.0034"]["sensitivities"]
+    # At c1 = 28.0034, verify full-expression finite-spin margin across [0, 18] & [18, 1500] (calcite #1464 fix)
+    # and verify eps = 1e-6 fails closed (min_full_expr_lb ~ 4.11e-14 < delta_IR 1.40e-11)!
+    g34 = g["g1c_all_spin_ir_scheme"]["28.0034"]
+    assert g34["tail_B_strictly_positive_both_channels"] is True
+    s34 = g34["sensitivities"]
+    t3_34 = c["endpoint_28p0034_details"]["T3"]
+    expected_min_34 = min(
+        t3_34[ch][band]["min_full_expr_lb"]
+        for ch in ("ig1", "ig2")
+        for band in ("finite_0_18", "finite_18_Bcut")
+    )
+    assert s34["H0_over_me"]["min_finite_full_expr_0_Bcut_lb"] <= expected_min_34 + 1e-30
+    assert s34["H0_over_me"]["min_finite_full_expr_0_Bcut_lb"] < t3_34["ig2"]["finite_18_Bcut"]["min_cinf_lb"]
     assert s34["H0_over_me"]["b_max_exceeds_B_cut"] is True
     assert s34["1e-10"]["b_max_exceeds_B_cut"] is True
     assert s34["1e-6"]["finite_0_Bcut_clears_delta_IR"] is False

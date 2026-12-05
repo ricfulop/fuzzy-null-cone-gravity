@@ -140,6 +140,7 @@ def certify_1D_quadratic_on_interval(
     quad_panels = 0
     min_disc_ratio = arb("1e30")
     min_cinf_lb = arb("1e9")
+    min_full_expr_lb = arb("1e9")
 
     while stack:
         a, b, depth = stack.pop()
@@ -174,31 +175,43 @@ def certify_1D_quadratic_on_interval(
                 panels += 1
                 if f1_lb < min_cinf_lb:
                     min_cinf_lb = f1_lb
+                panel_full = f1_lb if f1_lb < f2_lb else f2_lb
+                if panel_full < min_full_expr_lb:
+                    min_full_expr_lb = panel_full
                 continue
         else:
             A_lb = c_enc.lower()
             if A_lb > arb(0):
-                # Path (i): linear convexity
-                if (c_enc + w_enc * inv_nu2).lower() > arb(0):
+                # Path (i): linear convexity on [0, 1/nu_min^2] (since D(b) > 0 on a >= bt_star)
+                f_end_lb = (c_enc + w_enc * inv_nu2).lower()
+                if f_end_lb > arb(0):
                     panels += 1
                     if A_lb < min_cinf_lb:
                         min_cinf_lb = A_lb
+                    panel_full = A_lb if A_lb < f_end_lb else f_end_lb
+                    if panel_full < min_full_expr_lb:
+                        min_full_expr_lb = panel_full
                     continue
                 # Path (ii): exact quadratic discriminant 4 * A_lb * D_lb > B_abs_ub^2!
+                # Global minimum of A_lb - B_abs_ub*lam + D_lb*lam^2 over all lam >= 0 is A_lb - B_abs_ub^2/(4*D_lb) > 0.
                 D_lb = (a0 * (a ** 4) - K_tot * (b ** arb("1.5"))).lower()
                 B_abs_ub = abs(w_enc).upper()
                 if D_lb > arb(0):
                     lhs_4AD = (arb(4) * A_lb * D_lb).lower()
                     rhs_B2 = (B_abs_ub * B_abs_ub).upper()
                     if lhs_4AD > rhs_B2:
-                        panels += 1
-                        quad_panels += 1
-                        ratio = (lhs_4AD / rhs_B2).lower()
-                        if ratio < min_disc_ratio:
-                            min_disc_ratio = ratio
-                        if A_lb < min_cinf_lb:
-                            min_cinf_lb = A_lb
-                        continue
+                        quad_min_lb = (A_lb - rhs_B2 / (arb(4) * D_lb)).lower()
+                        if quad_min_lb > arb(0):
+                            panels += 1
+                            quad_panels += 1
+                            ratio = (lhs_4AD / rhs_B2).lower()
+                            if ratio < min_disc_ratio:
+                                min_disc_ratio = ratio
+                            if A_lb < min_cinf_lb:
+                                min_cinf_lb = A_lb
+                            if quad_min_lb < min_full_expr_lb:
+                                min_full_expr_lb = quad_min_lb
+                            continue
 
         if depth >= max_depth:
             return {
@@ -215,6 +228,7 @@ def certify_1D_quadratic_on_interval(
         "panels": panels,
         "quad_panels": quad_panels,
         "min_cinf_lb": float(min_cinf_lb),
+        "min_full_expr_lb": float(min_full_expr_lb),
         "min_disc_ratio_4AD_over_B2": float(min_disc_ratio) if quad_panels > 0 else None,
     }
 
