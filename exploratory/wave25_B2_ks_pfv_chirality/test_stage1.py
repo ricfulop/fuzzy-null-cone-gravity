@@ -306,3 +306,107 @@ def test_top_polytope_geometry_replays_from_vertices() -> None:
     assert geom["cubic"] == target["mirror_geometry"]["cubic"]
     assert geom["c2"] == target["mirror_geometry"]["c2"]
     assert geom["monodromy_Sp_Z_all_pass"] is True
+
+
+def test_torsion_free_det1_b1b_anchors_ks_h74_4_and_ks_h58_4() -> None:
+    """Certify torsion-free (pi1(X)=pi1(X~)=1, index=1) B1b anchors ks_h74_4 & ks_h58_4 (D20)."""
+    from reproduce import canonical_ks_vertex_hash_id
+
+    gate = json.loads((ROOT / "design_gate.json").read_text(encoding="utf-8"))
+    box4 = gate["stage1_pfv_engine"]["search_box_by_h21"]["4"]
+
+    # 1. ks_h74_4_83725afcb6a8 = KS_75_3_08 + (1,1,1,1): torsion-free det=1 champion
+    verts_74 = [
+        (-5, -3, -1, -2),
+        (-4, -2, -1, 0),
+        (0, 0, 1, 0),
+        (0, 1, 0, 0),
+        (1, 0, 0, 0),
+        (1, 1, 1, 2),
+        (1, 1, 1, 1),
+    ]
+    p74 = ReflexivePair(verts_74)
+    info74 = p74.hodge_and_favorability()
+    assert info74["h11_X"] == 74 and info74["h21_X"] == 4
+    assert info74["favorable_X"] is True and info74["favorable_mirror"] is True
+    assert canonical_ks_vertex_hash_id(74, 4, p74.verts_M) == "ks_h74_4_83725afcb6a8"
+    assert len(p74.p2_two_face_triangles_on_X()) == 44
+    assert len(check_moritz_trilayer(p74)) == 1
+
+    # Pure exact-Q FRST certification without Qhull trust
+    frst74 = certified_smooth_mirror_frst(p74, allow_simplicial_orbifold_ambient=True)
+    assert frst74 is not None
+    h74 = {int(k): Fraction(v) for k, v in frst74["heights"].items()}
+    cert74 = verify_frst_exact_rational(
+        p74, frst74["cones"], h74, allow_simplicial_orbifold_ambient=True
+    )
+    assert cert74["certified"] is True
+    assert cert74["num_cones"] == 15
+    assert cert74["exact_volume"] == 34
+
+    g74 = build_mirror_period_geometry(p74, allow_simplicial_trilayer=True)
+    assert g74 is not None
+    assert g74["basis_method"] == "unimodular_cone"
+    assert g74["mirror_lattice_index"] == 1
+    assert g74["mirror_torsion_free"] is True
+    assert g74["c2"] == [12, 12, -4, 14]
+    assert g74["monodromy_Sp_Z_all_pass"] is True
+
+    pfv74 = search_pfv_bounded(
+        g74["cubic"],
+        g74["c2"],
+        g74["mori_generators"],
+        Fraction(40),
+        int(box4["M_max_abs"]),
+        int(box4["M_max_L1"]),
+        int(box4["K_max_abs"]),
+        str(box4["M_parity"]),
+    )
+    assert pfv74["certified_pfv_count"] == 68
+    assert pfv74["min_Q_PFV"] == "7"
+    all74 = pfv74["all_stored_by_lowest_Q"]
+    even74 = [r for r in all74 if all(x % 2 == 0 for x in r["M"]) and all(x % 2 == 0 for x in r["K_pub"])]
+    assert len(even74) == 5
+    assert even74[0]["Q_PFV"] == "14"
+    # Verify exact mirror volume and Lorentzian Hodge inertia (1, 3, 0) on both witnesses
+    C74 = g74["cubic"]
+    for row, exp_vol in [(all74[0], Fraction(341, 384)), (even74[0], Fraction(341, 48))]:
+        pv = [Fraction(x) for x in row["p"]]
+        vol = sum(C74[i][j][k] * pv[i] * pv[j] * pv[k] for i in range(4) for j in range(4) for k in range(4)) / 6
+        assert vol == exp_vol
+        G = [[sum(C74[i][j][k] * pv[k] for k in range(4)) for j in range(4)] for i in range(4)]
+        assert _exact_inertia(G) == (1, 3, 0)
+
+    # 2. ks_h58_4_d1056aa39c59: 0 inside frozen box, diagnostic witnesses just outside box
+    verts_58 = [
+        (1, 0, 0, 0),
+        (0, 1, 0, 0),
+        (0, 0, 1, 0),
+        (1, 1, 1, 2),
+        (-3, -1, -1, -2),
+        (-2, 0, -1, 0),
+        (-2, -1, 0, 0),
+        (1, 1, 1, 1),
+    ]
+    p58 = ReflexivePair(verts_58)
+    g58 = build_mirror_period_geometry(p58, allow_simplicial_trilayer=True)
+    assert g58 is not None and g58["mirror_lattice_index"] == 1
+    pfv58_frozen = search_pfv_bounded(
+        g58["cubic"],
+        g58["c2"],
+        g58["mori_generators"],
+        Fraction(32),
+        int(box4["M_max_abs"]),
+        int(box4["M_max_L1"]),
+        int(box4["K_max_abs"]),
+        str(box4["M_parity"]),
+    )
+    assert pfv58_frozen["certified_pfv_count"] == 0
+    rec_even = verify_pfv_exact(
+        g58["cubic"], g58["c2"], g58["mori_generators"], (10, 6, -2, -12), (1, -2, 2, 2), Fraction(32)
+    )
+    assert rec_even["all_pass"] is True and rec_even["Q_PFV"] == "15"
+    rec_odd = verify_pfv_exact(
+        g58["cubic"], g58["c2"], g58["mori_generators"], (5, 3, -1, -6), (1, -2, 2, 2), Fraction(32)
+    )
+    assert rec_odd["all_pass"] is True and rec_odd["Q_PFV"] == "15/2"

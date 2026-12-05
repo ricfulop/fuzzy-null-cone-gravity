@@ -252,9 +252,9 @@ def test_lean_status_clean_and_all_mutations_rejected() -> None:
     assert status["warnings"] == 0
     assert status["sorry_count"] == 0
     assert status["native_decide_count"] == 0
-    assert status["theorem_count"] == 22
+    assert status["theorem_count"] == 24
     assert status["axioms_within_allowed"] is True
-    assert status["mutations_tested"] >= 13
+    assert status["mutations_tested"] >= 15
     assert status["mutations_rejected"] == status["mutations_tested"]
 
 

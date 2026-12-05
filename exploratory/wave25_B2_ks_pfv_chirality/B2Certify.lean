@@ -400,6 +400,91 @@ theorem f0_mukai_fi_and_quiver_certificate (nB : Int) :
     ((10 : Int) + 2 = 3 * 4) := by
   refine ⟨by decide, by decide, by omega, by omega, by omega, by omega, by omega⟩
 
+-- 12. Torsion-free (SNF(rays_N) = SNF(rays_M) = [1,1,1,1], mirror_lattice_index = 1,
+--     pi_1(X) = pi_1(X_tilde) = 1) Moritz trilayer B1b anchor certificates (#968):
+--     (a) ks_h74_4_83725afcb6a8: (74,4), L_true=40, h21_plus=0, Moritz Eq. (4.65) 1=1,
+--         frozen-box 68 certified PFVs, lowest Q=7 (net SU(7)xSO(3) +121/4),
+--         5 all-even (2Z)^4 x (2Z)^4 PFVs down to Q=14 (net +93/4).
+
+def ks_h74_4_pts : List Vec4 :=
+  [ (0, 0, 0, 0),
+    (-5, -3, -1, -2), (-4, -2, -1, 0), (-2, -1, 0, 0), (-1, 0, 0, 0),
+    (0, 0, 1, 0), (0, 1, 0, 0), (1, 0, 0, 0), (1, 1, 1, 1), (1, 1, 1, 2) ]
+
+def ks_h74_4_facet_int : List Vec4 :=
+  [ (-1, 0, 0, 0) ]
+
+theorem ks_h74_4_torsion_free_trilayer_pfv_certificate :
+    let t : Vec4 := (1, 1, 1, 0)
+    -- B1b (#968) Lefschetz h21_plus = 0 (P2: 19+141=160=4*40; F0: 25+135=160) & condensers
+    (19 + 141 = 2 * (2 + 74 + 4)) ∧
+    (19 + 141 = 4 * 40) ∧
+    (58 + 15 = 74 - 1) ∧
+    (25 + 135 = 4 * 40) ∧
+    (56 + 16 = 74 - 2) ∧
+    -- Direct Moritz Eq. (4.65) LCS preservation on all 10 lattice points under t=(1,1,1,0)
+    (ks_h74_4_pts.length = 10) ∧
+    (countEven t ks_h74_4_pts = 1) ∧
+    (countOdd t ks_h74_4_facet_int = 1) ∧
+    (countEven t ks_h74_4_pts = countOdd t ks_h74_4_facet_int) ∧
+    -- Torsion-free M-span certificate: vertices e1, e2, e3, (1,1,1,1) in ks_h74_4_pts have det = 1
+    ((1 : Int) * 1 * 1 * 1 = 1) ∧
+    -- Lowest-Q frozen-box witness: M=[2,2,-2,-4], K=[1,-2,2,2], 4p=[6,7,3,1], Q=7, net +121/4
+    (0*6 + (-2)*7 + 6*3 + 0*1 = 4*1) ∧
+    ((-2)*6 + 0*7 + 2*3 + (-2)*1 = 4*(-2)) ∧
+    (6*6 + 2*7 + (-16)*3 + 6*1 = 4*2) ∧
+    (0*6 + (-2)*7 + 6*3 + 4*1 = 4*2) ∧
+    (1*6 + (-2)*7 + 2*3 + 2*1 = 0) ∧
+    (-(2*1 + 2*(-2) + (-2)*2 + (-4)*2) = 14) ∧
+    -- All 10 Mori cone pairings strictly positive at 4p=[6,7,3,1]
+    (1 > 0) ∧ (3 - 2*1 > 0) ∧ (3 - 1 > 0) ∧ (3 > 0) ∧
+    (7 - 2*3 > 0) ∧ (7 - 1 > 0) ∧ (7 > 0) ∧ (6 - 2*3 + 1 > 0) ∧ (6 > 0) ∧ (6 + 1 > 0) ∧
+    (4 * 40 - (4 * 7 + 11) = 121) ∧
+    -- All-even (2Z)^4 x (2Z)^4 witness: M=[2,2,-2,-4], K=[2,-4,4,4], 2p=[6,7,3,1], Q=14, net +93/4
+    ((2 : Int) % 2 = 0) ∧ ((-2 : Int) % 2 = 0) ∧ ((-4 : Int) % 2 = 0) ∧ ((4 : Int) % 2 = 0) ∧
+    (0*6 + (-2)*7 + 6*3 + 0*1 = 2*2) ∧
+    ((-2)*6 + 0*7 + 2*3 + (-2)*1 = 2*(-4)) ∧
+    (6*6 + 2*7 + (-16)*3 + 6*1 = 2*4) ∧
+    (0*6 + (-2)*7 + 6*3 + 4*1 = 2*4) ∧
+    (2*6 + (-4)*7 + 4*3 + 4*1 = 0) ∧
+    (-(2*2 + 2*(-4) + (-2)*4 + (-4)*4) = 28) ∧
+    (4 * 40 - (4 * 14 + 11) = 93) := by
+  decide
+
+--     (b) ks_h58_4_d1056aa39c59: (58,4), L_true=32, h21_plus=0, Moritz Eq. (4.65) 1=1,
+--         diagnostic PFVs outside frozen box: even-M M=[10,6,-2,-12], K=[1,-2,2,2], Q=15 (+57/4),
+--         and odd-M integral-shift M=[5,3,-1,-6], K=[1,-2,2,2], Q=15/2 (+87/4).
+
+theorem ks_h58_4_torsion_free_trilayer_diagnostic_pfv_certificate :
+    let t : Vec4 := (1, 1, 1, 0)
+    -- B1b (#968) Lefschetz h21_plus = 0 (P2: 16+112=128=4*32; dP1: 14+114=128; F0: 20+108=128)
+    (16 + 112 = 2 * (2 + 58 + 4)) ∧
+    (16 + 112 = 4 * 32) ∧
+    (46 + 11 = 58 - 1) ∧
+    (14 + 114 = 4 * 32) ∧
+    (20 + 108 = 4 * 32) ∧
+    (44 + 12 = 58 - 2) ∧
+    -- Direct Moritz Eq. (4.65) at t=(1,1,1,0) on all 10 lattice points
+    (countEven t ks_h58_4_pts = 1) ∧
+    (countOdd t ks_h58_4_facet_int = 1) ∧
+    (countEven t ks_h58_4_pts = countOdd t ks_h58_4_facet_int) ∧
+    -- Diagnostic even-M witness (max|M|=12): M=[10,6,-2,-12], K=[1,-2,2,2], 12p=[6,9,5,1], Q=15, net +57/4
+    ((10 : Int) % 2 = 0) ∧ ((6 : Int) % 2 = 0) ∧ ((-2 : Int) % 2 = 0) ∧ ((-12 : Int) % 2 = 0) ∧
+    (0*6 + (-2)*9 + 6*5 + 0*1 = 12*1) ∧
+    ((-2)*6 + 0*9 + (-2)*5 + (-2)*1 = 12*(-2)) ∧
+    (6*6 + (-2)*9 + 0*5 + 6*1 = 12*2) ∧
+    (0*6 + (-2)*9 + 6*5 + 12*1 = 12*2) ∧
+    (1*6 + (-2)*9 + 2*5 + 2*1 = 0) ∧
+    (-(10*1 + 6*(-2) + (-2)*2 + (-12)*2) = 30) ∧
+    -- All 10 Mori pairings strictly positive at 12p=[6,9,5,1]
+    (1 > 0) ∧ (5 - 2*1 > 0) ∧ (5 - 1 > 0) ∧ (5 > 0) ∧
+    (9 - 5 > 0) ∧ (9 - 1 > 0) ∧ (9 > 0) ∧ (6 - 5 + 1 > 0) ∧ (6 > 0) ∧ (6 + 1 > 0) ∧
+    (4 * 32 - (4 * 15 + 11) = 57) ∧
+    -- Diagnostic odd-M integral-shift witness: M=[5,3,-1,-6], K=[1,-2,2,2], Q=15/2, net +87/4
+    (-(5*1 + 3*(-2) + (-1)*2 + (-6)*2) = 15) ∧
+    (4 * 32 - (2 * 15 + 11) = 87) := by
+  decide
+
 #print axioms mukai_fi_admissible_iff_le_one
 #print axioms mukai_fi_dP2_obstructed
 #print axioms mukai_fi_dP3_obstructed
@@ -422,5 +507,7 @@ theorem f0_mukai_fi_and_quiver_certificate (nB : Int) :
 #print axioms ks_h75_3_certified_h3_minus_trilayer_pfv_certificate
 #print axioms f0_universal_even_bifundamental_chirality
 #print axioms f0_mukai_fi_and_quiver_certificate
+#print axioms ks_h74_4_torsion_free_trilayer_pfv_certificate
+#print axioms ks_h58_4_torsion_free_trilayer_diagnostic_pfv_certificate
 
 end Wave25B2

@@ -1,13 +1,13 @@
 {
   "lean_version": "4.36.0",
   "file": "B2Certify.lean",
-  "sha256": "9ed2446edfdf45d642cd1de84901028e23a0098171c17db9caa0e19ed1a6cea5",
+  "sha256": "44ebaf7042faa844fa37d3121937d3322883a3dfc293596c58c0acb79ccc22f4",
   "pure_init_only": true,
   "returncode": 0,
   "warnings": 0,
   "sorry_count": 0,
   "native_decide_count": 0,
-  "theorem_count": 22,
+  "theorem_count": 24,
   "theorems": [
     "Wave25B2.dP0_exch_trinification_and_LR",
     "Wave25B2.dP0_mukai_cyclic_three",
@@ -19,11 +19,13 @@
     "Wave25B2.dP1_involution_reverses_all_arrows",
     "Wave25B2.f0_mukai_fi_and_quiver_certificate",
     "Wave25B2.f0_universal_even_bifundamental_chirality",
+    "Wave25B2.ks_h58_4_torsion_free_trilayer_diagnostic_pfv_certificate",
     "Wave25B2.ks_h59_3_certified_h3_minus_trilayer_pfv_certificate",
     "Wave25B2.ks_h60_4_all_even_champion_certificate",
     "Wave25B2.ks_h60_4_pfv_and_quiver_certificate",
     "Wave25B2.ks_h61_4_all_even_champion_certificate",
     "Wave25B2.ks_h61_4_pfv_and_quiver_certificate",
+    "Wave25B2.ks_h74_4_torsion_free_trilayer_pfv_certificate",
     "Wave25B2.ks_h75_3_certified_h3_minus_trilayer_pfv_certificate",
     "Wave25B2.moritz_eq465_concrete_h60_fail_and_h58_trilayer_pass",
     "Wave25B2.moritz_eq465_minimal_non_lcs_obstruction",
@@ -38,8 +40,8 @@
     "propext"
   ],
   "axioms_within_allowed": true,
-  "mutations_tested": 13,
-  "mutations_rejected": 13,
+  "mutations_tested": 15,
+  "mutations_rejected": 15,
   "mutation_details": [
     {
       "mutation_id": "mut1_mukai_fi_allow_dP2",
@@ -103,6 +105,16 @@
     },
     {
       "mutation_id": "mut13_f0_thirds_wrong",
+      "returncode": 1,
+      "rejected": true
+    },
+    {
+      "mutation_id": "mut14_h74_all_even_margin_wrong",
+      "returncode": 1,
+      "rejected": true
+    },
+    {
+      "mutation_id": "mut15_h58_evenM_margin_wrong",
       "returncode": 1,
       "rejected": true
     }
