@@ -234,6 +234,20 @@ def test_fit_condition_is_lambda_max_over_lambda_min_not_trace_squared_over_det(
     assert abs(cond - (kappa + 2 + 1 / kappa)) >= 1
 
 
+def test_graviton_only_fit_is_refused_rather_than_roundoff_selected():
+    # Pumice (#2439): graviton configs alone have rf = 2 rg, so AtA is rank-deficient and cond ~ 8e50 at 50
+    # digits. The helper must refuse, not return a roundoff-selected (d, cG).
+    with pytest.raises(ValueError):
+        tc.solve_coefficients(tc.graviton_ward_configs())
+
+
+def test_photon_only_fit_is_refused():
+    # Photon configs alone have rg ~ 0 on every configuration (the s-channel vanishes for e1 = k1), so cG is
+    # undetermined and the helper must refuse.
+    with pytest.raises(ValueError):
+        tc.solve_coefficients(tc.photon_ward_configs())
+
+
 @pytest.mark.parametrize("coeffs", [(1, 1, 0), (1, 1, -1), (0, 1, 1), (1, 0, 1), (2, 1, 1)])
 def test_each_mutated_trace_coefficient_is_caught(coeffs):
     assert _worst(tc.graviton_ward_configs(), coeffs) >= MUT_MIN

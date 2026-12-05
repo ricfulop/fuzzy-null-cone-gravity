@@ -200,8 +200,10 @@ def solve_coefficients(configs):
     On shell rc = -rf (checked separately), so the residual depends on the fermion and contact
     coefficients only through d = cF - cC. The fit is in (d, cG) with columns rf and rg. Pass
     graviton_ward_configs() + photon_ward_configs(). Graviton configs alone have rf = 2 rg, because
-    e1.P = 0 there, and then only 2d + cG = 1 is fixed. Returns ((d, cG), residual norm,
-    cond(A^T A)).
+    e1.P = 0 there, and then only 2d + cG = 1 is fixed. Photon configs alone leave cG undetermined.
+    The helper refuses (ValueError) a singular system or one with cond(A^T A) > 10^(dps/2), which
+    keeps at least half the working digits, rather than returning a roundoff-selected answer.
+    Returns ((d, cG), residual norm, cond(A^T A)), with cond = lambda_max / lambda_min.
     """
     rows, rhs = [], []
     for kin, e1, eps_up, m in configs:
@@ -214,10 +216,17 @@ def solve_coefficients(configs):
     A = mp.matrix(rows)
     b = mp.matrix(rhs)
     AtA = A.T * A
-    x = mp.lu_solve(AtA, A.T * b)
-    residual = mp.norm(A * x - b)
     eig = mp.eigsy(AtA, eigvals_only=True)
     vals = sorted(abs(eig[i]) for i in range(2))
+    limit = mp.mpf(10) ** (mp.mp.dps // 2)
+    if vals[0] == 0 or vals[1] > limit * vals[0]:
+        shown = "inf" if vals[0] == 0 else mp.nstr(vals[1] / vals[0], 6)
+        raise ValueError(
+            "fit refused: cond(A^T A) = %s exceeds 10^(dps/2) = %s; pass graviton_ward_configs() "
+            "+ photon_ward_configs()" % (shown, mp.nstr(limit, 6))
+        )
+    x = mp.lu_solve(AtA, A.T * b)
+    residual = mp.norm(A * x - b)
     return [x[0], x[1]], residual, vals[1] / vals[0]
 
 
