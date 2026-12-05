@@ -6,6 +6,9 @@ any open MAJOR gives AUDIT_FINDINGS_MAJOR, any open MINOR or recorded note gives
 A finding is closed only if every one of its evidence predicates holds; a missing or malformed results file raises.
 v2 (@calcite #9384, @pumice #9396): handoff_sha256 is hashed here from the 8d28dc9d blob, not copied from P5d, and
 F03 also needs P5d's recorded handoff hash to equal it.
+Producer blobs (@swift-cipher #9465, @pumice #9472): each of the five 8d28dc9d files is read with `git show` when the
+commit is reachable, else from the vendored copy in d07_inputs/, and either way must match its sha256 in PRODUCER_PINS,
+so the ledger regenerates the same bytes in a .git-less mirror.
 Run from this folder: PYTHONDONTWRITEBYTECODE=1 uv run -q --isolated --no-project python -B d07_reaudit_ledger.py
 """
 import hashlib
@@ -15,9 +18,14 @@ from fractions import Fraction
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-TOP = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=HERE, capture_output=True, text=True,
-                          check=True).stdout.strip())
 TC, TP = "8d28dc9d", "exploratory/wave25_XA1_ex2_beta_g2_cert"
+PRODUCER_PINS = {
+    "certify_ex2_allspin.py": "0cfcd4a5f3302290c2086714b59907aac670bf77b333e7ab1c9c10c373b168a4",
+    "report.md": "8f4eab4e27284b0f4cc338e06132a1fb9324f43ecd1093f086233ecae42931e0",
+    "certify_g3_sm_and_ir.py": "e81408a08335499ca4c31a3af769113f1e424ca76ef1ecb87d18a723a07211f2",
+    "results/e2_allspin_certification.json": "a702afd3fc0c4df0be9e0b98f2e173e067fc61f242abc62174554f2b9c749250",
+    "wave25_handoff.json": "907d22a55990ea5b1e0869f9c60fdbd7a636e9bef1c73a2121c2bf53692e8a84",
+}
 PASS = "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS"
 
 
@@ -28,8 +36,19 @@ def load(name):
     return d
 
 
-def blob_bytes(rel):
-    return subprocess.run(["git", "show", f"{TC}:{TP}/{rel}"], cwd=TOP, capture_output=True, check=True).stdout
+def blob_bytes(rel, use_git=True):
+    data = None
+    if use_git:
+        try:
+            g = subprocess.run(["git", "show", f"{TC}:{TP}/{rel}"], cwd=HERE, capture_output=True)
+            data = g.stdout if g.returncode == 0 else None
+        except OSError:
+            data = None
+    if data is None:
+        data = (HERE / "d07_inputs" / rel).read_bytes()
+    if hashlib.sha256(data).hexdigest() != PRODUCER_PINS[rel]:
+        raise ValueError(f"producer blob {rel} does not match its 8d28dc9d pin")
+    return data
 
 
 def blob(rel):
