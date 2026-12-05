@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D101).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D102).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -2248,6 +2248,124 @@ def test_T23_each_switch_breaks_exactly_the_fixtures_it_moves_and_no_window_rais
         assert sorted(k for k, v in record["outcomes"].items() if not v["holds"]) == broken, name
         assert all(w["in_window"] and w["no_raise"] for w in record["windows"].values()), name
         assert switch.get() is False, name
+
+
+# ---------------------------------------------------------------- T31_partition, the straddles as a partition (D102)
+
+# Calcite's partition invariant (board 2494, D53) on the v2.8 gate: I19 and I43 are cut at their breakpoints into the cells
+# below, each with its verdict. The edges S_min and S_max have no decimal of their own, so each is read at its certified
+# 41-place bracket (floor and ceiling). The check is measured per mutant and is not a kill check until calcite rules (D102).
+PARTITION_CELLS = {
+    "I19": [(0, True, 0, True, "FAIL_OSC"), (0, False, 1, False, "FAIL_OSC"), (1, True, 1, True, "SURVIVES_OSC_LCDM"),
+            (1, False, 2, False, "SURVIVES_OSC_LCDM"), (2, True, 2, True, "SURVIVES_OSC_LCDM")],
+    "I43": [(0, True, 0, True, "FAIL_OSC"), (0, False, 1, False, "FAIL_OSC"), (1, True, 1, True, "SURVIVES_OSC_LCDM"),
+            (1, False, 2, False, "SURVIVES_OSC_LCDM"), (2, True, 2, True, "UNRESOLVED_CONTACT"),
+            (2, False, 3, False, "UNRESOLVED_CONVENTION"), (3, True, 3, True, "UNRESOLVED_CONVENTION"),
+            (3, False, 4, False, "FAIL_OSC"), (4, True, 4, True, "FAIL_OSC")],
+}
+PARTITION_BRACKETS = {
+    "min": ("0.10086914208966330987304629862038733917569", "0.10086914208966330987304629862038733917570"),
+    "max": ("0.10225894737214260193995442347856075932398", "0.10225894737214260193995442347856075932399"),
+}
+# The subregion probes that sit on the two edge brackets, and the one cell each selects.
+PARTITION_PROBE_CELLS = {"I19.p2": 1, "I19.p3": 3, "I43.p2": 1, "I43.p3": 3, "I43.p8": 5, "I43.p9": 7}
+# The only mutants whose labels move at a breakpoint or a probe, measured at D102. Every other mutant passes this check.
+PARTITION_MEASURED_FAILS = ["M1", "M15", "M19", "M2", "M4", "M8"]
+
+
+def _partition_record(gate28, th=None):
+    return rp.check_T31_partition(gate28, rp.thresholds(gate28) if th is None else th)
+
+
+def test_T31_partition_is_a_measured_check_and_passes_on_the_base_run(gates):
+    gate28, gate29 = gates
+    assert "T31_partition" not in rp.KILL_CHECKS      # calcite has not ruled on it yet (D102)
+    fails, rec = rp.run_checks(gate28, gate29)
+    assert fails["T31_partition"] == []
+    assert rec["partition"]["probes"] == PROBE_COUNT == rec["partition"]["probes_holding"]
+
+
+def test_T31_partition_edge_brackets_are_certified_and_bracket_the_edges_in_decimal(gates):
+    gate28, _ = gates
+    fails, record = _partition_record(gate28)
+    assert fails == []
+    for corner, (floor, ceiling) in PARTITION_BRACKETS.items():
+        assert (record["edges"][corner]["floor"], record["edges"][corner]["ceiling"]) == (floor, ceiling), corner
+        edge = rp.edge_from_ref(_ref(gate28, "S_%s(NO, 0.0225)" % corner))
+        assert Decimal(floor) < _decimal_edge(edge) < Decimal(ceiling), corner     # independent of Rule E
+    assert record["edges"]["min"]["in_box_side"] == "ceiling"
+    assert record["edges"]["min"]["in_box_label"] == "SURVIVES_OSC_LCDM"
+    assert record["edges"]["max"]["in_box_side"] == "floor"
+    assert record["edges"]["max"]["in_box_label"] == "UNRESOLVED_CONVENTION"
+    assert {e["outside_label"] for e in record["edges"].values()} == {"FAIL_OSC"}
+
+
+def test_T31_partition_cells_are_the_D53_cells_and_each_holds_its_reference_verdict(gates):
+    gate28, _ = gates
+    _, record = _partition_record(gate28)
+    got = {k: [(c["lo"], c["lo_closed"], c["hi"], c["hi_closed"], c["verdict"]) for c in v["cells"]]
+           for k, v in record["intervals"].items()}
+    assert got == PARTITION_CELLS
+    assert all(c["holds"] and c["inside"] for v in record["intervals"].values() for c in v["cells"])
+    assert F("0.0675") == 3 * F("0.0225")                  # the lower breakpoint of I19 is the 3x guard
+    assert [c["sample"] for c in record["intervals"]["I19"]["cells"] if c["sample"]] == ["0.07", "0.10088"]
+    assert [c["sample"] for c in record["intervals"]["I43"]["cells"] if c["sample"]] == ["0.1007", "0.10087", "0.1015", "0.1024"]
+    assert [b["reference"] for b in record["intervals"]["I19"]["breakpoints"]] == [
+        "FAIL_OSC", "SURVIVES_OSC_LCDM", "SURVIVES_OSC_LCDM"]
+    assert [b["reference"] for b in record["intervals"]["I43"]["breakpoints"]] == [
+        "FAIL_OSC", "SURVIVES_OSC_LCDM", "UNRESOLVED_CONTACT", "UNRESOLVED_CONVENTION", "FAIL_OSC"]
+
+
+def test_T31_partition_every_subregion_probe_selects_one_cell_with_its_expect(gates):
+    gate28, _ = gates
+    _, record = _partition_record(gate28)
+    probes = {}
+    for v in record["intervals"].values():
+        probes.update(v["probes"])
+    assert len(probes) == PROBE_COUNT == 14
+    assert all(p["holds"] and len(p["cells"]) == 1 for p in probes.values())
+    assert {k: probes[k]["cells"] for k in PARTITION_PROBE_CELLS} == {k: [v] for k, v in PARTITION_PROBE_CELLS.items()}
+
+
+def test_T31_partition_every_single_inclusion_flip_breaks_the_one_cell_rule(gates):
+    gate28, _ = gates
+    _, record = _partition_record(gate28)
+    assert record["intervals"]["I19"]["flips"] == {"total": 7, "caught": 7}
+    assert record["intervals"]["I43"]["flips"] == {"total": 13, "caught": 13}
+    assert record["flips"] == {"total": 20, "caught": 20}
+
+
+def test_T31_partition_coverage_rejects_the_hand_made_breaks(gates):
+    cells19, cells43 = PARTITION_CELLS["I19"], PARTITION_CELLS["I43"]
+    assert rp.partition_coverage_ok(cells19, 3) and rp.partition_coverage_ok(cells43, 5)
+    no_point = [c for c in cells19 if c != (0, True, 0, True, "FAIL_OSC")]              # drop the point at 0.0675
+    assert not rp.partition_coverage_ok(no_point, 3)
+    closed = [(0, True, 1, False, "FAIL_OSC") if c == (0, False, 1, False, "FAIL_OSC") else c for c in cells19]
+    assert not rp.partition_coverage_ok(closed, 3)                                       # close the open cell at 0.0675
+    no_mid = [c for c in cells43 if c != (2, True, 2, True, "UNRESOLVED_CONTACT")]       # drop the point at 0.101
+    assert not rp.partition_coverage_ok(no_mid, 5)
+
+
+def test_T31_partition_fails_when_an_expect_moves_and_writes_nothing(gates):
+    gate28, _ = gates
+    th = rp.thresholds(gate28)
+    before = copy.deepcopy(gate28)
+    moved = copy.deepcopy(gate28)
+    next(p for p in moved["subregion_probes"] if p["id"] == "I43.p5")["expect"] = "SURVIVES_OSC_LCDM"    # the point 0.1010
+    next(p for p in moved["subregion_probes"] if p["id"] == "I19.p3")["expect"] = "FAIL_OSC"           # the edge ceiling
+    fails, _ = rp.check_T31_partition(moved, th)
+    assert any(f.startswith("I43: probe I43.p5") for f in fails)
+    assert any(f.startswith("I19: probe I19.p3") for f in fails)
+    assert gate28 == before                                                             # the check reads and writes nothing
+
+
+def test_T31_partition_is_measured_under_the_label_mutants_and_no_other(gates):
+    gate28, gate29 = gates
+    measured = sorted(m for m in rp.MUTANTS if rp.run_checks(gate28, gate29, m)[0]["T31_partition"])
+    assert measured == PARTITION_MEASURED_FAILS
+    mutants = rp.build_report()["mutants"]
+    assert sorted(m for m in mutants if mutants[m]["T31_partition_fails"]) == PARTITION_MEASURED_FAILS
+    assert all("T31_partition" not in mutants[m]["kills"] for m in mutants)
 
 
 # ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)

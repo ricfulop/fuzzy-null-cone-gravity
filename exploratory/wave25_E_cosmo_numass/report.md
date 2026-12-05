@@ -1492,3 +1492,37 @@ the M15 annotation names no check, and the record shows that the probe I43.p5 al
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (248 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
 -B reproduce_v2.py.
+
+## Reproduce step, slice 2, forty-first commit (E-cosmo D102)
+
+D53 adopted calcite's partition invariant (board 2494) as the handoff check for T31 on the v2.8 gate and left its lane test
+pending. This commit implements it as check_T31_partition, reported as T31_partition.
+
+- **Cells.** I19 is cut at 0.0675, the edge min and 0.1009 into five cells; I43 is cut at 0.1005, the edge min, 0.101, the edge
+  max and 0.1025 into nine. The lower breakpoint of I19 is 3 x 0.0225 = 0.0675, the 3x guard (D37). Each point cell carries the
+  reference verdict at its breakpoint, and each open cell the reference verdict at a rational sample inside it.
+- **Edges.** S_min and S_max have no decimal of their own. Each is read at its certified 41-place bracket (enclosure, by Rule E):
+  S_min floor ...917569 and ceiling ...917570; S_max floor ...932398 and ceiling ...932399, as on board 2462. The in-box neighbours
+  (the ceiling of S_min, the floor of S_max) read SURVIVES_OSC_LCDM and UNRESOLVED_CONVENTION, and the outside neighbours read
+  FAIL_OSC. An edge breakpoint takes its in-box verdict. A decimal sum at 120 places lies strictly between each pair of brackets.
+- **Probes and flips.** All 14 subregion probes select exactly one cell, and that cell's verdict equals the probe's expect and the
+  reference label. All 20 single inclusion flips (7 for I19, 13 for I43) break the one-cell rule.
+- **Per mutant.** T31_partition fails under M1, M2, M4, M8, M15 and M19, and passes under the other 23. Each of the six is already
+  killed by other checks, so the kill sets do not change. M15 moves the point 0.101 (I43 cell 4), which probe I43.p5 also reads;
+  the D101 notes already record that I43.p5 fails T24 under M15.
+- **Kill set.** T31_partition is a baseline check and is not in KILL_CHECKS. Calcite rules whether it joins the roster, as with T23
+  at D101.
+
+Results sha256 7db724469bc1c02290dab931fe2f079df0e171f195f7422bc409a40950548e2e (was 2a322d1802ae42f64c7d0f395ac7fe603dc6bd4665dc81e9586da6d003a3a75c). The record differs from D101 in the decision, the partition block, the T31_partition entry of
+checks, the per-mutant T31_partition_fails field and open_in_slice_1, and nothing else.
+
+Tests. test_e_cosmo_v2.py gains eight T31_partition tests: the baseline pass and the kill roster; the edge brackets, checked in
+decimal; the cells and their verdicts; the fourteen probes; the twenty flips; the hand-made coverage breaks; a moved expect that
+writes nothing; and the six measured mutants. 256 tests pass under -W error with 0 skipped (248 at D101).
+
+Still open in this slice: M20 to M29, M31, M32, M34 to M37, M40 and M41, and the handoff by reference (T31, pending). The
+gate-owner items from D99 stand; whether T31_partition joins KILL_CHECKS is for calcite.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (256 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
+-B reproduce_v2.py.

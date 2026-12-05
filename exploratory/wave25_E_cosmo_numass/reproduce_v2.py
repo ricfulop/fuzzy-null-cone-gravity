@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D101).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D102).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -48,9 +48,10 @@ Scope so far:
     check, and is never recorded as the RAISE label that I18, I34, I38, I39 and I40 expect;
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
+  - T31_partition (D102): calcite's partition invariant (board 2494, D53) for the straddles I19 and I43 on the v2.8 gate,
+    measured per mutant and not a kill check: the cells, the 14 subregion probes and the 20 single inclusion flips.
 
-Outside this work (later slices): mutants M18 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M12, M13, M14, M15, M16, M17, M30, M33, M38, M39 and M42 are registered), the D53 partition
-replay, and the handoff of boundaries by reference (T31, pending).
+Outside this work (later slices): mutants M20 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M19, M30, M33, M38, M39 and M42 are registered), and the handoff of boundaries by reference (T31, pending).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
 bracket, and a bracket is used only when Rule E certifies it. Importing this module writes nothing.
@@ -266,7 +267,7 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
 # no mutant before M10 changes a guard, so no kill set before D91 changes. T16 joined at D95 with M16: no mutant before M16
 # changes a numerics input, so no kill set before D95 changes. T23 joined at D101 with the guard on the eight
 # fixtures B25, B26 and I32 to I37: M17, M18 and M19 move some of them and no other mutant does, so only their
-# kill sets change.
+# kill sets change. T31_partition (D102) is measured per mutant and is not a kill check until calcite rules on it.
 KILL_CHECKS = ("constants", "rule_b", "T6", "T16", "T31", "T32", "T33", "points", "rows", "T34", "T28", "T17", "T24", "T22",
                "T14", "T23")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -1288,6 +1289,197 @@ def check_T23(gate, th):
     return fails, {"outcomes": outcomes, "windows": windows}
 
 
+# ---------------------------------------------------------------- T31_partition, the straddles as a partition (D102)
+
+# Calcite's partition invariant (board 2494, D53) for the two straddling fixtures of the v2.8 gate. Each interval is cut at
+# its breakpoints into alternating point cells and open cells. A breakpoint is ("rat", text), an exact decimal, or
+# ("edge", corner), the 0.0225 box edge of that corner, which is irrational and so equals no decimal. A cell is
+# (lo, lo closed, hi, hi closed, verdict, sample) over breakpoint indices: a point cell is closed at both ends of one
+# breakpoint, and an open cell is open at both ends of one gap and carries an exact rational sample inside it.
+PARTITION_SPECS = {
+    "I19": {
+        # the lower breakpoint is 3 x lightest = 0.0675, the feasible floor: the sum 0.060 raises under rule 1 (D37)
+        "bp": (("rat", "0.0675"), ("edge", "min"), ("rat", "0.1009")),
+        "cells": ((0, True, 0, True, "FAIL_OSC", None),
+                  (0, False, 1, False, "FAIL_OSC", "0.07"),
+                  (1, True, 1, True, "SURVIVES_OSC_LCDM", None),
+                  (1, False, 2, False, "SURVIVES_OSC_LCDM", "0.10088"),
+                  (2, True, 2, True, "SURVIVES_OSC_LCDM", None)),
+    },
+    "I43": {
+        "bp": (("rat", "0.1005"), ("edge", "min"), ("rat", "0.101"), ("edge", "max"), ("rat", "0.1025")),
+        "cells": ((0, True, 0, True, "FAIL_OSC", None),
+                  (0, False, 1, False, "FAIL_OSC", "0.1007"),
+                  (1, True, 1, True, "SURVIVES_OSC_LCDM", None),
+                  (1, False, 2, False, "SURVIVES_OSC_LCDM", "0.10087"),
+                  (2, True, 2, True, "UNRESOLVED_CONTACT", None),
+                  (2, False, 3, False, "UNRESOLVED_CONVENTION", "0.1015"),
+                  (3, True, 3, True, "UNRESOLVED_CONVENTION", None),
+                  (3, False, 4, False, "FAIL_OSC", "0.1024"),
+                  (4, True, 4, True, "FAIL_OSC", None)),
+    },
+}
+# An edge has no decimal of its own, so its breakpoint takes the verdict of its 41-place neighbour inside the box (the
+# ceiling of S_min, the floor of S_max). The neighbour on the other side is FAIL_OSC.
+PARTITION_IN_BOX = {"min": ("ceiling", "SURVIVES_OSC_LCDM"), "max": ("floor", "UNRESOLVED_CONVENTION")}
+
+
+def partition_covers(cell, j):
+    """Whether breakpoint index j lies in the cell, given its end indices and whether each end is closed."""
+    lo, lo_closed, hi, hi_closed = cell[0], cell[1], cell[2], cell[3]
+    return (j > lo or (j == lo and lo_closed)) and (j < hi or (j == hi and hi_closed))
+
+
+def partition_coverage_ok(cells, n):
+    """Every breakpoint index from 0 to n - 1 lies in exactly one cell."""
+    return all(sum(1 for c in cells if partition_covers(c, j)) == 1 for j in range(n))
+
+
+def _partition_cmp(s, bp, edges):
+    """-1 below the breakpoint, 0 at it, +1 above. A rational breakpoint is compared exactly; an edge is read by Rule E,
+    and no rational sum equals the irrational edge."""
+    if bp[0] == "rat":
+        q = dec_fraction(bp[1])
+        return (s > q) - (s < q)
+    e = edges[bp[1]]
+    return rule_e(s, e.lightest, e.A, e.B)
+
+
+def partition_in_cell(s, bps, cell, edges):
+    """Whether the rational sum s lies in the cell, read against its two breakpoints with each end as marked."""
+    lower = _partition_cmp(s, bps[cell[0]], edges)
+    upper = _partition_cmp(s, bps[cell[2]], edges)
+    return (lower == 1 or (lower == 0 and cell[1])) and (upper == -1 or (upper == 0 and cell[3]))
+
+
+def _partition_label(text, template, th):
+    """The reference label of a decimal sum on the template's ordering, cosmology and fixed lightest mass."""
+    return point_outcome(dict(template, sum_eV=text), th)[0]
+
+
+def check_T31_partition(gate, th):
+    """T31_partition (D102): calcite's partition invariant (board 2494, D53) on the v2.8 gate, the lane's handoff check for
+    T31. The edges are irrational, so each is read at its certified 41-place bracket (enclosure, by Rule E): the in-box
+    neighbour gives the verdict of the edge breakpoint, and the outside neighbour is FAIL_OSC. For I19 and I43 the
+    breakpoints increase, each edge lying on its stated side of the rationals by Rule E; the cells run from the first
+    breakpoint to the last, point cells closed and open cells open at both ends; each point cell has the reference verdict
+    at its breakpoint, and each open cell has it at a rational sample inside the cell; every breakpoint lies in exactly one
+    cell; each subregion probe of the interval selects exactly one cell, whose verdict is its expect and which the reference
+    gives; and every single inclusion flip (a point cell dropped, or an open cell closed at one end) breaks the one-cell
+    rule. Nothing is written. Returns (failures, record)."""
+    fails = []
+    intervals = {fx["id"]: fx for fx in gate["interval_fixtures"]}
+    refs = {r["id"]: r for r in gate["boundary_references"]}
+    edges, brackets = {}, {}
+    for corner in ("min", "max"):
+        ref_id = "S_%s(NO, 0.0225)" % corner
+        if ref_id not in refs:
+            fails.append("%s is missing from boundary_references" % ref_id)
+            continue
+        e = edge_from_ref(refs[ref_id])
+        lo, hi = enclosure(e.lightest, e.A, e.B)
+        edges[corner] = e
+        # 41 places as the gate prints them: exact_decimal would drop the trailing zero of the S_min ceiling
+        brackets[corner] = {"floor": fixed_decimal(lo, PLACES), "ceiling": fixed_decimal(hi, PLACES)}
+    if len(edges) < 2:
+        return fails, {}
+    edge_label, edge_record = {}, {}
+    for corner, (side, expect) in PARTITION_IN_BOX.items():
+        e = edges[corner]
+        template = {"ordering": e.ordering, "cosmology": "LCDM", "lightest_eV": exact_decimal(e.lightest)}
+        outside = "floor" if side == "ceiling" else "ceiling"
+        in_label = _partition_label(brackets[corner][side], template, th)
+        out_label = _partition_label(brackets[corner][outside], template, th)
+        edge_label[corner] = in_label
+        edge_record[corner] = {"floor": brackets[corner]["floor"], "ceiling": brackets[corner]["ceiling"],
+                               "in_box_side": side, "in_box_label": in_label, "outside_label": out_label}
+        if in_label != expect:
+            fails.append("S_%s: the in-box neighbour (%s) gives %s, not %s" % (corner, side, in_label, expect))
+        if out_label != "FAIL_OSC":
+            fails.append("S_%s: the outside neighbour (%s) gives %s, not FAIL_OSC" % (corner, outside, out_label))
+    record, probes_total, probes_ok, flips_total, flips_caught = {}, 0, 0, 0, 0
+    for name, spec in PARTITION_SPECS.items():
+        if name not in intervals:
+            fails.append("%s is missing from interval_fixtures" % name)
+            continue
+        fx = intervals[name]
+        template = {"ordering": fx["ordering"], "cosmology": fx["cosmology"], "lightest_eV": fx["lightest_eV"]}
+        bps, cells, n = spec["bp"], spec["cells"], len(spec["bp"])
+        light = dec_fraction(fx["lightest_eV"])
+        if any(edges[bp[1]].lightest != light or edges[bp[1]].ordering != fx["ordering"]
+               for bp in bps if bp[0] == "edge"):
+            fails.append("%s: an edge is not on the fixture's ordering and lightest mass" % name)
+        bp_labels = [edge_label[bp[1]] if bp[0] == "edge" else _partition_label(bp[1], template, th) for bp in bps]
+        rats = [dec_fraction(bp[1]) for bp in bps if bp[0] == "rat"]
+        if not all(a < b for a, b in zip(rats, rats[1:])):
+            fails.append("%s: the rational breakpoints do not increase" % name)
+        for k, bp in enumerate(bps):
+            if bp[0] != "edge":
+                continue
+            for m, other in enumerate(bps):
+                if other[0] == "rat" and _partition_cmp(dec_fraction(other[1]), bp, edges) != (-1 if m < k else 1):
+                    fails.append("%s: breakpoint %s is not on its stated side of the edge %s" % (name, other[1], bp[1]))
+        if not (cells[0][0] == 0 and cells[-1][2] == n - 1
+                and all(cells[i][2] == cells[i + 1][0] for i in range(len(cells) - 1))):
+            fails.append("%s: the cells do not run from the first breakpoint to the last" % name)
+        cells_rec = []
+        for idx, c in enumerate(cells):
+            if not ((c[0] == c[2] and c[1] and c[3]) or (c[2] == c[0] + 1 and not c[1] and not c[3])):
+                fails.append("%s: cell %d has the wrong ends for its kind" % (name, idx))
+            if c[0] == c[2]:
+                ref, sample, inside = bp_labels[c[0]], None, True
+            else:
+                sample = c[5]
+                inside = partition_in_cell(dec_fraction(sample), bps, c, edges)
+                ref = _partition_label(sample, template, th)
+            holds = inside and ref == c[4]
+            if not holds:
+                fails.append("%s: cell %d has verdict %s, the reference gives %s, inside %s" % (name, idx, c[4], ref, inside))
+            cells_rec.append({"lo": c[0], "lo_closed": c[1], "hi": c[2], "hi_closed": c[3], "verdict": c[4],
+                              "reference": ref, "sample": sample, "inside": inside, "holds": holds})
+        if not partition_coverage_ok(cells, n):
+            fails.append("%s: a breakpoint lies in no cell, or in more than one" % name)
+        probes_rec = {}
+        for p in [p for p in gate["subregion_probes"] if p["parent"] == name]:
+            probes_total += 1
+            hits = [k for k, c in enumerate(cells) if partition_in_cell(dec_fraction(p["sum_eV"]), bps, c, edges)]
+            ref = point_outcome(p, th)[0]
+            verdict = cells[hits[0]][4] if len(hits) == 1 else None
+            ok = len(hits) == 1 and verdict == p["expect"] and ref == p["expect"]
+            if ok:
+                probes_ok += 1
+            else:
+                fails.append("%s: probe %s selects cells %s, verdict %s, reference %s, expected %s"
+                             % (name, p["id"], hits, verdict, ref, p["expect"]))
+            probes_rec[p["id"]] = {"sum_eV": str(p["sum_eV"]), "cells": hits, "cell_verdict": verdict,
+                                   "reference": ref, "expect": p["expect"], "holds": ok}
+        caught = total = 0
+        for k, c in enumerate(cells):
+            if c[0] == c[2]:
+                variants = [(c[0], False, c[2], False)]
+            else:
+                variants = [(c[0], True, c[2], c[3]), (c[0], c[1], c[2], True)]
+            for var in variants:
+                total += 1
+                mutated = list(cells)
+                mutated[k] = var + (c[4], c[5])
+                if not partition_coverage_ok(mutated, n):
+                    caught += 1
+        if caught != total:
+            fails.append("%s: %d of %d inclusion flips do not break the one-cell rule" % (name, total - caught, total))
+        flips_total += total
+        flips_caught += caught
+        bp_rec = []
+        for bp, lab in zip(bps, bp_labels):
+            item = {"kind": bp[0], "reference": lab}
+            item["decimal" if bp[0] == "rat" else "corner"] = bp[1]
+            bp_rec.append(item)
+        record[name] = {"breakpoints": bp_rec, "cells": cells_rec, "probes": probes_rec,
+                        "flips": {"total": total, "caught": caught}}
+    return fails, {"intervals": record, "edges": edge_record, "probes": probes_total, "probes_holding": probes_ok,
+                   "flips": {"total": flips_total, "caught": flips_caught}}
+
+
 # ---------------------------------------------------------------- T25, the M15 flip set (D75)
 
 def fixture_outcome(fx, th, contact="gate"):
@@ -1914,6 +2106,7 @@ def _run_checks(gate28, gate29, mutant=None):
     fails["constants"] = check_constants_in_gate(gate29)
     fails["rule_b"] = check_rule_b(refs)
     fails["T31"] = check_T31(refs_by_id, gate29)
+    fails["T31_partition"], partition_record = check_T31_partition(gate28, th)
     edge_fails, edge_records = check_edges(gate28, gate29, refs, th, closed_for, central_closed)
     fails["T32"], fails["T33"] = edge_fails["T32"], edge_fails["T33"]
     fails["points"], n_points = check_points(gate29, th)
@@ -1931,7 +2124,7 @@ def _run_checks(gate28, gate29, mutant=None):
     fails["T22"], reported_record = check_T22(gate29, rendering, th)
     return fails, {"edges": edge_records, "t34_rows": t34_rows, "points": n_points, "refs": len(refs),
                    "joints": joint_outcomes, "intervals": interval_outcomes, "subregions": subregion_outcomes,
-                   "t23": t23_record, "flags": flag_record, "sum_only_floors": sum_only_record,
+                   "t23": t23_record, "partition": partition_record, "flags": flag_record, "sum_only_floors": sum_only_record,
                    "reported": reported_record}
 
 
@@ -1940,9 +2133,11 @@ def build_report():
     gate29 = strict_load(GATE29_PATH, PIN29)
     base, rec = run_checks(gate28, gate29)
     mutant_results = {}
+    partition_results = {}
     for name in MUTANTS:
         res, _ = run_checks(gate28, gate29, name)
         mutant_results[name] = sorted(k for k in KILL_CHECKS if res[k])
+        partition_results[name] = bool(res["T31_partition"])
     by_id = {r["id"]: r for r in rec["edges"]}
     reached = reached_keys(gate29)
     six_ids = [r["id"] for r in gate28["boundary_references"]]
@@ -1978,7 +2173,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D101",
+        "decision": "D102",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -1996,14 +2191,16 @@ def build_report():
         "reported_values": rec["reported"],
         "joints": rec["joints"],
         "t23": rec["t23"],
+        "partition": rec["partition"],
         "mutants": {m: {"kills": mutant_results[m], "expected": KILLED_BY[m],
-                        "as_expected": mutant_results[m] == KILLED_BY[m]} for m in MUTANTS},
+                        "as_expected": mutant_results[m] == KILLED_BY[m],
+                        "T31_partition_fails": partition_results[m]} for m in MUTANTS},
         "claims": claims,
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
         "open_in_slice_1": ["M20-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M30, M33, M38, M39 and M42 are "
-                            "registered)", "D53 partition replay",
+                            "registered)",
                             "handoff by reference (T31, pending)"],
     }
 
