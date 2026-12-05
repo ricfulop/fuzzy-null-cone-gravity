@@ -1,0 +1,3 @@
+decision_id	utc_date	category	summary
+D01	2026-12-04	gate_freeze	Froze design_gate.json, verdict.py, and test_gate.py on clean branch off 70cee3f for unconditional R_tail certification (l > 200 all m >= 1, l <= 200 m > 1000, both Ig1 and Ig2) before writing certification engine.
+D02	2026-12-04	method_design	Selected 3-region exact decomposition: (T1) exact Markov/Leibniz alternating bound for l <= 200, m > 1000; (T2) 1-IBP Legendre-ODE + Bernstein (Ig1, x >= 1/8) and exact 4-step Jacobi antiderivative ladder + SO(3) unitarity |d^l_{2,-2}| <= 1 (Ig2, x >= 3/40); (T3) exact b_tilde = 2*nu*asin(sqrt(x)) coordinate change + self-contained 2-term Liouville-Green Gronwall remainder + Arb 2D jet O(1/nu^4) enclosure + global Arb C_inf & tilde_C2 certification on [0, inf).
