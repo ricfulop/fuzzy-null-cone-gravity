@@ -40,7 +40,10 @@ FAR_ABOVE = Decimal("100001000000000")  # 1.00001e14 GeV
 WINDOW_INSIDE = Decimal("99999999999999.9922")  # 1e14 - 0.0078 GeV
 WINDOW_OUTSIDE = Decimal("99999999999999.9921")  # 1e14 - 0.0079 GeV
 # The quenched edge (voxel #3248, quartz #4192): f = 0.05 f_CD for Cyg_X1_Cnsrv at m = 6.5e-13 eV. The exact verdicts
-# are WITHIN_SCREEN below Q and OPEN above it (3ad70598's exact controls); the ship's binary64 threshold sits above float(Q).
+# are WITHIN_SCREEN at Q - 1e-20 and at Q, and OPEN at Q + 1e-20 (straddle on Cyg_X1_Cnsrv only), so the exact boundary
+# lies in (Q, Q + 1e-20]. They come from a read-only replay (2026-12-05) of 3ad70598's evaluate_bhsr_exact_rational on the
+# pinned gate, not from a control committed at that commit (voxel #4106 and boron #4045 are the earlier sources). The three
+# points round to one binary64 value, which lies below the ship's threshold, so the ship gives WITHIN_SCREEN at both ends.
 M_QUENCH = Decimal("6.5e-13")
 Q_CYG = Decimal("451886461784.481345479206084931764635811727")  # 0.05 f_CD GeV
 Q_BELOW = Decimal("451886461784.481345479206084931754635811727")  # Q - 1e-20 GeV
