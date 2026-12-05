@@ -57,6 +57,11 @@
       "pooled_values": "D=0, M=-1/2, tr(U_minus U_plus)=1/2, A=(D*M-tr(U_minus U_plus))/n^2=-1/8.",
       "interpretation": "The division-free A bound remains applicable; C is undefined and must be serialized null with HOLD."
     },
+    "near_zero_phase_ratio_control": {
+      "fixture": "Two rows with weights (1+1e-200 i,-1), Q=(0,diag(2/3,-1/3,-1/3)), and Q_minus=Q_plus.",
+      "pooled_values": "D=1e-200 i, z=D/2, and A remains finite.",
+      "interpretation": "Before forming optional C, require |z|>=max(sqrt(float64.tiny),sqrt(|A|/float64.max)); compute by sequential division A/z/z without forming z^2, then require a finite result. Otherwise retain A, serialize C as null, and set C_status to a HOLD reason. This is a float64 representability guard, not the chain-level denominator/SNR gate."
+    },
     "source_provenance": {
       "prior_D4_observable_commit": "72d93768c6f18caafc1f630e3daf2c18cf7cee9a",
       "pilot_sidecar_amendment_commit": "4e9b64752baa26b2eddebbfa69c6c8a7fe88da97",

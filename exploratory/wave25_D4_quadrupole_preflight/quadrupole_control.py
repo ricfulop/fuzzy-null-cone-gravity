@@ -1,6 +1,8 @@
 """Exact finite-dimensional controls for a global SO(3) quadrupole."""
 
 from fractions import Fraction
+import math
+import sys
 
 
 def delta(i: int, j: int) -> int:
@@ -99,6 +101,17 @@ def validate_gate(gate: dict) -> None:
         raise ValueError("zero-denominator accumulator control changed")
     if "C is undefined" not in zero_d["interpretation"] or "HOLD" not in zero_d["interpretation"]:
         raise ValueError("zero-denominator covariance must remain unresolved")
+    near_zero = momentum["near_zero_phase_ratio_control"]
+    if "D=1e-200 i" not in near_zero["pooled_values"] or "A remains finite" not in near_zero["pooled_values"]:
+        raise ValueError("near-zero phase ratio control changed")
+    if (
+        "|z|>=max(sqrt(float64.tiny),sqrt(|A|/float64.max))" not in near_zero["interpretation"]
+        or "sequential division A/z/z" not in near_zero["interpretation"]
+        or "C as null" not in near_zero["interpretation"]
+        or "C_status" not in near_zero["interpretation"]
+        or "not the chain-level denominator/SNR gate" not in near_zero["interpretation"]
+    ):
+        raise ValueError("near-zero phase representability guard changed")
     future = gate["future_physical_graviton_gate"]
     if "||Q(p)||_F^2<=2/3" not in future["pointwise_quadrupole_norm_bound"]:
         raise ValueError("pointwise quadrupole norm bound changed")
@@ -131,7 +144,7 @@ def _trace_product(left, right):
 
 
 def aggregate_sufficient_statistics(samples):
-    """Pool rows; retain the division-free accumulator when the phase sum vanishes."""
+    """Pool rows; keep A and hold C when its normalized phase denominator is unsafe."""
     d = 0j
     u_plus = _zero3()
     u_minus = _zero3()
@@ -149,7 +162,31 @@ def aggregate_sufficient_statistics(samples):
         raise ValueError("no samples")
     paired = _trace_product(u_minus, u_plus)
     a = (d * m - paired) / count**2
-    c = None if d == 0 else m / d - paired / d**2
+    z = d / count
+    phase_strength = abs(z)
+    c = None
+    if not all(math.isfinite(value) for value in (a.real, a.imag, z.real, z.imag, phase_strength)):
+        c_status = "HOLD_NONFINITE_INPUT"
+    elif phase_strength == 0:
+        c_status = "HOLD_ZERO_PHASE"
+    else:
+        # Keep complex division away from underflow and bound the final ratio's scale.
+        min_phase_strength = math.sqrt(sys.float_info.min)
+        a_strength = abs(a)
+        if a_strength > 0:
+            min_phase_strength = max(
+                min_phase_strength,
+                math.sqrt(a_strength / sys.float_info.max),
+            )
+        if phase_strength < min_phase_strength:
+            c_status = "HOLD_PHASE_STRENGTH"
+        else:
+            candidate = (a / z) / z
+            if math.isfinite(candidate.real) and math.isfinite(candidate.imag):
+                c = candidate
+                c_status = "DEFINED"
+            else:
+                c_status = "HOLD_NUMERIC_RANGE"
     return {
         "count": count,
         "D": d,
@@ -158,6 +195,7 @@ def aggregate_sufficient_statistics(samples):
         "M": m,
         "A": a,
         "C": c,
+        "C_status": c_status,
     }
 
 
