@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D93).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D94).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -47,7 +47,7 @@ Scope so far:
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
 
-Outside this work (later slices): mutants M15 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M12, M13, M14, M30, M33, M38, M39 and M42 are registered), the D53 partition
+Outside this work (later slices): mutants M16 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M12, M13, M14, M15, M30, M33, M38, M39 and M42 are registered), the D53 partition
 replay, and the handoff of boundaries by reference (T31, pending).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
@@ -120,6 +120,10 @@ _MARGINAL_CREDIT = contextvars.ContextVar("e_cosmo_marginal_credit", default=Fal
 # D93: the M12 switch of the run in progress: the two kill comparisons of label are non-strict, so a sum equal to the
 # kill sum, and a lightest mass equal to the kill lightest, are killed. False outside a run; run_checks sets it for M12.
 _NONSTRICT_KILL = contextvars.ContextVar("e_cosmo_nonstrict_kill", default=False)
+# D94: the M15 switch of the run in progress: label reads contact as "v21" for every caller, so no contact branch is
+# taken: an exact survival edge survives, and an exact lightest kill edge is not UNRESOLVED_CONTACT. False outside a run;
+# run_checks sets it for the M15 run only.
+_V21_CONTACT = contextvars.ContextVar("e_cosmo_v21_contact", default=False)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
@@ -164,6 +168,9 @@ CONTACTS = ("gate", "v21")   # gate: the v2.9 contact rule; v21: M15, the v2.1 r
 # DE), for that run only: run_checks sets _MARGINAL_CREDIT, and label reads it, so every reader of label sees it.
 # "nonstrict" (M12, D93) makes the two kill comparisons of label non-strict for that run only: a sum equal to the kill sum,
 # and a lightest mass equal to the kill lightest, are KILLED_OSC_95. run_checks sets _NONSTRICT_KILL, and label reads it.
+# "v21" (M15, D94) restores the v2.1 contact rule in full for that run only: run_checks sets _V21_CONTACT, and label
+# reads it, so every reader of label sees it: an exact survival edge survives, and an exact lightest kill edge is not
+# UNRESOLVED_CONTACT.
 MUTANTS = {
     "M43": ("drop", "S_min(IO, 0.0225)"),
     "M44": ("drop", "S_max(NO, 0.022)"),
@@ -189,6 +196,8 @@ MUTANTS = {
     "M10": ("lax", "bool and NaN accepted by checked_input"),
     "M11": ("marginal", "MARGINAL_OSC given survival credit"),
     "M12": ("nonstrict", "kill comparisons non-strict: a sum or lightest mass equal to a kill edge is killed"),
+    "M15": ("v21", "v2.1 contact rule restored in full: an exact survival edge survives, and an exact lightest kill edge "
+                   "is not UNRESOLVED_CONTACT"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -206,7 +215,8 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              "M9": ["points", "rows"],
              "M10": ["T6"],
              "M11": ["T24", "T32", "points", "rows"],
-             "M12": ["points", "rows"]}
+             "M12": ["points", "rows"],
+             "M15": ["T24", "points", "rows"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes. T6 joined at D91 with M10:
 # no mutant before M10 changes a guard, so no kill set before D91 changes.
@@ -509,11 +519,13 @@ def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gat
     before any label (one_of, checked_input). The 3x guard raises ValueError (equality passes). central_closed=True is M42 (D79): a sum equal to a
     central floor is MARGINAL_OSC. _MARGINAL_CREDIT (M11, D92) replaces that verdict by the survival verdict of the
     cosmology, for the M11 run only. _NONSTRICT_KILL (M12, D93) makes the two kill comparisons non-strict, for the M12
-    run only.
+    run only. _V21_CONTACT (M15, D94) makes contact v21 for the M15 run only.
     """
     one_of("ordering", ordering, ORDERINGS)
     one_of("cosmology", cosmology, COSMOLOGIES)
     one_of("contact", contact, CONTACTS)
+    if _V21_CONTACT.get():   # M15 (D94): the v2.1 contact rule, with no contact branch, for every reader of label
+        contact = "v21"
     if not isinstance(s, Edge):
         s = checked_input("sum", s)
     if lightest is not None:
@@ -1622,9 +1634,11 @@ def run_checks(gate28, gate29, mutant=None):
     lax_token = _LAX_GUARDS.set(kind == "lax")
     marginal_token = _MARGINAL_CREDIT.set(kind == "marginal")
     nonstrict_token = _NONSTRICT_KILL.set(kind == "nonstrict")
+    v21_token = _V21_CONTACT.set(kind == "v21")
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _V21_CONTACT.reset(v21_token)
         _NONSTRICT_KILL.reset(nonstrict_token)
         _MARGINAL_CREDIT.reset(marginal_token)
         _LAX_GUARDS.reset(lax_token)
@@ -1679,6 +1693,8 @@ def _run_checks(gate28, gate29, mutant=None):
             pass                                # M11 (D92): label reads the marginal switch, which run_checks sets
         elif kind == "nonstrict":
             pass                                # M12 (D93): label reads the non-strict switch, which run_checks sets
+        elif kind == "v21":
+            pass                                # M15 (D94): label reads the v2.1 contact switch, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -1760,7 +1776,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D93",
+        "decision": "D94",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -1783,7 +1799,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M15-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M30, M33, M38, M39 and M42 are "
+        "open_in_slice_1": ["M16-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M30, M33, M38, M39 and M42 are "
                             "registered)", "D53 partition replay",
                             "handoff by reference (T31, pending)"],
     }

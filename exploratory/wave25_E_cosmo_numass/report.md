@@ -1211,3 +1211,43 @@ R22; the M9 to M12 annotations match the record.
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (215 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
 -B reproduce_v2.py.
+
+## Reproduce step, slice 2, thirty-fourth commit (E-cosmo D94)
+
+M15 is registered (gate v2.9, the M15 line, kind "v21"). It restores the v2.1 contact rule in full, for its run only.
+
+- **M15** (kind "v21") sets _V21_CONTACT for its run only. label reads it right after the contact argument is validated and
+  sets contact to "v21", so no contact branch is taken for any caller: an exact survival edge survives, and an exact lightest
+  kill edge is not UNRESOLVED_CONTACT. The gate's M15 line names no row; it leaves the flip set to T25.
+- **rows** (3): R06, R18 and R19, which the gate labels UNRESOLVED_CONTACT. Under M15 each reads SURVIVES_OSC_LCDM.
+- **points** (3): B11 and B13 (box fixtures) and I43.p5 (a subregion probe). On the gate each reads UNRESOLVED_CONTACT;
+  under M15 B11 reads UNRESOLVED_CONVENTION, and B13 and I43.p5 read SURVIVES_OSC_LCDM.
+- **T24** (1): I43.p5. T24 reads each subregion probe against its reference label, so the probe that M15 moves fails it.
+
+The kill set is T24, points and rows. The plan for this slice named points and rows; the probe found T24 as well, before
+KILLED_BY was set, so the pinned kill set is the measured one. No interval moves, so the T25 interval flip set stays empty.
+No other check fails under M15, and the baseline is unchanged (only T34_gap_claim is FAIL).
+
+Results sha256 96fae8d72be12425d49aaf99480436e435c21db77951ccfdfb3cbdbc47243f08 (was
+de43540561e62b7a7ff01dcea74b6ea644c30c01143d315b5ede5927b5b17b06). All 25 mutants are as expected, and the regenerated
+record differs from D93 only in the decision, the open list and the M15 entry.
+
+Tests. test_e_cosmo_v2.py collects 198 tests (193 before): one parametrized kill case (M15) and four new tests. The switch is
+off outside a run and restores the v2.1 reading inside one; M15 relabels exactly the six points of the flip set and matches
+the contact parameter on every point and interval; M15 fails exactly the rows, the points and the probe; and it kills by T24,
+points and rows and leaves the gate and the switch unchanged. 198 v2 and 22 v1 tests pass under -W error with 0 skipped
+(220 in total).
+
+For the record: the committed M11 keeps the DE rows R28 and R29 at UNRESOLVED_DE (D92), while R02 and R16 read
+SURVIVES_OSC_LCDM. The four-row count agrees with the M11 preflight (#6923) (pumice, #7684). An in-memory M11 plus M9
+composition sends all four rows to SURVIVES_OSC_LCDM (calcite, #7703), the cosmology-blind reading, which accounts for the
+difference from #6923.
+
+Still open in this slice: M16 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, the handoff by reference
+(T31, pending), and the T1 check named by the gate for M5 and M6. For the gate owner: the M8 annotation omits R22; the M9 to
+M12 annotations match the record; the M15 annotation names no check, and the record shows that the probe I43.p5 also fails
+T24.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (220 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
+-B reproduce_v2.py.

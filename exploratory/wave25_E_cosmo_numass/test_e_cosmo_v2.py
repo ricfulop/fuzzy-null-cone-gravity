@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D93).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D94).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -907,6 +907,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M10", ["T6"]),
     ("M11", ["T24", "T32", "points", "rows"]),
     ("M12", ["points", "rows"]),
+    ("M15", ["T24", "points", "rows"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -1750,6 +1751,77 @@ def test_M12_kills_by_the_two_checks_it_names_and_leaves_the_gate_and_the_switch
     for name in ("constants", "rule_b", "T6", "T31", "T32", "T33", "T34", "T28", "T17", "T24", "T22", "T14"):
         assert fails[name] == [], name
     assert rp._NONSTRICT_KILL.get() is False  # run_checks resets the switch on return
+
+
+# ---------------------------------------------------------------- M15, the v2.1 contact rule restored in full (D94)
+
+# The T25 flip set (D75), read as points. The rows R06, R18 and R19 and the box fixtures B11 and B13 are the rows and box
+# fixtures that M15 moves. The subregion probe I43.p5 moves too; the points check and T24 both read it. No interval moves.
+M15_ROWS = ["R06", "R18", "R19"]
+M15_POINTS = ["B11", "B13", "I43.p5"]
+M15_PROBES = ["I43.p5"]
+
+
+def test_M15_the_switch_is_off_outside_a_run_and_restores_the_v21_contact_rule_inside_one(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    on_survival_edge = F(101, 1000)                                    # the NO survival edge, sum only
+    s19, x19 = th["IO"]["survival"], th["IO"]["kill_lightest"]         # R19: on both contact edges (T25)
+    assert rp.label(on_survival_edge, "NO", None, th) == "UNRESOLVED_CONTACT"
+    assert rp.label(s19, "IO", x19, th) == "UNRESOLVED_CONTACT"
+    token = rp._V21_CONTACT.set(True)
+    try:
+        assert rp.label(on_survival_edge, "NO", None, th) == "SURVIVES_OSC_LCDM"
+        assert rp.label(s19, "IO", x19, th) == "SURVIVES_OSC_LCDM"
+        assert rp.label(F("0.103"), "NO", None, th) == "UNRESOLVED_CONVENTION"    # above the survival edge: unchanged
+        assert rp.label(F("0.09"), "NO", None, th) == "SURVIVES_OSC_LCDM"         # strictly inside: unchanged
+    finally:
+        rp._V21_CONTACT.reset(token)
+    assert rp.label(on_survival_edge, "NO", None, th) == "UNRESOLVED_CONTACT"
+
+
+def test_M15_relabels_exactly_the_flip_set_points_and_matches_the_v21_parameter_on_every_point(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    points = gate29["box_fixtures"] + gate29["rows"] + gate29["subregion_probes"]
+    intervals = gate29["interval_fixtures"]
+    plain = [rp.point_outcome(p, th)[0] for p in points]
+    plain_intervals = [rp.fixture_outcome(fx, th)[0] for fx in intervals]
+    token = rp._V21_CONTACT.set(True)
+    try:
+        switched = [rp.point_outcome(p, th)[0] for p in points]
+        switched_intervals = [rp.fixture_outcome(fx, th)[0] for fx in intervals]
+    finally:
+        rp._V21_CONTACT.reset(token)
+    changed = [p["id"] for p, a, b in zip(points, plain, switched) if a != b]
+    assert sorted(changed) == sorted(M15_ROWS + M15_POINTS)
+    for p, a, b in zip(points, plain, switched):
+        if a != b:
+            assert a == p["expect"], p["id"]    # each changed point starts from the gate's own label
+    assert switched == [rp.point_outcome(p, th, contact="v21")[0] for p in points]
+    assert switched_intervals == [rp.fixture_outcome(fx, th, contact="v21")[0] for fx in intervals]
+    assert switched_intervals == plain_intervals    # the T25 interval flip set is empty
+
+
+def test_M15_fails_exactly_the_rows_and_points_the_flip_set_names_and_T24_the_probe(gates):
+    gate28, gate29 = gates
+    fails, _ = rp.run_checks(gate28, gate29, "M15")
+    assert _names(fails["rows"]) == M15_ROWS
+    assert _names(fails["points"]) == M15_POINTS
+    assert _names(fails["T24"]) == M15_PROBES
+
+
+def test_M15_kills_by_T24_points_and_rows_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M15")
+    assert gate29 == before                  # the mutant writes nothing into the gate
+    kills = ["T24", "points", "rows"]
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == kills
+    for name in rp.KILL_CHECKS:
+        if name not in kills:
+            assert fails[name] == [], name
+    assert rp._V21_CONTACT.get() is False    # run_checks resets the switch on return
 
 
 # ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)
