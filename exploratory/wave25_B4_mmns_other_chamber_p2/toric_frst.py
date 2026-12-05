@@ -459,9 +459,9 @@ def p2_lifting_heights(
 
     w = (101, 103, 107, 109) if variant == 0 else (103, 109, 101, 107)
     max_q = max(sum(w[d] * P.points[i][d] ** 2 for d in range(4)) for i in P.active) + 1
-    tri_scale = max(10**4, 4 * max_q)
+    tri_scale = max(10**6, 4 * 2000 * max_q)
     max_tri_h = max(h_tri.values(), default=1)
-    off_scale = max(10**7, 10 * tri_scale * (max_tri_h + 1))
+    off_scale = max(10**9, 10 * tri_scale * (max_tri_h + 1))
     cond_penalty = off_scale // 4 if (variant == 1 and op_set) else 0
 
     heights = {}
@@ -470,9 +470,9 @@ def p2_lifting_heights(
         pt = P.points[i]
         g_f2 = sum(dot_int(P.normals[k], pt) + 1 for k in t_set)
         q_val = sum(w[d] * pt[d] * pt[d] for d in range(4))
-        jitter = 0 if i in star_four else ((i * 37 + 13) % 97) + 1
+        jitter = 0 if i in star_four else ((i * 131 + 17) % 997) + 1
         c_pen = cond_penalty if (cond_penalty and g_f2 > 0 and i in op_set) else 0
-        val = off_scale * g_f2 + tri_scale * h_tri.get(i, 0) + (100 * q_val + jitter) + c_pen
+        val = off_scale * g_f2 + tri_scale * h_tri.get(i, 0) + (2000 * q_val + jitter) + c_pen
         heights[i] = int(val)
     return heights
 
@@ -816,11 +816,14 @@ def contraction_and_isolation_cert(
                         method="highs",
                     )
                     if res2.status == 0:
-                        psi_float = N2 @ res2.x
-                        psi = [Fraction(float(x)).limit_denominator(10**6) for x in psi_float]
-                        # Verify exact nefness and J|S == 0
+                        c2_exact = [Fraction(float(x)).limit_denominator(10**5) for x in res2.x]
+                        psi = [
+                            sum((basis2[a][i] * c2_exact[a] for a in range(len(basis2))), Fraction(0))
+                            for i in range(n)
+                        ]
+                        # Verify exact nefness (non-trivial) and J|S == 0
                         ok_j = all(dot_q(r, psi) == 0 for r in eq_rows)
-                        ok_w = all(dot_q(r, psi) >= 0 for r in wrows)
+                        ok_w = all(dot_q(r, psi) >= 0 for r in wrows) and any(dot_q(r, psi) > 0 for r in wrows)
                         if ok_j and ok_w:
                             # Orbit finiteness check: every face sigma with s not in sigma and dim <= 2
                             mC = {
