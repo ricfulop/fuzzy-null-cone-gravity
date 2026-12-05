@@ -26,7 +26,9 @@ if str(LANE_DIR) not in sys.path:
     sys.path.insert(0, str(LANE_DIR))
 
 import audit_b1_b4
+import audit_b5a_p5_fourfold
 import lean_check
+import lean_check_p5a
 import make_figures
 import verdict
 
@@ -77,19 +79,25 @@ def main() -> int:
     gate, gate_sha = verdict.load_gate()
     b14 = audit_b1_b4.run_b1_to_b4(gate)
     b6 = lean_check.run_probe_b6()
+    b5a = audit_b5a_p5_fourfold.run_probe_b5a()
+    b5a_lean = lean_check_p5a.run_lean_p5a()
 
     b5 = {
         "grade": "OPEN",
+        "B5a_p5_fourfold_ring_and_euler": b5a,
+        "B5a_lean_certificates": b5a_lean,
+        "B5b_vertical_flux_and_tadpole_grade": "OPEN",
         "status_note": (
-            "Pending @helix P5 vertical flux lattice, chiral indices (3,3,0,0), shifted quantization, "
-            "and integral n_D3 >= 0. Note @helix #285 independently confirmed the gamma0 fixed component P "
-            "and completed P5 fourfold ring 4d8a012 plus chi(Y4)=3294 (chi/24=549/4) at e925f64."
+            "B5a (P5 part 1 fourfold ring 4d8a012 + part 2 chi(Y4)=3294 e925f64) independently VERIFIED_PASS "
+            "via pure-algebraic Chow-ring SR pushforward + 6 Lean 4.36 theorems (4/4 mutations). "
+            "B5b remains OPEN pending @helix P5 part 3 vertical flux lattice, chiral indices (3,3,0,0), "
+            "shifted quantization, and integral n_D3 >= 0."
         ),
         "p5_gate_sha256": b14["pinned_targets_verified_sha256"]["design_gate_p5.json"],
         "handoff_screen_items": [
             "Check Erratum-26 Mori-boundary curve C0 = P cap S (Kbar_B.C0 = 0, C0^2 = -1) under shifted quantization.",
-            "Check vertical vs bisection chirality parameter rank (1-param vs 2-param) on resolved tau_{4,1} fourfold.",
-            "Check hypercharge c^2 = -2 contribution to D3 tadpole with cited normalization.",
+            "Check vertical vs bisection chirality parameter rank (1-param vs 2-param) inside transversal rank-2 H^{2,2}_vert(Y4).",
+            "Check hypercharge c^2 = -2 contribution to D3 tadpole with cited normalization against chi(Y4)/24 = 549/4.",
         ],
     }
 
@@ -165,6 +173,14 @@ def main() -> int:
             "SO12_transverse_proven": b4["global_witnesses_SO12_transverse_proven"],
             "lean_theorem_count": b6["theorem_count"],
             "lean_mutations_killed": b6["mutations_killed_count"],
+            "chi_Y4": b5a["tau41_fourfold"]["chi_Y4"],
+            "chi_over_24": b5a["tau41_fourfold"]["chi_over_24"],
+            "pi_star_c2_HSG": b5a["tau41_fourfold"]["pi_star_c2_HSG"],
+            "smooth_control_conifold_diff": b5a["smooth_p112_control"]["eq226_conifold_diff_actual"],
+            "odd_c2_surface_count": b5a["tau41_fourfold"]["witten_parity_c2_surfaces"]["odd_c2_surface_count"],
+            "transversal_vertical_flux_rank": b5a["tau41_fourfold"]["vertical_flux_space"]["transversal_vertical_H22_rank"],
+            "p5a_lean_theorem_count": b5a_lean["theorem_count"],
+            "p5a_lean_mutations_killed": b5a_lean["mutations_killed_count"],
             "remote_spend_usd": 0,
         },
         "pinned_targets_verified_sha256": b14["pinned_targets_verified_sha256"],

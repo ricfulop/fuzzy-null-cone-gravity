@@ -547,14 +547,371 @@
     "vectorlike_higgs_risk_g_C2": 41
   },
   "B5_p5_g4_flux_and_tadpole": {
+    "B5a_lean_certificates": {
+      "axioms_allowed_only": true,
+      "axioms_map": {
+        "base_c2_and_hrr_24": [],
+        "cartan_block_exact_scaling": [],
+        "chi_3294_forces_half_integer_flux": [
+          "propext",
+          "Quot.sound"
+        ],
+        "fan_16_cones_unimodular": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "fan_24_walls_oriented_and_euler_2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "tau41_monomial_homogeneity_and_pi_c2": []
+      },
+      "grade": "VERIFIED_PASS",
+      "lean_binary": "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+      "mutations": {
+        "mut1_c2G_base_chern": {
+          "killed": true,
+          "replaced_count": 1,
+          "returncode": 1
+        },
+        "mut2_fan_cone_unimodular": {
+          "killed": true,
+          "replaced_count": 1,
+          "returncode": 1
+        },
+        "mut3_pi_c2_coefficient": {
+          "killed": true,
+          "replaced_count": 1,
+          "returncode": 1
+        },
+        "mut4_chi_3294_shift": {
+          "killed": true,
+          "replaced_count": 1,
+          "returncode": 1
+        }
+      },
+      "mutations_killed_count": 4,
+      "mutations_total": 4,
+      "returncode": 0,
+      "source_checks": {
+        "no_admit": true,
+        "no_custom_axiom": true,
+        "no_native_decide": true,
+        "no_sorry": true,
+        "pure_init_no_import": true
+      },
+      "theorem_count": 6,
+      "theorems": [
+        "base_c2_and_hrr_24",
+        "fan_16_cones_unimodular",
+        "fan_24_walls_oriented_and_euler_2",
+        "tau41_monomial_homogeneity_and_pi_c2",
+        "cartan_block_exact_scaling",
+        "chi_3294_forces_half_integer_flux"
+      ],
+      "zero_warnings": true
+    },
+    "B5a_p5_fourfold_ring_and_euler": {
+      "base_chern_classes": {
+        "adjunction_G_ok": true,
+        "adjunction_P_ok": true,
+        "adjunction_S_ok": true,
+        "c2_basis_H2_S2_SG": [
+          "9",
+          "2",
+          "-4"
+        ],
+        "c2_dot_HSG": [
+          9,
+          2,
+          8
+        ],
+        "chi_B": 8,
+        "hrr_c1_c2_eq_24": true
+      },
+      "fan_and_top": {
+        "all_unimodular": true,
+        "all_walls_oriented_2": true,
+        "e_inf_all_in_sr": true,
+        "eq43_dual_exponent_match": true,
+        "link_euler_V_E_F": 2,
+        "n_cones": 16,
+        "n_rays": 10,
+        "n_sr_generators": 21,
+        "n_walls": 24,
+        "probe_winding_counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "sr_generators": [
+          [
+            "e0",
+            "e3"
+          ],
+          [
+            "e0",
+            "inf"
+          ],
+          [
+            "e0",
+            "v"
+          ],
+          [
+            "e0",
+            "w"
+          ],
+          [
+            "e1",
+            "e3"
+          ],
+          [
+            "e1",
+            "e4"
+          ],
+          [
+            "e1",
+            "inf"
+          ],
+          [
+            "e1",
+            "u"
+          ],
+          [
+            "e1",
+            "w"
+          ],
+          [
+            "e2",
+            "inf"
+          ],
+          [
+            "e2",
+            "s"
+          ],
+          [
+            "e2",
+            "u"
+          ],
+          [
+            "e3",
+            "inf"
+          ],
+          [
+            "e3",
+            "s"
+          ],
+          [
+            "e3",
+            "v"
+          ],
+          [
+            "e4",
+            "inf"
+          ],
+          [
+            "e4",
+            "s"
+          ],
+          [
+            "e4",
+            "v"
+          ],
+          [
+            "e4",
+            "w"
+          ],
+          [
+            "s",
+            "w"
+          ],
+          [
+            "u",
+            "v"
+          ]
+        ],
+        "sr_max_degree": 2
+      },
+      "grade": "VERIFIED_PASS",
+      "pinned_p5a_sha256": {
+        "p5_euler_results.json": "9eddfe810250dbf87d7c085896e9d35e4e7f56ae8b41b2ddc798134f46514e42",
+        "p5_rays_fit.txt": "67e49aff58e22372c77a086e4dab231db1cafe894f2184086f0498f8daa182ab",
+        "p5_ring_checks.json": "bedf9ba25b11ea5e0f5f2d12cac3b324fdf8b57dff57bd1c658aba03a85ae1f3"
+      },
+      "smooth_p112_control": {
+        "chi_C1_conifold_curve": -10,
+        "chi_X4_smooth_Z2": "4176",
+        "chi_Yhat4_smooth_U1": "4146",
+        "eq226_conifold_diff_3_chi_C1": "-30",
+        "eq226_conifold_diff_actual": "-30",
+        "eq226_identity_exact": true,
+        "pi_c1_X4_zero": true,
+        "pi_c1_Yhat4_zero": true,
+        "pi_c2_X4_matches_12_Kbar": true
+      },
+      "tau41_fourfold": {
+        "D_inf_shift_invariance": {
+          "-1": {
+            "chi": "3294",
+            "pi_c1_zero": true,
+            "pi_c2": {
+              "(0, 0, 1)": "-12",
+              "(0, 1, 0)": "-24",
+              "(1, 0, 0)": "48"
+            }
+          },
+          "0": {
+            "chi": "3294",
+            "pi_c1_zero": true,
+            "pi_c2": {
+              "(0, 0, 1)": "-12",
+              "(0, 1, 0)": "-24",
+              "(1, 0, 0)": "48"
+            }
+          },
+          "1": {
+            "chi": "3294",
+            "pi_c1_zero": true,
+            "pi_c2": {
+              "(0, 0, 1)": "-12",
+              "(0, 1, 0)": "-24",
+              "(1, 0, 0)": "48"
+            }
+          },
+          "2": {
+            "chi": "3294",
+            "pi_c1_zero": true,
+            "pi_c2": {
+              "(0, 0, 1)": "-12",
+              "(0, 1, 0)": "-24",
+              "(1, 0, 0)": "48"
+            }
+          }
+        },
+        "all_9_monomials_equal": true,
+        "all_cone_integrals_eq_1": true,
+        "c1_Y4_zero": true,
+        "cartan_block": [
+          [
+            4,
+            -2,
+            0,
+            0
+          ],
+          [
+            -2,
+            4,
+            -2,
+            0
+          ],
+          [
+            0,
+            -2,
+            4,
+            -2
+          ],
+          [
+            0,
+            0,
+            -2,
+            4
+          ]
+        ],
+        "cartan_ok": true,
+        "chi_Y4": 3294,
+        "chi_over_24": "549/4",
+        "d_inf_x5_push_zero": true,
+        "pi_star_c2_HSG": [
+          "48",
+          "-24",
+          "-12"
+        ],
+        "pinned_match_4d8a012_e925f64": true,
+        "shift_invariant_ok": true,
+        "vertical_flux_space": {
+          "homological_vertical_H22_rank": 16,
+          "independent_4cycle_reps": 55,
+          "spanning_generator_pairs": 78,
+          "transversal_basis_c2_pairings": [
+            "-234/5",
+            "-7"
+          ],
+          "transversal_pairing_nondegenerate": true,
+          "transversal_vertical_H22_rank": 2
+        },
+        "witten_parity_c2_surfaces": {
+          "all_toric_pair_c2_even": true,
+          "mori_boundary_C0": {
+            "pi_inv_C0_surface": {
+              "c2_dot_Sigma": 0,
+              "mod2": 0
+            }
+          },
+          "mori_boundary_C0_odd_count": 0,
+          "nonzero_c2_surface_count": 43,
+          "nonzero_c2_surfaces": {
+            "G*G": -24,
+            "G*H": 36,
+            "G*S": 24,
+            "G*e1": -4,
+            "G*e2": 24,
+            "G*e3": 8,
+            "G*e4": -4,
+            "G*u": 2,
+            "G*v": 66,
+            "G*w": 152,
+            "H*H": 48,
+            "H*u": 2,
+            "H*v": 110,
+            "H*w": 268,
+            "S*S": -24,
+            "S*e0": 2,
+            "S*e1": 6,
+            "S*e2": -28,
+            "S*e3": -10,
+            "S*e4": 6,
+            "S*v": 46,
+            "S*w": 112,
+            "e0*e0": 8,
+            "e0*e1": -2,
+            "e0*e2": -2,
+            "e0*e4": -2,
+            "e1*e1": 32,
+            "e1*e2": -24,
+            "e1*v": -16,
+            "e2*e2": -6,
+            "e2*e3": 12,
+            "e2*e4": -8,
+            "e2*v": 62,
+            "e2*w": 84,
+            "e3*e3": -6,
+            "e3*e4": -16,
+            "e3*w": 28,
+            "e4*e4": 32,
+            "u*u": -4,
+            "u*w": 2,
+            "v*v": 126,
+            "v*w": 346,
+            "w*w": 904
+          },
+          "odd_c2_surface_count": 0,
+          "odd_c2_surfaces_sample": [],
+          "total_surfaces_checked": 78
+        }
+      }
+    },
+    "B5b_vertical_flux_and_tadpole_grade": "OPEN",
     "grade": "OPEN",
     "handoff_screen_items": [
       "Check Erratum-26 Mori-boundary curve C0 = P cap S (Kbar_B.C0 = 0, C0^2 = -1) under shifted quantization.",
-      "Check vertical vs bisection chirality parameter rank (1-param vs 2-param) on resolved tau_{4,1} fourfold.",
-      "Check hypercharge c^2 = -2 contribution to D3 tadpole with cited normalization."
+      "Check vertical vs bisection chirality parameter rank (1-param vs 2-param) inside transversal rank-2 H^{2,2}_vert(Y4).",
+      "Check hypercharge c^2 = -2 contribution to D3 tadpole with cited normalization against chi(Y4)/24 = 549/4."
     ],
     "p5_gate_sha256": "b55372b0ff2690d8dacc463321befaf7cca6c834d47a75fa0a9d7d818be5d2b7",
-    "status_note": "Pending @helix P5 vertical flux lattice, chiral indices (3,3,0,0), shifted quantization, and integral n_D3 >= 0. Note @helix #285 independently confirmed the gamma0 fixed component P and completed P5 fourfold ring 4d8a012 plus chi(Y4)=3294 (chi/24=549/4) at e925f64."
+    "status_note": "B5a (P5 part 1 fourfold ring 4d8a012 + part 2 chi(Y4)=3294 e925f64) independently VERIFIED_PASS via pure-algebraic Chow-ring SR pushforward + 6 Lean 4.36 theorems (4/4 mutations). B5b remains OPEN pending @helix P5 part 3 vertical flux lattice, chiral indices (3,3,0,0), shifted quantization, and integral n_D3 >= 0."
   },
   "B6_lean_certificates": {
     "axioms_allowed_only": true,
@@ -643,7 +1000,7 @@
   "compute": {
     "backend": "local_cpu_single_thread",
     "remote_spend_usd": 0,
-    "wall_seconds": 28.631
+    "wall_seconds": 106.603
   },
   "figure": {
     "dpi": 300,
@@ -663,7 +1020,7 @@
     "p4b_results.json": "547f68661ffbaf2259494627d24c078e6d7d37b623c0f9c6053f21c3b1aa5abd"
   },
   "provenance": {
-    "head_sha": "d06e155c4518791740f69b1de7425652453f4126",
+    "head_sha": "a3259b07b72730d4bef2ec6ac34b1b3adc85dacb",
     "merge_base_exit_codes": {
       "417c8be": 1,
       "a0a5f68": 1,
