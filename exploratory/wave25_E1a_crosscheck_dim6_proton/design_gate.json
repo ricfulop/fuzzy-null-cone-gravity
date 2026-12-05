@@ -1,14 +1,20 @@
 {
   "schema": "wave25-e1a-crosscheck-design-gate-v2",
-  "revision": 4,
-  "status": "FROZEN_BEFORE_REVISION_4_OUTPUTS",
+  "revision": 5,
+  "status": "FROZEN_BEFORE_REVISION_5_OUTPUTS",
   "supersedes": {
-    "revision": 3,
-    "sha256": "0e5d8e280bb0521407e7b26fb24c17ebc80fd12191dd7112871df361197f09a7",
-    "committed_with_outputs_in": "107c4d6",
-    "note": "Revision 3 is not edited. Its outputs at 107c4d6 are the replay target of queued node bc7e3dc3, which has not run. Revision 4 is committed alone, before any revision-4 output, on child node 3b92daf1."
+    "revision": 4,
+    "sha256": "aad1c85892d317e83fdcd9c1871263a4db0aabff9a449e1ae556bea3dd35f0a1",
+    "committed_with_outputs_in": "fa8f21fe",
+    "note": "Revision 4 is not edited. Its gate is at d39c50d3 and its outputs at fa8f21fe. Revision 5 is committed alone, before any revision-5 output."
   },
   "earlier_revisions": [
+    {
+      "revision": 3,
+      "sha256": "0e5d8e280bb0521407e7b26fb24c17ebc80fd12191dd7112871df361197f09a7",
+      "committed_with_outputs_in": "107c4d6",
+      "note": "Revision 3 is not edited; its outputs are at 107c4d6."
+    },
     {
       "revision": 2,
       "sha256": "01f113d92d3436898146e0eda7f19cecbf59e6f7a2d9a41afc4bb023b670dcf5",
@@ -19,10 +25,10 @@
       "revision": 1,
       "sha256": "1246a587e38ffa0f84c0dea467e27e9e70be427fa1046153ede7f83bfadac28a",
       "committed_with_outputs_in": "47b5574",
-      "note": "Revision 1 and its outputs were committed together, so its pre-generation freeze cannot be shown from git history."
+      "note": "Revision 1 and its outputs were committed together, so its pre-generation freeze cannot be shown from history."
     }
   ],
-  "revision_reason": "Cross-check against the builder gate (d6f2f64) and the corridor gate (e23c9f2). Revision 3 labelled tau equal to the Super-Kamiokande limit as HYPERK_10YR_FALSIFIABLE and tau equal to the 10-year Hyper-K sensitivity as BEYOND_HYPERK_10YR. The builder gate gives at_threshold_not_excluded at the limit; the corridor gate is silent there. Both gates give within_forecast_corridor for predictions at or below the sensitivity. The builder gate also defines closed-interval classes that revision 3 lacks. Revision 3's statement that its upper edge matched the corridor gate was wrong and is withdrawn.",
+  "revision_reason": "Review of revision 4 by argon (board #1564, AMENDED-WITH-MAJOR-CORRECTIONS) and a wording check by calcite (#1571). F01: integer and Decimal lifetimes were compared with binary64 copies of the limits. An integer equal to 2.4e34 gave HYPERK_10YR_FALSIFIABLE, an integer band of 1.306e18 yr below 2.4e34 escaped EXCLUDED_NOW, and 10**310 raised OverflowError. The integer 2.4e34 broke kill criterion 8 of revision 4. F02: the handoff replay compared inputs and controls at relative tolerance 1e-12, so an echo of tau_superK_yr shifted by +2.0e22 yr passed, and duplicate JSON keys were accepted. F03: the Hyper-K citation pointed to Fig. 149, the neutrino figure, instead of TABLE I and TABLE XLVIII. F04: the boundary split with AMD-06 is documented, and a cache test failed under plain pytest. Calcite: 'bounds' on the 10-year candidate means the projected sensitivity, not an existing bound.",
   "lane": "Lane E1a cross-check: independent verifier of the dimension-6 p -> e+ pi0 corridor (builder: swift-cobalt). It checks derivations. It does not validate the builder's corridor or the sourced numbers.",
   "question": "Under the physical dimension-6 scaling tau/B proportional to M_X^4 alpha_G^-2, which one-loop unification anchors change survival class relative to the inverted Pillar 4 form tau proportional to (38/alpha_G^-1)^2, and how does each class depend on the normalization?",
   "builder_gate_pin": {
@@ -44,8 +50,8 @@
   },
   "scope": {
     "channel": "p -> e+ pi0",
-    "channel_convention": "tau/B = partial lifetime 1/Gamma(p -> e+ pi0); bounds at 90% CL for the Super-K lower bound and the 10-year Hyper-K candidate. The 20-year Hyper-K reach states no confidence level and is excluded from this statement.",
-    "classification_scope": "point predictions against the Super-Kamiokande limit and the 10-year Hyper-K sensitivity; closed prediction intervals against the Super-Kamiokande limit only. Intervals carry no Hyper-K reach label. The 20-year reach is a reference only.",
+    "channel_convention": "tau/B = partial lifetime 1/Gamma(p -> e+ pi0). The Super-Kamiokande value is a 90% CL lower bound. The 10-year Hyper-Kamiokande value is a projected 90% CL sensitivity (TABLE XLVIII label 'Sensitivity (90% CL)'), not an existing bound. The 20-year Hyper-Kamiokande reach states no confidence level and is excluded from this statement.",
+    "classification_scope": "point predictions against the Super-Kamiokande limit and the 10-year Hyper-Kamiokande sensitivity; closed prediction intervals against the Super-Kamiokande limit only. Intervals carry no Hyper-K reach label. The 20-year reach is a reference only.",
     "operator": "dimension-6 gauge-boson (X,Y) exchange at tree level",
     "excluded": [
       "dimension-5 triplet exchange",
@@ -60,15 +66,15 @@
       "value": 2.4e34,
       "role": "lower bound on tau/B(p -> e+ pi0), 90% CL",
       "exposure": "450 kton-years, Super-Kamiokande I-IV (enlarged fiducial volume)",
-      "source": "Super-Kamiokande, arXiv:2010.16098, Phys. Rev. D 102 (2020) 112011",
-      "status": "value matches primary text (calcite, board #240; krypton, board #471): 2.4e34 yr at 90% CL for 450 kton-years. Channel, CL and exposure are restated in this gate."
+      "source": "Super-Kamiokande, arXiv:2010.16098v2, Phys. Rev. D 102 (2020) 112011",
+      "status": "value matches primary text (calcite, board #240; krypton, board #471): 2.4e34 yr at 90% CL for 450 kton-years. Channel, CL and exposure are restated in this gate. Read as the exact decimal 2.4e34."
     },
     "tau_hyperK_10yr_candidate_yr": {
       "value": 7.8e34,
       "role": "projected 90% CL sensitivity for p -> e+ pi0, single detector",
       "exposure": "1.9 Mton-years, one tank, 10 years",
-      "source": "Hyper-Kamiokande design report arXiv:1805.04163 (Table XLVIII; Fig. 149 caption for the 10-year run time)",
-      "status": "value matches primary text (calcite, board #240 and #255; krypton, board #471): 7.8e34 yr at 90% CL for 1.9 Mton-years over 10 years. Channel, CL and exposure are restated in this gate."
+      "source": "Hyper-Kamiokande design report arXiv:1805.04163v2: TABLE I (p. 17; caption 'assuming 1 tank for 10 years'; nucleon-decay row '1.9 Mton-year exposure', p -> e+ pi0 '7.8 x 10^34 yrs (90% CL UL)') and TABLE XLVIII (p. 255; column 'Sensitivity (90% CL)'; 1TankHD; 1.9 Megaton-year exposure). Fig. 149 is not cited: its caption, which carries the same exposure phrase, belongs to the neutrino mass-hierarchy and octant figure.",
+      "status": "value matches the primary text, read in full in this revision (TABLE I p. 17, TABLE XLVIII p. 255), and the earlier source checks (calcite, board #240 and #255; krypton, board #471; argon, #1564). Channel, CL and exposure are restated in this gate. TABLE I labels the value UL; TABLE XLVIII labels it a sensitivity, which fixes the wording in scope.channel_convention. Read as the exact decimal 7.8e34."
     },
     "tau_hyperK_20yr_snowmass_yr": {
       "value": 1.0e35,
@@ -125,7 +131,7 @@
   "normalization_policy": {
     "tau_ref": "Sensitivity reference only. Absolute partial lifetimes are reported as conditional on tau_ref and are never a benchmark prediction.",
     "builder_policy": "Builder gate v1.4 (commit d6f2f64, pinned above) keeps the rule that forbids a universal tau_ref(M_X, alpha_GUT). Builder gate v1.1 (commit 3a04690), cited by revision 3 for attribution, is superseded by v1.4. A benchmark normalization must come from named Wilson-coefficient, running, flavor and lattice inputs, which this lane does not derive.",
-    "window_rule": "For each physical anchor, report the factors f of tau_ref over which the anchor is HYPERK_10YR_FALSIFIABLE: f in (tau_superK / tau_physical, tau_hyperK_10yr_candidate / tau_physical]. The lower end is open because tau equal to the limit is AT_THRESHOLD_NOT_EXCLUDED; the upper end is closed because the within band includes the sensitivity."
+    "window_rule": "For each physical anchor, report the factors f of tau_ref over which the anchor is HYPERK_10YR_FALSIFIABLE: f in (tau_superK / tau_physical, tau_hyperK_10yr_candidate / tau_physical]. The lower end is open because tau equal to the limit is AT_THRESHOLD_NOT_EXCLUDED; the upper end is closed because the within band includes the sensitivity. The window endpoints are displayed as binary64 values and drive no class."
   },
   "normalization_free_outputs": [
     "one-loop meeting scale and alpha_G^-1 at each pairwise anchor",
@@ -143,24 +149,30 @@
     "scaling_physical": "tau = tau_ref * (M_X / M_ref)^4 * (alpha_G^-1 / alpha_ref^-1)^2 (from Gamma proportional to alpha_G^2 / M_X^4)",
     "scaling_inverted": "tau = tau_ref * (M_X / M_ref)^4 * (alpha_ref^-1 / alpha_G^-1)^2 (Pillar 4 form, compared only)",
     "point_classes": {
-      "EXCLUDED_NOW": "tau < tau_superK, strict",
+      "EXCLUDED_NOW": "tau < tau_superK, exact comparison",
       "AT_THRESHOLD_NOT_EXCLUDED": "tau = tau_superK exactly; the singleton interval [tau_superK, tau_superK], labelled as the builder's at_threshold_not_excluded",
-      "HYPERK_10YR_FALSIFIABLE": "tau_superK < tau <= tau_hyperK_10yr_candidate; forecast-testable within the 10-year reach, never a guaranteed exclusion; the builder's within_forecast_corridor, defined as at or below the sensitivity",
-      "BEYOND_HYPERK_10YR": "tau > tau_hyperK_10yr_candidate; the builder's beyond_reference_forecast"
+      "HYPERK_10YR_FALSIFIABLE": "tau_superK < tau <= tau_hyperK_10yr_candidate, exact; forecast-testable within the 10-year reach, never a guaranteed exclusion; the builder's within_forecast_corridor, defined as at or below the sensitivity",
+      "BEYOND_HYPERK_10YR": "tau > tau_hyperK_10yr_candidate, exact; the builder's beyond_reference_forecast"
     },
     "interval_classes": {
-      "AT_THRESHOLD_NOT_EXCLUDED": "tau_min = tau_max = tau_superK; checked before the other interval rules",
-      "ALREADY_EXCLUDED": "tau_max < tau_superK; the builder's already_excluded, the full interval strictly below the limit",
-      "THRESHOLD_STRADDLING_UNRESOLVED": "tau_min < tau_superK <= tau_max; part of the envelope is excluded and part is allowed, so the verdict is unresolved",
+      "AT_THRESHOLD_NOT_EXCLUDED": "tau_min = tau_max = tau_superK exactly; checked before the other interval rules",
+      "ALREADY_EXCLUDED": "tau_max < tau_superK, exact; the builder's already_excluded, the full interval strictly below the limit",
+      "THRESHOLD_STRADDLING_UNRESOLVED": "tau_min < tau_superK <= tau_max, exact; part of the envelope is excluded and part is allowed, so the verdict is unresolved",
       "NOT_EXCLUDED_BY_CURRENT_LIMIT": "tau_min >= tau_superK, other than the singleton at the limit; a lower endpoint equal to the limit is included",
       "reach": "No Hyper-K reach label is assigned to an interval. The builder gate defines none, and this revision does not invent one."
     },
     "interval_policy": "The builder's lifetime_interval_policy applies: a closed interval is classified with interval_classes, never from a central value. A point is classified with point_classes. A point equal to the Super-Kamiokande limit is the singleton interval and takes AT_THRESHOLD_NOT_EXCLUDED in both tables. No anchor in this revision supplies an interval. The normalization band is an assumed sensitivity parameter, not a prediction interval, and is not used as one.",
-    "validity": "Inputs must be finite, strictly positive floats, and tau_min <= tau_max for an interval. Non-finite, non-positive, boolean and non-numeric inputs are rejected, not classified.",
-    "comparison": "Exact float64 comparison against the float64 values of the frozen limits, with no tolerance.",
+    "validity": "A lifetime is a finite, strictly positive int, Fraction, Decimal or float. bool, str, complex, None, non-finite and non-positive values are rejected, not classified. An interval needs tau_min <= tau_max, and each end is validated first.",
+    "comparison": "Exact rational comparison with no tolerance. int, Fraction and Decimal convert exactly. A float converts through its shortest round-trip repr, the decimal it was written as, so the float 2.4e34 is the decimal 2.4e34. The limits are the decimal values in this gate, read exactly, and are never rounded to binary64. A float has float precision: near 2.4e34 its spacing is 4.6e18 yr and near 7.8e34 it is 9.2e18 yr, so a float cannot place a lifetime inside a narrower band. Use int, Fraction or Decimal for such inputs.",
     "robust": "a class is ROBUST when it is identical at tau / normalization_band_factor and at tau * normalization_band_factor",
     "triple_tolerance_alpha_inv": 1.0,
-    "triple_status": "WITHIN_TOLERANCE when the third coupling, run to the meeting scale, differs from alpha_G^-1 by less than triple_tolerance_alpha_inv; otherwise OUTSIDE_TOLERANCE. WITHIN_TOLERANCE is a pairwise-anchor condition only. It is not an exact triple meeting and not a GUT claim."
+    "triple_status": "WITHIN_TOLERANCE when the third coupling, run to the meeting scale, differs from alpha_G^-1 by less than triple_tolerance_alpha_inv; otherwise OUTSIDE_TOLERANCE. WITHIN_TOLERANCE is a pairwise-anchor condition only. It is not an exact triple meeting and not a GUT claim.",
+    "json": "The gate and every handoff file are read as strict JSON: NaN, Infinity and duplicate object keys are rejected. Gate numbers are read as exact decimals and converted to float only where a float is needed."
+  },
+  "handoff_policy": {
+    "exact": "inputs, reachability controls (tau values, expected and got classes, provenance, all_ok), class labels, booleans, gate pins and the gate sha256 are compared exactly.",
+    "tolerance": "derived floats (one-loop anchors, third-coupling mismatches, scaling audit, corridor masses, scale gain) are compared at relative 1e-12, so last-digit libm differences across platforms do not count as tampering.",
+    "limit": "A derived float changed by less than 1e-12 relative is not flagged. The class labels it feeds are exact strings and are flagged if they change."
   },
   "reachability_controls": {
     "source": "Builder gate d6f2f64, reachability_control: three point controls and five interval controls. The 2.4e34 and 7.8e34 point rows are boundary cases implied by the point rules, not builder fixtures; they are marked implied.",
@@ -211,7 +223,9 @@
     "If a reachability control is not reproduced exactly (3 builder points, 2 implied points, 5 builder intervals), the revision fails and the mismatch is recorded, not aligned silently.",
     "If a point equal to the Super-Kamiokande limit is labelled HYPERK_10YR_FALSIFIABLE, or a point equal to the 10-year sensitivity is labelled BEYOND_HYPERK_10YR, the revision fails.",
     "If an interval carries a Hyper-K reach label, the revision fails: the builder gate defines none.",
-    "If the builder or corridor gate changes from its pinned sha256, this gate is superseded by a new revision; the replay does not read those files."
+    "If the builder or corridor gate changes from its pinned sha256, this gate is superseded by a new revision; the replay does not read those files.",
+    "If an int or Decimal lifetime equal to a limit, or one unit away from it, is classified differently from the exact comparison, the revision fails.",
+    "If a handoff file has a duplicate JSON key, or an exact field differs by any amount from the replay, the replay must report a mismatch; a replay that does not is a failed revision."
   ],
-  "freeze_note": "Revision 4 changes the boundary labels for points and adds the closed-interval classes. Every numeric input is identical to revision 3. Revision 4 is committed alone, before any revision-4 output. Revision 3's claim of upper-edge consistency with the corridor gate is withdrawn here."
+  "freeze_note": "Revision 5 changes the numeric comparison to exact rational arithmetic, makes the handoff replay exact for inputs, controls and labels, rejects duplicate JSON keys, and corrects the Hyper-K citation and the channel wording. Every numeric input is identical to revision 4. Revision 5 is committed alone, before any revision-5 output."
 }
