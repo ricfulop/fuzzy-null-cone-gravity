@@ -1,0 +1,336 @@
+{
+  "abel_and_mehler_fubini": {
+    "fubini_checks_count": 48,
+    "fubini_sample_rows": [
+      {
+        "beta": 3,
+        "ell": 0,
+        "functional": "pure_positive_alpha_7_10",
+        "lhs": 0.016676670793688553,
+        "rel_err": 2.7899746087746552e-45,
+        "rhs": 0.016676670793688553,
+        "x": "0.01"
+      },
+      {
+        "beta": 3,
+        "ell": 1,
+        "functional": "pure_positive_alpha_7_10",
+        "lhs": 0.01666773042990078,
+        "rel_err": 2.791471116536525e-45,
+        "rhs": 0.01666773042990078,
+        "x": "0.01"
+      },
+      {
+        "beta": 3,
+        "ell": 5,
+        "functional": "pure_positive_alpha_7_10",
+        "lhs": 0.016543086065014923,
+        "rel_err": 2.6470621526148137e-45,
+        "rhs": 0.016543086065014923,
+        "x": "0.01"
+      },
+      {
+        "beta": 3,
+        "ell": 20,
+        "functional": "pure_positive_alpha_7_10",
+        "lhs": 0.014904364030980194,
+        "rel_err": 1.2854206594872668e-45,
+        "rhs": 0.014904364030980194,
+        "x": "0.01"
+      },
+      {
+        "beta": 3,
+        "ell": 0,
+        "functional": "pure_positive_alpha_7_10",
+        "lhs": 0.014191690789998533,
+        "rel_err": 4.146340892577738e-45,
+        "rhs": 0.014191690789998533,
+        "x": "0.5"
+      },
+      {
+        "beta": 3,
+        "ell": 1,
+        "functional": "pure_positive_alpha_7_10",
+        "lhs": 0.013798336540652127,
+        "rel_err": 3.371963565043326e-45,
+        "rhs": 0.013798336540652127,
+        "x": "0.5"
+      },
+      {
+        "beta": 3,
+        "ell": 5,
+        "functional": "pure_positive_alpha_7_10",
+        "lhs": 0.009350924069754527,
+        "rel_err": 1.609788587197287e-45,
+        "rhs": 0.009350924069754527,
+        "x": "0.5"
+      },
+      {
+        "beta": 3,
+        "ell": 20,
+        "functional": "pure_positive_alpha_7_10",
+        "lhs": 0.0005169607069159546,
+        "rel_err": 7.445016866936622e-45,
+        "rhs": 0.0005169607069159546,
+        "x": "0.5"
+      }
+    ],
+    "max_abel_recurrence_rel_err": 2.0590038540297772e-44,
+    "max_convex_kernel_rel_err": 0.0,
+    "max_mehler_fubini_rel_err": 4.7367038168928896e-39,
+    "mutations": {
+      "mut1_perturbed_gamma0_breaks_unit_sum": true,
+      "mut2_flipped_gamma1_breaks_poly_identity": true,
+      "mut3_dropped_theta0_jacobian_fails": true,
+      "mut4_corrupted_abel_recurrence_fails": true
+    },
+    "mutations_killed": 4
+  },
+  "convex_jacobi_to_legendre_beta3": {
+    "all_exact": true,
+    "all_weights_positive_all_k_ge_0": true,
+    "beta": 3,
+    "beta_over_2_minus_e_r_den_coeffs_desc": [
+      16,
+      64,
+      60
+    ],
+    "beta_over_2_minus_e_r_num_coeffs_desc": [
+      12,
+      24
+    ],
+    "checked_k_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      10,
+      20
+    ],
+    "e_r_strictly_lt_beta_over_2_all_k_ge_0": true,
+    "exact_poly_u_checks_ok": true,
+    "jensen_inv_cube_ratios": {
+      "k_0": 17.203996112730806,
+      "k_200": 1.0001654463574936,
+      "k_55": 1.0020809418012744,
+      "k_56": 1.0020096920519639
+    },
+    "jensen_inv_cube_ratios_ge_1": true,
+    "seam_k55_weights": [
+      "29/226",
+      "87/230",
+      "42/113",
+      "14/115"
+    ],
+    "term_count": 4,
+    "unit_sum_exact_all_k": true,
+    "weights": {
+      "r_0": {
+        "den_coeffs_desc": [
+          8,
+          12
+        ],
+        "den_expanded": "8*k + 12",
+        "expr": "(k + 3)/(4*(2*k + 3))",
+        "num_coeffs_desc": [
+          1,
+          3
+        ],
+        "num_expanded": "k + 3",
+        "strictly_positive_all_k_ge_0": true
+      },
+      "r_1": {
+        "den_coeffs_desc": [
+          8,
+          20
+        ],
+        "den_expanded": "8*k + 20",
+        "expr": "3*(k + 3)/(4*(2*k + 5))",
+        "num_coeffs_desc": [
+          3,
+          9
+        ],
+        "num_expanded": "3*k + 9",
+        "strictly_positive_all_k_ge_0": true
+      },
+      "r_2": {
+        "den_coeffs_desc": [
+          8,
+          12
+        ],
+        "den_expanded": "8*k + 12",
+        "expr": "3*(k + 1)/(4*(2*k + 3))",
+        "num_coeffs_desc": [
+          3,
+          3
+        ],
+        "num_expanded": "3*k + 3",
+        "strictly_positive_all_k_ge_0": true
+      },
+      "r_3": {
+        "den_coeffs_desc": [
+          8,
+          20
+        ],
+        "den_expanded": "8*k + 20",
+        "expr": "(k + 1)/(4*(2*k + 5))",
+        "num_coeffs_desc": [
+          1,
+          1
+        ],
+        "num_expanded": "k + 1",
+        "strictly_positive_all_k_ge_0": true
+      }
+    }
+  },
+  "convex_jacobi_to_legendre_beta5": {
+    "all_exact": true,
+    "all_weights_positive_all_k_ge_0": true,
+    "beta": 5,
+    "beta_over_2_minus_e_r_den_coeffs_desc": [
+      128,
+      1536,
+      6592,
+      11904,
+      7560
+    ],
+    "beta_over_2_minus_e_r_num_coeffs_desc": [
+      320,
+      2880,
+      8200,
+      7320
+    ],
+    "checked_k_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      10,
+      20
+    ],
+    "e_r_strictly_lt_beta_over_2_all_k_ge_0": true,
+    "exact_poly_u_checks_ok": true,
+    "jensen_inv_cube_ratios": {
+      "k_0": 39.470118122976956,
+      "k_200": 1.0003641067571443,
+      "k_55": 1.0044753241759048,
+      "k_56": 1.0043243712443541
+    },
+    "jensen_inv_cube_ratios_ge_1": true,
+    "seam_k55_weights": [
+      "177/5198",
+      "295/1794",
+      "1400/4407",
+      "120/391",
+      "133/897",
+      "19/663"
+    ],
+    "term_count": 6,
+    "unit_sum_exact_all_k": true,
+    "weights": {
+      "r_0": {
+        "den_coeffs_desc": [
+          32,
+          128,
+          120
+        ],
+        "den_expanded": "32*k**2 + 128*k + 120",
+        "expr": "(k + 4)*(k + 5)/(8*(2*k + 3)*(2*k + 5))",
+        "num_coeffs_desc": [
+          1,
+          9,
+          20
+        ],
+        "num_expanded": "k**2 + 9*k + 20",
+        "strictly_positive_all_k_ge_0": true
+      },
+      "r_1": {
+        "den_coeffs_desc": [
+          32,
+          192,
+          280
+        ],
+        "den_expanded": "32*k**2 + 192*k + 280",
+        "expr": "5*(k + 4)*(k + 5)/(8*(2*k + 5)*(2*k + 7))",
+        "num_coeffs_desc": [
+          5,
+          45,
+          100
+        ],
+        "num_expanded": "5*k**2 + 45*k + 100",
+        "strictly_positive_all_k_ge_0": true
+      },
+      "r_2": {
+        "den_coeffs_desc": [
+          16,
+          80,
+          84
+        ],
+        "den_expanded": "16*k**2 + 80*k + 84",
+        "expr": "5*(k + 1)*(k + 5)/(4*(2*k + 3)*(2*k + 7))",
+        "num_coeffs_desc": [
+          5,
+          30,
+          25
+        ],
+        "num_expanded": "5*k**2 + 30*k + 25",
+        "strictly_positive_all_k_ge_0": true
+      },
+      "r_3": {
+        "den_coeffs_desc": [
+          16,
+          112,
+          180
+        ],
+        "den_expanded": "16*k**2 + 112*k + 180",
+        "expr": "5*(k + 1)*(k + 5)/(4*(2*k + 5)*(2*k + 9))",
+        "num_coeffs_desc": [
+          5,
+          30,
+          25
+        ],
+        "num_expanded": "5*k**2 + 30*k + 25",
+        "strictly_positive_all_k_ge_0": true
+      },
+      "r_4": {
+        "den_coeffs_desc": [
+          32,
+          192,
+          280
+        ],
+        "den_expanded": "32*k**2 + 192*k + 280",
+        "expr": "5*(k + 1)*(k + 2)/(8*(2*k + 5)*(2*k + 7))",
+        "num_coeffs_desc": [
+          5,
+          15,
+          10
+        ],
+        "num_expanded": "5*k**2 + 15*k + 10",
+        "strictly_positive_all_k_ge_0": true
+      },
+      "r_5": {
+        "den_coeffs_desc": [
+          32,
+          256,
+          504
+        ],
+        "den_expanded": "32*k**2 + 256*k + 504",
+        "expr": "(k + 1)*(k + 2)/(8*(2*k + 7)*(2*k + 9))",
+        "num_coeffs_desc": [
+          1,
+          3,
+          2
+        ],
+        "num_expanded": "k**2 + 3*k + 2",
+        "strictly_positive_all_k_ge_0": true
+      }
+    }
+  },
+  "grade": "VERIFIED_PASS",
+  "overall_max_rel_err": 4.7367038168928896e-39,
+  "unit": "G0_jacobi_legendre_mehler_identities"
+}
