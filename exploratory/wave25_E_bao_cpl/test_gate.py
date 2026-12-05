@@ -1678,9 +1678,21 @@ def test_a15_is_recorded_before_the_g2c_fit():
     assert len(a15) == 1
     assert a15[0]["pre_grid"] is True and a15[0]["before_calibration_fit"] is True
     assert set(a15[0]["amends"]) == {"calibration_targets.G2c", "gates.G2c"}
-    assert amendments[-1]["id"] == "A15"
+    ids = [a["id"] for a in amendments]
+    assert ids.index("A16") == ids.index("A15") + 1
     assert "A15 was made after the G2a and G2b fits" in d["freeze_note"]
+
+
+def test_a16_is_recorded_before_the_g2c_fit_and_completes_a15():
+    d = _design()
+    amendments = d["amendments"]
+    a16 = [a for a in amendments if a["id"] == "A16"]
+    assert len(a16) == 1
+    assert a16[0]["pre_grid"] is True and a16[0]["before_calibration_fit"] is True
+    assert set(a16[0]["amends"]) == {"calibration_targets.G2c", "gates.G2c"}
+    assert amendments[-1]["id"] == "A16"
+    assert "A16 was made after the G2a and G2b fits" in d["freeze_note"]
     rows = [line.split("\t") for line in (HERE / "decisions.tsv").read_text(encoding="utf-8").splitlines()]
     assert all(len(row) == 5 for row in rows)
-    assert rows[-1][0] == "A15" and rows[-1][4] == "AMENDMENT"
-    assert "A08 to A15" in (HERE / "report.md").read_text(encoding="utf-8")
+    assert rows[-1][0] == "A16" and rows[-1][4] == "AMENDMENT"
+    assert "A08 to A16" in (HERE / "report.md").read_text(encoding="utf-8")
