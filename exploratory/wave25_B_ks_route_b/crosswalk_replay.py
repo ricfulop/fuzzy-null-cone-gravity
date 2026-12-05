@@ -1,4 +1,4 @@
-"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948 and #1955; decision D29).
+"""Replay of voxel's dual-mirror fan crosswalk for KS_74_4_04 (boards #1948 and #1955; decisions D29 and D30).
 
 Voxel's export, schema wave25-dual-mirror-fan-crosswalk/v1 from B6b commit fcc57db5, is pinned here byte for byte as
 inputs/voxel_ks74_4_04_dual_mirror_fan_crosswalk.json (sha256 832e4be6...5ddd). The replay checks its fan-level claims
@@ -12,15 +12,25 @@ circuit rays satisfy the exported affine relation with weights (1, -2, -2, 4, -1
 pseudomanifold (every triangle lies in exactly two cones) with Euler characteristic 0; and the target's active rays
 lie on the boundary of conv(dual_vertices_M), with the ninth boundary point (-1, 0, 0, 0) not a fan ray.
 
-Not replayed: voxel's chamber-level claims (board #1953: Mori chambers and GV continuation) and period and flux
-transport. Those rest on B6b's toric code, which this lane does not pin.
+Mirror restriction (boards #1961 and #1980; D30): the anticanonical polytope of the eight active rays has the pinned
+primal vertices as its vertices, found by exact enumeration, and 100 lattice points. With the circuit rays v0 to v4 in
+CIRCUIT_RAYS order, the source wall is the triangle {v1, v2, v4} and the target wall is the edge {v0, v3}. The cones
+that contain each wall give 3 and 7 exceptional strata, and each stratum has the single anticanonical monomial
+(1, -1, -1, -1), which is -1 on all five circuit rays. That unique monomial is the input to the standard toric statement
+that a generic anticanonical hypersurface misses those orbits. The statement is cited, not re-derived here.
+
+Not replayed: voxel's chamber-level claims (board #1953: Mori chambers), photon's GV continuation across the wall
+(board #1975), and period and flux transport (boards #1991, #1996 and #2009). Those rest on B6b's toric and GLSM code,
+which this lane does not pin, so they stay peer-reported.
 """
 
 from __future__ import annotations
 
 import hashlib
 import itertools
+import math
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -43,6 +53,8 @@ ACTIVE_TARGET = frozenset(
 FACET_POINT = (-1, 0, 0, 0)
 CIRCUIT_RAYS = ((-2, -1, 0, 0), (-1, -1, 2, -1), (0, 0, 0, 1), (0, 0, 1, 0), (0, 1, 0, 0))
 WEIGHTS = (1, -2, -2, 4, -1)
+STRATUM_MONOMIAL = (1, -1, -1, -1)
+ANTICANONICAL_POINTS = 100  # the origin and the 99 non-origin boundary points of the primal side
 
 
 def _det(rows):
@@ -86,6 +98,65 @@ def _pseudomanifold(cones):
     vertices = {v for cone in cones for v in cone}
     chi = len(vertices) - len(edges) + len(triangles) - len(cones)
     return set(triangles.values()) == {2} and chi == 0 and len(vertices) == 8
+
+
+def _solve(rows, rhs):
+    """Solve a square system exactly over the rationals (Gauss-Jordan); None when the rows are dependent."""
+    n = len(rows)
+    aug = [[Fraction(x) for x in row] + [Fraction(b)] for row, b in zip(rows, rhs)]
+    for col in range(n):
+        pivot = next((r for r in range(col, n) if aug[r][col] != 0), None)
+        if pivot is None:
+            return None
+        aug[col], aug[pivot] = aug[pivot], aug[col]
+        for r in range(n):
+            if r != col and aug[r][col] != 0:
+                factor = aug[r][col] / aug[col][col]
+                aug[r] = [a - factor * b for a, b in zip(aug[r], aug[col])]
+    return tuple(aug[i][n] / aug[i][i] for i in range(n))
+
+
+def _vertices(active):
+    """Vertices of {w : <v, w> >= -1 for v in active} in R^4. Each vertex solves four tight, independent constraints,
+    so trying every four of the active rays finds all of them."""
+    found = set()
+    for subset in itertools.combinations(sorted(active), 4):
+        w = _solve(subset, [-1, -1, -1, -1])
+        if w is not None and all(_dot(v, w) >= -1 for v in active):
+            found.add(w)
+    return found
+
+
+def _box(points):
+    """Integer bounding box of a finite set of rational points; the origin box when the set is empty."""
+    if not points:
+        return [0] * 4, [0] * 4
+    lo = [math.floor(min(p[i] for p in points)) for i in range(4)]
+    hi = [math.ceil(max(p[i] for p in points)) for i in range(4)]
+    return lo, hi
+
+
+def _lattice_points(active, lo, hi):
+    """The integer points w in the box [lo, hi] with <v, w> >= -1 for every active ray v."""
+    return [w for w in itertools.product(*(range(lo[i], hi[i] + 1) for i in range(4)))
+            if all(_dot(v, w) >= -1 for v in active)]
+
+
+def _monomials(points, stratum):
+    """The points w with <w, v> = -1 for every ray v of the stratum: the monomials that survive on its orbit."""
+    return [w for w in points if all(_dot(w, v) == -1 for v in stratum)]
+
+
+def _strata(cones, wall):
+    """The cones of a fan that contain the wall: the wall itself and every face of a maximal cone that contains it."""
+    wall = frozenset(wall)
+    out = {wall}
+    for cone in cones:
+        cone = frozenset(cone)
+        if wall <= cone:
+            for k in range(len(wall), len(cone) + 1):
+                out |= {frozenset(face) for face in itertools.combinations(sorted(cone), k) if wall <= set(face)}
+    return out
 
 
 def replay_objects(export, bridge, handoff):
@@ -170,6 +241,28 @@ def replay_objects(export, bridge, handoff):
 
     check("source cones form a closed pseudomanifold with Euler characteristic 0", _pseudomanifold(src_cones))
     check("target cones form a closed pseudomanifold with Euler characteristic 0", _pseudomanifold(tgt_cones))
+
+    wall_src = frozenset.intersection(*src_only) if src_only else frozenset()
+    wall_tgt = frozenset.intersection(*tgt_only) if tgt_only else frozenset()
+    strata_src = _strata(mapped, wall_src)
+    strata_tgt = _strata(target, wall_tgt)
+    exceptional = strata_src | strata_tgt
+    check("exceptional strata: the walls are a triangle and an edge, complementary in the circuit, with 3 + 7 = 10 strata",
+          len(wall_src) == 3 and len(wall_tgt) == 2 and (wall_src | wall_tgt) == set(CIRCUIT_RAYS)
+          and not (wall_src & wall_tgt) and len(strata_src) == 3 and len(strata_tgt) == 7 and len(exceptional) == 10,
+          (len(strata_src), len(strata_tgt), len(exceptional)))
+
+    vertices = _vertices(tgt_active)
+    check("the anticanonical polytope of the target active rays has the pinned primal vertices as its vertices",
+          vertices == {tuple(Fraction(x) for x in p) for p in prim}, len(vertices))
+    points = _lattice_points(tgt_active, *_box(vertices))
+    check("the anticanonical polytope has 100 lattice points, the origin among them",
+          len(points) == ANTICANONICAL_POINTS and (0, 0, 0, 0) in points, len(points))
+    hits = sum(1 for tau in exceptional if _monomials(points, tau) == [STRATUM_MONOMIAL])
+    check("each exceptional stratum has the single anticanonical monomial (1, -1, -1, -1)",
+          bool(exceptional) and hits == len(exceptional), f"{hits}/{len(exceptional)}")
+    check("(1, -1, -1, -1) is -1 on each of the five circuit rays",
+          all(_dot(STRATUM_MONOMIAL, v) == -1 for v in CIRCUIT_RAYS))
     return results
 
 

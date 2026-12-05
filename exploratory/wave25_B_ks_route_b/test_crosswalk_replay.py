@@ -1,4 +1,4 @@
-"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948 and #1955; decision D29).
+"""Tests for the replay of voxel's dual-mirror fan crosswalk (boards #1948, #1955, #1961 and #1980; decisions D29 and D30).
 
 The replay pins the export byte for byte and checks its fan-level claims against the lane's own inputs. Each mutation
 below changes one thing in a copy of the export, and the replay must then report a failure on the named check.
@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import itertools
+from fractions import Fraction
 
 import pytest
 
@@ -38,12 +39,12 @@ def test_export_bytes_are_the_pinned_bytes():
 def test_replay_passes_every_check_on_the_pinned_inputs():
     results = cw.replay()
     assert _failed(results) == []
-    assert len(results) == 25
+    assert len(results) == 30
 
 
 def test_main_reports_pass_and_returns_zero(capsys):
     assert cw.main() == 0
-    assert "crosswalk replay: PASS | checks 25/25" in capsys.readouterr().out
+    assert "crosswalk replay: PASS | checks 30/30" in capsys.readouterr().out
 
 
 def test_mutation_dropping_a_target_cone_breaks_the_count_and_the_pseudomanifold():
@@ -136,3 +137,51 @@ def test_pseudomanifold_check_accepts_the_cross_polytope_boundary():
 
 def test_pseudomanifold_check_refuses_a_punctured_cross_polytope_boundary():
     assert not cw._pseudomanifold(_cross_polytope_boundary()[1:])
+
+
+def test_mutation_dropping_a_target_cone_through_the_wall_breaks_the_exceptional_strata():
+    def mutate(export):
+        cones = export["target_mirror_fan"]["maximal_cones_by_ray_coordinates_M"]
+        doomed = frozenset(cw._ints(export["comparison_in_target_M_frame"]["target_only_cones"][0]))
+        cones[:] = [cone for cone in cones if frozenset(cw._ints(cone)) != doomed]
+
+    failed = _mutated(mutate)
+    assert any("exceptional strata" in name for name in failed)
+
+
+def test_mutation_dropping_a_dual_vertex_from_the_active_rays_changes_the_polytope():
+    handoff = sj.load(str(cw.HANDOFF))
+    cand = next(c for c in handoff["candidates"] if c["polytope_id"] == cw.TARGET)
+    dropped = tuple(int(x) for x in cand["dual_vertices_M"][0])
+
+    def mutate(export):
+        active = export["target_mirror_fan"]["active_rays_M"]
+        active[:] = [ray for ray in active if tuple(int(x) for x in ray) != dropped]
+
+    failed = _mutated(mutate)
+    assert any("pinned primal vertices" in name for name in failed)
+
+
+def test_stratum_check_refuses_a_different_monomial(monkeypatch):
+    monkeypatch.setattr(cw, "STRATUM_MONOMIAL", (1, -1, -1, 0))
+    failed = _failed(cw.replay_objects(*_objects()))
+    assert any("single anticanonical monomial" in name for name in failed)
+
+
+def test_the_five_mirror_restriction_checks_pass_on_the_pinned_inputs_by_name():
+    passed = {name: ok for name, ok, _ in cw.replay()}
+    for name in (
+        "exceptional strata: the walls are a triangle and an edge, complementary in the circuit, with 3 + 7 = 10 strata",
+        "the anticanonical polytope of the target active rays has the pinned primal vertices as its vertices",
+        "the anticanonical polytope has 100 lattice points, the origin among them",
+        "each exceptional stratum has the single anticanonical monomial (1, -1, -1, -1)",
+        "(1, -1, -1, -1) is -1 on each of the five circuit rays",
+    ):
+        assert passed[name] is True, name
+
+
+def test_vertices_and_lattice_points_of_the_cube_are_its_corners_and_81_points():
+    cube = [tuple(s if i == k else 0 for i in range(4)) for k in range(4) for s in (1, -1)]
+    corners = {tuple(Fraction(s) for s in signs) for signs in itertools.product((-1, 1), repeat=4)}
+    assert cw._vertices(cube) == corners
+    assert len(cw._lattice_points(cube, [-1] * 4, [1] * 4)) == 81
