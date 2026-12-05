@@ -1,0 +1,133 @@
+{
+  "alternatives": [
+    {
+      "id": "A0",
+      "text": "Keep f3b687e as written. The threshold clause cannot be met on any reading, so U2-T3 is FAIL and no amendment is needed."
+    },
+    {
+      "id": "A1",
+      "text": "Amend as proposed (recommended). The threshold clause states the verified powers and coefficients; the high-energy clause states the verified leading limits and where the logarithms enter."
+    }
+  ],
+  "applies_when": "all sign_off roles APPROVED. Until then U2-T3 has no verdict beyond the diagnostic, and f3b687e stands unchanged.",
+  "date": "2026-12-04",
+  "evidence": {
+    "claim_check": {
+      "commit": "eaf5b4d6",
+      "frozen_outcome_if_run": "FAIL",
+      "results_file": "u2t3_claim_check_results.json",
+      "results_sha256": "3a6ed644cf40bdf079ac824129aba697fcd073e23d411bb20d775aefb2a47a60"
+    },
+    "closed_form_crosscheck": {
+      "I_1": "((1 + b^2)^2 L - 2 b (1 + b^2)) / 16",
+      "I_3": "(b^4 + 2 b^2 - 11) L / 16 + b (33 - 28 b^2 + 3 b^4) / (24 (1 - b^2))",
+      "L": "ln((1 + b) / (1 - b))",
+      "agreement": "the stored claim-check values agree with these closed forms to at most 2.5e-30 relative at beta = 1e-2, 1e-3, 1e-4 and r = 1e2, ..., 1e6",
+      "b": "beta = sqrt(1 - 4/r), r = s/m^2, m = 1",
+      "relation": "S = 8 I / r = 2 (1 - b^2) I",
+      "source": "pumice, board post #1237 (closed forms for |J_z| = 1 and |J_z| = 3)"
+    },
+    "port": {
+      "commit": "28b540d9",
+      "file": "unit2_hgamma_port.py"
+    },
+    "tt_identity": {
+      "commit": "eaf5b4d6",
+      "statement": "contact (C) and s-channel photon (D) diagrams cancel on every TT state, C + D = 0 to roundoff",
+      "test_file": "test_u2t3_cd_identity.py"
+    }
+  },
+  "findings": [
+    {
+      "clause": "threshold",
+      "computed": {
+        "avg": {
+          "coefficient": "1/6",
+          "exponent": "3"
+        },
+        "linear_term": "0",
+        "opp": {
+          "coefficient": "8/15",
+          "exponent": "5"
+        },
+        "same": {
+          "coefficient": "1/3",
+          "exponent": "3"
+        }
+      },
+      "frozen_says": "vanishes linearly in beta",
+      "id": "F1",
+      "verdict_as_written": "FAIL: no channel vanishes linearly in beta, on any reading"
+    },
+    {
+      "clause": "high energy",
+      "computed": {
+        "leading": {
+          "avg": "1/3",
+          "opp": "2/3",
+          "same": "0"
+        },
+        "note": "S_same is itself logarithmic at leading power of its own expansion, (2 ln r - 2)/r; the others have no leading logarithm",
+        "subleading_numerator_over_r": {
+          "avg": {
+            "const": "2",
+            "ln_r": "-1"
+          },
+          "opp": {
+            "const": "6",
+            "ln_r": "-4"
+          },
+          "same": {
+            "const": "-2",
+            "ln_r": "2"
+          }
+        }
+      },
+      "frozen_says": "matches the massless limit at large s/m^2 with the known logarithmic structure",
+      "id": "F2",
+      "verdict_as_written": "UNDER-SPECIFIED: the frozen text does not name the structure. If it means a leading logarithm, it is absent; the logarithms enter only at relative order (m^2/s) ln(s/m^2)"
+    },
+    {
+      "clause": "claim-check operationalisation",
+      "id": "F3",
+      "text": "The claim check tested for a leading logarithm (d S / d ln r constant; ratio 0.13). That is one reading of the high-energy clause. The threshold finding F1 does not depend on it."
+    }
+  ],
+  "frozen_gate": {
+    "commit": "f3b687e",
+    "edited_by_this_record": false,
+    "fail_text": "either limit is off",
+    "file": "unit2_design_gate.json",
+    "pass_text": "the per-species discontinuity vanishes linearly in beta = sqrt(1 - 4 m^2/s) at threshold and matches the massless limit at large s/m^2 with the known logarithmic structure; both limits checked numerically to 1e-6",
+    "sha256": "a554642a5cc1336ce7fe5c389618888a048fd7b311dd0ea07272a194663ea9e0",
+    "status": "FROZEN_BEFORE_COMPUTATION"
+  },
+  "not_claimed": [
+    "no U2-T3 verdict is issued by this record",
+    "no W5 or U2-T4 closure",
+    "C + D = 0 is stated for TT states only; gauge modes and off-diagonal helicity flips are not covered"
+  ],
+  "proposed_amendment": {
+    "fail_text": "either limit is off: a threshold power or leading coefficient differs from the values above by more than 1e-6 relative, or a high-energy leading value differs from its value above by more than 1e-6.",
+    "normalisation": "m = 1; kappa = e = Q = N_c = 1; S = beta G / s; sigma_combo = kappa^2 e^2 S / (32 pi); same = mean of (+1,+2) and (-1,-2); opp = mean of (+1,-2) and (-1,+2); avg = (same + opp) / 2",
+    "pass_text": "Threshold: with S = beta G / s, the same-helicity discontinuity S_same vanishes as beta^3 with leading coefficient 1/3, the opposite-helicity S_opp as beta^5 with coefficient 8/15, and the unpolarised S_avg as beta^3 with coefficient 1/6, with no linear term. High energy, r = s/m^2 -> infinity: S_same -> 0, S_opp -> 2/3 and S_avg -> 1/3, with logarithms only at relative order (m^2/s) ln(s/m^2). Both limits are checked numerically against the closed forms I_1 and I_3 (see the record) to 1e-6 relative.",
+    "tolerance": "1e-6"
+  },
+  "schema": "wave25-A-u2t3-gate-amendment/1",
+  "sign_off": [
+    {
+      "role": "boron",
+      "status": "PENDING"
+    },
+    {
+      "role": "pumice",
+      "status": "PENDING"
+    },
+    {
+      "role": "Director",
+      "status": "PENDING"
+    }
+  ],
+  "status": "PROPOSED_NOT_APPLIED",
+  "unit": "U2-T3"
+}
