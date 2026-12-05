@@ -158,14 +158,25 @@ def run_stage0_calibration(df, gate: dict) -> dict:
             f"{name}: expected {spec['strict_ready_p2_expected']}, got {len(strict_tris)}"
         )
 
-        # Check one published P2-interior ray in AdS chamber to confirm r >= 2 negative control
-        sample_ray = strict_tris[0]["ray"]
-        nbrs = ring_ads.neighbours(sample_ray)
-        idx = [sample_ray] + nbrs
-        G_ads = [[ring_ads.kappa(i, j, sample_ray) for j in idx] for i in idx]
+        # Check ALL strict-ready P2-interior rays in published AdS chamber (exhaustive r >= 2 negative control)
         from toric_frst import rank_q
-        r_ads = rank_q(G_ads)
-        assert r_ads >= 2, f"Expected published AdS chamber rank >= 2, got {r_ads}"
+
+        strict_rays = sorted({t["ray"] for t in strict_tris})
+        ads_ranks = []
+        ads_s3s = []
+        for r in strict_rays:
+            idx = [r] + ring_ads.neighbours(r)
+            G_ads = [[ring_ads.kappa(i, j, r) for j in idx] for i in idx]
+            keep = [a for a in range(len(idx)) if any(G_ads[a][b] for b in range(len(idx)))]
+            rk = rank_q([[G_ads[a][b] for b in keep] for a in keep]) if keep else 0
+            ads_ranks.append(rk)
+            ads_s3s.append(int(ring_ads.kappa(r, r, r)))
+        sample_ray = strict_tris[0]["ray"]
+        r_ads = ads_ranks[strict_rays.index(sample_ray)]
+        ads_p2_realized = sum(1 for rk, s3 in zip(ads_ranks, ads_s3s) if rk == 1 and s3 == 9)
+        assert min(ads_ranks) >= 2 and ads_p2_realized == 0, (
+            f"Expected all published AdS strict rays to have rank_G >= 2, got min={min(ads_ranks)}, p2={ads_p2_realized}"
+        )
 
         poly_cache[name] = {
             "P": P,
@@ -188,6 +199,11 @@ def run_stage0_calibration(df, gate: dict) -> dict:
             "n_pure_rigid_AdS": len(op),
             "all_p2_triangles": len(p2_tris),
             "strict_ready_p2_triangles": len(strict_tris),
+            "ads_strict_rays_checked": len(strict_rays),
+            "ads_min_rank_G": min(ads_ranks),
+            "ads_max_rank_G": max(ads_ranks),
+            "ads_max_S3": max(ads_s3s),
+            "ads_p2_realized_count": ads_p2_realized,
             "published_AdS_sample_ray": sample_ray,
             "published_AdS_sample_rank_G": r_ads,
             "L_budget": str(L_budget),
