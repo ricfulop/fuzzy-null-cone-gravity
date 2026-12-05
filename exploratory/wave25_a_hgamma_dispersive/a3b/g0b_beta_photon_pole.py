@@ -53,12 +53,16 @@ def cuts(L, Lt, lP, ltP):
 
 def grade(r0, lin, quad, c2, c_mm, c_pp, tol=mp.mpf(10) ** -20, tol_c=mp.mpf(10) ** -18):
     """Photon-pole pass flags: beta^0 match, no beta-linear part, Im c2 = 0 and |c2| = 1 (modulus guard, sign-neutral);
-    c2 = c_mm c_pp graded at the graviton record's precision."""
+    c2 = c_mm c_pp graded at the graviton record's precision; rows equal (parity) and rows conjugate (reality) are
+    separate flags, and only all four together support "c = +1, parity-even"."""
     return {"pass_1e-20": bool(abs(r0 - 1) < tol and abs(lin) < tol * abs(quad) and abs(mp.im(c2)) < tol
                                and abs(abs(c2) - 1) < tol),
             "c2_consistent_with_graviton_1e-18": bool(abs(c2 - c_mm * c_pp) < tol_c),
-            # orthogonal parity/reality statement, from the graviton rows only (@helix #3112, @quartz #3131)
-            "graviton_rows_equal_1e-18": bool(abs(c_mm - c_pp) < tol_c)}
+            # orthogonal parity statement, from the graviton rows only (@helix #3112, @quartz #3131)
+            "graviton_rows_equal_1e-18": bool(abs(c_mm - c_pp) < tol_c),
+            # reality: conjugate rows (c_pp = conj c_mm), so a common phase (i, i) or (-i, -i) fails; with rows equal
+            # this makes c_mm = c_pp real and c2 = |c|^2 a norm (@pumice #3251, @helix #3259)
+            "graviton_rows_conjugate_1e-18": bool(abs(c_pp - mp.conj(c_mm)) < tol_c)}
 
 
 # independently supplied sha256 of each graviton record the photon pole may bind to (@pumice #3151); a record that is
@@ -121,7 +125,6 @@ def build(dps=30, seed=11, rel_r="1e-5", grav_record="a3b_g0b_beta_graviton_pole
     quad = (R[1] + R[-1] - 2 * R[0]) / 2
     r0 = R[0] * -8 / (cmin / dsdz)
     c2 = quad * -8 / (cbeta / dsdz)
-    tol = mp.mpf(10) ** -20
     gsha, gdps, c_mm, c_pp = graviton_reference(grav_record)
     # the elastic photon pole joins the all-minus beta vertex (left) to the all-plus one (right), so it measures
     # c_mm * c_pp = beta_e^2 + beta_o^2 (@quartz #3079, @helix #3083/#3095), not either row squared
@@ -134,8 +137,9 @@ def build(dps=30, seed=11, rel_r="1e-5", grav_record="a3b_g0b_beta_graviton_pole
             "c2_real": mp.nstr(mp.re(c2), 25), "c2_imag": mp.nstr(mp.im(c2), 5),
             "graviton_record": grav_record, "graviton_record_sha256": gsha, "graviton_record_dps": gdps,
             "c2_minus_c_mm_c_pp_abs": mp.nstr(dev_prod, 5),
-            "scope": "photon pole certifies only |c|^2 = c_mm c_pp (blind to rotations on the unit circle); "
-                     "c = +1 and parity-evenness rest on the graviton rows (c_mm = c_pp, Im c = 0)",
+            "scope": "photon pole certifies only c2 = c_mm c_pp (blind to rotations on the unit circle); c2 is the norm "
+                     "|c|^2 only when the rows are conjugate (graviton_rows_conjugate_1e-18); c = +1 and parity-evenness "
+                     "rest on the graviton rows being equal and conjugate (both flags checked, not assumed)",
             # beta^0 match, no beta-linear part, Im c2 = 0 and |c2| = 1 (modulus guard, sign-neutral, @basalt #3075);
             # c2 = c_mm c_pp graded at 1e-18, the graviton record's own precision (D64: 2e-19)
             **grade(r0, lin, quad, c2, c_mm, c_pp)}

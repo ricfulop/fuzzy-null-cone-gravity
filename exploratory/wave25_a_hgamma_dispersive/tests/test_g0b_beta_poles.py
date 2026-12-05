@@ -134,3 +134,21 @@ def test_photon_pole_grade_semantics():
     assert PP.grade(c2=one, c_mm=one, c_pp=one, **ok)["graviton_rows_equal_1e-18"]
     g = PP.grade(c2=one, c_mm=i, c_pp=-i, **ok)
     assert g["c2_consistent_with_graviton_1e-18"] and not g["graviton_rows_equal_1e-18"]
+    assert g["graviton_rows_conjugate_1e-18"]  # parity-odd beta_o: conjugate but unequal rows
+
+
+def test_photon_pole_common_phase_fails_conjugacy():
+    """@pumice #3251, @helix #3259: (i, i, -1) and (-i, -i, -1) pass the first three flags but not conjugacy; only real
+    equal rows pass all four. D64's rows pass conjugacy at 1.3e-19."""
+    one, z, i = mp.mpf(1), mp.mpf(0), mp.mpc(0, 1)
+    ok = dict(r0=one, lin=z, quad=one)
+    flags = ("pass_1e-20", "c2_consistent_with_graviton_1e-18", "graviton_rows_equal_1e-18")
+    for c in (i, -i):
+        g = PP.grade(c2=-one, c_mm=c, c_pp=c, **ok)
+        assert all(g[k] for k in flags) and not g["graviton_rows_conjugate_1e-18"]
+    for c in (one, -one):
+        assert all(PP.grade(c2=one, c_mm=c, c_pp=c, **ok).values())
+    mp.mp.dps = 30
+    _, _, c_mm, c_pp = PP.graviton_reference("a3b_g0b_beta_graviton_pole.json")
+    assert PP.grade(c2=c_mm * c_pp, c_mm=c_mm, c_pp=c_pp, **ok)["graviton_rows_conjugate_1e-18"]
+    assert abs(c_pp - mp.conj(c_mm)) < mp.mpf("2e-19")
