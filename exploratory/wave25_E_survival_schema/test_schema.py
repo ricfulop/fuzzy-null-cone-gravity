@@ -1760,18 +1760,6 @@ def test_decisive_aggregate_recomputes_candidate_parameter_digest() -> None:
             },
         ),
         (
-            "payload",
-            {
-                "records": [
-                    {
-                        "mode": 72,
-                        "mass_eV": "6.5e-13",
-                        "coupling_GeV": "1e16",
-                    }
-                ]
-            },
-        ),
-        (
             "axion_data",
             {
                 "records": [
@@ -1790,6 +1778,17 @@ def test_decisive_aggregate_recomputes_candidate_parameter_digest() -> None:
                     {
                         "masses": {"m_eV": "6.5e-13"},
                         "couplings": {"f_a_GeV": "1e16"},
+                    }
+                ]
+            },
+        ),
+        (
+            "payload",
+            {
+                "records": [
+                    {
+                        "masses": [{"mass_eV": "6.5e-13"}],
+                        "couplings": [{"f_pert_GeV": "1e16"}],
                     }
                 ]
             },
@@ -1873,8 +1872,8 @@ def test_decisive_aggregate_recomputes_candidate_parameter_digest() -> None:
     ids=[
         "singleton-row", "mixed-rows", "fa-alias", "dict-of-dicts", "neutral-axions",
         "singleton-neutral-axions", "neutral-nested-record", "ma-fa-alias", "ledger-columns",
-        "single-mode-list", "mode-id-record", "numeric-mode-field", "species-does-not-mask-axion-context",
-        "nested-plural-wrapper", "strong-axion-fields-ignore-species-label",
+        "single-mode-list", "mode-id-record", "species-does-not-mask-axion-context",
+        "nested-plural-wrapper", "nested-plural-list-wrapper", "strong-axion-fields-ignore-species-label",
         "ledger-path-string", "ma-gev-fa-alias", "plural-columnar-alias", "split-tau-instanton-row",
         "split-tau-instanton-parent", "named-mode-dicts", "parent-child-row",
         "split-nested-fields", "log10-fields", "columnar-fields", "tau-instanton",
@@ -2222,6 +2221,18 @@ def test_split_axiverse_rows_and_neutrino_metadata_are_not_combined() -> None:
         {"f_pert_GeV": "unrelated metadata"},
     ]
     parameters["neutrino_note"] = {"mass_eV": "0.05", "coupling_GeV": "1e16"}
+    document["candidate"]["parameter_set_sha256"] = _parameter_digest(parameters)
+    validate_document(document)
+
+
+def test_numeric_mode_setting_does_not_classify_a_generic_table() -> None:
+    document = synthetic_candidate()
+    parameters = document["candidate"]["parameters"]
+    parameters["payload"] = {
+        "records": [
+            {"mode": 72, "mass_eV": "0.05", "coupling_GeV": "1e16"}
+        ]
+    }
     document["candidate"]["parameter_set_sha256"] = _parameter_digest(parameters)
     validate_document(document)
 

@@ -703,6 +703,7 @@ def _looks_like_bhsr_mode_rows(
     coupling_keys = _BHSR_COUPLING_KEYS
     strong_mass_keys = _BHSR_STRONG_MASS_KEYS
     strong_coupling_keys = _BHSR_STRONG_COUPLING_KEYS
+    field_keys = mass_keys | coupling_keys | _BHSR_TAU_KEYS
 
     def dict_field_keys(node: Any) -> set[str]:
         if not isinstance(node, dict):
@@ -712,6 +713,19 @@ def _looks_like_bhsr_mode_rows(
             if isinstance(child, dict):
                 keys.update(dict_field_keys(child))
         return keys
+
+    def nested_container_keys(node: Any) -> set[str]:
+        if isinstance(node, dict):
+            keys = {str(key).lower().replace("-", "_") for key in node}
+            for child in node.values():
+                keys.update(nested_container_keys(child))
+            return keys
+        if isinstance(node, list):
+            keys: set[str] = set()
+            for child in node:
+                keys.update(nested_container_keys(child))
+            return keys
+        return set()
 
     if isinstance(value, list):
         child_multirow = multirow_context or (axion_context and len(value) > 1)
@@ -731,16 +745,25 @@ def _looks_like_bhsr_mode_rows(
 
     direct_keys = {str(key).lower().replace("-", "_") for key in value}
     row_keys = set(inherited_keys) | direct_keys
-    if descend_nested_dicts:
+    has_field_key = bool(row_keys.intersection(field_keys))
+    if has_field_key and descend_nested_dicts:
         row_keys.update(dict_field_keys(value))
+    # `masses` and `couplings` are common wrapper names but are not themselves
+    # field aliases. Inspect them only as a paired, same-row structure so a
+    # parent such as axiverse_subcorridors cannot pool fields across siblings.
+    has_paired_wrappers = (
+        descend_nested_dicts
+        and isinstance(value.get("masses"), (dict, list))
+        and isinstance(value.get("couplings"), (dict, list))
+    )
+    if has_paired_wrappers:
+        row_keys.update(nested_container_keys(value["masses"]))
+        row_keys.update(nested_container_keys(value["couplings"]))
     has_mass = bool(row_keys.intersection(mass_keys))
     has_coupling = bool(row_keys.intersection(coupling_keys))
     strong_mass = bool(row_keys.intersection(strong_mass_keys))
     strong_coupling = bool(row_keys.intersection(strong_coupling_keys))
-    mode_value = value.get("mode")
-    explicit_mode_id = bool(row_keys.intersection({"mode_id", "mode_index", "mode_number"})) or (
-        type(mode_value) is int and mode_value >= 0
-    )
+    explicit_mode_id = bool(row_keys.intersection({"mode_id", "mode_index", "mode_number"}))
     # f_a/f_pert fields are axion-specific enough to pair with nested generic
     # mass/eV fields (for example {mass: {eV: ...}, coupling: {f_pert_GeV: ...}).
     strong_pair = (strong_mass and strong_coupling) or (strong_coupling and has_mass)
