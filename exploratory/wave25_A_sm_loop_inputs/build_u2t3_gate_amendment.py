@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Wave 25 Lane A, Unit 2: writes the proposed U2-T3 gate-amendment record. Proposal only; nothing is applied.
+"""Wave 25 Lane A, Unit 2: writes the proposed U2-T3 gate-amendment record (version 2). Proposal only; nothing is applied.
 
 The frozen gate unit2_design_gate.json (commit f3b687e) is read and never written. The record pins the gate and
 the claim-check results by sha256, quotes the frozen U2-T3 texts verbatim, and proposes replacement pass and fail
-texts for sign-off by the reviewers named in the record. The exact numbers in the record are checked by
-test_u2t3_gate_amendment.py against the closed forms posted by pumice (board #1237) and the stored results.
+texts for sign-off by the reviewers named in the record. Version 2 applies the two wording fixes in pumice's
+sign-off (board #1625) and scopes the C + D = 0 statement to the CM gauge (board #1612). The numbers in the record
+are checked by test_u2t3_gate_amendment.py against the closed forms posted by pumice (board #1237) and the stored
+results.
 
 Run from this folder:
   python3 -I -B build_u2t3_gate_amendment.py --write
@@ -22,17 +24,23 @@ RESULTS_FILE = "u2t3_claim_check_results.json"
 GATE_COMMIT = "f3b687e"
 CHECK_COMMIT = "eaf5b4d6"
 PORT_COMMIT = "28b540d9"
+CD_SCOPE_TEST = "test_gauge_shift_breaks_cd_identity_but_not_the_squared_amplitude"
 
 PROPOSED_PASS = (
-    "Threshold: with S = beta G / s, the same-helicity discontinuity S_same vanishes as beta^3 with leading "
-    "coefficient 1/3, the opposite-helicity S_opp as beta^5 with coefficient 8/15, and the unpolarised S_avg as "
-    "beta^3 with coefficient 1/6, with no linear term. High energy, r = s/m^2 -> infinity: S_same -> 0, S_opp -> 2/3 "
-    "and S_avg -> 1/3, with logarithms only at relative order (m^2/s) ln(s/m^2). Both limits are checked numerically "
-    "against the closed forms I_1 and I_3 (see the record) to 1e-6 relative."
+    "Threshold: with beta = sqrt(1 - 4 m^2/s) and S = beta G / s, S_same = beta^3/3 + O(beta^5), "
+    "S_opp = 8 beta^5/15 + O(beta^7) and S_avg = beta^3/6 + O(beta^5), with no linear term in any channel; "
+    "the leading coefficients hold to 1e-6 relative at beta = 1e-4. "
+    "High energy, r = s/m^2: S_same = (2 ln r - 2)/r + O(ln r/r^2), S_opp = 2/3 + (6 - 4 ln r)/r + O(ln r/r^2) and "
+    "S_avg = 1/3 + (2 - ln r)/r + O(ln r/r^2). The same-helicity channel has no constant term: its first nonzero "
+    "term is logarithmic, at order r^-1 ln r in S. The opposite and average channels tend to constants, and their "
+    "first logarithm also enters at order r^-1 ln r in S. The limits follow from the closed forms by expansion in "
+    "1/r, not from numerical extrapolation; at r = 1e8 each closed form lies within 1e-6 in absolute terms of its "
+    "limit (0, 2/3 and 1/3)."
 )
 PROPOSED_FAIL = (
     "either limit is off: a threshold power or leading coefficient differs from the values above by more than "
-    "1e-6 relative, or a high-energy leading value differs from its value above by more than 1e-6."
+    "1e-6 relative at beta = 1e-4, or a high-energy limit differs from its value above by more than 1e-6 in "
+    "absolute terms at r = 1e8."
 )
 
 
@@ -55,6 +63,18 @@ def build():
         "unit": "U2-T3",
         "date": "2026-12-04",
         "status": "PROPOSED_NOT_APPLIED",
+        "revision": {
+            "version": 2,
+            "supersedes": "version 1 (commit c8aa2631)",
+            "changes": [
+                ("pumice #1625: the UV expansions are written out, each with an O(ln r/r^2) remainder, and the "
+                 "same-helicity logarithm is placed at order r^-1 ln r in S"),
+                ("pumice #1625: absolute tolerance 1e-6 for the zero and constant limits, checked at r = 1e8 against "
+                 "the closed forms; the raw errors at r = 1e6 are recorded"),
+                ("pumice #1612: C + D = 0 is scoped to the CM gauge k1 . eps = 0; the scope control test is "
+                 "test_u2t3_cd_identity.py::" + CD_SCOPE_TEST),
+            ],
+        },
         "frozen_gate": {
             "file": GATE_FILE,
             "commit": GATE_COMMIT,
@@ -73,7 +93,8 @@ def build():
             },
             "port": {"commit": PORT_COMMIT, "file": "unit2_hgamma_port.py"},
             "closed_form_crosscheck": {
-                "source": "pumice, board post #1237 (closed forms for |J_z| = 1 and |J_z| = 3)",
+                "source": ("pumice, board post #1237 (closed forms for |J_z| = 1 and |J_z| = 3); sign-off comments "
+                           "#1625"),
                 "b": "beta = sqrt(1 - 4/r), r = s/m^2, m = 1",
                 "I_1": "((1 + b^2)^2 L - 2 b (1 + b^2)) / 16",
                 "I_3": "(b^4 + 2 b^2 - 11) L / 16 + b (33 - 28 b^2 + 3 b^4) / (24 (1 - b^2))",
@@ -83,10 +104,15 @@ def build():
                               "relative at beta = 1e-2, 1e-3, 1e-4 and r = 1e2, ..., 1e6"),
             },
             "tt_identity": {
-                "statement": "contact (C) and s-channel photon (D) diagrams cancel on every TT state, C + D = 0 "
-                             "to roundoff",
+                "statement": ("in the CM gauge k1 . eps = 0 (the basis of graviton_tt_basis), contact (C) and "
+                              "s-channel photon (D) diagrams cancel: C + D = 0 to roundoff for TT gravitons"),
+                "scope": ("gauge dependent. A graviton gauge mode with zeta . k2 = 0 keeps the state traceless, "
+                          "transverse to k2 and normalised, but gives C + D != 0 for the photon polarisations with a "
+                          "component along zeta (x-polarised and helicity states at both test points; the "
+                          "y-polarised states stay at zero), while |A + B + C + D|^2 is unchanged for every state "
+                          "(pumice #1612)"),
                 "test_file": "test_u2t3_cd_identity.py",
-                "commit": CHECK_COMMIT,
+                "scope_test": CD_SCOPE_TEST,
             },
         },
         "findings": [
@@ -113,12 +139,17 @@ def build():
                         "opp": {"ln_r": "-4", "const": "6"},
                         "avg": {"ln_r": "-1", "const": "2"},
                     },
-                    "note": ("S_same is itself logarithmic at leading power of its own expansion, (2 ln r - 2)/r; "
-                             "the others have no leading logarithm"),
+                    "note": ("S_same's first nonzero term is (2 ln r - 2)/r, logarithmic at order r^-1 ln r in S. "
+                             "S_opp and S_avg tend to 2/3 and 1/3; their first logarithm also enters at order "
+                             "r^-1 ln r in S"),
+                    "deviation_at_r1e8": {"same": "3.48414e-7", "opp": "6.76827e-7", "avg": "1.64207e-7"},
+                    "raw_error_at_r1e6": {"same": "2.56309e-5", "opp": "4.92622e-5", "avg": "1.18156e-5"},
+                    "absolute_check_note": ("the raw errors at r = 1e6 exceed 1e-6, so the absolute check is made at "
+                                            "r = 1e8, where the deviations are below 1e-6"),
                 },
-                "verdict_as_written": ("UNDER-SPECIFIED: the frozen text does not name the structure. If it means a "
-                                       "leading logarithm, it is absent; the logarithms enter only at relative "
-                                       "order (m^2/s) ln(s/m^2)"),
+                "verdict_as_written": ("UNDER-SPECIFIED: the frozen text does not name the structure. S_same's "
+                                       "leading term is logarithmic; S_opp and S_avg have constant leading values "
+                                       "with logarithms at order r^-1 ln r in S"),
             },
             {
                 "id": "F3",
@@ -130,7 +161,10 @@ def build():
         "proposed_amendment": {
             "pass_text": PROPOSED_PASS,
             "fail_text": PROPOSED_FAIL,
-            "tolerance": "1e-6",
+            "tolerance": {
+                "threshold": "1e-6 relative at beta = 1e-4",
+                "high_energy": "1e-6 absolute at r = 1e8, no extrapolation",
+            },
             "normalisation": ("m = 1; kappa = e = Q = N_c = 1; S = beta G / s; sigma_combo = kappa^2 e^2 S / (32 pi); "
                               "same = mean of (+1,+2) and (-1,-2); opp = mean of (+1,-2) and (-1,+2); "
                               "avg = (same + opp) / 2"),
@@ -150,15 +184,22 @@ def build():
         ],
         "sign_off": [
             {"role": "boron", "status": "PENDING"},
-            {"role": "pumice", "status": "PENDING"},
-            {"role": "Director", "status": "PENDING"},
+            {
+                "role": "pumice",
+                "status": "PENDING",
+                "note": ("A1 scientific sign-off (#1625), conditional on the two wording fixes now in version 2; "
+                         "re-confirmation of this text requested"),
+            },
+            {"role": "Director", "status": "PENDING", "note": "approval step requested in #1604"},
         ],
         "applies_when": ("all sign_off roles APPROVED. Until then U2-T3 has no verdict beyond the diagnostic, and "
                          "f3b687e stands unchanged."),
         "not_claimed": [
             "no U2-T3 verdict is issued by this record",
             "no W5 or U2-T4 closure",
-            "C + D = 0 is stated for TT states only; gauge modes and off-diagonal helicity flips are not covered",
+            ("C + D = 0 is claimed only in the CM gauge k1 . eps = 0 for TT gravitons. There the physical amplitude "
+             "is A + B; in other gauges the split is not gauge invariant, while |A + B + C + D|^2 is"),
+            "gauge modes with xi . k2 != 0 and off-diagonal helicity flips are not covered",
         ],
     }
 

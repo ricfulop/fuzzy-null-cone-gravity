@@ -35,6 +35,13 @@ TOL_SUB = mp.mpf("1e-20")  # at r = 1e12 the remainder is O(ln r / r^2), about 2
 BETA_SMALL = mp.mpf("1e-6")
 R_UV = mp.mpf("1e30")
 R_SUB = mp.mpf("1e12")
+BETA_COEF = mp.mpf("1e-4")  # the threshold coefficients are stated at this beta (relative tolerance below)
+REL_COEF = mp.mpf("1e-6")
+R_ABS = mp.mpf("1e8")  # the absolute high-energy check of version 2 (#1625)
+R_RAW = mp.mpf("1e6")  # the raw errors recorded in version 2
+ABS_TOL = mp.mpf("1e-6")
+TOL_RAW = mp.mpf("1e-5")  # record values carry six significant digits
+SCOPE_TEST_FILE = "test_u2t3_cd_identity.py"
 
 
 def _strict_load(text):
@@ -120,6 +127,18 @@ def record_problems(rec):
             expect = _q(f2["leading"][key]) + (_q(sub["ln_r"]) * ln_r + _q(sub["const"])) / R_SUB
             if abs(val - expect) > TOL_SUB:
                 problems.append("F2 %s subleading" % key)
+        raw = f2["raw_error_at_r1e6"]
+        us1, uo1, ua1 = closed_at_r(R_RAW)
+        for key, ref in (("same", abs(us1)), ("opp", abs(uo1 - mp.mpf(2) / 3)), ("avg", abs(ua1 - mp.mpf(1) / 3))):
+            if abs(ref - _q(raw[key])) > TOL_RAW * ref:
+                problems.append("F2 raw error at r = 1e6, %s" % key)
+        dev = f2["deviation_at_r1e8"]
+        us8, uo8, ua8 = closed_at_r(R_ABS)
+        for key, ref in (("same", abs(us8)), ("opp", abs(uo8 - mp.mpf(2) / 3)), ("avg", abs(ua8 - mp.mpf(1) / 3))):
+            if abs(ref - _q(dev[key])) > TOL_RAW * ref:
+                problems.append("F2 deviation at r = 1e8, %s" % key)
+            if ref > ABS_TOL:
+                problems.append("F2 deviation at r = 1e8 above the absolute tolerance, %s" % key)
     return problems
 
 
@@ -209,6 +228,12 @@ MUTATIONS = [
     ("F2", ("subleading_numerator_over_r", "same", "const"), "-1"),
     ("F2", ("subleading_numerator_over_r", "opp", "ln_r"), "-5"),
     ("F2", ("subleading_numerator_over_r", "avg", "ln_r"), "-2"),
+    ("F2", ("deviation_at_r1e8", "same"), "3.5e-7"),
+    ("F2", ("deviation_at_r1e8", "opp"), "6.8e-7"),
+    ("F2", ("deviation_at_r1e8", "avg"), "1.6e-7"),
+    ("F2", ("raw_error_at_r1e6", "same"), "2.5e-5"),
+    ("F2", ("raw_error_at_r1e6", "opp"), "4.9e-5"),
+    ("F2", ("raw_error_at_r1e6", "avg"), "1.2e-5"),
 ]
 
 
@@ -221,6 +246,70 @@ def test_each_record_number_has_a_mutation_control(fid, path, value):
     assert node[path[-1]] != value  # the mutation really changes the record
     node[path[-1]] = value
     assert record_problems(rec), (fid, path, value)
+
+
+def test_pass_text_states_the_expansions_and_the_tolerances():
+    text = bg.PROPOSED_PASS + " " + bg.PROPOSED_FAIL
+    for piece in ("(2 ln r - 2)/r", "2/3 + (6 - 4 ln r)/r", "1/3 + (2 - ln r)/r", "O(ln r/r^2)", "r^-1 ln r",
+                  "absolute", "1e-6", "r = 1e8", "beta = 1e-4"):
+        assert piece in text, piece
+    assert "relative order" not in text  # the version 1 phrasing, withdrawn in version 2 (#1625)
+
+
+def test_pumice_sign_off_is_conditional_on_the_version_2_text():
+    rec = _record()
+    pumice = next(s for s in rec["sign_off"] if s["role"] == "pumice")
+    assert pumice["status"] == "PENDING"
+    assert "#1625" in pumice["note"]
+
+
+def test_threshold_coefficients_hold_to_1e6_relative_at_beta_1e4():
+    f1 = next(f for f in _record()["findings"] if f["id"] == "F1")["computed"]
+    with mp.workdps(DPS):
+        same, opp, avg = closed(BETA_COEF)
+        refs = {"same": same / BETA_COEF ** 3, "opp": opp / BETA_COEF ** 5, "avg": avg / BETA_COEF ** 3}
+        for key, ref in refs.items():
+            want = _q(f1[key]["coefficient"])
+            assert abs(ref - want) <= REL_COEF * abs(want), key
+
+
+def test_high_energy_deviations_are_below_the_absolute_tolerance_at_r1e8():
+    dev = next(f for f in _record()["findings"] if f["id"] == "F2")["computed"]["deviation_at_r1e8"]
+    with mp.workdps(DPS):
+        s_same, s_opp, s_avg = closed_at_r(R_ABS)
+        devs = {"same": abs(s_same), "opp": abs(s_opp - mp.mpf(2) / 3), "avg": abs(s_avg - mp.mpf(1) / 3)}
+        for key, val in devs.items():
+            assert val <= ABS_TOL, key
+            assert abs(val - _q(dev[key])) <= TOL_RAW * val, key
+
+
+def test_raw_errors_at_r1e6_match_the_stored_values_and_exceed_the_tolerance():
+    raw = next(f for f in _record()["findings"] if f["id"] == "F2")["computed"]["raw_error_at_r1e6"]
+    stored = next(row for row in _stored()["uv"] if mp.mpf(row["r"]) == R_RAW)
+    with mp.workdps(DPS):
+        stored_raw = {
+            "same": abs(mp.mpf(stored["S_same"])),
+            "opp": abs(mp.mpf(stored["S_opp"]) - mp.mpf(2) / 3),
+            "avg": abs(mp.mpf(stored["S_avg"]) - mp.mpf(1) / 3),
+        }
+        for key, val in stored_raw.items():
+            assert abs(val - _q(raw[key])) <= TOL_RAW * val, key
+            assert val > ABS_TOL, key  # r = 1e6 cannot carry the absolute check, hence r = 1e8
+
+
+def test_cd_scope_is_stated_and_its_control_test_exists():
+    rec = _record()
+    tt = rec["evidence"]["tt_identity"]
+    assert "k1 . eps = 0" in tt["statement"]
+    assert "zeta . k2 = 0" in tt["scope"]
+    with open(os.path.join(HERE, SCOPE_TEST_FILE), "r", encoding="utf-8") as fh:
+        assert ("def " + tt["scope_test"] + "(") in fh.read()
+    assert any("CM gauge" in text for text in rec["not_claimed"])
+
+
+def test_revision_records_both_reviews():
+    text = " ".join(_record()["revision"]["changes"])
+    assert "#1625" in text and "#1612" in text
 
 
 # ---- hygiene ----------------------------------------------------------------------------------

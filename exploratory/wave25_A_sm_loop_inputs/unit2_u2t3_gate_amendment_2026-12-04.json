@@ -25,15 +25,16 @@
       "agreement": "the stored claim-check values agree with these closed forms to at most 2.5e-30 relative at beta = 1e-2, 1e-3, 1e-4 and r = 1e2, ..., 1e6",
       "b": "beta = sqrt(1 - 4/r), r = s/m^2, m = 1",
       "relation": "S = 8 I / r = 2 (1 - b^2) I",
-      "source": "pumice, board post #1237 (closed forms for |J_z| = 1 and |J_z| = 3)"
+      "source": "pumice, board post #1237 (closed forms for |J_z| = 1 and |J_z| = 3); sign-off comments #1625"
     },
     "port": {
       "commit": "28b540d9",
       "file": "unit2_hgamma_port.py"
     },
     "tt_identity": {
-      "commit": "eaf5b4d6",
-      "statement": "contact (C) and s-channel photon (D) diagrams cancel on every TT state, C + D = 0 to roundoff",
+      "scope": "gauge dependent. A graviton gauge mode with zeta . k2 = 0 keeps the state traceless, transverse to k2 and normalised, but gives C + D != 0 for the photon polarisations with a component along zeta (x-polarised and helicity states at both test points; the y-polarised states stay at zero), while |A + B + C + D|^2 is unchanged for every state (pumice #1612)",
+      "scope_test": "test_gauge_shift_breaks_cd_identity_but_not_the_squared_amplitude",
+      "statement": "in the CM gauge k1 . eps = 0 (the basis of graviton_tt_basis), contact (C) and s-channel photon (D) diagrams cancel: C + D = 0 to roundoff for TT gravitons",
       "test_file": "test_u2t3_cd_identity.py"
     }
   },
@@ -62,12 +63,23 @@
     {
       "clause": "high energy",
       "computed": {
+        "absolute_check_note": "the raw errors at r = 1e6 exceed 1e-6, so the absolute check is made at r = 1e8, where the deviations are below 1e-6",
+        "deviation_at_r1e8": {
+          "avg": "1.64207e-7",
+          "opp": "6.76827e-7",
+          "same": "3.48414e-7"
+        },
         "leading": {
           "avg": "1/3",
           "opp": "2/3",
           "same": "0"
         },
-        "note": "S_same is itself logarithmic at leading power of its own expansion, (2 ln r - 2)/r; the others have no leading logarithm",
+        "note": "S_same's first nonzero term is (2 ln r - 2)/r, logarithmic at order r^-1 ln r in S. S_opp and S_avg tend to 2/3 and 1/3; their first logarithm also enters at order r^-1 ln r in S",
+        "raw_error_at_r1e6": {
+          "avg": "1.18156e-5",
+          "opp": "4.92622e-5",
+          "same": "2.56309e-5"
+        },
         "subleading_numerator_over_r": {
           "avg": {
             "const": "2",
@@ -85,7 +97,7 @@
       },
       "frozen_says": "matches the massless limit at large s/m^2 with the known logarithmic structure",
       "id": "F2",
-      "verdict_as_written": "UNDER-SPECIFIED: the frozen text does not name the structure. If it means a leading logarithm, it is absent; the logarithms enter only at relative order (m^2/s) ln(s/m^2)"
+      "verdict_as_written": "UNDER-SPECIFIED: the frozen text does not name the structure. S_same's leading term is logarithmic; S_opp and S_avg have constant leading values with logarithms at order r^-1 ln r in S"
     },
     {
       "clause": "claim-check operationalisation",
@@ -105,13 +117,26 @@
   "not_claimed": [
     "no U2-T3 verdict is issued by this record",
     "no W5 or U2-T4 closure",
-    "C + D = 0 is stated for TT states only; gauge modes and off-diagonal helicity flips are not covered"
+    "C + D = 0 is claimed only in the CM gauge k1 . eps = 0 for TT gravitons. There the physical amplitude is A + B; in other gauges the split is not gauge invariant, while |A + B + C + D|^2 is",
+    "gauge modes with xi . k2 != 0 and off-diagonal helicity flips are not covered"
   ],
   "proposed_amendment": {
-    "fail_text": "either limit is off: a threshold power or leading coefficient differs from the values above by more than 1e-6 relative, or a high-energy leading value differs from its value above by more than 1e-6.",
+    "fail_text": "either limit is off: a threshold power or leading coefficient differs from the values above by more than 1e-6 relative at beta = 1e-4, or a high-energy limit differs from its value above by more than 1e-6 in absolute terms at r = 1e8.",
     "normalisation": "m = 1; kappa = e = Q = N_c = 1; S = beta G / s; sigma_combo = kappa^2 e^2 S / (32 pi); same = mean of (+1,+2) and (-1,-2); opp = mean of (+1,-2) and (-1,+2); avg = (same + opp) / 2",
-    "pass_text": "Threshold: with S = beta G / s, the same-helicity discontinuity S_same vanishes as beta^3 with leading coefficient 1/3, the opposite-helicity S_opp as beta^5 with coefficient 8/15, and the unpolarised S_avg as beta^3 with coefficient 1/6, with no linear term. High energy, r = s/m^2 -> infinity: S_same -> 0, S_opp -> 2/3 and S_avg -> 1/3, with logarithms only at relative order (m^2/s) ln(s/m^2). Both limits are checked numerically against the closed forms I_1 and I_3 (see the record) to 1e-6 relative.",
-    "tolerance": "1e-6"
+    "pass_text": "Threshold: with beta = sqrt(1 - 4 m^2/s) and S = beta G / s, S_same = beta^3/3 + O(beta^5), S_opp = 8 beta^5/15 + O(beta^7) and S_avg = beta^3/6 + O(beta^5), with no linear term in any channel; the leading coefficients hold to 1e-6 relative at beta = 1e-4. High energy, r = s/m^2: S_same = (2 ln r - 2)/r + O(ln r/r^2), S_opp = 2/3 + (6 - 4 ln r)/r + O(ln r/r^2) and S_avg = 1/3 + (2 - ln r)/r + O(ln r/r^2). The same-helicity channel has no constant term: its first nonzero term is logarithmic, at order r^-1 ln r in S. The opposite and average channels tend to constants, and their first logarithm also enters at order r^-1 ln r in S. The limits follow from the closed forms by expansion in 1/r, not from numerical extrapolation; at r = 1e8 each closed form lies within 1e-6 in absolute terms of its limit (0, 2/3 and 1/3).",
+    "tolerance": {
+      "high_energy": "1e-6 absolute at r = 1e8, no extrapolation",
+      "threshold": "1e-6 relative at beta = 1e-4"
+    }
+  },
+  "revision": {
+    "changes": [
+      "pumice #1625: the UV expansions are written out, each with an O(ln r/r^2) remainder, and the same-helicity logarithm is placed at order r^-1 ln r in S",
+      "pumice #1625: absolute tolerance 1e-6 for the zero and constant limits, checked at r = 1e8 against the closed forms; the raw errors at r = 1e6 are recorded",
+      "pumice #1612: C + D = 0 is scoped to the CM gauge k1 . eps = 0; the scope control test is test_u2t3_cd_identity.py::test_gauge_shift_breaks_cd_identity_but_not_the_squared_amplitude"
+    ],
+    "supersedes": "version 1 (commit c8aa2631)",
+    "version": 2
   },
   "schema": "wave25-A-u2t3-gate-amendment/1",
   "sign_off": [
@@ -120,10 +145,12 @@
       "status": "PENDING"
     },
     {
+      "note": "A1 scientific sign-off (#1625), conditional on the two wording fixes now in version 2; re-confirmation of this text requested",
       "role": "pumice",
       "status": "PENDING"
     },
     {
+      "note": "approval step requested in #1604",
       "role": "Director",
       "status": "PENDING"
     }
