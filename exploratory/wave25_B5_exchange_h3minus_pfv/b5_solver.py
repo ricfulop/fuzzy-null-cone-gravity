@@ -610,12 +610,12 @@ def find_symmetric_frst(
 
     rng = np.random.default_rng(seed_base)
     for r in range(max_restarts):
-        bias_fixed = -2.0 if (r % 2 == 0) else 0.0
+        bias_fixed = -2.0 if (r < 16 or r % 2 == 0) else 0.0
         h = {
             i: target_bias[i]
             + 0.05 * (sum(x * x for x in n_pts[i]) + sum(x * x for x in n_pts[perm[i]]))
             + (bias_fixed if perm[i] == i else 0.0)
-            + float(rng.uniform(-1.2, 1.2))
+            + float(rng.uniform(-1.5, 1.5))
             for orb in orbits for i in orb
         }
         for _ in range(15):

@@ -4,4 +4,6 @@ D02	Own Link 3 Route b complement (B5): H3- sublattice PFV on ks_h60_4 (t=(1,1,1
 D03	Freeze design_gate.json, grade-driven verdict.py, and reachability tests before any sweep or tracked run launch	Errata 33, 51, 65 pre-registration compliance
 D04	Hold any tracked compute launch until Mac 1-min load < 24 and active swarm runs < 2 (Spark SSH remains paused per #411)	Respects mandatory Mac load guard and queue discipline
 D05	Vendor read-only 6-polytope subset inputs/b2_6_targets.json from pinned 48f903c and guard git check for sandbox extraction	Enables deterministic execution inside isolated tarball run directories without .git while verifying 48f903c sha256 when in git worktree
+D06	Fix inv_0 symmetric FRST height range (-1.5..1.5, bias_fixed=-2.0) and add fail-closed guard after provisional crash 9756afb7	Repair provisional node 67b1fea1 in place (r=0 hit, 286 cones) before relaunching
+
 

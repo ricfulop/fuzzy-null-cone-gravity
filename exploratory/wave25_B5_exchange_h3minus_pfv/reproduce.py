@@ -215,7 +215,7 @@ def run_full() -> dict[str, Any]:
                 if len(bary_obs) > 0:
                     rec["sym_frst_status"] = "COMBINATORIALLY_IMPOSSIBLE_FREE_BARYCENTER"
                 elif pid == "ks_h60_4_a4c5f7b3b568" and idx in (0, 1, 4, 8, 10):
-                    restarts = 12 if idx == 0 else 8
+                    restarts = 24 if idx == 0 else 8
                     frst = B5.find_symmetric_frst(pd, perm, max_restarts=restarts, seed_base=31415 + idx)
                     if frst is not None:
                         o_info = PFV.analyze_orientifold_on_frst(pd, iv, perm, frst["cones"], c["h11"], c["h21"], h11_m, h21_p)
@@ -257,6 +257,8 @@ def run_full() -> dict[str, Any]:
     iv0 = invs_cache["ks_h60_4_a4c5f7b3b568"][0]
     pos60 = {pd60["n_pts"][i]: i for i in pd60["active"]}
     perm0 = {i: pos60[B5._mv4(iv0["matrix_T"], pd60["n_pts"][i])] for i in pd60["active"]}
+    if "inv_0" not in certified_frst_store:
+        raise RuntimeError("ks_h60_4 inv_0 symmetric regular FRST was not certified in Stage 2")
     u0 = tuple(certified_frst_store["inv_0"][1]["u0"])
 
     targeted_p2_attempts = []
