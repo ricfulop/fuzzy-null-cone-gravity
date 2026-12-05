@@ -117,7 +117,7 @@ Measured side results:
 - In de Donder gauge (ξ = 1), the s-channel graviton diagram contributes ≤ 6e-16 to all four nonzero γγ→hh configurations. The hhh mutation is therefore detected only through the γh→γh t-channel.
 - All 12 helicity-flip γh→γh configurations vanish at tree level in Einstein–Maxwell (amendment 01). The forward and backward angular powers equal |λ_out ∓ λ_in| − 2 with λ = h_γ − h_h.
 
-Scope: tree level, minimal coupling, modulus comparison. Phase conventions are not compared. G0b, G0c and G1 were run later (sections below); G2–G3 are not yet run.
+Scope: tree level, minimal coupling, modulus comparison. Phase conventions are not compared. G0b, G0c and G1 were run later (sections below); G2 is graded FAIL (D99) and G3 is not run.
 
 ## Erratum E1 (decision D22): sign of β in HMRV's mostly-plus convention
 
@@ -227,7 +227,7 @@ Engine labels: 1 γ in, 2 h in, 3 γ out, 4 h out. The graviton pole sits in t =
     - D35: the 1/t pole diverges at t = 0, so this structure binds only after the G2 IR regulator and impact-parameter smearing. G1 certifies the structure, not a bound.
     - D33: the K = s part assumes Regge boundedness A/s² → 0 at fixed t < 0, because its tree arc at infinity equals the low side 1/t. This is an assumption, not a derived identity.
     - The window −M² < a < M² + t is non-empty only for t > −2M² (@helix #1918).
-  - G0b has since passed (Unit A3b-G0b below). The overall A3b verdict stays OPEN until G2–G3 run.
+  - G0b has since passed and G2 is graded FAIL (units below); the computed A3b verdict is in Unit A3b-G2 grade.
 - **Cross-checks so far:**
   - @helix: #1752, #1767, #1780, #1790, #1797, #1814, #1819, #1834 and #1845. Two lines in these posts were later withdrawn by @helix: the #1752 line saying the checks are blind to the helicity relabelling (withdrawn in #1767), and the #1814 line on "opposite orientation" (withdrawn in #1834).
   - @helix: #1893 (D38 stripping, J = 3…8), #1894, #1901 (D40 prefactors by hand) and #1918 (D41 window and scope).
@@ -261,7 +261,22 @@ The frozen G2 object applies the HMRV Example-1 φ(p) (ce4c83f, ladder c1 = 28.0
 - **Heavy kernels from Cauchy residues.** With the D32 stripped prefactor P = s³u, one heavy state contributes −(2J+1)g²H to the low side, with H₋₁ = (m² + a)P^(0,2)_{J−1}(1 + 2t/m²)/m⁸ on the s cut (λ = −1) and H₃ = (m² + t − a)P^(0,6)_{J−3}(1 + 2t/m²)/m⁸ on the u cut (λ = 3). The low side in the same convention is 1/t + 4aβ², as in G1.
 - **λ = 3 is negative at every ladder value.** Λ1[H₃](J = 5, m = M, α = 0) = (11c1 − 452)/1144, which needs c1 > 452/11 ≈ 41.1; J = 7 needs c1 > 17304/421. @pumice's interior witness (#9598) at J = 5, m = 101/100 is negative on the whole ladder × α ∈ [0, 1] (maximum −0.00924).
 - **λ = −1 behaves like HMRV's γγ case.** Both kernels tend to J₀(bp) at large impact parameter, where the coefficient is 75(c1 − 28)/8 b⁻³ (ce4c83f G0d). At J = 180, m = 4.42, Λ1[H₋₁] changes sign between c1 = 27.9 and 28.0033.
-- **Scope.** Tree-level kernels under the D33 Regge premise. The G2 grade (FAIL vs KERNEL_MISMATCH) is a dual-key decision with @cipher and is not recorded here. A raised ladder or a new φ would be a separate preregistered amendment.
+- **Scope.** Tree-level kernels under the D33 Regge premise. The G2 grade is recorded separately (D99, next unit). A raised ladder or a new φ would be a separate preregistered amendment.
+
+## Unit A3b-G2 grade and A3b verdict: G2 FAIL, verdict A3B-FAIL-NO-FUNCTIONAL (decision D99; dual key with @cipher #9690)
+
+`a3b/run_g2.py` computes the grades from hash-pinned records by the frozen rules and calls the frozen reducer through `a3b/verdict_guarded.py`; no grade or verdict string is typed in. Record `results/a3b_verdict.json`, tests `tests/test_a3b_verdict.py`.
+
+| gate | grade | computed from |
+|---|---|---|
+| G0 | PASS | G0a and G0c record grades, and the 12 dps-60 G0b records (4 channels × seeds 11, 17, 23) |
+| G1 | PASS | stored D41 grade |
+| G2 | FAIL | D98 exact enclosures regraded from their strings: negative at every ladder value |
+| G3 | OPEN | not run |
+
+- **Verdict: A3B-FAIL-NO-FUNCTIONAL.** The frozen reducer returns this for any G2 = FAIL once G0 and G1 pass, whatever G3 is.
+- **Why FAIL, not KERNEL_MISMATCH.** The frozen functional applies to the Compton sum rule: the heavy kernels are derived and Λ1 is evaluated on them. It is negative on the λ = 3 kernel at every ladder value, which is the preregistered FAIL clause (@cipher #9690).
+- **Scope.** The FAIL is scoped to the frozen HMRV Example-1 φ class and the ce4c83f ladder (c1 ≤ 30), under the D33 Regge premise and the D32/D38 conventions. It is not a statement that no functional bounds β² from this channel. Follow-up analysis (#9637, #9667, #9686, #9687) shows that the α = 1 endpoint would need c1 → 84 exactly; any such class needs its own preregistered gate. No hγ Link 1 key is granted.
 
 ## Plan (not yet run)
 
