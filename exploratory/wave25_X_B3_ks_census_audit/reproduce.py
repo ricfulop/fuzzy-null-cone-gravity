@@ -41,12 +41,14 @@ def main(argv: list[str] | None = None) -> int:
 
     tracked = [
         AUDIT_DIR / "results" / "p1_p3_audit.json",
+        AUDIT_DIR / "results" / "addendum_nmat_727a934.json",
         AUDIT_DIR / "results" / "lean_audit.json",
         AUDIT_DIR / "wave25_handoff.json",
     ]
     before = {p: p.read_bytes() for p in tracked if p.exists()} if args.check else {}
 
     _run_py("audit_b3.py")
+    _run_py("audit_b3_addendum.py")
     _run_py("lean/lean_verify.py")
     _run_py("make_figures.py")
     _run_py("build_handoff.py")

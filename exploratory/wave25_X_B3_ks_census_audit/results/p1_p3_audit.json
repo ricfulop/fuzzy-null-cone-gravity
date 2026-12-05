@@ -7,15 +7,19 @@
       "target_from_origin_main": true,
       "target_from_freeze": true,
       "followup_from_target": true,
+      "latest_from_followup": true,
       "head_excludes_c3c4dca": true,
       "target_excludes_c3c4dca": true,
       "followup_excludes_c3c4dca": true,
+      "latest_excludes_c3c4dca": true,
       "head_excludes_a0a5f68": true,
       "target_excludes_a0a5f68": true,
       "followup_excludes_a0a5f68": true,
+      "latest_excludes_a0a5f68": true,
       "head_excludes_417c8be": true,
       "target_excludes_417c8be": true,
-      "followup_excludes_417c8be": true
+      "followup_excludes_417c8be": true,
+      "latest_excludes_417c8be": true
     },
     "sha256_checks": {
       "e2dd2eb_design_gate_json": {
@@ -80,8 +84,9 @@
       }
     },
     "all_sha256_match": true,
-    "mirror_byte_identical_at_followup_5a4178f": true,
+    "mirror_byte_identical_at_latest_727a934": true,
     "followup_commit": "5a4178fe1cf49203f7837c0563ede483c7db55cb",
+    "latest_b3_commit": "727a934c06bd11f01ee3596033e30e0fd2336e78",
     "freeze_audit": {
       "freeze_status": "FROZEN_BEFORE_ANY_SWEEP",
       "final_status": "FROZEN_BEFORE_ANY_SWEEP",
@@ -108,14 +113,17 @@
       "a0af55f_pytest_summary": "54 passed",
       "5a4178f_reproduce_offline_rc": 0,
       "5a4178f_pytest_rc": 0,
-      "5a4178f_pytest_summary": "69 passed"
+      "5a4178f_pytest_summary": "69 passed",
+      "727a934_reproduce_offline_rc": 0,
+      "727a934_pytest_rc": 0,
+      "727a934_pytest_summary": "71 passed"
     },
     "minor_gaps": [
       {
         "id": "X00",
         "severity": "MINOR",
-        "summary": "Target mirror advanced post-Task-0 freeze from a0af55f to 5a4178f (adding B1/B2 scan reconciliation); both revisions descend cleanly from e2dd2eb and 5a4178f matches live mirror byte-for-byte.",
-        "evidence": "followup=5a4178f, mirror_match=True"
+        "summary": "Target mirror advanced post-Task-0 freeze from a0af55f -> 5a4178f -> 727a934 (scan reconciliation + frozen B1 cap reproduction); all revisions descend cleanly from e2dd2eb and 727a934 matches live mirror byte-for-byte.",
+        "evidence": "latest=727a934, mirror_match=True"
       },
       {
         "id": "X01",

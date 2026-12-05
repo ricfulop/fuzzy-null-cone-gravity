@@ -31,15 +31,38 @@ def test_p1_provenance_pins_and_isolated_replay() -> None:
     assert p1["grade"] == "AMENDED"
     assert all(p1["ancestry"].values())
     assert p1["all_sha256_match"] is True
-    assert p1["mirror_byte_identical_at_followup_5a4178f"] is True
+    assert p1["mirror_byte_identical_at_latest_727a934"] is True
     assert p1["isolated_replay"]["a0af55f_reproduce_offline_rc"] == 0
     assert p1["isolated_replay"]["a0af55f_pytest_rc"] == 0
     assert p1["isolated_replay"]["a0af55f_pytest_summary"] == "54 passed"
     assert p1["isolated_replay"]["5a4178f_reproduce_offline_rc"] == 0
     assert p1["isolated_replay"]["5a4178f_pytest_rc"] == 0
     assert p1["isolated_replay"]["5a4178f_pytest_summary"] == "69 passed"
+    assert p1["isolated_replay"]["727a934_reproduce_offline_rc"] == 0
+    assert p1["isolated_replay"]["727a934_pytest_rc"] == 0
+    assert p1["isolated_replay"]["727a934_pytest_summary"] == "71 passed"
     assert p1["freeze_audit"]["all_thresholds_unchanged"] is True
     assert [g["id"] for g in p1["minor_gaps"]] == ["X00", "X01", "X02", "X03"]
+
+
+def test_addendum_82_n_matrices_and_727a934_frozen_caps() -> None:
+    add = _strict_load(AUDIT_DIR / "results" / "addendum_nmat_727a934.json")
+    assert add["all_pass"] is True
+    nm = add["b2_witness_n_matrices"]
+    assert nm["sha256_match"] is True
+    assert nm["total_rows"] == 82
+    assert nm["symmetric_matrices"] == 82
+    assert nm["exact_det_N_match"] == 82
+    assert nm["exact_N_p_bulk_match"] == 82
+    assert nm["exact_Q_PFV_match"] == 82
+    assert nm["stage1_stored_witnesses_matched"] == 80
+    assert nm["b3_not_replayed_N_items_closed"] == 10
+    assert nm["orome_conifold_bulk_note"]["bulk_indices_1_to_4_exact"] is True
+    fc = add["b3_727a934_frozen_caps"]
+    assert fc["pass"] is True
+    assert fc["predicted_pairs"] == 38
+    assert fc["predicted_rows"] == 164
+    assert fc["mismatched_pairs"] == []
 
 
 def test_p2_independent_census_and_mirror_symmetry() -> None:

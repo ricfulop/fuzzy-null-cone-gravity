@@ -29,6 +29,7 @@ def _sha256_file(path: pathlib.Path) -> str:
 def build_handoff() -> dict[str, Any]:
     gate = _strict_load(AUDIT_DIR / "design_gate.json")
     p1_p3 = _strict_load(AUDIT_DIR / "results" / "p1_p3_audit.json")
+    addendum = _strict_load(AUDIT_DIR / "results" / "addendum_nmat_727a934.json")
     lean_doc = _strict_load(AUDIT_DIR / "results" / "lean_audit.json")
 
     png_path = AUDIT_DIR / "figures" / "xb3_ks_census_and_fi_audit.png"
@@ -71,16 +72,18 @@ def build_handoff() -> dict[str, Any]:
             "CRITICAL": 0,
             "MAJOR": 1,
             "MINOR": 6,
-            "VERIFIED_PASS": 5,
+            "VERIFIED_PASS": 7,
             "OPEN": 0,
         },
         "p1_provenance": {
             "all_sha256_match": p1_p3["P1"]["all_sha256_match"],
-            "mirror_byte_identical_at_followup_5a4178f": p1_p3["P1"]["mirror_byte_identical_at_followup_5a4178f"],
+            "mirror_byte_identical_at_latest_727a934": p1_p3["P1"]["mirror_byte_identical_at_latest_727a934"],
             "followup_commit": p1_p3["P1"]["followup_commit"],
+            "latest_b3_commit": p1_p3["P1"]["latest_b3_commit"],
             "a0af55f_pytest_summary": p1_p3["P1"]["isolated_replay"]["a0af55f_pytest_summary"],
             "5a4178f_pytest_summary": p1_p3["P1"]["isolated_replay"]["5a4178f_pytest_summary"],
-            "reproduce_offline_rc": p1_p3["P1"]["isolated_replay"]["5a4178f_reproduce_offline_rc"],
+            "727a934_pytest_summary": p1_p3["P1"]["isolated_replay"]["727a934_pytest_summary"],
+            "reproduce_offline_rc": p1_p3["P1"]["isolated_replay"]["727a934_reproduce_offline_rc"],
             "all_thresholds_unchanged": p1_p3["P1"]["freeze_audit"]["all_thresholds_unchanged"],
         },
         "p2_census_and_mirror": {
@@ -116,6 +119,12 @@ def build_handoff() -> dict[str, Any]:
             "ks_h60_4_L_benchmark": p3["cross_lane_reconciliation"]["ks_h60_4_a4c5f7b3b568"]["L_benchmark_b3_b2_stage1"],
             "ks_h60_4_L_true": p3["cross_lane_reconciliation"]["ks_h60_4_a4c5f7b3b568"]["L_true_lefschetz"],
             "ks_h60_4_all_even_margin_shift": p3["cross_lane_reconciliation"]["ks_h60_4_a4c5f7b3b568"]["all_even_su7xso3_net_margin_shift"],
+            "b2_82_row_n_matrix_replay_pass": addendum["b2_witness_n_matrices"]["pass"],
+            "b2_82_row_n_matrix_det_exact": addendum["b2_witness_n_matrices"]["exact_det_N_match"],
+            "b2_82_row_n_matrix_np_bulk_exact": addendum["b2_witness_n_matrices"]["exact_N_p_bulk_match"],
+            "b3_not_replayed_N_items_closed": addendum["b2_witness_n_matrices"]["b3_not_replayed_N_items_closed"],
+            "b3_727a934_frozen_caps_pass": addendum["b3_727a934_frozen_caps"]["pass"],
+            "b3_727a934_predicted_rows": addendum["b3_727a934_frozen_caps"]["predicted_rows"],
         },
         "p4_f0_and_lean": {
             "lean_version": lean_doc["lean_version"],
@@ -133,6 +142,7 @@ def build_handoff() -> dict[str, Any]:
             "design_gate_json": _sha256_file(AUDIT_DIR / "design_gate.json"),
             "verdict_py": _sha256_file(AUDIT_DIR / "verdict.py"),
             "p1_p3_audit_json": _sha256_file(AUDIT_DIR / "results" / "p1_p3_audit.json"),
+            "addendum_nmat_727a934_json": _sha256_file(AUDIT_DIR / "results" / "addendum_nmat_727a934.json"),
             "lean_audit_json": _sha256_file(AUDIT_DIR / "results" / "lean_audit.json"),
             "audit_lean": _sha256_file(AUDIT_DIR / "lean" / "AuditXB3.lean"),
             "figure_png": _sha256_file(png_path),

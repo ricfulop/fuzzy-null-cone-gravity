@@ -26,6 +26,7 @@ RESULTS_DIR = AUDIT_DIR / "results"
 
 TARGET_REV = "a0af55f4fcb0b486a5a286440dd011e7c0f07b66"
 FOLLOWUP_REV = "5a4178fe1cf49203f7837c0563ede483c7db55cb"
+LATEST_B3_REV = "727a934c06bd11f01ee3596033e30e0fd2336e78"
 FREEZE_REV = "e2dd2eb"
 B2_FINAL_REV = "48f903c"
 TARGET_REL = "exploratory/wave25_B_ks_route_b"
@@ -179,11 +180,13 @@ def run_p1_provenance_and_replay(gate: dict[str, Any]) -> dict[str, Any]:
         quarantine[f"head_excludes_{bad}"] = not git_is_ancestor(bad, "HEAD")
         quarantine[f"target_excludes_{bad}"] = not git_is_ancestor(bad, TARGET_REV)
         quarantine[f"followup_excludes_{bad}"] = not git_is_ancestor(bad, FOLLOWUP_REV)
+        quarantine[f"latest_excludes_{bad}"] = not git_is_ancestor(bad, LATEST_B3_REV)
     ancestry = {
         "head_from_origin_main": git_is_ancestor(baseline["origin_main"], "HEAD"),
         "target_from_origin_main": git_is_ancestor(baseline["origin_main"], TARGET_REV),
         "target_from_freeze": git_is_ancestor(FREEZE_REV, TARGET_REV),
         "followup_from_target": git_is_ancestor(TARGET_REV, FOLLOWUP_REV),
+        "latest_from_followup": git_is_ancestor(FOLLOWUP_REV, LATEST_B3_REV),
         **quarantine,
     }
 
@@ -232,11 +235,12 @@ def run_p1_provenance_and_replay(gate: dict[str, Any]) -> dict[str, Any]:
     }
 
     iso_target = _run_isolated_target(TARGET_REV, None)
-    iso_followup = _run_isolated_target(FOLLOWUP_REV, TARGET_MIRROR)
+    iso_followup = _run_isolated_target(FOLLOWUP_REV, None)
+    iso_latest = _run_isolated_target(LATEST_B3_REV, TARGET_MIRROR)
 
     all_ancestry_ok = all(ancestry.values())
     all_sha_ok = all(v["match"] for v in sha_checks.values())
-    mirror_ok = bool(iso_followup["mirror_match"])
+    mirror_ok = bool(iso_latest["mirror_match"])
     replay_ok = (
         iso_target["reproduce_offline_rc"] == 0
         and iso_target["pytest_rc"] == 0
@@ -244,32 +248,37 @@ def run_p1_provenance_and_replay(gate: dict[str, Any]) -> dict[str, Any]:
         and iso_followup["reproduce_offline_rc"] == 0
         and iso_followup["pytest_rc"] == 0
         and "69 passed" in iso_followup["pytest_summary"]
+        and iso_latest["reproduce_offline_rc"] == 0
+        and iso_latest["pytest_rc"] == 0
+        and "71 passed" in iso_latest["pytest_summary"]
     )
     hygiene_ok = (
         not iso_target["banned_hits"]
         and not iso_target["control_byte_hits"]
         and not iso_followup["banned_hits"]
         and not iso_followup["control_byte_hits"]
+        and not iso_latest["banned_hits"]
+        and not iso_latest["control_byte_hits"]
     )
 
     minor_gaps = [
         {
             "id": "X00",
             "severity": "MINOR",
-            "summary": "Target mirror advanced post-Task-0 freeze from a0af55f to 5a4178f (adding B1/B2 scan reconciliation); both revisions descend cleanly from e2dd2eb and 5a4178f matches live mirror byte-for-byte.",
-            "evidence": f"followup={FOLLOWUP_REV[:7]}, mirror_match={mirror_ok}",
+            "summary": "Target mirror advanced post-Task-0 freeze from a0af55f -> 5a4178f -> 727a934 (scan reconciliation + frozen B1 cap reproduction); all revisions descend cleanly from e2dd2eb and 727a934 matches live mirror byte-for-byte.",
+            "evidence": f"latest={LATEST_B3_REV[:7]}, mirror_match={mirror_ok}",
         },
         {
             "id": "X01",
             "severity": "MINOR",
             "summary": "No standalone verdict.py module or single-grade-flip reducer test across all lane decisions (Erratum 51/33); census/crosscheck/replay compute decisions inline.",
-            "evidence": f"verdict.py present={iso_followup['has_verdict_py']}",
+            "evidence": f"verdict.py present={iso_latest['has_verdict_py']}",
         },
         {
             "id": "X02",
             "severity": "MINOR",
             "summary": "reproduce.py --offline compares only 4 keys of b2_stage1_replay.json against fresh replay, omitting not_replayed, checks_passed, and exported_stage1_verdict; cs.verify_document omits checking files[].rows sum against total_rows.",
-            "evidence": f"reproduce_keys=({iso_followup['checked_keys_str']}), verify_document_checks_files={iso_followup['verifies_files_array']}",
+            "evidence": f"reproduce_keys=({iso_latest['checked_keys_str']}), verify_document_checks_files={iso_latest['verifies_files_array']}",
         },
         {
             "id": "X03",
@@ -292,12 +301,13 @@ def run_p1_provenance_and_replay(gate: dict[str, Any]) -> dict[str, Any]:
         "ancestry": ancestry,
         "sha256_checks": sha_checks,
         "all_sha256_match": all_sha_ok,
-        "mirror_byte_identical_at_followup_5a4178f": mirror_ok,
+        "mirror_byte_identical_at_latest_727a934": mirror_ok,
         "followup_commit": FOLLOWUP_REV,
+        "latest_b3_commit": LATEST_B3_REV,
         "freeze_audit": freeze_audit,
         "hygiene": {
-            "banned_token_hits": iso_followup["banned_hits"],
-            "control_byte_hits": iso_followup["control_byte_hits"],
+            "banned_token_hits": iso_latest["banned_hits"],
+            "control_byte_hits": iso_latest["control_byte_hits"],
             "strict_json_ok": True,
         },
         "isolated_replay": {
@@ -307,6 +317,9 @@ def run_p1_provenance_and_replay(gate: dict[str, Any]) -> dict[str, Any]:
             "5a4178f_reproduce_offline_rc": iso_followup["reproduce_offline_rc"],
             "5a4178f_pytest_rc": iso_followup["pytest_rc"],
             "5a4178f_pytest_summary": iso_followup["pytest_summary"],
+            "727a934_reproduce_offline_rc": iso_latest["reproduce_offline_rc"],
+            "727a934_pytest_rc": iso_latest["pytest_rc"],
+            "727a934_pytest_summary": iso_latest["pytest_summary"],
         },
         "minor_gaps": minor_gaps,
     }
@@ -790,7 +803,7 @@ def main() -> int:
         json.dumps(
             {
                 "P1": p1["grade"],
-                "P1_mirror_5a4178f": p1["mirror_byte_identical_at_followup_5a4178f"],
+                "P1_mirror_727a934": p1["mirror_byte_identical_at_latest_727a934"],
                 "P2": p2["grade"],
                 "P2_mirror_asym": p2["mirror_involution_symmetry"]["asymmetry_count"],
                 "P3": p3["grade"],
