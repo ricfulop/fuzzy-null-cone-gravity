@@ -33,6 +33,20 @@ New amplitudes (fermion f, all outgoing; s = s₁₂, t = s₁₃, u = s₁₄):
 - **VERIFIED_PASS (modulus) / convention (phase): forward limit.** All 16 elastic helicity-preserving configurations (fh, hf, fg, gf) have |M·(−t)/s²| = 1. One in-state phase i^{2h_in} makes all 16 equal to +1 (D08). The spin-½ coupling is therefore universal. The attraction sign for fermions rests on that stated state-phase convention, not on an independent derivation.
 - **Mutations.** Flipping the anti-MHV ffh sign breaks factorization. Flipping the Compton sign breaks the forward test.
 
+## Unit A1b-1: Euler–Heisenberg positive control in HMRV normalisation: VERIFIED_PASS (certified exact)
+
+- **Exact EH coefficients.** Series-expanding the proper-time integrands (D10) gives L = α₁(F·F)² + α₂(F·F̃)² in units of α²/m⁴:
+  - spinor QED: α₁ = 1/90, α₂ = 7/360;
+  - scalar QED: α₁ = 7/1440, α₂ = 1/1440.
+- **Map to HMRV (independent check).** Feynman-rule forward amplitudes give g₂ = 8(α₁+α₂) in both the ++ and +− elastic configurations, and f₂ = 8(α₁−α₂) (D11). This reproduces HMRV's 16α₁ = g₂+f₂ and 16α₂ = g₂−f₂.
+- **The factor-16 "clash" is a unit choice, not an error (D12).**
+  - QED: g₂ = 11α²/(45 m⁴) and f₂ = −α²/(15 m⁴), which are HMRV Table 3.
+  - The same values are ĝ₂ = 176/45 and f̂₂ = −16/15 in units of α²/M⁴ with M = 2m, the e⁺e⁻ threshold, which are HMRV (3.60).
+  - sQED likewise gives 2/45, 1/30 ↔ 32/45, 8/15, matching (3.61).
+  - Text extraction of Table 3 shows m_e² in the QED g₂ entry; dimensional analysis requires m_e⁴.
+- **Graviton-pole normalisation.** With κ/2 = 1/M_P (HMRV metric g = η + 2h/M_P), the kit's γ⁻γ⁻γ⁺γ⁺ amplitude has modulus exactly s³/|tu| (ratio 1 to 10⁻²⁵ at two angles). This equals HMRV's graviton term in g(s|t,u), so the −1/(M_P²u) coefficient in I_g|low is confirmed.
+- **Not covered.** The Drummond–Hathrell β̂ = −1/(180π) is not yet independently rederived (OPEN).
+
 ## Plan (not yet run)
 
 - **A2:** a frozen `design_gate.json` for the IR-regulated, impact-parameter-smeared mixed hγ positivity functional. It adds the EFT data: RF F non-minimal γγh coupling, F⁴ (a₁, a₂), R²F², and R³ (a₃ enters only quadratically; see H09 and errata 63/65). It also adds an SM positive control: the electron-loop Euler–Heisenberg and Drummond–Hathrell coefficients.

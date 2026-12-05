@@ -9,6 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "src"))
 
 import checks  # noqa: E402
+import eh_map  # noqa: E402
 
 
 def build():
@@ -21,6 +22,7 @@ def build():
             "factorization": checks.factorization_sweep(alphabet="hgf", fermion_only=True),
             "forward_limit_ratio_phased": checks.fermion_forward_sweep(),
         },
+        "a1b_eh_control": eh_map.build(),
     }
 
 
