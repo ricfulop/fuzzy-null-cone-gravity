@@ -1,5 +1,8 @@
 import hashlib
+import json
 import math
+import subprocess
+import sys
 from copy import deepcopy
 from pathlib import Path
 
@@ -96,6 +99,30 @@ def test_json_reader_rejects_ambiguous_or_nonfinite_inputs(raw, tmp_path):
     path.write_text(raw, encoding="utf-8")
     with pytest.raises(ValueError):
         read_json(path)
+
+
+@pytest.mark.parametrize(
+    "range_json,alpha_json,expected",
+    [
+        ("[50,100.0000000000000000001]", "[1,1]", "NO_EXCLUSION_FROM_THIS_RULE"),
+        ("[50,50]", "[0.999999999999999999999,1]", "NO_EXCLUSION_FROM_THIS_RULE"),
+        ("[38.60000000000000000001,50]", "[1,1]", "PUBLISHED_SINGLE_YUKAWA_EXCLUSION"),
+        ("[38.6,50]", "[1,1]", "NO_EXCLUSION_FROM_THIS_RULE"),
+        ("[50,100]", "[1,1]", "PUBLISHED_SINGLE_YUKAWA_EXCLUSION"),
+    ],
+)
+def test_cli_preserves_decimal_box_boundaries(range_json, alpha_json, expected, tmp_path):
+    path = tmp_path / "case.json"
+    path.write_text(
+        f'{{"model":"single_yukawa","range_um":{range_json},"alpha":{alpha_json}}}',
+        encoding="utf-8",
+    )
+    result = subprocess.run(
+        [sys.executable, "-B", str(GATE.parent / "reproduce.py"), "--case", str(path)],
+        capture_output=True,
+        check=True,
+    )
+    assert json.loads(result.stdout) == {"verdict": expected}
 
 
 def test_published_numbers_and_independent_tail_sum():

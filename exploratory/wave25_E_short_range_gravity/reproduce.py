@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import math
+from decimal import Decimal
 from pathlib import Path
 
 
@@ -25,9 +26,10 @@ def _unique_keys(pairs):
     return result
 
 
-def read_json(path):
+def read_json(path, *, parse_float=float):
     return json.loads(
         path.read_text(encoding="utf-8"),
+        parse_float=parse_float,
         parse_constant=_reject_constant,
         object_pairs_hook=_unique_keys,
     )
@@ -39,15 +41,17 @@ def json_bytes(payload):
 
 def interval(row, key):
     bounds = row.get(key)
+    error = f"{key} must contain two ordered, positive, finite numbers"
     if (
         not isinstance(bounds, list)
         or len(bounds) != 2
-        or any(type(value) not in (int, float) for value in bounds)
-        or any(type(value) is float and not math.isfinite(value) for value in bounds)
-        or not 0 < bounds[0] <= bounds[1]
+        or any(type(value) not in (int, float, Decimal) for value in bounds)
     ):
-        raise ValueError(f"{key} must contain two ordered, positive, finite numbers")
-    return bounds
+        raise ValueError(error)
+    lower, upper = (Decimal(str(value)) for value in bounds)
+    if not lower.is_finite() or not upper.is_finite() or not 0 < lower <= upper:
+        raise ValueError(error)
+    return lower, upper
 
 
 def classify(row, inputs):
@@ -73,9 +77,9 @@ def classify(row, inputs):
     if model == "single_yukawa":
         alpha_lower, _ = interval(row, "alpha")
         if (
-            alpha_lower >= inputs["single_yukawa_unit_coupling"]
-            and inputs["lee_single_yukawa_unit_coupling_min_range_um"] < lower
-            and upper <= inputs["single_yukawa_use_upper_um"]
+            alpha_lower >= Decimal(str(inputs["single_yukawa_unit_coupling"]))
+            and Decimal(str(inputs["lee_single_yukawa_unit_coupling_min_range_um"])) < lower
+            and upper <= Decimal(str(inputs["single_yukawa_use_upper_um"]))
         ):
             return "PUBLISHED_SINGLE_YUKAWA_EXCLUSION"
     elif inputs["lee_toroidal_min_range_um"] < lower <= upper < inputs["lee_closest_separation_um"]:
@@ -177,7 +181,10 @@ def main():
     action.add_argument("--case", type=Path, help="classify a JSON case")
     args = parser.parse_args()
     if args.case is not None:
-        verdict = classify(read_json(args.case), read_json(GATE)["inputs"])
+        verdict = classify(
+            read_json(args.case, parse_float=Decimal),
+            read_json(GATE)["inputs"],
+        )
         print(json_bytes({"verdict": verdict}).decode(), end="")
     elif args.write:
         HANDOFF.write_bytes(json_bytes(build_handoff()))
