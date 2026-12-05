@@ -841,6 +841,12 @@ EXPECTED_G2B_CHECKS = {
     "sigmas_match_cov_diagonal",
     "cov_exactly_symmetric",
     "cov_is_twice_inverse_hessian",
+    "chi2_min_is_the_objective_at_map",
+    "gradient_is_the_objective_gradient_at_map",
+    "hessian_is_the_objective_hessian_at_map",
+    "sigma_at_double_step_is_the_objective_double_step_sigma",
+    "starts_chi2_are_the_objective_at_their_endpoints",
+    "map_is_the_least_scoring_endpoint",
     "all",
 }
 
@@ -885,43 +891,54 @@ def _g2b_fit(mapped=G2B_MAP, sds=G2B_SDS, hess=None, starts=None, newton=None, d
 
 
 def test_g2b_judge_applies_the_frozen_rules_at_their_edges():
+    """Each frozen G2b rule at its edge, read from its own key. A synthetic fit has no objective behind it, so every replay key is
+    False on it and the edges are judged through the rule keys (the G2a pattern, board #3375)."""
     d = _design()
     spec = d["calibration_targets"]["G2b"]
     (om_t, om_sd), (h0_t, h0_sd) = spec["targets"]["Omega_m"], spec["targets"]["H0"]
     sds = (om_sd, h0_sd / 100.0, G2B_SDS[2])
-    judge = gate.judge_g2b
     centre = (om_t, h0_t / 100.0, G2B_MAP[2])
-    assert judge(_g2b_fit(centre, sds), d) == "PASS"
+
+    def rules(fit):
+        checks = gate.g2b_checks(fit, d)
+        assert all(checks[key] is False for key in gate.G2B_REPLAY_KEYS)
+        return checks
+
     # map rule: MAP within 0.5 target sigma of Omega_m and of H0 = 100 h
-    assert judge(_g2b_fit((om_t + 0.49 * om_sd, (h0_t - 0.49 * h0_sd) / 100.0, G2B_MAP[2]), sds), d) == "PASS"
-    assert judge(_g2b_fit((om_t + 0.51 * om_sd, h0_t / 100.0, G2B_MAP[2]), sds), d) == "FAIL"
-    assert judge(_g2b_fit((om_t, (h0_t + 0.51 * h0_sd) / 100.0, G2B_MAP[2]), sds), d) == "FAIL"
+    inside = rules(_g2b_fit((om_t + 0.49 * om_sd, (h0_t - 0.49 * h0_sd) / 100.0, G2B_MAP[2]), sds))
+    assert inside["map_omega_m_within_tolerance"] is True and inside["map_h0_within_tolerance"] is True
+    moved = _g2b_fit((om_t + 0.51 * om_sd, h0_t / 100.0, G2B_MAP[2]), sds)
+    assert rules(moved)["map_omega_m_within_tolerance"] is False
+    moved = _g2b_fit((om_t, (h0_t + 0.51 * h0_sd) / 100.0, G2B_MAP[2]), sds)
+    assert rules(moved)["map_h0_within_tolerance"] is False
     # A07 (i): every start converged and within 0.001 fitted sigma of the MAP
     near = _g2b_starts(centre)
     near[0]["x"][2] += 0.0009 * sds[2]
-    assert judge(_g2b_fit(centre, sds, starts=near), d) == "PASS"
+    assert rules(_g2b_fit(centre, sds, starts=near))["starts_converged_and_agree"] is True
     far = _g2b_starts(centre)
     far[0]["x"][2] += 0.0011 * sds[2]
-    assert judge(_g2b_fit(centre, sds, starts=far), d) == "FAIL"
+    assert rules(_g2b_fit(centre, sds, starts=far))["starts_converged_and_agree"] is False
     off = _g2b_starts(centre)
     off[0]["x"][0] += 0.5 * sds[0]
-    assert judge(_g2b_fit(centre, sds, starts=off), d) == "FAIL"
+    assert rules(_g2b_fit(centre, sds, starts=off))["starts_converged_and_agree"] is False
     unconverged = _g2b_starts(centre)
     unconverged[0]["success"] = False
-    assert judge(_g2b_fit(centre, sds, starts=unconverged), d) == "FAIL"
+    assert rules(_g2b_fit(centre, sds, starts=unconverged))["starts_converged_and_agree"] is False
     # A07 (v): every start's chi2 within 1e-6 of the MAP chi2
     chi = _g2b_starts(centre)
     chi[1]["chi2"] = 5e-7
-    assert judge(_g2b_fit(centre, sds, starts=chi), d) == "PASS"
+    assert rules(_g2b_fit(centre, sds, starts=chi))["starts_chi2_agree_with_map"] is True
     chi[1]["chi2"] = 2e-6
-    assert judge(_g2b_fit(centre, sds, starts=chi), d) == "FAIL"
+    assert rules(_g2b_fit(centre, sds, starts=chi))["starts_chi2_agree_with_map"] is False
     # A07 (ii): Newton step below 0.001 fitted sigma in each parameter
-    assert judge(_g2b_fit(centre, sds, newton=(0.0009 * sds[0], 0.0, 0.0)), d) == "PASS"
-    assert judge(_g2b_fit(centre, sds, newton=(0.0011 * sds[0], 0.0, 0.0)), d) == "FAIL"
+    assert rules(_g2b_fit(centre, sds, newton=(0.0009 * sds[0], 0.0, 0.0)))["newton_step_small"] is True
+    assert rules(_g2b_fit(centre, sds, newton=(0.0011 * sds[0], 0.0, 0.0)))["newton_step_small"] is False
     # A07 (iii): sigmas at doubled Hessian steps agree to 1e-4 relative
-    assert judge(_g2b_fit(centre, sds, double=(sds[0] * 1.00009, sds[1], sds[2])), d) == "PASS"
-    assert judge(_g2b_fit(centre, sds, double=(sds[0] * 1.0002, sds[1], sds[2])), d) == "FAIL"
-    assert judge(_g2b_fit(centre, sds, chi2_min=float("nan")), d) == "FAIL"
+    doubled = (sds[0] * 1.00009, sds[1], sds[2])
+    assert rules(_g2b_fit(centre, sds, double=doubled))["sigma_stable_at_double_step"] is True
+    doubled = (sds[0] * 1.0002, sds[1], sds[2])
+    assert rules(_g2b_fit(centre, sds, double=doubled))["sigma_stable_at_double_step"] is False
+    assert rules(_g2b_fit(centre, sds, chi2_min=float("nan")))["chi2_min_is_finite_and_non_negative"] is False
 
 
 def test_an_indefinite_g2b_hessian_is_refused_by_the_positive_definite_rules():
@@ -1076,29 +1093,49 @@ def _g2b_chi2_negative(fit):
 # Each mutation of the stored G2b fit fails exactly the named check(s), and nothing else.
 G2B_MUTATIONS = [
     ("first start moved off the frozen start", _g2b_first_start_moved, {"starts_are_the_frozen_starts"}),
-    ("start list cut to one run", _g2b_starts_cut_to_one, {"starts_are_the_frozen_starts"}),
+    (
+        "start list cut to one run",
+        _g2b_starts_cut_to_one,
+        {"starts_are_the_frozen_starts", "map_is_the_least_scoring_endpoint"},
+    ),
     ("Hessian steps [99, 99, 99]", _setter(("steps",), [99.0, 99.0, 99.0]), {"hessian_steps_are_the_frozen_steps"}),
     (
         "simplex steps [0.02, 0.02, 0.001]",
         _setter(("simplex_steps",), [0.02, 0.02, 0.001]),
         {"simplex_steps_are_the_frozen_steps"},
     ),
-    ("first run chi2 off by 1e-3", _g2b_first_chi2_off, {"starts_chi2_agree_with_map"}),
+    (
+        "first run chi2 off by 1e-3",
+        _g2b_first_chi2_off,
+        {"starts_chi2_agree_with_map", "starts_chi2_are_the_objective_at_their_endpoints"},
+    ),
     (
         "chi2_min -999",
         _g2b_chi2_negative,
-        {"chi2_min_is_finite_and_non_negative", "starts_chi2_agree_with_map"},
+        {
+            "chi2_min_is_finite_and_non_negative",
+            "starts_chi2_agree_with_map",
+            "chi2_min_is_the_objective_at_map",
+        },
     ),
-    ("first run x displaced by half a sigma", _g2b_first_x_displaced, {"starts_converged_and_agree"}),
+    (
+        "first run x displaced by half a sigma",
+        _g2b_first_x_displaced,
+        {"starts_converged_and_agree", "starts_chi2_are_the_objective_at_their_endpoints"},
+    ),
     ("first run reports no success", _g2b_first_no_success, {"starts_converged_and_agree"}),
     ("first run success as integer 1", _g2b_first_success_as_int, {"starts_converged_and_agree"}),
-    ("gradient[0] off by 1e-3", _g2b_gradient_off, {"newton_step_is_minus_hinv_gradient"}),
     (
-        "Newton step 0.01 sigma in Omega_m",
-        _g2b_newton_large,
-        {"newton_step_small", "newton_step_is_minus_hinv_gradient"},
+        "gradient[0] off by 1e-3",
+        _g2b_gradient_off,
+        {"newton_step_is_minus_hinv_gradient", "gradient_is_the_objective_gradient_at_map"},
     ),
-    ("double-step sigma of Omega_m off by 0.1 percent", _g2b_double_step_off, {"sigma_stable_at_double_step"}),
+    ("Newton step 0.01 sigma in Omega_m", _g2b_newton_large, {"newton_step_small", "newton_step_is_minus_hinv_gradient"}),
+    (
+        "double-step sigma of Omega_m off by 0.1 percent",
+        _g2b_double_step_off,
+        {"sigma_stable_at_double_step", "sigma_at_double_step_is_the_objective_double_step_sigma"},
+    ),
     (
         "sigma_omega_m halved alone",
         _g2b_sigma_omega_m_halved,
@@ -1107,7 +1144,11 @@ G2B_MUTATIONS = [
     (
         "Hessian doubled",
         _g2b_hessian_doubled,
-        {"cov_is_twice_inverse_hessian", "newton_step_is_minus_hinv_gradient"},
+        {
+            "cov_is_twice_inverse_hessian",
+            "newton_step_is_minus_hinv_gradient",
+            "hessian_is_the_objective_hessian_at_map",
+        },
     ),
     (
         "Cov off-diagonal moved alone",
@@ -1170,6 +1211,130 @@ def test_a_non_finite_g2b_record_value_fails_closed(path, value):
     fit = _stored_g2b_fit()
     _set_path(fit, path, value)
     assert gate.judge_g2b(fit, _design()) == "FAIL"
+
+
+G2B_ULP_TAMPERS = [
+    ("chi2_min", _ulp_up("chi2_min"), "chi2_min_is_the_objective_at_map"),
+    ("gradient", _ulp_up("gradient", 0), "gradient_is_the_objective_gradient_at_map"),
+    ("hessian", _ulp_up("hessian", 0, 0), "hessian_is_the_objective_hessian_at_map"),
+    (
+        "double-step sigma",
+        _ulp_up("sigma_at_double_step", 0),
+        "sigma_at_double_step_is_the_objective_double_step_sigma",
+    ),
+    ("start chi2", _ulp_up("starts", 0, "chi2"), "starts_chi2_are_the_objective_at_their_endpoints"),
+]
+
+
+@pytest.mark.parametrize("label, mutate, key", G2B_ULP_TAMPERS, ids=[t[0] for t in G2B_ULP_TAMPERS])
+def test_a_one_ulp_change_to_a_replayed_g2b_quantity_is_refused_by_its_replay_key(label, mutate, key):
+    d = _design()
+    fit = _stored_g2b_fit()
+    mutate(fit)
+    checks = gate.g2b_checks(fit, d)
+    assert checks[key] is False, label
+    assert checks["all"] is False
+    assert gate.judge_g2b(fit, d) == "FAIL"
+
+
+def _g2b_objective_for_tests():
+    d = _design()
+    rows, data, cov_inv, _ = gate.bao_replay_inputs(d)
+    return gate.g2b_objective(rows, data, cov_inv, d)
+
+
+def test_the_stored_g2b_record_passes_every_replay_key_and_the_least_scoring_key():
+    checks = gate.g2b_checks(_stored_g2b_fit(), _design())
+    assert all(checks[key] is True for key in gate.G2B_REPLAY_KEYS + ("map_is_the_least_scoring_endpoint",))
+
+
+def test_a_g2b_map_moved_with_its_own_chi2_is_refused_by_the_derivative_and_endpoint_keys():
+    """A chi2 replay alone accepts a MAP moved within tolerance_sigma, when chi2_min is set to the objective there. The gradient,
+    the Hessian and the endpoints still belong to the genuine MAP, so they refuse it (board #4194)."""
+    d = _design()
+    fit = _stored_g2b_fit()
+    fit["omega_m_map"] = fit["omega_m_map"] + 0.4 * fit["sigma_omega_m"]  # 0.4 fitted sigma, inside the 0.5 target sigma
+    moved = np.array([fit["omega_m_map"], fit["h_map"], fit["omega_b_map"]])
+    fit["chi2_min"] = float(_g2b_objective_for_tests()(moved))
+    checks = gate.g2b_checks(fit, d)
+    assert checks["map_omega_m_within_tolerance"] is True
+    assert checks["chi2_min_is_the_objective_at_map"] is True
+    assert checks["gradient_is_the_objective_gradient_at_map"] is False
+    assert checks["hessian_is_the_objective_hessian_at_map"] is False
+    assert checks["map_is_the_least_scoring_endpoint"] is False
+    assert gate.judge_g2b(fit, d) == "FAIL"
+
+
+def test_a_g2b_map_outside_the_nuisance_box_fails_every_replay_key_without_raising():
+    d = _design()
+    fit = _stored_g2b_fit()
+    fit["omega_m_map"] = 0.99  # outside the Omega_m box [0.05, 0.95], where the objective is constant and has no replay
+    checks = gate.g2b_checks(fit, d)
+    assert all(checks[key] is False for key in gate.G2B_REPLAY_KEYS)
+    assert checks["map_inside_nuisance_box"] is False
+    assert gate.judge_g2b(fit, d) == "FAIL"
+
+
+def test_a_g2b_map_moved_onto_a_non_minimum_start_is_refused_by_the_least_scoring_key():
+    """Start 0 of the stored record is not its least-scoring endpoint: start 1 is, by exact replay. Moving the MAP onto start 0
+    fails the least-scoring key (board #4194)."""
+    d = _design()
+    fit = _stored_g2b_fit()
+    fit["omega_m_map"], fit["h_map"], fit["omega_b_map"] = fit["starts"][0]["x"]
+    checks = gate.g2b_checks(fit, d)
+    assert checks["map_is_the_least_scoring_endpoint"] is False
+    assert gate.judge_g2b(fit, d) == "FAIL"
+
+
+def _recomputed_g2b_fit(mapped):
+    """A G2b fit whose every number is recomputed from the frozen objective at mapped, with every Nelder-Mead endpoint placed
+    there. Only the distance of mapped from the genuine optimum is left for the rules to see (board #4194)."""
+    d = _design()
+    pre = d["calibration_targets"]["G2b"]["numerical_preconditions"]
+    rows, data, cov_inv, _ = gate.bao_replay_inputs(d)
+    objective = gate.g2b_objective(rows, data, cov_inv, d)
+    steps = list(pre["hessian_steps"])
+    x = np.array(mapped, dtype=float)
+    chi2 = float(objective(x))
+    hess = gate.central_hessian(objective, x, steps)
+    grad = gate.central_gradient(objective, x, steps)
+    cov = 2.0 * np.linalg.inv(hess)
+    cov = 0.5 * (cov + cov.T)
+    sigma = np.sqrt(np.diag(cov))
+    newton = -np.linalg.solve(hess, grad)
+    hess_double = gate.central_hessian(objective, x, [2.0 * s for s in steps])
+    endpoints = [{"start": list(s), "x": [float(v) for v in x], "chi2": chi2, "success": True} for s in pre["nelder_mead_starts"]]
+    return {
+        "omega_m_map": float(x[0]),
+        "h_map": float(x[1]),
+        "omega_b_map": float(x[2]),
+        "chi2_min": chi2,
+        "sigma_omega_m": float(sigma[0]),
+        "sigma_h": float(sigma[1]),
+        "sigma_omega_b": float(sigma[2]),
+        "cov": cov.tolist(),
+        "hessian": hess.tolist(),
+        "gradient": grad.tolist(),
+        "newton_step": newton.tolist(),
+        "starts": endpoints,
+        "steps": steps,
+        "simplex_steps": list(pre["nelder_mead_simplex_steps"]),
+        "sigma_at_double_step": np.sqrt(np.diag(2.0 * np.linalg.inv(hess_double))).tolist(),
+    }
+
+
+def test_the_all_endpoints_forgery_at_0p3_sigma_is_refused_by_the_newton_rule():
+    """The forgery that moves the MAP, places every endpoint on it and recomputes every derivative from the frozen objective. The
+    replay keys and the least-scoring key all hold, so the Newton rule (0.001 fitted sigma) is what refuses it (board #4194)."""
+    d = _design()
+    stored = _stored_g2b_fit()
+    mapped = (stored["omega_m_map"] + 0.3 * stored["sigma_omega_m"], stored["h_map"], stored["omega_b_map"])
+    fit = _recomputed_g2b_fit(mapped)
+    checks = gate.g2b_checks(fit, d)
+    assert all(checks[key] is True for key in gate.G2B_REPLAY_KEYS + ("map_is_the_least_scoring_endpoint",))
+    assert checks["map_omega_m_within_tolerance"] is True
+    assert checks["newton_step_small"] is False
+    assert gate.judge_g2b(fit, d) == "FAIL"
 
 
 def test_g2c_preconditions_are_frozen_inside_the_prior_box():

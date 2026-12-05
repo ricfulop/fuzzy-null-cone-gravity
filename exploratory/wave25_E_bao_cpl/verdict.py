@@ -725,6 +725,61 @@ def _map_inside_nuisance_box(om, h, omega_b, design):
     return bool(om_lo <= om <= om_hi and h_lo <= h <= h_hi and omega_b > 0.0 and om * h * h - omega_nu > 0.0)
 
 
+G2B_REPLAY_KEYS = (
+    "chi2_min_is_the_objective_at_map",
+    "gradient_is_the_objective_gradient_at_map",
+    "hessian_is_the_objective_hessian_at_map",
+    "sigma_at_double_step_is_the_objective_double_step_sigma",
+    "starts_chi2_are_the_objective_at_their_endpoints",
+)
+
+
+def _g2b_replay(design, mapped, endpoints, steps):
+    """The G2b objective of g2b_objective, replayed at the stored MAP, at the double steps and at each stored endpoint, with the
+    producer's functions (board #4194). Returns None when the MAP is outside the nuisance box, where the objective is the
+    constant G2B_OUTSIDE and has no derivative."""
+    om, h, omega_b = mapped
+    if not _map_inside_nuisance_box(om, h, omega_b, design):
+        return None
+    rows, data, cov_inv, _ = bao_replay_inputs(design)
+    objective = g2b_objective(rows, data, cov_inv, design)
+    x = np.array(mapped, dtype=float)
+    with np.errstate(all="ignore"):
+        return {
+            "chi2": objective(x),
+            "gradient": central_gradient(objective, x, steps),
+            "hessian": central_hessian(objective, x, steps),
+            "hessian_double": central_hessian(objective, x, [2.0 * s for s in steps]),
+            "endpoints": [objective(np.array(point, dtype=float)) for point in endpoints],
+        }
+
+
+def _g2b_replay_checks(replay, stored):
+    """The G2b replay keys. Each stored quantity is compared exactly, as binary64 values, with the same quantity recomputed from
+    the frozen objective. A replay of None, from a MAP outside the nuisance box, gives False for every key. A Hessian that cannot
+    be inverted gives False for its sigma key, and a NaN never compares equal."""
+    if replay is None:
+        return {name: False for name in G2B_REPLAY_KEYS}
+    with np.errstate(all="ignore"):
+        try:
+            sigma_ok = bool(
+                np.array_equal(np.sqrt(np.diag(2.0 * np.linalg.inv(replay["hessian_double"]))), stored["sigma_double"])
+            )
+        except np.linalg.LinAlgError:
+            sigma_ok = False
+        return {
+            "chi2_min_is_the_objective_at_map": bool(replay["chi2"] == stored["chi2"]),
+            "gradient_is_the_objective_gradient_at_map": bool(np.array_equal(replay["gradient"], stored["gradient"])),
+            "hessian_is_the_objective_hessian_at_map": bool(np.array_equal(replay["hessian"], stored["hessian"])),
+            "sigma_at_double_step_is_the_objective_double_step_sigma": sigma_ok,
+            "starts_chi2_are_the_objective_at_their_endpoints": bool(
+                len(stored["start_chi2"]) > 0
+                and len(replay["endpoints"]) == len(stored["start_chi2"])
+                and all(value == c for value, c in zip(replay["endpoints"], stored["start_chi2"]))
+            ),
+        }
+
+
 def g2b_checks(fit, design):
     """Each frozen G2b rule, A07 solver check and record guard as a boolean, from the stored fit numbers only.
 
@@ -733,6 +788,10 @@ def g2b_checks(fit, design):
     The other checks are record guards. They tie the record to the frozen starts and steps, check that the MAP is
     admissible, and check that Cov agrees with its sigmas and with the Hessian. A missing key raises. A bool, or a value
     of the wrong shape, raises as a malformed record. A non-finite number fails every comparison it enters.
+
+    The replay keys (board #4194) recompute chi2_min, the gradient, the Hessian, the double-step sigmas and each start's chi2
+    from g2b_objective at the stored MAP and endpoints, and compare each exactly. The least-scoring key
+    requires the stored MAP to be the least-scoring recorded endpoint. A moved MAP or a changed derivative gives False.
     """
     spec = design["calibration_targets"]["G2b"]
     pre = spec["numerical_preconditions"]
@@ -789,6 +848,22 @@ def g2b_checks(fit, design):
         "cov_exactly_symmetric": _cov_is_exactly_symmetric(cov),
         "cov_is_twice_inverse_hessian": _cov_is_twice_inverse_hessian_n(cov, hess),
     }
+    replay = _g2b_replay(design, mapped, run_x, frozen_steps)
+    checks.update(
+        _g2b_replay_checks(
+            replay,
+            {
+                "chi2": chi2_min,
+                "gradient": np.array(grad),
+                "hessian": np.array(hess),
+                "sigma_double": np.array(sigma_double),
+                "start_chi2": run_chi2,
+            },
+        )
+    )
+    checks["map_is_the_least_scoring_endpoint"] = _map_is_the_least_scoring_endpoint(
+        mapped, run_x, None if replay is None else replay["endpoints"]
+    )
     checks["all"] = all(checks.values())
     return checks
 
@@ -1042,6 +1117,37 @@ def g2a_objective(rows, data, cov_inv, orr, design):
         if not (lo <= om <= hi) or not (p > 0.0):
             return G2C_OUTSIDE
         return bm.chi2(bm.bao_vector(rows, om, p, orr), data, cov_inv)
+
+    return objective
+
+
+G2B_OUTSIDE = 1.0e30  # the G2b objective outside its nuisance box, or where omega_b or Omega_m h^2 - omega_nu is not positive
+
+
+def g2b_objective(rows, data, cov_inv, design):
+    """The G2b objective of calibrate_g2b.py: the 13-point BAO chi2 plus the BBN term, at x = (Omega_m, h, omega_b). The sound
+    horizon is h r_d = h rd_fit(omega_b, Omega_m h^2 - omega_nu, N_eff) at bracket factor 1.00, and Omega_r is taken at the
+    sampled h (A07). It is G2B_OUTSIDE outside the Omega_m and h boxes, for omega_b <= 0, or where Omega_m h^2 - omega_nu <= 0.
+    The producer and the judge both call this function, so the replay evaluates the producer's objective (board #4194)."""
+    bm = _bao_model()
+    nr = design["neutrino_radiation"]
+    rd_fit = design["rd_fit"]
+    prior = design["prior_bbn"]
+    (om_lo, om_hi), (h_lo, h_hi) = design["nuisance"]["omega_m_box"], design["nuisance"]["h_box"]
+    omega_nu = nr["sigma_m_nu_ev"] / nr["omega_nu_per_ev"]
+
+    def objective(x):
+        om, h, omega_b = float(x[0]), float(x[1]), float(x[2])
+        if not (om_lo <= om <= om_hi and h_lo <= h <= h_hi) or not (omega_b > 0.0):
+            return G2B_OUTSIDE
+        omega_bc = om * h * h - omega_nu
+        if not (omega_bc > 0.0):
+            return G2B_OUTSIDE
+        r_d = rd_fit_mpc(omega_b, omega_bc, nr["n_eff"], rd_fit)
+        orr = bm.omega_r(h, nr["omega_gamma_h2"], nr["n_eff"], nr["neutrino_energy_factor"])
+        model = bm.bao_vector(rows, om, h * r_d, orr)
+        pull = (omega_b - prior["omega_b_mean"]) / prior["omega_b_sd"]
+        return bm.chi2(model, data, cov_inv) + pull * pull
 
     return objective
 

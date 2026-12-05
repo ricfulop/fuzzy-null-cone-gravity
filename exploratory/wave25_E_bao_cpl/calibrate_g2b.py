@@ -1,11 +1,11 @@
 """G2b calibration: flat LCDM with the BBN prior, on the DESI DR2 13-point Gaussian (E-BAO gate).
 
-Free parameters are (Omega_m, h, omega_b). The chi2 is the 13-point BAO chi2 with h r_d = h rd_fit(omega_b,
-Omega_m h^2 - omega_nu, N_eff) at r_d bracket factor 1.00, Omega_r = omega_gamma_h2 (1 + 0.2271 N_eff) / h^2 at the
-sampled h (amendment A07), plus the BBN term on omega_b. The MAP is the best of the Nelder-Mead starts frozen in
-design_gate.json. The Hessian of chi2 is taken by central differences, and Cov = 2 H^-1. verdict.g2b_checks grades
-the stored numbers against the frozen G2b rule and the A07 solver checks. Running this file rewrites
-calibration_g2b_status.json.
+Free parameters are (Omega_m, h, omega_b). The objective is verdict.g2b_objective: the 13-point BAO chi2 with
+h r_d = h rd_fit(omega_b, Omega_m h^2 - omega_nu, N_eff) at r_d bracket factor 1.00, Omega_r = omega_gamma_h2 (1 + 0.2271 N_eff)
+/ h^2 at the sampled h (amendment A07), plus the BBN term on omega_b. The MAP is the best of the Nelder-Mead starts frozen in
+design_gate.json. The Hessian of chi2 is taken by central differences, and Cov = 2 H^-1. verdict.g2b_checks grades the stored
+numbers against the frozen G2b rule and the A07 solver checks, and replays the same objective at the stored MAP and endpoints.
+Running this file rewrites calibration_g2b_status.json.
 """
 
 import sys
@@ -25,60 +25,6 @@ import verdict as gate  # noqa: E402
 MEAN_PATH = HERE / "data" / "desi_gaussian_bao_ALL_GCcomb_mean.txt"
 COV_PATH = HERE / "data" / "desi_gaussian_bao_ALL_GCcomb_cov.txt"
 N_PARAMETERS = 3  # (Omega_m, h, omega_b)
-OUTSIDE = 1.0e30  # value returned outside the frozen box, so that such a point is never the MAP
-
-
-def _objective(rows, data, cov_inv, design):
-    """BAO chi2 on the 13 DR2 points plus the BBN term, at (Omega_m, h, omega_b)."""
-    nr = design["neutrino_radiation"]
-    rd_fit = design["rd_fit"]
-    prior = design["prior_bbn"]
-    (om_lo, om_hi), (h_lo, h_hi) = design["nuisance"]["omega_m_box"], design["nuisance"]["h_box"]
-    omega_nu = nr["sigma_m_nu_ev"] / nr["omega_nu_per_ev"]
-
-    def objective(x):
-        om, h, omega_b = float(x[0]), float(x[1]), float(x[2])
-        if not (om_lo <= om <= om_hi and h_lo <= h <= h_hi) or not (omega_b > 0.0):
-            return OUTSIDE
-        omega_bc = om * h * h - omega_nu
-        if not (omega_bc > 0.0):
-            return OUTSIDE
-        r_d = gate.rd_fit_mpc(omega_b, omega_bc, nr["n_eff"], rd_fit)
-        orr = bm.omega_r(h, nr["omega_gamma_h2"], nr["n_eff"], nr["neutrino_energy_factor"])
-        model = bm.bao_vector(rows, om, h * r_d, orr)
-        pull = (omega_b - prior["omega_b_mean"]) / prior["omega_b_sd"]
-        return bm.chi2(model, data, cov_inv) + pull * pull
-
-    return objective
-
-
-def _unit(index, step):
-    vector = np.zeros(N_PARAMETERS)
-    vector[index] = step
-    return vector
-
-
-def _gradient(f, x, steps):
-    grad = np.empty(N_PARAMETERS)
-    for i in range(N_PARAMETERS):
-        e = _unit(i, steps[i])
-        grad[i] = (f(x + e) - f(x - e)) / (2.0 * steps[i])
-    return grad
-
-
-def _hessian(f, x, steps):
-    f0 = f(x)
-    hess = np.empty((N_PARAMETERS, N_PARAMETERS))
-    for i in range(N_PARAMETERS):
-        e = _unit(i, steps[i])
-        hess[i, i] = (f(x + e) - 2.0 * f0 + f(x - e)) / steps[i] ** 2
-    for i in range(N_PARAMETERS):
-        for j in range(i + 1, N_PARAMETERS):
-            ei, ej = _unit(i, steps[i]), _unit(j, steps[j])
-            value = (f(x + ei + ej) - f(x + ei - ej) - f(x - ei + ej) + f(x - ei - ej)) / (4.0 * steps[i] * steps[j])
-            hess[i, j] = value
-            hess[j, i] = value
-    return hess
 
 
 def fit_lcdm_bbn(rows, data, cov_inv, design):
@@ -87,10 +33,11 @@ def fit_lcdm_bbn(rows, data, cov_inv, design):
     starts = [np.array(s, dtype=float) for s in pre["nelder_mead_starts"]]
     simplex_steps = [float(s) for s in pre["nelder_mead_simplex_steps"]]
     steps = [float(s) for s in pre["hessian_steps"]]
-    objective = _objective(rows, data, cov_inv, design)
+    objective = gate.g2b_objective(rows, data, cov_inv, design)
     runs = []
     for x0 in starts:
-        simplex = np.array([x0] + [x0 + _unit(i, simplex_steps[i]) for i in range(N_PARAMETERS)])
+        moves = [gate.unit_step(N_PARAMETERS, i, simplex_steps[i]) for i in range(N_PARAMETERS)]
+        simplex = np.array([x0] + [x0 + move for move in moves])
         res = minimize(
             objective,
             x0,
@@ -107,15 +54,15 @@ def fit_lcdm_bbn(rows, data, cov_inv, design):
         )
     best = min(runs, key=lambda run: run["chi2"])
     x_hat = np.array(best["x"], dtype=float)
-    hess = _hessian(objective, x_hat, steps)
+    hess = gate.central_hessian(objective, x_hat, steps)
     if not np.all(np.linalg.eigvalsh(hess) > 0.0):
         raise RuntimeError("Hessian of chi2 is not positive definite at the MAP")
     cov = 2.0 * np.linalg.inv(hess)
     cov = 0.5 * (cov + cov.T)  # exactly symmetric; equal to 2 H^-1 to rounding
     sigma = np.sqrt(np.diag(cov))
-    grad = _gradient(objective, x_hat, steps)
+    grad = gate.central_gradient(objective, x_hat, steps)
     newton = -np.linalg.solve(hess, grad)
-    hess_double = _hessian(objective, x_hat, [2.0 * s for s in steps])
+    hess_double = gate.central_hessian(objective, x_hat, [2.0 * s for s in steps])
     sigma_double = np.sqrt(np.diag(2.0 * np.linalg.inv(hess_double)))
     return {
         "omega_m_map": float(x_hat[0]),
