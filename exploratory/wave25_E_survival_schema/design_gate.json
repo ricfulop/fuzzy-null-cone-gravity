@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "lane": "Wave 25 E-Schema",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "scope": "Define a versioned RFC-8259 JSON contract that composes Lane E observational corridors into conservative Day-0 survival decisions for Link 3 model candidates.",
+  "out_of_scope": [
+    "Deriving or updating observational limits owned by corridor lanes",
+    "Assigning PASS to an unpopulated or unverified corridor",
+    "Changing Link 3 candidate physics or active Wave 24 work",
+    "Runs, remote compute, GPU use, git push, or pull request"
+  ],
+  "corridor_slots": [
+    "proton_decay",
+    "primordial_r_and_axion_isocurvature",
+    "thermal_axiverse_delta_neff",
+    "bao_and_neutrino_mass",
+    "short_range_gravity"
+  ],
+  "decision_contract": {
+    "excluded": "At least one required, applicable corridor has a validated incompatibility for the candidate.",
+    "survives_day0": "Every required, applicable corridor is populated and validated as compatible; no required corridor is unresolved.",
+    "unresolved": "No validated exclusion exists, but at least one required corridor is absent, unresolved, or not yet validated.",
+    "not_applicable": "A corridor is outside its declared model-class scope and the reason is recorded."
+  },
+  "required_provenance": [
+    "corridor owner and version",
+    "source or artifact identifiers for observational inputs",
+    "model-class and assumption scope",
+    "comparison operator, threshold, and units",
+    "validation status and derivation reference"
+  ],
+  "acceptance": [
+    "JSON Schema document is valid RFC-8259 JSON and uses a published JSON Schema dialect.",
+    "All five corridor slots can be represented without embedding unverified numeric thresholds.",
+    "A complete evidence-backed fixture can reach survives_day0; a validated failed corridor reaches excluded; missing evidence remains unresolved.",
+    "Mutation checks reject missing provenance, invalid status values, unsupported corridor identifiers, and an unjustified aggregate PASS.",
+    "No scientific threshold is inferred or merged across disjoint model classes."
+  ],
+  "verification_command": "pytest -p no:cacheprovider -W error exploratory/wave25_E_survival_schema/test_schema.py",
+  "remote_spend_usd": 0,
+  "runs": 0
+}
