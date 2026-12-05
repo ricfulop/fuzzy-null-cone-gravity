@@ -1,0 +1,307 @@
+{
+  "case_count": 16,
+  "cases": [
+    {
+      "case_id": "P01_valid_M_eq_m_baseline",
+      "expected": [
+        "PASS",
+        "PASS-SM-CONTRACT"
+      ],
+      "got": [
+        "PASS",
+        "PASS-SM-CONTRACT"
+      ],
+      "matched": true,
+      "reason": "all cross-channel guards satisfied (M_eq_m, reduced_MP, lorentzian_standard, b_crit~6.538e+24)"
+    },
+    {
+      "case_id": "P02_valid_M_eq_2m_secondary",
+      "expected": [
+        "PASS",
+        "PASS-SM-CONTRACT"
+      ],
+      "got": [
+        "PASS",
+        "PASS-SM-CONTRACT"
+      ],
+      "matched": true,
+      "reason": "all cross-channel guards satisfied (M_eq_2m, reduced_MP, lorentzian_standard, b_crit~1.038e+25)"
+    },
+    {
+      "case_id": "P03_valid_bds08_opposite_sign",
+      "expected": [
+        "PASS",
+        "PASS-SM-CONTRACT"
+      ],
+      "got": [
+        "PASS",
+        "PASS-SM-CONTRACT"
+      ],
+      "matched": true,
+      "reason": "all cross-channel guards satisfied (M_eq_m, reduced_MP, bds08_opposite, b_crit~6.538e+24)"
+    },
+    {
+      "case_id": "P04_valid_hmrv_factor2_sensitivity",
+      "expected": [
+        "PASS",
+        "PASS-SENSITIVITY"
+      ],
+      "got": [
+        "PASS",
+        "PASS-SENSITIVITY"
+      ],
+      "matched": true,
+      "reason": "all cross-channel guards satisfied (M_eq_2m, reduced_MP, lorentzian_standard, b_crit~1.038e+25)"
+    },
+    {
+      "case_id": "A01_missing_w_boson",
+      "expected": [
+        "HOLD",
+        "MISSING-W-SECTOR"
+      ],
+      "got": [
+        "HOLD",
+        "MISSING-W-SECTOR"
+      ],
+      "matched": true,
+      "reason": "W+- boson sector absent from SM light spectrum"
+    },
+    {
+      "case_id": "A02_w_boson_missing_dh_beta",
+      "expected": [
+        "HOLD",
+        "MISSING-W-SECTOR"
+      ],
+      "got": [
+        "HOLD",
+        "MISSING-W-SECTOR"
+      ],
+      "matched": true,
+      "reason": "w_boson DH beta (C*FF) is absent/OPEN"
+    },
+    {
+      "case_id": "A03_factor16_unit_clash",
+      "expected": [
+        "REJECT",
+        "UNIT-CLASH"
+      ],
+      "got": [
+        "REJECT",
+        "UNIT-CLASH"
+      ],
+      "matched": true,
+      "reason": "dirac_spinor EH (g2=176/45, f2=-1/15) clashes with M_eq_m expected (11/45, -1/15)"
+    },
+    {
+      "case_id": "A04_factor2_beta_primary_clash",
+      "expected": [
+        "REJECT",
+        "BETA-FACTOR2"
+      ],
+      "got": [
+        "REJECT",
+        "BETA-FACTOR2"
+      ],
+      "matched": true,
+      "reason": "dirac_spinor beta=-1/720 is HMRV's 1/2-size value; true M_eq_m baseline is -1/360"
+    },
+    {
+      "case_id": "A05_bds08_lorentzian_sign_clash",
+      "expected": [
+        "REJECT",
+        "BETA-MISMATCH"
+      ],
+      "got": [
+        "REJECT",
+        "BETA-MISMATCH"
+      ],
+      "matched": true,
+      "reason": "dirac_spinor beta=1/360 disagrees with canonical M_eq_m value -1/360"
+    },
+    {
+      "case_id": "A06_planck_8pi_unconverted",
+      "expected": [
+        "REJECT",
+        "PLANCK-NORM"
+      ],
+      "got": [
+        "REJECT",
+        "PLANCK-NORM"
+      ],
+      "matched": true,
+      "reason": "nonreduced_MPl submission must declare planck_conversion_8pi_applied=true (M_Pl^2 = 8*pi*M_P^2)"
+    },
+    {
+      "case_id": "A07_mir_unconditional_all_b_claim",
+      "expected": [
+        "REJECT",
+        "MIR-UNCONDITIONAL-CLAIM"
+      ],
+      "got": [
+        "REJECT",
+        "MIR-UNCONDITIONAL-CLAIM"
+      ],
+      "matched": true,
+      "reason": "finite m_IR/M=703/250000000000000000000000000000000000000000 cannot claim unconditional all-b positivity; sign flips past b_crit~6.538e+24"
+    },
+    {
+      "case_id": "A08_bmax_exceeds_bcrit_1_over_eps",
+      "expected": [
+        "REJECT",
+        "BMAX-EXCEEDS-BCRIT"
+      ],
+      "got": [
+        "REJECT",
+        "BMAX-EXCEEDS-BCRIT"
+      ],
+      "matched": true,
+      "reason": "b_max=3.550e+38 >= b_crit=6.538e+24 without disclosed O(eps^2) tail budget"
+    },
+    {
+      "case_id": "A09_mir_undisclosed_cutoff",
+      "expected": [
+        "HOLD",
+        "MIR-BCRIT-UNDISCLOSED"
+      ],
+      "got": [
+        "HOLD",
+        "MIR-BCRIT-UNDISCLOSED"
+      ],
+      "matched": true,
+      "reason": "must declare either b_max < b_crit or explicit eikonal_tail_budget_disclosed=true"
+    },
+    {
+      "case_id": "A10_reversed_sm_box_interval",
+      "expected": [
+        "INVALID",
+        "REVERSED-INTERVAL"
+      ],
+      "got": [
+        "INVALID",
+        "REVERSED-INTERVAL"
+      ],
+      "matched": true,
+      "reason": "reversed interval [10, 5]"
+    },
+    {
+      "case_id": "A11_float_rational_rejected",
+      "expected": [
+        "INVALID",
+        "EXCEPTION-CAUGHT"
+      ],
+      "got": [
+        "INVALID",
+        "EXCEPTION-CAUGHT"
+      ],
+      "matched": true,
+      "reason": "ValueError: dirac_spinor.g2 must be exact rational str or int, got float"
+    },
+    {
+      "case_id": "A12_nondict_record_no_crash",
+      "expected": [
+        "INVALID",
+        "MALFORMED-RECORD"
+      ],
+      "got": [
+        "INVALID",
+        "MALFORMED-RECORD"
+      ],
+      "matched": true,
+      "reason": "submission must be a JSON object"
+    }
+  ],
+  "crashed_count": 0,
+  "guards": {
+    "beta_factor2_guard": true,
+    "erratum60_7slot_registry": true,
+    "graviton_pole_norm": true,
+    "m_ir_negativity_disclosed": true,
+    "unit_match_M_2m": true,
+    "w_boson_present": true
+  },
+  "mismatched_count": 0,
+  "missing_w_returns_hold": true,
+  "production_erratum60_registry": {
+    "approved_count": 0,
+    "approved_roles": [],
+    "link1_global_verdict": "LINK1-CONDITIONAL",
+    "missing_or_unapproved_roles": [
+      "sm_light_spectrum",
+      "four_graviton_boxes",
+      "graviton_photon_boxes",
+      "graviton_fermion_boxes",
+      "common_certificate",
+      "l1d_matching_enclosure",
+      "sm_positive_control"
+    ],
+    "required_count": 7
+  },
+  "production_link1_conditional": true,
+  "schema": "wave25-a4b-m4/v1",
+  "synthetic_approved_registry_reachability": {
+    "approved_count": 7,
+    "approved_roles": [
+      "sm_light_spectrum",
+      "four_graviton_boxes",
+      "graviton_photon_boxes",
+      "graviton_fermion_boxes",
+      "common_certificate",
+      "l1d_matching_enclosure",
+      "sm_positive_control"
+    ],
+    "link1_global_verdict": "LINK1-PASS",
+    "missing_or_unapproved_roles": [],
+    "required_count": 7
+  },
+  "unit_clash_returns_reject": true,
+  "upstream_provenance_verified": {
+    "photon_eh_map": {
+      "matches_frozen_pin": true,
+      "observed_sha256": "a7d5ffae8b846b0c6fee0cf75117bcac6407d98f27c5b5f102cc6e37ca5eb31a",
+      "pinned_sha256": "a7d5ffae8b846b0c6fee0cf75117bcac6407d98f27c5b5f102cc6e37ca5eb31a",
+      "status": "MATCH_FROZEN_PIN"
+    },
+    "photon_treekit_checks": {
+      "matches_frozen_pin": false,
+      "observed_sha256": "aa1d9676340396e9d33c39054a85088eeccdb7859a2460780be7a07a81400d13",
+      "pinned_sha256": "cdcc0decc514f406431e6903cf216c2b7b475e5cf27f31b67d05353cb28d9e6d",
+      "status": "LIVE_PEER_UPDATED_POST_FREEZE"
+    },
+    "quasar_a4a_gate": {
+      "matches_frozen_pin": true,
+      "observed_sha256": "915ee703306e41a6b1da17ba573cab9cfbe471a76e06d8c1e55f9a9095fe2046",
+      "pinned_sha256": "915ee703306e41a6b1da17ba573cab9cfbe471a76e06d8c1e55f9a9095fe2046",
+      "status": "MATCH_FROZEN_PIN"
+    },
+    "swift_cipher_p3_p5": {
+      "matches_frozen_pin": false,
+      "observed_sha256": "bcefdfb7e50aa5e32128248f3c762705cd777eb95bf52f1732248178de137bcb",
+      "pinned_sha256": "4addd451fd87d97cb66fd65df7a8d84a5d0c04519dc4b69b136fbb552fa139ac",
+      "status": "LIVE_PEER_UPDATED_POST_FREEZE"
+    },
+    "swift_quasar_controls": {
+      "matches_frozen_pin": true,
+      "observed_sha256": "8bc37add48082845282df38b93701b3164cd65e8469e378b7bb1368dc7907bce",
+      "pinned_sha256": "8bc37add48082845282df38b93701b3164cd65e8469e378b7bb1368dc7907bce",
+      "status": "MATCH_FROZEN_PIN"
+    },
+    "swift_quasar_sm_spectrum": {
+      "matches_frozen_pin": true,
+      "observed_sha256": "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08",
+      "pinned_sha256": "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08",
+      "status": "MATCH_FROZEN_PIN"
+    },
+    "track24m_c5_v22": {
+      "matches_frozen_pin": true,
+      "observed_sha256": "492841ea35d9a95feb6f52bc3b882a720e3e1898c5d2385f83fe0d6d33715943",
+      "pinned_sha256": "492841ea35d9a95feb6f52bc3b882a720e3e1898c5d2385f83fe0d6d33715943",
+      "status": "MATCH_FROZEN_PIN"
+    },
+    "track24m_link1_contract": {
+      "matches_frozen_pin": true,
+      "observed_sha256": "f64ad9bfa3fcda5a683ec3b10e91b2d65e8c2fcb65aad85ce180d9adb1ca0afd",
+      "pinned_sha256": "f64ad9bfa3fcda5a683ec3b10e91b2d65e8c2fcb65aad85ce180d9adb1ca0afd",
+      "status": "MATCH_FROZEN_PIN"
+    }
+  }
+}
