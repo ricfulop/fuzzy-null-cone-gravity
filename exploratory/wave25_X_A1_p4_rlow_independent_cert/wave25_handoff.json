@@ -1,0 +1,60 @@
+{
+  "audit_gate_sha256": "c74629aaa82ab97be79c55cbb1e4d9a9b320c9ed56815e1670e059277af4cd46",
+  "audit_id": "X25-A-P4-RLOW",
+  "audit_summary_sha256": "3e8dda4bae28f671a369fd2331881d23fa4cb4c81dc5f1f7bbf6e7f929b1fb31",
+  "auditor": "argon",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "core_link": "Link 1",
+  "counts": {
+    "critical": 0,
+    "major": 0,
+    "minor": 2,
+    "open": 2,
+    "verified_pass": 8
+  },
+  "findings": [
+    {
+      "id": "P4R01",
+      "reference_decision": "D9",
+      "severity": "MINOR",
+      "summary": "design_gate.json output_schema mentions min_bernstein_coeff while p4_results.json records omit it and carry depth and pieces instead; verdict soundness is unaffected and independently confirmed across all 1,500 ladder + 300 C1 records.",
+      "verified": true
+    },
+    {
+      "id": "P4R02",
+      "reference_decision": "D10",
+      "severity": "MINOR",
+      "summary": "p4_core.py Q2_bounds appends +psi at index D+1 instead of K+1; exact for all P4 l <= 200 (safe through l <= 202), but for l = 204 at x = 1/2 it underestimates the required upper-bound remainder x^{K+1} Psi_K by exactly 4.0x (formalized in Lean thm08).",
+      "verified": true
+    }
+  ],
+  "key_metrics": {
+    "C1_27p9_certified": 300,
+    "C5_513_1024_exact_den": 1024,
+    "C5_513_1024_exact_num": -1,
+    "all_7_negative_witnesses_verified": true,
+    "cipher_Q1_primitive_hash_matches": 505,
+    "cipher_Q2_verdict_matches": 995,
+    "d10_l204_underestimation_factor": 4.0,
+    "ladder_certified_non_bernstein": 1500,
+    "ladder_verdict_matches_p4": 1500,
+    "lean_mutations_killed": 5,
+    "lean_theorem_count": 14,
+    "repair_28p0034_certified": 300,
+    "sturm_exact_zz_C4_roots": 2,
+    "sturm_exact_zz_Q1_certified_l_le_24": 78,
+    "total_positive_polynomials_certified": 2100
+  },
+  "schema_version": 1,
+  "scope": {
+    "c1_28p0033_tail_remains_refuted": true,
+    "finite_window_only_l_le_200": true,
+    "link1_pass_claimed": false,
+    "remote_spend_usd": 0,
+    "tracked_runs_launched": 0
+  },
+  "target_cipher_dump_commit": "f15297ac73277c0763fa30f4f211f1f11d8d8f29",
+  "target_p4_commit": "c946c583dfdddff04cf70aef9ab31a5e3fd05150",
+  "verdict": "CONFIRMED-WITH-MINOR-NOTES"
+}
