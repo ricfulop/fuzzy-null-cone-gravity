@@ -31,7 +31,7 @@ def test_graviton_pole_record():
 
 def test_graviton_pole_record_dps40():
     """D73 trend: dps 40, r = 1e-4. |c - 1| fell from 2.0e-19 (dps 30, r = 1e-5) to below the 25-digit display, so the
-    D64 miss was working precision, not an r^4 circle systematic (which would sit near 1e-16 at r = 1e-4)."""
+    D64 miss was working precision, not an r^4 circle systematic (which would grow from 2.0e-19 to about 2e-15 at r = 1e-4)."""
     import hashlib
     name = "a3b_g0b_beta_graviton_pole_dps40.json"
     with open(os.path.join(HERE, "results", name), "rb") as f:

@@ -54,7 +54,7 @@ def cuts(L, Lt, lP, ltP):
 def grade(r0, lin, quad, c2, c_mm, c_pp, tol=mp.mpf(10) ** -20, tol_c=mp.mpf(10) ** -18):
     """Photon-pole pass flags: beta^0 match, no beta-linear part, Im c2 = 0 and |c2| = 1 (modulus guard, sign-neutral);
     c2 = c_mm c_pp graded at the graviton record's precision; rows equal (parity) and rows conjugate (reality) are
-    separate flags, and only all four together support "c = +1, parity-even". All four are sign-blind: (c_mm, c_pp, c2) =
+    separate flags, and all four together support only "c = +-1, parity-even". All four are sign-blind: (c_mm, c_pp, c2) =
     (-1, -1, +1) passes too, so the sign c = +1 comes only from the signed, pinned graviton rows (@pumice #3357)."""
     return {"pass_1e-20": bool(abs(r0 - 1) < tol and abs(lin) < tol * abs(quad) and abs(mp.im(c2)) < tol
                                and abs(abs(c2) - 1) < tol),
