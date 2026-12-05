@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 import json
 import math
+import sys
 import types
 from pathlib import Path
 
@@ -18,7 +19,7 @@ from reproduce import (
     finite_difference_response,
     omega_axion,
     omega_dm,
-    solve_theta,
+    solve_angle,
     verify_handoff,
 )
 from verdict import classify_point
@@ -112,20 +113,37 @@ def test_abundance_solutions_reproduce_frozen_dark_matter_target():
     gate = load_frozen_gate()
     target = omega_dm(gate)
     for f_a in (1e10, 1e12, 1e17):
-        theta, residual, fd_error = solve_theta(f_a, gate)
+        solution = solve_angle(f_a, gate)
+        theta = solution.theta
         assert 0.0 < theta < math.pi
-        assert residual <= 1e-10
-        assert fd_error <= 1e-6
-        assert omega_axion(theta, f_a, gate) == pytest.approx(target, rel=1e-10)
+        assert solution.residual <= 1e-10
+        assert solution.fd_error <= 1e-6
+        assert omega_axion(theta, f_a, gate, delta=solution.delta) == pytest.approx(target, rel=1e-10)
 
 
 def test_response_matches_independent_centered_difference():
     gate = load_frozen_gate()
     for f_a in (1e10, 1e12, 1e17):
-        theta, _, _ = solve_theta(f_a, gate)
-        analytic = abundance_response(theta, gate)
-        numeric = finite_difference_response(theta, f_a, gate)
+        solution = solve_angle(f_a, gate)
+        analytic = abundance_response(solution.theta, gate, delta=solution.delta)
+        numeric = finite_difference_response(
+            solution.theta, f_a, gate, delta=solution.delta
+        )
         assert analytic == pytest.approx(numeric, rel=1e-6)
+
+
+def test_hilltop_solver_carries_delta_at_full_float_precision():
+    gate = load_frozen_gate()
+    solution = solve_angle(1e10, gate)
+    expected_delta = 4.5934083655263923551336528552426935e-6
+    expected_response = 18482.5344211039514754388838214348
+    assert solution.delta == pytest.approx(expected_delta, rel=2e-15)
+    response = abundance_response(solution.theta, gate, delta=solution.delta)
+    assert response == pytest.approx(expected_response, rel=2e-13)
+    rounded_delta = math.pi - solution.theta
+    rounded_response = abundance_response(solution.theta, gate, delta=rounded_delta)
+    assert abs(rounded_response - response) / response > 1e-11
+    assert solution.residual < 1e-14
 
 
 def test_fixed_configuration_matches_committed_mac_reference():
@@ -210,7 +228,11 @@ def test_handoff_replay_detects_each_leaf_tamper():
 def _load_mutant_module(name: str, source: str, path: Path):
     module = types.ModuleType(name)
     module.__file__ = str(path)
-    exec(compile(source, str(path), "exec"), module.__dict__)
+    sys.modules[name] = module
+    try:
+        exec(compile(source, str(path), "exec"), module.__dict__)
+    finally:
+        sys.modules.pop(name, None)
     return module
 
 
@@ -255,12 +277,16 @@ def test_threshold_and_pq_boundary_mutants_are_killed():
 
     reproduce_path = ROOT / "reproduce.py"
     reproduce_source = reproduce_path.read_text(encoding="utf-8")
-    response_mutation = reproduce_source.replace("(7.0 / 3.0)", "(2.0 / 3.0)", 1)
+    response_mutation = reproduce_source.replace("(2.0 * exponent)", "(1.0 * exponent)", 1)
     assert response_mutation != reproduce_source
     response_module = _load_mutant_module("response_mutant", response_mutation, reproduce_path)
-    theta, _, _ = solve_theta(1e10, gate)
-    mutated = response_module.abundance_response(theta, gate)
-    numeric = finite_difference_response(theta, 1e10, gate)
+    solution = solve_angle(1e10, gate)
+    mutated = response_module.abundance_response(
+        solution.theta, gate, delta=solution.delta
+    )
+    numeric = finite_difference_response(
+        solution.theta, 1e10, gate, delta=solution.delta
+    )
     assert abs(mutated - numeric) / abs(numeric) > 1e-2
 
 

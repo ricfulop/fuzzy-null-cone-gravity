@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from dataclasses import dataclass
 import json
 import math
 import re
@@ -32,65 +33,120 @@ def omega_dm(gate: dict[str, Any]) -> float:
     return fixed["omega_c_h2"] / (fixed["h"] ** 2)
 
 
-def anharmonic_log(theta: float) -> float:
+@dataclass(frozen=True)
+class AngleSolution:
+    theta: float
+    delta: float
+    residual: float
+    fd_error: float
+
+
+def anharmonic_log(theta: float, *, delta: float | None = None) -> float:
     if not 0.0 < theta < PI:
         raise ValueError("theta must lie strictly between zero and pi")
+    delta = PI - theta if delta is None else delta
+    if not 0.0 < delta < PI:
+        raise ValueError("delta must lie strictly between zero and pi")
     x = (theta / PI) ** 2
-    if not 0.0 < x < 1.0:
-        raise ValueError("theta is outside the numerically resolved fit domain")
-    return 1.0 - math.log1p(-x)
+    if x <= 0.5:
+        log_complement = math.log1p(-x)
+    else:
+        complement = (delta / PI) * ((PI + theta) / PI)
+        if not 0.0 < complement < 1.0:
+            raise ValueError("theta is outside the numerically resolved fit domain")
+        log_complement = math.log(complement)
+    return 1.0 - log_complement
 
 
-def abundance_factor(theta: float, gate: dict[str, Any]) -> float:
+def abundance_factor(
+    theta: float, gate: dict[str, Any], *, delta: float | None = None
+) -> float:
     exponent = gate["fixed_inputs"]["anharmonic_exponent"]
-    return theta * theta * (anharmonic_log(theta) ** exponent)
+    return theta * theta * (anharmonic_log(theta, delta=delta) ** exponent)
 
 
-def omega_axion(theta: float, f_a_gev: float, gate: dict[str, Any]) -> float:
+def omega_axion(
+    theta: float,
+    f_a_gev: float,
+    gate: dict[str, Any],
+    *,
+    delta: float | None = None,
+) -> float:
     fixed = gate["fixed_inputs"]
     scale = f_a_gev / fixed["axion_abundance_fa_reference_GeV"]
-    return fixed["axion_abundance_prefactor"] * abundance_factor(theta, gate) * (scale ** fixed["anharmonic_exponent"])
+    return (
+        fixed["axion_abundance_prefactor"]
+        * abundance_factor(theta, gate, delta=delta)
+        * (scale ** fixed["anharmonic_exponent"])
+    )
 
 
-def abundance_response(theta: float, gate: dict[str, Any]) -> float:
-    log_term = anharmonic_log(theta)
-    return 2.0 / theta + (7.0 / 3.0) * theta / ((PI * PI - theta * theta) * log_term)
+def abundance_response(
+    theta: float, gate: dict[str, Any], *, delta: float | None = None
+) -> float:
+    delta = PI - theta if delta is None else delta
+    log_term = anharmonic_log(theta, delta=delta)
+    exponent = gate["fixed_inputs"]["anharmonic_exponent"]
+    return 2.0 / theta + (2.0 * exponent) * theta / (delta * (PI + theta) * log_term)
 
 
-def finite_difference_response(theta: float, f_a_gev: float, gate: dict[str, Any]) -> float:
-    distance = min(theta, PI - theta)
+def finite_difference_response(
+    theta: float,
+    f_a_gev: float,
+    gate: dict[str, Any],
+    *,
+    delta: float | None = None,
+) -> float:
+    delta = PI - theta if delta is None else delta
+    distance = min(theta, delta)
     step = min(1e-5, theta * 1e-4, distance * 1e-3)
     if step <= 0 or step >= distance:
         raise ValueError("finite-difference step is outside the open angle domain")
-    upper = math.log(omega_axion(theta + step, f_a_gev, gate))
-    lower = math.log(omega_axion(theta - step, f_a_gev, gate))
+    upper = math.log(
+        omega_axion(theta + step, f_a_gev, gate, delta=delta - step)
+    )
+    lower = math.log(
+        omega_axion(theta - step, f_a_gev, gate, delta=delta + step)
+    )
     return (upper - lower) / (2.0 * step)
 
 
-def solve_theta(f_a_gev: float, gate: dict[str, Any]) -> tuple[float, float, float]:
+def solve_angle(f_a_gev: float, gate: dict[str, Any]) -> AngleSolution:
     if not math.isfinite(f_a_gev) or f_a_gev <= 0:
         raise ValueError("f_a must be finite and positive")
     target = omega_dm(gate)
-    lo = 0.0
-    hi = PI - 1e-12
-    if omega_axion(hi, f_a_gev, gate) < target:
+    delta_lo = 1e-12
+    delta_hi = PI - 1e-12
+    if omega_axion(PI - delta_lo, f_a_gev, gate, delta=delta_lo) < target:
         raise ValueError("the frozen root bracket does not reach the target abundance")
     for _ in range(200):
-        mid = 0.5 * (lo + hi)
-        if omega_axion(mid, f_a_gev, gate) < target:
-            lo = mid
-        else:
-            hi = mid
-        if hi - lo <= 1e-14:
+        mid = delta_lo + 0.5 * (delta_hi - delta_lo)
+        if mid <= delta_lo or mid >= delta_hi:
             break
-    theta = 0.5 * (lo + hi)
-    residual = abs(omega_axion(theta, f_a_gev, gate) - target) / target
-    response = abundance_response(theta, gate)
-    fd_response = finite_difference_response(theta, f_a_gev, gate)
+        if omega_axion(PI - mid, f_a_gev, gate, delta=mid) < target:
+            delta_hi = mid
+        else:
+            delta_lo = mid
+    candidates = (delta_lo, delta_hi, delta_lo + 0.5 * (delta_hi - delta_lo))
+    delta = min(
+        candidates,
+        key=lambda value: abs(
+            omega_axion(PI - value, f_a_gev, gate, delta=value) - target
+        ),
+    )
+    theta = PI - delta
+    residual = abs(omega_axion(theta, f_a_gev, gate, delta=delta) - target) / target
+    response = abundance_response(theta, gate, delta=delta)
+    fd_response = finite_difference_response(theta, f_a_gev, gate, delta=delta)
     fd_error = abs(response - fd_response) / max(abs(response), abs(fd_response))
     if residual > 1e-10 or fd_error > 1e-6:
         raise ArithmeticError(f"abundance/response control failed at f_a={f_a_gev:.12g} GeV")
-    return theta, residual, fd_error
+    return AngleSolution(theta, delta, residual, fd_error)
+
+
+def solve_theta(f_a_gev: float, gate: dict[str, Any]) -> tuple[float, float, float]:
+    solution = solve_angle(f_a_gev, gate)
+    return solution.theta, solution.residual, solution.fd_error
 
 
 def log_grid(lo: float, hi: float, count: int) -> list[float]:
@@ -112,8 +168,9 @@ def check_fixed_configuration(gate: dict[str, Any]) -> dict[str, float]:
     reference = parse_strict_json((ROOT / "portability_reference.json").read_bytes())
     f_a = reference["configuration"]["f_a_GeV"]
     ratio = reference["configuration"]["fI_over_fa"]
-    theta, abundance_residual, fd_error = solve_theta(f_a, gate)
-    response = abundance_response(theta, gate)
+    solution = solve_angle(f_a, gate)
+    theta = solution.theta
+    response = abundance_response(theta, gate, delta=solution.delta)
     f_i = ratio * f_a
     sqrt_ai = math.sqrt(
         gate["fixed_inputs"]["A_s"]
@@ -129,8 +186,8 @@ def check_fixed_configuration(gate: dict[str, Any]) -> dict[str, float]:
         "H_iso_GeV": h_iso,
         "H_PQ_ceiling_GeV": 2.0 * PI * f_i,
         "r_iso_ceiling": r_iso,
-        "abundance_relative_residual": abundance_residual,
-        "response_fd_relative_error": fd_error,
+        "abundance_relative_residual": solution.residual,
+        "response_fd_relative_error": solution.fd_error,
     }
     tolerances = reference["tolerances"]
     for name, expected in reference["expected"].items():
@@ -256,9 +313,9 @@ def build_rows(
         fa_values = log_grid(domain["min"], domain["max"], domain["count"])
     fa_values = list(fa_values)
     ratios = list(scan["fI_over_fa"] if ratios is None else ratios)
-    solved: dict[float, tuple[float, float, float]] = {}
+    solved: dict[float, AngleSolution] = {}
     for index, f_a in enumerate(fa_values, 1):
-        solved[f_a] = solve_theta(f_a, gate)
+        solved[f_a] = solve_angle(f_a, gate)
         print(f"STAGE phase=solve_abundance step={index} of={len(fa_values)}", flush=True)
 
     sqrt_ai = math.sqrt(
@@ -270,8 +327,11 @@ def build_rows(
     total = len(fa_values) * len(ratios)
     step = 0
     for f_a in fa_values:
-        theta, residual, fd_error = solved[f_a]
-        response = abundance_response(theta, gate)
+        solution = solved[f_a]
+        theta = solution.theta
+        residual = solution.residual
+        fd_error = solution.fd_error
+        response = abundance_response(theta, gate, delta=solution.delta)
         for ratio in ratios:
             step += 1
             f_i = ratio * f_a
