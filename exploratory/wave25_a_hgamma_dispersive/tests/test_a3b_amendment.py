@@ -79,3 +79,29 @@ def test_amendment_02_pins_gate_amendment_01_and_v2():
     assert v2 in a["B1_beta_input"]["amended_value"]
     frozen = _strict(os.path.join(HERE, "a3b", "design_gate.json"))
     assert _sha("results/beta_g2_handoff.json") in frozen["inputs_frozen"]["beta_value"]
+
+
+def test_amendment_03_pins_and_sixth_channel():
+    a = _strict(os.path.join(HERE, "a3b", "design_gate_amendment_03.json"))
+    assert a["amends"]["sha256"] == _sha("a3b/design_gate.json")
+    assert a["amends"]["verdict_py_sha256"] == _sha("a3b/verdict.py")
+    assert a["amends"]["after_amendment_01_sha256"] == _sha("a3b/design_gate_amendment_01.json")
+    chans = _strict(AMD)["A1_G1_helicity_indices"]["channels"] + [a["C1_sixth_channel"]["added"]]
+    st = _strict(AMD)["A1_G1_helicity_indices"]["states"]
+    pairs = {frozenset((st[c["in"]], st[c["out"]])) for c in chans}
+    # parity (lambda -> -lambda) orbits of unordered pairs from {-3,-1,1,3}, diagonal included: 6 classes
+    orbits = {frozenset({p, frozenset(-x for x in p)}) for p in
+              {frozenset((x, y)) for x in (-3, -1, 1, 3) for y in (-3, -1, 1, 3)}}
+    covered = {o for o in orbits if any(p in o for p in pairs)}
+    assert len(orbits) == 6 and covered == orbits
+
+
+def test_guarded_verdict_scope():
+    sys.path.insert(0, os.path.join(HERE, "a3b"))
+    import verdict_guarded as VG
+    assert VG.verdict("PASS", "PASS", "PASS", "PASS") == "A3B-PASS"
+    assert VG.verdict("PASS", "PASS", "KERNEL_MISMATCH", "HOLD") == "A3B-KERNEL-MISMATCH"
+    for bad in (("PASS", "PASS", "PASS", "KERNEL_MISMATCH"), ("KERNEL_MISMATCH", "PASS", "PASS", "PASS"),
+                ("PASS", "HOLD", "PASS", "PASS"), ("PASS", "PASS", "HOLD", "PASS")):
+        with pytest.raises(ValueError):
+            VG.verdict(*bad)

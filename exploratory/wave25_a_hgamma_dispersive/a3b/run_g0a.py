@@ -33,11 +33,17 @@ def build():
         "mutation_no_contact_max_rel_err": _with("INCLUDE_CONTACT", False),
         "mutation_no_hhh_max_rel_err": _with("INCLUDE_HHH", False),
     }
-    ok = (sw["n_points"] >= 32 and sw["max_rel_err_modulus"] < 1e-12 and out["gauge_xi_3p7_max_rel_err"] < 1e-12
-          and out["eh_sign_flip_max_rel_err"] < 1e-12 and out["mutation_no_contact_max_rel_err"] > 1e-3
-          and out["mutation_no_hhh_max_rel_err"] > 1e-3)
-    out["G0a_grade"] = "PASS" if ok else "FAIL"
+    out["G0a_grade"] = grade_from(out)
     return out
+
+
+def grade_from(out):
+    """G0a grade recomputed from the measured fields (used by the writer and by the tamper tests)."""
+    sw = out["sweep"]
+    ok = (sw["n_points"] >= 32 and sw["n_nonzero"] > 0 and sw["max_rel_err_modulus"] < 1e-12
+          and out["gauge_xi_3p7_max_rel_err"] < 1e-12 and out["eh_sign_flip_max_rel_err"] < 1e-12
+          and out["mutation_no_contact_max_rel_err"] > 1e-3 and out["mutation_no_hhh_max_rel_err"] > 1e-3)
+    return "PASS" if ok else "FAIL"
 
 
 if __name__ == "__main__":

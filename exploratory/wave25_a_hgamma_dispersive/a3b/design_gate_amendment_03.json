@@ -1,0 +1,19 @@
+{
+  "schema": "wave25_A3b_design_gate_amendment_v1",
+  "amendment": 3,
+  "date": "2026-12-04",
+  "amends": {"file": "a3b/design_gate.json", "sha256": "553a36089c172afd5840ee1e2f5375d55974c8fc63d12c60c9a387fbeb076a63", "verdict_py_sha256": "d2a59f2b2bb08a2dcb33b5be43bb9c95e1430a29a53072cef977dcbf2883ad1a", "after_amendment_01_sha256": "2c4ba0d9a9459c1eff059dbf14c781ba236b504e7107f99ee07ec2684f3ec055"},
+  "trigger": "@swift-pumice #1433 (missing sixth channel in amendment 01) and @cobalt #1502 XA3B-m3 (KERNEL_MISMATCH admissible outside G2)",
+  "pass_rules_changed": false,
+  "verdict_classes_changed": false,
+  "C1_sixth_channel": {
+    "issue": "amendment 01 listed 5 independent entries of the 4x4 Im a^J matrix; parity plus Hermiticity leave 6",
+    "added": {"name": "flip, -1 <-> -3 (parity partner +1 <-> +3): photon-only flip", "in": "(+1,+2)", "out": "(-1,+2)", "kernel": "d^J_{-3,-1}", "J_min": 3},
+    "evidence": "G0b-pre (0e8f906): tree A1 != 0 and A0 = A2 = 0 in this channel; @swift-pumice #1433: nonzero in the one-loop spectral matrix"
+  },
+  "C2_grade_scope": {
+    "issue": "frozen verdict.py accepts KERNEL_MISMATCH for G0, G1 and G3 (e.g. (PASS,PASS,PASS,KERNEL_MISMATCH) -> A3B-CONDITIONAL)",
+    "rule": "KERNEL_MISMATCH is admissible only for G2 and HOLD only for G3; G0 and G1 take PASS, FAIL or OPEN",
+    "implementation": "a3b/verdict_guarded.py validates grade scope, checks the frozen verdict.py sha256, then calls it unchanged"
+  }
+}
