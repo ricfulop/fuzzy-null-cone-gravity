@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D89).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D92).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -905,6 +905,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M8", ["T17", "T24", "T28", "points", "rows"]),
     ("M9", ["points", "rows"]),
     ("M10", ["T6"]),
+    ("M11", ["T24", "T32", "points", "rows"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -1619,6 +1620,73 @@ def test_M10_kills_only_by_T6_and_leaves_the_gate_and_the_switch_unchanged(gates
         if name != "T6":
             assert fails[name] == [], name
     assert rp._LAX_GUARDS.get() is False     # run_checks resets the switch on return
+
+
+# ---------------------------------------------------------------- M11, MARGINAL_OSC given survival credit (D92)
+
+# The gate's M11 line names these four rows. Each is MARGINAL_OSC on the gate: R02 and R16 are LCDM, R28 and R29 DE.
+M11_ROWS = ["R02", "R16", "R28", "R29"]
+# The measured record (the counts of the preflight replay, #6923): the six box fixtures at the central floors, the two
+# straddles that cross a central floor (I24 and I30), and the four edges at or below a floor that read MARGINAL_OSC.
+M11_POINTS = ["B18", "B19", "B22", "B23", "B28", "B30"]
+M11_STRADDLES = ["I24", "I30"]
+M11_EDGES = ["IO box3 floor", "IO central floor", "NO box3 floor", "NO central floor"]
+
+
+def test_M11_the_switch_is_the_identity_outside_a_run_and_gives_survival_credit_inside_one(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    below, above = F("0.058"), F("0.099")    # NO below its central floor; IO above its central floor
+    assert rp.label(below, "NO", None, th) == "MARGINAL_OSC"
+    plain_above = rp.label(above, "IO", None, th)
+    token = rp._MARGINAL_CREDIT.set(True)
+    try:
+        assert rp.label(below, "NO", None, th) == "SURVIVES_OSC_LCDM"
+        assert rp.label(below, "NO", None, th, cosmology="DE") == "UNRESOLVED_DE"
+        assert rp.label(above, "IO", None, th) == plain_above    # a sum above the central floor is not changed
+    finally:
+        rp._MARGINAL_CREDIT.reset(token)
+    assert rp.label(below, "NO", None, th) == "MARGINAL_OSC"
+
+
+def test_M11_relabels_exactly_the_points_the_gate_expects_MARGINAL_OSC_and_no_other(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    points = gate29["box_fixtures"] + gate29["rows"] + gate29["subregion_probes"]
+    plain = [rp.point_outcome(p, th)[0] for p in points]
+    token = rp._MARGINAL_CREDIT.set(True)
+    try:
+        credited = [rp.point_outcome(p, th)[0] for p in points]
+    finally:
+        rp._MARGINAL_CREDIT.reset(token)
+    changed = [p for p, a, b in zip(points, plain, credited) if a != b]
+    assert [p["id"] for p in changed] == [p["id"] for p in points if p["expect"] == "MARGINAL_OSC"]
+    assert sorted(p["id"] for p in changed if p["id"].startswith("B")) == M11_POINTS
+    assert sorted(p["id"] for p in changed if p["id"].startswith("R")) == M11_ROWS
+    for p, a, b in zip(points, plain, credited):
+        if a != b:
+            assert a == "MARGINAL_OSC", p["id"]
+            assert b == ("UNRESOLVED_DE" if p["cosmology"] == "DE" else "SURVIVES_OSC_LCDM"), p["id"]
+
+
+def test_M11_fails_exactly_the_points_rows_straddles_and_edges_the_gate_names(gates):
+    gate28, gate29 = gates
+    fails, _ = rp.run_checks(gate28, gate29, "M11")
+    assert _names(fails["points"]) == M11_POINTS
+    assert _names(fails["rows"]) == M11_ROWS
+    assert _names(fails["T24"]) == M11_STRADDLES
+    assert _names(fails["T32"]) == M11_EDGES
+
+
+def test_M11_kills_by_the_four_checks_it_names_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M11")
+    assert gate29 == before                  # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == ["T24", "T32", "points", "rows"]
+    for name in ("constants", "rule_b", "T6", "T31", "T33", "T34", "T28", "T17", "T22", "T14"):
+        assert fails[name] == [], name
+    assert rp._MARGINAL_CREDIT.get() is False  # run_checks resets the switch on return
 
 
 # ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)

@@ -1136,3 +1136,43 @@ R22; the M9 and M10 annotations match the record.
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (205 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
 -B reproduce_v2.py.
+
+## Reproduce step, slice 2, thirty-second commit (E-cosmo D92)
+
+M11 is registered (gate v2.9, the M11 line, kind marginal). Its kill set is T24, T32, points and rows, as the record reads:
+
+- **M11** (kind "marginal") sets _MARGINAL_CREDIT for its run only. The one MARGINAL_OSC return of label, the central-floor
+  branch, gives the survival verdict of the cosmology instead: SURVIVES_OSC_LCDM for LCDM and UNRESOLVED_DE for DE. Every
+  in-box sum below its central floor is affected, and no sum at or above it is.
+- **points** (6): B18, B19, B22, B23, B28 and B30, the box fixtures that the gate labels MARGINAL_OSC and that read
+  SURVIVES_OSC_LCDM under M11.
+- **rows** (4): R02, R16, R28 and R29, the rows the gate's M11 line names. R02 and R16 (LCDM) read SURVIVES_OSC_LCDM; R28
+  and R29 (DE) read UNRESOLVED_DE.
+- **T24** (2): the straddles I24 and I30, which cross a central floor. Under M11 each reads SURVIVES_OSC_LCDM, where the
+  gate expects UNRESOLVED_INTERVAL.
+- **T32** (4): the NO and IO box3 floor edges (edge label SURVIVES_OSC_LCDM) and the NO and IO central floor outside
+  neighbours (SURVIVES_OSC_LCDM), each where the gate expects MARGINAL_OSC.
+
+The four counts (T32 4, T24 2, points 6, rows 4) are those of the preflight replay of this mutant (#6923, @swift-cipher).
+Two readings of survival credit give the same labels on this gate: the direct verdict (used) and a fall-through through the
+kill and contact tests. No fixture below its central floor has a lightest mass at or above its kill_lightest (NO 0.023 eV,
+IO 0.024 eV), so those tests never apply there.
+
+Results sha256 8217553d0f88aaea21fd65349bb724eef00be335b929c9284dc6977f888b8df3 (was
+cdd2112b6aaa2f7bc9ff02850b33c18226462fb9bca9ad04e4059fca0b620503). All 23 mutants are as expected, and the baseline is
+unchanged (only T34_gap_claim is FAIL). The regenerated record differs from D91 only in the decision, the open list and
+the M11 entry.
+
+Tests. test_e_cosmo_v2.py collects 188 tests (183 before): one parametrized kill case (M11) and four new tests (the switch
+is the identity outside a run and gives survival credit inside one; M11 relabels exactly the six box fixtures and the four
+rows the gate expects MARGINAL_OSC; it fails exactly those points, rows, straddles and edges; it kills only by the four
+named checks and leaves the gate and the switch unchanged). 188 v2 and 22 v1 tests pass under -W error with 0 skipped (210
+in total). The test file's header now reads D57 to D92 (it had read D89).
+
+Still open in this slice: M12, M15 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, the handoff by
+reference (T31, pending), and the T1 check named by the gate for M5 and M6. For the gate owner: the M8 annotation omits
+R22; the M9, M10 and M11 annotations match the record.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (210 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
+-B reproduce_v2.py.

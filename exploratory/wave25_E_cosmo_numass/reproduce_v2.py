@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D91).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D92).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -47,7 +47,7 @@ Scope so far:
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
 
-Outside this work (later slices): mutants M11 to M12, M15 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M10, M13, M14, M30, M33, M38, M39 and M42 are registered), the D53 partition
+Outside this work (later slices): mutants M12, M15 to M29, M31, M32, M34 to M37, M40 and M41 (M1 to M11, M13, M14, M30, M33, M38, M39 and M42 are registered), the D53 partition
 replay, and the handoff of boundaries by reference (T31, pending).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
@@ -113,6 +113,10 @@ _DE_LCDM = contextvars.ContextVar("e_cosmo_de_lcdm", default=False)
 # D91: the M10 switch of the run in progress: checked_input lets a bool and a NaN through. False outside a run.
 # run_checks sets it for the M10 run only.
 _LAX_GUARDS = contextvars.ContextVar("e_cosmo_lax_guards", default=False)
+# D92: the M11 switch of the run in progress: a MARGINAL_OSC verdict is given survival credit, that is the survival
+# verdict of its cosmology (SURVIVES_OSC_LCDM for LCDM, UNRESOLVED_DE for DE). False outside a run; run_checks sets it
+# for the M11 run only.
+_MARGINAL_CREDIT = contextvars.ContextVar("e_cosmo_marginal_credit", default=False)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
@@ -153,6 +157,8 @@ CONTACTS = ("gate", "v21")   # gate: the v2.9 contact rule; v21: M15, the v2.1 r
 # label, so B14, R13, R28 and R29 keep their labels.
 # "lax" (M10, D91) lets a bool and a NaN through checked_input, as 1 or 0 and as 0, for that run only: run_checks sets
 # _LAX_GUARDS, and T6 fails on each battery input that gets through.
+# "marginal" (M11, D92) gives each MARGINAL_OSC verdict survival credit (SURVIVES_OSC_LCDM for LCDM, UNRESOLVED_DE for
+# DE), for that run only: run_checks sets _MARGINAL_CREDIT, and label reads it, so every reader of label sees it.
 MUTANTS = {
     "M43": ("drop", "S_min(IO, 0.0225)"),
     "M44": ("drop", "S_max(NO, 0.022)"),
@@ -176,6 +182,7 @@ MUTANTS = {
     "M8": ("swap", "NO and IO labels swapped at the fixture dispatch"),
     "M9": ("de_lcdm", "DE fixtures classified with the LCDM cosmology"),
     "M10": ("lax", "bool and NaN accepted by checked_input"),
+    "M11": ("marginal", "MARGINAL_OSC given survival credit"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -191,7 +198,8 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              "M7": ["T14"],
              "M8": ["T17", "T24", "T28", "points", "rows"],
              "M9": ["points", "rows"],
-             "M10": ["T6"]}
+             "M10": ["T6"],
+             "M11": ["T24", "T32", "points", "rows"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes. T6 joined at D91 with M10:
 # no mutant before M10 changes a guard, so no kill set before D91 changes.
@@ -492,7 +500,8 @@ def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gat
     equal to a box edge is FAIL_OSC. contact="v21" is M15 (D75): the v2.1 contact rule, with no contact branch, so an
     exact survival edge survives and an exact lightest kill edge is not UNRESOLVED_CONTACT. Step 1 runs first and raises
     before any label (one_of, checked_input). The 3x guard raises ValueError (equality passes). central_closed=True is M42 (D79): a sum equal to a
-    central floor is MARGINAL_OSC.
+    central floor is MARGINAL_OSC. _MARGINAL_CREDIT (M11, D92) replaces that verdict by the survival verdict of the
+    cosmology, for the M11 run only.
     """
     one_of("ordering", ordering, ORDERINGS)
     one_of("cosmology", cosmology, COSMOLOGIES)
@@ -516,6 +525,8 @@ def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gat
             return "FAIL_OSC"
     c_central = sign_diff(s, central_edge(ordering))
     if c_central < 0 or (c_central == 0 and central_closed):
+        if _MARGINAL_CREDIT.get():   # M11 (D92): the survival verdict of the cosmology replaces MARGINAL_OSC
+            return "UNRESOLVED_DE" if cosmology == "DE" else "SURVIVES_OSC_LCDM"
         return "MARGINAL_OSC"
     if cosmology == "DE":
         return "UNRESOLVED_DE"
@@ -1593,9 +1604,11 @@ def run_checks(gate28, gate29, mutant=None):
     swap_token = _ORDERING_SWAP.set(kind == "swap")
     de_token = _DE_LCDM.set(kind == "de_lcdm")
     lax_token = _LAX_GUARDS.set(kind == "lax")
+    marginal_token = _MARGINAL_CREDIT.set(kind == "marginal")
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _MARGINAL_CREDIT.reset(marginal_token)
         _LAX_GUARDS.reset(lax_token)
         _DE_LCDM.reset(de_token)
         _ORDERING_SWAP.reset(swap_token)
@@ -1644,6 +1657,8 @@ def _run_checks(gate28, gate29, mutant=None):
             pass                                # M9 (D90): the fixture entry points read the DE switch, which run_checks sets
         elif kind == "lax":
             pass                                # M10 (D91): checked_input reads the lax switch, which run_checks sets
+        elif kind == "marginal":
+            pass                                # M11 (D92): label reads the marginal switch, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -1725,7 +1740,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D91",
+        "decision": "D92",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -1748,7 +1763,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M11-M12, M15-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M13, M14, M30, M33, M38, M39 and M42 are "
+        "open_in_slice_1": ["M12, M15-M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M13, M14, M30, M33, M38, M39 and M42 are "
                             "registered)", "D53 partition replay",
                             "handoff by reference (T31, pending)"],
     }
