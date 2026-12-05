@@ -1,0 +1,144 @@
+{
+  "schema": "wave25_b6b_design_gate/1",
+  "status": "FROZEN_BEFORE_RUN",
+  "lane": "wave25_B6b_torsion_free_gv",
+  "description": "Zero-slot exact-Fraction HKTY Picard-Fuchs genus-0 Gopakumar-Vafa n_q extraction, multi-cover Li_2 racetrack stability, and SNF=[1,1,1,1] Freed-Witten torsion-free verification across all 4 chambers of the 3 B1b->B2 certified torsion-free det=1 Moritz trilayer CY3s (KS_74_4_28, KS_74_4_04 native & 15-cone SL(4,Z) ks_h74_4_83725afcb6a8, KS_74_4_05).",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantine_commits_must_be_non_ancestor": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "pinned_inputs": {
+    "b1b_to_b2_handoff_json": {
+      "commit": "3c81f81b",
+      "path": "inputs/b1b_to_b2_handoff.json",
+      "sha256": "bbb78f428d014a9a4d165ef5c48e52717ee0a07c2ded032a8f68343068faf1c8"
+    },
+    "sl4z_bridge_ks74_4_04_json": {
+      "commit": "3c81f81b",
+      "path": "inputs/sl4z_bridge_ks74_4_04.json",
+      "sha256": "d6fcedc1a3d5d58a98e2e02cc1c60b0feef1c2e7e69bb12b5b8087b9b04b0a2e"
+    },
+    "b1b_handoff_evaluated_json": {
+      "commit": "59b5c98c",
+      "path": "inputs/b1b_handoff_evaluated.json",
+      "sha256": "b72cf93d0bcaef67a7077be952fa8c427f3faca8fa7f4730902777b03f4a9f0b"
+    },
+    "b2_design_gate_json": {
+      "commit": "59b5c98c",
+      "path": "inputs/b2_design_gate.json",
+      "sha256": "0762d0ec6172bf85bcf06faa8c0743e7263ac498914d2aee364a8631b0a984a7"
+    }
+  },
+  "targets": [
+    {
+      "chamber_id": "KS_74_4_28",
+      "polytope_id": "KS_74_4_28",
+      "b2_vertex_hash_id": "ks_h74_4_544729bdc0e5",
+      "source": "b1b_handoff_evaluated",
+      "L_true": 40,
+      "expected_mirror_lattice_index": 1,
+      "expected_pfv_count": 15,
+      "p_ref": [8, 4, 5, 3],
+      "S_max": 12
+    },
+    {
+      "chamber_id": "KS_74_4_04_native_16cone",
+      "polytope_id": "KS_74_4_04",
+      "b2_vertex_hash_id": "ks_h74_4_ab37185cc002",
+      "source": "b1b_handoff_evaluated",
+      "L_true": 40,
+      "expected_mirror_lattice_index": 1,
+      "expected_pfv_count": 14,
+      "p_ref": [2, 2, 2, 1],
+      "S_max": 12
+    },
+    {
+      "chamber_id": "KS_74_4_04_alt_15cone",
+      "polytope_id": "ks_h74_4_83725afcb6a8",
+      "b2_vertex_hash_id": "ks_h74_4_83725afcb6a8",
+      "source": "sl4z_bridge_b2_box",
+      "L_true": 40,
+      "expected_mirror_lattice_index": 1,
+      "expected_pfv_count": 68,
+      "p_ref": [6, 7, 3, 1],
+      "S_max": 12,
+      "dual_vertices_M": [
+        [-5, -3, -1, -2],
+        [-4, -2, -1, 0],
+        [0, 0, 1, 0],
+        [0, 1, 0, 0],
+        [1, 0, 0, 0],
+        [1, 1, 1, 2],
+        [1, 1, 1, 1]
+      ]
+    },
+    {
+      "chamber_id": "KS_74_4_05",
+      "polytope_id": "KS_74_4_05",
+      "b2_vertex_hash_id": "ks_h74_4_20eafb283ad8",
+      "source": "b1b_handoff_evaluated",
+      "L_true": 40,
+      "expected_mirror_lattice_index": 1,
+      "expected_pfv_count": 3,
+      "p_ref": [8, 4, 4, 1],
+      "S_max": 16
+    }
+  ],
+  "diagnostic_leads_1297": {
+    "KS_74_4_28_w10": {
+      "chamber_id": "KS_74_4_28",
+      "witness_index": 10,
+      "M": [4, 2, -10, 0],
+      "K_pub": [-2, -3, 5, 0]
+    },
+    "KS_74_4_28_2x2_alleven": {
+      "chamber_id": "KS_74_4_28",
+      "M": [2, 2, -10, 2],
+      "K_pub": [-2, -4, 6, -2]
+    },
+    "KS_74_4_04_alt_w41": {
+      "chamber_id": "KS_74_4_04_alt_15cone",
+      "witness_index": 41,
+      "M": [2, 6, -4, -8],
+      "K_pub": [2, -3, 2, 3]
+    }
+  },
+  "hkty_reference_benchmarks": {
+    "quintic_P4_5": {
+      "n_1": 2875,
+      "n_2": 609250,
+      "n_3": 317206375,
+      "n_4": 242467530000
+    },
+    "P11222_8": {
+      "n_0_1": 4,
+      "n_1_0": 640,
+      "n_1_1": 640,
+      "n_2_0": 10032,
+      "n_2_1": 72224,
+      "n_2_2": 10032,
+      "n_3_0": 288384,
+      "n_3_1": 7539200,
+      "n_4_0": 10979984
+    }
+  },
+  "parameters": {
+    "rho_eval": 1.0,
+    "weak_coupling_gs_max": 0.25,
+    "small_w0_dkm_threshold": 0.01,
+    "multi_shell_gs_rel_shift_max": 0.05,
+    "multi_shell_max_shells": 5
+  },
+  "lean_requirements": {
+    "min_theorems": 18,
+    "forbid_classical_choice": true,
+    "min_mutants_killed": 6
+  },
+  "compute_policy": {
+    "zero_tracked_slots": true,
+    "remote_spend_usd": 0,
+    "max_threads": 2
+  }
+}
