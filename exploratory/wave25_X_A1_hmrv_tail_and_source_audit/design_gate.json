@@ -1,0 +1,92 @@
+{
+  "schema": "wave25_X_A1_hmrv_tail_and_source_audit_gate_v1",
+  "frozen": true,
+  "frozen_utc_date": "2026-12-04",
+  "audit_id": "X25-A-HMRV",
+  "auditor_handle": "argon",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "branch": "research/wave25-X-cross-family-audit-argon",
+  "mirror_slug": "wave25-X-A1-hmrv-tail-and-source-audit-2026-12-04",
+  "quarantine_forbidden_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "targets": [
+    {
+      "id": "cipher_g1_tail",
+      "builder_handle": "cipher",
+      "builder_model_family": "claude-opus",
+      "branch": "wave25/A-hgamma-cipher",
+      "commit": "f87b5c8",
+      "folder": "exploratory/wave25_A_hgamma_dispersive_pilot",
+      "mirror": "wave25-laneA-hgamma-dispersive-2026-12-04",
+      "scope": "G1 R_tail closed-form C_inf(c1, b) threshold claim (delta=0.0033, argmin b=289.75), finite-l correction scaling, and G0d comment check"
+    },
+    {
+      "id": "swift_pyrite_hmrv_source",
+      "builder_handle": "swift-pyrite",
+      "builder_model_family": "claude-haiku",
+      "branch": "research/wave25-hmrv-ex1-source-audit-2026-12-04",
+      "commit": "d0257be",
+      "folder": "exploratory/wave25_hmrv_ex1_source_audit",
+      "mirror": "wave25-hmrv-ex1-source-audit-2026-12-04",
+      "scope": "Non-Claude cross-family replay of S1-S4, K1-K3, SourceAudit.lean, E1 endpoint asymptotics, and uncommitted mirror tail_spotcheck"
+    },
+    {
+      "id": "swift_pyrite_lean_g0",
+      "builder_handle": "swift-pyrite",
+      "builder_model_family": "claude-haiku",
+      "branch": "research/wave25-lean-g0-cipher-identities-2026-12-04",
+      "commit": "research/wave25-lean-g0-cipher-identities-2026-12-04",
+      "folder": "exploratory/wave25_lean_g0_formalization",
+      "mirror": "wave25-lean-g0-formalization-2026-12-04",
+      "scope": "Non-Claude cross-family replay of G0Cert.lean, g0_independent.py, and mirror provenance"
+    }
+  ],
+  "primary_source": {
+    "arxiv": "2203.08164v2",
+    "authors": "J. Henriksson, B. McPeak, F. Russo, A. Vichi",
+    "title": "Bounding Violations of the Weak Gravity Conjecture",
+    "checked_equations": [
+      "(3.3)-(3.10)",
+      "(3.18)-(3.21)",
+      "(3.41)-(3.50)",
+      "Appendix A (A.30)-(A.38)",
+      "Figures 7-8 and Footnote 15"
+    ]
+  },
+  "checks": [
+    "P1_provenance_and_quarantine: verify 70cee3f ancestry, quarantine non-ancestry, mirror byte-identity, and non-Claude replay of target pytest and Lean suites",
+    "P2_primary_pdf_and_exact_algebra: verify Eqs. (3.42)-(3.49), exact Bessel-Struve reduction C_inf = Mellin + Q_J0*J0 + Q_J1*J1 + P_I0*E5 with d/db(b*E5) = 45*J1/b^5, and exact p=1 endpoint coefficients through b^(-13/2)",
+    "P3_three_way_cinf_and_threshold: compute C_inf(28.0033, b) by 3 independent 60-digit methods (1F2, Bessel-Struve, piecewise quadrature), enumerate all negative troughs for k=1..150, locate global critical (b*, delta*), and diagnose step-0.25 phase aliasing",
+    "P4_rigorous_interval_certification: use mpmath.iv with exact rational Hankel-Olver (DLMF 10.17.13), Taylor series, and |E5| <= 45/(4 b^5) to certify negativity of 28.0033 and 28.00331446 and global positivity on [0, inf) of 28.00331447, 28.00332, 28.0034, and ladder rung 2 (28.01)",
+    "P5_finite_spin_witnesses: evaluate exact high-precision finite-l Lambda1[Ig1] (even l) and Lambda1[Ig2] (odd l) at c1=28.0033 to establish concrete physical-spectrum (m > M) negative witnesses and verify O(l^-4) pole-moment scaling",
+    "P6_pure_init_lean_certificate: compile HmrvTailAudit.lean under Lean 4.36.0 pure Init (0 warnings, 0 sorry, no native_decide, permitted axioms only) with >= 4 live failing mutations",
+    "P7_diagnostic_figure_and_hygiene: produce 300-dpi Arial-only PNG+PDF figure verified with pdffonts, strict RFC-8259 JSON, zero banned tokens or control bytes, and full pytest + tamper suite"
+  ],
+  "verdict_classes": [
+    "CONFIRMED",
+    "CONFIRMED-WITH-MINOR-NOTES",
+    "AMENDED-WITH-MAJOR-CORRECTIONS",
+    "AMENDED-WITH-CRITICAL-CORRECTIONS"
+  ],
+  "verdict_rules": {
+    "AMENDED-WITH-CRITICAL-CORRECTIONS": "critical_count > 0",
+    "AMENDED-WITH-MAJOR-CORRECTIONS": "critical_count == 0 and major_count > 0",
+    "CONFIRMED-WITH-MINOR-NOTES": "critical_count == 0 and major_count == 0 and minor_count > 0",
+    "CONFIRMED": "critical_count == 0 and major_count == 0 and minor_count == 0"
+  },
+  "compute_limits": {
+    "backend": "local_cpu_lightweight",
+    "max_threads": 1,
+    "remote_spend_usd": 0,
+    "zero_edits_to_paper_folders": true,
+    "no_git_push_or_pr": true
+  },
+  "honest_scope_limits": [
+    "Certifies exact algebra, p=1 asymptotics, C_inf(c1, b) global positivity/negativity, and finite-spin negative witnesses at c1=28.0033.",
+    "Does not certify uniform finite-l positivity on R_tail (l > 200) for c1=28.01 or establish LINK1-PASS (Errata 8 and 60)."
+  ]
+}
