@@ -1751,8 +1751,23 @@ def test_decisive_aggregate_recomputes_candidate_parameter_digest() -> None:
             "payload",
             {
                 "records": [
-                    {"mass": "6.5e-13", "coupling_GeV": "1e16"},
-                    {"mass": "7.0e-13", "coupling_GeV": "2e16"},
+                    {
+                        "mode_id": 72,
+                        "mass": "6.5e-13",
+                        "coupling_GeV": "1e16",
+                    }
+                ]
+            },
+        ),
+        (
+            "neutrino_fit",
+            {
+                "records": [
+                    {
+                        "species": "neutrino",
+                        "m_a_eV": "6.5e-13",
+                        "f_pert_GeV": "1e16",
+                    }
                 ]
             },
         ),
@@ -1823,7 +1838,7 @@ def test_decisive_aggregate_recomputes_candidate_parameter_digest() -> None:
     ids=[
         "singleton-row", "mixed-rows", "fa-alias", "dict-of-dicts", "neutral-axions",
         "singleton-neutral-axions", "neutral-nested-record", "ma-fa-alias", "ledger-columns",
-        "single-mode-list", "weak-pair-records-list",
+        "single-mode-list", "mode-id-record", "strong-axion-fields-ignore-species-label",
         "ledger-path-string", "ma-gev-fa-alias", "plural-columnar-alias", "split-tau-instanton-row",
         "split-tau-instanton-parent", "named-mode-dicts", "parent-child-row",
         "split-nested-fields", "log10-fields", "columnar-fields", "tau-instanton",
@@ -2062,8 +2077,14 @@ def test_axiverse_model_metadata_does_not_look_like_a_mode_ledger() -> None:
     parameters["neutrino_note"] = {"mass_eV": "0.05", "coupling_GeV": "1e16"}
     parameters["neutrino_fit"] = {
         "records": [
-            {"species": "neutrino", "mass_eV": "0.05", "coupling_GeV": "1e16"},
-            {"species": "neutrino", "mass_eV": "0.02", "coupling_GeV": "2e16"},
+            {"mass_eV": "0.05", "coupling_GeV": "1e16"},
+            {"mass_eV": "0.02", "coupling_GeV": "2e16"},
+        ]
+    }
+    parameters["payload"] = {
+        "records": [
+            {"mass": "0.05", "coupling_GeV": "1e16"},
+            {"mass": "0.02", "coupling_GeV": "2e16"},
         ]
     }
     parameters["mass"] = "0.938"
@@ -2167,6 +2188,17 @@ def test_split_axiverse_rows_and_neutrino_metadata_are_not_combined() -> None:
     parameters["neutrino_note"] = {"mass_eV": "0.05", "coupling_GeV": "1e16"}
     document["candidate"]["parameter_set_sha256"] = _parameter_digest(parameters)
     validate_document(document)
+
+
+def test_explicit_mode_marker_binds_weak_sibling_rows() -> None:
+    document = synthetic_candidate()
+    parameters = document["candidate"]["parameters"]
+    parameters["mode_1"] = {"id": 1}
+    parameters["row_a"] = {"mass": "6.5e-13", "coupling_GeV": "1e16"}
+    parameters["row_b"] = {"mass": "7.0e-13", "coupling_GeV": "2e16"}
+    document["candidate"]["parameter_set_sha256"] = _parameter_digest(parameters)
+    with pytest.raises(ValueError, match="survives_day0 aggregate cannot include an unreplayed BHSR mode ledger"):
+        validate_document(document)
 
 
 @pytest.mark.parametrize(

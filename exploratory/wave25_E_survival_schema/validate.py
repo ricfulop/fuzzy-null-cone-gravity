@@ -739,24 +739,14 @@ def _looks_like_bhsr_mode_rows(
     has_coupling = bool(row_keys.intersection(coupling_keys))
     strong_mass = bool(row_keys.intersection(strong_mass_keys))
     strong_coupling = bool(row_keys.intersection(strong_coupling_keys))
+    explicit_mode_id = bool(row_keys.intersection({"mode_id", "mode_index", "mode_number"}))
     # f_a/f_pert fields are axion-specific enough to pair with nested generic
     # mass/eV fields (for example {mass: {eV: ...}, coupling: {f_pert_GeV: ...}).
     strong_pair = (strong_mass and strong_coupling) or (strong_coupling and has_mass)
-    species_tokens: set[str] = set()
-    for key in ("species", "particle", "field_type"):
-        species_value = value.get(key)
-        if isinstance(species_value, str):
-            species_tokens.update(re.findall(r"[a-z]+", species_value.lower()))
-    explicitly_non_axion = bool(
-        species_tokens.intersection(
-            {"neutrino", "neutrinos", "baryon", "baryons", "electron", "proton", "photon", "quark", "quarks", "lepton", "leptons"}
-        )
-    )
     if strong_pair or (
         has_mass
         and has_coupling
-        and not explicitly_non_axion
-        and (axion_context or multirow_context)
+        and (axion_context or multirow_context or explicit_mode_id)
     ):
         return True
     return _BHSR_TAU_KEYS.issubset(row_keys)
@@ -807,6 +797,24 @@ def _has_unreplayed_bhsr_mode_ledger(value: Any) -> bool:
                 and child_dicts == len(node)
                 and all(str(key).isdigit() for key in node)
             )
+            indexed_mode_marker = any(
+                (match := re.fullmatch(r"mode_(\d+)", str(key).lower())) is not None
+                and isinstance(child, dict)
+                and type(child.get("id")) is int
+                and child["id"] == int(match.group(1))
+                for key, child in node.items()
+            )
+            weak_row_siblings = {
+                key
+                for key, child in node.items()
+                if isinstance(child, dict)
+                and _looks_like_bhsr_mode_rows(
+                    child,
+                    multirow_context=True,
+                    descend_nested_dicts=False,
+                )
+            }
+            explicitly_grouped_rows = indexed_mode_marker and len(weak_row_siblings) >= 2
             child_multirow = multirow_context or (
                 child_dicts > 1
                 and (bool(path_tokens.intersection(collection_tokens)) or indexed_mapping)
@@ -851,13 +859,16 @@ def _has_unreplayed_bhsr_mode_ledger(value: Any) -> bool:
                     child,
                     path + (raw_key,),
                     child_keys,
-                    child_multirow or child_mode_context,
+                    child_multirow
+                    or child_mode_context
+                    or (explicitly_grouped_rows and key in weak_row_siblings),
                 ):
                     return True
         elif isinstance(node, list):
-            list_multirow = len(node) > 1 and (
-                axion_context or bool(path_tokens.intersection(collection_tokens))
-            )
+            # A generic table is not a mode ledger based on row count alone.
+            # Weak mass/coupling pairs need axion context or an explicit mode key;
+            # strong axion-specific fields are still detected without either.
+            list_multirow = len(node) > 1 and axion_context
             return any(
                 visit(
                     child,
