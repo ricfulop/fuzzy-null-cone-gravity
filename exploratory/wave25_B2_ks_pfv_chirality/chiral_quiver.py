@@ -191,6 +191,132 @@ def build_dp1_mukai_system() -> dict[str, Any]:
     }
 
 
+def _f0_pair(a: list[Fraction], b: list[Fraction]) -> Fraction:
+    """Exact even hyperbolic intersection pairing on F0 = P^1 x P^1 (H1^2=H2^2=0, H1.H2=1)."""
+    return a[0] * b[1] + a[1] * b[0]
+
+
+def build_f0_mukai_system() -> dict[str, Any]:
+    """Exact Hirzebruch F0 = P^1 x P^1 Mukai/FI/chirality system (ready for B1b S_type='F0').
+
+    Uses the standard exceptional collection (O(0,0), O(1,0), O(0,1), O(1,1)) with
+    K_F0 = -2 H1 - 2 H2, K^2 = 8, chi_top = 4, c_pt = K^2/8 + chi_top/24 = 7/6.
+    Proves:
+      1. Exact arrow-reversing zero-fixed-node involution tau = (0 3)(1 2) with full
+         FI rank r_FI = 2 (det([[-1/2,-1/2],[-1/2,1/2]]) = -1/2 != 0) at B = (H1+H2)/2.
+      2. Same-sign all-antisymmetric orientifold anomaly cancellation at N_A = N_B + 4
+         with D7 = -8, D5 = [0, 0], and exact thirds cancellation 10/3 + 2/3 = 4
+         (Q_cover = N_B + 4 with O7+ charge +chi(F0)/6 = +2/3).
+      3. Universal mod-2 bifundamental chirality obstruction: because c1(F0) = 2(H1+H2)
+         is even (F0 is spin), every antisymmetric HRR pairing I(E, F) in K_0(F0) is
+         strictly even in every exceptional collection / Seiberg-dual phase, obstructing
+         3-family pure-quiver bifundamental chirality without external flavor D7 branes.
+    """
+    k_vec = [Fraction(-2), Fraction(-2)]
+    c_pt = Fraction(8, 8) + Fraction(4, 24)  # 7/6
+    bundles = [
+        (Fraction(1), [Fraction(0), Fraction(0)], Fraction(0)),
+        (Fraction(1), [Fraction(1), Fraction(0)], Fraction(0)),
+        (Fraction(1), [Fraction(0), Fraction(1)], Fraction(0)),
+        (Fraction(1), [Fraction(1), Fraction(1)], Fraction(1)),
+    ]
+
+    def chi_rr(b1: tuple[Fraction, list[Fraction], Fraction], b2: tuple[Fraction, list[Fraction], Fraction]) -> Fraction:
+        r1, c1, k1 = b1
+        r2, c2, k2 = b2
+        d0 = r1 * r2
+        d1 = [r1 * x - r2 * y for x, y in zip(c2, c1)]
+        d2 = r1 * k2 + r2 * k1 - _f0_pair(c1, c2)
+        return d2 - _f0_pair(d1, k_vec) / 2 + d0
+
+    s_mat = [[chi_rr(b1, b2) for b2 in bundles] for b1 in bundles]
+    assert det_q(s_mat) == 1
+
+    s_inv = [[Fraction(0)] * 4 for _ in range(4)]
+    for col in range(4):
+        rhs = [Fraction(int(r == col)) for r in range(4)]
+        sol = solve_q(s_mat, rhs)
+        for r in range(4):
+            s_inv[r][col] = sol[r]
+
+    adj = [[int(s_inv[j][i] - s_inv[i][j]) for j in range(4)] for i in range(4)]
+    assert adj == [[0, 2, 2, -4], [-2, 0, 0, 2], [-2, 0, 0, 2], [4, -2, -2, 0]]
+    assert all(val % 2 == 0 for row in adj for val in row)
+
+    tau = [3, 2, 1, 0]
+    assert all(adj[tau[i]][tau[j]] == -adj[i][j] for i in range(4) for j in range(4))
+
+    gammas = []
+    for i in range(4):
+        r = -sum(s_inv[j][i] * bundles[j][0] for j in range(4))
+        c1 = [-sum(s_inv[j][i] * bundles[j][1][k] for j in range(4)) for k in range(2)]
+        ch2 = -sum(s_inv[j][i] * bundles[j][2] for j in range(4))
+        d5 = [ci - r * ki / 2 for ci, ki in zip(c1, k_vec)]
+        d3 = ch2 - _f0_pair(c1, k_vec) / 2 + r * c_pt
+        gammas.append({"d7": r, "d5": d5, "d3": d3})
+
+    assert sum(g["d7"] for g in gammas) == 0
+    assert [sum(g["d5"][k] for g in gammas) for k in range(2)] == [0, 0]
+    assert sum(g["d3"] for g in gammas) == -1
+
+    b_sym = [Fraction(1, 2), Fraction(1, 2)]
+    shifted = []
+    for g in gammas:
+        d7, d5, d3 = g["d7"], g["d5"], g["d3"]
+        shifted.append(
+            {
+                "d7": d7,
+                "d5": [x - d7 * bi for x, bi in zip(d5, b_sym)],
+                "d3": d3 - _f0_pair(b_sym, d5) + Fraction(1, 2) * d7 * _f0_pair(b_sym, b_sym),
+            }
+        )
+    for u, v in ((0, 3), (1, 2)):
+        assert shifted[u]["d7"] == shifted[v]["d7"]
+        assert [shifted[u]["d5"][k] + shifted[v]["d5"][k] for k in range(2)] == [0, 0]
+        assert shifted[u]["d3"] == shifted[v]["d3"]
+
+    fi_a = [shifted[0]["d5"][k] for k in range(2)]
+    fi_b = [shifted[1]["d5"][k] for k in range(2)]
+    fi_det = det_q([fi_a, fi_b])
+    assert fi_det == Fraction(-1, 2)
+
+    # Check N_A = N_B + 4 same-sign all-antisymmetric family (N_B = 1, 2, 3)
+    family_checks = {}
+    for n_b in (1, 2, 3):
+        n_a = n_b + 4
+        tot_d7 = n_a * (shifted[0]["d7"] + shifted[3]["d7"]) + n_b * (shifted[1]["d7"] + shifted[2]["d7"])
+        tot_d5 = [
+            n_a * (shifted[0]["d5"][k] + shifted[3]["d5"][k]) + n_b * (shifted[1]["d5"][k] + shifted[2]["d5"][k])
+            for k in range(2)
+        ]
+        tot_d3 = n_a * (shifted[0]["d3"] + shifted[3]["d3"]) + n_b * (shifted[1]["d3"] + shifted[2]["d3"])
+        assert tot_d7 == -8 and tot_d5 == [0, 0]
+        q_cover_with_o7 = -tot_d3 + Fraction(4, 6)
+        assert q_cover_with_o7 == Fraction(n_b + 4)
+        family_checks[f"SU{n_a}_x_U{n_b}"] = {
+            "N_A": n_a,
+            "N_B": n_b,
+            "Q_cover_branes_only": str(-tot_d3),
+            "Q_cover_with_O7": str(q_cover_with_o7),
+            "Q_quotient_with_O7": str(q_cover_with_o7 / 2),
+        }
+
+    return {
+        "euler_matrix": [[int(x) for x in row] for row in s_mat],
+        "adjacency": adj,
+        "all_entries_even": True,
+        "three_family_bifundamental_obstructed_mod2": True,
+        "involution_tau": tau,
+        "symmetric_B_field": [str(x) for x in b_sym],
+        "gammas_unshifted": gammas,
+        "gammas_shifted": shifted,
+        "fi_vectors_d5": [[str(x) for x in fi_a], [str(x) for x in fi_b]],
+        "fi_det": str(fi_det),
+        "fi_rank": rank_q([fi_a, fi_b]),
+        "same_sign_antisym_family": family_checks,
+    }
+
+
 # ------------------------------------------------------------ Quiver model catalog evaluation
 
 

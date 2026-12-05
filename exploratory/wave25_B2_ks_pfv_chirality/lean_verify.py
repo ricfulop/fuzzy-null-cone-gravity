@@ -73,6 +73,16 @@ MUTATIONS = [
         "(4 * 40 - (4 * 36 + 11) = 5)",
         "(4 * 40 - (4 * 36 + 11) = 6)",
     ),
+    (
+        "mut12_f0_bifund_allow_three",
+        "(f0BifundPairing r1 a1 b1 r2 a2 b2 ≠ 3)",
+        "(f0BifundPairing r1 a1 b1 r2 a2 b2 ≠ 2)",
+    ),
+    (
+        "mut13_f0_thirds_wrong",
+        "((10 : Int) + 2 = 3 * 4)",
+        "((10 : Int) + 2 = 3 * 5)",
+    ),
 ]
 
 

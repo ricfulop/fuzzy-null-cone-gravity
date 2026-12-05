@@ -14,6 +14,7 @@ import pytest
 from chiral_quiver import (
     build_dp0_mukai_system,
     build_dp1_mukai_system,
+    build_f0_mukai_system,
     build_local_quiver_catalog,
     mukai_fi_screen,
 )
@@ -132,6 +133,16 @@ def test_mukai_fi_uniqueness_and_dp0_dp1_systems() -> None:
     assert dp1["fi_rank"] == 2
     assert dp1["fi_det"] == "-2"
 
+    f0 = build_f0_mukai_system()
+    assert f0["adjacency"] == [[0, 2, 2, -4], [-2, 0, 0, 2], [-2, 0, 0, 2], [4, -2, -2, 0]]
+    assert f0["all_entries_even"] is True
+    assert f0["three_family_bifundamental_obstructed_mod2"] is True
+    assert f0["fi_rank"] == 2
+    assert f0["fi_det"] == "-1/2"
+    assert f0["symmetric_B_field"] == ["1/2", "1/2"]
+    assert f0["same_sign_antisym_family"]["SU6_x_U2"]["Q_cover_with_O7"] == "6"
+    assert f0["same_sign_antisym_family"]["SU6_x_U2"]["Q_quotient_with_O7"] == "3"
+
     cat = {m["model_id"]: m for m in build_local_quiver_catalog()}
     assert cat["dP0_orient_SO3_SU7"]["deltaQ_local_cover"] == "11/2"
     assert cat["dP0_orient_SO3_SU7"]["deltaQ_local_quotient"] == "11/4"
@@ -241,9 +252,9 @@ def test_lean_status_clean_and_all_mutations_rejected() -> None:
     assert status["warnings"] == 0
     assert status["sorry_count"] == 0
     assert status["native_decide_count"] == 0
-    assert status["theorem_count"] == 20
+    assert status["theorem_count"] == 22
     assert status["axioms_within_allowed"] is True
-    assert status["mutations_tested"] >= 11
+    assert status["mutations_tested"] >= 13
     assert status["mutations_rejected"] == status["mutations_tested"]
 
 
