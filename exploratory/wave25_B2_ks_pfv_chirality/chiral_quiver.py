@@ -617,11 +617,98 @@ def build_local_quiver_catalog() -> list[dict[str, Any]]:
     return models
 
 
+SURFACE_TYPE_ALIASES: dict[str, str] = {
+    "dp0": "dP0",
+    "p2": "dP0",
+    "dp1": "dP1",
+    "f0": "F0",
+    "p1xp1": "F0",
+    "dp2": "dP2",
+    "dp3": "dP3",
+    "exchanged_dpn": "exchanged_dPn",
+}
+
+LOCAL_O7_PLUS_REQUIRED_MODELS: frozenset[str] = frozenset(
+    {
+        "dP0_orient_SO_SU5",
+        "dP0_orient_SO3_SU7",
+        "dP1_orient_2pair_SU5",
+        "dP1_orient_2pair_SU6xSU2",
+        "F0_orient_same_sign_antisym_SU6_U2",
+    }
+)
+
+
+def normalize_surface_type(s_type: str) -> str:
+    """Normalize a B1/B1b marked surface type (fail-closed on unknown types)."""
+    if not isinstance(s_type, str) or not s_type.strip():
+        raise ValueError(f"Invalid empty surface type: {s_type!r}")
+    key = s_type.strip().lower().replace(" ", "")
+    if key not in SURFACE_TYPE_ALIASES:
+        raise ValueError(f"Unsupported surface type for B2 quiver dispatch: {s_type!r}")
+    return SURFACE_TYPE_ALIASES[key]
+
+
+def build_f0_quiver_catalog_entries() -> list[dict[str, Any]]:
+    """Build exact Hirzebruch F0 = P^1 x P^1 quiver entries for B1b marked-surface intake."""
+    f0 = build_f0_mukai_system()
+    fam = f0["same_sign_antisym_family"]["SU6_x_U2"]
+    return [
+        {
+            "model_id": "F0_orient_same_sign_antisym_SU6_U2",
+            "S_type": "F0",
+            "orientifold_type": "sign_flip",
+            "requires_o7_on_S": True,
+            "gauge_group": "SU(6) x U(2)",
+            "source": "First-principles F0=(P1xP1) exceptional collection (O,O(1,0),O(0,1),O(1,1)) with tau=(0 3)(1 2); Lean Thms 21-22",
+            "flavor_D7_required": False,
+            "local_chiral_spectrum_class": "OBSTRUCTED_MOD2_PURE_QUIVER_3GEN_SPIN_F0",
+            "mukai_fi_info": {
+                "S_type": "F0",
+                "orientifold_type": "sign_flip",
+                "b2_S": 2,
+                "r_FI": f0["fi_rank"],
+                "fi_det": f0["fi_det"],
+                "mukai_fi_admissible": True,
+            },
+            "cubic_anomaly_residuals": {"SU6_A": 0, "SU2_B": 0},
+            "generations": 0,
+            "three_family_bifundamental_obstructed_mod2": True,
+            "hypercharge_mechanism": "FAIL_FI_RANK_2_ALL_PURE_QUIVER_U1_STUECKELBERG_MASSIVE",
+            "deltaQ_local_cover_branes_only": fam["Q_cover_branes_only"],
+            "deltaQ_local_cover": fam["Q_cover_with_O7"],
+            "deltaQ_local_quotient": fam["Q_quotient_with_O7"],
+            "global_flavor_D3_status": "LOCAL_O7_PLUS_TEMPLATE_ONLY_EVEN_BIFUND_MOD2_OBSTRUCTED",
+            "checks_static": {
+                "mukai_fi_admissible": True,
+                "nonabelian_anomaly_free": True,
+                "three_generations": False,
+                "massless_hypercharge_compatible": False,
+                "ads_runaway_free": True,
+            },
+        }
+    ]
+
+
+def build_b1_intake_quiver_catalog() -> list[dict[str, Any]]:
+    """Quiver catalog for marked B1/B1b intake (frozen Stage-2 catalog + Hirzebruch F0)."""
+    return build_local_quiver_catalog() + build_f0_quiver_catalog_entries()
+
+
 def evaluate_polytope_pfv_against_quivers(
     polytope: dict[str, Any],
     quiver_catalog: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
-    """Evaluate a Stage-1 PFV polytope's lowest-Q witness against applicable quivers."""
+    """Evaluate a PFV polytope's lowest-Q witness against applicable quivers.
+
+    - Unmarked Stage-1 benchmark records (no `S_type` field) preserve the frozen
+      Stage-2 10-model evaluation across `dP0..dP3/exchanged_dPn`.
+    - Marked B1/B1b records (`S_type` provided) strictly dispatch ONLY to quiver
+      models matching the normalized `S_type` (closes Director #1027 / @voxel #990:
+      an `F0` mark can NEVER inherit a `dP0` row) and bind local O7+ charge
+      templates to `o7_hits_S` (closes @voxel #1045: O7-disjoint marks keep
+      local O7+ D3 charge and compact D7 cancellation strictly `OPEN`).
+    """
     if not polytope.get("top_pfv_by_lowest_Q"):
         return []
 
@@ -630,47 +717,82 @@ def evaluate_polytope_pfv_against_quivers(
     q_pfv = Fraction(top_pfv["Q_PFV"])
     margin = l_bud - q_pfv
 
+    marked_s_raw = polytope.get("S_type")
+    marked_s = normalize_surface_type(marked_s_raw) if marked_s_raw is not None else None
+    marked_h11_minus = polytope.get("h11_minus")
+    marked_o7_hits_s = polytope.get("o7_hits_S")
+    b1_mark_key = polytope.get("b1_mark_key")
+
     rows: list[dict[str, Any]] = []
-    # Stage 1 self-contained polytopes all carry certified 2-face P^2 (dP0) triangles
-    # under the covering benchmark L = (2+h11+h21)/2 (h11_minus=0).
     for qm in quiver_catalog:
-        if qm["S_type"] not in ("dP0", "dP1", "dP2", "dP3", "exchanged_dPn"):
-            continue
-        # Only pair sign_flip quivers with h11_minus=0 benchmark directly; tag exchange quivers
-        # as OPEN_needs_h11_minus_ge_1_involution so we never mislabel an exchange model on a sign-flip L!
+        qm_s = normalize_surface_type(qm["S_type"])
+        if marked_s is None:
+            # Stage-1 unmarked covering benchmark scan: preserve frozen 10-model Stage-2 scope
+            if qm_s not in ("dP0", "dP1", "dP2", "dP3", "exchanged_dPn"):
+                continue
+        else:
+            # Marked B1/B1b intake: strict surface-type and involution-type dispatch
+            if qm_s != marked_s:
+                continue
+            if marked_h11_minus == 0 and qm["orientifold_type"] == "exchange":
+                continue
+
         dq_str = qm["deltaQ_local_quotient"]
         checks = dict(qm["checks_static"])
-        if dq_str in ("NA", "OPEN_requires_flavor_D7"):
+        requires_o7 = bool(qm.get("requires_o7_on_S", qm["model_id"] in LOCAL_O7_PLUS_REQUIRED_MODELS))
+        o7_template_mismatch = (
+            marked_s is not None and requires_o7 and (marked_o7_hits_s is False)
+        )
+
+        if o7_template_mismatch:
+            # @voxel #1045: local O7+ charge completion is out of scope for O7-disjoint marks
+            dq_str = "OPEN_o7_disjoint_mark_requires_O3_compatible_embedding"
+            checks["tadpole_margin_nonnegative"] = "OPEN"
+            net_margin = None
+            template_status = "OUT_OF_SCOPE_O7_DISJOINT_MARK_NO_LOCAL_O7_PLUS"
+        elif dq_str in ("NA", "OPEN_requires_flavor_D7"):
             checks["tadpole_margin_nonnegative"] = False if dq_str == "NA" else "OPEN"
             net_margin = None
+            template_status = "UNAPPLICABLE_OR_FLAVOR_D7_OPEN"
         else:
             dq = Fraction(dq_str)
             net_margin = margin - dq
             if qm["orientifold_type"] == "exchange":
                 # Budget L=(2+h11+h21)/2 assumes h11_minus=0; exchange orientifold L requires B1 involution!
                 checks["tadpole_margin_nonnegative"] = "OPEN"
+                template_status = "OPEN_EXCHANGE_INVOLUTION_REQUIRED"
             else:
                 checks["tadpole_margin_nonnegative"] = (net_margin >= 0)
+                template_status = (
+                    "MATCHED_LOCAL_O7_ON_S"
+                    if (marked_s is not None and requires_o7 and marked_o7_hits_s is True)
+                    else "BENCHMARK_UNMARKED_LOCAL_O7_ASSUMED"
+                )
 
-        rows.append(
-            {
-                "row_id": f"{polytope['id']}__{qm['model_id']}",
-                "polytope_id": polytope["id"],
-                "h11": polytope["h11"],
-                "h21": polytope["h21"],
-                "orientifold_flux_lattice_status": polytope["orientifold_flux_lattice_status"],
-                "pfv_M": top_pfv["M"],
-                "pfv_K_pub": top_pfv["K_pub"],
-                "Q_PFV": str(q_pfv),
-                "L_budget": str(l_bud),
-                "quiver_model_id": qm["model_id"],
-                "S_type": qm["S_type"],
-                "orientifold_type": qm["orientifold_type"],
-                "gauge_group": qm["gauge_group"],
-                "local_chiral_spectrum_class": qm["local_chiral_spectrum_class"],
-                "deltaQ_local_quotient": dq_str,
-                "net_margin_after_local_quiver": str(net_margin) if net_margin is not None else None,
-                "checks": checks,
-            }
-        )
+        row: dict[str, Any] = {
+            "row_id": f"{polytope['id']}__{qm['model_id']}",
+            "polytope_id": polytope["id"],
+            "h11": polytope["h11"],
+            "h21": polytope["h21"],
+            "orientifold_flux_lattice_status": polytope["orientifold_flux_lattice_status"],
+            "pfv_M": top_pfv["M"],
+            "pfv_K_pub": top_pfv["K_pub"],
+            "Q_PFV": str(q_pfv),
+            "L_budget": str(l_bud),
+            "quiver_model_id": qm["model_id"],
+            "S_type": qm["S_type"],
+            "orientifold_type": qm["orientifold_type"],
+            "gauge_group": qm["gauge_group"],
+            "local_chiral_spectrum_class": qm["local_chiral_spectrum_class"],
+            "deltaQ_local_quotient": dq_str,
+            "net_margin_after_local_quiver": str(net_margin) if net_margin is not None else None,
+            "checks": checks,
+        }
+        if marked_s is not None:
+            row["marked_S_type"] = marked_s
+            row["marked_o7_hits_S"] = marked_o7_hits_s
+            row["orientifold_template_status"] = template_status
+            if b1_mark_key is not None:
+                row["b1_mark_key"] = b1_mark_key
+        rows.append(row)
     return rows

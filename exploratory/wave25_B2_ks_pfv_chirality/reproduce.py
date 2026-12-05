@@ -18,7 +18,11 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
-from chiral_quiver import build_local_quiver_catalog, evaluate_polytope_pfv_against_quivers
+from chiral_quiver import (
+    build_b1_intake_quiver_catalog,
+    evaluate_polytope_pfv_against_quivers,
+    normalize_surface_type,
+)
 from lean_verify import verify_lean
 from make_figures import make_pfv_and_mukai_figure
 from pfv_engine import contract_cubic, run_published_controls, search_pfv_bounded
@@ -66,7 +70,7 @@ def run_b1_handoff(handoff_path: Path, out_path: Path | None = None) -> Path:
 
     payload = json.loads(handoff_path.read_text(encoding="utf-8"))
     candidates = payload.get("candidates", payload if isinstance(payload, list) else [])
-    quiver_catalog = build_local_quiver_catalog()
+    quiver_catalog = build_b1_intake_quiver_catalog()
 
     results = []
     for cand in candidates:
@@ -81,11 +85,16 @@ def run_b1_handoff(handoff_path: Path, out_path: Path | None = None) -> Path:
         pair = ReflexivePair(verts_m)
         trilayer_hits = check_moritz_trilayer(pair)
         gravity_intake = cand.get("short_range_gravity_intake", {"model": "unmatched"})
+        if gravity_intake == {"model": "unmatched"}:
+            gravity_intake = {"model": "unmatched"}
         poly_id = cand.get("polytope_id", cand["id"])
-        b2_vid = canonical_ks_vertex_hash_id(h11, h21, verts_m)
+        b2_vid = canonical_ks_vertex_hash_id(h11, h21, pair.verts_M)
         h11_minus = int(cand["h11_minus"])
         h21_plus = int(cand["h21_plus"])
         h21_minus = int(cand["h21_minus"])
+        source_s_type = str(cand["S_type"])
+        marked_s_type = normalize_surface_type(source_s_type)
+        o7_hits_s = bool(cand["o7_hits_S"])
         moritz_lcs_ok: bool | None = (len(trilayer_hits) > 0) if h11_minus == 0 else None
         lcs_scope = classify_b1_lcs_pfv_scope(
             str(cand["orientifold_flux_lattice_status"]),
@@ -100,16 +109,31 @@ def run_b1_handoff(handoff_path: Path, out_path: Path | None = None) -> Path:
             "short_range_gravity": "OPEN_no_stabilized_KK_scale",
         }
         rec_orient = cand.get("recommended_orientifold") or {}
+        b1_mark_key = {
+            "polytope_id": poly_id,
+            "b2_vertex_hash_id": b2_vid,
+            "primal_fan_sha256": cand.get("primal_fan_sha256"),
+            "target_ray": cand.get("target_ray"),
+            "parity_t": rec_orient.get("parity_t"),
+            "S_type": marked_s_type,
+            "source_S_type": source_s_type,
+            "o7_hits_S": o7_hits_s,
+        }
         b1_mark_provenance = {
             "primal_fan_sha256": cand.get("primal_fan_sha256"),
             "target_ray": cand.get("target_ray"),
             "parity_t": rec_orient.get("parity_t"),
+            "S_type": marked_s_type,
+            "source_S_type": source_s_type,
+            "o7_hits_S": o7_hits_s,
             "o3_count": int(cand["o3_count"]),
             "sum_chi_o7": int(cand["sum_chi_o7"]),
             "e3_condenser_count": cand.get("e3_condenser_count"),
             "so8_condenser_count": cand.get("so8_condenser_count"),
             "all_g3_orientifolds_count": cand.get("all_g3_orientifolds_count"),
         }
+        if "o3_on_S" in cand:
+            b1_mark_provenance["o3_on_S"] = cand["o3_on_S"]
         geom = build_mirror_period_geometry(pair, allow_simplicial_trilayer=True)
         if geom is None or not geom["monodromy_Sp_Z_all_pass"]:
             results.append(
@@ -122,6 +146,10 @@ def run_b1_handoff(handoff_path: Path, out_path: Path | None = None) -> Path:
                     "h11_minus": h11_minus,
                     "h21_plus": h21_plus,
                     "h21_minus": h21_minus,
+                    "S_type": marked_s_type,
+                    "source_S_type": source_s_type,
+                    "o7_hits_S": o7_hits_s,
+                    "b1_mark_key": b1_mark_key,
                     "b1_mark_provenance": b1_mark_provenance,
                     "short_range_gravity_intake": gravity_intake,
                     "link4_readiness_slots": link4_slots,
@@ -148,6 +176,10 @@ def run_b1_handoff(handoff_path: Path, out_path: Path | None = None) -> Path:
             "id": cand["id"],
             "h11": h11,
             "h21": h21,
+            "h11_minus": h11_minus,
+            "S_type": marked_s_type,
+            "o7_hits_S": o7_hits_s,
+            "b1_mark_key": b1_mark_key,
             "L_budget": str(l_bud),
             "orientifold_flux_lattice_status": cand["orientifold_flux_lattice_status"],
             "top_pfv_by_lowest_Q": pfv["top_by_lowest_Q"],
@@ -184,9 +216,11 @@ def run_b1_handoff(handoff_path: Path, out_path: Path | None = None) -> Path:
                 "orientifold_flux_lattice_status": cand["orientifold_flux_lattice_status"],
                 "moritz_eq465_lcs_compatible": moritz_lcs_ok,
                 "lcs_pfv_scope": lcs_scope,
-                "S_type": cand["S_type"],
-                "o7_hits_S": cand["o7_hits_S"],
+                "S_type": marked_s_type,
+                "source_S_type": source_s_type,
+                "o7_hits_S": o7_hits_s,
                 "neutral_condenser_rank": cand["neutral_condenser_rank"],
+                "b1_mark_key": b1_mark_key,
                 "b1_mark_provenance": b1_mark_provenance,
                 "short_range_gravity_intake": gravity_intake,
                 "link4_readiness_slots": link4_slots,
@@ -213,6 +247,12 @@ def run_b1_handoff(handoff_path: Path, out_path: Path | None = None) -> Path:
         if r.get("lcs_pfv_scope") == "CERTIFIED_H3_MINUS_LCS_TRILAYER"
         and int(r.get("certified_pfv_count") or 0) > 0
     ]
+    exported_witness_appearances = sum(len(r.get("all_certified_pfv_witnesses") or []) for r in cert_lcs_hits)
+    distinct_flux_tuples = {
+        (r["b2_vertex_hash_id"], tuple(w["M"]), tuple(w["K_std"]))
+        for r in cert_lcs_hits
+        for w in (r.get("all_certified_pfv_witnesses") or [])
+    }
     dest.write_text(
         json.dumps(
             {
@@ -221,10 +261,13 @@ def run_b1_handoff(handoff_path: Path, out_path: Path | None = None) -> Path:
                 "source_handoff_sha256": source_sha,
                 "evaluated_count": len(results),
                 "certified_h3_minus_lcs_trilayer_with_pfv_count": len(cert_lcs_hits),
+                "exported_certified_pfv_witness_rows_count": exported_witness_appearances,
+                "distinct_certified_pfv_flux_tuples_count": len(distinct_flux_tuples),
                 "certified_h3_minus_lcs_trilayer_ids": [
                     {
                         "polytope_id": r["polytope_id"],
                         "b2_vertex_hash_id": r["b2_vertex_hash_id"],
+                        "b1_mark_key": r["b1_mark_key"],
                         "L_budget": r["L_budget"],
                         "certified_pfv_count": r["certified_pfv_count"],
                         "min_Q_PFV": r["min_Q_PFV"],

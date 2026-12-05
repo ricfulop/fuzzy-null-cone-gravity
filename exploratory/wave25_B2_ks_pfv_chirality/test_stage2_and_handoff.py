@@ -360,11 +360,20 @@ def test_b1_v2_evaluated_certified_h3_minus_trilayers_replay() -> None:
     assert ev["schema_version"] == "wave25_B2_b1_handoff_evaluated_v1"
     assert ev["evaluated_count"] == len(ev["results"]) == 9
     assert ev["certified_h3_minus_lcs_trilayer_with_pfv_count"] == 2
+    assert ev["exported_certified_pfv_witness_rows_count"] == 72
+    assert ev["distinct_certified_pfv_flux_tuples_count"] == 72
 
     by_id = {r["polytope_id"]: r for r in ev["results"]}
-    # Non-LCS candidates must NEVER carry CERTIFIED_H3_MINUS_LCS_TRILAYER
+    # Non-LCS candidates must NEVER carry CERTIFIED_H3_MINUS_LCS_TRILAYER; strict S_type dispatch
     for pid, rec in by_id.items():
         assert rec["short_range_gravity_intake"] == {"model": "unmatched"}
+        assert set(rec["short_range_gravity_intake"].keys()) == {"model"}
+        mk = rec["b1_mark_key"]
+        assert mk["polytope_id"] == pid and mk["b2_vertex_hash_id"] == rec["b2_vertex_hash_id"]
+        assert mk["S_type"] == "dP0" and mk["o7_hits_S"] is True
+        if rec.get("quiver_rows"):
+            assert len(rec["quiver_rows"]) == 3
+            assert all(q["S_type"] == "dP0" and q["marked_S_type"] == "dP0" for q in rec["quiver_rows"])
         if pid in ("KS_59_3_02", "KS_75_3_08"):
             assert rec["lcs_pfv_scope"] == "CERTIFIED_H3_MINUS_LCS_TRILAYER"
             assert rec["h21_plus"] == 0
@@ -423,3 +432,180 @@ def test_b1_v2_evaluated_certified_h3_minus_trilayers_replay() -> None:
     qpass75 = [q for q in r75["quiver_rows"] if q["grade"] == "PASS"]
     assert len(qpass75) == 1 and qpass75[0]["quiver_model_id"] == "dP0_orient_SO3_SU7"
     assert qpass75[0]["net_margin_after_local_quiver"] == "5/4"
+
+
+def test_b1b_surface_type_and_o7_template_dispatch_guards(tmp_path: Path) -> None:
+    """Close Director #1027, @voxel #990/#1045/#1064, and @calcite #1044/#1081.
+
+    Verifies:
+    1. An F0 mark can NEVER inherit a dP0/dP1/dP2/dP3/exchange quiver row.
+    2. An O7-disjoint F0 mark (o7_hits_S=False, like @prism #968 ks_h74_4 ray 6) keeps
+       local O7+ D3 charge and compact D7 cancellation strictly OPEN (net_margin=None)
+       while retaining the universal mod-2 pure-quiver bifundamental obstruction (FAIL).
+    3. An O7-disjoint P2/dP0 mark keeps dP0_orient_SO3_SU7 strictly OPEN (not PASS).
+    4. Two marks colliding on the same (vertex_ID, target_ray) — ks_h74_4 ray 6 P2 vs F0 —
+       remain unambiguously distinguished by b1_mark_key, reconcile exported appearances
+       (136) vs distinct flux tuples (68), and keep short_range_gravity_intake exact 1-key.
+    5. Unknown S_type fails closed with ValueError.
+    """
+    from reproduce import run_b1_handoff
+
+    verts_74 = [
+        [-5, -3, -1, -2],
+        [-4, -2, -1, 0],
+        [0, 0, 1, 0],
+        [0, 1, 0, 0],
+        [1, 0, 0, 0],
+        [1, 1, 1, 2],
+        [1, 1, 1, 1],
+    ]
+    base_cand = {
+        "h11": 74,
+        "h21": 4,
+        "h11_minus": 0,
+        "h21_plus": 0,
+        "h21_minus": 4,
+        "dual_vertices_M": verts_74,
+        "primal_fan_sha256": "a" * 64,
+        "target_ray": 6,
+        "recommended_orientifold": {"parity_t": [1, 1, 1, 0]},
+        "L_budget": "40",
+        "L_convention": "covering_space_Q_D3_equals_half_sum_chi_O7_plus_N_O3_over_2",
+        "orientifold_type": "sign_flip",
+        "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+        "h3_minus_basis_provenance": "exact_lefschetz_h21_plus_0_moritz_eq465",
+        "r_S": 1,
+        "neutral_condenser_rank": 73,
+        "o3_count": 19,
+        "sum_chi_o7": 141,
+        "e3_condenser_count": 58,
+        "so8_condenser_count": 15,
+        "all_g3_orientifolds_count": 2,
+        "short_range_gravity_intake": {"model": "unmatched"},
+        "mirror_kappa_tilde": [],
+        "mirror_c2_tilde": [12, 12, -4, 14],
+        "mirror_mori_generators": [],
+        "o5_free": True,
+        "mukai_fi_admissible": True,
+    }
+
+    cand_p2_o7 = {
+        **base_cand,
+        "id": "KS_74_4_P2_r6",
+        "polytope_id": "KS_74_4_01",
+        "S_type": "P2",
+        "o7_hits_S": True,
+    }
+    cand_f0_o7_disjoint = {
+        **base_cand,
+        "id": "KS_74_4_F0_r6_O7disjoint",
+        "polytope_id": "KS_74_4_01",
+        "S_type": "F0",
+        "r_S": 2,
+        "o7_hits_S": False,
+        "o3_on_S": 4,
+        "o3_count": 25,
+        "sum_chi_o7": 135,
+        "neutral_condenser_rank": 72,
+        "e3_condenser_count": 56,
+        "so8_condenser_count": 16,
+    }
+    cand_f0_o7_hit = {
+        **cand_f0_o7_disjoint,
+        "id": "KS_74_4_F0_r6_O7hit",
+        "o7_hits_S": True,
+    }
+    cand_p2_o7_disjoint = {
+        **cand_p2_o7,
+        "id": "KS_74_4_P2_r6_O7disjoint",
+        "o7_hits_S": False,
+    }
+    cand_dp1_o7 = {
+        **cand_p2_o7,
+        "id": "KS_74_4_dP1_r6",
+        "S_type": "dP1",
+        "o7_hits_S": True,
+    }
+
+    # Test 2-mark colliding surface intake (P2 ray 6 + O7-disjoint F0 ray 6)
+    in_collide = tmp_path / "b1b_collide.json"
+    out_collide = tmp_path / "b1b_collide_out.json"
+    in_collide.write_text(
+        json.dumps({"candidates": [cand_p2_o7, cand_f0_o7_disjoint]}),
+        encoding="utf-8",
+    )
+    run_b1_handoff(in_collide, out_collide)
+    res_col = json.loads(out_collide.read_text(encoding="utf-8"))
+    assert res_col["evaluated_count"] == 2
+    assert res_col["certified_h3_minus_lcs_trilayer_with_pfv_count"] == 2
+    assert res_col["exported_certified_pfv_witness_rows_count"] == 136
+    assert res_col["distinct_certified_pfv_flux_tuples_count"] == 68
+
+    r_p2, r_f0 = res_col["results"]
+    assert r_p2["b2_vertex_hash_id"] == r_f0["b2_vertex_hash_id"] == "ks_h74_4_83725afcb6a8"
+    assert r_p2["b1_mark_key"]["target_ray"] == r_f0["b1_mark_key"]["target_ray"] == 6
+    assert r_p2["b1_mark_key"] != r_f0["b1_mark_key"]
+    assert r_p2["short_range_gravity_intake"] == {"model": "unmatched"}
+    assert r_f0["short_range_gravity_intake"] == {"model": "unmatched"}
+    assert set(r_p2["short_range_gravity_intake"].keys()) == {"model"}
+    assert set(r_f0["short_range_gravity_intake"].keys()) == {"model"}
+
+    # P2 mark: ONLY dP0 quiver rows, SU(7)xSO(3) PASS with +121/4
+    assert len(r_p2["quiver_rows"]) == 3
+    assert all(q["S_type"] == "dP0" for q in r_p2["quiver_rows"])
+    p2_su7 = next(q for q in r_p2["quiver_rows"] if q["quiver_model_id"] == "dP0_orient_SO3_SU7")
+    assert p2_su7["grade"] == "PASS"
+    assert p2_su7["net_margin_after_local_quiver"] == "121/4"
+    assert p2_su7["orientifold_template_status"] == "MATCHED_LOCAL_O7_ON_S"
+
+    # O7-disjoint F0 mark: ZERO dP0 rows; ONLY F0 row with O7+ margin strictly OPEN & mod-2 FAIL
+    assert len(r_f0["quiver_rows"]) == 1
+    assert all(q["S_type"] == "F0" for q in r_f0["quiver_rows"])
+    f0_row = r_f0["quiver_rows"][0]
+    assert f0_row["quiver_model_id"] == "F0_orient_same_sign_antisym_SU6_U2"
+    assert f0_row["orientifold_template_status"] == "OUT_OF_SCOPE_O7_DISJOINT_MARK_NO_LOCAL_O7_PLUS"
+    assert f0_row["deltaQ_local_quotient"] == "OPEN_o7_disjoint_mark_requires_O3_compatible_embedding"
+    assert f0_row["net_margin_after_local_quiver"] is None
+    assert f0_row["checks"]["tadpole_margin_nonnegative"] == "OPEN"
+    assert f0_row["checks"]["three_generations"] is False
+    assert f0_row["grade"] == "FAIL"
+    assert r_f0["b1_mark_provenance"]["o3_on_S"] == 4
+
+    # Test O7-hitting F0, O7-disjoint P2, and dP1 marks directly via evaluate_polytope_pfv_against_quivers
+    from chiral_quiver import build_b1_intake_quiver_catalog, evaluate_polytope_pfv_against_quivers
+
+    cat = build_b1_intake_quiver_catalog()
+    top_pfv = [r_p2["top_pfv_by_lowest_Q"][0]]
+
+    q_f0_hit = evaluate_polytope_pfv_against_quivers(
+        {**cand_f0_o7_hit, "S_type": "F0", "top_pfv_by_lowest_Q": top_pfv}, cat
+    )
+    assert len(q_f0_hit) == 1 and q_f0_hit[0]["S_type"] == "F0"
+    assert q_f0_hit[0]["orientifold_template_status"] == "MATCHED_LOCAL_O7_ON_S"
+    assert q_f0_hit[0]["deltaQ_local_quotient"] == "3"
+    assert q_f0_hit[0]["net_margin_after_local_quiver"] == "30"
+    assert q_f0_hit[0]["checks"]["tadpole_margin_nonnegative"] is True
+    assert quiver_row_grade(q_f0_hit[0]["checks"]) == "FAIL"
+
+    q_p2_disj = evaluate_polytope_pfv_against_quivers(
+        {**cand_p2_o7_disjoint, "S_type": "P2", "top_pfv_by_lowest_Q": top_pfv}, cat
+    )
+    p2_disj_su7 = next(q for q in q_p2_disj if q["quiver_model_id"] == "dP0_orient_SO3_SU7")
+    assert p2_disj_su7["orientifold_template_status"] == "OUT_OF_SCOPE_O7_DISJOINT_MARK_NO_LOCAL_O7_PLUS"
+    assert p2_disj_su7["net_margin_after_local_quiver"] is None
+    assert p2_disj_su7["checks"]["tadpole_margin_nonnegative"] == "OPEN"
+    assert quiver_row_grade(p2_disj_su7["checks"]) == "OPEN"
+
+    q_dp1 = evaluate_polytope_pfv_against_quivers(
+        {**cand_dp1_o7, "S_type": "dP1", "top_pfv_by_lowest_Q": top_pfv}, cat
+    )
+    assert len(q_dp1) == 2 and all(q["S_type"] == "dP1" for q in q_dp1)
+
+    # Unknown S_type must fail closed
+    in_bad = tmp_path / "b1b_bad_surface.json"
+    in_bad.write_text(
+        json.dumps({"candidates": [{**cand_p2_o7, "S_type": "dP99"}]}),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="Unsupported surface type"):
+        run_b1_handoff(in_bad, tmp_path / "out_bad.json")
