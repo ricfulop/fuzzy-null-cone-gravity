@@ -1,7 +1,14 @@
-# E-Schema v3.3.16 handoff audit
+# E-Schema v3.3.17 handoff audit
 
 Date: 2026-12-05
 Scope: registry-wide placement and linkage checks for candidate axiverse screen evidence, plus strict placement of axiverse assessments. Order-independent reuse of the same fully bound current-exclusion record remains supported. No Link 3 candidate was scored and no compute job was launched.
+
+## v3.3.17 change
+
+- Decisive aggregates reject placeholder `candidate_id`, `model_class`, and template `class_scope` values, including leading-space `REPLACE_WITH_` candidate IDs. Out-of-scope corridor rows in a decisive aggregate require at least one evidence record.
+- A single-Yukawa term requires both scored coordinates and permits only `alpha`, `lambda_um`, and the optional `sign` / `sign_convention` fields. Supplied malformed `short_range_lambda_um` values (inverted intervals, booleans, extra-key interval objects, and lists) are rejected; absent, null, and valid open intervals keep their existing unresolved handling.
+- `applicable: false` axiverse records may contain only `applicable`, `status`, and `scope_reason`. Because applicability is not derived from a pinned candidate profile, any such row caps an otherwise all-surviving axiverse assessment at `unresolved`; a separately replayed exclusion can still determine `incompatible`. This closes the nested applicability promotion without asserting that the declared scope is physically verified.
+- Added regressions for each reported placeholder, term-shape, out-of-scope evidence, malformed-wavelength, and nested-applicability case. The isolated suite passed **183/183** in `13.82s` with `-W error`; template validation, strict JSON parsing of four contract/reference files, and `git diff --check` passed. No compute job was launched.
 
 ## v3.3.16 change
 

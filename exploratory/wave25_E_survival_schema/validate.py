@@ -883,6 +883,7 @@ def _axiverse_assessment_errors(
                 linked_exact_bhsr_ids.append(linked_id)
 
     applicable_statuses: list[str] = []
+    has_non_applicable_subcorridor = False
     for subcorridor_id in ("bhsr", "qcd_cooling", "ula_structure"):
         data = assessment[subcorridor_id]
         if not isinstance(data, dict) or type(data.get("applicable")) is not bool:
@@ -924,10 +925,16 @@ def _axiverse_assessment_errors(
             continue
         status = data.get("status")
         if data["applicable"] is False:
+            has_non_applicable_subcorridor = True
             if evaluation_method == EXACT_RATIONAL_DIRECT_BHSR_METHOD:
                 errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: exact method cannot be used for a non-applicable subcorridor")
             if "evidence_id" in data:
                 errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: non-applicable subcorridor cannot carry candidate-screen evidence")
+            unexpected_fields = set(data) - {"applicable", "status", "scope_reason"}
+            if unexpected_fields:
+                errors.append(
+                    f"axiverse_fa_and_superradiance/{subcorridor_id}: non-applicable subcorridor cannot carry prediction or evidence fields"
+                )
             if status != "NOT_APPLICABLE" or not isinstance(data.get("scope_reason"), str) or not data["scope_reason"].strip():
                 errors.append(f"axiverse_fa_and_superradiance/{subcorridor_id}: non-applicable scope requires NOT_APPLICABLE and a reason")
             continue
@@ -1012,7 +1019,10 @@ def _axiverse_assessment_errors(
         expected_status = "unresolved"
     elif "EXCLUDED" in applicable_statuses:
         expected_status = "incompatible"
-    elif all(status == "SURVIVES_DAY0" for status in applicable_statuses):
+    elif (
+        all(status == "SURVIVES_DAY0" for status in applicable_statuses)
+        and not has_non_applicable_subcorridor
+    ):
         expected_status = "compatible"
     else:
         expected_status = "unresolved"
@@ -1038,6 +1048,10 @@ def _candidate_yukawa_terms_match(parameters: dict[str, Any]) -> bool:
     if not isinstance(terms, list) or len(terms) != 1 or not isinstance(terms[0], dict):
         return False
     term = terms[0]
+    if not {"alpha", "lambda_um"}.issubset(term) or not set(term).issubset(
+        {"alpha", "lambda_um", "sign", "sign_convention"}
+    ):
+        return False
     if not _same_interval(term.get("alpha"), parameters.get("short_range_alpha")):
         return False
     if not _same_interval(term.get("lambda_um"), parameters.get("short_range_lambda_um")):
@@ -1124,8 +1138,27 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
     candidate_parameters = candidate["parameters"]
     if document["aggregate"]["status"] in {"excluded", "survives_day0"}:
         candidate_id = candidate.get("candidate_id")
-        if not isinstance(candidate_id, str) or not candidate_id.strip() or candidate_id.startswith("REPLACE_WITH_"):
+        if (
+            not isinstance(candidate_id, str)
+            or not candidate_id.strip()
+            or candidate_id.strip().upper().startswith("REPLACE_WITH_")
+        ):
             errors.append("decisive aggregate requires a non-placeholder candidate_id")
+        model_class = candidate.get("model_class")
+        if (
+            not isinstance(model_class, str)
+            or not model_class.strip()
+            or model_class.strip().upper().startswith("REPLACE_WITH_")
+        ):
+            errors.append("decisive aggregate requires a non-placeholder model_class")
+        class_scope = candidate.get("class_scope")
+        if (
+            not isinstance(class_scope, str)
+            or not class_scope.strip()
+            or "REPLACE_WITH_" in class_scope.strip().upper()
+            or class_scope.strip() == "State the parameter region and assumptions this candidate represents."
+        ):
+            errors.append("decisive aggregate requires a candidate-specific class_scope")
         try:
             actual_parameter_digest = _parameter_digest(candidate_parameters)
         except ValueError:
@@ -1179,6 +1212,13 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
                     f"{cid}: every candidate axiverse screen evidence record must be linked by a check"
                 )
         check_statuses = [check["status"] for check in checks]
+
+        if (
+            document["aggregate"]["status"] in {"excluded", "survives_day0"}
+            and applicability == "out_of_scope"
+            and not source_ids
+        ):
+            errors.append(f"{cid}: a decisive aggregate requires evidence for every out-of-scope corridor")
 
         check_ids = [check["check_id"] for check in checks]
         if len(check_ids) != len(set(check_ids)):
@@ -1475,6 +1515,20 @@ def _semantic_errors(document: dict[str, Any]) -> list[str]:
                 errors.append("non-positive or sign-uncertain alpha requires an unresolved short-range template check")
             if any(check["status"] not in {"unresolved", "not_applicable"} for check in short_range["checks"]):
                 errors.append("non-positive or sign-uncertain alpha cannot receive a Yukawa verdict")
+
+    short_lambda = candidate_parameters.get("short_range_lambda_um")
+    explicit_missing_lambda_interval = (
+        isinstance(short_lambda, dict)
+        and set(short_lambda) == {"lower", "upper"}
+        and short_lambda["lower"] is None
+        and short_lambda["upper"] is None
+    )
+    if (
+        short_lambda is not None
+        and _numeric_interval(short_lambda) is None
+        and not explicit_missing_lambda_interval
+    ):
+        errors.append("short_range_lambda_um must be a number or a lower/upper interval")
 
     required_rows = [row for row in corridors if row["required"]]
     failed = [

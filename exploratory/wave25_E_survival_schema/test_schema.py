@@ -11,6 +11,7 @@ from fractions import Fraction
 import pytest
 
 from validate import (
+    CANDIDATE_AXIVERSE_SCREEN_CLAIM,
     CANDIDATE_YUKAWA_TEMPLATE_CLAIM,
     CORRIDOR_IDS,
     _comparison_outcome,
@@ -101,7 +102,7 @@ def synthetic_candidate() -> dict:
         "corridors": corridors,
         "aggregate": {
             "status": "survives_day0",
-            "rule_version": "3.3.16",
+            "rule_version": "3.3.17",
             "required_corridors": sorted(CORRIDOR_IDS),
         },
         "limitations": ["Synthetic fixture only; no physics claim."],
@@ -531,6 +532,61 @@ def _install_axiverse_assessment(document: dict, status: str = "SURVIVES_DAY0") 
     return row
 
 
+def _install_all_axiverse_subcorridors_survive(document: dict) -> dict:
+    """Build a positive compatibility control without self-declared N/A rows."""
+    row = _install_axiverse_assessment(document, "SURVIVES_DAY0")
+    candidate = document["candidate"]
+    parameters = candidate["parameters"]
+    parameters["axiverse_subcorridors"]["qcd_cooling"].update(
+        {
+            "applicable": True,
+            "status": "SURVIVES_DAY0",
+            "qcd_model_class": "KSVZ",
+            "f_a_GeV": 1.0e12,
+        }
+    )
+    parameters["axiverse_subcorridors"]["qcd_cooling"].pop("scope_reason", None)
+    parameters["axiverse_subcorridors"]["ula_structure"].update(
+        {
+            "applicable": True,
+            "status": "SURVIVES_DAY0",
+            "m_a_eV": 1.0e-28,
+            "omega_a_h2": 0.0,
+        }
+    )
+    parameters["axiverse_subcorridors"]["ula_structure"].pop("scope_reason", None)
+    axis_reference = strict_json_loads((HERE / "axiverse_reference.json").read_text(encoding="utf-8"))
+    check = row["checks"][0]
+    for subcorridor_id in ("qcd_cooling", "ula_structure"):
+        evidence_id = f"synthetic-axiverse-{subcorridor_id}"
+        row["evidence"].append(
+            {
+                "kind": "candidate_axiverse_screen",
+                "identifier": evidence_id,
+                "locator": "unit-test fixture",
+                "claim": CANDIDATE_AXIVERSE_SCREEN_CLAIM,
+                "candidate_axiverse_screen": {
+                    "candidate_id": candidate["candidate_id"],
+                    "parameter_set_sha256": "0" * 64,
+                    "reference_id": axis_reference["reference_id"],
+                    "owner_commit": axis_reference["owner_commit"],
+                    "design_gate_sha256": axis_reference["design_gate_sha256"],
+                    "handoff_sha256": axis_reference["handoff_sha256"],
+                    "verdict_py_sha256": axis_reference["verdict_py_sha256"],
+                    "subcorridor_id": subcorridor_id,
+                    "status": "SURVIVES_DAY0",
+                    "scope_verified": True,
+                    "applicable": True,
+                },
+            }
+        )
+        parameters["axiverse_subcorridors"][subcorridor_id]["evidence_id"] = evidence_id
+        check["evidence_ids"].append(evidence_id)
+    check["axiverse_assessment"]["status"] = "SURVIVES_DAY0"
+    _rebind_axiverse_parameter_digest(document)
+    return row
+
+
 def _rebind_axiverse_parameter_digest(document: dict) -> None:
     candidate = document["candidate"]
     candidate["parameter_set_sha256"] = _parameter_digest(candidate["parameters"])
@@ -879,6 +935,9 @@ def test_short_range_exclusion_requires_candidate_single_term_template(template_
         [{"alpha": 1, "lambda_um": Decimal("100.0000000000000000001")}],
         [{"alpha": -5, "lambda_um": 40}],
         [{"alpha": 1, "lambda_um": 40, "sign": "repulsive"}],
+        [{"alpha": 1, "lambda_um": 40, "lambda_units": "mm"}],
+        [{"alpha": 1, "lambda_um": 40, "is_attractive": False}],
+        [{"alpha": 1, "lambda_um": 40, "lambda_m": 0.04}],
     ],
 )
 def test_yukawa_term_list_must_match_exact_scored_coordinates(terms: object) -> None:
@@ -907,6 +966,27 @@ def test_one_typed_record_can_cover_template_and_response_roles() -> None:
     validate_document(document)
 
 
+def test_single_yukawa_term_accepts_only_registered_optional_metadata() -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"].update(
+        {
+            "short_range_alpha": 1,
+            "short_range_lambda_um": 40,
+            "short_range_yukawa_terms": [
+                {
+                    "alpha": 1,
+                    "lambda_um": 40,
+                    "sign": "attractive",
+                    "sign_convention": "positive_is_attractive",
+                }
+            ],
+        }
+    )
+    _install_yukawa_box(document, "incompatible")
+    _rebind_short_range_parameter_digest(document)
+    validate_document(document)
+
+
 def test_short_range_template_evidence_must_match_candidate_class_scope() -> None:
     document = synthetic_candidate()
     document["candidate"]["parameters"].update({"short_range_alpha": 1, "short_range_lambda_um": 40})
@@ -923,6 +1003,45 @@ def test_short_range_nonpositive_wavelength_stays_unresolved(lambda_um: object) 
     document["candidate"]["parameters"]["short_range_lambda_um"] = lambda_um
     row = _install_yukawa_box(document, "unresolved")
     row["checks"][0]["unresolved_reason"] = "invalid_candidate_input"
+    validate_document(document)
+
+
+@pytest.mark.parametrize(
+    "lambda_um",
+    [
+        {"lower": 80, "upper": 50},
+        True,
+        {"lower": 40, "upper": 50, "units": "mm"},
+        [40, 50],
+    ],
+    ids=["inverted", "boolean", "extra-key", "list"],
+)
+def test_malformed_supplied_wavelength_is_rejected(lambda_um: object) -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"]["short_range_lambda_um"] = lambda_um
+    row = next(c for c in document["corridors"] if c["corridor_id"] == "short_range_gravity")
+    row["applicability"] = "in_scope"
+    row.pop("scope_reason", None)
+    row["status"] = "unresolved"
+    row["checks"][0]["status"] = "unresolved"
+    row["checks"][0]["unresolved_reason"] = "missing_prediction"
+    document["aggregate"]["status"] = "unresolved"
+    document["candidate"]["parameter_set_sha256"] = _parameter_digest(document["candidate"]["parameters"])
+    with pytest.raises(ValueError, match="short_range_lambda_um must be a number or a lower/upper interval"):
+        validate_document(document)
+
+
+def test_all_null_wavelength_interval_remains_missing_prediction() -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"]["short_range_lambda_um"] = {"lower": None, "upper": None}
+    row = next(c for c in document["corridors"] if c["corridor_id"] == "short_range_gravity")
+    row["applicability"] = "in_scope"
+    row.pop("scope_reason", None)
+    row["status"] = "unresolved"
+    row["checks"][0]["status"] = "unresolved"
+    row["checks"][0]["unresolved_reason"] = "missing_prediction"
+    document["aggregate"]["status"] = "unresolved"
+    document["candidate"]["parameter_set_sha256"] = _parameter_digest(document["candidate"]["parameters"])
     validate_document(document)
 
 
@@ -948,8 +1067,53 @@ def test_axiverse_decisive_status_requires_verified_stabilized_inputs(status: st
 @pytest.mark.parametrize("owner_status", ["SURVIVES_DAY0", "EXCLUDED", "OPEN", "FLAGGED_FOR_FOLLOWUP"])
 def test_valid_candidate_bound_axiverse_owner_result_is_accepted(owner_status: str) -> None:
     document = synthetic_candidate()
-    _install_axiverse_assessment(document, owner_status)
+    if owner_status == "SURVIVES_DAY0":
+        _install_all_axiverse_subcorridors_survive(document)
+    else:
+        _install_axiverse_assessment(document, owner_status)
     validate_document(document)
+
+
+@pytest.mark.parametrize("subcorridor_id", ["bhsr", "qcd_cooling", "ula_structure"])
+def test_non_applicable_axiverse_row_cannot_retain_physics_inputs(subcorridor_id: str) -> None:
+    document = synthetic_candidate()
+    _install_axiverse_assessment(document, "SURVIVES_DAY0")
+    data = document["candidate"]["parameters"]["axiverse_subcorridors"][subcorridor_id]
+    if subcorridor_id == "bhsr":
+        data.update({"route": "direct", "m_a_eV": 2e-13, "f_pert_GeV": 1e16})
+        data["applicable"] = False
+        data["status"] = "NOT_APPLICABLE"
+        data["scope_reason"] = "No supported BHSR route."
+    elif subcorridor_id == "qcd_cooling":
+        data.update({"f_a_GeV": 1e8, "qcd_model_class": "KSVZ"})
+    else:
+        data.update({"m_a_eV": 1e-28, "omega_a_h2": 0.05})
+    _rebind_axiverse_parameter_digest(document)
+    with pytest.raises(ValueError, match="cannot carry prediction or evidence fields"):
+        validate_document(document)
+
+
+@pytest.mark.parametrize("subcorridor_id", ["bhsr", "qcd_cooling", "ula_structure"])
+def test_not_applicable_axiverse_row_cannot_upgrade_all_survivors(subcorridor_id: str) -> None:
+    document = synthetic_candidate()
+    _install_all_axiverse_subcorridors_survive(document)
+    parameters = document["candidate"]["parameters"]
+    data = parameters["axiverse_subcorridors"][subcorridor_id]
+    evidence_id = data.pop("evidence_id")
+    data.clear()
+    data.update(
+        {
+            "applicable": False,
+            "status": "NOT_APPLICABLE",
+            "scope_reason": "No registered applicability derivation is supplied.",
+        }
+    )
+    axis = next(c for c in document["corridors"] if c["corridor_id"] == "axiverse_fa_and_superradiance")
+    axis["evidence"] = [record for record in axis["evidence"] if record["identifier"] != evidence_id]
+    axis["checks"][0]["evidence_ids"].remove(evidence_id)
+    _rebind_axiverse_parameter_digest(document)
+    with pytest.raises(ValueError, match="candidate verdict must be unresolved"):
+        validate_document(document)
 
 
 def test_axiverse_status_is_replayed_from_pinned_owner_inputs() -> None:
@@ -1506,10 +1670,19 @@ def test_supported_failed_corridor_produces_excluded_result() -> None:
     validate_document(document)
 
 
-def test_decisive_aggregate_rejects_placeholder_candidate_identity() -> None:
+@pytest.mark.parametrize(
+    "field,value,error",
+    [
+        ("candidate_id", "REPLACE_WITH_LINK3_CANDIDATE_ID", "non-placeholder candidate_id"),
+        ("candidate_id", "  REPLACE_WITH_LINK3_CANDIDATE_ID", "non-placeholder candidate_id"),
+        ("model_class", "REPLACE_WITH_SCOPED_MODEL_CLASS", "non-placeholder model_class"),
+        ("class_scope", "State the parameter region and assumptions this candidate represents.", "candidate-specific class_scope"),
+    ],
+)
+def test_decisive_aggregate_rejects_placeholder_candidate_identity(field: str, value: str, error: str) -> None:
     document = synthetic_candidate()
-    document["candidate"]["candidate_id"] = "REPLACE_WITH_LINK3_CANDIDATE_ID"
-    with pytest.raises(ValueError, match="non-placeholder candidate_id"):
+    document["candidate"][field] = value
+    with pytest.raises(ValueError, match=error):
         validate_document(document)
 
 
@@ -1531,6 +1704,28 @@ def test_out_of_scope_corridor_cannot_hide_candidate_specific_inputs(
     document["candidate"]["parameters"].update(parameters)
     document["candidate"]["parameter_set_sha256"] = _parameter_digest(document["candidate"]["parameters"])
     with pytest.raises(ValueError, match="cannot be marked out_of_scope"):
+        validate_document(document)
+
+
+def test_decisive_aggregate_requires_evidence_for_out_of_scope_corridors() -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"].update(
+        {"tensor_to_scalar_r": 0.5, "delta_neff": 2.0, "sum_m_nu_eV": 1.5}
+    )
+    document["candidate"]["parameter_set_sha256"] = _parameter_digest(document["candidate"]["parameters"])
+    for row in document["corridors"]:
+        if row["corridor_id"] == "proton_decay":
+            continue
+        row["applicability"] = "out_of_scope"
+        row["scope_reason"] = "x"
+        row["status"] = "not_applicable"
+        row["evidence"] = []
+        for check in row["checks"]:
+            check["status"] = "not_applicable"
+            check["evidence_ids"] = []
+            check.pop("comparison", None)
+            check.pop("unresolved_reason", None)
+    with pytest.raises(ValueError, match="requires evidence for every out-of-scope corridor"):
         validate_document(document)
 
 
