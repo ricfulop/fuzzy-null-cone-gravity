@@ -6,6 +6,7 @@
     "T34": "PASS",
     "T34_gap_claim": "FAIL",
     "constants": "PASS",
+    "pairs": "PASS",
     "points": "PASS",
     "rule_b": "PASS"
   },
@@ -15,12 +16,12 @@
       "exact_minimum_gap_eV": "0.000163049977",
       "holds": false,
       "nearest_fixture": "B12",
-      "non_footprint_edges_with_fixtures": 19,
+      "non_footprint_edges_with_fixtures": 21,
       "printed_bound_eV": "1.6305e-4"
     }
   },
   "counts": {
-    "candidate_edges": 31,
+    "candidate_edges": 30,
     "footprint": [
       "IO box3 floor",
       "IO central floor",
@@ -32,199 +33,44 @@
       "S_min(IO, 0.0225)",
       "S_min(NO, 0.0225)"
     ],
+    "non_footprint_reached_edges": 20,
     "point_expectations": 44,
+    "reached_edges": 29,
     "references": 9
   },
-  "decision": "D57",
+  "decision": "D58",
   "edges": [
     {
-      "bracket_41_hi_eV": "0.05782622891518042194946451900084384241393",
-      "bracket_41_lo_eV": "0.05782622891518042194946451900084384241392",
-      "corner": "min",
+      "bracket_41_hi_eV": "0.05878431004734465005886877119732399109608",
+      "bracket_41_lo_eV": "0.05878431004734465005886877119732399109607",
+      "corner": "best",
       "crossing_intervals": [
         "I14",
-        "I21"
+        "I24"
       ],
-      "edge_label": "MARGINAL_OSC",
+      "edge_label": "SURVIVES_OSC_LCDM",
       "footprint": true,
-      "in_box_label": "MARGINAL_OSC",
+      "in_box_label": "SURVIVES_OSC_LCDM",
       "lightest_eV": "0",
-      "name": "NO box3 floor",
+      "name": "NO central floor",
       "near_fixtures": [
-        "B17",
-        "B18",
-        "B27",
-        "I20",
-        "I21",
-        "I22"
+        "B19",
+        "B20",
+        "B28",
+        "I23",
+        "I24",
+        "I25"
       ],
       "nearest_fixture": null,
       "nearest_fixture_sum_gap_eV": null,
       "ordering": "NO",
-      "outside_label": "FAIL_OSC",
+      "outside_label": "MARGINAL_OSC",
       "radicands_with_x2": [
-        "0.0000692",
-        "0.002451"
+        "0.0000749",
+        "0.002513"
       ],
+      "reached": true,
       "tag": "T32"
-    },
-    {
-      "corner": "min",
-      "crossing_intervals": [],
-      "footprint": false,
-      "lightest_eV": "0.005",
-      "name": "S_min(NO, 0.005)",
-      "near_fixtures": [],
-      "nearest_fixture": "R10",
-      "nearest_fixture_sum_gap_eV": "0.000534910335",
-      "ordering": "NO",
-      "radicands_with_x2": [
-        "0.0000942",
-        "0.002476"
-      ]
-    },
-    {
-      "corner": "max",
-      "crossing_intervals": [],
-      "footprint": false,
-      "lightest_eV": "0.005",
-      "name": "S_max(NO, 0.005)",
-      "near_fixtures": [],
-      "nearest_fixture": "R10",
-      "nearest_fixture_sum_gap_eV": "0.001290923367",
-      "ordering": "NO",
-      "radicands_with_x2": [
-        "0.0001055",
-        "0.002603"
-      ]
-    },
-    {
-      "corner": "min",
-      "crossing_intervals": [],
-      "footprint": false,
-      "lightest_eV": "0.02",
-      "name": "S_min(NO, 0.020)",
-      "near_fixtures": [],
-      "nearest_fixture": "I04",
-      "nearest_fixture_sum_gap_eV": "0.003944218797",
-      "ordering": "NO",
-      "radicands_with_x2": [
-        "0.0004692",
-        "0.002851"
-      ]
-    },
-    {
-      "corner": "max",
-      "crossing_intervals": [],
-      "footprint": false,
-      "lightest_eV": "0.02",
-      "name": "S_max(NO, 0.020)",
-      "near_fixtures": [],
-      "nearest_fixture": "I04",
-      "nearest_fixture_sum_gap_eV": "0.002508635185",
-      "ordering": "NO",
-      "radicands_with_x2": [
-        "0.0004805",
-        "0.002978"
-      ]
-    },
-    {
-      "corner": "min",
-      "crossing_intervals": [],
-      "footprint": false,
-      "lightest_eV": "0.021",
-      "name": "S_min(NO, 0.021)",
-      "near_fixtures": [],
-      "nearest_fixture": null,
-      "nearest_fixture_sum_gap_eV": null,
-      "ordering": "NO",
-      "radicands_with_x2": [
-        "0.0005102",
-        "0.002892"
-      ]
-    },
-    {
-      "corner": "max",
-      "crossing_intervals": [],
-      "footprint": false,
-      "lightest_eV": "0.021",
-      "name": "S_max(NO, 0.021)",
-      "near_fixtures": [],
-      "nearest_fixture": null,
-      "nearest_fixture_sum_gap_eV": null,
-      "ordering": "NO",
-      "radicands_with_x2": [
-        "0.0005215",
-        "0.003019"
-      ]
-    },
-    {
-      "corner": "min",
-      "crossing_intervals": [],
-      "footprint": false,
-      "lightest_eV": "0.022",
-      "name": "S_min(NO, 0.022)",
-      "near_fixtures": [],
-      "nearest_fixture": "I05",
-      "nearest_fixture_sum_gap_eV": "0.000304155637",
-      "ordering": "NO",
-      "radicands_with_x2": [
-        "0.0005532",
-        "0.002935"
-      ]
-    },
-    {
-      "bracket_41_hi_eV": "0.10109455007006113415229860384593750575125",
-      "bracket_41_lo_eV": "0.10109455007006113415229860384593750575124",
-      "corner": "max",
-      "crossing_intervals": [
-        "I05"
-      ],
-      "edge_label": "UNRESOLVED_CONVENTION",
-      "footprint": true,
-      "in_box_label": "UNRESOLVED_CONVENTION",
-      "lightest_eV": "0.022",
-      "name": "S_max(NO, 0.022)",
-      "near_fixtures": [],
-      "nearest_fixture": null,
-      "nearest_fixture_sum_gap_eV": null,
-      "ordering": "NO",
-      "outside_label": "FAIL_OSC",
-      "radicands_with_x2": [
-        "0.0005645",
-        "0.003062"
-      ],
-      "tag": "T33"
-    },
-    {
-      "corner": "min",
-      "crossing_intervals": [],
-      "footprint": false,
-      "lightest_eV": "0.0222",
-      "name": "S_min(NO, 0.0222)",
-      "near_fixtures": [],
-      "nearest_fixture": "R06",
-      "nearest_fixture_sum_gap_eV": "0.000835451758",
-      "ordering": "NO",
-      "radicands_with_x2": [
-        "0.00056204",
-        "0.00294384"
-      ]
-    },
-    {
-      "corner": "max",
-      "crossing_intervals": [],
-      "footprint": false,
-      "lightest_eV": "0.0222",
-      "name": "S_max(NO, 0.0222)",
-      "near_fixtures": [],
-      "nearest_fixture": "R06",
-      "nearest_fixture_sum_gap_eV": "0.000559679586",
-      "ordering": "NO",
-      "radicands_with_x2": [
-        "0.00057334",
-        "0.00307084"
-      ]
     },
     {
       "bracket_41_hi_eV": "0.1008691420896633098730462986203873391757",
@@ -256,6 +102,7 @@
         "0.00057545",
         "0.00295725"
       ],
+      "reached": true,
       "tag": "T32"
     },
     {
@@ -284,234 +131,7 @@
         "0.00058675",
         "0.00308425"
       ],
-      "tag": "T32"
-    },
-    {
-      "corner": "min",
-      "crossing_intervals": [],
-      "footprint": false,
-      "lightest_eV": "0.023",
-      "name": "S_min(NO, 0.023)",
-      "near_fixtures": [],
-      "nearest_fixture": "B11",
-      "nearest_fixture_sum_gap_eV": "0.000952496261",
-      "ordering": "NO",
-      "radicands_with_x2": [
-        "0.0005982",
-        "0.00298"
-      ]
-    },
-    {
-      "corner": "max",
-      "crossing_intervals": [],
-      "footprint": false,
-      "lightest_eV": "0.023",
-      "name": "S_max(NO, 0.023)",
-      "near_fixtures": [],
-      "nearest_fixture": "B11",
-      "nearest_fixture_sum_gap_eV": "0.000428523829",
-      "ordering": "NO",
-      "radicands_with_x2": [
-        "0.0006095",
-        "0.003107"
-      ]
-    },
-    {
-      "corner": "min",
-      "crossing_intervals": [],
-      "footprint": false,
-      "lightest_eV": "0.024",
-      "name": "S_min(NO, 0.024)",
-      "near_fixtures": [],
-      "nearest_fixture": "R11",
-      "nearest_fixture_sum_gap_eV": "0.000181033797",
-      "ordering": "NO",
-      "radicands_with_x2": [
-        "0.0006452",
-        "0.003027"
-      ]
-    },
-    {
-      "corner": "max",
-      "crossing_intervals": [],
-      "footprint": false,
-      "lightest_eV": "0.024",
-      "name": "S_max(NO, 0.024)",
-      "near_fixtures": [],
-      "nearest_fixture": "R11",
-      "nearest_fixture_sum_gap_eV": "0.001182740279",
-      "ordering": "NO",
-      "radicands_with_x2": [
-        "0.0006565",
-        "0.003154"
-      ]
-    },
-    {
-      "bracket_41_hi_eV": "0.09758237272825771894708531663029085936655",
-      "bracket_41_lo_eV": "0.09758237272825771894708531663029085936654",
-      "corner": "min",
-      "crossing_intervals": [
-        "I27"
-      ],
-      "edge_label": "MARGINAL_OSC",
-      "footprint": true,
-      "in_box_label": "MARGINAL_OSC",
-      "lightest_eV": "0",
-      "name": "IO box3 floor",
-      "near_fixtures": [
-        "B21",
-        "B22",
-        "B29",
-        "I26",
-        "I27",
-        "I28"
-      ],
-      "nearest_fixture": null,
-      "nearest_fixture_sum_gap_eV": null,
-      "ordering": "IO",
-      "outside_label": "FAIL_OSC",
-      "radicands_with_x2": [
-        "0.002421",
-        "0.0023405"
-      ],
-      "tag": "T32"
-    },
-    {
-      "bracket_41_hi_eV": "0.12995900992914688563471527454828623050805",
-      "bracket_41_lo_eV": "0.12995900992914688563471527454828623050804",
-      "corner": "min",
-      "crossing_intervals": [],
-      "edge_label": "SURVIVES_OSC_LCDM",
-      "footprint": true,
-      "in_box_label": "SURVIVES_OSC_LCDM",
-      "lightest_eV": "0.0225",
-      "name": "S_min(IO, 0.0225)",
-      "near_fixtures": [
-        "B05",
-        "B06"
-      ],
-      "nearest_fixture": null,
-      "nearest_fixture_sum_gap_eV": null,
-      "ordering": "IO",
-      "outside_label": "FAIL_OSC",
-      "radicands_with_x2": [
-        "0.00292725",
-        "0.00284675"
-      ],
-      "tag": "T33"
-    },
-    {
-      "bracket_41_hi_eV": "0.13238268015977133671650829569276814529923",
-      "bracket_41_lo_eV": "0.13238268015977133671650829569276814529922",
-      "corner": "max",
-      "crossing_intervals": [
-        "I11"
-      ],
-      "edge_label": "SURVIVES_OSC_LCDM",
-      "footprint": true,
-      "in_box_label": "SURVIVES_OSC_LCDM",
-      "lightest_eV": "0.0225",
-      "name": "S_max(IO, 0.0225)",
-      "near_fixtures": [],
-      "nearest_fixture": null,
-      "nearest_fixture_sum_gap_eV": null,
-      "ordering": "IO",
-      "outside_label": "FAIL_OSC",
-      "radicands_with_x2": [
-        "0.00305325",
-        "0.00298405"
-      ],
-      "tag": "T33"
-    },
-    {
-      "corner": "min",
-      "crossing_intervals": [],
-      "footprint": false,
-      "lightest_eV": "0.024",
-      "name": "S_min(IO, 0.024)",
-      "near_fixtures": [],
-      "nearest_fixture": "B13",
-      "nearest_fixture_sum_gap_eV": "0.000250507796",
-      "ordering": "IO",
-      "radicands_with_x2": [
-        "0.002997",
-        "0.0029165"
-      ]
-    },
-    {
-      "corner": "max",
-      "crossing_intervals": [],
-      "footprint": false,
-      "lightest_eV": "0.024",
-      "name": "S_max(IO, 0.024)",
-      "near_fixtures": [],
-      "nearest_fixture": "B13",
-      "nearest_fixture_sum_gap_eV": "0.002145005991",
-      "ordering": "IO",
-      "radicands_with_x2": [
-        "0.003123",
-        "0.0030538"
-      ]
-    },
-    {
-      "corner": "min",
-      "crossing_intervals": [],
-      "footprint": false,
-      "lightest_eV": "0.0241",
-      "name": "S_min(IO, 0.0241)",
-      "near_fixtures": [],
-      "nearest_fixture": "R22",
-      "nearest_fixture_sum_gap_eV": "0.001062079473",
-      "ordering": "IO",
-      "radicands_with_x2": [
-        "0.00300181",
-        "0.00292131"
-      ]
-    },
-    {
-      "corner": "max",
-      "crossing_intervals": [],
-      "footprint": false,
-      "lightest_eV": "0.0241",
-      "name": "S_max(IO, 0.0241)",
-      "near_fixtures": [],
-      "nearest_fixture": "R22",
-      "nearest_fixture_sum_gap_eV": "0.001331528622",
-      "ordering": "IO",
-      "radicands_with_x2": [
-        "0.00312781",
-        "0.00305861"
-      ]
-    },
-    {
-      "bracket_41_hi_eV": "0.05878431004734465005886877119732399109608",
-      "bracket_41_lo_eV": "0.05878431004734465005886877119732399109607",
-      "corner": "best",
-      "crossing_intervals": [
-        "I14",
-        "I24"
-      ],
-      "edge_label": "SURVIVES_OSC_LCDM",
-      "footprint": true,
-      "in_box_label": "SURVIVES_OSC_LCDM",
-      "lightest_eV": "0",
-      "name": "NO central floor",
-      "near_fixtures": [
-        "B19",
-        "B20",
-        "B28",
-        "I23",
-        "I24",
-        "I25"
-      ],
-      "nearest_fixture": null,
-      "nearest_fixture_sum_gap_eV": null,
-      "ordering": "NO",
-      "outside_label": "MARGINAL_OSC",
-      "radicands_with_x2": [
-        "0.0000749",
-        "0.002513"
-      ],
+      "reached": true,
       "tag": "T32"
     },
     {
@@ -542,7 +162,121 @@
         "0.002484",
         "0.0024091"
       ],
+      "reached": true,
       "tag": "T32"
+    },
+    {
+      "bracket_41_hi_eV": "0.12995900992914688563471527454828623050805",
+      "bracket_41_lo_eV": "0.12995900992914688563471527454828623050804",
+      "corner": "min",
+      "crossing_intervals": [],
+      "edge_label": "SURVIVES_OSC_LCDM",
+      "footprint": true,
+      "in_box_label": "SURVIVES_OSC_LCDM",
+      "lightest_eV": "0.0225",
+      "name": "S_min(IO, 0.0225)",
+      "near_fixtures": [
+        "B05",
+        "B06"
+      ],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "IO",
+      "outside_label": "FAIL_OSC",
+      "radicands_with_x2": [
+        "0.00292725",
+        "0.00284675"
+      ],
+      "reached": true,
+      "tag": "T33"
+    },
+    {
+      "bracket_41_hi_eV": "0.13238268015977133671650829569276814529923",
+      "bracket_41_lo_eV": "0.13238268015977133671650829569276814529922",
+      "corner": "max",
+      "crossing_intervals": [
+        "I11"
+      ],
+      "edge_label": "SURVIVES_OSC_LCDM",
+      "footprint": true,
+      "in_box_label": "SURVIVES_OSC_LCDM",
+      "lightest_eV": "0.0225",
+      "name": "S_max(IO, 0.0225)",
+      "near_fixtures": [],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "IO",
+      "outside_label": "FAIL_OSC",
+      "radicands_with_x2": [
+        "0.00305325",
+        "0.00298405"
+      ],
+      "reached": true,
+      "tag": "T33"
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.02",
+      "name": "S_min(NO, 0.020)",
+      "near_fixtures": [],
+      "nearest_fixture": "I04",
+      "nearest_fixture_sum_gap_eV": "0.003944218797",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0004692",
+        "0.002851"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.02",
+      "name": "S_max(NO, 0.020)",
+      "near_fixtures": [],
+      "nearest_fixture": "I04",
+      "nearest_fixture_sum_gap_eV": "0.002508635185",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0004805",
+        "0.002978"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.023",
+      "name": "S_min(NO, 0.023)",
+      "near_fixtures": [],
+      "nearest_fixture": "B11",
+      "nearest_fixture_sum_gap_eV": "0.000952496261",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0005982",
+        "0.00298"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.023",
+      "name": "S_max(NO, 0.023)",
+      "near_fixtures": [],
+      "nearest_fixture": "B11",
+      "nearest_fixture_sum_gap_eV": "0.000428523829",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0006095",
+        "0.003107"
+      ],
+      "reached": true
     },
     {
       "corner": "min",
@@ -557,7 +291,8 @@
       "radicands_with_x2": [
         "0.00060281",
         "0.00298461"
-      ]
+      ],
+      "reached": true
     },
     {
       "corner": "max",
@@ -572,7 +307,103 @@
       "radicands_with_x2": [
         "0.00061411",
         "0.00311161"
-      ]
+      ],
+      "reached": true
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.024",
+      "name": "S_min(IO, 0.024)",
+      "near_fixtures": [],
+      "nearest_fixture": "B13",
+      "nearest_fixture_sum_gap_eV": "0.000250507796",
+      "ordering": "IO",
+      "radicands_with_x2": [
+        "0.002997",
+        "0.0029165"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.024",
+      "name": "S_max(IO, 0.024)",
+      "near_fixtures": [],
+      "nearest_fixture": "B13",
+      "nearest_fixture_sum_gap_eV": "0.002145005991",
+      "ordering": "IO",
+      "radicands_with_x2": [
+        "0.003123",
+        "0.0030538"
+      ],
+      "reached": true
+    },
+    {
+      "bracket_41_hi_eV": "0.05782622891518042194946451900084384241393",
+      "bracket_41_lo_eV": "0.05782622891518042194946451900084384241392",
+      "corner": "min",
+      "crossing_intervals": [
+        "I14",
+        "I21"
+      ],
+      "edge_label": "MARGINAL_OSC",
+      "footprint": true,
+      "in_box_label": "MARGINAL_OSC",
+      "lightest_eV": "0",
+      "name": "NO box3 floor",
+      "near_fixtures": [
+        "B17",
+        "B18",
+        "B27",
+        "I20",
+        "I21",
+        "I22"
+      ],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "NO",
+      "outside_label": "FAIL_OSC",
+      "radicands_with_x2": [
+        "0.0000692",
+        "0.002451"
+      ],
+      "reached": true,
+      "tag": "T32"
+    },
+    {
+      "bracket_41_hi_eV": "0.09758237272825771894708531663029085936655",
+      "bracket_41_lo_eV": "0.09758237272825771894708531663029085936654",
+      "corner": "min",
+      "crossing_intervals": [
+        "I27"
+      ],
+      "edge_label": "MARGINAL_OSC",
+      "footprint": true,
+      "in_box_label": "MARGINAL_OSC",
+      "lightest_eV": "0",
+      "name": "IO box3 floor",
+      "near_fixtures": [
+        "B21",
+        "B22",
+        "B29",
+        "I26",
+        "I27",
+        "I28"
+      ],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "IO",
+      "outside_label": "FAIL_OSC",
+      "radicands_with_x2": [
+        "0.002421",
+        "0.0023405"
+      ],
+      "reached": true,
+      "tag": "T32"
     },
     {
       "corner": "min",
@@ -587,7 +418,8 @@
       "radicands_with_x2": [
         "0.000575450000000000000000000000135000000000000000000000000009",
         "0.002957250000000000000000000000135000000000000000000000000009"
-      ]
+      ],
+      "reached": true
     },
     {
       "corner": "max",
@@ -602,7 +434,192 @@
       "radicands_with_x2": [
         "0.000586750000000000000000000000135000000000000000000000000009",
         "0.003084250000000000000000000000135000000000000000000000000009"
-      ]
+      ],
+      "reached": true
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.0222",
+      "name": "S_min(NO, 0.0222)",
+      "near_fixtures": [],
+      "nearest_fixture": "R06",
+      "nearest_fixture_sum_gap_eV": "0.000835451758",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.00056204",
+        "0.00294384"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.0222",
+      "name": "S_max(NO, 0.0222)",
+      "near_fixtures": [],
+      "nearest_fixture": "R06",
+      "nearest_fixture_sum_gap_eV": "0.000559679586",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.00057334",
+        "0.00307084"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.005",
+      "name": "S_min(NO, 0.005)",
+      "near_fixtures": [],
+      "nearest_fixture": "R10",
+      "nearest_fixture_sum_gap_eV": "0.000534910335",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0000942",
+        "0.002476"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.005",
+      "name": "S_max(NO, 0.005)",
+      "near_fixtures": [],
+      "nearest_fixture": "R10",
+      "nearest_fixture_sum_gap_eV": "0.001290923367",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0001055",
+        "0.002603"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.024",
+      "name": "S_min(NO, 0.024)",
+      "near_fixtures": [],
+      "nearest_fixture": "R11",
+      "nearest_fixture_sum_gap_eV": "0.000181033797",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0006452",
+        "0.003027"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.024",
+      "name": "S_max(NO, 0.024)",
+      "near_fixtures": [],
+      "nearest_fixture": "R11",
+      "nearest_fixture_sum_gap_eV": "0.001182740279",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0006565",
+        "0.003154"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.0241",
+      "name": "S_min(IO, 0.0241)",
+      "near_fixtures": [],
+      "nearest_fixture": "R22",
+      "nearest_fixture_sum_gap_eV": "0.001062079473",
+      "ordering": "IO",
+      "radicands_with_x2": [
+        "0.00300181",
+        "0.00292131"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.0241",
+      "name": "S_max(IO, 0.0241)",
+      "near_fixtures": [],
+      "nearest_fixture": "R22",
+      "nearest_fixture_sum_gap_eV": "0.001331528622",
+      "ordering": "IO",
+      "radicands_with_x2": [
+        "0.00312781",
+        "0.00305861"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.022",
+      "name": "S_min(NO, 0.022)",
+      "near_fixtures": [],
+      "nearest_fixture": "I05",
+      "nearest_fixture_sum_gap_eV": "0.000304155637",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0005532",
+        "0.002935"
+      ],
+      "reached": true
+    },
+    {
+      "bracket_41_hi_eV": "0.10109455007006113415229860384593750575125",
+      "bracket_41_lo_eV": "0.10109455007006113415229860384593750575124",
+      "corner": "max",
+      "crossing_intervals": [
+        "I05"
+      ],
+      "edge_label": "UNRESOLVED_CONVENTION",
+      "footprint": true,
+      "in_box_label": "UNRESOLVED_CONVENTION",
+      "lightest_eV": "0.022",
+      "name": "S_max(NO, 0.022)",
+      "near_fixtures": [],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "NO",
+      "outside_label": "FAIL_OSC",
+      "radicands_with_x2": [
+        "0.0005645",
+        "0.003062"
+      ],
+      "reached": true,
+      "tag": "T33"
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.021",
+      "name": "S_max(NO, 0.021)",
+      "near_fixtures": [],
+      "nearest_fixture": "I08",
+      "nearest_fixture_sum_gap_eV": "0.001218198035",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0005215",
+        "0.003019"
+      ],
+      "reached": true
     },
     {
       "corner": "max",
@@ -611,13 +628,14 @@
       "lightest_eV": "0.022500000000000000000000000004",
       "name": "S_max(NO, 0.022500000000000000000000000004)",
       "near_fixtures": [],
-      "nearest_fixture": null,
-      "nearest_fixture_sum_gap_eV": null,
+      "nearest_fixture": "I42",
+      "nearest_fixture_sum_gap_eV": "0.042258947372",
       "ordering": "NO",
       "radicands_with_x2": [
         "0.000586750000000000000000000000180000000000000000000000000016",
         "0.003084250000000000000000000000180000000000000000000000000016"
-      ]
+      ],
+      "reached": false
     }
   ],
   "failures": {
@@ -692,9 +710,79 @@
     "T22",
     "M1-M42",
     "D53 partition replay",
-    "T32/T33 pair counts (218, 232)",
+    "T32/T33 pair-count reading (D58)",
     "handoff by reference (T31, pending)"
   ],
+  "pairs": {
+    "nine": {
+      "exact": 228,
+      "exact_plus_joint_reached": 230,
+      "exact_plus_joint_static": 231,
+      "raw": 232
+    },
+    "per_reference": {
+      "IO box3 floor": {
+        "exact": 28,
+        "joint_reached": 0,
+        "joint_static": 0,
+        "raw": 28
+      },
+      "IO central floor": {
+        "exact": 28,
+        "joint_reached": 0,
+        "joint_static": 0,
+        "raw": 28
+      },
+      "NO box3 floor": {
+        "exact": 39,
+        "joint_reached": 0,
+        "joint_static": 0,
+        "raw": 39
+      },
+      "NO central floor": {
+        "exact": 39,
+        "joint_reached": 0,
+        "joint_static": 0,
+        "raw": 39
+      },
+      "S_max(IO, 0.0225)": {
+        "exact": 6,
+        "joint_reached": 0,
+        "joint_static": 0,
+        "raw": 6
+      },
+      "S_max(NO, 0.022)": {
+        "exact": 2,
+        "joint_reached": 0,
+        "joint_static": 1,
+        "raw": 2
+      },
+      "S_max(NO, 0.0225)": {
+        "exact": 40,
+        "joint_reached": 1,
+        "joint_static": 1,
+        "raw": 42
+      },
+      "S_min(IO, 0.0225)": {
+        "exact": 6,
+        "joint_reached": 0,
+        "joint_static": 0,
+        "raw": 6
+      },
+      "S_min(NO, 0.0225)": {
+        "exact": 40,
+        "joint_reached": 1,
+        "joint_static": 1,
+        "raw": 42
+      }
+    },
+    "six": {
+      "exact": 214,
+      "exact_plus_joint_reached": 216,
+      "exact_plus_joint_static": 216,
+      "raw": 218
+    }
+  },
   "pins": {
     "design_gate_v2_8.json": "befaacb76bb10dc9447afd39eb4b95f696d9d2ae6241f85c35604986b3556d27",
     "design_gate_v2_9.json": "b0451d7e6d19b637c3ad623e7aff8e8bd3e7d59be6cafd5bc76bf18dcabbb730"

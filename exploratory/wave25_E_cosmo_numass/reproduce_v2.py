@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step, slice 1 (gate v2.9; decision D57).
+"""Wave 25 E-cosmo reproduce step, slice 1 (gate v2.9; decisions D57 and D58).
 
 Scope of this slice:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -11,12 +11,15 @@ Scope of this slice:
     and the in-box and outside neighbours;
   - the point labels of the box fixtures and the subregion probes (rules 1 to 8, exact);
   - T34: the footprint of the candidate edges against the reference list;
+  - the T32 and T33 pair counts (218 and 232) under the gate's own definition, with the exact and
+    joint readings beside them (D58);
   - M43 to M48 as live negative controls: each mutant is applied in memory and must be caught by
     the check that the gate names for it.
 
 Outside this slice (later slices): interval rules (T17, T24, T25), the joint rule (T28), flags
-(T14), sum-only floor verdicts (T21, T22), mutants M1 to M42, the D53 partition replay, the T32
-and T33 pair counts (218 and 232), and the handoff of boundaries by reference (T31, pending).
+(T14), sum-only floor verdicts (T21, T22), mutants M1 to M42, the D53 partition replay, and the
+handoff of boundaries by reference (T31, pending). Which pair-count reading the gate intends is for
+the gate owner to name (D58).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
 bracket, and a bracket is used only when Rule E certifies it. Importing this module writes nothing.
@@ -436,58 +439,177 @@ def check_points(gate, th):
     return fails, n
 
 
+def _records(gate, include_raising=False):
+    """Fixtures as (kind, id, ordering, lo, hi, sum_lo, sum_hi). kind is 'point' (box fixtures, rows, probes),
+    'step2' (a step (ii) interval at one lightest mass, where a sum-only interval is at 0; a joint whose two
+    lightest bounds are equal is also step2, since classify_interval applies) or 'joint' (lightest_lo < lightest_hi).
+    A raising entry is skipped unless include_raising: the replay raises before it compares any sum (D58)."""
+    out = []
+    for fx in gate["box_fixtures"] + gate["rows"] + gate["subregion_probes"]:
+        if not include_raising and fx.get("expect") == RAISE:
+            continue
+        x = lightest_of(fx)
+        s = dec_fraction(fx["sum_eV"])
+        out.append(("point", fx["id"], fx["ordering"], x, x, s, s))
+    for iv in gate["interval_fixtures"]:
+        raising = iv["expect"] == RAISE
+        if raising and not include_raising:
+            continue
+        s_lo, s_hi = dec_fraction(iv["sum_lo_eV"]), dec_fraction(iv["sum_hi_eV"])
+        if "lightest_eV" in iv:
+            x = lightest_of(iv)
+            out.append(("step2", iv["id"], iv["ordering"], x, x, s_lo, s_hi))
+            continue
+        lo_t, hi_t = iv.get("lightest_lo_eV"), iv.get("lightest_hi_eV")
+        if lo_t is None or hi_t is None:
+            if raising:
+                continue
+            raise ValueError("%s has no lightest bound and does not raise" % iv["id"])
+        lo, hi = dec_fraction(lo_t), dec_fraction(hi_t)
+        out.append(("step2" if lo == hi else "joint", iv["id"], iv["ordering"], lo, hi, s_lo, s_hi))
+    return out
+
+
+def _table_text(gate, ordering, x):
+    """The gate's spelling of a lightest mass that box_edges_decimal lists, else its exact decimal."""
+    for text in gate["derived_expected"]["box_edges_decimal"][ordering]:
+        if dec_fraction(text) == x:
+            return text
+    return exact_decimal(x)
+
+
 def candidate_edges(gate):
-    """Decision edges named by the gate's tables, plus the edges at the lightest masses that the
-    non-raising fixtures use (both corners for a point or interval; hull ends for a joint)."""
+    """The (ordering, corner, lightest) edges that the non-raising expectations compare, from their own lightest
+    masses (D58; 30 in v2.9). A point or step (ii) interval at x > 0 compares both corners at x. A joint compares
+    its sum_hi with the min corner at lightest_lo and its sum_lo with the max corner at lightest_hi. A sum-only
+    fixture compares the box floor (min corner at 0), and every non-raising fixture compares the central floor.
+    box_edges_decimal is not a source: its NO 0.021 min is named by no expectation, so it is not a candidate."""
     found = {}
 
-    def add(ordering, corner, lightest, text):
+    def add(ordering, corner, lightest):
         key = (ordering, corner, lightest)
-        if key not in found:
-            found[key] = box_edge(ordering, corner, lightest, edge_name(ordering, corner, text))
-
-    table = gate["derived_expected"]["box_edges_decimal"]
-    for ordering in ("NO", "IO"):
-        for text in table[ordering]:
-            x = dec_fraction(text)
-            add(ordering, "min", x, text)
-            if x > 0:
-                add(ordering, "max", x, text)
-    for ordering in ("NO", "IO"):
-        found[(ordering, "best", ZERO)] = central_edge(ordering)
-    for fx in gate["box_fixtures"] + gate["rows"] + gate["subregion_probes"]:
-        if fx.get("expect") == RAISE or fx.get("lightest_eV") is None:
-            continue
-        x = dec_fraction(fx["lightest_eV"])
-        if x > 0:
-            add(fx["ordering"], "min", x, fx["lightest_eV"])
-            add(fx["ordering"], "max", x, fx["lightest_eV"])
-    for iv in gate["interval_fixtures"]:
-        if iv["expect"] == RAISE:
-            continue
-        if "lightest_eV" in iv:
-            if iv["lightest_eV"] is not None and dec_fraction(iv["lightest_eV"]) > 0:
-                x = dec_fraction(iv["lightest_eV"])
-                add(iv["ordering"], "min", x, iv["lightest_eV"])
-                add(iv["ordering"], "max", x, iv["lightest_eV"])
+        if key in found:
+            return
+        if corner == "best":
+            found[key] = central_edge(ordering)
+        elif lightest == ZERO:
+            found[key] = box_edge(ordering, corner, ZERO, edge_name(ordering, corner, "0"))
         else:
-            add(iv["ordering"], "min", dec_fraction(iv["lightest_lo_eV"]), iv["lightest_lo_eV"])
-            add(iv["ordering"], "max", dec_fraction(iv["lightest_hi_eV"]), iv["lightest_hi_eV"])
+            found[key] = box_edge(ordering, corner, lightest,
+                                  edge_name(ordering, corner, _table_text(gate, ordering, lightest)))
+
+    for kind, fid, o, lo, hi, s_lo, s_hi in _records(gate):
+        add(o, "best", ZERO)
+        if kind == "joint":
+            add(o, "min", lo if lo > 0 else ZERO)
+            if hi > 0:
+                add(o, "max", hi)
+        elif lo == 0:
+            add(o, "min", ZERO)
+        else:
+            add(o, "min", lo)
+            add(o, "max", lo)
     return list(found.values())
 
 
-def fixture_group(gate, ordering, lightest):
-    """Fixture sums (points and interval endpoints) and interval spans that share the lightest mass."""
-    pts, spans = [], []
-    for fx in gate["box_fixtures"] + gate["rows"] + gate["subregion_probes"]:
-        if fx["ordering"] == ordering and lightest_of(fx) == lightest:
-            pts.append((dec_fraction(fx["sum_eV"]), fx["id"]))
-    for iv in gate["interval_fixtures"]:
-        if iv["ordering"] == ordering and "lightest_eV" in iv and lightest_of(iv) == lightest:
-            lo, hi = dec_fraction(iv["sum_lo_eV"]), dec_fraction(iv["sum_hi_eV"])
-            spans.append((lo, hi, iv["id"]))
-            pts += [(lo, iv["id"]), (hi, iv["id"])]
+def fixture_group(gate, ordering, lightest, corner="min"):
+    """Interval spans and fixture sums that the edge (ordering, corner, lightest) is compared with (D58): the sums of
+    points and step (ii) intervals at that lightest mass (both endpoints of an interval), and for a joint its sum_hi
+    at lightest_lo (min corner) or its sum_lo at lightest_hi (max corner). Raising entries are excluded."""
+    spans, pts = [], []
+    for kind, fid, o, lo, hi, s_lo, s_hi in _records(gate):
+        if o != ordering:
+            continue
+        if kind == "point":
+            if lo == lightest:
+                pts.append((s_lo, fid))
+        elif kind == "step2":
+            if lo == lightest:
+                spans.append((s_lo, s_hi, fid))
+                pts += [(s_lo, fid), (s_hi, fid)]
+        elif corner == "min" and lo == lightest:
+            pts.append((s_hi, fid))
+        elif corner == "max" and hi == lightest:
+            pts.append((s_lo, fid))
     return spans, pts
+
+
+def reached_keys(gate):
+    """Keys that some non-raising comparison reaches (D58). classify_joint returns FAIL_OSC on sum_hi < S_min(lightest_lo)
+    before it tests sum_lo against S_max(lightest_hi) (rules.joint), so a joint's max corner is reached only when its min
+    test passes. Points and step (ii) intervals reach both corners at their own mass; every non-raising fixture reaches the
+    central floor, and a sum-only fixture reaches the box floor."""
+    out = set()
+    for kind, fid, o, lo, hi, s_lo, s_hi in _records(gate):
+        out.add((o, "best", ZERO))
+        if kind == "joint":
+            out.add((o, "min", lo if lo > 0 else ZERO))
+            if hi > 0 and sign_diff(s_hi, box_edge(o, "min", lo, "")) >= 0:
+                out.add((o, "max", hi))
+        elif lo == 0:
+            out.add((o, "min", ZERO))
+        else:
+            out.add((o, "min", lo))
+            out.add((o, "max", lo))
+    return out
+
+
+def pair_counts(gate, six_ids):
+    """(edge, sum) pairs behind the T32 and T33 counts (D54, D56, D58), in four readings. A pair is a sum field of a fixture
+    at an edge's own lightest mass. raw counts every expectation, raising ones included, which reproduces the gate's 218 for
+    the v2.8 six and 232 for the v2.9 nine. exact drops the raising entries (I38 holds two fields at each NO 0.0225 edge, and
+    the replay raises before it compares them). joint adds a joint endpoint at a reference mass: sum_hi at lightest_lo for the
+    min corner, always evaluated, and sum_lo at lightest_hi for the max corner, evaluated only when the lower test passes
+    (rules.joint). joint_static counts both endpoints without that test."""
+    refs = {r["id"]: edge_from_ref(r).key() for r in gate["boundary_references"]}
+
+    def own_mass(include_raising):
+        counts = {}
+        for kind, fid, o, lo, hi, s_lo, s_hi in _records(gate, include_raising):
+            if kind != "joint":
+                counts[(o, lo)] = counts.get((o, lo), 0) + (1 if kind == "point" else 2)
+        return counts
+
+    raw, exact = own_mass(True), own_mass(False)
+    joint_static, joint_reached = {}, {}
+    for kind, fid, o, lo, hi, s_lo, s_hi in _records(gate):
+        if kind != "joint":
+            continue
+        lower_fails = sign_diff(s_hi, box_edge(o, "min", lo, "")) < 0
+        for name, (ko, kc, kx) in refs.items():
+            if ko != o:
+                continue
+            if kc == "min" and kx == lo:
+                joint_static[name] = joint_static.get(name, 0) + 1
+                joint_reached[name] = joint_reached.get(name, 0) + 1
+            if kc == "max" and kx == hi:
+                joint_static[name] = joint_static.get(name, 0) + 1
+                if not lower_fails:
+                    joint_reached[name] = joint_reached.get(name, 0) + 1
+    per = {}
+    for name, (o, c, x) in refs.items():
+        per[name] = {"raw": raw.get((o, x), 0), "exact": exact.get((o, x), 0),
+                     "joint_static": joint_static.get(name, 0), "joint_reached": joint_reached.get(name, 0)}
+
+    def total(names):
+        t = {k: sum(per[n][k] for n in names) for k in ("raw", "exact", "joint_static", "joint_reached")}
+        return {"raw": t["raw"], "exact": t["exact"],
+                "exact_plus_joint_reached": t["exact"] + t["joint_reached"],
+                "exact_plus_joint_static": t["exact"] + t["joint_static"]}
+
+    return {"per_reference": per, "six": total([n for n in refs if n in six_ids]), "nine": total(list(refs))}
+
+
+def check_pairs(gate28, gate29):
+    """The gate's own counts, in the raw reading: 218 for the v2.8 six (T32) and 232 for the v2.9 nine (T33)."""
+    six_ids = [r["id"] for r in gate28["boundary_references"]]
+    counts = pair_counts(gate29, six_ids)
+    fails = []
+    if counts["six"]["raw"] != 218:
+        fails.append("v2.8 six-edge pair count is %d, T32 states 218" % counts["six"]["raw"])
+    if counts["nine"]["raw"] != 232:
+        fails.append("v2.9 nine-edge pair count is %d, T33 states 232" % counts["nine"]["raw"])
+    return fails
 
 
 def footprint_evidence(e, spans, pts):
@@ -513,7 +635,7 @@ def check_T34(gate, refs):
     footprint_fails, claim_fails, rows = [], [], []
     footprint, evidence = [], {}
     for e in candidate_edges(gate):
-        spans, pts = fixture_group(gate, e.ordering, e.lightest)
+        spans, pts = fixture_group(gate, e.ordering, e.lightest, e.corner)
         crossing, near = footprint_evidence(e, spans, pts)
         hit = bool(crossing or near)
         gap, fid = (None, None) if hit else min_gap(e, pts)
@@ -587,6 +709,7 @@ def run_checks(gate28, gate29, mutant=None):
     fails["T32"], fails["T33"] = edge_fails["T32"], edge_fails["T33"]
     fails["points"], n_points = check_points(gate29, th)
     fails["T34"], fails["T34_gap_claim"], t34_rows = check_T34(gate29, refs)
+    fails["pairs"] = check_pairs(gate28, gate29)
     return fails, {"edges": edge_records, "t34_rows": t34_rows, "points": n_points, "refs": len(refs)}
 
 
@@ -599,12 +722,15 @@ def build_report():
         res, _ = run_checks(gate28, gate29, name)
         mutant_results[name] = sorted(k for k in KILL_CHECKS if res[k])
     by_id = {r["id"]: r for r in rec["edges"]}
+    reached = reached_keys(gate29)
+    six_ids = [r["id"] for r in gate28["boundary_references"]]
     edges = []
     for e, hit, gap, fid, detail in rec["t34_rows"]:
         item = {"name": e.name, "ordering": e.ordering, "corner": e.corner,
                 "lightest_eV": exact_decimal(e.lightest),
                 "radicands_with_x2": [exact_decimal(e.A), exact_decimal(e.B)],
                 "footprint": hit,
+                "reached": e.key() in reached,
                 "crossing_intervals": [] if detail is None else detail[0],
                 "near_fixtures": [] if detail is None else detail[1],
                 "nearest_fixture": fid,
@@ -627,13 +753,16 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D57",
+        "decision": "D58",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
         "counts": {"point_expectations": rec["points"], "references": rec["refs"],
                    "candidate_edges": len(edges),
+                   "reached_edges": sum(1 for e in edges if e["reached"]),
+                   "non_footprint_reached_edges": sum(1 for e in edges if e["reached"] and not e["footprint"]),
                    "footprint": sorted(e["name"] for e in edges if e["footprint"])},
+        "pairs": pair_counts(gate29, six_ids),
         "mutants": {m: {"kills": mutant_results[m], "expected": KILLED_BY[m],
                         "as_expected": mutant_results[m] == KILLED_BY[m]} for m in MUTANTS},
         "claims": claims,
@@ -641,7 +770,7 @@ def build_report():
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
         "open_in_slice_1": ["T17", "T24", "T25", "T28", "T14", "T21", "T22", "M1-M42", "D53 partition replay",
-                            "T32/T33 pair counts (218, 232)", "handoff by reference (T31, pending)"],
+                            "T32/T33 pair-count reading (D58)", "handoff by reference (T31, pending)"],
     }
 
 
@@ -657,6 +786,8 @@ def main():
     print("candidate edges:", report["counts"]["candidate_edges"], "| point expectations:",
           report["counts"]["point_expectations"])
     print("footprint:", report["counts"]["footprint"])
+    print("reached edges:", report["counts"]["reached_edges"], "| pairs raw six/nine:",
+          report["pairs"]["six"]["raw"], report["pairs"]["nine"]["raw"])
     print("claims:", report["claims"])
     print("table coverage gaps:", report["table_coverage"])
     print("mutants:", {m: v["kills"] for m, v in report["mutants"].items()})

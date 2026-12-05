@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step, slice 1 (gate v2.9; decision D57).
+"""Tests for the E-cosmo reproduce step, slice 1 (gate v2.9; decisions D57 and D58).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -7,6 +7,7 @@ Run from this folder, writing no bytecode and no pytest cache:
 Importing reproduce_v2 writes nothing. The cross-checks below use decimal arithmetic at high
 precision, which does not depend on Rule E, so a sign error in Rule E cannot hide in both places.
 """
+import copy
 import pathlib
 import re
 import sys
@@ -219,7 +220,7 @@ def test_T34_crossings_and_near_ties_as_the_gate_names_them(gates):
     _, gate29 = gates
     spans_ids = set()
     for e in rp.candidate_edges(gate29):
-        spans, pts = rp.fixture_group(gate29, e.ordering, e.lightest)
+        spans, pts = rp.fixture_group(gate29, e.ordering, e.lightest, e.corner)
         crossing, near = rp.footprint_evidence(e, spans, pts)
         spans_ids.update(crossing)
         if e.name == "S_min(IO, 0.0225)":
@@ -254,6 +255,77 @@ def test_T34_printed_gap_bound_is_a_finding_not_a_pass(gates):
         gap = abs(Decimal(b12["sum_eV"]) - edge)
     assert abs(gap - Decimal("0.000163049977")) < Decimal("1e-12")
     assert gap < Decimal("0.00016305")
+
+
+# ---------------------------------------------------------------- candidates, reached set, pair counts (D58)
+
+def test_candidate_set_is_the_thirty_fixture_edges(gates):
+    _, gate29 = gates
+    keys = [e.key() for e in rp.candidate_edges(gate29)]
+    assert len(keys) == len(set(keys)) == 30
+    assert ("NO", "min", F(21, 1000)) not in keys                  # in the table only; no expectation names it
+    assert ("NO", "max", F(21, 1000)) in keys
+    assert ("NO", "max", F(225, 10000) + F(4, 10 ** 30)) in keys   # the phantom: I42's upper mass
+
+
+def test_reached_set_leaves_only_the_phantom_unreached(gates):
+    _, gate29 = gates
+    reached = rp.reached_keys(gate29)
+    cands = rp.candidate_edges(gate29)
+    assert sorted(e.name for e in cands if e.key() not in reached) == ["S_max(NO, 0.022500000000000000000000000004)"]
+    assert sum(1 for e in cands if e.key() in reached) == 29
+
+
+def test_fixture_group_takes_a_joint_endpoint_only_at_its_own_bound(gates):
+    _, gate29 = gates
+    _, low = rp.fixture_group(gate29, "NO", F(225, 10000), "min")
+    _, high = rp.fixture_group(gate29, "NO", F(225, 10000), "max")
+    low_ids = {i for _, i in low}
+    high_ids = {i for _, i in high}
+    assert "I37" in low_ids and "I37" not in high_ids     # I37 spans 0.0225 to 0.0230: sum_hi meets the min corner
+    assert "I16" in high_ids and "I16" not in low_ids     # I16 spans 0.0222 to 0.0225: sum_lo meets the max corner
+    assert not ({"I38", "I18"} & (low_ids | high_ids))    # raising entries are never compared
+    _, at_020 = rp.fixture_group(gate29, "NO", F(20, 1000), "min")
+    assert "I18" not in {i for _, i in at_020}
+
+
+def test_pair_counts_reproduce_218_and_232_and_name_the_other_readings(gates):
+    gate28, gate29 = gates
+    counts = rp.pair_counts(gate29, [r["id"] for r in gate28["boundary_references"]])
+    assert counts["six"] == {"raw": 218, "exact": 214, "exact_plus_joint_reached": 216, "exact_plus_joint_static": 216}
+    assert counts["nine"] == {"raw": 232, "exact": 228, "exact_plus_joint_reached": 230, "exact_plus_joint_static": 231}
+    per = counts["per_reference"]
+    assert per["S_min(NO, 0.0225)"] == {"raw": 42, "exact": 40, "joint_static": 1, "joint_reached": 1}
+    assert per["S_max(NO, 0.0225)"] == {"raw": 42, "exact": 40, "joint_static": 1, "joint_reached": 1}
+    assert per["S_max(NO, 0.022)"] == {"raw": 2, "exact": 2, "joint_static": 1, "joint_reached": 0}
+    assert per["NO box3 floor"]["raw"] == per["NO central floor"]["raw"] == 39     # 2 x 39 + 2 x 28 + 2 x 42 = 218
+    assert per["IO box3 floor"]["raw"] == per["IO central floor"]["raw"] == 28
+    # the T33 breakdown: 6 pairs at IO S_min(0.0225), 2 at NO S_max(0.022), 6 at IO S_max(0.0225)
+    assert (per["S_min(IO, 0.0225)"]["raw"], per["S_max(NO, 0.022)"]["raw"], per["S_max(IO, 0.0225)"]["raw"]) == (6, 2, 6)
+
+
+def test_pair_check_passes_and_catches_a_dropped_fixture(gates):
+    gate28, gate29 = gates
+    assert rp.check_pairs(gate28, gate29) == []
+    broken = copy.deepcopy(gate29)
+    broken["box_fixtures"] = [b for b in broken["box_fixtures"] if b["id"] != "B05"]
+    # B05 is one field at IO 0.0225, and both IO 0.0225 edges count every field at their own mass: 232 - 2 = 230
+    fails = rp.check_pairs(gate28, broken)
+    assert len(fails) == 1 and "nine" in fails[0] and "230" in fails[0]
+
+
+def test_non_raising_expectations_by_gate_list_are_108_not_the_109_in_t34(gates):
+    _, gate29 = gates
+    counts = {g: sum(1 for x in gate29[g] if x.get("expect") != rp.RAISE)
+              for g in ("box_fixtures", "rows", "subregion_probes", "interval_fixtures")}
+    assert counts == {"box_fixtures": 28, "rows": 29, "subregion_probes": 14, "interval_fixtures": 37}
+    assert sum(counts.values()) == 108
+
+
+def test_huge_exponent_reads_as_a_finite_decimal():
+    big = rp.parse_strict('{"big": 1e400, "tiny": 1e-400}')
+    assert isinstance(big["big"], Decimal) and big["big"].is_finite()
+    assert isinstance(big["tiny"], Decimal) and big["tiny"].is_finite()
 
 
 # ---------------------------------------------------------------- mutants M43 to M48

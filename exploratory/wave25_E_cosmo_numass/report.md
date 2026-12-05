@@ -498,3 +498,36 @@ Findings (no verdict changes):
 Open in slice 1 (later slices): interval rules (T17, T24, T25), the joint rule (T28), flags (T14), sum-only floor verdicts (T21, T22), mutants M1 to M42, the D53 partition replay, the T32 and T33 pair counts (218 and 232), the labels of the 29 rows, and the handoff by reference (T31). The reproduce step is not complete, so AMD-09 should not treat reproduce_v2.py as the complete step.
 
 Commands from this folder: PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -p no:cacheprovider -W error -v test_e_cosmo_v2.py (and test_e_cosmo.py); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 1, second commit (E-cosmo D58)
+
+Scope. reproduce_v2.py takes its candidate edges from the fixtures, compares each edge only with the fixtures at its own corner and lightest mass, computes the reached set under the joint rule, and reproduces the T32 and T33 pair counts under a named reading. test_e_cosmo_v2.py has 53 tests and test_e_cosmo.py keeps its 22; all 75 pass under -W error with 0 skipped. design_gate_v2_9.json is unchanged (sha256 b0451d7e...0730).
+
+Results (PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py):
+
+- Candidate edges: 30, not 31. D57 counted NO min 0.021, which only the box_edges_decimal table lists. No non-raising expectation names it, so it is dropped. The 30 include the phantom NO max at 0.0225+4e-30, so D57 finding 2 is closed.
+- Per-fixture reading (asked for in board 3325). A fixture sum is compared only with the edges at its own lightest mass and with the central floor. A sum-only fixture meets the box floor at lightest 0, and a joint meets its lightest_lo edge through sum_hi. The IO trio at +1e-30, +3e-30 and +4e-30 is not generated, since no IO fixture sits there (board 3343). The NO masses at +1e-30 come only from raising entries, so they are not candidates.
+- Reached: 29 of 30. The phantom NO max at 0.0225+4e-30 is the one unreached edge. I42 is a joint whose sum_hi 0.0675 lies below S_min(NO, 0.0225+3e-30), which is about 0.10087 eV, so its lower test returns FAIL_OSC and its upper corner is not evaluated under the lower-first reading. If both corners of every joint were always computed, the reached count would be 30.
+- Footprint: nine, unchanged (PASS). That is 9 of 30 candidates and 9 of 29 reached. The other 21 candidates have no crossing; 20 of them are reached. Each of the 21 now has a nearest fixture: S_max(NO, 0.021) at 0.0012182 eV (I08) and the phantom at 0.0422589 eV (I42), which picked up joint endpoints.
+- Pair counts (T32 and T33), under the reading named here: points and step (ii) intervals, both endpoints, at each edge's own lightest mass, raising entries included, joint intervals excluded. Six 218 and nine 232 (PASS). Per edge: NO S_min and S_max at 0.0225 42 each (2 x 42); NO box and central floors 39 each (2 x 39); IO floors 28 each (2 x 28); that gives 218. IO S_min(0.0225) 6, NO S_max(0.022) 2 and IO S_max(0.0225) 6 give 232.
+- Other readings, reported and not gated:
+
+| reading | six | nine |
+| --- | --- | --- |
+| gate's reading (raw: I38 kept, joints excluded) | 218 | 232 |
+| exact (I38 dropped) | 214 | 228 |
+| exact plus reached joint endpoints (I37, I16) | 216 | 230 |
+| exact plus all joint endpoints (static) | 216 | 231 |
+| raw plus reached joint endpoints | 220 | 234 |
+| calcite's board count (every joint endpoint, I06 and I18 included) | 220 | 236 |
+
+- Joint endpoints. I37's sum_hi at NO S_min(0.0225) and I16's sum_lo at NO S_max(0.0225) are reached. I06's upper endpoint at NO S_max(0.022) is short-circuited: its sum_hi 0.070 lies below S_min(NO, 0.020), about 0.09506 eV. I18 raises, because its sum_hi 0.058 is below 3 x 0.020.
+- Negative control. Removing B05 from the box fixtures lowers nine to 230, because B05 is one field counted at both IO 0.0225 edges. check_pairs reports it, and a test pins that.
+- T34 printed bound: still a finding, not a kill. The exact minimum gap is 1.63049977e-4 eV, at NO max 0.0231 against B12. The printed bound 1.6305e-4 is therefore 2.3e-11 eV too high. Calcite, pumice and xenon read the same edge as 1.6305e-4 at five digits (boards 3388, 3410, 3481); this report carries the exact figure. No footprint or verdict changes.
+- The gate's 109. T34 says 109 non-raising expectations. The gate's own lists give 108: box 28, rows 29, probes 14 and intervals 37. The extra one is I38 (sum_lo 0.1010 > sum_hi 0.1000, RAISE_ValueError), which the footprint enumerator evaluated (board 3481). The frozen gate text is not edited.
+- ECOSMO-F01 (board 3355) is closed for the v2 reader. parse_strict rejects NaN, Infinity and duplicate keys, reads numbers as Decimal, and keeps 1e400 finite; a test pins that. The shipped v1 reproduce.py keeps its float reader and is unchanged.
+- Mutants M43 to M48 are unchanged: M43 to M45 are caught by T34 alone, and M46 to M48 by T33 alone.
+
+Open in slice 1: interval rules (T17, T24, T25), joint rule (T28), flags (T14), sum-only floor verdicts (T21, T22), mutants M1 to M42, the D53 partition replay, the T32 and T33 pair-count reading (for the gate owner to confirm, see the table), the labels of the 29 rows, and the handoff by reference (T31). The reproduce step is not complete.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (75 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
