@@ -223,3 +223,44 @@ def test_photon_pole_common_phase_fails_conjugacy():
     _, _, c_mm, c_pp = PP.graviton_reference("a3b_g0b_beta_graviton_pole.json")
     assert PP.grade(c2=c_mm * c_pp, c_mm=c_mm, c_pp=c_pp, **ok)["graviton_rows_conjugate_1e-18"]
     assert abs(c_pp - mp.conj(c_mm)) < mp.mpf("2e-19")
+
+
+PHOTON_POLE_RECORDS_SHA256 = {  # D79: post-D77 rerun, and the pre-D77 failure kept as produced
+    "a3b_g0b_beta_photon_pole_dps40.json": "f23e56384634e3bddfc48250a1af2b25797f633d5b84b2aaf107f884e63671a7",
+    "a3b_g0b_beta_photon_pole_dps40_pre_d77.json": "2981d7b26cf20f7d6c73cd83b225ca8fbd71a5686b3990d5236ac08e590eeb8f"}
+
+
+def _photon_record(name):
+    import hashlib
+    with open(os.path.join(HERE, "results", name), "rb") as f:
+        raw = f.read()
+    assert hashlib.sha256(raw).hexdigest() == PHOTON_POLE_RECORDS_SHA256[name]
+    return strict_json.loads(raw.decode("utf-8"))
+
+
+def _regrade(d):
+    mp.mp.dps = 40
+    sha, dps, c_mm, c_pp = PP.graviton_reference(d["graviton_record"])  # independent pin, not the record's own field
+    assert sha == d["graviton_record_sha256"] == PP.PINNED_GRAVITON_SHA256[d["graviton_record"]]
+    assert dps == d["graviton_record_dps"] == 40
+    return PP.grade(r0=1 - mp.mpf(d["beta0_ratio_minus_1_abs"]), lin=mp.mpf(d["beta_linear_rel"]), quad=mp.mpf(1),
+                    c2=mp.mpc(d["c2_real"], d["c2_imag"]), c_mm=c_mm, c_pp=c_pp)
+
+
+def test_photon_pole_record_dps40_after_d77():
+    """D79: PASS after D77 (post-hoc convention fix), not a clean first pass; the first run's FAIL stays on record as
+    pre_d77 and must still regrade as FAIL. Only the beta^0 ratio and c2 changed sign; beta-linear and |Im c2| agree."""
+    d, old = _photon_record("a3b_g0b_beta_photon_pole_dps40.json"), _photon_record(
+        "a3b_g0b_beta_photon_pole_dps40_pre_d77.json")
+    flags = ("pass_1e-20", "c2_consistent_with_graviton_1e-18", "graviton_rows_equal_1e-18",
+             "graviton_rows_conjugate_1e-18")
+    assert d["dps"] == 40 and d["circle_radius_rel"] == "1e-4" and d["config_all_out"] == [-1, -2, 1, 2]
+    assert mp.mpf(d["beta0_ratio_minus_1_abs"]) < mp.mpf("1e-30") and mp.mpf(d["c2_minus_c_mm_c_pp_abs"]) < mp.mpf("1e-30")
+    assert mp.mpf(d["c2_real"]) == 1 and abs(mp.mpf(d["c2_imag"])) < mp.mpf("1e-40")
+    g = _regrade(d)
+    assert all(g[k] for k in flags) and all(d[k] is True for k in flags)
+    assert mp.mpf(old["c2_real"]) == -1 and mp.mpf(old["beta0_ratio_minus_1_abs"]) == 2
+    g_old = _regrade(old)
+    assert not g_old["pass_1e-20"] and not g_old["c2_consistent_with_graviton_1e-18"]
+    assert old["pass_1e-20"] is False and old["c2_consistent_with_graviton_1e-18"] is False
+    assert old["beta_linear_rel"] == d["beta_linear_rel"] and old["c2_imag"] == d["c2_imag"].lstrip("-")
