@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "lane": "Wave 25 C3: non-toric genus-one Z3/Z4 multi-section matter-parity preflight",
+  "core_link": "Link 3",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantine_check": "git merge-base --is-ancestor c3c4dca HEAD exited 1",
+  "candidate_status": "UNSELECTED_NO_GEOMETRY",
+  "current_recommendation": "KILL_Z3_ONLY_AS_MATTER_PARITY; HOLD_Z4_GEOMETRY",
+  "goal": "Test whether a smooth non-toric genus-one Calabi-Yau fourfold with exact Z4 Tate-Shafarevich order can realize an order-two subgroup with MSSM matter-parity charges while supporting a globally consistent chiral spectrum and stabilized moduli.",
+  "mechanism_to_pass": "Use a genus-one fibration with minimal four-section and exact order-four Tate-Shafarevich class. The square of the Z4 generator must act as matter parity on the complete GUT spectrum; the full Z4 charges must allow the required Yukawa and mu terms and forbid dimension-four baryon/lepton violating terms. A Z3-only factor is not a matter-parity candidate.",
+  "disjoint_from": [
+    "Wave 25 C1: P112 tau_{4,1} Z2 bisection and split-Higgs route",
+    "Wave 25 C2a: Kakushadze-Tye Z6 asymmetric heterotic route",
+    "Wave 25 C2b: non-diagonal fibered Type IIB route",
+    "Wave 24 24N: Iwasawa IIA route"
+  ],
+  "literature_controls": {
+    "z3": {
+      "paper": "1502.06953",
+      "construction_scope": "general cubic genus-one fibration; explicit analysis of the order-three Tate-Shafarevich case and five-dimensional M-theory vacua; not a four-dimensional chiral GUT witness",
+      "parity_consequence": "a Z3-only factor has no subgroup of order two"
+    },
+    "z4": {
+      "paper": "1908.06621",
+      "construction_scope": "four-section complete intersection of two quadrics in P3 fibers; Z4 obtained by Higgsing in examples focused on six-dimensional F-theory; flux effects for four-dimensional models are not analyzed",
+      "parity_consequence": "geometry is a candidate control, not a four-dimensional chiral matter-parity result"
+    },
+    "four_dimensional_parity_control": {
+      "paper": "1807.01320",
+      "construction_scope": "four-dimensional chiral MSSM with Z2 matter parity on smooth toric genus-one fibrations, including quantized G4 flux and positive D3 tadpoles",
+      "parity_consequence": "demonstrates the required operator and flux standard; it does not establish a non-toric Z4 construction"
+    }
+  },
+  "target_z4_charge_assignment_mod4": {
+    "10_matter": 1,
+    "5bar_matter": 1,
+    "5_Hu": 2,
+    "5bar_Hd": 2
+  },
+  "target_operator_charge_mod4": {
+    "up_yukawa_10_10_5Hu": 0,
+    "down_yukawa_10_5bar_5barHd": 0,
+    "mu_5Hu_5barHd": 0,
+    "dimension4_10_5bar_5bar": 3,
+    "dimension4_5bar_5Hu": 3,
+    "dimension5_10_10_10_5bar": 0
+  },
+  "stages": [
+    {
+      "id": "G0",
+      "name": "Discrete-group and charge gate",
+      "task": "Compute the exact Tate-Shafarevich order and the full discrete charge lattice, including any non-Abelian center quotient. For Z4, verify that the squared generator acts as the required parity on every matter and Higgs representation.",
+      "pass": "exact Z4 order and matter-parity restriction are derived from the geometry and corrected intersection charges",
+      "kill": "Z3-only is offered as matter parity, or the exact group/charge lattice contradicts the claimed parity"
+    },
+    {
+      "id": "G1",
+      "name": "Compact non-toric Calabi-Yau fourfold",
+      "task": "Name the compact threefold base and explicit genus-one fibration; verify the Calabi-Yau condition, smooth/crepant-resolvable total space, flatness, absence of a section and bisection, and minimal four-section degree.",
+      "pass": "explicit compact non-toric fourfold with exact order-four torsor and flat resolved fibration",
+      "kill": "candidate is toric duplicate, has smaller multisection order, or is non-flat/non-crepant in every allowed phase"
+    },
+    {
+      "id": "G2",
+      "name": "Matter surfaces and C2 spectrum",
+      "task": "Resolve the GUT singularities; compute matter surfaces, corrected discrete charges, Yukawa loci, global gauge group, three-family chiral indices, and vector-like exotics.",
+      "pass": "exact anomaly-consistent three-family spectrum with massless hypercharge and allowed Yukawas",
+      "kill": "parity or global gauge structure fails, or a protected unwanted chiral representation remains"
+    },
+    {
+      "id": "G3",
+      "name": "Flux, tadpole and C1 stabilization",
+      "task": "Construct integral-quantized G4 flux satisfying transversality and primitivity, evaluate the D3 tadpole, and exhibit a controlled superpotential/F-D solution stabilizing every required complex-structure, Kähler and axiodilaton modulus.",
+      "pass": "one explicit flux vacuum satisfies quantization, tadpole, control and full-moduli stabilization",
+      "kill": "no candidate flux in the frozen lattice satisfies quantization and tadpole; incomplete numerical scans remain HOLD"
+    },
+    {
+      "id": "G4",
+      "name": "Operator and proton-safety audit",
+      "task": "Compute all dimension-four and dimension-five baryon/lepton violating operators and the proton lifetime for the frozen spectrum and flux vacuum.",
+      "pass": "all dimension-four operators are exactly forbidden and dimension-five rates/lifetimes meet the frozen experimental corridor",
+      "kill": "a dangerous dimension-four operator is allowed or a computed lifetime fails the required bound"
+    }
+  ],
+  "verdict_rules": {
+    "KILL_Z3_ONLY_AS_MATTER_PARITY": "the discrete gauge group is Z3 with no independent Z2 factor",
+    "HOLD_Z4_GEOMETRY": "Z4 charge arithmetic is consistent but no explicit compact four-dimensional geometry, flux vacuum or complete spectrum has passed G1-G4",
+    "GO_LOCAL_CANDIDATE": "G0-G2 pass for one explicit compact fourfold; this is not C1/C2/C4 PASS",
+    "GO_GLOBAL_CANDIDATE": "G0-G4 pass with exact geometric, flux, spectrum, stabilization and operator evidence",
+    "scope": "A formal discrete selection rule, a six-dimensional example, or a local model does not establish a four-dimensional compact vacuum."
+  },
+  "compute": {
+    "runs_authorized": 0,
+    "remote_spend_usd": 0,
+    "next_action": "source and specify one compact non-toric fourfold before any candidate computation"
+  },
+  "hygiene": {
+    "json": "RFC-8259 strict",
+    "lean": "Lean 4.36.0, pure Init, 0 sorry",
+    "tests": "pytest -p no:cacheprovider -W error; include input mutation and every-handoff-field tamper checks",
+    "figures": "none in this preflight; any later plot must use Arial and 300 dpi",
+    "git": "local branch and commit only; no push or PR"
+  }
+}
