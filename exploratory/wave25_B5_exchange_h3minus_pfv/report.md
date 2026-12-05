@@ -46,7 +46,7 @@ Lane B5 resolves both open Route-b escape questions left on Lane B2's (`48f903c`
 
 ## Verification, Figures, & Mirror
 
-- **Automated tests:** `pytest -p no:cacheprovider -W error -v exploratory/wave25_B5_exchange_h3minus_pfv/` passes **`12/12`** (`0` skipped, `0` warnings, `__pycache__` auto-cleaned, including `4/4` verdict reachability, single-grade/flag mutations, every-leaf handoff tamper, `2/2` snapshot SHA-256 tamper mutations closing `#1148`, and `5/5` live Lean mutations).
+- **Automated tests:** Tracked run `8dd43dca` at `c10ca7e` passed **`11/11`** (`pytest -p no:cacheprovider -W error`, `0` skipped, `0` warnings). On the finalized post-run packaging revision (`#1148` snapshot SHA-256 pin closure), adding `test_b2_snapshot_byte_pin_mutations` brings the suite to **`12/12`** (`pytest -p no:cacheprovider -W error -v exploratory/wave25_B5_exchange_h3minus_pfv/`, `0` skipped, `0` warnings, `__pycache__` auto-cleaned, including `4/4` verdict reachability, single-grade/flag mutations, every-leaf handoff tamper, `2/2` snapshot SHA-256 tamper mutations, and `5/5` live Lean mutations).
 - **Deterministic replay:** `python3 -B reproduce.py --check` validates `design_gate_sha256` (`31f977d6...`), `results_sha256` (`3f8b3776...`), Lean 4.36.0 (`24` theorems), verdict consistency, and regenerates figures.
 - **Figure (`figures/b5_exchange_h3minus_summary.{png,pdf}`):** 300-dpi Arial-only (`pdffonts`: `Arial-BoldMT`, `ArialMT` only).
 - **Scratch mirror:** Byte-identical copy verified (`diff -r` exit `0`) at `artifacts/wave25-B5-exchange-h3minus-pfv-2026-12-04/`.
