@@ -64,6 +64,18 @@ def evaluate(gate_raw: bytes, handoff_raw: bytes) -> dict:
     the synthetic marker are held for the separate guarded physical entrypoint.
     """
     try:
+        gate, gate_digest = load_gate_bytes(gate_raw)
+    except (TypeError, UnicodeDecodeError, ValueError):
+        return _result("FAIL", "gate is not strict valid JSON")
+
+    if (gate_digest != FROZEN_GATE_SHA256
+            or gate.get("gate_id") != FROZEN_GATE_ID
+            or not isinstance(gate.get("pre_registered_checks"), list)
+            or not isinstance(gate.get("explicit_open_scope"), list)
+            or not isinstance(gate.get("decision_policy"), Mapping)):
+        return _result("FAIL", "frozen gate identity or digest mismatch")
+
+    try:
         handoff = load_handoff_bytes(handoff_raw)
     except (TypeError, UnicodeDecodeError, ValueError):
         return _result("FAIL", "handoff is not strict valid JSON")

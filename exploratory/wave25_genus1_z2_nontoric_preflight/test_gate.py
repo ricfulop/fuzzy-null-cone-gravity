@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 import verdict as V
+import verdict_guarded as G
 
 
 HERE = Path(__file__).resolve().parent
@@ -37,9 +38,28 @@ def handoff_with(status="PASS"):
     }
 
 
+def physical_handoff():
+    return {
+        "schema_version": GATE["schema_version"],
+        "gate_id": GATE["gate_id"],
+        "gate_sha256": GATE_SHA256,
+        "control_classification": "PHYSICAL_GEOMETRY",
+        "tracked_run": False,
+        "launch_json": False,
+        "z2_gauge_status": GATE["decision_policy"]["z2_gauge_status"],
+        "explicit_open_scope": GATE["explicit_open_scope"],
+        "evidence_sha256": {
+            check: "a" * 64 for check in GATE["pre_registered_checks"]
+        },
+    }
+
+
+def dump(value):
+    return json.dumps(value, allow_nan=False, separators=(",", ":")).encode("utf-8")
+
+
 def evaluate(raw, handoff):
-    handoff_raw = json.dumps(handoff, allow_nan=False, separators=(",", ":")).encode("utf-8")
-    return V.evaluate(raw, handoff_raw)
+    return V.evaluate(raw, dump(handoff))
 
 
 def decision_status(result):
@@ -75,6 +95,7 @@ def test_missing_or_open_check_reaches_hold():
 
     raw, gate, _, handoff = handoff_with("PASS")
     handoff["checks"][0]["status"] = "OPEN"
+    handoff["checks"][0]["certified"] = False
     assert decision_status(evaluate(raw, handoff)) == "HOLD"
 
 
@@ -125,13 +146,68 @@ def test_duplicate_unknown_and_invalid_check_rows_fail_closed():
     assert decision_status(evaluate(raw, handoff)) == "FAIL"
 
     raw, _, _, handoff = handoff_with("PASS")
+    handoff["checks"][0]["extra"] = "unregistered"
+    assert decision_status(evaluate(raw, handoff)) == "FAIL"
+
+    raw, _, _, handoff = handoff_with("PASS")
     handoff["checks"][0].pop("certified")
+    assert decision_status(evaluate(raw, handoff)) == "FAIL"
+
+    raw, _, _, handoff = handoff_with("PASS")
+    handoff["checks"][0]["certified"] = 1
     assert decision_status(evaluate(raw, handoff)) == "FAIL"
 
     raw, _, _, handoff = handoff_with("PASS")
     handoff["checks"][0]["status"] = "OPEN"
     handoff["checks"][0]["certified"] = True
     assert decision_status(evaluate(raw, handoff)) == "FAIL"
+
+
+def test_guarded_physical_entrypoint_requires_evidence_verifiers(monkeypatch):
+    handoff = physical_handoff()
+    result = G.evaluate_physical(GATE_RAW, dump(handoff))
+    assert result["status"] == "HOLD"
+
+    handoff["checks"] = [{"check": name, "status": "PASS", "certified": True}
+                          for name in GATE["pre_registered_checks"]]
+    assert G.evaluate_physical(GATE_RAW, dump(handoff))["status"] == "FAIL"
+
+    handoff.pop("checks")
+    monkeypatch.setattr(G, "EVIDENCE_VERIFIERS", {
+        name: lambda _: True for name in GATE["pre_registered_checks"]
+    })
+    assert G.evaluate_physical(GATE_RAW, dump(handoff))["status"] == "HOLD"
+
+
+def test_guarded_physical_checks_invalid_present_fields_before_hold():
+    invalid_fields = {
+        "gate_sha256": "0" * 64,
+        "tracked_run": True,
+        "launch_json": True,
+        "z2_gauge_status": "CERTIFIED_Z2",
+        "explicit_open_scope": [],
+    }
+    for key, value in invalid_fields.items():
+        handoff = physical_handoff()
+        handoff.pop("evidence_sha256")
+        handoff[key] = value
+        assert G.evaluate_physical(GATE_RAW, dump(handoff))["status"] == "FAIL"
+
+    handoff = physical_handoff()
+    missing = next(iter(handoff["evidence_sha256"]))
+    handoff["evidence_sha256"].pop(missing)
+    handoff["evidence_sha256"] = {
+        name: "BAD_SHA" for name in handoff["evidence_sha256"]
+    }
+    assert G.evaluate_physical(GATE_RAW, dump(handoff))["status"] == "FAIL"
+
+    handoff = physical_handoff()
+    handoff.pop("evidence_sha256")
+    handoff["control_classification"] = "BOGUS"
+    assert G.evaluate_physical(GATE_RAW, dump(handoff))["status"] == "FAIL"
+
+    physical_raw = dump(physical_handoff())
+    assert V.evaluate(b"corrupt_gate", physical_raw)["status"] == "FAIL"
 
 
 def test_gate_parser_rejects_duplicate_keys_and_nonfinite_values():
