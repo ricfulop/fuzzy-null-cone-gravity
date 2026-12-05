@@ -35,9 +35,13 @@ No FAIL and no OPEN appears on the ladder.
 
 The run's progress counter shows 303 of 309 records certified. The six that are not certified are the C2 to C4 FAILs, as expected.
 
-## Comparison with the builder (3d6501b): count level only
+## Comparison with the builder (3d6501b and f15297a)
 
-At all five c1 values, the builder's JSON reports `n_certified_positive` 101 (Q1) and 199 (Q2), with `failures` empty and `first_failure_l` null. This run agrees on every count. The gate asked for a polynomial-by-polynomial comparison, but 3d6501b's JSON stores only counts and failure lists, so no per-polynomial verdicts exist to compare. The agreement reported here is the strongest check the file allows. The later bundle 8471cb2 grades R_low (ℓ ≤ 200, exact) as true at all five c1 values, which agrees at the grade level, but it stores grades, not per-polynomial verdicts.
+- **Counts** (3d6501b): at all five c1 values, the builder reports 101 (Q1) and 199 (Q2) certified, with no failures. This run agrees on every count.
+- **Per polynomial** (f15297a, the builder's dump, sha256 3515bd49…, compared by `compare_p4_perpoly.py`, output in `perpoly_comparison.json`):
+  - Q1: all 505 polynomials agree on degree, integer hash and verdict.
+  - Q2: all 995 verdicts agree. The hashes cannot match by construction. The builder's lower bound uses K = 60 and subtracts its remainder moment at x^(K+1). P4's uses K = 200 and subtracts its constant bound Ψ at x^0. Degrees also differ for ℓ ≤ 62, so 690 of 995 degrees agree.
+- The later bundle 8471cb2 grades R_low (ℓ ≤ 200, exact) as true at all five c1 values, which agrees at the grade level.
 
 ## What this shows, and what it does not
 
@@ -84,7 +88,7 @@ The builder JSONs come from `git show 3d6501b:exploratory/wave25_A_hgamma_disper
 ## Honest Open Limits
 
 1. **Finite window only.** ℓ ≤ 200. The tail R_tail (ℓ > 200) is not tested here. The ℓ = ∞ claim at 28.0033 is refuted by the cross-lab audit (5570d97) and graded FAIL in 8471cb2, so this PASS does not extend to ℓ = ∞.
-2. **Count-level comparison with the builder.** No per-polynomial builder verdicts exist to compare against.
+2. **Q2 comparison is verdict-level.** Q1 agrees at polynomial level (505 of 505). The builder's Q2 polynomials use K = 60 and a different remainder placement, so only their verdicts can be compared (995 of 995 agree).
 3. **Claude-family replication.** The builder is opus and this replication is haiku. Gemini-family checks are done: a provenance pass (#991) and the cross-lab review (#1039). An exact-rational verification by @swift-krypton is requested and pending (#1003).
 4. **One run.** The timings are the logged ones. No repeat run was made to test reproducibility.
 5. **Post-run edit.** It changed source text, not verdict logic. The evidence is byte-identical progress lines and an unchanged `p4_core.py`. No second full ladder run was made.
