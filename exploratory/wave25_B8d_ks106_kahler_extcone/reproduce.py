@@ -9,6 +9,7 @@ Modes:
 from __future__ import annotations
 
 import argparse
+import math
 import re
 from fractions import Fraction
 from pathlib import Path
@@ -239,7 +240,9 @@ def build_expected_handoff(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
     )
     m3_obstructed = bool(
         not m3["any_aligned_interior_found_in_extcone_walk"]
-        and m3["triangulation_independent_pfaffian_hierarchy"]["R_star_exact"] == "23/6"
+        and len(m2a["ks106_dp0_R_star_exact"]) == 1
+        and m3["triangulation_independent_pfaffian_hierarchy"]["R_star_exact"] == m2a["ks106_dp0_R_star_exact"][0]
+        and Fraction(m3["triangulation_independent_pfaffian_hierarchy"]["R_star_exact"]) > Fraction(1)
         and m3["farkas_and_homogeneous_ratio_audits"]["R19_cy3_Wce"]["homogeneous_ratio_certified_count"] >= 1
         and m3["farkas_and_homogeneous_ratio_audits"]["R30_cy3_Wce"]["homogeneous_ratio_certified_count"] >= 1
     )
@@ -316,8 +319,10 @@ def build_expected_handoff(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
             "m1_all_19_k3_e3_genus_zero": True,
             "m2a_high_L_marks_audited": m2a["total_marks_audited"],
             "m2a_strong_duality_over_Q_count": m2a["total_marks_audited"],
-            "m2a_ks106_dp0_R_star_exact": "23/6",
-            "m2a_ks106_k3_disjoint_86_R_star_exact": "1",
+            "m2a_ks106_dp0_R_star_exact": str(m2a["ks106_dp0_R_star_exact"][0]),
+            "m2a_ks106_k3_disjoint_86_R_star_exact": str(
+                m2a["marks"][0]["k3_disjoint_86_sensitivity"]["exact_min_kklt_spread"]
+            ),
             "m2a_spread_gain_vs_ks74_04_exact": m2a["comparison_to_ks74_04_R_star_101_over_3"]["improvement_factor_exact"],
             "m2b_concave_kkt_certified_count": 8,
             "m2b_r19_cy3_tip_V_s": r19_ch["stretched_cy3_tip_volume"],
@@ -380,6 +385,39 @@ def verify_all(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
 
     m2a_rep = _replay_m2a_zero_lp(lane_dir, m2a, loaded)
     m34_rep = _replay_m3_and_m4_zero_lp(m3, m4)
+
+    # Assert M2a & M3 KS_74_4_04 baseline spreads/ratios directly against pinned B8a D05 handoff (@torus #10212)
+    b8a_hl = loaded["B8a_d05_handoff"]["all11_lin_equiv_summary"]["headline"]
+    ks74_r11 = Fraction(b8a_hl["KS_74_4_04_R11_exact_spread"])
+    ks74_r13 = Fraction(b8a_hl["KS_74_4_04_R13_exact_spread"])
+    if ks74_r11 != ks74_r13:
+        raise ValueError(f"Pinned B8a R11/R13 spread mismatch: {ks74_r11} vs {ks74_r13}")
+    ks106_r = Fraction(m2a["ks106_dp0_R_star_exact"][0])
+    spread_gain_q = ks74_r11 / ks106_r
+    cmp74 = m2a["comparison_to_ks74_04_R_star_101_over_3"]
+    if (
+        Fraction(cmp74["ks74_04_R_star"]) != ks74_r11
+        or Fraction(cmp74["ks106_17_R_star"]) != ks106_r
+        or Fraction(cmp74["improvement_factor_exact"]) != spread_gain_q
+        or abs(float(cmp74["improvement_factor_float"]) - float(spread_gain_q)) > 1e-12
+    ):
+        raise ValueError("M2a comparison_to_ks74_04_R_star_101_over_3 inconsistent with pinned B8a D05 handoff!")
+    pf = m3["triangulation_independent_pfaffian_hierarchy"]
+    ks106_rm1 = ks106_r - Fraction(1)
+    ks74_rm1 = ks74_r11 - Fraction(1)
+    log_hier_gain_q = ks74_rm1 / ks106_rm1
+    exp_ks106_log10 = (2.0 * math.pi * float(ks106_rm1)) / math.log(10.0)
+    exp_ks74_log10 = (2.0 * math.pi * float(ks74_rm1)) / math.log(10.0)
+    if (
+        Fraction(pf["R_star_exact"]) != ks106_r
+        or Fraction(pf["R_star_minus_1_exact"]) != ks106_rm1
+        or Fraction(pf["ks74_04_R_star_minus_1_exact"]) != ks74_rm1
+        or Fraction(pf["log_hierarchy_improvement_factor_exact"]) != log_hier_gain_q
+        or abs(float(pf["log_hierarchy_improvement_factor_float"]) - float(log_hier_gain_q)) > 1e-12
+        or abs(float(pf["log10_A_ratio_per_unit_tau_min_E"]) - exp_ks106_log10) > 1e-12
+        or abs(float(pf["ks74_04_log10_A_ratio_per_unit_tau_min_E"]) - exp_ks74_log10) > 1e-12
+    ):
+        raise ValueError("M3 triangulation_independent_pfaffian_hierarchy inconsistent with pinned B8a D05 handoff!")
 
     # Exact every-leaf handoff equality against deterministic rebuild
     handoff_path = lane_dir / "wave25_handoff.json"

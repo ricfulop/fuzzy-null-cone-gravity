@@ -60,6 +60,7 @@ def _build_b1c_witness_scale_envelope(
     b1c_results: dict[str, Any],
     b8c_c3: dict[str, Any],
     bbhl: dict[str, Any],
+    ks106_r_star_minus_1_q: Fraction,
 ) -> list[dict[str, Any]]:
     """Build exact same-frame physical scale table across all 6 unique B1c KS_106_4_17 finalist pairs."""
     fins = b1c_results["P3_ks106_4_17_exact_hkty_gv"]["lp_complete_multishell_finalists"]
@@ -94,8 +95,8 @@ def _build_b1c_witness_scale_envelope(
                 f"BBHL V_E_min mismatch vs B8c C3 on w[{w_rep}]: {v_e_min} vs {c3_v_e_min}"
             )
         # Triangulation-independent Pfaffian hierarchy lower bound at tau_min_E = tau_e3_E:
-        # Delta(tau/N)_E >= (R* - 1) * tau_e3_E = (17/6) * tau_e3_E
-        min_pfaffian_log10 = (2.0 * math.pi * (17.0 / 6.0) * tau_e3_E) / math.log(10.0)
+        # Delta(tau/N)_E >= (R* - 1) * tau_e3_E derived live from certified M2a R*
+        min_pfaffian_log10 = (2.0 * math.pi * float(ks106_r_star_minus_1_q) * tau_e3_E) / math.log(10.0)
         out.append(
             {
                 "witness_pair": [w_rep, w_twin],
@@ -375,11 +376,19 @@ def run_all_probes(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
     # ---- Probe M2a: All-10/10 high-L strong primal-dual linear equivalence ----
     print("[M2a] Running all-10/10 B1c high-L strong primal-dual linear-equivalence LP...")
     m2a = run_probe_m2a(lane_dir=lane_dir, write_output=True)
+    ks106_r_star_q = Fraction(m2a["ks106_dp0_R_star_exact"][0])
+    ks106_r_minus_1_q = ks106_r_star_q - Fraction(1)
+    b8a_headline = loaded["B8a_d05_handoff"]["all11_lin_equiv_summary"]["headline"]
+    ks74_r_star_q = Fraction(b8a_headline["KS_74_4_04_R11_exact_spread"])
+    if ks74_r_star_q != Fraction(b8a_headline["KS_74_4_04_R13_exact_spread"]):
+        raise RuntimeError("Pinned B8a R11/R13 spread mismatch")
+    ks74_r_minus_1_q = ks74_r_star_q - Fraction(1)
+    log_hier_gain_q = ks74_r_minus_1_q / ks106_r_minus_1_q
 
     # ---- Probe M1: Polytope, Automorphisms, Regularity, Independent R19/R30 Geometry, K3-E3 Newton ----
     print("[M1] Building KS_106_4_17 exact polytope, automorphisms, regularity, and R19/R30 rings...")
     bbhl = _compute_80digit_bbhl_ks106()
-    witness_table = _build_b1c_witness_scale_envelope(b1c_results, b8c_c3, bbhl)
+    witness_table = _build_b1c_witness_scale_envelope(b1c_results, b8c_c3, bbhl, ks106_r_minus_1_q)
 
     P = tk.ReflexivePolytope(m19["dual_vertices_M"])
     cones19 = [tuple(int(x) for x in c) for c in m19["primal_cones"]]
@@ -617,13 +626,13 @@ def run_all_probes(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
         "schema_version": "wave25-B8d-m3-farkas-pfaffian-extcone-v1",
         "lane": gate["lane"],
         "triangulation_independent_pfaffian_hierarchy": {
-            "R_star_exact": "23/6",
-            "R_star_minus_1_exact": "17/6",
-            "log10_A_ratio_per_unit_tau_min_E": float((2.0 * math.pi * (17.0 / 6.0)) / math.log(10.0)),
-            "ks74_04_R_star_minus_1_exact": "98/3",
-            "ks74_04_log10_A_ratio_per_unit_tau_min_E": float((2.0 * math.pi * (98.0 / 3.0)) / math.log(10.0)),
-            "log_hierarchy_improvement_factor_exact": str(Fraction(98, 3) / Fraction(17, 6)),
-            "log_hierarchy_improvement_factor_float": float(Fraction(98, 3) / Fraction(17, 6)),
+            "R_star_exact": str(ks106_r_star_q),
+            "R_star_minus_1_exact": str(ks106_r_minus_1_q),
+            "log10_A_ratio_per_unit_tau_min_E": float((2.0 * math.pi * float(ks106_r_minus_1_q)) / math.log(10.0)),
+            "ks74_04_R_star_minus_1_exact": str(ks74_r_minus_1_q),
+            "ks74_04_log10_A_ratio_per_unit_tau_min_E": float((2.0 * math.pi * float(ks74_r_minus_1_q)) / math.log(10.0)),
+            "log_hierarchy_improvement_factor_exact": str(log_hier_gain_q),
+            "log_hierarchy_improvement_factor_float": float(log_hier_gain_q),
             "w72_all_even_min_log10_A_ratio": next(
                 w["min_pfaffian_hierarchy_log10_at_tau_e3_E"] for w in witness_table if w["representative_witness_index"] == 72
             ),

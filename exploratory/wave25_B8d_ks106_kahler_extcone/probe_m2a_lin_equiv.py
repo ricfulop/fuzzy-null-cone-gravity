@@ -688,6 +688,19 @@ def run_probe_m2a(lane_dir: Path = LANE_DIR, write_output: bool = True) -> dict[
     )
     obstructed_count = sum(1 for r in records if r["triangulation_independent_obstructed"])
     ks106_dp0 = [r for r in records if r["polytope_id"] == "KS_106_4_17" and r["S_type"] == "dP0"]
+    ks106_dp0_spreads = sorted({r["exact_min_kklt_spread"] for r in ks106_dp0})
+    if len(ks106_dp0_spreads) != 1:
+        raise RuntimeError(f"Expected identical KS_106_4_17 dP0 spreads across R19/R30, got {ks106_dp0_spreads}")
+    ks106_r_star_q = Fraction(ks106_dp0_spreads[0])
+
+    # Source KS_74_4_04 R* directly from pinned B8a D05 handoff snapshot (zero hardcoded literals, @torus #10212)
+    b8a_headline = loaded["B8a_d05_handoff"]["all11_lin_equiv_summary"]["headline"]
+    ks74_r11_str = str(b8a_headline["KS_74_4_04_R11_exact_spread"])
+    ks74_r13_str = str(b8a_headline["KS_74_4_04_R13_exact_spread"])
+    if ks74_r11_str != ks74_r13_str:
+        raise RuntimeError(f"Pinned B8a R11/R13 spread mismatch: {ks74_r11_str} vs {ks74_r13_str}")
+    ks74_r_star_q = Fraction(ks74_r11_str)
+    spread_gain_q = ks74_r_star_q / ks106_r_star_q
 
     out = {
         "schema_version": "wave25-B8d-m2a-lin-equiv-all10-v1",
@@ -699,12 +712,12 @@ def run_probe_m2a(lane_dir: Path = LANE_DIR, write_output: bool = True) -> dict[
         "dp0_marks_count": len(dp0_records),
         "all_10_strong_duality_certified_over_Q": all_strong_duality,
         "triangulation_independent_obstructed_count": obstructed_count,
-        "ks106_dp0_R_star_exact": sorted({r["exact_min_kklt_spread"] for r in ks106_dp0}),
+        "ks106_dp0_R_star_exact": ks106_dp0_spreads,
         "comparison_to_ks74_04_R_star_101_over_3": {
-            "ks74_04_R_star": "101/3",
-            "ks106_17_R_star": "23/6",
-            "improvement_factor_exact": str(Fraction(101, 3) / Fraction(23, 6)),
-            "improvement_factor_float": float(Fraction(101, 3) / Fraction(23, 6)),
+            "ks74_04_R_star": str(ks74_r_star_q),
+            "ks106_17_R_star": str(ks106_r_star_q),
+            "improvement_factor_exact": str(spread_gain_q),
+            "improvement_factor_float": float(spread_gain_q),
         },
         "marks": records,
     }

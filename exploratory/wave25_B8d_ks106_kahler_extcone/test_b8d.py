@@ -172,11 +172,18 @@ def test_08_m1_b2_d26_castelnuovo_210_zero_torsion() -> None:
 # ------------------------------------------------------------------ 3. M2 Strong Duality & Concave KKT
 
 def test_09_m2a_all_10_high_L_strong_duality_exact_Q() -> None:
+    _, _, loaded = pin_loader.verify_and_load_all_pins(LANE_DIR)
+    b8a_hl = loaded["B8a_d05_handoff"]["all11_lin_equiv_summary"]["headline"]
+    ks74_q = Fraction(b8a_hl["KS_74_4_04_R11_exact_spread"])
+    assert ks74_q == Fraction(b8a_hl["KS_74_4_04_R13_exact_spread"])
     m2a = pin_loader.strict_json_load(LANE_DIR / "results" / "m2a_lin_equiv_all10.json")
     assert m2a["total_marks_audited"] == 10
     assert m2a["all_10_strong_duality_certified_over_Q"] is True
     assert m2a["triangulation_independent_obstructed_count"] == 10
     assert m2a["ks106_dp0_R_star_exact"] == ["23/6"]
+    ks106_q = Fraction(m2a["ks106_dp0_R_star_exact"][0])
+    assert Fraction(m2a["comparison_to_ks74_04_R_star_101_over_3"]["ks74_04_R_star"]) == ks74_q
+    assert Fraction(m2a["comparison_to_ks74_04_R_star_101_over_3"]["improvement_factor_exact"]) == ks74_q / ks106_q
     assert m2a["comparison_to_ks74_04_R_star_101_over_3"]["improvement_factor_exact"] == "202/23"
     by_id = {m["mark_id"]: m for m in m2a["marks"]}
     assert by_id["KS_106_4_17_CASE1_P2_R19_ef94b3dd"]["exact_dual_certificate_tauS_eq_0"]["m"] == [4, 2, 1, 1]
@@ -202,10 +209,17 @@ def test_10_m2b_all_8_concave_kkt_certified_obstructed() -> None:
 # ------------------------------------------------------------------ 4. M3 Farkas, Ratios, Flops & Guards
 
 def test_11_m3_pfaffian_hierarchy_and_extcone_2face_flops() -> None:
+    _, _, loaded = pin_loader.verify_and_load_all_pins(LANE_DIR)
+    b8a_hl = loaded["B8a_d05_handoff"]["all11_lin_equiv_summary"]["headline"]
+    ks74_q = Fraction(b8a_hl["KS_74_4_04_R11_exact_spread"])
+    m2a = pin_loader.strict_json_load(LANE_DIR / "results" / "m2a_lin_equiv_all10.json")
+    ks106_q = Fraction(m2a["ks106_dp0_R_star_exact"][0])
     m3 = pin_loader.strict_json_load(LANE_DIR / "results" / "m3_farkas_pfaffian_and_extcone.json")
     pf = m3["triangulation_independent_pfaffian_hierarchy"]
-    assert pf["R_star_exact"] == "23/6"
-    assert pf["R_star_minus_1_exact"] == "17/6"
+    assert Fraction(pf["R_star_exact"]) == ks106_q == Fraction(23, 6)
+    assert Fraction(pf["R_star_minus_1_exact"]) == ks106_q - 1 == Fraction(17, 6)
+    assert Fraction(pf["ks74_04_R_star_minus_1_exact"]) == ks74_q - 1
+    assert Fraction(pf["log_hierarchy_improvement_factor_exact"]) == (ks74_q - 1) / (ks106_q - 1)
     assert pf["log_hierarchy_improvement_factor_exact"] == "196/17"
     assert 14.6 < pf["w72_all_even_min_log10_A_ratio"] < 14.8
     assert m3["any_aligned_interior_found_in_extcone_walk"] is False
@@ -451,3 +465,68 @@ def test_23_verdict_matches_frozen_reducer_and_anti_overclaim() -> None:
     assert handoff["link4_gate5_claimed"] is False
     assert handoff["compute"]["remote_spend_usd"] == 0.0
     assert handoff["compute"]["tracked_runs"] == 0
+
+
+def test_24_torus_10212_ks74_r_star_sourced_from_pinned_b8a_handoff(tmp_path: Path) -> None:
+    """Close @torus #10212: assert KS_74_4_04 R* and R*-1 derive from pinned B8a D05 handoff, not hardcoded literals."""
+    src_m2a = (LANE_DIR / "probe_m2a_lin_equiv.py").read_text(encoding="utf-8")
+    src_run = (LANE_DIR / "run_b8d.py").read_text(encoding="utf-8")
+    for forbidden in (
+        "Fraction(101, 3)",
+        "Fraction(98, 3)",
+        '"101/3"',
+        '"98/3"',
+        '"23/6"',
+        "Fraction(17, 6)",
+        "(17.0 / 6.0)",
+        "(98.0 / 3.0)",
+    ):
+        assert forbidden not in src_m2a, f"Hardcoded literal {forbidden} found in probe_m2a_lin_equiv.py"
+        assert forbidden not in src_run, f"Hardcoded literal {forbidden} found in run_b8d.py"
+
+    _, _, loaded = pin_loader.verify_and_load_all_pins(LANE_DIR)
+    b8a_hl = loaded["B8a_d05_handoff"]["all11_lin_equiv_summary"]["headline"]
+    ks74_q = Fraction(b8a_hl["KS_74_4_04_R11_exact_spread"])
+    assert ks74_q == Fraction(b8a_hl["KS_74_4_04_R13_exact_spread"])
+    m2a = pin_loader.strict_json_load(LANE_DIR / "results" / "m2a_lin_equiv_all10.json")
+    m3 = pin_loader.strict_json_load(LANE_DIR / "results" / "m3_farkas_pfaffian_and_extcone.json")
+    ks106_q = Fraction(m2a["ks106_dp0_R_star_exact"][0])
+    assert Fraction(m2a["comparison_to_ks74_04_R_star_101_over_3"]["ks74_04_R_star"]) == ks74_q
+    assert Fraction(m2a["comparison_to_ks74_04_R_star_101_over_3"]["improvement_factor_exact"]) == ks74_q / ks106_q
+    assert Fraction(m3["triangulation_independent_pfaffian_hierarchy"]["ks74_04_R_star_minus_1_exact"]) == ks74_q - 1
+    assert Fraction(m3["triangulation_independent_pfaffian_hierarchy"]["log_hierarchy_improvement_factor_exact"]) == (
+        (ks74_q - 1) / (ks106_q - 1)
+    )
+
+    # Live tamper 1: mutating M2a ks74_04_R_star in a .git-less copy MUST fail closed
+    mirror1 = tmp_path / "b8d_ks74_m2a_tamper"
+    shutil.copytree(LANE_DIR, mirror1, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
+    m2a_bad = copy.deepcopy(m2a)
+    m2a_bad["comparison_to_ks74_04_R_star_101_over_3"]["ks74_04_R_star"] = "100/3"
+    (mirror1 / "results" / "m2a_lin_equiv_all10.json").write_text(
+        pin_loader.strict_json_dumps(m2a_bad), encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="inconsistent with pinned B8a D05 handoff"):
+        reproduce.verify_all(mirror1)
+
+    # Live tamper 2: mutating M3 ks74_04_R_star_minus_1_exact in a .git-less copy MUST fail closed
+    mirror2 = tmp_path / "b8d_ks74_m3_tamper"
+    shutil.copytree(LANE_DIR, mirror2, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
+    m3_bad = copy.deepcopy(m3)
+    m3_bad["triangulation_independent_pfaffian_hierarchy"]["ks74_04_R_star_minus_1_exact"] = "97/3"
+    (mirror2 / "results" / "m3_farkas_pfaffian_and_extcone.json").write_text(
+        pin_loader.strict_json_dumps(m3_bad), encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="inconsistent with pinned B8a D05 handoff"):
+        reproduce.verify_all(mirror2)
+
+    # Live tamper 3: mutating M3 ks74_04_log10_A_ratio_per_unit_tau_min_E in a .git-less copy MUST fail closed
+    mirror3 = tmp_path / "b8d_ks74_log10_tamper"
+    shutil.copytree(LANE_DIR, mirror3, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
+    m3_bad_f = copy.deepcopy(m3)
+    m3_bad_f["triangulation_independent_pfaffian_hierarchy"]["ks74_04_log10_A_ratio_per_unit_tau_min_E"] += 1e-4
+    (mirror3 / "results" / "m3_farkas_pfaffian_and_extcone.json").write_text(
+        pin_loader.strict_json_dumps(m3_bad_f), encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="inconsistent with pinned B8a D05 handoff"):
+        reproduce.verify_all(mirror3)
