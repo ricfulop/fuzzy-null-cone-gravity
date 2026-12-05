@@ -1,0 +1,270 @@
+{
+  "schema": "wave25_XU2_t2b_audit_results_v1",
+  "target_commit": "c73b2188ba693875cbb395a06809f43f10033282",
+  "u2t2b_latest_code_commit": "75358050",
+  "probes": {
+    "P1": {
+      "passed": true,
+      "ancestry_70cee3f_rc": 0,
+      "quarantine_rcs": {
+        "c3c4dca": 1,
+        "a0a5f68": 1,
+        "417c8be": 1
+      },
+      "sha256_pins_verified": 12,
+      "sha256_pins_total": 12,
+      "sha256_mismatches": [],
+      "sidecar_matches_results_bytes": true,
+      "lane_json_files_checked": 26,
+      "lane_json_errors": [],
+      "u2t2b_banned_hits": [],
+      "u2t2b_control_byte_hits": [],
+      "isolated_u2t2b_pytest_returncode": 0,
+      "isolated_u2t2b_pytest_summary": "29 passed"
+    },
+    "P2": {
+      "passed": true,
+      "working_dps": 65,
+      "max_scratch_diff": 5.914550649632362e-62,
+      "max_analytic_rf_rc_err": 7.969347991117518e-60,
+      "max_analytic_rg_err": 5.65245044868969e-60,
+      "max_fresh_grav_ward": 6.469696124264499e-61,
+      "max_fresh_phot_ward": 1.09971593199281e-59,
+      "max_fresh_tt_diff": 3.5608379046599245e-66,
+      "max_pure_gauge_tr_err": 0.0,
+      "per_case": {
+        "massive_m5_E13_k7_3": {
+          "scratch_diff": 5.914550649632362e-62,
+          "analytic_rf_rc_err": 7.969347991117518e-60,
+          "analytic_rg_err": 5.65245044868969e-60,
+          "graviton_ward": 6.469696124264499e-61,
+          "photon_ward": 1.09971593199281e-59,
+          "tt_decoupling_diff": 3.5608379046599245e-66
+        },
+        "massless_m0_E7_k11_5": {
+          "scratch_diff": 2.4308653429145085e-63,
+          "analytic_rf_rc_err": 5.364672534129249e-61,
+          "analytic_rg_err": 1.23503838508102e-61,
+          "graviton_ward": 2.7728039833397483e-62,
+          "photon_ward": 2.492420650780688e-61,
+          "tt_decoupling_diff": 0.0
+        }
+      }
+    },
+    "P3": {
+      "passed": true,
+      "graviton_configs_count": 72,
+      "photon_configs_count": 54,
+      "combined_configs_count": 126,
+      "fit_d_str": "2.01009e-52",
+      "fit_d_abs": 2.0100852641225747e-52,
+      "fit_cG_minus_1_abs": 3.4832075250176124e-51,
+      "fit_residual_norm": 1.1475984390141849e-46,
+      "cond_target": 54.5033967735983,
+      "cond_exact": 54.5033967735983,
+      "cond_rel_diff": 4.55077260829923e-50,
+      "trace_sq_over_det": 56.521744253924226,
+      "max_common_shift_ward": 1.13355345377224e-47,
+      "refusals": {
+        "empty_list": "IndexError",
+        "tt_only": "ValueError",
+        "graviton_only": "ValueError",
+        "photon_only": "ValueError"
+      },
+      "empty_list_raises_index_error": true,
+      "near_singular_bracket": {
+        "1e-12": {
+          "accepted": true,
+          "cond": 4.28025802069174e+23,
+          "abs_d": 1.1867365043432103e-51,
+          "abs_cG_minus_1": 0.0
+        },
+        "1e-13": {
+          "accepted": false,
+          "exception": "ValueError"
+        },
+        "1e-14": {
+          "accepted": false,
+          "exception": "ValueError"
+        }
+      },
+      "offshell_rf_plus_rc_norm": 1.7827544262738209
+    },
+    "P4": {
+      "passed": true,
+      "mutations": {
+        "drop_cG_110": {
+          "grav_ward": 60708.47436874648,
+          "phot_ward": 1.09971593199281e-59,
+          "tt_diff": 1.1869459682199748e-66,
+          "matched_expectation": true
+        },
+        "flip_cG_11m1": {
+          "grav_ward": 121416.94873749296,
+          "phot_ward": 1.09971593199281e-59,
+          "tt_diff": 2.3738919364399497e-66,
+          "matched_expectation": true
+        },
+        "double_cG_112": {
+          "grav_ward": 60708.47436874648,
+          "phot_ward": 1.09971593199281e-59,
+          "tt_diff": 1.2234758997179948e-66,
+          "matched_expectation": true
+        },
+        "drop_cF_011": {
+          "grav_ward": 121416.94873749296,
+          "phot_ward": 2359497.83853538,
+          "tt_diff": 1.1869459682199748e-66,
+          "matched_expectation": true
+        },
+        "drop_cC_101": {
+          "grav_ward": 121416.94873749296,
+          "phot_ward": 2359497.83853538,
+          "tt_diff": 1.6785950860607532e-66,
+          "matched_expectation": true
+        },
+        "double_cF_211": {
+          "grav_ward": 121416.94873749296,
+          "phot_ward": 2359497.83853538,
+          "tt_diff": 2.654091870559169e-66,
+          "matched_expectation": true
+        },
+        "grav_nullspace_3over2_1_0": {
+          "grav_ward": 8.814733252239017e-61,
+          "phot_ward": 1179748.91926769,
+          "tt_diff": 2.654091870559169e-66,
+          "matched_expectation": true
+        },
+        "common_shift_5_5_1": {
+          "grav_ward": 2.357464603736538e-60,
+          "phot_ward": 5.228800593545911e-59,
+          "tt_diff": 2.654091870559169e-66,
+          "matched_expectation": true
+        }
+      }
+    },
+    "P5": {
+      "byte_identical_results_regen": true,
+      "byte_identical_sidecar_regen": true,
+      "report_mentions_u2t2b": false,
+      "decisions_mentions_u2t2b": false,
+      "hardcoded_xi_k2_formula": true,
+      "test_checks_massless_m0": false,
+      "test_checks_nonunit_kappa": false,
+      "test_strict_loads_has_parse_float": false,
+      "test_strict_loads_checks_surrogates": false,
+      "test_checks_control_bytes": false,
+      "test_pins_16hex_prefix_only": true
+    },
+    "P6": {
+      "passed": true,
+      "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "lean_file_sha256": "9bb9f0f746c8beca2114639b30ec8ead9a1e70db5d36583c61a7a7490fefd796",
+      "theorem_count": 22,
+      "axiom_free_count": 4,
+      "classical_choice_used": false,
+      "axioms_used_union": [
+        "Quot.sound",
+        "propext"
+      ],
+      "warning_count": 0,
+      "mutations_failed_as_expected": 8,
+      "mutations_tested": 8
+    }
+  },
+  "verdict_summary": {
+    "verdict": "AUDIT_CONFIRMED_WITH_MINOR_NOTES",
+    "counts": {
+      "CRITICAL": 0,
+      "MAJOR": 0,
+      "MINOR": 4,
+      "PASS": 6,
+      "OPEN": 2
+    },
+    "completed_probes": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "missing_probes": [],
+    "empty_probes": [],
+    "total_findings": 12
+  },
+  "findings": [
+    {
+      "id": "XU2T2B-P1",
+      "probe": "P1",
+      "grade": "PASS",
+      "summary": "Provenance (70cee3f rc=0, 3/3 quarantine exit 1), 12/12 SHA-256 pins at c73b2188, exact sidecar match, hygiene (26 lane JSONs, 0 errors/banned/ctrl), and unmodified isolated pytest (29 passed; combined U2-T2b+port 83/83 verified) all PASS."
+    },
+    {
+      "id": "XU2T2B-P2",
+      "probe": "P2",
+      "grade": "PASS",
+      "summary": "Zero-import 65-dps from-scratch derivation of hff/hgff/hgg trace vertices matches unit2_trace_completion.py to 5.915e-62 across fresh boosted massive (m=5,E=13,kappa=7/3) and massless (m=0,E=7,kappa=11/5) kinematics; exact analytic on-shell operator identities verified (rf/rc 7.969e-60, rg 5.652e-60); fresh non-TT graviton Ward 6.470e-61, photon Ward 1.100e-59, TT decoupling 3.561e-66."
+    },
+    {
+      "id": "XU2T2B-P3",
+      "probe": "P3",
+      "grade": "PASS",
+      "summary": "Combined 126-config fit (72 graviton + 54 photon) reproduces d=2.01009e-52, cG=1.0 (|cG-1|=3.48e-51), resid=1.148e-46, and exact closed-form 2x2 Gram cond(AtA)=lambda_max/lambda_min=54.503396773598 (rel diff 4.551e-50, distinct from tr^2/det=56.521744); refuses tt_only, graviton_only, photon_only, and sharp near-singular threshold (1e-12 accepted at 4.28e23 vs 1e-13 refused at 4.28e25 > 1e25)."
+    },
+    {
+      "id": "XU2T2B-m1",
+      "probe": "P3",
+      "grade": "MINOR",
+      "summary": "solve_coefficients([]) raises unhandled IndexError instead of fail-closed ValueError; also discards rc without checking rf+rc==0 on caller configs (off-shell fermion perturbation gives |rf+rc|=1.7828)."
+    },
+    {
+      "id": "XU2T2B-P4",
+      "probe": "P4",
+      "grade": "PASS",
+      "summary": "All 8 live single-coefficient & nullspace mutations behave exactly as predicted across fresh boosted massive and massless kinematics: cG in {0,-1,2} breaks graviton Ward (>=3e2) while keeping photon Ward (<1e-59); cF/cC mismatch breaks both; (3/2,1,0) lies in graviton-only nullspace (<1e-60) but breaks photon Ward (>1e2); common shift (5,5,1) preserves both (<1e-59); all 8 preserve TT amplitudes (<1e-65)."
+    },
+    {
+      "id": "XU2T2B-O1",
+      "probe": "P4",
+      "grade": "OPEN",
+      "summary": "U2-T2b certifies tree-level h gamma -> f fbar trace completion and Ward identities; off-shell 1-loop renormalization, full graviton-photon dispersive positivity bounds, and global LINK1-PASS remain open."
+    },
+    {
+      "id": "XU2T2B-P5",
+      "probe": "P5",
+      "grade": "PASS",
+      "summary": "unit2_trace_completion.py regenerates both unit2_trace_completion_results.json (611 B) and its SHA-256 sidecar byte-identically under canonical RFC-8259 formatting."
+    },
+    {
+      "id": "XU2T2B-m2",
+      "probe": "P5",
+      "grade": "MINOR",
+      "summary": "Lane report.md and decisions.tsv at c73b2188 do not yet document U2-T2b (unit2_trace_completion.py, unit2_trace_completion_results.json, cond=54.5034, or 1.116e-47 Ward closure)."
+    },
+    {
+      "id": "XU2T2B-m3",
+      "probe": "P5",
+      "grade": "MINOR",
+      "summary": "unit2_trace_completion.py:297 hardcodes 5*x[0]+5*x[3] for xi_k2_values instead of dot(x, kin['k2']); test suite covers only m=3, s=100, kappa=1 (m=0, s!=100, kappa!=1 verified independently here in P2/P4)."
+    },
+    {
+      "id": "XU2T2B-m4",
+      "probe": "P5",
+      "grade": "MINOR",
+      "summary": "test_unit2_trace_completion.py _strict_loads omits parse_float overflow (1e999), lone-surrogate key, and control-byte checks, and PINNED compares 16-hex SHA-256 prefixes ([:16]) instead of full 64-hex digests."
+    },
+    {
+      "id": "XU2T2B-P6",
+      "probe": "P6",
+      "grade": "PASS",
+      "summary": "Zero-import Pure-Init Lean 4.36.0 (AuditU2T2b.lean) compiles with 0 warnings, 0 errors, 22 theorems (4 axiom-free, classical_choice=False), axioms ['Quot.sound', 'propext'], and 8/8 live failing mutations."
+    },
+    {
+      "id": "XU2T2B-O2",
+      "probe": "P6",
+      "grade": "OPEN",
+      "summary": "Pure-Init Lean 4.36.0 formalizes the algebraic pure-gauge trace, 4D EM tracelessness, TT decoupling, on-shell nullspace, collinearity/uniqueness, exact Cramer fixtures, 2x2 Gram PSD/singularity, grid counts, and verdict reducer; 50/65-dps Dirac-matrix amplitudes are numerically certified in P2-P4."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "wave25_XU2_t2b_audit_handoff_v1",
+  "audit_lane": "X-U2-T2b: Cross-Family Verification and Pure-Init Lean 4.36.0 Audit of Wave 25 Core Link 1 U2-T2b (h gamma -> f fbar Trace Completion, c73b2188 / 75358050)",
+  "auditor": {
+    "handle": "cobalt",
+    "model_family": "gemini-4-neon-xhigh"
+  },
+  "target_builder": "swift-quasar",
+  "target_builder_family": "haiku",
+  "target_commit": "c73b2188ba693875cbb395a06809f43f10033282",
+  "u2t2b_latest_code_commit": "75358050",
+  "design_gate_sha256": "2a44ccf6bebd9a1dc70f8bd49dcb42f6df772ac255cbd680011fd3f6a1db07d1",
+  "verdict_py_sha256": "b0aa3e9d68ee1c88cadfef8fd98a4ea653148bfa4eb041fe127fc8064b8e3577",
+  "lean_file_sha256": "9bb9f0f746c8beca2114639b30ec8ead9a1e70db5d36583c61a7a7490fefd796",
+  "verdict": "AUDIT_CONFIRMED_WITH_MINOR_NOTES",
+  "counts": {
+    "CRITICAL": 0,
+    "MAJOR": 0,
+    "MINOR": 4,
+    "PASS": 6,
+    "OPEN": 2
+  },
+  "completed_probes": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "total_findings": 12,
+  "key_metrics": {
+    "sha256_pins_verified": 12,
+    "isolated_u2t2b_pytest_summary": "29 passed",
+    "p2_max_scratch_diff_65dps": 5.914550649632362e-62,
+    "p2_max_analytic_rf_rc_err_65dps": 7.969347991117518e-60,
+    "p2_max_analytic_rg_err_65dps": 5.65245044868969e-60,
+    "p2_fresh_grav_ward_65dps": 6.469696124264499e-61,
+    "p2_fresh_phot_ward_65dps": 1.09971593199281e-59,
+    "p2_fresh_tt_diff_65dps": 3.5608379046599245e-66,
+    "p3_cond_exact": 54.5033967735983,
+    "p3_cond_rel_diff": 4.55077260829923e-50,
+    "p3_fit_residual_norm": 1.1475984390141849e-46,
+    "p3_offshell_rf_plus_rc_norm": 1.7827544262738209,
+    "p4_mutations_passed": 8,
+    "p5_byte_identical_regen": true,
+    "p6_lean_theorem_count": 22,
+    "p6_lean_classical_choice_used": false,
+    "p6_lean_mutations_killed": 8
+  },
+  "link1_global_pass_claimed": false,
+  "compute_spend_usd": 0,
+  "tracked_runs_launched": 0
+}
