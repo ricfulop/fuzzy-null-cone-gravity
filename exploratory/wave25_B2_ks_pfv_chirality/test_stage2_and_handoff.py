@@ -587,15 +587,72 @@ def test_b1b_surface_type_and_o7_template_dispatch_guards(tmp_path: Path) -> Non
     cat = build_b1_intake_quiver_catalog()
     top_pfv = [r_p2["top_pfv_by_lowest_Q"][0]]
 
-    q_f0_hit = evaluate_polytope_pfv_against_quivers(
+    # @voxel #1487: non-dP0 (F0/dP1) marks with o7_hits_S=True but without explicit s_is_o7=True & o7_sign='O7+'
+    # must stay fail-closed OPEN on local charge and tadpole margin.
+    q_f0_hit_nosign = evaluate_polytope_pfv_against_quivers(
         {**cand_f0_o7_hit, "S_type": "F0", "top_pfv_by_lowest_Q": top_pfv}, cat
     )
-    assert len(q_f0_hit) == 1 and q_f0_hit[0]["S_type"] == "F0"
-    assert q_f0_hit[0]["orientifold_template_status"] == "MATCHED_LOCAL_O7_ON_S"
-    assert q_f0_hit[0]["deltaQ_local_quotient"] == "3"
-    assert q_f0_hit[0]["net_margin_after_local_quiver"] == "30"
-    assert q_f0_hit[0]["checks"]["tadpole_margin_nonnegative"] is True
-    assert quiver_row_grade(q_f0_hit[0]["checks"]) == "FAIL"
+    assert len(q_f0_hit_nosign) == 1 and q_f0_hit_nosign[0]["S_type"] == "F0"
+    assert (
+        q_f0_hit_nosign[0]["orientifold_template_status"]
+        == "OPEN_NON_DP0_LOCAL_O7_SIGN_AND_QUIVER_PHASE_UNSPECIFIED"
+    )
+    assert (
+        q_f0_hit_nosign[0]["deltaQ_local_quotient"]
+        == "OPEN_non_dP0_requires_explicit_O7_sign_and_quiver_phase"
+    )
+    assert q_f0_hit_nosign[0]["net_margin_after_local_quiver"] is None
+    assert q_f0_hit_nosign[0]["checks"]["tadpole_margin_nonnegative"] == "OPEN"
+    assert quiver_row_grade(q_f0_hit_nosign[0]["checks"]) == "FAIL"
+
+    # With explicit s_is_o7=True & o7_sign='O7+', apply exact chi(F0)/4 = 1 SO(8)-on-S debit: L_bulk = 39
+    q_f0_hit_o7plus = evaluate_polytope_pfv_against_quivers(
+        {
+            **cand_f0_o7_hit,
+            "S_type": "F0",
+            "s_is_o7": True,
+            "o7_sign": "O7+",
+            "top_pfv_by_lowest_Q": top_pfv,
+        },
+        cat,
+    )
+    assert q_f0_hit_o7plus[0]["orientifold_template_status"] == "MATCHED_CASE_I_NON_DP0_O7_PLUS_WRAPS_S"
+    assert q_f0_hit_o7plus[0]["case_I_replaced_so8_on_S_quotient"] == "1"
+    assert q_f0_hit_o7plus[0]["L_bulk_excluding_S_SO8"] == "39"
+    assert q_f0_hit_o7plus[0]["deltaQ_local_quotient"] == "3"
+    assert q_f0_hit_o7plus[0]["net_margin_after_local_quiver"] == "29"
+    assert q_f0_hit_o7plus[0]["checks"]["tadpole_margin_nonnegative"] is True
+    assert quiver_row_grade(q_f0_hit_o7plus[0]["checks"]) == "FAIL"
+
+    # @voxel #1487 boundary regression: at L_all=40, Q=37, chi(S)/4=1 debit flips dP1 SU(6)xSU(2) to -1/2 & F0 to -1
+    pfv_q37 = [{**top_pfv[0], "Q_PFV": "37"}]
+    q_dp1_nosign = evaluate_polytope_pfv_against_quivers(
+        {**cand_dp1_o7, "S_type": "dP1", "top_pfv_by_lowest_Q": pfv_q37}, cat
+    )
+    assert len(q_dp1_nosign) == 2 and all(q["S_type"] == "dP1" for q in q_dp1_nosign)
+    dp1_o7_nosign = next(q for q in q_dp1_nosign if q["quiver_model_id"] == "dP1_orient_2pair_SU6xSU2")
+    assert dp1_o7_nosign["orientifold_template_status"] == "OPEN_NON_DP0_LOCAL_O7_SIGN_AND_QUIVER_PHASE_UNSPECIFIED"
+    assert dp1_o7_nosign["net_margin_after_local_quiver"] is None
+    assert dp1_o7_nosign["checks"]["tadpole_margin_nonnegative"] == "OPEN"
+
+    q_dp1_o7plus_q37 = evaluate_polytope_pfv_against_quivers(
+        {**cand_dp1_o7, "S_type": "dP1", "s_is_o7": True, "o7_sign": "O7+", "top_pfv_by_lowest_Q": pfv_q37}, cat
+    )
+    dp1_o7_q37 = next(q for q in q_dp1_o7plus_q37 if q["quiver_model_id"] == "dP1_orient_2pair_SU6xSU2")
+    assert dp1_o7_q37["orientifold_template_status"] == "MATCHED_CASE_I_NON_DP0_O7_PLUS_WRAPS_S"
+    assert dp1_o7_q37["case_I_replaced_so8_on_S_quotient"] == "1"
+    assert dp1_o7_q37["L_bulk_excluding_S_SO8"] == "39"
+    assert dp1_o7_q37["net_margin_after_local_quiver"] == "-1/2"
+    assert dp1_o7_q37["checks"]["tadpole_margin_nonnegative"] is False
+    dp1_su5_q37 = next(q for q in q_dp1_o7plus_q37 if q["quiver_model_id"] == "dP1_orient_2pair_SU5")
+    assert dp1_su5_q37["net_margin_after_local_quiver"] == "0"
+    assert dp1_su5_q37["checks"]["tadpole_margin_nonnegative"] is True
+
+    q_f0_o7plus_q37 = evaluate_polytope_pfv_against_quivers(
+        {**cand_f0_o7_hit, "S_type": "F0", "s_is_o7": True, "o7_sign": "O7+", "top_pfv_by_lowest_Q": pfv_q37}, cat
+    )
+    assert q_f0_o7plus_q37[0]["net_margin_after_local_quiver"] == "-1"
+    assert q_f0_o7plus_q37[0]["checks"]["tadpole_margin_nonnegative"] is False
 
     q_p2_disj = evaluate_polytope_pfv_against_quivers(
         {**cand_p2_o7_disjoint, "S_type": "P2", "top_pfv_by_lowest_Q": top_pfv}, cat
@@ -698,3 +755,197 @@ def test_b1b_evaluated_torsion_free_trilayers_and_dedup_replay() -> None:
     assert by_id["KS_74_4_04"]["certified_pfv_count"] == 14 and by_id["KS_74_4_04"]["min_Q_PFV"] == "10"
     assert by_id["KS_74_4_04"]["all_even_pfv_count"] == 2 and by_id["KS_74_4_04"]["all_even_min_Q_PFV"] == "20"
     assert by_id["KS_74_4_04_P2"]["certified_pfv_count"] == 14 and by_id["KS_74_4_04_P2"]["min_Q_PFV"] == "10"
+
+
+def test_strict_bool_and_duplicate_key_intake_guards(tmp_path: Path) -> None:
+    """Reject string/int bool coercions, malformed recommended_orientifold, dup JSON keys, and Case I/II merge conflicts.
+
+    Closes Director #1323 Item 3, @swift-pulsar #1266/#1289, and @basalt #1524 merge hardening notes.
+    """
+    from reproduce import (
+        _extract_validated_o7_hits_s,
+        _extract_validated_parity_t,
+        _extract_validated_s_is_o7,
+        _strict_json_loads,
+        run_b1_handoff,
+    )
+
+    for bad_bool in ("false", "true", 0, 1, None, []):
+        with pytest.raises(ValueError, match="strict JSON boolean"):
+            _extract_validated_o7_hits_s({"id": "M1", "o7_hits_S": bad_bool})
+        if bad_bool is not None:
+            with pytest.raises(ValueError, match="strict JSON boolean"):
+                _extract_validated_s_is_o7({"id": "M2", "s_is_o7": bad_bool})
+            with pytest.raises(ValueError, match="strict JSON boolean"):
+                _extract_validated_s_is_o7({"id": "M3", "recommended_orientifold": {"s_is_o7": bad_bool}})
+            with pytest.raises(ValueError, match="strict JSON boolean"):
+                _extract_validated_o7_hits_s(
+                    {"id": "M4", "o7_hits_S": True, "recommended_orientifold": {"o7_hits_S": bad_bool}}
+                )
+
+    # Former string-bypass case ("false"/"false") must raise ValueError
+    with pytest.raises(ValueError, match="strict JSON boolean"):
+        _extract_validated_s_is_o7(
+            {"id": "M5", "s_is_o7": "false", "recommended_orientifold": {"s_is_o7": "false"}}
+        )
+
+    # Top-level vs nested conflicts on s_is_o7 and o7_hits_S must raise ValueError
+    with pytest.raises(ValueError, match="conflicting s_is_o7"):
+        _extract_validated_s_is_o7(
+            {"id": "M6", "s_is_o7": True, "recommended_orientifold": {"s_is_o7": False}}
+        )
+    with pytest.raises(ValueError, match="conflicting o7_hits_S"):
+        _extract_validated_o7_hits_s(
+            {"id": "M7", "o7_hits_S": True, "recommended_orientifold": {"o7_hits_S": False}}
+        )
+
+    # Non-dict recommended_orientifold raises ValueError (not AttributeError; @basalt #1524)
+    for bad_ro in ("not_a_dict", [1, 2], 42):
+        with pytest.raises(ValueError, match="must be an object or null"):
+            _extract_validated_s_is_o7({"id": "M8", "recommended_orientifold": bad_ro})
+        with pytest.raises(ValueError, match="must be an object or null"):
+            _extract_validated_o7_hits_s({"id": "M9", "o7_hits_S": True, "recommended_orientifold": bad_ro})
+
+    # Boolean inside parity_t must raise ValueError
+    with pytest.raises(ValueError, match="exact ints"):
+        _extract_validated_parity_t({"id": "M10", "parity_t": [True, 1, 1, 1]})
+
+    # Strict JSON loader rejects duplicate keys and NaN/Infinity
+    with pytest.raises(ValueError, match="Duplicate JSON object key"):
+        _strict_json_loads('{"a": 1, "a": 2}')
+    with pytest.raises(ValueError, match="Non-RFC JSON constant"):
+        _strict_json_loads('{"a": NaN}')
+
+    # End-to-end run_b1_handoff rejects duplicate geometric mark with conflicting Case I/II s_is_o7
+    verts_74 = [
+        [-5, -3, -1, -2],
+        [-4, -2, -1, 0],
+        [0, 0, 1, 0],
+        [0, 1, 0, 0],
+        [1, 0, 0, 0],
+        [1, 1, 1, 2],
+        [1, 1, 1, 1],
+    ]
+    base = {
+        "id": "DUP_A",
+        "h11": 74,
+        "h21": 4,
+        "h11_minus": 0,
+        "h21_plus": 0,
+        "h21_minus": 4,
+        "dual_vertices_M": verts_74,
+        "primal_fan_sha256": "b" * 64,
+        "target_ray": 11,
+        "parity_t": [1, 1, 1, 1],
+        "S_type": "dP0",
+        "o7_hits_S": True,
+        "s_is_o7": True,
+        "L_budget": "40",
+        "L_convention": "quotient_mobile_D3_units_L_eq_(N_O3+sum_chi_O7)/4",
+        "orientifold_type": "sign_flip",
+        "orientifold_flux_lattice_status": "CERTIFIED_H3_MINUS",
+        "h3_minus_basis_provenance": "exact_lefschetz_h21_plus_0_moritz_eq465",
+        "r_S": 1,
+        "neutral_condenser_rank": 73,
+        "o3_count": 25,
+        "sum_chi_o7": 135,
+        "mirror_kappa_tilde": [],
+        "mirror_c2_tilde": [12, 12, -4, 14],
+        "mirror_mori_generators": [],
+        "o5_free": True,
+        "mukai_fi_admissible": True,
+    }
+    in_dup = tmp_path / "dup_conflict.json"
+    in_dup.write_text(
+        json.dumps({"candidates": [base, {**base, "id": "DUP_B", "s_is_o7": False}]}),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="conflicting s_is_o7"):
+        run_b1_handoff(in_dup, tmp_path / "dup_out.json")
+
+
+def test_case1_p2_marks_evaluated_replay() -> None:
+    """Verify live Case I (s_is_o7=True) B1b -> B2 evaluation across all 11 certified marks (case1_p2_marks.json)."""
+    from toric_mirror import det_q
+
+    ev_path = ROOT / "case1_p2_handoff_evaluated.json"
+    ev = json.loads(ev_path.read_text(encoding="utf-8"))
+    json.dumps(ev, allow_nan=False)
+
+    assert ev["source_handoff_sha256"] == "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb"
+    assert ev["raw_input_records_count"] == 11
+    assert ev["deduplicated_record_merges"] == []
+    assert ev["evaluated_count"] == len(ev["results"]) == 11
+    assert ev["certified_h3_minus_lcs_trilayer_with_pfv_count"] == 9
+    assert ev["distinct_certified_polytopes_with_pfv_count"] == 5
+    assert ev["exported_certified_pfv_witness_rows_count"] == 193
+    assert ev["distinct_certified_pfv_flux_tuples_count"] == 104
+
+    # All 11 full-64-hex fan digests must be distinct
+    fans = [r["b1_mark_key"]["primal_fan_sha256"] for r in ev["results"]]
+    assert len(set(fans)) == 11
+    assert all(isinstance(f, str) and len(f) == 64 for f in fans)
+
+    by_id = {r["polytope_id"]: r for r in ev["results"]}
+    expected_su7_margins = {
+        "KS_74_4_04_CASE1_R11_782c8242": ("157/4", "53/2", 1, 14),
+        "KS_74_4_04_CASE1_R13_7fc44ead": ("157/4", "53/2", 1, 14),
+        "KS_74_4_05_CASE1_R20_0025d17b": ("157/4", "55/2", 1, 3),
+        "KS_74_4_05_CASE1_R18_d1fe1527": ("157/4", "55/2", 1, 3),
+        "KS_74_4_28_CASE1_R69_53b6e8b0": ("157/4", "49/2", 1, 15),
+        "KS_75_3_08_CASE1_R11_7ca1d8c1": ("157/4", "1/2", 2, 2),
+        "KS_75_3_08_CASE1_R13_28674cd5": ("157/4", "1/2", 2, 2),
+        "KS_59_3_02_CASE1_R7_c6d57df3": ("125/4", "45/2", 2, 70),
+        "KS_59_3_02_CASE1_R27_71d95d44": ("125/4", "45/2", 2, 70),
+    }
+
+    total_w = 0
+    for pid, rec in by_id.items():
+        # @calcite #1468: top, b1_mark_key, and b1_mark_provenance must agree strictly on o7_hits_S & s_is_o7
+        assert rec["o7_hits_S"] is True and rec["s_is_o7"] is True
+        assert rec["b1_mark_key"]["o7_hits_S"] is True and rec["b1_mark_key"]["s_is_o7"] is True
+        assert rec["b1_mark_provenance"]["o7_hits_S"] is True and rec["b1_mark_provenance"]["s_is_o7"] is True
+        assert rec["S_type"] == "dP0"
+        assert rec["lcs_pfv_scope"] == "CERTIFIED_H3_MINUS_LCS_TRILAYER"
+        assert rec["short_range_gravity_intake"] == {"model": "unmatched"}
+        assert set(rec["short_range_gravity_intake"].keys()) == {"model"}
+        assert all(str(v).startswith("OPEN_") for v in rec["link4_readiness_slots"].values())
+
+        h21_m = rec["h21_minus"]
+        for w in rec["all_certified_pfv_witnesses"]:
+            # @calcite #1497 / @swift-voxel #1514: exact int components and declared dimension h21_minus
+            assert len(w["M"]) == len(w["K_std"]) == len(w["K_pub"]) == h21_m
+            assert all(type(x) is int for x in w["M"])
+            assert all(type(x) is int for x in w["K_std"])
+            assert all(type(x) is int for x in w["K_pub"])
+            N = w["N_matrix"]
+            p_w = [Fraction(x) for x in w["p"]]
+            assert int(det_q(N)) == w["det_N"]
+            assert [sum(Fraction(N[i][j]) * p_w[j] for j in range(h21_m)) for i in range(h21_m)] == [
+                Fraction(k) for k in w["K_pub"]
+            ]
+            assert sum(Fraction(k) * pv for k, pv in zip(w["K_pub"], p_w)) == 0
+            assert Fraction(-sum(m * k for m, k in zip(w["M"], w["K_pub"])), 2) == Fraction(w["Q_PFV"])
+            total_w += 1
+
+        if pid in expected_su7_margins:
+            exp_lbulk, exp_margin, exp_idx, exp_pfv = expected_su7_margins[pid]
+            assert rec["mirror_lattice_index"] == exp_idx
+            assert rec["certified_pfv_count"] == exp_pfv
+            su7 = next(q for q in rec["quiver_rows"] if q["quiver_model_id"] == "dP0_orient_SO3_SU7")
+            assert su7["grade"] == "PASS"
+            assert su7["orientifold_template_status"] == "MATCHED_CASE_I_COMPACT_O7_WRAPS_S"
+            assert su7["case_I_replaced_so8_on_S_quotient"] == "3/4"
+            assert su7["L_bulk_excluding_S_SO8"] == exp_lbulk
+            assert su7["net_margin_after_local_quiver"] == exp_margin
+        else:
+            assert pid.startswith("KS_74_4_29_CASE1_R52_")
+            assert rec["mirror_lattice_index"] == 1
+            assert rec["certified_pfv_count"] == 0
+            assert rec["quiver_rows"] == []
+
+    assert total_w == 193
+    # Verify KS_74_4_28#10 racetrack lead (Q=32) has exact +9/2 Case I SU(7)xSO(3) margin on R69
+    w10 = by_id["KS_74_4_28_CASE1_R69_53b6e8b0"]["all_certified_pfv_witnesses"][10]
+    assert w10["M"] == [4, 2, -10, 0] and w10["K_pub"] == [-2, -3, 5, 0] and w10["Q_PFV"] == "32"
+    assert Fraction(73, 2) - Fraction(w10["Q_PFV"]) == Fraction(9, 2)

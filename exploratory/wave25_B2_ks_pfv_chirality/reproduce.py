@@ -62,56 +62,131 @@ def classify_b1_lcs_pfv_scope(
     return "CONDITIONAL_REQUIRES_SUBLATTICE_AND_LCS_CHECK"
 
 
+def _strict_json_loads(text: str) -> Any:
+    """Parse strict RFC-8259 JSON, rejecting NaN/Infinity constants and duplicate object keys."""
+    def _reject_constant(val: str) -> Any:
+        raise ValueError(f"Non-RFC JSON constant rejected: {val!r}")
+
+    def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        for k, v in pairs:
+            if k in out:
+                raise ValueError(f"Duplicate JSON object key rejected: {k!r}")
+            out[k] = v
+        return out
+
+    return json.loads(
+        text,
+        parse_constant=_reject_constant,
+        object_pairs_hook=_reject_duplicate_keys,
+    )
+
+
+def _require_strict_bool(val: Any, field_name: str, cid: Any) -> bool:
+    """Enforce strict native JSON boolean (reject strings like 'false' or ints 0/1; closes #1323 / @swift-pulsar #1266/#1289)."""
+    if not isinstance(val, bool):
+        raise ValueError(
+            f"Candidate {cid!r} field {field_name!r} must be a strict JSON boolean, got {type(val).__name__}: {val!r}"
+        )
+    return val
+
+
+def _get_recommended_orientifold(cand: dict[str, Any]) -> dict[str, Any]:
+    """Return validated recommended_orientifold dict (raises ValueError instead of AttributeError if non-dict; @basalt #1524)."""
+    raw = cand.get("recommended_orientifold")
+    if raw is None:
+        return {}
+    if not isinstance(raw, dict):
+        raise ValueError(
+            f"Candidate {cand.get('id')!r} field 'recommended_orientifold' must be an object or null, got {type(raw).__name__}"
+        )
+    return raw
+
+
+def _extract_validated_o7_hits_s(cand: dict[str, Any]) -> bool:
+    """Extract strict-bool o7_hits_S from top-level and reconcile optional recommended_orientifold.o7_hits_S (@basalt #1524)."""
+    cid = cand.get("id")
+    top_v = _require_strict_bool(cand["o7_hits_S"], "o7_hits_S", cid)
+    rec_orient = _get_recommended_orientifold(cand)
+    rec_v = rec_orient.get("o7_hits_S")
+    if rec_v is not None:
+        norm_rec = _require_strict_bool(rec_v, "recommended_orientifold.o7_hits_S", cid)
+        if top_v != norm_rec:
+            raise ValueError(
+                f"Candidate {cid} has conflicting o7_hits_S: top={top_v} vs recommended_orientifold={norm_rec}"
+            )
+    return top_v
+
+
 def _extract_validated_parity_t(cand: dict[str, Any]) -> list[int] | None:
     """Extract parity_t from top-level and/or recommended_orientifold, verifying equality if both exist."""
+    cid = cand.get("id")
     top_p = cand.get("parity_t")
-    rec_orient = cand.get("recommended_orientifold") or {}
+    rec_orient = _get_recommended_orientifold(cand)
     rec_p = rec_orient.get("parity_t")
-    norm_top = [int(x) for x in top_p] if top_p is not None else None
-    norm_rec = [int(x) for x in rec_p] if rec_p is not None else None
+
+    def _norm_vec(raw: Any, src: str) -> list[int] | None:
+        if raw is None:
+            return None
+        if not isinstance(raw, list) or any(isinstance(x, bool) or not isinstance(x, int) for x in raw):
+            raise ValueError(f"Candidate {cid!r} {src} parity_t must be a list of exact ints, got {raw!r}")
+        return list(raw)
+
+    norm_top = _norm_vec(top_p, "top-level")
+    norm_rec = _norm_vec(rec_p, "recommended_orientifold")
     if norm_top is not None and norm_rec is not None and norm_top != norm_rec:
         raise ValueError(
-            f"Candidate {cand.get('id')} has conflicting parity_t: top={norm_top} vs recommended_orientifold={norm_rec}"
+            f"Candidate {cid} has conflicting parity_t: top={norm_top} vs recommended_orientifold={norm_rec}"
         )
     return norm_top if norm_top is not None else norm_rec
 
 
 def _extract_validated_s_is_o7(cand: dict[str, Any]) -> bool | None:
-    """Extract s_is_o7 from top-level and/or recommended_orientifold, verifying equality if both exist."""
+    """Extract strict-bool s_is_o7 from top-level and/or recommended_orientifold, verifying equality if both exist."""
+    cid = cand.get("id")
     top_v = cand.get("s_is_o7")
-    rec_orient = cand.get("recommended_orientifold") or {}
+    rec_orient = _get_recommended_orientifold(cand)
     rec_v = rec_orient.get("s_is_o7")
-    if top_v is not None and rec_v is not None and bool(top_v) != bool(rec_v):
+    norm_top = _require_strict_bool(top_v, "s_is_o7", cid) if top_v is not None else None
+    norm_rec = _require_strict_bool(rec_v, "recommended_orientifold.s_is_o7", cid) if rec_v is not None else None
+    if norm_top is not None and norm_rec is not None and norm_top != norm_rec:
         raise ValueError(
-            f"Candidate {cand.get('id')} has conflicting s_is_o7: top={top_v} vs recommended_orientifold={rec_v}"
+            f"Candidate {cid} has conflicting s_is_o7: top={norm_top} vs recommended_orientifold={norm_rec}"
         )
-    if top_v is not None:
-        return bool(top_v)
-    if rec_v is not None:
-        return bool(rec_v)
-    return None
+    return norm_top if norm_top is not None else norm_rec
 
 
 def _collect_b1_raw_records(
     handoff_path: Path,
     extra_mark_paths: list[Path] | None = None,
 ) -> tuple[list[tuple[str, dict[str, Any]]], list[dict[str, str]]]:
-    """Expand parent candidates, nested f0_o7_disjoint_mark records, and optional extra mark JSONs."""
-    payload = json.loads(handoff_path.read_text(encoding="utf-8"))
-    candidates = payload.get("candidates", payload if isinstance(payload, list) else [])
+    """Expand parent candidates, nested f0_o7_disjoint_mark records, Case I mark lists, and extra mark JSONs."""
+    payload = _strict_json_loads(handoff_path.read_text(encoding="utf-8"))
+    if isinstance(payload, dict) and isinstance(payload.get("case1_marks"), list):
+        candidates = payload["case1_marks"]
+        prefix = "case1_marks"
+    elif isinstance(payload, dict) and isinstance(payload.get("candidates"), list):
+        candidates = payload["candidates"]
+        prefix = "candidates"
+    elif isinstance(payload, list):
+        candidates = payload
+        prefix = "candidates"
+    else:
+        candidates = []
+        prefix = "candidates"
     raw_records: list[tuple[str, dict[str, Any]]] = []
     for idx, cand in enumerate(candidates):
-        raw_records.append((f"candidates[{idx}]", cand))
+        raw_records.append((f"{prefix}[{idx}]", cand))
         nested_f0 = cand.get("f0_o7_disjoint_mark")
         if isinstance(nested_f0, dict):
-            raw_records.append((f"candidates[{idx}].f0_o7_disjoint_mark", nested_f0))
+            raw_records.append((f"{prefix}[{idx}].f0_o7_disjoint_mark", nested_f0))
 
     extra_sources: list[dict[str, str]] = []
     for extra_path in extra_mark_paths or []:
         ep = Path(extra_path)
         extra_sha = hashlib.sha256(ep.read_bytes()).hexdigest()
         extra_sources.append({"path": str(ep), "sha256": extra_sha})
-        ep_data = json.loads(ep.read_text(encoding="utf-8"))
+        ep_data = _strict_json_loads(ep.read_text(encoding="utf-8"))
         if isinstance(ep_data, dict) and isinstance(ep_data.get("p2_mark_b2_schema_v2"), dict):
             raw_records.append((f"{ep.name}:p2_mark_b2_schema_v2", ep_data["p2_mark_b2_schema_v2"]))
         elif isinstance(ep_data, dict) and isinstance(ep_data.get("candidates"), list):
@@ -139,7 +214,7 @@ def run_b1_handoff(
     - Deduplicates identical geometric mark tuples while preserving all source IDs & provenance paths.
     - Dispatches quivers strictly by normalized `S_type`, `o7_hits_S`, and `s_is_o7` (Case I vs Case II).
     """
-    gate = json.loads((ROOT / "design_gate.json").read_text(encoding="utf-8"))
+    gate = _strict_json_loads((ROOT / "design_gate.json").read_text(encoding="utf-8"))
     req_fields = set(gate["b1_b2_handoff_schema"]["required_fields"])
     boxes = gate["stage1_pfv_engine"]["search_box_by_h21"]
 
@@ -164,7 +239,7 @@ def run_b1_handoff(
         b2_vid = canonical_ks_vertex_hash_id(h11, h21, pair.verts_M)
         source_s_type = str(cand["S_type"])
         marked_s_type = normalize_surface_type(source_s_type)
-        o7_hits_s = bool(cand["o7_hits_S"])
+        o7_hits_s = _extract_validated_o7_hits_s(cand)
         parity_t = _extract_validated_parity_t(cand)
         s_is_o7 = _extract_validated_s_is_o7(cand)
         geom_tuple = (
@@ -179,6 +254,11 @@ def run_b1_handoff(
         rec_id = str(cand["id"])
         if geom_tuple in dedup_index:
             slot = dedup_entries[dedup_index[geom_tuple]]
+            if slot["s_is_o7"] is not None and s_is_o7 is not None and slot["s_is_o7"] != s_is_o7:
+                raise ValueError(
+                    f"Duplicate geometric mark {rec_id!r} vs {slot['cand']['id']!r} has conflicting s_is_o7: "
+                    f"{slot['s_is_o7']} vs {s_is_o7}"
+                )
             slot["source_record_ids"].append(rec_id)
             slot["source_provenance_paths"].append(prov_path)
             if slot["s_is_o7"] is None and s_is_o7 is not None:
@@ -254,7 +334,7 @@ def run_b1_handoff(
             "proton_decay_C4": "OPEN_local_GUT_unbroken",
             "short_range_gravity": "OPEN_no_stabilized_KK_scale",
         }
-        rec_orient = cand.get("recommended_orientifold") or {}
+        rec_orient = _get_recommended_orientifold(cand)
         o3_on_s = cand.get("o3_on_S", rec_orient.get("o3_on_S"))
         o7_meeting_s = cand.get("o7_meeting_S", rec_orient.get("o7_meeting_S"))
         b1_mark_key = {
@@ -340,6 +420,7 @@ def run_b1_handoff(
             "S_type": marked_s_type,
             "o7_hits_S": o7_hits_s,
             "s_is_o7": s_is_o7,
+            "o7_sign": cand.get("o7_sign", rec_orient.get("o7_sign")),
             "b1_mark_key": b1_mark_key,
             "L_budget": str(l_bud),
             "orientifold_flux_lattice_status": cand["orientifold_flux_lattice_status"],

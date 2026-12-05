@@ -732,6 +732,7 @@ def evaluate_polytope_pfv_against_quivers(
     marked_h11_minus = polytope.get("h11_minus")
     marked_o7_hits_s = polytope.get("o7_hits_S")
     marked_s_is_o7 = polytope.get("s_is_o7")
+    marked_o7_sign = polytope.get("o7_sign")
     b1_mark_key = polytope.get("b1_mark_key")
 
     rows: list[dict[str, Any]] = []
@@ -752,6 +753,9 @@ def evaluate_polytope_pfv_against_quivers(
         checks = dict(qm["checks_static"])
         requires_o7 = bool(qm.get("requires_o7_on_S", qm["model_id"] in LOCAL_O7_PLUS_REQUIRED_MODELS))
         requires_case_i_s_is_o7 = qm["model_id"] in CASE_I_COMPACT_O7_ON_S_MODELS
+        is_non_dp0_o7_template = (
+            marked_s is not None and requires_o7 and not requires_case_i_s_is_o7 and qm_s in ("dP1", "F0")
+        )
         o7_template_mismatch = (
             marked_s is not None and requires_o7 and (marked_o7_hits_s is False)
         )
@@ -766,6 +770,11 @@ def evaluate_polytope_pfv_against_quivers(
             and requires_case_i_s_is_o7
             and not o7_template_mismatch
             and (marked_s_is_o7 is None)
+        )
+        non_dp0_o7_sign_missing = (
+            is_non_dp0_o7_template
+            and not o7_template_mismatch
+            and not (marked_s_is_o7 is True and marked_o7_sign == "O7+")
         )
         ref_case_i_margin: str | None = None
         case_i_so8_replaced: str | None = None
@@ -794,6 +803,13 @@ def evaluate_polytope_pfv_against_quivers(
             checks["tadpole_margin_nonnegative"] = "OPEN"
             net_margin = None
             template_status = "OPEN_S_IS_O7_UNSPECIFIED_CASE_I_VS_II"
+        elif non_dp0_o7_sign_missing:
+            # @voxel #1487: non-dP0 (dP1/F0) local O7+ benchmarks assume O7+ sign and chi(S)/4=1
+            # SO(8)-on-S debit; keep local charge and template match OPEN until mark gives s_is_o7=True & o7_sign='O7+'.
+            dq_str = "OPEN_non_dP0_requires_explicit_O7_sign_and_quiver_phase"
+            checks["tadpole_margin_nonnegative"] = "OPEN"
+            net_margin = None
+            template_status = "OPEN_NON_DP0_LOCAL_O7_SIGN_AND_QUIVER_PHASE_UNSPECIFIED"
         elif dq_str in ("NA", "OPEN_requires_flavor_D7"):
             checks["tadpole_margin_nonnegative"] = False if dq_str == "NA" else "OPEN"
             net_margin = None
@@ -816,6 +832,15 @@ def evaluate_polytope_pfv_against_quivers(
                 l_bulk_excl_s = str(l_bulk)
                 checks["tadpole_margin_nonnegative"] = (net_margin >= 0)
                 template_status = "MATCHED_CASE_I_COMPACT_O7_WRAPS_S"
+            elif is_non_dp0_o7_template and marked_s_is_o7 is True and marked_o7_sign == "O7+":
+                # @voxel #1487: chi(dP1) = chi(F0) = 4 => SO(8)-on-S debit is chi(S)/4 = 1
+                so8_on_s = Fraction(1)
+                l_bulk = l_bud - so8_on_s
+                net_margin = l_bulk - q_pfv - dq
+                case_i_so8_replaced = str(so8_on_s)
+                l_bulk_excl_s = str(l_bulk)
+                checks["tadpole_margin_nonnegative"] = (net_margin >= 0)
+                template_status = "MATCHED_CASE_I_NON_DP0_O7_PLUS_WRAPS_S"
             else:
                 net_margin = margin - dq
                 checks["tadpole_margin_nonnegative"] = (net_margin >= 0)
