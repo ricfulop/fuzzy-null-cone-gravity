@@ -645,12 +645,10 @@ def _looks_like_bhsr_mode_rows(value: Any) -> bool:
     if isinstance(value, dict):
         row_keys = {str(key).lower().replace("-", "_") for key in value}
     elif isinstance(value, list) and value:
-        row_keys = {
-            str(key).lower().replace("-", "_")
-            for row in value
-            if isinstance(row, dict)
-            for key in row
-        }
+        # A row is suspicious only when its own fields form the pair. Unioning
+        # keys across rows mistakes unrelated mass-only and coupling-only data
+        # for a spectrum ledger.
+        return any(_looks_like_bhsr_mode_rows(row) for row in value if isinstance(row, dict))
     else:
         return False
     mass_keys = {
@@ -677,21 +675,23 @@ def _looks_like_bhsr_mode_rows(value: Any) -> bool:
 
 
 def _has_unreplayed_bhsr_mode_ledger(value: Any) -> bool:
-    """Find an unregistered mass/coupling payload outside scalar owner inputs."""
+    """Find an unregistered mass/coupling payload without mistaking scalar owner inputs."""
 
     def visit(node: Any, path: tuple[str, ...]) -> bool:
-        if path and path[-1] == "axiverse_subcorridors":
-            return False
-        # These scalar, owner-replayed rows have their own exact status checks.
-        # Every other matching shape is caller-supplied data with no replay binding,
-        # even when it is hidden under a neutral key or a mixed/singleton container.
-        if _looks_like_bhsr_mode_rows(node):
+        is_owner_scalar_record = (
+            len(path) == 2
+            and path[0] == "axiverse_subcorridors"
+            and path[1] in {"bhsr", "qcd_cooling", "ula_structure"}
+            and isinstance(node, dict)
+        )
+        # The three declared records have their own scalar owner replay. Do not
+        # exempt their descendants: unexpected nested containers still need the
+        # fail-closed scan, including under an otherwise valid BHSR record.
+        if not is_owner_scalar_record and _looks_like_bhsr_mode_rows(node):
             return True
         if isinstance(node, dict):
             for key, child in node.items():
                 normalized = str(key).lower().replace("-", "_")
-                if normalized == "axiverse_subcorridors":
-                    continue
                 if visit(child, path + (normalized,)):
                     return True
         elif isinstance(node, list):

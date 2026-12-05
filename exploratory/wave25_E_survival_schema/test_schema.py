@@ -1735,6 +1735,10 @@ def test_decisive_aggregate_recomputes_candidate_parameter_digest() -> None:
             ],
         ),
         (
+            "axions",
+            [{"mass_eV": "6.5e-13", "f_a_GeV": "1e16"}],
+        ),
+        (
             "payload",
             {"records": [{"mass": "6.5e-13", "f_a": "1e16"}]},
         ),
@@ -1748,7 +1752,7 @@ def test_decisive_aggregate_recomputes_candidate_parameter_digest() -> None:
     ],
     ids=[
         "singleton-row", "mixed-rows", "fa-alias", "dict-of-dicts", "neutral-axions",
-        "neutral-nested-record", "tau-instanton",
+        "singleton-neutral-axions", "neutral-nested-record", "tau-instanton",
     ],
 )
 def test_surviving_aggregate_rejects_unreplayed_bhsr_mode_shapes(field: str, payload: object) -> None:
@@ -1782,7 +1786,33 @@ def test_corridor_evidence_ledger_reference_cannot_support_survival() -> None:
 def test_axiverse_model_metadata_does_not_look_like_a_mode_ledger() -> None:
     document = synthetic_candidate()
     _install_all_axiverse_subcorridors_survive(document)
-    document["candidate"]["parameters"]["axiverse_model"] = {"family": "single_field_kklt"}
+    parameters = document["candidate"]["parameters"]
+    parameters["axiverse_model"] = {"family": "single_field_kklt"}
+    parameters["axiverse_subcorridors"]["bhsr"]["axion_note"] = {"text": "scalar model note"}
+    parameters["axiverse_subcorridors"]["qcd_cooling"]["axion_note"] = {"text": "scope note"}
+    _rebind_axiverse_parameter_digest(document)
+    validate_document(document)
+
+
+@pytest.mark.parametrize("field", ["axions", "extra_rows"])
+def test_nested_mode_rows_inside_scalar_axiverse_record_are_not_exempt(field: str) -> None:
+    document = synthetic_candidate()
+    _install_all_axiverse_subcorridors_survive(document)
+    parameters = document["candidate"]["parameters"]
+    parameters["axiverse_subcorridors"]["bhsr"][field] = [
+        {"mode_id": 72, "m_a_eV": "6.5e-13", "f_pert_GeV": "1e16"}
+    ]
+    _rebind_axiverse_parameter_digest(document)
+    with pytest.raises(ValueError, match="survives_day0 aggregate cannot include an unreplayed BHSR mode ledger"):
+        validate_document(document)
+
+
+def test_unrelated_mass_only_and_coupling_only_rows_are_not_combined() -> None:
+    document = synthetic_candidate()
+    document["candidate"]["parameters"]["bhsr_meta"] = [
+        {"mass": "unrelated metadata"},
+        {"coupling_GeV": "unrelated metadata"},
+    ]
     _rebind_axiverse_parameter_digest(document)
     validate_document(document)
 
