@@ -1,4 +1,4 @@
-"""Pre-ship probe of the AMD-07 B2 trilayer intake against decision D29 (matrix e8927e35).
+"""Pre-ship probe of the AMD-07 B2 intakes against decision D29 (matrix e8927e35).
 
 D29 (decisions.tsv row 30) asks _evaluate_b2_moritz_trilayers to enforce:
   R1  O7 boolean consistency across the top-level row, b1_mark_key and b1_mark_provenance;
@@ -6,20 +6,32 @@ D29 (decisions.tsv row 30) asks _evaluate_b2_moritz_trilayers to enforce:
   R3  strict native-int witness vector components (no int(x) coercion);
   R4  witness vector length == h21_minus.
 R5 is a control that is already implemented: top-level o7_hits_S and s_is_o7 must be native bool.
-R3b is this probe's reading of "strict witness vector": a malformed witness entry must be rejected,
-not silently dropped. It is not an explicit D29 item and is reported separately.
 
-Each case mutates one copy of a live certified trilayer row (B1 handoff, sha pinned) and calls the
-frozen function, which is loaded from git at e8927e35 and not modified. A case is a GAP when D29 requires
-a rejection or a merge and the function instead returns normally with the defect. Any exception other
-than TypeError or ValueError is a probe defect (status probe_error), never a verdict.
+Groups outside D29's explicit list, reported separately:
+  R3b a malformed witness entry must be rejected, not silently dropped;
+  R2b the geometry key (parity, target ray, primal-fan digest, S_type) must be shape-checked, and must agree
+      between key and provenance, before dedup (calcite #2148). D29's 5-tuple is the closest explicit item;
+  R2c torsion metadata must be native (index int, flag bool) and satisfy flag == (index == 1), on both the
+      B2 trilayer path and the raw B1b torsion-free path (_evaluate_b1b_torsion_free_handoff) (calcite #2156).
+
+Templates are live rows, each copied and mutated once per case, with input shas pinned:
+  A  the first CERTIFIED_H3_MINUS_LCS_TRILAYER row of the B1 handoff (KS_75_3_08: index 2, torsion_free false,
+     two passing witnesses). Used for R1-R5, R3b, and the R2b/R2c B2 mutations.
+  B  the B1b-evaluated KS_74_4_05 row (index 1, torsion_free true): the row calcite cites in #2148 and #2156.
+     Used for the R2b/R2c B2 mutations.
+  C  the raw B1b candidate KS_74_4_05 (parent only): the R2b/R2c B1b-path mutations.
+
+A case is a GAP when its requirement needs a rejection or a merge and the frozen function instead returns
+normally with the defect. Any exception other than TypeError or ValueError is a probe defect (status
+probe_error), never a verdict.
 
 The probe also replicates build_all()'s two pin checks: EXPECTED_GATE_SHA256 and EXPECTED_CLASSIFIER_SHA256
-in reproduce.py against the bytes at the same commit. A mismatch makes build_all() raise before any data
-is read. A census of the live B1 and B1b evaluated files reports identical 5-tuples, and whether the live
-witnesses already satisfy the strict native-int and h21_minus rules.
+in reproduce.py against the bytes at the same commit. A census reports identical 5-tuples, whether live
+witnesses satisfy the strict native-int and h21_minus rules, whether live geometry keys pass the shape and
+agreement checks, and whether live torsion metadata passes the native and flag checks. Each R2b B2 case also
+reports the outcome of [original, mutated] as a pair.
 
-Sources are read with git show; lean_check is stubbed because this intake does not use it. Nothing is
+Sources are read with git show; lean_check is stubbed because these intakes do not use it. Nothing is
 written; the live files are read only.
 Run from this folder:  python3 -I -B verify_amd07_d29_b2_intake.py
 """
@@ -29,6 +41,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import types
@@ -42,10 +55,15 @@ SCRATCH = Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4
 B2_DIR = SCRATCH / "wave25-B2-ks-pfv-chirality-2026-12-04"
 B1_PATH = B2_DIR / "b1_handoff_evaluated.json"
 B1B_PATH = B2_DIR / "b1b_handoff_evaluated.json"
+B1B_RAW_PATH = SCRATCH / "wave25-B1b-moritz-trilayer-screen-2026-12-04" / "b1b_to_b2_handoff.json"
 B1_SHA256 = "dcd33c18268fd10d19fae780bfc87a3fa5b194427b7e77146e5ad191066ac4f3"
 B1B_SHA256 = "b72cf93d0bcaef67a7077be952fa8c427f3faca8fa7f4730902777b03f4a9f0b"
+B1B_RAW_SHA256 = "bbb78f428d014a9a4d165ef5c48e52717ee0a07c2ded032a8f68343068faf1c8"
 TRILAYER = "CERTIFIED_H3_MINUS_LCS_TRILAYER"
+TEMPLATE_A_ID = "KS_75_3_08"
+TEMPLATE_B_ID = "KS_74_4_05"
 FAIL_CLOSED = (TypeError, ValueError)
+FAN_SHA = re.compile(r"[0-9a-f]{64}")
 
 
 def git_show(rel: str) -> bytes:
@@ -83,35 +101,67 @@ def passing_index(row: dict[str, Any]) -> int:
     raise ValueError("template row has no passing witness")
 
 
-def build_cases(row: dict[str, Any]) -> list[dict[str, Any]]:
+def unique_row(rows: list[dict[str, Any]], polytope_id: str) -> dict[str, Any]:
+    hits = [r for r in rows if r.get("polytope_id") == polytope_id]
+    if len(hits) != 1:
+        raise ValueError(f"expected one row for {polytope_id}, found {len(hits)}")
+    return copy.deepcopy(hits[0])
+
+
+def with_fields(row: dict[str, Any], **fields: Any) -> dict[str, Any]:
+    r = copy.deepcopy(row)
+    r.update(fields)
+    return r
+
+
+def with_section(row: dict[str, Any], section: str, key: str, value: Any) -> dict[str, Any]:
+    r = copy.deepcopy(row)
+    r[section][key] = value
+    return r
+
+
+def add_case(
+    cases: list[dict[str, Any]],
+    name: str,
+    requirement: str,
+    fn: str,
+    payload: dict[str, Any],
+    expect: str,
+    pair_with: dict[str, Any] | None = None,
+) -> None:
+    case: dict[str, Any] = {"name": name, "requirement": requirement, "fn": fn, "payload": payload, "expect": expect}
+    if pair_with is not None:
+        case["pair_with"] = pair_with
+    cases.append(case)
+
+
+def trilayer_cases(row: dict[str, Any]) -> list[dict[str, Any]]:
+    """Template A: R5 controls, R1 O7 consistency, R2 identical and conflicting duplicates, R3, R3b, R4."""
     cases: list[dict[str, Any]] = []
     widx = passing_index(row)
 
     def add(name: str, requirement: str, payload: dict[str, Any], expect: str) -> None:
-        cases.append({"name": name, "requirement": requirement, "payload": payload, "expect": expect})
+        add_case(cases, name, requirement, "b2", payload, expect)
 
-    add("baseline_trilayer_row", "control", {"results": [copy.deepcopy(row)]}, "accept")
+    add("R5_top_s_is_o7_string", "R5", {"results": [with_fields(row, s_is_o7="false")]}, "reject")
+    add("R5_top_o7_hits_S_string", "R5", {"results": [with_fields(row, o7_hits_S="false")]}, "reject")
 
-    r = copy.deepcopy(row)
-    r["s_is_o7"] = "false"
-    add("R5_top_s_is_o7_string", "R5", {"results": [r]}, "reject")
-    r = copy.deepcopy(row)
-    r["o7_hits_S"] = "false"
-    add("R5_top_o7_hits_S_string", "R5", {"results": [r]}, "reject")
-
-    r = copy.deepcopy(row)
-    r["o7_hits_S"] = not row["o7_hits_S"]
-    add("R1_top_o7_hits_S_asymmetric", "R1", {"results": [r]}, "reject")
+    add("R1_top_o7_hits_S_asymmetric", "R1", {"results": [with_fields(row, o7_hits_S=not row["o7_hits_S"])]}, "reject")
     for where in ("b1_mark_key", "b1_mark_provenance"):
-        r = copy.deepcopy(row)
-        r[where]["o7_hits_S"] = not row["o7_hits_S"]
-        add(f"R1_{where}_o7_hits_S_asymmetric", "R1", {"results": [r]}, "reject")
-        r = copy.deepcopy(row)
-        r[where]["s_is_o7"] = (not row["s_is_o7"]) if isinstance(row["s_is_o7"], bool) else True
-        add(f"R1_{where}_s_is_o7_asymmetric", "R1", {"results": [r]}, "reject")
-    r = copy.deepcopy(row)
-    r["b1_mark_provenance"]["o7_hits_S"] = "false"
-    add("R1_b1_mark_provenance_o7_hits_S_string", "R1", {"results": [r]}, "reject")
+        add(
+            f"R1_{where}_o7_hits_S_asymmetric",
+            "R1",
+            {"results": [with_section(row, where, "o7_hits_S", not row["o7_hits_S"])]},
+            "reject",
+        )
+        flipped = (not row["s_is_o7"]) if isinstance(row["s_is_o7"], bool) else True
+        add(f"R1_{where}_s_is_o7_asymmetric", "R1", {"results": [with_section(row, where, "s_is_o7", flipped)]}, "reject")
+    add(
+        "R1_b1_mark_provenance_o7_hits_S_string",
+        "R1",
+        {"results": [with_section(row, "b1_mark_provenance", "o7_hits_S", "false")]},
+        "reject",
+    )
 
     add("R2_identical_duplicate_merges", "R2", {"results": [copy.deepcopy(row), copy.deepcopy(row)]}, "merge_once")
     r2 = copy.deepcopy(row)
@@ -140,13 +190,92 @@ def build_cases(row: dict[str, Any]) -> list[dict[str, Any]]:
     return cases
 
 
-def run(rep: types.ModuleType, payload: dict[str, Any]) -> dict[str, Any]:
+def geometry_variants_b2(row: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
+    prov_parity = list(row["b1_mark_provenance"]["parity_t"])
+    conflicting_s_type = "dP0" if row["S_type"] == "F0" else "F0"
+    return [
+        ("parity_boolean", with_section(row, "b1_mark_provenance", "parity_t", [bool(x) for x in prov_parity])),
+        ("parity_three_entries", with_section(row, "b1_mark_provenance", "parity_t", prov_parity[:3])),
+        ("parity_nonbinary", with_section(row, "b1_mark_provenance", "parity_t", [2] + prov_parity[1:])),
+        ("target_ray_fractional", with_section(row, "b1_mark_provenance", "target_ray", 1.5)),
+        ("fan_digest_malformed", with_section(row, "b1_mark_provenance", "primal_fan_sha256", "not-a-sha256")),
+        ("fan_digest_key_vs_provenance", with_section(row, "b1_mark_key", "primal_fan_sha256", "f" * 64)),
+        ("S_type_key_vs_top_level", with_section(row, "b1_mark_key", "S_type", conflicting_s_type)),
+    ]
+
+
+def torsion_variants(row: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
+    idx, tf = row["mirror_lattice_index"], row["mirror_torsion_free"]
+    return [
+        ("index_bool_true", with_fields(row, mirror_lattice_index=True)),
+        ("index_float_1p9", with_fields(row, mirror_lattice_index=1.9)),
+        ("torsion_string_false", with_fields(row, mirror_torsion_free="false")),
+        ("torsion_int_1", with_fields(row, mirror_torsion_free=1)),
+        ("contradiction_index", with_fields(row, mirror_lattice_index=1 if idx != 1 else 2)),
+        ("contradiction_torsion", with_fields(row, mirror_torsion_free=not tf)),
+    ]
+
+
+def b2_geometry_torsion_cases(row: dict[str, Any]) -> list[dict[str, Any]]:
+    """R2b and R2c on one B2 template row (A or B). Each mutation is one copy of the row."""
+    tag = row["polytope_id"]
+    cases: list[dict[str, Any]] = []
+    add_case(cases, f"baseline_b2_{tag}", "control", "b2", {"results": [copy.deepcopy(row)]}, "accept")
+    for suffix, mutated in geometry_variants_b2(row):
+        add_case(
+            cases,
+            f"R2b_b2_{tag}_{suffix}",
+            "R2b",
+            "b2",
+            {"results": [mutated]},
+            "reject",
+            pair_with=copy.deepcopy(row),
+        )
+    for suffix, mutated in torsion_variants(row):
+        add_case(cases, f"R2c_b2_{tag}_{suffix}", "R2c", "b2", {"results": [mutated]}, "reject")
+    return cases
+
+
+def b1b_geometry_torsion_cases(cand: dict[str, Any]) -> list[dict[str, Any]]:
+    """R2b and R2c on the raw B1b parent candidate (its nested F0 record is left untouched)."""
+    cases: list[dict[str, Any]] = []
+    add_case(cases, "baseline_b1b_candidate", "control", "b1b", {"candidates": [copy.deepcopy(cand)]}, "accept")
+    parity = list(cand["parity_t"])
+    variants = [
+        ("parity_boolean", with_fields(cand, parity_t=[bool(x) for x in parity])),
+        ("parity_three_entries", with_fields(cand, parity_t=parity[:3])),
+        ("parity_nonbinary", with_fields(cand, parity_t=[2] + parity[1:])),
+        ("target_ray_fractional", with_fields(cand, target_ray=1.5)),
+        ("fan_digest_malformed", with_fields(cand, primal_fan_sha256="not-a-sha256")),
+    ]
+    for suffix, mutated in variants:
+        add_case(cases, f"R2b_b1b_{suffix}", "R2b", "b1b", {"candidates": [mutated]}, "reject")
+    for suffix, mutated in torsion_variants(cand):
+        add_case(cases, f"R2c_b1b_{suffix}", "R2c", "b1b", {"candidates": [mutated]}, "reject")
+    return cases
+
+
+def run(rep: types.ModuleType, payload: dict[str, Any], fn: str = "b2") -> dict[str, Any]:
     try:
-        res = rep._evaluate_b2_moritz_trilayers(payload)
+        res = rep._evaluate_b1b_torsion_free_handoff(payload) if fn == "b1b" else rep._evaluate_b2_moritz_trilayers(payload)
     except FAIL_CLOSED as exc:
         return {"status": "rejected", "error": type(exc).__name__, "message": str(exc)[:160]}
     except Exception as exc:  # a probe defect, never a verdict
         return {"status": "probe_error", "error": type(exc).__name__, "message": str(exc)[:160]}
+    if fn == "b1b":
+        rec = res["records"][0]  # the parent is expanded first
+        return {
+            "status": "accepted",
+            "provenance_records": res["provenance_records_evaluated"],
+            "all_torsion_free_index_1": res["all_torsion_free_index_1"],
+            "exported_index": rec["mirror_lattice_index"],
+            "exported_torsion_free": rec["mirror_torsion_free"],
+            "exported_parity_t": rec["parity_t"],
+            "exported_target_ray": rec["target_ray"],
+            "exported_primal_fan": rec["primal_fan_sha256"],
+            "gate_5_open": rec["gate_5_open"],
+        }
+    mark = res["marks"][0] if res["marks"] else {}
     return {
         "status": "accepted",
         "marks_evaluated": res["marks_evaluated"],
@@ -154,6 +283,13 @@ def run(rep: types.ModuleType, payload: dict[str, Any]) -> dict[str, Any]:
         "trilayer_distinct_flux": res["trilayer_distinct_vertex_flux_tuples"],
         "reconciled": res["all_trilayer_witness_counts_reconciled"],
         "distinct_geometry": res["distinct_mark_geometry_tuples"],
+        "exported_index": mark.get("mirror_lattice_index"),
+        "exported_torsion_free": mark.get("mirror_torsion_free"),
+        "exported_parity_t": mark.get("parity_t"),
+        "exported_target_ray": mark.get("target_ray"),
+        "exported_primal_fan": mark.get("primal_fan_sha256"),
+        "exported_S_type": mark.get("S_type"),
+        "gate_5_open": mark.get("gate_5_open"),
     }
 
 
@@ -200,6 +336,49 @@ def witness_checks(rows: list[dict[str, Any]]) -> dict[str, int]:
     }
 
 
+def geometry_ok(row: dict[str, Any]) -> bool:
+    """Shape and key/provenance agreement of the geometry key, checked before any dedup."""
+    prov = row.get("b1_mark_provenance") or {}
+    mk = row.get("b1_mark_key") or {}
+    fan, parity, ray = prov.get("primal_fan_sha256"), prov.get("parity_t"), prov.get("target_ray")
+    return all(
+        [
+            isinstance(fan, str) and FAN_SHA.fullmatch(fan) is not None,
+            fan == mk.get("primal_fan_sha256"),
+            isinstance(parity, list) and len(parity) == 4 and all(type(x) is int and x in (0, 1) for x in parity),
+            parity == mk.get("parity_t"),
+            type(ray) is int and ray >= 0,
+            ray == mk.get("target_ray"),
+            row.get("S_type") == mk.get("S_type") == prov.get("S_type"),
+            row.get("b2_vertex_hash_id") == mk.get("b2_vertex_hash_id"),
+        ]
+    )
+
+
+def geometry_census(rows: list[dict[str, Any]]) -> dict[str, int]:
+    return {"records": len(rows), "passing": sum(1 for r in rows if geometry_ok(r))}
+
+
+def torsion_ok(index: Any, flag: Any) -> bool:
+    return type(index) is int and index > 0 and type(flag) is bool and flag == (index == 1)
+
+
+def torsion_census(records: list[dict[str, Any]]) -> dict[str, int]:
+    return {
+        "records": len(records),
+        "passing": sum(1 for r in records if torsion_ok(r.get("mirror_lattice_index"), r.get("mirror_torsion_free"))),
+    }
+
+
+def raw_b1b_records(data: dict[str, Any]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for cand in data["candidates"]:
+        out.append(cand)
+        if cand.get("f0_o7_disjoint_mark") is not None:
+            out.append(cand["f0_o7_disjoint_mark"])
+    return out
+
+
 def census(rep: types.ModuleType, clf: types.ModuleType, path: Path, expected_sha: str) -> dict[str, Any]:
     data = clf.loads_strict_json_decimal(read_live(path, expected_sha).decode("utf-8"))
     res = rep._evaluate_b2_moritz_trilayers(data)
@@ -226,28 +405,49 @@ def build_report() -> dict[str, Any]:
     clf_bytes = git_show("classifier.py")
     repro_bytes = git_show("reproduce.py")
     clf = load_source("classifier", "classifier.py")
-    sys.modules["lean_check"] = types.ModuleType("lean_check")  # stub: the B2 intake does not use it
+    sys.modules["lean_check"] = types.ModuleType("lean_check")  # stub: these intakes do not use it
     rep = load_source("reproduce", "reproduce.py")
 
     gate_sha, clf_sha = sha256(gate_bytes), sha256(clf_bytes)
     b1_rows = clf.loads_strict_json_decimal(read_live(B1_PATH, B1_SHA256).decode("utf-8"))["results"]
-    template = copy.deepcopy(next(r for r in b1_rows if r.get("lcs_pfv_scope") == TRILAYER))
-    cases = build_cases(template)
-    baseline = run(rep, cases[0]["payload"])
+    b1b_rows = clf.loads_strict_json_decimal(read_live(B1B_PATH, B1B_SHA256).decode("utf-8"))["results"]
+    b1b_raw = clf.loads_strict_json_decimal(read_live(B1B_RAW_PATH, B1B_RAW_SHA256).decode("utf-8"))
+    template_a = copy.deepcopy(next(r for r in b1_rows if r.get("lcs_pfv_scope") == TRILAYER))
+    if template_a["polytope_id"] != TEMPLATE_A_ID:
+        raise ValueError(f"template A is {template_a['polytope_id']}, expected {TEMPLATE_A_ID}")
+    template_b = unique_row(b1b_rows, TEMPLATE_B_ID)
+    cand_c = unique_row(b1b_raw["candidates"], TEMPLATE_B_ID)
+
+    baseline = run(rep, {"results": [copy.deepcopy(template_a)]}, "b2")
+    cases = (
+        trilayer_cases(template_a)
+        + b2_geometry_torsion_cases(template_a)
+        + b2_geometry_torsion_cases(template_b)
+        + b1b_geometry_torsion_cases(cand_c)
+    )
 
     results = []
     for case in cases:
-        outcome = run(rep, case["payload"])
-        results.append(
-            {
-                "name": case["name"],
-                "requirement": case["requirement"],
-                "expect": case["expect"],
-                "status": outcome["status"],
-                "met": met(case, outcome, baseline),
-                "outcome": outcome,
-            }
-        )
+        outcome = run(rep, case["payload"], case["fn"])
+        entry: dict[str, Any] = {
+            "name": case["name"],
+            "fn": case["fn"],
+            "requirement": case["requirement"],
+            "expect": case["expect"],
+            "status": outcome["status"],
+            "met": met(case, outcome, baseline),
+            "outcome": outcome,
+        }
+        if "pair_with" in case:
+            pair_payload = {"results": [copy.deepcopy(case["pair_with"]), copy.deepcopy(case["payload"]["results"][0])]}
+            entry["pairing"] = run(rep, pair_payload, "b2")
+        results.append(entry)
+
+    by_requirement: dict[str, dict[str, int]] = {}
+    for r in results:
+        slot = by_requirement.setdefault(r["requirement"], {"met": 0, "total": 0})
+        slot["met"] += int(r["met"])
+        slot["total"] += 1
 
     return {
         "pins": {
@@ -256,6 +456,7 @@ def build_report() -> dict[str, Any]:
             "reproduce_sha256": sha256(repro_bytes),
             "b1_handoff_sha256": B1_SHA256,
             "b1b_handoff_sha256": B1B_SHA256,
+            "b1b_raw_handoff_sha256": B1B_RAW_SHA256,
         },
         "reproduce_pins": {
             "expected_gate_sha256": rep.EXPECTED_GATE_SHA256,
@@ -264,20 +465,50 @@ def build_report() -> dict[str, Any]:
             "classifier_pin_matches": clf_sha == rep.EXPECTED_CLASSIFIER_SHA256,
         },
         "template": {
-            "polytope_id": template["polytope_id"],
-            "S_type": template["S_type"],
-            "h21_minus": template["h21_minus"],
-            "mirror_lattice_index": template["mirror_lattice_index"],
-            "witness_count": len(template["all_certified_pfv_witnesses"]),
+            "polytope_id": template_a["polytope_id"],
+            "S_type": template_a["S_type"],
+            "h21_minus": template_a["h21_minus"],
+            "mirror_lattice_index": template_a["mirror_lattice_index"],
+            "mirror_torsion_free": template_a["mirror_torsion_free"],
+            "witness_count": len(template_a["all_certified_pfv_witnesses"]),
             "passing_vector_lengths_M_K": sorted(
-                {(len(w["M"]), len(w["K_std"])) for w in template["all_certified_pfv_witnesses"] if w.get("all_pass") is True}
+                {(len(w["M"]), len(w["K_std"])) for w in template_a["all_certified_pfv_witnesses"] if w.get("all_pass") is True}
             ),
+        },
+        "template_b": {
+            "polytope_id": template_b["polytope_id"],
+            "lcs_pfv_scope": template_b.get("lcs_pfv_scope"),
+            "S_type": template_b["S_type"],
+            "mirror_lattice_index": template_b["mirror_lattice_index"],
+            "mirror_torsion_free": template_b["mirror_torsion_free"],
+            "parity_t": list(template_b["b1_mark_provenance"]["parity_t"]),
+            "target_ray": template_b["b1_mark_provenance"]["target_ray"],
+            "witness_count": len(template_b["all_certified_pfv_witnesses"]),
+        },
+        "baseline_template_b": run(rep, {"results": [copy.deepcopy(template_b)]}, "b2"),
+        "b1b_template": {
+            "id": cand_c["id"],
+            "polytope_id": cand_c["polytope_id"],
+            "mirror_lattice_index": cand_c["mirror_lattice_index"],
+            "mirror_torsion_free": cand_c["mirror_torsion_free"],
+            "parity_t": list(cand_c["parity_t"]),
+            "target_ray": cand_c["target_ray"],
         },
         "baseline": baseline,
         "census": {
             "B1": census(rep, clf, B1_PATH, B1_SHA256),
             "B1b": census(rep, clf, B1B_PATH, B1B_SHA256),
         },
+        "geometry_census": {
+            "B1": geometry_census(b1_rows),
+            "B1b_evaluated": geometry_census(b1b_rows),
+        },
+        "torsion_census": {
+            "B1": torsion_census(b1_rows),
+            "B1b_evaluated": torsion_census(b1b_rows),
+            "B1b_raw_records": torsion_census(raw_b1b_records(b1b_raw)),
+        },
+        "by_requirement": by_requirement,
         "cases": results,
         "unmet": [r["name"] for r in results if not r["met"]],
         "probe_errors": [r["name"] for r in results if r["status"] == "probe_error"],

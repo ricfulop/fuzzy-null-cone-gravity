@@ -1,8 +1,8 @@
-"""Pins for verify_amd07_d29_b2_intake: D29 B2 intake checks against frozen matrix e8927e35.
+"""Pins for verify_amd07_d29_b2_intake: D29 B2 intake checks, and calcite #2148 / #2156, against matrix e8927e35.
 
-Current facts are pinned directly. Each D29 requirement the frozen function does not enforce is an
-xfail(strict=True): a ship commit that implements it makes the test XPASS, which fails the suite until the
-marker is removed and the probe is re-pinned at that commit.
+Current facts are pinned directly. Each requirement the frozen code does not enforce is an xfail(strict=True):
+a ship commit that implements it makes the test XPASS, which fails the suite until the marker is removed and
+the probe is re-pinned at that commit.
 """
 
 import ast
@@ -13,10 +13,24 @@ import pytest
 import verify_amd07_d29_b2_intake as probe
 
 GAP = "D29 requirement not enforced at matrix e8927e35 (_evaluate_b2_moritz_trilayers)"
+GAP_TORSION = "reading of D29, not an explicit item: torsion metadata native and consistent (calcite #2156)"
 GATE_SHA = "93481a493c6f70190436f3c4332e25ce3e244cb10c70bc1ba60fe3fdd37b7c42"
 CLASSIFIER_SHA = "e37a1945e40d58078deebb9e7a5655c4e46fe4d543c342e195196c79d3454e69"
 PINNED_GATE = "e8a5632959c6b5b429e49e127b158a62ad6b553a68852393c6653b1ac22b93d0"
 PINNED_CLASSIFIER = "e8ba7b61faa771604b40e1cb80de76cb6a53dd4fcefa4e1a2e9a901ab3dc88e7"
+B_TAG = "KS_74_4_05"
+A_TAG = "KS_75_3_08"
+GEOMETRY_SUFFIXES = {
+    "parity_boolean",
+    "parity_three_entries",
+    "parity_nonbinary",
+    "target_ray_fractional",
+    "fan_digest_malformed",
+    "fan_digest_key_vs_provenance",
+    "S_type_key_vs_top_level",
+}
+SECOND_KEY_SUFFIXES = {"parity_three_entries", "parity_nonbinary", "target_ray_fractional", "fan_digest_malformed"}
+MALFORMED_TORSION = ("index_bool_true", "index_float_1p9", "torsion_string_false", "torsion_int_1")
 
 
 @pytest.fixture(scope="module")
@@ -32,6 +46,10 @@ def unmet(report, prefix):
     return [c["name"] for c in cases(report, prefix) if not c["met"]]
 
 
+def find(report, name):
+    return next(c for c in report["cases"] if c["name"] == name)
+
+
 def test_probe_is_pinned_to_the_freeze_commit():
     assert probe.MATRIX_COMMIT == "e8927e35"
     assert probe.MATRIX_DIR == "exploratory/wave25_E_link4_inverse_filter_matrix"
@@ -42,6 +60,7 @@ def test_frozen_sources_and_live_inputs_pinned(report):
     assert report["pins"]["classifier_sha256"] == CLASSIFIER_SHA
     assert report["pins"]["b1_handoff_sha256"] == probe.B1_SHA256
     assert report["pins"]["b1b_handoff_sha256"] == probe.B1B_SHA256
+    assert report["pins"]["b1b_raw_handoff_sha256"] == probe.B1B_RAW_SHA256
 
 
 def test_reproduce_pins_do_not_match_the_frozen_bytes(report):
@@ -71,7 +90,7 @@ def test_every_unmet_case_is_a_real_acceptance_not_a_probe_artefact(report):
     # A gap only means something if the defective input came back accepted, not rejected or errored.
     assert report["probe_errors"] == []
     assert {c["status"] for c in report["cases"] if not c["met"]} == {"accepted"}
-    assert len(report["unmet"]) == 15
+    assert len(report["unmet"]) == 52
 
 
 def test_live_census_b1(report):
@@ -102,6 +121,90 @@ def test_live_census_b1b(report):
     assert c["witness_vectors_off_h21_minus"] == 0
 
 
+def test_live_geometry_census_is_19_of_19(report):
+    assert report["geometry_census"]["B1"] == {"records": 9, "passing": 9}
+    assert report["geometry_census"]["B1b_evaluated"] == {"records": 10, "passing": 10}
+
+
+def test_live_torsion_census_is_29_of_29(report):
+    t = report["torsion_census"]
+    assert t["B1"] == {"records": 9, "passing": 9}
+    assert t["B1b_evaluated"] == {"records": 10, "passing": 10}
+    assert t["B1b_raw_records"] == {"records": 10, "passing": 10}
+
+
+def test_template_b_is_the_calcite_row_and_its_baseline_is_accepted(report):
+    tb = report["template_b"]
+    assert tb["polytope_id"] == B_TAG
+    assert (tb["mirror_lattice_index"], tb["mirror_torsion_free"]) == (1, True)
+    assert tb["parity_t"] == [1, 1, 1, 1]
+    assert tb["target_ray"] == 11
+    b = report["baseline_template_b"]
+    assert b["status"] == "accepted"
+    assert (b["trilayer_pfv_appearances"], b["trilayer_distinct_flux"], b["distinct_geometry"]) == (3, 3, 1)
+    assert b["reconciled"] is True
+
+
+def test_calcite_2148_seven_geometry_mutations_accepted_on_template_b(report):
+    names = {c["name"].removeprefix(f"R2b_b2_{B_TAG}_") for c in cases(report, f"R2b_b2_{B_TAG}_")}
+    assert names == GEOMETRY_SUFFIXES
+    assert all(find(report, f"R2b_b2_{B_TAG}_{s}")["status"] == "accepted" for s in names)
+
+
+def test_calcite_2148_pairs_give_six_appearances_and_four_second_keys(report):
+    pairs = {
+        c["name"].removeprefix(f"R2b_b2_{B_TAG}_"): c["pairing"]
+        for c in cases(report, f"R2b_b2_{B_TAG}_")
+    }
+    assert all(p["status"] == "accepted" and p["trilayer_pfv_appearances"] == 6 for p in pairs.values())
+    assert {s for s, p in pairs.items() if p["distinct_geometry"] == 2} == SECOND_KEY_SUFFIXES
+
+
+def test_calcite_2156_eight_malformed_torsion_probes_serialize_as_index1_torsion_true(report):
+    names = [f"R2c_b2_{B_TAG}_{s}" for s in MALFORMED_TORSION] + [f"R2c_b1b_{s}" for s in MALFORMED_TORSION]
+    for name in names:
+        c = find(report, name)
+        assert c["status"] == "accepted", name
+        assert (c["outcome"]["exported_index"], c["outcome"]["exported_torsion_free"]) == (1, True), name
+    assert {find(report, f"R2c_b1b_{s}")["outcome"]["all_torsion_free_index_1"] for s in MALFORMED_TORSION} == {True}
+
+
+def test_contradictory_index2_torsion_true_is_accepted_on_both_paths(report):
+    for name in (
+        f"R2c_b2_{B_TAG}_contradiction_index",
+        f"R2c_b2_{A_TAG}_contradiction_torsion",
+        "R2c_b1b_contradiction_index",
+    ):
+        c = find(report, name)
+        assert c["status"] == "accepted", name
+        assert (c["outcome"]["exported_index"], c["outcome"]["exported_torsion_free"]) == (2, True), name
+    # Raw B1b lowers its summary flag but still exports the contradiction.
+    assert find(report, "R2c_b1b_contradiction_index")["outcome"]["all_torsion_free_index_1"] is False
+
+
+def test_index2_template_serializes_the_same_malformed_inputs_differently(report):
+    # The index-1 result above is a property of the KS_74_4_05 row, not of the mutations alone.
+    pairs = {
+        s: (
+            find(report, f"R2c_b2_{A_TAG}_{s}")["outcome"]["exported_index"],
+            find(report, f"R2c_b2_{A_TAG}_{s}")["outcome"]["exported_torsion_free"],
+        )
+        for s in MALFORMED_TORSION
+    }
+    assert pairs == {
+        "index_bool_true": (1, False),
+        "index_float_1p9": (1, False),
+        "torsion_string_false": (2, True),
+        "torsion_int_1": (2, True),
+    }
+
+
+def test_gate5_stays_open_in_every_accepted_probe(report):
+    accepted = [c for c in report["cases"] if c["status"] == "accepted"]
+    assert accepted
+    assert all(c["outcome"]["gate_5_open"] is True for c in accepted)
+
+
 @pytest.mark.xfail(strict=True, reason=GAP)
 def test_d29_r1_o7_consistency_rejects_asymmetric_and_string_flags(report):
     assert unmet(report, "R1_") == []
@@ -125,6 +228,16 @@ def test_d29_r3_witness_components_strict_native_int(report):
 @pytest.mark.xfail(strict=True, reason=GAP)
 def test_d29_r4_witness_vectors_length_equals_h21_minus(report):
     assert unmet(report, "R4_") == []
+
+
+@pytest.mark.xfail(strict=True, reason=GAP)
+def test_d29_r2b_geometry_key_shape_and_agreement_checked_before_dedup(report):
+    assert unmet(report, "R2b_") == []
+
+
+@pytest.mark.xfail(strict=True, reason=GAP_TORSION)
+def test_r2c_torsion_metadata_native_and_consistent_on_both_paths(report):
+    assert unmet(report, "R2c_") == []
 
 
 @pytest.mark.xfail(strict=True, reason="reading of D29, not an explicit item: malformed witness entries rejected")
