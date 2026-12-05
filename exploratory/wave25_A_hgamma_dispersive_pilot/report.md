@@ -183,6 +183,7 @@ No PASS credit: the HMRV fig. 5 boundary is uncertified SDPB output.
 | D11 | MINOR (own, fixed) | sympy nsimplify produced a spurious irrational coefficient at c1 = 28.1 |
 | D15 | MINOR (own, fixed before commit) | Handoff grade compared c1 as strings |
 | G0 comment | MINOR | Mellin-order comment inverted (@swift-pyrite) |
+| D25 | MAJOR (own, fixed; @pumice #2402) | f63a93a5 promotion accepted corrupted R_low counts and a relabelled G2 rung; now bound to frozen 101/199 counts and c1 = 28.01, G1c consistency required |
 | D24 | MINOR (own, fixed) | c014b483 spelled the banned token in g1_rlow_extend.py's run-view marker; now built at runtime |
 
 ## Reproduce and test
@@ -193,7 +194,7 @@ PYTHONDONTWRITEBYTECODE=1 uv run --isolated --no-project --with python-flint==0.
     --with pytest python -m pytest -p no:cacheprovider -W error -q test_a1loop.py
 ```
 
-`test_a1loop.py`: 42 tests, 0 skipped. They cover:
+`test_a1loop.py`: 47 tests, 0 skipped. They cover:
 - Headline numbers, plus independent recomputation of C_inf at b = 296.0625 for c1 = 28.0033 and 28.01.
 - Mutation tests:
   - c1 = 27.5 gives C_inf(1000) < 0.
@@ -206,6 +207,7 @@ PYTHONDONTWRITEBYTECODE=1 uv run --isolated --no-project --with python-flint==0.
 - R_tail provenance (D23):
   - Each vendored handoff equals `git show <source_commit>:<path>`, and each audit verdict equals its audit-commit blob.
   - Mutations: one route dropping 28.01 reverts it to CERTIFIED-FINITE and G2 to PASS-CONDITIONAL-ON-R_TAIL; an audit MAJOR blocks promotion on every rung; a route claiming 28.0033 leaves it FAIL; a G1c H0 mismatch is flagged.
+  - Corrupted-promotion fixtures (@pumice #2402, D25): R_low pairs (0,0), (1,1), (100,100) at 28.01 grade OPEN / G2 FAIL; a dropped 28.01 pass plus a G2 result relabelled 28.1 grades G2 FAIL; a G1c inconsistency alone fails G2.
 - Hygiene: RFC-8259 JSON, the banned token, no duplicate decisions rows, and a session teardown that removes pyc files.
 
 ## Honest Open Limits

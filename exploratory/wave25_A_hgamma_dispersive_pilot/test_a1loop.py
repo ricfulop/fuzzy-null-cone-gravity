@@ -280,6 +280,58 @@ def test_mutation_g1c_h0_mismatch_flagged(monkeypatch):
     assert reproduce.build_handoff()["G2"]["G1c_import"]["consistent_with_G2_inputs"] is False
 
 
+# ---------------------------------------------------------------- corrupted-promotion fixtures (pumice #2402, D25)
+def _patched_json(monkeypatch, name, mutate):
+    real = json.loads
+
+    def fake_loads(txt, *a, **k):
+        d = real(txt, *a, **k)
+        if isinstance(txt, str) and txt == (HERE / name).read_text():
+            d = mutate(copy.deepcopy(d))
+        return d
+    monkeypatch.setattr(reproduce.json, "loads", fake_loads)
+
+
+@pytest.mark.parametrize("pair", [(0, 0), (1, 1), (100, 100)])
+def test_corrupt_rlow_counts_block_promotion(monkeypatch, pair):
+    def m(d):
+        d["ladder"]["28.01"]["n_spins"], d["ladder"]["28.01"]["n_certified_positive"] = pair
+        return d
+    for name in ("g1_ig1_results_L200.json", "g1_ig2_results_L200.json"):
+        _patched_json(monkeypatch, name, m)
+        h = reproduce.build_handoff()
+        assert h["G1_per_c1"]["28.01"]["G1_grade"] == "OPEN" and h["G2"]["grade"] == "FAIL"
+        monkeypatch.undo()
+
+
+def test_relabelled_g2_rung_fails(monkeypatch):
+    def drop(d):
+        d["ladder"]["28.01"]["n_certified_positive"] -= 1
+        return d
+
+    def relabel(d):
+        d["c1_star"] = "281/10"
+        return d
+    real = json.loads
+    txt1 = (HERE / "g1_ig1_results_L200.json").read_text()
+    txt2 = (HERE / "g2_g3_results.json").read_text()
+
+    def fake(txt, *a, **k):
+        d = real(txt, *a, **k)
+        return drop(copy.deepcopy(d)) if txt == txt1 else relabel(copy.deepcopy(d)) if txt == txt2 else d
+    monkeypatch.setattr(reproduce.json, "loads", fake)
+    h = reproduce.build_handoff()
+    assert h["c1_star"] == "28.1" and h["G1_per_c1"]["28.01"]["G1_grade"] == "OPEN"
+    assert h["G2"]["grade"] == "FAIL" and h["G2"]["G1c_import"]["consistent_with_G2_inputs"] is False
+
+
+def test_g1c_inconsistency_alone_fails_g2(monkeypatch):
+    orig = reproduce.g1c_import
+    monkeypatch.setattr(reproduce, "g1c_import", lambda g2: {**orig(g2), "consistent_with_G2_inputs": False})
+    h = reproduce.build_handoff()
+    assert h["G1_per_c1"]["28.01"]["G1_grade"] == "CERTIFIED" and h["G2"]["grade"] == "FAIL"
+
+
 def test_handoff_input_shas_match_pins():
     assert _load("wave25_handoff.json")["inputs_sha256"] == g2_g3_sm.PINS
 

@@ -62,6 +62,8 @@ G1C_PIN = {"file": "provenance/pumice_g1c_exact_ceiling_handoff.json",
            "board": "#1871"}
 G1C_COORD_FACTORS = {"vertex_bands": "0.97596155", "lumen_region2_component_shift_informational": "0.96188315"}
 AUDIT_OK = ("AUDIT_CONFIRMED", "AUDIT_CONFIRMED_WITH_NOTES")
+RLOW_COUNTS = {"Ig1": 101, "Ig2": 199}  # even l in [2, 200] and all l in [2, 200] at L = 200 (frozen)
+G2_FROZEN_C1 = "28.01"  # frozen G2 rung (pumice #1596); never re-derived from c1_star
 
 
 def _strict(b, name):
@@ -136,8 +138,9 @@ def build_handoff():
     prov = rtail_provenance()
     per_c1 = {}
     for s in ladder:
-        rlow = (i1["ladder"][s]["n_certified_positive"] == i1["ladder"][s]["n_spins"]
-                and i2["ladder"][s]["n_certified_positive"] == i2["ladder"][s]["n_spins"])
+        # D25 (pumice #2402): require the frozen L = 200 counts, not just "all certified"
+        rlow = (i1["ladder"][s]["n_spins"] == i1["ladder"][s]["n_certified_positive"] == RLOW_COUNTS["Ig1"]
+                and i2["ladder"][s]["n_spins"] == i2["ladder"][s]["n_certified_positive"] == RLOW_COUNTS["Ig2"])
         linf = bool(cinf[s]["certified"])
         linf_neg = cinf[s]["mid"]["status"] == "NEGATIVE" or cinf[s]["low"]["status"] == "NEGATIVE"
         rtail_rigorous = all(Fraction(s) in p["_rungs"] for p in prov.values())  # D23: both audited routes
@@ -155,8 +158,11 @@ def build_handoff():
     c1_star = next((s for s in ladder if per_c1[s]["G1_grade"] in ("CERTIFIED", "CERTIFIED-FINITE")), None)
     prim = g2["M_eq_me_primary"]
     g2_c1 = next((k for k in ladder if Fraction(k) == Fraction(g2["c1_star"])), None)
-    g2_grade_c1 = per_c1.get(g2_c1, {}).get("G1_grade")
-    if not (g2["G2_pass_primary"] and g2_c1 is not None and g2_c1 == c1_star):
+    g2_grade_c1 = per_c1.get(G2_FROZEN_C1, {}).get("G1_grade")
+    g1c = g1c_import(g2)
+    # D25 (pumice #2402): G2 is bound to the frozen rung 28.01 (#1596), independent of the recomputed c1_star,
+    # and PASS requires the G1c import to agree with the G2 inputs.
+    if not (g2["G2_pass_primary"] and g2_c1 == G2_FROZEN_C1 and g1c["consistent_with_G2_inputs"]):
         g2_grade = "FAIL"
     elif g2_grade_c1 == "CERTIFIED":
         g2_grade = "PASS"
@@ -181,7 +187,7 @@ def build_handoff():
                "g2_SM_lower_units_1_over_M2MP2": prim["g2_SM_lower_units_1_over_M2MP2"],
                "k_star": prim["k_star"], "SM_inside": g2["G2_pass_primary"],
                "reverse_SM_excluded": g2["G2_discriminates_sign"],
-               "grade": g2_grade, "G1c_import": g1c_import(g2)},
+               "grade": g2_grade, "G1c_import": g1c},
         "G3_beta_SM_GeV-2": g2["G3"]["beta_SM_fermions_plus_W_GeV-2"],
         "G3_beta_SM_interval_GeV-2": g2["G3"]["beta_SM_interval_GeV-2"],
         "G3_beta_SM_interval_HMRV_mostly_plus_GeV-2": g2["G3"]["beta_SM_interval_HMRV_mostly_plus_GeV-2"],
