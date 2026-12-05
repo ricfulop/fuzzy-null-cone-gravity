@@ -91,6 +91,18 @@ def test_photon_cut_matches_kit_amp4_residue():
     old = T.m3(["g", "h", "g"], [-1, -2, 1], [L[0], L[1], lP], [Lt[0], Lt[1], [-x for x in ltP]])
     new = T.m3(["g", "h", "g"], [-1, -2, 1], [L[0], L[1], [1j * x for x in lP]], [Lt[0], Lt[1], [1j * x for x in ltP]])
     assert old != 0 and abs(new / old + 1) < mp.mpf("1e-35")
+    # same factor on the beta vertex's -P photon leg (@helix #3647), so a one-line edit of either cut line fails here
+    bo = GP.m3_beta_kit((-1, -1, -2), [L[0], lP, L[1]], [Lt[0], [-x for x in ltP], Lt[1]])
+    bn = GP.m3_beta_kit((-1, -1, -2), [L[0], [1j * x for x in lP], L[1]], [Lt[0], [1j * x for x in ltP], Lt[1]])
+    assert bo != 0 and abs(bn / bo + 1) < mp.mpf("1e-35")
+    lm_, mt = [1j * x for x in lP], [1j * x for x in ltP]
+    cb = sum(GP.m3_beta_kit((PP.HELS[0], h, PP.HELS[1]), [L[0], lm_, L[1]], [Lt[0], mt, Lt[1]])
+             * GP.m3_beta_kit((PP.HELS[2], -h, PP.HELS[3]), [L[2], lP, L[3]], [Lt[2], ltP, Lt[3]]) for h in (1, -1))
+    _, cbeta = PP.cuts(L, Lt, lP, ltP)
+    assert cb != 0 and abs(cbeta / cb - 1) < mp.mpf("1e-35")  # cuts() beta line uses the kit continuation too
+    # kit_cut keeps the (lam, -lt) continuation, so it refuses an internal photon (@swift-pumice #3660)
+    with pytest.raises(ValueError, match="internal photon"):
+        B.kit_cut(("g", "h"), (-1, -2), (0, 1), ("g", "h"), (1, 2), (2, 3), "g", L, Lt, lP, ltP)
 
 
 def test_photon_pole_pins_graviton_record(tmp_path, monkeypatch):

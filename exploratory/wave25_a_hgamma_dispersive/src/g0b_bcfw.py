@@ -84,7 +84,10 @@ def kit_cut(sp_left, h_left, legs_left, sp_right, h_right, legs_right, internal,
     """sum_h m3(left legs + P_L^h) m3(right legs + P_R^-h), P_L = -P (lt flipped), P_R = +P; kit kappa/2 = 1.
     The (lam, -lt) continuation matches the kit's |-p> = i|p>, |-p] = i|p] only up to i^(-2h): exact for an internal
     graviton (the only use, D46), -1 for an internal photon (D77; see g0b_beta_photon_pole.cuts)."""
-    hs = (1, -1) if internal == "g" else (2, -2)
+    if internal != "h":
+        raise ValueError("kit_cut uses the (lam, -lt) continuation, exact only for an internal graviton; an internal "
+                         "photon needs the kit's i-continuation (see g0b_beta_photon_pole.cuts, D77)")
+    hs = (2, -2)
     tot = mp.mpc(0)
     for h in hs:
         lL = [lam[i] for i in legs_left] + [lamP]
