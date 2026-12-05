@@ -18,10 +18,11 @@ Feynman rules, with signature (+,-,-,-), g = eta + h, and the port's kappa and i
 The first terms are the port's. The second terms are the trace terms. T_EM is traceless, so the
 completed hgg vertex annihilates eps = eta. The port's hgg bracket does not, which the tests check.
 The coefficients (cF, cC, cG) multiply the three trace terms. The completed amplitude uses (1, 1, 1).
-Scope: the photon Ward identity (e1 -> k1) does not test cG. There F(k1, e1) = 0, so the s-channel
-vanishes for every cG. It detects only the fermion-minus-contact difference. cG is fixed by the
-graviton identity alone. The fit's d-column assumes rc = -rf on shell, and the cancellation metric
-checks that assumption.
+Scope and fit. The photon Ward identity (e1 -> k1) does not test cG: there F(k1, e1) = 0, so the
+s-channel vanishes for every cG. It detects only the fermion-minus-contact difference d, so it fixes
+d = 0. On graviton configurations e1.P = 0 is a Lorentz invariant, so the graviton identity alone
+gives only 2d + cG = 1. With d = 0 that fixes cG = 1. The fit therefore uses both sets of
+configurations. The fit's d-column assumes rc = -rf on shell, and the cancellation metric checks it.
 
 Run tests from this folder:  python3 -I -B -m pytest -p no:cacheprovider -W error -q test_unit2_trace_completion.py
 Write the results record:    python3 -I -B unit2_trace_completion.py --write
@@ -135,9 +136,9 @@ def points():
 
 
 # Both U2-T2 points are in the CM frame, where P = k1 + k2 = (sqrt(s), 0, 0, 0) and e1.P = 0 for a
-# transverse photon. There the fermion and hgg trace structures are parallel, so the CM frame cannot
-# separate them. Boosts are covariant, so the Ward identity must still hold in the boosted frames,
-# and there e1.P != 0 and the two structures separate.
+# transverse photon. e1.P is a Lorentz scalar, so the boosts below keep e1.P = 0 for every graviton
+# configuration. They test covariance of the Ward identities only; they do not separate the trace
+# structures. The photon configurations (e1 = k1, e1.P = k1.k2 = s/2 != 0) fix cF - cC.
 BOOSTS = [
     [mp.mpf("0.3"), mp.mpf("0.1"), mp.mpf("-0.2")],
     [mp.mpf("-0.4"), mp.mpf("0.25"), mp.mpf("0.1")],
@@ -197,8 +198,10 @@ def solve_coefficients(configs):
     """Fit the on-shell Ward residual r0 + cF rf + cC rc + cG rg = 0 over configs.
 
     On shell rc = -rf (checked separately), so the residual depends on the fermion and contact
-    coefficients only through d = cF - cC. The fit is done in (d, cG) with the two independent
-    columns rf and rg, which keeps the normal matrix nonsingular. Returns ((d, cG), residual norm).
+    coefficients only through d = cF - cC. The fit is in (d, cG) with columns rf and rg. Pass
+    graviton_ward_configs() + photon_ward_configs(). Graviton configs alone have rf = 2 rg, because
+    e1.P = 0 there, and then only 2d + cG = 1 is fixed. Returns ((d, cG), residual norm,
+    cond(A^T A)).
     """
     rows, rhs = [], []
     for kin, e1, eps_up, m in configs:
@@ -210,9 +213,12 @@ def solve_coefficients(configs):
                     rhs.append(-part(r0[i, j]))
     A = mp.matrix(rows)
     b = mp.matrix(rhs)
-    x = mp.lu_solve(A.T * A, A.T * b)
+    AtA = A.T * A
+    x = mp.lu_solve(AtA, A.T * b)
     residual = mp.norm(A * x - b)
-    return [x[0], x[1]], residual
+    eig = mp.eigsy(AtA, eigvals_only=True)
+    vals = sorted(abs(eig[i]) for i in range(2))
+    return [x[0], x[1]], residual, vals[1] / vals[0]
 
 
 def fermion_contact_cancellation(configs):
@@ -256,13 +262,16 @@ def photon_ward_configs():
 
 def results():
     """Recompute every headline number. Returns a dict of strings (no floats) for the JSON record."""
-    out = {"schema": "wave25_u2t2b_trace_completion_v1", "kappa": "1", "dps": 50}
+    out = {"schema": "wave25_u2t2b_trace_completion_v2", "kappa": "1", "dps": 50}
     cfgs = graviton_ward_configs()
-    (d, cg), resid = solve_coefficients(cfgs)
-    out["fit_cF_minus_cC"] = mp.nstr(d, 20)
-    out["fit_cG"] = mp.nstr(cg, 20)
+    photon = photon_ward_configs()
+    (d, cg), resid, cond = solve_coefficients(cfgs + photon)
+    out["fit_configs"] = "graviton + photon; graviton alone leaves 2d + cG = 1"
+    out["fit_cF_minus_cC"] = mp.nstr(d, 3)  # rounding-level: |d| is at 50-digit noise
+    out["fit_cG"] = mp.nstr(cg, 12)
     out["fit_residual_norm"] = mp.nstr(resid, 6)
-    cancel_sum, single = fermion_contact_cancellation(cfgs + photon_ward_configs())
+    out["fit_condition_AtA"] = mp.nstr(cond, 4)
+    cancel_sum, single = fermion_contact_cancellation(cfgs + photon)
     out["fermion_plus_contact_onshell_max"] = mp.nstr(cancel_sum, 6)
     out["fermion_trace_onshell_max"] = mp.nstr(single, 6)
     worst_full = mp.mpf(0)

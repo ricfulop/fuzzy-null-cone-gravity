@@ -3,11 +3,15 @@
 The trace terms multiply tr(eps) and vanish for traceless modes, so the TT checks must reproduce the
 port exactly, and zero trace coefficients must reproduce the port for every configuration. The Ward
 checks use pure-gauge gravitons with xi.k2 != 0, which U2-T2 does not test, in the CM frame and in
-two boosted frames where e1.P != 0. On shell the fermion and contact trace terms cancel as a pair,
-so only cF - cC and cG are fixed. The fit gives cF - cC = 0 and cG = 1.
+two boosted frames. On shell the fermion and contact trace terms cancel as a pair.
 
-Scope: the photon Ward identity does not test cG, because the s-channel vanishes for e1 = k1. The
-mutation controls below therefore put cG on the graviton identity and the cancellation metric alone.
+Fit structure: e1.P is a Lorentz scalar. It is zero on every graviton configuration, so the graviton
+identity alone gives only 2(cF - cC) + cG = 1. The photon configurations (e1 = k1, e1.P = s/2) fix
+cF - cC = 0, and then the graviton identity fixes cG = 1. The fit uses both sets of configurations.
+
+Scope: the photon Ward identity does not test cG, because the s-channel vanishes for e1 = k1. It
+fixes only cF - cC. The common value cF = cC is free on shell, and the individual normalisation comes
+from the Feynman rules in unit2_trace_completion.py.
 
 Run from this folder:
   python3 -I -B -m pytest -p no:cacheprovider -W error -q -rs test_unit2_trace_completion.py
@@ -180,23 +184,43 @@ def test_photon_identity_is_blind_to_cG_because_the_s_channel_vanishes_for_e1_eq
     assert _worst(cfgs, (1, 1, 2)) <= TOL
 
 
-def test_fit_gives_zero_fermion_minus_contact_and_unit_hgg_coefficient():
-    (d, cg), resid = tc.solve_coefficients(tc.graviton_ward_configs())
+def test_e1_dot_P_is_zero_on_graviton_configs_and_nonzero_on_photon_configs():
+    # e1.P is a Lorentz scalar: zero on every graviton configuration in every frame, s/2 on photon ones.
+    for kin, e1, eps_up, m in tc.graviton_ward_configs():
+        assert abs(dot(e1, hp.vadd(kin["k1"], kin["k2"]))) <= TOL
+    for kin, e1, eps_up, m in tc.photon_ward_configs():
+        assert abs(dot(e1, hp.vadd(kin["k1"], kin["k2"]))) >= mp.mpf("1")
+
+
+def test_graviton_identity_alone_leaves_a_one_parameter_family():
+    # rf = 2 rg on every graviton configuration, so the graviton identity fixes only 2d + cG = 1.
+    # (cF, cC, cG) = (3/2, 1, 0) has d = 1/2 and 2d + cG = 1, so it closes the graviton identity,
+    # while the photon identity, which fixes d, rejects it.
+    for kin, e1, eps_up, m in tc.graviton_ward_configs():
+        _, rf, _, rg = tc.trace_columns(kin, e1, eps_up, m)
+        assert tc.max_abs(rf - 2 * rg) <= TOL
+    assert _worst(tc.graviton_ward_configs(), (mp.mpf("1.5"), 1, 0)) <= TOL
+    assert _worst(tc.photon_ward_configs(), (mp.mpf("1.5"), 1, 0)) >= MUT_MIN
+
+
+def test_combined_fit_gives_zero_fermion_minus_contact_and_unit_hgg_coefficient():
+    (d, cg), resid, cond = tc.solve_coefficients(tc.graviton_ward_configs() + tc.photon_ward_configs())
     assert abs(d) <= TOL
     assert abs(cg - 1) <= TOL
     assert resid <= TOL
+    assert cond <= 1000
 
 
 def test_fit_cG_halves_when_the_hgg_trace_term_is_doubled(monkeypatch):
-    # The fit solves r0 + d rf + cG rg = 0, and rg is linear in the hgg trace weight, so doubling the
-    # weight must halve the fitted cG. This is the fit's own mutation control.
+    # The photon rows fix d = 0, the graviton rows then fix cG, and rg is linear in the hgg trace weight.
+    # Doubling that weight must halve the fitted cG. This is the fit's own mutation control.
     orig = tc.hgg_vertex
 
     def doubled(eps_low, fa, fb, kappa=1, c=1):
         return orig(eps_low, fa, fb, kappa, 2 * c)
 
     monkeypatch.setattr(tc, "hgg_vertex", doubled)
-    (d, cg), _ = tc.solve_coefficients(tc.graviton_ward_configs())
+    (d, cg), _, _ = tc.solve_coefficients(tc.graviton_ward_configs() + tc.photon_ward_configs())
     assert abs(d) <= TOL
     assert abs(cg - mp.mpf("0.5")) <= TOL
 
