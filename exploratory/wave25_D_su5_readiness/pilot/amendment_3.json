@@ -1,0 +1,214 @@
+{
+  "amends": "pilot/design_gate.json (bedd0ae), pilot/amendment_1.json (4e9b647) and pilot/amendment_2.json (committed with the driver at 5fc88923)",
+  "audited_target": "5fc88923779e25b52e0ac9e5545d8ff5d84e4a45, the pilot/ files as audited. HEAD 531b7ff5 changes no pilot/ file; it only corrects the lane-root SD files.",
+  "audit": "25405d9, exploratory/wave25_X_D1_pilot_audit/report.md: HOLD_PRELAUNCH_FIXES_REQUIRED, 3 CRITICAL, 7 MAJOR, 2 MINOR (P1-F1..F4, P2-F1..F4, P3-F1..F4). The audit's open limit 2 requires a targeted re-audit of P1-F1..F4, P2-F1..F3 and P3-F1..F4 before any launch.",
+  "frozen_before": "any SU(5) sweep and any launch on the DGX Spark. This patch is committed before the re-audit. The launch stays on HOLD until the re-audit clears it and the Director authorises a launch separately.",
+  "reason": "Pre-launch conformance patch for the 12 audit defects, plus defects found when the driver was re-read against the frozen text. Each fix restores a rule that the frozen text already states. Where the frozen text leaves a choice open, the choice is listed under interpretations_for_director_approval. No frozen threshold, budget, seed, label, precedence or tolerance changes. The sampler mechanics (Chain.sweep_once and the exact radial refresh with the homogeneity shortcut) are not touched.",
+  "defects": [
+    {
+      "id": "P1-F1",
+      "severity": "CRITICAL",
+      "where": "pilot_stats.py decide()",
+      "audit_finding": "decide(..., snr_min=float('nan')) returns PILOT-QUALIFIES; the string 'False' booleans return PILOT-QUALIFIES; starts={} raises ValueError.",
+      "frozen_rule": "amendment_2 verdict_precedence: 'a Ward, numerical or mobility FAIL in either start, or an undefined SNR: INCOMPLETE'. amendment_2 diagnostic_failures: 'A diagnostic FAIL that the gate does not map to a verdict is INCOMPLETE, a blocker and not a verdict.'",
+      "fix": "Gates must be strict bools. starts must name exactly spread and near_commuting, each with a string status and strict-bool flags. A non-finite or boolean snr_min is an undefined SNR. Malformed input returns INCOMPLETE (I7).",
+      "tests": ["test_nan_snr_is_undefined_and_never_qualifies", "test_boolean_snr_is_undefined", "test_string_or_non_bool_gates_are_refused", "test_empty_or_partial_starts_are_incomplete_without_an_exception"]
+    },
+    {
+      "id": "P1-F2",
+      "severity": "CRITICAL",
+      "where": "run_pilot.py tau_checkpoint, regression_check, analyse_start, finish",
+      "audit_finding": "tau_checkpoint sets tau_max = math.inf when post_rows < 2 at TAU_LATEST_CPU_S = 1200, which crashes dump_strict(allow_nan=False) unhandled (ValueError: Out of range float values).",
+      "frozen_rule": "design_gate checkpoint.tau_max: 'needs at least 1000 post-burn rows, otherwise defer, but never beyond 1200 CPU s'. design_gate checkpoint.stop: 'BLOCKED-MIXING if tau_max > tau_star: stop this start and write the record'. An undefined tau_max is not that comparison, so the frozen text maps it to no verdict (I2).",
+      "fix": "tau_max is null and the status is TAU-UNDEFINED when tau is undefined: too few post-burn rows, or a non-finite value in phase_real, phase_imag, S_B or R. The chain stops with that status, and the verdict reads it as INCOMPLETE. The audit suggested BLOCKED-MIXING (I2).",
+      "tests": ["test_tau_checkpoint_with_no_post_rows_is_undefined_and_serialises", "test_tau_checkpoint_with_a_non_finite_series_is_undefined_not_passed", "test_regression_with_a_non_finite_tau_fails", "test_non_finite_results_are_nulled_and_the_run_is_incomplete"]
+    },
+    {
+      "id": "P3-F1",
+      "severity": "CRITICAL",
+      "where": "sidecar.py aggregate(); run_pilot.py d4c_export",
+      "audit_finding": "abs(denominator) < 1e-300 misses IEEE-754 cancelling unit phases (cube roots of unity, |D| = 4.003e-16), which emits status 'OK' with a catastrophic |C| = 3.120e+30.",
+      "frozen_rule": "amendment_2 sidecar_d4c.export: 'A zero denominator is reported as HOLD-ZERO-DENOMINATOR and no C is formed.' The frozen text gives no numerical threshold (I3).",
+      "fix": "C is formed only when |D| > 1e-12, the stability threshold of Track 24I stats.py (the audit's fix). Otherwise C is null and the block is HOLD-ZERO-DENOMINATOR.",
+      "tests": ["test_cube_roots_of_unity_cancel_to_roundoff_and_hold_the_block", "test_d4c_blocks_are_additive_and_hold_on_a_zero_denominator"]
+    },
+    {
+      "id": "P1-F3",
+      "severity": "MAJOR",
+      "where": "run_pilot.py analyse_start",
+      "audit_finding": "analyse_start truncates the nominal B-block input to 2B: 8 blocks, mean 0.500000, against the true 9-block mean 0.538889. This disagrees with 24I stats.py, amendment_2.json and d4c_export, which use 9 blocks.",
+      "frozen_rule": "amendment_2 estimators.block_size: 'B = max(50, ceil(20 tau_max)), contiguous blocks, tail dropped (24I stats.blocks)'. amendment_2 estimators.phase_estimate: 'delete-one blocked jackknife errors at B (nominal) and 2B (double)'.",
+      "fix": "The nominal estimate runs over the whole post-burn sample and drops only the tail that does not fill a block. The double estimate runs at 2B.",
+      "tests": ["test_nominal_blocks_use_the_whole_post_burn_sample"]
+    },
+    {
+      "id": "P1-F4",
+      "severity": "MAJOR",
+      "where": "run_pilot.py analyse_start",
+      "audit_finding": "analyse_start drops snr_double = None: snr_min = 66.1438 when the double SNR is None, instead of failing closed to snr_min = None (INCOMPLETE).",
+      "frozen_rule": "amendment_2 estimators.snr: 'the verdict uses the minimum, as 24I snr_min'. amendment_2 verdict_precedence: '... or an undefined SNR: INCOMPLETE'.",
+      "fix": "snr_min is the minimum of the nominal and double SNRs when both are defined, and null otherwise.",
+      "tests": ["test_snr_min_fails_closed_when_the_double_snr_is_undefined"]
+    },
+    {
+      "id": "P2-F1",
+      "severity": "MAJOR",
+      "where": "run_pilot.py run_chain (PILOT-PROGRESS line)",
+      "audit_finding": "PILOT-PROGRESS calls env.ledger.add(240.0) and then logs env.ledger.used + chunk_cpu = 480.0, a +240.0 s double count on every chunk.",
+      "frozen_rule": "amendment_2 ledger: 'Process CPU seconds of pre-flight, regression and both starts, cap 7200.'",
+      "fix": "The progress line logs round(env.ledger.used, 2) after the chunk has been added once.",
+      "tests": ["test_ledger_cap_inside_a_chunk_is_budget_stop_and_is_not_double_counted"]
+    },
+    {
+      "id": "P2-F2",
+      "severity": "MAJOR",
+      "where": "run_pilot.py Guard.record_peak",
+      "audit_finding": "Guard.record_peak sets self.estimate = 1.5 * self.max_peak non-monotonically. That shrinks the 1.50 GB pre-start floor to 180 MB after a 120 MB regression_n4 chunk, and admits a 1.0 GB host before N = 5 starts.",
+      "frozen_rule": "amendment_1 memory_guard.estimated_peak_rss_bytes: '1.5e9 at the start; after the first chunk, replaced by 1.5 x the largest measured peak'. The literal rule can lower the estimate (I1).",
+      "fix": "estimate = max(current estimate, 1.5 x the largest measured peak), so the 1.5e9 start value is a floor (the audit's fix, I1).",
+      "tests": ["test_memory_estimate_keeps_the_start_floor_and_never_shrinks"]
+    },
+    {
+      "id": "P2-F3",
+      "severity": "MAJOR",
+      "where": "run_pilot.py run_chain",
+      "audit_finding": "When the ledger is exhausted mid-chunk with at least one sweep, the inner loop exits with status COMPLETE, or with LOAD-BACKOFF through load_ok(), before ledger.remaining() <= 0 is checked.",
+      "frozen_rule": "amendment_2 ledger: 'The run stops with BUDGET-STOP, which is INCOMPLETE, when the cap is reached inside a chunk.'",
+      "fix": "The inner loop records hit_ledger_cap. After the partial chunk is written and its progress line is logged, the start stops with BUDGET-STOP. A BLOCKED-MIXING or TAU-UNDEFINED checkpoint on the same chunk is evaluated first and keeps its status, as the verdict precedence requires.",
+      "tests": ["test_ledger_cap_inside_a_chunk_is_budget_stop_and_is_not_double_counted"]
+    },
+    {
+      "id": "P3-F2",
+      "severity": "MAJOR",
+      "where": "sidecar.py aggregate()",
+      "audit_finding": "A direct call sidecar.aggregate(rows) raises an unhandled ZeroDivisionError when D == 0.",
+      "frozen_rule": "amendment_2 sidecar_d4c.export: per block, D and, for each momentum, U_plus, U_minus, M and C. A zero denominator is HOLD-ZERO-DENOMINATOR and no C is formed.",
+      "fix": "aggregate always returns D, U_plus, U_minus and M, which are additive. C is None when |D| <= 1e-12, and the result carries C_formed. An empty block has D = 0 and null C (I6).",
+      "tests": ["test_aggregate_with_zero_denominator_keeps_additive_sums_and_nulls_c", "test_aggregate_of_an_empty_block_is_zero_with_null_c"]
+    },
+    {
+      "id": "P3-F4",
+      "severity": "MAJOR",
+      "where": "run_pilot.py d4c_export (nickel #700 and #857)",
+      "audit_finding": "HOLD-ZERO-DENOMINATOR returns early without emitting the raw additive sums U_plus, U_minus and M. On nickel's #700 two-block fixture the exact pooled C = -3/8 silently becomes 0 when the exported blocks are pooled.",
+      "fixture": "nickel #700: two size-2 blocks. Block 1 has phases (1, -1) and tensors (0, H) with H = diag(1/2, -1/2, 0), so D_1 = 0, U_plus = U_minus = -H and M = -1/2. Block 2 has phases (1, 1) and zero tensors. The pooled C is -3/8 with block 1 kept and 0 without it.",
+      "frozen_rule": "amendment_2 sidecar_d4c.export: 'per start and block: first and last sample index, count, D, and for each momentum U_plus, U_minus, M and C as [Re, Im]. A zero denominator is reported as HOLD-ZERO-DENOMINATOR and no C is formed.'",
+      "fix": "Every block exports count, D and, for each momentum, U_plus, U_minus, M and C. C is null for a held block, so any reader can pool the additive sums.",
+      "tests": ["test_exported_sums_pool_exactly_when_a_block_is_on_hold", "test_d4c_export_holds_an_empty_block_instead_of_dividing"]
+    },
+    {
+      "id": "P2-F4",
+      "severity": "MINOR",
+      "where": "run_pilot.py run_chain metadata, main(), read_mem_available, Guard",
+      "audit_finding": "run_chain calls the global read_load1() (99.5) and bypasses env.guard.read_load() (1.25). main() omits load_ok() before pre-flight. /proc/meminfo raises FileNotFoundError on macOS.",
+      "frozen_rule": "amendment_2 host_guards.memory: MemAvailable 'before pre-flight, before each start and before each chunk'. amendment_2 host_guards.load: 'load1 at most 16 before each chunk'. amendment_1 and amendment_2 recorded_per_chunk include load1.",
+      "fix": "Chunk metadata reads load1 through env.guard. host_gate runs the memory check and then the load check before pre-flight (I8). An unreadable MemAvailable or load gives MEMORY-UNREADABLE or LOAD-UNREADABLE, which is INCOMPLETE, with no back-off sleep. The audit's vm_stat fallback is not added (I5).",
+      "tests": ["test_host_gate_checks_load_as_well_as_memory", "test_unreadable_host_readings_stop_the_run_without_sleeping", "test_meminfo_parser_refuses_a_missing_file_as_a_runtime_error", "test_ledger_cap_inside_a_chunk_is_budget_stop_and_is_not_double_counted"]
+    },
+    {
+      "id": "P3-F3",
+      "severity": "MINOR",
+      "where": "sidecar.py normalized_matrices, sidecar_row",
+      "audit_finding": "Hard-codes /5.0 and /10.0 instead of N = basis.shape[1]. The p = 0 cancellation is exact (1.39e-17), but exp(i p X_3) is wrong at p > 0 for N = 4 by 0.0072. x = 0 raises FloatingPointError.",
+      "frozen_rule": "amendment_1 sidecar_D4c.R2: 'sum over mu = 0..9 of Tr(A_mu^2) / 5', and sidecar_D4c.operator: 'W_ab(p) = Tr(exp(i p X_3) {X_a, X_b}) / 10'. Both are at N = 5.",
+      "fix": "N is read from basis.shape[1]. R^2 = sum Tr(A^2) / N and W is divided by 2N. These equal the frozen /5 and /10 at N = 5 (I4). A zero configuration raises ValueError (I4).",
+      "tests": ["test_normalisation_follows_the_matrix_size_at_n3", "test_zero_configuration_is_refused_not_divided"]
+    }
+  ],
+  "found_while_patching": [
+    {
+      "id": "S-1",
+      "where": "pilot_stats.py geyer_tau",
+      "found": "A non-finite series was not rejected, so NaN could enter the estimate and read as 0.5 (perfect mixing).",
+      "fix": "Any non-finite input returns NaN, so the checkpoint is TAU-UNDEFINED.",
+      "tests": ["test_geyer_of_a_non_finite_series_is_undefined_not_half"]
+    },
+    {
+      "id": "S-2",
+      "where": "run_pilot.py analyse_start, pilot_stats.py decide()",
+      "found": "A start with an undefined tau kept chain status COMPLETE. decide() then reported it as PILOT-BLOCKED-MIXING through the COMPLETE and not qualifies branch.",
+      "fix": "Such a start has status TAU-UNDEFINED, with the chain status kept as chain_status. That is INCOMPLETE.",
+      "tests": ["test_undefined_tau_in_a_start_is_tau_undefined_not_blocked_mixing"]
+    },
+    {
+      "id": "S-3",
+      "where": "run_pilot.py regression_check",
+      "found": "The regression tested only taus is None, so a non-finite tau reached the block-size rule.",
+      "fix": "The regression fails with the reason 'tau undefined: too few rows or a non-finite series'.",
+      "tests": ["test_regression_with_a_non_finite_tau_fails"]
+    },
+    {
+      "id": "S-4",
+      "where": "pilot_stats.py snr, ward_z",
+      "found": "snr() tested only None and an SE below the floor, so a non-finite phase_se returned NaN. ward_z() did not test finiteness.",
+      "fix": "snr and ward_z return None (undefined) for a non-finite input, which the verdict reads as INCOMPLETE.",
+      "tests": ["test_snr_and_ward_z_are_undefined_for_non_finite_inputs"]
+    },
+    {
+      "id": "S-5",
+      "where": "run_pilot.py finish",
+      "found": "finish() wrote results with the strict writer, so a NaN anywhere made it raise and results.json was lost.",
+      "fix": "Non-finite values are written as null, the verdict is INCOMPLETE, and the affected paths are listed in the reasons (I9).",
+      "tests": ["test_non_finite_results_are_nulled_and_the_run_is_incomplete", "test_finite_results_pass_through_and_complex_values_become_pairs"]
+    },
+    {
+      "id": "S-6",
+      "where": "run_pilot.py run_chain metadata, Guard.memory_ok",
+      "found": "Chunk metadata did not record MemAvailable, which amendment_1 and amendment_2 list in recorded_per_chunk.",
+      "fix": "Each chunk records mem_available_bytes: the reading that passed the memory gate before the chunk (Guard.last_available).",
+      "tests": ["test_ledger_cap_inside_a_chunk_is_budget_stop_and_is_not_double_counted"]
+    },
+    {
+      "id": "S-7",
+      "where": "run_pilot.py main(), the decide() call",
+      "found": "decide() was called with preflight_pass=True and regression_pass=True as literals. The early returns above the call made this unreachable at HEAD, but decide() could not enforce the frozen precedence on its own.",
+      "fix": "The call passes the measured values. decide() returns INCOMPLETE for any non-bool gate (I7).",
+      "tests": ["test_pre_flight_or_regression_failure_is_a_blocker", "test_main_wiring_stops_when_the_regression_fails", "test_main_wiring_with_stubbed_compute_writes_the_qualifying_verdict"]
+    }
+  ],
+  "interpretations_for_director_approval": [
+    {
+      "id": "I1",
+      "what": "Estimate floor: estimate = max(1.5e9, 1.5 x the largest measured peak). The literal amendment_1 rule can lower the estimate below its start value. The floor is the audit's own fix for P2-F2."
+    },
+    {
+      "id": "I2",
+      "what": "An undefined tau gives TAU-UNDEFINED, which the verdict reads as INCOMPLETE. The audit suggested BLOCKED-MIXING. An undefined tau is not evidence of slow mixing, and amendment_2 maps a diagnostic the gate does not map to a verdict to INCOMPLETE."
+    },
+    {
+      "id": "I3",
+      "what": "The zero-denominator threshold is |D| <= 1e-12, the stability threshold of Track 24I stats.py that the audit cites. The frozen text gives no number."
+    },
+    {
+      "id": "I4",
+      "what": "The sidecar normalisations are generalised from the literal N = 5 values: R^2 divides by N and W by 2N, which equal the frozen /5 and /10 at N = 5. Only N = 5 is run. The N = 3 test pins the generalisation, and a zero configuration raises ValueError."
+    },
+    {
+      "id": "I5",
+      "what": "Unreadable host readings stop the run as INCOMPLETE, with no back-off sleep. The audit's vm_stat fallback is conditional on local macOS execution, which is not authorised. The frozen host is the Linux Spark (spark-0808)."
+    },
+    {
+      "id": "I6",
+      "what": "An empty block (count 0) reports D = 0, zero additive sums and C null, with status HOLD-EMPTY-BLOCK. The frozen text covers a zero denominator only, and an empty block has D = 0 by definition."
+    },
+    {
+      "id": "I7",
+      "what": "Malformed decide() input gives INCOMPLETE: a non-bool gate, a non-string status, starts other than spread and near_commuting, or a None agreement. The frozen text states no malformed-input rule."
+    },
+    {
+      "id": "I8",
+      "what": "The load gate also runs before pre-flight. The frozen text fixes the memory check before pre-flight and the load check before each chunk. This only stops the run earlier."
+    },
+    {
+      "id": "I9",
+      "what": "Non-finite values anywhere in the results are recorded as null and make the run INCOMPLETE (S-5). This is not a frozen rule. It stops a numerical fault from erasing the record of the run."
+    }
+  ],
+  "unchanged": [
+    "Every frozen threshold, budget, seed, label, precedence and tolerance in design_gate.json (bedd0ae), amendment_1.json (4e9b647) and amendment_2.json",
+    "The sampler mechanics: Chain.sweep_once and the exact radial refresh with the homogeneity shortcut, which is checked against a direct kernel evaluation in test_pilot_driver.py",
+    "The N = 4 regression rule, its seed 51004 and the N = 5 pre-flight protocol (preflight_n5.py, not changed by this patch)"
+  ],
+  "verification": "Run from the pilot folder: pytest -p no:cacheprovider -W error with PYTHONDONTWRITEBYTECODE=1. Mutation check: the same new test files run against the audited sources (git archive 5fc88923) give 25 failed and 74 passed of 99. Some failures are missing-name failures on new API, so this count is an upper bound on how many tests detect behaviour. Each defect above lists the tests that cover it.",
+  "launch": "HOLD. This patch runs no SU(5) sweep, no Spark submission and no GPU job. The targeted re-audit of P1-F1..F4, P2-F1..F3 and P3-F1..F4 comes first, and a separate launch authorisation follows from the Director."
+}

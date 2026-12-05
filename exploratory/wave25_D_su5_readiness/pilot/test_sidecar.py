@@ -49,7 +49,7 @@ def dense_w(x, p):
     w = np.zeros((3, 3), dtype=complex)
     for a in range(3):
         for b in range(3):
-            w[a, b] = np.trace(unitary @ (big_x[a] @ big_x[b] + big_x[b] @ big_x[a])) / 10.0
+            w[a, b] = np.trace(unitary @ (big_x[a] @ big_x[b] + big_x[b] @ big_x[a])) / (2.0 * BASIS.shape[1])
     return w - np.eye(3) * (np.trace(w) / 3.0)
 
 
@@ -129,6 +129,62 @@ def test_mutation_missing_conjugation_breaks_the_control():
     m = np.sum(phase * np.einsum("iab,iba->i", q_wrong[:, 1], q_plus[:, 1]))
     c = m / d - np.trace(u_minus @ u_plus) / d**2
     assert abs(c - 0.25) > 1e-3
+
+
+def test_normalisation_follows_the_matrix_size_at_n3():
+    # P3-F3: R^2 divides by N and W by 2N, read from the basis (the frozen /5 and /10 are these at N = 5)
+    from kernel.model import generators as gen
+    basis3 = gen(3)
+    gram = np.einsum("aij,bji->ab", basis3, basis3)
+    assert np.max(np.abs(gram - np.eye(basis3.shape[0]))) < 1e-12
+    x = np.random.default_rng(8).normal(0, 0.45, (10, basis3.shape[0]))
+    big_x, radius = sc.normalized_matrices(x, basis3)
+    assert radius**2 == pytest.approx(np.sum(x * x) / 3.0, rel=1e-12)
+    _, q = sc.unpack(sc.sidecar_row(x, basis3, np.exp(0.2j))[None, :])
+    for k, p in enumerate(sc.GRID):
+        unitary = expm(1j * p * big_x[3])
+        w = np.zeros((3, 3), dtype=complex)
+        for a in range(3):
+            for b in range(3):
+                w[a, b] = np.trace(unitary @ (big_x[a] @ big_x[b] + big_x[b] @ big_x[a])) / 6.0
+        expected = w - np.eye(3) * (np.trace(w) / 3.0)
+        assert np.max(np.abs(q[0, k] - expected)) < 1e-10, p
+
+
+def test_zero_configuration_is_refused_not_divided():
+    with pytest.raises(ValueError):
+        sc.normalized_matrices(np.zeros((10, D)), BASIS)
+
+
+def test_aggregate_with_zero_denominator_keeps_additive_sums_and_nulls_c():
+    # P3-F2 (no ZeroDivisionError) and P3-F4 (additive sums kept, ratio null)
+    rows = np.vstack([sc.sidecar_row(random_x(11), BASIS, 1.0), sc.sidecar_row(random_x(12), BASIS, -1.0)])
+    out = sc.aggregate(rows)
+    assert out["D"] == 0
+    assert out["C_formed"] is False
+    for item in out["per_momentum"]:
+        assert item["C"] is None
+        assert np.all(np.isfinite(item["U_plus"])) and np.all(np.isfinite(item["U_minus"]))
+        assert np.isfinite(item["M"])
+
+
+def test_aggregate_of_an_empty_block_is_zero_with_null_c():
+    out = sc.aggregate(np.zeros((0, sc.ROW_LENGTH), complex))
+    assert out["D"] == 0
+    for item in out["per_momentum"]:
+        assert item["C"] is None
+        assert np.all(item["U_plus"] == 0) and np.all(item["U_minus"] == 0) and item["M"] == 0
+
+
+def test_cube_roots_of_unity_cancel_to_roundoff_and_hold_the_block():
+    # P3-F1 (#847 audit): cancelling unit phases leave |D| at roundoff (4.003e-16 in the audit). The old
+    # 1e-300 test formed C from it; the 1e-12 threshold holds the block with C null.
+    rows = np.zeros((3, sc.ROW_LENGTH), complex)
+    rows[:, 0] = np.exp(2j * np.pi * np.arange(3) / 3)
+    out = sc.aggregate(rows)
+    assert 1e-300 < abs(out["D"]) <= 1e-12
+    assert out["C_formed"] is False
+    assert all(item["C"] is None for item in out["per_momentum"])
 
 
 def test_no_banned_token_in_lane_files():

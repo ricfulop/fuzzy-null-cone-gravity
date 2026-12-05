@@ -103,13 +103,25 @@ def test_load_guard_backs_off_then_stops_and_recovers():
     assert later == [60.0]
 
 
-def test_memory_estimate_is_replaced_by_the_largest_measured_peak():
+def test_memory_estimate_keeps_the_start_floor_and_never_shrinks():
     guard = rp.Guard(read_mem=lambda: 1e12, read_load=lambda: 1.0, sleep=lambda seconds: None)
+    assert guard.estimate == 1.5e9
+    guard.record_peak(0.12e9)            # a small first chunk must not shrink the start floor (#847 P2-F2)
     assert guard.estimate == 1.5e9
     guard.record_peak(2.0e9)
     assert guard.estimate == pytest.approx(3.0e9)
     guard.record_peak(1.0e9)
     assert guard.estimate == pytest.approx(3.0e9)
+
+
+def test_unreadable_host_readings_stop_the_run_without_sleeping():
+    sleeps = []
+    guard = rp.Guard(read_mem=lambda: rp.read_mem_available(os.path.join(HERE, "no_such_meminfo")),
+                     read_load=lambda: 1.0, sleep=sleeps.append)
+    assert guard.memory_ok() == "MEMORY-UNREADABLE"
+    guard = rp.Guard(read_mem=lambda: 1e12, read_load=lambda: float("nan"), sleep=sleeps.append)
+    assert guard.load_ok() == "LOAD-UNREADABLE"
+    assert sleeps == []
 
 
 def test_peak_rss_converts_to_bytes_per_platform():
@@ -133,6 +145,12 @@ def test_meminfo_parser_refuses_a_file_without_memavailable():
         handle.write("MemTotal:       127000000 kB\n")
     with pytest.raises(RuntimeError):
         rp.read_mem_available(path)
+
+
+def test_meminfo_parser_refuses_a_missing_file_as_a_runtime_error():
+    # macOS has no /proc/meminfo: the guard must refuse, not crash with an unhandled FileNotFoundError (#847 P2-F4)
+    with pytest.raises(RuntimeError):
+        rp.read_mem_available(os.path.join(HERE, "no_such_meminfo"))
 
 
 def test_ledger_counts_and_refuses_overrun():
@@ -340,7 +358,9 @@ def test_d4c_blocks_are_additive_and_hold_on_a_zero_denominator():
     assert exported[0]["status"] == "OK"
     assert exported[1]["status"] == "HOLD-ZERO-DENOMINATOR"
     assert exported[1]["D"] == [0.0, 0.0]
-    assert "momenta" not in exported[1]
+    # Additive sums are kept on hold; only the ratio is null (#847 P3-F4, #857)
+    assert [m["C"] for m in exported[1]["momenta"]] == [None] * len(sc.GRID)
+    assert all({"U_plus", "U_minus", "M"} <= set(m) for m in exported[1]["momenta"])
     direct = sc.aggregate(np.array(side)[:4])
     assert exported[0]["D"] == pytest.approx([float(direct["D"].real), float(direct["D"].imag)], abs=1e-14)
     for k, item in enumerate(direct["per_momentum"]):
@@ -357,6 +377,219 @@ def test_d4c_export_holds_an_empty_block_instead_of_dividing():
     assert rp.d4c_export(filled, 50)[0]["status"] == "OK"
     empty = {"rows": rows, "side_ids": np.zeros(0, int), "side_rows": np.zeros((0, sc.ROW_LENGTH), complex)}
     assert rp.d4c_export(empty, 50)[0]["status"] == "HOLD-EMPTY-BLOCK"
+
+
+# ----------------------------------------------------------------- pre-launch defect regressions (#847, #689, #752, #857)
+
+def _pool_exported(blocks):
+    """Pool the exported additive sums of every block, as a reader of the export would."""
+    def grid(entry):
+        return np.array([[complex(*e) for e in row] for row in entry], dtype=complex)
+
+    d = sum(complex(*block["D"]) for block in blocks)
+    pooled = []
+    for k in range(len(sc.GRID)):
+        u_plus = sum(grid(block["momenta"][k]["U_plus"]) for block in blocks)
+        u_minus = sum(grid(block["momenta"][k]["U_minus"]) for block in blocks)
+        m = sum(complex(*block["momenta"][k]["M"]) for block in blocks)
+        pooled.append(m / d - np.trace(u_minus @ u_plus) / d**2)
+    return pooled
+
+
+def test_exported_sums_pool_exactly_when_a_block_is_on_hold():
+    # Dropping the held block would change the pooled ratio; keeping its sums does not (#700 fixture class).
+    model = Model(5)
+    rng = np.random.default_rng(14)
+    size = 50
+    rows = np.zeros((rp.BURN + 2 * size, len(rp.ROW_FIELDS)))
+    ids, side = [], []
+    for block in range(2):
+        for k in range(4):
+            sweep = rp.BURN + block * size + 1 + 5 * k
+            x = rng.normal(0, 0.45, (10, model.d))
+            if block == 0:
+                phase = np.exp(1j * rng.uniform(-0.3, 0.3))
+            else:
+                phase = 1.0 + 0j if k % 2 == 0 else -1.0 + 0j
+            ids.append(sweep)
+            side.append(sc.sidecar_row(x, model.basis, phase))
+    result = {"rows": rows, "side_ids": np.array(ids), "side_rows": np.array(side)}
+    exported = rp.d4c_export(result, size)
+    assert exported[1]["status"] == "HOLD-ZERO-DENOMINATOR"
+    pooled = _pool_exported(exported)
+    direct = sc.aggregate(np.array(side))
+    for k, item in enumerate(direct["per_momentum"]):
+        assert abs(pooled[k] - item["C"]) < 1e-10, k
+    assert any(abs(m["M"][0]) > 0 or abs(m["M"][1]) > 0 for m in exported[1]["momenta"])
+
+
+def test_tau_checkpoint_with_no_post_rows_is_undefined_and_serialises():
+    # P1-F2: tau_max was inf here and crashed the strict JSON writer
+    short = np.zeros((rp.BURN + 1, len(rp.ROW_FIELDS)))
+    record = rp.tau_checkpoint(short, cpu_used=1200.0, sweeps_done=1900)
+    assert record["status"] == "TAU-UNDEFINED"
+    assert record["tau_max"] is None
+    assert json.loads(rp.dump_strict(record))["tau_max"] is None
+
+
+def test_tau_checkpoint_with_a_non_finite_series_is_undefined_not_passed():
+    values = np.random.default_rng(3).standard_normal(1500)
+    values[700] = np.nan
+    record = rp.tau_checkpoint(_post_rows(values), cpu_used=960.0, sweeps_done=2100)
+    assert record["status"] == "TAU-UNDEFINED"
+    assert record["tau"]["phase_real"] is None
+    assert json.loads(rp.dump_strict(record))["tau_max"] is None
+
+
+def test_regression_with_a_non_finite_tau_fails():
+    result = _regression_result(0.0)
+    result["rows"][rp.BURN + 5, 0] = float("nan")
+    assert rp.regression_check(result)["pass"] is False
+
+
+def _start_result(post_phase, status="COMPLETE"):
+    rng = np.random.default_rng(15)
+    n_post = len(post_phase)
+    rows = np.zeros((rp.BURN + n_post, len(rp.ROW_FIELDS)))
+    rows[rp.BURN:, 0] = np.real(post_phase)
+    rows[rp.BURN:, 1] = np.imag(post_phase)
+    rows[:, 2] = 1.0
+    rows[:, 6] = 432.0 + 0.5 * rng.standard_normal(len(rows))
+    rows[:, 8] = 3.0 + 0.1 * rng.standard_normal(len(rows))
+    return {"name": "t", "n": 5, "status": status, "rows": rows,
+            "side_rows": np.zeros((0, sc.ROW_LENGTH), complex), "side_ids": np.zeros(0, int),
+            "cpu_s": 2400.0, "sweeps": rp.BURN + n_post, "h_final": 0.05, "checkpoint": None, "chunks": 1}
+
+
+def test_nominal_blocks_use_the_whole_post_burn_sample():
+    # P1-F3: the nominal estimate was truncated to 2B blocks (8 of 9 here)
+    phase = 0.5 + 0.1 * np.random.default_rng(16).standard_normal(450) + 0.0j
+    analysis = rp.analyse_start(_start_result(phase))
+    assert analysis["B"] == 50
+    assert analysis["nominal"]["count"] == 9 and analysis["nominal"]["used"] == 450
+    assert analysis["double"]["count"] == 4 and analysis["double"]["used"] == 400
+
+
+def test_snr_min_fails_closed_when_the_double_snr_is_undefined():
+    # P1-F4: an undefined double SNR was dropped and the minimum taken over the other one
+    phase = 0.5 + 0.1 * np.random.default_rng(17).standard_normal(300) + 0.0j
+    analysis = rp.analyse_start(_start_result(phase))
+    assert analysis["nominal"]["count"] == 6
+    assert analysis["double"] is None
+    assert analysis["snr_min"] is None
+    assert analysis["qualifies"] is False
+
+
+def test_undefined_tau_in_a_start_is_tau_undefined_not_blocked_mixing():
+    analysis = rp.analyse_start(_start_result(np.array([0.5 + 0.0j])))
+    assert analysis["status"] == "TAU-UNDEFINED"
+    assert analysis["snr_min"] is None
+    nan_phase = 0.5 + 0.1 * np.random.default_rng(18).standard_normal(900) + 0.0j
+    nan_phase[400] = np.nan
+    analysis = rp.analyse_start(_start_result(nan_phase))
+    assert analysis["status"] == "TAU-UNDEFINED"
+    assert analysis["snr_min"] is None
+
+
+def test_ledger_cap_inside_a_chunk_is_budget_stop_and_is_not_double_counted():
+    # P2-F3 (cap inside a chunk stops the start) and P2-F1 (progress must not count the chunk twice)
+    out = fresh_dir("cap_inside_chunk")
+    ticks = {"t": 0.0}
+
+    def clock():
+        ticks["t"] += 0.05
+        return ticks["t"]
+
+    lines = []
+    env = rp.Env(out, clock=clock, sleep=lambda seconds: None, read_mem=lambda: 1e12,
+                 read_load=lambda: 3.25, peak=lambda: 1e8, emit=lines.append)
+    env.ledger = rp.Ledger(1.0)
+    spec = {"name": "cap", "n": 2, "seed": 31, "init": "spread", "h0": 0.08, "sidecar": False,
+            "cpu_budget": 2.0, "sweep_limit": None, "tau_check": False}
+    result = rp.run_chain(spec, env)
+    assert result["status"] == "BUDGET-STOP"
+    assert result["chunks"] == 1
+    progress = [json.loads(line[len("PILOT-PROGRESS "):]) for line in lines if line.startswith("PILOT-PROGRESS ")]
+    assert progress[-1]["ledger_cpu_s"] == round(env.ledger.used, 2)
+    with np.load(os.path.join(out, env.manifest["chunks"][0]["file"]), allow_pickle=False) as data:
+        meta = json.loads(data["metadata"].item())
+    assert meta["mem_available_bytes"] == 1e12        # S-6: MemAvailable from the gate before this chunk (amendments 1 and 2)
+    assert meta["load1"] == 3.25                      # the guard's reading, not a second global read (#847 P2-F4)
+
+
+def test_host_gate_checks_load_as_well_as_memory():
+    load_env = rp.Env(fresh_dir("gate_load"), clock=lambda: 0.0, sleep=lambda seconds: None,
+                      read_mem=lambda: 1e12, read_load=lambda: 20.0, peak=lambda: 1e8, emit=lambda text: None)
+    assert rp.host_gate(load_env) == "LOAD-BACKOFF"
+    mem_env = rp.Env(fresh_dir("gate_mem"), clock=lambda: 0.0, sleep=lambda seconds: None,
+                     read_mem=lambda: 1.0e9, read_load=lambda: 1.0, peak=lambda: 1e8, emit=lambda text: None)
+    assert rp.host_gate(mem_env) == "MEMORY-BACKOFF"
+    ok_env = rp.Env(fresh_dir("gate_ok"), clock=lambda: 0.0, sleep=lambda seconds: None,
+                    read_mem=lambda: 1e12, read_load=lambda: 1.0, peak=lambda: 1e8, emit=lambda text: None)
+    assert rp.host_gate(ok_env) == "ok"
+
+
+def _wired_main(monkeypatch, out, spread_status="COMPLETE", regression_shift=0.0):
+    """main() end to end with only the two compute calls stubbed: the N = 5 pre-flight and the chains."""
+    env = rp.Env(out, clock=lambda: 0.0, sleep=lambda seconds: None, read_mem=lambda: 1e12,
+                 read_load=lambda: 1.0, peak=lambda: 1e8, emit=lambda text: None)
+    monkeypatch.setattr(rp, "preflight_stage", lambda env: (True, {
+        "verdict": "PREFLIGHT-PASS", "N5": {}, "seed": 0, "tolerance": 0.0, "phase_jump_limit": 0.0,
+        "cpu_seconds": 0.0}))
+
+    def fake_chain(spec, env):
+        if spec["name"] == "regression_n4":
+            return _regression_result(regression_shift)
+        result = _start_result(0.5 + 0.1 * np.random.default_rng(21 if spec["name"] == "spread" else 22)
+                               .standard_normal(2000) + 0.0j)
+        result["name"] = spec["name"]
+        if spec["name"] == "spread":
+            result["status"] = spread_status
+        return result
+
+    monkeypatch.setattr(rp, "run_chain", fake_chain)
+    return rp.main(env)
+
+
+def test_main_wiring_with_stubbed_compute_writes_the_qualifying_verdict(monkeypatch):
+    out = fresh_dir("main_wiring_pass")
+    final = _wired_main(monkeypatch, out)
+    assert final["preflight"]["passed"] is True
+    assert final["regression"]["pass"] is True
+    assert final["verdict"] == "PILOT-QUALIFIES", final["reasons"]
+    with open(os.path.join(out, "results.json"), "r", encoding="utf-8") as handle:
+        assert json.load(handle)["verdict"] == "PILOT-QUALIFIES"
+
+
+def test_main_wiring_stops_when_the_regression_fails(monkeypatch):
+    out = fresh_dir("main_wiring_regression")
+    final = _wired_main(monkeypatch, out, regression_shift=0.5)
+    assert final["verdict"] == "INCOMPLETE"
+    assert final["starts"] is None
+
+
+def test_main_wiring_reports_a_blocked_start_as_blocked_mixing(monkeypatch):
+    out = fresh_dir("main_wiring_blocked")
+    final = _wired_main(monkeypatch, out, spread_status="BLOCKED-MIXING")
+    assert final["verdict"] == "PILOT-BLOCKED-MIXING"
+
+
+def test_non_finite_results_are_nulled_and_the_run_is_incomplete():
+    out = fresh_dir("finish_nonfinite")
+    final = rp.finish(quiet_env(out), {"verdict": "PILOT-QUALIFIES", "reasons": ["x"],
+                                       "value": float("nan"), "nested": {"z": complex(1.0, float("inf"))}})
+    assert final["verdict"] == "INCOMPLETE"
+    assert final["value"] is None
+    assert final["nested"]["z"] is None
+    with open(os.path.join(out, "results.json"), "r", encoding="utf-8") as handle:
+        assert json.load(handle)["verdict"] == "INCOMPLETE"
+
+
+def test_finite_results_pass_through_and_complex_values_become_pairs():
+    out = fresh_dir("finish_clean")
+    final = rp.finish(quiet_env(out), {"verdict": "PILOT-QUALIFIES", "reasons": ["ok"], "z": complex(1.0, 2.0)})
+    assert final["verdict"] == "PILOT-QUALIFIES"
+    assert final["z"] == [1.0, 2.0]
 
 
 # ----------------------------------------------------------------- frozen constants and portability

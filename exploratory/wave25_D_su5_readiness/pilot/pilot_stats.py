@@ -31,6 +31,8 @@ def geyer_tau(series):
     Same arithmetic as Track 24I stats.tau: a constant series returns 0.5.
     """
     v = np.asarray(series, float)
+    if not np.all(np.isfinite(v)):
+        return math.nan        # undefined: a NaN must not reach the max below, where it would read as 0.5
     v = v - v.mean()
     if np.max(np.abs(v)) < 1e-12:
         return 0.5
@@ -119,14 +121,21 @@ def blocked(phase, ward, size):
 
 
 def snr(estimate):
-    """|complex phase mean| / SE with SE = sqrt(var_re + var_im) over blocks (24I definition)."""
-    if estimate is None or estimate["phase_se"] < SE_FLOOR:
+    """|complex phase mean| / SE with SE = sqrt(var_re + var_im) over blocks (24I definition).
+
+    Undefined (None) when the SE is below the floor or any input is not finite."""
+    if estimate is None or not math.isfinite(estimate["phase_se"]) or estimate["phase_se"] < SE_FLOOR:
         return None
-    return math.hypot(*estimate["phase"]) / estimate["phase_se"]
+    modulus = math.hypot(*estimate["phase"])
+    if not math.isfinite(modulus):
+        return None
+    return modulus / estimate["phase_se"]
 
 
 def ward_z(estimate, target=WARD_TARGET_N5):
     if estimate is None:
+        return None
+    if not (math.isfinite(estimate["ward"]) and math.isfinite(estimate["ward_se"])):
         return None
     gap = abs(estimate["ward"] - target)
     if estimate["ward_se"] < SE_FLOOR:
@@ -161,38 +170,72 @@ def traversals(values, thresholds):
     return crossings
 
 
+REQUIRED_STARTS = ("spread", "near_commuting")
+START_FLAGS = ("qualifies", "ward_pass", "numerical_pass", "mobility_pass")
+
+
+def finite_number(value):
+    """A finite real number that is not a bool. Anything else leaves an SNR undefined (#847 P1-F1)."""
+    if isinstance(value, bool) or not isinstance(value, (int, float, np.integer, np.floating)):
+        return False
+    return math.isfinite(float(value))
+
+
+def malformed_starts(starts):
+    """The reason the start records cannot be read as the frozen types, or None."""
+    if not isinstance(starts, dict) or set(starts) != set(REQUIRED_STARTS):
+        return "starts must name exactly " + " and ".join(REQUIRED_STARTS)
+    for name in REQUIRED_STARTS:
+        record = starts[name]
+        if not isinstance(record, dict) or not isinstance(record.get("status"), str):
+            return f"{name}: the record or its status is not usable"
+        for flag in START_FLAGS:
+            if type(record.get(flag)) is not bool:
+                return f"{name}: {flag} is not a strict bool"
+    return None
+
+
 def decide(*, preflight_pass, regression_pass, starts, agree_pass):
     """Frozen verdict rules with the precedence fixed in amendment 2.
 
-    starts maps a start name to: status, qualifies, snr_min, ward_pass, numerical_pass,
-    mobility_pass. Returns (verdict, reasons).
+    starts maps each of REQUIRED_STARTS to: status, qualifies, snr_min, ward_pass, numerical_pass,
+    mobility_pass. Malformed input is INCOMPLETE, never a verdict. Returns (verdict, reasons).
     """
+    for label, flag in (("preflight_pass", preflight_pass), ("regression_pass", regression_pass),
+                        ("agree_pass", agree_pass)):
+        if type(flag) is not bool:
+            return "INCOMPLETE", [f"{label} is not a strict bool, so no verdict is read from it"]
     if not preflight_pass:
         return "INCOMPLETE", ["N = 5 pre-flight FAIL is a blocker: fix the driver and re-freeze"]
     if not regression_pass:
         return "INCOMPLETE", ["N = 4 regression FAIL is a driver bug and blocks the SU(5) starts"]
-    for name, s in starts.items():
-        if s["status"] == "BLOCKED-MIXING" or (s["status"] == "COMPLETE" and not s["qualifies"]):
+    problem = malformed_starts(starts)
+    if problem is not None:
+        return "INCOMPLETE", ["start records are malformed: " + problem]
+    for name in REQUIRED_STARTS:
+        record = starts[name]
+        if record["status"] == "BLOCKED-MIXING" or (record["status"] == "COMPLETE" and not record["qualifies"]):
             return "PILOT-BLOCKED-MIXING", [f"{name}: fails the block rule at the checkpoint or the end"]
-    unfinished = [f"{name}: stopped with status {s['status']}" for name, s in starts.items()
-                  if s["status"] != "COMPLETE"]
+    unfinished = [f"{name}: stopped with status {starts[name]['status']}" for name in REQUIRED_STARTS
+                  if starts[name]["status"] != "COMPLETE"]
     if unfinished:
         return "INCOMPLETE", unfinished
     diagnostics = []
-    for name, s in starts.items():
-        if s["snr_min"] is None:
+    for name in REQUIRED_STARTS:
+        record = starts[name]
+        if not finite_number(record["snr_min"]):
             diagnostics.append(f"{name}: SNR undefined at the measured precision")
-        if not s["ward_pass"]:
+        if not record["ward_pass"]:
             diagnostics.append(f"{name}: Ward identity outside 3 SE of {WARD_TARGET_N5:g}")
-        if not s["numerical_pass"]:
+        if not record["numerical_pass"]:
             diagnostics.append(f"{name}: numerical gate failed")
-        if not s["mobility_pass"]:
+        if not record["mobility_pass"]:
             diagnostics.append(f"{name}: radial mobility gate failed")
     if diagnostics:
         return "INCOMPLETE", diagnostics
     if not agree_pass:
         return "PILOT-NO-GO", ["the two starts disagree after mobility PASS"]
-    weakest = min(s["snr_min"] for s in starts.values())
+    weakest = min(float(starts[name]["snr_min"]) for name in REQUIRED_STARTS)
     if weakest < SNR_NO_GO:
         return "PILOT-NO-GO", [f"a qualified start has SNR {weakest:.3f} < {SNR_NO_GO:g}"]
     if weakest < SNR_PASS:

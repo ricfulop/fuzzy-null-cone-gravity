@@ -238,6 +238,49 @@ def test_mutation_moving_the_pass_threshold_flips_the_verdict(monkeypatch):
     assert _decide(starts)[0] == "PILOT-QUALIFIES"
 
 
+# ----------------------------------------------------------------- pre-launch defect regressions (#847, #689, #752)
+
+def test_geyer_of_a_non_finite_series_is_undefined_not_half():
+    # A NaN must not pass through max(0.5, ...) and read as tau = 0.5
+    assert math.isnan(ps.geyer_tau(np.array([1.0, float("nan"), 2.0, 0.5])))
+
+
+def test_snr_and_ward_z_are_undefined_for_non_finite_inputs():
+    assert ps.snr({"phase": [1.0, 0.0], "phase_se": float("nan"), "ward": 432.0, "ward_se": 1.0}) is None
+    assert ps.snr({"phase": [float("nan"), 0.0], "phase_se": 0.1, "ward": 432.0, "ward_se": 1.0}) is None
+    assert ps.ward_z({"phase": [1.0, 0.0], "phase_se": 0.1, "ward": 432.0, "ward_se": float("nan")}) is None
+
+
+def test_nan_snr_is_undefined_and_never_qualifies():
+    verdict, _ = _decide({"spread": _start(snr_min=float("nan")), "near_commuting": _start()})
+    assert verdict == "INCOMPLETE"
+
+
+def test_boolean_snr_is_undefined():
+    verdict, _ = _decide({"spread": _start(snr_min=True), "near_commuting": _start()})
+    assert verdict == "INCOMPLETE"
+
+
+def test_string_or_non_bool_gates_are_refused():
+    for key in ("qualifies", "ward_pass", "numerical_pass", "mobility_pass"):
+        starts = {"spread": _start(**{key: "False"}), "near_commuting": _start()}
+        assert _decide(starts)[0] == "INCOMPLETE", key
+    assert _decide(preflight="True")[0] == "INCOMPLETE"
+    assert _decide(regression="False")[0] == "INCOMPLETE"
+    assert _decide(agree="False")[0] == "INCOMPLETE"
+
+
+def test_empty_or_partial_starts_are_incomplete_without_an_exception():
+    assert _decide({})[0] == "INCOMPLETE"
+    assert _decide({"spread": _start()})[0] == "INCOMPLETE"
+
+
+def test_undefined_tau_status_is_incomplete_even_beside_a_passing_start():
+    verdict, _ = _decide({"spread": _start(status="TAU-UNDEFINED", qualifies=False, snr_min=None),
+                          "near_commuting": _start()})
+    assert verdict == "INCOMPLETE"
+
+
 # ----------------------------------------------------------------- lane hygiene
 
 def test_no_banned_token_in_lane_files():

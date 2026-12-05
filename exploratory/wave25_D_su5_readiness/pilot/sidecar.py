@@ -13,20 +13,30 @@ TRANSVERSE = (0, 1, 2)
 MOMENTUM_AXIS = 3
 
 
-def normalized_matrices(x, basis):
-    """Ten Hermitian matrices X_mu = A_mu / R with R^2 = sum_mu Tr(A_mu^2) / 5.
+ZERO_DENOMINATOR = 1e-12   # |D| at or below this holds a block: the 24I stats.py stability threshold
 
-    x has shape (10, d) and basis has shape (d, N, N) and is orthonormal under Tr.
+
+def normalized_matrices(x, basis):
+    """Ten Hermitian matrices X_mu = A_mu / R with R^2 = sum_mu Tr(A_mu^2) / N.
+
+    x has shape (10, d) and basis has shape (d, N, N) and is orthonormal under Tr. N is read from the basis
+    (the pilot runs N = 5). A zero configuration has no radius and is refused, not divided by zero.
     """
+    n = basis.shape[1]
     matrices = np.einsum("ia,abc->ibc", x, basis)
-    r_squared = float(np.sum(x * x)) / 5.0
+    r_squared = float(np.sum(x * x)) / float(n)
+    if not r_squared > 0.0:
+        raise ValueError("zero radius: the normalized matrices X_mu = A_mu / R are undefined")
     radius = float(np.sqrt(r_squared))
     return matrices / radius, radius
 
 
 def sidecar_row(x, basis, phase):
-    """The 37 complex values kept for one sample: the anchored phase, then Q_ab(p) for a <= b at each p."""
+    """The 37 complex values kept for one sample: the anchored phase, then Q_ab(p) for a <= b at each p.
+
+    W_ab(p) = Tr(exp(i p X_3) {X_a, X_b}) / (2 N): the frozen /10 at N = 5 (amendment 1)."""
     big_x, _ = normalized_matrices(x, basis)
+    n = basis.shape[1]
     eigenvalues, vectors = np.linalg.eigh(big_x[MOMENTUM_AXIS])
     values = [complex(phase)]
     for p in GRID:
@@ -35,7 +45,7 @@ def sidecar_row(x, basis, phase):
         for a in TRANSVERSE:
             for b in TRANSVERSE:
                 anticommutator = big_x[a] @ big_x[b] + big_x[b] @ big_x[a]
-                w[a, b] = np.trace(unitary @ anticommutator) / 10.0
+                w[a, b] = np.trace(unitary @ anticommutator) / (2.0 * float(n))
         q = w - np.eye(3) * (np.trace(w) / 3.0)
         values.extend(complex(q[a, b]) for a, b in PAIRS)
     return np.array(values, dtype=complex)
@@ -54,17 +64,21 @@ def unpack(rows):
     return phase, q
 
 
-def aggregate(rows):
-    """Block aggregation. Returns D, and per momentum U_plus, U_minus, M and C."""
+def aggregate(rows, zero=ZERO_DENOMINATOR):
+    """Block aggregation. D, and per momentum U_plus, U_minus and M, are additive and always returned.
+
+    C = M/D - tr(U_minus U_plus)/D^2 is formed only when |D| > zero. Otherwise C is None and the block is held.
+    """
     phase, q_plus = unpack(rows)
     q_minus = np.conj(np.transpose(q_plus, (0, 1, 3, 2)))          # Q(-p) = Q(p)^dagger per sample
     d = complex(np.sum(phase))
-    out = {"D": d, "per_momentum": []}
+    formed = bool(abs(d) > zero)
+    out = {"D": d, "C_formed": formed, "per_momentum": []}
     for k, p in enumerate(GRID):
         u_plus = np.einsum("i,iab->ab", phase, q_plus[:, k])
         u_minus = np.einsum("i,iab->ab", phase, q_minus[:, k])
         m = complex(np.sum(phase * np.einsum("iab,iba->i", q_minus[:, k], q_plus[:, k])))
-        c = m / d - complex(np.trace(u_minus @ u_plus)) / d**2
+        c = (m / d - complex(np.trace(u_minus @ u_plus)) / d**2) if formed else None
         out["per_momentum"].append({"p": p, "U_plus": u_plus, "U_minus": u_minus, "M": m, "C": c})
     return out
 

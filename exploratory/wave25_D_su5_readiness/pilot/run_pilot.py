@@ -120,7 +120,12 @@ def peak_rss_bytes(platform_name=sys.platform):
 
 
 def read_mem_available(path="/proc/meminfo"):
-    with open(path, "r", encoding="utf-8") as handle:
+    """MemAvailable in bytes. A host without this file (macOS, for example) cannot run the memory guard."""
+    try:
+        handle = open(path, "r", encoding="utf-8")
+    except OSError as error:
+        raise RuntimeError(f"MemAvailable cannot be read from {path}: {error.strerror}") from error
+    with handle:
         for line in handle:
             if line.startswith("MemAvailable:"):
                 return float(line.split()[1]) * 1024.0
@@ -155,13 +160,22 @@ class Guard:
         self.estimate = MEM_ESTIMATE_INITIAL
         self.max_peak = 0.0
         self.min_available = None
+        self.last_available = None     # the MemAvailable reading that passed the gate before the current chunk (S-6)
         self.max_load = None
         self.events = []
 
     def memory_ok(self):
         for attempt in range(BACKOFF_RETRIES + 1):
-            available = float(self.read_mem())
+            try:
+                available = float(self.read_mem())
+            except (OSError, RuntimeError, ValueError, IndexError) as error:
+                self.events.append({"event": "memory-unreadable", "detail": str(error), "attempt": attempt})
+                return "MEMORY-UNREADABLE"
+            if not math.isfinite(available):
+                self.events.append({"event": "memory-unreadable", "detail": "non-finite reading", "attempt": attempt})
+                return "MEMORY-UNREADABLE"
             self.min_available = available if self.min_available is None else min(self.min_available, available)
+            self.last_available = available
             if available >= MEM_FACTOR * self.estimate:
                 return "ok"
             self.events.append({"event": "memory-below-2x-estimate", "available": available,
@@ -173,7 +187,14 @@ class Guard:
 
     def load_ok(self):
         for attempt in range(BACKOFF_RETRIES + 1):
-            load = float(self.read_load())
+            try:
+                load = float(self.read_load())
+            except (OSError, ValueError) as error:
+                self.events.append({"event": "load-unreadable", "detail": str(error), "attempt": attempt})
+                return "LOAD-UNREADABLE"
+            if not math.isfinite(load):
+                self.events.append({"event": "load-unreadable", "detail": "non-finite reading", "attempt": attempt})
+                return "LOAD-UNREADABLE"
             self.max_load = load if self.max_load is None else max(self.max_load, load)
             if load <= LOAD_LIMIT:
                 return "ok"
@@ -185,7 +206,8 @@ class Guard:
 
     def record_peak(self, peak_bytes):
         self.max_peak = max(self.max_peak, float(peak_bytes))
-        self.estimate = MEM_REFRESH_FACTOR * self.max_peak
+        # Never below the 1.5e9 start value: a small first chunk must not lower the admission floor (#847 P2-F2).
+        self.estimate = max(self.estimate, MEM_REFRESH_FACTOR * self.max_peak)
 
 
 class Ledger:
@@ -324,17 +346,35 @@ def post_rows_tau(rows):
     return ps.tau_table(ps.post_columns(post)), post
 
 
+def taus_defined(taus):
+    """True when every tau is a finite number. None (too few post-burn rows) is not defined either."""
+    return taus is not None and all(math.isfinite(value) for value in taus.values())
+
+
+def tau_record(taus):
+    """The tau table for JSON: a non-finite entry is recorded as null, never as NaN."""
+    if not taus:
+        return {}
+    return {name: (float(value) if math.isfinite(value) else None) for name, value in taus.items()}
+
+
 def tau_checkpoint(rows, cpu_used, sweeps_done):
+    """Checkpoint at the frozen stop point. An undefined tau is TAU-UNDEFINED, never a mixing verdict:
+    it is not evidence of slow mixing, so the verdict reads it as a blocker (#847 P1-F2)."""
     taus, post = post_rows_tau(rows)
     c_meas = cpu_used / sweeps_done
     n_proj = ps.projected_post_rows(PER_START_CPU_S, c_meas)
     star = ps.tau_star(n_proj)
-    tau_max = max(taus.values()) if taus else math.inf
+    if taus_defined(taus):
+        tau_max = float(max(taus.values()))
+        status = "BLOCKED-MIXING" if tau_max > star else "PASS"
+    else:
+        tau_max = None
+        status = "TAU-UNDEFINED"
     return {"at_cpu_s": float(cpu_used), "sweeps": int(sweeps_done), "post_rows": int(len(post)),
             "low_rows": bool(len(post) < ps.TAU_LOW_ROWS), "c_meas_s_per_sweep": float(c_meas),
             "n_post_projection": int(n_proj), "tau_star": float(star),
-            "tau": taus or {}, "tau_max": float(tau_max),
-            "status": "BLOCKED-MIXING" if tau_max > star else "PASS"}
+            "tau": tau_record(taus), "tau_max": tau_max, "status": status}
 
 
 def run_chain(spec, env):
@@ -370,6 +410,7 @@ def run_chain(spec, env):
         stop = next_stop(cpu_used, budget)
         chunk_rows, chunk_side, chunk_ids = [], [], []
         chunk_cpu0 = env.clock()
+        hit_ledger_cap = False
         while True:
             used = env.clock() - cpu0
             if used >= stop:
@@ -379,6 +420,7 @@ def run_chain(spec, env):
             if limit is not None and chain.sweep >= limit:
                 break
             if env.ledger.used + (env.clock() - chunk_cpu0) >= env.ledger.cap:
+                hit_ledger_cap = True
                 break
             row, side = chain.sweep_once()
             chunk_rows.append(row)
@@ -399,7 +441,8 @@ def run_chain(spec, env):
         meta = {"start": spec["name"], "chunk": index, "sweeps_to": chain.sweep,
                 "cpu_chunk_s": chunk_cpu, "cpu_total_s": cpu_now, "h": chain.h,
                 "accepted_warm": chain.accepted_warm, "rng_state": chain.rng.bit_generator.state,
-                "load1": read_load1(), "ru_maxrss_bytes": env.guard.max_peak,
+                "mem_available_bytes": env.guard.last_available, "load1": env.guard.read_load(),
+                "ru_maxrss_bytes": env.guard.max_peak,
                 "estimate_bytes": env.guard.estimate, "threads": 4, "fields": list(ROW_FIELDS),
                 "spec": {key: spec[key] for key in ("n", "seed", "init", "h0", "sidecar", "cpu_budget", "sweep_limit")}}
         env.write_chunk(spec["name"], index, rows_arr, side_arr, ids_arr, chain.x, meta)
@@ -411,18 +454,23 @@ def run_chain(spec, env):
         failures = int(np.sum(rows_arr[:, 3]))
         env.progress({"stage": spec["name"], "sweeps": chain.sweep, "cpu_s": round(cpu_now, 2),
                       "budget_cpu_s": budget, "chunk_accept": round(accepted, 4), "chunk_failures": failures,
-                      "h": round(chain.h, 6), "ledger_cpu_s": round(env.ledger.used + chunk_cpu, 2)})
+                      "h": round(chain.h, 6), "ledger_cpu_s": round(env.ledger.used, 2)})
         if spec["tau_check"] and checkpoint is None and cpu_now >= CHECKPOINT_CPU_S:
             all_rows = np.vstack(rows)
             post_count = len(all_rows) - BURN
             if post_count >= ps.TAU_LOW_ROWS or cpu_now >= TAU_LATEST_CPU_S:
                 checkpoint = tau_checkpoint(all_rows, cpu_now, chain.sweep)
+                tau_max = checkpoint["tau_max"]
                 env.progress({"stage": spec["name"], "checkpoint_cpu_s": round(cpu_now, 2),
-                              "tau_max": round(checkpoint["tau_max"], 4),
+                              "tau_max": None if tau_max is None else round(tau_max, 4),
                               "tau_star": round(checkpoint["tau_star"], 4), "status": checkpoint["status"]})
-                if checkpoint["status"] == "BLOCKED-MIXING":
-                    status = "BLOCKED-MIXING"
+                if checkpoint["status"] in ("BLOCKED-MIXING", "TAU-UNDEFINED"):
+                    status = checkpoint["status"]
                     break
+        if hit_ledger_cap:
+            # The cap fell inside this chunk: the partial chunk is kept and the start stops as BUDGET-STOP.
+            status = "BUDGET-STOP"
+            break
     all_rows = np.vstack(rows) if rows else np.zeros((0, len(ROW_FIELDS)))
     all_side = np.vstack(side_rows) if side_rows else np.zeros((0, sc.ROW_LENGTH), complex)
     all_ids = np.concatenate(side_ids) if side_ids else np.zeros(0, int)
@@ -462,8 +510,8 @@ def preflight_stage(env):
 def regression_check(result):
     post = result["rows"][BURN:]
     taus, _ = post_rows_tau(result["rows"])
-    if taus is None:
-        return {"status": result["status"], "pass": False, "reason": "too few rows"}
+    if not taus_defined(taus):
+        return {"status": result["status"], "pass": False, "reason": "tau undefined: too few rows or a non-finite series"}
     size = ps.block_size(taus.values())
     used = len(post) // size * size
     estimate = ps.blocked(post[:used, 0] + 1j * post[:used, 1], post[:used, 6], size)
@@ -482,17 +530,20 @@ def regression_check(result):
 def analyse_start(result):
     rows = result["rows"]
     taus, post = post_rows_tau(rows)
-    if taus is None:
-        return {"status": result["status"], "qualifies": False, "snr_min": None,
+    if not taus_defined(taus):
+        return {"status": "TAU-UNDEFINED", "chain_status": result["status"], "qualifies": False, "snr_min": None,
                 "ward_pass": False, "numerical_pass": False, "mobility_pass": False,
-                "n_post": int(len(post)), "B": None, "nominal": None, "double": None}
+                "n_post": int(len(post)), "tau": tau_record(taus), "B": None, "nominal": None, "double": None}
     size = ps.block_size(taus.values())
-    used = len(post) // (2 * size) * (2 * size)
-    phase = post[:used, 0] + 1j * post[:used, 1]
-    ward = post[:used, 6]
+    phase = post[:, 0] + 1j * post[:, 1]
+    ward = post[:, 6]
+    # Contiguous blocks; a tail that does not fill a block is dropped inside ps.blocked (24I stats.blocks).
+    # Nominal uses all len(post) // B blocks and double all len(post) // 2B blocks (#847 P1-F3).
     nominal = ps.blocked(phase, ward, size)
     double = ps.blocked(phase, ward, 2 * size)
-    snrs = [value for value in (ps.snr(nominal), ps.snr(double)) if value is not None]
+    snr_nominal, snr_double = ps.snr(nominal), ps.snr(double)
+    # The verdict uses the minimum of both SNRs. An undefined SNR makes the minimum undefined (#847 P1-F4).
+    snr_min = min(snr_nominal, snr_double) if snr_nominal is not None and snr_double is not None else None
     z_nominal = ps.ward_z(nominal)
     failures = int(np.sum(rows[:, 3]))
     failure_rate = failures / len(rows) if len(rows) else 1.0
@@ -500,11 +551,11 @@ def analyse_start(result):
     return {
         "status": result["status"], "sweeps": int(result["sweeps"]), "cpu_s": float(result["cpu_s"]),
         "c_meas_s_per_sweep": float(result["cpu_s"] / max(1, result["sweeps"])),
-        "n_post": int(len(post)), "tau": taus, "tau_max": float(max(taus.values())), "B": int(size),
+        "n_post": int(len(post)), "tau": tau_record(taus), "tau_max": float(max(taus.values())), "B": int(size),
         "qualifies": bool(ps.qualifies(len(post), size)),
         "nominal": nominal, "double": double,
-        "snr_nominal": ps.snr(nominal), "snr_double": ps.snr(double),
-        "snr_min": float(min(snrs)) if snrs else None,
+        "snr_nominal": snr_nominal, "snr_double": snr_double,
+        "snr_min": None if snr_min is None else float(snr_min),
         "ward_z_nominal": z_nominal,
         "ward_pass": bool(z_nominal is not None and z_nominal <= ps.WARD_LIMIT_SE),
         "accept_post": accept_post, "failures": failures, "failure_rate": failure_rate,
@@ -529,30 +580,33 @@ def mobility(analyses):
 
 
 def d4c_export(result, size):
-    """Per-block sums for the D4c observable. Blocks are contiguous sweep ranges; HOLD when unresolved."""
+    """Per-block sums for the D4c observable. Blocks are contiguous sweep ranges (amendment 2, sidecar_d4c).
+
+    Every block reports its count, D and, per momentum, the additive sums U_plus, U_minus and M, so that
+    any reader can pool the blocks. C is formed only when |D| > 1e-12 (the 24I stability threshold). A block
+    with count 0 or |D| <= 1e-12 is held and reports C as null (#847 P3-F1, P3-F4; #700, #857).
+    """
     blocks = []
     for b in range((len(result["rows"]) - BURN) // size):
         lo = BURN + b * size + 1
         hi = BURN + (b + 1) * size
         mask = (result["side_ids"] >= lo) & (result["side_ids"] <= hi)
-        entry = {"block": b, "first_sample_index": lo, "last_sample_index": hi, "count": int(np.sum(mask))}
-        if entry["count"] == 0:
-            entry["status"] = "HOLD-EMPTY-BLOCK"
-            blocks.append(entry)
-            continue
-        block_rows = result["side_rows"][mask]
-        denominator = complex(np.sum(block_rows[:, 0]))
-        entry["D"] = pair(denominator)
-        if abs(denominator) < 1e-300:
-            entry["status"] = "HOLD-ZERO-DENOMINATOR"
-            blocks.append(entry)
-            continue
-        agg = sc.aggregate(block_rows)
-        entry["status"] = "OK"
-        entry["momenta"] = [{"p": float(m["p"]), "U_plus": matrix_pairs(m["U_plus"]),
-                             "U_minus": matrix_pairs(m["U_minus"]), "M": pair(m["M"]), "C": pair(m["C"])}
-                            for m in agg["per_momentum"]]
-        blocks.append(entry)
+        count = int(np.sum(mask))
+        agg = sc.aggregate(result["side_rows"][mask])
+        if count == 0:
+            status = "HOLD-EMPTY-BLOCK"
+        elif not agg["C_formed"]:
+            status = "HOLD-ZERO-DENOMINATOR"
+        else:
+            status = "OK"
+        blocks.append({
+            "block": b, "first_sample_index": lo, "last_sample_index": hi, "count": count, "status": status,
+            "D": pair(agg["D"]),
+            "momenta": [{"p": float(m["p"]), "U_plus": matrix_pairs(m["U_plus"]),
+                         "U_minus": matrix_pairs(m["U_minus"]), "M": pair(m["M"]),
+                         "C": None if m["C"] is None else pair(m["C"])}
+                        for m in agg["per_momentum"]],
+        })
     return blocks
 
 
@@ -574,12 +628,51 @@ def code_hashes():
     return out
 
 
+def null_nonfinite(value, path="results"):
+    """A copy of value with every NaN or infinity replaced by null. Returns (copy, paths replaced)."""
+    if isinstance(value, dict):
+        out, found = {}, []
+        for key, item in value.items():
+            out[key], sub = null_nonfinite(item, f"{path}.{key}")
+            found.extend(sub)
+        return out, found
+    if isinstance(value, (list, tuple)):
+        out, found = [], []
+        for index, item in enumerate(value):
+            clean, sub = null_nonfinite(item, f"{path}[{index}]")
+            out.append(clean)
+            found.extend(sub)
+        return out, found
+    if isinstance(value, np.ndarray):
+        return null_nonfinite(value.tolist(), path)
+    if isinstance(value, (complex, np.complexfloating)):
+        parts = [float(value.real), float(value.imag)]
+        return (parts, []) if all(math.isfinite(part) for part in parts) else (None, [path])
+    if isinstance(value, (float, np.floating)):
+        return (float(value), []) if math.isfinite(float(value)) else (None, [path])
+    return value, []
+
+
 def finish(env, results):
-    text = dump_strict(results, indent=2) + "\n"
-    write_atomic(os.path.join(env.out_dir, "results.json"), text)
-    env.emit("PILOT-RESULT " + dump_strict({"verdict": results["verdict"], "reasons": results["reasons"]}))
-    env.emit("PILOT-RESULT-JSON " + dump_strict(results))
-    return results
+    """Write results.json. A non-finite number anywhere is recorded as null and the run is INCOMPLETE,
+    so that a stray NaN can never cost the record of the run (#847 P1-F2 class)."""
+    clean, found = null_nonfinite(results)
+    if found:
+        clean["reasons"] = ["non-finite numbers recorded as null, so the run is not a verdict: "
+                            + ", ".join(found[:6])] + list(clean.get("reasons") or [])
+        clean["verdict"] = "INCOMPLETE"
+    write_atomic(os.path.join(env.out_dir, "results.json"), dump_strict(clean, indent=2) + "\n")
+    env.emit("PILOT-RESULT " + dump_strict({"verdict": clean["verdict"], "reasons": clean["reasons"]}))
+    env.emit("PILOT-RESULT-JSON " + dump_strict(clean))
+    return clean
+
+
+def host_gate(env):
+    """Memory, then load1, before the pre-flight and before each chunk (amendment 1 host guards, #847 P2-F4)."""
+    verdict = env.guard.memory_ok()
+    if verdict != "ok":
+        return verdict
+    return env.guard.load_ok()
 
 
 def main(env=None):
@@ -588,8 +681,9 @@ def main(env=None):
     results = {"lane": "wave25_D_su5_readiness/pilot", "gate": "pilot/design_gate.json (bedd0ae)",
                "amendments": ["pilot/amendment_1.json (4e9b647)", "pilot/amendment_2.json"],
                "host": host_record(), "code_sha256": code_hashes(), "guards": None}
-    if env.guard.memory_ok() != "ok":
-        results.update(verdict="INCOMPLETE", reasons=["MEMORY-BACKOFF before pre-flight"], preflight=None)
+    gate = host_gate(env)
+    if gate != "ok":
+        results.update(verdict="INCOMPLETE", reasons=[gate + " before pre-flight"], preflight=None)
         results["guards"] = guard_summary(env)
         return finish(env, results)
     preflight_pass, pre_record = preflight_stage(env)
@@ -625,7 +719,7 @@ def main(env=None):
     if analyses["spread"]["nominal"] and analyses["near_commuting"]["nominal"]:
         agree = ps.agreement(analyses["spread"]["nominal"], analyses["near_commuting"]["nominal"])
     verdict, reasons = ps.decide(
-        preflight_pass=True, regression_pass=True,
+        preflight_pass=preflight_pass, regression_pass=bool(regression_result["pass"]),
         starts={name: {"status": a["status"], "qualifies": a["qualifies"], "snr_min": a["snr_min"],
                        "ward_pass": a["ward_pass"], "numerical_pass": a["numerical_pass"],
                        "mobility_pass": a.get("mobility_pass", False)} for name, a in analyses.items()},
