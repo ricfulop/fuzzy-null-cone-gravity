@@ -18,3 +18,13 @@ The count generator simulates marginal accepted totals for independent
 proposals. Budget labels describe each synthetic trial's nominal proposal
 count. They do not measure CPU cost, Markov-chain effective sample size,
 or physical Pfaffian evaluations.
+
+## Local launch policy
+
+Director steer #668 supersedes the Mac load-average setting recorded in
+the frozen design. For the tracked launch, explicitly select `--backend local`
+and retain the two-thread cap. Admit the run when the priority queue
+permits it, fewer than two runs are active, and the Mac reports both at
+least 15% CPU idle (`top -l 1 -n 0`) and at least 25% memory free
+(`memory_pressure`). Do not submit to Spark while the pause is in effect.
+These pre-launch checks do not change the scientific gate or run command.
