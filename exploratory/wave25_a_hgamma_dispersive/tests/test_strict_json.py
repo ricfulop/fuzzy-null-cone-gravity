@@ -80,6 +80,29 @@ def test_loader_refuses(doc):
         strict_json.load(io.StringIO(doc))
 
 
+MID_SIG = 5 ** 1075  # 2**-1075 = MID_SIG * 10**-1075 exactly (@pumice #2387: move the significand by one)
+
+
+@pytest.mark.parametrize("sig,sign,expect_zero_refusal", [(MID_SIG - 1, "", True), (MID_SIG, "", True),
+                                                          (MID_SIG + 1, "", False), (MID_SIG - 1, "-", True),
+                                                          (MID_SIG, "-", True), (MID_SIG + 1, "-", False)])
+def test_midpoint_neighbours(sig, sign, expect_zero_refusal):
+    doc = f"[{sign}{sig}e-1075]"
+    if expect_zero_refusal:
+        with pytest.raises(ValueError, match="underflows"):
+            strict_json.loads(doc)
+    else:
+        assert strict_json.loads(doc) == [float(sign + "5e-324")]
+
+
+def test_helix_2359_below_midpoint_and_signed_zero():
+    with pytest.raises(ValueError, match="underflows"):
+        strict_json.loads("[2.4703282292062327e-324]")
+    assert strict_json.loads("[2.4703282292062328e-324]") == [5e-324]
+    z = strict_json.loads("[-0.0]")[0]
+    assert z == 0.0 and str(z) == "-0.0"
+
+
 @pytest.mark.parametrize("doc,val", [("[5e-324]", 5e-324), ("[-0.0e+9999999]", 0.0), ("[0.0]", 0.0), ("[0e5]", 0.0),
                                      ("[2.2250738585072014e-308]", 2.2250738585072014e-308), ("[1.7976931348623157e308]",
                                                                                              1.7976931348623157e308)])
