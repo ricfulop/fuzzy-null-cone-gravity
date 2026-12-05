@@ -1176,3 +1176,38 @@ R22; the M9, M10 and M11 annotations match the record.
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (210 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
 -B reproduce_v2.py.
+
+## Reproduce step, slice 2, thirty-third commit (E-cosmo D93)
+
+M12 is registered (gate v2.9, the M12 line, kind nonstrict). Its kill set is points and rows, as the record reads:
+
+- **M12** (kind "nonstrict") sets _NONSTRICT_KILL for its run only. The two kill comparisons of label become non-strict: a
+  sum equal to the kill sum is KILLED_OSC_95, and so is a lightest mass equal to the kill lightest. The strict branch is
+  the old expression.
+- **points** (2): B11 and B13, the box fixtures at the NO kill lightest mass 0.023 eV. On the gate they read
+  UNRESOLVED_CONTACT; under M12 they read KILLED_OSC_95.
+- **rows** (2): R08, a sum at the NO kill sum (UNRESOLVED_CONVENTION on the gate), and R19, a lightest mass at the kill
+  lightest (UNRESOLVED_CONTACT on the gate). Under M12 both read KILLED_OSC_95.
+
+The split matches the preflight of this mutant (#6887): the sum comparison trips R08, the lightest comparison trips R19,
+B11 and B13, and the two together give exactly points and rows. No other check fails under M12, so among the fixtures the
+checks read, these four items are the only labels that move. The only other kill comparison in the module is in
+v21_rules, the pinned v2.1 reference, which no check calls, so it is not changed.
+
+Results sha256 de43540561e62b7a7ff01dcea74b6ea644c30c01143d315b5ede5927b5b17b06 (was
+8217553d0f88aaea21fd65349bb724eef00be335b929c9284dc6977f888b8df3). All 24 mutants are as expected, the baseline is
+unchanged (only T34_gap_claim is FAIL), and the regenerated record differs from D92 only in the decision, the open list
+and the M12 entry.
+
+Tests. test_e_cosmo_v2.py collects 193 tests (188 before): one parametrized kill case (M12) and four new tests (the strict
+and non-strict readings of the two unit examples; M12 relabels exactly B11, B13, R08 and R19; it fails exactly those
+points and rows; it kills only by points and rows and leaves the gate and the switch unchanged). 193 v2 and 22 v1 tests
+pass under -W error with 0 skipped (215 in total).
+
+Still open in this slice: M15 to M29, M31, M32, M34 to M37, M40 and M41, the D53 partition replay, the handoff by
+reference (T31, pending), and the T1 check named by the gate for M5 and M6. For the gate owner: the M8 annotation omits
+R22; the M9 to M12 annotations match the record.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (215 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I
+-B reproduce_v2.py.

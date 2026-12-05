@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D92).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D93).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -906,6 +906,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M9", ["points", "rows"]),
     ("M10", ["T6"]),
     ("M11", ["T24", "T32", "points", "rows"]),
+    ("M12", ["points", "rows"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -1687,6 +1688,68 @@ def test_M11_kills_by_the_four_checks_it_names_and_leaves_the_gate_and_the_switc
     for name in ("constants", "rule_b", "T6", "T31", "T33", "T34", "T28", "T17", "T22", "T14"):
         assert fails[name] == [], name
     assert rp._MARGINAL_CREDIT.get() is False  # run_checks resets the switch on return
+
+
+# ---------------------------------------------------------------- M12, the kill comparisons made non-strict (D93)
+
+# The gate's M12 line names these two rows: R08 at a sum equal to the NO kill sum, and R19 at a lightest mass equal to the
+# NO kill lightest. The box fixtures B11 and B13 sit at that kill lightest too, so the lightest comparison reaches them.
+M12_ROWS = ["R08", "R19"]
+M12_POINTS = ["B11", "B13"]
+
+
+def test_M12_the_comparisons_are_strict_outside_a_run_and_non_strict_inside_one(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    at_kill_sum = F("0.105")                 # the NO kill sum, with no lightest mass
+    inside_box = F("0.103")                  # NO at the kill lightest 0.023: inside the box, below the kill sum
+    at_kill_lightest = F("0.023")            # the NO kill lightest mass
+    assert rp.label(at_kill_sum, "NO", None, th) == "UNRESOLVED_CONVENTION"
+    assert rp.label(inside_box, "NO", at_kill_lightest, th) == "UNRESOLVED_CONTACT"
+    token = rp._NONSTRICT_KILL.set(True)
+    try:
+        assert rp.label(at_kill_sum, "NO", None, th) == "KILLED_OSC_95"
+        assert rp.label(inside_box, "NO", at_kill_lightest, th) == "KILLED_OSC_95"
+        assert rp.label(F("0.09"), "NO", None, th) == "SURVIVES_OSC_LCDM"    # strictly inside both edges: unchanged
+    finally:
+        rp._NONSTRICT_KILL.reset(token)
+    assert rp.label(at_kill_sum, "NO", None, th) == "UNRESOLVED_CONVENTION"
+
+
+def test_M12_relabels_exactly_the_two_points_and_two_rows_the_gate_names(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    points = gate29["box_fixtures"] + gate29["rows"] + gate29["subregion_probes"]
+    plain = [rp.point_outcome(p, th)[0] for p in points]
+    token = rp._NONSTRICT_KILL.set(True)
+    try:
+        killed = [rp.point_outcome(p, th)[0] for p in points]
+    finally:
+        rp._NONSTRICT_KILL.reset(token)
+    changed = [p for p, a, b in zip(points, plain, killed) if a != b]
+    assert sorted(p["id"] for p in changed if p["id"].startswith("B")) == M12_POINTS
+    assert sorted(p["id"] for p in changed if p["id"].startswith("R")) == M12_ROWS
+    for p, a, b in zip(points, plain, killed):
+        if a != b:
+            assert a == p["expect"] and b == "KILLED_OSC_95", p["id"]
+
+
+def test_M12_fails_exactly_the_two_points_and_two_rows_the_gate_names(gates):
+    gate28, gate29 = gates
+    fails, _ = rp.run_checks(gate28, gate29, "M12")
+    assert _names(fails["points"]) == M12_POINTS
+    assert _names(fails["rows"]) == M12_ROWS
+
+
+def test_M12_kills_by_the_two_checks_it_names_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M12")
+    assert gate29 == before                  # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == ["points", "rows"]
+    for name in ("constants", "rule_b", "T6", "T31", "T32", "T33", "T34", "T28", "T17", "T24", "T22", "T14"):
+        assert fails[name] == [], name
+    assert rp._NONSTRICT_KILL.get() is False  # run_checks resets the switch on return
 
 
 # ---------------------------------------------------------------- M38, M39 and M42, the closure mutants (D79)
