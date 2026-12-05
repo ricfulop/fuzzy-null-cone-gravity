@@ -307,6 +307,7 @@ def run(rep: types.ModuleType, payload: dict[str, Any], fn: str = "b2") -> dict[
         "exported_target_ray": mark.get("target_ray"),
         "exported_primal_fan": mark.get("primal_fan_sha256"),
         "exported_S_type": mark.get("S_type"),
+        "mark_sources": [[m["polytope_id"], list(m["source_record_ids"])] for m in res["marks"]],
         "gate_5_open": mark.get("gate_5_open"),
     }
 
@@ -321,9 +322,14 @@ def met(case: dict[str, Any], outcome: dict[str, Any], baseline: dict[str, Any])
     if expect == "reject":
         return status == "rejected"
     if expect == "merge_once":
-        return status == "accepted" and all(
+        counts_ok = status == "accepted" and all(
             outcome[k] == baseline[k] for k in ("marks_evaluated", "trilayer_pfv_appearances", "trilayer_distinct_flux")
         )
+        if not counts_ok or "source_id" not in case:
+            return counts_ok
+        # After the merge, exactly one mark carries the duplicated row's source ID (calcite #2480).
+        carriers = [sids for _, sids in outcome["mark_sources"] if case["source_id"] in sids]
+        return len(carriers) == 1
     raise ValueError(expect)
 
 
@@ -451,11 +457,24 @@ def build_report() -> dict[str, Any]:
     cand_c = unique_row(b1b_raw["candidates"], TEMPLATE_B_ID)
 
     baseline = run(rep, {"results": [copy.deepcopy(template_a)]}, "b2")
+    full_b1b = run(rep, {"results": copy.deepcopy(b1b_rows)}, "b2")
+    duplicate_b = {"results": copy.deepcopy(b1b_rows) + [copy.deepcopy(template_b)]}
     cases = (
         trilayer_cases(template_a)
         + b2_geometry_torsion_cases(template_a)
         + b2_geometry_torsion_cases(template_b)
         + b1b_geometry_torsion_cases(cand_c)
+        + [
+            {
+                "name": "R2_full_b1b_KS_74_4_05_duplicate_merges_to_64",
+                "fn": "b2",
+                "requirement": "R2",
+                "expect": "merge_once",
+                "payload": duplicate_b,
+                "baseline_outcome": full_b1b,
+                "source_id": TEMPLATE_B_ID,
+            }
+        ]
     )
 
     results = []
@@ -467,7 +486,7 @@ def build_report() -> dict[str, Any]:
             "requirement": case["requirement"],
             "expect": case["expect"],
             "status": outcome["status"],
-            "met": met(case, outcome, baseline),
+            "met": met(case, outcome, case.get("baseline_outcome", baseline)),
             "outcome": outcome,
         }
         if "pair_with" in case:
@@ -540,6 +559,7 @@ def build_report() -> dict[str, Any]:
             "B1b_evaluated": torsion_census(b1b_rows),
             "B1b_raw_records": torsion_census(raw_b1b_records(b1b_raw)),
         },
+        "full_b1b_baseline": full_b1b,
         "raw_direct_b1b": raw_direct_census(rep, b1b_raw),
         "by_requirement": by_requirement,
         "cases": results,

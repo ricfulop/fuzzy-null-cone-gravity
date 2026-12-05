@@ -90,7 +90,7 @@ def test_every_unmet_case_is_a_real_acceptance_not_a_probe_artefact(report):
     # A gap only means something if the defective input came back accepted, not rejected or errored.
     assert report["probe_errors"] == []
     assert {c["status"] for c in report["cases"] if not c["met"]} == {"accepted"}
-    assert len(report["unmet"]) == 52
+    assert len(report["unmet"]) == 53
 
 
 def test_live_census_b1(report):
@@ -227,6 +227,24 @@ def test_d29_r2_identical_records_merge_once(report):
 @pytest.mark.xfail(strict=True, reason=GAP)
 def test_d29_r2_conflicting_duplicates_rejected(report):
     assert unmet(report, "R2_conflicting") == []
+
+
+def test_full_b1b_duplicate_is_double_counted_on_the_frozen_b2_path(report):
+    # Calcite #2480: the frozen B2 path counts a duplicate row's PFV appearances again (64 -> 67); flux and geometry hold.
+    assert report["full_b1b_baseline"]["marks_evaluated"] == 10
+    assert report["full_b1b_baseline"]["trilayer_pfv_appearances"] == 64
+    assert report["full_b1b_baseline"]["trilayer_distinct_flux"] == 32
+    d = find(report, "R2_full_b1b_KS_74_4_05_duplicate_merges_to_64")["outcome"]
+    assert d["marks_evaluated"] == 11
+    assert d["trilayer_pfv_appearances"] == 67
+    assert d["trilayer_distinct_flux"] == 32
+    assert d["distinct_geometry"] == 10
+    assert [sids for _, sids in d["mark_sources"]].count(["KS_74_4_05"]) == 2
+
+
+@pytest.mark.xfail(strict=True, reason=GAP)
+def test_d29_r2_full_b1b_duplicate_merges_to_64_and_keeps_source_id(report):
+    assert unmet(report, "R2_full_b1b_KS_74_4_05_duplicate") == []
 
 
 @pytest.mark.xfail(strict=True, reason=GAP)
