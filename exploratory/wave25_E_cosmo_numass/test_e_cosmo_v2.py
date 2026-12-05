@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step, slice 1 (gate v2.9; decisions D57 and D58).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D60).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -331,6 +331,70 @@ def test_huge_exponent_reads_as_a_finite_decimal():
 def test_table_coverage_names_only_masses_a_reached_comparison_uses(gates):
     _, gate29 = gates
     assert rp.uncovered_lightests(gate29) == [("NO", "0.022500000000000000000000000003"), ("NO", "0.0231")]
+
+
+# ---------------------------------------------------------------- T28, the joint rule (D60)
+
+JOINT_LABELS = {"I06": "FAIL_OSC", "I07": "UNRESOLVED_INTERVAL", "I08": "FAIL_OSC", "I09": "UNRESOLVED_INTERVAL",
+                "I16": "UNRESOLVED_INTERVAL", "I18": rp.RAISE, "I34": rp.RAISE, "I35": "FAIL_OSC", "I37": "FAIL_OSC",
+                "I38": rp.RAISE, "I39": rp.RAISE, "I40": rp.RAISE, "I42": "FAIL_OSC"}
+
+
+def test_T28_every_joint_gets_the_label_or_raise_the_gate_names(gates):
+    _, gate29 = gates
+    fails, outcomes = rp.check_T28(gate29)
+    assert fails == []
+    assert {k: v["label"] for k, v in outcomes.items()} == JOINT_LABELS
+
+
+def test_T28_raise_messages_name_the_check_that_fires(gates):
+    _, gate29 = gates
+    _, outcomes = rp.check_T28(gate29)
+    assert {k: v["reason"] for k, v in outcomes.items() if v["label"] == rp.RAISE} == {
+        "I18": "3x guard on lightest_lo", "I34": "3x guard on lightest_lo", "I38": "sum_lo above sum_hi",
+        "I39": "lightest_lo above lightest_hi", "I40": "missing lightest bound"}
+
+
+def test_T28_guard_on_lightest_hi_changes_exactly_I42(gates):
+    _, gate29 = gates
+    fails, outcomes = rp.check_T28(gate29)
+    assert fails == []
+    assert sorted(k for k, v in outcomes.items() if v["M34_label"] != v["label"]) == ["I42"]
+    i42 = next(f for f in gate29["interval_fixtures"] if f["id"] == "I42")
+    assert rp.joint_outcome(i42, guard_bound="hi") == (rp.RAISE, "3x guard on lightest_hi")
+
+
+def test_T28_input_checks_raise_before_any_label():
+    with pytest.raises(ValueError, match="missing lightest bound"):
+        rp.classify_joint("NO", F(6, 100), F(7, 100), None, F(22, 1000))
+    with pytest.raises(ValueError, match="lightest_lo above lightest_hi"):
+        rp.classify_joint("NO", F(6, 100), F(7, 100), F(24, 1000), F(20, 1000))
+    with pytest.raises(ValueError, match="sum_lo above sum_hi"):
+        rp.classify_joint("NO", F(8, 100), F(7, 100), F(20, 1000), F(22, 1000))
+    with pytest.raises(ValueError, match="3x guard on lightest_lo"):
+        rp.classify_joint("NO", F(5, 100), F(5, 100), F(20, 1000), F(22, 1000))
+
+
+def test_T28_hull_tests_name_the_edge_that_fails():
+    assert rp.classify_joint("NO", F(60, 1000), F(70, 1000), F(20, 1000), F(22, 1000)) == "FAIL_OSC"      # I06: lower
+    assert rp.classify_joint("NO", F(100, 1000), F(1005, 10000), F(20, 1000), F(21, 1000)) == "FAIL_OSC"  # I08: upper
+    assert rp.classify_joint("NO", F(100, 1000), F(102, 1000), F(20, 1000), F(24, 1000)) == "UNRESOLVED_INTERVAL"
+
+
+def test_T28_guard_reads_lightest_lo_only_and_equality_passes():
+    assert rp.classify_joint("NO", F(60, 1000), F(61, 1000), F(20, 1000), F(100, 1000)) == "FAIL_OSC"
+    lo, hi = F(225, 10000) + F(3, 10 ** 30), F(225, 10000) + F(4, 10 ** 30)
+    assert rp.classify_joint("NO", F(6, 100), 3 * lo, lo, hi) == "FAIL_OSC"                  # I42: sum_hi = 3 x lo
+    with pytest.raises(ValueError, match="3x guard"):
+        rp.classify_joint("NO", F(6, 100), 3 * lo - F(3, 10 ** 30), lo, hi)                  # 3e-30 below the guard
+
+
+def test_T28_equal_bounds_use_the_interval_rule_at_that_mass(gates):
+    _, gate29 = gates
+    i35 = next(f for f in gate29["interval_fixtures"] if f["id"] == "I35")
+    assert rp.joint_outcome(i35) == ("FAIL_OSC", None)
+    with pytest.raises(NotImplementedError):   # inside the box at 0.0225: steps (ii) and (iii), a later slice
+        rp.classify_joint("NO", F(1010, 10000), F(1015, 10000), F(225, 10000), F(225, 10000))
 
 
 # ---------------------------------------------------------------- mutants M43 to M48

@@ -541,3 +541,35 @@ No count, verdict or gate changes: 30 candidates, 29 reached, footprint 9, pairs
 Next, in slice 2: the joint rule (T28, classify_joint, with the equal-lightest delegation for I35), the interval rules (T17, T24, T25), the flags (T14), the sum-only verdicts (T21, T22), mutants M1 to M42, the D53 replay and the T31 handoff by reference.
 
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (76 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, first commit (E-cosmo D60)
+
+T28, the joint rule, is reproduced. `check_T28` runs `classify_joint` on the twelve joint fixtures and on I38, the single-mass interval that rules.joint names among its raises (it reaches the same sum-order check through the equal-bound path). Each label or raise is compared with its expect field, and all thirteen match.
+
+| fixture | sum_lo (eV) | sum_hi (eV) | lightest_lo (eV) | lightest_hi (eV) | expect | label | label under M34 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| I06 (NO) | 0.060 | 0.070 | 0.020 | 0.022 | FAIL_OSC | FAIL_OSC | FAIL_OSC |
+| I07 (NO) | 0.100 | 0.102 | 0.020 | 0.024 | UNRESOLVED_INTERVAL | UNRESOLVED_INTERVAL | UNRESOLVED_INTERVAL |
+| I08 (NO) | 0.100 | 0.1005 | 0.020 | 0.021 | FAIL_OSC | FAIL_OSC | FAIL_OSC |
+| I09 (NO) | 0.100 | 0.1009 | 0.020 | 0.024 | UNRESOLVED_INTERVAL | UNRESOLVED_INTERVAL | UNRESOLVED_INTERVAL |
+| I16 (NO) | 0.1011 | 0.1012 | 0.0222 | 0.0225 | UNRESOLVED_INTERVAL | UNRESOLVED_INTERVAL | UNRESOLVED_INTERVAL |
+| I18 (NO) | 0.050 | 0.058 | 0.020 | 0.022 | RAISE_ValueError | RAISE_ValueError | RAISE_ValueError |
+| I34 (NO) | 0.0600 | 0.0675 | 0.0225+1e-30 | 0.0225+3e-30 | RAISE_ValueError | RAISE_ValueError | RAISE_ValueError |
+| I35 (NO) | 0.0600 | 0.0675+9e-30 | 0.0225+3e-30 | 0.0225+3e-30 | FAIL_OSC | FAIL_OSC | FAIL_OSC |
+| I37 (NO) | 0.0600 | 0.0800 | 0.0225 | 0.0230 | FAIL_OSC | FAIL_OSC | FAIL_OSC |
+| I38 (NO, one mass 0.0225) | 0.1010 | 0.1000 | 0.0225 | 0.0225 | RAISE_ValueError | RAISE_ValueError | RAISE_ValueError |
+| I39 (NO) | 0.100 | 0.102 | 0.024 | 0.020 | RAISE_ValueError | RAISE_ValueError | RAISE_ValueError |
+| I40 (NO) | 0.100 | 0.102 | 0.020 | none | RAISE_ValueError | RAISE_ValueError | RAISE_ValueError |
+| I42 (NO) | 0.0600 | 0.0675+9e-30 | 0.0225+3e-30 | 0.0225+4e-30 | FAIL_OSC | FAIL_OSC | RAISE_ValueError |
+
+- Hull tests. The joint hull is [S_min(lightest_lo), S_max(lightest_hi)]. I06's sum_hi 0.070 lies below S_min(NO, 0.020) = 0.0950558 eV, so it fails on the lower edge. I08's sum_lo 0.100 lies above S_max(NO, 0.021) = 0.0987818 eV, so it fails on the upper edge. I07, I09 and I16 straddle the hull: I16's sum_hi 0.1012 is above S_min(NO, 0.0222) = 0.1001645 eV and its sum_lo 0.1011 is below S_max(NO, 0.0225) = 0.1022589 eV.
+- Equal bounds. I35 is one mass, 0.0225+3e-30 eV, so the interval rule applies. Its sum_hi 0.0675+9e-30 is below S_min(NO, 0.0225+3e-30) = 0.1008691 eV, so step (i) gives FAIL_OSC. I38 is one mass with sum_lo above sum_hi, which the sum-order check rejects before any label.
+- Guard and M34. The guard reads lightest_lo. I42's sum_hi 0.0675+9e-30 equals 3 x lightest_lo, so it passes and gives FAIL_OSC. The control reads 3 x lightest_hi = 0.0675+12e-30 instead, which I42 fails: RAISE_ValueError with the message "3x guard on lightest_hi". No other joint changes label; `test_T28_guard_on_lightest_hi_changes_exactly_I42` pins the changed set as exactly I42.
+- Raise order. The checks run as missing bound, lightest order, sum order, guard. The gate's rules.joint text does not order them, and no fixture meets two conditions at once.
+- Scope. `classify_interval_outside` implements step (i) only. A straddling equal-bound interval raises NotImplementedError, and no fixture reaches it. Steps (ii) and (iii) belong to T17 and T24.
+- Record. The decision field of the results file reads D60. The file keeps its name, `reproduce_v2_slice1.json`. T28 is removed from the open list, which now reads: T17, T24, T25, T14, T21, T22, M1-M42, the D53 partition replay, the T32/T33 pair-count reading (raw reading PASS; the gate owner confirms it), and the handoff by reference (T31).
+- Unchanged. Gate v2.9 is pinned and not edited. Candidate edges 30, reached 29, footprint 9, pairs 218 and 232 under the raw reading, and mutants M43 to M48 as before. T34_gap_claim still FAILS: printed 1.6305e-4 eV, exact minimum 1.63049977e-4 eV (D57).
+
+test_e_cosmo_v2.py has 61 tests, seven of them for T28; test_e_cosmo.py keeps 22. 83 pass under -W error with 0 skipped.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rs -q test_e_cosmo.py test_e_cosmo_v2.py (83 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.

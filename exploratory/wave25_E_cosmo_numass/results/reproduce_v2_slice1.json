@@ -1,5 +1,6 @@
 {
   "checks": {
+    "T28": "PASS",
     "T31": "PASS",
     "T32": "PASS",
     "T33": "PASS",
@@ -38,7 +39,7 @@
     "reached_edges": 29,
     "references": 9
   },
-  "decision": "D58",
+  "decision": "D60",
   "edges": [
     {
       "bracket_41_hi_eV": "0.05878431004734465005886877119732399109608",
@@ -644,6 +645,73 @@
     ]
   },
   "gate": "wave25_E_cosmo_numass_reproduce_slice1",
+  "joints": {
+    "I06": {
+      "M34_label": "FAIL_OSC",
+      "label": "FAIL_OSC",
+      "reason": null
+    },
+    "I07": {
+      "M34_label": "UNRESOLVED_INTERVAL",
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I08": {
+      "M34_label": "FAIL_OSC",
+      "label": "FAIL_OSC",
+      "reason": null
+    },
+    "I09": {
+      "M34_label": "UNRESOLVED_INTERVAL",
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I16": {
+      "M34_label": "UNRESOLVED_INTERVAL",
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I18": {
+      "M34_label": "RAISE_ValueError",
+      "label": "RAISE_ValueError",
+      "reason": "3x guard on lightest_lo"
+    },
+    "I34": {
+      "M34_label": "RAISE_ValueError",
+      "label": "RAISE_ValueError",
+      "reason": "3x guard on lightest_lo"
+    },
+    "I35": {
+      "M34_label": "FAIL_OSC",
+      "label": "FAIL_OSC",
+      "reason": null
+    },
+    "I37": {
+      "M34_label": "FAIL_OSC",
+      "label": "FAIL_OSC",
+      "reason": null
+    },
+    "I38": {
+      "M34_label": "RAISE_ValueError",
+      "label": "RAISE_ValueError",
+      "reason": "sum_lo above sum_hi"
+    },
+    "I39": {
+      "M34_label": "RAISE_ValueError",
+      "label": "RAISE_ValueError",
+      "reason": "lightest_lo above lightest_hi"
+    },
+    "I40": {
+      "M34_label": "RAISE_ValueError",
+      "label": "RAISE_ValueError",
+      "reason": "missing lightest bound"
+    },
+    "I42": {
+      "M34_label": "RAISE_ValueError",
+      "label": "FAIL_OSC",
+      "reason": null
+    }
+  },
   "mutants": {
     "M43": {
       "as_expected": true,
@@ -704,13 +772,12 @@
     "T17",
     "T24",
     "T25",
-    "T28",
     "T14",
     "T21",
     "T22",
     "M1-M42",
     "D53 partition replay",
-    "T32/T33 pair-count reading (D58)",
+    "T32/T33 pair-count reading (raw reading PASS; the gate owner confirms it)",
     "handoff by reference (T31, pending)"
   ],
   "pairs": {
