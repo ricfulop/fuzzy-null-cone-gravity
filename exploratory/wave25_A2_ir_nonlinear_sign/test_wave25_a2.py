@@ -42,9 +42,16 @@ def _validate_handoff_consistency(gate: dict, results: dict, handoff: dict) -> N
     assert handoff["overall_verdict"] == recomputed["overall_verdict"]
     assert handoff["link1_recommendation"] == recomputed["link1_recommendation"]
     assert handoff["c5_sign_upgrade_ready"] == recomputed["c5_sign_upgrade_ready"]
+    assert handoff["headline_provenance"] == recomputed["headline_provenance"]
     assert handoff["task_grades"] == recomputed["task_grades"]
     assert handoff["control_exclusions"] == recomputed["control_exclusions"]
+    assert handoff["m4_x_max_cutoff_verdict_sensitivity"] == results["m4_x_max_cutoff_verdict_sensitivity"]
     assert handoff["cpu_seconds"] == results["cpu_ledger"]["total_cpu_seconds"]
+
+    # Verify T6 retention was derived from measured M4 interval (never hard-coded)
+    assert handoff["headline_provenance"]["t6_retention_source"] == "measured_m4_mhv_interval"
+    assert handoff["headline_provenance"]["winning_mhv_estimator"] == "M4_NONLINEAR_SOCP_FINITE_MODEL"
+    assert handoff["headline_provenance"]["best_scalar_channel_operator"] == "scalar_stu_g2_over_8pi_GN_Lambda2"
 
     m1 = results["M1_BRIDGE_LEAN"]
     m2 = results["M2_STRIPPED_IR"]
@@ -67,14 +74,15 @@ def _validate_handoff_consistency(gate: dict, results: dict, handoff: dict) -> N
         "m2_mhv_best_certified_a0_elim_g2": m2["mhv_best_certified_a0_elim_g2"],
         "m2_scalar_best_abs_g0_at_1_800_ln5": best_sc_row["scalar_abs_g0_tree_bound"],
         "m3_dong_reproduced_eff_log_factor": m3["published_benchmark_reproduction"]["effective_log_replacement_vs_80pi"],
-        "m3_dong_reproduced_g2_tree_bound": m3["published_benchmark_reproduction"]["abs_g2_tree_equiv_bound"],
-        "m3_optimized_g2_tree_bound": best_dd_g2,
+        "m3_dong_reproduced_scalar_g2_over_8pi_GN": m3["published_benchmark_reproduction"]["abs_g2_tree_equiv_bound"],
+        "m3_optimized_scalar_g2_over_8pi_GN": best_dd_g2,
         "m4_max_linear_symmetry_error": m4["max_linear_box_symmetry_error"],
         "m4_max_nonlinear_no_born_asymmetry": m4["max_nonlinear_no_born_asymmetry"],
         "m4_max_nonlinear_with_born_asymmetry": m4["max_nonlinear_with_born_asymmetry"],
         "m4_lambda_1_800_linear_abs_g0_min": m4["lambda_1_800_summary"]["linear_box"]["abs_g0_min"],
         "m4_lambda_1_800_nl_born_abs_g0_min": m4["lambda_1_800_summary"]["nonlinear_with_born"]["abs_g0_min"],
-        "best_overall_abs_g0": recomputed["best_overall_abs_g0"],
+        "best_mhv_abs_g0": recomputed["best_mhv_abs_g0"],
+        "best_scalar_abs_g2": recomputed["best_scalar_abs_g2"],
         "improvement_factor_vs_x21g_single_row": recomputed["improvement_factor_vs_x21g_single_row"],
     }
     assert set(handoff["headline_numbers"].keys()) == set(expected_headlines.keys())
@@ -136,6 +144,28 @@ def test_every_handoff_field_tamper_detected() -> None:
     for c_key, orig_b in handoff["control_exclusions"].items():
         bad = copy.deepcopy(handoff)
         bad["control_exclusions"][c_key] = not orig_b
+        with pytest.raises(AssertionError):
+            _validate_handoff_consistency(gate, results, bad)
+
+    # Every headline_provenance leaf tamper
+    for p_key, orig_v in handoff["headline_provenance"].items():
+        bad = copy.deepcopy(handoff)
+        if isinstance(orig_v, bool):
+            bad["headline_provenance"][p_key] = not orig_v
+        elif isinstance(orig_v, str):
+            bad["headline_provenance"][p_key] = orig_v + "_tampered"
+        elif isinstance(orig_v, dict):
+            first_k = next(iter(orig_v))
+            bad["headline_provenance"][p_key][first_k] = "tampered"
+        else:
+            bad["headline_provenance"][p_key] = (float(orig_v) + 1.0) if orig_v is not None else 999.0
+        with pytest.raises(AssertionError):
+            _validate_handoff_consistency(gate, results, bad)
+
+    # Every m4_x_max_cutoff_verdict_sensitivity row tamper
+    for idx in range(len(handoff["m4_x_max_cutoff_verdict_sensitivity"])):
+        bad = copy.deepcopy(handoff)
+        bad["m4_x_max_cutoff_verdict_sensitivity"][idx]["overall_verdict"] = "SIGN_ESCAPE_T6"
         with pytest.raises(AssertionError):
             _validate_handoff_consistency(gate, results, bad)
 

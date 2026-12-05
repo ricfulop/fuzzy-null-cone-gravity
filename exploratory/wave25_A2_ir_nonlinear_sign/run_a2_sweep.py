@@ -176,54 +176,6 @@ def run_all() -> dict[str, Any]:
     wall_s = time.monotonic() - t0
     load_end = float(os.getloadavg()[0])
 
-    task_grades = {
-        "M1_BRIDGE_LEAN": m1["grade"],
-        "M2_STRIPPED_IR": m2["grade"],
-        "M3_DD_STRIP": m3["grade"],
-        "M4_NONLINEAR_SDP": m4["grade"],
-    }
-
-    # Assemble reach metrics strictly from measured outputs
-    best_sc_1_800 = (
-        m2["best_valid_scalar_at_lambda_1_800"]["scalar_abs_g0_tree_bound"]
-        if m2.get("best_valid_scalar_at_lambda_1_800")
-        else None
-    )
-    # Note: for MHV B4 1-loop, record conservatively whether it's an estimate vs full loop certificate
-    # In this pilot, MHV B4 uses the certified tree+IR-log leading scaling (not full 2-loop finite part),
-    # so mhv_certified_valid is False until full SM finite matching is added (honest scope!).
-    best_mhv_est = (
-        m2["best_valid_scalar_at_lambda_1_800"]["mhv_1loop_est_neg_allowance"]
-        if m2.get("best_valid_scalar_at_lambda_1_800")
-        else None
-    )
-    best_dd_g2_tree = (
-        m3["optimized_dd_strip"]["abs_g2_tree_equiv_bound"]
-        if m3.get("optimized_dd_strip")
-        else m3["published_benchmark_reproduction"]["abs_g2_tree_equiv_bound"]
-    )
-    best_nl_1_800 = (
-        m4["lambda_1_800_summary"]["nonlinear_with_born"]["abs_g0_min"]
-        if m4["lambda_1_800_summary"]["nonlinear_with_born"].get("ok")
-        else None
-    )
-
-    reach_metrics = {
-        "best_abs_g0_ir_scalar": best_sc_1_800,
-        "best_abs_g0_ir_mhv": best_mhv_est,
-        "best_abs_g0_dd_strip": best_dd_g2_tree,
-        "best_abs_g0_nonlinear_sdp": best_nl_1_800,
-        "t6_positive_retained": True,
-        "nonlinear_symmetry_broken": bool(
-            m4["max_nonlinear_with_born_asymmetry"] is not None
-            and m4["max_nonlinear_with_born_asymmetry"]
-            >= gate["tasks"]["M4_NONLINEAR_SDP"]["pass_criteria"]["nonlinear_asymmetry_detected_min"]
-        ),
-        "mhv_certified_valid": False,
-    }
-
-    verdict = compute_verdict(task_grades, reach_metrics, gate)
-
     cpu_ledger = {
         "wall_seconds": round(wall_s, 3),
         "total_cpu_seconds": round(c4 - c0, 3),
@@ -237,12 +189,124 @@ def run_all() -> dict[str, Any]:
         "load_1m_end": round(load_end, 2),
         "remote_usd": 0.0,
     }
+    return _finalize_and_write(gate, m1, m2, m3, m4, cpu_ledger)
+
+
+def assemble_results_and_handoff(
+    gate: dict[str, Any],
+    m1: dict[str, Any],
+    m2: dict[str, Any],
+    m3: dict[str, Any],
+    m4: dict[str, Any],
+    cpu_ledger: dict[str, Any],
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Deterministically build results.json and handoff.json from measured stage payloads."""
+    task_grades = {
+        "M1_BRIDGE_LEAN": m1["grade"],
+        "M2_STRIPPED_IR": m2["grade"],
+        "M3_DD_STRIP": m3["grade"],
+        "M4_NONLINEAR_SDP": m4["grade"],
+    }
+
+    best_sc_1_800 = (
+        m2["best_valid_scalar_at_lambda_1_800"]["scalar_abs_g0_tree_bound"]
+        if m2.get("best_valid_scalar_at_lambda_1_800")
+        else None
+    )
+    # In this pilot, MHV B4 uses leading parametric scaling (not full SM 1-loop finite matching),
+    # so mhv_certified_valid is False and verdict.py strictly excludes it from certified bounds.
+    best_mhv_est = (
+        m2["best_valid_scalar_at_lambda_1_800"]["mhv_1loop_est_neg_allowance"]
+        if m2.get("best_valid_scalar_at_lambda_1_800")
+        else None
+    )
+    best_dd_g2_tree = (
+        m3["optimized_dd_strip"]["abs_g2_tree_equiv_bound"]
+        if m3.get("optimized_dd_strip")
+        else m3["published_benchmark_reproduction"]["abs_g2_tree_equiv_bound"]
+    )
+    nl_1_800 = m4["lambda_1_800_summary"]["nonlinear_with_born"]
+    best_nl_1_800 = nl_1_800["abs_g0_min"] if nl_1_800.get("ok") else None
+
+    t6_g0 = float(gate["controls"]["T6_positive"]["g0_tree"])
+    bosonic_g0 = float(gate["controls"]["bosonic_positive"]["g0_tree"])
+    m4_mhv_interval = (
+        {"g0_min": float(nl_1_800["g0_min"]), "g0_max": float(nl_1_800["g0_max"])}
+        if (nl_1_800.get("ok") and nl_1_800.get("g0_min") is not None and nl_1_800.get("g0_max") is not None)
+        else None
+    )
+    t6_positive_retained = bool(
+        m4_mhv_interval is not None
+        and m4_mhv_interval["g0_min"] <= t6_g0 <= m4_mhv_interval["g0_max"]
+    )
+    bosonic_positive_retained = bool(
+        m4_mhv_interval is not None
+        and m4_mhv_interval["g0_min"] <= bosonic_g0 <= m4_mhv_interval["g0_max"]
+    )
+    winning_grid = {
+        "J_max": 12,
+        "N_x": 40,
+        "x_max": 16.0,
+        "lambda": 0.00125,
+        "bounded_uv_tail": True,
+    }
+
+    reach_metrics = {
+        "best_abs_g0_ir_scalar": best_sc_1_800,
+        "best_abs_g0_ir_mhv": best_mhv_est,
+        "best_abs_g0_dd_strip": best_dd_g2_tree,
+        "best_abs_g0_nonlinear_sdp": best_nl_1_800,
+        "m4_mhv_interval_1_800": m4_mhv_interval,
+        "m4_winning_grid": winning_grid,
+        "t6_positive_retained": t6_positive_retained,
+        "bosonic_positive_retained": bosonic_positive_retained,
+        "nonlinear_symmetry_broken": bool(
+            m4["max_nonlinear_with_born_asymmetry"] is not None
+            and m4["max_nonlinear_with_born_asymmetry"]
+            >= gate["tasks"]["M4_NONLINEAR_SDP"]["pass_criteria"]["nonlinear_asymmetry_detected_min"]
+        ),
+        "mhv_certified_valid": False,
+    }
+
+    verdict = compute_verdict(task_grades, reach_metrics, gate)
+
+    # Explicit x_max cutoff sensitivity verdicts (per cross-lab review #333)
+    x_max_verdict_sensitivity = []
+    for row in m4.get("x_max_sensitivity", []):
+        nl_row = row["nl_with_born_with_tail"]
+        if not nl_row.get("ok"):
+            continue
+        rm_x = dict(reach_metrics)
+        rm_x["best_abs_g0_nonlinear_sdp"] = nl_row["abs_g0_min"]
+        rm_x["m4_mhv_interval_1_800"] = {
+            "g0_min": float(nl_row["g0_min"]),
+            "g0_max": float(nl_row["g0_max"]),
+        }
+        rm_x["m4_winning_grid"] = {
+            "J_max": 8,
+            "N_x": 30,
+            "x_max": float(row["x_max"]),
+            "lambda": float(row["lambda"]),
+            "bounded_uv_tail": True,
+        }
+        vx = compute_verdict(task_grades, rm_x, gate)
+        x_max_verdict_sensitivity.append({
+            "x_max": float(row["x_max"]),
+            "grid": rm_x["m4_winning_grid"],
+            "g0_min": float(nl_row["g0_min"]),
+            "g0_max": float(nl_row["g0_max"]),
+            "abs_g0_min": float(nl_row["abs_g0_min"]),
+            "improvement_factor_vs_x21g_single_row": vx["improvement_factor_vs_x21g_single_row"],
+            "overall_verdict": vx["overall_verdict"],
+            "negative_g0_hundred_excluded": vx["control_exclusions"]["negative_g0_hundred"],
+        })
 
     results = {
         "schema_version": 1,
         "track": gate["track"],
         "verdict": verdict,
         "reach_metrics": reach_metrics,
+        "m4_x_max_cutoff_verdict_sensitivity": x_max_verdict_sensitivity,
         "M1_BRIDGE_LEAN": m1,
         "M2_STRIPPED_IR": m2,
         "M3_DD_STRIP": m3,
@@ -257,6 +321,7 @@ def run_all() -> dict[str, Any]:
         "overall_verdict": verdict["overall_verdict"],
         "link1_recommendation": verdict["link1_recommendation"],
         "c5_sign_upgrade_ready": verdict["c5_sign_upgrade_ready"],
+        "headline_provenance": verdict["headline_provenance"],
         "task_grades": task_grades,
         "headline_numbers": {
             "lean_theorems_verified": m1["theorems_verified"],
@@ -268,21 +333,34 @@ def run_all() -> dict[str, Any]:
             "m2_mhv_best_certified_a0_elim_g2": m2["mhv_best_certified_a0_elim_g2"],
             "m2_scalar_best_abs_g0_at_1_800_ln5": best_sc_1_800,
             "m3_dong_reproduced_eff_log_factor": m3["published_benchmark_reproduction"]["effective_log_replacement_vs_80pi"],
-            "m3_dong_reproduced_g2_tree_bound": m3["published_benchmark_reproduction"]["abs_g2_tree_equiv_bound"],
-            "m3_optimized_g2_tree_bound": best_dd_g2_tree,
+            "m3_dong_reproduced_scalar_g2_over_8pi_GN": m3["published_benchmark_reproduction"]["abs_g2_tree_equiv_bound"],
+            "m3_optimized_scalar_g2_over_8pi_GN": best_dd_g2_tree,
             "m4_max_linear_symmetry_error": m4["max_linear_box_symmetry_error"],
             "m4_max_nonlinear_no_born_asymmetry": m4["max_nonlinear_no_born_asymmetry"],
             "m4_max_nonlinear_with_born_asymmetry": m4["max_nonlinear_with_born_asymmetry"],
             "m4_lambda_1_800_linear_abs_g0_min": m4["lambda_1_800_summary"]["linear_box"]["abs_g0_min"],
             "m4_lambda_1_800_nl_born_abs_g0_min": best_nl_1_800,
-            "best_overall_abs_g0": verdict["best_overall_abs_g0"],
+            "best_mhv_abs_g0": verdict["best_mhv_abs_g0"],
+            "best_scalar_abs_g2": verdict["best_scalar_abs_g2"],
             "improvement_factor_vs_x21g_single_row": verdict["improvement_factor_vs_x21g_single_row"],
         },
+        "m4_x_max_cutoff_verdict_sensitivity": x_max_verdict_sensitivity,
         "control_exclusions": verdict["control_exclusions"],
         "cpu_seconds": cpu_ledger["total_cpu_seconds"],
         "remote_usd": 0.0,
     }
+    return results, handoff
 
+
+def _finalize_and_write(
+    gate: dict[str, Any],
+    m1: dict[str, Any],
+    m2: dict[str, Any],
+    m3: dict[str, Any],
+    m4: dict[str, Any],
+    cpu_ledger: dict[str, Any],
+) -> dict[str, Any]:
+    results, handoff = assemble_results_and_handoff(gate, m1, m2, m3, m4, cpu_ledger)
     (ROOT / "results.json").write_text(
         json.dumps(results, indent=2, allow_nan=False) + "\n", encoding="utf-8"
     )

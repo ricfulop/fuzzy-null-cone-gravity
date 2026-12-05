@@ -145,7 +145,55 @@ def test_verdict_reachability_all_classes() -> None:
     )
     assert res_partial["overall_verdict"] == "SIGN_ESCAPE_PARTIAL"
     assert res_partial["control_exclusions"]["reverse_T6"] is False
-    assert res_partial["best_overall_abs_g0"] == 120.0
+    assert res_partial["best_mhv_abs_g0"] == 190.0
+    assert res_partial["best_scalar_abs_g2"] == 120.0
+
+    # 4b. Channel-isolation & x_max=4 regression (per cross-lab review #333):
+    # Scalar M3 (24.14) MUST NOT contaminate MHV control_exclusions or upgrade x_max=4 (304.31)
+    # from SIGN_ESCAPE_PARTIAL to SIGN_ESCAPE_STRONG.
+    res_xmax4 = compute_verdict(
+        {
+            "M1_BRIDGE_LEAN": "PASS",
+            "M2_STRIPPED_IR": "PARTIAL",
+            "M3_DD_STRIP": "PASS",
+            "M4_NONLINEAR_SDP": "PASS",
+        },
+        {
+            "best_abs_g0_ir_scalar": 334.94,
+            "best_abs_g0_ir_mhv": 1.06,
+            "best_abs_g0_dd_strip": 24.14,
+            "best_abs_g0_nonlinear_sdp": 304.31,
+            "m4_mhv_interval_1_800": {"g0_min": -304.31, "g0_max": 397.74},
+            "nonlinear_symmetry_broken": True,
+            "mhv_certified_valid": False,
+        },
+        gate,
+    )
+    assert res_xmax4["overall_verdict"] == "SIGN_ESCAPE_PARTIAL"
+    assert res_xmax4["control_exclusions"]["negative_g0_hundred"] is False
+    assert res_xmax4["headline_provenance"]["best_scalar_channel_bound"] == 24.14
+    assert res_xmax4["headline_provenance"]["t6_positive_retained"] is True
+    assert res_xmax4["headline_provenance"]["t6_retention_source"] == "measured_m4_mhv_interval"
+
+    # 4c. Measured T6 retention check: if g0_max < T6 (+2.404), t6_positive_retained MUST flip False
+    res_no_t6 = compute_verdict(
+        {
+            "M1_BRIDGE_LEAN": "PASS",
+            "M2_STRIPPED_IR": "PARTIAL",
+            "M3_DD_STRIP": "PASS",
+            "M4_NONLINEAR_SDP": "PASS",
+        },
+        {
+            "best_abs_g0_nonlinear_sdp": 19.68,
+            "m4_mhv_interval_1_800": {"g0_min": -19.68, "g0_max": 1.0},
+            "nonlinear_symmetry_broken": True,
+            "mhv_certified_valid": False,
+        },
+        gate,
+    )
+    assert res_no_t6["headline_provenance"]["t6_positive_retained"] is False
+    assert res_no_t6["control_exclusions"]["negative_g0_hundred"] is False
+    assert res_no_t6["overall_verdict"] == "SIGN_ESCAPE_PARTIAL"
 
     # 5. SIGN_ESCAPE_FAIL
     res_fail = compute_verdict(

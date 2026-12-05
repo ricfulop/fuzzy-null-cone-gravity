@@ -1,6 +1,6 @@
 # Wave 25 Lane A2 Report — IR-Regulated & Nonlinear-Unitarity Sign-Discrimination Pilot
 
-**Verdict:** `SIGN_ESCAPE_STRONG` (`link1_recommendation: ADVANCE_METHOD_CLASS_BEYOND_PARSEVAL_FLOOR`, `c5_sign_upgrade_ready: false`).  
+**Verdict:** `SIGN_ESCAPE_STRONG` — **finite-grid channel-matched M4 result** (`winning_mhv_estimator: M4_NONLINEAR_SOCP_FINITE_MODEL`, grid `J_max=12, N_x=40, x_max=16.0, lambda=1/800, bounded_uv_tail=true`, `link1_recommendation: ADVANCE_METHOD_CLASS_BEYOND_PARSEVAL_FLOOR`, `c5_sign_upgrade_ready: false`; scalar+GR channel `M3_DD_STRIP` `24.1448` reported separately).  
 **Core Link Moved (Erratum 36):** Core Link 1 (unitary 4D quantum gravity EFT positivity island and C5 sign-discrimination interface).  
 **Mechanism:** Directly tests the two non-zero-transfer method classes left open by Erratum 41 (`X21G`, `fe79380`)—(I-A) IR-finite stripped amplitudes $\mathcal{M}_{\mathcal{E}}$ (`arXiv:2512.13780v2`), (I-B) AdS-glued Dirichlet-strip (DD-strip) boundary-reflection positivity (`arXiv:2610.19149v2`), and (II) nonlinear elastic partial-wave unitarity ($2\,\mathrm{Im}\,f_J \ge |f_J|^2$) SOCP coupled to fixed-$t$ Cauchy-PV dispersion + bounded UV tail + attractive Born pole on the exact same zero-transfer-vanishing IR-safe row class (`S3-Beta22`).
 
@@ -16,7 +16,7 @@
 | Completed local sweep run | `5fd658cc-42fc-4afe-929d-cd532e2bd473` (code snapshot `8d4d9b2d814c983cb4cb8bd67006e12cbdc0dd24`) |
 | Compute ledger | `26.066` CPU-s (`33.339` wall-s, local Mac CPU, `<= 2` threads/job), **`$0.00` remote spend** |
 | Paper folders touched | None (`paper1/`, `paper2/`, `paper3_su3_kms/`, `paper4_4d_graviton_bootstrap/` untouched) |
-| Post-run audit amendment | **Decision D12** (`decisions.tsv`): excluded uncertified M2 1-loop MHV scaling estimate (`1.060`, `mhv_certified_valid=false`) from `verdict.py` `finite_candidates`; recomputed `results.json["verdict"]` and `handoff.json` strictly from run `5fd658cc` data while keeping `design_gate.json` byte-identical to `14e364b`. |
+| Post-run audit amendments | **Decisions D12 & D13** (`decisions.tsv`, resolving cross-lab review `#333` by `@pumice`): (i) excluded uncertified M2 1-loop MHV scaling estimate (`1.060`, `mhv_certified_valid=false`) from `verdict.py`; (ii) replaced hard-coded `t6_positive_retained: True` with measured channel-matched interval retention (`-19.6763 <= +2.4041 <= +43.6880`); (iii) strictly separated scalar+GR bounds (`M3` `g2/(8pi G_N Lambda^2) <= 24.1448`, `M2` scalar `334.94`) from 4-graviton MHV `control_exclusions`; (iv) exposed explicit `headline_provenance` (estimator, operator, winning finite grid) and the `x_max in {4, 8, 16}` cutoff verdict sensitivity table. All outputs recomputed strictly from run `5fd658cc` stage payloads while keeping `design_gate.json` byte-identical to `14e364b`. |
 
 ---
 
@@ -31,13 +31,15 @@
 | `M3_DD_STRIP` | AdS-glued DD-strip (`2610.19149v2`) | **PASS** | 0.199 | Reproduced Dong $Y_0\Lambda=65$ benchmark to `<= 0.042%` (`eff_log = 4.5304` vs `4.53`, 2D quadrature diff `5.58e-12`); new Eq. (5.37)-valid optimum at $Y_0\Lambda=40, a=0.5$ achieves `eff_log = 2.4145` (`1.88x` tighter than Dong), giving `|g2|/(8pi G_N Lambda^2) <= 24.1448` (`10.37x` tighter than X21G single-row `250.32`, `36.25x` tighter than joint `875.2`), independent of $\lambda$ and $\ln(M/\mathcal{E})$ |
 | `M4_NONLINEAR_SDP` | Nonlinear elastic unitarity SOCP (`S3-Beta22`) | **PASS** | 1.465 | Linear capped-box exact reflection symmetry reproduced (`max_err = 3.97e-13`, `[-1792.17, +1792.17]` at $\lambda = 1/800$); nonlinear disk + Cauchy-PV + exact bounded UV tail `[x_max, inf)` + Born pole breaks symmetry (`asymmetry = 0.5496`, `max_dual_res = 4.23e-13`) and shrinks negative bound to `[-19.6763, +43.6880]` (`91.08x` tighter than linear box on same row, `12.72x` tighter than X21G single-row floor) |
 
-### Control Exclusion Summary at $\lambda = 1/800$ (Certified Bounds Only)
+### Control Exclusion Summary at $\lambda = 1/800$ (Channel-Matched 4-Graviton MHV Certificate Only)
 
-| Control | $g_{0,\mathrm{tree}}$ | Expected Role | Certified Status (`best_overall_abs_g0 = 19.6763`) |
+Control retention and exclusions are derived strictly from the channel-matched 4-graviton MHV M4 finite-grid certificate (`[-19.6763, +43.6880]` at `J_max=12, N_x=40, x_max=16.0, bounded_uv_tail=true`). Scalar+GR channel bounds (`M3` DD-strip `|g2|/(8pi G_N Lambda^2) <= 24.1448` and `M2` scalar `334.94`) are reported separately and never flip 4-graviton MHV control flags; uncertified M2 1-loop MHV estimates (`1.060`) are strictly excluded.
+
+| Control | $g_{0,\mathrm{tree}}$ | Expected Role | Channel-Matched MHV Status (`[-19.6763, +43.6880]`) |
 |---|---:|---|---|
-| `T6_positive` (Type II $2\zeta(3)$) | `+2.4041` | Admissible positive control | **RETAINED** (within `[-19.68, +43.69]` and all M2/M3/M4 windows) |
-| `bosonic_positive` ($3 + 2\zeta(3)$) | `+5.4041` | Admissible positive control | **RETAINED** |
-| `negative_g0_hundred` | `-100.0` | Strong negative control (unexcludable by X21G floor `250.32`) | **EXCLUDED** (both M4 `19.68` and M3 `24.14` exclude `-100`) |
+| `T6_positive` (Type II $2\zeta(3)$) | `+2.4041` | Admissible positive control | **RETAINED (measured)** (`-19.6763 <= +2.4041 <= +43.6880`) |
+| `bosonic_positive` ($3 + 2\zeta(3)$) | `+5.4041` | Admissible positive control | **RETAINED (measured)** (`-19.6763 <= +5.4041 <= +43.6880`) |
+| `negative_g0_hundred` | `-100.0` | Strong negative control (unexcludable by X21G floor `250.32`) | **EXCLUDED** (at `x_max = 8, 16`; NOT excluded at `x_max = 4` where `g0_min = -304.31`) |
 | `negative_g0_ten` | `-10.0` | Moderate negative control | **NOT EXCLUDED** (`19.68 > 10.0`) |
 | `reverse_T6` ($-2\zeta(3)$) | `-2.4041` | Sign-flipped Type II control | **NOT EXCLUDED** (`c5_sign_upgrade_ready: false`) |
 | `negative_g0_eighth` | `-0.125` | Small negative control (X21G benchmark) | **NOT EXCLUDED** |
@@ -50,7 +52,7 @@
 | `VERIFIED_PASS` | F2 | Independent reproduction of Dong (`2610.19149v2`) Eqs. (5.41)–(5.45) and $1.88\times$ tightening inside Eq. (5.37) analyticity window with wall leakage `< 1e-5`. | `M3_DD_STRIP`: spectral sum vs kink-split 2D quadrature diff `5.58e-12`; `Y0*Lambda = 40.0` achieves `eff_log = 2.4145` (`|g2|/(8pi G_N Lambda^2) <= 24.1448`, `10.37x` vs X21G single-row). |
 | `VERIFIED_PASS` | F3 | Nonlinear elastic disk ($R^2 + (I-1)^2 \le 1$) + fixed-$t$ Cauchy-PV dispersion + exact bounded UV tail + attractive Born pole breaks Erratum-41 reflection symmetry by `0.55` and tightens the negative bound by `91.08x` on the exact same zero-transfer-vanishing row (`S3-Beta22`). | `M4_NONLINEAR_SDP`: `max_linear_box_symmetry_error = 3.97e-13`, `max_dual_res = 4.23e-13`, `g0_min = -19.6763` (`12.72x` tighter than X21G `250.32`). |
 | `VERIFIED_PASS` | F4 | Certified all-$b$ 4-graviton MHV spin-4 $B_4$ stripped functional (`a0_MHV = 41.6890`) and exact reproduction of X21G 1-loop $B_4$ `S_B/lambda = -6.875513` vs `-6.875502`. | `M2_STRIPPED_IR`: converged identically across degrees `8, 10, 12`, `b_cert = 285.3`, `minPP = 7.24e-6`, `minPM = 1.47e-6`, `minH = 3.30e-7`. |
-| `MAJOR` | F5 | **Post-run D12 audit catch:** Raw `verdict.py` included the uncertified 1-loop MHV scaling estimate (`1.06035`, `mhv_certified_valid=false`) in `finite_candidates`, which would have overstated `reverse_T6` exclusion. | **Fixed (D12):** `verdict.py` now strictly gates `best_abs_g0_ir_mhv` on `mhv_certified_valid == True`. Certified `best_overall_abs_g0` is `19.6763` (`SIGN_ESCAPE_STRONG`, `c5_sign_upgrade_ready: false`), verified by regression test in `test_gate_reachability.py`. |
+| `MAJOR` | F5 | **Cross-lab audit (`#333`, `@pumice`) & D12/D13 provenance closure:** Run `5fd658cc`'s initial `verdict.py` minimized over the uncertified M2 1-loop MHV estimate (`1.06035`, `mhv_certified_valid=false`), hard-coded `t6_positive_retained: True`, and pooled scalar (`M3` `g2`) with 4-graviton MHV bounds. | **Fixed (D12 & D13):** `verdict.py` now strictly gates `best_abs_g0_ir_mhv` on `mhv_certified_valid == True`, separates `best_scalar_abs_g2` (`M3` `24.1448`, `scalar_stu_g2_over_8pi_GN_Lambda2`) from MHV `control_exclusions`, derives `t6_positive_retained` from M4's measured `[g0_min, g0_max]` interval, and emits explicit `headline_provenance` + `m4_x_max_cutoff_verdict_sensitivity` (`x_max=4,8 -> SIGN_ESCAPE_PARTIAL`, `x_max=16 -> SIGN_ESCAPE_STRONG`). Verified by regression & leaf-tamper tests in `test_gate_reachability.py` and `test_wave25_a2.py`. |
 | `MINOR` | F6 | Enforcing the strict analytic large-$b$ Hankel tail certificate (`C35/b^(7/2) + C4/b^4`) in M2 scalar+GR shifts the certified optimum from uncertified finite-grid `~64.5` up to `67.5259` (`+2.78%` above the `65.7` target in `design_gate.json`). | Honestly graded `M2_STRIPPED_IR: PARTIAL` by `run_a2_sweep.py`; unaliased Nyquist-safe certification takes priority over uncertified grid optima. |
 | `OPEN` | F7 | Reaching `reverse_T6` (`|g0| = 2.4041`) and `negative_g0_eighth` (`0.125`) with a **certified** 4-graviton bound remains open (`best_overall_abs_g0 = 19.68` M4 diagonal, `24.14` M3 scalar). | Requires: (i) full 1-loop finite matching for MHV $B_4$ stripped functional, (ii) spinning graviton/photon crossing extension of Dong's DD-strip, and (iii) crossing-coupled off-diagonal partial-wave nonlinear SDP with full left-hand cut. |
 
@@ -194,15 +196,15 @@ At $\lambda = 1/800$, nonlinear elastic unitarity collapses the allowed negative
 
 #### Cutoff, UV-Tail, Spin, and Discretization Sensitivity
 
-- **`x_max` & UV-tail sensitivity ($\lambda = 1/800$):**
+- **`x_max` cutoff & UV-tail verdict sensitivity ($\lambda = 1/800$, `J_max = 8, N_x = 30`):**
 
-| $x_{\max}$ | Linear Box $|g_{\min}|$ | Nonlinear+Born **with** UV tail $[g_{\min}, g_{\max}]$ | Nonlinear+Born **without** UV tail $[g_{\min}, g_{\max}]$ |
-|---:|---:|---|---|
-| 4.0 | 1157.61 | `[-304.31, +397.74]` | `[-72.80, +397.74]` |
-| 8.0 | 1232.47 | `[-76.65, +148.42]` | `[-19.68, +148.41]` |
-| 16.0 | 1245.03 | `[-19.58, +43.66]` | `[-5.48, +43.16]` |
+| $x_{\max}$ | Linear Box $|g_{\min}|$ | Nonlinear+Born **with** UV tail $[g_{\min}, g_{\max}]$ | Nonlinear+Born **without** UV tail $[g_{\min}, g_{\max}]$ | Gain vs X21G Single (`250.32`) | Channel-Matched Verdict (`verdict.py`) |
+|---:|---:|---|---|---:|---|
+| 4.0 | 1157.61 | `[-304.31, +397.74]` | `[-72.80, +397.74]` | `0.82x` | **`SIGN_ESCAPE_PARTIAL`** (`-100` not excluded) |
+| 8.0 | 1232.47 | `[-76.65, +148.42]` | `[-19.68, +148.41]` | `3.27x` | **`SIGN_ESCAPE_PARTIAL`** (`-100` excluded, `< 5x`) |
+| 16.0 | 1245.03 | `[-19.58, +43.66]` | `[-5.48, +43.16]` | `12.79x` (`12.72x` at `J=12, N=40`) | **`SIGN_ESCAPE_STRONG`** (`-100` excluded, `>= 5x`) |
 
-  Omitting the UV spectral tail `[x_max, inf)` artificially tightens the negative bound by `~3.6x-4.2x` (`-5.48` vs `-19.58` at $x_{\max}=16$), proving why keeping the exact bounded UV tail inside the SOCP is mandatory to avoid truncation-induced false exclusions. Moreover, with the UV tail retained, $|g_{\min}|$ scales as $O(1/(\lambda x_{\max}^2))$ because higher-$x$ elastic-disk constraints progressively squeeze the dispersive real part at fixed $g_0$.
+  Omitting the UV spectral tail `[x_max, inf)` artificially tightens the negative bound by `~3.6x-4.2x` (`-5.48` vs `-19.58` at $x_{\max}=16$), proving why keeping the exact bounded UV tail inside the SOCP is mandatory to avoid truncation-induced false exclusions. Equally importantly, evaluating `verdict.py` row-by-row shows that while reflection-symmetry breaking is robust across all $x_{\max}$, reaching `SIGN_ESCAPE_STRONG` (`>= 5x` below X21G) depends on extending elastic unitarity to $x_{\max} = 16$ (`|g_{min}|` scales as $O(1/(\lambda x_{\max}^2))$).
 - **Grid convergence (`J_max = 8, lambda = 0.05`):** $N_x = 20 \to 40 \to 60$ converges smoothly: $g_{0,\min} = -1.2707 \to -1.2828 \to -1.2871$ (`0.33%` shift from `N_x = 40` to `60`).
 - **Spin cutoff (`N_x = 40`):** While `linear_box` grows with $J_{\max}$ (`14.59 -> 31.13 -> 44.80 -> 53.17` across $J_{\max} = 4, 8, 12, 16$), the diagonal nonlinear SOCP gives identical bounds across $J_{\max} = 4, 8, 12, 16$ (`-19.6763` at $\lambda = 1/800$) because the diagonal partial-wave dispersion decouples spins—an explicit structural limitation documented below.
 
