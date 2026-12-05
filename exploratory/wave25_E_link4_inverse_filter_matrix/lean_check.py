@@ -1,4 +1,4 @@
-"""Compile pure-Init Lean 4.36.0 theorems and run 6 live Lean mutation checks."""
+"""Compile pure-Init Lean 4.36.0 theorems and run 8 live Lean mutation checks."""
 
 from __future__ import annotations
 
@@ -88,8 +88,8 @@ def check_lean() -> dict[str, Any]:
         ),
         (
             "M3_box_386_marked_contained",
-            r"aLo ≥ 10 ∧ lLo > 386 ∧ lHi ≤ 1000",
-            "aLo ≥ 10 ∧ lLo ≥ 386 ∧ lHi ≤ 1000",
+            r"else if aLo ≥ 10 ∧ lLo > 386 ∧ lHi ≤ 1000 then SlotStatus\.excluded",
+            "else if aLo ≥ 10 ∧ lLo ≥ 386 ∧ lHi ≤ 1000 then SlotStatus.excluded",
         ),
         (
             "M4_thermal_contact_17_compatible",
@@ -105,6 +105,16 @@ def check_lean() -> dict[str, Any]:
             "M6_harmonic_ceiling_too_tight",
             r"2 \* s \* s \* \(2 \* t \* t \+ s \* s\) < 2 \* \(t \* t \+ s \* s\) \* \(t \* t \+ s \* s\)",
             "2 * s * s * (2 * t * t + s * s) < (t * t + s * s) * (t * t + s * s)",
+        ),
+        (
+            "M7_repulsive_alpha_allowed",
+            r"else if aLo ≤ 0 then SlotStatus\.templateRequired",
+            "else if aLo < -999999 then SlotStatus.templateRequired",
+        ),
+        (
+            "M8_bounded_gravity_forges_compatible",
+            r"else SlotStatus\.openBounded",
+            "else SlotStatus.compatible",
         ),
     ]
 

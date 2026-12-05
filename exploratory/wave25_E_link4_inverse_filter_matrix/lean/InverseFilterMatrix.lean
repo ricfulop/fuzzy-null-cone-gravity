@@ -132,6 +132,7 @@ def boxIntersects (aHi lLo lHi : Int) : Prop :=
 
 def classifyBox2D (matched : Bool) (aLo aHi lLo lHi : Int) : SlotStatus :=
   if !matched then SlotStatus.templateRequired
+  else if aLo ≤ 0 then SlotStatus.templateRequired
   else if aLo ≥ 10 ∧ lLo > 386 ∧ lHi ≤ 1000 then SlotStatus.excluded
   else if aHi ≥ 10 ∧ lHi > 386 ∧ lLo ≤ 1000 then SlotStatus.unresolved
   else SlotStatus.openBounded
@@ -144,14 +145,16 @@ theorem box_contained_implies_intersects (aLo aHi lLo lHi : Int)
   rcases hc with ⟨h1, h2, h3⟩
   exact ⟨by omega, by omega, by omega⟩
 
--- (6) Matched 2D box disjoint from [1, inf) x (38.6, 100] emits OPEN_BOUNDED (never COMPATIBLE).
+-- (6) Attractive matched 2D box disjoint from [1, inf) x (38.6, 100] emits OPEN_BOUNDED (never COMPATIBLE).
 theorem box_disjoint_is_open_bounded (aLo aHi lLo lHi : Int)
+    (hpos : aLo > 0)
     (hnc : ¬ boxContained aLo lLo lHi)
     (hni : ¬ boxIntersects aHi lLo lHi) :
     classifyBox2D true aLo aHi lLo lHi = SlotStatus.openBounded := by
+  have hnpos : ¬ (aLo ≤ 0) := by omega
   have hc' : ¬ (aLo ≥ 10 ∧ lLo > 386 ∧ lHi ≤ 1000) := hnc
   have hi' : ¬ (aHi ≥ 10 ∧ lHi > 386 ∧ lLo ≤ 1000) := hni
-  simp [classifyBox2D, hc', hi']
+  simp [classifyBox2D, hnpos, hc', hi']
 
 -- (7) Exact half-open lower point lambda = 38.6 um is disjoint (OPEN_BOUNDED), not EXCLUDED.
 theorem box_open_lower_386_disjoint :
@@ -286,6 +289,43 @@ theorem bhsr_unverified_always_open :
     classifyBhsr false = SlotStatus.openSlot := by
   rfl
 
+-- (21) Repulsive, zero, or sign-uncertain alpha (aLo <= 0) routes fail-closed to TEMPLATE_CHECK_REQUIRED.
+theorem box_nonpositive_alpha_template (aLo aHi lLo lHi : Int) (hle : aLo ≤ 0) :
+    classifyBox2D true aLo aHi lLo lHi = SlotStatus.templateRequired := by
+  simp [classifyBox2D, hle]
+
+-- (22) Bounded short-range gravity rule never emits COMPATIBLE.
+theorem box_never_compatible (matched : Bool) (aLo aHi lLo lHi : Int) :
+    classifyBox2D matched aLo aHi lLo lHi ≠ SlotStatus.compatible := by
+  unfold classifyBox2D
+  by_cases hm : (!matched) = true
+  · simp [hm]
+  · simp only [hm]
+    by_cases ha0 : aLo ≤ 0
+    · simp [ha0]
+    · simp only [ha0, ite_false]
+      by_cases hc : aLo ≥ 10 ∧ lLo > 386 ∧ lHi ≤ 1000
+      · simp [hc]
+      · simp only [hc, ite_false]
+        by_cases hi : aHi ≥ 10 ∧ lHi > 386 ∧ lLo ≤ 1000
+        · simp [hi]
+        · simp [hi]
+
+-- (23) Any candidate evaluated with the bounded short-range gravity rule cannot claim SURVIVES_DAY0.
+theorem aggregate_with_bounded_gravity_never_survives
+    (matched : Bool) (aLo aHi lLo lHi : Int) (xs : List SlotStatus) :
+    aggregateList (classifyBox2D matched aLo aHi lLo lHi :: xs) ≠ AggStatus.survivesDay0 := by
+  exact aggregate_noncompatible_blocks_survival
+    (classifyBox2D matched aLo aHi lLo lHi :: xs)
+    (classifyBox2D matched aLo aHi lLo lHi)
+    (by simp)
+    (box_never_compatible matched aLo aHi lLo lHi)
+
+-- (24) Pinned 7887dd4 conservative 5-BH m=1 union [1.73859e-13, 2.51242e-12] eV strictly inside 1e-11 eV + KSVZ floor > 0.
+theorem bhsr_7887dd4_conservative_union_and_ksvz_order :
+    (173859 : Nat) < 2512420 ∧ (2512420 : Nat) < 10000000 ∧ (3517 : Nat) > 0 := by
+  omega
+
 #print axioms aggregate_excluded_dominates
 #print axioms aggregate_append_excluded
 #print axioms aggregate_survives_iff_all_compatible
@@ -306,3 +346,7 @@ theorem bhsr_unverified_always_open :
 #print axioms harmonic_exact_saturation_lt_two
 #print axioms linear_exceeds_exact_ceiling
 #print axioms bhsr_unverified_always_open
+#print axioms box_nonpositive_alpha_template
+#print axioms box_never_compatible
+#print axioms aggregate_with_bounded_gravity_never_survives
+#print axioms bhsr_7887dd4_conservative_union_and_ksvz_order

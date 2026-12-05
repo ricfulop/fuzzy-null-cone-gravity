@@ -25,8 +25,8 @@ if str(TRACK_DIR) not in sys.path:
 import classifier as clf  # noqa: E402
 import lean_check  # noqa: E402
 
-EXPECTED_GATE_SHA256 = "8511df1da6bc2abe7726e2994dd851dca8539a5e6833ed23b763957f1f2df664"
-EXPECTED_CLASSIFIER_SHA256 = "18fd39b696076b8e05a4d59dcaa1fc75e543e09e90d0b8f64464f8344c78aede"
+EXPECTED_GATE_SHA256 = "cf0e9ff541b45c9dfbca597fd85d69de29bb686f56555e5fccd1575ab196f853"
+EXPECTED_CLASSIFIER_SHA256 = "f0df5cf6b72a7d9cbc0e7c3574a7b84b4deda0950a0fa56d5f2db24d84ed0cd6"
 
 OUT_MATRIX = TRACK_DIR / "results" / "survival_matrix.json"
 OUT_LEAN = TRACK_DIR / "results" / "lean_status.json"
@@ -39,8 +39,18 @@ INGESTED_REL_PATHS: dict[str, str] = {
     "C3_handoff": "wave25-C3-z3-z4-multisection-2026-12-04/handoff.json",
     "C2a_design_gate": "wave25-C2a-kt-z6-2026-12-04/design_gate.json",
     "gravity_12_fixtures": "wave25-E-short-range-gravity-box-fixtures-2026-12-04.json",
+    "gravity_v4_design_gate": "wave25-E-short-range-gravity-v4-2026-12-04/design_gate.json",
+    "gravity_v4_handoff": "wave25-E-short-range-gravity-v4-2026-12-04/handoff.json",
+    "E_axiverse_fa_design_gate": "wave25-E-axiverse-fa-superradiance-2026-12-04/design_gate.json",
     "E_axiverse_fa_handoff": "wave25-E-axiverse-fa-superradiance-2026-12-04/handoff.json",
     "XE_axion_iso_handoff": "wave25-XE-axion-isocurvature-audit-2026-12-04/audit_handoff.json",
+}
+
+GRAVITY_V4_TO_SLOT = {
+    "PUBLISHED_SINGLE_YUKAWA_EXCLUSION": "EXCLUDED",
+    "UNRESOLVED_BOX_STRADDLE": "UNRESOLVED",
+    "NO_EXCLUSION_FROM_THIS_RULE": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW",
+    "TEMPLATE_CHECK_REQUIRED": "TEMPLATE_CHECK_REQUIRED",
 }
 
 GRAVITY_SCHEMA_TO_SLOT = {
@@ -345,7 +355,100 @@ def _evaluate_link3_classes(ingested: dict[str, Any]) -> list[dict[str, Any]]:
     return classes_out
 
 
-def _replay_gravity_fixtures(fixtures_data: dict[str, Any]) -> dict[str, Any]:
+def _replay_bhsr_7887dd4_parity(ax_gate: dict[str, Any]) -> dict[str, Any]:
+    # 1. Verify embedded 7887dd4 constants, rules, 5 conservative BHs, QCD, and ULA tables match pin
+    params_match = True
+    for k, v in clf.AXIVERSE_7887DD4_CONSTANTS.items():
+        if not math.isclose(float(ax_gate["physical_constants"][k]), v, rel_tol=0.0, abs_tol=0.0):
+            params_match = False
+    src = ax_gate["primary_sources"]
+    for k, v in clf.AXIVERSE_7887DD4_BHSR_RULES.items():
+        if src["bhsr_physics_rules"][k] != v:
+            params_match = False
+    for bh_name, bh_vals in clf.AXIVERSE_7887DD4_BH_CATALOG.items():
+        gate_bh = src["bhsr_stellar_catalog"][bh_name]
+        for fk, fv in bh_vals.items():
+            if gate_bh[fk] != fv:
+                params_match = False
+    for k, v in clf.AXIVERSE_7887DD4_QCD.items():
+        if src["qcd_axion_corridor"][k] != v:
+            params_match = False
+    for k, v in clf.AXIVERSE_7887DD4_ULA.items():
+        if src["ula_structure_corridor"][k] != v:
+            params_match = False
+
+    # 2. Replay all 9/9 7887dd4 synthetic_reachability_fixtures
+    fixture_results: list[dict[str, Any]] = []
+    fixtures_passed = 0
+    for fix in ax_gate["synthetic_reachability_fixtures"]:
+        out = clf.evaluate_axiverse_7887dd4_bundle(fix["candidate"])
+        exp = fix["expected"]
+        ok = (
+            out["sub_verdicts"]["bhsr"] == exp["bhsr"]
+            and out["sub_verdicts"]["qcd_cooling"] == exp["qcd_cooling"]
+            and out["sub_verdicts"]["ula_structure"] == exp["ula_structure"]
+            and out["raw_7887dd4_overall_status"] == exp["overall_status"]
+        )
+        if "dmradio_gut_target" in exp:
+            ok = ok and (out["dmradio_gut_target"] is exp["dmradio_gut_target"])
+        if ok:
+            fixtures_passed += 1
+        fixture_results.append(
+            {
+                "id": fix["id"],
+                "expected_overall": exp["overall_status"],
+                "actual_overall": out["raw_7887dd4_overall_status"],
+                "actual_slot": out["status"],
+                "sub_verdicts": out["sub_verdicts"],
+                "match": ok,
+            }
+        )
+
+    # 3. Replay all 4/4 @swift-krypton #684 counterexamples (a)-(d)
+    counterexamples = [
+        ("case_a_m_ge_2_sensitivity", 1.0e-11, 1.0e-11, 2.0e16, 2.0e16, "FLAGGED_SENSITIVITY", "UNRESOLVED"),
+        ("case_b_straddle_open", 1.0e-12, 5.0e-12, 2.0e16, 3.0e16, "OPEN", "OPEN"),
+        ("case_c_cyg_x1_excluded", 2.0e-13, 2.0e-13, 1.0e16, 1.0e16, "EXCLUDED_95", "EXCLUDED"),
+        ("case_d_grs_m33_low_fa_excluded", 1.0e-12, 1.0e-12, 5.0e13, 5.0e13, "EXCLUDED_95", "EXCLUDED"),
+    ]
+    ce_results: list[dict[str, Any]] = []
+    ce_passed = 0
+    for cid, m_lo, m_hi, f_lo, f_hi, exp_raw, exp_slot in counterexamples:
+        out = clf.classify_axiverse_bhsr(m_lo, m_hi, f_lo, f_hi, True)
+        ok = out["raw_7887dd4_status"] == exp_raw and out["status"] == exp_slot
+        if cid == "case_c_cyg_x1_excluded":
+            ok = ok and ("Cyg_X1_Cnsrv" in out.get("excluding_bhs", []))
+        elif cid == "case_d_grs_m33_low_fa_excluded":
+            ok = ok and {"GRS_1915_105", "M33_X7"}.issubset(set(out.get("excluding_bhs", [])))
+        if ok:
+            ce_passed += 1
+        ce_results.append(
+            {
+                "id": cid,
+                "expected_raw": exp_raw,
+                "actual_raw": out["raw_7887dd4_status"],
+                "expected_slot": exp_slot,
+                "actual_slot": out["status"],
+                "match": ok,
+            }
+        )
+
+    return {
+        "pinned_parameters_exact_match": params_match,
+        "fixtures_total": len(fixture_results),
+        "fixtures_passed": fixtures_passed,
+        "fixtures": fixture_results,
+        "counterexamples_684_total": len(ce_results),
+        "counterexamples_684_passed": ce_passed,
+        "counterexamples_684": ce_results,
+    }
+
+
+def _replay_gravity_fixtures(
+    fixtures_data: dict[str, Any],
+    grav_v4_gate: dict[str, Any],
+    grav_v4_handoff: dict[str, Any],
+) -> dict[str, Any]:
     ref = fixtures_data["reference"]
     construction = f"{ref['likelihood_convention']}+{ref['construction']}"
     case_results = []
@@ -369,6 +472,45 @@ def _replay_gravity_fixtures(fixtures_data: dict[str, Any]) -> dict[str, Any]:
             {
                 "id": case["id"],
                 "expected_relation": case["expected"],
+                "expected_slot": expected_slot,
+                "actual_slot": out["status"],
+                "match": ok,
+            }
+        )
+
+    # Also replay Gravity v4 (86c0d34 / #705) single_yukawa & unmatched controls
+    v4_control_names = (
+        "yukawa_exclusion",
+        "yukawa_boundary_overlap",
+        "weaker_coupling",
+        "outside_yukawa_window",
+        "geometry_only",
+    )
+    v4_results = []
+    v4_passed = 0
+    for cname in v4_control_names:
+        row = grav_v4_gate["controls"][cname]
+        v4_verdict = grav_v4_handoff["control_verdicts"][cname]
+        expected_slot = GRAVITY_V4_TO_SLOT[v4_verdict]
+        if row["model"] == "unmatched":
+            out = clf.classify_short_range_gravity(None, None, None, None, False, "unmatched", False)
+        else:
+            out = clf.classify_short_range_gravity(
+                row["alpha"][0],
+                row["alpha"][1],
+                row["range_um"][0],
+                row["range_um"][1],
+                True,
+                construction,
+                True,
+            )
+        ok = out["status"] == expected_slot
+        if ok:
+            v4_passed += 1
+        v4_results.append(
+            {
+                "id": cname,
+                "gravity_v4_verdict": v4_verdict,
                 "expected_slot": expected_slot,
                 "actual_slot": out["status"],
                 "match": ok,
@@ -409,6 +551,9 @@ def _replay_gravity_fixtures(fixtures_data: dict[str, Any]) -> dict[str, Any]:
         "cases_total": len(case_results),
         "cases_passed": passed,
         "cases": case_results,
+        "v4_controls_total": len(v4_results),
+        "v4_controls_passed": v4_passed,
+        "v4_controls": v4_results,
         "preconditions_total": len(precond_results),
         "preconditions_passed": precond_passed,
         "preconditions": precond_results,
@@ -422,7 +567,7 @@ def _stress_benchmark_10k() -> dict[str, Any]:
     counts = {st: 0 for st in clf.AGGREGATE_STATUSES}
     violations = 0
 
-    for _ in range(n_candidates):
+    for idx in range(n_candidates):
         e1a = clf.classify_proton_dim6(*sorted((rng.uniform(1e33, 8e34), rng.uniform(1e33, 8e34))))
         e1b = clf.classify_proton_dim5(*sorted((rng.uniform(1e32, 3e34), rng.uniform(1e32, 3e34))))
         cdi = clf.classify_tensor_and_axion_cdi(*sorted((rng.uniform(0.0, 0.06), rng.uniform(0.0, 0.06))), None)
@@ -438,12 +583,18 @@ def _stress_benchmark_10k() -> dict[str, Any]:
         ord_choice = rng.choice(["NO", "IO"])
         nu = clf.classify_neutrino_sum(ord_choice, *sorted((rng.uniform(0.03, 0.18), rng.uniform(0.03, 0.18))))
         matched = rng.choice([True, False])
+        if idx % 10 == 0:
+            a_lo, a_hi = sorted((rng.uniform(-2.0, 2.0), rng.uniform(-2.0, 2.0)))
+        else:
+            a_lo, a_hi = sorted((rng.uniform(0.1, 10.0), rng.uniform(0.1, 10.0)))
+        harmonics_ok = rng.choice([True, True, False])
         grav = clf.classify_short_range_gravity(
-            *sorted((rng.uniform(0.1, 10.0), rng.uniform(0.1, 10.0))),
+            a_lo,
+            a_hi,
             *sorted((rng.uniform(15.0, 120.0), rng.uniform(15.0, 120.0))),
             matched,
             clf.LEE_CONSTRUCTION_ID,
-            rng.choice([True, True, False]),
+            harmonics_ok,
         )
         slots = {
             "proton_dim6_p_epio": e1a,
@@ -462,11 +613,16 @@ def _stress_benchmark_10k() -> dict[str, Any]:
             violations += 1
         elif (not sv) and bhsr["status"] != "OPEN":
             violations += 1
-        elif (not matched) and grav["status"] != "TEMPLATE_CHECK_REQUIRED":
+        elif ((not matched) or (not harmonics_ok) or (a_lo <= 0.0)) and grav["status"] != "TEMPLATE_CHECK_REQUIRED":
             violations += 1
-        elif grav["status"] == "COMPATIBLE":
+        elif grav["status"] in ("COMPATIBLE", "OPEN"):
+            violations += 1
+        elif agg["gate_5_open"] is not True:
             violations += 1
         counts[agg["aggregate_status"]] += 1
+
+    if counts["SURVIVES_DAY0"] != 0:
+        violations += 1
 
     return {
         "candidates": n_candidates,
@@ -501,9 +657,14 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     lean_status = lean_check.check_lean()
     bhsr_union = ingested["E_axiverse_fa_handoff"]["data"]["bhsr_conservative_union"]
     bhsr_bands = _compute_bhsr_kill_bands(bhsr_union["m_min_eV"], bhsr_union["m_max_eV"])
+    bhsr_parity = _replay_bhsr_7887dd4_parity(ingested["E_axiverse_fa_design_gate"]["data"])
     corridors_50d = _compute_corridors_50d()
     link3_matrix = _evaluate_link3_classes(ingested)
-    gravity_replay = _replay_gravity_fixtures(ingested["gravity_12_fixtures"]["data"])
+    gravity_replay = _replay_gravity_fixtures(
+        ingested["gravity_12_fixtures"]["data"],
+        ingested["gravity_v4_design_gate"]["data"],
+        ingested["gravity_v4_handoff"]["data"],
+    )
     stress_10k = _stress_benchmark_10k()
 
     # Cross-check against X-E-AxionIso audited counterexample (69f07a4)
@@ -538,6 +699,7 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
             "rel_diff": f01_exact_rel_diff,
             "status": f01_replay["status"],
         },
+        "bhsr_7887dd4_parity": bhsr_parity,
         "gravity_conformance_replay": gravity_replay,
         "stress_benchmark_10k": stress_10k,
         "lean_summary": {
@@ -575,8 +737,14 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
             "link3_classes_gate5_open": sum(
                 1 for row in link3_matrix if row["aggregate"]["gate_5_open"] is True
             ),
+            "bhsr_7887dd4_fixtures_passed": bhsr_parity["fixtures_passed"],
+            "bhsr_7887dd4_fixtures_total": bhsr_parity["fixtures_total"],
+            "bhsr_684_counterexamples_passed": bhsr_parity["counterexamples_684_passed"],
+            "bhsr_684_counterexamples_total": bhsr_parity["counterexamples_684_total"],
             "gravity_fixtures_passed": gravity_replay["cases_passed"],
             "gravity_fixtures_total": gravity_replay["cases_total"],
+            "gravity_v4_controls_passed": gravity_replay["v4_controls_passed"],
+            "gravity_v4_controls_total": gravity_replay["v4_controls_total"],
             "gravity_precond_passed": gravity_replay["preconditions_passed"],
             "gravity_precond_total": gravity_replay["preconditions_total"],
             "stress_candidates": stress_10k["candidates"],

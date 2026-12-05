@@ -1,4 +1,4 @@
-"""Full verification, figure, and exhaustive leaf-tamper test suite for Wave 25 E-Matrix."""
+"""Full verification, figure, and exhaustive leaf-tamper test suite for Wave 25 E-Matrix (AMD-01)."""
 
 from __future__ import annotations
 
@@ -72,6 +72,7 @@ def validate_handoff(
     hl = handoff["headline"]
     assert isinstance(hl, dict)
     l3_rows = matrix_doc["link3_model_class_matrix"]
+    bhsr_p = matrix_doc["bhsr_7887dd4_parity"]
     grav = matrix_doc["gravity_conformance_replay"]
     stress = matrix_doc["stress_benchmark_10k"]
     f01 = matrix_doc["xe_axion_iso_f01_replay"]
@@ -82,8 +83,14 @@ def validate_handoff(
             1 for r in l3_rows if r["aggregate"]["aggregate_status"] == "UNRESOLVED_OR_OPEN"
         ),
         "link3_classes_gate5_open": sum(1 for r in l3_rows if r["aggregate"]["gate_5_open"] is True),
+        "bhsr_7887dd4_fixtures_passed": bhsr_p["fixtures_passed"],
+        "bhsr_7887dd4_fixtures_total": bhsr_p["fixtures_total"],
+        "bhsr_684_counterexamples_passed": bhsr_p["counterexamples_684_passed"],
+        "bhsr_684_counterexamples_total": bhsr_p["counterexamples_684_total"],
         "gravity_fixtures_passed": grav["cases_passed"],
         "gravity_fixtures_total": grav["cases_total"],
+        "gravity_v4_controls_passed": grav["v4_controls_passed"],
+        "gravity_v4_controls_total": grav["v4_controls_total"],
         "gravity_precond_passed": grav["preconditions_passed"],
         "gravity_precond_total": grav["preconditions_total"],
         "stress_candidates": stress["candidates"],
@@ -135,16 +142,25 @@ def test_lean_certificate_clean_and_mutations_killed() -> None:
     assert lean_doc["has_native_decide"] is False
     assert lean_doc["pure_init_only"] is True
     assert lean_doc["allowed_axioms_only"] is True
-    assert lean_doc["theorem_count"] >= 16
-    assert lean_doc["mutations_total"] >= 6
-    assert lean_doc["mutations_killed"] == lean_doc["mutations_total"]
+    assert lean_doc["theorem_count"] == 24
+    assert lean_doc["mutations_total"] == 8
+    assert lean_doc["mutations_killed"] == 8
 
 
-def test_matrix_results_fixtures_and_stress() -> None:
+def test_matrix_results_fixtures_parity_and_stress() -> None:
     m = clf.load_strict_json(str(TRACK_DIR / "results" / "survival_matrix.json"))
+    bhsr_p = m["bhsr_7887dd4_parity"]
+    assert bhsr_p["pinned_parameters_exact_match"] is True
+    assert bhsr_p["fixtures_total"] == 9
+    assert bhsr_p["fixtures_passed"] == 9
+    assert bhsr_p["counterexamples_684_total"] == 4
+    assert bhsr_p["counterexamples_684_passed"] == 4
+
     grav = m["gravity_conformance_replay"]
     assert grav["cases_total"] == 12
     assert grav["cases_passed"] == 12
+    assert grav["v4_controls_total"] == 5
+    assert grav["v4_controls_passed"] == 5
     assert grav["preconditions_total"] == 3
     assert grav["preconditions_passed"] == 3
 
@@ -158,6 +174,7 @@ def test_matrix_results_fixtures_and_stress() -> None:
     assert stress["candidates"] == 10000
     assert stress["slots_evaluated"] == 70000
     assert stress["violations"] == 0
+    assert stress["aggregate_counts"]["SURVIVES_DAY0"] == 0
 
     bhsr_bands = m["backward_day0_corridors_50d"]["e3_unquenched_bhsr_tau_kill_bands"]
     expected_approx = [(23.85, 24.71), (25.33, 26.20), (26.82, 27.68), (28.30, 29.16), (30.36, 31.22)]
@@ -226,7 +243,7 @@ def test_exhaustive_handoff_leaf_tamper_detected() -> None:
     validate_handoff(handoff, matrix_doc, lean_doc)
 
     leaves = _iter_leaf_paths(handoff)
-    assert len(leaves) >= 24
+    assert len(leaves) >= 30
     for path_keys, orig_val in leaves:
         tampered = copy.deepcopy(handoff)
         cursor: object = tampered

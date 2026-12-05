@@ -137,7 +137,7 @@ def build_figures() -> None:
     for spine in ax_a.spines.values():
         spine.set_visible(False)
     ax_a.set_title(
-        "A. Fail-Closed Link 3 x Link 4 Survival Matrix (Gate 5: OPEN)",
+        "A. Fail-Closed Link 3 x Link 4 Survival Matrix (AMD-01, Gate 5: OPEN)",
         fontsize=10.8,
         fontweight="bold",
         pad=26,
@@ -181,7 +181,7 @@ def build_figures() -> None:
     ax_b1.set_yticks(y_pos)
     ax_b1.set_yticklabels([f"L_UV={b['lambda_uv_label']} GeV" for b in bhsr_bands], fontsize=8.5, fontweight="bold")
     ax_b1.set_xlim(9.5, 37.5)
-    ax_b1.set_xlabel("Kahler modulus tau_a (unquenched E3 f_a > 1e16 GeV)", fontsize=8.8, fontweight="bold")
+    ax_b1.set_xlabel("Kahler modulus tau_a (E3 5-BH m=1 union, unquenched)", fontsize=8.8, fontweight="bold")
     ax_b1.set_title("B1. Backward Day-0 BHSR E3 Kill Corridors", fontsize=10.3, fontweight="bold", loc="left")
     ax_b1.grid(axis="x", linestyle=":", alpha=0.5)
     ax_b1.legend(loc="upper left", bbox_to_anchor=(0.14, 0.98), fontsize=7.8, frameon=True)

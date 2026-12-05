@@ -46,8 +46,159 @@
       "neutrino_no_width_ev": 0.04221569
     }
   },
-  "classifier_sha256": "18fd39b696076b8e05a4d59dcaa1fc75e543e09e90d0b8f64464f8344c78aede",
-  "gate_sha256": "8511df1da6bc2abe7726e2994dd851dca8539a5e6833ed23b763957f1f2df664",
+  "bhsr_7887dd4_parity": {
+    "counterexamples_684": [
+      {
+        "actual_raw": "FLAGGED_SENSITIVITY",
+        "actual_slot": "UNRESOLVED",
+        "expected_raw": "FLAGGED_SENSITIVITY",
+        "expected_slot": "UNRESOLVED",
+        "id": "case_a_m_ge_2_sensitivity",
+        "match": true
+      },
+      {
+        "actual_raw": "OPEN",
+        "actual_slot": "OPEN",
+        "expected_raw": "OPEN",
+        "expected_slot": "OPEN",
+        "id": "case_b_straddle_open",
+        "match": true
+      },
+      {
+        "actual_raw": "EXCLUDED_95",
+        "actual_slot": "EXCLUDED",
+        "expected_raw": "EXCLUDED_95",
+        "expected_slot": "EXCLUDED",
+        "id": "case_c_cyg_x1_excluded",
+        "match": true
+      },
+      {
+        "actual_raw": "EXCLUDED_95",
+        "actual_slot": "EXCLUDED",
+        "expected_raw": "EXCLUDED_95",
+        "expected_slot": "EXCLUDED",
+        "id": "case_d_grs_m33_low_fa_excluded",
+        "match": true
+      }
+    ],
+    "counterexamples_684_passed": 4,
+    "counterexamples_684_total": 4,
+    "fixtures": [
+      {
+        "actual_overall": "EXCLUDED",
+        "actual_slot": "EXCLUDED",
+        "expected_overall": "EXCLUDED",
+        "id": "bhsr_unquenched_stellar_excluded",
+        "match": true,
+        "sub_verdicts": {
+          "bhsr": "EXCLUDED_95",
+          "qcd_cooling": "NOT_APPLICABLE",
+          "ula_structure": "NOT_APPLICABLE"
+        }
+      },
+      {
+        "actual_overall": "SURVIVES_DAY0",
+        "actual_slot": "COMPATIBLE",
+        "expected_overall": "SURVIVES_DAY0",
+        "id": "bhsr_self_interaction_quenched_survives",
+        "match": true,
+        "sub_verdicts": {
+          "bhsr": "WITHIN_SCREEN",
+          "qcd_cooling": "NOT_APPLICABLE",
+          "ula_structure": "NOT_APPLICABLE"
+        }
+      },
+      {
+        "actual_overall": "OPEN",
+        "actual_slot": "OPEN",
+        "expected_overall": "OPEN",
+        "id": "bhsr_boundary_straddle_open",
+        "match": true,
+        "sub_verdicts": {
+          "bhsr": "OPEN",
+          "qcd_cooling": "NOT_APPLICABLE",
+          "ula_structure": "NOT_APPLICABLE"
+        }
+      },
+      {
+        "actual_overall": "FLAGGED_FOR_FOLLOWUP",
+        "actual_slot": "UNRESOLVED",
+        "expected_overall": "FLAGGED_FOR_FOLLOWUP",
+        "id": "bhsr_smbh_sensitivity_flag",
+        "match": true,
+        "sub_verdicts": {
+          "bhsr": "FLAGGED_SENSITIVITY",
+          "qcd_cooling": "NOT_APPLICABLE",
+          "ula_structure": "NOT_APPLICABLE"
+        }
+      },
+      {
+        "actual_overall": "OPEN",
+        "actual_slot": "OPEN",
+        "expected_overall": "OPEN",
+        "id": "geometry_only_missing_prefactor_open",
+        "match": true,
+        "sub_verdicts": {
+          "bhsr": "OPEN",
+          "qcd_cooling": "NOT_APPLICABLE",
+          "ula_structure": "NOT_APPLICABLE"
+        }
+      },
+      {
+        "actual_overall": "EXCLUDED",
+        "actual_slot": "EXCLUDED",
+        "expected_overall": "EXCLUDED",
+        "id": "qcd_ksvz_cooling_excluded",
+        "match": true,
+        "sub_verdicts": {
+          "bhsr": "NOT_APPLICABLE",
+          "qcd_cooling": "EXCLUDED_95",
+          "ula_structure": "NOT_APPLICABLE"
+        }
+      },
+      {
+        "actual_overall": "SURVIVES_DAY0",
+        "actual_slot": "COMPATIBLE",
+        "expected_overall": "SURVIVES_DAY0",
+        "id": "qcd_gut_scale_survives_dmradio_target",
+        "match": true,
+        "sub_verdicts": {
+          "bhsr": "WITHIN_SCREEN",
+          "qcd_cooling": "WITHIN_SCREEN",
+          "ula_structure": "NOT_APPLICABLE"
+        }
+      },
+      {
+        "actual_overall": "EXCLUDED",
+        "actual_slot": "EXCLUDED",
+        "expected_overall": "EXCLUDED",
+        "id": "ula_structure_excluded",
+        "match": true,
+        "sub_verdicts": {
+          "bhsr": "NOT_APPLICABLE",
+          "qcd_cooling": "NOT_APPLICABLE",
+          "ula_structure": "EXCLUDED_95"
+        }
+      },
+      {
+        "actual_overall": "OPEN",
+        "actual_slot": "OPEN",
+        "expected_overall": "OPEN",
+        "id": "ula_missing_abundance_open",
+        "match": true,
+        "sub_verdicts": {
+          "bhsr": "NOT_APPLICABLE",
+          "qcd_cooling": "NOT_APPLICABLE",
+          "ula_structure": "OPEN"
+        }
+      }
+    ],
+    "fixtures_passed": 9,
+    "fixtures_total": 9,
+    "pinned_parameters_exact_match": true
+  },
+  "classifier_sha256": "f0df5cf6b72a7d9cbc0e7c3574a7b84b4deda0950a0fa56d5f2db24d84ed0cd6",
+  "gate_sha256": "cf0e9ff541b45c9dfbca597fd85d69de29bb686f56555e5fccd1575ab196f853",
   "gravity_conformance_replay": {
     "boron_520_construction_diagnostics": [
       {
@@ -178,13 +329,52 @@
       }
     ],
     "preconditions_passed": 3,
-    "preconditions_total": 3
+    "preconditions_total": 3,
+    "v4_controls": [
+      {
+        "actual_slot": "EXCLUDED",
+        "expected_slot": "EXCLUDED",
+        "gravity_v4_verdict": "PUBLISHED_SINGLE_YUKAWA_EXCLUSION",
+        "id": "yukawa_exclusion",
+        "match": true
+      },
+      {
+        "actual_slot": "UNRESOLVED",
+        "expected_slot": "UNRESOLVED",
+        "gravity_v4_verdict": "UNRESOLVED_BOX_STRADDLE",
+        "id": "yukawa_boundary_overlap",
+        "match": true
+      },
+      {
+        "actual_slot": "UNRESOLVED",
+        "expected_slot": "UNRESOLVED",
+        "gravity_v4_verdict": "UNRESOLVED_BOX_STRADDLE",
+        "id": "weaker_coupling",
+        "match": true
+      },
+      {
+        "actual_slot": "UNRESOLVED",
+        "expected_slot": "UNRESOLVED",
+        "gravity_v4_verdict": "UNRESOLVED_BOX_STRADDLE",
+        "id": "outside_yukawa_window",
+        "match": true
+      },
+      {
+        "actual_slot": "TEMPLATE_CHECK_REQUIRED",
+        "expected_slot": "TEMPLATE_CHECK_REQUIRED",
+        "gravity_v4_verdict": "TEMPLATE_CHECK_REQUIRED",
+        "id": "geometry_only",
+        "match": true
+      }
+    ],
+    "v4_controls_passed": 5,
+    "v4_controls_total": 5
   },
   "ingested_artifacts": {
     "B2_handoff": {
-      "bytes": 4804,
+      "bytes": 5683,
       "path": "wave25-B2-ks-pfv-chirality-2026-12-04/b2_handoff.json",
-      "sha256": "e58fc6e1efa046fa8dbbcf9798df67867ba2d9ff210dc59e6cca5d57deec5b03"
+      "sha256": "44d133ce7a0f0cdfc1c086bd0a770d00407c0e3dbc2eab7534d9d8bc0432abdf"
     },
     "C1_p5_chirality": {
       "bytes": 1748,
@@ -206,6 +396,11 @@
       "path": "wave25-C3-z3-z4-multisection-2026-12-04/handoff.json",
       "sha256": "31a48a79492b5f7587b191d8c54a9f83712bb1936a4059588fd0f948193a5413"
     },
+    "E_axiverse_fa_design_gate": {
+      "bytes": 17362,
+      "path": "wave25-E-axiverse-fa-superradiance-2026-12-04/design_gate.json",
+      "sha256": "b01857af259bd12ed67b08492c5b3ba8b603afdcd0c855a3af1cff7559709268"
+    },
     "E_axiverse_fa_handoff": {
       "bytes": 10156,
       "path": "wave25-E-axiverse-fa-superradiance-2026-12-04/handoff.json",
@@ -220,13 +415,23 @@
       "bytes": 2352,
       "path": "wave25-E-short-range-gravity-box-fixtures-2026-12-04.json",
       "sha256": "7b17cade729cc999c50d8652cc5d0bb07ee877a44a76a756611eb0dd68f210db"
+    },
+    "gravity_v4_design_gate": {
+      "bytes": 2044,
+      "path": "wave25-E-short-range-gravity-v4-2026-12-04/design_gate.json",
+      "sha256": "fac4c5fe554426b90d2f7338cc0090a4d18b3c72b832ab49210e6e41ecbba290"
+    },
+    "gravity_v4_handoff": {
+      "bytes": 2299,
+      "path": "wave25-E-short-range-gravity-v4-2026-12-04/handoff.json",
+      "sha256": "7269a407235221d7bef6175daba6cdb9dc0c4bb95f246069becd85221fc1c60a"
     }
   },
   "lean_summary": {
     "exit_code": 0,
-    "mutations_killed": 6,
-    "mutations_total": 6,
-    "theorem_count": 20,
+    "mutations_killed": 8,
+    "mutations_total": 8,
+    "theorem_count": 24,
     "unique_axioms": [
       "Classical.choice",
       "Quot.sound",
@@ -242,6 +447,8 @@
       ],
       "aggregate": {
         "aggregate_status": "UNRESOLVED_OR_OPEN",
+        "all_six_non_gravity_compatible": false,
+        "bounded_gravity_only_blocker": false,
         "corridor_statuses": {
           "axiverse_fa_and_superradiance": "OPEN",
           "cosmological_neutrino_mass_sum": "UNRESOLVED",
@@ -252,6 +459,7 @@
           "thermal_axiverse_and_modulus_dneff": "UNRESOLVED"
         },
         "gate_5_open": true,
+        "has_open_or_unresolved_slots": true,
         "status_counts": {
           "COMPATIBLE": 0,
           "EXCLUDED": 0,
@@ -266,7 +474,9 @@
       "link3_status": "B2-PFV-CHIRAL-CANDIDATE (409 PFVs; B5 L_true=32 h21+=1 & h11->0 exchange open)",
       "physical_corridors": {
         "axiverse_fa_and_superradiance": {
+          "raw_7887dd4_status": "OPEN",
           "reason": "scope_verified_not_true",
+          "sensitivity_followup_required": false,
           "status": "OPEN"
         },
         "cosmological_neutrino_mass_sum": {
@@ -284,6 +494,8 @@
         "proton_dim5_p_Knu": {
           "current_bound_yr": 5.9e+33,
           "dune_400ktyr_1p3e34_forecast": {
+            "fully_within_forecast_reach": null,
+            "overlaps_forecast_reach": null,
             "threshold_yr": 1.3e+34,
             "within_forecast_reach": null
           },
@@ -292,7 +504,9 @@
         },
         "proton_dim6_p_epio": {
           "current_bound_yr": 2.4e+34,
+          "hk_10yr_7p8e34_overlaps_reach": null,
           "hk_10yr_7p8e34_within_reach": null,
+          "hk_20yr_1e35_cl_unstated_overlaps_reach": null,
           "hk_20yr_1e35_cl_unstated_within_reach": null,
           "reason": "missing_prediction",
           "status": "UNRESOLVED"
@@ -315,6 +529,8 @@
       ],
       "aggregate": {
         "aggregate_status": "UNRESOLVED_OR_OPEN",
+        "all_six_non_gravity_compatible": false,
+        "bounded_gravity_only_blocker": false,
         "corridor_statuses": {
           "axiverse_fa_and_superradiance": "OPEN",
           "cosmological_neutrino_mass_sum": "UNRESOLVED",
@@ -325,6 +541,7 @@
           "thermal_axiverse_and_modulus_dneff": "UNRESOLVED"
         },
         "gate_5_open": true,
+        "has_open_or_unresolved_slots": true,
         "status_counts": {
           "COMPATIBLE": 0,
           "EXCLUDED": 0,
@@ -339,7 +556,9 @@
       "link3_status": "VERTICAL-OBSTRUCTED (-78/25; non-vertical C1 remainder flux open)",
       "physical_corridors": {
         "axiverse_fa_and_superradiance": {
+          "raw_7887dd4_status": "OPEN",
           "reason": "scope_verified_not_true",
+          "sensitivity_followup_required": false,
           "status": "OPEN"
         },
         "cosmological_neutrino_mass_sum": {
@@ -357,6 +576,8 @@
         "proton_dim5_p_Knu": {
           "current_bound_yr": 5.9e+33,
           "dune_400ktyr_1p3e34_forecast": {
+            "fully_within_forecast_reach": null,
+            "overlaps_forecast_reach": null,
             "threshold_yr": 1.3e+34,
             "within_forecast_reach": null
           },
@@ -365,7 +586,9 @@
         },
         "proton_dim6_p_epio": {
           "current_bound_yr": 2.4e+34,
+          "hk_10yr_7p8e34_overlaps_reach": null,
           "hk_10yr_7p8e34_within_reach": null,
+          "hk_20yr_1e35_cl_unstated_overlaps_reach": null,
           "hk_20yr_1e35_cl_unstated_within_reach": null,
           "reason": "missing_prediction",
           "status": "UNRESOLVED"
@@ -388,6 +611,8 @@
       ],
       "aggregate": {
         "aggregate_status": "UNRESOLVED_OR_OPEN",
+        "all_six_non_gravity_compatible": false,
+        "bounded_gravity_only_blocker": false,
         "corridor_statuses": {
           "axiverse_fa_and_superradiance": "OPEN",
           "cosmological_neutrino_mass_sum": "UNRESOLVED",
@@ -398,6 +623,7 @@
           "thermal_axiverse_and_modulus_dneff": "UNRESOLVED"
         },
         "gate_5_open": true,
+        "has_open_or_unresolved_slots": true,
         "status_counts": {
           "COMPATIBLE": 0,
           "EXCLUDED": 0,
@@ -413,7 +639,9 @@
           "id": "poly249_nondiag_kklt_Nc8_bhsr_synthetic_scope_true",
           "note": "Heavy KKLT axion ~2.173e23 eV sits 34 decades above stellar BHSR when conditional mass-eigenbasis is supplied",
           "result": {
-            "reason": "disjoint_from_bhsr_window_or_low_fa",
+            "raw_7887dd4_status": "WITHIN_SCREEN",
+            "reason": "Mass interval lies outside both SMBH and stellar BHSR bands.",
+            "sensitivity_followup_required": false,
             "status": "COMPATIBLE"
           }
         },
@@ -434,7 +662,9 @@
       "link3_status": "CONDITIONAL_C1_C2_OPEN (K3 rigidification, uplift, & chirality open)",
       "physical_corridors": {
         "axiverse_fa_and_superradiance": {
+          "raw_7887dd4_status": "OPEN",
           "reason": "scope_verified_not_true",
+          "sensitivity_followup_required": false,
           "status": "OPEN"
         },
         "cosmological_neutrino_mass_sum": {
@@ -452,6 +682,8 @@
         "proton_dim5_p_Knu": {
           "current_bound_yr": 5.9e+33,
           "dune_400ktyr_1p3e34_forecast": {
+            "fully_within_forecast_reach": null,
+            "overlaps_forecast_reach": null,
             "threshold_yr": 1.3e+34,
             "within_forecast_reach": null
           },
@@ -460,7 +692,9 @@
         },
         "proton_dim6_p_epio": {
           "current_bound_yr": 2.4e+34,
+          "hk_10yr_7p8e34_overlaps_reach": null,
           "hk_10yr_7p8e34_within_reach": null,
+          "hk_20yr_1e35_cl_unstated_overlaps_reach": null,
           "hk_20yr_1e35_cl_unstated_within_reach": null,
           "reason": "missing_prediction",
           "status": "UNRESOLVED"
@@ -483,6 +717,8 @@
       ],
       "aggregate": {
         "aggregate_status": "UNRESOLVED_OR_OPEN",
+        "all_six_non_gravity_compatible": false,
+        "bounded_gravity_only_blocker": false,
         "corridor_statuses": {
           "axiverse_fa_and_superradiance": "OPEN",
           "cosmological_neutrino_mass_sum": "UNRESOLVED",
@@ -493,6 +729,7 @@
           "thermal_axiverse_and_modulus_dneff": "UNRESOLVED"
         },
         "gate_5_open": true,
+        "has_open_or_unresolved_slots": true,
         "status_counts": {
           "COMPATIBLE": 0,
           "EXCLUDED": 0,
@@ -507,7 +744,9 @@
       "link3_status": "HOLD_Z3_TIER_A_CHARGE_CLASS; HOLD_Z4_GEOMETRY (2 SU(5)xZ3 witnesses)",
       "physical_corridors": {
         "axiverse_fa_and_superradiance": {
+          "raw_7887dd4_status": "OPEN",
           "reason": "scope_verified_not_true",
+          "sensitivity_followup_required": false,
           "status": "OPEN"
         },
         "cosmological_neutrino_mass_sum": {
@@ -525,6 +764,8 @@
         "proton_dim5_p_Knu": {
           "current_bound_yr": 5.9e+33,
           "dune_400ktyr_1p3e34_forecast": {
+            "fully_within_forecast_reach": null,
+            "overlaps_forecast_reach": null,
             "threshold_yr": 1.3e+34,
             "within_forecast_reach": null
           },
@@ -533,7 +774,9 @@
         },
         "proton_dim6_p_epio": {
           "current_bound_yr": 2.4e+34,
+          "hk_10yr_7p8e34_overlaps_reach": null,
           "hk_10yr_7p8e34_within_reach": null,
+          "hk_20yr_1e35_cl_unstated_overlaps_reach": null,
           "hk_20yr_1e35_cl_unstated_within_reach": null,
           "reason": "missing_prediction",
           "status": "UNRESOLVED"
@@ -555,6 +798,8 @@
       ],
       "aggregate": {
         "aggregate_status": "UNRESOLVED_OR_OPEN",
+        "all_six_non_gravity_compatible": false,
+        "bounded_gravity_only_blocker": false,
         "corridor_statuses": {
           "axiverse_fa_and_superradiance": "OPEN",
           "cosmological_neutrino_mass_sum": "UNRESOLVED",
@@ -565,6 +810,7 @@
           "thermal_axiverse_and_modulus_dneff": "UNRESOLVED"
         },
         "gate_5_open": true,
+        "has_open_or_unresolved_slots": true,
         "status_counts": {
           "COMPATIBLE": 0,
           "EXCLUDED": 0,
@@ -579,7 +825,9 @@
       "link3_status": "G0_TABLE_V_PARTIAL_AUDIT_FROZEN_REVISION_3",
       "physical_corridors": {
         "axiverse_fa_and_superradiance": {
+          "raw_7887dd4_status": "OPEN",
           "reason": "scope_verified_not_true",
+          "sensitivity_followup_required": false,
           "status": "OPEN"
         },
         "cosmological_neutrino_mass_sum": {
@@ -597,6 +845,8 @@
         "proton_dim5_p_Knu": {
           "current_bound_yr": 5.9e+33,
           "dune_400ktyr_1p3e34_forecast": {
+            "fully_within_forecast_reach": null,
+            "overlaps_forecast_reach": null,
             "threshold_yr": 1.3e+34,
             "within_forecast_reach": null
           },
@@ -605,7 +855,9 @@
         },
         "proton_dim6_p_epio": {
           "current_bound_yr": 2.4e+34,
+          "hk_10yr_7p8e34_overlaps_reach": null,
           "hk_10yr_7p8e34_within_reach": null,
+          "hk_20yr_1e35_cl_unstated_overlaps_reach": null,
           "hk_20yr_1e35_cl_unstated_within_reach": null,
           "reason": "missing_prediction",
           "status": "UNRESOLVED"
@@ -626,9 +878,9 @@
   "schema": "wave25-E-link4-inverse-filter-matrix-results/1",
   "stress_benchmark_10k": {
     "aggregate_counts": {
-      "EXCLUDED_DAY0": 7474,
+      "EXCLUDED_DAY0": 7466,
       "SURVIVES_DAY0": 0,
-      "UNRESOLVED_OR_OPEN": 2526
+      "UNRESOLVED_OR_OPEN": 2534
     },
     "candidates": 10000,
     "slots_evaluated": 70000,
