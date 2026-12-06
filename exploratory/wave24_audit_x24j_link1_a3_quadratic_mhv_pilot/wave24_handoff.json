@@ -1,0 +1,91 @@
+{
+  "R5_tree_float": {
+    "cf3": {
+      "cond_2": 17359.695339136262,
+      "schur": -0.021258115088522253
+    },
+    "cf5": {
+      "cond_2": 324.5256195819618,
+      "schur": -1.2773896656090624
+    }
+  },
+  "a3sq_column": {
+    "R1": "313/2500",
+    "R2": "629/20000",
+    "R3": "0",
+    "R4": "0"
+  },
+  "archived_leaves": 83234,
+  "audit": "X24J",
+  "conditional_A_upper_if_A_le_g0": {
+    "P1": "103655435485842189319600016770741665751/417377821855846576800000000000000",
+    "P2": "399536333232368147089194151025362527/1564847634373919924000000000000",
+    "P3": "29909626119188109979264201906062129351/133175058161525386400000000000000",
+    "P4": "746048428073105081609400860832350339/4429194127590615300000000000000"
+  },
+  "continuation_estimate_core_hours": [
+    4,
+    8
+  ],
+  "decisions": {
+    "C5_v2_1": "NOT-READY",
+    "F01": "CONFIRMED",
+    "F02": "CONFIRMED-GENERAL",
+    "F04": "CONFIRMED",
+    "H10": "CLOSED CONFIRMED",
+    "L1_g": "OPEN",
+    "Link1": "LINK1-CONDITIONAL",
+    "X24H_X01": "REFUTED",
+    "next": "nonmaximal graviton contacts and a3 Born dressings",
+    "pilot": "PILOT-FAIL AMENDED: literal failure, corrected channel and unreachable design"
+  },
+  "evidence": [
+    "report.md",
+    "findings.tsv",
+    "decisions.tsv",
+    "channel.json",
+    "h10.json",
+    "regularity.json",
+    "r5.json",
+    "c5_adversaries.json",
+    "upstream_c5_git.json",
+    "upstream_status.json",
+    "lean_status.json",
+    "provenance.json",
+    "sources.tsv"
+  ],
+  "grades": {
+    "C5_LINK1_definition": "PASS",
+    "C5_SHA_portability": "FAIL",
+    "C5_adversaries": "FAIL",
+    "C5_replay": "PASS",
+    "G1": "PASS",
+    "G2_channel": "CONFIRMED",
+    "G2_literal": "FAIL",
+    "G3": "PASS",
+    "G4": "DESIGN-UNREACHABLE",
+    "H10": "PASS",
+    "LINK1_production": "LINK1-CONDITIONAL",
+    "R5_construction": "DEFER",
+    "freeze": "PASS",
+    "kernel": "CONFIRMED",
+    "upstream_reproduction": "FAIL"
+  },
+  "min_slack_by_piece": {
+    "P1": "10611797546446723/200000000000000",
+    "P2": "2644368746446723/100000000000000",
+    "P3": "652511546446723/50000000000000",
+    "P4": "154547246446723/25000000000000"
+  },
+  "next_pilot_core_hours": 2,
+  "remote_usd": 0,
+  "scope": "Four frozen 24E row functionals in the capped finite-transfer model",
+  "severity": {
+    "CRITICAL": 0,
+    "MAJOR": 4,
+    "MINOR": 6,
+    "OPEN": 2,
+    "VERIFIED_PASS": 3
+  },
+  "upstream_commit": "a77fc97e751f7e6467b23daf5d69922694d04307"
+}

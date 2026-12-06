@@ -1,0 +1,6 @@
+<signal name="portable_pass" label="Portability gate" labels='{"1":"pass","0":"blocked or failed"}' />
+<signal name="cases" label="Fixed configurations" digits="0" />
+<signal name="cpu_s" label="Process CPU seconds" digits="2" />
+<view headline="portable_pass cases">
+  <stats of="portable_pass cases cpu_s" />
+</view>

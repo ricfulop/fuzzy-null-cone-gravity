@@ -1,0 +1,15 @@
+id	decision	basis
+X01	Use this audit's own spectrum engine; compare with the X23D and X23F/24B engine dumps	Brief: independent engine; erratum 4
+X02	Use 24B's witness certificate only as copied input numbers (data/witness_24b.json), never its code	Brief: write your own code
+X03	Settle the FI sign by the literature convention plus exact both-sign tests on the published and witness supports	Sign was named the most likely failure
+X04	Compute the stabiliser as the complex Lie-algebra annihilator of the VEV	At a D-flat point the complex stabiliser is the complexified compact one
+X05	All-order mass patterns from the HNF lattice of active invariant characters; lower bounds from MILP dressings re-verified exactly	Separates symmetry bounds from actual couplings
+X06	Model nonperturbative effects by adding the five instanton characters to the lattice	Independent of 24B's even-theta relaxation; the two agree on the 6x6 block
+X07	Extend C2 to the full 6x9 and 6x3 blocks and the full SM-charged list	Brief probe 4 asks for completeness beyond the 6x6 and 3x3 blocks
+X08	Test D4 coefficient ties numerically with both tie signs	D4 could tie couplings and cancel minors
+X09	Screen F-flatness by generators with zero value and nonzero gradient, dressed by MILP, plus a Nelson-Seiberg count in the joint fixed space	Brief probe 7 asks whether a computable low-order obstruction exists
+X10	Report VEV/M_str in a convention band (c_FI in {1/2, 1}, M_str = eta g M_P with eta in {0.216, 0.354, 0.5})	The FI and string-scale normalisations differ by O(1) factors across references
+X11	Compute the witness verdict from the frozen-criteria grades only; robustness items stay OPEN	Erratum 51; recommend, do not decide
+X12	Replay 24B as subprocesses in a scratch git-archive extraction	Never merge or import audited branches
+X13	Lean: pure Init decide with raised heartbeats for large literal lists; four live mutations	Heartbeat timeout on the 178-weight list at default settings
+X14	Recommend REOPEN with joint F- and D-flatness as the single next computation	F-terms are the first concrete obstruction found

@@ -1,0 +1,53 @@
+{
+  "brief_sha256": "0b6cfe748c935fd09f23be828f59dc3b655973e4c0045ec008ad78cc7e868c39",
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "inputs": {
+    "24B": "a629f322bcc12dcc50f5a15f42f97969387ea51c",
+    "24B_gate": "a3a58637a959ccd7642ceeb7d218cfc58fe10602",
+    "X24B": "52a50bacafa5a1bae514d8255b01a3b78533d9c1",
+    "X23D": "6030ce7",
+    "X23F": "e3fe477",
+    "23F": "aa6aaba"
+  },
+  "physical_scope": "Canonical leading-order matter D terms with anomalous FI trace in the X24B sign convention. Perturbative W in dimensionless elementary fields in string units. Untwisted singlets neutral. No extra string amplitudes or Kähler metric supplied.",
+  "truncation": {
+    "pure_active_cutoff": 4,
+    "linear_dressing_cutoff": 4,
+    "above_cutoff": "Keep one shortest dressing for every allowed linear invariant core absent through order 4, with the deterministic solver's optimum tie choice. The 25-column character equality with nine torsion coordinates defines all linear monomials at unlimited order. The omitted coefficients have no uniform tail bound.",
+    "field_degree": "Number of elementary fields including the R2 letter. Dressing order counts active invariant factors and can differ from elementary-field degree.",
+    "artifact": "superpotential_terms.tsv",
+    "coupling_scope": "Independent complex coefficient per listed hidden contraction under the frozen additive selection rules. Actual worldsheet correlators and possible D4 coefficient identities are unavailable."
+  },
+  "ward": {
+    "identity": "For any complex gauge generator A, sum_i (A phi)_i F_i = 0. Centralizer generators contribute zero identically because their tangent is entirely R0. The two SU(2)y off-diagonal generators give two identities among the six y partner equations. Drop y1 and y2 by dividing by their nonzero R0 components.",
+    "quotient": "Canonical D forces x4 and x5 orthogonal and equal norm in their shared plane, so use the aligned 26-coordinate chart and 11 independent diagonal complex gauge directions. Rotate by the witness plane rotation to recover four nonzero plane entries. Recover exact canonical D flatness by positive FI-cone log convexity."
+  },
+  "coupling_distribution": {
+    "real_imaginary": "Independent uniform draws from {-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8} divided by 8",
+    "seeds": [240601, 240602, 240603],
+    "elimination_seeds": [240611, 240612, 240613],
+    "V1": "Constant coupling C0. T and U fixed at the reference point.",
+    "V2": "Coupling C0 + sum_j Cj u_j, with independent complex slopes, the first analytic Taylor jet in six local neutral offsets about T_i=U_i=2 in dimensionless coordinates. For constructive numerical probes use |Re u_j|<2, |Im u_j|<2. No claim about actual worldsheet coefficients or errors of this independent affine ansatz."
+  },
+  "variants": {
+    "V1": {"count_target": "15 complex matter moduli, 16 retained F equations"},
+    "V2": {"count_target": "21 complex moduli with six T/U offsets, 16 retained F equations"}
+  },
+  "search": {
+    "starts_per_draw": 13,
+    "start_policy": "One aligned exported point and 12 seeded log-complex perturbations in the frozen gauge slice",
+    "algorithm": "Trust-region damped Newton least squares on Laurent equations after nonzero monomial normalization. No small residual is a pass. Freeze five free real-complex coordinate pairs by selecting a rank-16 complex Jacobian minor for a square Krawczyk system.",
+    "max_nfev": 120,
+    "nominal_fi": {"c": 1.0, "eta": 0.2164},
+    "residual_candidate": 1e-8
+  },
+  "certification": {
+    "positive": "At least three independent draws with a strict Krawczyk inclusion for the full Ward-reduced F system, exact D existence or enclosure, all 28 components nonzero after rotation, rank 8 only Y, and doublet/triplet ranks 5 and 3 via certified minors and structural upper bounds.",
+    "negative": "Exact saturated Laurent elimination over Q on a rational draw and a coefficient incidence argument (or equivalent exact genericity proof) for the same system. Fixed rational empty specialization alone is insufficient. Exact upper bound on the continuous incidence projection dimension required.",
+    "open": "Any remainder. Stage 2 runs only when a variant passes. Retain inherited strict tier A at operator level separately from tier B and M02.",
+    "controls": "Certified toy F/D witness three draws; exact generic toy obstruction with unit ideal; numerical residual trap; independent replay of the exported point."
+  },
+  "resource_limits": {"stage1_core_minutes": 120, "stage2_core_minutes": 120, "per_job_core_minutes": 30,
+                      "max_threads": 2, "load_1m_max": 16, "remote_usd": 0},
+  "verdict_code": "verdict.py"
+}

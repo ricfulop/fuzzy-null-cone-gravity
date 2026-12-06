@@ -1,0 +1,24 @@
+job	family	command	cpu_seconds	threads	notes
+J00	control	python3 verdict.py	2	1	reachability controls (mpmath, 60 digits)
+J01	KKLT	python3 run_k1.py 7-51-13590 8	33.2	2	first K1 reproduction (toric rebuild, GV series, Hessian over 8 sign patterns)
+J02	KKLT	python3 run_k1.py 7-51-13590 8	38	2	debug rerun (Q_D3 per example; approximate cpu, not logged to file)
+J03	KKLT	python3 run_k1.py 7-51-13590 8	40	2	debug rerun (non-favorable sector; approximate cpu)
+J04	KKLT	python3 run_k1.py 7-51-13590 8	27.1	2	rerun after V_E_printed dict
+J05	KKLT	python3 run_k1.py 7-51-13590 8	27.0	2	final K1 result file
+J06	KKLT	python3 run_k1.py 5-113-4627-main 4	83.5	2	K1x cross-check first pass
+J07	KKLT	python3 run_k1.py 5-113-4627-main 4	102.6	2	K1x final result file
+J08	KKLT	python3 kklt_k2.py	0.4	1	K2 aule (reads MMNS public data)
+J09	HET	python3 heterotic_potential.py	25.2	2	failed (singular matrix in non-SUSY search); fixed with a domain guard
+J10	HET	python3 heterotic_potential.py	22.6	2	first complete heterotic result file
+J11	HET	python3 heterotic_potential.py	27.2	2	final, adds 22B tree-level slopes; all earlier keys byte-identical
+J12	HET	smoke test of HetEFT	0.8	1	interactive
+J13	IIA_NG	python3 iia_ng.py	0.2	1	two runs (exact integers only)
+J14	synthesis	python3 scores.py	1.0	1	several runs
+J15	misc	ad-hoc inspection scripts (data loading, tex grep, JSON checks)	300	1	upper estimate, not individually logged
+J16	KKLT	python3 run_k1.py volcheck	0.5	1	DKMMR printed V_E against V^[0] g_s^-1.5 (four examples)
+J17	KKLT	python3 run_k1.py chirality	7.4	2	condensing divisors met per prime toric divisor; started at 1-min load 18.6 (above the 16 back-off threshold)
+J18	synthesis	python3 verify_lean.py	17.0	1	Lean compile plus 8 mutations (user+sys)
+J19	synthesis	python3 figures.py	6.0	1	three renders (estimate)
+J20	synthesis	python3 -m pytest tests (129 tests)	3.5	1	first full suite run
+J21	all	python3 reproduce.py (full, data verified by sha256)	263	2	all steps rerun; K1x result regenerated (two bookkeeping keys added); started at 1-min load 17.3 (above the 16 back-off threshold)
+J22	synthesis	final pytest plus python3 reproduce.py --no-download	80	2	estimate recorded before the final verification runs

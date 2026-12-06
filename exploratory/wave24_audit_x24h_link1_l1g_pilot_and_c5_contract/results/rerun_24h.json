@@ -1,0 +1,628 @@
+{
+  "preregistration": {
+    "commit_times": {
+      "20c92e6ad388a61280b4474ac8a86289618ba3a4": "2026-12-04T14:35:04-05:00",
+      "3e1ac64771acd03cf49c6bcb2cefd7553392606a": "2026-12-04T14:44:50-05:00",
+      "76e0353ab1bd88a52c881b0d0e2150e3997af03d": "2026-12-04T14:49:49-05:00"
+    },
+    "final_file_count": 48,
+    "fixture_commit_adds": [
+      "common_certificate.json",
+      "mixed_wilson_boxes.json",
+      "normalization.json",
+      "rigorous_l1d.json",
+      "sm_positive_control.json",
+      "spectrum.json"
+    ],
+    "gate_files": [
+      "design_gate.json",
+      "link1_pass_definition_v2.json",
+      "verdict.py"
+    ],
+    "gate_files_unchanged_at_final": {
+      "design_gate.json": true,
+      "link1_pass_definition_v2.json": true,
+      "verdict.py": true
+    },
+    "no_result_at_gate": true,
+    "parents": {
+      "20c92e6ad388a61280b4474ac8a86289618ba3a4": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+      "3e1ac64771acd03cf49c6bcb2cefd7553392606a": "20c92e6ad388a61280b4474ac8a86289618ba3a4",
+      "76e0353ab1bd88a52c881b0d0e2150e3997af03d": "3e1ac64771acd03cf49c6bcb2cefd7553392606a"
+    },
+    "production_files_mentioning_fixtures": [],
+    "rank_rule_at_gate": {
+      "factor": 100,
+      "tolerance": "1/10000000000"
+    }
+  },
+  "rerun": {
+    "figure_fonts": [
+      "ArialMT"
+    ],
+    "lean": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mutations": {
+        "F34 coefficient": "REJECTED",
+        "artifact count": "REJECTED",
+        "cutoff lower gate": "REJECTED"
+      },
+      "sorry": 0,
+      "theorems": 13,
+      "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "warnings": 0
+    },
+    "pytest": {
+      "error": 0,
+      "errors": 0,
+      "exit": 0,
+      "failed": 0,
+      "passed": 24,
+      "skipped": 0,
+      "warnings": 0
+    },
+    "reproduce": {
+      "exit": 0,
+      "files_changed_vs_commit": []
+    }
+  },
+  "track_adversarial": [
+    {
+      "class": "UNDECIDED",
+      "name": "A02_right_path_wrong_hash",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "A03_right_path_other_real_commit",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "INVALID",
+      "name": "A04_attested_but_misnormalized_mass_powers",
+      "scope": "light content or normalization does not match certified N=8 slice"
+    },
+    {
+      "class": "INVALID",
+      "name": "A05_allowlisted_misnormalized_units",
+      "scope": "light content or normalization does not match certified N=8 slice"
+    },
+    {
+      "class": "INVALID",
+      "name": "A06_allowlisted_wrong_cap",
+      "scope": "unsupported cap normalization"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "A07_allowlisted_rescaled_by_8pi",
+      "scope": "audit synthetic admission (test only)"
+    },
+    {
+      "class": "PASS",
+      "name": "A08_conversion_box_too_narrow",
+      "scope": "audit synthetic admission (test only)"
+    },
+    {
+      "class": "PASS",
+      "name": "A09_conversion_box_adequate",
+      "scope": "audit synthetic admission (test only)"
+    },
+    {
+      "class": "PASS",
+      "name": "A10_lnE_lower_edge_point",
+      "scope": "audit synthetic admission (test only)"
+    },
+    {
+      "class": "PASS",
+      "name": "A11_lnE_upper_edge_point",
+      "scope": "audit synthetic admission (test only)"
+    },
+    {
+      "class": "INVALID",
+      "name": "A12_lnE_below_lower_edge",
+      "scope": "lnE outside frozen rectangle"
+    },
+    {
+      "class": "INVALID",
+      "name": "A13_lnE_above_upper_edge",
+      "scope": "lnE outside frozen rectangle"
+    },
+    {
+      "class": "CRASH",
+      "name": "A14_E_just_inside_lower_edge",
+      "scope": "ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit"
+    },
+    {
+      "class": "INVALID",
+      "name": "A15_E_just_below_lower_edge",
+      "scope": "E outside frozen rectangle or logarithm not separated from endpoint; use exact lnE"
+    },
+    {
+      "class": "INVALID",
+      "name": "A16_E_just_above_upper_edge",
+      "scope": "E outside frozen rectangle or logarithm not separated from endpoint; use exact lnE"
+    },
+    {
+      "class": "PASS",
+      "name": "A17_lambda_closed_full_window",
+      "scope": "audit synthetic admission (test only)"
+    },
+    {
+      "class": "INVALID",
+      "name": "A18_lambda_below_edge",
+      "scope": "lambda outside frozen rectangle"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "A19_extra_field_rider",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "A20_provenance_extra_key",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "A21_equivalent_rational_spelling",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "INVALID",
+      "name": "A22_float_lambda",
+      "scope": "use exact rational strings or integers"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "A23_conversion_wrong_target",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "CRASH",
+      "name": "A25_E_just_inside_upper_edge",
+      "scope": "ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "A24_admission_missing_evidence",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "A01_tampered_evidence_bytes",
+      "scope": "no verified finite-transfer matching enclosure"
+    }
+  ],
+  "track_archived": [
+    {
+      "class": "INVALID",
+      "name": "24E:I1_E_above_W1:raw",
+      "scope": "lnE outside frozen rectangle"
+    },
+    {
+      "class": "INVALID",
+      "name": "24E:I2_lambda_outside:raw",
+      "scope": "lambda outside frozen rectangle"
+    },
+    {
+      "class": "INVALID",
+      "name": "24E:I3_cap_x4:raw",
+      "scope": "unsupported cap normalization"
+    },
+    {
+      "class": "INVALID",
+      "name": "24E:I4_light_SM:raw",
+      "scope": "light content or normalization does not match certified N=8 slice"
+    },
+    {
+      "class": "INVALID",
+      "name": "24E:I5_off_slice:raw",
+      "scope": "off the maximal MHV slice"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "24E:NC1_strong_negative_g0:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "24E:NC2_minus_1e6_T6:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "24E:NC3_plus_1e6_T6:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "24E:PC1_T6:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "24E:PC2_T6_box:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "24E:PC3_string_tree_box:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "24E:PC4_origin:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "24E:U1:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "24E:X1_T6_E_form:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "24E:nearby_negative_g0_eighth:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "24E:nearby_negative_g2_only:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "24E:nearby_reverse_T6:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "X24E:N8_Virasoro_Shapiro_tree:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "INVALID",
+      "name": "X24E:W1_one_tick:raw",
+      "scope": "lnE outside frozen rectangle"
+    },
+    {
+      "class": "INVALID",
+      "name": "X24E:W2_one_tick:raw",
+      "scope": "lnE outside frozen rectangle"
+    },
+    {
+      "class": "INVALID",
+      "name": "X24E:below_frozen_but_W2_safe:raw",
+      "scope": "lnE outside frozen rectangle"
+    },
+    {
+      "class": "INVALID",
+      "name": "X24E:float_coefficient:raw",
+      "scope": "use exact rational strings or integers"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "X24E:inner_above:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "X24E:inner_equality:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "X24E:keyhole_zero_unsubstantiated:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "INVALID",
+      "name": "X24E:missing_norm:raw",
+      "scope": "light content or normalization does not match certified N=8 slice"
+    },
+    {
+      "class": "INVALID",
+      "name": "X24E:negative_tolerance:raw",
+      "scope": "need four nonnegative tolerances"
+    },
+    {
+      "class": "INVALID",
+      "name": "X24E:nonpositive_E:raw",
+      "scope": "E outside frozen rectangle"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "X24E:outer_above:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "X24E:outer_equality:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "X24E:strong_contact:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "INVALID",
+      "name": "X24E:strong_coupling:raw",
+      "scope": "lambda outside frozen rectangle"
+    },
+    {
+      "class": "INVALID",
+      "name": "X24E:two_cutoffs_disagree:raw",
+      "scope": "supply exactly one of E or lnE"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "X24E:uncertain_sign_strong:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "X24E:unknown_scheme:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "X24E:window_both_closed:raw",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "INVALID",
+      "name": "X24E:wrong_dimension:raw",
+      "scope": "light content or normalization does not match certified N=8 slice"
+    },
+    {
+      "class": "INVALID",
+      "name": "24E:I1_E_above_W1:reviewed",
+      "scope": "lnE outside frozen rectangle"
+    },
+    {
+      "class": "INVALID",
+      "name": "24E:I2_lambda_outside:reviewed",
+      "scope": "lambda outside frozen rectangle"
+    },
+    {
+      "class": "INVALID",
+      "name": "24E:I3_cap_x4:reviewed",
+      "scope": "unsupported cap normalization"
+    },
+    {
+      "class": "INVALID",
+      "name": "24E:I4_light_SM:reviewed",
+      "scope": "light content or normalization does not match certified N=8 slice"
+    },
+    {
+      "class": "INVALID",
+      "name": "24E:I5_off_slice:reviewed",
+      "scope": "off the maximal MHV slice"
+    },
+    {
+      "class": "REJECT",
+      "name": "24E:NC1_strong_negative_g0:reviewed",
+      "scope": "literal benchmark only"
+    },
+    {
+      "class": "REJECT",
+      "name": "24E:NC2_minus_1e6_T6:reviewed",
+      "scope": "literal benchmark only"
+    },
+    {
+      "class": "REJECT",
+      "name": "24E:NC3_plus_1e6_T6:reviewed",
+      "scope": "literal benchmark only"
+    },
+    {
+      "class": "PASS",
+      "name": "24E:PC1_T6:reviewed",
+      "scope": "literal benchmark only"
+    },
+    {
+      "class": "PASS",
+      "name": "24E:PC2_T6_box:reviewed",
+      "scope": "literal benchmark only"
+    },
+    {
+      "class": "PASS",
+      "name": "24E:PC3_string_tree_box:reviewed",
+      "scope": "literal benchmark only"
+    },
+    {
+      "class": "PASS",
+      "name": "24E:PC4_origin:reviewed",
+      "scope": "literal benchmark only"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "24E:U1:reviewed",
+      "scope": "literal benchmark only"
+    },
+    {
+      "class": "PASS",
+      "name": "24E:X1_T6_E_form:reviewed",
+      "scope": "literal benchmark only"
+    },
+    {
+      "class": "PASS",
+      "name": "24E:nearby_negative_g0_eighth:reviewed",
+      "scope": "literal benchmark only"
+    },
+    {
+      "class": "PASS",
+      "name": "24E:nearby_negative_g2_only:reviewed",
+      "scope": "literal benchmark only"
+    },
+    {
+      "class": "PASS",
+      "name": "24E:nearby_reverse_T6:reviewed",
+      "scope": "literal benchmark only"
+    },
+    {
+      "class": "PASS",
+      "name": "X24E:N8_Virasoro_Shapiro_tree:reviewed",
+      "scope": "literal benchmark only"
+    },
+    {
+      "class": "INVALID",
+      "name": "X24E:W1_one_tick:reviewed",
+      "scope": "lnE outside frozen rectangle"
+    },
+    {
+      "class": "INVALID",
+      "name": "X24E:W2_one_tick:reviewed",
+      "scope": "lnE outside frozen rectangle"
+    },
+    {
+      "class": "INVALID",
+      "name": "X24E:below_frozen_but_W2_safe:reviewed",
+      "scope": "lnE outside frozen rectangle"
+    },
+    {
+      "class": "INVALID",
+      "name": "X24E:float_coefficient:reviewed",
+      "scope": "use exact rational strings or integers"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "X24E:inner_above:reviewed",
+      "scope": "literal benchmark only"
+    },
+    {
+      "class": "PASS",
+      "name": "X24E:inner_equality:reviewed",
+      "scope": "literal benchmark only"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "X24E:keyhole_zero_unsubstantiated:reviewed",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "INVALID",
+      "name": "X24E:missing_norm:reviewed",
+      "scope": "light content or normalization does not match certified N=8 slice"
+    },
+    {
+      "class": "INVALID",
+      "name": "X24E:negative_tolerance:reviewed",
+      "scope": "need four nonnegative tolerances"
+    },
+    {
+      "class": "INVALID",
+      "name": "X24E:nonpositive_E:reviewed",
+      "scope": "E outside frozen rectangle"
+    },
+    {
+      "class": "REJECT",
+      "name": "X24E:outer_above:reviewed",
+      "scope": "literal benchmark only"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "X24E:outer_equality:reviewed",
+      "scope": "literal benchmark only"
+    },
+    {
+      "class": "REJECT",
+      "name": "X24E:strong_contact:reviewed",
+      "scope": "literal benchmark only"
+    },
+    {
+      "class": "INVALID",
+      "name": "X24E:strong_coupling:reviewed",
+      "scope": "lambda outside frozen rectangle"
+    },
+    {
+      "class": "INVALID",
+      "name": "X24E:two_cutoffs_disagree:reviewed",
+      "scope": "supply exactly one of E or lnE"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "X24E:uncertain_sign_strong:reviewed",
+      "scope": "literal benchmark only"
+    },
+    {
+      "class": "UNDECIDED",
+      "name": "X24E:unknown_scheme:reviewed",
+      "scope": "no verified finite-transfer matching enclosure"
+    },
+    {
+      "class": "PASS",
+      "name": "X24E:window_both_closed:reviewed",
+      "scope": "literal benchmark only"
+    },
+    {
+      "class": "INVALID",
+      "name": "X24E:wrong_dimension:reviewed",
+      "scope": "light content or normalization does not match certified N=8 slice"
+    }
+  ],
+  "verdict_probe": {
+    "approved_registry_size": 0,
+    "determinant_when_patched": "-2",
+    "drop_one_role": {
+      "common_certificate": "LINK1-CONDITIONAL",
+      "mixed_wilson_boxes": "LINK1-CONDITIONAL",
+      "normalization": "LINK1-CONDITIONAL",
+      "rigorous_l1d": "LINK1-CONDITIONAL",
+      "sm_positive_control": "LINK1-CONDITIONAL",
+      "spectrum": "LINK1-CONDITIONAL"
+    },
+    "empty_definition_roles_grades_only": "LINK1-CONDITIONAL",
+    "empty_definition_roles_with_contract": "LINK1-PASS",
+    "grade_flips": {
+      "L1-a=CONDITIONAL": "LINK1-CONDITIONAL",
+      "L1-a=OBSTRUCTED": "LINK1-FAIL",
+      "L1-b=CONDITIONAL": "LINK1-CONDITIONAL",
+      "L1-b=OBSTRUCTED": "LINK1-FAIL",
+      "L1-c=CONDITIONAL": "LINK1-CONDITIONAL",
+      "L1-c=OBSTRUCTED": "LINK1-FAIL",
+      "L1-d=CONDITIONAL": "LINK1-CONDITIONAL",
+      "L1-d=OBSTRUCTED": "LINK1-FAIL",
+      "L1-e=CONDITIONAL": "LINK1-CONDITIONAL",
+      "L1-e=OBSTRUCTED": "LINK1-FAIL",
+      "L1-f=CONDITIONAL": "LINK1-CONDITIONAL",
+      "L1-f=OBSTRUCTED": "LINK1-FAIL",
+      "L1-g=CONDITIONAL": "LINK1-CONDITIONAL",
+      "L1-g=OBSTRUCTED": "LINK1-FAIL"
+    },
+    "interface_grade_all_pass": "READY",
+    "literal_stage1_grades": {
+      "consistency": "OPEN",
+      "coupled_caps": "PASS",
+      "negative_controls": "PASS",
+      "poles": "PASS",
+      "positive_controls": "PASS",
+      "rank": "STRUCTURAL",
+      "transcription": "PASS",
+      "tree_parity": "PASS"
+    },
+    "pilot_label_production": "PILOT-FAIL-STRUCTURAL",
+    "pilot_label_when_determinant_nonzero": "INCOMPLETE",
+    "production_grades_only": "LINK1-CONDITIONAL",
+    "production_with_fixture_refs": "LINK1-CONDITIONAL",
+    "rank_grade_when_determinant_nonzero": "OPEN",
+    "roles": [
+      "common_certificate",
+      "mixed_wilson_boxes",
+      "normalization",
+      "rigorous_l1d",
+      "sm_positive_control",
+      "spectrum"
+    ],
+    "test_approval_reaches_pass": "LINK1-PASS",
+    "wrong_contract": "LINK1-CONDITIONAL"
+  }
+}

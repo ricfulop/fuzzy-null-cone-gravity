@@ -1,0 +1,25 @@
+job	cpu_seconds	wall_seconds	threads	note
+stencil_x	7.15	10.29	1	probe 1 ranks, h11, tadpole L
+chambers_x	31.04	31.74	1	two-face triangulation pre-screen for route a2
+pfv_x replay	2.47	2.49	1	witness replays, F10, DKMMR control
+pfv_x brute force	15.75	15.88	1	even M box |M_bulk|<=12, M0<=12
+pfv_x replay	2.37	2.39	1	witness replays, F10, DKMMR control
+pfv_x brute force	27.88	27.97	1	even M box |M_bulk|<=12, M0<=12
+quiver_x	0.00	0.00	1	FI cap lemma, literature controls, per-target bounds
+rerun_x	0.62	77.34	1	24K pytest, Lean, reproduce; child cpu 50.15 s
+lean_x	10.30	11.03	1	Audit.lean build and mutations
+estimate: killed development brute-force jobs (2)	960.00	990.00	1	ESTIMATE, not measured: two runs stopped by hand before the K_bulk = 0 fix (about 11 and 5 CPU-minutes)
+estimate: ad-hoc development runs	1200.00	1500.00	1	ESTIMATE, not measured: upper bound for interactive checks and earlier partial runs outside the ledger
+stencil_x	6.33	6.91	1	probe 1 ranks, h11, tadpole L
+chambers_x	39.00	45.46	1	two-face triangulation pre-screen for route a2
+pfv_x replay	4.01	6.14	1	witness replays, F10, DKMMR control
+stencil_x	6.16	6.60	1	probe 1 ranks, h11, tadpole L
+chambers_x	37.57	39.50	1	two-face triangulation pre-screen for route a2
+x24g_cross_x	12.89	17.64	1	X24G zero-deficit marks re-screened with D_cf deleted
+pfv_x replay	3.66	4.09	1	witness replays, F10, DKMMR control
+pfv_x brute force	45.87	48.53	1	even M box |M_bulk|<=12, M0<=12
+quiver_x	0.00	0.00	1	FI cap lemma, literature controls, per-target bounds
+rerun_x	51.82	810.45	1	24K pytest, Lean and reproduce rerun (child CPU included)
+lean_x	17.44	18.07	1	Audit.lean build and mutations
+x24g_cross_x	12.86	13.40	1	X24G zero-deficit marks re-screened with D_cf deleted
+estimate: continuation ad-hoc rescreen inspections	120.00	180.00	1	ESTIMATE, not measured: upper bound for three interactive row inspections in the continuation chat (chamber rebuilds and rank checks, each under a minute)

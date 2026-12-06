@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "brief_sha256": "e80279813eade5c9cebf4f98c7f9e26c6fe51cf47ad2ef624d844a11da5e3764",
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "window": {"lambda": ["1/1600", "1/100"], "lnE": ["-10", "-42587/10000"]},
+  "budget_core_hours": {"part_a": "1/2", "stage1": "2", "stage2": "11/2"},
+  "load": {"max_1min": 16, "processes": 1, "threads": 2, "job_core_minutes": 30},
+  "c5": {
+    "slice": "24E four-row capped N=8 MHV necessary-condition relaxation, inclusion-only",
+    "cutoff": "Exactly one of E or lnE. Use outward-enclosed ln E for E, reject any interval outside the closed rectangle. Validate shape, normalization, light content, cap and slice first.",
+    "trust": "Require a verifier-owned allow-list binding the canonical exact input payload (including domain, normalization, scheme, tolerances and coefficient intervals) to a nonempty source locator and SHA-256 of locally available evidence. Caller declarations never confer trust. Reviewed future admissions need a separately checked native finite-transfer coefficient enclosure or a rigorous enclosure of converted coefficients in the same normalization and domain. Replay attestations are only for literal benchmark inputs, never physical vacuum matching.",
+    "conversion": "Unknown or unconverted schemes are UNDECIDED if structurally valid; only an allow-listed conversion with explicit matched finite-transfer intervals can reach the geometry. Never turn a declared tolerance into evidence. Native finite-transfer records use submitted intervals plus a reviewed nonnegative tolerance, if any, with the complete payload bound to the evidence.",
+    "geometry": "PASS on inclusion of every exact corner target enclosure with a common inner cap at lambda_hi; REJECT on one row/sign separating the entire verified box; otherwise UNDECIDED.",
+    "ready": "All archived and audit cases replay, the three deployment guards have the amended classes, all four interface classes are reachable through the production rule, and new adversarial tests include untrusted and tampered evidence. READY is restricted to the stated slice and approved finite-transfer inputs; general Link 3 deployment remains NOT-READY."
+  },
+  "widths": "At each lambda piece use all four rectangle corners and common inner radius r/lambda_hi. Start at g=0, with side ratios from the independent one-axis interval-safe widths about that center, and solve the exact one-variable LP for the largest common scale of that shape. Verify all 16 vertices at all corners. If the origin fails, try the exact affine midpoint inverse center, and report no certified box if that center also fails. Do not call a projection or a row radius a simultaneous coefficient width.",
+  "stage1": {
+    "range": "Finite-transfer exploratory stencil on the archived R1 transfer support, with exact samples q=1/4 and q=1/16. BKZ a3 = beta_R3/(kappa/2) in unit-gap variables; f0 multiplies s^4+t^4+u^4 in stripped h. Real parity-even couplings.",
+    "rows": "Try the fixed-t crossing-centered fourth Taylor moment of h and zeroth contour moment of stripped g, and compare MHV at zero new couplings. Retain explicit massless residues for g; do not infer a3 from an unsubtracted Taylor value alone. Only nonmaximal operators held fixed at this pilot order; mixing or missing terms must be reported.",
+    "transcription": "F33/F34 correct factors and rational crossing check with momentum-conserving spinors, including numerical normalization cross-check against the scalar massless limit or BKZ Sec. III.",
+    "poles": "Exact residue theorem for stripped F34 including s=0 and u=0 double poles (and finite fixed t); check the same normalization after multiplying back by the phase-stripped helicity factor.",
+    "tree_parity": "Check single and double a3 exchange against BKZ (3.12)-(3.17) in complex factorization kinematics (including all-plus and parity), pole-free f0 and a published tree bound or exchange formula in the same units.",
+    "coupled_caps": "Use one real parity-even BKZ (4.8) spectral Gram matrix per x,J, with both W and cap I-W PSD. Check the correct Wigner-weighted off-diagonal moment kernels and joint caps on a finite pilot stencil; independent component boxes do not pass.",
+    "rank": {"coordinates": ["a3", "f0"], "tolerance": "1/10000000000", "factor": 100, "rule": "A nonzero exact 2x2 transferred response at a frozen q, plus a finite nontrivial cap-based bound on both directions in the coupled finite pilot, with determinant magnitude and exclusion margin each exceeding factor*tolerance. Report separately any bare response whose pole contributions cancel in the actual contour."},
+    "consistency": "Test the pure-GR F35 diagonal rows at a3=f0=0 against the 24E boxes; document any provisional numerical consistency and its error. An N=8 recovery test is separate and cannot replace the pure-GR check, and pointwise amplitude differences do not prove incompatible Wilson boxes.",
+    "positive_controls": "DGV type-II tree control in the 24E box and a weakly coupled parity-even scalar exchange control with its matched chiral couplings. Test wherever their spectra and approximation apply; a narrow tree pole is a tree Gram/normalization benchmark, not a density bounded by the continuum cap.",
+    "negative_controls": "Flag a sign-deformed f0 control against its independently matched positive scalar-exchange residue (no generic sign claim), a stand-alone strong-coupling diagnostic at max|g|*lambda >= 3/10, and contradictory cutoffs via C5.",
+    "stop": "If any Stage 1 grade is not PASS, do not run Stage 2. A proven obstruction in this stencil, explicit data/transcription failure, failed evaluated control, and missing budget/data are distinct."
+  },
+  "stage2": {"support": "Full-spin and continuum-mass support for new rows", "enclosures": "Joint inner and outer enclosures over the frozen window, including the a3 Born-sourced soft dressing; report both new coefficient ranges at every window corner and comparison to R1-R4"}
+}

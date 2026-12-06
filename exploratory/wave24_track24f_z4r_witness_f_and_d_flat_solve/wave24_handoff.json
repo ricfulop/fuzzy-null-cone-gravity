@@ -1,0 +1,146 @@
+{
+  "track": "24F",
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "counts": {
+    "r0": 28,
+    "r2": 18,
+    "root_counts": {
+      "SU3c": 6,
+      "SU2L": 2,
+      "SU3h": 2,
+      "SLOT4": 2,
+      "SLOT5": 0
+    },
+    "centralizer_dim": 28,
+    "aligned_cartan_rank": 11,
+    "orbit": 13,
+    "stabilizer_dim": 15,
+    "u1_rank": 8,
+    "ward_reductions": 2,
+    "f_equations": 16,
+    "v1_dimension": 15,
+    "v2_dimension": 21
+  },
+  "terms": {
+    "cores": 22,
+    "rows": 57
+  },
+  "replay": {
+    "D_exact_zero": true,
+    "core": [
+      "n1"
+    ],
+    "F_monomial_squared_fi_units": "77",
+    "generic_F_flat": false
+  },
+  "variants": {
+    "V1": {
+      "starts": 39,
+      "best_residual_by_seed": [
+        0.7777777777777778,
+        0.5584934563625055,
+        0.7711056636246527
+      ],
+      "certified_draws": 0,
+      "best_certified_max_vev": null,
+      "exact_unit_bases": 3,
+      "incidence": {
+        "equations": [
+          "phib2",
+          "xb3",
+          "n2",
+          "phib3",
+          "phib4",
+          "phib7",
+          "x3",
+          "xb4",
+          "xb5",
+          "y3",
+          "y4"
+        ],
+        "exponent_rank": 5,
+        "deficit": 6,
+        "coefficient_pivots": {
+          "phib2": 19,
+          "xb3": 29,
+          "n2": 7,
+          "phib3": 20,
+          "phib4": 23,
+          "phib7": 26,
+          "x3": 40,
+          "xb4": 30,
+          "xb5": 33,
+          "y3": 44,
+          "y4": 50
+        },
+        "elimination_equations": [
+          "phib2"
+        ]
+      }
+    },
+    "V2": {
+      "starts": 39,
+      "best_residual_by_seed": [
+        0.16949345914552896,
+        0.16002371552409864,
+        0.07310339231922702
+      ],
+      "certified_draws": 0,
+      "best_certified_max_vev": null,
+      "exact_unit_bases": 0,
+      "incidence": {
+        "equations": [
+          "phib2",
+          "xb3",
+          "n2",
+          "phib3",
+          "phib4",
+          "phib7",
+          "x3",
+          "xb4",
+          "xb5",
+          "y3",
+          "y4"
+        ],
+        "exponent_rank": 5,
+        "deficit": 0,
+        "coefficient_pivots": {
+          "phib2": 19,
+          "xb3": 29,
+          "n2": 7,
+          "phib3": 20,
+          "phib4": 23,
+          "phib7": 26,
+          "x3": 40,
+          "xb4": 30,
+          "xb5": 33,
+          "y3": 44,
+          "y4": 50
+        },
+        "elimination_equations": null
+      }
+    }
+  },
+  "verdict": {
+    "variants": {
+      "V1": "F-OBSTRUCTED",
+      "V2": "UNDECIDED"
+    },
+    "stage2": "NOT-TRIGGERED",
+    "recommendation": "HOLD",
+    "strict_tier_A": "LEADING-ORDER OPERATOR-LEVEL PASS",
+    "tier_B": "UNASSESSED AT JOINT POINT",
+    "M02": "UNASSESSED AT JOINT POINT",
+    "next_computation": {
+      "task": "C1 minimum-input preflight for S, T, U and blow-up modes",
+      "local_core_hours": 4
+    }
+  },
+  "limits": {
+    "actual_worldsheet_couplings": false,
+    "higher_order_tail_bounded": false,
+    "C1": false,
+    "Link4": false,
+    "remote_spend_USD": 0
+  }
+}

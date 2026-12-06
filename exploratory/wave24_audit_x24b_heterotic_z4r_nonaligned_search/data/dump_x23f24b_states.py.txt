@@ -1,0 +1,11 @@
+import sys, json
+sys.dont_write_bytecode = True
+sys.path.insert(0, sys.argv[1])
+import engine as E
+st = E.all_states()
+out = []
+for s in st:
+    n = list(s['n']) if s['n'] is not None else [None]*6
+    out.append({"sector": list(s['sector']), "n": n, "w": [str(x) for x in s['psh']], "R2": list(s['R2'])})
+json.dump(out, open(sys.argv[2], 'w'))
+print(len(out))

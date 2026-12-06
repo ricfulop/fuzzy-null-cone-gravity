@@ -1,0 +1,318 @@
+{
+ "audit": "X24P",
+ "frozen_before": "any Stage 2 or Stage 3 Spark run; committed as the Task 0 gate",
+ "brief_sha256": "029282c75c39dc46f875ce2a80c9b4484d86a963fe0101a38d4fa56cf7f85fce",
+ "target": {
+  "commit": "99925516696aa2730ba11846063545de13d03381",
+  "freeze": "f608a02b83070f05fe43da5164cccd9bfc274d2a",
+  "folder": "exploratory/wave24_track24p_ikkt_su5_spark_cpu_pilot",
+  "claimed_verdict": "SU5-MARGINAL",
+  "claimed_grades": {
+   "admission": "PASS",
+   "blocks": "PASS",
+   "cross_start": "PASS",
+   "doubled_block": "PASS",
+   "dynamics": "FAIL",
+   "kernel": "PASS",
+   "phase": "FAIL",
+   "radial_cutoff": "FAIL",
+   "ward": "PASS",
+   "warmup": "PASS"
+  },
+  "claimed_numbers": {
+   "pooled_phase_modulus": 0.2137,
+   "pooled_phase_se": 0.0275,
+   "F2_N5": 0.3165,
+   "F3_N5": 0.3478,
+   "ledger_core_s": 5625.93,
+   "ledger_core_h": 1.5628,
+   "ledger_rows": 30,
+   "spread": {
+    "n_post": 4068,
+    "B": 182,
+    "K": 22,
+    "tau_max": 9.08,
+    "snr_nominal": 3.83,
+    "snr_doubled": 3.42,
+    "node_flag_rate": 0.0691,
+    "windings": 342
+   },
+   "near-commuting": {
+    "n_post": 3912,
+    "B": 147,
+    "K": 26,
+    "tau_max": 7.31,
+    "snr_nominal": 6.48,
+    "snr_doubled": 6.65,
+    "node_flag_rate": 0.065,
+    "windings": 297
+   },
+   "radial_cut_95": 3.3304,
+   "cross_start_pq_lambda2_z": -3.002,
+   "cross_start_phase_modulus_z": -1.48
+  }
+ },
+ "lineage": {
+  "kernel": "inputs/ikkt_a.py and inputs/ikkt_b.py byte-identical to 309b2bb4 (X24I) inputs = eaab1194 (23H)",
+  "sampler": "chain.py: Omelyan HMC plus Metropolis dilatation, adapted from X24I x24i.HMC0 (309b2bb4)",
+  "anchors": {
+   "24O": "6a991340923ad489606612383e025f98d1fc97e7",
+   "24I": "eefeaf0b054e809864cac72757271c0107540127",
+   "X24I": "309b2bb485d7ed4c1a0c0b34bf52ac31015986d7",
+   "23H": "eaab11948e7e03d846b5ee33844f7fa5599fabf9"
+  },
+  "never_copied": [
+   "24P kernel/",
+   "24P sampler.py"
+  ]
+ },
+ "compute": {
+  "authorized": "tracked CPU-only runs, backend ssh, host 100.76.107.42 (spark-0808); $0 remote spend",
+  "forbidden": [
+   "GPU",
+   "GB10",
+   "CUDA",
+   "Modal",
+   "raw ssh/scp/rsync",
+   "ricfulopdgx",
+   "spark-5da5.local",
+   "Complex Langevin",
+   "linear-contour deformation"
+  ],
+  "total_cap_core_s": 9000,
+  "stage_caps_core_s": {
+   "stage1": 1260,
+   "stage2": 1260,
+   "stage3": 5400,
+   "stage4": 1080
+  },
+  "guard": {
+   "max_load1": 16.0,
+   "min_mem_gb": 1.0,
+   "peak_est_GB": 0.5,
+   "mem_peak_factor": 2,
+   "threads_max": 1,
+   "backoff_wall_s": 20,
+   "admission_wait_wall_s": 1200
+  },
+  "submitting_stall_limit_s": 900,
+  "rss_rule": "peak RSS = ru_maxrss * 1024 bytes on Linux, ru_maxrss bytes on macOS",
+  "local_rule": "local packaging verification only (pytest, Lean, figures, replay analysis), each call <= 20 s, observed load1 logged"
+ },
+ "probe_a": {
+  "fixed_cases": 5,
+  "tolerances": {
+   "action_rel": 1e-12,
+   "phase_abs": 1e-12,
+   "force_rel": 1e-08,
+   "det_phase_abs": 1e-12,
+   "internal_phase": 1e-10,
+   "internal_logpf": 1e-09,
+   "pf2_det": 1e-10,
+   "reflection": 1e-10,
+   "fd_force_rel": 1e-07,
+   "sb_b_rel": 1e-12,
+   "archived_phase_abs": 1e-10,
+   "archived_obs_rel": 1e-10
+  },
+  "fd_dirs": 4,
+  "fd_seed": 2405241,
+  "min_chain_configs": 10,
+  "chain_config_rule": "8 unique archived chunk endpoints (the 6 chunk finals carry an archived phase record; the 2 chain starts do not) plus, per replay window, the exact-match sweeps of maximum radius, minimum radius and largest accepted node increment (sweeps followed by a radial refresh are skipped because the archived observables are pre-refresh)",
+  "replay_tolerance": {
+   "phase": 1e-08,
+   "obs": 1e-08,
+   "step": 1e-12,
+   "dH": 1e-06,
+   "node": 1e-06
+  },
+  "window_sweeps": 40,
+  "replay_windows": [
+   {
+    "start": "spread",
+    "chunk": 0,
+    "sweeps": 40
+   },
+   {
+    "start": "spread",
+    "chunk": 1,
+    "sweeps": 40
+   },
+   {
+    "start": "spread",
+    "chunk": 2,
+    "sweeps": 40
+   },
+   {
+    "start": "near-commuting",
+    "chunk": 0,
+    "sweeps": 405
+   },
+   {
+    "start": "near-commuting",
+    "chunk": 1,
+    "sweeps": 40
+   },
+   {
+    "start": "near-commuting",
+    "chunk": 2,
+    "sweeps": 250
+   }
+  ],
+  "replay_cpu_cap_s": 1500,
+  "starts_24p": {
+   "spread": {
+    "seed": 240501,
+    "isotropic_sigma": 0.45,
+    "cartan_sigma": 0
+   },
+   "near-commuting": {
+    "seed": 240502,
+    "isotropic_sigma": 0.18,
+    "cartan_sigma": 0.85
+   }
+  },
+  "grade_rules": {
+   "a_fixed": "PASS iff all 5 fixed cases meet action_rel, phase_abs, force_rel and det_phase_abs against both the 24P macOS replay and the 24P Spark kernel record, and meet the internal, Pf^2=det, reflection, FD-force and kernel-B tolerances; else FAIL",
+   "a_chain": "PASS iff at least min_chain_configs chain configurations pass every internal tolerance and every one with an archived record matches 24P's archived phase and observables within archived_* tolerances; FAIL if any configuration violates a tolerance; OPEN if fewer than min_chain_configs were evaluated"
+  }
+ },
+ "probe_b": {
+  "high_jump_rad": 1.5707963267948966,
+  "control_max_rad": 0.5,
+  "max_high": 24,
+  "controls": 8,
+  "levels": [
+   1,
+   2,
+   4
+  ],
+  "forced": [
+   {
+    "chunk": "near-commuting_2",
+    "sweep": 248
+   },
+   {
+    "chunk": "near-commuting_0",
+    "sweep": 404
+   }
+  ],
+  "refine_cpu_cap_s": 1200,
+  "grade_rules": {
+   "b_reversibility": "PASS iff for every refined trajectory and level rev_dx <= 1e-8, rev_dp <= 1e-8 and rev_dH <= 1e-7; else FAIL; OPEN if no trajectory refined",
+   "b_scaling": "Over high-jump trajectories with |dH(eps)| >= 1e-3: r = |dH(eps)|/|dH(eps/2)|; and over all high-jump trajectories q = end_dx[0]/end_dx[1] = |x_end(eps) - x_end(eps/2)| / |x_end(eps/2) - x_end(eps/4)|. PASS iff median r in [2.5, 6.5], at least 75% of r in [1.5, 10], and median q in [2.5, 6.5]; FAIL otherwise; OPEN if fewer than 4 qualifying trajectories",
+   "b_singular": "PASS iff every refined trajectory has finite evaluations and sigma_min/sigma_max >= 1e-12 of M at its deepest angular-|Pf| node (log|Pf| - 4d log(r^2/N)) and at its node of largest phase increment, both at step eps; else FAIL",
+   "b_replay": "PASS iff all six windows track the archive for >= window_sweeps sweeps; FAIL iff a discrete mismatch (L, accept, refresh) occurs within the first 10 sweeps of a window; OPEN otherwise",
+   "b_refinement": "informational: fraction of high-jump trajectories whose max node increment shrinks from eps to eps/4 and whose endpoint phase at eps agrees with eps/4 within 0.1 rad"
+  },
+  "selection": "high-jump: the forced targets if replayed, then exact-match trajectories with max node increment > high_jump_rad by decreasing increment, then protocol-equivalent trajectories recorded after a window left tolerance (flagged exact_match false), up to max_high; controls: accepted trajectories with increment < control_max_rad, evenly spaced, exact-match first, up to controls"
+ },
+ "probe_c": {
+  "estimator_text": "24P frozen statistics block: Geyer initial-positive monotone tau (half convention >= 0.5) on Re/Im phase, all 17 observables and real-reweighted influence functions; B = max(50, ceil(20 tau_max)); complex delete-block jackknife; doubled blocks 2B; radial cuts at pooled 95%/99% production radius quantiles with paired delete-block SE on 2B blocks and allowance max(3.5 SE_paired, 5% |original|)",
+  "radius_quantile_bins": [
+   [
+    0.0,
+    0.5
+   ],
+   [
+    0.5,
+    0.8
+   ],
+   [
+    0.8,
+    0.95
+   ],
+   [
+    0.95,
+    0.99
+   ],
+   [
+    0.99,
+    1.0
+   ]
+  ],
+  "bin_observables": [
+   "phase_re",
+   "phase_im",
+   "phase_modulus",
+   "S_B",
+   "commutator_ratio"
+  ],
+  "pf_modulus_note": "log|Pf| is not archived by 24P; per-bin log|Pf| comes from the identity log|Pf| = 192 log r + angular part and is evaluated only on exact-match replayed configurations",
+  "grade_rules": {
+   "c_identity": "PASS iff the independent recomputation reproduces 24P's archived n, tau_max, B, K, nominal and doubled phase/SE/SNR, Ward z, cross-start z and every cutoff shift within 1e-9 absolute (numbers) and 0.01 (z); else FAIL",
+   "c_robust": "for each start that fails the 95% cut, the phase-modulus paired z is recomputed with block sizes B and 4B (if >= 5 blocks) and a 2000-draw block bootstrap at 2B (seed 2405242); ROBUST iff the median |z| over the three alternatives is >= 3.0 in every failing start; else FRAGILE",
+   "c_assoc": "pooled production data, tail = radius above the pooled 95% quantile: z = (mean Re w in tail - mean Re w in bulk) / blocked SE of the difference; PASS iff z >= 3 and both starts have tail mean > bulk mean and the independent chain (if qualified) has tail mean > bulk mean; FAIL iff z < 2 or the start-wise signs differ; OPEN otherwise",
+   "c_equil": "PASS iff in each start (i) chunk-1 vs chunk-2 tail fraction |z| <= 3, (ii) first-half vs second-half radius mean |z| <= 3, (iii) >= 10 distinct tail excursions separated by more than tau_max sweeps, and (iv) the two starts' tail mean Re w agree within |z| <= 3; else FAIL",
+   "pq_lambda2": "classify cross-start pq_lambda2 z = -3.00 as FINITE-SAMPLE if the within-start half-vs-half drift |z| <= 3 in both starts and the doubled-block SE ratio is in [0.5, 2]; otherwise SLOW-DRIFT"
+  }
+ },
+ "probe_d": {
+  "seed": 2405249,
+  "start": {
+   "label": "audit-isotropic",
+   "isotropic_sigma": 0.3
+  },
+  "eps0": 0.09,
+  "traj_len": 0.5,
+  "delta": 0.03,
+  "node_monitor_every": 2,
+  "warmup_sweeps": 600,
+  "warmup_cpu_cap_s": 660,
+  "adapt_until": 400,
+  "adapt_batch": 50,
+  "target_accept": 0.8,
+  "eps_clip": [
+   0.03,
+   0.2
+  ],
+  "chunk_cpu_cap_s": 1170,
+  "stage_cpu_cap_s": 5340,
+  "max_chunks": 5,
+  "min_chunk_cpu_s": 300,
+  "sweep_margin_s": 10,
+  "min_post_warmup_sweeps": 1800,
+  "precision_plan": "c5 about 0.60 s/sweep for 24P's kernel; with 4 x 1170 s measurement chunks and an assumed 0.6 to 1.0 s/sweep the chain yields about 4,700 to 7,800 post-warm-up sweeps; with tau_phase about 3.5 the unit-modulus SE on |<w>| near 0.21 is about 0.030 to 0.038 (SNR about 5.5 to 7)",
+  "grade_rules": {
+   "d_phase": "z = (m - 0.2137)/sqrt(s^2 + 0.0275^2) with m, s the doubled-block jackknife |<w>| and SE of this chain (24P block rule); PASS iff |z| <= 2.5; TENSION iff 2.5 < |z| <= 3.5; FAIL iff |z| > 3.5; OPEN iff post-warm-up sweeps < 1800 or fewer than 10 blocks",
+   "d_ward": "PASS iff |z| <= 3.5 for PQ 4<S_B> against 432 (radial-sector check only)",
+   "d_cut": "sign and size of the 95% radial cutoff shift of |<w>| in this chain, at its own 95% quantile and at 24P's pooled cut 3.3304",
+   "d_nodes": "fraction of monitored accepted trajectories with max node increment > pi/2 (Omelyan position nodes, spacing eps/2)",
+   "d_c5": "production CPU seconds per sweep on spark-0808 aarch64"
+  },
+  "diagnostics": [
+   "accepted",
+   "dH",
+   "nsteps",
+   "eps",
+   "monitored",
+   "max_node_increment",
+   "winding",
+   "dilatation_accepted",
+   "logpf"
+  ]
+ },
+ "probe_e": {
+  "freeze_files": "files added by f608a02b, compared byte for byte at 99925516",
+  "d10_rule": "CLEAN iff the post-freeze pin (6ac2b8e9 -> 2c4af4a4 -> c8c56e11) changes no frozen file, no numerical tolerance and no kernel/sampler/analysis/verdict file, and the retry reran the full fixed-case comparison; GRADE-NEUTRAL iff tolerances and frozen files are unchanged but code outside the version check changed or the retry was partial, with the same portability grade either way; GRADE-CHANGING otherwise",
+  "d11_rule": "CLEAN iff every chunk boundary keeps positions, PCG64 state, step h and cumulative sweeps continuous and each archive's SHA-256 matches exactly one admitted ledger row; GRADE-NEUTRAL iff a discrepancy exists that changes no grade; GRADE-CHANGING otherwise",
+  "ledger_rule": "PASS iff the sum of core_s over all 24P ledger rows equals 5625.930 within 0.001 and 1.5628 core-h within 0.0001, and stays under the 7200 core-s cap; else FAIL",
+  "projection": {
+   "central": "log-linear in N^2 through the two largest measured N: m6 = m5 (m5/m4)^(11/9), m8 = m5 (m5/m4)^(39/9), with m4 = pooled 24I/X24I SU(4) = 0.5304 +- 0.0078 and m5 = inverse-variance pool of 24P (0.2137 +- 0.0275) and Probe D",
+   "refits": "F1, F2, F3 exactly as 24P's frozen scaling text, refit with the pooled m5",
+   "cost": "SNR-5 sweeps = max(2 tau_phase (1 - m^2) 25 / m^2, 10 B); B from 20 tau_max; tau from the worst measured SU(5) start; c_N = c5 ((N^2-1)/24)^3 with c5 the sweep-weighted measured SU(5) production CPU per sweep; plus 600 warm-up sweeps",
+   "su6_low_core_h": 16,
+   "llr_pilot": "16 wrapped-phase intervals x 2 replicas x 20 Robbins-Monro iterations x 50 sweeps = 32,000 sweeps at c_N, plus 600 warm-up sweeps per replica",
+   "llr_cpu_feasible_core_h": 30
+  }
+ },
+ "verdict_rules": {
+  "overall": "REFUTED if a_fixed FAIL or a_chain FAIL or d_phase FAIL or regrade DIFFERENT-VERDICT; else AMENDED if c_identity FAIL or e_ledger FAIL or procedural GRADE-CHANGING or regrade DIFFERENT-GRADES or d_phase TENSION or (dynamics REAL-HMC-INTEGRATION-DEFECT and d_phase != PASS); else CONFIRMED if dynamics REAL-HMC-INTEGRATION-DEFECT and d_phase PASS and radial EQUILIBRATION-DEFICIT and procedural CLEAN; else CONFIRMED-WITH-SCOPE",
+  "dynamics": "REAL-HMC-INTEGRATION-DEFECT if b_reversibility, b_scaling or b_singular is FAIL; BENIGN-ENDPOINT-ARTIFACT if all three PASS and b_replay is PASS or OPEN; UNRESOLVED otherwise",
+  "radial": "ESTIMATOR-ARTIFACT if c_identity FAIL or c_robust FRAGILE; else PHYSICAL-TAIL-OVERLAP if c_assoc PASS and c_equil PASS; COMBINED-TAIL-AND-EQUILIBRATION if c_assoc PASS and c_equil FAIL; EQUILIBRATION-DEFICIT if c_assoc FAIL and c_equil FAIL; UNRESOLVED otherwise",
+  "procedural": "GRADE-CHANGING if e_freeze FAIL or D10 or D11 is GRADE-CHANGING; GRADE-NEUTRAL if D10 or D11 is GRADE-NEUTRAL; CLEAN otherwise",
+  "strategy": "(d) HOLD if a_fixed FAIL, a_chain FAIL, d_phase FAIL, dynamics REAL-HMC-INTEGRATION-DEFECT or procedural GRADE-CHANGING; else (a) if su6_cost LOW (central SU(6) SNR-5 cost <= 16 core-h per start); else (b) if llr_pilot CPU-FEASIBLE (SU(6) pilot <= 30 core-h); else (c)",
+  "regrade": "SAME if the independent regrade of 24P's ten frozen gates equals the claimed grades; DIFFERENT-GRADES if some gate differs but 24P's frozen reducer still returns SU5-MARGINAL; DIFFERENT-VERDICT otherwise"
+ },
+ "scope": "Finite-N Euclidean massless SU(5) method audit. Not large-N symmetry breaking, not Lorentzian time, not dynamical (3+1)D emergence, not gravitational consistency. Radial Ward is a radial-sector check only."
+}

@@ -1,0 +1,383 @@
+{
+ "allowed_by_cap": [
+  "P2",
+  "F0",
+  "dP1"
+ ],
+ "controls_are_torus_involutions": true,
+ "gate": {
+  "load_1min": 15.53,
+  "waited_s": 0.0
+ },
+ "literature_controls": [
+  {
+   "arxiv": "0707.0298",
+   "charges": {
+    "D3": 1,
+    "D5": 1,
+    "D7": 1
+   },
+   "consistent_with_trace_claim": true,
+   "fi_rank_cap": 1,
+   "fixed": 1,
+   "gauge_group": "SO x U or Sp x U",
+   "geometry": "C3/Z3 (local dP0), fixed-point orientifold",
+   "node_trace": 1,
+   "nodes": 3,
+   "pairs": 1,
+   "pairs_plus_fixed_is_nodes": true,
+   "rank_k0": 3,
+   "rank_k0_is_nodes": true,
+   "ref": "Franco, Hanany, Krefl, Park, Uranga, Vegh, Dimers and Orientifolds, Table 5",
+   "trace_prediction": 1
+  },
+  {
+   "arxiv": "1706.06128",
+   "charges": {
+    "D3": 1,
+    "D5": 1,
+    "D7": 1
+   },
+   "consistent_with_trace_claim": true,
+   "fi_rank_cap": 1,
+   "fixed": 1,
+   "gauge_group": "SO/USp x SU",
+   "geometry": "dP0 quiver in a compact orientifold",
+   "node_trace": 1,
+   "nodes": 3,
+   "pairs": 1,
+   "pairs_plus_fixed_is_nodes": true,
+   "rank_k0": 3,
+   "rank_k0_is_nodes": true,
+   "ref": "Cicoli et al., Global Orientifolded Quivers with Inflation",
+   "trace_prediction": 1
+  },
+  {
+   "arxiv": "2007.14749",
+   "charges": {
+    "D3": 1,
+    "D5": 4,
+    "D7": 1
+   },
+   "consistent_with_trace_claim": false,
+   "fi_rank_cap": 2,
+   "fixed": 2,
+   "gauge_group": "SO x SU x SU x Sp (Omega_1) or Sp x SU x SU x SO (Omega_2)",
+   "geometry": "PdP3c, fixed-point orientifolds Omega_1 and Omega_2",
+   "node_trace": 2,
+   "nodes": 6,
+   "pairs": 2,
+   "pairs_plus_fixed_is_nodes": true,
+   "rank_k0": 6,
+   "rank_k0_is_nodes": true,
+   "ref": "Antinucci, Mancani, Riccioni, Infrared Duality in Unoriented Pseudo del Pezzo",
+   "trace_prediction": -2
+  },
+  {
+   "arxiv": "0707.0298",
+   "charges": {
+    "D3": 1,
+    "D5": 1,
+    "D7": 0
+   },
+   "consistent_with_trace_claim": false,
+   "fi_rank_cap": 0,
+   "fixed": 2,
+   "gauge_group": "Sp x Sp or Sp x SO",
+   "geometry": "C2/Z2 x C, fixed-point orientifold, first embedding",
+   "node_trace": 2,
+   "nodes": 2,
+   "pairs": 0,
+   "pairs_plus_fixed_is_nodes": true,
+   "rank_k0": 2,
+   "rank_k0_is_nodes": true,
+   "ref": "Franco, Hanany, Krefl, Park, Uranga, Vegh, Dimers and Orientifolds, Table 3",
+   "trace_prediction": 0
+  },
+  {
+   "arxiv": "0707.0298",
+   "charges": {
+    "D3": 1,
+    "D5": 1,
+    "D7": 0
+   },
+   "consistent_with_trace_claim": true,
+   "fi_rank_cap": 1,
+   "fixed": 0,
+   "gauge_group": "U",
+   "geometry": "C2/Z2 x C, fixed-point orientifold, second embedding",
+   "node_trace": 0,
+   "nodes": 2,
+   "pairs": 1,
+   "pairs_plus_fixed_is_nodes": true,
+   "rank_k0": 2,
+   "rank_k0_is_nodes": true,
+   "ref": "Franco, Hanany, Krefl, Park, Uranga, Vegh, Dimers and Orientifolds, Table 4",
+   "trace_prediction": 0
+  }
+ ],
+ "same_prediction_different_node_trace": [
+  "C2/Z2 x C"
+ ],
+ "scope_boundary_controls": [
+  {
+   "arxiv": "1304.0022",
+   "fi_parameters": 2,
+   "fi_sources": "one even Kahler modulus and one odd modulus b2",
+   "geometry": "two dP0 exchanged by the involution",
+   "h11_minus_positive": true,
+   "ref": "Cicoli, Krippendorf, Mayrhofer, Quevedo, Valandro, D3/D7 Branes at Singularities",
+   "sigma_fixes_S": false
+  }
+ ],
+ "surfaces": [
+  {
+   "cap_deficit": 0,
+   "cap_meets_r": true,
+   "fixed_nodes_if_trace_hypothesis": 1,
+   "image_pair_cap": 1,
+   "nodes": 3,
+   "pairs_if_trace_hypothesis": 1,
+   "picard_rank_r": 1,
+   "surface": "P2",
+   "trace_if_sigma_trivial_on_pic": 1
+  },
+  {
+   "cap_deficit": 0,
+   "cap_meets_r": true,
+   "fixed_nodes_if_trace_hypothesis": 0,
+   "image_pair_cap": 2,
+   "nodes": 4,
+   "pairs_if_trace_hypothesis": 2,
+   "picard_rank_r": 2,
+   "surface": "F0",
+   "trace_if_sigma_trivial_on_pic": 0
+  },
+  {
+   "cap_deficit": 0,
+   "cap_meets_r": true,
+   "fixed_nodes_if_trace_hypothesis": 0,
+   "image_pair_cap": 2,
+   "nodes": 4,
+   "pairs_if_trace_hypothesis": 2,
+   "picard_rank_r": 2,
+   "surface": "dP1",
+   "trace_if_sigma_trivial_on_pic": 0
+  },
+  {
+   "cap_deficit": 1,
+   "cap_meets_r": false,
+   "fixed_nodes_if_trace_hypothesis": null,
+   "image_pair_cap": 2,
+   "nodes": 5,
+   "pairs_if_trace_hypothesis": null,
+   "picard_rank_r": 3,
+   "surface": "dP2",
+   "trace_if_sigma_trivial_on_pic": -1
+  },
+  {
+   "cap_deficit": 1,
+   "cap_meets_r": false,
+   "fixed_nodes_if_trace_hypothesis": null,
+   "image_pair_cap": 3,
+   "nodes": 6,
+   "pairs_if_trace_hypothesis": null,
+   "picard_rank_r": 4,
+   "surface": "dP3",
+   "trace_if_sigma_trivial_on_pic": -2
+  },
+  {
+   "cap_deficit": 2,
+   "cap_meets_r": false,
+   "fixed_nodes_if_trace_hypothesis": null,
+   "image_pair_cap": 3,
+   "nodes": 7,
+   "pairs_if_trace_hypothesis": null,
+   "picard_rank_r": 5,
+   "surface": "dP4",
+   "trace_if_sigma_trivial_on_pic": -3
+  },
+  {
+   "cap_deficit": 2,
+   "cap_meets_r": false,
+   "fixed_nodes_if_trace_hypothesis": null,
+   "image_pair_cap": 4,
+   "nodes": 8,
+   "pairs_if_trace_hypothesis": null,
+   "picard_rank_r": 6,
+   "surface": "dP5",
+   "trace_if_sigma_trivial_on_pic": -4
+  },
+  {
+   "cap_deficit": 3,
+   "cap_meets_r": false,
+   "fixed_nodes_if_trace_hypothesis": null,
+   "image_pair_cap": 4,
+   "nodes": 9,
+   "pairs_if_trace_hypothesis": null,
+   "picard_rank_r": 7,
+   "surface": "dP6",
+   "trace_if_sigma_trivial_on_pic": -5
+  },
+  {
+   "cap_deficit": 3,
+   "cap_meets_r": false,
+   "fixed_nodes_if_trace_hypothesis": null,
+   "image_pair_cap": 5,
+   "nodes": 10,
+   "pairs_if_trace_hypothesis": null,
+   "picard_rank_r": 8,
+   "surface": "dP7",
+   "trace_if_sigma_trivial_on_pic": -6
+  },
+  {
+   "cap_deficit": 4,
+   "cap_meets_r": false,
+   "fixed_nodes_if_trace_hypothesis": null,
+   "image_pair_cap": 5,
+   "nodes": 11,
+   "pairs_if_trace_hypothesis": null,
+   "picard_rank_r": 9,
+   "surface": "dP8",
+   "trace_if_sigma_trivial_on_pic": -7
+  }
+ ],
+ "targets": {
+  "orome_AdS:82": {
+   "S": 82,
+   "combined_with_cap": {
+    "all_three": 91,
+    "all_three_cf_deleted": 90,
+    "per_target": 92,
+    "per_target_cf_deleted": 91
+   },
+   "coupled_bound_per_target": 92,
+   "fi_cap_obstructed": true,
+   "image_pair_cap": 3,
+   "neutral": {
+    "all_three": 88,
+    "all_three_cf_deleted": 87,
+    "per_target": 89,
+    "per_target_cf_deleted": 88
+   },
+   "r": 4,
+   "rank_obstructed_per_target_cf_deleted": true,
+   "required_neutral": 89,
+   "surface": "dP3"
+  },
+  "orome_AdS:86": {
+   "S": 86,
+   "combined_with_cap": {
+    "all_three": 91,
+    "all_three_cf_deleted": 90,
+    "per_target": 92,
+    "per_target_cf_deleted": 91
+   },
+   "coupled_bound_per_target": 92,
+   "fi_cap_obstructed": true,
+   "image_pair_cap": 3,
+   "neutral": {
+    "all_three": 88,
+    "all_three_cf_deleted": 87,
+    "per_target": 89,
+    "per_target_cf_deleted": 88
+   },
+   "r": 4,
+   "rank_obstructed_per_target_cf_deleted": true,
+   "required_neutral": 89,
+   "surface": "dP3"
+  },
+  "orome_AdS:87": {
+   "S": 87,
+   "combined_with_cap": {
+    "all_three": 90,
+    "all_three_cf_deleted": 89,
+    "per_target": 92,
+    "per_target_cf_deleted": 91
+   },
+   "coupled_bound_per_target": 92,
+   "fi_cap_obstructed": true,
+   "image_pair_cap": 2,
+   "neutral": {
+    "all_three": 88,
+    "all_three_cf_deleted": 87,
+    "per_target": 90,
+    "per_target_cf_deleted": 89
+   },
+   "r": 3,
+   "rank_obstructed_per_target_cf_deleted": true,
+   "required_neutral": 90,
+   "surface": "dP2"
+  },
+  "orome_dS:82": {
+   "S": 82,
+   "combined_with_cap": {
+    "all_three": 91,
+    "all_three_cf_deleted": 90,
+    "per_target": 92,
+    "per_target_cf_deleted": 91
+   },
+   "coupled_bound_per_target": 92,
+   "fi_cap_obstructed": true,
+   "image_pair_cap": 3,
+   "neutral": {
+    "all_three": 88,
+    "all_three_cf_deleted": 87,
+    "per_target": 89,
+    "per_target_cf_deleted": 88
+   },
+   "r": 4,
+   "rank_obstructed_per_target_cf_deleted": true,
+   "required_neutral": 89,
+   "surface": "dP3"
+  },
+  "orome_dS:86": {
+   "S": 86,
+   "combined_with_cap": {
+    "all_three": 91,
+    "all_three_cf_deleted": 90,
+    "per_target": 92,
+    "per_target_cf_deleted": 91
+   },
+   "coupled_bound_per_target": 92,
+   "fi_cap_obstructed": true,
+   "image_pair_cap": 3,
+   "neutral": {
+    "all_three": 88,
+    "all_three_cf_deleted": 87,
+    "per_target": 89,
+    "per_target_cf_deleted": 88
+   },
+   "r": 4,
+   "rank_obstructed_per_target_cf_deleted": true,
+   "required_neutral": 89,
+   "surface": "dP3"
+  },
+  "orome_dS:87": {
+   "S": 87,
+   "combined_with_cap": {
+    "all_three": 90,
+    "all_three_cf_deleted": 89,
+    "per_target": 92,
+    "per_target_cf_deleted": 91
+   },
+   "coupled_bound_per_target": 92,
+   "fi_cap_obstructed": true,
+   "image_pair_cap": 2,
+   "neutral": {
+    "all_three": 88,
+    "all_three_cf_deleted": 87,
+    "per_target": 90,
+    "per_target_cf_deleted": 89
+   },
+   "r": 3,
+   "rank_obstructed_per_target_cf_deleted": true,
+   "required_neutral": 90,
+   "surface": "dP2"
+  }
+ },
+ "trace_claim_counterexamples": [
+  "2007.14749 (PdP3c)",
+  "0707.0298 (C2/Z2 x C)"
+ ]
+}

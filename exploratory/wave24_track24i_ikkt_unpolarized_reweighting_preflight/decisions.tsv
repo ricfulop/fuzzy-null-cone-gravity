@@ -1,0 +1,20 @@
+id	method	reason
+D01	Integrate traceless SU(N) coordinates in trace-orthonormal order	U(1) modes decouple and compact gauge volume cancels in normalized gauge-invariant expectations.
+D02	Use bare quartic and 16-component Weyl fermions	Direct massless target; deformation limit diverges.
+D03	Use the irreducible finite spin configuration as per-N Pfaffian orientation	Mass-only anchor is singular and endpoint determinant square-root can lose signs.
+D04	Separate direct unit phase weights and trajectory phase increments	Coefficient of a full 2π wrap does not affect endpoint reweighting; coarse monitoring does not certify absence of zeros.
+D05	Use Cartesian HMC with a sparse exact radial conditional update	Retain angular interactions while refreshing scale; Ward is monitored on pre-refresh HMC points.
+D06	Use an independent explicit commutator, dense spin and Householder reference	Check determinant modulus, all force coordinates and absolute phase against separately assembled matrices.
+D07	Scope admissible quantities by absolute growth below degree 14	Retain Ward, radius and shape with finite second moments at each N; control bounded diagnostic tails.
+D08	Use aligned high-slot archive shape rows and radius-matched isotropic Gaussian rows	Retain the true polarized weights and expose finite-color rank effects.
+D09	Use maximum influence/autocorrelation times and fixed doubled blocks	Protect heavily correlated tails and denominator-sensitive ratio errors.
+D10	Use reflection-improved real ratios and archive complex estimates	Parity leaves the invariant observables fixed and conjugates their weights.
+D11	Use pooled quantile radii as fixed cutoffs within paired jackknife comparisons	Ensure identical cutoffs for both starts and avoid throwing away outliers in the primary estimate.
+D12	Require temporal traversal and contrast independent starts	Different initial radii and commutators test sampled mobility without conflating it with ergodicity.
+D13	Fit two-point exponential in color dimension, cost only from kernel timing	Projection is a heuristic stop rule and receives no large-N credit.
+D14	Use load guard, process CPU measurement and atomic resumable RNG checkpoints	Maintain local serial budget and evidence after interruption.
+D15	Compute every task grade and verdict from recorded criteria	Synthetic all-pass is reachable and grade mutations flip all verdict classes.
+D16	Freeze explicit projected-versus-direct verdict precedence	A weak projection cannot stand in for a qualified measured sign failure.
+D17	Use complete empirical shape histograms and archive rows with hashes	Avoid reading a selected gap, ordering or fixed-N rank as symmetry breaking.
+D18	Scope projected follow-up to a constrained pilot with measured overlap	Any scaling or wider density-of-states production requires separate authorization.
+D19	Reconstruct the Ward action at the saved radius for radial-cutoff comparisons	Coordinate alignment fix before inspecting SU(4) estimates. The primary Ward control stays before the periodic refresh, while cutoff and matched full Ward use 4 times the saved commutator ratio times (N R squared) squared. No thresholds or sampled rows change.

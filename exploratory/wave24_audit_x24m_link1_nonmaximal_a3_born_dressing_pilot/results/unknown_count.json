@@ -1,0 +1,215 @@
+{
+  "P_max": 16,
+  "a3_residue_D": [
+    {
+      "Res_nonzero": true,
+      "angle24_zero": true,
+      "glued_over_Res_is_one": true,
+      "square13_zero": true,
+      "t13_zero": true
+    },
+    {
+      "Res_nonzero": true,
+      "angle24_zero": true,
+      "glued_over_Res_is_one": true,
+      "square13_zero": true,
+      "t13_zero": true
+    },
+    {
+      "Res_nonzero": true,
+      "angle24_zero": true,
+      "glued_over_Res_is_one": true,
+      "square13_zero": true,
+      "t13_zero": true
+    }
+  ],
+  "configs": {
+    "4gamma_(++++)": {
+      "helicities_all_incoming": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_contacts_by_P": {
+        "10": 1,
+        "12": 2,
+        "14": 1,
+        "16": 2,
+        "4": 1,
+        "6": 1,
+        "8": 1
+      },
+      "minimal_P": 4,
+      "residual_bose_group_order": 24,
+      "total_P_le_12": 6,
+      "total_P_le_16": 9
+    },
+    "4gamma_(+++-)": {
+      "helicities_all_incoming": [
+        1,
+        1,
+        1,
+        -1
+      ],
+      "local_contacts_by_P": {
+        "10": 1,
+        "12": 1,
+        "14": 1,
+        "16": 1,
+        "6": 1
+      },
+      "minimal_P": 6,
+      "residual_bose_group_order": 6,
+      "total_P_le_12": 3,
+      "total_P_le_16": 5
+    },
+    "4gamma_(++--)": {
+      "helicities_all_incoming": [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "local_contacts_by_P": {
+        "10": 2,
+        "12": 3,
+        "14": 3,
+        "16": 4,
+        "4": 1,
+        "6": 1,
+        "8": 2
+      },
+      "minimal_P": 4,
+      "residual_bose_group_order": 4,
+      "total_P_le_12": 9,
+      "total_P_le_16": 16
+    },
+    "A_gamma++_h++": {
+      "helicities_all_incoming": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "local_contacts_by_P": {
+        "10": 3,
+        "12": 3,
+        "14": 4,
+        "16": 4,
+        "6": 2,
+        "8": 2
+      },
+      "minimal_P": 6,
+      "residual_bose_group_order": 4,
+      "total_P_le_12": 10,
+      "total_P_le_16": 18
+    },
+    "B_gamma++_h--": {
+      "helicities_all_incoming": [
+        1,
+        1,
+        -2,
+        -2
+      ],
+      "local_contacts_by_P": {
+        "10": 2,
+        "12": 2,
+        "14": 3,
+        "16": 3,
+        "6": 1,
+        "8": 1
+      },
+      "minimal_P": 6,
+      "residual_bose_group_order": 4,
+      "total_P_le_12": 6,
+      "total_P_le_16": 12
+    },
+    "C_gamma++_h+-": {
+      "helicities_all_incoming": [
+        1,
+        1,
+        2,
+        -2
+      ],
+      "local_contacts_by_P": {
+        "10": 1,
+        "12": 1,
+        "14": 2,
+        "16": 2
+      },
+      "minimal_P": 10,
+      "residual_bose_group_order": 2,
+      "total_P_le_12": 2,
+      "total_P_le_16": 6
+    },
+    "D_gamma+-_h++": {
+      "helicities_all_incoming": [
+        1,
+        -1,
+        2,
+        2
+      ],
+      "local_contacts_by_P": {
+        "10": 1,
+        "12": 2,
+        "14": 2,
+        "16": 3,
+        "8": 1
+      },
+      "minimal_P": 8,
+      "residual_bose_group_order": 2,
+      "total_P_le_12": 4,
+      "total_P_le_16": 9
+    },
+    "E_gamma+-_h+-": {
+      "helicities_all_incoming": [
+        1,
+        -1,
+        2,
+        -2
+      ],
+      "local_contacts_by_P": {
+        "10": 2,
+        "12": 3,
+        "14": 4,
+        "16": 5,
+        "8": 1
+      },
+      "minimal_P": 8,
+      "residual_bose_group_order": 1,
+      "total_P_le_12": 6,
+      "total_P_le_16": 15
+    }
+  },
+  "prime": "2^61-1",
+  "unknowns": {
+    "light_spectrum_inputs": [
+      "SM charged-particle one-loop photon amplitudes (gamma gamma -> gamma gamma, gamma gamma -> h h, gamma h -> gamma h) below M_gap: the whole SM is light at M_gap ~ 3e17-1.2e18 GeV",
+      "graviton-photon loops of Einstein-Maxwell (four-photon MHV with a graviton and N_V vectors: 2603.15755 eq. (D.4))",
+      "graviton loops in the mixed amplitudes (one-loop gamma h -> gamma h in GR; not located in verified sources)",
+      "the IR scheme: a common finite-transfer conversion of every channel to 24E's ln E window"
+    ],
+    "mixed_rows_contain_MHV_g_k": false,
+    "new_four_photon_contacts_P_le_12": 18,
+    "new_four_photon_contacts_P_le_16": 30,
+    "new_graviton_photon_contacts_P_le_12": 28,
+    "new_graviton_photon_contacts_P_le_16": 60,
+    "three_point_couplings": {
+      "RFF even (beta / kappa_1)": 1,
+      "RFF odd": 1,
+      "R^3 even (a3)": 1,
+      "R^3 odd": 1
+    },
+    "three_point_parity_even": 2
+  },
+  "validation_four_photon": {
+    "P4": 2,
+    "P6": 3,
+    "expected_P4_P6": [
+      2,
+      3
+    ],
+    "source": "2203.08164 eq. (2.12): g2, f2 at four derivatives; g3, f3, h3 next"
+  }
+}

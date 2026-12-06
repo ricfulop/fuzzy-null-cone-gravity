@@ -1,0 +1,415 @@
+{
+  "adversarial": [
+    {
+      "expected": "UNDECIDED",
+      "name": "A01_tampered_evidence_bytes",
+      "own": "UNDECIDED",
+      "reason": "no verified finite-transfer enclosure"
+    },
+    {
+      "expected": "UNDECIDED",
+      "name": "A02_right_path_wrong_hash",
+      "own": "UNDECIDED",
+      "reason": "no verified finite-transfer enclosure"
+    },
+    {
+      "expected": "UNDECIDED",
+      "name": "A03_right_path_other_real_commit",
+      "own": "UNDECIDED",
+      "reason": "no verified finite-transfer enclosure"
+    },
+    {
+      "expected": "INVALID",
+      "name": "A04_attested_but_misnormalized_mass_powers",
+      "own": "INVALID",
+      "reason": "light content or normalization off the certified N=8 slice"
+    },
+    {
+      "expected": "INVALID",
+      "name": "A05_allowlisted_misnormalized_units",
+      "own": "INVALID",
+      "reason": "light content or normalization off the certified N=8 slice"
+    },
+    {
+      "expected": "INVALID",
+      "name": "A06_allowlisted_wrong_cap",
+      "own": "INVALID",
+      "reason": "cap normalization must be x^-3"
+    },
+    {
+      "expected": "UNDECIDED",
+      "name": "A07_allowlisted_rescaled_by_8pi",
+      "own": "UNDECIDED",
+      "reason": "between inner and outer sets"
+    },
+    {
+      "expected": "UNDECIDED",
+      "name": "A08_conversion_box_too_narrow",
+      "own": "UNDECIDED",
+      "reason": "reviewed conversion box narrower than the converted image"
+    },
+    {
+      "expected": "PASS",
+      "name": "A09_conversion_box_adequate",
+      "own": "PASS",
+      "reason": "reviewed conversion"
+    },
+    {
+      "expected": "PASS",
+      "name": "A10_lnE_lower_edge_point",
+      "own": "PASS",
+      "reason": "reviewed native"
+    },
+    {
+      "expected": "PASS",
+      "name": "A11_lnE_upper_edge_point",
+      "own": "PASS",
+      "reason": "reviewed native"
+    },
+    {
+      "expected": "INVALID",
+      "name": "A12_lnE_below_lower_edge",
+      "own": "INVALID",
+      "reason": "lnE outside the closed frozen rectangle"
+    },
+    {
+      "expected": "INVALID",
+      "name": "A13_lnE_above_upper_edge",
+      "own": "INVALID",
+      "reason": "lnE outside the closed frozen rectangle"
+    },
+    {
+      "expected": "PASS",
+      "name": "A14_E_just_inside_lower_edge",
+      "own": "PASS",
+      "reason": "reviewed native"
+    },
+    {
+      "expected": "INVALID",
+      "name": "A15_E_just_below_lower_edge",
+      "own": "INVALID",
+      "reason": "E outside the closed frozen rectangle"
+    },
+    {
+      "expected": "INVALID",
+      "name": "A16_E_just_above_upper_edge",
+      "own": "INVALID",
+      "reason": "E outside the closed frozen rectangle"
+    },
+    {
+      "expected": "PASS",
+      "name": "A17_lambda_closed_full_window",
+      "own": "PASS",
+      "reason": "reviewed native"
+    },
+    {
+      "expected": "INVALID",
+      "name": "A18_lambda_below_edge",
+      "own": "INVALID",
+      "reason": "lambda outside the closed frozen rectangle"
+    },
+    {
+      "expected": "UNDECIDED",
+      "name": "A19_extra_field_rider",
+      "own": "UNDECIDED",
+      "reason": "no verified finite-transfer enclosure"
+    },
+    {
+      "expected": "UNDECIDED",
+      "name": "A20_provenance_extra_key",
+      "own": "UNDECIDED",
+      "reason": "no verified finite-transfer enclosure"
+    },
+    {
+      "expected": "UNDECIDED",
+      "name": "A21_equivalent_rational_spelling",
+      "own": "UNDECIDED",
+      "reason": "no verified finite-transfer enclosure"
+    },
+    {
+      "expected": "INVALID",
+      "name": "A22_float_lambda",
+      "own": "INVALID",
+      "reason": "exact rationals must be JSON strings or integers"
+    },
+    {
+      "expected": "UNDECIDED",
+      "name": "A23_conversion_wrong_target",
+      "own": "UNDECIDED",
+      "reason": "no verified finite-transfer enclosure"
+    },
+    {
+      "expected": "PASS",
+      "name": "A25_E_just_inside_upper_edge",
+      "own": "PASS",
+      "reason": "reviewed native"
+    },
+    {
+      "expected": "UNDECIDED",
+      "name": "A24_admission_missing_evidence",
+      "own": "UNDECIDED",
+      "reason": "no verified finite-transfer enclosure"
+    }
+  ],
+  "archived": [
+    {
+      "group": "24E",
+      "name": "I1_E_above_W1",
+      "raw": "INVALID",
+      "reviewed": "INVALID",
+      "v1": "INVALID"
+    },
+    {
+      "group": "24E",
+      "name": "I2_lambda_outside",
+      "raw": "INVALID",
+      "reviewed": "INVALID",
+      "v1": "INVALID"
+    },
+    {
+      "group": "24E",
+      "name": "I3_cap_x4",
+      "raw": "INVALID",
+      "reviewed": "INVALID",
+      "v1": "INVALID"
+    },
+    {
+      "group": "24E",
+      "name": "I4_light_SM",
+      "raw": "INVALID",
+      "reviewed": "INVALID",
+      "v1": "INVALID"
+    },
+    {
+      "group": "24E",
+      "name": "I5_off_slice",
+      "raw": "INVALID",
+      "reviewed": "INVALID",
+      "v1": "INVALID"
+    },
+    {
+      "group": "24E",
+      "name": "NC1_strong_negative_g0",
+      "raw": "UNDECIDED",
+      "reviewed": "REJECT",
+      "v1": "REJECT"
+    },
+    {
+      "group": "24E",
+      "name": "NC2_minus_1e6_T6",
+      "raw": "UNDECIDED",
+      "reviewed": "REJECT",
+      "v1": "REJECT"
+    },
+    {
+      "group": "24E",
+      "name": "NC3_plus_1e6_T6",
+      "raw": "UNDECIDED",
+      "reviewed": "REJECT",
+      "v1": "REJECT"
+    },
+    {
+      "group": "24E",
+      "name": "PC1_T6",
+      "raw": "UNDECIDED",
+      "reviewed": "PASS",
+      "v1": "PASS"
+    },
+    {
+      "group": "24E",
+      "name": "PC2_T6_box",
+      "raw": "UNDECIDED",
+      "reviewed": "PASS",
+      "v1": "PASS"
+    },
+    {
+      "group": "24E",
+      "name": "PC3_string_tree_box",
+      "raw": "UNDECIDED",
+      "reviewed": "PASS",
+      "v1": "PASS"
+    },
+    {
+      "group": "24E",
+      "name": "PC4_origin",
+      "raw": "UNDECIDED",
+      "reviewed": "PASS",
+      "v1": "PASS"
+    },
+    {
+      "group": "24E",
+      "name": "U1",
+      "raw": "UNDECIDED",
+      "reviewed": "UNDECIDED",
+      "v1": "UNDECIDED"
+    },
+    {
+      "group": "24E",
+      "name": "X1_T6_E_form",
+      "raw": "UNDECIDED",
+      "reviewed": "PASS",
+      "v1": "PASS"
+    },
+    {
+      "group": "24E",
+      "name": "nearby_negative_g0_eighth",
+      "raw": "UNDECIDED",
+      "reviewed": "PASS",
+      "v1": "PASS"
+    },
+    {
+      "group": "24E",
+      "name": "nearby_negative_g2_only",
+      "raw": "UNDECIDED",
+      "reviewed": "PASS",
+      "v1": "PASS"
+    },
+    {
+      "group": "24E",
+      "name": "nearby_reverse_T6",
+      "raw": "UNDECIDED",
+      "reviewed": "PASS",
+      "v1": "PASS"
+    },
+    {
+      "group": "X24E",
+      "name": "N8_Virasoro_Shapiro_tree",
+      "raw": "UNDECIDED",
+      "reviewed": "PASS",
+      "v1": "PASS"
+    },
+    {
+      "group": "X24E",
+      "name": "W1_one_tick",
+      "raw": "INVALID",
+      "reviewed": "INVALID",
+      "v1": "INVALID"
+    },
+    {
+      "group": "X24E",
+      "name": "W2_one_tick",
+      "raw": "INVALID",
+      "reviewed": "INVALID",
+      "v1": "INVALID"
+    },
+    {
+      "group": "X24E",
+      "name": "below_frozen_but_W2_safe",
+      "raw": "INVALID",
+      "reviewed": "INVALID",
+      "v1": "PASS"
+    },
+    {
+      "group": "X24E",
+      "name": "float_coefficient",
+      "raw": "INVALID",
+      "reviewed": "INVALID",
+      "v1": "INVALID"
+    },
+    {
+      "group": "X24E",
+      "name": "inner_above",
+      "raw": "UNDECIDED",
+      "reviewed": "UNDECIDED",
+      "v1": "UNDECIDED"
+    },
+    {
+      "group": "X24E",
+      "name": "inner_equality",
+      "raw": "UNDECIDED",
+      "reviewed": "PASS",
+      "v1": "PASS"
+    },
+    {
+      "group": "X24E",
+      "name": "keyhole_zero_unsubstantiated",
+      "raw": "UNDECIDED",
+      "reviewed": "UNDECIDED",
+      "v1": "PASS"
+    },
+    {
+      "group": "X24E",
+      "name": "missing_norm",
+      "raw": "INVALID",
+      "reviewed": "INVALID",
+      "v1": "INVALID"
+    },
+    {
+      "group": "X24E",
+      "name": "negative_tolerance",
+      "raw": "INVALID",
+      "reviewed": "INVALID",
+      "v1": "INVALID"
+    },
+    {
+      "group": "X24E",
+      "name": "nonpositive_E",
+      "raw": "INVALID",
+      "reviewed": "INVALID",
+      "v1": "INVALID"
+    },
+    {
+      "group": "X24E",
+      "name": "outer_above",
+      "raw": "UNDECIDED",
+      "reviewed": "REJECT",
+      "v1": "REJECT"
+    },
+    {
+      "group": "X24E",
+      "name": "outer_equality",
+      "raw": "UNDECIDED",
+      "reviewed": "UNDECIDED",
+      "v1": "UNDECIDED"
+    },
+    {
+      "group": "X24E",
+      "name": "strong_contact",
+      "raw": "UNDECIDED",
+      "reviewed": "REJECT",
+      "v1": "REJECT"
+    },
+    {
+      "group": "X24E",
+      "name": "strong_coupling",
+      "raw": "INVALID",
+      "reviewed": "INVALID",
+      "v1": "INVALID"
+    },
+    {
+      "group": "X24E",
+      "name": "two_cutoffs_disagree",
+      "raw": "INVALID",
+      "reviewed": "INVALID",
+      "v1": "PASS"
+    },
+    {
+      "group": "X24E",
+      "name": "uncertain_sign_strong",
+      "raw": "UNDECIDED",
+      "reviewed": "UNDECIDED",
+      "v1": "UNDECIDED"
+    },
+    {
+      "group": "X24E",
+      "name": "unknown_scheme",
+      "raw": "UNDECIDED",
+      "reviewed": "UNDECIDED",
+      "v1": "INVALID"
+    },
+    {
+      "group": "X24E",
+      "name": "window_both_closed",
+      "raw": "UNDECIDED",
+      "reviewed": "PASS",
+      "v1": "PASS"
+    },
+    {
+      "group": "X24E",
+      "name": "wrong_dimension",
+      "raw": "INVALID",
+      "reviewed": "INVALID",
+      "v1": "INVALID"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "track": "24L",
+  "title": "C1 route c: CFI section 6.2 chiral metric-flux SUSY AdS minimum (hep-th/0506066v3)",
+  "status": "FROZEN",
+  "frozen_on": "2026-12-04",
+  "base_commit": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "rule": "This file is frozen before any minimum is solved. Later commits may add results files but never edit this file; the verdict code reads its thresholds from here.",
+  "pre_gate_disclosure": "Before freezing, only literature was read (no minimum solved, no spectrum computed). The reading flagged three risks that the frozen checks are designed to test, not assume: (i) Aldazabal-Font 0712.1021 identify the CFI metric-flux AdS class with S3xS3 (compact so(4)); (ii) Villadoro-Zwirner hep-th/0602120 and Marchesano hep-th/0603210 require the Freed-Witten/closure condition off shell, whereas CFI evaluate it at the vacuum; (iii) Font-Herraez-Ibanez 1912.03317 report no KK/AdS scale separation for this vacuum class. Each enters as a check with a PASS branch that is reachable.",
+  "conventions": {
+    "orientifold": "Type IIA T6/(Omega (-1)^F_L I_3) of CFI section 6.2: sigma: eta^i -> eta^i, eta^(i+3) -> -eta^(i+3) (i=1,2,3). No further orbifold quotient in section 6.2; the Z2xZ2 of CFI section 2.2 only restricts which structure constants are switched on.",
+    "structure_equations": "d eta^P = -(1/2) omega^P_MN eta^M ^ eta^N; dual left-invariant vector fields obey [Z_M, Z_N] = omega^P_MN Z_P (CFI eqs. ocon, zal).",
+    "metric_flux_map": {
+      "a1": "omega^1_56", "a2": "omega^2_64", "a3": "omega^3_45",
+      "b11": "-omega^1_23", "b12": "omega^4_53", "b13": "omega^4_26",
+      "b21": "omega^5_34", "b22": "-omega^2_31", "b23": "omega^5_61",
+      "b31": "omega^6_42", "b32": "omega^6_15", "b33": "-omega^3_12",
+      "source": "CFI eq. abmatrix"
+    },
+    "three_form_basis": "alpha0=eta^123, beta0=eta^456, alpha1=eta^1 eta^5 eta^6, beta1=eta^4 eta^2 eta^3, alpha2=eta^4 eta^2 eta^6, beta2=eta^1 eta^5 eta^3, alpha3=eta^4 eta^5 eta^3, beta3=eta^1 eta^2 eta^6 (CFI eq. abbasis with x^i->eta^i, y^i->eta^(i+3)); omega_i = -eta^i ^ eta^(i+3) is the odd 2-form basis (sign is the CFI orientation convention; only even powers enter the metric).",
+    "fluxes_section_6_2": {
+      "m": 4, "a_i": 16, "b_ij_offdiag": 4, "b_ii": -4,
+      "h_i": "h (free, common)", "q_i": "h - 2", "h0": "-12 h", "e0": 0, "e_i": 0,
+      "source": "CFI eq. canflux and the text after it (h0 = -12 h_i from eq. finetune); e0 = c1 = 0 is the example CFI evaluate"
+    },
+    "flux_grid": {
+      "h_values": [4, 6, 8, 10, 12, 16, 24, 32, 48, 96, 192],
+      "primary_h": 8,
+      "limit": "h -> infinity (lambda0 = 1 + 24/h0 -> 1)",
+      "family_parameter": "kappa = 27 a^2 (e0 a - c1 h0) / (m h0^3), the only place e0 and c1 enter CFI eq. cubice; the control supremum is taken over the whole allowed (lambda0, lambda) domain, not only the grid"
+    },
+    "quantization": {
+      "primary": "Q-even: every flux coefficient an even integer in the CFI integral eta basis (CFI section 2.1: 'to avoid subtleties with exotic orientifold planes we take the coefficients to be even').",
+      "sensitivity": "Q-8: multiples of 8 (CFI section 6.1 Z2xZ2 examples: 'fluxes quantized in units of 8'). X24A quoted units of 8; this gate tests which reading section 6.2 obeys.",
+      "topological_note": "If the algebra is compact so(4) (check G02) the cover is S3xS3 with b2 = b4 = 0, b3 = 2: F2 and F4 then carry no cohomological quanta, and the H, F0, F6 periods are evaluated on the closed S3 orbits (check G06)."
+    },
+    "kahler_potential": "K = -log(S+Sbar) - sum_k log(U_k+Ubar_k) - sum_i log(T_i+Tbar_i); S = s + i sigma, U_k = u_k + i mu_k, T_i = t_i + i v_i (real parts are saxions).",
+    "superpotential": "W = e0 + i h0 S + sum_i [(i e_i - a_i S - b_ii U_i - sum_(j != i) b_ij U_j) T_i - i h_i U_i] - q1 T2 T3 - q2 T1 T3 - q3 T1 T2 + i m T1 T2 T3 (CFI eq. wa); W_Q = -sum_IJ A_IJ Ttilde_I Utilde_J with Ttilde = (i, T1, T2, T3), Utilde = (S, U1, U2, U3), A rows (-h0, h1, h2, h3), (a_i, b_i1, b_i2, b_i3) (CFI eq. amatrix).",
+    "potential": "V = e^K [ sum_a |(phi_a + phibar_a) d_a W - W|^2 - 3 |W|^2 ], identical to e^K (K^(a abar) D_a W conj(D_a W) - 3|W|^2) for this K.",
+    "units_and_masses": "M_P = 1. Lagrangian (1/2)R - K_(a abar) d phi d phibar - V. AdS radius L^2 = 3/|V0|. For real fields x (Re, Im of each phi_a) the kinetic metric is G = diag(1/(2 Re phi_a)^2) and m^2 = eig((1/2) G^-1 Hess V); reported as m^2 L^2. BF bound m^2 L^2 >= -9/4.",
+    "d6_stacks": {
+      "a": {"N": 4, "wrapping": [[1, 0], [3, 1], [3, -1]]},
+      "b": {"N": 1, "wrapping": [[0, 1], [1, 0], [0, -1]]},
+      "c": {"N": 1, "wrapping": [[0, 1], [0, -1], [1, 0]]},
+      "h1": {"N": 3, "wrapping": [[2, 1], [1, 0], [2, -1]]},
+      "h2": {"N": 3, "wrapping": [[2, 1], [2, -1], [1, 0]]},
+      "o": {"N": 4, "wrapping": [[1, 0], [1, 0], [1, 0]]},
+      "mirrors": "(n, m) -> (n, -m) in every factor",
+      "source": "CFI Table modelito; O6 contribution 16 on the right of the first tadpole (CFI eq. tadodhhh)"
+    },
+    "u1_and_stueckelberg": "c^a = (m1 m2 m3, m1 n2 n3, n1 m2 n3, n1 n2 m3) (CFI eq. bf). The U(1)_a gauge transformation shifts (Im S, Im U1, Im U2, Im U3) by eps N_a c'^a with c'^a = (c0, -c1, -c2, -c3) (CFI eq. higgs). The shift is constant (BF coupling dual), so W is gauge invariant off shell iff A c'^a = 0 (all four rows)."
+  },
+  "checks": [
+    {"id": "G01", "name": "metric-flux Jacobi", "method": "exact integers: the 12 CFI constraints (eq. jacb) and the full identity omega^P_[MN omega^S_R]P = 0 for all index triples, plus unimodularity omega^P_PN = 0", "pass": "all zero", "type": "certified"},
+    {"id": "G02", "name": "Lie algebra identification", "method": "exact Killing form K_MN = omega^P_MR omega^R_NP; signature; if negative definite, construct an explicit su(2)+su(2) basis and verify all brackets exactly", "pass": "recorded (diagnostic, no grade by itself); determines the compact space used by G06, G18, G20", "type": "certified"},
+    {"id": "G03", "name": "H Bianchi", "method": "exact d H = 0 for H = h0 beta0 + sum h_i beta_i using d of left-invariant forms; record whether H is exact (H = dB with B left-invariant)", "pass": "dH = 0", "type": "certified"},
+    {"id": "G04", "name": "RR tadpoles with metric flux", "method": "exact evaluation of the four CFI tadpole equations (tadodhhh) with branes and the O6 term 16, for every h in the grid; plus the smeared F2 Bianchi identity as a 3-form equation and closure of the total source current", "pass": "all four residuals exactly 0 and total current closed", "type": "certified"},
+    {"id": "G05", "name": "flux quantization", "method": "Q-even and Q-8 tests on (m, a_i, b_ij, h0, h_i, q_i, e0, e_i) for each grid h; on the compact cover: H periods over closed S3 orbits", "pass": "Q-even passes for the primary h", "type": "certified"},
+    {"id": "G06", "name": "topological periods on the compact space", "method": "if G02 gives so(4): pull back H, F-forms and the sigma action to the closed su(2) orbits; record [H] and which fluxes are topological", "pass": "recorded (diagnostic)", "type": "certified"},
+    {"id": "G07", "name": "SUSY F-terms, all closed moduli", "method": "solve CFI eqs. newv, cubice, newt, fixsu exactly (algebraic numbers) and verify D_phi W = 0 for all 7 complex fields of the anisotropic W, exactly (minimal-polynomial reduction) and to 60 digits", "pass": "all 14 real residuals exactly 0", "type": "certified"},
+    {"id": "G08", "name": "geometric regime", "method": "s, u_k, t_i > 0 at the solution", "pass": "all positive", "type": "certified"},
+    {"id": "G09", "name": "D-terms", "method": "calibration angles sum_i theta_i (tan theta_i = tau_i m_i / n_i with the vacuum tau_i) for each stack and mirror; FI term vanishes iff sum = 0 mod 2 pi with Re > 0", "pass": "every stack calibrated", "type": "certified"},
+    {"id": "G10", "name": "Freed-Witten, CFI on-shell form (sensitivity)", "method": "integral over Pi_a of (H + d J_c) at the vacuum T_i = T (CFI eq. fwmetric 'evaluated at the appropriate vacuum')", "pass": "zero for every stack; reported only, does not grade", "type": "certified"},
+    {"id": "G11", "name": "Freed-Witten / closure, off-shell (grading form)", "method": "(a) Villadoro-Zwirner off-shell gauge invariance A c'^a = 0 for each stack; (b) closure of the factorizable chain: the Chevalley-Eilenberg boundary of V1^V2^V3 (V_i = n_i Z_i + m_i Z_(i+3)) vanishes in Lambda^2 g, equivalently int_Pi dX = 0 for all 15 left-invariant 2-forms X", "pass": "(a) and (b) hold for every stack", "type": "certified"},
+    {"id": "G12", "name": "closed-string mass matrix", "method": "full 14x14 real Hessian of V at the solution with the canonical metric; eigenvalues m^2 L^2 to 60 digits; the S3 permutation symmetry of the isotropic fluxes is used only as a cross-check", "pass": "computed", "type": "numerical (60-digit) with exact zero modes"},
+    {"id": "G13", "name": "independent implementation", "method": "fermion mass route: N = (2 Re phi_a)(2 Re phi_b) nabla_a D_b W / |W| (Takagi values mu), m^2 L^2 = mu^2 +- mu - 2; compare with G12", "pass": "agreement to 1e-30 on every eigenvalue", "type": "numerical cross-check"},
+    {"id": "G14", "name": "Stueckelberg mixing", "method": "rank of the U(1) shift vectors c'^a; overlap of the gauged directions with the axion directions that enter W (non-zero overlap with A c' != 0 means the gauging is inconsistent)", "pass": "gauged directions lie in ker A", "type": "certified"},
+    {"id": "G15", "name": "physical massless scalars", "method": "dimension of the zero-eigenvalue space of the closed Hessian minus directions eaten by a consistent Stueckelberg gauging; exact zero modes certified by an exact shift symmetry of K and W", "pass": "count = 0", "type": "certified for the exact zero modes"},
+    {"id": "G16", "name": "BF bound", "method": "every m^2 L^2 >= -9/4 with margin larger than the numerical error", "pass": "all", "type": "numerical with exact multiplet relation"},
+    {"id": "G17", "name": "lifted-axion rule", "method": "for each massless direction: is there a named term in the frozen leading-order potential (closed EFT of CFI section 6.2 plus the literal D6 sector) that gives it nonzero mass?", "pass": "every massless direction lifted by a named leading-order term", "type": "rule"},
+    {"id": "G18", "name": "KK versus AdS", "method": "lightest spin-2 KK mass = smallest nonzero eigenvalue of the scalar Laplacian of the vacuum left-invariant metric (Peter-Weyl on the compact group, sigma-even sector; cover with no further quotient as primary, Aldazabal-Font Z2^3 quotient as sensitivity), converted to 4d Einstein frame by the curvature calibration m_KK^2 = 2 mu1^2 |V_R| / R6, with V_R the omega^2 part of the N=1 potential and R6 the left-invariant scalar curvature; m_KK^2 L^2 = 6 (mu1^2/R6)(|V_R|/|V0|)", "pass": "certified lower bound on the lightest KK m^2 L^2 >= threshold_kk", "fail": "the spin-2 lightest KK mass (an upper bound on the lightest KK mass) has m^2 L^2 < threshold_kk at its supremum over the whole allowed flux domain", "type": "certified ratio formula plus exact geometry"},
+    {"id": "G19", "name": "g_s and volumes", "method": "e^phi4 = (s u1 u2 u3)^(-1/4), g_s = e^phi4 (t1 t2 t3)^(1/2) (CFI eq. maldilaton convention); curvature in string units alpha' R6 / 6 with lengths in units of l = 2 pi sqrt(alpha') (CFI section 2.1); round S3 orbit radius in units of sqrt(alpha')", "pass": "some allowed flux has g_s <= threshold_gs_pass and alpha' R6/6 <= threshold_curv_pass", "fail": "g_s >= 1 or alpha' R6/6 >= 1 for every allowed flux", "type": "certified at each grid point"},
+    {"id": "G20", "name": "chirality count (no C2 credit)", "method": "(a) CFI toroidal intersection formula I_ab = prod_i (n_a m_b - m_a n_b) reproducing Table spec; (b) whether three families can arise from intersections of closed, calibrated, consistent cycles of the compact space found in G02", "pass": "three families from closed consistent cycles", "type": "count only"},
+    {"id": "G21", "name": "uplift", "method": "none; AdS is not Minkowski or de Sitter", "pass": "always OPEN; never enters a C1 grade (decision O113)", "type": "rule"}
+  ],
+  "lifted_axion_rule": "A massless direction counts as lifted only if a named term in the frozen leading-order potential gives it a nonzero mass. The frozen leading-order potential is the N=1 closed EFT of CFI section 6.2 (K, W above) plus the literal D6 sector of CFI Table modelito (Stueckelberg couplings and D-terms). A lifting that needs nonperturbative effects (E2/D2 instantons, gaugino condensation) or open-string sectors not in the literal configuration is recorded as OPEN with the mechanism and its scale named, never as lifted.",
+  "thresholds": {
+    "threshold_kk": 100,
+    "threshold_kk_meaning": "m_KK L >= 10: at least one decade between the AdS curvature scale and the lightest KK mass",
+    "threshold_gs_pass": 0.3,
+    "threshold_gs_fail": 1.0,
+    "threshold_curv_pass": 0.1,
+    "threshold_curv_fail": 1.0,
+    "bf_bound": -2.25,
+    "cross_check_tolerance": 1e-30,
+    "zero_mode_tolerance": 1e-40
+  },
+  "grades": {
+    "closed_grade": "PASS iff G01, G03, G07, G08 PASS, G13 PASS, G16 PASS and (G15 count = 0 or G17 lifts every massless direction); FAIL-AXION iff G15 count > 0 and G17 leaves a massless direction unlifted; FAIL-CONSISTENCY iff G01 or G03 or G07 or G08 FAIL; OPEN otherwise",
+    "control_grade": "PASS iff G18 PASS and G19 PASS; FAIL iff G18 FAIL or G19 FAIL; OPEN otherwise",
+    "d6_grade": "PASS iff G04, G09 and G11 PASS (G14 then follows); FAIL iff G04 or G11 FAIL; OPEN otherwise",
+    "chirality_grade": "PASS iff G20 PASS; FAIL iff G20(b) shows three families impossible for the literal configuration; OPEN otherwise. Reported separately; no C2 credit in any case"
+  },
+  "verdict": {
+    "classes": ["C1-CANDIDATE", "AXION-UNLIFTED", "CONTROL-FAIL", "CONSISTENCY-FAIL", "INCOMPLETE"],
+    "extension_note": "CONSISTENCY-FAIL is added to the four classes of the brief because the frozen checks include Jacobi, tadpoles, H Bianchi and Freed-Witten/closure; a failure there is neither an unlifted axion nor a control failure. It is also the class the negative controls must reach.",
+    "rule": "triggered = ordered list over [AXION-UNLIFTED if closed_grade == FAIL-AXION, CONTROL-FAIL if control_grade == FAIL, CONSISTENCY-FAIL if closed_grade == FAIL-CONSISTENCY or d6_grade == FAIL]. If triggered is non-empty, primary_verdict = triggered[0] and verdict_classes = triggered. Else primary_verdict = C1-CANDIDATE if closed_grade, control_grade and d6_grade are all PASS, otherwise INCOMPLETE.",
+    "recommendation_rule": "C1-CANDIDATE -> RECOMMEND-PRIMARY (Gate ii, user decides). INCOMPLETE -> HOLD. Any triggered class with control_grade == FAIL from a flux-independent KK bound -> RECOMMEND-NOT-PRIMARY with scoped KILL of route c as specified. Triggered classes without a control FAIL -> HOLD with the named repair.",
+    "grade_flip_test": "pytest mutates single grades (closed, control, d6) of the measured record and must see the primary verdict change (erratum 51)."
+  },
+  "reachability": {
+    "C1-CANDIDATE": "synthetic grades closed=PASS, control=PASS, d6=PASS",
+    "AXION-UNLIFTED": "synthetic closed=FAIL-AXION, others PASS",
+    "CONTROL-FAIL": "synthetic control=FAIL, others PASS",
+    "CONSISTENCY-FAIL": "synthetic d6=FAIL, others PASS; also negative controls N1 and N2 below",
+    "INCOMPLETE": "synthetic control=OPEN, others PASS",
+    "G18_PASS": "synthetic geometry with mu1^2/R6 and |V_R|/|V0| giving m^2 L^2 >= 100 (tested in pytest on the frozen classifier)",
+    "G11_PASS": "stacks b, c, o and the closed orbit (2,1)^3 are evaluated by the same code; a PASS on any of them shows the branch is reachable"
+  },
+  "controls": {
+    "P1_positive_DGKT": "Rigid DGKT T6/Z3^2: K = -4 log(S+Sbar) - sum_i log(T_i+Tbar_i), W = e0 + i h0 S + i sum e_i T_i + i m T1 T2 T3 with anisotropic e_i; must reproduce the published SUSY spectrum (Revello-Van Hemelryck 2607.00789 Table 1 with h11 = 3, h21 = 0): m^2 L^2 = {88, 70} once and {18, 10} three times, no massless mode, BF-stable, and the DGKT scaling vol ~ e^(3/2), e^-phi ~ e^(3/4) (hep-th/0505160 eq. 5.15). The frozen closed_grade must be PASS.",
+    "P2_positive_metric_flux": "Font-Herraez-Ibanez 1912.03317 Example 2 (isotropic CFI class, lambda0 = 1, e0 = c1 = 0, lambda = 80^(-1/3)): masses {(47 +- sqrt159)/9, (4 +- sqrt6)/3, -2/3, 0} |V0|, i.e. m^2 L^2 = {(47 +- sqrt159)/3, 4 +- sqrt6, -2, 0} in the isotropic 3-field truncation.",
+    "P3_positive_geometry": "round S3: left-invariant scalar curvature 6/r^2 and Laplacian spectrum l(l+2)/r^2; flat T6: R6 = 0.",
+    "N1_negative_jacobi": "CFI fluxes with b12 changed from 4 to 8: G01 must FAIL and the verdict code must return CONSISTENCY-FAIL.",
+    "N2_negative_tadpole": "CFI fluxes with q_i = h - 4: G04 must FAIL and the verdict code must return CONSISTENCY-FAIL.",
+    "N3_detection_DGKT_nonrigid": "DGKT on T6 with h21 = 3 (K with S, U1..3): the published spectrum has {0, -2} three times (2607.00789 Table 1); the verdict code must return AXION-UNLIFTED."
+  },
+  "budget": {"cap_core_hours": 3.0, "threads": 2, "max_job_core_minutes": 30, "load_backoff_1min": 16, "remote_usd": 0},
+  "out_of_scope": ["uplift to de Sitter (OPEN by rule)", "C2-C5 and M02 (stay OPEN)", "D2 diagonal LVS and A1 rigid DGKT D6 classes (closed; not restarted)", "open-string adjoint masses beyond the closure statement (OPEN)"]
+}

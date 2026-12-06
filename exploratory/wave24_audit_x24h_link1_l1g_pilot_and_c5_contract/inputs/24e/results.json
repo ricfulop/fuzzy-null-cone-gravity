@@ -1,0 +1,431 @@
+{
+  "evidence": {
+    "L1-a": {
+      "bounding_boxes": {
+        "P1": {
+          "L": [
+            "-10",
+            "-42587/10000"
+          ],
+          "exact_facet_checks": true,
+          "half_widths": [
+            "90352",
+            "1139212",
+            "84096057",
+            "39453496"
+          ],
+          "lambda": [
+            "1/1600",
+            "1/800"
+          ]
+        },
+        "P2": {
+          "L": [
+            "-10",
+            "-42587/10000"
+          ],
+          "exact_facet_checks": true,
+          "half_widths": [
+            "89497",
+            "557123",
+            "38992115",
+            "18321674"
+          ],
+          "lambda": [
+            "1/800",
+            "1/400"
+          ]
+        },
+        "P3": {
+          "L": [
+            "-10",
+            "-42587/10000"
+          ],
+          "exact_facet_checks": true,
+          "half_widths": [
+            "73958",
+            "263003",
+            "16696563",
+            "7869352"
+          ],
+          "lambda": [
+            "1/400",
+            "1/200"
+          ]
+        },
+        "P4": {
+          "L": [
+            "-10",
+            "-42587/10000"
+          ],
+          "exact_facet_checks": true,
+          "half_widths": [
+            "51955",
+            "119601",
+            "6399914",
+            "3035044"
+          ],
+          "lambda": [
+            "1/200",
+            "1/100"
+          ]
+        }
+      },
+      "certified_unbounded_direction": false,
+      "support_rows": {
+        "R1": {
+          "N_upper": "40512868429/2000000000",
+          "method": "arb_parseval_continuum_all_spin"
+        },
+        "R2": {
+          "N_upper": "51916810971/1000000000",
+          "method": "arb_parseval_continuum_all_spin"
+        },
+        "R3": {
+          "N_upper": "172733946741/10000000000",
+          "method": "arb_parseval_continuum_all_spin"
+        },
+        "R4": {
+          "N_upper": "8220012279/250000000",
+          "method": "arb_parseval_continuum_all_spin"
+        }
+      }
+    },
+    "L1-b": {
+      "positive": {
+        "PC1_T6": {
+          "L": [
+            "-10",
+            "-42587/10000"
+          ],
+          "class": "PASS",
+          "exact": true
+        },
+        "PC2_T6_box": {
+          "L": [
+            "-10",
+            "-42587/10000"
+          ],
+          "class": "PASS",
+          "exact": true
+        },
+        "PC3_string_tree_box": {
+          "L": [
+            "-10",
+            "-42587/10000"
+          ],
+          "class": "PASS",
+          "exact": true
+        },
+        "PC4_origin": {
+          "L": [
+            "-10",
+            "-42587/10000"
+          ],
+          "class": "PASS",
+          "exact": true
+        }
+      }
+    },
+    "L1-c": {
+      "corner_argument": true,
+      "dressing_split": true,
+      "n8_identity": [
+        "0",
+        "0",
+        "0"
+      ],
+      "rigorous": true,
+      "source_split": true,
+      "window_criteria": [
+        "W1-IR",
+        "W2-PT"
+      ],
+      "window_nonempty": true
+    },
+    "L1-d": {
+      "delta": {
+        "g0": "ANALYTIC_ZERO",
+        "g2": "ANALYTIC_ZERO",
+        "g3": "HYPOTHESIS_BOUND",
+        "g4": "HYPOTHESIS_BOUND"
+      },
+      "propagated": true,
+      "tolerance_budget": "64"
+    },
+    "L1-e": {
+      "expected": {
+        "NC1_strong_negative_g0": {
+          "expected": "REJECT",
+          "got": "REJECT"
+        },
+        "NC2_minus_1e6_T6": {
+          "expected": "REJECT",
+          "got": "REJECT"
+        },
+        "NC3_plus_1e6_T6": {
+          "expected": "REJECT",
+          "got": "REJECT"
+        },
+        "PC1_T6": {
+          "expected": "PASS",
+          "got": "PASS"
+        },
+        "PC2_T6_box": {
+          "expected": "PASS",
+          "got": "PASS"
+        },
+        "PC3_string_tree_box": {
+          "expected": "PASS",
+          "got": "PASS"
+        },
+        "PC4_origin": {
+          "expected": "PASS",
+          "got": "PASS"
+        }
+      },
+      "negative_inside_exact": false,
+      "reachable": {
+        "INVALID": true,
+        "PASS": true,
+        "REJECT": true,
+        "UNDECIDED": true
+      }
+    },
+    "L1-f": {
+      "computed_by_code": true,
+      "sources": {
+        "1502.06698": {
+          "verified": true
+        },
+        "2103.12728": {
+          "verified": true
+        },
+        "2610.36728": {
+          "verified": true
+        }
+      }
+    },
+    "L1-g": {
+      "a3_f0_rows": false,
+      "general_light_content": false,
+      "nonmaximal_susy_basis": false
+    }
+  },
+  "key_numbers": {
+    "bounding_box_half_widths": {
+      "P1": [
+        "90352",
+        "1139212",
+        "84096057",
+        "39453496"
+      ],
+      "P2": [
+        "89497",
+        "557123",
+        "38992115",
+        "18321674"
+      ],
+      "P3": [
+        "73958",
+        "263003",
+        "16696563",
+        "7869352"
+      ],
+      "P4": [
+        "51955",
+        "119601",
+        "6399914",
+        "3035044"
+      ]
+    },
+    "bounding_sub_boxes": {
+      "P1": 4096,
+      "P2": 12673,
+      "P3": 20492,
+      "P4": 45973
+    },
+    "c5_outcomes": {
+      "I1_E_above_W1": "INVALID",
+      "I2_lambda_outside": "INVALID",
+      "I3_cap_x4": "INVALID",
+      "I4_light_SM": "INVALID",
+      "I5_off_slice": "INVALID",
+      "NC1_strong_negative_g0": "REJECT",
+      "NC2_minus_1e6_T6": "REJECT",
+      "NC3_plus_1e6_T6": "REJECT",
+      "PC1_T6": "PASS",
+      "PC2_T6_box": "PASS",
+      "PC3_string_tree_box": "PASS",
+      "PC4_origin": "PASS",
+      "U1": "UNDECIDED",
+      "X1_T6_E_form": "PASS",
+      "nearby_negative_g0_eighth": "PASS",
+      "nearby_negative_g2_only": "PASS",
+      "nearby_reverse_T6": "PASS"
+    },
+    "gap_window_GeV": {
+      "lambda_hi": 1.22089e+18,
+      "lambda_lo": 3.052225e+17
+    },
+    "hypothesized_tolerance": [
+      "0",
+      "0",
+      "149836953110657463/1180591620717411303424",
+      "111357434158058025/37778931862957161709568"
+    ],
+    "inner_box_r": [
+      "4614287/50000000",
+      "5355967/25000000",
+      "1659881/25000000",
+      "8065689/50000000"
+    ],
+    "largest_testable_gap_GeV": 7.223122169003381e-20,
+    "one_loop_max_float_diff": 1.1368683772161603e-13,
+    "one_loop_per_lambda": {
+      "R1": {
+        "g0": [
+          1.806665247198851,
+          0.7101997955954283
+        ],
+        "g2": [
+          0.7977071274451548,
+          0.41026809684532234
+        ],
+        "g3": [
+          0.016098820241168377,
+          0.02375238400018098
+        ],
+        "g4": [
+          0.8304115559798264,
+          0.4255069882118004
+        ],
+        "source": [
+          -15.825953602568507,
+          -6.875501567743063
+        ]
+      },
+      "R2": {
+        "g0": [
+          1.6236856791864633,
+          0.6701403386531317
+        ],
+        "g2": [
+          0.8575793314140241,
+          0.41592586431181067
+        ],
+        "g3": [
+          -0.0535917663602181,
+          0.006494686638519765
+        ],
+        "g4": [
+          1.1029529586345705,
+          0.4816033377401973
+        ],
+        "source": [
+          -96.05736299129666,
+          -25.50583710576532
+        ]
+      },
+      "R3": {
+        "g0": [
+          -0.3461313851733456,
+          -0.7105811051549923
+        ],
+        "g2": [
+          4.4750878712768385,
+          1.6043794001162779
+        ],
+        "g3": [
+          0.23203030810203623,
+          0.08980205405886528
+        ],
+        "g4": [
+          2.2914085695152964,
+          0.9661446599074398
+        ],
+        "source": [
+          -5.80691876036316,
+          -2.623630334883085
+        ]
+      },
+      "R4": {
+        "g0": [
+          -0.22184675175026425,
+          -0.652390351387568
+        ],
+        "g2": [
+          4.004549696688186,
+          1.396641123468028
+        ],
+        "g3": [
+          -0.06828300638741719,
+          0.021300763543732924
+        ],
+        "g4": [
+          2.0717818751684263,
+          0.8386708207540491
+        ],
+        "source": [
+          -32.730817045634375,
+          -8.759429420485704
+        ]
+      }
+    },
+    "support_N_numerical": {
+      "R1": 6.430406065514005,
+      "R2": 18.043148223324387,
+      "R3": 5.316389015110239,
+      "R4": 11.463340570723808
+    },
+    "support_N_upper": {
+      "R1": "40512868429/2000000000",
+      "R2": "51916810971/1000000000",
+      "R3": "172733946741/10000000000",
+      "R4": "8220012279/250000000"
+    },
+    "support_R1_equals_21G": true,
+    "tolerance_budget_g3_g4": "64"
+  },
+  "next_computation": {
+    "cost": "about 8 local CPU core-hours, no GPU, one track",
+    "what": "L1-g step 1: all-plus and one-minus capped dispersive rows with the pure-GR one-loop sources of BKZ eqs. F33-F34 (rational, IR finite) and the one-minus matter terms, giving certified (a3, f0) boxes and the off-slice extension of the C5 interface",
+    "why": "L1-g is the only OPEN criterion and the only one whose absence narrows the Link 1 definition; L1-d is CONDITIONAL, and its certified (g3, g4) tolerance budget exceeds the hypothesized shift by the factor budget_over_hypothesis_g3 in results/matching.json"
+  },
+  "remote_spend_usd": 0,
+  "verdict": {
+    "c5_inclusion_interface_ready": true,
+    "certified": [
+      "L1-a",
+      "L1-b",
+      "L1-c",
+      "L1-e",
+      "L1-f"
+    ],
+    "core_link_1_status": "PARTIAL",
+    "grades": {
+      "L1-a": "CERTIFIED",
+      "L1-b": "CERTIFIED",
+      "L1-c": "CERTIFIED",
+      "L1-d": "CONDITIONAL",
+      "L1-e": "CERTIFIED",
+      "L1-f": "CERTIFIED",
+      "L1-g": "OPEN"
+    },
+    "missing": [
+      {
+        "cost": "compute the finite parts of the Einstein x g2, Einstein x g3 and g0 x g0 one-loop terms in both the keyhole and the finite-transfer schemes and project them on sigma_3 and sigma_2^2; one track, about 4 local core-hours plus analytic work",
+        "criterion": "L1-d",
+        "grade": "CONDITIONAL"
+      },
+      {
+        "cost": "all-plus and one-minus dispersive rows with one-loop sources, a3 one- and two-insertion factorization, the f0 contact, the non-maximal-SUSY MHV contact basis and per-species light sources; multi-wave, at least 16 local core-hours plus analytic work",
+        "criterion": "L1-g",
+        "grade": "OPEN"
+      }
+    ],
+    "obstructed": [],
+    "verdict": "LINK1-CONDITIONAL"
+  },
+  "verdict_code": "verdict.py (frozen at 1ac1d37)"
+}

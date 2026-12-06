@@ -1,0 +1,167 @@
+{
+  "track": "Wave 24 Track 24A: C1-first controlled moduli-stabilization blueprint (non-LVS mechanisms)",
+  "frozen_before_scoring": true,
+  "freeze_rule": "This file and rubric.json are committed before any candidate is scored. Later commits may not change them; tests compare their sha256 with the values recorded in decisions.tsv row D01.",
+  "conventions": {
+    "string_length": "l_s = 2 pi sqrt(alpha'); all string-frame volumes are in units of l_s^2 (curves), l_s^4 (divisors), l_s^6 (threefold)",
+    "frames": "Einstein-frame divisor volume tau_E = Re T at tree level; string-frame tau_str = g_s tau_E; curve t_str = g_s^(1/2) t_E; V_str = g_s^(3/2) V_E (arXiv:2107.09064 Eq. 4.1 and Section 5.2)",
+    "planck_mass_reduced_GeV": 2.435e18,
+    "m32_formula_SUSY_AdS": "m_3/2 = e^(K/2) |W| M_P = sqrt(|V_0| / 3) M_P (V_0 = -3 e^K |W|^2 in Planck units)"
+  },
+  "grades": ["PASS", "CONDITIONAL", "FAIL", "OPEN"],
+  "grade_semantics": {
+    "PASS": "the gate's quantitative requirement is met by a computation (ours or a source we re-derived)",
+    "CONDITIONAL": "no failing number is known; at least one named computation is missing; the grade record must name it",
+    "FAIL": "a computed number violates the frozen threshold, or a scoped structural no-go applies",
+    "OPEN": "the gate's main quantity is not computed and no mechanism is named"
+  },
+  "gates": {
+    "G1": {
+      "name": "string coupling",
+      "quantity": "g_s at the vacuum (type II: e^phi; heterotic: 10D g_s from alpha_GUT^-1 = V_str / g_s^2 with V_str in l_s^6, arXiv:1304.1809)",
+      "PASS": "g_s <= 0.3",
+      "CONDITIONAL": "0.3 < g_s < 1",
+      "FAIL": "g_s >= 1",
+      "OPEN": "g_s not fixed at the vacuum",
+      "thresholds": {"pass_max": 0.3, "fail_min": 1.0},
+      "justification": "0.3 is the program's binding stop-rule value for perturbatively flat vacua (erratum 45: 'g_s <= 0.3'); g_s >= 1 is outside weak coupling (heterotic: Horava-Witten regime; type II: S-dual regime), so the perturbative EFT behind G2-G4 no longer applies"
+    },
+    "G2": {
+      "name": "cycle volumes and correction sizes",
+      "quantities": {
+        "t_min_str": "smallest string-frame volume of a relevant effective curve, in l_s^2",
+        "series_route": "one of none / computed_convergent / computed_divergent: whether the full leading alpha' series (GV-resummed worldsheet instantons at string tree level) was computed and shown convergent at the vacuum",
+        "eps.alpha_prime": "|delta V_alpha' + delta V_WSI| / V_str (perturbative plus worldsheet-instanton shift of the volume)",
+        "eps.higher_instanton": "|next nonperturbative term| / |leading nonperturbative term| in W (or e^(-2 pi tau / c))",
+        "eps.warping": "max(g^X_{N=1}, g^omega_{N=1}) of arXiv:2107.09064 Eqs. 4.17-4.18 (type IIB); the analogous source-backreaction ratio elsewhere",
+        "eps.loop": "string-loop correction relative to the leading term, estimated or computed; null if nobody has computed or bounded it"
+      },
+      "rule": [
+        "OPEN if t_min_str is unknown and series_route is none",
+        "FAIL if any computed eps > 1, or series_route is computed_divergent, or (t_min_str < 1 and series_route is not computed_convergent)",
+        "PASS if (t_min_str >= 1 or series_route is computed_convergent) and all four eps are computed and max eps <= 0.1",
+        "CONDITIONAL otherwise (some eps not computed, or 0.1 < max eps <= 1); the record must name the missing computation"
+      ],
+      "thresholds": {"unit_stretch_t_min": 1.0, "eps_pass_max": 0.1, "eps_fail_min": 1.0},
+      "justification": "Unit stretch (every relevant curve >= 1 l_s^2, worldsheet weight e^(-2 pi) = 1.9e-3) is the program's binding scale (errata 10, 51: tau_str >= 2 on a dP5 with kappa = 4). arXiv:2107.09064 Section 4.1 states that when the leading series coefficients are computed, curves need only lie inside its radius of convergence; erratum 51 lists 'an alpha'-complete treatment' as the reopen condition, so a computed convergent series substitutes for unit stretch. The fail cut eps > 1 is the source's own hard cut (2107.09064 Eqs. 4.17-4.18: g < 1) and the singular-bulk criterion of arXiv:2009.03914. eps <= 0.1 keeps the first correction within one decade; the source reports g^X ~ 0.004-0.045 as controlled (Eqs. 6.22, 6.42, 6.52, 6.62)."
+    },
+    "G3": {
+      "name": "tadpole / Bianchi budget",
+      "quantities": {
+        "budget_margin": "type IIB: N_D3 = Q_D3 - N_flux (mobile D3 count; must be >= 0); type IIA: D6 charge left after flux and branes, per three-cycle class (must be 0 with no anti-branes); heterotic: c2(TX) - c2(V) - c2(V') must be an effective class [W]; margin = minimum over Mori-cone pairings",
+        "all_tadpoles_checked": "true when every tadpole (D3, D7/D5, D6, K-theory, Bianchi) is verified in the same configuration"
+      },
+      "rule": [
+        "OPEN if budget_margin is null",
+        "FAIL if budget_margin < 0",
+        "PASS if budget_margin >= 0 and all_tadpoles_checked",
+        "CONDITIONAL otherwise"
+      ],
+      "thresholds": {"margin_min": 0},
+      "justification": "Tadpole cancellation and the heterotic Bianchi identity are exact consistency conditions (GKP hep-th/0105097 Eq. 2.13 as used in arXiv:2107.09064 Eq. 2.10; heterotic Bianchi c2(TX) - c2(V) - c2(V') = [W] effective, as in errata 40 and 43); the threshold is exact (margin >= 0)."
+    },
+    "G4": {
+      "name": "positive Hessian for all moduli",
+      "quantities": {
+        "sectors": "map sector -> {status: computed | mechanism_named | flat_unlifted | unknown, min_eig: smallest Hessian eigenvalue (normalized) or null}; sectors are complex structure, Kahler, dilaton, open-string/bundle",
+        "bf_ok": "separately reported: AdS BF bound satisfied (true/false/null); never used in the C1 grade"
+      },
+      "rule": [
+        "FAIL if any computed min_eig <= 0 (tachyon, even if BF-allowed, or exactly flat), or any sector is flat_unlifted",
+        "OPEN if no sector is computed, or any sector is unknown",
+        "PASS if every sector is computed with min_eig > 0",
+        "CONDITIONAL otherwise (computed sectors positive, remaining sectors have a named mechanism); the record must name the missing computation"
+      ],
+      "thresholds": {"min_eig_pass_strictly_above": 0.0},
+      "justification": "Core Link 3 C1 is 'all moduli stabilized, with a positive Hessian' (erratum 36); the brief requires BF and positivity to be reported separately for AdS and C1 to require positivity. Eaten Stueckelberg axions are not moduli and are excluded from 'sectors' with a stated reason."
+    },
+    "G5": {
+      "name": "path to C2 in the same compactification",
+      "PASS": "explicit three chiral generations, N_H = 1, zero light exotics computed in the same compactification as the stabilized vacuum",
+      "CONDITIONAL": "a three-family chiral sector exists or has a concrete construction in the same compactification; named open computations (exotics, Higgs pair, compatibility of its VEVs/branes with stabilization)",
+      "FAIL": "scoped structural no-go: the compactification class cannot host a chiral sector, or chirality is incompatible with the stabilization mechanism as constructed",
+      "OPEN": "no concrete construction path",
+      "justification": "Erratum 36 C2; brief: 'a mechanism that stabilizes moduli in a vacuum that can never host chiral matter does not move Link 3'"
+    },
+    "G6": {
+      "name": "path to C3",
+      "PASS": "rank-3 Yukawa matrices computed",
+      "CONDITIONAL": "a rank-3 mechanism identified in the same compactification; named coupling computation",
+      "FAIL": "rank <= 2 proven (scoped)",
+      "OPEN": "no mechanism identified",
+      "justification": "Erratum 36 C3"
+    },
+    "G7": {
+      "name": "M02 compatibility (or strict tier A path)",
+      "window_GeV": [1.0e10, 1.0e12],
+      "window_over_MP": [4.106776180698152e-09, 4.106776180698152e-07],
+      "PASS": "computed m_3/2 and soft scale inside the window in the vacuum (or a computed strict-tier-A spectrum), with no C4 obstruction created by the mechanism",
+      "CONDITIONAL": "the window is reachable inside the mechanism's controlled parameter range (e.g. the W_0 window intersects the G1/G2 control window); named computation",
+      "FAIL": "inside control, the mechanism forces m_3/2 outside the window and has no strict-tier-A path",
+      "OPEN": "no estimate",
+      "justification": "Erratum 55 D4: M02 tier M_S ~ 1e10-1e12 GeV; the window over M_P uses M_P = 2.435e18 GeV"
+    },
+    "G8": {
+      "name": "Link 4 handle above 5 sigma",
+      "PASS": "a derived prediction of this vacuum testable above 5 sigma, computed",
+      "CONDITIONAL": "a named observable with a derivation path (named computation)",
+      "FAIL": "scoped proof that every observable of the mechanism is out of reach",
+      "OPEN": "no named observable",
+      "justification": "Erratum 36 Link 4; erratum 55 D6"
+    }
+  },
+  "verdict_rule": {
+    "candidate": [
+      "NO-GO (scoped) if any of G1-G5 is FAIL",
+      "GO if none of G1-G5 is FAIL or OPEN and none of G6-G8 is FAIL",
+      "HOLD otherwise (an OPEN in G1-G5, or a FAIL in G6-G8); the named computation is the first CONDITIONAL/OPEN item in gate order G1..G8, or for a G6-G8 FAIL the failing gate's reopen condition"
+    ],
+    "mechanism": "best candidate verdict in the family, ordered GO > HOLD > NO-GO",
+    "code": "verdict.py (verdict_for_grades, mechanism_verdict); every verdict field in scores.tsv and wave24_handoff.json is produced by this code from the per-gate grades (erratum 51 A01)",
+    "uplift_status_separate": "uplift / de Sitter status is a separate field and never enters the C1 grades or the verdict",
+    "uplift_status_values": ["dS_candidate_published_control_open", "AdS_only_uplift_named", "AdS_only_no_uplift_known", "not_applicable", "OPEN"]
+  },
+  "reachability_controls": {
+    "rule": "erratum 33: every PASS/GO class must be reachable by a concrete input on which the frozen code emits it",
+    "positive_kklt_toy": {
+      "description": "single-modulus KKLT, K = -3 ln(T + conj T), W = W0 + A exp(-2 pi T / c); toy geometry kappa_111 = 1 (V = t^3/6, tau = t^2/2), chi = -200, Q_D3 = 4 cancelled by N_flux = 4; dilaton and complex structure absent by construction (toy field content {T})",
+      "inputs": {"W0": -1.0e-40, "A": 1.0, "c": 10, "g_s": 0.1, "kappa": 1, "chi": -200, "Q_D3": 4, "N_flux": 4},
+      "expected": {"G1": "PASS", "G2": "PASS", "G3": "PASS", "G4": "PASS", "verdict_with_G5_G8_PASS": "GO"}
+    },
+    "negative_dp5_model_I": {
+      "description": "type IIB dP5 Model I (arXiv:2106.11964), erratum 51 numbers: g_s = 0.1, g_s tau_s = 0.280 (chi-hat) and 0.399 (chi); kappa_dP5 = 4 so t_str = sqrt(2 tau_str / 4); no computed alpha'-complete series",
+      "inputs": [{"g_s": 0.1, "tau_str": 0.2802, "kappa": 4}, {"g_s": 0.1, "tau_str": 0.3988, "kappa": 4}],
+      "expected": {"G2": "FAIL", "verdict": "NO-GO (scoped)"}
+    },
+    "negative_kklt_W0_order_one": {
+      "description": "single-modulus KKLT with W0 = -0.5, c = 1, g_s = 0.1, same toy geometry",
+      "inputs": {"W0": -0.5, "A": 1.0, "c": 1, "g_s": 0.1, "kappa": 1, "chi": -200, "Q_D3": 4, "N_flux": 4},
+      "expected": {"G2": "FAIL", "verdict": "NO-GO (scoped)"}
+    },
+    "synthetic_class_inputs": {
+      "GO": "all eight gates PASS",
+      "HOLD": "G1-G3 PASS, G4 OPEN, G5-G8 PASS",
+      "NO-GO (scoped)": "G2 FAIL, others PASS"
+    }
+  },
+  "candidates": {
+    "K1": {"family": "KKLT", "name": "DKMMR SUSY AdS, (h21, h11) = (7, 51) (arXiv:2107.09064 Section 6.2), public ancillary data", "role": "explicit vacuum, independent toric reproduction"},
+    "K2": {"family": "KKLT", "name": "MMNS de Sitter candidate 'aule' (h11 = 93, arXiv:2406.13751 Section 5.4), public data (GitHub, Apache-2.0)", "role": "explicit dS candidate; C1 graded on its stored AdS precursor and dS point"},
+    "K3": {"family": "KKLT", "name": "small-W0 KKLT plus a sequestered chiral sector (D3-branes at an orientifolded singularity away from the condensing divisors)", "role": "construction path for C2"},
+    "H1": {"family": "HET", "name": "22B line-bundle models on CICY 7862 / Z2 x Z2 with a hidden gaugino condensate, worldsheet instantons and fractional-CS W0", "role": "explicit 4D potential, assumption ranges"},
+    "H2": {"family": "HET", "name": "BHOP SU(4) on the Schoen Z3 x Z3 quotient with the hidden E7 x U(1) completion", "role": "explicit 4D potential, assumption ranges"},
+    "H3": {"family": "HET", "name": "heterotic non-Kahler (Strominger-system) torsion vacua", "role": "named option"},
+    "A1": {"family": "IIA_NG", "name": "DGKT scale-separated AdS on T6/Z3^2 (hep-th/0505160)", "role": "explicit vacuum family, literature re-derivation"},
+    "A2": {"family": "IIA_NG", "name": "chiral IIA flux models with intersecting D6-branes (Camara-Font-Ibanez hep-th/0506066 and successors)", "role": "explicit chiral vacuum family"},
+    "A3": {"family": "IIA_NG", "name": "fully stabilized Landau-Ginzburg flux vacua (Becker et al.)", "role": "minimal-modulus non-geometric"},
+    "A4": {"family": "IIA_NG", "name": "asymmetric orbifolds outside Class 3", "role": "minimal-modulus non-geometric"}
+  },
+  "negative_control_family": {
+    "L0": "leading-order diagonal type IIB LVS (dP5 Model I); user decision D2 (erratum 55): KILLED, used only as the negative reachability control"
+  },
+  "budget": {
+    "cap_core_hours": 16.0,
+    "split_core_hours": {"KKLT": 5.0, "HET": 5.0, "IIA_NG": 3.0, "reserve": 3.0},
+    "stop_rule": "halt all compute at 16 core-hours cumulative (compute_ledger.tsv) and report; no single job over 0.5 core-hours; one process, at most 2 threads; back off while the 1-minute load is above 16"
+  }
+}

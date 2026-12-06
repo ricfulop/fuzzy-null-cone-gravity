@@ -1,0 +1,25 @@
+/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_23db0dd2-ca5d-4545-cc74-3e985e87197c/exploratory/wave24_track24o_ikkt_su5_readiness_pilot/Pilot.lean:46:11: error: Expected type must not contain free variables
+  0 ≤ centeredEnergy mx my []
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_23db0dd2-ca5d-4545-cc74-3e985e87197c/exploratory/wave24_track24o_ikkt_su5_readiness_pilot/Pilot.lean:51:23: error(lean.unknownIdentifier): Unknown constant `Int.mul_self_nonneg`
+/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_23db0dd2-ca5d-4545-cc74-3e985e87197c/exploratory/wave24_track24o_ikkt_su5_readiness_pilot/Pilot.lean:51:47: error(lean.unknownIdentifier): Unknown constant `Int.mul_self_nonneg`
+'suFiveAdjoint' does not depend on any axioms
+'suFiveFermion' does not depend on any axioms
+'suFiveWardTarget' does not depend on any axioms
+'centeredIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'centeredNonnegative' depends on axioms: [propext, sorryAx]
+'fixedNormEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'unitPhaseVariance' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'blockImplication' depends on axioms: [propext]
+'tenBlocksGiveFiveDoubled' depends on axioms: [propext, Quot.sound]
+'exactCaps' does not depend on any axioms
+'ledgerBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Traceback (most recent call last):
+  File "/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_23db0dd2-ca5d-4545-cc74-3e985e87197c/exploratory/wave24_track24o_ikkt_su5_readiness_pilot/lean_verify.py", line 56, in <module>
+    check()
+    ~~~~~^^
+  File "/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_23db0dd2-ca5d-4545-cc74-3e985e87197c/exploratory/wave24_track24o_ikkt_su5_readiness_pilot/lean_verify.py", line 31, in check
+    assert output.returncode == errors == 0 and "4.36.0" in version
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

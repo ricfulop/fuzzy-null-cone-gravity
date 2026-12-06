@@ -1,0 +1,1268 @@
+{
+  "counts": {
+    "24E": 17,
+    "24H_adversarial": 15,
+    "V_series": 8,
+    "X24E": 20,
+    "X24H_adversarial": 25
+  },
+  "expected_count": 85,
+  "fixes": {
+    "X02": true,
+    "X03": true,
+    "X04": true,
+    "X06": true
+  },
+  "grade": {
+    "crashed": [],
+    "grade": "READY",
+    "mismatched": [],
+    "records": 85,
+    "scope": "N=8 MHV slice on the frozen 24E rows; replay benchmarks are literal only",
+    "unverified_fixes": []
+  },
+  "groups": {
+    "24E": [
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "I1_E_above_W1",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "lnE outside the closed frozen rectangle",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "I2_lambda_outside",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "lambda outside the closed frozen rectangle",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "I3_cap_x4",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "cap normalization must be x^-3",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "I4_light_SM",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "light content or normalization off the certified N=8 slice",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "I5_off_slice",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "off the maximal MHV slice",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "REJECT",
+        "got": "REJECT",
+        "name": "NC1_strong_negative_g0",
+        "provenance_binding": "commit",
+        "qualified_class": "REJECT[REPLAY-BENCHMARK]",
+        "reason": "beyond the outer support at every corner",
+        "scope": "REPLAY-BENCHMARK"
+      },
+      {
+        "crashed": false,
+        "expected": "REJECT",
+        "got": "REJECT",
+        "name": "NC2_minus_1e6_T6",
+        "provenance_binding": "commit",
+        "qualified_class": "REJECT[REPLAY-BENCHMARK]",
+        "reason": "beyond the outer support at every corner",
+        "scope": "REPLAY-BENCHMARK"
+      },
+      {
+        "crashed": false,
+        "expected": "REJECT",
+        "got": "REJECT",
+        "name": "NC3_plus_1e6_T6",
+        "provenance_binding": "commit",
+        "qualified_class": "REJECT[REPLAY-BENCHMARK]",
+        "reason": "beyond the outer support at every corner",
+        "scope": "REPLAY-BENCHMARK"
+      },
+      {
+        "crashed": false,
+        "expected": "PASS",
+        "got": "PASS",
+        "name": "PC1_T6",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REPLAY-BENCHMARK"
+      },
+      {
+        "crashed": false,
+        "expected": "PASS",
+        "got": "PASS",
+        "name": "PC2_T6_box",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REPLAY-BENCHMARK"
+      },
+      {
+        "crashed": false,
+        "expected": "PASS",
+        "got": "PASS",
+        "name": "PC3_string_tree_box",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REPLAY-BENCHMARK"
+      },
+      {
+        "crashed": false,
+        "expected": "PASS",
+        "got": "PASS",
+        "name": "PC4_origin",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REPLAY-BENCHMARK"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "U1",
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[REPLAY-BENCHMARK]",
+        "reason": "between inner and outer sets",
+        "scope": "REPLAY-BENCHMARK"
+      },
+      {
+        "crashed": false,
+        "expected": "PASS",
+        "got": "PASS",
+        "name": "X1_T6_E_form",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REPLAY-BENCHMARK"
+      },
+      {
+        "crashed": false,
+        "expected": "PASS",
+        "got": "PASS",
+        "name": "nearby_negative_g0_eighth",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REPLAY-BENCHMARK"
+      },
+      {
+        "crashed": false,
+        "expected": "PASS",
+        "got": "PASS",
+        "name": "nearby_negative_g2_only",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REPLAY-BENCHMARK"
+      },
+      {
+        "crashed": false,
+        "expected": "PASS",
+        "got": "PASS",
+        "name": "nearby_reverse_T6",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    ],
+    "24H_adversarial": [
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "digest_forgery",
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "provenance not verified at its commit or by sha256-only binding",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "commit_forgery",
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "provenance not verified at its commit or by sha256-only binding",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "path_forgery",
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "provenance not verified at its commit or by sha256-only binding",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "source_swap",
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "coefficient_swap",
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "domain_swap",
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "tolerance_swap",
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "keyhole_as_native",
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "both_agree",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "exactly one of E and lnE is required",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "missing_cutoff",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "exactly one of E and lnE is required",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "boolean_species",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "species counts must be integers",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "boolean_coefficient",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "exact rationals must be JSON strings or integers",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "reversed_coefficients",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "reversed interval",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "missing_provenance",
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "off_slice",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "off the maximal MHV slice",
+        "scope": "PARSE"
+      }
+    ],
+    "V_series": [
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "V01_legacy_v2_provenance_path_absent_at_commit",
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "provenance not verified at its commit or by sha256-only binding",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "PASS",
+        "got": "PASS",
+        "name": "V02_sha256_only_binding_replay",
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REPLAY-BENCHMARK"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "V03_repo_path_at_wrong_commit",
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "provenance not verified at its commit or by sha256-only binding",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "V04_conversion_without_declared_shift",
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "conversion without declared uncertainty",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "PASS",
+        "got": "PASS",
+        "name": "V05_E_interior",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REVIEWED-ADMISSION]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REVIEWED-ADMISSION"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "V06_E_far_below_window",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "E outside the closed frozen rectangle",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "PASS",
+        "got": "PASS",
+        "name": "V07_replay_scope_in_class_result",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REPLAY-BENCHMARK"
+      },
+      {
+        "crashed": false,
+        "expected": "PASS",
+        "got": "PASS",
+        "name": "V08_admission_scope_in_class_result",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REVIEWED-ADMISSION]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REVIEWED-ADMISSION"
+      }
+    ],
+    "X24E": [
+      {
+        "crashed": false,
+        "expected": "PASS",
+        "got": "PASS",
+        "name": "N8_Virasoro_Shapiro_tree",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REPLAY-BENCHMARK"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "W1_one_tick",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "lnE outside the closed frozen rectangle",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "W2_one_tick",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "lnE outside the closed frozen rectangle",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "below_frozen_but_W2_safe",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "lnE outside the closed frozen rectangle",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "float_coefficient",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "exact rationals must be JSON strings or integers",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "inner_above",
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[REPLAY-BENCHMARK]",
+        "reason": "between inner and outer sets",
+        "scope": "REPLAY-BENCHMARK"
+      },
+      {
+        "crashed": false,
+        "expected": "PASS",
+        "got": "PASS",
+        "name": "inner_equality",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REPLAY-BENCHMARK"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "keyhole_zero_unsubstantiated",
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "missing_norm",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "light content or normalization off the certified N=8 slice",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "negative_tolerance",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "tolerances must be nonnegative",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "nonpositive_E",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "E must be positive",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "REJECT",
+        "got": "REJECT",
+        "name": "outer_above",
+        "provenance_binding": "commit",
+        "qualified_class": "REJECT[REPLAY-BENCHMARK]",
+        "reason": "beyond the outer support at every corner",
+        "scope": "REPLAY-BENCHMARK"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "outer_equality",
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[REPLAY-BENCHMARK]",
+        "reason": "between inner and outer sets",
+        "scope": "REPLAY-BENCHMARK"
+      },
+      {
+        "crashed": false,
+        "expected": "REJECT",
+        "got": "REJECT",
+        "name": "strong_contact",
+        "provenance_binding": "commit",
+        "qualified_class": "REJECT[REPLAY-BENCHMARK]",
+        "reason": "beyond the outer support at every corner",
+        "scope": "REPLAY-BENCHMARK"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "strong_coupling",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "lambda outside the closed frozen rectangle",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "two_cutoffs_disagree",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "exactly one of E and lnE is required",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "uncertain_sign_strong",
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[REPLAY-BENCHMARK]",
+        "reason": "between inner and outer sets",
+        "scope": "REPLAY-BENCHMARK"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "unknown_scheme",
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "PASS",
+        "got": "PASS",
+        "name": "window_both_closed",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REPLAY-BENCHMARK"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "wrong_dimension",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "light content or normalization off the certified N=8 slice",
+        "scope": "PARSE"
+      }
+    ],
+    "X24H_adversarial": [
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "A01_tampered_evidence_bytes",
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "provenance not verified at its commit or by sha256-only binding",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "A02_right_path_wrong_hash",
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "provenance not verified at its commit or by sha256-only binding",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "A03_right_path_other_real_commit",
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "provenance not verified at its commit or by sha256-only binding",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "A04_attested_but_misnormalized_mass_powers",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "light content or normalization off the certified N=8 slice",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "A05_allowlisted_misnormalized_units",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "light content or normalization off the certified N=8 slice",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "A06_allowlisted_wrong_cap",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "cap normalization must be x^-3",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "A07_allowlisted_rescaled_by_8pi",
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[REVIEWED-ADMISSION]",
+        "reason": "between inner and outer sets",
+        "scope": "REVIEWED-ADMISSION"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "A08_conversion_box_too_narrow",
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "reviewed conversion box does not contain the converted image",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "PASS",
+        "got": "PASS",
+        "name": "A09_conversion_box_adequate",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REVIEWED-CONVERSION]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REVIEWED-CONVERSION"
+      },
+      {
+        "crashed": false,
+        "expected": "PASS",
+        "got": "PASS",
+        "name": "A10_lnE_lower_edge_point",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REVIEWED-ADMISSION]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REVIEWED-ADMISSION"
+      },
+      {
+        "crashed": false,
+        "expected": "PASS",
+        "got": "PASS",
+        "name": "A11_lnE_upper_edge_point",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REVIEWED-ADMISSION]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REVIEWED-ADMISSION"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "A12_lnE_below_lower_edge",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "lnE outside the closed frozen rectangle",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "A13_lnE_above_upper_edge",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "lnE outside the closed frozen rectangle",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "PASS",
+        "got": "PASS",
+        "name": "A14_E_just_inside_lower_edge",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REVIEWED-ADMISSION]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REVIEWED-ADMISSION"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "A15_E_just_below_lower_edge",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "E outside the closed frozen rectangle",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "A16_E_just_above_upper_edge",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "E outside the closed frozen rectangle",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "PASS",
+        "got": "PASS",
+        "name": "A17_lambda_closed_full_window",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REVIEWED-ADMISSION]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REVIEWED-ADMISSION"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "A18_lambda_below_edge",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "lambda outside the closed frozen rectangle",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "A19_extra_field_rider",
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "A20_provenance_extra_key",
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "provenance not verified at its commit or by sha256-only binding",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "A21_equivalent_rational_spelling",
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "INVALID",
+        "got": "INVALID",
+        "name": "A22_float_lambda",
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "exact rationals must be JSON strings or integers",
+        "scope": "PARSE"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "A23_conversion_wrong_target",
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "scope": "UNVERIFIED"
+      },
+      {
+        "crashed": false,
+        "expected": "PASS",
+        "got": "PASS",
+        "name": "A25_E_just_inside_upper_edge",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REVIEWED-ADMISSION]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REVIEWED-ADMISSION"
+      },
+      {
+        "crashed": false,
+        "expected": "UNDECIDED",
+        "got": "UNDECIDED",
+        "name": "A24_admission_missing_evidence",
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "provenance not verified at its commit or by sha256-only binding",
+        "scope": "UNVERIFIED"
+      }
+    ]
+  },
+  "link1_checks": {
+    "definition_digest_mismatch_detected": true,
+    "definition_digest_mismatch_verdict": "LINK1-CONDITIONAL",
+    "empty_role_table": "LINK1-CONDITIONAL",
+    "ir_scheme_list": "LINK1-CONDITIONAL",
+    "ir_scheme_two_values": "LINK1-CONDITIONAL",
+    "one_grade_open": "LINK1-CONDITIONAL",
+    "production_with_fixture_refs": "LINK1-CONDITIONAL",
+    "synthetic_reachability": "LINK1-PASS"
+  },
+  "raw_unreviewed": [
+    {
+      "crashed": false,
+      "expected": "INVALID",
+      "got": "INVALID",
+      "name": "24E:I1_E_above_W1",
+      "provenance_binding": null,
+      "qualified_class": "INVALID[PARSE]",
+      "reason": "lnE outside the closed frozen rectangle",
+      "scope": "PARSE"
+    },
+    {
+      "crashed": false,
+      "expected": "INVALID",
+      "got": "INVALID",
+      "name": "24E:I2_lambda_outside",
+      "provenance_binding": null,
+      "qualified_class": "INVALID[PARSE]",
+      "reason": "lambda outside the closed frozen rectangle",
+      "scope": "PARSE"
+    },
+    {
+      "crashed": false,
+      "expected": "INVALID",
+      "got": "INVALID",
+      "name": "24E:I3_cap_x4",
+      "provenance_binding": null,
+      "qualified_class": "INVALID[PARSE]",
+      "reason": "cap normalization must be x^-3",
+      "scope": "PARSE"
+    },
+    {
+      "crashed": false,
+      "expected": "INVALID",
+      "got": "INVALID",
+      "name": "24E:I4_light_SM",
+      "provenance_binding": null,
+      "qualified_class": "INVALID[PARSE]",
+      "reason": "light content or normalization off the certified N=8 slice",
+      "scope": "PARSE"
+    },
+    {
+      "crashed": false,
+      "expected": "INVALID",
+      "got": "INVALID",
+      "name": "24E:I5_off_slice",
+      "provenance_binding": null,
+      "qualified_class": "INVALID[PARSE]",
+      "reason": "off the maximal MHV slice",
+      "scope": "PARSE"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "24E:NC1_strong_negative_g0",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "24E:NC2_minus_1e6_T6",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "24E:NC3_plus_1e6_T6",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "24E:PC1_T6",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "24E:PC2_T6_box",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "24E:PC3_string_tree_box",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "24E:PC4_origin",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "24E:U1",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "24E:X1_T6_E_form",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "24E:nearby_negative_g0_eighth",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "24E:nearby_negative_g2_only",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "24E:nearby_reverse_T6",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "X24E:N8_Virasoro_Shapiro_tree",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "INVALID",
+      "got": "INVALID",
+      "name": "X24E:W1_one_tick",
+      "provenance_binding": null,
+      "qualified_class": "INVALID[PARSE]",
+      "reason": "lnE outside the closed frozen rectangle",
+      "scope": "PARSE"
+    },
+    {
+      "crashed": false,
+      "expected": "INVALID",
+      "got": "INVALID",
+      "name": "X24E:W2_one_tick",
+      "provenance_binding": null,
+      "qualified_class": "INVALID[PARSE]",
+      "reason": "lnE outside the closed frozen rectangle",
+      "scope": "PARSE"
+    },
+    {
+      "crashed": false,
+      "expected": "INVALID",
+      "got": "INVALID",
+      "name": "X24E:below_frozen_but_W2_safe",
+      "provenance_binding": null,
+      "qualified_class": "INVALID[PARSE]",
+      "reason": "lnE outside the closed frozen rectangle",
+      "scope": "PARSE"
+    },
+    {
+      "crashed": false,
+      "expected": "INVALID",
+      "got": "INVALID",
+      "name": "X24E:float_coefficient",
+      "provenance_binding": null,
+      "qualified_class": "INVALID[PARSE]",
+      "reason": "exact rationals must be JSON strings or integers",
+      "scope": "PARSE"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "X24E:inner_above",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "X24E:inner_equality",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "X24E:keyhole_zero_unsubstantiated",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "INVALID",
+      "got": "INVALID",
+      "name": "X24E:missing_norm",
+      "provenance_binding": null,
+      "qualified_class": "INVALID[PARSE]",
+      "reason": "light content or normalization off the certified N=8 slice",
+      "scope": "PARSE"
+    },
+    {
+      "crashed": false,
+      "expected": "INVALID",
+      "got": "INVALID",
+      "name": "X24E:negative_tolerance",
+      "provenance_binding": null,
+      "qualified_class": "INVALID[PARSE]",
+      "reason": "tolerances must be nonnegative",
+      "scope": "PARSE"
+    },
+    {
+      "crashed": false,
+      "expected": "INVALID",
+      "got": "INVALID",
+      "name": "X24E:nonpositive_E",
+      "provenance_binding": null,
+      "qualified_class": "INVALID[PARSE]",
+      "reason": "E must be positive",
+      "scope": "PARSE"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "X24E:outer_above",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "X24E:outer_equality",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "X24E:strong_contact",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "INVALID",
+      "got": "INVALID",
+      "name": "X24E:strong_coupling",
+      "provenance_binding": null,
+      "qualified_class": "INVALID[PARSE]",
+      "reason": "lambda outside the closed frozen rectangle",
+      "scope": "PARSE"
+    },
+    {
+      "crashed": false,
+      "expected": "INVALID",
+      "got": "INVALID",
+      "name": "X24E:two_cutoffs_disagree",
+      "provenance_binding": null,
+      "qualified_class": "INVALID[PARSE]",
+      "reason": "exactly one of E and lnE is required",
+      "scope": "PARSE"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "X24E:uncertain_sign_strong",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "X24E:unknown_scheme",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "UNDECIDED",
+      "got": "UNDECIDED",
+      "name": "X24E:window_both_closed",
+      "provenance_binding": null,
+      "qualified_class": "UNDECIDED[UNVERIFIED]",
+      "reason": "no matching provenance",
+      "scope": "UNVERIFIED"
+    },
+    {
+      "crashed": false,
+      "expected": "INVALID",
+      "got": "INVALID",
+      "name": "X24E:wrong_dimension",
+      "provenance_binding": null,
+      "qualified_class": "INVALID[PARSE]",
+      "reason": "light content or normalization off the certified N=8 slice",
+      "scope": "PARSE"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "frozen_before_scoring": true,
+  "purpose": "Ranking of candidates inside the scored rubric. Verdicts come only from design_gate.json verdict_rule via verdict.py; this rubric orders candidates with the same verdict.",
+  "grade_points": {"PASS": 3, "CONDITIONAL": 2, "OPEN": 1, "FAIL": 0},
+  "gate_weights": {"G1": 2, "G2": 3, "G3": 2, "G4": 3, "G5": 3, "G6": 1, "G7": 2, "G8": 1},
+  "weight_rationale": "C1 is first (erratum 55 D6): G2 and G4 carry the C1 control burden and G5 decides whether C1 can move Link 3 at all (weight 3); G1, G3 and G7 are hard quantitative gates (weight 2); C3 and Link 4 paths are downstream of C1 and C2 (weight 1).",
+  "max_score": 51,
+  "ranking": "sort by verdict (GO, HOLD, NO-GO (scoped)), then by weighted score descending, then by candidate id",
+  "required_record_fields": ["candidate", "gate", "grade", "number", "evidence", "missing_computation", "certified_or_numerical"],
+  "record_rules": [
+    "every CONDITIONAL and OPEN grade names its missing computation",
+    "every FAIL cites the number or the scoped no-go that produced it",
+    "certified_or_numerical is one of: certified (exact or rigorous), numerical (floating point, ours), literature (source value re-read, not re-derived), estimate (order of magnitude)"
+  ]
+}

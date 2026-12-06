@@ -1,0 +1,7 @@
+<signal name="sweeps" label="Completed sweeps in chunk" digits="0" />
+<signal name="acceptance" label="Metropolis acceptance" digits="3" />
+<signal name="cpu_per_sweep" label="CPU seconds per sweep" digits="3" unit="s" />
+<view headline="sweeps">
+  <stats of="sweeps acceptance cpu_per_sweep" />
+  <chart y="acceptance" mark="points" ghost="false" />
+</view>

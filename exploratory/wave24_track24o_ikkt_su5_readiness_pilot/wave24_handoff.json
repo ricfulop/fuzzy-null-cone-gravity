@@ -1,0 +1,237 @@
+{
+  "artifact_sha256": {
+    "design_gate.json": "3f36f6ec8731a29c983cb5a95d7e0c35ca51576fd174a5adaf78c8e596ff0130",
+    "figures/kernel_residuals.pdf": "4093a4578a42a83a93ff9bc04ae22022aa928fde227a7bee4ea3252134722081",
+    "figures/kernel_residuals.png": "251c3cdfb2a1242a6b10dadcfdc699d4683d86d30ab9f62423af704fc47e8e23",
+    "figures/phase_readiness.pdf": "3a7627614a0fb4321490ba6d61683a02ffd5cf74e47a40c925dd1cf290e9a52d",
+    "figures/phase_readiness.png": "dbb26412c9183531785665e5958cf1f42aa17b14a6128ff899061b15db2f39e5",
+    "provenance.json": "4d245bc9ac45ccda7084c34522db0072a8e793d21925da58c87530b21f3b75fd",
+    "results/analysis.json": "c11cf5920b9aa5b8c8ce3330c85b1b5eae2cfc8636cdd15393afe706d16af5c4",
+    "results/audited_inputs.json": "dcc045a52c1364ea316ed5ec26c4ebbb67139e982f77e43087cea4e8dff2416e",
+    "results/kernel.json": "9cba8d5f4faa3a598c69149a8484879f06dc8e8330825c037a9da0a3ca2a390a",
+    "results/lean_status.json": "da7e4ae4d438d80336af84c22fed8d9ea94575ad0d468c0a807da761e074daa8",
+    "verdict.py": "586dfbda81852d10ddbe1b83fafe7b23e8cde2837406acb9be58db0f6ec9dde9"
+  },
+  "branch": "research/wave24-track24o-ikkt-su5-readiness-pilot-2026-12-05",
+  "cross_start": {},
+  "freeze": "b88b4df1a73c958ecbf3025ce9de920ae811d154",
+  "gate_4": "OPEN",
+  "gate_4_credit": "finite-N numerical method only",
+  "grades": {
+    "blocks": "OPEN",
+    "cross_start": "OPEN",
+    "doubled_block": "OPEN",
+    "dynamics": "OPEN",
+    "kernel": "PASS",
+    "phase": "OPEN",
+    "radial_cutoff": "OPEN",
+    "ward": "OPEN",
+    "warmup": "OPEN"
+  },
+  "kernel": {
+    "cases": 5,
+    "maxima": {
+      "action_abs": 2.842170943040401e-14,
+      "anchor_unit_abs": 0.0,
+      "boson_force_relative": 2.965218860578715e-16,
+      "force_relative": 2.900863662184118e-14,
+      "matrix_max_abs": 8.881784197001252e-16,
+      "pf_abs_squared_det_abs_relative": 2.273736754432062e-13,
+      "pf_mod_evaluator_relative": 1.136868377216225e-13,
+      "pf_squared_det_relative": 2.3462230517737195e-13,
+      "phase_abs": 4.645802501815996e-14,
+      "reflection_phase_abs": 0.0,
+      "reversal_relative": 1.583220040885753e-15,
+      "richardson_force_relative_max": 3.3182501191220126e-10,
+      "skew_max_abs": 4.577566798522237e-16
+    }
+  },
+  "lean": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mutations": [
+      {
+        "failed_compilation": true,
+        "first_error": "Tactic `decide` proved that the proposition",
+        "name": "adjoint"
+      },
+      {
+        "failed_compilation": true,
+        "first_error": "Tactic `decide` proved that the proposition",
+        "name": "fermion"
+      },
+      {
+        "failed_compilation": true,
+        "first_error": "Tactic `decide` proved that the proposition",
+        "name": "ward"
+      },
+      {
+        "failed_compilation": true,
+        "first_error": "`grind` failed",
+        "name": "unit_variance"
+      },
+      {
+        "failed_compilation": true,
+        "first_error": "Application type mismatch: The argument",
+        "name": "blocking"
+      },
+      {
+        "failed_compilation": true,
+        "first_error": "Tactic `decide` proved that the proposition",
+        "name": "budget"
+      }
+    ],
+    "sorry": 0,
+    "theorems": 11,
+    "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "warnings": 0
+  },
+  "link_2": "PARTIAL",
+  "load_admission": [
+    {
+      "admitted_load1": null,
+      "chunk": 0,
+      "max_load1": 62.83251953125,
+      "min_load1": 23.8603515625,
+      "sample_count": 61,
+      "start": "spread",
+      "status": "load-blocked"
+    },
+    {
+      "admitted_load1": null,
+      "chunk": 0,
+      "max_load1": 36.2822265625,
+      "min_load1": 18.26953125,
+      "sample_count": 61,
+      "start": "near-commuting",
+      "status": "load-blocked"
+    }
+  ],
+  "load_limit": 16,
+  "mirror": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave24-track24o-ikkt-su5-readiness-pilot-2026-12-05",
+  "model": {
+    "D": 384,
+    "N": 5,
+    "Omega": 0,
+    "boson": "S_B=-sum_{mu,nu}Tr([X_mu,X_nu]^2)/4",
+    "d": 24,
+    "domain": "Ten real traceless Hermitian matrices; Tr(Ta Tb)=delta_ab, coupling absorbed into X",
+    "fermion": "Weyl tensor adjoint, spin then color; gammaBar_10=iI; HMC potential S_B-log|Pf|. Unit weights referenced to a common irreducible spin-2 three-axis anchor.",
+    "ward_scope": "radial-sector check only; test pre-refresh configurations, PQ and reflection-even reweighted",
+    "ward_target_4SB": 432
+  },
+  "observed_budget": {
+    "analysis_remainder_checked_by": "reproduce.py",
+    "ledger_prefix_byte_count": 3742,
+    "ledger_prefix_sha256": "70a3c854e2cd4493cab6fc84dbfa9eaf86355251cf3cc31fc18f4dfaa1ad3d44",
+    "observed_ceiling_s": {
+      "analysis": 28,
+      "near-commuting": 1,
+      "spread": 1,
+      "task0": 19
+    }
+  },
+  "pr": false,
+  "push": false,
+  "recommendation": "HOLD",
+  "remote_usd": 0,
+  "run": {
+    "archive_log_sha256": "9c9cf8f828f3998c1d9b5a9d1066cae118c5e51b69ce138c25e09482eb8f0c75",
+    "local_run_id": "37936071-1527-430e-b490-afc3754cd625",
+    "raw_log_sha256": "147c69a0de655bb0ad2c31b6d66f55a9a6a7013ae6730f597ea9125c8df41d9a",
+    "source_commit": "02909fd1c46113476f72317f050838ff31dbfad5"
+  },
+  "scaling": {
+    "anchors": [
+      {
+        "N": 3,
+        "kind": "real sign",
+        "point": [
+          0.7047140335009587,
+          0.015429941857240002
+        ]
+      },
+      {
+        "N": 4,
+        "kind": "complex phase modulus",
+        "point": [
+          0.5303684895071876,
+          0.007810157310060208
+        ]
+      }
+    ],
+    "crossover_reason": "No matched-precision IKKT phase-DOS CPU timing curve exists in the eligible evidence.",
+    "empirical_crossover_N": null,
+    "grade": "OPEN",
+    "prior_source": "309b2bb485d7ed4c1a0c0b34bf52ac31015986d7:exploratory/wave24_audit_x24i_ikkt_unpolarized_reweighting_preflight/wave24_handoff.json",
+    "reason": "No SU(5) production sweeps; the all-N fit and c5-based tables are unavailable.",
+    "su5_descriptive": {}
+  },
+  "schema": "wave24_handoff/24o/v1",
+  "severity_by_finding": {
+    "F01": "VERIFIED_PASS",
+    "F02": "VERIFIED_PASS",
+    "F03": "VERIFIED_PASS",
+    "F04": "OPEN",
+    "F05": "OPEN",
+    "F06": "OPEN",
+    "F07": "OPEN",
+    "F08": "OPEN",
+    "F09": "OPEN",
+    "F10": "OPEN",
+    "F11": "MINOR",
+    "F12": "OPEN",
+    "F13": "OPEN",
+    "F14": "OPEN",
+    "F15": "OPEN"
+  },
+  "severity_tally": {
+    "CRITICAL": 0,
+    "MAJOR": 0,
+    "MINOR": 1,
+    "OPEN": 11,
+    "VERIFIED_PASS": 3
+  },
+  "starts": {
+    "near-commuting": {
+      "blocks_grade": "OPEN",
+      "chunks": [],
+      "doubled_block": {
+        "grade": "OPEN"
+      },
+      "dynamics_grade": "OPEN",
+      "n_post": 0,
+      "phase_grade": "OPEN",
+      "radial_cutoff_grade": "OPEN",
+      "ward_grade": "OPEN",
+      "ward_scope": "radial-sector check only; test pre-refresh configurations, PQ and reflection-even reweighted",
+      "warmup_grade": "OPEN"
+    },
+    "spread": {
+      "blocks_grade": "OPEN",
+      "chunks": [],
+      "doubled_block": {
+        "grade": "OPEN"
+      },
+      "dynamics_grade": "OPEN",
+      "n_post": 0,
+      "phase_grade": "OPEN",
+      "radial_cutoff_grade": "OPEN",
+      "ward_grade": "OPEN",
+      "ward_scope": "radial-sector check only; test pre-refresh configurations, PQ and reflection-even reweighted",
+      "warmup_grade": "OPEN"
+    }
+  },
+  "task_verdicts": {
+    "chains": "OPEN",
+    "freeze": "PASS",
+    "kernel": "PASS",
+    "lean": "PASS",
+    "scaling": "OPEN"
+  },
+  "track": "24O",
+  "verdict": "INCOMPLETE"
+}

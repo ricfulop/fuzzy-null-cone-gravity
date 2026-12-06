@@ -1,0 +1,84 @@
+{
+ "track": "24N",
+ "branch": "research/wave24-track24n-iia-iwasawa-chiral-c1-construction-pilot-2026-12-04",
+ "track_dir": "exploratory/wave24_track24n_iia_iwasawa_chiral_c1_construction_pilot",
+ "base_commit": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+ "freeze_commit": "b2688c5c9fefbd13911dce3497de0a2504945865",
+ "predecessor_chat_stalled": "chat_54ffd9e7-1050-035e-1c1d-0cc5d7a08d8e",
+ "verdict": "SEED-PARTIAL",
+ "reason": "I3:massless_zero",
+ "recommendation": "HOLD: keep the Iwasawa branch as a live C1 route behind its named failure; run the single next computation; do not promote it to primary C1 yet (Gate ii is the user's decision)",
+ "next_computation": "Rigid fractional-D6 version of the Stage B configuration on the Iwasawa Z2xZ2 orbifold with discrete torsion: the exceptional 3-cycles at the theta, theta', theta theta' fixed 2-tori, fractional charges, twisted tadpoles and the projected open moduli (central translation, Wilson lines), keeping eater rank 3; exact integer arithmetic, <= 1 local core-hour",
+ "gate_grades": {
+  "I1": "PASS",
+  "I2": "PASS",
+  "I3": "FAIL",
+  "I4": "NOT_RUN"
+ },
+ "chosen_pair": "P1",
+ "candidate_flux": {
+  "f1": 12,
+  "f2": -20,
+  "f3": 20,
+  "e0": 400
+ },
+ "candidate_k": 2,
+ "candidate_moduli": {
+  "L_T": 1.63807251762544,
+  "L_2": 2.7301208627090667,
+  "L_3": 2.7301208627090667,
+  "g_s": 0.245710877643816,
+  "L_H": 4.550201437848445
+ },
+ "I_ab": 1,
+ "I_ab_prime": -1,
+ "Q_per_species": [
+  4,
+  4,
+  4,
+  4
+ ],
+ "n_O6_per_species": [
+  8,
+  8,
+  8,
+  8
+ ],
+ "f1_from_tadpole": 12,
+ "eater_rank": 3,
+ "open_certified_flat_real": 15,
+ "twisted_fixed_tori_k2": 48,
+ "closed_massless_after_eating": 0,
+ "min_physical_m2L2": -1.7559223176554564,
+ "vector_m2L2_massive": [
+  "0.2440776823445437296659630315792924672626",
+  "0.8333333333333333333333333333333333333333",
+  "1.422588984322122937000703635087374199404"
+ ],
+ "multiplet_relation_max_dev": 1.1866648997758212e-46,
+ "strict_positive_hessian_closed": false,
+ "spin2_m2LH2": 109.66227112321509,
+ "g_s": 0.245710877643816,
+ "n_dependence_exponents_match": true,
+ "cpu_core_s": {
+  "stage_A_incl_debug": 135.315,
+  "stage_B": 0.836
+ },
+ "caps_core_s": {
+  "stage_A": 2700.0,
+  "stage_B": 2700.0,
+  "total": 5400.0
+ },
+ "remote_spend_usd": 0,
+ "gpu_used": false,
+ "push_or_pr": false,
+ "files_sha256": {
+  "design_gate.json": "2e6afd569ab5e3f092449c533875202dbb21cd320bb597c991a4766acfc36b2b",
+  "verdict.py": "0febc8a854277df4c8b6adc1759c87b54282f072a3beb501b1435eebae8380fc",
+  "control.json": "b1b2830f777b5034b200b9a05da23bbb28988e7f71d0559c6dd6652a0a1b94a4",
+  "seed.json": "2f1fb7ffc8245a888763dd292e393235cc4a2dc9ba2c10eba1d71deba7285e6c",
+  "d6_sector.json": "decce0c4d8ecf2d0fe5ac3f98b476757843f6d7cde783c66f948c64dfa60104f",
+  "spectrum.json": "c0a329d0ad52a7b4e7d2747285a6e90bc664fb469d1bd0a444949c53d821b326",
+  "results.json": "dc83a2cf124a8bf7ce6b45d8c0efb7d5abcfb786a7645392018c4b8781a1918f"
+ }
+}

@@ -1,0 +1,157 @@
+{
+  "brief_sha256": "2f61ce0ae9b9fd96ad9548deec2bbc83a37d09d39564cfaa5bc074fd133e40ac",
+  "model": {
+    "N": 5,
+    "Omega": 0,
+    "d": 24,
+    "D": 384,
+    "ward_target_4SB": 432,
+    "domain": "Ten real traceless Hermitian matrices; Tr(Ta Tb)=delta_ab, coupling absorbed into X",
+    "boson": "S_B=-sum_{mu,nu}Tr([X_mu,X_nu]^2)/4",
+    "fermion": "Weyl tensor adjoint, spin then color; gammaBar_10=iI; HMC potential S_B-log|Pf|. Unit weights referenced to a common irreducible spin-2 three-axis anchor.",
+    "ward_scope": "radial-sector check only; test pre-refresh configurations, PQ and reflection-even reweighted"
+  },
+  "starts": {
+    "spread": {
+      "seed": 240501,
+      "isotropic_sigma": 0.45,
+      "cartan_sigma": 0
+    },
+    "near-commuting": {
+      "seed": 240502,
+      "isotropic_sigma": 0.18,
+      "cartan_sigma": 0.85
+    }
+  },
+  "cpu_caps_s": {
+    "task0": 540,
+    "start": 3060,
+    "warmup": 660,
+    "measurement_chunk": 1200,
+    "analysis": 540,
+    "total": 7200
+  },
+  "load": {
+    "max_load1": 16,
+    "threads": 1,
+    "backoff_wall_s": 20,
+    "admission_wait_wall_s": 1200,
+    "peak_est_GB": 0.5,
+    "min_mem_gb": 1.0,
+    "mem_peak_factor": 2,
+    "submit_limit_wall_s": 900
+  },
+  "hmc": {
+    "steps_inclusive": [
+      7,
+      15
+    ],
+    "measurement_chunks_per_start": 2,
+    "warmup_target_sweeps": 600,
+    "warmup_min_sweeps": 200,
+    "warmup_fixed_step_min_sweeps": 100,
+    "step_initial": 0.047,
+    "step_range": [
+      0.012,
+      0.13
+    ],
+    "jitter": [
+      0.9,
+      1.1
+    ],
+    "adapt_batch": 50,
+    "adapt_target": 0.78,
+    "adapt_max_sweeps": 500,
+    "radial_refresh_every": 8,
+    "node_increment_max": 1.5707963267948966,
+    "bad_accepted_node_path_fraction_max": 0.01,
+    "acceptance_min": 0.5,
+    "numerical_failure_fraction_max": 0.01
+  },
+  "kernel": {
+    "seed": 240500,
+    "fixed_cases": 5,
+    "matrix_action_phase_limit": 1e-12,
+    "det_relative_residual_limit": 1e-12,
+    "force_relative_residual_limit": 1e-08,
+    "directions_per_case": 4,
+    "richardson_step": 0.001,
+    "mac_cases": 5,
+    "portable_action_phase_limit": 1e-12,
+    "portable_force_limit": 1e-08,
+    "direct_phase_method": "The archive exposes unit det phase per case but not signed Pf phase. Compare anchored signed Pf phase, action, matrix and gradients to a local labeled replay when available, and also compare archived determinant phase and kernel residuals directly."
+  },
+  "statistics": {
+    "observables": [
+      "S_B",
+      "radius",
+      "r2",
+      "lambda1_over_lambda10",
+      "gap3",
+      "gap4",
+      "commutator_ratio",
+      "lambda1",
+      "lambda2",
+      "lambda3",
+      "lambda4",
+      "lambda5",
+      "lambda6",
+      "lambda7",
+      "lambda8",
+      "lambda9",
+      "lambda10"
+    ],
+    "geometry": "T=xx^T/N; r2=tr T; gaps (lambda_k-lambda_{k+1})/r2, k=3,4; commutator_ratio=S_B/(N*r2)^2.",
+    "tau": "Geyer initial-positive monotone pairs, half convention >=0.5. Use real and imaginary phase, every listed observable and real-reweighted influence functions.",
+    "B_floor": 50,
+    "B_tau_factor": 20,
+    "min_blocks": 10,
+    "min_double_blocks": 5,
+    "measured_snr_pass": 5,
+    "measured_snr_no_go_below": 2,
+    "z_max": 3.5,
+    "doubled_se_ratio": [
+      0.5,
+      2
+    ],
+    "radial_upper_quantiles": [
+      0.95,
+      0.99
+    ],
+    "radial_min_removed": [
+      10,
+      5
+    ],
+    "relative_cutoff_tolerance": 0.05,
+    "ratio_denominator_floor": 1e-12,
+    "qualification": "Use complete B blocks and 2B blocks; compare B and 2B on the same 2B prefix. SNR grade uses minimum of nominal and doubled complex SNR. Unit-modulus SNR uses sqrt(1-|mean w|\u00b2) times sqrt(2*tau_phase/n) for the SE, plugging in the sample phase and max real/imag IAT; a conditional planning proxy. Compare phase modulus and all PQ and real-reweighted observables. Radial shifts use paired delete-block errors and allowance max(3.5 paired SE, 5% absolute original); use pooled fixed pre-refresh radius thresholds."
+  },
+  "scaling": {
+    "F1": "Unweighted log-linear through exact SU(2) modulus 1, predictor N^2-4; refit all measured N>=3.",
+    "F2": "Inverse-log-variance weighted log-linear through exact SU(2) modulus 1, predictor N^2-4; central.",
+    "F3": "Inverse-log-variance weighted free intercept in N^2.",
+    "time": "Measured production c5 averaged by sweep, cubic adjoint-dimension scaling, worst measured SU(5) IAT; stress case multiplies IAT by d/24 and trajectory time by (d/24)^0.25. At least 600 warm sweeps in cost projections and 10 B blocks.",
+    "comparison": "Record cost crossing against 16 and 30 core-hour assumed phase-DOS reference budgets separately. An empirical crossover requires a matched-precision phase-DOS timing curve; mark unavailable when absent."
+  },
+  "verdict_rules": "INCOMPLETE if admission, kernel, warmup or blocks are not PASS. Qualified phase severe failure is NO-GO when dynamics PASS. INCOMPLETE if any other evidence is OPEN. All pass yields READY. Remaining graded failures yield MARGINAL.",
+  "reachability": {
+    "SU5-READY": {},
+    "SU5-MARGINAL": {
+      "phase": "FAIL"
+    },
+    "SU5-NO-GO": {
+      "phase": "SEVERE"
+    },
+    "INCOMPLETE": {
+      "admission": "OPEN"
+    }
+  },
+  "derived_from": "6a991340923ad489606612383e025f98d1fc97e7:exploratory/wave24_track24o_ikkt_su5_readiness_pilot/design_gate.json",
+  "host": {
+    "target": "100.76.107.42",
+    "hostname": "spark-0808",
+    "platform": "linux",
+    "architecture": "aarch64",
+    "paid_usd": 0
+  }
+}

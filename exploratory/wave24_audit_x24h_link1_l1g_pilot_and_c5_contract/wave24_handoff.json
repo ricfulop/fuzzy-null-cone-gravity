@@ -1,0 +1,153 @@
+{
+  "audited_commit": "76e0353ab1bd88a52c881b0d0e2150e3997af03d",
+  "audits": "24H",
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "boxes_agree_exactly": true,
+  "c5": {
+    "disagreements": {
+      "A08_conversion_box_too_narrow": {
+        "own": "UNDECIDED",
+        "track": "PASS"
+      },
+      "A14_E_just_inside_lower_edge": {
+        "own": "PASS",
+        "track": "CRASH"
+      },
+      "A25_E_just_inside_upper_edge": {
+        "own": "PASS",
+        "track": "CRASH"
+      }
+    },
+    "own_adversaries": 25,
+    "track_counts": {
+      "24E": {
+        "INVALID": 5,
+        "PASS": 8,
+        "REJECT": 3,
+        "UNDECIDED": 1
+      },
+      "X24E": {
+        "INVALID": 10,
+        "PASS": 3,
+        "REJECT": 2,
+        "UNDECIDED": 5
+      }
+    },
+    "unreviewed_pass": 0
+  },
+  "dimensional_proxy_GeV": 7.223122973975274e-20,
+  "finding_grades": {
+    "H01": "VERIFIED_PASS",
+    "H02": "VERIFIED_PASS",
+    "H03": "VERIFIED_PASS",
+    "H04": "VERIFIED_PASS",
+    "H05": "VERIFIED_PASS",
+    "H06": "VERIFIED_PASS",
+    "H07": "VERIFIED_PASS",
+    "H08": "VERIFIED_PASS",
+    "H09": "MAJOR",
+    "H10": "OPEN",
+    "H11": "OPEN",
+    "H12": "OPEN",
+    "X01": "MAJOR",
+    "X02": "MINOR",
+    "X03": "MINOR",
+    "X04": "MINOR",
+    "X05": "MINOR",
+    "X06": "MINOR"
+  },
+  "g2_overshoot_excess": "7163297180650686237368013/25000000000000000000000",
+  "h10": {
+    "estimated_core_hours": 0.1,
+    "max_abs_integral": 11.721665343133939,
+    "min_admissible_per_lambda": 617.2867120599475
+  },
+  "lean": {
+    "mutations_rejected": 5,
+    "theorems": 11
+  },
+  "lemma": {
+    "bk_a3_identity": {
+      "all_plus_h|k=1": "-10 * s",
+      "all_plus_h|k=2": "identically 0 (all s-derivatives vanish)",
+      "all_plus_h|k=3": "identically 0 (all s-derivatives vanish)",
+      "all_plus_h|k=4": "identically 0 (all s-derivatives vanish)",
+      "single_minus_2s2t2u2g|k=1": "-2 * s",
+      "single_minus_2s2t2u2g|k=2": "identically 0 (all s-derivatives vanish)",
+      "single_minus_2s2t2u2g|k=3": "identically 0 (all s-derivatives vanish)",
+      "single_minus_2s2t2u2g|k=4": "identically 0 (all s-derivatives vanish)"
+    },
+    "class": "B_k with k >= 2 (BKZ 4.24 under 4.23), crossed poles kept",
+    "dressed_g_z4_per_a3": "10/3",
+    "dressed_h_z4_per_a3": "50/3",
+    "mhv_a3_order": 2
+  },
+  "next_computation": {
+    "core_hours": [
+      0.5,
+      1
+    ],
+    "id": "b",
+    "pilot_gate": [
+      "Freeze before running: rows, q stencil, a3^2 coefficients, rank/margin rule (factor 100 x 1e-10) and stop rule.",
+      "G0: H10 closed - rigorous hard-arc enclosure with the pure-GR origin inside all four pieces (cheap: admissible bound >= 617 per lambda vs triangle integral <= 11.8).",
+      "G1: exact transcription of the a3^2 su/t coefficient, reproducing BKZ (6.12) coefficient -1 and the bosonic-string control (6.7) inside (6.13).",
+      "G2: nonzero exact a3^2 coefficient in R3 and R4 at frozen q (residue 1/q) with smearing finite; R1, R2 coefficient exactly 0.",
+      "G3: a3 = 0 reproduces the archived 24E boxes and 24H widths exactly (N=8 recovery as a separate control).",
+      "G4: certified |a3| upper bound on every lambda piece; report any piece where it is not finite as OPEN, not PASS."
+    ],
+    "scope": "a3-quadratic MHV pilot: insert the BKZ (4.1) term a3^2 su/t into the frozen 24E rows (R3, R4 respond, R1, R2 do not) with the pure-GR F35 source, after making the H10 hard-arc enclosure rigorous"
+  },
+  "pull_request": false,
+  "push": false,
+  "rank": 1,
+  "ranking": [
+    "b",
+    "a",
+    "c",
+    "d"
+  ],
+  "recommendation": "Keep Link 1 PARTIAL (LINK1-CONDITIONAL confirmed); accept C5 v2 on the slice with two hardening fixes; run the a3-quadratic MHV pilot before 24H route (a).",
+  "remote_spend_usd": 0,
+  "rerun_24h": {
+    "figure_fonts": [
+      "ArialMT"
+    ],
+    "lean_mutations_rejected": 3,
+    "lean_theorems": 13,
+    "pytest": {
+      "failed": 0,
+      "passed": 24,
+      "skipped": 0,
+      "warnings": 0
+    },
+    "reproduce_byte_identical": true
+  },
+  "response_matrix": [
+    [
+      "0",
+      "2"
+    ],
+    [
+      "0",
+      "0"
+    ]
+  ],
+  "severity_tally": {
+    "MAJOR": 2,
+    "MINOR": 5,
+    "OPEN": 3,
+    "VERIFIED_PASS": 8
+  },
+  "track": "X24H",
+  "verdicts": {
+    "c5_link3": "NOT-READY",
+    "c5_slice": "READY",
+    "h09": "CONFIRMED-GENERAL",
+    "link1": "LINK1-CONDITIONAL",
+    "link1_confirmation": "CONFIRMED",
+    "pass_definition_v2": "FAITHFUL",
+    "pilot": "PILOT-FAIL-STRUCTURAL"
+  },
+  "vertices_checked": 64
+}

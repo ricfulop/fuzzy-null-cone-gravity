@@ -1,0 +1,196 @@
+{
+  "audit": "X24D",
+  "audited_commit": "8c59db6a7bffa1d39259aa48a05de15ac41808be",
+  "audited_track": "24D",
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "d5": {
+    "counts": [
+      24,
+      27
+    ],
+    "e_pi_caps": [
+      0.06979193510827729,
+      0.7609185886072737,
+      8.229579009576637
+    ],
+    "nu_K_caps": [
+      0.21931209194010193,
+      2.3910878413769514,
+      25.860383231622865
+    ],
+    "triplet_kernel_equals_U3_kernel": true
+  },
+  "equivariance": {
+    "broken_T": [
+      "8",
+      "6",
+      "5"
+    ],
+    "broken_roots": 32,
+    "characters": {
+      "U3": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "WR": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "XY": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "XpYp": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    "eq111_printed_preserves_B": false,
+    "free_action": true,
+    "harmonic_triplets": [
+      0,
+      0
+    ],
+    "max_ray_slope": "1",
+    "v_columns": {
+      "U3": [
+        "-24/5",
+        "-3"
+      ],
+      "WR": [
+        "-18/5",
+        "0"
+      ],
+      "XY": [
+        "-6",
+        "3"
+      ],
+      "XpYp": [
+        "42/5",
+        "3"
+      ]
+    }
+  },
+  "files": [
+    "report.md",
+    "findings.tsv",
+    "decisions.tsv",
+    "wave24_handoff.json",
+    "outputs/results.json",
+    "AuditX24D.lean",
+    "lean_results.json"
+  ],
+  "gauge_numbers": {
+    "adjoint_deficit": "7621/250",
+    "adjoint_growth_upper": "1752/125",
+    "dense_projection_min": 48.27724660387526,
+    "elliptic_short_twist_slope": 1.3962634015954634,
+    "farkas_22B_lXY": "107431/18000",
+    "fixed_scale_minmax_LP": 3.1709955784384647,
+    "grid_points": 81,
+    "joint_grid_argmin": [
+      10000000000.0,
+      0.5,
+      0.11889999999999999,
+      172.28
+    ],
+    "joint_grid_minmax_LP": 2.9018628299288602,
+    "multi_arm_best_arms_gs1": 29,
+    "multi_arm_best_gs0p3": 2.5829210760802743,
+    "multi_arm_best_gs1": 29.00683702144771,
+    "own_envelope_bound_floor_1e-6": 45.487394,
+    "pattern_LP_at_grid_min": {
+      "U3_only": "infeasible",
+      "WR_only": 12.306900699215628,
+      "XY_only": 5.452626214025321,
+      "XpYp_only": "infeasible",
+      "common_free_triplets": 5.452626214025321,
+      "common_no_triplets": 5.452626214025321
+    },
+    "projected_envelope_lower_certified": "89/2",
+    "projected_grid_lower": "46",
+    "real_1D_supply_gs1_g4_0p5": 4.36753158934674,
+    "single_pattern_min_log": {
+      "U3": "8821/900",
+      "WR": "8821/900",
+      "XY": "8821/1800",
+      "XpYp": null,
+      "common": "8821/1800"
+    },
+    "top_route_projection_min": 47.7586361415742,
+    "two_arms_gs1": 7.348768817573589,
+    "uniform_upper": "1098/25",
+    "vector_powerlaw_projection_by_H": [
+      0,
+      "0",
+      "-18/5",
+      "-72/5",
+      "-18/5",
+      "-36/5"
+    ],
+    "x24c_ratio_status": "superseded"
+  },
+  "next_if_reopened": {
+    "first_step": "Analytic, about 0 core-hours: restrict V and wedge^2 V to the cross-section of the chosen degeneration and count light matter towers per Wilson sector (sign of the matter projection).",
+    "pilot_8_16_core_hours": "not recommended as specified (F20)",
+    "trigger": "A C1 result that reopens BHOP at g_s <= 1 with a controlled degeneration, or X24A overturning 24A's gravitino floor."
+  },
+  "remote_spend_USD": 0,
+  "severity_tally": {
+    "CRITICAL": 0,
+    "MAJOR": 4,
+    "MINOR": 5,
+    "OPEN": 5,
+    "VERIFIED_PASS": 20
+  },
+  "vacuum": "BHOP",
+  "verdicts": {
+    "adjoint_volume_law_F12_F14": "CONFIRMED-WITH-CORRECTIONS",
+    "bhop_m02_gauge_gate": "UNDECIDED",
+    "gauge_gate_by_scope": {
+      "control_24A_gs_le_0p3": "UNDECIDED",
+      "design_gate_gs_le_1": "UNDECIDED"
+    },
+    "open_mechanisms_by_scope": {
+      "control_24A_gs_le_0p3": [
+        "string_remainder"
+      ],
+      "design_gate_gs_le_1": [
+        "complex_structure_constants",
+        "matter_towers",
+        "multi_region_log",
+        "string_remainder"
+      ]
+    },
+    "recommendation": "(c)",
+    "recommendation_text": "HOLD BHOP with no further compute until a C1 result reopens it",
+    "recommended_cost": {
+      "local_core_hours": 0,
+      "remote_USD": 0
+    }
+  }
+}
