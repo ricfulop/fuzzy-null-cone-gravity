@@ -1,0 +1,59 @@
+{
+  "design_gate_sha256": "b7d26597408fb7a7884fb70a9d9cd113a9a8dda6f18147c0cf28b070de89cea3",
+  "evaluation": {
+    "a4b_verdict": "A4B-CERTIFIED-SM-MATCHING",
+    "c5_sm_contract_verdict": "READY",
+    "core_link_1_status": "PARTIAL",
+    "grades": {
+      "M1": {
+        "grade": "CERTIFIED",
+        "reason": "spin-0, spin-1/2, and W+- EH + a6 DH coefficients derived and reconciled"
+      },
+      "M2": {
+        "grade": "CERTIFIED",
+        "reason": "full SM multi-threshold Arb enclosure and positive control certified"
+      },
+      "M3": {
+        "grade": "CERTIFIED",
+        "reason": "finite-m_IR moment shifts, R_low safety, and b_crit breakdown certified"
+      },
+      "M4": {
+        "grade": "CERTIFIED",
+        "reason": "Erratum-60 cross-channel SM admission contract verified with 0 mismatches"
+      },
+      "M5": {
+        "grade": "CERTIFIED",
+        "reason": "Lean 4.36.0 pure-Init clean (22 theorems, 6 mutations killed)"
+      },
+      "M6": {
+        "grade": "CERTIFIED",
+        "reason": "all hygiene, pytest, figure, mirror, and tamper gates passed"
+      }
+    },
+    "link1_global_verdict": "LINK1-CONDITIONAL"
+  },
+  "gate_artifact_sha256": {
+    "lean_source": "0d01aab8e5469325e523681b6995dbf60c0c7b5bfb895f2c788c53b31746700f",
+    "m1_results": "ef05a7da1990ed505d324e3a717c337b43d43aff8a025fb3248c901c0c612d93",
+    "m2_results": "29aa4a36a8f95761852d7f6c6b4e15e831b679ffb52f55a9d68884df73fbfc19",
+    "m3_results": "36ddc52bbd9ecd060192eb0191112128fedbf28de1bfaf4088c59a9c9a8f420b",
+    "m4_results": "ba67e20ee478f3a5bf46bf68f9f64f7d7f9de6203b022aa1642043f35a0c3a20",
+    "m5_lean_status": "0e6200cca70b910a1092d288a6319a91fb5035f1249bb8e5b359d41526ffac23"
+  },
+  "hygiene": {
+    "banned_token_hits": 0,
+    "control_byte_hits": 0,
+    "figures_300dpi": true,
+    "figures_arial_only": true,
+    "handoff_tamper_checked": true,
+    "input_mutation_checked": true,
+    "mirror_diff_zero": true,
+    "pytest_failed": 0,
+    "pytest_skipped": 0,
+    "pytest_warnings": 0,
+    "rfc8259_json_strict": true
+  },
+  "schema": "wave25-a4b-results/v1",
+  "track_id": "wave25_A4b_sm_matching_enclosure",
+  "verdict_py_sha256": "27a131a59da658c21d8be56343e65b86238f6382dc463668f9a5c0e8489cf197"
+}

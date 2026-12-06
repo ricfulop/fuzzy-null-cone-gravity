@@ -1,0 +1,205 @@
+{
+  "schema_version": "wave25-a4b-sm-matching-gate-v1",
+  "track_id": "wave25_A4b_sm_matching_enclosure",
+  "title": "Wave 25 A4b: Standard Model Light-Threshold (W+- + Full SM), Finite-m_IR Perturbation Enclosure, and Erratum-60 Cross-Channel SM Admission Contract",
+  "owner": "lumen",
+  "core_link": "Link 1 (4D quantum gravity with SM light spectrum and mixed-channel EFT; Errata 36, 60, 65)",
+  "mechanism": "Unblocks Erratum-60 SM light-spectrum HOLD by deriving exact W+- (R_xi vector + Goldstone + ghost) Euler-Heisenberg and curved-spacetime Seeley-DeWitt a6 Drummond-Hathrell coefficients; certifies 128-bit Arb multi-threshold SM matching enclosures with hadronic and MSbar-to-pole brackets; certifies exact finite-m_IR perturbation shifts and large-b breakdown scale b_crit = O(eps^-2/3) for HMRV G0/G1/G2; provides a fail-closed Erratum-60 cross-channel SM admission contract and pure-Init Lean 4.36.0 proofs.",
+  "disjoint_split": {
+    "a4a_owner": "quasar",
+    "a4a_scope": "D=4 Type II T6 genus-one cusp matching + Arb modular finite parts + 24M C5 v2.2 T6 replay (exploratory/wave25_A4_l1d_matching_enclosure/)",
+    "a4b_owner": "lumen",
+    "a4b_scope": "SM W+- & multi-threshold matching enclosure + finite-m_IR / b_crit perturbation enclosure for HMRV G0/G1/G2 + Erratum-60 cross-channel SM contract (exploratory/wave25_A4b_sm_matching_enclosure/)"
+  },
+  "baseline": {
+    "branch": "research/wave25-a4b-sm-matching-enclosure-2026-12-04",
+    "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "quarantined_commits_excluded": [
+      "c3c4dca",
+      "a0a5f68",
+      "417c8be"
+    ],
+    "paper_folders_untouched": [
+      "paper1",
+      "paper2",
+      "paper3_su3_kms",
+      "paper4_4d_graviton_bootstrap"
+    ]
+  },
+  "verdict_code": {
+    "path": "verdict.py",
+    "sha256": "27a131a59da658c21d8be56343e65b86238f6382dc463668f9a5c0e8489cf197"
+  },
+  "compute_guardrails": {
+    "backend": "local_cpu",
+    "remote_spend_usd": 0,
+    "max_concurrent_heavy_jobs": 1,
+    "max_threads_per_job": 2,
+    "mac_load_limit_1m": 24,
+    "estimated_total_core_hours": "0.5"
+  },
+  "frozen_conventions": {
+    "lagrangian": "L = sqrt(-g) [ (M_P^2 / 2) R - (1/4) F^2 + alpha1 (F^2)^2 + alpha2 (F Ftilde)^2 + beta W_abcd F^ab F^cd + ... ]",
+    "graviton_normalization": "kappa/2 = 1/M_P with M_P = M_Pl / sqrt(8 pi) = 2.43536e18 GeV (reduced Planck mass); non-reduced M_Pl = 1.22089e19 GeV explicitly tracked in conversion layer",
+    "eh_to_hmrv_map": {
+      "g2": "8 * (alpha1 + alpha2)",
+      "f2": "8 * (alpha1 - alpha2)",
+      "M_eq_2m_scaling_g2_f2": 16,
+      "M_eq_2m_scaling_beta": 4
+    },
+    "hmrv_example1_functional": {
+      "formula": "phi(p; c1) = (1 - p)^3 * (c1 * p + ((2100 - 51*c1)/8) * p^2 + (63*(c1 - 60)/8) * p^3)",
+      "frozen_c1_grid": [
+        "280033/10000",
+        "2801/100",
+        "281/10",
+        "29",
+        "30"
+      ],
+      "frozen_epsilon_witnesses": [
+        "1/10000",
+        "1/1000000",
+        "1/10000000000"
+      ],
+      "physical_H0_GeV": "1.437e-42",
+      "r_low_spin_max": 200
+    },
+    "sm_threshold_schemes": {
+      "S1_1GeV_split": "Species with m >= 1 GeV (tau, c, b, W+-, t) integrated out; species with m < 1 GeV (e, mu, hadronic pi+-/K+- vs u,d,s) retained as dynamical cuts",
+      "S3_sub_me_full": "All charged SM species integrated out at E << m_e (dominated by electron, with exact Arb enclosures of subleading mu, hadronic/uds, tau, c, b, W+-, t contributions)"
+    },
+    "sm_mass_inputs_GeV": {
+      "e": ["0.00051099895", "0.00051099895"],
+      "mu": ["0.1056583755", "0.1056583755"],
+      "pi_pm": ["0.13957039", "0.13957039"],
+      "K_pm": ["0.493677", "0.493677"],
+      "u_free_bracket": ["0.00216", "0.330"],
+      "d_free_bracket": ["0.00467", "0.330"],
+      "s_free_bracket": ["0.0934", "0.500"],
+      "tau": ["1.77686", "1.77686"],
+      "c_msbar_to_pole": ["1.27", "1.67"],
+      "b_msbar_to_pole": ["4.18", "4.78"],
+      "W_pm": ["80.369", "80.385"],
+      "t_pole": ["172.4", "173.0"]
+    },
+    "alpha_em_enclosure": {
+      "alpha_0": ["1/137.0360", "1/137.03599"],
+      "alpha_MZ": ["1/127.96", "1/127.92"]
+    },
+    "primary_references": [
+      {
+        "id": "Vassilevich03",
+        "arxiv": "hep-th/0306138",
+        "role": "Universal Seeley-DeWitt a6 heat kernel Eq. (4.29) and Sec. 3.1/3.3/3.4 (E, Omega) for spin 0, 1/2, 1"
+      },
+      {
+        "id": "BDS08",
+        "arxiv": "0812.4849",
+        "role": "Drummond-Hathrell spinor Eq. (1.6) and scalar Eq. (5.5) curved-spacetime R F^2 controls"
+      },
+      {
+        "id": "CR14",
+        "arxiv": "1407.7865",
+        "role": "Cheung-Remmen Eq. (3.8) 4D fermion and scalar EH and DH coefficients"
+      },
+      {
+        "id": "PH17",
+        "arxiv": "1707.08106",
+        "role": "Preucil-Horejsi U-gauge diagrammatic verification of W+- Euler-Heisenberg (29/160, 27/160)"
+      },
+      {
+        "id": "HMRV21",
+        "arxiv": "2107.13009",
+        "role": "Light-by-light EFT Table 3 W+- coefficients g2=14/5, f2=1/10 and higher-derivative terms"
+      },
+      {
+        "id": "HMRV22",
+        "arxiv": "2203.08164",
+        "role": "Einstein-Maxwell dispersive bounds, Sec. 3.1.4 finite m_IR cutoff Eqs. (3.33)-(3.36), Example 1, Sec. 3.4 Eqs. (3.57)-(3.61)"
+      },
+      {
+        "id": "BKZ21",
+        "arxiv": "2103.12728",
+        "role": "4D IR-safe finite-transfer smearing conventions"
+      }
+    ]
+  },
+  "upstream_provenance": {
+    "swift_quasar_sm_spectrum": {
+      "mirror_rel": "wave25-A-sm-loop-inputs-2026-12-04/sm_light_spectrum_v1.json",
+      "sha256": "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08"
+    },
+    "swift_quasar_controls": {
+      "mirror_rel": "wave25-A-sm-loop-inputs-2026-12-04/controls.json",
+      "sha256": "8bc37add48082845282df38b93701b3164cd65e8469e378b7bb1368dc7907bce"
+    },
+    "photon_treekit_checks": {
+      "mirror_rel": "wave25-laneA-hgamma-dispersive-2026-12-04/results/a1_treekit_checks.json",
+      "sha256": "cdcc0decc514f406431e6903cf216c2b7b475e5cf27f31b67d05353cb28d9e6d"
+    },
+    "photon_eh_map": {
+      "mirror_rel": "wave25-laneA-hgamma-dispersive-2026-12-04/src/eh_map.py",
+      "sha256": "a7d5ffae8b846b0c6fee0cf75117bcac6407d98f27c5b5f102cc6e37ca5eb31a"
+    },
+    "swift_cipher_p3_p5": {
+      "mirror_rel": "wave25-XA1-link1-verifier-2026-12-04/p3_p5_results.json",
+      "sha256": "4addd451fd87d97cb66fd65df7a8d84a5d0c04519dc4b69b136fbb552fa139ac"
+    },
+    "track24m_c5_v22": {
+      "mirror_rel": "wave24-track24m-link1-nonmaximal-a3-born-dressing-pilot-2026-12-04/c5_interface_v22.py",
+      "sha256": "492841ea35d9a95feb6f52bc3b882a720e3e1898c5d2385f83fe0d6d33715943"
+    },
+    "track24m_link1_contract": {
+      "mirror_rel": "wave24-track24m-link1-nonmaximal-a3-born-dressing-pilot-2026-12-04/link1_contract.py",
+      "sha256": "f64ad9bfa3fcda5a683ec3b10e91b2d65e8c2fcb65aad85ce180d9adb1ca0afd"
+    },
+    "quasar_a4a_gate": {
+      "mirror_rel": "wave25-A4-l1d-matching-enclosure-2026-12-04/design_gate.json",
+      "sha256": "915ee703306e41a6b1da17ba573cab9cfbe471a76e06d8c1e55f9a9095fe2046"
+    }
+  },
+  "gates": {
+    "M1": {
+      "name": "First-principles spin-0, spin-1/2, and W+- (R_xi) EH + curved-spacetime a6 DH derivation",
+      "pass_condition": "Exact Schwinger proper-time EH and Vassilevich a6 heat-kernel DH derivations agree across all three spins, W+- C*F^2 is proved independent of Higgs xi_H, HMRV beta_hat factor-2 normalization is reconciled from first principles, and an independent explicit tensor/Clifford check passes."
+    },
+    "M2": {
+      "name": "Full SM multi-threshold Arb enclosure and SM positive control",
+      "pass_condition": "128-bit Arb enclosures cover all SM thresholds (e..t + W+-) in both M=m_e and M=2m_e units with hadronic (pi/K vs u,d,s), MSbar->pole (c,b), and alpha(mu) running brackets; SM positive control checked against HMRV corridor; UV-agnostic counterterms separated."
+    },
+    "M3": {
+      "name": "Exact finite-m_IR perturbation and large-b breakdown enclosure for HMRV G0/G1/G2",
+      "pass_condition": "Closed-form polynomial moment shifts verified on all 5 frozen c1; G1 R_low positivity preserved at m_IR=H0; large-b breakdown scale b_crit = O(eps^-2/3) certified with direct Arb sign-flip witnesses at >=3 epsilon values and exact negativity amplitude bound; finite-transfer bridge audited."
+    },
+    "M4": {
+      "name": "Erratum-60 cross-channel SM admission contract (c5_sm_contract_v1)",
+      "pass_condition": "All 6 contract guards pass with 0 mismatches and 0 crashes; missing W+- returns HOLD; 16x unit clash or factor-2 beta clash returns REJECT; production registry remains LINK1-CONDITIONAL."
+    },
+    "M5": {
+      "name": "Pure-Init Lean 4.36.0 formalization (A4bSMMatching.lean)",
+      "pass_condition": "0 warnings, 0 sorry, 0 native_decide, allowed axioms only, >=12 theorems, >=4 live failing mutations with 0 escaped."
+    },
+    "M6": {
+      "name": "Hygiene, pytest, 300-dpi Arial figures, mirror diff, and tamper resistance",
+      "pass_condition": "pytest -p no:cacheprovider -W error has 0 failed/skipped/warnings; 0 banned tokens; 0 control bytes; strict RFC-8259 JSON; Arial-only 300-dpi figures; byte-identical mirror; input mutation and every-leaf handoff tamper tests pass."
+    }
+  },
+  "reachability_contract": {
+    "a4b_verdict_classes": [
+      "A4B-CERTIFIED-SM-MATCHING",
+      "A4B-CONDITIONAL",
+      "A4B-OBSTRUCTED",
+      "INCOMPLETE"
+    ],
+    "c5_sm_contract_verdict_classes": [
+      "READY",
+      "NOT-READY"
+    ],
+    "link1_global_verdict_classes": [
+      "LINK1-PASS",
+      "LINK1-CONDITIONAL",
+      "LINK1-FAIL"
+    ],
+    "note": "LINK1-PASS is reachable on synthetic approved 7-slot SM registry fixtures only; in production A4b keeps the SM approval registry unapproved and reports LINK1-CONDITIONAL per Erratum 60."
+  }
+}
