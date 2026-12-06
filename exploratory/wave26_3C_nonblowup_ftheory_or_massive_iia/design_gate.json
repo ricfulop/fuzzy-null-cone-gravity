@@ -1,0 +1,23 @@
+{
+  "track": "W26-3C",
+  "scope": "Scoped feasibility audit of massive rigid-D6 IIA and non-point-blowup F-theory. Grades are evidence on a single identified construction.",
+  "grades": ["PASS", "FAIL", "OPEN"],
+  "requirements": {
+    "A": ["massive_background", "d9_obstruction_escape", "three_generation_sm", "tadpole_and_consistency", "zero_open_closed_flats", "localized_10d", "controlled_scale_separation", "controlled_uplift"],
+    "B": ["non_point_blowup_base", "wall1_geometry", "wall2_physical_flux", "three_generation_sm", "tadpole_and_consistency", "zero_closed_flats", "controlled_uplift"]
+  },
+  "verdicts_in_precedence_order": [
+    "GATE_ERROR",
+    "LINK3_FULL_PASS",
+    "SCOPED_OBSTRUCTION",
+    "PARTIAL_HOLD",
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "rules": [
+    "Every row has an ID, lane, scope and exact check set. Each grade has a nonempty evidence locator or explicit missing input. Malformed input and proxy spectra are gate errors.",
+    "Full pass requires all checks on one row. Evidence cannot be pooled across rows.",
+    "Scoped obstruction requires a nonempty row set for each lane and a demonstrated failure on every audited row. It is never a class-wide statement outside the row scopes.",
+    "Partial hold requires at least one pass on a row without a demonstrated failure. Remaining valid inputs return insufficient evidence.",
+    "A necessary-condition calculation, literature analogue or downstream synthetic control may grade only the property it actually tests."
+  ]
+}
