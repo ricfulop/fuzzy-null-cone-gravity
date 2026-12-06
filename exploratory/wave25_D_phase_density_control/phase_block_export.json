@@ -1,0 +1,81 @@
+{
+  "format_version": 1,
+  "sampling_measure": "phase_quenched",
+  "data_kind": "synthetic_control",
+  "phase_convention": {
+    "kernel": "Synthetic principal-angle list",
+    "fermion_basis": "No fermion matrix in this fixture",
+    "pfaffian_ordering": "No Pfaffian in this fixture",
+    "pfaffian_phase_reference": "Input angles define unit complex weights"
+  },
+  "radial_support": "Fixture includes one radial rejection",
+  "phase_interval_rule": "[-pi, pi), lower-inclusive bins, +pi maps to -pi",
+  "phase_bin_edges_radians": [
+    -3.141592653589793,
+    -1.5707963267948966,
+    0.0,
+    1.5707963267948966
+  ],
+  "blocks": [
+    {
+      "start_id": "fixture-start",
+      "chain_id": "fixture-chain",
+      "block_id": "first",
+      "sample_count": 4,
+      "bins": [
+        {
+          "count": 1,
+          "phase_real_sum": -1.0,
+          "phase_imag_sum": -1.2246467991473532e-16
+        },
+        {
+          "count": 1,
+          "phase_real_sum": 6.123233995736766e-17,
+          "phase_imag_sum": -1.0
+        },
+        {
+          "count": 1,
+          "phase_real_sum": 1.0,
+          "phase_imag_sum": 0.0
+        }
+      ],
+      "catch_all": {
+        "count": 1,
+        "phase_real_sum": 6.123233995736766e-17,
+        "phase_imag_sum": 1.0
+      }
+    },
+    {
+      "start_id": "fixture-start",
+      "chain_id": "fixture-chain",
+      "block_id": "second",
+      "sample_count": 2,
+      "bins": [
+        {
+          "count": 0,
+          "phase_real_sum": 0.0,
+          "phase_imag_sum": 0.0
+        },
+        {
+          "count": 0,
+          "phase_real_sum": 0.0,
+          "phase_imag_sum": 0.0
+        },
+        {
+          "count": 1,
+          "phase_real_sum": 1.0,
+          "phase_imag_sum": 0.0
+        }
+      ],
+      "catch_all": {
+        "count": 1,
+        "phase_real_sum": 1.0,
+        "phase_imag_sum": 0.0
+      }
+    }
+  ],
+  "adjacent_mass_ratio_intervals": null,
+  "conditional_cosine_intervals": null,
+  "catch_all_mass_upper_bound": null,
+  "status": "UNCERTIFIED_BLOCK_SUMMARY"
+}

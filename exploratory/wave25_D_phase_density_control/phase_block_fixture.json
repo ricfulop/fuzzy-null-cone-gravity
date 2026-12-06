@@ -1,0 +1,34 @@
+{
+  "sampling_measure": "phase_quenched",
+  "data_kind": "synthetic_control",
+  "phase_convention": {
+    "kernel": "Synthetic principal-angle list",
+    "fermion_basis": "No fermion matrix in this fixture",
+    "pfaffian_ordering": "No Pfaffian in this fixture",
+    "pfaffian_phase_reference": "Input angles define unit complex weights"
+  },
+  "radial_support": "Fixture includes one radial rejection",
+  "phase_bin_edges_radians": [-3.141592653589793, -1.5707963267948966, 0.0, 1.5707963267948966],
+  "blocks": [
+    {
+      "start_id": "fixture-start",
+      "chain_id": "fixture-chain",
+      "block_id": "first",
+      "samples": [
+        {"phase_radians": 3.141592653589793, "in_radial_support": true},
+        {"phase_radians": -1.5707963267948966, "in_radial_support": true},
+        {"phase_radians": 0.0, "in_radial_support": true},
+        {"phase_radians": 1.5707963267948966, "in_radial_support": true}
+      ]
+    },
+    {
+      "start_id": "fixture-start",
+      "chain_id": "fixture-chain",
+      "block_id": "second",
+      "samples": [
+        {"phase_radians": 0.0, "in_radial_support": false},
+        {"phase_radians": 0.0, "in_radial_support": true}
+      ]
+    }
+  ]
+}
