@@ -88,8 +88,24 @@ def write():
             + ("All five cases clear the frozen thresholds." if cmp["passed"] else "The frozen portability predicate fails."), ""]
     for row in preflights:
         seconds = row.get("wall_s")
-        timing = f" after {seconds:.0f} s" if seconds is not None else ""
+        timing = f" after {seconds:.3g} s" if seconds is not None else ""
         lines += [f"Tracked preflight {row['exp_run_id']} recorded {row['status']}{timing}.", ""]
+        if row.get("admitted"):
+            lines += [f"Admitted Linux {row['arch']} on {row['host']} with load1 "
+                      f"{row['load1']:.3f}, {row['mem_avail_gb']:.3f} GB available memory and "
+                      f"{row['peak_rss_mb']:.3f} MB peak RSS. Application CPU "
+                      f"{row['core_s']:.4g} seconds.", ""]
+        if row.get("status") == "dependency-mismatch":
+            observed = row["observed_versions"]
+            lines += [f"The system stack was Python {observed['python']}, NumPy {observed['numpy']} "
+                      f"and SciPy {observed['scipy']}. The first snapshot's same-version check stopped "
+                      "the process before any fixed configurations. The retry pinned these Linux versions "
+                      "and kept the original numerical tolerances.", ""]
+        if row.get("status") == "submitting-stall":
+            lines += ["The job stayed in submission until the frozen circuit breaker. The tracked runner "
+                      "exposed no application log, so load, available memory and RSS for that attempt "
+                      "are absent. No application CPU was observed during submission. "
+                      "The portability certificate required for HMC remains missing.", ""]
     lines += ["![Fixed-case residuals](figures/kernel_residuals.png) "
               "The dashed line is the frozen tolerance. Exact zeros use the display floor.", ""]
     for name, row in result["starts"].items():

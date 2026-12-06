@@ -32,6 +32,7 @@ def validate_ledger():
     caps = DESIGN["cpu_caps_s"]
     summary = defaultdict(float, dict.fromkeys(("task0", "analysis", *DESIGN["starts"]), 0.))
     seen = set()
+    run_series = {}
     for line in (OUT/"cpu_ledger.jsonl").read_text().splitlines():
         row = strict_json(line)
         assert {"host", "arch", "load1", "mem_avail_gb", "peak_rss_mb", "threads",
@@ -43,8 +44,14 @@ def validate_ledger():
             continue
         identity = row["exp_run_id"]
         if identity:
-            assert identity not in seen and row["threads"] == 1
-            seen.add(identity)
+            key = (identity, stage, row.get("start"), row.get("chunk"))
+            assert key not in seen and row["threads"] == 1
+            seen.add(key)
+            if identity in run_series:
+                previous_stage, previous_start, previous_chunk = run_series[identity]
+                assert previous_stage == stage == "chain" and previous_start == row["start"]
+                assert previous_chunk + 1 == row["chunk"]
+            run_series[identity] = (stage, row.get("start"), row.get("chunk"))
             if row.get("admitted"):
                 assert row["arch"] == "aarch64" and row["host"] == DESIGN["host"]["hostname"]
                 assert row["load1"] <= DESIGN["load"]["max_load1"]

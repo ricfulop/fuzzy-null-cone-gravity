@@ -303,3 +303,33 @@ def test_resume_preserves_position_rng_and_step(monkeypatch):
             sampler.initial_state("near-commuting", 1, SimpleNamespace(d=24), digest)
     finally:
         path.unlink(missing_ok=True)
+
+
+def test_series_archives_resumable_chunk_then_stops_on_block(monkeypatch, capsys):
+    from hashlib import sha256
+
+    import spark
+
+    caps = []
+    events = iter([dict(admitted=True, load1=1., mem_avail_gb=5.),
+                   dict(admitted=False, load1=20., mem_avail_gb=5.)])
+    run_id = "synthetic"
+    payload = b"Warm-up checkpoint"
+    digest = sha256(payload).hexdigest()
+
+    def sample(config, row, cpu_base, prefix):
+        assert config["chunk"] == 0 and cpu_base == 0. and prefix == "c0_"
+        evidence("spread_0.npz", payload)
+        row["sha256"] = digest
+        return "complete"
+
+    monkeypatch.setattr(spark, "identity", lambda: dict(exp_run_id=run_id))
+    monkeypatch.setattr(spark, "check_identity", lambda _: None)
+    monkeypatch.setattr(spark, "admission", lambda: next(events))
+    monkeypatch.setattr(spark, "run_chain", sample)
+    monkeypatch.setattr(spark.resource, "setrlimit", lambda _, cap: caps.append(cap))
+    spark.chain_series(dict(start="spread", chunks=[0, 1, 2]), spark.time.monotonic())
+    rows, restored = recover(capsys.readouterr().out, run_id)
+    assert caps == [(3060, 3060)]
+    assert [r["status"] for r in rows] == ["complete", "resource-blocked"]
+    assert restored == {"spread_0.npz": payload}

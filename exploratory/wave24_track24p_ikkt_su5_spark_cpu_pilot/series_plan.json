@@ -1,0 +1,18 @@
+{
+  "plan": [
+    {"phase": "c0_admission", "of": 1, "unit": "check"},
+    {"phase": "c0_sampling", "of": 600, "unit": "sweeps"},
+    {"phase": "c0_checkpoint", "of": 1, "unit": "archive"},
+    {"phase": "c1_admission", "of": 1, "unit": "check"},
+    {"phase": "c1_sampling", "unit": "sweeps"},
+    {"phase": "c1_checkpoint", "of": 1, "unit": "archive"},
+    {"phase": "c2_admission", "of": 1, "unit": "check"},
+    {"phase": "c2_sampling", "unit": "sweeps"},
+    {"phase": "c2_checkpoint", "of": 1, "unit": "archive"}
+  ],
+  "brief": {
+    "question": "Do warm-up and two serial CPU-bounded chunks yield qualified SU(5) statistics for this start?",
+    "healthy": "Three separate admission checks and three independently hashed archives",
+    "worth_a_flag": "Missing checkpoint, bad continuity, or resource block"
+  }
+}

@@ -25,8 +25,15 @@ def read(log, run_id):
             checksums[name] = digest
         elif "LEDGER {" in line:
             rows.append(json.loads(line.split("LEDGER ", 1)[1]))
-    if len(rows) != 1 or rows[0].get("exp_run_id") != run_id or pieces.keys() != checksums.keys():
+    if not rows or any(row.get("exp_run_id") != run_id for row in rows) or pieces.keys() != checksums.keys():
         raise ValueError("incomplete or misidentified tracked output")
+    if len(rows) > 1:
+        if len({row.get("start") for row in rows}) != 1 or any(row["stage"] != "chain" for row in rows):
+            raise ValueError("multiple ledger rows must describe one start")
+        chunks = [row["chunk"] for row in rows]
+        if chunks != list(range(chunks[0], chunks[-1] + 1)):
+            raise ValueError("tracked chunk rows out of order")
+    attributed = set()
     payloads = {}
     for name, chunks in pieces.items():
         ordered = sorted(chunks)
@@ -38,12 +45,20 @@ def read(log, run_id):
         if sha256(raw).hexdigest() != checksums[name]:
             raise ValueError("tracked artifact hash mismatch")
         payloads[name] = raw
-    row = rows[0] | {"artifact_sha256": checksums}
-    if row["stage"] == "chain" and payloads:
-        expected = f'{row["start"]}_{row["chunk"]}.npz'
-        if checksums != {expected: row["sha256"]}:
+    for row in rows:
+        if row["stage"] == "chain":
+            name = f'{row["start"]}_{row["chunk"]}.npz'
+            digest = row.get("sha256")
+            covered = {name: digest} if digest else {}
+        else:
+            covered = dict(checksums)
+        if any(checksums.get(name) != digest for name, digest in covered.items()):
             raise ValueError("archive identity differs from ledger")
-    return row, payloads
+        attributed.update(covered)
+        row["artifact_sha256"] = covered
+    if attributed != set(checksums):
+        raise ValueError("tracked artifact lacks a ledger row")
+    return rows, payloads
 
 
 def main():
@@ -51,7 +66,7 @@ def main():
     parser.add_argument("log", type=Path)
     parser.add_argument("run_id")
     options = parser.parse_args()
-    row, artifacts = read(options.log.read_text(), options.run_id)
+    rows, artifacts = read(options.log.read_text(), options.run_id)
     ledger = OUT / "cpu_ledger.jsonl"
     if any(json.loads(line).get("exp_run_id") == options.run_id for line in ledger.read_text().splitlines()):
         raise ValueError("run identity already ingested")
@@ -61,8 +76,9 @@ def main():
             raise ValueError("refusing to overwrite an existing checkpoint")
         target.write_bytes(raw)
     with ledger.open("a") as stream:
-        stream.write(json.dumps(row, sort_keys=True, allow_nan=False) + "\n")
-    print(row)
+        for row in rows:
+            stream.write(json.dumps(row, sort_keys=True, allow_nan=False) + "\n")
+            print(row)
 
 
 if __name__ == "__main__":

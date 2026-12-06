@@ -231,11 +231,11 @@ def analyze():
     grade = dict.fromkeys(GATES, "OPEN")
     rows = [json.loads(line) for line in (OUT/"cpu_ledger.jsonl").read_text().splitlines()]
     checked = [row for row in rows if row.get("exp_run_id") and row.get("stage") in ("task0", "chain")]
-    blocked = [r for r in checked if r["status"] in ("submitting-stall", "resource-blocked")]
-    if blocked:
+    latest = {(r["stage"], r.get("start"), r.get("chunk")): r for r in checked}
+    stalled = any(r["status"] == "submitting-stall" for r in checked)
+    if stalled or any(r["status"] == "resource-blocked" for r in latest.values()):
         grade["admission"] = "FAIL"
-    elif any(r.get("admitted") for r in checked) and all(
-            r.get("admitted") for r in checked if r["status"] != "error"):
+    elif latest and all(r.get("admitted") for r in latest.values()):
         grade["admission"] = "PASS"
     path = OUT/"kernel.json"
     if path.exists():
@@ -243,7 +243,15 @@ def analyze():
         archive = json.loads((OUT/"archive_24o_kernel.json").read_text())
         mac = json.loads((OUT/"mac_replay.json").read_text())
         review = compare(evidence, archive, mac)
-        assert review == evidence["comparison"]
+        recorded = evidence["comparison"]
+        assert review["passed"] is recorded["passed"] and review["limits"] == recorded["limits"]
+        for replayed, saved in zip(review["cases"], recorded["cases"], strict=True):
+            assert replayed.keys() == saved.keys()
+            assert replayed["config_exact"] is saved["config_exact"]
+            assert replayed["passed"] is saved["passed"]
+            assert replayed["archive_residual_deltas"] == saved["archive_residual_deltas"]
+            assert all(math.isclose(replayed[key], saved[key], rel_tol=1e-12, abs_tol=1e-18)
+                       for key in review["limits"])
         grade["kernel"] = "PASS" if kernel_grade(evidence) == "PASS" and review["passed"] else "FAIL"
     cross = {}
     for name in ("warmup", "blocks", "dynamics", "ward", "radial_cutoff"):

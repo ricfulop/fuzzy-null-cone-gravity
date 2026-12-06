@@ -27,7 +27,11 @@ def construct(analysis):
         if (OUT/name).exists():
             paths += ("results/" + name,)
     paths += tuple(str(path.relative_to(ROOT)) for path in sorted(OUT.glob("*.npz")))
-    grants = {row["exp_run_id"]: row["status"] for row in ledger if row.get("exp_run_id")}
+    grants = {}
+    for row in ledger:
+        if identity := row.get("exp_run_id"):
+            grants.setdefault(identity, []).append(dict(status=row["status"], start=row.get("start"),
+                                                        chunk=row.get("chunk")))
     proof = read(OUT/"lean_status.json")
     findings = list(csv.DictReader((ROOT/"findings.tsv").read_text().splitlines(), delimiter="\t"))
     tally = Counter(row["severity"] for row in findings)
