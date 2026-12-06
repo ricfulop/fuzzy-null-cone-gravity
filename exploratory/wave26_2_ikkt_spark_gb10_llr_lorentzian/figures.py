@@ -7,6 +7,7 @@ matplotlib.use("Agg")
 
 from matplotlib import font_manager
 from matplotlib import pyplot as plt
+from matplotlib.ticker import FuncFormatter
 import numpy as np
 
 from reproduce import ROOT, RESULTS, load
@@ -44,6 +45,7 @@ def render():
                            color=color, capsize=2, linewidth=0.9)
     snr.axvline(3, color="0.5", linewidth=0.8, linestyle="--")
     snr.set_xscale("log")
+    snr.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:g}"))
     connected.axvline(0, color="0.5", linewidth=0.8)
     snr.set_xlabel("Complex weight signal-to-noise")
     connected.set_xlabel("Re connected quadrupole (model units)")
@@ -53,10 +55,7 @@ def render():
     connected.invert_yaxis()
     snr.legend(loc="upper center", bbox_to_anchor=(0.5, 1.22), ncol=2, frameon=False, fontsize=7)
     for ax, letter in [(snr, "a"), (connected, "b")]:
-        ax.text(-0.10, 1.03, letter, transform=ax.transAxes, fontweight="bold")
-    # Letter annotations share the regular face with the rest of the figure.
-    for ax in (snr, connected):
-        ax.texts[-1].set_fontweight("normal")
+        ax.text(-0.10, 1.03, letter, transform=ax.transAxes)
     directory = ROOT / "figures"
     directory.mkdir(exist_ok=True)
     stem = directory / "lorentzian_controls"
