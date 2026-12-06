@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D112).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D113).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -920,6 +920,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M24", ["T17", "T22", "T24", "T31_handoff", "T32", "T33", "T34", "points", "rows", "rule_b"]),
     ("M25", ["T24", "T32", "T34", "points"]),
     ("M26", ["T23", "T28", "points"]),
+    ("M27", ["T17", "T24"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -2762,8 +2763,9 @@ def test_M24_moves_the_interval_straddle_and_reported_records_and_no_other_block
 # compared as if exact. Changed at freeze: B18, B19, B22, B24, I21, I22, I23, I24, I27, I28, I30, I31." The switch _SUM_LITERAL is on
 # for the M25 run only. floor_sign and floor_enclosure then read the literal of a sum-only floor (lightest mass 0, corner min for the
 # 3-sigma box floor and best for the central floor). floor_truncation, the T22 rendering, and the fixed-mass edges do not read it.
-# Measured on 84479eb7 with the switch added: 13 label flips, the twelve freeze fixtures and B28, which the gate does not name. The
-# kill set is T24 (I21, I24, I27, I30), T32 (the four floors' 60-place values), T34 (the crossings and the IO footprint) and points
+# Measured on 84479eb7 with the switch added: 13 label flips, the twelve freeze fixtures and B28. The gate's M25 prose line names the
+# twelve; its structured changed_at_freeze_v2_6 to v2_8 lists name B28 too (D113 corrects the D111 wording, which said the gate does
+# not name it). The kill set is T24 (I21, I24, I27, I30), T32 (the four floors' 60-place values), T34 (the crossings and the IO footprint) and points
 # (B18, B19, B22, B24, B28). T21 also fails and stays outside KILL_CHECKS, as under M5, M6 and M24. T22 and the fixed-mass edges
 # measure nothing new, and M25 adds no check.
 M25_FREEZE = ["B18", "B19", "B22", "B24", "I21", "I22", "I23", "I24", "I27", "I28", "I30", "I31"]
@@ -2902,10 +2904,11 @@ def test_M25_moves_the_four_floor_edges_the_straddles_the_sum_only_floor_record_
 # guard and its endpoint max(sum_lo, 3 x lightest), the joint guard, and the corner consensus skip. The strict comparisons and the
 # other guard operands are unchanged. The M29 window check of T23 reads the gate's exact values and does not call three_x. The Matrix
 # at b25dba1a reads Fraction, so M26 is the historical behaviour.
-# Measured on 708b931b with the switch added: 7 label flips, the six freeze fixtures and I42, which the gate does not name. I42's
-# sum_hi equals 3 x lightest_lo exactly (0.067500000000000000000000000009 at 0.022500000000000000000000000003), an equality control of
-# the kind that B26, I33 and I35 are. The kill set is T23 (the six freeze fixtures), T28 (I34, I35, I42, and the M34 control's line
-# for I34) and points (B25, B26). T21, T24 and T34 measure nothing new, and M26 adds no check.
+# Measured on 708b931b with the switch added: 7 label flips, the six freeze fixtures and I42. The gate's M26 prose line names the
+# six; its structured changed_at_freeze_v2_6 to v2_8 lists name I42 too (D113 corrects the D112 wording, which said the gate does
+# not name it). I42's sum_hi equals 3 x lightest_lo exactly (0.067500000000000000000000000009 at 0.022500000000000000000000000003),
+# an equality control of the kind that B26, I33 and I35 are. The kill set is T23 (the six freeze fixtures), T28 (I34, I35, I42, and
+# the M34 control's line for I34) and points (B25, B26). T21, T24 and T34 measure nothing new, and M26 adds no check.
 M26_FREEZE = ["B25", "B26", "I32", "I33", "I34", "I35"]
 M26_FLIPS = sorted(M26_FREEZE + ["I42"])
 M26_KILLS = ["T23", "T28", "points"]
@@ -2996,6 +2999,140 @@ def test_M26_moves_only_the_joints_and_the_t23_record_and_leaves_the_reported_re
     _, under = rp.run_checks(gate28, gate29, "M26")
     assert sorted(k for k in set(base) | set(under) if base.get(k) != under.get(k)) == ["joints", "t23"]
     assert base["reported"] == under["reported"]                             # M30's reporting path is not touched
+
+
+# ---------------------------------------------------------------- M27, a sum-only straddle of a floor is labelled (D113)
+
+# calcite #10410 closes D112 at 77f7e7c9 and proceeds to M27 alone, in gate order: on the sum-only branch of classify_interval
+# (lightest None), a sum-only straddle of a floor returns UNRESOLVED_INTERVAL_STRADDLE, a label the gate names as a defect. The
+# gate's M27 line reads "a sum-only interval that straddles a floor returns UNRESOLVED_INTERVAL_STRADDLE ... Changed at freeze: I14,
+# I21, I24, I27, I30." The switch _SUM_STRADDLE_LABEL is on for the M27 run only. The check sits at the entry of step (ii), before the
+# fixed-lightest box test, and reads Rule E: sum_lo < floor <= sum_hi for each of the two sum-only floors, the box floor S_min(0) and
+# the central floor. Scope call for calcite: the central floor is read because the gate's sources name I24 and I30 as straddles of the
+# NO and IO central floors, and T34 lists the central floors among the step (ii) crossings; the step (ii) text of rules.interval names
+# only S_min(x). The base classifier takes I24 and I30 through step (iii), where their endpoint labels differ across the central floor,
+# so the base labels are unchanged. Read on the box floor alone, M27 flips I14, I21 and I27 only (measured before the central check).
+# Measured on 77f7e7c9 plus this change: 5 label flips, the gate's frozen five. The kill set is T17 (I14) and T24 (I14, I21, I24, I27,
+# I30). T21, T23, T28, T34 and points measure nothing new, and M27 adds no check. Controls: the fixed-mass straddles I05, I11, I12,
+# I19 and I43, and the step (iii) endpoint disagreements I02 (fixed mass) and I13 (sum-only), keep UNRESOLVED_INTERVAL.
+M27_FREEZE = ["I14", "I21", "I24", "I27", "I30"]
+M27_BOX = ("I14", "I21", "I27")            # straddle the box floor S_min(0) by Rule E
+M27_CENTRAL_ONLY = ("I24", "I30")          # straddle the central floor only: the box floor lies below both endpoints
+M27_KILLS = ["T17", "T24"]
+M27_CONTROLS_FIXED = ("I05", "I11", "I12", "I19", "I43")   # fixed-lightest straddles of a box edge (step ii, not the sum-only branch)
+M27_CONTROLS_STEP3 = ("I02", "I13")                        # endpoint labels disagree: step (iii) gives the canonical label
+
+
+def _m27_on():
+    return rp._SUM_STRADDLE_LABEL.set(True)
+
+
+def _m27_off(token):
+    rp._SUM_STRADDLE_LABEL.reset(token)
+
+
+def _sum_only_floors(fx):
+    ordering = rp.dispatch_ordering(fx["ordering"])
+    return rp.sum_only_edge(ordering, "floor_box3"), rp.sum_only_edge(ordering, "floor_central")
+
+
+def test_M27_the_switch_is_off_outside_a_run_and_on_only_inside_one(gates):
+    assert rp._SUM_STRADDLE_LABEL.get() is False
+    token = _m27_on()
+    try:
+        assert rp._SUM_STRADDLE_LABEL.get() is True
+        assert rp._DECIMAL_3X.get() is False and rp._STRADDLE_INBOX.get() is False   # M27 leaves the other switches alone
+    finally:
+        _m27_off(token)
+    assert rp._SUM_STRADDLE_LABEL.get() is False
+
+
+def test_M27_each_frozen_straddle_crosses_a_sum_only_floor_by_rule_E_and_the_central_two_miss_the_box_floor(gates):
+    _, gate29 = gates
+    by = {fx["id"]: fx for fx in gate29["interval_fixtures"]}
+    for fid in M27_FREEZE:
+        fx = by[fid]
+        assert fx["lightest_eV"] is None                                          # a sum-only interval
+        lo, hi = rp.dec_fraction(fx["sum_lo_eV"]), rp.dec_fraction(fx["sum_hi_eV"])
+        box, central = _sum_only_floors(fx)
+        assert (rp.box_sign(lo, box) < 0 <= rp.box_sign(hi, box)) or (rp.box_sign(lo, central) < 0 <= rp.box_sign(hi, central)), fid
+    for fid in M27_BOX:
+        fx = by[fid]
+        lo, hi = rp.dec_fraction(fx["sum_lo_eV"]), rp.dec_fraction(fx["sum_hi_eV"])
+        box, _ = _sum_only_floors(fx)
+        assert rp.box_sign(lo, box) < 0 <= rp.box_sign(hi, box), fid
+    for fid in M27_CENTRAL_ONLY:
+        fx = by[fid]
+        lo, hi = rp.dec_fraction(fx["sum_lo_eV"]), rp.dec_fraction(fx["sum_hi_eV"])
+        box, central = _sum_only_floors(fx)
+        assert rp.box_sign(lo, box) >= 0 and rp.box_sign(hi, box) >= 0, fid       # both endpoints above S_min(0)
+        assert rp.box_sign(lo, central) < 0 <= rp.box_sign(hi, central), fid      # the central floor is crossed
+
+
+def test_M27_labels_exactly_the_five_frozen_sum_only_straddles_and_all_five_flip(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    base = _all_outcomes(gate29, th)
+    token = _m27_on()
+    try:
+        m27 = _all_outcomes(gate29, th)
+    finally:
+        _m27_off(token)
+    assert sorted(i for i in base if base[i] != m27[i]) == M27_FREEZE
+    assert {i: base[i] for i in M27_FREEZE} == {i: "UNRESOLVED_INTERVAL" for i in M27_FREEZE}
+    assert {i: m27[i] for i in M27_FREEZE} == {i: "UNRESOLVED_INTERVAL_STRADDLE" for i in M27_FREEZE}
+
+
+def test_M27_keeps_the_canonical_label_on_the_fixed_mass_straddles_and_the_step_iii_disagreements(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    by = {fx["id"]: fx for fx in gate29["interval_fixtures"]}
+    token = _m27_on()
+    try:
+        for fid in M27_CONTROLS_FIXED + M27_CONTROLS_STEP3:
+            assert rp.interval_outcome(by[fid], th)[0] == "UNRESOLVED_INTERVAL", fid
+    finally:
+        _m27_off(token)
+    for fid in M27_CONTROLS_FIXED:
+        assert by[fid]["lightest_eV"] is not None, fid                            # a fixed mass: the box-edge path, not the sum-only one
+    for fid in M27_CONTROLS_STEP3:                                                # the canonical label comes from step (iii)
+        fx = by[fid]
+        lightest = None if fx["lightest_eV"] is None else rp.dec_fraction(fx["lightest_eV"])
+        ordering, cosmology = rp.dispatch_ordering(fx["ordering"]), rp.dispatch_cosmology(fx["cosmology"])
+        lo, hi = rp.dec_fraction(fx["sum_lo_eV"]), rp.dec_fraction(fx["sum_hi_eV"])
+        assert rp.label(lo, ordering, lightest, th, cosmology) != rp.label(hi, ordering, lightest, th, cosmology), fid
+
+
+def test_M27_fails_the_measured_kill_set_and_no_other_check_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M27")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M27_KILLS
+    for name in rp.KILL_CHECKS:
+        if name not in M27_KILLS:
+            assert fails[name] == [], name
+    assert sorted(line.split(":", 1)[0] for line in fails["T17"]) == ["I14"]
+    assert sorted(line.split(":", 1)[0] for line in fails["T24"]) == M27_FREEZE
+    assert rp._SUM_STRADDLE_LABEL.get() is False  # run_checks resets the switch
+
+
+def test_M27_leaves_T21_T34_and_the_sum_only_floors_and_the_edges_unchanged(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    fails, under = rp.run_checks(gate28, gate29, "M27")
+    assert fails["T21"] == [] and fails["T34"] == []
+    assert under["sum_only_floors"] == base["sum_only_floors"]
+    assert under["edges"] == base["edges"]
+
+
+def test_M27_moves_only_the_interval_and_straddle_records_and_leaves_the_joints_and_the_reported_record(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    _, under = rp.run_checks(gate28, gate29, "M27")
+    assert sorted(k for k in set(base) | set(under) if base.get(k) != under.get(k)) == ["intervals", "subregions"]
+    assert base["joints"] == under["joints"]
+    assert base["reported"] == under["reported"]                                 # M30's reporting path is not touched
 
 
 # ---------------------------------------------------------------- M18, the fixed-lightest box-range checks removed (D100)

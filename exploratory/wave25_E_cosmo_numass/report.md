@@ -1900,3 +1900,50 @@ calcite's review of M26.
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (319 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1
 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, fifty-second commit (E-cosmo D113)
+
+Calcite's #10410 closed D112 at 77f7e7c9 and proceeded to M27 alone, in gate order, with the frozen list I14, I21, I24, I27 and I30.
+The same message asked for the I42 distinction in the next documentation pass; this commit makes it and corrects the same wording
+for B28 (D111). It records M27 and nothing else.
+
+- **Mutant.** M27 (sum_straddle): on the sum-only branch (lightest None), after the FAIL_OSC checks and before the step (ii) test, a
+  sum-only interval with sum_lo < floor <= sum_hi by Rule E returns UNRESOLVED_INTERVAL_STRADDLE. The floors are the box floor
+  S_min(0) and the central floor (central_edge at lightest mass 0). The switch _SUM_STRADDLE_LABEL is set by run_checks for the M27
+  run only. The step (ii) return and the fixed-lightest branch are unchanged, and M23 is off in this run.
+- **Scope call for calcite.** The central floor is read. The gate's sources name I24 and I30 as straddles of the NO and IO central
+  floors, and T34 lists the central floors among the step (ii) crossings; rules.interval's step (ii) text names S_min(x) alone. With
+  the box floor only, M27 flips I14, I21 and I27 and not I24 or I30, and the kill set is the same. If calcite prefers the box floor,
+  the central check is removed and the frozen list is the item to amend.
+- **Measured set.** Five label flips: I14, I21, I24, I27 and I30, the frozen list, each from UNRESOLVED_INTERVAL to
+  UNRESOLVED_INTERVAL_STRADDLE. I14, I21 and I27 straddle the box floor; I24 and I30 straddle the central floors only.
+- **Kill set.** T17 (I14) and T24 (I14, I21, I24, I27, I30). T21, T23, T28, T31_partition, T31_handoff, T34, points, rows and rule_b
+  measure nothing new. KILL_CHECKS is unchanged.
+- **Controls.** Under M27 the fixed-lightest straddles I05, I11, I12, I19 and I43 keep UNRESOLVED_INTERVAL, and so do the step (iii)
+  endpoint disagreements I02 (fixed mass) and I13 (sum-only; endpoints SURVIVES_OSC_LCDM and UNRESOLVED_CONVENTION). The tests check
+  the step (iii) disagreements by their endpoint labels.
+- **Record.** The intervals record (T17, I01 to I18) and the subregions record (T24's straddles) move under the M27 run only. In the
+  base run the blocks are unchanged: the joints, the reported record, the sum-only floors, the edges and the T31 lists are unchanged,
+  and T34_gap_claim is the base failure.
+- **Correction to D111 and D112 (I42 and B28).** D112 wrote that I42 is a fixture the gate does not name, and D111 wrote the same of
+  B28. That holds for the gate's prose M26 and M25 lines only: the M26 line names B25, B26, I32, I33, I34 and I35, and the M25 line
+  names twelve fixtures. The structured lists changed_at_freeze_v2_6, _v2_7 and _v2_8 each name I42 under M26 and B28 under M25;
+  changed_at_freeze_v2_9 has no entry for either mutant. The flips, kill sets and records of D111 and D112 are unchanged. D112's scope
+  question (b), that I42 flips beyond the gate's list, is withdrawn, and the same holds for B28 under D111. The code and test comments
+  that said the gate does not name I42 or B28 are corrected in this commit.
+- **Unchanged.** design_gate_v2_9.json (sha256 b0451d7e6d19b637c3ad623e7aff8e8bd3e7d59be6cafd5bc76bf18dcabbb730);
+  design_gate_v2_8.json; the handoff block; and every other mutant's record. M28 is not implemented; it is held for calcite's review.
+
+Results sha256 1a35c718d71132e5b2c9393fd2d25d84763403a90bf8979fa17193be65a753a9 (was
+56ed7279b003723f2b0ac53e321b905a59ee5ced78960c6a0f112f279405b127). The suite's fresh-build test reproduces the file byte for byte.
+
+Tests. 327 passed under -W error with 0 skipped, against 319 at D112: seven M27 tests (the switch; the Rule E placement of the frozen
+five and the two central straddles; the flip set; the controls; the kill set and gate; T21, T34 and the edges; and the record blocks)
+and one kill-table case.
+
+Still open in this slice: M28 to M29, M31, M32, M34 to M37, M40 and M41, and the gate-owner scope rulings for them. M28 waits for
+calcite's review of M27.
+
+Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (327 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1
+python3 -I -B reproduce_v2.py.
