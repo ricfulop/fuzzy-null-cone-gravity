@@ -1,0 +1,102 @@
+{
+ "commit": "dc2a493068a5a5fa620db628c0fcafae6b7e4d27",
+ "folder": "exploratory/wave24_track24g_k3a_collapse_restriction_pilot",
+ "files": [
+  "Certify.lean",
+  "compute_ledger.tsv",
+  "conftest.py",
+  "controls.py",
+  "decisions.tsv",
+  "design_gate.json",
+  "figure.py",
+  "figures/prime-inventory.pdf",
+  "figures/prime-inventory.png",
+  "geometry.py",
+  "inputs.py",
+  "lean_check.py",
+  "lean_status.json",
+  "local_job.py",
+  "mirror_cone.py",
+  "report.md",
+  "reproduce.py",
+  "results.json",
+  "screen.py",
+  "seeds.tsv",
+  "sources.tsv",
+  "stage1_rows.json",
+  "test_gate.py",
+  "test_replay.py",
+  "verdict.py",
+  "wave24_handoff.json"
+ ],
+ "reproduce": {
+  "exit": 0,
+  "cpu_s": 9.75,
+  "load": 13.33,
+  "stdout_tail": [
+   "INCOMPLETE {'named_phase_records': 15, 'deduplicated_phase_records': 14, 'reconstructed_phases': 14, 'marked_primes': 1804, 'STRUCTURAL-OBSTRUCTION': 1801, 'REJECTED': 3}"
+  ],
+  "outputs": {
+   "stage1_rows.json": {
+    "bytes_equal": true,
+    "json_equal": true,
+    "sha256_committed": "f8d4ab88b0c999be55e12006dc3f00502c044be9ff8be811786ba5fabc76c679"
+   },
+   "results.json": {
+    "bytes_equal": true,
+    "json_equal": true,
+    "sha256_committed": "ef8d1a14ab35d1cf6b2ef57c2408d959f9239bdbb4fdbab25109d215b609c26f"
+   },
+   "wave24_handoff.json": {
+    "bytes_equal": true,
+    "json_equal": true,
+    "sha256_committed": "df7275e445713b4820c5122e582aac3080dd03f5c3dc48bfae63c40011167249"
+   }
+  }
+ },
+ "pytest": {
+  "exit": 0,
+  "cpu_s": 2.57,
+  "load": 12.58,
+  "summary": "29 passed",
+  "passed": 29,
+  "failed": 0,
+  "skipped": 0,
+  "warnings": 0
+ },
+ "lean": {
+  "exit": 0,
+  "cpu_s": 3.45,
+  "load": 12.13,
+  "theorems": 8,
+  "warnings": 0,
+  "sorry": 0,
+  "mutations_rejected": [
+   "dP0 K_S square",
+   "dP0 wall",
+   "DKMMR flux charge",
+   "DKMMR D1 rank-two minor"
+  ],
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ],
+  "uses_native_decide": false
+ },
+ "figure": {
+  "pdf_fonts": [
+   "ArialMT"
+  ],
+  "arial_only": true,
+  "png_dpi": [
+   300,
+   300
+  ]
+ },
+ "ledger_24g": {
+  "jobs": 7,
+  "cpu_s_total": 31.825,
+  "max_load": 15.675781,
+  "max_job_cpu_s": 8.8767
+ }
+}
