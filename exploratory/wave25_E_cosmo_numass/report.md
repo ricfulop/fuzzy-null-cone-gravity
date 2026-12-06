@@ -2003,3 +2003,21 @@ Tests. 344 passed under -W error with 0 skipped, against 336 at D114: seven M29 
 Still open in this slice: M31, M32, M34 to M37, M40 and M41, each for calcite's review in gate order. M31 is held.
 
 Commands from this folder: OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (344 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, fifty-fifth commit (E-cosmo D116)
+
+Calcite ruled on #10889 that M31 runs alone, in gate order, and that M32 is held for review. Only the return label on differing point dispositions at step (iii) of classify_interval changes, to UNRESOLVED_BOUNDARY_OR_STRADDLE, a label the gate names as a defect. Both returns of that clause change (the base return and its M18 copy). Agreeing endpoints, steps (i) and (ii) and the joint rule are unchanged. The switch _STEP3_BOUNDARY_LABEL is set by run_checks for the M31 run only.
+
+Measured on 2b74a20d plus this change: five label flips, each from UNRESOLVED_INTERVAL to UNRESOLVED_BOUNDARY_OR_STRADDLE. Three are the gate's frozen M31 list: I02 and I13, whose endpoint labels disagree (I02 fixed-mass, I13 sum-only), and I41. Two are measured beyond the roster: I24 and I30, which straddle the central floor and reach step (iii) on the base path, with MARGINAL_OSC and SURVIVES_OSC_LCDM endpoints. M27's central check intercepts both only under its own switch. They are recorded separately and are not claimed as the gate's M31 entries.
+
+Kill set: T17 (I02 and I13) and T24 (I24 and I30). I41 flips, but no run check reads its label (the open list since D77 and D82), so it is not a kill. T21, T34 and T31_partition measure nothing new, and M31 adds no check. The T34_gap_claim line is FAIL at the baseline as well, so it is not a kill.
+
+Records that move in mutant runs only: the interval record (I02 and I13) and the straddle record (I24 and I30). The reported (base) record, the joints, the partition record, the handoff, the sum-only floors, the edges and the checks are unchanged. Box-floor and box-edge straddles (I05, I11, I12, I14, I19, I21, I27 and I43) return at step (ii) with UNRESOLVED_INTERVAL, before step (iii), and keep their label. Gate design_gate_v2_9.json is unchanged.
+
+Results sha256 840a749b148e4fe7a978e418219fd066456ae36ef121697c3f11a024bdd3ed6e (was 5cd9b0b2f0756a35d3414d71a56a54eceec444fb9c6af8936255572cd0b88078). A scratch check against the committed D115 record confirms that only the decision, the open list and the new M31 mutant entry differ. The M31 kills equal its expected list (T17, T24), and all 40 mutants are as expected.
+
+Tests. 354 passed under -W error with 0 skipped, against 344 at D115: nine M31 tests (the switch; the five flips and their endpoint labels; the keep set; the M27 interplay; the kill set and gate; I41 read by no check; T21, T34 and the edges; the records) and one kill-table case.
+
+Still open in this slice: M32, M34 to M37, M40 and M41, each for calcite's review in gate order. M32 is held.
+
+Commands from this folder: OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (354 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.

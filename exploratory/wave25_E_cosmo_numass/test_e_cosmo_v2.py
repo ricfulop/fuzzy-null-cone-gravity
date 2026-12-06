@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D115).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D116).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -923,6 +923,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M27", ["T17", "T24"]),
     ("M28", ["T23", "T28", "T31_partition", "points"]),
     ("M29", ["T23", "T24", "T28"]),
+    ("M31", ["T17", "T24"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -3410,6 +3411,168 @@ def test_M29_moves_only_the_joints_subregions_and_t23_records_and_leaves_the_rep
     t_b, t_m = base["t23"]["outcomes"], under["t23"]["outcomes"]
     assert sorted(k for k in t_b if t_b[k] != t_m[k]) == ["I33", "I35", "I36", "I37"]
     assert base["reported"] == under["reported"]
+    assert base["partition"] == under["partition"]
+
+
+# ---------------------------------------------------------------- M31, step (iii) returns UNRESOLVED_BOUNDARY_OR_STRADDLE (D116)
+
+# calcite #10889 clears D115 at 2b74a20d and proceeds to M31 alone, in gate order: where the point dispositions at sum_lo and sum_hi
+# differ, step (iii) of classify_interval returns UNRESOLVED_BOUNDARY_OR_STRADDLE, a label the gate names as a defect, not
+# UNRESOLVED_INTERVAL. Both returns of that clause change (the base return and its M18 copy). Agreeing endpoints, steps (i) and (ii)
+# and the joint rule are unchanged. The gate's structured M31 list names I02, I13 and I41 (design_gate_v2_9.json lines 530 to 534).
+# Measured on 2b74a20d plus this change: five label flips, each from UNRESOLVED_INTERVAL. Three are the frozen list. I24 and I30 are
+# beyond it: they straddle the central floor and reach step (iii) on the base path, with MARGINAL_OSC and SURVIVES_OSC_LCDM endpoints,
+# and M27's central check intercepts them only under its own switch. The measured kill set is T17 (I02 and I13) and T24 (I24 and I30).
+# I41 flips, but no check reads its label (the D77 and D82 open list). The records that move are the interval record (I02 and I13)
+# and the straddle record (I24 and I30). The box-floor and box-edge straddles keep UNRESOLVED_INTERVAL: they return at step (ii).
+M31_FROZEN = ["I02", "I13", "I41"]
+M31_BEYOND = ["I24", "I30"]
+M31_FLIPS = ["I02", "I13", "I24", "I30", "I41"]
+M31_KEEP = ["I05", "I11", "I12", "I14", "I19", "I21", "I27", "I43"]   # the step (ii) straddles of a box edge or box floor
+M31_KILLS = ["T17", "T24"]
+M31_INTERVAL_MOVED = ["I02", "I13"]
+
+
+def _m31_on():
+    return rp._STEP3_BOUNDARY_LABEL.set(True)
+
+
+def _m31_off(token):
+    rp._STEP3_BOUNDARY_LABEL.reset(token)
+
+
+def test_M31_the_switch_is_off_outside_a_run_and_on_only_inside_one(gates):
+    assert rp._STEP3_BOUNDARY_LABEL.get() is False
+    token = _m31_on()
+    try:
+        assert rp._STEP3_BOUNDARY_LABEL.get() is True
+        assert rp._SUM_LO_3X.get() is False and rp._SUM_STRADDLE_LABEL.get() is False   # M31 leaves the other switches alone
+    finally:
+        _m31_off(token)
+    assert rp._STEP3_BOUNDARY_LABEL.get() is False
+
+
+def test_M31_flips_exactly_the_five_step_iii_fixtures_and_three_of_them_are_the_frozen_list(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    base = _all_outcomes(gate29, th)
+    token = _m31_on()
+    try:
+        m31 = _all_outcomes(gate29, th)
+    finally:
+        _m31_off(token)
+    assert sorted(i for i in base if base[i] != m31[i]) == M31_FLIPS
+    assert [i for i in M31_FLIPS if i in M31_FROZEN] == M31_FROZEN
+    assert [i for i in M31_FLIPS if i not in M31_FROZEN] == M31_BEYOND
+    assert {i: base[i] for i in M31_FLIPS} == {i: "UNRESOLVED_INTERVAL" for i in M31_FLIPS}
+    assert {i: m31[i] for i in M31_FLIPS} == {i: "UNRESOLVED_BOUNDARY_OR_STRADDLE" for i in M31_FLIPS}
+
+
+def test_M31_each_flip_has_differing_endpoints_and_I24_and_I30_straddle_the_central_floor(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    by = {fx["id"]: fx for fx in gate29["interval_fixtures"]}
+    for fid in M31_FLIPS:
+        fx = by[fid]
+        assert fx["kind"] == "interval", fid
+        ordering, cosmology = rp.dispatch_ordering(fx["ordering"]), rp.dispatch_cosmology(fx["cosmology"])
+        lightest = None if fx["lightest_eV"] is None else rp.dec_fraction(fx["lightest_eV"])
+        lo, hi = rp.dec_fraction(fx["sum_lo_eV"]), rp.dec_fraction(fx["sum_hi_eV"])
+        assert rp.label(lo, ordering, lightest, th, cosmology) != rp.label(hi, ordering, lightest, th, cosmology), fid
+    for fid in M31_BEYOND:
+        fx = by[fid]
+        assert fx["lightest_eV"] is None, fid                                    # a sum-only interval
+        lo, hi = rp.dec_fraction(fx["sum_lo_eV"]), rp.dec_fraction(fx["sum_hi_eV"])
+        _, central = _sum_only_floors(fx)
+        assert rp.box_sign(lo, central) < 0 <= rp.box_sign(hi, central), fid     # the central floor is crossed
+        ordering, cosmology = rp.dispatch_ordering(fx["ordering"]), rp.dispatch_cosmology(fx["cosmology"])
+        ends = {rp.label(lo, ordering, None, th, cosmology), rp.label(hi, ordering, None, th, cosmology)}
+        assert ends == {"MARGINAL_OSC", "SURVIVES_OSC_LCDM"}, fid
+
+
+def test_M31_keeps_the_box_floor_and_box_edge_straddles_on_UNRESOLVED_INTERVAL(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    base = _all_outcomes(gate29, th)
+    token = _m31_on()
+    try:
+        m31 = _all_outcomes(gate29, th)
+    finally:
+        _m31_off(token)
+    assert {i: base[i] for i in M31_KEEP} == {i: "UNRESOLVED_INTERVAL" for i in M31_KEEP}
+    assert {i: m31[i] for i in M31_KEEP} == {i: "UNRESOLVED_INTERVAL" for i in M31_KEEP}
+
+
+def test_M31_with_M27_on_the_central_straddles_take_the_straddle_label_and_the_step_iii_disagreements_keep_M31(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    by = {fx["id"]: fx for fx in gate29["interval_fixtures"]}
+    token27 = _m27_on()
+    try:
+        token31 = _m31_on()
+        try:
+            both = {fid: rp.interval_outcome(by[fid], th)[0] for fid in M31_BEYOND + ["I02", "I13"]}
+        finally:
+            _m31_off(token31)
+    finally:
+        _m27_off(token27)
+    assert both == {"I02": "UNRESOLVED_BOUNDARY_OR_STRADDLE", "I13": "UNRESOLVED_BOUNDARY_OR_STRADDLE",
+                    "I24": "UNRESOLVED_INTERVAL_STRADDLE", "I30": "UNRESOLVED_INTERVAL_STRADDLE"}
+
+
+def test_M31_fails_the_measured_kill_set_and_no_other_check_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    base_fails, _ = rp.run_checks(gate28, gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M31")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M31_KILLS
+    for name in rp.KILL_CHECKS:
+        if name not in M31_KILLS:
+            assert fails[name] == [], name
+    assert fails["T34_gap_claim"] == base_fails["T34_gap_claim"]   # T34_gap_claim fails at the baseline too, so it is not a kill
+    assert sorted(line.split(":", 1)[0] for line in fails["T17"]) == M31_INTERVAL_MOVED
+    assert sorted(line.split(":", 1)[0] for line in fails["T24"]) == M31_BEYOND
+    assert rp._STEP3_BOUNDARY_LABEL.get() is False  # run_checks resets the switch
+
+
+def test_M31_flips_I41_and_no_run_check_reads_its_label(gates):
+    """I41 is UNRESOLVED_INTERVAL on the gate and UNRESOLVED_BOUNDARY_OR_STRADDLE under M31, the gate's frozen M31 list, but no
+    run_checks check reads its label: T17 covers I01 to I18, T24 the ten straddles, and T28 the joints and I38. Its label is pinned
+    only by the T25 test under M15 (the open list of D77 and D82). This control records that gap and leaves the checks as they are."""
+    gate28, gate29 = gates
+    th = rp.thresholds(gate29)
+    i41 = next(fx for fx in gate29["interval_fixtures"] if fx["id"] == "I41")
+    assert rp.interval_outcome(i41, th)[0] == "UNRESOLVED_INTERVAL"
+    token = _m31_on()
+    try:
+        assert rp.interval_outcome(i41, th)[0] == "UNRESOLVED_BOUNDARY_OR_STRADDLE"
+    finally:
+        _m31_off(token)
+    fails, _ = rp.run_checks(gate28, gate29, "M31")
+    assert "I41" not in {item.split(":")[0] for items in fails.values() for item in items}
+
+
+def test_M31_leaves_T21_T34_and_the_sum_only_floors_and_the_edges_unchanged(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    fails, under = rp.run_checks(gate28, gate29, "M31")
+    assert fails["T21"] == [] and fails["T34"] == []
+    assert under["sum_only_floors"] == base["sum_only_floors"]
+    assert under["edges"] == base["edges"]
+
+
+def test_M31_moves_only_the_interval_and_straddle_records_and_leaves_the_joints_and_the_reported_record(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    _, under = rp.run_checks(gate28, gate29, "M31")
+    assert sorted(k for k in set(base) | set(under) if base.get(k) != under.get(k)) == ["intervals", "subregions"]
+    assert sorted(k for k in base["intervals"] if base["intervals"][k] != under["intervals"][k]) == M31_INTERVAL_MOVED
+    st_b, st_m = base["subregions"]["straddles"], under["subregions"]["straddles"]
+    assert sorted(k for k in st_b if st_b[k] != st_m[k]) == M31_BEYOND
+    assert sorted(k for k in base["subregions"] if k != "straddles" and base["subregions"][k] != under["subregions"][k]) == []
+    assert base["joints"] == under["joints"]
+    assert base["reported"] == under["reported"]                                 # M30's reporting path is not touched
     assert base["partition"] == under["partition"]
 
 

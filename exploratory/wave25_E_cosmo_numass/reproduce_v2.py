@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D115).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D116).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -55,7 +55,7 @@ Scope so far:
     gates by reference (D50), never as a decimal: each record equals its gate entry, rebuilds its radicands and certified
     bracket, and no bracket or long decimal appears in the handoff. It kills M5 and M24, the two mutants it measures.
 
-Outside this work (later slices): mutants M31, M32, M34 to M37, M40 and M41 (M1 to M30, M33, M38, M39 and M42 are registered).
+Outside this work (later slices): mutants M32, M34 to M37, M40 and M41 (M1 to M31, M33, M38, M39 and M42 are registered).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
 bracket, and a bracket is used only when Rule E certifies it. Importing this module writes nothing.
@@ -193,6 +193,11 @@ _NONSTRICT_3X = contextvars.ContextVar("e_cosmo_nonstrict_3x", default=False)
 # strict, and the exact product, the joint's lower-lightest operand and the point guard are unchanged. False outside a run;
 # run_checks sets it for the M29 run only.
 _SUM_LO_3X = contextvars.ContextVar("e_cosmo_sum_lo_3x", default=False)
+# D116: the M31 switch of the run in progress (calcite #10889: M31 alone, in gate order): step (iii) of classify_interval, where the
+# point dispositions at sum_lo and sum_hi differ, returns UNRESOLVED_BOUNDARY_OR_STRADDLE (a label the gate names as a defect) instead
+# of UNRESOLVED_INTERVAL. Both returns of that clause change, the base return and its M18 copy, and nothing else does. False outside a
+# run; run_checks sets it for the M31 run only.
+_STEP3_BOUNDARY_LABEL = contextvars.ContextVar("e_cosmo_step3_boundary_label", default=False)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
@@ -312,6 +317,9 @@ MUTANTS = {
     "M29": ("sum_lo_3x", "the fixed-lightest interval guard and the joint guard read sum_lo, not sum_hi, in their 3x comparison, "
                         "still strict, with the exact product, the joint's lower-lightest operand and the point guard unchanged; "
                         "the six candidates of the gate's M29 list are I19, I33, I35, I36, I37 and I42"),
+    "M31": ("step3_boundary", "step (iii) of classify_interval returns UNRESOLVED_BOUNDARY_OR_STRADDLE, not UNRESOLVED_INTERVAL, where "
+                              "the point dispositions at sum_lo and sum_hi differ (both returns of that clause); agreeing endpoints, "
+                              "steps (i) and (ii) and the joint rule are unchanged"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -380,7 +388,12 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              # The measured kill set reads T23 (I33, I35, I36 and I37, and the no-raise window of I36 and I37), T24 (I19's straddle, which
              # the gate expects to stay UNRESOLVED_INTERVAL) and T28 (I35, I37 and I42, and the M34 control's line, which gains I06).
              # T21, T34 and T31_partition measure nothing new. The T34_gap_claim line is the baseline's own and is not a kill.
-             "M29": ["T23", "T24", "T28"]}
+             "M29": ["T23", "T24", "T28"],
+             # M31 (D116): measured under the mutant (calcite #10889, gate order); not a gate name. Its five label flips are the gate's
+             # frozen M31 list, I02, I13 and I41, and I24 and I30, which straddle the central floor and reach step (iii) on the base path
+             # (endpoints MARGINAL_OSC and SURVIVES_OSC_LCDM). The measured kill set reads T17 (I02 and I13) and T24 (I24 and I30). I41
+             # flips, but no check reads its label (the D77 and D82 open list), so it is not a kill. T21, T34 and T31_partition measure nothing new.
+             "M31": ["T17", "T24"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes. T6 joined at D91 with M10:
 # no mutant before M10 changes a guard, so no kill set before D91 changes. T16 joined at D95 with M16: no mutant before M16
@@ -401,6 +414,8 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
 # the four equality fixtures and I19's first breakpoint that it moves, and the non-strict switch is off outside an M28 run.
 # M29 (D115) adds no check either: T23, T24 and T28 already read the six window fixtures, I19's straddle and the M34 control that it
 # moves, and the sum-lo switch is off outside an M29 run.
+# M31 (D116) adds no check either: T17 and T24 already read the intervals and straddles that it moves (I02, I13, I24 and I30). I41 moves
+# too, and no check reads it (the D77 and D82 gap). The step (iii) switch is off outside an M31 run.
 KILL_CHECKS =("constants", "rule_b", "T6", "T16", "T31", "T31_partition", "T31_handoff", "T32", "T33", "points", "rows",
                "T34", "T28", "T17", "T24", "T22", "T14", "T23")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -1198,7 +1213,7 @@ def classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest, th, compare
     Then (i) FAIL_OSC when sum_hi < S_min(x), or when sum_lo > S_max(x) for a box mass. (ii) An interval that straddles
     an edge or the floor is UNRESOLVED_INTERVAL and is not clipped: sum_lo < S_min(x) <= sum_hi, or sum_lo <= S_max(x)
     < sum_hi. (iii) Otherwise the point label at sum_lo when it equals the point label at sum_hi, and UNRESOLVED_INTERVAL
-    when they differ. Step (iii) is sound because, inside the box for fixed ordering, cosmology and lightest mass, the
+    when they differ (M31, D116: UNRESOLVED_BOUNDARY_OR_STRADDLE for the M31 run only). Step (iii) is sound because, inside the box for fixed ordering, cosmology and lightest mass, the
     point labels are monotone in sum. compare_ends=False is the control mutant of T17: step (iii) returns the label at
     sum_lo without comparing the two endpoints. contact is passed to each point label (M15 is contact="v21", D75). _STRADDLE_INBOX (M23, D109) makes a straddle take the
     label of its one in-box endpoint, unclipped, for the M23 run only; a straddle with no in-box endpoint stays
@@ -1222,7 +1237,7 @@ def classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest, th, compare
         if not compare_ends:
             return lo_label
         if label(sum_hi, ordering, lightest, th, cosmology, contact=contact, box=False) != lo_label:
-            return "UNRESOLVED_INTERVAL"
+            return "UNRESOLVED_BOUNDARY_OR_STRADDLE" if _STEP3_BOUNDARY_LABEL.get() else "UNRESOLVED_INTERVAL"   # M31 (D116)
         return lo_label
     floor = box_edge(ordering, "min", ZERO if lightest is None else lightest)
     top = None if lightest is None else box_edge(ordering, "max", lightest)
@@ -1247,7 +1262,7 @@ def classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest, th, compare
     if not compare_ends:
         return lo_label
     if label(sum_hi, ordering, lightest, th, cosmology, contact=contact) != lo_label:
-        return "UNRESOLVED_INTERVAL"
+        return "UNRESOLVED_BOUNDARY_OR_STRADDLE" if _STEP3_BOUNDARY_LABEL.get() else "UNRESOLVED_INTERVAL"   # M31 (D116)
     return lo_label
 
 
@@ -2322,9 +2337,11 @@ def run_checks(gate28, gate29, mutant=None):
     sum_straddle_token = _SUM_STRADDLE_LABEL.set(kind == "sum_straddle")   # M27 (D113): the sum-only floor straddle is labelled, M27 run only
     nonstrict_3x_token = _NONSTRICT_3X.set(kind == "nonstrict_3x")   # M28 (D114): the 3x guards reject equality, M28 run only
     sum_lo_3x_token = _SUM_LO_3X.set(kind == "sum_lo_3x")   # M29 (D115): the interval and joint 3x guards read sum_lo, M29 run only
+    step3_token = _STEP3_BOUNDARY_LABEL.set(kind == "step3_boundary")   # M31 (D116): step (iii) returns UNRESOLVED_BOUNDARY_OR_STRADDLE, M31 only
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _STEP3_BOUNDARY_LABEL.reset(step3_token)
         _SUM_LO_3X.reset(sum_lo_3x_token)
         _NONSTRICT_3X.reset(nonstrict_3x_token)
         _SUM_STRADDLE_LABEL.reset(sum_straddle_token)
@@ -2462,6 +2479,8 @@ def _run_checks(gate28, gate29, mutant=None):
             pass                                # M28 (D114): three_x_rejects reads the non-strict switch, which run_checks sets
         elif kind == "sum_lo_3x":
             pass                     # M29 (D115): classify_interval and classify_joint read the sum_lo switch, which run_checks sets
+        elif kind == "step3_boundary":
+            pass                     # M31 (D116): classify_interval's step (iii) reads the boundary label switch, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -2553,7 +2572,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D115",
+        "decision": "D116",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -2581,7 +2600,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M26, M27, M28, M29, M30, M33, M38, M39 and M42 are "
+        "open_in_slice_1": ["M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M26, M27, M28, M29, M30, M31, M33, M38, M39 and M42 are "
                             "registered)"],
     }
 
