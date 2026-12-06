@@ -1,0 +1,19 @@
+[
+  {
+    "regex": "^CHECKS step=(?P<step>[0-9]+) of=(?P<of>[0-9]+)$",
+    "phase": "checks",
+    "unit": "test suite"
+  },
+  {
+    "regex": "^SWEEP step=(?P<step>[0-9]+) of=(?P<of>[0-9]+)$",
+    "phase": "mirrored_windows",
+    "unit": "rows"
+  },
+  {
+    "regex": "^\\{\"kind\": \"mirrored_row\", \"proposals_per_window\": (?P<proposals_per_window>[0-9]+), \"scale\": \"(?P<scale>[^\"]+)\", \"true_sign\": (?P<true_sign>-?1), \"replications\": [0-9]+, \"error_count\": [0-9]+, \"error_rate\": (?P<error_rate>[0-9.eE+-]+), \"error_upper\": (?P<error_upper>[0-9.eE+-]+)\\}$",
+    "row": "mirrored_controls"
+  },
+  {
+    "regex": "^RESULT calibrated=(?P<calibrated>[01]) alias=(?P<alias>[01]) resolved_proposals=(?P<resolved_proposals>[0-9]+)$"
+  }
+]

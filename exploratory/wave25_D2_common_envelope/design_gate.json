@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "track": "Wave 25 D2 common-envelope rejection-count control",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "scope": "Synthetic circle densities with sign alternatives. No physical Pfaffian evaluations, sampler launch or production budget.",
+  "density": "p_s(theta) = (1 + s*2*epsilon*cos(theta))/(2*pi), s in {-1,+1}",
+  "epsilon": "1/162755",
+  "proposal_windows": {
+    "half_width_radians": "pi/8",
+    "positive_center_radians": "0",
+    "negative_center_radians": "pi",
+    "proposal": "Uniform angle conditional on the selected window",
+    "envelope": "Use the common envelope 1+2*epsilon for the relative density. Each proposal is accepted with probability scale*(1+s*2*epsilon*cos(theta))/(1+2*epsilon).",
+    "normalization_model": "The scale is a multiplier in (0,1]. In the paired-window model it is shared across windows for a given data-generating alternative."
+  },
+  "calibrated_control": {
+    "scale": "1",
+    "positive_window_proposal_count": 125000,
+    "decision": "Decide -1 on at least one rejection; decide +1 otherwise.",
+    "pass_rule": "Both exact binomial errors must be at most 0.05."
+  },
+  "one_window_alias_control": {
+    "minus_scale": "1",
+    "plus_scale": "(1-2*epsilon*c)/(1+2*epsilon*c), c = sin(pi/8)/(pi/8)",
+    "observation": "Only the acceptance bit and the fixed window identity are observed. Proposal and accepted angles are deliberately withheld.",
+    "pass_rule": "The two acceptance probabilities must agree algebraically. Independently evaluate their numerical difference."
+  },
+  "mirrored_window_control": {
+    "scales": ["1", "9999/10000", "99/100", "9/10"],
+    "proposals_per_window": [62500, 125000, 1000000, 100000000, 10000000000],
+    "replications_per_sign_and_setting": 8192,
+    "seed": 2516407,
+    "decision": "Compare accepted counts from equally sized mirrored windows. Decide +1 when the positive-window count is larger, -1 when smaller, and resolve ties by an independent fair bit.",
+    "sampling": "Draw the two independent binomial counts directly at their analytic marginal acceptance probabilities. A simulated count is not a measured proposal total.",
+    "simultaneous_confidence": 0.99,
+    "pass_rule": "For each budget use a one-sided Hoeffding upper bound for each sign and scale, Bonferroni-adjusted across all 40 sign-scale-budget rows. A budget resolves the tested nuisance grid only if all eight error upper bounds at that budget are at most 0.05.",
+    "heldout_rule": "Use every frozen budget and nuisance scale. Report minimum resolving total proposals if any, plus both sign errors and intervals for every row. No adaptive budgets, seed changes, or subsequent classification tuning."
+  },
+  "transfer_gate": "Accept/reject telemetry from the synthetic envelope assumes shared mass calibration. A physical test must independently justify the proposal family, normalization across windows, dependence, and Pfaffian phase convention. D5's conditional-draw bound has a different observation model.",
+  "execution": {
+    "backend": "local",
+    "max_threads": 2,
+    "remote_spend_usd": 0,
+    "spark_submissions_paused": true,
+    "mac_one_minute_load_strict_upper": 24
+  }
+}

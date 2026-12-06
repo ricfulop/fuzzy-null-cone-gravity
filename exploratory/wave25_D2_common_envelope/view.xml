@@ -1,0 +1,12 @@
+<signal name="calibrated" label="Calibrated control passed" />
+<signal name="alias" label="Normalization alias reproduced" />
+<signal name="resolved_proposals" label="Minimum resolving total proposals" as="compact" />
+<signal name="proposals_per_window" label="Proposals per window" as="compact" />
+<signal name="scale" label="Shared acceptance scale" />
+<signal name="true_sign" label="True sign" />
+<signal name="error_rate" label="Observed error rate" scale="100" unit="%" digits="3" />
+<signal name="error_upper" label="Simultaneous error upper bound" scale="100" unit="%" digits="3" />
+<view headline="resolved_proposals calibrated alias">
+  <stats of="resolved_proposals calibrated alias" />
+  <table name="mirrored_controls" columns="proposals_per_window scale true_sign error_rate error_upper" />
+</view>
