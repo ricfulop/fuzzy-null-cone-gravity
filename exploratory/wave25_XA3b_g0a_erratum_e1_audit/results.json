@@ -1,0 +1,515 @@
+{
+  "schema": "wave25_XA3b_g0a_erratum_e1_audit_results_v1",
+  "design_gate_sha256": "032e55ce575dbe9685adb75349c62db052be3bf42dd447d52d60dc7375fedfd8",
+  "verdict_py_sha256": "9d07a80ee49793d359521463f55b8281631fdec8688b4813613ba6ee645c6246",
+  "target_commit": "2c63746a2845e0e6d24b9b332226852aa703fb2a",
+  "verdict_summary": {
+    "verdict": "AUDIT_AMENDED_MAJOR",
+    "counts": {
+      "CRITICAL": 0,
+      "MAJOR": 1,
+      "MINOR": 4,
+      "PASS": 6,
+      "OPEN": 2
+    },
+    "completed_probes": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "missing_probes": [],
+    "empty_probes": [],
+    "total_findings": 13
+  },
+  "P1": {
+    "base_is_ancestor": true,
+    "quarantine_rcs": {
+      "c3c4dca": 1,
+      "a0a5f68": 1,
+      "417c8be": 1
+    },
+    "quarantine_clean": true,
+    "a3b_design_gate_immutable": true,
+    "a3b_amendment_01_immutable": true,
+    "pinned_files_checked": 18,
+    "pin_mismatches": {},
+    "total_files_at_2c63746a": 33,
+    "json_files_checked": 7,
+    "strict_json_errors": {},
+    "control_byte_hits": {},
+    "banned_token_hits": [],
+    "mirror_dir_exists": true,
+    "isolated_pytest_returncode": 0,
+    "isolated_pytest_summary": "35 passed",
+    "target_tests_check_duplicate_json_keys": false,
+    "target_tests_check_control_bytes": false
+  },
+  "P2": {
+    "n_nonzero_feyn_checked": 8,
+    "n_zero_feyn_checked": 24,
+    "max_feyn_vs_klt_rel_err": 1.4418763014631876e-15,
+    "max_kit_vs_klt_rel_err": 3.2041695588070837e-16,
+    "max_flip_zero_feyn": 3.431257243832365e-15,
+    "max_flip_zero_kit": 0.0,
+    "max_azimuthal_phase_err": 2.751802955080604e-15,
+    "phase_table": [
+      {
+        "channel": "ghgh",
+        "helicities": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "h3_minus_h4": -1,
+        "phase_err": 5.551115123125783e-16,
+        "klt_modulus": 25.58206926266006
+      },
+      {
+        "channel": "ghgh",
+        "helicities": [
+          1,
+          -2,
+          1,
+          -2
+        ],
+        "h3_minus_h4": 3,
+        "phase_err": 4.710277376051325e-16,
+        "klt_modulus": 16.817773139445052
+      },
+      {
+        "channel": "ghgh",
+        "helicities": [
+          -1,
+          2,
+          -1,
+          2
+        ],
+        "h3_minus_h4": -3,
+        "phase_err": 4.710277376051325e-16,
+        "klt_modulus": 16.817773139445052
+      },
+      {
+        "channel": "ghgh",
+        "helicities": [
+          -1,
+          -2,
+          -1,
+          -2
+        ],
+        "h3_minus_h4": 1,
+        "phase_err": 5.551115123125783e-16,
+        "klt_modulus": 25.58206926266006
+      },
+      {
+        "channel": "gghh",
+        "helicities": [
+          1,
+          -1,
+          2,
+          -2
+        ],
+        "h3_minus_h4": 4,
+        "phase_err": 1.1983411512519015e-16,
+        "klt_modulus": 3.1818388559256907
+      },
+      {
+        "channel": "gghh",
+        "helicities": [
+          1,
+          -1,
+          -2,
+          2
+        ],
+        "h3_minus_h4": -4,
+        "phase_err": 2.751802955080604e-15,
+        "klt_modulus": 0.17324660949567444
+      },
+      {
+        "channel": "gghh",
+        "helicities": [
+          -1,
+          1,
+          2,
+          -2
+        ],
+        "h3_minus_h4": 4,
+        "phase_err": 2.751802955080604e-15,
+        "klt_modulus": 0.17324660949567444
+      },
+      {
+        "channel": "gghh",
+        "helicities": [
+          -1,
+          1,
+          -2,
+          2
+        ],
+        "h3_minus_h4": -4,
+        "phase_err": 1.1983411512519015e-16,
+        "klt_modulus": 3.1818388559256907
+      }
+    ],
+    "klt_32pts_total_tuples": 1024,
+    "klt_32pts_nonzero_tuples": 256,
+    "klt_32pts_zero_tuples": 768,
+    "klt_32pts_max_rel_err": 3.253377711918949e-15,
+    "klt_32pts_max_flip_zero": 0.0,
+    "crossing_rel_err": 3.4604129171309045e-16,
+    "ward_checks_total": 12,
+    "max_photon_ward_rel_err": 0.0,
+    "max_graviton_ward_rel_err": 1.4976158398249116e-15,
+    "ward_rows": [
+      {
+        "channel": "ghgh",
+        "helicities": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "leg": 0,
+        "species": "g",
+        "rel_residual": 0.0
+      },
+      {
+        "channel": "ghgh",
+        "helicities": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "leg": 1,
+        "species": "h",
+        "rel_residual": 3.1507381767693057e-16
+      },
+      {
+        "channel": "ghgh",
+        "helicities": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "leg": 2,
+        "species": "g",
+        "rel_residual": 0.0
+      },
+      {
+        "channel": "ghgh",
+        "helicities": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "leg": 3,
+        "species": "h",
+        "rel_residual": 3.4457412469591073e-16
+      },
+      {
+        "channel": "ghgh",
+        "helicities": [
+          1,
+          -2,
+          1,
+          -2
+        ],
+        "leg": 0,
+        "species": "g",
+        "rel_residual": 0.0
+      },
+      {
+        "channel": "ghgh",
+        "helicities": [
+          1,
+          -2,
+          1,
+          -2
+        ],
+        "leg": 1,
+        "species": "h",
+        "rel_residual": 4.073426485916562e-17
+      },
+      {
+        "channel": "ghgh",
+        "helicities": [
+          1,
+          -2,
+          1,
+          -2
+        ],
+        "leg": 2,
+        "species": "g",
+        "rel_residual": 0.0
+      },
+      {
+        "channel": "ghgh",
+        "helicities": [
+          1,
+          -2,
+          1,
+          -2
+        ],
+        "leg": 3,
+        "species": "h",
+        "rel_residual": 3.8113795177952154e-16
+      },
+      {
+        "channel": "gghh",
+        "helicities": [
+          1,
+          -1,
+          2,
+          -2
+        ],
+        "leg": 0,
+        "species": "g",
+        "rel_residual": 0.0
+      },
+      {
+        "channel": "gghh",
+        "helicities": [
+          1,
+          -1,
+          2,
+          -2
+        ],
+        "leg": 1,
+        "species": "g",
+        "rel_residual": 0.0
+      },
+      {
+        "channel": "gghh",
+        "helicities": [
+          1,
+          -1,
+          2,
+          -2
+        ],
+        "leg": 2,
+        "species": "h",
+        "rel_residual": 1.4976158398249116e-15
+      },
+      {
+        "channel": "gghh",
+        "helicities": [
+          1,
+          -1,
+          2,
+          -2
+        ],
+        "leg": 3,
+        "species": "h",
+        "rel_residual": 6.978499382880657e-16
+      }
+    ],
+    "target_sweep_kinematic_points_count": 4,
+    "target_sweep_total_tuples": 128,
+    "target_sweep_nonzero_tuples": 32,
+    "target_sweep_max_rel_err_modulus": 3.6491442986874624e-15,
+    "target_checks_modulus_only": true
+  },
+  "P3": {
+    "wider_xi_sweep_max_rel_err": 3.4718787232607606e-16,
+    "wider_xi_sweep": {
+      "-2.5": 3.4718787232607606e-16,
+      "0.3": 2.8629845390677405e-16,
+      "1.0": 0.0,
+      "3.7": 2.8629845390677405e-16,
+      "11.0": 6.943757446521521e-17
+    },
+    "eh_sign_flip_rel_err": 0.0,
+    "mutation_no_contact_rel_err": 0.05804512994365305,
+    "mutation_no_hhh_rel_err": 0.9114170571632225,
+    "mutation_no_photon_exchange_rel_err": 0.1466280727804304,
+    "gg_hh_s_channel_graviton_by_xi": {
+      "1.0": 1.5198286063808177e-15,
+      "3.7": 1.5198286063808177e-15
+    },
+    "gg_hh_e3_dot_e4_null_inner_product": 5.551115123125783e-17,
+    "jacob_wick_rows": [
+      {
+        "helicities": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "lambda_jw": -1,
+        "fwd_measured": -1.9999996393262247,
+        "fwd_expected": -2,
+        "bwd_measured": 1.0820215064550783e-06,
+        "bwd_expected": 0
+      },
+      {
+        "helicities": [
+          -1,
+          -2,
+          -1,
+          -2
+        ],
+        "lambda_jw": 1,
+        "fwd_measured": -1.9999996393262247,
+        "fwd_expected": -2,
+        "bwd_measured": 1.0820215064550783e-06,
+        "bwd_expected": 0
+      },
+      {
+        "helicities": [
+          1,
+          -2,
+          1,
+          -2
+        ],
+        "lambda_jw": 3,
+        "fwd_measured": -2.000001803369237,
+        "fwd_expected": -2,
+        "bwd_measured": 4.000000360673602,
+        "bwd_expected": 4
+      },
+      {
+        "helicities": [
+          -1,
+          2,
+          -1,
+          2
+        ],
+        "lambda_jw": -3,
+        "fwd_measured": -2.000001803369237,
+        "fwd_expected": -2,
+        "bwd_measured": 4.000000360673602,
+        "bwd_expected": 4
+      }
+    ],
+    "target_run1_grade": "FAIL",
+    "target_run1_no_hhh_err": 3.431257243832365e-15,
+    "target_run2_grade": "PASS",
+    "target_run2_no_hhh_err": 2.2273718018679523,
+    "target_run2_no_contact_err": 3.355085465421362,
+    "run_g0a_checks_n_nonzero_in_ok": false,
+    "reproduce_py_covers_a3b_g0a": false
+  },
+  "P4": {
+    "wick_sign_rule_exact": true,
+    "g2_f2_unchanged_exact": true,
+    "v1_preserved_byte_identical": true,
+    "v1_sha256": "ad2fd3d418e1ca30fafe95c44d0b53a6cb462d9bf4df4f86a9859a6a852caafc",
+    "v2_sha256": "7f8c4d1031a9570800c6d6f7d891e4a367c260568ab6477d2caf1b9cffa7ac02",
+    "beta_v2_dirac": "1/360",
+    "beta_v2_scalar": "-1/720",
+    "beta_squared_observables_unchanged": true,
+    "a3b_gate_points_to_superseded_v1": true,
+    "a3b_amendment_01_updates_beta_to_v2": false,
+    "a3b_amendment_02_present_at_2c63746a": false
+  },
+  "P5": {
+    "all_7_verdicts_reachable": true,
+    "a3b_pass_unique_all_pass": true,
+    "domain_leaks": {
+      "g3_kernel_mismatch": "A3B-CONDITIONAL",
+      "g0_kernel_mismatch": "A3B-OPEN",
+      "g0_open_masks_g2_g3_fail": "A3B-OPEN",
+      "g3_open_equals_hold": "A3B-CONDITIONAL"
+    },
+    "v1_rebuilds_byte_identical": true,
+    "v2_rebuilds_byte_identical": true,
+    "test_compton_feynman_uses_strict_json": false,
+    "test_compton_feynman_tamper_is_tautology": true,
+    "report_consistent_with_g0a_and_e1": true
+  },
+  "P6_lean_summary": {
+    "lean_file": "AuditA3bG0aE1.lean",
+    "lean_file_sha256": "088229e73dddadf230019a83187f07f95e919e6fc541132ced179aa5b4fad254",
+    "theorem_count": 20,
+    "axiom_free_theorem_count": 9,
+    "warning_count": 0,
+    "mutations_failed_as_expected": 8,
+    "mutations_total": 8,
+    "all_pass": true
+  },
+  "findings": [
+    {
+      "id": "XA3B-P1",
+      "probe": "P1",
+      "grade": "PASS",
+      "summary": "Clean lineage off 70cee3f (quarantine exit 1), a3b/design_gate.json (2e64feeb==2c63746a) and amendment_01 (be5b1a17==2c63746a) immutable, 18/18 SHA-256 pins verified, 0 JSON/control/banned defects across 33 files, clean-archive pytest PASS (35 passed)."
+    },
+    {
+      "id": "XA3B-m4",
+      "probe": "P1",
+      "grade": "MINOR",
+      "summary": "Target A3b/handoff tests check parse_constant on gate files only and omit duplicate-JSON-key (object_pairs_hook), control-byte, and banned-token assertions across the lane (0 actual defects in 2c63746a)."
+    },
+    {
+      "id": "XA3B-P2",
+      "probe": "P2",
+      "grade": "PASS",
+      "summary": "Independent KLT/Mandelstam formulas match compton_feynman (<= 1.44e-15) and treekit across 32 distinct kinematic points / 1,024 tuples (<= 3.25e-15); 24/24 helicity-flip zeros vanish (<= 3.43e-15); exact complex phases af/ak = exp(i*(h3-h4)*phi) match (<= 2.75e-15); 12/12 external photon/graviton Ward identities pass (photon <= 0.00e+00, graviton <= 1.50e-15); crossing rel_err=3.46e-16."
+    },
+    {
+      "id": "XA3B-m1",
+      "probe": "P2",
+      "grade": "MINOR",
+      "summary": "Frozen G0a gate says '>= 32 physical points' while sweep() evaluates 4 kinematic points x 2 channels x 16 helicities (32 nonzero + 96 zero tuples) in modulus only without direct external Ward-identity checks (both 32-kinematic-point coverage, exact phases, and 12/12 Ward identities are independently closed in P2)."
+    },
+    {
+      "id": "XA3B-P3",
+      "probe": "P3",
+      "grade": "PASS",
+      "summary": "Wider De Donder xi in {-2.5,0.3,1.0,3.7,11.0} gauge invariance (<= 3.47e-16), EH sign cancellation (0.00e+00), all 3 diagram mutations detected (no_contact=0.058, no_hhh=0.911, no_photon=0.147), D21 run-1 FAIL vs run-2 PASS confirmed (plus analytic parallel-null-vector explanation e3.e4=5.6e-17 for vanishing gg->hh s-channel graviton), and Jacob-Wick exponents (-2/0, -2/4) verified."
+    },
+    {
+      "id": "XA3B-m2",
+      "probe": "P3",
+      "grade": "MINOR",
+      "summary": "a3b/run_g0a.py ok predicate omits n_nonzero > 0 and a 3rd no_photon_exchange mutation (verified 14.66% in P3), and reproduce.py excludes A3b G0a verification (caching kinetic matrices speeds sweep substantially)."
+    },
+    {
+      "id": "XA3B-O1",
+      "probe": "P3",
+      "grade": "OPEN",
+      "summary": "G0b (order-beta and order-beta^2 pole factorization) and G0c (dimension-8 R^2 F^2 local contact basis enumeration) are not yet completed at audited commit 2c63746a."
+    },
+    {
+      "id": "XA3B-P4",
+      "probe": "P4",
+      "grade": "PASS",
+      "summary": "Erratum E1 beta_g2_handoff_v2.json (2c63746a) independently verified: exact Lorentzian mostly-plus Wick-rotation rule beta = -c_E(Q) gives Dirac +1/360 and scalar -1/720 (ratio -2, M=2m +1/90 and -1/180), exact v2=-v1 beta flip with unchanged g2/f2/beta^2, and byte-identical v1 preservation (ad2fd3d4)."
+    },
+    {
+      "id": "XA3B-M1",
+      "probe": "P4",
+      "grade": "MAJOR",
+      "summary": "At audited commit 2c63746a, a3b/design_gate.json inputs_frozen.beta_value and tests/test_a3b_gate.py still pin superseded v1 (ad2fd3d4, wrong mostly-plus sign) with no gate amendment migrating A3b to Erratum E1 v2 (7f8c4d10) or recording the mostly-minus engine sign map prior to sign-sensitive G0b/G1 (note: transparently closed post-freeze by photon in follow-up commit 29bda6c1 amendment_02)."
+    },
+    {
+      "id": "XA3B-O2",
+      "probe": "P4",
+      "grade": "OPEN",
+      "summary": "A3b G1-G3 (twice-subtracted gamma h -> gamma h sum rule, HMRV functional certification, and one-loop electron dimension-8 contact matching) remain open; LINK1-PASS is not claimed."
+    },
+    {
+      "id": "XA3B-P5",
+      "probe": "P5",
+      "grade": "PASS",
+      "summary": "All 7 a3b/verdict.py classes reachable (A3B-PASS iff all 4 gates PASS), beta_g2_handoff v1 & v2 rebuild byte-identically from a1_treekit_checks.json, and report/decisions/results cross-consistent."
+    },
+    {
+      "id": "XA3B-m3",
+      "probe": "P5",
+      "grade": "MINOR",
+      "summary": "a3b/verdict.py leaks invalid KERNEL_MISMATCH on G0/G1/G3 (e.g., (PASS,PASS,PASS,KERNEL_MISMATCH)->A3B-CONDITIONAL) and masks downstream FAIL behind G0=OPEN; tests/test_compton_feynman.py uses plain json.load and a tautological tamper check (bad['G0a_grade']='FAIL'; assert bad != data) without re-evaluating ok."
+    },
+    {
+      "id": "XA3B-P6",
+      "probe": "P6",
+      "grade": "PASS",
+      "summary": "Pure-Init Lean 4.36.0 certificate (AuditA3bG0aE1.lean) compiled with 0 imports, 0 warnings, 20 theorems (9 axiom-free), allowed axioms only, and 8/8 live failing mutations."
+    }
+  ]
+}

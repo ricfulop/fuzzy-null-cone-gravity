@@ -1,0 +1,48 @@
+{
+  "schema": "wave25_XA3b_g0a_erratum_e1_audit_handoff_v1",
+  "audit_lane": "X-A3b-G0a-E1: Cross-Family Verification and Pure-Init Lean 4.36.0 Audit of Wave 25 Link 1 A3b G0a External-Graviton Compton Engine (5b130c16) and Erratum E1 Beta Handoff v2 (2c63746a)",
+  "auditor": {
+    "handle": "cobalt",
+    "model_family": "gemini-4-neon-xhigh"
+  },
+  "target_builder": "photon",
+  "target_commit": "2c63746a2845e0e6d24b9b332226852aa703fb2a",
+  "design_gate_sha256": "032e55ce575dbe9685adb75349c62db052be3bf42dd447d52d60dc7375fedfd8",
+  "verdict_py_sha256": "9d07a80ee49793d359521463f55b8281631fdec8688b4813613ba6ee645c6246",
+  "verdict": "AUDIT_AMENDED_MAJOR",
+  "finding_counts": {
+    "CRITICAL": 0,
+    "MAJOR": 1,
+    "MINOR": 4,
+    "PASS": 6,
+    "OPEN": 2
+  },
+  "completed_probes": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "key_metrics": {
+    "isolated_pytest_pass": true,
+    "max_feyn_vs_klt_rel_err": 1.4418763014631876e-15,
+    "max_flip_zero_feyn": 3.431257243832365e-15,
+    "max_azimuthal_phase_err": 2.751802955080604e-15,
+    "klt_32pts_max_rel_err": 3.253377711918949e-15,
+    "max_photon_ward_rel_err": 0.0,
+    "max_graviton_ward_rel_err": 1.4976158398249116e-15,
+    "crossing_rel_err": 3.4604129171309045e-16,
+    "wider_xi_sweep_max_rel_err": 3.4718787232607606e-16,
+    "mutation_no_contact_rel_err": 0.05804512994365305,
+    "mutation_no_hhh_rel_err": 0.9114170571632225,
+    "mutation_no_photon_exchange_rel_err": 0.1466280727804304,
+    "erratum_e1_wick_sign_exact": true,
+    "a3b_gate_stale_v1_at_2c63746a": true,
+    "lean_theorem_count": 20,
+    "lean_mutations_failed": 8
+  },
+  "link1_pass_claimed": false,
+  "remote_spend_usd": 0
+}
