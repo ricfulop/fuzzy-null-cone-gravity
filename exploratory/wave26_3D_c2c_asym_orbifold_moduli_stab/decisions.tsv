@@ -1,0 +1,10 @@
+id	decision	rationale	source
+D00	Seal the Task 0 gate (design_gate.json, verdict.py, test_gate.py) before any solver code	pre-registration; files frozen byte-for-byte afterwards	gate commit cb8c0560
+D01	Field basis = 6 complex untwisted moduli (T_i, U_i) + S = 14 real DOF for DFP Class 0, not the 26 of the brief	91183672 P1 JSON records class0_real_moduli = 12 (real); arXiv:2604.07950v2 Table 3 and Eq. 8.2 give M = (4,4,4)	design_gate.json field_basis.premise_check
+D02	Use W = Omega(S) prod_m H(tau_m)/eta(tau_m)^2 with K = -ln(S+Sbar) - sum ln(-i(tau-taubar))	most general factorised modular-covariant form (weight -1 per SL(2,Z)_m), as in arXiv:2212.03876 Eq. 2.18 generalised per modulus	design_gate.json effective_theory
+D03	In-model condensation uses only SU(2) level-1 factors (Class 0 and 1b hidden SO(4)^4; Class 2a SO(2)^4 x SO(4)^2)	arXiv:2604.07950v2 Sec. 8 text after Eq. 8.16, Eqs. 9.4 and 10.5; exponent 8 pi^2 k/h = 4 pi^2 for every factor	Lean thm_exponents_half, thm_no_racetrack
+D04	Treat racetracks (B2, B3) and a flux constant (B4) as sensitivity branches with mechanism_in_model = false	their exponents or constants are not available in the DFP Class 0 hidden sector at the free fermionic point	gate B2-B4
+D05	Classify AdS minima as obstructed (ADS_ONLY_NO_CONTROLLED_UPLIFT)	gate pass requires a Minkowski or dS vacuum; Class A (F_S = 0) dS is excluded by arXiv:2212.03876 Theorem 1 for one modulus and none was found here for six	gate pass_conditions
+D06	Record W = 0 points at tau = i for H containing E6 as Minkowski with flat S	H(i) = 0 makes V vanish along S; the gradient filter of find_points would otherwise drop them	branches.zero_w_record
+D07	Final verdict SCOPED_OBSTRUCTION	no physical in-model branch passes; every branch names an obstruction code	results/verdict.json
+D08	Link 4 recorded as OPEN; no edits to E-Matrix, E-Schema, E-BAO or E-cosmo	operator hard-freeze	brief
