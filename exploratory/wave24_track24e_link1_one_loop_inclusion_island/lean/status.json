@@ -1,0 +1,62 @@
+{
+  "axioms_ok": true,
+  "axioms_reported_for": 10,
+  "axioms_used": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "errors": 0,
+  "exit": 0,
+  "file": "lean/Link1.lean",
+  "lean": "4.36.0 pure Init",
+  "live_mutations": 5,
+  "mutations": [
+    {
+      "exit": 1,
+      "first_error": "line 95:67: error: Tactic `decide` proved that the proposition",
+      "has_error": true,
+      "live": true,
+      "name": "verdict_claims_pass",
+      "seconds": 1.7
+    },
+    {
+      "exit": 1,
+      "first_error": "line 138:91: error: Tactic `decide` failed to reduce",
+      "has_error": true,
+      "live": true,
+      "name": "support_times_10",
+      "seconds": 1.7
+    },
+    {
+      "exit": 1,
+      "first_error": "line 134:83: error: Tactic `decide` failed to reduce",
+      "has_error": true,
+      "live": true,
+      "name": "inner_box_over_1e4",
+      "seconds": 1.4
+    },
+    {
+      "exit": 1,
+      "first_error": "line 50:51: error(lean.unknownIdentifier): Unknown identifier `hN`",
+      "has_error": true,
+      "live": true,
+      "name": "corner_without_N_nonneg",
+      "seconds": 1.3
+    },
+    {
+      "exit": 1,
+      "first_error": "line 97:109: error: Tactic `decide` proved that the proposition",
+      "has_error": true,
+      "live": true,
+      "name": "flip_misses_L1g",
+      "seconds": 1.6
+    }
+  ],
+  "native_decide": 0,
+  "output": "",
+  "seconds": 1.9,
+  "sorry": 0,
+  "theorems": 10,
+  "warnings": 0
+}

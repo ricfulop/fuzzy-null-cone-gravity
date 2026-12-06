@@ -1,0 +1,82 @@
+{
+  "T6_with_hypothesized_tolerance": "PASS",
+  "budget_ladder": [
+    {
+      "class": "PASS",
+      "tolerance_g3_g4": "1/4"
+    },
+    {
+      "class": "PASS",
+      "tolerance_g3_g4": "1"
+    },
+    {
+      "class": "PASS",
+      "tolerance_g3_g4": "4"
+    },
+    {
+      "class": "PASS",
+      "tolerance_g3_g4": "16"
+    },
+    {
+      "class": "PASS",
+      "tolerance_g3_g4": "64"
+    },
+    {
+      "class": "UNDECIDED",
+      "tolerance_g3_g4": "256"
+    }
+  ],
+  "budget_over_hypothesis_g3": 504267.21951635915,
+  "certified_tolerance_budget_g3_g4": "64",
+  "degree_argument": {
+    "assumptions": [
+      "A1 one-loop conversion: lambda x (tree data of power p_k - 2) or lambda x contact x contact (p_i + p_j + 2 = p_k)",
+      "A2 E enters only through logarithms (no inverse powers of E in the IR-safe finite-transfer amplitude)",
+      "A3 G x G one loop has no polynomial part"
+    ],
+    "g0": "needs a power-4 contact: none exists",
+    "g2": "needs a power-8 contact (sigma_1 = 0) or 6+6+2 = 14 != 10: none",
+    "g3": "Einstein x g2 finite part (not computed)",
+    "g4": "Einstein x g3 and g0 x g0 finite parts (not computed)",
+    "mass_powers": {
+      "Einstein": 2,
+      "g0": 6,
+      "g2": 10,
+      "g3": 12,
+      "g4": 14
+    },
+    "status": "analytic argument, not machine-checked; Delta g0 = Delta g2 = 0 removes the X17C concern about finite analytic shifts at zero c_log"
+  },
+  "delta": {
+    "g0": "ANALYTIC_ZERO",
+    "g2": "ANALYTIC_ZERO",
+    "g3": "HYPOTHESIS_BOUND",
+    "g4": "HYPOTHESIS_BOUND"
+  },
+  "first_non_pass_tolerance": "256",
+  "hypothesis": {
+    "c_log_at_T6": [
+      "0",
+      "0",
+      "7135093005269403/1180591620717411303424",
+      "5302734959907525/37778931862957161709568"
+    ],
+    "rho_bound": "21",
+    "source": "17C matching_v2.json (3b8bac9); X17C: |rho| <= 21 unproved",
+    "status_17c": "BOUNDED, NOT COMPUTED: g^FT_k = g^keyhole_k + c_log,k rho_k with |rho_k| <= 21; the exact O(1) constants of the DGV split matched to the BKZ + matter loops at mu = E are not evaluated here. g0 and g2 have c_log = 0 (no conversion at this order under the stated argument). All shifts are below 3e-4, far inside the membership boxes.",
+    "tolerance": [
+      "0",
+      "0",
+      "149836953110657463/1180591620717411303424",
+      "111357434158058025/37778931862957161709568"
+    ],
+    "tolerance_float": [
+      0.0,
+      0.0,
+      0.0001269168360009246,
+      2.9476067391742685e-06
+    ]
+  },
+  "propagated": true,
+  "statement": "T6 membership is exact for any scheme shift with |Delta g3|, |Delta g4| <= the certified budget; only the size of the true shifts (finite parts of Einstein x g2, Einstein x g3, g0 x g0) remains unproved."
+}

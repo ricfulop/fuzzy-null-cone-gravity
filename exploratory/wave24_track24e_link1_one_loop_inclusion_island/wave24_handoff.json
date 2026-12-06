@@ -1,0 +1,117 @@
+{
+  "base_commit": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "bounding_box_half_widths": {
+    "P1": [
+      "90352",
+      "1139212",
+      "84096057",
+      "39453496"
+    ],
+    "P2": [
+      "89497",
+      "557123",
+      "38992115",
+      "18321674"
+    ],
+    "P3": [
+      "73958",
+      "263003",
+      "16696563",
+      "7869352"
+    ],
+    "P4": [
+      "51955",
+      "119601",
+      "6399914",
+      "3035044"
+    ]
+  },
+  "c5_inclusion_interface_ready": true,
+  "c5_interface": {
+    "W1": "ln E <= -42587/10000",
+    "W2": "ln E >= -1/(10 lambda_hi)",
+    "builder": "make_record / box_record",
+    "cap": "x^-3",
+    "entry": "Interface().classify(record)",
+    "lambda_window": [
+      "1/1600",
+      "1/100"
+    ],
+    "light_content": "N8",
+    "module": "c5_interface.py",
+    "slice": "maximal SUSY MHV (a3 = f0 = 0)"
+  },
+  "c5_outcomes": {
+    "I1_E_above_W1": "INVALID",
+    "I2_lambda_outside": "INVALID",
+    "I3_cap_x4": "INVALID",
+    "I4_light_SM": "INVALID",
+    "I5_off_slice": "INVALID",
+    "NC1_strong_negative_g0": "REJECT",
+    "NC2_minus_1e6_T6": "REJECT",
+    "NC3_plus_1e6_T6": "REJECT",
+    "PC1_T6": "PASS",
+    "PC2_T6_box": "PASS",
+    "PC3_string_tree_box": "PASS",
+    "PC4_origin": "PASS",
+    "U1": "UNDECIDED",
+    "X1_T6_E_form": "PASS",
+    "nearby_negative_g0_eighth": "PASS",
+    "nearby_negative_g2_only": "PASS",
+    "nearby_reverse_T6": "PASS"
+  },
+  "core_link_1_status": "PARTIAL",
+  "evidence_L1_g": {
+    "a3_f0_rows": false,
+    "general_light_content": false,
+    "nonmaximal_susy_basis": false
+  },
+  "file_sha256": {
+    "certificates/bounding_boxes.json": "1a40297dc44fd3a468518976ebea638e475587ce8a9aa39ef0a81c4e58ed4440",
+    "certificates/inner_box.json": "0a13204ec302b20802372efc7a8d97944fd47b6ed344bf434135d173e656d5b2",
+    "certificates/one_loop_ab.json": "1adc9a1141d1537e6830ca6ea884fd1c66f9c3f5981ec799ad859bbdba6bfbff",
+    "certificates/support.json": "fe59f1618527e4f55eb76f61fb153b774b6a6059b76a10629251cb0265dda6cb",
+    "design_gate.json": "fad81d0d1764af42521e84a5ef8e7079a349057241504b6b5b49467cb66d4c01",
+    "observable_map.json": "b2c40030053128a7dbf0387007ca88ef70dff346d223dd551bce7fa3d27901db",
+    "results/c5_runs.json": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+    "results/matching.json": "73568e77c6568e8bcdd8b8be20e217b8839c694f16d8faf5a17f9e600f4873fd",
+    "verdict.py": "9c354cfe8fb9b7142607d498f29d84a1eeb26365a99f13a736e4bb4aa080fbb9"
+  },
+  "for_link3": "submit (g0, g2, g3, g4) boxes with lambda, ln E, scheme tolerance; PASS is necessary-only; off-slice or SM records are INVALID until L1-g",
+  "for_link4": "no experimental falsifier from Link 1 coefficients: certified gaps 3.05e+17-1.22e+18 GeV, GW230627 bounds bite only below 7.2e-20 GeV",
+  "gate_commit": "1ac1d37a5df92855b1167f199daa556f3080bcf9",
+  "grades": {
+    "L1-a": "CERTIFIED",
+    "L1-b": "CERTIFIED",
+    "L1-c": "CERTIFIED",
+    "L1-d": "CONDITIONAL",
+    "L1-e": "CERTIFIED",
+    "L1-f": "CERTIFIED",
+    "L1-g": "OPEN"
+  },
+  "inner_box_r": [
+    "4614287/50000000",
+    "5355967/25000000",
+    "1659881/25000000",
+    "8065689/50000000"
+  ],
+  "largest_testable_gap_GeV": 7.223122169003381e-20,
+  "missing": [
+    "L1-d",
+    "L1-g"
+  ],
+  "next_computation": {
+    "cost": "about 8 local CPU core-hours, no GPU, one track",
+    "what": "L1-g step 1: all-plus and one-minus capped dispersive rows with the pure-GR one-loop sources of BKZ eqs. F33-F34 (rational, IR finite) and the one-minus matter terms, giving certified (a3, f0) boxes and the off-slice extension of the C5 interface",
+    "why": "L1-g is the only OPEN criterion and the only one whose absence narrows the Link 1 definition; L1-d is CONDITIONAL, and its certified (g3, g4) tolerance budget exceeds the hypothesized shift by the factor budget_over_hypothesis_g3 in results/matching.json"
+  },
+  "support_N_upper": {
+    "R1": "40512868429/2000000000",
+    "R2": "51916810971/1000000000",
+    "R3": "172733946741/10000000000",
+    "R4": "8220012279/250000000"
+  },
+  "tolerance_budget_g3_g4": "64",
+  "track": "W24 24E",
+  "verdict": "LINK1-CONDITIONAL"
+}
