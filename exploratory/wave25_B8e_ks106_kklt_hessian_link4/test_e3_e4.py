@@ -647,7 +647,7 @@ def test_e4_trust_boundary_hardening_and_anti_confusion() -> None:
     with pytest.raises(ValueError, match="unpinned/forged manifest SHA-256"):
         _core_e4(dict(root_ok, expected_manifest_sha256="0" * 64))
 
-    # 14. Kill manifest pin via the PUBLIC API (#11715/#11727/#11752):
+    # 14. Kill manifest pin via the PUBLIC API (#11715/#11727/#11752) + reject _trusted_root on public API (#12124):
     assert man_sha == load_trusted_production_root()["expected_manifest_sha256"]
     man_rs = json.dumps(json.loads(man_b.decode("utf-8")), indent=1).encode("utf-8") + b"\n"
     assert json.loads(man_rs) == json.loads(man_b) and man_rs != man_b
@@ -660,4 +660,15 @@ def test_e4_trust_boundary_hardening_and_anti_confusion() -> None:
             sol_b,
             {},
             physical_evidence_blobs=phys_blobs,
+        )
+    with pytest.raises(TypeError):
+        reduce_b8e_from_acyclic_manifest(  # type: ignore[call-arg]
+            tasks,
+            base_gates,
+            man_b,
+            man_sha,
+            sol_b,
+            {},
+            physical_evidence_blobs=phys_blobs,
+            _trusted_root=root_ok,
         )

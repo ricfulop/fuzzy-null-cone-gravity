@@ -780,7 +780,6 @@ def reduce_b8e_from_acyclic_manifest(
     scope_certificate_blobs: dict[str, bytes] | None = None,
     corridor_owner_blobs: dict[str, bytes] | None = None,
     scratch_root: Path = DEFAULT_SCRATCH_ROOT,
-    _trusted_root: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Production fail-closed acyclic Link 4 reducer for Lane B8e (#9100/#9223/#9239 hardened from Day 0)."""
     return _reduce_b8e_acyclic_core(
