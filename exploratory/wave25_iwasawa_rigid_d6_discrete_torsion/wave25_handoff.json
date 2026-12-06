@@ -1,0 +1,40 @@
+{
+  "schema_version": "wave25-d9b-handoff-v1",
+  "track": "D9(b)",
+  "verdict": "OBSTRUCTED_DISCRETE_TORSION_MASSLESS_IWASAWA",
+  "gates": {
+    "R0": "PASS",
+    "R1": "PASS",
+    "R2": "PASS",
+    "R3": "PASS",
+    "R4": "PASS",
+    "R5": "PASS"
+  },
+  "remote_spend_usd": 0.0,
+  "local_runtime_seconds": 33.844,
+  "frozen_sha256": {
+    "design_gate.json": "86185e718dbda90463279816319b8f1a9ba3799ea089edbd385121b3a23b4090",
+    "verdict.py": "ad887b1f0c08f750a5408ed8c2974fe24575a25af885be78e0e5cedec3d3f322"
+  },
+  "artifact_sha256": {
+    "results/d9b_results.json": "4c55e0548bd0616d4b56ef4e26d91627957cd8ee068819b6d95a87dba037e2cf",
+    "lean/IwasawaDiscreteTorsionNoGo.lean": "5e1f97dee113c8252c2972b279f9e0e7b1bb01832d6173458579fcc74f5a1109",
+    "figures/fig_iwasawa_dt_nogo.png": "8f1e4fbd4ed27ab5620ad6be2b26b3645f51c47f606a37589ad7049710ee68cf",
+    "figures/fig_iwasawa_dt_nogo.pdf": "9b3d081c9c676df7708db8e518a8855236fe0cbd8239b12b44fccc65387321f3"
+  },
+  "headline_findings": {
+    "feasible_nonzero_k_count": 0,
+    "universal_continuous_nogo_all_classes": true,
+    "exhaustive_configs_checked": 544,
+    "valid_lattice_configs_count": 68,
+    "factorizable_scan_count": 9216,
+    "factorizable_min_ratio": "-36/289",
+    "bbb_half_integer_ratio": "-1/6",
+    "table11_k0_weighted_ratio": "-1/17"
+  },
+  "escape_hatches": [
+    "Torsionless branch (eta = +1): compute explicit Chan-Paton orientifold projections on the 15 geometric open directions and the 48 fixed tori on Track 24N P1.",
+    "Massive Type IIA (F0 != 0) or anisotropic H3 != 0 with non-vanishing W2/W3 torsion modifying the dF2 = -k f1 ReO source sign or unlocking tau_i.",
+    "Non-supersymmetric (anti-D6 / SUSY-breaking) brane sectors outside Special-Lagrangian calibration."
+  ]
+}
