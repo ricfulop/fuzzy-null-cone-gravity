@@ -1,0 +1,48 @@
+{
+ "lean": "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+ "exit_code": 0,
+ "errors": 0,
+ "warnings": 0,
+ "theorems": 18,
+ "sorry": 0,
+ "native_decide": 0,
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "axioms_ok": true,
+ "mutations": [
+  {
+   "from": "theorem classical_su4_omega8 : classicalTrace 4 8 = 45",
+   "to": "theorem classical_su4_omega8 : classicalTrace 4 8 = 46",
+   "exit_code": 1,
+   "broke": true
+  },
+  {
+   "from": "= 7464 / 385",
+   "to": "= 7465 / 385",
+   "exit_code": 1,
+   "broke": true
+  },
+  {
+   "from": "= 3136 / 625",
+   "to": "= 3137 / 625",
+   "exit_code": 1,
+   "broke": true
+  },
+  {
+   "from": "theorem barrier_su4_omega8 : radialV 15 8 1 = 25 / 2",
+   "to": "theorem barrier_su4_omega8 : radialV 15 8 1 = 13",
+   "exit_code": 1,
+   "broke": true
+  },
+  {
+   "from": "radialV C Om (Om / 8) = 5 * C",
+   "to": "radialV C Om (Om / 8) = 6 * C",
+   "exit_code": 1,
+   "broke": true
+  }
+ ],
+ "mutations_live": 5
+}

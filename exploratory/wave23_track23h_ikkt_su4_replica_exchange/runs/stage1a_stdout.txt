@@ -1,0 +1,58 @@
+[2026-12-04 05:26:43] driver.py warmup S1a_A
+{"chunk": 0, "sweeps": [0, 300], "cpu": 57.8}
+{"round": 0, "acc_rb": [0.692, 0.632, 0.535, 0.414, 0.358, 0.16, 0.055], "final": false, "next_omegas": [4.2, 4.769, 5.242, 5.684, 6.14, 6.538, 6.904, 7.27, 7.635, 8.0], "info": "proposal"}
+{"chunk": 0, "sweeps": [0, 300], "cpu": 55.9}
+{"round": 1, "acc_rb": [0.434, 0.44, 0.518, 0.397, 0.456, 0.517, 0.504, 0.433, 0.467], "final": true, "next_omegas": [4.2, 4.769, 5.242, 5.684, 6.14, 6.538, 6.904, 7.27, 7.635, 8.0], "info": "stop: all edges >= 0.25"}
+[2026-12-04 05:28:38] exit 0 : driver.py warmup S1a_A
+[2026-12-04 05:28:38] driver.py measure S1a_A 3600
+{"chunk": 0, "sweeps": [0, 10589], "cpu": 1700.0}
+{"chunk": 1, "sweeps": [10589, 21163], "cpu": 1700.1}
+{"chunk": 2, "sweeps": [21163, 22413], "cpu": 199.9}
+[2026-12-04 06:28:43] exit 0 : driver.py measure S1a_A 3600
+[2026-12-04 06:28:43] driver.py labels S1a_A measure
+[2026-12-04 06:38:44] exit 0 : driver.py labels S1a_A measure
+[2026-12-04 06:38:44] analyze_1a.py
+{
+ "verdict_1a": "M1(SU(3)) RESOLVED",
+ "grades": {
+  "R1_round_trips": "PASS",
+  "R2_sector_round_trips": "PASS",
+  "R3_outside_sample": "PASS",
+  "G_gate": "PASS",
+  "G_X3": "PASS",
+  "G_X10": "PASS"
+ },
+ "controls": {
+  "positive": "REPRODUCED",
+  "negative": "DETECTED"
+ },
+ "gc": {
+  "PC_gate": "PASS",
+  "PC_X3": "PASS",
+  "PC_X10": "PASS",
+  "PC_target": "PASS",
+  "NC1_correct_passes": "PASS",
+  "NC1_bad_detected": "PASS",
+  "NC2_correct_passes": "PASS",
+  "NC2_bad_detected": "PASS"
+ },
+ "m1a": {
+  "n_round_trips": 670,
+  "n_sector_rt": 180,
+  "n_sector_rt_walkers": 10,
+  "outside_n": 10985,
+  "outside_gate_err": 0.013148704139267366,
+  "z_gate": -0.1775777566483373,
+  "z_X3": 0.6788261633461935,
+  "z_X10": 0.8816121727492469
+ },
+ "pc_z": {
+  "gate": 0.27273212352549786,
+  "X3": 0.39466988713750556,
+  "X10": -0.07779115164512591,
+  "target": 0.2481975137355705
+ }
+}
+[2026-12-04 06:38:47] exit 0 : analyze_1a.py
+run_stage.sh: line 26: sac: command not found
+[2026-12-04 06:38:47] stage 1a done

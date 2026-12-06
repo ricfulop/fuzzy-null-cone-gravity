@@ -1,0 +1,397 @@
+{
+ "track": "23H",
+ "branch": "research/wave23-track23h-ikkt-su4-replica-exchange-2026-12-04",
+ "base_commit": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+ "scope": "Polarized Euclidean IKKT (2411.18678 v2 Eq. 3.4), phase-quenched replica exchange in Omega with phase reweighting; SU(3) and SU(4) at finite N. Not the unpolarized model, not dynamical (3+1)D emergence, not evidence of gravitational consistency.",
+ "core_link": "Core Link 2 (IKKT emergence): non-perturbative finite-N data beyond localization",
+ "verdicts": {
+  "stage1a_M1_SU3": "M1(SU(3)) RESOLVED",
+  "positive_control": "REPRODUCED",
+  "negative_control": "DETECTED",
+  "pilot": "PILOT-STOP",
+  "stage2": "NOT-RUN",
+  "route_recommendation": "HOLD"
+ },
+ "grades": {
+  "stage1a": {
+   "R1_round_trips": "PASS",
+   "R2_sector_round_trips": "PASS",
+   "R3_outside_sample": "PASS",
+   "G_gate": "PASS",
+   "G_X3": "PASS",
+   "G_X10": "PASS"
+  },
+  "controls": {
+   "PC_gate": "PASS",
+   "PC_X3": "PASS",
+   "PC_X10": "PASS",
+   "PC_target": "PASS",
+   "NC1_correct_passes": "PASS",
+   "NC1_bad_detected": "PASS",
+   "NC2_correct_passes": "PASS",
+   "NC2_bad_detected": "PASS"
+  },
+  "pilot": {
+   "K_force": "PASS",
+   "K_cross": "PASS",
+   "K_reversible": "PASS",
+   "K_reflection": "PASS",
+   "P0_controls": "PASS",
+   "P1_swap_A": "PASS",
+   "P2_round_trips_A": "PASS",
+   "P3_basin_changes_A": "PASS",
+   "P4_arrivals_A": "PASS",
+   "P1_swap_C": "PASS",
+   "P2_round_trips_C": "PASS",
+   "P3_basin_changes_C": "PASS",
+   "P4_arrivals_C": "PASS",
+   "P5_projection": "FAIL"
+  },
+  "stage2": {}
+ },
+ "su3_omega8_outside_arrived": {
+  "gate": {
+   "value": 17.997665067816115,
+   "error": 0.013148704139267366
+  },
+  "X3": {
+   "value": 18.235372494731443,
+   "error": 0.012859272614765991
+  },
+  "X10": {
+   "value": 0.23770742691532856,
+   "error": 0.0006590556854929517
+  },
+  "n_measurements": 10985,
+  "z_gate_vs_18": -0.1775777566483373,
+  "z_X3_vs_erratum52": 0.6788261633461935,
+  "z_X10_vs_erratum52": 0.8816121727492469
+ },
+ "su3_omega8_all_walkers": {
+  "gate": {
+   "value": 17.997676195476906,
+   "error": 0.013063101337322905
+  },
+  "X3": {
+   "value": 18.235408948812616,
+   "error": 0.01278700783693959
+  },
+  "X10": {
+   "value": 0.23773275333571078,
+   "error": 0.0006553912037952725
+  },
+  "cos": {
+   "value": 0.9999999999999865,
+   "error": 1.5530501049658426e-15
+  }
+ },
+ "su3_omega42_positive_control": {
+  "gate": {
+   "value": 2.397603197403893,
+   "error": 0.14989325023428407
+  },
+  "X3": {
+   "value": 4.095569520749976,
+   "error": 0.09089835503883434
+  },
+  "X10": {
+   "value": 1.697966323346083,
+   "error": 0.05971100919617822
+  },
+  "z": {
+   "gate": 0.27273212352549786,
+   "X3": 0.39466988713750556,
+   "X10": -0.07779115164512591,
+   "target": 0.2481975137355705
+  }
+ },
+ "erratum52_reference": {
+  "4.2": {
+   "gate": [
+    2.3509,
+    0.0828
+   ],
+   "X3": [
+    4.0542,
+    0.0522
+   ],
+   "X10": [
+    1.7032,
+    0.031
+   ]
+  },
+  "8": {
+   "gate": [
+    17.977,
+    0.0299
+   ],
+   "X3": [
+    18.2139,
+    0.0289
+   ],
+   "X10": [
+    0.2361,
+    0.0017
+   ],
+   "status": "conditional on the (3) sector"
+  }
+ },
+ "su4": {
+  "source": "pilot (not production; not a Stage 2 result)",
+  "combined": {
+   "4.2": {
+    "gate": {
+     "value": 9.095224493863196,
+     "error": 1.4547622067812709
+    },
+    "X3": {
+     "value": 10.855316921270674,
+     "error": 1.1451805323055986
+    },
+    "X10": {
+     "value": 1.7580637105909593,
+     "error": 0.3082219516171029
+    },
+    "cos": {
+     "value": 0.9839163540114241,
+     "error": 0.010922554956903013
+    }
+   },
+   "8": {
+    "gate": {
+     "value": 45.034828004562975,
+     "error": 0.051161847989229375
+    },
+    "X3": {
+     "value": 45.33379380696958,
+     "error": 0.050928256759358456
+    },
+    "X10": {
+     "value": 0.29883435438364725,
+     "error": 0.0008123602859426412
+    },
+    "cos": {
+     "value": 0.9999999999999996,
+     "error": 9.362222582871203e-17
+    }
+   }
+  },
+  "z_gate": {
+   "4.2": -1.1627202532153254,
+   "8": 0.6807417232134966
+  },
+  "relative_errors": {
+   "X3@4.2": 0.10549489624403789,
+   "X10@4.2": 0.17531898858972325,
+   "X3@8": 0.0011234060175111308,
+   "X10@8": 0.002718430040007124
+  }
+ },
+ "mobility": {
+  "S1a_A": {
+   "min_edge_acc": 0.3948751088461392,
+   "n_round_trips": 670,
+   "walkers_with_round_trip": 10,
+   "basin_walkers": 10,
+   "basin_changes": 624,
+   "arrivals": 7,
+   "per_walker_round_trip_time": 334.5223880597015,
+   "n_sweeps": 22413
+  },
+  "P_A": {
+   "min_edge_acc": 0.3710457055425109,
+   "n_round_trips": 88,
+   "walkers_with_round_trip": 14,
+   "basin_walkers": 11,
+   "basin_changes": 63,
+   "arrivals": 11,
+   "per_walker_round_trip_time": 786.7045454545455,
+   "n_sweeps": 4945
+  },
+  "P_C": {
+   "min_edge_acc": 0.3388173550056149,
+   "n_round_trips": 15,
+   "walkers_with_round_trip": 9,
+   "basin_walkers": 11,
+   "basin_changes": 59,
+   "arrivals": 10,
+   "per_walker_round_trip_time": 1972.1333333333334,
+   "n_sweeps": 2113
+  }
+ },
+ "ladders": {
+  "S1a_A": [
+   4.2,
+   4.769,
+   5.242,
+   5.684,
+   6.14,
+   6.538,
+   6.904,
+   7.27,
+   7.635,
+   8.0
+  ],
+  "P_A": [
+   4.2,
+   4.582,
+   4.937,
+   5.254,
+   5.596,
+   5.902,
+   6.191,
+   6.479,
+   6.765,
+   7.043,
+   7.282,
+   7.521,
+   7.761,
+   8.0
+  ],
+  "P_C": [
+   4.2,
+   4.643,
+   4.99,
+   5.335,
+   5.703,
+   5.964,
+   6.224,
+   6.49,
+   6.759,
+   7.025,
+   7.268,
+   7.512,
+   7.756,
+   8.0
+  ]
+ },
+ "projection": {
+  "target_rel_err": 0.032,
+  "required_core_hours": 32.84813688273897,
+  "available_core_hours": 24.364475241666668
+ },
+ "ward_diagnostics": {
+  "note": "diagnostic only; no verdict depends on these. SU(4) Omega 4.2 errors use blocks shorter than three round-trip times.",
+  "su3": {
+   "8": {
+    "W1_residual": 0.15001998765115587,
+    "W1_error": 0.06407024374465274,
+    "W1_z": 2.3414923821587057,
+    "W2_residual": 0.5205198123247214,
+    "W2_error": 0.3715568773506834,
+    "W2_z": 1.4009155638194355,
+    "W1_target": 36.0,
+    "W2_target": 144.0
+   },
+   "4.2": {
+    "W1_residual": 0.005555867877262699,
+    "W1_error": 0.06186905888150889,
+    "W1_z": 0.08980042654120941,
+    "W2_residual": 0.06071223266329184,
+    "W2_error": 0.23104998154947626,
+    "W2_z": 0.2627666631096057,
+    "W1_target": 36.0,
+    "W2_target": 144.0
+   }
+  },
+  "su4_pilot": {
+   "P_A": {
+    "4.2": {
+     "W1_residual": -0.008862872691338453,
+     "W1_error": 0.18112303620079168,
+     "W1_z": -0.048932884945199,
+     "W2_residual": -0.03907467268572873,
+     "W2_error": 0.7016411549989774,
+     "W2_z": -0.05569039445211232,
+     "W1_target": 67.5,
+     "W2_target": 270.0
+    },
+    "8": {
+     "W1_residual": -0.07895651288693273,
+     "W1_error": 0.14540353061353206,
+     "W1_z": -0.5430164766548289,
+     "W2_residual": 0.3171585823341161,
+     "W2_error": 1.1791385005566903,
+     "W2_z": 0.26897483390151405,
+     "W1_target": 67.5,
+     "W2_target": 270.0
+    }
+   },
+   "P_C": {
+    "4.2": {
+     "W1_residual": -0.14248658414028625,
+     "W1_error": 0.32332777197575346,
+     "W1_z": -0.4406877369970291,
+     "W2_residual": -1.063748245229533,
+     "W2_error": 1.3001823577553042,
+     "W2_z": -0.8181531143570029,
+     "W1_target": 67.5,
+     "W2_target": 270.0
+    },
+    "8": {
+     "W1_residual": -0.5597590679384297,
+     "W1_error": 0.4471524136851744,
+     "W1_z": -1.2518305857396936,
+     "W2_residual": -2.275403260072437,
+     "W2_error": 2.6700317420189292,
+     "W2_z": -0.8522008275272054,
+     "W1_target": 67.5,
+     "W2_target": 270.0
+    }
+   }
+  }
+ },
+ "oneloop_check": {
+  "max_X10_rel_dev": 2.0203560153910207e-16,
+  "max_diff_rel_dev": 2.506323582928042e-15
+ },
+ "kernel_checks_max": {
+  "force_rel_err_A": 7.508736965533558e-09,
+  "force_rel_err_C": 1.3863535652802739e-08,
+  "SB_abs_diff_A_C": 2.5852775893779867e-14,
+  "logpf_abs_diff_householder_parlett": 5.684341886080802e-14,
+  "logpf_abs_diff_lu_parlett": 4.263256414560601e-14,
+  "phase_abs_diff_A_C": 2.223662759779365e-15,
+  "reflection_conj_err": 0.0,
+  "reversibility_A": 2.174940628492959e-16,
+  "reversibility_C": 1.9559143462802194e-16
+ },
+ "lean": {
+  "theorems": 18,
+  "errors": 0,
+  "warnings": 0,
+  "sorry": 0,
+  "native_decide": 0,
+  "axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "mutations_live": 5
+ },
+ "budget": {
+  "core_hours_by_stage": {
+   "1a": 1.1986666666666668,
+   "1b": 3.4367777777777784,
+   "4": 0.00011111111111111112
+  },
+  "total_core_hours": 4.635555555555556,
+  "cap_core_hours": 30.0,
+  "remote_dollars": 0
+ },
+ "next_computation": {
+  "name": "SU(5) polarized IKKT replica exchange in Omega at 4.2 and 8 (same two-ladder design)",
+  "factors": {
+   "pfaffian_dimension": 4.096000000000001,
+   "slots": 1.4142135623730951,
+   "round_trip": 2.0,
+   "total": 11.585237502960398
+  },
+  "su4_projected_core_hours": 32.84813688273897,
+  "su5_projected_core_hours": 380.5534673162842
+ },
+ "gpu": {
+  "spend_dollars": 0,
+  "recommendation": "spec only (report.md, Task 4); no GPU job was launched"
+ }
+}
