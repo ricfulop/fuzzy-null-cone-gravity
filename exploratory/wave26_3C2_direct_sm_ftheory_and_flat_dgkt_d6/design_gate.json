@@ -1,0 +1,29 @@
+{
+  "track": "W26-3C2",
+  "baseline": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "required": {
+    "A": [
+      "same_geometry", "three_families", "anomalies", "d3_tadpole",
+      "shifted_integral_flux", "vectorlike_spectrum", "flux_supersymmetry",
+      "complex_structure_and_axiodilaton", "kahler_stabilization"
+    ],
+    "B": [
+      "same_orientifold", "three_families", "hypercharge_and_anomalies",
+      "freed_witten_and_worldvolume", "rr_bulk_and_twisted_tadpoles",
+      "k_theory", "closed_saxions_and_physical_axions", "projected_open_and_mixed_hessian",
+      "weak_coupling_large_volume", "scale_separation_ads"
+    ]
+  },
+  "states": {
+    "PASS": "Verified for this input with a witness.",
+    "FAIL": "Demonstrated veto for this exact input or a precisely stated restriction.",
+    "OPEN": "Evidence leaves the condition undecided."
+  },
+  "verdicts": {
+    "UNIFIED_PASS": "At least one row passes every required gate on that same candidate.",
+    "SCOPED_OBSTRUCTION": "Every submitted row has a demonstrated veto in its own stated scope.",
+    "HOLD": "No unified witness and at least one undecided row, or no rows."
+  },
+  "scope_policy": "Report missing constructions and untested escape routes explicitly. Chiral indices do not determine vector-like dimensions. D3 integrality is a necessary arithmetic screen. Theoretical locality and de Sitter remain distinct from a bulk AdS EFT result. Never substitute one geometry or glue gates across rows.",
+  "fabricated_proxy_spectrum_used": false
+}
