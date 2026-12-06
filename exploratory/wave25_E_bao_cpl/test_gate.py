@@ -22,6 +22,7 @@ REPO_ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
 import region_grid as rg  # noqa: E402
+import upper_left_rays as ul  # noqa: E402
 import verdict as gate  # noqa: E402
 
 BANNED = chr(111) + chr(114) + chr(120)
@@ -65,6 +66,7 @@ TOP_LEVEL_FILES = {
     "region_grid.py",
     "region_grid_status.json",
     "region_grid_map.csv",
+    "upper_left_rays.py",
 }
 DATA_FILES = {"desi_gaussian_bao_ALL_GCcomb_mean.txt", "desi_gaussian_bao_ALL_GCcomb_cov.txt"}
 
@@ -3022,3 +3024,43 @@ def test_the_map_file_holds_every_coarse_node_at_each_bracket_factor():
         rows = list(csv.DictReader(handle))
     assert len(rows) == 3 * COARSE_NODE_COUNT
     assert {row["factor"] for row in rows} == {"0.99", "1.00", "1.01"}
+
+
+def test_upper_left_plan_is_the_declared_sector_and_computes_nothing(monkeypatch):
+    def refuse(*args, **kwargs):
+        raise AssertionError("the plan must not run the bisection or the profile")
+
+    monkeypatch.setattr(ul.rg, "ray_record", refuse)
+    monkeypatch.setattr(ul.rg, "profile", refuse)
+    plan = ul.plan()
+    assert plan["n_rays"] == 1440 and plan["step_deg"] == 0.25
+    assert plan["ray_k"] == list(range(396, 429))
+    assert plan["angles_deg"][0] == 99.0 and plan["angles_deg"][-1] == 107.0
+    assert 100.0 in plan["angles_deg"] and 105.0 in plan["angles_deg"]
+    assert 500 <= plan["profile_calls_upper_bound"] <= 2000
+
+
+def test_default_entry_point_prints_the_plan_and_runs_nothing(monkeypatch, capsys):
+    def refuse(*args, **kwargs):
+        raise AssertionError("the default entry point must not run")
+
+    monkeypatch.setattr(ul, "run", refuse)
+    assert ul.main([]) == 0
+    assert "profile_calls_upper_bound" in capsys.readouterr().out
+
+
+def test_fine_rays_reproduce_the_stored_72_ray_records_at_factor_one():
+    status = gate.load_json_strict(rg.STATUS_PATH)
+    ctx = rg.setup()
+    stored = status["factors"]["1.00"]
+    mle = stored["mle"]
+    for theta in ul.CHECK_DEG:
+        k_fine = round(theta / ul.STEP_DEG)
+        k_stored = round(theta * rg.N_RAYS / 360.0)
+        new = ul.ray_at(ctx, 1.0, (mle["w0"], mle["wa"]), mle["chi2"], mle["spread"], k_fine)
+        old = stored["rays"][k_stored]
+        assert old["theta_deg"] == pytest.approx(theta, abs=1e-9)
+        assert new["edge"] == old["edge"]
+        for side in ("lo", "hi"):
+            assert new[side]["t"] == pytest.approx(old[side]["t"], abs=ul.CHECK_TOL)
+            assert new[side]["dchi2"] == pytest.approx(old[side]["dchi2"], abs=ul.CHECK_TOL)
