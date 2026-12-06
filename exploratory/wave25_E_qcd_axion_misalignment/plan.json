@@ -1,0 +1,14 @@
+{
+  "plan": [
+    {"phase": "checks", "of": 1, "unit": "suite"},
+    {"phase": "solve_abundance", "of": 141, "unit": "f_a values"},
+    {"phase": "propagate", "of": 564, "unit": "corridor rows"},
+    {"phase": "audit_export", "of": 1, "unit": "handoff"}
+  ],
+  "brief": {
+    "question": "How does the anharmonic full-DM misalignment solution map f_a and f_I/f_a into conditional n_II=1 CDI and tensor ceilings?",
+    "healthy": "All 141 abundance roots satisfy the frozen target residual; 564 corridor rows replay exactly, with PQ survival and scope carried in each row.",
+    "noise": "No candidate vacuum, tilted-spectrum likelihood or uncertainty propagation is supplied.",
+    "worth_a_flag": "The gate hash changes, the abundance root or derivative control fails, the handoff replay differs, or a row leaves the frozen model scope."
+  }
+}
