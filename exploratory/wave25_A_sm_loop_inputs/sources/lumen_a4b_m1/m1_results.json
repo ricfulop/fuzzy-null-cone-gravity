@@ -1,0 +1,172 @@
+{
+  "checks": {
+    "heat_kernel_a6_dh_exact": true,
+    "hmrv_beta_reconciled": true,
+    "independent_dual_check_ok": true,
+    "schwinger_eh_exact": true,
+    "unit_conversion_M_eq_2m_exact": true,
+    "w_boson_c_ff_xi_independent": true
+  },
+  "drummond_hathrell_a6": {
+    "controls": {
+      "bds08_eq16_and_eq55_exact": true,
+      "cheung_remmen_eq38_exact": true,
+      "engine_A_equals_engine_B": true,
+      "feynman_param_pi_prime_0_exact": true,
+      "hmrv_eq360_361_g2_prime_hat_exact": true,
+      "qed_beta_ratios_1_4_minus21_exact": true,
+      "susy_N1_N2_N4_beta_cancellations_exact": true,
+      "vassilevich_table1_a4_exact": true,
+      "w_boson_c_ff_xi_H_independent": true
+    },
+    "species": {
+      "complex_scalar": {
+        "alpha_over_pi_m2": {
+          "RF2": "1/288",
+          "RicFF": "1/360",
+          "RiemFF_equals_CFF": "1/720",
+          "divF2": "-1/240"
+        },
+        "bds08_180_units_xi0": [
+          "5/2",
+          "2",
+          "1",
+          "-3"
+        ],
+        "beta_Lag_over_alpha_pi_m2": "1/720",
+        "beta_hat_M_eq_2m_over_alpha_pi_M2": "1/180",
+        "f2_prime_hat": "0",
+        "g2_prime_hat_M_eq_2m_over_alpha_pi_M2_MP2": "-4/45",
+        "g2_prime_over_alpha_pi_m2_MP2": "-1/45",
+        "xi_dependence_RF2_in_alpha_over_pi_m2": "-1/48"
+      },
+      "dirac_spinor": {
+        "alpha_over_pi_m2": {
+          "RF2": "-1/144",
+          "RicFF": "13/360",
+          "RiemFF_equals_CFF": "-1/360",
+          "divF2": "-1/30"
+        },
+        "bds08_180_units_xi0": [
+          "-5",
+          "26",
+          "-2",
+          "-24"
+        ],
+        "beta_Lag_over_alpha_pi_m2": "-1/360",
+        "beta_hat_M_eq_2m_over_alpha_pi_M2": "-1/90",
+        "f2_prime_hat": "0",
+        "g2_prime_hat_M_eq_2m_over_alpha_pi_M2_MP2": "-22/45",
+        "g2_prime_over_alpha_pi_m2_MP2": "-11/90",
+        "xi_dependence_RF2_in_alpha_over_pi_m2": "0"
+      },
+      "w_boson": {
+        "alpha_over_pi_m2": {
+          "RF2": "-3/32",
+          "RicFF": "41/120",
+          "RiemFF_equals_CFF": "1/240",
+          "divF2": "37/240"
+        },
+        "bds08_180_units_xi0": [
+          "-135/2",
+          "246",
+          "3",
+          "111"
+        ],
+        "beta_Lag_over_alpha_pi_m2": "1/240",
+        "beta_hat_M_eq_2m_over_alpha_pi_M2": "1/60",
+        "f2_prime_hat": "0",
+        "g2_prime_hat_M_eq_2m_over_alpha_pi_M2_MP2": "-28/5",
+        "g2_prime_over_alpha_pi_m2_MP2": "-7/5",
+        "xi_dependence_RF2_in_alpha_over_pi_m2": "-1/48"
+      }
+    },
+    "universal_spin_rule": {
+      "formula": "beta_Lag(s) = (-1)^(2s) * (2s + 1) * alpha / (720 * pi * m^2)",
+      "spin_0": "1/720",
+      "spin_1_2": "-1/360",
+      "spin_1_W": "1/240"
+    }
+  },
+  "euler_heisenberg": {
+    "matches_hmrv_table3_2107_13009": true,
+    "matches_preucil_horejsi_1707_08106": true,
+    "species": {
+      "complex_scalar": {
+        "alpha1_over_alpha2_m4": "7/1440",
+        "alpha2_over_alpha2_m4": "1/1440",
+        "f2_hat_M_eq_2m": "8/15",
+        "f2_over_alpha2_m4": "1/30",
+        "g2_hat_M_eq_2m": "32/45",
+        "g2_over_alpha2_m4": "2/45"
+      },
+      "dirac_spinor": {
+        "alpha1_over_alpha2_m4": "1/90",
+        "alpha2_over_alpha2_m4": "7/360",
+        "f2_hat_M_eq_2m": "-16/15",
+        "f2_over_alpha2_m4": "-1/15",
+        "g2_hat_M_eq_2m": "176/45",
+        "g2_over_alpha2_m4": "11/45"
+      },
+      "w_boson": {
+        "alpha1_over_alpha2_m4": "29/160",
+        "alpha2_over_alpha2_m4": "27/160",
+        "f2_hat_M_eq_2m": "8/5",
+        "f2_over_alpha2_m4": "1/10",
+        "g2_hat_M_eq_2m": "224/5",
+        "g2_over_alpha2_m4": "14/5"
+      }
+    },
+    "susy_f2_cancellations": {
+      "N1_chiral_zero": true,
+      "N2_massive_W_bps_zero": true,
+      "N4_massive_W_bps_zero": true
+    }
+  },
+  "hmrv_beta_reconciliation": {
+    "angle_checks": [
+      {
+        "abs_h_coeff_vs_hmrv_eq212": "1",
+        "cos_theta": "3/5",
+        "f_beta2_coeff_vs_hmrv_eq212": "1",
+        "g_beta2_coeff_vs_hmrv_eq212": "1",
+        "s_t_u": [
+          "4",
+          "-4/5",
+          "-16/5"
+        ]
+      },
+      {
+        "abs_h_coeff_vs_hmrv_eq212": "1",
+        "cos_theta": "5/13",
+        "f_beta2_coeff_vs_hmrv_eq212": "1",
+        "g_beta2_coeff_vs_hmrv_eq212": "1",
+        "s_t_u": [
+          "4",
+          "-16/13",
+          "-36/13"
+        ]
+      }
+    ],
+    "beta_hmrv_eq212_equals_beta_Lag_eq11": true,
+    "factor_2_resolution": {
+      "hmrv_eq360_361_printed_beta_hat": {
+        "complex_scalar": "1/360",
+        "dirac_spinor": "-1/180"
+      },
+      "hmrv_printed_to_true_ratio_at_M_eq_2m": "1/2",
+      "true_beta_hat_M_eq_2m_over_alpha_pi_M2": {
+        "complex_scalar": "1/180",
+        "dirac_spinor": "-1/90",
+        "w_boson": "1/60"
+      },
+      "true_beta_over_alpha_pi_m2": {
+        "complex_scalar": "1/720",
+        "dirac_spinor": "-1/360",
+        "w_boson": "1/240"
+      },
+      "verdict": "HMRV Eq. (1.1) beta maps with exact coefficient 1 to Eq. (2.12) h, g, and f (1*(s^2+t^2+u^2), 4*stu - (2/3)*s^3, 10*stu). True 1-loop values at M=m are (-1/360, +1/720, +1/240)*alpha/(pi*m^2) and at M=2m are (-1/90, +1/180, +1/60)*alpha/(pi*M^2). HMRV Eqs. (3.60)-(3.61) are exact for g2_hat, f2_hat, g2'_hat, f2'_hat at M=2m, while their printed beta_hat is exactly a factor of 2 smaller than the true M=2m value."
+    }
+  },
+  "schema": "wave25-a4b-m1/v1"
+}

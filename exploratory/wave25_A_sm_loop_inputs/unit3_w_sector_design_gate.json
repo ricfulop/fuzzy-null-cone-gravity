@@ -1,0 +1,79 @@
+{
+  "schema": "wave25-A-unit3-w-sector-design-gate/1",
+  "status": "FROZEN_BEFORE_COMPUTATION",
+  "unit": "Unit 3 of Lane A: the SM W+- sector (one complex spin-1 field, charge e, Yang-Mills gyromagnetic ratio g=2, no quadrupole). It closes the W photon-EH entry that Unit 1 left OPEN and asks whether the W mixed photon-graviton (R F F) coefficient can be sourced.",
+  "parent": {
+    "unit1_commits": ["6ee930f", "90eb958", "f3b687e"],
+    "unit1_spectrum": "sm_light_spectrum_v1.json",
+    "unit1_spectrum_sha256": "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08",
+    "unit1_gate": "design_gate.json (commit edcef8f), not modified by this unit"
+  },
+  "question": "Can the SM W+- be given a sourced photon-EH coefficient pair (c1, c2) in the same normalization as Unit 1, with the spin-1/2 row of the same source reproducing Unit 1 exactly? Can a spin-1 mixed photon-graviton (R F F) coefficient be sourced in the same way?",
+  "sources": [
+    {
+      "id": "PH18",
+      "arxiv": "1707.08106v2",
+      "bibliography": "F. Preucil and J. Horejsi, Effective Euler-Heisenberg Lagrangians in models of QED, J. Phys. G 45 (2018) 085005",
+      "pdf_url": "https://arxiv.org/pdf/1707.08106v2",
+      "pdf_bytes": 312432,
+      "pdf_sha256": "9fa488c4c8b919f8b56839d9848852e3bfc1bb359d8b00c8bd362ce61e25a1d7",
+      "text_extraction": "pdftotext (poppler), plain mode, stored as sources/arxiv_1707_08106/fulltext.txt"
+    },
+    {
+      "id": "AF24",
+      "arxiv": "2408.03439",
+      "local_path": "sources/arxiv_2408_03439/fulltext.txt",
+      "fulltext_sha256": "52c58e35cba5cb90432df5b403b194516c9bbd89c73f8dba8c6e7530a461544a"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "W1",
+      "name": "source locator",
+      "pass": "the stored full text of PH18 contains (a) the phrase 'unitary gauge' in its abstract, (b) the vector row of Table 1 with reduced couplings 29/160 and 27/160, and (c) eq. (30) with g1 = 29 alpha^2/(160 m^4) and g2 = 27 alpha^2/(160 m^4); and its W W gamma vertices are stated to be of the Yang-Mills form",
+      "fail": "any of (a) to (c) is absent"
+    },
+    {
+      "id": "W2",
+      "name": "normalization anchor",
+      "pass": "the spinor row of PH18 Table 1 is 1/90 and 7/360, and these equal Unit 1 EH_C1_PER_NCQ4 = 1/90 and EH_C2_PER_NCQ4 = 7/360 exactly, so PH18 and Unit 1 use the same reduced-coupling convention",
+      "fail": "either spinor value differs from Unit 1"
+    },
+    {
+      "id": "W3",
+      "name": "cross-source agreement",
+      "pass": "the AF24 spin-1 minimal-coupling values at delta = 0 (its eq. 3.34 region) equal the PH18 vector row, 29/160 and 27/160, as read from the stored AF24 text",
+      "fail": "the AF24 text does not state the pair, or the pair differs"
+    },
+    {
+      "id": "W4",
+      "name": "applicability to the SM W",
+      "pass": "PH18 states that the calculation is done in the unitary gauge, which has no Goldstone or ghost fields, with the SM Yang-Mills W W gamma couplings; and the AF24 text defines delta_1, delta_2 as anomalous magnetic dipole and quadrupole parameters, so delta = 0 is the minimal point, which is the SM W (kappa = 1, lambda = 0)",
+      "fail": "either statement cannot be read from the stored texts"
+    },
+    {
+      "id": "W5",
+      "name": "spin-1 mixed photon-graviton source",
+      "pass": "a sourced paper gives a spin-1 (charged vector) mixed photon-graviton (R F F) coefficient with a locator and sha256, normalized against the Unit 1 spin-1/2 DH values",
+      "fail": "OPEN if no such source is found in this unit"
+    },
+    {
+      "id": "W6",
+      "name": "hygiene",
+      "pass": "RFC-8259 strict JSON for every new file (no NaN or Infinity); the banned token is absent from all new files, paths and names; sha256 records for each new file; pytest -p no:cacheprovider -W error with 0 skipped; mutation tests that change 29/160, 27/160, the spinor anchor, the unitary-gauge phrase and the PDF hash",
+      "fail": "any violation"
+    }
+  ],
+  "verdict_rules": {
+    "PASS_W_EH": "W1, W2, W3, W4 and W6 pass",
+    "W_RFF": "OPEN when W5 finds no source; PASS only if a spin-1 mixed source with a locator and sha256 is found",
+    "UNIT_VERDICT": "HOLD while W_RFF is OPEN, even when PASS_W_EH holds. The SM light spectrum still needs the W mixed coefficient, so this unit does not complete Erratum 60 requirement (i).",
+    "FAIL": "any of W1 to W4 or W6 fails"
+  },
+  "not_claimable": [
+    "any spin-1 mixed photon-graviton (R F F) coefficient for the W, unless W5 finds a source",
+    "an independent recomputation of 29/160 or 27/160 in this unit (none is performed here)",
+    "any R_xi-gauge computation with Goldstone and ghost fields (not needed for the on-shell photon EH in the unitary-gauge source)",
+    "any Im part, spectral density, positivity bound, matched Wilson box, LINK1-PASS or Lean certificate"
+  ]
+}

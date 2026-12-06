@@ -1,0 +1,55 @@
+{
+  "schema": "wave25-A-unit2-design-gate/1",
+  "status": "FROZEN_BEFORE_COMPUTATION",
+  "unit": "Unit 2 of Lane A: one-loop fermion-pair imaginary parts for the graviton-photon channel, plus the spin-1 mixed RFF source search",
+  "parent": "Unit 1 (commit 90eb958), sm_light_spectrum_v1.json",
+  "question": "For each charged Dirac species f, what is the s-channel discontinuity of the forward h-gamma -> h-gamma amplitude from the intermediate state f fbar at order kappa^2 e^2, in a form that can feed a dispersive positivity functional?",
+  "orders": {
+    "h_gamma_to_ffbar_tree": "O(kappa e): fermion exchange in the s and u channels with photon and graviton vertices, plus the graviton-photon-fermion-fermion contact vertex if the Lagrangian contains it",
+    "squared": "O(kappa^2 e^2), the same order as the one-loop RFF Wilson coefficients of Unit 1"
+  },
+  "optical_relation": "Im M(h gamma -> h gamma)(s, t=0) = s sigma_tot(h gamma -> f fbar) for helicity-definite massless initial states; the normalization is fixed by the photon control U2-T1 below, not assumed",
+  "tasks": [
+    {
+      "id": "U2-T1",
+      "name": "photon control",
+      "pass": "the same optical-theorem construction with the graviton replaced by a photon gives Im M(gamma gamma -> gamma gamma)(s, 0) = s sigma_BW(s) per species, with sigma_BW from spectrum_defs.bw_sigma_hat, to relative error 1e-8 at three values of s/m^2 (4.5, 10, 1e4)",
+      "fail": "any mismatch beyond 1e-8 relative, or a normalization that differs from s sigma by a constant factor"
+    },
+    {
+      "id": "U2-T2",
+      "name": "gauge structure of the graviton amplitude",
+      "pass": "the summed squared amplitude for hgamma -> f fbar vanishes when the graviton polarization is replaced by a pure-gauge form k_mu xi_nu + k_nu xi_mu (gravitational Ward identity), and the photon leg satisfies its Ward identity; both checked symbolically with traces",
+      "fail": "either identity fails"
+    },
+    {
+      "id": "U2-T3",
+      "name": "threshold and high-energy behaviour",
+      "pass": "the per-species discontinuity vanishes linearly in beta = sqrt(1 - 4 m^2/s) at threshold and matches the massless limit at large s/m^2 with the known logarithmic structure; both limits checked numerically to 1e-6",
+      "fail": "either limit is off"
+    },
+    {
+      "id": "U2-T4",
+      "name": "spin-1 mixed RFF source search",
+      "pass": "a spin-1 (charged vector) mixed photon-graviton coefficient is found in a sourced paper with a locator and sha256, and its normalization is checked against the spin-1/2 Unit 1 DH values",
+      "fail": "not applicable; OPEN if no source is found in this unit"
+    },
+    {
+      "id": "U2-T5",
+      "name": "hygiene",
+      "pass": "as Unit 1: RFC-8259 strict JSON, banned token absent, sha256 records, pytest -p no:cacheprovider -W error with 0 skipped, mutation tests for every headline number",
+      "fail": "any violation"
+    }
+  ],
+  "verdict_rules": {
+    "PASS": "U2-T1, U2-T2, U2-T3 and U2-T5 pass",
+    "HOLD": "U2-T4 OPEN (no spin-1 mixed source) while U2-T1 to U2-T3 pass; this is the current expected verdict for the W sector",
+    "FAIL": "any of U2-T1, U2-T2, U2-T3 or U2-T5 fails"
+  },
+  "not_claimable": [
+    "any Im part beyond the fermion pair (no W pair, no photon or graviton pair)",
+    "any positivity bound or matched Wilson box",
+    "any LINK1-PASS",
+    "any Lean certificate (none claimed in this unit)"
+  ]
+}
