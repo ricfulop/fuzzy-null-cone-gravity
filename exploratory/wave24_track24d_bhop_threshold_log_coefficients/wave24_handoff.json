@@ -1,0 +1,212 @@
+{
+  "track": "24D",
+  "vacuum": "BHOP",
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "recommendation": "HOLD",
+  "verdicts": {
+    "grades": {
+      "freeze": "OPEN",
+      "operators": "OPEN",
+      "lifetimes": "OPEN",
+      "gauge": "OPEN",
+      "higgs": "OPEN"
+    },
+    "gauge": "UNDECIDED",
+    "M02": "M02-CONDITIONAL",
+    "tier_A_grade": "FAIL",
+    "tier_A": "FAIL"
+  },
+  "gauge": {
+    "legacy_fixed_MS_LP_min": 3.1709955784295776,
+    "joint_sample": {
+      "MS_GeV": 10000000000.0,
+      "g_str": 0.5,
+      "alpha_s": 0.11889999999999999,
+      "mt_GeV": 172.28,
+      "LP_min": 2.9018628299127394,
+      "points": 81
+    },
+    "central_offsets": [
+      {
+        "MS_GeV": 10000000000.0,
+        "delta": [
+          -7.288691899536179,
+          2.0112904718324884
+        ]
+      },
+      {
+        "MS_GeV": 100000000000.0,
+        "delta": [
+          -7.916121212459348,
+          1.9644621933010527
+        ]
+      },
+      {
+        "MS_GeV": 1000000000000.0,
+        "delta": [
+          -8.54207756330733,
+          1.9163917815401703
+        ]
+      }
+    ],
+    "legacy_22B_Farkas_lower": "107431/18000",
+    "uniform_grid_LP_matches": 0,
+    "uniform_reference_supply_gs1": 2.072400048680936,
+    "adjoint_relative_volume_log_factor": "1/6",
+    "adjoint_KK_coefficients": {
+      "E1": {
+        "XY": "2/3",
+        "XpYp": "2/3",
+        "U3": "2/3",
+        "WR": "2/3"
+      },
+      "E2": {
+        "XY": "2/3",
+        "XpYp": "2/3",
+        "U3": "2/3",
+        "WR": "2/3"
+      },
+      "P1": {
+        "XY": "1/3",
+        "XpYp": "1/3",
+        "U3": "1/3",
+        "WR": "1/3"
+      },
+      "E1+E2": {
+        "XY": "1",
+        "XpYp": "1",
+        "U3": "1",
+        "WR": "1"
+      },
+      "E1+P1": {
+        "XY": "2/3",
+        "XpYp": "2/3",
+        "U3": "2/3",
+        "WR": "2/3"
+      },
+      "E2+P1": {
+        "XY": "2/3",
+        "XpYp": "2/3",
+        "U3": "2/3",
+        "WR": "2/3"
+      },
+      "E1+E2+P1": {
+        "XY": "1",
+        "XpYp": "1",
+        "U3": "1",
+        "WR": "1"
+      }
+    },
+    "adjoint_KK_common_column": [
+      "-6",
+      "3"
+    ],
+    "adjoint_only_target_projection_deficit_lower": "7621/250",
+    "envelope_projected_uniform_margin": "29/50",
+    "absolute_thresholds_available": false
+  },
+  "equivariance": {
+    "broken_dynkin_indices": [
+      "8",
+      "6",
+      "5"
+    ],
+    "broken_roots": 32,
+    "characters": {
+      "XY": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "XpYp": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "U3": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "WR": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    "cover_nonidentity_fixed_pairs": 0
+  },
+  "D5": {
+    "harmonic_triplets": [
+      0,
+      0
+    ],
+    "left_independent": 24,
+    "right_independent": 27,
+    "massive_exchange_status": "CHARGE-ALLOWED; OVERLAPS OPEN",
+    "benchmarks": [
+      {
+        "MS_GeV": 10000000000.0,
+        "X24C_reference": 0.07,
+        "e_pi": 0.06979193510830418,
+        "nu_K": 0.21931209194018647
+      },
+      {
+        "MS_GeV": 100000000000.0,
+        "X24C_reference": 0.76,
+        "e_pi": 0.7609185886075774,
+        "nu_K": 2.391087841377906
+      },
+      {
+        "MS_GeV": 1000000000000.0,
+        "X24C_reference": 8.2,
+        "e_pi": 8.229579009579728,
+        "nu_K": 25.860383231632568
+      }
+    ]
+  },
+  "context_24A": {
+    "state": "under audit",
+    "minimum_reported_gravitino_GeV": 1730000000000000.0,
+    "control_gs_max": 0.3,
+    "control_min_curve": 1,
+    "matching_witness_in_control": null
+  },
+  "next": {
+    "computation": "Charge-weighted relative Dolbeault determinants for the four visible bundle sectors at one marked controlled Schoen point",
+    "pilot_local_CPU_core_hours": [
+      8,
+      16
+    ],
+    "full_threshold_cost": "Unpriced until spectral and string remainder controls exist"
+  },
+  "remote_spend_USD": 0,
+  "files": [
+    "report.md",
+    "design_gate.json",
+    "equivariant_data.json",
+    "thresholds.json",
+    "results.json",
+    "Certificates.lean"
+  ]
+}
