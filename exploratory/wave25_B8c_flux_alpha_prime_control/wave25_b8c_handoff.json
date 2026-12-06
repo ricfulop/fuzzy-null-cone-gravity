@@ -1,0 +1,144 @@
+{
+  "alpha_prime_gv_control_certified": false,
+  "artifact_sha256s": {
+    "amendment_01.json": "3ce740fc961ca077177851b2a74f0f1d34bbd71c75a93520ff8ea04aeda2b8e2",
+    "crosscheck_zero_import.py": "f0c36dc74e077a75f3c6b04920d112db837447962d29d8d0022cfd4815585a2d",
+    "design_gate.json": "cc58fff91ffe64162a15092bab8bae0f374d8fd7147d1bf2e76b4cbf9415c536",
+    "figures/b8c_flux_alpha_prime_landscape.pdf": "2a168a3a5d72629dafe4f283181505a3612e39842510ec45b5c5d33e83ce9bef",
+    "figures/b8c_flux_alpha_prime_landscape.png": "2ed1c6fa9eb32b517e314e8f88f301b9e8d5301b341a49c838f72eae4fb9148e",
+    "lean/B8cCert.lean": "38b42443bd0b7971c02bf270f55b8929af6dc37d910b85e20874378962ee5df9",
+    "lean/lean_verify.py": "9d6bca0adc2c9fb1fcecf346bc68250a1550813193e76525576d4956359472d1",
+    "make_figures.py": "45f95e431e29ebc2cee7b1c1d8a1a1f0e067c9617df7375c9b896e281a2db290",
+    "results/c1_flux_binding.json": "623014b3c4981cd2b80d4106e4f5567d3deb8cf2be10b7edd8141c5185485455",
+    "results/c2_homogeneous_exact_duals.json": "d43fdc4ae7f1530ce2e8008fee7a3c88e2b90c1ca31585e4a61d65aead3f2606",
+    "results/c2_m_lattice_obstructions.json": "cec88b1b8a1b21819be4702c9668e5e4482c6a4cd5a4b29a6dadfdc9a3c4d6a7",
+    "results/c3_bbhl_alpha_prime_control.json": "c60e402902717053c7496f460a06ad5a6435c72c1bbe4f40d8b8d95c0443d9f0",
+    "results/c4_high_l_intake.json": "c9b0fbee60fe3b7917f2a33974cf3fc7766ef2108bfcb10e0d6a9dca3c230de1",
+    "task_c1_flux_binding.py": "0a5a196553573f185d90b7b09da324c1d1f115dc8e2dda51212fb95894f23146",
+    "task_c2_m_lattice_obstructions.py": "befcc9d7beefc5f936603635713372d6430988ce17727e50e5effd8f9ff10c68",
+    "task_c3_bbhl_alpha_prime_control.py": "83e9d3ebfceda768f5e160437484d9b8f40412a76b7764a1b9aee27357556bbc",
+    "task_c4_high_l_intake.py": "33cfa07a2a5f20fd0cfc9df8e21f50eab504da546d9e989457d454836f2c0908",
+    "verdict.py": "90e3ef4aa0fbdda0204a967b88df8f3f5b83f07b6fd9b22190bd8ddc1814fa9c",
+    "verdict_guarded.py": "e2ce95992bcdde24795758d0876395f5e8deb168eb189f2c64defe99ad95263c"
+  },
+  "base_commit": "37e2de51",
+  "compute_budget": {
+    "execution_mode": "local_zero_slot_exact_fraction_mpmath_and_lean",
+    "policy_note": "Honors Director #1323/#2784/#3087 tracked-launch hold pending #1235 and keeps host CPU light during peer G0b runs.",
+    "remote_spend_usd": 0,
+    "tracked_runs_allowed": 0
+  },
+  "figure_checks": {
+    "pdf_fonts_base": [
+      "Arial-BoldMT",
+      "ArialMT"
+    ],
+    "png_dpi": [
+      300,
+      300
+    ]
+  },
+  "lane": "B8c_KS74_Flux_AlphaPrime_Control",
+  "lean_verification": {
+    "axiom_free_count": 16,
+    "checks": {
+      "axioms_cover_all_theorems": true,
+      "axioms_subset": true,
+      "compiles": true,
+      "no_banned_token": true,
+      "no_classical_choice": true,
+      "no_error_text": true,
+      "no_imports": true,
+      "no_native_decide": true,
+      "no_sorry": true,
+      "no_warning_text": true,
+      "theorem_count": 26
+    },
+    "lean_version": "4.36.0",
+    "mutants_rejected": 8,
+    "mutants_total": 8,
+    "theorem_count": 26
+  },
+  "link3_full_pass_claimed": false,
+  "link4_day0_pass_claimed": false,
+  "model_family": "openrouter/google/gemini-4-hydrogen",
+  "owner": "swift-photon",
+  "physics_gates": {
+    "b6b_to_b7_primal_fan_binding_verified": true,
+    "bbhl_negative_xi_lvs_obstructed": true,
+    "high_l_intake_evaluated": true,
+    "kklt_stabilized_chamber_passed_controls": false,
+    "ks74_04_contracted_bulk_t82_locked_positive": true,
+    "ks74_04_m_lattice_101_3_obstruction_certified": true,
+    "lean_pure_init_and_zero_import_verified": true,
+    "upstream_pins_and_quarantine_verified": true,
+    "worldsheet_gv_and_alpha_prime_control_evaluated": true
+  },
+  "quarantine_forbidden_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "required_ancestor": "70cee3f",
+  "schema": "wave25_B8c_handoff_v1",
+  "summary_metrics": {
+    "c1_bound_primal_fans": 8,
+    "c1_bound_witnesses": 13,
+    "c1_five_shell_smax12": 11,
+    "c1_s2_only_smax12": 2,
+    "c2_b1b_obstructed_marks_count": 9,
+    "c2_contracted_bulk_duals_count": 16,
+    "c2_homogeneous_cy_exact": "78",
+    "c2_homogeneous_kv_exact": "472/69",
+    "c2_ks74_04_e3_spread_exact": "35/3",
+    "c2_ks74_04_kklt_spread_exact": "101/3",
+    "c2_ks74_04_stretched_tS_upper_bound": "-1/3",
+    "c3_b1c_ks106_exports_count": 12,
+    "c3_b6b_exports_count": 5,
+    "c3_xi_bbhl_ks74_04_40d": "-0.3392215715255219907347990402888100608046",
+    "c4_ks106_all_even_count": 2,
+    "c4_ks106_finalists_count": 12,
+    "c4_ks106_spread_exact": "23/6"
+  },
+  "task_status": {
+    "C1_b6b_flux_basis_and_case_i_fan_binding": "COMPLETED",
+    "C2_exact_m_lattice_and_kahler_cone_obstruction_certificates": "COMPLETED",
+    "C3_negative_bbhl_xi_and_gv_worldsheet_alpha_prime_control": "COMPLETED",
+    "C4_optional_high_L_intake_and_r69_comparison": "COMPLETED",
+    "C5_zero_import_crosscheck_and_pure_init_lean": "COMPLETED",
+    "C6_figures_reproduce_check_and_tamper_suite": "COMPLETED"
+  },
+  "upstream_pin_shas": {
+    "AMD01_B8a_design_gate_json": "011a483758cbb25b7fdba89b1c62c9e8738675fb26718b650e4ce4c37303f01d",
+    "AMD01_B8a_verdict_py": "604bcc8a49e1f4ac16ef6e140e0a1ab6cc45b9430fd9c18d97d6be689b167a46",
+    "AMD01_flux_transport_json": "42166c41c3c4fc78303eae5ea95cf6e83a8d4549701607881b7401b51e68af1c",
+    "B1b_case1_p2_marks_json": "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb",
+    "B1b_to_B2_handoff": "bbb78f428d014a9a4d165ef5c48e52717ee0a07c2ded032a8f68343068faf1c8",
+    "B1c_design_gate_json": "8768e86f329170d5d09b305739de60ac33e7bb8a991858c667dfc1f919eeb1f7",
+    "B1c_handoff": "5bd80caeb8c19a82441b7f018002a5d5bda264523845d544b3c2485f80176a36",
+    "B1c_results": "42d51a597122bffcd9f4e98df1a272b3668a267601427c50b2bc5cb40d3a4661",
+    "B2_case1_crosswalk_json": "a479941ad7f5efcc267900f8fc81d557e5a684c8bd566faa7c979349c7fa67ba",
+    "B6b_design_gate_json": "ce68d6470b0b6a6c2afbb28156d454c48cb329744674308aeda0d03767832ae8",
+    "B6b_results_json": "9bff0b5affbcb4b0fcd2897957d186177d1e73613032385870fa8cc045df4673",
+    "B7_handoff_json": "77427ba78c21a3e22d22156955d964affe325ce8b248eb54c611042c38a09c84",
+    "B7_results_json": "8a4c3932b9fe823d7b91d9a9bd9d6ef1c2809c19163739b3893a5602416a984b",
+    "B8b_amendment_02_json": "69250cf3e09b38392b127ab5e89cb3f887036509e04fb0f3c373f3f390426ff4",
+    "B8b_design_gate_json": "061b64977bff10e265fcad34f051f28ab8c4574e7d178187d7d4c784cec1fad4"
+  },
+  "verdict_ks106_4_17_conditional": {
+    "alpha_prime_gv_control_certified": false,
+    "chamber_scope_status": "CONDITIONAL",
+    "link3_full_pass_claimed": false,
+    "link4_day0_pass_claimed": false,
+    "reason": "Fluxes and M-lattice/BBHL controls bound cleanly; candidate chamber stabilization (e.g. R69 or high-L KS_106_4_17) remains conditional on B8a/B8b.",
+    "verdict": "FLUX_BOUND_AND_CONTROLS_CONDITIONAL"
+  },
+  "verdict_ks74_04": {
+    "alpha_prime_gv_control_certified": false,
+    "chamber_scope_status": "OBSTRUCTED",
+    "link3_full_pass_claimed": false,
+    "link4_day0_pass_claimed": false,
+    "reason": "B6b flux bindings and exact M-lattice/BBHL/contracted-cone obstructions certified; no aligned alpha'-controlled KKLT/LVS chamber exists on KS_74_4_04.",
+    "verdict": "FLUX_BOUND_AND_ALPHA_PRIME_OBSTRUCTED"
+  }
+}
