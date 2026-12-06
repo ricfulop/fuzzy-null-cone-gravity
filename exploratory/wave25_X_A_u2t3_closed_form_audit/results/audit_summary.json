@@ -1,0 +1,212 @@
+{
+  "audit_gate_sha256": "61f73dc2b6f73a9ee597c574e4b1996a7b312180e559396c41f2001245369cb3",
+  "audit_id": "X25-A-U2T3",
+  "auditor": "argon",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "core_link": "Link 1",
+  "counts": {
+    "critical": 0,
+    "major": 0,
+    "minor": 2,
+    "open": 2,
+    "verified_pass": 8
+  },
+  "findings": [
+    {
+      "id": "U2T3-F01",
+      "location": "u2t3_claim_check.py:130",
+      "severity": "MINOR",
+      "summary": "Import-time 53-bit truncation on default arguments: def linear_vs_helicity(beta=mp.mpf('0.8'), c=mp.mpf('0.3')) evaluates at module import when mp.mp.dps=15 (53-bit binary64), before build_results() sets mp.mp.dps=60. Thus linear_vs_helicity evaluates at the 53-bit shifted point (rel shift 2.97e-16 vs exact 0.8/0.3, while matching 53-bit float(0.8)/float(0.3) to 5.33e-31). Basis equality still holds to 3.62e-61; zero verdict impact. Fix: default to strings '0.8'/'0.3' and convert inside after dps=60.",
+      "verified": true
+    },
+    {
+      "id": "U2T3-F02",
+      "location": "u2t3_claim_check.py:152; test_u2t3_claim_check.py:39",
+      "severity": "MINOR",
+      "summary": "Missing duplicate-key rejection in JSON loaders: neither u2t3_claim_check.py:152 (which also omits parse_constant) nor test_u2t3_claim_check.py:39 passes object_pairs_hook to reject duplicate JSON keys.",
+      "verified": true
+    }
+  ],
+  "lean": {
+    "admit_count": 0,
+    "axioms_used": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lean_version": "4.36.0",
+    "mutations_detail": [
+      {
+        "killed": true,
+        "name": "mut01_wrong_centrifugal_barrier",
+        "returncode": 1
+      },
+      {
+        "killed": true,
+        "name": "mut02_wrong_uv_opp_limit",
+        "returncode": 1
+      },
+      {
+        "killed": true,
+        "name": "mut03_wrong_n2_sum_rule",
+        "returncode": 1
+      },
+      {
+        "killed": true,
+        "name": "mut04_wrong_trace_weyl_breaking",
+        "returncode": 1
+      },
+      {
+        "killed": true,
+        "name": "mut05_wrong_0p8_exact_equality",
+        "returncode": 1
+      },
+      {
+        "killed": true,
+        "name": "mut06_wrong_verdict_precedence",
+        "returncode": 1
+      }
+    ],
+    "mutations_killed": 6,
+    "mutations_tested": 6,
+    "native_decide_count": 0,
+    "pure_init": true,
+    "returncode": 0,
+    "sorry_count": 0,
+    "status": "PASS",
+    "stderr": "",
+    "theorem_count": 18,
+    "theorems": [
+      "thm01_centrifugal_barrier_exponents",
+      "thm02_threshold_leading_coefficients",
+      "thm03_threshold_taylor_same_exact",
+      "thm04_threshold_taylor_opp_exact",
+      "thm05_uv_limits_exact",
+      "thm06_helicity_difference_exact_identity",
+      "thm07_avg_closed_form_exact_identity",
+      "thm08_dispersive_moment_n2_sum_rule",
+      "thm09_dispersive_moments_n1_n3_n4_exact",
+      "thm10_cd_cancellation_mutation_identities",
+      "thm11_opp_decoupling_all_cd_mutations_invariant",
+      "thm12_gauge_scope_and_trace_breaking",
+      "thm13_spin2_collinear_suppression",
+      "thm14_frozen_pass_text_forces_fail",
+      "thm15_u2t3_f01_binary64_0p8_witness",
+      "thm16_linear_vs_helicity_parseval_identity",
+      "thm17_spectral_numerator_positivity",
+      "thm18_audit_verdict_soundness"
+    ],
+    "warnings": 0
+  },
+  "provenance": {
+    "all_8_pins_match": true,
+    "baseline_ancestor_ok": true,
+    "f02_missing_dup_key_guard_verified": true,
+    "pin_checks": {
+      "test_u2t3_cd_identity.py": true,
+      "test_u2t3_claim_check.py": true,
+      "test_u2t3_phi_invariance.py": true,
+      "u2t3_claim_check.py": true,
+      "u2t3_claim_check_results.json": true,
+      "u2t3_claim_check_results.sha256.json": true,
+      "unit2_design_gate.json": true,
+      "unit2_hgamma_port.py": true
+    },
+    "pinned_sha256_count": 8,
+    "quarantine_all_excluded": true,
+    "quarantine_checks": {
+      "417c8be": true,
+      "a0a5f68": true,
+      "c3c4dca": true
+    },
+    "results_sha256_manifest_ok": true,
+    "security_scan_hits": [],
+    "unit2_design_gate_immutable_vs_f3b687e": true
+  },
+  "scope": {
+    "link1_pass_claimed": false,
+    "remote_spend_usd": 0,
+    "tracked_runs_launched": 0,
+    "zero_target_imports_for_verdicts": true
+  },
+  "symbolic_qft_and_closed_forms": {
+    "cd_identity_proof": {
+      "photon_ward_AB_alone_exact_zero": true,
+      "pure_gauge_tt_shift_breaks_C_plus_D_zero": true,
+      "pure_gauge_tt_shift_leaves_full_amplitude_invariant": true,
+      "trace_mode_C_exact_zero_4d_weyl": true,
+      "trace_mode_C_plus_D_nonzero": true,
+      "trace_mode_D_nonzero": true,
+      "tt_opp_C_exact_zero": true,
+      "tt_opp_D_exact_zero": true,
+      "tt_same_C_nonzero": true,
+      "tt_same_C_plus_D_exact_zero": true,
+      "tt_same_D_nonzero": true
+    },
+    "closed_forms_verified": {
+      "S_avg_formula": "b*(b^2 - 3)*(3*b^2 - 5)/12 + (1 - b^2)*(b^4 + 2*b^2 - 5)/8 * ln((1+b)/(1-b))",
+      "S_opp_formula": "b*(3*b^4 - 28*b^2 + 33)/12 + (1 - b^2)*(b^4 + 2*b^2 - 11)/8 * ln((1+b)/(1-b))",
+      "S_opp_minus_S_same_formula": "b*(9 - 7*b^2)/3 - 3*(1 - b^2)/2 * ln((1+b)/(1-b))",
+      "S_same_formula": "(1 - b^4)/8 * ((1 + b^2)*ln((1+b)/(1-b)) - 2*b)",
+      "diff_opp_exact_symbolic_match": true,
+      "diff_same_exact_symbolic_match": true,
+      "max_quadrature_rel_err_60d": 2.124516390186438e-56
+    },
+    "dispersive_moments_exact": {
+      "avg": {
+        "n1": "LOG_DIVERGENT",
+        "n2": "52/1575",
+        "n2_over_4pow": "13/6300",
+        "n3": "22/1575",
+        "n3_over_4pow": "11/50400",
+        "n4": "2656/363825",
+        "n4_over_4pow": "83/2910600"
+      },
+      "opp": {
+        "n1": "LOG_DIVERGENT",
+        "n2": "52/1575",
+        "n2_over_4pow": "13/6300",
+        "n3": "8/675",
+        "n3_over_4pow": "1/5400",
+        "n4": "1984/363825",
+        "n4_over_4pow": "31/1455300"
+      },
+      "same": {
+        "n1": "4/45",
+        "n1_over_4pow": "1/45",
+        "n2": "52/1575",
+        "n2_over_4pow": "13/6300",
+        "n3": "76/4725",
+        "n3_over_4pow": "19/75600",
+        "n4": "3328/363825",
+        "n4_over_4pow": "13/363825"
+      }
+    },
+    "linear_vs_helicity_f01_probe": {
+      "exact_08_03_sum4": "5.15875259465091155879548626024",
+      "f01_import_time_53bit_truncation_verified": true,
+      "f64_08_03_sum4": "5.15875259465091308920270542767",
+      "rel_err_vs_exact_08_03": 2.9666226303511863e-16,
+      "rel_err_vs_f64_08_03": 5.3323841595994175e-31,
+      "target_serialized_sum4": "5.15875259465091308920270542767"
+    },
+    "n2_crossing_sum_rule_equality": true,
+    "target_67_entries_verification": {
+      "exponents_3_max_rel_err": 1.5003812760191526e-30,
+      "frozen_outcome_if_run_confirmed_FAIL": true,
+      "mutations_24_max_rel_err": {
+        "double_C": 8.54021076754082e-31,
+        "drop_D": 8.54021076754082e-31,
+        "flip_A": 7.31934479254252e-31,
+        "flip_B": 7.31934479254252e-31,
+        "flip_C": 2.7747999471403763e-30,
+        "flip_D": 8.54021076754082e-31
+      },
+      "overall_67_max_rel_err": 3.899732142040922e-30,
+      "threshold_18_max_rel_err": 2.4764847989554858e-30,
+      "uv_15_max_rel_err": 1.9470735877500387e-30,
+      "uv_slopes_3_max_rel_err": 3.899732142040922e-30
+    }
+  },
+  "verdict": "CONFIRMED-WITH-MINOR-NOTES"
+}

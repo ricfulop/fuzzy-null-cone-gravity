@@ -1,0 +1,206 @@
+{
+  "audit_gate_sha256": "cff3370f4171e17297f8326d105630882f7f9a9e14508087c621118d9e21b9fc",
+  "audit_id": "X25-E-COSMO-V28",
+  "auditor": "argon",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "core_link": "Link 4",
+  "counts": {
+    "critical": 0,
+    "major": 0,
+    "minor": 2,
+    "open": 2,
+    "verified_pass": 8
+  },
+  "findings": [
+    {
+      "id": "ECOSMO-F01",
+      "location": "reproduce.py:30; test_e_cosmo.py:31",
+      "severity": "MINOR",
+      "summary": "Shipped v1 load_strict() in reproduce.py and test_e_cosmo.py omits object_pairs_hook duplicate-key rejection and binary64 overflow rejection (parse_float): live probe confirms load_strict silently accepts {\"x\": 1, \"x\": 2, \"big\": 1e400} (evaluating x=2, big=inf), whereas design_gate_v2_8.json T7 requires object_pairs_hook. Zero impact on the verified v2.8 mathematical specification; ensure reproduce_v2.py uses parse_constant + object_pairs_hook + parse_float=Decimal (D55).",
+      "verified": true
+    },
+    {
+      "id": "ECOSMO-F02",
+      "location": "design_gate_v2_8.json (lane, sources.desi_dr2.cross_checks, boundary_references)",
+      "severity": "MINOR",
+      "summary": "Three non-blocking spec/metadata polishes for the upcoming v2.9 freeze: (a) top-level lane string still reads 'gate v2.3 (amends v2.2)'; (b) sources.desi_dr2.cross_checks[3] and [6] are exact duplicates; (c) boundary_references (6 entries) omits the two straddled upper box edges S_max(NO, 0.022) [I05: 1129/2000000, 1531/500000] and S_max(IO, 0.0225) [I11: 12213/4000000, 59681/20000000] (disclosed in D54), and 68 JSON number tokens remain unquoted floats (requiring parse_float=Decimal per D55).",
+      "verified": true
+    }
+  ],
+  "lean": {
+    "admit_count": 0,
+    "axioms_used": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lean_version": "4.36.0",
+    "mutations_detail": [
+      {
+        "killed": true,
+        "name": "mut01_wrong_fc_vs_no_floor",
+        "returncode": 1
+      },
+      {
+        "killed": true,
+        "name": "mut02_wrong_no_box3_24digit_bracket",
+        "returncode": 1
+      },
+      {
+        "killed": true,
+        "name": "mut03_wrong_i43_straddle_sign",
+        "returncode": 1
+      },
+      {
+        "killed": true,
+        "name": "mut04_wrong_i05_i11_straddle_sign",
+        "returncode": 1
+      },
+      {
+        "killed": true,
+        "name": "mut05_wrong_t32_pair_count",
+        "returncode": 1
+      },
+      {
+        "killed": true,
+        "name": "mut06_wrong_verdict_precedence",
+        "returncode": 1
+      }
+    ],
+    "mutations_killed": 6,
+    "mutations_tested": 6,
+    "native_decide_count": 0,
+    "pure_init": true,
+    "returncode": 0,
+    "sorry_count": 0,
+    "status": "PASS",
+    "stderr": "",
+    "theorem_count": 20,
+    "theorems": [
+      "thm01_nufit6_ic24_splitting_ordering",
+      "thm02_rule_e_universal_soundness_nonneg",
+      "thm03_io_strictly_above_no_at_zero",
+      "thm04_oscillation_sum_exceeds_3x",
+      "thm05_desidr2_threshold_ordering",
+      "thm06_fc_bound_below_no_box3_floor",
+      "thm07_irrationality_descent_lemmas",
+      "thm08_all_four_sum_only_floors_irrational",
+      "thm09_all_four_fixed_x_box_edges_irrational",
+      "thm10_f60_no_box3_strict_lower_truncation",
+      "thm11_f60_no_central_strict_lower_truncation",
+      "thm12_f60_io_box3_strict_lower_truncation",
+      "thm13_f60_io_central_strict_lower_truncation",
+      "thm14_i19_i43_radicands_and_straddle_exact",
+      "thm15_i05_i11_upper_edge_radicands_and_straddle",
+      "thm16_i42_joint_rule1_3x_guard_exact",
+      "thm17_fixture_and_t31_combinatorics",
+      "thm18_t32_218_pair_count_and_binary64_drop",
+      "thm19_no_box_root_sliver_0p0225_to_0p023",
+      "thm20_audit_verdict_soundness"
+    ],
+    "warnings": 0
+  },
+  "provenance": {
+    "all_9_pins_match": true,
+    "baseline_ancestor_ok": true,
+    "f01_live_dup_and_overflow_accepted": true,
+    "f01_missing_hooks_static": true,
+    "isolated_pytest_22_ok": true,
+    "isolated_pytest_passed": 22,
+    "pin_checks": {
+      "decisions.tsv": true,
+      "design_gate.json": true,
+      "design_gate_v2_7.json": true,
+      "design_gate_v2_8.json": true,
+      "handoff.json": true,
+      "report.md": true,
+      "reproduce.py": true,
+      "results/e_cosmo_numass_results.json": true,
+      "test_e_cosmo.py": true
+    },
+    "pinned_sha256_count": 9,
+    "quarantine_all_excluded": true,
+    "quarantine_checks": {
+      "417c8be": true,
+      "a0a5f68": true,
+      "c3c4dca": true
+    },
+    "security_scan_hits": [],
+    "strict_json_all_pinned_ok": true
+  },
+  "scope": {
+    "link4_vacuum_exclusion_claimed": false,
+    "remote_spend_usd": 0,
+    "tracked_runs_launched": 0,
+    "zero_target_imports_for_verdicts": true
+  },
+  "v28_exact_audit": {
+    "boundaries_and_t32": {
+      "all_6_boundary_references_match": true,
+      "i05_i11_upper_edges_verified": {
+        "I05": {
+          "S_max_radicands": [
+            "1129/2000000",
+            "1531/500000"
+          ],
+          "lightest_eV": "0.022",
+          "ordering": "NO",
+          "straddles_S_max": true
+        },
+        "I11": {
+          "S_max_radicands": [
+            "12213/4000000",
+            "59681/20000000"
+          ],
+          "lightest_eV": "0.0225",
+          "ordering": "IO",
+          "straddles_S_max": true
+        }
+      },
+      "json_float_token_count": 68,
+      "t32_io_sumonly_sums": 28,
+      "t32_no_0p0225_sums_exact": 42,
+      "t32_no_sumonly_sums": 39,
+      "t32_total_pairs_binary64": 216,
+      "t32_total_pairs_exact": 218
+    },
+    "derived_expected_100d": {
+      "box_edges_checked": 26,
+      "box_edges_max_abs_err": 4.8430801467936275e-42,
+      "box_roots_abs_err": {
+        "IO_lightest_where_box_min_sum_is_0p133_eV": 1.0359554194853506e-41,
+        "NO_lightest_where_box_min_sum_is_0p101_eV": 4.738192584444569e-41
+      },
+      "f60_and_24d_brackets_all_exact": true,
+      "f60_and_24d_brackets_detail": {
+        "IO_floor_box3": true,
+        "IO_floor_central": true,
+        "NO_floor_box3": true,
+        "NO_floor_central": true
+      },
+      "values_decimal_max_abs_err": 3.674883274815417e-61
+    },
+    "f02_v28_metadata_and_ref_nits": {
+      "all_three_verified": true,
+      "duplicate_desi_crosscheck_entry": true,
+      "omits_i05_i11_boundary_references": true,
+      "stale_lane_header_v23": true
+    },
+    "fixtures_116_exact_fraction_replay": {
+      "all_116_exact_match": true,
+      "box_fixtures_count": 30,
+      "interval_fixtures_count": 43,
+      "mismatches": [],
+      "mismatches_count": 0,
+      "rows_count": 29,
+      "rows_flag_checks": 203,
+      "subregion_probes_count": 14,
+      "total_fixtures": 116
+    },
+    "primary_sources_verified": {
+      "desi_dr2_2503_14744v3_13_values_match": true,
+      "nufit6_2410_05380v2_table1_match": true
+    }
+  },
+  "verdict": "CONFIRMED-WITH-MINOR-NOTES"
+}

@@ -1,0 +1,256 @@
+{
+  "adversarial_classifier_probes": {
+    "circle_above_52um_cap": {
+      "case": {
+        "model": "flat_circle_first_shell",
+        "range_um": [
+          60,
+          80
+        ]
+      },
+      "verdict": "NO_EXCLUSION_FROM_THIS_RULE"
+    },
+    "circle_straddling_52um": {
+      "case": {
+        "model": "flat_circle_first_shell",
+        "range_um": [
+          35,
+          60
+        ]
+      },
+      "verdict": "NO_EXCLUSION_FROM_THIS_RULE"
+    },
+    "repulsive_negative_alpha": {
+      "case": {
+        "alpha": [
+          -1,
+          -1
+        ],
+        "model": "single_yukawa",
+        "range_um": [
+          40,
+          45
+        ]
+      },
+      "error_message": "alpha must contain two ordered, positive, finite numbers",
+      "raises_value_error": true
+    },
+    "yukawa_above_100um_cap": {
+      "case": {
+        "alpha": [
+          1,
+          1
+        ],
+        "model": "single_yukawa",
+        "range_um": [
+          110,
+          150
+        ]
+      },
+      "verdict": "NO_EXCLUSION_FROM_THIS_RULE"
+    },
+    "yukawa_exact_lower_38p6um": {
+      "case": {
+        "alpha": [
+          1,
+          1
+        ],
+        "model": "single_yukawa",
+        "range_um": [
+          38.6,
+          50
+        ]
+      },
+      "verdict": "NO_EXCLUSION_FROM_THIS_RULE"
+    },
+    "yukawa_exact_upper_100um": {
+      "case": {
+        "alpha": [
+          1,
+          1
+        ],
+        "model": "single_yukawa",
+        "range_um": [
+          40,
+          100
+        ]
+      },
+      "verdict": "PUBLISHED_SINGLE_YUKAWA_EXCLUSION"
+    },
+    "yukawa_strong_alpha_1e6": {
+      "case": {
+        "alpha": [
+          1000000.0,
+          1000000.0
+        ],
+        "model": "single_yukawa",
+        "range_um": [
+          40,
+          45
+        ]
+      },
+      "verdict": "PUBLISHED_SINGLE_YUKAWA_EXCLUSION"
+    }
+  },
+  "audit_id": "wave25_X_E_short_range_gravity_audit",
+  "auditor": "argon (Gemini 4 Neon XHigh)",
+  "findings": [
+    {
+      "id": "A01",
+      "severity": "VERIFIED_PASS",
+      "summary": "Primary PDF check of Lee et al. (2002.11761) and Kapner et al. (hep-ph/0611184) confirms 52 um floor, 66 ranges 5 um-9 mm, 38.6 um (|alpha|=1), 30 um (single toroidal R), 44 um, and alpha=8/3."
+    },
+    {
+      "id": "A02",
+      "severity": "VERIFIED_PASS",
+      "summary": "Git provenance clean: anchored at 70cee3f, quarantine exit=1 for c3c4dca/a0a5f68/417c8be, freeze gate byte-identical (1045e127...), 6/6 mirror files byte-identical, 16/16 pytest replay pass."
+    },
+    {
+      "id": "A03",
+      "severity": "VERIFIED_PASS",
+      "summary": "50-digit independent closed-form, 1000-term explicit KK summation, and Newton-Raphson root-finder reproduce every reported scalar to <=1e-12 (max diff 0.0)."
+    },
+    {
+      "id": "A04",
+      "severity": "VERIFIED_PASS",
+      "summary": "Independent quadrature confirms sharp matter-overlap bound w/R <= arccos(sqrt(3/8)) = 0.911738290968 rad (attained by symmetric endpoint localization), uniform full-circle alpha_1=0, and antipodal alpha_1=-8/3."
+    },
+    {
+      "id": "A05",
+      "severity": "MINOR",
+      "summary": "E-Schema semantic hazard: single_yukawa with lambda > 100 um and flat_circle_first_shell with R >= 52 um return NO_EXCLUSION_FROM_THIS_RULE instead of OUT_OF_WINDOW/TEMPLATE_CHECK_REQUIRED; downstream E-Schema MUST map NO_EXCLUSION_FROM_THIS_RULE to UNDECIDED, never ALLOWED."
+    },
+    {
+      "id": "A06",
+      "severity": "MINOR",
+      "summary": "Repulsive Yukawa inputs (alpha <= 0) raise ValueError rather than a structured verdict; E-Schema callers must guard negative-alpha vector-exchange candidates."
+    },
+    {
+      "id": "A07",
+      "severity": "MINOR",
+      "summary": "Original package shipped 0 figures and 0 Lean certificates; this audit supplies a 300-dpi Arial-only PNG+PDF figure and a 9-theorem pure-Init Lean 4.36.0 formalization with 4 live failing mutations."
+    }
+  ],
+  "independent_50digit_checks": {
+    "all_scalars_match_12dp": true,
+    "mass_circle_mev": 6.577566013333,
+    "mass_yukawa_mev": 5.112097937824,
+    "max_closed_vs_1000term_sum_abs_err": 6e-50,
+    "max_radius_um_10pct_force_tail": 17.699149083861,
+    "max_scalar_diff_vs_target": 0.0,
+    "tail_checks": [
+      {
+        "closed_vs_1000term_sum_abs_err": 3e-50,
+        "potential_tail_independent": 0.214615879664,
+        "radial_force_tail_independent": 0.379922519718,
+        "radius_um": 30,
+        "target_match_abs_err": 0.0
+      },
+      {
+        "closed_vs_1000term_sum_abs_err": 6e-50,
+        "potential_tail_independent": 0.35131497884,
+        "radial_force_tail_independent": 0.623791072066,
+        "radius_um": 38.6,
+        "target_match_abs_err": 0.0
+      },
+      {
+        "closed_vs_1000term_sum_abs_err": 6e-50,
+        "potential_tail_independent": 0.581976706869,
+        "radial_force_tail_independent": 1.042313503973,
+        "radius_um": 52,
+        "target_match_abs_err": 0.0
+      }
+    ]
+  },
+  "overlap_quadrature_checks": {
+    "antipodal_alpha1": -2.666666666667,
+    "endpoint_alpha1_at_w_star": 1.0,
+    "full_circle_uniform_alpha1": 5.5407588761427756e-33,
+    "uniform_arc_alpha1_at_w_star_exact": 2.004972223926,
+    "uniform_arc_alpha1_at_w_star_quad": 2.004972225315,
+    "uniform_arc_quad_abs_err": 1.3888890038060708e-09,
+    "w_star_rad": 0.911738290968
+  },
+  "primary_source_verification": {
+    "kapner_2007_hep_ph_0611184": {
+      "single_extra_dim_alpha": [
+        8,
+        3
+      ],
+      "single_extra_dim_radius_95cl_um": 44,
+      "unit_yukawa_95cl_um": 56,
+      "verified_against_pdf": true
+    },
+    "lee_2020_arxiv_2002_11761": {
+      "scanned_lambda_count": 66,
+      "scanned_lambda_um_to_mm": [
+        5,
+        9.0
+      ],
+      "separations_um_to_mm": [
+        52,
+        3.0
+      ],
+      "toroidal_radius_95cl_um": 30,
+      "unit_yukawa_95cl_um": 38.6,
+      "verified_against_pdf": true
+    }
+  },
+  "provenance": {
+    "all_mirror_files_byte_identical": true,
+    "baseline_is_ancestor": true,
+    "files": {
+      "decisions.tsv": {
+        "byte_identical": true,
+        "bytes": 867,
+        "sha256": "a38ff564ce6c9a6b5b2302949d3ada3276feac8b1c7857e45f8bb573a4077c56"
+      },
+      "design_gate.json": {
+        "byte_identical": true,
+        "bytes": 1984,
+        "sha256": "1045e127023f3096c732d9b4552e9c7a341b3630ceb72c92e558643b02f935f0"
+      },
+      "handoff.json": {
+        "byte_identical": true,
+        "bytes": 1905,
+        "sha256": "7a925283a06e65a1a106f491ad53843a1df10812c790e8d0996862cdf4624ebf"
+      },
+      "report.md": {
+        "byte_identical": true,
+        "bytes": 9530,
+        "sha256": "913b5cb7cb11bcff359481532c0d389123c9a10c19d9885e07074b7fb68c0dba"
+      },
+      "reproduce.py": {
+        "byte_identical": true,
+        "bytes": 6274,
+        "sha256": "acefa0c07a77f26743507c38b1dee7b76678a6592e3a22def88c29e52aee464b"
+      },
+      "test_short_range.py": {
+        "byte_identical": true,
+        "bytes": 6020,
+        "sha256": "a0deb5502a227db09fd922d9d13aa420906513473f470062a8fc284dd7a755c2"
+      }
+    },
+    "freeze_gate_sha256": "1045e127023f3096c732d9b4552e9c7a341b3630ceb72c92e558643b02f935f0",
+    "freeze_gate_unchanged": true,
+    "mirror_file_count": 6,
+    "quarantine_clean": true,
+    "quarantine_exits": {
+      "417c8be": 1,
+      "a0a5f68": 1,
+      "c3c4dca": 1
+    },
+    "target_branch": "wave25/E-short-range-gravity",
+    "target_commit": "b59ee387529d497340492b28d065ca00bc817776",
+    "target_freeze": "15fb51d7c4d2f99f16ff51f37e6e1e620184038b"
+  },
+  "severity_tally": {
+    "CRITICAL": 0,
+    "MAJOR": 0,
+    "MINOR": 3,
+    "OPEN": 2,
+    "VERIFIED_PASS": 6
+  },
+  "target_builder": "calcite (GPT-6.2-sol)",
+  "verdict": "CONFIRMED-WITH-MINOR-NOTES"
+}

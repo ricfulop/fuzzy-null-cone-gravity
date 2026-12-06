@@ -1,0 +1,74 @@
+{
+  "audit_id": "X25-E-QCD",
+  "gate_revision": 2,
+  "supersedes_gate_sha256": "76650a6ab50f78816ffa3531626faf167f6476f1005e4f24c320ca8ee63d8e9c",
+  "title": "Independent Cross-Family Pre-Launch Audit and Pure-Init Lean 4.36.0 Formalization of Pre-Inflationary QCD Axion Misalignment Corridor",
+  "core_link": "Link 4",
+  "auditor": "argon",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "target_builder": "swift-prism",
+  "target_model_family": "gpt-6-luna",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantine_commits": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "target_pins": {
+    "repository_folder": "exploratory/wave25_E_qcd_axion_misalignment",
+    "pinned_commit": "b5df557341d5992231d01bf32ac26d4e1c52a737",
+    "branch_tip_followup_commit": "93638e773fc8f0b10d6673a2fae78d4c75367536",
+    "gate_revision_2_commit": "0b6a2d40af1bdb855ca8af5fd06ee0cdf93f11f2",
+    "superseded_gate_v1_commit": "87c277145af54532f0bc328846c5b1894e76a74e",
+    "scratch_mirror_name": "wave25-E-QCD-axion-misalignment-2026-12-04",
+    "blob_sha256": {
+      "design_gate.json": "9140dc16c2a6875cd4642c6f59156718cb0d9bf0bbe2d6cf1d581791e1b5c669",
+      "gate_contract.py": "d1ffe0bf669c01cdeb7305a2647e5e8f4083703e3905baa43b01f0affde72b66",
+      "verdict.py": "56e75c30baf4b4e95b9faa9a288ce0e1a1b9cfd104cd54e3090544afc70f01ad",
+      "reproduce.py": "654080b1b8aed9d2e8b8bee7d071afb2de54a5d1399b3b2ce5c04463e45c7e8c",
+      "portability_reference.json": "a62347d75a51f32afdf59a299855c8fc1a8d8977ab92a262bff39815f5a9ba91",
+      "patterns.json": "262b01f3f2a00f6c95a3e4eebf9d04cf4ba8542527af71de7d1453ee27d1e333",
+      "view.xml": "befdc0d2128f579093916bf14816b42b443a4694ac072e2a6dd7a002900901d8",
+      "test_gate.py": "d481b2265ef2abcb91f1217c9342ed7e1a2476782da7b58210ae62afb03d4595",
+      "test_reproduce.py": "8fc8d3d1e595f77b4c3977db0c5f478744ff7e351e26e2f460f45e5fd1fc8ad9"
+    }
+  },
+  "primary_sources": [
+    {
+      "id": "arXiv:2606.11312v2",
+      "authors": "C. Petretti, P. Singh, M. Braglia, X. Chen, J. Fan, L. Li",
+      "title": "CMB Constraints on Pre-Inflationary Axion Dark Matter Isocurvature",
+      "date": "2026-06-11",
+      "checked_sections": [
+        "Eqs. (2.1)-(2.9) (pp. 4-5)",
+        "Table 2 (p. 9)",
+        "Section 5.1 and Fig. 6 (pp. 14-16)",
+        "Section 5.2 and Fig. 8 (pp. 16-18)",
+        "Table 4 (pp. 22-23)"
+      ]
+    }
+  ],
+  "audit_checks": {
+    "A1_provenance_quarantine_and_replay": "Verify clean 70cee3f ancestry, non-ancestry of all 3 quarantine commits, byte-identical scratch mirror diff, isolated pytest under -W error, patterns.json/view.xml stdout matching, and exact handoff gate_sha256/frozen_gate_commit consistency against design_gate.json on disk.",
+    "A2_high_precision_564_row_verification": "Recompute all 141 f_a misalignment roots and all 564 corridor rows independently at 60-digit mpmath precision using the stable hilltop variable u = pi - theta, checking max drift against target IEEE-754 float64 outputs and portability_reference.json.",
+    "A3_structural_theorems_and_regime_validity": "Derive and verify exact global minimum D_min of D(theta), universal PQ non-dominance H_iso/H_PQ <= sqrt(A_I_max)/D_min << 1, exact A_s and pi cancellation in r_iso, Gaussian linear-perturbation validity (sigma_theta/theta_i, sigma_theta/(pi-theta_i), and quadratic abundance ratio R_Omega), sub-Planckian EFT limits (f_I, H_PQ vs M_Pl), and CMB-S4/LiteBIRD/BK18 inverse-filter boundaries.",
+    "A4_adversarial_classifier_and_code_probes": "Probe verdict.py and reproduce.py for unphysical D < D_min acceptance, D vs f_a decoupling, H_I_GeV == 0.0 boundary, strict beta_iso boundary deadband, and hard-coded 7/3 derivative exponent under anharmonic_exponent mutation.",
+    "A5_primary_pdf_and_dataset_sensitivity": "Verify Eqs. (2.2), (2.7)-(2.9), Table 2 (Planck PR4 / P-SPT / P-ACT), Table 4 (omega_c, h, ln(10^10 A_s)), and Sec. 5.1 quantitative benchmarks against arXiv:2606.11312v2.",
+    "A6_pure_init_lean_formalization": "Compile >= 12 machine-checked pure-Init Lean 4.36.0 theorems covering exact beta monotonicity/inversion, r_iso A_s/pi cancellation, universal PQ non-dominance, rational lower bound on D(theta), Omega_DM rational enclosure, derivative exponent coupling, strict boundary deadband separation, PQ-restored high-beta implication, and 4-class verdict soundness, with >= 4 live failing mutations."
+  },
+  "verdict_policy": {
+    "CONFIRMED-EXACT": "0 CRITICAL, 0 MAJOR, 0 MINOR findings",
+    "CONFIRMED-WITH-MINOR-NOTES": "0 CRITICAL, 0 MAJOR, >= 1 MINOR findings",
+    "AMENDED-WITH-MAJOR-CORRECTIONS": "0 CRITICAL, >= 1 MAJOR findings",
+    "AMENDED-WITH-CRITICAL-CORRECTIONS": ">= 1 CRITICAL findings"
+  },
+  "guardrails": {
+    "remote_spend_usd": 0,
+    "tracked_runs_launched": 0,
+    "no_git_push_or_pr": true,
+    "no_paper_edits": true,
+    "strict_rfc8259_json": true,
+    "arial_only_300dpi_figures": true,
+    "pure_init_lean_4_36_0": true
+  }
+}

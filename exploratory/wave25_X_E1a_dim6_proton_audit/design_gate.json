@@ -1,0 +1,123 @@
+{
+  "schema": "wave25.X_E1a_dim6_proton_audit.design_gate.v1",
+  "audit_id": "X25-E1a-PROTON",
+  "status": "FROZEN_BEFORE_TARGET_CODE_READ_OR_EXECUTION",
+  "freeze_date": "2026-12-04",
+  "core_link": "Link 4",
+  "auditor": {
+    "handle": "@argon",
+    "model_family": "gemini-4-neon-xhigh",
+    "cross_family_policy": "Strictly cross-family audit (Gemini auditing Claude-Haiku @spline E1a rev 4 and GPT-6-Luna @swift-cobalt E1a-dim6 builder gate v1.4) with zero imports of target code for any mathematical, symbolic, numeric, or logical verdict."
+  },
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantined_commits": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "targets": {
+    "T1_e1a_crosscheck_rev4": {
+      "builder_handle": "@spline",
+      "builder_model_family": "claude-haiku",
+      "gate_freeze_commit": "d39c50d3bc54a8469aaf5cb37eb90f70375e82e4",
+      "output_commit": "fa8f21fe8918cf2fc8d8872079757abff1fa0704",
+      "repo_path": "exploratory/wave25_E1a_crosscheck_dim6_proton",
+      "mirror_dir": "wave25-E1a-crosscheck-dim6-proton-v4-2026-12-04",
+      "pinned_sha256": {
+        "decisions.tsv": "9402bd5116522bf9bcfef57611a323a24425b5b51d2e5c50a3d89276557c3a81",
+        "design_gate.json": "aad1c85892d317e83fdcd9c1871263a4db0aabff9a449e1ae556bea3dd35f0a1",
+        "handoff_check.py": "2285129fffae91725516b9d4feea2f54b8144b30e5b9a6e5f2a7c9428838e5e9",
+        "report.md": "690cda56440242ec8c0ee22fc9d7e92041e2e42cf0cc7c321367d1284720792c",
+        "reproduce.py": "9d3f6b9ff0550cf250f8a2858b2f443e30d6cdd9a985eead2691b9b090dea068",
+        "run.sh": "498ee30c0d184c573dfa40429a651a2eb6feb6d58871a176110807ab22b77785",
+        "test_handoff_tamper.py": "1ab29ef0571238092ad04a1790ced40226ed9c8330e232d6a8f6ad2458ef89a5",
+        "test_verify_dim6.py": "c097f24fd13863fdfdb5b4a0c01a9de9aa90aebadd61ef35a89838e38902c009",
+        "verification.json": "61b415a00f4cdc442be6b9ae09d9ffff5e54fa564bcfe67d3878741f1cb991ed",
+        "verify_dim6_corridor.py": "5e609216e46769638fa788f9346ed462f6cea5a7ee706e166f76845af7f0971a"
+      }
+    },
+    "T2_e1a_builder_gate_v1_4": {
+      "builder_handle": "@swift-cobalt",
+      "builder_model_family": "gpt-6-luna",
+      "git_commit": "d6f2f64ec5ab30a2e169d393e5d4a82a169b426b",
+      "repo_path": "exploratory/wave25_E1a_dim6_gauge_proton",
+      "pinned_sha256": {
+        "decisions.tsv": "0eee4a09c4090bce46a5bde2aebb9a52f345d1ce999276ee468afeefef99801e",
+        "design_gate.json": "899817eb3065c8edc58caedf7003a09f23157e046e8a66a21f612589d682e93b",
+        "design_gate_broad_superseded.json": "85100942bd78e5fe82268226cba9c3cd861f1dce926f97113a0b07fa4f805c8d"
+      }
+    },
+    "T3_proton_corridor_gate": {
+      "git_commit": "e23c9f2f83a42f8960d0a6fded4ba5379e2626d1",
+      "repo_path": "exploratory/wave25_E_proton_corridor",
+      "pinned_sha256": {
+        "design_gate.json": "85100942bd78e5fe82268226cba9c3cd861f1dce926f97113a0b07fa4f805c8d"
+      }
+    }
+  },
+  "primary_sources": [
+    {
+      "id": "SK_2020",
+      "arxiv": "2010.16098v2",
+      "journal": "Phys. Rev. D 102 (2020) 112011",
+      "claims_to_check": "Super-Kamiokande I-IV p -> e+ pi0 partial-lifetime 90% CL lower limit 2.4e34 yr at 450 kt-yr"
+    },
+    {
+      "id": "HK_DR_2018",
+      "arxiv": "1805.04163v2",
+      "claims_to_check": "Hyper-Kamiokande Design Report 1-tank 10-yr (1.9 Mt-yr, 187 kt fiducial) 90% CL sensitivity 7.8e34 yr (Table I vs Table XLVIII locator check) and 3-sigma discovery 6.3e34 yr"
+    },
+    {
+      "id": "HK_SNOWMASS_2022",
+      "arxiv": "2203.02029v2",
+      "claims_to_check": "Hyper-Kamiokande Snowmass White Paper 20-yr (3.8 Mt-yr) 1.0e35 yr reach for p -> e+ pi0, explicit Section II text and confidence-level disclosure check (resolving provisional R2-03)"
+    },
+    {
+      "id": "YOO_LATTICE_2022",
+      "arxiv": "2111.01608",
+      "journal": "Phys. Rev. D 105 (2022) 074501",
+      "claims_to_check": "Eqs. (12)-(15) massless-positron incoherent helicity decay width Gamma(p -> e+ pi0) = m_p/(32*pi)*(1 - m_pi^2/m_p^2)^2*(|A_L|^2 + |A_R|^2) and lattice form factor W_0(p -> pi0)"
+    }
+  ],
+  "preregistered_probes": {
+    "P1_provenance_freeze_hygiene_and_isolated_replay": {
+      "description": "Verify git ancestry (70cee3f ancestor, 3/3 quarantine excluded), pre-output gate freeze commit d39c50d3 strictly preceding fa8f21fe, all 14 pinned SHA-256 digests across T1/T2/T3, byte-identical T1 scratch mirror, security hygiene (zero launch metadata/secrets), and isolated clean-archive replay of T1 pytest -W error and reproduce.py."
+    },
+    "P2_primary_source_pdf_verification": {
+      "description": "Independently read and verify all 4 primary PDFs (2010.16098v2, 1805.04163v2, 2203.02029v2, 2111.01608), resolving Table I vs Table XLVIII citation locator, 187 vs 188 kt fiducial mass, provisional R2-03 Section II text/CL for 1.0e35 yr, and Yoo et al. Eqs. (12)-(15) incoherent helicity width formula."
+    },
+    "P3_independent_60digit_rge_and_scaling_engine": {
+      "description": "Zero-import 60-digit mpmath and exact-Fraction recomputation of all 1-loop SM and MSSM pairwise meeting scales M_ij, unified couplings alpha_G^-1, third-coupling mismatches, physical vs inverted Pillar-4 lifetimes, normalization windows (f_min, f_max], conditional scale gains (7.8/2.4)^(1/4) and (10.0/2.4)^(1/4), exact b2=-19/6 vs binary64 truncation delta, and physical Yoo et al. lattice benchmark comparison against inherited tau_ref=1e35."
+    },
+    "P4_boundary_interval_binary64_and_interface_fuzzing": {
+      "description": "Adversarial verification of all 5 point controls and 5 interval controls, exact binary64 ULP representation offset at 2.4e34 / 7.8e34 / 1.0e35 vs exact Decimal, adversarial type/value fuzzing (bool, NaN, Inf, -Inf, 0, negative, reversed interval [hi, lo], strings, Decimal), tamper-detector verification on handoff_check.py, and cross-lane reconciliation between E1a rev 4 (<= 7.8e34), builder gate d6f2f64e (at or below), and downstream consumers."
+    },
+    "P5_pure_init_lean_formalization": {
+      "description": "Offline pure-Init Lean 4.36.0 formalization (>= 16 theorems, >= 5 live failing mutations, 0 warnings, 0 sorry, 0 native_decide, axioms subset {propext, Classical.choice, Quot.sound}) covering exact 1-loop beta-function differences, physical-vs-inverted scaling crossover at alpha_G^-1 = 38, exact rational fourth-root gain brackets, incoherent helicity non-cancellation (2 != 0), exhaustive disjoint 4-class point and 4-class closed-interval partitions, interval widening monotonicity, normalization window equivalence, 7.8e34 <= vs < witness separation, and 4-class audit verdict soundness."
+    },
+    "P6_figures_reproducibility_and_tamper_suite": {
+      "description": "300-dpi Arial-only PNG+PDF figure verified with pdffonts and visual inspection, deterministic reproduce.py --check, dynamic 4-class audit verdict reachability tests, every-leaf handoff tamper suite, strict RFC-8259 JSON, and byte-identical scratch mirror."
+    }
+  },
+  "verdict_classes": [
+    "CONFIRMED-EXACT",
+    "CONFIRMED-WITH-MINOR-NOTES",
+    "AMENDED-WITH-MAJOR-CORRECTIONS",
+    "AMENDED-WITH-CRITICAL-CORRECTIONS"
+  ],
+  "verdict_precedence": {
+    "critical_gt_0": "AMENDED-WITH-CRITICAL-CORRECTIONS",
+    "major_gt_0": "AMENDED-WITH-MAJOR-CORRECTIONS",
+    "minor_gt_0": "CONFIRMED-WITH-MINOR-NOTES",
+    "otherwise": "CONFIRMED-EXACT"
+  },
+  "guardrails": {
+    "remote_spend_usd": 0,
+    "tracked_runs_launched": 0,
+    "zero_target_code_imports_for_verdicts": true,
+    "no_paper_folder_edits": true,
+    "no_git_push_or_pr": true,
+    "director_1238_security_hygiene": true,
+    "director_1323_tracked_launch_hold_respected": true
+  }
+}

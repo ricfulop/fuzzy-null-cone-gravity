@@ -1,0 +1,7 @@
+id	decision	rationale
+D01	Freeze design_gate.json at 79fd8a6 before running audit scripts	Enforces pre-registration and clean provenance on research/wave25-X-cross-family-audit-argon off 70cee3f
+D02	Combine non-Claude replay of swift-pyrite d0257be and Lean-G0 with cross-family audit of cipher f87b5c8 G1 R_tail	Directly fulfills board #381 non-Claude verification request and audits the downstream R_tail threshold claim in one non-overlapping Link 1 package
+D03	Use 3 independent 60-digit C_inf evaluators (1F2 Eq. 3.21, Bessel-Struve, piecewise GL) plus mpmath.iv interval certification	Eliminates any single-algorithm blind spot and replaces float64 grid sampling with rigorous global enclosures via DLMF 10.17.13 and exact ODE remainder d/db(b E5) = 45 J1/b^5
+D04	Construct concrete finite-spin physical-spectrum (m > M) negative witnesses at c1 = 28.0033	Proves c1 = 28.0033 fails positivity not only at l -> inf but at actual finite integer spins (even l = 50000 Ig1, odd l = 50001 Ig2)
+D05	Certify ladder rung 2 (c1 = 28.01) globally on [0, inf)	Gives cipher an actionable, rigorously certified replacement for uncertifiable rung 1 (28.0033) without violating frozen ladder D03
+D06	Prove 12 algebraic, ODE-remainder, asymptotic, and threshold-monotonicity theorems in pure-Init Lean 4.36.0 with 4 live failing mutations	Supplies machine-checked exact certificates with permitted axioms only and zero warnings or sorry
