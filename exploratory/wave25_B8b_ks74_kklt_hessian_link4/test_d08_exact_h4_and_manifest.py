@@ -21,6 +21,7 @@ import hashlib
 import json
 import subprocess
 import sys
+import tempfile
 from fractions import Fraction
 from pathlib import Path
 
@@ -35,9 +36,12 @@ if str(HERE) not in sys.path:
 
 from b8b_exact_h4 import (
     PHYSICAL_VACUUM_CLASSIFICATION,
+    PINNED_AMD06_TRUST_ROOT_SHA256,
     PINNED_PHYSICAL_EVIDENCE_SHA256,
     REQUIRED_NON_AXION_CORRIDORS,
     SYNTHETIC_CONTROL_CLASSIFICATION,
+    _reduce_b8b_acyclic_manifest_core,
+    _verify_physical_base_gates_against_evidence,
     certify_approx_plane_spectator_floor_exact,
     certify_centered_binomial_bucket_quadrature_exact,
     certify_charge_lattice_bucket_second_order_exact,
@@ -55,6 +59,7 @@ from b8b_exact_h4 import (
     certify_spectator_floor_lmi_exact,
     evaluate_bhsr_exact_rational,
     exact_sum_sqrt_le,
+    load_trusted_production_root,
     mat_exact_inertia,
     mat_is_exact_spd,
     reduce_b8b_from_acyclic_manifest,
@@ -879,6 +884,7 @@ def test_swift_helix_9100_production_trust_boundary_hardening() -> None:
             "schema": "b8b_acyclic_manifest_v1",
             "control_classification": PHYSICAL_VACUUM_CLASSIFICATION,
             "candidate_id": cand_id,
+            "polytope_id": "KS_74_4_04",
             "h11": 74,
             "expected_bulk_modes": 73,
             "primal_fan_sha256": fan_sha,
@@ -1043,3 +1049,163 @@ def test_swift_helix_9100_production_trust_boundary_hardening() -> None:
             cb_f,
             physical_evidence_blobs=forged_blobs,
         )
+
+    # 10a. Close @swift-boron #11469 item 4 + @helix #11480 + @cipher #11504 on PUBLIC API:
+    # Honest pinned physical evidence paired with a coherently forged 73-mode surviving ledger +
+    # 5 surviving corridors + valid physical-classified scope_certificate_blobs & corridor_owner_blobs
+    # + recomputed manifest SHA MUST be rejected (zero caller-attested Link-4 fields can leak!).
+    forged_scope_blobs: dict[str, bytes] = {}
+    forged_73_modes: list[dict[str, object]] = []
+    for mid in range(73):
+        cert_b = _dump_canonical(
+            {
+                "control_classification": PHYSICAL_VACUUM_CLASSIFICATION,
+                "candidate_id": cand_id,
+                "mode_id": mid,
+                "provenance_commit_ref": "9de0193a",
+                **_valid_scope_ev(),
+            }
+        )
+        csha = hashlib.sha256(cert_b).hexdigest()
+        forged_scope_blobs[csha] = cert_b
+        forged_73_modes.append(
+            {
+                "mode_id": mid,
+                "m_a_eV": "1e-6",
+                "f_pert_GeV": "1e12",
+                "scope_verified": True,
+                "scope_evidence": {
+                    **_valid_scope_ev(),
+                    "certificate_sha256": csha,
+                    "provenance_commit_ref": "9de0193a",
+                },
+            }
+        )
+    forged_owner_blobs: dict[str, bytes] = {}
+    forged_5_corridors: dict[str, dict[str, object]] = {}
+    for cid in sorted(REQUIRED_NON_AXION_CORRIDORS):
+        ob = _dump_canonical({"lane": "E_corridor_owner", "corridor_id": cid, "status": "SURVIVES_DAY0"})
+        osha = hashlib.sha256(ob).hexdigest()
+        forged_owner_blobs[cid] = ob
+        forged_5_corridors[cid] = {
+            "control_classification": PHYSICAL_VACUUM_CLASSIFICATION,
+            "corridor_id": cid,
+            "candidate_id": cand_id,
+            "verified": True,
+            "status": "SURVIVES_DAY0",
+            "owner_lane": "E_corridor_owner",
+            "owner_commit_ref": "9de0193a",
+            "owner_evidence_sha256": osha,
+        }
+    mb_l4, msha_l4, sb_l4, cb_l4 = _make_phys_bundle(modes=forged_73_modes, corridors=forged_5_corridors)
+    with pytest.raises(ValueError, match="unpinned/forged solution SHA-256"):
+        reduce_b8b_from_acyclic_manifest(
+            _done_tasks(),
+            honest_base_gates,
+            mb_l4,
+            msha_l4,
+            sb_l4,
+            cb_l4,
+            physical_evidence_blobs=phys_blobs,
+            scope_certificate_blobs=forged_scope_blobs,
+            corridor_owner_blobs=forged_owner_blobs,
+        )
+
+    # 10b. Close @helix #11480 exact future-evidence scenario:
+    # Even under a trusted root whose honest pinned physical base gates are ALL True (so verdict.py
+    # enters the Link-4 branch!), a coherently forged 73-survivor ledger + 5 corridors re-hashed into
+    # the manifest MUST be rejected and NEVER grant FULL_C1_C2_LINK4_SURVIVES_DAY0!
+    mb_hon_open, msha_hon_open, sb_hon_open, cb_hon_open = _make_phys_bundle(
+        man_extra={"expected_physical_evidence_sha256": forged_shas}
+    )
+    future_true_base_root = {
+        "candidate_id": cand_id,
+        "primal_fan_sha256": fan_sha,
+        "b8a_chamber_matching_rule": "exact_primal_fan_sha256_only",
+        "physical_evidence_sha256": forged_shas,
+        "expected_manifest_sha256": msha_hon_open,
+        "solution_sha256": hashlib.sha256(sb_hon_open).hexdigest(),
+        "expected_corridor_evidence_sha256": {},
+        "expected_corridor_owner_evidence_sha256": {},
+    }
+    hon_future_res = _reduce_b8b_acyclic_manifest_core(
+        _done_tasks(),
+        _certified_bulk_gates(),
+        mb_hon_open,
+        msha_hon_open,
+        sb_hon_open,
+        cb_hon_open,
+        synthetic_control_mode=False,
+        physical_evidence_blobs=forged_blobs,
+        _trusted_root=future_true_base_root,
+    )
+    assert hon_future_res["verdict"] == "BULK_73MOD_KKLT_CERTIFIED_CONDITIONAL_OPEN"
+    assert hon_future_res["gate_5_credit"] == "OPEN"
+
+    mb_l4_f, msha_l4_f, sb_l4_f, cb_l4_f = _make_phys_bundle(
+        man_extra={"expected_physical_evidence_sha256": forged_shas},
+        modes=forged_73_modes,
+        corridors=forged_5_corridors,
+    )
+    with pytest.raises(ValueError, match="unpinned/forged solution SHA-256"):
+        _reduce_b8b_acyclic_manifest_core(
+            _done_tasks(),
+            _certified_bulk_gates(),
+            mb_l4_f,
+            msha_l4_f,
+            sb_l4_f,
+            cb_l4_f,
+            synthetic_control_mode=False,
+            physical_evidence_blobs=forged_blobs,
+            scope_certificate_blobs=forged_scope_blobs,
+            corridor_owner_blobs=forged_owner_blobs,
+            _trusted_root=future_true_base_root,
+        )
+
+    # Also verify forged corridor map alone (keeping honest pinned empty solution) is rejected!
+    mb_c_f, msha_c_f, sb_c_f, cb_c_f = _make_phys_bundle(
+        man_extra={"expected_physical_evidence_sha256": forged_shas},
+        corridors=forged_5_corridors,
+    )
+    with pytest.raises(ValueError, match="unpinned/forged corridor evidence SHA-256 map"):
+        _reduce_b8b_acyclic_manifest_core(
+            _done_tasks(),
+            _certified_bulk_gates(),
+            mb_c_f,
+            msha_c_f,
+            sb_c_f,
+            cb_c_f,
+            synthetic_control_mode=False,
+            physical_evidence_blobs=forged_blobs,
+            corridor_owner_blobs=forged_owner_blobs,
+            _trusted_root=future_true_base_root,
+        )
+
+    # 11. Close @swift-boron #11469 item 3 & @helix #11501 / @cipher #11509 exact B8a fan-SHA match:
+    # Flip KS_74_4_04_R13_canonical (fan 7fc44eadfb20...) to stretched_aligned_feasible=True AND even
+    # stamp mark_id == R11's candidate_id onto R13 -> R11 (fan 782c824266ef...) MUST stay uncertified!
+    b8a_r13_flip = json.loads(phys_blobs["b8a_chambers_for_b8b"].decode("utf-8"))
+    assert b8a_r13_flip["chambers"]["KS_74_4_04_R13_canonical"]["primal_fan_sha256"] != fan_sha
+    b8a_r13_flip["chambers"]["KS_74_4_04_R13_canonical"]["stretched_aligned_feasible"] = True
+    b8a_r13_flip["chambers"]["KS_74_4_04_R13_canonical"]["mark_id"] = cand_id
+    r13_flip_blobs = dict(phys_blobs)
+    r13_flip_blobs["b8a_chambers_for_b8b"] = _dump_canonical(b8a_r13_flip)
+    r13_flip_shas = {k: hashlib.sha256(v).hexdigest() for k, v in r13_flip_blobs.items()}
+    man_r13_flip = {"expected_physical_evidence_sha256": r13_flip_shas}
+    with pytest.raises(ValueError, match="b8a_stretched_aligned_chamber_available"):
+        _verify_physical_base_gates_against_evidence(
+            candidate_id=cand_id,
+            bound_fan_sha=fan_sha,
+            manifest=man_r13_flip,
+            base_physics_gates=spoof_b8a,
+            physical_evidence_blobs=r13_flip_blobs,
+            pinned_physical_shas=r13_flip_shas,
+        )
+
+    # 12. Tampered amendment_06.json on disk MUST be rejected by code-pinned PINNED_AMD06_TRUST_ROOT_SHA256!
+    assert hashlib.sha256((HERE / "amendment_06.json").read_bytes()).hexdigest() == PINNED_AMD06_TRUST_ROOT_SHA256
+    with tempfile.TemporaryDirectory(prefix="b8b_amd06_tamper_") as td:
+        bad_amd = Path(td) / "amendment_06.json"
+        bad_amd.write_bytes((HERE / "amendment_06.json").read_bytes() + b" ")
+        with pytest.raises(ValueError, match="Trusted production governance amendment SHA-256 mismatch"):
+            load_trusted_production_root(bad_amd)

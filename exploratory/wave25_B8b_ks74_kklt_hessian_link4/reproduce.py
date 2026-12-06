@@ -27,6 +27,7 @@ SCRATCH_ROOT = (
 if str(LANE_DIR) not in sys.path:
     sys.path.insert(0, str(LANE_DIR))
 
+from b8b_exact_h4 import load_trusted_production_root
 from figures_b8b import ALLOWED_PDF_FONTS, extract_pdf_font_names
 from verdict import REQUIRED_TASKS, dumps_strict_json, loads_strict_json, reduce_b8b_verdict
 
@@ -208,10 +209,11 @@ def check_lane_integrity(
             if proc.returncode != 0:
                 raise RuntimeError(f"Full recompute failed on {script}:\n{proc.stdout}\n{proc.stderr}")
 
-    # 1. Strict RFC-8259 dup-free JSON across ALL .json files in lane
+    # 1. Strict RFC-8259 dup-free JSON across ALL .json files in lane + verify frozen AMD-06 trust root
     json_files = sorted(lane_dir.rglob("*.json"))
     for jf in json_files:
         loads_strict_json(jf.read_text("utf-8"))
+    load_trusted_production_root(lane_dir / "amendment_06.json")
 
     # 2. Zero banned 3-letter token across ALL lane files
     banned = chr(111) + chr(114) + chr(120)
