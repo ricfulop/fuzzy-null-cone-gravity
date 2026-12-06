@@ -80,11 +80,12 @@ def _path(model, current, momentum, step, steps, monitor=False):
         return (trial, update, endpoint), delta, None, None
 
 
-def _paired(model, positions, rng, steps):
+def _paired(model, positions, rng, steps, epsilon=EPSILON):
     maxima = {str(d): [] for d in DIVISORS}
     windings = {str(d): [] for d in DIVISORS}
     failures = {str(d): 0 for d in DIVISORS}
     accepted = {str(d): 0 for d in DIVISORS}
+    accepted_jumps = accepted.copy()
     endpoint_angles = {str(d): [] for d in DIVISORS[:-1]}
     endpoint_positions = {str(d): [] for d in DIVISORS[:-1]}
 
@@ -102,14 +103,16 @@ def _paired(model, positions, rng, steps):
                 if current is None:
                     raise FloatingPointError("invalid starting configuration")
                 endpoint, delta, maximum, winding = _path(
-                    model, current, p, EPSILON / d, steps * d, monitor=True,
+                    model, current, p, epsilon / d, steps * d, monitor=True,
                 )
             except FloatingPointError:
                 failures[key] += 1
                 continue
             maxima[key].append(maximum)
             windings[key].append(winding)
-            accepted[key] += int(log_u < -delta)
+            mh_accepted = log_u < -delta
+            accepted[key] += int(mh_accepted)
+            accepted_jumps[key] += int(mh_accepted and maximum > JUMP_ANGLE)
             endpoints[key] = (endpoint[0], endpoint[2])
 
         if "4" in endpoints:
@@ -127,6 +130,12 @@ def _paired(model, positions, rng, steps):
         "trajectories": count,
         "jump_fractions": {k: v / count if count else None for k, v in jumps.items()},
         "jump_counts_including_failures": jumps,
+        "accepted_only_jump_counts": accepted_jumps,
+        "accepted_only_jump_fractions": {
+            k: accepted_jumps[k] / v if v else None for k, v in accepted.items()
+        },
+        "epsilon": epsilon,
+        "duration": epsilon * steps,
         "zero_jump_95pct_upper_bound_if_independent": 1 - 0.05**(1 / count) if count else None,
         "numeric_failures": failures,
         "phase_path_maxima_rad": maxima,
@@ -184,13 +193,23 @@ def refinement(quick=False, *, positions=None):
 
 
 def _qualified(report):
-    if (report.get("quick") is not False or report.get("size") != 5
-            or report.get("epsilon") != EPSILON
-            or report.get("duration") != EPSILON * BASE_STEPS
+    archived = report.get("paired_protocol") == "24P-nominal-h"
+    if (report.get("exploratory") is True or report.get("quick") is not False or report.get("size") != 5
             or report.get("threshold_rad") != JUMP_ANGLE):
+        return False
+    if not archived and (report.get("epsilon") != EPSILON
+                         or report.get("duration") != EPSILON * BASE_STEPS):
         return False
     for key in STARTS:
         row = report.get(key, {})
+        if archived:
+            expected_h = dict(zip(STARTS, (0.04426293307845967, 0.044707782951533555)))
+            if row.get("epsilon") != expected_h[key] or row.get("duration") != 11 * expected_h[key]:
+                return False
+            accepted_fractions = row.get("accepted_only_jump_fractions", {})
+            if any(accepted_fractions.get(d) is None or accepted_fractions[d] > JUMP_LIMIT
+                   for d in ("2", "4")):
+                return False
         count = row.get("trajectories")
         if type(count) is not int or count < PAIR_COUNT:
             return False
@@ -213,6 +232,35 @@ def _checkpoint(raw):
                 key = key.removesuffix(suffix)
             arrays[key] = item
     return arrays
+
+
+def _boundary_positions(archive_dir):
+    positions, provenance = {}, {}
+    for family in STARTS:
+        distinct = []
+        for chunk in (1, 2):
+            name = f"{family}_{chunk}.npz"
+            raw = (Path(archive_dir) / name).read_bytes()
+            saved = _checkpoint(raw)
+            meta = json.loads(saved["metadata"].item())
+            if (meta["start"] != family or meta["chunk"] != chunk
+                    or meta["status"] != "complete"):
+                raise ValueError(f"{name} is not a complete 24P production checkpoint")
+            indices = {}
+            for key in ("initial_position", "final_position"):
+                x = saved[key]
+                if x.shape != (10, 24) or not np.all(np.isfinite(x)):
+                    raise ValueError(f"{name} has an invalid {key}")
+                for i, seen in enumerate(distinct):
+                    if np.array_equal(x, seen):
+                        break
+                else:
+                    i = len(distinct)
+                    distinct.append(x)
+                indices[key] = i
+            provenance[name] = {"sha256": sha256(raw).hexdigest(), "position_indices": indices}
+        positions[family] = np.asarray(distinct)
+    return positions, provenance
 
 
 def replay_24p_positions(archive_dir, *, stride=16):
@@ -268,6 +316,48 @@ def replay_24p_positions(archive_dir, *, stride=16):
                                 "one_based_sweeps": list(range(stride, stop + 1, stride))}
         samples[family] = np.asarray(positions)
     return samples, provenance
+
+
+
+def archived_refinement(archive_dir, *, boundary_only=False):
+    """Match each 24P nominal step size and use eleven baseline leapfrog steps."""
+    clocks = _clock()
+    if boundary_only:
+        positions, provenance = _boundary_positions(archive_dir)
+    else:
+        positions, provenance = replay_24p_positions(archive_dir, stride=8)
+    model = _model(5)
+    rows = {}
+    for i, family in enumerate(STARTS):
+        frozen_steps = set()
+        for chunk in (1, 2):
+            name = f"{family}_{chunk}.npz"
+            saved = _checkpoint((Path(archive_dir) / name).read_bytes())
+            metadata = json.loads(saved["metadata"].item())
+            frozen_steps.add(metadata["h"])
+        if len(frozen_steps) != 1:
+            raise ValueError("24P nominal step changed between production chunks")
+        x = positions[family]
+        distinct = len(np.unique(x.reshape(-1, 240), axis=0))
+        if not boundary_only and distinct != PAIR_COUNT:
+            raise ValueError(f"{family} replay yielded only {distinct} distinct positions")
+        momenta = 4 if boundary_only else 1
+        trials = np.repeat(x, momenta, axis=0)
+        row = _paired(model, trials, np.random.default_rng(260210 + i), 11, frozen_steps.pop())
+        row.update(distinct_positions=distinct, momenta_per_position=momenta)
+        if boundary_only:
+            row.pop("zero_jump_95pct_upper_bound_if_independent")
+        rows[family] = row
+    return {
+        **rows, "size": 5, "quick": False,
+        "threshold_rad": float(JUMP_ANGLE), "paired_protocol": "24P-nominal-h",
+        "exploratory": boundary_only,
+        "sample_origin": (
+            "24P production checkpoint boundaries" if boundary_only
+            else "24P verified archived production replay"
+        ),
+        "replay_sources": provenance, **_elapsed(clocks),
+    }
 
 
 def _refresh_24p_radius(model, current, rng):
@@ -495,7 +585,7 @@ def _compare(n, budget, quick, exploratory):
     }
 
 
-def run(quick=False, *, qualification=None, allow_exploratory=False):
+def run(quick=False, *, qualification=None, allow_exploratory=False, budget=None):
     """Use a successful SU(5) P12 check or explicitly run an exploratory comparison."""
     if qualification is None and not quick:
         qualification = refinement()
@@ -504,7 +594,7 @@ def run(quick=False, *, qualification=None, allow_exploratory=False):
         return {str(n): {"grade": "HOLD-P12", "held_out": False, "replicas": 0,
                          "mixing_pass": False, "reference_z": None, "efficiency_gain": None}
                 for n in REFERENCES}
-    budget = QUICK if quick else PILOT
+    budget = budget or (QUICK if quick else PILOT)
     rows = {str(n): _compare(n, budget, quick, exploratory=not qualified) for n in REFERENCES}
     su4, su5 = (rows[key]["density"] for key in ("4", "5"))
     se4, se5 = su4["complex_se"], su5["complex_se"]

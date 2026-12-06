@@ -116,12 +116,50 @@ def benchmark(local):
     record("KERNEL_RESULT", result)
 
 
+def current_admission(phase, estimated_gb):
+    gate = admission(estimated_gb)
+    record("STAGE_ADMISSION", {"stage": phase, **gate})
+    return gate["admitted"]
+
+
+def physics(local, selected=None):
+    # Keep the diagnostics independent so a phase failure cannot erase the
+    # Lorentzian controls or accidentally qualify density comparisons.
+    from density import Budget, archived_refinement, run as run_density
+    from lorentzian import run as run_lorentzian
+
+    emit = lambda phase, step: progress(phase=phase, step=step, of=1, unit="test")
+    if selected in (None, "lorentzian") and (local or current_admission("lorentzian", 0.5)):
+        emit("lorentzian", 0)
+        record("LORENTZIAN_RESULT", run_lorentzian())
+        emit("lorentzian", 1)
+    if selected not in (None, "phase") or not (local or current_admission("refinement", 0.75)):
+        return
+    emit("refinement", 0)
+    report = archived_refinement(Path(__file__).with_name("p12_checkpoints"),
+                                 boundary_only=local)
+    record("REFINEMENT_RESULT", report)
+    emit("refinement", 1)
+    if local or current_admission("density", 0.75):
+        emit("density", 0)
+        # Keep the fallback a bounded exploratory method check. The tracked
+        # configuration uses the larger default budget with block stability.
+        budget = Budget(4, 24, 12, 64, 8, 4) if local else None
+        result = run_density(qualification=report, allow_exploratory=True, budget=budget)
+        record("DENSITY_RESULT", result)
+        emit("density", 1)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--local-cpu-benchmark", action="store_true")
+    parser.add_argument("--local-cpu-physics", choices=("lorentzian", "phase"))
     args = parser.parse_args()
     if args.local_cpu_benchmark:
         benchmark(local=True)
+        return
+    if args.local_cpu_physics:
+        physics(local=True, selected=args.local_cpu_physics)
         return
     mode_path = Path(__file__).with_name("run_mode.json")
     mode = json.loads(mode_path.read_text())["mode"] if mode_path.exists() else "probe"
@@ -129,6 +167,10 @@ def main():
     gate = admission(1.0 if mode == "benchmark" else 0.25)
     record("ADMISSION", gate)
     progress(step=1, m={"load1": gate["load1"]})
+    if mode == "science" and gate["admitted"]:
+        physics(local=False)
+        progress(spend=0)
+        return
     progress(phase="probe", step=0, of=1, unit="probe")
     result = probe(gate["admitted"])
     record("SPARK_PROBE", result)
