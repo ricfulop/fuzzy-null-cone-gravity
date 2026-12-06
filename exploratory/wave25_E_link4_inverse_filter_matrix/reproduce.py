@@ -14,6 +14,7 @@ import decimal
 from fractions import Fraction
 import hashlib
 import math
+import os
 import pathlib
 import random
 import re
@@ -21,15 +22,24 @@ import sys
 from typing import Any
 
 TRACK_DIR = pathlib.Path(__file__).resolve().parent
-SCRATCH_ROOT = pathlib.Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
+
+
+def _resolve_scratch_root() -> pathlib.Path:
+    env_root = os.environ.get("WAVE25_SCRATCH_ROOT")
+    if env_root:
+        return pathlib.Path(env_root)
+    return pathlib.Path.home() / ".local" / "share" / "openresearch" / "files" / "scratch-db17dab4"
+
+
+SCRATCH_ROOT = _resolve_scratch_root()
 if str(TRACK_DIR) not in sys.path:
     sys.path.insert(0, str(TRACK_DIR))
 
 import classifier as clf  # noqa: E402
 import lean_check  # noqa: E402
 
-EXPECTED_GATE_SHA256 = "8f14c13a329eaa2e7b58db07292dc68a89f5ad05d6ac32c043e979e64a7b35b8"
-EXPECTED_CLASSIFIER_SHA256 = "27b666c5becefdc4032e5a7cd862a516f758ea5c6bc6f6c057a65d7bc83bc7cb"
+EXPECTED_GATE_SHA256 = "fc02d1b13b16ce421238e4be30e71369c0a41eaf492120a357d6afb40935a587"
+EXPECTED_CLASSIFIER_SHA256 = "9d4381cbd0d4a5c673e6f18b423dcc0d09a8edb9dad7d5b177210881ca80bc4d"
 
 _FAN_SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
@@ -52,12 +62,19 @@ INGESTED_REL_PATHS: dict[str, str] = {
     "C2a_design_gate": "wave25-C2a-kt-z6-2026-12-04/design_gate.json",
     "B8a_d05_handoff": "wave25-B8a-ks74-kahler-extcone-2026-12-05/wave25_handoff.json",
     "B8b_d12_handoff": "wave25-B8d-ks106-kahler-extcone-2026-12-05/inputs/b8b_d12_wave25_handoff.json",
-    "B8b_d14_handoff": "wave25-B8b-ks74-kklt-hessian-link4-2026-12-05/wave25_handoff.json",
+    "B8b_d17_handoff": "wave25-B8b-ks74-kklt-hessian-link4-2026-12-05/wave25_handoff.json",
     "B8c_d09_handoff": "wave25-B8c-flux-alpha-prime-control-2026-12-05/wave25_b8c_handoff.json",
+    "B8d_d03_handoff": "wave25-B8d-ks106-kahler-extcone-2026-12-05/wave25_handoff.json",
+    "B8e_d08_handoff": "wave25-B8e-ks106-kklt-hessian-link4-2026-12-05/wave25_handoff.json",
+    "B9_d05_handoff": "wave25-B9-ks74-r69-nonambient-whitney-2026-12-05/wave25_handoff.json",
+    "B10_d05_handoff": "wave25-B10-ks114-r20-smoothk3-l60-2026-12-05/wave25_handoff.json",
     "B1c_handoff": "wave25-B1c-high-L-ks-screen-2026-12-04/wave25_b1c_handoff.json",
     "B1c_results": "wave25-B1c-high-L-ks-screen-2026-12-04/results/b1c_results.json",
     "B6b_results": "wave25-B6b-torsion-free-gv-2026-12-04/results/b6b_results.json",
+    "B6b_amd01_handoff": "wave25-B6b-amd01-xb6b-closure-2026-12-05/wave25_b6b_handoff.json",
     "XB6b_audit_results": "wave25-XB6b-torsion-free-gv-audit-2026-12-05/audit_results.json",
+    "A1c_d10_handoff": "wave25-A1c-wgc-matrix-cert-2026-12-05/wave25_handoff.json",
+    "A5_final_handoff": "wave25-A5-common-cross-channel-cert-2026-12-04/wave25_handoff.json",
     "gravity_12_fixtures": "wave25-E-short-range-gravity-box-fixtures-2026-12-04.json",
     "gravity_raw_json_7_fixtures": "wave25-E-short-range-gravity-raw-json-fixtures-2026-12-04.json",
     "gravity_v4_design_gate": "wave25-E-short-range-gravity-v4-2026-12-04/design_gate.json",
@@ -65,8 +82,11 @@ INGESTED_REL_PATHS: dict[str, str] = {
     "gravity_v4p1_handoff": "wave25-E-short-range-gravity-v4.1-2026-12-04/handoff.json",
     "E_axiverse_fa_design_gate": "wave25-E-axiverse-fa-superradiance-2026-12-04/design_gate.json",
     "E_axiverse_fa_handoff": "wave25-E-axiverse-fa-superradiance-2026-12-04/handoff.json",
+    "E_bao_design_gate": "wave25-E-bao-cpl-2026-12-04/design_gate.json",
+    "E_bao_upper_left_rays": "wave25-E-bao-cpl-2026-12-04/upper_left_rays_status.json",
     "E_cosmo_v2_8_design_gate": "wave25-E-cosmo-numass-2026-12-04/design_gate_v2_8.json",
     "E_cosmo_v2_9_design_gate": "wave25-E-cosmo-numass-2026-12-04/design_gate_v2_9.json",
+    "E_cosmo_d124_slice1": "wave25-E-cosmo-numass-2026-12-04/results/reproduce_v2_slice1.json",
     "E_schema_v3_3_18_schema": "wave25_E_survival_schema/schema.json",
     "E_schema_v3_3_18_axiverse_ref": "wave25_E_survival_schema/source/axiverse_reference.json",
     "XE_axion_iso_handoff": "wave25-XE-axion-isocurvature-audit-2026-12-04/audit_handoff.json",
@@ -2116,6 +2136,12 @@ def _load_amd09_upstream_pins(gate_doc: dict[str, Any] | None) -> dict[str, Any]
     return gate_doc["amendment_history"]["AMD-09"]["upstream_pins"]
 
 
+def _load_amd10_upstream_pins(gate_doc: dict[str, Any] | None) -> dict[str, Any]:
+    if gate_doc is None:
+        gate_doc = clf.load_strict_json_decimal(str(TRACK_DIR / "design_gate.json"))
+    return gate_doc["amendment_history"]["AMD-10"]["upstream_pins"]
+
+
 def _verify_e_schema_4986069a_pins(
     ingested: dict[str, Any],
     gate_doc: dict[str, Any] | None = None,
@@ -2208,29 +2234,51 @@ def _evaluate_link3_wave25_registry(
     ingested: dict[str, Any],
     gate_doc: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Fail-closed physical-only registry across Wave 25 Link 3 lanes (B8a, B8b D12/D14, B8c, B1c, B6b/X-B6b) bound to design_gate.json."""
-    pins = _load_amd09_upstream_pins(gate_doc)
+    """Fail-closed physical-only registry across Wave 25 Link 3 & co-lane sealed pins bound to design_gate.json (AMD-10)."""
+    pins09 = _load_amd09_upstream_pins(gate_doc)
+    pins10 = _load_amd10_upstream_pins(gate_doc)
     pin_checks = [
-        ("B8a_d05_handoff", pins["b8a_d05"]["wave25_handoff_sha256"]),
-        ("B8b_d12_handoff", pins["b8b_d12_physical_only"]["wave25_handoff_sha256"]),
-        ("B8c_d09_handoff", pins["b8c_d09"]["wave25_b8c_handoff_sha256"]),
-        ("B1c_handoff", pins["b1c_high_l"]["wave25_b1c_handoff_sha256"]),
-        ("B1c_results", pins["b1c_high_l"]["b1c_results_sha256"]),
-        ("B6b_results", pins["b6b"]["b6b_results_sha256"]),
-        ("XB6b_audit_results", pins["xb6b"]["audit_results_sha256"]),
-        ("B2_b1_to_b2_handoff", pins["b2_raw_upstream_handoffs"]["b1_to_b2_handoff_sha256"]),
-        ("B1b_to_B2_handoff", pins["b2_raw_upstream_handoffs"]["b1b_to_b2_handoff_sha256"]),
-        ("B1b_sl4z_bridge", pins["b2_raw_upstream_handoffs"]["sl4z_bridge_ks74_4_04_sha256"]),
-        ("E_cosmo_v2_9_design_gate", pins["e_cosmo_v29"]["design_gate_v2_9_sha256"]),
-        ("E_axiverse_fa_design_gate", pins["e_axiverse_fa"]["design_gate_sha256"]),
+        ("B8a_d05_handoff", pins09["b8a_d05"]["wave25_handoff_sha256"]),
+        ("B8b_d12_handoff", pins09["b8b_d12_physical_only"]["wave25_handoff_sha256"]),
+        ("B8b_d17_handoff", pins10["b8b_d17_physical_only"]["wave25_handoff_sha256"]),
+        ("B8c_d09_handoff", pins09["b8c_d09"]["wave25_b8c_handoff_sha256"]),
+        ("B8d_d03_handoff", pins10["b8d_d03_sealed"]["wave25_handoff_sha256"]),
+        ("B8e_d08_handoff", pins10["b8e_d08_sealed"]["wave25_handoff_sha256"]),
+        ("B9_d05_handoff", pins10["b9_d05_sealed"]["wave25_handoff_sha256"]),
+        ("B10_d05_handoff", pins10["b10_d05_sealed"]["wave25_handoff_sha256"]),
+        ("B1c_handoff", pins09["b1c_high_l"]["wave25_b1c_handoff_sha256"]),
+        ("B1c_results", pins09["b1c_high_l"]["b1c_results_sha256"]),
+        ("B6b_results", pins09["b6b"]["b6b_results_sha256"]),
+        ("B6b_amd01_handoff", pins10["b6b_amd01"]["wave25_b6b_handoff_sha256"]),
+        ("XB6b_audit_results", pins09["xb6b"]["audit_results_sha256"]),
+        ("A1c_d10_handoff", pins10["a1c_d10_sealed"]["wave25_handoff_sha256"]),
+        ("A5_final_handoff", pins10["a5_final_sealed"]["wave25_handoff_sha256"]),
+        ("B2_b1_to_b2_handoff", pins09["b2_raw_upstream_handoffs"]["b1_to_b2_handoff_sha256"]),
+        ("B1b_to_B2_handoff", pins09["b2_raw_upstream_handoffs"]["b1b_to_b2_handoff_sha256"]),
+        ("B1b_sl4z_bridge", pins09["b2_raw_upstream_handoffs"]["sl4z_bridge_ks74_4_04_sha256"]),
+        ("E_cosmo_v2_9_design_gate", pins10["e_cosmo_v29_slice1_complete"]["design_gate_v2_9_sha256"]),
+        ("E_cosmo_d124_slice1", pins10["e_cosmo_v29_slice1_complete"]["reproduce_v2_slice1_sha256"]),
+        ("E_bao_design_gate", pins10["e_bao_cpl_8f66a65b"]["design_gate_sha256"]),
+        ("E_bao_upper_left_rays", pins10["e_bao_cpl_8f66a65b"]["upper_left_rays_status_sha256"]),
+        ("E_axiverse_fa_design_gate", pins10["e_axiverse_fa"]["design_gate_sha256"]),
     ]
     for ing_key, pinned_sha in pin_checks:
         actual_sha = ingested[ing_key]["sha256"]
         if actual_sha != pinned_sha:
             raise ValueError(f"Upstream pin mismatch for {ing_key}: {actual_sha} != {pinned_sha}")
 
-    if pins["b8b_d12_physical_only"].get("synthetic_h4_excluded") is not True:
-        raise ValueError("design_gate.json b8b_d12_physical_only must keep synthetic_h4_excluded=True")
+    vendored_gate_path = TRACK_DIR / pins10["e_axiverse_fa"]["e_axiverse_fa_vendored_gate_path"]
+    vendored_gate_sha = hashlib.sha256(vendored_gate_path.read_bytes()).hexdigest()
+    if vendored_gate_sha != pins10["e_axiverse_fa"]["design_gate_sha256"]:
+        raise ValueError(
+            f"Vendored 036e2c03 owner gate SHA mismatch: {vendored_gate_sha} != {pins10['e_axiverse_fa']['design_gate_sha256']}"
+        )
+
+    if (
+        pins09["b8b_d12_physical_only"].get("synthetic_h4_excluded") is not True
+        or pins10["b8b_d17_physical_only"].get("synthetic_h4_excluded") is not True
+    ):
+        raise ValueError("design_gate.json b8b physical-only pins must keep synthetic_h4_excluded=True")
 
     b8a = ingested["B8a_d05_handoff"]["data"]
     if (
@@ -2243,8 +2291,8 @@ def _evaluate_link3_wave25_registry(
     b8b_d12 = ingested["B8b_d12_handoff"]["data"]
     _validate_physical_b8b_handoff(b8b_d12, "B8b D12", reject_synthetic_word=True)
 
-    b8b = ingested["B8b_d14_handoff"]["data"]
-    _validate_physical_b8b_handoff(b8b, "B8b D14", reject_synthetic_word=False)
+    b8b = ingested["B8b_d17_handoff"]["data"]
+    _validate_physical_b8b_handoff(b8b, "B8b D17", reject_synthetic_word=False)
     if b8b["co_lane_final_pins"]["XB6b_audit_results"]["sha256"] != ingested["XB6b_audit_results"]["sha256"]:
         raise ValueError("B8b co_lane_final_pins XB6b SHA mismatch against ingested XB6b audit")
 
@@ -2257,6 +2305,36 @@ def _evaluate_link3_wave25_registry(
         or b8c["verdict_ks106_4_17_conditional"]["verdict"] != "FLUX_BOUND_AND_CONTROLS_CONDITIONAL"
     ):
         raise ValueError("Unexpected B8c D09 state")
+
+    b8d = ingested["B8d_d03_handoff"]["data"]
+    if (
+        b8d["verdict"] != "OBSTRUCTED_SCOPED_EQUAL_PFAFFIAN_ALIGNMENT"
+        or b8d["link3_full_pass_claimed"] is not False
+        or b8d["link4_gate5_claimed"] is not False
+    ):
+        raise ValueError(f"Unexpected B8d D03 state: {b8d.get('verdict')!r}")
+
+    b8e = ingested["B8e_d08_handoff"]["data"]
+    if b8e["physical_verdict"] != "OBSTRUCTED_WORLDSHEET_OR_PFAFFIAN_CONTROL" or b8e["gate_5_credit"] != "OPEN":
+        raise ValueError(f"Unexpected B8e D08 state: {b8e.get('physical_verdict')!r}")
+
+    b9 = ingested["B9_d05_handoff"]["data"]
+    if (
+        b9.get("amendment_id") != "AMEND01"
+        or b9["verdict_evaluation"]["verdict"] != "WHITNEY_FORCED_FACTORIZED_NONAMBIENT_ONLY_CONDITIONAL"
+        or b9["verdict_evaluation"]["link3_full_pass_claimed"] is not False
+    ):
+        raise ValueError("Unexpected B9 D05 state")
+
+    b10 = ingested["B10_d05_handoff"]["data"]
+    if (
+        b10.get("decision_id") != "D05"
+        or b10["verdict"] != "B10-ALL-EVEN-WEAK-PFV-FOUND-KAHLER-PFAFFIAN-WALL"
+        or b10["fabricated_proxy_spectrum_used"] is not False
+        or b10["link3_full_pass_claimed"] is not False
+        or b10["link4_day0_pass_claimed"] is not False
+    ):
+        raise ValueError(f"Unexpected B10 D05 state: {b10.get('verdict')!r}")
 
     b1c = ingested["B1c_handoff"]["data"]
     b1c_res = ingested["B1c_results"]["data"]
@@ -2272,6 +2350,7 @@ def _evaluate_link3_wave25_registry(
         raise ValueError(f"Expected 2 B1c all_even_finalists, got {len(all_even)}")
 
     b6b = ingested["B6b_results"]["data"]
+    b6b_amd01 = ingested["B6b_amd01_handoff"]["data"]
     xb6b = ingested["XB6b_audit_results"]["data"]
     if (
         b6b["overall_verdict"] != "B6B-EXACT-HKTY-RACETRACK-CANDIDATE"
@@ -2279,16 +2358,44 @@ def _evaluate_link3_wave25_registry(
         or b6b["summary_counts"]["non_integer_gv_count"] != 0
     ):
         raise ValueError(f"Unexpected B6b state: {b6b.get('overall_verdict')!r}")
+    if b6b_amd01.get("amendment_id") != "B6b-AMD-01" or b6b_amd01.get("overall_verdict") != "B6B-EXACT-HKTY-RACETRACK-CANDIDATE":
+        raise ValueError("Unexpected B6b-AMD-01 state")
     if xb6b["verdict_summary"]["verdict"] != "AUDIT_AMENDED_MAJOR":
         raise ValueError(f"Unexpected X-B6b verdict: {xb6b['verdict_summary']!r}")
 
+    a1c = ingested["A1c_d10_handoff"]["data"]
+    if a1c["track_verdict"] != "A1C_UNCONDITIONAL_WGC_MATRIX_CERTIFIED" or a1c["link1_full_pass_granted"] is not False:
+        raise ValueError("Unexpected A1c D10 state")
+    a5 = ingested["A5_final_handoff"]["data"]
+    if a5["a5_verdict"] != "A5-CERTIFIED-COMMON-SLICE" or a5["link1_full_pass_granted"] is not False:
+        raise ValueError("Unexpected A5 state")
+
+    ecosmo_slice1 = ingested["E_cosmo_d124_slice1"]["data"]
+    if (
+        ecosmo_slice1.get("decision") != "D124"
+        or ecosmo_slice1.get("open_in_slice_1") != []
+        or len(ecosmo_slice1.get("mutants", {})) != 48
+        or not all(v.get("as_expected") is True for v in ecosmo_slice1["mutants"].values())
+    ):
+        raise ValueError("Unexpected E-cosmo D124 Slice 1 state")
+
+    ebao_rays = ingested["E_bao_upper_left_rays"]["data"]
+    if ebao_rays.get("grid_run") is not True or ebao_rays.get("settings", {}).get("n_rays") != 1440:
+        raise ValueError("Unexpected E-BAO 8f66a65b upper_left_rays state")
+
+    for git_pin_name in ("c1b_d09_sealed", "c2c_d04_sealed"):
+        pin_obj = pins10[git_pin_name]
+        if not _FAN_SHA256_RE.match(pin_obj["wave25_handoff_sha256"]) or len(pin_obj["commit"]) != 40:
+            raise ValueError(f"Invalid git-pinned SHA format for {git_pin_name}")
+
     return {
-        "lanes_verified": 5,
+        "lanes_verified": 11,
         "physical_only": True,
         "synthetic_h4_excluded": True,
         "all_link3_full_pass_claimed_false": True,
         "all_gate_5_open": True,
         "all_design_gate_upstream_pins_verified": True,
+        "upstream_pin_checks_verified": len(pin_checks) + 1,
         "lanes": {
             "B8a_D05": {
                 "commit": "d167930e",
@@ -2297,12 +2404,12 @@ def _evaluate_link3_wave25_registry(
                 "link3_full_pass_claimed": False,
                 "link4_gate5_claimed": False,
             },
-            "B8b_D12_D14": {
+            "B8b_D12_D17": {
                 "commit1_d12_commit": "8b4b9b02",
                 "commit1_d12_sha256": ingested["B8b_d12_handoff"]["sha256"],
                 "commit1_d12_bytes_verified": True,
-                "live_d14_commit": "9de0193a",
-                "live_d14_sha256": ingested["B8b_d14_handoff"]["sha256"],
+                "sealed_d17_commit": "1185cf75",
+                "sealed_d17_sha256": ingested["B8b_d17_handoff"]["sha256"],
                 "verdict": b8b["verdict"],
                 "gate_5_credit": b8b["gate_5_credit"],
                 "h4_fabricated_proxy_spectrum_used": False,
@@ -2319,6 +2426,37 @@ def _evaluate_link3_wave25_registry(
                 "link3_full_pass_claimed": False,
                 "link4_day0_pass_claimed": False,
             },
+            "B8d_D03": {
+                "commit": "e38d0071",
+                "sha256": ingested["B8d_d03_handoff"]["sha256"],
+                "verdict": b8d["verdict"],
+                "link3_full_pass_claimed": False,
+                "link4_gate5_claimed": False,
+            },
+            "B8e_D08": {
+                "commit": "2eb32c42",
+                "sha256": ingested["B8e_d08_handoff"]["sha256"],
+                "verdict": b8e["physical_verdict"],
+                "gate_5_credit": b8e["gate_5_credit"],
+                "link3_full_pass_claimed": False,
+                "link4_gate5_claimed": False,
+            },
+            "B9_D05": {
+                "commit": "78c17684",
+                "sha256": ingested["B9_d05_handoff"]["sha256"],
+                "verdict": b9["verdict_evaluation"]["verdict"],
+                "amendment_id": b9["amendment_id"],
+                "link3_full_pass_claimed": False,
+                "link4_gate5_claimed": False,
+            },
+            "B10_D05": {
+                "commit": "82501cf1",
+                "sha256": ingested["B10_d05_handoff"]["sha256"],
+                "verdict": b10["verdict"],
+                "fabricated_proxy_spectrum_used": False,
+                "link3_full_pass_claimed": False,
+                "link4_day0_pass_claimed": False,
+            },
             "B1c": {
                 "commit": "8509785a",
                 "handoff_sha256": ingested["B1c_handoff"]["sha256"],
@@ -2330,7 +2468,7 @@ def _evaluate_link3_wave25_registry(
                 "link3_full_pass_claimed": False,
                 "link4_gate5_claimed": False,
             },
-            "B6b_XB6b": {
+            "B6b_XB6b_AMD01": {
                 "b6b_commit": "fcc57db5",
                 "b6b_results_sha256": ingested["B6b_results"]["sha256"],
                 "b6b_verdict": b6b["overall_verdict"],
@@ -2339,8 +2477,28 @@ def _evaluate_link3_wave25_registry(
                 "xb6b_audit_sha256": ingested["XB6b_audit_results"]["sha256"],
                 "xb6b_verdict": xb6b["verdict_summary"]["verdict"],
                 "xb6b_counts": xb6b["verdict_summary"]["counts"],
-                "b6b_amd01_status": "05117979_awaiting_spline_audit_not_promoted",
+                "b6b_amd01_commit": "6a06cac9",
+                "b6b_amd01_sha256": ingested["B6b_amd01_handoff"]["sha256"],
+                "b6b_amd01_status": "B6b-AMD-01_sealed",
             },
+            "C1b_D09_git": {
+                "mode": "git_commit_pinned",
+                "commit": pins10["c1b_d09_sealed"]["commit"],
+                "wave25_handoff_sha256": pins10["c1b_d09_sealed"]["wave25_handoff_sha256"],
+                "link3_full_pass_claimed": False,
+            },
+            "C2c_D04_git": {
+                "mode": "git_commit_pinned",
+                "commit": pins10["c2c_d04_sealed"]["commit"],
+                "wave25_handoff_sha256": pins10["c2c_d04_sealed"]["wave25_handoff_sha256"],
+                "link3_full_pass_claimed": False,
+            },
+        },
+        "co_lane_sealed_pins": {
+            "A1c_D10": {"commit": "7e8661d1", "sha256": ingested["A1c_d10_handoff"]["sha256"], "verdict": a1c["track_verdict"]},
+            "A5_final": {"commit": "79ef657a", "sha256": ingested["A5_final_handoff"]["sha256"], "verdict": a5["a5_verdict"]},
+            "E_cosmo_D124": {"commit": "f1fa58d0", "sha256": ingested["E_cosmo_d124_slice1"]["sha256"], "mutants_as_expected": 48, "open_in_slice_1_empty": True},
+            "E_BAO_8f66a65b": {"commit": "8f66a65b", "design_gate_sha256": ingested["E_bao_design_gate"]["sha256"], "upper_left_rays_sha256": ingested["E_bao_upper_left_rays"]["sha256"], "n_rays": ebao_rays["settings"]["n_rays"]},
         },
     }
 
@@ -2563,6 +2721,186 @@ def _replay_amd09_hardening(
     }
 
 
+def _replay_amd10_hardening(ax_gate: dict[str, Any]) -> dict[str, Any]:
+    """Replay AMD-10 settled q4/q7 Narrow D3-25, strict bundle guards, 4986069a parity, and Tier 0 routing."""
+    from decimal import Decimal
+    import itertools
+
+    grades = sorted(clf.VALID_7887DD4_SUB_VERDICTS)
+    downgraded_triples = 0
+    counts_all: dict[str, int] = {}
+    counts_na: dict[str, int] = {}
+    for g1, g2, g3 in itertools.product(grades, repeat=3):
+        red = clf.reduce_axiverse_sub_verdicts_d3_25({"bhsr": g1, "qcd_cooling": g2, "ula_structure": g3})
+        counts_all[red["status"]] = counts_all.get(red["status"], 0) + 1
+        if "NOT_APPLICABLE" in (g1, g2, g3):
+            counts_na[red["status"]] = counts_na.get(red["status"], 0) + 1
+        if red["d3_25_na_downgraded"]:
+            downgraded_triples += 1
+    narrow_125_exact = (
+        downgraded_triples == 6
+        and counts_all == {"EXCLUDED": 61, "OPEN": 38, "UNRESOLVED": 25, "COMPATIBLE": 1}
+        and counts_na == {"EXCLUDED": 24, "OPEN": 19, "UNRESOLVED": 18}
+    )
+
+    owner_downgraded = 0
+    for fix in ax_gate["synthetic_reachability_fixtures"]:
+        r = clf.evaluate_axiverse_7887dd4_bundle(fix["candidate"])
+        if r["d3_25_na_downgraded"] and r["status"] == "UNRESOLVED" and r["e_schema_status"] == "unresolved":
+            owner_downgraded += 1
+
+    bhsr_pass = {"applicable": True, "route": "direct", "m_a_eV": Decimal("2e-10"), "f_pert_GeV": Decimal("1e16")}
+    qcd_pass = {"applicable": True, "qcd_model_class": "KSVZ", "f_a_GeV": Decimal("1e12")}
+    ula_pass = {"applicable": True, "m_a_eV": Decimal("1e-28"), "omega_a_h2": Decimal("0.0005")}
+    na_row = {"applicable": False, "status": "NOT_APPLICABLE", "scope_reason": "N/A"}
+
+    omitted_app_ok = True
+    base_direct = {
+        "bhsr": {"applicable": True, "m_a_eV": Decimal("2e-10"), "f_pert_GeV": Decimal("1e16"), "scope_verified": True},
+        "qcd_axion": {"applicable": True, "model_class": "KSVZ", "f_a_GeV": Decimal("1e12"), "scope_verified": True},
+        "ula": {"applicable": True, "m_a_eV": Decimal("1e-28"), "omega_a_h2": Decimal("0.0005"), "scope_verified": True},
+    }
+    for sub_k in ("bhsr", "qcd_axion", "ula"):
+        cand_m = {k: dict(v) for k, v in base_direct.items()}
+        del cand_m[sub_k]["applicable"]
+        rm = clf.evaluate_axiverse_7887dd4_bundle(cand_m, strict_decimal=True)
+        if rm["raw_7887dd4_overall_status"] != "SURVIVES_DAY0" or rm["status"] != "UNRESOLVED" or not rm["missing_explicit_applicable_downgraded"]:
+            omitted_app_ok = False
+
+    def make_bound(params: dict[str, Any], corr_st: str, owner_st: str, sub_sts: dict[str, str], *, app: str = "in_scope", fut: dict[str, Any] | None = None, before: bool = False) -> tuple[dict[str, Any], dict[str, Any]]:
+        p = copy.deepcopy(params)
+        subs = p["axiverse_subcorridors"]
+        ev_list: list[dict[str, Any]] = [{"identifier": "ref1", "kind": "peer_artifact", "claim": "primary"}]
+        ev_ids = ["ref1"]
+        for sid in ("bhsr", "qcd_cooling", "ula_structure"):
+            if subs[sid].get("applicable") is True:
+                ev_id = f"ev-{sid}"
+                subs[sid]["evidence_id"] = ev_id
+                subs[sid]["status"] = sub_sts[sid]
+                ev_ids.append(ev_id)
+        dig = clf.compute_eschema_parameter_digest(p)
+        for sid in ("bhsr", "qcd_cooling", "ula_structure"):
+            if subs[sid].get("applicable") is True:
+                st = sub_sts[sid]
+                ev_list.append({
+                    "identifier": f"ev-{sid}",
+                    "kind": "candidate_axiverse_screen",
+                    "locator": "reproduce-audit",
+                    "claim": clf.ESCHEMA_CANDIDATE_AXIVERSE_SCREEN_CLAIM,
+                    "candidate_axiverse_screen": {
+                        "candidate_id": "cand-repro-1",
+                        "parameter_set_sha256": dig,
+                        **clf.ESCHEMA_AXIVERSE_OWNER_REFERENCE,
+                        "subcorridor_id": sid,
+                        "status": st,
+                        "scope_verified": True if st in {"EXCLUDED", "SURVIVES_DAY0"} else p.get("axiverse_scope_verified"),
+                        "applicable": True,
+                    },
+                })
+        cand = {"candidate_id": "cand-repro-1", "parameter_set_sha256": dig, "parameters": p}
+        chks = [{
+            "check_id": "curr-0",
+            "purpose": "current_exclusion",
+            "status": corr_st,
+            "evidence_ids": ev_ids,
+            "axiverse_assessment": {
+                **clf.ESCHEMA_AXIVERSE_OWNER_REFERENCE,
+                "candidate_id": "cand-repro-1",
+                "parameter_set_sha256": dig,
+                "scope_verified": p.get("axiverse_scope_verified"),
+                "status": owner_st,
+            },
+        }]
+        if fut is not None:
+            chks.insert(0, fut) if before else chks.append(fut)
+        corr = {"applicability": app, "status": corr_st, "evidence": ev_list, "checks": chks}
+        return cand, corr
+
+    # Verify out_of_scope, bound compat, unknown decisive reject + open accept, 12 scalar OPEN, 5 array/iib OPEN, future anchor both orders, 2 torus checks
+    eschema_passed = 0
+    eschema_total = 0
+
+    oos_r = clf.evaluate_axiverse_eschema_corridor({"parameters": {}}, {"applicability": "out_of_scope", "status": "not_applicable", "scope_reason": "no axion", "checks": [{"purpose": "current_exclusion", "status": "not_applicable"}], "source_ids": ["r1"], "decisive_aggregate": True})
+    eschema_total += 1
+    if oos_r["status"] == "UNRESOLVED" and oos_r["e_schema_status"] == "not_applicable" and not oos_r["bundle_dispatched"]:
+        eschema_passed += 1
+
+    c_ok, r_ok = make_bound({"axiverse_scope_verified": True, "axiverse_subcorridors": {"bhsr": bhsr_pass, "qcd_cooling": qcd_pass, "ula_structure": ula_pass}}, "compatible", "SURVIVES_DAY0", {"bhsr": "SURVIVES_DAY0", "qcd_cooling": "SURVIVES_DAY0", "ula_structure": "SURVIVES_DAY0"})
+    eschema_total += 1
+    if clf.evaluate_axiverse_eschema_corridor(c_ok, r_ok, strict_decimal=True)["status"] == "COMPATIBLE":
+        eschema_passed += 1
+
+    open_p = {"axiverse_scope_verified": True, "axiverse_subcorridors": {"bhsr": bhsr_pass, "qcd_cooling": {"applicable": True, "qcd_model_class": "KSVZ", "f_a_GeV": Decimal("3.52e8")}, "ula_structure": ula_pass}}
+    c_uok, r_uok = make_bound(open_p, "unresolved", "OPEN", {"bhsr": "SURVIVES_DAY0", "qcd_cooling": "OPEN", "ula_structure": "SURVIVES_DAY0"}, app="unknown")
+    eschema_total += 1
+    if clf.evaluate_axiverse_eschema_corridor(c_uok, r_uok, strict_decimal=True)["status"] == "UNRESOLVED":
+        eschema_passed += 1
+
+    fut_c = {"check_id": "fut-0", "purpose": "future_sensitivity", "status": "projected_test_priority", "evidence_ids": ["ref1", "ev-bhsr"]}
+    for before_flag in (False, True):
+        eschema_total += 1
+        cf, rf = make_bound(open_p, "unresolved", "OPEN", {"bhsr": "SURVIVES_DAY0", "qcd_cooling": "OPEN", "ula_structure": "SURVIVES_DAY0"}, fut=fut_c, before=before_flag)
+        if clf.evaluate_axiverse_eschema_corridor(cf, rf, strict_decimal=True)["status"] == "OPEN":
+            eschema_passed += 1
+
+    # 12/12 scalar OPEN parity (#12483/#12485)
+    for target_sub, fld, bad_vals, tpl in [
+        ("bhsr", "m_a_eV", ("1e-12", True, Decimal("-1e-12"), []), bhsr_pass),
+        ("qcd_cooling", "f_a_GeV", ("1e12", True, Decimal("-1"), []), qcd_pass),
+        ("ula_structure", "omega_a_h2", ("0.05", True, Decimal("-0.01"), []), ula_pass),
+    ]:
+        for bv in bad_vals:
+            eschema_total += 1
+            p_b = {"axiverse_scope_verified": True, "axiverse_subcorridors": {"bhsr": dict(bhsr_pass), "qcd_cooling": dict(qcd_pass), "ula_structure": dict(ula_pass)}}
+            s_b = dict(tpl); s_b[fld] = bv
+            p_b["axiverse_subcorridors"][target_sub] = s_b
+            st_b = {"bhsr": "SURVIVES_DAY0", "qcd_cooling": "SURVIVES_DAY0", "ula_structure": "SURVIVES_DAY0"}
+            st_b[target_sub] = "OPEN"
+            cb, rb = make_bound(p_b, "unresolved", "OPEN", st_b)
+            if clf.evaluate_axiverse_eschema_corridor(cb, rb, strict_decimal=True)["status"] == "OPEN":
+                eschema_passed += 1
+
+    # iib_instanton + list/route OPEN parity (#12460)
+    for sid, scfg in [
+        ("qcd_cooling", {"applicable": True, "qcd_model_class": "KSVZ", "f_a_GeV": [Decimal("1e12"), Decimal("2e12")]}),
+        ("ula_structure", {"applicable": True, "m_a_eV": [Decimal("1e-28"), Decimal("1e-28")], "omega_a_h2": Decimal("0.0005")}),
+        ("bhsr", {"applicable": True, "route": "iib_instanton", "tau_a": Decimal("29.5"), "instanton_prefactor_GeV": Decimal("1e16")}),
+        ("bhsr", {"applicable": True, "route": "iib_instanton", "tau_a": Decimal("0.318"), "instanton_prefactor_GeV": Decimal("1e4")}),
+        ("bhsr", {"applicable": True, "m_a_eV": Decimal("2e-10"), "f_pert_GeV": Decimal("1e16")}),
+    ]:
+        eschema_total += 1
+        p_a = {"axiverse_scope_verified": True, "axiverse_subcorridors": {"bhsr": dict(na_row), "qcd_cooling": dict(na_row), "ula_structure": dict(na_row)}}
+        p_a["axiverse_subcorridors"][sid] = scfg
+        ca, ra = make_bound(p_a, "unresolved", "OPEN", {sid: "OPEN"})
+        if clf.evaluate_axiverse_eschema_corridor(ca, ra, strict_decimal=True)["status"] == "OPEN":
+            eschema_passed += 1
+
+    # Reject checks: list on decisive bhsr, future axiverse_assessment, unanchored future, 2-check omit, wrong kind
+    list_dec_c, list_dec_r = make_bound({"axiverse_scope_verified": True, "axiverse_subcorridors": {"bhsr": {"applicable": True, "route": "direct", "m_a_eV": [Decimal("2e-10"), Decimal("3e-10")], "f_pert_GeV": Decimal("1e16")}, "qcd_cooling": qcd_pass, "ula_structure": ula_pass}}, "compatible", "SURVIVES_DAY0", {"bhsr": "SURVIVES_DAY0", "qcd_cooling": "SURVIVES_DAY0", "ula_structure": "SURVIVES_DAY0"})
+    fut_assess = copy.deepcopy(fut_c); fut_assess["axiverse_assessment"] = r_ok["checks"][0]["axiverse_assessment"]
+    c_fa, r_fa = make_bound(open_p, "unresolved", "OPEN", {"bhsr": "SURVIVES_DAY0", "qcd_cooling": "OPEN", "ula_structure": "SURVIVES_DAY0"}, fut=fut_assess)
+    r_m1 = copy.deepcopy(r_ok)
+    c2 = copy.deepcopy(r_m1["checks"][0]); c2["check_id"] = "curr-1"
+    r_m1["checks"][0]["evidence_ids"].remove("ev-bhsr")
+    r_m1["checks"].append(c2)
+    r_m2 = copy.deepcopy(r_ok)
+    next(e for e in r_m2["evidence"] if e["identifier"] == "ev-bhsr")["kind"] = "peer_artifact"
+    for cand_bad, corr_bad in ((list_dec_c, list_dec_r), (c_fa, r_fa), (c_ok, r_m1), (c_ok, r_m2)):
+        eschema_total += 1
+        try:
+            clf.evaluate_axiverse_eschema_corridor(cand_bad, corr_bad, strict_decimal=True)
+        except ValueError:
+            eschema_passed += 1
+
+    return {
+        "q4_q7_narrow_d3_25_exact_125": narrow_125_exact,
+        "owner_fixtures_downgraded": owner_downgraded,
+        "omitted_applicable_3_of_3_downgraded": omitted_app_ok,
+        "eschema_parity_and_tamper_passed": eschema_passed,
+        "eschema_parity_and_tamper_total": eschema_total,
+    }
+
+
 def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     gate_bytes = (TRACK_DIR / "design_gate.json").read_bytes()
     clf_bytes = (TRACK_DIR / "classifier.py").read_bytes()
@@ -2639,6 +2977,7 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         ecosmo_v2_parity,
         ingested,
     )
+    amd10_replay = _replay_amd10_hardening(ingested["E_axiverse_fa_design_gate"]["data"])
 
     # Cross-check against X-E-AxionIso audited counterexample (69f07a4)
     xe_iso = ingested["XE_axion_iso_handoff"]["data"]["headline"]
@@ -2687,6 +3026,7 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
         "amd07_hardening_replay": amd07_replay,
         "amd08_hardening_replay": amd08_replay,
         "amd09_hardening_replay": amd09_replay,
+        "amd10_hardening_replay": amd10_replay,
         "lean_summary": {
             "exit_code": lean_status["exit_code"],
             "warning_count": lean_status["warning_count"],
@@ -2722,8 +3062,10 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
             "axiverse_bhsr_direct": "exact_rational_direct_bhsr_v1_fourth_power_and_smbh_floor_tie_window_exact",
             "e1a_e1b_strict_decimal_and_fraction": "exact_Fraction_comparisons_classify_proton_dim5_json_and_dumps_strict_json_decimal",
             "b2_layer1_and_layer2_upstream_binding": "mandatory_source_handoff_sha256_sl4z_bridge_top_vs_provenance_and_31_pair_canonical_vertex_hash",
-            "e_schema_v3_3_18_4986069a": "validate_py_1e137066_owner_commit_7887dd4_literal_and_036e2c03_signoff",
-            "link3_wave25_physical_only_registry": "b8a_d05_b8b_d12_d14_b8c_d09_b1c_b6b_xb6b_synthetic_h4_excluded_gate5_OPEN",
+            "e_schema_v3_3_18_4986069a": "validate_py_1e137066_owner_commit_7887dd4_literal_and_036e2c03_signoff_full_parity",
+            "axiverse_amd10_q4_q7_narrow_d3_25": "E_SCHEMA_D3_25_ALL_THREE_APPLICABLE_SURVIVE_q4_Adopt_q7_Narrow",
+            "e_cosmo_d124_f1fa58d0": "D124_M14_48_mutants_408_pytest_slice1_open_empty",
+            "link3_wave25_physical_only_registry": "b8a_d05_b8b_d12_d17_b8c_d09_b8d_d03_b8e_d08_b9_d05_b10_d05_b1c_b6b_amd01_c1b_d09_c2c_d04_synthetic_h4_excluded_gate5_OPEN",
             "numeric_precision_scope": {
                 "exact_decimal_or_fraction": [
                     "short_range_gravity_2d_box",
@@ -2835,6 +3177,11 @@ def build_all() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
             "amd08_b2_b1b_provenance_total": amd08_replay["b2_b1b_provenance_total"],
             "amd08_e1b_json_decimal_passed": amd08_replay["e1b_json_decimal_passed"],
             "amd08_e1b_json_decimal_total": amd08_replay["e1b_json_decimal_total"],
+            "amd10_q4_q7_narrow_d3_25_exact_125": amd10_replay["q4_q7_narrow_d3_25_exact_125"],
+            "amd10_owner_fixtures_downgraded": amd10_replay["owner_fixtures_downgraded"],
+            "amd10_eschema_parity_passed": amd10_replay["eschema_parity_and_tamper_passed"],
+            "amd10_eschema_parity_total": amd10_replay["eschema_parity_and_tamper_total"],
+            "upstream_pin_checks_verified": link3_wave25_registry["upstream_pin_checks_verified"],
         },
     }
 

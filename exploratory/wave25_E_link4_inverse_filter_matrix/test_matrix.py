@@ -1,4 +1,4 @@
-"""Full verification, figure, and exhaustive leaf-tamper test suite for Wave 25 E-Matrix (AMD-09)."""
+"""Full verification, figure, and exhaustive leaf-tamper test suite for Wave 25 E-Matrix (AMD-10)."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ if str(TRACK_DIR) not in sys.path:
 import classifier as clf  # noqa: E402
 import reproduce as rep  # noqa: E402
 
-PDF_FONTS_BIN = "/opt/homebrew/bin/pdffonts"
+PDF_FONTS_BIN = shutil.which("pdffonts") or "/opt/homebrew/bin/pdffonts"
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -81,8 +81,10 @@ def validate_handoff(
         "axiverse_bhsr_direct": "exact_rational_direct_bhsr_v1_fourth_power_and_smbh_floor_tie_window_exact",
         "e1a_e1b_strict_decimal_and_fraction": "exact_Fraction_comparisons_classify_proton_dim5_json_and_dumps_strict_json_decimal",
         "b2_layer1_and_layer2_upstream_binding": "mandatory_source_handoff_sha256_sl4z_bridge_top_vs_provenance_and_31_pair_canonical_vertex_hash",
-        "e_schema_v3_3_18_4986069a": "validate_py_1e137066_owner_commit_7887dd4_literal_and_036e2c03_signoff",
-        "link3_wave25_physical_only_registry": "b8a_d05_b8b_d12_d14_b8c_d09_b1c_b6b_xb6b_synthetic_h4_excluded_gate5_OPEN",
+        "e_schema_v3_3_18_4986069a": "validate_py_1e137066_owner_commit_7887dd4_literal_and_036e2c03_signoff_full_parity",
+        "axiverse_amd10_q4_q7_narrow_d3_25": "E_SCHEMA_D3_25_ALL_THREE_APPLICABLE_SURVIVE_q4_Adopt_q7_Narrow",
+        "e_cosmo_d124_f1fa58d0": "D124_M14_48_mutants_408_pytest_slice1_open_empty",
+        "link3_wave25_physical_only_registry": "b8a_d05_b8b_d12_d17_b8c_d09_b8d_d03_b8e_d08_b9_d05_b10_d05_b1c_b6b_amd01_c1b_d09_c2c_d04_synthetic_h4_excluded_gate5_OPEN",
         "numeric_precision_scope": {
             "exact_decimal_or_fraction": [
                 "short_range_gravity_2d_box",
@@ -122,6 +124,7 @@ def validate_handoff(
     amd07 = matrix_doc["amd07_hardening_replay"]
     amd08 = matrix_doc["amd08_hardening_replay"]
     amd09 = matrix_doc["amd09_hardening_replay"]
+    amd10 = matrix_doc["amd10_hardening_replay"]
     expected_hl = {
         "corridors_reconciled": len(clf.CORRIDOR_IDS),
         "link3_classes_evaluated": len(l3_rows),
@@ -213,6 +216,11 @@ def validate_handoff(
         "amd08_b2_b1b_provenance_total": amd08["b2_b1b_provenance_total"],
         "amd08_e1b_json_decimal_passed": amd08["e1b_json_decimal_passed"],
         "amd08_e1b_json_decimal_total": amd08["e1b_json_decimal_total"],
+        "amd10_q4_q7_narrow_d3_25_exact_125": amd10["q4_q7_narrow_d3_25_exact_125"],
+        "amd10_owner_fixtures_downgraded": amd10["owner_fixtures_downgraded"],
+        "amd10_eschema_parity_passed": amd10["eschema_parity_and_tamper_passed"],
+        "amd10_eschema_parity_total": amd10["eschema_parity_and_tamper_total"],
+        "upstream_pin_checks_verified": l3_reg["upstream_pin_checks_verified"],
     }
     if set(hl.keys()) != set(expected_hl.keys()):
         raise ValueError("headline keys mismatch")
@@ -255,14 +263,14 @@ def test_lean_certificate_clean_and_mutations_killed() -> None:
     assert lean_doc["has_native_decide"] is False
     assert lean_doc["pure_init_only"] is True
     assert lean_doc["allowed_axioms_only"] is True
-    assert lean_doc["theorem_count"] == 46
-    assert lean_doc["mutations_total"] == 24
-    assert lean_doc["mutations_killed"] == 24
+    assert lean_doc["theorem_count"] == 50
+    assert lean_doc["mutations_total"] == 28
+    assert lean_doc["mutations_killed"] == 28
 
 
 def test_matrix_results_fixtures_parity_and_stress() -> None:
     m = clf.load_strict_json(str(TRACK_DIR / "results" / "survival_matrix.json"))
-    assert len(m["ingested_artifacts"]) == 32
+    assert len(m["ingested_artifacts"]) == 42
     assert "wave25-E-cosmo-numass-2026-12-04/handoff.json" not in {
         v["path"] for v in m["ingested_artifacts"].values()
     }
@@ -424,10 +432,14 @@ def test_matrix_results_fixtures_parity_and_stress() -> None:
     assert m["e_schema_4986069a_pins"]["test_schema_py_sha256"] == "e3688f83e03a58fd35b41e4ba69b4c217d58916d38caf267fc9e82cad6b33a63"
     assert m["e_schema_4986069a_pins"]["axiverse_verdict_py_sha256"] == "ffd5783cc0cdd5a2ea4d44e7257ac67fced3383b3589a4beaf49e52cde3aafc2"
     reg = m["link3_wave25_registry"]
-    assert reg["lanes_verified"] == 5 and reg["synthetic_h4_excluded"] is True and reg["all_gate_5_open"] is True
+    assert reg["lanes_verified"] == 11 and reg["synthetic_h4_excluded"] is True and reg["all_gate_5_open"] is True
     assert reg["all_design_gate_upstream_pins_verified"] is True
-    assert reg["lanes"]["B8b_D12_D14"]["commit1_d12_sha256"] == "b635fd2e142f0c1fc94118ca543e257ce45c946c7c232f29aae53af0bfe332ec"
-    assert reg["lanes"]["B8b_D12_D14"]["commit1_d12_bytes_verified"] is True
+    assert reg["upstream_pin_checks_verified"] == 24
+    assert reg["lanes"]["B8b_D12_D17"]["commit1_d12_sha256"] == "b635fd2e142f0c1fc94118ca543e257ce45c946c7c232f29aae53af0bfe332ec"
+    assert reg["lanes"]["B8b_D12_D17"]["sealed_d17_sha256"] == "ff67a4801325fcddf0c2cc69004ed66bb984277449404b79e4922f4b8a1d2aa8"
+    assert reg["lanes"]["B8b_D12_D17"]["commit1_d12_bytes_verified"] is True
+    assert reg["co_lane_sealed_pins"]["E_cosmo_D124"]["commit"] == "f1fa58d0"
+    assert reg["co_lane_sealed_pins"]["E_BAO_8f66a65b"]["commit"] == "8f66a65b"
 
 
 def test_figure_300dpi_and_arial_only_pdf() -> None:
@@ -830,8 +842,17 @@ def test_amd09_b2_layer1_layer2_v29_boundary_and_link3_registry() -> None:
             "data": clf.loads_strict_json_decimal(raw_b.decode("utf-8")),
         }
     reg_live = rep._evaluate_link3_wave25_registry(ingested_live, gate_doc)
-    assert reg_live["lanes"]["B8b_D12_D14"]["commit1_d12_sha256"] == "b635fd2e142f0c1fc94118ca543e257ce45c946c7c232f29aae53af0bfe332ec"
-    assert reg_live["lanes"]["B8b_D12_D14"]["commit1_d12_bytes_verified"] is True
+    assert reg_live["lanes"]["B8b_D12_D17"]["commit1_d12_sha256"] == "b635fd2e142f0c1fc94118ca543e257ce45c946c7c232f29aae53af0bfe332ec"
+    assert reg_live["lanes"]["B8b_D12_D17"]["sealed_d17_sha256"] == "ff67a4801325fcddf0c2cc69004ed66bb984277449404b79e4922f4b8a1d2aa8"
+    assert reg_live["lanes"]["B8b_D12_D17"]["commit1_d12_bytes_verified"] is True
+    assert reg_live["lanes"]["B8d_D03"]["commit"] == "e38d0071"
+    assert reg_live["lanes"]["B8e_D08"]["commit"] == "2eb32c42"
+    assert reg_live["lanes"]["B9_D05"]["commit"] == "78c17684"
+    assert reg_live["lanes"]["B10_D05"]["commit"] == "82501cf1"
+    assert reg_live["lanes"]["C1b_D09_git"]["commit"] == "4c4cf0f32ce33651155a0585ecb9c1aa395eab90"
+    assert reg_live["lanes"]["C2c_D04_git"]["commit"] == "91183672003c7e890786b2b3d2378bfd79ee0e7e"
+    assert reg_live["co_lane_sealed_pins"]["E_cosmo_D124"]["mutants_as_expected"] == 48
+    assert reg_live["co_lane_sealed_pins"]["E_BAO_8f66a65b"]["n_rays"] == 1440
 
     bad_sha_ing = copy.deepcopy(ingested_live)
     bad_sha_ing["B8b_d12_handoff"]["sha256"] = "0" * 64
@@ -886,13 +907,41 @@ def test_boron_9389_f2_exhaustive_32768_aggregator_and_f3_single_caller() -> Non
             assert agg["gate_5_open"] is True
     assert total_combos == 32768
 
-    # F3 single-caller check: evaluate_axiverse_7887dd4_bundle is invoked only in owner parity replay (unwired from Link 3 / Gate 5 pending q4)
+    # F3 check: axiverse evaluators run only inside parity/hardening replays (zero Link 3 / Gate 5 promotion calls)
     rep_src = (TRACK_DIR / "reproduce.py").read_text(encoding="utf-8")
     tree = ast.parse(rep_src)
     bundle_callers: list[str] = []
+    eschema_callers: list[str] = []
     for node in tree.body:
         if isinstance(node, ast.FunctionDef):
             for sub in ast.walk(node):
                 if isinstance(sub, ast.Attribute) and sub.attr == "evaluate_axiverse_7887dd4_bundle":
                     bundle_callers.append(node.name)
-    assert bundle_callers == ["_replay_bhsr_7887dd4_parity"]
+                if isinstance(sub, ast.Attribute) and sub.attr == "evaluate_axiverse_eschema_corridor":
+                    eschema_callers.append(node.name)
+    assert bundle_callers == ["_replay_bhsr_7887dd4_parity", "_replay_amd10_hardening", "_replay_amd10_hardening"]
+    assert set(eschema_callers) == {"_replay_amd10_hardening"}
+
+
+def test_amd10_ship_hardening_and_portable_paths() -> None:
+    m = clf.load_strict_json(str(TRACK_DIR / "results" / "survival_matrix.json"))
+    amd10 = m["amd10_hardening_replay"]
+    assert amd10["q4_q7_narrow_d3_25_exact_125"] is True
+    assert amd10["owner_fixtures_downgraded"] == 2
+    assert amd10["omitted_applicable_3_of_3_downgraded"] is True
+    assert amd10["eschema_parity_and_tamper_passed"] == 26
+    assert amd10["eschema_parity_and_tamper_total"] == 26
+
+    vendored_gate = TRACK_DIR / "inputs" / "e_axiverse_fa_036e2c03_design_gate.json"
+    assert vendored_gate.exists()
+    assert (
+        hashlib.sha256(vendored_gate.read_bytes()).hexdigest()
+        == "b01857af259bd12ed67b08492c5b3ba8b603afdcd0c855a3af1cff7559709268"
+    )
+
+    # @torus #12383: zero hardcoded user home directory literals across tracked text files
+    forbidden_home = chr(47) + "Users" + chr(47)
+    for path in sorted(TRACK_DIR.rglob("*")):
+        if path.is_file() and path.suffix in {".py", ".json", ".md", ".tsv", ".lean"}:
+            txt = path.read_text(encoding="utf-8")
+            assert forbidden_home not in txt, f"Hardcoded user path in {path}"
