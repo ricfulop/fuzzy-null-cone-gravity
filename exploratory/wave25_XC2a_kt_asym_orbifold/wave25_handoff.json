@@ -1,0 +1,110 @@
+{
+  "payload": {
+    "artifact_sha256": {
+      "KTAsymOrbifoldAudit.lean": "005fb2a995c388535698ea7edd2817ad21ea1c0491332970e03feb4f9a46465f",
+      "figures/xc2a_kt_asym_orbifold_summary.pdf": "630d7b8d5c45de7062aac5eaeb0333ea97750d5e4d793abf9e79cc198a26918e",
+      "figures/xc2a_kt_asym_orbifold_summary.png": "da956289a261675074934c1c8302adbdde66f6d390905e5e540838119497b43c",
+      "k1_c2a_g0_audit.json": "3cafa07e134bd39e0a2ca40d7f24d04d4aa5cc0ec1cacd8a0460c95a2d97c810",
+      "k2_gs_anomalies.json": "54643c36d9eb6f2aa50872aee3549edf70f94b21f18985f4144c0f8cf07be41e",
+      "k3_dflat_parity.json": "099c2b1ede5e248abd871d9fa356d5f1ddf67fd83b682212c25c319012b1e654",
+      "k4_dilaton_stabilization.json": "acf651bffae129aea31695c7c1b87051e50fa84bf28113853c3c2e21f0404d96",
+      "lean_status.json": "ff25e1d7e9731e2152220609a2f2e2f663962ab7042221e665f3e444bcddae4b"
+    },
+    "auditor": "@pyrite",
+    "auditor_model_family": "gemini-4-neon-xhigh",
+    "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "design_gate_sha256": "bbb9b95e58e33214f06052e5e857e85799afc8688639e14ee24d28e8f3442b50",
+    "explicit_nonclaims": [
+      "Does not claim complete moduli stabilization of untwisted neutral singlets 2(1,1)(0,0,0,0), adjoint 24 flat directions, or dS uplift unless explicitly derived.",
+      "Does not derive full string worldsheet Yukawa correlators, C3 rank-3 Yukawa textures, doublet-triplet splitting dynamics, or dimension-5 proton-decay rates.",
+      "Does not promote a conditional heterotic asymmetric-orbifold preflight into a full Link 3 C1-C5 PASS or Link 4 Gate 5 credit."
+    ],
+    "guardrails": {
+      "dfp_class3_excluded": true,
+      "git_push_or_pr": false,
+      "gpu_runs": 0,
+      "heavy_local_jobs": 0,
+      "paper_folder_edits": 0,
+      "remote_spend_usd": 0
+    },
+    "k1_summary": {
+      "grade": "PASS_CONDITIONAL",
+      "isolated_pytest": "14 passed",
+      "pinned_files_matched": true,
+      "quarantine_clean": true,
+      "upstream_scope_rows": 8
+    },
+    "k2_summary": {
+      "cubic_traces_exact_count": 80,
+      "f1_su3_bar_unique": true,
+      "f1_tr_qa": 1152,
+      "f2_tr_q3": 72,
+      "grade": "VERIFIED_PASS",
+      "models_verified": [
+        "F1",
+        "F2",
+        "F5",
+        "F6"
+      ]
+    },
+    "k3_summary": {
+      "f1_min5_farkas_blocks_rpv_and_exotics": true,
+      "f2_min_rpv_singlet_degree": 4,
+      "full_rank_nontrivial_discrete_on_su5_any_order": 0,
+      "grade": "OBSTRUCTED_SCOPED",
+      "odd_qchi_theorem_all_4_models": true,
+      "total_full_rank_dflat_subsets": 41
+    },
+    "k4_summary": {
+      "f1_single_condensate_local_minima": 0,
+      "f2_coupled_sugra_runaway_to_zero_plus": true,
+      "f2_hb_t2_holomorphically_unliftable": true,
+      "f2_racetrack_log10_R_at_24": 10.6182,
+      "f2_racetrack_vb_over_Lambda_b_at_24": 0.035972,
+      "f6_su2a_b0_bare": -1,
+      "grade": "OBSTRUCTED_SCOPED"
+    },
+    "k5_summary": {
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "grade": "VERIFIED_PASS",
+      "lean_file_sha256": "005fb2a995c388535698ea7edd2817ad21ea1c0491332970e03feb4f9a46465f",
+      "mutation_count": 8,
+      "mutations_rejected": 8,
+      "theorem_count": 24,
+      "warning_count": 0
+    },
+    "k6_summary": {
+      "arial_only_verified": true,
+      "figure_pdf_path": "figures/xc2a_kt_asym_orbifold_summary.pdf",
+      "figure_png_path": "figures/xc2a_kt_asym_orbifold_summary.png",
+      "grade": "VERIFIED_PASS",
+      "pdf_fonts": [
+        "Arial-BoldMT",
+        "ArialMT"
+      ]
+    },
+    "lane": "X-C2a-KT-AsymOrbifold",
+    "overall_verdict": "SCOPED_OBSTRUCTION",
+    "probe_grades": {
+      "K1_c2a_g0_audit": "PASS_CONDITIONAL",
+      "K2_full_spectrum_gs_anomalies": "VERIFIED_PASS",
+      "K3_c2_dflat_matter_parity": "OBSTRUCTED_SCOPED",
+      "K4_c1_dilaton_stabilization": "OBSTRUCTED_SCOPED",
+      "K5_lean_formalization": "VERIFIED_PASS",
+      "K6_repro_hygiene": "VERIFIED_PASS"
+    },
+    "quarantined_commits": [
+      "c3c4dca",
+      "a0a5f68",
+      "417c8be"
+    ],
+    "schema": "wave25.XC2a.kt_asym_orbifold.handoff.v1",
+    "upstream_builder": "@swift-basalt",
+    "upstream_target_commit": "86e8d08400b268796b61c2ca0a0328ea39e36e9b"
+  },
+  "payload_sha256": "9753d90f02274cd9bd8b7e44bfc088b808780e5ca736615091ea2408c51e87d9"
+}

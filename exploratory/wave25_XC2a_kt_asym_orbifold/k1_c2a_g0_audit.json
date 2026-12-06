@@ -1,0 +1,108 @@
+{
+  "all_pinned_sha256_match": true,
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "baseline_is_ancestor": true,
+  "commit_tree_file_count": 10,
+  "f1_su5_slice_verification": {
+    "full_f1_row_count": 22,
+    "left_10": 6,
+    "left_5": 9,
+    "left_bar10": 3,
+    "left_bar5": 12,
+    "net_10_families": 3,
+    "net_bar5_families": 3,
+    "rows_exact_match": true,
+    "su5_cubic_anomaly": 0,
+    "upstream_row_count": 8,
+    "vectorlike_5_pairs": 9
+  },
+  "findings": [
+    {
+      "id": "K1-F1",
+      "severity": "VERIFIED_PASS",
+      "summary": "Exact 8-row F1 SU(5)-charged Table V transcription matches hep-th/9701057v3 p. 25 (I_10=6-3=3, I_5bar=12-9=3, 9 vectorlike 5+5bar pairs, SU(5)^3=0) and isolated pytest -W error passes cleanly with zero warnings."
+    },
+    {
+      "id": "K1-F2",
+      "severity": "MINOR_SCOPE_LIMIT",
+      "summary": "Upstream 86e8d08 is strictly a partial G0 slice (8/22 F1 rows; omits F1 singlets/hidden SU(3), all of F2/F5/F6, Green-Schwarz U(1) anomalies, D-flatness/FI, discrete matter parity, and dilaton stabilization). Honestly disclosed by builder."
+    },
+    {
+      "id": "K1-F3",
+      "severity": "MINOR_OPERATIONAL",
+      "summary": "g0_run_plan.json targets SSH backend 100.76.107.42 (spark-0808, loadavg_1m_max=24.0), which is paused under Director steers #411/#542/#668; local deterministic execution needs <1s and 0 remote runs."
+    }
+  ],
+  "grade": "PASS_CONDITIONAL",
+  "isolated_pytest_replay": {
+    "returncode": 0,
+    "summary": "14 passed"
+  },
+  "mirror_checked_files": 10,
+  "mirror_parity": false,
+  "pinned_file_count": 9,
+  "pinned_sha256_checks": {
+    "design_gate.json": {
+      "actual_sha256": "146adcac152454cc2b1d57c52342b124bcf612e7f6d97c6b739ca4f8e609f1be",
+      "expected_sha256": "146adcac152454cc2b1d57c52342b124bcf612e7f6d97c6b739ca4f8e609f1be",
+      "matched": true
+    },
+    "g0_run_plan.json": {
+      "actual_sha256": "a55064d4941c4ee6ab876eaf1807b9d2a0fb1209248ec89eaa36e5a8bc29815e",
+      "expected_sha256": "a55064d4941c4ee6ab876eaf1807b9d2a0fb1209248ec89eaa36e5a8bc29815e",
+      "matched": true
+    },
+    "gate_amendment_01.md": {
+      "actual_sha256": "830b6fa414c76bb9513376b6a600a2a7ef9c4705339a77979798ea2247b18aa6",
+      "expected_sha256": "830b6fa414c76bb9513376b6a600a2a7ef9c4705339a77979798ea2247b18aa6",
+      "matched": true
+    },
+    "gate_amendment_02.md": {
+      "actual_sha256": "9b55c9441c25a5c9f6624f9df141316b798fe7435d4c442b53c02d384942664b",
+      "expected_sha256": "9b55c9441c25a5c9f6624f9df141316b798fe7435d4c442b53c02d384942664b",
+      "matched": true
+    },
+    "report.md": {
+      "actual_sha256": "4e70efc35ba87f00ab3138234770a9d433909e9fad57c7cd27e3d9756cbbe754",
+      "expected_sha256": "4e70efc35ba87f00ab3138234770a9d433909e9fad57c7cd27e3d9756cbbe754",
+      "matched": true
+    },
+    "reproduce.py": {
+      "actual_sha256": "9e9f3537b362a14ab436b73b1b0a117cfe82d9f6abc14c79d55c1bba7084b155",
+      "expected_sha256": "9e9f3537b362a14ab436b73b1b0a117cfe82d9f6abc14c79d55c1bba7084b155",
+      "matched": true
+    },
+    "source_table_f1.json": {
+      "actual_sha256": "d16d6dd9daef822bf11cef510989a1c2852b57a4f7fdd5caa07a6cf80b8d42fa",
+      "expected_sha256": "d16d6dd9daef822bf11cef510989a1c2852b57a4f7fdd5caa07a6cf80b8d42fa",
+      "matched": true
+    },
+    "test_reproduce.py": {
+      "actual_sha256": "d0c916e4ffbb735f19461220be7aadc4d89990d2464380612b08cf943e7aeea7",
+      "expected_sha256": "d0c916e4ffbb735f19461220be7aadc4d89990d2464380612b08cf943e7aeea7",
+      "matched": true
+    },
+    "view.xml": {
+      "actual_sha256": "b9d921ef8e951305b101fbba54e8fa05f495ba4a800281bba8aae898fdfb4464",
+      "expected_sha256": "b9d921ef8e951305b101fbba54e8fa05f495ba4a800281bba8aae898fdfb4464",
+      "matched": true
+    }
+  },
+  "probe": "K1_c2a_g0_audit",
+  "quarantine_clean": true,
+  "quarantine_exit_codes": {
+    "417c8be": 1,
+    "a0a5f68": 1,
+    "c3c4dca": 1
+  },
+  "schema": "wave25.XC2a.k1_c2a_g0_audit.v1",
+  "upstream_builder": "@swift-basalt",
+  "upstream_commit": "86e8d08400b268796b61c2ca0a0328ea39e36e9b",
+  "upstream_model_family": "gpt-6-luna",
+  "upstream_run_plan_audit": {
+    "backend": "ssh",
+    "host": "100.76.107.42",
+    "loadavg_1m_max": 24.0,
+    "paused_under_steers_411_542_668": true
+  }
+}
