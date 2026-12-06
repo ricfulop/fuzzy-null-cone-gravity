@@ -1,0 +1,103 @@
+{
+  "schema_version": "wave25-B1c-gate-v1",
+  "lane": "B1c-HighL-KS",
+  "track": "Link 3 Route b (High-h11 Kreuzer-Skarke Exchange Exhaustion & Torsion-Free High-L Case I Moritz Trilayers + Exact HKTY GV Racetracks)",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantined_commits": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "compute_policy": {
+    "zero_slot_local_only": true,
+    "remote_spend_usd_cap": 0.0,
+    "tracked_launches_allowed": false,
+    "pause_policy_note": "Honors #1323/#1583 tracked-launch pause; executes strictly zero-slot 1-thread local exact arithmetic and Lean 4.36.0."
+  },
+  "pinned_inputs": {
+    "alltoric_spec_gz_sha256": "5101f5a8f98b664c70424b2aaf9846c15121207bea4d57e389adf98984fd0038",
+    "b3_census_hodge_pairs_json_sha256": "899bc3635c07327f1aa345ea04db8292c3330b8d8f94ede36bbe05b0b59e8c56",
+    "high_h11_cgi_manifest_sha256": "f1b286635d079312ee1de09ff152253bb089df3cfbb6a9ffff1e4594d143920b",
+    "cgi_url_template": "https://quark.itp.tuwien.ac.at/cgi-bin/cy/cydata.cgi?h11={h11}&h12={h21}&L={limit}",
+    "expected_hodge_pairs_count": 88,
+    "expected_total_polytopes": 762,
+    "h11_min": 81,
+    "h21_set": [2, 3, 4]
+  },
+  "preregistered_stages": {
+    "P0_census": {
+      "description": "Exact zero-mismatch enumeration of all 88 Hodge pairs (762 polytopes) with h11 >= 81 and h21 in {2, 3, 4} against the pinned B3 census; exact favorable and torsion-free (SNF_M = SNF_N = [1,1,1,1]) classification.",
+      "require_zero_parse_mismatches": true
+    },
+    "P1_high_L_exchange_exhaustion": {
+      "description": "Exhaustive det = -1, tr = +2 GL(4, Z) exchange involution scan across all favorable torsion-free polytopes in h11 >= 81, h21 in {2,3,4} with h11_minus >= 1, L_true >= 17, and zero universal 2-face reflection obstructions (m_bary == 0 and p_bary == 0), plus exact unimodular G_M-symmetric mirror PFV and primal symmetric FRST testing on all survivors.",
+      "exchange_det": -1,
+      "exchange_trace": 2,
+      "L_true_min": 17,
+      "pfv_even_M_max_abs": 10,
+      "pfv_even_M_max_L1": 24,
+      "pfv_even_K_max_abs": 10,
+      "pfv_full_M_max_abs": 6,
+      "pfv_full_M_max_L1": 16,
+      "pfv_full_K_max_abs": 8,
+      "primal_symmetric_frst_restarts": 15
+    },
+    "P2_high_L_moritz_trilayer_screen": {
+      "description": "Exhaustive strict h21_plus == 0 Moritz Eq. (4.65) torsion-free h21 == 4 trilayer screen at h11 >= 81 (L_all >= 44): mirror even_M PFV screen, followed by primal smooth O5 == 0, O7-O7 == 0, exact Lefschetz, exact C^3/Z_3 local Case I (s_is_o7 = True, o7_meeting_S = [], o3_on_S = 0) P^2, dP_1, and F_0 ambient-nef contraction certification with canonical 64-hex primal_fan_sha256.",
+      "require_strict_h21_plus_zero": true,
+      "require_torsion_free_both_lattices": true,
+      "require_favorable_primal": true,
+      "L_all_min": 44,
+      "stage_pfv_screen_M_max_abs": 6,
+      "stage_pfv_screen_M_max_L1": 14,
+      "stage_pfv_screen_K_max_abs": 6,
+      "M_parity": "even_M_sublattice",
+      "case_I_p2_so8_replacement_quotient": "3/4",
+      "case_I_su7_so3_d3_quotient": "11/4",
+      "case_I_su7_so3_net_debit": "7/2",
+      "case_I_dp1_o7_plus_replacement_quotient": "1"
+    },
+    "P3_exact_hkty_gv_and_multishell_racetrack": {
+      "description": "Exact rational (Fraction) multi-parameter HKTY Gromov-Witten / GV extraction with zero integrability and zero integrality errors on the primal-certified high-L Case I champion(s), full B2-box (|M|<=10, L1<=24, |K|<=10, even_M_sublattice) PFV evaluation, LP-complete multi-shell Li_2 saddle verification, and identification of both all-even (2Z)^4 x (2Z)^4 and maximum-headroom even_M Case I champions.",
+      "full_box_M_max_abs": 10,
+      "full_box_M_max_L1": 24,
+      "full_box_K_max_abs": 10,
+      "full_box_M_parity": "even_M_sublattice",
+      "weak_coupling_gs_max": 0.25,
+      "small_w0_dkm_threshold": 0.0001,
+      "multi_shell_gs_rel_shift_max": 0.05,
+      "multi_shell_max_shells": 5,
+      "require_zero_hkty_integrability_errors": true,
+      "require_zero_hkty_non_integer_gv": true,
+      "require_lp_complete_s2": true,
+      "require_lp_complete_multi_for_finalist": true
+    },
+    "P4_lean_formalization": {
+      "description": "Pure-Init Lean 4.36.0 formalization (ELAN_OFFLINE=1, zero sorry, zero native_decide, zero external Mathlib) with >= 20 verified theorems covering high-L Case I Lefschetz/tadpole arithmetic, KS_106_4_17 combinatorial Moritz Eq. (4.65) and all-even/even-M flux witness bounds, and KS_76_4_36 mod-24 even-M obstruction + toric-O7 Lefschetz partition, verified against >= 6 live failing mutations.",
+      "min_theorems": 20,
+      "min_live_mutations_killed": 6
+    },
+    "P5_reproducibility_and_handoff": {
+      "description": "Strict RFC-8259 dup-free finite JSON exports, dual polytope IDs (0-based KS_h11_h21_idx and b2_vertex_hash_id), full 64-hex primal_fan_sha256, strict native JSON booleans for s_is_o7/o7_hits_S, 1-key short_range_gravity_intake={'model':'unmatched'}, 5/5 Link 4 slots OPEN, Arial-only 300-dpi PNG+PDF figure, reproduce.py --check byte-identical verification, pytest -I -B -p no:cacheprovider -W error, and byte-identical scratch mirror.",
+      "link4_slots_must_all_be_open": [
+        "short_range_gravity",
+        "proton_decay",
+        "axiverse_fa_and_superradiance",
+        "cosmological_neutrino_mass_sum",
+        "bao_dark_energy"
+      ]
+    }
+  },
+  "verdict_classes": [
+    "B1C-HIGH-L-CASE1-ALL-EVEN-HKTY-PASS",
+    "B1C-HIGH-L-CASE1-EVEN-M-HKTY-PASS",
+    "B1C-HIGH-L-CASE1-GEOM-ONLY",
+    "B1C-OBSTRUCTED-SCOPED",
+    "B1C-INCOMPLETE"
+  ],
+  "explicit_open_scope": [
+    "Local Case I SU(7)xSO(3) Higgsing and dim-4 R-parity violation remain OPEN (inherited from B6).",
+    "Global bulk Freed-Witten D7-brane flux quantization and exact K3/SO(8) divisor mobility remain OPEN (owned by B7).",
+    "Kahler moduli stabilization, de Sitter uplift, and full Link 4 Gate 5 predictions remain strictly OPEN."
+  ]
+}
