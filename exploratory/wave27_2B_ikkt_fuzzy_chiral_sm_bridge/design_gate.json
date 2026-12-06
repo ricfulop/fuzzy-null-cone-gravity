@@ -1,0 +1,89 @@
+{
+  "track_id": "W27-2B",
+  "title": "Direct Link 2 <-> Link 3 Unification: Chiral 3-Gen SM Fermions & Full Bosonic Stability on Internal Fuzzy K in 10D IKKT",
+  "frozen_date": "2026-12-06",
+  "git_baseline_sha": "86058231da7fe02bdb454ce7ff76a36a8bbbe6a9",
+  "branch": "research/wave27-2B-ikkt-fuzzy-chiral-sm-bridge-2026-12-06",
+  "fabricated_proxy_spectrum_allowed": false,
+  "primary_papers": {
+    "0712.0646": "Azuma, Bal, Nishimura (2008): The instability of intersecting fuzzy spheres",
+    "1107.0265": "Chatzistavrakidis, Steinacker, Zoupanos (2011): Intersecting branes and a standard model realization in matrix models",
+    "1305.5547": "Nishimura, Tsuchiya (2013): Realizing chiral fermions in the type IIB matrix model at finite N",
+    "1309.0650": "Steinacker, Zahn (2013): An index for intersecting branes in matrix models",
+    "1401.2020": "Steinacker, Zahn (2014): An extended standard model and its Higgs geometry from the matrix model",
+    "1401.7848": "Aoki, Nishimura, Tsuchiya (2014): Realizing three generations of the Standard Model fermions in the type IIB matrix model",
+    "1409.1440": "Steinacker, Zahn (2015): Self-intersecting fuzzy extra dimensions from squashed coadjoint orbits in N=4 SYM and matrix models",
+    "1504.05703": "Steinacker (2015): Chiral low-energy physics from squashed branes in deformed N=4 SYM",
+    "1803.07323": "Sperling, Steinacker (2018): Intersecting branes, Higgs sector, and chirality from N=4 SYM with soft SUSY breaking",
+    "1806.05907": "Sperling, Steinacker (2019): The fuzzy 4-hyperboloid H^4_n and higher-spin in Yang-Mills matrix models",
+    "2509.24753": "Manta, Steinacker (2025): Dynamical Covariant Quantum Spacetime with Fuzzy Extra Dimensions in the IKKT model",
+    "2609.08955": "Steinacker (2026): Quantum spacetime and gravity from the IKKT matrix model: an invitation"
+  },
+  "candidate_families": [
+    {
+      "id": "csz_abn_intersecting_fuzzy_spheres",
+      "description": "Intersecting fuzzy S^2 and S^2 x S^2 brane stacks in pure and Myers/CS-deformed 10D IKKT (1107.0265, 0712.0646)",
+      "papers": ["1107.0265", "0712.0646", "1309.0650"]
+    },
+    {
+      "id": "ant_squashed_s2_x_s2_3gen",
+      "description": "Five-stack intersecting fuzzy S^2 and squashed fuzzy S^2 x S^2 3-generation SM configuration (1305.5547, 1401.7848)",
+      "papers": ["1305.5547", "1401.7848"]
+    },
+    {
+      "id": "szs_squashed_su3_orbits_and_higgs",
+      "description": "Self-intersecting squashed SU(3) coadjoint orbits C_N[mu] (CP^2_N and C^6_N[(1,1)]) with Higgs condensates in deformed 10D IKKT / N=4 SYM (1409.1440, 1504.05703, 1803.07323)",
+      "papers": ["1409.1440", "1504.05703", "1803.07323"]
+    }
+  ],
+  "thresholds": {
+    "target_generations": 3,
+    "min_kk_gap": 1e-6,
+    "min_kk_gap_ratio": 10.0,
+    "exact_zero_tol": 1e-8,
+    "min_mirror_to_mw_ratio": 10.0,
+    "max_perturbative_g3_sq_over_g2_sq": 10.0,
+    "max_thooft_coupling": 12.566370614359172,
+    "target_k_Y": 1.6666666666666667,
+    "k_Y_tolerance": 0.05,
+    "anomaly_tolerance": 1e-12,
+    "target_yukawa_rank": 3,
+    "eom_residual_tol": 1e-8,
+    "tachyon_tol": -1e-8,
+    "nonlinear_energy_drop_tol": -1e-8,
+    "min_cutoff_count": 3
+  },
+  "criteria": {
+    "G1_chiral_3gen_and_mirror_decoupling": {
+      "PASS": "Exact 3 SM generations with positive KK gap (ratio >= 10 when near-zero), no off-shell ad-hoc warp factor, and either zero mirror fermions (|index| == 3) or mirrors dynamically decoupled at m_mirror/m_W >= 10 while preserving perturbative gauge couplings (g3^2/g2^2 <= 10, lambda_tHooft < 4*pi).",
+      "FAIL": "Wrong generation count, missing KK gap, relies on an off-shell warp factor, degenerate mirrors (index == 0 with m_mirror/m_W < 10), or mirror lifting forces non-perturbative coupling breakdown.",
+      "OPEN": "Required finite-matrix Dirac spectrum or mirror-mass ratio is missing."
+    },
+    "G2_gauge_anomaly_and_hypercharge": {
+      "PASS": "Contains SU(3)_c x SU(2)_L x U(1)_Y with zero chiral exotics, all SM cubic/mixed/gravitational anomalies vanish within 1e-12, |k_Y - 5/3| <= 0.05 with 0.1 <= g3^2/g2^2 <= 10, and every extra non-trace U(1) has an explicit derived mass mechanism.",
+      "FAIL": "Missing SM gauge group, chiral exotics present, uncancelled anomaly, k_Y deviates from 5/3 beyond tolerance or gauge coupling ratio diverges, or an unlifted massless extra U(1) remains.",
+      "OPEN": "Gauge algebra, anomaly, k_Y, or extra U(1) mass analysis is incomplete."
+    },
+    "G3_higgs_and_yukawa_rank": {
+      "PASS": "Bi-fundamental SU(2)_L Higgs doublet(s) exist, preserve chirality when condensed, and generate rank-3 Yukawa matrices for up quarks, down quarks, and charged leptons.",
+      "FAIL": "Missing light Higgs doublet, Higgs VEV destroys chirality, or any SM fermion sector has Yukawa rank < 3.",
+      "OPEN": "Higgs doublet or Yukawa rank determination is incomplete."
+    },
+    "G4_onshell_and_bosonic_hessian_stability": {
+      "PASS": "Exact chiral SM+Higgs background solves the equations of motion (residual <= 1e-8) without Link-2-breaking soft-SUSY fine-tuning, has a tachyon-free physical bosonic Hessian (min eigenvalue >= -1e-8), and suffers no nonlinear collapse along flat directions (delta V >= -1e-8).",
+      "FAIL": "Background is off-shell (residual > 1e-8), has a physical bosonic tachyon (min eigenvalue < -1e-8), suffers nonlinear decay along a flat mode (delta V < -1e-8), or requires explicit Link-2-breaking soft-SUSY fine-tuning.",
+      "OPEN": "Exact EOM residual or bosonic fluctuation Hessian is not yet computed."
+    },
+    "G5_no_proxy_and_cutoff_convergence": {
+      "PASS": "fabricated_proxy_spectrum_used is False and exact finite-matrix diagonalization is completed across >= 3 matrix cutoffs N_int.",
+      "FAIL": "Fewer than 3 matrix cutoffs diagonalized (fabricated_proxy_spectrum_used == True raises ValueError).",
+      "OPEN": "Cutoff count is not reported."
+    }
+  },
+  "verdict_classes": [
+    "IKKT_CHIRAL_SM_VIABLE",
+    "IKKT_MATTER_OBSTRUCTED_TACHYON_OR_MIRRORS",
+    "HOLD_EXACT_OPEN_GAP"
+  ],
+  "verdict_rule": "Return IKKT_CHIRAL_SM_VIABLE if at least one candidate family achieves PASS on G1, G2, G3, G4, and G5 with fabricated_proxy_spectrum_used == False. Else return IKKT_MATTER_OBSTRUCTED_TACHYON_OR_MIRRORS if every evaluated candidate family achieves PASS on G5 and FAIL on at least one of G1 (chiral/mirror obstruction) or G4 (on-shell/bosonic-tachyon/stability obstruction). Otherwise return HOLD_EXACT_OPEN_GAP."
+}

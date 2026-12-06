@@ -1,0 +1,63 @@
+{
+  "all_mutations_failed": true,
+  "axiom_free_theorems": 13,
+  "classical_choice": 0,
+  "external_imports": 0,
+  "lean_file": "IkktChiralSmObstruction.lean",
+  "live_mutations_count": 8,
+  "mutations": [
+    {
+      "failed_as_expected": true,
+      "mutation": "claim nonzero chiral index = 3",
+      "returncode": 1,
+      "theorem": "finite_n_chiral_index_zero"
+    },
+    {
+      "failed_as_expected": true,
+      "mutation": "claim commutator-squared trace vanishes for k=2",
+      "returncode": 1,
+      "theorem": "pure_ikkt_s2_comm_sq_positive"
+    },
+    {
+      "failed_as_expected": true,
+      "mutation": "claim ABN intersecting sphere k=5 is tachyon-free",
+      "returncode": 1,
+      "theorem": "abn_intersecting_s2_tachyon_k2_to_k5"
+    },
+    {
+      "failed_as_expected": true,
+      "mutation": "reverse CSZ tachyon inequality",
+      "returncode": 1,
+      "theorem": "csz_physical_hessian_tachyonic"
+    },
+    {
+      "failed_as_expected": true,
+      "mutation": "falsify SU(2)^2 B anomaly non-vanishing",
+      "returncode": 1,
+      "theorem": "sm_hypercharge_and_b_minus_l_anomalies_cancel"
+    },
+    {
+      "failed_as_expected": true,
+      "mutation": "relax k >= 2 bound to k >= 1 (where k_Y = 5/3)",
+      "returncode": 1,
+      "theorem": "ant_ky_obstruction_for_all_k_ge_2"
+    },
+    {
+      "failed_as_expected": true,
+      "mutation": "reverse 't Hooft non-perturbative bound at N=2",
+      "returncode": 1,
+      "theorem": "szs_n2_thooft_exceeds_4pi"
+    },
+    {
+      "failed_as_expected": true,
+      "mutation": "claim track verdict is VIABLE instead of OBSTRUCTED",
+      "returncode": 1,
+      "theorem": "w27_2b_verdict_is_obstructed"
+    }
+  ],
+  "native_decide": 0,
+  "sorry": 0,
+  "theorems": 13,
+  "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "warnings": 0
+}
