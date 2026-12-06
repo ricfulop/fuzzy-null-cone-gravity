@@ -1,0 +1,9 @@
+step	decision	reason	evidence
+M1	baseline reproduced as 5*sqrt(109)/7	worst (2,3) column of D(P_9) is the stretched pair |2,+-2>|3,+-3>	b=7.457361792079; |b-5sqrt109/7|=0.0e+00; exact d^2=2725/49
+M2	E family spectators are k=1 multi-graviton configurations	declared before the E sweep: with one k=1 spectator the at-edge set is empty whenever no shell cost lies in (B-6, B-3], a sparse-spectrum artifact	integer spectator costs from sums of omega(j) = 3, 6, 10, 15, ... cover every integer >= 18 (Frobenius number of {3,10} is 17)
+M2	A probe defect pinned in the geometric KMS state	detailed balance: P_KMS(clock depth >= 3) <= exp(-6 pi) for any exactly covariant dressing	P_KMS(top)=7.4573617793; b=7.4573617921; E_KMS=2.000000; K=2.000000
+M2	A_cyc removes the defect but breaks constraint covariance	cyclic dressing conserves (omega + h) mod n only	covariance commutator rel = [8.000000000000002, 16.000000000000004]
+M3	B_q and B_cl defect profiles equal the undeformed control C0	the Brown-York total-energy ceiling, not the corner algebra, sets the IR leakage	max |B_q - C0| = 2.2e-15; E = 2.0
+M4	U_q sewing is positive and subdivision invariant	Jones-admissible loop values give positive semidefinite link Grams with Verlinde rank; SU(2)_k F-moves are orthogonal	jones_ok=True; generic ghosts={1.2: 216, 1.5: 143, 1.7: 53, 1.8: 11, 1.9: 0}; Fq dev=2.0e-15
+M4	bounded clock charges cannot be glued without internal-interface entropy	matching leaves one free label per internal cell; only the cyclic Z_n charges admit a fusion-category gluing	max log excess A = 77.632
+M5	Wave 12 k_dS lock is a re-encoding of the input horizon area	k_lock = A_dS / (4 gamma) exactly; elasticity -1; ablated system solvable for every k	max |e+1| = 1.7e-34; Lambda-free roots log10 k = [0.8910751982997555, None, None]
