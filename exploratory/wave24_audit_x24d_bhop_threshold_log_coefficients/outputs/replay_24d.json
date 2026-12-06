@@ -1,0 +1,103 @@
+{
+  "base_is_ancestor": true,
+  "changed_pdf_metadata_only": {
+    "figures/gauge_demand_and_flat_supply.pdf": true
+  },
+  "commit": "8c59db6a7bffa1d39259aa48a05de15ac41808be",
+  "cpu_s_total": 8.4,
+  "figure_fonts": {
+    "gauge_demand_and_flat_supply.pdf": [
+      "ArialMT"
+    ]
+  },
+  "files_changed_by_replay": [
+    "figures/gauge_demand_and_flat_supply.pdf"
+  ],
+  "head": "8c59db6a7bffa1d39259aa48a05de15ac41808be",
+  "lean": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mutations": {
+      "phase": "compilation failed as expected",
+      "scalar_fixed_trace": "compilation failed as expected",
+      "tetra_bound": "compilation failed as expected"
+    },
+    "sorry": 0,
+    "theorems": 15,
+    "warnings": 0
+  },
+  "lean_mutations_live": 3,
+  "quarantined_ancestors": [],
+  "steps": [
+    {
+      "cpu_s": 1.7,
+      "load_1m_at_start": 15.91,
+      "returncode": 0,
+      "stdout_tail": [
+        "{'grades': {'freeze': 'OPEN', 'operators': 'OPEN', 'lifetimes': 'OPEN', 'gauge': 'OPEN', 'higgs': 'OPEN'}, 'gauge': 'UNDECIDED', 'M02': 'M02-CONDITIONAL', 'tier_A_grade': 'FAIL', 'tier_A': 'FAIL'}"
+      ],
+      "step": "reproduce_stage1",
+      "tries": 1,
+      "waited_s": 0,
+      "wall_s": 2.1
+    },
+    {
+      "cpu_s": 0.6,
+      "load_1m_at_start": 15.44,
+      "returncode": 0,
+      "stdout_tail": [
+        "{'grades': {'freeze': 'OPEN', 'operators': 'OPEN', 'lifetimes': 'OPEN', 'gauge': 'OPEN', 'higgs': 'OPEN'}, 'gauge': 'UNDECIDED', 'M02': 'M02-CONDITIONAL', 'tier_A_grade': 'FAIL', 'tier_A': 'FAIL'}"
+      ],
+      "step": "reproduce_stage2",
+      "tries": 1,
+      "waited_s": 0,
+      "wall_s": 0.7
+    },
+    {
+      "cpu_s": 2.8,
+      "load_1m_at_start": 15.44,
+      "returncode": 0,
+      "stdout_tail": [],
+      "step": "verify_lean",
+      "tries": 1,
+      "waited_s": 0,
+      "wall_s": 5.3
+    },
+    {
+      "cpu_s": 0.6,
+      "load_1m_at_start": 15.08,
+      "returncode": 0,
+      "stdout_tail": [],
+      "step": "plot",
+      "tries": 1,
+      "waited_s": 0,
+      "wall_s": 0.9
+    },
+    {
+      "collected": 175,
+      "counts": {
+        "error": 0,
+        "errors": 0,
+        "failed": 0,
+        "passed": 175,
+        "skipped": 0,
+        "warnings": 0
+      },
+      "cpu_s": 2.7,
+      "load_1m_at_start": 15.08,
+      "returncode": 0,
+      "step": "pytest",
+      "tries": 1,
+      "waited_s": 0,
+      "wall_s": 3.3
+    }
+  ],
+  "tracked_files": 27,
+  "tracked_large_files": [],
+  "tracked_pdfs": [
+    "figures/gauge_demand_and_flat_supply.pdf"
+  ]
+}
