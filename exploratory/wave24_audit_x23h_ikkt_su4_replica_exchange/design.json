@@ -1,0 +1,15 @@
+{
+  "brief_sha256": "0f696d2abd1df358d0106450378c26f76f7418984d90996cc70449692c6a3e6d",
+  "sampler_commit": "800aa0442b12bd35f9edfc3cb715c09e730dd58f",
+  "sampler_path": "exploratory/wave23_audit_x18d_ikkt_unprotected_mc/sampler.py",
+  "sampler_sha256": "706f629e113c9a4ee69d7b2f9f2d24fdb64bd4d4ffe8d1af9f61b9e91dc58fe1",
+  "runs": {
+    "su3": {"n": 3, "omegas": [3.85,4.2,4.77,5.24,5.68,6.14,6.54,6.90,7.27,7.64,8.0], "starts": [1,2,3,1,2,3,1,2,3,1,2], "seed": 240823, "sweeps": 4200, "burn": 300, "cpu_limit": 5400},
+    "su4_high": {"n": 4, "omegas": [8.0], "starts": [4], "seed": 240824, "sweeps": 7600, "burn": 600, "cpu_limit": 4200},
+    "su4_low": {"n": 4, "omegas": [4.2], "starts": [4], "seed": 240825, "sweeps": 2800, "burn": 500, "cpu_limit": 3000}
+  },
+  "chunk_sweeps": 200,
+  "chunk_cpu_limit": 1200,
+  "design": "X18D Model and Verlet unchanged. Reuse 23H SU3 warm-up rung geometry rounded to two decimals; add 3.85 mobile end. Local step min(0.095,0.60/Omega), trajectory length uniform 0.5–1.5 times 8.886/Omega rounded to steps. Alternate disjoint swaps with Metropolis at both slots. Fixed sizes, abort at CPU caps, no target-based tuning. SU4 direct starts conditional on irreducible basin; limited low-Omega comparison only.",
+  "m1": "Require at least 4 full independent trips, at least two distinct initially reducible walkers labelled independently at both a low-end non-irrep after initialization and at a later top arrival after visiting bottom, 200 after-burn top samples from such arrivals, at least three nonempty blocks spanning at least three median completed trip durations and at least 50 sweeps, gate SE <= 0.15 and |z| <= 2, X3 and X10 |z| <= 2.24 versus X18D. No observed high-end rare returns or exact mixing theorem required. If the archival frozen checks pass but independent evidence is insufficient, grade with scope; a material contrary result or archival failure leaves M1 unresolved."
+}
