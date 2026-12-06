@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D117).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D118).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -55,7 +55,7 @@ Scope so far:
     gates by reference (D50), never as a decimal: each record equals its gate entry, rebuilds its radicands and certified
     bracket, and no bracket or long decimal appears in the handoff. It kills M5 and M24, the two mutants it measures.
 
-Outside this work (later slices): mutants M34 to M37, M40 and M41 (M1 to M32, M33, M38, M39 and M42 are registered).
+Outside this work (later slices): mutants M35 to M37, M40 and M41 (M1 to M34, M38, M39 and M42 are registered).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
 bracket, and a bracket is used only when Rule E certifies it. Importing this module writes nothing.
@@ -203,6 +203,10 @@ _STEP3_BOUNDARY_LABEL = contextvars.ContextVar("e_cosmo_step3_boundary_label", d
 # instead of raising ValueError. Scalar validation, the point rule, the 3x guards and the well-formed paths are unchanged. False outside a
 # run; run_checks sets it for the M32 run only.
 _MALFORMED_UNRESOLVED = contextvars.ContextVar("e_cosmo_malformed_unresolved", default=False)
+# D118: the M34 switch of the run in progress (calcite #11196: M34 alone on D117 64e442b2): the default joint 3x guard reads lightest_hi
+# instead of lightest_lo. The operand only: the diagnostic text, the M34 control (guard_bound "hi") and the rest of classify_joint are
+# unchanged. False outside a run; run_checks sets it for the M34 run only.
+_JOINT_GUARD_HI = contextvars.ContextVar("e_cosmo_joint_guard_hi", default=False)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
@@ -328,6 +332,8 @@ MUTANTS = {
     "M32": ("malformed_unresolved", "the malformed bound checks return UNRESOLVED_INTERVAL, not ValueError: reversed sum bounds in "
                                     "either route, and a missing or reversed lightest bound in the joint route; scalar validation, the "
                                     "point rule, the 3x guards and the well-formed paths are unchanged"),
+    "M34": ("joint_guard_hi", "the joint 3x guard reads lightest_hi instead of lightest_lo for the default guard bound (the operand "
+                             "only: the diagnostic text, the M34 control and the rest of classify_joint are unchanged)"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -407,7 +413,12 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              # lightest_hi) and I40 (a joint with lightest_hi missing), each from RAISE_ValueError to UNRESOLVED_INTERVAL. The measured
              # kill set reads T6 (the battery row sum_lo above sum_hi, which no longer raises) and T28 (I38, I39 and I40). I18 and B16
              # keep their 3x raises.
-             "M32": ["T28", "T6"]}
+             "M32": ["T28", "T6"],
+             # M34 (D118): measured under the mutant (calcite #11196, gate order, operand only); not a gate name. Its one label flip is
+             # I42 (a joint with sum_hi equal to 3 x lightest_lo and a larger lightest_hi), FAIL_OSC to RAISE_ValueError, with the
+             # unchanged text "3x guard on lightest_lo" as its reason. The measured kill set is T28 alone: its I42 line, and its
+             # changed-set line, which reads [] because the default and the explicit hi reading now agree.
+             "M34": ["T28"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes. T6 joined at D91 with M10:
 # no mutant before M10 changes a guard, so no kill set before D91 changes. T16 joined at D95 with M16: no mutant before M16
@@ -432,6 +443,7 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
 # too, and no check reads it (the D77 and D82 gap). The step (iii) switch is off outside an M31 run.
 # M32 (D117) adds no check either: T6 and T28 already read the battery row and the three malformed fixtures that it moves, and the
 # malformed switch is off outside an M32 run.
+# M34 (D118) adds no check either: T28 already reads I42 and the M34 control, and the joint guard switch is off outside an M34 run.
 KILL_CHECKS =("constants", "rule_b", "T6", "T16", "T31", "T31_partition", "T31_handoff", "T32", "T33", "points", "rows",
                "T34", "T28", "T17", "T24", "T22", "T14", "T23")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -1318,7 +1330,8 @@ def classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi
     are equal (M15 is contact="v21", D75). _CORNER_CONSENSUS (M17, D98) replaces the rule after the equal-bounds branch by
     corner_consensus for the M17 run only, with no hull check. _JOINT_HULL_OFF (M22, D108) turns both hull exits off for the M22
     run only, so the joint returns UNRESOLVED_INTERVAL. M32 (D117) makes its three malformed-bound checks (a missing or reversed
-    lightest bound, and reversed sum bounds) return UNRESOLVED_INTERVAL, for the M32 run only."""
+    lightest bound, and reversed sum bounds) return UNRESOLVED_INTERVAL, for the M32 run only. M34 (D118) makes the 3x guard
+    read lightest_hi for the default guard bound, for the M34 run only; the diagnostic text keeps guard_bound."""
     one_of("ordering", ordering, ORDERINGS)
     one_of("cosmology", cosmology, COSMOLOGIES)
     one_of("guard_bound", guard_bound, GUARD_BOUNDS)
@@ -1339,7 +1352,7 @@ def classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi
         if _MALFORMED_UNRESOLVED.get():   # M32 (D117): reversed sum bounds are UNRESOLVED_INTERVAL, M32 run only
             return "UNRESOLVED_INTERVAL"
         raise ValueError("sum_lo above sum_hi")
-    guard_x = lightest_lo if guard_bound == "lo" else lightest_hi
+    guard_x = lightest_lo if (guard_bound == "lo" and not _JOINT_GUARD_HI.get()) else lightest_hi   # M34 (D118): the default joint guard reads lightest_hi, M34 run only; the message keeps guard_bound
     guard_sum = sum_lo if _SUM_LO_3X.get() else sum_hi   # M29 (D115): the joint 3x guard reads sum_lo, M29 run only
     if three_x_rejects(guard_sum, guard_x):
         raise ValueError("3x guard on lightest_%s" % guard_bound)
@@ -2365,9 +2378,11 @@ def run_checks(gate28, gate29, mutant=None):
     sum_lo_3x_token = _SUM_LO_3X.set(kind == "sum_lo_3x")   # M29 (D115): the interval and joint 3x guards read sum_lo, M29 run only
     step3_token = _STEP3_BOUNDARY_LABEL.set(kind == "step3_boundary")   # M31 (D116): step (iii) returns UNRESOLVED_BOUNDARY_OR_STRADDLE, M31 only
     malformed_token = _MALFORMED_UNRESOLVED.set(kind == "malformed_unresolved")   # M32 (D117): malformed bounds return UNRESOLVED_INTERVAL, M32 only
+    joint_guard_token = _JOINT_GUARD_HI.set(kind == "joint_guard_hi")   # M34 (D118): the joint 3x guard reads lightest_hi, M34 only
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _JOINT_GUARD_HI.reset(joint_guard_token)
         _MALFORMED_UNRESOLVED.reset(malformed_token)
         _STEP3_BOUNDARY_LABEL.reset(step3_token)
         _SUM_LO_3X.reset(sum_lo_3x_token)
@@ -2511,6 +2526,8 @@ def _run_checks(gate28, gate29, mutant=None):
             pass                     # M31 (D116): classify_interval's step (iii) reads the boundary label switch, which run_checks sets
         elif kind == "malformed_unresolved":
             pass                     # M32 (D117): classify_interval and classify_joint read the malformed switch, which run_checks sets
+        elif kind == "joint_guard_hi":
+            pass                     # M34 (D118): classify_joint's 3x guard reads the joint guard switch, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -2602,7 +2619,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D117",
+        "decision": "D118",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -2630,7 +2647,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M26, M27, M28, M29, M30, M31, M32, M33, M38, M39 and M42 are "
+        "open_in_slice_1": ["M35-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M26, M27, M28, M29, M30, M31, M32, M33, M34, M38, M39 and M42 are "
                             "registered)"],
     }
 

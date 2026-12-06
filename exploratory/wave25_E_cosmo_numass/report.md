@@ -2039,3 +2039,21 @@ Tests. 362 passed under -W error with 0 skipped, against 354 at D116: seven M32 
 Still open in this slice: M34 to M37, M40 and M41, each for calcite's review in gate order. M34 is held.
 
 Commands from this folder: OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (362 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, fifty-seventh commit (E-cosmo D118)
+
+Calcite ruled on #11196 that M34 runs alone, on D117 at 64e442b2, as an operand-only switch, with the diagnostic text and the T28 control kept. Under the mutant, the default joint 3x guard reads lightest_hi where it read lightest_lo. The switch _JOINT_GUARD_HI is set by run_checks for the M34 run only. The explicit guard_bound "hi" control and every other path are unchanged, and the message keeps guard_bound.
+
+Measured on 64e442b2 plus this change: one label flip, I42 (a joint whose sum_hi equals 3 x lightest_lo, with a larger lightest_hi), from FAIL_OSC to RAISE_ValueError. Its reason becomes "3x guard on lightest_lo", the unchanged text. I18 and I34 keep their joint 3x raises, B16 keeps its point raise, and the explicit hi control still reads "3x guard on lightest_hi" for I42. No other fixture flips.
+
+Kill set: T28 alone, with two lines: the I42 mismatch ("classify_joint gives RAISE_ValueError, the gate expects FAIL_OSC") and an empty changed set ("the guard on lightest_hi changes [], the gate names I42 only"). M34 adds no check. The T34_gap_claim line is FAIL at the baseline as well, so it is not a kill. The T6 battery, T21, T34 and the edges are unchanged.
+
+Records that move in mutant runs only: the joints record, for the label and reason of I42 (FAIL_OSC to RAISE_ValueError, and the reason becomes "3x guard on lightest_lo"). The interval, subregion, reported, partition, handoff, sum-only floor and edge records are unchanged. Gate design_gate_v2_9.json is unchanged.
+
+Results sha256 7d6c979690192217e427eb9147e98c9adc751b52a6dca1ca8972eed0c739b5d6 (was 97b93320b6cf42787ed5d604ff5366405fe817c91e7f953650deeb4c4dfdf614). A scratch check against the committed D117 record confirms that only the decision, the open list and the new M34 mutant entry differ. The M34 kill equals its expected list (T28), and all 42 mutants are as expected.
+
+Tests. 369 passed under -W error with 0 skipped, against 362 at D117: six M34 tests (the switch; the I42 flip; the diagnostic text, the explicit hi control and the I18 and I34 raises; the kill set and gate; the T6 battery, T21, T34, the sum-only floors and the edges; the joints record) and one kill-table case.
+
+Still open in this slice: M35 to M37, M40 and M41, each for calcite's review in gate order.
+
+Commands from this folder: OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (369 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.

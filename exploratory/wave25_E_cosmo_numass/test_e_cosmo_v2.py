@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D117).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D118).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -925,6 +925,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M29", ["T23", "T24", "T28"]),
     ("M31", ["T17", "T24"]),
     ("M32", ["T28", "T6"]),
+    ("M34", ["T28"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -3722,6 +3723,135 @@ def test_M32_moves_only_the_joints_record_and_only_three_fields_of_I38_I39_and_I
         assert sorted(f for f in b if b[f] != m[f]) == M32_JOINT_FIELDS, fid
         assert (b["label"], m["label"], m["M34_label"], m["reason"]) == (
             rp.RAISE, "UNRESOLVED_INTERVAL", "UNRESOLVED_INTERVAL", None), fid
+    assert base["intervals"] == under["intervals"]
+    assert base["subregions"] == under["subregions"]
+    assert base["reported"] == under["reported"]
+    assert base["partition"] == under["partition"]
+
+
+# ---------------------------------------------------------------- M34, the joint 3x guard reads lightest_hi for the default bound (D118)
+
+# calcite #11196 rules that M34 runs alone on D117 64e442b2, as an operand-only change: the default joint 3x guard reads lightest_hi
+# where it read lightest_lo. The diagnostic text keeps guard_bound, and the explicit guard_bound "hi" control is unchanged, so under
+# the mutant the default and the control agree. Measured on 64e442b2 plus this change: exactly one fixture flips, I42, from FAIL_OSC to
+# RAISE_ValueError with the text "3x guard on lightest_lo". I18, I34 and B16 keep their raises, the T6 battery is unchanged, and T28
+# fails on two lines: the I42 mismatch and an empty changed set. The only record that moves is the joints record, for the label and
+# reason of I42. M34 adds no check.
+M34_FLIPS = ["I42"]
+M34_KILLS = ["T28"]
+M34_JOINT_FIELDS = ["label", "reason"]
+M34_T28_LINES = ["I42: classify_joint gives RAISE_ValueError, the gate expects FAIL_OSC",
+                 "the guard on lightest_hi changes [], the gate names I42 only"]
+
+
+def _m34_on():
+    return rp._JOINT_GUARD_HI.set(True)
+
+
+def _m34_off(token):
+    rp._JOINT_GUARD_HI.reset(token)
+
+
+def test_M34_the_switch_is_off_outside_a_run_and_on_only_inside_one(gates):
+    assert rp._JOINT_GUARD_HI.get() is False
+    token = _m34_on()
+    try:
+        assert rp._JOINT_GUARD_HI.get() is True
+        assert rp._MALFORMED_UNRESOLVED.get() is False and rp._SUM_LO_3X.get() is False   # M34 leaves the other switches alone
+    finally:
+        _m34_off(token)
+    assert rp._JOINT_GUARD_HI.get() is False
+
+
+def test_M34_flips_exactly_I42_from_FAIL_OSC_to_RAISE_ValueError(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    base = _all_outcomes(gate29, th)
+    token = _m34_on()
+    try:
+        m34 = _all_outcomes(gate29, th)
+    finally:
+        _m34_off(token)
+    assert sorted(i for i in base if base[i] != m34[i]) == M34_FLIPS
+    assert base["I42"] == "FAIL_OSC"
+    assert m34["I42"] == rp.RAISE
+
+
+def test_M34_keeps_the_diagnostic_text_the_explicit_hi_control_and_the_I18_and_I34_raises(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    by = {fx["id"]: fx for fx in gate29["interval_fixtures"]}
+    ids = ["I18", "I34", "I42"]
+
+    def joint(fid, guard_bound="lo"):
+        return tuple(rp.joint_outcome(by[fid], guard_bound=guard_bound, th=th))
+
+    base_lo = {fid: joint(fid) for fid in ids}
+    base_hi = {fid: joint(fid, "hi") for fid in ids}
+    assert base_lo == {"I18": (rp.RAISE, "3x guard on lightest_lo"), "I34": (rp.RAISE, "3x guard on lightest_lo"),
+                       "I42": ("FAIL_OSC", None)}
+    assert base_hi["I42"] == (rp.RAISE, "3x guard on lightest_hi")
+    token = _m34_on()
+    try:
+        m34_lo = {fid: joint(fid) for fid in ids}
+        m34_hi = {fid: joint(fid, "hi") for fid in ids}
+    finally:
+        _m34_off(token)
+    assert m34_lo == {"I18": (rp.RAISE, "3x guard on lightest_lo"), "I34": (rp.RAISE, "3x guard on lightest_lo"),
+                      "I42": (rp.RAISE, "3x guard on lightest_lo")}
+    assert m34_hi == base_hi                      # the explicit hi control reads lightest_hi under both
+
+
+def test_M34_fails_the_measured_kill_set_T28_only_and_no_other_check_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    base_fails, _ = rp.run_checks(gate28, gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M34")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M34_KILLS
+    for name in rp.KILL_CHECKS:
+        if name not in M34_KILLS:
+            assert fails[name] == [], name
+    assert fails["T34_gap_claim"] == base_fails["T34_gap_claim"]   # T34_gap_claim fails at the baseline too, so it is not a kill
+    assert fails["T28"] == M34_T28_LINES
+    assert rp._JOINT_GUARD_HI.get() is False      # run_checks resets the switch
+
+
+def test_M34_leaves_the_T6_battery_T21_T34_the_sum_only_floors_and_the_edges_unchanged(gates):
+    gate28, gate29 = gates
+    th = rp.thresholds(gate29)
+
+    def result(call):
+        try:
+            return ("returned", call())
+        except (TypeError, ValueError) as err:
+            return ("raised", type(err).__name__, str(err))
+
+    rows = rp.t6_battery(th)
+    base = {name: result(call) for name, call, _, _ in rows}
+    token = _m34_on()
+    try:
+        m34 = {name: result(call) for name, call, _, _ in rows}
+    finally:
+        _m34_off(token)
+    assert m34 == base                            # every T6 battery row, the joint 3x guard rows among them, is unchanged
+    _, base_rec = rp.run_checks(gate28, gate29)
+    fails, under = rp.run_checks(gate28, gate29, "M34")
+    assert fails["T21"] == [] and fails["T34"] == []
+    assert under["sum_only_floors"] == base_rec["sum_only_floors"]
+    assert under["edges"] == base_rec["edges"]
+
+
+def test_M34_moves_only_the_joints_record_and_only_the_label_and_reason_of_I42(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    _, under = rp.run_checks(gate28, gate29, "M34")
+    assert sorted(k for k in set(base) | set(under) if base.get(k) != under.get(k)) == ["joints"]
+    assert sorted(k for k in base["joints"] if base["joints"][k] != under["joints"][k]) == M34_FLIPS
+    b, m = base["joints"]["I42"], under["joints"]["I42"]
+    assert sorted(f for f in b if b[f] != m[f]) == M34_JOINT_FIELDS
+    assert (b["label"], b["reason"], m["label"], m["reason"], m["M34_label"]) == (
+        "FAIL_OSC", None, rp.RAISE, "3x guard on lightest_lo", rp.RAISE)
     assert base["intervals"] == under["intervals"]
     assert base["subregions"] == under["subregions"]
     assert base["reported"] == under["reported"]
