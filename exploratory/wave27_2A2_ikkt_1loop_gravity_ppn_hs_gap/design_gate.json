@@ -1,0 +1,21 @@
+{
+  "track": "W27-2A2",
+  "base": "86058231da7fe02bdb454ce7ff76a36a8bbbe6a9",
+  "branches": ["A", "B", "C"],
+  "fabricated_proxy_spectrum_used": false,
+  "gates": {
+    "stationarity": "Controlled UV-finite Lorentzian one-loop saddle with no uncancelled quadratic or quartic UV tadpole",
+    "newton": "Finite strictly positive inverse Newton constant on that saddle",
+    "exchange": "Exactly two positive-residue helicities, trace coefficient -1/2, strict Cassini bound, zero physical ghost or tachyon poles including all extra and compact trace scalars",
+    "higher_spin": "Both spin 3 and spin 4 have mass over H at least 10 or each failing the mass target has exact IR stress-source decoupling from the same kernel",
+    "dispersive": "Passes the specified W26-1 dispersive bounds using matched Wilson coefficients"
+  },
+  "helicity_count": 2,
+  "trace_coefficient": "-1/2",
+  "strict_cassini_bound": "23/1000000",
+  "minimum_mass_over_H": 10,
+  "SAVE_IKKT_ONE_LOOP_GRAVITY": "At least one branch has exact passing evidence for every gate",
+  "SCOPED_OBSTRUCTION_IKKT_ONE_LOOP": "All three branches have a hard physical failure established by exact symbolic algebra and finite-N exact matrix or heat-kernel calculation, with key algebra machine-checked in Pure-Init Lean 4.36.0",
+  "HOLD_EXACT_OPEN_GAP": "At least one undecided branch has an explicitly unavailable integral or nonperturbative input, and no branch passes all gates",
+  "evidence_rule": "A conclusive grade cannot rely on a proxy or missing value. Downstream gates on an exactly excluded branch are immaterial to its exclusion."
+}
