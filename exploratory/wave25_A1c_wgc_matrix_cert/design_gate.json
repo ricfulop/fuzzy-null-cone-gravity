@@ -1,0 +1,177 @@
+{
+  "schema_version": "wave25-a1c-wgc-matrix-design-gate-v1",
+  "track_id": "wave25_A1c_wgc_matrix_cert",
+  "owner": "vertex",
+  "created_date": "2026-12-05",
+  "branch": "research/wave25-A1c-wgc-matrix-cert-2026-12-05",
+  "scratch_mirror_dir": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave25-A1c-wgc-matrix-cert-2026-12-05",
+  "parent_baseline": {
+    "origin_main_commit": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+    "required_ancestor": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "quarantined_commits_must_not_be_ancestors": [
+      "c3c4dca",
+      "a0a5f68",
+      "417c8be"
+    ],
+    "frozen_companion_lane_untouched": {
+      "branch": "research/wave25-XA1-ex2-beta-g2-cert-2026-12-04",
+      "commit": "6503cf1390a0f920cd61f5a6dd5752231faaf6b1",
+      "note": "Strictly frozen untouched during cross-family audit; zero edits."
+    }
+  },
+  "primary_reference": {
+    "arxiv_id": "2203.08164v2",
+    "authors": "Henriksson, McPeak, Russo, Vichi (2022)",
+    "title": "Bounding Violations of the Weak Gravity Conjecture",
+    "equations_covered": [
+      "Eq. (1.1)-(1.2) Einstein-Maxwell 4-derivative EFT & black hole WGC inequalities",
+      "Eq. (1.10)-(1.11) Reissner-Nordstrom extremality shift 4*alpha_1 - beta/M_P^2",
+      "Eq. (2.12)-(2.15) Low-energy helicity amplitude matrix L(s,t,u)",
+      "Eq. (3.3)-(3.10) Full five-sum-rule coupled 2x2 matrix system (I_g, I_f, I_h, I_0, I_{beta^2})",
+      "Footnote 16 (p. 33) Decoupled linear-beta bound at g_2 = 0",
+      "Appendix A Eq. (A.1)-(A.35) Wigner d-function partial-wave matrices V^0, V^+, V^-, V^o"
+    ],
+    "errata_targeted": {
+      "erratum_1_ibeta2_3_sign": {
+        "printed_eqs": ["Eq. (3.7)", "Eq. (3.9)", "Eq. (3.10)"],
+        "printed_defect": "V^+_{22} prints I_{beta^2,2} + I_{beta^2,3} and V^o prints I_{beta^2,2} - I_{beta^2,3}, leaving a non-integrable double pole +1/(2*(1-y)^2) at y=1 (m=M, p=M) on every spin l >= 2.",
+        "first_principles_fix": "From I_{beta^2} = -(1/4) L_{23}|_{s=0} + (1/4) sum_{p>=2} u^p tilde_g_{p,1} via Eq. (2.15), (A.12), (A.23): V^+_{22} = I_{beta^2,2} - I_{beta^2,3} (even l >= 2) and V^o = I_{beta^2,2} + I_{beta^2,3} (odd l >= 3), cancelling both double and single poles at y=1 identically into a pure polynomial in y."
+      },
+      "erratum_2_footnote16_linear_beta": {
+        "printed_location": "Section 3.3 Footnote 16 (p. 33)",
+        "printed_text": "M^2 |beta| > 267.1 log(M/m_IR)",
+        "printed_defect": "Inequality direction '>' is reversed (must be '<='), and exact 2x2 matrix PSD achieves M^2 |beta| <= c1_lin * log(M/m_IR) + c0_lin with c1_lin <= 26.0 (>10x tighter than 267.1)."
+      }
+    }
+  },
+  "conventions_and_constants": {
+    "metric_signature": "(-,+,+,+) MTW mostly-plus (harmonized with A5 & HMRV 2203.08164v2)",
+    "alpha_em_exact": "1/137.035999084",
+    "M_P_GeV_exact": "2.43536e18",
+    "H0_GeV_exact": "1.43692352e-42",
+    "m_e_GeV_exact": "0.51099895e-3",
+    "M_W_GeV_exact": "80.377",
+    "m_pi_charged_GeV_exact": "0.13957039",
+    "hadron_box_rel_g2": "0.02",
+    "a5_shared_mir_over_M_scales": {
+      "H0_over_me": "143692352e-50/51099895e-11",
+      "1e-10": "1/10000000000",
+      "1e-6": "1/1000000"
+    },
+    "a5_binding_lumen_r2_caps_tilde": {
+      "H0_over_me": 2539355299168082207482407,
+      "1e-10": 234817,
+      "1e-6": 504
+    }
+  },
+  "pinned_sm_inputs_sha256": {
+    "beta_g2_handoff.json": "ad2fd3d418e1ca30fafe95c44d0b53a6cb462d9bf4df4f86a9859a6a852caafc",
+    "g2_g3_results.json": "1b3802b847f7a60f5ef4f6fb234a4b1fe250026c2c56b1b4dfa74e98e56a89f4",
+    "sm_light_spectrum_v1.json": "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08",
+    "w_sector_v1.json": "b34bd3e93279a0ce9e27ddfb5cc8757a2f2a61715e1268868cc971bae552fa4f"
+  },
+  "stage_thresholds": {
+    "E1_five_sum_rule_algebra": {
+      "required_even_spins": [0, 2, 4, 6, 8],
+      "required_odd_spins": [3, 5, 7],
+      "require_all_five_zero_residual": true,
+      "require_ibeta2_3_printed_double_pole_confirmed": true,
+      "require_z2_x_z2_em_duality_verified": true,
+      "require_tree_uv_completions_matched": true,
+      "require_footnote16_sign_typo_recorded": true
+    },
+    "E2_allspin_wgc_and_matrix_cert": {
+      "min_l_cut": 100,
+      "max_x0_rational": "1/10",
+      "min_t4_spot_checks_per_functional": 5,
+      "benchmarks": {
+        "pure_g2_sharp": {
+          "matrix_psd_required": false,
+          "f3_free_required": false,
+          "h3_free_required": false,
+          "exact_duality_boundary_l0_vm0": false,
+          "max_c1_eff_rational": "26",
+          "wave25_ex1_benchmark_rational": "2801/100"
+        },
+        "wgc_electric_f3_free": {
+          "matrix_psd_required": false,
+          "f3_free_required": true,
+          "h3_free_required": false,
+          "exact_duality_boundary_l0_vm0": true,
+          "max_c1_eff_rational": "32"
+        },
+        "wgc_ray_half_f3_free": {
+          "matrix_psd_required": false,
+          "f3_free_required": true,
+          "h3_free_required": false,
+          "exact_duality_boundary_l0_vm0": false,
+          "max_c1_eff_rational": "29"
+        },
+        "wgc_ray_three_quarter_f3_free": {
+          "matrix_psd_required": false,
+          "f3_free_required": true,
+          "h3_free_required": false,
+          "exact_duality_boundary_l0_vm0": false,
+          "max_c1_eff_rational": "61/2"
+        },
+        "lin_beta_matrix": {
+          "matrix_psd_required": true,
+          "f3_free_required": false,
+          "h3_free_required": true,
+          "exact_duality_boundary_l0_vm0": false,
+          "max_c1_eff_rational": "26",
+          "hmrv_footnote16_printed_rational": "2671/10"
+        },
+        "full_rn_wgc_matrix": {
+          "matrix_psd_required": true,
+          "f3_free_required": true,
+          "h3_free_required": true,
+          "exact_duality_boundary_l0_vm0": true,
+          "max_c1_eff_rational": "105"
+        }
+      },
+      "require_matrix_det_mutation_control_rejected": true,
+      "require_exact_dyadic_outward_rounding": true
+    },
+    "E3_sm_rn_wgc_and_ir_ceilings": {
+      "max_sm_recomp_rel_err": 1e-13,
+      "required_scales": ["M_eq_me_primary", "M_eq_2me_secondary"],
+      "required_a5_mir_schemes": ["H0_over_me", "1e-10", "1e-6"],
+      "require_all_sm_inside_all_benchmarks": true,
+      "require_exact_dyadic_outward_rounding": true
+    },
+    "E4_lean4_verification": {
+      "required_lean_version": "4.36.0",
+      "required_exact_imports": ["Init"],
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "min_theorem_count": 22,
+      "min_axiom_free_theorem_count": 6,
+      "min_live_mutations": 10,
+      "require_zero_warnings": true,
+      "require_zero_sorry_or_admit": true,
+      "require_zero_native_decide": true
+    },
+    "E5_packaging_and_honest_scope": {
+      "required_figures": [
+        "figures/fig1_wgc_g2_f2_plane_and_ibeta2_erratum.png",
+        "figures/fig1_wgc_g2_f2_plane_and_ibeta2_erratum.pdf",
+        "figures/fig2_matrix_psd_rn_wgc_and_lin_beta.png",
+        "figures/fig2_matrix_psd_rn_wgc_and_lin_beta.pdf"
+      ],
+      "require_arial_only_pdf_fonts": true,
+      "require_100pct_leaf_tamper_coverage": true,
+      "link1_pass_claimed": false,
+      "link1_full_pass_granted": false,
+      "honest_scope_disclosures_required": [
+        "Tree-level / weakly coupled EFT dispersion relations (HMRV 2203.08164v2 assumptions: Regge < s^2, weak coupling, IR cutoff m_IR)",
+        "Couples all 5 photon-gravity dispersion relations (I_g, I_f, I_h, I_0, I_{beta^2}) with non-diagonal 2x2 matrix PSD V^+ >= 0; external hh and h-psi scattering sectors remain tracked in A2d and A3f/A3g, so link1_full_pass_granted remains false."
+      ]
+    }
+  },
+  "verdict_classes": {
+    "PASS": "A1C_UNCONDITIONAL_WGC_MATRIX_CERTIFIED",
+    "PARTIAL": "A1C_PARTIAL_CERTIFIED",
+    "OBSTRUCTED": "A1C_OBSTRUCTED",
+    "NOT_RUN": "A1C_NOT_RUN"
+  }
+}

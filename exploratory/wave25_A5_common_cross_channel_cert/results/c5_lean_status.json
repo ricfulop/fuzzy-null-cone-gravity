@@ -1,0 +1,103 @@
+{
+  "axiom_free_theorem_count": 8,
+  "axioms_used": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "compiled_ok": true,
+  "gate": "C5",
+  "guarded_grade": {
+    "grade": "CERTIFIED",
+    "reason": "Lean 4.36.0 pure-Init clean (27 theorems, 9 mutations killed)"
+  },
+  "lean_file": "lean/CommonCrossChannel.lean",
+  "lean_file_sha256": "ecf29b6ad62480f866833d61441499f97bf6a4d662a98e93909e1404201be8f5",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "live_mutations_escaped": 0,
+  "live_mutations_killed": 9,
+  "live_mutations_total": 9,
+  "mutations": [
+    {
+      "id": "mut01_pumice_1702_false_psd_claim",
+      "killed": true,
+      "returncode": 1
+    },
+    {
+      "id": "mut02_pumice_2819_false_3x3_pos_det",
+      "killed": true,
+      "returncode": 1
+    },
+    {
+      "id": "mut03_scalar_cs_ratio_wrong",
+      "killed": true,
+      "returncode": 1
+    },
+    {
+      "id": "mut04_dirac_cs_ratio_wrong",
+      "killed": true,
+      "returncode": 1
+    },
+    {
+      "id": "mut05_w_boson_cs_ratio_wrong",
+      "killed": true,
+      "returncode": 1
+    },
+    {
+      "id": "mut06_flip_kernel_crossing_even_false",
+      "killed": true,
+      "returncode": 1
+    },
+    {
+      "id": "mut07_coord_factor_lumen_exceeds_vertex",
+      "killed": true,
+      "returncode": 1
+    },
+    {
+      "id": "mut08_erratum60_forge_full_pass_true",
+      "killed": true,
+      "returncode": 1
+    },
+    {
+      "id": "mut09_pumice_3185_false_J0_4_positive",
+      "killed": true,
+      "returncode": 1
+    }
+  ],
+  "native_decide_count": 0,
+  "pumice_counterexample_formalized": true,
+  "schema_version": "wave25-a5-c5-lean-v1",
+  "single_weight_psd_cone_formalized": true,
+  "sorry_count": 0,
+  "theorem_count": 27,
+  "theorems": [
+    "thm01_psd2_quadratic_form_nonneg",
+    "thm02_psd2_single_weight_scaling",
+    "thm03_psd2_cone_additivity",
+    "thm04_single_common_weight_two_node_psd",
+    "thm05_pumice_1702_separate_weights_counterexample",
+    "thm06_pumice_2819_3x3_pairwise_insufficient",
+    "thm07_scale_coupling_invariance_cs_ratio",
+    "thm08_scalar_pp_gram_strictly_pd",
+    "thm09_dirac_pp_gram_strictly_pd",
+    "thm10_w_boson_pp_gram_strictly_pd",
+    "thm11_dirac_and_w_parity_blocks_psd",
+    "thm12_susy_n1_n2_n4_allplus_cancellations",
+    "thm13_neutral_boson_diagonal_widens_det",
+    "thm14_wick_sign_flip_invariance_beta_sq",
+    "thm15_beta_mostly_plus_spin_rule_exact",
+    "thm16_factor16_cutoff_scaling_exact",
+    "thm17_crossing_odd_flip_kernel_identity",
+    "thm18_exact_G2_H0_over_me_rational",
+    "thm19_conservative_coord_factor_ordering",
+    "thm20_common_bmax_intersection_lower_bound",
+    "thm21_c3_exact_integer_cube_ceilings",
+    "thm22_rn_wgc_positiveness_under_hierarchy",
+    "thm23_a5_verdict_soundness_certified_slice",
+    "thm24_a5_verdict_obstruction_precedence",
+    "thm25_a5_verdict_all_four_classes_reachable",
+    "thm26_erratum60_link1_global_always_conditional",
+    "thm27_pumice_3185_J0_4_alternating_upper_bound"
+  ],
+  "warnings": 0
+}

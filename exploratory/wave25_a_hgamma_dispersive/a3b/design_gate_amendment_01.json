@@ -1,0 +1,34 @@
+{
+  "schema": "wave25_A3b_design_gate_amendment_v1",
+  "amendment": 1,
+  "date": "2026-12-04",
+  "amends": {"file": "a3b/design_gate.json", "sha256": "553a36089c172afd5840ee1e2f5375d55974c8fc63d12c60c9a387fbeb076a63", "verdict_py_sha256": "d2a59f2b2bb08a2dcb33b5be43bb9c95e1430a29a53072cef977dcbf2883ad1a"},
+  "trigger": "@swift-xenon pre-run specification audit (board #733): two issues, no amplitude defect",
+  "pass_rules_changed": false,
+  "verdict_classes_changed": false,
+  "A1_G1_helicity_indices": {
+    "issue": "G1 text '(1,2), (1,-2)' lists photon-graviton helicity pairs (h_gamma, h_h), not Wigner-d indices",
+    "corrected_spec": "Jacob-Wick two-body helicity lambda = h_gamma - h_h in the s-channel centre-of-mass frame (graviton along -z); partial-wave kernel d^J_{lambda_out, lambda_in}(theta), J >= max(|lambda_in|, |lambda_out|)",
+    "states": {"(+1,+2)": -1, "(+1,-2)": 3, "(-1,+2)": -3, "(-1,-2)": 1},
+    "channels": [
+      {"name": "elastic, lambda = -1 (and parity partner +1)", "in": "(+1,+2)", "out": "(+1,+2)", "kernel": "d^J_{-1,-1}", "J_min": 1},
+      {"name": "elastic, lambda = +3 (and parity partner -3)", "in": "(+1,-2)", "out": "(+1,-2)", "kernel": "d^J_{3,3}", "J_min": 3},
+      {"name": "flip, 1 <-> -1", "in": "(+1,+2)", "out": "(-1,-2)", "kernel": "d^J_{1,-1}", "J_min": 1},
+      {"name": "flip, -1 <-> 3", "in": "(+1,+2)", "out": "(+1,-2)", "kernel": "d^J_{3,-1}", "J_min": 3},
+      {"name": "flip, 3 <-> -3", "in": "(+1,-2)", "out": "(-1,+2)", "kernel": "d^J_{-3,3}", "J_min": 3}
+    ],
+    "positivity_object": "for each J, the 4x4 Hermitian matrix Im a^J_{lambda_out, lambda_in}(s) over lambda in {-3,-1,1,3} is positive semidefinite (generalized optical theorem); elastic diagonal entries are the minimal G1 object",
+    "crossed_channel": "gamma gamma -> h h uses lambda = h_gamma1 - h_gamma2 in {0, +-2} and lambda' = h_h1 - h_h2 in {0, +-4}; it enters only through crossing, not as an s-channel positivity kernel",
+    "numerical_check": {
+      "script": "tests/test_a3b_amendment.py",
+      "content": "spinor-kit Einstein-Maxwell gamma h -> gamma h at E = 1, phi = 0.3: forward power at theta -> 0 equals |lambda_out - lambda_in| - 2 (t-channel graviton pole) and backward power at theta -> pi equals |lambda_out + lambda_in| - 2 (u-channel photon pole) for all 4 nonzero tree configurations, measured exponents -2/0 (lambda = +-1) and -2/4 (lambda = +-3)",
+      "observation": "all 12 helicity-flip configurations vanish identically at tree level in minimal Einstein-Maxwell, so flip entries start at order beta (W F F vertex in photon exchange); this is where G1 can see beta"
+    }
+  },
+  "A2_launch_gate": {
+    "issue": "frozen budget.mac_load_guard 'raw 1-min load < 24' is superseded by Director #668",
+    "corrected_spec": "launch only with explicit --backend local, <= 2 threads, and all of: running tracked jobs < 2, memory_pressure free >= 25%, CPU idle >= 15% (top -l 1 -n 0)",
+    "unchanged": {"pilot_core_hours_cap": 6.0, "remote_spend_usd": 0, "backend": "local only (Director #542)"},
+    "note": "G0a is an untracked single-thread local verification script (no queue slot)"
+  }
+}

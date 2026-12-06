@@ -1,0 +1,99 @@
+{
+  "schema": "wave25_XA1_rtail_audit_handoff_v1",
+  "lane": "Wave 25 X-A1-Rtail: Cross-Lab Independent Audit, 256-Bit Arb Global C_inf Certification, Finite-l Asymptotics, and Pure-Init Lean 4.36.0 Formalization of HMRV Ex.1 G1 R_tail",
+  "auditor_handle": "vertex",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "branch": "research/wave25-XA1-rtail-audit-2026-12-04",
+  "mirror_slug": "wave25-XA1-rtail-audit-2026-12-04",
+  "remote_spend_usd": 0,
+  "tracked_runs_launched": 0,
+  "verdict_summary": {
+    "overall_verdict": "AUDIT_REFUTED_CRITICAL",
+    "task_grades": {
+      "R1_cinf_global_arb_audit": "REFUTED",
+      "R2_finite_l_asymptotics_and_witnesses": "VERIFIED_WITH_CORRECTIONS",
+      "R3_lean_formalization": "VERIFIED_PASS",
+      "R4_provenance_figure_handoff": "VERIFIED_PASS"
+    },
+    "critical_findings_count": 1,
+    "major_findings_count": 1,
+    "all_tasks_closed": true
+  },
+  "severity_tally": {
+    "CRITICAL": 1,
+    "MAJOR": 1,
+    "MINOR": 0,
+    "VERIFIED_PASS": 3,
+    "OPEN": 1
+  },
+  "critical_finding_ids": [
+    "F-R1-01"
+  ],
+  "major_finding_ids": [
+    "F-R2-01"
+  ],
+  "open_finding_ids": [
+    "F-OPEN-01"
+  ],
+  "headline_metrics": {
+    "r1_hmrv_28p0033_certified_positive": false,
+    "r1_hmrv_28p0033_n_negative_troughs": 5,
+    "r1_hmrv_28p0033_all_missed_by_0p25_grid": true,
+    "r1_hmrv_28p0033_global_argmin_b": 308.616512348239,
+    "r1_hmrv_28p0033_global_min_cinf_b3": -0.0001355787846205033,
+    "r1_global_c1_crit": 28.003314464707803,
+    "r1_hmrv_deficit_below_c1_crit": 1.4464707801556553e-05,
+    "r1_witness_308p61_arb_vs_mpmath_diff": 0.0,
+    "r1_cert_28p0034_all_b_pass": true,
+    "r1_cert_28p0034_b_cut": 800,
+    "r1_cert_28p0034_min_cinf_b3_lb": 6.693623452634811e-06,
+    "r1_cert_28p01_all_b_pass": true,
+    "r1_cert_28p01_b_cut": 400,
+    "r1_cert_28p1_all_b_pass": true,
+    "r1_cert_29_all_b_pass": true,
+    "r1_cert_30_all_b_pass": true,
+    "r2_exact_mu4_at_28p0033": "-979967/27720000",
+    "r2_b10_l200_Ig1_ratio_to_C2": 0.9994737318508458,
+    "r2_b10_l200_Ig2_ratio_to_C2": 0.9996728852889043,
+    "r2_b10_refutes_approaches_from_above": true,
+    "r2_finite_spin_witness_ell": 60000,
+    "r2_finite_spin_witness_b": 308.6146,
+    "r2_finite_spin_witness_Ig1_b3": -8.935653834865721e-05,
+    "r2_finite_spin_witness_asymp_pred_b3": -8.936389668757577e-05,
+    "r2_finite_spin_witness_strictly_negative": true,
+    "r3_lean_version": "4.36.0",
+    "r3_lean_theorem_count": 19,
+    "r3_lean_warnings": 0,
+    "r3_lean_sorry_count": 0,
+    "r3_lean_native_decide_count": 0,
+    "r3_lean_mutations_rejected": 6,
+    "r3_lean_mutations_total": 6,
+    "addendum_7dd6061_verdict": "VERIFIED_PASS",
+    "addendum_d10f19e_verdict": "VERIFIED_WITH_SCOPE",
+    "addendum_ig2_over_ig1_x1_ratio_28p01": 0.307704,
+    "addendum_ig1_all_l_ge_200_x_crit_28p01": 0.12139637765912416,
+    "addendum_ig1_all_l_ge_200_K_ibp_ub_28p01": 21.249224761492233,
+    "addendum_lean_lemma_a_theorems": 7,
+    "addendum_lean_lemma_a_mutations_rejected": 4
+  },
+  "provenance_audit": {
+    "all_commits_clean_and_non_quarantined": true,
+    "cipher_chronology_chain_valid": true,
+    "pinned_builder_shas": {
+      "design_gate": "ce4c83fe98d7f7075844a87952b41fbf3dd01b4d",
+      "g0_exact_algebra": "0cc000f91dd98eaf8b97332a13a4a1673aa10bb5",
+      "g1_r_low": "3d6501b4d7211e09056096c10132b7f0fa292fbc",
+      "g1_r_tail_numerics": "f87b5c886197c22c2cfdbbc4c205e4385e057192"
+    }
+  },
+  "figure_audit": {
+    "png_exists": true,
+    "pdf_exists": true,
+    "arial_only_pass": true,
+    "stripped_base_fonts": [
+      "Arial-BoldMT",
+      "ArialMT"
+    ]
+  }
+}

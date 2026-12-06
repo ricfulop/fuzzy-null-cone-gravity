@@ -1,0 +1,77 @@
+{
+  "schema": "wave25_XA1_rtail_unconditional_gate_v1",
+  "frozen": true,
+  "frozen_utc_date": "2026-12-04",
+  "lane": "Wave 25 X-A1-Rtail-Unconditional: Complete Non-Asymptotic All-l, All-m >= M Positivity Certification for HMRV Example 1 (Ig1 and Ig2)",
+  "worker": "vertex (gemini-4-neon-xhigh)",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantine_non_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "target_context": {
+    "primary_source_arxiv": "2203.08164v2",
+    "primary_source_title": "Bounding Violations of the Weak Gravity Conjecture (Henriksson, McPeak, Russo, Vichi)",
+    "complemented_lanes": [
+      "cipher A1-loop bundle (8471cb2, R_low l <= 200 m <= 1000, G2 PASS-CONDITIONAL-ON-R_TAIL)",
+      "swift-pyrite P4 independent R_low Bernstein replication (16449e5)",
+      "vertex X-A1-Rtail standalone audit (5570d97 + 442bddf)",
+      "cobalt X-A1-G2G3 bundle audit (2250448)"
+    ],
+    "non_duplication_note": "Does not re-audit G2/G3 (owned by cobalt X-A1-G2G3) or re-run R_low l<=200 m<=1000 (owned by cipher/swift-pyrite); closes the open R_tail region (l > 200 all m >= 1, and l <= 200 m > 1000) unconditionally for both Ig1 and Ig2."
+  },
+  "preregistered_ladder": [
+    "28.0033",
+    "28.01",
+    "28.1",
+    "29",
+    "30"
+  ],
+  "exploratory_rungs_non_gating": [
+    "28.0034"
+  ],
+  "domain_parameters": {
+    "L_cut": 200,
+    "m_max_low": 1000,
+    "x_max_low_l_tail": "1e-6",
+    "x_split_ig1": "1/8",
+    "x_split_ig2": "3/40",
+    "b_cut_global": 1000
+  },
+  "required_tasks": [
+    "T1_low_l_large_m_exact_tail",
+    "T2_high_l_large_x_ibp_unitarity",
+    "T3_high_l_small_x_liouville_green_global",
+    "T4_direct_finite_l_crosscheck_and_28p0033_control",
+    "T5_lean_formalization_and_mutations"
+  ],
+  "required_lean_thresholds": {
+    "min_theorems": 18,
+    "min_mutations_rejected": 6,
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "zero_warnings": true,
+    "zero_sorry": true,
+    "zero_native_decide": true
+  },
+  "verdict_precedence": [
+    "AUDIT_INCOMPLETE",
+    "RTAIL_REFUTED",
+    "RTAIL_PARTIAL_ONLY",
+    "RTAIL_UNCONDITIONAL_CERTIFIED"
+  ],
+  "scope_disclosure": {
+    "link1_pass_claimed": false,
+    "full_gravitational_consistency_claimed": false,
+    "statement": "Unconditional certification of R_tail closes the open high-spin / high-mass positivity gap for HMRV Example 1 (upgrading G1 from CERTIFIED-FINITE to CERTIFIED when paired with audited R_low certificates, and removing R_tail conditionality on G2). It does not alone establish Erratum-60 LINK1-PASS or full UV gravitational consistency."
+  },
+  "budget": {
+    "remote_spend_usd": 0,
+    "tracked_compute_runs": 0,
+    "max_threads": 2
+  }
+}

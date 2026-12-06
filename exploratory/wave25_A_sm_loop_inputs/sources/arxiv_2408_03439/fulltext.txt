@@ -1,0 +1,6898 @@
+Matching and positivity beyond minimal coupling
+Edoardo Alviani and Adam Falkowski
+Université Paris-Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France
+E-mail: alviani@ijclab.in2p3.fr, adam.falkowski@ijclab.in2p3.fr
+Abstract: We study the low-energy effective theories of photons and gravitons, matching
+them at one loop to a UV completion with a massive spinning matter particle. The matter is
+allowed to have non-minimal electromagnetic and gravitational interactions. We construct
+the one-loop 4-photon and 4-graviton helicity amplitudes with matter in the loop carrying
+anomalous multipole moments, and we read off the Wilson coefficients in the effective
+theory below the matter particle mass. Much as in the case of minimal coupling, the
+Wilson coefficients beyond the leading order turn out to be confined to small islands in the
+much larger theory space allowed by existing positivity constraints.
+arXiv:2408.03439v1 [hep-th] 6 Aug 2024
+
+Contents
+1 Introduction 1
+2 Compton amplitudes with multipoles 5
+3 Wilson coefficients in Euler-Heisenberg EFT 9
+3.1 Minimal coupling 10
+3.2 Multipoles 13
+3.3 Higher spins 15
+4 Wilson coefficients in General Relativity EFT 15
+5 Positivity 18
+5.1 Constraints on EHEFT 18
+5.2 Constraints on GREFT 21
+6 Conclusions 22
+A Integrals 26
+A.1 Parametrization 26
+A.2 Scalar integrals 26
+A.3 Dictionary 28
+B Supplementary results 29
+B.1 Compton amplitudes 29
+B.2 X-functions 29
+B.3 Higher-order Wilson coefficients 30
+1 Introduction
+Effective Field Theory (EFT) is a framework underlying much of modern physics. The ba-
+sic idea is to focus on large-scale behavior where the heavy degrees of freedom, not directly
+available in experiment, are integrated out. Their effects are encoded in the Wilson coeffi-
+cients of a series of interaction terms of the light degrees of freedom, which are organized
+in a systematic expansion according to some power counting. The Wilson coefficients can
+be calculated via the matching procedure, when the UV completion of the EFT is known
+and is perturbative.
+It is often advantageous to use EFT together with on-shell amplitude techniques. The
+latter allow one to perform practical calculations, arguably in a simpler and more trans-
+parent fashion than the traditional techniques of quantum field theory. In this approach,
+– 1 –
+
+the basic building blocks are 3-particle on-shell amplitudes, which are very constrained by
+the requirements of Poincaré invariance, locality, and little group covariance. Higher-point
+amplitudes can be bootstrapped from these objects by making use of unitarity and local-
+ity. Fruitful applications of on-shell techniques include construction of EFT bases [1–6] or
+calculation of renormalization group (RG) equations for the Wilson coefficients [7–11]. The
+superiority of the on-shell approach is especially striking when the EFT involves particles
+with higher spin, such as e.g. the spin-2 graviton.
+Two distinct EFTs (though sharing many similar features) will be the focus of this arti-
+cle. Both are organized around the principles of local symmetry and power counting based
+on dimensional expansion. One, the so-called Euler-Heisenberg (EH) EFT [12], provides a
+low-energy description of spin-1 photons and its Lagrangian takes the form
+L
+EH 
+= − 
+1
+4 
+F
+μν 
+F
+μν 
++ 
+C
+1
+16 
+(F
+μν 
+F
+μν 
+)(F
+ρσ
+F
+ρσ
+) + 
+C
+2
+16 
+(F
+μν 
+˜
+F
+μν 
+)(F
+ρσ 
+˜
+F
+ρσ
+) + . . . (1.1)
+where F
+μν 
+= ∂
+μ
+A
+ν 
+− ∂
+ν 
+A
+μ
+, 
+˜
+F
+μν 
+= ϵ
+μναβ 
+F
+αβ 
+, and A
+μ 
+is a massless vector field representing
+the photon. The Lagrangian is invariant under U(1) local transformations acting on the
+vector field. The lowest order photon self-interactions allowed by this symmetry occur at
+dimension 8. Power counting sets the corresponding Wilson coefficients to be of order C
+1,2 
+∼
+m
+−4
+, where 2m is the cutoff of the EFT identified with the threshold for pair production
+of the lightest charged particle in the UV completion.
+1 
+The dots stand for operators of
+dimension 10 and higher, and their Wilson coefficients are suppressed by correspondingly
+higher powers of m. Here and in the following we assume parity conservation, for simplicity.
+The other EFT of interest here describes pure gravity, or equivalently self-interactions
+of a spin-2 particle called the graviton. The Lagrangian takes the form
+L
+GREFT 
+=
+√
+−g
+ 
+M 
+2
+Pl
+2 
+R + 
+C
+3
+3! 
+R
+μναβ 
+R
+αβρσ
+R
+ρσμν
++ 
+C
+4,1
+8 
+(R
+μναβ 
+R
+μναβ 
+)
+2 
++ 
+C
+4,2
+8 
+(R
+μναβ 
+˜
+R
+μναβ 
+)
+2 
++ . . .
+
+. (1.2)
+Here, R
+μναβ 
+is the Riemann tensor built from the metric field g
+μν 
+representing the graviton.
+The symmetry principle is general coordinate invariance, which is a local symmetry acting
+on the metric. The first term, with M
+Pl 
+≡ (8πG)
+−1/2 
+≃ 2.43 × 10
+18 
+GeV, is the familiar
+Einstein-Hilbert Lagrangian, encompassing the theory of general relativity (GR). Higher
+order interactions start at dimension six, with the interactions term cubic in the Riemann
+tensor, and the power counting C
+3 
+∼ 
+˜
+C
+3 
+∼ m
+−2
+. We also highlighted dimension-8 operators
+with C
+4,1 
+∼ C
+4,2 
+∼ m
+−4
+. Once again the dots stand for interactions of dimension 10 and
+higher. This effective theory extension of GR is referred to as general relativity GREFT [13].
+The interest in these particular EFTs is twofold. On one hand they are important
+tools to analyze a broad class of phenomena relevant for experiment. EHEFT captures
+physics of electromagnetic waves, from the longest wavelengths all the way to gamma rays.
+The dimension-8 interactions lead in particular to the phenomenon of vacuum birefringence
+1
+If the Standard Model is the UV completion then m is the electron mass, but we will allow for more
+general possibilities.
+– 2 –
+
+(polarization-dependent change of propagation speed of electromagnetic waves in a mag-
+netic field background), which has long been the target of many experiments [14]. The
+dimension-6 and -8 interactions in GREFT affect in particular the black hole solutions in
+GR, leading to potentially observable effects in gravitational waves emission during inspirals
+and mergers [15, 16]. On the other hand, there is purely theoretical interest too. While the
+EFT Wilson coefficients may appear to be free parameters from the low-energy perspective,
+they are in fact constrained in a subtle way given broad assumptions about the UV com-
+pletion [17, 18], or often by demanding absence of superluminal propagation in non-trivial
+backgrounds [19–22]. This fact is often referred to as positivity constraints, and EHEFT
+or GREFT provide simple and interesting laboratories to study these. For example, the
+dimension-8 coefficients in Eq. (1.1) satisfy C
+1(2) 
+> 0 [23, 24], and similarly for the ones
+in Eq. (1.2), C
+4,1(2) 
+> 0 [25]. Other coefficients may satisfy two-sided bounds [26–28], as
+is the case of C
+3 
+in Eq. (1.2) [29] and certain higher-order coefficients in Eq. (1.1) [24].
+Determining the complete shape of the allowed theory space of these and other EFTs is
+subject to an ongoing and active research, see for example Refs. [30–36].
+From both of the perspectives mentioned above, it is interesting to connect the Wilson
+coefficients of EHEFT and GREFT to particular UV completions. On the phenomenological
+side, this allows one to translate the experimental constraints on the EFT Wilson coefficients
+into constraints on masses and coupling in the UV completions. On the theoretical side, UV
+completions provide useful data to understand the EFT theory space. In particular, some
+UV completions may saturate the known bounds, proving that these bounds are already
+optimal. For example, the tree-level UV completion of EHEFT comprising a dilaton and an
+axion fills the entire positive quadrant of the C
+1
+-C
+2 
+plane. Conversely, it is also interesting
+when some regions of the parameter space allowed by positivity cannot be reached by known
+UV completions. This is the case for some higher-order coefficients in EHEFT and, even
+more spectacularly, for the GREFT Wilson coefficients. Indeed, it was argued in Ref. [37]
+that known perturbative UV completions of gravity fill only small islands in the much vaster
+space consistent with existing positivity constraints. This suggests that stronger positivity
+constraints can be derived, or that unknown UV completions exist (a possibility particularly
+fascinating in the gravitational context), or both.
+In this paper we extend the calculation of EHEFT and GREFT Wilson coefficients to
+a larger class of UV completions. Namely, we integrate out at one loop particles up to spin
+S = 1(2) that are non-minimally coupled to photons (gravitons), with arbitrary multipole
+moments δ
+n
+, n ≤ 2S. This generalizes the calculations in Refs. [24, 29], which assume
+minimal couplings. In the electromagnetic framework, this means we take UV completions
+to be EFT themselves, with the cutoff scale parametrically separated from particles’ masses,
+Λ ≫ m and setting the magnitude of (anomalous) multipole corrections, δ
+n 
+∼ (m/Λ)
+2S 
+.
+For gravity, the logic is similar, except in this case UV completions with a finite number
+of matter particles are EFTs themselves, with a finite validity range even for the minimal
+coupling. We study how these UV completions fill the parameter space of EFTs. For
+minimal coupling and a given spin and mass, integrating out a single particle gives a point
+in parameter space. In our case, multipole deformations allow one to migrate that point
+in the theory space. Our focus is to quantify that migration, and compare it with existing
+– 3 –
+
+positivity constraints. We use on-shell methods and spinor helicity formalism together with
+unitarity, which allows us to handle the computations efficiently, especially for higher spins.
+This paper is organized as follows. In Section 2 we introduce the prerequisites for our
+calculation: the (gravi-)Compton amplitudes describing scattering of a massive matter par-
+ticle with spin S ≤ 1(2) on a photon (graviton). Starting with a general on-shell 3-particle
+amplitude describing matter coupling to a photon or a graviton, and using the standard
+unitarity bootstrap techniques, we obtain compact representations of leading multipole
+corrections to tree-level Compton amplitudes.
+These amplitudes are an input for deriving one-loop amplitudes of interest using gener-
+alized unitarity. First, 4-photon scattering amplitudes are derived in Section 3. We lay out
+in some detail our method to calculate the box, triangle, and bubble coefficients as well as
+the rational terms of the 4-photon amplitude, and provide a simple power-counting argu-
+ment why the tadpoles do not contribute for S ≤ 1. Given the amplitude, it is straightfor-
+ward to expand it in powers of 1/m and derive Wilson coefficients at arbitrary dimensions.
+This way we obtain linear multipole corrections to well known minimal couplings results
+for the Wilson coefficients. As we will explain, quadratic and higher-order corrections in
+multipoles are not always calculable within our EFT setup, and we give a succinct crite-
+rion for calculability. The analogous program is then carried out for 4-graviton scattering
+amplitudes in Section 4. One additional subtlety here is that the tadpoles (and massless
+bubbles) do contribute, but it can be shown that the resulting ambiguity does not affect the
+Wilson coefficients we are interested in. Once again we expand the amplitudes in powers
+of m to calculate C
+3
+, C
+4,1(2)
+, and higher-order Wilson coefficients with linear quadrupole
+corrections.
+In Section 5 we discuss how the results we have obtained fit into the known positivity
+constraints. In the EHEFT case, integrating out particles with anomalous dipole moments
+allows one to asymptotically approach the boundary C
+2 
+= 0 of the positive C
+1
+-C
+2 
+quadrant
+allowed by positivity, although this happens in the regime where unknwon corrections from
+particles above Λ are expected to be significant. For GREFT, the striking conclusion is
+that anomalous gravi-quadrupole moments practically do not open any new parameter
+space compared to minimal coupling. Instead, due to a non-trivial conspiracy, the Wilson
+coefficients remains in the small islands drawn up in Ref. [29].
+Below we summarize the conventions. We work with the mostly minus metric η
+μν 
+=
+(1, −1, −1, −1), and the natural units ℏ = c = 1. The sign convention for the totally anti-
+symmetric Levi-Civita tensor ϵ
+μνρα 
+is ϵ
+0123 
+= 1. The Christoffel connection is defined as
+Γ
+μ
+νρ 
+= 
+1
+2 
+g
+μα 
+(∂
+ρ
+g
+αν 
++ ∂
+ν 
+g
+αρ 
+− ∂
+α
+g
+νρ
+), the Riemann tensor is R
+α
+μνβ 
+= ∂
+ν 
+Γ
+α
+μβ 
+− ∂
+β 
+Γ
+α
+μν 
++
+Γ
+ρ
+μβ 
+Γ
+α
+ρν 
+− Γ
+ρ
+μν 
+Γ
+α
+ρβ 
+, and the Ricci tensor is R
+μν 
+= R
+α
+μνα
+. We use the all-incoming con-
+vention for our on-shell amplitudes, unless otherwise noted. For helicity spinors, we use
+the conventions of Ref. [38], plus the usual shorthand notation: λ
+α
+p 
+≡ |p⟩, 
+˜
+λ 
+˙α
+p 
+≡ |p] for
+massless 2-component spinors, α = 1, 2, and χ
+α J
+k 
+≡ |k⟩
+J 
+, ˜χ 
+˙α J
+k 
+≡ |k]
+J 
+for massive spinors,
+with J = 1, 2 encoding polarization. In our conventions, ⟨kl⟩ ≡ λ
+α
+k 
+λ
+lα
+, [kl] ≡ 
+˜
+λ
+k ˙α 
+˜
+λ 
+˙α
+l 
+,
+⟨k|p|l] ≡ λ
+α
+k 
+[pσ]
+α 
+˙
+β 
+˜
+λ 
+˙
+β
+l 
+, [k|p|l⟩ ≡ 
+˜
+λ
+k ˙α
+[p¯σ] 
+˙αβ 
+˜
+λ
+lβ 
+, with σ
+μ 
+≡ (1,⃗σ ), ¯σ
+μ 
+≡ (1, −⃗σ ).
+– 4 –
+
+2 Compton amplitudes with multipoles
+As we will detail in the next section, we employ unitarity methods to match low-energy
+EFTs of photons and gravitons to more fundamental theories containing in addition matter
+particles. The main ingredient for this calculation will be the Compton amplitudes. In this
+section we write down the (gravi-)Compton amplitudes describing scattering of a photon
+(graviton) on a matter particle X of mass m and spin S ≤ 1 (S ≤ 2). The matter is as-
+sumed to have non-minimal couplings to photons and gravitons through general multipole
+interactions. Such amplitudes can be computed starting from their residues in each kine-
+matic channel and finding the unique amplitude constructable from those residues [39, 40].
+Factorization properties required by unitarity allow us to bootstrap the residues from the
+following set of on-shell three-point amplitudes [39]:
+M 
+
+1
+−
+γ 
+2
+X 
+3 
+¯
+X
+ 
+= −
+√
+2q
+X
+⟨1|p
+2
+|ζ]
+m
+2S 
+[1ζ]
+
+[32]
+2S 
++
+2S
+X
+n=1
+δ
+n 
+([32] − ⟨32⟩)
+n 
+[32]
+2S−n
+
+,
+M 
+
+1
++
+γ 
+2
+X 
+3 
+¯
+X
+ 
+= −
+√
+2q
+X
+⟨ζ|p
+2
+|1]
+m
+2S 
+⟨1ζ⟩
+
+⟨32⟩
+2S 
++
+2S
+X
+n=1
+¯
+δ
+n 
+(⟨32⟩ − [32])
+n 
+⟨32⟩
+2S−n
+
+,
+M 
+
+1
+−
+h 
+2
+X 
+3 
+¯
+X
+ 
+= − 
+1
+M
+Pl
+⟨1|p
+2
+|ζ]
+2
+m
+2S 
+[1ζ]
+2
+"
+[23]
+2S 
++
+2S
+X
+n=2
+δ
+n 
+([32] − ⟨32⟩)
+n 
+[32]
+2S−n
+#
+,
+M 
+
+1
++
+h 
+2
+X 
+3 
+¯
+X
+ 
+= − 
+1
+M
+Pl
+⟨ζ|p
+2
+|1]
+2
+m
+2S 
+⟨1ζ⟩
+2
+"
+⟨23⟩
+2S 
++
+2S
+X
+n=2
+¯
+δ
+n 
+(⟨32⟩ − [32])
+n 
+⟨32⟩
+2S−n
+#
+. (2.1)
+where q
+X 
+≡ Q
+X 
+e is the electric charge, and |ζ⟩ (|ζ]) is a reference spinor that is not parallel
+to |1⟩ (|1]). All momenta in Eq. (2.1) are treated as incoming. We omit the symmetrization
+over massive little group indices, along with the indices themselves. The first term in each
+square bracket stands for minimal coupling, while non-mininal couplings are parametrized
+by δ
+n
+: the (anomalous) dipole coupling is proportional to δ
+1
+, the quadrupole is proportional
+to δ
+2
+, etc.
+2 
+We will be interested in deriving Compton amplitudes up to linear order in δ
+n
+.
+The residues over the different kinematic channels are computed by gluing together two
+3-particle amplitudes through the exchange of a massive particle (or eventually a graviton).
+Given the residues, the Compton amplitudes can be reconstructed up to contact terms,
+which we fix by requiring the softest possible asymptotic behavior at E → ∞.
+We start from the same-helicity Compton amplitude M 
+
+1
+−
+γ 
+, 2
+−
+γ 
+, 3
+X 
+, 4 
+¯
+X
+
+, found via the
+t-channel residue
+Res
+t→m
+2 
+M 
+
+1
+−
+γ 
+2
+−
+γ 
+3
+X 
+4 
+¯
+X
+ 
+= −M 
+
+1
+−
+γ 
+3
+X 
+→ t
+X
+ 
+M 
+
+2
+−
+γ 
+t
+X 
+4 
+¯
+X
+
+= 
+(−1)
+2S 
+2q
+2
+X 
+⟨12⟩
+2
+m
+4S−2
+(u − m
+2
+)
+2S
+X
+k=0
+δ
+k
+([4t] − ⟨4t⟩)
+k
+[4t]
+2S−k
+2S
+X
+n=0
+δ
+n
+([t3] + ⟨t3⟩)
+n
+[t3]
+2S−n
+, , (2.2)
+and the u-channel one obtained from the above by t ↔ u. In this context, δ
+0 
+≡ 1. The
+convention for contracted little group indices of |t⟩ and |t] is that 2S leftmost carry the
+2
+Notice that, as shown in Ref. [40, 41], the dipole term is absent in gravity on general grounds.
+– 5 –
+
+upper index, and the 2S rightmost carry the lower index. Using some spinor manipulations,
+in particular
+[4t][t3] = m[43], ⟨4t⟩⟨t3⟩ = −m⟨43⟩, [4t]⟨t3⟩ = −[4|
+¯
+t|3⟩, ⟨4t⟩[t3] = ⟨4|t|3], (2.3)
+and the identity
+3
+⟨3|p
+1
+|4] + ⟨4|p
+1
+|3] = − 
+1
+m 
+⟨3|p
+1
+p
+2
+|4⟩ − 
+t − m
+2
+m 
+⟨34⟩, (2.4)
+we reconstruct the same helicity Compton amplitudes
+M 
+
+1
+−
+γ 
+2
+−
+γ 
+3
+ϕ
+4
+¯
+ϕ
+ 
+= 
+2q
+2
+X 
+m
+2
+⟨12⟩
+2
+(t − m
+2
+)(u − m
+2
+) 
+,
+M 
+
+1
+−
+γ 
+2
+−
+γ 
+3
+ψ
+4 
+¯
+ψ
+ 
+= 
+2q
+2
+X 
+m⟨12⟩
+2
+(t − m
+2
+)(u − m
+2
+)
+
+[34] + δ
+1
+
+[34] − ⟨34⟩
+
+
++ δ
+1
+2q
+2
+X 
+⟨12⟩
+m
+ 
+⟨13⟩⟨24⟩
+t − m
+2 
+− 
+⟨14⟩⟨23⟩
+u − m
+2
+
++ O 
+
+δ
+2
+1
+ 
+,
+M 
+
+1
+−
+γ 
+2
+−
+γ 
+3
+V 
+4 
+¯
+V
+ 
+= 
+2q
+2
+X 
+⟨12⟩
+2
+(t − m
+2
+)(u − m
+2
+)
+
+[34]
+2 
++ δ
+1
+
+[34] − ⟨34⟩
+
+[34]
++ δ
+2
+
+[34] − ⟨34⟩
+
+2 
+− 
+δ
+2
+m
+2
+
+⟨3|p
+1
+|4]⟨3|p
+2
+|4] + ⟨4|p
+1
+|3]⟨4|p
+2
+|3]
+
+
++ 
+2q
+2
+X 
+⟨12⟩
+m
+2
+
+δ
+1
+[34] + δ
+2
+
+[34] − ⟨34⟩
+
+  
+⟨13⟩⟨24⟩
+t − m
+2 
+− 
+⟨14⟩⟨23⟩
+u − m
+2
+
++ O 
+
+δ
+2
+n
+ 
+. (2.5)
+The double plus Compton amplitudes can be obtained from the above by
+M
+
+1
++
+x 
+2
++
+x 
+3
+h
+3
+X 
+4
+h
+4
+¯
+X
+
+=
+h
+M
+
+(−1)
+−
+x 
+(−2)
+−
+x 
+(−4)
+−h
+4
+X 
+(−3)
+−h
+3
+¯
+X
+i
+∗
+, (2.6)
+where x = γ, h, which amounts to exchanging square and angle brackets and conjugating
+complex parameters.
+For the same-sign gravi-Compton amplitudes he principles are the same, with the
+additional complication due to a non-vanishing s-channel residue:
+Res
+s→0
+M 
+
+1
+−
+h 
+2
+−
+h 
+3
+X 
+4 
+¯
+X
+ 
+= −M 
+
+1
+−
+h 
+2
+−
+h 
+→ s
+−
+h
+ 
+M 
+
+s
+−
+h 
+3
+X 
+4 
+¯
+X
+
+= 
+m
+4−2S 
+⟨12⟩
+4
+M 
+2
+Pl
+(t − m
+2
+)(u − m
+2
+)
+"
+[34]
+2S 
++
+2S
+X
+n=2
+δ
+n 
+([43] − ⟨43⟩)
+n 
+[43]
+2S−n
+#
+,
+Res
+t→m
+2 
+M 
+
+1
+−
+h 
+2
+−
+h 
+3
+X 
+4 
+¯
+X
+ 
+= −M 
+
+1
+−
+h 
+3
+X 
+→ t
+X
+ 
+M 
+
+2
+−
+h 
+t
+X 
+4 
+¯
+X
+ 
+=
+= 
+(−)
+2S 
+m
+4−4S 
+⟨12⟩
+4
+M 
+2
+Pl
+s(u − m
+2
+)
+"
+[t4]
+2S 
++
+2S
+X
+n=2
+δ
+n
+([4t] − ⟨4t⟩)
+n
+[4t]
+2S−n
+# "
+[3t]
+2S 
++
+2S
+X
+k=2
+δ
+k
+(⟨t3⟩ + [t3])
+k
+[t3]
+2S−k
+#
+,
+(2.7)
+and the u-residue is obtained from the t channel by 1 ↔ 2. We rewrite them making again
+use of Eqs. (2.3) and (2.4) so as to reconstruct the double-minus gravi-Compton amplitude
+3
+The second term vanishes in the t-channel, where this relation is used.
+– 6 –
+
+up to linear quadrupole corrections:
+M 
+
+1
+−
+h 
+2
+−
+h 
+3
+X 
+4 
+¯
+X
+ 
+= 
+m
+4−2S 
+⟨12⟩
+4
+M 
+2
+Pl
+s(t − m
+2
+)(u − m
+2
+)
+
+[34]
+2S 
++ δ
+2
+
+[43] − ⟨43⟩
+
+2
+[43]
+2S−2
+
+− 
+δ
+2
+⟨12⟩
+2
+[43]
+2S−2
+M 
+2
+Pl
+m
+2S−2
+ 
+2⟨13⟩⟨24⟩⟨23⟩⟨14⟩
+(t − m
+2
+)(u − m
+2
+) 
++ 
+⟨13⟩
+2
+⟨24⟩
+2
+m
+2
+(t − m
+2
+) 
++ 
+⟨14⟩
+2
+⟨23⟩
+2
+m
+2
+(u − m
+2
+)
+
++ O 
+
+δ
+2
+2
+ 
+, (2.8)
+where δ
+2 
+is non-zero only if the spinning particle X has S ≥ 1. Here, we present only the
+result involving quadrupole corrections because in this paper we do not attempt to calculate
+corrections to Wilson coefficients from higher multipoles. In Appendix B we also report
+linear octupole corrections to the Compton amplitude.
+We move to the opposite helicity Compton amplitude M 
+
+1
+−
+γ 
+, 2
++
+γ 
+, 3
+X 
+, 4 
+¯
+X
+
+. These re-
+quire to compute the residues
+Res
+t→m
+2 
+M 
+
+1
+−
+γ 
+2
++
+γ 
+3
+X 
+4 
+¯
+X
+ 
+= −M 
+
+1
+−
+γ 
+3
+X 
+→ t
+X
+ 
+M 
+
+2
++
+γ 
+t
+X 
+4 
+¯
+X
+
+= (−1)
+2S 
+2q
+2
+X 
+⟨1|p
+3
+|2]
+2
+m
+4S 
+(u − m
+2
+)
+2S
+X
+k=0
+¯
+δ
+k
+(⟨4t⟩ − [4t])
+k
+⟨4t⟩
+2S−k
+2S
+X
+n=0
+δ
+n
+(⟨t3⟩ + [t3])
+n
+[t3]
+2S−n
+,
+Res
+u→m
+2 
+M 
+
+1
+−
+γ 
+2
++
+γ 
+3
+X 
+4 
+¯
+X
+ 
+= −M 
+
+2
++
+γ 
+3
+X 
+→ (−u)
+X
+ 
+M 
+
+1
+−
+γ 
+(−u)
+X 
+4 
+¯
+X
+
+= (−1)
+2S 
+2q
+2
+X 
+⟨1|p
+3
+|2]
+2
+m
+4S 
+(t − m
+2
+)
+2S
+X
+k=0
+δ
+k
+(⟨4u⟩ + [4u])
+k
+[4u]
+2S−k
+2S
+X
+n=0
+¯
+δ
+n
+(⟨u3⟩ − [u3])
+n
+⟨u3⟩
+2S−n
+. (2.9)
+Using in particular
+⟨1|p
+3
+|2]⟨4|p
+t
+|3] = −m
+2 
+(⟨13⟩[24] + ⟨14⟩[23]) − (t − m
+2
+)⟨14⟩[23],
+⟨1|p
+3
+|2]⟨3|p
+u
+|4] = m
+2 
+(⟨13⟩[24] + ⟨14⟩[23]) + (u − m
+2
+)⟨13⟩[24], (2.10)
+and
+m
+
+⟨13⟩[24] + ⟨14⟩[23]
+ 
+=[12]⟨13⟩⟨14⟩ − ⟨1|p
+3
+|2]⟨43⟩ = −⟨12⟩[23][24] − ⟨1|p
+3
+|2][43],
+(2.11)
+the residues can be brought to a form that allows one to reconstruct the amplitudes for
+S ≤ 1
+M 
+
+1
+−
+γ 
+2
++
+γ 
+3
+X 
+4 
+¯
+X
+ 
+= 
+2q
+2
+X 
+⟨1|p
+3
+|2]
+2−2S
+(t − m
+2
+)(u − m
+2
+)
+h
+(⟨13⟩[24] + ⟨14⟩[23])
+2S
++
+2S
+X
+n=1
+δ
+n
+[12]
+n
+⟨13⟩
+n
+⟨14⟩
+n 
++ (−1)
+n 
+¯
+δ
+n
+⟨12⟩
+n
+[23]
+n
+[24]
+n
+m
+n 
+(⟨13⟩[24] + ⟨14⟩[23])
+2S−n
+#
++ O 
+
+δ
+2
+n
+ 
+. (2.12)
+Finally, the opposite sign gravi-Compton amplitude is found through the residues
+Res
+s→0
+M 
+
+1
+−
+h 
+2
++
+h 
+3
+X 
+4 
+¯
+X
+ 
+= − 
+X
+s
+′
+=±
+M
+
+1
+−
+h 
+2
++
+h 
+→ s
+s
+′
+h
+
+M
+
+s
+s
+′
+h 
+3
+X 
+4 
+¯
+X
+
+– 7 –
+
+= 
+⟨1|p
+3
+|2]
+4
+M 
+2
+Pl
+m
+2S 
+(t − m
+2
+)(u − m
+2
+)
+"
+⟨34⟩
+2S 
++
+2S
+X
+n=2
+¯
+δ
+n 
+(⟨43⟩ − [43])
+n 
+⟨43⟩
+2S−n
+#
+[12]→0
+= 
+⟨1|p
+3
+|2]
+4
+M 
+2
+Pl
+m
+2S 
+(t − m
+2
+)(u − m
+2
+)
+"
+[34]
+2S 
++
+2S
+X
+n=2
+δ
+n 
+([43] − ⟨43⟩)
+n 
+[43]
+2S−n
+#
+⟨12⟩→0
+Res
+t→m
+2 
+M 
+
+1
+−
+h 
+2
++
+h 
+3
+X 
+4 
+¯
+X
+ 
+= −M 
+
+1
+−
+h 
+3
+X 
+→ t
+X
+ 
+M 
+
+2
++
+h 
+t
+X 
+4 
+¯
+X
+
+= 
+⟨1|p
+3
+|2]
+4
+M 
+2
+Pl
+m
+4S 
+(t − m
+2
+)(u − m
+2
+)
+"
+⟨t4⟩
+2S 
++
+2S
+X
+n=2
+¯
+δ
+n
+(⟨4t⟩ − [4t])
+n
+⟨4t⟩
+2S−n
+#
+·
+·
+"
+[3t]
+2S 
++
+2S
+X
+k=2
+δ
+k
+(⟨t3⟩ + [t3])
+k
+[t3]
+2S−k
+#
+, (2.13)
+and the u residue is obtained from the t residue by 3 ↔ 4. The same spinor manipulations
+used for the previous case allow us to reconstruct for S ≤ 2
+M 
+
+1
+−
+h 
+2
++
+h 
+3
+X 
+4 
+¯
+X
+ 
+= 
+⟨1|p
+3
+|2]
+4−2S
+M 
+2
+Pl
+s(t − m
+2
+)(u − m
+2
+)
+h
+(⟨13⟩[24] + ⟨14⟩[23])
+2S 
++
++(−1)
+2S
+2S
+X
+n=2
+δ
+n
+([12]⟨13⟩⟨14⟩)
+n 
++ (−1)
+n 
+¯
+δ
+n
+(⟨12⟩[23][24]])
+n
+m
+n 
+(⟨13⟩[24] + ⟨14⟩[23])
+2S−n
+#
++ O 
+
+δ
+2
+n
+ 
+. (2.14)
+With the explicit form of the Compton amplitudes at hand, it is straightforward to
+extract the high-energy behaviour of the amplitudes by simple dimensional inspection of
+Eqs. (2.5), (2.8), (2.12) and (2.14). Let as abbreviate M
+SS
+x 
+= M[1
+±
+x 
+, 2
+±
+x 
+, 3
+X 
+, 4 
+¯
+X 
+], M
+OS 
+=
+M[1
+−
+x 
+, 2
++
+x 
+, 3
+X 
+, 4 
+¯
+X 
+] for x = γ, h. Consider generic kinematics with s ∼ t ∼ u ∼ E
+2 
+and
+take the limit E → ∞. Recall that in the limit δ
+n 
+→ 0 one has M
+SS
+γ 
+∼ (m/E)
+2−2S 
+,
+M
+OS
+γ 
+∼ E
+0
+, signaling that minimal interactions of photons with matter of spin S ≤ 1 are
+renormalizable. In GR one finds M
+SS
+h 
+∼ E
+2S−2
+/(M 
+2
+Pl
+m
+2S−4
+), M
+OS
+h 
+∼ (E/M
+Pl
+)
+2
+, the latter
+hitting strong coupling at E ∼ M
+Pl
+, making GR an EFT with the cutoff M
+Pl
+. Now, in the
+presence of multipoles, the asymptotics change:
+M
+SS
+γ 
+∼δ
+n
+E
+2S
+m
+2S 
+, M
+OS
+γ 
+∼ δ
+n
+E
+n
+m
+n 
+, S ≤ 1, 1 ≤ n ≤ 2S
+M
+SS
+h 
+∼δ
+2
+E
+2S+2
+M 
+2
+Pl
+m
+2S 
+, M
+OS
+h 
+∼ δ
+2
+E
+4
+M 
+2
+Pl
+m
+2 
+, S ≤ 2. (2.15)
+Note that this behavior cannot be softened by adding contact terms to our Compton am-
+plitudes, as those would induce ∼ E
+2S+2
+(E
+2S+4
+) or harder asymptotic behavior in the
+electromagnetic (gravitional) setting. It follows that the Compton amplitudes in the pres-
+ence of multipoles hit strong coupling at the scale Λ
+s 
+∼ m/δ
+1/2S
+n 
+. Identifying the strong
+coupling scale with the cutoff Λ, we can assign the power counting
+δ
+n 
+∼ 
+m
+2S
+Λ
+2S 
+(2.16)
+– 8 –
+
+to the multipole couplings in the electromagnetic theory, such that M
+SS
+γ 
+∼ (E/Λ)
+2S 
+. We
+will use the same power counting for quadrupole corrections in the gravitational theory,
+except that in this case we set Λ = M
+Pl 
+for simplicity. Then M
+SS
+h 
+∼ (E/M
+Pl
+)
+2S+2 
+and
+the strong coupling scale is identified with the Planck scale. Note that, in the presence of
+multipoles, the opposite-sign (gravi)Compton amplitudes have always the same or softer
+behavior at E → ∞ compared to the same-sign ones. The power counting in Eq. (2.16)
+will play an important role in the following, allowing us to control the contributions from
+rational terms and tadpoles to the Wilson coefficients of EHEFT and GREFT.
+3 Wilson coefficients in Euler-Heisenberg EFT
+In this section we match the Wilson coefficients of EHEFT to the class of UV completion
+described in Section 2. Using unitarity methods, we compute the one-loop amplitudes
+involving four photons with a massive spinning particle X inside the loop. In particular, our
+method allows us to reconstruct the relevant part of the amplitude (that is, box, triangle,
+and bubble coefficients) with only two-particle cuts
+4 
+in d = 4, as opposed to the more
+familiar recursion requiring triple and quadruple cuts as well. Effectively, cuts in just
+one or two channels need to be calculated (depending on the helicity configuration), the
+remaining being trivially obtained by crossing.
+We first decompose the loop amplitude in a basis of scalar integrals:
+M
+1-loop 
+= 
+X
+i
+c
+i
+□
+I
+i
+□ 
++ 
+X
+i
+c
+i
+▷
+I
+i
+▷ 
++ 
+X
+2
+c
+i
+◦
+I
+i
+◦ 
++ c∆I + R, (3.1)
+where I
+i
+□
+, I
+i
+▷
+, I
+i
+◦ 
+are respectively box, triangle, and bubble scalar integrals defined in
+Eq. (A.5), and ∆I is an eventual combination of the tadpole and massless bubble con-
+tributions. We then compute the discontinuity over the normal threshold of a Mandelstram
+invariant of both sides of the decomposition:
+Disc
+s
+M
+1-loop 
+= 
+X
+i
+c
+i
+□
+Disc
+s
+I
+i
+□ 
++ 
+X
+i
+c
+i
+▷
+Disc
+s
+I
+i
+▷ 
++ 
+X
+i
+c
+i
+◦
+Disc
+s
+I
+i
+◦
+. (3.2)
+The discontinuities of the scalar integrals on the right-hand side are listed in Appendix A,
+while the discontinuity of the original loop amplitude is found by integrating the product
+of two Compton amplitudes over the two-particle phase space. Matching independent non-
+analytic structures on either sides of Eq. (3.2), we are able to reconstruct all box, triangle,
+and bubble coefficients. The rational terms and tadpoles can be fixed by cancelation of
+non-physical poles and power-counting arguments. Finally, taking the m → ∞ limit and
+keeping the leading orders in 
+1
+m 
+, we match the amplitudes in the UV completion to the
+four-photon amplitudes in EHEFT. The latter, starting from Eq. (1.1), can be written as
+M
+− 
+= M 
+
+1
+−
+γ 
+, 2
+−
+γ 
+, 3
+−
+γ 
+, 4
+−
+γ
+ 
+= C
+−
+
+⟨12⟩
+2
+⟨34⟩
+2 
++ ⟨13⟩
+2
+⟨24⟩
+2 
++ ⟨14⟩
+2
+⟨23⟩
+2
+ 
+, (3.3)
+M
++ 
+= M 
+
+1
+−
+γ 
+, 2
+−
+γ 
+, 3
++
+γ 
+, 4
++
+γ
+ 
+= C
++
+⟨12⟩
+2
+[34]
+2
+, (3.4)
+M 
+
+1
++
+γ 
+, 2
++
+γ 
+, 3
++
+γ 
+, 4
++
+γ
+ 
+= C
+−
+
+[12]
+2
+[34]
+2 
++ [13]
+2
+[24]
+2 
++ [14]
+2
+[23]
+2
+ 
+, (3.5)
+4
+In the massless context, similar approach was introduced in Refs. [42, 43].
+– 9 –
+
+where C
+± 
+= 
+C
+1
+±C
+2
+2 
+. In the following we will illustrate in some detail how the method works
+using the well-known example of integrating out the massive scalar [44]. We then report
+the results for the matching up to spin S = 1 with only minimal interactions (which have
+also been long known [45, 46]). Finally, we discuss how the method can be adapted to the
+case of integrating out particles with S ≤ 1 and non-minimal electromagnetic interactions.
+3.1 Minimal coupling
+We first consider the UV completion of EHEFT to be a scalar particle charged under
+electromagnetic interactions. Let us start by computing the double cut of the one-loop
+four-photon amplitude. Beginning with the all-minus configuration M
+−
+, we have
+Disc
+s
+M
+− 
+= i
+Z
+dΠ
+XY 
+M 
+
+1
+−
+γ 
+2
+−
+γ 
+(−Y)
+ϕ
+(−X)
+¯
+ϕ
+ 
+M 
+
+3
+−
+γ 
+4
+−
+γ 
+X
+ϕ
+Y
+¯
+ϕ
+
+= 4ie
+4
+m
+4
+⟨12⟩
+2
+⟨34⟩
+2
+Z 
+dΠ
+XY
+(2p
+1
+p
+X 
+)(2p
+2
+p
+X 
+)(2p
+3
+p
+X 
+)(2p
+4
+p
+X 
+) 
+, (3.6)
+where dΠ
+XY 
+is the phase space element of the XY two-particle state. Then, using the
+parametrization for the internal momenta defined in Eq. (A.1), we find
+Disc
+s
+M = − 
+iq
+4
+X 
+m
+4
+⟨12⟩
+2
+⟨34⟩
+2
+2πs
+2
+⟨23⟩
+2
+[13]
+2
+Z 
+dα
+α(1 − α)
+1
+α(1 − α) − 
+1
+4y
+s
+dz
+2πi
+z
+(z − z
+s
+− 
+)(z − z
+s
++ 
+)(z − ˜z
+s
+− 
+)(z − ˜z
+s
++ 
+) 
+,
+(3.7)
+where y
+s 
+≡ 
+s
+4m
+2 
+. The integral over z encompasses a unit circle centered around the origin,
+and
+z
+s
+± 
+≡ 
+u
+⟨23⟩[13]
+α + x
+s
+(1 − α) ±
+q
+[α − x
+s
+(1 − α)]
+2 
++ 
+x
+s
+y
+s
+2
+q
+α(1 − α) − 
+1
+4y
+s
+, (3.8)
+˜z
+s
+± 
+≡ − 
+u
+⟨23⟩[13]
+x
+s
+α + (1 − α) ±
+q
+[x
+s
+α − (1 − α)]
+2 
++ 
+x
+s
+y
+s
+2
+q
+α(1 − α) − 
+1
+4y
+s
+, (3.9)
+(3.10)
+with x
+s 
+≡ 
+t
+u 
+. One can show that z
+s
+− 
+and ˜z
+s
+− 
+are always inside the |z| < 1 integration
+contour, whereas z
+s
++ 
+and ˜z
+s
++ 
+are always outside. Integrating over z picks the two former
+residues, which yields, after some manipulation,
+Disc
+s
+M
+− 
+= − 
+iq
+4
+X 
+m
+4
+⟨12⟩
+2
+⟨34⟩
+2
+πs
+3
+u
+Z 
+α
++
+α
+−
+dα
+ 
+1
+α 
++ 
+1
+1 + α
+ 
+1
+q
+[α − x(1 − α)]
+2 
++ 
+x
+y
+. (3.11)
+Now, matching this to the dictionary in Appendix A.3, we find
+Disc
+s
+M
+− 
+= 
+8q
+4
+X 
+m
+4
+⟨12⟩
+2
+⟨34⟩
+2
+s
+2
+
+Disc
+s
+I
+st
+□ 
++ Disc
+s
+I
+su
+□
+ 
+, (3.12)
+from which we reconstruct the full amplitude up to a rational term
+M
+− 
+= 
+8q
+4
+X 
+m
+4
+⟨12⟩
+2
+⟨34⟩
+2
+s
+2
+
+I
+st
+□ 
++ I
+su
+□ 
++ I
+tu
+□
+ 
++ R. (3.13)
+– 10 –
+
+Eq. (3.13) is the only solution that is consistent with Eq. (3.12) and its analogous versions
+in other kinematic channels, straightforwardly found by crossing
+5
+. Moreover, it is sym-
+metric under the exchange of any two photons, by construction. Tadpoles cannot appear
+in Eq. (3.13) because they would introduce divergences to the amplitude, which cannot
+appear in a renormalizable theory as that would imply introducing ∼ F 
+4 
+counterterms to
+the Lagrangian.
+Expanding the scalar integrals in 
+1
+m 
+we find
+M
+− 
+= 
+q
+4
+X 
+⟨12⟩
+2
+⟨34⟩
+2
+4π
+2
+s
+2 
++ R + . . . , (3.14)
+where the dots have no kinematic singularities. To have a consistent amplitude, the rational
+term must cancel the 
+1
+s
+2 
+pole:
+R = − 
+q
+4
+X 
+⟨12⟩
+2
+⟨34⟩
+2
+4π
+2
+s
+2 
+. (3.15)
+Now, the crucial point of this construction is that Eq. (3.15) cannot contain any other pieces.
+In particular, it cannot contain any terms contributing to C
+−
+. Indeed, by dimensional
+analysis, such terms would have to be of the order ∆R ∼ 
+⟨12⟩
+2
+⟨34⟩
+2
+m
+4 
+, but that would make
+M
+− 
+hit the unitarity limit around E ∼ m, contradicting the renormalizability of the theory.
+With the rational term fixed as in Eq. (3.15), expanding Eq. (3.13) yields
+M
+− 
+= 
+q
+4
+X
+480π
+2
+m
+4
+
+⟨12⟩
+2
+⟨34⟩
+2 
++ ⟨13⟩
+2
+⟨24⟩
+2 
++ ⟨14⟩
+2
+⟨23⟩
+2
+ 
++ O 
+
+m
+−6
+ 
+. (3.16)
+We can then match C
+− 
+in Eq. (3.3) as
+C
+− 
+= 
+q
+4
+X
+480π
+2
+m
+4 
+= 
+α
+2
+30m
+4 
+, (3.17)
+where α ≡ 
+q
+2
+X
+4π 
+.
+The matching of the minimally helicity-violating (MHV) amplitude M
++
+is similar, but
+we will need to compute the discontinuity of the loop amplitude over two different kinematic
+channels in order to fully reconstruct it. The s-channel discontinuity is found exactly as
+before, yielding
+Disc
+s
+M
++ 
+= 
+8q
+4
+X 
+m
+4
+⟨12⟩
+2
+[34]
+2
+s
+2
+
+Disc
+s
+I
+st
+□ 
++ Disc
+s
+I
+su
+□
+ 
+. (3.18)
+We now need to compute the t-channel discontinuity as well, as it cannot obtained by
+crossing the former in this case.
+Disc
+t
+M
++ 
+= i
+Z
+dΠ
+XY 
+M 
+
+1
+−
+γ 
+3
++
+γ 
+(−Y)
+ϕ
+(−X)
+¯
+ϕ
+ 
+M 
+
+2
+−
+γ 
+4
++
+γ 
+X
+ϕ
+Y
+¯
+ϕ
+ 
+=
+= i⟨12⟩
+2
+[34]
+2
+Z 
+dΠ
+XY 
+X
+(0)
+(2p
+1
+p
+X 
+)(2p
+2
+p
+X 
+)(2p
+3
+p
+X 
+)(2p
+4
+p
+X 
+) 
+(3.19)
+5
+This is easily seen noticing that 
+⟨12⟩
+2
+⟨34⟩
+2
+s
+2 
+= 
+⟨13⟩
+2
+⟨24⟩
+2
+t
+2 
+= 
+⟨14⟩
+2
+⟨23⟩
+2
+u
+2 
+.
+– 11 –
+
+with
+X
+(0) 
+≡ 4q
+4
+X
+⟨1|p
+X 
+|3]
+2
+⟨2|p
+X 
+|4]
+2
+⟨12⟩
+2
+[34]
+2 
+. (3.20)
+Parametrizing the internal momenta analogusly as in Eq. (A.1) but crossing (2 ↔ 3), we
+can rewrite Eq. (3.19) as
+X
+(0)
+(z) = t
+2
+
+α(1 − α) − 
+m
+2
+t
+
+z(2α − 1) 
+[14]
+[34] 
++
+r
+α(1 − α) − 
+m
+2
+t
+
+z
+2 
+⟨23⟩[14]
+⟨12⟩[34] 
+− 1
+
+!
+2
+,
+Disc
+t
+M
++ 
+= − 
+ie
+4
+⟨12⟩
+2
+[34]
+2
+πt
+3
+u
+Z 
+dα
+α(1 − α)
+X
+(0)
+(z
+t
+− 
+)
+q
+[α − x
+t
+(1 − α)
+2
+] + 
+x
+t
+y
+t
+(3.21)
+where
+6 
+z
+t− 
+is defined from Eq. (3.8) by crossing. Now it is straightforward to match this
+discontinuity to the ones of the basis of scalar integrals using the dictionary in Appendix A.3,
+leading to
+Disc
+t
+M
++ 
+=q
+4
+X 
+⟨12⟩
+2
+[34]
+2
+ 
+8m
+4
+s
+2 
+(Disc
+t
+I
+st
+□ 
++ Disc
+t
+I
+tu
+□ 
+) + 
+4u
+2
+t
+2 
++ 16m
+2
+stu
+s
+4 
+Disc
+t
+I
+tu
+□ 
+−
+−t 
+8tu + 16m
+2
+s
+s
+4 
+Disc
+t
+I
+t
+▷ 
+− 4 
+t − u
+s
+3 
+Disc
+t
+I
+t
+◦
+
+. (3.22)
+The discontinuity in the u-channel is found by crossing this result, and together with
+Eq. (3.18) they allow us to reconstruct the full amplitude up to rational terms as
+M
++ 
+=e
+4
+⟨12⟩
+2
+[34]
+2
+ 
+8m
+4
+s
+2 
+(I
+st
+□ 
++ I
+tu
+□ 
++ I
+su
+□ 
+) + 
+4u
+2
+t
+2 
++ 16m
+2
+stu
+s
+4 
+I
+tu
+□ 
+−
+− 
+8tu + 16m
+2
+s
+s
+4
+
+tI
+t
+▷ 
++ uI
+u
+▷
+ 
+− 4 
+t − u
+s
+3 
+(I
+t
+◦ 
+− I
+u
+◦ 
+)
+
++ R. (3.23)
+Notice that the form of the discontinuities in different channels provides valuable crosschecks
+for our computations, as already noted in [29], since both s- and t-channel cuts must yield
+the same st box coefficient.
+The rational term R is fixed to cancel the non-physical poles produced by the scalar
+integrals. The same argument as before excludes any contributions of R to the Wilson
+coefficients. Fixing R, expanding the scalar integrals, and matching the result to Eq. (3.4)
+to identify the Wilson coefficient C
++ 
+, one finds
+C
++ 
+= 
+2α
+2
+45m
+4 
+. (3.24)
+Combining this result with Eq. (3.17) we recover the result of Refs. [44, 47]:
+C
+SQED
+1 
+= 
+7α
+2
+90m
+4 
+, C
+SQED
+2 
+= 
+α
+2
+90m
+4 
+. (3.25)
+6
+In order to find Eq. (3.21) we again used that only two of the z poles are inside the integration contour,
+along with the property X
+(0)
+(z
+t
+− 
+, α) = X
+(0)
+(˜z
+t
+− 
+, 1 − α)
+– 12 –
+
+The computation for spinning particles with S = 1/2, 1 is essentially equivalent to the
+scalar case. For the matching of M
+−
+, the only difference with the scalar case is an extra
+factor of
+⟨XY⟩
+I
+1
+J
+1 
+⟨YX⟩
+J
+1
+I
+1 
+· ... · ⟨XY⟩
+I
+2S 
+J
+2S 
+⟨YX⟩
+J
+2S 
+I
+2S
+m
+4S 
+= (−)
+2S 
+(2S + 1), (3.26)
+where the little group indices I
+k 
+and J
+k 
+are implicitly fully symmetrized. While matching
+M
++
+, there are only two changing factors. For the s-channel discontinuity, we have to take
+into account the overall contraction
+[XY]
+I
+1
+J
+1 
+⟨YX⟩
+J
+1
+I
+1 
+· ... · [XY]
+I
+2S 
+J
+2S 
+⟨YX⟩
+J
+2S 
+I
+2S
+m
+4S 
+. (3.27)
+For the t-channel discontinuity, the only changing structure is the function X
+(S)
+(z) arising
+from the different Compton amplitudes, and the consequent matching with the disconti-
+nuities with the basis of scalar integrals. Here we just quote the final results for these
+amplitudes, listing the X
+(S) 
+functions in Eq. (B.7). For S = 
+1
+2 
+, we find
+M
+− 
+= − 
+16q
+4
+X 
+m
+4
+⟨12⟩
+2
+⟨34⟩
+2
+s
+2
+
+I
+st
+□ 
++ I
+su
+□ 
++ I
+tu
+□ 
+− 
+1
+32π
+2
+m
+4
+
++ R,
+M
++ 
+= −q
+4
+X 
+⟨12⟩
+2
+[34]
+2
+ 
+16m
+4 
+− 8m
+2
+s
+s
+2 
+(I
+st
+□ 
++ I
+tu
+□ 
++ I
+su
+□ 
+) + 
+32m
+2
+stu − 4tu(t
+2 
++ u
+2
+)
+s
+4 
+I
+tu
+□ 
+−
+− 
+32m
+2
+s − 8(t
+2 
++ u
+2
+)
+s
+4
+
+tI
+t
+▷ 
++ uI
+u
+▷
+ 
+− 8 
+t − u
+s
+3
+
+I
+t
+◦ 
+− I
+u
+◦
+
+
++ R, (3.28)
+leading, upon matching, to
+C
+QED
+1 
+= 
+8α
+2
+45m
+4 
+, C
+QED
+2 
+= 
+14α
+2
+45m
+4 
+, (3.29)
+in agreement with Refs. [45, 47]. For S = 1 we find
+M
+− 
+= 
+24q
+4
+X 
+m
+4
+⟨12⟩
+2
+⟨34⟩
+2
+s
+2
+
+I
+st
+□ 
++ I
+su
+□ 
++ I
+tu
+□ 
+− 
+1
+32π
+2
+m
+4
+
++ R,
+M
++ 
+= q
+4
+X 
+⟨12⟩
+2
+[34]
+2
+
+8 
+3m
+4 
+− 4m
+2
+s + s
+2
+s
+2 
+(I
+st
+□ 
++ I
+tu
+□ 
++ I
+su
+□ 
+) + 
+48m
+2
+stu − 4tu(4t
+2 
++ 4u
+2 
++ 5tu)
+s
+4 
+I
+tu
+□ 
++
++8 
+4(t
+2 
++ u
+2
+) + 5tu − 6m
+2
+s
+s
+4
+
+tI
+t
+▷ 
++ uI
+u
+▷
+ 
+− 12 
+t − u
+s
+3
+
+I
+t
+◦ 
+− I
+u
+◦
+
+
++ R, (3.30)
+leading to
+C
+VQED
+1 
+= 
+29α
+2
+10m
+4 
+, C
+VQED
+2 
+= 
+27α
+2
+10m
+4 
+, (3.31)
+in agreement with Refs. [46, 47].
+3.2 Multipoles
+In the presence of multipole (dipole and quadrupole) couplings of matter to photons, the
+computation of EHEFT Wilson coefficients roughly parallels the minimal coupling case.
+– 13 –
+
+There is one important difference though. Since the UV theory is now itself an EFT,
+we cannot use the renormalizability argument to harness the rational term and tadpole
+contributions to the 4-photon amplitude. Nevertheless, the argument can be adapted here
+using the EFT power counting, due to the fact that EFTs are renormalizable order by order
+in 1/Λ expansion.
+Consider a rational term in the 4-photon amplitude contributing to a Wilson coefficient
+of dimension [C] = [mass]
+−n 
+and proportional to the multipole moment δ in some integer
+power k. By dimensional analysis it has to scale as C ∼ δ
+k
+/m
+n
+. At large energies it will
+behave as R ∼ δ
+k
+E
+n
+/m
+n 
+and hit strong coupling at the scale Λ
+s 
+∼ m/δ
+k/n
+. Given the
+power counting in Eq. (2.16), this is Λ
+s 
+∼ Λ(m/Λ)
+1−2Sk/n
+. If 2Sk ≥ n, such a rational
+term reaches the unitarity limit at the scale Λ or above, and therefore it is perfectly allowed.
+Conversely, for
+2Sk < n, (3.32)
+such a rational term cannot appear in an EFT with a cutoff Λ. The same argument works
+for the tadpole terms. Multipole corrections satisfying Eq. (3.32) are calculable with our
+method, in the sense that they can be calculated from the knowledge of the cut-constructible
+part of the amplitude (boxes, triangles, and bubbles). This argument is equivalent to
+requiring that the amplitudes in our EFT have a healthy m → 0 limit.
+Focusing on the Wilson coefficients C
+1,2 
+in Eq. (3.32), corresponding to n = 4, we
+can see that for S = 1/2, effects up to the cubic order in δ
+1 
+are calculable. For spin-1
+particles, on the other hand, only linear effects in δ
+1 
+and δ
+2 
+are calculable. This may
+appear as a serious restriction of the method, but from the EFT point of view it is not.
+The point is that O(δ
+4
+1 
+) contributions for S = 1/2, or O(δ
+2
+i 
+) ones for S = 1 are of the same
+order as the L ⊃ C
+Λ
+F 
+4 
+operators, which should be anyway included in the theory with an
+unknown coefficient C
+Λ 
+∼ Λ
+−4 
+according to the EFT power counting. Indeed, in general
+we expect C
+Λ 
+to be generated by the same physics that generates the multipole couplings
+δ
+i
+. In summary, our method only captures IR contributions to the Wilson coefficients that
+are parameterically enhanced by powers of Λ/m compared to those coming from unknown
+physics above Λ. Note that, according to Eq. (3.32), calculability improves as we go to
+higher and higher orders in Wilson coefficients.
+Given that discussion, the rest of the calculations proceeds along the lines sketched in
+the previous subsection. Integrating out a Dirac fermion interacting non-minimally with
+the photon we obtain the Wilson coefficients
+C
+(1/2)
+1 
+= 
+q
+4
+X
+90π
+2
+m
+4 
++ O 
+
+δ
+4
+1
+ 
+,
+C
+(1/2)
+2 
+= 
+q
+4
+X
+360π
+2
+m
+4
+
+7 + 60δ
+1 
++ 150δ
+2
+1 
++ 120δ
+3
+1
+
++ O 
+
+δ
+4
+1
+ 
+(3.33)
+Integrating out a massive vector with general dipole and quadrupole electromagnetic inter-
+actions we obtain
+C
+(1)
+1 
+= 
+q
+4
+X
+π
+2
+m
+4
+ 
+29
+160 
++ 
+11δ
+1
+12 
++ 
+21δ
+2
+12
+
++ O 
+
+δ
+2
+i
+ 
+,
+– 14 –
+
+C
+(1)
+2 
+= 
+q
+4
+X
+π
+2
+m
+4
+ 
+27
+160 
++ 
+2δ
+1
+3
+
++ O 
+
+δ
+2
+i
+ 
+. (3.34)
+Since our method includes construction of complete one-loop 4-photon amplitudes
+in the matter theory, it is straightforward to also extract Wilson coefficients of higher-
+dimensional operators in EHEFT [24, 48–50]. The results for selected operators up to
+dimension 12 are summarized in Table 2 in Appendix B.3.
+3.3 Higher spins
+When integrating out particles with higher spins, there is a conceptual barrier that pre-
+vents our computation to work. Namely, our results for the Compton amplitudes found in
+Section 2, even for non-minimal interactions, are incomplete for S > 1. In fact, for higher
+spins, a non-physical pole at ⟨1|p
+3
+|2] → 0 appears, and we need extra terms to cancel
+it [41, 51, 52]. The choice of how to deal with the spurious pole is not unique (due to the
+usual ambiguity of contact terms), but it always leads to the Compton amplitudes growing
+at least as M ∼ q
+2
+X 
+(E/m)
+4S−2 
+at high energy [41, 53]. This signals that the higher-spin
+theory is always an EFT with cutoff Λ ∼ m/|q
+X 
+| 
+1
+2S−1 
+. For a small enough q
+X 
+it is possible
+to arrange for Λ ≫ m, leading to a non-trivial validity range for the EFT. However, in
+this setting, nothing prevents the tadpole and rational terms to display a 
+q
+4
+X
+m
+n 
+behaviour
+for some n, and eventually contribute to the Wilson coefficients at the same order as the
+cut-constructible terms. Since the former are not calculable with our method, the Wilson
+coefficients cannot be determined. At the same time, one expects the contributions to
+the Wilson coefficients scaling with powers of 1/m from the unknown UV completion of
+the higher-spin theory above Λ, which would be of the same order or larger as those from
+integrating out the higher-spin particle.
+We remark however that there exists a compact expression for the higher-spin contri-
+bution with arbitrary S to the Wilson coefficient C
+−
+. That calculation depends only on
+the same-sign Compton amplitude, which for minimal couplings takes the simple form
+M 
+
+1
+−
+γ 
+2
+−
+γ 
+3
+X 
+4 
+¯
+X
+ 
+= 
+2q
+2
+X 
+m
+2
+⟨12⟩
+2
+(t − m
+2
+)(u − m
+2
+)
+[34]
+2S
+m
+2S 
++ contact terms, (3.35)
+and does not exhibit any spurious poles for arbitrary integer or half-integer S ≥ 0. Assuming
+the absence rational and tadpole contributions and ignoring the contact terms one finds
+C
+− 
+= (−)
+2S 
+(2S + 1) 
+α
+2
+30m
+4 
+. (3.36)
+This just counts the number of degrees of freedom of the higher-spin particle. On the
+other hand, generic contributions to C
++ 
+scale with higher powers of S. One then expects,
+given our assumptions, that the higher-spin contributions to the leading EHEFT Wilson
+coefficients approach the diagonal C
+1 
+≈ C
+2
+.
+4 Wilson coefficients in General Relativity EFT
+Matching between the theory with a matter particle coupled to gravity and the GREFT
+is conceptually equivalent to the one carried out in the previous section. In particular,
+– 15 –
+
+the discussion of calculability in Section 3.2 is unchanged (with Λ → M
+Pl 
+and the power
+counting δ
+2 
+∼ (m/M
+Pl
+)
+2S 
+), and the condition for calculability of the quadrupole corrections
+remains the one in Eq. (3.32). The most important technical differences are
+• Dipole corrections are absent in gravity, δ
+1 
+= 0.
+• We are free consider matter particles up to spin two, because the corresponding Comp-
+ton amplitudes are free of spurious poles.
+• There exists the cubic operator R
+3 
+in GREFT that can be matched to the matter
+EFT.
+Concerning the last point, on-shell methods do not allow to match three-point amplitudes,
+but the R
+3 
+operator contributes to 4-point amplitudes, and can thus be detected from their
+matching. One finds that the four-point graviton amplitudes, including contributions from
+R
+3 
+and R
+4 
+operators, are given by [37, 54]
+M[1
+−
+h 
+, 2
+−
+h 
+, 3
+−
+h 
+, 4
+−
+h 
+] ≡ M
+− 
+= 
+C
+4,1 
+− C
+4,2
+M 
+4
+Pl
+
+⟨12⟩
+4
+⟨34⟩
+4 
++ ⟨13⟩
+4
+⟨24⟩
+4 
++ ⟨14⟩
+4
+⟨23⟩
+4
+
++ 10 
+C
+3
+M 
+4
+Pl
+⟨12⟩⟨34⟩
+s 
+⟨12⟩⟨34⟩⟨13⟩⟨24⟩⟨14⟩⟨23⟩ (4.1)
+M[1
+−
+h 
+, 2
+−
+h 
+, 3
++
+h 
+, 4
++
+h 
+] ≡ M
++ 
+= ⟨12⟩
+4
+[34]
+4
+ 
+1
+M 
+2
+Pl
+stu 
++ 
+C
+4,1 
++ C
+4,2
+M 
+4
+Pl
+
+(4.2)
+M[1
+−
+h 
+, 2
+−
+h 
+, 3
+−
+h 
+, 4
++
+h 
+] = − 
+C
+3
+M 
+4
+Pl
+⟨12⟩
+2
+⟨23⟩
+2
+⟨31⟩
+2 
+[4|p
+1
+p
+2
+|4]
+2
+stu 
+. (4.3)
+Notice that the last amplitude is not needed for matching of the C
+3 
+Wilson coefficient,
+which can be found from the all-minus one, but it provides a useful consistency check.
+Let us begin with minimal coupling and start from the all-minus amplitude, which we
+can reconstruct in one go for all spins S ≤ 2. We only need to compute the discontinuity
+in one kinematic channel, as the others are obtained by crossing. Iterating our methods to
+compute the discontinuities and reconstructing the amplitude yield
+M
+− 
+= (−1)
+2S 
+(2S + 1) 
+2m
+8
+M 
+4
+Pl
+s
+4
+
+I
+st
+□ 
++ I
+su
+□ 
++ I
+tu
+□
+ 
++ R. (4.4)
+Cancelling spurious poles using the rational term, and expanding amplitude in powers of
+1/m, we are left with
+M
+− 
+= 
+(−1)
+2S 
+(2S + 1)
+16π
+2
+M 
+4
+Pl
+
+− 
+⟨12⟩
+2
+⟨34⟩
+2
+⟨13⟩⟨24⟩⟨14⟩⟨23⟩
+252sm
+2 
++
++ 
+⟨12⟩
+4
+⟨34⟩
+4 
++ ⟨13⟩
+4
+⟨24⟩
+2 
++ ⟨14⟩
+4
+⟨23⟩
+4
+3780m
+4
+
++ O 
+
+m
+−6
+ 
+. (4.5)
+Matching to Eq. (4.1)
+C
+3 
+= − 
+(−1)
+2S
+16π
+2
+(2S + 1)
+2520m
+2 
+, (4.6)
+– 16 –
+
+S C
+3 
+C
+4,1 
+C
+4,2
+0 − 
+1
+16π
+2
+1
+2520m
+2
+1
+16π
+2
+11
+37800m
+4
+1
+16π
+2
+1
+37800m
+4
+1
+2
+1
+16π
+2
+1
+1260m
+2
+1
+16π
+2
+47
+151200m
+4
+1
+16π
+2
+127
+151200m
+4
+1 − 
+1
+16π
+2
+1
+1260m
+2 
+(1+231δ
+2
+) 
+1
+16π
+2
+1
+4200m
+4 
+(12 + 245δ
+2
+) 
+1
+16π
+2
+1
+12600m
+4 
+(26 − 175δ
+2
+)
+3
+2
+1
+16π
+2
+1
+630m
+2 
+(1−420δ
+2
+) 
+1
+16π
+2
+1
+75600m
+4 
+(1217 − 4480δ
+2
+) 
+1
+16π
+2
+1
+75600m
+4 
+(1297 − 11760δ
+2
+)
+2 
+1
+16π
+2
+1
+504m
+2 
+(−1+420δ
+2
+) 
+1
+16π
+2
+1
+7560m
+4 
+(2018+9051δ
+2
+) 
+1
+16π
+2
+1
+7560m
+4 
+(2008+10591δ
+2
+)
+Table 1: Wilson coefficients C
+3
+, C
+4,1
+, C
+4,2 
+from matching the GREFT to UV completions
+with spinning particles with non-minimal gravitational interactions, up to spin S = 2 and
+linear quadrupole terms. Quadrupole corrections not satisfying the calculability condition
+in Eq. (3.32) are highlighted in green to mark that other unknown corrections of the same
+order in the EFT expansion exist.
+C
+4,1 
+− C
+4,2 
+= 
+(−1)
+2S
+16π
+2
+(2S + 1)
+3780m
+4 
+. (4.7)
+These results agree with Refs. [29, 55]. Again, the results make sense for arbitrary S > 2,
+with the understanding that then there may be additional contributions from tadpoles and
+rational terms. The matching to the amplitude in Eq. (4.3), which is analogous and we
+omit, yields a consistent result for C
+3
+.
+Moving onto the matching of Eq. (4.2), we now need to compute the discontinuities
+over the s- and t-channel separately. The t-channel discontinuities have all the form
+Disc
+t
+M
++ 
+= i⟨12⟩
+4
+[34]
+4
+Z
+dΠ
+XY
+X
+(S)
+(z, α)
+(2p
+1
+p
+X 
+)(2p
+2
+p
+X 
+)(2p
+3
+p
+X 
+)(2p
+4
+p
+X 
+) 
+, (4.8)
+where the X
+(S)
+(z, α) functions are given in Eq. (B.8), and they lead to the results
+C
+(0)
++ 
+= 
+1
+16π
+2
+1
+3150m
+4 
+,
+C
+( 
+1
+2 
+)
++ 
+= 
+1
+16π
+2
+29
+25200m
+4 
+,
+C
+(1)
++ 
+= 
+1
+16π
+2
+31
+6300m
+4 
+,
+C
+( 
+3
+2 
+)
++ 
+= 
+1
+16π
+2
+1257
+37800m
+4 
+,
+C
+(2)
++ 
+= 
+1
+16π
+2
+671
+1260m
+4 
+. (4.9)
+From these we compute the coefficients C
+4,1
+, C
+4,2
+, which can be found in Table 1.
+At this point we include the effects of the quadrupole coupling of matter to gravity.
+According to Eq. (3.32), the linear quadrupole contributions to C
+4,1 
+and C
+4,2 
+(n = 4) are
+calculable with our method for S = 1 and S = 3/2. On the other hand, such contributions
+to C
+3 
+are never calculable beyond minimal coupling. The actual computation is not different
+in any way from the previous one, just slightly more involved. In order to tackle this, we
+– 17 –
+
+implemented a program in Mathematica that contracts massive or massless spinors through
+xAct, with the package xSpinors [56, 57]. Performing this way the phase space integration
+and 1/m expansion allows us to identify the contributions to Wilson coefficients summarized
+in Table 1. There, for illustrative purpose, we also display the calculated contributions
+that do not satisfy the condition in Eq. (3.32). In these cases, highlighted in color, it
+should be understood that the results assume the absence of rational and tadpole terms
+contributions, and are expected to be of the same order as the contributions from unknown
+physics generating δ
+2
+. Once again, Wilson coefficients of higher-dimensional operators can
+also be extracted from the amplitudes we constructed, and selected results up to dimension
+16 are displayed in Table 3 in Appendix B.3.
+5 Positivity
+In the previous sections we collected new data relative to a class of UV completions for the
+theory of low energy photons or gravitons. Given such data, it is interesting to see whether
+these theories are in agreement with the existing positivity bounds. Our discussion follows
+closely the lines of Ref. [24] for EHEFT and Ref. [29] for GREFT.
+Positivity bounds select regions in the space of all Wilson coefficients of an EFT. The
+positivity program consists in ruling out certain regions of this space using broad general
+assumptions of unitarity, crossing, and polynomial boundedness for the UV completion,
+while staying agnostic about all of its other features. In the literature it is customary to
+consider a space of ratios of couplings: there, the allowed points in theory space are convex
+regions known as convex hulls.
+In the following, we will define higher-dimensional Wilson coefficients, for which the
+the structure of the positivity bounds is richer than for the ones we computed above. We
+will show how ratios of such coefficients move within the allowed regions as a function of
+the multipole coefficients. We will see how multipole effects move non-minimal (positive)
+theories within the space, with a general trend of moving towards "more positive" regions.
+In the case of GREFT, it was shown in Ref. [29] how known UV completions generate
+Wilson coefficients confined to islands that are much smaller than the region allowed by
+the existing positivity constraints. We will then see how non-minimal deformations of the
+theories are still strongly confined within such islands.
+5.1 Constraints on EHEFT
+Let’s first define the higher-order Wilson coefficients. In order to do so, we could add a set
+of independent operators at each wanted order in the Lagrangian in Eq. (1.1). It is however
+more practical and convenient to define these directly at the amplitude level. To this end,
+we add in Eq. (3.3) and Eq. (3.4) terms with higher powers of the Mandelstram invariants
+that are invariant under the exchange of same-helicity bosons. Following Ref. [24] we define
+M
+− 
+= M 
+
+1
+−
+γ 
+, 2
+−
+γ 
+, 3
+−
+γ 
+, 4
+−
+γ
+ 
+= 
+⟨12⟩
+2
+⟨34⟩
+2
+s
+2
+h
+f
+2
+
+s
+2 
++ t
+2 
++ u
+2
+ 
++ f
+3
+stu + f
+4
+
+s
+2 
++ t
+2 
++ u
+2
+
+2 
++ . . .
+i
+,
+M
++ 
+= M 
+
+1
+−
+γ 
+, 2
+−
+γ 
+, 3
++
+γ 
+, 4
++
+γ
+ 
+= ⟨12⟩
+2
+[34]
+2 
+
+g
+2 
++ g
+3
+s + g
+4,1
+s
+2 
++ g
+4,2
+(s
+2 
++ t
+2 
++ u
+2
+) + . . .
+ 
+,
+(5.1)
+– 18 –
+
+where the subscript k in each coefficient refers to a corresponding 2k + 4-dimensional op-
+erator with 2k derivatives in the Lagrangian, and g
+2 
+= C
++
+, f
+2 
+= C
+−
+. The values of the
+Wilson coefficients defined above are collected in Table 2, and they agree in the limit of
+minimal coupling with the values reported in Ref. [24].
+Positivity constraints on dimension-8 coefficients read
+g
+2 
++ f
+2 
+> 0, g
+2 
+− f
+2 
+> 0, (5.2)
+and for the theories at hand they are shown, as a function of the multipole coefficient,
+in Fig. 1. We remark that the curves in Fig. 1 include terms up to cubic order in δ
+1 
+for
+Figure 1: Positivity constraints on g
+2 
+− f
+2 
+= C
+1 
+(left) and g
+2 
++ f
+2 
+= C
+2 
+(right) in EHEFT,
+and points in theory space matching to UV completions including massive spinning particles
+interacting non-minimally, displayed in units of 1/m
+4
+. Positivity is violated, in the red
+region. The envelope around the curves corresponds to an uncertainty due to contributions
+from degrees of freedom above the cutoff of the non-minimally coupled theory.
+S = 1/2 and up to linear order in δ
+1 
+and δ
+2 
+for S = 1, because higher order terms are
+not calculable. The plots are qualitatively showing that, for small enough values of the
+multipole coefficients, where it is safe to neglect orders beyond linear, positivity bounds
+remain satisfied. For greater values the positivity bounds may seemingly be violated. But
+in this regime both higher-order effects in δ
+i 
+and the contributions from the unknown UV
+completion above Λ may easily push the curve back into the allowed region. This is in fact
+evident for S = 1/2, where the (calculable) O(δ
+2
+i 
+) make the curve asymptote toward the
+boundary g
+2 
+− f
+2 
+= 0 of the allowed region. In Fig. 1 we illustrated the uncertainty due to
+unknown higher-order corrections in the EFT expansion by adding to the curves the error
+envolopes scaling as 1/Λ
+4 
+with Λ ∼ m/δ 
+1
+2S 
+.
+Next, we study positivity constraints on dimension-10 and -12 Wilson coefficients, found
+numerically in Ref. [24] for minimal coupling, and shown in Fig. 2. In the case of dimension-
+10 coefficients, we see how the bound on f
+2 
+tends to get saturated (analogously to what is
+seen in Fig. 1), while the ones on g
+3 
+and f
+3 
+are weakly affected by multipole interactions.
+– 19 –
+
+(a) Constraints in
+h 
+f
+2
+g
+2 
+, 
+f
+3
+g
+2
+i
+space.
+(b) Constraints in
+h 
+f
+2
+g
+2 
+, 
+g
+3
+g
+2
+i
+space.
+(c) Constraints in
+h 
+g
+4,1
+g
+2 
+, 
+g
+4,2
+g
+2
+i
+space.
+Figure 2: Positivity constraints on dimension-10 and -12 Wilson coefficients in EHEFT,
+and points in the theory space matching to UV completions including massive spinning
+particles interacting non-minimally. The blue hulls corresponds to allowed theories. Darker
+lines corresponds to smaller multipole coefficients, meaning that our analysis including up
+to linear corrections is more reliable there.
+– 20 –
+
+Dimension-12 Wilson coefficients also mostly move along lines which are along the direction
+the border of the hull.
+5.2 Constraints on GREFT
+In Ref. [29] it was shown that the Wilson coefficients arising from several UV completions
+of the GREFT lie on islands which are much smaller than the ones suggested by the sole
+constraints of unitarity, crossing, and Regge boundedness. The authors have explained the
+existence of these islands with a new constraint, Low Spin Dominance (LSD). While we
+refer to that reference for a detailed explanation, we here show how deformations of the
+considered theories via non-minimal quadrupole interactions remain confined to the same
+islands.
+Figure 3: Positivity constraints on the dimension-8 Wilson coefficients C
+4,1 
+and C
+4,2 
+in
+GREFT, and points in theory space matching to UV completions including massive spin-
+ning particles characterized by anomalous contributions to the quadrupole gravi-magnetic
+moment proportional to δ
+2
+. Positivity is violated in the red region. Darker lines corre-
+sponds to smaller quadrupole coefficients, meaning that our analysis including up to linear
+corrections is more reliable there.
+First, we show in Fig. 3 how the dimension-8 Wilson coefficients C
+4,1 
+and C
+4,2 
+change
+as a function of the quadrupole. Much as in EHEFT, these coefficients turn negative for
+large values of |δ
+2
+| where the uncalcualable contributions become significant.
+Following Ref. [29], we now define higher order Wilson coefficients, by parametrizing
+the contact part of the MHV four-graviton amplitude as
+M[1
+−
+h 
+, 2
+−
+h 
+, 3
++
+h 
+, 4
++
+h 
+] = 
+⟨12⟩
+4
+[34]
+4
+M 
+4
+Pl
+X
+k≥j≥0
+a
+k,j 
+s
+k−j 
+t
+j 
+, (5.3)
+where crossing gives relations among several a
+k,j 
+parameters and, in particular, a
+0,0 
+= C
++
+.
+Positivity bounds constrain the dimension-12 Wilson coefficients a
+2,k 
+as
+7
+− 
+90
+11 
+≤ 
+a
+2,1
+a
+2,0
+≤ 6, (5.4)
+7
+Notice that crossing relates a
+2,1 
+= a
+2,2
+.
+– 21 –
+
+Figure 4: Points in the space of dimension-12 GREFT Wilson coefficients matching to
+UV completions with massive spinning particles characterized by anomalous contributions
+to the quadrupole gravi-magnetic moment proportional to δ
+2
+. Darker lines corresponds to
+smaller quadrupole coefficients, meaning that our analysis including up to linear corrections
+is more reliable there. The dashed line represents the LSD constraint derived in Ref. [29],
+while usual positivity bounds constrain the coefficients to a region roughly five times larger.
+but all the minimal coupling data from Ref. [29] and the deformations we provided lie in the
+much smaller region shown in Fig. 4. All points lie within the LSD bounds, and quadrupole
+corrections shift them only slightly. The largest shifts happens to be in a direction where
+the bound is more comfortably satisfied.
+The confinement to small islands is more spectacular for dimension-16 Wilson coeffi-
+cients. This is illustrated in Fig. 5 in the plane
+h 
+a
+4,1
+a
+4,0 
+; 
+a
+4,2
+a
+4,0
+i
+. The dashed region again refers to
+the LSD constraint, and is much smaller than the one derived using positivity constraints.
+All the data lies within the region. Interestingly, the slope of the deformation approaches
+the slope of the LSD region, 
+3
+2 
+, for all spins.
+Finally we show, in figure Fig. 6, how quadrupole corrections move dimension-20 Wilson
+coefficients in the theory space. Again, the coefficients are allowed to be deformed only along
+the region resulting from applying the LSD constraint. The allowed theory space shrinks
+along a line in this higher-dimensional case as well. Once again, the quadrupole corrections
+align perfectly within the narrow passageway defined by the theory space in the limit of
+minimal coupling.
+6 Conclusions
+In this paper we have calculated the Wilson coefficients in the low-energy theory of photons
+and gravitons, matching it at one loop to another EFT with a spinning matter particle.
+– 22 –
+
+Figure 5: Points in the space of dimension-16 GREFT Wilson coefficients matching to
+UV completions with massive spinning particles characterized by anomalous contributions
+to the quadrupole gravi-magnetic moment proportional to δ
+2
+. Darker lines corresponds to
+smaller quadrupole coefficients, meaning that our analysis including up to linear corrections
+is more reliable there. The dashed line represents the LSD constraint [29], while the usual
+positivity bounds constrain the coefficients to a much larger region that would cover all the
+space shown. The slope of the fading lines is O 
+
+10
+−4
+ 
+away from the most stringent LSD
+constraint, which collapses on the line with slope 3/2.
+The novelty is that matter is allowed to have general electromagnetic and gravitational
+interactions, including non-minimal multipoles. The complexities of such a calculation can
+be eased with a help of the on-shell amplitude formalism. Relying on the principles of
+unitarity and locality, we constructed the one-loop 4-photon helicity amplitudes with up to
+spin-1 matter in the loop having an anomalous magnetic dipole and quadrupole moment.
+In our approach, only two-particle cuts in four dimensions are used to glue two Compton
+amplitudes and reconstruct the box, triangle, and bubble coefficients of the loop amplitude.
+Rational terms can then be uniquely fixed in a number of cases by requiring absence of
+non-local poles. The same approach was applied to the 4-graviton amplitudes with up to
+spin-2 matter with the anomalous gravitational quadrupole moment. The only technical
+difference is that in this case tadpoles are also needed to cancel non-local divergences, and
+that a divergent contribution corresponding to renormalization of the Planck mass cannot
+be determined by our method.
+Expanding the analytic expressions for the amplitudes at large values of the matter
+particle mass, one can efficiently extract the EHEFT and GREFT Wilson coefficients at
+arbitrary dimensions. The results are summarized in Eqs. (3.33) and (3.34) and Tables 1, 2
+and 3. We also give a compact criterion in Eq. (3.32) as to whether the multipole corrections
+to the Wilson coefficients are calculable, that is whether they are parametrically larger than
+– 23 –
+
+Figure 6: Points in the space of dimension-20 GREFT Wilson coefficients matching to UV
+completions with massive spinning particles characterized by anomalous contributions to the
+quadrupole gravi-magnetic moment proportional to δ
+2
+. Darker lines corresponds to smaller
+quadrupole coefficients, meaning that our analysis including up to linear corrections is more
+reliable there. The yellow line represents the LSD constraint [29], while usual positivity
+bounds constrain the coefficients to a much larger region. Dashed gray lines and colored
+fading lines on top of them are projection of the 3D curve on each of the displayed planes.
+generic effects induced by heavy physics above the cutoff of the matter EFT.
+One goal of this exercise was to explore the theory space of EHEFT and GREFT.
+In both cases, only the leading terms in the Lagrangian (F 
+2
+μν 
+and M 
+2
+Pl
+R, respectively)
+have been experimentally observed. There is an ongoing program to pinpoint or constrain
+the subleading interaction terms in these effective theories. Our results provide a more
+general benchmark to interpret the future findings. Another goal was purely theoretical.
+In the recent years the program of inspecting the parameter space of EFTs using the so-
+called positivity constraints has received a lot of attention. For EHEFT and especially for
+GREFT, it was found that the theory space allowed by positivity is much larger than the
+regions accessible by known UV completions [24, 29]. Our results largely confirm these
+conclusions, showing that multipole corrections remain confined to small islands in the
+theory space. This is perhaps most spectacularly seen in Figs. 5 and 6, where gravitational
+quadrupole corrections move the Wilson coefficients along narrow passageways determined
+by the previous minimal coupling results.
+– 24 –
+
+Acknowledgements
+AF has received funding from the Agence Nationale de la Recherche (ANR) under grant
+ANR-19-CE31-0012 (project MORA) and from the European Union’s Horizon 2020 research
+and innovation programme under the Marie Sklodowska-Curie grant agreement No 860881-
+HIDDeN.
+– 25 –
+
+A Integrals
+In this appendix we discuss the dictionary between two-particle cut discontinuities of the
+one-loop amplitude and the discontinuities of the standard basis of scalar integrals.
+A.1 Parametrization
+First of all, we define the variables used in Sections 3 and 4 to parametrize the on-shell phase
+space of two-particle intermediate states in the cut 4-photon and 4-graviton amplitudes. In
+the following, this parametrization is defined for s-channel discontinuities; the one for the
+t-channel is straightforwardly found by crossing (1 ↔ 3).
+For s-channel cuts, the massive internal momenta p
+X 
+, p
+Y 
+, p
+2
+X 
+= p
+2
+Y 
+= m
+2 
+are decom-
+posed as
+p
+X 
+= αp
+1 
++ (1 − α)p
+2 
+−
+r
+α(1 − α) − 
+m
+2
+s 
+[zq + z
+−1 
+¯q],
+p
+Y 
+= (1 − α)p
+1 
++ αp
+2 
++
+r
+α(1 − α) − 
+m
+2
+s 
+[zq + z
+−1 
+¯q], (A.1)
+where p
+1
+, p
+2 
+are the incoming massless momenta, p
+2
+1 
+= p
+2
+2 
+= 0. The other two basis
+momenta are defined as qσ = |2⟩[1|, ¯qσ = |1⟩[2|, such that q
+2 
+= ¯q
+2 
+= 0 and 2q ¯q = −s. The
+parameter α is in the range
+α ∈ [α
+−
+, α
++
+], α
+± 
+= 
+1 ±
+q
+1 − 
+4m
+2
+s
+2 
+, (A.2)
+and the other parameter is constrained to the unit circle, |z| = 1 In the limit m → 0 this
+reduces to the parametrization introduced in Refs. [7, 58] with α = cos
+2 
+θ, z = e
+iϕ
+. In these
+variables, the phase space element of the two massive particle becomes
+dΠ
+XY 
+= 
+dα
+8π
+dz
+2πiz 
+. (A.3)
+A.2 Scalar integrals
+On general grounds, a one-loop amplitude can be decomposed as
+M = 
+X
+i
+c
+i
+◦
+I
+i
+◦ 
++ 
+X
+i
+c
+i
+▷
+I
+i
+▷ 
++ 
+X
+i
+c
+i
+□
+I
+i
+□ 
++ c
+1
+∆I + R (A.4)
+where I
+i
+n 
+are the tadpole, bubble, triangle, and box scalar integrals, ∆I marks contributions
+of tadpoles I
+1 
+and massless bubbles, and R stands for rational terms.
+For our purposes we only need to consider scalar integrals with propagators carrying
+the same mass m. Thus, the basis of scalar integrals we pick comprises the following ten
+integrals:
+I
+1 
+=
+Z 
+d
+4
+k
+i(2π)
+4
+1
+[k
+2 
+− m
+2
+] 
+,
+I
+s
+◦ 
+=
+Z 
+d
+4
+k
+i(2π)
+4
+1
+[k
+2 
+− m
+2
+][(k + p
+1 
++ p
+2
+)
+2 
+− m
+2
+] 
+,
+– 26 –
+
+I
+t
+◦ 
+=
+Z 
+d
+4
+k
+i(2π)
+4
+1
+[k
+2 
+− m
+2
+][(k + p
+1 
++ p
+3
+)
+2 
+− m
+2
+] 
+,
+I
+u
+◦ 
+=
+Z 
+d
+4
+k
+i(2π)
+4
+1
+[k
+2 
+− m
+2
+][(k + p
+1 
++ p
+4
+)
+2 
+− m
+2
+] 
+,
+I
+s
+▷ 
+=
+Z 
+d
+4
+k
+i(2π)
+4
+1
+[k
+2 
+− m
+2
+][(k + p
+1 
++ p
+2
+)
+2 
+− m
+2
+][(k + p
+1
+)
+2 
+− m
+2
+] 
+,
+I
+t
+▷ 
+=
+Z 
+d
+4
+k
+i(2π)
+4
+1
+[k
+2 
+− m
+2
+][(k + p
+1 
++ p
+3
+)
+2 
+− m
+2
+][(k + p
+1
+)
+2 
+− m
+2
+] 
+,
+I
+u
+▷ 
+=
+Z 
+d
+4
+k
+i(2π)
+4
+1
+[k
+2 
+− m
+2
+][(k + p
+1 
++ p
+4
+)
+2 
+− m
+2
+][(k + p
+1
+)
+2 
+− m
+2
+] 
+,
+I
+st
+□ 
+=
+Z 
+d
+4
+k
+i(2π)
+4
+1
+[k
+2 
+− m
+2
+][(k + p
+1
+)
+2 
+− m
+2
+][(k + p
+1 
++ p
+2
+)
+2 
+− m
+2
+][(k − p
+3
+)
+2 
+− m
+2
+] 
+,
+I
+su
+□ 
+=
+Z 
+d
+4
+k
+i(2π)
+4
+1
+[k
+2 
+− m
+2
+][(k + p
+1
+)
+2 
+− m
+2
+][(k + p
+1 
++ p
+2
+)
+2 
+− m
+2
+][(k − p
+4
+)
+2 
+− m
+2
+] 
+,
+I
+tu
+□ 
+=
+Z 
+d
+4
+k
+i(2π)
+4
+1
+[k
+2 
+− m
+2
+][(k + p
+1
+)
+2 
+− m
+2
+][(k + p
+1 
++ p
+3
+)
+2 
+− m
+2
+][(k − p
+4
+)
+2 
+− m
+2
+] 
+, (A.5)
+where the superscripts denote in which kinematic channels each integral has a discontinuity.
+The tadpoles and bubbles are implicitly dimensionally regularized with d = 4 − 2ϵ. The
+discontinuities of such integrals are to be matched, at the integrand level, with the ones of
+the general four-bosons loop amplitude. In order to do so, we show how such discontinuities
+are computed with an example.
+The box integrals are the most involved, so we’ll present the case of I
+su
+□ 
+. Computing the
+discontinuity over the s-channel cut is equivalent to putting the propagators that mediate
+the s-channel exchange on the mass-shell:
+Disc
+s
+I
+su
+□ 
+=
+Z 
+d
+4
+k
+i(2π)
+2
+δ[k
+2 
+− m
+2
+]δ[(k + p
+1 
++ p
+2
+)
+2 
+− m
+2
+]
+(2kp
+1
+)(2kp
+4
+) 
+. (A.6)
+The numerator is proportional to the two-massive-particle phase space element. Then,
+using Eqs. (A.1) and (A.3) we get
+Disc
+s
+I
+su
+□ 
+= 
+i
+8πs⟨23⟩[13]
+Z 
+α
++
+α
+−
+dα
+(1 − α)
+q
+α(1 − α) − 
+m
+2
+s
+Z 
+dz
+2πi
+1
+[z − z
+s+
+][z − z
+s−
+]
+= − 
+i
+8πsu
+Z 
+α
++
+α
+−
+dα
+(1 − α)
+q
+[α − x
+s
+(1 − α)]
+2 
++ 
+x
+s
+y
+s
+, (A.7)
+where x
+s 
+≡ t/u, y
+s 
+≡ s/4m
+2
+, and z
+s
+± 
+are defined in Eq. (3.8), and in the last passage we
+computed the z-integral using the residue theorem, noticing that that only z
+s
+− 
+is inside
+the unit circle. The integral over α can also be performed but the result is not particularly
+revealing, and in fact it is much easier to match discontinuities at the level of α integrands.
+– 27 –
+
+A.3 Dictionary
+Using the methods described in Section 3, we are able to reduce the s-channel discontinuities
+of one-loop amplitudes of interest to a form
+Disc
+s
+M = i
+Z 
+dα
+π
+ 
+A
+1
+α
+q
+[α − x
+s
+(1 − α)]
+2 
++ 
+x
+s
+y
+s
++ 
+A
+2
+(1 − α)
+q
+[α − x
+s
+(1 − α)]
+2 
++ 
+x
+s
+y
+s
++ 
+X
+n≥0
+B
+n
+α
+n
+q
+[α − x
+s
+(1 − α)]
+2 
++ 
+x
+s
+y
+s
++ 
+C
+1
+α 
++ 
+C
+2
+1 − α 
++ 
+X
+n≥0
+D
+n
+α
+n
+
+, (A.8)
+where all integrals in this subsection are evaluated from α
+− 
+to α
++
+. In order to translate
+that into a sum of discontinuities of the scalar integrals in Eq. (A.5), we use the following
+dictionary:
+i
+Z 
+dα
+π
+1
+α
+q
+[α − x
+s
+(1 − α)]
+2 
++ 
+x
+s
+y
+s
+= −8suDisc
+s
+I
+st
+□ 
+,
+i
+Z 
+dα
+π
+1
+(1 − α)
+q
+[α − x
+s
+(1 − α)]
+2 
++ 
+x
+s
+y
+s
+= −8suDisc
+s
+I
+su
+□ 
+, (A.9)
+i
+Z 
+dα
+π
+1
+q
+[α − x
+s
+(1 − α)]
+2 
++ 
+x
+s
+y
+s
+= 8uDisc
+s
+I
+s
+▷ 
+,
+i
+Z 
+dα
+π
+α
+q
+[α − x
+s
+(1 − α)]
+2 
++ 
+x
+s
+y
+s
+= − 
+8tu
+s 
+Disc
+s
+I
+s
+▷ 
+− 
+8u(t − u)
+s
+2 
+Disc
+s
+I
+s
+◦ 
+,
+i
+Z 
+dα
+π
+α
+2
+q
+[α − x
+s
+(1 − α)]
+2 
++ 
+x
+s
+y
+s
+= 
+8tu(st − 2m
+2
+u)
+s
+3 
+Disc
+s
+I
+s
+▷ 
++ 
+4u(6t
+2 
++ 2st − s
+2
+)
+s
+3 
+Disc
+s
+I
+s
+◦ 
+,
+(A.10)
+i
+Z 
+dα
+π
+1
+α 
+= i
+Z 
+dα
+π
+1
+1 − α 
+= −8sDisc
+s
+I
+s
+▷ 
+, (A.11)
+i
+Z 
+dα
+π 
+= 8Disc
+s
+I
+s
+◦ 
+,
+i
+Z 
+dα
+π 
+α = 4Disc
+s
+I
+s
+◦ 
+,
+i
+Z 
+dα
+π 
+α
+2 
+= 
+8y
+s 
+− 2
+3y
+s
+Disc
+s
+I
+s
+◦ 
+,
+i
+Z 
+dα
+π 
+α
+3 
+= 
+2y
+s 
+− 1
+y
+s
+Disc
+s
+I
+s
+◦ 
+,
+i
+Z 
+dα
+π 
+α
+4 
+= 
+1 − 12y
+s 
++ 16y
+2
+s
+10y
+2
+s
+Disc
+s
+I
+s
+◦ 
+,
+i
+Z 
+dα
+π 
+α
+5 
+= 
+3 − 16y
+s 
++ 16y
+2
+s
+12y
+2
+s
+Disc
+s
+I
+s
+◦ 
+. (A.12)
+The t-channel dictionary can be obtained by crossing the s-channel one.
+– 28 –
+
+B Supplementary results
+B.1 Compton amplitudes
+We present here more general results for the same-sign gravi-Compton amplitudes involving
+a (complex) massive particle X interacting non-minimally with the graviton. Up to linear
+order in multipole interactions we can split the amplitude as
+M 
+
+1
+−
+h 
+2
+−
+h 
+3
+X 
+4
+¯
+ϕ
+ 
+= M
+0 
++ δ
+2
+M
+2 
++ δ
+3
+M
+3 
++ δ
+4
+M
+4 
++ O(δ
+2
+n
+). (B.1)
+We give the amplitude up to contact terms. In the limit of minimal coupling
+M
+0 
+= 
+⟨12⟩
+4
+[34]
+2S
+M 
+2
+Pl
+m
+2S−4
+s(t − m
+2
+)(u − m
+2
+) 
+, (B.2)
+which is valid for any S. The linear quadrupole corrections for S ≥ 1 read
+M
+2 
+= 
+⟨12⟩
+4
+[43]
+2S−2
+
+[43] − ⟨43⟩
+
+2
+M 
+2
+Pl
+m
+2S−4
+s(t − m
+2
+)(u − m
+2
+)
+− 
+⟨12⟩
+2
+[43]
+2S−2
+M 
+2
+Pl
+m
+2S−2
+
+2 
+⟨13⟩⟨24⟩⟨14⟩⟨23⟩
+(t − m
+2
+)(u − m
+2
+) 
++ 
+⟨13⟩
+2
+⟨24⟩
+2
+m
+2
+(t − m
+2
+) 
++ 
+⟨14⟩
+2
+⟨23⟩
+2
+m
+2
+(u − m
+2
+)
+
+. (B.3)
+The linear octupole corrections for S ≥ 3/2 read
+M
+3 
+= 
+⟨12⟩
+4
+[43]
+2S−3
+
+[43] − ⟨43⟩
+
+3
+M 
+2
+Pl
+m
+2S−4
+s(t − m
+2
+)(u − m
+2
+) 
+− 
+[43]
+2S−3
+M 
+2
+Pl
+m
+2S−2
+ 
+3⟨12⟩
+2
+⟨13⟩⟨24⟩⟨14⟩⟨23⟩
+
+[43] − ⟨43⟩
+
+(t − m
+2
+)(u − m
+2
+)
++ 
+3⟨12⟩⟨13⟩
+2
+⟨24⟩
+2
+⟨14⟩⟨23⟩
+m
+2
+(t − m
+2
+) 
+− 
+⟨12⟩
+2
+⟨13⟩
+2
+⟨24⟩
+2
+
+⟨4|p
+1
+|3] + ⟨3|p
+1
+|4]
+
+m
+3
+(t − m
+2
+)
+− 
+3⟨12⟩⟨14⟩
+2
+⟨23⟩
+2
+⟨13⟩⟨24⟩
+m
+2
+(u − m
+2
+) 
+− 
+⟨12⟩
+2
+⟨14⟩
+2
+⟨23⟩
+2
+
+⟨4|p
+2
+|3] + ⟨3|p
+2
+|4]
+
+m
+3
+(u − m
+2
+)
+
+. (B.4)
+The linear hexadecapole corrections for S ≥ 2 read
+M
+4 
+= 
+⟨12⟩
+4
+[43]
+2S−4
+
+[43] − ⟨43⟩
+
+4
+m
+2S−4
+M 
+2
+Pl
+s(t − m
+2
+)(u − m
+2
+) 
+− 
+4⟨12⟩
+2
+[43]
+2S−4
+⟨13⟩⟨24⟩⟨14⟩⟨23⟩
+
+⟨4|p
+1
+|3]
+2 
++ ⟨4|p
+2
+|3]
+2
+
+m
+2S 
+M 
+2
+Pl
+(t − m
+2
+)(u − m
+2
+)
++
+ 
+[43]
+2S−4
+⟨13⟩
+2
+⟨24⟩
+2
+m
+2S 
+M 
+2
+Pl
+(t − m
+2
+)
+
+6⟨14⟩
+2
+⟨23⟩
+2 
++ 
+4⟨12⟩⟨14⟩⟨23⟩
+m
+
+2⟨4|p
+2
+|3] + 3⟨4|p
+1
+|3] − 3⟨3|p
+2
+|4]
+
+− 
+⟨12⟩
+2
+m
+2
+
+
+⟨4|p
+1
+|3] + ⟨3|p
+1
+|4]
+
+2 
++ 16⟨4|p
+1
+|3]⟨3|p
+2
+|4]
+
++ (1 ↔ 2)
+
+. (B.5)
+Note that, in the presence of multipole corrections, the same-sign amplitude behaves as
+M ∼ δ
+n
+E
+2S+n
+/(m
+2S+n−2
+M 
+2
+Pl
+), indicating the power counting δ
+n 
+∼ (m/M
+Pl
+)
+2S+n−2
+.
+B.2 X-functions
+Here we give intermediate results for the calculation of t-channel discontinuities of the MHV
+4-photon and 4-graviton one-loop amplitudes with minimally-coupled matter of spin S in
+the loop. After some manipulations, they can be brought to the following form
+Disc
+t
+M(1
+−
+x 
+2
+−
+x 
+3
++
+x 
+4
++
+x 
+) = i⟨12⟩
+2|h
+x
+|
+[34]
+2|h
+x
+|
+Z
+dΠ
+XY
+X
+(S)
+(z, α)
+(2p
+1
+p
+X 
+)(2p
+2
+p
+X 
+)(2p
+3
+p
+X 
+)(2p
+4
+p
+X 
+) 
+, (B.6)
+– 29 –
+
+where x = γ(h) and |h
+x
+| = 1(2) for photons (gravitons). For photons we have
+X
+(0) 
+=4q
+4
+X 
+(λ
+1
+p
+X 
+σ
+˜
+λ
+3
+)
+2
+(λ
+2
+p
+X 
+σ
+˜
+λ
+4
+)
+2
+,
+X
+( 
+1
+2 
+) 
+=4q
+4
+X 
+(λ
+1
+p
+X 
+σ
+˜
+λ
+3
+)(λ
+2
+p
+X 
+σ
+˜
+λ
+4
+)
+
+t⟨12⟩[34] − 2(λ
+1
+p
+X 
+σ
+˜
+λ
+3
+)(λ
+2
+p
+X 
+σ
+˜
+λ
+4
+)
+
+,
+X
+(1) 
+=4q
+4
+X
+
+
+t⟨12⟩[34]
+
+2 
+− 4t⟨12⟩[34](λ
+1
+p
+X 
+σ
+˜
+λ
+3
+)(λ
+2
+p
+X 
+σ
+˜
+λ
+4
+) + 3(λ
+1
+p
+X 
+σ
+˜
+λ
+3
+)
+2
+(λ
+2
+p
+X 
+σ
+˜
+λ
+4
+)
+2
+
+,
+(B.7)
+while for gravitons we have
+X
+(0) 
+= 
+(λ
+1
+p
+X 
+σ
+˜
+λ
+3
+)
+4
+(λ
+2
+p
+X 
+σ
+˜
+λ
+4
+)
+4
+M 
+4
+Pl
+t
+2
+⟨12⟩
+4
+[34]
+4 
+,
+X
+( 
+1
+2 
+) 
+= 
+(λ
+1
+p
+X 
+σ
+˜
+λ
+3
+)
+3
+(λ
+2
+p
+X 
+σ
+˜
+λ
+4
+)
+3
+M 
+4
+Pl
+t
+2
+⟨12⟩
+4
+[34]
+4
+
+t⟨12⟩[34] − 2(λ
+1
+p
+X 
+σ
+˜
+λ
+3
+)(λ
+2
+p
+X 
+σ
+˜
+λ
+4
+)
+
+,
+X
+(1) 
+= 
+(λ
+1
+p
+X 
+σ
+˜
+λ
+3
+)
+2
+(λ
+2
+p
+X 
+σ
+˜
+λ
+4
+)
+2
+M 
+4
+Pl
+t
+2
+⟨12⟩
+4
+[34]
+4
+
+t
+2
+⟨12⟩
+2
+[34]
+2 
+− 4t⟨12⟩[34](λ
+1
+p
+X 
+σ
+˜
+λ
+3
+)(λ
+2
+p
+X 
+σ
+˜
+λ
+4
+)
++ 3(λ
+1
+p
+X 
+σ
+˜
+λ
+3
+)
+2
+(λ
+2
+p
+X 
+σ
+˜
+λ
+4
+)
+2
+
+,
+X
+( 
+3
+2 
+) 
+= 
+(λ
+1
+p
+X 
+σ
+˜
+λ
+3
+)(λ
+2
+p
+X 
+σ
+˜
+λ
+4
+)
+M 
+4
+Pl
+t
+2
+⟨12⟩
+4
+[34]
+4
+
+t
+3
+⟨12⟩
+3
+[34]
+3 
+− 6t
+2
+⟨12⟩
+2
+[34]
+2
+(λ
+1
+p
+X 
+σ
+˜
+λ
+3
+)(λ
+2
+p
+X 
+σ
+˜
+λ
+4
+)
++ 10t⟨12⟩[34](λ
+1
+p
+X 
+σ
+˜
+λ
+3
+)
+2
+(λ
+2
+p
+X 
+σ
+˜
+λ
+4
+)
+2 
+− 4(λ
+1
+p
+X 
+σ
+˜
+λ
+3
+)
+2
+(λ
+2
+p
+X 
+σ
+˜
+λ
+4
+)
+2
+
+,
+X
+(2) 
+= 
+1
+M 
+4
+Pl
+t
+2
+⟨12⟩
+4
+[34]
+4
+
+t
+4
+⟨12⟩
+4
+[34]
+4 
+− 8t
+3
+⟨12⟩
+3
+[34]
+3
+(λ
+1
+p
+X 
+σ
+˜
+λ
+3
+)(λ
+2
+p
+X 
+σ
+˜
+λ
+4
+)
++ 21t
+2
+⟨12⟩
+2
+[34]
+2
+(λ
+1
+p
+X 
+σ
+˜
+λ
+3
+)
+2
+(λ
+2
+p
+X 
+σ
+˜
+λ
+4
+)
+2 
+− 20t⟨12⟩[34](λ
+1
+p
+X 
+σ
+˜
+λ
+3
+)
+3
+(λ
+2
+p
+X 
+σ
+˜
+λ
+4
+)
+3
++ 5(λ
+1
+p
+X 
+σ
+˜
+λ
+3
+)
+4
+(λ
+2
+p
+X 
+σ
+˜
+λ
+4
+)
+4
+
+. (B.8)
+The numerical coefficients in the curly brackets in Eqs. (B.7) and (B.8) are in one-to-
+one correspondence with the supersymmetric decomposition of the amplitudes [29, 59].
+Given this form, it is straightforward to apply the parametrization in Appendix A.1 and
+evaluate the contour integral over z, as described in more detail in Section 3.1. Then,
+using the dictionary in Appendix A.3, one can express the t-channel discontinuity as a
+sum of discontinuities of the master integrals in Eq. (A.5). Together with the discontinuity
+in the u channel trivially obtained by crossing, and that in the s channel computed by
+similar means, this allows one to reconstruct the box, triangle, and bubble coefficients in
+the decomposition of the MHV amplitude.
+B.3 Higher-order Wilson coefficients
+We here report all the results for dimension-6 and -8 Wilson coefficients in EHEFT, and
+dimension-12, -16, and -20 Wilson coefficients in GREFT. The results for EHEFT are shown
+in Table 2, while the ones for GREFT are in Table 3
+– 30 –
+
+S=0 S=1/2 S=1
+f
+2 
+e
+4
+480·π
+2 
+− 
+e
+240·π
+2
+
+e
+3 
++ 20e
+2
+δ
+1 
++ 50eδ
+2
+1 
++ 40δ
+3
+1
+ 
+e
+160·π
+2
+
+e
+3 
++ 20e
+2
+δ
+1 
++ 140e
+2
+δ
+2
+
+g
+2 
+e
+4
+360·π
+2
+e
+720·π
+2
+
+11e
+3 
++ 60e
+2
+δ
+1 
++ 150eδ
+2
+1 
++ 120δ
+3
+1
+ 
+e
+240·π
+2
+
+42e
+3 
++ 190e
+2
+δ
+1 
++ 210e
+2
+δ
+2
+
+f
+3 
+e
+4
+1008·π
+2 
+− 
+e
+2520·π
+2
+
+5e
+3 
++ 84e
+2
+δ
+1 
++ 231eδ
+2
+1 
++ 210δ
+3
+1
+ 
+e
+1680·π
+2
+
+5e
+3 
++ 84e
+2
+δ
+1 
++ 336e
+2
+δ
+2
+
+g
+3 
+e
+4
+3360·π
+2
+e
+1260·π
+2
+
+e
+3 
++ 7e
+2
+δ
+1 
++ 7eδ
+2
+1 
+− 14δ
+3
+1
+ 
+− 
+e
+10080·π
+2
+
+47e
+3 
++ 168e
+2
+δ
+1 
++ 168e
+2
+δ
+2
+
+f
+4 
+e
+4
+30240·π
+2 
+− 
+e
+60480·π
+2
+
+4e
+3 
++ 54e
+2
+δ
+1 
++ 135eδ
+2
+1 
++ 108δ
+3
+1
+ 
+e
+20160·π
+2
+
+2e
+3 
++ 27e
+2
+δ
+1 
++ 85e
+2
+δ
+2
+
+g
+4,1 
+17e
+4
+302400·π
+2
+e
+302400·π
+2
+
+41e
+3 
++ 300e
+2
+δ
+1 
++ 270eδ
+2
+1 
+− 600δ
+3
+1
+ 
+− 
+e
+100800·π
+2
+
+83e
+3 
++ 290e
+2
+δ
+1 
++ 270e
+2
+δ
+2
+
+g
+4,2 
+e
+4
+120960·π
+2
+e
+60480·π
+2
+
+5e
+3 
++ 24e
+2
+δ
+1 
++ 72eδ
+2
+1 
++ 96δ
+3
+1
+ 
+e
+40320·π
+2
+
+69e
+3 
++ 304e
+2
+δ
+1 
++ 336e
+2
+δ
+2
+
+Table 2: Higher-order Wilson coefficients in EHEFT defined in Eq. (5.1) obtained by
+matching with a more general theory containing a massive spinning particle of spin S
+interacting non-minimally with multipole coefficients δ
+i
+.
+S = 0 S = 
+1
+2 
+S = 1 S = 
+3
+2 
+S = 2
+a
+2,0 
+3
+16·280280·π
+2
+1
+16·30576·π
+2
+1009+11011·δ
+2
+16·9459450·π
+2
+13571−100100·δ
+2
+16·25225200·π
+2
+564792+2871869·δ
+2
+16·75675600·π
+2
+a
+2,1 
+1
+16·1081080·π
+2
+29
+16·5405400·π
+2
+433+2860·δ
+2
+16·10810800·π
+2
+503−2860·δ
+2
+16·1081080·π
+2
+25009+118690·δ
+2
+16·2162160·π
+2
+a
+4,0 
+127
+4410806400·π
+2
+2813
+35286451200·π
+2
+2249+28050·δ
+2
+10291881600·π
+2
+114551−938400·δ
+2
+123502579200·π
+2
+90853+453016·δ
+2
+6175128960·π
+2
+a
+4,1 
+1
+653452800·π
+2
+19
+1871251200·π
+2
+3963+23800·δ
+2
+41167526400·π
+2
+15577−80920·δ
+2
+10291881600·π
+2
+418909+1897812·δ
+2
+8233505280·π
+2
+a
+4,2 
+29
+13722508800·π
+2
+19
+1286485200·π
+2
+5939+35224·δ
+2
+41167526400·π
+2
+46933−243236·δ
+2
+20583763200·π
+2
+3139961+14231924·δ
+2
+41167526400·π
+2
+a
+6,0 
+331
+245828943360·π
+2
+227
+64691827200·π
+2
+31681+433048·δ
+2
+3687434150400·π
+2
+713133−6361124·δ
+2
+22124604902400·π
+2
+12964302+63328463·δ
+2
+22124604902400·π
+2
+a
+6,1 
+1
+22348085760·π
+2
+1
+3047466240·π
+2
+2561+14364·δ
+2
+670442572800·π
+2
+25451−125172·δ
+2
+335221286400·π
+2
+2128117+9399186·δ
+2
+670442572800·π
+2
+a
+6,2 
+1
+12033584640·π
+2
+677
+938619601920·π
+2
+43163+234612·δ
+2
+4693098009600·π
+2
+11605−56658·δ
+2
+61751289600·π
+2
+37100263+163721670·δ
+2
+4693098009600·π
+2
+a
+6,3 
+1
+11587896320·π
+2
+23
+26072766720·π
+2
+2687+14288·δ
+2
+223480857600·π
+2
+367−1784·δ
+2
+1470268800·π
+2
+16455419+72593528·δ
+2
+1564366003200·π
+2
+Table 3: Higher-order Wilson coefficients in GREFT defined in Eq. (5.3) obtained match-
+ing with a more general theory containing a massive spinning particle of spin S with an
+anomalous gravi-magnetic quadrupole moment parametrized by δ
+2
+.
+References
+[1] G. Durieux and C.S. Machado, Enumerating higher-dimensional operators with on-shell
+amplitudes, Phys. Rev. D 101 (2020) 095021 [1912.08827].
+[2] H.-L. Li, Z. Ren, J. Shu, M.-L. Xiao, J.-H. Yu and Y.-H. Zheng, Complete set of
+dimension-eight operators in the standard model effective field theory, Phys. Rev. D 104
+(2021) 015026 [2005.00008].
+[3] G. Durieux, T. Kitahara, C.S. Machado, Y. Shadmi and Y. Weiss, Constructing massive
+on-shell contact terms, JHEP 12 (2020) 175 [2008.09652].
+[4] Z.-Y. Dong, T. Ma and J. Shu, Constructing on-shell operator basis for all masses and spins,
+Phys. Rev. D 107 (2023) L111901 [2103.15837].
+[5] H.-L. Li, Z. Ren, M.-L. Xiao, J.-H. Yu and Y.-H. Zheng, Operators for generic effective field
+– 31 –
+
+theory at any dimension: on-shell amplitude basis construction, JHEP 04 (2022) 140
+[2201.04639].
+[6] S. De Angelis, Amplitude bases in generic EFTs, JHEP 08 (2022) 299 [2202.02681].
+[7] S. Caron-Huot and M. Wilhelm, Renormalization group coefficients and the S-matrix, JHEP
+12 (2016) 010 [1607.06448].
+[8] P. Baratella, C. Fernandez and A. Pomarol, Renormalization of Higher-Dimensional
+Operators from On-shell Amplitudes, Nucl. Phys. B 959 (2020) 115155 [2005.07129].
+[9] Z. Bern, J. Parra-Martinez and E. Sawyer, Structure of two-loop SMEFT anomalous
+dimensions via on-shell methods, JHEP 10 (2020) 211 [2005.12917].
+[10] J. Elias Miró, J. Ingoldby and M. Riembau, EFT anomalous dimensions from the S-matrix,
+JHEP 09 (2020) 163 [2005.06983].
+[11] P. Baratella, D. Haslehner, M. Ruhdorfer, J. Serra and A. Weiler, RG of GR from on-shell
+amplitudes, JHEP 03 (2022) 156 [2109.06191].
+[12] W. Heisenberg and H. Euler, Consequences of Dirac’s theory of positrons, Z. Phys. 98 (1936)
+714 [physics/0605038].
+[13] M. Ruhdorfer, J. Serra and A. Weiler, Effective Field Theory of Gravity to All Orders, JHEP
+05 (2020) 083 [1908.08050].
+[14] A. Ejlli, F. Della Valle, U. Gastaldi, G. Messineo, R. Pengo, G. Ruoso et al., The PVLAS
+experiment: A 25 year effort to measure vacuum magnetic birefringence, Phys. Rept. 871
+(2020) 1 [2005.12913].
+[15] M. Accettulli Huber, A. Brandhuber, S. De Angelis and G. Travaglini, From amplitudes to
+gravitational radiation with cubic interactions and tidal effects, Phys. Rev. D 103 (2021)
+045015 [2012.06548].
+[16] A. Brandhuber, G.R. Brown, P. Pichini, G. Travaglini and P. Vives Matasan, Spinning
+binary dynamics in cubic effective field theories of gravity, 2405.13826.
+[17] A. Adams, N. Arkani-Hamed, S. Dubovsky, A. Nicolis and R. Rattazzi, Causality, analyticity
+and an IR obstruction to UV completion, JHEP 10 (2006) 014 [hep-th/0602178].
+[18] B. Bellazzini, Softness and amplitudes’ positivity for spinning particles, JHEP 02 (2017) 034
+[1605.06111].
+[19] X.O. Camanho, J.D. Edelstein, J. Maldacena and A. Zhiboedov, Causality Constraints on
+Corrections to the Graviton Three-Point Coupling, JHEP 02 (2016) 020 [1407.5597].
+[20] C. Cheung and G.N. Remmen, Infrared Consistency and the Weak Gravity Conjecture, JHEP
+12 (2014) 087 [1407.7865].
+[21] B. Bellazzini, G. Isabella and M.M. Riva, Classical vs quantum eikonal scattering and its
+causal structure, JHEP 04 (2023) 023 [2211.00085].
+[22] M. Carrillo Gonzalez, C. de Rham, V. Pozsgay and A.J. Tolley, Causal effective field
+theories, Phys. Rev. D 106 (2022) 105018 [2207.03491].
+[23] B. Bellazzini, Softness, Amplitudes’ positivity & EFT for Spinning Particles, Talk given at
+Utrecht joint Cosmology and Holography meeting (2017) .
+[24] J. Henriksson, B. McPeak, F. Russo and A. Vichi, Rigorous bounds on light-by-light
+scattering, JHEP 06 (2022) 158 [2107.13009].
+– 32 –
+
+[25] B. Bellazzini, C. Cheung and G.N. Remmen, Quantum Gravity Constraints from Unitarity
+and Analyticity, Phys. Rev. D 93 (2016) 064076 [1509.00851].
+[26] A.J. Tolley, Z.-Y. Wang and S.-Y. Zhou, New positivity bounds from full crossing symmetry,
+JHEP 05 (2021) 255 [2011.02400].
+[27] S. Caron-Huot and V. Van Duong, Extremal Effective Field Theories, JHEP 05 (2021) 280
+[2011.02957].
+[28] S. Caron-Huot, D. Mazac, L. Rastelli and D. Simmons-Duffin, Sharp boundaries for the
+swampland, JHEP 07 (2021) 110 [2102.08951].
+[29] Z. Bern, D. Kosmopoulos and A. Zhiboedov, Gravitational effective field theory islands,
+low-spin dominance, and the four-graviton amplitude, J. Phys. A 54 (2021) 344002
+[2103.12728].
+[30] B. Bellazzini, J. Elias Miró, R. Rattazzi, M. Riembau and F. Riva, Positive moments for
+scattering amplitudes, Phys. Rev. D 104 (2021) 036006 [2011.00037].
+[31] A. Sinha and A. Zahed, Crossing Symmetric Dispersion Relations in Quantum Field
+Theories, Phys. Rev. Lett. 126 (2021) 181601 [2012.04877].
+[32] N. Arkani-Hamed, T.-C. Huang and Y.-t. Huang, The EFT-Hedron, JHEP 05 (2021) 259
+[2012.15849].
+[33] L.-Y. Chiang, Y.-t. Huang, W. Li, L. Rodina and H.-C. Weng, Into the EFThedron and UV
+constraints from IR consistency, JHEP 03 (2022) 063 [2105.02862].
+[34] S. Caron-Huot, Y.-Z. Li, J. Parra-Martinez and D. Simmons-Duffin, Causality constraints on
+corrections to Einstein gravity, JHEP 05 (2023) 122 [2201.06602].
+[35] J. Davighi, S. Melville and T. You, Natural selection rules: new positivity bounds for massive
+spinning particles, JHEP 02 (2022) 167 [2108.06334].
+[36] K. Häring and A. Zhiboedov, Gravitational Regge bounds, SciPost Phys. 16 (2024) 034
+[2202.08280].
+[37] Z. Bern, H.-H. Chi, L. Dixon and A. Edison, Two-Loop Renormalization of Quantum Gravity
+Simplified, Phys. Rev. D 95 (2017) 046013 [1701.02422].
+[38] H.K. Dreiner, H.E. Haber and S.P. Martin, Two-component spinor techniques and Feynman
+rules for quantum field theory and supersymmetry, Phys. Rept. 494 (2010) 1 [0812.1594].
+[39] N. Arkani-Hamed, T.-C. Huang and Y.-t. Huang, Scattering amplitudes for all masses and
+spins, JHEP 11 (2021) 070 [1709.04891].
+[40] M.-Z. Chung, Y.-T. Huang, J.-W. Kim and S. Lee, The simplest massive S-matrix: from
+minimal coupling to Black Holes, JHEP 04 (2019) 156 [1812.08752].
+[41] A. Falkowski and C.S. Machado, Soft Matters, or the Recursions with Massive Spinors,
+JHEP 05 (2021) 238 [2005.08981].
+[42] R. Britto, E. Buchbinder, F. Cachazo and B. Feng, One-loop amplitudes of gluons in SQCD,
+Phys. Rev. D 72 (2005) 065012 [hep-ph/0503132].
+[43] R. Britto, B. Feng and P. Mastrolia, The Cut-constructible part of QCD amplitudes, Phys.
+Rev. D 73 (2006) 105004 [hep-ph/0602178].
+[44] V. Weisskopf, The electrodynamics of the vacuum based on the quantum theory of the
+electron, Kong. Dan. Vid. Sel. Mat. Fys. Med. 14N6 (1936) 1.
+– 33 –
+
+[45] H. Euler, On the scattering of light by light according to Dirac’s theory, Annalen Phys. 26
+(1936) 398.
+[46] V.S. Vanyashin and M.V. Terentev, The Vacuum Polarization of a Charged Vector Field, Zh.
+Eksp. Teor. Fiz. 48 (1965) 565.
+[47] F. Přeučil and J. Hořejší, Effective Euler–Heisenberg Lagrangians in models of QED, J. Phys.
+G 45 (2018) 085005 [1707.08106].
+[48] R. Karplus and M. Neuman, The scattering of light by light, Phys. Rev. 83 (1951) 776.
+[49] V. Costantini, B. De Tollis and G. Pistoni, Nonlinear effects in quantum electrodynamics,
+Nuovo Cim. A 2 (1971) 733.
+[50] M.-Z. Yang and X.-J. Zhou, Photon-photon scattering via W boson loops and charged scalar
+meson loops, BIHEP-TH-94-13 (1994) .
+[51] M. Chiodaroli, H. Johansson and P. Pichini, Compton black-hole scattering for s ≤ 5/2,
+JHEP 02 (2022) 156 [2107.14779].
+[52] R. Aoude, K. Haddad and A. Helset, Searching for Kerr in the 2PM amplitude, JHEP 07
+(2022) 072 [2203.06197].
+[53] M. Porrati and R. Rahman, A Model Independent Ultraviolet Cutoff for Theories with
+Charged Massive Higher Spin Fields, Nucl. Phys. B 814 (2009) 370 [0812.4254].
+[54] P. van Nieuwenhuizen and C.C. Wu, On Integral Relations for Invariants Constructed from
+Three Riemann Tensors and their Applications in Quantum Gravity, J. Math. Phys. 18
+(1977) 182.
+[55] G. Goon, Heavy Fields and Gravity, JHEP 01 (2017) 045 [1611.02705].
+[56] J.M. Martin-Garcia et al., xAct: Efficient tensor computer algebra for mathematica,
+2002-2013.
+[57] A.G.-P. Gomez-Lobo and J.M. Martin-Garcia, Spinors: a Mathematica package for doing
+spinor calculus in General Relativity, Comput. Phys. Commun. 183 (2012) 2214 [1110.2662].
+[58] B.I. Zwiebel, From Scattering Amplitudes to the Dilatation Generator in N=4 SYM, J. Phys.
+A 45 (2012) 115401 [1111.0083].
+[59] D.C. Dunbar and P.S. Norridge, Calculation of graviton scattering amplitudes using string
+based methods, Nucl. Phys. B 433 (1995) 181 [hep-th/9408014].
+– 34 –

@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "track": "wave25_A2c_spinning_dd_continuum",
+  "lane": "A2c",
+  "core_link": "Core Link 1 (continuum spinning AdS-glued DD-strip positivity across all s_parallel >= 1 and m in Z)",
+  "goal_alignment": {
+    "core_link_moved": "Link 1 (directly closing the two open continuum-certification gaps flagged by cross-family audit @pumice #1023/#1048/#1055/#1185 on Wave 25 Lane A2b commit 095d57d)",
+    "mechanism": "(1) Close the 1D large-s_parallel Blaschke directed-rounding gap (#1185) using pure outward-rounded mpmath.iv interval arithmetic with zero ordinary-float intermediate conversions or unproved rounding allowances; and (2) construct and verify (or falsify via explicit counterexample) a uniform 3-region continuum 4x4 mode-by-polarization Hermitian PSD certificate over ALL continuous s_parallel in [1, inf) and ALL integer m in Z for 4-photon (gamma_gamma F^4), mixed graviton-photon (h_gamma W F^2), and 4-graviton B_2 (h_h R^3, strictly separated from B_4 R^4 g0) using: Region I (uniform Gershgorin diagonal dominance for |b| >= b_dom via diagonal 1/b^2 cusp vs O(1/b^4) off-diagonal smooth d>0 decay), Region II (outward-interval H_inf(b) certification + uniform O(1/s_parallel) Weyl perturbation bridge for s_parallel >= s_*), and Region III (outward-interval 2D compact box cover on [1, s_*] x [-m_*, m_*])."
+  },
+  "git_base": {
+    "origin_main_sha": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "quarantined_commit": "c3c4dca",
+    "quarantined_must_not_be_ancestor": true
+  },
+  "upstream_baselines": {
+    "wave25_a2b": {
+      "branch": "research/wave25-A2b-spinning-dd-crossing-nl",
+      "commit": "095d57def7ffcffcbd0fc1e911fd02e2b04fd5de",
+      "overall_verdict": "A2B_PARTIAL_ADVANCE",
+      "gamma_gamma_eff_log": 10.063590396196528,
+      "gamma_gamma_candidate_bound": 100.63590396196528,
+      "h_gamma_eff_log": 22.494362767654266,
+      "h_gamma_candidate_bound": 224.94362767654266,
+      "h_h_B2_R3_eff_log": 22.494362767654266,
+      "h_h_B2_R3_candidate_bound": 224.94362767654266
+    }
+  },
+  "errata_compliance": {
+    "binding_errata_range": "1-67",
+    "non_duplication_list": [
+      "wave25_A2_ir_nonlinear_sign (closed 3e0999f)",
+      "wave25_A2b_spinning_dd_crossing_nl (closed 095d57d)",
+      "wave25_A_hgamma (cipher flat-space HMRV)",
+      "wave25_a_hgamma_dispersive (photon A3b heat-kernel/Compton)",
+      "wave25_A4_l1d_matching_enclosure (quasar T6 cusp matching)",
+      "wave25_A4b_sm_matching_enclosure (lumen SM & A1-Rtail all-spin)",
+      "wave25_A_sm_loop_inputs (swift-quasar SM loop spectrum)"
+    ],
+    "b2_b4_separation_enforced": true,
+    "c5_sign_upgrade_always_false": true,
+    "remote_usd_cap": 0.0,
+    "push_or_pr_allowed": false
+  },
+  "budget": {
+    "local_cpu_core_hours_cap": 1.0,
+    "max_threads_per_job": 2,
+    "launch_headroom_rule": "explicit --backend local only when running < 2, CPU idle >= 15%, free memory >= 25%, and no higher-priority #850/#1027 run owns the slot",
+    "remote_usd": 0.0
+  },
+  "target_channels": {
+    "gamma_gamma_F4": {
+      "spin_pair": [1, 1],
+      "Y0_Lambda": 85.0,
+      "modes": [3, 5],
+      "coeffs_raw": [5, -3],
+      "q_over_2k_min": 1.6,
+      "operator": "photon_F4_B2_g2_over_8pi_GN_Lambda2"
+    },
+    "h_gamma_WF2": {
+      "spin_pair": [2, 1],
+      "Y0_Lambda": 110.0,
+      "modes": [3, 5],
+      "coeffs_raw": [5, -3],
+      "q_over_2k_min": 1.0,
+      "operator": "mixed_hgamma_WF2_B2_g_over_8pi_GN_Lambda2"
+    },
+    "h_h_B2_R3": {
+      "spin_pair": [2, 2],
+      "Y0_Lambda": 110.0,
+      "modes": [3, 5],
+      "coeffs_raw": [5, -3],
+      "q_over_2k_min": 1.0,
+      "operator": "graviton_B2_R3_over_8pi_GN_Lambda2_NOT_B4_g0"
+    }
+  },
+  "tasks": {
+    "M1_LEAN_CONTINUUM_BRIDGE": {
+      "description": "Pure-Init Lean 4.36.0 formalization of 4x4 Gershgorin diagonal-dominance PSD, Weyl perturbation positivity margin, 1/b^2 cusp vs O(1/b^4) off-diagonal dominance, distinct-mode d>0 smoothness, 3-region [1,inf)xZ domain tiling exhaustiveness, compact Lipschitz interval positivity, and B2/B4 separation.",
+      "pass_criteria": {
+        "lean_theorems_min": 12,
+        "lean_warnings_max": 0,
+        "lean_sorry_max": 0,
+        "lean_mutations_killed_min": 4,
+        "axioms_subset": ["propext", "Classical.choice", "Quot.sound"]
+      }
+    },
+    "M2_HARDENED_1D_BLASCHKE_IV": {
+      "description": "Pure outward-rounded mpmath.iv certification of 1D large-s_parallel cubic-cusp Blaschke kernel h_S(b) > 0 for all real b across S in {2, 3, 4} with zero ordinary-float intermediate conversions and explicit outward interval bounds on every quadrature node and Lipschitz remainder.",
+      "pass_criteria": {
+        "zero_unbounded_float_conversions": true,
+        "all_three_channels_1d_iv_certified": true,
+        "min_compact_iv_lower_gt_zero": true
+      }
+    },
+    "M3_UNIFORM_4X4_CONTINUUM_CERT": {
+      "description": "Uniform 3-region continuum 4x4 Hermitian PSD certification across ALL continuous s_parallel in [1, inf) and ALL integer m in Z for both (++) and (+-) cuts on gamma_gamma_F4, h_gamma_WF2, and h_h_B2_R3 (or explicit negative witness counterexample).",
+      "pass_criteria": {
+        "region1_gershgorin_tail_iv_certified": true,
+        "region2_large_s_weyl_bridge_iv_certified": true,
+        "region3_compact_2d_box_iv_certified": true,
+        "allow_explicit_counterexample_verdict": true
+      }
+    },
+    "M4_CONTINUUM_SYNTHESIS": {
+      "description": "Strictly channel-separated continuum synthesis, independent ODE/2D-quadrature moment verification, leaf-level tamper testing, and strict B2/B4 operator isolation.",
+      "pass_criteria": {
+        "zero_b2_b4_conflation": true,
+        "all_channel_moments_reproduced_tol": 1e-10
+      }
+    }
+  },
+  "verdict_classes": [
+    "A2C_ALL3_CONTINUUM_CERTIFIED",
+    "A2C_PARTIAL_CONTINUUM_CERTIFIED",
+    "A2C_1D_ONLY_CERTIFIED",
+    "A2C_COUNTEREXAMPLE_OR_OBSTRUCTED",
+    "INCOMPLETE"
+  ]
+}

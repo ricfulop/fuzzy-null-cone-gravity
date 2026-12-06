@@ -1,0 +1,51 @@
+{
+  "lean_version": "4.36.0",
+  "imports": [
+    "Init"
+  ],
+  "file": "AuditLemmaA.lean",
+  "returncode": 0,
+  "warnings": 0,
+  "sorry_count": 0,
+  "native_decide_count": 0,
+  "theorem_count": 7,
+  "theorems": [
+    "mu_closed_form_universal",
+    "g0a_and_g0b_from_mu_closed",
+    "muDen_pos",
+    "lemma_a_universal_all_j_ge_2_c1_le_84",
+    "diffNum_shifted_identity",
+    "ig2_abs_mu_strictly_decreasing_universal",
+    "ig2_alternating_margin_at_28p01"
+  ],
+  "used_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms_subset_allowed": true,
+  "mutations_total": 4,
+  "mutations_rejected": 4,
+  "mutations": [
+    {
+      "id": "MA1_wrong_mu_factorization",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "MA2_relax_c1_bound_past_84",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "MA3_wrong_diff_cubic_coeff",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "MA4_relax_ig2_monotone_c1",
+      "rejected": true,
+      "returncode": 1
+    }
+  ]
+}

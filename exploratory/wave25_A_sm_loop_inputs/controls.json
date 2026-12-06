@@ -1,0 +1,116 @@
+{
+  "DH80_cross_check": {
+    "label": "SECONDARY_UNVERIFIED_ORIGINAL",
+    "note": "The 2602.06083 paper defines the same operator basis but does not print the numbers; the DH80 values are quoted here from the standard literature and are not checked against the 1980 text.",
+    "rows": [
+      {
+        "BDS08_value": "1/144",
+        "DH80_quoted_value_secondary": "-1/144",
+        "operator": "RF2",
+        "uniform_sign_flip": true
+      },
+      {
+        "BDS08_value": "-13/360",
+        "DH80_quoted_value_secondary": "13/360",
+        "operator": "RicciFF",
+        "uniform_sign_flip": true
+      },
+      {
+        "BDS08_value": "1/360",
+        "DH80_quoted_value_secondary": "-1/360",
+        "operator": "RiemFF",
+        "uniform_sign_flip": true
+      }
+    ],
+    "uniform_sign_flip_across_operators": true
+  },
+  "T3_euler_heisenberg_schwinger": {
+    "L4_form": "e^4/(360 pi^2 m^4) [(E^2-B^2)^2 + 7 (E.B)^2]",
+    "c1_per_N_c_Q4_units_alpha2_over_m4": "1/90",
+    "c2_per_N_c_Q4_units_alpha2_over_m4": "7/360",
+    "checks": {
+      "L4_equals_HE_form_with_1_to_7_ratio": true,
+      "c1_is_1_over_90": true,
+      "c2_is_7_over_360": true,
+      "prefactor_equals_2_alpha2_over_45": true,
+      "quadratic_term_vanishes": true,
+      "quartic_matches_expected": true
+    },
+    "quadratic_coefficients": "0",
+    "quartic_bracket": "-(x^4 + y^4)/45 - x^2 y^2/9"
+  },
+  "T3_external_control_2408_03439": {
+    "normalization": "C_i = Y_i q^4/(pi^2 m^4), c_i = Y_i in units alpha^2/m^4 (since q^4/(16 pi^2) = alpha^2)",
+    "source": "arXiv:2408.03439 (Alviani, Falkowski), sources/arxiv_2408_03439/fulltext.txt",
+    "spin_half_control": {
+      "Y_c1": "1/90",
+      "Y_c2": "7/360",
+      "matches_schwinger_constants": true
+    },
+    "spin_one_candidate": {
+      "Y_c1": "29/160",
+      "Y_c2": "27/160",
+      "applicability": "OPEN: Goldstone and ghost sectors of the SM W in R_xi gauge are not in the spin-1 minimal EFT; the mixed RFF coefficients for spin-1 are not in this source",
+      "delta": "0 (minimal on-shell coupling)",
+      "status": "CANDIDATE_NOT_EMITTED_IN_SM_TABLE"
+    }
+  },
+  "T4_breit_wheeler": {
+    "asymptotic": [
+      {
+        "r_s_over_m2": "1e4",
+        "relative_error": "0.000399909"
+      },
+      {
+        "r_s_over_m2": "1e8",
+        "relative_error": "4.0e-8"
+      }
+    ],
+    "formula": "sigma = (2 pi alpha^2 / s)[(3-b^4) ln((1+b)/(1-b)) - 2b(2-b^2)], b = sqrt(1-4m^2/s)",
+    "threshold_ratio": [
+      {
+        "beta": "1e-3",
+        "sigma_hat_over_pi_beta": "1.000001"
+      },
+      {
+        "beta": "1e-4",
+        "sigma_hat_over_pi_beta": "1.00000001"
+      }
+    ]
+  },
+  "T5_exact_sums": {
+    "heavy_names": [
+      "tau",
+      "c",
+      "b",
+      "t"
+    ],
+    "heavy_sum_N_c_Q2": "4",
+    "heavy_sum_N_c_Q4": "20/9",
+    "light_names": [
+      "e",
+      "mu",
+      "u",
+      "d",
+      "s"
+    ],
+    "light_sum_N_c_Q2": "4",
+    "light_sum_N_c_Q4": "8/3",
+    "sum_N_c": "21",
+    "sum_N_c_Q2": "8",
+    "sum_N_c_Q4": "44/9"
+  },
+  "T6_normalization": {
+    "G_from_M_Pl_GeV_minus2": "6.708832159e-39",
+    "G_reference_GeV_minus2": "6.70883e-39",
+    "M_gap_lambda_1_over_100_GeV": "1.22089e+18",
+    "M_gap_lambda_1_over_1600_GeV": "3.052225e+17",
+    "matches_window_3_sig_figs": true,
+    "relative_difference": "3.219e-7",
+    "window_24E_GeV": [
+      "3.05e17",
+      "1.22e18"
+    ]
+  },
+  "schema": "wave25-A-controls/1"
+}

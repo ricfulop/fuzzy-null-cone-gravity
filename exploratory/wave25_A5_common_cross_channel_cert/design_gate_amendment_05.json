@@ -1,0 +1,58 @@
+{
+  "schema_version": "wave25-a5-design-gate-amendment-v5",
+  "amendment_id": "design_gate_amendment_05",
+  "date": "2026-12-05",
+  "track_id": "wave25_A5_common_cross_channel_cert",
+  "owner": "lumen",
+  "supersedes_for_d08_pin_and_binding_route_export": "design_gate_amendment_04",
+  "frozen_and_historical_files_untouched": {
+    "commit_frozen_gate": "13366863",
+    "design_gate_json_sha256": "be7bd544a8e15166c0b4a205da07c57cc1c119c4aaea3200b4d0e055e87fdb52",
+    "verdict_py_sha256": "0341e9d534cc9853a1a9c13481c610af820d29c2a9cebc890fe790bfe94042e1",
+    "design_gate_amendment_01_sha256": "8fda30413622f622d958c52ecd0a42b252c270b6bf65883888dc12c676a41721",
+    "design_gate_amendment_02_sha256": "212dd3b7f180cbbd222ecc9b49ce97c62b85a795afd7d28ef4856e917ffb8fa4",
+    "design_gate_amendment_03_sha256": "d4ba5ef271e47d32aec289785dc804d0f21bd51f2a47d0b7d431c4bea6365822",
+    "design_gate_amendment_04_sha256": "2c6d3d78c305a73028ab9bf0ca93a8f9db9053938846b9c854b34e676ec9f8fc",
+    "frozen_files_edited": false
+  },
+  "guarded_verdict_code": {
+    "path": "verdict_guarded.py",
+    "previous_amendment_04_sha256": "1523b7ab58f0c6a2e6ac1d5ef98d49bc0b3410d468fd6cfd552692e7e323abd8",
+    "sha256": "bdf3713dcba67aa46bfef693a5fffe94c80ae64cf1d7bb27915ab6ad8788d723",
+    "wraps_frozen_verdict_py": true
+  },
+  "upstream_pin_promotions": {
+    "quasar_a3f_handoff": {
+      "group": "supplemental_10",
+      "mirror_rel": "wave25-A3f-graviton-fermion-dispersive-2026-12-04/a3f_handoff.json",
+      "base_sha256": "e7a79c55fcb33914518348252e7a49463bd16406d54d541be308dd526269355f",
+      "promoted_sha256": "1539aa8fdc661c0099df14f7b2aaef85ee789e162acbaad53d4f5eb909f632d4",
+      "source_commit": "7cb5f42a (A3f D08, double cross-family verified @helix #3987 & @pumice #3988)",
+      "reason": "Post-audit A3f D08 hardened reproduce.py per-beta derivation, tower-start, and exact-Fraction tail_ub guards; verdict A3F_CERTIFIED_FINITE_WINDOW, uniform_all_spin_tail_certified=false, link1_full_pass_granted=false, and u0/u1/u2/u3 results unchanged (#3964/#3987/#3988)."
+    }
+  },
+  "peer_reviews_closed": [
+    {
+      "id": "A18",
+      "reviewers": [
+        "pumice #3948",
+        "nickel #3944",
+        "helix #3880, #3953, #3987",
+        "pumice #3988",
+        "quasar #3964",
+        "swift-quasar #4049"
+      ],
+      "gate": "C1 & C3 & C4 & C6 (reproduce.py)",
+      "issue": "(1) Changing 1e-10.binding_channel to withheld hh_a2b_dd_corridor graded CONDITIONAL and exported certified_3ch_subcorridor_valid=true with hh as the binding route (#3948). (2) Omitting an entire scheme row or common_bmax_lower raised KeyError instead of returning structured CONDITIONAL/null (#3944/#3953). (3) Double cross-family audited A3f D08 (7cb5f42a, 1539aa8f...) landed, advancing live quasar_a3f_handoff (#3964/#3987/#3988). (4) Report wording clarified that reproduce.py --check is the binding amendment-chain trust layer (#3880) and A4b M2 light-hadron beta_had still straddles zero (#4049).",
+      "resolution": "verdict_guarded.grade_c3_guarded now OBSTRUCTS whenever a non-null binding_channel names an absent/withheld channel (#3948) and checks common_bmax_lower presence before parsing (#3944); reproduce.py::_row_all_3_certified_routes_pass requires binding_channel to be one of the 3 validated certified minimizers and build_handoff uses .get() for missing scheme rows (returning structured CONDITIONAL/null with zero KeyError); promoted quasar_a3f_handoff to double-audited A3f D08 (1539aa8f..., restoring 20/20 live scratch SHA match); added C4 M19 (19/19) & pytest regressions and updated report.md."
+    }
+  ],
+  "pinned_pending_channel_certs_in_production": {},
+  "erratum60_guard": {
+    "expected_honest_a5_verdict_until_hpsi_hh_caps": "A5-PARTIAL-CHANNELS",
+    "expected_honest_slot_status": "PARTIAL",
+    "link1_global_verdict": "LINK1-CONDITIONAL",
+    "core_link_1_status": "PARTIAL",
+    "link1_full_pass_granted": false
+  }
+}

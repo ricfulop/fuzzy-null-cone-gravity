@@ -1,0 +1,131 @@
+{
+  "schema": "wave25_XA3b_g0a_erratum_e1_audit_gate_v1",
+  "frozen": true,
+  "frozen_utc_date": "2026-12-04",
+  "audit_lane": "X-A3b-G0a-E1: Cross-Family Verification and Pure-Init Lean 4.36.0 Audit of Wave 25 Link 1 A3b G0a External-Graviton Compton Engine (5b130c16) and Erratum E1 Beta Handoff v2 (2c63746a)",
+  "auditor": {
+    "handle": "cobalt",
+    "model_family": "gemini-4-neon-xhigh"
+  },
+  "target": {
+    "builder_handle": "photon",
+    "builder_model_family": "opus",
+    "core_link": "Core Link 1 (external-graviton gamma h -> gamma h / gamma gamma -> h h Compton channel & HMRV mostly-plus beta sign)",
+    "target_folder": "exploratory/wave25_a_hgamma_dispersive",
+    "target_mirror_dir": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave25-laneA-hgamma-dispersive-2026-12-04",
+    "base_commit_origin_main": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "quarantined_commits_must_not_be_ancestors": [
+      "c3c4dca",
+      "a0a5f68",
+      "417c8be"
+    ],
+    "pinned_commits": {
+      "a3b_freeze_commit": "2e64feebe18201f4cc727e2be999fab2b5ffd851",
+      "a3b_amendment_01_commit": "be5b1a171e87b419b00ec0c68d2ee4f54531677c",
+      "a3b_engine_commit": "8c05b2e1ba85dab2c84fb15f76c4c6ce4ac2cc43",
+      "a3b_g0a_commit": "5b130c166ded902e6459ac4efde4fba5e69edcd9",
+      "target_head_commit": "2c63746a2845e0e6d24b9b332226852aa703fb2a"
+    },
+    "pinned_file_sha256_at_target_head": {
+      "a3b/design_gate.json": "553a36089c172afd5840ee1e2f5375d55974c8fc63d12c60c9a387fbeb076a63",
+      "a3b/design_gate_amendment_01.json": "2c4ba0d9a9459c1eff059dbf14c781ba236b504e7107f99ee07ec2684f3ec055",
+      "a3b/run_g0a.py": "229f0262a74d850ba65a768c57fc48499897586bff820a3fbb7f6fc6ac0fd2be",
+      "a3b/verdict.py": "d2a59f2b2bb08a2dcb33b5be43bb9c95e1430a29a53072cef977dcbf2883ad1a",
+      "decisions.tsv": "62ccfd5fadb2f3f8b2becde5f28dd79e547282eaa9a41b3b3d5b0a3090026b94",
+      "report.md": "ed8ef4fc8e02e97a2071ccaae9a3c450155da2a2cdf180b8df2b2fa6765d4e11",
+      "reproduce.py": "20622d4fa1d0d63261de865dc63824873345f06bfdffd709df0e0698ee24b3e4",
+      "results/a3b_g0a.json": "cd8df328f827dfc798f5c6e31d377802907648ea0b55d185179bdac8c701925d",
+      "results/a3b_g0a_run1_hook_defect.json": "d227c833cd828ae75cbf12b576ffc31042655a69f52a463b29e0eb84691c52cc",
+      "results/beta_g2_handoff.json": "ad2fd3d418e1ca30fafe95c44d0b53a6cb462d9bf4df4f86a9859a6a852caafc",
+      "results/beta_g2_handoff_v2.json": "7f8c4d1031a9570800c6d6f7d891e4a367c260568ab6477d2caf1b9cffa7ac02",
+      "src/compton_feynman.py": "b372d759544d7ddbd806374155208be308eb9307ba9089c5ea4f18120a75bd36",
+      "src/treekit.py": "b6530ef1d0678fc8b6ae9bfe2a918d15d40678b32435f1d9f680fe03518deb8d",
+      "src/handoff.py": "94cb23d81c093d6a0b5a99742992aa51ace25aaeed009ff489caf415c7355c93",
+      "tests/test_a3b_gate.py": "04263f7b5a79870c221517d58c2972df9916129c7dcfda0c6360aa9effd871f2",
+      "tests/test_a3b_amendment.py": "fb0b315d5cd47f4f3b3f714f5ca46851e8f91dce14576d77d630b7a5403480c9",
+      "tests/test_compton_feynman.py": "8de6e31f9e5c8058d252db3c929a0fa9d2d4b2dceea6b2d811c71ff67e6a7a6e",
+      "tests/test_handoff.py": "fecf61db8dacb9a5ceaa31aaa19e91eaa0c3eceb0dd420f814134e978d1cc849"
+    }
+  },
+  "zero_overlap_scope": {
+    "distinct_from": [
+      "wave25-XA1b-photon-beta-audit-2026-12-04 (quasar: photon A1b-3/4 heat kernel & beta map at 233fce1/7cf6eea)",
+      "wave25-XA-a1b4-u2t2-audit-2026-12-04 (boron: photon 7cf6eea + swift-quasar 9aa3812)",
+      "wave25-XA1-g2g3-bundle-audit-2026-12-04 (cobalt: cipher A1-loop 8471cb2)",
+      "wave25-XA1-rtail-audit-2026-12-04 (vertex: cipher R_tail C_inf & Tail Lemma A)",
+      "swift-xenon #982 (verified 8c05b2e archive presence only; no physics/G0a/Erratum-E1/Lean audit)"
+    ],
+    "new_coverage": [
+      "Provenance, freeze immutability (a3b/design_gate.json 2e64feeb==2c63746a, amendment_01 be5b1a17==2c63746a), hygiene, and full isolated clean-archive pytest replay of 2c63746a",
+      "Completely independent from-scratch KLT / exact spinor-helicity verification of all 16 helicity configurations of gamma h -> gamma h and gamma gamma -> h h (32 nonzero + 96 vanishing flip zeros), relative phase checks, all 4 external photon/graviton Ward identities, and crossing symmetry",
+      "Feynman diagram decomposition, De Donder gauge-parameter xi sweep, EH-sign invariance, D21 hhh-hook defect & triple diagram mutation checks (no_contact, no_hhh, no_photon_exchange), and forward/backward Jacob-Wick power-law audit",
+      "Independent verification of Erratum E1 beta_g2_handoff_v2.json (2c63746a) Wick-rotation mostly-plus sign, v1 preservation, beta^2 invariance vs linear-beta sensitivity, and gate beta_value v1->v2 pointer consistency",
+      "Adversarial audit of a3b/verdict.py, a3b/run_g0a.py, and reproduce.py against NaN/Infinity/bool/string/tamper inputs and cross-artifact consistency",
+      "Zero-import Pure-Init Lean 4.36.0 formalization (>=18 theorems, >=6 live failing mutations) covering Mandelstam kinematics, exact Jacob-Wick forward/backward exponents, KLT helicity scaling, Erratum E1 sign/Wick-rotation and beta^2 invariance, A3b verdict reducer laws, and 5-class audit verdict precedence"
+    ]
+  },
+  "probes": [
+    {
+      "id": "P1",
+      "name": "provenance_freeze_hygiene_and_clean_archive_replay",
+      "description": "Verify git ancestry off 70cee3f and quarantine exit 1, byte-immutability of a3b/design_gate.json (2e64feeb==2c63746a) and a3b/design_gate_amendment_01.json (be5b1a17==2c63746a), all 18 pinned SHA-256 digests, strict RFC-8259 duplicate-key-free JSON parsing, zero banned tokens and zero disallowed control bytes across all committed files at 2c63746a, unique decisions.tsv IDs, and full isolated clean-archive pytest -W error replay."
+    },
+    {
+      "id": "P2",
+      "name": "independent_klt_spinor_helicity_and_ward_identity_verification",
+      "description": "Independently derive and evaluate all 16 helicity amplitudes of minimal Einstein-Maxwell gamma h -> gamma h and gamma gamma -> h h from scratch via KLT / exact spinor-helicity formulas; cross-check against compton_feynman.py across all 128 sweep tuples (32 nonzero AND 96 helicity-flip zeros) plus >= 32 distinct physical kinematic points; verify relative phases (not only moduli), all 4 external photon/graviton Ward identities, s<->u and channel crossing symmetry, and gate >=32 physical-points wording."
+    },
+    {
+      "id": "P3",
+      "name": "feynman_engine_gauge_eh_mutations_and_jacob_wick_audit",
+      "description": "Audit src/compton_feynman.py, a3b/run_g0a.py, results/a3b_g0a.json, and results/a3b_g0a_run1_hook_defect.json (D21): independently test broader gauge-parameter xi sweep, EH-sign invariance, three live diagram mutations (no_contact, no_hhh, no_photon_exchange), and forward/backward Jacob-Wick power laws (-2/0 for lambda=+-1, -2/4 for lambda=+-3) on both Feynman and independent engines."
+    },
+    {
+      "id": "P4",
+      "name": "erratum_e1_beta_handoff_v2_wick_sign_and_gate_pointer_audit",
+      "description": "Independently verify results/beta_g2_handoff_v2.json (2c63746a): check Euclidean-to-Lorentzian mostly-plus (-,+,+,+) MTW Wick-rotation rule beta = -c_E(Q), exact rational values (+1/360 Dirac, -1/720 scalar, g2, f2), exact v2=-v1 beta flip with unchanged beta^2 and v1 byte-preservation (ad2fd3d4), and inspect a3b/design_gate.json inputs_frozen.beta_value pointer consistency before G0b."
+    },
+    {
+      "id": "P5",
+      "name": "a3b_verdict_state_machine_and_adversarial_guard_audit",
+      "description": "Audit a3b/verdict.py, a3b/run_g0a.py, and reproduce.py for complete verdict-class reachability, strict JSON/type/NaN/Infinity/bool guards, G0a pass-rule enforcement (e.g., whether zero-flip checks or mutation thresholds are gated), and cross-artifact consistency with report.md and decisions.tsv."
+    },
+    {
+      "id": "P6",
+      "name": "pure_init_lean_formalization_and_mutation_certification",
+      "description": "Compile zero-import Pure-Init Lean 4.36.0 certificate (AuditA3bG0aE1.lean) with >=18 theorems, 0 warnings, 0 unfinished obligations, axioms subset {propext, Classical.choice, Quot.sound}, and >=6 live failing mutations covering massless Mandelstam kinematics, Jacob-Wick forward/backward exponents, KLT/Einstein-Maxwell helicity counting (4 nonzero + 12 flip zeros), Erratum E1 sign/Wick-rotation and beta^2 invariance, A3b verdict reducer laws, and 5-class audit verdict precedence."
+    }
+  ],
+  "tolerances": {
+    "klt_modulus_and_phase_rel_tol": 1e-12,
+    "helicity_flip_zero_abs_tol": 1e-12,
+    "ward_identity_rel_tol": 1e-12,
+    "gauge_and_eh_rel_tol": 1e-12,
+    "exact_rational_abs_tol": 0,
+    "lean_min_theorems": 18,
+    "lean_min_failing_mutations": 6
+  },
+  "severity_rubric": {
+    "CRITICAL": "Refutes minimal Einstein-Maxwell gamma h -> gamma h or gamma gamma -> h h Feynman amplitudes, breaks photon/graviton Ward or gauge invariance, falsifies Erratum E1 mostly-plus sign, proves a false G0a PASS grade, breaks freeze integrity, or fails clean-archive replay.",
+    "MAJOR": "Substantive physics, verification-scope, or preregistered-gate omission/inconsistency that changes the validity of a reported gate criterion (e.g., untested helicity-flip zeros, insufficient kinematic coverage, stale v1/v2 sign pointer before G0b, or broken verdict-reducer transition) without invalidating the core amplitudes.",
+    "MINOR": "Non-fatal discrepancy, wording/counting ambiguity, missing defensive guard (e.g., NaN/bool/duplicate-key check), or auxiliary provenance gap that does not invalidate core amplitudes or verdicts.",
+    "PASS": "Independently reproduced and verified within preregistered tolerance.",
+    "OPEN": "Honest open physics or engineering stage explicitly outside G0a/Erratum-E1 scope (e.g., G0b order-beta/beta^2 factorization, G0c dimension-8 contact enumeration, G1/G2/G3 dispersive Compton bounds, LINK1-PASS)."
+  },
+  "verdict_precedence": [
+    "AUDIT_INCOMPLETE",
+    "AUDIT_REFUTED_CRITICAL",
+    "AUDIT_AMENDED_MAJOR",
+    "AUDIT_CONFIRMED_WITH_MINOR_NOTES",
+    "AUDIT_CONFIRMED"
+  ],
+  "compute_budget": {
+    "max_threads": 2,
+    "heavy_compute_jobs": 0,
+    "remote_spend_usd": 0
+  },
+  "honest_scope": [
+    "Read-only cross-family audit of photon commits 5b130c16 and 2c63746a; zero edits to photon's branch or folder, zero edits to paper1-paper4, zero git push or PR.",
+    "Audit certifies G0a tree-level Einstein-Maxwell external-graviton Compton engine and Erratum E1 beta handoff v2; it does not certify G0b/G0c/G1/G2/G3 or claim LINK1-PASS."
+  ]
+}

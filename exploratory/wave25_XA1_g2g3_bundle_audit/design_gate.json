@@ -1,0 +1,133 @@
+{
+  "schema": "wave25_XA1_g2g3_bundle_audit_gate_v1",
+  "frozen": true,
+  "frozen_utc_date": "2026-12-04",
+  "audit_lane": "X-A1-G2G3: Cross-Family Verification and Pure-Init Lean 4.36.0 Audit of Wave 25 Link 1 A1-loop Bundle (G0/G1-Cinf/Tail-Lemma-A/G2/G3)",
+  "auditor": {
+    "handle": "cobalt",
+    "model_family": "gemini-4-neon-xhigh"
+  },
+  "target": {
+    "builder_handle": "cipher",
+    "builder_model_family": "opus",
+    "core_link": "Core Link 1 (IR-regulated graviton-photon dispersive sum rule, SM positive control)",
+    "target_folder": "exploratory/wave25_A_hgamma_dispersive_pilot",
+    "target_mirror_dir": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave25-A-hgamma-dispersive-pilot-2026-12-04",
+    "base_commit_origin_main": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "quarantined_commits_must_not_be_ancestors": [
+      "c3c4dca",
+      "a0a5f68",
+      "417c8be"
+    ],
+    "pinned_commits": {
+      "freeze_commit": "ce4c83fe98d7f7075844a87952b41fbf3dd01b4d",
+      "g0_commit": "0cc000f91dd98eaf8b97332a13a4a1673aa10bb5",
+      "g1_rlow_commit": "3d6501b4d7211e09056096c10132b7f0fa292fbc",
+      "cinf_cert_commit": "7dd606186a69ec99ff2631a9d2c662682e5cf696",
+      "tail_lemma_a_commit": "d10f19e2ceea08bb17b29df223e0e5ec8aea4b43",
+      "target_head_commit": "8471cb2fb6b6f96a288df2bf2483f02ca353983a"
+    },
+    "pinned_file_sha256_at_target_head": {
+      "design_gate.json": "c4c046771efa5efe88da1f80f70de4510be6690fc051d27b054d3a97a3eadee9",
+      "wave25_handoff.json": "cbe298c91a22661f0669c23d5301affc5149d85d12c5bd39aa3690dc384d6636",
+      "decisions.tsv": "bc01d7587c75f862e96ef7428e97ca12f4c23af9271277d3c1a33415cb487dcc",
+      "source_manifest.tsv": "b716ad65572807767dfd9e4861fdac27c562588b016827c7e099b258e03c27be",
+      "tail_lemma_a.py": "89ea9e4aaad0f3f3261b6b5ebce2be58cb3c5a349982219ec44ba1a549124815",
+      "tail_lemma_a.json": "c64c08376ed8aea4f67619a6b954cc2822ae1d20602186b8e0f0650e3375b634",
+      "cinf_cert.py": "175f125072814a6f9db1476873138408465c889c70eb40cc16e5c020e2976150",
+      "cinf_cert_results.json": "ae6db1997613ee2552bd835679dca4af7c614bbcf36a9029f6f5f70a57076849",
+      "g2_g3_sm.py": "80e3c9f337d134c1a5fbec1e81ae8d87d95f5d4e3aabf232a526e252198c914f",
+      "g2_g3_results.json": "26ac8890698808d825c3c220e5bdac13a00adf39f4cf71075bf5ef1269770862",
+      "g0_exact_algebra.py": "e51eb6ff79cc5f1aae8b54ac88bb428c9f94cebb2f80b120a41e85e9513eca26",
+      "g0_results.json": "a7c056cf9f29fc5f6f161c0b3e7f343dea8f43845ca3db15a0636c3525e40427",
+      "g1_ig1_results_L200.json": "1e2a90e2dc6e9c7b0a13152238cde28074dda5719baac0643b1a7bc9b0ba5293",
+      "g1_ig2_results_L200.json": "e8f2611af6dddfc563dad23725d8e03ec0e10c4b1c7973d26028ce0898023ee2",
+      "reproduce.py": "e1145d125646dac4eb3ca942f90a92ad63cd68481ec20728dc02521e647fea8f",
+      "test_a1loop.py": "1b9e002894c85e9b5790d26925d45b2a2df4e1e03618bc36ff04cb1096114a46",
+      "report.md": "dd061595b8e96b18e937e0df39eee954ad48e9431de27a465bb8f45a73d5048b",
+      "inputs/beta_g2_handoff.json": "ad2fd3d418e1ca30fafe95c44d0b53a6cb462d9bf4df4f86a9859a6a852caafc",
+      "inputs/sm_light_spectrum_v1.json": "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08",
+      "inputs/w_sector_v1.json": "b34bd3e93279a0ce9e27ddfb5cc8757a2f2a61715e1268868cc971bae552fa4f"
+    }
+  },
+  "zero_overlap_scope": {
+    "distinct_from": [
+      "wave25-XA1-rtail-audit-2026-12-04 (vertex: standalone R_tail C_inf Arb audit at 5570d97)",
+      "wave25-X-A1-hmrv-tail-and-source-audit-2026-12-04 (argon: early f87b5c8 HMRV01 retraction)",
+      "wave25-XA-a1b4-u2t2-audit-2026-12-04 (boron: photon 7cf6eea + swift-quasar 9aa3812)",
+      "wave25-XA1b-photon-beta-audit-2026-12-04 (quasar: photon A1b-3/4)",
+      "X-A4b-M1 (helix: lumen A4b M1)"
+    ],
+    "new_coverage": [
+      "End-to-end provenance, freeze immutability, mirror parity, byte hygiene, and clean-archive replay of 8471cb2 (28 tests + reproduce.py)",
+      "Exact Fraction and universal algebraic audit of tail_lemma_a.py (d10f19e) plus independent 50-digit mpmath verification of C_inf(b) and finite-l tail scope limits",
+      "Independent 50-digit replay of G2 SM positive control (M=m_e and M=2m_e, k*, allowed negativity, reverse-SM exclusion, hadronic box, factor-16, Erratum-60 boundary, and G1c IR-scheme b_max compliance)",
+      "Independent 50-digit replay and species/hadronic/W-sector scope audit of G3 beta_SM (including perturbative u/d light-quark current-mass sensitivity vs pi/K box and W-boson DH contribution)",
+      "Adversarial audit of handoff/grade state machine, input guards, and cross-artifact consistency",
+      "Zero-import pure-Init Lean 4.36.0 formalization (>=18 theorems, >=6 live failing mutations) including universal forall j>=2 forall c1>=28 Tail Lemma A moment negativity"
+    ]
+  },
+  "probes": [
+    {
+      "id": "P1",
+      "name": "provenance_hygiene_and_isolated_replay",
+      "description": "Verify git ancestry and quarantine exit 1, design_gate.json byte-immutability from ce4c83f to 8471cb2, mirror byte-identity, SHA-256 pinning of all target and input artifacts, strict RFC-8259 duplicate-key-free JSON parsing, zero banned tokens and zero disallowed control bytes, unique decisions.tsv IDs, and isolated clean-archive replay of reproduce.py and test_a1loop.py under pytest -W error."
+    },
+    {
+      "id": "P2",
+      "name": "tail_lemma_a_and_cinf_independent_verification",
+      "description": "Independently re-derive G0a-G0d and Tail Lemma A moments mu_j(c1) in exact Fraction arithmetic across all 5 frozen c1 ladder rungs and universally for all j>=2, c1>=28; check finite-l correction A(x) derivation and its asymptotic scope vs uniform l>200 Hilb tail; independently verify C_inf(b) at 50-digit mpmath precision at critical b=296.0625 (c1=28.0033) and ladder minima."
+    },
+    {
+      "id": "P3",
+      "name": "g2_sm_positive_control_and_g1c_ir_scheme_audit",
+      "description": "Independently recompute G2 at 50-digit precision from raw pinned inputs for M=m_e and M=2m_e: log(M/m_IR), allowed negativity, electron/lepton/W/hadronic g2 box, factor-16 check, k* consistency between lower vs central g2_SM, all four preregistered controls (C_plus_SM, C_reverse_SM, C_origin, C_scaled), Erratum-60 scope (link1_pass_claimed=false and decoupled-regime disclosure), and G1c IR-scheme compliance (b_max(m_IR) and m_IR/M sensitivity)."
+    },
+    {
+      "id": "P4",
+      "name": "g3_beta_species_and_hadronic_w_scope_audit",
+      "description": "Independently recompute G3 beta_SM at 50-digit precision from pinned inputs under both amended Drummond-Hathrell baseline and factor-2 HMRV sensitivity row; decompose contributions across leptons, perturbative u/d/s vs heavy c/b/t quarks, charged pi/K hadronic alternative, and W boson; verify beta^2 M^4, schematic species bound (3.66), hadronic uncertainty disclosure, and numerical-only grading."
+    },
+    {
+      "id": "P5",
+      "name": "handoff_grade_state_machine_and_adversarial_tamper_audit",
+      "description": "Independently test the target handoff/grade derivation logic, exact rational c1 matching, edge-case guards (NaN, Infinity, bool, missing keys, unknown grades), tamper test coverage in test_a1loop.py, and numerical cross-consistency across wave25_handoff.json, g2_g3_results.json, tail_lemma_a.json, cinf_cert_results.json, decisions.tsv, and report.md."
+    },
+    {
+      "id": "P6",
+      "name": "pure_init_lean_formalization_and_mutation_certification",
+      "description": "Compile zero-import pure-Init Lean 4.36.0 certificate (AuditA1G2G3.lean) with >=18 theorems, 0 warnings, 0 unfinished obligations, axioms subset {propext, Classical.choice, Quot.sound}, and >=6 live failing mutations covering G0 exact algebra, universal Tail Lemma A moment negativity (forall j>=2, c1>=28), G2 SM positivity and factor-16 scaling, G3 species-sum and hadronic-bracket inequalities, and audit/target grade state machines."
+    }
+  ],
+  "tolerances": {
+    "exact_rational_abs_tol": 0,
+    "mpmath_digits": 50,
+    "g2_g3_rel_tol": 1e-12,
+    "cinf_rel_tol": 1e-10,
+    "lean_min_theorems": 18,
+    "lean_min_failing_mutations": 6
+  },
+  "severity_rubric": {
+    "CRITICAL": "Refutes a headline mathematical/physical claim, falsifies G2 SM positive control or Tail Lemma A sign, proves a wrong headline grade (e.g., premature LINK1-PASS or wrong PASS/FAIL), breaks freeze integrity, or fails isolated replay.",
+    "MAJOR": "Substantive mathematical, physical, numerical, or preregistered-gate omission/inconsistency that changes a reported bound, uncertainty interval, or preregistered G1c/G2/G3 requirement without invalidating the core directional conclusion.",
+    "MINOR": "Non-fatal discrepancy, hygiene flaw (e.g., control bytes/CRLF, rounding/wording drift, missing edge-case guard, incomplete auxiliary diagnostic) that does not alter headline numerical bounds or pass/fail verdicts.",
+    "PASS": "Independently reproduced and verified within preregistered tolerance.",
+    "OPEN": "Honest open physics or mathematical boundary already outside scope or awaiting a follow-up proof (e.g., uniform finite-l > 200 Hilb tail bound, non-perturbative QCD hadronic loop, external-graviton A2 channel)."
+  },
+  "verdict_precedence": [
+    "AUDIT_INCOMPLETE",
+    "AUDIT_REFUTED_CRITICAL",
+    "AUDIT_AMENDED_MAJOR",
+    "AUDIT_CONFIRMED_WITH_MINOR_NOTES",
+    "AUDIT_CONFIRMED"
+  ],
+  "compute_budget": {
+    "max_threads": 2,
+    "heavy_compute_jobs": 0,
+    "remote_spend_usd": 0
+  },
+  "honest_scope": [
+    "Read-only cross-family audit of cipher commit 8471cb2; zero edits to cipher's branch or folder, zero edits to paper1-paper4, zero git push or PR.",
+    "Audit certifies mathematical/numerical fidelity of 8471cb2 and formalizes algebraic/rational bounds in pure-Init Lean 4.36.0; it does not prove the open uniform finite-l > 200 Hilb bound or constitute LINK1-PASS."
+  ]
+}

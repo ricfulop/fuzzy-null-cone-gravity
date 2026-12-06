@@ -1,0 +1,139 @@
+{
+  "a5_pinned_pending_channel_intake": {
+    "b_raw_Mb_max_binding": {
+      "1e-10": "7803746",
+      "1e-6": "16811",
+      "H0_over_me": "84390605673628285723165963"
+    },
+    "b_tilde_max_binding": {
+      "1e-10": "7803747",
+      "1e-6": "16812",
+      "H0_over_me": "84390605673628285723165964"
+    },
+    "slot": "hpsi_u1_ir_control"
+  },
+  "a_eff_ortho_lb": {
+    "display_float": 6.47040301669635,
+    "exp": -99,
+    "man": "4101105133916837606164669633553"
+  },
+  "a_eff_pure_lb": {
+    "display_float": 4.7523629676915755,
+    "exp": -99,
+    "man": "3012167884248318102666823279283"
+  },
+  "coord_factor_exact_one_verified": true,
+  "grade": "VERIFIED_PASS",
+  "impact_parameter_transfer_note": "Since b_tilde = Mb + sqrt(x) >= Mb with sqrt(x) <= 1 on x in (0, 1], certifying all states with b_tilde <= B certifies every state with raw impact parameter Mb <= B - 1 (@pumice #4259 / @lumen #4266). For A5's rescale factor f = 0.96188315, f*B <= B - 1 holds for all integers B >= 27.",
+  "ir_excision_proof_note": "On p in [0, eps] with eps <= 1/5 (covering all 3 A5 C3 scales), (1-2p)^4 <= 1, (2 - x p^2) <= 2, 0 < F_pure(x, p) <= 1, 0 < F_ortho(x, p) <= 1 (since 1 - 18 p^2 > 0), and |P_k^{(0,beta)}(1 - 2 x p^2)| <= (1 - x p^2)^{-beta} <= (1 - eps^2)^{-5} via the G0 convex Legendre sum, yielding |G_{beta,k}^{[0,eps]}(x)/x^3| <= int_0^eps 2 p / (1 - eps^2)^5 dp = eps^2 / (1 - eps^2)^5 = delta_IR(eps).",
+  "j0_4_counterexample": {
+    "exact_rational_lower_bound_s7": "-4379/11025",
+    "exact_rational_upper_bound_s8": "-39407/99225",
+    "j0_4_arb_ub": {
+      "display_float": -0.39714980986384735,
+      "exp": -104,
+      "man": "-8055155117670932851156408327769"
+    },
+    "j0_4_strictly_negative": true
+  },
+  "j0_4_counterexample_verified": true,
+  "jensen_transfer_identity": {
+    "consequence": "sum_{r=0}^beta gamma_r^{(beta)}(k) / (2(k+r)+1)^3 >= (1 + 3*beta*(beta-2)/(2*s^2)) * s^{-3} > s^{-3}",
+    "exact_second_moment": "E[u^2] = s^2 - beta*(beta - 2) (s^2 - 3 for beta=3, s^2 - 15 for beta=5)",
+    "pure_integer_tangent": "3 u^5 - 5 u^3 s^2 + 2 s^5 = (u - s)^2 (3 u^3 + 6 u^2 s + 4 u s^2 + 2 s^3) >= 0"
+  },
+  "schemes": {
+    "1e-10": {
+      "a5_binding_r2_btilde": 234817,
+      "a5_rescale_f_times_B_le_B_minus_1": true,
+      "b_raw_Mb_max_binding": 7803746,
+      "b_raw_Mb_max_ortho": 8649222,
+      "b_raw_Mb_max_pure": 7803746,
+      "b_tilde_binding_times_eps_float": 0.0007803747,
+      "b_tilde_max_binding": 7803747,
+      "b_tilde_max_ortho": 8649223,
+      "b_tilde_max_pure": 7803747,
+      "delta_ir_exact": "100000000000000000000000000000000000000000000000000000000000000000000000000000000/9999999999999999999500000000000000000009999999999999999999900000000000000000000499999999999999999999",
+      "dominates_a5_binding_factor": 33.233,
+      "m_IR_over_M": "1/10000000000",
+      "strictly_below_naive_ring_1_20": true
+    },
+    "1e-6": {
+      "a5_binding_r2_btilde": 504,
+      "a5_rescale_f_times_B_le_B_minus_1": true,
+      "b_raw_Mb_max_binding": 16811,
+      "b_raw_Mb_max_ortho": 18633,
+      "b_raw_Mb_max_pure": 16811,
+      "b_tilde_binding_times_eps_float": 0.016812,
+      "b_tilde_max_binding": 16812,
+      "b_tilde_max_ortho": 18634,
+      "b_tilde_max_pure": 16812,
+      "delta_ir_exact": "1000000000000000000000000000000000000000000000000/999999999995000000000009999999999990000000000004999999999999",
+      "dominates_a5_binding_factor": 33.357,
+      "m_IR_over_M": "1/1000000",
+      "strictly_below_naive_ring_1_20": true
+    },
+    "H0_over_me": {
+      "a5_binding_r2_btilde": 2539355299168082207482407,
+      "a5_rescale_f_times_B_le_B_minus_1": true,
+      "b_raw_Mb_max_binding": 84390605673628285723165963,
+      "b_raw_Mb_max_ortho": 93533678255811806152352228,
+      "b_raw_Mb_max_pure": 84390605673628285723165963,
+      "b_tilde_binding_times_eps_float": 2.3730547031355335e-13,
+      "b_tilde_max_binding": 84390605673628285723165964,
+      "b_tilde_max_ortho": 93533678255811806152352229,
+      "b_tilde_max_pure": 84390605673628285723165964,
+      "delta_ir_exact": "832583172729172659938275251220303805588798628006200785208502822648381214154511553715565241873264312744140625000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000/105293203143937115200425677869148102427789814761248660373891910416215147595752656549376637898586839179528600781997446631859968996073957485886758093929227508066131235131425694326806550536876060238403174972529997050995812335258960956187023092161064684891648565533748099637871955109873096589124320160970091819765241755524823428069937524099602106848277813292558075925102529798614501953124996745106408948553289974081874458304857781454235027121754005088751",
+      "dominates_a5_binding_factor": 33.233,
+      "m_IR_over_M": "2245193/798435859375000000000000000000000000000000000",
+      "strictly_below_naive_ring_1_20": true
+    }
+  },
+  "spin_index_convention": "J = k + beta/2 (2J + 1 = 2k + beta + 1); b_tilde = (2J + 1) M / m = Mb + sqrt(x)",
+  "tail_crossover": {
+    "b_tilde_tail": "4005",
+    "low_btilde_all_channels_clear_delta_ir_1e6": true,
+    "low_btilde_floors": {
+      "ortho_c1_free_alpha_3_10__beta_3": {
+        "g_over_x3_floor_lb": {
+          "display_float": 3.4034593954232065e-11,
+          "exp": -137,
+          "man": "5929662560224844685152420279149"
+        },
+        "ratio_over_delta_ir_1e6": 34.035,
+        "strictly_exceeds_delta_ir_1e6": true
+      },
+      "ortho_c1_free_alpha_3_10__beta_5": {
+        "g_over_x3_floor_lb": {
+          "display_float": 3.365085392352254e-11,
+          "exp": -135,
+          "man": "1465701404416895986483315728065"
+        },
+        "ratio_over_delta_ir_1e6": 33.651,
+        "strictly_exceeds_delta_ir_1e6": true
+      },
+      "pure_positive_alpha_7_10__beta_3": {
+        "g_over_x3_floor_lb": {
+          "display_float": 2.646397771539439e-11,
+          "exp": -138,
+          "man": "9221350374540670718576134453269"
+        },
+        "ratio_over_delta_ir_1e6": 26.464,
+        "strictly_exceeds_delta_ir_1e6": true
+      },
+      "pure_positive_alpha_7_10__beta_5": {
+        "g_over_x3_floor_lb": {
+          "display_float": 2.5819392247365337e-11,
+          "exp": -138,
+          "man": "8996745120147052112635061428509"
+        },
+        "ratio_over_delta_ir_1e6": 25.819,
+        "strictly_exceeds_delta_ir_1e6": true
+      }
+    },
+    "low_btilde_max_om_strictly_lt_2100": true,
+    "omega_low_max": "2100",
+    "omega_tail": "2000"
+  },
+  "unit": "G2_flatspace_bmax_corridor"
+}

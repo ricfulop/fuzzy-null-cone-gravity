@@ -1,0 +1,157 @@
+{
+  "schema": "wave25_XU2_t2b_lean_status_v1",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_file": "AuditU2T2b.lean",
+  "lean_file_sha256": "9bb9f0f746c8beca2114639b30ec8ead9a1e70db5d36583c61a7a7490fefd796",
+  "zero_imports": true,
+  "forbidden_tokens_count": 0,
+  "compile_returncode": 0,
+  "warning_count": 0,
+  "error_count": 0,
+  "theorem_count": 22,
+  "axiom_free_count": 4,
+  "axiom_free_theorems": [
+    "AuditU2T2b.concrete_xu2_t2b_verdict",
+    "AuditU2T2b.exact_row_cramer_gen",
+    "AuditU2T2b.exact_row_cramer_sym",
+    "AuditU2T2b.u2t2b_grid_and_xi_k2_exact"
+  ],
+  "axioms_used_union": [
+    "Quot.sound",
+    "propext"
+  ],
+  "classical_choice_used": false,
+  "all_axioms_allowed": true,
+  "theorem_axioms": {
+    "AuditU2T2b.combined_ward_uniqueness": [
+      "propext"
+    ],
+    "AuditU2T2b.concrete_xu2_t2b_verdict": [],
+    "AuditU2T2b.cond_vs_trace_sq_over_det_gap": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditU2T2b.em_stress_tensor_4d_traceless": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditU2T2b.exact_row_cramer_gen": [],
+    "AuditU2T2b.exact_row_cramer_sym": [],
+    "AuditU2T2b.fermion_contact_onshell_cancellation": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditU2T2b.gram_2row_lagrange_psd": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditU2T2b.gram_2x2_discriminant_nonneg": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditU2T2b.gram_graviton_only_singular": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditU2T2b.gram_photon_only_singular": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditU2T2b.graviton_only_collinearity": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditU2T2b.hgg_trace_annihilates_eta": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditU2T2b.onshell_gauge_shift_invariance": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditU2T2b.photon_ward_s_channel_vanishes": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditU2T2b.pure_gauge_trace_identity": [
+      "Quot.sound",
+      "propext"
+    ],
+    "AuditU2T2b.tt_decoupling_exact": [
+      "propext"
+    ],
+    "AuditU2T2b.u2t2b_grid_and_xi_k2_exact": [],
+    "AuditU2T2b.verdict_critical_precedence": [
+      "propext"
+    ],
+    "AuditU2T2b.verdict_incomplete_precedence": [
+      "propext"
+    ],
+    "AuditU2T2b.verdict_major_precedence": [
+      "propext"
+    ],
+    "AuditU2T2b.verdict_minor_and_confirmed": [
+      "propext"
+    ]
+  },
+  "mutations_tested": 8,
+  "mutations_failed_as_expected": 8,
+  "mutations": [
+    {
+      "id": "M1_pure_gauge_wrong_factor",
+      "description": "Corrupt pure-gauge trace factor 2 to 4 in pure_gauge_trace_identity",
+      "returncode": 1,
+      "failed_as_expected": true,
+      "first_error": "M1_pure_gauge_wrong_factor.lean:45:2: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M2_em_traceless_wrong_cg",
+      "description": "Claim cG = 2 instead of cG = 1 in em_stress_tensor_4d_traceless",
+      "returncode": 1,
+      "failed_as_expected": true,
+      "first_error": "M2_em_traceless_wrong_cg.lean:55:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "id": "M3_fermion_contact_sum_instead_of_diff",
+      "description": "Claim cf * rf + cc * (-rf) = (cf + cc) * rf instead of (cf - cc) * rf",
+      "returncode": 1,
+      "failed_as_expected": true,
+      "first_error": "M3_fermion_contact_sum_instead_of_diff.lean:84:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "id": "M4_graviton_collinearity_wrong_coeff",
+      "description": "Corrupt 2*d + cg - 1 to d + cg - 1 in graviton_only_collinearity",
+      "returncode": 1,
+      "failed_as_expected": true,
+      "first_error": "M4_graviton_collinearity_wrong_coeff.lean:108:2: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M5_cramer_sym_wrong_det",
+      "description": "Corrupt archived sym determinant -3456 to -1728 in exact_row_cramer_sym",
+      "returncode": 1,
+      "failed_as_expected": true,
+      "first_error": "M5_cramer_sym_wrong_det.lean:133:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M6_gram_graviton_nonzero_det",
+      "description": "Claim rank-1 graviton-only Gram det equals 1 instead of 0",
+      "returncode": 1,
+      "failed_as_expected": true,
+      "first_error": "M6_gram_graviton_nonzero_det.lean:211:2: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M7_grid_wrong_count",
+      "description": "Claim 72 + 54 = 120 instead of 126 in u2t2b_grid_and_xi_k2_exact",
+      "returncode": 1,
+      "failed_as_expected": true,
+      "first_error": "M7_grid_wrong_count.lean:248:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M8_verdict_false_confirmed",
+      "description": "Claim 0C/0M/4m/6P reduces to AUDIT_CONFIRMED instead of AUDIT_CONFIRMED_WITH_MINOR_NOTES",
+      "returncode": 1,
+      "failed_as_expected": true,
+      "first_error": "M8_verdict_false_confirmed.lean:295:2: error: Tactic `rfl` failed: The left-hand side"
+    }
+  ]
+}

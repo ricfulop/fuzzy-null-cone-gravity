@@ -1,0 +1,82 @@
+{
+  "axiom_free_theorem_count": 3,
+  "axioms_subset_allowed": true,
+  "axioms_used": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "compiled_ok": true,
+  "lean_file": "lean/RtailAllSpin.lean",
+  "lean_file_sha256": "64fc56c69e55ef368a5b70ce66538431f93c23468500c66c33ccd3b058caca0e",
+  "lean_version": "4.36.0",
+  "live_mutations_escaped": 0,
+  "live_mutations_killed": 7,
+  "live_mutations_total": 7,
+  "mutation_results": [
+    {
+      "exit_code": 1,
+      "killed": true,
+      "name": "mut1_mu_j_wrong_sign_bound"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "name": "mut2_mu_2_wrong_fraction"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "name": "mut3_ig2_5term_wrong_weight"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "name": "mut4_bessel_3ibp_wrong_coeff"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "name": "mut5_md_square_bound_violated"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "name": "mut6_am_gm_too_strong"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "name": "mut7_verdict_drop_obstructed_precedence"
+    }
+  ],
+  "native_decide_count": 0,
+  "schema": "wave25-a1-rtail-t5/v1",
+  "sorry_count": 0,
+  "theorem_count": 22,
+  "theorems": [
+    "mu_j_num_neg_for_all_j_ge_2",
+    "mu_j_den_pos_for_all_j_ge_2",
+    "mu_j_sharp_sign_flip_at_85",
+    "abs_mu_j_strict_decrease",
+    "mu_2_and_mu_3_exact_at_2801",
+    "a2_region2_coeff_exact_at_2801",
+    "ig2_five_term_coeffs_pos",
+    "ig2_five_term_sum_eq_one",
+    "ig2_convex_combination_pos",
+    "ig2_k2_jacobi_scale_pos",
+    "ig2_legendre_reduction_denom_pos",
+    "phase_elim_v2_cancellation",
+    "bessel_3ibp_operator_kills_linear_and_cubic",
+    "md_monotone_elementary_square_bound",
+    "am_gm_positivity_universal",
+    "margin_dominance_strict_positivity",
+    "tail_scaling_monotone_in_b",
+    "verdict_allspin_certified_iff",
+    "verdict_obstructed_precedence",
+    "verdict_incomplete_precedence",
+    "verdict_partial_window_reachable",
+    "verdict_link1_global_always_conditional"
+  ],
+  "warnings": 0
+}

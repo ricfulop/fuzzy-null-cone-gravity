@@ -1,0 +1,190 @@
+{
+  "schema": "wave25_A1_loop_handoff_v1",
+  "lane": "Wave 25 lane A1-loop (Link 1): HMRV Example-1 IR-regulated functional, SM positive control",
+  "design_gate_sha256": "c4c046771efa5efe88da1f80f70de4510be6690fc051d27b054d3a97a3eadee9",
+  "G0_all_pass": true,
+  "G1_per_c1": {
+    "28.0033": {
+      "R_V0": true,
+      "R_low_l_le_200_exact": true,
+      "l_infinity_limit_certified": false,
+      "l_infinity_negative_certified": true,
+      "R_tail_finite_l_gt_200_rigorous": false,
+      "G1_grade": "FAIL"
+    },
+    "28.01": {
+      "R_V0": true,
+      "R_low_l_le_200_exact": true,
+      "l_infinity_limit_certified": true,
+      "l_infinity_negative_certified": false,
+      "R_tail_finite_l_gt_200_rigorous": true,
+      "G1_grade": "CERTIFIED"
+    },
+    "28.1": {
+      "R_V0": true,
+      "R_low_l_le_200_exact": true,
+      "l_infinity_limit_certified": true,
+      "l_infinity_negative_certified": false,
+      "R_tail_finite_l_gt_200_rigorous": true,
+      "G1_grade": "CERTIFIED"
+    },
+    "29": {
+      "R_V0": true,
+      "R_low_l_le_200_exact": true,
+      "l_infinity_limit_certified": true,
+      "l_infinity_negative_certified": false,
+      "R_tail_finite_l_gt_200_rigorous": true,
+      "G1_grade": "CERTIFIED"
+    },
+    "30": {
+      "R_V0": true,
+      "R_low_l_le_200_exact": true,
+      "l_infinity_limit_certified": true,
+      "l_infinity_negative_certified": false,
+      "R_tail_finite_l_gt_200_rigorous": true,
+      "G1_grade": "CERTIFIED"
+    }
+  },
+  "c1_star": "28.01",
+  "hmrv_delta_0p0033_refuted": true,
+  "c1_28p0033_negative_at_b": 296.0625,
+  "tail_lemma_A_all_ladder": true,
+  "R_tail_provenance": {
+    "lumen_45fde00c": {
+      "handoff_sha256": "c7fdcfed92a2beb0d16581163a3f80226a9496977515526f3b40ebcfbc3d04b3",
+      "source_commit": "45fde00c",
+      "source_path": "exploratory/wave25_A1_rtail_allspin_cert/wave25_handoff.json",
+      "audit_verdict": "AUDIT_CONFIRMED_WITH_NOTES",
+      "audit_verdict_sha256": "86591946d22ca26e26c71a4aabeee3c8356faf06db0bf91833c5fcda5fd80d4f",
+      "audit_commit": "339ac8b1",
+      "audit_scope": "T1-T3 cipher+krypton (board #2335); T4 swift-basalt (#1563/#1615, co-audit record)",
+      "audit_ok": true,
+      "coaudits": [
+        {
+          "task": "T4",
+          "auditor": "swift-basalt",
+          "board_posts": [
+            1563,
+            1615
+          ],
+          "verdict": "VERIFIED_PASS",
+          "method": "static cross-audit (code inspection, no replay); 2 MINOR in #1563 closed in 45fde00c per #1615",
+          "ok": true
+        }
+      ],
+      "tasks_required": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "tasks_covered": [
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "coaudit_record_sha256": "8d6925c4e13a1a674c45d49fcc220f8a1960eff380d1c5402a48ddda111d52cc",
+      "certified_rungs": [
+        "2801/100",
+        "281/10",
+        "29",
+        "30"
+      ],
+      "refutes_28p0033": true
+    },
+    "vertex_3fcc1d44": {
+      "handoff_sha256": "cc572cf2b213969cb8f0ae4250ad67e15b17beaf7343a91c014314d83bb4dac1",
+      "source_commit": "3fcc1d44",
+      "source_path": "exploratory/wave25_XA1_rtail_unconditional/wave25_handoff.json",
+      "audit_verdict": "AUDIT_CONFIRMED_WITH_NOTES",
+      "audit_verdict_sha256": "efbe9f9d880ec588fc8f63b8ae86eecfabd19b257b3f198b99dea2efeb4497db",
+      "audit_commit": "24a465dc",
+      "audit_scope": "T1-T2 cipher (board #1671); T3 pumice (#1467, co-audit record)",
+      "audit_ok": true,
+      "coaudits": [
+        {
+          "task": "T3",
+          "auditor": "pumice",
+          "board_posts": [
+            1467
+          ],
+          "verdict": "PASS",
+          "method": "replay: 13,948 contiguous Arb panels, 420 Ig2 discriminant panels, 4/4 analytic tails, 23/23 Lean declarations",
+          "ok": true
+        }
+      ],
+      "tasks_required": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "tasks_covered": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "coaudit_record_sha256": "8d6925c4e13a1a674c45d49fcc220f8a1960eff380d1c5402a48ddda111d52cc",
+      "certified_rungs": [
+        "2801/100",
+        "281/10",
+        "29",
+        "30"
+      ],
+      "refutes_28p0033": true
+    }
+  },
+  "R_tail_routes_agree_28p0033_refuted": true,
+  "G2": {
+    "c1_used": "28.01",
+    "M_GeV": 0.00051099895,
+    "log_M_over_mIR": 88.76692649950243,
+    "allowed_negativity_units_1_over_M2MP2": 2443.3979445843966,
+    "g2_SM_lower_units_1_over_M2MP2": 2.9502594232816497e+38,
+    "g2_SM_total_units_1_over_M2MP2": 2.9612592585534105e+38,
+    "k_star": 8.281976579085178e-36,
+    "k_star_total_informational": 8.251212512132452e-36,
+    "SM_inside": true,
+    "reverse_SM_excluded": true,
+    "grade": "PASS",
+    "G1c_import": {
+      "sha256": "6eacaef9ed0992d3246e4f80cc004f3166564fbfeae9b778e36db8062ff7d72e",
+      "board": "#1871",
+      "H0_GeV": "1.43692352e-42",
+      "b_tilde_ceilings": {
+        "H0_over_me": "8.4799e24",
+        "1e-10": "784160",
+        "1e-6": "1689.4"
+      },
+      "nu_ceilings": {
+        "H0_over_me": "2.6002e43",
+        "1e-10": "12750400000",
+        "1e-6": "274700"
+      },
+      "coordinate_factors": {
+        "vertex_bands": "0.97596155",
+        "lumen_region2_component_shift_informational": "0.96188315"
+      },
+      "consistent_with_G2_inputs": true,
+      "scope": "Sufficient hard-cut heavy-kernel ceilings at the frozen G2 rung for Ig1 and Ig2. The uncut G1 certificate, the numerical G2 sign tests, and Erratum-60 LINK1-PASS are separate claims."
+    }
+  },
+  "G3_beta_SM_GeV-2": -26.653390500772726,
+  "G3_beta_SM_interval_GeV-2": [
+    -26.653390500772726,
+    -24.710425504472845
+  ],
+  "G3_beta_SM_interval_HMRV_mostly_plus_GeV-2": [
+    24.710425504472845,
+    26.653390500772726
+  ],
+  "G3_sign_convention": "rows and beta_SM_interval_GeV-2 carry the pinned input sign (beta_Dirac < 0: Euclidean / mostly-minus); in HMRV's mostly-plus (-,+,+,+) signature beta_Dirac = +alpha/(360 pi m^2) (@quasar MAJOR-SIGN-01, #1076), so the HMRV-signed interval is the negation. G1/G2 use beta^2 only: unaffected.",
+  "inputs_sha256": {
+    "a4b_m1_results_f10e255.json": "ef05a7da1990ed505d324e3a717c337b43d43aff8a025fb3248c901c0c612d93",
+    "beta_g2_handoff.json": "ad2fd3d418e1ca30fafe95c44d0b53a6cb462d9bf4df4f86a9859a6a852caafc",
+    "sm_light_spectrum_v1.json": "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08",
+    "w_sector_v1.json": "b34bd3e93279a0ce9e27ddfb5cc8757a2f2a61715e1268868cc971bae552fa4f"
+  },
+  "link1_pass_claimed": false,
+  "remote_spend_usd": 0
+}

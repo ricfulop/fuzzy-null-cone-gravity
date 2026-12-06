@@ -1,0 +1,97 @@
+{
+  "lean_version": "4.36.0",
+  "imports": [
+    "Init"
+  ],
+  "file": "AuditRtailUnconditional.lean",
+  "returncode": 0,
+  "warnings": 0,
+  "sorry_count": 0,
+  "native_decide_count": 0,
+  "theorem_count": 23,
+  "theorems": [
+    "phi_boundary_zeros_universal",
+    "P_deriv_at_0_equals_lead_cinf",
+    "ig2_alternating_margin_at_28p01_and_30",
+    "mu_exact_factorization",
+    "g0a_and_g0b_universal",
+    "muDen_pos",
+    "lemma_a_universal_all_j_ge_2_c1_le_84",
+    "diffNum_shifted_identity",
+    "ig2_abs_mu_strictly_decreasing_universal",
+    "jacobi_steps_1_2_3_zero_boundary_at_1",
+    "jacobi_step3_boundary_at_1",
+    "jacobi_step4_H4_exact_identity",
+    "jacobi_step4_p2_coeff_sign",
+    "W1_W2_zero_leading_tail_positive",
+    "W1_double_zero_at_1_universal",
+    "W2_boundary_and_slope_at_1_universal",
+    "t1_ig2_leibniz_contraction_universal",
+    "linear_in_inv_nu2_convexity",
+    "bstar_remainder_cancellation_universal",
+    "t2_ig2_D_l_monotonicity_universal",
+    "quadratic_discriminant_positivity_universal",
+    "phi_affine_in_c1_universal",
+    "affine_convex_positivity_universal"
+  ],
+  "used_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms_subset_allowed": true,
+  "mutations_total": 10,
+  "mutations_rejected": 10,
+  "mutations": [
+    {
+      "id": "M1_wrong_mu_factorization_coeff",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M2_relax_lemma_a_c1_past_84",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M3_wrong_jacobi_step3_bdy",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M4_wrong_H4_p2_vanishing_point",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M5_wrong_W1_double_zero_slope",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M6_wrong_W2_boundary_slope",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M7_relax_convexity_lam_upper",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M8_relax_t2_ig2_l_floor",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M9_relax_quadratic_discriminant_to_3AD",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M10_relax_convex_sum_zero",
+      "rejected": true,
+      "returncode": 1
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+ "P3d_pass": true,
+ "elapsed_sec": 60.1,
+ "grid": {
+  "p_panels": 256,
+  "x_panels_per_region": 48
+ },
+ "identities": {
+  "d22_equals_cos4_jacobi_l2to7": true,
+  "max_abs_d22_l201_grid2001": 1.0,
+  "sturm_liouville_l2to9": true
+ },
+ "l_min": 201,
+ "lam_min": 40596,
+ "rays": {
+  "pi": {
+   "E2_ig2_min_margin": 0.2636627247983157,
+   "bdy_ok": true,
+   "bdy_terms": {
+    "Phi_at_0": "0",
+    "Phi_at_1": "0",
+    "W_at_0": "0",
+    "W_at_1": "0",
+    "W_equals_Gp_p_s5": "0"
+   },
+   "certified": true,
+   "failed_panels": [],
+   "ibp_numeric": [
+    {
+     "l": 205,
+     "lhs": 1.902283216516225e-07,
+     "rel": 2.595342392020467e-30,
+     "rhs": 1.902283216516225e-07,
+     "x": "3/10"
+    },
+    {
+     "l": 240,
+     "lhs": 5.5978112647566445e-08,
+     "rel": 2.0579194426554545e-29,
+     "rhs": 5.5978112647566445e-08,
+     "x": "1/2"
+    }
+   ],
+   "ibp_numeric_ok": true,
+   "max_bisection_depth": 0,
+   "min_S_B_lb": 0.003989765483997035,
+   "min_margin_region_I": 0.266185308590351,
+   "min_margin_region_II": 24.711665260183164,
+   "sec": 27.5,
+   "x_panels_certified": 96
+  },
+  "pi/2": {
+   "E2_ig2_min_margin": 0.09653036502193212,
+   "bdy_ok": true,
+   "bdy_terms": {
+    "Phi_at_0": "0",
+    "Phi_at_1": "0",
+    "W_at_0": "0",
+    "W_at_1": "0",
+    "W_equals_Gp_p_s5": "0"
+   },
+   "certified": true,
+   "failed_panels": [],
+   "ibp_numeric": [
+    {
+     "l": 205,
+     "lhs": 6.648663401748718e-06,
+     "rel": 0.0,
+     "rhs": 6.648663401748718e-06,
+     "x": "3/10"
+    },
+    {
+     "l": 240,
+     "lhs": 1.9153407707347604e-06,
+     "rel": 1.9639230679501e-31,
+     "rhs": 1.9153407707347604e-06,
+     "x": "1/2"
+    }
+   ],
+   "ibp_numeric_ok": true,
+   "max_bisection_depth": 0,
+   "min_S_B_lb": 0.0003026445386104226,
+   "min_margin_region_I": 0.09517037005643017,
+   "min_margin_region_II": 3.813281697038467,
+   "sec": 28.5,
+   "x_panels_certified": 96
+  }
+ },
+ "route": "Sturm-Liouville 2-IBP + |d^l_22|<=1 + x-split; region II encloses R(p,x)=Phi/(1-p)^3 by the hull of its endpoint-x Bernstein ranges (R linear in x)",
+ "schema": "wave25_XA1_ex2_audit_p3d_v1",
+ "target_commit": "d8fe83d7",
+ "x0": "1/10",
+ "x_split": "1/2"
+}

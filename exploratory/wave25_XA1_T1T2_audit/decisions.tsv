@@ -1,0 +1,7 @@
+id	decision	rationale
+A01	Freeze design_gate.json at 7df00ec9 before any probe	gate-first protocol; target 0a69325c pinned by file sha256
+A02	Read target constants via git show + sha check, zero target imports	cross-family independence; quarantine rule
+A03	Replace 40-digit mpmath P3 at large l with exact Fraction 2F1 coefficients	mpmath jacobi at l=1001 stalled >4 CPU-min; exact rationals are stronger than the gated 40 digits (deviation upward)
+A04	P6 re-derived by hand (self-adjoint Legendre operator, two IBPs, zero boundary) and checked exactly in sympy	gate rule AUDIT_CONFIRMED requires derivation reproduced
+A05	Scope extends to 3fcc1d44: T1/T2 code byte-unchanged except Bessel-reference comments	git diff 0a69325c..3fcc1d44 touches only DLMF docstrings outside certify_T1/T2
+A06	Verdict AUDIT_CONFIRMED_WITH_NOTES (0 CRITICAL, 0 MAJOR, 3 MINOR/INFO notes)	notes are citation/looseness only; none affects validity

@@ -1,0 +1,80 @@
+{
+  "lean_version": "4.36.0",
+  "imports": [
+    "Init"
+  ],
+  "file": "AuditRtail.lean",
+  "returncode": 0,
+  "warnings": 0,
+  "sorry_count": 0,
+  "native_decide_count": 0,
+  "theorem_count": 19,
+  "theorems": [
+    "phi_triple_zero_at_one",
+    "g0a_int_phi_eq_one_universal",
+    "g0b_int_phi_p2_eq_zero_universal",
+    "mu4_exact_formula_universal",
+    "mu4_strictly_negative_below_126",
+    "mu4_exact_at_hmrv_28p0033",
+    "cinf_leading_oscillatory_cancel_universal",
+    "cinf_mellin_and_osc_universal",
+    "cinf_osc_matches_hmrv_endpoint_universal",
+    "ig1_pochhammer_sum_identity",
+    "ig2_pochhammer_sum_identity",
+    "large_b_positivity_of_dominant_lead",
+    "tail_dominance_c1_28p0034_b_ge_1200",
+    "tail_dominance_c1_28p01_b_ge_600",
+    "hmrv_28p0033_strictly_below_c1_crit_below_28p0034",
+    "rtail_verdict_all_four_reachable",
+    "rtail_verdict_critical_always_refutes",
+    "rtail_verdict_r1_refuted_always_refutes",
+    "rtail_verdict_major_never_clean_pass"
+  ],
+  "axioms_checked_count": 18,
+  "used_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms_subset_allowed": true,
+  "mutations_total": 6,
+  "mutations_rejected": 6,
+  "mutations": [
+    {
+      "id": "M1_wrong_g0a_norm",
+      "rejected": true,
+      "returncode": 1,
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp1w6bvdhg/M1_wrong_g0a_norm.lean:46:2: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M2_wrong_mu4_sign_threshold",
+      "rejected": true,
+      "returncode": 1,
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp1w6bvdhg/M2_wrong_mu4_sign_threshold.lean:60:2: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M3_wrong_mellin_b3_threshold",
+      "rejected": true,
+      "returncode": 1,
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp1w6bvdhg/M3_wrong_mellin_b3_threshold.lean:113:2: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M4_wrong_ig2_pochhammer_sum",
+      "rejected": true,
+      "returncode": 1,
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp1w6bvdhg/M4_wrong_ig2_pochhammer_sum.lean:151:4: error: `grind` failed"
+    },
+    {
+      "id": "M5_break_tail_dominance_bound",
+      "rejected": true,
+      "returncode": 1,
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp1w6bvdhg/M5_break_tail_dominance_bound.lean:181:56: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M6_wrong_hmrv_threshold_ordering",
+      "rejected": true,
+      "returncode": 1,
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp1w6bvdhg/M6_wrong_hmrv_threshold_ordering.lean:191:84: error: Tactic `decide` proved that the proposition"
+    }
+  ]
+}

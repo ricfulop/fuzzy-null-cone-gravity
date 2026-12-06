@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "track": "wave25_A2_ir_nonlinear_sign",
+  "lane": "A2",
+  "core_link": "Core Link 1 (unitary 4D quantum gravity EFT positivity island & C5 validation)",
+  "goal_alignment": {
+    "core_link_moved": "Link 1 (and C5 sign-discrimination interface)",
+    "mechanism": "Test the two non-zero-transfer method classes left open by Erratum 41 (X21G): (I-A) IR-finite stripped amplitudes M_E (arXiv:2512.13780v2) with optimized smearing psi(q) on both scalar+GR and 4-graviton MHV kernels; (I-B) AdS-glued Dirichlet-strip boundary-reflection positivity (arXiv:2610.19149v2); and (II) nonlinear elastic partial-wave unitarity (2 Im f_J >= |f_J|^2) SDP/SOCP breaking the linear capped-box reflection symmetry."
+  },
+  "git_base": {
+    "origin_main_sha": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "quarantined_commit": "c3c4dca",
+    "quarantined_must_not_be_ancestor": true
+  },
+  "errata_compliance": {
+    "binding_errata_range": "1-67",
+    "non_duplication_list": [
+      "24I/X24I",
+      "24K/X24K",
+      "24M/X24M",
+      "24N",
+      "wave25_A_hgamma (cipher)",
+      "wave25_A_hgamma_dispersive (photon)"
+    ],
+    "excluded_dead_ends": [
+      "linear BKZ k>=2 a3 bounds (H09, Erratum 63)",
+      "4-row MHV a3 bounds (null ray, Erratum 65)",
+      "zero-transfer-vanishing linear capped-box sign islands (Erratum 41)",
+      "paper1-paper4 edits"
+    ],
+    "remote_usd_cap": 0.0,
+    "push_or_pr_allowed": false
+  },
+  "budget": {
+    "local_cpu_core_hours_cap": 4.0,
+    "max_threads_per_job": 2,
+    "mac_load_guard_1m_max": 24.0,
+    "remote_usd": 0.0
+  },
+  "erratum_41_baseline": {
+    "source_commit": "fe79380",
+    "source_artifact": "wave22-audit-x21g-discriminating-island-observable-map-2026-12-03/report.md",
+    "single_row_parseval_floor_g0_lambda": 0.3129,
+    "s3_beta22_cf3_floor_g0_lambda": 0.4477,
+    "joint_numerical_floor_g0_lambda": 1.094,
+    "reference_lambda": 0.00125,
+    "reference_single_row_g0_floor": 250.32,
+    "reference_joint_g0_floor": 875.2
+  },
+  "normalization_bridge": {
+    "mhv_21g_24e": {
+      "formula": "M_MHV = 8*pi*G * <12>^4 [34]^4 * (1/(s*t*u) + g0 + g2*(s^2+t^2+u^2) + ...)",
+      "lambda_definition": "lambda = G * M_gap^2 (unreduced Planck units M_gap = M_Pl * sqrt(lambda))",
+      "units": "M_gap = 1"
+    },
+    "bellazzini_2512_13780": {
+      "formula": "M_tree_GR = 8*pi*G * (t*u/s + u*s/t + s*t/u) + c_hat_20 * (s^2+t^2+u^2)/2 + c_hat_31 * s*t*u + ...",
+      "g_tree_ratio_definition": "g0_tree_equiv = c_hat_20 * M^4 / (8*pi*G*M^2)",
+      "G_E_definition": "G_E = G * M^2 * ln(M / E)",
+      "published_unoptimized_eq_7_5_coeff": 65.7,
+      "published_eq_7_5_formula": "c_hat_20 * M^4 > -a0 * (8*pi*G_E - (8*pi*G_E)^2 / (2*pi^2)) + O(G)",
+      "published_q_max_over_M": 0.5773502691896257,
+      "scaling_validity_window": "G*M^2 << G_E << 1/(8*pi), enforced quantitatively as ln(M/E) >= 5 and 8*pi*G_E <= 0.5"
+    },
+    "dong_2610_19149": {
+      "formula": "M_loc = (g2 / Lambda^4) * (s^2+t^2+u^2) + (g3 / Lambda^6) * s*t*u + ...",
+      "conversion_to_c_hat_20": "c_hat_20 * Lambda^4 = 2 * g2",
+      "conversion_to_g0_tree_equiv_scalar": "g2 / (8*pi*G_N*Lambda^2) = c_hat_20 * Lambda^4 / (16*pi*G_N*Lambda^2)",
+      "published_eq_5_41_g2_moment": 0.0311,
+      "published_eq_5_41_g3_moment": 0.000715,
+      "published_eq_5_43_grav_moment": 35.4,
+      "published_eq_5_44_bound_coeff_GN": 1140.0,
+      "published_effective_log_replacement": 4.53,
+      "published_flat_prefactor": "80*pi",
+      "published_strip_params": {
+        "Y0_Lambda": 65.0,
+        "k_max_over_Lambda": 0.2405,
+        "q_max_over_Lambda": 0.7071067811865475,
+        "a_shape": 0.5,
+        "modes": [1, 3]
+      }
+    }
+  },
+  "controls": {
+    "T6_positive": {
+      "g0_tree": 2.4041138063191885,
+      "label": "Type II Virasoro-Shapiro tree positive control (2*zeta(3))",
+      "expected_admissible": true
+    },
+    "bosonic_positive": {
+      "g0_tree": 5.4041138063191885,
+      "label": "Tachyon-subtracted bosonic string tree control (3 + 2*zeta(3))",
+      "expected_admissible": true
+    },
+    "reverse_T6": {
+      "g0_tree": -2.4041138063191885,
+      "label": "Sign-flipped Type II control (-2*zeta(3))",
+      "target_exclusion": true
+    },
+    "negative_g0_eighth": {
+      "g0_tree": -0.125,
+      "label": "Small negative control (-1/8, X21G benchmark)",
+      "target_exclusion": true
+    },
+    "negative_g0_ten": {
+      "g0_tree": -10.0,
+      "label": "Moderate negative control (-10, X17C benchmark)",
+      "target_exclusion": true
+    },
+    "negative_g0_hundred": {
+      "g0_tree": -100.0,
+      "label": "Strong negative control (-100, below X21G lambda=1/800 floor 250.3)",
+      "target_exclusion": true
+    }
+  },
+  "tasks": {
+    "M1_BRIDGE_LEAN": {
+      "description": "Exact normalization bridge and pure-Init Lean 4.36.0 formalization of linear reflection symmetry, nonlinear unitarity symmetry breaking, and Parseval-floor dominance.",
+      "pass_criteria": {
+        "lean_theorems_min": 8,
+        "lean_warnings_max": 0,
+        "lean_sorry_max": 0,
+        "lean_mutations_killed_min": 4,
+        "axioms_subset": ["propext", "Classical.choice", "Quot.sound"]
+      }
+    },
+    "M2_STRIPPED_IR": {
+      "description": "Bellazzini et al. (2512.13780v2) IR-finite stripped amplitude M_E functional optimization on stu-symmetric scalar+GR kernel AND 4-graviton MHV spin-4 Wigner kernel, with rigorous large-b Hankel-tail verification.",
+      "pass_criteria": {
+        "reproduce_scalar_published_tolerance_rel": 0.15,
+        "improve_over_unoptimized_65_7": true,
+        "certified_large_b_tail_nonnegative": true,
+        "mhv_graviton_extension_converged_rel": 0.05
+      },
+      "basis_degrees": [4, 6, 8, 10, 12],
+      "lambda_grid": [1e-6, 1e-4, 0.000625, 0.00125, 0.0025, 0.005, 0.01],
+      "log_M_over_E_grid": [5.0, 10.0, 20.0, 50.0]
+    },
+    "M3_DD_STRIP": {
+      "description": "Dong (2610.19149v2) AdS-glued Dirichlet-strip boundary-reflection functional independent reproduction (Eqs. 5.41-5.45) and parameter optimization within Eq. (5.37) analyticity window.",
+      "pass_criteria": {
+        "reproduce_eq_5_41_rel_tol": 0.05,
+        "reproduce_eq_5_43_rel_tol": 0.05,
+        "reproduce_eq_5_44_4_53_rel_tol": 0.05,
+        "wall_layer_leakage_max": 1e-5
+      },
+      "Y0_Lambda_scan": [40.0, 45.0, 50.0, 55.0, 60.0, 65.0],
+      "a_shape_scan": [0.35, 0.5, 0.65, 0.8]
+    },
+    "M4_NONLINEAR_SDP": {
+      "description": "Nonlinear elastic partial-wave unitarity (2 Im f_J >= |f_J|^2 LMI) coupled to fixed-t Cauchy-principal-value dispersion with zero-transfer-vanishing IR-safe rows vs linear capped-box baseline.",
+      "pass_criteria": {
+        "linear_box_symmetry_error_max": 1e-6,
+        "nonlinear_asymmetry_detected_min": 1e-3,
+        "convergence_checked_across_Jmax_and_Nx": true,
+        "dual_certificate_residual_max": 1e-5
+      },
+      "J_max_grid": [4, 8, 12, 16],
+      "N_x_grid": [20, 40, 60],
+      "lambda_scan": [0.00125, 0.01, 0.05, 0.1, 0.25]
+    }
+  },
+  "verdict_thresholds": {
+    "strong_improvement_factor_over_x21g_at_1_800": 5.0,
+    "t6_exclusion_threshold": 2.4041138063191885,
+    "strong_neg_exclusion_threshold": 100.0
+  },
+  "verdict_classes": [
+    "SIGN_ESCAPE_T6",
+    "SIGN_ESCAPE_STRONG",
+    "SIGN_ESCAPE_PARTIAL",
+    "SIGN_ESCAPE_FAIL",
+    "INCOMPLETE"
+  ]
+}

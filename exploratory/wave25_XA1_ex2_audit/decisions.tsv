@@ -1,0 +1,17 @@
+id	date	decision	rationale	refs
+D01	2026-12-05	Freeze design_gate.json before reading target code; P1-P4 scope d8fe83d7	Audit hygiene; gate verdict_rules and severity definitions fixed in advance	design_gate.json
+D02	2026-12-05	Amendment 01: P5 binding checks run at 6503cf13 with its own pin set	Target fixes landed after the gate; P1-P4 evidence stays at d8fe83d7	design_gate_amendment_01.json
+D03	2026-12-05	P2c spread gate amended and graded NUMERICAL, not exact	Two-route witnesses; disclosed rather than promoted	p2c_results.json
+D04	2026-12-05	Grade the Liouville-Green series defect MAJOR (F01), repaired by audit	Step unproven as written; clean-room K_tot < 102.5 against the 185 margin restores the claim	p3e2c_results.json; p3e2e_results.json
+D05	2026-12-05	Grade the line-1176 residual sign MAJOR (F02), repaired by audit	Wrong residual bound; arb sup|r/u| enclosure replaces it	p3e2e_results.json; #5168 #5184
+D06	2026-12-05	Grade handoff T3 and coverage binding MAJOR (F03), open	Gate MAJOR definition: the grade can falsely pass; 3 audit plus 6 peer tampers rebuild to PASS	p5b_results.json; #5426 #5440 #5447 #5456 #5462 #5488
+D07	2026-12-05	Grade report.md:74 rounding up of lower bounds MINOR (F04)	Wording; the true bound 3.648739e25 still supports the claim within rounding	p4_results.json
+D08	2026-12-05	Correct own tail bound to a_k < 4/pi^(2k)	Peers showed 2/pi^(2k) false; recorded as INFO I05	#5090 #5311
+D09	2026-12-05	Verdict AUDIT_FINDINGS_MAJOR from the frozen rule, not CONFIRMED_WITH_CORRECTIONS wording	Gate verdict_rules are closed; any MAJOR selects FINDINGS_MAJOR even when claims hold after repair	audit_verdict.json
+D10	2026-12-05	Harden the reducer: exact key sets, raw rc/verdict re-derivation, overflow and underflow tokens rejected	Peer reducer controls showed vacuous all(), summary/raw mismatch and parser edges	#5476 #5497 #5506 #5522
+D11	2026-12-05	Ex2 not promoted into A1-loop or A5 until a D07 closes F03; L1-OPEN-04 stays open	Second Lane A gate key on A5 Amendment 06	#5546
+D12	2026-12-05	D07 re-audit at 8d28dc9d: AUDIT_CONFIRMED_WITH_NOTES (F01-F07, I01 closed); b41d2f50 verdict file unchanged	Derived by d07_reaudit_ledger.py from P5c v3, P5d and P5b on D07 plus static blob checks; frozen classes and severity rule	#9203 #9259 #9284 #9316
+D13	2026-12-05	D11 block lifted: Ex2 promotable at 8d28dc9d (handoff 907d22a5) into A1-loop/A5; L1-OPEN-04 may close; key covers Ex2 only, not A3b h-gamma	F03 closed by the D11 condition; open scope notes S1/S2 are not blockers	#5546 #9291
+D14	2026-12-05	D07 ledger v2: handoff sha256 hashed from the 8d28dc9d blob and cross-checked against P5d; add test_d07_ledger.py	The v1 generator copied P5d's digest, so a substituted hash still passed (#9396); the verdict is unchanged	#9384 #9391 #9396
+D15	2026-12-05	Vendor the five 8d28dc9d producer files in d07_inputs/ with sha256 pins; ledger falls back to them without git	The ledger called git at import, so a .git-less mirror failed 8 tests (#9465); ledger bytes unchanged (33807fbc)	#9465 #9472
+D16	2026-12-05	Pin the three P5 records (#9466 shas) in test_d07_ledger.py and re-derive P5d_pass from its own fields with the producer rule; 10 contradictory P5d records (P5d_pass held true) are detected and change the pinned bytes	The ledger reads P5d_pass as recorded, so a self-inconsistent P5d would pass it (swift-boron #9556, MINOR); ledger bytes unchanged (33807fbc) so the A5 pin stands	#9526 #9556 #9625

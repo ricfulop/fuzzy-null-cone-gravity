@@ -1,0 +1,156 @@
+{
+  "gate_id": "WAVE25-A2D-HH-FLATSPACE-B4-CORRIDOR-V1",
+  "lane": "exploratory/wave25_A2d_hh_flatspace_b4_corridor",
+  "branch": "research/wave25-A2d-hh-flatspace-b4-corridor",
+  "owner": "quartz",
+  "frozen_date": "2026-12-05",
+  "parent_origin_main": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantined_commits_must_exit_1": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "compute_policy": {
+    "tracked_launches_allowed": false,
+    "remote_budget_usd": 0,
+    "execution_mode": "local_single_thread_arb_and_lean4"
+  },
+  "primary_literature_source": {
+    "arxiv_id": "2201.06602v1",
+    "authors": "S. Caron-Huot, Y.-Z. Li, J. Parra-Martinez, D. Simmons-Duffin",
+    "title": "Causality constraints on corrections to Einstein gravity",
+    "equations_audited": [
+      "Eq. (2.7a)",
+      "Eq. (2.26a)-(2.26b)",
+      "Eq. (2.31a)-(2.31b)",
+      "Eq. (2.32a)-(2.32b)",
+      "Eq. (2.33)",
+      "Eq. (2.35a)",
+      "Eq. (3.3a)-(3.3b)",
+      "Eq. (3.4a)-(3.4b)",
+      "Eq. (3.6)",
+      "Eq. (3.8)-(3.9)",
+      "Eq. (3.11)",
+      "Eq. (A.3)"
+    ]
+  },
+  "upstream_pins": {
+    "quartz_a2b_handoff": {
+      "commit_or_ref": "004b29de:exploratory/wave25_A5_common_cross_channel_cert/provenance/quartz_a2b_dd.json",
+      "sha256": "fd63f2c0556fe0b58ca292a4646e17d546139c4b23461ea659ebace65102fa72"
+    },
+    "quartz_a2c_handoff": {
+      "commit_or_ref": "c930b379721c94a09fcb60ad646f2d9ee203f8fb:exploratory/wave25_A2c_spinning_dd_continuum/handoff.json",
+      "sha256": "4e7404279058d1c3a52a68df2e1052f14d535445ba625fbb663036873f31f309"
+    },
+    "pumice_g1c_exact_ceiling": {
+      "commit_or_ref": "004b29de:exploratory/wave25_A5_common_cross_channel_cert/provenance/pumice_g1c_exact_ceiling.json",
+      "sha256": "6eacaef9ed0992d3246e4f80cc004f3166564fbfeae9b778e36db8062ff7d72e"
+    },
+    "a5_amend03_handoff": {
+      "commit_or_ref": "004b29de:exploratory/wave25_A5_common_cross_channel_cert/wave25_handoff.json",
+      "sha256": "c3a1dd1d4548acee405b2c4c0ebd1e8f9c6b17e51fc13e0293a1657de1db0496"
+    },
+    "a5_amend03_c3": {
+      "commit_or_ref": "004b29de:exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json",
+      "sha256": "43f922548012cfa90706ea2769eaa85695413a4e65dc1c1661fa22d566c94ca9"
+    }
+  },
+  "functionals_pinned": {
+    "F_g3_imp": {
+      "target_coupling": "abs(g3_hat)^2 * M^8",
+      "psi2_factor_poly": [0, 65, 155, 47],
+      "psi3_factor_poly": [162, -3854, 9202],
+      "window_power_one_minus_p": 3,
+      "c_B4_0": 0,
+      "c_dB4_imp_0": 5,
+      "expected_asymptotic_A2": 80,
+      "expected_psi2_prime_0": 65,
+      "expected_psi3_0": 162
+    },
+    "F_g4_imp": {
+      "target_coupling": "g4 * M^6 / (8 * pi * G)",
+      "psi2_factor_poly": [0, 99, 282, 49],
+      "psi3_factor_poly": [21, -474, 1216],
+      "window_power_one_minus_p": 3,
+      "c_B4_0": 7,
+      "c_dB4_imp_0": 1,
+      "expected_asymptotic_A2": 30,
+      "expected_psi2_prime_0": 99,
+      "expected_psi3_0": 21
+    }
+  },
+  "shared_a5_c3_scales": {
+    "common_c1": "2801/100",
+    "common_M_primary_GeV": "51099895/100000000000",
+    "common_M_secondary_GeV": "10219979/10000000000",
+    "common_H0_GeV": "143692352/100000000000000000000000000000000000000000000000000",
+    "schemes": {
+      "H0_over_me": {
+        "m_IR_over_M": "2245193/798435859375000000000000000000000000000000000",
+        "a5_c3_binding_lumen_b_tilde": "2539355299168082207482407/1",
+        "a5_c3_vertex_b_tilde": "8479900000000000000000000/1",
+        "a5_c3_a4b_b_tilde": "9458627357676100000000000/1"
+      },
+      "1e-10": {
+        "m_IR_over_M": "1/10000000000",
+        "a5_c3_binding_lumen_b_tilde": "234817/1",
+        "a5_c3_vertex_b_tilde": "784160/1",
+        "a5_c3_a4b_b_tilde": "874773/1"
+      },
+      "1e-6": {
+        "m_IR_over_M": "1/1000000",
+        "a5_c3_binding_lumen_b_tilde": "504/1",
+        "a5_c3_vertex_b_tilde": "8447/5",
+        "a5_c3_a4b_b_tilde": "1883/1"
+      }
+    }
+  },
+  "stage_requirements": {
+    "S1_lean_formal_kernel": {
+      "min_theorems": 18,
+      "exact_imports": ["Init"],
+      "allowed_axioms": ["propext", "Quot.sound"],
+      "forbid_classical_choice": true,
+      "min_live_mutations_killed": 6,
+      "max_warnings": 0
+    },
+    "S2_exact_erratum_and_matter": {
+      "literal_F_g4_J2_m1_pp_exact": "-87757/360360",
+      "improved_F_g4_J2_m1_pp_exact": "272603/360360",
+      "require_g5_cancellation_exact": true,
+      "require_eq39_6of6_exact": true,
+      "require_F_g3_matter_positive_on_unit_interval": true,
+      "require_F_g4_matter_positive_on_unit_interval": true,
+      "require_9term_jacobi_convex_verified": true
+    },
+    "S3_allspin_continuum_arb": {
+      "min_arb_prec_bits": 80,
+      "required_functionals": ["F_g3_imp", "F_g4_imp"],
+      "required_sectors": ["++", "+-"],
+      "require_zero_gap_3zone_partition": true,
+      "require_lossless_dyadic_outward_floats": true,
+      "min_overthreshold_negative_witnesses": 2
+    },
+    "S4_ir_corridor_a5_handoff": {
+      "required_schemes": ["H0_over_me", "1e-10", "1e-6"],
+      "require_continuous_all_m_amgm_ir_cert": true,
+      "require_exact_integer_cube_ceiling_proof": true,
+      "require_display_floor_lte_exact": true,
+      "require_exceeds_a5_binding_cap_all_3_schemes": true
+    }
+  },
+  "verdict_classes": [
+    "A2D_HH_FLATSPACE_R3_B4_CORRIDOR_CERTIFIED",
+    "A2D_PARTIAL_FUNCTIONAL_CERTIFIED",
+    "A2D_OBSTRUCTED",
+    "A2D_INCOMPLETE"
+  ],
+  "scope_guardrails": {
+    "link1_full_pass_granted_must_be_false": true,
+    "closes_hh_half_of_L1_OPEN_07_only": true,
+    "hpsi_half_of_L1_OPEN_07_remains_open": true,
+    "tree_level_weak_coupling_M_ll_Mpl_scope": true,
+    "a2c_frozen_commit_untouched": "c930b379721c94a09fcb60ad646f2d9ee203f8fb"
+  }
+}

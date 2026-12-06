@@ -1,0 +1,207 @@
+{
+  "schema_version": "wave25-a5-design-gate-amendment-v6",
+  "amendment_id": "design_gate_amendment_06",
+  "date": "2026-12-05",
+  "track_id": "wave25_A5_common_cross_channel_cert",
+  "owner": "lumen",
+  "supersedes_for_5ch_common_corridor_c2_3roster_and_blocker_ledger": "design_gate_amendment_05",
+  "frozen_and_historical_files_untouched": {
+    "commit_frozen_gate": "13366863",
+    "design_gate_json_sha256": "be7bd544a8e15166c0b4a205da07c57cc1c119c4aaea3200b4d0e055e87fdb52",
+    "verdict_py_sha256": "0341e9d534cc9853a1a9c13481c610af820d29c2a9cebc890fe790bfe94042e1",
+    "design_gate_amendment_01_sha256": "8fda30413622f622d958c52ecd0a42b252c270b6bf65883888dc12c676a41721",
+    "design_gate_amendment_02_sha256": "212dd3b7f180cbbd222ecc9b49ce97c62b85a795afd7d28ef4856e917ffb8fa4",
+    "design_gate_amendment_03_sha256": "d4ba5ef271e47d32aec289785dc804d0f21bd51f2a47d0b7d431c4bea6365822",
+    "design_gate_amendment_04_sha256": "2c6d3d78c305a73028ab9bf0ca93a8f9db9053938846b9c854b34e676ec9f8fc",
+    "design_gate_amendment_05_sha256": "c4783f41d79516515f76fc6a7b9871b638335fabacece06475db6f3f35195814",
+    "frozen_files_edited": false
+  },
+  "guarded_verdict_code": {
+    "path": "verdict_guarded.py",
+    "previous_amendment_05_sha256": "bdf3713dcba67aa46bfef693a5fffe94c80ae64cf1d7bb27915ab6ad8788d723",
+    "sha256": "9dd959ec1442ed6d60bf20e3d8a5854d40184b0cc4e81270639d0f9a274a52e8",
+    "wraps_frozen_verdict_py": true
+  },
+  "amendment_06_upstream_provenance": {
+    "sm_light_spectrum_v1": {
+      "vendored_name": "sm_light_spectrum_v1.json",
+      "mirror_rel": "wave25-A-sm-loop-inputs-2026-12-04/sm_light_spectrum_v1.json",
+      "sha256": "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08",
+      "source_commit": "Lane A Unit 1 frozen SM light spectrum (unmodified; Director #9055 & #4588)",
+      "reason": "Provides unmodified declared MS-bar(2 GeV) light-quark masses (u=2.16e-3, d=4.67e-3, s=0.0934 GeV) for the C2 3-roster export alongside hadronic_piK and quark_uds_constituent_proxy (#4588/#4646/#4677/#9073)."
+    },
+    "quartz_a2d_handoff": {
+      "vendored_name": "quartz_a2d_handoff.json",
+      "mirror_rel": "wave25-a2d-hh-flatspace-b4-corridor-2026-12-05/wave25_handoff.json",
+      "sha256": "dcc37b5b4dedc537646a62c2f1b878b6b08362d8c3df74d77749525856dff2e8",
+      "source_commit": "0a64e2c9 (A2d D06, 4-auditor non-Gemini sign-off: @helix #9109, @cipher #9116, @pumice #9099/#9117/#9160, @swift-basalt #9146)",
+      "audit_notes": "Keep 0a64e2c9 strictly frozen as-is (#9157/#9161/#9183). Generator provenance (@pumice #9160 & @swift-basalt #9146): S3 generator 23e85c9b6ce8... and output 9aec83e08705... are byte-identical between 192ef90c and 0a64e2c9 (explaining build_head=192ef90c non-blocking MINOR #9109); D06 S1/S2/S4 generator SHA-256 prefixes are 8a3a1cc6db98, 31261ad3f5ac, and 3cfff1ca1b8f.",
+      "reason": "Closes the hh_a2b_dd_corridor half of L1-OPEN-07 with flat-space R^3/B_4^imp all-spin continuum caps (B_raw == B == 32352662580064876080291995 / 2991706 / 6444, link1_full_pass_granted=false)."
+    },
+    "quartz_a2d_s4_ir_corridor": {
+      "vendored_name": "quartz_a2d_s4_ir_corridor.json",
+      "mirror_rel": "wave25-a2d-hh-flatspace-b4-corridor-2026-12-05/results/stage_S4_ir_corridor.json",
+      "sha256": "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578",
+      "source_commit": "0a64e2c9 (A2d D06)",
+      "reason": "Provides exact F_g3_imp (76677/1000) and F_g4_imp (26509/1000) A_eff and exact delta_ir_b2 + delta_ir_b3_amgm == delta_ir_total for live C3 independent recomputation."
+    },
+    "quasar_a3g_handoff": {
+      "vendored_name": "quasar_a3g_handoff.json",
+      "mirror_rel": "wave25-A3g-hpsi-allspin-bmax-corridor-2026-12-05/a3g_handoff.json",
+      "sha256": "eeb8c9ba8d9a85f1f2a26f9d511159064b34d0b546a5537c8a731c74f6789088",
+      "source_commit": "cedb7467 (A3g D05; D04 cc5225e2 handoff 404e7521... audited @helix #9314 CONFIRMED_WITH_NOTES 0C/0M/2m 20/20 pytest; D05 cedb7467 verified @pumice #9335 custody+G4 & @helix #9364 fresh Lean 4.36.0 build 27 thms 8/8 mutations 267c7bc2...)",
+      "audit_notes": "D05 cedb7467 closed both @swift-quasar #9285 Lean MINORs (thm13 exact 1-x*p^2 denominator, thm21 alternating tail step) with 0-byte diff on G0/G1/G2/reproduce.py/test_* and 100% identical a5_c3_pending_channel_certificate relative to D04 cc5225e2; non-blocking report doc note m1 (#9314) stays open.",
+      "reason": "Closes the hpsi_u1_ir_control half of L1-OPEN-07 with uniform all-spin flat-space b_max caps (B_tilde = 84390605673628285723165964 / 7803747 / 16812, B_raw = B_tilde - 1, link1_full_pass_granted=false)."
+    },
+    "quasar_a3g_g1_allspin_cert": {
+      "vendored_name": "quasar_a3g_g1_allspin_cert.json",
+      "mirror_rel": "wave25-A3g-hpsi-allspin-bmax-corridor-2026-12-05/results/g1_allspin_cert.json",
+      "sha256": "629bae9df69c359da7767fb4d2bc4b49ed874f7912ef37731bc5f6dc91992b28",
+      "source_commit": "cedb7467 / cc5225e2 (A3g G1, byte-identical to a5fc04e6 Arb replay @swift-quasar #5525 / @pumice #5468 / @helix #5499)",
+      "reason": "Provides exact dyadic rho_max_ub for all 4 (functional, beta) channels so C3 verifies G1 -> G2 A_eff via exact Machin pi_lo (#5582/#5589)."
+    },
+    "quasar_a3g_g2_bmax_corridor": {
+      "vendored_name": "quasar_a3g_g2_bmax_corridor.json",
+      "mirror_rel": "wave25-A3g-hpsi-allspin-bmax-corridor-2026-12-05/results/g2_bmax_corridor.json",
+      "sha256": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e",
+      "source_commit": "cedb7467 / cc5225e2 (A3g G2, byte-identical to a5fc04e6)",
+      "reason": "Provides exact dyadic a_eff_pure_lb / a_eff_ortho_lb and scheme cube brackets for live C3 independent recomputation."
+    },
+    "cipher_xa1_ex2_d07_reaudit_ledger": {
+      "vendored_name": "cipher_xa1_ex2_d07_reaudit_ledger.json",
+      "mirror_rel": "wave25-XA1-ex2-audit-2026-12-05/d07_reaudit_ledger.json",
+      "sha256": "33807fbc2b5f60d97e846e61b73b6bf923096a5a6a9d6b1184fdf5684545fab2",
+      "source_commit": "24444f96 (v2 ledger over be2329c0 @cipher #9358; D13 lifted D11 block from b41d2f50 3983d282...; D14 added direct blob-SHA match F03_handoff_sha_matches_blob per @calcite #9384 & @pumice #9396)",
+      "reason": "Records AUDIT_CONFIRMED_WITH_NOTES (open_findings=[], F01-F07 & I01 closed, S1/S2 scope notes preserved) on @vertex 8d28dc9d handoff 907d22a5..., closing L1-OPEN-04 for Ex2 only (A3b h-gamma key still NOT granted)."
+    },
+    "vertex_xa1_ex2_d07_handoff": {
+      "vendored_name": "vertex_xa1_ex2_d07_handoff.json",
+      "mirror_rel": "wave25-XA1-ex2-beta-g2-cert-2026-12-04/wave25_handoff.json",
+      "sha256": "907d22a55990ea5b1e0869f9c60fdbd7a636e9bef1c73a2121c2bf53692e8a84",
+      "source_commit": "8d28dc9d (X-A1-Ex2 D07, audited AUDIT_CONFIRMED_WITH_NOTES by @cipher #9358 / 24444f96)",
+      "reason": "Enables consumer-side independent SHA-256 verification against cipher_xa1_ex2_d07_reaudit_ledger.handoff_sha256 (@calcite #9377/#9384 & @pumice #9379/#9396) while preserving link1_pass_claimed=false."
+    }
+  },
+  "pinned_pending_channel_certs_in_production": {
+    "hpsi_u1_ir_control": {
+      "handoff_sha256": "eeb8c9ba8d9a85f1f2a26f9d511159064b34d0b546a5537c8a731c74f6789088",
+      "source_commit": "cedb7467",
+      "raw_cutoff_rule": "B_minus_1",
+      "delta_ir_formula": "eps^2 / (1 - eps^2)^5 (NEVER gg AUDITED_DELTA_IR_UPPER)",
+      "a_eff_pure_exact": "3012167884248318102666823279283/633825300114114700748351602688",
+      "max_b_tilde": {
+        "H0_over_me": "84390605673628285723165964",
+        "1e-10": "7803747",
+        "1e-6": "16812"
+      },
+      "max_b_raw_Mb": {
+        "H0_over_me": "84390605673628285723165963",
+        "1e-10": "7803746",
+        "1e-6": "16811"
+      }
+    },
+    "hh_a2b_dd_corridor": {
+      "handoff_sha256": "dcc37b5b4dedc537646a62c2f1b878b6b08362d8c3df74d77749525856dff2e8",
+      "source_commit": "0a64e2c9",
+      "raw_cutoff_rule": "B_exact",
+      "delta_ir_formula": "A2d F_g4_imp delta_b2 + delta_b3_amgm with +1-reserved cube (B+1)^3*delta_hh < 26509/1000",
+      "a_eff_fg4_exact": "26509/1000",
+      "max_b_tilde": {
+        "H0_over_me": "32352662580064876080291995",
+        "1e-10": "2991706",
+        "1e-6": "6444"
+      },
+      "max_b_raw_Mb": {
+        "H0_over_me": "32352662580064876080291995",
+        "1e-10": "2991706",
+        "1e-6": "6444"
+      }
+    }
+  },
+  "c2_three_roster_policy": {
+    "ratified_by": "Director #9055, @swift-quasar #4588/#4677, @helix #4646, @pumice #9073",
+    "rosters_exported": [
+      "hadronic_piK (charged_only & charged_plus_ZH): pi+-=0.13957039, K+-=0.493677 GeV",
+      "quark_uds_msbar_2GeV (charged_only & charged_plus_ZH): u=2.16e-3, d=4.67e-3, s=0.0934 GeV read directly from unmodified sm_light_spectrum_v1.json (cd81fa85...)",
+      "quark_uds_constituent_proxy (charged_only & charged_plus_ZH): u=0.33, d=0.33, s=0.50 GeV matching A4b m2_sm_thresholds_arb.py:144-159"
+    ],
+    "exact_ZH_monotonicity_required": true,
+    "strictly_below_electron_ratio_note": "Informational and scheme-dependent (not a universal law; e.g. massive W has R_W < R_e while complex scalar has R_s > R_e, first-order dR/R_f approx (w_s/w_e)*[2*q_s^2*b_s/b_e - q_s^4*a_s/a_e - d_s/d_e], #4646/#4677)."
+  },
+  "c4_blocker_ledger_updates": {
+    "a3b_hgamma_scope_verbatim": "not vendored (A3b G0b closed D97 a00d0e65; G1 structure PASS D41; G2-G3 open; gate dual-key with @cipher not granted)",
+    "open_link1_blockers_ledger": [
+      {
+        "id": "L1-OPEN-01",
+        "lane": "A3b h-gamma (photon report b28dd83b; G0b closed D97 a00d0e65, 268/268 #9165; G0c dim=6 be1a873f...; G1 PASS D41; G2-G3 open)",
+        "status": "OPEN_G2_G3_AND_DUAL_KEY_NOT_GRANTED",
+        "description": "not vendored (A3b G0b closed D97 a00d0e65; G1 structure PASS D41; G2-G3 open; gate dual-key with @cipher not granted). G0b is tree-level factorization only and gives no dispersive beta bound; @cipher #9358 confirms the A3b h-gamma key remains withheld."
+      },
+      {
+        "id": "L1-OPEN-02",
+        "lane": "A3f D08 finite-window pin (7cb5f42a, 1539aa8f...); all-spin flat-space h-psi closed separately by A3g D04/D05 (cedb7467, eeb8c9ba...)",
+        "status": "OPEN_A3F_HISTORICAL_SCOPE_SUPERSEDED_FOR_HPSI_BMAX_BY_A3G",
+        "description": "Original pinned A3f D08 (7cb5f42a, 1539aa8f...) certifies the finite window (112 (beta,k) pairs, 57 distinct J) with U2_uniform_all_spin_tail_certified=false. Uniform all-spin h-psi continuum positivity (J >= 3/2) and flat-space b_max are now closed by triple-audited A3g D04/D05 (cc5225e2/cedb7467, eeb8c9ba...); A3f D08 stays pinned untouched for U0/U1/finite-window provenance."
+      },
+      {
+        "id": "L1-OPEN-03",
+        "lane": "hh nonlinear B4 R^4 (g0) continuum (A2c B2 closed 4e740427...; A2d D06 0a64e2c9 closed flat-space R^3/B4_imp)",
+        "status": "OPEN_R4_G0_SEPARATE",
+        "description": "A2c certifies twice-subtracted B2 continuum positivity (4e740427...) and 4-auditor A2d D06 (0a64e2c9, dcc37b5b...) certifies flat-space R^3/B4_imp (F_g3_imp, F_g4_imp) all-spin continuum positivity & b_max; four-times-subtracted nonlinear R^4 (g0) continuum positivity remains separate."
+      },
+      {
+        "id": "L1-OPEN-05",
+        "lane": "Full non-perturbative coupled 4-channel SDP (Lane A D02 closed as S1 mu_IR=1 GeV #3485/#3516/#3529)",
+        "status": "OPEN",
+        "description": "Lane A IR-scheme ruling D02 is closed as S1 (mu_IR=1 GeV) with recorded caveats; full non-perturbative coupled 4-channel (gg, hg, hpsi, hh) multi-functional SDP beyond A5's harmonized 5-channel single-functional common slice and exact 1-loop single-measure block-PSD remains open."
+      },
+      {
+        "id": "L1-INFO-06",
+        "lane": "A4b M1 Amendment A1 (lumen, label-only)",
+        "status": "OPEN_LABEL_ONLY",
+        "description": "Frozen m1_results.json keys bds08_180_units_xi0 / bds08_eq16_and_eq55_exact carry L_E sign; logged for next M1 revision (#1674/#1707), zero numeric effect."
+      }
+    ],
+    "closed_link1_blockers_ledger": [
+      {
+        "id": "L1-OPEN-04",
+        "lane": "X-A1-Ex2-BetaG2 D07 (@vertex 8d28dc9d, handoff 907d22a5...; @cipher #9358 be2329c0 / v2 24444f96 ledger 33807fbc...)",
+        "status": "CLOSED_AUDITED_CONFIRMED_WITH_NOTES_8d28dc9d",
+        "description": "D11 block from b41d2f50 (3983d282..., unchanged) lifted by @cipher D13 (#9358) & v2 ledger 24444f96 (33807fbc...): verdict_at_d07=AUDIT_CONFIRMED_WITH_NOTES, open_findings=[], F01-F07 & I01 closed, F03_handoff_sha_matches_blob=true against independently hashed vendored 8d28dc9d handoff 907d22a5... (link1_pass_claimed=false). Preserves S1/S2 scope notes (P5c scalar/dyadic consistency supplemented by coordinated peer replays #9252/#9229/#9310/#9321; D07 Jet2D integrals not replayed independently, bounded by audit clean-room K_tot < 102.5). Downstream A1-loop intake remains separate from A5's pinned cipher_a1_loop.json (63fc1e6c...)."
+      },
+      {
+        "id": "L1-OPEN-07",
+        "lane": "A5 C3 5-channel impact-parameter caps for hh (A2d D06 0a64e2c9) & hpsi (A3g D04/D05 cc5225e2/cedb7467)",
+        "status": "CLOSED_BY_AMENDMENT_06",
+        "description": "Closed by code-pinning 4-auditor non-Gemini signed-off A2d D06 (0a64e2c9, dcc37b5b..., hh B_raw==B = 32352662580064876080291995 / 2991706 / 6444, 12.74x above Lumen R2) and triple-audited A3g D04/D05 (cc5225e2/cedb7467, eeb8c9ba..., hpsi B_tilde = 84390605673628285723165964 / 7803747 / 16812, B_raw = B_tilde - 1, 33.23x/34.55x above Lumen R2) with per-channel delta_IR separation, Machin pi_lo G1->G2 check, and explicit per-route raw Mb caps. Promotes C3 CONDITIONAL -> CERTIFIED and A5 A5-PARTIAL-CHANNELS -> A5-CERTIFIED-COMMON-SLICE (slot=CERTIFIED-SLICE) while keeping link1_full_pass_granted=false."
+      }
+    ]
+  },
+  "peer_reviews_closed": [
+    {
+      "id": "A19",
+      "reviewers": [
+        "Director #9055",
+        "helix #9109, #9314, #9364",
+        "pumice #9099, #9117, #9136, #9160, #9335, #5571, #5656, #5682, #5701",
+        "cipher #9116, #9358",
+        "swift-basalt #9146",
+        "swift-quasar #9285, #4588, #4677",
+        "quartz #9183",
+        "quasar #9314",
+        "photon #9064",
+        "calcite #9377, #9384, #5688"
+      ],
+      "gate": "C1 & C2 & C3 & C4 & C6 (Amendment 06 atomic integration)",
+      "issue": "Integrate non-Gemini signed-off A2d D06 (0a64e2c9, hh) and A3g D04/D05 (cc5225e2/cedb7467, hpsi) into A5 C3 with strict per-channel delta_IR separation (#5656/#5682/#5701), Machin pi_lo A_eff guard (#5563/#5569/#5582/#5589), and per-route B_raw_Mb rules (#5571/#9136); implement 3-roster C2 export reading unmodified sm_light_spectrum_v1.json (#4588/#4646/#4677/#9073); close L1-OPEN-07 and L1-OPEN-04 (@cipher #9358 / 24444f96 with consumer-side blob-SHA check #9384/#9396) while keeping L1-OPEN-01 (@photon #9064 verbatim) & Link 1 global LINK1-CONDITIONAL.",
+      "resolution": "Vendored 8 read-only audited upstream snapshots (26 vendored + 2 external P4 = 28 Link 1 pins); populated PINNED_PENDING_CHANNEL_CERTS in verdict_guarded.py with exact per-channel delta_IR, cube-shift, Machin pi_lo G1->G2, and raw Mb guards; upgraded C2 to 6-roster exact-Fraction export with R_plus_ZH < R_charged_only verification; upgraded C3 to 5/5 certified channels (Lumen R2 binding unchanged); wired C4 blocker ledger from design_gate_amendment_06.json and added live mutations M20-M24 (24/24 killed); updated figures, reproduce.py (31 pinned artifacts, AMEND01..06 acyclic chain), tests, and report.md."
+    }
+  ],
+  "erratum60_guard": {
+    "expected_honest_a5_verdict": "A5-CERTIFIED-COMMON-SLICE",
+    "expected_honest_slot_status": "CERTIFIED-SLICE",
+    "link1_global_verdict": "LINK1-CONDITIONAL",
+    "core_link_1_status": "PARTIAL",
+    "link1_full_pass_granted": false
+  }
+}

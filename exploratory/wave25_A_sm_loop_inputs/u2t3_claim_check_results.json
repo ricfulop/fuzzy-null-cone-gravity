@@ -1,0 +1,209 @@
+{
+  "conventions": {
+    "N_c": "1",
+    "Q": "1",
+    "S_definition": "S = beta * G / s with s = 4E^2 = 4/(1-beta^2)",
+    "e": "1",
+    "fermion_mass_m": "1",
+    "helicity_classes": {
+      "avg": "(same + opp) / 2",
+      "opp": "mean of (+1,-2) and (-1,+2), |J_z| = 3",
+      "same": "mean of (+1,+2) and (-1,-2), |J_z| = 1"
+    },
+    "integrand": "G = int_{-1}^{1} dc Tr[(p1slash+m) Gamma (p2slash-m) Gammabar] for one helicity combination; photon and normalised graviton helicity tensors from unit2_hgamma_port",
+    "kappa": "1",
+    "precision_digits": {
+      "threshold": 60,
+      "uv": 40
+    },
+    "sigma_relation": "sigma_combo / (kappa^2 e^2) = S_combo / (32 pi)",
+    "sigma_unpol_relation": "for kappa = 2/M_P (reduced Planck mass) and e^2 = 4 pi alpha: sigma_unpol = alpha * S_avg / (2 M_P^2)"
+  },
+  "frozen_gate": {
+    "edited_by_this_check": false,
+    "fail_text": "either limit is off",
+    "file": "unit2_design_gate.json",
+    "pass_text": "the per-species discontinuity vanishes linearly in beta = sqrt(1 - 4 m^2/s) at threshold and matches the massless limit at large s/m^2 with the known logarithmic structure; both limits checked numerically to 1e-6",
+    "sha256": "a554642a5cc1336ce7fe5c389618888a048fd7b311dd0ea07272a194663ea9e0",
+    "status": "FROZEN_BEFORE_COMPUTATION",
+    "task": "U2-T3"
+  },
+  "frozen_pass_text_evaluation": {
+    "frozen_outcome_if_run": "FAIL",
+    "frozen_pass_text_met": false,
+    "rule": "threshold linear iff |exponent_avg - 1| <= 1e-3; UV log slope stabilised iff |d_1e5_1e6 / d_1e4_1e5 - 1| <= 0.1",
+    "threshold_linear_in_beta": false,
+    "uv_stabilised_log_slope": false
+  },
+  "headline_base": {
+    "S_avg_1e4": "0.332611562546921279889244445536",
+    "S_opp_1e4": "0.66358175376699489170008205399",
+    "S_opp_over_beta_fifth_1e-3": "0.533333257142882539707936528361",
+    "S_same_over_beta_cubed_1e-3": "0.333333466666419047549206313997"
+  },
+  "linear_vs_helicity": {
+    "beta": "0.8",
+    "c": "0.3",
+    "helicity_basis_sum": "5.15875259465091308920270542767",
+    "linear_basis_sum": "5.15875259465091308920270542767",
+    "rel_diff": "3.61890699176798537353606284246e-61"
+  },
+  "mutations": {
+    "double_C": {
+      "S_avg_1e4": "0.665745284287201825376493203982",
+      "S_opp_1e4": "0.66358175376699489170008205399",
+      "S_opp_over_beta_fifth_1e-3": "0.533333257142882539707936528361",
+      "S_same_over_beta_cubed_1e-3": "999999.333333999999828571384127",
+      "weights_ABCD": [
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    "drop_D": {
+      "S_avg_1e4": "0.665745284287201825376493203982",
+      "S_opp_1e4": "0.66358175376699489170008205399",
+      "S_opp_over_beta_fifth_1e-3": "0.533333257142882539707936528361",
+      "S_same_over_beta_cubed_1e-3": "999999.333333999999828571384127",
+      "weights_ABCD": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "flip_A": {
+      "S_avg_1e4": "0.265944707292608621631659413974",
+      "S_opp_1e4": "0.263981136768400887755192247176",
+      "S_opp_over_beta_fifth_1e-3": "0.0000000761905015873223665392385529138",
+      "S_same_over_beta_cubed_1e-3": "0.333333466666647619003174574892",
+      "weights_ABCD": [
+        -1,
+        1,
+        1,
+        1
+      ]
+    },
+    "flip_B": {
+      "S_avg_1e4": "0.265944707292608621631659413974",
+      "S_opp_1e4": "0.263981136768400887755192247176",
+      "S_opp_over_beta_fifth_1e-3": "0.0000000761905015873223665392385529138",
+      "S_same_over_beta_cubed_1e-3": "0.333333466666647619003174574892",
+      "weights_ABCD": [
+        1,
+        -1,
+        1,
+        1
+      ]
+    },
+    "flip_C": {
+      "S_avg_1e4": "1.66634399905035658795446684222",
+      "S_opp_1e4": "0.66358175376699489170008205399",
+      "S_opp_over_beta_fifth_1e-3": "0.533333257142882539707936528361",
+      "S_same_over_beta_cubed_1e-3": "4000000.33333239999959999987937",
+      "weights_ABCD": [
+        1,
+        1,
+        -1,
+        1
+      ]
+    },
+    "flip_D": {
+      "S_avg_1e4": "1.66554563268881450387698193362",
+      "S_opp_1e4": "0.66358175376699489170008205399",
+      "S_opp_over_beta_fifth_1e-3": "0.533333257142882539707936528361",
+      "S_same_over_beta_cubed_1e-3": "3999997.66666786666657142855238",
+      "weights_ABCD": [
+        1,
+        1,
+        1,
+        -1
+      ]
+    }
+  },
+  "schema": "wave25-A-u2t3-claim-check/1",
+  "status": "DIAGNOSTIC: evaluates the frozen pass text as written. Not a gate verdict. No gate file edited, no amendment applied.",
+  "threshold": [
+    {
+      "S_avg": "0.00000016669999838093015823953269031",
+      "S_avg_over_beta": "0.000016669999838093015823953269031",
+      "S_opp": "5.33325714539707938550500179445e-11",
+      "S_opp_over_beta_fifth": "0.533325714539707938550500179445",
+      "S_same": "0.000000333346664190406345685210330602",
+      "S_same_over_beta_cubed": "0.333346664190406345685210330602",
+      "beta": "1e-2",
+      "opp_pair_asymmetry": "0.0",
+      "same_pair_asymmetry": "0.0"
+    },
+    {
+      "S_avg": "1.66666999999838095215873010967e-10",
+      "S_avg_over_beta": "0.000000166666999999838095215873010967",
+      "S_opp": "5.33333257142882539707936528361e-16",
+      "S_opp_over_beta_fifth": "0.533333257142882539707936528361",
+      "S_same": "3.33333466666419047549206313997e-10",
+      "S_same_over_beta_cubed": "0.333333466666419047549206313997",
+      "beta": "1e-3",
+      "opp_pair_asymmetry": "0.0",
+      "same_pair_asymmetry": "0.0"
+    },
+    {
+      "S_avg": "1.66666669999999983809523787302e-13",
+      "S_avg_over_beta": "0.00000000166666669999999983809523787302",
+      "S_opp": "5.33333332571428573968253993651e-21",
+      "S_opp_over_beta_fifth": "0.533333332571428573968253993651",
+      "S_same": "3.33333334666666641904761834921e-13",
+      "S_same_over_beta_cubed": "0.333333334666666641904761834921",
+      "beta": "1e-4",
+      "opp_pair_asymmetry": "0.0",
+      "same_pair_asymmetry": "0.0"
+    }
+  ],
+  "threshold_exponents": {
+    "avg": "3.00000085990178382439816020537",
+    "beta_pair": [
+      "1e-3",
+      "1e-4"
+    ],
+    "opp": "4.99999993857836809262309740957",
+    "same": "3.00000017198025750715473505748"
+  },
+  "unit": "U2-T3",
+  "uv": [
+    {
+      "S_avg": "0.303638596163814495422628278881",
+      "S_opp": "0.538415136893186905080568219556",
+      "S_same": "0.0688620554344420857646883382071",
+      "r": "1e2"
+    },
+    {
+      "S_avg": "0.328370375600156398768485764406",
+      "S_opp": "0.644976441427873146794276566991",
+      "S_same": "0.0117643097724396507426949618215",
+      "r": "1e3"
+    },
+    {
+      "S_avg": "0.332611562546921279889244445536",
+      "S_opp": "0.66358175376699489170008205399",
+      "S_same": "0.00164137132684766807840683708213",
+      "r": "1e4"
+    },
+    {
+      "S_avg": "0.333238194868439695736668942844",
+      "S_opp": "0.666266140037822255530732560785",
+      "S_same": "0.00021024969905713594260532490273",
+      "r": "1e5"
+    },
+    {
+      "S_avg": "0.333321517712251399452925496261",
+      "S_opp": "0.666617404509910838297277839078",
+      "S_same": "0.0000256309145919606085731534437855",
+      "r": "1e6"
+    }
+  ],
+  "uv_log_slope": {
+    "d_1e4_1e5": "0.00116581414471717222067694845293",
+    "d_1e5_1e6": "0.000152552221916730315025247144958",
+    "ratio_d2_over_d1": "0.130854667193748665626039427939"
+  }
+}

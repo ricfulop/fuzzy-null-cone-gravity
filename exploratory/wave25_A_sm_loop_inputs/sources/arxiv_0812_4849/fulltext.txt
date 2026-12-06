@@ -1,0 +1,4326 @@
+AEI-2008-053
+UMSNH-IFM-F-2008-24
+Gravitational corrections to the
+Euler-Heisenberg Lagrangian
+Fiorenzo Bastianelli
+a,b
+, Jos´e Manuel D´avila
+c
+, Christian Schubert
+a,c
+a 
+Max-Planck-Institut f¨ur Gravitationsphysik, Albert-Einstein-Institut,
+M¨uhlenberg 1, D-14476 Potsdam, Germany
+b 
+Dipartimento di Fisica, Universit`a di Bologna and INFN, Sezione di
+Bologna, Via Irnerio 46, I-40126 Bologna, Italy
+c 
+Instituto de F´ısica y Matem´aticas
+Universidad Michoacana de San Nicol´as de Hidalgo
+Edificio C-3, Apdo. Postal 2-82
+C.P. 58040, Morelia, Michoac´an, M´exico
+October 22, 2018
+Abstract: We use the worldline formalism for calculating the one-loop
+effective action for the Einstein-Maxwell background induced by charged
+scalars or spinors, in the limit of low energy and weak gravitational field but
+treating the electromagnetic field nonperturbatively. The effective action is
+obtained in a form which generalizes the standard proper-time representa-
+tion of the Euler-Heisenberg Lagrangian. We compare with previous work
+and discuss possible applications.
+arXiv:0812.4849v1 [hep-th] 28 Dec 2008
+
+1 Introduction
+In 1936 Heisenberg and Euler derived their famous effective Lagrangian
+[1] describing the effect of a virtual electron - positron pair on an external
+Maxwell field in the one loop and constant field approximation. Its standard
+proper time representation is
+L
+spin
+(F ) = − 
+1
+8π
+2
+∫ 
+∞
+0
+dT
+T 
+3 
+e
+−m
+2
+T
+[ 
+(eaT )(ebT )
+tanh(eaT ) tan(ebT )
+− 
+e
+2
+3 
+(a
+2 
+− b
+2
+)T 
+2 
+− 1
+]
+. (1.1)
+Here T is the proper-time of the loop fermion, m its mass, and a, b are the two
+invariants of the Maxwell field, related to E, B by a
+2 
+− b
+2 
+= B
+2 
+− E
+2
+, ab =
+E · B. The two subtraction terms implement the renormalization of charge
+and vacuum energy.
+An analogous representation was found later for scalar QED [2, 3]:
+L
+scal
+(F ) = 
+1
+16π
+2
+∫ 
+∞
+0
+dT
+T 
+3 
+e
+−m
+2
+T
+[ 
+(eaT )(ebT )
+sinh(eaT ) sin(ebT )
++ 
+e
+2
+6 
+(a
+2 
+− b
+2
+)T 
+2 
+− 1
+]
+. (1.2)
+Although the effective Lagrangian for scalar QED is due to Weisskopf and
+Schwinger, for simplicity we will call it the “Scalar Euler-Heisenberg La-
+grangian”.
+The Lagrangians (1.1), (1.2) historically provided the first examples for
+the concept of an effective Lagrangian, as well as the first nonperturbative
+results in quantum field theory. Despite of their formal simplicity they con-
+tain an enormous amount of physical information on low energy processes
+in QED. See [4, 5, 6] for reviews of their various applications and general-
+izations.
+The proper time integrals in eqs. (1.1), (1.2) can be done exactly in terms
+of certain special functions [6]. Alternatively, one can expand the integrands
+as power series in the field invariants, using the Taylor expansions
+z
+tanh(z) 
+=
+∞
+∑
+n=0
+B
+2n
+(2n)! 
+(2z)
+2n 
+, (1.3)
+z
+sinh(z) 
+= −
+∞
+∑
+n=0
+(
+1 − 2
+1−2n
+) 
+B
+2n
+(2n)! 
+(2z)
+2n 
+. (1.4)
+1
+
+Here the B
+2n 
+are Bernoulli numbers. The terms in this expansion involving
+N = 2n powers of the field contain the information on the low energy limit
+of the N photon scattering amplitudes, defined by all photon energies being
+small compared to the loop mass, ω
+i 
+ m, i = 1, . . . , N . Thus in this limit
+the effective Lagrangian allows one to obtain these amplitudes in closed form
+[7]. This should be contrasted with the fact that, away from this limit, the
+N photon amplitudes are still poorly known. The four photon scattering
+amplitudes were obtained a long time ago [8], but the explicit calculation
+for the six-point case became possible only recently [9]. Beyond six points,
+only the maximally helicity violating N - photon amplitude (N − 2 equal
+helicities) has been obtained so far [10, 11]. Regarding the off-shell case, to
+the best of our knowledge even the four-point amplitude is known only with
+maximally two legs off-shell [12].
+Apart from the purely magnetic field case, the Euler-Heisenberg La-
+grangians have also imaginary parts, induced by the poles which the in-
+tegrands in (1.1), (1.2) have for b 6 = 0. A simple application of Cauchy’s
+theorem yields Schwinger’s representation [3]
+ImL
+spin
+(E) = 
+m
+4
+8π
+3 
+β
+2
+∞
+∑
+k=1
+1
+k
+2 
+exp
+[
+− 
+πk
+β
+]
+,
+ImL
+scal
+(E) = 
+m
+4
+16π
+3 
+β
+2
+∞
+∑
+k=1
+(−1)
+k+1
+k
+2 
+exp
+[
+− 
+πk
+β
+]
+(1.5)
+with β = 
+eE
+m
+2 
+. These imaginary parts directly relate to the rates of electron-
+positron pair production by the electric field [3, 6]. The representation (1.5)
+makes it clear that this effect is nonperturbative in the field; its calculation
+requires the knowledge of the effective action to all orders in the weak field
+expansion.
+Concerning higher loop corrections to the Lagrangians (1.1), (1.2) see
+[13, 4, 14, 15] for the spinor and [16, 14, 15, 17] for the scalar case.
+In the present article, we will study the corrections to the Euler-Heisenberg
+Lagrangians (1.1), (1.2) due to an additional weak gravitational background.
+This amounts to calculating the one-loop effective actions for a generic
+Einstein-Maxwell background due to a scalar or spinor loop, to all orders in
+the electromagnetic field strength, and to leading order in the curvature.
+A sizable body of work exists already on the one-loop effective action in
+mixed gravitational-electromagnetic fields. Drummond and Hathrell in their
+2
+
+seminal work [18] obtained the terms in the fermionic effective Lagrangian
+involving one curvature tensor and two field strength tensors:
+L
+(DH)
+spin 
+= 
+1
+180(4π)
+2
+m
+2
+(
+5RF 
+2
+μν 
+− 26R
+μν 
+F 
+μα
+F 
+ν 
+α 
++ 2R
+μναβ 
+F 
+μν 
+F 
+αβ
++24(∇
+α
+F
+αμ
+)
+2
+)
+(1.6)
+(here and in the following we will often absorb the electric charge e into
+the field strength tensor F ). The motivation of [18] for considering these
+terms was that they contain information on the modification of the photon
+dispersion relation by a generic gravitational background. While it is well-
+known that such modifications exist already in the pure QED case [5], the
+gravitational case is particularly interesting in that it permits superluminal
+propagation [19, 20], leading even to speculations on a possible violation
+of microcausality [21]. However, as emphasized in [22] these issues cannot
+be resolved at the level of the low-energy effective action since this would
+require information on the photon propagation in the full energy range.
+As usual, a systematic computation of this effective action for either the
+scalar or spinor loop cases requires one to decide on the grouping of terms,
+the three basic options being
+1. Summing over all derivatives on fields with the number of fields fixed.
+2. Grouping together terms with a fixed mass dimension.
+3. Fixing the number of derivatives and summing over the number of
+fields.
+The first approach is usually called “derivative expansion”. For our mixed
+electromagnetic-gravitational case, higher derivative corrections to the ef-
+fective action (1.6) due to a scalar loop were considered in [23]. Those
+corrections can be summed up into “Barvinsky-Vilkovisky form factors”,
+which are closed-form integral expressions involving Schwinger-parameter
+type integrals. See the recent [24] for the state-of-the-art of this approach.
+The second one corresponds to the standard heat-kernel or “inverse
+mass” expansion. It is the most canonical one of the three in the sense
+that it is manifestly gauge and generally covariant order by order. The
+heat-kernel expansion of the one-loop effective action is usually written as
+3
+
+Γ[g, A] =
+∫ 
+∞
+0
+dT
+T 
+e
+−m
+2
+T
+∫ 
+d
+D
+x
+√
+g
+(4πT ) 
+D
+2
+∞
+∑
+n=0
+a
+n
+(x)T 
+n
+(1.7)
+where D is the space-time dimension and a
+n
+(x) are the “heat-kernel coeffi-
+cients”. In D = 4 dimensions, the terms with n = 0, 1, 2 are UV divergent at
+T = 0, so that the corresponding coefficients are subject to renormalization.
+For our case of the Einstein-Maxwell background with a spin 0 or spin 1/2
+loop the coefficients can, up to a
+3
+, be obtained from more general results on
+the heat-kernel expansion [25, 26]. They are, for the scalar case 
+1
+a
+0 
+= 1 ,
+a
+1 
+=
+( 
+1
+6 
+− ξ
+)
+R ,
+a
+2 
+= − 
+1
+12 
+F 
+2
+μν 
+,
+a
+3 
+= 
+1
+360
+[
+5(6ξ − 1)RF 
+2
+μν 
++ 4R
+μν 
+F 
+μα
+F 
+ν 
+α 
+− 6R
+μναβ 
+F 
+μν 
+F 
+αβ
+−2(∇
+α
+F
+αμ
+)
+2 
+− 8(∇
+α
+F
+μν 
+)
+2 
+− 12F
+μν 
+F 
+μν 
+]
+(1.8)
+and for the spinor case,
+a
+0 
+= −2 ,
+a
+1 
+= 
+1
+6 
+R ,
+a
+2 
+= − 
+1
+3 
+F 
+2
+μν 
+,
+a
+3 
+= 
+1
+180
+[
+5RF 
+2
+μν 
+− 4R
+μν 
+F 
+μα
+F 
+ν 
+α 
+− 9R
+μναβ 
+F 
+μν 
+F 
+αβ
++2(∇
+α
+F
+αμ
+)
+2 
+− 7(∇
+α
+F
+μν 
+)
+2 
+− 18F
+μν 
+F 
+μν 
+]
+.
+(1.9)
+1
+To obtain the scalar loop coefficients from appendix B of [26], replace E → −ξR and
+F
+ab 
+→ iF
+ab
+. Here the parameter ξ describes a non-minimal coupling to gravity. To obtain
+the spinor loop ones, replace E → − 
+1
+4 
+R + 
+i
+2 
+F
+ab
+γ
+a
+γ
+b 
+and F
+ab 
+→ 
+1
+4 
+R
+abcd
+γ
+c
+γ
+d 
++ iF
+ab
+.
+4
+
+Here the terms a
+0
+, a
+1
+, a
+2 
+contribute to the renormalization of the vacuum
+energy, Newton’s constant, and electric charge, respectively.
+The expression (1.9) for the spinor case is equivalent to the one in (1.6),
+as can be seen by adding suitable total derivative terms; we will discuss this
+issue in section 5 below. The scalar case result (1.8) in this explicit form is
+new, as far as we know.
+The third choice amounts to a generalization of the Euler-Heisenberg
+Lagrangian, the object of interest in this paper. Contrary to the pure QED
+case, for Einstein-Maxwell theory it is not obvious how one should define
+the effective Lagrangian for constant external fields, since the notion of con-
+stancy becomes ambiguous in curved space. To the best of our knowledge,
+the only previous attempt to treat the electromagnetic field and/or grav-
+itational field nonperturbatively is due to Avramidi [27, 28]. This author
+generalizes the constancy of F to the covariant constancy of F and R,
+∇
+α
+F
+μν 
+= ∇
+α
+R
+μνκλ 
+= 0 . (1.10)
+For a background obeying (1.10) he obtains an Euler-Heisenberg type for-
+mula for the effective Lagrangian. However, the conditions (1.10) are rather
+strong, and imply, for example, also a consistency condition between F and
+R, since
+∇
+α
+F
+μν 
+= 0 → [∇
+α
+, ∇
+β 
+]F
+μν 
+= 0 → R
+αβμλ
+F 
+λ
+ν 
+− R
+αβνλ
+F 
+λ
+μ 
+= 0 .
+(1.11)
+This strongly suggests that the effective action for this special case can carry
+only some partial information on the low energy limit of the correspond-
+ing amplitudes, i.e. the one-loop one particle irreducible (“1PI”) off-shell
+photon-graviton amplitudes involving a scalar or spinor loop. In the present
+paper, we adopt a more general definition of a curved-space Euler-Heisenberg
+Lagrangian (“EHL”) by demanding that, like the QED EHL, it should con-
+tain the minimum set of terms in the covariant effective Lagrangian which
+would have the full information on the low-energy limit of the corresponding
+1PI amplitudes. As usual in the graviton case, the amplitudes must be de-
+fined by linearizing gravity around flat Minkowski space. We will explicitly
+calculate the generalized EHL’s for Einstein-Maxwell theory to linear order
+in the curvature, corresponding to the 1PI photon-graviton amplitudes with
+any number of photons but not more than one graviton. It is easily seen
+5
+
+that this truncation corresponds to keeping all terms in the covariant effec-
+tive Lagrangian which involve any number of electromagnetic field strength
+tensors, together with up to one factor of the curvature tensor, where this
+curvature tensor could also be replaced by two covariant derivatives. In this
+calculation, we use the recently completed extension of the worldline formal-
+ism [29, 30, 31, 32, 33] to curved space [34, 35, 36, 37, 38] made manifestly
+covariant by using Riemann normal coordinates and Fock-Schwinger gauge.
+The structure of this paper is as follows. In section 2 we summarize
+the worldline algorithm for the calculation of one-loop effective actions in
+mixed gravitational-electromagnetic fields. The calculation of the general-
+ized Euler-Heisenberg Lagrangian is presented in 3 for the scalar and in 4 for
+the spinor loop case. In 5 we compare with previous work and discuss possi-
+ble applications of these Lagrangians. We summarize our findings in section
+6. Our differential geometry conventions are given in appendix A, where we
+also collect some useful formulas. In appendix B we discuss some proper-
+ties of the worldline Green’s functions in a constant field, to be introduced
+below.
+2 Worldline representation of the effective action
+in Einstein-Maxwell theory
+Let us start with the (euclidean) effective action for a complex scalar field
+φ coupled to electromagnetism and gravity,
+S[φ, φ
+∗
+; g, A] = −
+∫
+d
+D
+x
+√
+g
+[
+g
+μν 
+(∂
+μ 
+− ieA
+μ
+)φ
+∗
+(∂
+ν 
++ ieA
+ν 
+)φ + (m
+2 
++ ξR)φ
+∗
+φ
+]
+(2.1)
+where ξ describes an additional non-minimal coupling to the scalar curvature
+R. Quantization produces the following effective action (Z[g, A] = e
+Γ[g,A] 
+=
+∫ 
+DφDφ
+∗ 
+e
+S[φ,φ
+∗
+;g,A]
+)
+Γ[g, A] = ln det
+−1
+(− 
+A 
++ m
+2 
++ ξR) = −Tr ln(− 
+A 
++ m
+2 
++ ξR) (2.2)
+where 
+A 
+is the gauge and gravitational covariant laplacian for scalar fields.
+It can be represented by the following worldline path integral (see, e.g.,
+[34, 35]) 
+2
+2
+Note that our definition of the global sign of the effective action follows [33] rather
+than [35, 39]. It corresponds to a euclidean tree level action Γ = − 
+∫ 
+d
+4
+x
+√
+g 
+1
+4 
+F 
+2
+μν 
+.
+6
+
+Γ[g, A] =
+∫ 
+∞
+0
+dT
+T
+∫
+P BC
+Dx e
+−S[x
+μ
+;g,A] 
+(2.3)
+where
+S[x
+μ
+; g, A] =
+∫ 
+1
+0
+dτ
+( 
+1
+4T 
+g
+μν 
+(x) ˙x
+μ 
+˙x
+ν 
++ ieA
+μ
+(x) ˙x
+μ 
++ T (ξR(x) + m
+2
+)
+)
+.
+(2.4)
+Here T is the proper-time of the loop particle, and the path integral is to be
+performed over all closed loops in spacetime x(τ ) with periodic boundary
+conditions x(1) = x(0).
+Following the “string-inspired” procedure [29, 30, 31, 32] we will evaluate
+the path integral 
+∫ 
+Dx(τ ) by manipulating it into gaussian form, using a
+double expansion. First, one Taylor expands the external fields at some point
+x
+0 
+[32, 40, 41, 42, 43]. This is most conveniently done in covariant form,
+i.e., using a combination of Fock-Schwinger gauge and Riemann normal
+coordinates [44, 43]:
+g
+μν 
+(x = x
+0 
++ y) = g
+μν 
+(x
+0
+) + 
+1
+3 
+R
+μαβν 
+(x
+0
+) y
+α 
+y
+β 
++ · · ·
+(2.5)
+A
+μ
+(x = x
+0 
++ y) = − 
+1
+2 
+F
+μν 
+(x
+0
+) y
+ν 
+− 
+1
+3 
+F
+μν;α
+(x
+0
+) y
+ν 
+y
+α 
+− 
+1
+8
+[
+F
+μν;αβ 
+(x
+0
+)
++ 
+1
+3 
+R
+αμ
+λ
+β 
+(x
+0
+)F
+λν 
+(x
+0
+)
+]
+y
+α 
+y
+β 
+y
+ν 
++ · · · (2.6)
+(see appendix A for our Riemannian geometry conventions). The worldline
+action then takes the form
+S[x
+μ
+; R, F ] = 
+1
+4T
+∫ 
+1
+0
+dτ ˙y
+μ
+(τ )g
+μν 
+(x
+0
+) ˙y
+ν 
+(τ ) + S
+int
+[x
+μ
+; R, F ]
+(2.7)
+where S
+int
+[x
+μ
+; R, F ] contains an infinite number of interaction terms. In
+principle, all these interaction exponentials are to be expanded out, although
+realistically the arising multiple series has to be truncated to some desired
+7
+
+
+x
+0
+Figure 1: DBC scheme
+
+x
+0
+ Figure 2: SI scheme
+level. Usually this truncation will be either in the number of fields, in the
+number of derivatives, or in the mass dimensions.
+Next, one has to fix the zero mode of the path integral, due to trans-
+lation invariance in spacetime. There are two standard ways of doing this,
+both using a restriction of the path integration to fluctuations around the
+expansion point x
+0
+,
+x
+μ
+(τ ) = x
+μ
+0 
++ y
+μ
+(τ ), (2.8)
+where the path integral measure is split into
+Dx = 
+d
+D
+x
+0
+√
+g(x
+0
+)
+(4πT ) 
+D
+2
+Dy . (2.9)
+The choice is in the constraints imposed on y(τ ), which are either Dirichlet
+boundary conditions
+y(0) = y(1) = 0 (2.10)
+meaning that x
+0 
+is on the loop (“DBC scheme”), or the “string-inspired”
+condition (“SI scheme”)
+∫ 
+1
+0
+dτ y
+μ
+(τ ) = 0 (2.11)
+which makes x
+0 
+the center of mass of the loop, see figures 1 and 2.
+The DBC scheme leads to a worldline propagator
+〈y
+μ
+(τ )y
+ν 
+(σ)〉 = −2T g
+μν 
+(x
+0
+)∆(τ, σ) (2.12)
+where
+8
+
+∆(τ, σ) =
+∞
+∑
+m=1
+[
+− 
+2
+π
+2
+m
+2 
+sin(πmτ ) sin(πmσ)
+]
+= (τ − 1)σ θ(τ − σ) + (σ − 1)τ θ(σ − τ ) .
+(2.13)
+The propagator in the SI scheme is
+〈y
+μ
+(τ )y
+ν 
+(σ)〉 = −T g
+μν 
+(x
+0
+)G
+B 
+(τ, σ) (2.14)
+where
+G
+B 
+(τ, σ) = 2
+∞
+∑
+m=−∞
+m6 =0
+e
+2iπm(τ −σ)
+(2iπm)
+2 
+= |τ − σ| −
+(
+τ − σ
+)
+2
+− 
+1
+6 
+.
+(2.15)
+For gauge theory in flat space, either propagator can be chosen for a straight-
+forward perturbative calculation of the one-loop effective action via for-
+mal gaussian integration 
+3
+. The effective Lagrangian obtained in the DBC
+scheme coincides with the heat kernel result, while the SI scheme differs
+from it, but only by total derivative terms [40, 41, 33]. Thus both schemes
+are completely equivalent, but the SI scheme is computationally preferable,
+since it preserves the translation invariance in the proper-time.
+Proceeding to the inclusion of gravitational backgrounds, here a number
+of mathematical difficulties arise which are not present in flat space, starting
+with the observation that the structure of the worldline Lagrangian (2.4)
+generically leads to ill-defined expressions involving, e.g., δ(0), (δ(τ −σ))
+2
+, . . .
+in a gaussian integration. A completely satisfactory formalism for dealing
+with these issues has emerged only in recent years [45, 46, 47, 48, 49, 50].
+Here we can only sketch the procedure; a brief discussion appears in [51]
+and all the details can be found in [34].
+First, in curved space the path integral measure is nontrivial. Following
+[45, 46] we exponentiate it as follows,
+3
+In flat space calculations the constant − 
+1
+6 
+in G
+B 
+does not affect physical quantities
+and is therefore usually omitted.
+9
+
+Dx = Dx 
+∏
+0≤τ <1
+√
+det g
+μν 
+(x(τ )) = Dx
+∫
+P BC
+DaDbDc e
+−S
+gh
+[x,a,b,c]
+,
+(2.16)
+with a ghost action
+S
+gh
+[x, a, b, c] =
+∫ 
+1
+0
+dτ 
+1
+4T 
+g
+μν 
+(x)
+[
+a
+μ
+(τ )a
+ν 
+(τ ) + b
+μ
+(τ )c
+ν 
+(τ )
+]
+. (2.17)
+After the replacement of g
+μν 
+(x) by its normal coordinate expansion (2.5)
+the correlators of these ghost fields just involve δ functions,
+〈a
+μ
+(τ )a
+ν 
+(σ)〉 = 2T g
+μν 
+(x
+0
+)δ(τ − σ),
+〈b
+μ
+(τ )c
+ν 
+(σ)〉 = −4T g
+μν 
+(x
+0
+)δ(τ − σ) .
+(2.18)
+The ghost field contributions will cancel all ill-defined divergent terms of
+the type mentioned above, arising from the Wick contractions of the coordi-
+nate fields. This cancellation of infinities generally still leaves integrals with
+ambiguities. A basic example is
+∫ 
+1
+0
+dτ
+∫ 
+1
+0
+dσ δ(τ − σ)θ(τ − σ)θ(σ − τ ) . (2.19)
+This type of integral requires a regularization, and different regularizations
+will assign different finite values to it [34].
+From the point of view of one-dimensional quantum field theory, we are
+dealing here with a theory which, without the terms from the nontrivial path
+integral measure, would be UV divergent but super-renormalizable. Includ-
+ing those terms removes all divergences, but leaves finite ambiguities, so
+that agreement with standard spacetime QFT is reached only after adding
+a finite number of counterterms with finite, regularization-dependent coef-
+ficients. The method which we will adopt here is (one-dimensional) dimen-
+sional regularization [49, 50], since it is presently the only known regulator
+which preserves the general covariance. It needs only a single counterterm
+proportional to the curvature scalar, −R/4 in the present notations. There-
+fore in this scheme the only effect of the spurious UV divergences is a change
+of the parameter ξ in the worldline Lagrangian (2.4) into 
+¯
+ξ,
+10
+
+¯
+ξ := ξ − 
+1
+4 
+. (2.20)
+A further subtlety shows up if one wishes to combine the SI scheme with the
+use of the Riemann-Fock-Schwinger expansion (2.5),(2.6). As is well-known,
+this expansion is useful only for the calculation of covariant quantities; when
+applied to non-covariant quantities, it yields a result which is formally co-
+variant but correct only in Riemann normal coordinates. The DBC scheme
+in curved space still yields the same effective Lagrangian as the standard
+heat-kernel method, and thus also guarantees covariance. This does not
+extend to the SI scheme, since it turns out that the total derivative terms
+by which the SI effective Lagrangian differs from the DBC one generally
+are not covariant [52, 35]. A solution to this problem convenient for actual
+calculations was found in [36]. There it was shown that, using Riemann nor-
+mal coordinates from the beginning and performing a BRST treatment of
+the symmetry corresponding to a shift of x
+0
+, the difference between the two
+effective Lagrangians can be reduced to manifestly covariant terms. This is
+achieved by the addition of further Fadeev-Popov type terms to the world-
+line Lagrangian in the “string-inspired” scheme. Those terms are infinite in
+number but easy to determine order by order. In our present approximation,
+this Fadeev-Popov action can be truncated as
+S
+F P 
+= −¯η
+μ
+∫ 
+1
+0
+dτ Q
+μ
+ν 
+(x
+0
+, y(τ )) η
+ν 
+(2.21)
+where
+Q
+μ
+ν 
+(x
+0
+, y) = δ
+μ
+ν 
++ 
+1
+3 
+R
+μ
+αβν 
+(x
+0
+) y
+α
+y
+β 
++ .... (2.22)
+The propagator for the (constant) ghost fields η, ¯η is trivial,
+〈η
+μ 
+¯η
+ν 
+〉 = −δ
+μ
+ν 
+. (2.23)
+Having concluded our discussion of the scalar loop case, we proceed to
+the case of a spin 1/2 particle in the loop. The euclidean action for a Dirac
+field Ψ coupled to electromagnetism (A
+μ
+) and gravity (e
+μ
+a
+) is given by
+S[Ψ, 
+¯
+Ψ; e, A] = −
+∫
+d
+D
+x e 
+¯
+Ψ( /∇ + m)Ψ (2.24)
+11
+
+where e
+μ
+a 
+is the vielbein, e = det e
+μ
+a
+, ω
+μab 
+is the spin connection, and
+/∇ = γ
+a
+e
+a
+μ
+∇
+μ 
+, ∇
+μ 
+= ∂
+μ 
++ ieA
+μ 
++ 
+1
+4 
+ω
+μab
+γ
+a
+γ
+b 
+. (2.25)
+The effective action depends on the background fields e
+μ
+a 
+and A
+μ
+, and
+formally reads as (e
+Γ[e,A] 
+≡ 
+∫ 
+DΨ D 
+¯
+Ψ e
+S[Ψ, 
+¯
+Ψ;e,A] 
+= Det( /∇ + m))
+Γ[e, A] = ln Det( /∇ + m) = ln[Det( /∇ + m)Det(− /∇ + m)] 
+1
+2
+= 
+1
+2 
+Tr ln(− /∇
+2 
++ m
+2
+)
+= 
+1
+2 
+Tr ln
+(
+− 
+A 
++ m
+2 
++ 
+1
+4 
+R
+)
+. (2.26)
+A worldline path integral representation for this effective action can be
+written in a manifestly local Lorentz invariant way [37] (i.e. in terms of the
+metric rather than the vielbein)
+Γ[g, A] = − 
+1
+2
+∫ 
+∞
+0
+dT
+T
+∫
+P BC
+Dx
+∫
+ABC
+Dψ e
+−S[x
+μ
+,ψ
+μ
+;g,A] 
+(2.27)
+with
+S[x
+μ
+, ψ
+μ
+; g, A] =
+∫ 
+1
+0
+dτ
+[ 
+1
+4T 
+g
+μν 
+(x) ˙x
+μ 
+˙x
+ν 
++ ieA
+μ
+(x) ˙x
+μ 
++ T ( 
+1
+4 
+R + m
+2
+)
++ 
+1
+2T
+(
+g
+μν 
+(x)ψ
+μ 
+˙
+ψ
+ν 
+− ∂
+μ
+g
+νλ
+(x)ψ
+μ
+ψ
+ν 
+˙x
+λ
+)
+− ieF
+μν 
+(x)ψ
+μ
+ψ
+ν
+]
+.
+(2.28)
+Note that the bosonic term appearing in the first line is the same as for a
+scalar particle with ξ = 
+1
+4 
+, see eq. (2.4) and (2.20), while the second term
+contains the worldline fermions and describes the dependence on the spin
+of the particle. This action also makes it clear that there are only linear
+couplings of the spin 1/2 particle to the metric g
+μν 
+. The worldline fields
+ψ
+μ
+(τ ) are Grassmann valued and antiperiodic, ψ(1) = −ψ(0). The free spin
+path integral is normalized as 2
+D/2
+. (Note also that our ψ
+μ 
+corresponds to
+√
+T ψ
+μ 
+in the conventions of [33].)
+Again we gaussianize the double path integral in (2.27) by the use of the
+Riemann-Fock-Schwinger expansion (2.5),(2.6). Now also the expansion of
+F
+μν 
+is needed, which follows from (2.6):
+F
+μν 
+(x
+0 
++ y) = F
+μν 
+(x
+0
+) + F
+μν;α
+(x
+0
+) y
+α 
++ 
+1
+2 
+F
+μν;αβ 
+(x
+0
+) y
+α 
+y
+β
++ 
+1
+6
+(
+R
+αμ
+λ
+β 
+(x
+0
+)F
+λν 
+(x
+0
+) + R
+αν 
+λ
+β 
+(x
+0
+)F
+μλ
+(x
+0
+)
+)
+y
+α 
+y
+β 
++ . . .
+(2.29)
+12
+
+Eq. (2.7) generalizes to
+S[x
+μ
+, ψ
+ν 
+; R, F ] = 
+1
+T
+∫ 
+1
+0
+dτ
+[ 
+1
+4 
+˙y
+μ
+(τ )g
+μν 
+(x
+0
+) ˙y
+ν 
+(τ ) + 
+1
+2 
+ψ
+μ
+(τ )g
+μν 
+(x
+0
+) 
+˙
+ψ
+ν 
+(τ )
+]
++S
+int
+[x
+μ
+, ψ
+ν 
+; R, F ] .
+(2.30)
+The propagator of the worldline fermions then becomes
+〈ψ
+μ
+(τ )ψ
+ν 
+(σ)〉 = 
+1
+2 
+T g
+μν 
+(x
+0
+)G
+F 
+(τ, σ) (2.31)
+where
+G
+F 
+(τ, σ) = 2
+∞
+∑
+m=−∞
+e
+iπ(2m+1)(τ −σ)
+iπ(2m + 1) 
+= sign(τ − σ) .
+(2.32)
+Note that, due to the antisymmetry of the spin path integral, there is no
+zero mode and thus no related ambiguity for this propagator.
+Like the bosonic path integral measure, the fermionic one is nontrivial
+in curved space, leading to a generalization of (2.16) to
+DxDψ = DxDψ
+∫
+P BC
+DaDbDc
+∫
+ABC
+Dα e
+−S
+gh
+[x,a,b,c,α]
+,
+(2.33)
+where the ghost action now is
+S
+gh
+[x, a, b, c, α] =
+∫ 
+1
+0
+dτ 
+1
+4T 
+g
+μν 
+(x)
+[
+a
+μ
+(τ )a
+ν 
+(τ ) + b
+μ
+(τ )c
+ν 
+(τ ) + 2α
+μ
+(τ )α
+ν 
+(τ )
+]
+.
+(2.34)
+The correlator of the new ghost field α
+μ
+(τ ) is, after the normal coordinate
+expansion,
+〈α
+μ
+(τ )α
+ν 
+(σ)〉 = T g
+μν 
+(x
+0
+)δ(τ − σ) . (2.35)
+13
+
+Again there are cancellations of ill-defined divergent terms between the ψ
+and the α path integrals, forcing one to choose a regularization and possibly
+leading to a modification of the counterterms introduced for the spinless
+worldline Lagrangian above. However, it turns out that in dimensional reg-
+ularization this does not happen; the sole counterterm − 
+1
+4 
+R remains also
+the correct one for the spin 1/2 case [37]. Its effect is just to remove the
+term linear in R which was there in the initial worldline Lagrangian (2.28).
+Other regularizations have been discussed in [53].
+In principle, this is all one has to know for calculating the one-loop
+effective action for spin 0 or spin 1/2 particle in the Einstein-Maxwell back-
+ground, or the corresponding amplitudes [35, 37]. However, since we are
+aiming at a result which is nonperturbative in the electromagnetic field, for
+us the following modification will be essential: Note that the leading terms
+of the Fock-Schwinger expansions (2.6) and (2.29) yield terms in S
+int 
+which
+are quadratic in the worldline fields. Thus instead of using them in the
+interaction part one can absorb them in the worldline propagators. In the
+SI scheme this leads to the following change of the correlators (2.14), (2.31)
+[54, 14, 55],
+〈y
+μ
+(τ )y
+ν 
+(σ)〉 = −T G
+μν
+B 
+(τ, σ) ,
+〈ψ
+μ
+(τ )ψ
+ν 
+(σ)〉 = 
+1
+2 
+T G
+μν
+F 
+(τ, σ) .
+(2.36)
+The new worldline propagators are trigonometric functions of the field strength
+matrix F , and thus, in general, nontrivial Lorentz matrices:
+G
+μν
+B 
+(τ
+1
+, τ
+2
+) =
+[ 
+1
+2(F T )
+2
+( 
+F T
+sin(F T ) 
+e
+−iF T 
+˙
+G
+B12 
++iF T 
+˙
+G
+B12 
+− 1
+)
+]
+μν
+,
+G
+μν
+F 
+(τ
+1
+, τ
+2
+) =
+[
+G
+F 12
+e
+−iF T 
+˙
+G
+B12
+cos(F T )
+]
+μν
+.
+(2.37)
+Here and in the following we abbreviate G
+B12 
+= G
+B 
+(τ
+1
+, τ
+2
+) etc., and a ‘dot’
+on a Green’s function denotes a derivative with respect to the first variable.
+In the computation of the power series appearing in the definitions (2.37)
+it should be understood that indices are raised and lowered with the metric
+g
+μν 
+(x
+0
+).
+14
+
+Finally, the free gaussian path integrals get also modified and become
+field-dependent; namely, the coordinate path integral acquires a factor of
+det
+− 
+1
+2 
+[sin(F T )/F T ], the spin path integral a det 
+1
+2 
+[cos(F T )]. By themselves
+these factors just reproduce the integrands of the (unrenormalized) Euler-
+Heisenberg Lagrangians (1.1), (1.2).
+This version of the formalism has already been applied extensively to
+the calculation of pure QED amplitudes or effective actions in a constant
+background field [56, 14, 15, 57, 42]. More recently it has been used for
+a first calculation of the photon-graviton polarization tensor in a constant
+field [39]. See also [14, 58, 59, 60] for an extension to the nonabelian case.
+3 Calculation of the effective Lagrangian: scalar
+loop
+In the following we specialize to the SI scheme. According to the above,
+the worldline representation of the effective Lagrangian for the scalar loop
+in D = 4 dimensions in this scheme can be written as 
+4
+L
+scal 
+= 
+1
+16π
+2
+∫ 
+∞
+0
+dT
+T 
+3 
+e
+−m
+2
+T 
+det
+− 
+1
+2
+[ 
+sin(F T )
+F T
+]〈
+e
+−S
+int
+[x
+μ
+,a,b,c,η;R,F ]
+〉
+.
+(3.1)
+In our one-graviton approximation, the worldline interaction Lagrangian can
+be truncated as
+S
+int 
+= S
+grav 
++ S
+em 
++ S
+em,grav 
++ S
+gh 
++ S
+F P 
+, (3.2)
+S
+grav 
++ S
+gh 
+= T 
+¯
+ξ R + 
+1
+12T
+∫ 
+1
+0
+dτ R
+μαβν 
+y
+α
+y
+β
+[
+˙y
+μ 
+˙y
+ν 
++ a
+μ
+a
+ν 
++ b
+μ
+c
+ν
+]
+,
+(3.3)
+S
+em 
+=
+∫ 
+1
+0
+dτ
+[
+− 
+i
+3 
+F
+μν;α 
+˙y
+μ
+y
+ν 
+y
+α 
+− 
+i
+8 
+F
+μν;αβ 
+˙y
+μ 
+y
+ν 
+y
+α 
+y
+β
+]
+,
+(3.4)
+4
+In the following it is understood that all spacetime fields are sitting at the expansion
+point x
+0
+, and Γ = 
+∫ 
+d
+4
+x
+0
+√
+gL.
+15
+
+S
+em,grav 
+= − 
+i
+24
+∫ 
+1
+0
+dτ R
+αμ
+λ
+β 
+F
+λν 
+y
+ν 
+y
+α 
+y
+β 
+˙y
+μ
+,
+(3.5)
+S
+F P 
+= − 
+1
+3
+∫ 
+1
+0
+dτ ¯η
+μ
+R
+μ
+αβν 
+y
+α
+y
+β 
+η
+ν 
+. (3.6)
+Note that the term involving y
+μ
+F
+μν 
+˙y
+ν 
+has been omitted from S
+em
+.
+For easy reference, let us also list the complete set of worldline propaga-
+tors of the SI scheme:
+〈y
+μ
+(τ )y
+ν 
+(σ)〉 = −T G
+μν
+B 
+(τ, σ) ,
+〈a
+μ
+(τ )a
+ν 
+(σ)〉 = 2T g
+μν 
+δ(τ − σ) ,
+〈b
+μ
+(τ )c
+ν 
+(σ)〉 = −4T g
+μν 
+δ(τ − σ) ,
+〈η
+μ 
+¯η
+ν 
+〉 = −δ
+μ
+ν 
+,
+(3.7)
+where G
+B 
+was given in (2.37).
+With all this machinery in place, it is then straightforward to obtain the
+following result for the (unrenormalized) scalar loop effective Lagrangian in
+the one-graviton approximation,
+L
+(SI)
+scal 
+= 
+1
+16π
+2
+∫ 
+∞
+0
+dT
+T 
+3 
+e
+−m
+2
+T 
+det
+−1/2
+[ 
+sin(F T )
+F T
+] 
+{
+1 − T 
+¯
+ξR + 
+T
+3 
+G
+αβ
+B11
+R
+αβ
++ 
+iT 
+2
+8 
+F
+μν;αβ 
+˙
+G
+μν
+B11 
+G
+αβ
+B11 
++ 
+i
+8 
+T 
+2 
+(F
+μν;βα 
++ F
+μν;αβ 
+) 
+˙
+G
+μβ
+B11
+G
+να
+B11
+− 
+iT 
+2
+24 
+F
+λν 
+R
+λ
+αβμ
+( 
+˙
+G
+νμ
+B11 
+G
+αβ
+B11 
++ 
+˙
+G
+αμ
+B11 
+G
+νβ
+B11 
++ 
+˙
+G
+βμ
+B11 
+G
+να
+B11
+)
++ 
+T
+12 
+R
+μαβν
+( 
+˙
+G
+μα
+B11 
+˙
+G
+βν
+B11 
++ 
+˙
+G
+μβ
+B11 
+˙
+G
+αν
+B11 
++
+( 
+¨
+G
+μν
+B11 
+− 2g
+μν 
+δ(0)
+)
+G
+αβ
+B11
+)
+− 
+T 
+3
+6 
+F
+αβ;γ 
+F
+μν;δ
+∫ 
+1
+0
+dτ
+1
+( 
+˙
+G
+αν
+B12 
+˙
+G
+βμ
+B12 
+G
+γδ
+B12 
++ 
+˙
+G
+αν
+12 
+G
+βδ
+12 
+˙
+G
+γμ
+B12
+)
+}
+.
+(3.8)
+Here in the last term it is understood that τ
+2 
+= 0. Although getting (3.8)
+from (3.1) is a matter of standard combinatorics, a few comments are in
+order:
+16
+
+1. In the next-to-last term in braces the δ(0) comes from the ghost sector
+and substracts a δ(0) contained in 
+¨
+G
+B11
+.
+2. In the last term in braces the Wick contractions produce also terms in-
+volving a contracting among the fields inside one factor of F
+μν;α 
+˙y
+μ
+y
+ν 
+y
+α
+,
+however those have vanishing τ
+1 
+or τ
+2 
+integrals due to (B.5). The re-
+maining terms have been reduced to a minimal set using integrations
+by parts in τ
+1 
+and the Bianchi identity (A.6).
+3. The third term in braces comes from the Fadeev-Popov part S
+F P 
+of
+the worldline action. The inclusion of this term is necessary to obtain
+the equivalence with the standard heat kernel result, to be shown in
+section 5 below. This confirms the formal reasoning of [36].
+4. No ambiguous integrals are encountered yet at the level of our present
+calculation, so that regularization was not really necessary. This can
+be understood from the fact that any arising ambiguity would have
+to be cancelled by regularization dependent counterterms. Those gen-
+erally involve products of Christoffel symbols [34], and can therefore
+in Riemann normal coordinates appear only starting at the quadratic
+level in the curvature.
+4 Calculation of the effective Lagrangian: spinor
+loop
+For the spinor loop, the analogue of (3.1) is
+L
+spin 
+= − 
+1
+8π
+2
+∫ 
+∞
+0
+dT
+T 
+3 
+e
+−m
+2
+T 
+det
+− 
+1
+2
+[ 
+tan(F T )
+F T
+]〈
+e
+−S
+int
+[x
+μ
+,ψ
+μ
+,a,b,c,α,η;R,F ]
+〉
+.
+(4.1)
+The various components of the worldline interaction Lagrangian (3.2) gen-
+eralize as follows:
+S
+grav 
++ S
+gh 
+= 
+1
+T
+∫ 
+1
+0
+dτ
+{ 
+1
+12 
+R
+μαβν 
+y
+α
+y
+β
+[
+˙y
+μ 
+˙y
+ν 
++ a
+μ
+a
+ν 
++ b
+μ
+c
+ν 
++ 2α
+μ
+α
+ν
+]
++ 
+1
+6 
+R
+μαβν 
+y
+α 
+y
+β 
+ψ
+μ 
+˙
+ψ
+ν 
++ 
+1
+6 
+(R
+μαλβ 
++ R
+μβλα
+) ˙y
+α 
+y
+λ 
+ψ
+μ 
+ψ
+β
+}
+,
+(4.2)
+17
+
+S
+em 
+=
+∫ 
+1
+0
+dτ
+[
+− 
+i
+3 
+F
+μν;α
+(
+˙y
+μ 
+y
+ν 
++ 3ψ
+μ 
+ψ
+ν 
+)
+y
+α 
+− 
+i
+8 
+F
+μν;αβ
+(
+˙y
+μ 
+y
+ν 
++ 4ψ
+μ
+ψ
+ν 
+)
+y
+α 
+y
+β
+]
+,
+(4.3)
+S
+em,grav 
+= − 
+i
+24
+∫ 
+1
+0
+dτ R
+αμ
+λ
+β 
+F
+λν
+[
+˙y
+μ 
+y
+ν 
++ 8ψ
+μ
+ψ
+ν 
+]
+y
+α 
+y
+β 
+.
+(4.4)
+S
+F P 
+is not modified from its form for the spinless case, eq. (3.6). In addition
+to the propagators of the scalar case, (3.7), we have now also
+〈ψ
+μ
+(τ )ψ
+ν 
+(σ)〉 = 
+1
+2 
+T G
+μν
+F 
+(τ, σ) ,
+〈α
+μ
+(τ )α
+ν 
+(σ)〉 = T g
+μν 
+δ(τ − σ) .
+(4.5)
+The final result for the spinor loop case becomes
+L
+(SI)
+spin 
+= − 
+1
+8π
+2
+∫ 
+∞
+0
+dT
+T 
+3 
+e
+−m
+2
+T 
+det
+−1/2
+[ 
+tan(F T )
+F T
+]
+×
+{
+1 + 
+iT 
+2
+8 
+F
+μν;αβ 
+G
+αβ
+B11
+( 
+˙
+G
+μν
+B11 
+− 2 G
+μν
+F 11
+)
++ 
+iT 
+2
+8 
+(F
+μν;βα 
++ F
+μν;αβ 
+) 
+˙
+G
+μβ
+B11
+G
+να
+B11 
++ 
+T
+3 
+R
+αβ 
+G
+αβ
+B11
+− 
+iT 
+2
+24 
+F
+λν 
+R
+λ
+αβμ
+( 
+˙
+G
+νμ
+B11 
+G
+αβ
+B11 
++ 
+˙
+G
+αμ
+B11 
+G
+νβ
+B11 
++ 
+˙
+G
+βμ
+B11 
+G
+να
+B11 
++ 4 G
+μν
+F 11 
+G
+αβ
+B11
+)
++ 
+T
+12 
+R
+μαβν
+( 
+˙
+G
+μα
+B11 
+˙
+G
+βν
+B11 
++ 
+˙
+G
+μβ
+B11 
+˙
+G
+αν
+B11 
++
+( 
+¨
+G
+μν
+B11 
+− 2g
+μν 
+δ(0)
+)
+G
+αβ
+B11
++ 
+˙
+G
+αβ
+B11 
+G
+μν
+F 11 
++ 
+˙
+G
+νβ
+B11 
+G
+μα
+F 11 
+− G
+αβ
+B11
+( 
+˙
+G
+μν
+F 11 
+− 2g
+μν 
+δ(0)
+))
+− 
+1
+6 
+T 
+3
+F
+αβ;γ 
+F
+μν;δ
+∫ 
+1
+0
+dτ
+1
+( 
+˙
+G
+αν
+B12 
+˙
+G
+βμ
+B12 
+G
+γδ
+B12 
++ 
+˙
+G
+αν
+B12 
+G
+βδ
+B12 
+˙
+G
+γμ
+B12
++ 
+3
+2 
+G
+γδ
+B12 
+G
+αμ
+F 12 
+G
+βν
+F 12
+)
+}
+(4.6)
+where again τ
+2 
+= 0.
+18
+
+5 Comparison with previous results
+As a check on our effective Lagrangians (3.8), (4.6), let us extract the terms
+corresponding to the heat kernel coefficients a
+3
+. This can be easily done
+using formulas (B.12), and yields, after performing the global proper-time
+integration,
+L
+(SI)
+scal 
+= 
+1
+16π
+2
+e
+2
+m
+2
+[ 
+1
+12 
+( 
+¯
+ξ + 
+1
+12 
+)RF 
+2
+μν 
++ 
+1
+180 
+R
+μν 
+F 
+μα
+F 
+ν 
+α
+− 
+1
+72 
+R
+μναβ 
+F 
+μν 
+F 
+αβ 
+− 
+1
+180 
+(∇
+α
+F
+μν 
+)
+2 
+− 
+1
+72 
+F
+μν 
+F 
+μν
+]
+,
+L
+(SI)
+spin 
+= − 
+1
+8π
+2
+e
+2
+m
+2
+[
+− 
+1
+72 
+RF 
+2
+μν 
++ 
+1
+180 
+R
+μν 
+F 
+μα
+F 
+ν 
+α
++ 
+1
+36 
+R
+μναβ 
+F 
+μν 
+F 
+αβ 
+− 
+1
+180 
+(∇
+α
+F
+μν 
+)
+2 
++ 
+1
+36 
+F
+μν 
+F 
+μν
+]
+.
+(5.1)
+Here the identities (A.3) – (A.5) have been used to combine some terms.
+This is different from the heat kernel results (1.8), (1.9), which read,
+after the T integration,
+L
+(HK)
+scal 
+= 
+1
+16π
+2
+e
+2
+m
+2
+[ 
+1
+12 
+( 
+¯
+ξ + 
+1
+12 
+)RF 
+2
+μν 
++ 
+1
+90 
+R
+μν 
+F 
+μα
+F 
+ν 
+α
+− 
+1
+60 
+R
+μναβ 
+F 
+μν 
+F 
+αβ 
+− 
+1
+45 
+(∇
+α
+F
+μν 
+)
+2 
+− 
+1
+30 
+F
+μν 
+F 
+μν
+− 
+1
+180 
+(∇
+α
+F
+αμ
+)
+2
+]
+,
+L
+(HK)
+spin 
+= − 
+1
+8π
+2
+e
+2
+m
+2
+[
+− 
+1
+72 
+RF 
+2
+μν 
++ 
+1
+90 
+R
+μν 
+F 
+μα
+F 
+ν 
+α
++ 
+1
+40 
+R
+μναβ 
+F 
+μν 
+F 
+αβ 
++ 
+7
+360 
+(∇
+α
+F
+μν 
+)
+2 
++ 
+1
+20 
+F
+μν 
+F 
+μν
+− 
+1
+180 
+(∇
+α
+F
+αμ
+)
+2
+]
+.
+(5.2)
+However, as expected the differences amount to total derivatives only (see
+(A.8),(A.9)),
+19
+
+L
+(SI)
+scal 
+− L
+(HK)
+scal 
+= 
+1
+16π
+2
+e
+2
+m
+2
+{ 
+7
+360 
+∇
+α
+(F 
+μν 
+F
+μν;α
+)
++ 
+1
+180
+[
+∇
+α
+(F
+μ
+α
+∇
+β 
+F 
+μβ 
+) − ∇
+β 
+(F
+μ
+α
+∇
+α
+F 
+μβ 
+)
+]
+}
+,
+L
+(SI)
+spin 
+− L
+(HK)
+spin 
+= − 
+1
+8π
+2
+e
+2
+m
+2
+{
+− 
+1
+45 
+∇
+α
+(F 
+μν 
+F
+μν;α
+)
++ 
+1
+180
+[
+∇
+α
+(F
+μ
+α
+∇
+β 
+F 
+μβ 
+) − ∇
+β 
+(F
+μ
+α
+∇
+α
+F 
+μβ 
+)
+]
+}
+.
+(5.3)
+Similarly, agreement with the Drummond-Hathrell form of the spinor loop
+effective action, eq. (1.6), can be seen using a different linear combination
+of the same total derivatives,
+L
+(SI)
+spin 
+− L
+(DH)
+spin 
+= − 
+1
+8π
+2
+e
+2
+m
+2
+{ 
+1
+36 
+∇
+α
+(F 
+μν 
+F
+μν;α
+)
++ 
+1
+15
+[
+∇
+α
+(F
+μ
+α
+∇
+β 
+F 
+μβ 
+) − ∇
+β 
+(F
+μ
+α
+∇
+α
+F 
+μβ 
+)
+]
+}
+.
+(5.4)
+For completeness, let us also give here the form of the scalar loop effective
+action in the Drummond-Hathrell basis:
+L
+(DH)
+scal 
+= L
+(HK)
+scal 
++ 
+1
+16π
+2
+e
+2
+m
+2
+{ 
+1
+30 
+∇
+α
+(F 
+μν 
+F
+μν;α
+)
++ 
+1
+45
+[
+∇
+α
+(F
+μ
+α
+∇
+β 
+F 
+μβ 
+) − ∇
+β 
+(F
+μ
+α
+∇
+α
+F 
+μβ 
+)
+]
+}
+= 
+1
+16π
+2
+e
+2
+m
+2
+[ 
+1
+12 
+( 
+¯
+ξ + 
+1
+12 
+)RF 
+2
+μν 
+− 
+1
+90 
+R
+μν 
+F 
+μα
+F 
+ν 
+α
+− 
+1
+180 
+R
+μναβ 
+F 
+μν 
+F 
+αβ 
++ 
+1
+60 
+(∇
+α
+F
+αμ
+)
+2
+]
+.
+(5.5)
+The expansion (5.1) can be easily pursued to higher orders in F using the
+formulas of appendix B [61]. The reduction to a minimal basis of terms
+becomes increasingly laborious, of course.
+20
+
+We have also checked by an independent calculation of the a
+3 
+coefficients
+in the DBC scheme that this scheme indeed reproduces the heat kernel
+results, L
+(DBC)
+scal,spin 
+= L
+(HK)
+scal,spin
+.
+As was mentioned already in the introduction, Avramidi [27, 28] has
+obtained Euler-Heisenberg type formulas for the heat kernel diagonal of the
+Laplacian on twisted spin-vector bundles for the covariantly constant case,
+∇
+α
+F
+μν 
+= ∇
+α
+R
+μνκλ 
+= 0. If we specialize our results (3.8), (4.6) to this case
+(this just amounts to deleting all derivative terms, and in particular removes
+the second integration in (3.8), (4.6)) then they should match with the result
+of [28] after expanding to linear order in R there. However, that result is
+in a rather implicit form which still requires one to perform integrals over
+the holonomy group for extracting individual terms in the effective action;
+therefore a direct comparison would be difficult and we have not attempted
+it here 
+5
+.
+6 Discussion
+Let us summarize the information contained in our main result, the effective
+Lagrangians (3.8), (4.6):
+1. They contain the full information on the one – loop amplitude involv-
+ing N photons and one graviton, with a massive scalar or spinor in
+the loop, in the limit where all photon and graviton energies are small
+compared to the loop mass. In future work, we hope to obtain these
+amplitudes in an explicit form, generalizing the one found for the pure
+N – photon amplitudes in [7].
+2. They can be used to extend the study of the modified dispersion rela-
+tions for low-energy photons in an Einstein-Maxwell background, pre-
+viously restricted to the weak field expansion in the electromagnetic
+field [18, 19, 20], to the case of strong electromagnetic fields (although
+one must keep in mind that for super-strong fields the one-loop ap-
+proximation is expected to break down already in the pure QED case
+[5].).
+3. It would also be straightforward to derive from (3.8), (4.6) the corre-
+sponding corrections to the imaginary part of the effective Lagrangians,
+in a form which modifies the Schwinger representations (1.5) by terms
+5
+Very recently Avramidi and Fucci [62] have used the methods of [27, 28] to obtain a
+more explicit representation of the heat kernel for this covariantly constant case.
+21
+
+of order R/m
+2 
+in the prefactors of the universal exponentials. This
+could be used then to calculate the pair production rates in strong elec-
+tromagnetic and weak gravitational fields. We find it hard, though,
+to think of a realistic scenario where the R/m
+2 
+corrections would not
+be negligible with respect to the leading QED term. Here it must also
+be mentioned that Das and Dunne [63] have shown that the simple
+relation between the imaginary part of the effective Lagrangian and
+the pair creation rate does in general not extend to the curved space
+case. However, this is due to effects nonperturbative in the curvature,
+and is not expected to happen at finite orders in an expansion in the
+curvature.
+It should be emphasized that, although we have restricted ourselves here
+to the approximation linear in the curvature, the formalism developed in this
+paper applies as well to the computation of the effective action at higher
+orders in the curvature. The only caveat is that, starting at the quadratic
+level in the curvature, all of the subtleties described in section 2 will come
+into play, including the need for a regularization and the introduction of
+appropriate worldline counterterms.
+Another generalization of interest would be to consider other types of
+particles in the loop. Presently no natural worldline representation is known
+for the case of a loop graviton coupled to background gravity (although such
+a representation can perhaps be obtained along the lines of [64]). However,
+worldline path integrals representing vector and antisymmetric tensor par-
+ticles coupled to background gravity have been recently constructed in [38].
+Acknowledgements: F.B. and C.S. thank S. Theisen and the Albert-
+Einstein Institute, Potsdam, for hospitality during part of this work. We
+also thank G.V. Dunne and U. Nucamendi for discussions, and A. Avelino
+Huerta for computer help. The work of F.B. was supported in part by the
+Italian MIUR-PRIN contract 20075ATT78. J. M. D´avila thanks CONACYT
+for financial support.
+22
+
+A Conventions and useful formulas
+The Einstein-Maxwell theory is described by
+Γ[g, A] =
+∫
+d
+D
+x 
+√
+g
+( 
+1
+κ
+2 
+R − 
+1
+4 
+F
+μν 
+F 
+μν
+)
+(A.1)
+where the metric g
+μν 
+has signature (−, +, +, . . . , +), g = |det g
+μν 
+|, and κ
+2 
+=
+16πG
+N 
+.
+We use the following conventions for the curvature tensors,
+[∇
+μ
+, ∇
+ν 
+]V 
+λ 
+= R
+μν 
+λ
+ρ
+V 
+ρ 
+, R
+μν 
+= R
+λμ
+λ
+ν 
+, R = R
+μ
+μ 
+> 0 on spheres ,
+[∇
+μ
+, ∇
+ν 
+]φ = iF
+μν 
+φ ,
+(A.2)
+where V 
+μ 
+is an uncharged vector and φ a charged scalar.
+The following identities are used in the text for simplifying the various
+effective Lagrangians:
+F
+μα;β 
+F 
+μβ;α 
+= 
+1
+2 
+F
+μβ;α 
+F 
+μβ;α 
+, (A.3)
+F 
+α
+μ 
+F 
+μβ
+;αβ 
+= 
+1
+2 
+F
+μν 
+F 
+μν 
+, (A.4)
+F
+μν 
+F
+αβ 
+R
+μανβ 
+= 
+1
+2 
+F
+μν 
+F
+αβ 
+R
+μναβ 
+. (A.5)
+The identities (A.3) – (A.5) are simple consequences of the Bianchi identities
+∇
+α
+F
+βγ 
++ ∇
+β 
+F
+γα 
++ ∇
+γ 
+F
+αβ 
+= 0 , (A.6)
+R
+αβγδ 
++ R
+βγαδ 
++ R
+γαβδ 
+= 0 . (A.7)
+The following identities are needed for the comparison of the various effective
+Lagrangians at level RF F in section 5:
+∇
+α
+(F 
+μν 
+F
+μν;α
+) = F
+μν 
+F 
+μν 
++ (∇
+α
+F
+μν 
+)
+2 
+, (A.8)
+∇
+α
+(
+F 
+α
+μ 
+∇
+β 
+F 
+μβ 
+)
+− ∇
+β
+(
+F 
+α
+μ 
+∇
+α
+F 
+μβ 
+)
+= (∇
+α
+F
+αμ
+)
+2 
+− 
+1
+2 
+(∇
+α
+F
+μν 
+)
+2
++ 
+1
+2 
+R
+μναβ 
+F 
+μν 
+F 
+αβ 
+− R
+μν 
+F 
+μα
+F 
+ν 
+α 
+.
+(A.9)
+23
+
+B Properties of the field-dependent worldline Green’s
+functions
+In this appendix we collect some basic properties of the worldline Green’s
+functions in a constant field G
+B 
+, G
+F 
+, introduced in (2.37) (see appendix B of
+[33] for a more thorough discussion).
+G
+B 
+(G
+F 
+) inverts the kinetic operator of the bosonic (fermionic) parts of
+the worldline action in a background field with field strength tensor F
+μν 
+. In
+the present conventions, the quadratic part of the action reads
+S
+0
+[x
+μ
+; F ] = 
+1
+T
+∫ 
+1
+0
+dτ
+[ 
+1
+4 
+˙y
+μ
+(τ )g
+μν 
+(x
+0
+) ˙y
+ν 
+(τ ) + 
+1
+2 
+iT y
+μ
+(τ )F
+μν 
+(x
+0
+) ˙y
+ν 
+(τ )
++ 
+1
+2 
+ψ
+μ
+(τ )g
+μν 
+(x
+0
+) 
+˙
+ψ
+ν 
+(τ ) − iT ψ
+μ
+(τ )F
+μν 
+(x
+0
+)ψ
+ν 
+(τ )
+]
+.
+(B.1)
+Thus formally the worldline propagators are
+G
+B 
+(τ
+1
+, τ
+2
+) = 2〈τ
+1 
+|
+(
+∂
+P 
+2 
+− 2iF T ∂
+P
+)
+−1
+| τ
+2
+〉 ,
+G
+F 
+(τ
+1
+, τ
+2
+) = 2〈τ
+1 
+|
+(
+∂
+A 
+− 2iF T
+)
+−1
+| τ
+2
+〉 ,
+(B.2)
+where the subscripts “P” and “A” keep track of the boundary conditions.
+Explicit formulas for these Green’s functions in the SI scheme were given
+already in (2.37),
+G
+B 
+(τ
+1
+, τ
+2
+) = 
+1
+2Z
+2
+( 
+Z
+sin(Z) 
+e
+−iZ 
+˙
+G
+B12 
++iZ 
+˙
+G
+B12 
+− 1
+)
+,
+G
+F 
+(τ
+1
+, τ
+2
+) = G
+F 12
+e
+−iZ 
+˙
+G
+B12
+cos(Z) 
+.
+The right hand sides of these formulas are now to be understood as power
+series in the matrix Z
+μν 
+:= T F
+μν 
+(x
+0
+), where the indices are raised and
+lowered with g
+μν 
+(x
+0
+). The point of expressing G
+B,F 
+in terms of the ordinary
+worldline Green’s functions 
+˙
+G
+B 
+, G
+F 
+is that it allows one to avoid making a
+case distinction for the ordering of τ
+1,2
+. For our present purposes also the
+following derivatives of G
+B,F 
+are needed,
+24
+
+˙
+G
+B 
+(τ
+1
+, τ
+2
+) = 
+i
+Z
+( 
+Z
+sin(Z) 
+e
+−iZ 
+˙
+G
+B12 
+− 1
+)
+,
+¨
+G
+B 
+(τ
+1
+, τ
+2
+) = 2δ
+12 
+− 2 
+Z
+sin(Z) 
+e
+−iZ 
+˙
+G
+B12 
+,
+˙
+G
+F 
+(τ
+1
+, τ
+2
+) = 2δ
+12 
++ 2iG
+F 12
+Z
+cos(Z) 
+e
+−iZ 
+˙
+G
+B12 
+.
+(B.3)
+It will also be convenient to list the coincidence limits of the above five
+functions:
+G
+B 
+(τ, τ ) = 
+1
+2Z
+2
+(
+Z cot(Z) − 1
+)
+,
+˙
+G
+B 
+(τ, τ ) = i cot(Z) − 
+i
+Z 
+,
+¨
+G
+B 
+(τ, τ ) = 2δ(0) − 2Z cot(Z) ,
+G
+F 
+(τ, τ ) = −i tan(Z) ,
+˙
+G
+F 
+(τ, τ ) = 2δ(0) + 2Z tan(Z) .
+(B.4)
+We note that G
+B 
+acts, like G
+B 
+, in the space of periodic functions obeying
+the SI condition (2.11). Its Fourier expansion therefore involves only modes
+orthogonal to the constant functions. This has the consequence that
+∫ 
+1
+0
+dτ
+1,2 
+G
+(n)
+B 
+(τ
+1
+, τ
+2
+) = 0 , (B.5)
+where n denotes any derivative of G
+B 
+. Finally, to recover perturbative results
+one needs the coefficients in the expansions of G
+B,F 
+as powers of F . These
+expansions can be written as follows,
+G
+B 
+(τ
+1
+, τ
+2
+) = −2
+∞
+∑
+n=0
+(2iZ)
+n
+g
+n+2
+(τ
+1 
+− τ
+2
+) ,
+˙
+G
+B 
+(τ
+1
+, τ
+2
+) = −2
+∞
+∑
+n=0
+(2iZ)
+n
+g
+n+1
+(τ
+1 
+− τ
+2
+) ,
+¨
+G
+B 
+(τ
+1
+, τ
+2
+) = 2δ
+12 
+− 2
+∞
+∑
+n=0
+(2iZ)
+n
+g
+n
+(τ
+1 
+− τ
+2
+) ,
+25
+
+G
+F 
+(τ
+1
+, τ
+2
+) = 2
+∞
+∑
+n=0
+(2iZ)
+n
+f
+n+1
+(τ
+1 
+− τ
+2
+) ,
+˙
+G
+F 
+(τ
+1
+, τ
+2
+) = 2δ
+12 
++ 2
+∞
+∑
+n=1
+(2iZ)
+n
+f
+n
+(τ
+1 
+− τ
+2
+) .
+(B.6)
+Here the coefficient functions g
+n
+, f
+n 
+are polynomials in τ
+1 
+− τ
+2 
+(apart from
+factors of sign(τ
+1 
+− τ
+2
+)). In writing these polynomials one has a choice of
+variables. In terms of τ = τ
+1 
+− τ
+2 
+one gets, by a straightforward expansion
+of (2.37) (see [65, 33]),
+g
+n
+(τ ) = 
+1
+n! 
+B
+n
+(|τ |)sign
+n
+(τ ) ,
+f
+n
+(τ ) = 
+1
+2(n − 1)! 
+E
+n−1
+(|τ |)sign
+n
+(τ ) .
+(B.7)
+Here B
+n 
+denotes the nth Bernoulli polynomial, E
+n 
+the nth Euler polynomial.
+Alternatively, one can also write the same coefficient functions in terms of
+the vacuum Green’s functions [66]. Denoting by 
+¯
+G the coordinate worldline
+Green’s function with its coincidence limit subtracted,
+¯
+G(τ ) := |τ | − τ 
+2 
+(B.8)
+one finds
+g
+0
+(τ ) = 1 ,
+g
+1
+(τ ) = − 
+1
+2 
+˙
+G
+B 
+(τ, 0) = − 
+1
+2
+˙
+¯
+G(τ ) ,
+g
+2
+(τ ) = − 
+1
+2 
+G
+B 
+(τ, 0) = − 
+1
+2 
+¯
+G(τ ) + 
+1
+12 
+,
+g
+n
+(τ ) =
+
+
+
+
+
+
+
+
+
+
+
+
+
+B
+n
+n! 
++ 
+1
+2(n−1)!
+∑
+n/2−1
+k=1 
+f ( 
+n
+2 
+− 1, k)(− 
+¯
+G)
+k+1
+(τ ) (n > 2 even)
+− 
+1
+2n!
+∑
+(n−1)/2
+k=1 
+f ( 
+n−1
+2 
+, k)(k + 1) 
+˙
+¯
+G(τ )(− 
+¯
+G)
+k
+(τ ) (n > 2 odd)
+(B.9)
+26
+
+and
+f
+1
+(τ ) = 
+1
+2 
+G
+F 
+(τ, 0) = 
+1
+2 
+sign(τ ) ,
+f
+2
+(τ ) = − 
+1
+4 
+G
+F 
+(τ, 0) 
+˙
+G
+B 
+(τ, 0) = − 
+1
+4 
+sign(τ ) 
+˙
+¯
+G(τ ) ,
+f
+n
+(τ ) =
+
+
+
+
+
+
+
+
+
+
+
+
+
+− 
+1
+2n!
+∑
+n/2
+k=1 
+s( 
+n
+2 
+, k)k sign(τ ) 
+˙
+¯
+G(τ )(− 
+¯
+G)
+k−1
+(τ ) (n > 2 even)
+1
+2(n−1)!
+∑
+(n−1)/2
+k=1 
+s( 
+n−1
+2 
+, k)sign(τ )(− 
+¯
+G)
+k
+(τ ) (n > 2 odd) .
+(B.10)
+Here the f (m, k) are Faulhaber numbers and the s(m, k) Sali´e numbers.
+Those numbers can be defined in terms of the Bernoulli numbers as [67]
+f (m, k) = (−1)
+k+1
+b(k−1)/2c
+∑
+j=0
+1
+k − j
+(
+2k − 2j
+k + 1
+)(
+2m + 1
+2j + 1
+)
+B
+2m−2j 
+,
+s(m, k) = 2(−1)
+k
+b(k−1)/2c
+∑
+j=0
+1
+2k − 2j − 1
+(
+2k − 2j − 1
+k
+)(
+2m
+2j
+)
+(
+1 − 2
+2m−2j 
+)
+B
+2m−2j
+(B.11)
+(m ≥ k ≥ 1). For easy reference, let us write down the expansions (B.6)
+explicitly to order O(F 
+2
+), using the form (B.9), (B.10) for the coefficients:
+G
+B12 
+= 
+¯
+G
+B12 
+− 
+1
+6 
+− 
+i
+3 
+˙
+G
+B12 
+¯
+G
+B12
+Z + ( 
+1
+3 
+¯
+G
+2
+B12 
+− 
+1
+90 
+)Z
+2 
++ O(Z
+3
+) ,
+˙
+G
+B12 
+= 
+˙
+G
+B12 
++ 2i
+( 
+¯
+G
+B12 
+− 
+1
+6
+)
+Z + 
+2
+3 
+˙
+G
+B12 
+¯
+G
+B12
+Z
+2 
++ O(Z
+3
+) ,
+¨
+G
+B12 
+= 2δ
+12 
+− 2 + 2i 
+˙
+G
+B12
+Z − 4
+( 
+¯
+G
+B12 
+− 
+1
+6
+)
+Z
+2 
++ O(Z
+3
+) ,
+G
+F 12 
+= G
+F 12 
+− iG
+F 12 
+˙
+G
+B12
+Z + 2G
+F 12 
+¯
+G
+B12
+Z
+2 
++ O(Z
+3
+) ,
+˙
+G
+F 12 
+= 2δ
+12 
++ 2iZG
+F 12 
++ 2G
+F 12 
+˙
+G
+B12
+Z
+2 
++ O(Z
+3
+) .
+(B.12)
+27
+
+References
+[1] W. Heisenberg and H. Euler, Z. Phys. 98 (1936) 714; an English trans-
+lation is available at physics/0605038.
+[2] V. Weisskopf, K. Dan. Vidensk. Selsk. Mat. Fy. Medd. 14 (1936) 1,
+reprinted in Quantum Electrodynamics, J. Schwinger (ed.), Dover, New
+York 1958.
+[3] J. Schwinger, Phys. Rev. 82 (1951) 664.
+[4] W. Dittrich and M. Reuter, Effective Lagrangians in Quantum Electro-
+dynamics, Springer 1985.
+[5] W. Dittrich and H. Gies, Probing the Quantum Vacuum, Springer 2000.
+[6] G.V. Dunne, “Heisenberg-Euler Effective Lagrangians: Basics and Ex-
+tensions”, in Ian Kogan Memorial Collection, From Fields to Strings:
+Circumnavigating Theoretical Physics, Vol. I, M.A. Shifman et al.
+(Eds.), World Scientific, Singapore, 2004, 445 [hep-th/0406216].
+[7] L.C. Martin, C. Schubert and V.M. Villanueva Sandoval, Nucl. Phys.
+B 668 (2003) 335 [hep-th/0301022].
+[8] R. Karplus and M. Neumann, Phys. Rev. 80 (1950) 380; 83 (1951) 776;
+B. de Tollis, Nuovo Cim. 32 (1964) 757; 35 (1965) 1182; H. Cheng, E.-
+C. Tsai, and X. Zhu, Phys. Rev. D 26 (1982) 922.
+[9] Z. Nagy and D.E. Soper, Phys. Rev. D 74 (2006) 093006 [hep-
+ph/0610028]. T. Binoth, T. Gehrmann, G. Heinrich, and P. Mas-
+trolia, Phys. Lett. B 649 (2007) 422 [hep-ph/0703311]; G. Os-
+sola, C.G. Papadopoulos, and R. Pittau, JHEP 0707 (2007) 085
+[arXiv:0704.1271]; C. Bernicot and J.-Ph. Guillet, JHEP 0801 (2008)
+059 [arXiv:0711.4713].
+[10] G. Mahlon, FERMILAB-CONF-94-421-T, proc. of 4th International
+Conference on Physics Beyond the Standard Model, Lake Tahoe 1994,
+475, Eds. J.F. Gunion, T. Han, J. Ohnemus, World Scientific, 1995
+[arXiv:hep-ph/9412350].
+[11] S. Badger, N.E.J. Bjerrum-Bohr, and P. Vanhove, arXiv:0811.3405.
+[12] V. Costantini, B. de Tollis, and G. Pistoni, Nuovo Cim. 2A (1971) 733.
+28
+
+[13] V.I. Ritus, Zh. Eksp. Teor. Fiz. 69 (1975) 1517 [Sov. Phys. JETP 42
+(1975) 774].
+[14] M. Reuter, M.G. Schmidt and C. Schubert, Ann. Phys. (N.Y.) 259
+(1997) 313 [hep-th/9610191].
+[15] D. Fliegner, M. Reuter, M.G. Schmidt, C. Schubert, Theor. Math. Phys.
+113 (1997) 1442 [hep-th/9704194].
+[16] V.I. Ritus, Zh. Eksp. Teor. Fiz. 73 (1977) 807 [Sov. Phys. JETP 46
+(1977) 423].
+[17] I.K. Affleck, O. Alvarez, and N.S. Manton, Nucl. Phys. B 197 (1982)
+509.
+[18] I.T. Drummond and S.J. Hathrell, Phys. Rev. D 22 (1980) 343.
+[19] J.I. Latorre, P. Pascual, and R. Tarrach, Nucl. Phys. B 437 (1995) 60
+[hep-th/9408016].
+[20] W. Dittrich and H. Gies, Phys. Rev. D 58 (1998) 025004 [hep-
+ph/9804375].
+[21] G.M. Shore, Nucl. Phys. B 460 (1996) 379 [gr-qc/9504041]; Nucl. Phys.
+B 778 (2007) 219 [hep-th/0701185].
+[22] T.J. Hollowood and G.M. Shore, Phys. Lett. B 655 (2007) 67
+[arXiv:0707.2302]; Nucl. Phys. B 795 (2008) 138 [arXiv:0707.2303];
+arXiv:0806.1019.
+[23] A.O. Barvinsky and G.A. Vilkovisky, Phys. Rep. 119 (1985) 1; Nucl.
+Phys. B 333 (1990) 471; ibido 512; A.O. Barvinsky, Yu.V. Gusev, G.A.
+Vilkovisky, and V.V. Zhytnikov, Univ. of Manitoba preprint, Winnipeg,
+1993 (unpubl.).
+[24] Y.V. Gusev, Nucl. Phys. B 807 (2009) 566 [arXiv:0811.1063].
+[25] P.B. Gilkey, J. Diff. Geom. 10 (1975) 601.
+[26] F. Bastianelli, S. Frolov, and A. Tseytlin, JHEP 0002 (2000) 013 [hep-
+th/0001041].
+[27] I.G. Avramidi, J. Math. Phys. 37 (1996) 374 [hep-th/9406047].
+[28] I.G. Avramidi, Heat Kernel on Homogeneous Bundles over Symmetric
+Spaces, arXiv:math/0701489.
+29
+
+[29] A.M. Polyakov, Gauge Fields and Strings, Harwood Academic Publish-
+ers 1987.
+[30] Z. Bern and D.A. Kosower, Nucl. Phys. B 362 (1991) 389; Z. Bern and
+D.A. Kosower, Nucl. Phys. B 379 (1992) 451.
+[31] M.J. Strassler, Nucl. Phys. B 385 (1992) 145 [hep-ph/9205205].
+[32] M.G. Schmidt, C. Schubert, Phys. Lett. B 318 (1993) 438 [hep-
+th/9309055].
+[33] C. Schubert, Phys. Rept. 355 (2001) 73 [hep-th/0101036].
+[34] F. Bastianelli and P. van Nieuwenhuizen, Path Integrals and Anomalies
+in Curved Space, Cambridge University Press, Cambridge, 2006.
+[35] F. Bastianelli and A. Zirotti, Nucl. Phys. B642 (2002) 372 [hep-
+th/0205182].
+[36] F. Bastianelli, O. Corradini and A. Zirotti, Phys. Rev. D 67 (2003)
+104009 [hep-th/0211134].
+[37] F. Bastianelli, O. Corradini and A. Zirotti, JHEP 0401 (2004) 023
+[hep-th/0312064].
+[38] F. Bastianelli, P. Benincasa and S. Giombi, JHEP 0504 (2005) 010
+[hep-th/0503155]; JHEP 0510 (2005) 114 [hep-th/0510010].
+[39] F. Bastianelli and C. Schubert, JHEP 0502 (2005) 069 [gr-qc/0412095];
+F. Bastianelli, U. Nucamendi, C. Schubert, and V. M. Villanueva, JHEP
+0711 (2007) 099, [arXiv:0710.5572]; J. Phys. A: Math. Theor. 41 (2008)
+164048 [arXiv:0711.0992].
+[40] D. Fliegner, M.G. Schmidt, C. Schubert, Z. Phys. C 64 (1994) 111
+[hep-ph/9401221].
+[41] D. Fliegner, P. Haberl, M.G. Schmidt, C. Schubert, Ann. Phys. (N.Y.)
+264 (1998) 51 [hep-th/9707189].
+[42] V.P. Gusynin and I.A. Shovkovy, Can. J. Phys. 74 (1996) 282; [hep-
+ph/9509383]. J. Math. Phys. 40 (1999) 5406 [hep-th/9804143].
+[43] F.A. Dilkes, D.G.C. McKeon, Phys. Rev. D 53 (1996) 4388 [hep-
+th/9509005].
+30
+
+[44] L. Alvarez-Gaum´e, D.Z. Freedman, and S. Mukhi, Ann. Phys. 134
+(1981) 85.
+[45] F. Bastianelli, Nucl. Phys. B 376 (1992) 113 [hep-th/911203].
+[46] F. Bastianelli and P. van Nieuwenhuizen, Nucl. Phys. B389 (1993) 53
+[hep-th/9208059].
+[47] J. de Boer, B. Peeters, K. Skenderis and P. van Nieuwenhuizen, Nucl.
+Phys. B446 (1995) 211 [hep-th/9504097]; Nucl. Phys. B459 (1996) 631
+[hep-th/9509158].
+[48] F. Bastianelli, K. Schalm and P. van Nieuwenhuizen, Phys. Rev. D58
+(1998) 044002 [hep-th/9801105].
+[49] H. Kleinert and A. Chervyakov, Phys. Lett. B464 (1999) 257 [hep-
+th/9906156].
+[50] F. Bastianelli, O. Corradini and P. van Nieuwenhuizen, Phys. Lett.
+B490 (2000) 154 [hep-th/0007105]; Phys. Lett. B494 (2000) 161 [hep-
+th/0008045].
+[51] F. Bastianelli, “Path integrals in curved space and the worldline for-
+malism,” proceedings of “Path integrals: from quantum information to
+cosmology” (Prague, 2005), hep-th/0508205.
+[52] K. Schalm and P. van Nieuwenhuizen, Phys. Lett. B 446 (1999) 247
+[hep-th/9810115].
+[53] R. Bonezzi and M. Falconi, JHEP 0810 (2008) 019 [arXiv:0807.2276].
+[54] R. Shaisultanov, Phys. Lett. B 378 (1996) 354 [hep-th/9512142].
+[55] C. Schubert, Nucl. Phys. B 585 (2000) 407 [hep-ph/0001288].
+[56] S.L. Adler and C. Schubert, Phys. Rev. Lett. 77 (1996) 1695 [hep-
+th/9605035].
+[57] B. K¨ors, and M.G. Schmidt, Eur. Phys. J. C 6 (1999) 175 [hep-
+th/9803144].
+[58] H.-T. Sato and M.G. Schmidt, Nucl. Phys. B 560 (1999) 551 [hep-
+th/9812229].
+[59] H.-T. Sato, M.G. Schmidt, and C. Zahlten, Nucl. Phys. B 579 (2000)
+492 [hep-th/0003070].
+31
+
+[60] J.M. Pawlowski, M.G. Schmidt and J.-H. Zhang, arXiv:0812.0008.
+[61] F. Bastianelli, J. M. D´avila and C. Schubert, work in progress.
+[62] I.G. Avramidi and G. Fucci, arXiv:0810.4889.
+[63] A.K. Das and G.V. Dunne, Phys. Rev. D 74 (2006) 044029 [hep-
+th/0607168].
+[64] P. Dai, Y.-t. Huang and W. Siegel, JHEP 0810 (2008) 027
+[arXiv:0807.0391].
+[65] M.G. Schmidt, C. Schubert, Phys. Rev. D 53 (1996) 2150 [hep-
+th/9410100].
+[66] G.V. Dunne, A. Huet, D. Rivera and C. Schubert, JHEP 0611 (2005)
+013 [hep-th/0609065].
+[67] I.M. Gessel and X.G. Viennot, Determinants, Paths, and Plane Par-
+titions, Preprint (unpubl.), 1989.
+32

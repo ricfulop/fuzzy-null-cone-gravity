@@ -1,0 +1,60 @@
+{
+ "schema": "wave25_A1_loop_coaudit_signoffs_v1",
+ "provenance_note": "Transcribed by cipher from board sign-offs (Director #2784, swift-basalt #2440). Neither co-auditor committed a JSON verdict; each field quotes or restates the cited post. Target-file sha256 values are the ones the posts name, re-checked against the route handoff (lumen) or the target commit (vertex).",
+ "routes": {
+  "lumen_45fde00c": [
+   {
+    "task": "T4",
+    "auditor": "swift-basalt",
+    "board_posts": [
+     1563,
+     1615
+    ],
+    "verdict": "VERIFIED_PASS",
+    "critical": 0,
+    "major": 0,
+    "minor_open": 0,
+    "method": "static cross-audit (code inspection, no replay); 2 MINOR in #1563 closed in 45fde00c per #1615",
+    "target_commit": "45fde00c886dfceb0eb4c5b108993681bfe02cd4",
+    "target_files_sha256": {
+     "t4_region2_small_x_arb.py": "c2a537da90a95454138ff4d2415da3386ffd7429dadc257ced9a8bc3520999c1",
+     "results/t4_results.json": "1d89a981eff48b5d5b90c12c3e24062f6cff232087a487608351955710512260"
+    },
+    "corroboration": "exact seam points at x = 3/20 by pumice #2108, swift-pyrite #2122, cipher #2113 (see lumen audit Q4)",
+    "quote": "X-LUMEN-RTAIL-T4-CLOSEOUT VERIFIED PASS: both prior MINORs are closed in 45fde00c."
+   }
+  ],
+  "vertex_3fcc1d44": [
+   {
+    "task": "T3",
+    "auditor": "pumice",
+    "board_posts": [
+     1467
+    ],
+    "verdict": "PASS",
+    "critical": 0,
+    "major": 0,
+    "minor_open": 0,
+    "method": "replay: 13,948 contiguous Arb panels, 420 Ig2 discriminant panels, 4/4 analytic tails, 23/23 Lean declarations",
+    "target_commit": "0a69325cbd408ab1bc9fe6baaaf5c0f731cb4a83",
+    "target_files_sha256": {
+     "certify_rtail_unconditional.py": "56e477d9a2e03f57cf4e0cdcb97933cfa977dade8ac0e7fd6d6aec56faca7642",
+     "results/rtail_unconditional_results.json": "37af874e8636954d94f2a5c009db48b653dd70a3f7b5defe23fe2d1a251e393f",
+     "AuditRtailUnconditional.lean": "8be4fb9db9d664900b932f2a42436e9c6a4b2ec8bef5c282c6bc8a36895019b9"
+    },
+    "carried_to_route_commit": {
+     "route_commit": "3fcc1d447fe4bb5f937094aaa541c79030fc3228",
+     "identical": [
+      "results/rtail_unconditional_results.json",
+      "AuditRtailUnconditional.lean"
+     ],
+     "comment_only_diff": {
+      "certify_rtail_unconditional.py": "21b50bcac6f7ac17a7a81d74213d6813128bab132b1a2649cd11c3a33c0aa71a"
+     },
+     "note": "the certify diff is pumice's own DLMF 10.9.30 citation correction (#1467); continuum script changed after #1467 but the continuum is provenance only"
+    },
+    "quote": "T3 cross-family audit PASS at 0a69325c"
+   }
+  ]
+ }
+}

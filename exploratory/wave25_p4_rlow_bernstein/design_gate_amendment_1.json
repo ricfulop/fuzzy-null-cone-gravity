@@ -1,0 +1,9 @@
+{
+  "schema": "wave25_p4_gate_amendment_v1",
+  "amends": "design_gate.json (commit df515d6)",
+  "amendment_index": 1,
+  "committed_before_any_ladder_run": true,
+  "disclosure": "Before this amendment, one timing probe ran exact Bernstein certification on Q1_200 and Q2_200 at c1 = 28.0033. Both came out CERTIFIED (depth 7, 19 pieces, about 0.3 s each). The probe is a timing check, not a ladder result, and it is not reported as one.",
+  "clarification_Q2_FAIL": "The gate's FAIL rule must use a rigorous negative bound for Q2. Because Q2cert(x) <= Q2(x) <= U(x) on [0, 1], with U(x) = sum_{k<=D} q_k x^k + Psi x^{K+1}, a FAIL for Q2 requires an exact dyadic witness x = j/1024 with U(x) < 0. A witness where Q2cert(x) < 0 but U(x) >= 0 is recorded as OPEN, not FAIL. Q1 keeps the original rule: an exact negative value of Q1 at the witness.",
+  "unchanged": "Everything else in design_gate.json: the ladder (five values, 1500 polynomials), controls C1 to C5, the exact Bernstein certifier with depth at most 14, K = 200, the dyadic witness grid, the 60-minute one-thread budget, and the verdict rules."
+}

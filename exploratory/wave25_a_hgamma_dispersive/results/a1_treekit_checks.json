@@ -1,0 +1,286 @@
+{
+  "a1b2_dh_crosscheck": {
+    "M_over_m_squared_needed_for_agreement": "2",
+    "cr14": {
+      "fermion": "-1/360",
+      "scalar": "1/720"
+    },
+    "dh80_fermion_abs": "1/360",
+    "fermion_over_scalar": {
+      "cr14": "-2",
+      "hmrv": "-2"
+    },
+    "hmrv_M_eq_2m": {
+      "fermion": "-1/720",
+      "scalar": "1/1440"
+    },
+    "hmrv_M_eq_m": {
+      "fermion": "-1/180",
+      "scalar": "1/360"
+    },
+    "ratio_hmrv_2m_over_cr14": {
+      "fermion": "1/2",
+      "scalar": "1/2"
+    },
+    "ratio_hmrv_m_over_cr14": {
+      "fermion": "2",
+      "scalar": "2"
+    },
+    "units": "alpha/(pi m^2), coefficient of C_{mu nu rho sigma}F^{mu nu}F^{rho sigma}",
+    "verdict": "FLAG: HMRV betahat is a factor 2 below DH/CR14 in the M = 2m unit that fixes g2, f2 (factor 2 above if M = m); no single M reconciles beta with g2. Ratio fermion:scalar = -2 agrees."
+  },
+  "a1b3_heat_kernel_dh": {
+    "a4_F2_log_coefficient_e2_over_16pi2": {
+      "dirac": "1/3",
+      "dirac_over_scalar": "4",
+      "scalar": "1/12"
+    },
+    "basis": "Euclidean L_eff = sum c_X X / m^2, X in {R F^2, R_ij F_ik F_jk, R_ijkl F_ij F_kl, (nabla_i F_ij)^2}; units alpha/(pi m^2)",
+    "clifford_ok": true,
+    "dirac": {
+      "J2": "-1/30",
+      "P": "13/360",
+      "Q": "-1/360",
+      "RFF": "-1/144"
+    },
+    "dirac_over_DH80_signed": {
+      "J2": "-1",
+      "P": "-1",
+      "Q": "-1",
+      "RFF": "-1"
+    },
+    "dirac_over_scalar_Q": "-2",
+    "fit_residuals_zero": true,
+    "hmrv_M_eq_2m_over_heat_kernel_Q_abs": "1/2",
+    "scalar_conformal_xi_1_6": {
+      "J2": "-1/240",
+      "P": "1/360",
+      "Q": "1/720",
+      "RFF": "0"
+    },
+    "scalar_minimal": {
+      "J2": "-1/240",
+      "P": "1/360",
+      "Q": "1/720",
+      "RFF": "1/288"
+    },
+    "spin_curvature_sign_s": 1,
+    "unit": "A1b-3 heat-kernel (Vassilevich a_6) rederivation of Drummond-Hathrell coefficients",
+    "verdict": "Heat kernel reproduces all four DH80 Dirac coefficients (overall sign -1 = Euclidean convention) and CR14 scalar |c| = 1/720; |c_Dirac| = 1/360 alpha/(pi m^2). HMRV betahat at M = 2m is a factor 2 small: source slip in (3.60)-(3.61), not a convention."
+  },
+  "a1b4_beta_amplitude_map": {
+    "checks": {
+      "f(s,t,u) M^{++++} order beta^2": {
+        "n_points": 16,
+        "ratio_max": 1.0000000000000007,
+        "ratio_min": 0.9999999999999992
+      },
+      "g(s|t,u) M^{++--} minimal": {
+        "n_points": 16,
+        "ratio_max": 0.9999999999999999,
+        "ratio_min": 0.999999999999999
+      },
+      "g(u|s,t) M^{+-+-} order beta^2": {
+        "n_points": 16,
+        "ratio_max": 1.0000000000000007,
+        "ratio_min": 0.9999999999999992
+      },
+      "h(s,t,u) M^{+++-} order beta": {
+        "n_points": 16,
+        "ratio_max": 1.0,
+        "ratio_min": 0.999999999999999
+      }
+    },
+    "max_abs_ratio_minus_1": 9.992007221626409e-16,
+    "unit": "A1b-4 action-to-amplitude map for beta (HMRV eqs. 1.1 and 2.12), tree Feynman diagrams",
+    "verdict": "HMRV (2.12) amplitude beta equals the action coefficient of W F F in (1.1) (all four terms, 16 points each); the heat-kernel beta (A1b-3) therefore enters I_g's -4 beta^2 u/MP^2 term unchanged.",
+    "vertex_conservation_residual": 2.902492203108444e-16,
+    "weyl_trace_residual": 3.1401849173675503e-16
+  },
+  "a1b_eh_control": {
+    "graviton_pole_ratio_kit_over_hmrv": 1.0,
+    "scalar": {
+      "alpha1_over_alpha2_m4": "7/1440",
+      "alpha2_over_alpha2_m4": "1/1440",
+      "f2_units_alpha2_over_m4": "1/30",
+      "feynman_forward_f2_flip": [
+        0.03333333333333333,
+        0.0
+      ],
+      "feynman_forward_g2_elastic_pm": [
+        0.044444444444444446,
+        0.0
+      ],
+      "feynman_forward_g2_elastic_pp": [
+        0.044444444444444446,
+        0.0
+      ],
+      "fhat2_units_alpha2_over_M4_M_eq_2m": "8/15",
+      "g2_units_alpha2_over_m4": "2/45",
+      "ghat2_units_alpha2_over_M4_M_eq_2m": "32/45"
+    },
+    "spinor": {
+      "alpha1_over_alpha2_m4": "1/90",
+      "alpha2_over_alpha2_m4": "7/360",
+      "f2_units_alpha2_over_m4": "-1/15",
+      "feynman_forward_f2_flip": [
+        -0.06666666666666667,
+        0.0
+      ],
+      "feynman_forward_g2_elastic_pm": [
+        0.24444444444444444,
+        0.0
+      ],
+      "feynman_forward_g2_elastic_pp": [
+        0.24444444444444444,
+        0.0
+      ],
+      "fhat2_units_alpha2_over_M4_M_eq_2m": "-16/15",
+      "g2_units_alpha2_over_m4": "11/45",
+      "ghat2_units_alpha2_over_M4_M_eq_2m": "176/45"
+    }
+  },
+  "a3a2_stress_tensor_check": {
+    "forward_energy_densities_Tf00_Tg00": {
+      "hf+hg+": [
+        2.0,
+        2.0
+      ],
+      "hf+hg-": [
+        2.0,
+        2.0
+      ],
+      "hf-hg+": [
+        2.0,
+        2.0
+      ],
+      "hf-hg-": [
+        2.0,
+        2.0
+      ]
+    },
+    "summary": {
+      "max_abs_modulus_minus_1": 9.183549615799121e-41,
+      "max_abs_ratio_minus_1": 1.395792786396199e-40,
+      "n_points": 48
+    }
+  },
+  "a3a_fermion": {
+    "factorization": {
+      "max_rel_residue_error": 1.751180904883336e-27,
+      "n_assignments": 896,
+      "n_channel_checks": 10752,
+      "n_nonzero_amplitudes": 48,
+      "n_nonzero_residues": 288
+    },
+    "forward_limit_ratio_phased": {
+      "fgfg:++": [
+        1.0,
+        -3.660510974693141e-86
+      ],
+      "fgfg:+-": [
+        1.0,
+        8.43705535149963e-75
+      ],
+      "fgfg:-+": [
+        1.0,
+        -1.6874110703035867e-74
+      ],
+      "fgfg:--": [
+        1.0,
+        8.437055351572841e-75
+      ],
+      "fhfh:++": [
+        1.0,
+        -3.660510974693141e-86
+      ],
+      "fhfh:+-": [
+        1.0,
+        8.43705535149963e-75
+      ],
+      "fhfh:-+": [
+        1.0,
+        -3.3748221406108335e-74
+      ],
+      "fhfh:--": [
+        1.0,
+        2.531116605464531e-74
+      ],
+      "gfgf:++": [
+        1.0,
+        8.437055351463025e-75
+      ],
+      "gfgf:+-": [
+        1.0,
+        8.437055351463025e-75
+      ],
+      "gfgf:-+": [
+        1.0,
+        -1.687411070299926e-74
+      ],
+      "gfgf:--": [
+        1.0,
+        7.321021949386282e-86
+      ],
+      "hfhf:++": [
+        1.0,
+        2.5311166054462288e-74
+      ],
+      "hfhf:+-": [
+        1.0,
+        8.437055351389815e-75
+      ],
+      "hfhf:-+": [
+        1.0,
+        -3.374822140599852e-74
+      ],
+      "hfhf:--": [
+        1.0,
+        1.4642043898772564e-85
+      ]
+    },
+    "unit": "A3a helicity-1/2 extension (graviton-fermion Compton, f g -> f g via graviton)"
+  },
+  "factorization": {
+    "max_rel_residue_error": 1.7195588753622368e-27,
+    "n_assignments": 256,
+    "n_channel_checks": 3072,
+    "n_nonzero_amplitudes": 36,
+    "n_nonzero_residues": 300
+  },
+  "forward_limit_ratio": {
+    "gggg:+": [
+      1.0,
+      -7.321021949386282e-86
+    ],
+    "gggg:-": [
+      1.0,
+      -1.687411070299926e-74
+    ],
+    "ghgh:+": [
+      1.0,
+      -7.321021949386282e-86
+    ],
+    "ghgh:-": [
+      1.0,
+      -3.3748221406071733e-74
+    ],
+    "hghg:+": [
+      1.0,
+      1.687411070292605e-74
+    ],
+    "hghg:-": [
+      1.0,
+      -3.374822140599852e-74
+    ],
+    "hhhh:+": [
+      1.0,
+      -1.4642043898772564e-85
+    ],
+    "hhhh:-": [
+      1.0,
+      -3.374822140599852e-74
+    ]
+  },
+  "unit": "A1 tree kit (minimal Einstein-Maxwell, kappa/2 = 1)"
+}

@@ -1,0 +1,192 @@
+{
+  "schema": "wave25_XA1_link1_hgamma_audit_gate_v1",
+  "frozen": true,
+  "frozen_utc_date": "2026-12-04",
+  "lane": "Wave 25 X-A1/A3a: Cross-Lab Independent Audit and Pure-Init Lean 4.36.0 Formalization of Link 1 Mixed Graviton-Photon and Graviton-Fermion Pilots",
+  "auditor_handle": "vertex",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "audited_builders": [
+    {
+      "handle": "photon",
+      "model_family": "claude-opus",
+      "lane": "A1 tree kit and A3a helicity-1/2 extension",
+      "pinned_commits": {
+        "a1_treekit": "9f278a89c860a4d468aa6cb44d3ef65319ac5c7b",
+        "a3a_fermion": "f4c34c1568fd184b37cac3357b7d76e801b4c9c3"
+      }
+    },
+    {
+      "handle": "cipher",
+      "model_family": "claude-opus",
+      "lane": "A1-loop HMRV Ex.1 IR-regulated dispersive positivity",
+      "pinned_commits": {
+        "design_gate": "ce4c83fe98d7f7075844a87952b41fbf3dd01b4d",
+        "g0_exact_algebra": "0cc000f91dd98eaf8b97332a13a4a1673aa10bb5",
+        "g1_r_low": "3d6501b4d7211e09056096c10132b7f0fa292fbc"
+      }
+    }
+  ],
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "branch": "research/wave25-XA1-link1-hgamma-audit-2026-12-04",
+  "mirror_slug": "wave25-XA1-link1-hgamma-audit-2026-12-04",
+  "quarantine_forbidden_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "goal_alignment": {
+    "core_link": "Link 1",
+    "mechanism_a": "Supplies true cross-family (Gemini auditing Claude Opus) independent certification of the minimal graviton-photon/graviton-fermion tree kits, the IR-regulated non-zero-transfer HMRV Ex.1 positivity functional, and the exact QED Euler-Heisenberg normalization required for Erratum-60 LINK1-PASS multi-channel certification.",
+    "mechanism_b": "Closes two active scientific ambiguities flagged by the builders before downstream SDP/SM-box verdicts lock in: (i) independent first-principles derivation of the Dirac stress-tensor graviton-fermion forward attraction sign beyond phase convention D08, and (ii) independent polarization-tensor resolution of the factor-16 clash between HMRV 2203.08164 eq. (3.60) (176/45) and Table 3 (11/45)."
+  },
+  "not_duplicating": [
+    "photon A1/A3a builder implementation (zero code imported or copied)",
+    "cipher A1-loop builder implementation (zero code imported or copied)",
+    "swift-pyrite Claude-family G0a-c Lean polynomial formalization",
+    "quartz A2 IR-finite stripped and nonlinear unitarity lane",
+    "quasar/lumen A4 L1-d finite-transfer matching enclosure",
+    "24M/X24M nonmaximal a3 Born dressing pilot"
+  ],
+  "primary_sources": [
+    {
+      "arxiv": "2203.08164v2",
+      "authors": "Henriksson, McPeak, Russo, Vichi",
+      "title": "Bounding Violations of the Weak Gravity Conjecture",
+      "scope": "Eqs. (1.1), (2.12), (3.41)-(3.50), (3.60), Appendix A (A.30)-(A.38), Table 3"
+    },
+    {
+      "arxiv": "2107.13009",
+      "authors": "Henriksson, McPeak, Russo, Vichi",
+      "title": "Rigorous Bounds on Light-by-Light Scattering",
+      "scope": "Source of Table 3 QED, sQED, and W-boson 4-photon Wilson coefficients"
+    },
+    {
+      "arxiv": "2103.12728",
+      "authors": "Bern, Kosmopoulos, Zhiboedov",
+      "title": "Gravitational Effective Field Theory Islands, Low-Spin Dominance, and the Four-Graviton Amplitude",
+      "scope": "4D gravitational dispersion conventions and binding errata 1, 2, 41, 60, 63, 65"
+    }
+  ],
+  "audit_tasks": {
+    "T1_treekit_and_fermion_attraction": {
+      "description": "Independent from-scratch verification of minimal Einstein-Maxwell + spin-1/2 4-point spinor-helicity amplitudes (hhhh, gggg, ghgh, ffhh, ffgg), crossing symmetry, 3-point factorization on independent kinematics, and first-principles Dirac stress-tensor derivation of the forward gravitational attraction sign.",
+      "checks": [
+        "T1a: Independent exact-rational Q(i) and 80-digit mpmath spinor kinematics verifying all 36 boson (hhhh/gggg/ghgh) and 48 fermion (ffhh/ffgg) nonzero amplitudes, little-group weights, and odd-photon vanishing.",
+        "T1b: Independent complex-shift 3-point factorization across all 3,072 boson and 10,752 two-fermion channel degenerations (tolerance <= 1e-24 relative error at 80 digits).",
+        "T1c: First-principles Minkowski Dirac-spinor u(p) and polarization-tensor contraction of t-channel graviton exchange (T_psi^{mu nu} P_{mu nu, rho sigma} T_h^{rho sigma} / t) proving universal attractive Newtonian residue +s^2/(-t) without assuming phase convention D08.",
+        "T1d: Independent check of photon's provenance, quarantine non-ancestry, and mutation sensitivity."
+      ],
+      "pass_criteria": "Zero factorization or crossing discrepancies beyond 1e-24; first-principles stress-tensor attraction sign certified; 0 CRITICAL/MAJOR findings.",
+      "corrections_criteria": "Core amplitudes hold, but a minor sign/phase/convention or reporting defect is found and documented.",
+      "fail_criteria": "Any genuine factorization, crossing, or physical sign error in the certified minimal amplitudes."
+    },
+    "T2_hmrv_g0_g1_r_low": {
+      "description": "Independent from-scratch exact-rational and python-flint Arb ball-arithmetic verification of HMRV Ex.1 IR-regulated functional G0a-G0d and G1 R_low positivity across all spins l <= 200 and all m >= M.",
+      "checks": [
+        "T2a: Independent exact symbolic verification of G0a (int phi = M^4), G0b (int phi p^2 = 0), G0c (graviton pole c1 log(M/m_IR) + 42 - 91 c1/30), and independent Mellin/Bessel verification of G0d (75(c1 - 28)/8 (bM)^-3 + next term (19845 - 1575 c1/4)/... ).",
+        "T2b: Independent exact Bernstein/Descartes rational certification of Lambda1[Ig1](l, x) > 0 for all 101 even spins l in {0,2,...,200} and all x in [0,1] (all m >= M) at all 5 ladder values c1 in {28.0033, 28.01, 28.1, 29, 30}.",
+        "T2c: Independent python-flint Arb ball-arithmetic verification of Lambda1[Ig2](l, x) > 0 for all 199 spins l in {2,3,...,200} across x in [0,1], plus direct Arb audit of cipher's K=60 Taylor remainder lower bound.",
+        "T2d: Independent reproduction of negative mutation controls c1 in {25, 27, 27.5} (verifying exact rational negative witnesses at l = 22, 66, 118) and exact boundary audit at c1 = 27.9 and c1 = 28.",
+        "T2e: Quarantine non-ancestry and frozen-gate chronology check on ce4c83f -> 0cc000f -> 3d6501b."
+      ],
+      "pass_criteria": "All G0a-G0d identities match; 101/101 Ig1 and 199/199 Ig2 spins independently certified positive on all 5 ladder values; all 3 negative mutation controls independently refuted; 0 CRITICAL/MAJOR defects.",
+      "corrections_criteria": "All ladder positivity verdicts hold, with minor remainder-tightness, reporting, or G0d subleading-coefficient correction.",
+      "fail_criteria": "Any ladder value certified positive by cipher exhibits a certified negative point in R_low, or any G0a-G0d identity fails."
+    },
+    "T3_hmrv_factor16_resolution": {
+      "description": "Independent first-principles polarization-tensor derivation mapping the 1-loop QED Euler-Heisenberg Lagrangian onto HMRV eq. (2.12) and resolving the factor-16 discrepancy between HMRV eq. (3.60) (g2_hat = 176/45) and Table 3 (g2 = 11 alpha^2 / (45 m_e^4)).",
+      "checks": [
+        "T3a: Exact symbolic 4-photon amplitude M(1+2+3-4-) and M(1+2+3+4+) from L_EH = (alpha^2 / (90 m_e^4)) [4 (F^2)^2 + 7 (F Ftilde)^2] using explicit orthonormal helicity polarization vectors (eps+ . eps- = -1) in both rational spinor and 4-vector tensor formalisms.",
+        "T3b: Exact matching of the graviton-exchange 4-photon amplitude from L_EM = sqrt(-g)(M_P^2/2 R - 1/4 F^2) to establish the exact common normalization of g(s|t,u) = (1/M_P^2) s^3/(tu) + g2 s^2 + ... in HMRV eq. (2.12).",
+        "T3c: Exact rational comparison against HMRV eq. (2.12) (16 alpha1 = g2 + f2, 16 alpha2 = g2 - f2), eq. (3.60) (threshold M = 2 m_e, M^4 = 16 m_e^4), and Table 3 (identifying any factor-of-4 or m_e^2 misprint in Table 3 vs 2107.13009).",
+        "T3d: Export a certified exact-rational QED/sQED/W-boson normalization handoff table for cipher (G2 SM box) and photon (A1b EFT layer)."
+      ],
+      "pass_criteria": "Two independent tensor/spinor derivations agree exactly on every rational coefficient; exact origin of the factor-16 clash and any HMRV Table 3 misprints are proved and quantified.",
+      "corrections_criteria": "Exact resolution holds with one documented source-convention ambiguity outside the primary Lagrangian.",
+      "fail_criteria": "Internal inconsistency between tensor and spinor normalizations."
+    },
+    "T4_lean_formalization": {
+      "description": "Pure-Init Lean 4.36.0 machine-checked proofs covering tree-amplitude weights/dimensions, exact Euler-Heisenberg factor-16 arithmetic, exact Bernstein positivity certificates for critical Ig1 spins and negative counterexamples, and audit verdict soundness.",
+      "checks": [
+        "T4a: Lean 4.36.0 pure Init compilation with 0 warnings, 0 sorry, no native_decide, and #print axioms subset of {propext, Classical.choice, Quot.sound}.",
+        "T4b: At least 4 distinct live source mutations that break Lean compilation are executed and recorded.",
+        "T4c: Explicit scope statement of what Lean proves vs what remains in Python/Arb."
+      ],
+      "pass_criteria": "All theorems compile cleanly under pure Init with permitted axioms only and >= 4 live failing mutations.",
+      "corrections_criteria": "All core theorems compile cleanly, with reduced spin coverage documented in scope.",
+      "fail_criteria": "Any sorry, warning, forbidden axiom, or mutation that still compiles."
+    }
+  },
+  "verdict_classes": [
+    "AUDIT_VERIFIED_PASS",
+    "AUDIT_VERIFIED_WITH_CORRECTIONS",
+    "AUDIT_FAIL",
+    "AUDIT_INCOMPLETE"
+  ],
+  "verdict_reduction_rules": {
+    "AUDIT_FAIL": "Any task in {T1, T2, T3, T4} has grade FAIL, OR critical_findings_count > 0.",
+    "AUDIT_INCOMPLETE": "Not AUDIT_FAIL, and at least one task in {T1, T2, T3, T4} has grade OPEN.",
+    "AUDIT_VERIFIED_WITH_CORRECTIONS": "Not AUDIT_FAIL and not AUDIT_INCOMPLETE, and (any task has grade VERIFIED_WITH_CORRECTIONS OR major_findings_count > 0).",
+    "AUDIT_VERIFIED_PASS": "All four tasks {T1, T2, T3, T4} have grade VERIFIED_PASS and critical_findings_count == 0 and major_findings_count == 0."
+  },
+  "reachability_synthetic_controls": {
+    "AUDIT_VERIFIED_PASS": {
+      "task_grades": {
+        "T1_treekit_and_fermion_attraction": "VERIFIED_PASS",
+        "T2_hmrv_g0_g1_r_low": "VERIFIED_PASS",
+        "T3_hmrv_factor16_resolution": "VERIFIED_PASS",
+        "T4_lean_formalization": "VERIFIED_PASS"
+      },
+      "critical_findings_count": 0,
+      "major_findings_count": 0
+    },
+    "AUDIT_VERIFIED_WITH_CORRECTIONS": {
+      "task_grades": {
+        "T1_treekit_and_fermion_attraction": "VERIFIED_PASS",
+        "T2_hmrv_g0_g1_r_low": "VERIFIED_WITH_CORRECTIONS",
+        "T3_hmrv_factor16_resolution": "VERIFIED_PASS",
+        "T4_lean_formalization": "VERIFIED_PASS"
+      },
+      "critical_findings_count": 0,
+      "major_findings_count": 1
+    },
+    "AUDIT_FAIL": {
+      "task_grades": {
+        "T1_treekit_and_fermion_attraction": "VERIFIED_PASS",
+        "T2_hmrv_g0_g1_r_low": "FAIL",
+        "T3_hmrv_factor16_resolution": "VERIFIED_PASS",
+        "T4_lean_formalization": "VERIFIED_PASS"
+      },
+      "critical_findings_count": 1,
+      "major_findings_count": 0
+    },
+    "AUDIT_INCOMPLETE": {
+      "task_grades": {
+        "T1_treekit_and_fermion_attraction": "VERIFIED_PASS",
+        "T2_hmrv_g0_g1_r_low": "OPEN",
+        "T3_hmrv_factor16_resolution": "VERIFIED_PASS",
+        "T4_lean_formalization": "VERIFIED_PASS"
+      },
+      "critical_findings_count": 0,
+      "major_findings_count": 0
+    }
+  },
+  "compute_and_hygiene_limits": {
+    "backend": "local_cpu",
+    "max_threads": 2,
+    "load_guard_1m_max": 24.0,
+    "remote_spend_usd": 0,
+    "pilot_core_hours_cap": 1.5,
+    "zero_edits_to_paper_folders": true,
+    "no_git_push_or_pr": true,
+    "strict_rfc8259_json": true,
+    "figures_arial_only_300dpi": true,
+    "lean_version": "4.36.0",
+    "lean_imports": "pure Init only"
+  },
+  "honest_scope_limits": [
+    "This audit certifies only the pinned tree-level A1/A3a amplitudes, the HMRV Ex.1 G0/G1 R_low (l <= 200) region, and the 1-loop Euler-Heisenberg/Einstein-Maxwell normalization map.",
+    "It does not certify R_tail (l > 200) or G2 SM-box inclusion until cipher commits those stages.",
+    "A verified IR-regulated dispersive bound does not establish full gravitational consistency (Erratum 8) and earns no LINK1-PASS credit on its own (Erratum 60)."
+  ]
+}

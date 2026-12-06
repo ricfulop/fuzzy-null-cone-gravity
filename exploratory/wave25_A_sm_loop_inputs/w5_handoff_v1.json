@@ -1,0 +1,137 @@
+{
+  "W5_status": "OPEN",
+  "checks": [
+    {
+      "detail": "ef05a7da1990ed505d324e3a717c337b43d43aff8a025fb3248c901c0c612d93",
+      "id": "V1",
+      "name": "archived bytes match the sha256 cited in the handoff",
+      "status": "PASS"
+    },
+    {
+      "detail": "wave25-a4b-m1/v1",
+      "id": "V2",
+      "name": "handoff schema is wave25-a4b-m1/v1",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "handoff_dirac_euclidean": {
+          "RF2": "-1/144",
+          "RicciFF": "13/360",
+          "RiemFF": "-1/360",
+          "divF2": "-1/30"
+        },
+        "unit1_dirac_negated": {
+          "RF2": "-1/144",
+          "RicciFF": "13/360",
+          "RiemFF": "-1/360",
+          "divF2": "-1/30"
+        }
+      },
+      "id": "V3",
+      "name": "Dirac DH coefficients equal the negated Unit 1 BDS08 values",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "w_bds08_xi0": {
+          "RF2": "3/32",
+          "RicciFF": "-41/120",
+          "RiemFF": "-1/240",
+          "divF2": "-37/240"
+        }
+      },
+      "id": "V4",
+      "name": "W DH coefficients at xi_H = 0, BDS08 sign, equal the quoted values",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "complex_scalar": "-1/48",
+        "w_boson": "-1/48"
+      },
+      "id": "V5",
+      "name": "xi_H dependence of RF^2 equals the complex-scalar (Goldstone) value -1/48",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "complex_scalar": "1/720",
+        "dirac_spinor": "-1/360",
+        "w_boson": "1/240"
+      },
+      "id": "V6",
+      "name": "universal spin rule beta(s) = (-1)^(2s) (2s+1)/720 for scalar, Dirac, W (stored Euclidean sign)",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "beta_ratio": "-3/2",
+        "divF2_ratio": "-37/8",
+        "riem_ratio": "-3/2"
+      },
+      "id": "V7",
+      "name": "W/Dirac ratios: RiemFF and beta -3/2, divF2 -37/8",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "dirac_handoff": [
+          "1/90",
+          "7/360"
+        ],
+        "dirac_unit1": [
+          "1/90",
+          "7/360"
+        ],
+        "w_declared": [
+          "29/160",
+          "27/160"
+        ],
+        "w_handoff": [
+          "29/160",
+          "27/160"
+        ]
+      },
+      "id": "V8",
+      "name": "EH pairs: W equals the declared W row, Dirac equals Unit 1",
+      "status": "PASS"
+    },
+    {
+      "detail": {
+        "note": "producer self-report, not independent",
+        "producer_checks": 6
+      },
+      "id": "V9",
+      "name": "producer self-reported checks all true (informational)",
+      "status": "PASS"
+    }
+  ],
+  "conventions": {
+    "sign": "handoff values as stored are Euclidean L_E = -L_MP, the negation of BDS08 (Lorentzian L_MP); the handoff text labels them Lorentzian, a mislabel (helix P4 #1430, basalt #1462, lumen #1565). Check V4 converts the W row to BDS08 for comparison with Unit 1.",
+    "units": "alpha/(pi m_W^2) per N_c Q^2, with N_c Q^2 = 1 for the W, as quoted in the handoff",
+    "xi_H": "0, as quoted in the handoff; RF^2 alone depends on xi_H"
+  },
+  "gate": {
+    "criterion": "a sourced paper gives a spin-1 (charged vector) mixed photon-graviton (R F F) coefficient with a locator and sha256, normalized against the Unit 1 spin-1/2 DH values",
+    "criterion_met": false,
+    "task": "W5 and U2-T4"
+  },
+  "handoff_checks": "PASS",
+  "not_checked_here": [
+    "spin-1 operator content: gauge fixing, the Goldstone with xi_H, the ghosts",
+    "the integration-by-parts reduction of (nabla F)^2 and the spin-curvature cross term",
+    "the a6 formula itself, taken as the producer states it"
+  ],
+  "schema": "wave25-A-w5-handoff/1",
+  "source": {
+    "archived_as": "sources/lumen_a4b_m1/m1_results.json",
+    "commit": "1d3ac89",
+    "json_path_at_commit": "exploratory/wave25_A4b_sm_matching_enclosure/results/m1_results.json",
+    "json_sha256": "ef05a7da1990ed505d324e3a717c337b43d43aff8a025fb3248c901c0c612d93",
+    "producer": "lane A4b (lumen)",
+    "script_path_at_commit": "exploratory/wave25_A4b_sm_matching_enclosure/m1_w_and_dh_derivation.py",
+    "script_sha256": "02380411be88b0a9a1b87c90a55b04b1392f0d45136209133f623bc038c2ec7e",
+    "source_class": "derivation"
+  }
+}

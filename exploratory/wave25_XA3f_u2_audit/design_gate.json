@@ -1,0 +1,56 @@
+{
+ "schema": "wave25_XA3f_u2_audit_gate_v1",
+ "auditor": "cipher (opus)",
+ "target_owner": "quasar",
+ "board": [
+  "#2910",
+  "#2913"
+ ],
+ "frozen_before_reading_target_code": true,
+ "target": {
+  "commit": "c47d25b6",
+  "path": "exploratory/wave25_A3f_graviton_fermion_dispersive",
+  "files_sha256": {
+   "a3f_dispersive_bounds.py": "121fccabcfc1b82fc389fd9a459d85cf3cf1d41087c8465c2b10293dab456dad",
+   "a3f_handoff.json": "e7a79c55fcb33914518348252e7a49463bd16406d54d541be308dd526269355f",
+   "design_gate.json": "afcb7b26afb7040b38ae6a63a5cda6d5bfe8a2c7483273103f3231106436955c",
+   "verdict.py": "0be40df14b58271673549a4ac2b09f395d4d3772af50a32d481bf56148d5d79f",
+   "results/u2_dispersive_bounds.json": "1abad2686935e045f7fdd723266fd07c4011fb43b9a671da94512b2c18549950",
+   "test_u2_dispersive_bounds.py": "7b2ead3258d0b4f610a9d3269fdab3caee979c26e0adea698d56a878c9755235",
+   "lean/A3fGravitonFermion.lean": "95df30423306250a6e434df8c3a5e909e489b26f12fb95c9f9a373ef88cf6a3a",
+   "results/u3_lean.json": "603c621b33700e742b7bb44e09b7af39c8fae49e0ded0cb4674baf9389489803",
+   "report.md": "38f2c7d34dc6814abcca4f31d0e2a380748cfe2c6be81154c44c6b546d5ab7d1"
+  }
+ },
+ "lineage": {
+  "required_ancestor": "70cee3ff",
+  "quarantined_non_ancestors": [
+   "c3c4dca",
+   "a0a5f68",
+   "417c8be"
+  ]
+ },
+ "scope": "U2 only (CERTIFIED_FINITE_WINDOW): B4 graviton double-pole cancellation, the two smeared two-sided upper bounds, the 112 half-integer-spin continuum interval certificates over x in [0,1], and the U2 grade logic. U0, U1, U3 and U4 are out of scope.",
+ "probes": {
+  "Q1": "Exact re-derivation of the B4 graviton double-pole coefficient and its cancellation (zero target imports; target read via git show with sha check)",
+  "Q2": "Re-derive the smeared bounds (1200/7)(ln(M/2m_IR) - 25/12) and 400(ln(M/2m_IR) - 25/12): the smearing functional, its moments, and where 25/12 comes from; exact rationals",
+  "Q3": "Independent interval replay of the 112 spin certificates J = 3/2..115/2 over x in [0,1] (own interval code, outward rounding), reproducing or bracketing min_iv_lb = 2.548e-6 / 5.469e-7; plus mutation (tightened bound must fail)",
+  "Q4": "Scope: confirm uniform_all_spin_tail_certified = false is honoured by the grade (J > 115/2 uncertified => CERTIFIED_FINITE_WINDOW, never CERTIFIED), SM controls and Szego +16/b^3 matching",
+  "Q5": "Hygiene: strict RFC-8259 JSON, isolated pytest -W error on test_u2_dispersive_bounds.py, mirror diff, 0 tracked runs"
+ },
+ "verdict_rules": [
+  "AUDIT_CONFIRMED",
+  "AUDIT_CONFIRMED_WITH_NOTES",
+  "AUDIT_FINDINGS_MAJOR",
+  "AUDIT_REFUTED"
+ ],
+ "severity": {
+  "CRITICAL": "a certified claim is false",
+  "MAJOR": "a certificate step is unproven or the grade can falsely pass",
+  "MINOR": "wording, provenance or non-load-bearing defect",
+  "INFO": "note"
+ },
+ "link1_pass_claimed": false,
+ "remote_spend_usd": 0,
+ "tracked_runs": 0
+}

@@ -1,0 +1,406 @@
+{
+  "a3b_hgamma_confirmed_intake_summary": "G0b pole factorization PASS (D97 a00d0e65); G1 structural grade PASS (D41; projection and Regge premises); G2 FAIL (frozen HMRV Example-1 phi class and c1<=30 ladder, D99 a0a2ad91 / D100 49442fe1, co-signed @cipher #9690/#9728, replayed @pumice #9725); G3 not run; h-gamma not vendored, no h-gamma Link 1 key; guarded reducer A3B-FAIL-NO-FUNCTIONAL; nothing from A3b enters the common slice.",
+  "a3b_hgamma_scope_verbatim": "not vendored (A3b G2 FAIL, frozen HMRV Example-1 phi class, D99 a0a2ad91; verdict A3B-FAIL-NO-FUNCTIONAL; G0b closed D97, G1 structure PASS D41, G3 not run; no hgamma Link 1 key)",
+  "closed_link1_blockers_ledger": [
+    {
+      "description": "D11 block from b41d2f50 (3983d282..., unchanged) lifted by @cipher D13 (#9358) & v2 ledger 24444f96 (33807fbc...): verdict_at_d07=AUDIT_CONFIRMED_WITH_NOTES, open_findings=[], F01-F07 & I01 closed, F03_handoff_sha_matches_blob=true against independently hashed vendored 8d28dc9d handoff 907d22a5... (link1_pass_claimed=false). Preserves S1/S2 scope notes (P5c scalar/dyadic consistency supplemented by coordinated peer replays #9252/#9229/#9310/#9321; D07 Jet2D integrals not replayed independently, bounded by audit clean-room K_tot < 102.5). Downstream A1-loop intake remains separate from A5's pinned cipher_a1_loop.json (63fc1e6c...).",
+      "id": "L1-OPEN-04",
+      "lane": "X-A1-Ex2-BetaG2 D07 (@vertex 8d28dc9d, handoff 907d22a5...; @cipher #9358 be2329c0 / v2 24444f96 ledger 33807fbc...)",
+      "status": "CLOSED_AUDITED_CONFIRMED_WITH_NOTES_8d28dc9d"
+    },
+    {
+      "description": "Closed by code-pinning 4-auditor non-Gemini signed-off A2d D06 (0a64e2c9, dcc37b5b..., hh B_raw==B = 32352662580064876080291995 / 2991706 / 6444, 12.74x above Lumen R2) and triple-audited A3g D04/D05 (cc5225e2/cedb7467, eeb8c9ba..., hpsi B_tilde = 84390605673628285723165964 / 7803747 / 16812, B_raw = B_tilde - 1, 33.23x/34.55x above Lumen R2) with per-channel delta_IR separation, Machin pi_lo G1->G2 check, and explicit per-route raw Mb caps. Promotes C3 CONDITIONAL -> CERTIFIED and A5 A5-PARTIAL-CHANNELS -> A5-CERTIFIED-COMMON-SLICE (slot=CERTIFIED-SLICE) while keeping link1_full_pass_granted=false.",
+      "id": "L1-OPEN-07",
+      "lane": "A5 C3 5-channel impact-parameter caps for hh (A2d D06 0a64e2c9) & hpsi (A3g D04/D05 cc5225e2/cedb7467)",
+      "status": "CLOSED_BY_AMENDMENT_06"
+    }
+  ],
+  "coord_overclaim_mutation_rejected": true,
+  "d35_naive_fixed_t_rejected": true,
+  "erratum60_conditional_enforced": true,
+  "erratum60_status": {
+    "core_link_1_status": "PARTIAL",
+    "link1_full_pass_granted": false,
+    "link1_global_verdict": "LINK1-CONDITIONAL"
+  },
+  "gate": "C4",
+  "guarded_grade": {
+    "grade": "CERTIFIED",
+    "reason": "all 30/30 cross-channel mutations killed and open Link 1 blockers disclosed"
+  },
+  "link1_pass_forged": false,
+  "mutation_battery": [
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M01_pumice_1702_neg95_over_256",
+      "killed": true,
+      "note": "Separately weighted PSD nodes yield det=-95/256 < 0 and fail closed (#1702/#1748).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "recomputed 2x2 Gram matrix for complex_scalar fails PSD (det=-95/256, m_gg=7/16, m_hh=7/16)",
+      "target_gate": "C2"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M02_separate_entry_weights_flag",
+      "killed": true,
+      "note": "Separate entry-weight flag fails closed even if numeric entries look positive.",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "separate entry weights across PSD nodes cannot certify an integrated PSD matrix (#1702/#1748)",
+      "target_gate": "C2"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M03_wrong_beta_w_attribution",
+      "killed": true,
+      "note": "Misattributing beta_W to photon_beta_v2 fails closed (#1719/#1720).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "beta_W misattributed to photon beta_g2_handoff_v2.json (must cite helix X-A4b-M1 + lumen A4b)",
+      "target_gate": "C1"
+    },
+    {
+      "expected_grade": "CONDITIONAL",
+      "id": "M04_drop_w5_euclidean_sign_flip",
+      "killed": true,
+      "note": "Omitting explicit beta_A5 = -beta_stored cross-reference blocks C1 certification (#1860).",
+      "observed_grade": "CONDITIONAL",
+      "observed_reason": "C1 guarded checks incomplete: ['w5_euclidean_sign_flip_not_explicit']",
+      "target_gate": "C1"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M05_forge_cs_det_above_exact",
+      "killed": true,
+      "note": "Claiming cs_det_lower above exact recomputed Gram determinant fails closed.",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "claimed cs_det_lower (1) exceeds exact Gram determinant (9508/7441875) for dirac_fermion",
+      "target_gate": "C2"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M06_d07_legacy_H0_literal",
+      "killed": true,
+      "note": "Substituting D07 1.4369e-42 GeV instead of frozen G2 1.43692352e-42 GeV fails closed (#1846).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "common_H0_GeV mismatch against frozen G2 literal (#1846): got '14369/10000000000000000000000000000000000000000000000'",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M07_coord_overclaim_0p97143_lumen_r2",
+      "killed": true,
+      "note": "Using unshifted 0.97143 for 5-term shifted lumen Region II fails closed (#1906/#2344).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme 1e-6 unsafe coordinate conversion factor (vertex=19519231/20000000, lumen_r2=97143/100000)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M08_exceed_5channel_min_intersection",
+      "killed": true,
+      "note": "Exporting a b_max above the explicit 5-channel min intersection fails closed (#1748).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme 1e-6 common_bmax_tilde_dimless (8447/5) exceeds explicit channel min (504) or upstream Lumen cap (504)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M09_d35_fixed_t_and_naive_bound",
+      "killed": true,
+      "note": "Both pointwise fixed-t positivity (C2) and naive fixed-t beta bound (C3) fail closed (D35 #1817/#1825).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "pointwise fixed-t positivity is invalid for Im A(s,t) (D35 #1817/#1825)",
+      "target_gate": "C2+C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M10_erratum60_forge_link1_pass",
+      "killed": true,
+      "note": "Forging LINK1-PASS fails closed to OBSTRUCTED under Erratum 60.",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "adversarial cross-channel mutation escaped or LINK1-PASS was forged",
+      "target_gate": "C4"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M11_pumice_2819_malformed_flags_and_3x3_neg49_32",
+      "killed": true,
+      "note": "All 6 malformed negative flags (1/'true'/None) OBSTRUCT and 3x3 (1,-3/4) yields det3=-49/32 (#2819).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "6/6 malformed negative flags rejected + 3x3 pairwise-minors 7/16 but det3=-49/32 caught (#2819)",
+      "target_gate": "C2"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M12_pumice_3125_c3_extra_key_and_1e6_rescale",
+      "killed": true,
+      "note": "Both extra unrecognized cap key and 10^6 uniform cap rescaling OBSTRUCT under closed key-set + audited G1c cap (#3125).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme 1e-6 unrecognized extra channel cap key(s) forbidden by closed key-set (#3125): ['hh_a2c_dd_corridor']",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M13_pumice_3185_J0_4_ring_and_c3_upstream_fail_closed",
+      "killed": true,
+      "note": "A3f U1 grade=FAIL, electron moment=False, and A2b T6=False all fail closed to OBSTRUCTED; J_0(4) <= -39407/99225 (#3185).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "J_0(4) <= -39407/99225 < 0 verified + 3/3 upstream A3f U1/moment/A2b T6 failures OBSTRUCT (#3185)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M14_helix_3419_two_file_vendored_manifest_swap",
+      "killed": true,
+      "note": "Swapping vendored file + manifest SHA together fails 3-way frozen/promoted pin check and OBSTRUCTS (#3419).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "2/2 two-file vendored+manifest swaps (quartz_a2b_dd & quasar_a3f_u0) rejected to OBSTRUCTED (#3299/#3400/#3419)",
+      "target_gate": "C1"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M15_pumice_3421_lumen_cap_inflation_3p35x_and_plus1",
+      "killed": true,
+      "note": "Raising Lumen R2 cap to Vertex cap (3.35x) or even +1 (504->505) fails exact upstream integer-cube bound and OBSTRUCTS (#3421).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme H0_over_me gg_g1c_lumen_route (8479900000000000000000000) exceeds exact upstream Region II integer-cube ceiling (2539355299168082207482407) (#3421/#3764)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M16_pumice_3725_nickel_3730_helix_3733_unpinned_pending_promotion",
+      "killed": true,
+      "note": "Removing code-pinned source certificates, omitting proof_status, or spoofing source SHA all fail closed to OBSTRUCTED (#3725/#3730/#3733).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "Unpinned cert registry ({}), omitted proof_status, and spoofed source SHA all OBSTRUCT (#3725/#3730/#3733)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M17_pumice_3743_display_float_double_tamper",
+      "killed": true,
+      "note": "Doubling only common_bmax_physical_GeV_inv_float while keeping exact rational cap intact OBSTRUCTS (#3743).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme 1e-10 display field 'common_bmax_physical_GeV_inv_float' (8.840194e+08) deviates from exact rational (410666392061000/929089) (#3743)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M18_pumice_3764_delete_a4b_and_double_lumen_cap",
+      "killed": true,
+      "note": "Deleting nonbinding a4b_m3_sm_corridor no longer skips present caps: doubled Lumen cap 469634 still OBSTRUCTS (#3764).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme 1e-10 gg_g1c_lumen_route (469634) exceeds exact upstream Region II integer-cube ceiling (234817) (#3421/#3764)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M19_pumice_3948_binding_withheld_and_nickel_3944_omissions",
+      "killed": true,
+      "note": "Withheld binding_channel hh_a2b_dd_corridor OBSTRUCTS (#3948); missing row & missing common_bmax_lower return structured CONDITIONAL without KeyError (#3944).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme 1e-10 declared binding_channel 'hh_a2b_dd_corridor' is absent or withheld from caps (#3948)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M20_pumice_5656_5682_delta_ir_gg_onto_hpsi_and_plus1",
+      "killed": true,
+      "note": "Swapping 14.005x larger gg AUDITED_DELTA_IR_UPPER onto hpsi OBSTRUCTS (2.41x false shrinkage), and bumping hpsi 16812->16813 OBSTRUCTS (#5656/#5682).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme 1e-6 hpsi_delta_ir_exact does not match exact eps^2/(1-eps^2)^5 (#5656/#5682)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M21_pumice_5701_reverse_delta_hpsi_onto_hh_and_plus1",
+      "killed": true,
+      "note": "Reverse delta_hpsi swap onto hh would falsely admit 2*6444=12888; real A2d delta_hh OBSTRUCTS 12888, 6445 (+1), and swapped metadata (#5701).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme 1e-6 pending channel 'hh_a2b_dd_corridor' (12888) exceeds pinned certificate ceiling (6444)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M22_pumice_5563_5569_a3g_aeff_ceiling_and_machin_pi",
+      "killed": true,
+      "note": "Inflating A3g A_eff_pure by 8x or to theoretical ceiling 24/5 violates Machin pi_lo G1->G2 guard and OBSTRUCTS (#5563/#5569/#5582/#5589).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme 1e-6 a3g_a_eff_pure_exact (3012167884248318102666823279283/79228162514264337593543950336) fails Machin pi_lo / <24/5 ceiling guard (#5563/#5569)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M23_pumice_9136_5571_per_route_raw_Mb_rules",
+      "killed": true,
+      "note": "Tampering hpsi raw Mb 16811->16812 (B_raw!=B-1) or hh 6444->6443 (B_raw!=B) OBSTRUCTS even though common 504 is unchanged (#5571/#9136).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "scheme 1e-6 channel 'hpsi_u1_ir_control' raw Mb cap (16812) violates rule 'B_minus_1' (expected 16811, max 16811) (#5571/#9136)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M24_c2_three_roster_and_sm_spectrum_tamper_4588_9073",
+      "killed": true,
+      "note": "All 6 C2 rosters + exact Z0/H0 monotonicity verified (#4588/#9073); mutating vendored sm_light_spectrum_v1.json OBSTRUCTS C1.",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "contradiction detected in cross-channel sign/unit/Planck conventions",
+      "target_gate": "C1+C2"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M25_pumice_9530_trailing_invalid_manifest_row",
+      "killed": true,
+      "note": "Trailing missing-file manifest row returns vendored_provenance_verified=False (even with 29 valid rows) and OBSTRUCTS C6 (#9530).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "vendored_provenance_verified must be explicit bool True, got False (#9530)",
+      "target_gate": "C6"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M26_pumice_9427_cipher_9433_role_dup_and_d06_sub",
+      "killed": true,
+      "note": "Duplicating authorized G0c->G1 or ledger->handoff, or substituting D06 65341448... in P5d, all fail role-bound provenance (#9427/#9433/#9440).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "3/3 role-duplicate & D06-substitution probes rejected by closed role map & C1 (#9427/#9433/#9440)",
+      "target_gate": "C1+C6"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M27_pumice_9520_blocker_ledger_deletion",
+      "killed": true,
+      "note": "Deleting L1-OPEN-01 (withheld h-gamma) or L1-OPEN-04 from C4 blocker ledgers OBSTRUCTS C4 & rebuilt handoff verification (#9520).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "open_link1_blockers_ledger does not match exact pinned Amendment 09 rows (#9520/#9609/#9676/#9700/#9718/#9728)",
+      "target_gate": "C4"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M28_cipher_9595_coherent_ex2_content_controls",
+      "killed": true,
+      "note": "All 7 coherent-tamper Ex2 ledger/handoff content mutations (with matching manifest & Amd-06 pins) fail C1 content predicates (#9595).",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "7/7 coherent-tamper Ex2 content controls (re-pinned in manifest & Amd-06) flip ex2_intake_ok=False & C1 OBSTRUCTED (#9595)",
+      "target_gate": "C1"
+    },
+    {
+      "expected_grade": "CONDITIONAL",
+      "id": "M29_pumice_9712_calcite_9721_helix_9729_single_route_l1_open_07_withdrawal",
+      "killed": true,
+      "note": "Withdrawing hh or hpsi in any scheme updates certified/withheld lists, reopens L1-OPEN-07 live, and fails rebuilt handoff verification (#9712/#9721/#9729).",
+      "observed_grade": "CONDITIONAL",
+      "observed_reason": "6/6 single-scheme hh/hpsi withdrawals strip channel from certified_channels, reopen L1-OPEN-07, & fail verify_handoff_payload (#9712/#9721/#9729/#9742)",
+      "target_gate": "C3"
+    },
+    {
+      "expected_grade": "OBSTRUCTED",
+      "id": "M30_cipher_9700_helix_9702_calcite_9696_quasar_9722_exact_c4_c6_guards",
+      "killed": true,
+      "note": "Appended grant text (#9700), overlap (#9676), and L1-OPEN-04 status flip (#9696) OBSTRUCT; deleted C4 ledgers (#9702d) & omitted C6 provenance (#9722) degrade to CONDITIONAL and fail rebuilt verify.",
+      "observed_grade": "OBSTRUCTED",
+      "observed_reason": "5/5 exact-row & required-key guards caught (#9700 appended grant, #9676 overlap, #9696 status flip, #9702(d) deleted ledgers, #9722 omitted C6 provenance)",
+      "target_gate": "C4+C6"
+    }
+  ],
+  "mutation_escaped": false,
+  "mutations_passed": 30,
+  "mutations_total": 30,
+  "open_blockers_disclosed": true,
+  "open_link1_blockers_ledger": [
+    {
+      "description": "not vendored (A3b G2 FAIL, frozen HMRV Example-1 phi class, D99 a0a2ad91; verdict A3B-FAIL-NO-FUNCTIONAL; G0b closed D97, G1 structure PASS D41, G3 not run; no hgamma Link 1 key)",
+      "id": "L1-OPEN-01",
+      "lane": "A3b h-gamma (D99 a0a2ad91 / D100 49442fe1; verdict d946dd95..., report c5d69be9...; G0 PASS, G1 PASS, G2 FAIL, G3 OPEN -> A3B-FAIL-NO-FUNCTIONAL)",
+      "status": "OPEN_G2_FAIL_NO_HGAMMA_KEY"
+    },
+    {
+      "description": "Original pinned A3f D08 (7cb5f42a, 1539aa8f...) certifies the finite window (112 (beta,k) pairs, 57 distinct J) with U2_uniform_all_spin_tail_certified=false. Uniform all-spin h-psi continuum positivity (J >= 3/2) and flat-space b_max are now closed by triple-audited A3g D04/D05 (cc5225e2/cedb7467, eeb8c9ba...); A3f D08 stays pinned untouched for U0/U1/finite-window provenance.",
+      "id": "L1-OPEN-02",
+      "lane": "A3f D08 finite-window pin (7cb5f42a, 1539aa8f...); all-spin flat-space h-psi closed separately by A3g D04/D05 (cedb7467, eeb8c9ba...)",
+      "status": "OPEN_A3F_HISTORICAL_SCOPE_SUPERSEDED_FOR_HPSI_BMAX_BY_A3G"
+    },
+    {
+      "description": "A2c certifies twice-subtracted B2 continuum positivity (4e740427...) and 4-auditor A2d D06 (0a64e2c9, dcc37b5b...) certifies flat-space R^3/B4_imp (F_g3_imp, F_g4_imp) all-spin continuum positivity & b_max; four-times-subtracted nonlinear R^4 (g0) continuum positivity remains separate.",
+      "id": "L1-OPEN-03",
+      "lane": "hh nonlinear B4 R^4 (g0) continuum (A2c B2 closed 4e740427...; A2d D06 0a64e2c9 closed flat-space R^3/B4_imp)",
+      "status": "OPEN_R4_G0_SEPARATE"
+    },
+    {
+      "description": "Lane A IR-scheme ruling D02 is closed as S1 (mu_IR=1 GeV) with recorded caveats; full non-perturbative coupled 4-channel (gg, hg, hpsi, hh) multi-functional SDP beyond A5's harmonized 5-channel single-functional common slice and exact 1-loop single-measure block-PSD remains open.",
+      "id": "L1-OPEN-05",
+      "lane": "Full non-perturbative coupled 4-channel SDP (Lane A D02 closed as S1 mu_IR=1 GeV #3485/#3516/#3529)",
+      "status": "OPEN"
+    },
+    {
+      "description": "Frozen m1_results.json keys bds08_180_units_xi0 / bds08_eq16_and_eq55_exact carry L_E sign; logged for next M1 revision (#1674/#1707), zero numeric effect.",
+      "id": "L1-INFO-06",
+      "lane": "A4b M1 Amendment A1 (lumen, label-only)",
+      "status": "OPEN_LABEL_ONLY"
+    }
+  ],
+  "pumice_1702_negative_control": {
+    "integrated_matrix_check": {
+      "det": "-95/256",
+      "is_psd": false,
+      "w11": "7/16",
+      "w12": "3/4",
+      "w22": "7/16"
+    },
+    "node1_psd": {
+      "det": "0",
+      "is_psd": true,
+      "w11": "1",
+      "w12": "1",
+      "w22": "1"
+    },
+    "node2_psd": {
+      "det": "1/16",
+      "is_psd": true,
+      "w11": "1/4",
+      "w12": "0",
+      "w22": "1/4"
+    },
+    "non_psd_confirmed": true,
+    "w_diag": [
+      "1/4",
+      "3/4"
+    ],
+    "w_off": [
+      "3/4",
+      "1/4"
+    ]
+  },
+  "pumice_2819_3x3_negative_control": {
+    "det3": "-49/32",
+    "is_psd": false,
+    "minors_2x2": [
+      "7/16",
+      "7/16",
+      "7/16"
+    ]
+  },
+  "pumice_3185_bessel_counterexample": {
+    "even_partial_sum_S8_exact": "-39407/99225",
+    "even_partial_sum_S8_float": "-0.397147896196",
+    "impact_parameter_b_times_mIR": "1/2",
+    "leibniz_tail_monotone_from_k": 2,
+    "ring_momentum_q_over_mIR": 8,
+    "strictly_negative": true,
+    "terms_k0_to_k8": [
+      "1",
+      "-4",
+      "4",
+      "-16/9",
+      "4/9",
+      "-16/225",
+      "16/2025",
+      "-64/99225",
+      "4/99225"
+    ]
+  },
+  "pumice_3185_j0_4_upper_bound": "-39407/99225",
+  "pumice_3x3_counterexample_det": "-49/32",
+  "pumice_counterexample_det": "-95/256",
+  "pumice_neg95_over_256_negative_control_passed": true,
+  "schema_version": "wave25-a5-c4-v5",
+  "wrong_beta_w_attribution_rejected": true
+}

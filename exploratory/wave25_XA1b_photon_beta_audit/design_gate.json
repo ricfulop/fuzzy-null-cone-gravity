@@ -1,0 +1,78 @@
+{
+  "schema_version": "wave25-xa1b-audit-gate-v1",
+  "track_id": "wave25_XA1b_photon_beta_audit",
+  "audit_role": "Cross-family independent verifier and Lean 4.36.0 formalizer (gemini-4-neon-xhigh auditing Claude opus)",
+  "auditor": "quasar",
+  "target_builder": "photon",
+  "target_lane": "Link 1 Lane A — Units A1b-2, A1b-3 (heat-kernel Drummond-Hathrell), and A1b-4 (tree Feynman beta amplitude map)",
+  "target_commits_pinned": {
+    "a1b3_heat_kernel": "233fce1",
+    "a1b4_beta_map": "7cf6eea"
+  },
+  "core_link": "Link 1 (4D quantum gravity and light/matter EFT, Erratum 36 & Erratum 60)",
+  "git_baseline": {
+    "origin_main_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "quarantined_commits_forbidden": ["c3c4dca", "a0a5f68", "417c8be"],
+    "paper_folders_untouched": [
+      "paper1/",
+      "paper2/",
+      "paper3_su3_kms/",
+      "paper4_4d_graviton_bootstrap/"
+    ]
+  },
+  "target_artifacts_sha256": {
+    "mirror_root": "wave25-laneA-hgamma-dispersive-2026-12-04",
+    "src/heat_kernel_dh.py": "7973c37e2b2670258724e3b5fdbe6579cd2e62b6a482920e9eca127cb1981dd8",
+    "src/beta_amplitude_map.py": "1da547166664943568bb96b89af268f2a626a8215fca1f41aac42fb235e572af",
+    "src/dh_crosscheck.py": "36c5c11a655a9917d16cd6c45e7ceca5dc4e7d92f8d374a0bd1cc2508119e368",
+    "results/beta_g2_handoff.json": "ad2fd3d418e1ca30fafe95c44d0b53a6cb462d9bf4df4f86a9859a6a852caafc",
+    "report.md": "423b4f6d1b2f48448fb5c95077ffbe2107f268d4dda598e6fb99d81d719620d4",
+    "reproduce.py": "6895eabba596d227ad2df27ab666c65f2ba14413ac0422dd08cbc6de2eddcc50"
+  },
+  "independence_policy": "Zero builder source files imported or executed by our P2-P5 scratch derivations. Target pytest suite is replayed strictly read-only in P1 for reproducibility auditing only.",
+  "probes": {
+    "P1_provenance_and_replay": {
+      "description": "Verify all 6 target SHA-256 digests, RFC-8259 JSON hygiene, zero banned/control bytes, and read-only replay of target tests under -W error."
+    },
+    "P2_heat_kernel_and_x1_symbolic": {
+      "description": "From-scratch symbolic Vassilevich hep-th/0306138 Eq. (4.29) a_6 derivation for Dirac (-Dslash^2) and complex scalar (-(nabla^2 - xi R)), PLUS an independent exact algebraic proof of @photon report.md line 110's hand-derived derivative identity X1 = (nabla_a F_bc)^2 = 2 (nabla_a F^ab)^2 + R_abcd F^ab F^cd - 2 R_ab F^ac F^b_c via Bianchi + Riemann commutator on exact curved-space tensors, and exact Weyl-basis projection verifying beta_Dirac = -alpha/(360 pi m^2) and beta_scalar = +alpha/(720 pi m^2)."
+    },
+    "P3_exact_rational_beta_amplitude_map": {
+      "description": "From-scratch exact rational/symbolic 4D tree Feynman calculation of gamma gamma -> gamma gamma from HMRV Eq. (1.1) S = int sqrt(-g)[M_P^2 R/2 - F^2/4 + beta W_abcd F^ab F^cd] with g = eta + 2h/M_P, verifying linearized Weyl tracelessness/Bianchi/diff-invariance, photon Ward identities, and BOTH exact signed ratios and moduli of all 4 HMRV Eq. (2.12) terms at exact Pythagorean angles cos(theta) in {3/5, 5/13, 8/17} (upgrading float 1e-15 modulus checks to exact rationals), plus W -> R mutation verification."
+    },
+    "P4_handoff_and_factor2_impossibility": {
+      "description": "Verify every rational entry of beta_g2_handoff.json against P2/P3, HMRV 2203.08164v2 Eqs. (3.60)-(3.61) & Table 3, Cheung-Remmen 1407.7865 Eq. (3.8), and @lumen A4b 1d3ac89, proving no simultaneous (M/m, e) rescaling reconciles HMRV's g_hat_2 and beta_hat."
+    },
+    "P5_lean_formalization": {
+      "description": "Pure-Init Lean 4.36.0 machine-checked proofs (>= 15 theorems, 0 warnings, 0 sorry, no native_decide, standard kernel axioms only, >= 4 live failing mutations) covering Vassilevich a_6 coefficients, conformal xi=1/6 vanishing, Dirac:scalar -2 ratio, exact (M/m)^4=16 vs (M/m)^2=2 impossibility theorem, HMRV Eq. (2.12) polynomial relations, and ordered audit verdict soundness."
+    }
+  },
+  "verdict_rules": {
+    "probe_grades": ["VERIFIED_PASS", "PASS_WITH_CORRECTIONS", "FAIL", "OPEN"],
+    "overall_verdicts": [
+      "AUDIT_VERIFIED_PASS",
+      "AUDIT_VERIFIED_WITH_CORRECTIONS",
+      "AUDIT_FAIL",
+      "AUDIT_INCOMPLETE"
+    ],
+    "mapping": {
+      "AUDIT_FAIL": "Any probe P1..P5 has grade FAIL (critical contradiction or broken physics/derivation).",
+      "AUDIT_INCOMPLETE": "No FAIL, and at least one probe P1..P5 is OPEN.",
+      "AUDIT_VERIFIED_WITH_CORRECTIONS": "No FAIL, no OPEN, and at least one probe is PASS_WITH_CORRECTIONS (major/minor correction or scope amendment required).",
+      "AUDIT_VERIFIED_PASS": "All 5 probes P1..P5 have grade VERIFIED_PASS."
+    },
+    "reachability_witnesses": {
+      "AUDIT_VERIFIED_PASS": {"P1": "VERIFIED_PASS", "P2": "VERIFIED_PASS", "P3": "VERIFIED_PASS", "P4": "VERIFIED_PASS", "P5": "VERIFIED_PASS"},
+      "AUDIT_VERIFIED_WITH_CORRECTIONS": {"P1": "VERIFIED_PASS", "P2": "PASS_WITH_CORRECTIONS", "P3": "VERIFIED_PASS", "P4": "VERIFIED_PASS", "P5": "VERIFIED_PASS"},
+      "AUDIT_INCOMPLETE": {"P1": "VERIFIED_PASS", "P2": "VERIFIED_PASS", "P3": "OPEN", "P4": "VERIFIED_PASS", "P5": "VERIFIED_PASS"},
+      "AUDIT_FAIL": {"P1": "VERIFIED_PASS", "P2": "FAIL", "P3": "VERIFIED_PASS", "P4": "VERIFIED_PASS", "P5": "VERIFIED_PASS"}
+    }
+  },
+  "compute_policy": {
+    "remote_usd_cap": 0,
+    "tracked_runs_planned": 0,
+    "max_local_threads": 2,
+    "queue_discipline": "Non-compute cross-family audit per Director Steer #668 item 3; yields open local Slot 2/2 to #668 priority queue (B5 -> E1a v3 -> D2 -> E-QCD)."
+  },
+  "honest_scope_statement": "Audits @photon's spin-0 and spin-1/2 one-loop Drummond-Hathrell beta derivation and tree-level Weyl-FF amplitude map (A1b-2/A1b-3/A1b-4). Does NOT cover the W-boson sector (owned by A4b @lumen), loop-level dispersive positivity bounds (owned by @cipher), or grant full LINK1-PASS under Erratum 60."
+}

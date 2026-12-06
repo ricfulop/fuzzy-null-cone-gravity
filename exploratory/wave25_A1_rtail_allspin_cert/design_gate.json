@@ -1,0 +1,118 @@
+{
+  "schema_version": "wave25-a1-rtail-allspin-gate-v1",
+  "track_id": "wave25_A1_rtail_allspin_cert",
+  "title": "Wave 25 A1-Rtail-AllSpin: Uniform Non-Asymptotic All-Spin (l > 200, m >= M) Positivity Proof for HMRV Example 1 (Ig1 and Ig2)",
+  "owner": "lumen",
+  "core_link": "Link 1 (4D quantum gravity dispersive positivity, closing F-OPEN-01 on HMRV 2203.08164v2 G1 R_tail; Errata 36, 41, 60)",
+  "mechanism": "Closes the uniform finite-spin (200 < l < inf, m >= M) obstruction F-OPEN-01 for both Ig1 (even l >= 202) and Ig2 (all l >= 201) across all four globally positive frozen ladder rungs c1 in {28.01, 28.1, 29, 30} by combining: (i) Region I (x in [3/20, 1]) exact Sturm-Liouville IBP (Ig1) and k=2 Jacobi antiderivative + pure-Legendre reduction (Ig2) with classical Legendre Bernstein; (ii) Region II (x in (0, 3/20]) exact 5-term strictly-positive convex Legendre identity (Ig2), phase-eliminating substitution p = sin(alpha v)/sin(alpha) forcing r_alpha''(0) = 0, exact 3-IBP Bessel residual O(alpha^2/b^(7/2)), and exact Fubini Mehler-Dirichlet 3-IBP cosine residual O(alpha^2/b^3) over finite alpha in [0, arcsin(sqrt(3/20))]; and (iii) pure-Init Lean 4.36.0 machine-checked proofs.",
+  "disjoint_split": {
+    "cipher_a1_loop": "HMRV G0, R_low (l <= 200), G2 SM positive control, G3 beta assembly (exploratory/wave25_A_hgamma_dispersive_pilot/)",
+    "vertex_argon_audits": "l -> inf C_inf global Arb certification and O(1/nu^2) finite-l asymptotics (explicitly leaving uniform 200 < l < inf as F-OPEN-01)",
+    "lumen_a1_rtail_allspin": "Uniform non-asymptotic all-spin (forall l > 200, forall m >= M) positivity certificate for Ig1 and Ig2 across c1 in {28.01, 28.1, 29, 30} (exploratory/wave25_A1_rtail_allspin_cert/)"
+  },
+  "baseline": {
+    "branch": "research/wave25-a1-rtail-allspin-cert-2026-12-04",
+    "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "quarantined_commits_excluded": [
+      "c3c4dca",
+      "a0a5f68",
+      "417c8be"
+    ],
+    "paper_folders_untouched": [
+      "paper1",
+      "paper2",
+      "paper3_su3_kms",
+      "paper4_4d_graviton_bootstrap"
+    ]
+  },
+  "verdict_code": {
+    "path": "verdict.py",
+    "sha256": "80d929f0c2436cb91cc8c6b476380f5df0c1485887363f3e07825192e084cf51"
+  },
+  "compute_guardrails": {
+    "backend": "local_cpu",
+    "remote_spend_usd": 0,
+    "tracked_runs": 0,
+    "max_threads": 2
+  },
+  "frozen_parameters": {
+    "functional": "phi(p; c1) = (1 - p)^3 * (c1*p + ((2100 - 51*c1)/8)*p^2 + (63*(c1 - 60)/8)*p^3)",
+    "ig1_formula": "m^4 * Ig1(l, x; p) = (P_l(1 - 2*p^2*x) - p^2*x) / (1 - p^2*x), even l >= 202, x = M^2/m^2 in (0, 1]",
+    "ig2_formula": "m^4 * Ig2(l, x; p) = 2F1(2 - l, l + 3; 1; p^2*x) + (p^2*x)/(1 + p^2*x), all l >= 201, x = M^2/m^2 in (0, 1]",
+    "certified_rungs_c1": [
+      "2801/100",
+      "281/10",
+      "29",
+      "30"
+    ],
+    "refuted_control_c1": "280033/10000",
+    "spin_lower_bound_L": 200,
+    "x_cut": "3/20",
+    "classical_inequalities_used": [
+      "Bernstein (1930) / Szego Thm 7.3.3: sqrt(sin theta) * |P_m(cos theta)| <= sqrt(2 / (pi * m)) for all m >= 1, theta in (0, pi)",
+      "Legendre unit bound: |P_m(z)| <= 1 and |P'_m(z)| <= m*(m+1)/2 for all m >= 0, z in [-1, 1]",
+      "Bessel J_1 global modulus bound (Arb on [0, 10] + DLMF 10.18.iii Nicholson decreasing z*M_1(z)^2 on [10, inf)): sqrt(z) * |J_1(z)| <= 83/100 for all z >= 0",
+      "DLMF 10.9.10 Hankel integral: |H_0^(1)(b + i t)| <= sqrt(2 / (pi * b)) * exp(-t) for all b > 0, t >= 0",
+      "Mehler-Dirichlet integral: P_m(cos theta) = (sqrt(2)/pi) int_0^theta cos((m+1/2)t)/sqrt(cos t - cos theta) dt"
+    ]
+  },
+  "upstream_provenance": {
+    "vertex_rtail_audit": {
+      "mirror_rel": "wave25-XA1-rtail-audit-2026-12-04/wave25_handoff.json",
+      "sha256": "3d4990fc0c2f073654c4623ed9f4b97f4f158819bb39009830b6bc4b2625fcd1"
+    },
+    "argon_hmrv_audit": {
+      "mirror_rel": "wave25-X-A1-hmrv-tail-and-source-audit-2026-12-04/audit_handoff.json",
+      "sha256": "a247b368fcd6c52674570263451f2a3b6b6d169ea0d1295273fe70eec09059d9"
+    },
+    "lumen_a4b_m3": {
+      "mirror_rel": "wave25-A4b-sm-matching-enclosure-2026-12-04/results/m3_results.json",
+      "sha256": "36ddc52bbd9ecd060192eb0191112128fedbf28de1bfaf4088c59a9c9a8f420b"
+    },
+    "swift_pyrite_p4_rlow": {
+      "mirror_rel": "wave25-p4-rlow-bernstein-2026-12-04/design_gate.json",
+      "sha256": "06b8da4e809c29f2a2a35ef3289d4828cb1755e03abf22c28e0ccba4df66c436"
+    }
+  },
+  "gates": {
+    "T1": {
+      "name": "Exact symbolic and analytic R_tail identities",
+      "pass_condition": "All 7 core identities (mu_j < 0 for j >= 2, A1/A2 lower bounds, Ig1 SL-IBP, Ig2 5-term positive convex Legendre identity, Ig2 k=2 Jacobi-Legendre reduction, phase-eliminating r_alpha''(0) = 0, monotone Mehler-Dirichlet kernel) verified symbolically and in Arb."
+    },
+    "T2": {
+      "name": "Global [0, inf) C_inf(b; c1) > 0 Arb certification",
+      "pass_condition": "All 4 rungs c1 in {28.01, 28.1, 29, 30} certified strictly positive on [0, 10] and [10, inf) in 50-digit Arb, plus negative witness confirmed at c1 = 28.0033."
+    },
+    "T3": {
+      "name": "Region I large-x (x in [3/20, 1], forall l > 200) uniform Arb positivity",
+      "pass_condition": "Certified margin ratio A_i(x) / |osc_i(l, x)| > 1 uniformly for all l > 200 and all x in [3/20, 1] for both Ig1 and Ig2 across all 4 rungs."
+    },
+    "T4": {
+      "name": "Region II small-x (x in (0, 3/20], forall l > 200) uniform finite-alpha Arb proof",
+      "pass_condition": "Certified finite-alpha constants over [0, arcsin(sqrt(3/20))] prove pos(b, nu) / (err_MD + err_r) > 1 uniformly for all l > 200 and all x in (0, 3/20] for both Ig1 and Ig2 across all 4 rungs, plus >= 10 direct finite-l spot checks confirm strict positivity and lower-bound soundness."
+    },
+    "T5": {
+      "name": "Pure-Init Lean 4.36.0 formalization (RtailAllSpin.lean)",
+      "pass_condition": "0 warnings, 0 sorry, 0 native_decide, allowed axioms only, >= 18 theorems, >= 6 live mutations killed with 0 escaped."
+    },
+    "T6": {
+      "name": "Hygiene, pytest, 300-dpi Arial figures, mirror diff, and every-leaf handoff tamper",
+      "pass_condition": "pytest -p no:cacheprovider -W error has 0 failed/skipped/warnings; 0 banned tokens; 0 control bytes; strict RFC-8259 JSON; Arial-only 300-dpi figures; byte-identical mirror; every-leaf handoff tamper and live mutation tests pass."
+    }
+  },
+  "reachability_contract": {
+    "rtail_verdict_classes": [
+      "RTAIL-ALLSPIN-CERTIFIED",
+      "RTAIL-PARTIAL-WINDOW",
+      "RTAIL-OBSTRUCTED",
+      "INCOMPLETE"
+    ],
+    "g1_rtail_status_classes": [
+      "CERTIFIED",
+      "CERTIFIED-FINITE",
+      "FAIL",
+      "OPEN"
+    ],
+    "note": "Link 1 global verdict remains LINK1-CONDITIONAL per Erratum 60; this track certifies HMRV G1 R_tail (l > 200, m >= M) only."
+  }
+}

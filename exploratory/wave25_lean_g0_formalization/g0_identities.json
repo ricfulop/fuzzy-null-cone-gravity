@@ -1,0 +1,181 @@
+{
+  "all_in_scope_pass": true,
+  "checks": {
+    "G0a": true,
+    "G0b": true,
+    "G0c_const": true,
+    "G0c_log": true,
+    "G0c_no_inverse_square": true,
+    "G0d_b1": true,
+    "G0d_b3": true,
+    "G0d_b5": true,
+    "G0d_b7": true,
+    "G0d_odd_orders_zero": true,
+    "mellin_M0": true,
+    "mellin_M2": true,
+    "mellin_M4": true,
+    "mellin_M6": true,
+    "no_inverse_square_term": true
+  },
+  "exact": {
+    "G0a": {
+      "c1": "0/1",
+      "const": "1/1"
+    },
+    "G0b": {
+      "c1": "0/1",
+      "const": "0/1"
+    },
+    "G0c_const": {
+      "c1": "-91/30",
+      "const": "42/1"
+    },
+    "G0c_log": {
+      "c1": "1/1",
+      "const": "0/1"
+    },
+    "G0c_no_inverse_square": {
+      "c1": "0/1",
+      "const": "0/1"
+    },
+    "G0d_b1": {
+      "c1": "0/1",
+      "const": "0/1"
+    },
+    "G0d_b3": {
+      "c1": "75/8",
+      "const": "-525/2"
+    },
+    "G0d_b5": {
+      "c1": "-1575/4",
+      "const": "19845/1"
+    },
+    "G0d_b7": {
+      "c1": "14175/8",
+      "const": "-212625/2"
+    },
+    "G0d_odd_orders_zero": true,
+    "has_inverse_square_term": false,
+    "mellin_constants": {
+      "M0": "1/1",
+      "M1": "0/1",
+      "M2": "-1/1",
+      "M3": "0/1",
+      "M4": "9/1",
+      "M5": "0/1",
+      "M6": "-225/1"
+    },
+    "phi_coefficients": {
+      "0": {
+        "c1": "0/1",
+        "const": "0/1"
+      },
+      "1": {
+        "c1": "1/1",
+        "const": "0/1"
+      },
+      "2": {
+        "c1": "-75/8",
+        "const": "525/2"
+      },
+      "3": {
+        "c1": "30/1",
+        "const": "-1260/1"
+      },
+      "4": {
+        "c1": "-175/4",
+        "const": "2205/1"
+      },
+      "5": {
+        "c1": "30/1",
+        "const": "-1680/1"
+      },
+      "6": {
+        "c1": "-63/8",
+        "const": "945/2"
+      },
+      "7": {
+        "c1": "0/1",
+        "const": "0/1"
+      }
+    }
+  },
+  "expected": {
+    "G0a": {
+      "c1": "0/1",
+      "const": "1/1"
+    },
+    "G0b": {
+      "c1": "0/1",
+      "const": "0/1"
+    },
+    "G0c_const": {
+      "c1": "-91/30",
+      "const": "42/1"
+    },
+    "G0c_log": {
+      "c1": "1/1",
+      "const": "0/1"
+    },
+    "G0c_no_inverse_square": {
+      "c1": "0/1",
+      "const": "0/1"
+    },
+    "G0d_b1": {
+      "c1": "0/1",
+      "const": "0/1"
+    },
+    "G0d_b3": {
+      "c1": "75/8",
+      "const": "-525/2"
+    },
+    "G0d_b5": {
+      "c1": "-1575/4",
+      "const": "19845/1"
+    },
+    "G0d_b7": {
+      "c1": "14175/8",
+      "const": "-212625/2"
+    }
+  },
+  "mpmath_mellin_cross_check": {
+    "M0": {
+      "abs_difference": "0.0",
+      "exact": "1/1",
+      "numeric": "1.0"
+    },
+    "M1": {
+      "abs_difference": "0.0",
+      "exact": "0/1",
+      "numeric": "0.0"
+    },
+    "M2": {
+      "abs_difference": "0.0",
+      "exact": "-1/1",
+      "numeric": "-1.0"
+    },
+    "M3": {
+      "abs_difference": "0.0",
+      "exact": "0/1",
+      "numeric": "0.0"
+    },
+    "M4": {
+      "abs_difference": "0.0",
+      "exact": "9/1",
+      "numeric": "9.0"
+    },
+    "M5": {
+      "abs_difference": "0.0",
+      "exact": "0/1",
+      "numeric": "0.0"
+    },
+    "M6": {
+      "abs_difference": "2.9387e-39",
+      "exact": "-225/1",
+      "numeric": "-225.0"
+    }
+  },
+  "phi_convention": "phi(p) = (1-p)^3 (c1 p + (2100-51 c1)/8 p^2 + 63 (c1-60)/8 p^3)",
+  "schema": "wave25_lean_g0_identities_v1",
+  "units": "M = 1"
+}

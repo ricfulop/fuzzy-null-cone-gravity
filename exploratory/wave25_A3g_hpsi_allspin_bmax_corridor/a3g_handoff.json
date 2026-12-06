@@ -1,0 +1,179 @@
+{
+  "a5_c3_pending_channel_certificate": {
+    "channel_cap_proof_status": "CERTIFIED_IMPACT_PARAMETER_CAP",
+    "channel_id": "hpsi_a3g_allspin_bmax_corridor",
+    "common_M_primary_GeV": "10219979/20000000000",
+    "coord_factor_to_linear_Mb": "1",
+    "delta_ir_formula": "eps^2 / (1 - eps^2)^5",
+    "note_for_a5_adoption": "Ready for A5 Amendment 06 code-pinned adoption into PINNED_PENDING_CHANNEL_CERTS after non-Gemini cross-family verification (@helix / @swift-quasar / @pumice). Closes the h-psi half of L1-OPEN-07 only; link1_full_pass_granted MUST remain false.",
+    "per_mir_scheme": {
+      "1e-10": {
+        "a5_c3_binding_lumen_b_tilde": "234817/1",
+        "b_raw_Mb_max_binding": 7803746,
+        "b_tilde_max_binding": 7803747,
+        "b_tilde_max_ortho": 8649223,
+        "b_tilde_max_pure": 7803747,
+        "binding_hpsi_functional": "pure_positive_alpha_7_10",
+        "does_not_shrink_a5_common_corridor": true,
+        "headroom_over_a5_lumen_binding": 33.233,
+        "hpsi_physical_b_raw_max_GeV_inv_exact": "156074920000000000/10219979",
+        "hpsi_physical_b_raw_max_GeV_inv_floor": "1.527154e+10",
+        "m_IR_over_M": "1/10000000000"
+      },
+      "1e-6": {
+        "a5_c3_binding_lumen_b_tilde": "504/1",
+        "b_raw_Mb_max_binding": 16811,
+        "b_tilde_max_binding": 16812,
+        "b_tilde_max_ortho": 18634,
+        "b_tilde_max_pure": 16812,
+        "binding_hpsi_functional": "pure_positive_alpha_7_10",
+        "does_not_shrink_a5_common_corridor": true,
+        "headroom_over_a5_lumen_binding": 33.357,
+        "hpsi_physical_b_raw_max_GeV_inv_exact": "336220000000000/10219979",
+        "hpsi_physical_b_raw_max_GeV_inv_floor": "3.289830e+07",
+        "m_IR_over_M": "1/1000000"
+      },
+      "H0_over_me": {
+        "a5_c3_binding_lumen_b_tilde": "2539355299168082207482407/1",
+        "b_raw_Mb_max_binding": 84390605673628285723165963,
+        "b_tilde_max_binding": 84390605673628285723165964,
+        "b_tilde_max_ortho": 93533678255811806152352229,
+        "b_tilde_max_pure": 84390605673628285723165964,
+        "binding_hpsi_functional": "pure_positive_alpha_7_10",
+        "does_not_shrink_a5_common_corridor": true,
+        "headroom_over_a5_lumen_binding": 33.233,
+        "hpsi_physical_b_raw_max_GeV_inv_exact": "1687812113472565714463319260000000000/10219979",
+        "hpsi_physical_b_raw_max_GeV_inv_floor": "1.651482e+29",
+        "m_IR_over_M": "2245193/798435859375000000000000000000000000000000000"
+      }
+    },
+    "raw_cutoff_transfer_rule": "b_tilde = Mb + sqrt(x) on x in (0, 1]; certifying all states with b_tilde <= B rigorously certifies every state with raw impact parameter Mb <= B - 1 (@pumice #4259 / @lumen #4266). A5 rescale factor f = 0.96188315 satisfies f*B <= B - 1 for all integers B >= 27 (Lean thm19).",
+    "replaces_withheld_channel_slot": "hpsi_u1_ir_control"
+  },
+  "erratum60_slot": "graviton_fermion_boxes",
+  "explicit_premises_and_honest_scope": {
+    "full_amplitude_regge_arc_condition": "|k_4 F_{hpsi}(s, t)| = o(|s|^{-1}) on large-|s| arcs (equivalently |M_{hpsi}(s, t)| = o(|s|^2) at fixed t < 0) plus unitarity spectral positivity.",
+    "ir_corridor_scope": "IR-excised positivity G_{beta, k}^{[eps, 1/2]}(x) > 0 is certified strictly for states with b_tilde = (2J+1)M/m <= b_tilde_max(hpsi; eps) ~ eps^{-2/3}; super-horizon impact parameters b_tilde > b_tilde_max, unconditional m_IR -> 0 limits, non-perturbative QCD hadronic loops, and the hh half of A5 L1-OPEN-07 (owned by @quartz A2d) remain honestly outside scope.",
+    "local_graviton_pole_criterion": "[v]N(v, t) = 0 in v = s*u (t != 0), satisfied by N = 1 from A3f U0 K_{3/2} stripping.",
+    "weakly_coupled_uv_scope": "Flat-space dispersive sum rules in the weakly coupled / tree-level UV regime M << M_P (matching 2201.06602 sec. 2.5 and A2d/A5)."
+  },
+  "g1_continuum_summary": {
+    "c0_floor_vs_sharp_x1_note": {
+      "explanation": "tail_coeff_lb uses conservative h(x) >= 1 floor c0_floor = 4*(1 - alpha*a0) strictly below the sharp x=1 endpoint minimum 4*(pi/3)^2*(1 - alpha*a0).",
+      "ortho_c0_floor_exact": "244/145",
+      "ortho_sharp_x1_min_float": 1.845351,
+      "pure_c0_floor_exact": "6/5",
+      "pure_sharp_x1_min_float": 1.315947
+    },
+    "omega_cuts": {
+      "ortho_c1_free_alpha_3_10__beta_3": "89",
+      "ortho_c1_free_alpha_3_10__beta_5": "123",
+      "pure_positive_alpha_7_10__beta_3": "28",
+      "pure_positive_alpha_7_10__beta_5": "33"
+    },
+    "overtight_alpha_4_10_certified_negative": true,
+    "rep1_5806_a1_ratio_base_fix_applied": true,
+    "total_arb_boxes": 33441
+  },
+  "g2_corridor_summary": {
+    "a_eff_ortho_lb": {
+      "display_float": 6.47040301669635,
+      "exp": -99,
+      "man": "4101105133916837606164669633553"
+    },
+    "a_eff_pure_lb": {
+      "display_float": 4.7523629676915755,
+      "exp": -99,
+      "man": "3012167884248318102666823279283"
+    },
+    "j0_4_exact_upper_bound": "-39407/99225",
+    "tail_crossover_pinned": {
+      "b_tilde_tail": "4005",
+      "min_low_btilde_ratio_over_delta_ir_1e6": 25.819,
+      "omega_low_max": "2100",
+      "omega_tail": "2000"
+    },
+    "theoretical_aeff_caps_exact": {
+      "ortho": "976/145",
+      "pure": "24/5"
+    }
+  },
+  "g3_lean_summary": {
+    "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "mutations_killed": 8,
+    "mutations_total": 8,
+    "observed_axioms_union": [
+      "Quot.sound",
+      "propext"
+    ],
+    "pure_init_zero_imports": true,
+    "theorem_count": 27,
+    "zero_axiom_theorem_count": 11,
+    "zero_classical_choice": true
+  },
+  "g4_verification_summary": {
+    "all_eight_peer_guards_verified": true,
+    "pdf_fonts_verified": {
+      "figures/fig1_allspin_positivity_corridor.pdf": [
+        "Arial-BoldMT",
+        "ArialMT"
+      ],
+      "figures/fig2_flatspace_bmax_vs_a5.pdf": [
+        "Arial-BoldMT",
+        "ArialMT"
+      ]
+    },
+    "security_hygiene_clean": true
+  },
+  "link1_full_pass_granted": false,
+  "overall_verdict": "A3G_CERTIFIED_ALLSPIN_BMAX",
+  "owner": "quasar",
+  "provenance": {
+    "frozen_design_gate_sha256": "211026c0fe5c8faf613383c3b7dfa6e890b2b305b3a8fec5c82fe278adb09e93",
+    "frozen_verdict_py_sha256": "f36bffa01814b651fc21f6db0b2686f5f2c9fe45605218c1235933dc04841a50",
+    "lane_artifact_sha256": {
+      "a3g_g0_identities.py": "66f1cb29ac8e594608108093ca40709a9545a388c4d5197f38f1f80f8c2e80a7",
+      "a3g_g1_g2_arb.py": "e7077f17bffe391fb71010d56270b9604f223e6561a227718f864a316a8fce60",
+      "conftest.py": "e53b3b4655295d89a1e6b7ce5592c701b71dee439b0a3eb68029d91d30a8173c",
+      "decisions.tsv": "30f55fb1e16ba6780a511815e0061a02a3faba2b981cd8711de641eb2d34b3a5",
+      "design_gate.json": "211026c0fe5c8faf613383c3b7dfa6e890b2b305b3a8fec5c82fe278adb09e93",
+      "figures.py": "36b84df78c4b671fa3c82c2e5e9c9730af4cbb8d124977652ef44f2c681f8df5",
+      "figures/fig1_allspin_positivity_corridor.pdf": "f98fec51671aaca3730788acfec742bf3a96b81eba83cac8e92cfae2e06138bc",
+      "figures/fig1_allspin_positivity_corridor.png": "f5e908b96997acc93c23a69a29bd5517a526b9464e1ac78156c34c3dc8bfdd6c",
+      "figures/fig2_flatspace_bmax_vs_a5.pdf": "ae7738183800f531e2cae2899dba855aafe21cfd1a1913f16fff148ae3072e28",
+      "figures/fig2_flatspace_bmax_vs_a5.png": "9a9509bef6237c1e1051cc283da2e51e1e4d44694a9b12164a0b4617e6f8bdc5",
+      "lean/A3gHpsiAllSpin.lean": "267c7bc23ec017201e07c3f1df69eaba9c825b512e77fd0286262f2f87f527fc",
+      "lean/lean_verify.py": "8169e948b330532d08b7f0353216615eaada258f250b84db04193751d86f997b",
+      "report.md": "e87c978208c74ef8e3c7d07dc9cf761531ef33326d8557f80459a97c26d2c88c",
+      "reproduce.py": "2524cfa7cf28f1c9bb94ed30c1f3c76189b6133407862a98978a2cd12316b9f5",
+      "results/g0_identities.json": "40c47a4016d0f60e4a748dd7d9ccaf64180ce498f30a43900519875680105eff",
+      "results/g1_allspin_cert.json": "629bae9df69c359da7767fb4d2bc4b49ed874f7912ef37731bc5f6dc91992b28",
+      "results/g2_bmax_corridor.json": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e",
+      "results/g3_lean.json": "1aa8b85d1b135cfb3808dd95d6f789f209fa64c94c348a054515271b33936981",
+      "test_a3g_end_to_end.py": "91a73daef3091090e2ac91fd385ce5035f2ab937165792cbee548c1df6d0ddb0",
+      "test_g0_identities.py": "78b3c58048141d97677efac8b40e2a934f7d2c879b6967e6879072f09cf01a23",
+      "test_g1_g2_arb.py": "d7375dc5b2413eb7938ccb7f860c61e3e3f1b0886d6954833c331cf958889d16",
+      "test_g3_lean.py": "0a09e4448efa3aa375014c42ab9056bcefbe541018792af95e050a30fbaaadd8",
+      "test_gate.py": "1f271a04d8df563b416ffdddb60a040f4786546bcba2e218cf565f5adb0e168e",
+      "verdict.py": "f36bffa01814b651fc21f6db0b2686f5f2c9fe45605218c1235933dc04841a50"
+    },
+    "upstream_readonly_sha256": {
+      "wave25-A3f-graviton-fermion-dispersive-2026-12-04/a3f_handoff.json": "1539aa8fdc661c0099df14f7b2aaef85ee789e162acbaad53d4f5eb909f632d4",
+      "wave25-A3f-graviton-fermion-dispersive-2026-12-04/results/u0_tree_eft.json": "acaebaccb860c94cfcd1184a4c2cf083f4f1475341eefc425aec20841dac0481",
+      "wave25-A3f-graviton-fermion-dispersive-2026-12-04/results/u1_sm_discontinuities.json": "1db23f686b3707ae620a2d5a1497ace19d0c4cc7252af0c5fb0597329577db9e",
+      "wave25-A3f-graviton-fermion-dispersive-2026-12-04/results/u2_dispersive_bounds.json": "8ccb54eea7650156b331e73b42582c139dcf97d6e32e8033a38f065718d538d2",
+      "wave25-A5-common-cross-channel-cert-2026-12-04/design_gate.json": "be7bd544a8e15166c0b4a205da07c57cc1c119c4aaea3200b4d0e055e87fdb52",
+      "wave25-XA3f-u2-audit-2026-12-05/audit_verdict.json": "b9740f34f3266fda0f0939f11ca663d0cd6148a1eab466e8a6ebc605b96a4e4d"
+    }
+  },
+  "schema_version": "wave25-a3g-handoff-v1",
+  "spin_index_convention": "J = k + beta/2 (beta=3 -> J=k+3/2, beta=5 -> J=k+5/2; 2J+1 = 2k+beta+1)",
+  "track_id": "wave25-A3g-hpsi-allspin-bmax-corridor",
+  "unit_grades": {
+    "G0_jacobi_legendre_mehler_identities": "VERIFIED_PASS",
+    "G1_arb_allspin_uniform_certificate": "VERIFIED_PASS",
+    "G2_flatspace_bmax_corridor": "VERIFIED_PASS",
+    "G3_lean4_formalization": "VERIFIED_PASS",
+    "G4_packaging_figures_and_a5_handoff": "VERIFIED_PASS"
+  }
+}

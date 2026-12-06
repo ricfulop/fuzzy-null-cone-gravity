@@ -1,0 +1,75 @@
+{
+  "all_sha256_match": true,
+  "gate_amendment_applied": "design_gate_amendment_01.json",
+  "grade": "PASS_WITH_CORRECTIONS",
+  "hygiene": {
+    "banned_token_hits": [],
+    "control_byte_hits": [],
+    "files_scanned": 29,
+    "hygiene_clean": true,
+    "json_errors": [],
+    "json_files_checked": [
+      "a3b/design_gate.json",
+      "a3b/design_gate_amendment_01.json",
+      "results/a1_treekit_checks.json",
+      "results/beta_g2_handoff.json"
+    ]
+  },
+  "minor_issues": 1,
+  "pinned_sha256_count": 6,
+  "probe": "P1_provenance_and_replay",
+  "readonly_pytest_replay": {
+    "elapsed_seconds": 275.249,
+    "executed": true,
+    "failed_count": 0,
+    "mirror_unchanged_after_replay": true,
+    "passed_count": 69,
+    "returncode": 0,
+    "scope": "full",
+    "skipped_count": 0,
+    "summary_line": "69 passed in 271.61s (0:04:31)",
+    "warnings_count": 0
+  },
+  "report_internal_consistency": {
+    "handoff_dirac_beta_alpha_over_pi_m2": "-1/360",
+    "note": "report.md line 84 states '\u03b2 = \u03b1/(360\u03c0m\u00b2) per Dirac species' (+ sign, matching line 77's Lorentzian DH80 +1/360) whereas line 98 and beta_g2_handoff.json state '\u03b2_Dirac = \u2212\u03b1/(360\u03c0m\u00b2)' (-1/360). Physical signature sign audit is carried out in P2 and P4.",
+    "report_internal_sign_contradiction_detected": true,
+    "report_line77_lorentzian_dh_positive_q": true,
+    "report_line84_operational_rule_positive_beta": true,
+    "report_line98_consequence_negative_beta": true
+  },
+  "sha256_checks": {
+    "report.md": {
+      "actual_sha256": "423b4f6d1b2f48448fb5c95077ffbe2107f268d4dda598e6fb99d81d719620d4",
+      "expected_sha256": "423b4f6d1b2f48448fb5c95077ffbe2107f268d4dda598e6fb99d81d719620d4",
+      "match": true
+    },
+    "reproduce.py": {
+      "actual_sha256": "6895eabba596d227ad2df27ab666c65f2ba14413ac0422dd08cbc6de2eddcc50",
+      "expected_sha256": "6895eabba596d227ad2df27ab666c65f2ba14413ac0422dd08cbc6de2eddcc50",
+      "match": true
+    },
+    "results/beta_g2_handoff.json": {
+      "actual_sha256": "ad2fd3d418e1ca30fafe95c44d0b53a6cb462d9bf4df4f86a9859a6a852caafc",
+      "expected_sha256": "ad2fd3d418e1ca30fafe95c44d0b53a6cb462d9bf4df4f86a9859a6a852caafc",
+      "match": true
+    },
+    "src/beta_amplitude_map.py": {
+      "actual_sha256": "1da547166664943568bb96b89af268f2a626a8215fca1f41aac42fb235e572af",
+      "expected_sha256": "1da547166664943568bb96b89af268f2a626a8215fca1f41aac42fb235e572af",
+      "match": true
+    },
+    "src/dh_crosscheck.py": {
+      "actual_sha256": "36c5c11a655a9917d16cd0c45e7ceca5dc4e7d92f8d374a0bd1cc2508119e368",
+      "expected_sha256": "36c5c11a655a9917d16cd0c45e7ceca5dc4e7d92f8d374a0bd1cc2508119e368",
+      "match": true
+    },
+    "src/heat_kernel_dh.py": {
+      "actual_sha256": "7973c37e2b2670258724e3b5fdbe6579cd2e62b6a482920e9eca127cb1981dd8",
+      "expected_sha256": "7973c37e2b2670258724e3b5fdbe6579cd2e62b6a482920e9eca127cb1981dd8",
+      "match": true
+    }
+  },
+  "target_mirror_root": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave25-laneA-hgamma-dispersive-2026-12-04",
+  "target_tests_pass": true
+}

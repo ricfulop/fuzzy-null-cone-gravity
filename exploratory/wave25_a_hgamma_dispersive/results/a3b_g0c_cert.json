@@ -1,0 +1,50 @@
+{
+  "certificate": "PASS",
+  "exact": {
+    "all_polynomial_on_slice": true,
+    "allminus_unsymmetrized": 3,
+    "basalt_beta2_allminus_in_span": true,
+    "momentum_conservation_on_slice": true,
+    "sectors": {
+      "+1+1+2+2": 2,
+      "+1+1+2-2": 0,
+      "+1+1-2+2": 0,
+      "+1+1-2-2": 1,
+      "+1-1+2+2": 0,
+      "+1-1+2-2": 0,
+      "+1-1-2+2": 0,
+      "+1-1-2-2": 0,
+      "-1+1+2+2": 0,
+      "-1+1+2-2": 0,
+      "-1+1-2+2": 0,
+      "-1+1-2-2": 0,
+      "-1-1+2+2": 1,
+      "-1-1+2-2": 0,
+      "-1-1-2+2": 0,
+      "-1-1-2-2": 2
+    },
+    "total": 6
+  },
+  "operator_span_argument": "operator rank <= basis rank (FFT + spinor count); sampled rank 6 is a lower bound",
+  "sampled_equal_exact": true,
+  "sampled_sector_ranks": {
+    "+1+1+2+2": 2,
+    "+1+1+2-2": 0,
+    "+1+1-2+2": 0,
+    "+1+1-2-2": 1,
+    "+1-1+2+2": 0,
+    "+1-1+2-2": 0,
+    "+1-1-2+2": 0,
+    "+1-1-2-2": 0,
+    "-1+1+2+2": 0,
+    "-1+1+2-2": 0,
+    "-1+1-2+2": 0,
+    "-1+1-2-2": 0,
+    "-1-1+2+2": 1,
+    "-1-1+2-2": 0,
+    "-1-1-2+2": 0,
+    "-1-1-2-2": 2
+  },
+  "slice": "lam=(1,0),(0,1),(1,x),(1,y); lt1=(1,0), lt2=(0,z); lt3, lt4 by momentum conservation",
+  "unit": "A3b G0c certificate: exact global ranks on a Lorentz x little-group slice"
+}

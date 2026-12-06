@@ -1,0 +1,86 @@
+{
+  "independent_review_board_posts": [
+    1493,
+    1558,
+    1576,
+    1588,
+    1846
+  ],
+  "inputs": {
+    "H0_GeV": "1.43692352e-42",
+    "H0_factors": [
+      "2.1332e-42",
+      "0.6736"
+    ],
+    "M_GeV": "0.51099895e-3",
+    "b_cut": "1000",
+    "b_tilde_definition": "2*nu*asin(sqrt(x)); nu=ell+1/2; x=M^2/m^2",
+    "c1": "2801/100"
+  },
+  "link1_pass_claimed": false,
+  "outward_constants": {
+    "finite_full_expression_lower": "7.98376e-11",
+    "other_region_floor_lower": "3.0454e-9",
+    "tail_D_over_b4_lower": "0.00198949884744489",
+    "tail_b3_A_lower": "0.06753022795832432",
+    "tail_b_B_lower": "0.00577932796282"
+  },
+  "phi_coefficients_ascending": [
+    "0",
+    "2801/100",
+    "-3/32",
+    "-4197/10",
+    "15673/16",
+    "-8397/10",
+    "201537/800"
+  ],
+  "remote_spend_usd": 0,
+  "rows": [
+    {
+      "b_tilde_ceiling": "8.4799e24",
+      "delta_ir_upper": "1.10742e-76",
+      "m_IR_over_M": "2245193/798435859375000000000000000000000000000000000",
+      "nu_ceiling": "2.6002e43",
+      "scheme": "H0_over_me"
+    },
+    {
+      "b_tilde_ceiling": "784160",
+      "delta_ir_upper": "1.400500000001e-19",
+      "m_IR_over_M": "1/10000000000",
+      "nu_ceiling": "12750400000",
+      "scheme": "1e-10"
+    },
+    {
+      "b_tilde_ceiling": "1689.4",
+      "delta_ir_upper": "1.400500004e-11",
+      "m_IR_over_M": "1/1000000",
+      "nu_ceiling": "274700",
+      "scheme": "1e-6"
+    }
+  ],
+  "schema": "wave25-g1c-exact-ceiling-handoff-v1",
+  "scope": "Sufficient hard-cut heavy-kernel ceilings at the frozen G2 rung for Ig1 and Ig2. The uncut G1 certificate, the numerical G2 sign tests, and Erratum-60 LINK1-PASS are separate claims.",
+  "sources": [
+    {
+      "commit": "c014b48353db19f2bbe31f423a17250edd5cdc1e",
+      "path": "exploratory/wave25_A_hgamma_dispersive_pilot/g2_g3_sm.py",
+      "sha256": "e8bd38557e2378e0c59804294f8cb391cf3b44a63d6826079777fdedfced4566"
+    },
+    {
+      "commit": "3fcc1d447fe4bb5f937094aaa541c79030fc3228",
+      "path": "exploratory/wave25_XA1_rtail_unconditional/results/g1c_ir_and_seam.json",
+      "sha256": "3c3542d1f3f6b917de4bd702fa4f79bdb07320a7d1b3230070b15dc34db70fac"
+    },
+    {
+      "commit": "3fcc1d447fe4bb5f937094aaa541c79030fc3228",
+      "path": "exploratory/wave25_XA1_rtail_unconditional/certify_g1c_ir_and_seam.py",
+      "sha256": "17f2245b9c5962a30587d9177622dafa11269c78584b28cc43f37147dad73d92"
+    },
+    {
+      "commit": "7aafd5d031e28e77faf28d6f9b722b51c21d302e",
+      "path": "exploratory/wave25_X_A1_p4_rlow_independent_cert/results/audit_summary.json",
+      "sha256": "3e8dda4bae28f671a369fd2331881d23fa4cb4c81dc5f1f7bbf6e7f929b1fb31"
+    }
+  ],
+  "tracked_runs": 0
+}

@@ -1,0 +1,145 @@
+{
+  "all_species_entries_exact_in_magnitude_and_relative_sign": true,
+  "all_species_entries_match_hmrv_mostly_plus_sign": false,
+  "cross_source_consistent": false,
+  "dirac_over_scalar_ratio_exact": true,
+  "elapsed_seconds": 0.473,
+  "factor2_impossibility_proved": true,
+  "findings": [
+    {
+      "id": "MAJOR-SIGN-01",
+      "severity": "MAJOR",
+      "summary": "Signature-sign flip on beta in HMRV mostly-plus (-,+,+,+) MTW convention: beta_g2_handoff.json declares HMRV 2203.08164 conventions (which are (-,+,+,+) MTW, proved by RN Eq. 1.9-1.10 I_beta/I_a1 = -1/(4 M_P^2), Schwarzschild v_radial = 1 + 12 beta M/r^3, HMRV's own g'_2 = -22/(45 pi), -4/(45 pi), 2012.05798 Eqs. 2.4-2.7, and P3 signed h = +beta(s^2+t^2+u^2)/M_P^2), yet exports the Euclidean/mostly-minus signs beta_Dirac = -1/360, beta_scalar = +1/720 (betahat*pi = -1/90, +1/180) instead of (+1/360, -1/720) (betahat*pi = +1/90, -1/180). Likewise HMRV Eqs. (3.60)-(3.61) printed betahat has ratio -1/2 (both factor-2 slip AND signature-sign slip), not +1/2. Impact: beta^2-only sum rules (I_g superset -4 beta^2 u/M_P^2) and Dirac:scalar = -2 are unaffected, but any linear-in-beta observable (h(s,t,u), black-hole extremality 4 a1 -/+ beta/M_P^2, Schwarzschild birefringence) has the opposite sign unless corrected."
+    },
+    {
+      "id": "MINOR-DOC-01",
+      "severity": "MINOR",
+      "summary": "Internal sign contradiction in @photon report.md (line 77 & line 84 give +alpha/(360 pi m^2) while line 98 & beta_g2_handoff.json give -alpha/(360 pi m^2)) and modulus-only mostly-minus signature in src/beta_amplitude_map.py."
+    }
+  ],
+  "grade": "PASS_WITH_CORRECTIONS",
+  "literature_convention_table": {
+    "AdRJT_2012_05798_eq24_25_mostly_plus_MTW": {
+      "complex_scalar": "-1/720",
+      "dirac": "1/360"
+    },
+    "BDS08_0812_4849_eq16_mostly_plus_MTW": {
+      "dirac": "1/360"
+    },
+    "CR14_1407_7865_eq38_mostly_minus_MTW": {
+      "complex_scalar": "1/720",
+      "dirac": "-1/360"
+    },
+    "HMRV_2203_08164_eq360_361_printed_at_M_eq_2m_converted_to_m": {
+      "complex_scalar": "1/1440",
+      "dirac": "-1/720"
+    },
+    "P2_Vassilevich_derived_mostly_plus_MTW": {
+      "complex_scalar": "-1/720",
+      "dirac": "1/360"
+    },
+    "Shore_gr_qc_0304059_eq39_mostly_minus_MTW": {
+      "dirac": "-1/360"
+    },
+    "photon_beta_g2_handoff_v1_labeled_HMRV": {
+      "complex_scalar": "1/720",
+      "dirac": "-1/360"
+    }
+  },
+  "lumen_a4b_crosscheck": {
+    "available": true,
+    "lumen_dirac_beta": "-1/360",
+    "lumen_matches_hmrv_mostly_plus_mtw_signs": false,
+    "lumen_matches_photon_mostly_minus_signs": true,
+    "lumen_scalar_beta": "1/720",
+    "lumen_w_beta": "1/240",
+    "note": "@lumen A4b m1_results.json agrees with @photon on all magnitudes, M=2m factor-2 flag, and Dirac:scalar ratio -2, and also uses the mostly-minus/Euclidean sign convention (-1/360, +1/720, +1/240) while checking |h| in modulus only. In HMRV (-,+,+,+) MTW action Eq. (1.1), the corresponding signs are (+1/360, -1/720, -1/240)."
+  },
+  "post_audit_erratum_e1_v2_closure": {
+    "available": true,
+    "complex_scalar_beta": "-1/720",
+    "complex_scalar_betahat_pi_M_eq_2m": "-1/180",
+    "dirac_beta": "1/360",
+    "dirac_betahat_pi_M_eq_2m": "1/90",
+    "major_sign_01_closed_in_v2": true,
+    "schema": "wave25_laneA_photon_beta_g2_handoff_v2",
+    "sha256": "7f8c4d1031a9570800c6d6f7d891e4a367c260568ab6477d2caf1b9cffa7ac02"
+  },
+  "probe": "P4_handoff_and_factor2_impossibility",
+  "rescaling_impossibility_proof": {
+    "impossibility_proved": true,
+    "joint_positive_real_solutions_qed": 0,
+    "joint_positive_real_solutions_sqed": 0,
+    "qed_required_x": {
+      "abs_beta": [
+        "2"
+      ],
+      "f2": [
+        "4"
+      ],
+      "g2": [
+        "4"
+      ],
+      "g2_prime": [
+        "4"
+      ],
+      "signed_mostly_plus_beta": []
+    },
+    "sqed_required_x": {
+      "abs_beta": [
+        "2"
+      ],
+      "f2": [
+        "4"
+      ],
+      "g2": [
+        "4"
+      ],
+      "g2_prime": [
+        "4"
+      ],
+      "signed_mostly_plus_beta": []
+    },
+    "x_definition": "x = (M/m)^2 / (alpha_HMRV / alpha_true) > 0"
+  },
+  "species_audit": {
+    "complex_scalar": {
+      "beta_magnitude_exact": true,
+      "derived_beta_euclidean_or_mostly_minus": "1/720",
+      "derived_beta_hmrv_mostly_plus_mtw": "-1/720",
+      "derived_f2": "1/30",
+      "derived_g2": "2/45",
+      "derived_mostly_plus_betahat_pi_M_eq_2m": "-1/180",
+      "f2_exact": true,
+      "g2_exact": true,
+      "handoff_beta": "1/720",
+      "handoff_betahat_pi_M_eq_2m": "1/180",
+      "handoff_f2": "1/30",
+      "handoff_g2": "2/45",
+      "hmrv_over_handoff_ratio": "1/2",
+      "hmrv_over_true_mostly_plus_mtw_ratio": "-1/2",
+      "hmrv_printed_betahat_pi": "1/360",
+      "matches_euclidean_or_mostly_minus_sign": true,
+      "matches_hmrv_mostly_plus_mtw_sign": false
+    },
+    "dirac": {
+      "beta_magnitude_exact": true,
+      "derived_beta_euclidean_or_mostly_minus": "-1/360",
+      "derived_beta_hmrv_mostly_plus_mtw": "1/360",
+      "derived_f2": "-1/15",
+      "derived_g2": "11/45",
+      "derived_mostly_plus_betahat_pi_M_eq_2m": "1/90",
+      "f2_exact": true,
+      "g2_exact": true,
+      "handoff_beta": "-1/360",
+      "handoff_betahat_pi_M_eq_2m": "-1/90",
+      "handoff_f2": "-1/15",
+      "handoff_g2": "11/45",
+      "hmrv_over_handoff_ratio": "1/2",
+      "hmrv_over_true_mostly_plus_mtw_ratio": "-1/2",
+      "hmrv_printed_betahat_pi": "-1/180",
+      "matches_euclidean_or_mostly_minus_sign": true,
+      "matches_hmrv_mostly_plus_mtw_sign": false
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+ "baseline_ok": true,
+ "controls": {
+  "3552_1_nsm_zero": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "ValueError: Scalar e3.M_eq_me_primary.g3.N_SM_max_conservative_upper=0.0 disagrees with dyadic float_outward=1.4143312845193036e+48"
+   ],
+   "verdict": null,
+   "write_rc": 1
+  },
+  "3552_2_string_false": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "ValueError: Expected native bool for e2.pi/2.t3_ig1_certified, got str: 'false'"
+   ],
+   "verdict": null,
+   "write_rc": 1
+  },
+  "5404_double_pi_bhmrv": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "ValueError: Scalar e3.ir.pi.ig1.b_hmrv_max_lb=7.297478511746629e+25 disagrees with dyadic float_outward=3.6487392558733144e+25"
+   ],
+   "verdict": null,
+   "write_rc": 1
+  },
+  "baseline": {
+   "check_rc": 0,
+   "detected": false,
+   "error_tail": [],
+   "verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
+   "write_rc": 0
+  },
+  "certified_C_J1_ub_0p1": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "ValueError: Scalar e2.certified_C_J1_ub=0.1 disagrees with dyadic float_outward=0.8416886037855114"
+   ],
+   "verdict": null,
+   "write_rc": 1
+  },
+  "finite_T3_margin_negative": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "ValueError: Scalar e2.pi/2.T3.ig1.f0.min_full_expr_lb=-1.0 disagrees with dyadic float_outward=0.00046336265722926975"
+   ],
+   "verdict": null,
+   "write_rc": 1
+  },
+  "tail_c0_eff_x10_pi": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "ValueError: Scalar e2.pi.T3.ig1.tail.c0_eff_quadratic_lb=22.116566212625468 disagrees with dyadic float_outward=2.211656621262547"
+   ],
+   "verdict": null,
+   "write_rc": 1
+  }
+ },
+ "issue_3625_inward_decimal_still_shipped": false,
+ "issue_3625_pi2_ig2_c0_eff_shipped": "69.45664269384974",
+ "schema": "wave25_XA1_ex2_audit_p5b_v1",
+ "target_commit": "8d28dc9d",
+ "undetected": []
+}

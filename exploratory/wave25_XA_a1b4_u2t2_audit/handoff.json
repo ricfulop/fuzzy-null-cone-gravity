@@ -1,0 +1,180 @@
+{
+  "auditor": "boron",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "design_gate_sha256": "00d5c62305a017148c4bf2b6ed5b23405478eea703a95a54d1d11283a3be888b",
+  "director_reference": "#668",
+  "finding_ids_by_severity": {
+    "CRITICAL": [],
+    "MAJOR": [
+      "XA1B4-M1",
+      "XU2T2-M1",
+      "XU2T2-M2",
+      "XU2T3-M3"
+    ],
+    "MINOR": [
+      "XA1B4-m1",
+      "XA1B4-m2",
+      "XU2T2-m1"
+    ],
+    "OPEN": [],
+    "VERIFIED_PASS": [
+      "VP-1",
+      "VP-2",
+      "VP-3",
+      "VP-4"
+    ]
+  },
+  "findings": [
+    {
+      "evidence": "Both 7cf6eea and 9aa3812 descend cleanly from 70cee3f with 0 quarantined ancestors; 12/12 pinned SHA-256 digests match; f3b687e -> 9aa3812 gate immutable; isolated pytest replays pass (T1: 4/4, T2: 42/42, 0 warnings).",
+      "id": "VP-1",
+      "probe": "P1",
+      "severity": "VERIFIED_PASS",
+      "target": "T1_photon_A1b4 & T2_swift_quasar_U2T2",
+      "title": "Clean provenance, quarantine clearance, SHA-256 pinning, and isolated target pytest replays"
+    },
+    {
+      "evidence": "Independent exact rational SymPy derivation in HMRV mostly-plus (-,+,+,+) signature reproduces all 12/12 signed amplitudes (g_min, g_b2 in s & u channels; h_b1; f_b2) at 2 Pythagorean CM points with signed ratio +1, confirms I_g = 2 g'_s(0) - g'_t(0) = -1/(MP^2 u) + g2 - 4 beta^2 u / MP^2, and proves W -> R shifts only local 6-derivative operators (Delta g_3 = +14/3, Delta f_3 = +2) leaving I_g invariant.",
+      "id": "VP-2",
+      "probe": "P2",
+      "severity": "VERIFIED_PASS",
+      "target": "T1_photon_A1b4 (7cf6eea)",
+      "title": "Core A1b-4 headline conclusion verified: |beta_amp| == |beta_action| and exact HMRV Eq. (2.12)->(2.15)->(3.5) sum rules"
+    },
+    {
+      "evidence": "Independent from-scratch Dirac-algebra replay matches all 14/14 transverse Ward zeros, physical TT traces (sym 153427968/5784025, gen 3682432/233289), without_D failures (sym 3848, gen 32200/9), and 14/14 mutation detections, while proving linear spin-connection cancellation identically.",
+      "id": "VP-3",
+      "probe": "P3",
+      "severity": "VERIFIED_PASS",
+      "target": "T2_swift_quasar_U2T2 (9aa3812)",
+      "title": "Core U2-T2 TT physical amplitudes, transverse Ward zeros, spin-connection cancellation, and necessity of Diagram D verified"
+    },
+    {
+      "evidence": "Proved symbolic factorization Gamma_hg = (kappa/(2 e Q))(p1.e2) Gamma_QED for both helicities; 45-digit quadrature max err 1.99e-46; exact dispersive moments I_2=(1/45, 7/180, 11/360) and I_3(same)=I_3(opp)=13/6300; Lean 4.36.0 pure-Init 25 theorems, 0 warnings, 6/6 mutations rejected.",
+      "id": "VP-4",
+      "probe": "P4-P6",
+      "severity": "VERIFIED_PASS",
+      "target": "T2_swift_quasar_U2T2 (9aa3812) & Audit Certificate",
+      "title": "Symbolic graviton-photon factorization, 45-digit cross sections, rational dispersive moments, and 25-thm Lean 4.36.0 certificate"
+    },
+    {
+      "evidence": "In (+,-,-,-), exact O(h) variation of -1/4 sqrt(-g) F^2 gives V_min_exact[0,0] = -50 whereas beta_amplitude_map.py:94 returns +50 (ratio -1); simultaneously line 50 uses Wald W instead of Weinberg W = -W_Wald (which with exact V_min flips h(s,t,u) to -1). Both sign flips cancel, while sweep() compares abs(amp)/abs(ref) (blind to negating v_beta: max err 5.55e-16) and pol(pi-theta, pi) introduces a -1 phase on all amplitudes at phi=0.",
+      "id": "XA1B4-M1",
+      "probe": "P2",
+      "severity": "MAJOR",
+      "target": "T1_photon_A1b4 (7cf6eea)",
+      "title": "Double-sign cancellation in (+,-,-,-) (v_min = -T vs Wald W) masked by modulus-only abs() testing and azimuthal pol(pi,pi) flip"
+    },
+    {
+      "evidence": "All 6/6 non-transverse gauge tests (xi=(1,0,0,0), (0,0,0,1), (1,2,3,4) at sym & gen) fail in 9aa3812 (T = 738, 18450 at sym; 10450/9, 261250/9 at gen) because unit2_ward_exact.py omits the sqrt(-g) trace pieces and restricts all 4 tested xi to xi.k2 = 0. Restoring exact trace terms gives T = 0 on all 6/6 while leaving physical TT amplitudes invariant (diff = 0).",
+      "id": "XU2T2-M1",
+      "probe": "P3",
+      "severity": "MAJOR",
+      "target": "T2_swift_quasar_U2T2 (9aa3812)",
+      "title": "Missing sqrt(-g) = 1 + (kappa/2) h^a_a trace terms in V_hff, V_hgff, V_hgg break full linearized diffeomorphism invariance for xi.k2 != 0"
+    },
+    {
+      "evidence": "EPS2_PHYS = e1 x e1 - e2 x e2 has tensor norm EPS2_PHYS:EPS2_PHYS = 2 (twice unit-normalized linear/circular polarizations), and KAPPA = 1 sets 1/MP^2 = 1/4 whereas HMRV/A1b-4 uses MP = 1 (kappa = 2). Downstream U2-T1/T3 optical-theorem cross sections must divide by norm^2(EPS2) and state kappa = 2/MP explicitly.",
+      "id": "XU2T2-M2",
+      "probe": "P3",
+      "severity": "MAJOR",
+      "target": "T2_swift_quasar_U2T2 (9aa3812)",
+      "title": "Unnormalized EPS2_PHYS (norm^2 = 2) and KAPPA = 1 vs HMRV/MP=1 (kappa = 2) create a 2x/4x (8x combined) normalization hazard for U2-T1/T3"
+    },
+    {
+      "evidence": "Frozen f3b687e U2-T3 requires linear beta^1 threshold vanishing and leading massless log(s/m^2). Exact factorization |M_hg|^2 = (kappa^2/8) p_T^2 |M_QED|^2 proves F_same = (1/3) beta^3 + ..., F_opp = (8/15) beta^5 + ..., F_avg = (1/6) beta^3 + ... (zero beta^1 coeff!) and UV s >> m^2 limit F_opp -> 2/3, F_same -> 0, F_avg -> 1/3 (sigma_unpol -> alpha Q^2 N_c / (6 MP^2)) with log(s/m^2) appearing only at subleading O((m^2/s) log(s/m^2)). Amend gate f3b687e before executing U2-T3.",
+      "id": "XU2T3-M3",
+      "probe": "P4",
+      "severity": "MAJOR",
+      "target": "T2_swift_quasar_U2T2 (frozen gate f3b687e)",
+      "title": "Pre-run gate defect in frozen U2-T3 (f3b687e): threshold vanishes as beta^3 / beta^5 (NOT linear beta^1) and UV limit is constant (ZERO leading log)"
+    },
+    {
+      "evidence": "CHECKS evaluates g(s|t,u) only at O(1) and g(u|s,t) only at O(beta^2), never verifying the relative sign within a single helicity channel or deriving I_g = 2 g'_s(0) - g'_t(0) = -1/(MP^2 u) + g2 - 4 beta^2 u / MP^2.",
+      "id": "XA1B4-m1",
+      "probe": "P2",
+      "severity": "MINOR",
+      "target": "T1_photon_A1b4 (7cf6eea)",
+      "title": "Same-channel O(1)-vs-O(beta^2) relative sign and explicit Eq. (2.15)->(3.5) I_g derivation omitted in beta_amplitude_map.py"
+    },
+    {
+      "evidence": "beta_amplitude_map.py uses float64 NumPy (~1e-15) and checks only one (m,r) Weyl contraction (omitting remaining 3 contractions, first Bianchi identity, and off-shell diffeomorphism invariance); test_beta_amplitude_map.py uses bare json.load without parse_constant/duplicate-key rejection.",
+      "id": "XA1B4-m2",
+      "probe": "P1-P2",
+      "severity": "MINOR",
+      "target": "T1_photon_A1b4 (7cf6eea)",
+      "title": "Float64-only checks, single-contraction Weyl trace test, and bare json.load in test_beta_amplitude_map.py"
+    },
+    {
+      "evidence": "9aa3812 evaluates only 2 numerical CM points (both s=100, m=3) and only h_+ (never h_x, circular h_+/-, or symbolic (E, m, theta)); frozen f3b687e orders text omits Diagram D (honestly noted in 9aa3812 diagram_note) and should be amended alongside U2-T3.",
+      "id": "XU2T2-m1",
+      "probe": "P3-P4",
+      "severity": "MINOR",
+      "target": "T2_swift_quasar_U2T2 (9aa3812 & f3b687e)",
+      "title": "Two fixed-(s=100, m=3) points and single TT graviton polarization h_+ tested; f3b687e orders text still omits Diagram D"
+    }
+  ],
+  "headline_metrics": {
+    "p1_pinned_sha256_matched": 12,
+    "p1_t1_pytest_passed": 4,
+    "p1_t2_pytest_passed": 42,
+    "p2_ig_invariant_under_riemann": true,
+    "p2_mostly_plus_signed_ratios_exact_1": true,
+    "p2_riemann_delta_f3_over_beta2": "2",
+    "p2_riemann_delta_g3_over_beta2": "14/3",
+    "p2_target_modulus_blind_err": 5.551115123125783e-16,
+    "p2_target_vmin_ratio_vs_lagrangian": -1.0,
+    "p3_eps2_phys_norm_sq": 2,
+    "p3_gen_physical_trace": "3682432/233289",
+    "p3_hmrv_over_u2_kappa_sq_factor": 4,
+    "p3_nontransverse_9aa3812_gen_xi1000": "10450/9",
+    "p3_nontransverse_9aa3812_sym_xi1000": "738",
+    "p3_nontransverse_trace_completed_all_zero": true,
+    "p3_sym_physical_trace": "153427968/5784025",
+    "p4_I2_avg": "11/360",
+    "p4_I2_opp": "7/180",
+    "p4_I2_same": "1/45",
+    "p4_I3_opp_minus_same": "0",
+    "p4_I3_same_and_opp": "13/6300",
+    "p4_max_45digit_quad_err": 1.9925995466679337e-46,
+    "p4_symbolic_factorization_both_helicities": true,
+    "p4_threshold_power_opp": 5,
+    "p4_threshold_power_same": 3,
+    "p4_uv_leading_const_avg": "1/3",
+    "p4_uv_leading_const_opp": "2/3",
+    "p5_lean_mutations_rejected": 6,
+    "p5_lean_theorem_count": 25,
+    "p5_lean_zero_warnings": true,
+    "p6_figure_arial_only": true
+  },
+  "overall_verdict": "AUDIT_AMENDED_MAJOR",
+  "pinned_commits": {
+    "T1_photon_A1b4": "7cf6eeaba1045e00457ca3abaa68a7d634fab96d",
+    "T2_swift_quasar_U2T2": "9aa3812c2c534e2ab1b063b4b61c1d35f5e0dc85",
+    "T2_swift_quasar_gate": "f3b687efdee096bdaf6d03da0edc8d5e207cd4dd",
+    "base": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca"
+  },
+  "probe_status": {
+    "P1_provenance_quarantine_and_isolated_replays": "COMPLETED",
+    "P2_a1b4_dual_signature_action_to_amplitude_audit": "COMPLETED",
+    "P3_u2t2_full_diffeomorphism_ward_and_normalization_audit": "COMPLETED",
+    "P4_u2t2_exact_factorization_and_u2t3_pre_run_gate_audit": "COMPLETED",
+    "P5_pure_init_lean_formalization": "COMPLETED",
+    "P6_figure_reproduce_tamper_and_mirror": "COMPLETED"
+  },
+  "schema": "wave25_XA_a1b4_u2t2_audit_handoff_v1",
+  "scope_boundaries": {
+    "builder_files_modified": false,
+    "link1_pass_claimed": false,
+    "remote_compute_spend_usd": 0,
+    "tracked_runs_launched": 0
+  },
+  "severity_counts": {
+    "CRITICAL": 0,
+    "MAJOR": 4,
+    "MINOR": 3,
+    "OPEN": 0,
+    "VERIFIED_PASS": 4
+  },
+  "verdict_rationale": "0 CRITICAL and 4 MAJOR finding(s) require explicit amendment (3 MINOR, 4 VERIFIED_PASS)."
+}

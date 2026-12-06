@@ -1,0 +1,48 @@
+{
+  "schema_version": "wave25-a5-design-gate-amendment-v8",
+  "amendment_id": "design_gate_amendment_08",
+  "date": "2026-12-05",
+  "track_id": "wave25_A5_common_cross_channel_cert",
+  "owner": "lumen",
+  "supersedes_for_live_ex2_closure_derivation_exact_ledger_check_and_m28": "design_gate_amendment_07",
+  "frozen_and_historical_files_untouched": {
+    "commit_frozen_gate": "13366863",
+    "design_gate_json_sha256": "be7bd544a8e15166c0b4a205da07c57cc1c119c4aaea3200b4d0e055e87fdb52",
+    "verdict_py_sha256": "0341e9d534cc9853a1a9c13481c610af820d29c2a9cebc890fe790bfe94042e1",
+    "design_gate_amendment_01_sha256": "8fda30413622f622d958c52ecd0a42b252c270b6bf65883888dc12c676a41721",
+    "design_gate_amendment_02_sha256": "212dd3b7f180cbbd222ecc9b49ce97c62b85a795afd7d28ef4856e917ffb8fa4",
+    "design_gate_amendment_03_sha256": "d4ba5ef271e47d32aec289785dc804d0f21bd51f2a47d0b7d431c4bea6365822",
+    "design_gate_amendment_04_sha256": "2c6d3d78c305a73028ab9bf0ca93a8f9db9053938846b9c854b34e676ec9f8fc",
+    "design_gate_amendment_05_sha256": "c4783f41d79516515f76fc6a7b9871b638335fabacece06475db6f3f35195814",
+    "design_gate_amendment_06_sha256": "5f05871739a8d228fa018c55047d254b49b01a202c35574fa74ba4a14c3634ad",
+    "design_gate_amendment_07_sha256": "f8555eff666872a7634c02a6025a0ee07b931c399aca8c398ec28ea493c29f74",
+    "frozen_files_edited": false
+  },
+  "guarded_verdict_code": {
+    "path": "verdict_guarded.py",
+    "previous_amendment_07_sha256": "8461c8e6bac920fb1cb8f7b179be3c8b8aa1e5ac5ca85440d02d23bc708f5624",
+    "sha256": "8d372574cc9ec2380882c0b68216f8734c2a9758084cc30c6c79902b838d470f",
+    "wraps_frozen_verdict_py": true
+  },
+  "peer_reviews_closed": [
+    {
+      "id": "A21",
+      "reviewers": [
+        "cipher #9595 (MINOR 1 & MINOR 2)",
+        "calcite #9606",
+        "pumice #9609",
+        "swift-quasar #9646 (MAJOR + MINOR wording + host-path note)"
+      ],
+      "gate": "C1 & C4 & C6 (reproduce.py, verdict_guarded.py, portable paths)",
+      "issue": "(1) #9595 MINOR 2 / #9606 / #9609 / #9646 MAJOR: feeding a failed Ex2 C1 outcome alongside pristine C4 still echoed L1-OPEN-04 inside handoff closed_blocker_ids instead of deriving L1-OPEN-04 closure live from a dedicated C1 ex2_intake_ok predicate + provenance check, and verify_handoff_payload did not compare the full C4 blocker ledgers and h-gamma wording exactly against pinned Amendment 06/07 config. (2) #9595 MINOR 1: coherent-tamper Ex2 content controls (editing Ex2 ledger/handoff + re-pinning manifest/amendments so only C1 content predicates catch them) were not yet in C4 or pytest. (3) #9646 host-path & historical wording notes: c1_convention_harmonization.py:41 and lean_verify.py:26 contained hardcoded macOS home-directory paths, and report.md wording on amendment_01 historical commits 4fc84c09/2947a0d0 should be exact.",
+      "resolution": "c1_convention_harmonization.py now exports dedicated top-level ex2_intake_ok; reproduce.build_handoff derives L1-OPEN-04 closure live from (c1['ex2_intake_ok'] is True and c6['vendored_provenance_verified'] is True) and strips L1-OPEN-04 from closed_blocker_ids (moving it back to open_blocker_ids) whenever Ex2 intake fails; grade_c4_guarded rejects missing/duplicate/extra/wrong-status/altered-wording rows (#9609) and verify_handoff_payload verifies exact full-ledger equality against pinned Amendment 06/07; added C4 M28 (28/28 killed, 7/7 coherent Ex2 content controls #9595) + pytest regressions covering all 6 #9609 controls & #9606 failed-Ex2 handoff rebuild; removed both hardcoded host paths (0 host paths across A5) and clarified report.md historical wording (#9646)."
+    }
+  ],
+  "erratum60_guard": {
+    "expected_honest_a5_verdict": "A5-CERTIFIED-COMMON-SLICE",
+    "expected_honest_slot_status": "CERTIFIED-SLICE",
+    "link1_global_verdict": "LINK1-CONDITIONAL",
+    "core_link_1_status": "PARTIAL",
+    "link1_full_pass_granted": false
+  }
+}

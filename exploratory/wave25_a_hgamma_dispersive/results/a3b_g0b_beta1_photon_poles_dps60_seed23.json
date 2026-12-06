@@ -1,0 +1,80 @@
+{
+  "circle_radius_rel": "1e-5",
+  "dps": 60,
+  "max_beta0_beta2_rel": "4.054e-58",
+  "pass_1e-20": true,
+  "polarization_refs": "leg k -> leg k + 2 (z-independent denominators)",
+  "prediction": "c = +1 on every row (D91, fixed before the run)",
+  "rows": [
+    {
+      "beta0_residue_rel": "1.4974e-60",
+      "beta2_residue_rel": "4.054e-58",
+      "branch": "angle",
+      "c_imag": "5.1233e-68",
+      "c_real": "1.0",
+      "channel": "s12",
+      "config_all_out": [
+        -1,
+        2,
+        -1,
+        -2
+      ],
+      "name": "minus",
+      "ref_denominator_min_abs": "18.927",
+      "shift": "[3,1>"
+    },
+    {
+      "beta0_residue_rel": "2.1381e-60",
+      "beta2_residue_rel": "2.1158e-58",
+      "branch": "square",
+      "c_imag": "-4.3293e-67",
+      "c_real": "1.0",
+      "channel": "s14",
+      "config_all_out": [
+        -1,
+        2,
+        -1,
+        -2
+      ],
+      "name": "minus",
+      "ref_denominator_min_abs": "18.927",
+      "shift": "[1,3>"
+    },
+    {
+      "beta0_residue_rel": "1.0533e-62",
+      "beta2_residue_rel": "7.6912e-59",
+      "branch": "square",
+      "c_imag": "-1.4435e-67",
+      "c_real": "1.0",
+      "channel": "s12",
+      "config_all_out": [
+        1,
+        -2,
+        1,
+        2
+      ],
+      "name": "plus",
+      "ref_denominator_min_abs": "23.0",
+      "shift": "[1,3>"
+    },
+    {
+      "beta0_residue_rel": "2.636e-62",
+      "beta2_residue_rel": "2.3064e-58",
+      "branch": "angle",
+      "c_imag": "1.114e-67",
+      "c_real": "1.0",
+      "channel": "s14",
+      "config_all_out": [
+        1,
+        -2,
+        1,
+        2
+      ],
+      "name": "plus",
+      "ref_denominator_min_abs": "23.0",
+      "shift": "[3,1>"
+    }
+  ],
+  "seed": 23,
+  "unit": "A3b G0b: beta-linear photon-pole residues (s12, s14) of the graviton-pole configurations vs kit cuts"
+}
