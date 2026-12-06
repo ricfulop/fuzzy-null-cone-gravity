@@ -1,0 +1,28 @@
+{
+  "F": "4*beta**2/s - 1/(s*t*(-s - t))",
+  "reading": {
+    "n0": "low side 4 beta^2: graviton-pole residues 1/t^2 and -1/t^2 cancel; tree arc at infinity 0",
+    "n1": "low side 1/t (graviton pole at u = 0; beta^2 drops out); maps to the frozen G1 -k_pole/(MP^2 u) with u_HMRV = t_engine; its sign against the high-energy integral uses Im F <= 0 on both cuts (P_JW < 0, D32), fixed in G1 proper; tree arc at infinity is nonzero, so this sum rule needs Regge boundedness A/s^2 -> 0 at fixed t < 0"
+  },
+  "sum_rules": {
+    "n0": {
+      "integrand": "(4*beta**2*s*t + 4*beta**2*t**2 + 1)/(s*t*(s + t))",
+      "low_side_small_arc": "4*beta**2",
+      "pole_residues_beta0": {
+        "s=0": "t**(-2)",
+        "u=0": "-1/t**2"
+      },
+      "tree_large_arc_beta0": "0"
+    },
+    "n1": {
+      "integrand": "(4*beta**2*s*t + 4*beta**2*t**2 + 1)/(t*(s + t))",
+      "low_side_small_arc": "1/t",
+      "pole_residues_beta0": {
+        "s=0": "0",
+        "u=0": "1/t"
+      },
+      "tree_large_arc_beta0": "1/t"
+    }
+  },
+  "unit": "A3b G1: exact elastic low-energy sides (engine labels, fixed t, units kappa^2/4 = 1)"
+}
