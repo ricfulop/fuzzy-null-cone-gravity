@@ -1,0 +1,28 @@
+{
+  "track": "W26-3B3",
+  "baseline": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "unit": "One pinned quotient, explicit visible and hidden pair, specified Wilson embedding and compatible effective theory",
+  "grades": ["pass", "fail", "unverified"],
+  "gates": {
+    "low_h11_free_smooth_quotient": "Smooth freely acting quotient with h11 equal to 1 or 2.",
+    "visible_structure_and_gauge": "Irreducible SU(5) or SU(4), exact SM visible gauge algebra with no extra massless U(1), and canonical hypercharge level 5/3.",
+    "visible_chirality_higgs_exotics": "Quotient h1(V)=3 and h2(V)=0, at least one light Higgs pair and no lethal chiral exotics after Wilson projection.",
+    "proton_safety": "Exact symmetry and dim-4 and dim-5 operator audit sufficient to establish proton safety.",
+    "bianchi_integral_effective": "Integral Bianchi identity on the quotient, torsion under control, with effective five-brane class.",
+    "common_interior_slope": "A shared Kähler interior region of strict slope stability for the pair.",
+    "atiyah_full": "Exact nonzero Atiyah rank equal to the quotient h21.",
+    "phase_full_rank": "At least h11+2 calibrated nonzero terms with relative phase rank h11+1 and no flat physical S,T axions.",
+    "controlled_stationary_point": "An explicit solution at weak string coupling, large volume and in the shared stability region from a controlled potential on the pair.",
+    "full_real_mass_hessian": "Full physical real mass spectrum at that solution, with the vacuum energy and appropriate stability criterion, including uplift if claimed."
+  },
+  "evidence_rules": {
+    "pass": "Positive source-backed or computed evidence on the pinned pair, at the scope of the respective gate.",
+    "fail": "A demonstrated contradiction to a required condition on the pinned pair.",
+    "unverified": "Insufficient or inapplicable evidence, including downstream work preempted by an independently failed gate."
+  },
+  "decision": {
+    "OBSTRUCTED": "At least one fail.",
+    "HOLD": "No fail and at least one unverified grade.",
+    "SURVIVES": "Every gate passes. Release for the Link 4 corridor check only with derived physical scales. No proxy spectrum in any verdict."
+  }
+}
