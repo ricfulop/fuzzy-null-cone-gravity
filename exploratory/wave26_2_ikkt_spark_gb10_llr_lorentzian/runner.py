@@ -1,4 +1,6 @@
 """Registered Spark entry point. Stdlib admission precedes numerical imports."""
+import argparse
+import importlib.util
 import json
 import os
 import platform
@@ -74,15 +76,65 @@ def probe(admitted):
     return results
 
 
+def spark_gpu():
+    if importlib.util.find_spec("torch") is not None:
+        try:
+            import torch
+
+            if torch.cuda.is_available():
+                torch.set_float32_matmul_precision("highest")
+                return "torch"
+        except (ImportError, RuntimeError, OSError) as error:
+            record("CUDA_STACK_ERROR", {"backend": "torch", "error": str(error)})
+    if importlib.util.find_spec("cupy") is not None:
+        try:
+            import cupy
+
+            if cupy.cuda.runtime.getDeviceCount():
+                return "cupy"
+        except (ImportError, RuntimeError, OSError) as error:
+            record("CUDA_STACK_ERROR", {"backend": "cupy", "error": str(error)})
+    return None
+
+
+def benchmark(local):
+    from kernel_vector import run
+
+    device = None if local else spark_gpu()
+    measured = []
+
+    def tick(row):
+        measured.append(row)
+        fields = {"N": row["N"], "bits": row["bits"], "median_s": row["median_s"]}
+        record("KERNEL_ROW", fields | {"backend": row["backend"]})
+        progress(step=len(measured), row="kernel", m=fields)
+
+    progress(phase="kernel", step=0, of=20 if device else 10, unit="cases")
+    result = run(device=device, count=3, tick=tick)
+    result["execution"] = "local_cpu_fallback" if local else "spark"
+    result["machine"] = platform.machine()
+    record("KERNEL_RESULT", result)
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--local-cpu-benchmark", action="store_true")
+    args = parser.parse_args()
+    if args.local_cpu_benchmark:
+        benchmark(local=True)
+        return
+    mode_path = Path(__file__).with_name("run_mode.json")
+    mode = json.loads(mode_path.read_text())["mode"] if mode_path.exists() else "probe"
     progress(phase="admission", step=0, of=1, unit="check")
-    gate = admission(0.25)
+    gate = admission(1.0 if mode == "benchmark" else 0.25)
     record("ADMISSION", gate)
     progress(step=1, m={"load1": gate["load1"]})
     progress(phase="probe", step=0, of=1, unit="probe")
     result = probe(gate["admitted"])
     record("SPARK_PROBE", result)
     progress(step=1, m={"gpu_cli": int(result["nvidia_smi"]["code"] == 0)})
+    if mode == "benchmark" and gate["admitted"]:
+        benchmark(local=False)
     progress(spend=0)
 
 
