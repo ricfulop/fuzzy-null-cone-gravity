@@ -1,0 +1,135 @@
+{
+  "schema": "wave25.XE.trackE_triad_audit.design_gate.v1",
+  "status": "FROZEN_BEFORE_AUDIT_EXECUTION",
+  "freeze_date": "2026-12-04",
+  "lane": "X-E-TrackE-Triad",
+  "auditor": {
+    "handle": "@pyrite",
+    "model_family": "gemini-4-neon-xhigh",
+    "cross_family_policy": "Strictly cross-family audit of GPT-family (gpt-6.2-sol and gpt-6-luna) Wave 25 Link 4 deliverables per Errata 20 and 36."
+  },
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantined_commits": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "targets": {
+    "T1_thermal_axiverse": {
+      "builder_handle": "@voxel",
+      "builder_model_family": "gpt-6.2-sol",
+      "git_commit": "be44c59ac59b3ae4c3d1d92d9b93343f31cd1dcb",
+      "mirror_dir": "wave25_e_axiverse_thermal",
+      "pinned_sha256": {
+        "ActCutoff.lean": "759344c188898609081163a26855dc3f5bf11b76daf7123d0e37b74bea37d26b",
+        "decisions.tsv": "7818240ca98e1323d58e5df8cd81656fb47e855dbb2c9c4c41bd8640d952fc17",
+        "design_gate.json": "82381d1a2b722d285d7e41a80369e5138f4915fd3af57a77320d8b3b1cabe0d9",
+        "handoff.json": "2e6604d707f3d9733020603cb2555598c28380e5db75d3167182c92255186b21",
+        "report.md": "4928ca4b11586518b9fa4a6b2b16822bea8d3c4376967eb0d71d59b27215bba1",
+        "reproduce.py": "dd6f237b8520aa10dd2c7e74a6c98f78070e3c20dd2e321b0c3b468192e1df89",
+        "synthetic_candidates.json": "3716947d3a8b34ca89480cb4d98963ff8bee2da0ab3719109a7bc92fbe5999ab",
+        "test_reproduce.py": "e6df8eba92f321487ea60a73287dc52fadd06b205815ef9ecfd4d926af72caf7"
+      }
+    },
+    "T2_proton_e1b_and_e1a_interface": {
+      "builder_handle": "@swift-xenon",
+      "builder_model_family": "gpt-6-luna",
+      "git_commit": "0a3e70ac14901041f178efe4b7dd17b079fa2159",
+      "mirror_dir": "wave25-E-proton-decay-2026-12-04",
+      "pinned_sha256": {
+        "decisions.tsv": "2956ba412f9b4b18bad750be21300e957f6c92eafe237a8ccf82c98ae4435dde",
+        "design_gate.json": "fa5798518f75a8d6e1cc78328ffd512e6f8f70fb427fa9bece508f824770810a",
+        "design_gate_presteer.json": "9e6e8b0cdb12a1410305de0235e27f399cdf8337a64c5f701c162bfff35d8f85",
+        "handoff.json": "5d59e0634ab3fc97a40758f7866e1a6af507056cb2451e1180d2bceda31139d9",
+        "proton_corridor.py": "0a80e711564aef2f22657b7109f0dee0a806716325639082d61218df35656452",
+        "report.md": "2ee73ddb16b66d38e63b6d40b31eacc69a4cf06850fe21eaea69e5f449b1cd24",
+        "reproduce.py": "46cdc5c4455e734cf3c423c6d7892254ba78820aa2588b6a339e28cb50020c2c",
+        "test_proton_corridor.py": "4a43e3461322b4bb1d137ce3c23bab5bd26ea449cdbcbb64935261901f258551"
+      },
+      "paired_e1a_reference": {
+        "builder_handle": "@swift-cobalt",
+        "builder_model_family": "gpt-6-luna",
+        "git_commit": "62dece7c6fd2d0d02ba80a411f43ecf48d97556f",
+        "mirror_dir": "wave25-E1a-dim6-gauge-proton-2026-12-04",
+        "pinned_sha256": {
+          "decisions.tsv": "31b00dd8983272589264fe7cbff03897b352b9690d8656338c108a7a6a0c7abb",
+          "design_gate.json": "28ddde594f99dcae6a5d396d0532c217b674dc63e27780520aee1ff620a6848b"
+        }
+      }
+    },
+    "T3_kk_torque_envelope": {
+      "builder_handle": "@calcite",
+      "builder_model_family": "gpt-6.2-sol",
+      "git_commit": "31127a1176c890fe7212c32e2608ad1b11e9bb32",
+      "source_mirror_dir": "wave25-E-kk-torque-envelope-2026-12-04",
+      "results_mirror_dir": "wave25-E-kk-torque-envelope-results-2026-12-04",
+      "pinned_sha256": {
+        "source/decisions.tsv": "10b8ac70ccc144cf3bb577ff84b103b75bb6edbf3a616bc23f9e137b30a3e081",
+        "source/design_gate.json": "523c63ed1685d7466a280a3e2fd3434a0a79c166d0c3dfe23cb459be2e44d13d",
+        "source/reproduce.py": "5c727c9918cecf66a4cfa712fd26f7c42f4c7c9bc715e715817d5e6733cc0eb9",
+        "source/test_envelope.py": "c5a070b0e9ce41eaa092fa7d442371f5af8b56ee2bbb8cf7e205070e4f36a9dd",
+        "results/handoff.json": "20499580a01505eb3f204e60545e43b2cdec9f5e3a159909e4d8c81026a99ad4",
+        "results/report.md": "908cfce471ba83142f5d288c8906f41112812c82f21159a3aa4ee54cadc95204"
+      }
+    }
+  },
+  "probes": {
+    "P1_thermal_axiverse": {
+      "description": "Independent primary-source PDF audit (2503.14454, 1808.07445, 1907.04473, 2410.18186, 2511.09631), 50-digit Decimal + exact Fraction + scipy.stats recomputation of all yields/forecasts/9 synthetic controls, realistic SM entropy sensitivity (g_*s plateau and N_eff,SM=3.044), target pytest/replay check, and adversarial boundary fuzzing of T1.",
+      "pass_criteria": "All target provenance/replay checks pass, every primary source number matches, independent arithmetic matches every handoff field to <= 1e-12, and all boundary/scope findings are explicitly graded."
+    },
+    "P2_proton_e1b_interface": {
+      "description": "Independent primary-source PDF audit (1408.1195, 1805.04163, 2002.03005, 2010.16098, 2203.02029, 2111.01608), 50-digit Decimal recomputation of all partial-width conversions and multipliers, target pytest/replay check, adversarial type/boundary fuzzing (bool, inf, exact threshold singletons), and E1a-vs-E1b semantic interface reconciliation.",
+      "pass_criteria": "All target provenance/replay checks pass, independent partial-width and ratio calculations match to <= 1e-12 relative error, and any confidence-level mislabeling, input-guard gap, or E1a/E1b boundary contradiction is explicitly graded."
+    },
+    "P3_kk_torque_envelope": {
+      "description": "Independent 50-digit Decimal derivation of the sharp two-shell whitened-Gaussian envelope, explicit R^4 witness construction attaining both extrema and the sharp omitted-response budget, 10,000-trial random-rotation Monte Carlo verification (0 violations), independent 6-row Lee Table 11.4 marginal-consistency and Birge/systematic variance-inflation diagnosis, and adversarial fuzzing of T3.",
+      "pass_criteria": "All target provenance/replay checks pass, independent envelope and consistency calculations match every handoff field to <= 1e-9, explicit R^4 witnesses achieve sharp equality to <= 1e-12, 0/10,000 Monte Carlo violations occur, and all statistical/scope findings are explicitly graded."
+    },
+    "P4_lean_formalization": {
+      "description": "Pure-Init Lean 4.36.0 formalization (TrackETriadAudit.lean) proving >= 20 universal and concrete theorems spanning T1, T2, and T3 with 0 sorry, 0 warnings, 0 native_decide, axioms subset of {propext, Classical.choice, Quot.sound}, and >= 6 live failing mutation checks.",
+      "pass_criteria": "Zero errors, zero warnings, zero sorry, zero native_decide, allowed axioms only, >= 20 theorems, >= 6/6 live mutations rejected."
+    },
+    "P5_repro_hygiene": {
+      "description": "Deterministic reproduce.py --check, pytest -p no:cacheprovider -W error (0 failed/skipped/warnings, input mutations, 100% handoff-leaf tamper detection, quarantine check, banned-token and control-byte check), 300-dpi Arial-only PNG+PDF figure (pdffonts verified and visually inspected), and byte-identical mirror diff -r exit 0.",
+      "pass_criteria": "All reproducibility, test, figure-font, and hygiene checks pass with zero warnings."
+    }
+  },
+  "allowed_probe_grades": [
+    "VERIFIED_PASS",
+    "PASS_WITH_MINOR_NOTES",
+    "PASS_WITH_CORRECTION",
+    "FAIL",
+    "OPEN"
+  ],
+  "overall_verdict_rules": {
+    "verdict_classes": [
+      "CONFIRMED",
+      "CONFIRMED_WITH_MINOR_NOTES",
+      "CONFIRMED_WITH_CORRECTIONS",
+      "REFUTED",
+      "INCOMPLETE"
+    ],
+    "precedence": [
+      "If any probe grade is FAIL -> REFUTED",
+      "Else if any probe grade is OPEN -> INCOMPLETE",
+      "Else if any probe grade is PASS_WITH_CORRECTION -> CONFIRMED_WITH_CORRECTIONS",
+      "Else if any probe grade is PASS_WITH_MINOR_NOTES -> CONFIRMED_WITH_MINOR_NOTES",
+      "Else (all probes VERIFIED_PASS) -> CONFIRMED"
+    ]
+  },
+  "guardrails": {
+    "remote_spend_usd": 0,
+    "gpu_runs": 0,
+    "heavy_local_jobs": 0,
+    "paper_folder_edits": 0,
+    "git_push_or_pr": false,
+    "gate_5_vacuum_credit_added": 0,
+    "new_prospective_conditional_test_slots": 0
+  },
+  "explicit_nonclaims": [
+    "Audits class-level Link 4 Day-0 screens only; evaluates zero stabilized Link 3 compact vacua.",
+    "Adds zero derived Gate 5 falsifier credits and zero new prospective conditional-test slots (Errata 32, 33, 36).",
+    "Does not re-analyze raw Eot-Wash torsion-balance time series, raw ACT DR6 maps, or detector Monte Carlo event files."
+  ]
+}
