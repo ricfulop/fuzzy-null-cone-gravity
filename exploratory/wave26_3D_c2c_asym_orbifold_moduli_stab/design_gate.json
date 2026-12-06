@@ -1,0 +1,141 @@
+{
+  "gate_id": "W26-3D_c2c_asym_orbifold_moduli_stab_task0",
+  "gate_version": "1.0.0",
+  "frozen": true,
+  "frozen_rule": "This file, verdict.py and test_gate.py are sealed by the Task 0 gate commit. They must stay byte-identical afterwards; reproduce.py --check and the test suite compare their sha256 against the values recorded in the sealed commit.",
+  "track": "W26-3D",
+  "lane_folder": "exploratory/wave26_3D_c2c_asym_orbifold_moduli_stab",
+  "mirror_folder": "artifacts/wave26-3D-c2c-asym-orbifold-moduli-stab-2026-12-06",
+  "base_commit": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "input_commit_read_only": {
+    "commit": "91183672003c7e890786b2b3d2378bfd79ee0e7e",
+    "tree": "2fc790775b29fd08633a9ffe96cc02be5be5421b",
+    "files_sha256": {
+      "exploratory/wave25_C2c_nonclass3_asym_orbifold/report.md": "65dfa9bef09eb6724b43134204fbe6273314f3164effb2f496c3cf6d532e81a5",
+      "exploratory/wave25_C2c_nonclass3_asym_orbifold/results/P1_narain_spectrum_and_rigidity.json": "0fe7e6270a4442e27ab51a2ecf00b6ebb692eb61d009994e2ddd9ed0f0f594d5",
+      "exploratory/wave25_C2c_nonclass3_asym_orbifold/results/P4_holomorphic_masses_and_dilaton_racetrack.json": "2b29563a8ce70ab829ca718258d7a2d7f4e8f5805e5de45a08fc1021e5c90d70"
+    },
+    "merged": false,
+    "quarantined_commits_not_ancestors": ["c3c4dca", "a0a5f68", "417c8be"]
+  },
+  "verdict_enum": ["MODULI_STABILIZED_PASS", "SCOPED_OBSTRUCTION"],
+  "field_basis": {
+    "premise_check": {
+      "brief_premise": "12 untwisted complex moduli + S = 26 real scalar DOF",
+      "enumerated_from_input": "91183672 P1 JSON dfp_nonclass3_benchmark_check.class0_real_moduli = 12 (REAL), i.e. M = (4,4,4) real moduli of the Z2 x Z2 orbifold planes (arXiv:2604.07950v2 Sec. 4, Table 3, Sec. 8 Eq. 8.2). Four real moduli per plane = one Kahler T_i plus one complex-structure U_i.",
+      "resolution": "The brief allows the exact surviving invariant subspace. The gate therefore uses N_mod = 6 complex untwisted moduli plus S, so 14 real scalar DOF for Class 0. The 26-DOF premise is recorded as a miscount (12 real, not 12 complex)."
+    },
+    "primary_model_class": "DFP_CLASS_0",
+    "classes": {
+      "DFP_CLASS_0": {
+        "real_moduli_per_plane": [4, 4, 4],
+        "complex_moduli": ["T1", "U1", "T2", "U2", "T3", "U3"],
+        "n_mod_complex": 6,
+        "n_real_dof_with_dilaton": 14,
+        "hidden_gauge_group": "SO(4)^4 at Kac-Moody level 1 (arXiv:2604.07950v2 Sec. 8, text after Eq. 8.16: z3 forces the hidden sector to SO(4)^4)",
+        "n1_exophobic_models": 38,
+        "n0_exophobic_models": 138
+      },
+      "DFP_CLASS_1B": {
+        "real_moduli_per_plane": [2, 2, 4],
+        "complex_moduli": ["H1", "H2", "T3", "U3"],
+        "n_mod_complex": 4,
+        "n_real_dof_with_dilaton": 10,
+        "hidden_gauge_group": "SO(4)^4 at level 1 (arXiv:2604.07950v2 Eq. 9.4)",
+        "n1_heavy_higgs_models": 0
+      },
+      "DFP_CLASS_2A": {
+        "real_moduli_per_plane": [0, 0, 4],
+        "complex_moduli": ["T3", "U3"],
+        "n_mod_complex": 2,
+        "n_real_dof_with_dilaton": 6,
+        "hidden_gauge_group": "SO(2)^4 x SO(4)^2 at level 1 (arXiv:2604.07950v2 Eq. 10.5)",
+        "n1_heavy_higgs_models": 0
+      }
+    },
+    "coordinates": "S = s + i b with s = Re S = 1/g^2; each untwisted modulus tau_m = a_m + i t_m in the upper half plane (t_m = Im tau_m is the radius-squared / complex-structure modulus in string units); real coordinates ordered (s, b, a_1, t_1, ..., a_N, t_N)."
+  },
+  "effective_theory": {
+    "kahler_potential": "K = -ln(S + Sbar) - sum_m ln(-i (tau_m - taubar_m)); tree-level dilaton Kahler potential unless a branch states otherwise",
+    "superpotential_class": "W = Omega(S) * prod_m H_m(tau_m) / eta(tau_m)^2: the most general factorised modular-covariant form with weight -1 under each SL(2,Z)_m (arXiv:2212.03876 Eq. 2.18-2.19 generalised to one -ln term per modulus); GS mixing absorbed into the modular-invariant dilaton",
+    "potential": "V = e^K (K^{i jbar} D_i W conj(D_j W) - 3 |W|^2) in units M_P = 1",
+    "mass_matrix": "M^2 = G^{-1} Hess(V) at a stationary point, with real kinetic metric G = 2 K_{i jbar} on both the real and imaginary components (canonical normalisation (1/2) G_ab dphi^a dphi^b)",
+    "bf_bound": "for V0 < 0: m^2 >= (3/4) V0 (4D BF bound -9/(4 L^2) with V0 = -3/L^2)",
+    "vacuum_class_rule": "MINKOWSKI if |V0| <= 1e-40 * max(1, scale); DS if V0 > 0; ADS if V0 < 0; RUNAWAY if no stationary point exists in the controlled region"
+  },
+  "control_bounds": {
+    "g_s_max_exclusive": 1.0,
+    "g_s_definition": "g_s = 1/sqrt(Re S) (same convention as 91183672 P4)",
+    "min_im_tau_exclusive": 1.0,
+    "stationarity_rel_residual_max": 1e-20,
+    "lambda_min_strict_positive": true,
+    "flux_quantisation": "any constant term in Omega(S) must be a quantised H-flux / Chern-Simons value; a branch that tunes it continuously sets mechanism_in_model = false"
+  },
+  "pre_registered_branches": {
+    "B0_tree_level": "no non-perturbative W (Omega = 0); perturbative orbifold potential of the untwisted geometric moduli",
+    "B1_in_model_condensation": "gaugino condensation of the hidden gauge factors actually present in the model class (exponents fixed by the hidden group and levels), with general modular-invariant H_m(tau_m) and tree-level dilaton Kahler potential",
+    "B2_racetrack_sensitivity": "two-condensate racetrack with exponents NOT available in the DFP Class 0 hidden group (sensitivity only, mechanism_in_model = false); grid N1 < N2 in {(5,6), (6,8), (7,8), (8,9)}, coefficient ratio rho in {10, 100, 1000}, H_m = 1",
+    "B3_racetrack_with_H": "racetrack sensitivity with H_m(tau) = (G4/eta^8)^n (G6/eta^12)^p, (n,p) in {(0,0),(1,0),(0,1),(1,1),(2,0)}; (N1,N2) = (7,8), rho = 100",
+    "B4_flux_constant": "Omega = h + d exp(-alpha S) with quantised constant h (H-flux / fractional Chern-Simons)",
+    "B5_fi_dterm_and_positive_runaway_terms": "anomalous U(1) Fayet-Iliopoulos D-term or any additive potential that is non-increasing in s, added to B1",
+    "B6_n0_scherk_schwarz": "N = 0 Class 0 vacua (138 exophobic): one-loop vacuum energy Lambda_ST as the leading potential, V proportional to Lambda / s^2",
+    "B7_discrete_wilson_lines": "discrete Wilson lines (quantised; no continuous potential) and their effect on the 14 real DOF"
+  },
+  "pass_conditions_all_required": [
+    "at least one branch record with control_classification = physical and mechanism_in_model = true",
+    "n_real_dof equals 2 * (n_mod_complex + 1) of its model class and the Hessian is n_real_dof x n_real_dof, all entries finite",
+    "relative stationarity residual <= 1e-20",
+    "vacuum_class in {MINKOWSKI, DS} with lambda_min(M^2) > 0 (AdS vacua cannot pass without a separately certified Minkowski/dS uplifted record)",
+    "g_s < 1 and min Im tau_m > 1",
+    "modular_invariance_ok, level_matching_ok, sm_gauge_preserved and three_generations_preserved all true",
+    "all pre-registered branches B0-B7 reported"
+  ],
+  "obstruction_codes": [
+    "FLAT_DIRECTIONS",
+    "DINE_SEIBERG_RUNAWAY",
+    "STRONG_COUPLING_ONLY",
+    "TACHYONIC_DIRECTION",
+    "ADS_ONLY_NO_CONTROLLED_UPLIFT",
+    "MECHANISM_NOT_IN_MODEL",
+    "MODULAR_OR_LEVEL_MATCHING_INCOMPATIBLE",
+    "DILATON_TADPOLE_RUNAWAY",
+    "CONTROL_VIOLATION"
+  ],
+  "mutation_requirements": {
+    "min_verdict_mutations": 8,
+    "min_lean_mutations": 8,
+    "verdict_mutations": [
+      "g_s raised to >= 1",
+      "min Im tau lowered to <= 1",
+      "lambda_min set <= 0",
+      "vacuum class switched to ADS",
+      "n_real_dof set to the 26 premise for Class 0 (must raise)",
+      "stationarity residual above 1e-20",
+      "control_classification switched to synthetic",
+      "modular_invariance_ok false",
+      "level_matching_ok false",
+      "sm_gauge_preserved false",
+      "V0 sign inconsistent with vacuum class (must raise)",
+      "NaN in the eigenvalue list (must raise)",
+      "a pre-registered branch missing (must raise)",
+      "mechanism_in_model false"
+    ]
+  },
+  "lean_requirements": {
+    "version": "4.36.0",
+    "imports": "pure Init (no imports)",
+    "sorry": 0,
+    "custom_axioms": 0,
+    "min_theorems": 12,
+    "min_live_mutations_killed": 8
+  },
+  "hygiene": {
+    "json": "RFC 8259, allow_nan = false",
+    "figures": "Arial only, 300 dpi PDF and PNG, checked with pdffonts",
+    "pytest": "pytest -p no:cacheprovider -W error, 0 skipped",
+    "reproduce": "reproduce.py --check",
+    "threads": "nice -n 19 with OMP/OPENBLAS/MKL/VECLIB/NUMEXPR threads = 1",
+    "link4": "OPEN (hard-frozen; E-Matrix, E-Schema, E-BAO, E-cosmo untouched)",
+    "scope_ceiling": "No claim of full Link 3 closure or of full gravitational consistency; the verdict is scoped to the effective theory and branches above."
+  }
+}
