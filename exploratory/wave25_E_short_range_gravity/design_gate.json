@@ -1,0 +1,30 @@
+{
+  "baseline": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "scope": "Day-0 inverse filter for short-range gravity. Published template results and analytic circle diagnostics. Zero new prospective tests, no vacuum-level Gate 5 credit and no apparatus likelihood replay.",
+  "confidence_percent": 95,
+  "sources": {
+    "lee_2020": "https://arxiv.org/pdf/2002.11761",
+    "kapner_2007": "https://arxiv.org/pdf/hep-ph/0611184"
+  },
+  "inputs": {
+    "lee_single_yukawa_unit_coupling_min_range_um": 38.6,
+    "lee_toroidal_min_range_um": 30,
+    "lee_closest_separation_um": 52,
+    "single_yukawa_use_upper_um": 100,
+    "single_yukawa_unit_coupling": 1,
+    "circle_first_shell_strength": [8, 3],
+    "hbar_c_mev_um": 197.3269804,
+    "force_tail_fraction_max_for_diagnostic": 0.1
+  },
+  "rule": "Require the entire box to be contained in the bounded use window for a published exclusion. Apply the unit-coupling rule to a single mass-proportional attractive Yukawa term with alpha_lower >= 1. Apply the 30-um rule only as the published leading-mode screen for one dominant flat circle with pointlike, colocated lab matter. Use TEMPLATE_CHECK_REQUIRED for a tower or a background without a verified match. A box intersecting but not contained in its exclusion region receives UNRESOLVED_BOX_STRADDLE. A disjoint box receives NO_EXCLUSION_FROM_THIS_RULE.",
+  "controls": {
+    "yukawa_exclusion": {"model": "single_yukawa", "range_um": [40, 45], "alpha": [1, 1]},
+    "yukawa_boundary_overlap": {"model": "single_yukawa", "range_um": [38, 45], "alpha": [1, 1]},
+    "weaker_coupling": {"model": "single_yukawa", "range_um": [40, 45], "alpha": [0.9, 1.1]},
+    "outside_yukawa_window": {"model": "single_yukawa", "range_um": [95, 105], "alpha": [1, 1]},
+    "circle_screen": {"model": "flat_circle_first_shell", "range_um": [32, 37]},
+    "circle_boundary": {"model": "flat_circle_first_shell", "range_um": [30, 30]},
+    "full_tower": {"model": "flat_circle_full_tower", "range_um": [32, 37]},
+    "geometry_only": {"model": "unmatched"}
+  }
+}
