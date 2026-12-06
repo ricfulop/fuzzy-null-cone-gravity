@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D120).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D121).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -55,7 +55,7 @@ Scope so far:
     gates by reference (D50), never as a decimal: each record equals its gate entry, rebuilds its radicands and certified
     bracket, and no bracket or long decimal appears in the handoff. It kills M5 and M24, the two mutants it measures.
 
-Outside this work (later slices): mutants M37, M40 and M41 (M1 to M36, M38, M39 and M42 are registered).
+Outside this work (later slices): mutants M40 and M41 (M1 to M37, M38, M39 and M42 are registered).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
 bracket, and a bracket is used only when Rule E certifies it. Importing this module writes nothing.
@@ -217,6 +217,11 @@ _F60_DECISION = contextvars.ContextVar("e_cosmo_f60_decision", default=False)
 # of label: point and interval endpoints, exact edges and partition probes. The guards, the floor and box checks, the DE return and
 # the strict kill are unchanged. False outside a run; run_checks sets it for the M36 run only.
 _BLANKET_SURVIVAL = contextvars.ContextVar("e_cosmo_blanket_survival", default=False)
+# D121: the M37 switch of the run in progress (calcite #11710: M37 alone on D120 58ce09ef, the global run-local label() switch). The
+# strictly-above-S_max rejection of label's fixed-mass box step, c_hi > 0, is skipped for every caller of label. The lower-edge
+# rejection, the open-edge control, the sum-only floor, the input and 3x guards, and the interval classifier's own rejection and
+# straddle comparisons are unchanged. False outside a run; run_checks sets it for the M37 run only.
+_UPPER_EDGE_UNTESTED = contextvars.ContextVar("e_cosmo_upper_edge_untested", default=False)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
@@ -350,6 +355,9 @@ MUTANTS = {
     "M36": ("blanket_survival", "the in-box survival branches of label, UNRESOLVED_CONTACT and UNRESOLVED_CONVENTION, return "
                                 "SURVIVES_OSC_LCDM for every caller of label (the guards, the floor and box checks, the DE return and "
                                 "the strict kill are unchanged)"),
+    "M37": ("upper_edge_untested", "the fixed-mass box step of label does not reject a sum strictly above the upper box edge, so "
+                                   "such a sum is not FAIL_OSC, for every caller of label (the lower edge, the open-edge control, "
+                                   "the sum-only floor, the input and 3x guards and the later steps are unchanged)"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -444,7 +452,14 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              # R08, R12, R18, R19 and R20. The measured kill set is T17, T24, T31_partition, T32, T33, points and rows: T32 and T33 each see
              # an NO S_max edge flip, at 0.0225 and 0.022 eV. The changed record blocks are edges, intervals, subregions and partition.
              # T34_gap_claim fails at the baseline too, so it is not a kill.
-             "M36": ["T17", "T24", "T31_partition", "T32", "T33", "points", "rows"]}
+             "M36": ["T17", "T24", "T31_partition", "T32", "T33", "points", "rows"],
+             # M37 (D121): measured under the mutant (calcite #11710: M37 alone on D120, the global label() switch); not a gate name.
+             # Its six fixture flips are the gate's changed-at-freeze list: B04, B08, B10 and B14 (B10 to KILLED_OSC_95, B14 to
+             # UNRESOLVED_DE, B04 and B08 to UNRESOLVED_CONVENTION), and I43.p9 and I43.p10. T32 and T33 each see an S_max outside
+             # neighbour flip, at NO 0.0225, NO 0.022 and IO 0.0225 eV, which the gate's T32 and T33 lists do not name; they are measured
+             # effects, and the gate stays frozen. The changed record blocks are edges, partition and subregions. T34_gap_claim fails at
+             # the baseline too, so it is not a kill.
+             "M37": ["T24", "T31_partition", "T32", "T33", "points"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes. T6 joined at D91 with M10:
 # no mutant before M10 changes a guard, so no kill set before D91 changes. T16 joined at D95 with M16: no mutant before M16
@@ -475,6 +490,8 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
 # M36 (D120) adds no check either: its kills are read by checks that KILL_CHECKS already holds (T17, T24, T31_partition, T32, T33,
 # points and rows), and the blanket survival switch is off outside an M36 run. I41 moves too, and no runner check reads it; the suite
 # captures its flip by a direct outcome assertion (calcite #11605).
+# M37 (D121) adds no check either: its kills are read by checks that KILL_CHECKS already holds (T24, T31_partition, T32, T33 and
+# points), and the upper-edge switch is off outside an M37 run (calcite #11710).
 KILL_CHECKS =("constants", "rule_b", "T6", "T16", "T31", "T31_partition", "T31_handoff", "T32", "T33", "points", "rows",
                "T34", "T28", "T17", "T24", "T22", "T14", "T23")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -882,6 +899,13 @@ def blanket_survival(verdict):
     return "SURVIVES_OSC_LCDM" if _BLANKET_SURVIVAL.get() else verdict
 
 
+def above_upper_edge(c_hi):
+    """M37 (D121): the rejection of a sum strictly above the upper box edge in label's fixed-mass box step (c_hi > 0, which
+    returns FAIL_OSC through _rule2_box_reject). It is skipped when run_checks sets _UPPER_EDGE_UNTESTED for the M37 run only;
+    otherwise c_hi > 0 is returned unchanged."""
+    return c_hi > 0 and not _UPPER_EDGE_UNTESTED.get()
+
+
 def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gate", central_closed=False, box=True):
     """Gate rules.evaluation_order, steps 1 to 8, for one sum.
 
@@ -904,6 +928,9 @@ def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gat
     never reach it, because they call label only on sums inside the box.
     _BLANKET_SURVIVAL (M36, D120) returns SURVIVES_OSC_LCDM in place of UNRESOLVED_CONTACT and UNRESOLVED_CONVENTION, for the M36
     run only, for every caller of label (blanket_survival).
+    _UPPER_EDGE_UNTESTED (M37, D121) skips the strictly-above-S_max rejection of the fixed-mass box step (above_upper_edge), for
+    the M37 run only, for every caller of label; the lower edge, the open-edge control, the sum-only floor, the input and 3x guards,
+    and the later steps are unchanged.
     """
     one_of("ordering", ordering, ORDERINGS)
     one_of("cosmology", cosmology, COSMOLOGIES)
@@ -927,7 +954,7 @@ def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gat
     elif box:   # box=False (M17, D98) skips this step for that call only
         c_lo = box_sign(s, box_edge(ordering, "min", lightest))
         c_hi = box_sign(s, box_edge(ordering, "max", lightest))
-        if c_lo < 0 or c_hi > 0:
+        if c_lo < 0 or above_upper_edge(c_hi):
             return _rule2_box_reject("sum outside the fixed-mass box")
         if (c_lo == 0 or c_hi == 0) and not closed:
             return "FAIL_OSC"
@@ -2441,9 +2468,11 @@ def run_checks(gate28, gate29, mutant=None):
     joint_guard_token = _JOINT_GUARD_HI.set(kind == "joint_guard_hi")   # M34 (D118): the joint 3x guard reads lightest_hi, M34 only
     f60_token = _F60_DECISION.set(kind == "f60_decision")   # M35 (D119): box_sign compares the decision floors with F60 constants, M35 only
     blanket_token = _BLANKET_SURVIVAL.set(kind == "blanket_survival")   # M36 (D120): label maps the in-box survival branches, M36 only
+    upper_token = _UPPER_EDGE_UNTESTED.set(kind == "upper_edge_untested")   # M37 (D121): label skips the above-S_max rejection, M37 only
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _UPPER_EDGE_UNTESTED.reset(upper_token)
         _BLANKET_SURVIVAL.reset(blanket_token)
         _F60_DECISION.reset(f60_token)
         _JOINT_GUARD_HI.reset(joint_guard_token)
@@ -2596,6 +2625,8 @@ def _run_checks(gate28, gate29, mutant=None):
             pass                     # M35 (D119): box_sign reads the F60 switch, which run_checks sets
         elif kind == "blanket_survival":
             pass                     # M36 (D120): label reads the blanket survival switch, which run_checks sets
+        elif kind == "upper_edge_untested":
+            pass                     # M37 (D121): label reads the upper-edge switch, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -2687,7 +2718,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D120",
+        "decision": "D121",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -2715,7 +2746,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M26, M27, M28, M29, M30, M31, M32, M33, M34, M35, M36, M38, M39 and M42 are "
+        "open_in_slice_1": ["M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M26, M27, M28, M29, M30, M31, M32, M33, M34, M35, M36, M37, M38, M39 and M42 are "
                             "registered)"],
     }
 

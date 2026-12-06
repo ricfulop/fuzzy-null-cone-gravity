@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D120).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D121).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -928,6 +928,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M34", ["T28"]),
     ("M35", ["points"]),
     ("M36", ["T17", "T24", "T31_partition", "T32", "T33", "points", "rows"]),
+    ("M37", ["T24", "T31_partition", "T32", "T33", "points"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -4128,6 +4129,110 @@ def test_M36_changes_only_the_edges_intervals_partition_and_subregion_blocks_and
     assert rp.MUTANTS["M36"][0] == "blanket_survival" and rp.KILLED_BY["M36"] == M36_KILLS
 
 
+# ---------------------------------------------------------------- M37, the upper box edge untested in label (D121)
+
+# calcite #11710 approves D121: M37 alone on D120 58ce09ef, with the global run-local label() switch. Only the strictly above-S_max
+# rejection of label's fixed-mass box step (c_hi > 0) is suppressed. The lower-edge rejection, the open-edge control, the sum-only
+# floor, the input and 3x guards, the later cosmology and kill logic, and the interval classifier's own rejection and straddle
+# comparisons are unchanged. Measured: the gate's six changed-at-freeze fixtures flip (B10 to KILLED_OSC_95, B14 to UNRESOLVED_DE,
+# and B04, B08, I43.p9 and I43.p10 to UNRESOLVED_CONVENTION). The kill set is T24, T31_partition, T32, T33 and points. T32 and T33
+# each see an S_max outside neighbour flip, at NO 0.0225, NO 0.022 and IO 0.0225 eV; the gate's T32 and T33 lists do not name M37,
+# so these are recorded as measured effects and the gate stays frozen. The changed blocks are edges, partition and subregions.
+# T34_gap_claim fails at the baseline too, so it is not a kill. No check is added.
+M37_FLIPS = ["B04", "B08", "B10", "B14", "I43.p10", "I43.p9"]
+M37_VERDICTS = {"B04": "UNRESOLVED_CONVENTION", "B08": "UNRESOLVED_CONVENTION", "B10": "KILLED_OSC_95", "B14": "UNRESOLVED_DE",
+                "I43.p9": "UNRESOLVED_CONVENTION", "I43.p10": "UNRESOLVED_CONVENTION"}
+M37_KILLS = ["T24", "T31_partition", "T32", "T33", "points"]
+M37_COUNTS = {"T24": 2, "T31_partition": 5, "T32": 1, "T33": 2, "points": 6}
+M37_BLOCKS = ["edges", "partition", "subregions"]
+
+
+def _m37_on():
+    return rp._UPPER_EDGE_UNTESTED.set(True)
+
+
+def _m37_off(token):
+    rp._UPPER_EDGE_UNTESTED.reset(token)
+
+
+def test_M37_the_switch_is_off_outside_a_run_and_the_upper_edge_test_is_the_identity_when_off():
+    assert rp._UPPER_EDGE_UNTESTED.get() is False
+    assert [rp.above_upper_edge(c) for c in (-1, 0, 1)] == [False, False, True]
+    token = _m37_on()
+    try:
+        assert rp._UPPER_EDGE_UNTESTED.get() is True
+        assert rp._BLANKET_SURVIVAL.get() is False and rp._F60_DECISION.get() is False   # M37 leaves the other switches alone
+        assert [rp.above_upper_edge(c) for c in (-1, 0, 1)] == [False, False, False]
+    finally:
+        _m37_off(token)
+    assert rp._UPPER_EDGE_UNTESTED.get() is False
+
+
+def test_M37_keeps_the_exact_edges_the_open_edge_control_the_sum_only_floor_and_the_3x_guard(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    lightest = rp.checked_input("lightest", "0.0225")
+    for o in ("NO", "IO"):
+        lo, hi = rp.box_edge(o, "min", lightest), rp.box_edge(o, "max", lightest)
+
+        def verdicts():
+            return (rp.label(lo, o, lightest, th), rp.label(hi, o, lightest, th),
+                    rp.label(lo, o, lightest, th, closed=False), rp.label(hi, o, lightest, th, closed=False),
+                    rp.label(F(5, 100), o, None, th))
+
+        base = verdicts()
+        assert base[2:] == ("FAIL_OSC", "FAIL_OSC", "FAIL_OSC")   # the open edges and the sum-only floor reject, as the gate says
+        token = _m37_on()
+        try:
+            assert verdicts() == base                                # exact edges, open-edge control and sum-only floor are unchanged
+            with pytest.raises(ValueError):
+                rp.label("0.01", o, "0.0225", th)                    # the 3x guard raises before the box step, under the switch too
+        finally:
+            _m37_off(token)
+
+
+def test_M37_flips_exactly_the_gate_six_fixtures_and_gives_each_its_measured_verdict(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    assert sorted(gate29["changed_at_freeze_v2_7"]["M37"]) == M37_FLIPS
+    assert sorted(gate29["changed_at_freeze_v2_8"]["M37"]) == M37_FLIPS   # the gate's own lists name the same six fixtures
+    base = _all_outcomes(gate29, th)
+    token = _m37_on()
+    try:
+        m37 = _all_outcomes(gate29, th)
+    finally:
+        _m37_off(token)
+    assert sorted(i for i in base if base[i] != m37[i]) == M37_FLIPS
+    assert all(base[i] == "FAIL_OSC" for i in M37_FLIPS)
+    assert {i: m37[i] for i in M37_FLIPS} == M37_VERDICTS
+
+
+def test_M37_fails_the_measured_kill_set_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    base_fails, _ = rp.run_checks(gate28, gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M37")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M37_KILLS
+    assert {k: len(fails[k]) for k in M37_KILLS} == M37_COUNTS
+    for name in rp.KILL_CHECKS:
+        if name not in M37_KILLS:
+            assert fails[name] == [], name
+    assert fails["T34_gap_claim"] == base_fails["T34_gap_claim"]   # T34_gap_claim fails at the baseline too, so it is not a kill
+    assert fails["T32"] == ["S_max(NO, 0.0225): outside neighbour UNRESOLVED_CONVENTION, gate says FAIL_OSC"]
+    assert fails["T33"] == ["S_max(NO, 0.022): outside neighbour UNRESOLVED_CONVENTION, gate says FAIL_OSC",
+                            "S_max(IO, 0.0225): outside neighbour SURVIVES_OSC_LCDM, gate says FAIL_OSC"]
+    assert rp._UPPER_EDGE_UNTESTED.get() is False    # run_checks resets the switch
+
+
+def test_M37_changes_only_the_edges_partition_and_subregion_blocks_and_its_mutant_entry_is_the_kill_set(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    _, under = rp.run_checks(gate28, gate29, "M37")
+    assert sorted(k for k in set(base) | set(under) if base.get(k) != under.get(k)) == M37_BLOCKS
+    assert rp.MUTANTS["M37"][0] == "upper_edge_untested" and rp.KILLED_BY["M37"] == M37_KILLS
+
+
 # ---------------------------------------------------------------- M18, the fixed-lightest box-range checks removed (D100)
 
 # The gate's M18 line is classify_interval with no box-range check, and the endpoints read without the box. calcite #8375
@@ -4327,8 +4432,9 @@ PARTITION_PROBE_CELLS = {"I19.p2": 1, "I19.p3": 3, "I43.p2": 1, "I43.p3": 3, "I4
 # I43.p9 move under it) and M21 at D107 (its probes I19.p1 to I43.p10 and the outside neighbours of its edges move under it).
 # M28 (D114) joins at D114: its non-strict 3x guard raises at I19's lowest breakpoint, 0.0675, which is exactly 3 x lightest.
 # M36 (D120) joins: its blanket survival moves the I43 cells and the S_max edge neighbour that the partition check reads.
+# M37 (D121) joins: its upper-edge skip moves the S_max ceiling neighbour and the I43 cell 7 verdict that the partition check reads.
 # Every other mutant passes this check.
-PARTITION_MEASURED_FAILS = ["M1", "M15", "M19", "M2", "M20", "M21", "M28", "M36", "M4", "M8"]
+PARTITION_MEASURED_FAILS = ["M1", "M15", "M19", "M2", "M20", "M21", "M28", "M36", "M37", "M4", "M8"]
 
 
 def _partition_record(gate28, th=None):
@@ -4417,7 +4523,7 @@ def test_T31_partition_fails_when_an_expect_moves_and_writes_nothing(gates):
     assert gate28 == before                                                             # the check reads and writes nothing
 
 
-def test_T31_partition_kills_exactly_the_ten_mutants_it_measures(gates):
+def test_T31_partition_kills_exactly_the_eleven_mutants_it_measures(gates):
     gate28, gate29 = gates
     measured = sorted(m for m in rp.MUTANTS if rp.run_checks(gate28, gate29, m)[0]["T31_partition"])
     assert measured == PARTITION_MEASURED_FAILS
