@@ -269,8 +269,8 @@ def replay_24p_positions(archive_dir, *, stride=16):
     This is local deterministic replay of a bounded prefix, around 768 HMC
     updates at the default stride. The runner can package the returned arrays.
     """
-    if type(stride) is not int or not 8 <= stride <= 16:
-        raise ValueError("24P fixture stride must be an integer from 8 to 16")
+    if type(stride) is not int or not 2 <= stride <= 16:
+        raise ValueError("24P fixture stride must be an integer from 2 to 16")
     model = _model(5)
     samples, provenance = {}, {}
     per_chunk = PAIR_COUNT // 2
@@ -281,14 +281,16 @@ def replay_24p_positions(archive_dir, *, stride=16):
             raw = (Path(archive_dir) / name).read_bytes()
             saved = _checkpoint(raw)
             meta = json.loads(saved["metadata"].item())
-            stop = stride * per_chunk
+            target = stride * per_chunk
+            stop = min(stride * (per_chunk + 4), len(saved["diagnostics"]), meta["sweep_count"])
             if (meta["start"] != family or meta["chunk"] != chunk
-                    or meta["status"] != "complete" or stop > meta["sweep_count"]):
+                    or meta["status"] != "complete" or stop < target):
                 raise ValueError(f"{name} is not a complete 24P production checkpoint")
             rng = np.random.default_rng()
             rng.bit_generator.state = meta["initial_rng"]
             prior = int(meta["cumulative_sweeps"]) - meta["sweep_count"]
             current = _initial(model, saved["initial_position"])
+            offsets = []
             for index in range(stop):
                 p = rng.standard_normal(current[0].shape)
                 step = meta["h"] * rng.uniform(0.9, 1.1)
@@ -310,22 +312,26 @@ def replay_24p_positions(archive_dir, *, stride=16):
                     raise ValueError(f"{name} trace differs at sweep {index + 1}")
                 if refresh:
                     current = _refresh_24p_radius(model, current, rng)
-                if (index + 1) % stride == 0:
+                if (index + 1) % stride == 0 and all(not np.array_equal(current[0], x) for x in positions):
                     positions.append(current[0].copy())
-            provenance[name] = {"sha256": sha256(raw).hexdigest(),
-                                "one_based_sweeps": list(range(stride, stop + 1, stride))}
+                    offsets.append(index + 1)
+                    if len(offsets) == per_chunk:
+                        break
+            if len(offsets) != per_chunk:
+                raise ValueError(f"{name} yielded only {len(offsets)} distinct replay positions")
+            provenance[name] = {"sha256": sha256(raw).hexdigest(), "one_based_sweeps": offsets}
         samples[family] = np.asarray(positions)
     return samples, provenance
 
 
 
-def archived_refinement(archive_dir, *, boundary_only=False):
+def archived_refinement(archive_dir, *, boundary_only=False, stride=8):
     """Match each 24P nominal step size and use eleven baseline leapfrog steps."""
     clocks = _clock()
     if boundary_only:
         positions, provenance = _boundary_positions(archive_dir)
     else:
-        positions, provenance = replay_24p_positions(archive_dir, stride=8)
+        positions, provenance = replay_24p_positions(archive_dir, stride=stride)
     model = _model(5)
     rows = {}
     for i, family in enumerate(STARTS):
