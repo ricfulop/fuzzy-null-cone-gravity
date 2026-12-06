@@ -181,10 +181,11 @@
     },
     "AMD-10": {
       "closes_findings": [
-        "Operator q4 ruling (Adopt D3-25): explicit-N/A mixed in_scope axiverse bundles (2/9 owner fixtures & 6/125 triples) downgrade SURVIVES_DAY0 to E-Matrix UNRESOLVED / E-Schema unresolved while keeping 9/9 raw_7887dd4_overall_status parity intact (@calcite #9542, @krypton #9551 option b)",
-        "Tier 0 corridor-applicability routing BEFORE Tier 1/Tier 2: clean out_of_scope (0/11 axiverse keys, non-blank .strip() scope_reason, not_applicable status, source_ids if decisive) bypasses bundle evaluator, emits e_schema_status=not_applicable and projects fail-closed to E-Matrix UNRESOLVED blocking SURVIVES_DAY0 at aggregate_candidate; clean no-payload unknown or in_scope unresolved bypasses to UNRESOLVED (#11068, #11076, #11139, #11156, #11160, #11181, #11246, #11259)",
-        "Tier 1 (i)-(v) + Tier 2 strict pre-dispatch wrapper evaluate_axiverse_strict_bundle across dual namespaces (e_matrix vs e_schema qcd_cooling->qcd_axion, ula_structure->ula, qcd_model_class->model_class), native-bool applicable on 3/3 subcorridors, candidate-wide axiverse_scope_verified governance, KSVZ+admx True & case-exact qcd_model_class rejection on OPEN, Tier 2 DFSZ admx_dfsz_applicable=(raw is True) fail-closed OPEN, purpose-agnostic unknown/in_scope payload guards & #11246(A)/#11280 assessment record gate (#10656, #10730, #10736, #10768, #10779, #10794, #10823, #10830, #10855, #10880, #10908, #11175, #11202, #11215, #11226, #11241, #11259, #11280)",
-        "Upstream Slice-1 & Link-3 closeout pin sync: E-cosmo v2.9 Slice 1 complete at D123 (5689ee78, M41, 47/47 mutants, open_in_slice_1 empty, 403/403 pytest), B8b D16 (705420a4, synthetic H4 excluded), B8e D06 (c0a30011), B10 D05 (82501cf1), B6b-AMD-01 (6a06cac9), C1b D09 (4c4cf0f3), C2c D04 (91183672), A1c D10 (7e8661d1), and A5 (79ef657a)"
+        "Operator q4 ruling (Adopt D3-25): explicit-N/A mixed in_scope axiverse bundles (2/9 owner fixtures & 6/125 triples) downgrade SURVIVES_DAY0 to E-Matrix UNRESOLVED / E-Schema unresolved while keeping 9/9 raw_7887dd4_overall_status parity intact, whereas the 24 mixed-N/A EXCLUDED and 19 mixed-N/A OPEN triples retain EXCLUDED/OPEN (0 E-Schema mismatches, pending operator q7) (@calcite #9542/#12086, @krypton #9551 option b)",
+        "Tier 0 corridor-applicability routing BEFORE Tier 1/Tier 2: clean out_of_scope (0/11 axiverse keys, non-blank .strip() scope_reason, not_applicable status, evidence/source_ids if decisive) bypasses bundle evaluator, emits e_schema_status=not_applicable and projects fail-closed to E-Matrix UNRESOLVED blocking SURVIVES_DAY0 at aggregate_candidate; clean no-payload unknown or in_scope unresolved bypasses to UNRESOLVED (#11068, #11076, #11139, #11156, #11160, #11181, #11246, #11259)",
+        "Tier 1 (i)-(v) + Tier 2 strict pre-dispatch wrapper evaluate_axiverse_strict_bundle across dual namespaces (e_matrix vs e_schema qcd_cooling->qcd_axion, ula_structure->ula, qcd_model_class->model_class), native-bool applicable on 3/3 subcorridors, candidate-wide axiverse_scope_verified governance, KSVZ+admx True & case-exact qcd_model_class rejection on OPEN, Tier 2 DFSZ admx_dfsz_applicable strict bool when present & False when omitted, and purpose-agnostic unknown/in_scope payload guards (#10656, #10730, #10736, #10768, #10779, #10794, #10823, #10830, #10855, #10880, #10908, #11175, #11202, #11215, #11226, #11241, #11259, #11280)",
+        "Commit 1b audit hardening: direct evaluate_axiverse_7887dd4_bundle caps COMPATIBLE->UNRESOLVED if any subcorridor omits explicit applicable=True (#12105); evaluate_axiverse_eschema_corridor validates full bound axiverse_assessment (5 reference pins, candidate_id, canonical parameter_set_sha256, strict scope_verified, owner status) + genuine corridor.evidence/source_ids + E-Schema interval dicts (#12152, #12188, #12204, #12260); mandatory status='NOT_APPLICABLE' on applicable=False subcorridors (#12182, #12204, #12225); unknown applicability with triggered current_exclusion rejects decisive compatible/incompatible bundles (#12232, #12257, #12271); symmetric strict-bool admx_dfsz_applicable on DFSZ (#12232, #12257); hermetic vendored 036e2c03 owner gate (#12260)",
+        "Upstream Slice-1 & permanently sealed Link 1-4 pins: E-cosmo v2.9 Slice 1 complete at D123 (5689ee78, M41, 47/47 mutants, open_in_slice_1 empty, 403/403 pytest), B8b FINAL D17 (1185cf75, synthetic H4 excluded), B8e FINAL D08 (2eb32c42), B9 FINAL D05 (78c17684), B10 D05 (82501cf1), B6b-AMD-01 (6a06cac9), C1b D09 (4c4cf0f3), C2c D04 (91183672), A1c D10 (7e8661d1), and A5 (79ef657a)"
       ],
       "prior_amd09_freeze": {
         "classifier_sha256": "27b666c5becefdc4032e5a7cd862a516f758ea5c6bc6f6c057a65d7bc83bc7cb",
@@ -194,10 +195,16 @@
         "ship_commit": "282a911be74a0a54f35e0da0c3d3d5053778ffd0"
       },
       "q4_operator_ruling": {
+        "e_matrix_e_schema_category_mismatches": 0,
+        "mixed_na_excluded_retained_out_of_61": 24,
+        "mixed_na_open_retained_out_of_61": 19,
+        "mixed_na_unresolved_total_out_of_61": 18,
         "owner_fixtures_downgraded_out_of_9": [
           "bhsr_self_interaction_quenched_survives",
           "qcd_gut_scale_survives_dmradio_target"
         ],
+        "q7_scope_note": "Commit 1b implements scoped D3-25 matching 4986069a (EXCLUDED 24 and OPEN 19 mixed-N/A triples retain slots); Commit 2 ship awaits operator q7 ruling (Narrow to D3-25 vs Literal any-N/A->UNRESOLVED).",
+        "q7_status": "OPEN_PENDING_OPERATOR",
         "question_id": "q4",
         "raw_7887dd4_9_of_9_parity_preserved": true,
         "selected_option": "Adopt D3-25 (Recommended)",
@@ -221,14 +228,18 @@
           "commit": "6a06cac97ea5d60beb79b74f3abbde34454965b4",
           "wave25_b6b_handoff_sha256": "394b410867fdcc072a86cf32daf2e949298c4252679fcd2e67245db3ca6d5738"
         },
-        "b8b_d16_physical_only": {
-          "commit": "705420a4b4597084193573b72840d50a6e988614",
+        "b8b_d17_physical_only": {
+          "commit": "1185cf75cc75596db7cdcb07883637d19b02273c",
           "synthetic_h4_excluded": true,
           "wave25_handoff_sha256": "ff67a4801325fcddf0c2cc69004ed66bb984277449404b79e4922f4b8a1d2aa8"
         },
-        "b8e_d06_sealed": {
-          "commit": "c0a30011b45ca99ab508d85a43aade9f1d2c0d2b",
+        "b8e_d08_sealed": {
+          "commit": "2eb32c42e6bfe458cfd4c088f0a55c2ec1a0da03",
           "wave25_handoff_sha256": "2146500df383fb253245ff3ce1c2fce21998e74c09e91dc01555143ca35fd8f7"
+        },
+        "b9_d05_sealed": {
+          "commit": "78c17684f64a7e6bf273f517679a33e7ea8f2785",
+          "wave25_handoff_sha256": "ec89ff332a2f9b615e437b9e286f2de0ccc0a2a49a23b5ebcb55bb90f756daf5"
         },
         "c1b_d09_sealed": {
           "commit": "4c4cf0f32ce33651155a0585ecb9c1aa395eab90",
@@ -243,6 +254,7 @@
         "e_axiverse_fa": {
           "commit": "036e2c034e457dfca84dd95d1fc9cbdd859c63d8",
           "design_gate_sha256": "b01857af259bd12ed67b08492c5b3ba8b603afdcd0c855a3af1cff7559709268",
+          "e_axiverse_fa_vendored_gate_path": "inputs/e_axiverse_fa_036e2c03_design_gate.json",
           "handoff_sha256": "f3be9bd859d784f557876a0b5fa814845603b04fede93d9dd328bf0b8015feb5",
           "verdict_py_sha256": "ffd5783cc0cdd5a2ea4d44e7257ac67fced3383b3589a4beaf49e52cde3aafc2"
         },
@@ -267,7 +279,7 @@
   },
   "classifier_code": {
     "path": "classifier.py",
-    "sha256": "3bb744a34410008f0bf4d76d252e6b6ea5c243208fa707dc7dd9a2d4cab68177"
+    "sha256": "b4f597ceea285d30fd14fdeab9ff81e499f1cd16871c004ac9aecb2be94ec45c"
   },
   "compute_guardrails": {
     "backend": "local_cpu",
@@ -298,8 +310,8 @@
     "Short-range gravity non-exclusion in (38.6, 100] um emits OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW and forbids COMPATIBLE/OPEN; therefore SURVIVES_DAY0 is unreachable by design from the bounded gravity rule alone (#591, #705).",
     "Non-positive or sign-uncertain Yukawa alpha (alpha_lo <= 0) routes fail-closed to TEMPLATE_CHECK_REQUIRED (#587, #684), and non-positive lambda_um or proton lifetimes raise ValueError.",
     "E-cosmo v2.9 Slice 1 (M01..M41) is now complete at D123 (5689ee78, reproduce_v2_slice1.json 6e95d440..., 47/47 mutants as_expected, open_in_slice_1 empty, 403/403 pytest), while T34_gap_claim remains the disclosed baseline FAIL.",
-    "B8b D16 (705420a4, handoff ff67a480...) and B8e D06 (c0a30011, handoff 2146500d...) are ingested strictly at Gate 5 OPEN with H4 synthetic fixtures excluded; standalone-reducer caller-supplied manifest/corridor/Link-4 ledger trust-root caveats (#11480, #11530, #11587, #11609) remain explicitly scoped without granting physical survival.",
-    "Per operator q4 D3-25 adoption (E_SCHEMA_D3_25_ALL_THREE_APPLICABLE_SURVIVE), any explicit NOT_APPLICABLE or out_of_scope axiverse corridor maps fail-closed to E-Matrix UNRESOLVED and blocks SURVIVES_DAY0 at aggregate_candidate unless all three subcorridors (bhsr, qcd_cooling, ula_structure) are explicitly applicable and pass.",
+    "B8b FINAL D17 (1185cf75, handoff ff67a480..., synthetic H4 excluded), B8e FINAL D08 (2eb32c42, handoff 2146500d...), and B9 FINAL D05 (78c17684, handoff ec89ff33...) are all permanently sealed and ingested strictly at Gate 5 OPEN with caller trust-root holes closed (#12106, #12144, #12159, #12220, #12235) and zero physical survival granted.",
+    "Per scoped D3-25 under q4 (E_SCHEMA_D3_25_ALL_THREE_APPLICABLE_SURVIVE, pending operator q7), E-Matrix COMPATIBLE holds strictly when all three axiverse subcorridors (bhsr, qcd_cooling, ula_structure) are explicitly applicable and WITHIN_SCREEN: the 6/125 mixed-N/A surviving triples (2/9 owner fixtures) downgrade SURVIVES_DAY0 -> UNRESOLVED and out_of_scope projects to UNRESOLVED blocking SURVIVES_DAY0 at aggregate_candidate, while the 24 mixed-N/A EXCLUDED triples stay EXCLUDED and 19 mixed-N/A OPEN triples stay OPEN (0 E-Schema mismatches; Commit 2 ship awaits q7).",
     "B1c (8509785a) 105/105 Freed-Witten rank applies strictly to P2/dP0 rows R19 and R30 (dP1 and F0 rows stand at 104/105 with L_all OPEN per #9137), with K3-E3 19-curve primitivity and non-ambient bundle/flux caveats tracked separately (#9066/#9068/#9155/#9250).",
     "E-Schema v3.3.18 is pinned at Option A commit 4986069a (scanner unchanged, 9 new root-boundary regressions); root-scan expansion remains deferred to a future v3.3.19 amendment."
   ],

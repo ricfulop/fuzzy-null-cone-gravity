@@ -110,9 +110,10 @@ def test_design_gate_schema_amd01_and_classifier_sha() -> None:
     )
     assert pins10["e_cosmo_v29_slice1_complete"]["mutants_as_expected"] == 47
     assert pins10["e_cosmo_v29_slice1_complete"]["open_in_slice_1_empty"] is True
-    assert pins10["b8b_d16_physical_only"]["commit"] == "705420a4b4597084193573b72840d50a6e988614"
-    assert pins10["b8b_d16_physical_only"]["synthetic_h4_excluded"] is True
-    assert pins10["b8e_d06_sealed"]["commit"] == "c0a30011b45ca99ab508d85a43aade9f1d2c0d2b"
+    assert pins10["b8b_d17_physical_only"]["commit"] == "1185cf75cc75596db7cdcb07883637d19b02273c"
+    assert pins10["b8b_d17_physical_only"]["synthetic_h4_excluded"] is True
+    assert pins10["b8e_d08_sealed"]["commit"] == "2eb32c42e6bfe458cfd4c088f0a55c2ec1a0da03"
+    assert pins10["b9_d05_sealed"]["commit"] == "78c17684f64a7e6bf273f517679a33e7ea8f2785"
     assert pins10["b10_d05_sealed"]["commit"] == "82501cf11cc6093f7e51259e6b55304b94114045"
     assert pins10["b6b_amd01"]["commit"] == "6a06cac97ea5d60beb79b74f3abbde34454965b4"
     assert pins10["c1b_d09_sealed"]["commit"] == "4c4cf0f32ce33651155a0585ecb9c1aa395eab90"
@@ -121,6 +122,17 @@ def test_design_gate_schema_amd01_and_classifier_sha() -> None:
     assert pins10["a5_final_sealed"]["commit"] == "79ef657a32b8bd4e96be3877fcd3af076ea5fa86"
     assert pins10["e_schema_v3318"]["commit"] == "4986069a1aeb6ec422316f3a780688db919adb35"
     assert pins10["e_axiverse_fa"]["commit"] == "036e2c034e457dfca84dd95d1fc9cbdd859c63d8"
+    assert (
+        pins10["e_axiverse_fa"]["e_axiverse_fa_vendored_gate_path"]
+        == "inputs/e_axiverse_fa_036e2c03_design_gate.json"
+    )
+    assert q4_r["mixed_na_excluded_retained_out_of_61"] == 24
+    assert q4_r["mixed_na_open_retained_out_of_61"] == 19
+    assert q4_r["mixed_na_unresolved_total_out_of_61"] == 18
+    assert q4_r["e_matrix_e_schema_category_mismatches"] == 0
+    assert q4_r["q7_status"] == "OPEN_PENDING_OPERATOR"
+    assert "1185cf75" in gate["honest_open_limits"][5] and "2eb32c42" in gate["honest_open_limits"][5] and "78c17684" in gate["honest_open_limits"][5]
+    assert "24 mixed-N/A EXCLUDED triples stay EXCLUDED" in gate["honest_open_limits"][6]
 
     clf_bytes = (TRACK_DIR / "classifier.py").read_bytes()
     actual_sha = hashlib.sha256(clf_bytes).hexdigest()
@@ -1127,9 +1139,14 @@ def test_amd10_q4_d3_25_exhaustive_125_triples_and_owner_fixtures() -> None:
     assert len(grades) == 5
     downgraded = []
     compatible = []
+    counts_all: dict[str, int] = {}
+    counts_na: dict[str, int] = {}
     for g1, g2, g3 in itertools.product(grades, repeat=3):
         sub = {"bhsr": g1, "qcd_cooling": g2, "ula_structure": g3}
         red = clf.reduce_axiverse_sub_verdicts_d3_25(sub)
+        counts_all[red["status"]] = counts_all.get(red["status"], 0) + 1
+        if "NOT_APPLICABLE" in (g1, g2, g3):
+            counts_na[red["status"]] = counts_na.get(red["status"], 0) + 1
         if red["d3_25_na_downgraded"]:
             downgraded.append((g1, g2, g3))
             assert red["raw_7887dd4_overall_status"] == "SURVIVES_DAY0"
@@ -1140,15 +1157,17 @@ def test_amd10_q4_d3_25_exhaustive_125_triples_and_owner_fixtures() -> None:
             assert red["e_schema_status"] == "compatible"
     assert len(downgraded) == 6
     assert compatible == [("WITHIN_SCREEN", "WITHIN_SCREEN", "WITHIN_SCREEN")]
+    assert counts_all == {"EXCLUDED": 61, "OPEN": 38, "UNRESOLVED": 25, "COMPATIBLE": 1}
+    assert counts_na == {"EXCLUDED": 24, "OPEN": 19, "UNRESOLVED": 18}
 
-    # Replay all 9/9 036e2c03 synthetic_reachability_fixtures: raw parity intact, 2 mixed-N/A downgraded under q4 D3-25
-    owner_fixtures = clf.loads_strict_json(
-        (
-            pathlib.Path("/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4")
-            / "wave25-E-axiverse-fa-superradiance-2026-12-04"
-            / "design_gate.json"
-        ).read_text(encoding="utf-8")
-    )["synthetic_reachability_fixtures"]
+    # Replay all 9/9 036e2c03 synthetic_reachability_fixtures from hermetic vendored gate
+    vendored_gate_path = TRACK_DIR / "inputs" / "e_axiverse_fa_036e2c03_design_gate.json"
+    vendored_bytes = vendored_gate_path.read_bytes()
+    assert (
+        hashlib.sha256(vendored_bytes).hexdigest()
+        == "b01857af259bd12ed67b08492c5b3ba8b603afdcd0c855a3af1cff7559709268"
+    )
+    owner_fixtures = clf.loads_strict_json(vendored_bytes.decode("utf-8"))["synthetic_reachability_fixtures"]
     assert len(owner_fixtures) == 9
     downgraded_ids = []
     for fix in owner_fixtures:
@@ -1178,6 +1197,26 @@ def test_amd10_q4_d3_25_exhaustive_125_triples_and_owner_fixtures() -> None:
     assert res_all3["status"] == "COMPATIBLE"
     assert res_all3["e_schema_status"] == "compatible"
     assert res_all3["d3_25_na_downgraded"] is False
+    assert res_all3["missing_explicit_applicable_downgraded"] is False
+
+    # @swift-calcite #12105 item 3: direct evaluate_axiverse_7887dd4_bundle caps COMPATIBLE -> UNRESOLVED
+    # if ANY subcorridor omits explicit 'applicable': True (preserving 9/9 raw parity)
+    for sub_key in ("bhsr", "qcd_axion", "ula"):
+        omitted_app = {k: dict(v) for k, v in all3.items()}
+        del omitted_app[sub_key]["applicable"]
+        res_om = clf.evaluate_axiverse_7887dd4_bundle(omitted_app, strict_decimal=True)
+        assert res_om["raw_7887dd4_overall_status"] == "SURVIVES_DAY0"
+        assert res_om["status"] == "UNRESOLVED"
+        assert res_om["e_schema_status"] == "unresolved"
+        assert res_om["missing_explicit_applicable_downgraded"] is True
+        assert res_om["d3_25_na_downgraded"] is False
+
+    for absent_key in ("qcd_axion", "ula"):
+        missing_sub = {k: dict(v) for k, v in all3.items() if k != absent_key}
+        res_abs = clf.evaluate_axiverse_7887dd4_bundle(missing_sub, strict_decimal=True)
+        assert res_abs["raw_7887dd4_overall_status"] == "SURVIVES_DAY0"
+        assert res_abs["status"] == "UNRESOLVED"
+        assert res_abs["d3_25_na_downgraded"] is True
 
 
 def test_amd10_strict_bundle_tier1_and_tier2_all_edges() -> None:
@@ -1249,7 +1288,7 @@ def test_amd10_strict_bundle_tier1_and_tier2_all_edges() -> None:
     assert r_sv_false["status"] == "OPEN" and r_sv_false["raw_7887dd4_overall_status"] == "OPEN"
     assert all(v == "OPEN" for v in r_sv_false["sub_verdicts"].values())
 
-    # Tier 1 (iv): clean vs dirty applicable=False (whitespace scope_reason, extra keys, wrong status) + D3-25 downgrade
+    # Tier 1 (iv): clean vs dirty applicable=False (whitespace scope_reason, extra keys, wrong/omitted status) + D3-25
     na_clean = {"applicable": False, "status": "NOT_APPLICABLE", "scope_reason": "No QCD axion PQ field"}
     r_mixed_na = clf.evaluate_axiverse_strict_bundle(
         {
@@ -1263,7 +1302,9 @@ def test_amd10_strict_bundle_tier1_and_tier2_all_edges() -> None:
     assert r_mixed_na["d3_25_na_downgraded"] is True
     assert r_mixed_na["status"] == "UNRESOLVED" and r_mixed_na["e_schema_status"] == "unresolved"
 
+    # @swift-boron #12182(a)/#12204 & @swift-lumen #12225: missing status on applicable=False rejected in BOTH namespaces
     for bad_na in (
+        {"applicable": False, "scope_reason": "valid missing status"},
         {"applicable": False, "status": "NOT_APPLICABLE", "scope_reason": "   "},
         {"applicable": False, "status": "OPEN", "scope_reason": "valid"},
         {"applicable": False, "status": "NOT_APPLICABLE", "scope_reason": "valid", "f_a_GeV": Decimal("1e12")},
@@ -1276,6 +1317,44 @@ def test_amd10_strict_bundle_tier1_and_tier2_all_edges() -> None:
                 },
                 namespace="e_matrix",
             )
+    with pytest.raises(ValueError, match="NOT_APPLICABLE"):
+        clf.evaluate_axiverse_strict_bundle(
+            {
+                "axiverse_scope_verified": True,
+                "axiverse_subcorridors": {
+                    "bhsr": {"applicable": False, "scope_reason": "off"},
+                    "qcd_cooling": {"applicable": False, "scope_reason": "off"},
+                    "ula_structure": {"applicable": False, "scope_reason": "off"},
+                },
+            },
+            namespace="e_schema",
+        )
+
+    # @krypton #12066/#12151: 4 extra fields x 3 subcorridors x (populated + None) x 2 namespaces = 48/48 rejected
+    extra_probe_values = {
+        "m_a_eV": Decimal("1e-20"),
+        "f_a_GeV": Decimal("1e12"),
+        "omega_a_h2": Decimal("0.01"),
+        "evidence_id": "cand-ev-1",
+    }
+    for ns, sub_names in (
+        ("e_matrix", ("bhsr", "qcd_axion", "ula")),
+        ("e_schema", ("bhsr", "qcd_cooling", "ula_structure")),
+    ):
+        for target_sub in sub_names:
+            for field_name, sample_val in extra_probe_values.items():
+                for bad_val in (sample_val, None):
+                    subs_case = {
+                        sname: {"applicable": False, "status": "NOT_APPLICABLE", "scope_reason": "off"}
+                        for sname in sub_names
+                    }
+                    subs_case[target_sub][field_name] = bad_val
+                    with pytest.raises(ValueError, match="cannot carry extra fields"):
+                        clf.evaluate_axiverse_strict_bundle(
+                            {"axiverse_scope_verified": True, "axiverse_subcorridors": subs_case},
+                            namespace=ns,
+                            strict_decimal=True,
+                        )
 
     # Tier 1 (v): case-exact qcd_model_class & KSVZ + admx_dfsz_applicable=True rejected even on 3.52e8 GeV OPEN
     ksvz_open = {"applicable": True, "qcd_model_class": "KSVZ", "f_a_GeV": Decimal("3.52e8")}
@@ -1314,7 +1393,8 @@ def test_amd10_strict_bundle_tier1_and_tier2_all_edges() -> None:
             namespace="e_matrix",
         )
 
-    # Tier 2: DFSZ admx_dfsz_applicable non-True values fail closed to OPEN, native True excludes
+    # Tier 2 + Finding B (@swift-krypton #12232): DFSZ admx_dfsz_applicable non-bool raises TypeError,
+    # False/omitted fail closed to OPEN, native True excludes
     na_bhsr = {"applicable": False, "status": "NOT_APPLICABLE", "scope_reason": "off"}
     na_ula = {"applicable": False, "status": "NOT_APPLICABLE", "scope_reason": "off"}
     dfsz_base = {
@@ -1323,20 +1403,33 @@ def test_amd10_strict_bundle_tier1_and_tier2_all_edges() -> None:
         "f_a_GeV": Decimal("1.75e12"),
         "local_dm_fraction": Decimal("1"),
     }
-    for non_true in (False, 0, 1, "true", None):
-        r_non_true = clf.evaluate_axiverse_strict_bundle(
-            {
-                "axiverse_scope_verified": True,
-                "axiverse_subcorridors": {
-                    "bhsr": dict(na_bhsr),
-                    "qcd_axion": dict(dfsz_base, admx_dfsz_applicable=non_true),
-                    "ula": dict(na_ula),
+    for bad_bool in (0, 1, "true", "yes", None):
+        with pytest.raises(TypeError, match="strict bool"):
+            clf.evaluate_axiverse_strict_bundle(
+                {
+                    "axiverse_scope_verified": True,
+                    "axiverse_subcorridors": {
+                        "bhsr": dict(na_bhsr),
+                        "qcd_axion": dict(dfsz_base, admx_dfsz_applicable=bad_bool),
+                        "ula": dict(na_ula),
+                    },
                 },
+                namespace="e_matrix",
+                strict_decimal=True,
+            )
+    r_dfsz_false = clf.evaluate_axiverse_strict_bundle(
+        {
+            "axiverse_scope_verified": True,
+            "axiverse_subcorridors": {
+                "bhsr": dict(na_bhsr),
+                "qcd_axion": dict(dfsz_base, admx_dfsz_applicable=False),
+                "ula": dict(na_ula),
             },
-            namespace="e_matrix",
-            strict_decimal=True,
-        )
-        assert r_non_true["sub_verdicts"]["qcd_cooling"] == "OPEN"
+        },
+        namespace="e_matrix",
+        strict_decimal=True,
+    )
+    assert r_dfsz_false["sub_verdicts"]["qcd_cooling"] == "OPEN" and r_dfsz_false["status"] == "OPEN"
     r_omitted = clf.evaluate_axiverse_strict_bundle(
         {
             "axiverse_scope_verified": True,
@@ -1345,7 +1438,7 @@ def test_amd10_strict_bundle_tier1_and_tier2_all_edges() -> None:
         namespace="e_matrix",
         strict_decimal=True,
     )
-    assert r_omitted["sub_verdicts"]["qcd_cooling"] == "OPEN"
+    assert r_omitted["sub_verdicts"]["qcd_cooling"] == "OPEN" and r_omitted["status"] == "OPEN"
     r_true = clf.evaluate_axiverse_strict_bundle(
         {
             "axiverse_scope_verified": True,
@@ -1359,6 +1452,64 @@ def test_amd10_strict_bundle_tier1_and_tier2_all_edges() -> None:
         strict_decimal=True,
     )
     assert r_true["sub_verdicts"]["qcd_cooling"] == "EXCLUDED_95" and r_true["status"] == "EXCLUDED"
+
+    # E-Schema {"lower": lo, "upper": hi} interval dict translation & null-bound rejection
+    r_iv = clf.evaluate_axiverse_strict_bundle(
+        {
+            "axiverse_scope_verified": True,
+            "axiverse_subcorridors": {
+                "bhsr": {
+                    "applicable": True,
+                    "m_a_eV": {"lower": Decimal("1e-12"), "upper": Decimal("5e-12")},
+                    "f_pert_GeV": {"lower": Decimal("2e16"), "upper": Decimal("3e16")},
+                },
+                "qcd_cooling": dict(na_bhsr),
+                "ula_structure": dict(na_ula),
+            },
+        },
+        namespace="e_schema",
+        strict_decimal=True,
+    )
+    assert r_iv["sub_verdicts"]["bhsr"] == "OPEN" and r_iv["status"] == "OPEN"
+    with pytest.raises(ValueError, match="E-Schema interval dict"):
+        clf.evaluate_axiverse_strict_bundle(
+            {
+                "axiverse_scope_verified": True,
+                "axiverse_subcorridors": {
+                    "bhsr": {
+                        "applicable": True,
+                        "m_a_eV": {"lower": None, "upper": Decimal("5e-12")},
+                        "f_pert_GeV": Decimal("2e16"),
+                    },
+                    "qcd_cooling": dict(na_bhsr),
+                    "ula_structure": dict(na_ula),
+                },
+            },
+            namespace="e_schema",
+            strict_decimal=True,
+        )
+
+
+def _make_bound_eschema_candidate_and_assessment(
+    params: dict[str, Any],
+    owner_status: str,
+    *,
+    candidate_id: str = "cand-amd10-01",
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    digest = clf.compute_eschema_parameter_digest(params)
+    candidate = {
+        "candidate_id": candidate_id,
+        "parameter_set_sha256": digest,
+        "parameters": params,
+    }
+    assessment = {
+        **clf.ESCHEMA_AXIVERSE_OWNER_REFERENCE,
+        "candidate_id": candidate_id,
+        "parameter_set_sha256": digest,
+        "scope_verified": params.get("axiverse_scope_verified"),
+        "status": owner_status,
+    }
+    return candidate, assessment
 
 
 def test_amd10_eschema_tier0_routing_and_record_gates() -> None:
@@ -1380,10 +1531,6 @@ def test_amd10_eschema_tier0_routing_and_record_gates() -> None:
     assert oos_res["bundle_dispatched"] is False
 
     corrs = _all_non_gravity_compatible_corridors()
-    corrs["short_range_gravity_2d_box"] = clf.classify_short_range_gravity(
-        5.0, 5.0, 50.0, 50.0, True, clf.LEE_CONSTRUCTION_ID, True
-    )
-    # Without out_of_scope, test replacing ONLY axiverse with oos_res & making non-gravity compatible -> blocks SURVIVES_DAY0
     corrs_with_oos = dict(corrs)
     corrs_with_oos["short_range_gravity_2d_box"] = {"required": True, "status": "OPEN_NOT_EXCLUDED_BY_BOUNDED_WINDOW"}
     corrs_with_oos["axiverse_fa_and_superradiance"] = oos_res
@@ -1422,6 +1569,10 @@ def test_amd10_eschema_tier0_routing_and_record_gates() -> None:
     bhsr_sub = {"applicable": True, "m_a_eV": Decimal("2e-10"), "f_pert_GeV": Decimal("1e16")}
     qcd_sub = {"applicable": True, "qcd_model_class": "KSVZ", "f_a_GeV": Decimal("1e12")}
     ula_sub = {"applicable": True, "m_a_eV": Decimal("1e-28"), "omega_a_h2": Decimal("0.0005")}
+    qcd_excl_sub = {"applicable": True, "qcd_model_class": "KSVZ", "f_a_GeV": Decimal("1e8")}
+    qcd_open_sub = {"applicable": True, "qcd_model_class": "KSVZ", "f_a_GeV": Decimal("3.52e8")}
+    na_row = {"applicable": False, "status": "NOT_APPLICABLE", "scope_reason": "N/A"}
+
     # M2 string bool, M1 partial subcorridors, M3 bare string subcorridors fail even under future_sensitivity
     with pytest.raises(TypeError, match="strict boolean"):
         clf.evaluate_axiverse_eschema_corridor(
@@ -1439,25 +1590,58 @@ def test_amd10_eschema_tier0_routing_and_record_gates() -> None:
             {"applicability": "unknown", "status": "unresolved", "checks": [{"purpose": "future_sensitivity", "status": "unresolved"}]},
         )
 
-    # Valid payload on unknown still caps at UNRESOLVED / unresolved
-    unk_capped = clf.evaluate_axiverse_eschema_corridor(
-        {
-            "parameters": {
-                "axiverse_scope_verified": True,
-                "axiverse_subcorridors": {"bhsr": bhsr_sub, "qcd_cooling": qcd_sub, "ula_structure": ula_sub},
-            }
-        },
-        {
-            "applicability": "unknown",
-            "status": "unresolved",
-            "checks": [{"purpose": "current_exclusion", "status": "unresolved", "axiverse_assessment": {"pinned": True}}],
-        },
+    # @krypton #12271: unknown + future_sensitivity-only caps all 3 bundle outcomes (compatible, incompatible, unresolved)
+    for future_subs in (
+        {"bhsr": bhsr_sub, "qcd_cooling": qcd_sub, "ula_structure": ula_sub},
+        {"bhsr": bhsr_sub, "qcd_cooling": qcd_excl_sub, "ula_structure": ula_sub},
+        {"bhsr": bhsr_sub, "qcd_cooling": qcd_open_sub, "ula_structure": ula_sub},
+    ):
+        fut_res = clf.evaluate_axiverse_eschema_corridor(
+            {"parameters": {"axiverse_scope_verified": True, "axiverse_subcorridors": future_subs}},
+            {"applicability": "unknown", "status": "unresolved", "checks": [{"purpose": "future_sensitivity", "status": "unresolved"}]},
+            strict_decimal=True,
+        )
+        assert fut_res["status"] == "UNRESOLVED" and fut_res["e_schema_status"] == "unresolved"
+        assert fut_res["capped_by_unknown_applicability"] is True and fut_res["bundle_dispatched"] is True
+
+    # @swift-krypton #12232 Finding A + @krypton #12271 + @swift-calcite #12260:
+    # unknown + triggered current_exclusion REJECTS unbound records AND decisive compatible/incompatible bundles,
+    # while ALLOWING bound OPEN/unresolved bundles!
+    all3_params = {"axiverse_scope_verified": True, "axiverse_subcorridors": {"bhsr": bhsr_sub, "qcd_cooling": qcd_sub, "ula_structure": ula_sub}}
+    excl_params = {"axiverse_scope_verified": True, "axiverse_subcorridors": {"bhsr": bhsr_sub, "qcd_cooling": qcd_excl_sub, "ula_structure": ula_sub}}
+    open_params = {"axiverse_scope_verified": True, "axiverse_subcorridors": {"bhsr": bhsr_sub, "qcd_cooling": qcd_open_sub, "ula_structure": ula_sub}}
+
+    cand_comp, assess_comp = _make_bound_eschema_candidate_and_assessment(all3_params, "SURVIVES_DAY0")
+    cand_excl, assess_excl = _make_bound_eschema_candidate_and_assessment(excl_params, "EXCLUDED")
+    cand_open, assess_open = _make_bound_eschema_candidate_and_assessment(open_params, "OPEN")
+
+    with pytest.raises(ValueError, match="cannot mask decisive"):
+        clf.evaluate_axiverse_eschema_corridor(
+            cand_comp,
+            {"applicability": "unknown", "status": "unresolved", "checks": [{"purpose": "current_exclusion", "status": "unresolved", "axiverse_assessment": assess_comp}]},
+            strict_decimal=True,
+        )
+    with pytest.raises(ValueError, match="cannot mask decisive"):
+        clf.evaluate_axiverse_eschema_corridor(
+            cand_excl,
+            {"applicability": "unknown", "status": "unresolved", "checks": [{"purpose": "current_exclusion", "status": "unresolved", "axiverse_assessment": assess_excl}]},
+            strict_decimal=True,
+        )
+    with pytest.raises(ValueError, match="does not match pinned reference|is not bound"):
+        clf.evaluate_axiverse_eschema_corridor(
+            cand_open,
+            {"applicability": "unknown", "status": "unresolved", "checks": [{"purpose": "current_exclusion", "status": "unresolved", "axiverse_assessment": {}}]},
+            strict_decimal=True,
+        )
+    unk_open_ok = clf.evaluate_axiverse_eschema_corridor(
+        cand_open,
+        {"applicability": "unknown", "status": "unresolved", "checks": [{"purpose": "current_exclusion", "status": "unresolved", "axiverse_assessment": assess_open}]},
         strict_decimal=True,
     )
-    assert unk_capped["status"] == "UNRESOLVED" and unk_capped["e_schema_status"] == "unresolved"
-    assert unk_capped["capped_by_unknown_applicability"] is True and unk_capped["bundle_dispatched"] is True
+    assert unk_open_ok["status"] == "UNRESOLVED" and unk_open_ok["e_schema_status"] == "unresolved"
+    assert unk_open_ok["assessment_bound"] is True and unk_open_ok["bundle_dispatched"] is True
 
-    # 3. in_scope routing: clean unresolved bypass, linked_candidate_screen / missing assessment record gate, and D3-25 rejection
+    # 3. in_scope routing: clean unresolved bypass, linked_candidate_screen / missing assessment record gate
     in_clean_unres = clf.evaluate_axiverse_eschema_corridor(
         {"parameters": {}},
         {"applicability": "in_scope", "status": "unresolved", "checks": [{"purpose": "current_exclusion", "status": "unresolved"}]},
@@ -1472,47 +1656,93 @@ def test_amd10_eschema_tier0_routing_and_record_gates() -> None:
         )
     assert "decisive status" not in str(excinfo.value).lower()
 
-    # D3-25: claiming compatible on mixed N/A rejects; claiming unresolved passes
-    mixed_params = {
-        "axiverse_scope_verified": True,
-        "axiverse_subcorridors": {
-            "bhsr": bhsr_sub,
-            "qcd_cooling": {"applicable": False, "status": "NOT_APPLICABLE", "scope_reason": "N/A"},
-            "ula_structure": ula_sub,
-        },
-    }
-    with pytest.raises(ValueError, match="D3-25"):
-        clf.evaluate_axiverse_eschema_corridor(
-            {"parameters": mixed_params},
-            {
-                "applicability": "in_scope",
-                "status": "compatible",
-                "source_ids": ["ref1"],
-                "checks": [{"purpose": "current_exclusion", "status": "compatible", "axiverse_assessment": {"pinned": True}}],
-            },
-            strict_decimal=True,
-        )
-    in_mixed_ok = clf.evaluate_axiverse_eschema_corridor(
-        {"parameters": mixed_params},
-        {
-            "applicability": "in_scope",
-            "status": "unresolved",
-            "checks": [{"purpose": "current_exclusion", "status": "unresolved", "axiverse_assessment": {"pinned": True}}],
-        },
-        strict_decimal=True,
-    )
-    assert in_mixed_ok["status"] == "UNRESOLVED" and in_mixed_ok["e_schema_status"] == "unresolved"
-    assert in_mixed_ok["d3_25_na_downgraded"] is True and in_mixed_ok["bundle_dispatched"] is True
-
+    # 4. Genuine 4986069a corridor['evidence'] shape (no source_ids) passes with bound assessment (@calcite #12188)
     in_compat_ok = clf.evaluate_axiverse_eschema_corridor(
-        {"parameters": {"axiverse_scope_verified": True, "axiverse_subcorridors": {"bhsr": bhsr_sub, "qcd_cooling": qcd_sub, "ula_structure": ula_sub}}},
+        cand_comp,
         {
             "applicability": "in_scope",
             "status": "compatible",
-            "source_ids": ["ref1"],
-            "checks": [{"purpose": "current_exclusion", "status": "compatible", "axiverse_assessment": {"pinned": True}}],
+            "evidence": [
+                {"identifier": "ref1", "kind": "literature", "claim": "primary"},
+                {
+                    "identifier": "ev-bhsr",
+                    "kind": "candidate_axiverse_screen",
+                    "candidate_axiverse_screen": {"subcorridor_id": "bhsr"},
+                },
+            ],
+            "checks": [
+                {
+                    "purpose": "current_exclusion",
+                    "status": "compatible",
+                    "evidence_ids": ["ref1", "ev-bhsr"],
+                    "axiverse_assessment": assess_comp,
+                }
+            ],
         },
         strict_decimal=True,
     )
     assert in_compat_ok["status"] == "COMPATIBLE" and in_compat_ok["e_schema_status"] == "compatible"
-    assert in_compat_ok["d3_25_na_downgraded"] is False and in_compat_ok["bundle_dispatched"] is True
+    assert in_compat_ok["d3_25_na_downgraded"] is False and in_compat_ok["assessment_bound"] is True
+
+    # All 12 negative bound-assessment mutations (@calcite #12152/#12188, @swift-calcite #12260, @swift-boron #12204)
+    compat_corridor_tpl = {
+        "applicability": "in_scope",
+        "status": "compatible",
+        "source_ids": ["ref1"],
+        "checks": [{"purpose": "current_exclusion", "status": "compatible", "evidence_ids": ["ref1"], "axiverse_assessment": dict(assess_comp)}],
+    }
+    bad_assessments = [
+        {},
+        {"pinned": True},
+        dict(assess_comp, reference_id="wrong_ref"),
+        dict(assess_comp, owner_commit="0" * 40),
+        dict(assess_comp, design_gate_sha256="0" * 64),
+        dict(assess_comp, handoff_sha256="0" * 64),
+        dict(assess_comp, verdict_py_sha256="0" * 64),
+        dict(assess_comp, candidate_id="wrong_cand"),
+        dict(assess_comp, parameter_set_sha256="0" * 64),
+        dict(assess_comp, scope_verified=False),
+        dict(assess_comp, status="EXCLUDED"),
+    ]
+    for bad_assess in bad_assessments:
+        bad_corr = {
+            **compat_corridor_tpl,
+            "checks": [{**compat_corridor_tpl["checks"][0], "axiverse_assessment": bad_assess}],
+        }
+        with pytest.raises(ValueError):
+            clf.evaluate_axiverse_eschema_corridor(cand_comp, bad_corr, strict_decimal=True)
+    # Also stale candidate['parameter_set_sha256'] must reject even when assessment matches pinned ref
+    cand_stale = dict(cand_comp, parameter_set_sha256="f" * 64)
+    with pytest.raises(ValueError, match="is not bound"):
+        clf.evaluate_axiverse_eschema_corridor(cand_stale, compat_corridor_tpl, strict_decimal=True)
+
+    # D3-25 on in_scope mixed N/A: claiming compatible rejects; bound unresolved/OPEN passes
+    mixed_params = {
+        "axiverse_scope_verified": True,
+        "axiverse_subcorridors": {"bhsr": bhsr_sub, "qcd_cooling": na_row, "ula_structure": ula_sub},
+    }
+    cand_mixed_comp, assess_mixed_comp = _make_bound_eschema_candidate_and_assessment(mixed_params, "SURVIVES_DAY0")
+    with pytest.raises(ValueError, match="does not follow"):
+        clf.evaluate_axiverse_eschema_corridor(
+            cand_mixed_comp,
+            {
+                "applicability": "in_scope",
+                "status": "compatible",
+                "source_ids": ["ref1"],
+                "checks": [{"purpose": "current_exclusion", "status": "compatible", "axiverse_assessment": assess_mixed_comp}],
+            },
+            strict_decimal=True,
+        )
+    cand_mixed_ok, assess_mixed_ok = _make_bound_eschema_candidate_and_assessment(mixed_params, "OPEN")
+    in_mixed_ok = clf.evaluate_axiverse_eschema_corridor(
+        cand_mixed_ok,
+        {
+            "applicability": "in_scope",
+            "status": "unresolved",
+            "source_ids": ["ref1"],
+            "checks": [{"purpose": "current_exclusion", "status": "unresolved", "axiverse_assessment": assess_mixed_ok}],
+        },
+        strict_decimal=True,
+    )
+    assert in_mixed_ok["status"] == "UNRESOLVED" and in_mixed_ok["e_schema_status"] == "unresolved"
+    assert in_mixed_ok["d3_25_na_downgraded"] is True and in_mixed_ok["assessment_bound"] is True

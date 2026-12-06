@@ -30,6 +30,7 @@ from decimal import (
     localcontext,
 )
 from fractions import Fraction
+import hashlib
 import json
 import math
 from typing import Any, Mapping
@@ -430,6 +431,36 @@ EMATRIX_AXIVERSE_SUBCORRIDOR_KEYS: frozenset[str] = frozenset(
 )
 
 AXIVERSE_SLOT_POLICY_AMD10: str = "E_SCHEMA_D3_25_ALL_THREE_APPLICABLE_SURVIVE"
+
+ESCHEMA_PARAMETER_DIGEST_ALGORITHM: str = "exact_decimal_tagged_json_v1"
+
+ESCHEMA_AXIVERSE_OWNER_REFERENCE: dict[str, str] = {
+    "reference_id": "e_axiverse_fa_7887dd4",
+    "owner_commit": "7887dd4",
+    "design_gate_sha256": "b01857af259bd12ed67b08492c5b3ba8b603afdcd0c855a3af1cff7559709268",
+    "handoff_sha256": "f3be9bd859d784f557876a0b5fa814845603b04fede93d9dd328bf0b8015feb5",
+    "verdict_py_sha256": "ffd5783cc0cdd5a2ea4d44e7257ac67fced3383b3589a4beaf49e52cde3aafc2",
+}
+
+ESCHEMA_AXIVERSE_STATUS_MAP: dict[str, str] = {
+    "EXCLUDED": "incompatible",
+    "SURVIVES_DAY0": "compatible",
+    "OPEN": "unresolved",
+    "FLAGGED_FOR_FOLLOWUP": "unresolved",
+    "NOT_APPLICABLE": "not_applicable",
+}
+
+ESCHEMA_AXIVERSE_NUMERIC_INTERVAL_FIELDS: frozenset[str] = frozenset(
+    {
+        "m_a_eV",
+        "f_pert_GeV",
+        "tau_a",
+        "instanton_prefactor_GeV",
+        "f_a_GeV",
+        "local_dm_fraction",
+        "omega_a_h2",
+    }
+)
 
 
 def _reject_json_constant(token: str) -> Any:
@@ -2104,11 +2135,28 @@ def evaluate_axiverse_7887dd4_bundle(
     }
     reduced = reduce_axiverse_sub_verdicts_d3_25(sub_verdicts)
 
+    explicit_all_three_applicable = (
+        isinstance(candidate.get("bhsr"), Mapping)
+        and candidate["bhsr"].get("applicable") is True
+        and isinstance(candidate.get("qcd_axion"), Mapping)
+        and candidate["qcd_axion"].get("applicable") is True
+        and isinstance(candidate.get("ula"), Mapping)
+        and candidate["ula"].get("applicable") is True
+    )
+    slot_status = reduced["status"]
+    e_schema_status = reduced["e_schema_status"]
+    missing_explicit_applicable_downgraded = False
+    if slot_status == "COMPATIBLE" and not explicit_all_three_applicable:
+        slot_status = "UNRESOLVED"
+        e_schema_status = "unresolved"
+        missing_explicit_applicable_downgraded = True
+
     return {
-        "status": reduced["status"],
+        "status": slot_status,
         "raw_7887dd4_overall_status": reduced["raw_7887dd4_overall_status"],
-        "e_schema_status": reduced["e_schema_status"],
+        "e_schema_status": e_schema_status,
         "d3_25_na_downgraded": reduced["d3_25_na_downgraded"],
+        "missing_explicit_applicable_downgraded": missing_explicit_applicable_downgraded,
         "slot_policy": reduced["slot_policy"],
         "q4_d3_25_adopted": True,
         "sub_verdicts": sub_verdicts,
@@ -2119,10 +2167,51 @@ def evaluate_axiverse_7887dd4_bundle(
     }
 
 
+def _canonical_eschema_parameter_value(value: Any) -> Any:
+    """Encode JSON parameters with exact decimal numbers and type tags matching E-Schema 4986069a."""
+    if value is None:
+        return ["null"]
+    if isinstance(value, bool):
+        return ["boolean", value]
+    if isinstance(value, str):
+        return ["string", value]
+    if isinstance(value, (int, float, Decimal)):
+        number = value if isinstance(value, Decimal) else Decimal(str(value))
+        if not number.is_finite():
+            raise ValueError("parameter digest cannot contain non-finite numbers")
+        sign, digits, exponent = number.as_tuple()
+        digits_list = list(digits)
+        if not any(digits_list):
+            return ["number", 0, "0", 0]
+        while digits_list[-1] == 0:
+            digits_list.pop()
+            exponent += 1
+        return ["number", sign, "".join(str(digit) for digit in digits_list), exponent]
+    if isinstance(value, list):
+        return ["array", [_canonical_eschema_parameter_value(item) for item in value]]
+    if isinstance(value, Mapping) and all(isinstance(key, str) for key in value):
+        return [
+            "object",
+            [[key, _canonical_eschema_parameter_value(value[key])] for key in sorted(value)],
+        ]
+    raise ValueError(f"unsupported value in candidate parameters: {type(value).__name__}")
+
+
+def compute_eschema_parameter_digest(parameters: Mapping[str, Any]) -> str:
+    """Compute SHA-256 of versioned tagged JSON candidate parameters matching E-Schema 4986069a."""
+    if not isinstance(parameters, Mapping):
+        raise TypeError("candidate parameters must be Mapping")
+    canonical = [ESCHEMA_PARAMETER_DIGEST_ALGORITHM, _canonical_eschema_parameter_value(parameters)]
+    payload = json.dumps(canonical, ensure_ascii=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
 def _normalize_strict_axiverse_subcorridor(
     sub_id: str,
     raw_sub: Any,
     axiverse_scope_verified: bool,
+    *,
+    namespace: str = "e_matrix",
 ) -> dict[str, Any]:
     """Validate and normalize one subcorridor dict under AMD-10 Tier 1 and Tier 2 rules."""
     if not isinstance(raw_sub, Mapping):
@@ -2142,13 +2231,27 @@ def _normalize_strict_axiverse_subcorridor(
         reason = raw_sub.get("scope_reason")
         if not isinstance(reason, str) or not reason.strip():
             raise ValueError(f"{sub_id}: non-applicable subcorridor requires non-blank scope_reason")
-        if "status" in raw_sub and raw_sub["status"] != "NOT_APPLICABLE":
+        if raw_sub.get("status") != "NOT_APPLICABLE":
             raise ValueError(
-                f"{sub_id}: non-applicable subcorridor status must be 'NOT_APPLICABLE', got {raw_sub['status']!r}"
+                f"{sub_id}: non-applicable subcorridor requires status='NOT_APPLICABLE', got {raw_sub.get('status')!r}"
             )
         return {"applicable": False}
 
     translated = dict(raw_sub)
+    if namespace == "e_schema":
+        for field in ESCHEMA_AXIVERSE_NUMERIC_INTERVAL_FIELDS:
+            if field in translated and isinstance(translated[field], Mapping):
+                iv_map = translated[field]
+                if (
+                    set(iv_map.keys()) != {"lower", "upper"}
+                    or iv_map["lower"] is None
+                    or iv_map["upper"] is None
+                ):
+                    raise ValueError(
+                        f"{sub_id}.{field}: E-Schema interval dict must have non-null 'lower' and 'upper' keys"
+                    )
+                translated[field] = [iv_map["lower"], iv_map["upper"]]
+
     if "scope_verified" in raw_sub:
         local_sv = raw_sub["scope_verified"]
         if type(local_sv) is not bool:
@@ -2171,16 +2274,17 @@ def _normalize_strict_axiverse_subcorridor(
             raise ValueError(f"qcd_axion.qcd_model_class must be exact 'KSVZ' or 'DFSZ', got {mc!r}")
         translated["model_class"] = mc
 
-        if mc == "KSVZ":
-            if "admx_dfsz_applicable" in translated:
-                admx_val = translated["admx_dfsz_applicable"]
-                if type(admx_val) is not bool:
-                    raise TypeError("KSVZ qcd_axion.admx_dfsz_applicable must be strict bool when present")
-                if admx_val is True:
-                    raise ValueError("KSVZ qcd_axion forbids admx_dfsz_applicable=True")
-        else:
-            # Tier 2: explicit bool(raw is True) closes classifier L1818's default-True gap on DFSZ.
-            translated["admx_dfsz_applicable"] = translated.get("admx_dfsz_applicable") is True
+        if "admx_dfsz_applicable" in translated:
+            admx_val = translated["admx_dfsz_applicable"]
+            if type(admx_val) is not bool:
+                raise TypeError(
+                    f"{mc} qcd_axion.admx_dfsz_applicable must be strict bool when present, got {type(admx_val).__name__}"
+                )
+            if mc == "KSVZ" and admx_val is True:
+                raise ValueError("KSVZ qcd_axion forbids admx_dfsz_applicable=True")
+        elif mc == "DFSZ":
+            # Omitted admx_dfsz_applicable on DFSZ defaults strictly to False (fail-closed OPEN).
+            translated["admx_dfsz_applicable"] = False
 
     return translated
 
@@ -2231,9 +2335,9 @@ def evaluate_axiverse_strict_bundle(
     raw_ula = subcorridors["ula"] if namespace == "e_matrix" else subcorridors["ula_structure"]
 
     translated = {
-        "bhsr": _normalize_strict_axiverse_subcorridor("bhsr", raw_bhsr, scope_verified),
-        "qcd_axion": _normalize_strict_axiverse_subcorridor("qcd_axion", raw_qcd, scope_verified),
-        "ula": _normalize_strict_axiverse_subcorridor("ula", raw_ula, scope_verified),
+        "bhsr": _normalize_strict_axiverse_subcorridor("bhsr", raw_bhsr, scope_verified, namespace=namespace),
+        "qcd_axion": _normalize_strict_axiverse_subcorridor("qcd_axion", raw_qcd, scope_verified, namespace=namespace),
+        "ula": _normalize_strict_axiverse_subcorridor("ula", raw_ula, scope_verified, namespace=namespace),
     }
     res = evaluate_axiverse_7887dd4_bundle(translated, strict_decimal=strict_decimal)
     res["intake_policy"] = "AMD-10_STRICT_WRAPPER_V1"
@@ -2241,6 +2345,69 @@ def evaluate_axiverse_strict_bundle(
     res["axiverse_scope_verified"] = scope_verified
     res["bundle_dispatched"] = True
     return res
+
+
+def _validate_eschema_axiverse_assessment(
+    candidate: Mapping[str, Any],
+    check: Mapping[str, Any],
+    bundle_e_schema_status: str,
+    *,
+    reject_decisive_on_unknown: bool = False,
+) -> None:
+    """Validate pinned E-Schema owner assessment binding, digest, scope, and status parity."""
+    check_assessment = check.get("axiverse_assessment")
+    if not isinstance(check_assessment, Mapping):
+        raise ValueError(
+            "axiverse_fa_and_superradiance: triggered current_exclusion check requires the pinned owner assessment record"
+        )
+    params = candidate.get("parameters", {})
+    if not isinstance(params, Mapping):
+        raise TypeError("candidate.parameters must be Mapping")
+
+    try:
+        digest = compute_eschema_parameter_digest(params)
+    except (ValueError, TypeError) as exc:
+        raise ValueError("axiverse_fa_and_superradiance: candidate parameters cannot be canonically hashed") from exc
+
+    for key, expected_val in ESCHEMA_AXIVERSE_OWNER_REFERENCE.items():
+        actual_val = check_assessment.get(key)
+        if type(actual_val) is not str or actual_val != expected_val:
+            raise ValueError(f"axiverse_fa_and_superradiance: owner assessment {key} does not match pinned reference")
+
+    candidate_id = candidate.get("candidate_id")
+    cand_digest = candidate.get("parameter_set_sha256")
+    if (
+        not isinstance(candidate_id, str)
+        or not candidate_id.strip()
+        or check_assessment.get("candidate_id") != candidate_id
+        or not isinstance(cand_digest, str)
+        or cand_digest != digest
+        or check_assessment.get("parameter_set_sha256") != digest
+        or check_assessment.get("scope_verified") is not params.get("axiverse_scope_verified")
+    ):
+        raise ValueError(
+            "axiverse_fa_and_superradiance: owner assessment is not bound to the verified candidate parameter set"
+        )
+
+    if reject_decisive_on_unknown and bundle_e_schema_status != "unresolved":
+        raise ValueError(
+            "axiverse_fa_and_superradiance: unknown applicability with triggered current_exclusion check "
+            f"cannot mask decisive bundle verdict {bundle_e_schema_status!r}"
+        )
+
+    owner_status = check_assessment.get("status")
+    if (
+        type(owner_status) is not str
+        or owner_status not in ESCHEMA_AXIVERSE_STATUS_MAP
+        or ESCHEMA_AXIVERSE_STATUS_MAP[owner_status] != bundle_e_schema_status
+    ):
+        raise ValueError("axiverse_fa_and_superradiance: owner assessment status does not follow the subcorridor results")
+
+    if check.get("status") != bundle_e_schema_status:
+        raise ValueError(
+            f"axiverse_fa_and_superradiance: check status {check.get('status')!r} does not match "
+            f"D3-25 strict bundle reduction {bundle_e_schema_status!r}"
+        )
 
 
 def evaluate_axiverse_eschema_corridor(
@@ -2277,9 +2444,45 @@ def evaluate_axiverse_eschema_corridor(
     if any(st not in valid_eschema_statuses for st in check_statuses):
         raise ValueError(f"Unsupported check status in corridor.checks: {check_statuses!r}")
 
-    source_ids = corridor.get("source_ids", [])
-    if not isinstance(source_ids, list):
-        raise TypeError("corridor.source_ids must be a list")
+    source_by_id: dict[str, Mapping[str, Any]] = {}
+    evidence_ids_list: list[str] = []
+    has_evidence = "evidence" in corridor
+    if has_evidence:
+        evidence = corridor["evidence"]
+        if not isinstance(evidence, list) or any(not isinstance(rec, Mapping) for rec in evidence):
+            raise TypeError("corridor.evidence must be a list of Mapping entries")
+        seen_ids: set[str] = set()
+        for rec in evidence:
+            rec_id = rec.get("identifier")
+            if not isinstance(rec_id, str) or not rec_id.strip():
+                raise ValueError("axiverse_fa_and_superradiance: corridor evidence entry requires non-blank identifier")
+            if rec_id in seen_ids:
+                raise ValueError("axiverse_fa_and_superradiance: evidence identifiers must be unique within a corridor")
+            seen_ids.add(rec_id)
+            evidence_ids_list.append(rec_id)
+            source_by_id[rec_id] = rec
+
+    has_source_ids = "source_ids" in corridor
+    if has_source_ids:
+        raw_source_ids = corridor["source_ids"]
+        if not isinstance(raw_source_ids, list) or any(not isinstance(sid, str) or not sid.strip() for sid in raw_source_ids):
+            raise TypeError("corridor.source_ids must be a list of non-blank strings")
+        if has_evidence and set(raw_source_ids) != set(evidence_ids_list):
+            raise ValueError("axiverse_fa_and_superradiance: corridor source_ids and evidence identifiers disagree")
+        source_ids = list(raw_source_ids)
+    elif has_evidence:
+        source_ids = list(evidence_ids_list)
+    else:
+        source_ids = []
+
+    known_source_ids = set(source_ids)
+    for c in checks:
+        if "evidence_ids" in c:
+            c_eids = c["evidence_ids"]
+            if not isinstance(c_eids, list) or any(not isinstance(eid, str) for eid in c_eids):
+                raise TypeError("check.evidence_ids must be a list of strings")
+            if (has_evidence or has_source_ids) and any(eid not in known_source_ids for eid in c_eids):
+                raise ValueError("axiverse_fa_and_superradiance: check evidence_ids must resolve to corridor evidence")
 
     if applicability == "out_of_scope":
         forbidden_present = sorted(k for k in ESCHEMA_AXIVERSE_FORBIDDEN_OUT_OF_SCOPE_KEYS if k in params)
@@ -2313,6 +2516,18 @@ def evaluate_axiverse_eschema_corridor(
                 f"axiverse_fa_and_superradiance: axiverse_scope_verified must be a strict boolean, got {type(sv_val).__name__}"
             )
 
+    def _check_links_candidate_screen(c: Mapping[str, Any]) -> bool:
+        if c.get("linked_candidate_screen"):
+            return True
+        for eid in c.get("evidence_ids", []):
+            rec = source_by_id.get(eid)
+            if isinstance(rec, Mapping) and (
+                rec.get("kind") == "candidate_axiverse_screen"
+                or isinstance(rec.get("candidate_axiverse_screen"), Mapping)
+            ):
+                return True
+        return False
+
     def _is_triggered_current_exclusion(c: Mapping[str, Any]) -> bool:
         if c.get("purpose") != "current_exclusion":
             return False
@@ -2320,7 +2535,7 @@ def evaluate_axiverse_eschema_corridor(
             c.get("status") in {"compatible", "incompatible"}
             or "axiverse_assessment" in c
             or "axiverse_subcorridors" in params
-            or bool(c.get("linked_candidate_screen"))
+            or _check_links_candidate_screen(c)
         )
 
     triggered_checks = [c for c in checks if _is_triggered_current_exclusion(c)]
@@ -2328,12 +2543,38 @@ def evaluate_axiverse_eschema_corridor(
     if applicability == "unknown":
         if corridor_status != "unresolved" or any(st != "unresolved" for st in check_statuses):
             raise ValueError("axiverse_fa_and_superradiance: unknown applicability corridor and checks must be 'unresolved'")
-        for c in triggered_checks:
-            if not isinstance(c.get("axiverse_assessment"), Mapping):
-                raise ValueError(
-                    "axiverse_fa_and_superradiance: triggered current_exclusion check requires the pinned owner assessment record"
+        if triggered_checks:
+            for c in triggered_checks:
+                if not isinstance(c.get("axiverse_assessment"), Mapping):
+                    raise ValueError(
+                        "axiverse_fa_and_superradiance: triggered current_exclusion check requires the pinned owner assessment record"
+                    )
+            payload = {
+                k: params[k]
+                for k in ("axiverse_scope_verified", "axiverse_subcorridors")
+                if k in params
+            }
+            bundle_res = evaluate_axiverse_strict_bundle(
+                payload, namespace="e_schema", strict_decimal=strict_decimal
+            )
+            for c in triggered_checks:
+                _validate_eschema_axiverse_assessment(
+                    candidate,
+                    c,
+                    bundle_res["e_schema_status"],
+                    reject_decisive_on_unknown=True,
                 )
-        if "axiverse_subcorridors" in params or triggered_checks:
+            return {
+                "status": "UNRESOLVED",
+                "e_schema_status": "unresolved",
+                "applicability": "unknown",
+                "assessment_bound": True,
+                "bundle_dispatched": True,
+                "bundle_result": bundle_res,
+                "slot_policy": AXIVERSE_SLOT_POLICY_AMD10,
+                "intake_policy": "AMD-10_TIER0_UNKNOWN_TRIGGERED_UNRESOLVED_V1",
+            }
+        if "axiverse_subcorridors" in params:
             payload = {
                 k: params[k]
                 for k in ("axiverse_scope_verified", "axiverse_subcorridors")
@@ -2413,12 +2654,15 @@ def evaluate_axiverse_eschema_corridor(
         if k in params
     }
     res = evaluate_axiverse_strict_bundle(payload, namespace="e_schema", strict_decimal=strict_decimal)
+    for c in triggered_checks:
+        _validate_eschema_axiverse_assessment(candidate, c, res["e_schema_status"])
     if res["e_schema_status"] != corridor_status:
         raise ValueError(
             f"axiverse_fa_and_superradiance: claimed E-Schema status {corridor_status!r} does not match "
             f"D3-25 strict bundle reduction {res['e_schema_status']!r}"
         )
     res["applicability"] = "in_scope"
+    res["assessment_bound"] = bool(triggered_checks)
     res["intake_policy"] = "AMD-10_ESCHEMA_STRICT_DISPATCH_V1"
     return res
 

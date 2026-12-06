@@ -1,0 +1,547 @@
+{
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "classification_rules": {
+    "aggregate_day0_verdict": {
+      "EXCLUDED": "At least one applicable sub-corridor emits EXCLUDED_95.",
+      "FLAGGED_FOR_FOLLOWUP": "Zero sub-corridors emit EXCLUDED_95 and zero emit OPEN, and at least one applicable sub-corridor emits FLAGGED_SENSITIVITY.",
+      "OPEN": "Zero sub-corridors emit EXCLUDED_95, and either at least one applicable sub-corridor emits OPEN or every sub-corridor is NOT_APPLICABLE.",
+      "SURVIVES_DAY0": "At least one applicable sub-corridor emits WITHIN_SCREEN, zero sub-corridors emit EXCLUDED_95 or OPEN or FLAGGED_SENSITIVITY."
+    },
+    "sub_corridor_labels": [
+      "EXCLUDED_95",
+      "FLAGGED_SENSITIVITY",
+      "WITHIN_SCREEN",
+      "OPEN",
+      "NOT_APPLICABLE"
+    ]
+  },
+  "core_link_alignment": {
+    "core_link": "Core Link 4 (Active Inverse Filter) feeding backward into Core Link 3 (Lanes B and C)",
+    "gate_5_credit": "OPEN -- class-level Day-0 screen only; 0 prospective conditional tests; 0 vacuum-level Gate 5 credit until an audited stabilized Link 3 vacuum supplies verified inputs.",
+    "mechanism": "Supplies the cosmology-independent black-hole superradiance (m_a, f_pert) and string instanton-action (S_a = 2*pi*tau_a) falsification corridor alongside scoped QCD-axion cooling/haloscope and ULA structure corridors.",
+    "targets": [
+      "Link 3 Lane B (KS Route b)",
+      "Link 3 Lane C (C1/C2/C3)",
+      "Link 4 E-Schema slot axiverse_fa_and_superradiance"
+    ]
+  },
+  "frozen_at_utc": "2026-12-04",
+  "lane": "E-Axiverse-fa",
+  "physical_constants": {
+    "G_M_sun_over_c2_m": 1476.625038050125,
+    "G_M_sun_over_c2_source": "IAU 2015 Resolution B3 nominal solar mass parameter (GM)_sun / c^2",
+    "hbar_c_eV_m": 1.973269804e-07,
+    "hbar_eV_s": 6.582119569e-16,
+    "reduced_planck_mass_GeV": 2.4353637e+18,
+    "salpeter_timescale_yr": 45000000.0,
+    "sec_per_julian_year": 31557600.0,
+    "solar_gravitational_energy_eV": 1.336337765423e-10
+  },
+  "planned_lean_theorems": [
+    "Kerr horizon omega_H positivity and superradiance bound monotonicity",
+    "Self-interaction spindown timescale tau_sd ~ f^-2 monotonicity and unquenchedness interval soundness",
+    "Instanton mass scale m_a(tau_a, Lambda_UV) monotonic interval enclosure soundness",
+    "QCD axion 16 meV inverse-f_a bound and conservative Day-0 verdict lattice soundness"
+  ],
+  "primary_sources": {
+    "bhsr_physics_rules": {
+      "a_max_physical_cap": 0.998,
+      "binary_disruption_prefactor": 0.013,
+      "efold_requirement": 180.0,
+      "extended_alpha_max": 0.66,
+      "f_CD_a_ref": 0.9,
+      "f_CD_alpha_ref": 0.01,
+      "f_CD_mu_ref_eV": 1e-13,
+      "f_CD_reference_GeV": 300000000000000.0,
+      "f_CD_safety_margin_factor": 2.0,
+      "f_CD_t_ref_yr": 10000000000.0,
+      "m1_perturbative_alpha_max": 0.15,
+      "quenched_safety_factor_below_f_CD": 0.05,
+      "smbh_f_pert_sensitivity_floor_GeV": 1000000000000000.0,
+      "smbh_reference_band_eV": [
+        2.6e-21,
+        9.6e-17
+      ],
+      "source_papers": [
+        "arXiv:2011.11646v2 (Baryakhtar, Galanis, Lasenby, Simon; Eqs. (3), (38), (55a), (60), (62), Tables II-III)",
+        "arXiv:2412.03655v3 (Witte, Mummery; Sec. II.D.3, III, V, VI, Eq. (79))",
+        "arXiv:2103.06812v2 (Mehta, Demirtas, Long, Marsh, McAllister, Stott; Sec. 3.3, Table 1)"
+      ],
+      "stellar_extended_f_pert_sensitivity_floor_GeV": 100000000000000.0,
+      "stellar_full_sensitivity_band_eV": [
+        1e-14,
+        1e-10
+      ]
+    },
+    "bhsr_stellar_catalog": {
+      "Cyg_X1_Cnsrv": {
+        "M_comp_Msun": 40.0,
+        "M_comp_err_plus": 0.0,
+        "P_orb_days": 5.599829,
+        "age_high_yr": 7600000.0,
+        "age_low_yr": 4800000.0,
+        "mass_Msun": 21.2,
+        "mass_err_minus": 2.2,
+        "mass_err_plus": 2.2,
+        "role": "conservative_day0_screen",
+        "source": "arXiv:2412.03655v3 Table III p. 26",
+        "spin_central": 0.92,
+        "spin_err_minus": 0.07,
+        "spin_err_plus": 0.05,
+        "spin_lower_2sigma": 0.85
+      },
+      "Cyg_X1_Fid": {
+        "M_comp_Msun": 40.0,
+        "M_comp_err_plus": 0.0,
+        "P_orb_days": 5.599829,
+        "age_high_yr": 7600000.0,
+        "age_low_yr": 4800000.0,
+        "mass_Msun": 21.2,
+        "mass_err_minus": 2.2,
+        "mass_err_plus": 2.2,
+        "role": "sensitivity_only_not_day0_exclusion",
+        "source": "arXiv:2412.03655v3 Table III p. 26",
+        "spin_lower_3sigma": 0.9985
+      },
+      "GRO_J1655_40": {
+        "M_comp_Msun": 4.0,
+        "M_comp_err_plus": 0.0,
+        "P_orb_days": 2.622,
+        "age_high_yr": 1000000000.0,
+        "age_low_yr": 340000000.0,
+        "mass_Msun": 6.3,
+        "mass_err_minus": 0.5,
+        "mass_err_plus": 0.5,
+        "role": "conservative_day0_screen",
+        "source": "arXiv:2412.03655v3 Table III p. 26",
+        "spin_central": 0.72,
+        "spin_err_minus": 0.24,
+        "spin_err_plus": 0.16,
+        "spin_lower_2sigma": 0.48
+      },
+      "GRS_1915_105": {
+        "M_comp_Msun": 0.47,
+        "M_comp_err_plus": 0.27,
+        "P_orb_days": 33.85,
+        "age_high_yr": 5000000000.0,
+        "age_low_yr": 3000000000.0,
+        "mass_Msun": 12.4,
+        "mass_err_minus": 1.0,
+        "mass_err_plus": 2.0,
+        "role": "conservative_day0_screen",
+        "source": "arXiv:2412.03655v3 Table III p. 26",
+        "spin_lower_3sigma": 0.95
+      },
+      "LMC_X1": {
+        "M_comp_Msun": 31.79,
+        "M_comp_err_plus": 3.48,
+        "P_orb_days": 3.9093,
+        "age_high_yr": 6000000.0,
+        "age_low_yr": 5000000.0,
+        "mass_Msun": 10.91,
+        "mass_err_minus": 1.4,
+        "mass_err_plus": 1.4,
+        "role": "conservative_day0_screen",
+        "source": "arXiv:2412.03655v3 Table III p. 26",
+        "spin_central": 0.92,
+        "spin_err_minus": 0.18,
+        "spin_err_plus": 0.06,
+        "spin_lower_2sigma": 0.74
+      },
+      "M33_X7": {
+        "M_comp_Msun": 20.0,
+        "M_comp_err_plus": 0.0,
+        "P_orb_days": 3.453,
+        "age_high_yr": 3000000.0,
+        "age_low_yr": 2000000.0,
+        "mass_Msun": 15.65,
+        "mass_err_minus": 1.45,
+        "mass_err_plus": 1.45,
+        "role": "conservative_day0_screen",
+        "source": "arXiv:2412.03655v3 Table III p. 26",
+        "spin_central": 0.84,
+        "spin_err_minus": 0.1,
+        "spin_err_plus": 0.1,
+        "spin_lower_2sigma": 0.74
+      }
+    },
+    "qcd_axion_corridor": {
+      "C_agamma_err": 0.04,
+      "C_agamma_model_indep": -1.92,
+      "admx_dfsz_current_band_uEV": [
+        2.66,
+        3.31
+      ],
+      "admx_scope": "DFSZ_100pct_local_DM_only; cited in arXiv:2111.09892v1 p. 1",
+      "c_n_KSVZ": -0.02,
+      "c_p_KSVZ": -0.47,
+      "chi_top_quarter_MeV": 75.5,
+      "chi_top_quarter_err_MeV": 0.5,
+      "dmradio_gut_forecast_band_neV": [
+        0.4,
+        120.0
+      ],
+      "dmradio_gut_use": "forecast_reach_only_never_current_exclusion; arXiv:2203.11246v1 Abstract",
+      "ksvz_m_a_upper_95_meV": 16.0,
+      "ksvz_ns_cooling_confidence": 0.95,
+      "ksvz_ns_cooling_scope": "KSVZ_nucleon_coupling_only; arXiv:2111.09892v1 Abstract",
+      "lambda_quartic_coeff": -0.346,
+      "lambda_quartic_err": 0.022,
+      "m_a_at_1e12_GeV_uEV": 5.7,
+      "m_a_sigma_ho_uEV": 0.04,
+      "m_a_sigma_quark_uEV": 0.06,
+      "m_a_sigma_total_uEV": 0.07211102550927978,
+      "source_papers": [
+        "arXiv:1511.02867v2 (Grilli di Cortona, Hardy, Pardo Vega, Villadoro; p. 4)",
+        "arXiv:2111.09892v1 (Buschmann, Dessert, Foster, Long, Safdi; Abstract & p. 1)",
+        "arXiv:2203.11246v1 (DMRadio Collaboration; Abstract)"
+      ]
+    },
+    "string_axiverse_mapping": {
+      "instanton_action": "S_a = 2 * pi * tau_a",
+      "mass_prefactor_requirement": "Mapping a geometric cycle volume tau_a to (m_a, f_a) requires explicit candidate-supplied [Lambda_UV_min, Lambda_UV_max] bounds and verified instanton wrapping; geometry-only tau_a without prefactor bounds returns OPEN.",
+      "mass_scale_formula": "m_a = (Lambda_UV^2 / f_a) * exp(-pi * tau_a)",
+      "periodicity_reconciliation": "Mehta et al. (arXiv:2103.06812v2 Eq. (2.4)) uses 2*pi-periodic theta_i with L = -(M_Pl^2/(8*pi^2)) K_ij d theta_i d theta_j; Type IIB unit-periodic c_i = theta_i/(2*pi) with K_{i i-bar} = 1/(4*tau_i^2) (arXiv:2203.03362 Eqs. (5.5)-(5.8)) gives f_i = M_Pl / (2*pi*sqrt(2)*tau_i).",
+      "source_papers": [
+        "arXiv:2103.06812v2 (Mehta et al.; Eqs. (1.1), (2.4)-(2.8))",
+        "arXiv:2203.03362 (Cicoli et al.; Eqs. (5.5)-(5.8))"
+      ]
+    },
+    "ula_structure_corridor": {
+      "confidence_level": 0.95,
+      "masses_eV": [
+        1e-32,
+        1e-31,
+        1e-30,
+        1e-29,
+        1e-28,
+        1e-27,
+        1e-26,
+        1e-25,
+        1e-24
+      ],
+      "note_1e26_eV": "At m_a = 1e-26 eV, BOSS alone shows a 2.7 sigma preference (Delta chi^2 = -7.7) disfavored by Planck and subject to look-elsewhere caveat (arXiv:2301.08361v2 Sec. 4.2 p. 37).",
+      "planck_only_omega_a_h2_upper_95": [
+        0.00833,
+        0.00247,
+        0.00145,
+        0.00136,
+        0.00163,
+        0.00344,
+        0.00615,
+        0.09667,
+        0.11399
+      ],
+      "planck_plus_boss_omega_a_h2_upper_95": [
+        0.00321,
+        0.0014,
+        0.00099,
+        0.00097,
+        0.00095,
+        0.00181,
+        0.00689,
+        0.03306,
+        0.10858
+      ],
+      "source": "arXiv:2301.08361v2 (Rogers, Hlozek, Lague, Ivanov, Philcox, Cabass, Akitsu, Marsh; Table 2 p. 17)"
+    }
+  },
+  "quarantine_check": {
+    "commit": "c3c4dca",
+    "expected_is_ancestor_exit_code": 1
+  },
+  "schema": "wave25-e-axiverse-fa-superradiance/v1",
+  "scope": {
+    "in_scope": [
+      "Cosmology-independent black-hole superradiance bounds on (m_a, f_pert) in the m=1 perturbative regime (alpha <= 0.15) with conservative spin/mass/age error boxes and 2x f_CD analytic buffer",
+      "Sensitivity flagging for SMBH superradiance, higher-m stellar regime (0.15 < alpha <= 0.66), and Cyg X-1 fiducial spin (never hard exclusions)",
+      "String axiverse instanton mapping tau_a -> (m_a, f_a) when candidate supplies explicit [Lambda_UV_min, Lambda_UV_max] and instanton support",
+      "QCD axion isolated neutron star cooling limit (m_a <= 16 meV at 95% CL, strictly KSVZ-scoped), ADMX DFSZ local-DM narrow band, and DMRadio-GUT forecast tagging",
+      "Ultra-light axion (1e-32 to 1e-24 eV) CMB+LSS relic-density upper bounds (Planck+BOSS 95% CL)"
+    ],
+    "out_of_scope": [
+      "Thermal or non-thermal axion dark radiation Delta N_eff (owned by Lane E thermal/nonthermal axiverse)",
+      "Primordial tensor-to-scalar ratio r and pre-inflationary axion CDM isocurvature (owned by Lane E primordial-r)",
+      "Short-range Yukawa/KK gravity exclusions (owned by Lane E short-range gravity)",
+      "Proton decay and DESI/Euclid BAO/neutrino mass corridors",
+      "Geometry-only Link 3 exclusions without verified instanton prefactors or couplings",
+      "Any vacuum-level Gate 5 falsifier credit prior to an audited stabilized Link 3 vacuum"
+    ]
+  },
+  "slot_name": "axiverse_fa_and_superradiance",
+  "status": "FROZEN",
+  "synthetic_reachability_fixtures": [
+    {
+      "candidate": {
+        "bhsr": {
+          "f_pert_GeV": [
+            5e+16,
+            1e+17
+          ],
+          "m_a_eV": [
+            5e-13,
+            8e-13
+          ],
+          "scope_verified": true
+        },
+        "qcd_axion": {
+          "applicable": false
+        },
+        "ula": {
+          "applicable": false
+        }
+      },
+      "expected": {
+        "bhsr": "EXCLUDED_95",
+        "overall_status": "EXCLUDED",
+        "qcd_cooling": "NOT_APPLICABLE",
+        "ula_structure": "NOT_APPLICABLE"
+      },
+      "id": "bhsr_unquenched_stellar_excluded",
+      "non_science": true,
+      "synthetic": true
+    },
+    {
+      "candidate": {
+        "bhsr": {
+          "f_pert_GeV": [
+            10000000000.0,
+            100000000000.0
+          ],
+          "m_a_eV": [
+            5e-13,
+            8e-13
+          ],
+          "scope_verified": true
+        },
+        "qcd_axion": {
+          "applicable": false
+        },
+        "ula": {
+          "applicable": false
+        }
+      },
+      "expected": {
+        "bhsr": "WITHIN_SCREEN",
+        "overall_status": "SURVIVES_DAY0",
+        "qcd_cooling": "NOT_APPLICABLE",
+        "ula_structure": "NOT_APPLICABLE"
+      },
+      "id": "bhsr_self_interaction_quenched_survives",
+      "non_science": true,
+      "synthetic": true
+    },
+    {
+      "candidate": {
+        "bhsr": {
+          "f_pert_GeV": [
+            10000000000000.0,
+            500000000000000.0
+          ],
+          "m_a_eV": [
+            5e-13,
+            8e-13
+          ],
+          "scope_verified": true
+        },
+        "qcd_axion": {
+          "applicable": false
+        },
+        "ula": {
+          "applicable": false
+        }
+      },
+      "expected": {
+        "bhsr": "OPEN",
+        "overall_status": "OPEN",
+        "qcd_cooling": "NOT_APPLICABLE",
+        "ula_structure": "NOT_APPLICABLE"
+      },
+      "id": "bhsr_boundary_straddle_open",
+      "non_science": true,
+      "synthetic": true
+    },
+    {
+      "candidate": {
+        "bhsr": {
+          "f_pert_GeV": [
+            5e+16,
+            1e+17
+          ],
+          "m_a_eV": [
+            1e-19,
+            5e-19
+          ],
+          "scope_verified": true
+        },
+        "qcd_axion": {
+          "applicable": false
+        },
+        "ula": {
+          "applicable": false
+        }
+      },
+      "expected": {
+        "bhsr": "FLAGGED_SENSITIVITY",
+        "overall_status": "FLAGGED_FOR_FOLLOWUP",
+        "qcd_cooling": "NOT_APPLICABLE",
+        "ula_structure": "NOT_APPLICABLE"
+      },
+      "id": "bhsr_smbh_sensitivity_flag",
+      "non_science": true,
+      "synthetic": true
+    },
+    {
+      "candidate": {
+        "bhsr": {
+          "instanton_prefactor_GeV": null,
+          "tau_a": [
+            30.0,
+            34.0
+          ]
+        },
+        "qcd_axion": {
+          "applicable": false
+        },
+        "ula": {
+          "applicable": false
+        }
+      },
+      "expected": {
+        "bhsr": "OPEN",
+        "overall_status": "OPEN",
+        "qcd_cooling": "NOT_APPLICABLE",
+        "ula_structure": "NOT_APPLICABLE"
+      },
+      "id": "geometry_only_missing_prefactor_open",
+      "non_science": true,
+      "synthetic": true
+    },
+    {
+      "candidate": {
+        "bhsr": {
+          "applicable": false
+        },
+        "qcd_axion": {
+          "applicable": true,
+          "f_a_GeV": [
+            100000000.0,
+            200000000.0
+          ],
+          "local_dm_fraction": [
+            0.0,
+            0.01
+          ],
+          "model_class": "KSVZ",
+          "scope_verified": true
+        },
+        "ula": {
+          "applicable": false
+        }
+      },
+      "expected": {
+        "bhsr": "NOT_APPLICABLE",
+        "overall_status": "EXCLUDED",
+        "qcd_cooling": "EXCLUDED_95",
+        "ula_structure": "NOT_APPLICABLE"
+      },
+      "id": "qcd_ksvz_cooling_excluded",
+      "non_science": true,
+      "synthetic": true
+    },
+    {
+      "candidate": {
+        "bhsr": {
+          "f_pert_GeV": [
+            8000000000000000.0,
+            1.2e+16
+          ],
+          "m_a_eV": [
+            4.69e-10,
+            7.22e-10
+          ],
+          "scope_verified": true
+        },
+        "qcd_axion": {
+          "applicable": true,
+          "f_a_GeV": [
+            8000000000000000.0,
+            1.2e+16
+          ],
+          "local_dm_fraction": [
+            1.0,
+            1.0
+          ],
+          "model_class": "KSVZ",
+          "scope_verified": true
+        },
+        "ula": {
+          "applicable": false
+        }
+      },
+      "expected": {
+        "bhsr": "WITHIN_SCREEN",
+        "dmradio_gut_target": true,
+        "overall_status": "SURVIVES_DAY0",
+        "qcd_cooling": "WITHIN_SCREEN",
+        "ula_structure": "NOT_APPLICABLE"
+      },
+      "id": "qcd_gut_scale_survives_dmradio_target",
+      "non_science": true,
+      "synthetic": true
+    },
+    {
+      "candidate": {
+        "bhsr": {
+          "applicable": false
+        },
+        "qcd_axion": {
+          "applicable": false
+        },
+        "ula": {
+          "applicable": true,
+          "m_a_eV": 1e-28,
+          "omega_a_h2": [
+            0.005,
+            0.01
+          ],
+          "scope_verified": true
+        }
+      },
+      "expected": {
+        "bhsr": "NOT_APPLICABLE",
+        "overall_status": "EXCLUDED",
+        "qcd_cooling": "NOT_APPLICABLE",
+        "ula_structure": "EXCLUDED_95"
+      },
+      "id": "ula_structure_excluded",
+      "non_science": true,
+      "synthetic": true
+    },
+    {
+      "candidate": {
+        "bhsr": {
+          "applicable": false
+        },
+        "qcd_axion": {
+          "applicable": false
+        },
+        "ula": {
+          "applicable": true,
+          "m_a_eV": 1e-28,
+          "omega_a_h2": null,
+          "scope_verified": false
+        }
+      },
+      "expected": {
+        "bhsr": "NOT_APPLICABLE",
+        "overall_status": "OPEN",
+        "qcd_cooling": "NOT_APPLICABLE",
+        "ula_structure": "OPEN"
+      },
+      "id": "ula_missing_abundance_open",
+      "non_science": true,
+      "synthetic": true
+    }
+  ]
+}
