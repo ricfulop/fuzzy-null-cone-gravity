@@ -42,7 +42,9 @@ def construct(analysis):
         grades=analysis["grades"], runs=grants,
         starts={name: {k: row.get(k) for k in (
             "n_post", "B", "K_blocks", "tau_max", "c5_cpu_per_sweep", "sample_phase",
-            "acceptance", "nominal", "doubled", "ward", "node_windings")}
+            "acceptance", "nominal", "doubled", "ward", "node_windings", "node_flag_rate",
+            "warmup_grade", "blocks_grade", "phase_grade", "ward_grade", "dynamics_grade",
+            "radial_cutoff_grade", "doubled_block")}
                 for name, row in analysis["starts"].items()},
         scaling=analysis["scaling"], radial_ward_scope=analysis["radial_ward_scope"],
         lean=dict(theorems=proof["theorems"], warnings=proof["warnings"],

@@ -291,6 +291,24 @@ def scaling(starts, cross):
                   empirical_crossover_N=None,
                   crossover_reason="No matched-precision IKKT phase-DOS CPU timing curve exists in the eligible evidence.")
     output["su5_descriptive"] = {name: row["sample_phase"] for name,row in starts.items() if row["n_post"]}
+    anchored_costs = {}
+    for start, row in starts.items():
+        if row["blocks_grade"] != "PASS":
+            continue
+        size = row["B"]
+        nominal, double = row["nominal"], row["doubled"]
+        for method, key in (("measured_block_se", "SNR_meas"), ("unit_modulus_proxy", "SNR_bound")):
+            qualified = [entry for entry in (nominal, double) if entry[key] and entry[key] > 0]
+            if len(qualified) != 2:
+                continue
+            needed = max(entry["n"] * (CONF["measured_snr_pass"] / entry[key])**2
+                         for entry in qualified)
+            blocks = max(CONF["min_blocks"], math.ceil(needed/size))
+            sweeps = blocks*size
+            measured_c5 = row["c5_chunk_cpu_per_sweep"]
+            anchored_costs.setdefault(start, {})[method] = dict(sweeps=sweeps,
+                production_core_h=sweeps*measured_c5/3600, with_600_warmup_core_h=(sweeps+600)*measured_c5/3600)
+    output["su5_data_anchored_snr5"] = anchored_costs
     if not active:
         output["reason"] = "No SU(5) production sweeps; the all-N fit and c5-based tables are unavailable."
         return output
@@ -341,7 +359,10 @@ def scaling(starts, cross):
         for assumed in (16,30):
             series = [(N,project(N,a,b,False)) for N in range(5,13)]
             crossings[str(assumed)] = next((N for N, v in series if v is not None and v["hours"] > assumed), None)
-        output["models"][model] = dict(intercept_at_N2=a, slope_N_squared=b,
+        residuals = {str(N): dict(fit=float(np.exp(a+b*(N*N-4))),
+                                  observed_minus_fit_over_se=float((point-np.exp(a+b*(N*N-4)))/err))
+                     for N, point, err in zip(n, m, se, strict=True)}
+        output["models"][model] = dict(intercept_at_N2=a, slope_N_squared=b, fit_residuals=residuals,
                                         costs=costs, budget_reference_crossings=crossings)
     return output
 

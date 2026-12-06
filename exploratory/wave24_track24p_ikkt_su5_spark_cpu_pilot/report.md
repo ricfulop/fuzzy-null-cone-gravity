@@ -1,15 +1,30 @@
 # Wave 24P — Massless IKKT SU(5) Spark CPU pilot
 
-**Verdict INCOMPLETE.** Core Link 2 remains PARTIAL and Gate 4 remains OPEN.
+**Verdict SU5-MARGINAL.** Core Link 2 remains PARTIAL and Gate 4 remains OPEN.
 
 | Task | Verdict | Evidence |
 |---|---|---|
 | 0. Freeze | PASS | Three gate files committed before the connection and tracked launch. |
 | 1. Spark preflight and portability | PASS | Tracked fixed-case compare archived |
-| 2. Warm-up and production | OPEN | near-commuting, 0 post-warm-up sweeps, spread, 0 post-warm-up sweeps |
-| 3. Decay and cost scaling | OPEN | No SU(5) production sweeps; the all-N fit and c5-based tables are unavailable. |
+| 2. Warm-up and production | PASS | near-commuting, 3912 post-warm-up sweeps, spread, 4068 post-warm-up sweeps |
+| 3. Decay and cost scaling | PASS | F1/F2/F3 use N=3,4,5 (blocked) |
 | 4. Formalization | PASS | Lean 4.36.0, 11 public theorems, 6 live failing mutations. |
 | 5. Handoff | See archived checks | Analysis, tables, figures and code accompany the handoff. |
+
+## Frozen grades
+
+| Gate | Grade |
+|---|---|
+| admission | PASS |
+| blocks | PASS |
+| cross start | PASS |
+| doubled block | PASS |
+| dynamics | FAIL |
+| kernel | PASS |
+| phase | FAIL |
+| radial cutoff | FAIL |
+| ward | PASS |
+| warmup | PASS |
 
 ## Certified
 
@@ -39,7 +54,33 @@ Tracked preflight c8c56e11-cac5-46f7-a145-82304374f739 recorded complete after 6
 
 Admitted Linux aarch64 on spark-0808 with load1 2.349, 18.891 GB available memory and 125.592 MB peak RSS. Application CPU 6.785 seconds.
 
-![Fixed-case residuals](figures/kernel_residuals.png) The dashed line is the frozen tolerance. Exact zeros use the display floor.
+![Fixed-case residuals](figures/kernel_residuals.png) The dashed line is the frozen tolerance. Smaller residuals use the 1e-6 display floor in tolerance units.
+
+### near-commuting
+
+Post-warm-up sweeps 3912, maximum IAT 7.31, block size 147, complete blocks 26. Acceptance 0.8024, 10.9 mean leapfrog steps, 0.4888 mean trajectory length and 0.6075 production CPU seconds per sweep. Accepted-node winding count 297. Accepted trajectories over the frozen node-increment threshold 6.50%. Numerical-failure fraction 0.00%. Doubled-block grade PASS. Radial-cutoff grade FAIL.
+
+Complex blocked phase [0.24505874474232323, 0.009634346717171128], measured SD 0.9695872119193644, measured SE 0.0378723462075683, unit-modulus bound 0.9694603607103542, measured SNR 6.47564993033532 and conservative planning SNR 5.850996764044152 (clears five: True).
+
+Doubled blocks 13, measured SNR 6.650981045148341, unit-bound proxy 5.850996764044153.
+
+Radial-sector check only. PQ 4⟨S_B⟩ 431.925 ± 0.709 SE, target 432, standardized residual -0.10650427920072872.
+
+Radial-sector check only. RW 4⟨S_B⟩ 425.908 ± 2.223 SE, target 432, standardized residual -2.7404570225621265.
+
+### spread
+
+Post-warm-up sweeps 4068, maximum IAT 9.08, block size 182, complete blocks 22. Acceptance 0.7935, 11.1 mean leapfrog steps, 0.4897 mean trajectory length and 0.5843 production CPU seconds per sweep. Accepted-node winding count 342. Accepted trajectories over the frozen node-increment threshold 6.91%. Numerical-failure fraction 0.00%. Doubled-block grade PASS. Radial-cutoff grade FAIL.
+
+Complex blocked phase [0.1603345601816487, -0.012953447992564317], measured SD 0.9871010007816574, measured SE 0.04204438122141713, unit-modulus bound 0.986977728723633, measured SNR 3.825884928032833 and conservative planning SNR 4.181286442775026 (clears five: False).
+
+Doubled blocks 11, measured SNR 3.4157354400199917, unit-bound proxy 4.1812864427750265.
+
+Radial-sector check only. PQ 4⟨S_B⟩ 432.663 ± 0.809 SE, target 432, standardized residual 0.819693619582823.
+
+Radial-sector check only. RW 4⟨S_B⟩ 429.923 ± 4.563 SE, target 432, standardized residual -0.455248515306713.
+
+The largest cross-start absolute standardized difference is 3.002 for pq_lambda2. The frozen limit is 3.5.
 
 ## Scaling and handoff
 
@@ -47,11 +88,32 @@ SU(3) contributes a real-sign average. SU(4) contributes a complex-phase modulus
 
 ![Phase readiness](figures/phase_readiness.png) The markers are pooled 24I/X24I measurements at SU(3) and SU(4), and SU(5) production when available. Whiskers show one standard error.
 
-The all-N fits and SU(5), SU(6) and SU(8) SNR-five cost projections require a measured SU(5) production point and sweep timing.
+Scaling precision label **blocked**. The weighted production timing is 0.5966 CPU seconds per sweep. The fit is a planning estimate conditional on the sampled chains and the assumed decay and cost laws.
+
+| Model | N | Phase prediction | Central CPU core-h/start | Stress CPU core-h/start |
+|---|---|---|---|---|
+| F1 | 5 | 0.2374 | 0.595 | 0.595 |
+| F1 | 6 | 0.1118 | 7.562 | 11.96 |
+| F1 | 8 | 0.01644 | 1983 | 6622 |
+| F2 | 5 | 0.3165 | 0.4011 | 0.4011 |
+| F2 | 6 | 0.1732 | 3.277 | 5.097 |
+| F2 | 8 | 0.03735 | 385.1 | 1283 |
+| F3 | 5 | 0.3478 | 0.4011 | 0.4011 |
+| F3 | 6 | 0.2114 | 2.271 | 3.484 |
+| F3 | 8 | 0.05953 | 152.4 | 505.3 |
+
+Fixed-budget crossings against 16 and 30 hypothetical core-hours are stored in the analysis. Those crossings do not estimate a measured phase-DOS speed advantage.
+
+| SU(5) start | SNR-five production sweeps from blocked SE | CPU core-h including 600 warm-up sweeps |
+|---|---|---|
+| near-commuting | 2352 | 0.499 |
+| spread | 8736 | 1.518 |
+
+The observed SU(5) phase differs from the F2 fit by -3.73 observed standard errors. The data-anchored estimates scale the measured blocked SNR within each start. They assume inverse-square-root error scaling and address phase SNR alone. The dynamics and radial-cutoff failures remain independent readiness limits.
 
 An empirical phase-DOS/LLR crossover requires a matched-precision cost curve. The [readiness specification](readiness_spec.md) gives the comparison contract and the separate GB10 checks.
 
-Full grade and numeric leaves are in [analysis](results/analysis.json) and [handoff](wave24_handoff.json). The [CPU ledger](results/cpu_ledger.jsonl) distinguishes observed application CPU from submission and connection records. The [finding register](findings.tsv) records CRITICAL 0, MAJOR 0, MINOR 0, VERIFIED_PASS 5, OPEN 4.
+Full grade and numeric leaves are in [analysis](results/analysis.json) and [handoff](wave24_handoff.json). The [CPU ledger](results/cpu_ledger.jsonl) distinguishes observed application CPU from submission and connection records. The [finding register](findings.tsv) records CRITICAL 0, MAJOR 1, MINOR 2, VERIFIED_PASS 6, OPEN 3.
 
 Run python3 -B reproduce.py --check for deterministic archived replay. The [method decisions](decisions.tsv) and [verified sources](sources.tsv) document choices and provenance.
 

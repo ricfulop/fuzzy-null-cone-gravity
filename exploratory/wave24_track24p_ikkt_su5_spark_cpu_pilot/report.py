@@ -35,6 +35,17 @@ def write():
     ]
     if any(r["status"] == "submitting-stall" for r in preflights):
         findings.append(("P10", "MAJOR", "The tracked Spark submission exceeded the 15-minute circuit breaker before active execution."))
+    if grades["phase"] in ("FAIL", "SEVERE"):
+        findings.append(("P11", "MINOR" if grades["phase"] == "FAIL" else "MAJOR",
+                         "At least one qualified start misses the measured phase SNR threshold of five."))
+    if grades["dynamics"] == "FAIL":
+        findings.append(("P12", "MAJOR",
+                         "At least one start fails the frozen HMC acceptance, numerical-failure or phase-path test."))
+    if grades["ward"] == "FAIL":
+        findings.append(("P13", "MAJOR", "At least one radial-sector Ward check misses its threshold."))
+    for index, key in enumerate(("cross_start", "doubled_block", "radial_cutoff"), 14):
+        if grades[key] == "FAIL":
+            findings.append((f"P{index}", "MINOR", f"Frozen {key.replace('_', ' ')} robustness check fails."))
     with (ROOT/"findings.tsv").open("w") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
         writer.writerow(("id", "severity", "finding"))
@@ -55,6 +66,8 @@ def write():
         f"| 4. Formalization | PASS | Lean 4.36.0, {lean['theorems']} public theorems, "
         f"{len(lean['mutations'])} live failing mutations. |",
         "| 5. Handoff | See archived checks | Analysis, tables, figures and code accompany the handoff. |", "",
+        "## Frozen grades", "", "| Gate | Grade |", "|---|---|",
+        *(f"| {name.replace('_', ' ')} | {grade_value} |" for name, grade_value in grades.items()), "",
         "## Certified", "",
         "The adjoint dimension is 24 and the Euclidean Weyl matrix dimension is 384. "
         "The radial degree is 432 from 240 real bosonic coordinates and the degree-192 Pfaffian. "
@@ -107,24 +120,44 @@ def write():
                       "are absent. No application CPU was observed during submission. "
                       "The portability certificate required for HMC remains missing.", ""]
     lines += ["![Fixed-case residuals](figures/kernel_residuals.png) "
-              "The dashed line is the frozen tolerance. Exact zeros use the display floor.", ""]
+              "The dashed line is the frozen tolerance. Smaller residuals use the 1e-6 display floor in tolerance units.", ""]
     for name, row in result["starts"].items():
         if not row["n_post"]:
             continue
+        flag_rate = row["node_flag_rate"]
+        flag_text = f"{flag_rate:.2%}" if flag_rate is not None else "unavailable"
         lines += [f"### {name}", "",
                   f"Post-warm-up sweeps {row['n_post']}, maximum IAT {row['tau_max']:.3g}, "
                   f"block size {row['B']}, complete blocks {row['K_blocks']}. "
                   f"Acceptance {row['acceptance']:.4f}, {row['mean_leapfrog_steps']:.3g} mean leapfrog steps, "
                   f"{row['mean_trajectory_length']:.4g} mean trajectory length and "
                   f"{row['c5_cpu_per_sweep']:.4g} production CPU seconds per sweep. "
-                  f"Accepted-node winding count {row['node_windings']}.", ""]
+                  f"Accepted-node winding count {row['node_windings']}. "
+                  f"Accepted trajectories over the frozen node-increment threshold "
+                  f"{flag_text}. Numerical-failure fraction {row['numeric_failure']:.2%}. "
+                  f"Doubled-block grade {row['doubled_block']['grade']}. "
+                  f"Radial-cutoff grade {row['radial_cutoff_grade']}.", ""]
         if nominal := row["nominal"]:
             lines += [f"Complex blocked phase {nominal['phase']}, measured SD {nominal['SD_meas']}, "
                       f"measured SE {nominal['SE_meas']}, unit-modulus bound {nominal['sigma_max']}, "
                       f"measured SNR {nominal['SNR_meas']} and conservative planning SNR "
                       f"{nominal['SNR_bound']} (clears five: {nominal['bound_clears_5']}).", ""]
+        if double := row["doubled"]:
+            lines += [f"Doubled blocks {double['blocks']}, measured SNR {double['SNR_meas']}, "
+                      f"unit-bound proxy {double['SNR_bound']}.", ""]
         if row.get("ward"):
-            lines += [f"Radial-sector check only (target 432): {row['ward']}.", ""]
+            for name_ward, point in row["ward"].items():
+                if point:
+                    lines += [f"Radial-sector check only. {name_ward.upper()} 4⟨S_B⟩ "
+                              f"{point['mean_4SB']:.3f} ± {point['SE']:.3f} SE, "
+                              f"target 432, standardized residual {point['z']}.", ""]
+    if result["cross_start"]:
+        compared = [(abs(value), name) for name, value in result["cross_start"].items()
+                    if value is not None]
+        if compared:
+            worst_z, observable = max(compared)
+            lines += [f"The largest cross-start absolute standardized difference is {worst_z:.3f} "
+                      f"for {observable}. The frozen limit is 3.5.", ""]
     lines += [
         "## Scaling and handoff", "",
         "SU(3) contributes a real-sign average. SU(4) contributes a complex-phase modulus. "
@@ -133,14 +166,29 @@ def write():
         "at SU(3) and SU(4), and SU(5) production when available. Whiskers show one standard error.", "",
     ]
     if scale.get("models"):
-        lines += ["| Model | N | Phase prediction | Central CPU core-h/start | Stress CPU core-h/start |",
+        lines += [f"Scaling precision label **{scale['SU5_precision']}**. The weighted production timing is "
+                  f"{scale['c5']:.4g} CPU seconds per sweep. The fit is a planning estimate "
+                  "conditional on the sampled chains and the assumed decay and cost laws.", "",
+                  "| Model | N | Phase prediction | Central CPU core-h/start | Stress CPU core-h/start |",
                   "|---|---|---|---|---|"]
         for model, fit in scale["models"].items():
             for n, cost in fit["costs"].items():
                 central, stress = cost["central"], cost["stress"]
                 if central and stress:
                     lines += [f"| {model} | {n} | {central['phase']:.4g} | {central['hours']:.4g} | {stress['hours']:.4g} |"]
-        lines.append("")
+        lines += ["", "Fixed-budget crossings against 16 and 30 hypothetical core-hours are stored in "
+                  "the analysis. Those crossings do not estimate a measured phase-DOS speed advantage.", ""]
+        if anchored := scale["su5_data_anchored_snr5"]:
+            lines += ["| SU(5) start | SNR-five production sweeps from blocked SE | CPU core-h including 600 warm-up sweeps |",
+                      "|---|---|---|"]
+            for start, methods in anchored.items():
+                if measured := methods.get("measured_block_se"):
+                    lines += [f"| {start} | {measured['sweeps']} | {measured['with_600_warmup_core_h']:.3f} |"]
+            residual = scale["models"]["F2"]["fit_residuals"]["5"]["observed_minus_fit_over_se"]
+            lines += ["", f"The observed SU(5) phase differs from the F2 fit by {residual:.2f} observed standard errors. "
+                      "The data-anchored estimates scale the measured blocked SNR within each start. "
+                      "They assume inverse-square-root error scaling and address phase SNR alone. "
+                      "The dynamics and radial-cutoff failures remain independent readiness limits.", ""]
     else:
         lines += ["The all-N fits and SU(5), SU(6) and SU(8) SNR-five cost projections require a measured SU(5) production point and sweep timing.", ""]
     lines += [
