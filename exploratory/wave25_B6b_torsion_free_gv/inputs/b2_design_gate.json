@@ -1,0 +1,305 @@
+{
+  "schema_version": "wave25_B2_ks_pfv_chirality_v2",
+  "amendment_note": "Pre-sweep v2 amendment addressing independent Codex review (@swift-pulsar) before any sweep execution: added p_solves_linear_system, split tadpole_positive/tadpole_within_budget, added massless_hypercharge_compatible to Stage 2 reducer, added H^3_- and O3/O7 provenance fields with explicit COVERING_BENCHMARK_CONDITIONAL scope label, enforced cohort_complete & SKIPPED_FILTER==0 guard, clarified B1/B2/B3 boundaries, and included MMNS orome Q=51 (L=50 FAIL / L=51 PASS) regression control.",
+  "lane": "B2",
+  "core_link": "Link 3 (C1+C2 prerequisites, Route b: Kreuzer-Skarke favorable small-h21 PFV flux enumeration + local chiral quiver anomaly, massless-hypercharge, and tadpole-margin filter)",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "branch": "research/wave25-lane-b-ks-route-b-pipeline-2026-12-04",
+  "quarantined_commits_excluded": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "active_wave24_tracks_not_duplicated": [
+    "24I/X24I",
+    "X24K",
+    "X24M",
+    "24N"
+  ],
+  "lane_boundaries": {
+    "B1_prism": "Owns X-side (Delta^circ in N) favorable KS P^2/dP_n point-contraction FRSTs, neutral condenser ranks, and orientifold involution certification.",
+    "B2_pulsar": "Consumes B1 certified geometry records when supplied, computes mirror-side (Delta in M) exact period geometry & bounded Q <= L PFV fluxes, runs local chiral quiver anomaly / massless-U(1)_Y / tadpole-margin filters, and formalizes B2's PFV + quiver arithmetic in pure-Init Lean 4.36.0.",
+    "B3_torus": "Owns shared 23G/24K input inventory and cross-lane regression/replay verification harness."
+  },
+  "errata_compliance": "Errata 1-67 verbatim (COMMON_ADDENDUM.md, Link 3 Decision Memo 2)",
+  "b1_b2_handoff_schema": {
+    "required_fields": [
+      "id",
+      "h11",
+      "h21",
+      "dual_vertices_M",
+      "L_budget",
+      "L_convention",
+      "o3_count",
+      "sum_chi_o7",
+      "h11_minus",
+      "h21_minus",
+      "h21_plus",
+      "h3_minus_basis_provenance",
+      "orientifold_flux_lattice_status",
+      "S_type",
+      "r_S",
+      "orientifold_type",
+      "o7_hits_S",
+      "neutral_condenser_rank"
+    ],
+    "allowed_S_types": [
+      "dP0",
+      "dP1",
+      "exchanged_dPn"
+    ],
+    "allowed_orientifold_types": [
+      "sign_flip",
+      "exchange"
+    ],
+    "allowed_orientifold_flux_lattice_status": [
+      "CERTIFIED_H3_MINUS",
+      "COVERING_BENCHMARK_CONDITIONAL"
+    ],
+    "orientifold_provenance_rule": "Physical orientifold flux quantization requires CERTIFIED_H3_MINUS with explicit involution sigma, verified h21_plus = 0 (or explicit H^3_- sublattice basis), and 4*L_budget == o3_count + sum_chi_o7. Polytopes scanned without an explicit B1 involution record MUST be labelled COVERING_BENCHMARK_CONDITIONAL (L = (2 + h11 + h21)/2 Lefschetz benchmark under h11_minus = h21_plus = 0)."
+  },
+  "stage1_pfv_engine": {
+    "description": "General exact rational mirror-dual PFV enumeration engine for favorable small-h21 KS polytopes (h21 in {2,3,4}), computing certified mirror FRST on Delta (in M), exact triple intersections kappa_tilde, second Chern class c2_tilde, exact Mori/Kahler cone, Sp(2*h21+2, Z) integral LCS monodromy verification, and exact bounded PFV search.",
+    "tadpole_convention": "Quotient mobile-D3 units: L = (N_O3 + sum chi(O7))/4 (= (2 + h11 + h21)/2 when h11_minus = h21_plus = 0); Q_PFV = -M dot K_pub / 2 in quotient units (equivalently N p = +K_pub = -K_std, Q_PFV = +M dot K_std / 2). Covering-space charges are 2 * quotient charges.",
+    "published_controls": {
+      "dkmmr_5_113_4627": {
+        "source": "arXiv:2107.09064 Sec. 6.1 (audited in X24G)",
+        "h11_mirror": 5,
+        "L_budget": 60,
+        "expected_det_N": 107648,
+        "expected_Q": "56",
+        "expected_K_dot_p": "0",
+        "expected_monodromy_pass_count": 5,
+        "expected_all_period_shifts_integral": true
+      },
+      "mmns_orome_published_regression": {
+        "source": "arXiv:2406.13751 Sec. 5.5 (published single flux regression only; does NOT duplicate X24K audit)",
+        "h11_mirror_bulk": 4,
+        "ncf": 1,
+        "expected_det_N_bulk": 179200,
+        "expected_Q": "51",
+        "expected_at_L50": "FAIL",
+        "expected_at_L51": "PASS"
+      },
+      "negative_controls": [
+        "non_orthogonal_K_perturbation_must_fail",
+        "negated_K_reversed_cone_orientation_must_fail",
+        "tightened_budget_L_below_Q_must_fail",
+        "non_integral_period_shift_M_must_fail"
+      ]
+    },
+    "catalog_cohort": {
+      "source_url": "https://quark.itp.tuwien.ac.at/cgi-bin/cy/cydata.cgi",
+      "fetch_protocol": "HTTPS direct query with URL and sha256 recorded in sources.tsv; parsed via python -I as untrusted data",
+      "h21_slices": [2, 3, 4],
+      "h11_min": 4,
+      "exclude_known_seeds": [
+        "5-113-4627",
+        "7-51-13590",
+        "5-81-3213",
+        "4-214-647",
+        "aule",
+        "orome",
+        "manwe",
+        "lorien",
+        "tulkas"
+      ],
+      "geometric_pre_filter": [
+        "reflexive_dual_pair_verified",
+        "favorable_X_verified",
+        "favorable_mirror_verified",
+        "p2_2face_triangle_exists_exact"
+      ],
+      "mirror_point_cap_for_exact_frst": 14,
+      "max_polytopes_per_h21_slice": 8,
+      "total_polytope_cap": 20,
+      "cohort_completion_rule": "SEARCH-EXHAUSTED requires cohort_complete == true and completed_count == expected_cohort_count >= 1; any SKIPPED_FILTER row MUST have certified_pfv_count == 0."
+    },
+    "search_box_by_h21": {
+      "2": {"M_max_abs": 24, "M_max_L1": 40, "K_max_abs": 12, "M_parity": "all_integral_passing_shifts"},
+      "3": {"M_max_abs": 16, "M_max_L1": 36, "K_max_abs": 8, "M_parity": "even_M_sublattice"},
+      "4": {"M_max_abs": 10, "M_max_L1": 28, "K_max_abs": 5, "M_parity": "even_M_sublattice"}
+    },
+    "exact_acceptance_conditions": [
+      "mirror_frst_certified",
+      "mirror_monodromy_Sp_Z",
+      "n_invertible",
+      "p_solves_linear_system",
+      "k_dot_p_zero",
+      "cone_interior",
+      "linear_shift_integral",
+      "constant_shift_integral",
+      "tadpole_positive",
+      "tadpole_within_budget"
+    ],
+    "honest_scope_note": "Polynomial PFV flatness gives W0 = 0 and free g_s at perturbative level. Actual exponentially small |W0| != 0 and stabilized g_s require GV instanton invariants and remain OPEN after Stage 1. Polytopes scanned without a B1 certified orientifold involution are explicitly tagged COVERING_BENCHMARK_CONDITIONAL. Zero hits in a finite (M, K) box yields SEARCH-EXHAUSTED, never a global no-go."
+  },
+  "stage2_chirality_anomaly_filter": {
+    "description": "Exact algebraic screen of local fractional-brane chiral quivers on dP0 (P^2) and dP1 (orientifolded h11_minus=0 and exchanged-pair h11_minus>=1), checking Mukai-FI rank admissibility, cubic non-abelian anomaly cancellation, 3-family chirality, massless U(1)_Y Stueckelberg condition, ADS runaway absence, and exact rational tadpole margin Q_PFV + deltaQ_quiver_local <= L.",
+    "required_quiver_checks": [
+      "mukai_fi_admissible",
+      "nonabelian_anomaly_free",
+      "three_generations",
+      "massless_hypercharge_compatible",
+      "ads_runaway_free",
+      "tadpole_margin_nonnegative"
+    ],
+    "quiver_catalog": [
+      {
+        "model_id": "dP0_orient_SO_SU5",
+        "S_type": "dP0",
+        "orientifold_type": "sign_flip",
+        "gauge_group": "SU(5)",
+        "ranks": {"N": 5, "n_fixed_SO": 1},
+        "flavor_D7_required": false,
+        "generations": 3,
+        "deltaQ_local_cover": "7/2",
+        "deltaQ_local_quotient": "7/4",
+        "ads_runaway_free": false,
+        "hypercharge_status": "GUT_embedded_massless_needs_breaking",
+        "source": "arXiv:1706.06128 Sec. 2.2"
+      },
+      {
+        "model_id": "dP0_orient_SO3_SU7",
+        "S_type": "dP0",
+        "orientifold_type": "sign_flip",
+        "gauge_group": "SU(7) x SO(3)",
+        "ranks": {"N": 7, "n_fixed_SO": 3},
+        "flavor_D7_required": false,
+        "generations": 3,
+        "deltaQ_local_cover": "11/2",
+        "deltaQ_local_quotient": "11/4",
+        "ads_runaway_free": true,
+        "hypercharge_status": "GUT_embedded_massless_needs_higgsing",
+        "source": "arXiv:1706.06128 Sec. 2.3 and Eq. (3.40)"
+      },
+      {
+        "model_id": "dP0_orient_USp2_U3_no_flavor_U1_mix",
+        "S_type": "dP0",
+        "orientifold_type": "sign_flip",
+        "gauge_group": "SU(3) x USp(2) x U(1)_massive",
+        "ranks": {"N": 3, "n_fixed_USp": 2},
+        "flavor_D7_required": true,
+        "generations": 3,
+        "ads_runaway_free": true,
+        "hypercharge_status": "FAIL_massive_single_quiver_U1_without_flavor_mixing",
+        "source": "arXiv:1706.06128 Sec. 2.1 + exact Stueckelberg coupling check"
+      },
+      {
+        "model_id": "dP0_exch_trinification_333",
+        "S_type": "exchanged_dPn",
+        "orientifold_type": "exchange",
+        "gauge_group": "SU(3)^3",
+        "ranks": {"n0": 3, "n1": 3, "n2": 3, "m": 0},
+        "flavor_D7_required": false,
+        "generations": 3,
+        "deltaQ_local_cover": "6",
+        "deltaQ_local_quotient": "3",
+        "ads_runaway_free": true,
+        "hypercharge_status": "nonabelian_embedded_massless",
+        "source": "arXiv:1304.0022 Sec. 2.1"
+      },
+      {
+        "model_id": "dP0_exch_LR_232_flavor",
+        "S_type": "exchanged_dPn",
+        "orientifold_type": "exchange",
+        "gauge_group": "SU(3)_c x SU(2)_L x SU(2)_R x U(1)_{B-L}",
+        "ranks": {"n0": 2, "n1": 3, "n2": 2, "m": 0},
+        "flavor_D7_required": true,
+        "generations": 3,
+        "deltaQ_local_cover": "3",
+        "deltaQ_local_quotient": "3/2",
+        "ads_runaway_free": true,
+        "hypercharge_status": "massless_B_minus_L_via_flavor_cancel",
+        "source": "arXiv:1304.0022 Sec. 3.2 Eq. (3.13)"
+      },
+      {
+        "model_id": "dP0_exch_SM_321_no_flavor_U1_mix",
+        "S_type": "exchanged_dPn",
+        "orientifold_type": "exchange",
+        "gauge_group": "SU(3) x SU(2) x U(1)_Y",
+        "ranks": {"n0": 3, "n1": 2, "n2": 1, "m": 3},
+        "flavor_D7_required": true,
+        "generations": 3,
+        "deltaQ_local_cover": "5/2",
+        "deltaQ_local_quotient": "5/4",
+        "ads_runaway_free": true,
+        "hypercharge_status": "FAIL_nonzero_D5_Stueckelberg_without_flavor_U1_mixing",
+        "source": "arXiv:1304.0022 Sec. 2.1-2.2 + exact Mukai D5 coupling check"
+      },
+      {
+        "model_id": "dP1_orient_2pair_screen",
+        "S_type": "dP1",
+        "orientifold_type": "sign_flip",
+        "gauge_group": "U(N1) x U(N2) (0 fixed nodes, 2 unitary pairs)",
+        "ranks": {"pairs": 2, "fixed": 0},
+        "flavor_D7_required": true,
+        "generations": 3,
+        "ads_runaway_free": true,
+        "hypercharge_status": "checked_exact_stueckelberg_rank",
+        "source": "Computed from exact dP1 exceptional collection O, O(E), O(H), O(H+E)"
+      }
+    ],
+    "honest_scope_note": "Global compact flavor D7 divisor construction, full Freed-Witten/K-theory cancellation across bulk D7s, global B-field choice, condenser charged-Ext vanishing, and positive C1 Hessian remain explicitly OPEN unless constructed on the compact CY3. Models with flavor_D7_required=false have exact local D7/D5 cancellation; flavor_D7_required=true models record local fractional D3 charge only and mark global flavor charge OPEN."
+  },
+  "verdict_rules": {
+    "stage1_verdicts": [
+      "B2-PFV-FOUND",
+      "B2-SEARCH-EXHAUSTED",
+      "B2-CONTROL-FAIL",
+      "B2-INCOMPLETE"
+    ],
+    "stage2_verdicts": [
+      "B2-CHIRAL-PASS",
+      "B2-CHIRAL-OBSTRUCTED",
+      "B2-INCOMPLETE"
+    ],
+    "overall_verdicts": [
+      "B2-PFV-CHIRAL-CANDIDATE",
+      "B2-PFV-ONLY",
+      "B2-CHIRAL-OBSTRUCTED",
+      "B2-SEARCH-EXHAUSTED",
+      "B2-CONTROL-FAIL",
+      "B2-INCOMPLETE"
+    ],
+    "reachability_witnesses": {
+      "B2-PFV-CHIRAL-CANDIDATE": "All controls PASS, >=1 KS polytope has certified PFV with 0 < Q <= L, and >=1 chiral anomaly-free massless-hypercharge-compatible runaway-free quiver satisfies Mukai-FI admissibility and Q_PFV + deltaQ_local <= L.",
+      "B2-PFV-ONLY": "All controls PASS, >=1 KS polytope has certified PFV with 0 < Q <= L, but Stage 2 is INCOMPLETE (e.g. pending global flavor or B1 geometry handoff).",
+      "B2-CHIRAL-OBSTRUCTED": "All controls PASS, >=1 KS polytope has certified PFV with 0 < Q <= L, and every tested quiver fails Mukai-FI, anomaly cancellation, massless hypercharge, runaway absence, or tadpole margin.",
+      "B2-SEARCH-EXHAUSTED": "All controls PASS, expected_cohort_count >= 1, completed_count == expected_cohort_count, 0 PFVs found in frozen (M, K) box.",
+      "B2-CONTROL-FAIL": "Any published positive or negative PFV control fails.",
+      "B2-INCOMPLETE": "Incomplete cohort, missing required Stage 1/2 grade, or SKIPPED_FILTER row carrying nonzero PFV count."
+    }
+  },
+  "lean_plan": {
+    "toolchain": "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+    "scope": "Strictly B2's PFV + chiral-quiver arithmetic certificates (Mukai-FI uniqueness, dP0 Mukai intersections, anomaly/D3-charge identities, and top KS PFV arithmetic); does not duplicate B3's replay harness or B1's Delta^circ triangulation proofs.",
+    "pure_init_only": true,
+    "no_sorry": true,
+    "no_native_decide": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "min_live_mutations": 4,
+    "planned_theorems": [
+      "mukai_fi_admissible_iff_dP0_or_dP1",
+      "dP0_mukai_intersection_cyclic_three",
+      "dP0_regular_d3_sum_neutral_d7_d5",
+      "dP0_orient_SO_anomaly_cancel_and_charge",
+      "dP0_exch_LR_and_trinification_charges",
+      "certified_ks_pfv_witness_exact_arithmetic"
+    ]
+  },
+  "compute_budget": {
+    "backend": "local_cpu_only",
+    "remote_spend_usd": 0,
+    "max_threads_per_job": 2,
+    "max_concurrent_heavy_jobs": 1,
+    "load_1min_ceiling": 24,
+    "stage1_core_hours_cap": 1.5,
+    "stage2_core_hours_cap": 0.5,
+    "total_core_hours_cap": 2.0
+  }
+}
