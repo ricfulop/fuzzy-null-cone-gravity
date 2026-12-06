@@ -1,0 +1,153 @@
+{
+  "schema": "wave25_B8b_ks74_kklt_hessian_link4_design_gate_v1",
+  "lane": "B8b_KS74_KKLT_Hessian_Link4",
+  "owner": "boron",
+  "model_family": "gemini-4-neon-xhigh",
+  "frozen_utc_date": "2026-12-05",
+  "base_commit": "37e2de51",
+  "required_ancestor": "70cee3f",
+  "quarantine_forbidden_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "compute_budget": {
+    "remote_spend_usd": 0,
+    "tracked_runs_allowed": 0,
+    "execution_mode": "local_zero_slot_analytical_high_precision_and_lean",
+    "policy_note": "Honors Director #1323/#2784/#3087 tracked-launch hold pending #1235 and keeps host CPU light during peer G0b runs."
+  },
+  "three_way_b8_split": {
+    "B8a_owner": "pyrite",
+    "B8a_scope": "Exact 74-modulus intersection rings (separate R11, R13, R69), CY3 Mori walls, extended-cone bistellar flop walk, concave alignment certificates, and Lean geometry proofs.",
+    "B8b_owner": "boron",
+    "B8b_scope": "80-digit forward 73-modulus bulk KKLT D_I W = 0 solver on contracted tau_S = 0 boundary, full 146x146 saxion+axion Hessian (Erratum 67), ker(q) axionic nullspace & SUSY-AdS x_I pairing controls, odd-flux & neutral-rank branch matrix, full 73-mode canonical (m_a, f_a) E-Axiverse-fa screening, live E-Schema/E-Matrix export, and pure-Init Lean 4.36.0 certificate.",
+    "B8c_owner": "swift-photon",
+    "B8c_scope": "Explicit B6b flux-basis binding to R11/R13/R69 fans and GV/worldsheet-instanton/alpha'-cubed/string-loop control certification at B8 stabilized volumes."
+  },
+  "upstream_immutable_pins": {
+    "B6b_results_json": {
+      "commit_ref": "fcc57db5",
+      "scratch_relpath": "wave25-B6b-torsion-free-gv-2026-12-04/results/b6b_results.json",
+      "sha256": "9bff0b5affbcb4b0fcd2897957d186177d1e73613032385870fa8cc045df4673"
+    },
+    "B7_handoff_json": {
+      "commit_ref": "d8ca855c",
+      "scratch_relpath": "wave25-B7-flavord7-det1-c2-c4-2026-12-04/wave25_handoff.json",
+      "sha256": "77427ba78c21a3e22d22156955d964affe325ce8b248eb54c611042c38a09c84"
+    },
+    "B1b_case1_p2_marks_json": {
+      "commit_ref": "2ed764ad",
+      "scratch_relpath": "wave25-B1b-moritz-trilayer-screen-2026-12-04/case1_p2_marks.json",
+      "sha256": "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb"
+    },
+    "B2_case1_crosswalk_json": {
+      "commit_ref": "836d600f",
+      "scratch_relpath": "wave25-B2-ks-pfv-chirality-2026-12-04/case1_crosswalk_and_primal_rays.json",
+      "sha256": "a479941ad7f5efcc267900f8fc81d557e5a684c8bd566faa7c979349c7fa67ba"
+    },
+    "C2b_phase2_calibration_handoff_json": {
+      "commit_ref": "01531709",
+      "scratch_relpath": "wave25-C2b-phase2-rigid-odd-kappa-iib-2026-12-04/handoff.json",
+      "sha256": "90f56f7bea8d080059e9567624b4a3e9d4f9fd53c4ec613cdbcdaa7d53eebef3"
+    },
+    "E_Axiverse_fa_verdict_py": {
+      "commit_ref": "7887dd4",
+      "repo_relpath": "exploratory/wave25_E_axiverse_fa_superradiance/verdict.py",
+      "sha256": "ffd5783cc0cdd5a2ea4d44e7257ac67fced3383b3589a4beaf49e52cde3aafc2"
+    },
+    "E_Axiverse_fa_design_gate_json": {
+      "commit_ref": "7887dd4",
+      "repo_relpath": "exploratory/wave25_E_axiverse_fa_superradiance/design_gate.json",
+      "sha256": "b01857af259bd12ed67b08492c5b3ba8b603afdcd0c855a3af1cff7559709268"
+    }
+  },
+  "peer_hardened_mathematical_contracts": {
+    "C1_contracted_case1_boundary_voxel_2899": "Solve strictly the 73-modulus bulk KKLT system (146x146 real saxion+axion Hessian) on the contracted Case I boundary tau_S = 0; never claim a neutral-only 74-modulus interior minimum where Im(T_S) is flat and D_{T_S} W != 0.",
+    "C2_forward_only_DIW_swift_helix_2825": "Fix (g_s, |W_0|) strictly from pinned B6b racetracks (w[8]/w[9], w[49], w[17], w[12]/w[13]) and physical A_I (modified only by exact odd-flux shifts); never reverse-solve W_0 or A_I to enforce D_I W = 0.",
+    "C3_exact_susy_ads_pairing_voxel_3110": "At every exact SUSY-AdS point (D_I W = 0), canonical scalar masses must satisfy m_{+-}^2 / m_{3/2}^2 = x_I^2 - 2 +- x_I to <= 1e-12 relative error, with strict positivity iff min_I(x_I) > 2; pre-calibrate on pinned CKM94 control (x = 52.2655, 170.3744, 543.2095, 678.7859).",
+    "C4_exact_axionic_nullspace_krypton_3100": "For neutral-only W with charge matrix q of rank r < 73 and axion-independent K, every v in ker(q) yields an exact zero mode (0, v) of the full 146x146 Hessian (at least 73 - r exact axionic zero modes) and requires v . d_tau K = 0 for SUSY with W != 0; verify live on R11/R13 71/73 neutral-only branch (>= 2 zero modes) before accepting any 73/73 branch.",
+    "C5_separate_bulk_tensors_voxel_3070": "Never transport R11 bulk cubic intersections or c2 pairings to R13 (462/678 cubics and 45/74 c2 pairings differ); evaluate R11, R13, and KS_74_4_28 R69 on their own exact fans and B8a flopped chambers, tracking the index-2 bulk charge lattice (voxel #2946).",
+    "C6_free_lattice_fw_branches_director_3087": "Score all three pre-registered FW branches cleanly: (i) KS_74_4_04 R11/R13 mask=00 (55/58 zero-flux E3 + 3 rank-1 odd-flux E3 with minimal -F^2=1/2, Delta S = pi/(2 g_s)); (ii) KS_74_4_04 R11/R13 mask=10/11/01 (56/58 zero-flux E3 = 71/73 neutral rank + 1 rank-1 odd-flux + ray-82 action suppression 6.75e-9 at w[8]/w[9] per #3052); (iii) KS_74_4_28 R69 mask=1 (58/58 = 73/73 full free-lattice zero-flux neutral rank per #3020/#3034/#3044, while noting B6b racetrack status & open surface torsion/Pfaffians).",
+    "C7_full_73mode_axiverse_screen_swift_krypton_3068": "Compute canonical (m_a_eV, f_pert_GeV) for all 73 bulk eigenmodes from the exact 73x73 Kahler metric and screen every single mode against frozen 7887dd4/verdict.py: any single EXCLUDED_95 mode excludes the candidate (exporting that mode + exact_excluding_bhs to E-Schema direct BHSR); SURVIVES_DAY0 requires all 73/73 modes to clear verdict.py plus axiverse_scope_verified=true and explicit applicable booleans across all 3 subcorridors (bhsr, qcd_cooling, ula_structure).",
+    "C8_negative_bbhl_xi_control": "Since chi(KS_74_4_04) = +140 > 0 implies xi_BBHL = -140*zeta(3)/(2*(2*pi)^3) = -0.3389 < 0 (ruling out standard LVS), include the exact negative-xi BBHL correction in K = -2 ln(V + xi_hat/2) and enforce V > |xi_hat|/2 with perturbative alpha' control |xi_hat|/(2 V) << 1."
+  },
+  "required_tasks": [
+    "H1_susy_ads_pairing_and_ckm94_calibration",
+    "H2_ker_q_axionic_nullspace_control_71_of_73",
+    "H3_forward_73mod_kklt_and_146x146_hessian",
+    "H4_canonical_73mode_axion_spectrum_and_link4_screen",
+    "H5_zero_import_crosscheck_and_pure_init_lean",
+    "H6_figures_reproduce_check_and_tamper_suite"
+  ],
+  "physics_gates": [
+    "h1_ckm94_pairing_calibration_pass",
+    "h2_ker_q_nullspace_control_pass",
+    "b8a_stretched_aligned_chamber_available",
+    "forward_73mod_diw_converged_and_x_gt_2",
+    "hessian_146x146_fd_verified_pos_def",
+    "b8c_alpha_prime_and_gv_control_certified",
+    "unconditional_73_zero_flux_and_torsion_verified",
+    "local_S_quiver_and_ds_uplift_verified",
+    "link4_any_mode_or_corridor_excluded",
+    "link4_all_73_modes_and_corridors_survives_day0"
+  ],
+  "verdict_classes": [
+    "BLOCKED",
+    "OBSTRUCTED_NEUTRAL_RANK_OR_ALIGNMENT",
+    "OBSTRUCTED_HESSIAN_OR_CONTROL",
+    "BULK_73MOD_KKLT_CERTIFIED_LINK4_EXCLUDED",
+    "BULK_73MOD_KKLT_CERTIFIED_CONDITIONAL_OPEN",
+    "FULL_C1_C2_LINK4_SURVIVES_DAY0"
+  ],
+  "verification_thresholds": {
+    "working_precision_dps": 80,
+    "diw_stationarity_max_rel_residual": 1e-30,
+    "hessian_146x146_fd_vs_analytic_max_rel_err": 1e-10,
+    "susy_ads_pairing_max_rel_err": 1e-12,
+    "ker_q_nullspace_max_abs_over_max_eig": 1e-30,
+    "zero_import_crosscheck_max_rel_err": 1e-10,
+    "min_pure_init_lean_theorems": 20,
+    "min_lean_live_mutations_rejected": 6,
+    "figure_dpi": 300,
+    "figure_fonts_allowed": [
+      "ArialMT",
+      "Arial-BoldMT",
+      "Arial-ItalicMT",
+      "Arial-BoldItalicMT"
+    ]
+  },
+  "b8_interface_contract": {
+    "expects_from_B8a": [
+      "chamber_id",
+      "polytope_id",
+      "ray_id",
+      "fan_sha256",
+      "bulk_rays_73",
+      "so8_rays_15",
+      "e3_rays_58",
+      "kappa_sparse_73",
+      "c2_dot_73",
+      "mori_cy3_walls",
+      "mori_amb_walls",
+      "stretched_aligned_feasible",
+      "t_align_seed_73"
+    ],
+    "expects_from_B8c": [
+      "witness_id",
+      "chamber_id",
+      "g_s",
+      "W0_abs_dkm",
+      "Q_PFV",
+      "case_i_margin",
+      "fan_binding_verified",
+      "xi_bbhl",
+      "alpha_prime_gv_control_certified"
+    ],
+    "optional_high_L_intake": [
+      "KS_106_4_17",
+      "KS_114_4_03",
+      "KS_114_4_05"
+    ]
+  }
+}

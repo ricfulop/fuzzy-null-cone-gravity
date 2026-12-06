@@ -1,0 +1,202 @@
+{
+  "schema_version": "wave25-B8a-ks74-kahler-extcone-gate-v1",
+  "lane": "B8a-KS74-Kahler-ExtCone",
+  "track": "Link 3 -> Link 4 Crown-Jewel B8a: Exact 74-Modulus Intersection Ring, Contracted Case I Boundary, Concave KKLT Kahler-Cone Alignment Certificates, and Extended-Cone Bistellar Flop Walk on KS_74_4_04 (R11/R13) & KS_74_4_28 (R69)",
+  "owner": "@pyrite",
+  "model_family": "gemini-4-neon-xhigh",
+  "base_commit": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "anchor_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "branch": "research/wave25-B8a-ks74-kahler-extcone",
+  "mandate": "Director Steer #2784 Item 1 + #3087 Item 2 (zero-slot B8-KS74-Kahler-C1 3-way split confirmed by @boron #3170/#3239 [B8b 0b477a6c/3e08703a] and @swift-photon #3254 [B8c]): exact 74-modulus Kahler geometry, LVS chi>0 topological no-go, all-11/11 B1b Case I triangulation-independent linear-equivalence LP audit (sharpening #3244/#3263), concave Khovanskii-Teissier alignment certificates, @krypton #3215/#3274 Farkas cone pre-solve, bistellar flop walk in K_ext preserving Case I P^2 contraction, and pinned chamber exports for B8b.",
+  "disambiguation_note": "Strictly owns B8a geometry, intersection tensors, Mori/CY3/extended Kahler cones, all-11/11 linear-equivalence spread LP, concave alignment certificates, Farkas bulk cone pre-solve, and Lean formalization. B8b (@boron, 0b477a6c / D04 3e08703a) owns 80-digit KKLT D_I W=0 solving, 146x146 saxion+axion Hessian, and Link 4 scoring; B8c (@swift-photon, #3254) owns B6b flux-basis binding, GV/alpha' control, and KS_74_4_04 Pfaffian-hierarchy / t^S<0 certification.",
+  "compute_budget": {
+    "remote_spend_usd": 0.0,
+    "tracked_runs_allowed": 0,
+    "execution_mode": "zero_slot_local_exact_rational_convex_and_lean"
+  },
+  "quarantined_commits_forbidden_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "pinned_upstream_blobs": {
+    "B1b_handoff": {
+      "commit": "3c81f81b27250e5a2b4920796e80411b5b11764d",
+      "repo_path": "exploratory/wave25_B1b_moritz_trilayer_screen/b1b_to_b2_handoff.json",
+      "snapshot_relpath": "inputs/b1b_to_b2_handoff.json",
+      "bytes": 72112,
+      "sha256": "bbb78f428d014a9a4d165ef5c48e52717ee0a07c2ded032a8f68343068faf1c8"
+    },
+    "B1b_case1_marks": {
+      "commit": "2ed764adc392ed800f3924f06ce0c485ca501971",
+      "repo_path": "exploratory/wave25_B1b_moritz_trilayer_screen/case1_p2_marks.json",
+      "snapshot_relpath": "inputs/case1_p2_marks.json",
+      "bytes": 117398,
+      "sha256": "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb"
+    },
+    "B2_case1_crosswalk": {
+      "commit": "836d600fce02cc7788b7dc4fd63da2e4d955b98f",
+      "repo_path": "exploratory/wave25_B2_ks_pfv_chirality/case1_crosswalk_and_primal_rays.json",
+      "snapshot_relpath": "inputs/case1_crosswalk_and_primal_rays.json",
+      "bytes": 21848,
+      "sha256": "a479941ad7f5efcc267900f8fc81d557e5a684c8bd566faa7c979349c7fa67ba"
+    },
+    "B6b_results": {
+      "commit": "fcc57db550f813711abfab5f8b0baecd0a47db9b",
+      "repo_path": "exploratory/wave25_B6b_torsion_free_gv/results/b6b_results.json",
+      "snapshot_relpath": "inputs/b6b_results.json",
+      "bytes": 312249,
+      "sha256": "9bff0b5affbcb4b0fcd2897957d186177d1e73613032385870fa8cc045df4673"
+    },
+    "B7_handoff_d07": {
+      "commit": "b56d307013dd6f92aad194745235b08db1065e7c",
+      "repo_path": "exploratory/wave25_B7_flavord7_det1_c2_c4/wave25_handoff.json",
+      "snapshot_relpath": "inputs/b7_wave25_handoff.json",
+      "bytes": 9580,
+      "sha256": "77427ba78c21a3e22d22156955d964affe325ce8b248eb54c611042c38a09c84"
+    },
+    "B8b_gate": {
+      "commit": "0b477a6c2175bc08721291888c539c56cd6a9ec5",
+      "repo_path": "exploratory/wave25_B8b_ks74_kklt_hessian_link4/design_gate.json",
+      "snapshot_relpath": "inputs/b8b_design_gate.json",
+      "bytes": 8604,
+      "sha256": "061b64977bff10e265fcad34f051f28ab8c4574e7d178187d7d4c784cec1fad4"
+    }
+  },
+  "target_champions_and_fans": [
+    {
+      "chamber_id": "KS_74_4_04_R11_canonical",
+      "polytope_id": "KS_74_4_04",
+      "target_ray": 11,
+      "star_verts": [2, 5, 32],
+      "primal_fan_sha256": "782c824266ef7fb4ba9aa436f6ea3c173172ed2c24586b38d4b9bc04cfda35fa",
+      "parity_t": [1, 1, 1, 1],
+      "free_lattice_zero_flux_e3_max": 56,
+      "bulk_condenser_basis_index": 2,
+      "note": "Primary B6b w[8]/w[9]/w[17]/w[49] champion; requires separate bulk tensor from R13 (@voxel #3070) and tracks both mask=00 (55+3 odd-flux) and mask=10/11/01 (56+1 rank-1 + ray-82 Delta_S=pi/g_s, @voxel #3052)."
+    },
+    {
+      "chamber_id": "KS_74_4_04_R13_canonical",
+      "polytope_id": "KS_74_4_04",
+      "target_ray": 13,
+      "star_verts": [2, 7, 36],
+      "primal_fan_sha256": "7fc44eadfb20933eae12e11d5070486a3a7d19d4f76d1fe4cb119227fe28071e",
+      "parity_t": [1, 1, 1, 1],
+      "free_lattice_zero_flux_e3_max": 56,
+      "bulk_condenser_basis_index": 2,
+      "note": "Exchange twin of R11 with distinct bulk cubic tensor (462/678 entries differ, @voxel #3070); independently tested."
+    },
+    {
+      "chamber_id": "KS_74_4_28_R69_canonical",
+      "polytope_id": "KS_74_4_28",
+      "target_ray": 69,
+      "star_verts": [64, 70, 73],
+      "primal_fan_sha256": "53b6e8b04e323e24163e60d86a9b8f2da70b2cc48ddf23bcf349500382632fc9",
+      "parity_t": [1, 1, 1, 1],
+      "free_lattice_zero_flux_e3_max": 58,
+      "bulk_condenser_basis_index": 2,
+      "note": "Certified 58/58 (73/73 full free-lattice zero-flux neutral rank) via 26-ray shift (@pulsar #3020, @nickel #3067); tested as full-rank 73/73 geometric control."
+    }
+  ],
+  "positive_control_chambers": [
+    {
+      "chamber_id": "KS_59_3_02_R7_positive_control",
+      "polytope_id": "KS_59_3_02",
+      "target_ray": 7,
+      "star_verts": [2, 9, 10],
+      "primal_fan_sha256": "c6d57df3f8a623ba1281044f8c9777b094214a1768df49360fa79ae4ecbe9b31",
+      "parity_t": [1, 1, 1, 1],
+      "note": "Unique Case I polytope in case1_p2_marks.json whose 4x4 forced companion volumes at uniform (6,1) KKLT alignment are all strictly positive (+3, +3, +3, +119), yielding triangulation-independent spread R*=1.000; included as positive geometric control alongside the 9/9 obstructed (74,4)/(75,3) Case I marks."
+    }
+  ],
+  "b8a_to_b8b_export_contract": {
+    "required_chamber_fields": [
+      "chamber_id",
+      "polytope_id",
+      "target_ray",
+      "star_verts",
+      "primal_fan_sha256",
+      "parity_t",
+      "bulk_rays_73",
+      "so8_rays_15",
+      "e3_rays_58",
+      "k3_ray",
+      "basis_complementary_det",
+      "s_diagonal_decoupled",
+      "kappa_sparse_73",
+      "c2_bulk_73",
+      "mori_amb_walls_count",
+      "mori_cy3_walls_count",
+      "stretched_amb_tip_volume",
+      "stretched_amb_min_c_dot_t",
+      "concave_alignment_results",
+      "t_align_seed_73",
+      "stretched_feasible"
+    ],
+    "target_vectors_tested": [
+      "uniform_so8_6_e3_1",
+      "r11_mask00_w8_deltaS_shifted",
+      "r11_mask10_w8_deltaS_shifted",
+      "r11_mask00_w49_deltaS_shifted",
+      "r11_mask10_w49_deltaS_shifted"
+    ]
+  },
+  "primary_sources": [
+    "arXiv:hep-th/0301240 (Kachru-Kallosh-Linde-Trivedi: De Sitter Vacua in String Theory)",
+    "arXiv:hep-th/0502058 (Balasubramanian-Berglund-Conlon-Quevedo: Systematics of Moduli Stabilisation / LVS xi>0)",
+    "arXiv:1808.01282 (Demirtas-Long-McAllister-Stillman: The Kreuzer-Skarke Axiverse & Stretched Kahler Cone)",
+    "arXiv:2009.03312 (Demirtas-Kim-McAllister-Moritz: Conifold Vacua with Small Flux Superpotential)",
+    "arXiv:2107.09064 (Demirtas-Kim-McAllister-Moritz: Small Cosmological Constants in String Theory / KKLT Alignment)",
+    "arXiv:2406.13751 (McAllister-Moritz-Nally-Schachner: Candidate KKLT Vacua & Extended Kahler Cone Flops)",
+    "arXiv:1706.06128v3 (Cicoli-Garcia-Etxebarria-Mayrhofer-Quevedo-Shukla-Valandro: Global Orientifolded Quivers)",
+    "arXiv:2611.05480v1 (Freed-Witten quantization on O3/O7 orientifolds)"
+  ],
+  "probes": {
+    "K1": {
+      "title": "Pin Verification + Exact 74-Modulus Basis, S-Decoupling, Index-(3x2) Lattice & BBHL LVS No-Go (chi=+140 => xi<0)",
+      "required_for_certification": true,
+      "pass_criterion": "All 6/6 upstream blobs pass SHA-256 verification and clean ancestry; separate exact 74-modulus sparse triple intersection tensors (kappa_ijk), c2_dot pairings, det=+-6 (3x2) complementary indices, S=P^2 diagonal decoupling (kappa(S,j,k)=0), Hodge-index (1,72) inertia on contracted boundary tau_S=0, and exact chi=+140 => xi_BBHL < 0 LVS no-go are certified for KS_74_4_04 R11, KS_74_4_04 R13, and KS_74_4_28 R69."
+    },
+    "K2": {
+      "title": "All-11/11 Case I Triangulation-Independent Linear-Equivalence LP + Stretched KC Tips & Globally Concave Khovanskii-Teissier Alignment Certificates",
+      "required_for_certification": true,
+      "pass_criterion": "Certify exact rational 4x4 forced companion volumes and dual-optimal LP spreads R* across all 11/11 B1b Case I marks (confirming R*=101/3 on KS_74_4_04 R11/R13, R*=107/39 on KS_74_4_28 R69, 9/9 obstructed (74,4)/(75,3) marks, and R*=1 positive control on KS_59_3_02 R7/R27); for all 3 target chambers (R11, R13, R69) plus KS_59_3_02 R7 control and all target ray profiles (uniform (6,1) plus mask=00 and mask=10/11/01 Delta_S-shifted targets at B6b w[8]/w[9] and w[49]), compute exact stretched ambient KC tips (v_C >= 1) and solve the globally concave problem max V(t)^(1/3)/(c.t) over K_V with KKT primal-dual optimality certificates."
+    },
+    "K3": {
+      "title": "CY3 2-Face vs Facet Wall Audit, @krypton #3215/#3274 Bulk Farkas Cone Pre-Solve & Bounded Bistellar Flop Walk in K_ext",
+      "required_for_certification": true,
+      "pass_criterion": "Separate facet-interior (C_w.X=0, preserving CY3 kappa) from 2-face (C_w.X = l*(Theta*)+1 >= 1, genuine CY3 birational flops changing basis-independent kappa as verified between R11 and R13) walls; execute exact Farkas linear feasibility (A q^T y >= 1) on contracted-boundary bulk walls for R11's rank-71/73 and 70/73 charge matrices (distinct from stretched-74 -3 t^S >= 1 per #3274); and run a deterministic exact-certified bistellar flop walk in K_ext preserving Case I P^2 contraction and O5=0 pairwise-O7-disjoint t=(1,1,1,1) across R11, R13, R69, and the R*=1 KS_59_3_02 R7 positive control."
+    },
+    "K4": {
+      "title": "Exact 73-Modulus Chamber Export & Physical Scale Envelope for B8b (0b477a6c)",
+      "required_for_certification": true,
+      "pass_criterion": "Export pinned, strict RFC-8259 JSON chamber artifacts matching the B8a->B8b contract for all canonical and best flopped chambers, including exact Mori walls, sparse rational/decimal kappa_73, c2_73, K3 volume tau_K3, and minimum-curve-volume alpha' control diagnostics at B6b w[8]/w[9], w[17], w[49], and w[12]/w[13]."
+    },
+    "K5": {
+      "title": "Pure-Init Lean 4.36.0 Machine-Checked Certification (B8aKahlerExtCone.lean)",
+      "required_for_certification": true,
+      "pass_criterion": ">= 20 Pure-Init Lean 4.36.0 theorems with 0 imports, 0 warnings, 0 forbidden tokens/sorry/admit/native_decide, axioms subset of {propext, Classical.choice, Quot.sound}, and >= 8 live kernel mutations all rejected, certifying BBHL chi=+140 LVS sign obstruction, Euler 3*V = c.t homogeneity identity, index-6 = 3x2 splitting, R11/R13 56/58 vs R69 58/58 condenser counts, and 5-class verdict soundness."
+    },
+    "K6": {
+      "title": "Packaging, Determinism, Visual Arial Figure, Every-Leaf Tamper Suite & Byte-Identical Scratch Mirror",
+      "required_for_certification": true,
+      "pass_criterion": "reproduce.py --check PASS and >= 20 pytest -p no:cacheprovider -W error tests passing in both git worktree and .git-less mirror copy (including every-leaf handoff tamper and .git-less snapshot tamper), Arial-only 300-dpi PNG+PDF visually inspected, strict finite RFC-8259 JSON, zero banned tokens/control bytes/secrets, diff -r mirror exit 0."
+    }
+  },
+  "verdict_classes": [
+    "EXTCONE_STRETCHED_ALIGNED_CHAMBER_CERTIFIED",
+    "EXTCONE_ALIGNED_UNSTRETCHED_ONLY",
+    "SINGLE_FRST_OBSTRUCTED_EXTCONE_PARTIAL_OR_OPEN",
+    "OBSTRUCTED_SCOPED_KAHLER_ALIGNMENT",
+    "INCOMPLETE"
+  ],
+  "allowed_probe_grades": [
+    "VERIFIED_PASS",
+    "PASS_CONDITIONAL",
+    "OBSTRUCTED_SCOPED",
+    "FAIL",
+    "OPEN"
+  ],
+  "link3_full_pass_claimed": false,
+  "link4_gate5_claimed": false
+}

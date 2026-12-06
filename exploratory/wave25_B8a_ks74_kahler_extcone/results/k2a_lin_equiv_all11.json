@@ -1,0 +1,2581 @@
+{
+  "h11_ge_74_marks_total": 9,
+  "h11_ge_74_marks_triangulation_independently_obstructed": 9,
+  "headline_summary": {
+    "KS_59_3_02_R7_exact_spread": "1",
+    "KS_59_3_02_R7_forced_comp": [
+      "3",
+      "3",
+      "3",
+      "120"
+    ],
+    "KS_74_4_04_R11_dual_m": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "KS_74_4_04_R11_exact_spread": "101/3",
+    "KS_74_4_04_R13_exact_spread": "101/3",
+    "KS_74_4_28_R69_dual_m": [
+      2,
+      -1,
+      1,
+      2
+    ],
+    "KS_74_4_28_R69_exact_spread": "107/39"
+  },
+  "pin_audit": {
+    "all_pins_verified": true,
+    "ancestry": {
+      "anchor_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+      "anchor_verified": true,
+      "in_git_repo": true,
+      "quarantine_clear": true,
+      "quarantine_rc": {
+        "417c8be": 1,
+        "a0a5f68": 1,
+        "c3c4dca": 1
+      }
+    },
+    "frozen_design_gate_sha256": "011a483758cbb25b7fdba89b1c62c9e8738675fb26718b650e4ce4c37303f01d",
+    "frozen_verdict_py_sha256": "604bcc8a49e1f4ac16ef6e140e0a1ab6cc45b9430fd9c18d97d6be689b167a46",
+    "pins": {
+      "B1b_case1_marks": {
+        "bytes": 117398,
+        "commit": "2ed764adc392ed800f3924f06ce0c485ca501971",
+        "frozen_gate_match": true,
+        "git_blob_verified": true,
+        "repo_path": "exploratory/wave25_B1b_moritz_trilayer_screen/case1_p2_marks.json",
+        "sha256": "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb",
+        "snapshot_relpath": "inputs/case1_p2_marks.json"
+      },
+      "B1b_handoff": {
+        "bytes": 72112,
+        "commit": "3c81f81b27250e5a2b4920796e80411b5b11764d",
+        "frozen_gate_match": true,
+        "git_blob_verified": true,
+        "repo_path": "exploratory/wave25_B1b_moritz_trilayer_screen/b1b_to_b2_handoff.json",
+        "sha256": "bbb78f428d014a9a4d165ef5c48e52717ee0a07c2ded032a8f68343068faf1c8",
+        "snapshot_relpath": "inputs/b1b_to_b2_handoff.json"
+      },
+      "B2_case1_crosswalk": {
+        "bytes": 21848,
+        "commit": "836d600fce02cc7788b7dc4fd63da2e4d955b98f",
+        "frozen_gate_match": true,
+        "git_blob_verified": true,
+        "repo_path": "exploratory/wave25_B2_ks_pfv_chirality/case1_crosswalk_and_primal_rays.json",
+        "sha256": "a479941ad7f5efcc267900f8fc81d557e5a684c8bd566faa7c979349c7fa67ba",
+        "snapshot_relpath": "inputs/case1_crosswalk_and_primal_rays.json"
+      },
+      "B6b_results": {
+        "bytes": 312249,
+        "commit": "fcc57db550f813711abfab5f8b0baecd0a47db9b",
+        "frozen_gate_match": true,
+        "git_blob_verified": true,
+        "repo_path": "exploratory/wave25_B6b_torsion_free_gv/results/b6b_results.json",
+        "sha256": "9bff0b5affbcb4b0fcd2897957d186177d1e73613032385870fa8cc045df4673",
+        "snapshot_relpath": "inputs/b6b_results.json"
+      },
+      "B7_handoff_d07": {
+        "bytes": 9580,
+        "commit": "b56d307013dd6f92aad194745235b08db1065e7c",
+        "frozen_gate_match": true,
+        "git_blob_verified": true,
+        "repo_path": "exploratory/wave25_B7_flavord7_det1_c2_c4/wave25_handoff.json",
+        "sha256": "77427ba78c21a3e22d22156955d964affe325ce8b248eb54c611042c38a09c84",
+        "snapshot_relpath": "inputs/b7_wave25_handoff.json"
+      },
+      "B8b_gate": {
+        "bytes": 8604,
+        "commit": "0b477a6c2175bc08721291888c539c56cd6a9ec5",
+        "frozen_gate_match": true,
+        "git_blob_verified": true,
+        "repo_path": "exploratory/wave25_B8b_ks74_kklt_hessian_link4/design_gate.json",
+        "sha256": "061b64977bff10e265fcad34f051f28ab8c4574e7d178187d7d4c784cec1fad4",
+        "snapshot_relpath": "inputs/b8b_design_gate.json"
+      }
+    },
+    "verified_pins_count": 6
+  },
+  "probe": "K2a",
+  "records": [
+    {
+      "active_count": 78,
+      "bulk_count": 73,
+      "chi": 140,
+      "complementary_4x4_det": 6,
+      "e3_count": 58,
+      "exact_dual_certificate": {
+        "admissible_non_bulk_le_0": true,
+        "certified_ratio_exact": "101/3",
+        "certified_ratio_float": 33.666666666666664,
+        "m": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "neg_bulk_N_weight_sum": 202,
+        "neg_e3_count": 45,
+        "neg_e3_weight_sum": 70,
+        "neg_so8_count": 11,
+        "neg_so8_weight_sum": 22,
+        "non_bulk_weights": {
+          "11": -2,
+          "2": -2,
+          "32": -2,
+          "5": -2,
+          "99": 0
+        },
+        "pos_bulk_N_weight_sum": 6,
+        "pos_e3_only": true,
+        "pos_rays": [
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 78,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 79,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 80,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 81,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 82,
+            "weight": 2
+          }
+        ],
+        "pos_rays_count": 5
+      },
+      "exact_min_kklt_spread": "101/3",
+      "exact_primal_witness": {
+        "basic_rays": [
+          65,
+          69,
+          99
+        ],
+        "exact_strong_duality_certified": true,
+        "linear_equivalence_residual_exact": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "primal_max_ratio_exact": "101/3",
+        "primal_min_ratio_exact": "1",
+        "tau_S_exact": "0",
+        "tau_by_ray": {
+          "1": "6",
+          "10": "1",
+          "11": "0",
+          "12": "1",
+          "13": "6",
+          "14": "1",
+          "15": "6",
+          "16": "1",
+          "17": "1",
+          "18": "1",
+          "19": "1",
+          "2": "0",
+          "20": "1",
+          "21": "1",
+          "22": "1",
+          "23": "1",
+          "24": "1",
+          "25": "6",
+          "26": "1",
+          "27": "6",
+          "28": "1",
+          "29": "6",
+          "3": "6",
+          "30": "1",
+          "31": "6",
+          "32": "0",
+          "33": "1",
+          "34": "1",
+          "35": "1",
+          "36": "1",
+          "37": "6",
+          "38": "1",
+          "39": "6",
+          "4": "1",
+          "40": "1",
+          "41": "1",
+          "42": "1",
+          "43": "1",
+          "46": "1",
+          "47": "1",
+          "5": "0",
+          "52": "1",
+          "53": "1",
+          "58": "1",
+          "59": "1",
+          "6": "1",
+          "62": "1",
+          "63": "1",
+          "64": "1",
+          "65": "25/2",
+          "66": "1",
+          "68": "1",
+          "69": "21/2",
+          "7": "1",
+          "73": "6",
+          "74": "1",
+          "76": "1",
+          "77": "6",
+          "78": "101/3",
+          "79": "101/3",
+          "8": "1",
+          "80": "101/3",
+          "81": "101/3",
+          "82": "101/3",
+          "83": "1",
+          "84": "1",
+          "85": "1",
+          "88": "1",
+          "89": "1",
+          "9": "6",
+          "92": "1",
+          "93": "1",
+          "94": "1",
+          "95": "1",
+          "96": "1",
+          "97": "1",
+          "98": "1",
+          "99": "931/3"
+        }
+      },
+      "forced_comp_volumes_equal_1_1_tauS0": [
+        "-94",
+        "98",
+        "-47",
+        "18"
+      ],
+      "forced_comp_volumes_uniform_6_1_tauS0": [
+        "-637/3",
+        "659/3",
+        "-316/3",
+        "38"
+      ],
+      "h11": 74,
+      "h21": 4,
+      "k3_coord": [
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "k3_ray": 99,
+      "lp_min_kklt_spread_tauS_eq_0": 33.66666666666666,
+      "lp_min_kklt_spread_tauS_ge_0": 33.66666666666666,
+      "mark_id": "KS_74_4_04_CASE1_R11_782c8242",
+      "parent_polytope_id": "KS_74_4_04",
+      "parity_t": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "primal_fan_sha256": "782c824266ef7fb4ba9aa436f6ea3c173172ed2c24586b38d4b9bc04cfda35fa",
+      "so8_count": 15,
+      "star_verts": [
+        2,
+        5,
+        32
+      ],
+      "target_ray": 11,
+      "triangulation_independent_obstructed": true,
+      "uniform_6_1_all_comp_strictly_positive": false,
+      "uniform_6_1_feasible_in_linear_equiv": false
+    },
+    {
+      "active_count": 78,
+      "bulk_count": 73,
+      "chi": 140,
+      "complementary_4x4_det": -6,
+      "e3_count": 58,
+      "exact_dual_certificate": {
+        "admissible_non_bulk_le_0": true,
+        "certified_ratio_exact": "101/3",
+        "certified_ratio_float": 33.666666666666664,
+        "m": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "neg_bulk_N_weight_sum": 202,
+        "neg_e3_count": 45,
+        "neg_e3_weight_sum": 70,
+        "neg_so8_count": 11,
+        "neg_so8_weight_sum": 22,
+        "non_bulk_weights": {
+          "13": -2,
+          "2": -2,
+          "36": -2,
+          "7": -2,
+          "99": 0
+        },
+        "pos_bulk_N_weight_sum": 6,
+        "pos_e3_only": true,
+        "pos_rays": [
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 78,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 79,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 80,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 81,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 82,
+            "weight": 2
+          }
+        ],
+        "pos_rays_count": 5
+      },
+      "exact_min_kklt_spread": "101/3",
+      "exact_primal_witness": {
+        "basic_rays": [
+          65,
+          73,
+          99
+        ],
+        "exact_strong_duality_certified": true,
+        "linear_equivalence_residual_exact": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "primal_max_ratio_exact": "101/3",
+        "primal_min_ratio_exact": "1",
+        "tau_S_exact": "0",
+        "tau_by_ray": {
+          "1": "6",
+          "10": "1",
+          "11": "6",
+          "12": "1",
+          "13": "0",
+          "14": "1",
+          "15": "6",
+          "16": "1",
+          "17": "1",
+          "18": "1",
+          "19": "1",
+          "2": "0",
+          "20": "1",
+          "21": "1",
+          "22": "1",
+          "23": "1",
+          "24": "1",
+          "25": "6",
+          "26": "1",
+          "27": "6",
+          "28": "1",
+          "29": "6",
+          "3": "6",
+          "30": "1",
+          "31": "6",
+          "32": "1",
+          "33": "1",
+          "34": "1",
+          "35": "1",
+          "36": "0",
+          "37": "6",
+          "38": "1",
+          "39": "6",
+          "4": "1",
+          "40": "1",
+          "41": "1",
+          "42": "1",
+          "43": "1",
+          "46": "1",
+          "47": "1",
+          "5": "1",
+          "52": "1",
+          "53": "1",
+          "58": "1",
+          "59": "1",
+          "6": "1",
+          "62": "1",
+          "63": "1",
+          "64": "1",
+          "65": "25/2",
+          "66": "1",
+          "68": "1",
+          "69": "6",
+          "7": "0",
+          "73": "21/2",
+          "74": "1",
+          "76": "1",
+          "77": "6",
+          "78": "101/3",
+          "79": "101/3",
+          "8": "1",
+          "80": "101/3",
+          "81": "101/3",
+          "82": "101/3",
+          "83": "1",
+          "84": "1",
+          "85": "1",
+          "88": "1",
+          "89": "1",
+          "9": "6",
+          "92": "1",
+          "93": "1",
+          "94": "1",
+          "95": "1",
+          "96": "1",
+          "97": "1",
+          "98": "1",
+          "99": "931/3"
+        }
+      },
+      "forced_comp_volumes_equal_1_1_tauS0": [
+        "-94",
+        "98",
+        "-47",
+        "18"
+      ],
+      "forced_comp_volumes_uniform_6_1_tauS0": [
+        "-637/3",
+        "659/3",
+        "-316/3",
+        "38"
+      ],
+      "h11": 74,
+      "h21": 4,
+      "k3_coord": [
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "k3_ray": 99,
+      "lp_min_kklt_spread_tauS_eq_0": 33.66666666666666,
+      "lp_min_kklt_spread_tauS_ge_0": 33.66666666666666,
+      "mark_id": "KS_74_4_04_CASE1_R13_7fc44ead",
+      "parent_polytope_id": "KS_74_4_04",
+      "parity_t": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "primal_fan_sha256": "7fc44eadfb20933eae12e11d5070486a3a7d19d4f76d1fe4cb119227fe28071e",
+      "so8_count": 15,
+      "star_verts": [
+        2,
+        7,
+        36
+      ],
+      "target_ray": 13,
+      "triangulation_independent_obstructed": true,
+      "uniform_6_1_all_comp_strictly_positive": false,
+      "uniform_6_1_feasible_in_linear_equiv": false
+    },
+    {
+      "active_count": 78,
+      "bulk_count": 73,
+      "chi": 140,
+      "complementary_4x4_det": 6,
+      "e3_count": 58,
+      "exact_dual_certificate": {
+        "admissible_non_bulk_le_0": true,
+        "certified_ratio_exact": "450/59",
+        "certified_ratio_float": 7.627118644067797,
+        "m": [
+          4,
+          3,
+          0,
+          1
+        ],
+        "neg_bulk_N_weight_sum": 450,
+        "neg_e3_count": 42,
+        "neg_e3_weight_sum": 150,
+        "neg_so8_count": 11,
+        "neg_so8_weight_sum": 50,
+        "non_bulk_weights": {
+          "20": -4,
+          "26": -4,
+          "27": -3,
+          "4": -5,
+          "97": 0
+        },
+        "pos_bulk_N_weight_sum": 59,
+        "pos_e3_only": false,
+        "pos_rays": [
+          {
+            "N": 6,
+            "kind": "SO8",
+            "ray": 66,
+            "weight": 2
+          },
+          {
+            "N": 6,
+            "kind": "SO8",
+            "ray": 79,
+            "weight": 4
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 61,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 69,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 71,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 72,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 73,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 74,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 76,
+            "weight": 3
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 77,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 78,
+            "weight": 3
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 80,
+            "weight": 5
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 94,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 96,
+            "weight": 2
+          }
+        ],
+        "pos_rays_count": 14
+      },
+      "exact_min_kklt_spread": "450/59",
+      "exact_primal_witness": {
+        "basic_rays": [
+          70,
+          48,
+          97
+        ],
+        "exact_strong_duality_certified": true,
+        "linear_equivalence_residual_exact": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "primal_max_ratio_exact": "450/59",
+        "primal_min_ratio_exact": "1",
+        "tau_S_exact": "0",
+        "tau_by_ray": {
+          "1": "6",
+          "10": "1",
+          "11": "1",
+          "12": "1",
+          "13": "1",
+          "14": "1",
+          "15": "1",
+          "16": "6",
+          "17": "1",
+          "18": "6",
+          "19": "1",
+          "2": "1",
+          "20": "0",
+          "21": "1",
+          "22": "6",
+          "23": "1",
+          "24": "1",
+          "25": "1",
+          "26": "0",
+          "27": "0",
+          "28": "6",
+          "29": "1",
+          "3": "6",
+          "30": "6",
+          "31": "1",
+          "32": "1",
+          "33": "1",
+          "34": "1",
+          "35": "1",
+          "36": "1",
+          "37": "1",
+          "4": "0",
+          "42": "1",
+          "43": "1",
+          "48": "224/59",
+          "49": "1",
+          "5": "6",
+          "52": "1",
+          "53": "1",
+          "54": "1",
+          "55": "6",
+          "56": "1",
+          "57": "6",
+          "58": "1",
+          "6": "1",
+          "61": "450/59",
+          "62": "6",
+          "66": "2700/59",
+          "67": "1",
+          "69": "450/59",
+          "7": "6",
+          "70": "4167/118",
+          "71": "450/59",
+          "72": "450/59",
+          "73": "450/59",
+          "74": "450/59",
+          "76": "450/59",
+          "77": "450/59",
+          "78": "450/59",
+          "79": "2700/59",
+          "8": "1",
+          "80": "450/59",
+          "81": "1",
+          "82": "1",
+          "83": "1",
+          "84": "1",
+          "85": "1",
+          "88": "1",
+          "89": "1",
+          "9": "1",
+          "90": "1",
+          "91": "1",
+          "92": "1",
+          "93": "1",
+          "94": "450/59",
+          "95": "1",
+          "96": "450/59",
+          "97": "36805/118"
+        }
+      },
+      "forced_comp_volumes_equal_1_1_tauS0": [
+        "-107/6",
+        "-245/6",
+        "163/6",
+        "55/2"
+      ],
+      "forced_comp_volumes_uniform_6_1_tauS0": [
+        "-247/6",
+        "-565/6",
+        "383/6",
+        "125/2"
+      ],
+      "h11": 74,
+      "h21": 4,
+      "k3_coord": [
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "k3_ray": 97,
+      "lp_min_kklt_spread_tauS_eq_0": 7.627118644067796,
+      "lp_min_kklt_spread_tauS_ge_0": 7.627118644067796,
+      "mark_id": "KS_74_4_05_CASE1_R20_0025d17b",
+      "parent_polytope_id": "KS_74_4_05",
+      "parity_t": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "primal_fan_sha256": "0025d17b050ccc6447728ccb163a0f63e4b1ca838e8094fd4c1fafe1e374af38",
+      "so8_count": 15,
+      "star_verts": [
+        4,
+        26,
+        27
+      ],
+      "target_ray": 20,
+      "triangulation_independent_obstructed": true,
+      "uniform_6_1_all_comp_strictly_positive": false,
+      "uniform_6_1_feasible_in_linear_equiv": false
+    },
+    {
+      "active_count": 78,
+      "bulk_count": 73,
+      "chi": 140,
+      "complementary_4x4_det": 6,
+      "e3_count": 58,
+      "exact_dual_certificate": {
+        "admissible_non_bulk_le_0": true,
+        "certified_ratio_exact": "15/2",
+        "certified_ratio_float": 7.5,
+        "m": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "neg_bulk_N_weight_sum": 165,
+        "neg_e3_count": 39,
+        "neg_e3_weight_sum": 57,
+        "neg_so8_count": 9,
+        "neg_so8_weight_sum": 18,
+        "non_bulk_weights": {
+          "18": -2,
+          "23": -2,
+          "24": -2,
+          "4": -2,
+          "97": 0
+        },
+        "pos_bulk_N_weight_sum": 22,
+        "pos_e3_only": false,
+        "pos_rays": [
+          {
+            "N": 6,
+            "kind": "SO8",
+            "ray": 79,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 71,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 72,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 73,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 74,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 76,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 77,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 78,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 80,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 96,
+            "weight": 1
+          }
+        ],
+        "pos_rays_count": 10
+      },
+      "exact_min_kklt_spread": "15/2",
+      "exact_primal_witness": {
+        "basic_rays": [
+          70,
+          94,
+          97
+        ],
+        "exact_strong_duality_certified": true,
+        "linear_equivalence_residual_exact": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "primal_max_ratio_exact": "15/2",
+        "primal_min_ratio_exact": "1",
+        "tau_S_exact": "0",
+        "tau_by_ray": {
+          "1": "6",
+          "10": "1",
+          "11": "1",
+          "12": "1",
+          "13": "1",
+          "14": "1",
+          "15": "1",
+          "16": "6",
+          "17": "1",
+          "18": "0",
+          "19": "1",
+          "2": "1",
+          "20": "6",
+          "21": "1",
+          "22": "6",
+          "23": "0",
+          "24": "0",
+          "25": "1",
+          "26": "1",
+          "27": "1",
+          "28": "6",
+          "29": "1",
+          "3": "6",
+          "30": "6",
+          "31": "1",
+          "32": "1",
+          "33": "1",
+          "34": "1",
+          "35": "1",
+          "36": "1",
+          "37": "1",
+          "4": "0",
+          "42": "1",
+          "43": "1",
+          "48": "1",
+          "49": "1",
+          "5": "6",
+          "52": "1",
+          "53": "1",
+          "54": "1",
+          "55": "6",
+          "56": "1",
+          "57": "6",
+          "58": "1",
+          "6": "1",
+          "61": "1",
+          "62": "6",
+          "66": "45",
+          "67": "1",
+          "69": "15/2",
+          "7": "6",
+          "70": "32",
+          "71": "15/2",
+          "72": "15/2",
+          "73": "15/2",
+          "74": "15/2",
+          "76": "15/2",
+          "77": "15/2",
+          "78": "15/2",
+          "79": "45",
+          "8": "1",
+          "80": "15/2",
+          "81": "1",
+          "82": "1",
+          "83": "1",
+          "84": "1",
+          "85": "1",
+          "88": "1",
+          "89": "1",
+          "9": "1",
+          "90": "1",
+          "91": "1",
+          "92": "1",
+          "93": "1",
+          "94": "7/2",
+          "95": "1",
+          "96": "15/2",
+          "97": "593/2"
+        }
+      },
+      "forced_comp_volumes_equal_1_1_tauS0": [
+        "-107/6",
+        "49/6",
+        "-131/6",
+        "55/2"
+      ],
+      "forced_comp_volumes_uniform_6_1_tauS0": [
+        "-247/6",
+        "89/6",
+        "-271/6",
+        "125/2"
+      ],
+      "h11": 74,
+      "h21": 4,
+      "k3_coord": [
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "k3_ray": 97,
+      "lp_min_kklt_spread_tauS_eq_0": 7.5,
+      "lp_min_kklt_spread_tauS_ge_0": 7.5,
+      "mark_id": "KS_74_4_05_CASE1_R18_d1fe1527",
+      "parent_polytope_id": "KS_74_4_05",
+      "parity_t": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "primal_fan_sha256": "d1fe15274a4c217ef83359f155f3f7dd77a18b9a860b613f7901abc4e0362117",
+      "so8_count": 15,
+      "star_verts": [
+        4,
+        23,
+        24
+      ],
+      "target_ray": 18,
+      "triangulation_independent_obstructed": true,
+      "uniform_6_1_all_comp_strictly_positive": false,
+      "uniform_6_1_feasible_in_linear_equiv": false
+    },
+    {
+      "active_count": 78,
+      "bulk_count": 73,
+      "chi": 140,
+      "complementary_4x4_det": 6,
+      "e3_count": 58,
+      "exact_dual_certificate": {
+        "admissible_non_bulk_le_0": true,
+        "certified_ratio_exact": "107/39",
+        "certified_ratio_float": 2.7435897435897436,
+        "m": [
+          2,
+          -1,
+          1,
+          2
+        ],
+        "neg_bulk_N_weight_sum": 214,
+        "neg_e3_count": 30,
+        "neg_e3_weight_sum": 70,
+        "neg_so8_count": 7,
+        "neg_so8_weight_sum": 24,
+        "non_bulk_weights": {
+          "64": -3,
+          "69": -2,
+          "70": 0,
+          "73": -3,
+          "96": 0
+        },
+        "pos_bulk_N_weight_sum": 78,
+        "pos_e3_only": false,
+        "pos_rays": [
+          {
+            "N": 6,
+            "kind": "SO8",
+            "ray": 7,
+            "weight": 2
+          },
+          {
+            "N": 6,
+            "kind": "SO8",
+            "ray": 27,
+            "weight": 2
+          },
+          {
+            "N": 6,
+            "kind": "SO8",
+            "ray": 40,
+            "weight": 2
+          },
+          {
+            "N": 6,
+            "kind": "SO8",
+            "ray": 71,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 2,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 4,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 9,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 11,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 13,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 16,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 22,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 24,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 34,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 43,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 47,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 55,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 58,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 62,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 66,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 75,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 79,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 82,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 85,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 88,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 93,
+            "weight": 1
+          }
+        ],
+        "pos_rays_count": 25
+      },
+      "exact_min_kklt_spread": "107/39",
+      "exact_primal_witness": {
+        "basic_rays": [
+          1,
+          10,
+          96
+        ],
+        "exact_strong_duality_certified": true,
+        "linear_equivalence_residual_exact": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "primal_max_ratio_exact": "107/39",
+        "primal_min_ratio_exact": "1",
+        "tau_S_exact": "0",
+        "tau_by_ray": {
+          "1": "551/39",
+          "10": "551/39",
+          "11": "107/39",
+          "12": "1",
+          "13": "107/39",
+          "14": "1",
+          "16": "107/39",
+          "17": "1",
+          "2": "107/39",
+          "20": "1",
+          "22": "107/39",
+          "23": "1",
+          "24": "107/39",
+          "25": "6",
+          "26": "1",
+          "27": "214/13",
+          "28": "1",
+          "3": "1",
+          "31": "6",
+          "34": "107/39",
+          "35": "1",
+          "38": "6",
+          "39": "1",
+          "4": "107/39",
+          "40": "214/13",
+          "41": "1",
+          "42": "1",
+          "43": "107/39",
+          "44": "1",
+          "47": "107/39",
+          "48": "1",
+          "5": "6",
+          "52": "1",
+          "55": "107/39",
+          "56": "1",
+          "57": "1",
+          "58": "107/39",
+          "59": "6",
+          "6": "107/39",
+          "60": "1",
+          "61": "6",
+          "62": "107/39",
+          "63": "1",
+          "64": "0",
+          "65": "1",
+          "66": "107/39",
+          "67": "6",
+          "68": "1",
+          "69": "0",
+          "7": "214/13",
+          "70": "0",
+          "71": "214/13",
+          "72": "1",
+          "73": "0",
+          "74": "1",
+          "75": "107/39",
+          "76": "6",
+          "77": "1",
+          "78": "6",
+          "79": "107/39",
+          "8": "1",
+          "80": "1",
+          "81": "1",
+          "82": "107/39",
+          "83": "1",
+          "84": "1",
+          "85": "107/39",
+          "86": "1",
+          "87": "1",
+          "88": "107/39",
+          "89": "1",
+          "9": "107/39",
+          "90": "1",
+          "91": "1",
+          "93": "107/39",
+          "94": "1",
+          "95": "1",
+          "96": "8677/39"
+        }
+      },
+      "forced_comp_volumes_equal_1_1_tauS0": [
+        "-28/3",
+        "32/3",
+        "-28/3",
+        "50"
+      ],
+      "forced_comp_volumes_uniform_6_1_tauS0": [
+        "-68/3",
+        "82/3",
+        "-68/3",
+        "115"
+      ],
+      "h11": 74,
+      "h21": 4,
+      "k3_coord": [
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "k3_ray": 96,
+      "lp_min_kklt_spread_tauS_eq_0": 2.743589743589743,
+      "lp_min_kklt_spread_tauS_ge_0": 2.743589743589743,
+      "mark_id": "KS_74_4_28_CASE1_R69_53b6e8b0",
+      "parent_polytope_id": "KS_74_4_28",
+      "parity_t": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "primal_fan_sha256": "53b6e8b04e323e24163e60d86a9b8f2da70b2cc48ddf23bcf349500382632fc9",
+      "so8_count": 15,
+      "star_verts": [
+        64,
+        70,
+        73
+      ],
+      "target_ray": 69,
+      "triangulation_independent_obstructed": true,
+      "uniform_6_1_all_comp_strictly_positive": false,
+      "uniform_6_1_feasible_in_linear_equiv": false
+    },
+    {
+      "active_count": 78,
+      "bulk_count": 73,
+      "chi": 140,
+      "complementary_4x4_det": -6,
+      "e3_count": 58,
+      "exact_dual_certificate": {
+        "admissible_non_bulk_le_0": true,
+        "certified_ratio_exact": "73/29",
+        "certified_ratio_float": 2.5172413793103448,
+        "m": [
+          2,
+          1,
+          0,
+          1
+        ],
+        "neg_bulk_N_weight_sum": 146,
+        "neg_e3_count": 30,
+        "neg_e3_weight_sum": 50,
+        "neg_so8_count": 6,
+        "neg_so8_weight_sum": 16,
+        "non_bulk_weights": {
+          "28": -3,
+          "34": -3,
+          "52": -2,
+          "77": 0,
+          "96": 0
+        },
+        "pos_bulk_N_weight_sum": 58,
+        "pos_e3_only": false,
+        "pos_rays": [
+          {
+            "N": 6,
+            "kind": "SO8",
+            "ray": 7,
+            "weight": 2
+          },
+          {
+            "N": 6,
+            "kind": "SO8",
+            "ray": 22,
+            "weight": 2
+          },
+          {
+            "N": 6,
+            "kind": "SO8",
+            "ray": 56,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 6,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 13,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 14,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 15,
+            "weight": 3
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 21,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 27,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 33,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 39,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 44,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 51,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 60,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 69,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 72,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 78,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 83,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 87,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 91,
+            "weight": 1
+          }
+        ],
+        "pos_rays_count": 20
+      },
+      "exact_min_kklt_spread": "73/29",
+      "exact_primal_witness": {
+        "basic_rays": [
+          66,
+          77,
+          96
+        ],
+        "exact_strong_duality_certified": true,
+        "linear_equivalence_residual_exact": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "primal_max_ratio_exact": "73/29",
+        "primal_min_ratio_exact": "1",
+        "tau_S_exact": "0",
+        "tau_by_ray": {
+          "1": "6",
+          "10": "1",
+          "11": "1",
+          "12": "1",
+          "13": "73/29",
+          "14": "73/29",
+          "15": "73/29",
+          "16": "6",
+          "17": "1",
+          "18": "6",
+          "19": "1",
+          "2": "1",
+          "20": "6",
+          "21": "73/29",
+          "22": "438/29",
+          "23": "1",
+          "24": "1",
+          "25": "1",
+          "26": "1",
+          "27": "73/29",
+          "28": "0",
+          "3": "6",
+          "33": "73/29",
+          "34": "0",
+          "39": "73/29",
+          "4": "1",
+          "40": "1",
+          "41": "1",
+          "42": "1",
+          "43": "1",
+          "44": "73/29",
+          "45": "6",
+          "46": "1",
+          "47": "6",
+          "48": "1",
+          "5": "6",
+          "51": "73/29",
+          "52": "0",
+          "56": "438/29",
+          "57": "1",
+          "6": "73/29",
+          "60": "73/29",
+          "61": "6",
+          "62": "1",
+          "63": "6",
+          "64": "1",
+          "65": "1",
+          "66": "175/87",
+          "67": "1",
+          "69": "73/29",
+          "7": "438/29",
+          "70": "1",
+          "72": "73/29",
+          "73": "1",
+          "74": "73/29",
+          "75": "1",
+          "76": "438/29",
+          "77": "5227/87",
+          "78": "73/29",
+          "79": "438/29",
+          "8": "1",
+          "80": "1",
+          "81": "1",
+          "82": "1",
+          "83": "73/29",
+          "84": "1",
+          "85": "1",
+          "86": "1",
+          "87": "73/29",
+          "88": "1",
+          "89": "1",
+          "9": "1",
+          "91": "73/29",
+          "92": "1",
+          "93": "1",
+          "94": "73/29",
+          "95": "1",
+          "96": "22826/87"
+        }
+      },
+      "forced_comp_volumes_equal_1_1_tauS0": [
+        "-19/3",
+        "-19/3",
+        "50/3",
+        "62"
+      ],
+      "forced_comp_volumes_uniform_6_1_tauS0": [
+        "-44/3",
+        "-44/3",
+        "115/3",
+        "142"
+      ],
+      "h11": 74,
+      "h21": 4,
+      "k3_coord": [
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "k3_ray": 96,
+      "lp_min_kklt_spread_tauS_eq_0": 2.5172413793103448,
+      "lp_min_kklt_spread_tauS_ge_0": 2.517241379310344,
+      "mark_id": "KS_74_4_29_CASE1_R52_303c02cf",
+      "parent_polytope_id": "KS_74_4_29",
+      "parity_t": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "primal_fan_sha256": "303c02cf4c114ee393c663e23f12977ac59268e8be34be0e84eb4e508f9c3d78",
+      "so8_count": 15,
+      "star_verts": [
+        28,
+        34,
+        77
+      ],
+      "target_ray": 52,
+      "triangulation_independent_obstructed": true,
+      "uniform_6_1_all_comp_strictly_positive": false,
+      "uniform_6_1_feasible_in_linear_equiv": false
+    },
+    {
+      "active_count": 78,
+      "bulk_count": 73,
+      "chi": 140,
+      "complementary_4x4_det": -6,
+      "e3_count": 58,
+      "exact_dual_certificate": {
+        "admissible_non_bulk_le_0": true,
+        "certified_ratio_exact": "249/55",
+        "certified_ratio_float": 4.527272727272727,
+        "m": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "neg_bulk_N_weight_sum": 249,
+        "neg_e3_count": 32,
+        "neg_e3_weight_sum": 81,
+        "neg_so8_count": 8,
+        "neg_so8_weight_sum": 28,
+        "non_bulk_weights": {
+          "28": -4,
+          "52": -2,
+          "57": -2,
+          "67": 0,
+          "96": 0
+        },
+        "pos_bulk_N_weight_sum": 55,
+        "pos_e3_only": false,
+        "pos_rays": [
+          {
+            "N": 6,
+            "kind": "SO8",
+            "ray": 56,
+            "weight": 2
+          },
+          {
+            "N": 6,
+            "kind": "SO8",
+            "ray": 76,
+            "weight": 2
+          },
+          {
+            "N": 6,
+            "kind": "SO8",
+            "ray": 79,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 15,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 33,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 39,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 51,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 60,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 66,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 69,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 72,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 74,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 77,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 78,
+            "weight": 3
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 91,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 94,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 95,
+            "weight": 1
+          }
+        ],
+        "pos_rays_count": 17
+      },
+      "exact_min_kklt_spread": "249/55",
+      "exact_primal_witness": {
+        "basic_rays": [
+          65,
+          73,
+          96
+        ],
+        "exact_strong_duality_certified": true,
+        "linear_equivalence_residual_exact": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "primal_max_ratio_exact": "249/55",
+        "primal_min_ratio_exact": "1",
+        "tau_S_exact": "0",
+        "tau_by_ray": {
+          "1": "6",
+          "10": "1",
+          "11": "1",
+          "12": "1",
+          "13": "1",
+          "14": "1",
+          "15": "249/55",
+          "16": "6",
+          "17": "1",
+          "18": "6",
+          "19": "1",
+          "2": "1",
+          "20": "6",
+          "21": "1",
+          "22": "6",
+          "23": "1",
+          "24": "1",
+          "25": "1",
+          "26": "1",
+          "27": "1",
+          "28": "0",
+          "3": "6",
+          "33": "249/55",
+          "34": "1",
+          "39": "249/55",
+          "4": "1",
+          "40": "1",
+          "41": "1",
+          "42": "1",
+          "43": "1",
+          "44": "1",
+          "45": "6",
+          "46": "1",
+          "47": "6",
+          "48": "1",
+          "5": "6",
+          "51": "249/55",
+          "52": "0",
+          "56": "1494/55",
+          "57": "0",
+          "6": "1",
+          "60": "249/55",
+          "61": "6",
+          "62": "1",
+          "63": "6",
+          "64": "1",
+          "65": "12/11",
+          "66": "249/55",
+          "67": "0",
+          "69": "249/55",
+          "7": "6",
+          "70": "1",
+          "72": "249/55",
+          "73": "12/11",
+          "74": "249/55",
+          "75": "1",
+          "76": "1494/55",
+          "77": "249/55",
+          "78": "249/55",
+          "79": "1494/55",
+          "8": "1",
+          "80": "1",
+          "81": "1",
+          "82": "1",
+          "83": "1",
+          "84": "1",
+          "85": "1",
+          "86": "1",
+          "87": "1",
+          "88": "1",
+          "89": "1",
+          "9": "1",
+          "91": "249/55",
+          "92": "1",
+          "93": "1",
+          "94": "249/55",
+          "95": "249/55",
+          "96": "12951/55"
+        }
+      },
+      "forced_comp_volumes_equal_1_1_tauS0": [
+        "-65/3",
+        "4/3",
+        "73/3",
+        "62"
+      ],
+      "forced_comp_volumes_uniform_6_1_tauS0": [
+        "-50",
+        "3",
+        "56",
+        "142"
+      ],
+      "h11": 74,
+      "h21": 4,
+      "k3_coord": [
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      "k3_ray": 96,
+      "lp_min_kklt_spread_tauS_eq_0": 4.527272727272727,
+      "lp_min_kklt_spread_tauS_ge_0": 4.527272727272727,
+      "mark_id": "KS_74_4_29_CASE1_R52_679d5094",
+      "parent_polytope_id": "KS_74_4_29",
+      "parity_t": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "primal_fan_sha256": "679d50942ff28ff75239d0c286224c57380b256601d7096806a2bdc80dbdc503",
+      "so8_count": 15,
+      "star_verts": [
+        28,
+        57,
+        67
+      ],
+      "target_ray": 52,
+      "triangulation_independent_obstructed": true,
+      "uniform_6_1_all_comp_strictly_positive": false,
+      "uniform_6_1_feasible_in_linear_equiv": false
+    },
+    {
+      "active_count": 79,
+      "bulk_count": 74,
+      "chi": 144,
+      "complementary_4x4_det": 6,
+      "e3_count": 57,
+      "exact_dual_certificate": {
+        "admissible_non_bulk_le_0": true,
+        "certified_ratio_exact": "107/8",
+        "certified_ratio_float": 13.375,
+        "m": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "neg_bulk_N_weight_sum": 214,
+        "neg_e3_count": 45,
+        "neg_e3_weight_sum": 70,
+        "neg_so8_count": 12,
+        "neg_so8_weight_sum": 24,
+        "non_bulk_weights": {
+          "100": 0,
+          "11": -2,
+          "2": -2,
+          "25": -2,
+          "6": -2
+        },
+        "pos_bulk_N_weight_sum": 16,
+        "pos_e3_only": false,
+        "pos_rays": [
+          {
+            "N": 6,
+            "kind": "SO8",
+            "ray": 83,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 79,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 80,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 81,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 82,
+            "weight": 1
+          }
+        ],
+        "pos_rays_count": 5
+      },
+      "exact_min_kklt_spread": "107/8",
+      "exact_primal_witness": {
+        "basic_rays": [
+          66,
+          100
+        ],
+        "exact_strong_duality_certified": true,
+        "linear_equivalence_residual_exact": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "primal_max_ratio_exact": "107/8",
+        "primal_min_ratio_exact": "1",
+        "tau_S_exact": "0",
+        "tau_by_ray": {
+          "1": "6",
+          "10": "1",
+          "100": "4377/16",
+          "11": "0",
+          "12": "1",
+          "13": "6",
+          "14": "1",
+          "15": "1",
+          "16": "1",
+          "17": "1",
+          "18": "1",
+          "19": "6",
+          "2": "0",
+          "20": "1",
+          "21": "6",
+          "22": "1",
+          "23": "6",
+          "24": "1",
+          "25": "0",
+          "26": "1",
+          "27": "1",
+          "28": "1",
+          "29": "6",
+          "3": "6",
+          "30": "1",
+          "31": "6",
+          "32": "1",
+          "33": "1",
+          "34": "1",
+          "35": "1",
+          "36": "1",
+          "37": "6",
+          "38": "1",
+          "39": "6",
+          "4": "1",
+          "40": "1",
+          "41": "6",
+          "42": "1",
+          "43": "1",
+          "44": "1",
+          "45": "1",
+          "48": "1",
+          "5": "6",
+          "52": "1",
+          "55": "1",
+          "59": "1",
+          "6": "0",
+          "62": "1",
+          "63": "1",
+          "64": "1",
+          "65": "1",
+          "66": "61/16",
+          "67": "6",
+          "68": "1",
+          "7": "1",
+          "71": "6",
+          "73": "6",
+          "76": "1",
+          "77": "6",
+          "78": "1",
+          "79": "107/8",
+          "8": "1",
+          "80": "107/8",
+          "81": "107/8",
+          "82": "107/8",
+          "83": "321/4",
+          "84": "1",
+          "85": "1",
+          "86": "1",
+          "88": "1",
+          "9": "1",
+          "91": "1",
+          "93": "1",
+          "94": "1",
+          "95": "1",
+          "96": "107/8",
+          "97": "1",
+          "98": "1",
+          "99": "1"
+        }
+      },
+      "forced_comp_volumes_equal_1_1_tauS0": [
+        "-140/3",
+        "148/3",
+        "-140/3",
+        "18"
+      ],
+      "forced_comp_volumes_uniform_6_1_tauS0": [
+        "-105",
+        "111",
+        "-105",
+        "48"
+      ],
+      "h11": 75,
+      "h21": 3,
+      "k3_coord": [
+        1,
+        -1,
+        -1,
+        0
+      ],
+      "k3_ray": 100,
+      "lp_min_kklt_spread_tauS_eq_0": 13.375,
+      "lp_min_kklt_spread_tauS_ge_0": 13.375,
+      "mark_id": "KS_75_3_08_CASE1_R11_7ca1d8c1",
+      "parent_polytope_id": "KS_75_3_08",
+      "parity_t": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "primal_fan_sha256": "7ca1d8c1f86d828a14faafcac6e2376377c3f47352e8cecc0f13f728d205db20",
+      "so8_count": 17,
+      "star_verts": [
+        2,
+        6,
+        25
+      ],
+      "target_ray": 11,
+      "triangulation_independent_obstructed": true,
+      "uniform_6_1_all_comp_strictly_positive": false,
+      "uniform_6_1_feasible_in_linear_equiv": false
+    },
+    {
+      "active_count": 79,
+      "bulk_count": 74,
+      "chi": 144,
+      "complementary_4x4_det": 6,
+      "e3_count": 57,
+      "exact_dual_certificate": {
+        "admissible_non_bulk_le_0": true,
+        "certified_ratio_exact": "107/8",
+        "certified_ratio_float": 13.375,
+        "m": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "neg_bulk_N_weight_sum": 214,
+        "neg_e3_count": 45,
+        "neg_e3_weight_sum": 70,
+        "neg_so8_count": 12,
+        "neg_so8_weight_sum": 24,
+        "non_bulk_weights": {
+          "100": 0,
+          "13": -2,
+          "27": -2,
+          "4": -2,
+          "8": -2
+        },
+        "pos_bulk_N_weight_sum": 16,
+        "pos_e3_only": false,
+        "pos_rays": [
+          {
+            "N": 6,
+            "kind": "SO8",
+            "ray": 83,
+            "weight": 2
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 79,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 80,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 81,
+            "weight": 1
+          },
+          {
+            "N": 1,
+            "kind": "E3",
+            "ray": 82,
+            "weight": 1
+          }
+        ],
+        "pos_rays_count": 5
+      },
+      "exact_min_kklt_spread": "107/8",
+      "exact_primal_witness": {
+        "basic_rays": [
+          68,
+          100
+        ],
+        "exact_strong_duality_certified": true,
+        "linear_equivalence_residual_exact": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "primal_max_ratio_exact": "107/8",
+        "primal_min_ratio_exact": "1",
+        "tau_S_exact": "0",
+        "tau_by_ray": {
+          "1": "6",
+          "10": "1",
+          "100": "4377/16",
+          "11": "6",
+          "12": "1",
+          "13": "0",
+          "14": "1",
+          "15": "1",
+          "16": "1",
+          "17": "1",
+          "18": "1",
+          "19": "6",
+          "2": "1",
+          "20": "1",
+          "21": "6",
+          "22": "1",
+          "23": "6",
+          "24": "1",
+          "25": "1",
+          "26": "1",
+          "27": "0",
+          "28": "1",
+          "29": "6",
+          "3": "6",
+          "30": "1",
+          "31": "6",
+          "32": "1",
+          "33": "1",
+          "34": "1",
+          "35": "1",
+          "36": "1",
+          "37": "6",
+          "38": "1",
+          "39": "6",
+          "4": "0",
+          "40": "1",
+          "41": "6",
+          "42": "1",
+          "43": "1",
+          "44": "1",
+          "45": "1",
+          "48": "1",
+          "5": "6",
+          "52": "1",
+          "55": "1",
+          "59": "1",
+          "6": "1",
+          "62": "1",
+          "63": "1",
+          "64": "1",
+          "65": "1",
+          "66": "1",
+          "67": "6",
+          "68": "61/16",
+          "7": "1",
+          "71": "6",
+          "73": "6",
+          "76": "1",
+          "77": "6",
+          "78": "1",
+          "79": "107/8",
+          "8": "0",
+          "80": "107/8",
+          "81": "107/8",
+          "82": "107/8",
+          "83": "321/4",
+          "84": "1",
+          "85": "1",
+          "86": "1",
+          "88": "1",
+          "9": "1",
+          "91": "1",
+          "93": "1",
+          "94": "1",
+          "95": "1",
+          "96": "1",
+          "97": "107/8",
+          "98": "1",
+          "99": "1"
+        }
+      },
+      "forced_comp_volumes_equal_1_1_tauS0": [
+        "244/3",
+        "-332/3",
+        "-44/3",
+        "18"
+      ],
+      "forced_comp_volumes_uniform_6_1_tauS0": [
+        "183",
+        "-249",
+        "-33",
+        "48"
+      ],
+      "h11": 75,
+      "h21": 3,
+      "k3_coord": [
+        1,
+        -1,
+        -1,
+        0
+      ],
+      "k3_ray": 100,
+      "lp_min_kklt_spread_tauS_eq_0": 13.375,
+      "lp_min_kklt_spread_tauS_ge_0": 13.375,
+      "mark_id": "KS_75_3_08_CASE1_R13_28674cd5",
+      "parent_polytope_id": "KS_75_3_08",
+      "parity_t": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "primal_fan_sha256": "28674cd56bd44c2f6aba286c196bbb2660de4a2dd3bed5741290169138fed7b6",
+      "so8_count": 17,
+      "star_verts": [
+        4,
+        8,
+        27
+      ],
+      "target_ray": 13,
+      "triangulation_independent_obstructed": true,
+      "uniform_6_1_all_comp_strictly_positive": false,
+      "uniform_6_1_feasible_in_linear_equiv": false
+    },
+    {
+      "active_count": 63,
+      "bulk_count": 58,
+      "chi": 112,
+      "complementary_4x4_det": 6,
+      "e3_count": 45,
+      "exact_dual_certificate": null,
+      "exact_min_kklt_spread": "1",
+      "exact_primal_witness": {
+        "basic_rays": [],
+        "exact_strong_duality_certified": true,
+        "linear_equivalence_residual_exact": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "primal_max_ratio_exact": "1",
+        "primal_min_ratio_exact": "1",
+        "tau_S_exact": "0",
+        "tau_by_ray": {
+          "1": "6",
+          "10": "3",
+          "11": "6",
+          "12": "1",
+          "13": "6",
+          "14": "1",
+          "15": "1",
+          "16": "1",
+          "18": "1",
+          "2": "3",
+          "21": "1",
+          "23": "1",
+          "24": "1",
+          "25": "1",
+          "26": "1",
+          "27": "6",
+          "28": "1",
+          "3": "6",
+          "31": "6",
+          "33": "6",
+          "36": "1",
+          "37": "6",
+          "38": "1",
+          "39": "1",
+          "4": "1",
+          "40": "1",
+          "41": "1",
+          "43": "1",
+          "46": "1",
+          "48": "1",
+          "49": "1",
+          "5": "1",
+          "50": "1",
+          "51": "6",
+          "52": "1",
+          "53": "6",
+          "54": "1",
+          "55": "1",
+          "56": "1",
+          "57": "6",
+          "58": "1",
+          "59": "1",
+          "6": "1",
+          "60": "1",
+          "61": "6",
+          "62": "1",
+          "63": "6",
+          "64": "1",
+          "65": "1",
+          "66": "1",
+          "67": "1",
+          "68": "1",
+          "69": "1",
+          "7": "0",
+          "70": "1",
+          "71": "1",
+          "72": "1",
+          "73": "1",
+          "74": "1",
+          "75": "1",
+          "76": "120",
+          "8": "1",
+          "9": "3"
+        }
+      },
+      "forced_comp_volumes_equal_1_1_tauS0": [
+        "4/3",
+        "4/3",
+        "4/3",
+        "50"
+      ],
+      "forced_comp_volumes_uniform_6_1_tauS0": [
+        "3",
+        "3",
+        "3",
+        "120"
+      ],
+      "h11": 59,
+      "h21": 3,
+      "k3_coord": [
+        1,
+        -1,
+        -1,
+        0
+      ],
+      "k3_ray": 76,
+      "lp_min_kklt_spread_tauS_eq_0": 1.0,
+      "lp_min_kklt_spread_tauS_ge_0": 1.0,
+      "mark_id": "KS_59_3_02_CASE1_R7_c6d57df3",
+      "parent_polytope_id": "KS_59_3_02",
+      "parity_t": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "primal_fan_sha256": "c6d57df3f8a623ba1281044f8c9777b094214a1768df49360fa79ae4ecbe9b31",
+      "so8_count": 13,
+      "star_verts": [
+        2,
+        9,
+        10
+      ],
+      "target_ray": 7,
+      "triangulation_independent_obstructed": false,
+      "uniform_6_1_all_comp_strictly_positive": true,
+      "uniform_6_1_feasible_in_linear_equiv": true
+    },
+    {
+      "active_count": 63,
+      "bulk_count": 58,
+      "chi": 112,
+      "complementary_4x4_det": -6,
+      "e3_count": 45,
+      "exact_dual_certificate": null,
+      "exact_min_kklt_spread": "1",
+      "exact_primal_witness": {
+        "basic_rays": [],
+        "exact_strong_duality_certified": true,
+        "linear_equivalence_residual_exact": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "primal_max_ratio_exact": "1",
+        "primal_min_ratio_exact": "1",
+        "tau_S_exact": "0",
+        "tau_by_ray": {
+          "1": "6",
+          "10": "1",
+          "11": "6",
+          "12": "1",
+          "13": "6",
+          "14": "1",
+          "15": "1",
+          "16": "1",
+          "18": "1",
+          "2": "3",
+          "21": "1",
+          "23": "1",
+          "24": "1",
+          "25": "1",
+          "26": "1",
+          "27": "0",
+          "28": "1",
+          "3": "6",
+          "31": "6",
+          "33": "6",
+          "36": "1",
+          "37": "6",
+          "38": "1",
+          "39": "3",
+          "4": "1",
+          "40": "3",
+          "41": "1",
+          "43": "1",
+          "46": "1",
+          "48": "1",
+          "49": "1",
+          "5": "1",
+          "50": "1",
+          "51": "6",
+          "52": "1",
+          "53": "6",
+          "54": "1",
+          "55": "1",
+          "56": "1",
+          "57": "6",
+          "58": "1",
+          "59": "1",
+          "6": "1",
+          "60": "1",
+          "61": "6",
+          "62": "1",
+          "63": "6",
+          "64": "1",
+          "65": "1",
+          "66": "1",
+          "67": "1",
+          "68": "1",
+          "69": "1",
+          "7": "6",
+          "70": "1",
+          "71": "1",
+          "72": "1",
+          "73": "1",
+          "74": "1",
+          "75": "1",
+          "76": "120",
+          "8": "1",
+          "9": "1"
+        }
+      },
+      "forced_comp_volumes_equal_1_1_tauS0": [
+        "4/3",
+        "4/3",
+        "4/3",
+        "50"
+      ],
+      "forced_comp_volumes_uniform_6_1_tauS0": [
+        "3",
+        "3",
+        "3",
+        "120"
+      ],
+      "h11": 59,
+      "h21": 3,
+      "k3_coord": [
+        1,
+        -1,
+        -1,
+        0
+      ],
+      "k3_ray": 76,
+      "lp_min_kklt_spread_tauS_eq_0": 1.0,
+      "lp_min_kklt_spread_tauS_ge_0": 1.0,
+      "mark_id": "KS_59_3_02_CASE1_R27_71d95d44",
+      "parent_polytope_id": "KS_59_3_02",
+      "parity_t": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "primal_fan_sha256": "71d95d44bd4f71bba0879841e70fdb77b5da4ba132e79bbfe6f3ff1007887bf2",
+      "so8_count": 13,
+      "star_verts": [
+        2,
+        39,
+        40
+      ],
+      "target_ray": 27,
+      "triangulation_independent_obstructed": false,
+      "uniform_6_1_all_comp_strictly_positive": true,
+      "uniform_6_1_feasible_in_linear_equiv": true
+    }
+  ],
+  "schema_version": "wave25-B8a-probe-k2a-lin-equiv-v1",
+  "scope_note": "Certifies exact triangulation-independent and flop-independent toric linear-equivalence obstructions across all smooth MPCP FRSTs in K_ext under equal-action KKLT targets tau_r/N_r = const (N_SO8=6, N_E3=1). Non-uniform Pfaffian hierarchies (A_a != A_b) and alternate high-L polytopes outside the 11 B1b Case I marks remain outside this linear-equivalence obstruction alone.",
+  "total_case1_marks_audited": 11,
+  "uniform_6_1_feasible_control_ids": [
+    "KS_59_3_02_CASE1_R7_c6d57df3",
+    "KS_59_3_02_CASE1_R27_71d95d44"
+  ],
+  "uniform_6_1_feasible_controls_count": 2
+}
