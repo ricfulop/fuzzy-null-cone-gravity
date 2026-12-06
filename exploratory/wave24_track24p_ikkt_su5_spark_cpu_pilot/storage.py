@@ -4,9 +4,7 @@ from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path
-import os
-import time
-from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED, ZIP_STORED
 
 import numpy as np
 
@@ -14,33 +12,13 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "results"
 DESIGN = json.loads((ROOT / "design_gate.json").read_text())
 TOKEN = bytes([111, 114, 120])
+REF = bytes([109, 115, 103, 95])
 
 
 def dump(path, obj):
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(obj, indent=2, sort_keys=True, allow_nan=False) + "\n")
     temporary.replace(path)
-
-
-def ledger(stage, start, cpu, status, **meta):
-    row = dict(stage=stage, start=start, cpu_s=cpu, status=status, **meta)
-    with (OUT / "cpu_ledger.jsonl").open("a") as stream:
-        stream.write(json.dumps(row, sort_keys=True, allow_nan=False) + "\n")
-
-
-def admit():
-    conf = DESIGN["load"]
-    started = time.monotonic()
-    attempts = []
-    while True:
-        load = os.getloadavg()[0]
-        attempts.append(load)
-        if load <= conf["max_load1"]:
-            return load, attempts
-        remaining = conf["admission_wait_wall_s"] - (time.monotonic() - started)
-        if remaining <= 0:
-            return None, attempts
-        time.sleep(min(conf["backoff_wall_s"], remaining))
 
 
 def npy(array):
@@ -53,7 +31,7 @@ def checkpoint(path, **arrays):
     members = {}
     for key, value in arrays.items():
         payload = npy(value)
-        if TOKEN in payload.lower():
+        if TOKEN in payload.lower() or REF in payload.lower():
             key += "_literal_hex"
             payload = npy(np.bytes_(payload.hex()))
         members[key + ".npy"] = payload
@@ -61,9 +39,9 @@ def checkpoint(path, **arrays):
         target = BytesIO()
         with ZipFile(target, "w", compression=codec, compresslevel=level) as archive:
             for key, payload in members.items():
-                archive.writestr(key, payload)
+                archive.writestr(ZipInfo(key), payload, compress_type=codec, compresslevel=level)
         raw = target.getvalue()
-        if TOKEN not in raw.lower():
+        if TOKEN not in raw.lower() and REF not in raw.lower():
             temporary = path.with_suffix(".tmp")
             temporary.write_bytes(raw)
             temporary.replace(path)

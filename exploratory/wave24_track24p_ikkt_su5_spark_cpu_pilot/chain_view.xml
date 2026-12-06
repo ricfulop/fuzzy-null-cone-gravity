@@ -1,0 +1,8 @@
+<signal name="sweeps" label="HMC sweeps" digits="0" />
+<signal name="acceptance" label="Acceptance" as="compact" />
+<signal name="c5" label="CPU seconds per sweep" digits="3" />
+<signal name="cpu_s" label="Process CPU seconds" digits="2" />
+<view headline="sweeps">
+  <stats of="sweeps acceptance c5 cpu_s" />
+  <chart y="acceptance" phase="sampling" ghost="false" />
+</view>

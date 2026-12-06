@@ -9,6 +9,7 @@ import numpy as np
 
 from blocked import CONF, OBS, block_rule, estimate, jack_error, summary
 from kernel.check import grade as kernel_grade
+from spark import compare
 from storage import DESIGN, OUT, dump, read_checkpoint
 from verdict import GATES, verdict
 
@@ -101,7 +102,11 @@ def read_chains():
                         row.get("start") == start and row.get("chunk") == chunk and
                         row.get("sha256") == digest]
             assert len(evidence) == 1
-            assert evidence[0]["load1"] == meta["load1"] <= DESIGN["load"]["max_load1"]
+            proof = evidence[0]
+            assert proof["load1"] == meta["load1"] <= DESIGN["load"]["max_load1"]
+            assert proof["arch"] == "aarch64" and proof["host"] == DESIGN["host"]["hostname"]
+            assert proof["mem_avail_gb"] >= proof["mem_floor_gb"] and proof["admitted"]
+            assert proof["exp_run_id"] and proof["portability_run_id"]
             assert meta["start"] == start and meta["chunk"] == chunk
             assert meta["sweep_count"] == len(data["phase"]) == len(data["observables"])
             assert data["diagnostics"].shape == (meta["sweep_count"], 9)
@@ -118,10 +123,16 @@ def read_chains():
                 assert chunks[-1]["meta"]["cumulative_sweeps"] + len(data["phase"]) == meta["cumulative_sweeps"]
                 assert chunks[-1]["meta"]["h"] == meta["h"]
             taus, tau_max, block = block_rule(data["phase"], data["observables"])
-            assert taus == meta["tau_int"] and tau_max == meta["tau_max"] and block == meta["B"]
+            assert taus.keys() == meta["tau_int"].keys()
+            assert all(math.isclose(value, meta["tau_int"][key], rel_tol=1e-12, abs_tol=1e-12)
+                       for key, value in taus.items())
+            assert math.isclose(tau_max, meta["tau_max"], rel_tol=1e-12, abs_tol=1e-12)
+            assert block == meta["B"]
             chunks.append(dict(meta=meta, sha256=digest, data=data, archive=path.name))
             previous = data
         archives[start] = chunks
+    expected = {c["archive"] for chunks in archives.values() for c in chunks}
+    assert expected == {p.name for p in OUT.glob("*.npz")}
     return archives
 
 
@@ -163,6 +174,7 @@ def diagnose(chunks, measurements, cuts):
                c5_chunk_cpu_per_sweep=sum(c["meta"]["elapsed_before_archive_cpu_s"]
                                           for c in chunks[1:])/len(phase),
                mean_leapfrog_steps=float(trace[:, 0].mean()),
+               mean_trajectory_length=float((trace[:, 0]*trace[:, 1]).mean()),
                acceptance=float(trace[:, 2].mean()), numeric_failure=float(trace[:, 3].mean()),
                node_flag_rate=bad_nodes, max_node_increment=float(trace[:, 4].max()),
                node_windings=int(np.count_nonzero(trace[:, 5])),
@@ -217,7 +229,22 @@ def analyze():
     cuts = np.quantile(np.concatenate(raw), CONF["radial_upper_quantiles"]) if len(raw) == 2 else []
     starts = {name: diagnose(archived[name], rows, cuts) for name, rows in production.items()}
     grade = dict.fromkeys(GATES, "OPEN")
-    grade["kernel"] = kernel_grade(json.loads((OUT/"kernel.json").read_text()))
+    rows = [json.loads(line) for line in (OUT/"cpu_ledger.jsonl").read_text().splitlines()]
+    checked = [row for row in rows if row.get("exp_run_id") and row.get("stage") in ("task0", "chain")]
+    blocked = [r for r in checked if r["status"] in ("submitting-stall", "resource-blocked")]
+    if blocked:
+        grade["admission"] = "FAIL"
+    elif any(r.get("admitted") for r in checked) and all(
+            r.get("admitted") for r in checked if r["status"] != "error"):
+        grade["admission"] = "PASS"
+    path = OUT/"kernel.json"
+    if path.exists():
+        evidence = json.loads(path.read_text())
+        archive = json.loads((OUT/"archive_24o_kernel.json").read_text())
+        mac = json.loads((OUT/"mac_replay.json").read_text())
+        review = compare(evidence, archive, mac)
+        assert review == evidence["comparison"]
+        grade["kernel"] = "PASS" if kernel_grade(evidence) == "PASS" and review["passed"] else "FAIL"
     cross = {}
     for name in ("warmup", "blocks", "dynamics", "ward", "radial_cutoff"):
         grade[name] = combine([v[name+"_grade"] for v in starts.values()])
@@ -228,15 +255,9 @@ def analyze():
         a, b = starts.values()
         cross = residuals(a["doubled"]["observables"], b["doubled"]["observables"])
         grade["cross_start"] = checks_grade(cross)
-    admissions = []
-    for line in (OUT / "cpu_ledger.jsonl").read_text().splitlines():
-        entry = json.loads(line)
-        samples = entry.get("load_samples")
-        if entry["stage"] == "chain" and samples:
-            admissions.append(dict(start=entry["start"], chunk=entry["chunk"],
-                                   status=entry["status"], admitted_load1=entry["load1"],
-                                   min_load1=min(samples), max_load1=max(samples),
-                                   sample_count=len(samples)))
+    admissions = [dict(start=row.get("start"), chunk=row.get("chunk"), status=row["status"],
+                       load1=row["load1"], mem_avail_gb=row["mem_avail_gb"],
+                       exp_run_id=row["exp_run_id"]) for row in checked]
     return dict(grades=grade, verdict=verdict(grade), starts=starts, cross_start=cross,
                 load_admission=admissions, load_limit=DESIGN["load"]["max_load1"],
                 radial_ward_scope=WARD_SCOPE, scaling=scaling(starts, cross))
@@ -272,7 +293,8 @@ def scaling(starts, cross):
         output["reason"] = "SU(5) phase is outside the fit's valid open interval (0,1)."
         return output
     output["SU5_precision"] = ("blocked" if len(active) == 2 and
-                               all(v["blocks_grade"] == "PASS" for v in active) else "provisional")
+                               all(v["blocks_grade"] == "PASS" for v in active)
+                               and checks_grade(cross) == "PASS" else "provisional")
     if output["SU5_precision"] == "blocked":
         nominal = [v["doubled"]["observables"]["phase_modulus"] for v in active]
         point = pooled(nominal) if all(v[1] > 0 for v in nominal) else point

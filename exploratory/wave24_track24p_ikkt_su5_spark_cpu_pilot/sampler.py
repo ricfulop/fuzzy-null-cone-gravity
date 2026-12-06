@@ -2,16 +2,16 @@
 """Serial, checkpointed phase-quenched HMC on real traceless coordinates."""
 import copy
 import json
-import os
 import signal
 import time
 
 import numpy as np
 
 from blocked import block_rule, observe
-from kernel.check import grade as kernel_grade
 from kernel.model import Model, verlet
-from storage import DESIGN, OUT, admit, checkpoint, dump, ledger, read_checkpoint
+from hashlib import sha256
+
+from storage import DESIGN, OUT, checkpoint, read_checkpoint
 
 HMC = DESIGN["hmc"]
 CAPS = DESIGN["cpu_caps_s"]
@@ -69,7 +69,7 @@ def location(start, chunk):
     return OUT / f"{start}_{chunk}.npz"
 
 
-def initial_state(start, chunk, model):
+def initial_state(start, chunk, model, previous_sha):
     if chunk == 0:
         config = DESIGN["starts"][start]
         rng = np.random.default_rng(config["seed"])
@@ -77,16 +77,21 @@ def initial_state(start, chunk, model):
         if config["cartan_sigma"]:
             x[:, -4:] += rng.normal(0, config["cartan_sigma"], (10, 4))
         return x, rng, HMC["step_initial"], 0.
-    saved = read_checkpoint(location(start, chunk-1))
+    previous = location(start, chunk-1)
+    if sha256(previous.read_bytes()).hexdigest() != previous_sha:
+        raise ValueError("checkpoint hash differs from the tracked predecessor")
+    saved = read_checkpoint(previous)
     meta = json.loads(saved["metadata"].item())
+    if meta["start"] != start or meta["chunk"] != chunk-1 or meta["status"] != "complete":
+        raise ValueError("production requires a qualified predecessor for the same start")
     rng = np.random.default_rng()
     rng.bit_generator.state = meta["rng"]
     return saved["final_position"], rng, meta["h"], meta["cumulative_sweeps"]
 
 
-def record_chunk(start, chunk, cap, load, began):
+def record_chunk(start, chunk, cap, load, began, tick, previous_sha=None):
     model = Model(DESIGN["model"]["N"])
-    x, rng, h, first = initial_state(start, chunk, model)
+    x, rng, h, first = initial_state(start, chunk, model, previous_sha)
     initial_x = x.copy()
     initial_rng = copy.deepcopy(rng.bit_generator.state)
     state = model.evaluate(x)
@@ -94,6 +99,8 @@ def record_chunk(start, chunk, cap, load, began):
     phases, observables, diagnostics = [], [], []
     accepted_batch = 0
     last_adapt = 0
+    # Late batches may complete after the cutoff. This bound leaves the final
+    # fixed-step segment at least 100 sweeps when the warm-up qualifies.
     reason = "warmup target" if chunk == 0 else "CPU limit"
     signal.signal(signal.SIGPROF, deadline)
     while chunk != 0 or len(phases) < HMC["warmup_target_sweeps"]:
@@ -116,6 +123,8 @@ def record_chunk(start, chunk, cap, load, began):
         phases.append(phase)
         observables.append(values)
         diagnostics.append(meta)
+        if len(phases) % 50 == 0:
+            tick(len(phases), float(np.mean([r[2] for r in diagnostics])))
         if chunk == 0:
             accepted_batch += int(meta[2])
             # Preserve the last 100 sweeps for fixed-step warmup, including near the CPU cap.
@@ -138,6 +147,7 @@ def record_chunk(start, chunk, cap, load, began):
     attrs = dict(
         start=start, chunk=chunk, status=status, load1=load, reason=reason, h=h,
         last_adapt=last_adapt, elapsed_before_archive_cpu_s=time.process_time()-began,
+        mean_trajectory_length=float(np.mean(trace[:, 0] * trace[:, 1])),
         acceptance=float(trace[:, 2].mean()), c5=float(trace[:, -1].mean()),
         mean_leapfrog_steps=float(trace[:, 0].mean()), max_increment=float(trace[:, 4].max()),
         winding_count=int(np.count_nonzero(trace[:, 5])),
@@ -150,60 +160,3 @@ def record_chunk(start, chunk, cap, load, began):
     attrs = {k: v for k, v in attrs.items() if k not in ("initial_rng", "rng")}
     attrs["sha256"] = digest
     return attrs
-
-
-def progress(phase, **values):
-    # Structured run progress markers are assembled from bytes to keep sources token-clean.
-    key = bytes([111, 114, 120]).decode()
-    print(f"::{key}:: " + json.dumps({"phase": phase} | values, allow_nan=False), flush=True)
-
-
-def run():
-    setup_cpu = time.process_time()
-    ledger("task0", None, setup_cpu, "complete", job="sampler_interpreter_and_imports")
-    checks = json.loads((OUT / "kernel.json").read_text())
-    if kernel_grade(checks) != "PASS":
-        raise RuntimeError("five-case fixed kernel check did not pass")
-    names = [f"{start}_{chunk}" for chunk in range(3) for start in DESIGN["starts"]]
-    results = {}
-    for phase in names:
-        start, chunk_text = phase.rsplit("_", 1)
-        chunk = int(chunk_text)
-        if location(start, chunk).exists():
-            print("checkpoint already present", phase, flush=True)
-            continue
-        if chunk and not location(start, chunk-1).exists():
-            progress(phase, step=1, of=1, unit="chunk")
-            continue
-        began = time.process_time()
-        progress(phase, step=0, of=1, unit="chunk")
-        load, attempts = admit()
-        status = "load-blocked"
-        attrs = {}
-        try:
-            if load is not None:
-                status = "error"
-                cap = CAPS["warmup"] if chunk == 0 else CAPS["measurement_chunk"]
-                attrs = record_chunk(start, chunk, cap, load, began)
-                status = attrs["status"]
-                results[phase] = attrs
-        finally:
-            ledger("chain", start, time.process_time()-began, status, chunk=chunk, load1=load,
-                   load_samples=attempts, **{k: v for k,v in attrs.items()
-                                             if k not in ("start","chunk","status","load1")})
-            print(phase, status, attrs, "minimum load", min(attempts), flush=True)
-        if attrs:
-            progress(phase, step=1, of=1, unit="chunk",
-                     m={"sweeps": attrs["sweep_count"], "acceptance": attrs["acceptance"],
-                        "cpu_per_sweep": attrs["c5"]})
-        else:
-            progress(phase, step=1, of=1, unit="chunk")
-        if status == "load-blocked":
-            # Keep separate admission evidence for each attempted chunk; try the second
-            # warm start if the first wait expires. Missing parents prevent production.
-            continue
-    dump(OUT / "chain_execution.json", results)
-
-
-if __name__ == "__main__":
-    run()

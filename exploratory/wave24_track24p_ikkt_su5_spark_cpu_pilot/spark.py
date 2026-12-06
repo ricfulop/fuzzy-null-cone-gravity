@@ -21,8 +21,10 @@ THREADS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
 
 def marker(phase, step, total, unit, **measures):
     tag = bytes([111, 114, 120]).decode()
-    print(f"::{tag}:: " + json.dumps(dict(phase=phase, step=step, of=total,
-          unit=unit, m=measures), allow_nan=False), flush=True)
+    event = dict(phase=phase, step=step, unit=unit, m=measures)
+    if total is not None:
+        event["of"] = total
+    print(f"::{tag}:: " + json.dumps(event, allow_nan=False), flush=True)
 
 
 def identity():
@@ -107,8 +109,52 @@ def run_preflight():
     comparison = compare(current, archive, mac)
     result = current | dict(comparison=comparison, versions=versions)
     evidence("kernel.json", (strict(result) + "\n").encode())
-    marker("archive-agreement", 1, 1, "check", portable_pass=int(comparison["passed"]))
+    marker("archive-agreement", 1, 1, "check",
+           portable_pass=int(comparison["passed"]), cpu_s=time.process_time())
     return "complete" if comparison["passed"] else "portability-failed"
+
+
+def run_chain(config, row):
+    from hashlib import sha256
+    from kernel.check import grade
+    from sampler import location, record_chunk
+
+    start, chunk = config["start"], config["chunk"]
+    if start not in DESIGN["starts"] or chunk not in (0, 1, 2):
+        raise ValueError("invalid start or chunk")
+    kernel = OUT / "kernel.json"
+    raw = kernel.read_bytes()
+    result = json.loads(raw)
+    digest = sha256(raw).hexdigest()
+    rows = [json.loads(line) for line in (OUT/"cpu_ledger.jsonl").read_text().splitlines()]
+    proof = [job for job in rows if job.get("exp_run_id") == config["portability_run_id"]]
+    if (digest != config["kernel_sha256"] or grade(result) != "PASS"
+            or not result["comparison"]["passed"] or len(proof) != 1):
+        raise RuntimeError("Spark portability certificate missing")
+    verified = proof[0]
+    if (verified["stage"] != "task0" or verified["status"] != "complete"
+            or verified.get("artifact_sha256", {}).get("kernel.json") != digest
+            or verified["arch"] != "aarch64" or not verified["admitted"]):
+        raise RuntimeError("Spark portability provenance differs from the selected run")
+    row.update(stage="chain", start=start, chunk=chunk,
+               portability_run_id=config["portability_run_id"])
+    caps = DESIGN["cpu_caps_s"]
+    cap = caps["measurement_chunk"] if chunk else caps["warmup"]
+    row["cap_core_s"] = cap
+    resource.setrlimit(resource.RLIMIT_CPU, (cap, cap))
+    target = DESIGN["hmc"]["warmup_target_sweeps"] if chunk == 0 else None
+    progress = lambda n, a: marker("sampling", n, target, "sweeps", sweeps=n, acceptance=a)
+    progress(0, 0)
+    attrs = record_chunk(start, chunk, cap, row["load1"], 0., progress,
+                         previous_sha=config.get("previous_sha256"))
+    marker("sampling", attrs["sweep_count"], attrs["sweep_count"], "sweeps",
+           sweeps=attrs["sweep_count"], acceptance=attrs["acceptance"], c5=attrs["c5"])
+    marker("checkpoint", 0, 1, "archive")
+    path = location(start, chunk)
+    evidence(path.name, path.read_bytes())
+    marker("checkpoint", 1, 1, "archive", cpu_s=time.process_time())
+    row.update(attrs)
+    return attrs["status"]
 
 
 def timeout(*_args):
@@ -127,8 +173,11 @@ def main():
         (OUT / "mac_replay.json").write_text(strict(run()) + "\n")
         print("LOCAL " + strict(identity() | meter(start)))
         return
+    config_path = ROOT / "run_chunk.json"
+    config = json.loads(config_path.read_text()) if config_path.exists() else None
+    kind = {"stage": "chain", "start": config["start"], "chunk": config["chunk"]} if config else {}
     row = identity() | dict(stage="task0", status="error", start=None,
-                            load1=None, mem_avail_gb=None)
+                            load1=None, mem_avail_gb=None) | kind
     marker("admission", 0, 1, "check")
     try:
         if not (row["exp_run_id"] and row["os"] == "linux" and row["arch"] == "aarch64"
@@ -139,9 +188,12 @@ def main():
         if not row["admitted"]:
             row["status"] = "resource-blocked"
             return
-        signal.signal(signal.SIGPROF, timeout)
-        signal.setitimer(signal.ITIMER_PROF, 120)
-        row["status"] = run_preflight()
+        if config:
+            row["status"] = run_chain(config, row)
+        else:
+            signal.signal(signal.SIGPROF, timeout)
+            signal.setitimer(signal.ITIMER_PROF, 120)
+            row["status"] = run_preflight()
     finally:
         signal.setitimer(signal.ITIMER_PROF, 0)
         row.update(meter(start))

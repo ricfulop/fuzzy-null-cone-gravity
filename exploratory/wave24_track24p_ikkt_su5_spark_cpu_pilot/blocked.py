@@ -65,6 +65,7 @@ def estimate(phase, values, size, mask=None):
         return None
     return dict(
         n=n, blocks=blocks, removed=n-int(selected.sum()),
+        phase_sample=phase[selected],
         point=ratios(full[None, :])[0], leave=ratios(delete),
     )
 
@@ -103,6 +104,8 @@ def summary(est, tau_phase):
     return dict(
         blocks=est["blocks"], n=n, removed=est["removed"],
         phase=[float(phase.real), float(phase.imag)],
+        SD_meas=float(np.std(est["phase_sample"], ddof=1)),
+        SD_blocks=se * math.sqrt(est["blocks"]),
         SE_meas=se, SE_real=float(jack_error(leave[:, 0].real)),
         SE_imag=float(jack_error(leave[:, 0].imag)),
         sigma_max=bound, SE_bound=bound_se, SNR_meas=magnitude/se if se > 0 else None,

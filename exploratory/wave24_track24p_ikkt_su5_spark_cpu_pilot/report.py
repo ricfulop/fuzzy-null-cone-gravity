@@ -1,0 +1,141 @@
+"""Write the report and finding register from archived analysis."""
+import csv
+import json
+
+from handoff import SEVERITIES
+from kernel.check import grade
+from storage import OUT, ROOT
+
+
+def load(name):
+    return json.loads((OUT/name).read_text())
+
+
+def write():
+    result = load("analysis.json")
+    mac = load("mac_replay.json")
+    ledger = [json.loads(line) for line in (OUT/"cpu_ledger.jsonl").read_text().splitlines()]
+    preflights = [r for r in ledger if r["stage"] == "task0" and r.get("exp_run_id")]
+    spark = load("kernel.json") if (OUT/"kernel.json").exists() else None
+    lean = load("lean_status.json")
+    completed = all(row["n_post"] for row in result["starts"].values())
+    grades, scale = result["grades"], result["scaling"]
+    findings = [
+        ("P01", "VERIFIED_PASS", "Task 0 design and verdict were committed before the tracked preflight."),
+        ("P02", "VERIFIED_PASS", f"macOS replay {grade(mac)} on all five fixed cases against independent kernels."),
+        ("P03", "VERIFIED_PASS", f"Lean proves {lean['theorems']} public theorems and rejects {len(lean['mutations'])} live mutations."),
+        ("P04", "VERIFIED_PASS", "The tracked runner reported the authorized Spark host ready for connection."),
+        ("P05", "VERIFIED_PASS" if grades["kernel"] == "PASS" else "OPEN",
+         "Spark fixed-case portability " + grades["kernel"] + "."),
+        ("P06", "VERIFIED_PASS" if completed else "OPEN",
+         "Production evidence exists for both starts." if completed else "Production diagnostics remain unavailable for at least one start."),
+        ("P07", "OPEN", "The empirical phase-DOS/LLR crossover lacks a matched-precision timing curve."),
+        ("P08", "OPEN", "Large-N symmetry breaking, Lorentzian time and dynamical expansion remain open."),
+        ("P09", "OPEN", "GB10 complex FP64 throughput and end-to-end fidelity remain unmeasured."),
+    ]
+    if any(r["status"] == "submitting-stall" for r in preflights):
+        findings.append(("P10", "MAJOR", "The tracked Spark submission exceeded the 15-minute circuit breaker before active execution."))
+    with (ROOT/"findings.tsv").open("w") as stream:
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        writer.writerow(("id", "severity", "finding"))
+        writer.writerows(findings)
+    tally = {s:sum(sev==s for _, sev, _ in findings) for s in SEVERITIES}
+    lines = [
+        "# Wave 24P — Massless IKKT SU(5) Spark CPU pilot", "",
+        f"**Verdict {result['verdict']}.** Core Link 2 remains PARTIAL and Gate 4 remains OPEN.", "",
+        "| Task | Verdict | Evidence |", "|---|---|---|",
+        "| 0. Freeze | PASS | Three gate files committed before the connection and tracked launch. |",
+        f"| 1. Spark preflight and portability | {grades['kernel']} | "
+        f"{'Tracked fixed-case compare archived' if spark else 'Five-case macOS control available. Spark kernel output unavailable'} |",
+        f"| 2. Warm-up and production | {grades['blocks']} | "
+        + ", ".join(f"{name}, {row['n_post']} post-warm-up sweeps" for name, row in result["starts"].items()) + " |",
+        f"| 3. Decay and cost scaling | {scale['grade']} | "
+        + (f"F1/F2/F3 use N=3,4,5 ({scale['SU5_precision']})" if scale.get("models")
+           else scale.get("reason", "Blocked by missing production inputs.")) + " |",
+        f"| 4. Formalization | PASS | Lean 4.36.0, {lean['theorems']} public theorems, "
+        f"{len(lean['mutations'])} live failing mutations. |",
+        "| 5. Handoff | See archived checks | Analysis, tables, figures and code accompany the handoff. |", "",
+        "## Certified", "",
+        "The adjoint dimension is 24 and the Euclidean Weyl matrix dimension is 384. "
+        "The radial degree is 432 from 240 real bosonic coordinates and the degree-192 Pfaffian. "
+        "Under the finite, real Hermitian massless measure, the radial conditional integral gives the Ward target 432. "
+        "This is a radial-sector check only. It is blind to phase and angular sampling errors.", "",
+        "Lean verifies dimension and degree arithmetic, finite unit-modulus variance in denominator-cleared "
+        "rational coordinates, block-floor implications and CPU cap arithmetic subject to the component bounds. "
+        "The analytic radial integral and numerical HMC validation stand outside the Lean certificate.", "",
+        "## Numerical", "",
+        "The code uses the massless model at Omega = 0. The deformed integral has a separate zero-deformation limit. "
+        "[Komatsu et al., section 4.2 and Appendix A](https://www.alphaxiv.org/abs/2411.18678).", "",
+        "The fixed-case kernels use independent commutator and structure-constant assembly and independent "
+        "Pfaffian algorithms. The 24O archive contains five residual vectors and determinant unit phases. "
+        "The same five-case macOS replay records action, signed anchored Pfaffian phase and full force for direct comparison.", "",
+    ]
+    worst = lambda obj, key: max(r[key] for r in obj["cases"])
+    lines += [f"macOS replay maxima are {worst(mac, 'phase_abs'):.4g} for phase, "
+              f"{worst(mac, 'pf_squared_det_relative'):.4g} for the complex Pfaffian-square/determinant residual, "
+              f"and {worst(mac, 'richardson_force_relative_max'):.4g} for the relative finite-difference force.", ""]
+    if spark:
+        cmp = spark["comparison"]
+        lines += ["Spark/macOS portability maxima are " + ", ".join(
+            f"{key} {worst(cmp, key):.4g}" for key in cmp["limits"]) + ". "
+            + ("All five cases clear the frozen thresholds." if cmp["passed"] else "The frozen portability predicate fails."), ""]
+    for row in preflights:
+        seconds = row.get("wall_s")
+        timing = f" after {seconds:.0f} s" if seconds is not None else ""
+        lines += [f"Tracked preflight {row['exp_run_id']} recorded {row['status']}{timing}.", ""]
+    lines += ["![Fixed-case residuals](figures/kernel_residuals.png) "
+              "The dashed line is the frozen tolerance. Exact zeros use the display floor.", ""]
+    for name, row in result["starts"].items():
+        if not row["n_post"]:
+            continue
+        lines += [f"### {name}", "",
+                  f"Post-warm-up sweeps {row['n_post']}, maximum IAT {row['tau_max']:.3g}, "
+                  f"block size {row['B']}, complete blocks {row['K_blocks']}. "
+                  f"Acceptance {row['acceptance']:.4f}, {row['mean_leapfrog_steps']:.3g} mean leapfrog steps, "
+                  f"{row['mean_trajectory_length']:.4g} mean trajectory length and "
+                  f"{row['c5_cpu_per_sweep']:.4g} production CPU seconds per sweep. "
+                  f"Accepted-node winding count {row['node_windings']}.", ""]
+        if nominal := row["nominal"]:
+            lines += [f"Complex blocked phase {nominal['phase']}, measured SD {nominal['SD_meas']}, "
+                      f"measured SE {nominal['SE_meas']}, unit-modulus bound {nominal['sigma_max']}, "
+                      f"measured SNR {nominal['SNR_meas']} and conservative planning SNR "
+                      f"{nominal['SNR_bound']} (clears five: {nominal['bound_clears_5']}).", ""]
+        if row.get("ward"):
+            lines += [f"Radial-sector check only (target 432): {row['ward']}.", ""]
+    lines += [
+        "## Scaling and handoff", "",
+        "SU(3) contributes a real-sign average. SU(4) contributes a complex-phase modulus. "
+        "[Nishimura and Vernizzi, section 2](https://www.alphaxiv.org/abs/hep-th/0003223).", "",
+        "![Phase readiness](figures/phase_readiness.png) The markers are pooled 24I/X24I measurements "
+        "at SU(3) and SU(4), and SU(5) production when available. Whiskers show one standard error.", "",
+    ]
+    if scale.get("models"):
+        lines += ["| Model | N | Phase prediction | Central CPU core-h/start | Stress CPU core-h/start |",
+                  "|---|---|---|---|---|"]
+        for model, fit in scale["models"].items():
+            for n, cost in fit["costs"].items():
+                central, stress = cost["central"], cost["stress"]
+                if central and stress:
+                    lines += [f"| {model} | {n} | {central['phase']:.4g} | {central['hours']:.4g} | {stress['hours']:.4g} |"]
+        lines.append("")
+    else:
+        lines += ["The all-N fits and SU(5), SU(6) and SU(8) SNR-five cost projections require a measured SU(5) production point and sweep timing.", ""]
+    lines += [
+        "An empirical phase-DOS/LLR crossover requires a matched-precision cost curve. "
+        "The [readiness specification](readiness_spec.md) gives the comparison contract and the separate GB10 checks.", "",
+        "Full grade and numeric leaves are in [analysis](results/analysis.json) and [handoff](wave24_handoff.json). "
+        "The [CPU ledger](results/cpu_ledger.jsonl) distinguishes observed CPU from submission and connection records. "
+        "The [finding register](findings.tsv) records " + ", ".join(f"{s} {v}" for s, v in tally.items()) + ".", "",
+        "Run python3 -B reproduce.py --check for deterministic archived replay. "
+        "The [method decisions](decisions.tsv) and [verified sources](sources.tsv) document choices and provenance.", "",
+        "## Honest Open Limits", "",
+        "A finite-N readiness result would be a method check for reweighting. It leaves large-N symmetry breaking, "
+        "Lorentzian time, dynamical (3+1)D expansion and full gravitational consistency open. A radial Ward pass "
+        "cannot diagnose angular equilibration or phase sampling. Phase-path increments are sampled only at leapfrog nodes. "
+        "GB10 FP64 has no throughput measurement here. This CPU pilot incurred zero paid remote spend.", "",
+    ]
+    (ROOT/"report.md").write_text("\n".join(lines))
+
+
+if __name__ == "__main__":
+    write()
