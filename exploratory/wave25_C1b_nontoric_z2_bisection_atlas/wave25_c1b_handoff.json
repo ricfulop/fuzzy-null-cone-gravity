@@ -1,0 +1,192 @@
+{
+  "amendment_id": "C1B-AMEND-02",
+  "artifact_sha256": {
+    "base_evaluator.py": "154b97574f3bd618b51175816955b4f46ab70f8bf4261e9a9f6657aa553b468b",
+    "crosscheck_zero_import.py": "105705a632566c23e1438e3342b91df171da9e2dbbeac22d69a2b7b29cde7de0",
+    "design_gate.json": "078aad4e925361a8295d9360de9370eb734f9e0a1177db7ea6d443d6ec1a6306",
+    "design_gate_amendment_01.json": "687332fd602a0e3679bab11bb5b103a158c9f5bd16ef703ffe0cd9ae143b8730",
+    "design_gate_amendment_02.json": "11e15e5e7a683e1d1bd9f2ce48811bd970eaf14bf30e55c09c9db9c5b20a3f63",
+    "figures/c1b_atlas_overview.pdf": "41d215681c73f31f78bd5bf3365ae2e2f89a832de63f5d4c5a67a879be9af585",
+    "figures/c1b_atlas_overview.png": "579e09ff30bb48782dfce68952a3f1758b5946416ebaac4ae7113e6c31095bec",
+    "figures/c1b_atlas_overview.svg": "c7d81803d3ce289c501bed39989df96890b58197f30499b7555d9addbf976958",
+    "figures_c1b.py": "509fc4dc4f70a015858e7a4f0e09683897bde2ae3847de50b79d1788b8a4e335",
+    "lean/C1bAtlasCert.lean": "9c0c3cc465ab2706ded19506d35bdf4c63705ff52a98df48cb58b26a00c30a5b",
+    "lean_verify.py": "a1eb9c87f37f41472ffccfb0e813f1cdb3f9c3c518003cad3d20c2e9b581e164",
+    "provenance_record.json": "fee20a6e4539c5dcf3def6432d98c9e4ab60e78cd5b52d9c3633335d92b0a25c",
+    "results/f1_universal_and_b1.json": "e62fa28886fc3de70c61776b16e02bd8b47cdfb958a17139f41e4dc676e0ed33",
+    "results/f2_f3_atlas_615.json": "472840cc05477750154773df3079de04525aed36e45494890770ed2945aa5601",
+    "results/f4_lean_status.json": "5ea227bfdbf46a509cde7443651b485f40fcd4419e5d54b82d7c33c4c3cfc25d",
+    "results/f4_zero_import_crosscheck.json": "fe4c58390bd7ca6750dc87cea678571e85071f5c4a5c18d59cf0f9f707ed431f",
+    "sources.tsv": "8e7d9d454afba0e7323f44d1f5ccafc00906bbee5991238da4c41abf9b235414",
+    "task_f1_universal_and_b1.py": "7a50340857466f89757eb23bd15265177256834c795a267bd2942cd147f7d7b1",
+    "task_f2_f3_atlas.py": "6ee534f3b3d267984eba485004d59a0a26925ad427c0077692865237a3c4deeb",
+    "tau41_universal.py": "49cdbba4fd67173fd9454726b61517dc95c4c6a440c0d961b476e86a2c10b831",
+    "test_amendment_01.py": "9c501d5b641a2484eeae6889bbb20722e3142fd3286f70e7fa0ba8a95538d832",
+    "test_gate.py": "06cecb9a9c49854db4d66748516d98d44f962690d9d6e87a5b4baee1f804b51e",
+    "verdict.py": "01cb07ff340a4aad5c87349b8293c8d520d4cfc17c0d0b4ad3dfb755a9350e12",
+    "verdict_guarded.py": "c5bf0ca5d8f8722052aa74ad7d5083d64bc4149f72af7c801cbc0144db215054",
+    "verdict_guarded_v2.py": "090108268028a6aec247f4d4615dace155aacefbe8029052cdbd430384bbce18"
+  },
+  "base_commit_pin": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "c1_content_commit_pin": "f384c2fc0e737eb240504f29c76e0207bb4edcbb",
+  "compute_and_provenance": {
+    "frozen_d00_zero_byte_diff_verified": true,
+    "quarantine_clean": true,
+    "quarantine_merge_base_exit_codes": {
+      "417c8be": 1,
+      "a0a5f68": 1,
+      "c3c4dca": 1
+    },
+    "remote_spend_usd": 0,
+    "tracked_runs_launched": 0
+  },
+  "d00_enum_compatible": true,
+  "d00_freeze_commit": "9575bb7c1707b84e15a8869b02d75e7c6741c436",
+  "d01_f1_commit": "e54875b222107489c660eae4918b4256a1942b65",
+  "d02_amendment_01_commit": "1bcb6c798a79190ccdf32705ef11b75f85682578",
+  "d03_f2_f3_commit": "af374fb5d04f5c8a72989a4c4248a6462e5ac53b",
+  "d04_f4_commit": "7fbd535e17d8692ad53b6e5a3adeee6e78c81e2e",
+  "lane_id": "wave25_C1b_nontoric_z2_bisection_atlas",
+  "obstruction_codes_bidirectionally_verified": true,
+  "raw_diagnostics_cross_verified": true,
+  "schema_version": "wave25_c1b_handoff_v1",
+  "scope_locks": {
+    "gate_5_credit": "OPEN",
+    "link3_full_pass_claimed": false,
+    "link4_day0_pass_claimed": false,
+    "moduli_stabilization_claimed": false
+  },
+  "target_branch": "research/wave25-C1b-nontoric-z2-bisection-atlas",
+  "task_F1_benchmark": {
+    "b1_chi_y4": 3294,
+    "b1_det_k3": "20214/125",
+    "b1_fulton_excess_deg": -2,
+    "b1_g4_sq_alg": "2340/1123",
+    "b1_kbar_cubed": 38,
+    "b1_n_d3": "611847/4492",
+    "h11_eq_1_nogo_proved": true,
+    "universal_chi_zero_residual": true
+  },
+  "task_F2_F3_atlas_summary": {
+    "admissible_by_family": {
+      "family_A": 44,
+      "family_B": 28,
+      "family_C": 30,
+      "family_D": 42
+    },
+    "admissible_evaluated_count": 144,
+    "any_integral_nd3_count": 0,
+    "base_locus_clean_count": 0,
+    "by_m_prime_bezout_tower": {
+      "m=2": {
+        "count": 72,
+        "det_k3_values": [
+          "20214/125"
+        ],
+        "g4_sq_values": [
+          "2340/1123"
+        ],
+        "nd3_denoms": [
+          4492
+        ]
+      },
+      "m=3": {
+        "count": 41,
+        "det_k3_values": [
+          "14598/125"
+        ],
+        "g4_sq_values": [
+          "2340/811"
+        ],
+        "nd3_denoms": [
+          3244
+        ]
+      },
+      "m=4": {
+        "count": 23,
+        "det_k3_values": [
+          "8982/125"
+        ],
+        "g4_sq_values": [
+          "2340/499"
+        ],
+        "nd3_denoms": [
+          1996
+        ]
+      },
+      "m=5": {
+        "count": 8,
+        "det_k3_values": [
+          "144/5"
+        ],
+        "g4_sq_values": [
+          "5681/500"
+        ],
+        "nd3_denoms": [
+          1000
+        ]
+      }
+    },
+    "expected_grid_total": 615,
+    "family_counts": {
+      "family_A": 150,
+      "family_B": 150,
+      "family_C": 150,
+      "family_D": 165
+    },
+    "full_escape_count": 0,
+    "obstructed_count": 615,
+    "obstruction_tally": {
+      "CASTELNUOVO_OR_CURVE_INADMISSIBLE": 471,
+      "CHIRAL_SYSTEM_INSOLUBLE": 8,
+      "HARTOGS_INHERITED_FIXED_COMPONENT": 327,
+      "HIGGS_SPLIT_OR_YUKAWA_FAIL": 8,
+      "NO_HYPERCHARGE_MINUS2_CLASS": 10,
+      "SECTION_NOT_EFFECTIVE": 79,
+      "TADPOLE_FRACTIONAL_BEZOUT": 144,
+      "TADPOLE_NEGATIVE": 24
+    },
+    "odd_c2_vertical_count": 0,
+    "rank_vert_ge_3_count": 0,
+    "total_candidates_evaluated": 615
+  },
+  "task_F4_verification": {
+    "lean_all_axioms_used": [
+      "Quot.sound",
+      "propext"
+    ],
+    "lean_classical_choice_count": 0,
+    "lean_import_count": 0,
+    "lean_mutations_rejected": 12,
+    "lean_mutations_total": 12,
+    "lean_theorem_count": 28,
+    "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "lean_zero_warnings_sorry": true,
+    "zero_import_admissible_recomputed": 144,
+    "zero_import_crosscheck_passed": true,
+    "zero_import_max_chi_residual": 0,
+    "zero_import_max_k3_residual": 0,
+    "zero_import_max_nd3_residual": "0"
+  },
+  "universal_prime_bezout_tower": {
+    "all_7_pairs_coprime_to_20": true,
+    "formula_G_alg_sq": "2340 / P(m, r)",
+    "formula_P_m_r": "1760 - 312*m - 13*r",
+    "formula_det_K3": "18 * r * P(m, r) / 125",
+    "r1_primes": [
+      1123,
+      811,
+      499
+    ],
+    "reduced_denoms_all_7": [
+      1123,
+      37,
+      811,
+      133,
+      157,
+      499,
+      27
+    ]
+  },
+  "verdict": "C1B_OBSTRUCTED_SCOPED"
+}

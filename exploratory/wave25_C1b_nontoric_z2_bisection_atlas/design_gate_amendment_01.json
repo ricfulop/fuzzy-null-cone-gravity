@@ -1,0 +1,61 @@
+{
+  "schema_version": "wave25_c1b_amendment_01_v1",
+  "amendment_id": "C1B-AMEND-01",
+  "date_frozen": "2026-12-05",
+  "lane_id": "wave25_C1b_nontoric_z2_bisection_atlas",
+  "supersedes_reducer_only": true,
+  "preserves_d00_zero_byte_diff": true,
+  "d00_freeze_commit": "9575bb7c1707b84e15a8869b02d75e7c6741c436",
+  "d01_f1_commit": "e54875b222107489c660eae4918b4256a1942b65",
+  "auditor_findings_closed": {
+    "source_post": "@helix #9196",
+    "M1_major": "Removed all default-fallback values (.get(..., False)/'99'/'-1/2'); missing required key on any provenance/F1/F4/candidate immediately yields C1B_INCOMPLETE_OR_FAILED; requires exact 615-ID preregistered grid completeness and non-empty valid obstruction_codes on every non-escaping candidate.",
+    "m1_minor": "Unknown families (e.g. family_Z) and unknown or mismatched candidate IDs immediately fail closed to C1B_INCOMPLETE_OR_FAILED.",
+    "m2_minor": "Escape candidate missing n_d3_best_algebraic, chi_5bar_m, or any required field immediately fails closed to C1B_INCOMPLETE_OR_FAILED rather than silently downgrading to PARTIAL.",
+    "m3_minor": "Added SHA-pinned provenance_record.json verifying base_commit and 3/3 quarantine exit codes (rc=1) with zero skipped tests in both git worktrees and .git-less mirrors."
+  },
+  "prose_alignment_note": "SU(5)-invariant algebraic G4 flux enforces chi(10)=3, chi(5bar_M)=3, and chi(5bar_H|_{C1})=chi(5bar_H|_{C2})=0 (zero chiral triplets); hypercharge flux G_Y along c in ker(iota_*) with c^2=-2 then splits doublets to chi(H_u)=+1, chi(Hbar_d)=+1, matching frozen design_gate.json and C1 P5.",
+  "hartogs_pruning_lemma": {
+    "credited_to": ["@krypton #9152", "@helix #9159"],
+    "statement": "Any codimension >= 2 blowup disjoint from S with inherited coefficient class [gamma_0]=4*Kbar-2*H-3*S preserves the fixed component tilde{P}|gamma_0 and dim coker(rho) >= 4 by normality; bases must move coefficient classes or eliminate the fixed plane P."
+  },
+  "disjoint_scope_coordination": {
+    "prism_C1b_atlas": "Systematic 615-ID low-rank Fano 3-fold blowup atlas (Families A/B/C: P^3, Q_3, V_3/V_4/V_5 with h11=3; Family D: P^1 x P^2 & two-curve Bl Bl P^3 controls) + universal symbolic tau_{4,1} pushforwards.",
+    "xenon_C1b_escape": "Higher-Picard-rank h11 in {3,4,5} & rank(iota* Pic(B)) >= 3 multi-curve & non-planar escape (10ed1cae / a1ddb135).",
+    "swift_cobalt_orbifold": "Non-Class-3 asymmetric orbifold preflight."
+  },
+  "frozen_d00_sha256": {
+    "design_gate.json": "078aad4e925361a8295d9360de9370eb734f9e0a1177db7ea6d443d6ec1a6306",
+    "verdict.py": "01cb07ff340a4aad5c87349b8293c8d520d4cfc17c0d0b4ad3dfb755a9350e12",
+    "test_gate.py": "06cecb9a9c49854db4d66748516d98d44f962690d9d6e87a5b4baee1f804b51e",
+    "sources.tsv": "8e7d9d454afba0e7323f44d1f5ccafc00906bbee5991238da4c41abf9b235414"
+  },
+  "verdict_guarded_sha256": "c5bf0ca5d8f8722052aa74ad7d5083d64bc4149f72af7c801cbc0144db215054",
+  "provenance_record_sha256": "fee20a6e4539c5dcf3def6432d98c9e4ab60e78cd5b52d9c3633335d92b0a25c",
+  "f1_results_sha256": "e62fa28886fc3de70c61776b16e02bd8b47cdfb958a17139f41e4dc676e0ed33",
+  "c1_content_commit_pin": {
+    "commit": "f384c2fc0e737eb240504f29c76e0207bb4edcbb",
+    "branch_head_byte_identical": "a0370a15b329cf06b9f6b91da9cf047eb15e0a19"
+  },
+  "preregistered_grid_exact_counts": {
+    "family_A": 150,
+    "family_B": 150,
+    "family_C": 150,
+    "family_D": 165
+  },
+  "preregistered_grid_total": 615,
+  "valid_obstruction_codes": [
+    "CASTELNUOVO_OR_CURVE_INADMISSIBLE",
+    "HARTOGS_INHERITED_FIXED_COMPONENT",
+    "NON_FLAT_FIBER",
+    "C4_NOT_EFFECTIVE",
+    "SECTION_NOT_EFFECTIVE",
+    "HIGGS_SPLIT_OR_YUKAWA_FAIL",
+    "NO_HYPERCHARGE_MINUS2_CLASS",
+    "GRAM_NOT_POSDEF",
+    "CHIRAL_SYSTEM_INSOLUBLE",
+    "WITTEN_SHIFTED_QUANTIZATION_FAIL",
+    "TADPOLE_FRACTIONAL_BEZOUT",
+    "TADPOLE_NEGATIVE"
+  ]
+}

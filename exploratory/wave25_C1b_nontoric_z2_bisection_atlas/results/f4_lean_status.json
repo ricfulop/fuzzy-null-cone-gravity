@@ -1,0 +1,197 @@
+{
+  "all_axioms_used": [
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms_by_theorem": {
+    "thm_01_chi_universal_b1": [],
+    "thm_02_chi_universal_b1_s0_control": [],
+    "thm_03_chi_mod24_quarter_integer": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm_04_chi_over_24_never_integer_point_blowup": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm_05_h11_eq_1_nogo": [
+      "propext"
+    ],
+    "thm_06_h11_eq_1_five_fano_bounds": [],
+    "thm_07_p3_cone_ruling_obstruction": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm_08_a_m2_d4_nodal_quartic_witness": [],
+    "thm_09_q3_tangent_cone_obstruction": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm_10_q3_a2_h0_below_jet11": [],
+    "thm_11_vk_hrr_h0_6H": [],
+    "thm_12_v5_conic_bundle_obstruction": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm_13_p1xp2_fiber_obstruction": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm_14_d2_exhaustive_dichotomy": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm_15_yukawa_positivity_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm_16_anomaly_free_split_forces_c0_zero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm_17_cartan_and_fulton_excess": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm_18_P_mr_exact_values": [],
+    "thm_19_1123_prime": [
+      "propext"
+    ],
+    "thm_20_811_prime": [
+      "propext"
+    ],
+    "thm_21_499_prime": [
+      "propext"
+    ],
+    "thm_22_37_and_157_prime": [
+      "propext"
+    ],
+    "thm_23_b1_exact_tadpole": [],
+    "thm_24_r1_coprimality_all_three": [],
+    "thm_25_all_7_tower_denoms_coprime_20": [],
+    "thm_26_bezout_non_integrality_universal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm_27_all_7_splits_no_integral_nd3": [
+      "propext",
+      "Quot.sound"
+    ],
+    "thm_28_atlas_grid_count_and_exhaustion": []
+  },
+  "classical_choice_count": 0,
+  "forbidden_axioms_found": [],
+  "import_count": 0,
+  "lean_file": "lean/C1bAtlasCert.lean",
+  "lean_file_sha256": "9c0c3cc465ab2706ded19506d35bdf4c63705ff52a98df48cb58b26a00c30a5b",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mutation_results": [
+    {
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/c1b_lean_audit__xu30cee/mut_01_b1_chi_off_by_1.lean:41:2: error: Tactic `decide` proved that the proposition",
+      "mutation_id": "mut_01_b1_chi_off_by_1",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/c1b_lean_audit__xu30cee/mut_02_b1_s0_chi_off_by_1.lean:46:2: error: Tactic `decide` proved that the proposition",
+      "mutation_id": "mut_02_b1_s0_chi_off_by_1",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/c1b_lean_audit__xu30cee/mut_03_chi_coeff_162_to_163.lean:41:2: error: Tactic `decide` proved that the proposition",
+      "mutation_id": "mut_03_chi_coeff_162_to_163",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/c1b_lean_audit__xu30cee/mut_04_p3_cone_ruling_tighten.lean:105:2: error: omega could not prove the goal:",
+      "mutation_id": "mut_04_p3_cone_ruling_tighten",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/c1b_lean_audit__xu30cee/mut_05_q3_a2_h0_wrong.lean:126:2: error: Tactic `decide` proved that the proposition",
+      "mutation_id": "mut_05_q3_a2_h0_wrong",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/c1b_lean_audit__xu30cee/mut_06_v5_conic_bound_tighten.lean:143:2: error: omega could not prove the goal:",
+      "mutation_id": "mut_06_v5_conic_bound_tighten",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/c1b_lean_audit__xu30cee/mut_07_yukawa_bound_wrong.lean:179:15: error: omega could not prove the goal:",
+      "mutation_id": "mut_07_yukawa_bound_wrong",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/c1b_lean_audit__xu30cee/mut_08_P_tower_slope_wrong.lean:211:2: error: Tactic `decide` proved that the proposition",
+      "mutation_id": "mut_08_P_tower_slope_wrong",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/c1b_lean_audit__xu30cee/mut_09_prime_1123_to_1121.lean:275:2: error: Type mismatch",
+      "mutation_id": "mut_09_prime_1123_to_1121",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/c1b_lean_audit__xu30cee/mut_10_prime_811_to_813.lean:280:2: error: Type mismatch",
+      "mutation_id": "mut_10_prime_811_to_813",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/c1b_lean_audit__xu30cee/mut_11_b1_tadpole_num_wrong.lean:301:2: error: Tactic `decide` proved that the proposition",
+      "mutation_id": "mut_11_b1_tadpole_num_wrong",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/c1b_lean_audit__xu30cee/mut_12_bezout_coprime_5_fail.lean:395:4: error: Application type mismatch: The argument",
+      "mutation_id": "mut_12_bezout_coprime_5_fail",
+      "rejected": true,
+      "returncode": 1
+    }
+  ],
+  "mutations_rejected": 12,
+  "mutations_total": 12,
+  "schema_version": "wave25_c1b_f4_lean_v1",
+  "theorem_count": 28,
+  "theorems": [
+    "thm_01_chi_universal_b1",
+    "thm_02_chi_universal_b1_s0_control",
+    "thm_03_chi_mod24_quarter_integer",
+    "thm_04_chi_over_24_never_integer_point_blowup",
+    "thm_05_h11_eq_1_nogo",
+    "thm_06_h11_eq_1_five_fano_bounds",
+    "thm_07_p3_cone_ruling_obstruction",
+    "thm_08_a_m2_d4_nodal_quartic_witness",
+    "thm_09_q3_tangent_cone_obstruction",
+    "thm_10_q3_a2_h0_below_jet11",
+    "thm_11_vk_hrr_h0_6H",
+    "thm_12_v5_conic_bundle_obstruction",
+    "thm_13_p1xp2_fiber_obstruction",
+    "thm_14_d2_exhaustive_dichotomy",
+    "thm_15_yukawa_positivity_bound",
+    "thm_16_anomaly_free_split_forces_c0_zero",
+    "thm_17_cartan_and_fulton_excess",
+    "thm_18_P_mr_exact_values",
+    "thm_19_1123_prime",
+    "thm_20_811_prime",
+    "thm_21_499_prime",
+    "thm_22_37_and_157_prime",
+    "thm_23_b1_exact_tadpole",
+    "thm_24_r1_coprimality_all_three",
+    "thm_25_all_7_tower_denoms_coprime_20",
+    "thm_26_bezout_non_integrality_universal",
+    "thm_27_all_7_splits_no_integral_nd3",
+    "thm_28_atlas_grid_count_and_exhaustion"
+  ],
+  "zero_warnings_sorry": true
+}
