@@ -1,0 +1,160 @@
+{
+  "verdict": "REWEIGHT-GO",
+  "grades": {
+    "design": "PASS",
+    "shape": "PASS",
+    "calibration_ward": "PASS",
+    "su2_phase": "PASS",
+    "negative_truncation": "PASS",
+    "projection": "PROCEED",
+    "kernel": "PASS",
+    "negative_fermion": "PASS",
+    "mobility": "PASS",
+    "phase": "PASS",
+    "start": "PASS",
+    "ward": "PASS",
+    "blocks": "PASS",
+    "cutoffs": "PASS"
+  },
+  "tasks": {
+    "0": "PASS",
+    "1": "PASS",
+    "2": "PASS",
+    "3": "PASS",
+    "4": "PASS",
+    "5": "REWEIGHT-GO"
+  },
+  "findings": [
+    {
+      "criterion": "design",
+      "finding": "Pre-measurement design and reducer",
+      "grade": "PASS",
+      "severity": "VERIFIED_PASS"
+    },
+    {
+      "criterion": "shape",
+      "finding": "Stored polarized shape archive, method only",
+      "grade": "PASS",
+      "severity": "VERIFIED_PASS"
+    },
+    {
+      "criterion": "kernel",
+      "finding": "Finite-configuration kernel comparison",
+      "grade": "PASS",
+      "severity": "VERIFIED_PASS"
+    },
+    {
+      "criterion": "negative_fermion",
+      "finding": "Wrong fermion sector detected",
+      "grade": "PASS",
+      "severity": "VERIFIED_PASS"
+    },
+    {
+      "criterion": "negative_truncation",
+      "finding": "Truncated-chain control rejected",
+      "grade": "PASS",
+      "severity": "VERIFIED_PASS"
+    },
+    {
+      "criterion": "calibration_ward",
+      "finding": "Small-N Ward control",
+      "grade": "PASS",
+      "severity": "VERIFIED_PASS"
+    },
+    {
+      "criterion": "su2_phase",
+      "finding": "SU(2) positive phase control",
+      "grade": "PASS",
+      "severity": "VERIFIED_PASS"
+    },
+    {
+      "criterion": "projection",
+      "finding": "Heuristic SU(4) stop projection",
+      "grade": "PROCEED",
+      "severity": "MINOR"
+    },
+    {
+      "criterion": "mobility",
+      "finding": "SU(4) blocked mobility",
+      "grade": "PASS",
+      "severity": "VERIFIED_PASS"
+    },
+    {
+      "criterion": "phase",
+      "finding": "SU(4) phase SNR",
+      "grade": "PASS",
+      "severity": "VERIFIED_PASS"
+    },
+    {
+      "criterion": "start",
+      "finding": "SU(4) start agreement",
+      "grade": "PASS",
+      "severity": "VERIFIED_PASS"
+    },
+    {
+      "criterion": "ward",
+      "finding": "SU(4) Ward test",
+      "grade": "PASS",
+      "severity": "VERIFIED_PASS"
+    },
+    {
+      "criterion": "blocks",
+      "finding": "SU(4) block-size stability",
+      "grade": "PASS",
+      "severity": "VERIFIED_PASS"
+    },
+    {
+      "criterion": "cutoffs",
+      "finding": "SU(4) paired radial-cutoff stability",
+      "grade": "PASS",
+      "severity": "VERIFIED_PASS"
+    },
+    {
+      "criterion": "large_n",
+      "finding": "Large-N order and Lorentzian dynamics",
+      "severity": "OPEN",
+      "grade": "OPEN"
+    },
+    {
+      "criterion": "path_substeps",
+      "finding": "HMC-node phase continuity is numerical; finite substeps can miss Pfaffian zeros",
+      "severity": "MINOR",
+      "grade": "LIMIT"
+    }
+  ],
+  "severity": {
+    "CRITICAL": 0,
+    "MAJOR": 0,
+    "MINOR": 2,
+    "VERIFIED_PASS": 13,
+    "OPEN": 1
+  },
+  "budget": {
+    "stages_cpu_seconds": {
+      "archive": 0.24448799999999993,
+      "kernel": 8.494409,
+      "su2": 95.77001599999996,
+      "su3": 586.8312340000001,
+      "su4_spread": 3649.0972849999985,
+      "su4_commuting": 3042.4427379999997
+    },
+    "stage_ceiling_cpu_seconds": {
+      "archive": 1,
+      "kernel": 9,
+      "su2": 96,
+      "su3": 587,
+      "su4_spread": 3650,
+      "su4_commuting": 3043
+    },
+    "accounted_core_hours": 2.050800047222222,
+    "max_chain_chunk_cpu_seconds": 198.80070099999966,
+    "unused_before_analysis_core_seconds": 21417.119830000003,
+    "caps_pass": true
+  },
+  "recommendation": "PASS",
+  "link2_status": "PARTIAL",
+  "next_computation": {
+    "name": "SU(5) local readiness pilot",
+    "core_hours_cap": 2
+  }
+}

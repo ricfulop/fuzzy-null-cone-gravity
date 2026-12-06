@@ -1,0 +1,128 @@
+{
+  "brief_sha256": "16d2c0cefb9e3de814f0917221f6811870aa2b3e4b09a4817750999c8ab1458b",
+  "scope": "Real Hermitian massless Euclidean D=10 SU(N), N=2,3,4. Finite-N numerical method gate only. Erratum 62 governs Link 2.",
+  "conventions": {
+    "coordinates": "X[I]=sum_a x[I,a] T[a], Tr(T[a]T[b])=delta[a,b]. Order spin first, then upper-pair real/imaginary color generators, then diagonal color generators. Remove the decoupled U(1) including fermions; integrate all traceless components, no gauge fixing or Faddeev–Popov determinant. Compact gauge-orbit volume cancels in normalized expectations.",
+    "boson": "S_B=-1/4 sum_{I,J} Tr([X_I,X_J]^2); coupling absorbed into X so no additional N factor.",
+    "fermion": "M=-sum_I gammaBar[I] tensor Tr(T[a][X_I,T[b]]), size 16(N^2-1); Komatsu et al. Appendix A with gammaBar[10]=i Identity. Action for HMC is S_B-log|Pf M|.",
+    "ward": "x→t x gives 10d Jacobian degree plus 8d Pf degree (also for its modulus), d=N^2-1. Scaling the quartic coefficient β gives Z(β)=β^(-18d/4) Z(1); differentiation gives 4 E S_B=18d in both ensembles. Values 54,144,270. Radial change of variables justifies differentiation since S_B moments exist by quartic scaling; full normalization assumed nonzero.",
+    "phase": "Divide the unit Pfaffian by its unit value at X1,X2,X3 equal to irreducible spin-(N-1)/2 axes with remaining X zero. Spin/color order fixed above. Track principal incremental ratios along dense fixed-path and each accepted HMC drift path, checking replay, and report resolution; no choice of a square root of det. Chain weights are absolute unit values relative to the same anchor, never accumulated angles. For reflection-even observables use real parts via X10 reflection and report complex raw phase and complex ratio as diagnostic."
+  },
+  "observables": {
+    "sources": [
+      "hep-th/0103159",
+      "hep-th/9902113",
+      "hep-th/9803117",
+      "hep-th/0003223"
+    ],
+    "all_N": "Austing–Wheater §4 estimates absolute integrability at all three N for polynomial degree k<14 including tensor contractions dominated by the radial norm to that degree. R=sqrt(Tr T), lambda_k and R^2 degree 2, variances degree 4, S_B and 4 S_B degree 4 and variances degree 8. Both enums have those moments and bounded phase-weighted versions. g3,g4 and S_B/(N^2 R^4) bounded; use zero at the measure-zero origin. Tail indicators, CDFs and histograms bounded. No radial moments of degree ≥14; the one-matrix density tail ~lambda^-15 is a published prediction with exact SU(2) moments, not a fitted SU(3)/SU(4) radial exponent.",
+    "names": [
+      "ward",
+      "radius",
+      "radius2",
+      "commutator_ratio",
+      "gap3",
+      "gap4",
+      "lambda1",
+      "lambda2",
+      "lambda3",
+      "lambda4",
+      "lambda5",
+      "lambda6",
+      "lambda7",
+      "lambda8",
+      "lambda9",
+      "lambda10"
+    ],
+    "rank": "Gram factor x/sqrt(N) implies rank ≤ N²−1 (also ≤10). At finite N, ordering and structural zeros can make gaps without SSB.",
+    "control": "IID isotropic Gaussian matrix coordinates, rescaled per row to the matching observed R, seed 24010 for stored and 24011 for each massless chain. Report empirical marginals (raw row observations plus common-bin histograms/CDFs). In full-phase plots the weighted empirical measure may be signed. Archive Ω=8 maximum slot, SU3 S1a_A and SU4 P_A, all matrix snapshots from matched measurement sweeps; archive weights belong to the polarized model only."
+  },
+  "budget_core_seconds": {
+    "hard": 28800,
+    "archive": 720,
+    "kernel": 7200,
+    "su2": 900,
+    "su3": 2700,
+    "su4_spread": 9000,
+    "su4_commuting": 9000,
+    "nominal_analysis_reserve": 0,
+    "chunk_limit": 1800,
+    "chunk_internal": 1550
+  },
+  "guard": {
+    "max_load1": 16,
+    "accelerate_threads": 1,
+    "other_blas_threads": 2,
+    "processes": 1
+  },
+  "run_order": [
+    "archive",
+    "kernel",
+    "su2",
+    "su3",
+    "su4_spread",
+    "su4_commuting"
+  ],
+  "chains": {
+    "su2": {
+      "N": 2,
+      "seed": 24021,
+      "start": "spread",
+      "burn": 600,
+      "target": 13000,
+      "h": 0.08,
+      "min_steps": 7,
+      "max_steps": 15
+    },
+    "su3": {
+      "N": 3,
+      "seed": 24031,
+      "start": "spread",
+      "burn": 600,
+      "target": 18000,
+      "h": 0.065,
+      "min_steps": 7,
+      "max_steps": 15
+    },
+    "su4_spread": {
+      "N": 4,
+      "seed": 24041,
+      "start": "spread",
+      "burn": 600,
+      "target": 24000,
+      "h": 0.055,
+      "min_steps": 7,
+      "max_steps": 15
+    },
+    "su4_commuting": {
+      "N": 4,
+      "seed": 24042,
+      "start": "near commuting",
+      "burn": 600,
+      "target": 24000,
+      "h": 0.055,
+      "min_steps": 7,
+      "max_steps": 15
+    }
+  },
+  "transition": "Cartesian leapfrog Metropolis with Gaussian momentum, uniform integer length, step jitter uniform 0.9–1.1. Spread x[i,a] ~ N(0,0.45²). Near commuting x[i,a] ~ N(0,0.18²), with independent additional N(0,0.85²) on Cartan columns. First 500 warmup sweeps, adjust h each 50 by exp(0.5*(accept-0.78)); clip [0.012,0.13]; freeze thereafter. Every 8th sweep after HMC take an exact radial conditional refresh S_B'~Gamma(18d/4,1) using scale (S_B'/S_B)^1/4. Report Ward using the pre-refresh HMC positions, kept separately in law; the radial test alone would mechanically enforce Ward. Reject nonfinite or singular proposals, record count. HMC uses gradient of the phase-quenched potential.",
+  "kernel": {
+    "seed": 24000,
+    "checks_per_N": 3,
+    "relative_force": 0.000002,
+    "action_abs": 2e-9,
+    "logabs_abs": 2e-9,
+    "phase_abs": 2e-9,
+    "reverse_relative": 2e-9,
+    "continuity": "Compare direct skew vs independent Householder unit Pf, increments, telescoping and d arg Pf at eta 1e-5. Across 32 substeps on each drift segment require observed max adjacent increment < pi/2 on fixed paths. Monitoring at HMC step points is only a diagnostic, not a no-zero-crossing certificate.",
+    "negative": "Delete gammaBar[10] term at a generic point; cross-check must fail. Take a real chain prefix of at most 100 post-burn rows; must fail doubled-block qualification."
+  },
+  "statistics": {
+    "tau": "Geyer initial-positive monotonized pairs of FFT autocovariances, IAT in half-convention >=0.5. Max across real/imaginary phase, radius, action, both gaps, commutator ratio, each nonconstant eigenvalue and reflection-improved ratio influence on every observable. Ignore numerically constant columns at tolerance 1e-12. B=max(50,ceil(20*tau_max)). Floor blocks, no cap below requested block size. At least eight B blocks and four 2B blocks to qualify. Paired tests use the same complete 2B prefix. Use both components for phase SE sqrt(var(real)+var(imag)), and report real-only SE. SNR=abs(mean complex w)/SE. Exact constant phase has zero error and infinite SNR serialized as null plus exact status (never Infinity).",
+    "ratio": "Delete-one-block jackknife errors for reflection-improved ratios. Report both complex components as sensitivity. For near-zero denominators report unstable; robustness requires every delete-one-block real denominator same sign as its full estimate. Require observed positive reweighted bin content only as a diagnostic with uncertainty, since bin estimators can be negative.",
+    "qualification": "At least 8 B and 4 2B blocks, ≥0.50 acceptance, nonconstant phase for N>2, no numerical errors above 1% of attempts; each half visits both pooled post-burn R 25/75-percentile bands at least twice (at least two low-to-high or high-to-low traversals each half). Phase SNR ≥5 each qualified SU4 chain, using the smaller of nominal and doubled values. Ward within 3.5 SE in pq and real reweighted estimate. Independent starts require phase and all reweighted means within 3.5 combined 2B errors. Compare block stability using same sample: each doubled SE within factor [0.5,2] of original, equality allowed for exact-constant rows. Tail comparison pooled absolute cutoffs at pooled radius 99.5% and 99.9% after burn, fixed pooled cut values in synchronized within-chain delete-block comparisons. Require every shift <= max(3.5 paired SE, 5% of absolute full estimate, 0.005 in native units), including real phase. Require >=20 discarded nominal full-prefix rows per chain for the broader 99.5% sensitivity. Archive and isotropic distributions are descriptive.",
+    "projection": "Fit log |mean w_N|=-a(N²-4) through SU(2) exact modulus 1 and observed SU(3); gives m4=m3^(12/5). Project per start at full 9000 core seconds using kernel timing and warmup minus 600 rows; conservative error model sqrt((1-m4²)*2 max(1, (15/8)*tau_phase,3)/n_pred). Stop iff this central per-start projected SNR<2 and calibration/timing qualified; record two-SE SU3 sensitivity and acknowledge two-point extrapolation is not a bound. If m3=1 at sampled resolution, report uninformative, do not stop."
+  },
+  "verdict_rules": "See frozen verdict.py. Projection STOP takes precedence only with preflight controls. Qualified direct SNR<2 or inconsistent independent starts after mobility => NO-GO. Missing required blocks/data or failed validation => INCOMPLETE unless a qualified, decisive direct failure. All pass => GO. One named robustness failure or phase 2–<5 gives MARGINAL; multiple robustness failures without a decisive direct failure remain INCOMPLETE. A weak or failed Ward benchmark is never a passed control.",
+  "funding": "Local only, no GPU. The 8 h cumulative ceiling dominates stage maxima, which sum to 8.2 h before analysis. Unused stage time funds analysis; hard cumulative reserve 120 CPU seconds protected by controller. No Complex Langevin or linear contour."
+}
