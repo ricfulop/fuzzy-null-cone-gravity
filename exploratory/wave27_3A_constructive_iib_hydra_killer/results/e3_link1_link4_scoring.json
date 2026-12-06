@@ -1,0 +1,1081 @@
+{
+  "task_id": "E3_link1_uv_eft_and_link4_ematrix_scoring",
+  "grade": "LINK1_ADMISSIBLE_LINK4_EXCLUDED_OR_UNRESOLVED_FAIL_CLOSED",
+  "fabricated_proxy_spectrum_used": false,
+  "gate_5_credit": "OPEN",
+  "escape1_unified_survivors": 0,
+  "escape2_unified_survivors": 0,
+  "link1_admissible_unified_survivors": 0,
+  "link4_day0_survives_unified_count": 0,
+  "link4_day0_excluded_unified_count": 0,
+  "pinned_w26_1_verified_sha256": {
+    "uv_eft_gate.py": "382afb53176e2b82d4c238ac40295bce95f2882b4f95dbedae966ecd1f82bb66",
+    "design_gate.json": "f9d2abd37f7fdc8db7d68f02c53663aa20db2f577626b25c1e795ffdcbf0c839",
+    "verdict.py": "7439598f94715c57720119577249fc33315dece094f169eecfed9add029db2e1",
+    "results/w1_hgamma_g2_g3_sm.json": "862347ee067b7fb4943723d33d1e6810eb273676dfa1f1cc9d46b08de3922190",
+    "results/w2_coupled_multichannel_sdp.json": "357f9e779c8f08d096575b86d473bbeec22a182fccc53d932e8a5a9787f15cca",
+    "inputs/a5_handoff.json": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623",
+    "inputs/a1c_handoff.json": "1dbeaafe758468649cf0e6e56ede25d84ed719f48401b9708faa235bc2898fe0"
+  },
+  "pinned_w26_1_live_calibration": {
+    "admissible_case": "ADMISSIBLE",
+    "reject_coupled_sdp_case": "REJECT_COUPLED_SDP",
+    "reject_single_channel_case": "REJECT_SINGLE_CHANNEL"
+  },
+  "diagnostic_eft_benchmarks_summary": {
+    "escape1_benchmarks_scored": 3,
+    "escape2_benchmarks_scored": 10,
+    "all_weakly_coupled_iib_benchmarks_link1_admissible": true,
+    "bhsr_smbh_excluded_e2_benchmarks": [
+      "BK08_3_75_Z2_FullRigid_KKLT:eft_kklt_ds_benchmark_e3_microscopic"
+    ],
+    "cmp_excluded_e2_benchmarks": [
+      "P4_11169_O7_big_KKLT:eft_kklt_ds_benchmark_e3",
+      "BK08_3_75_Z2_FullRigid_KKLT:eft_kklt_ds_benchmark_e3_microscopic",
+      "KS_3_243_O7_mid_KKLT:eft_kklt_ds_benchmark_mixed_so8_e3",
+      "CGMPQV17_4_214_O7_big_KKLT:eft_kklt_ds_benchmark_mixed_so8_e3",
+      "CKMQV21_4_52_ModelI_KKLT:eft_kklt_ds_benchmark_charitable_cone",
+      "pCICY_P1_5_11111_KKLT:eft_kklt_ds_benchmark_so8",
+      "pCICY_P1_6_codim3_KKLT:eft_kklt_ds_benchmark_so8"
+    ]
+  },
+  "escape1_eft_benchmarks": [
+    {
+      "model_id": "P4_11169_O7_mid_Whitney_SO8",
+      "escape": "Escape_1_n_a_0_Whitney_SO8_LVS",
+      "unified_survivor": false,
+      "diagnostic_eft_benchmark_not_unified_survivor": true,
+      "M_s_GeV": 1265963565006748.8,
+      "M_KK_GeV": 257099542061020.5,
+      "link1_status": "ADMISSIBLE",
+      "link1_admissible": true,
+      "link1_min_single_channel_margin": 223.9862,
+      "link1_min_coupled_sdp_margin": 90.9153,
+      "link4_split_susy_na0": {
+        "e_schema_version": "3.3.18",
+        "fabricated_proxy_spectrum_used": false,
+        "day0_summary": "OPEN_FAIL_CLOSED_UNRESOLVED_CORRIDORS",
+        "excluded_corridors": [],
+        "unresolved_corridors": [
+          "C1_proton_decay_dim6_dim5",
+          "C2_tensor_r005_bk18",
+          "C3_isocurvature_beta_iso_pr4"
+        ],
+        "corridors": {
+          "C1_proton_decay_dim6_dim5": {
+            "status": "UNRESOLVED_NO_UV_SM",
+            "excluded": false
+          },
+          "C2_tensor_r005_bk18": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C3_isocurvature_beta_iso_pr4": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C4_thermal_dark_radiation_dneff": {
+            "regime": "Escape1_SplitSUSY_na0_g106p75",
+            "dneff_value": 0.132192,
+            "threshold_95": 0.17,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C5_bhsr_smbh_and_stellar": {
+            "smbh_hits": [],
+            "stellar_hits": [],
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C6_short_range_gravity_lee2020": {
+            "log10_lambda_Phi_um": -21.099,
+            "in_lee2020_38p6_to_100_um_band": false,
+            "macroscopic_fifth_force_gt_100_um": false,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C7_cosmological_moduli_problem_bbn": {
+            "log10_m_mod_GeV": 11.394,
+            "threshold_log10_GeV": 4.4771,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          }
+        }
+      },
+      "link4_mssm_na0": {
+        "e_schema_version": "3.3.18",
+        "fabricated_proxy_spectrum_used": false,
+        "day0_summary": "EXCLUDED_DAY0_EFT_BENCHMARK",
+        "excluded_corridors": [
+          "C4_thermal_dark_radiation_dneff"
+        ],
+        "unresolved_corridors": [
+          "C1_proton_decay_dim6_dim5",
+          "C2_tensor_r005_bk18",
+          "C3_isocurvature_beta_iso_pr4"
+        ],
+        "corridors": {
+          "C1_proton_decay_dim6_dim5": {
+            "status": "UNRESOLVED_NO_UV_SM",
+            "excluded": false
+          },
+          "C2_tensor_r005_bk18": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C3_isocurvature_beta_iso_pr4": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C4_thermal_dark_radiation_dneff": {
+            "regime": "Escape1_MSSM_na0_g106p75",
+            "dneff_value": 1.429995,
+            "threshold_95": 0.17,
+            "status": "EXCLUDED_DNEFF",
+            "excluded": true
+          },
+          "C5_bhsr_smbh_and_stellar": {
+            "smbh_hits": [],
+            "stellar_hits": [],
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C6_short_range_gravity_lee2020": {
+            "log10_lambda_Phi_um": -21.099,
+            "in_lee2020_38p6_to_100_um_band": false,
+            "macroscopic_fifth_force_gt_100_um": false,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C7_cosmological_moduli_problem_bbn": {
+            "log10_m_mod_GeV": 11.394,
+            "threshold_log10_GeV": 4.4771,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          }
+        }
+      }
+    },
+    {
+      "model_id": "KS_3_243_O7_mid_Whitney_SO8",
+      "escape": "Escape_1_n_a_0_Whitney_SO8_LVS",
+      "unified_survivor": false,
+      "diagnostic_eft_benchmark_not_unified_survivor": true,
+      "M_s_GeV": 1130614193752330.8,
+      "M_KK_GeV": 228256506993299.56,
+      "link1_status": "ADMISSIBLE",
+      "link1_admissible": true,
+      "link1_min_single_channel_margin": 223.9864,
+      "link1_min_coupled_sdp_margin": 90.9153,
+      "link4_split_susy_na0": {
+        "e_schema_version": "3.3.18",
+        "fabricated_proxy_spectrum_used": false,
+        "day0_summary": "OPEN_FAIL_CLOSED_UNRESOLVED_CORRIDORS",
+        "excluded_corridors": [],
+        "unresolved_corridors": [
+          "C1_proton_decay_dim6_dim5",
+          "C2_tensor_r005_bk18",
+          "C3_isocurvature_beta_iso_pr4"
+        ],
+        "corridors": {
+          "C1_proton_decay_dim6_dim5": {
+            "status": "UNRESOLVED_NO_UV_SM",
+            "excluded": false
+          },
+          "C2_tensor_r005_bk18": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C3_isocurvature_beta_iso_pr4": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C4_thermal_dark_radiation_dneff": {
+            "regime": "Escape1_SplitSUSY_na0_g106p75",
+            "dneff_value": 0.132192,
+            "threshold_95": 0.17,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C5_bhsr_smbh_and_stellar": {
+            "smbh_hits": [],
+            "stellar_hits": [],
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C6_short_range_gravity_lee2020": {
+            "log10_lambda_Phi_um": -20.964,
+            "in_lee2020_38p6_to_100_um_band": false,
+            "macroscopic_fifth_force_gt_100_um": false,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C7_cosmological_moduli_problem_bbn": {
+            "log10_m_mod_GeV": 11.259,
+            "threshold_log10_GeV": 4.4771,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          }
+        }
+      },
+      "link4_mssm_na0": {
+        "e_schema_version": "3.3.18",
+        "fabricated_proxy_spectrum_used": false,
+        "day0_summary": "EXCLUDED_DAY0_EFT_BENCHMARK",
+        "excluded_corridors": [
+          "C4_thermal_dark_radiation_dneff"
+        ],
+        "unresolved_corridors": [
+          "C1_proton_decay_dim6_dim5",
+          "C2_tensor_r005_bk18",
+          "C3_isocurvature_beta_iso_pr4"
+        ],
+        "corridors": {
+          "C1_proton_decay_dim6_dim5": {
+            "status": "UNRESOLVED_NO_UV_SM",
+            "excluded": false
+          },
+          "C2_tensor_r005_bk18": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C3_isocurvature_beta_iso_pr4": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C4_thermal_dark_radiation_dneff": {
+            "regime": "Escape1_MSSM_na0_g106p75",
+            "dneff_value": 1.429995,
+            "threshold_95": 0.17,
+            "status": "EXCLUDED_DNEFF",
+            "excluded": true
+          },
+          "C5_bhsr_smbh_and_stellar": {
+            "smbh_hits": [],
+            "stellar_hits": [],
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C6_short_range_gravity_lee2020": {
+            "log10_lambda_Phi_um": -20.964,
+            "in_lee2020_38p6_to_100_um_band": false,
+            "macroscopic_fifth_force_gt_100_um": false,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C7_cosmological_moduli_problem_bbn": {
+            "log10_m_mod_GeV": 11.259,
+            "threshold_log10_GeV": 4.4771,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          }
+        }
+      }
+    },
+    {
+      "model_id": "CKMQV12_4_112_Whitney_SO8",
+      "escape": "Escape_1_n_a_0_Whitney_SO8_LVS",
+      "unified_survivor": false,
+      "diagnostic_eft_benchmark_not_unified_survivor": true,
+      "M_s_GeV": 1741545980377283.8,
+      "M_KK_GeV": 511596048528384.7,
+      "link1_status": "ADMISSIBLE",
+      "link1_admissible": true,
+      "link1_min_single_channel_margin": 223.987,
+      "link1_min_coupled_sdp_margin": 90.9153,
+      "link4_split_susy_na0": {
+        "e_schema_version": "3.3.18",
+        "fabricated_proxy_spectrum_used": false,
+        "day0_summary": "OPEN_FAIL_CLOSED_UNRESOLVED_CORRIDORS",
+        "excluded_corridors": [],
+        "unresolved_corridors": [
+          "C1_proton_decay_dim6_dim5",
+          "C2_tensor_r005_bk18",
+          "C3_isocurvature_beta_iso_pr4"
+        ],
+        "corridors": {
+          "C1_proton_decay_dim6_dim5": {
+            "status": "UNRESOLVED_NO_UV_SM",
+            "excluded": false
+          },
+          "C2_tensor_r005_bk18": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C3_isocurvature_beta_iso_pr4": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C4_thermal_dark_radiation_dneff": {
+            "regime": "Escape1_SplitSUSY_na0_g106p75",
+            "dneff_value": 0.132192,
+            "threshold_95": 0.17,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C5_bhsr_smbh_and_stellar": {
+            "smbh_hits": [],
+            "stellar_hits": [],
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C6_short_range_gravity_lee2020": {
+            "log10_lambda_Phi_um": -20.614,
+            "in_lee2020_38p6_to_100_um_band": false,
+            "macroscopic_fifth_force_gt_100_um": false,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C7_cosmological_moduli_problem_bbn": {
+            "log10_m_mod_GeV": 10.909,
+            "threshold_log10_GeV": 4.4771,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          }
+        }
+      },
+      "link4_mssm_na0": {
+        "e_schema_version": "3.3.18",
+        "fabricated_proxy_spectrum_used": false,
+        "day0_summary": "EXCLUDED_DAY0_EFT_BENCHMARK",
+        "excluded_corridors": [
+          "C4_thermal_dark_radiation_dneff"
+        ],
+        "unresolved_corridors": [
+          "C1_proton_decay_dim6_dim5",
+          "C2_tensor_r005_bk18",
+          "C3_isocurvature_beta_iso_pr4"
+        ],
+        "corridors": {
+          "C1_proton_decay_dim6_dim5": {
+            "status": "UNRESOLVED_NO_UV_SM",
+            "excluded": false
+          },
+          "C2_tensor_r005_bk18": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C3_isocurvature_beta_iso_pr4": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C4_thermal_dark_radiation_dneff": {
+            "regime": "Escape1_MSSM_na0_g106p75",
+            "dneff_value": 1.429995,
+            "threshold_95": 0.17,
+            "status": "EXCLUDED_DNEFF",
+            "excluded": true
+          },
+          "C5_bhsr_smbh_and_stellar": {
+            "smbh_hits": [],
+            "stellar_hits": [],
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C6_short_range_gravity_lee2020": {
+            "log10_lambda_Phi_um": -20.614,
+            "in_lee2020_38p6_to_100_um_band": false,
+            "macroscopic_fifth_force_gt_100_um": false,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C7_cosmological_moduli_problem_bbn": {
+            "log10_m_mod_GeV": 10.909,
+            "threshold_log10_GeV": 4.4771,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          }
+        }
+      }
+    }
+  ],
+  "escape2_eft_benchmarks": [
+    {
+      "model_id": "P4_11169_O7_big_KKLT",
+      "benchmark_variant": "eft_kklt_ds_benchmark_so8",
+      "escape": "Escape_2_Small_h11_KKLT_dS",
+      "h11": 2,
+      "unified_survivor": false,
+      "diagnostic_eft_benchmark_not_unified_survivor": true,
+      "M_s_GeV": 3.3608992756868164e+16,
+      "M_KK_GeV": 2.101896137121821e+16,
+      "link1_status": "ADMISSIBLE",
+      "link1_admissible": true,
+      "link1_min_single_channel_margin": 223.9864,
+      "link1_min_coupled_sdp_margin": 90.9153,
+      "link4_ematrix": {
+        "e_schema_version": "3.3.18",
+        "fabricated_proxy_spectrum_used": false,
+        "day0_summary": "OPEN_FAIL_CLOSED_UNRESOLVED_CORRIDORS",
+        "excluded_corridors": [],
+        "unresolved_corridors": [
+          "C1_proton_decay_dim6_dim5",
+          "C2_tensor_r005_bk18",
+          "C3_isocurvature_beta_iso_pr4"
+        ],
+        "corridors": {
+          "C1_proton_decay_dim6_dim5": {
+            "status": "UNRESOLVED_NO_UV_SM",
+            "excluded": false
+          },
+          "C2_tensor_r005_bk18": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C3_isocurvature_beta_iso_pr4": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C4_thermal_dark_radiation_dneff": {
+            "regime": "Escape2_KKLT_FullAxionLifted_eft_kklt_ds_benchmark_so8",
+            "dneff_value": 0.0,
+            "threshold_95": 0.17,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C5_bhsr_smbh_and_stellar": {
+            "smbh_hits": [],
+            "stellar_hits": [],
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C6_short_range_gravity_lee2020": {
+            "log10_lambda_Phi_um": -15.105,
+            "in_lee2020_38p6_to_100_um_band": false,
+            "macroscopic_fifth_force_gt_100_um": false,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C7_cosmological_moduli_problem_bbn": {
+            "log10_m_mod_GeV": 5.4,
+            "threshold_log10_GeV": 4.4771,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          }
+        }
+      }
+    },
+    {
+      "model_id": "P4_11169_O7_big_KKLT",
+      "benchmark_variant": "eft_kklt_ds_benchmark_e3",
+      "escape": "Escape_2_Small_h11_KKLT_dS",
+      "h11": 2,
+      "unified_survivor": false,
+      "diagnostic_eft_benchmark_not_unified_survivor": true,
+      "M_s_GeV": 5.041941868779992e+16,
+      "M_KK_GeV": 3.350922347071466e+16,
+      "link1_status": "ADMISSIBLE",
+      "link1_admissible": true,
+      "link1_min_single_channel_margin": 223.9861,
+      "link1_min_coupled_sdp_margin": 90.9153,
+      "link4_ematrix": {
+        "e_schema_version": "3.3.18",
+        "fabricated_proxy_spectrum_used": false,
+        "day0_summary": "EXCLUDED_DAY0_EFT_BENCHMARK",
+        "excluded_corridors": [
+          "C6_short_range_gravity_lee2020",
+          "C7_cosmological_moduli_problem_bbn"
+        ],
+        "unresolved_corridors": [
+          "C1_proton_decay_dim6_dim5",
+          "C2_tensor_r005_bk18",
+          "C3_isocurvature_beta_iso_pr4"
+        ],
+        "corridors": {
+          "C1_proton_decay_dim6_dim5": {
+            "status": "UNRESOLVED_NO_UV_SM",
+            "excluded": false
+          },
+          "C2_tensor_r005_bk18": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C3_isocurvature_beta_iso_pr4": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C4_thermal_dark_radiation_dneff": {
+            "regime": "Escape2_KKLT_FullAxionLifted_eft_kklt_ds_benchmark_e3",
+            "dneff_value": 0.0,
+            "threshold_95": 0.17,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C5_bhsr_smbh_and_stellar": {
+            "smbh_hits": [],
+            "stellar_hits": [],
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C6_short_range_gravity_lee2020": {
+            "log10_lambda_Phi_um": 21.95,
+            "in_lee2020_38p6_to_100_um_band": false,
+            "macroscopic_fifth_force_gt_100_um": true,
+            "status": "EXCLUDED_MACROSCOPIC_FIFTH_FORCE",
+            "excluded": true
+          },
+          "C7_cosmological_moduli_problem_bbn": {
+            "log10_m_mod_GeV": -31.655,
+            "threshold_log10_GeV": 4.4771,
+            "status": "EXCLUDED_CMP_LT_30TEV",
+            "excluded": true
+          }
+        }
+      }
+    },
+    {
+      "model_id": "pCICY_7884_Bicubic_KKLT",
+      "benchmark_variant": "eft_kklt_ds_benchmark_so8",
+      "escape": "Escape_2_Small_h11_KKLT_dS",
+      "h11": 2,
+      "unified_survivor": false,
+      "diagnostic_eft_benchmark_not_unified_survivor": true,
+      "M_s_GeV": 6.30535304910335e+16,
+      "M_KK_GeV": 4.863509860261563e+16,
+      "link1_status": "ADMISSIBLE",
+      "link1_admissible": true,
+      "link1_min_single_channel_margin": 223.9864,
+      "link1_min_coupled_sdp_margin": 90.9153,
+      "link4_ematrix": {
+        "e_schema_version": "3.3.18",
+        "fabricated_proxy_spectrum_used": false,
+        "day0_summary": "OPEN_FAIL_CLOSED_UNRESOLVED_CORRIDORS",
+        "excluded_corridors": [],
+        "unresolved_corridors": [
+          "C1_proton_decay_dim6_dim5",
+          "C2_tensor_r005_bk18",
+          "C3_isocurvature_beta_iso_pr4"
+        ],
+        "corridors": {
+          "C1_proton_decay_dim6_dim5": {
+            "status": "UNRESOLVED_NO_UV_SM",
+            "excluded": false
+          },
+          "C2_tensor_r005_bk18": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C3_isocurvature_beta_iso_pr4": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C4_thermal_dark_radiation_dneff": {
+            "regime": "Escape2_KKLT_FullAxionLifted_eft_kklt_ds_benchmark_so8",
+            "dneff_value": 0.0,
+            "threshold_95": 0.17,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C5_bhsr_smbh_and_stellar": {
+            "smbh_hits": [],
+            "stellar_hits": [],
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C6_short_range_gravity_lee2020": {
+            "log10_lambda_Phi_um": -15.449,
+            "in_lee2020_38p6_to_100_um_band": false,
+            "macroscopic_fifth_force_gt_100_um": false,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C7_cosmological_moduli_problem_bbn": {
+            "log10_m_mod_GeV": 5.744,
+            "threshold_log10_GeV": 4.4771,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          }
+        }
+      }
+    },
+    {
+      "model_id": "BK08_3_75_Z2_FullRigid_KKLT",
+      "benchmark_variant": "eft_kklt_ds_benchmark_e3_microscopic",
+      "escape": "Escape_2_Small_h11_KKLT_dS",
+      "h11": 3,
+      "unified_survivor": false,
+      "diagnostic_eft_benchmark_not_unified_survivor": true,
+      "M_s_GeV": 4.3718067396954456e+16,
+      "M_KK_GeV": 2.7706512199186264e+16,
+      "link1_status": "ADMISSIBLE",
+      "link1_admissible": true,
+      "link1_min_single_channel_margin": 223.9861,
+      "link1_min_coupled_sdp_margin": 90.9153,
+      "link4_ematrix": {
+        "e_schema_version": "3.3.18",
+        "fabricated_proxy_spectrum_used": false,
+        "day0_summary": "EXCLUDED_DAY0_EFT_BENCHMARK",
+        "excluded_corridors": [
+          "C5_bhsr_smbh_and_stellar",
+          "C6_short_range_gravity_lee2020",
+          "C7_cosmological_moduli_problem_bbn"
+        ],
+        "unresolved_corridors": [
+          "C1_proton_decay_dim6_dim5",
+          "C2_tensor_r005_bk18",
+          "C3_isocurvature_beta_iso_pr4"
+        ],
+        "corridors": {
+          "C1_proton_decay_dim6_dim5": {
+            "status": "UNRESOLVED_NO_UV_SM",
+            "excluded": false
+          },
+          "C2_tensor_r005_bk18": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C3_isocurvature_beta_iso_pr4": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C4_thermal_dark_radiation_dneff": {
+            "regime": "Escape2_KKLT_FullAxionLifted_eft_kklt_ds_benchmark_e3_microscopic",
+            "dneff_value": 0.0,
+            "threshold_95": 0.17,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C5_bhsr_smbh_and_stellar": {
+            "smbh_hits": [
+              {
+                "axion_index": 0,
+                "log10_m_eV": -17.821,
+                "f_a_GeV": 2.225192363427111e+16
+              },
+              {
+                "axion_index": 1,
+                "log10_m_eV": -17.687,
+                "f_a_GeV": 2.213172744190291e+16
+              },
+              {
+                "axion_index": 2,
+                "log10_m_eV": -17.336,
+                "f_a_GeV": 2.225192363427111e+16
+              }
+            ],
+            "stellar_hits": [],
+            "status": "EXCLUDED_BHSR",
+            "excluded": true
+          },
+          "C6_short_range_gravity_lee2020": {
+            "log10_lambda_Phi_um": 17.118,
+            "in_lee2020_38p6_to_100_um_band": false,
+            "macroscopic_fifth_force_gt_100_um": true,
+            "status": "EXCLUDED_MACROSCOPIC_FIFTH_FORCE",
+            "excluded": true
+          },
+          "C7_cosmological_moduli_problem_bbn": {
+            "log10_m_mod_GeV": -26.823,
+            "threshold_log10_GeV": 4.4771,
+            "status": "EXCLUDED_CMP_LT_30TEV",
+            "excluded": true
+          }
+        }
+      }
+    },
+    {
+      "model_id": "BK08_3_75_Z2_FullRigid_KKLT",
+      "benchmark_variant": "eft_kklt_ds_benchmark_so8_max_hypothetical",
+      "escape": "Escape_2_Small_h11_KKLT_dS",
+      "h11": 3,
+      "unified_survivor": false,
+      "diagnostic_eft_benchmark_not_unified_survivor": true,
+      "M_s_GeV": 2.8451623108594456e+16,
+      "M_KK_GeV": 1.562583788736334e+16,
+      "link1_status": "ADMISSIBLE",
+      "link1_admissible": true,
+      "link1_min_single_channel_margin": 223.9861,
+      "link1_min_coupled_sdp_margin": 90.9153,
+      "link4_ematrix": {
+        "e_schema_version": "3.3.18",
+        "fabricated_proxy_spectrum_used": false,
+        "day0_summary": "OPEN_FAIL_CLOSED_UNRESOLVED_CORRIDORS",
+        "excluded_corridors": [],
+        "unresolved_corridors": [
+          "C1_proton_decay_dim6_dim5",
+          "C2_tensor_r005_bk18",
+          "C3_isocurvature_beta_iso_pr4"
+        ],
+        "corridors": {
+          "C1_proton_decay_dim6_dim5": {
+            "status": "UNRESOLVED_NO_UV_SM",
+            "excluded": false
+          },
+          "C2_tensor_r005_bk18": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C3_isocurvature_beta_iso_pr4": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C4_thermal_dark_radiation_dneff": {
+            "regime": "Escape2_KKLT_FullAxionLifted_eft_kklt_ds_benchmark_so8_max_hypothetical",
+            "dneff_value": 0.0,
+            "threshold_95": 0.17,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C5_bhsr_smbh_and_stellar": {
+            "smbh_hits": [],
+            "stellar_hits": [],
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C6_short_range_gravity_lee2020": {
+            "log10_lambda_Phi_um": -14.964,
+            "in_lee2020_38p6_to_100_um_band": false,
+            "macroscopic_fifth_force_gt_100_um": false,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C7_cosmological_moduli_problem_bbn": {
+            "log10_m_mod_GeV": 5.259,
+            "threshold_log10_GeV": 4.4771,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          }
+        }
+      }
+    },
+    {
+      "model_id": "KS_3_243_O7_mid_KKLT",
+      "benchmark_variant": "eft_kklt_ds_benchmark_mixed_so8_e3",
+      "escape": "Escape_2_Small_h11_KKLT_dS",
+      "h11": 3,
+      "unified_survivor": false,
+      "diagnostic_eft_benchmark_not_unified_survivor": true,
+      "M_s_GeV": 7072763090926795.0,
+      "M_KK_GeV": 2442414670180942.0,
+      "link1_status": "ADMISSIBLE",
+      "link1_admissible": true,
+      "link1_min_single_channel_margin": 223.9861,
+      "link1_min_coupled_sdp_margin": 90.9153,
+      "link4_ematrix": {
+        "e_schema_version": "3.3.18",
+        "fabricated_proxy_spectrum_used": false,
+        "day0_summary": "EXCLUDED_DAY0_EFT_BENCHMARK",
+        "excluded_corridors": [
+          "C6_short_range_gravity_lee2020",
+          "C7_cosmological_moduli_problem_bbn"
+        ],
+        "unresolved_corridors": [
+          "C1_proton_decay_dim6_dim5",
+          "C2_tensor_r005_bk18",
+          "C3_isocurvature_beta_iso_pr4"
+        ],
+        "corridors": {
+          "C1_proton_decay_dim6_dim5": {
+            "status": "UNRESOLVED_NO_UV_SM",
+            "excluded": false
+          },
+          "C2_tensor_r005_bk18": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C3_isocurvature_beta_iso_pr4": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C4_thermal_dark_radiation_dneff": {
+            "regime": "Escape2_KKLT_FullAxionLifted_eft_kklt_ds_benchmark_mixed_so8_e3",
+            "dneff_value": 0.0,
+            "threshold_95": 0.17,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C5_bhsr_smbh_and_stellar": {
+            "smbh_hits": [],
+            "stellar_hits": [],
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C6_short_range_gravity_lee2020": {
+            "log10_lambda_Phi_um": 93.283,
+            "in_lee2020_38p6_to_100_um_band": false,
+            "macroscopic_fifth_force_gt_100_um": true,
+            "status": "EXCLUDED_MACROSCOPIC_FIFTH_FORCE",
+            "excluded": true
+          },
+          "C7_cosmological_moduli_problem_bbn": {
+            "log10_m_mod_GeV": -102.988,
+            "threshold_log10_GeV": 4.4771,
+            "status": "EXCLUDED_CMP_LT_30TEV",
+            "excluded": true
+          }
+        }
+      }
+    },
+    {
+      "model_id": "CGMPQV17_4_214_O7_big_KKLT",
+      "benchmark_variant": "eft_kklt_ds_benchmark_mixed_so8_e3",
+      "escape": "Escape_2_Small_h11_KKLT_dS",
+      "h11": 4,
+      "unified_survivor": false,
+      "diagnostic_eft_benchmark_not_unified_survivor": true,
+      "M_s_GeV": 1.0734051128949422e+16,
+      "M_KK_GeV": 4259763268843960.5,
+      "link1_status": "ADMISSIBLE",
+      "link1_admissible": true,
+      "link1_min_single_channel_margin": 223.9861,
+      "link1_min_coupled_sdp_margin": 90.9153,
+      "link4_ematrix": {
+        "e_schema_version": "3.3.18",
+        "fabricated_proxy_spectrum_used": false,
+        "day0_summary": "EXCLUDED_DAY0_EFT_BENCHMARK",
+        "excluded_corridors": [
+          "C6_short_range_gravity_lee2020",
+          "C7_cosmological_moduli_problem_bbn"
+        ],
+        "unresolved_corridors": [
+          "C1_proton_decay_dim6_dim5",
+          "C2_tensor_r005_bk18",
+          "C3_isocurvature_beta_iso_pr4"
+        ],
+        "corridors": {
+          "C1_proton_decay_dim6_dim5": {
+            "status": "UNRESOLVED_NO_UV_SM",
+            "excluded": false
+          },
+          "C2_tensor_r005_bk18": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C3_isocurvature_beta_iso_pr4": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C4_thermal_dark_radiation_dneff": {
+            "regime": "Escape2_KKLT_FullAxionLifted_eft_kklt_ds_benchmark_mixed_so8_e3",
+            "dneff_value": 0.0,
+            "threshold_95": 0.17,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C5_bhsr_smbh_and_stellar": {
+            "smbh_hits": [],
+            "stellar_hits": [],
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C6_short_range_gravity_lee2020": {
+            "log10_lambda_Phi_um": 33.215,
+            "in_lee2020_38p6_to_100_um_band": false,
+            "macroscopic_fifth_force_gt_100_um": true,
+            "status": "EXCLUDED_MACROSCOPIC_FIFTH_FORCE",
+            "excluded": true
+          },
+          "C7_cosmological_moduli_problem_bbn": {
+            "log10_m_mod_GeV": -42.92,
+            "threshold_log10_GeV": 4.4771,
+            "status": "EXCLUDED_CMP_LT_30TEV",
+            "excluded": true
+          }
+        }
+      }
+    },
+    {
+      "model_id": "CKMQV21_4_52_ModelI_KKLT",
+      "benchmark_variant": "eft_kklt_ds_benchmark_charitable_cone",
+      "escape": "Escape_2_Small_h11_KKLT_dS",
+      "h11": 4,
+      "unified_survivor": false,
+      "diagnostic_eft_benchmark_not_unified_survivor": true,
+      "M_s_GeV": 1.0365290018375872e+16,
+      "M_KK_GeV": 4065767397069081.0,
+      "link1_status": "ADMISSIBLE",
+      "link1_admissible": true,
+      "link1_min_single_channel_margin": 223.9861,
+      "link1_min_coupled_sdp_margin": 90.9153,
+      "link4_ematrix": {
+        "e_schema_version": "3.3.18",
+        "fabricated_proxy_spectrum_used": false,
+        "day0_summary": "EXCLUDED_DAY0_EFT_BENCHMARK",
+        "excluded_corridors": [
+          "C6_short_range_gravity_lee2020",
+          "C7_cosmological_moduli_problem_bbn"
+        ],
+        "unresolved_corridors": [
+          "C1_proton_decay_dim6_dim5",
+          "C2_tensor_r005_bk18",
+          "C3_isocurvature_beta_iso_pr4"
+        ],
+        "corridors": {
+          "C1_proton_decay_dim6_dim5": {
+            "status": "UNRESOLVED_NO_UV_SM",
+            "excluded": false
+          },
+          "C2_tensor_r005_bk18": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C3_isocurvature_beta_iso_pr4": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C4_thermal_dark_radiation_dneff": {
+            "regime": "Escape2_KKLT_FullAxionLifted_eft_kklt_ds_benchmark_charitable_cone",
+            "dneff_value": 0.0,
+            "threshold_95": 0.17,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C5_bhsr_smbh_and_stellar": {
+            "smbh_hits": [],
+            "stellar_hits": [],
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C6_short_range_gravity_lee2020": {
+            "log10_lambda_Phi_um": 422.383,
+            "in_lee2020_38p6_to_100_um_band": false,
+            "macroscopic_fifth_force_gt_100_um": true,
+            "status": "EXCLUDED_MACROSCOPIC_FIFTH_FORCE",
+            "excluded": true
+          },
+          "C7_cosmological_moduli_problem_bbn": {
+            "log10_m_mod_GeV": -432.088,
+            "threshold_log10_GeV": 4.4771,
+            "status": "EXCLUDED_CMP_LT_30TEV",
+            "excluded": true
+          }
+        }
+      }
+    },
+    {
+      "model_id": "pCICY_P1_5_11111_KKLT",
+      "benchmark_variant": "eft_kklt_ds_benchmark_so8",
+      "escape": "Escape_2_Small_h11_KKLT_dS",
+      "h11": 5,
+      "unified_survivor": false,
+      "diagnostic_eft_benchmark_not_unified_survivor": true,
+      "M_s_GeV": 3.49962103488562e+16,
+      "M_KK_GeV": 2.0593426272128348e+16,
+      "link1_status": "ADMISSIBLE",
+      "link1_admissible": true,
+      "link1_min_single_channel_margin": 223.9861,
+      "link1_min_coupled_sdp_margin": 90.9153,
+      "link4_ematrix": {
+        "e_schema_version": "3.3.18",
+        "fabricated_proxy_spectrum_used": false,
+        "day0_summary": "EXCLUDED_DAY0_EFT_BENCHMARK",
+        "excluded_corridors": [
+          "C7_cosmological_moduli_problem_bbn"
+        ],
+        "unresolved_corridors": [
+          "C1_proton_decay_dim6_dim5",
+          "C2_tensor_r005_bk18",
+          "C3_isocurvature_beta_iso_pr4"
+        ],
+        "corridors": {
+          "C1_proton_decay_dim6_dim5": {
+            "status": "UNRESOLVED_NO_UV_SM",
+            "excluded": false
+          },
+          "C2_tensor_r005_bk18": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C3_isocurvature_beta_iso_pr4": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C4_thermal_dark_radiation_dneff": {
+            "regime": "Escape2_KKLT_FullAxionLifted_eft_kklt_ds_benchmark_so8",
+            "dneff_value": 0.0,
+            "threshold_95": 0.17,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C5_bhsr_smbh_and_stellar": {
+            "smbh_hits": [],
+            "stellar_hits": [],
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C6_short_range_gravity_lee2020": {
+            "log10_lambda_Phi_um": -5.077,
+            "in_lee2020_38p6_to_100_um_band": false,
+            "macroscopic_fifth_force_gt_100_um": false,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C7_cosmological_moduli_problem_bbn": {
+            "log10_m_mod_GeV": -4.628,
+            "threshold_log10_GeV": 4.4771,
+            "status": "EXCLUDED_CMP_LT_30TEV",
+            "excluded": true
+          }
+        }
+      }
+    },
+    {
+      "model_id": "pCICY_P1_6_codim3_KKLT",
+      "benchmark_variant": "eft_kklt_ds_benchmark_so8",
+      "escape": "Escape_2_Small_h11_KKLT_dS",
+      "h11": 6,
+      "unified_survivor": false,
+      "diagnostic_eft_benchmark_not_unified_survivor": true,
+      "M_s_GeV": 2.5757245976240972e+16,
+      "M_KK_GeV": 1.3684632915005268e+16,
+      "link1_status": "ADMISSIBLE",
+      "link1_admissible": true,
+      "link1_min_single_channel_margin": 223.9861,
+      "link1_min_coupled_sdp_margin": 90.9153,
+      "link4_ematrix": {
+        "e_schema_version": "3.3.18",
+        "fabricated_proxy_spectrum_used": false,
+        "day0_summary": "EXCLUDED_DAY0_EFT_BENCHMARK",
+        "excluded_corridors": [
+          "C6_short_range_gravity_lee2020",
+          "C7_cosmological_moduli_problem_bbn"
+        ],
+        "unresolved_corridors": [
+          "C1_proton_decay_dim6_dim5",
+          "C2_tensor_r005_bk18",
+          "C3_isocurvature_beta_iso_pr4"
+        ],
+        "corridors": {
+          "C1_proton_decay_dim6_dim5": {
+            "status": "UNRESOLVED_NO_UV_SM",
+            "excluded": false
+          },
+          "C2_tensor_r005_bk18": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C3_isocurvature_beta_iso_pr4": {
+            "status": "UNRESOLVED_NO_INFLATION_SECTOR",
+            "excluded": false
+          },
+          "C4_thermal_dark_radiation_dneff": {
+            "regime": "Escape2_KKLT_FullAxionLifted_eft_kklt_ds_benchmark_so8",
+            "dneff_value": 0.0,
+            "threshold_95": 0.17,
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C5_bhsr_smbh_and_stellar": {
+            "smbh_hits": [],
+            "stellar_hits": [],
+            "status": "PASS_BENCHMARK",
+            "excluded": false
+          },
+          "C6_short_range_gravity_lee2020": {
+            "log10_lambda_Phi_um": 9.079,
+            "in_lee2020_38p6_to_100_um_band": false,
+            "macroscopic_fifth_force_gt_100_um": true,
+            "status": "EXCLUDED_MACROSCOPIC_FIFTH_FORCE",
+            "excluded": true
+          },
+          "C7_cosmological_moduli_problem_bbn": {
+            "log10_m_mod_GeV": -18.784,
+            "threshold_log10_GeV": 4.4771,
+            "status": "EXCLUDED_CMP_LT_30TEV",
+            "excluded": true
+          }
+        }
+      }
+    }
+  ]
+}

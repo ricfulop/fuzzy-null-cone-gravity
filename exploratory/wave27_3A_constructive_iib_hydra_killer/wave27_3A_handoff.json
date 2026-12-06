@@ -1,0 +1,128 @@
+{
+  "schema_version": "wave27-3A-handoff/1",
+  "track": "wave27_3A_constructive_iib_hydra_killer",
+  "track_code": "W27-3A",
+  "branch": "research/wave27-3A-constructive-iib-hydra-killer-2026-12-06",
+  "baseline_commit": "86058231da7fe02bdb454ce7ff76a36a8bbbe6a9",
+  "frozen_task0_sha256": {
+    "design_gate.json": "2a55507e28f7d0b62a0a945811cf5441f15c3614c19d0cf79c458186eed03f0a",
+    "verdict.py": "e63b165da9efe0c1caf79a11a749adbe7c11f09985b27099a75fc5d95ecee877",
+    "test_gate.py": "a7ee653d5ff47012cb50bef84d7f27ba4471e296f6a1d36e493261855874ee0e"
+  },
+  "pinned_w26_1_sha256": {
+    "uv_eft_gate.py": "382afb53176e2b82d4c238ac40295bce95f2882b4f95dbedae966ecd1f82bb66",
+    "design_gate.json": "f9d2abd37f7fdc8db7d68f02c53663aa20db2f577626b25c1e795ffdcbf0c839",
+    "verdict.py": "7439598f94715c57720119577249fc33315dece094f169eecfed9add029db2e1",
+    "results/w1_hgamma_g2_g3_sm.json": "862347ee067b7fb4943723d33d1e6810eb273676dfa1f1cc9d46b08de3922190",
+    "results/w2_coupled_multichannel_sdp.json": "357f9e779c8f08d096575b86d473bbeec22a182fccc53d932e8a5a9787f15cca",
+    "inputs/a5_handoff.json": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623",
+    "inputs/a1c_handoff.json": "1dbeaafe758468649cf0e6e56ede25d84ed719f48401b9708faa235bc2898fe0"
+  },
+  "verdict_summary": {
+    "verdict": "SCOPED_OBSTRUCTION_BOTH_ESCAPES_CLOSED",
+    "link3_full_pass_claimed": false,
+    "link4_day0_pass_claimed": false,
+    "gate_5_credit": "OPEN",
+    "fabricated_proxy_spectrum_used": false,
+    "escape1_unified_survivors": 0,
+    "escape2_unified_survivors": 0,
+    "total_unified_survivors": 0,
+    "link1_admissible_unified_survivors": 0,
+    "link4_day0_survives_unified_count": 0,
+    "link4_day0_excluded_unified_count": 0,
+    "grades": {
+      "E1_nontoric_quotient_lvs_escape": "PARTIAL_ESCAPE1_LVS_DR_PASS_SM_OR_RIGIDITY_BLOCKED",
+      "E2_small_h11_nonequal_pfaffian_kklt_escape": "PARTIAL_ESCAPE2_EFT_KKLT_DS_PASS_MICROSCOPIC_OR_SM_BLOCKED",
+      "E3_link1_uv_eft_and_link4_ematrix_scoring": "LINK1_ADMISSIBLE_LINK4_EXCLUDED_OR_UNRESOLVED_FAIL_CLOSED",
+      "V1_independent_crosscheck_and_lean": "PASS",
+      "V2_reproducibility_figures_and_hygiene": "PASS"
+    },
+    "reasons": [
+      "zero_unified_survivors:E1=PARTIAL_ESCAPE1_LVS_DR_PASS_SM_OR_RIGIDITY_BLOCKED,E2=PARTIAL_ESCAPE2_EFT_KKLT_DS_PASS_MICROSCOPIC_OR_SM_BLOCKED,E3=LINK1_ADMISSIBLE_LINK4_EXCLUDED_OR_UNRESOLVED_FAIL_CLOSED"
+    ]
+  },
+  "escape1_headline": {
+    "grade": "PARTIAL_ESCAPE1_LVS_DR_PASS_SM_OR_RIGIDITY_BLOCKED",
+    "unified_survivors": 0,
+    "bk16_exact_matches": 16,
+    "bk16_diag_dp_count": 1,
+    "bk16_smooth_refl_LW_ge_168_and_stretch": 0,
+    "subfamily_1D_g1_g2_g4_na0_dneff_pass": 3,
+    "split_susy_na0_dneff_g106p75": 0.132192,
+    "split_susy_na0_dneff_g86p25": 0.14193,
+    "split_susy_na1_dneff_g106p75": 0.20655
+  },
+  "escape2_headline": {
+    "grade": "PARTIAL_ESCAPE2_EFT_KKLT_DS_PASS_MICROSCOPIC_OR_SM_BLOCKED",
+    "unified_survivors": 0,
+    "h11_covered": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "chi_negative_models_audited": 10,
+    "chi_nonneg_models_audited": 3,
+    "eft_full_axion_lifted_ds_pass_count": 8,
+    "min_m_ax_over_m_mod": 1.0005,
+    "max_V23_over_Q_throat": 0.12504,
+    "microscopic_rigidity_escapes_discovered": [
+      "BK08_3_75_Z2_FullRigid_KKLT (3/3 full-rank rigid via 2 Enriques + dP1, R*=1.000, L_W=972)",
+      "CGMPQV17_4_214_O7_big_KKLT (4/4 full-rank rigid via D0[K^2=-2]+2*dP8+dP0, L_loc=220, L_W=2992)"
+    ]
+  },
+  "link1_and_link4_headline": {
+    "grade": "LINK1_ADMISSIBLE_LINK4_EXCLUDED_OR_UNRESOLVED_FAIL_CLOSED",
+    "gate_5_credit": "OPEN",
+    "fabricated_proxy_spectrum_used": false,
+    "escape1_benchmarks_scored": 3,
+    "escape2_benchmarks_scored": 10,
+    "all_benchmarks_link1_admissible": true,
+    "bhsr_smbh_excluded_e2_benchmarks": [
+      "BK08_3_75_Z2_FullRigid_KKLT:eft_kklt_ds_benchmark_e3_microscopic"
+    ]
+  },
+  "verification_headline": {
+    "crosscheck_checks_passed": 18,
+    "crosscheck_checks_total": 18,
+    "crosscheck_max_rel_err": 2.17110238947331e-16,
+    "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "lean_theorems": 20,
+    "lean_mutations_rejected": 10,
+    "lean_mutations_tested": 10,
+    "figures": [
+      {
+        "png": "fig1_escape1_nontoric_quotient_na0_lvs.png",
+        "pdf": "fig1_escape1_nontoric_quotient_na0_lvs.pdf",
+        "pdf_fonts": [
+          "GOFYPY+Arial-BoldMT (CID)",
+          "GOFYPY+ArialMT (CID)"
+        ]
+      },
+      {
+        "png": "fig2_escape2_small_h11_kklt_and_link1_link4.png",
+        "pdf": "fig2_escape2_small_h11_kklt_and_link1_link4.pdf",
+        "pdf_fonts": [
+          "GOFYPY+Arial-BoldMT (CID)",
+          "BWGHJF+Arial-ItalicMT (CID)",
+          "GOFYPY+ArialMT (CID)"
+        ]
+      }
+    ],
+    "hygiene": {
+      "text_files_scanned": 29,
+      "json_files_validated": 12,
+      "banned_token_hits": 0,
+      "hardcoded_user_home_hits": 0,
+      "secret_hits": 0
+    }
+  },
+  "compute_policy": {
+    "local_cpu_only": true,
+    "remote_spend_usd": 0,
+    "tracked_runs_count": 0,
+    "max_cpu_threads": 1,
+    "nice_level": 19
+  }
+}
