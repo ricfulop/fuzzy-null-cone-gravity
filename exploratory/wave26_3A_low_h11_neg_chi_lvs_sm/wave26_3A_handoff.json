@@ -1,0 +1,116 @@
+{
+  "schema_version": "wave26-3A-handoff/1",
+  "track": "wave26_3A_low_h11_neg_chi_lvs_sm",
+  "track_code": "W26-3A",
+  "branch": "research/wave26-3A-low-h11-neg-chi-lvs-sm-2026-12-06",
+  "baseline_commit": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "verdict": "SCOPED_OBSTRUCTION_LOW_H11_SM_VS_LVS",
+  "verdict_reason": "Across the audited h11 in {2,3,4,5,6}, chi < 0 Swiss-cheese and K3-fibered corpus, no single CY3 + orientifold involution simultaneously clears controlled LVS stabilization (all curve volumes t^i_str > 1, full positive Hessian, controlled uplift) and an exact 3-generation chiral SM stack with massless hypercharge and zero extra massless U(1)s/exotics.",
+  "link3_full_pass_claimed": false,
+  "link4_day0_pass_claimed": false,
+  "gate_5_credit": "OPEN",
+  "grades": {
+    "T1_toric_orientifold_and_ks_census": "PASS_EXACT_CORPUS",
+    "T2_lvs_hessian_control_and_uplift": "PASS_CONTROLLED_ADS_SAXION_ONLY_OR_AXION_FLAT",
+    "T3_chiral_sm_stack_same_cy3": "OBSTRUCTED_SM_VS_STABILIZATION_CONFLICT",
+    "T4_link4_day0_scoring": "UNRESOLVED_OR_OPEN_FAIL_CLOSED",
+    "T5_independent_crosscheck_and_lean": "PASS",
+    "T6_reproducibility_figures_and_hygiene": "PASS"
+  },
+  "invariants": {
+    "fabricated_proxy_spectrum_used": false,
+    "remote_spend_usd": 0,
+    "tracked_runs_count": 0,
+    "max_cpu_threads_used": 1,
+    "joint_same_cy3_ads_sm_survivors": 0,
+    "joint_same_cy3_ds_sm_survivors": 0
+  },
+  "errors": [],
+  "headline_metrics": {
+    "h11_covered": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "models_audited": 18,
+    "ks_global_max_abs_chi_h11_2_to_6": 540,
+    "dp5_min_abs_chi_hat_N1": 550.27947,
+    "resolved_curve_stretch_pass_count": 8,
+    "controlled_ads_saxion_pass_count": 8,
+    "controlled_ds_full_hessian_pass_count": 0,
+    "sm_stack_standalone_pass_count": 1,
+    "joint_same_cy3_ads_sm_survivors": 0,
+    "joint_same_cy3_ds_sm_survivors": 0,
+    "shift_symmetric_Z1_dneff_excluded_count": 15,
+    "strict_fail_closed_unresolved_count": 18,
+    "t5a_crosscheck_max_exact_rel_err": 3.3346573892770516e-13,
+    "t5b_lean_theorem_count": 12,
+    "t5b_lean_warning_count": 0,
+    "t5b_lean_classical_choice_count": 0,
+    "t5b_lean_mutations_rejected": 10,
+    "t5b_lean_mutations_total": 10
+  },
+  "frozen_task0_immutability": {
+    "all_match": true,
+    "files": {
+      "design_gate.json": {
+        "expected": "dffb02b1748f1420d954709e3a7f36d032a9bbc4e1b300317a2a44c2cdfbd8f8",
+        "actual": "dffb02b1748f1420d954709e3a7f36d032a9bbc4e1b300317a2a44c2cdfbd8f8",
+        "match": true
+      },
+      "verdict.py": {
+        "expected": "cbfd3eb9362a69c66c88f40b643286880d4922c8fd2595723ca69722a8ae95dd",
+        "actual": "cbfd3eb9362a69c66c88f40b643286880d4922c8fd2595723ca69722a8ae95dd",
+        "match": true
+      },
+      "test_gate.py": {
+        "expected": "2d1dba66a6f00e28be7e7133ce1d4ad87dcb45fff9761869853e16c4fef686d2",
+        "actual": "2d1dba66a6f00e28be7e7133ce1d4ad87dcb45fff9761869853e16c4fef686d2",
+        "match": true
+      }
+    }
+  },
+  "hygiene_and_figure_audit": {
+    "passed": true,
+    "banned_token_hits": [],
+    "hardcoded_user_path_hits": [],
+    "strict_rfc8259_json_files_checked": 7,
+    "strict_rfc8259_json_errors": [],
+    "figures": {
+      "figures/fig1_low_h11_ks_landscape_and_stretch.png": {
+        "exists": true,
+        "valid_header": true,
+        "size_bytes": 556532
+      },
+      "figures/fig1_low_h11_ks_landscape_and_stretch.pdf": {
+        "exists": true,
+        "valid_header": true,
+        "size_bytes": 58538
+      },
+      "figures/fig2_hessian_sm_obstruction_and_link4.png": {
+        "exists": true,
+        "valid_header": true,
+        "size_bytes": 737293
+      },
+      "figures/fig2_hessian_sm_obstruction_and_link4.pdf": {
+        "exists": true,
+        "valid_header": true,
+        "size_bytes": 69627
+      }
+    }
+  },
+  "artifact_sha256": {
+    "design_gate.json": "dffb02b1748f1420d954709e3a7f36d032a9bbc4e1b300317a2a44c2cdfbd8f8",
+    "verdict.py": "cbfd3eb9362a69c66c88f40b643286880d4922c8fd2595723ca69722a8ae95dd",
+    "test_gate.py": "2d1dba66a6f00e28be7e7133ce1d4ad87dcb45fff9761869853e16c4fef686d2",
+    "results/t1_toric_orientifold_census.json": "caf83752847908ac3089596469a1cd41318cd142f72e0ece2f11312d8fcefde6",
+    "results/t2_lvs_hessian_uplift.json": "02d54ab54e19fe948d4076b9f9c2b195b93756c6089a5db8c92cf37afe09f2aa",
+    "results/t3_chiral_sm_audit.json": "ecae949b8e0bdcd6741c5dd44030b1f7a8c747a23f34c0260fd6a0ad83fc1b38",
+    "results/t4_link4_day0_scoring.json": "402c41bdffa18ade5f5de2b191851c40bf2ce9c375bcd922c692fe34145d135c",
+    "results/t5_independent_crosscheck.json": "764e58ed3d7a2fcfff6a1545aed1f756688e8b59f46afe70eb1642b16a0c2d80",
+    "results/t5_lean_status.json": "4c0a14b445ff72074c6ca2d410c8ba41a8afa722bfe3754e2ac93cdcf073f257",
+    "lean/Wave26Track3A.lean": "b173d04bb569a3b193095a7e81837da39e453c498d9dfe5facfdf0e71464332e"
+  }
+}

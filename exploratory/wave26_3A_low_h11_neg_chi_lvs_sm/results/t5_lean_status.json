@@ -1,0 +1,116 @@
+{
+  "task": "T5_independent_crosscheck_and_lean",
+  "grade": "PASS",
+  "t5a_crosscheck_passed": true,
+  "t5a_max_exact_rel_err": 3.3346573892770516e-13,
+  "lean_passed": true,
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_source_file": "lean/Wave26Track3A.lean",
+  "lean_source_sha256": "b173d04bb569a3b193095a7e81837da39e453c498d9dfe5facfdf0e71464332e",
+  "imports_beyond_init": 0,
+  "warning_count": 0,
+  "has_sorry": false,
+  "has_axiom_decl": false,
+  "has_native_decide": false,
+  "theorem_count": 12,
+  "all_theorems_audited": true,
+  "forbidden_axioms_found": [],
+  "classical_choice_count": 0,
+  "axioms_by_theorem": {
+    "ks_h11_2_to_6_ceiling_below_dp1_to_dp5_stretch": [],
+    "dp0_curve_stretch_bracket_and_benchmarks": [],
+    "ckmqv21_dp5_curve_stretch_fail": [],
+    "cglp24_dp7_curve_stretch_fail": [],
+    "same_cy3_tadpole_vs_chi_hat_anticorrelation": [],
+    "negative_chi_noscale_inversion": [
+      "propext"
+    ],
+    "universal_bulk_axion_zero_mode": [
+      "propext"
+    ],
+    "cmv11_magnetized_d7_h11_ge_4": [],
+    "ckmqv12_appa_dp8_u1_and_freed_witten_obstruction": [
+      "propext"
+    ],
+    "even_chirality_cannot_equal_three": [
+      "propext"
+    ],
+    "dark_radiation_z1_and_z2_exceed_wave25_bound": [],
+    "corpus_18_disjoint_ads_and_sm_survivors": []
+  },
+  "mutations_total": 10,
+  "mutations_rejected": 10,
+  "min_mutations_required": 6,
+  "mutation_results": [
+    {
+      "mutation_id": "M01_ks_ceiling_551_breaks_dp5",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "rationale": "Raising KS ceiling above dP_5 floor (550.28) must break Theorem 1.",
+      "first_diagnostic": "<stdin>:72:27: error: Application type mismatch: The argument"
+    },
+    {
+      "mutation_id": "M02_dp0_bracket_false_45_above",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "rationale": "45 is strictly below dP_0 floor (~45.86), so claiming 45 > floor must fail.",
+      "first_diagnostic": "<stdin>:86:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation_id": "M03_ckmqv21_false_20x_factor",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "rationale": "20 * 56 = 1120 exceeds the 2 x dP_5 floor (~1100.56), so Theorem 3 must fail.",
+      "first_diagnostic": "<stdin>:96:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation_id": "M04_cglp24_false_276_floor",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "rationale": "276 exceeds the dP_7 floor (~275.14), so Theorem 4 must fail.",
+      "first_diagnostic": "<stdin>:107:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation_id": "M05_tadpole_168_breaks_ghsv_bound",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "rationale": "Injecting L_cov = 168 violates the GHSV bound L < 168 in Theorem 5.",
+      "first_diagnostic": "<stdin>:136:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation_id": "M06_noscale_sign_flip",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "rationale": "Flipping the sign of xi in no-scale breaking must fail Theorem 6.",
+      "first_diagnostic": "<stdin>:182:6: error: Type mismatch"
+    },
+    {
+      "mutation_id": "M07_cmv11_false_h11_ge_5",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "rationale": "r=1, nSmall=1 permits h11=4, so tightening to 5 <= h11 must fail Theorem 8.",
+      "first_diagnostic": "<stdin>:230:10: error: Application type mismatch: The argument"
+    },
+    {
+      "mutation_id": "M08_even_chirality_false_neq_4",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "rationale": "k = 2 gives 2*k = 4, so claiming 2*k != 4 must fail Theorem 10.",
+      "first_diagnostic": "<stdin>:261:77: error: Application type mismatch: The argument"
+    },
+    {
+      "mutation_id": "M09_dneff_false_z3_exceeds_0p17",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "rationale": "At Z=3 (SM), Delta N_eff ~ 0.159 < 0.17, so reversing Theorem 11(d) must fail.",
+      "first_diagnostic": "<stdin>:282:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation_id": "M10_corpus_18_fake_joint_survivor",
+      "rejected_by_kernel": true,
+      "exit_code": 1,
+      "rationale": "Shifting smPass to index 8 (CKMQV12_AppA, in adsPass) must break Theorem 12 disjointness.",
+      "first_diagnostic": "<stdin>:305:2: error: Tactic `decide` proved that the proposition"
+    }
+  ]
+}
