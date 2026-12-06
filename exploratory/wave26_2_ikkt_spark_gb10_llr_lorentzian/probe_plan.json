@@ -1,0 +1,11 @@
+{
+  "plan": [
+    {"phase": "admission", "of": 1, "unit": "check"},
+    {"phase": "probe", "of": 1, "unit": "probe"}
+  ],
+  "brief": {
+    "question": "Which GB10 CUDA stack can execute native FP64?",
+    "healthy": "The probe prints the host admission, driver, compiler and library diagnostics.",
+    "worth_a_flag": "The probe is still submitting after 15 minutes."
+  }
+}

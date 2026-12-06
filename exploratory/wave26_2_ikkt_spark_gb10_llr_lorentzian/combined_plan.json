@@ -1,0 +1,38 @@
+{
+  "plan": [
+    {
+      "phase": "admission",
+      "of": 1,
+      "unit": "check"
+    },
+    {
+      "phase": "probe",
+      "of": 1,
+      "unit": "probe"
+    },
+    {
+      "phase": "kernel",
+      "unit": "cases"
+    },
+    {
+      "phase": "lorentzian",
+      "of": 1,
+      "unit": "test"
+    },
+    {
+      "phase": "refinement",
+      "of": 1,
+      "unit": "test"
+    },
+    {
+      "phase": "density",
+      "of": 1,
+      "unit": "test"
+    }
+  ],
+  "brief": {
+    "question": "Can the GB10 run the parity benchmark and can the Spark CPU resolve the finite-N checks?",
+    "healthy": "Either a complete stack probe explains GPU unavailability or the admitted benchmark reports all requested sizes and precision pairs.",
+    "worth_a_flag": "The run is still submitting after 15 minutes."
+  }
+}

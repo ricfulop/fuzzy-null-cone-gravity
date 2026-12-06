@@ -1,0 +1,13 @@
+{
+  "plan": [
+    {"phase": "admission", "of": 1, "unit": "check"},
+    {"phase": "lorentzian", "of": 1, "unit": "test"},
+    {"phase": "refinement", "of": 1, "unit": "test"},
+    {"phase": "density", "of": 1, "unit": "test"}
+  ],
+  "brief": {
+    "question": "How do nominal 24P phase jumps change with matched step refinement, and what is resolved by finite-regulator Lorentzian samples?",
+    "healthy": "The run retains real Pfaffian signs and complex phases, audits replayed 24P offsets, and separates adaptive bias from the held-out density data.",
+    "worth_a_flag": "The run is still submitting after 15 minutes or an admission check blocks a stage."
+  }
+}

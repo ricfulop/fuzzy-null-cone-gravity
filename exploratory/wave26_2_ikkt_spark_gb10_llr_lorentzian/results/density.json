@@ -1,0 +1,1890 @@
+{
+  "4": {
+    "budget": {
+      "base_steps": 4,
+      "bins": 8,
+      "frozen_warmup": 12,
+      "held_out": 64,
+      "replicas": 4,
+      "train": 24
+    },
+    "cpu_s": 35.72322399999999,
+    "density": {
+      "between_replica_variance_of_mean": 0.19064714979432298,
+      "complex_se": null,
+      "complex_variance_of_mean": null,
+      "cpu_s": 17.807771000000002,
+      "phase": [
+        0.26775129894437255,
+        0.01910836142466218
+      ],
+      "phase_modulus": 0.2684322774234393,
+      "rows": [
+        {
+          "acceptance": 0.71875,
+          "bias": [
+            -0.265625,
+            -0.703125,
+            -0.078125,
+            2.171875,
+            0.671875,
+            -0.703125,
+            -0.703125,
+            -0.390625
+          ],
+          "bin_center_error_bound": 0.3901806440322565,
+          "bin_center_phase": [
+            0.8815309606260425,
+            -0.08275643895727135
+          ],
+          "bin_center_shift": 0.12864289960687167,
+          "bin_counts": [
+            0,
+            0,
+            4,
+            13,
+            35,
+            9,
+            0,
+            3
+          ],
+          "bin_transitions": 22,
+          "conditional_bin_phases": [
+            null,
+            null,
+            [
+              0.6524345315041237,
+              -0.7578450910977751
+            ],
+            [
+              0.9982844114275826,
+              -0.03594672029515402
+            ],
+            [
+              0.9861383681270893,
+              0.10165096941200606
+            ],
+            [
+              0.48360954917873145,
+              0.8604208687745438
+            ],
+            null,
+            [
+              -0.9634160630226607,
+              0.2650418802572993
+            ]
+          ],
+          "cpu_s": 4.38261,
+          "held_out_draws": 64,
+          "importance_ess_ignoring_autocorrelation": 32.540682000632756,
+          "jackknife_covariance_trace_by_block": {
+            "16": null,
+            "32": null
+          },
+          "mixing_pass": false,
+          "numeric_failure_fraction": 0.0,
+          "phase": [
+            0.9547801639717488,
+            0.022995865171211056
+          ],
+          "phase_modulus": 0.9550570513476627,
+          "phase_quenched_bin_masses": [
+            0.0,
+            0.0,
+            0.019189459656803753,
+            0.5917097032151927,
+            0.3554607561071158,
+            0.023110599573918693,
+            0.0,
+            0.010529481446969014
+          ],
+          "start": "spread",
+          "timings": {
+            "held_out_sampling": {
+              "cpu_s": 2.762551000000002,
+              "wall_s": 2.8716060831211507
+            },
+            "setup_and_training": {
+              "cpu_s": 1.0779289999999833,
+              "wall_s": 1.0981750411447138
+            },
+            "warmup": {
+              "cpu_s": 0.5417779999999937,
+              "wall_s": 0.5572874159552157
+            }
+          },
+          "training_visits": [
+            5,
+            0,
+            2,
+            7,
+            6,
+            0,
+            0,
+            4
+          ],
+          "wall_s": 4.527407416142523,
+          "warmup_draws": 12,
+          "within_replica_covariance_trace": null
+        },
+        {
+          "acceptance": 0.921875,
+          "bias": [
+            -0.703125,
+            -0.703125,
+            -0.703125,
+            1.609375,
+            2.609375,
+            -0.703125,
+            -0.703125,
+            -0.703125
+          ],
+          "bin_center_error_bound": 0.3901806440322565,
+          "bin_center_phase": [
+            -0.9069671543817177,
+            1.9255430583342559e-16
+          ],
+          "bin_center_shift": 0.0369896363046658,
+          "bin_counts": [
+            31,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            31
+          ],
+          "bin_transitions": 31,
+          "conditional_bin_phases": [
+            [
+              -0.9590617553876589,
+              -0.20876451162181184
+            ],
+            [
+              -0.20765816726978023,
+              -0.9782014544899001
+            ],
+            null,
+            null,
+            null,
+            null,
+            [
+              -0.696645543031266,
+              0.7174154914515525
+            ],
+            [
+              -0.9603271355096483,
+              0.21095317503072536
+            ]
+          ],
+          "cpu_s": 4.494445000000013,
+          "held_out_draws": 64,
+          "importance_ess_ignoring_autocorrelation": 64.0,
+          "jackknife_covariance_trace_by_block": {
+            "16": null,
+            "32": null
+          },
+          "mixing_pass": false,
+          "numeric_failure_fraction": 0.0,
+          "phase": [
+            -0.9438337395018372,
+            -0.0030146468337816854
+          ],
+          "phase_modulus": 0.9438385539474187,
+          "phase_quenched_bin_masses": [
+            0.484375,
+            0.015625,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.015625,
+            0.484375
+          ],
+          "start": "near-commuting",
+          "timings": {
+            "held_out_sampling": {
+              "cpu_s": 2.8633350000000064,
+              "wall_s": 2.964476624969393
+            },
+            "setup_and_training": {
+              "cpu_s": 1.0931190000000015,
+              "wall_s": 1.1139702920336276
+            },
+            "warmup": {
+              "cpu_s": 0.5377489999999909,
+              "wall_s": 0.5491718330886215
+            }
+          },
+          "training_visits": [
+            0,
+            0,
+            0,
+            11,
+            13,
+            0,
+            0,
+            0
+          ],
+          "wall_s": 4.627845334121957,
+          "warmup_draws": 12,
+          "within_replica_covariance_trace": null
+        },
+        {
+          "acceptance": 0.78125,
+          "bias": [
+            -0.453125,
+            -0.640625,
+            0.171875,
+            0.296875,
+            2.046875,
+            -0.203125,
+            -0.703125,
+            -0.515625
+          ],
+          "bin_center_error_bound": 0.3901806440322565,
+          "bin_center_phase": [
+            0.190103446555337,
+            -0.0869401857999013
+          ],
+          "bin_center_shift": 0.15041445838353104,
+          "bin_counts": [
+            16,
+            0,
+            0,
+            22,
+            0,
+            7,
+            3,
+            16
+          ],
+          "bin_transitions": 20,
+          "conditional_bin_phases": [
+            [
+              -0.9717919535663709,
+              -0.16466884619430214
+            ],
+            null,
+            null,
+            [
+              0.99116649682882,
+              -0.0783717335153201
+            ],
+            null,
+            [
+              0.4565715297352577,
+              0.8618081797400509
+            ],
+            [
+              -0.62443824262865,
+              0.7769649010722219
+            ],
+            [
+              -0.9813038973913151,
+              0.15113622085834272
+            ]
+          ],
+          "cpu_s": 4.443799999999982,
+          "held_out_draws": 64,
+          "importance_ess_ignoring_autocorrelation": 55.66248565578634,
+          "jackknife_covariance_trace_by_block": {
+            "16": null,
+            "32": null
+          },
+          "mixing_pass": false,
+          "numeric_failure_fraction": 0.0,
+          "phase": [
+            0.20813334262186062,
+            0.06238975807821493
+          ],
+          "phase_modulus": 0.21728315678857163,
+          "phase_quenched_bin_masses": [
+            0.17991842796944665,
+            0.0,
+            0.0,
+            0.5237200581253367,
+            0.0,
+            0.10107117756893154,
+            0.026272614860921476,
+            0.16901772147536365
+          ],
+          "start": "spread",
+          "timings": {
+            "held_out_sampling": {
+              "cpu_s": 2.825051000000002,
+              "wall_s": 3.0827964588534087
+            },
+            "setup_and_training": {
+              "cpu_s": 1.0900669999999764,
+              "wall_s": 1.1520310409832746
+            },
+            "warmup": {
+              "cpu_s": 0.5284570000000031,
+              "wall_s": 0.544412957970053
+            }
+          },
+          "training_visits": [
+            3,
+            1,
+            6,
+            4,
+            6,
+            1,
+            0,
+            3
+          ],
+          "wall_s": 4.77945033297874,
+          "warmup_draws": 12,
+          "within_replica_covariance_trace": null
+        },
+        {
+          "acceptance": 0.890625,
+          "bias": [
+            -0.703125,
+            -0.703125,
+            -0.703125,
+            2.171875,
+            2.046875,
+            -0.703125,
+            -0.703125,
+            -0.703125
+          ],
+          "bin_center_error_bound": 0.3901806440322565,
+          "bin_center_phase": [
+            0.7847845487285534,
+            -0.0811952352611768
+          ],
+          "bin_center_shift": 0.1008544488591439,
+          "bin_counts": [
+            22,
+            2,
+            0,
+            15,
+            11,
+            1,
+            3,
+            10
+          ],
+          "bin_transitions": 23,
+          "conditional_bin_phases": [
+            [
+              -0.9610228627448311,
+              -0.20371747015929254
+            ],
+            [
+              -0.30230979614567755,
+              -0.9532083481416993
+            ],
+            null,
+            [
+              0.9996485595558693,
+              -0.01853401565326936
+            ],
+            [
+              0.9997154604903835,
+              0.018330761281989735
+            ],
+            [
+              0.393323856989926,
+              0.9193999910390299
+            ],
+            [
+              -0.4060632191347341,
+              0.9129686619647223
+            ],
+            [
+              -0.976174824560663,
+              0.16776199244553602
+            ]
+          ],
+          "cpu_s": 4.486916000000008,
+          "held_out_draws": 64,
+          "importance_ess_ignoring_autocorrelation": 30.43729631854321,
+          "jackknife_covariance_trace_by_block": {
+            "16": null,
+            "32": null
+          },
+          "mixing_pass": false,
+          "numeric_failure_fraction": 0.0,
+          "phase": [
+            0.8519254286857181,
+            -0.005937530716995581
+          ],
+          "phase_modulus": 0.8519461193716183,
+          "phase_quenched_bin_masses": [
+            0.04622331243407165,
+            0.0042021193121883306,
+            0.0,
+            0.5586326026314212,
+            0.3615271304370003,
+            0.0021010596560941653,
+            0.006303178968282496,
+            0.02101059656094165
+          ],
+          "start": "near-commuting",
+          "timings": {
+            "held_out_sampling": {
+              "cpu_s": 2.840823999999998,
+              "wall_s": 3.2983750829007477
+            },
+            "setup_and_training": {
+              "cpu_s": 1.1013309999999876,
+              "wall_s": 1.6965029581915587
+            },
+            "warmup": {
+              "cpu_s": 0.5445449999999994,
+              "wall_s": 0.6188106660265476
+            }
+          },
+          "training_visits": [
+            0,
+            0,
+            0,
+            12,
+            12,
+            0,
+            0,
+            0
+          ],
+          "wall_s": 5.613890333101153,
+          "warmup_draws": 12,
+          "within_replica_covariance_trace": null
+        }
+      ],
+      "wall_s": 19.548593416344374,
+      "within_replica_variance_of_mean": null
+    },
+    "efficiency_gain": null,
+    "efficiency_metric": "ordinary / biased all-chain CPU times complex variance of mean",
+    "finite_binning": "exact phase in weighted bin averages; midpoint shift and bound diagnostic",
+    "finite_volume": "fixed matrix size; no infinite-N systematic error inferred",
+    "grade": "EXPLORATORY",
+    "held_out": true,
+    "historical_reference": {
+      "modulus": 0.5239,
+      "se": 0.0103,
+      "status": "finite-N historical"
+    },
+    "mixing_pass": false,
+    "ordinary_reweighting": {
+      "between_replica_variance_of_mean": 0.05152677242182491,
+      "complex_se": null,
+      "complex_variance_of_mean": null,
+      "cpu_s": 17.89690200000004,
+      "phase": [
+        0.5794980789795863,
+        0.012716270375605366
+      ],
+      "phase_modulus": 0.5796375825231628,
+      "rows": [
+        {
+          "acceptance": 0.96875,
+          "bias": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bin_center_error_bound": 0.3901806440322565,
+          "bin_center_phase": [
+            -0.061245138978580055,
+            0.008456189064784451
+          ],
+          "bin_center_shift": 0.011464415233679142,
+          "bin_counts": [
+            14,
+            1,
+            0,
+            17,
+            12,
+            0,
+            2,
+            18
+          ],
+          "bin_transitions": 27,
+          "conditional_bin_phases": [
+            [
+              -0.9826940677797926,
+              -0.13267842797245336
+            ],
+            [
+              -0.3166517371893807,
+              -0.9485418690468794
+            ],
+            null,
+            [
+              0.9996388571485784,
+              -0.018911440843323073
+            ],
+            [
+              0.9967528961848167,
+              0.04233135715445113
+            ],
+            null,
+            [
+              -0.3702864094834911,
+              0.9288844230714037
+            ],
+            [
+              -0.9804205731140002,
+              0.10611469571693961
+            ]
+          ],
+          "cpu_s": 4.447623000000021,
+          "held_out_draws": 64,
+          "importance_ess_ignoring_autocorrelation": 64.0,
+          "jackknife_covariance_trace_by_block": {
+            "16": null,
+            "32": null
+          },
+          "mixing_pass": false,
+          "numeric_failure_fraction": 0.0,
+          "phase": [
+            -0.054806507740341064,
+            0.017941801560990872
+          ],
+          "phase_modulus": 0.0576685489148638,
+          "phase_quenched_bin_masses": [
+            0.21875,
+            0.015625,
+            0.0,
+            0.265625,
+            0.1875,
+            0.0,
+            0.03125,
+            0.28125
+          ],
+          "start": "spread",
+          "timings": {
+            "held_out_sampling": {
+              "cpu_s": 2.8075059999999894,
+              "wall_s": 2.8763363328762352
+            },
+            "setup_and_training": {
+              "cpu_s": 0.02055799999999408,
+              "wall_s": 0.02113062492571771
+            },
+            "warmup": {
+              "cpu_s": 1.6192519999999888,
+              "wall_s": 2.0457105829846114
+            }
+          },
+          "training_visits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "wall_s": 4.943478124914691,
+          "warmup_draws": 36,
+          "within_replica_covariance_trace": null
+        },
+        {
+          "acceptance": 0.984375,
+          "bias": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bin_center_error_bound": 0.3901806440322565,
+          "bin_center_phase": [
+            0.7386932629040113,
+            0.016912378129568667
+          ],
+          "bin_center_shift": 0.06336164438289515,
+          "bin_counts": [
+            3,
+            0,
+            0,
+            29,
+            28,
+            0,
+            2,
+            2
+          ],
+          "bin_transitions": 28,
+          "conditional_bin_phases": [
+            [
+              -0.9866636573660561,
+              -0.15015922927208797
+            ],
+            null,
+            null,
+            [
+              0.9829691888562235,
+              -0.1201893087126529
+            ],
+            [
+              0.9857789020308477,
+              0.1145606154786858
+            ],
+            null,
+            [
+              -0.09735743118832117,
+              0.9952494815835934
+            ],
+            [
+              -0.8593675168946944,
+              0.3509898343585762
+            ]
+          ],
+          "cpu_s": 4.481653999999992,
+          "held_out_draws": 64,
+          "importance_ess_ignoring_autocorrelation": 64.0,
+          "jackknife_covariance_trace_by_block": {
+            "16": null,
+            "32": null
+          },
+          "mixing_pass": false,
+          "numeric_failure_fraction": 0.0,
+          "phase": [
+            0.8005386697723441,
+            0.030690753512567844
+          ],
+          "phase_modulus": 0.8011267591037284,
+          "phase_quenched_bin_masses": [
+            0.046875,
+            0.0,
+            0.0,
+            0.453125,
+            0.4375,
+            0.0,
+            0.03125,
+            0.03125
+          ],
+          "start": "near-commuting",
+          "timings": {
+            "held_out_sampling": {
+              "cpu_s": 2.864440000000002,
+              "wall_s": 3.1393756249453872
+            },
+            "setup_and_training": {
+              "cpu_s": 0.020812000000006492,
+              "wall_s": 0.021625124849379063
+            },
+            "warmup": {
+              "cpu_s": 1.5959580000000244,
+              "wall_s": 1.9206623339559883
+            }
+          },
+          "training_visits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "wall_s": 5.08230737503618,
+          "warmup_draws": 36,
+          "within_replica_covariance_trace": null
+        },
+        {
+          "acceptance": 1.0,
+          "bias": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bin_center_error_bound": 0.3901806440322565,
+          "bin_center_phase": [
+            0.531641094299008,
+            -0.054840765438885664
+          ],
+          "bin_center_shift": 0.07524786661726893,
+          "bin_counts": [
+            9,
+            0,
+            1,
+            28,
+            20,
+            2,
+            1,
+            3
+          ],
+          "bin_transitions": 35,
+          "conditional_bin_phases": [
+            [
+              -0.9216427860852708,
+              -0.3349969619359148
+            ],
+            null,
+            [
+              0.6435029164186689,
+              -0.7654436599519704
+            ],
+            [
+              0.9917501515485753,
+              -0.09487556262977694
+            ],
+            [
+              0.9830820299360158,
+              0.15048525523413556
+            ],
+            [
+              0.4770537897454171,
+              0.8425761581726021
+            ],
+            [
+              -0.4619702248269868,
+              0.8868954342949927
+            ],
+            [
+              -0.9487649806934333,
+              0.25194893340935554
+            ]
+          ],
+          "cpu_s": 4.572962000000018,
+          "held_out_draws": 64,
+          "importance_ess_ignoring_autocorrelation": 64.0,
+          "jackknife_covariance_trace_by_block": {
+            "16": null,
+            "32": null
+          },
+          "mixing_pass": false,
+          "numeric_failure_fraction": 0.0,
+          "phase": [
+            0.5847688296299252,
+            -0.0015520689915310172
+          ],
+          "phase_modulus": 0.5847708893446277,
+          "phase_quenched_bin_masses": [
+            0.140625,
+            0.0,
+            0.015625,
+            0.4375,
+            0.3125,
+            0.03125,
+            0.015625,
+            0.046875
+          ],
+          "start": "spread",
+          "timings": {
+            "held_out_sampling": {
+              "cpu_s": 2.9308380000000227,
+              "wall_s": 4.486068208003417
+            },
+            "setup_and_training": {
+              "cpu_s": 0.02028900000001954,
+              "wall_s": 0.020617041969671845
+            },
+            "warmup": {
+              "cpu_s": 1.621656999999999,
+              "wall_s": 1.9537663750816137
+            }
+          },
+          "training_visits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "wall_s": 6.460613542003557,
+          "warmup_draws": 36,
+          "within_replica_covariance_trace": null
+        },
+        {
+          "acceptance": 1.0,
+          "bias": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bin_center_error_bound": 0.3901806440322565,
+          "bin_center_phase": [
+            0.9154233434465022,
+            -0.03937923998085188
+          ],
+          "bin_center_shift": 0.08400541973327692,
+          "bin_counts": [
+            0,
+            0,
+            0,
+            36,
+            27,
+            1,
+            0,
+            0
+          ],
+          "bin_transitions": 31,
+          "conditional_bin_phases": [
+            null,
+            null,
+            null,
+            [
+              0.990267204046849,
+              -0.059498184699475765
+            ],
+            [
+              0.9956163960966384,
+              0.060746353191790545
+            ],
+            [
+              0.6681827121148757,
+              0.7439972199079842
+            ],
+            null,
+            null
+          ],
+          "cpu_s": 4.394663000000008,
+          "held_out_draws": 64,
+          "importance_ess_ignoring_autocorrelation": 64.0,
+          "jackknife_covariance_trace_by_block": {
+            "16": null,
+            "32": null
+          },
+          "mixing_pass": false,
+          "numeric_failure_fraction": 0.0,
+          "phase": [
+            0.9874913242564167,
+            0.003784595420393765
+          ],
+          "phase_modulus": 0.9874985765276766,
+          "phase_quenched_bin_masses": [
+            0.0,
+            0.0,
+            0.0,
+            0.5625,
+            0.421875,
+            0.015625,
+            0.0,
+            0.0
+          ],
+          "start": "near-commuting",
+          "timings": {
+            "held_out_sampling": {
+              "cpu_s": 2.8071239999999875,
+              "wall_s": 3.122619125060737
+            },
+            "setup_and_training": {
+              "cpu_s": 0.01936399999999594,
+              "wall_s": 0.019591999938711524
+            },
+            "warmup": {
+              "cpu_s": 1.5678969999999879,
+              "wall_s": 1.8121167090721428
+            }
+          },
+          "training_visits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "wall_s": 4.955564291914925,
+          "warmup_draws": 36,
+          "within_replica_covariance_trace": null
+        }
+      ],
+      "wall_s": 21.441963333869353,
+      "within_replica_variance_of_mean": null
+    },
+    "reference_z": null,
+    "replicas": 4,
+    "same_measure_direct_z": null,
+    "wall_s": 41.009862208971754
+  },
+  "5": {
+    "budget": {
+      "base_steps": 4,
+      "bins": 8,
+      "frozen_warmup": 12,
+      "held_out": 64,
+      "replicas": 4,
+      "train": 24
+    },
+    "cpu_s": 127.91543199999998,
+    "density": {
+      "between_replica_variance_of_mean": 0.014530485352918515,
+      "complex_se": null,
+      "complex_variance_of_mean": null,
+      "cpu_s": 63.56203699999995,
+      "phase": [
+        -0.04139975067646069,
+        -0.00894138399051917
+      ],
+      "phase_modulus": 0.04235431151298555,
+      "rows": [
+        {
+          "acceptance": 0.671875,
+          "bias": [
+            0.234375,
+            -0.578125,
+            -0.203125,
+            -0.015625,
+            -0.203125,
+            -0.453125,
+            0.421875,
+            0.796875
+          ],
+          "bin_center_error_bound": 0.3901806440322565,
+          "bin_center_phase": [
+            -0.1510051329906212,
+            -0.17621241353002942
+          ],
+          "bin_center_shift": 0.05922164546007214,
+          "bin_counts": [
+            6,
+            23,
+            5,
+            9,
+            12,
+            1,
+            0,
+            8
+          ],
+          "bin_transitions": 25,
+          "conditional_bin_phases": [
+            [
+              -0.9646052281409783,
+              -0.20863207132743553
+            ],
+            [
+              -0.44796739564237303,
+              -0.8795700715576954
+            ],
+            [
+              0.3134939706500183,
+              -0.9316315998569641
+            ],
+            [
+              0.9316368703604491,
+              -0.2705759185657187
+            ],
+            [
+              0.8974956206678077,
+              0.31716225776844936
+            ],
+            [
+              0.22023851675496156,
+              0.9754460496293861
+            ],
+            null,
+            [
+              -0.8765614941609552,
+              0.4556189077141394
+            ]
+          ],
+          "cpu_s": 15.72999999999999,
+          "held_out_draws": 64,
+          "importance_ess_ignoring_autocorrelation": 49.51262765032732,
+          "jackknife_covariance_trace_by_block": {
+            "16": null,
+            "32": null
+          },
+          "mixing_pass": false,
+          "numeric_failure_fraction": 0.0,
+          "phase": [
+            -0.16539684191828272,
+            -0.11876607330595639
+          ],
+          "phase_modulus": 0.20362096032839352,
+          "phase_quenched_bin_masses": [
+            0.12311559030621577,
+            0.20942347943847225,
+            0.06624116621792357,
+            0.14382377720816866,
+            0.15897879892301656,
+            0.010317734424416393,
+            0.0,
+            0.2880994534817869
+          ],
+          "start": "spread",
+          "timings": {
+            "held_out_sampling": {
+              "cpu_s": 9.985647999999998,
+              "wall_s": 10.698757958831266
+            },
+            "setup_and_training": {
+              "cpu_s": 3.849277999999998,
+              "wall_s": 4.612189834006131
+            },
+            "warmup": {
+              "cpu_s": 1.894884999999988,
+              "wall_s": 2.041380791924894
+            }
+          },
+          "training_visits": [
+            4,
+            2,
+            1,
+            4,
+            1,
+            2,
+            6,
+            4
+          ],
+          "wall_s": 17.352502250112593,
+          "warmup_draws": 12,
+          "within_replica_covariance_trace": null
+        },
+        {
+          "acceptance": 0.78125,
+          "bias": [
+            0.609375,
+            -0.515625,
+            -0.203125,
+            0.296875,
+            0.296875,
+            -0.578125,
+            0.359375,
+            -0.265625
+          ],
+          "bin_center_error_bound": 0.3901806440322565,
+          "bin_center_phase": [
+            -0.1491629398380106,
+            0.028186191012236968
+          ],
+          "bin_center_shift": 0.045404930360843636,
+          "bin_counts": [
+            4,
+            7,
+            7,
+            5,
+            7,
+            7,
+            1,
+            26
+          ],
+          "bin_transitions": 30,
+          "conditional_bin_phases": [
+            [
+              -0.9084435277431957,
+              -0.3098887231243887
+            ],
+            [
+              -0.5209805945422823,
+              -0.8515191787602174
+            ],
+            [
+              0.4388012803077827,
+              -0.8621662922142688
+            ],
+            [
+              0.8884852466317402,
+              -0.3813906697851719
+            ],
+            [
+              0.981363103199722,
+              0.17282332713849918
+            ],
+            [
+              0.23241580740486187,
+              0.9600985904713895
+            ],
+            [
+              -0.4378448975907799,
+              0.8990505245278039
+            ],
+            [
+              -0.9303599681958821,
+              0.28655169042075473
+            ]
+          ],
+          "cpu_s": 15.437826999999999,
+          "held_out_draws": 64,
+          "importance_ess_ignoring_autocorrelation": 55.597166303534195,
+          "jackknife_covariance_trace_by_block": {
+            "16": null,
+            "32": null
+          },
+          "mixing_pass": false,
+          "numeric_failure_fraction": 0.0,
+          "phase": [
+            -0.1600470557308621,
+            -0.015894912902071234
+          ],
+          "phase_modulus": 0.16083441268671983,
+          "phase_quenched_bin_masses": [
+            0.12535145938325945,
+            0.071217406007554,
+            0.09734265260310346,
+            0.11463635849507847,
+            0.16049090189310988,
+            0.06690256150318713,
+            0.024405953681706463,
+            0.3396527064330012
+          ],
+          "start": "near-commuting",
+          "timings": {
+            "held_out_sampling": {
+              "cpu_s": 9.839551,
+              "wall_s": 10.357847375096753
+            },
+            "setup_and_training": {
+              "cpu_s": 3.729444000000001,
+              "wall_s": 3.8995451249647886
+            },
+            "warmup": {
+              "cpu_s": 1.8686119999999846,
+              "wall_s": 1.9438934999052435
+            }
+          },
+          "training_visits": [
+            4,
+            3,
+            1,
+            2,
+            5,
+            1,
+            5,
+            3
+          ],
+          "wall_s": 16.20149008394219,
+          "warmup_draws": 12,
+          "within_replica_covariance_trace": null
+        },
+        {
+          "acceptance": 0.828125,
+          "bias": [
+            -0.015625,
+            0.296875,
+            -0.203125,
+            0.296875,
+            0.921875,
+            -0.203125,
+            -0.453125,
+            -0.640625
+          ],
+          "bin_center_error_bound": 0.3901806440322565,
+          "bin_center_phase": [
+            -0.11099817059663675,
+            -0.01034530096391044
+          ],
+          "bin_center_shift": 0.04155655784696003,
+          "bin_counts": [
+            17,
+            2,
+            2,
+            7,
+            6,
+            0,
+            4,
+            26
+          ],
+          "bin_transitions": 30,
+          "conditional_bin_phases": [
+            [
+              -0.9193103243119053,
+              -0.33984972716879874
+            ],
+            [
+              -0.43781718443502604,
+              -0.8541031359064141
+            ],
+            [
+              0.39335634836439337,
+              -0.9111173770360943
+            ],
+            [
+              0.9499996705831923,
+              -0.29336462498034366
+            ],
+            [
+              0.950119973324107,
+              0.2573445505396968
+            ],
+            null,
+            [
+              -0.5839470940802896,
+              0.7850968686819855
+            ],
+            [
+              -0.9480140067658954,
+              0.23093036607109313
+            ]
+          ],
+          "cpu_s": 16.468409999999977,
+          "held_out_draws": 64,
+          "importance_ess_ignoring_autocorrelation": 47.241776883446484,
+          "jackknife_covariance_trace_by_block": {
+            "16": null,
+            "32": null
+          },
+          "mixing_pass": false,
+          "numeric_failure_fraction": 0.0,
+          "phase": [
+            -0.11512435498025632,
+            -0.051696505329927506
+          ],
+          "phase_modulus": 0.1261988342772915,
+          "phase_quenched_bin_masses": [
+            0.2707845986984418,
+            0.043543372163123636,
+            0.026410390244212097,
+            0.15240180257093272,
+            0.24404918705016748,
+            0.0,
+            0.04113686520682754,
+            0.22167378406629434
+          ],
+          "start": "spread",
+          "timings": {
+            "held_out_sampling": {
+              "cpu_s": 10.700536,
+              "wall_s": 13.957376333884895
+            },
+            "setup_and_training": {
+              "cpu_s": 3.8491909999999905,
+              "wall_s": 4.854330124799162
+            },
+            "warmup": {
+              "cpu_s": 1.9184359999999856,
+              "wall_s": 2.2206790829077363
+            }
+          },
+          "training_visits": [
+            8,
+            2,
+            1,
+            2,
+            6,
+            2,
+            2,
+            1
+          ],
+          "wall_s": 21.03261616686359,
+          "warmup_draws": 12,
+          "within_replica_covariance_trace": null
+        },
+        {
+          "acceptance": 0.765625,
+          "bias": [
+            -0.578125,
+            0.296875,
+            0.796875,
+            1.296875,
+            -0.203125,
+            -0.515625,
+            -0.703125,
+            -0.390625
+          ],
+          "bin_center_error_bound": 0.3901806440322565,
+          "bin_center_phase": [
+            0.27888096393841266,
+            0.20800244246088065
+          ],
+          "bin_center_shift": 0.057543596610804715,
+          "bin_counts": [
+            10,
+            0,
+            0,
+            2,
+            32,
+            0,
+            3,
+            17
+          ],
+          "bin_transitions": 20,
+          "conditional_bin_phases": [
+            [
+              -0.9600457007084532,
+              -0.21568369134667004
+            ],
+            null,
+            null,
+            [
+              0.9519402042108671,
+              -0.30600596750767395
+            ],
+            [
+              0.9374002667384052,
+              0.28547387908456695
+            ],
+            null,
+            [
+              -0.5135657463442638,
+              0.8572091827089166
+            ],
+            [
+              -0.9555844118055971,
+              0.22211832311123425
+            ]
+          ],
+          "cpu_s": 15.925799999999981,
+          "held_out_draws": 64,
+          "importance_ess_ignoring_autocorrelation": 45.315305713483056,
+          "jackknife_covariance_trace_by_block": {
+            "16": null,
+            "32": null
+          },
+          "mixing_pass": false,
+          "numeric_failure_fraction": 0.0,
+          "phase": [
+            0.27496924992355837,
+            0.15059195557587846
+          ],
+          "phase_modulus": 0.3135060214536423,
+          "phase_quenched_bin_masses": [
+            0.10781116881021187,
+            0.0,
+            0.0,
+            0.1406034261925534,
+            0.501965840060198,
+            0.0,
+            0.028542906761711073,
+            0.22107665817532576
+          ],
+          "start": "near-commuting",
+          "timings": {
+            "held_out_sampling": {
+              "cpu_s": 9.95765799999998,
+              "wall_s": 10.585956415859982
+            },
+            "setup_and_training": {
+              "cpu_s": 4.160371999999995,
+              "wall_s": 4.58117654081434
+            },
+            "warmup": {
+              "cpu_s": 1.8075320000000374,
+              "wall_s": 1.9299219578970224
+            }
+          },
+          "training_visits": [
+            1,
+            2,
+            5,
+            5,
+            5,
+            2,
+            0,
+            4
+          ],
+          "wall_s": 17.097273957915604,
+          "warmup_draws": 12,
+          "within_replica_covariance_trace": null
+        }
+      ],
+      "wall_s": 71.68388245883398,
+      "within_replica_variance_of_mean": null
+    },
+    "efficiency_gain": null,
+    "efficiency_metric": "ordinary / biased all-chain CPU times complex variance of mean",
+    "finite_binning": "exact phase in weighted bin averages; midpoint shift and bound diagnostic",
+    "finite_size_comparison_to_su4": {
+      "combined_complex_se": null,
+      "scope": "two fixed matrix sizes; no estimate of the infinite-N limit",
+      "su5_minus_su4_phase_modulus": -0.22607796591045373
+    },
+    "finite_volume": "fixed matrix size; no infinite-N systematic error inferred",
+    "grade": "EXPLORATORY",
+    "held_out": true,
+    "historical_reference": {
+      "modulus": 0.2137,
+      "se": 0.0275,
+      "status": "marginal"
+    },
+    "mixing_pass": false,
+    "ordinary_reweighting": {
+      "between_replica_variance_of_mean": 0.03470513141717136,
+      "complex_se": null,
+      "complex_variance_of_mean": null,
+      "cpu_s": 64.28718200000003,
+      "phase": [
+        0.27586134196450207,
+        0.0022132849833204522
+      ],
+      "phase_modulus": 0.2758702206126521,
+      "rows": [
+        {
+          "acceptance": 0.984375,
+          "bias": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bin_center_error_bound": 0.3901806440322565,
+          "bin_center_phase": [
+            0.16827389147770672,
+            0.17032570700279656
+          ],
+          "bin_center_shift": 0.02416572649569808,
+          "bin_counts": [
+            7,
+            2,
+            4,
+            9,
+            19,
+            7,
+            5,
+            11
+          ],
+          "bin_transitions": 44,
+          "conditional_bin_phases": [
+            [
+              -0.9526868418624055,
+              -0.21375681549810727
+            ],
+            [
+              -0.34895172111008305,
+              -0.8663013942645803
+            ],
+            [
+              0.47975703728402774,
+              -0.8550685409760124
+            ],
+            [
+              0.958537083050577,
+              -0.22760561026089854
+            ],
+            [
+              0.9307561571773877,
+              0.3129544238790908
+            ],
+            [
+              0.46337080591418905,
+              0.8583602796905843
+            ],
+            [
+              -0.4723910516389747,
+              0.8589623848224783
+            ],
+            [
+              -0.8885666487197585,
+              0.392998540720234
+            ]
+          ],
+          "cpu_s": 15.71461099999999,
+          "held_out_draws": 64,
+          "importance_ess_ignoring_autocorrelation": 64.0,
+          "jackknife_covariance_trace_by_block": {
+            "16": null,
+            "32": null
+          },
+          "mixing_pass": false,
+          "numeric_failure_fraction": 0.0,
+          "phase": [
+            0.18704569992174658,
+            0.1855441676609958
+          ],
+          "phase_modulus": 0.26346296136692116,
+          "phase_quenched_bin_masses": [
+            0.109375,
+            0.03125,
+            0.0625,
+            0.140625,
+            0.296875,
+            0.109375,
+            0.078125,
+            0.171875
+          ],
+          "start": "spread",
+          "timings": {
+            "held_out_sampling": {
+              "cpu_s": 10.020941999999991,
+              "wall_s": 10.843492791056633
+            },
+            "setup_and_training": {
+              "cpu_s": 0.07179800000000114,
+              "wall_s": 0.07212570891715586
+            },
+            "warmup": {
+              "cpu_s": 5.621700000000004,
+              "wall_s": 6.048575917026028
+            }
+          },
+          "training_visits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "wall_s": 16.964351624948904,
+          "warmup_draws": 36,
+          "within_replica_covariance_trace": null
+        },
+        {
+          "acceptance": 0.9375,
+          "bias": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bin_center_error_bound": 0.3901806440322565,
+          "bin_center_phase": [
+            0.27034912310867365,
+            -0.07815751710814878
+          ],
+          "bin_center_shift": 0.019592210116723543,
+          "bin_counts": [
+            9,
+            3,
+            9,
+            14,
+            16,
+            5,
+            2,
+            6
+          ],
+          "bin_transitions": 32,
+          "conditional_bin_phases": [
+            [
+              -0.9370614719477821,
+              -0.28826732830393087
+            ],
+            [
+              -0.5318445933327844,
+              -0.8333919667524771
+            ],
+            [
+              0.3226898039740115,
+              -0.9085992141268051
+            ],
+            [
+              0.9546622305693622,
+              -0.20831718138521707
+            ],
+            [
+              0.9659582184993903,
+              0.2023154788239962
+            ],
+            [
+              0.13622468516936523,
+              0.9706336551739261
+            ],
+            [
+              -0.2700391675866598,
+              0.9628465844353298
+            ],
+            [
+              -0.938098246772595,
+              0.2971428928523834
+            ]
+          ],
+          "cpu_s": 15.722971000000001,
+          "held_out_draws": 64,
+          "importance_ess_ignoring_autocorrelation": 64.0,
+          "jackknife_covariance_trace_by_block": {
+            "16": null,
+            "32": null
+          },
+          "mixing_pass": false,
+          "numeric_failure_fraction": 0.0,
+          "phase": [
+            0.25325280534745265,
+            -0.06858826341388381
+          ],
+          "phase_modulus": 0.26237631999570205,
+          "phase_quenched_bin_masses": [
+            0.140625,
+            0.046875,
+            0.140625,
+            0.21875,
+            0.25,
+            0.078125,
+            0.03125,
+            0.09375
+          ],
+          "start": "near-commuting",
+          "timings": {
+            "held_out_sampling": {
+              "cpu_s": 9.943758000000003,
+              "wall_s": 10.560667834011838
+            },
+            "setup_and_training": {
+              "cpu_s": 0.07479499999999462,
+              "wall_s": 0.07617341610603034
+            },
+            "warmup": {
+              "cpu_s": 5.704206999999997,
+              "wall_s": 6.060739082982764
+            }
+          },
+          "training_visits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "wall_s": 16.6977754579857,
+          "warmup_draws": 36,
+          "within_replica_covariance_trace": null
+        },
+        {
+          "acceptance": 0.984375,
+          "bias": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bin_center_error_bound": 0.3901806440322565,
+          "bin_center_phase": [
+            -0.10002341610587698,
+            -0.0542398025853306
+          ],
+          "bin_center_shift": 0.04156030458384926,
+          "bin_counts": [
+            15,
+            3,
+            6,
+            9,
+            12,
+            3,
+            1,
+            15
+          ],
+          "bin_transitions": 42,
+          "conditional_bin_phases": [
+            [
+              -0.918903256650625,
+              -0.3333319409983197
+            ],
+            [
+              -0.42973986717363477,
+              -0.8546261397235484
+            ],
+            [
+              0.44722383497266804,
+              -0.8527168264774786
+            ],
+            [
+              0.9084677346056775,
+              -0.3474497139150313
+            ],
+            [
+              0.9605941709136345,
+              0.21748208691950224
+            ],
+            [
+              0.5911884874744402,
+              0.8016146213577919
+            ],
+            [
+              -0.5572965162553507,
+              0.8303135509972421
+            ],
+            [
+              -0.9481509140329788,
+              0.2618271382330407
+            ]
+          ],
+          "cpu_s": 17.219003000000015,
+          "held_out_draws": 64,
+          "importance_ess_ignoring_autocorrelation": 64.0,
+          "jackknife_covariance_trace_by_block": {
+            "16": null,
+            "32": null
+          },
+          "mixing_pass": false,
+          "numeric_failure_fraction": 0.0,
+          "phase": [
+            -0.08893875848994177,
+            -0.0942946310413334
+          ],
+          "phase_modulus": 0.12962090959777048,
+          "phase_quenched_bin_masses": [
+            0.234375,
+            0.046875,
+            0.09375,
+            0.140625,
+            0.1875,
+            0.046875,
+            0.015625,
+            0.234375
+          ],
+          "start": "spread",
+          "timings": {
+            "held_out_sampling": {
+              "cpu_s": 10.962590999999975,
+              "wall_s": 15.725570584181696
+            },
+            "setup_and_training": {
+              "cpu_s": 0.07930999999999244,
+              "wall_s": 0.08469420904293656
+            },
+            "warmup": {
+              "cpu_s": 6.176862999999997,
+              "wall_s": 10.435563792008907
+            }
+          },
+          "training_visits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "wall_s": 26.246049999957904,
+          "warmup_draws": 36,
+          "within_replica_covariance_trace": null
+        },
+        {
+          "acceptance": 0.96875,
+          "bias": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bin_center_error_bound": 0.3901806440322565,
+          "bin_center_phase": [
+            0.7048685066448741,
+            -0.016912378129568646
+          ],
+          "bin_center_shift": 0.04731904723887064,
+          "bin_counts": [
+            4,
+            0,
+            3,
+            25,
+            29,
+            0,
+            1,
+            2
+          ],
+          "bin_transitions": 30,
+          "conditional_bin_phases": [
+            [
+              -0.985017114154378,
+              -0.1512839387186985
+            ],
+            null,
+            [
+              0.30846161363030145,
+              -0.9030573785301224
+            ],
+            [
+              0.9871808916201823,
+              -0.08652797445446758
+            ],
+            [
+              0.9831573379078113,
+              0.10841042497273166
+            ],
+            null,
+            [
+              -0.15239137040319556,
+              0.9883202265595075
+            ],
+            [
+              -0.94526517733061,
+              0.23078208580916593
+            ]
+          ],
+          "cpu_s": 15.630597000000023,
+          "held_out_draws": 64,
+          "importance_ess_ignoring_autocorrelation": 64.0,
+          "jackknife_covariance_trace_by_block": {
+            "16": null,
+            "32": null
+          },
+          "mixing_pass": false,
+          "numeric_failure_fraction": 0.0,
+          "phase": [
+            0.7520856210787509,
+            -0.013808133272496772
+          ],
+          "phase_modulus": 0.7522123676049747,
+          "phase_quenched_bin_masses": [
+            0.0625,
+            0.0,
+            0.046875,
+            0.390625,
+            0.453125,
+            0.0,
+            0.015625,
+            0.03125
+          ],
+          "start": "near-commuting",
+          "timings": {
+            "held_out_sampling": {
+              "cpu_s": 9.953733,
+              "wall_s": 10.47731945803389
+            },
+            "setup_and_training": {
+              "cpu_s": 0.07596800000004578,
+              "wall_s": 0.07942349999211729
+            },
+            "warmup": {
+              "cpu_s": 5.600721000000021,
+              "wall_s": 5.955221541924402
+            }
+          },
+          "training_visits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "wall_s": 16.512128292117268,
+          "warmup_draws": 36,
+          "within_replica_covariance_trace": null
+        }
+      ],
+      "wall_s": 76.42030537500978,
+      "within_replica_variance_of_mean": null
+    },
+    "reference_z": null,
+    "replicas": 4,
+    "same_measure_direct_z": null,
+    "wall_s": 148.1746539999731
+  }
+}
