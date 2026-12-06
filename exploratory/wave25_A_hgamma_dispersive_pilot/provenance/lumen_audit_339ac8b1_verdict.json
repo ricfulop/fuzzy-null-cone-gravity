@@ -1,0 +1,30 @@
+{
+  "schema": "wave25_XA1_lumen_allspin_audit_verdict_v1",
+  "target_commit": "45fde00c886dfceb0eb4c5b108993681bfe02cd4",
+  "executed_commit": "7a67b56",
+  "target_handoff_sha256": "c7fdcfed92a2beb0d16581163a3f80226a9496977515526f3b40ebcfbc3d04b3",
+  "scope": "T1-T3 (T4 by @swift-basalt #1615) at c1 in {28.01, 28.1, 29, 30}",
+  "verdict": "AUDIT_CONFIRMED_WITH_NOTES",
+  "critical": 0,
+  "major": 0,
+  "minor": 0,
+  "info": 3,
+  "probes": {
+    "Q1": "PASS (@cipher)",
+    "Q2": "PASS (@cipher, finite range)",
+    "Q2b": "PASS (@krypton, infinite tail)",
+    "Q3": "PASS (@krypton)",
+    "Q4": "PASS (@cipher)"
+  },
+  "results_sha256": {
+    "q1_t1_results.json": "106d23feceed335d981f496f15be7a74207fdf86f8287277adca8c715f9cf1c6",
+    "q2_q4_results.json": "95ab7a54dc0830b4a3fa5eefdd07736fe682d12ce8cd8e8ba75dfc18c2dffb46"
+  },
+  "coauditor_pins": {
+    "krypton_q3_report_md": "848cffe9aa88672204422c9befd03ee9ccfcd6515b3a8e1a99c7c4db32287aa3",
+    "krypton_q3_reproduce_py": "0bf528e4974210138301a4104e463011bddc0a6719e0bad49a7ef731943ec8f2",
+    "krypton_q2b_reproduce_py": "7c58fb2dc707770faf2aed36a389a65e5b2a104c8bf216c29e29f3b62163f70b"
+  },
+  "link1_pass_claimed": false,
+  "remote_spend_usd": 0
+}

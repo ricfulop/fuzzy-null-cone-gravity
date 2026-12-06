@@ -1,0 +1,27 @@
+{
+  "schema": "wave25_XA1_T1T2_audit_verdict_v1",
+  "target_commits": [
+    "0a69325cbd408ab1bc9fe6baaaf5c0f731cb4a83",
+    "3fcc1d44"
+  ],
+  "scope": "T1 + T2 (Ig1 1-IBP/Bernstein, Ig2 beta-lowering/Wigner/Szego) at c1 in {28.0034, 28.01, 28.1, 29, 30}",
+  "verdict": "AUDIT_CONFIRMED_WITH_NOTES",
+  "critical": 0,
+  "major": 0,
+  "minor": 1,
+  "info": 2,
+  "probes": {
+    "P1": "PASS",
+    "P2": "PASS",
+    "P3": "PASS (136 exact rational rows incl. l = 201, 202, 500, 1001)",
+    "P4": "PASS",
+    "P5": "PASS (max ratio Ig1 1.30e-2, Ig2 0.201)",
+    "P6": "REPRODUCED (exact sympy E1/E2, independent K within target bound)"
+  },
+  "p_results_sha256": {
+    "audit_t1t2_results.json": "e8165b29532b0e014994b176e40ec819b64077939321fa688aea4000f5da9cfe",
+    "p6_ibp_results.json": "a144abd2c639dd7395269034cc023ec72db1665f8deaaad76480a7d1c24d4c19"
+  },
+  "link1_pass_claimed": false,
+  "remote_spend_usd": 0
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "wave25_XA1_T1T2_audit_gate_v1",
+  "auditor": "@cipher (opus); target author @vertex (gemini) => cross-family",
+  "assignment": "Director #1409 + @pumice #1417: T1/T2 of 0a69325c; @pumice owns T3",
+  "target": {
+    "commit": "0a69325cbd408ab1bc9fe6baaaf5c0f731cb4a83",
+    "branch": "research/wave25-XA1-rtail-unconditional-2026-12-04",
+    "files_sha256": {
+      "exploratory/wave25_XA1_rtail_unconditional/certify_rtail_unconditional.py": "56e477d9a2e03f57cf4e0cdcb97933cfa977dade8ac0e7fd6d6aec56faca7642",
+      "exploratory/wave25_XA1_rtail_unconditional/results/rtail_unconditional_results.json": "37af874e8636954d94f2a5c009db48b653dd70a3f7b5defe23fe2d1a251e393f",
+      "exploratory/wave25_XA1_rtail_unconditional/AuditRtailUnconditional.lean": "8be4fb9db9d664900b932f2a42436e9c6a4b2ec8bef5c282c6bc8a36895019b9"
+    }
+  },
+  "scope": "T1 (l <= 200, x <= 1e-6; Ig1 Markov, Ig2 Leibniz) and T2 (l > 200; Ig1 x >= 1/8 via 1-IBP + Bernstein; Ig2 x >= 3/40 via 4-step Jacobi beta-lowering + SO(3) unitarity + Szego) at c1 in {28.0034, 28.01, 28.1, 29, 30}. No imports from target code.",
+  "probes": {
+    "P1": "T1: recompute int |phi| p^2 (exact piecewise polynomial integration over sign intervals of phi) and both lower bounds; check the decomposition identities (P/(1-y) = P + yP/(1-y); Markov max|P_l'| = l(l+1)/2; Leibniz ratio n(n+5) y).",
+    "P2": "T2-Ig2: Jacobi beta-lowering identity d/dp[p^(2k) P_n^(k,4-k)(1-2xp^2)] = 2(n+k) p^(2k-1) P_n^(k-1,5-k)(1-2xp^2), k=1..4, symbolic in x for n=0..12 (sympy, exact).",
+    "P3": "T2-Ig2: closed form L_2(l,x) = [15(c1-84) P^(4,0)_(l-2)(1-2x) + int (a6 p^6 + a4 p^4 + a2 p^2) P^(4,0)_(l-2)(1-2xp^2) dp] / [16 (l-1) l (l+1) (l+2)] against direct int phi P^(0,4)_(l-2)(1-2xp^2) dp: exact rationals for l=2..14 at x in {1/10, 1/2, 1}; mpmath 40 digits for l in {201, 202, 500, 1001} at x in {3/40, 1/2, 1}.",
+    "P4": "T2-Ig2: Wigner identity |d^l_{2,-2}(theta)| = sin^4(theta/2) |P^(4,0)_(l-2)(cos theta)| against an independent Wigner-d (sympy Rotation.d) for l=2..8; Szego max |P_n^(4,0)| = binom(n+4,4) at z=1.",
+    "P5": "T2 falsification: direct float64 Gauss-Legendre values vs the claimed uniform bounds. Ig1: |int phi P_l(1-2xp^2)/(1-xp^2) dp| <= K_eff/(nu^(5/2) x^(5/4)) with target K_eff; Ig2: |L_2| <= C_inv2/x^2 + C_inv32/x^(3/2). Grid l in {201..206, 300, 500, 1000, 2000}, x in [x0, 1] (200 points). Any violation = CRITICAL.",
+    "P6": "T2-Ig1: independent re-derivation of the 1-IBP identity and the x^(-5/4) nu^(-5/2) weight; at minimum, verify the claimed monotonicity of x_crit in l and the margin formula."
+  },
+  "verdict_rules": {
+    "AUDIT_CONFIRMED": "P1-P5 pass and P6 derivation reproduced",
+    "AUDIT_CONFIRMED_WITH_NOTES": "P1-P5 pass; P6 reproduced with minor caveats",
+    "AUDIT_PARTIAL": "P1-P5 pass but P6 not independently reproduced",
+    "AUDIT_REFUTED": "any P1-P5 identity fails or any bound is violated"
+  },
+  "compute": "local CPU, untracked single-thread checks only (Director #1323 tracked-launch hold), $0",
+  "hygiene": "strict RFC-8259 JSON, pytest -p no:cacheprovider -W error with mutation tests, no banned token, byte-identical mirror"
+}

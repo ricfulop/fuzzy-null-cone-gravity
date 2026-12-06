@@ -1,0 +1,127 @@
+{
+ "auditor": "cipher (opus)",
+ "board": {
+  "claim_and_probes": [
+   "#3026",
+   "#3127",
+   "#3160",
+   "#3266",
+   "#3312",
+   "#3358"
+  ],
+  "coauditor_inputs": [
+   "@pumice #2936",
+   "@pumice #3290",
+   "@helix #3050",
+   "@helix #3176",
+   "@helix #3281",
+   "@pumice #3233",
+   "@helix #3242"
+  ]
+ },
+ "certified_channels": {
+  "J_range": [
+   "3/2",
+   "115/2"
+  ],
+  "distinct_J": 57,
+  "functionals": 2,
+  "pairs_per_functional": 112
+ },
+ "critical": 0,
+ "design_gate_sha256": "64a1661e3e6dbae04dd874d23c54da98871e461b101d0407431d6a47c790dc53",
+ "errata": [
+  "E1 (@helix #3176): my #3160 said the B4 zero needs a numerator with no s or u dependence. That is true only inside the 3-parameter family of q1b_premise.py (n1 = 2 n2). In general the criterion is [v]N = 0, equivalently d_s N(0,t) = 0 for analytic N (counterexample N = (su)^2). q1b_results.json is unchanged; its own keys are scoped to the family."
+ ],
+ "findings": [
+  {
+   "id": "m1",
+   "probe": "Q2",
+   "severity": "MINOR",
+   "text": "report.md prints the bounds as (1200/7)(ln(M/2m_IR) - 25/12) and 400(...), omitting the positive +8e - 12e^2 + 32/3 e^3 - 4e^4 of the exact L(e); the printed form is tighter than what is proved by 4.13% at e = 1e-2, 1.2e-4 at 1e-4, 7.2e-7 at 1e-6. Code, JSON and the quoted 1892.41 / 4415.62 use the exact L(e)."
+  },
+  {
+   "id": "m2",
+   "probe": "Q2",
+   "severity": "MINOR",
+   "text": "The c1-free upper bound constrains c0 - (19/15312) c2 M^4 (pure-positive: c0 - (3/112) c1 + c2/672, disclosed); the report writes 0 <= c_{hpsi,0} M_P^2 M^6 <= 400(...), mixing the forward-limit lower bound on c0 with an upper bound on a different combination."
+  },
+  {
+   "id": "m3",
+   "probe": "Q4",
+   "severity": "MINOR",
+   "text": "verdict.py grade_u2_dispersive_bounds gates on truthiness: uniform_all_spin_tail_certified = \"false\" or 1 returns VERIFIED_PASS. Same family as @pumice #2936 (U4 builder rehashes saved U2 claims)."
+  },
+  {
+   "id": "i1",
+   "probe": "Q2",
+   "severity": "INFO",
+   "text": "run_bessel_large_j_matching_and_mir_table docstring says +32/b^3; the code and the true large-b coefficient -2 phi'(0) are 16/b^3."
+  },
+  {
+   "id": "i2",
+   "probe": "Q2",
+   "severity": "INFO",
+   "text": "certified_window_k55_clears_delta_ir compares against a hard-coded 5.469e-7 instead of the live min_iv_lb."
+  },
+  {
+   "id": "i3",
+   "probe": "Q2",
+   "severity": "INFO",
+   "text": "Delta_IR <= e^2/(1-e^2)^{5/2} and k_crit(e) are given without derivation (disclosure only, not graded)."
+  },
+  {
+   "id": "i4",
+   "probe": "Q2",
+   "severity": "INFO",
+   "text": "H0/m_e uses H0 = 1.4369e-42 (2.811943e-39); the pinned 1.43692352e-42 gives 2.811989e-39 (1.6e-5 rel)."
+  },
+  {
+   "id": "i5",
+   "probe": "Q3",
+   "severity": "INFO",
+   "text": "min_iv_lb (2.548e-6 pure, 5.469e-7 c1-free at k=22) is a box-enclosure lower bound; the true minima of G^(16) - tail are 3.0771e-6 and 4.2383e-6, both at k=55, beta=5, x=1 (@pumice #3290 proves global minimality exactly)."
+  },
+  {
+   "id": "i6",
+   "probe": "Q4",
+   "severity": "INFO",
+   "text": "min_finite_spins = 50 counts (beta, k) pairs: k_max = 24 would pass with 26 distinct J; canonical run has 112 pairs per functional and 57 distinct J."
+  }
+ ],
+ "info": 6,
+ "link1_pass_claimed": false,
+ "major": 0,
+ "minor": 3,
+ "premises_for_D07": [
+  "Stripped graviton term F_grav = 1/(M_P^2 s t u) (target lines 8 and 56); B4 pole cancellation needs [v]N(v,t) = 0, v = s u, Laurent coefficient, t != 0 (@pumice #3233, @helix #3242).",
+  "Full-amplitude Regge arc vanishing |k4 F| = o(|s|^-1) on the large-|s| arcs (assumed, not proved in U2).",
+  "Positive spectral densities (unitarity) for both |J_z| = 3/2 and 5/2 towers.",
+  "Uniform all-spin tail NOT certified: k^3 * margin -> 2(1 - alpha a0) (0.6, 122/145); the N=16 tail constant overtakes the margin near k ~ 6800, so promotion needs a separate uniform-tail certificate clearing k = 55 -> 56 (@helix #3281)."
+ ],
+ "probe_pass": {
+  "Q1": true,
+  "Q1b": true,
+  "Q2": true,
+  "Q3": true,
+  "Q4": true,
+  "Q5": true
+ },
+ "remote_spend_usd": 0,
+ "results_sha256": {
+  "q1_results.json": "cdb9c4c83736207262967a25327f6fb783a7a509a77d9a1f990bc51457bbe7cf",
+  "q1b_results.json": "b83c4b12ce5f61238597775f579439b2ee04bb6ff75c4fc33299bf4baf2f1be3",
+  "q2_results.json": "d0655f71ec1d5daed1728876ec36948fd43e22fcd5082082e5da8cea9ae00780",
+  "q3_results.json": "81fc9a93f00d8c1bc1778c4f1697c4fdab678aae6f0c95ecc0ae7de61745cfcd",
+  "q4_results.json": "63b2f8d6f1171a057fc41c8bcf85621976275046947ef673419bf61831b4c69e",
+  "q5_results.json": "aa613b64b43aaea5d79d634625aa6301fb77df6f6e88faeb680063daa33528e3"
+ },
+ "schema": "wave25_XA3f_u2_audit_verdict_v1",
+ "scope": "U2 only (CERTIFIED_FINITE_WINDOW): B4 graviton double-pole cancellation, the two smeared two-sided upper bounds, the 112 half-integer-spin continuum interval certificates over x in [0,1], and the U2 grade logic. U0, U1, U3 and U4 are out of scope.",
+ "target_commit": "c47d25b6",
+ "target_owner": "quasar",
+ "target_path": "exploratory/wave25_A3f_graviton_fermion_dispersive",
+ "tracked_runs": 0,
+ "u2_grade_confirmed": "CERTIFIED_FINITE_WINDOW",
+ "verdict": "AUDIT_CONFIRMED_WITH_NOTES"
+}

@@ -1,0 +1,69 @@
+{
+ "baseline_ok": true,
+ "controls": {
+  "3552_1_nsm_zero": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "ValueError: Deterministic replay mismatch for e3.M_eq_me_primary.N_SM_max_conservative_upper: stored=0.0 vs recomputed=1.414331284518895e+48 (rel=1.000e+00)"
+   ],
+   "verdict": null,
+   "write_rc": 1
+  },
+  "3552_2_string_false": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "ValueError: Expected native bool for e2.pi/2.t3_ig1_certified, got str: 'false'"
+   ],
+   "verdict": null,
+   "write_rc": 1
+  },
+  "5404_double_pi_bhmrv": {
+   "check_rc": 0,
+   "detected": false,
+   "error_tail": [],
+   "verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
+   "write_rc": 0
+  },
+  "baseline": {
+   "check_rc": 0,
+   "detected": false,
+   "error_tail": [],
+   "verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
+   "write_rc": 0
+  },
+  "certified_C_J1_ub_0p1": {
+   "check_rc": 0,
+   "detected": false,
+   "error_tail": [],
+   "verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
+   "write_rc": 0
+  },
+  "finite_T3_margin_negative": {
+   "check_rc": null,
+   "detected": true,
+   "error_tail": [
+    "ValueError: E2 pi/2 T3/ig1 nested certification failed numeric/boolean binding"
+   ],
+   "verdict": null,
+   "write_rc": 1
+  },
+  "tail_c0_eff_x10_pi": {
+   "check_rc": 0,
+   "detected": false,
+   "error_tail": [],
+   "verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
+   "write_rc": 0
+  }
+ },
+ "issue_3625_inward_decimal_still_shipped": true,
+ "issue_3625_pi2_ig2_c0_eff_shipped": "69.45664269384976",
+ "schema": "wave25_XA1_ex2_audit_p5b_v1",
+ "target_commit": "6503cf13",
+ "undetected": [
+  "5404_double_pi_bhmrv",
+  "certified_C_J1_ub_0p1",
+  "tail_c0_eff_x10_pi"
+ ]
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "wave25_A_design_gate_v1",
+  "frozen": true,
+  "frozen_utc_date": "2026-12-04",
+  "lane": "Wave 25 lane A: Link 1 mixed graviton-photon dispersive pilot, Standard Model spectrum",
+  "worker": "cipher (opus)",
+  "base_commit": "70cee3f",
+  "quarantine_check": "git merge-base --is-ancestor c3c4dca HEAD must exit 1",
+  "goal_alignment": {
+    "core_link": "Link 1",
+    "path_to_pass_a": "Supplies three of the erratum-60 LINK1-PASS items for the mixed graviton-photon channel: a declared SM light spectrum with thresholds and one IR scheme, a matched SM Wilson box (g2, f2, beta) for gamma-gamma scattering with graviton exchange, and a reachable SM positive control.",
+    "path_to_pass_b": "Mechanism: an IR-regulated functional that does not vanish at zero transfer (graviton pole integrated against phi(p) ~ c1 p, giving c1 log(M/m_IR)); this is the method class erratum 41 names as the escape from zero-transfer sign blindness, tested on a channel that has a four-derivative coefficient."
+  },
+  "not_duplicating": [
+    "24M nonmaximal graviton contacts and a3 Born dressings (four-graviton channel only)",
+    "H09 linear a3 functionals (erratum 63)",
+    "four-row MHV a3 null family (erratum 65)",
+    "zero-transfer-vanishing islands (erratum 41)"
+  ],
+  "primary_source": {
+    "arxiv": "2203.08164v2",
+    "authors": "Henriksson, McPeak, Russo, Vichi",
+    "title": "Bounding Violations of the Weak Gravity Conjecture",
+    "pdf_sha256": "5e36b365b0eadc465999ed25cbf88045563bb0fdfee7275f82c62d6e928fafba",
+    "equations_used": ["(3.3)-(3.10) sum rules", "(3.41)-(3.50) Example 1 functional", "(3.57)-(3.61) QED/sQED coefficients", "Table 3 partial UV completions"],
+    "pdf_not_redistributed": true
+  },
+  "physics_object": {
+    "sum_rule": "I_g: -1/(MP^2 u) + g2 - 4 beta2 u/MP^2 = int dm^2/m^2 [ |c0|^2 V0 + sum_l (c+)^dag diag(Ig1, Ig2) (c+) + |c-|^2 Ig1 + |co|^2 Ig2 ], u = -p^2",
+    "Ig1": "(u + m^2 P_l(1 + 2u/m^2)) / (m^4 (u + m^2))",
+    "Ig2": "(u + (u - m^2) 2F1(2-l, l+3; 1; -u/m^2)) / (m^4 (u - m^2))",
+    "V0_first_entry": "1/m^4",
+    "spin_sets": {"Ig1": "l = 0, 2, 4, ... (c- and c+ first component)", "Ig2": "l = 2, 4, ... (c+ second component) and l = 3, 5, ... (co)"},
+    "functional": "Lambda1[f] = int_{m_IR}^{M} phi(p) f(p) dp, phi(p) = (M-p)^3 (c1 p/M + (2100 - 51 c1)/8 (p/M)^2 + 63 (c1 - 60)/8 (p/M)^3)",
+    "heavy_threshold": "m >= M",
+    "units": "M = 1 in all certification code"
+  },
+  "gates": {
+    "G0_exact_algebra": {
+      "checks": [
+        "G0a: int_0^M phi dp = M^4 exactly (normalization (3.42)), symbolic in c1",
+        "G0b: int_0^M phi(p) p^2 dp = 0 exactly (beta2 decoupling (3.42)), symbolic in c1",
+        "G0c: Lambda1 applied to -1/(MP^2 u) with lower limit m_IR equals (M^2/MP^2)(c1 log(M/m_IR) + 42 - 91 c1/30) + O(m_IR/M), compared exactly to (3.44)",
+        "G0d: leading large-b coefficient of C_inf equals 75 (c1 - 28)/8 times (bM)^-3, compared to (3.49)"
+      ],
+      "pass_rule": "all four exact identities hold; any mismatch is reported as a source misprint (MAJOR) with the corrected expression, never silently patched"
+    },
+    "G1_certified_positivity": {
+      "c1_ladder_preregistered": ["28.0033", "28.01", "28.1", "29", "30"],
+      "c1_rule": "certify at each ladder value in order; the reported c1* is the smallest ladder value that passes; all attempts are reported",
+      "regions": {
+        "R_V0": "Lambda1[1/m^4] >= 0 for all m >= M (exact: equals M^4/m^4 times G0a)",
+        "R_low": "Lambda1[Ig1](l, m) >= 0 for even l in [0, L], Lambda1[Ig2](l, m) >= 0 for l in [2, L] (even and odd), for m in [M, m_max], certified by rigorous ball arithmetic (python-flint arb acb.integral) with branch-and-bound over m",
+        "R_tail": "l > L or m > m_max: rigorous bound from the impact-parameter representation with explicit remainder; if the remainder is not rigorous, R_tail is labelled NUMERICAL"
+      },
+      "L": 200,
+      "m_max_over_M": 1000,
+      "verdict_rule_computed": "G1 = CERTIFIED if R_V0, R_low and R_tail all certified at some ladder c1; G1 = CERTIFIED-FINITE if R_V0 and R_low certified but R_tail numerical-only; G1 = FAIL if a certified negative enclosure exists at every ladder value; verdict strings are computed from measured booleans, never literals"
+    },
+    "G1c_ir_scheme": {
+      "scheme": "single IR scheme S_IR: lower limit m_IR in Lambda1 with m_IR = H0 (Planck 2018, h = 0.6736, H0 = 1.4369e-42 GeV); heavy states probed only for impact parameter b = 2l/m <= b_max(m_IR)",
+      "b_max_rule": "b_max is the largest b at which the certified lower envelope of Lambda1 (m_IR = 0) exceeds the rigorous bound on |Lambda1(m_IR) - Lambda1(0)| on the heavy side; reported, not tuned",
+      "sensitivity": "also report m_IR/M in {1e-6, 1e-10} for comparison with HMRV figure 11"
+    },
+    "G2_sm_positive_control": {
+      "spectrum": "charged leptons e, mu, tau (QED, Dirac), W boson (Table 3 W sector), hadronic sector as an interval box spanning (i) perturbative quarks u,d,s,c,b,t with N_c = 3 and (ii) charged pion and kaon as sQED; neutral states couple only gravitationally at O(1/MP^4) and are outside this pilot",
+      "M": "m_e = 0.51099895e-3 GeV (lightest charged state sets the EFT cutoff)",
+      "MP": "reduced Planck mass 2.435e18 GeV (8 pi G = 1/MP^2, HMRV convention)",
+      "alpha": "alpha(0) = 1/137.035999 (on-shell Thomson limit); running above m_e enters heavier species only and is boxed",
+      "masses_source": "PDG 2024 central values, frozen in sm_spectrum.json before evaluation",
+      "pass_rule": "G2 PASS if the whole SM g2 interval box is >= the G1-certified lower bound -(c1*/(M^2 MP^2))(log(M/m_IR)) - (42 - 91 c1*/30)/(M^2 MP^2) at m_IR = H0",
+      "controls_preregistered": {
+        "C_plus_SM": "must be inside",
+        "C_reverse_SM": "g2 -> -g2_SM; discrimination requires it to be excluded",
+        "C_origin": "g2 = 0; expected inside (non-discriminating by construction, reported)",
+        "C_scaled": "g2 = -k g2_SM for k in {1e-30, 1e-33, 1e-35, 1e-36, 1e-38}; report the exact exclusion threshold k* = allowed negativity / g2_SM"
+      },
+      "convention_check": "HMRV (3.60) gives QED g2-hat = 176/45 while Table 3 gives g2 = 11 alpha^2/(45 m^4); the factor 16 must be resolved by an independent Euler-Heisenberg derivation; the pilot reports both and uses the smaller positive value for PASS",
+      "regime_disclosure": "mu = M^2/MP^2 << alpha^2 for the SM electron, i.e. HMRV's decoupled regime; the discrimination margin is reported with this caveat"
+    },
+    "G3_beta_species": {
+      "object": "SM beta from (3.59)-(3.61): Dirac fermions beta-hat = -1/(180 pi), complex scalars +1/(360 pi), times q^2 (and N_c), each in units of its own mass; W boson beta not tabulated: boxed",
+      "check": "report SM beta, beta^2 M^4 and the schematic species bound (3.66) n <~ MP^2/M^2; numerical only, no PASS credit (HMRV figure 5 boundary is numerical SDPB output)"
+    }
+  },
+  "budget": {
+    "pilot_core_hours_cap": 2.0,
+    "lane_core_hours_cap": 12.0,
+    "threads": 2,
+    "remote_spend_usd": 0
+  },
+  "honest_scope": [
+    "This pilot covers gamma gamma -> gamma gamma with graviton exchange and the W F F (beta) vertex; the external-graviton Compton channel gamma h -> gamma h is stage A2 and is NOT covered by any verdict here",
+    "A certified Lambda1 is a witness on the tree-level, weakly coupled, Regge-bounded dispersive system with an IR cutoff; it is not a proof of full gravitational consistency (erratum 8)",
+    "No a3 statement of any kind (erratum 1)"
+  ]
+}
