@@ -1,0 +1,113 @@
+{
+  "task_id": "V1B_lean4_36_pure_init_certificate",
+  "grade": "PASS",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "imports_beyond_init": 0,
+  "warning_count": 0,
+  "sorry_count": 0,
+  "classical_choice_count": 0,
+  "native_decide_count": 0,
+  "theorem_count": 19,
+  "axioms_by_theorem": {
+    "Wave28TrackA.g2_tcs_betti_parity_disjoint_from_etcs_even": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave28TrackA.g2_codim_le_6_fails_codim7_chirality": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave28TrackA.g2_etcs_table4_25_all_even_and_ge_60": [],
+    "Wave28TrackA.g2_chnp_quartic_14_all_odd_and_ge_91": [],
+    "Wave28TrackA.g2_lens_space_z5_wilson_line_trivial": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave28TrackA.abkks_ds_discriminant_requires_dQ_ge_3": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave28TrackA.abkks_two_term_racetrack_leaves_b3_flat_axions": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave28TrackA.g2_homogeneity_no_scale_sum_gt_3": [],
+    "Wave28TrackA.list_sum_ge_len_mul_min": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave28TrackA.g2_pigeonhole_3cycle_sugra_wall": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave28TrackA.g2_sugra_breakdown_Q15_b3_ge_50_and_Q30_b3_ge_99": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave28TrackA.g2_ap15_double_moduli_sugra_wall_b3_ge_12": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave28TrackA.g2_meson_vev_exceeds_perturbative_control": [],
+    "Wave28TrackA.g2_low_Trh_dneff_branching_ceiling": [],
+    "Wave28TrackA.g2_hydra_democratic_b3_ge_3_violates_act_dr6": [],
+    "Wave28TrackA.g2_hess26_wino_line_excludes_thermal_wino_even_cnfw": [],
+    "Wave28TrackA.g2_friedmann_witten_proton_decay_superk_and_hyperk": [],
+    "Wave28TrackA.g2_bhsr_decay_constant_exceeds_stellar_floor": [],
+    "Wave28TrackA.w28_A_unified_disjointness_zero_compact_survivors": []
+  },
+  "mutations_tested": 10,
+  "mutations_rejected": 10,
+  "mutation_results": [
+    {
+      "mutation_id": "M01_break_etcs_min_b3",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M02_break_chnp_min_b3",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M03_break_abkks_dQ_threshold",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M04_break_noscale_sum",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M05_break_sugra_Q15_b3_floor",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M06_break_ap15_b3_12_floor",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M07_break_meson_vev_bound",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M08_break_hydra_act_dr6",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M09_break_hess26_wino_cnfw",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M10_break_zero_survivors",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    }
+  ]
+}

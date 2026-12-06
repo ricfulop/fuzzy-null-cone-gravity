@@ -1,0 +1,141 @@
+{
+  "task_id": "V1A_independent_zero_import_crosscheck",
+  "grade": "PASS",
+  "zero_pillar_imports": true,
+  "mpmath_dps": 100,
+  "checks_total": 16,
+  "checks_passed": 16,
+  "high_precision_max_rel_err": 1.9555911339404659e-16,
+  "overall_max_rel_err": 2.6924012523512594e-05,
+  "exact_closed_form_hydra_identity_derived": "Delta N_eff(last mode, democratic b3, Z_H=1) = (43/49)*(b3 - 2) / [1 + (9/7)/(b3 - 1)] -> asymptotic (43/49)*b3",
+  "checks": [
+    {
+      "check_id": "C01_FW_S3Z2_torsion_L",
+      "pillar_artifact_value": 8.0,
+      "independent_value": 8.0,
+      "rel_err": 0.0,
+      "tol": 1e-12,
+      "pass": true
+    },
+    {
+      "check_id": "C02_FW_S3Z2_M11_GeV",
+      "pillar_artifact_value": 1.929075e+17,
+      "independent_value": 1.9290752555205146e+17,
+      "rel_err": 1.3245751498225193e-07,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "check_id": "C03_AB08_analytic_Peff_dQ3",
+      "pillar_artifact_value": 63.465095,
+      "independent_value": 63.465095358347405,
+      "rel_err": 5.646369942970645e-09,
+      "tol": 1e-07,
+      "pass": true
+    },
+    {
+      "check_id": "C04_AB08_VX_volume",
+      "pillar_artifact_value": 17226.45103704556,
+      "independent_value": 17226.45103704556,
+      "rel_err": 0.0,
+      "tol": 1e-12,
+      "pass": true
+    },
+    {
+      "check_id": "C05_AB08_phic2_meson",
+      "pillar_artifact_value": 0.7462234097717091,
+      "independent_value": 0.746223409771709,
+      "rel_err": 1.4877890589961594e-16,
+      "tol": 1e-12,
+      "pass": true
+    },
+    {
+      "check_id": "C06_AB08_Peff_120dps",
+      "pillar_artifact_value": 61.64828108190599,
+      "independent_value": 61.64828108190599,
+      "rel_err": 0.0,
+      "tol": 1e-12,
+      "pass": true
+    },
+    {
+      "check_id": "C07_AB08_m32_GeV",
+      "pillar_artifact_value": 28.11661863311171,
+      "independent_value": 28.116618633111713,
+      "rel_err": 1.2635636330097765e-16,
+      "tol": 1e-12,
+      "pass": true
+    },
+    {
+      "check_id": "C08_Pigeonhole_b3_43_Q15_smin",
+      "pillar_artifact_value": 1.135434708571301,
+      "independent_value": 1.1354347085713008,
+      "rel_err": 1.9555911339404659e-16,
+      "tol": 1e-12,
+      "pass": true
+    },
+    {
+      "check_id": "C09_Pigeonhole_b3_100_Q30_smin",
+      "pillar_artifact_value": 0.9764739743596469,
+      "independent_value": 0.9764739743596469,
+      "rel_err": 0.0,
+      "tol": 1e-12,
+      "pass": true
+    },
+    {
+      "check_id": "C10_Hydra_exact_closed_form_b3_23",
+      "pillar_artifact_value": 17.7375,
+      "independent_value": 17.7375,
+      "rel_err": 0.0,
+      "tol": 1e-06,
+      "pass": true
+    },
+    {
+      "check_id": "C10_Hydra_exact_closed_form_b3_43",
+      "pillar_artifact_value": 35.26,
+      "independent_value": 35.26,
+      "rel_err": 0.0,
+      "tol": 1e-06,
+      "pass": true
+    },
+    {
+      "check_id": "C10_Hydra_exact_closed_form_b3_100",
+      "pillar_artifact_value": 85.261803,
+      "independent_value": 85.2618025751073,
+      "rel_err": 4.9833886826403076e-09,
+      "tol": 1e-06,
+      "pass": true
+    },
+    {
+      "check_id": "C11_FW_proton_decay_S3Z2_C1",
+      "pillar_artifact_value": 1.8142e+34,
+      "independent_value": 1.8142488468586737e+34,
+      "rel_err": 2.6924012523512594e-05,
+      "tol": 0.0001,
+      "pass": true
+    },
+    {
+      "check_id": "C12_Stellar_BHSR_prob0_b3_43",
+      "pillar_artifact_value": 0.00245351,
+      "independent_value": 0.002453510475304492,
+      "rel_err": 1.93724256215511e-07,
+      "tol": 1e-05,
+      "pass": true
+    },
+    {
+      "check_id": "C13_P4_AB08_M11_GeV",
+      "pillar_artifact_value": 3.2888207050513824e+16,
+      "independent_value": 3.2888207050513824e+16,
+      "rel_err": 0.0,
+      "tol": 1e-11,
+      "pass": true
+    },
+    {
+      "check_id": "C14_P4_AB08_MKK_GeV",
+      "pillar_artifact_value": 8163367861767136.0,
+      "independent_value": 8163367861767136.0,
+      "rel_err": 0.0,
+      "tol": 1e-11,
+      "pass": true
+    }
+  ]
+}
