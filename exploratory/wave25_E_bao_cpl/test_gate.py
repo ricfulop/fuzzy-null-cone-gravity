@@ -21,7 +21,9 @@ HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
+import chord_witnesses as cw  # noqa: E402
 import region_grid as rg  # noqa: E402
+import sumline_slope_grid as sg  # noqa: E402
 import upper_left_rays as ul  # noqa: E402
 import verdict as gate  # noqa: E402
 
@@ -68,6 +70,10 @@ TOP_LEVEL_FILES = {
     "region_grid_map.csv",
     "upper_left_rays.py",
     "upper_left_rays_status.json",
+    "sumline_slope_grid.py",
+    "sumline_slope_grid_status.json",
+    "chord_witnesses.py",
+    "chord_witnesses_status.json",
 }
 DATA_FILES = {"desi_gaussian_bao_ALL_GCcomb_mean.txt", "desi_gaussian_bao_ALL_GCcomb_cov.txt"}
 
@@ -288,6 +294,96 @@ def test_status_file_is_strict_json_and_reproducible():
     assert stored["grades"]["G1"] == "PASS"
     assert stored["grades"]["G2c"] == "PASS"
     assert stored["grades"]["G3"] == "PENDING" and stored["grades"]["G4"] == "PENDING"
+
+
+def test_sumline_slope_grid_plan_computes_nothing():
+    plan = sg.plan()
+    assert plan["computed"] is False
+    assert plan["interval"]["points_per_factor"] == sg.N_GRID
+
+
+def test_sumline_slope_grid_status_is_strict_and_consistent():
+    stored = gate.load_json_strict(sg.STATUS_PATH)
+    assert stored["schema"] == sg.SCHEMA
+    assert stored["grid_run"] is True
+    assert stored["interval"]["x_lo"] == sg.X_LO and stored["interval"]["x_hi"] == sg.X_HI
+    summary = stored["summary"]
+    level = summary["level_T"]
+    assert abs(level - 11.6093834629) <= 1e-9
+    assert abs(summary["slope_threshold"] - 15.0 / (2.0 * math.sqrt(level))) <= 1e-12
+    assert abs(summary["margin_primary"] - (summary["slope_threshold"] - summary["sup_primary"])) <= 1e-12
+    assert abs(summary["L_implied_primary"] - 2.0 * math.sqrt(level) * summary["sup_primary"]) <= 1e-9
+    assert summary["sup_primary"] == max(f["sup_projected"] for f in stored["factors"].values())
+    assert summary["jacobian_evaluations"] <= sg.JAC_CAP
+    assert stored["checks"] and all(c["passed"] for c in stored["checks"])
+    assert all(f["box_active_points"] == 0 for f in stored["factors"].values())
+
+
+def test_sumline_slope_grid_argmax_reproduces():
+    stored = gate.load_json_strict(sg.STATUS_PATH)
+    key = stored["summary"]["argmax_factor"]
+    entry = stored["factors"][key]
+    factor = float(key)
+    x = float(entry["argmax_x"])
+    ctx = rg.setup()
+    pt = sg.Sumline(ctx, factor).point(x, np.array(entry["argmax_nu"], dtype=float))
+    assert abs(pt["s2"] - entry["sup_projected"]) <= 1e-7
+    assert abs(pt["F"] - rg.make_objective(ctx, x, -x, factor)(pt["nu"])) <= 1e-9
+
+
+def test_chord_witnesses_plan_computes_nothing():
+    before = dict(cw.BUDGET)
+    plan = cw.plan(gate.load_json_strict(cw.FINE_STATUS))
+    assert plan["computed"] is False
+    assert plan["profile_calls"] == cw.N_WITNESS
+    assert plan["chords_per_factor"] == {"0.99": 8, "1.00": 8, "1.01": 8}
+    assert cw.BUDGET == before
+
+
+def test_chord_witnesses_status_is_strict_and_consistent():
+    stored = gate.load_json_strict(cw.OUT_PATH)
+    assert stored["schema"] == cw.SCHEMA
+    assert stored["run"] is True
+    rows = [row for key in stored["witnesses"] for row in stored["witnesses"][key]]
+    assert len(rows) == cw.N_WITNESS
+    assert all(row["ok"] for row in rows)
+    chords = [c for key in stored["chords"] for c in stored["chords"][key]]
+    assert len(chords) == 24
+    assert all(c["certified_uniform"] and c["certified_limit"] for c in chords)
+    sup = max(c["M_enclosed"] for c in chords)
+    assert stored["summary"]["sup_M_enclosed"] == sup
+    assert sup <= cw.M_THRESHOLD
+    assert stored["summary"]["profile_calls"] == cw.N_WITNESS
+    assert stored["checks"] and all(c["passed"] for c in stored["checks"])
+    for name, digest in stored["inputs_sha256"].items():
+        assert gate.sha256_of(HERE / name) == digest
+
+
+def test_chord_enclosure_reproduces_the_stored_bound():
+    from mpmath import iv
+
+    stored = gate.load_json_strict(cw.OUT_PATH)
+    ctx = rg.setup()
+    iv.dps = cw.IV_DPS
+    lo, hi = cw.chords(stored["witnesses"]["0.99"])[-1]
+    pieces = cw.enclose_chord(ctx, 0.99, lo, hi)
+    recorded = stored["chords"]["0.99"][-1]["pieces"]
+    assert [p["x"] for p in pieces] == [s["x"] for s in recorded]
+    for p, s in zip(pieces, recorded):
+        assert abs(p["q_upper"] - s["q_upper"]) <= 1e-9 * s["q_upper"]
+
+
+def test_chord_interval_matches_the_frozen_model():
+    from mpmath import iv
+
+    stored = gate.load_json_strict(cw.OUT_PATH)
+    ctx = rg.setup()
+    iv.dps = cw.IV_DPS
+    lo, hi = cw.chords(stored["witnesses"]["1.01"])[0]
+    x = 0.5 * (float(lo["w0"]) + float(hi["w0"]))
+    _, m, _ = cw.chord_eval(ctx, 1.01, lo, hi, iv.mpf(x))
+    frozen = cw.frozen_model(ctx, 1.01, lo, hi, x)
+    assert max(abs(cw._mid(v) - f) / abs(f) for v, f in zip(m, frozen)) <= cw.TOL_FROZEN
 
 
 def test_strict_load_refuses_a_repeated_json_key(tmp_path):
