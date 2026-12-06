@@ -1,0 +1,675 @@
+{
+  "checks": {
+    "M1.corridor_disclosed_every_response": true,
+    "M1.fuzz_in_process_clean": true,
+    "M1.fuzz_isolated_clean": true,
+    "M1.overflow_guards": true,
+    "M1.subnormal_ir_finite_log": true,
+    "M1.uses_only_repaired_bounds": true,
+    "M1.x26_probe_21_of_21": true,
+    "REG.probe_gate_adapted": true
+  },
+  "fuzz_in_process": {
+    "ambiguous": 0,
+    "by_status": {
+      "ADMISSIBLE": 8470,
+      "FAIL_CLOSED_INVALID": 6354,
+      "REJECT_COUPLED_SDP": 2101,
+      "REJECT_SINGLE_CHANNEL": 3075
+    },
+    "cases": 20000,
+    "clean": true,
+    "corridor_missing": 0,
+    "exceptions": 0,
+    "max_seconds": 0.26055641705170274,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "near_threshold": 1155,
+    "non_strict_json": 0
+  },
+  "fuzz_isolated": {
+    "ambiguous": 0,
+    "by_status": {
+      "ADMISSIBLE": 244,
+      "FAIL_CLOSED_INVALID": 187,
+      "REJECT_COUPLED_SDP": 60,
+      "REJECT_SINGLE_CHANNEL": 109
+    },
+    "cases": 600,
+    "clean": true,
+    "corridor_disclosed": 600,
+    "interpreter": "python3 -I -B (stdlib only)",
+    "mismatch_count": 0,
+    "mismatches": [],
+    "requested": 600
+  },
+  "guards": {
+    "all_passed": true,
+    "cases": [
+      {
+        "case": "int_10_400",
+        "errors": [
+          "invalid_numeric:g_2:magnitude_guard"
+        ],
+        "expected": "FAIL_CLOSED_INVALID",
+        "passed": true,
+        "seconds": 0.0057,
+        "status": "FAIL_CLOSED_INVALID"
+      },
+      {
+        "case": "int_10_100000",
+        "errors": [
+          "invalid_numeric:g_2:magnitude_guard"
+        ],
+        "expected": "FAIL_CLOSED_INVALID",
+        "passed": true,
+        "seconds": 0.0002,
+        "status": "FAIL_CLOSED_INVALID"
+      },
+      {
+        "case": "float_products_1e308",
+        "errors": [
+          "invalid_numeric:g_3:magnitude_guard",
+          "invalid_numeric:beta:magnitude_guard"
+        ],
+        "expected": "FAIL_CLOSED_INVALID",
+        "passed": true,
+        "seconds": 0.0003,
+        "status": "FAIL_CLOSED_INVALID"
+      },
+      {
+        "case": "string_exponent_huge",
+        "errors": [
+          "invalid_numeric:g_2:magnitude_guard"
+        ],
+        "expected": "FAIL_CLOSED_INVALID",
+        "passed": true,
+        "seconds": 0.0001,
+        "status": "FAIL_CLOSED_INVALID"
+      },
+      {
+        "case": "string_very_long",
+        "errors": [
+          "invalid_numeric:g_2:string_too_long"
+        ],
+        "expected": "FAIL_CLOSED_INVALID",
+        "passed": true,
+        "seconds": 0.0001,
+        "status": "FAIL_CLOSED_INVALID"
+      },
+      {
+        "case": "string_rational_zero_den",
+        "errors": [
+          "invalid_numeric:c_hh:zero_denominator"
+        ],
+        "expected": "FAIL_CLOSED_INVALID",
+        "passed": true,
+        "seconds": 0.0002,
+        "status": "FAIL_CLOSED_INVALID"
+      },
+      {
+        "case": "physical_hat_overflow",
+        "errors": [
+          "term_magnitude_guard:g2"
+        ],
+        "expected": "FAIL_CLOSED_INVALID",
+        "passed": true,
+        "seconds": 0.0003,
+        "status": "FAIL_CLOSED_INVALID"
+      },
+      {
+        "case": "product_at_guard_edge",
+        "errors": [],
+        "expected": "REJECT_SINGLE_CHANNEL",
+        "passed": true,
+        "seconds": 0.0014,
+        "status": "REJECT_SINGLE_CHANNEL"
+      },
+      {
+        "case": "input_just_above_guard",
+        "errors": [
+          "invalid_numeric:beta:magnitude_guard"
+        ],
+        "expected": "FAIL_CLOSED_INVALID",
+        "passed": true,
+        "seconds": 0.0002,
+        "status": "FAIL_CLOSED_INVALID"
+      },
+      {
+        "case": "subnormal_float_ir",
+        "errors": [],
+        "expected": "ADMISSIBLE",
+        "passed": true,
+        "seconds": 0.0086,
+        "status": "ADMISSIBLE"
+      },
+      {
+        "case": "tiny_string_ir",
+        "errors": [],
+        "expected": "ADMISSIBLE",
+        "passed": true,
+        "seconds": 0.0492,
+        "status": "ADMISSIBLE"
+      },
+      {
+        "case": "ir_exponent_beyond_bound",
+        "errors": [
+          "invalid_m_IR_over_M_must_be_in_(0,1/100]:magnitude_guard"
+        ],
+        "expected": "FAIL_CLOSED_INVALID",
+        "passed": true,
+        "seconds": 0.0002,
+        "status": "FAIL_CLOSED_INVALID"
+      },
+      {
+        "case": "ir_float_one_percent",
+        "errors": [],
+        "expected": "ADMISSIBLE",
+        "passed": true,
+        "seconds": 0.0009,
+        "status": "ADMISSIBLE"
+      },
+      {
+        "case": "ir_just_above_one_percent",
+        "errors": [
+          "invalid_m_IR_over_M_must_be_in_(0,1/100]:out_of_range"
+        ],
+        "expected": "FAIL_CLOSED_INVALID",
+        "passed": true,
+        "seconds": 0.0002,
+        "status": "FAIL_CLOSED_INVALID"
+      },
+      {
+        "case": "unknown_key",
+        "errors": [
+          "unknown_key:'c_hhh'"
+        ],
+        "expected": "FAIL_CLOSED_INVALID",
+        "passed": true,
+        "seconds": 0.0001,
+        "status": "FAIL_CLOSED_INVALID"
+      },
+      {
+        "case": "unicode_digits",
+        "errors": [
+          "invalid_numeric:g_2:not_a_number"
+        ],
+        "expected": "FAIL_CLOSED_INVALID",
+        "passed": true,
+        "seconds": 0.0001,
+        "status": "FAIL_CLOSED_INVALID"
+      },
+      {
+        "case": "underscored_digits",
+        "errors": [
+          "invalid_numeric:g_2:not_a_number"
+        ],
+        "expected": "FAIL_CLOSED_INVALID",
+        "passed": true,
+        "seconds": 0.0001,
+        "status": "FAIL_CLOSED_INVALID"
+      },
+      {
+        "case": "nan_float",
+        "errors": [
+          "invalid_numeric:g_2:non_finite"
+        ],
+        "expected": "FAIL_CLOSED_INVALID",
+        "passed": true,
+        "seconds": 0.0001,
+        "status": "FAIL_CLOSED_INVALID"
+      },
+      {
+        "case": "inf_float",
+        "errors": [
+          "invalid_numeric:g_2:non_finite"
+        ],
+        "expected": "FAIL_CLOSED_INVALID",
+        "passed": true,
+        "seconds": 0.0001,
+        "status": "FAIL_CLOSED_INVALID"
+      },
+      {
+        "case": "fraction_object",
+        "errors": [
+          "invalid_numeric:g_2:unsupported_type"
+        ],
+        "expected": "FAIL_CLOSED_INVALID",
+        "passed": true,
+        "seconds": 0.0001,
+        "status": "FAIL_CLOSED_INVALID"
+      },
+      {
+        "case": "non_string_key",
+        "errors": [
+          "non_string_key"
+        ],
+        "expected": "FAIL_CLOSED_INVALID",
+        "passed": true,
+        "seconds": 0.0001,
+        "status": "FAIL_CLOSED_INVALID"
+      }
+    ]
+  },
+  "oracle_sensitivity": {
+    "all_detected": true,
+    "mutations": {
+      "corridor_lookup_off_by_one": {
+        "cases": 1500,
+        "detected": true,
+        "mismatches": 450
+      },
+      "hgamma_beta2_term_dropped": {
+        "cases": 1500,
+        "detected": true,
+        "mismatches": 138
+      },
+      "pure_witness_c1_plus_1_over_100": {
+        "cases": 1500,
+        "detected": true,
+        "mismatches": 19
+      }
+    }
+  },
+  "probe": {
+    "pinned_refuted_gate": {
+      "failed_cases": [
+        "float_conversion_overflow",
+        "ratio_overflow_false_admission",
+        "product_overflow"
+      ],
+      "passed": 18,
+      "total": 21
+    },
+    "repaired": {
+      "cases": [
+        {
+          "case": "ordinary",
+          "corridor_disclosed": true,
+          "coupled_only": false,
+          "errors": [],
+          "expected": "ADMISSIBLE",
+          "failed_bounds": [],
+          "log_M_over_m_IR": 13.815510557964274,
+          "passed": true,
+          "status": "ADMISSIBLE",
+          "strict_json": true
+        },
+        {
+          "case": "planck_exact_threshold",
+          "corridor_disclosed": true,
+          "coupled_only": false,
+          "errors": [
+            "weak_coupling_scope_violated:M_eff_ge_0.5_M_P"
+          ],
+          "expected": "FAIL_CLOSED_INVALID",
+          "failed_bounds": [],
+          "log_M_over_m_IR": null,
+          "passed": true,
+          "status": "FAIL_CLOSED_INVALID",
+          "strict_json": true
+        },
+        {
+          "case": "planck_above",
+          "corridor_disclosed": true,
+          "coupled_only": false,
+          "errors": [
+            "weak_coupling_scope_violated:M_eff_ge_0.5_M_P"
+          ],
+          "expected": "FAIL_CLOSED_INVALID",
+          "failed_bounds": [],
+          "log_M_over_m_IR": null,
+          "passed": true,
+          "status": "FAIL_CLOSED_INVALID",
+          "strict_json": true
+        },
+        {
+          "case": "just_below_threshold",
+          "corridor_disclosed": true,
+          "coupled_only": false,
+          "errors": [],
+          "expected": "ADMISSIBLE",
+          "failed_bounds": [],
+          "log_M_over_m_IR": 13.815510557964274,
+          "passed": true,
+          "status": "ADMISSIBLE",
+          "strict_json": true
+        },
+        {
+          "case": "min_scale_binds",
+          "corridor_disclosed": true,
+          "coupled_only": false,
+          "errors": [],
+          "expected": "ADMISSIBLE",
+          "failed_bounds": [],
+          "log_M_over_m_IR": 13.815510557964274,
+          "passed": true,
+          "status": "ADMISSIBLE",
+          "strict_json": true
+        },
+        {
+          "case": "not_mapping",
+          "corridor_disclosed": true,
+          "coupled_only": false,
+          "errors": [
+            "params_not_dict"
+          ],
+          "expected": "FAIL_CLOSED_INVALID",
+          "failed_bounds": [],
+          "log_M_over_m_IR": null,
+          "passed": true,
+          "status": "FAIL_CLOSED_INVALID",
+          "strict_json": true
+        },
+        {
+          "case": "missing_key",
+          "corridor_disclosed": true,
+          "coupled_only": false,
+          "errors": [
+            "missing_required_key:c_hpsi"
+          ],
+          "expected": "FAIL_CLOSED_INVALID",
+          "failed_bounds": [],
+          "log_M_over_m_IR": null,
+          "passed": true,
+          "status": "FAIL_CLOSED_INVALID",
+          "strict_json": true
+        },
+        {
+          "case": "boolean",
+          "corridor_disclosed": true,
+          "coupled_only": false,
+          "errors": [
+            "invalid_numeric:f_2:boolean"
+          ],
+          "expected": "FAIL_CLOSED_INVALID",
+          "failed_bounds": [],
+          "log_M_over_m_IR": null,
+          "passed": true,
+          "status": "FAIL_CLOSED_INVALID",
+          "strict_json": true
+        },
+        {
+          "case": "nan",
+          "corridor_disclosed": true,
+          "coupled_only": false,
+          "errors": [
+            "invalid_numeric:g_2:not_a_number"
+          ],
+          "expected": "FAIL_CLOSED_INVALID",
+          "failed_bounds": [],
+          "log_M_over_m_IR": null,
+          "passed": true,
+          "status": "FAIL_CLOSED_INVALID",
+          "strict_json": true
+        },
+        {
+          "case": "infinite",
+          "corridor_disclosed": true,
+          "coupled_only": false,
+          "errors": [
+            "invalid_numeric:c_R2:not_a_number"
+          ],
+          "expected": "FAIL_CLOSED_INVALID",
+          "failed_bounds": [],
+          "log_M_over_m_IR": null,
+          "passed": true,
+          "status": "FAIL_CLOSED_INVALID",
+          "strict_json": true
+        },
+        {
+          "case": "bad_rational",
+          "corridor_disclosed": true,
+          "coupled_only": false,
+          "errors": [
+            "invalid_numeric:c_hh:zero_denominator"
+          ],
+          "expected": "FAIL_CLOSED_INVALID",
+          "failed_bounds": [],
+          "log_M_over_m_IR": null,
+          "passed": true,
+          "status": "FAIL_CLOSED_INVALID",
+          "strict_json": true
+        },
+        {
+          "case": "invalid_unit",
+          "corridor_disclosed": true,
+          "coupled_only": false,
+          "errors": [
+            "invalid_units:'hats'"
+          ],
+          "expected": "FAIL_CLOSED_INVALID",
+          "failed_bounds": [],
+          "log_M_over_m_IR": null,
+          "passed": true,
+          "status": "FAIL_CLOSED_INVALID",
+          "strict_json": true
+        },
+        {
+          "case": "negative_scale",
+          "corridor_disclosed": true,
+          "coupled_only": false,
+          "errors": [
+            "M_KK_must_be_positive"
+          ],
+          "expected": "FAIL_CLOSED_INVALID",
+          "failed_bounds": [],
+          "log_M_over_m_IR": null,
+          "passed": true,
+          "status": "FAIL_CLOSED_INVALID",
+          "strict_json": true
+        },
+        {
+          "case": "zero_ir",
+          "corridor_disclosed": true,
+          "coupled_only": false,
+          "errors": [
+            "invalid_m_IR_over_M_must_be_in_(0,1/100]:out_of_range"
+          ],
+          "expected": "FAIL_CLOSED_INVALID",
+          "failed_bounds": [],
+          "log_M_over_m_IR": null,
+          "passed": true,
+          "status": "FAIL_CLOSED_INVALID",
+          "strict_json": true
+        },
+        {
+          "case": "invalid_c0_switch",
+          "corridor_disclosed": true,
+          "coupled_only": false,
+          "errors": [
+            "invalid_include_ir_const_c0_not_bool"
+          ],
+          "expected": "FAIL_CLOSED_INVALID",
+          "failed_bounds": [],
+          "log_M_over_m_IR": null,
+          "passed": true,
+          "status": "FAIL_CLOSED_INVALID",
+          "strict_json": true
+        },
+        {
+          "case": "single_channel_rejection",
+          "corridor_disclosed": true,
+          "coupled_only": false,
+          "errors": [],
+          "expected": "REJECT_SINGLE_CHANNEL",
+          "failed_bounds": [
+            "A1c_gg_2x2_rn_wgc",
+            "A1c_pure_g2",
+            "A5_single_g2",
+            "W26_1R_witness_pure_g2",
+            "W26_1R_witness_rn_wgc_2x2",
+            "W26_1R_witness_rn_wgc_4x4",
+            "W26_1R_witness_rn_wgc_5x5"
+          ],
+          "log_M_over_m_IR": 13.815510557964274,
+          "passed": true,
+          "status": "REJECT_SINGLE_CHANNEL",
+          "strict_json": true
+        },
+        {
+          "case": "only_coupled_pure_g2",
+          "corridor_disclosed": true,
+          "coupled_only": true,
+          "errors": [],
+          "expected": "REJECT_COUPLED_SDP",
+          "failed_bounds": [
+            "W26_1R_witness_pure_g2"
+          ],
+          "log_M_over_m_IR": 13.815510557964274,
+          "passed": true,
+          "status": "REJECT_COUPLED_SDP",
+          "strict_json": true
+        },
+        {
+          "case": "only_coupled_cross",
+          "corridor_disclosed": true,
+          "coupled_only": true,
+          "errors": [],
+          "expected": "REJECT_COUPLED_SDP",
+          "failed_bounds": [
+            "W26_1R_witness_rn_wgc_5x5"
+          ],
+          "log_M_over_m_IR": 13.815510557964274,
+          "passed": true,
+          "status": "REJECT_COUPLED_SDP",
+          "strict_json": true
+        },
+        {
+          "case": "float_conversion_overflow",
+          "corridor_disclosed": true,
+          "coupled_only": false,
+          "errors": [
+            "invalid_numeric:g_2:magnitude_guard"
+          ],
+          "expected": "FAIL_CLOSED_INVALID",
+          "failed_bounds": [],
+          "log_M_over_m_IR": null,
+          "passed": true,
+          "status": "FAIL_CLOSED_INVALID",
+          "strict_json": true
+        },
+        {
+          "case": "ratio_overflow_false_admission",
+          "corridor_disclosed": true,
+          "coupled_only": false,
+          "errors": [],
+          "expected": "REJECT_SINGLE_CHANNEL",
+          "failed_bounds": [
+            "A1c_gg_2x2_rn_wgc",
+            "A1c_pure_g2",
+            "A5_cartesian_rn_wgc",
+            "A5_single_g2",
+            "W26_1R_witness_pure_g2",
+            "W26_1R_witness_rn_wgc_2x2",
+            "W26_1R_witness_rn_wgc_4x4",
+            "W26_1R_witness_rn_wgc_5x5"
+          ],
+          "log_M_over_m_IR": 744.4281322176367,
+          "passed": true,
+          "status": "REJECT_SINGLE_CHANNEL",
+          "strict_json": true
+        },
+        {
+          "case": "product_overflow",
+          "corridor_disclosed": true,
+          "coupled_only": false,
+          "errors": [
+            "invalid_numeric:g_3:magnitude_guard",
+            "invalid_numeric:beta:magnitude_guard"
+          ],
+          "expected": "FAIL_CLOSED_INVALID",
+          "failed_bounds": [],
+          "log_M_over_m_IR": null,
+          "passed": true,
+          "status": "FAIL_CLOSED_INVALID",
+          "strict_json": true
+        }
+      ],
+      "passed": 21,
+      "total": 21
+    }
+  },
+  "repaired_bounds_only": {
+    "checks": {
+      "builder_reads_no_refuted_results": true,
+      "coupled_coefficients_match_oracle": true,
+      "gate_source_names_no_refuted_file": true,
+      "hgamma_log_coefficient_15180_over_1759": true,
+      "margin_names_exact": true,
+      "single_coefficients_match_oracle": true
+    },
+    "ok": true
+  },
+  "runtime_seconds": 727.1,
+  "seed": 2912061,
+  "subnormal": {
+    "all_passed": true,
+    "rows": [
+      {
+        "g_2": 0,
+        "log_M_over_m_IR": 744.4281322176367,
+        "m_IR_over_M": "5e-324",
+        "passed": true,
+        "reference_log": "744.428132217637",
+        "status": "ADMISSIBLE"
+      },
+      {
+        "g_2": -1000000.0,
+        "log_M_over_m_IR": 744.4281322176367,
+        "m_IR_over_M": "5e-324",
+        "passed": true,
+        "reference_log": "744.428132217637",
+        "status": "REJECT_SINGLE_CHANNEL"
+      },
+      {
+        "g_2": 0,
+        "log_M_over_m_IR": 736.8272297580946,
+        "m_IR_over_M": "1e-320",
+        "passed": true,
+        "reference_log": "736.827229758095",
+        "status": "ADMISSIBLE"
+      },
+      {
+        "g_2": -1000000.0,
+        "log_M_over_m_IR": 736.8272297580946,
+        "m_IR_over_M": "1e-320",
+        "passed": true,
+        "reference_log": "736.827229758095",
+        "status": "REJECT_SINGLE_CHANNEL"
+      },
+      {
+        "g_2": 0,
+        "log_M_over_m_IR": 708.3964185322641,
+        "m_IR_over_M": "2.2250738585072014e-308",
+        "passed": true,
+        "reference_log": "708.396418532264",
+        "status": "ADMISSIBLE"
+      },
+      {
+        "g_2": -1000000.0,
+        "log_M_over_m_IR": 708.3964185322641,
+        "m_IR_over_M": "2.2250738585072014e-308",
+        "passed": true,
+        "reference_log": "708.396418532264",
+        "status": "REJECT_SINGLE_CHANNEL"
+      },
+      {
+        "g_2": 0,
+        "log_M_over_m_IR": 690.7755278982137,
+        "m_IR_over_M": "1e-300",
+        "passed": true,
+        "reference_log": "690.775527898214",
+        "status": "ADMISSIBLE"
+      },
+      {
+        "g_2": -1000000.0,
+        "log_M_over_m_IR": 690.7755278982137,
+        "m_IR_over_M": "1e-300",
+        "passed": true,
+        "reference_log": "690.775527898214",
+        "status": "REJECT_SINGLE_CHANNEL"
+      }
+    ]
+  }
+}
