@@ -1,0 +1,30 @@
+decision_id	kind	name	value	basis
+D01	scaling	physical	tau ~ M^4 alpha_G^-2 adopted	dimension-6 gauge exchange: Gamma ~ alpha_G^2 / M^4
+D02	scaling	inverted	Pillar 4 form compared only; equal to physical at alpha_G^-1 = 38	channel345_gw_cmb_sm_bounds.py line 322
+D03	bound	superK_epi0	2.400000e+34 yr	Super-Kamiokande arXiv:2010.16098v2, 90% CL lower bound, 450 kton-years; value matches primary text in two source checks (boards #240, #471)
+D04	sensitivity	hyperK_10yr_candidate	7.800000e+34 yr	arXiv:1805.04163v2 TABLE I p. 17 (90% CL UL) and TABLE XLVIII p. 255 ('Sensitivity (90% CL)'), 1.9 Mton-years over 10 years; a projected sensitivity, not an existing bound; value matches primary text in two source checks (boards #240, #471) and in the full text read for revision 5
+D05	bound	hyperK_20yr_snowmass	1.000000e+35 yr	arXiv:2203.02029v2 abstract: 3.8 Mton-years over 20 years; no confidence level is stated in the text, so not like-for-like with the 90% CL bounds
+D06	normalization	tau_ref	1.000000e+35 yr at M=1.0e+16 GeV, alpha^-1=38	inherited from Pillar 4; not derived; sensitivity reference only (gate revision 5)
+D07	assumption	normalization_band	3	sensitivity parameter only
+D08	assumption	M_SUSY	1000 GeV	threshold for MSSM-like anchors
+D09	assumption	triple_tolerance	1	alpha_inv units; WITHIN_TOLERANCE is a pairwise condition, not a triple meeting
+D10	boundary	point_at_superK_limit	AT_THRESHOLD_NOT_EXCLUDED	builder gate d6f2f64 at_threshold_not_excluded (singleton interval at the limit); rev-4 gate point_classes
+D11	boundary	point_at_hyperK10_sensitivity	HYPERK_10YR_FALSIFIABLE	builder gate d6f2f64 within_forecast_corridor, at or below the 10-year sensitivity; forecast-testable, not a guaranteed exclusion
+D12	interval	closed_interval_rule	four interval classes; no Hyper-K reach label	builder gate d6f2f64 lifetime_interval_policy; the builder defines no interval reach class
+D13	comparison	exact_rational	int, Fraction, Decimal exact; float via shortest repr; no tolerance	gate revision 5 decision_rules.comparison; binary64 limits are not used in any comparison
+A01	anchor	SM_nonSUSY:alpha1=alpha2	physical=EXCLUDED_NOW|inverted=EXCLUDED_NOW|robust=True|OUTSIDE_TOLERANCE	scale 1.0310e+13 GeV, alpha_G^-1 42.412
+A02	anchor	SM_nonSUSY:alpha1=alpha3	physical=EXCLUDED_NOW|inverted=EXCLUDED_NOW|robust=True|OUTSIDE_TOLERANCE	scale 2.4299e+14 GeV, alpha_G^-1 40.350
+A03	anchor	SM_nonSUSY:alpha2=alpha3	physical=BEYOND_HYPERK_10YR|inverted=BEYOND_HYPERK_10YR|robust=True|OUTSIDE_TOLERANCE	scale 9.7064e+16 GeV, alpha_G^-1 47.024
+A04	anchor	MSSM_1TeV:alpha1=alpha2	physical=HYPERK_10YR_FALSIFIABLE|inverted=BEYOND_HYPERK_10YR|robust=False|WITHIN_TOLERANCE	scale 9.8492e+15 GeV, alpha_G^-1 26.030
+A05	anchor	MSSM_1TeV:alpha1=alpha3	physical=BEYOND_HYPERK_10YR|inverted=BEYOND_HYPERK_10YR|robust=False|WITHIN_TOLERANCE	scale 1.4608e+16 GeV, alpha_G^-1 25.616
+A06	anchor	MSSM_1TeV:alpha2=alpha3	physical=BEYOND_HYPERK_10YR|inverted=BEYOND_HYPERK_10YR|robust=True|WITHIN_TOLERANCE	scale 2.5367e+16 GeV, alpha_G^-1 25.880
+C01	control	point 1.0000e+34 yr	got=EXCLUDED_NOW|expected=EXCLUDED_NOW|reproduced=yes	builder control
+C02	control	point 5.0000e+34 yr	got=HYPERK_10YR_FALSIFIABLE|expected=HYPERK_10YR_FALSIFIABLE|reproduced=yes	builder control
+C03	control	point 2.0000e+35 yr	got=BEYOND_HYPERK_10YR|expected=BEYOND_HYPERK_10YR|reproduced=yes	builder control
+C04	control	point 2.4000e+34 yr	got=AT_THRESHOLD_NOT_EXCLUDED|expected=AT_THRESHOLD_NOT_EXCLUDED|reproduced=yes	implied: the singleton of the builder interval control [2.4e34, 2.4e34]
+C05	control	point 7.8000e+34 yr	got=HYPERK_10YR_FALSIFIABLE|expected=HYPERK_10YR_FALSIFIABLE|reproduced=yes	implied: the builder's at-or-below rule; not a builder fixture
+C06	control	interval [1.0000e+34, 1.5000e+34] yr	got=ALREADY_EXCLUDED|expected=ALREADY_EXCLUDED|reproduced=yes	builder control
+C07	control	interval [2.3000e+34, 2.5000e+34] yr	got=THRESHOLD_STRADDLING_UNRESOLVED|expected=THRESHOLD_STRADDLING_UNRESOLVED|reproduced=yes	builder control
+C08	control	interval [2.4000e+34, 2.4000e+34] yr	got=AT_THRESHOLD_NOT_EXCLUDED|expected=AT_THRESHOLD_NOT_EXCLUDED|reproduced=yes	builder control
+C09	control	interval [2.4000e+34, 3.0000e+34] yr	got=NOT_EXCLUDED_BY_CURRENT_LIMIT|expected=NOT_EXCLUDED_BY_CURRENT_LIMIT|reproduced=yes	builder control
+C10	control	interval [3.0000e+34, 3.5000e+34] yr	got=NOT_EXCLUDED_BY_CURRENT_LIMIT|expected=NOT_EXCLUDED_BY_CURRENT_LIMIT|reproduced=yes	builder control
