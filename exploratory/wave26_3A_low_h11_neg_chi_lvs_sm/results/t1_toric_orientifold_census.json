@@ -1,0 +1,4522 @@
+{
+  "task": "T1_toric_orientifold_and_ks_census",
+  "grade": "PASS_EXACT_CORPUS",
+  "h11_covered": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "model_count": 18,
+  "all_negative_chi": true,
+  "all_smooth_involutions_verified": true,
+  "ks_low_h11_census": {
+    "source_catalogue": "Kreuzer-Skarke alltoric.spec.gz (30,108 distinct Hodge pairs; 473,800,776 reflexive 4-polytopes)",
+    "source_sha256": "5101f5a8f98b664c70424b2aaf9846c15121207bea4d57e389adf98984fd0038",
+    "by_h11": {
+      "2": {
+        "total_hodge_pairs": 18,
+        "min_chi": -540,
+        "extremal_hodge": [
+          2,
+          272
+        ],
+        "top5_most_negative": [
+          {
+            "h11": 2,
+            "h21": 272,
+            "chi": -540
+          },
+          {
+            "h11": 2,
+            "h21": 144,
+            "chi": -284
+          },
+          {
+            "h11": 2,
+            "h21": 132,
+            "chi": -260
+          },
+          {
+            "h11": 2,
+            "h21": 128,
+            "chi": -252
+          },
+          {
+            "h11": 2,
+            "h21": 122,
+            "chi": -240
+          }
+        ]
+      },
+      "3": {
+        "total_hodge_pairs": 42,
+        "min_chi": -480,
+        "extremal_hodge": [
+          3,
+          243
+        ],
+        "top5_most_negative": [
+          {
+            "h11": 3,
+            "h21": 243,
+            "chi": -480
+          },
+          {
+            "h11": 3,
+            "h21": 231,
+            "chi": -456
+          },
+          {
+            "h11": 3,
+            "h21": 195,
+            "chi": -384
+          },
+          {
+            "h11": 3,
+            "h21": 165,
+            "chi": -324
+          },
+          {
+            "h11": 3,
+            "h21": 141,
+            "chi": -276
+          }
+        ]
+      },
+      "4": {
+        "total_hodge_pairs": 87,
+        "min_chi": -468,
+        "extremal_hodge": [
+          4,
+          238
+        ],
+        "top5_most_negative": [
+          {
+            "h11": 4,
+            "h21": 238,
+            "chi": -468
+          },
+          {
+            "h11": 4,
+            "h21": 226,
+            "chi": -444
+          },
+          {
+            "h11": 4,
+            "h21": 214,
+            "chi": -420
+          },
+          {
+            "h11": 4,
+            "h21": 208,
+            "chi": -408
+          },
+          {
+            "h11": 4,
+            "h21": 202,
+            "chi": -396
+          }
+        ]
+      },
+      "5": {
+        "total_hodge_pairs": 113,
+        "min_chi": -492,
+        "extremal_hodge": [
+          5,
+          251
+        ],
+        "top5_most_negative": [
+          {
+            "h11": 5,
+            "h21": 251,
+            "chi": -492
+          },
+          {
+            "h11": 5,
+            "h21": 233,
+            "chi": -456
+          },
+          {
+            "h11": 5,
+            "h21": 215,
+            "chi": -420
+          },
+          {
+            "h11": 5,
+            "h21": 213,
+            "chi": -416
+          },
+          {
+            "h11": 5,
+            "h21": 209,
+            "chi": -408
+          }
+        ]
+      },
+      "6": {
+        "total_hodge_pairs": 128,
+        "min_chi": -484,
+        "extremal_hodge": [
+          6,
+          248
+        ],
+        "top5_most_negative": [
+          {
+            "h11": 6,
+            "h21": 248,
+            "chi": -484
+          },
+          {
+            "h11": 6,
+            "h21": 228,
+            "chi": -444
+          },
+          {
+            "h11": 6,
+            "h21": 226,
+            "chi": -440
+          },
+          {
+            "h11": 6,
+            "h21": 222,
+            "chi": -432
+          },
+          {
+            "h11": 6,
+            "h21": 210,
+            "chi": -408
+          }
+        ]
+      }
+    },
+    "global_min_chi_h11_2_to_6": -540,
+    "global_max_abs_chi_h11_2_to_6": 540,
+    "pairs_with_abs_chi_ge_550_in_h11_2_to_6": 0,
+    "min_h11_reaching_abs_chi_550_in_all_ks": 7
+  },
+  "dp_curve_stretch_thresholds_N1": {
+    "dP_0": {
+      "n": 0,
+      "kappa": 9,
+      "surface_euler": 3,
+      "u_min_for_curve_vol_gt_1": "1/2",
+      "abs_chi_hat_min_for_curve_vol_gt_1_N1": 45.856623,
+      "abs_chi_hat_min_for_u_gt_2_N1": 366.85298,
+      "reachable_by_raw_chi_in_ks_h11_2_to_6": true
+    },
+    "dP_1": {
+      "n": 1,
+      "kappa": 8,
+      "surface_euler": 4,
+      "u_min_for_curve_vol_gt_1": "4",
+      "abs_chi_hat_min_for_curve_vol_gt_1_N1": 1100.55894,
+      "abs_chi_hat_min_for_u_gt_2_N1": 389.106345,
+      "reachable_by_raw_chi_in_ks_h11_2_to_6": false
+    },
+    "dP_2": {
+      "n": 2,
+      "kappa": 7,
+      "surface_euler": 5,
+      "u_min_for_curve_vol_gt_1": "7/2",
+      "abs_chi_hat_min_for_curve_vol_gt_1_N1": 962.989073,
+      "abs_chi_hat_min_for_u_gt_2_N1": 415.97218,
+      "reachable_by_raw_chi_in_ks_h11_2_to_6": false
+    },
+    "dP_3": {
+      "n": 3,
+      "kappa": 6,
+      "surface_euler": 6,
+      "u_min_for_curve_vol_gt_1": "3",
+      "abs_chi_hat_min_for_curve_vol_gt_1_N1": 825.419205,
+      "abs_chi_hat_min_for_u_gt_2_N1": 449.301306,
+      "reachable_by_raw_chi_in_ks_h11_2_to_6": false
+    },
+    "dP_4": {
+      "n": 4,
+      "kappa": 5,
+      "surface_euler": 7,
+      "u_min_for_curve_vol_gt_1": "5/2",
+      "abs_chi_hat_min_for_curve_vol_gt_1_N1": 687.849338,
+      "abs_chi_hat_min_for_u_gt_2_N1": 492.184921,
+      "reachable_by_raw_chi_in_ks_h11_2_to_6": false
+    },
+    "dP_5": {
+      "n": 5,
+      "kappa": 4,
+      "surface_euler": 8,
+      "u_min_for_curve_vol_gt_1": "2",
+      "abs_chi_hat_min_for_curve_vol_gt_1_N1": 550.27947,
+      "abs_chi_hat_min_for_u_gt_2_N1": 550.27947,
+      "reachable_by_raw_chi_in_ks_h11_2_to_6": false
+    },
+    "dP_6": {
+      "n": 6,
+      "kappa": 3,
+      "surface_euler": 9,
+      "u_min_for_curve_vol_gt_1": "3/2",
+      "abs_chi_hat_min_for_curve_vol_gt_1_N1": 412.709603,
+      "abs_chi_hat_min_for_u_gt_2_N1": 635.408001,
+      "reachable_by_raw_chi_in_ks_h11_2_to_6": true
+    },
+    "dP_7": {
+      "n": 7,
+      "kappa": 2,
+      "surface_euler": 10,
+      "u_min_for_curve_vol_gt_1": "1",
+      "abs_chi_hat_min_for_curve_vol_gt_1_N1": 275.139735,
+      "abs_chi_hat_min_for_u_gt_2_N1": 778.21269,
+      "reachable_by_raw_chi_in_ks_h11_2_to_6": true
+    },
+    "dP_8": {
+      "n": 8,
+      "kappa": 1,
+      "surface_euler": 11,
+      "u_min_for_curve_vol_gt_1": "1/2",
+      "abs_chi_hat_min_for_curve_vol_gt_1_N1": 137.569868,
+      "abs_chi_hat_min_for_u_gt_2_N1": 1100.55894,
+      "reachable_by_raw_chi_in_ks_h11_2_to_6": true
+    }
+  },
+  "same_cy3_tadpole_vs_chi_hat_anticorrelation": [
+    {
+      "low_tadpole_model": "P4_11169_O7_small",
+      "high_tadpole_model": "P4_11169_O7_big",
+      "h11": 2,
+      "raw_chi": -540,
+      "L_cover_low_to_high": [
+        "20",
+        "276"
+      ],
+      "abs_chi_hat_low_to_high": [
+        "540",
+        "36"
+      ]
+    },
+    {
+      "low_tadpole_model": "KS_3_243_p2_O7_small",
+      "high_tadpole_model": "KS_3_243_p2_O7_mid",
+      "h11": 3,
+      "raw_chi": -480,
+      "L_cover_low_to_high": [
+        "16",
+        "124"
+      ],
+      "abs_chi_hat_low_to_high": [
+        "482",
+        "352"
+      ]
+    },
+    {
+      "low_tadpole_model": "CKMQV12_AppA_4_214",
+      "high_tadpole_model": "CGMPQV17_4_214",
+      "h11": 4,
+      "raw_chi": -420,
+      "L_cover_low_to_high": [
+        "20",
+        "220"
+      ],
+      "abs_chi_hat_low_to_high": [
+        "420",
+        "24"
+      ]
+    },
+    {
+      "low_tadpole_model": "CCDGMS17_AppA_4_106_O7_x7",
+      "high_tadpole_model": "CMV11_4_106_O7_x8",
+      "h11": 4,
+      "raw_chi": -204,
+      "L_cover_low_to_high": [
+        "28",
+        "112"
+      ],
+      "abs_chi_hat_low_to_high": [
+        "192",
+        "28"
+      ]
+    },
+    {
+      "low_tadpole_model": "KS_6_248_p0_O7_small",
+      "high_tadpole_model": "KS_6_248_p0_O7_big",
+      "h11": 6,
+      "raw_chi": -484,
+      "L_cover_low_to_high": [
+        "16",
+        "256"
+      ],
+      "abs_chi_hat_low_to_high": [
+        "486",
+        "18"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "model_id": "P4_11169_O7_big",
+      "source": "arXiv:0805.1029 (CCQ08) & KS (2,272)",
+      "construction_origin": "literature_and_ks_extremal",
+      "h11": 2,
+      "h21": 272,
+      "chi": -540,
+      "architecture_class": "Swiss-cheese (1x diagonal dP_0)",
+      "frst_chambers_audited": 1,
+      "reflexive_verified": true,
+      "diagonal_dps": [
+        {
+          "index": 2,
+          "n": 0,
+          "kappa": 9
+        }
+      ],
+      "k3_fibers": [],
+      "resolved_e3_sector": {
+        "surface": "1 x dP_0 (D2)",
+        "n_small": 1,
+        "kappa": 9,
+        "euler_surface": 3,
+        "minimal_curve_is_p2_line": true
+      },
+      "visible_cycle_collapsed": false,
+      "involution": {
+        "involution_type": "reflection",
+        "involution_desc": "sigma: z_5 -> -z_5",
+        "h11_plus": 2,
+        "h11_minus": 0,
+        "o7_indices": [
+          2,
+          5
+        ],
+        "o3_triples": [],
+        "n_o3": "0",
+        "chi_o7": "552",
+        "o7_cube": "252",
+        "chi": -540,
+        "chi_hat": "-36",
+        "h21_plus": "0",
+        "h21_minus": "272",
+        "q_o_planes_cover": "-92",
+        "l_tadpole_local_so8_cover": "276",
+        "l_tadpole_local_so8_quotient": "138",
+        "smooth_verified": true
+      },
+      "toric_summary": {
+        "n_rays": 6,
+        "h11_toric": 2,
+        "cone_count": 9,
+        "max_cone_det": 3,
+        "smooth_ambient": false,
+        "sr_ideal": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            4,
+            5
+          ]
+        ],
+        "mori_wall_count": 3,
+        "divisors": [
+          {
+            "index": 0,
+            "ray": [
+              -1,
+              -1,
+              1,
+              0
+            ],
+            "D3": "0",
+            "c2_dot_D": "36",
+            "chi_D": "36",
+            "chi_O_D": "3",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 1,
+            "ray": [
+              -1,
+              -1,
+              1,
+              1
+            ],
+            "D3": "0",
+            "c2_dot_D": "36",
+            "chi_D": "36",
+            "chi_O_D": "3",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 2,
+            "ray": [
+              -1,
+              -1,
+              2,
+              0
+            ],
+            "D3": "9",
+            "c2_dot_D": "-6",
+            "chi_D": "3",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 0,
+            "topology_class": "dP_0"
+          },
+          {
+            "index": 3,
+            "ray": [
+              -1,
+              -1,
+              4,
+              -1
+            ],
+            "D3": "0",
+            "c2_dot_D": "36",
+            "chi_D": "36",
+            "chi_O_D": "3",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 4,
+            "ray": [
+              -1,
+              2,
+              -1,
+              0
+            ],
+            "D3": "72",
+            "c2_dot_D": "204",
+            "chi_D": "276",
+            "chi_O_D": "29",
+            "intersection_rank": 1,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 5,
+            "ray": [
+              1,
+              -1,
+              0,
+              0
+            ],
+            "D3": "243",
+            "c2_dot_D": "306",
+            "chi_D": "549",
+            "chi_O_D": "66",
+            "intersection_rank": 1,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          }
+        ]
+      },
+      "extended_kahler_cone_note": "Large-tadpole O7 on D_2 + D_5 (Louis et al. 1208.3208): O7^3 = 252 collapses |chi_hat| from 540 to 36."
+    },
+    {
+      "model_id": "P4_11169_O7_mid",
+      "source": "arXiv:0805.1029 (CCQ08) & KS (2,272)",
+      "construction_origin": "literature_and_ks_extremal",
+      "h11": 2,
+      "h21": 272,
+      "chi": -540,
+      "architecture_class": "Swiss-cheese (1x diagonal dP_0)",
+      "frst_chambers_audited": 1,
+      "reflexive_verified": true,
+      "diagonal_dps": [
+        {
+          "index": 2,
+          "n": 0,
+          "kappa": 9
+        }
+      ],
+      "k3_fibers": [],
+      "resolved_e3_sector": {
+        "surface": "1 x dP_0 (D2)",
+        "n_small": 1,
+        "kappa": 9,
+        "euler_surface": 3,
+        "minimal_curve_is_p2_line": true
+      },
+      "visible_cycle_collapsed": false,
+      "involution": {
+        "involution_type": "reflection",
+        "involution_desc": "sigma: z_4 -> -z_4",
+        "h11_plus": 2,
+        "h11_minus": 0,
+        "o7_indices": [
+          4
+        ],
+        "o3_triples": [],
+        "n_o3": "0",
+        "chi_o7": "276",
+        "o7_cube": "72",
+        "chi": -540,
+        "chi_hat": "-396",
+        "h21_plus": "69",
+        "h21_minus": "203",
+        "q_o_planes_cover": "-46",
+        "l_tadpole_local_so8_cover": "138",
+        "l_tadpole_local_so8_quotient": "69",
+        "smooth_verified": true
+      },
+      "toric_summary": {
+        "n_rays": 6,
+        "h11_toric": 2,
+        "cone_count": 9,
+        "max_cone_det": 3,
+        "smooth_ambient": false,
+        "sr_ideal": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            4,
+            5
+          ]
+        ],
+        "mori_wall_count": 3,
+        "divisors": [
+          {
+            "index": 0,
+            "ray": [
+              -1,
+              -1,
+              1,
+              0
+            ],
+            "D3": "0",
+            "c2_dot_D": "36",
+            "chi_D": "36",
+            "chi_O_D": "3",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 1,
+            "ray": [
+              -1,
+              -1,
+              1,
+              1
+            ],
+            "D3": "0",
+            "c2_dot_D": "36",
+            "chi_D": "36",
+            "chi_O_D": "3",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 2,
+            "ray": [
+              -1,
+              -1,
+              2,
+              0
+            ],
+            "D3": "9",
+            "c2_dot_D": "-6",
+            "chi_D": "3",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 0,
+            "topology_class": "dP_0"
+          },
+          {
+            "index": 3,
+            "ray": [
+              -1,
+              -1,
+              4,
+              -1
+            ],
+            "D3": "0",
+            "c2_dot_D": "36",
+            "chi_D": "36",
+            "chi_O_D": "3",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 4,
+            "ray": [
+              -1,
+              2,
+              -1,
+              0
+            ],
+            "D3": "72",
+            "c2_dot_D": "204",
+            "chi_D": "276",
+            "chi_O_D": "29",
+            "intersection_rank": 1,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 5,
+            "ray": [
+              1,
+              -1,
+              0,
+              0
+            ],
+            "D3": "243",
+            "c2_dot_D": "306",
+            "chi_D": "549",
+            "chi_O_D": "66",
+            "intersection_rank": 1,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          }
+        ]
+      },
+      "extended_kahler_cone_note": "Intermediate O7 on D_4: O7^3 = 72 gives chi_hat = -396, L_cov = 138."
+    },
+    {
+      "model_id": "P4_11169_O7_small",
+      "source": "arXiv:0805.1029 (CCQ08) & KS (2,272)",
+      "construction_origin": "literature_and_ks_extremal",
+      "h11": 2,
+      "h21": 272,
+      "chi": -540,
+      "architecture_class": "Swiss-cheese (1x diagonal dP_0)",
+      "frst_chambers_audited": 1,
+      "reflexive_verified": true,
+      "diagonal_dps": [
+        {
+          "index": 2,
+          "n": 0,
+          "kappa": 9
+        }
+      ],
+      "k3_fibers": [],
+      "resolved_e3_sector": {
+        "surface": "1 x dP_0 (D2)",
+        "n_small": 1,
+        "kappa": 9,
+        "euler_surface": 3,
+        "minimal_curve_is_p2_line": true
+      },
+      "visible_cycle_collapsed": false,
+      "involution": {
+        "involution_type": "reflection",
+        "involution_desc": "sigma: z_0 -> -z_0",
+        "h11_plus": 2,
+        "h11_minus": 0,
+        "o7_indices": [
+          0
+        ],
+        "o3_triples": [
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            3,
+            5
+          ]
+        ],
+        "n_o3": "4",
+        "chi_o7": "36",
+        "o7_cube": "0",
+        "chi": -540,
+        "chi_hat": "-540",
+        "h21_plus": "128",
+        "h21_minus": "144",
+        "q_o_planes_cover": "-8",
+        "l_tadpole_local_so8_cover": "20",
+        "l_tadpole_local_so8_quotient": "10",
+        "smooth_verified": true
+      },
+      "toric_summary": {
+        "n_rays": 6,
+        "h11_toric": 2,
+        "cone_count": 9,
+        "max_cone_det": 3,
+        "smooth_ambient": false,
+        "sr_ideal": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            4,
+            5
+          ]
+        ],
+        "mori_wall_count": 3,
+        "divisors": [
+          {
+            "index": 0,
+            "ray": [
+              -1,
+              -1,
+              1,
+              0
+            ],
+            "D3": "0",
+            "c2_dot_D": "36",
+            "chi_D": "36",
+            "chi_O_D": "3",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 1,
+            "ray": [
+              -1,
+              -1,
+              1,
+              1
+            ],
+            "D3": "0",
+            "c2_dot_D": "36",
+            "chi_D": "36",
+            "chi_O_D": "3",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 2,
+            "ray": [
+              -1,
+              -1,
+              2,
+              0
+            ],
+            "D3": "9",
+            "c2_dot_D": "-6",
+            "chi_D": "3",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 0,
+            "topology_class": "dP_0"
+          },
+          {
+            "index": 3,
+            "ray": [
+              -1,
+              -1,
+              4,
+              -1
+            ],
+            "D3": "0",
+            "c2_dot_D": "36",
+            "chi_D": "36",
+            "chi_O_D": "3",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 4,
+            "ray": [
+              -1,
+              2,
+              -1,
+              0
+            ],
+            "D3": "72",
+            "c2_dot_D": "204",
+            "chi_D": "276",
+            "chi_O_D": "29",
+            "intersection_rank": 1,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 5,
+            "ray": [
+              1,
+              -1,
+              0,
+              0
+            ],
+            "D3": "243",
+            "c2_dot_D": "306",
+            "chi_D": "549",
+            "chi_O_D": "66",
+            "intersection_rank": 1,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          }
+        ]
+      },
+      "extended_kahler_cone_note": "Minimal-O7-cube involution on D_0 + 4 O3s: O7^3 = 0 preserves chi_hat = -540, but shrinks L_cov to 20."
+    },
+    {
+      "model_id": "P4_11226_K3",
+      "source": "arXiv:0805.1029 (CCQ08 Sec. 3.3) & KS (2,128)",
+      "construction_origin": "literature_and_ks",
+      "h11": 2,
+      "h21": 128,
+      "chi": -252,
+      "architecture_class": "K3-fibered (ZERO diagonal blow-up dP_n)",
+      "frst_chambers_audited": 1,
+      "reflexive_verified": true,
+      "diagonal_dps": [],
+      "k3_fibers": [
+        0,
+        2
+      ],
+      "resolved_e3_sector": null,
+      "visible_cycle_collapsed": false,
+      "involution": {
+        "involution_type": "reflection",
+        "involution_desc": "sigma: z_5 -> -z_5",
+        "h11_plus": 2,
+        "h11_minus": 0,
+        "o7_indices": [
+          5
+        ],
+        "o3_triples": [
+          [
+            1,
+            3,
+            4
+          ]
+        ],
+        "n_o3": "0",
+        "chi_o7": "264",
+        "o7_cube": "108",
+        "chi": -252,
+        "chi_hat": "-36",
+        "h21_plus": "0",
+        "h21_minus": "128",
+        "q_o_planes_cover": "-44",
+        "l_tadpole_local_so8_cover": "132",
+        "l_tadpole_local_so8_quotient": "66",
+        "smooth_verified": true
+      },
+      "toric_summary": {
+        "n_rays": 6,
+        "h11_toric": 2,
+        "cone_count": 8,
+        "max_cone_det": 3,
+        "smooth_ambient": false,
+        "sr_ideal": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3,
+            4,
+            5
+          ]
+        ],
+        "mori_wall_count": 3,
+        "divisors": [
+          {
+            "index": 0,
+            "ray": [
+              -1,
+              0,
+              0,
+              0
+            ],
+            "D3": "0",
+            "c2_dot_D": "24",
+            "chi_D": "24",
+            "chi_O_D": "2",
+            "intersection_rank": 1,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "K3"
+          },
+          {
+            "index": 1,
+            "ray": [
+              -1,
+              0,
+              0,
+              1
+            ],
+            "D3": "-8",
+            "c2_dot_D": "4",
+            "chi_D": "-4",
+            "chi_O_D": "-1",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 2,
+            "ray": [
+              -1,
+              0,
+              0,
+              2
+            ],
+            "D3": "0",
+            "c2_dot_D": "24",
+            "chi_D": "24",
+            "chi_O_D": "2",
+            "intersection_rank": 1,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "K3"
+          },
+          {
+            "index": 3,
+            "ray": [
+              -1,
+              0,
+              1,
+              0
+            ],
+            "D3": "4",
+            "c2_dot_D": "52",
+            "chi_D": "56",
+            "chi_O_D": "5",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 4,
+            "ray": [
+              -1,
+              3,
+              -1,
+              -1
+            ],
+            "D3": "4",
+            "c2_dot_D": "52",
+            "chi_D": "56",
+            "chi_O_D": "5",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 5,
+            "ray": [
+              1,
+              -1,
+              0,
+              0
+            ],
+            "D3": "108",
+            "c2_dot_D": "156",
+            "chi_D": "264",
+            "chi_O_D": "31",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          }
+        ]
+      },
+      "extended_kahler_cone_note": "Single chamber; pure K3 fibration over P^1 with no rigid blow-up divisor (cannot support Swiss-cheese LVS)."
+    },
+    {
+      "model_id": "KS_3_243_p2_O7_mid",
+      "source": "Independent KS extremal (3,243) poly #2 (chi=-480)",
+      "construction_origin": "independent_ks_extremal",
+      "h11": 3,
+      "h21": 243,
+      "chi": -480,
+      "architecture_class": "Multi-chamber Swiss-cheese (dP_0 + dP_8) <-> K3-fibered flop",
+      "frst_chambers_audited": 2,
+      "reflexive_verified": true,
+      "diagonal_dps": [
+        {
+          "index": 0,
+          "n": 8,
+          "kappa": 1
+        },
+        {
+          "index": 3,
+          "n": 0,
+          "kappa": 9
+        }
+      ],
+      "k3_fibers": [
+        1,
+        2
+      ],
+      "resolved_e3_sector": {
+        "surface": "1 x dP_0 (D3) + 1 x dP_8 (D0)",
+        "n_small": 2,
+        "kappa_list": [
+          9,
+          1
+        ],
+        "kappa": 9,
+        "euler_surface": 3,
+        "minimal_curve_is_p2_line": true
+      },
+      "visible_cycle_collapsed": false,
+      "involution": {
+        "involution_type": "reflection",
+        "involution_desc": "sigma: z_5 -> -z_5",
+        "h11_plus": 3,
+        "h11_minus": 0,
+        "o7_indices": [
+          5
+        ],
+        "o3_triples": [],
+        "n_o3": "0",
+        "chi_o7": "248",
+        "o7_cube": "64",
+        "chi": -480,
+        "chi_hat": "-352",
+        "h21_plus": "62",
+        "h21_minus": "181",
+        "q_o_planes_cover": "-124/3",
+        "l_tadpole_local_so8_cover": "124",
+        "l_tadpole_local_so8_quotient": "62",
+        "smooth_verified": true
+      },
+      "toric_summary": {
+        "n_rays": 7,
+        "h11_toric": 3,
+        "cone_count": 12,
+        "max_cone_det": 3,
+        "smooth_ambient": false,
+        "sr_ideal": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            3,
+            5,
+            6
+          ],
+          [
+            1,
+            2,
+            5,
+            6
+          ]
+        ],
+        "mori_wall_count": 6,
+        "divisors": [
+          {
+            "index": 0,
+            "ray": [
+              -1,
+              -1,
+              1,
+              1
+            ],
+            "D3": "1",
+            "c2_dot_D": "10",
+            "chi_D": "11",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 8,
+            "topology_class": "dP_8"
+          },
+          {
+            "index": 1,
+            "ray": [
+              -1,
+              -1,
+              1,
+              2
+            ],
+            "D3": "-1",
+            "c2_dot_D": "26",
+            "chi_D": "25",
+            "chi_O_D": "2",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 2,
+            "ray": [
+              -1,
+              -1,
+              2,
+              1
+            ],
+            "D3": "-1",
+            "c2_dot_D": "26",
+            "chi_D": "25",
+            "chi_O_D": "2",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 3,
+            "ray": [
+              -1,
+              -1,
+              2,
+              2
+            ],
+            "D3": "9",
+            "c2_dot_D": "-6",
+            "chi_D": "3",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 0,
+            "topology_class": "dP_0"
+          },
+          {
+            "index": 4,
+            "ray": [
+              -1,
+              -1,
+              3,
+              3
+            ],
+            "D3": "0",
+            "c2_dot_D": "36",
+            "chi_D": "36",
+            "chi_O_D": "3",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 5,
+            "ray": [
+              -1,
+              2,
+              -1,
+              -1
+            ],
+            "D3": "64",
+            "c2_dot_D": "184",
+            "chi_D": "248",
+            "chi_O_D": "26",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 6,
+            "ray": [
+              1,
+              -1,
+              0,
+              0
+            ],
+            "D3": "216",
+            "c2_dot_D": "276",
+            "chi_D": "492",
+            "chi_O_D": "59",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          }
+        ]
+      },
+      "extended_kahler_cone_note": "2-chamber extended Kahler cone (Swiss-cheese dP0+dP8 flopped to K3 fibration). sigma(z5) balances chi_hat=-352 with L_cov=124."
+    },
+    {
+      "model_id": "KS_3_243_p2_O7_small",
+      "source": "Independent KS extremal (3,243) poly #2 (chi=-480)",
+      "construction_origin": "independent_ks_extremal",
+      "h11": 3,
+      "h21": 243,
+      "chi": -480,
+      "architecture_class": "Multi-chamber Swiss-cheese (dP_0 + dP_8) <-> K3-fibered flop",
+      "frst_chambers_audited": 2,
+      "reflexive_verified": true,
+      "diagonal_dps": [
+        {
+          "index": 0,
+          "n": 8,
+          "kappa": 1
+        },
+        {
+          "index": 3,
+          "n": 0,
+          "kappa": 9
+        }
+      ],
+      "k3_fibers": [
+        1,
+        2
+      ],
+      "resolved_e3_sector": {
+        "surface": "1 x dP_0 (D3) + 1 x dP_8 (D0)",
+        "n_small": 2,
+        "kappa_list": [
+          9,
+          1
+        ],
+        "kappa": 9,
+        "euler_surface": 3,
+        "minimal_curve_is_p2_line": true
+      },
+      "visible_cycle_collapsed": false,
+      "involution": {
+        "involution_type": "reflection",
+        "involution_desc": "sigma: z_1 -> -z_1",
+        "h11_plus": 3,
+        "h11_minus": 0,
+        "o7_indices": [
+          1
+        ],
+        "o3_triples": [
+          [
+            0,
+            2,
+            6
+          ],
+          [
+            1,
+            3,
+            6
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            4,
+            6
+          ]
+        ],
+        "n_o3": "7",
+        "chi_o7": "25",
+        "o7_cube": "-1",
+        "chi": -480,
+        "chi_hat": "-482",
+        "h21_plus": "116",
+        "h21_minus": "127",
+        "q_o_planes_cover": "-23/3",
+        "l_tadpole_local_so8_cover": "16",
+        "l_tadpole_local_so8_quotient": "8",
+        "smooth_verified": true
+      },
+      "toric_summary": {
+        "n_rays": 7,
+        "h11_toric": 3,
+        "cone_count": 12,
+        "max_cone_det": 3,
+        "smooth_ambient": false,
+        "sr_ideal": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            3,
+            5,
+            6
+          ],
+          [
+            1,
+            2,
+            5,
+            6
+          ]
+        ],
+        "mori_wall_count": 6,
+        "divisors": [
+          {
+            "index": 0,
+            "ray": [
+              -1,
+              -1,
+              1,
+              1
+            ],
+            "D3": "1",
+            "c2_dot_D": "10",
+            "chi_D": "11",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 8,
+            "topology_class": "dP_8"
+          },
+          {
+            "index": 1,
+            "ray": [
+              -1,
+              -1,
+              1,
+              2
+            ],
+            "D3": "-1",
+            "c2_dot_D": "26",
+            "chi_D": "25",
+            "chi_O_D": "2",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 2,
+            "ray": [
+              -1,
+              -1,
+              2,
+              1
+            ],
+            "D3": "-1",
+            "c2_dot_D": "26",
+            "chi_D": "25",
+            "chi_O_D": "2",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 3,
+            "ray": [
+              -1,
+              -1,
+              2,
+              2
+            ],
+            "D3": "9",
+            "c2_dot_D": "-6",
+            "chi_D": "3",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 0,
+            "topology_class": "dP_0"
+          },
+          {
+            "index": 4,
+            "ray": [
+              -1,
+              -1,
+              3,
+              3
+            ],
+            "D3": "0",
+            "c2_dot_D": "36",
+            "chi_D": "36",
+            "chi_O_D": "3",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 5,
+            "ray": [
+              -1,
+              2,
+              -1,
+              -1
+            ],
+            "D3": "64",
+            "c2_dot_D": "184",
+            "chi_D": "248",
+            "chi_O_D": "26",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 6,
+            "ray": [
+              1,
+              -1,
+              0,
+              0
+            ],
+            "D3": "216",
+            "c2_dot_D": "276",
+            "chi_D": "492",
+            "chi_O_D": "59",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          }
+        ]
+      },
+      "extended_kahler_cone_note": "Same CY3 under sigma(z1): negative O7^3=-1 deepens chi_hat=-482, but L_cov drops to 16."
+    },
+    {
+      "model_id": "BMP07_P4_13335",
+      "source": "arXiv:0711.3389 (BMP07 Sec. 4) & KS (3,75)",
+      "construction_origin": "literature_and_ks",
+      "h11": 3,
+      "h21": 75,
+      "chi": -144,
+      "architecture_class": "Swiss-cheese (1x diagonal dP_0 + A_2 resolution)",
+      "frst_chambers_audited": 1,
+      "reflexive_verified": true,
+      "diagonal_dps": [
+        {
+          "index": 0,
+          "n": 0,
+          "kappa": 9
+        }
+      ],
+      "k3_fibers": [],
+      "resolved_e3_sector": {
+        "surface": "1 x dP_0 (D0) / singular E3 = 2D5+D6",
+        "n_small": 1,
+        "kappa": 9,
+        "euler_surface": 3,
+        "minimal_curve_is_p2_line": true
+      },
+      "visible_cycle_collapsed": true,
+      "involution": {
+        "involution_type": "exchange",
+        "involution_desc": "BMP07 Sec. 4.3 sigma: x_1 <-> x_2; O7 = D_1 = 3*eta_1 + 2*eta_2 + eta_3 (chi=45), N_O3 = 3",
+        "h11_plus": 3,
+        "h11_minus": 0,
+        "o7_components": [
+          {
+            "D3": "3",
+            "c2_dot_D": "42",
+            "chi": "45"
+          }
+        ],
+        "n_o3": "3",
+        "chi_o7": "45",
+        "o7_cube": "3",
+        "chi": -144,
+        "chi_hat": "-138",
+        "h21_plus": "28",
+        "h21_minus": "47",
+        "q_o_planes_cover": "-9",
+        "l_tadpole_local_so8_cover": "24",
+        "l_tadpole_local_so8_quotient": "12",
+        "smooth_verified": true
+      },
+      "toric_summary": {
+        "n_rays": 7,
+        "h11_toric": 3,
+        "cone_count": 11,
+        "max_cone_det": 5,
+        "smooth_ambient": false,
+        "sr_ideal": [
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            1,
+            2,
+            3,
+            5
+          ]
+        ],
+        "mori_wall_count": 6,
+        "divisors": [
+          {
+            "index": 0,
+            "ray": [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "D3": "9",
+            "c2_dot_D": "-6",
+            "chi_D": "3",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 0,
+            "topology_class": "dP_0"
+          },
+          {
+            "index": 1,
+            "ray": [
+              -1,
+              -1,
+              0,
+              1
+            ],
+            "D3": "3",
+            "c2_dot_D": "42",
+            "chi_D": "45",
+            "chi_O_D": "4",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 2,
+            "ray": [
+              -1,
+              -1,
+              1,
+              0
+            ],
+            "D3": "3",
+            "c2_dot_D": "42",
+            "chi_D": "45",
+            "chi_O_D": "4",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 3,
+            "ray": [
+              -1,
+              4,
+              -1,
+              -1
+            ],
+            "D3": "3",
+            "c2_dot_D": "42",
+            "chi_D": "45",
+            "chi_O_D": "4",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 4,
+            "ray": [
+              0,
+              -1,
+              0,
+              0
+            ],
+            "D3": "-40",
+            "c2_dot_D": "20",
+            "chi_D": "-20",
+            "chi_O_D": "-5",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 5,
+            "ray": [
+              1,
+              -1,
+              0,
+              0
+            ],
+            "D3": "-40",
+            "c2_dot_D": "20",
+            "chi_D": "-20",
+            "chi_O_D": "-5",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 6,
+            "ray": [
+              2,
+              -1,
+              0,
+              0
+            ],
+            "D3": "5",
+            "c2_dot_D": "50",
+            "chi_D": "55",
+            "chi_O_D": "5",
+            "intersection_rank": 1,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          }
+        ]
+      },
+      "extended_kahler_cone_note": "BMP07 prototype: chiral D7 FI D-term collapses the second small divisor onto the Kahler cone boundary."
+    },
+    {
+      "model_id": "CKMQV12_4_112",
+      "source": "arXiv:1206.5237 Sec. 3 & arXiv:1304.0022 Sec. 3 (4,112)",
+      "construction_origin": "literature_glsm",
+      "h11": 4,
+      "h21": 112,
+      "chi": -216,
+      "architecture_class": "Swiss-cheese (3x disjoint diagonal dP_0)",
+      "frst_chambers_audited": 1,
+      "reflexive_verified": true,
+      "diagonal_dps": [
+        {
+          "index": 3,
+          "n": 0,
+          "kappa": 9
+        },
+        {
+          "index": 6,
+          "n": 0,
+          "kappa": 9
+        },
+        {
+          "index": 7,
+          "n": 0,
+          "kappa": 9
+        }
+      ],
+      "k3_fibers": [],
+      "resolved_e3_sector": {
+        "surface": "1 x dP_0 (D8, SO(8) gaugino condensate)",
+        "n_small": 1,
+        "kappa": 9,
+        "euler_surface": 3,
+        "minimal_curve_is_p2_line": true
+      },
+      "visible_cycle_collapsed": true,
+      "involution": {
+        "involution_type": "exchange",
+        "involution_desc": "sigma: (z4, z5) <-> (z7, z6); O7 = (D4+D5) + D8, N_O3 = 0",
+        "h11_plus": 3,
+        "h11_minus": 1,
+        "o7_components": [
+          {
+            "D3": "27",
+            "c2_dot_D": "90",
+            "chi": "117"
+          },
+          {
+            "D3": "9",
+            "c2_dot_D": "-6",
+            "chi": "3"
+          }
+        ],
+        "n_o3": "0",
+        "chi_o7": "120",
+        "o7_cube": "36",
+        "chi": -216,
+        "chi_hat": "-144",
+        "h21_plus": "28",
+        "h21_minus": "84",
+        "q_o_planes_cover": "-20",
+        "l_tadpole_local_so8_cover": "60",
+        "l_tadpole_local_so8_quotient": "30",
+        "smooth_verified": true
+      },
+      "toric_summary": {
+        "n_rays": 8,
+        "h11_toric": 4,
+        "cone_count": 15,
+        "max_cone_det": 1,
+        "smooth_ambient": true,
+        "sr_ideal": [
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "mori_wall_count": 9,
+        "divisors": [
+          {
+            "index": 0,
+            "ray": [
+              -1,
+              -1,
+              0,
+              3
+            ],
+            "D3": "0",
+            "c2_dot_D": "36",
+            "chi_D": "36",
+            "chi_O_D": "3",
+            "intersection_rank": 4,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 1,
+            "ray": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "D3": "0",
+            "c2_dot_D": "36",
+            "chi_D": "36",
+            "chi_O_D": "3",
+            "intersection_rank": 4,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 2,
+            "ray": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "D3": "0",
+            "c2_dot_D": "36",
+            "chi_D": "36",
+            "chi_O_D": "3",
+            "intersection_rank": 4,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 3,
+            "ray": [
+              0,
+              0,
+              -1,
+              1
+            ],
+            "D3": "9",
+            "c2_dot_D": "-6",
+            "chi_D": "3",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 0,
+            "topology_class": "dP_0"
+          },
+          {
+            "index": 4,
+            "ray": [
+              0,
+              0,
+              -1,
+              0
+            ],
+            "D3": "18",
+            "c2_dot_D": "96",
+            "chi_D": "114",
+            "chi_O_D": "11",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 5,
+            "ray": [
+              0,
+              0,
+              1,
+              -1
+            ],
+            "D3": "18",
+            "c2_dot_D": "96",
+            "chi_D": "114",
+            "chi_O_D": "11",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 6,
+            "ray": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "D3": "9",
+            "c2_dot_D": "-6",
+            "chi_D": "3",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 0,
+            "topology_class": "dP_0"
+          },
+          {
+            "index": 7,
+            "ray": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "D3": "9",
+            "c2_dot_D": "-6",
+            "chi_D": "3",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 0,
+            "topology_class": "dP_0"
+          }
+        ]
+      },
+      "extended_kahler_cone_note": "Exchanged dP0 pair (D4, D7) collapsed to C^3/Z_3 singularities (t_q=0); D8 resolved."
+    },
+    {
+      "model_id": "CKMQV12_AppA_4_214",
+      "source": "arXiv:1206.5237 App. A (4,214, chi=-420)",
+      "construction_origin": "literature_and_ks",
+      "h11": 4,
+      "h21": 214,
+      "chi": -420,
+      "architecture_class": "Swiss-cheese (2x diagonal dP_8 + 1x diagonal dP_0); 4 FRST chambers",
+      "frst_chambers_audited": 4,
+      "reflexive_verified": true,
+      "diagonal_dps": [
+        {
+          "index": 3,
+          "n": 8,
+          "kappa": 1
+        },
+        {
+          "index": 4,
+          "n": 8,
+          "kappa": 1
+        },
+        {
+          "index": 5,
+          "n": 0,
+          "kappa": 9
+        }
+      ],
+      "k3_fibers": [],
+      "resolved_e3_sector": {
+        "surface": "1 x dP_0 (D_Z)",
+        "n_small": 1,
+        "kappa": 9,
+        "euler_surface": 3,
+        "minimal_curve_is_p2_line": true
+      },
+      "visible_cycle_collapsed": true,
+      "involution": {
+        "involution_type": "exchange",
+        "involution_desc": "sigma: (W2, W4) <-> (W3, W5); O7 = D_W3 + D_W4 = (Gamma1 - Gamma4)/3, N_O3 = 4",
+        "h11_plus": 3,
+        "h11_minus": 1,
+        "o7_components": [
+          {
+            "D3": "0",
+            "c2_dot_D": "36",
+            "chi": "36"
+          }
+        ],
+        "n_o3": "4",
+        "chi_o7": "36",
+        "o7_cube": "0",
+        "chi": -420,
+        "chi_hat": "-420",
+        "h21_plus": "99",
+        "h21_minus": "115",
+        "q_o_planes_cover": "-8",
+        "l_tadpole_local_so8_cover": "20",
+        "l_tadpole_local_so8_quotient": "10",
+        "smooth_verified": true
+      },
+      "toric_summary": {
+        "n_rays": 8,
+        "h11_toric": 4,
+        "cone_count": 15,
+        "max_cone_det": 3,
+        "smooth_ambient": false,
+        "sr_ideal": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            6,
+            7
+          ],
+          [
+            0,
+            2,
+            6,
+            7
+          ]
+        ],
+        "mori_wall_count": 9,
+        "divisors": [
+          {
+            "index": 0,
+            "ray": [
+              1,
+              1,
+              2,
+              3
+            ],
+            "D3": "-2",
+            "c2_dot_D": "16",
+            "chi_D": "14",
+            "chi_O_D": "1",
+            "intersection_rank": 4,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 1,
+            "ray": [
+              -1,
+              0,
+              -4,
+              -6
+            ],
+            "D3": "-1",
+            "c2_dot_D": "26",
+            "chi_D": "25",
+            "chi_O_D": "2",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 2,
+            "ray": [
+              0,
+              -1,
+              -4,
+              -6
+            ],
+            "D3": "-1",
+            "c2_dot_D": "26",
+            "chi_D": "25",
+            "chi_O_D": "2",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 3,
+            "ray": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "D3": "1",
+            "c2_dot_D": "10",
+            "chi_D": "11",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 8,
+            "topology_class": "dP_8"
+          },
+          {
+            "index": 4,
+            "ray": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "D3": "1",
+            "c2_dot_D": "10",
+            "chi_D": "11",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 8,
+            "topology_class": "dP_8"
+          },
+          {
+            "index": 5,
+            "ray": [
+              0,
+              0,
+              -2,
+              -3
+            ],
+            "D3": "9",
+            "c2_dot_D": "-6",
+            "chi_D": "3",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 0,
+            "topology_class": "dP_0"
+          },
+          {
+            "index": 6,
+            "ray": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "D3": "56",
+            "c2_dot_D": "164",
+            "chi_D": "220",
+            "chi_O_D": "23",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 7,
+            "ray": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "D3": "189",
+            "c2_dot_D": "246",
+            "chi_D": "435",
+            "chi_O_D": "52",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          }
+        ]
+      },
+      "extended_kahler_cone_note": "Exact O7^3=0 preserves chi_hat=-420 -> u_s=2.1888>2 and Vol_str(line)=2.092>1; flop chamber converts D_Z to dP_2."
+    },
+    {
+      "model_id": "CGMPQV17_4_214",
+      "source": "arXiv:1706.06128 (SAME CY3 (4,214) under sigma: Z -> -Z)",
+      "construction_origin": "literature_and_ks",
+      "h11": 4,
+      "h21": 214,
+      "chi": -420,
+      "architecture_class": "Swiss-cheese (2x diagonal dP_8 + 1x orientifolded dP_0)",
+      "frst_chambers_audited": 4,
+      "reflexive_verified": true,
+      "diagonal_dps": [
+        {
+          "index": 3,
+          "n": 8,
+          "kappa": 1
+        },
+        {
+          "index": 4,
+          "n": 8,
+          "kappa": 1
+        },
+        {
+          "index": 5,
+          "n": 0,
+          "kappa": 9
+        }
+      ],
+      "k3_fibers": [],
+      "resolved_e3_sector": {
+        "surface": "2 x dP_8 (D_W4, D_W5)",
+        "n_small": 2,
+        "kappa": 1,
+        "euler_surface": 11,
+        "minimal_curve_is_p2_line": false
+      },
+      "visible_cycle_collapsed": true,
+      "involution": {
+        "involution_type": "reflection",
+        "involution_desc": "sigma: z_5 -> -z_5",
+        "h11_plus": 4,
+        "h11_minus": 0,
+        "o7_indices": [
+          5,
+          7
+        ],
+        "o3_triples": [
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        "n_o3": "2",
+        "chi_o7": "438",
+        "o7_cube": "198",
+        "chi": -420,
+        "chi_hat": "-24",
+        "h21_plus": "0",
+        "h21_minus": "214",
+        "q_o_planes_cover": "-74",
+        "l_tadpole_local_so8_cover": "220",
+        "l_tadpole_local_so8_quotient": "110",
+        "smooth_verified": true
+      },
+      "toric_summary": {
+        "n_rays": 8,
+        "h11_toric": 4,
+        "cone_count": 15,
+        "max_cone_det": 3,
+        "smooth_ambient": false,
+        "sr_ideal": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            5,
+            6,
+            7
+          ],
+          [
+            0,
+            1,
+            6,
+            7
+          ],
+          [
+            0,
+            2,
+            6,
+            7
+          ]
+        ],
+        "mori_wall_count": 9,
+        "divisors": [
+          {
+            "index": 0,
+            "ray": [
+              1,
+              1,
+              2,
+              3
+            ],
+            "D3": "-2",
+            "c2_dot_D": "16",
+            "chi_D": "14",
+            "chi_O_D": "1",
+            "intersection_rank": 4,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 1,
+            "ray": [
+              -1,
+              0,
+              -4,
+              -6
+            ],
+            "D3": "-1",
+            "c2_dot_D": "26",
+            "chi_D": "25",
+            "chi_O_D": "2",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 2,
+            "ray": [
+              0,
+              -1,
+              -4,
+              -6
+            ],
+            "D3": "-1",
+            "c2_dot_D": "26",
+            "chi_D": "25",
+            "chi_O_D": "2",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 3,
+            "ray": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "D3": "1",
+            "c2_dot_D": "10",
+            "chi_D": "11",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 8,
+            "topology_class": "dP_8"
+          },
+          {
+            "index": 4,
+            "ray": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "D3": "1",
+            "c2_dot_D": "10",
+            "chi_D": "11",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 8,
+            "topology_class": "dP_8"
+          },
+          {
+            "index": 5,
+            "ray": [
+              0,
+              0,
+              -2,
+              -3
+            ],
+            "D3": "9",
+            "c2_dot_D": "-6",
+            "chi_D": "3",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 0,
+            "topology_class": "dP_0"
+          },
+          {
+            "index": 6,
+            "ray": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "D3": "56",
+            "c2_dot_D": "164",
+            "chi_D": "220",
+            "chi_O_D": "23",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 7,
+            "ray": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "D3": "189",
+            "c2_dot_D": "246",
+            "chi_D": "435",
+            "chi_O_D": "52",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          }
+        ]
+      },
+      "extended_kahler_cone_note": "Same CY3 as CKMQV12_AppA_4_214, but O7 = D_Z + D_Y has O7^3=198 -> chi_hat=-24 (collapses LVS stretch while raising L_cov=220)."
+    },
+    {
+      "model_id": "CMV11_4_106_O7_x8",
+      "source": "arXiv:1110.3333 (CMV11, (4,106) K3-fibered + dP_7, sigma: x8 -> -x8)",
+      "construction_origin": "literature_glsm",
+      "h11": 4,
+      "h21": 106,
+      "chi": -204,
+      "architecture_class": "K3-fibered + 1x diagonal dP_7 (7 ambient triangulations -> extended Kahler cone)",
+      "frst_chambers_audited": 7,
+      "reflexive_verified": true,
+      "diagonal_dps": [
+        {
+          "index": 3,
+          "n": 7,
+          "kappa": 2
+        }
+      ],
+      "k3_fibers": [
+        4,
+        5
+      ],
+      "resolved_e3_sector": {
+        "surface": "1 x dP_7 (D4)",
+        "n_small": 1,
+        "kappa": 2,
+        "euler_surface": 10,
+        "minimal_curve_is_p2_line": false
+      },
+      "visible_cycle_collapsed": false,
+      "involution": {
+        "involution_type": "reflection",
+        "involution_desc": "sigma: z_7 -> -z_7",
+        "h11_plus": 4,
+        "h11_minus": 0,
+        "o7_indices": [
+          7
+        ],
+        "o3_triples": [
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            1,
+            5,
+            6
+          ],
+          [
+            2,
+            3,
+            5
+          ]
+        ],
+        "n_o3": "0",
+        "chi_o7": "224",
+        "o7_cube": "88",
+        "chi": -204,
+        "chi_hat": "-28",
+        "h21_plus": "0",
+        "h21_minus": "106",
+        "q_o_planes_cover": "-112/3",
+        "l_tadpole_local_so8_cover": "112",
+        "l_tadpole_local_so8_quotient": "56",
+        "smooth_verified": true
+      },
+      "toric_summary": {
+        "n_rays": 8,
+        "h11_toric": 4,
+        "cone_count": 16,
+        "max_cone_det": 3,
+        "smooth_ambient": false,
+        "sr_ideal": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            2,
+            6
+          ],
+          [
+            1,
+            5,
+            7
+          ],
+          [
+            3,
+            5,
+            7
+          ]
+        ],
+        "mori_wall_count": 13,
+        "divisors": [
+          {
+            "index": 0,
+            "ray": [
+              0,
+              0,
+              -1,
+              -2
+            ],
+            "D3": "4",
+            "c2_dot_D": "4",
+            "chi_D": "8",
+            "chi_O_D": "1",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": 5,
+            "topology_class": "dP_5"
+          },
+          {
+            "index": 1,
+            "ray": [
+              0,
+              -1,
+              -1,
+              -3
+            ],
+            "D3": "-2",
+            "c2_dot_D": "16",
+            "chi_D": "14",
+            "chi_O_D": "1",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 2,
+            "ray": [
+              -1,
+              0,
+              -1,
+              -3
+            ],
+            "D3": "-2",
+            "c2_dot_D": "16",
+            "chi_D": "14",
+            "chi_O_D": "1",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 3,
+            "ray": [
+              -1,
+              -1,
+              -1,
+              -4
+            ],
+            "D3": "2",
+            "c2_dot_D": "8",
+            "chi_D": "10",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 7,
+            "topology_class": "dP_7"
+          },
+          {
+            "index": 4,
+            "ray": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "D3": "0",
+            "c2_dot_D": "24",
+            "chi_D": "24",
+            "chi_O_D": "2",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "K3"
+          },
+          {
+            "index": 5,
+            "ray": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "D3": "0",
+            "c2_dot_D": "24",
+            "chi_D": "24",
+            "chi_O_D": "2",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "K3"
+          },
+          {
+            "index": 6,
+            "ray": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "D3": "2",
+            "c2_dot_D": "44",
+            "chi_D": "46",
+            "chi_O_D": "4",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 7,
+            "ray": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "D3": "88",
+            "c2_dot_D": "136",
+            "chi_D": "224",
+            "chi_O_D": "26",
+            "intersection_rank": 4,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          }
+        ]
+      },
+      "extended_kahler_cone_note": "7 ambient triangulations share identical CY3 intersection ring; O7=D8 gives O7^3=88 -> chi_hat=-28 (Whitney D3 tadpole up to 624)."
+    },
+    {
+      "model_id": "CCDGMS17_AppA_4_106_O7_x7",
+      "source": "arXiv:1709.01518 App. A (SAME CY3 (4,106) under sigma: x7 -> -x7)",
+      "construction_origin": "literature_glsm",
+      "h11": 4,
+      "h21": 106,
+      "chi": -204,
+      "architecture_class": "K3-fibered + 1x diagonal dP_7",
+      "frst_chambers_audited": 7,
+      "reflexive_verified": true,
+      "diagonal_dps": [
+        {
+          "index": 3,
+          "n": 7,
+          "kappa": 2
+        }
+      ],
+      "k3_fibers": [
+        4,
+        5
+      ],
+      "resolved_e3_sector": {
+        "surface": "1 x dP_7 (D4)",
+        "n_small": 1,
+        "kappa": 2,
+        "euler_surface": 10,
+        "minimal_curve_is_p2_line": false
+      },
+      "visible_cycle_collapsed": false,
+      "involution": {
+        "involution_type": "reflection",
+        "involution_desc": "sigma: z_6 -> -z_6",
+        "h11_plus": 4,
+        "h11_minus": 0,
+        "o7_indices": [
+          0,
+          6
+        ],
+        "o3_triples": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "n_o3": "2",
+        "chi_o7": "54",
+        "o7_cube": "6",
+        "chi": -204,
+        "chi_hat": "-192",
+        "h21_plus": "42",
+        "h21_minus": "64",
+        "q_o_planes_cover": "-10",
+        "l_tadpole_local_so8_cover": "28",
+        "l_tadpole_local_so8_quotient": "14",
+        "smooth_verified": true
+      },
+      "toric_summary": {
+        "n_rays": 8,
+        "h11_toric": 4,
+        "cone_count": 16,
+        "max_cone_det": 3,
+        "smooth_ambient": false,
+        "sr_ideal": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            2,
+            6
+          ],
+          [
+            1,
+            5,
+            7
+          ],
+          [
+            3,
+            5,
+            7
+          ]
+        ],
+        "mori_wall_count": 13,
+        "divisors": [
+          {
+            "index": 0,
+            "ray": [
+              0,
+              0,
+              -1,
+              -2
+            ],
+            "D3": "4",
+            "c2_dot_D": "4",
+            "chi_D": "8",
+            "chi_O_D": "1",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": 5,
+            "topology_class": "dP_5"
+          },
+          {
+            "index": 1,
+            "ray": [
+              0,
+              -1,
+              -1,
+              -3
+            ],
+            "D3": "-2",
+            "c2_dot_D": "16",
+            "chi_D": "14",
+            "chi_O_D": "1",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 2,
+            "ray": [
+              -1,
+              0,
+              -1,
+              -3
+            ],
+            "D3": "-2",
+            "c2_dot_D": "16",
+            "chi_D": "14",
+            "chi_O_D": "1",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 3,
+            "ray": [
+              -1,
+              -1,
+              -1,
+              -4
+            ],
+            "D3": "2",
+            "c2_dot_D": "8",
+            "chi_D": "10",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 7,
+            "topology_class": "dP_7"
+          },
+          {
+            "index": 4,
+            "ray": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "D3": "0",
+            "c2_dot_D": "24",
+            "chi_D": "24",
+            "chi_O_D": "2",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "K3"
+          },
+          {
+            "index": 5,
+            "ray": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "D3": "0",
+            "c2_dot_D": "24",
+            "chi_D": "24",
+            "chi_O_D": "2",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "K3"
+          },
+          {
+            "index": 6,
+            "ray": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "D3": "2",
+            "c2_dot_D": "44",
+            "chi_D": "46",
+            "chi_O_D": "4",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 7,
+            "ray": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "D3": "88",
+            "c2_dot_D": "136",
+            "chi_D": "224",
+            "chi_O_D": "26",
+            "intersection_rank": 4,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          }
+        ]
+      },
+      "extended_kahler_cone_note": "Same CY3 as CMV11; sigma(x7) raises |chi_hat| from 28 to 192 (still below dP_7 curve-stretch floor 275.14) while dropping L_cov to 28."
+    },
+    {
+      "model_id": "CGLP24_4_110_antiD3",
+      "source": "arXiv:2412.08723 (CGLP24, KS #1334 tri #8, (4,110) K3-fibered + dP_7 + deformed conifold O3s)",
+      "construction_origin": "literature_glsm",
+      "h11": 4,
+      "h21": 110,
+      "chi": -212,
+      "architecture_class": "K3-fibered + 1x diagonal dP_7 + deformed conifold O3 pair",
+      "frst_chambers_audited": 1,
+      "reflexive_verified": true,
+      "diagonal_dps": [
+        {
+          "index": 3,
+          "n": 7,
+          "kappa": 2
+        }
+      ],
+      "k3_fibers": [
+        2
+      ],
+      "resolved_e3_sector": {
+        "surface": "1 x dP_7 (D4)",
+        "n_small": 1,
+        "kappa": 2,
+        "euler_surface": 10,
+        "minimal_curve_is_p2_line": false
+      },
+      "visible_cycle_collapsed": false,
+      "involution": {
+        "involution_type": "reflection",
+        "involution_desc": "sigma: z_5 -> -z_5",
+        "h11_plus": 4,
+        "h11_minus": 0,
+        "o7_indices": [
+          0,
+          5
+        ],
+        "o3_triples": [
+          [
+            1,
+            3,
+            7
+          ]
+        ],
+        "n_o3": "2",
+        "chi_o7": "62",
+        "o7_cube": "10",
+        "chi": -212,
+        "chi_hat": "-192",
+        "h21_plus": "42",
+        "h21_minus": "68",
+        "q_o_planes_cover": "-34/3",
+        "l_tadpole_local_so8_cover": "32",
+        "l_tadpole_local_so8_quotient": "16",
+        "smooth_verified": true
+      },
+      "toric_summary": {
+        "n_rays": 8,
+        "h11_toric": 4,
+        "cone_count": 15,
+        "max_cone_det": 2,
+        "smooth_ambient": false,
+        "sr_ideal": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            0,
+            5,
+            6
+          ],
+          [
+            1,
+            5,
+            6,
+            7
+          ]
+        ],
+        "mori_wall_count": 12,
+        "divisors": [
+          {
+            "index": 0,
+            "ray": [
+              0,
+              -1,
+              -2,
+              0
+            ],
+            "D3": "6",
+            "c2_dot_D": "0",
+            "chi_D": "6",
+            "chi_O_D": "1",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": 3,
+            "topology_class": "dP_3"
+          },
+          {
+            "index": 1,
+            "ray": [
+              1,
+              -1,
+              -2,
+              -1
+            ],
+            "D3": "-2",
+            "c2_dot_D": "16",
+            "chi_D": "14",
+            "chi_O_D": "1",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 2,
+            "ray": [
+              -1,
+              0,
+              0,
+              2
+            ],
+            "D3": "0",
+            "c2_dot_D": "24",
+            "chi_D": "24",
+            "chi_O_D": "2",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "K3"
+          },
+          {
+            "index": 3,
+            "ray": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "D3": "2",
+            "c2_dot_D": "8",
+            "chi_D": "10",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 7,
+            "topology_class": "dP_7"
+          },
+          {
+            "index": 4,
+            "ray": [
+              0,
+              -1,
+              -3,
+              -1
+            ],
+            "D3": "0",
+            "c2_dot_D": "36",
+            "chi_D": "36",
+            "chi_O_D": "3",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 5,
+            "ray": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "D3": "4",
+            "c2_dot_D": "52",
+            "chi_D": "56",
+            "chi_O_D": "5",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 6,
+            "ray": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "D3": "92",
+            "c2_dot_D": "140",
+            "chi_D": "232",
+            "chi_O_D": "27",
+            "intersection_rank": 4,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 7,
+            "ray": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "D3": "-2",
+            "c2_dot_D": "4",
+            "chi_D": "2",
+            "chi_O_D": "0",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          }
+        ]
+      },
+      "extended_kahler_cone_note": "O7 = D1 + D6, 2 O3-planes at D2*D4*D8 deformed conifold throat; Whitney brane raises covering D3 tadpole from 32 to ~144."
+    },
+    {
+      "model_id": "CKKMQV13_4_70_dP6",
+      "source": "arXiv:1312.0014 (CKKMQV13, (4,70) 3x dP_6 Swiss-cheese)",
+      "construction_origin": "literature_glsm",
+      "h11": 4,
+      "h21": 70,
+      "chi": -132,
+      "architecture_class": "Swiss-cheese (3x disjoint diagonal dP_6)",
+      "frst_chambers_audited": 4,
+      "reflexive_verified": true,
+      "diagonal_dps": [
+        {
+          "index": 1,
+          "n": 6,
+          "kappa": 3
+        },
+        {
+          "index": 2,
+          "n": 6,
+          "kappa": 3
+        },
+        {
+          "index": 6,
+          "n": 6,
+          "kappa": 3
+        }
+      ],
+      "k3_fibers": [],
+      "resolved_e3_sector": {
+        "surface": "1 x dP_6 (D7)",
+        "n_small": 1,
+        "kappa": 3,
+        "euler_surface": 9,
+        "minimal_curve_is_p2_line": false
+      },
+      "visible_cycle_collapsed": true,
+      "involution": {
+        "involution_type": "exchange",
+        "involution_desc": "sigma: (z2, z5) <-> (z3, z6); O7 = D_b - D_s, N_O3 = 0",
+        "h11_plus": 3,
+        "h11_minus": 1,
+        "o7_components": [
+          {
+            "D3": "0",
+            "c2_dot_D": "36",
+            "chi": "36"
+          }
+        ],
+        "n_o3": "0",
+        "chi_o7": "36",
+        "o7_cube": "0",
+        "chi": -132,
+        "chi_hat": "-132",
+        "h21_plus": "28",
+        "h21_minus": "42",
+        "q_o_planes_cover": "-6",
+        "l_tadpole_local_so8_cover": "18",
+        "l_tadpole_local_so8_quotient": "9",
+        "smooth_verified": true
+      },
+      "toric_summary": {
+        "n_rays": 8,
+        "h11_toric": 4,
+        "cone_count": 15,
+        "max_cone_det": 1,
+        "smooth_ambient": true,
+        "sr_ideal": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            0,
+            6,
+            7
+          ],
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            0,
+            3,
+            4,
+            7
+          ],
+          [
+            0,
+            3,
+            5,
+            7
+          ]
+        ],
+        "mori_wall_count": 10,
+        "divisors": [
+          {
+            "index": 0,
+            "ray": [
+              0,
+              0,
+              -1,
+              -1
+            ],
+            "D3": "-3",
+            "c2_dot_D": "30",
+            "chi_D": "27",
+            "chi_O_D": "2",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 1,
+            "ray": [
+              0,
+              -1,
+              0,
+              -1
+            ],
+            "D3": "3",
+            "c2_dot_D": "6",
+            "chi_D": "9",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 6,
+            "topology_class": "dP_6"
+          },
+          {
+            "index": 2,
+            "ray": [
+              -1,
+              0,
+              0,
+              -1
+            ],
+            "D3": "3",
+            "c2_dot_D": "6",
+            "chi_D": "9",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 6,
+            "topology_class": "dP_6"
+          },
+          {
+            "index": 3,
+            "ray": [
+              -1,
+              -1,
+              1,
+              -1
+            ],
+            "D3": "-6",
+            "c2_dot_D": "24",
+            "chi_D": "18",
+            "chi_O_D": "1",
+            "intersection_rank": 4,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 4,
+            "ray": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "D3": "-3",
+            "c2_dot_D": "30",
+            "chi_D": "27",
+            "chi_O_D": "2",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 5,
+            "ray": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "D3": "-3",
+            "c2_dot_D": "30",
+            "chi_D": "27",
+            "chi_O_D": "2",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 6,
+            "ray": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "D3": "3",
+            "c2_dot_D": "6",
+            "chi_D": "9",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 6,
+            "topology_class": "dP_6"
+          },
+          {
+            "index": 7,
+            "ray": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "D3": "15",
+            "c2_dot_D": "66",
+            "chi_D": "81",
+            "chi_O_D": "8",
+            "intersection_rank": 4,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          }
+        ]
+      },
+      "extended_kahler_cone_note": "4 triangulations share CY3 intersection ring; exact O7^3=0 leaves chi_hat=-132 < dP_6 curve-stretch floor 412.71."
+    },
+    {
+      "model_id": "CKMQV21_4_52_ModelI",
+      "source": "arXiv:2106.11964 (Model I CICY in toric 5-fold)",
+      "construction_origin": "literature_cicy",
+      "h11": 4,
+      "h21": 52,
+      "chi": -96,
+      "xi_bbhl_raw_approx": 0.23260908,
+      "architecture_class": "Swiss-cheese (3x diagonal dP_5)",
+      "frst_chambers_audited": 1,
+      "reflexive_verified": true,
+      "diagonal_dps": [
+        {
+          "label": "D2",
+          "n": 5,
+          "kappa": 4
+        },
+        {
+          "label": "D3",
+          "n": 5,
+          "kappa": 4
+        },
+        {
+          "label": "D4",
+          "n": 5,
+          "kappa": 4
+        }
+      ],
+      "k3_fibers": [],
+      "resolved_e3_sector": {
+        "surface": "2 x dP_5 (D3, D4)",
+        "n_small": 2,
+        "kappa": 4,
+        "euler_surface": 8,
+        "minimal_curve_factor_k_over_2": "2"
+      },
+      "visible_cycle_collapsed": true,
+      "involution": {
+        "involution_type": "reflection",
+        "involution_desc": "sigma: x_5 -> -x_5 (O7 on D_5 = 2D_b - D_2 - D_3 - D_4)",
+        "h11_plus": 4,
+        "h11_minus": 0,
+        "n_o3": "0",
+        "chi_o7": "88",
+        "o7_cube": "20",
+        "chi": -96,
+        "chi_hat": "-56",
+        "h21_plus": "7",
+        "h21_minus": "45",
+        "q_o_planes_cover": "-44/3",
+        "l_tadpole_local_so8_cover": "44",
+        "l_tadpole_local_so8_quotient": "22",
+        "l_tadpole_published_net_cover": "40",
+        "smooth_verified": true
+      },
+      "extended_kahler_cone_note": "Single smooth CICY chamber with 20 unimodular charts; D_2 collapsed on nef boundary (2,2,1,1)."
+    },
+    {
+      "model_id": "KS_5_251_p2_O7_big",
+      "source": "Independent KS extremal (5,251) poly #2 (chi=-492, Z2-symmetric)",
+      "construction_origin": "independent_ks_extremal",
+      "h11": 5,
+      "h21": 251,
+      "chi": -492,
+      "architecture_class": "Multi-chamber Swiss-cheese (2x disjoint diagonal dP_0) <-> K3-fibered flop",
+      "frst_chambers_audited": 5,
+      "reflexive_verified": true,
+      "diagonal_dps": [
+        {
+          "index": 0,
+          "n": 0,
+          "kappa": 9
+        },
+        {
+          "index": 3,
+          "n": 0,
+          "kappa": 9
+        }
+      ],
+      "k3_fibers": [
+        1,
+        2
+      ],
+      "resolved_e3_sector": {
+        "surface": "1 x dP_0 (D3, disjoint from O7 = D0+D4+D8)",
+        "n_small": 1,
+        "kappa": 9,
+        "euler_surface": 3,
+        "minimal_curve_is_p2_line": true
+      },
+      "visible_cycle_collapsed": false,
+      "involution": {
+        "involution_type": "reflection",
+        "involution_desc": "sigma: z_8 -> -z_8",
+        "h11_plus": 5,
+        "h11_minus": 0,
+        "o7_indices": [
+          0,
+          4,
+          8
+        ],
+        "o3_triples": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "n_o3": "1",
+        "chi_o7": "511",
+        "o7_cube": "233",
+        "chi": -492,
+        "chi_hat": "-26",
+        "h21_plus": "1",
+        "h21_minus": "250",
+        "q_o_planes_cover": "-257/3",
+        "l_tadpole_local_so8_cover": "256",
+        "l_tadpole_local_so8_quotient": "128",
+        "smooth_verified": true
+      },
+      "toric_summary": {
+        "n_rays": 9,
+        "h11_toric": 5,
+        "cone_count": 20,
+        "max_cone_det": 3,
+        "smooth_ambient": false,
+        "sr_ideal": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            1,
+            2,
+            8
+          ],
+          [
+            3,
+            6,
+            7
+          ],
+          [
+            4,
+            6,
+            7
+          ],
+          [
+            4,
+            6,
+            8
+          ],
+          [
+            1,
+            2,
+            6,
+            7
+          ]
+        ],
+        "mori_wall_count": 15,
+        "divisors": [
+          {
+            "index": 0,
+            "ray": [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "D3": "9",
+            "c2_dot_D": "-6",
+            "chi_D": "3",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 0,
+            "topology_class": "dP_0"
+          },
+          {
+            "index": 1,
+            "ray": [
+              -1,
+              -1,
+              0,
+              1
+            ],
+            "D3": "-1",
+            "c2_dot_D": "26",
+            "chi_D": "25",
+            "chi_O_D": "2",
+            "intersection_rank": 5,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 2,
+            "ray": [
+              -1,
+              -1,
+              1,
+              0
+            ],
+            "D3": "-1",
+            "c2_dot_D": "26",
+            "chi_D": "25",
+            "chi_O_D": "2",
+            "intersection_rank": 5,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 3,
+            "ray": [
+              -1,
+              -1,
+              1,
+              1
+            ],
+            "D3": "9",
+            "c2_dot_D": "-6",
+            "chi_D": "3",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 0,
+            "topology_class": "dP_0"
+          },
+          {
+            "index": 4,
+            "ray": [
+              -1,
+              -1,
+              2,
+              2
+            ],
+            "D3": "8",
+            "c2_dot_D": "-4",
+            "chi_D": "4",
+            "chi_O_D": "1",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": 1,
+            "topology_class": "dP_1"
+          },
+          {
+            "index": 5,
+            "ray": [
+              -1,
+              -1,
+              3,
+              3
+            ],
+            "D3": "0",
+            "c2_dot_D": "60",
+            "chi_D": "60",
+            "chi_O_D": "5",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 6,
+            "ray": [
+              -1,
+              2,
+              -1,
+              -1
+            ],
+            "D3": "66",
+            "c2_dot_D": "192",
+            "chi_D": "258",
+            "chi_O_D": "27",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 7,
+            "ray": [
+              0,
+              -1,
+              0,
+              0
+            ],
+            "D3": "0",
+            "c2_dot_D": "0",
+            "chi_D": "0",
+            "chi_O_D": "0",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 8,
+            "ray": [
+              1,
+              -1,
+              0,
+              0
+            ],
+            "D3": "216",
+            "c2_dot_D": "288",
+            "chi_D": "504",
+            "chi_O_D": "60",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          }
+        ]
+      },
+      "extended_kahler_cone_note": "4 FRST chambers spanning Swiss-cheese 2x dP0 and K3-fibered phases; O7=D0+D4+D8 gives L_cov=256 but collapses chi_hat=-26."
+    },
+    {
+      "model_id": "KS_6_248_p0_O7_small",
+      "source": "Independent KS extremal (6,248) unique polytope (chi=-484, Z2-symmetric)",
+      "construction_origin": "independent_ks_extremal",
+      "h11": 6,
+      "h21": 248,
+      "chi": -484,
+      "architecture_class": "Multi-chamber Swiss-cheese (2x disjoint diagonal dP_0 + dP_5) <-> K3-fibered flop",
+      "frst_chambers_audited": 13,
+      "reflexive_verified": true,
+      "diagonal_dps": [
+        {
+          "index": 0,
+          "n": 0,
+          "kappa": 9
+        },
+        {
+          "index": 3,
+          "n": 0,
+          "kappa": 9
+        }
+      ],
+      "k3_fibers": [
+        1,
+        2
+      ],
+      "resolved_e3_sector": {
+        "surface": "1 x dP_0 (D0 or D3)",
+        "n_small": 1,
+        "kappa": 9,
+        "euler_surface": 3,
+        "minimal_curve_is_p2_line": true
+      },
+      "visible_cycle_collapsed": false,
+      "involution": {
+        "involution_type": "reflection",
+        "involution_desc": "sigma: z_1 -> -z_1",
+        "h11_plus": 6,
+        "h11_minus": 0,
+        "o7_indices": [
+          1
+        ],
+        "o3_triples": [
+          [
+            0,
+            2,
+            6
+          ],
+          [
+            1,
+            3,
+            6
+          ],
+          [
+            1,
+            5,
+            6
+          ],
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            2,
+            4,
+            5
+          ],
+          [
+            2,
+            4,
+            6
+          ],
+          [
+            2,
+            5,
+            9
+          ],
+          [
+            2,
+            6,
+            9
+          ]
+        ],
+        "n_o3": "7",
+        "chi_o7": "25",
+        "o7_cube": "-1",
+        "chi": -484,
+        "chi_hat": "-486",
+        "h21_plus": "120",
+        "h21_minus": "128",
+        "q_o_planes_cover": "-23/3",
+        "l_tadpole_local_so8_cover": "16",
+        "l_tadpole_local_so8_quotient": "8",
+        "smooth_verified": true
+      },
+      "toric_summary": {
+        "n_rays": 10,
+        "h11_toric": 6,
+        "cone_count": 24,
+        "max_cone_det": 4,
+        "smooth_ambient": false,
+        "sr_ideal": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            1,
+            2,
+            7
+          ],
+          [
+            1,
+            2,
+            9
+          ],
+          [
+            3,
+            6,
+            8
+          ],
+          [
+            4,
+            6,
+            8
+          ],
+          [
+            5,
+            6,
+            8
+          ],
+          [
+            5,
+            6,
+            9
+          ],
+          [
+            1,
+            2,
+            6,
+            8
+          ]
+        ],
+        "mori_wall_count": 20,
+        "divisors": [
+          {
+            "index": 0,
+            "ray": [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "D3": "9",
+            "c2_dot_D": "-6",
+            "chi_D": "3",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 0,
+            "topology_class": "dP_0"
+          },
+          {
+            "index": 1,
+            "ray": [
+              -1,
+              -1,
+              0,
+              1
+            ],
+            "D3": "-1",
+            "c2_dot_D": "26",
+            "chi_D": "25",
+            "chi_O_D": "2",
+            "intersection_rank": 6,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 2,
+            "ray": [
+              -1,
+              -1,
+              1,
+              0
+            ],
+            "D3": "-1",
+            "c2_dot_D": "26",
+            "chi_D": "25",
+            "chi_O_D": "2",
+            "intersection_rank": 6,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 3,
+            "ray": [
+              -1,
+              -1,
+              1,
+              1
+            ],
+            "D3": "9",
+            "c2_dot_D": "-6",
+            "chi_D": "3",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 0,
+            "topology_class": "dP_0"
+          },
+          {
+            "index": 4,
+            "ray": [
+              -1,
+              -1,
+              2,
+              2
+            ],
+            "D3": "8",
+            "c2_dot_D": "-4",
+            "chi_D": "4",
+            "chi_O_D": "1",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": 1,
+            "topology_class": "dP_1"
+          },
+          {
+            "index": 5,
+            "ray": [
+              -1,
+              -1,
+              3,
+              3
+            ],
+            "D3": "0",
+            "c2_dot_D": "60",
+            "chi_D": "60",
+            "chi_O_D": "5",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 6,
+            "ray": [
+              -1,
+              1,
+              -1,
+              -1
+            ],
+            "D3": "4",
+            "c2_dot_D": "4",
+            "chi_D": "8",
+            "chi_O_D": "1",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": 5,
+            "topology_class": "dP_5"
+          },
+          {
+            "index": 7,
+            "ray": [
+              -1,
+              2,
+              -1,
+              -1
+            ],
+            "D3": "56",
+            "c2_dot_D": "188",
+            "chi_D": "244",
+            "chi_O_D": "25",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 8,
+            "ray": [
+              0,
+              -1,
+              0,
+              0
+            ],
+            "D3": "8",
+            "c2_dot_D": "-4",
+            "chi_D": "4",
+            "chi_O_D": "1",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": 1,
+            "topology_class": "dP_1"
+          },
+          {
+            "index": 9,
+            "ray": [
+              1,
+              -1,
+              0,
+              0
+            ],
+            "D3": "216",
+            "c2_dot_D": "288",
+            "chi_D": "504",
+            "chi_O_D": "60",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          }
+        ]
+      },
+      "extended_kahler_cone_note": "13 FRST chambers spanning 2x diagonal dP0 + non-diagonal dP5 <-> K3-fibered phases. sigma(z1) has O7^3=-1 -> chi_hat=-486 (DEEPENS |chi|!), but L_cov=16."
+    },
+    {
+      "model_id": "KS_6_248_p0_O7_big",
+      "source": "Independent KS extremal (6,248) unique polytope (chi=-484, Z2-symmetric)",
+      "construction_origin": "independent_ks_extremal",
+      "h11": 6,
+      "h21": 248,
+      "chi": -484,
+      "architecture_class": "Multi-chamber Swiss-cheese (2x disjoint diagonal dP_0 + dP_5) <-> K3-fibered flop",
+      "frst_chambers_audited": 13,
+      "reflexive_verified": true,
+      "diagonal_dps": [
+        {
+          "index": 0,
+          "n": 0,
+          "kappa": 9
+        },
+        {
+          "index": 3,
+          "n": 0,
+          "kappa": 9
+        }
+      ],
+      "k3_fibers": [
+        1,
+        2
+      ],
+      "resolved_e3_sector": {
+        "surface": "1 x dP_0 (D3, disjoint from O7=D0+D4+D9)",
+        "n_small": 1,
+        "kappa": 9,
+        "euler_surface": 3,
+        "minimal_curve_is_p2_line": true
+      },
+      "visible_cycle_collapsed": false,
+      "involution": {
+        "involution_type": "reflection",
+        "involution_desc": "sigma: z_9 -> -z_9",
+        "h11_plus": 6,
+        "h11_minus": 0,
+        "o7_indices": [
+          0,
+          4,
+          9
+        ],
+        "o3_triples": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            6
+          ],
+          [
+            3,
+            4,
+            6
+          ],
+          [
+            4,
+            5,
+            6
+          ]
+        ],
+        "n_o3": "1",
+        "chi_o7": "511",
+        "o7_cube": "233",
+        "chi": -484,
+        "chi_hat": "-18",
+        "h21_plus": "0",
+        "h21_minus": "248",
+        "q_o_planes_cover": "-257/3",
+        "l_tadpole_local_so8_cover": "256",
+        "l_tadpole_local_so8_quotient": "128",
+        "smooth_verified": true
+      },
+      "toric_summary": {
+        "n_rays": 10,
+        "h11_toric": 6,
+        "cone_count": 24,
+        "max_cone_det": 4,
+        "smooth_ambient": false,
+        "sr_ideal": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            1,
+            2,
+            4
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            1,
+            2,
+            7
+          ],
+          [
+            1,
+            2,
+            9
+          ],
+          [
+            3,
+            6,
+            8
+          ],
+          [
+            4,
+            6,
+            8
+          ],
+          [
+            5,
+            6,
+            8
+          ],
+          [
+            5,
+            6,
+            9
+          ],
+          [
+            1,
+            2,
+            6,
+            8
+          ]
+        ],
+        "mori_wall_count": 20,
+        "divisors": [
+          {
+            "index": 0,
+            "ray": [
+              -1,
+              -1,
+              0,
+              0
+            ],
+            "D3": "9",
+            "c2_dot_D": "-6",
+            "chi_D": "3",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 0,
+            "topology_class": "dP_0"
+          },
+          {
+            "index": 1,
+            "ray": [
+              -1,
+              -1,
+              0,
+              1
+            ],
+            "D3": "-1",
+            "c2_dot_D": "26",
+            "chi_D": "25",
+            "chi_O_D": "2",
+            "intersection_rank": 6,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 2,
+            "ray": [
+              -1,
+              -1,
+              1,
+              0
+            ],
+            "D3": "-1",
+            "c2_dot_D": "26",
+            "chi_D": "25",
+            "chi_O_D": "2",
+            "intersection_rank": 6,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 3,
+            "ray": [
+              -1,
+              -1,
+              1,
+              1
+            ],
+            "D3": "9",
+            "c2_dot_D": "-6",
+            "chi_D": "3",
+            "chi_O_D": "1",
+            "intersection_rank": 1,
+            "is_diagonal_dp": true,
+            "dp_degree": 0,
+            "topology_class": "dP_0"
+          },
+          {
+            "index": 4,
+            "ray": [
+              -1,
+              -1,
+              2,
+              2
+            ],
+            "D3": "8",
+            "c2_dot_D": "-4",
+            "chi_D": "4",
+            "chi_O_D": "1",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": 1,
+            "topology_class": "dP_1"
+          },
+          {
+            "index": 5,
+            "ray": [
+              -1,
+              -1,
+              3,
+              3
+            ],
+            "D3": "0",
+            "c2_dot_D": "60",
+            "chi_D": "60",
+            "chi_O_D": "5",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 6,
+            "ray": [
+              -1,
+              1,
+              -1,
+              -1
+            ],
+            "D3": "4",
+            "c2_dot_D": "4",
+            "chi_D": "8",
+            "chi_O_D": "1",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": 5,
+            "topology_class": "dP_5"
+          },
+          {
+            "index": 7,
+            "ray": [
+              -1,
+              2,
+              -1,
+              -1
+            ],
+            "D3": "56",
+            "c2_dot_D": "188",
+            "chi_D": "244",
+            "chi_O_D": "25",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          },
+          {
+            "index": 8,
+            "ray": [
+              0,
+              -1,
+              0,
+              0
+            ],
+            "D3": "8",
+            "c2_dot_D": "-4",
+            "chi_D": "4",
+            "chi_O_D": "1",
+            "intersection_rank": 2,
+            "is_diagonal_dp": false,
+            "dp_degree": 1,
+            "topology_class": "dP_1"
+          },
+          {
+            "index": 9,
+            "ray": [
+              1,
+              -1,
+              0,
+              0
+            ],
+            "D3": "216",
+            "c2_dot_D": "288",
+            "chi_D": "504",
+            "chi_O_D": "60",
+            "intersection_rank": 3,
+            "is_diagonal_dp": false,
+            "dp_degree": null,
+            "topology_class": "other"
+          }
+        ]
+      },
+      "extended_kahler_cone_note": "EXACT SAME CY3 (6,248) under sigma(z9): O7=D0+D4+D9 gives L_cov=256, but O7^3=233 wipes out |chi_hat| from 484 to 18."
+    }
+  ]
+}

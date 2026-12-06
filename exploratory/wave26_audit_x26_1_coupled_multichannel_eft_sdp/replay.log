@@ -1,0 +1,27 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+  -j, --threads=num      number of threads used to process lean files
+Lean invoked with -j1
+Python 3.13.7
+=== Stage W4 PARITY PASS in 31.738s: grade=CERTIFIED, theorems=30 (14 axiom-free), axioms=['Quot.sound', 'propext'], mutations=10/10 ===
+REPRODUCE CHECK PASS: verdict=W26_1_COUPLED_MULTICHANNEL_CERTIFIED | stages={'W1': 'CERTIFIED', 'W2': 'CERTIFIED', 'W3': 'CERTIFIED', 'W4': 'CERTIFIED', 'W5': 'CERTIFIED'} | l1_open_01_closed=True | l1_open_05_closed=True | leaf_tamper=133/133 (100%) | link1_full_pass_claimed=False | spend=$0
+reproduce exit 0
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- /Users/ricfulop/Library/Caches/uv/builds-v0/.tmpxrzr2h/bin/python
+rootdir: /private/tmp/w26-x261.cOz3Z8XR/pinned
+collecting ... collected 10 items
+
+exploratory/wave26_1_coupled_multichannel_eft_sdp/test_gate.py::test_design_gate_strict_json_and_hygiene PASSED [ 10%]
+exploratory/wave26_1_coupled_multichannel_eft_sdp/test_gate.py::test_all_five_verdict_classes_reachable PASSED [ 20%]
+exploratory/wave26_1_coupled_multichannel_eft_sdp/test_gate.py::test_live_grade_flips_and_fail_closed_guards PASSED [ 30%]
+exploratory/wave26_1_coupled_multichannel_eft_sdp/test_w26_1_full.py::test_frozen_task0_and_upstream_pins PASSED [ 40%]
+exploratory/wave26_1_coupled_multichannel_eft_sdp/test_w26_1_full.py::test_w1_hgamma_closure_and_sm_loops PASSED [ 50%]
+exploratory/wave26_1_coupled_multichannel_eft_sdp/test_w26_1_full.py::test_w2_coupled_multichannel_sdp_and_controls PASSED [ 60%]
+exploratory/wave26_1_coupled_multichannel_eft_sdp/test_w26_1_full.py::test_w3_uv_eft_gate_suite_and_fail_closed_edge_cases PASSED [ 70%]
+exploratory/wave26_1_coupled_multichannel_eft_sdp/test_w26_1_full.py::test_w4_lean_pure_init_zero_classical_choice_and_mutations PASSED [ 80%]
+exploratory/wave26_1_coupled_multichannel_eft_sdp/test_w26_1_full.py::test_w5_figures_hygiene_and_reproduce_check PASSED [ 90%]
+exploratory/wave26_1_coupled_multichannel_eft_sdp/test_w26_1_full.py::test_every_graded_scalar_leaf_tamper_100pct PASSED [100%]
+
+======================== 10 passed in 60.70s (0:01:00) =========================
+pytest exit 0
+=== Stage W4 PARITY PASS in 31.747s: grade=CERTIFIED, theorems=30 (14 axiom-free), axioms=['Quot.sound', 'propext'], mutations=10/10 ===
+Lean verification exit 0

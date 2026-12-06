@@ -1,0 +1,185 @@
+{
+  "schema_version": "wave26-3A-design-gate/1",
+  "track": "wave26_3A_low_h11_neg_chi_lvs_sm",
+  "track_code": "W26-3A",
+  "branch": "research/wave26-3A-low-h11-neg-chi-lvs-sm-2026-12-06",
+  "baseline_commit": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "quarantined_non_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "core_link": "Link 3A (Low-h11 chi<0 Type IIB Swiss-Cheese/Fibered LVS + 3-Gen Chiral SM) with Day-0 Link 4 Scoring",
+  "objective": "Invert Wave 25 high-h11 (chi > 0) equal-Pfaffian/LVS obstructions (B8b, B8d, B8e, B9, B10) by constructing and rigorously auditing real reflexive Calabi-Yau threefolds with h11 in {2, 3, 4, 5, 6} and chi < 0 (xi_BBHL > 0) possessing Swiss-cheese or K3-fibered diagonal dP_n / P2 blow-up structure, checking exact toric/orientifold geometry, full LVS Kahler+fiber+axion+uplift stabilization and real scalar mass-squared Hessians, explicit 3-generation chiral SM stacks on the exact same CY3 and involution, and Day-0 Link 4 scoring against frozen Wave 25 E-Matrix / E-Schema bounds.",
+  "compute_policy": {
+    "local_cpu_only": true,
+    "remote_spend_usd": 0,
+    "tracked_runs_count": 0,
+    "max_cpu_threads": 1,
+    "nice_level": 19
+  },
+  "pinned_upstream_references": {
+    "wave25_E_matrix_commit": "9c66164d3fbeca5d51146942510cc0497871722f",
+    "wave25_E_matrix_classifier_sha256": "27b666c5becefdc4032e5a7cd862a516f758ea5c6bc6f6c057a65d7bc83bc7cb",
+    "wave25_E_schema_commit": "4986069a1aeb6ec422316f3a780688db919adb35",
+    "wave25_E_schema_rule_version": "3.3.18",
+    "ks_alltoric_hodge_sha256": "5101f5a8f98b664c70424b2aaf9846c15121207bea4d57e389adf98984fd0038"
+  },
+  "primary_literature_sources": [
+    {
+      "id": "BMP07",
+      "arxiv": "0711.3389",
+      "role": "Chirality vs moduli stabilization tension on Swiss-cheese CY3 orientifolds (P4_[1,3,3,3,5][15])"
+    },
+    {
+      "id": "CCQ08",
+      "arxiv": "0805.1029",
+      "role": "General LVS and string-loop stabilization on P4_[1,1,1,6,9][18], P4_[1,1,2,2,6][12], and 3-modulus K3 fibrations"
+    },
+    {
+      "id": "CMV11",
+      "arxiv": "1110.3333",
+      "role": "Global chiral magnetized-D7 models on K3-fibered h11=4 CY3 with diagonal dP7"
+    },
+    {
+      "id": "CKMQV12",
+      "arxiv": "1206.5237",
+      "role": "Global embedding of D-branes at dP0 (Sec. 3) and dP8 (App. A) singularities with LVS and h11>=9 hypercharge/U(1) theorem (Sec. 5)"
+    },
+    {
+      "id": "CKMQV13",
+      "arxiv": "1304.0022",
+      "role": "Connected flavor D7-branes + fractional D3 at dP0 Left-Right 3-generation model with LVS"
+    },
+    {
+      "id": "CKKMQV13",
+      "arxiv": "1312.0014",
+      "role": "Explicit complex-structure flux vacuum + dP6 Swiss-cheese LVS (h11=4, chi=-132)"
+    },
+    {
+      "id": "CGMPQV17",
+      "arxiv": "1706.06128",
+      "role": "Global orientifolded dP0 quiver on (4,214) CY3 under Z->-Z reflection with T-brane uplift"
+    },
+    {
+      "id": "CCDGMS17",
+      "arxiv": "1709.01518",
+      "role": "Chiral global embedding of Fibre Inflation on K3-fibered h11=4 CY3 (main and App. A)"
+    },
+    {
+      "id": "CKMQV21",
+      "arxiv": "2106.11964",
+      "role": "Standard Model quiver at orientifolded dP5 singularity on (4,52) CICY (Model I)"
+    },
+    {
+      "id": "GHSV22",
+      "arxiv": "2202.04087",
+      "role": "LVS parametric tadpole constraint for warped-throat anti-D3 dS uplift"
+    },
+    {
+      "id": "CGLP24",
+      "arxiv": "2412.08723",
+      "role": "Chiral global embedding of Fibre Inflation with anti-D3 uplift on KS #1334 (4,110) CY3"
+    },
+    {
+      "id": "JUN26",
+      "arxiv": "2609.35985",
+      "role": "Control problem, chi_hat O7-shift, and warping bound lambda_W for T-brane LVS dS uplift"
+    }
+  ],
+  "frozen_physics_thresholds": {
+    "allowed_h11_set": [2, 3, 4, 5, 6],
+    "require_negative_chi": true,
+    "min_large_volume_V": "1000",
+    "max_weak_coupling_gs": "3/10",
+    "min_curve_volume_string_frame": "1",
+    "min_small_divisor_stretch_ref": "2",
+    "max_alpha_prime_ratio_xi_hat_over_2V": "1/10",
+    "max_warping_proxy_lambda_W": "1/2",
+    "require_strict_positive_full_hessian_for_ds": true,
+    "require_exact_3_generations": true,
+    "require_exact_massless_hypercharge": true,
+    "require_zero_lethal_chiral_exotics": true,
+    "require_zero_extra_massless_u1": true,
+    "require_freed_witten_cancellation": true,
+    "require_tadpole_clearance_q_le_L": true,
+    "forbid_fabricated_proxy_spectrum": true,
+    "pi_enclosure": ["314159265/100000000", "314159266/100000000"],
+    "zeta3_enclosure": ["120205690/100000000", "120205691/100000000"],
+    "independent_crosscheck_max_rel_err": "1/1000000000",
+    "min_lean_mutations_rejected": 6
+  },
+  "frozen_link4_thresholds": {
+    "proton_dim6_sk_min_yr": "2.4e34",
+    "proton_dim5_sk_min_yr": "5.9e33",
+    "bk18_r005_max_95": "0.036",
+    "pr4_beta_iso_max_95": "0.0245",
+    "thermal_dneff_max_95": "0.17",
+    "bhsr_smbh_band_eV": ["2.6e-21", "9.6e-17"],
+    "bhsr_stellar_band_eV": ["1e-14", "1e-10"],
+    "bhsr_smbh_fa_floor_GeV": "1e15",
+    "short_range_alpha_min": "1",
+    "short_range_lambda_um_open_lo": "38.6",
+    "short_range_lambda_um_closed_hi": "100"
+  },
+  "tasks": {
+    "T1_toric_orientifold_and_ks_census": {
+      "description": "Exact toric geometry, Mori/Kahler cones, intersection rings, c2, smooth O3/O7 involutions, D3 tadpoles, and KS h11 in {2..6} census",
+      "allowed_grades": [
+        "PASS_EXACT_CORPUS",
+        "PARTIAL_OR_OPEN",
+        "FAIL_GEOMETRY"
+      ]
+    },
+    "T2_lvs_hessian_control_and_uplift": {
+      "description": "Full LVS Kahler+fiber+axion stabilization, curve-volume stretch t^i_str > 1, exact real scalar mass-squared Hessian, and AdS vs controlled dS uplift",
+      "allowed_grades": [
+        "PASS_CONTROLLED_DS_FULL_HESSIAN",
+        "PASS_CONTROLLED_ADS_SAXION_ONLY_OR_AXION_FLAT",
+        "OBSTRUCTED_CONTROL_OR_UPLIFT",
+        "OPEN"
+      ]
+    },
+    "T3_chiral_sm_stack_same_cy3": {
+      "description": "Explicit 3-generation chiral SM stack (fractional D3 at dPn or magnetized D7) on the exact same CY3 + involution with massless hypercharge, Freed-Witten, tadpole, light Higgs, zero lethal exotics, and zero extra massless U(1)s",
+      "allowed_grades": [
+        "PASS_EXACT_3GEN_SM_SAME_CY3",
+        "PARTIAL_EXOTIC_OR_HIGGSING_ONLY",
+        "OBSTRUCTED_SM_VS_STABILIZATION_CONFLICT",
+        "OPEN"
+      ]
+    },
+    "T4_link4_day0_scoring": {
+      "description": "Day-0 Link 4 scoring of derived physical scales against frozen Wave 25 E-Matrix / E-Schema v3.3.18 bounds (zero fabricated proxies)",
+      "allowed_grades": [
+        "SURVIVES_DAY0_DERIVED",
+        "EXCLUDED_DAY0_DERIVED",
+        "UNRESOLVED_OR_OPEN_FAIL_CLOSED",
+        "OPEN"
+      ]
+    },
+    "T5_independent_crosscheck_and_lean": {
+      "description": "Independent cross-check (<=1e-9 rel error) and pure-Init Lean 4.36.0 certificate (0 warnings, 0 sorry, 0 Classical.choice, 0 native_decide, >=6 live mutations rejected)",
+      "allowed_grades": [
+        "PASS",
+        "FAIL",
+        "OPEN"
+      ]
+    },
+    "T6_reproducibility_figures_and_hygiene": {
+      "description": "Deterministic reproduce.py --check in repo and scratch mirror, 300-dpi Arial PNG+PDF figures, strict RFC-8259 JSON, zero banned tokens, zero hardcoded user paths, 100% pytest -W error",
+      "allowed_grades": [
+        "PASS",
+        "FAIL",
+        "OPEN"
+      ]
+    }
+  },
+  "verdict_classes": [
+    "PASS_LOW_H11_LVS_SM_DS_DAY0",
+    "CONDITIONAL_ADS_OR_LINK4_OPEN",
+    "DAY0_EXCLUDED_ON_LINK4",
+    "SCOPED_OBSTRUCTION_LOW_H11_SM_VS_LVS",
+    "INCOMPLETE_OR_FAILED_VERIFICATION"
+  ]
+}

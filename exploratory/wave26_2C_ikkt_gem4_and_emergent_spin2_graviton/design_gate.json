@@ -1,0 +1,29 @@
+{
+  "track": "W26-2C",
+  "baseline": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "gem": {
+    "scope": "Extend every inherited ten-dimensional chart to order 4. Restricted Euclidean extrema alone cannot certify Lorentzian selection.",
+    "dimensions": [2, 3, 4, 5, 6, 7],
+    "orders": [3, 4],
+    "pms_residual_max": 1e-25,
+    "compact_extent_window": [0.075, 0.22],
+    "width_definition": "Largest sampled common log-covariance radius whose cumulative maximum absolute free-energy deviation is <= f_tolerance along axes and all corners, with no intervening Pfaffian zero. This is a sampled directional width.",
+    "radius_increment": 0.001,
+    "radius_max": 0.2,
+    "f_tolerance": 0.05,
+    "width_min": 0.05,
+    "order_shift_max": 0.25,
+    "log_covariance_shift_max": 0.35,
+    "continuation_steps": 200,
+    "continuation_max_step": 0.12,
+    "stability_rule": "Same-chart qualified endpoint at each order with positive strictly extended extents, window and width satisfied, connected by the sampled PMS homotopy, with both order shifts within threshold."
+  },
+  "gravity": {
+    "scope": "One common on-shell Lorentzian product background with an independently derived full reduced quadratic operator and stable compact sector.",
+    "ward_relative_residual_max": 1e-10,
+    "higher_spin_gap_min_m_over_H": 10,
+    "higher_spin_gap_rule": "Requires the smallest physical pole gap across the tower in the claimed regime or an exact decoupling proof in sourced observables. A compact Laplacian gap does not supply this value."
+  },
+  "verdicts": ["HOLD", "GEM-ONLY", "GRAVITY-ONLY", "GEM-AND-GRAVITY", "LINK2-FULL-PASS"],
+  "policy": "GEM denotes a verified restricted-order audit. GRAVITY requires the complete healthy sourced IR sector. Full pass requires both plus certified dynamical Lorentzian selection of the same background."
+}

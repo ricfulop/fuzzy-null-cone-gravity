@@ -1,0 +1,41 @@
+{
+  "baseline": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "compute": {
+    "host": "100.76.107.42",
+    "cloud_usd": 0,
+    "max_load1": 14.0,
+    "min_available_gb": 2.0,
+    "memory_safety_factor": 2.0,
+    "submission_deadline_seconds": 900
+  },
+  "gpu_kernel": {
+    "sizes": [3, 4, 5, 6, 8],
+    "fp64_max_scaled_residual": 1e-12,
+    "fixed_case_counts": {"4": 9, "5": 5},
+    "reference_su5_cpu_seconds_per_sweep": 0.5966
+  },
+  "phase_refinement": {
+    "step_divisors": [1, 2, 4],
+    "phase_increment_threshold_rad": 1.5707963267948966,
+    "max_jump_fraction": 0.01,
+    "min_paired_trajectories_per_start": 24,
+    "starts": ["spread", "near-commuting"]
+  },
+  "density": {
+    "sizes": [4, 5],
+    "references": {"4": [0.5239, 0.0103], "5": [0.2137, 0.0275]},
+    "max_combined_z": 3,
+    "min_efficiency_gain": 1,
+    "min_independent_replicas": 4,
+    "requires_frozen_bias_and_held_out_production": true
+  },
+  "lorentzian": {
+    "sizes": [4, 5],
+    "requires_real_pfaffian": true,
+    "requires_bosonic_control": true,
+    "requires_two_regulators": true,
+    "max_control_residual": 1e-10,
+    "min_weight_snr": 3
+  },
+  "link2_full_pass_granted": false
+}

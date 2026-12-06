@@ -1,0 +1,24 @@
+{
+  "audit": "X26-1",
+  "base": "86058231da7fe02bdb454ce7ff76a36a8bbbe6a9",
+  "target": "ab0ae252909ea3676fcc61daf1d6cb4ac542625e",
+  "target_freeze": "0ca79154fda28b8706021c386b576ce8e82e6bbc",
+  "positive_ancestor": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "excluded_ancestors": ["c3c4dca", "a0a5f68", "417c8be"],
+  "execution": "Serial local CPU with single-thread settings, separate pinned target checkout, external scratch logs, no tracked jobs or publication.",
+  "probes": {
+    "provenance": "Full path and byte comparison against target mirror, both frozen blobs and ancestry. Check pinned Wave 25 input correspondence where available.",
+    "target_replay": "Run reproduce.py --check, isolated pytest with warnings-as-errors and no cache provider, and explicitly select Lean 4.36.0 for build, axioms and live mutation audit.",
+    "bounds": "Recover coefficients from exact inputs, evaluate ratios, verify comparator from versioned paper, and distinguish leading logs, finite offsets and physical admissibility.",
+    "moments_and_signs": "Use beta-function moments for phi_univ, reconstruct the weighted B2/B3 beta-squared term, and trace reference conventions and crossing/sign conventions.",
+    "continuum": "Independently reconstruct signed kernels, evaluate principal determinants per zone at interior points and seams, check limiting cases and crossing terms. Use precision/order convergence or interval enclosures, identify which evidence is sampled and which is exhaustive. Inspect theorem/certificate connection and physical basis/normalizations.",
+    "cutoff": "Use independent terminating Jacobi series with rigorous arithmetic to verify both witness endpoints and gap. Attempt independent all-channel lower-endpoint interval verification on J <= 200.",
+    "gate": "Exercise live gate in a separate black-box process. Include normal accept, single-channel reject, coupled-only reject, boundary/Planckian, malformed/nonfinite, finite input overflow, and strict output checks."
+  },
+  "severity": {
+    "CRITICAL": "A core mathematical or physical claim has a verified counterexample, or essential provenance is invalid.",
+    "MAJOR": "A material correction, coverage gap, or failure of advertised behavior, without a verified counterexample to a core bound.",
+    "MINOR": "A reproducible documentation, rounding, or limited tooling discrepancy."
+  },
+  "precedence": ["REFUTED", "AMENDED", "CONFIRMED_WITH_NOTES", "CONFIRMED"]
+}

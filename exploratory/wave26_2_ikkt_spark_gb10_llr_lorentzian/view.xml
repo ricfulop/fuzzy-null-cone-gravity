@@ -1,0 +1,5 @@
+<signal name="load1" label="One-minute host load" digits="2" />
+<signal name="gpu_cli" label="GPU query" labels='{"1":"available","0":"unavailable"}' />
+<view headline="gpu_cli load1">
+  <stats of="gpu_cli load1" />
+</view>

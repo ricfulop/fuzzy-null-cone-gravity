@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "track_id": "W26-3E",
+  "title": "Explicit Geometric (2,2) Hodge Class Realization for Smooth Non-Toric Z_2 F-Theory Fourfolds (C1b Follow-On)",
+  "date_utc": "2026-12-06",
+  "branch_name": "research/wave26-3E-c1b-nontoric-hodge-flux-2026-12-06",
+  "origin_main_commit": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "upstream_c1b_readonly_commit": "4c4cf0f32ce33651155a0585ecb9c1aa395eab90",
+  "quarantined_non_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "allowed_verdicts": [
+    "GEOMETRIC_FLUX_REALIZED_PASS",
+    "SCOPED_OBSTRUCTION",
+    "GATE_ERROR"
+  ],
+  "allowed_hodge_components": [
+    "vertical",
+    "remainder",
+    "horizontal_algebraic"
+  ],
+  "allowed_geometric_construction_types": [
+    "divisor_intersection",
+    "matter_surface",
+    "split_curve_p1_fibration",
+    "hypercharge_p1_fibration",
+    "complete_intersection_surface",
+    "cicy_or_del_pezzo_surface"
+  ],
+  "forbidden_construction_types": [
+    "abstract_unimodular_lattice",
+    "unmarked_lattice",
+    "proxy_arithmetic",
+    "claimed_nonvertical_without_cycle"
+  ],
+  "allowed_obstruction_codes": [
+    "FW_C2_PARITY_MOD8_OBSTRUCTION",
+    "FRACTIONAL_TADPOLE_PRIME_OBSTRUCTION",
+    "VERTICAL_RANK2_NO_INTEGRAL_SOLUTION",
+    "GEOMETRIC_CYCLE_SPAN_NO_SOLUTION",
+    "SMOOTHNESS_OR_ENHANCEMENT_OBSTRUCTION",
+    "HYPERCHARGE_EXOTIC_OR_MASS_OBSTRUCTION",
+    "FIXED_BASE_COMPONENT_OBSTRUCTION",
+    "NO_NONVERTICAL_CHIRAL_ESCAPE_IN_SCOPED_FAMILIES"
+  ],
+  "pinned_target_bases": {
+    "B0_BlGamma_Blp_P3_dP2": {
+      "short_id": "B0",
+      "h11_B": 3,
+      "img_rank_S": 2,
+      "dp_n": 2,
+      "chi_Y4": "3294",
+      "chi_over_24": "549/4",
+      "c2_sq_hrr": "1578",
+      "c2_sq_mod_8": 2,
+      "h22_vert_rank": 16,
+      "five_M_upper": [26, 24, 0, 44, 3, 36],
+      "G4_alg_squared": "2340/1123",
+      "n_D3_without_hypercharge": "611847/4492"
+    },
+    "B5_BlL3_B0_dP3": {
+      "short_id": "B5",
+      "h11_B": 4,
+      "img_rank_S": 3,
+      "dp_n": 3,
+      "chi_Y4": "2838",
+      "chi_over_24": "473/4",
+      "c2_sq_hrr": "1426",
+      "c2_sq_mod_8": 2,
+      "h22_vert_rank": 22,
+      "five_M_upper": [26, 24, 0, 38, 3, 36],
+      "G4_alg_squared": "2340/811",
+      "n_D3_without_hypercharge": "378923/3244"
+    },
+    "B6_BlL4_BlL3_B0_dP4": {
+      "short_id": "B6",
+      "h11_B": 5,
+      "img_rank_S": 4,
+      "dp_n": 4,
+      "chi_Y4": "2382",
+      "chi_over_24": "397/4",
+      "c2_sq_hrr": "1274",
+      "c2_sq_mod_8": 2,
+      "h22_vert_rank": 28,
+      "five_M_upper": [26, 24, 0, 32, 3, 36],
+      "G4_alg_squared": "2340/499",
+      "n_D3_without_hypercharge": "193423/1996"
+    },
+    "B7_BlL4_BlL3_B0_dP4_FlatOptB": {
+      "short_id": "B7",
+      "h11_B": 5,
+      "img_rank_S": 4,
+      "dp_n": 4,
+      "chi_Y4": "2184",
+      "chi_over_24": "91",
+      "c2_sq_hrr": "1208",
+      "c2_sq_mod_8": 0,
+      "h22_vert_rank": 28,
+      "five_M_upper": [32, 30, 0, 38, 3, 36],
+      "G4_alg_squared": "360/77",
+      "n_D3_without_hypercharge": "6827/77"
+    }
+  },
+  "required_chiralities": {
+    "chi_10": "3",
+    "chi_5bar_M": "3",
+    "chi_H_C1": "0",
+    "chi_H_C2": "0",
+    "su5_cubic_anomaly": "0"
+  },
+  "required_hypercharge_decoupling": {
+    "c_squared": -2,
+    "c_perp_pic_B": true,
+    "c_dot_T10": 0,
+    "c_dot_M5": 0,
+    "abs_c_dot_C1": 1,
+    "stueckelberg_massless_required": true,
+    "allowed_hypercharge_norm_families": [
+      "12*k^2/5",
+      "60*k^2"
+    ]
+  },
+  "lean_requirements": {
+    "lean_version": "4.36.0",
+    "zero_imports": true,
+    "zero_sorry_and_forbidden_tokens": true,
+    "allowed_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "min_theorem_count": 14,
+    "min_live_mutations_killed": 8
+  },
+  "figure_requirements": {
+    "dpi": 300,
+    "arial_only_pdffonts_verified": true,
+    "forbidden_font_substrings": [
+      "DejaVu",
+      "Helvetica",
+      "Type 3",
+      "Computer Modern",
+      "CMBX",
+      "CMMI",
+      "CMR",
+      "CMSY",
+      "Nimbus"
+    ]
+  },
+  "guardrails": {
+    "link4_status_required": "OPEN",
+    "remote_spend_usd_max": 0,
+    "tracked_runs_max": 0,
+    "reject_unmarked_abstract_lattice": true,
+    "mandatory_non_overclaiming_flags": {
+      "link3_full_pass_claimed": false,
+      "link4_gate5_claimed": false,
+      "dim5_proton_decay_protected_by_z2": false,
+      "moduli_stabilization_claimed": false,
+      "c3_yukawa_rank3_claimed": false
+    }
+  }
+}

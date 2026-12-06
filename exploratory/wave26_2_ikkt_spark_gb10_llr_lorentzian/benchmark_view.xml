@@ -1,0 +1,9 @@
+<signal name="load1" label="One-minute host load" digits="2" />
+<signal name="gpu_cli" label="GPU query" labels='{"1":"available","0":"unavailable"}' />
+<signal name="N" label="Matrix size" />
+<signal name="bits" label="Precision (bits)" />
+<signal name="median_s" label="Median sweep wall time" unit="s" digits="4" better="lower" />
+<view headline="median_s gpu_cli load1">
+  <stats of="median_s gpu_cli load1" />
+  <table name="kernel" columns="N bits median_s" />
+</view>
