@@ -1,0 +1,143 @@
+{
+  "schema_version": "wave25-a3g-g3-lean-v1",
+  "unit_id": "G3_lean4_formalization",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_source_relpath": "lean/A3gHpsiAllSpin.lean",
+  "lean_source_sha256": "267c7bc23ec017201e07c3f1df69eaba9c825b512e77fd0286262f2f87f527fc",
+  "pure_init_zero_imports": true,
+  "forbidden_token_hits": {},
+  "compiles_clean": true,
+  "zero_warnings": true,
+  "zero_sorry_and_forbidden": true,
+  "theorem_count": 27,
+  "zero_axiom_theorem_count": 11,
+  "allowed_axioms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "observed_axioms_union": [
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms_subset_allowed": true,
+  "zero_classical_choice": true,
+  "theorem_axioms": {
+    "thm01_beta3_weights_pos": [
+      "Quot.sound",
+      "propext"
+    ],
+    "thm02_beta3_unit_sum": [
+      "Quot.sound",
+      "propext"
+    ],
+    "thm03_beta3_mean_r_strict_lt_three_halves": [
+      "Quot.sound",
+      "propext"
+    ],
+    "thm04_beta3_second_moment_exact": [
+      "Quot.sound",
+      "propext"
+    ],
+    "thm05_beta5_weights_pos": [
+      "Quot.sound",
+      "propext"
+    ],
+    "thm06_beta5_unit_sum": [
+      "Quot.sound",
+      "propext"
+    ],
+    "thm07_beta5_mean_r_strict_lt_five_halves": [
+      "Quot.sound",
+      "propext"
+    ],
+    "thm08_beta5_second_moment_exact": [
+      "Quot.sound",
+      "propext"
+    ],
+    "thm09_inv_cube_tangent_identity": [
+      "Quot.sound",
+      "propext"
+    ],
+    "thm10_inv_cube_tangent_nonneg": [
+      "Quot.sound",
+      "propext"
+    ],
+    "thm11_jensen_boost_beta3_and_beta5": [
+      "Quot.sound",
+      "propext"
+    ],
+    "thm12_seam_k55_exact_weights_beta3": [],
+    "thm13_ir_kernel_ortho_unit_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "thm14_ir_kernel_pure_unit_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "thm15_integer_cube_H0_over_me_pure_and_ortho": [],
+    "thm16_integer_cube_1e10_pure_and_ortho": [],
+    "thm17_integer_cube_1e6_pure_and_ortho": [],
+    "thm18_hpsi_dominates_a5_binding_all_3_scales": [],
+    "thm19_raw_cutoff_transfer_and_a5_rescale_safe": [
+      "propext"
+    ],
+    "thm20_tail_crossover_branch_bounds": [
+      "propext"
+    ],
+    "thm21_j0_4_exact_alternating_upper_bound": [],
+    "thm22_strict_separation_below_naive_ring_all_3_scales": [],
+    "thm23_seam_k55_exact_bracket": [],
+    "thm24_reducer_link1_never_granted": [],
+    "thm25_reducer_any_fail_forces_fail": [
+      "propext"
+    ],
+    "thm26_reducer_all_five_classes_reachable_and_sound": [],
+    "thm27_low_btilde_floor_and_theoretical_aeff_caps": []
+  },
+  "mutations_total": 8,
+  "mutations_killed": 8,
+  "mutation_results": [
+    {
+      "mutation_id": "M1_beta3_sum_perturbed",
+      "killed": true,
+      "lean_returncode": 1
+    },
+    {
+      "mutation_id": "M2_beta5_second_moment_perturbed",
+      "killed": true,
+      "lean_returncode": 1
+    },
+    {
+      "mutation_id": "M3_tangent_coeff_corrupted",
+      "killed": true,
+      "lean_returncode": 1
+    },
+    {
+      "mutation_id": "M4_bPureH0_inflated_by_1",
+      "killed": true,
+      "lean_returncode": 1
+    },
+    {
+      "mutation_id": "M5_bPure6_inflated_by_1",
+      "killed": true,
+      "lean_returncode": 1
+    },
+    {
+      "mutation_id": "M6_a5_rescale_threshold_broken",
+      "killed": true,
+      "lean_returncode": 1
+    },
+    {
+      "mutation_id": "M7_j0_4_numerator_corrupted",
+      "killed": true,
+      "lean_returncode": 1
+    },
+    {
+      "mutation_id": "M8_erratum60_link1_granted",
+      "killed": true,
+      "lean_returncode": 1
+    }
+  ],
+  "grade": "VERIFIED_PASS"
+}
