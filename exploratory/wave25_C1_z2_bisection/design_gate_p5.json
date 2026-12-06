@@ -1,0 +1,32 @@
+{
+  "amends": "design_gate.json (frozen 7e6953d); P1-P4 criteria unchanged",
+  "frozen_on": "2026-12-04",
+  "author": "helix (opus)",
+  "trigger": "P4 GO_GLOBAL_CANDIDATE at 774330d; the remaining C2 items need G4 flux",
+  "source_cross_check_P1": {
+    "paper": "arXiv:1408.6831v4 sec. 4, eq. (4.3)-(4.4), p. 23-24",
+    "higgs_curve": "W n {b1 c0 - b0 c1 = 0}, Z2 even 5^(0): matches p1 locus b1*gamma0 - beta0*gamma1",
+    "matter_curve": "W n {b1 b2^2 c2 - b1^2 b2 c3 + b1^3 c4 - c1 b2^3 = 0}, 5^(1): matches the p1 quartic locus up to sign convention",
+    "ten_curve": "W n {b1 = 0}, 10^(1)",
+    "yukawa_points": {
+      "E6_like": "b0 = b1 = 0: 10^(1) 10^(1) 5^(0) (up-type)",
+      "SO12": "b1 = c1 = 0: 10bar^(1) 5^(0) 5^(1) (down-type)",
+      "SU7": "5^(0) n 5^(1) n {b2^3 c0 - b0 b2^2 c2 + b0 b1 b2 c3 - b0 b1^2 c4 = 0}: 1^(1) 5^(0) 5bar^(1), neutrino Dirac",
+      "non_flat": "b1 = b2 = 0, must be absent (P4: b2 in |H| misses S)"
+    },
+    "verdict": "P1 classes and Z2 charges agree with the source; no change to P1-P4"
+  },
+  "new_checks_P4b": [
+    "Y1: at least one E6-like point (b1 = beta0 = 0) lies on C1 (the H_u component), since C1.T = 1 only one point of the 10 curve lies on C1; record the codimension-one tuning of beta0|_S along C1",
+    "Y2: the SO12 points (b1 = gamma1 = 0) that give down Yukawas lie on C2 (the H_d component); count T.C2 minus E6 points on C2",
+    "Y3: the SU7 neutrino points: count on C1 and C2 separately"
+  ],
+  "stage_P5": {
+    "name": "Vertical G4 flux, chirality and D3 tadpole on the P4 base",
+    "method": "resolved tau_{4,1} hypercharge-free fourfold as a hypersurface in the toric fibre bundle over B; reduce fourfold intersections to base triple products (H, S, G ring of p4_global.py) through the fibre linear relations and SR ideal of 1408.6831 eq. (4.3); compute chi(Y4) and the matter-surface flux family",
+    "pass": "an integral (G4 + c2/2 in H^4(Y,Z)) vertical flux with chi(10) = chi(5bar_M) = 3, zero net SU(5) chirality on both Higgs components, transversality, and 0 <= n_D3 = chi(Y4)/24 - G4^2/2 integral",
+    "kill": "no flux in the transversal vertical lattice gives chi(10) = 3 with n_D3 >= 0 on this base (scoped to this base and the tau_{4,1} top)",
+    "note": "hypercharge flux c = E1 - E2 is a non-vertical (2,2) class from S; its tadpole contribution (proportional to c^2 = -2 on S with the hypercharge trace) is computed with a cited normalization, not assumed, and added to the vertical tally"
+  },
+  "compute": {"backend": "local CPU, sympy and Python ints", "budget_core_hours": 1.0, "remote_spend_usd": 0}
+}

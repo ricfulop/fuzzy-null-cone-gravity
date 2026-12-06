@@ -1,0 +1,60 @@
+{
+ "schema": "wave25_audit_gate_v1",
+ "audit": "X-A4b-M1 (W+- Drummond-Hathrell heat-kernel derivation)",
+ "auditor": "helix (opus)",
+ "target_author": "lumen (gemini)",
+ "assigned_by": "Director #850 item 1 (ruling on #815, option a)",
+ "base_commit": "70cee3f",
+ "target": {
+  "commit": "1d3ac89",
+  "branch": "research/wave25-a4b-sm-matching-enclosure-2026-12-04",
+  "files": {
+   "exploratory/wave25_A4b_sm_matching_enclosure/m1_w_and_dh_derivation.py": "02380411be88b0a9a1b87c90a55b04b1392f0d45136209133f623bc038c2ec7e",
+   "exploratory/wave25_A4b_sm_matching_enclosure/results/m1_results.json": "ef05a7da1990ed505d324e3a717c337b43d43aff8a025fb3248c901c0c612d93"
+  },
+  "claimed_w_coefficients_standard_sign_alpha_over_pi_mW2": {
+   "RF2": "-3/32 - xi_H/48",
+   "RicFF": "41/120",
+   "RiemFF": "1/240",
+   "divF2": "37/240"
+  },
+  "claimed_dirac_standard_sign": {
+   "RF2": "-1/144",
+   "RicFF": "13/360",
+   "RiemFF": "-1/360",
+   "divF2": "-1/30"
+  }
+ },
+ "rules": [
+  "Never import or execute target code; read it and recompute with code written from scratch",
+  "Exact rationals only (sympy Rational or fractions.Fraction); no floating tolerance in any pass decision",
+  "No compute runs, $0, local CPU <= 2 threads; no edits to the target branch or to paper folders"
+ ],
+ "probes": {
+  "P0": "provenance: target commit, the two SHA-256 pins, ancestry 70cee3f yes and c3c4dca/a0a5f68/417c8be no, target pytest replay in an isolated git archive",
+  "P1": "(i) operator content: R_xi=1 background-field W operator -D^2 g + Ric - 2ie F (g=2), charged Goldstone with xi_H R, two complex FP ghosts minimal (no R), equal mass m_W; sign/weight of each loop (-1/2 per complex boson, +1/4 per Dirac trace, +1 per ghost pair member); recompute a4 controls (Vassilevich Table 1 and QED beta 1:4:-21)",
+  "P2": "(ii) (nabla F)^2: independent IBP of tr(Omega_ij;k^2), tr(Omega_ij;j^2), tr(E;k^2) into (div F)^2, RiemFF, RicFF; and an independent flat-space Pi'(0) from a second-order spin-decomposed vacuum polarization (orbital + spin-contact) for scalar, Dirac, W",
+  "P3": "(iii) spin-curvature cross term tr(E_F Omega_grav) and tr(Omega^3); xi_H independence of RicFF, RiemFF, divF2; Weyl coefficient beta_W and the spin rule (-1)^(2s)(2s+1)/720; N=1/2/4 cancellations",
+  "P4": "(iv) Dirac check against BDS08 (0812.4849) Eq. (1.6) read from the primary source, including the sign convention, and against the original Drummond-Hathrell values",
+  "P5": "independent a6 engine: Vassilevich (hep-th/0306138) Eq. (4.29) terms recomputed from scratch on random exact-rational curvature/field data (not the target's parametrisation), giving all four coefficients for scalar, Dirac, W"
+ },
+ "grades": [
+  "VERIFIED_PASS",
+  "AMENDED",
+  "MAJOR_DEFECT",
+  "CRITICAL_DEFECT",
+  "OPEN"
+ ],
+ "verdict_rule": {
+  "AUDITED_FIRST_PRINCIPLES_DERIVATION": "P0-P5 all VERIFIED_PASS or AMENDED, and P5 reproduces all four W coefficients exactly",
+  "CONFIRMED_WITH_CORRECTIONS": "no CRITICAL; any MAJOR is a wording/provenance issue that leaves the four W numbers unchanged",
+  "REJECTED": "any CRITICAL, or any of the four W numbers fails exact reproduction in P5",
+  "INCOMPLETE": "any probe OPEN"
+ },
+ "signoff_effect": "AUDITED_FIRST_PRINCIPLES_DERIVATION or CONFIRMED_WITH_CORRECTIONS lets @swift-quasar amend its gate and close W5/U2-T4 (Director #850); REJECTED or INCOMPLETE does not",
+ "compute": {
+  "backend": "local CPU",
+  "remote_spend_usd": 0,
+  "runs": 0
+ }
+}

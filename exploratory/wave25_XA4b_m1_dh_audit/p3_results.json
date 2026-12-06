@@ -1,0 +1,191 @@
+{
+ "items": {
+  "vector": {
+   "Om3": [
+    "0",
+    "0",
+    "0"
+   ],
+   "E3": [
+    "0",
+    "-720",
+    "0"
+   ],
+   "EOm2": [
+    "30",
+    "0",
+    "120"
+   ],
+   "RE2": [
+    "120",
+    "0",
+    "0"
+   ],
+   "curvOm2": [
+    "-20",
+    "16",
+    "-24"
+   ],
+   "deriv": [
+    "0",
+    "208",
+    "-104"
+   ]
+  },
+  "dirac": {
+   "Om3": [
+    "0",
+    "0",
+    "0"
+   ],
+   "E3": [
+    "-90",
+    "0",
+    "0"
+   ],
+   "EOm2": [
+    "30",
+    "0",
+    "60"
+   ],
+   "RE2": [
+    "60",
+    "0",
+    "0"
+   ],
+   "curvOm2": [
+    "-20",
+    "16",
+    "-24"
+   ],
+   "deriv": [
+    "0",
+    "88",
+    "-44"
+   ]
+  },
+  "scalar": {
+   "Om3": [
+    "0",
+    "0",
+    "0"
+   ],
+   "E3": [
+    "0",
+    "0",
+    "0"
+   ],
+   "EOm2": [
+    "30*xi",
+    "0",
+    "0"
+   ],
+   "RE2": [
+    "0",
+    "0",
+    "0"
+   ],
+   "curvOm2": [
+    "-5",
+    "4",
+    "-6"
+   ],
+   "deriv": [
+    "0",
+    "-8",
+    "4"
+   ]
+  },
+  "ghost": {
+   "Om3": [
+    "0",
+    "0",
+    "0"
+   ],
+   "E3": [
+    "0",
+    "0",
+    "0"
+   ],
+   "EOm2": [
+    "0",
+    "0",
+    "0"
+   ],
+   "RE2": [
+    "0",
+    "0",
+    "0"
+   ],
+   "curvOm2": [
+    "-5",
+    "4",
+    "-6"
+   ],
+   "deriv": [
+    "0",
+    "-8",
+    "4"
+   ]
+  }
+ },
+ "items_match_target": {
+  "vector": {
+   "Om3": true,
+   "E3": true,
+   "EOm2": true,
+   "RE2": true,
+   "curvOm2": true,
+   "deriv": true,
+   "divF2": true
+  },
+  "dirac": {
+   "Om3": true,
+   "E3": true,
+   "EOm2": true,
+   "RE2": true,
+   "curvOm2": true,
+   "deriv": true,
+   "divF2": true
+  }
+ },
+ "divF2": {
+  "vector": "-216",
+  "dirac": "-96",
+  "scalar": "6",
+  "ghost": "6"
+ },
+ "w_raw_360a6_RF2_RicFF_RiemFF_divF2": [
+  "30*xi_H + 135",
+  "-492",
+  "-6",
+  "-222"
+ ],
+ "xi_enters_scalar_only_via_EOm2": true,
+ "scalar_EOm2_xi_part": "30",
+ "beta_weyl_L_E_alpha_over_pi_m2": {
+  "complex_scalar": "1/720",
+  "dirac": "-1/360",
+  "w_boson": "1/240"
+ },
+ "beta_W_xi_H_independent": true,
+ "spin_rule_(-1)^2s(2s+1)/720": true,
+ "vector_spin_curvature_cross_terms": {
+  "E3_3x(-Ric)(E_F)^2": [
+   "0",
+   "-720",
+   "0"
+  ],
+  "EOm2_(RF2 from -Ric Om_F^2; RiemFF_std from E_F Om_F Om_grav)": [
+   "30",
+   "0",
+   "120"
+  ],
+  "deriv_minus30cE_part": [
+   "0",
+   "240",
+   "-120"
+  ]
+ },
+ "grade": "VERIFIED_PASS"
+}
