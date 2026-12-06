@@ -79,6 +79,18 @@ def report():
         reason = load(evidence)["diagnostic"]
         result += ["", f"The longer or alternate archived prefix was rejected because `{reason}`. "
                    f"[Replay diagnostic](results/{evidence.name})"]
+    audit = load(RESULTS / "x24p_phase_audit.json")
+    by_sample = audit["counts"]
+    high = ", ".join(str(x) for x in by_sample["high"]["jumps"])
+    accepted = ", ".join(str(x) for x in by_sample["high_baseline_accepted"]["jumps"])
+    result += [
+        "", f"The separate X24P Spark audit found {high} jumps among 24 deliberately selected high-jump paths "
+        "at the nominal, half and quarter step. "
+        f"The nine paths originally accepted had {accepted} jumps. Thus refinement reduced the effect "
+        "in this selected cohort, and two originally accepted paths still exceeded the threshold at the quarter step. "
+        "Selection for large baseline jumps precludes interpreting these counts as production rates. "
+        "[Independent audit extraction](results/x24p_phase_audit.json)",
+    ]
     result += ["", "## Phase density versus direct reweighting", "",
                row("N", "Wang–Landau |mean phase|", "Direct |mean phase|", "Historical |mean phase|", "Between-replica SNR, density / direct", "Between-replica cost–variance ratio", "Qualified efficiency gain"),
                row("---", "---:", "---:", "---:", "---:", "---:", "---:")]

@@ -116,6 +116,16 @@ def check_statistics():
                 assert jumps / row["trajectories"] == row["jump_fractions"][divisor]
                 checked += 1
 
+    audit = load(RESULTS / "x24p_phase_audit.json")
+    for label, expected in audit["counts"].items():
+        kept = [r for r in audit["rows"] if r["exact_match"] and
+                r["sample"] == label.split("_")[0]
+                and ("accepted" not in label or r["baseline_replay_accepted"])]
+        jumps = [sum(row["max_increment_rad"][col] > audit["threshold_rad"] for row in kept)
+                 for col in range(len(audit["step_divisors"]))]
+        assert expected == {"n": len(kept), "jumps": jumps}
+        checked += 1
+
     for arm in load(RESULTS / "density.json").values():
         for group in ("density", "ordinary_reweighting"):
             for row in arm[group]["rows"]:
