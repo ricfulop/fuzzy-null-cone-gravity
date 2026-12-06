@@ -1,0 +1,32 @@
+{
+  "track": "W26-2B",
+  "baseline": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "thresholds": {
+    "jacobian_max_abs_complex_log_error_strict": 1e-13,
+    "toy_max_absolute_error": 1e-10,
+    "invariance_z_limit": 3.5,
+    "min_independent_blocks": 8,
+    "max_importance_weight_fraction": 0.1,
+    "max_overhead_vs_real_evaluation": 2.0,
+    "min_phase_modulus_improvement_z": 2.0,
+    "min_snr_ratio": 1.2,
+    "min_lorentzian_snr": 3.0,
+    "gem_max_refined_residual": 1e-25
+  },
+  "contour": {
+    "family": "One learned compactly supported imaginary component; real coordinates stay fixed. Triangular in a fixed coordinate ordering.",
+    "homotopy": "Identity outside a compact Euclidean domain and in an open collar of the finite Lorentzian cutoff boundary. Holomorphic top forms built from polynomial observables, action and Pfaffian.",
+    "training": "Deterministic bounded candidate parameter search on disjoint training rows; freeze each winner before held-out evaluation.",
+    "validation": "Analytic homotopy plus toy quadrature and paired full-weight comparisons for partition and Ward and angular polynomial, with independent blocks and no use of a single Ward test as a proxy for all observables.",
+    "benchmarks": ["euclidean_su3", "euclidean_su4", "euclidean_su5", "lorentzian_su4_cutoff_1", "lorentzian_su4_cutoff_1p25"],
+    "metrics": "Report paired importance SNR, phase modulus under phase quenching, and nominal wall-time overhead versus real evaluation. The historical dense-flow sweep overhead is a separate denominator."
+  },
+  "gem": {
+    "orders": [2, 3],
+    "ten_dimensional_sectors": [2, 3, 4, 5, 6, 7, 10],
+    "control_dimensions": [4, 6],
+    "scope": "Connected planar content and refined PMS roots under explicit Gaussian ansaetze. Direct SO(10) Gaussian can be structurally singular; distinguish singular, no root found, and not computed. Literature benchmarks are never independent results.",
+    "physical_gates": "Controlled planar convergence, Euclidean to Lorentzian continuation and dynamical spin-2 all require separate evidence."
+  },
+  "verdict_classes": ["INVALID", "HOLD", "CONTOUR-ONLY", "GEM-ONLY", "BOTH-PRELIMINARY", "LINK2-PASS"]
+}
