@@ -1527,26 +1527,77 @@ def test_amd10_strict_bundle_tier1_and_tier2_all_edges() -> None:
         )
 
 
-def _make_bound_eschema_candidate_and_assessment(
+def _make_bound_eschema_corridor_fixture(
     params: dict[str, Any],
+    corridor_status: str,
     owner_status: str,
+    sub_statuses: dict[str, str],
     *,
+    check_status: str | None = None,
     candidate_id: str = "cand-amd10-01",
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    digest = clf.compute_eschema_parameter_digest(params)
+    import copy
+
+    p = copy.deepcopy(params)
+    subs = p["axiverse_subcorridors"]
+    ev_list: list[dict[str, Any]] = [{"identifier": "ref1", "kind": "literature", "claim": "primary"}]
+    ev_ids = ["ref1"]
+    for sub_id in ("bhsr", "qcd_cooling", "ula_structure"):
+        if subs[sub_id].get("applicable") is True:
+            ev_id = f"ev-{sub_id}"
+            subs[sub_id]["evidence_id"] = ev_id
+            subs[sub_id]["status"] = sub_statuses[sub_id]
+            ev_ids.append(ev_id)
+
+    digest = clf.compute_eschema_parameter_digest(p)
+    for sub_id in ("bhsr", "qcd_cooling", "ula_structure"):
+        if subs[sub_id].get("applicable") is True:
+            st = sub_statuses[sub_id]
+            ev_list.append(
+                {
+                    "identifier": f"ev-{sub_id}",
+                    "kind": "candidate_axiverse_screen",
+                    "locator": "unit-test",
+                    "claim": clf.ESCHEMA_CANDIDATE_AXIVERSE_SCREEN_CLAIM,
+                    "candidate_axiverse_screen": {
+                        "candidate_id": candidate_id,
+                        "parameter_set_sha256": digest,
+                        **clf.ESCHEMA_AXIVERSE_OWNER_REFERENCE,
+                        "subcorridor_id": sub_id,
+                        "status": st,
+                        "scope_verified": True if st in {"EXCLUDED", "SURVIVES_DAY0"} else p.get("axiverse_scope_verified"),
+                        "applicable": True,
+                    },
+                }
+            )
+
     candidate = {
         "candidate_id": candidate_id,
         "parameter_set_sha256": digest,
-        "parameters": params,
+        "parameters": p,
     }
     assessment = {
         **clf.ESCHEMA_AXIVERSE_OWNER_REFERENCE,
         "candidate_id": candidate_id,
         "parameter_set_sha256": digest,
-        "scope_verified": params.get("axiverse_scope_verified"),
+        "scope_verified": p.get("axiverse_scope_verified"),
         "status": owner_status,
     }
-    return candidate, assessment
+    chk_st = corridor_status if check_status is None else check_status
+    corridor = {
+        "applicability": "in_scope",
+        "status": corridor_status,
+        "evidence": ev_list,
+        "checks": [
+            {
+                "purpose": "current_exclusion",
+                "status": chk_st,
+                "evidence_ids": ev_ids,
+                "axiverse_assessment": assessment,
+            }
+        ],
+    }
+    return candidate, corridor
 
 
 def test_amd10_eschema_tier0_routing_and_record_gates() -> None:
@@ -1648,9 +1699,27 @@ def test_amd10_eschema_tier0_routing_and_record_gates() -> None:
     excl_params = {"axiverse_scope_verified": True, "axiverse_subcorridors": {"bhsr": bhsr_sub, "qcd_cooling": qcd_excl_sub, "ula_structure": ula_sub}}
     open_params = {"axiverse_scope_verified": True, "axiverse_subcorridors": {"bhsr": bhsr_sub, "qcd_cooling": qcd_open_sub, "ula_structure": ula_sub}}
 
-    cand_comp, assess_comp = _make_bound_eschema_candidate_and_assessment(all3_params, "SURVIVES_DAY0")
-    cand_excl, assess_excl = _make_bound_eschema_candidate_and_assessment(excl_params, "EXCLUDED")
-    cand_open, assess_open = _make_bound_eschema_candidate_and_assessment(open_params, "OPEN")
+    cand_comp, corr_comp = _make_bound_eschema_corridor_fixture(
+        all3_params,
+        "compatible",
+        "SURVIVES_DAY0",
+        {"bhsr": "SURVIVES_DAY0", "qcd_cooling": "SURVIVES_DAY0", "ula_structure": "SURVIVES_DAY0"},
+    )
+    assess_comp = corr_comp["checks"][0]["axiverse_assessment"]
+    cand_excl, corr_excl = _make_bound_eschema_corridor_fixture(
+        excl_params,
+        "incompatible",
+        "EXCLUDED",
+        {"bhsr": "SURVIVES_DAY0", "qcd_cooling": "EXCLUDED", "ula_structure": "SURVIVES_DAY0"},
+    )
+    assess_excl = corr_excl["checks"][0]["axiverse_assessment"]
+    cand_open, corr_open = _make_bound_eschema_corridor_fixture(
+        open_params,
+        "unresolved",
+        "OPEN",
+        {"bhsr": "SURVIVES_DAY0", "qcd_cooling": "OPEN", "ula_structure": "SURVIVES_DAY0"},
+    )
+    corr_open_unk = {**corr_open, "applicability": "unknown"}
 
     with pytest.raises(ValueError, match="cannot mask decisive"):
         clf.evaluate_axiverse_eschema_corridor(
@@ -1670,13 +1739,9 @@ def test_amd10_eschema_tier0_routing_and_record_gates() -> None:
             {"applicability": "unknown", "status": "unresolved", "checks": [{"purpose": "current_exclusion", "status": "unresolved", "axiverse_assessment": {}}]},
             strict_decimal=True,
         )
-    unk_open_ok = clf.evaluate_axiverse_eschema_corridor(
-        cand_open,
-        {"applicability": "unknown", "status": "unresolved", "checks": [{"purpose": "current_exclusion", "status": "unresolved", "axiverse_assessment": assess_open}]},
-        strict_decimal=True,
-    )
+    unk_open_ok = clf.evaluate_axiverse_eschema_corridor(cand_open, corr_open_unk, strict_decimal=True)
     assert unk_open_ok["status"] == "UNRESOLVED" and unk_open_ok["e_schema_status"] == "unresolved"
-    assert unk_open_ok["assessment_bound"] is True and unk_open_ok["bundle_dispatched"] is True
+    assert unk_open_ok["assessment_bound"] is True and unk_open_ok["typed_evidence_bound"] is True and unk_open_ok["bundle_dispatched"] is True
 
     # 3. in_scope routing: clean unresolved bypass, linked_candidate_screen / missing assessment record gate
     in_clean_unres = clf.evaluate_axiverse_eschema_corridor(
@@ -1719,41 +1784,67 @@ def test_amd10_eschema_tier0_routing_and_record_gates() -> None:
             },
         )
 
-    # 4. Genuine 4986069a corridor['evidence'] shape (no source_ids) passes with bound assessment (@calcite #12188)
-    in_compat_ok = clf.evaluate_axiverse_eschema_corridor(
-        cand_comp,
-        {
-            "applicability": "in_scope",
-            "status": "compatible",
-            "evidence": [
-                {"identifier": "ref1", "kind": "literature", "claim": "primary"},
-                {
-                    "identifier": "ev-bhsr",
-                    "kind": "candidate_axiverse_screen",
-                    "candidate_axiverse_screen": {"subcorridor_id": "bhsr"},
-                },
-            ],
-            "checks": [
-                {
-                    "purpose": "current_exclusion",
-                    "status": "compatible",
-                    "evidence_ids": ["ref1", "ev-bhsr"],
-                    "axiverse_assessment": assess_comp,
-                }
-            ],
-        },
-        strict_decimal=True,
-    )
+    # 4. Genuine 4986069a corridor['evidence'] + full typed screen binding PASSES on BOTH COMPATIBLE & EXCLUDED
+    in_compat_ok = clf.evaluate_axiverse_eschema_corridor(cand_comp, corr_comp, strict_decimal=True)
     assert in_compat_ok["status"] == "COMPATIBLE" and in_compat_ok["e_schema_status"] == "compatible"
-    assert in_compat_ok["d3_25_na_downgraded"] is False and in_compat_ok["assessment_bound"] is True
+    assert in_compat_ok["d3_25_na_downgraded"] is False
+    assert in_compat_ok["assessment_bound"] is True and in_compat_ok["typed_evidence_bound"] is True
+
+    in_excl_ok = clf.evaluate_axiverse_eschema_corridor(cand_excl, corr_excl, strict_decimal=True)
+    assert in_excl_ok["status"] == "EXCLUDED" and in_excl_ok["e_schema_status"] == "incompatible"
+    assert in_excl_ok["assessment_bound"] is True and in_excl_ok["typed_evidence_bound"] is True
+
+    # @krypton #12372 (8/8 across BOTH COMPATIBLE & EXCLUDED): typed candidate_id, digest, claim, or check linkage
+    import copy
+
+    for base_cand, base_corr in ((cand_comp, corr_comp), (cand_excl, corr_excl)):
+        # (a) typed candidate_id
+        c1 = copy.deepcopy(base_corr)
+        next(e for e in c1["evidence"] if e["identifier"] == "ev-bhsr")["candidate_axiverse_screen"]["candidate_id"] = "wrong_cand"
+        with pytest.raises(ValueError, match="lacks candidate-bound evidence"):
+            clf.evaluate_axiverse_eschema_corridor(base_cand, c1, strict_decimal=True)
+        # (b) typed parameter_set_sha256
+        c2 = copy.deepcopy(base_corr)
+        next(e for e in c2["evidence"] if e["identifier"] == "ev-bhsr")["candidate_axiverse_screen"]["parameter_set_sha256"] = "0" * 64
+        with pytest.raises(ValueError, match="lacks candidate-bound evidence"):
+            clf.evaluate_axiverse_eschema_corridor(base_cand, c2, strict_decimal=True)
+        # (c) typed claim
+        c3 = copy.deepcopy(base_corr)
+        next(e for e in c3["evidence"] if e["identifier"] == "ev-bhsr")["claim"] = "Wrong claim"
+        with pytest.raises(ValueError, match="lacks candidate-bound evidence"):
+            clf.evaluate_axiverse_eschema_corridor(base_cand, c3, strict_decimal=True)
+        # (d) unlink ev-bhsr from check["evidence_ids"]
+        c4 = copy.deepcopy(base_corr)
+        c4["checks"][0]["evidence_ids"].remove("ev-bhsr")
+        with pytest.raises(ValueError, match="must be linked by a check"):
+            clf.evaluate_axiverse_eschema_corridor(base_cand, c4, strict_decimal=True)
+
+    # @calcite #12375 / #12403 (4/4 on COMPATIBLE): candidate_id, digest, owner_commit, status
+    for field_name, bad_val in (
+        ("candidate_id", "wrong_cand"),
+        ("parameter_set_sha256", "0" * 64),
+        ("owner_commit", "0" * 40),
+        ("status", "EXCLUDED"),
+    ):
+        c_mut = copy.deepcopy(corr_comp)
+        next(e for e in c_mut["evidence"] if e["identifier"] == "ev-bhsr")["candidate_axiverse_screen"][field_name] = bad_val
+        with pytest.raises(ValueError, match="lacks candidate-bound evidence"):
+            clf.evaluate_axiverse_eschema_corridor(cand_comp, c_mut, strict_decimal=True)
+
+    # source_ids-only bypass attempt (no corridor['evidence']) + subcorridor_id mismatch MUST reject
+    corr_src_only = copy.deepcopy(corr_comp)
+    del corr_src_only["evidence"]
+    corr_src_only["source_ids"] = ["ref1", "ev-bhsr", "ev-qcd_cooling", "ev-ula_structure"]
+    with pytest.raises(ValueError, match="lacks candidate-bound evidence"):
+        clf.evaluate_axiverse_eschema_corridor(cand_comp, corr_src_only, strict_decimal=True)
+
+    corr_wrong_sub = copy.deepcopy(corr_comp)
+    next(e for e in corr_wrong_sub["evidence"] if e["identifier"] == "ev-bhsr")["candidate_axiverse_screen"]["subcorridor_id"] = "qcd_cooling"
+    with pytest.raises(ValueError, match="must match its subcorridor evidence_id"):
+        clf.evaluate_axiverse_eschema_corridor(cand_comp, corr_wrong_sub, strict_decimal=True)
 
     # All 12 negative bound-assessment mutations (@calcite #12152/#12188, @swift-calcite #12260, @swift-boron #12204)
-    compat_corridor_tpl = {
-        "applicability": "in_scope",
-        "status": "compatible",
-        "source_ids": ["ref1"],
-        "checks": [{"purpose": "current_exclusion", "status": "compatible", "evidence_ids": ["ref1"], "axiverse_assessment": dict(assess_comp)}],
-    }
+    compat_corridor_tpl = copy.deepcopy(corr_comp)
     bad_assessments = [
         {},
         {"pinned": True},
@@ -1784,31 +1875,24 @@ def test_amd10_eschema_tier0_routing_and_record_gates() -> None:
         "axiverse_scope_verified": True,
         "axiverse_subcorridors": {"bhsr": bhsr_sub, "qcd_cooling": na_row, "ula_structure": ula_sub},
     }
-    cand_mixed_comp, assess_mixed_comp = _make_bound_eschema_candidate_and_assessment(mixed_params, "SURVIVES_DAY0")
-    with pytest.raises(ValueError, match="does not follow"):
-        clf.evaluate_axiverse_eschema_corridor(
-            cand_mixed_comp,
-            {
-                "applicability": "in_scope",
-                "status": "compatible",
-                "source_ids": ["ref1"],
-                "checks": [{"purpose": "current_exclusion", "status": "compatible", "axiverse_assessment": assess_mixed_comp}],
-            },
-            strict_decimal=True,
-        )
-    cand_mixed_ok, assess_mixed_ok = _make_bound_eschema_candidate_and_assessment(mixed_params, "OPEN")
-    in_mixed_ok = clf.evaluate_axiverse_eschema_corridor(
-        cand_mixed_ok,
-        {
-            "applicability": "in_scope",
-            "status": "unresolved",
-            "source_ids": ["ref1"],
-            "checks": [{"purpose": "current_exclusion", "status": "unresolved", "axiverse_assessment": assess_mixed_ok}],
-        },
-        strict_decimal=True,
+    cand_mixed_comp, corr_mixed_comp = _make_bound_eschema_corridor_fixture(
+        mixed_params,
+        "compatible",
+        "SURVIVES_DAY0",
+        {"bhsr": "SURVIVES_DAY0", "ula_structure": "SURVIVES_DAY0"},
     )
+    with pytest.raises(ValueError, match="does not follow"):
+        clf.evaluate_axiverse_eschema_corridor(cand_mixed_comp, corr_mixed_comp, strict_decimal=True)
+    cand_mixed_ok, corr_mixed_ok = _make_bound_eschema_corridor_fixture(
+        mixed_params,
+        "unresolved",
+        "OPEN",
+        {"bhsr": "SURVIVES_DAY0", "ula_structure": "SURVIVES_DAY0"},
+    )
+    in_mixed_ok = clf.evaluate_axiverse_eschema_corridor(cand_mixed_ok, corr_mixed_ok, strict_decimal=True)
     assert in_mixed_ok["status"] == "UNRESOLVED" and in_mixed_ok["e_schema_status"] == "unresolved"
-    assert in_mixed_ok["d3_25_na_downgraded"] is True and in_mixed_ok["assessment_bound"] is True
+    assert in_mixed_ok["d3_25_na_downgraded"] is True
+    assert in_mixed_ok["assessment_bound"] is True and in_mixed_ok["typed_evidence_bound"] is True
 
     # 5. Bound OPEN acceptance regressions for all 7 @voxel #12359 & 4 @calcite #12365 E-Schema interval variants
     # keeping original null/unusable endpoints untouched in candidate parameter digest
@@ -1835,19 +1919,15 @@ def test_amd10_eschema_tier0_routing_and_record_gates() -> None:
             "axiverse_scope_verified": True,
             "axiverse_subcorridors": {"bhsr": bhsr_open_iv, "qcd_cooling": na_row, "ula_structure": na_row},
         }
-        cand_iv, assess_iv = _make_bound_eschema_candidate_and_assessment(p_iv, "OPEN")
-        r_bound_iv = clf.evaluate_axiverse_eschema_corridor(
-            cand_iv,
-            {
-                "applicability": "in_scope",
-                "status": "unresolved",
-                "source_ids": ["ref1"],
-                "checks": [{"purpose": "current_exclusion", "status": "unresolved", "axiverse_assessment": assess_iv}],
-            },
-            strict_decimal=True,
+        cand_iv, corr_iv = _make_bound_eschema_corridor_fixture(
+            p_iv,
+            "unresolved",
+            "OPEN",
+            {"bhsr": "OPEN"},
         )
+        r_bound_iv = clf.evaluate_axiverse_eschema_corridor(cand_iv, corr_iv, strict_decimal=True)
         assert r_bound_iv["status"] == "OPEN" and r_bound_iv["e_schema_status"] == "unresolved"
-        assert r_bound_iv["assessment_bound"] is True
+        assert r_bound_iv["assessment_bound"] is True and r_bound_iv["typed_evidence_bound"] is True
 
     # Null-endpoint interval CANNOT be claimed as SURVIVES_DAY0 / compatible
     bad_one_params = {
@@ -1863,15 +1943,11 @@ def test_amd10_eschema_tier0_routing_and_record_gates() -> None:
             "ula_structure": ula_sub,
         },
     }
-    cand_bad_one, assess_bad_one = _make_bound_eschema_candidate_and_assessment(bad_one_params, "SURVIVES_DAY0")
-    with pytest.raises(ValueError, match="does not follow"):
-        clf.evaluate_axiverse_eschema_corridor(
-            cand_bad_one,
-            {
-                "applicability": "in_scope",
-                "status": "compatible",
-                "source_ids": ["ref1"],
-                "checks": [{"purpose": "current_exclusion", "status": "compatible", "axiverse_assessment": assess_bad_one}],
-            },
-            strict_decimal=True,
-        )
+    cand_bad_one, corr_bad_one = _make_bound_eschema_corridor_fixture(
+        bad_one_params,
+        "compatible",
+        "SURVIVES_DAY0",
+        {"bhsr": "SURVIVES_DAY0", "qcd_cooling": "SURVIVES_DAY0", "ula_structure": "SURVIVES_DAY0"},
+    )
+    with pytest.raises(ValueError, match="does not match pinned owner replay OPEN"):
+        clf.evaluate_axiverse_eschema_corridor(cand_bad_one, corr_bad_one, strict_decimal=True)
