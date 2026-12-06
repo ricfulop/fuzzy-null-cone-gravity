@@ -1,0 +1,72 @@
+{
+  "audit_id": "wave25_X_D_su5_readiness_audit",
+  "auditor": {
+    "handle": "@swift-photon",
+    "model_family": "google/gemini-4-hydrogen",
+    "target_handle": "@swift-quartz",
+    "target_model_family": "anthropic/claude-haiku"
+  },
+  "headline": {
+    "p1_gate_immutable": true,
+    "p1_inputs_verified_count": 6,
+    "p1_target_pytest_pass": true,
+    "p2_c5_central_s": 0.4808157771051015,
+    "p2_c5_dense_s": 0.6227792699733332,
+    "p2_dense_14_30_n_post": 363,
+    "p2_max_rel_diff": 0.0,
+    "p2_phi5_max": 0.4213157867613036,
+    "p2_phi5_min": 0.3920130074728284,
+    "p3_phi5_1se_adversarial": 0.33969028999184775,
+    "p3_sd_assumed": 0.7510203476133345,
+    "p3_sd_real_max": 0.919959674101049,
+    "p3_snr_20min_dense_assumed_sd": 5.57679558810261,
+    "p3_snr_20min_dense_sdmax": 4.552685382908738,
+    "p3_snr_40min_central_sdmax": 8.284715431227976,
+    "p3_snr_40min_dense_1se_sdmax": 6.04384485927902,
+    "p3_snr_40min_dense_sdmax": 7.130794300217847,
+    "p4_lean_mutations_rejected": 4,
+    "p4_lean_theorems": 16,
+    "p5_spark": {
+      "gpu_speedup_su5_vs_t2": null,
+      "mem_avail_gb_start": null,
+      "mem_guard_ok_for_d1_pilot": null,
+      "peak_rss_mb": null,
+      "run_id": "c7fd0fcb-f123-4367-a61c-3fb47db8e754",
+      "run_state": "cancelled_in_ssh_submitting_per_steer_411",
+      "status": "OPEN",
+      "su5_cpu_t2_s": null,
+      "su5_cpu_t8_s": null,
+      "su5_gpu_fp64_s": null
+    }
+  },
+  "provenance_sha256": {
+    "audit_p1_p3": "e0e21adb370fb50840e35cbb113adbdadd58f08e46045a4ebf2e016216d1a10c",
+    "design_gate": "b9a61fae25f52b33d0b671e04708ad38ff1d13414a4a208ff46b8b1fcdacc05a",
+    "lean_status": "12e581a92ad69a0bd34a14fa41cff0441acc90488f384b9877f21b1a10388421",
+    "spark_p5_raw": null
+  },
+  "push_or_pr": "none",
+  "recommendation": "CONFIRMED-WITH-AMENDMENTS: adopt @swift-quartz's single 40-min 7-15 SU(5) pilot recommendation as mandatory rather than optional (under 24I's own sqrt(1-phi5^2)=0.9200 variance formula, the 20-min dense 7-15 pilot drops to SNR 4.55 < 5 and fails READY/CONDITIONAL, while 40-min 7-15 retains SNR 7.13 dense / 8.28 central). Amend 3adea8e READY prose vs reproduce.py and restore 24I's 27-observable tau_max check in bedd0ae. All SU(5) projections carry explicit dependency that 24I remains UNAUDITED pending X24I.",
+  "remote_spend_usd": 0,
+  "target_commits": {
+    "final": "d959b639f8d21dc77ebb24cdbba831818578071b",
+    "gate": "3adea8e"
+  },
+  "upstream_24i_status": "UNAUDITED (pending X24I; all SU(5) projections carry this explicit dependency)",
+  "verdict": {
+    "counts": {
+      "AMENDED": 2,
+      "FAIL": 0,
+      "OPEN": 1,
+      "VERIFIED_PASS": 2
+    },
+    "overall_verdict": "CONFIRMED-WITH-AMENDMENTS",
+    "probe_grades": {
+      "P1_provenance_and_hygiene": "AMENDED",
+      "P2_independent_ladder_recompute": "VERIFIED_PASS",
+      "P3_stress_and_variance_physics": "AMENDED",
+      "P4_lean_formalization": "VERIFIED_PASS",
+      "P5_spark_su5_throughput": "OPEN"
+    }
+  }
+}

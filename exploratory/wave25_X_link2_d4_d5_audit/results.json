@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "design_gate_sha256": "838ca94277b2a6ef0843f2ff08d9c6bf869db612c3fcda5e10d011202618b5c2",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "auditor_handle": "cobalt",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "audited_model_family": "gpt-6.2-sol",
+  "verdicts": {
+    "D5_verdict": "CONFIRMED_WITH_MINOR_NOTES",
+    "D4_verdict": "CONFIRMED_WITH_MINOR_NOTES",
+    "joint_verdict": "AUDIT_CONFIRMED_WITH_MINOR_NOTES"
+  },
+  "severity_tally": {
+    "CRITICAL": 0,
+    "MAJOR": 0,
+    "MINOR": 4,
+    "VERIFIED_PASS": 8,
+    "OPEN": 2
+  },
+  "d5_grades": {
+    "D5_P1_provenance_freeze_hygiene": "PASS",
+    "D5_P2_independent_minimax_and_oracle": "PASS",
+    "D5_P3_adversarial_contract_and_tamper": "PASS_WITH_MINOR",
+    "D5_P4_lean_universal_formalization": "PASS"
+  },
+  "d4_grades": {
+    "D4_P1_provenance_freeze_correction_hygiene": "PASS_WITH_MINOR",
+    "D4_P2_independent_exact_controls_and_pooling": "PASS",
+    "D4_P3_noncommuting_bound_sharpness_and_adversarial": "PASS_WITH_MINOR",
+    "D4_P4_lean_identities_and_bound_formalization": "PASS"
+  },
+  "D5": {
+    "target": "D5",
+    "freeze_commit": "7c2c1dd18bb9c8699f08a3f15133f7c62bcb18e1",
+    "final_commit": "d0149e3bf2713b5dbb404e19de6986a992423cee",
+    "design_gate_sha256": "0a9f4efde13539442e7f9eeb4df7b3b0967def707b5b275ee04bd25df961a40e",
+    "grades": {
+      "D5_P1_provenance_freeze_hygiene": "PASS",
+      "D5_P2_independent_minimax_and_oracle": "PASS",
+      "D5_P3_adversarial_contract_and_tamper": "PASS_WITH_MINOR"
+    },
+    "P1": {
+      "base_and_freeze_chain_ok": true,
+      "quarantine_clean": true,
+      "design_gate_unchanged": true,
+      "mirror_byte_identical": true,
+      "file_count": 6,
+      "commit_msg_banned_token": false,
+      "control_byte_hits": [],
+      "banned_token_hits": [],
+      "decisions_unique": true,
+      "honest_open_limits_present": true,
+      "reproduce_check_exit": 0,
+      "pytest_exit": 0,
+      "pytest_summary": "24 passed in 0.16s"
+    },
+    "P2": {
+      "frozen_controls": {
+        "robust_positive": {
+          "independent_dinkelbach": {
+            "lower": "2/13",
+            "upper": "19/24",
+            "verdict": "POSITIVE",
+            "iters": [
+              2,
+              2
+            ]
+          },
+          "exhaustive_oracle": {
+            "lower": "2/13",
+            "upper": "19/24"
+          },
+          "target_output": {
+            "lower": "2/13",
+            "upper": "19/24",
+            "verdict": "POSITIVE"
+          },
+          "match": true
+        },
+        "robust_negative": {
+          "independent_dinkelbach": {
+            "lower": "-19/24",
+            "upper": "-2/13",
+            "verdict": "NEGATIVE",
+            "iters": [
+              2,
+              2
+            ]
+          },
+          "exhaustive_oracle": {
+            "lower": "-19/24",
+            "upper": "-2/13"
+          },
+          "target_output": {
+            "lower": "-19/24",
+            "upper": "-2/13",
+            "verdict": "NEGATIVE"
+          },
+          "match": true
+        },
+        "near_cancellation": {
+          "independent_dinkelbach": {
+            "lower": "-1/2001",
+            "upper": "1/667",
+            "verdict": "UNRESOLVED",
+            "iters": [
+              2,
+              2
+            ]
+          },
+          "exhaustive_oracle": {
+            "lower": "-1/2001",
+            "upper": "1/667"
+          },
+          "target_output": {
+            "lower": "-1/2001",
+            "upper": "1/667",
+            "verdict": "UNRESOLVED"
+          },
+          "match": true
+        },
+        "omitted_mass": {
+          "independent_dinkelbach": {
+            "lower": "0",
+            "upper": "23/28",
+            "verdict": "UNRESOLVED",
+            "iters": [
+              2,
+              2
+            ]
+          },
+          "exhaustive_oracle": {
+            "lower": "0",
+            "upper": "23/28"
+          },
+          "target_output": {
+            "lower": "0",
+            "upper": "23/28",
+            "verdict": "UNRESOLVED"
+          },
+          "match": true
+        }
+      },
+      "frozen_mismatches": 0,
+      "omitted_mass_saturation_sweep": {
+        "T_below_2": {
+          "cap": "1999/1000",
+          "independent": {
+            "lower": "1/14999",
+            "upper": "11499/13999",
+            "verdict": "POSITIVE"
+          },
+          "target": {
+            "lower": "1/14999",
+            "upper": "11499/13999",
+            "verdict": "POSITIVE"
+          },
+          "match": true
+        },
+        "T_equal_2": {
+          "cap": "2",
+          "independent": {
+            "lower": "0",
+            "upper": "23/28",
+            "verdict": "UNRESOLVED"
+          },
+          "target": {
+            "lower": "0",
+            "upper": "23/28",
+            "verdict": "UNRESOLVED"
+          },
+          "match": true
+        },
+        "T_above_2": {
+          "cap": "2001/1000",
+          "independent": {
+            "lower": "-1/14001",
+            "upper": "11501/14001",
+            "verdict": "UNRESOLVED"
+          },
+          "target": {
+            "lower": "-1/14001",
+            "upper": "11501/14001",
+            "verdict": "UNRESOLVED"
+          },
+          "match": true
+        }
+      },
+      "stress_cases_total": 256,
+      "stress_mismatches": 0,
+      "stress_cases_with_ties": 117,
+      "stress_cases_with_zero_lower": 86,
+      "max_dinkelbach_iterations": 4,
+      "scale_and_permutation_invariance": true
+    },
+    "P3": {
+      "adversarial_invalid_total": 16,
+      "adversarial_invalid_rejected": 16,
+      "escaped_invalid": [],
+      "handoff_tamper_total": 20,
+      "handoff_tamper_caught": 20,
+      "gate_hash_pinned_in_tests": false,
+      "control_byte_check_in_tests": false,
+      "minor_notes": [
+        "D5-M1 (MINOR): test_certificate.py reads both inputs and expected results from design_gate.json without pinning design_gate_sha256 as a literal constant in tests.",
+        "D5-M2 (MINOR): test_certificate.py checks banned token and JSON strictness but does not scan for control bytes (Erratum 27); independent audit verified 0 control bytes."
+      ]
+    }
+  },
+  "D4": {
+    "target": "D4",
+    "freeze_commit": "c048d1d16fe354972499f5d9f83071572c57564a",
+    "correction_commit": "52739e0b0ebfd7dc8516fadc80cd1acd50153dda",
+    "final_commit": "72d93768c6f18caafc1f630e3daf2c18cf7cee9a",
+    "freeze_design_gate_sha256": "eed10ed7e61a6c37d9cdb17eaf703460e9d11ad56342ecf4f915f203bcb94351",
+    "final_design_gate_sha256": "c44bfea47676e8ece2ef990d10b08854cb37c20ea960ad7e0b08f627591b8100",
+    "grades": {
+      "D4_P1_provenance_freeze_correction_hygiene": "PASS_WITH_MINOR",
+      "D4_P2_independent_exact_controls_and_pooling": "PASS",
+      "D4_P3_noncommuting_bound_sharpness_and_adversarial": "PASS_WITH_MINOR"
+    },
+    "P1": {
+      "base_and_commit_chain_ok": true,
+      "quarantine_clean": true,
+      "post_look_diff_isolated_to_two_predictions": true,
+      "correction_to_final_gate_unchanged": true,
+      "first_evaluation_hold_preserved": true,
+      "mirror_byte_identical": true,
+      "file_count": 8,
+      "commit_msg_banned_token": false,
+      "control_byte_hits": [],
+      "banned_token_hits": [],
+      "decisions_unique": true,
+      "honest_open_limits_present": true,
+      "report_latex_typo_present": true,
+      "reproduce_exit": 0,
+      "pytest_exit": 0,
+      "pytest_summary": "10 passed in 0.29s"
+    },
+    "P2": {
+      "exact_symbolic_controls": {
+        "e_n4": "1/40",
+        "e_n2n2": "1/120",
+        "quad_n3n4_outside_plane": "1/12",
+        "isotropic_zero_momentum_connected": "1/12",
+        "paired_R2": "25/2",
+        "paired_zero_momentum_squared": "54/625",
+        "paired_zero_momentum_equality_residual": "0",
+        "paired_a_spectral_coeff": "0",
+        "paired_b_spectral_coeff": "16/25",
+        "paired_a_finite_momentum_squared": "0",
+        "paired_b_finite_momentum_squared": "13824/390625",
+        "paired_finite_momentum_connected": "3456/390625",
+        "two_block_pooled": "1/4",
+        "two_block_wrong_conj": "I/4",
+        "factor_of_3_check_b_sq": 3,
+        "factor_of_3_check_conn": 3
+      },
+      "control_comparison": {
+        "isotropic_zero_momentum_connected": {
+          "exact": "1/12",
+          "diff_target_vs_expm": 0.0,
+          "diff_expm_vs_exact": 1.3877787807814457e-17
+        },
+        "paired_zero_momentum_squared": {
+          "exact": "54/625",
+          "diff_target_vs_expm": 0.0,
+          "diff_expm_vs_exact": 1.3877787807814457e-17
+        },
+        "paired_zero_momentum_equality_residual": {
+          "exact": "0",
+          "diff_target_vs_expm": 0.0,
+          "diff_expm_vs_exact": 4.8074067159589095e-17
+        },
+        "paired_a_finite_momentum_squared": {
+          "exact": "0",
+          "diff_target_vs_expm": 0.0,
+          "diff_expm_vs_exact": 8.098702826374033e-33
+        },
+        "paired_b_finite_momentum_squared": {
+          "exact": "13824/390625",
+          "diff_target_vs_expm": 0.0,
+          "diff_expm_vs_exact": 6.938893903907228e-18
+        },
+        "paired_finite_momentum_connected": {
+          "exact": "3456/390625",
+          "diff_target_vs_expm": 0.0,
+          "diff_expm_vs_exact": 1.0408340855860843e-17
+        }
+      },
+      "max_control_diff": 4.8074067159589095e-17,
+      "two_block_fixture_diff": 0.0
+    },
+    "P3": {
+      "noncommuting_sharpness": {
+        "total_noncommuting_samples": 1000,
+        "max_trace_err": 2.2228841655759984e-16,
+        "max_sym_err": 0.0,
+        "max_conj_err": 2.7197025121898683e-16,
+        "max_gauge_err": 5.458454719683526e-16,
+        "cs_violations": 0,
+        "orig_bound_1_violations": 0,
+        "sharpened_2_3_violations": 0,
+        "max_observed_q_frob2": 0.66662642656693,
+        "max_observed_q_frob2_over_t_sum_sq": 0.6666314664404883,
+        "exact_2_3_equality_residuals": {
+          "0.0": 0.0,
+          "1.37": 0.0,
+          "-7.25": 0.0
+        },
+        "complex_orig_bound_violations": 0,
+        "complex_sharp_2_3_violations": 0,
+        "max_observed_c_over_sharp_cap": 0.19738323792953588,
+        "all_invariants_within_tol": true
+      },
+      "adversarial_checks": {
+        "non_hermitian": "REJECTED",
+        "non_traceless": "REJECTED",
+        "zero_extent": "REJECTED",
+        "nan_momentum": "REJECTED",
+        "complex_momentum": "REJECTED",
+        "phase_cancellation": "REJECTED",
+        "bad_prob_sum": "REJECTED",
+        "non_unit_phase": "REJECTED"
+      },
+      "escaped_adversarial": [],
+      "bool_momentum_accepted": true,
+      "minor_notes": [
+        "D4-M1 (MINOR): report.md line 10 contains missing LaTeX backslashes '$|C|leq 1/epsilon+1/epsilon^2$'.",
+        "D4-M2 (MINOR): quadrupole(matrices, True) accepts Python bool as momentum because np.isrealobj(True) is True."
+      ]
+    }
+  },
+  "Lean": {
+    "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "D5": {
+      "file": "AuditD5.lean",
+      "exit_code": 0,
+      "pure_init_no_imports": true,
+      "has_sorry": false,
+      "has_native_decide": false,
+      "has_custom_axiom": false,
+      "warning_count": 0,
+      "theorem_count": 10,
+      "axioms_by_theorem": {
+        "AuditD5.d5_universal_lower_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "AuditD5.d5_universal_upper_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "AuditD5.d5_sorted_threshold_is_prefix": [
+          "propext",
+          "Quot.sound"
+        ],
+        "AuditD5.d5_omitted_mass_worst_case": [
+          "propext",
+          "Quot.sound"
+        ],
+        "AuditD5.d5_control_robust_positive": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "AuditD5.d5_control_robust_positive_sharp": [],
+        "AuditD5.d5_control_robust_negative": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "AuditD5.d5_control_near_cancellation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "AuditD5.d5_control_omitted_mass_T2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "AuditD5.d5_omitted_mass_strict_pos_below_two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "disallowed_axioms": {},
+      "mutations": [
+        {
+          "id": "d5_mut_tighten_positive_lower_to_5_13",
+          "exit_code": 1,
+          "failed_as_expected": true
+        },
+        {
+          "id": "d5_mut_tighten_positive_upper_to_37_24",
+          "exit_code": 1,
+          "failed_as_expected": true
+        },
+        {
+          "id": "d5_mut_claim_omitted_T2_strictly_positive",
+          "exit_code": 1,
+          "failed_as_expected": true
+        },
+        {
+          "id": "d5_mut_wrong_threshold_bound_T_le_2D",
+          "exit_code": 1,
+          "failed_as_expected": true
+        }
+      ],
+      "mutations_failed_count": 4,
+      "mutations_total": 4,
+      "grade": "PASS"
+    },
+    "D4": {
+      "file": "AuditD4.lean",
+      "exit_code": 0,
+      "pure_init_no_imports": true,
+      "has_sorry": false,
+      "has_native_decide": false,
+      "has_custom_axiom": false,
+      "warning_count": 0,
+      "theorem_count": 8,
+      "axioms_by_theorem": {
+        "AuditD4.d4_isotropic_quadrature_exact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "AuditD4.d4_commuting_pair_and_factor3_fix": [],
+        "AuditD4.d4_two_block_pooling_vs_wrong_conj": [],
+        "AuditD4.d4_psd_stf_sharp_bound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "AuditD4.d4_psd_stf_rank1_equality": [
+          "propext",
+          "Quot.sound"
+        ],
+        "AuditD4.d4_gram_slice_sum_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "AuditD4.d4_uniform_phase_floor_bound": [
+          "propext",
+          "Quot.sound"
+        ],
+        "AuditD4.d4_sharpened_2_3_phase_floor_bound": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "disallowed_axioms": {},
+      "mutations": [
+        {
+          "id": "d4_mut_wrong_isotropic_cov_1_11",
+          "exit_code": 1,
+          "failed_as_expected": true
+        },
+        {
+          "id": "d4_mut_wrong_original_freeze_4608_as_exact",
+          "exit_code": 1,
+          "failed_as_expected": true
+        },
+        {
+          "id": "d4_mut_claim_wrong_conj_equals_pooled",
+          "exit_code": 1,
+          "failed_as_expected": true
+        },
+        {
+          "id": "d4_mut_overtighten_psd_stf_bound_to_1_3",
+          "exit_code": 1,
+          "failed_as_expected": true
+        }
+      ],
+      "mutations_failed_count": 4,
+      "mutations_total": 4,
+      "grade": "PASS"
+    }
+  }
+}

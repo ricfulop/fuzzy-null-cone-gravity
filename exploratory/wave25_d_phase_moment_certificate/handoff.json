@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "design_gate_sha256": "0a9f4efde13539442e7f9eeb4df7b3b0967def707b5b275ee04bd25df961a40e",
+  "scope": "Exact downstream interval for the real first Pfaffian-phase moment from simultaneous bounds. Synthetic controls only. No Monte Carlo or production data.",
+  "cases": [
+    {
+      "id": "robust_positive",
+      "lower": "2/13",
+      "upper": "19/24",
+      "verdict": "POSITIVE"
+    },
+    {
+      "id": "robust_negative",
+      "lower": "-19/24",
+      "upper": "-2/13",
+      "verdict": "NEGATIVE"
+    },
+    {
+      "id": "near_cancellation",
+      "lower": "-1/2001",
+      "upper": "1/667",
+      "verdict": "UNRESOLVED"
+    },
+    {
+      "id": "omitted_mass",
+      "lower": "0",
+      "upper": "23/28",
+      "verdict": "UNRESOLVED"
+    }
+  ]
+}

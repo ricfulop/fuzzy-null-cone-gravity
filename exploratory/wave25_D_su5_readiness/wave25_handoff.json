@@ -1,0 +1,31 @@
+{
+  "design_gate_sha256": "4e58b27e89186d1a324244fd2751e2fdbeb069d775e9417b9dcdef0facbe1559",
+  "headline": {
+    "c5_central_s_per_sweep": 0.4808157771051015,
+    "c5_dense_s_per_sweep": 0.6227792699733332,
+    "n_post_burn_pilot_central": 1895,
+    "per_sweep_cost_su4_spread": 0.15204572020833326,
+    "phi5_max_spread": 0.4213157867613036,
+    "phi5_min_spread": 0.3920130074728284,
+    "pilot_overall": "CONDITIONAL",
+    "production_overall": "PROD-ADEQUATE",
+    "q_34_spread": 2.449561788164611,
+    "tau_star_qualify_central": 11.8,
+    "tau_star_qualify_dense": 8.25,
+    "tau_star_snr5_central": 10.326110260815453
+  },
+  "honest_open_limits": [
+    "No SU(5) sample was drawn; all SU(5) numbers are projections.",
+    "tau_max is non-monotone in the stored ladder (1.2, 32.6, 5.8 for N = 2, 3, 4); SU(5) tau is unknown.",
+    "SU(5) per-sample sd is assumed from the SU(3) or SU(4) measured values.",
+    "phi5 extrapolates from two points (N = 3, 4); the two laws differ by about 7 percent.",
+    "Mobility (radial traversals per half) and Ward checks are not modelled in the projection.",
+    "No claim about large-N order, a Lorentzian direction, or (3+1)D expansion."
+  ],
+  "lane": "wave25_D_su5_readiness",
+  "owner": "@swift-quartz",
+  "push_or_pr": "none",
+  "recommendation": "Run the SU(5) pilot only as a single 7-15 leapfrog setting, 40 core-minutes per start (same 2 core-hour cap), with a tau_max checkpoint at 40 percent of the chunk. Stop as BLOCKED-MIXING if tau_max exceeds the dense boundary.",
+  "remote_spend_usd": 0,
+  "results_sha256": "1ee5fac53361ae9a421b87351364fe9f260a86f6874d1f6e0cf3803c966119c4"
+}

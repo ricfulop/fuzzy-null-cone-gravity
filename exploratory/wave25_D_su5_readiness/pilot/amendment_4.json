@@ -1,0 +1,48 @@
+{
+  "amendment": 4,
+  "lane": "wave25_D_su5_readiness/pilot",
+  "reason": "Four pre-launch minors that the cross-family re-verification of 8989a241 found after its five #689 findings closed (board #1598, minors 2 to 4; minor 1, the stale scratch mirror, was refreshed at 309fa562). No frozen threshold, budget, seed, label, precedence or tolerance changes. The sampler mechanics are not touched.",
+  "fixes": [
+    {
+      "id": "M-1",
+      "where": "run_pilot.py, Guard.load_ok() and the chunk metadata",
+      "found": "The chunk metadata called env.guard.read_load() outside load_ok()'s try/except. An unreadable load at metadata time raised an uncaught exception and stopped the run.",
+      "fix": "load_ok() caches the load1 reading that passed the gate (Guard.last_load), as S-6 caches last_available. The metadata uses that cached reading and never re-reads the host.",
+      "tests": ["test_gate_caches_the_load_it_admitted", "test_metadata_load1_is_the_gate_reading_and_is_never_reread"]
+    },
+    {
+      "id": "M-2",
+      "where": "run_pilot.py main(), results['amendments']",
+      "found": "The provenance list omitted pilot/amendment_3.json.",
+      "fix": "The list is the module constant AMENDMENTS, which names amendments 1 to 4. A test checks it against the amendment files on disk.",
+      "tests": ["test_provenance_lists_every_amendment_on_disk"]
+    },
+    {
+      "id": "M-3",
+      "where": "sidecar.py, normalized_matrices()",
+      "found": "The guard rejected 0 and NaN but let +inf through, so a non-finite configuration received radius = inf.",
+      "fix": "The radius is checked before any arithmetic. A non-finite or non-positive r_squared raises ValueError.",
+      "tests": ["test_non_finite_configuration_is_refused_not_divided"]
+    },
+    {
+      "id": "M-4",
+      "where": "pilot_stats.py, decide(), SNR check",
+      "found": "A negative snr_min passed the finiteness check and was graded PILOT-NO-GO by the SNR < 2 rule, although an SNR is |mean| / sd >= 0.",
+      "fix": "valid_snr() requires a finite value >= 0. Any other value is undefined and gives INCOMPLETE (interpretation I10).",
+      "tests": ["test_negative_snr_is_outside_the_domain_and_incomplete", "test_zero_snr_is_a_valid_no_go_not_undefined"]
+    }
+  ],
+  "interpretations_for_director_approval": [
+    {
+      "id": "I10",
+      "what": "A negative SNR lies outside the domain [0, inf) of |mean| / sd. It is read as undefined and gives INCOMPLETE, as an undefined SNR does under amendment_2. Without this rule a negative value would grade PILOT-NO-GO through the SNR < 2 rule. Only malformed input can produce it. The frozen text names no malformed-SNR rule; I7 and the undefined-SNR precedence in amendment_2 are the closest rules."
+    }
+  ],
+  "unchanged": [
+    "Every frozen threshold, budget, seed, label, precedence and tolerance in design_gate.json (bedd0ae), amendment_1.json (4e9b647), amendment_2.json and amendment_3.json",
+    "The sampler mechanics: Chain.sweep_once and the exact radial refresh with the homogeneity shortcut",
+    "The N = 4 regression rule and the N = 5 pre-flight protocol"
+  ],
+  "verification": "Run from the pilot folder: pytest -p no:cacheprovider -W error with PYTHONDONTWRITEBYTECODE=1. Each fix lists the tests that cover it.",
+  "launch": "HOLD. This amendment runs no SU(5) sweep, no Spark submission and no GPU job."
+}

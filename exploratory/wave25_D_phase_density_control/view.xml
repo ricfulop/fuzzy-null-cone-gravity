@@ -1,0 +1,13 @@
+<signal name="oracle_passes" label="Numerical oracle gates passed" better="higher" />
+<signal name="sample_passes" label="Sample gates passed" better="higher" />
+<signal name="case" label="Synthetic phase control" />
+<signal name="method" label="Reconstruction" />
+<signal name="width" label="Window width" digits="3" />
+<signal name="truth" label="Exact signed phase" digits="7" />
+<signal name="oracle_error" label="Numerical oracle relative error" digits="5" />
+<signal name="relative_rmse" label="Relative sample RMSE" digits="5" />
+<signal name="rmse_gain" label="Direct RMSE over method RMSE" digits="3" />
+<view headline="sample_passes oracle_passes">
+  <stats of="sample_passes oracle_passes" />
+  <table name="controls" columns="case method width truth oracle_error relative_rmse rmse_gain" />
+</view>

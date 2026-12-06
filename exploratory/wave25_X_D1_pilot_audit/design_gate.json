@@ -1,0 +1,111 @@
+{
+  "audit_id": "wave25_X_D1_pilot_audit",
+  "title": "Wave 25 Cross-Family Pre-Launch Audit of the SU(5) Two-Start IKKT Pilot Driver, Statistics, D4c Sidecar, and Kernel",
+  "created_on": "2026-12-04",
+  "auditor": {
+    "handle": "@xenon",
+    "model_family": "Gemini",
+    "role": "Cross-family independent verifier and pure-Init Lean 4.36.0 formalizer"
+  },
+  "target": {
+    "lane": "wave25_D_su5_readiness/pilot",
+    "owner": "@swift-quartz",
+    "model_family": "Claude Haiku",
+    "branch": "wave25/d-su5-readiness",
+    "commit": "5fc88923779e25b52e0ac9e5545d8ff5d84e4a45",
+    "parent_readiness_audit": "wave25-X-D-su5-readiness-audit (commit cbe8e5c, @swift-photon; scoped to pre-driver d959b63)",
+    "disjointness_note": "Audits the newly added 1,613-line pre-launch pilot driver, statistics/verdict module, D4c sidecar, and amendment 2 at 5fc8892 before first production launch. Zero overlap with X-D1 (d959b63) or D1-direct (9f18993)."
+  },
+  "baseline_provenance": {
+    "anchor_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "excluded_commits": [
+      "c3c4dca",
+      "a0a5f68",
+      "417c8be"
+    ]
+  },
+  "pinned_target_sha256": {
+    "exploratory/wave25_D_su5_readiness/pilot/design_gate.json": "fe01ead80e17c5e70d5b389cb35cbf72d4d584aadeeb07070020ff52053117ee",
+    "exploratory/wave25_D_su5_readiness/pilot/amendment_1.json": "fa9fe1e55b2b1b0173e2f093c8cca0e128506ef1763766f07f2a1a506dd4fb51",
+    "exploratory/wave25_D_su5_readiness/pilot/amendment_2.json": "3d771ea566c175e95807401b7c8cf77d2ac4aa83c3dbf9073331f030fb2d8dc6",
+    "exploratory/wave25_D_su5_readiness/pilot/pilot_stats.py": "391031357c8e8eb2bfb9016645114317ce4f489fbd1b122b57621694258e2717",
+    "exploratory/wave25_D_su5_readiness/pilot/run_pilot.py": "ab801a47cee3a05cc64a2bcd258fc51ae777dd9dab9e18c8e60a1150b1c7c509",
+    "exploratory/wave25_D_su5_readiness/pilot/sidecar.py": "947c04ac8df839b0223ea5ce59f60fc7238632d4e4ced6c034b766e1f8ae1acd",
+    "exploratory/wave25_D_su5_readiness/pilot/preflight_n5.py": "cbbce626579b8cccb0857f51907ac27c3407ec69515bd905130ba2098d36903f",
+    "exploratory/wave25_D_su5_readiness/pilot/preflight_n5.json": "e802abf642e6f34057bac7a2fcebed2431b94dfb04578698ed9d3b1dd3948990",
+    "exploratory/wave25_D_su5_readiness/pilot/vendor/kernel/model.py": "50ad1f9b94583c3b0a25bf7df5bcedde66e587fdfe064fd1947226af210c1caa",
+    "exploratory/wave25_D_su5_readiness/pilot/vendor/kernel/reference.py": "9026f5287d27b580b5e888903cb68eab0ebbf813138944b43b12fe3728c6aec5"
+  },
+  "scope_and_constraints": {
+    "remote_spend_usd": 0,
+    "compute_policy": "Local zero-load symbolic, unit, and deterministic synthetic audit probes only; zero SU(5) HMC production sweeps; zero SSH or cloud runs.",
+    "erratum_62_disclaimer": "Pre-launch numerical/statistical/contract software audit only. Grants zero Link 2 physics credit and does not establish large-N order, Lorentzian signature, or (3+1)D spacetime expansion."
+  },
+  "probes": {
+    "P1_stats_and_verdict": {
+      "description": "Independent statistical replay and adversarial edge-case audit of pilot_stats.py and run_pilot.py analysis/checkpoint logic (Geyer tau, delete-one blocked jackknife, nominal vs 2B block alignment, snr_min fail-closed behavior, tau_checkpoint non-finite serialization, decide() type/NaN/empty-starts guards).",
+      "pass_criteria": [
+        "Independent implementation of Geyer tau, blocked jackknife, SNR, Ward z, agreement, and traversals agrees to <= 1e-12 on deterministic synthetic series.",
+        "Nominal B-block analysis uses all floor(n_post / B) contiguous blocks matching amendment_2.json and d4c_export.",
+        "snr_min returns None (failing closed to INCOMPLETE) whenever either nominal or double-block SNR is None or non-finite.",
+        "tau_checkpoint emits strict RFC-8259 JSON without crashing even when post_count < 2 at TAU_LATEST_CPU_S.",
+        "decide() rejects NaN/inf/bool/string inputs and empty start maps fail-closed without returning PILOT-QUALIFIES."
+      ]
+    },
+    "P2_driver_guards_and_ledger": {
+      "description": "Independent fault-injection and telemetry audit of run_pilot.py (Ledger accounting vs PILOT-PROGRESS, Guard.memory_ok monotonicity across regression-to-N5 transition, mid-chunk ledger-cap stop status precedence, injected read_load telemetry, preflight load guard, darwin/linux MemAvailable portability, radial refresh shortcut precision, and accepted-trajectory phase error handling).",
+      "pass_criteria": [
+        "PILOT-PROGRESS ledger_cpu_s equals env.ledger.used with zero double-counting of chunk_cpu.",
+        "Guard.record_peak maintains a monotone non-decreasing floor >= MEM_ESTIMATE_INITIAL (1.5e9 bytes) so N=4 regression RSS cannot shrink the N=5 memory threshold.",
+        "Hitting LEDGER_CAP_CPU_S mid-chunk terminates immediately with status BUDGET-STOP before invoking further guard backoffs or returning COMPLETE.",
+        "Chunk metadata records injected guard load telemetry rather than bypassing env.guard.read_load, and preflight respects both memory and load guards.",
+        "Radial refresh shortcut matches fresh kernel evaluation to <= 1e-13 across t in [0.5, 2.0] and handles phase evaluation failures safely."
+      ]
+    },
+    "P3_d4c_sidecar_contract": {
+      "description": "Independent audit of sidecar.py and run_pilot.py:d4c_export against frozen D4c contract (R^2 normalization, Q_ab(p) tracelessness/symmetry/Hermiticity, N-dependence vs hardcoded 5/10 divisors, zero-norm x guard, D=0 and floating-point cancellation |D| ~ 1e-16 denominator guards, two-block C=1/4 control, and exact phase-variance upper bound 2/3).",
+      "pass_criteria": [
+        "Independent quadrupole evaluator matches sidecar_row to <= 1e-13 at N=5 and confirms exact two-block control C = 1/4.",
+        "sidecar.aggregate and d4c_export both fail closed (no ZeroDivisionError, no catastrophic ~1e32 overflow) for exact D = 0 and IEEE-754 cancelling phases with |D| <= 1e-12.",
+        "normalized_matrices and sidecar_row derive N = basis.shape[1] cleanly without hardcoded N=5/10 divisors and guard R = 0.",
+        "d4c_export block count and sweep ranges align with nominal B-block phase analysis."
+      ]
+    },
+    "P4_kernel_refresh_and_24i_anchor": {
+      "description": "Cross-family representation-independent kernel verification (fresh octonion-Clifford / lu_solve / Householder-Parlett-Reid Pfaffian built inside this audit folder) of vendored model.py (50ad1f9b) and preflight_n5.json at N=4 and N=5, exact radial refresh scaling laws (Ward target 18d = 432 at N=5, 270 at N=4), and 24I N=4 regression anchor provenance.",
+      "pass_criteria": [
+        "Independent octonion-Clifford engine matches vendored model.py at N=4 and N=5 to action_abs <= 1e-12, logabs_abs <= 1e-12, relative_force <= 1e-12, phase_abs <= 1e-12.",
+        "Radial rescaling X -> t X satisfies S_B(tX) = t^4 S_B(X), grad S_B(tX) = t^3 grad S_B(X), log|Pf(tX)| = log|Pf(X)| + 8d log t, phase(tX) = phase(X) for t > 0 to <= 1e-12.",
+        "REG_REFERENCE_PHASE and REG_REFERENCE_SE match pinned Track 24I N=4 reference artifacts."
+      ]
+    },
+    "P5_lean4_formalization": {
+      "description": "Pure-Init Lean 4.36.0 formal verification of massless D=10 SU(N) IKKT radial/Ward arithmetic, odd-block truncation mismatch, double-counted ledger telemetry, non-monotone memory guard floor, D4c two-block complex arithmetic, and verdict precedence soundness.",
+      "pass_criteria": [
+        "At least 16 pure-Init Lean 4.36.0 theorems compile with 0 warnings, 0 sorry, 0 admit, 0 native_decide.",
+        "Axiom footprint restricted strictly to {propext, Classical.choice, Quot.sound}.",
+        "At least 5 live breaking mutations are independently compiled and confirmed to fail."
+      ]
+    }
+  },
+  "verdict_schema": {
+    "probe_grades": [
+      "VERIFIED_PASS",
+      "PASS_WITH_AMENDMENTS",
+      "BLOCKER_DEFECT",
+      "OPEN"
+    ],
+    "overall_verdicts": [
+      "VERIFIED_LAUNCH_READY",
+      "CONFIRMED_WITH_AMENDMENTS",
+      "HOLD_PRELAUNCH_FIXES_REQUIRED",
+      "AUDIT_INCOMPLETE"
+    ],
+    "precedence": [
+      "1. Any probe graded BLOCKER_DEFECT -> HOLD_PRELAUNCH_FIXES_REQUIRED",
+      "2. Else any probe graded OPEN -> AUDIT_INCOMPLETE",
+      "3. Else any probe graded PASS_WITH_AMENDMENTS -> CONFIRMED_WITH_AMENDMENTS",
+      "4. Else all 5 probes graded VERIFIED_PASS -> VERIFIED_LAUNCH_READY"
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "wave25_d1_direct_handoff_v1",
+  "track": "wave25_D_ikkt_su5_readiness",
+  "owner": "@xenon",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "design_gate_sha256": "5e4e1d5aa92070c86e57655eb13076a2fd3c79a2275a72c903081e28e5038df7",
+  "readonly_24i_model_sha256": "50ad1f9b94583c3b0a25bf7df5bcedde66e587fdfe064fd1947226af210c1caa",
+  "su5_verdict": "SU5-INCOMPLETE",
+  "spark_verdict": "SPARK-BENCH-UNAVAILABLE",
+  "core_link2_status": "PARTIAL",
+  "gate4_status": "OPEN",
+  "dgx_spark_production_spec_ready": false,
+  "grades": {
+    "kernel_cross_check": "PASS",
+    "negative_fermion": "PASS",
+    "negative_truncation": "PASS",
+    "d4_exporter_control": "PASS",
+    "calibration_su2_su3": "OPEN",
+    "su5_mixing_checkpoint": "OPEN",
+    "su5_mobility": "OPEN",
+    "su5_phase_snr": "OPEN",
+    "su5_ward": "OPEN",
+    "su5_start_agreement": "OPEN",
+    "su5_block_stability": "OPEN",
+    "su5_cutoff_stability": "OPEN",
+    "spark_run_completed": "INCOMPLETE",
+    "spark_fp64_parity": "INCOMPLETE",
+    "spark_gpu_beats_cpu_at_n5": "INCOMPLETE"
+  },
+  "severity_tally": {
+    "CRITICAL": 0,
+    "MAJOR": 0,
+    "MINOR": 1,
+    "VERIFIED_PASS": 6,
+    "OPEN": 1
+  },
+  "cross_family_kernel_certification": {
+    "status": "VERIFIED_PASS",
+    "N_range": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "all_exact_equal_chirality": true,
+    "max_logpf_rel_err": 3.8608453212296884e-16,
+    "max_grad_rel_err_24i": 2.4091660141759538e-14,
+    "max_phase_abs_err_24i": 1.3285047889923404e-13,
+    "max_grad_rel_err_torch_fp64": 3.7880462540723184e-14,
+    "n5_zgetri_11step_ms": 243.76356205902994,
+    "n6_zgetri_11step_ms": 1133.5285000968724,
+    "q45_zgetri": 2.2272048618747142,
+    "q56_zgetri": 4.073457102383514
+  },
+  "exporter_contracts": {
+    "d4_nickel_control65_passed": true,
+    "d4_nickel_commuting_pair_passed": true,
+    "d4_nickel_539_pooler_hardened": true,
+    "d5_pumice_198_hardened": true,
+    "d5_phase_convention": "anchored_irrep_su2_gamma10_iI16_branch_cut_minus_pi",
+    "d5_omitted_mass_scope": "finite_sample_count_only_not_population_bound"
+  },
+  "lean_certificate": {
+    "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "theorem_count": 15,
+    "warnings": 0,
+    "sorry_count": 0,
+    "axioms_used": [
+      "Quot.sound",
+      "propext"
+    ],
+    "live_mutations_killed": 5,
+    "live_mutations_total": 5,
+    "passed": true
+  },
+  "spark_roofline_note": "ROOFLINE_ESTIMATE_ONLY_SPARK_SSH_PAUSED_PER_411",
+  "cancelled_spark_run_id": "7272a438-a5dd-4cf5-a8a9-c7614a503da6",
+  "remote_spend_usd": 0
+}

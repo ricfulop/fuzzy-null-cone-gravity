@@ -1,0 +1,8 @@
+id	decision	reason
+D01	SNR uses the real part of the 24I phase mean (phi5_min) and the larger per-sample sd (max of SU(4) and SU(3) values)	The gate fixed SNR = phi5 / SE but did not choose which phi5 or sd. Both choices are the conservative ones. The real part is a lower bound on the complex modulus used by 24I.
+D02	BLOCKED-MIXING takes precedence over NO-GO-SNR	24I verdict rules allow NO-GO only for a qualified chain; a chain that fails the 8B block rule is incomplete, not a physics failure.
+D03	14-30 setting per-sweep cost taken as 2x the 7-15 setting	Mean leapfrog count is 22 against 11. Stated as an assumption; no SU(5) timing exists for the 14-30 setting.
+D04	Cost ladder uses stage CPU seconds divided by target sweeps (burn included)	Matches 24I stage accounting: target equals burn 600 plus measurements for every chain (13000, 18000, 24000, 24000).
+D05	Single-setting 40-min design reported as an alternative only, not a change to the 24I pilot	The gate pre-registered it as a design alternative. The 24I next_step.md specification is kept as the baseline.
+D06	Production cost check uses the dense cubic law (conservative) and two starts at 24 core-hours each	The 24I ceiling is per start. Total SU(5) production would be 48 core-hours, which is not the same as a per-run budget.
+D07	No figures are produced	The lane's outputs are tables and JSON. Arial and 300-dpi rules therefore do not bind.

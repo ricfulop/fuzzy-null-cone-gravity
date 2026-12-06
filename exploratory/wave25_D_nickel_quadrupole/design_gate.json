@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "baseline": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "scope": "Synthetic data-free preflight for a quadrupole diagnostic in unpolarized Euclidean SU(N) IKKT",
+  "four_plane": [0, 1, 2, 3],
+  "momentum_axis": 3,
+  "normalization": "R^2 = sum_mu Tr(A_mu^2)/N; X_mu = A_mu/R",
+  "tensor": "Symmetric-traceless projection on axes 0,1,2 of Tr(exp(i p X_3){X_a,X_b})/(2N)",
+  "phase": "C = <tr(Q(-p)Q(p))>_w - tr(<Q(-p)>_w<Q(p)>_w), with one common complex phase denominator",
+  "tolerance_absolute": 1e-12,
+  "expected": {
+    "isotropic_zero_momentum_connected": "1/12",
+    "paired_zero_momentum_squared": "54/625",
+    "paired_a_finite_momentum_squared": "0",
+    "paired_b_finite_momentum_squared": "13824/390625",
+    "paired_finite_momentum_connected": "3456/390625",
+    "transverse_representation_dimension": 5,
+    "su2_extent_rank_ceiling": 3,
+    "sampled_ikkt_configurations": 0
+  },
+  "controls": {
+    "isotropic": "Exact fourth-moment quadrature in ten dimensions using an axis and hypercube mixture, weights 1/6 and 5/6",
+    "paired": "Equiprobable commuting SU(4) spectra (-5,0,0,5), (-4,-3,3,4), both along (3/5,0,0,4/5,0,0,0,0,0,0)",
+    "paired_p": "5*pi*sqrt(25/2)/8"
+  },
+  "verdicts": {
+    "synthetic": "SYNTHETIC-PASS iff exact fixture predictions agree with both matrix calculation and independent tests; a malformed or failing input yields SYNTHETIC-HOLD",
+    "physics": "HOLD: physical continuation requires audited massless phase sampling and a separately derived, scale-matched source and Ward test"
+  },
+  "pole_guard": "If abs(mean(w)) >= epsilon > 0 uniformly in N, abs(C) <= 1/epsilon + 1/epsilon^2 for the fixed normalized operator; p^2 C tends to zero along p -> 0",
+  "requested_runs": 0
+}

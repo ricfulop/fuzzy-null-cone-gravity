@@ -1,0 +1,29 @@
+{
+  "design_gate_sha256": "a11c2575747aeb6d6fafe1d23217c1dec1523034f9acc883be5eeaa892c2cd8d",
+  "scope": "Synthetic method controls only",
+  "cases": [
+    {
+      "id": "correlation_rescues_sign",
+      "lower": "1/7",
+      "upper": "3/10",
+      "verdict": "POSITIVE"
+    },
+    {
+      "id": "reflected_negative",
+      "lower": "-3/10",
+      "upper": "-1/7",
+      "verdict": "NEGATIVE"
+    },
+    {
+      "id": "straddles_zero",
+      "lower": "-1/1999",
+      "upper": "1/2001",
+      "verdict": "UNRESOLVED"
+    }
+  ],
+  "marginal_box_control": {
+    "lower": "-3/11",
+    "upper": "5/8",
+    "verdict": "UNRESOLVED"
+  }
+}

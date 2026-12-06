@@ -1,0 +1,17 @@
+{
+  "scope": "Synthetic even, unwrapped phases. No IKKT ensemble or product claim.",
+  "cases": [
+    {"name": "mild_normal", "variance": 1.25, "shift": 0.0},
+    {"name": "medium_normal", "variance": 8.0, "shift": 0.0},
+    {"name": "strong_normal", "variance": 24.0, "shift": 0.0},
+    {"name": "negative_mixture", "variance": 8.0, "shift": 2.3}
+  ],
+  "max_window_widths": [0.5, 0.25],
+  "tail_standard_deviations": 8,
+  "seeds": [50131, 50147, 50159, 50177, 50183, 50191, 50207, 50221],
+  "slope_batches": 8,
+  "batch_size": 96,
+  "max_relative_oracle_error": 0.05,
+  "max_relative_rmse": 0.25,
+  "min_direct_to_method_rmse": 2.0
+}

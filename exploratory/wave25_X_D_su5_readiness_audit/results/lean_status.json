@@ -1,0 +1,36 @@
+{
+  "all_mutations_rejected": true,
+  "axiom_checks": [
+    "'Wave25XD1.dim_n5' does not depend on any axioms",
+    "'Wave25XD1.n_cubic_underestimates_d_cubic' does not depend on any axioms",
+    "'Wave25XD1.dense_14_30_infeasible_all_tau' depends on axioms: [propext, Quot.sound]",
+    "'Wave25XD1.qualifies_implies_tau_bound' depends on axioms: [propext, Quot.sound]",
+    "'Wave25XD1.listSumSq_le_len_mul_sq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Wave25XD1.dense_20min_assumed_sd_clears_snr5' does not depend on any axioms",
+    "'Wave25XD1.dense_20min_sdmax_fails_snr5' does not depend on any axioms",
+    "'Wave25XD1.dense_40min_sdmax_clears_snr5' does not depend on any axioms"
+  ],
+  "lean_version": "4.36.0",
+  "mutations": [
+    {
+      "name": "M1_wrong_dim_n5",
+      "rejected": true
+    },
+    {
+      "name": "M2_reversed_cubic_ratio",
+      "rejected": true
+    },
+    {
+      "name": "M3_infeasible_14_30_false_bound",
+      "rejected": true
+    },
+    {
+      "name": "M4_wrong_20min_sdmax_snr5",
+      "rejected": true
+    }
+  ],
+  "pure_init": true,
+  "sorry_count": 0,
+  "theorem_count": 16,
+  "warning_count": 0
+}
