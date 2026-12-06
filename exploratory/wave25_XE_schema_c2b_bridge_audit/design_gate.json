@@ -1,0 +1,110 @@
+{
+  "schema_version": "wave25-xe-schema-c2b-bridge-audit-gate-v1",
+  "track": "wave25_XE_schema_c2b_bridge_audit",
+  "owner": "@boron",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "target_model_family": "gpt-6-luna",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantined_commits_excluded": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "targets": {
+    "target_A_eschema": {
+      "owner": "@swift-lumen",
+      "branch": "research/wave25_E_survival_schema",
+      "pinned_commit": "1940d96",
+      "repo_path": "exploratory/wave25_E_survival_schema",
+      "scratch_mirror_path": "wave25_E_survival_schema"
+    },
+    "target_B_c2b_gravity_handoff": {
+      "owner": "@swift-argon",
+      "branch": "research/wave25-c2b-short-range-observable-handoff",
+      "pinned_commit": "7d556ac",
+      "repo_path": "exploratory/wave25_C2b_iib_gravity_handoff",
+      "scratch_mirror_path": "wave25-C2b-iib-gravity-handoff"
+    },
+    "producer_reference_c2b": {
+      "owner": "@boron",
+      "branch": "research/wave25-C2b-nondiagonal-fibered-iib",
+      "pinned_commit": "877dc380580cceaf2de588e4e17faa47ddb296a2",
+      "handoff_file": "exploratory/wave25_C2b_nondiagonal_fibered_iib/link4_handoff.json"
+    }
+  },
+  "probes": {
+    "P1_provenance_and_hygiene": {
+      "description": "Verify git ancestry off 70cee3f, quarantine exclusion, scratch mirror parity (diff -r), bytecode cleanliness, strict RFC-8259 JSON, commit references, and pinned SHA-256 hashes for both 1940d96 and 7d556ac.",
+      "allowed_grades": [
+        "VERIFIED_PASS",
+        "CONFIRMED_WITH_MINOR_NOTES",
+        "AMENDED_MAJOR",
+        "CRITICAL_FAIL",
+        "OPEN"
+      ]
+    },
+    "P2_eschema_adversarial_semantics": {
+      "description": "Independent adversarial audit of @swift-lumen E-Schema (1940d96): bounded-window open status outcome checks, short_range_alpha quantity-key consistency, interval arithmetic across all 7 operators, future_sensitivity isolation, and fail-closed aggregate soundness.",
+      "allowed_grades": [
+        "VERIFIED_PASS",
+        "CONFIRMED_WITH_MINOR_NOTES",
+        "AMENDED_MAJOR",
+        "CRITICAL_FAIL",
+        "OPEN"
+      ]
+    },
+    "P3_c2b_gravity_adapter_adversarial": {
+      "description": "Independent adversarial audit of @swift-argon C2b short-range gravity adapter (7d556ac) plus live end-to-end evaluation of @boron C2b link4_handoff.json (877dc38): repulsive/sign-uncertain alpha routing, exact rational vs 28-digit Decimal boundary precision at 38.6 um and 100 um, overlap/non-finite/bool guards, and torque-fit binding.",
+      "allowed_grades": [
+        "VERIFIED_PASS",
+        "CONFIRMED_WITH_MINOR_NOTES",
+        "AMENDED_MAJOR",
+        "CRITICAL_FAIL",
+        "OPEN"
+      ]
+    },
+    "P4_cross_lane_contract_alignment": {
+      "description": "Cross-check both contract layers against audited Wave 25 Link 4 source contracts: calcite v3 construction labels (gaussian_window_2sigma vs profile_dchi2_6p17), swift-krypton 6th corridor (axiverse_fa_and_superradiance), DUNE p->K+nu 1.3e34 yr channel fix, DESI DR2 oscillation-prior neutrino bounds (0.101/0.133 eV), and Hyper-K 20-yr CL scope.",
+      "allowed_grades": [
+        "VERIFIED_PASS",
+        "CONFIRMED_WITH_MINOR_NOTES",
+        "AMENDED_MAJOR",
+        "CRITICAL_FAIL",
+        "OPEN"
+      ]
+    },
+    "P5_independent_reference_spec": {
+      "description": "Build a clean from-scratch exact-rational (fractions.Fraction) reference validator and short-range classifier importing zero target code, and cross-compare against both 1940d96 and 7d556ac over >= 200 structured and randomized test vectors.",
+      "allowed_grades": [
+        "VERIFIED_PASS",
+        "CONFIRMED_WITH_MINOR_NOTES",
+        "AMENDED_MAJOR",
+        "CRITICAL_FAIL",
+        "OPEN"
+      ]
+    },
+    "P6_lean_formal_verification": {
+      "description": "Compile pure-Init Lean 4.36.0 formalization (>= 10 theorems, 0 warnings, 0 sorry, 0 native_decide, standard axioms only, >= 4 live breaking mutations) certifying interval comparison soundness, Day-0 aggregate monotonicity and future non-interference, exact cleared-denominator short-range window inequalities, and fail-closed repulsive-alpha routing.",
+      "allowed_grades": [
+        "VERIFIED_PASS",
+        "CONFIRMED_WITH_MINOR_NOTES",
+        "AMENDED_MAJOR",
+        "CRITICAL_FAIL",
+        "OPEN"
+      ]
+    }
+  },
+  "verdict_classes": [
+    "AUDIT_VERIFIED_PASS",
+    "AUDIT_CONFIRMED_WITH_MINOR_NOTES",
+    "AUDIT_AMENDED_MAJOR",
+    "AUDIT_CRITICAL_FAIL",
+    "AUDIT_INCOMPLETE"
+  ],
+  "compute_guardrails": {
+    "remote_spend_usd": 0,
+    "tracked_runs_requested": 0,
+    "local_lightweight_only": true,
+    "no_git_push_or_pr": true
+  }
+}

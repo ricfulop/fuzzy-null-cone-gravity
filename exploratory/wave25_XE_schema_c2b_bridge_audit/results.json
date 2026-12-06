@@ -1,0 +1,313 @@
+{
+  "schema_version": "wave25-xe-schema-c2b-bridge-audit-results-v1",
+  "design_gate_sha256": "42f96985f8c49be3eef0d7ae1e9df383fc7076faa2262993a679bad501becb05",
+  "verdict_summary": {
+    "verdict": "AUDIT_AMENDED_MAJOR",
+    "target_A_eschema_verdict": "AUDIT_AMENDED_MAJOR",
+    "target_B_c2b_gravity_verdict": "AUDIT_AMENDED_MAJOR",
+    "reason": "All probes and Lean proofs completed; at least one MAJOR contract/semantic amendment is required.",
+    "grades": {
+      "P1_provenance_and_hygiene": "CONFIRMED_WITH_MINOR_NOTES",
+      "P2_eschema_adversarial_semantics": "AMENDED_MAJOR",
+      "P3_c2b_gravity_adapter_adversarial": "AMENDED_MAJOR",
+      "P4_cross_lane_contract_alignment": "AMENDED_MAJOR",
+      "P5_independent_reference_spec": "VERIFIED_PASS",
+      "P6_lean_formal_verification": "VERIFIED_PASS"
+    }
+  },
+  "severity_counts": {
+    "CRITICAL": 0,
+    "MAJOR": 7,
+    "MINOR": 4
+  },
+  "findings": [
+    {
+      "id": "XE-m1",
+      "target": "target_A_eschema",
+      "probe": "P1",
+      "severity": "MINOR",
+      "summary": "Scratch mirror wave25_E_survival_schema/ omits all 6 git-committed files and holds uncommitted handoff_audit.md; decisions.tsv absent in 1940d96"
+    },
+    {
+      "id": "XB-m1",
+      "target": "target_B_c2b_gravity",
+      "probe": "P1",
+      "severity": "MINOR",
+      "summary": "Scratch mirror wave25-C2b-iib-gravity-handoff/ contains 2 __pycache__/.pyc files (breaks clean diff -r)"
+    },
+    {
+      "id": "XE-M1",
+      "target": "target_A_eschema",
+      "probe": "P2",
+      "severity": "MAJOR",
+      "summary": "Fail-open bypass in validate.py: check status 'open_not_excluded_by_bounded_window' skips _comparison_outcome(), allowing a blatantly violated exclusion (alpha=2.0 < 1.0) to pass validation as 'unresolved'"
+    },
+    {
+      "id": "XE-M2",
+      "target": "target_A_eschema",
+      "probe": "P2",
+      "severity": "MAJOR",
+      "summary": "Quantity-key bypass in validate.py: short_range_alpha enforcement triggers only on literal quantity=='alpha', so quantity=='abs_alpha' accepts survives_day0 with omitted or contradicting (5.0 vs 0.5) short_range_alpha"
+    },
+    {
+      "id": "XE-M3",
+      "target": "target_A_eschema",
+      "probe": "P2",
+      "severity": "MAJOR",
+      "summary": "Conjunctive-vs-disjunctive short-range mismatch: encoding Lee et al.'s 3 single-Yukawa inequalities as separate current_exclusion checks (per handoff_audit.md) triggers false aggregate 'excluded' at lambda=200 um (outside 38.6-100 um) whenever alpha >= 1"
+    },
+    {
+      "id": "XB-M1",
+      "target": "target_B_c2b_gravity",
+      "probe": "P3",
+      "severity": "MAJOR",
+      "summary": "Fail-open repulsive/sign-uncertain alpha routing in reproduce.py: 5/5 non-positive alpha cases (incl. [-1,-1], [-100,-50], [-1,0.9], [0,0.5]) return NO_EXCLUSION_FROM_THIS_RULE instead of TEMPLATE_CHECK_REQUIRED"
+    },
+    {
+      "id": "XB-M2",
+      "target": "target_B_c2b_gravity",
+      "probe": "P3",
+      "severity": "MAJOR",
+      "summary": "28-digit Decimal division rounding false exclusion at lambda=100 um boundary: m_min=1.9732698039999999999999999999 meV has exact lambda_max > 100 um (outside window) yet rounds down to 100 -> PUBLISHED_SINGLE_YUKAWA_EXCLUSION"
+    },
+    {
+      "id": "XB-m2",
+      "target": "target_B_c2b_gravity",
+      "probe": "P3",
+      "severity": "MINOR",
+      "summary": "Unphysical visible_matter_overlap intervals (attractor=[-5,-1], test_mass=[0,0]) are accepted without positivity check in classify()"
+    },
+    {
+      "id": "XAB-M1",
+      "target": "both",
+      "probe": "P4",
+      "severity": "MAJOR",
+      "summary": "Neither E-Schema (1940d96) nor C2b gravity adapter (7d556ac) carries calcite v3 / swift-boron construction key (gaussian_window_2sigma vs profile_dchi2_6p17) as an explicit validated field"
+    },
+    {
+      "id": "XE-M4",
+      "target": "target_A_eschema",
+      "probe": "P4",
+      "severity": "MAJOR",
+      "summary": "E-Schema hard-codes exactly 5 corridor slots (maxItems: 5), omitting swift-krypton's verified 6th Link 4 corridor 'axiverse_fa_and_superradiance' (7887dd4)"
+    },
+    {
+      "id": "XE-m3",
+      "target": "target_A_eschema",
+      "probe": "P4",
+      "severity": "MINOR",
+      "summary": "handoff_audit.md applies the DUNE 1.3e34 yr correction properly, but omits DESI DR2 oscillation-prior bounds (0.101/0.133 eV #451) and Hyper-K 20-yr CL mismatch (#471)"
+    }
+  ],
+  "P1_provenance_and_hygiene": {
+    "ancestry": {
+      "target_A": {
+        "descends_from_70cee3f": true,
+        "quarantine_clean": {
+          "c3c4dca": true,
+          "a0a5f68": true,
+          "417c8be": true
+        }
+      },
+      "target_B": {
+        "descends_from_70cee3f": true,
+        "quarantine_clean": {
+          "c3c4dca": true,
+          "a0a5f68": true,
+          "417c8be": true
+        }
+      }
+    },
+    "target_A_git_files": [
+      "README.md",
+      "design_gate.json",
+      "schema.json",
+      "template.json",
+      "test_schema.py",
+      "validate.py"
+    ],
+    "target_A_mirror_missing_git_files": [
+      "README.md",
+      "design_gate.json",
+      "schema.json",
+      "template.json",
+      "test_schema.py",
+      "validate.py"
+    ],
+    "target_A_mirror_extra_uncommitted_files": [
+      "handoff_audit.md"
+    ],
+    "target_A_template_source_commit": "f1d4b6d",
+    "target_A_template_source_commit_exists_in_git": true,
+    "target_A_has_decisions_tsv": false,
+    "target_A_has_handoff_json": false,
+    "target_A_own_pytest_exit": 0,
+    "target_A_own_pytest_summary": "25 passed in 1.37s",
+    "target_B_git_files": [
+      "decisions.tsv",
+      "design_gate.json",
+      "handoff.json",
+      "report.md",
+      "reproduce.py",
+      "test_gate.py"
+    ],
+    "target_B_mirror_byte_matches_git": true,
+    "target_B_mirror_pycache_files": [
+      "__pycache__/reproduce.cpython-313.pyc",
+      "__pycache__/test_gate.cpython-313-pytest-8.4.2.pyc"
+    ],
+    "target_B_pinned_ref_sha": "1045e127023f3096c732d9b4552e9c7a341b3630ceb72c92e558643b02f935f0",
+    "calcite_v1_gate_sha": "1045e127023f3096c732d9b4552e9c7a341b3630ceb72c92e558643b02f935f0",
+    "calcite_v3_gate_sha": "1045e127023f3096c732d9b4552e9c7a341b3630ceb72c92e558643b02f935f0",
+    "target_B_pins_v1_not_v3": false,
+    "target_B_own_pytest_exit": 0,
+    "target_B_own_pytest_summary": "36 passed in 1.64s",
+    "target_B_own_reproduce_exit": 0,
+    "hygiene_issues": []
+  },
+  "P2_eschema_adversarial_semantics": {
+    "P2A_bounded_window_violated_comparison_bypass_accepted": true,
+    "P2A_msg": "ACCEPTED",
+    "P2B1_quantity_abs_alpha_omitted_param_bypass_accepted": true,
+    "P2B1_msg": "ACCEPTED",
+    "P2B2_quantity_abs_alpha_mismatched_param_5_vs_0p5_accepted": true,
+    "P2B2_msg": "ACCEPTED",
+    "P2C_separate_checks_false_exclusion_outside_window_accepted": true,
+    "P2C_msg": "ACCEPTED",
+    "P2D_controls_rejected": {
+      "nan_rejected": true,
+      "bool_rejected": true,
+      "crossing_interval_compatible_rejected": true,
+      "negative_short_range_alpha_rejected": true
+    },
+    "P2E_future_sensitivity_noninterference_ok": true,
+    "major_bypass_count": 3
+  },
+  "P3_c2b_gravity_adapter_adversarial": {
+    "P3A_repulsive_and_sign_uncertain_results": [
+      {
+        "case": "repulsive_minus1",
+        "alpha_gn_signed": [
+          -1.0,
+          -1.0
+        ],
+        "target_verdict": "NO_EXCLUSION_FROM_THIS_RULE",
+        "reference_verdict": "TEMPLATE_CHECK_REQUIRED",
+        "fail_open_bug": true
+      },
+      {
+        "case": "repulsive_strong_minus100_minus50",
+        "alpha_gn_signed": [
+          -100.0,
+          -50.0
+        ],
+        "target_verdict": "NO_EXCLUSION_FROM_THIS_RULE",
+        "reference_verdict": "TEMPLATE_CHECK_REQUIRED",
+        "fail_open_bug": true
+      },
+      {
+        "case": "sign_uncertain_minus1_0p9",
+        "alpha_gn_signed": [
+          -1.0,
+          0.9
+        ],
+        "target_verdict": "NO_EXCLUSION_FROM_THIS_RULE",
+        "reference_verdict": "TEMPLATE_CHECK_REQUIRED",
+        "fail_open_bug": true
+      },
+      {
+        "case": "zero_touching_0_0p5",
+        "alpha_gn_signed": [
+          0.0,
+          0.5
+        ],
+        "target_verdict": "NO_EXCLUSION_FROM_THIS_RULE",
+        "reference_verdict": "TEMPLATE_CHECK_REQUIRED",
+        "fail_open_bug": true
+      },
+      {
+        "case": "sign_straddling_minus0p5_2p0",
+        "alpha_gn_signed": [
+          -0.5,
+          2.0
+        ],
+        "target_verdict": "NO_EXCLUSION_FROM_THIS_RULE",
+        "reference_verdict": "TEMPLATE_CHECK_REQUIRED",
+        "fail_open_bug": true
+      }
+    ],
+    "P3A_any_fail_open_bug": true,
+    "P3A_fail_open_count": 5,
+    "P3B_decimal28_trap_mass_mev": "1.9732698039999999999999999999",
+    "P3B_decimal28_computed_lambda_max": "100.0000000000000000000000000",
+    "P3B_target_verdict": "PUBLISHED_SINGLE_YUKAWA_EXCLUSION",
+    "P3B_reference_verdict": "NO_EXCLUSION_FROM_THIS_RULE",
+    "P3B_rounding_false_exclusion": true,
+    "P3C_neg_zero_overlap_target_verdict": "PUBLISHED_SINGLE_YUKAWA_EXCLUSION",
+    "P3C_neg_zero_overlap_reference_verdict": "TEMPLATE_CHECK_REQUIRED",
+    "P3C_unphysical_overlap_accepted": true,
+    "P3D_live_c2b_877dc38_wiring": [
+      {
+        "candidate_id": "poly249_nondiag_kklt_Nc8",
+        "c2b_mass_meV": 8.096400599986943e+28,
+        "c2b_lambda_um": 2.437218588224479e-27,
+        "target_verdict": "TEMPLATE_CHECK_REQUIRED",
+        "reference_verdict": "TEMPLATE_CHECK_REQUIRED",
+        "fail_closed_match": true
+      },
+      {
+        "candidate_id": "p11226_12_nondiag_kklt",
+        "c2b_mass_meV": 4.674046059994377e+28,
+        "c2b_lambda_um": 4.221759432131856e-27,
+        "target_verdict": "TEMPLATE_CHECK_REQUIRED",
+        "reference_verdict": "TEMPLATE_CHECK_REQUIRED",
+        "fail_closed_match": true
+      }
+    ],
+    "P3D_all_c2b_fail_closed": true,
+    "P3E_standard_guards": {
+      "bool_spin_blocked": true,
+      "nan_mass_blocked": true,
+      "fit_id_mismatch_blocked": true,
+      "narrow_window_coverage_blocked": true
+    }
+  },
+  "P4_cross_lane_contract_alignment": {
+    "calcite_v3_has_construction_label": true,
+    "target_A_has_construction_label_field": false,
+    "target_B_has_construction_label_field": false,
+    "swift_krypton_6th_corridor_verified_mirror_exists": true,
+    "target_A_corridor_slots": [
+      "proton_decay",
+      "primordial_r_and_axion_isocurvature",
+      "thermal_axiverse_delta_neff",
+      "bao_and_neutrino_mass",
+      "short_range_gravity"
+    ],
+    "target_A_missing_axiverse_fa_slot": true,
+    "target_A_handoff_audit_has_dune_1p3e34_fix": true,
+    "target_A_handoff_audit_lacks_desi_osc_prior": true,
+    "target_A_handoff_audit_lacks_hk20_cl_note": true,
+    "alignment_gap_count": 4
+  },
+  "P5_independent_reference_spec": {
+    "total_vectors": 250,
+    "interval_vectors": 125,
+    "interval_exact_matches": 125,
+    "interval_mismatches": [],
+    "srg_positive_in_scope_vectors": 100,
+    "srg_positive_in_scope_exact_matches": 100,
+    "srg_positive_in_scope_mismatches": [],
+    "srg_nonpositive_alpha_vectors": 25,
+    "srg_nonpositive_alpha_target_divergences": 25,
+    "zero_unexplained_discrepancies": true
+  },
+  "P6_lean_formal_verification": {
+    "passed": true,
+    "theorem_count": 13,
+    "warnings_count": 0,
+    "sorry_count": 0,
+    "native_decide_count": 0,
+    "all_mutations_rejected": true
+  }
+}

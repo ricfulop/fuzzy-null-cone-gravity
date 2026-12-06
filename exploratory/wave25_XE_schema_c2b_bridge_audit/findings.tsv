@@ -1,0 +1,12 @@
+id	target	probe	severity	summary
+XE-m1	target_A_eschema	P1	MINOR	Scratch mirror wave25_E_survival_schema/ omits all 6 git-committed files and holds uncommitted handoff_audit.md; decisions.tsv absent in 1940d96
+XB-m1	target_B_c2b_gravity	P1	MINOR	Scratch mirror wave25-C2b-iib-gravity-handoff/ contains 2 __pycache__/.pyc files (breaks clean diff -r)
+XE-M1	target_A_eschema	P2	MAJOR	Fail-open bypass in validate.py: check status 'open_not_excluded_by_bounded_window' skips _comparison_outcome(), allowing a blatantly violated exclusion (alpha=2.0 < 1.0) to pass validation as 'unresolved'
+XE-M2	target_A_eschema	P2	MAJOR	Quantity-key bypass in validate.py: short_range_alpha enforcement triggers only on literal quantity=='alpha', so quantity=='abs_alpha' accepts survives_day0 with omitted or contradicting (5.0 vs 0.5) short_range_alpha
+XE-M3	target_A_eschema	P2	MAJOR	Conjunctive-vs-disjunctive short-range mismatch: encoding Lee et al.'s 3 single-Yukawa inequalities as separate current_exclusion checks (per handoff_audit.md) triggers false aggregate 'excluded' at lambda=200 um (outside 38.6-100 um) whenever alpha >= 1
+XB-M1	target_B_c2b_gravity	P3	MAJOR	Fail-open repulsive/sign-uncertain alpha routing in reproduce.py: 5/5 non-positive alpha cases (incl. [-1,-1], [-100,-50], [-1,0.9], [0,0.5]) return NO_EXCLUSION_FROM_THIS_RULE instead of TEMPLATE_CHECK_REQUIRED
+XB-M2	target_B_c2b_gravity	P3	MAJOR	28-digit Decimal division rounding false exclusion at lambda=100 um boundary: m_min=1.9732698039999999999999999999 meV has exact lambda_max > 100 um (outside window) yet rounds down to 100 -> PUBLISHED_SINGLE_YUKAWA_EXCLUSION
+XB-m2	target_B_c2b_gravity	P3	MINOR	Unphysical visible_matter_overlap intervals (attractor=[-5,-1], test_mass=[0,0]) are accepted without positivity check in classify()
+XAB-M1	both	P4	MAJOR	Neither E-Schema (1940d96) nor C2b gravity adapter (7d556ac) carries calcite v3 / swift-boron construction key (gaussian_window_2sigma vs profile_dchi2_6p17) as an explicit validated field
+XE-M4	target_A_eschema	P4	MAJOR	E-Schema hard-codes exactly 5 corridor slots (maxItems: 5), omitting swift-krypton's verified 6th Link 4 corridor 'axiverse_fa_and_superradiance' (7887dd4)
+XE-m3	target_A_eschema	P4	MINOR	handoff_audit.md applies the DUNE 1.3e34 yr correction properly, but omits DESI DR2 oscillation-prior bounds (0.101/0.133 eV #451) and Hyper-K 20-yr CL mismatch (#471)
