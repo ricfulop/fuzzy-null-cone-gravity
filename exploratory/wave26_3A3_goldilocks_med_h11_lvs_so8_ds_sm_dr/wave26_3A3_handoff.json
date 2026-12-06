@@ -1,0 +1,82 @@
+{
+  "schema_version": "wave26-3A3-handoff/1",
+  "track": "wave26_3A3_goldilocks_med_h11_lvs_so8_ds_sm_dr",
+  "track_code": "W26-3A3",
+  "branch": "research/wave26-3A3-goldilocks-med-h11-lvs-so8-ds-sm-dr-2026-12-06",
+  "baseline_commit": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "frozen_task0_sha256": {
+    "design_gate.json": "61a85d14b01847d3c23174a66087813f26b11fd2382bc79f6065483f1e01f18b",
+    "verdict.py": "d843cded5b46dd11139bf026b622eae2f3a76e5a13ed9d1156dc45913faf4e59",
+    "test_gate.py": "7cbfe286953cb66b4af46fc3df8f900c59b76d4d029bae595f81714e7dbf76d5"
+  },
+  "verdict": "SCOPED_OBSTRUCTION_MED_H11_GOLDILOCKS_WALL",
+  "verdict_reason": "Across the audited medium-h11 in [7,25], chi < 0 Type IIB KS/toric corpus, no single CY3 + smooth orientifold involution simultaneously clears G1 (L_cov >= 168 with chi_hat < 0 curve-stretch headroom), G2 (CMP-safe SO(8) LVS + controlled dS/AdS stabilization), and G3 (U(1)-clean 3-gen chiral SM with massless U(1)_Y and zero exotics).",
+  "grades": {
+    "G1_geometry_tadpole_headroom": "PASS_TADPOLE_AND_GEOMETRY_HEADROOM",
+    "G2_cmp_safe_so8_lvs_ds_hessian": "PASS_CMP_SAFE_ADS_OR_AXION_FLAT_ONLY",
+    "G3_u1_clean_3gen_sm_same_cy3": "OBSTRUCTED_SM_SAME_CY3_WALL",
+    "G4_dark_radiation_dneff_audit": "EXCLUDED_DNEFF_ABOVE_0P17",
+    "G5_link4_day0_scoring": "UNRESOLVED_OR_OPEN_FAIL_CLOSED",
+    "V1_independent_crosscheck_and_lean": "PASS",
+    "V2_reproducibility_figures_and_hygiene": "PASS"
+  },
+  "invariants": {
+    "fabricated_proxy_spectrum_used": false,
+    "remote_spend_usd": 0,
+    "tracked_runs_count": 0,
+    "max_cpu_threads_used": 1,
+    "joint_g1_g2ads_g3_survivors": 0,
+    "joint_g1_g2ds_g3_g4_survivors": 0
+  },
+  "link3_full_pass_claimed": false,
+  "link4_day0_pass_claimed": false,
+  "gate_5_credit": "OPEN",
+  "headline_metrics": {
+    "ks_alltoric_hodge_pairs_h11_7_to_25": 3894,
+    "flagship_models_audited": 25,
+    "broader_ks_favorable_frsts_scanned": 325,
+    "broader_ks_smooth_reflections_scanned": 627,
+    "g1_whitney_L_ge_168_and_chihat_le_m46": 10,
+    "g1_flagship_so8_dp0_o3_ge_2_count": 4,
+    "g1_local_so8_only_L_ge_168_and_chihat_le_m46": 0,
+    "g1_max_L_local_with_chihat_le_m46": 152.0,
+    "g1_max_L_whitney_with_chihat_le_m46": 1554.0,
+    "g1_weierstrass_chihat_ge_0_count": 8,
+    "g2_cmp_safe_so8_ds_saxion_pass_count": 4,
+    "g2_full_real_hessian_ds_pass_count": 0,
+    "g3_u1_clean_3gen_sm_pass_count": 0,
+    "g3_diag_dp2_to_dp5_count": 0,
+    "g3_nondiag_rk_ge_6_clean_contractions": 0,
+    "g3_nondiag_rk_ge_6_audited": 10,
+    "g3_max_h11_minus_in_corpus": 3,
+    "g4_flagship_min_extra_axions": 4,
+    "g4_flagship_max_extra_axions": 7,
+    "g4_flagship_min_split_susy_dneff_g106p75": 0.429624,
+    "g4_flagship_min_split_susy_dneff_g228p75": 0.33324,
+    "g5_strict_survives_day0": 0,
+    "g5_strict_excluded_day0": 1,
+    "g5_canonical_Z1_flagship_excluded": 4,
+    "v1a_max_exact_rel_err": 9.229119041030351e-14,
+    "v1b_lean_theorems_proved": 19,
+    "v1b_lean_mutations_rejected": 12,
+    "v1b_lean_mutations_tested": 12
+  },
+  "result_json_sha256": {
+    "g1_geometry_tadpole.json": "e421b7de98557ca4232edc4afc06b2439b9b6bcd2524b3fa654545ffc96648b1",
+    "g2_lvs_so8_ds_hessian.json": "110d290407b6af916c48edd79ccacdc03c113fd76218d13961407a60a6991a5e",
+    "g3_chiral_sm_wall.json": "f9219d4e9bca9ddbdbd6b26e60331dc8fb803df8ef41ed270c336bbfa67356af",
+    "g4_g5_dark_radiation_link4.json": "82875173ec4a42cb05e303a9160ede50ae977653bca773e0da9242da0f59e0fe",
+    "v1a_independent_crosscheck.json": "2a96746abb2dec9b1322b43cfd61abf33c052e22588912305e25900b387943f2",
+    "v1b_lean_status.json": "52ba982e7a2eb2b3c16b0b27d1549d8da237a9c6ba88b0bbc247f6675594a18e"
+  },
+  "hygiene_summary": {
+    "banned_token_hits": 0,
+    "hardcoded_user_path_hits": 0,
+    "figures_verified": [
+      "fig1_med_h11_tadpole_chihat_landscape.pdf",
+      "fig1_med_h11_tadpole_chihat_landscape.png",
+      "fig2_so8_cmp_sm_wall_and_dneff_hydra.pdf",
+      "fig2_so8_cmp_sm_wall_and_dneff_hydra.png"
+    ]
+  }
+}
