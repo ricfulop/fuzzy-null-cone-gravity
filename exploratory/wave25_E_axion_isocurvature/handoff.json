@@ -1,0 +1,73 @@
+{
+  "classification_fixtures": [
+    {
+      "fixture_id": "tensor_pass_control",
+      "prediction_interval": [
+        0.0005,
+        0.0015
+      ],
+      "status": "SURVIVES_CURRENT"
+    },
+    {
+      "fixture_id": "tensor_fail_control",
+      "prediction_interval": [
+        0.04,
+        0.06
+      ],
+      "status": "EXCLUDED"
+    },
+    {
+      "fixture_id": "tensor_crossing_control",
+      "prediction_interval": [
+        0.02,
+        0.05
+      ],
+      "status": "UNDECIDED"
+    },
+    {
+      "beta_iso": 0.004801651174376777,
+      "fixture_id": "axion_pass_control",
+      "status": "SURVIVES_CURRENT"
+    },
+    {
+      "beta_iso": 0.32545547481516995,
+      "fixture_id": "axion_fail_control",
+      "status": "EXCLUDED"
+    },
+    {
+      "beta_iso": null,
+      "fixture_id": "axion_missing_inflation_scale_control",
+      "status": "UNDECIDED"
+    }
+  ],
+  "derived_corridors": {
+    "axion_H_inf_ceiling_GeV_at_fI_1e12_theta_1_full_DM": 22815444.031437635,
+    "axion_beta_iso_at_fixed_n_ii_1_2026_planck": 0.0245,
+    "axion_beta_iso_frozen_limit": 0.0245,
+    "axion_beta_iso_older_generic_planck_benchmark": 0.038,
+    "r_detectability_targets": [
+      {
+        "experiment": "Simons Observatory SAT",
+        "metric": "sigma_r_target",
+        "value": 0.003
+      },
+      {
+        "experiment": "LiteBIRD reformed mission design (2026 overview)",
+        "metric": "delta_r_target",
+        "value": 0.002
+      },
+      {
+        "experiment": "CMB-S4 science-book design target",
+        "metric": "r_upper_target",
+        "value": 0.002
+      }
+    ],
+    "tensor_H_inf_GeV_at_current_r_limit": 47032139807379.1
+  },
+  "gate_sha256": "4df2c3f9864c9413b6975dfab142742bd424abbf21df24452b3c325665d1e98b",
+  "lane": "E-primordial-r-axion-isocurvature",
+  "link4_credit": "NONE_NO_STABILIZED_CANDIDATE",
+  "remote_spend_usd": 0,
+  "schema_version": "1.0",
+  "status": "SCREEN_REACHABILITY_CONFIRMED_NO_VACUUM_SCORED"
+}
