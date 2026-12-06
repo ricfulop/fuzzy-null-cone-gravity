@@ -1,0 +1,12 @@
+{
+  "plan": [
+    {"phase": "admission", "of": 1, "unit": "check"},
+    {"phase": "fixed-configurations", "of": 5, "unit": "cases"},
+    {"phase": "archive-agreement", "of": 1, "unit": "check"}
+  ],
+  "brief": {
+    "question": "Do Spark CPU kernels pass five fixed-configuration checks?",
+    "healthy": "aarch64 CPU admission and five finite kernel comparisons",
+    "worth_a_flag": "Admission blocked, nonfinite kernel residuals, or no summary"
+  }
+}

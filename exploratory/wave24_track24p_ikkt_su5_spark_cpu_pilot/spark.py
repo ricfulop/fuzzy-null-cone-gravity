@@ -1,0 +1,153 @@
+"""Single-threaded, tracked Spark admission, fixed-case checks and evidence."""
+import argparse
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import resource
+import signal
+import sys
+import time
+import zlib
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "results"
+DESIGN = json.loads((ROOT / "design_gate.json").read_text())
+THREADS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
+           "BLIS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS")
+
+
+def marker(phase, step, total, unit, **measures):
+    tag = bytes([111, 114, 120]).decode()
+    print(f"::{tag}:: " + json.dumps(dict(phase=phase, step=step, of=total,
+          unit=unit, m=measures), allow_nan=False), flush=True)
+
+
+def identity():
+    return dict(host=platform.node(), arch=platform.machine(), os=sys.platform,
+                exp_run_id=os.getenv(bytes([79, 82, 88]).decode() + "_RUN_ID"),
+                threads=1, paid_usd=0)
+
+
+def admission():
+    conf = DESIGN["load"]
+    minimum = max(conf["min_mem_gb"], conf["mem_peak_factor"] * conf["peak_est_GB"])
+    load = os.getloadavg()[0]
+    memory = next(int(line.split()[1]) * 1024 / 1e9 for line in
+                  Path("/proc/meminfo").read_text().splitlines()
+                  if line.startswith("MemAvailable:"))
+    return dict(load1=load, mem_avail_gb=memory, mem_floor_gb=minimum,
+                admitted=load <= conf["max_load1"] and memory >= minimum)
+
+
+def meter(start):
+    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return dict(wall_s=time.monotonic() - start,
+                core_s=time.process_time(),
+                peak_rss_mb=rss * (1024 if sys.platform.startswith("linux") else 1) / 1e6)
+
+
+def strict(obj):
+    return json.dumps(obj, allow_nan=False, sort_keys=True)
+
+
+def evidence(name, raw):
+    encoded = base64.b64encode(zlib.compress(raw, 1)).decode()
+    total = (len(encoded) + 2999) // 3000
+    for i in range(total):
+        print(f"DATA {name} {i+1} {total} {encoded[3000*i:3000*(i+1)]}", flush=True)
+    print(f"HASH {name} {hashlib.sha256(raw).hexdigest()}", flush=True)
+
+
+def compare(current, archive, mac):
+    from kernel.check import FIELDS, grade, relative
+    import numpy as np
+
+    conf = DESIGN["kernel"]
+    limits = dict(action=conf["portable_action_phase_limit"],
+                  phase=conf["portable_action_phase_limit"],
+                  force=conf["portable_force_limit"],
+                  determinant_phase=conf["portable_action_phase_limit"])
+    rows = []
+    for c, a, m in zip(current["cases"], archive["cases"], mac["cases"], strict=True):
+        if not c["index"] == a["index"] == m["index"]:
+            raise ValueError("case identities differ")
+        row = dict(action=abs(c["action"] - m["action"]),
+                   phase=abs(complex(*c["phase"]) - complex(*m["phase"])),
+                   force=relative(np.array(c["gradient"]), np.array(m["gradient"])),
+                   determinant_phase=abs(complex(*c["determinant_unit_phase"]) -
+                                         complex(*a["determinant_unit_phase"])))
+        row["archive_residual_deltas"] = {k: abs(c[k] - a[k]) for k in FIELDS}
+        row["config_exact"] = c["config"] == m["config"]
+        row["passed"] = (row["config_exact"] and
+                         all(row[k] <= v for k, v in limits.items()) and
+                         all(row["archive_residual_deltas"][k] <= conf[v] for k, v in FIELDS.items()))
+        rows.append(row)
+    passed = (grade(current) == grade(archive) == grade(mac) == "PASS"
+              and len(rows) == conf["mac_cases"] and all(r["passed"] for r in rows))
+    return dict(passed=passed, limits=limits, cases=rows)
+
+
+def run_preflight():
+    import numpy as np
+    import scipy
+    from kernel.check import run
+
+    versions = dict(python=platform.python_version(), numpy=np.__version__, scipy=scipy.__version__)
+    print("VERSIONS " + strict(versions), flush=True)
+    if (np.__version__, scipy.__version__) != ("2.3.3", "1.16.2"):
+        raise RuntimeError("fixed replay requires NumPy 2.3.3 and SciPy 1.16.2")
+    marker("fixed-configurations", 0, 5, "cases")
+    current = run(lambda step: marker("fixed-configurations", step, 5, "cases", cases=step))
+    marker("archive-agreement", 0, 1, "check")
+    archive = json.loads((OUT / "archive_24o_kernel.json").read_text())
+    mac = json.loads((OUT / "mac_replay.json").read_text())
+    comparison = compare(current, archive, mac)
+    result = current | dict(comparison=comparison, versions=versions)
+    evidence("kernel.json", (strict(result) + "\n").encode())
+    marker("archive-agreement", 1, 1, "check", portable_pass=int(comparison["passed"]))
+    return "complete" if comparison["passed"] else "portability-failed"
+
+
+def timeout(*_args):
+    raise TimeoutError("process CPU deadline reached")
+
+
+def main():
+    args = argparse.ArgumentParser()
+    args.add_argument("--mac-replay", action="store_true")
+    options = args.parse_args()
+    start = time.monotonic()
+    if any(os.getenv(k) != "1" for k in THREADS):
+        raise RuntimeError("single-thread environment missing")
+    if options.mac_replay:
+        from kernel.check import run
+        (OUT / "mac_replay.json").write_text(strict(run()) + "\n")
+        print("LOCAL " + strict(identity() | meter(start)))
+        return
+    row = identity() | dict(stage="task0", status="error", start=None,
+                            load1=None, mem_avail_gb=None)
+    marker("admission", 0, 1, "check")
+    try:
+        if not (row["exp_run_id"] and row["os"] == "linux" and row["arch"] == "aarch64"
+                and row["host"] == DESIGN["host"]["hostname"]):
+            raise RuntimeError("tracked Linux aarch64 Spark host required")
+        row.update(admission())
+        marker("admission", 1, 1, "check")
+        if not row["admitted"]:
+            row["status"] = "resource-blocked"
+            return
+        signal.signal(signal.SIGPROF, timeout)
+        signal.setitimer(signal.ITIMER_PROF, 120)
+        row["status"] = run_preflight()
+    finally:
+        signal.setitimer(signal.ITIMER_PROF, 0)
+        row.update(meter(start))
+        print("LEDGER " + strict(row), flush=True)
+        print("SUMMARY " + row["status"], flush=True)
+
+
+if __name__ == "__main__":
+    main()
