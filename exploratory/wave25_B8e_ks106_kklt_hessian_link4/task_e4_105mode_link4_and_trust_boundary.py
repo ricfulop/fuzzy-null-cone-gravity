@@ -68,6 +68,41 @@ REQUIRED_PHYSICAL_EVIDENCE_SLOTS: frozenset[str] = frozenset(
         "b8c_c3_bbhl_control",
     }
 )
+# Code-pinned immutable governance amendment B8e-AMD-02 pinning all 5 physical evidence digests
+# AND the production Link-4 manifest/solution/corridor/owner trust root
+# (#11423/#11439/#11451/#11456/#11467/#11471/#11472/#11476/#11480/#11490).
+PINNED_AMD02_TRUST_ROOT_SHA256 = "582afba4e6ca41c3546cfe92d499e0367ca730869e0849a24e08a01caf5ebc4f"
+PINNED_PHYSICAL_EVIDENCE_SHA256: dict[str, str] = {
+    "e1_b8d_intake_and_farkas_nogo": "8476f6beb6f17a89b03e5b80612e0f9f656ce3f5a73b5199dd57b069d73af967",
+    "e2_worldsheet_vs_pfaffian_frontier": "21d4dbb0c85c52c9fbc325f07567775592fdf3db46c5896d91cddc378b394c3c",
+    "e3_210x210_hessian_and_218x218_schur": "2622b8053df55a0cf4f42e8a90b66e72f5c2baa23017cb7a57444fb871e6915e",
+    "b8d_chambers_for_b8b": "e0a8eee8d0da769b3d4f4d176179547e9fab5cdaabf68833b3019b07e5906242",
+    "b8c_c3_bbhl_control": "c60e402902717053c7496f460a06ad5a6435c72c1bbe4f40d8b8d95c0443d9f0",
+}
+
+
+def load_trusted_production_root(amendment_path: Path | None = None) -> dict[str, Any]:
+    """Load and SHA-256-verify the frozen B8e-AMD-02 production trust-root governance amendment."""
+    path = Path(amendment_path) if amendment_path is not None else (LANE_DIR / "amendment_02.json")
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing required frozen trust-root amendment: {path}")
+    raw = path.read_bytes()
+    actual_sha = hashlib.sha256(raw).hexdigest()
+    if actual_sha != PINNED_AMD02_TRUST_ROOT_SHA256:
+        raise ValueError(
+            f"Trusted production governance amendment SHA-256 mismatch: "
+            f"{actual_sha} != {PINNED_AMD02_TRUST_ROOT_SHA256}"
+        )
+    doc = _loads_strict_decimal(raw.decode("utf-8"))
+    if not isinstance(doc, dict) or doc.get("schema") != "wave25_B8e_amendment_02_v1":
+        raise ValueError("Invalid B8e-AMD-02 governance amendment schema")
+    root = doc.get("production_trust_root")
+    if not isinstance(root, dict):
+        raise ValueError("Missing production_trust_root in B8e-AMD-02")
+    phys = root.get("physical_evidence_sha256")
+    if not isinstance(phys, dict) or phys != PINNED_PHYSICAL_EVIDENCE_SHA256:
+        raise ValueError("B8e-AMD-02 physical_evidence_sha256 disagrees with code-pinned constants")
+    return root
 REQUIRED_NON_AXION_CORRIDORS: frozenset[str] = frozenset(
     {
         "proton_decay",
@@ -384,6 +419,8 @@ def _verify_physical_base_gates(
     manifest: dict[str, Any],
     base_physics_gates: dict[str, Any],
     physical_evidence_blobs: dict[str, bytes] | None,
+    *,
+    pinned_physical_shas: dict[str, str] | None = None,
 ) -> dict[str, str]:
     exp_phys = manifest.get("expected_physical_evidence_sha256")
     if not isinstance(exp_phys, dict) or set(exp_phys.keys()) != REQUIRED_PHYSICAL_EVIDENCE_SLOTS:
@@ -394,18 +431,29 @@ def _verify_physical_base_gates(
         raise ValueError(
             f"Production reducer requires digest-bound physical_evidence_blobs covering {sorted(REQUIRED_PHYSICAL_EVIDENCE_SLOTS)}"
         )
+    trusted_phys = (
+        pinned_physical_shas
+        if pinned_physical_shas is not None
+        else load_trusted_production_root()["physical_evidence_sha256"]
+    )
 
     docs: dict[str, dict[str, Any]] = {}
     shas: dict[str, str] = {}
     for slot in sorted(REQUIRED_PHYSICAL_EVIDENCE_SLOTS):
+        pinned_sha = trusted_phys[slot]
         if not _is_valid_sha256(exp_phys[slot]):
             raise ValueError(f"Invalid expected SHA for {slot!r}")
+        if exp_phys[slot] != pinned_sha:
+            raise ValueError(
+                f"Production reducer rejected unpinned/forged physical evidence SHA-256 on {slot!r}: "
+                f"manifest declares {exp_phys[slot]} != trusted {pinned_sha} (#11423/#11456/#11476)"
+            )
         blob = physical_evidence_blobs[slot]
         if not isinstance(blob, (bytes, bytearray)):
             raise TypeError(f"physical_evidence_blobs[{slot!r}] must be bytes")
         actual = hashlib.sha256(bytes(blob)).hexdigest()
-        if actual != exp_phys[slot]:
-            raise ValueError(f"Physical evidence SHA mismatch on {slot!r}: {actual} != {exp_phys[slot]}")
+        if actual != pinned_sha:
+            raise ValueError(f"Physical evidence SHA mismatch on {slot!r}: {actual} != {pinned_sha}")
         doc = _loads_strict_decimal(bytes(blob).decode("utf-8"))
         if not isinstance(doc, dict):
             raise ValueError(f"Physical evidence {slot!r} must be JSON object")
@@ -424,10 +472,11 @@ def _verify_physical_base_gates(
     e2_ctrl_vac = bool(e2_s.get("b8e_controlled_worldsheet_and_pfaffian_vacuum_available") is True)
 
     b8d_ch = docs["b8d_chambers_for_b8b"].get("chambers", {})
+    # Match B8d chamber EXCLUSIVELY by exact primal_fan_sha256 == bound_fan_sha (#11467/#11471/#11476/#11482)
     matched_b8d = [
         rec
         for rec in b8d_ch.values()
-        if isinstance(rec, dict) and (rec.get("primal_fan_sha256") == bound_fan_sha or rec.get("mark_id") == candidate_id)
+        if isinstance(rec, dict) and rec.get("primal_fan_sha256") == bound_fan_sha
     ]
     b8d_aligned = bool(matched_b8d and any(rec.get("stretched_aligned_feasible") is True for rec in matched_b8d))
 
@@ -473,6 +522,7 @@ def _reduce_b8e_acyclic_core(
     scope_certificate_blobs: dict[str, bytes] | None = None,
     corridor_owner_blobs: dict[str, bytes] | None = None,
     scratch_root: Path = DEFAULT_SCRATCH_ROOT,
+    _trusted_root: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     if not _is_valid_sha256(expected_manifest_sha256):
         raise ValueError("Invalid expected_manifest_sha256")
@@ -510,14 +560,17 @@ def _reduce_b8e_acyclic_core(
     if h11_man != h11:
         raise ValueError(f"Manifest h11 ({h11_man}) disagrees with pinned upstream h11 ({h11})")
 
+    trusted_root: dict[str, Any] | None = None
     verified_phys_shas: dict[str, str] | None = None
     if not synthetic_control_mode:
+        trusted_root = _trusted_root if _trusted_root is not None else load_trusted_production_root()
         verified_phys_shas = _verify_physical_base_gates(
             candidate_id=candidate_id,
             bound_fan_sha=fan_sha,
             manifest=manifest,
             base_physics_gates=base_physics_gates,
             physical_evidence_blobs=physical_evidence_blobs,
+            pinned_physical_shas=trusted_root["physical_evidence_sha256"],
         )
 
     expected_bulk_modes = manifest.get("expected_bulk_modes")
@@ -600,6 +653,7 @@ def _reduce_b8e_acyclic_core(
     excl_corrs: list[str] = []
     surv_corrs: set[str] = set()
     open_corrs: list[str] = []
+    verified_corridor_owner_shas: dict[str, str] = {}
 
     for cid, blob in corridor_evidence_blobs.items():
         if cid not in REQUIRED_NON_AXION_CORRIDORS or cid not in exp_corr:
@@ -629,15 +683,46 @@ def _reduce_b8e_acyclic_core(
             if not isinstance(corridor_owner_blobs, dict) or cid not in corridor_owner_blobs:
                 raise ValueError(f"Production corridor {cid!r} missing corridor_owner_blobs[{cid!r}]")
             ob = bytes(corridor_owner_blobs[cid])
-            if hashlib.sha256(ob).hexdigest() != osha:
+            actual_osha = hashlib.sha256(ob).hexdigest()
+            if actual_osha != osha:
                 raise ValueError(f"Corridor {cid!r} owner blob SHA mismatch")
             _reject_banned_artifact_markers(_loads_strict_decimal(ob.decode("utf-8")), f"corridor {cid} owner")
+            verified_corridor_owner_shas[cid] = actual_osha
         if cst == "EXCLUDED":
             excl_corrs.append(cid)
         elif cst == "SURVIVES_DAY0":
             surv_corrs.add(cid)
         else:
             open_corrs.append(cid)
+
+    # Production trust-root closure (#11423/#11456/#11476/#11480/#11490): bind manifest, solution,
+    # corridor, and corridor-owner digests to frozen B8e-AMD-02 before computing Link-4 gates.
+    if not synthetic_control_mode:
+        assert trusted_root is not None
+        pinned_sol_sha = trusted_root["solution_sha256"]
+        pinned_corr_shas = trusted_root["expected_corridor_evidence_sha256"]
+        pinned_owner_shas = trusted_root["expected_corridor_owner_evidence_sha256"]
+        pinned_man_sha = trusted_root["expected_manifest_sha256"]
+        if actual_sol_sha != pinned_sol_sha:
+            raise ValueError(
+                f"Production reducer rejected unpinned/forged solution SHA-256: "
+                f"{actual_sol_sha} != trusted {pinned_sol_sha} (#11480/#11490)"
+            )
+        if exp_corr != pinned_corr_shas:
+            raise ValueError(
+                "Production reducer rejected unpinned/forged corridor evidence SHA-256 map (#11480/#11490)"
+            )
+        for cid, actual_osha in verified_corridor_owner_shas.items():
+            if pinned_owner_shas.get(cid) != actual_osha:
+                raise ValueError(
+                    f"Production reducer rejected unpinned/forged corridor {cid!r} owner SHA-256: "
+                    f"{actual_osha} != trusted {pinned_owner_shas.get(cid)!r} (#11480/#11490)"
+                )
+        if actual_man_sha != pinned_man_sha or expected_manifest_sha256 != pinned_man_sha:
+            raise ValueError(
+                f"Production reducer rejected unpinned/forged manifest SHA-256: "
+                f"{actual_man_sha} != trusted {pinned_man_sha} (#11423/#11456/#11490)"
+            )
 
     missing_corrs = sorted(set(exp_corr.keys()) - set(corridor_evidence_blobs.keys()))
     corrs_ok = surv_corrs == REQUIRED_NON_AXION_CORRIDORS and not open_corrs and not missing_corrs
@@ -663,6 +748,10 @@ def _reduce_b8e_acyclic_core(
     }
     if verified_phys_shas is not None:
         audit["verified_physical_evidence_sha256"] = verified_phys_shas
+        audit["trusted_governance_amendment_sha256"] = (
+            PINNED_AMD02_TRUST_ROOT_SHA256 if _trusted_root is None else None
+        )
+        audit["trusted_root_override"] = _trusted_root is not None
 
     if synthetic_control_mode:
         return {
@@ -691,6 +780,7 @@ def reduce_b8e_from_acyclic_manifest(
     scope_certificate_blobs: dict[str, bytes] | None = None,
     corridor_owner_blobs: dict[str, bytes] | None = None,
     scratch_root: Path = DEFAULT_SCRATCH_ROOT,
+    _trusted_root: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Production fail-closed acyclic Link 4 reducer for Lane B8e (#9100/#9223/#9239 hardened from Day 0)."""
     return _reduce_b8e_acyclic_core(

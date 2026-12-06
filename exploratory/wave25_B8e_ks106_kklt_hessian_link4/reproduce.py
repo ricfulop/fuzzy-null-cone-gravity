@@ -29,6 +29,7 @@ from b8e_pins import (
     load_verified_pin_json,
 )
 from crosscheck_zero_import import audit_zero_repo_imports
+from task_e4_105mode_link4_and_trust_boundary import load_trusted_production_root
 from verdict import REQUIRED_TASKS, dumps_strict_json, loads_strict_json, reduce_b8e_verdict
 
 FROZEN_D00_SHAS: dict[str, str] = {
@@ -131,6 +132,41 @@ def _check_git_quarantine(lane_dir: Path, dg: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def derive_physical_gates_from_artifacts(
+    e1: dict[str, Any],
+    e2: dict[str, Any],
+    e3: dict[str, Any],
+    e4: dict[str, Any],
+    b8c: dict[str, Any],
+) -> dict[str, bool]:
+    """Derive all 10 physical gates programmatically from E1-E4 + pinned B8c (zero hardcoded Link-4 flags, #11419/#11448/#11459/#11465)."""
+    e1_ok = bool(e1["e1_summary"]["e1_b8d_intake_and_farkas_nogo_verified"] is True)
+    e2_ok = bool(e2["e2_summary"]["e2_bbhl_metric_and_pareto_frontier_verified"] is True)
+    ctrl_vac = bool(e2["e2_summary"]["b8e_controlled_worldsheet_and_pfaffian_vacuum_available"] is True)
+    b8c_ok = bool(b8c["chamber_verdicts_preview"]["KS_106_4_17"]["alpha_prime_gv_control_certified"] is True)
+    e3_phys_vac = bool(e3["e3_summary"]["physical_controlled_vacuum_found"] is True)
+    e3_schur_phys = bool(e3["e3_summary"]["coupled_218x218_d7_position_schur_certified_for_physical_vacuum"] is True)
+
+    e4_gates = e4["physical_candidate_link4_gate_reduction"]["physics_gates"]
+    link4_excl = e4_gates["link4_any_mode_or_corridor_excluded"]
+    link4_surv = e4_gates["link4_all_105_modes_and_corridors_survives_day0"]
+    if type(link4_excl) is not bool or type(link4_surv) is not bool:
+        raise TypeError("E4 Link-4 physical gates must be strictly bool")
+
+    return {
+        "e1_b8d_intake_and_farkas_nogo_verified": e1_ok,
+        "e2_bbhl_metric_and_pareto_frontier_verified": e2_ok,
+        "b8e_controlled_worldsheet_and_pfaffian_vacuum_available": ctrl_vac,
+        "b8c_alpha_prime_and_gv_control_certified": b8c_ok,
+        "forward_105mod_diw_converged_and_x_gt_2": bool(ctrl_vac and e3_phys_vac),
+        "hessian_210x210_fd_verified_pos_def": bool(ctrl_vac and e3_phys_vac),
+        "coupled_218x218_d7_position_schur_certified": bool(ctrl_vac and e3_schur_phys),
+        "physical_19_k3_e3_pfaffians_and_local_S_ds_uplift_verified": bool(ctrl_vac and e3_phys_vac and e3_schur_phys),
+        "link4_any_mode_or_corridor_excluded": link4_excl,
+        "link4_all_105_modes_and_corridors_survives_day0": link4_surv,
+    }
+
+
 def build_expected_handoff(
     lane_dir: Path = LANE_DIR,
     scratch_root: Path = DEFAULT_SCRATCH_ROOT,
@@ -179,26 +215,8 @@ def build_expected_handoff(
     e5b = docs["results/e5_lean_status.json"]
     b8c, _ = load_verified_pin_json("B8c_D08_c3_bbhl_control", scratch_root=scratch_root, lane_dir=lane_dir)
 
-    # Recompute physical verdict programmatically from raw task summaries + pinned B8c (ZERO trusted summary!)
-    e1_ok = bool(e1["e1_summary"]["e1_b8d_intake_and_farkas_nogo_verified"] is True)
-    e2_ok = bool(e2["e2_summary"]["e2_bbhl_metric_and_pareto_frontier_verified"] is True)
-    ctrl_vac = bool(e2["e2_summary"]["b8e_controlled_worldsheet_and_pfaffian_vacuum_available"] is True)
-    b8c_ok = bool(b8c["chamber_verdicts_preview"]["KS_106_4_17"]["alpha_prime_gv_control_certified"] is True)
-    e3_phys_vac = bool(e3["e3_summary"]["physical_controlled_vacuum_found"] is True)
-    e3_schur_phys = bool(e3["e3_summary"]["coupled_218x218_d7_position_schur_certified_for_physical_vacuum"] is True)
-
-    gates = {
-        "e1_b8d_intake_and_farkas_nogo_verified": e1_ok,
-        "e2_bbhl_metric_and_pareto_frontier_verified": e2_ok,
-        "b8e_controlled_worldsheet_and_pfaffian_vacuum_available": ctrl_vac,
-        "b8c_alpha_prime_and_gv_control_certified": b8c_ok,
-        "forward_105mod_diw_converged_and_x_gt_2": bool(ctrl_vac and e3_phys_vac),
-        "hessian_210x210_fd_verified_pos_def": bool(ctrl_vac and e3_phys_vac),
-        "coupled_218x218_d7_position_schur_certified": bool(ctrl_vac and e3_schur_phys),
-        "physical_19_k3_e3_pfaffians_and_local_S_ds_uplift_verified": bool(ctrl_vac and e3_phys_vac and e3_schur_phys),
-        "link4_any_mode_or_corridor_excluded": False,
-        "link4_all_105_modes_and_corridors_survives_day0": False,
-    }
+    # Recompute physical verdict programmatically from raw task summaries + E4 Link-4 gates + pinned B8c
+    gates = derive_physical_gates_from_artifacts(e1, e2, e3, e4, b8c)
     task_status = {t: "COMPLETED" for t in REQUIRED_TASKS}
     recomputed_verdict = reduce_b8e_verdict(task_status, gates)
     if recomputed_verdict != e4["physical_candidate_link4_gate_reduction"]["verdict_output"]:
@@ -322,6 +340,7 @@ def check_lane(
 ) -> dict[str, Any]:
     dg = load_design_gate(lane_dir)
     d00 = _check_frozen_d00(lane_dir)
+    load_trusted_production_root(lane_dir / "amendment_02.json")
     hygiene = _check_text_hygiene(lane_dir)
     git_q = _check_git_quarantine(lane_dir, dg)
     ast_z = audit_zero_repo_imports(lane_dir / "crosscheck_zero_import.py")

@@ -1,0 +1,31 @@
+{
+  "additive_only_no_base_mutation": true,
+  "amendment_id": "B8e-AMD-02",
+  "d00_files_untouched": [
+    "design_gate.json",
+    "verdict.py",
+    "test_gate.py"
+  ],
+  "frozen_artifacts_note": "Freezes E1-E3 (results/e1..e3.json), B8d D01 chambers_for_b8b, B8c D08/D09 BBHL control, and the complete Link-4 production manifest/solution/corridor/owner trust root for reduce_b8e_from_acyclic_manifest (#11423/#11439/#11451/#11456/#11467/#11471/#11472/#11476/#11480/#11490), tightens B8d chamber matching strictly to exact primal_fan_sha256 == bound_fan_sha, and wires both Link-4 flags in reproduce.py directly from E4 (#11419/#11448/#11459/#11465). Any future legitimate rebuild of E1-E3 or non-empty physical Link-4 intake requires a new additive governance amendment re-pinning these digests and its code-pinned amendment SHA-256.",
+  "parent_d00_commit": "17381ceb",
+  "parent_d06_commit": "c0a30011",
+  "prior_amendment_01_sha256": "d9bca0b60c7c6739a2b01f406c72f277fce829ca77ed2bbb38045181096954e6",
+  "production_trust_root": {
+    "b8d_chamber_matching_rule": "exact_primal_fan_sha256_only",
+    "candidate_id": "KS_106_4_17_CASE1_P2_R19_ef94b3dd",
+    "expected_corridor_evidence_sha256": {},
+    "expected_corridor_owner_evidence_sha256": {},
+    "expected_manifest_sha256": "f709c16626d5202eb7f10467b9d9b3a683153ae9ad384cf3ec9a72ba74e335bb",
+    "physical_evidence_sha256": {
+      "b8c_c3_bbhl_control": "c60e402902717053c7496f460a06ad5a6435c72c1bbe4f40d8b8d95c0443d9f0",
+      "b8d_chambers_for_b8b": "e0a8eee8d0da769b3d4f4d176179547e9fab5cdaabf68833b3019b07e5906242",
+      "e1_b8d_intake_and_farkas_nogo": "8476f6beb6f17a89b03e5b80612e0f9f656ce3f5a73b5199dd57b069d73af967",
+      "e2_worldsheet_vs_pfaffian_frontier": "21d4dbb0c85c52c9fbc325f07567775592fdf3db46c5896d91cddc378b394c3c",
+      "e3_210x210_hessian_and_218x218_schur": "2622b8053df55a0cf4f42e8a90b66e72f5c2baa23017cb7a57444fb871e6915e"
+    },
+    "primal_fan_sha256": "ef94b3dd44968f1de5a15cee5294b9ac15a699b9939bcbc0785f35807c3a14ef",
+    "solution_sha256": "82343cbb6f240638bc45d7cb46dbfa8d618fb291f851c4b939f2c87dd5d761da"
+  },
+  "schema": "wave25_B8e_amendment_02_v1",
+  "utc_date": "2026-12-05"
+}

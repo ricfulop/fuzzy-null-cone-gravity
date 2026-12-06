@@ -31,8 +31,9 @@ from reproduce import (
     _check_frozen_d00,
     _check_pdf_arial_only,
     check_lane,
+    derive_physical_gates_from_artifacts,
 )
-from verdict import dumps_strict_json, loads_strict_json
+from verdict import REQUIRED_TASKS, dumps_strict_json, loads_strict_json, reduce_b8e_verdict
 
 
 def test_e5a_zero_import_ast_and_80digit_crosscheck_artifact() -> None:
@@ -204,6 +205,62 @@ def test_e6_deterministic_figure_arial_fonts_and_reproduce_check() -> None:
         ap.write_text(a_orig + " ", encoding="utf-8")
         with pytest.raises(ValueError):
             check_lane(lane_dir=copy_root, scratch_root=copy_root / "inputs" / "upstream")
+        ap.write_text(a_orig, encoding="utf-8")
+
+        # Variant F: tamper amendment_02.json -> MUST fail frozen trust-root verification!
+        a2p = copy_root / "amendment_02.json"
+        a2_orig = a2p.read_text(encoding="utf-8")
+        a2p.write_text(a2_orig + " ", encoding="utf-8")
+        with pytest.raises(ValueError, match="Trusted production governance amendment SHA-256 mismatch"):
+            check_lane(lane_dir=copy_root, scratch_root=copy_root / "inputs" / "upstream")
+        a2p.write_text(a2_orig, encoding="utf-8")
+
+
+def test_e6_reproduce_link4_gate_wiring_no_masking() -> None:
+    """Close @cipher #11419/#11465 & @torus #11448/#11459: reproduce.py MUST wire both Link-4 flags from E4."""
+    tasks = {t: "COMPLETED" for t in REQUIRED_TASKS}
+    base_e1 = {"e1_summary": {"e1_b8d_intake_and_farkas_nogo_verified": True}}
+    base_e2 = {
+        "e2_summary": {
+            "e2_bbhl_metric_and_pareto_frontier_verified": True,
+            "b8e_controlled_worldsheet_and_pfaffian_vacuum_available": True,
+        }
+    }
+    base_e3 = {
+        "e3_summary": {
+            "physical_controlled_vacuum_found": True,
+            "coupled_218x218_d7_position_schur_certified_for_physical_vacuum": True,
+        }
+    }
+    base_b8c = {"chamber_verdicts_preview": {"KS_106_4_17": {"alpha_prime_gv_control_certified": True}}}
+
+    # 1. Exclusion flag propagates unmasked -> BULK_105MOD_KKLT_CERTIFIED_LINK4_EXCLUDED
+    e4_excl = {
+        "physical_candidate_link4_gate_reduction": {
+            "physics_gates": {
+                "link4_any_mode_or_corridor_excluded": True,
+                "link4_all_105_modes_and_corridors_survives_day0": False,
+            }
+        }
+    }
+    g_excl = derive_physical_gates_from_artifacts(base_e1, base_e2, base_e3, e4_excl, base_b8c)
+    assert g_excl["link4_any_mode_or_corridor_excluded"] is True
+    assert g_excl["link4_all_105_modes_and_corridors_survives_day0"] is False
+    assert reduce_b8e_verdict(tasks, g_excl)["verdict"] == "BULK_105MOD_KKLT_CERTIFIED_LINK4_EXCLUDED"
+
+    # 2. Survival flag propagates unmasked -> FULL_C1_C2_LINK4_SURVIVES_DAY0
+    e4_surv = {
+        "physical_candidate_link4_gate_reduction": {
+            "physics_gates": {
+                "link4_any_mode_or_corridor_excluded": False,
+                "link4_all_105_modes_and_corridors_survives_day0": True,
+            }
+        }
+    }
+    g_surv = derive_physical_gates_from_artifacts(base_e1, base_e2, base_e3, e4_surv, base_b8c)
+    assert g_surv["link4_any_mode_or_corridor_excluded"] is False
+    assert g_surv["link4_all_105_modes_and_corridors_survives_day0"] is True
+    assert reduce_b8e_verdict(tasks, g_surv)["verdict"] == "FULL_C1_C2_LINK4_SURVIVES_DAY0"
 
 
 def test_e6_hermetic_vendoring_and_live_scratch_amendment_01() -> None:
