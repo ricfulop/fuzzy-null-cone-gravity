@@ -1,0 +1,203 @@
+{
+ "audit": "X24F",
+ "auditor": "claude-opus-5.5",
+ "track": "24F",
+ "track_author": "gpt-6.2-sol",
+ "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+ "engine_commit": "52a50bacafa5a1bae514d8255b01a3b78533d9c1",
+ "track_gate": "551730e33abf0c7ef3f49911d7d28cd1e6227e14",
+ "track_final": "7df2ba5e19d6269094c4640f5d684c9d8b9f28ab",
+ "counts": {
+  "r0": 28,
+  "r2": 18,
+  "centraliser": 28,
+  "stabiliser": 15,
+  "orbit": 13,
+  "ward_rank": 2,
+  "equations": 16,
+  "moduli_v1": 15,
+  "moduli_v2": 21,
+  "generators_scanned": 34,
+  "ward_generator_classes": [
+   "root"
+  ]
+ },
+ "lattice": {
+  "exact_rank": 8,
+  "lambda0_rank": 19,
+  "image_rank": 15,
+  "torus_rank": 11,
+  "positive_neutral_order": 80,
+  "deficit_v1_all_orders": 1,
+  "deficit_v2_all_orders": -5
+ },
+ "phib2": {
+  "min_order": 11,
+  "min_dressings": 4,
+  "distinct_monomials": 4,
+  "sigma_W019_in_24F": false,
+  "sigma_W019_sign": -1,
+  "order13_phi1phi2_allowed": true,
+  "order13_phi6phi7_allowed": true
+ },
+ "truncation": {
+  "order_le4_terms": 49,
+  "order_le4_match": true,
+  "minimal_ties": 51,
+  "kept_above4_by_24F": 8,
+  "rule5_forbidden_of_57": 32,
+  "untwisted_only_forbidden": 4,
+  "sigma_odd_vanishing_of_57": 1
+ },
+ "exponent_ranks": {
+  "block11_24F": 5,
+  "block11_24F_rule5": 3,
+  "block11_augmented": 8,
+  "rows16_augmented_rule5": 14,
+  "all_orders": 15
+ },
+ "coefficient_rank": {
+  "independent": [
+   16
+  ],
+  "d4_tied_57_rule5": 15,
+  "d4_tied_augmented": 16,
+  "z_locus_min_rank": 10,
+  "z_locus_dim": 9
+ },
+ "v2": {
+  "rows_leading_moduli_independent": 13,
+  "rows_leading_moduli_dependent": [
+   "phib2[0]",
+   "x3[0]",
+   "xb3[0]"
+  ],
+  "single_trilinear_rows": [
+   "n2[0]",
+   "phib3[0]",
+   "phib4[0]",
+   "phib7[0]",
+   "x2[0]",
+   "xb4[0]",
+   "xb5[0]",
+   "y3[0]",
+   "y4[1]",
+   "y5[0]",
+   "y6[1]"
+  ],
+  "first_tu_degree": {
+   "n2[0]": 9,
+   "phib3[0]": 9,
+   "phib4[0]": 9,
+   "phib7[0]": 9,
+   "x2[0]": 9,
+   "xb4[0]": 9,
+   "xb5[0]": 9,
+   "y3[0]": 9,
+   "y4[1]": 9,
+   "y5[0]": 9,
+   "y6[1]": 9
+  },
+  "next_term_degree": {
+   "n2[0]": 9,
+   "phib3[0]": 9,
+   "phib4[0]": 9,
+   "phib7[0]": 9,
+   "x2[0]": 9,
+   "xb4[0]": 9,
+   "xb5[0]": 9,
+   "y3[0]": 9,
+   "y4[1]": 9,
+   "y5[0]": 9,
+   "y6[1]": 9
+  },
+  "sigma_odd_leading_skipped": [
+   "x2[0]",
+   "x3[0]"
+  ],
+  "correlator_route": "PARTIAL"
+ },
+ "literature": {
+  "verified": [
+   "0711.4894",
+   "1012.4574",
+   "1107.2137",
+   "1301.2322",
+   "1401.6162",
+   "hep-ph/9504371",
+   "hep-th/0310257",
+   "hep-th/0612044",
+   "hep-th/9211027"
+  ],
+  "unverified": [
+   "NPB351(1991)353",
+   "NPB355(1991)689",
+   "hep-th/9207049"
+  ]
+ },
+ "dflat": {
+  "exact_relint": true,
+  "numeric_runs": 5,
+  "numeric_max_residual_below_1e-8": true
+ },
+ "replay": {
+  "pytest_passed": 130,
+  "pytest_failed": 0,
+  "pytest_skipped": 0,
+  "pytest_warnings": 0,
+  "lean_theorems": 60,
+  "lean_mutations_rejected": 3,
+  "regenerated_identical": true,
+  "frozen_unchanged": true,
+  "results_at_gate": 0,
+  "files": 36,
+  "mirror_identical": true,
+  "banned_token_hits": 0,
+  "figure_fonts": [
+   "ArialMT"
+  ],
+  "replay_cpu_s": 46.1
+ },
+ "lean": {
+  "theorems": 22,
+  "warnings": 0,
+  "sorry": false,
+  "axioms_ok": true,
+  "live_mutations": 5,
+  "mutations": 5
+ },
+ "verdict": {
+  "V1": "CERTIFIED-WITH-SCOPE",
+  "V2": "PLAUSIBLY-OBSTRUCTED",
+  "recommendation": "(b) refer the model to the user for closure (Gate ii)"
+ },
+ "severity": {
+  "F1": "MINOR",
+  "F2": "VERIFIED_PASS",
+  "F3": "MAJOR",
+  "F4": "MAJOR",
+  "F5": "VERIFIED_PASS",
+  "F6": "OPEN",
+  "F7": "MAJOR",
+  "A01": "VERIFIED_PASS",
+  "A02": "MINOR",
+  "A03": "MINOR",
+  "A04": "OPEN",
+  "A05": "VERIFIED_PASS",
+  "A06": "VERIFIED_PASS",
+  "A07": "VERIFIED_PASS",
+  "A08": "VERIFIED_PASS",
+  "A09": "MINOR",
+  "A10": "OPEN"
+ },
+ "tally": {
+  "CRITICAL": 0,
+  "MAJOR": 3,
+  "MINOR": 4,
+  "VERIFIED_PASS": 7,
+  "OPEN": 3
+ },
+ "spend_usd": 0,
+ "cpu_core_hours": 0.0618,
+ "pushed": false
+}

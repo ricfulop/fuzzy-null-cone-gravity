@@ -1,0 +1,142 @@
+{
+ "gate": "551730e33abf0c7ef3f49911d7d28cd1e6227e14",
+ "final": "7df2ba5e19d6269094c4640f5d684c9d8b9f28ab",
+ "n_files_final": 36,
+ "frozen_unchanged": {
+  "design_gate.json": true,
+  "superpotential_terms.tsv": true,
+  "verdict.py": true,
+  "solver.py": true,
+  "controls.py": true,
+  "algebra.py": true,
+  "model.py": true,
+  "freeze_terms.py": true
+ },
+ "result_files_at_gate": [],
+ "commit_times": {
+  "551730e33abf0c7ef3f49911d7d28cd1e6227e14": "2026-12-04T11:56:15-05:00",
+  "7df2ba5e19d6269094c4640f5d684c9d8b9f28ab": "2026-12-04T12:04:59-05:00"
+ },
+ "steps": {
+  "freeze_terms.py": {
+   "rc": 0,
+   "wall_s": 2.5,
+   "cpu_s": 2.0,
+   "tail": "57 22 22\n"
+  },
+  "reproduce.py stage1": {
+   "rc": 0,
+   "wall_s": 9.8,
+   "cpu_s": 9.5,
+   "tail": "wall=9.034s cpu=9.379s\n"
+  },
+  "lean_replay.py": {
+   "rc": 0,
+   "wall_s": 9.4,
+   "cpu_s": 9.2,
+   "tail": ""
+  },
+  "figures/plot_counts.py": {
+   "rc": 0,
+   "wall_s": 30.2,
+   "cpu_s": 21.7,
+   "tail": "Matplotlib is building the font cache; this may take a moment.\n"
+  },
+  "-m pytest -p no:cacheprovider -W error -v": {
+   "rc": 0,
+   "wall_s": 11.8,
+   "cpu_s": 3.8,
+   "tail": "SSED   [ 86%]\ntest_24f.py::test_handoff_field_mutation[verdict.tier_B] PASSED          [ 87%]\ntest_24f.py::test_handoff_field_mutation[verdict.M02] PASSED             [ 88%]\ntest_24f.py::test_handoff_field_mutation[verdict.next_computation] PASSED [ 89%]\ntest_24f.py::test_handoff_field_mutation[verdict.next_computation.task] PASSED [ 90%]\ntest_24f.py::test_handoff_field_mutation[verdict.next_computation.local_core_hours] PASSED [ 90%]\ntest_24f.py::test_handoff_field_mutation[limits] PASSED                  [ 91%]\ntest_24f.py::test_handoff_field_mutation[limits.actual_worldsheet_couplings] PASSED [ 92%]\ntest_24f.py::test_handoff_field_mutation[limits.higher_order_tail_bounded] PASSED [ 93%]\ntest_24f.py::test_handoff_field_mutation[limits.C1] PASSED               [ 93%]\ntest_24f.py::test_handoff_field_mutation[limits.Link4] PASSED            [ 94%]\ntest_24f.py::test_handoff_field_mutation[limits.remote_spend_USD] PASSED [ 95%]\ntest_24f.py::test_grade_flip PASSED                                      [ 96%]\ntest_24f.py::test_replay_and_counts PASSED                               [ 96%]\ntest_24f.py::test_terms_and_genericity PASSED                            [ 97%]\ntest_24f.py::test_hygiene PASSED                                         [ 98%]\ntest_24f.py::test_archived_residuals_with_scalar_evaluation PASSED       [ 99%]\ntest_24f.py::test_v1_unit_ideal_replay PASSED                            [100%]\n\n============================= 130 passed in <t>s ==============================\n"
+  }
+ },
+ "replay_cpu_s": 46.1,
+ "pytest_passed": 130,
+ "pytest_failed": 0,
+ "pytest_skipped": 0,
+ "pytest_warnings": 0,
+ "regenerated_differs": [],
+ "regenerated_extra_files": [],
+ "lean_status_committed": {
+  "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "warning_count": 0,
+  "sorry_count": 0,
+  "transcript": "'termW001' does not depend on any axioms\n'termW002' does not depend on any axioms\n'termW003' does not depend on any axioms\n'termW004' does not depend on any axioms\n'termW005' does not depend on any axioms\n'termW006' does not depend on any axioms\n'termW007' does not depend on any axioms\n'termW008' does not depend on any axioms\n'termW009' does not depend on any axioms\n'termW010' does not depend on any axioms\n'termW011' does not depend on any axioms\n'termW012' does not depend on any axioms\n'termW013' does not depend on any axioms\n'termW014' does not depend on any axioms\n'termW015' does not depend on any axioms\n'termW016' does not depend on any axioms\n'termW017' does not depend on any axioms\n'termW018' does not depend on any axioms\n'termW019' does not depend on any axioms\n'termW020' does not depend on any axioms\n'termW021' does not depend on any axioms\n'termW022' does not depend on any axioms\n'termW023' does not depend on any axioms\n'termW024' does not depend on any axioms\n'termW025' does not depend on any axioms\n'termW026' does not depend on any axioms\n'termW027' does not depend on any axioms\n'termW028' does not depend on any axioms\n'termW029' does not depend on any axioms\n'termW030' does not depend on any axioms\n'termW031' does not depend on any axioms\n'termW032' does not depend on any axioms\n'termW033' does not depend on any axioms\n'termW034' does not depend on any axioms\n'termW035' does not depend on any axioms\n'termW036' does not depend on any axioms\n'termW037' does not depend on any axioms\n'termW038' does not depend on any axioms\n'termW039' does not depend on any axioms\n'termW040' does not depend on any axioms\n'termW041' does not depend on any axioms\n'termW042' does not depend on any axioms\n'termW043' does not depend on any axioms\n'termW044' does not depend on any axioms\n'termW045' does not depend on any axioms\n'termW046' does not depend on any axioms\n'termW047' does not depend on any axioms\n'termW048' does not depend on any axioms\n'termW049' does not depend on any axioms\n'termW050' does not depend on any axioms\n'termW051' does not depend on any axioms\n'termW052' does not depend on any axioms\n'termW053' does not depend on any axioms\n'termW054' does not depend on any axioms\n'termW055' does not depend on any axioms\n'termW056' does not depend on any axioms\n'termW057' does not depend on any axioms\n'moduliCount' does not depend on any axioms\n'equationCount' does not depend on any axioms\n'toyInterval' does not depend on any axioms\n"
+ },
+ "lean_mutations_committed": {
+  "superpotential_charge": "rejected",
+  "modulus_count": "rejected",
+  "strict_toy_inclusion": "rejected"
+ },
+ "lean_mutations_replayed": {
+  "superpotential_charge": "rejected",
+  "modulus_count": "rejected",
+  "strict_toy_inclusion": "rejected"
+ },
+ "lean_axioms_replayed": [],
+ "lean_theorems": 60,
+ "lean_has_sorry": false,
+ "lean_native_decide": false,
+ "mirror_diff_rc": 0,
+ "mirror_diff_lines": 0,
+ "banned_token_hits": [],
+ "figure_fonts": [
+  "ArialMT"
+ ],
+ "figure_dpi_png": [
+  300,
+  300
+ ],
+ "controls": {
+  "positive": "F-FLAT-WITNESS",
+  "positive_boxes": [
+   {
+    "center": "1",
+    "radius": "1/100",
+    "shift": "0",
+    "q": "1/100"
+   },
+   {
+    "center": "3/2",
+    "radius": "1/100",
+    "shift": "0",
+    "q": "1/100"
+   },
+   {
+    "center": "2",
+    "radius": "1/100",
+    "shift": "0",
+    "q": "1/100"
+   }
+  ],
+  "negative": "F-OBSTRUCTED",
+  "negative_basis": [
+   "1"
+  ],
+  "negative_genericity": "a-b != 0 is Zariski open",
+  "residual_trap_rejected": true,
+  "residual_trap_residual": "1/2000000000000",
+  "replay": {
+   "D_exact_zero": true,
+   "core": [
+    "n1"
+   ],
+   "F_monomial_squared_fi_units": "77",
+   "generic_F_flat": false
+  }
+ },
+ "verdict_24F": {
+  "variants": {
+   "V1": "F-OBSTRUCTED",
+   "V2": "UNDECIDED"
+  },
+  "stage2": "NOT-TRIGGERED",
+  "recommendation": "HOLD",
+  "strict_tier_A": "LEADING-ORDER OPERATOR-LEVEL PASS",
+  "tier_B": "UNASSESSED AT JOINT POINT",
+  "M02": "UNASSESSED AT JOINT POINT",
+  "next_computation": {
+   "task": "C1 minimum-input preflight for S, T, U and blow-up modes",
+   "local_core_hours": 4
+  }
+ }
+}
