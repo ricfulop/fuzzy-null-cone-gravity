@@ -1,0 +1,47 @@
+{
+  "schema": "wave25_XA1_g2g3_bundle_audit_handoff_v1",
+  "audit_lane": "X-A1-G2G3: Cross-Family Verification and Pure-Init Lean 4.36.0 Audit of Wave 25 Link 1 A1-loop Bundle (G0/G1-Cinf/Tail-Lemma-A/G2/G3)",
+  "auditor": {
+    "handle": "cobalt",
+    "model_family": "gemini-4-neon-xhigh"
+  },
+  "target_builder": "cipher",
+  "target_commit": "8471cb2fb6b6f96a288df2bf2483f02ca353983a",
+  "design_gate_sha256": "a0d4e1665dc7f15309753e48a63832654654f4b4a66e5a6afc6ff8aacb4df19b",
+  "verdict_py_sha256": "2176d9f48f06c0f4a8dd901fa0e8592fa47b5f4412c3e3b315b2571985443337",
+  "verdict": "AUDIT_AMENDED_MAJOR",
+  "finding_counts": {
+    "CRITICAL": 0,
+    "MAJOR": 2,
+    "MINOR": 4,
+    "PASS": 6,
+    "OPEN": 2
+  },
+  "completed_probes": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "key_metrics": {
+    "isolated_pytest_pass": true,
+    "tail_lemma_a_universal_c1_max": 84,
+    "cinf_28p0033_at_296p0625_rel_diff": 7.442576153988332e-17,
+    "g2_max_rel_diff": 3.893447176369922e-16,
+    "g1c_b_max_H0_me": 8.673591308650987e+24,
+    "g1c_b_max_1e6": 1727.9906394903317,
+    "g1c_b_max_1e10": 802062.2050866048,
+    "g3_max_rel_diff": 3.829165984944046e-16,
+    "g3_beta_pert_GeV-2": -26.65339050077273,
+    "g3_beta_piK_GeV-2": -24.710417724517033,
+    "g3_hadronic_box_beta_rel_width": 0.07289777171873751,
+    "g3_hadronic_box_beta2_rel_width": 0.14048145831591788,
+    "adversarial_bypasses": 4,
+    "lean_theorem_count": 22,
+    "lean_mutations_failed": 8
+  },
+  "link1_pass_claimed": false,
+  "remote_spend_usd": 0
+}
