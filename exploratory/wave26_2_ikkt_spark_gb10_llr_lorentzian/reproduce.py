@@ -61,13 +61,16 @@ def phase_projection(kernel):
 
 def build():
     measured = {}
+    source_names = {}
     for label in ("gpu", "refinement", "density", "lorentzian"):
         path = RESULTS / f"{label}.json"
+        if label == "refinement" and (RESULTS / "refinement_verified.json").exists():
+            path = RESULTS / "refinement_verified.json"
         if path.is_file():
             measured[label] = load(path)
+            source_names[label] = path.name
     out = {"verdict": evaluate(measured), "evidence_sha256": {}}
-    for label in measured:
-        name = f"{label}.json"
+    for name in source_names.values():
         out["evidence_sha256"][name] = hashlib.sha256((RESULTS / name).read_bytes()).hexdigest()
     if "gpu" in measured:
         out["su6_su8_direct_reweighting_scenarios"] = phase_projection(measured["gpu"])
@@ -97,17 +100,21 @@ def check_parity():
 
 def check_statistics():
     """Rebuild recorded threshold counts, circular moments and control bounds."""
-    refinement = load(RESULTS / "refinement.json")
     checked = 0
-    for start in ("spread", "near-commuting"):
-        row = refinement[start]
-        for divisor, maxima in row["phase_path_maxima_rad"].items():
-            failures = row["numeric_failures"][divisor]
-            assert len(maxima) + failures == row["trajectories"]
-            jumps = failures + sum(value > refinement["threshold_rad"] for value in maxima)
-            assert jumps == row["jump_counts_including_failures"][divisor]
-            assert jumps / row["trajectories"] == row["jump_fractions"][divisor]
-            checked += 1
+    for filename in ("refinement.json", "refinement_verified.json"):
+        path = RESULTS / filename
+        if not path.is_file():
+            continue
+        refinement = load(path)
+        for start in ("spread", "near-commuting"):
+            row = refinement[start]
+            for divisor, maxima in row["phase_path_maxima_rad"].items():
+                failures = row["numeric_failures"][divisor]
+                assert len(maxima) + failures == row["trajectories"]
+                jumps = failures + sum(value > refinement["threshold_rad"] for value in maxima)
+                assert jumps == row["jump_counts_including_failures"][divisor]
+                assert jumps / row["trajectories"] == row["jump_fractions"][divisor]
+                checked += 1
 
     for arm in load(RESULTS / "density.json").values():
         for group in ("density", "ordinary_reweighting"):

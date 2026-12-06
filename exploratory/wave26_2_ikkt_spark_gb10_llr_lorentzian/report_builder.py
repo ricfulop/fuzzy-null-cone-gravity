@@ -35,7 +35,7 @@ def report():
 
     kernel = load(RESULTS / "gpu.json")
     result += ["## Kernel parity and sweep timing", "",
-               f"Measured execution: `{kernel['execution']}` (`{kernel['machine']}`). "
+               f"The measured execution was `{kernel['execution']}` (`{kernel['machine']}`). "
                f"Worst available FP64 scaled residual: {kernel['fp64_max_scaled_residual']:.3g}.",
                "", row("N", "CPU FP64 (s)", "CPU FP32 (s)", "GB10 FP64 (s)", "GB10 FP32 (s)", "Same-host FP64 speedup"),
                row("---", "---:", "---:", "---:", "---:", "---:")]
@@ -47,15 +47,17 @@ def report():
                           fmt(summary["fp64_same_host_speedups"].get(str(n)))))
     result += ["", "The historical SU(5) Spark figure is 0.5966 CPU s per production sweep. "
                "Current rows use synchronized wall-clock timing for the fixed workload described in the protocol. "
-               "Cross-host timing does not measure a GB10 speedup.",
+               "Cross-host timing does not measure a GB10 speedup. The local fallback used one BLAS thread on an Apple M5 Max "
+               "under concurrent host activity. The archive retains all three repeat times.",
                "", "Worst fixed-configuration residuals by precision and backend are archived with per-case data. "
                "[Kernel results](results/gpu.json)", ""]
     if kernel.get("gpu_error"):
         result += ["GPU runtime diagnostic is retained in the kernel results.", ""]
 
-    refinement = load(RESULTS / "refinement.json")
+    verified = RESULTS / "refinement_verified.json"
+    refinement = load(verified if verified.is_file() else RESULTS / "refinement.json")
     result += ["## P12 paired jump diagnostics", "",
-               f"Starting support: {refinement['sample_origin']}. Cells report all-proposal jump counts "
+               f"Starting positions came from {refinement['sample_origin']}. Cells report all-proposal jump counts "
                "followed by accepted-only counts in parentheses.", "",
                row("Start", "Distinct positions", "Pairs", "Nominal step", "Half step", "Quarter step"),
                row("---", "---:", "---:", "---:", "---:", "---:")]
@@ -66,8 +68,18 @@ def report():
         entries = [f"{counts[d]}/{detail['trajectories']} ({accepted[d]}/{accepts[d]})" for d in ("1", "2", "4")]
         result.append(row(key, detail["distinct_positions"], detail["trajectories"], *entries))
     result += ["", "Counts describe leapfrog nodes at fixed nominal trajectory length. "
-               "Repeated momenta on checkpoint boundaries leave population rates unresolved. "
-               "[Phase-path evidence](results/refinement.json)", "", "## Phase density versus direct reweighting", "",
+               "This sample leaves population rates unresolved."]
+    if verified.is_file():
+        result += [
+            "", f"The stride-{refinement['replay_stride']} fallback uses closely spaced, distinct positions from "
+            "exactly checked replays of archived checkpoint prefixes. [Verified paths](results/refinement_verified.json)",
+        ]
+    result += ["", "[Checkpoint-boundary screen](results/refinement.json)"]
+    for evidence in sorted(RESULTS.glob("archive_replay*diagnostic.json")):
+        reason = load(evidence)["diagnostic"]
+        result += ["", f"The longer or alternate archived prefix was rejected because `{reason}`. "
+                   f"[Replay diagnostic](results/{evidence.name})"]
+    result += ["", "## Phase density versus direct reweighting", "",
                row("N", "Wang–Landau |mean phase|", "Direct |mean phase|", "Historical |mean phase|", "Between-replica SNR, density / direct", "Between-replica cost–variance ratio", "Qualified efficiency gain"),
                row("---", "---:", "---:", "---:", "---:", "---:", "---:")]
     density = load(RESULTS / "density.json")
@@ -108,7 +120,7 @@ def report():
             result.append(row(data["size"], data["cutoffs"]["temporal"], arm,
                               fmt(est["weight_snr"]), complex_fmt(est["connected_quadrupole"]),
                               ", ".join(fmt(se[x]) for x in ("real", "imag")) if se else "—"))
-    result += ["", f"Maximum finite-regulator control residual: {lorentzian['max_control_residual']:.3g}. "
+    result += ["", f"The maximum finite-regulator control residual was {lorentzian['max_control_residual']:.3g}. "
                "The cutoff study shares the same spatial cutoff and varies the temporal cutoff. "
                "The fermionic estimates must be read with their denominator SNR and weight ESS. "
                "The fixed-size results keep the propagation and 3+1D emergence gates open. "
