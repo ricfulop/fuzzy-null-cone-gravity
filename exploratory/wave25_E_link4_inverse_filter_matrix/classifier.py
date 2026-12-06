@@ -1,4 +1,4 @@
-"""Frozen multi-corridor fail-closed Active Inverse Filter classifier (Wave 25 E-Matrix, AMD-09).
+"""Frozen multi-corridor fail-closed Active Inverse Filter classifier (Wave 25 E-Matrix, AMD-10).
 
 Reconciles all seven audited Wave 25 Link 4 corridors into one deterministic,
 pure-Python evaluator feeding backward as a Day-0 triage filter for Link 3
@@ -9,10 +9,11 @@ quench brackets #3175/#3248/#3267/#3999/#4094/#4602/#4852, 64-digit outward 3-re
 log-space BHSR enclosure + direct-mass precedence, exact-Decimal ULA Table 2 + metadata,
 and exact-Fraction QCD DFSZ/KSVZ with strict local_dm_fraction == 1), 86c0d34/6dd9851
 (E-short-range-gravity v4/v4.1 with shared Mapping validator & tagged-null canonical
-signature #2665/#2678/#2694/#2709/#2723/#3102), E-cosmo v2.8/v2.9 (2e34d2bf/445f7f7e:
+signature #2665/#2678/#2694/#2709/#2723/#3102), E-cosmo v2.8/v2.9 (2e34d2bf/445f7f7e/5689ee78:
 lossless exact-Decimal sum_eV_exact/lightest_eV_exact echoes with safe None on float
-overflow/underflow #3009/#3027/#3059 + exact Rule 1/Rule E/Rule B), E1a/E1b exact
-Fraction rational support + strict JSON entrypoints, and E-Schema 4986069a (v3.3.18).
+overflow/underflow #3009/#3027/#3059 + exact Rule 1/Rule E/Rule B + D123 Slice 1 closeout),
+E1a/E1b exact Fraction rational support + strict JSON entrypoints, and E-Schema 4986069a
+(v3.3.18) with q4 D3-25 explicit-N/A slot reduction and Tier 0/1/2 strict axiverse intake.
 """
 
 from __future__ import annotations
@@ -403,6 +404,32 @@ RAW_7887DD4_OVERALL_TO_SLOT: dict[str, str] = {
     "FLAGGED_FOR_FOLLOWUP": "UNRESOLVED",
     "OPEN": "OPEN",
 }
+
+ESCHEMA_AXIVERSE_FORBIDDEN_OUT_OF_SCOPE_KEYS: frozenset[str] = frozenset(
+    {
+        "axiverse_scope_verified",
+        "axiverse_subcorridors",
+        "tau_a",
+        "instanton_prefactor_GeV",
+        "m_a_eV",
+        "f_pert_GeV",
+        "f_a_GeV",
+        "omega_a_h2",
+        "qcd_model_class",
+        "admx_dfsz_applicable",
+        "local_dm_fraction",
+    }
+)
+
+ESCHEMA_AXIVERSE_SUBCORRIDOR_KEYS: frozenset[str] = frozenset(
+    {"bhsr", "qcd_cooling", "ula_structure"}
+)
+
+EMATRIX_AXIVERSE_SUBCORRIDOR_KEYS: frozenset[str] = frozenset(
+    {"bhsr", "qcd_axion", "ula"}
+)
+
+AXIVERSE_SLOT_POLICY_AMD10: str = "E_SCHEMA_D3_25_ALL_THREE_APPLICABLE_SURVIVE"
 
 
 def _reject_json_constant(token: str) -> Any:
@@ -1958,52 +1985,16 @@ def _parse_scalar_or_interval_rational_or_decimal(
     return _parse_scalar_or_interval_decimal(val, name, positive=positive, allow_float=allow_float)
 
 
-def evaluate_axiverse_7887dd4_bundle(candidate: Mapping[str, Any]) -> dict[str, Any]:
-    """Evaluate full 7887dd4 (BHSR + QCD cooling + ULA) bundle and reduce to both schemas."""
-    bhsr_cfg = candidate.get("bhsr", {"applicable": False})
-    bhsr_app = bhsr_cfg.get("applicable", True)
-    if type(bhsr_app) is not bool:
-        raise TypeError("bhsr.applicable must be bool")
-    if not bhsr_app:
-        bhsr_res: dict[str, Any] = {
-            "status": "NOT_APPLICABLE",
-            "raw_7887dd4_status": "NOT_APPLICABLE",
-            "reason": "BHSR marked not applicable.",
-            "sensitivity_followup_required": False,
-        }
-    else:
-        m_raw = bhsr_cfg.get("m_a_eV")
-        f_raw = bhsr_cfg.get("f_pert_GeV")
-        m_lo, m_hi = (
-            _parse_scalar_or_interval_rational_or_decimal(m_raw, "bhsr.m_a_eV", positive=True)
-            if m_raw is not None
-            else (None, None)
+def reduce_axiverse_sub_verdicts_d3_25(sub_verdicts: Mapping[str, str]) -> dict[str, Any]:
+    """Reduce 7887dd4 sub-verdicts under operator q4 D3-25 while preserving raw overall parity."""
+    if not isinstance(sub_verdicts, Mapping):
+        raise TypeError("sub_verdicts must be Mapping")
+    if set(sub_verdicts.keys()) != ESCHEMA_AXIVERSE_SUBCORRIDOR_KEYS:
+        raise ValueError(
+            f"sub_verdicts keys must be {sorted(ESCHEMA_AXIVERSE_SUBCORRIDOR_KEYS)!r}, got {sorted(sub_verdicts.keys())!r}"
         )
-        f_lo, f_hi = (
-            _parse_scalar_or_interval_rational_or_decimal(f_raw, "bhsr.f_pert_GeV", positive=True)
-            if f_raw is not None
-            else (None, None)
-        )
-        bhsr_res = classify_axiverse_bhsr(
-            m_lo,
-            m_hi,
-            f_lo,
-            f_hi,
-            bhsr_cfg.get("scope_verified", False),
-            tau_a=bhsr_cfg.get("tau_a"),
-            instanton_prefactor_GeV=bhsr_cfg.get("instanton_prefactor_GeV"),
-        )
-
-    qcd_res = classify_axiverse_qcd_axion(candidate.get("qcd_axion", {"applicable": False}))
-    ula_res = classify_axiverse_ula(candidate.get("ula", {"applicable": False}))
-
-    sub_verdicts = {
-        "bhsr": bhsr_res["raw_7887dd4_status"],
-        "qcd_cooling": qcd_res["raw_7887dd4_status"],
-        "ula_structure": ula_res["raw_7887dd4_status"],
-    }
     for key, grade in sub_verdicts.items():
-        if grade not in VALID_7887DD4_SUB_VERDICTS:
+        if type(grade) is not str or grade not in VALID_7887DD4_SUB_VERDICTS:
             raise ValueError(f"Invalid sub-corridor grade {grade!r} for {key!r}")
 
     grades = list(sub_verdicts.values())
@@ -2019,15 +2010,417 @@ def evaluate_axiverse_7887dd4_bundle(candidate: Mapping[str, Any]) -> dict[str, 
     else:
         raw_overall = "OPEN"
 
+    has_na = "NOT_APPLICABLE" in grades
+    if raw_overall == "SURVIVES_DAY0" and has_na:
+        slot_status = "UNRESOLVED"
+        d3_25_na_downgraded = True
+    else:
+        slot_status = RAW_7887DD4_OVERALL_TO_SLOT[raw_overall]
+        d3_25_na_downgraded = False
+
+    if slot_status == "EXCLUDED":
+        e_schema_status = "incompatible"
+    elif slot_status == "COMPATIBLE":
+        e_schema_status = "compatible"
+    else:
+        e_schema_status = "unresolved"
+
     return {
-        "status": RAW_7887DD4_OVERALL_TO_SLOT[raw_overall],
+        "status": slot_status,
         "raw_7887dd4_overall_status": raw_overall,
+        "e_schema_status": e_schema_status,
+        "d3_25_na_downgraded": d3_25_na_downgraded,
+        "slot_policy": AXIVERSE_SLOT_POLICY_AMD10,
+    }
+
+
+def evaluate_axiverse_7887dd4_bundle(
+    candidate: Mapping[str, Any],
+    *,
+    strict_decimal: bool = False,
+) -> dict[str, Any]:
+    """Evaluate full 7887dd4 (BHSR + QCD cooling + ULA) bundle and reduce with q4 D3-25."""
+    if type(strict_decimal) is not bool:
+        raise TypeError("strict_decimal must be bool")
+    if not isinstance(candidate, Mapping):
+        raise TypeError("candidate must be Mapping")
+    allow_float = not strict_decimal
+
+    bhsr_cfg = candidate.get("bhsr", {"applicable": False})
+    if not isinstance(bhsr_cfg, Mapping):
+        raise TypeError("bhsr must be Mapping")
+    bhsr_app = bhsr_cfg.get("applicable", True)
+    if type(bhsr_app) is not bool:
+        raise TypeError("bhsr.applicable must be bool")
+    if not bhsr_app:
+        bhsr_res: dict[str, Any] = {
+            "status": "NOT_APPLICABLE",
+            "raw_7887dd4_status": "NOT_APPLICABLE",
+            "reason": "BHSR marked not applicable.",
+            "sensitivity_followup_required": False,
+        }
+    else:
+        m_raw = bhsr_cfg.get("m_a_eV")
+        f_raw = bhsr_cfg.get("f_pert_GeV")
+        m_lo, m_hi = (
+            _parse_scalar_or_interval_rational_or_decimal(
+                m_raw, "bhsr.m_a_eV", positive=True, allow_float=allow_float
+            )
+            if m_raw is not None
+            else (None, None)
+        )
+        f_lo, f_hi = (
+            _parse_scalar_or_interval_rational_or_decimal(
+                f_raw, "bhsr.f_pert_GeV", positive=True, allow_float=allow_float
+            )
+            if f_raw is not None
+            else (None, None)
+        )
+        bhsr_res = classify_axiverse_bhsr(
+            m_lo,
+            m_hi,
+            f_lo,
+            f_hi,
+            bhsr_cfg.get("scope_verified", False),
+            tau_a=bhsr_cfg.get("tau_a"),
+            instanton_prefactor_GeV=bhsr_cfg.get("instanton_prefactor_GeV"),
+            strict_decimal=strict_decimal,
+        )
+
+    qcd_cfg = candidate.get("qcd_axion", {"applicable": False})
+    if not isinstance(qcd_cfg, Mapping):
+        raise TypeError("qcd_axion must be Mapping")
+    ula_cfg = candidate.get("ula", {"applicable": False})
+    if not isinstance(ula_cfg, Mapping):
+        raise TypeError("ula must be Mapping")
+
+    qcd_res = classify_axiverse_qcd_axion(qcd_cfg, strict_decimal=strict_decimal)
+    ula_res = classify_axiverse_ula(ula_cfg, strict_decimal=strict_decimal)
+
+    sub_verdicts = {
+        "bhsr": bhsr_res["raw_7887dd4_status"],
+        "qcd_cooling": qcd_res["raw_7887dd4_status"],
+        "ula_structure": ula_res["raw_7887dd4_status"],
+    }
+    reduced = reduce_axiverse_sub_verdicts_d3_25(sub_verdicts)
+
+    return {
+        "status": reduced["status"],
+        "raw_7887dd4_overall_status": reduced["raw_7887dd4_overall_status"],
+        "e_schema_status": reduced["e_schema_status"],
+        "d3_25_na_downgraded": reduced["d3_25_na_downgraded"],
+        "slot_policy": reduced["slot_policy"],
+        "q4_d3_25_adopted": True,
         "sub_verdicts": sub_verdicts,
         "bhsr": bhsr_res,
         "qcd_cooling": qcd_res,
         "ula_structure": ula_res,
         "dmradio_gut_target": bool(qcd_res.get("dmradio_gut_target", False)),
     }
+
+
+def _normalize_strict_axiverse_subcorridor(
+    sub_id: str,
+    raw_sub: Any,
+    axiverse_scope_verified: bool,
+) -> dict[str, Any]:
+    """Validate and normalize one subcorridor dict under AMD-10 Tier 1 and Tier 2 rules."""
+    if not isinstance(raw_sub, Mapping):
+        raise TypeError(f"{sub_id} subcorridor must be Mapping")
+    if "applicable" not in raw_sub:
+        raise ValueError(f"{sub_id}.applicable is required")
+    applicable = raw_sub["applicable"]
+    if type(applicable) is not bool:
+        raise TypeError(f"{sub_id}.applicable must be strict bool, got {type(applicable).__name__}")
+
+    if applicable is False:
+        unexpected = set(raw_sub.keys()) - {"applicable", "status", "scope_reason"}
+        if unexpected:
+            raise ValueError(
+                f"{sub_id}: non-applicable subcorridor cannot carry extra fields {sorted(unexpected)!r}"
+            )
+        reason = raw_sub.get("scope_reason")
+        if not isinstance(reason, str) or not reason.strip():
+            raise ValueError(f"{sub_id}: non-applicable subcorridor requires non-blank scope_reason")
+        if "status" in raw_sub and raw_sub["status"] != "NOT_APPLICABLE":
+            raise ValueError(
+                f"{sub_id}: non-applicable subcorridor status must be 'NOT_APPLICABLE', got {raw_sub['status']!r}"
+            )
+        return {"applicable": False}
+
+    translated = dict(raw_sub)
+    if "scope_verified" in raw_sub:
+        local_sv = raw_sub["scope_verified"]
+        if type(local_sv) is not bool:
+            raise TypeError(f"{sub_id}.scope_verified must be strict bool, got {type(local_sv).__name__}")
+        translated["scope_verified"] = (axiverse_scope_verified is True) and (local_sv is True)
+    else:
+        translated["scope_verified"] = axiverse_scope_verified is True
+
+    if sub_id == "qcd_axion":
+        if "model_class" in translated:
+            raise ValueError(
+                "qcd_axion: strict AMD-10 intake requires 'qcd_model_class' rather than internal 'model_class'"
+            )
+        if "qcd_model_class" not in translated:
+            raise ValueError("qcd_axion.qcd_model_class is required for applicable QCD subcorridor")
+        mc = translated.pop("qcd_model_class")
+        if type(mc) is not str:
+            raise TypeError(f"qcd_axion.qcd_model_class must be str, got {type(mc).__name__}")
+        if mc not in {"KSVZ", "DFSZ"}:
+            raise ValueError(f"qcd_axion.qcd_model_class must be exact 'KSVZ' or 'DFSZ', got {mc!r}")
+        translated["model_class"] = mc
+
+        if mc == "KSVZ":
+            if "admx_dfsz_applicable" in translated:
+                admx_val = translated["admx_dfsz_applicable"]
+                if type(admx_val) is not bool:
+                    raise TypeError("KSVZ qcd_axion.admx_dfsz_applicable must be strict bool when present")
+                if admx_val is True:
+                    raise ValueError("KSVZ qcd_axion forbids admx_dfsz_applicable=True")
+        else:
+            # Tier 2: explicit bool(raw is True) closes classifier L1818's default-True gap on DFSZ.
+            translated["admx_dfsz_applicable"] = translated.get("admx_dfsz_applicable") is True
+
+    return translated
+
+
+def evaluate_axiverse_strict_bundle(
+    payload: Mapping[str, Any],
+    *,
+    namespace: str = "e_matrix",
+    strict_decimal: bool = False,
+) -> dict[str, Any]:
+    """Enforce AMD-10 Tier 1 (i)-(v) and Tier 2 pre-dispatch guards across E-Matrix or E-Schema keys."""
+    if type(strict_decimal) is not bool:
+        raise TypeError("strict_decimal must be bool")
+    if namespace not in {"e_matrix", "e_schema"}:
+        raise ValueError(f"namespace must be 'e_matrix' or 'e_schema', got {namespace!r}")
+    if not isinstance(payload, Mapping):
+        raise TypeError("payload must be Mapping")
+
+    unexpected_top = set(payload.keys()) - {"axiverse_scope_verified", "axiverse_subcorridors"}
+    if unexpected_top:
+        raise ValueError(f"Unexpected top-level axiverse bundle keys: {sorted(unexpected_top)!r}")
+
+    if "axiverse_scope_verified" not in payload:
+        raise ValueError("axiverse_scope_verified is required")
+    scope_verified = payload["axiverse_scope_verified"]
+    if type(scope_verified) is not bool:
+        raise TypeError(
+            f"axiverse_scope_verified must be strict bool, got {type(scope_verified).__name__}"
+        )
+
+    if "axiverse_subcorridors" not in payload:
+        raise ValueError("axiverse_subcorridors is required")
+    subcorridors = payload["axiverse_subcorridors"]
+    if not isinstance(subcorridors, Mapping):
+        raise TypeError("axiverse_subcorridors must be Mapping")
+
+    expected_keys = (
+        EMATRIX_AXIVERSE_SUBCORRIDOR_KEYS if namespace == "e_matrix" else ESCHEMA_AXIVERSE_SUBCORRIDOR_KEYS
+    )
+    if set(subcorridors.keys()) != expected_keys:
+        raise ValueError(
+            f"axiverse_subcorridors for namespace={namespace!r} must have exact keys "
+            f"{sorted(expected_keys)!r}, got {sorted(subcorridors.keys())!r}"
+        )
+
+    raw_bhsr = subcorridors["bhsr"]
+    raw_qcd = subcorridors["qcd_axion"] if namespace == "e_matrix" else subcorridors["qcd_cooling"]
+    raw_ula = subcorridors["ula"] if namespace == "e_matrix" else subcorridors["ula_structure"]
+
+    translated = {
+        "bhsr": _normalize_strict_axiverse_subcorridor("bhsr", raw_bhsr, scope_verified),
+        "qcd_axion": _normalize_strict_axiverse_subcorridor("qcd_axion", raw_qcd, scope_verified),
+        "ula": _normalize_strict_axiverse_subcorridor("ula", raw_ula, scope_verified),
+    }
+    res = evaluate_axiverse_7887dd4_bundle(translated, strict_decimal=strict_decimal)
+    res["intake_policy"] = "AMD-10_STRICT_WRAPPER_V1"
+    res["input_namespace"] = namespace
+    res["axiverse_scope_verified"] = scope_verified
+    res["bundle_dispatched"] = True
+    return res
+
+
+def evaluate_axiverse_eschema_corridor(
+    candidate: Mapping[str, Any],
+    corridor: Mapping[str, Any],
+    *,
+    strict_decimal: bool = False,
+) -> dict[str, Any]:
+    """Evaluate an E-Schema axiverse corridor through Tier 0 applicability routing + Tier 1/2 guards."""
+    if not isinstance(candidate, Mapping):
+        raise TypeError("candidate must be Mapping")
+    if not isinstance(corridor, Mapping):
+        raise TypeError("corridor must be Mapping")
+    if type(strict_decimal) is not bool:
+        raise TypeError("strict_decimal must be bool")
+
+    params = candidate.get("parameters", {})
+    if not isinstance(params, Mapping):
+        raise TypeError("candidate.parameters must be Mapping")
+
+    applicability = corridor.get("applicability")
+    if applicability not in {"out_of_scope", "unknown", "in_scope"}:
+        raise ValueError(f"Unsupported corridor applicability: {applicability!r}")
+
+    corridor_status = corridor.get("status")
+    valid_eschema_statuses = {"compatible", "incompatible", "unresolved", "not_applicable"}
+    if corridor_status not in valid_eschema_statuses:
+        raise ValueError(f"Unsupported E-Schema corridor status: {corridor_status!r}")
+
+    checks = corridor.get("checks")
+    if not isinstance(checks, list) or any(not isinstance(c, Mapping) for c in checks):
+        raise TypeError("corridor.checks must be a list of Mapping entries")
+    check_statuses = [c.get("status") for c in checks]
+    if any(st not in valid_eschema_statuses for st in check_statuses):
+        raise ValueError(f"Unsupported check status in corridor.checks: {check_statuses!r}")
+
+    source_ids = corridor.get("source_ids", [])
+    if not isinstance(source_ids, list):
+        raise TypeError("corridor.source_ids must be a list")
+
+    if applicability == "out_of_scope":
+        forbidden_present = sorted(k for k in ESCHEMA_AXIVERSE_FORBIDDEN_OUT_OF_SCOPE_KEYS if k in params)
+        if forbidden_present:
+            raise ValueError(
+                "axiverse_fa_and_superradiance: candidate-specific axiverse inputs cannot be marked "
+                f"out_of_scope ({forbidden_present!r})"
+            )
+        scope_reason = corridor.get("scope_reason")
+        if not isinstance(scope_reason, str) or not scope_reason.strip():
+            raise ValueError("axiverse_fa_and_superradiance: out_of_scope corridor requires non-blank scope_reason")
+        if corridor_status != "not_applicable" or any(st != "not_applicable" for st in check_statuses):
+            raise ValueError("axiverse_fa_and_superradiance: out_of_scope corridor and checks must all be 'not_applicable'")
+        if corridor.get("decisive_aggregate") is True and not source_ids:
+            raise ValueError("axiverse_fa_and_superradiance: decisive out_of_scope corridor requires non-empty source_ids")
+        return {
+            "status": "UNRESOLVED",
+            "e_schema_status": "not_applicable",
+            "applicability": "out_of_scope",
+            "out_of_scope_not_applicable": True,
+            "bundle_dispatched": False,
+            "slot_policy": AXIVERSE_SLOT_POLICY_AMD10,
+            "intake_policy": "AMD-10_TIER0_OUT_OF_SCOPE_BYPASS_V1",
+        }
+
+    # Purpose-agnostic strict boolean check on axiverse_scope_verified whenever present without subcorridors (#11246 B).
+    if "axiverse_scope_verified" in params and "axiverse_subcorridors" not in params:
+        sv_val = params["axiverse_scope_verified"]
+        if type(sv_val) is not bool:
+            raise TypeError(
+                f"axiverse_fa_and_superradiance: axiverse_scope_verified must be a strict boolean, got {type(sv_val).__name__}"
+            )
+
+    def _is_triggered_current_exclusion(c: Mapping[str, Any]) -> bool:
+        if c.get("purpose") != "current_exclusion":
+            return False
+        return (
+            c.get("status") in {"compatible", "incompatible"}
+            or "axiverse_assessment" in c
+            or "axiverse_subcorridors" in params
+            or bool(c.get("linked_candidate_screen"))
+        )
+
+    triggered_checks = [c for c in checks if _is_triggered_current_exclusion(c)]
+
+    if applicability == "unknown":
+        if corridor_status != "unresolved" or any(st != "unresolved" for st in check_statuses):
+            raise ValueError("axiverse_fa_and_superradiance: unknown applicability corridor and checks must be 'unresolved'")
+        for c in triggered_checks:
+            if not isinstance(c.get("axiverse_assessment"), Mapping):
+                raise ValueError(
+                    "axiverse_fa_and_superradiance: triggered current_exclusion check requires the pinned owner assessment record"
+                )
+        if "axiverse_subcorridors" in params or triggered_checks:
+            payload = {
+                k: params[k]
+                for k in ("axiverse_scope_verified", "axiverse_subcorridors")
+                if k in params
+            }
+            bundle_res = evaluate_axiverse_strict_bundle(
+                payload, namespace="e_schema", strict_decimal=strict_decimal
+            )
+            return {
+                "status": "UNRESOLVED",
+                "e_schema_status": "unresolved",
+                "applicability": "unknown",
+                "capped_by_unknown_applicability": True,
+                "bundle_dispatched": True,
+                "bundle_result": bundle_res,
+                "slot_policy": AXIVERSE_SLOT_POLICY_AMD10,
+                "intake_policy": "AMD-10_TIER0_UNKNOWN_PAYLOAD_VALIDATED_CAPPED_V1",
+            }
+        return {
+            "status": "UNRESOLVED",
+            "e_schema_status": "unresolved",
+            "applicability": "unknown",
+            "bundle_dispatched": False,
+            "slot_policy": AXIVERSE_SLOT_POLICY_AMD10,
+            "intake_policy": "AMD-10_TIER0_UNKNOWN_BYPASS_V1",
+        }
+
+    # applicability == "in_scope" (validate.py L1893-1914)
+    if corridor_status == "not_applicable":
+        raise ValueError("axiverse_fa_and_superradiance: in_scope corridor cannot be 'not_applicable'")
+
+    gate_checks = [c for c in checks if c.get("purpose") == "current_exclusion"]
+    gate_statuses = [c["status"] for c in gate_checks]
+    if corridor_status == "compatible" and (
+        not gate_checks
+        or not any(st == "compatible" for st in gate_statuses)
+        or any(st not in {"compatible", "not_applicable"} for st in gate_statuses)
+        or not source_ids
+    ):
+        raise ValueError(
+            "axiverse_fa_and_superradiance: compatible in_scope corridor needs current exclusion checks, "
+            "each compatible or not_applicable, and evidence"
+        )
+    if corridor_status == "incompatible" and ("incompatible" not in gate_statuses or not source_ids):
+        raise ValueError("axiverse_fa_and_superradiance: incompatible in_scope corridor needs a failed check and evidence")
+    if corridor_status == "unresolved":
+        if "incompatible" in gate_statuses:
+            raise ValueError("axiverse_fa_and_superradiance: incompatible current check cannot be masked by unresolved")
+        if not gate_checks:
+            raise ValueError("axiverse_fa_and_superradiance: at least one current_exclusion check is required for in_scope")
+        if (
+            gate_statuses
+            and any(st == "compatible" for st in gate_statuses)
+            and all(st in {"compatible", "not_applicable"} for st in gate_statuses)
+        ):
+            raise ValueError("axiverse_fa_and_superradiance: fully compatible current checks cannot remain unresolved")
+
+    for c in triggered_checks:
+        if not isinstance(c.get("axiverse_assessment"), Mapping):
+            raise ValueError(
+                "axiverse_fa_and_superradiance: triggered current_exclusion check requires the pinned owner assessment record"
+            )
+
+    if not triggered_checks and "axiverse_subcorridors" not in params:
+        return {
+            "status": "UNRESOLVED",
+            "e_schema_status": "unresolved",
+            "applicability": "in_scope",
+            "bundle_dispatched": False,
+            "slot_policy": AXIVERSE_SLOT_POLICY_AMD10,
+            "intake_policy": "AMD-10_TIER0_INSCOPE_CLEAN_UNRESOLVED_BYPASS_V1",
+        }
+
+    payload = {
+        k: params[k]
+        for k in ("axiverse_scope_verified", "axiverse_subcorridors")
+        if k in params
+    }
+    res = evaluate_axiverse_strict_bundle(payload, namespace="e_schema", strict_decimal=strict_decimal)
+    if res["e_schema_status"] != corridor_status:
+        raise ValueError(
+            f"axiverse_fa_and_superradiance: claimed E-Schema status {corridor_status!r} does not match "
+            f"D3-25 strict bundle reduction {res['e_schema_status']!r}"
+        )
+    res["applicability"] = "in_scope"
+    res["intake_policy"] = "AMD-10_ESCHEMA_STRICT_DISPATCH_V1"
+    return res
 
 
 def classify_thermal_dneff(dneff_lo: Any, dneff_hi: Any) -> dict[str, Any]:
