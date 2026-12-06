@@ -1,0 +1,261 @@
+{
+ "summary": {
+  "K1": {
+   "family": "KKLT",
+   "grades": {
+    "G1": "PASS",
+    "G2": "CONDITIONAL",
+    "G3": "CONDITIONAL",
+    "G4": "FAIL",
+    "G5": "OPEN",
+    "G6": "OPEN",
+    "G7": "FAIL",
+    "G8": "OPEN"
+   },
+   "verdict": "NO-GO (scoped)",
+   "named_computation": "G4 FAIL: a superpotential term for the D51 relative modulus, or a favorable geometry",
+   "score": 21,
+   "uplift_status": "AdS_only_uplift_named",
+   "bf_ok": true,
+   "scored": true
+  },
+  "K1x": {
+   "family": "KKLT",
+   "grades": {
+    "G1": "PASS",
+    "G2": "CONDITIONAL",
+    "G3": "CONDITIONAL",
+    "G4": "CONDITIONAL",
+    "G5": "OPEN",
+    "G6": "OPEN",
+    "G7": "FAIL",
+    "G8": "OPEN"
+   },
+   "verdict": "HOLD",
+   "named_computation": "G5: chiral sector",
+   "score": 27,
+   "uplift_status": "AdS_only_uplift_named",
+   "bf_ok": true,
+   "scored": false
+  },
+  "K2": {
+   "family": "KKLT",
+   "grades": {
+    "G1": "PASS",
+    "G2": "CONDITIONAL",
+    "G3": "FAIL",
+    "G4": "CONDITIONAL",
+    "G5": "OPEN",
+    "G6": "OPEN",
+    "G7": "CONDITIONAL",
+    "G8": "OPEN"
+   },
+   "verdict": "NO-GO (scoped)",
+   "named_computation": "G3 FAIL: orchestrator: confirm whether an intended anti-D3 counts in G3",
+   "score": 27,
+   "uplift_status": "dS_candidate_published_control_open",
+   "bf_ok": true,
+   "scored": true
+  },
+  "K3": {
+   "family": "KKLT",
+   "grades": {
+    "G1": "OPEN",
+    "G2": "OPEN",
+    "G3": "OPEN",
+    "G4": "OPEN",
+    "G5": "OPEN",
+    "G6": "OPEN",
+    "G7": "CONDITIONAL",
+    "G8": "OPEN"
+   },
+   "verdict": "HOLD",
+   "named_computation": "G1: explicit small-W0 vacuum with the chiral sector",
+   "score": 19,
+   "uplift_status": "OPEN",
+   "bf_ok": null,
+   "scored": true
+  },
+  "H1": {
+   "family": "HET",
+   "grades": {
+    "G1": "PASS",
+    "G2": "CONDITIONAL",
+    "G3": "PASS",
+    "G4": "OPEN",
+    "G5": "CONDITIONAL",
+    "G6": "OPEN",
+    "G7": "FAIL",
+    "G8": "OPEN"
+   },
+   "verdict": "HOLD",
+   "named_computation": "G4: bundle singlets (14-34 per model, 22B): potential not computed; tree-level slopes vanish at the symmetric stabilized point for bcl_v0, m1, m2, m7, m8 (5/7; m4, m5 have mu = +-24 t^2), one-loop FI terms not computed",
+   "score": 29,
+   "uplift_status": "AdS_only_no_uplift_known",
+   "bf_ok": true,
+   "scored": true,
+   "flip_if": "B_i = 0 (Beasley-Witten cancellation, conjectured for favorable-CICY quotients in 1707.07214): thresholds-only SUSY forces Re f_vis = -2 s and 1-loop/tree = 3 (computed -4.00, 3.00): G2 FAIL",
+   "assumption_point": {
+    "W0": -0.01,
+    "A": 10.0,
+    "B": 1.0
+   }
+  },
+  "H2": {
+   "family": "HET",
+   "grades": {
+    "G1": "PASS",
+    "G2": "CONDITIONAL",
+    "G3": "CONDITIONAL",
+    "G4": "OPEN",
+    "G5": "CONDITIONAL",
+    "G6": "FAIL",
+    "G7": "FAIL",
+    "G8": "OPEN"
+   },
+   "verdict": "HOLD",
+   "named_computation": "G4: visible bundle (extension) moduli and hidden-sector matter: potential not computed; membership of the stabilized point in the BHOP slope-stability region not checked",
+   "score": 26,
+   "uplift_status": "AdS_only_no_uplift_known",
+   "bf_ok": true,
+   "scored": true,
+   "flip_if": "B_i = 0 on the Schoen quotient (not expected: Schoen is non-favorable, 1707.07214 Example 1): thresholds-only SUSY gives Re f_vis = -2 s: G2 FAIL",
+   "assumption_point": {
+    "W0": -0.01,
+    "A": 10.0,
+    "B": 1.0
+   }
+  },
+  "H3": {
+   "family": "HET",
+   "grades": {
+    "G1": "OPEN",
+    "G2": "OPEN",
+    "G3": "OPEN",
+    "G4": "OPEN",
+    "G5": "OPEN",
+    "G6": "OPEN",
+    "G7": "OPEN",
+    "G8": "OPEN"
+   },
+   "verdict": "HOLD",
+   "named_computation": "G1: explicit Strominger-system solution with flux quantization and its 4D EFT",
+   "score": 17,
+   "uplift_status": "OPEN",
+   "bf_ok": null,
+   "scored": true
+  },
+  "A1": {
+   "family": "IIA_NG",
+   "grades": {
+    "G1": "PASS",
+    "G2": "CONDITIONAL",
+    "G3": "PASS",
+    "G4": "PASS",
+    "G5": "FAIL",
+    "G6": "OPEN",
+    "G7": "CONDITIONAL",
+    "G8": "OPEN"
+   },
+   "verdict": "NO-GO (scoped)",
+   "named_computation": "G5 FAIL: reopen: chirality from a non-rigid geometry with a positive Hessian",
+   "score": 33,
+   "uplift_status": "AdS_only_no_uplift_known",
+   "bf_ok": true,
+   "scored": true
+  },
+  "A2": {
+   "family": "IIA_NG",
+   "grades": {
+    "G1": "PASS",
+    "G2": "CONDITIONAL",
+    "G3": "CONDITIONAL",
+    "G4": "FAIL",
+    "G5": "CONDITIONAL",
+    "G6": "OPEN",
+    "G7": "OPEN",
+    "G8": "OPEN"
+   },
+   "verdict": "NO-GO (scoped)",
+   "named_computation": "G4 FAIL: reopen: lift the h21 sector (metric-flux branch, unscored here)",
+   "score": 26,
+   "uplift_status": "AdS_only_no_uplift_known",
+   "bf_ok": true,
+   "scored": true
+  },
+  "A3": {
+   "family": "IIA_NG",
+   "grades": {
+    "G1": "FAIL",
+    "G2": "OPEN",
+    "G3": "PASS",
+    "G4": "OPEN",
+    "G5": "OPEN",
+    "G6": "OPEN",
+    "G7": "FAIL",
+    "G8": "OPEN"
+   },
+   "verdict": "NO-GO (scoped)",
+   "named_computation": "G1 FAIL: none inside LG flux vacua (exact bound); a different worldsheet model",
+   "score": 17,
+   "uplift_status": "not_applicable",
+   "bf_ok": true,
+   "scored": true
+  },
+  "A4": {
+   "family": "IIA_NG",
+   "grades": {
+    "G1": "OPEN",
+    "G2": "OPEN",
+    "G3": "PASS",
+    "G4": "OPEN",
+    "G5": "OPEN",
+    "G6": "OPEN",
+    "G7": "OPEN",
+    "G8": "OPEN"
+   },
+   "verdict": "HOLD",
+   "named_computation": "G1: N = 1 asymmetric model with two condensates",
+   "score": 21,
+   "uplift_status": "OPEN",
+   "bf_ok": null,
+   "scored": true
+  },
+  "L0": {
+   "family": "LVS_control",
+   "grades": {
+    "G1": "PASS",
+    "G2": "FAIL",
+    "G3": "OPEN",
+    "G4": "OPEN",
+    "G5": "OPEN",
+    "G6": "OPEN",
+    "G7": "OPEN",
+    "G8": "OPEN"
+   },
+   "verdict": "NO-GO (scoped)",
+   "named_computation": "G2 FAIL: alpha'-complete treatment (erratum 51 reopen condition 1)",
+   "score": 18,
+   "uplift_status": "not_applicable",
+   "bf_ok": null,
+   "scored": false
+  }
+ },
+ "ranked": [
+  "H1",
+  "H2",
+  "A4",
+  "K3",
+  "H3",
+  "A1",
+  "K2",
+  "A2",
+  "K1",
+  "A3"
+ ],
+ "mechanism": {
+  "KKLT": "HOLD",
+  "HET": "HOLD",
+  "IIA_NG": "HOLD"
+ }
+}
