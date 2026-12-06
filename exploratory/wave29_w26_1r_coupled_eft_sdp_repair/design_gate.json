@@ -1,0 +1,346 @@
+{
+  "schema_version": "w26_1r_design_gate_v1",
+  "track_id": "W26-1R",
+  "wave": 29,
+  "title": "Repair of the refuted Wave 26 coupled multi-channel EFT positivity SDP, finite-IR prescription and Link-3 UV gate",
+  "created_date": "2026-12-06",
+  "branch": "research/wave29-w26-1r-coupled-eft-sdp-repair-2026-12-06",
+  "lane_relpath": "exploratory/wave29_w26_1r_coupled_eft_sdp_repair",
+  "mirror_slug": "wave29-w26-1r-coupled-eft-sdp-repair-2026-12-06",
+  "frozen_before_any_solver_run": true,
+  "freeze_rule": "design_gate.json and verdict.py are committed before any solver run or sweep and are never modified afterwards; reproduce.py checks their SHA-256 against the freeze commit.",
+  "git_baseline": {
+    "base_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+    "quarantined_non_ancestors": [
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+      "417c8bef2b3726c30a28f50eb7ae417347029945"
+    ],
+    "no_push_no_pr": true,
+    "allowed_write_paths": [
+      "exploratory/wave29_w26_1r_coupled_eft_sdp_repair/"
+    ]
+  },
+  "refuted_predecessor": {
+    "lane": "exploratory/wave26_1_coupled_multichannel_eft_sdp",
+    "commit": "ab0ae252909ea3676fcc61daf1d6cb4ac542625e",
+    "status": "REFUTED by the X26-1 audit; never cited as valid; its code and data are used only as pinned inputs to be repaired and re-certified",
+    "audit_lane": "exploratory/wave26_audit_x26_1_coupled_multichannel_eft_sdp",
+    "audit_commit": "e2d770bdc731b905e33f803d614655a3b22b1958"
+  },
+  "pinned_inputs_sha256": {
+    "exploratory/wave26_1_coupled_multichannel_eft_sdp/w2_coupled_multichannel_sdp.py": "be1d6a180d0e100c6dbdd4f3d843d76067de8d235cceecdd57511bcde4a1482e",
+    "exploratory/wave26_1_coupled_multichannel_eft_sdp/cert_utils.py": "5e98bfc32a772af92e4c46e79187abac69321748a6785091f50486beb8d649be",
+    "exploratory/wave26_1_coupled_multichannel_eft_sdp/uv_eft_gate.py": "382afb53176e2b82d4c238ac40295bce95f2882b4f95dbedae966ecd1f82bb66",
+    "exploratory/wave26_1_coupled_multichannel_eft_sdp/verdict.py": "7439598f94715c57720119577249fc33315dece094f169eecfed9add029db2e1",
+    "exploratory/wave26_1_coupled_multichannel_eft_sdp/design_gate.json": "f9d2abd37f7fdc8db7d68f02c53663aa20db2f577626b25c1e795ffdcbf0c839",
+    "exploratory/wave26_1_coupled_multichannel_eft_sdp/w1_hgamma_g2_g3_sm.py": "7d520a6ecea97049e86645ebf587a8ac15efae177fc6c109126b5a57b055f517",
+    "exploratory/wave26_1_coupled_multichannel_eft_sdp/report.md": "6e94284bf39b867bd1045085127efbd8eea055473e9bad6f6b22505cfb6eead4",
+    "exploratory/wave26_1_coupled_multichannel_eft_sdp/results/w1_hgamma_g2_g3_sm.json": "862347ee067b7fb4943723d33d1e6810eb273676dfa1f1cc9d46b08de3922190",
+    "exploratory/wave26_1_coupled_multichannel_eft_sdp/results/w2_coupled_multichannel_sdp.json": "357f9e779c8f08d096575b86d473bbeec22a182fccc53d932e8a5a9787f15cca",
+    "exploratory/wave26_1_coupled_multichannel_eft_sdp/inputs/a1c_handoff.json": "1dbeaafe758468649cf0e6e56ede25d84ed719f48401b9708faa235bc2898fe0",
+    "exploratory/wave26_1_coupled_multichannel_eft_sdp/inputs/a2d_handoff.json": "dcc37b5b4dedc537646a62c2f1b878b6b08362d8c3df74d77749525856dff2e8",
+    "exploratory/wave26_1_coupled_multichannel_eft_sdp/inputs/a3g_handoff.json": "eeb8c9ba8d9a85f1f2a26f9d511159064b34d0b546a5537c8a731c74f6789088",
+    "exploratory/wave26_1_coupled_multichannel_eft_sdp/inputs/a5_handoff.json": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623",
+    "exploratory/wave26_1_coupled_multichannel_eft_sdp/inputs/sm_light_spectrum_v1.json": "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08",
+    "exploratory/wave26_1_coupled_multichannel_eft_sdp/inputs/u2t3_amendment_v3.json": "753679158374717de220a5946382de24251d3f9791aedf0b948e88dd64adb736",
+    "exploratory/wave26_1_coupled_multichannel_eft_sdp/inputs/w_sector_v1.json": "b34bd3e93279a0ce9e27ddfb5cc8757a2f2a61715e1268868cc971bae552fa4f",
+    "exploratory/wave26_audit_x26_1_coupled_multichannel_eft_sdp/exact_checks.py": "16b40f3fc532371dc37f3d9f4c2d0b3096c7b8e705c3723013dfbc503dfaec2c",
+    "exploratory/wave26_audit_x26_1_coupled_multichannel_eft_sdp/probe_gate.py": "f00dd36fb3892afb90f8c23cee51f6cbceff6826ea12eb084c74ee2732af2f09",
+    "exploratory/wave26_audit_x26_1_coupled_multichannel_eft_sdp/sample_blocks.py": "19fb14a2abda46fdc0f164390526c0b7899a2f6427229e99c76a2a4f79cb04bc",
+    "exploratory/wave26_audit_x26_1_coupled_multichannel_eft_sdp/verdict.py": "7096efe739998150d9c7d2e2ba423ca3a787c880b0ec6a39e22eaaad8f4cc27a",
+    "exploratory/wave26_audit_x26_1_coupled_multichannel_eft_sdp/audit_design.json": "cc6cbed2a6d994f82485488896afa4f7094dd9ac437231845b46e196cf41632a",
+    "exploratory/wave26_audit_x26_1_coupled_multichannel_eft_sdp/blocks.json": "55d668cfd3e08bba8ab3ead63e83fcc642fab50ec93791c311153c6bd5363140",
+    "exploratory/wave26_audit_x26_1_coupled_multichannel_eft_sdp/exact.json": "41bd23557d666f116ef6a179ee3dc4eef548c9680b7a205002d5de496e4609e3",
+    "exploratory/wave26_audit_x26_1_coupled_multichannel_eft_sdp/gate.json": "da7b0d6abb6ecc11f7e8ed110a54e99bc76b6232aa8815e3a931e00570506bb6",
+    "exploratory/wave26_audit_x26_1_coupled_multichannel_eft_sdp/report.md": "540103e98d032fcb103506ca7d6b2fa15fb79cdaa9a3342e7d0a302c950ea528",
+    "exploratory/wave25_a_hgamma_dispersive/a3b/g2_preflight.py": "c9d742f1919218d343dc8e69f8750ee11abf98fcbe18a7caa7ff4e1d75d35e24"
+  },
+  "primary_literature": {
+    "HMRV": {
+      "arxiv": "2203.08164v2",
+      "authors": "Henriksson, McPeak, Russo, and Vichi",
+      "eq_1_12_c1": "24.2571",
+      "read_via_pdf_tool_required": true
+    },
+    "caron_huot_et_al": [
+      "2102.08951",
+      "2201.06602",
+      "2202.08280"
+    ]
+  },
+  "exact_constants": {
+    "phi_univ": "(1-p)^6 (23 p + 30 p^2 + 395 p^3)",
+    "phi_univ_mu0": "1",
+    "phi_univ_mu2": "221/1980",
+    "phi_univ_c1": "23",
+    "alpha_compton": "3/4",
+    "residue_weight_law": "a(p) = (3/4) (1 - p^2)",
+    "beta2_coeff_per_unit_w_hg_a_of_p": "1759/660",
+    "beta2_coeff_per_unit_w_hg_constant_a": "3",
+    "J3_x1_entry_constant_a": "137/990",
+    "J3_x1_entry_target_envelope": "1759/7920",
+    "single_channel_hgamma_univ_log_coeff": "15180/1759",
+    "w1_negative_control_phi30_J5_z1_I3": "-43/77",
+    "w1_negative_control_phi30_J5_z1_K3": "-61/572",
+    "w1_cutoff_witness_I3_valid_upper_decimal": "-2.70129e-21",
+    "x26_1_sharp_cut_counterexample": {
+      "J": 201,
+      "x": "1/2",
+      "m_IR_over_M": "1/1000",
+      "constant_a_upper_bound": "-4.18199e-6",
+      "a_of_p_upper_bound": "-4.18218e-6"
+    }
+  },
+  "witnesses": {
+    "pure_g2": {
+      "gg_spec": "coupled_pure_g2",
+      "block_dim": 2,
+      "w26_1_weights": {"w_hg": "1/4"},
+      "gamma_gg": "52875176287/72072000000",
+      "c1_gg": "3054739/200000"
+    },
+    "rn_wgc_2x2": {
+      "gg_spec": "coupled_rn_wgc",
+      "block_dim": 2,
+      "w26_1_weights": {"w_hg": "23/100", "d_flip": "1/2000"},
+      "gamma_gg": "43597405141/64864800000",
+      "c1_gg": "1263409/20000"
+    },
+    "rn_wgc_4x4": {
+      "gg_spec": "coupled_rn_wgc",
+      "block_dim": 4,
+      "w26_1_weights": {"w_hg": "7/25", "w_hh": "3/25", "d_flip": "1/2000", "d_13": "1/2000", "d_24": "1/2000", "d_34": "1/1000"},
+      "gamma_gg": "43597405141/64864800000",
+      "c1_gg": "1263409/20000"
+    },
+    "rn_wgc_5x5": {
+      "gg_spec": "coupled_rn_wgc",
+      "block_dim": 5,
+      "w26_1_weights": {"w_hg": "7/25", "w_hh": "3/25", "w_psipsi": "1/25", "w_hpsi": "1/25", "d_flip": "1/2000", "d_13": "1/2000", "d_24": "1/2000", "d_34": "1/1000", "d_45": "1/1000"},
+      "gamma_gg": "43597405141/64864800000",
+      "c1_gg": "1263409/20000"
+    }
+  },
+  "weight_resolve_rule": {
+    "statement": "All gamma-gamma functional coefficients and all non-hgamma weights are kept at their pinned values. With net(w) = gamma_gg - (1759/660) w_hg, keep w_hg if net <= 0; otherwise set w_hg to the least integer multiple of 1/10000 with net <= 0. No further tuning. A witness whose blocks fail certification at the resolved weight is withdrawn and reported, never re-tuned.",
+    "step": "1/10000",
+    "log_coefficient_formula": "c1 = c1_gg + 23 (w_hg + w_hh + w_psipsi + w_hpsi)"
+  },
+  "finite_ir_prescription": {
+    "name": "moment-preserving IR smearing MPS(K, kappa)",
+    "primary": {"K": 3, "kappa": "2"},
+    "single_fallback": {"K": 4, "kappa": "2"},
+    "applies_to": "every smearing function whose low-energy side carries the graviton pole (phi_g of each gamma-gamma functional and phi_univ); all other smearing functions are integrated over [0, 1] unchanged",
+    "definition": "phi_eps(p) = phi(p) 1[p >= eps] + sum_{k<K} eta_k g_k(p), with g_k(p) = s^k (1 - s)^2, s = (p - eps)/((kappa - 1) eps) on [eps, kappa eps] and 0 elsewhere; eta solves exactly int (phi_eps - phi) p^(2m) dp = 0 for m = 0..K-1",
+    "required_properties": [
+      "every Wilson-coefficient normalisation, every zero condition and the duality boundary of the pinned functionals hold exactly at finite eps",
+      "only the graviton-pole term changes, by an exact closed form c1 log(1/eps) + c0(eps)",
+      "heavy-side error bound valid for every spin J and every x in [0, 1]"
+    ]
+  },
+  "ir_scales": {
+    "named": {
+      "x26_1_counterexample": "1/1000",
+      "w26_1_default": "1/1000000",
+      "a5_shared_1e-10": "1/10000000000",
+      "H0_over_me": "2245193/798435859375000000000000000000000000000000000"
+    },
+    "gate_input_range": "(0, 1/100]",
+    "corridor_minimum_B_for_named_scales_le_1e-6": 401
+  },
+  "explicit_spins": [200, 201, 202, 500, 1000],
+  "gate_cases_x26_1": {
+    "ordinary": "ADMISSIBLE",
+    "planck_exact_threshold": "FAIL_CLOSED_INVALID",
+    "planck_above": "FAIL_CLOSED_INVALID",
+    "just_below_threshold": "ADMISSIBLE",
+    "min_scale_binds": "ADMISSIBLE",
+    "not_mapping": "FAIL_CLOSED_INVALID",
+    "missing_key": "FAIL_CLOSED_INVALID",
+    "boolean": "FAIL_CLOSED_INVALID",
+    "nan": "FAIL_CLOSED_INVALID",
+    "infinite": "FAIL_CLOSED_INVALID",
+    "bad_rational": "FAIL_CLOSED_INVALID",
+    "invalid_unit": "FAIL_CLOSED_INVALID",
+    "negative_scale": "FAIL_CLOSED_INVALID",
+    "zero_ir": "FAIL_CLOSED_INVALID",
+    "invalid_c0_switch": "FAIL_CLOSED_INVALID",
+    "single_channel_rejection": "REJECT_SINGLE_CHANNEL",
+    "only_coupled_pure_g2": "REJECT_COUPLED_SDP",
+    "only_coupled_cross": "REJECT_COUPLED_SDP",
+    "float_conversion_overflow": "FAIL_CLOSED_INVALID",
+    "ratio_overflow_false_admission": "REJECT_SINGLE_CHANNEL",
+    "product_overflow": "FAIL_CLOSED_INVALID"
+  },
+  "gate_fuzz": {
+    "min_in_process_cases": 20000,
+    "min_isolated_subprocess_cases": 500,
+    "seed": 2912061,
+    "oracle": "independent exact-rational re-implementation of every margin"
+  },
+  "findings": {
+    "C1": {
+      "severity": "CRITICAL",
+      "exact_checks": [
+        "C1.residue_weight_symbolic",
+        "C1.beta2_coefficient_exact",
+        "C1.constant_a_envelope_failure_reproduced",
+        "C1.diagonal_decomposition_identities",
+        "C1.low_spin_exact_positivity"
+      ],
+      "per_witness_checks": [
+        "weight_rule_followed",
+        "net_beta2_nonpositive",
+        "all_spin_blocks_certified",
+        "independent_samples_positive"
+      ],
+      "rules": {
+        "FAILED": "any exact check false, or a witness marked all_spin_blocks_certified has independent_samples_positive false",
+        "REPAIRED": "all exact checks true and every witness passes every per-witness check",
+        "SCOPED": "all exact checks true, at least one witness passes every per-witness check, and every other witness is withdrawn",
+        "OPEN": "otherwise"
+      }
+    },
+    "C2": {
+      "severity": "CRITICAL",
+      "checks": [
+        "C2.counterexample_reproduced",
+        "C2.nogo_theorem_certified",
+        "C2.nogo_witnesses_beyond_corridor",
+        "C2.prescription_moments_exact",
+        "C2.finite_eps_sum_rule_exact",
+        "C2.uniform_error_bound_all_J",
+        "C2.error_bound_verified_explicit_spins",
+        "C2.corridor_certified_all_gate_witnesses",
+        "C2.corridor_covers_low_spins_at_small_eps",
+        "C2.explicit_spins_positive_inside_corridor",
+        "C2.x26_point_resolved"
+      ],
+      "unconditional_check": "C2.unconditional_all_J_positivity",
+      "consistency_checks": [
+        "C2.no_certified_point_negative"
+      ],
+      "rules": {
+        "FAILED": "C2.counterexample_reproduced false, or C2.no_certified_point_negative false, or C2.error_bound_verified_explicit_spins false",
+        "REPAIRED": "every check true and C2.unconditional_all_J_positivity true",
+        "SCOPED": "every check true, C2.unconditional_all_J_positivity false",
+        "OPEN": "otherwise"
+      }
+    },
+    "M1": {
+      "severity": "MAJOR",
+      "checks": [
+        "M1.subnormal_ir_finite_log",
+        "M1.x26_probe_21_of_21",
+        "M1.overflow_guards",
+        "M1.fuzz_in_process_clean",
+        "M1.fuzz_isolated_clean",
+        "M1.uses_only_repaired_bounds",
+        "M1.corridor_disclosed_every_response"
+      ],
+      "rules": {
+        "FAILED": "M1.x26_probe_21_of_21 false or M1.fuzz_in_process_clean false",
+        "REPAIRED": "every check true",
+        "OPEN": "otherwise"
+      }
+    },
+    "M2": {
+      "severity": "MAJOR",
+      "checks": [
+        "M2.kappa_enclosure",
+        "M2.native_coordinates_converted",
+        "M2.cell_cover_proof",
+        "M2.cell_sylvester_all_witnesses",
+        "M2.direct_seam_points_positive"
+      ],
+      "rules": {
+        "FAILED": "M2.direct_seam_points_positive false",
+        "REPAIRED": "every check true",
+        "OPEN": "otherwise"
+      }
+    },
+    "m1": {
+      "severity": "MINOR",
+      "checks": [
+        "m1.outward_decimal_valid",
+        "m1.labels_exact"
+      ],
+      "rules": {
+        "FAILED": "m1.labels_exact false",
+        "REPAIRED": "every check true",
+        "OPEN": "otherwise"
+      }
+    },
+    "m2": {
+      "severity": "MINOR",
+      "checks": [
+        "m2.hmrv_citation_correct",
+        "m2.hmrv_values_read_from_pdf"
+      ],
+      "rules": {
+        "FAILED": "m2.hmrv_citation_correct false",
+        "REPAIRED": "every check true",
+        "OPEN": "otherwise"
+      }
+    },
+    "REG": {
+      "severity": "REGRESSION",
+      "checks": [
+        "REG.exact_checks_adapted",
+        "REG.sample_blocks_adapted",
+        "REG.probe_gate_adapted"
+      ],
+      "rules": {
+        "FAILED": "REG.exact_checks_adapted false",
+        "REPAIRED": "every check true",
+        "OPEN": "otherwise"
+      }
+    }
+  },
+  "deliverables": [
+    "D.frozen_gate_unchanged",
+    "D.reproduce_check_pass",
+    "D.pytest_clean",
+    "D.lean_clean",
+    "D.lean_mutations_killed",
+    "D.figures_ok",
+    "D.mirror_identical",
+    "D.hygiene_clean",
+    "D.zero_remote_compute"
+  ],
+  "deliverable_requirements": {
+    "pytest": "pytest -W error: 0 failed, 0 errors, 0 warnings, 0 skipped, at least 1 passed",
+    "lean": "Lean 4.36.0, pure Init, lean -j1 replay, 0 warnings, 0 sorry, axioms subset of {propext, Quot.sound}, no native_decide or ofReduceBool, every mutant rejected",
+    "figures": "every PDF embeds only Arial fonts; every PNG is 300 dpi; every PNG visually inspected",
+    "hygiene": "no banned token in any file, path or binary; no host paths; strict RFC 8259 JSON; no internal orchestrator or harness names in reports",
+    "reproduce": "reproduce.py --check passes deterministically single-threaded"
+  },
+  "scope_invariants": [
+    "S.baseline_and_quarantine",
+    "S.file_scope",
+    "S.no_valid_citation_of_refuted_lane",
+    "S.no_full_consistency_claim",
+    "S.regulators_not_equated"
+  ],
+  "verdict_rules": {
+    "order": ["REFUTED", "HOLD_EXACT_OPEN_GAP", "SCOPED_OBSTRUCTION", "PASS"],
+    "REFUTED": "any scope invariant false or any finding FAILED",
+    "HOLD_EXACT_OPEN_GAP": "any finding OPEN or any deliverable false",
+    "SCOPED_OBSTRUCTION": "any finding SCOPED",
+    "PASS": "every finding REPAIRED and every deliverable true",
+    "missing_or_non_boolean_check": "never counts as passing; a FAILED trigger fires only on an explicit boolean false, so a missing check yields OPEN (scope invariants excepted: anything but true is a violation)"
+  },
+  "comparators_for_reporting_only": {
+    "HMRV_eq_1_12": "24.2571",
+    "A5_pure_c1": "2801/100",
+    "A1c_pure_c1": "3243/125",
+    "A1c_rn_wgc_c1": "19191/250",
+    "A5_cartesian_rn_wgc_c1": "103646/1000"
+  },
+  "honest_scope_policy": {
+    "full_gravitational_consistency_claimed": false,
+    "paper_regulators_equated": false,
+    "refuted_lane_cited_as_valid": false
+  }
+}
