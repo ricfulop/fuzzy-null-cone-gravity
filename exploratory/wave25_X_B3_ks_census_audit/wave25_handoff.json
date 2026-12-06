@@ -1,0 +1,112 @@
+{
+  "schema_version": "wave25_xb3_handoff/1",
+  "audit_id": "X-B3",
+  "auditor": {
+    "agent": "@swift-photon",
+    "model": "openrouter/google/gemini-4-hydrogen",
+    "family": "gemini"
+  },
+  "target": {
+    "lane": "wave25_B_ks_route_b",
+    "builder": "@torus",
+    "family": "claude-haiku",
+    "freeze_commit": "e2dd2eb",
+    "result_commit": "a0af55f4fcb0b486a5a286440dd011e7c0f07b66",
+    "mirror_dir": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave25-B3-ks-catalogue-census-2026-12-04",
+    "wave25_B_handoff_sha256": "2471ac173d781bdbec51585a8622eb0e4b1951a9d1cb96153b29e0cbd567e6e9"
+  },
+  "overall_verdict": "CONFIRMED-WITH-AMENDMENTS",
+  "probe_grades": {
+    "P1_provenance_freeze_and_replay": "AMENDED",
+    "P2_independent_census_and_mirror_symmetry": "VERIFIED_PASS",
+    "P3_independent_b2_replay_and_lefschetz_reconciliation": "AMENDED",
+    "P4_f0_open_limit_and_lean_formalization": "VERIFIED_PASS",
+    "P5_figures_tamper_and_mirror": "VERIFIED_PASS"
+  },
+  "grade_counts": {
+    "VERIFIED_PASS": 3,
+    "AMENDED": 2,
+    "FAIL": 0,
+    "OPEN": 0
+  },
+  "severity_tally": {
+    "CRITICAL": 0,
+    "MAJOR": 1,
+    "MINOR": 6,
+    "VERIFIED_PASS": 7,
+    "OPEN": 0
+  },
+  "p1_provenance": {
+    "all_sha256_match": true,
+    "mirror_byte_identical_at_latest_727a934": true,
+    "followup_commit": "5a4178fe1cf49203f7837c0563ede483c7db55cb",
+    "latest_b3_commit": "727a934c06bd11f01ee3596033e30e0fd2336e78",
+    "a0af55f_pytest_summary": "54 passed",
+    "5a4178f_pytest_summary": "69 passed",
+    "727a934_pytest_summary": "71 passed",
+    "reproduce_offline_rc": 0,
+    "all_thresholds_unchanged": true
+  },
+  "p2_census_and_mirror": {
+    "parquet_files": 30,
+    "total_catalog_bytes": 15773290651,
+    "total_rows": 473800776,
+    "distinct_pairs": 30108,
+    "primary_rows": 6472,
+    "primary_pairs": 265,
+    "primary_odd_sum_rows": 622,
+    "sensitivity_h12_le_10_rows": 1056121,
+    "sensitivity_h12_le_20_rows": 62592618,
+    "alltoric_set_equal": true,
+    "x23g_neg_tail_pairs": 112,
+    "x23g_neg_tail_rows": 429,
+    "mirror_pos_tail_pairs": 112,
+    "mirror_pos_tail_rows": 429,
+    "mirror_asymmetry_count": 0,
+    "diagonal_self_mirror_pairs": 136,
+    "diagonal_self_mirror_rows": 15066976,
+    "max_count_diff": 0
+  },
+  "p3_b2_replay_and_lefschetz": {
+    "checks_passed": 1023,
+    "checks_failed": 0,
+    "cone_box_passed": 42,
+    "cone_box_failed": 0,
+    "target_bool_int_leak_detected": true,
+    "e0375d0_matches_48f903c_stage1": true,
+    "scan_reconciliation_5a4178f_match": true,
+    "scan_reconciliation_universe_rows": 715,
+    "scan_reconciliation_absent_rows": 490,
+    "ks_h60_4_L_benchmark": "33",
+    "ks_h60_4_L_true": "32",
+    "ks_h60_4_all_even_margin_shift": "73/4 -> 69/4",
+    "b2_82_row_n_matrix_replay_pass": true,
+    "b2_82_row_n_matrix_det_exact": 82,
+    "b2_82_row_n_matrix_np_bulk_exact": 82,
+    "b3_not_replayed_N_items_closed": 10,
+    "b3_727a934_frozen_caps_pass": true,
+    "b3_727a934_predicted_rows": 164
+  },
+  "p4_f0_and_lean": {
+    "lean_version": "4.36.0",
+    "pure_init": true,
+    "theorem_count": 18,
+    "mutants_killed": 5,
+    "mutants_total": 5,
+    "f0_open_limit_7_status": "RESOLVED_AT_H11_MINUS_0_WITH_QUIVER_EMBEDDING_OPEN",
+    "f0_picard_rank": 2,
+    "f0_k_num_rank": 4,
+    "f0_mukai_trace_h11_minus_0": 0,
+    "f0_max_unitary_pairs_h11_minus_0": 2
+  },
+  "pinned_outputs_sha256": {
+    "design_gate_json": "4bb0f5ed1e36b29426b035dde9e82b5629eeb6e1912095ce6e31df183dfbb967",
+    "verdict_py": "dfcc7d4c37ff2db5e283fb4551acd2ba88a527ce235faebb6e0183ac34922a1d",
+    "p1_p3_audit_json": "66d850e10b6e010aea31f7268af0da3987dbbef8a44b8e3fd976c0fd595b0470",
+    "addendum_nmat_727a934_json": "338927c96dafd44cebb3c4d3b535ec64a7e5901c9981d8db7d9be2a284f13154",
+    "lean_audit_json": "5a1eed396e41876c9a3228f6cf37ba9f363c892682f37f38c2e9470f647931bb",
+    "audit_lean": "b708aca28910ec5fd1ded267bebffddf7bf0bee8b9d75517f32ea260df20975b",
+    "figure_png": "d7e784a06c05958d4625062bafbe3f7d23a61d12ff777ebaba98a8c69ac41d13",
+    "figure_pdf": "7005414a4d9fb0bc4029903b6a920a595af5465acd2fc23ccdcf12de6bc9d819"
+  }
+}
