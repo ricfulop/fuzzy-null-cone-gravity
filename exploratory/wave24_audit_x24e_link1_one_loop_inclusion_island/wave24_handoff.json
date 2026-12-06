@@ -1,0 +1,142 @@
+{
+  "adversarial_records": 20,
+  "audit_of_track_verdict": "CONFIRMED",
+  "audited_commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+  "audited_track": "24E",
+  "base_commit": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "c5_interface": "NOT-READY",
+  "core_link_1": "PARTIAL",
+  "criteria": {
+    "L1-a": {
+      "audit": "CONFIRMED",
+      "grade": "CERTIFIED"
+    },
+    "L1-b": {
+      "audit": "CONFIRMED",
+      "grade": "CERTIFIED"
+    },
+    "L1-c": {
+      "audit": "CONFIRMED",
+      "grade": "CERTIFIED"
+    },
+    "L1-d": {
+      "audit": "CONFIRMED",
+      "grade": "CONDITIONAL"
+    },
+    "L1-e": {
+      "audit": "AMENDED",
+      "grade": "CONDITIONAL"
+    },
+    "L1-f": {
+      "audit": "AMENDED",
+      "grade": "NUMERICAL"
+    },
+    "L1-g": {
+      "audit": "CONFIRMED",
+      "grade": "OPEN"
+    }
+  },
+  "dimensional_reach_GeV": 7.223122973975274e-20,
+  "frozen_records": 17,
+  "gap_window_GeV": [
+    3.052225e+17,
+    1.22089e+18
+  ],
+  "loop_enclosures": 40,
+  "matching_ladder": {
+    "1": "PASS",
+    "1/4": "PASS",
+    "16": "PASS",
+    "256": "UNDECIDED",
+    "4": "PASS",
+    "64": "PASS"
+  },
+  "next_computation": {
+    "conditional_total_core_hours": 8,
+    "job": "Pure-GR all-plus and one-minus row preflight, including pole subtraction, the coupled helicity cap, and the a3/f0 column rank",
+    "pilot_core_hours": 2
+  },
+  "positive_controls": {
+    "PC1_T6": "PASS",
+    "PC2_T6_box": "PASS",
+    "PC3_string_tree_box": "PASS",
+    "PC4_origin": "PASS"
+  },
+  "random_exact_leaves": 220,
+  "severity_tally": {
+    "CRITICAL": 0,
+    "MAJOR": 5,
+    "MINOR": 7,
+    "OPEN": 3,
+    "VERIFIED_PASS": 6
+  },
+  "support_N": [
+    "40512868429/2000000000",
+    "51916810971/1000000000",
+    "172733946741/10000000000",
+    "8220012279/250000000"
+  ],
+  "tiling_counts": [
+    4096,
+    12673,
+    20492,
+    45973
+  ],
+  "track": "X24E",
+  "track_verdict": "LINK1-CONDITIONAL",
+  "verification": {
+    "archive_replay_cpu_seconds": {
+      "arithmetic": 3.1599999999999997,
+      "arithmetic-fixed": 2.8200000000000003,
+      "audit-lean": 1.07,
+      "audit-lean-fixed": 2.33,
+      "compare": 2.05,
+      "loops": 124.22,
+      "pytest": 38.74,
+      "reproduce": 28.61
+    },
+    "archived_figure_fonts": [
+      "ArialMT",
+      "Arial-BoldMT"
+    ],
+    "archived_files": 48,
+    "archived_reproduce": "PASS",
+    "audit_lean": {
+      "axioms": [],
+      "mutations": {
+        "(64 : Nat) < 256": "<stdin>:27:61: error: Tactic `decide` proved that the proposition",
+        "137345 *": "<stdin>:20:67: error: Tactic `decide` proved that the proposition",
+        "[8, 12, 14, 16]": "<stdin>:6:80: error: Tactic `decide` proved that the proposition"
+      },
+      "sorry": 0,
+      "theorems": 8,
+      "warnings": 0
+    },
+    "audit_pytest": {
+      "failed": 0,
+      "passed": 120,
+      "skipped": 0,
+      "warnings": 0
+    },
+    "state": "AUDIT_TESTS_COMPLETE",
+    "track_lean": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "mutations": 5,
+      "sorry": 0,
+      "theorems": 10,
+      "warnings": 0
+    },
+    "track_pytest": {
+      "failed": 0,
+      "passed": 53,
+      "skipped": 0,
+      "warnings": 0
+    },
+    "tracked_vendor_items": 8
+  },
+  "vertices": 16
+}
