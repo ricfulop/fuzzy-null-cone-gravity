@@ -1,0 +1,62 @@
+{
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "compiled": true,
+  "lean_binary": "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+  "mutations": {
+    "m1_false_dp2_admissible": {
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp4vj0qmej/m1_false_dp2_admissible.lean:88:24: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t)",
+      "rejected": true
+    },
+    "m2_false_dp2_trace": {
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp4vj0qmej/m2_false_dp2_trace.lean:95:13: error: Tactic `decide` proved that the proposition",
+      "rejected": true
+    },
+    "m3_false_strict_deficit": {
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp4vj0qmej/m3_false_strict_deficit.lean:124:2: error: omega could not prove the goal:",
+      "rejected": true
+    },
+    "m4_false_orome_lefschetz": {
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp4vj0qmej/m4_false_orome_lefschetz.lean:130:2: error: Tactic `decide` proved that the proposition",
+      "rejected": true
+    },
+    "m5_false_c2_p2_adjunction": {
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp4vj0qmej/m5_false_c2_p2_adjunction.lean:146:2: error: omega could not prove the goal:",
+      "rejected": true
+    },
+    "m6_false_minimal_dual_h21_plus_zero": {
+      "error_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/tmp4vj0qmej/m6_false_minimal_dual_h21_plus_zero.lean:181:2: error: omega could not prove the goal:",
+      "rejected": true
+    }
+  },
+  "mutations_rejected": 6,
+  "mutations_tested": 6,
+  "native_decide": 0,
+  "pure_init": true,
+  "sorry": 0,
+  "theorems": [
+    "mukaiTrace_eq",
+    "dp0_p2_admissible",
+    "dp1_admissible",
+    "dp_ge2_trace_negative",
+    "dp_ge2_pairs_insufficient",
+    "orientifold_fi_iff_dp0_or_dp1",
+    "dp2_obstructed",
+    "dp3_obstructed",
+    "kernel_stencil_closure",
+    "fi_deficit_forced",
+    "strict_p2_full_rank_iff",
+    "mmns_lefschetz_controls",
+    "lefschetz_budget_even",
+    "cy3_dp_adjunction_c2",
+    "lefschetz_h21_plus_exact",
+    "minimal_dual_forces_h21_plus_ge_one",
+    "h21_plus_zero_requires_extra_dual_point",
+    "concrete_h21_plus_benchmarks"
+  ],
+  "theorems_count": 18,
+  "warnings": 0
+}
