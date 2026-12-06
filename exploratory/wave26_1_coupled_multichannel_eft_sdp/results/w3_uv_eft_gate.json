@@ -1,0 +1,234 @@
+{
+  "cases": [
+    {
+      "actual_status": "ADMISSIBLE",
+      "case_id": "sm_1loop_hadronic_piK_physical_GeV",
+      "excluded_only_by_coupled_sdp": false,
+      "expected_status": "ADMISSIBLE",
+      "failed_bounds": [],
+      "min_coupled_margin": 665.5428650675724,
+      "min_single_channel_margin": 1641.243959028296,
+      "passed": true,
+      "validation_errors": []
+    },
+    {
+      "actual_status": "ADMISSIBLE",
+      "case_id": "weak_coupling_string_vacuum_admissible",
+      "excluded_only_by_coupled_sdp": false,
+      "expected_status": "ADMISSIBLE",
+      "failed_bounds": [],
+      "min_coupled_margin": 90.66534284915467,
+      "min_single_channel_margin": 223.4876414421337,
+      "passed": true,
+      "validation_errors": []
+    },
+    {
+      "actual_status": "ADMISSIBLE",
+      "case_id": "kk_dominated_vacuum_M_KK_binding",
+      "excluded_only_by_coupled_sdp": false,
+      "expected_status": "ADMISSIBLE",
+      "failed_bounds": [],
+      "min_coupled_margin": 90.85284284915467,
+      "min_single_channel_margin": 223.7376414421337,
+      "passed": true,
+      "validation_errors": []
+    },
+    {
+      "actual_status": "REJECT_COUPLED_SDP",
+      "case_id": "cartesian_survivor_excluded_by_coupled_pure_g2",
+      "excluded_only_by_coupled_sdp": true,
+      "expected_status": "REJECT_COUPLED_SDP",
+      "failed_bounds": [
+        "W2_coupled_pure_g2"
+      ],
+      "min_coupled_margin": -209.3211121927348,
+      "min_single_channel_margin": 221.2643068129476,
+      "passed": true,
+      "validation_errors": []
+    },
+    {
+      "actual_status": "REJECT_COUPLED_SDP",
+      "case_id": "cartesian_survivor_excluded_by_witness1_rn_wgc",
+      "excluded_only_by_coupled_sdp": true,
+      "expected_status": "REJECT_COUPLED_SDP",
+      "failed_bounds": [
+        "W2_witness1_gg_hgamma_2x2",
+        "W2_witness2_gg_hh_4x4"
+      ],
+      "min_coupled_margin": -436.5188897772679,
+      "min_single_channel_margin": 293.58304710650606,
+      "passed": true,
+      "validation_errors": []
+    },
+    {
+      "actual_status": "REJECT_COUPLED_SDP",
+      "case_id": "w1_beta2_survivor_excluded_by_w2_phi_univ",
+      "excluded_only_by_coupled_sdp": true,
+      "expected_status": "REJECT_COUPLED_SDP",
+      "failed_bounds": [
+        "W2_pure_hgamma_beta2_univ"
+      ],
+      "min_coupled_margin": -78.08465715084533,
+      "min_single_channel_margin": 67.92572171724974,
+      "passed": true,
+      "validation_errors": []
+    },
+    {
+      "actual_status": "REJECT_COUPLED_SDP",
+      "case_id": "cartesian_survivor_excluded_by_witness2_4x4_cross",
+      "excluded_only_by_coupled_sdp": true,
+      "expected_status": "REJECT_COUPLED_SDP",
+      "failed_bounds": [
+        "W2_witness2_gg_hh_4x4",
+        "W2_witness3_4sector_5x5"
+      ],
+      "min_coupled_margin": -900.556460659612,
+      "min_single_channel_margin": 221.9876414421337,
+      "passed": true,
+      "validation_errors": []
+    },
+    {
+      "actual_status": "REJECT_COUPLED_SDP",
+      "case_id": "cartesian_survivor_excluded_by_witness3_5x5_hpsi",
+      "excluded_only_by_coupled_sdp": true,
+      "expected_status": "REJECT_COUPLED_SDP",
+      "failed_bounds": [
+        "W2_witness3_4sector_5x5"
+      ],
+      "min_coupled_margin": -640.8325184839166,
+      "min_single_channel_margin": 223.9876414421337,
+      "passed": true,
+      "validation_errors": []
+    },
+    {
+      "actual_status": "REJECT_SINGLE_CHANNEL",
+      "case_id": "single_channel_g2_violation_rejected",
+      "excluded_only_by_coupled_sdp": false,
+      "expected_status": "REJECT_SINGLE_CHANNEL",
+      "failed_bounds": [
+        "A5_single_g2",
+        "A1c_pure_g2",
+        "W2_coupled_pure_g2"
+      ],
+      "min_coupled_margin": -434.2130391754286,
+      "min_single_channel_margin": -372.41144678397586,
+      "passed": true,
+      "validation_errors": []
+    },
+    {
+      "actual_status": "ADMISSIBLE",
+      "case_id": "c_R2_4d_topological_invariance_check",
+      "excluded_only_by_coupled_sdp": false,
+      "expected_status": "ADMISSIBLE",
+      "failed_bounds": [],
+      "min_coupled_margin": 90.91534284915467,
+      "min_single_channel_margin": 223.9876414421337,
+      "passed": true,
+      "validation_errors": []
+    },
+    {
+      "actual_status": "FAIL_CLOSED_INVALID",
+      "case_id": "fail_closed_missing_required_key",
+      "excluded_only_by_coupled_sdp": false,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "failed_bounds": [],
+      "min_coupled_margin": null,
+      "min_single_channel_margin": null,
+      "passed": true,
+      "validation_errors": [
+        "missing_required_key:c_hpsi"
+      ]
+    },
+    {
+      "actual_status": "FAIL_CLOSED_INVALID",
+      "case_id": "fail_closed_nan_coupling",
+      "excluded_only_by_coupled_sdp": false,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "failed_bounds": [],
+      "min_coupled_margin": null,
+      "min_single_channel_margin": null,
+      "passed": true,
+      "validation_errors": [
+        "invalid_numeric:g_2"
+      ]
+    },
+    {
+      "actual_status": "FAIL_CLOSED_INVALID",
+      "case_id": "fail_closed_boolean_masquerade",
+      "excluded_only_by_coupled_sdp": false,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "failed_bounds": [],
+      "min_coupled_margin": null,
+      "min_single_channel_margin": null,
+      "passed": true,
+      "validation_errors": [
+        "invalid_numeric:g_2"
+      ]
+    },
+    {
+      "actual_status": "FAIL_CLOSED_INVALID",
+      "case_id": "fail_closed_negative_cutoff_scale",
+      "excluded_only_by_coupled_sdp": false,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "failed_bounds": [],
+      "min_coupled_margin": null,
+      "min_single_channel_margin": null,
+      "passed": true,
+      "validation_errors": [
+        "M_s_must_be_positive"
+      ]
+    },
+    {
+      "actual_status": "FAIL_CLOSED_INVALID",
+      "case_id": "fail_closed_planckian_scope_violation",
+      "excluded_only_by_coupled_sdp": false,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "failed_bounds": [],
+      "min_coupled_margin": null,
+      "min_single_channel_margin": null,
+      "passed": true,
+      "validation_errors": [
+        "weak_coupling_scope_violated:M_eff_ge_0.5_M_P"
+      ]
+    },
+    {
+      "actual_status": "FAIL_CLOSED_INVALID",
+      "case_id": "fail_closed_inf_c_R2",
+      "excluded_only_by_coupled_sdp": false,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "failed_bounds": [],
+      "min_coupled_margin": null,
+      "min_single_channel_margin": null,
+      "passed": true,
+      "validation_errors": [
+        "invalid_numeric:c_R2"
+      ]
+    }
+  ],
+  "coupled_strictly_excludes_cartesian_survivor": true,
+  "elapsed_seconds": 0.004,
+  "evaluator_module": "uv_eft_gate.py",
+  "evaluator_module_tested": true,
+  "fail_closed_invalid_inputs_rejected": true,
+  "honest_open_assumptions": {
+    "c_R2_4d_topological_note": "In pure 4D gravity, the Gauss-Bonnet combination R^2 - 4 R_{mn}^2 + R_{mnrs}^2 is topological and does not enter 4-pt pure-graviton scattering; physical dispersive sensitivity enters via dilaton/modulus mixing or mixed curvature-photon operators (c_R2F2).",
+    "flat_space_m_IR_cutoff": true,
+    "link1_full_pass_claimed": false,
+    "link1_full_pass_granted": false,
+    "metric_signature": "(-,+,+,+) MTW mostly-plus (Erratum E1 / HMRV 2203.08164v2)",
+    "open_items_outside_scope": [
+      "L1-OPEN-03: 4-subtracted R^4 g_0 smeared continuum positivity beyond flat-space tree-level B_4^{(1)}",
+      "Non-perturbative QCD hadronic light-by-light below mu_IR = 1 GeV",
+      "Strong-coupling / Planckian (M ~ M_P) gravitational loop corrections"
+    ],
+    "tree_level_regge_lt_s2": true,
+    "weak_coupling_M_ll_MP": true
+  },
+  "honest_open_assumptions_reported": true,
+  "obstruction_found": false,
+  "schema_version": "wave26-1-w3-link3-uv-eft-gate-v1",
+  "stage_failure_reasons": [],
+  "stage_grade": "CERTIFIED",
+  "test_cases_passed": 16,
+  "test_cases_total": 16
+}
