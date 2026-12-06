@@ -1,0 +1,116 @@
+{
+  "audit_id": "wave25_XC1_z2_bisection_audit",
+  "lane": "Wave 25 X-C1: Cross-lab verification and pure-Init Lean 4.36.0 formalization of Lane C1 (P1-P3)",
+  "auditor": "pyrite (gemini-4-neon-xhigh)",
+  "audited_author": "helix (opus)",
+  "split_agreement": "Per board #131 with @helix and @boron: @pyrite owns P1-P3 plus pure-Init Lean 4.36.0 formalization; @boron owns P4 global base and Erratum-26 point-fibre screen.",
+  "frozen_on": "2026-12-04",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "branch": "research/wave25-XC1-z2-bisection-audit",
+  "quarantine_policy": {
+    "forbidden_ancestors": [
+      "c3c4dca",
+      "a0a5f68",
+      "417c8be"
+    ],
+    "required_exit_code": 1
+  },
+  "core_link": "Link 3 (C2 exact spectrum, C4 tier A exact matter parity). Cross-family verification and Lean certification of the local P112 tau_{4,1} split-Higgs hypercharge mechanism on rigid dP_2..dP_8 surfaces.",
+  "audited_inputs": {
+    "mirror_dir": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave25-C1-z2-bisection-2026-12-04",
+    "commits": {
+      "design_gate": "7e6953d",
+      "p1": "2ce9daf",
+      "p2_p3": "9df384c"
+    },
+    "files_sha256": {
+      "design_gate.json": "17219b3c59174b39263b730b5d01c562871827e8ac86bfb0d7f0a86b7e953480",
+      "p1_curves.py": "329a09fba6b2a6d3605b4c4cdcb2ea66b624238194c6a230817f05661a813f6d",
+      "p1_results.json": "f07bc86ab50217c7ea8bb70707b6c136ac50f347820b8bbe162e8322aa9e28d0",
+      "p3_results.json": "2551861b6210d5d1617522e79ed743dd5d250225925b183d8e06d39db3308e1f",
+      "p3_screen.py": "3e9d5b97233f730373fe0617607f3a15cd56177b37fe9d7a290ba2e318e1fcfa"
+    }
+  },
+  "primary_sources": [
+    {
+      "id": "1408.6831v4",
+      "title": "Discrete Gauge Symmetries by Higgsing in Four-Dimensional F-Theory Compactifications",
+      "sections": "Sec. 4, Eq. (4.1)-(4.4), pp. 22-24",
+      "role": "Primary resolved fourfold hypersurface, matter loci, Z2 generator Q_Z2, Yukawa points, and non-flat locus for top tau_{4,1}"
+    },
+    {
+      "id": "X19A",
+      "commit": "2ae6e50",
+      "role": "Audited G01 tau_{4,1} charge table, nef-divisor no-go on smooth toric weak-Fano bases, and Erratum 25 binding constraints"
+    }
+  ],
+  "gates": [
+    {
+      "id": "A1_p1_algebra",
+      "name": "Independent P1 tau_{4,1} Weierstrass/discriminant and Z2 charge verification",
+      "pass_rule": "Independent derivation from 1408.6831v4 Eq. (4.3) reproduces ord_S(f,g,Delta) = (0,0,5), exact leading Delta_5 factorization into 10 (b1=0), even Higgs 5_H (b1*gamma0 - beta0*gamma1 = 0), and odd matter 5bar_M quartic, exact parent U(1) limit (gamma4 -> 0), exact 12*Kbar - 5*S class sum, and agrees 100% with p1_results.json.",
+      "correction_rule": "Physics classes and Z2 charges agree, with a documented non-fatal convention or notation discrepancy in p1_results.json.",
+      "fail_rule": "Any disagreement in vanishing orders, matter curve divisor classes, or Z2 parity charges affecting the parity verdict."
+    },
+    {
+      "id": "A2a_node_fibre_smoothness",
+      "name": "P2 resolved-fourfold fibre type and smoothness at split-Higgs node C1 cap C2",
+      "pass_rule": "Both Delta_6 evaluation and direct factorization of resolved hypersurface 1408.6831v4 Eq. (4.3) at a generic node C1 cap C2 (b1 != 0, M_5bar != 0) confirm the claimed smooth I_7 enhancement with zero (4,6,12) or non-flat fibre.",
+      "correction_rule": "Resolved fourfold Eq. (4.3) is smooth with no (4,6,12) and no non-flat fibre at C1 cap C2, so the P2 kill does not fire, BUT the exact fibre type differs from the I_7 label stated in #44/#80 (for example smooth I_6 with Delta_6 != 0).",
+      "fail_rule": "Generic node C1 cap C2 forces a (4,6,12) non-minimal point, a non-flat fibre, or an unresolvable singularity in Eq. (4.3) across all splittings."
+    },
+    {
+      "id": "A2b_koszul_realizability",
+      "name": "P2 exact Koszul surjectivity check for b1*gamma0 - beta0*gamma1 = P1*P2",
+      "pass_rule": "Every passing Option A and Option B witness in p3_results.json has h^1(S, O_S(c1 + l - N)) = 0 (exact Koszul surjectivity onto I_Z(C_H)), ensuring every P2 in H^0(I_Z(C2)) is realized by a genuine pair (gamma0, gamma1).",
+      "correction_rule": "At least one witness family has h^1(S, O_S(c1 + l - N)) > 0 (requiring explicit check of Koszul image rather than dim|C2| >= p alone), while a certified non-empty subset has h^1 = 0.",
+      "fail_rule": "No passing witness across dP_2..dP_8 satisfies Koszul realizability."
+    },
+    {
+      "id": "A2c_yukawa_incidence_filter",
+      "name": "P2 Yukawa incidence (C1.T_10, E6 vs SO(12) split) and C2 genus audit",
+      "pass_rule": "Every passing witness in p3_results.json has C1.T_10 >= 1 (so the Higgs localized on C1 intersects the 10 matter curve) and documented C1.C2 and g(C2) statistics.",
+      "correction_rule": "A non-empty subset of p3_results.json witnesses has C1.T_10 = 0 (decoupled rigid Higgs with identically vanishing tree Yukawas on C1) or requires explicit beta0 tuning to place an E6 point on C1, while a certified non-empty subset has C1.T_10 >= 1.",
+      "fail_rule": "Zero passing witnesses across dP_2..dP_8 satisfy C1.T_10 >= 1."
+    },
+    {
+      "id": "A3_p3_dp_enumeration",
+      "name": "Independent dP_2..dP_8 Picard lattice enumeration and scope audit",
+      "pass_rule": "Independent exact-integer enumeration reproduces all Weyl (-1)-curve counts (3,6,10,16,27,56,240), root orbits, and 100% of Option A and Option B pass/fail counts in p3_results.json with zero undocumented truncation misses.",
+      "correction_rule": "All p3_results.json pass counts inside helix's search box are reproduced exactly, with documented scope limits (for example truncation in a,b or nef-cone/effective-cone boundary behavior).",
+      "fail_rule": "Any exact-integer mismatch in (-1)-curve counts, h^0 values, or Option A/B pass counts against p3_results.json."
+    },
+    {
+      "id": "A4_lean_formalization",
+      "name": "Pure-Init Lean 4.36.0 formalization of P1-P3 arithmetic and split-Higgs lemmas",
+      "pass_rule": "Pure-Init Lean 4.36.0 file compiles with 0 warnings, 0 sorry, no native_decide, #print axioms subset of {propext, Classical.choice, Quot.sound}, >= 3 live failing mutations, covering P1 class sum, P2 N_Y conservation and P1 Riemann-Roch doublet-triplet splitting, and P3 dP_2..dP_8 witness certificates.",
+      "correction_rule": "Lean compiles cleanly with all required theorems and mutations, with narrower coverage explicitly documented.",
+      "fail_rule": "Lean fails compilation, uses sorry/native_decide/disallowed axioms, or fails mutation checks."
+    },
+    {
+      "id": "A6_hygiene",
+      "name": "Deliverable hygiene, mutation tests, and byte-identical mirror",
+      "pass_rule": "RFC-8259 strict JSON, zero banned token, Arial-only 300-dpi PNG+PDF verified with pdffonts, pytest -p no:cacheprovider -W error (0 failed, 0 skipped, 0 warnings) with input-mutation and every-handoff-leaf tamper checks, byte-identical mirror diff exit 0, $0 remote spend, no push or PR.",
+      "correction_rule": "Non-applicable (hygiene must pass strictly).",
+      "fail_rule": "Any hygiene, pytest, font, JSON, tamper, or mirror check fails."
+    }
+  ],
+  "verdict_classes": [
+    "CONFIRMED",
+    "CONFIRMED_WITH_CORRECTIONS",
+    "OBSTRUCTED_SCOPED",
+    "AUDIT_FAIL",
+    "INCOMPLETE_OPEN"
+  ],
+  "compute": {
+    "backend": "local CPU only (SymPy + Python ints + Lean 4.36.0), <= 2 threads",
+    "budget_core_hours": 0.5,
+    "remote_spend_usd": 0
+  },
+  "not_in_scope": [
+    "P4 global base Bl_{Gamma_tilde}Bl_p P^3 audit (owned by @boron per #131)",
+    "Erratum-26 global point-fibre quantization on P4 (owned by @boron per #131)",
+    "G4 flux construction, D3 tadpole, and moduli stabilization (C1)",
+    "Any edits to paper1/-paper4_4d_graviton_bootstrap/ or git push/PR"
+  ]
+}
