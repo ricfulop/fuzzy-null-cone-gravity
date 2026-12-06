@@ -1,0 +1,736 @@
+{
+  "candidate": "arXiv:2106.11964v2 Table 3, literal Eq. (4.11), larger Model I, SO(8) stack branch",
+  "verdict": "SCOPED_OBSTRUCTION",
+  "checks": {
+    "geometry_and_shrinkage": false,
+    "orientifold_and_d7": false,
+    "d3_and_flux_budget": null,
+    "three_family_sm_and_hypercharge": null,
+    "flavors_freed_witten_and_exotics": null,
+    "disjoint_clean_e3": null,
+    "full_positive_physical_hessian": false,
+    "weak_coupling_large_volume_and_curves": null,
+    "uplift_audited": null
+  },
+  "exact_failures": [
+    "geometry_and_shrinkage",
+    "orientifold_and_d7",
+    "full_positive_physical_hessian"
+  ],
+  "geometry": {
+    "charge_matrix": [
+      [
+        1,
+        0,
+        0,
+        0,
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ]
+    ],
+    "sr_nonfaces": [
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        1,
+        7,
+        9
+      ],
+      [
+        3,
+        5,
+        6,
+        8
+      ],
+      [
+        1,
+        5,
+        6,
+        7,
+        8
+      ],
+      [
+        1,
+        5,
+        6,
+        8,
+        9
+      ]
+    ],
+    "ambient_rays": [
+      [
+        -2,
+        -2,
+        -1,
+        -1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        0,
+        0,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        0,
+        -1,
+        0
+      ],
+      [
+        -1,
+        -1,
+        -1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "polar_vertices": [
+      [
+        -3,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        -3,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        -3,
+        -3,
+        1
+      ],
+      [
+        1,
+        1,
+        -3,
+        1,
+        -3
+      ],
+      [
+        1,
+        1,
+        -3,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        -3,
+        -3
+      ],
+      [
+        1,
+        1,
+        1,
+        -3,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        -3
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "ambient_maximal_cones": 20,
+    "ambient_nef_partition": [
+      [
+        1,
+        2,
+        3,
+        5,
+        7
+      ],
+      [
+        4,
+        6,
+        8,
+        9
+      ]
+    ],
+    "orientifold_extra_ambient_strata_excluded_by_x5_squared": [
+      {
+        "chart": [
+          3,
+          4,
+          5,
+          9
+        ],
+        "reversed": [
+          1,
+          2,
+          6,
+          7,
+          8
+        ],
+        "only_monomial": "x5^2"
+      },
+      {
+        "chart": [
+          2,
+          4,
+          5,
+          9
+        ],
+        "reversed": [
+          3,
+          6,
+          8
+        ],
+        "only_monomial": "x5^2"
+      },
+      {
+        "chart": [
+          2,
+          4,
+          5,
+          7
+        ],
+        "reversed": [
+          3,
+          6,
+          8
+        ],
+        "only_monomial": "x5^2"
+      },
+      {
+        "chart": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "reversed": [
+          1,
+          4,
+          6,
+          8,
+          9
+        ],
+        "only_monomial": "x5^2"
+      },
+      {
+        "chart": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "reversed": [
+          3,
+          6,
+          8
+        ],
+        "only_monomial": "x5^2"
+      }
+    ],
+    "ambient_wall_classes": [
+      [
+        -1,
+        0,
+        -2,
+        0
+      ],
+      [
+        0,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        -1
+      ],
+      [
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        0
+      ]
+    ],
+    "generic_euler": -96,
+    "generic_hodge_h11_h21": [
+      4,
+      52
+    ],
+    "generic_orientifold_h11_plus_minus": [
+      4,
+      0
+    ],
+    "generic_orientifold_h21_plus_minus": [
+      7,
+      45
+    ],
+    "kappa": {
+      "Db*Db*Db": 4,
+      "Db*Db*D2": 0,
+      "Db*Db*D3": 0,
+      "Db*Db*D4": 0,
+      "Db*D2*D2": 0,
+      "Db*D2*D3": 0,
+      "Db*D2*D4": 0,
+      "Db*D3*D3": 0,
+      "Db*D3*D4": 0,
+      "Db*D4*D4": 0,
+      "D2*D2*D2": 4,
+      "D2*D2*D3": 0,
+      "D2*D2*D4": 0,
+      "D2*D3*D3": 0,
+      "D2*D3*D4": 0,
+      "D2*D4*D4": 0,
+      "D3*D3*D3": 4,
+      "D3*D3*D4": 0,
+      "D3*D4*D4": 0,
+      "D4*D4*D4": 4
+    },
+    "c2_pairings": [
+      40,
+      4,
+      4,
+      4
+    ],
+    "mori_rays_dual_to_published_cy_chamber": [
+      [
+        0,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        -1
+      ],
+      [
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1
+      ]
+    ],
+    "dp_euler": [
+      8,
+      8,
+      8
+    ],
+    "dp_holomorphic_euler": [
+      1,
+      1,
+      1
+    ],
+    "o7_cube": 20,
+    "o7_euler": 88,
+    "d7_total_class_in_o7_units": 8,
+    "d7_integral_fw_shift": "0",
+    "e3_d7_chiral_indices": [
+      0,
+      0
+    ],
+    "d3_cover_curvature": -44,
+    "d3_cover_d7_flux": -4,
+    "d3_cover_local_model_reported": 8,
+    "d3_cover_capacity_after_local": 40,
+    "specialization": {
+      "P7": {
+        "nonzero_coordinates_set_to_one": [
+          3,
+          4,
+          7,
+          9
+        ],
+        "derivatives_in": [
+          1,
+          2,
+          5,
+          6,
+          8
+        ],
+        "normal_monomials": [],
+        "jacobian": [
+          [
+            0,
+            0,
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "rank": 1,
+        "o7_jacobian_rank": 1
+      },
+      "P8": {
+        "nonzero_coordinates_set_to_one": [
+          3,
+          4,
+          8,
+          9
+        ],
+        "derivatives_in": [
+          1,
+          2,
+          5,
+          6,
+          7
+        ],
+        "normal_monomials": [],
+        "jacobian": [
+          [
+            0,
+            0,
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "rank": 1,
+        "o7_jacobian_rank": 1
+      }
+    }
+  },
+  "quiver": {
+    "cover_multiplicities": [
+      12,
+      8,
+      13,
+      9,
+      12,
+      8,
+      9,
+      13
+    ],
+    "cover_nonabelian_anomalies": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "cover_charge": [
+      "0",
+      "-1",
+      "-3",
+      "1",
+      "-1",
+      "5",
+      "1",
+      "8"
+    ],
+    "cover_D5_ambient_degree": 0,
+    "appendix_prose_charge": [
+      "0",
+      "1",
+      "-5",
+      "-1",
+      "-1",
+      "5",
+      "-1",
+      "8"
+    ],
+    "three_lr_families": 3,
+    "local_sm_anomalies": {
+      "SU3_cubic": 0,
+      "SU3_sq_Y_times12": 0,
+      "SU2_sq_Y_times12": 0,
+      "gravity_sq_Y_times6": 0,
+      "Y_cubic_times216": 0
+    },
+    "local_su2_witten_parity": 0,
+    "local_bl_root": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "-1",
+      "0"
+    ],
+    "local_bl_image_root": [
+      "0",
+      "1",
+      "-1",
+      "-1",
+      "-1",
+      "0",
+      "0",
+      "0"
+    ],
+    "local_bl_degrees": [
+      0,
+      0
+    ],
+    "projected_d3_d7_ext_groups": null,
+    "global_hypercharge_after_higgsing_certified": null
+  },
+  "reduced_lvs": {
+    "minkowski": {
+      "g_s_input": "0.01",
+      "volume": "7096.22453021",
+      "tau_b": "978.545475597",
+      "tau_3_and_4": "39.8882900919",
+      "ratio_W0_to_As": "5.8163979156e-105",
+      "scaled_potential": "0",
+      "scaled_gradient_max": "8.31928e-54",
+      "reduced_mass_squared_eigenvalues": [
+        "0",
+        "1.87669018024e-12",
+        "0.00480114464538",
+        "0.00481072287331",
+        "0.00504614187068",
+        "0.00505745025029"
+      ],
+      "nonshrinking_mori_generator_pairings": [
+        "4.46588681517",
+        "4.46588681517",
+        "17.6536235275",
+        "17.6536235275",
+        "13.1877367123"
+      ]
+    },
+    "positive_energy": {
+      "g_s_input": "0.01",
+      "volume": "7664.09442583",
+      "tau_b": "1029.24419297",
+      "tau_3_and_4": "39.8987432877",
+      "ratio_W0_to_As": "5.87456189476e-105",
+      "scaled_potential": "0.0114049382808",
+      "scaled_gradient_max": "4.52861e-46",
+      "reduced_mass_squared_eigenvalues": [
+        "0",
+        "1.169260091e-12",
+        "0.00412826294242",
+        "0.00413649662146",
+        "0.00432309211509",
+        "0.00433270041118"
+      ],
+      "nonshrinking_mori_generator_pairings": [
+        "4.46647194594",
+        "4.46647194594",
+        "18.2188117526",
+        "18.2188117526",
+        "13.7523398067"
+      ]
+    }
+  },
+  "link4": {
+    "status": "WITHHELD",
+    "matrix_pin": {
+      "commit": "39abb3a6f2f3f3f3c8344b75a90c144048e48a0a",
+      "design_gate_sha256": "fc02d1b13b16ce421238e4be30e71369c0a41eaf492120a357d6afb40935a587",
+      "classifier_sha256": "9d4381cbd0d4a5c673e6f18b423dcc0d09a8edb9dad7d5b177210881ca80bc4d"
+    },
+    "matrix_rows_scored": 0,
+    "fabricated_proxy_spectrum_used": false,
+    "observables": {
+      "M_s": null,
+      "M_KK": null,
+      "m_3_2": null,
+      "m_volume": null,
+      "f_a": null,
+      "m_a": null,
+      "Delta_N_eff": null,
+      "tau_p": null
+    }
+  },
+  "lean": {
+    "version": "4.36.0",
+    "theorems": 13,
+    "imports": [
+      "Init"
+    ],
+    "warnings": 0,
+    "mutations_rejected": [
+      "P7_wrong_row1",
+      "P7_wrong_row4",
+      "P8_wrong_row1",
+      "P8_wrong_row3",
+      "zero_rank",
+      "second_jacobian_pivot",
+      "charged_residual_phase",
+      "unconditional_link4"
+    ]
+  }
+}
