@@ -83,7 +83,7 @@ def pf_batch(matrix, backend):
     logabs = phase.real * 0
     active = matrix
     for width in range(size, 1, -2):
-        partner = xp.argmax(xp.abs(active[:, 0, 1:]), axis=1) + 1
+        partner = xp.argmax(xp.abs(active[:, 0, 1:]), 1) + 1
         axis = indices[:width][None, :]
         permutation = xp.where(axis == 1, partner[:, None],
                                xp.where(axis == partner[:, None], 1, axis))
@@ -204,26 +204,36 @@ def sweep_timings(model, size, count):
 def run(device=None, count=3, tick=lambda _: None):
     fixtures = json.loads(Path(__file__).with_name("kernel_fixtures.json").read_text())
     rows, residuals = [], {}
+    gpu_error = None
     for mode, bits in [("numpy", 64), ("numpy", 32)] + (
             [(device, 64), (device, 32)] if device else []):
-        backend = Backend(mode, bits)
-        for size in SIZES:
-            ancestral = Model(size)
-            model = VectorModel(ancestral, backend)
-            times = sweep_timings(model, size, count)
-            row = {"backend": mode, "bits": bits, "N": size, "timings_s": times,
-                   "median_s": float(np.median(times))}
-            if str(size) in fixtures:
-                cases = fixed_cases(model, ancestral, fixtures[str(size)])
-                row["fixed_cases"] = cases
-                key = f"{mode}-{bits}"
-                residuals[key] = max(residuals.get(key, 0),
-                                     max(case["max_scaled_residual"] for case in cases))
-            rows.append(row)
-            tick(row)
+        try:
+            backend = Backend(mode, bits)
+            for size in SIZES:
+                ancestral = Model(size)
+                model = VectorModel(ancestral, backend)
+                times = sweep_timings(model, size, count)
+                row = {"backend": mode, "bits": bits, "N": size, "timings_s": times,
+                       "median_s": float(np.median(times))}
+                if str(size) in fixtures:
+                    cases = fixed_cases(model, ancestral, fixtures[str(size)])
+                    row["fixed_cases"] = cases
+                    key = f"{mode}-{bits}"
+                    residuals[key] = max(residuals.get(key, 0),
+                                         max(case["max_scaled_residual"] for case in cases))
+                rows.append(row)
+                tick(row)
+
+        except (FloatingPointError, RuntimeError, ImportError, ValueError, OSError) as error:
+            if mode == "numpy":
+                raise
+            gpu_error = {"backend": mode, "bits": bits, "type": type(error).__name__,
+                         "message": str(error)}
+            break
     return {
-        "cuda_completed": device is not None, "device_backend": device, "sizes": list(SIZES),
+        "cuda_completed": device is not None and gpu_error is None,
+        "device_backend": device, "gpu_error": gpu_error, "sizes": list(SIZES),
         "fixed_case_counts": {n: len(cases) for n, cases in fixtures.items()},
-        "fp64_max_scaled_residual": residuals[f"{device or 'numpy'}-64"],
+        "fp64_max_scaled_residual": residuals.get(f"{device}-64", residuals["numpy-64"]),
         "residuals": residuals, "rows": rows,
     }

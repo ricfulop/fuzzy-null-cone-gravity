@@ -136,8 +136,14 @@ def physics(local, selected=None):
     if selected not in (None, "phase") or not (local or current_admission("refinement", 0.75)):
         return
     emit("refinement", 0)
-    report = archived_refinement(Path(__file__).with_name("p12_checkpoints"),
-                                 boundary_only=local)
+    checkpoints = Path(__file__).with_name("p12_checkpoints")
+    try:
+        report = archived_refinement(checkpoints, boundary_only=local)
+    except ValueError as error:
+        if local:
+            raise
+        report = archived_refinement(checkpoints, boundary_only=True)
+        report["replay_diagnostic"] = str(error)
     record("REFINEMENT_RESULT", report)
     emit("refinement", 1)
     if local or current_admission("density", 0.75):
