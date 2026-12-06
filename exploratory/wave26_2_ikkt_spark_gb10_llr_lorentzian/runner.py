@@ -170,7 +170,7 @@ def main():
     mode_path = Path(__file__).with_name("run_mode.json")
     mode = json.loads(mode_path.read_text())["mode"] if mode_path.exists() else "probe"
     progress(phase="admission", step=0, of=1, unit="check")
-    gate = admission(1.0 if mode == "benchmark" else 0.25)
+    gate = admission(1.0 if mode in ("benchmark", "combined") else 0.75)
     record("ADMISSION", gate)
     progress(step=1, m={"load1": gate["load1"]})
     if mode == "science" and gate["admitted"]:
@@ -181,8 +181,10 @@ def main():
     result = probe(gate["admitted"])
     record("SPARK_PROBE", result)
     progress(step=1, m={"gpu_cli": int(result["nvidia_smi"]["code"] == 0)})
-    if mode == "benchmark" and gate["admitted"]:
+    if mode in ("benchmark", "combined") and gate["admitted"] and current_admission("kernel", 1.0):
         benchmark(local=False)
+    if mode == "combined" and gate["admitted"]:
+        physics(local=False)
     progress(spend=0)
 
 
