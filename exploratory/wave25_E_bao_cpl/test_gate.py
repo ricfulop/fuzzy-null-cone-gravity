@@ -22,6 +22,7 @@ REPO_ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
 import region_grid as rg  # noqa: E402
+import sumline_slope_grid as sg  # noqa: E402
 import upper_left_rays as ul  # noqa: E402
 import verdict as gate  # noqa: E402
 
@@ -68,6 +69,8 @@ TOP_LEVEL_FILES = {
     "region_grid_map.csv",
     "upper_left_rays.py",
     "upper_left_rays_status.json",
+    "sumline_slope_grid.py",
+    "sumline_slope_grid_status.json",
 }
 DATA_FILES = {"desi_gaussian_bao_ALL_GCcomb_mean.txt", "desi_gaussian_bao_ALL_GCcomb_cov.txt"}
 
@@ -288,6 +291,41 @@ def test_status_file_is_strict_json_and_reproducible():
     assert stored["grades"]["G1"] == "PASS"
     assert stored["grades"]["G2c"] == "PASS"
     assert stored["grades"]["G3"] == "PENDING" and stored["grades"]["G4"] == "PENDING"
+
+
+def test_sumline_slope_grid_plan_computes_nothing():
+    plan = sg.plan()
+    assert plan["computed"] is False
+    assert plan["interval"]["points_per_factor"] == sg.N_GRID
+
+
+def test_sumline_slope_grid_status_is_strict_and_consistent():
+    stored = gate.load_json_strict(sg.STATUS_PATH)
+    assert stored["schema"] == sg.SCHEMA
+    assert stored["grid_run"] is True
+    assert stored["interval"]["x_lo"] == sg.X_LO and stored["interval"]["x_hi"] == sg.X_HI
+    summary = stored["summary"]
+    level = summary["level_T"]
+    assert abs(level - 11.6093834629) <= 1e-9
+    assert abs(summary["slope_threshold"] - 15.0 / (2.0 * math.sqrt(level))) <= 1e-12
+    assert abs(summary["margin_primary"] - (summary["slope_threshold"] - summary["sup_primary"])) <= 1e-12
+    assert abs(summary["L_implied_primary"] - 2.0 * math.sqrt(level) * summary["sup_primary"]) <= 1e-9
+    assert summary["sup_primary"] == max(f["sup_projected"] for f in stored["factors"].values())
+    assert summary["jacobian_evaluations"] <= sg.JAC_CAP
+    assert stored["checks"] and all(c["passed"] for c in stored["checks"])
+    assert all(f["box_active_points"] == 0 for f in stored["factors"].values())
+
+
+def test_sumline_slope_grid_argmax_reproduces():
+    stored = gate.load_json_strict(sg.STATUS_PATH)
+    key = stored["summary"]["argmax_factor"]
+    entry = stored["factors"][key]
+    factor = float(key)
+    x = float(entry["argmax_x"])
+    ctx = rg.setup()
+    pt = sg.Sumline(ctx, factor).point(x, np.array(entry["argmax_nu"], dtype=float))
+    assert abs(pt["s2"] - entry["sup_projected"]) <= 1e-7
+    assert abs(pt["F"] - rg.make_objective(ctx, x, -x, factor)(pt["nu"])) <= 1e-9
 
 
 def test_strict_load_refuses_a_repeated_json_key(tmp_path):
