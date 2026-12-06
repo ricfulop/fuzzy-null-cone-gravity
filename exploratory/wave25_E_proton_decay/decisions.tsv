@@ -1,0 +1,14 @@
+id	choice	reason
+D01	Narrow to E1b p-to-nu-bar-K-plus	Director steer #42 assigns p-to-e-plus-pi-zero rates to E1a and dimension-5 triplet-dressed plus RPV p-to-nu-bar-K-plus to E1b.
+D02	Preserve the earlier broad gate under a distinct filename	The steer arrived after the broad gate was frozen but before any sweep; retaining it makes the scope amendment auditable.
+D03	Compare partial lifetimes tau/B	This matches the experimental limit convention and does not confuse total lifetime with branching fraction.
+D04	Represent model predictions as full partial-lifetime intervals	Uncertainties in matching, dressing, running, and hadronic inputs must remain visible at the survival decision.
+D05	Require lower-envelope strict excess for a subgate current pass	This follows the conservative envelope rule required for M02 proton safety.
+D06	Use Hyper-K 10-year one-tank 1.9 Mton-year reference	This fixes the exposure and channel-specific projected limit from the design report.
+D07	Separate the DUNE p-to-K-plus-nu-bar full simulation-and-reconstruction projection from the p-to-e-plus-pi-zero energy-smearing range	The p-to-K-plus-nu-bar projection is 1.3e34 years at 90% CL; the p-to-e-plus-pi-zero range is 8.7e33 to 1.1e34 years, states no confidence level, and did not apply reconstruction.
+D08	Convert lifetimes to partial widths with a Julian year and stated hbar	This makes the experimental lifetime threshold usable as a rate-level input while exposing the constants.
+D09	Keep full M02 C4 verdict unreachable in this lane	The paired e-plus-pi-zero, all-operator, two-loop unification, and Higgs gates remain mandatory.
+D10	Do not run a sweep or remote job	This work only maps published thresholds and deterministic conversions; no model-rate inputs exist.
+D11	Correct DUNE's p-to-nu-bar-K-plus reference and preserve the superseded freeze	Independent primary-source audit of DUNE TDR §§6.1.2–6.1.3 confirms 1.3e34 years at 90% CL is p-to-K-plus-nu-bar; 8.7e33–1.1e34 years is p-to-e-plus-pi-zero and 1.1e34 years is n-to-e-minus-K-plus. The v2 gate and handoff are retained with SHA-256 pins; no sweeps preceded this amendment.
+D12	Treat equality with the current lower limit as HOLD	M02 requires a strict lifetime margin; exact equality is not an exclusion and matches the paired E1a interval rule.
+D13	Reject booleans and non-finite lifetime endpoints in both entry points	Boolean values are Python integers and NaN/Inf can evade comparison-based validation or contaminate JSON rate outputs; both classifier and width conversion now use one finite-real ordered-interval check.
