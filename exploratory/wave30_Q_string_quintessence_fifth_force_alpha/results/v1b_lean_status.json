@@ -1,0 +1,91 @@
+{
+  "axiom_audit_lines": [
+    "'Wave30TrackQ.thm01_tcc_lt_n5b_lt_strong_ds' does not depend on any axioms",
+    "'Wave30TrackQ.thm02_fibre_winding_below_tcc' does not depend on any axioms",
+    "'Wave30TrackQ.thm03_fibre_kk2_inside_n5b_window' does not depend on any axioms",
+    "'Wave30TrackQ.thm04_iib_tree_and_iia_exceed_strong_ds_and_ebao_cap' does not depend on any axioms",
+    "'Wave30TrackQ.thm05_iib_post_dilaton_corrections_steeper_than_tree' depends on axioms: [propext, Quot.sound]",
+    "'Wave30TrackQ.thm06_hsv_decompactification_loses_scale_separation' depends on axioms: [propext, Quot.sound]",
+    "'Wave30TrackQ.thm07_hsv_decompactification_slope_strictly_below_sqrt2' does not depend on any axioms",
+    "'Wave30TrackQ.thm08_fibred_cy3_canonical_metric_exact_identity' does not depend on any axioms",
+    "'Wave30TrackQ.thm09_hyperbolic_nongeodesic_no_accel_for_k2_ge_k1' depends on axioms: [propext, Quot.sound]",
+    "'Wave30TrackQ.thm10_hyperbolic_desi_w_m0p8_iff_9k2_le_2k1' depends on axioms: [propext, Quot.sound]",
+    "'Wave30TrackQ.thm11_microscope_dg_ceiling_excludes_weyl_and_dilaton' does not depend on any axioms",
+    "'Wave30TrackQ.thm12_cassini_ppn_excludes_weyl_volume' does not depend on any axioms",
+    "'Wave30TrackQ.thm13_filzinger_atomic_clock_beta_alpha_ceiling' depends on axioms: [propext, Quot.sound]",
+    "'Wave30TrackQ.thm14_1loop_string_threshold_violates_clocks' does not depend on any axioms",
+    "'Wave30TrackQ.thm15_s6_1loop_s_tau2_mixing_kills_V5000' does not depend on any axioms",
+    "'Wave30TrackQ.thm16_light_volume_vise_exponents_disjoint' depends on axioms: [propext, Quot.sound]",
+    "'Wave30TrackQ.thm17_axion_wgc_hilltop_curvature_wall' does not depend on any axioms",
+    "'Wave30TrackQ.thm18_fibred_cy3_multi_axion_hydra_violates_act_dr6' depends on axioms: [propext, Quot.sound]"
+  ],
+  "axiom_free_theorem_count": 11,
+  "build_succeeded": true,
+  "classical_choice_count": 0,
+  "external_import_count": 0,
+  "external_imports": [],
+  "forbidden_axiom_count": 0,
+  "lean_file": "lean/Wave30TrackQStringQuintessence.lean",
+  "lean_file_sha256": "f19ce78f77b29417cc7b9b7e0710eb46c0a0c62eafdbc37b9e6859787d7c8aa1",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mutation_results": [
+    {
+      "killed": true,
+      "mutation_id": "M01_tcc_reversed_inequality",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutation_id": "M02_fibre_kk2_false_upper_bound_110",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutation_id": "M03_iia_false_ebao_cap_210",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutation_id": "M04_iib_post_dilaton_allow_a_eq_0",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutation_id": "M05_hyperbolic_false_accel_k2_ge_k1",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutation_id": "M06_microscope_dg_relaxed_140",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutation_id": "M07_cassini_weyl_overclaim_40000",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutation_id": "M08_atomic_clock_beta_alpha_relaxed_19",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutation_id": "M09_axion_wgc_false_S_ge_150",
+      "returncode": 1
+    },
+    {
+      "killed": true,
+      "mutation_id": "M10_multi_axion_hydra_overclaim_na_ge_1",
+      "returncode": 1
+    }
+  ],
+  "mutations_escaped": 0,
+  "mutations_killed": 10,
+  "mutations_total": 10,
+  "native_decide_count": 0,
+  "schema_version": "wave30-Q-lean-status-v1",
+  "sorry_count": 0,
+  "theorem_count": 18,
+  "warning_count": 0
+}
