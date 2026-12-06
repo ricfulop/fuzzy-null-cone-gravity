@@ -1,0 +1,170 @@
+{
+  "schema": "wave25_XA1_rtail_audit_gate_v1",
+  "frozen": true,
+  "frozen_utc_date": "2026-12-04",
+  "lane": "Wave 25 X-A1-Rtail: Cross-Lab Independent Audit, 256-Bit Arb Global C_inf Certification, Finite-l Asymptotics, and Pure-Init Lean 4.36.0 Formalization of HMRV Ex.1 G1 R_tail",
+  "auditor_handle": "vertex",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "audited_builder": {
+    "handle": "cipher",
+    "model_family": "claude-opus",
+    "lane": "A1-loop HMRV Ex.1 G1 R_tail (l > 200)",
+    "pinned_commits": {
+      "design_gate": "ce4c83fe98d7f7075844a87952b41fbf3dd01b4d",
+      "g0_exact_algebra": "0cc000f91dd98eaf8b97332a13a4a1673aa10bb5",
+      "g1_r_low": "3d6501b4d7211e09056096c10132b7f0fa292fbc",
+      "g1_r_tail_numerics": "f87b5c886197c22c2cfdbbc4c205e4385e057192"
+    }
+  },
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "branch": "research/wave25-XA1-rtail-audit-2026-12-04",
+  "mirror_slug": "wave25-XA1-rtail-audit-2026-12-04",
+  "quarantine_forbidden_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "goal_alignment": {
+    "core_link": "Link 1",
+    "mechanism_a": "Closes F-OPEN-01 from X-A1/A3a (49792c7) by delivering a true cross-family (Gemini auditing Claude Opus) rigorous 256-bit Arb audit of cipher's numerical G1 R_tail scan (f87b5c8) over all impact parameters b in [0, infinity).",
+    "mechanism_b": "Tests two load-bearing claims in f87b5c8 / HMRV 2203.08164v2 Ex.1 before downstream Arb certification locks in: (i) whether C_inf(b; c1 = 28.0033) is strictly positive on [0, infinity) or violates positivity between Delta_b = 0.25 grid points, and (ii) whether finite-l corrections approach C_inf(b) from above (>= 0) or exhibit negative O(1/nu^2) terms."
+  },
+  "not_duplicating": [
+    "cipher A1-loop builder folder exploratory/wave25_A_hgamma_dispersive_pilot/",
+    "swift-pyrite P4 R_low (l <= 200) Bernstein replication (df515d6)",
+    "lumen A4b finite-m_IR b_crit and SM matching enclosure (f10e255)",
+    "quasar A4a Type II T^6 4-graviton modular enclosure (6d7a6d2)",
+    "photon A1b/A3b heat-kernel and Compton gates (7cf6eea)"
+  ],
+  "primary_sources": [
+    {
+      "arxiv": "2203.08164v2",
+      "authors": "Henriksson, McPeak, Russo, Vichi",
+      "title": "Bounding Violations of the Weak Gravity Conjecture",
+      "scope": "Ex.1 functional phi(p) with c1 = 28.0033, Appendix A large-l Bessel limit C_inf(b)"
+    },
+    {
+      "reference": "DLMF 10.17.13-14 / Watson Treatise on Bessel Functions Sec. 13.74",
+      "scope": "Nicholson monotonic envelope |J_0(x)| < sqrt(2/(pi x)) and strictly enveloping Hankel asymptotics for J_0, J_1 on real x > 0"
+    }
+  ],
+  "audit_tasks": {
+    "R1_cinf_global_arb_audit": {
+      "description": "Independent 256-bit python-flint Arb certification and refutation of C_inf(b; c1) = int_0^1 phi(p) J_0(b p) dp on ALL b in [0, infinity) via exact closed-form S_k/R_0 Bessel reduction + rigorous large-b tail envelope + Arb branch-and-bound on [0, B_cut].",
+      "c1_values_tested": ["28", "28.001", "28.002", "28.0033", "28.0034", "28.01", "28.1", "29", "30"],
+      "checks": [
+        "R1a: Exact rational S_k / R_0 decomposition of C_inf(b) proving exact cancellation of all b^-1..b^-4 oscillatory boundary terms and verifying agreement with direct 256-bit acb.integral to < 1e-35.",
+        "R1b: Rigorous 256-bit Arb audit of HMRV's c1 = 28.0033 across [0, infinity), dual-checked with 50-digit mpmath multi-panel quadrature, plus exact global critical threshold c1_crit and argmin b_* to >= 12 certified digits.",
+        "R1c: Exact zero-gap 256-bit Arb global positivity proof C_inf(b; c1) > 0 for ALL b in [0, infinity) (both [0, B_cut] interval subdivision and [B_cut, infinity) analytical triangle-inequality envelope) for minimal repair c1 = 28.0034 and upper frozen ladder {28.01, 28.1, 29, 30}.",
+        "R1d: Exact 256-bit Arb verification of sub-threshold controls c1 in {28, 28.001, 28.002} and exact diagnosis of any f87b5c8 grid-aliasing misses."
+      ],
+      "pass_criteria": "All f87b5c8 C_inf claims including c1 = 28.0033 positivity hold on [0, infinity) with 0 CRITICAL/MAJOR defects.",
+      "corrections_criteria": "Core positivity claims hold with minor precision/threshold refinement.",
+      "refuted_criteria": "Certified 256-bit Arb negative witness refutes a headline positivity claim of f87b5c8 (e.g., C_inf(b; c1 = 28.0033) < 0 at an explicit rational b)."
+    },
+    "R2_finite_l_asymptotics_and_witnesses": {
+      "description": "Independent exact analytical derivation and verification of O(1/nu^2) (C2_Ig1, C2_Ig2) and O(1/nu^4) (C4 = +|mu_4| b^4/16) finite-l corrections for Ig1 and Ig2.",
+      "checks": [
+        "R2a: Exact Bessel-operator derivation of C2_Ig1(b) and C2_Ig2(b) verified against exact rational Ig1 and Ig2 at b = 10 for l = 100, 200 (ratio -> 1 as O(1/l^2)).",
+        "R2b: Explicit certified finite-l witnesses testing the f87b5c8 #337 hypothesis that finite-l approaches C_inf(b) from above (>= 0) for Ig1 and Ig2.",
+        "R2c: Explicit finite-spin evaluation (l >= 50,000) testing whether HMRV c1 = 28.0033 violates positivity at finite spin l as well as at l -> infinity.",
+        "R2d: Quantitative C2^2/(4 C4) overshoot budget across b in [10, 500] for c1 in {28.0034, 28.01, 28.1, 29, 30} handed off for cipher's Hilb error bound."
+      ],
+      "pass_criteria": "Finite-l correction is >= 0 everywhere as conjectured in #337.",
+      "corrections_criteria": "Finite-l correction has certified negative O(1/nu^2) regions (refuting the >= 0 conjecture), with exact C2/C4 stabilization budget supplied.",
+      "refuted_criteria": "Finite-l Ig1 or Ig2 violates positivity even on the certified C_inf > 0 ladder {28.0034, 28.01, 28.1, 29, 30}."
+    },
+    "R3_lean_formalization": {
+      "description": "Pure-Init Lean 4.36.0 machine-checked formalization (AuditRtail.lean) of S_k/R_0 Bessel-reduction cancellations, exact Mellin coefficients, -mu_4 > 0, O(1/nu^2) Pochhammer sum identities for Ig1/Ig2, large-b rational dominance positivity for c1 in {28.0034, 28.01, 28.1, 29, 30}, and audit verdict reducer soundness.",
+      "checks": [
+        "R3a: Pure Init only, Lean 4.36.0, 0 warnings, 0 sorry, 0 native_decide, axioms subset of {propext, Classical.choice, Quot.sound}.",
+        "R3b: At least 5 distinct live compilation-breaking source mutations executed and recorded."
+      ],
+      "pass_criteria": "All theorems compile cleanly under pure Init with permitted axioms and >= 5 live failing mutations.",
+      "corrections_criteria": "Core theorems compile with reduced coverage documented.",
+      "refuted_criteria": "Any sorry, warning, forbidden axiom, or surviving mutation."
+    },
+    "R4_provenance_figure_handoff": {
+      "description": "Provenance/quarantine non-ancestry verification of f87b5c8 and HEAD, Arial-only 300-dpi PNG+PDF summary figure (pdffonts verified + visually inspected), reproduce.py, findings.tsv, wave25_handoff.json with 100% scalar-leaf tamper tests, report.md, and byte-identical mirror.",
+      "checks": [
+        "R4a: All pinned commits descend from 70cee3f and have zero quarantined ancestors; valid gate chronology ce4c83f -> 0cc000f -> 3d6501b -> f87b5c8.",
+        "R4b: PDF font audit strictly ArialMT / Arial-BoldMT only.",
+        "R4c: Every scalar leaf in wave25_handoff.json fails tamper validation."
+      ],
+      "pass_criteria": "All provenance, figure, handoff, and tamper checks pass with 0 warnings.",
+      "corrections_criteria": "Minor metadata amendment documented.",
+      "refuted_criteria": "Provenance failure, font hygiene failure, or undetected handoff tamper."
+    }
+  },
+  "verdict_classes": [
+    "AUDIT_VERIFIED_PASS",
+    "AUDIT_VERIFIED_WITH_CORRECTIONS",
+    "AUDIT_REFUTED_CRITICAL",
+    "AUDIT_INCOMPLETE"
+  ],
+  "verdict_reduction_rules": {
+    "AUDIT_REFUTED_CRITICAL": "Any task in {R1, R2, R3, R4} has grade REFUTED, OR critical_findings_count > 0.",
+    "AUDIT_INCOMPLETE": "Not AUDIT_REFUTED_CRITICAL, and at least one task in {R1, R2, R3, R4} has grade OPEN.",
+    "AUDIT_VERIFIED_WITH_CORRECTIONS": "Not AUDIT_REFUTED_CRITICAL and not AUDIT_INCOMPLETE, and (any task has grade VERIFIED_WITH_CORRECTIONS OR major_findings_count > 0).",
+    "AUDIT_VERIFIED_PASS": "All four tasks have grade VERIFIED_PASS and critical_findings_count == 0 and major_findings_count == 0."
+  },
+  "reachability_synthetic_controls": {
+    "AUDIT_VERIFIED_PASS": {
+      "task_grades": {
+        "R1_cinf_global_arb_audit": "VERIFIED_PASS",
+        "R2_finite_l_asymptotics_and_witnesses": "VERIFIED_PASS",
+        "R3_lean_formalization": "VERIFIED_PASS",
+        "R4_provenance_figure_handoff": "VERIFIED_PASS"
+      },
+      "critical_findings_count": 0,
+      "major_findings_count": 0
+    },
+    "AUDIT_VERIFIED_WITH_CORRECTIONS": {
+      "task_grades": {
+        "R1_cinf_global_arb_audit": "VERIFIED_PASS",
+        "R2_finite_l_asymptotics_and_witnesses": "VERIFIED_WITH_CORRECTIONS",
+        "R3_lean_formalization": "VERIFIED_PASS",
+        "R4_provenance_figure_handoff": "VERIFIED_PASS"
+      },
+      "critical_findings_count": 0,
+      "major_findings_count": 1
+    },
+    "AUDIT_REFUTED_CRITICAL": {
+      "task_grades": {
+        "R1_cinf_global_arb_audit": "REFUTED",
+        "R2_finite_l_asymptotics_and_witnesses": "VERIFIED_WITH_CORRECTIONS",
+        "R3_lean_formalization": "VERIFIED_PASS",
+        "R4_provenance_figure_handoff": "VERIFIED_PASS"
+      },
+      "critical_findings_count": 1,
+      "major_findings_count": 1
+    },
+    "AUDIT_INCOMPLETE": {
+      "task_grades": {
+        "R1_cinf_global_arb_audit": "OPEN",
+        "R2_finite_l_asymptotics_and_witnesses": "VERIFIED_PASS",
+        "R3_lean_formalization": "VERIFIED_PASS",
+        "R4_provenance_figure_handoff": "VERIFIED_PASS"
+      },
+      "critical_findings_count": 0,
+      "major_findings_count": 0
+    }
+  },
+  "compute_and_hygiene_limits": {
+    "backend": "local_cpu",
+    "max_threads": 2,
+    "remote_spend_usd": 0,
+    "tracked_runs_launched": 0,
+    "zero_edits_to_paper_folders": true,
+    "no_git_push_or_pr": true,
+    "strict_rfc8259_json": true,
+    "figures_arial_only_300dpi": true,
+    "lean_version": "4.36.0",
+    "lean_imports": "pure Init only"
+  },
+  "honest_scope_limits": [
+    "R1 certifies C_inf(b; c1) > 0 rigorously over ALL b in [0, infinity) for c1 in {28.0034, 28.01, 28.1, 29, 30} and rigorously refutes c1 = 28.0033; it does NOT yet supply a uniform all-l > 200 non-asymptotic Hilb remainder proof across every finite (l > 200, x in [0, 1]) pair.",
+    "Full G1 R_tail finite-l uniform certification (combining certified C_inf with an explicit uniform Szego/Hilb remainder envelope on l > 200) and G2 SM-box evaluation remain with cipher's A1-loop lane.",
+    "No LINK1-PASS or full UV gravitational consistency claim is made (Errata 8 & 60)."
+  ]
+}
