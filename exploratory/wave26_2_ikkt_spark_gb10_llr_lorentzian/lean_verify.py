@@ -15,7 +15,7 @@ MUTATIONS = {
     "wrong_dirac_dimension": ("16 * adjointDimension n", "8 * adjointDimension n"),
     "wrong_pf_degree": ("fermionDimension n / 2", "fermionDimension n / 4"),
     "wrong_refinement_length": ("(4*steps) * 1", "(3*steps) * 1"),
-    "uncentered_quadrupole": ("3*a - trace", "3*a + trace"),
+    "uncentered_quadrupole": ("9*a - trace", "9*a + trace"),
     "euclidean_sign": ("space - time", "space + time"),
 }
 

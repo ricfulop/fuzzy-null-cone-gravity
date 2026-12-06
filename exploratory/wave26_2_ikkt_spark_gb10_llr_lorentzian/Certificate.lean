@@ -22,15 +22,17 @@ theorem pfDegrees : [4, 5].map pfDegree = [120, 192] := by decide
 
 theorem pairedSteps {steps : Nat} : (2*steps) * 2 = (4*steps) * 1 := by omega
 
-def diagonal (a trace : Int) := 3*a - trace
+def diagonal (a trace : Int) := 9*a - trace
 
-theorem traceZero (a b c : Int) :
-    diagonal a (a+b+c) + diagonal b (a+b+c) + diagonal c (a+b+c) = 0 := by
+theorem traceZero (a b c d e f g h i : Int) :
+    let t := a+b+c+d+e+f+g+h+i
+    diagonal a t + diagonal b t + diagonal c t + diagonal d t + diagonal e t +
+      diagonal f t + diagonal g t + diagonal h t + diagonal i t = 0 := by
   simp only [diagonal]
   omega
 
-theorem isotropicShift (a b c shift : Int) :
-    diagonal (a+shift) ((a+shift)+(b+shift)+(c+shift)) = diagonal a (a+b+c) := by
+theorem isotropicShift (value trace shift : Int) :
+    diagonal (value+shift) (trace+9*shift) = diagonal value trace := by
   simp only [diagonal]
   omega
 
