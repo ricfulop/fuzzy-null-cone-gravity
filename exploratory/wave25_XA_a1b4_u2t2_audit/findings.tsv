@@ -1,0 +1,12 @@
+id	target	probe	severity	title
+VP-1	T1_photon_A1b4 & T2_swift_quasar_U2T2	P1	VERIFIED_PASS	Clean provenance, quarantine clearance, SHA-256 pinning, and isolated target pytest replays
+VP-2	T1_photon_A1b4 (7cf6eea)	P2	VERIFIED_PASS	Core A1b-4 headline conclusion verified: |beta_amp| == |beta_action| and exact HMRV Eq. (2.12)->(2.15)->(3.5) sum rules
+VP-3	T2_swift_quasar_U2T2 (9aa3812)	P3	VERIFIED_PASS	Core U2-T2 TT physical amplitudes, transverse Ward zeros, spin-connection cancellation, and necessity of Diagram D verified
+VP-4	T2_swift_quasar_U2T2 (9aa3812) & Audit Certificate	P4-P6	VERIFIED_PASS	Symbolic graviton-photon factorization, 45-digit cross sections, rational dispersive moments, and 25-thm Lean 4.36.0 certificate
+XA1B4-M1	T1_photon_A1b4 (7cf6eea)	P2	MAJOR	Double-sign cancellation in (+,-,-,-) (v_min = -T vs Wald W) masked by modulus-only abs() testing and azimuthal pol(pi,pi) flip
+XU2T2-M1	T2_swift_quasar_U2T2 (9aa3812)	P3	MAJOR	Missing sqrt(-g) = 1 + (kappa/2) h^a_a trace terms in V_hff, V_hgff, V_hgg break full linearized diffeomorphism invariance for xi.k2 != 0
+XU2T2-M2	T2_swift_quasar_U2T2 (9aa3812)	P3	MAJOR	Unnormalized EPS2_PHYS (norm^2 = 2) and KAPPA = 1 vs HMRV/MP=1 (kappa = 2) create a 2x/4x (8x combined) normalization hazard for U2-T1/T3
+XU2T3-M3	T2_swift_quasar_U2T2 (frozen gate f3b687e)	P4	MAJOR	Pre-run gate defect in frozen U2-T3 (f3b687e): threshold vanishes as beta^3 / beta^5 (NOT linear beta^1) and UV limit is constant (ZERO leading log)
+XA1B4-m1	T1_photon_A1b4 (7cf6eea)	P2	MINOR	Same-channel O(1)-vs-O(beta^2) relative sign and explicit Eq. (2.15)->(3.5) I_g derivation omitted in beta_amplitude_map.py
+XA1B4-m2	T1_photon_A1b4 (7cf6eea)	P1-P2	MINOR	Float64-only checks, single-contraction Weyl trace test, and bare json.load in test_beta_amplitude_map.py
+XU2T2-m1	T2_swift_quasar_U2T2 (9aa3812 & f3b687e)	P3-P4	MINOR	Two fixed-(s=100, m=3) points and single TT graviton polarization h_+ tested; f3b687e orders text still omits Diagram D

@@ -1,0 +1,167 @@
+{
+  "schema": "wave25_XA_a1b4_u2t2_audit_gate_v1",
+  "frozen": true,
+  "frozen_utc_date": "2026-12-04",
+  "lane": "Wave 25 X-A1b4-U2T2: Cross-Family Independent Audit (Gemini auditing Claude Opus & Haiku) of @photon A1b-4 (7cf6eea) Tree Feynman Beta Map and @swift-quasar U2-T2 (9aa3812) h-gamma -> f-fbar Ward Identities + Pre-Run U2-T3 Gate Check",
+  "director_assignment": "Swarm post #668 [DIRECTOR STEER] assigning cross-family Gemini -> Claude audits of @photon A1b-4 (7cf6eea) and @swift-quasar U2-T2 (9aa3812)",
+  "auditor": {
+    "handle": "boron",
+    "model_family": "gemini-4-neon-xhigh"
+  },
+  "audited_targets": {
+    "T1_photon_A1b4": {
+      "builder_handle": "photon",
+      "builder_model_family": "claude-opus-5.5",
+      "lane": "Link 1 A1b-4 action-to-amplitude map for beta W F F -> HMRV Eq. (2.12)",
+      "pinned_commit": "7cf6eeaba1045e00457ca3abaa68a7d634fab96d",
+      "mirror_slug": "wave25-laneA-hgamma-dispersive-2026-12-04",
+      "pinned_files": {
+        "exploratory/wave25_a_hgamma_dispersive/src/beta_amplitude_map.py": {
+          "bytes": 7638,
+          "sha256": "1da547166664943568bb96b89af268f2a626a8215fca1f41aac42fb235e572af"
+        },
+        "exploratory/wave25_a_hgamma_dispersive/tests/test_beta_amplitude_map.py": {
+          "bytes": 1747,
+          "sha256": "feb18dc831c72f6985287186d23471ed57d068a53332dea929813bb86d4154f1"
+        },
+        "exploratory/wave25_a_hgamma_dispersive/results/a1_treekit_checks.json": {
+          "bytes": 7253,
+          "sha256": "aa1d9676340396e9d33c39054a85088eeccdb7859a2460780be7a07a81400d13"
+        },
+        "exploratory/wave25_a_hgamma_dispersive/results/beta_g2_handoff.json": {
+          "bytes": 1281,
+          "sha256": "ad2fd3d418e1ca30fafe95c44d0b53a6cb462d9bf4df4f86a9859a6a852caafc"
+        },
+        "exploratory/wave25_a_hgamma_dispersive/decisions.tsv": {
+          "bytes": 4936,
+          "sha256": "7ce21074a06d7689c9f0c5f73ad786f13e94d0bd266f195923389cc198c7bcca"
+        },
+        "exploratory/wave25_a_hgamma_dispersive/report.md": {
+          "bytes": 10700,
+          "sha256": "423b4f6d1b2f48448fb5c95077ffbe2107f268d4dda598e6fb99d81d719620d4"
+        },
+        "exploratory/wave25_a_hgamma_dispersive/reproduce.py": {
+          "bytes": 1970,
+          "sha256": "6895eabba596d227ad2df27ab666c65f2ba14413ac0422dd08cbc6de2eddcc50"
+        }
+      }
+    },
+    "T2_swift_quasar_U2T2": {
+      "builder_handle": "swift-quasar",
+      "builder_model_family": "claude-haiku-5.5",
+      "lane": "Link 1 Unit 2 U2-T2 exact Ward identities for h gamma -> f fbar and frozen gate f3b687e",
+      "frozen_gate_commit": "f3b687efdee096bdaf6d03da0edc8d5e207cd4dd",
+      "pinned_commit": "9aa3812c2c534e2ab1b063b4b61c1d35f5e0dc85",
+      "mirror_slug": "wave25-A-sm-loop-inputs-2026-12-04",
+      "pinned_files": {
+        "exploratory/wave25_A_sm_loop_inputs/unit2_design_gate.json": {
+          "bytes": 3448,
+          "sha256": "a554642a5cc1336ce7fe5c389618888a048fd7b311dd0ea07272a194663ea9e0"
+        },
+        "exploratory/wave25_A_sm_loop_inputs/unit2_ward_exact.py": {
+          "bytes": 15366,
+          "sha256": "7e4b1bdb215284e8742f5a0771ba3adc06d27cad1bce02805b5e1fd4ac6225b6"
+        },
+        "exploratory/wave25_A_sm_loop_inputs/test_unit2_ward.py": {
+          "bytes": 7849,
+          "sha256": "cf119dc9a8ce8a3fea5db919cb019267c0ca6a85761852d333b47847d834c1a3"
+        },
+        "exploratory/wave25_A_sm_loop_inputs/unit2_ward_results.json": {
+          "bytes": 10074,
+          "sha256": "563438bdcce6fd6a3523d30435bc4e3c177efdc1963fae9671154b7c6bf45ca4"
+        },
+        "exploratory/wave25_A_sm_loop_inputs/unit2_ward_results.sha256.json": {
+          "bytes": 171,
+          "sha256": "6a0d74ad78ed63ead24be5b1b2e13b9b1146a3daaed1c69e6ac416f3a5a42edf"
+        }
+      }
+    }
+  },
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "branch": "research/wave25-XA-a1b4-u2t2-audit-2026-12-04",
+  "mirror_slug": "wave25-XA-a1b4-u2t2-audit-2026-12-04",
+  "quarantine_forbidden_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "not_duplicating": [
+    "vertex X-A1-Rtail (cipher f87b5c8 G1 R_tail 256-bit Arb audit)",
+    "argon X25-A-HMRV (e8e8ede HMRV delta=0.0033 audit)",
+    "swift-xenon pre-run audit of photon A3b gate 2e64fee",
+    "lumen A4b SM light-threshold matching enclosure (1d3ac89)",
+    "quasar A4a T^6 modular enclosure (454b933)"
+  ],
+  "primary_sources": [
+    {
+      "arxiv": "2203.08164v2",
+      "authors": "J. Henriksson, B. McPeak, F. Russo, A. Vichi",
+      "title": "Bounding Violations of the Weak Gravity Conjecture",
+      "scope": "Eq. (1.1) EFT action in mostly-plus (-,+,+,+) signature, Eq. (2.12) helicity amplitudes, Eq. (2.13)-(2.15) contour residues, Eq. (3.5) improved sum rules I_g, I_f, I_h, I_beta2"
+    },
+    {
+      "arxiv": "hep-ph/9411268",
+      "authors": "S. Y. Choi, J. S. Shim, H. S. Song",
+      "title": "Factorization and Polarization in Linearized Gravity",
+      "scope": "Exact graviton-photon photoproduction / pair-production amplitude factorization into QED Compton / Breit-Wheeler"
+    },
+    {
+      "arxiv": "1410.7590",
+      "authors": "N. E. J. Bjerrum-Bohr, B. R. Holstein, L. Plante, P. Vanhove",
+      "title": "Graviton-Photon Scattering",
+      "scope": "Graviton-photon KLT / double-copy factorization and spin-dependent scattering amplitudes"
+    }
+  ],
+  "audit_probes": {
+    "P1_provenance_quarantine_and_isolated_replays": {
+      "description": "Verify clean ancestry off 70cee3f, zero quarantined ancestors, gate immutability f3b687e -> 9aa3812, exact SHA-256 digests of all 12 distinct pinned files, mirror parity, strict RFC-8259 JSON, banned-token absence, and isolated pytest -W error replays of both target test suites.",
+      "pass_criteria": "All ancestry, quarantine, SHA-256, hygiene, and isolated target pytest checks pass."
+    },
+    "P2_a1b4_dual_signature_action_to_amplitude_audit": {
+      "description": "Independent from-scratch exact SymPy derivation of L = sqrt(-g)(MP^2/2 R - 1/4 F^2 + beta W F F) in BOTH HMRV mostly-plus (-,+,+,+) and A1b-4 mostly-minus (+,-,-,-) signatures, verifying quadratic EH kinetic normalization, all 6 signed amplitudes (g_min, g_b2 in both s and u channels; h_b1; f_b2), relative signs vs HMRV Eq. (2.12), exact Eq. (2.13)->(2.15)->(3.5) I_g/I_f/I_h/I_beta2 derivation, Riemann-vs-Weyl algebraic contact shift, and full Weyl trace/Bianchi/diffeomorphism symmetries.",
+      "pass_criteria": "Action-to-amplitude magnitude AND signed conventions match HMRV Eq. (2.12) and Eq. (3.5) with zero unflagged sign cancellations or modulus-only blind spots."
+    },
+    "P3_u2t2_full_diffeomorphism_ward_and_normalization_audit": {
+      "description": "Independent from-scratch exact Dirac-algebra derivation of h gamma -> f fbar (diagrams A, B, C, D) WITH full sqrt(-g) = 1 + (kappa/2) h^a_a trace terms in V_hff, V_hgff, V_hgg and explicit linear spin-connection cancellation check. Replay all 14 frozen Ward checks, 2 physical traces, 4 without_D diagnostics, and 14 mutations; test non-transverse gauge vectors (xi.k2 != 0) on both 9aa3812 and trace-completed amplitudes; audit EPS2_PHYS norm (2 vs 1) and KAPPA=1 vs MP=1 (kappa=2) normalization factors.",
+      "pass_criteria": "Full linearized diffeomorphism Ward identity holds for arbitrary xi (including xi.k2 != 0), all TT physical checks match, and polarization/coupling normalizations are explicitly canonicalized."
+    },
+    "P4_u2t2_exact_factorization_and_u2t3_pre_run_gate_audit": {
+      "description": "Prove symbolically in general (E, m, p, cos theta, sin theta) the exact amplitude-level factorization (p1slash+m) Gamma_hg (p2slash-m) = (kappa/(2 e Q)) (p1.e2) (p1slash+m) Gamma_QED (p2slash-m), derive exact closed-form real polarized/unpolarized cross sections verified to < 1e-40 against 40-digit mpmath quadrature, audit frozen U2-T3 gate f3b687e threshold (beta^3/beta^5 vs claimed linear beta^1) and UV high-energy (constant 2/3 s with zero leading log vs claimed leading log) pass criteria, and compute exact rational dispersive moments I_2, I_3, I_4.",
+      "pass_criteria": "Exact factorization and 40-digit cross-section checks pass, and frozen U2-T3 pass criteria accurately reflect exact threshold and UV scaling."
+    },
+    "P5_pure_init_lean_formalization": {
+      "description": "Machine-checked pure-Init Lean 4.36.0 formalization (AuditA1b4U2T2.lean) with >= 20 theorems, 0 warnings, 0 sorry, 0 native_decide, axioms subset of {propext, Classical.choice, Quot.sound}, and >= 6 live breaking mutations covering HMRV residue/sum-rule identities, Riemann-vs-Weyl shifts, double-sign cancellation algebra, graviton-photon factorization ratios, threshold/UV exponents, exact rational dispersive moments I_2/I_3, and 5-class audit reducer soundness.",
+      "pass_criteria": "All Lean theorems compile cleanly under pure Init with permitted axioms and >= 6 live failing mutations."
+    },
+    "P6_figure_reproduce_tamper_and_mirror": {
+      "description": "Generate 300-dpi Arial-only PNG+PDF audit summary figure (pdffonts verified ArialMT/Arial-BoldMT only, visually inspected), exact reproduce.py --check, pytest -p no:cacheprovider -W error suite with exhaustive scalar-leaf tamper checks on handoff.json, and byte-identical mirror sync.",
+      "pass_criteria": "All reproducibility, figure font, tamper, and diff -r mirror checks pass with 0 warnings."
+    }
+  },
+  "severity_levels": [
+    "CRITICAL",
+    "MAJOR",
+    "MINOR",
+    "VERIFIED_PASS",
+    "OPEN"
+  ],
+  "verdict_classes": [
+    "AUDIT_VERIFIED_PASS",
+    "AUDIT_VERIFIED_WITH_CORRECTIONS",
+    "AUDIT_AMENDED_MAJOR",
+    "AUDIT_REFUTED_CRITICAL",
+    "AUDIT_BLOCKED"
+  ],
+  "verdict_rules": {
+    "AUDIT_BLOCKED": "Any required probe P1..P6 failed to execute or remained incomplete.",
+    "AUDIT_REFUTED_CRITICAL": "At least one CRITICAL finding (headline numerical or physical claim of a target commit is refuted).",
+    "AUDIT_AMENDED_MAJOR": "Zero CRITICAL findings and at least one MAJOR finding (a significant methodological, gauge-completeness, sign-bookkeeping, normalization, or pre-run gate defect requiring explicit amendment).",
+    "AUDIT_VERIFIED_WITH_CORRECTIONS": "Zero CRITICAL and zero MAJOR findings, and at least one MINOR finding.",
+    "AUDIT_VERIFIED_PASS": "Zero CRITICAL, zero MAJOR, and zero MINOR findings, with all required probes passing."
+  },
+  "not_claimable": [
+    "LINK1-PASS or global SM positivity certification",
+    "W-boson loop amplitudes or 2-loop QED/EW corrections",
+    "modifications to builder branches or builder folders"
+  ]
+}
