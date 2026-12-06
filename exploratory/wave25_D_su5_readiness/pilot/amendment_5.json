@@ -1,0 +1,77 @@
+{
+  "amendment": 5,
+  "lane": "wave25_D_su5_readiness/pilot",
+  "amends": "The ledger and budget path of run_pilot.py only. design_gate.json (bedd0ae) and amendments 1 to 4 are unchanged.",
+  "status": "RATIFIED for L-I1 to L-I4 as written (operator ruling msg_e0662668, relayed as Director steer #9457) and recorded in design_gate_errata.json pilot_interpretations. Q3 kept disclosed: the per-start stop rule stays as written and its one-sweep overshoot is disclosed under unchanged. Committed before any N = 5 sweep or launch. Revised once after fe4e1679 for the minors in basalt's audit (board #9243, M2 to M5). Launch HOLD: Spark SSH (#411) paused; no sweep, submission or GPU job has run under this amendment.",
+  "reason": "Basalt's audit of the pilot at 4ff9d8ef (board #9123) reproduced a one-sweep overshoot of the ledger cap, three companion defects in the budget path of run_chain, and CPU that the per-start budget counted but the ledger did not. This amendment records the fix. Basalt's audit of fe4e1679 (board #9243) found five minors. They are listed in minors_9243 and, where they change behaviour, recorded as L2, L4 and L5. No frozen threshold, budget, seed, label, precedence or tolerance changes.",
+  "minors_9243": {
+    "M1": "The scratch mirror was not refreshed after fe4e1679. It is a copy; no lane file changes for it.",
+    "M2": "L4: the exits of a start left the CPU since the last charge point uncharged.",
+    "M3": "L2: the reserve check comes before the memory and load gates.",
+    "M4": "L1 and L-I2: the reserve is stated as 1.25 x (largest measured sweep + largest chunk tail), which is how the code computes it.",
+    "M5": "L5: one clock reading after the gates gives the stop point and the start of the chunk."
+  },
+  "defects": [
+    {
+      "id": "L1",
+      "where": "run_pilot.py, run_chain sweep loop; Ledger.reserve",
+      "found": "The check before each sweep compared the ledger with the cap but not with the cost of the sweep it admitted. With a cap of 1.0 and 0.60 CPU s per sweep, the ledger ended at 1.20.",
+      "fix": "A sweep starts only when the ledger, with the uncharged CPU and Ledger.reserve(N), stays below the cap. Ledger.reserve(N) is 1.25 x (the largest sweep of size N measured in this process + the largest chunk tail). A size with no measured sweep reserves nothing.",
+      "tests": ["test_a_sweep_whose_cost_would_cross_the_cap_is_not_started", "test_reserve_is_per_size_and_includes_the_largest_tail"]
+    },
+    {
+      "id": "L2",
+      "where": "run_pilot.py, run_chain order of checks",
+      "found": "A start that had completed its sweep_limit or its budget could finish with the ledger past the cap: a sweep_limit of 2 at a cap of 1.0 returned COMPLETE with 1.20. A load back-off that came before the ledger check could also leave the ledger past the cap: a cap of 310 ended at 320. A start that could not admit one sweep under its reserve still read the host gates first, so it could end LOAD-BACKOFF rather than BUDGET-STOP (M3).",
+      "fix": "The checks run in this order: the hard check (ledger with uncharged CPU at or above the cap); the sweep limit; the per-start budget; the reserve check (ledger with uncharged CPU and the reserve for the next sweep); the memory and load gates; and, before each sweep, the reserve check again.",
+      "tests": ["test_a_start_that_cannot_finish_its_sweeps_under_the_cap_is_budget_stop", "test_a_budget_equal_to_the_cap_does_not_overshoot_it", "test_a_load_back_off_does_not_let_the_ledger_pass_the_cap", "test_a_start_with_less_than_one_reserved_sweep_left_does_not_read_the_host"]
+    },
+    {
+      "id": "L3",
+      "where": "run_pilot.py, run_chain cpu_used",
+      "found": "cpu_used was read before the gates. A gate that spent CPU could leave a start at its budget reported as BUDGET-STOP with no chunk written.",
+      "fix": "cpu_used and the stop point are read again after the gates. A start that reaches its budget with no chunk to write is COMPLETE.",
+      "tests": ["test_guards_that_spend_cpu_do_not_turn_a_finished_start_into_budget_stop"]
+    },
+    {
+      "id": "L4",
+      "where": "run_pilot.py, run_chain and preflight_stage; Env.charge and Env.live_cpu",
+      "found": "The chunk write, the tau checkpoint, the gates between chunks and the pre-flight record write were outside the ledger. The per-start budget counted them, so the ledger was below the process CPU that the frozen text names (25 of 495 CPU s in basalt's fake-clock run). A start's exits also left the CPU since its last charge point uncharged: an early hard-cap stop, and a budget stop after a gate that had spent CPU (M2).",
+      "fix": "Env.charge() charges the process CPU since the previous charge exactly once. The charge points are the pre-flight protocol and its record write, each chunk's sweeps, the chunk's write, the checkpoint, and every exit of a start. An exit charges up to a clock reading the start has already taken, so it adds no reading. A gate that fails reads the clock once more, because the gate has spent CPU since the last reading. The windows are contiguous, so every CPU second up to the last reading of the run is charged once and none is counted twice.",
+      "tests": ["test_every_cpu_second_of_a_chain_is_charged_exactly_once", "test_the_preflight_protocol_and_its_record_are_charged", "test_an_exit_before_the_first_sweep_charges_the_cpu_already_spent", "test_cpu_a_gate_spends_before_a_budget_stop_is_charged"]
+    },
+    {
+      "id": "L5",
+      "where": "run_pilot.py, run_chain: the stop point and the start of a chunk",
+      "found": "Two clock readings separated the gates from the chunk start. A clock that crossed a stop point between them sent the start back through the gates for a chunk that had not begun, so the host was read twice for one chunk (M5).",
+      "fix": "One clock reading after the gates gives the stop point and the start of the chunk.",
+      "tests": ["test_the_chunk_start_is_read_once_after_the_gates"]
+    }
+  ],
+  "interpretations_for_director_approval": [
+    {
+      "id": "L-I1",
+      "what": "The cap is reached when the ledger, with uncharged CPU and the reserve for the next sweep, reaches it. A start can therefore stop up to one reserved sweep before the cap. The run is INCOMPLETE in either case, as the frozen ledger rule says."
+    },
+    {
+      "id": "L-I2",
+      "what": "The reserve is SWEEP_MARGIN = 1.25 times (the largest measured sweep of the same N + the largest chunk tail). The frozen text gives no margin. A sweep that costs more than its reserve can take the ledger past the cap, by no more than its actual cost minus its reserve."
+    },
+    {
+      "id": "L-I3",
+      "what": "The first sweep of each N in a process is not reserved, because nothing has been measured yet. These are the first sweep of N = 4 (regression) and of N = 5 (spread). Both come at a ledger total far below the cap: the pre-flight and the regression run first, and the cap of 7200 leaves 2400 CPU s above the two starts' budgets for them. The first sweep of near_commuting is reserved from the measurements of spread."
+    },
+    {
+      "id": "L-I4",
+      "what": "CPU after the last clock reading of the run is not charged. That is the analysis and the results writing, and, when a start ends on a chunk, the progress record that follows that chunk's last reading. The frozen ledger covers pre-flight, regression and both starts only. The short analysis of the N = 4 regression runs after its exit and before the spread start, so it is charged at the next charge point, the spread start's first chunk, as the contiguous windows require. The per-start budget is unaffected: it counts from each start's own first reading."
+    }
+  ],
+  "unchanged": [
+    "Every frozen threshold, budget, seed, label, precedence and tolerance in design_gate.json (bedd0ae), amendment_1.json, amendment_2.json, amendment_3.json and amendment_4.json",
+    "The sampler mechanics: Chain.sweep_once and the exact radial refresh",
+    "The per-start budget. As before, a sweep that starts below the budget can end up to one sweep past it. This is not a ledger item. Ruled by the operator (msg_e0662668, Director steer #9457): keep it disclosed; the frozen per-start stop rule stays as written."
+  ],
+  "ratification_binding": "test_su5_readiness.py test_pilot_interpretations_are_ratified_one_for_one_with_the_amendments scans amendments 3, 4 and 5 (14 interpretations: I1 to I10 and L-I1 to L-I4). L-I1 to L-I4 are recorded in design_gate_errata.json pilot_interpretations as of #9457.",
+  "verification": "Run from the lane root and from the pilot folder with PYTHONDONTWRITEBYTECODE=1 and pytest -p no:cacheprovider -W error. Each defect lists the tests that cover it. The counts are in the commit message.",
+  "launch": "HOLD. This amendment runs no SU(5) sweep, no Spark submission and no GPU job."
+}

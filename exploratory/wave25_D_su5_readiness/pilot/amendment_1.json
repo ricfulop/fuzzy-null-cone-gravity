@@ -1,0 +1,37 @@
+{
+  "amends": "pilot/design_gate.json, commit bedd0ae",
+  "frozen_before": "any SU(5) sweep and any launch on the DGX Spark",
+  "reason": "Two board items arrived after the pilot gate was committed: the Spark host identity and memory guard (director steer #143), and nickel's D4c sidecar export frozen in #153 and #164. The gate's own nickel_export note allows the sidecar once Q(p) and the momentum grid are frozen, and they now are.",
+  "host": {
+    "target": "100.76.107.42, identified by the director as spark-0808: Linux aarch64, 20 cores, NVIDIA GB10, 121 GB unified memory, Python 3.12.3",
+    "forbidden_alias": "ricfulopdgx and spark-5da5.local, a different machine under a different account on the tailnet",
+    "access": "tracked experiment runner only, backend ssh, host 100.76.107.42"
+  },
+  "memory_guard": {
+    "source": "/proc/meminfo MemAvailable, read in-process before each start, before the N = 4 regression, and before each chunk",
+    "rule": "back off when MemAvailable < 2 x estimated peak RSS: sleep 60 s and re-check, up to 5 times; if still below, stop with status MEMORY-BACKOFF and keep the checkpoint",
+    "estimated_peak_rss_bytes": "1.5e9 at the start; after the first chunk, replaced by 1.5 x the largest measured peak",
+    "recorded_per_chunk": ["ru_maxrss", "MemAvailable", "load1", "threads"]
+  },
+  "load_guard": {
+    "rule": "before each chunk, load1 must be at most 16 on 20 cores; otherwise sleep 60 s and re-check, up to 5 times",
+    "threads": {"OMP_NUM_THREADS": 4, "OPENBLAS_NUM_THREADS": 4, "MKL_NUM_THREADS": 4}
+  },
+  "sidecar_D4c": {
+    "source": "nickel, #153 and #164. Gate: wave25_D4c_su5_quadrupole_export/design_gate.json, observable_source_commit 72d93768c6f18caafc1f630e3daf2c18cf7cee9a. Nickel's freeze commit: 7b759632f3b09110c7e457a84a6873088105f89b",
+    "momentum_grid": [0, 0.25, 0.5, 1, 2, 4],
+    "plane": [0, 1, 2, 3],
+    "transverse_axes": [0, 1, 2],
+    "momentum_axis": 3,
+    "index_base": 0,
+    "R2": "sum over mu = 0..9 of Tr(A_mu^2) / 5; with the orthonormal basis, Tr(A_mu^2) = sum_a x[mu,a]^2",
+    "operator": "W_ab(p) = Tr(exp(i p X_3) {X_a, X_b}) / 10 and Q_ab(p) = W_ab(p) - delta_ab sum_c W_cc(p) / 3, with X_mu = A_mu / R",
+    "stored_per_row": "the anchored phase w (complex) and Q_ab(p) for a <= b at each of the six momenta: 37 complex128 values, 592 bytes per row",
+    "sample_ids": "global sweep index within each start; post-burn rows with numerical_failure = 0",
+    "block_ids": "assigned only at final aggregation by the frozen block rule B = max(50, ceil(20 tau_max)); never before the run",
+    "aggregation": "count and D = sum w once per block; for each p, U_plus = sum w Q(p), U_minus = sum w Q(-p) and M = sum w tr(Q(-p) Q(p)), stored as [Re, Im]; C = M/D - tr(U_minus U_plus)/D^2; Q(-p) = Q(p)^dagger per sample",
+    "control": "two one-row blocks with H = diag(1/2, -1/2, 0), (w, Q(p), Q(-p)) = (1, 0, 0) and (i, iH, -iH): pooled D = 1 + i, U_plus = -H, U_minus = H, M = i/2, C = 1/4",
+    "effect_on_verdict": "none"
+  },
+  "unchanged": ["tolerances", "budgets", "checkpoint and stop rules", "verdict rules", "starts and seeds", "N = 4 regression rule", "pre-flight record a036904"]
+}

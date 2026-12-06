@@ -1,0 +1,109 @@
+{
+  "amends": "pilot/design_gate.json (bedd0ae) and pilot/amendment_1.json (4e9b647)",
+  "frozen_before": "the first launch on spark-0808. The driver and this file are committed together, before any N = 5 sweep on the Spark.",
+  "reason": "The gate fixes the verdict rules, budgets, seeds, host and the 960 CPU-s checkpoint. It leaves open the chunk schedule, the N = 4 regression step and seed, how each diagnostic is estimated, what a diagnostic failure means for the verdict, the sidecar sample set and the back-off details. This amendment fixes them before any run. No frozen threshold, budget, seed or verdict label changes.",
+  "driver": {
+    "files": [
+      "pilot/run_pilot.py",
+      "pilot/pilot_stats.py",
+      "pilot/sidecar.py (4e9b647)",
+      "pilot/preflight_n5.py (a036904)",
+      "pilot/vendor/kernel/model.py",
+      "pilot/vendor/kernel/reference.py"
+    ],
+    "dependencies": "python3 with numpy and scipy only; no paths outside the snapshot",
+    "threads": 4,
+    "invocation": "from the repository root of the snapshot: PYTHONDONTWRITEBYTECODE=1 python3 -u exploratory/wave25_D_su5_readiness/pilot/run_pilot.py",
+    "outputs": "pilot/runs/: one npz per chunk (rows, sidecar, sidecar_ids, final_position, metadata JSON), manifest.json with the SHA-256 of every chunk, preflight_spark.json and results.json. The final record is also printed as a PILOT-RESULT-JSON line in the run log."
+  },
+  "stages": [
+    "N = 5 kernel pre-flight with the preflight_n5 protocol (seed 52001, gate tolerances), repeated on the Spark",
+    "N = 4 regression",
+    "spread start",
+    "near-commuting start, run only when the spread start completes"
+  ],
+  "sampler": "Track 24I sampler.py mechanics. Uniform 7 to 15 leapfrog steps; step jitter U(0.9, 1.1); accept when log(u) < -delta and there is no numerical failure; winding and maximum increment on accepted trajectories; warm adaptation at every 50th sweep of the first 500; exact radial refresh every 8th sweep with the 24I homogeneity shortcut, checked against a direct kernel evaluation in test_pilot_driver.py.",
+  "chunks_and_checkpoints": {
+    "stop_points_cpu_s": "every 300 CPU s, plus 960 CPU s and the per-start budget of 2400 CPU s. A chunk file is written at each stop point.",
+    "c_meas": "CPU seconds so far divided by sweeps so far, burn included",
+    "tau_check": {
+      "when": "at the first stop point at or after 960 CPU s with at least 1000 post-burn rows; if fewer than 1000 rows exist at 960 CPU s, the check runs at 1200 CPU s",
+      "low_rows": "recorded as true when fewer than 1000 post-burn rows exist at the check, and the check still runs",
+      "rule": "n_post_projection = floor(2400 / c_meas) - 600; tau_star = floor(n_post_projection / 8) / 20; BLOCKED-MIXING when tau_max > tau_star"
+    }
+  },
+  "regression_n4": {
+    "seed": 51004,
+    "seed_note": "The gate does not fix a seed for the regression. 51004 is fresh and used by no other chain.",
+    "init": "spread: x ~ N(0, 0.45^2) on 10 x 24 coordinates",
+    "h0": 0.055,
+    "h0_note": "the 24I su4_spread step (design_gate.json, chains), so the regression runs the 24I N = 4 protocol",
+    "sweeps": "600 burn plus 2400 measured, 3000 in total",
+    "reference_phase_complex": [0.5422294784068663, 0.001960769936986444],
+    "reference_phase_se": 0.016733222461404705,
+    "reference_source": "Track 24I su4.json, chains/su4_spread/nominal (su4.json sha256 5d9f9cb3f4ea6845...)",
+    "rule": "|phase_new - phase_24I| (complex modulus) <= 3 sqrt(SE_new^2 + SE_24I^2), with SE_new at the nominal block size. The gate's single number 0.5422294785 is the real part of the reference value.",
+    "failure": "A FAIL, or a regression that stops before 3000 sweeps, blocks the SU(5) starts."
+  },
+  "row_layout": {
+    "fields": [
+      "phase_re",
+      "phase_im",
+      "accepted",
+      "numerical_failure",
+      "max_increment",
+      "winding",
+      "ward_before_refresh = 4 S_B before the refresh of that sweep",
+      "S_B_stored = S_B after the refresh of that sweep",
+      "R_stored = sqrt(sum of x^2) of the stored configuration"
+    ],
+    "post_burn": "sweeps 601 onwards"
+  },
+  "estimators": {
+    "tau": "Geyer initial-positive monotone estimate (Track 24I stats.tau) on phase_re, phase_im, S_B = ward/4 and R_stored over post-burn rows. tau_max is the maximum over these four columns. At N = 4 the maximum over the 24I columns is phase_real (5.808), the same value, so the frozen column set matches the 24I value there.",
+    "block_size": "B = max(50, ceil(20 tau_max)), contiguous blocks, tail dropped (24I stats.blocks)",
+    "qualification": "n_post >= 8 B per start",
+    "phase_estimate": "mean of the complex phase over post-burn rows, with delete-one blocked jackknife errors at B (nominal) and 2B (double)",
+    "snr": "|mean| / sqrt(var_re + var_im) at B and at 2B; the verdict uses the minimum, as 24I snr_min",
+    "ward": "4 S_B before refresh, mean over post-burn rows, delete-one blocked jackknife at B; PASS when |mean - 432| <= 3 SE",
+    "agreement": "each component separately (re and im): |mean_spread - mean_near_commuting| <= 3 sqrt(SE_spread^2 + SE_nc^2), with B-block errors",
+    "mobility": "pooled 25th and 75th percentiles of R_stored over post-burn rows of both starts; each start's first and second halves each show at least 2 low-to-high or high-to-low traversals",
+    "numerical": "failure fraction over all sweeps at most 1 percent; acceptance over post-burn sweeps at least 0.5"
+  },
+  "verdict_precedence": [
+    "pre-flight FAIL: INCOMPLETE",
+    "regression FAIL or stopped: INCOMPLETE, and the starts do not run",
+    "a start BLOCKED-MIXING at a checkpoint, or failing the block rule at the end: PILOT-BLOCKED-MIXING",
+    "a start stopped by a guard or the ledger: INCOMPLETE",
+    "a Ward, numerical or mobility FAIL in either start, or an undefined SNR: INCOMPLETE",
+    "starts disagree with mobility PASS: PILOT-NO-GO",
+    "a qualified start with SNR below 2: PILOT-NO-GO",
+    "otherwise any SNR below 5: PILOT-MARGINAL",
+    "otherwise PILOT-QUALIFIES"
+  ],
+  "diagnostic_failures": "A diagnostic FAIL that the gate does not map to a verdict is INCOMPLETE, a blocker and not a verdict. Starts that disagree while mobility also fails are INCOMPLETE, because agreement cannot be read from non-mobile chains.",
+  "sidecar_d4c": {
+    "rows": "post-burn sweeps with numerical_failure = 0, stored as 37 complex128 values per row (anchored phase, then Q_ab(p) for a <= b at the six momenta). sample_id is the global sweep number within the start, burn sweeps 1 to 600 included in the count.",
+    "phase_analysis_rows": "all post-burn rows, as in 24I. The number of failure rows is reported so that a reader can see any difference between the two sample sets.",
+    "blocks": "assigned only at final aggregation. Block b of size B covers sweeps 601 + bB to 600 + (b + 1) B. The tail that does not fill a block is dropped.",
+    "export": "per start and block: first and last sample index, count, D, and for each momentum U_plus, U_minus, M and C as [Re, Im]. A zero denominator is reported as HOLD-ZERO-DENOMINATOR and no C is formed."
+  },
+  "host_guards": {
+    "memory": "MemAvailable from /proc/meminfo before pre-flight, before each start and before each chunk. Back off when it is below 2 x the estimated peak. The estimate is 1.5e9 bytes at the start, then 1.5 x the largest measured ru_maxrss after each chunk (bytes on Darwin, KiB times 1024 on Linux). Sleep 60 s between at most five re-checks, then MEMORY-BACKOFF with the checkpoint kept.",
+    "load": "load1 at most 16 before each chunk. Sleep 60 s between at most five re-checks, then LOAD-BACKOFF.",
+    "threads": 4,
+    "recorded_per_chunk": ["ru_maxrss", "MemAvailable", "load1", "threads"]
+  },
+  "ledger": "Process CPU seconds of pre-flight, regression and both starts, cap 7200. The run stops with BUDGET-STOP, which is INCOMPLETE, when the cap is reached inside a chunk.",
+  "resume": "No in-place resume after a crash. A crashed or stopped run is INCOMPLETE; a relaunch starts a new run with a new budget.",
+  "tests_run_locally": [
+    "test_pilot_stats.py: analysis, verdict rules and mutation checks. No sampling.",
+    "test_pilot_driver.py: schedule, guards, ledger, manifest and tamper checks, strict JSON, the refresh shortcut against a direct kernel evaluation, a 30-sweep N = 2 mechanics check, and a short N = 2 run on a fake clock that writes and verifies chunk files. Mechanics only, outputs discarded. No N = 5 sweep is run before this commit."
+  ],
+  "progress_reporting": "PILOT-PROGRESS lines in the run log. No progress view is configured, because the lane hygiene rule bars the platform name from lane files.",
+  "unchanged": [
+    "design_gate.json (bedd0ae): seeds 51001 and 51002, h0 0.048, burn 600, adaptation, leapfrog 7 to 15, refresh every 8th sweep, budgets 2400, 300 and 7200, checkpoint 960, verdict labels, tolerances",
+    "amendment_1.json (4e9b647): host identity, memory and load guard values, sidecar grid and definitions",
+    "pre-flight record a036904"
+  ]
+}

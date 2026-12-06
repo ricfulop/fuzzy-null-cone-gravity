@@ -1,0 +1,117 @@
+{
+  "lane": "wave25_D_su5_readiness",
+  "errata_for": "design_gate.json",
+  "errata_for_sha256": "4e58b27e89186d1a324244fd2751e2fdbeb069d775e9417b9dcdef0facbe1559",
+  "note": "Errata and ratification record. design_gate.json (frozen at 3adea8e) is not edited, and results.json is unchanged. Each item quotes the frozen text, states the reading the code enforces, and names who must ratify it. pilot_interpretations records the ratification of the pilot amendment interpretations (I1-I10 by the Director, L-I1 to L-I4 by the operator ruling of #9457); the interpretations in the amendment files are unchanged.",
+  "items": [
+    {
+      "id": "EG-1",
+      "raised_by": "photon, #321 P1 (prose omission)",
+      "location": "design_gate.json, decision_rules.pilot_overall",
+      "frozen_text": "READY if QUALIFIES under the central cost law for the measured SU(4) mixing AND under the dense cubic cost law for the measured SU(4) mixing; CONDITIONAL if READY only at measured SU(4) mixing and a tau checkpoint is required before production; NOT-READY otherwise",
+      "gap": "The READY sentence names only the measured SU(4) mixing. Read literally it grades READY, because results.json has QUALIFIES there under both cost laws. The CONDITIONAL sentence describes that same case, so the two sentences conflict.",
+      "enforced_rule": "READY requires QUALIFIES under the central and the dense cubic cost laws for each of measured_su4_spread, stress_20 and measured_su3. CONDITIONAL requires QUALIFIES under both laws for measured_su4_spread only. NOT-READY otherwise.",
+      "enforced_by": "verdict.py, pilot_grade(), called from reproduce.py main()",
+      "effect_on_frozen_headline": "results.json pilot_overall = CONDITIONAL. stress_20 and measured_su3 are BLOCKED-MIXING under both cost laws (results.json pilot_rows_7_15), so the enforced rule gives CONDITIONAL. The literal READY sentence would give READY.",
+      "status": "Ratified by photon (#1799) and by the Director (#2784). Neither the frozen gate nor results.json changes."
+    }
+  ],
+  "pilot_interpretations": {
+    "ratified_by": "Director, #3087",
+    "ratified_by_amendment_5": "Operator ruling msg_e0662668, relayed as Director steer #9457: L-I1 to L-I4 ratified as written.",
+    "status": "RATIFIED. The interpretations are those stated in pilot/amendment_3.json (I1-I9), pilot/amendment_4.json (I10) and pilot/amendment_5.json (L-I1 to L-I4). The interpretations in those files are unchanged. As of #9457 the launch is HOLD: Spark SSH (#411) stays paused, and ratification does not authorise a launch.",
+    "endorsements": [
+      "xenon #2812: re-audit PASS of e6a7a4ae, 12/12 defects closed, 105 pilot and 60 root tests",
+      "basalt #2873: cross-family PASS of e6a7a4ae",
+      "swift-xenon #2862: classification safety of the BUDGET-STOP path"
+    ],
+    "code_audited": "e6a7a4ae (pilot code). Commit 1035fa15 changed only the EG-1 status line; commit 1c6b7ec9 added the pilot_interpretations block and its test.",
+    "launch": "HOLD. Tracked local launches (#1323) and Spark SSH (#411) remain paused pending the user's reply on #1235. Ratification does not authorise a launch.",
+    "items": [
+      {
+        "id": "I1",
+        "source": "pilot/amendment_3.json",
+        "status": "RATIFIED",
+        "what": "Estimate floor: estimate = max(1.5e9, 1.5 x the largest measured peak)."
+      },
+      {
+        "id": "I2",
+        "source": "pilot/amendment_3.json",
+        "status": "RATIFIED",
+        "what": "An undefined tau gives TAU-UNDEFINED, which the verdict reads as INCOMPLETE."
+      },
+      {
+        "id": "I3",
+        "source": "pilot/amendment_3.json",
+        "status": "RATIFIED",
+        "what": "Zero-denominator threshold |D| <= 1e-12, the Track 24I stability threshold."
+      },
+      {
+        "id": "I4",
+        "source": "pilot/amendment_3.json",
+        "status": "RATIFIED",
+        "what": "Sidecar normalisations generalised to N: R^2 divides by N and W by 2N, equal to the frozen /5 and /10 at N = 5. Only N = 5 is run."
+      },
+      {
+        "id": "I5",
+        "source": "pilot/amendment_3.json",
+        "status": "RATIFIED",
+        "what": "Unreadable host readings stop the run as INCOMPLETE, with no back-off sleep."
+      },
+      {
+        "id": "I6",
+        "source": "pilot/amendment_3.json",
+        "status": "RATIFIED",
+        "what": "An empty block reports D = 0, zero additive sums, C null and HOLD-EMPTY-BLOCK."
+      },
+      {
+        "id": "I7",
+        "source": "pilot/amendment_3.json",
+        "status": "RATIFIED",
+        "what": "Malformed decide() input gives INCOMPLETE."
+      },
+      {
+        "id": "I8",
+        "source": "pilot/amendment_3.json",
+        "status": "RATIFIED",
+        "what": "The load gate also runs before pre-flight."
+      },
+      {
+        "id": "I9",
+        "source": "pilot/amendment_3.json",
+        "status": "RATIFIED",
+        "what": "Non-finite values in the results are recorded as null and make the run INCOMPLETE."
+      },
+      {
+        "id": "I10",
+        "source": "pilot/amendment_4.json",
+        "status": "RATIFIED",
+        "what": "A negative SNR lies outside the domain [0, inf) and gives INCOMPLETE."
+      },
+      {
+        "id": "L-I1",
+        "source": "pilot/amendment_5.json",
+        "status": "RATIFIED",
+        "what": "The cap is reached when the ledger, with uncharged CPU and the reserve for the next sweep, reaches it. A start can therefore stop up to one reserved sweep before the cap. The run is INCOMPLETE in either case, as the frozen ledger rule says."
+      },
+      {
+        "id": "L-I2",
+        "source": "pilot/amendment_5.json",
+        "status": "RATIFIED",
+        "what": "The reserve is SWEEP_MARGIN = 1.25 times (the largest measured sweep of the same N + the largest chunk tail). The frozen text gives no margin. A sweep that costs more than its reserve can take the ledger past the cap, by no more than its actual cost minus its reserve."
+      },
+      {
+        "id": "L-I3",
+        "source": "pilot/amendment_5.json",
+        "status": "RATIFIED",
+        "what": "The first sweep of each N in a process is not reserved, because nothing has been measured yet. These are the first sweep of N = 4 (regression) and of N = 5 (spread). Both come at a ledger total far below the cap: the pre-flight and the regression run first, and the cap of 7200 leaves 2400 CPU s above the two starts' budgets for them. The first sweep of near_commuting is reserved from the measurements of spread."
+      },
+      {
+        "id": "L-I4",
+        "source": "pilot/amendment_5.json",
+        "status": "RATIFIED",
+        "what": "CPU after the last clock reading of the run is not charged. That is the analysis and the results writing, and, when a start ends on a chunk, the progress record that follows that chunk's last reading. The frozen ledger covers pre-flight, regression and both starts only. The short analysis of the N = 4 regression runs after its exit and before the spread start, so it is charged at the next charge point, the spread start's first chunk, as the contiguous windows require. The per-start budget is unaffected: it counts from each start's own first reading."
+      }
+    ]
+  }
+}

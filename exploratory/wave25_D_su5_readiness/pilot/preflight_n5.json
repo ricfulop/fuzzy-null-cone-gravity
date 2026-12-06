@@ -1,0 +1,116 @@
+{
+  "N5": {
+    "N": 5,
+    "all_pass": true,
+    "d": 24,
+    "fermion_matrix_size": 384,
+    "negative_control_fails_on_every_config": true,
+    "rows": [
+      {
+        "action_abs": 5.684341886080802e-14,
+        "config_index": 0,
+        "logabs_abs": 1.7053025658242404e-13,
+        "max_phase_increment": 0.004006834008545435,
+        "negative_control_fails": true,
+        "negative_control_max_direct_error": 15.430051113741229,
+        "passes": true,
+        "phase_abs": 5.167310010922959e-15,
+        "relative_force": 1.9783749058928637e-15,
+        "reverse_relative": 2.2535406202042036e-17
+      },
+      {
+        "action_abs": 1.4210854715202004e-14,
+        "config_index": 1,
+        "logabs_abs": 2.842170943040401e-14,
+        "max_phase_increment": 0.03450368657995387,
+        "negative_control_fails": true,
+        "negative_control_max_direct_error": 10.605563975214665,
+        "passes": true,
+        "phase_abs": 8.849807723700758e-15,
+        "relative_force": 1.3776956774709387e-13,
+        "reverse_relative": 2.990039098267241e-17
+      },
+      {
+        "action_abs": 3.552713678800501e-15,
+        "config_index": 2,
+        "logabs_abs": 8.526512829121202e-14,
+        "max_phase_increment": 2.9417260232757147e-07,
+        "negative_control_fails": true,
+        "negative_control_max_direct_error": 0.27727670691075446,
+        "passes": true,
+        "phase_abs": 1.2293688526473532e-15,
+        "relative_force": 5.215736780067534e-16,
+        "reverse_relative": 5.693524740023577e-17
+      }
+    ]
+  },
+  "cpu_seconds": 41.643876999999996,
+  "environment": {
+    "load1_at_start": 16.4638671875,
+    "numpy": "2.3.3",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.7",
+    "scipy": "1.16.2"
+  },
+  "gate": "pilot/design_gate.json",
+  "phase_jump_limit": 1.5707963267948966,
+  "sanity_N4": {
+    "N": 4,
+    "all_pass": true,
+    "d": 15,
+    "fermion_matrix_size": 240,
+    "negative_control_fails_on_every_config": true,
+    "rows": [
+      {
+        "action_abs": 2.842170943040401e-14,
+        "config_index": 0,
+        "logabs_abs": 2.842170943040401e-14,
+        "max_phase_increment": 0.0018406130246725386,
+        "negative_control_fails": true,
+        "negative_control_max_direct_error": 9.41857304016385,
+        "passes": true,
+        "phase_abs": 1.9389211565826716e-14,
+        "relative_force": 3.993416183123545e-15,
+        "reverse_relative": 2.1421001926160717e-17
+      },
+      {
+        "action_abs": 5.329070518200751e-15,
+        "config_index": 1,
+        "logabs_abs": 2.842170943040401e-14,
+        "max_phase_increment": 0.009381369430413155,
+        "negative_control_fails": true,
+        "negative_control_max_direct_error": 5.447195516003717,
+        "passes": true,
+        "phase_abs": 2.6904302821268177e-15,
+        "relative_force": 2.7332775228239994e-14,
+        "reverse_relative": 7.389552867474216e-17
+      },
+      {
+        "action_abs": 1.7763568394002505e-15,
+        "config_index": 2,
+        "logabs_abs": 1.4210854715202004e-14,
+        "max_phase_increment": 4.499290768452994e-07,
+        "negative_control_fails": true,
+        "negative_control_max_direct_error": 0.37844611970398034,
+        "passes": true,
+        "phase_abs": 7.154379085688722e-16,
+        "relative_force": 5.097129242803675e-16,
+        "reverse_relative": 1.2170052539088635e-17
+      }
+    ]
+  },
+  "seed": 52001,
+  "tolerance": {
+    "action_abs": 2e-09,
+    "logabs_abs": 2e-09,
+    "phase_abs": 2e-09,
+    "relative_force": 2e-06,
+    "reverse_relative": 2e-09
+  },
+  "vendored_sha256": {
+    "kernel/model.py": "50ad1f9b94583c3b0a25bf7df5bcedde66e587fdfe064fd1947226af210c1caa",
+    "kernel/reference.py": "9026f5287d27b580b5e888903cb68eab0ebbf813138944b43b12fe3728c6aec5"
+  },
+  "verdict": "PREFLIGHT-PASS",
+  "wall_seconds": 50.308316230773926
+}

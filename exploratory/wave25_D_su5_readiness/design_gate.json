@@ -1,0 +1,102 @@
+{
+  "lane": "wave25_D_su5_readiness",
+  "claim_owner": "@swift-quartz",
+  "question": "Does the stored 24I evidence (N = 2, 3, 4 costs, phase and mixing) support the 2-core-hour SU(5) readiness pilot named in 24I next_step.md, and is the 24-core-hour per-start SU(5) planning ceiling consistent with it?",
+  "scope": "Analytic readiness projection from stored 24I artifacts only. No sampling, no new compute, no GPU, $0 remote spend. Massless Omega = 0 model, phase-quenched sampling with reweighting. No Complex Langevin and no linear-contour deformation. Erratum 62: polarized results are method credit only. Nothing here establishes large-N order, a Lorentzian direction, or (3+1)D expansion.",
+  "freeze_note": "This file is committed before reproduce.py computes any SU(5) quantity. The scalar fields of the 24I artifacts were read by the builder before this freeze. The scenario grid below was fixed against those scalar fields, not against any SU(5) output. No SU(5) number has been computed at the time of this commit.",
+  "input_root": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave24-track24i-ikkt-unpolarized-reweighting-preflight-2026-12-04",
+  "inputs": [
+    {"id": "24I_results", "file": "results.json", "sha256": "176eebac4fafa50050717cbd19e6f9eb1af12bbbe76905edfe77d173eb91a5d3", "used_for": "verdict REWEIGHT-GO, stage CPU seconds, next_computation pointer"},
+    {"id": "24I_design_gate", "file": "design_gate.json", "sha256": "9fb971ad1bd10c55ec1719f4e7356d1a410020b2e73ab4b0a113d3c1fdbb1b11", "used_for": "chain targets (sweeps including burn), burn 600, leapfrog range 7-15, block rule"},
+    {"id": "24I_su4", "file": "su4.json", "sha256": "5d9f9cb3f4ea684533d6e22909279a7138c352905678d28483b095a5d748e075", "used_for": "SU(4) spread and commuting: cpu_seconds, measurements, phase nominal mean and SE, tau dict, block_size"},
+    {"id": "24I_calibration", "file": "calibration.json", "sha256": "d9263a7f72353084c62ed0dd706cc1798f3c2e3d0a36483cacf35afb64500dcf", "used_for": "SU(2) and SU(3) cpu_seconds, measurements, phase nominal mean and SE, tau dict"},
+    {"id": "24I_runtime_projection", "file": "runtime_projection.json", "sha256": "f09da91a57d80d8088476deb91fb93e5ad1fd057e449835fb6d9d94221158fc4", "used_for": "comparison only: its assumed phase tau 61.19 is a conservative planning value"},
+    {"id": "24I_next_step", "file": "next_step.md", "sha256": "5c602db44a8b4aa823fd65865fa4b1afa5cf5b1a70793ba9a7c892fa67253d62", "used_for": "pilot specification (2 core-hour cap, 20-min chunks, two starts, two leapfrog settings, 600 warmup, 24 core-hour and 80 core-hour planning ceilings)"}
+  ],
+  "per_sweep_cost": {
+    "definition": "c_chain = cpu_seconds(chain) / target_sweeps(chain), where target_sweeps includes the 600 burn sweeps (su2 13000, su3 18000, su4_spread 24000, su4_commuting 24000) and cpu_seconds is the stored stage value",
+    "ladder_chains": ["su2", "su3", "su4_spread"],
+    "sensitivity_chain": "su4_commuting"
+  },
+  "cost_model": {
+    "dimension": "D(N) = 16 (N^2 - 1): D(2) = 48, D(3) = 128, D(4) = 240, D(5) = 384",
+    "exponents": {
+      "q_23": "ln(c3/c2) / ln(D3/D2), spread ladder",
+      "q_34_spread": "ln(c4_spread/c3) / ln(D4/D3)",
+      "q_34_commuting": "ln(c4_commuting/c3) / ln(D4/D3)",
+      "q_dense": 3.0
+    },
+    "scenarios_for_c5_over_c4_spread": {
+      "D_law_q23": "(D5/D4)^q_23",
+      "D_law_q34_commuting": "(D5/D4)^q_34_commuting",
+      "D_law_q34_spread_central": "(D5/D4)^q_34_spread",
+      "D_law_dense_cubic": "(D5/D4)^3",
+      "N_law_planning_cubic": "(5/4)^3, the cubic-in-N planning ratio of 24I next_step.md; not supported by the stored N = 2, 3, 4 ladder, reported only as the optimistic bound"
+    },
+    "central_scenario": "D_law_q34_spread_central",
+    "conservative_scenario": "D_law_dense_cubic"
+  },
+  "sign_decay_law": {
+    "phase_source": "real part of the nominal phase mean at N = 3 (su3) and N = 4 (su4_spread, and su4_commuting as sensitivity). The N = 2 phase is exactly 1 (no sign problem) and is used only as a sanity point.",
+    "law_A": "ln(phi) linear in d = N^2 - 1 through the N = 3 and N = 4 spread points, evaluated at d = 24",
+    "law_B": "ln(phi) linear in N through the N = 3 and N = 4 spread points, evaluated at N = 5",
+    "phi5_range": "[min, max] over law_A and law_B; no further propagation of the SE, which is reported separately"
+  },
+  "phase_noise_law": {
+    "n_eff": "n / (2 tau), with n = measured post-burn sweeps and tau = phase_real integrated autocorrelation time of the chain",
+    "sd_per_sample": "sd = SE * sqrt(n_eff) for the chain that provides the scenario",
+    "sd_scenarios": {"sd_su4_spread": "from su4_spread", "sd_su3": "from su3 (the worst observed mixing)"}
+  },
+  "mixing_scenarios_tau_max_for_block_size": {
+    "measured_su4_spread": "tau_max of su4_spread tau dict (phase_real)",
+    "stress_value": 20.0,
+    "measured_su3": "tau_max of calibration su3 tau dict (phase_real), pathological ladder point"
+  },
+  "pilot": {
+    "budget_core_hours": 2.0,
+    "chunk_core_minutes": 20,
+    "starts": 2,
+    "leapfrog_settings": ["7-15 (cost baseline)", "14-30 (cost taken as 2x the 7-15 per-sweep cost, mean leapfrog count 22 versus 11)"],
+    "burn_sweeps": 600,
+    "post_burn_per_chunk": "floor(1200 s / c5) - 600",
+    "alternative_single_setting": "one leapfrog setting (7-15) at 40 core-minutes per start, same 2 core-hour cap, reported as a design alternative only"
+  },
+  "production": {
+    "per_start_core_hours": 24,
+    "starts": 2,
+    "post_burn": "floor(86400 s / c5) - 600"
+  },
+  "decision_rules": {
+    "block_size": "B = max(50, ceil(20 * tau_max)) (24I stats.py block_size and design statistics)",
+    "qualification": "a chain qualifies on blocks only if post-burn sweeps n_post >= 8 B",
+    "snr_bands": "FAIL if SNR < 2; MARGINAL if 2 <= SNR < 5; PASS if SNR >= 5 (24I analysis.py line 156)",
+    "SNR": "SNR = phi5 / SE with SE = sd / sqrt(n_post / (2 tau))",
+    "pilot_scenario_verdict": "QUALIFIES if n_post >= 8 B and SNR >= 5; MARGINAL if n_post >= 8 B and 2 <= SNR < 5; BLOCKED-MIXING if n_post < 8 B; NO-GO-SNR if SNR < 2",
+    "pilot_overall": "READY if QUALIFIES under the central cost law for the measured SU(4) mixing AND under the dense cubic cost law for the measured SU(4) mixing; CONDITIONAL if READY only at measured SU(4) mixing and a tau checkpoint is required before production; NOT-READY otherwise",
+    "production_overall": "PROD-ADEQUATE if n_prod >= 8 B and SNR >= 5 for every mixing scenario under the conservative dense cubic cost law; otherwise PROD-BINDING"
+  },
+  "derived_boundaries": {
+    "tau_star_qualify": "largest tau_max at which the pilot n_post still satisfies n_post >= 8 max(50, ceil(20 tau)), approximately n_post / 160",
+    "tau_star_snr5": "largest tau at which SNR >= 5 for the pilot: n_post * phi5^2 / (50 sd^2)"
+  },
+  "outputs": {
+    "results": "results.json, RFC 8259 strict JSON written with allow_nan=False",
+    "report": "report.md with a verdict per task, severity tally (CRITICAL / MAJOR / MINOR / VERIFIED_PASS / OPEN), and Honest Open Limits",
+    "handoff": "wave25_handoff.json, one mutation test per headline field"
+  },
+  "figures": "none in this lane (no plots), so Arial and 300-dpi requirements do not bind",
+  "hygiene": {
+    "environment": "OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1",
+    "tests": "pytest -p no:cacheprovider -W error -v, 0 failed, 0 skipped, 0 warnings, with a session teardown that removes __pycache__ and .pyc files under this folder",
+    "banned_token": "zero case-insensitive occurrences of the banned token in files, code identifiers and commit message",
+    "git": "commit locally on wave25/d-su5-readiness, never push, never open a PR, never edit paper folders"
+  },
+  "limits": [
+    "No SU(5) sample was drawn, so every SU(5) number is a projection from SU(2)-SU(4) measurements.",
+    "The mixing time is not monotone in the stored ladder: tau_max is 1.2 at SU(2), 32.6 at SU(3) and 5.8 at SU(4). The SU(3) value comes from one chain with 26 blocks. Its cause is unexplained, so no SU(5) tau is assumed from the trend.",
+    "The cost ladder uses three points with different h values, target sweeps and checkpoint overhead. Exponents are two-point estimates, not a fit with a confidence interval.",
+    "phi5 is an extrapolation from two points (N = 3 and N = 4) with SE of about 0.02 to 0.03 each. The two laws differ by about 7 percent.",
+    "The per-sample sd at SU(5) is assumed equal to the SU(3) or SU(4) measured value. No SU(5) sd is measured.",
+    "The pilot's 2 core-hour cap and its two-setting design are taken from 24I next_step.md unchanged. Only the alternative single-setting design is a proposal."
+  ]
+}
