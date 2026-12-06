@@ -1,0 +1,24 @@
+id	topic	choice	alternative	reason
+D01	offset convention	gauge offsets relative to SU(2): rel_i = delta_i - delta_2, string-loop units 4 pi delta	absolute delta_i	matches 24C's pre-registered convention and removes the universal part, which the linear-in-volume threshold can absorb
+D02	scheme conversion	alpha^-1_DR = alpha^-1_MSbar - C_A/(12 pi) at M_S	no conversion	standard MSbar-to-DRbar shift; string thresholds are quoted in DR-bar (Kaplunovsky)
+D03	string scale	M_str = 5.27e17 g_str GeV at g_str = 0.7, scanned 0.5-1.2	other g_str ranges	design-gate formula (fdb499e); the scan covers weak to moderate coupling
+D04	SM running	route A (two-loop matching at m_t, Buttazzo et al.) and route B (start at M_Z), 2- and 3-loop SM	single route	route spread bounds method error; the 3-loop route reproduces 24C to 0.001
+D05	missing-vector coefficient	b = -3T for each missing massive vector class (zero-mode zeta(0) coefficient of the tower)	b = -2T (massive vector multiplet with its eaten chiral), run as a sensitivity	-2T only raises every requirement (BHOP 4.96-5.00, 22B 9.6), so -3T is the conservative choice
+D06	split window	every splittable species at |ln(m_s/M_S)| <= ln 10, rounded outward to 288/125	narrower window	the M02 band itself spans 1e10-1e12, so a factor 10 either side of M_S covers it; outward rounding keeps the certificate conservative
+D07	t box	componentwise min/max of t over the input envelope, widened by 0.05 and rounded outward to 1/1000	central t only	the certificate must hold for every input variation (alpha_s, m_t, route, loops, tan beta, g_str)
+D08	supply formula	ell_max = ln(kappa pi rho_max / sin(pi theta)) with Kaplunovsky kappa = 0.43242 and g_s^2 = g4^2 rho^dim/(4 pi)	kappa = 0.6 generous	closed form for the lightest Wilson-line-split KK state; the generous kappa is reported as a sensitivity
+D09	anisotropic coefficient	c <= 1 + 2 n_fix (N^2 - 1)/(12 N) (Z2 4 fixed points: 2; Z3 3 fixed points: 7/3)	c = 1	heuristic fixed-point term of the scalar heat kernel; stated as a limit in report.md
+D10	FAIL class	certified bound-based FAIL only when an exact Farkas certificate exceeds the stated supply bound in a stated scope	keep OPEN	the brief asks for FAIL (scoped) when no mechanism in these vacua can reach the requirement
+D11	lattice matrix elements	Yoo et al. 2111.01608 Table VIII continuum MSbar 2 GeV; max = |central| + quadrature error; pi0 = pi+/sqrt(2)	central only	largest matrix elements give the most conservative (strongest) lifetime constraint
+D12	Super-K limits	published 2.4e34 (e pi) and 5.9e33 (nu K) yr as grading limits; 8.2e33 yr preliminary only as a labelled sensitivity	preliminary as primary	the preliminary value is a proceedings number not found in a refereed paper
+D13	D5 normalisation	W = (c5/M_T) QQQL with M_T = M_str reference, wino dressing g2^2/(32 pi^2 M_S), MSSM QQQL running	higgsino dressing	at tan beta near 1 the wino dressing dominates; the allowed quantity is c5 (M_str/M_T)
+D14	Higgs matching	BGSS 1407.4081 one-loop threshold, degenerate spectrum, X_t = 0, lambda = lambda_B/2	full two-loop matching	spot check required by the brief; the degenerate spectrum is the all-heavy band 24C graded
+D15	Yukawa vanishing	Blesneag-Buchbinder-Candelas-Lukas 1512.05322 type-1 criterion on (P1)^4 with N = O(2,2,2,2), Bott formula for line bundles	explicit cohomology products	the criterion is a theorem for this ambient space and decides vanishing exactly
+D16	VEV-order cap	perturbative charge screen up to 12 insertions of the support roots	no cap	orders above 12 are irrelevant at any realistic VEV ratio; no allowed class appears between orders 2 and 12
+D17	verdict code	own classifier verdict.py; grades computed from evidence, M02 from grades; all PASS and FAIL classes reachable by synthetic evidence	reuse 24C's classifier	the brief forbids importing 24C code; erratum 51 and erratum 33
+D18	severity relabel	24C two_loop_matching OPEN relabelled MAJOR for the six 22B sheets	keep OPEN	certified infeasibility in scope changes the gate grade
+D19	24C replay	run 24C's suite from git archive in a scratch dir; never import or merge	read-only inspection	the brief requires a hygiene rerun of pytest and Lean
+D20	load guard	SIGSTOP own jobs while the 1-minute load exceeds 16	addendum threshold 24	the dispatch message sets 16; the machine was at load 20-70
+D21	kinetic mixing	treated as zero effect	scan a mixing parameter	the massless generator is Y and the breaking VEVs are Y-neutral, so no mixing enters the SM couplings
+D22	figure	Okabe-Ito colours, Arial, 300-dpi PNG plus PDF, compression levels cycled until bytes are free of the banned token	SVG	hygiene contract; the PDF stream can contain the token by chance
+D23	Lean scope	pure Init, decide for list arithmetic, grind for the two Rat Farkas statements; logs and supply bound not formalized	formalize ell_max	logarithms are not available in pure Init; the report states the coverage
