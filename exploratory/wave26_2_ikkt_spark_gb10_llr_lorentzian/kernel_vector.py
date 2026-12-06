@@ -72,10 +72,15 @@ class Backend:
 
 def pf_batch(matrix, backend):
     """Pivoted skew Schur elimination, vectorized over matrix entries and batches."""
-    xp = backend.xp
     if backend.name == "numpy":
         pairs = [pf_skew(a) for a in matrix]
         return np.array([pair[0] for pair in pairs]), np.array([pair[1] for pair in pairs])
+    return pf_batched_elimination(matrix, backend)
+
+
+def pf_batched_elimination(matrix, backend):
+    """Run pivot search, swaps and trailing update without a host transfer."""
+    xp = backend.xp
     batch, size, _ = matrix.shape
     rows = backend.arange(batch)
     indices = backend.arange(size)

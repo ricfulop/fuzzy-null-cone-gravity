@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from kernel_vector import Backend, VectorModel, fixed_cases, pf_batch
+from kernel_vector import Backend, VectorModel, fixed_cases, pf_batch, pf_batched_elimination
 from reference_model import Model
 
 FIXTURES = json.loads(Path(__file__).with_name("kernel_fixtures.json").read_text())
@@ -41,3 +41,15 @@ def test_pivot_parity_and_complex_square():
     pf = phase * np.exp(logabs)
     assert np.allclose(pf, [12+3j, -12-3j], rtol=0, atol=1e-13)
     assert np.allclose(pf**2, np.linalg.det(matrix))
+
+
+@pytest.mark.parametrize("size", [4, 10, 40])
+def test_gpu_pivot_algebra_on_numpy_arrays(size):
+    rng = np.random.default_rng(2625)
+    raw = rng.normal(size=(5, size, size)) + 1j * rng.normal(size=(5, size, size))
+    matrices = raw - raw.swapaxes(-1, -2)
+    backend = Backend("numpy", 64)
+    phase, logabs = pf_batched_elimination(matrices, backend)
+    cpu_phase, cpu_logabs = pf_batch(matrices, backend)
+    np.testing.assert_allclose(phase, cpu_phase, rtol=0, atol=1e-12)
+    np.testing.assert_allclose(logabs, cpu_logabs, rtol=0, atol=1e-12)
