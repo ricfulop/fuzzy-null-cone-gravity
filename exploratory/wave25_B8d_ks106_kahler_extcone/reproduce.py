@@ -353,7 +353,7 @@ def build_expected_handoff(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
         "explicit_open_scope": [
             "Equal-Pfaffian 105-bulk KKLT alignment on KS_106_4_17 is strictly obstructed across all phases of K_ext (exact R* = 23/6 at m* = [4,2,1,1]); non-uniform Pfaffian hierarchy (>= 14.69 decades at w[72]) or K3-E3 Pfaffian computation on the 19 genus-0 curves remains required downstream.",
             "210x210 KKLT saxion+axion Hessian stabilization, dS uplift, and 105-mode E-Axiverse-fa Link 4 Gate 5 survival remain strictly OPEN (owned by downstream B8b / E-Axiverse-fa intake consuming results/b8d_ks106_chambers_for_b8b.json).",
-            "Along the un-optimized stretched CY3 tip ray at w[72] (g_s = 0.122421), matching the smallest E3 divisor to tau_E3,E = 1.901 shrinks the minimum string-frame curve volume to lambda_s = 0.4824 < 1 (worldsheet instanton e^{-2pi*0.4824} ~ 4.8%), while BBHL alpha'^3 control passes by > 4 orders of magnitude (eps_BBHL = 4.46e-6 << 0.05).",
+            "Along the un-optimized stretched CY3 tip ray at w[72] (g_s = 0.122421), matching the smallest E3 divisor to tau_E3,E = 1.9006 shrinks the minimum string-frame curve volume to lambda_s = 0.4824 < 1 (worldsheet instanton e^{-2pi*0.4824} ~ 4.83%), while BBHL alpha'^3 control passes by >= 9.6e3x on R19 and >= 6.1e4x on R30 (eps_BBHL <= 5.21e-6 << 0.05 on R19, <= 8.15e-7 on R30).",
             "Local Case I SU(7)xSO(3) Higgsing, dim-4 R-parity violation, and full Link 3 closure remain strictly OPEN.",
         ],
     }

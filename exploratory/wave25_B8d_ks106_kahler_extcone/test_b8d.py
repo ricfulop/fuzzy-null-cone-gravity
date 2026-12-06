@@ -530,3 +530,48 @@ def test_24_torus_10212_ks74_r_star_sourced_from_pinned_b8a_handoff(tmp_path: Pa
     )
     with pytest.raises(ValueError, match="inconsistent with pinned B8a D05 handoff"):
         reproduce.verify_all(mirror3)
+
+
+def test_25_outward_rounding_bounds_in_report_handoff_and_figure() -> None:
+    """Enforce strict outward rounding across report.md, wave25_handoff.json, and make_figure.py."""
+    m2b = pin_loader.strict_json_load(LANE_DIR / "results" / "m2b_stretched_tips_and_concave.json")
+    m3 = pin_loader.strict_json_load(LANE_DIR / "results" / "m3_farkas_pfaffian_and_extcone.json")
+    m4 = pin_loader.strict_json_load(LANE_DIR / "results" / "b8d_ks106_chambers_for_b8b.json")
+    rep = (LANE_DIR / "report.md").read_text(encoding="utf-8")
+    ho = (LANE_DIR / "wave25_handoff.json").read_text(encoding="utf-8")
+    fig_src = (LANE_DIR / "make_figure.py").read_text(encoding="utf-8")
+
+    # Max KKT residual & complementarity across all 12 solves in M2b + M4
+    res_vals = [rec["kkt_residual_l2"] for ch in m2b["chambers"].values() for rec in ch["concave_alignment"].values()]
+    comp_vals = [rec["kkt_complementarity"] for ch in m2b["chambers"].values() for rec in ch["concave_alignment"].values()]
+    for ch in m4["chambers"].values():
+        for rec in ch["concave_alignment_results"].values():
+            res_vals.append(rec["kkt_residual_l2"])
+            comp_vals.append(rec["kkt_complementarity"])
+    assert max(res_vals) <= 1.56e-6
+    assert max(comp_vals) <= 5.16e-11
+    assert "kkt_complementarity <= 5.16e-11" in rep
+    assert "kkt_complementarity <= 5.15e-11" not in rep
+
+    # Max ||K K^-1 - I||_inf across all 4 chambers & all exported metrics
+    inv_errs = []
+    eps_w72 = []
+    for ch in m4["chambers"].values():
+        for wk, wd in ch["b1c_witness_same_frame_scales_cy3"].items():
+            if wk == "w72":
+                eps_w72.append(wd["rescaled_min_e3_eps_bbhl"])
+            for mk in (
+                "metric_105_bbhl_at_rescaled_min_e3_E",
+                "metric_105_bbhl_at_unscaled_tip_E",
+                "metric_105_tree_at_rescaled_min_e3_E",
+            ):
+                if mk in wd and isinstance(wd[mk], dict) and "K_times_Kinv_max_abs_error" in wd[mk]:
+                    inv_errs.append(wd[mk]["K_times_Kinv_max_abs_error"])
+    assert max(inv_errs) <= 1.04e-12
+    assert max(eps_w72) <= 5.21e-6
+    assert m3["triangulation_independent_pfaffian_hierarchy"]["w72_all_even_min_log10_A_ratio"] >= 14.69
+    for stale in ("4.46e-6", "1.9007", "<= 1.0e-12"):
+        assert stale not in rep, f"Stale/unceiled token {stale} in report.md"
+        assert stale not in ho, f"Stale/unceiled token {stale} in wave25_handoff.json"
+        assert stale not in fig_src, f"Stale/unceiled token {stale} in make_figure.py"
+

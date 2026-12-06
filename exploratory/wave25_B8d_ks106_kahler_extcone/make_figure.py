@@ -7,6 +7,7 @@ and outputs figures/b8d_ks106_kahler_extcone_summary.{png,pdf}.
 
 from __future__ import annotations
 
+from fractions import Fraction
 import math
 from pathlib import Path
 from typing import Any
@@ -82,6 +83,8 @@ def build_figure(lane_dir: Path = LANE_DIR) -> tuple[Path, Path]:
         "KS_74_04 dP0 R11 (73)",
     ]
     by_id = {m["mark_id"]: m for m in m2a["marks"]}
+    ks74_r_str = str(m2a["comparison_to_ks74_04_R_star_101_over_3"]["ks74_04_R_star"])
+    ks106_r_str = str(m2a["ks106_dp0_R_star_exact"][0])
     vals_a = [
         1.0,
         float(by_id["KS_106_4_17_CASE1_dP1_R19_f3f01900"]["lp_min_kklt_spread_tauS_eq_0"]),
@@ -92,19 +95,19 @@ def build_figure(lane_dir: Path = LANE_DIR) -> tuple[Path, Path]:
         float(by_id["KS_110_4_03_CASE1_P2_R23_616ab3d0"]["lp_min_kklt_spread_tauS_eq_0"]),
         float(by_id["KS_114_4_03_CASE1_P2_R23_1e269ee5"]["lp_min_kklt_spread_tauS_eq_0"]),
         float(by_id["KS_86_4_01_CASE1_P2_R16_0e1531f2"]["lp_min_kklt_spread_tauS_eq_0"]),
-        101.0 / 3.0,
+        float(Fraction(ks74_r_str)),
     ]
     fracs_a = [
         "1 (R=1)",
-        "205/54",
-        "137/36",
-        "103/27",
-        "23/6",
-        "181/28",
-        "127/19",
-        "289/37",
-        "383/36",
-        "101/3",
+        by_id["KS_106_4_17_CASE1_dP1_R19_f3f01900"]["exact_min_kklt_spread"],
+        by_id["KS_106_4_17_CASE1_dP1_R30_ce7834fd"]["exact_min_kklt_spread"],
+        by_id["KS_106_4_17_CASE1_F0_R19_1dbaff03"]["exact_min_kklt_spread"],
+        ks106_r_str,
+        by_id["KS_114_4_05_CASE1_P2_R20_e4fdfaa6"]["exact_min_kklt_spread"],
+        by_id["KS_110_4_03_CASE1_P2_R23_616ab3d0"]["exact_min_kklt_spread"],
+        by_id["KS_114_4_03_CASE1_P2_R23_1e269ee5"]["exact_min_kklt_spread"],
+        by_id["KS_86_4_01_CASE1_P2_R16_0e1531f2"]["exact_min_kklt_spread"],
+        ks74_r_str,
     ]
     colors_a = [GREEN, SKY, SKY, SKY, BLUE, ORANGE, ORANGE, ORANGE, ORANGE, RED]
     y_pos = np.arange(len(labels_a))
@@ -171,7 +174,7 @@ def build_figure(lane_dir: Path = LANE_DIR) -> tuple[Path, Path]:
     ax.set_xticklabels(cats)
     ax.set_ylim(5.15, 6.38)
     ax.set_ylabel("Concave Optimum 10^3 * Phi* = 10^3 * V^(1/3)/(c.t)")
-    ax.set_title("B. Globally Concave KKT Alignment (All 10/10 Boundary-Obstructed)")
+    ax.set_title("B. Globally Concave KKT Alignment (All 12/12 Boundary-Obstructed)")
     for bar, act in zip(b1, r19_act):
         ax.text(bar.get_x() + bar.get_width() / 2.0, bar.get_height() + 0.025, f"act={act}", ha="center", va="bottom", fontsize=7.4, color=BLUE, fontweight="bold")
     for bar, act in zip(b2, r30_act):
@@ -256,7 +259,7 @@ def build_figure(lane_dir: Path = LANE_DIR) -> tuple[Path, Path]:
     ax.text(
         0.98,
         0.22,
-        "All 4 exported chambers:\npos_def = True (105/105 eig > 0)\n||K K^-1 - I||_inf <= 1.0e-12\nReady for B8b 210x210 Hessian",
+        "All 4 exported chambers:\npos_def = True (105/105 eig > 0)\n||K K^-1 - I||_inf <= 1.04e-12\nReady for B8b 210x210 Hessian",
         transform=ax.transAxes,
         ha="right",
         va="bottom",
