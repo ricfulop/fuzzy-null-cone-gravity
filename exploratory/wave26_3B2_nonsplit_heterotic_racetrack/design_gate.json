@@ -1,0 +1,31 @@
+{
+  "track": "W26-3B2",
+  "baseline": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "split_parent_evidence": "c1a16f58",
+  "scope": {
+    "geometry": "Pinned smooth free tetraquadric and quotient from W26-3B",
+    "visible": "BCL equivariant ambient rank-four monad plus line, and BCL rank-five extension where supported",
+    "hidden": "Explicit Abelian E8-prime bundle, with genus-zero or flux terms included only if derived on this geometry",
+    "effective_action": "Classical slope tests and exact relative-phase rank for a shift-symmetric Kähler and D-term truncation"
+  },
+  "gates": [
+    "visible_no_extra_massless_u1",
+    "visible_spectrum",
+    "matter_parity_and_proton_safety",
+    "visible_atiyah_nonzero",
+    "hidden_integral_bianchi",
+    "hidden_two_calibrated_condensates",
+    "physical_axion_full_rank",
+    "interior_weak_large_vacuum",
+    "positive_full_real_hessian"
+  ],
+  "statuses": ["pass", "fail", "unverified"],
+  "verdict_precedence": ["OBSTRUCTED", "HOLD", "VACUUM-PASS"],
+  "verdict_policy": {
+    "OBSTRUCTED": "At least one demonstrated failure for the candidate under test",
+    "HOLD": "No demonstrated failures and at least one unverified gate",
+    "VACUUM-PASS": "Every gate passes for the same candidate"
+  },
+  "link4_policy": "Corridor scoring requires a VACUUM-PASS and vacuum-derived physical inputs. No proxy spectrum.",
+  "promotion_scope": "A failure is specific to the bundle family or effective-action assumptions giving the witness. Absent calibration or missing dynamics alone are unverified."
+}
