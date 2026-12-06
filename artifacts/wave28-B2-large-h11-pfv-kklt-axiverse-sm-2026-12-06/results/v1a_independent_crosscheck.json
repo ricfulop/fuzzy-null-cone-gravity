@@ -1,0 +1,153 @@
+{
+  "task_id": "V1A_independent_zero_import_crosscheck",
+  "grade": "PASS",
+  "imports_ast_verified": [
+    "__future__",
+    "ast",
+    "json",
+    "math",
+    "mpmath",
+    "pathlib",
+    "sympy",
+    "typing"
+  ],
+  "local_imports_count": 0,
+  "mpmath_dps": 120,
+  "sympy_version": "1.14.0",
+  "checks_count": 16,
+  "checks_passed": 16,
+  "max_rel_err": 0.0,
+  "max_allowed_rel_err": 1e-09,
+  "jain_partitions_of_4_verified": 5,
+  "jain_so_u_su3_su2_partitions": 0,
+  "checks": [
+    {
+      "check_id": "C01_MMNS24_Ex1_gsM2",
+      "pipeline_value": 16.8192,
+      "independent_value": 16.8192,
+      "rel_err": 0.0,
+      "passed": true,
+      "note": "Exact SymPy rational g_s M^2"
+    },
+    {
+      "check_id": "C02_MMNS24_Ex1_V23_over_QO",
+      "pipeline_value": 6.872126,
+      "independent_value": 6.872126,
+      "rel_err": 0.0,
+      "passed": true,
+      "note": "120-dps V_E^(2/3)/Q_O"
+    },
+    {
+      "check_id": "C03_MMNS24_Ex1_zcf_pred",
+      "pipeline_value": 2.8354502667711706e-08,
+      "independent_value": 2.8354502667711706e-08,
+      "rel_err": 0.0,
+      "passed": true,
+      "note": "Eq. (3.11) z_cf prediction"
+    },
+    {
+      "check_id": "C04_CMMNS26_Ex1_gsM2",
+      "pipeline_value": 44.842132,
+      "independent_value": 44.842132,
+      "rel_err": 0.0,
+      "passed": true,
+      "note": "CMMNS26 global max g_s M^2"
+    },
+    {
+      "check_id": "C05_CMMNS26_Ex1_V23_over_Qthroat",
+      "pipeline_value": 20.572285,
+      "independent_value": 20.572285,
+      "rel_err": 0.0,
+      "passed": true,
+      "note": "Singular-Bulk throat ratio"
+    },
+    {
+      "check_id": "C06_CMMNS26_Ex3_V23_over_QO",
+      "pipeline_value": 23.072505,
+      "independent_value": 23.072505,
+      "rel_err": 0.0,
+      "passed": true,
+      "note": "Max Singular-Bulk ratio in flagships"
+    },
+    {
+      "check_id": "C07_CMMNS26_Ex3_ghj20_c1",
+      "pipeline_value": 0.006026,
+      "independent_value": 0.006026,
+      "rel_err": 0.0,
+      "passed": true,
+      "note": "GHJ20 Eq. (4.2) c=1 check"
+    },
+    {
+      "check_id": "C08_CMMNS26_Ex2_m32_GeV",
+      "pipeline_value": 773922211.4236764,
+      "independent_value": 773922211.4236764,
+      "rel_err": 0.0,
+      "passed": true,
+      "note": "Exact m_3/2 from V_up/|V_F|"
+    },
+    {
+      "check_id": "C09_CMMNS26_Ex3_m_min_GeV",
+      "pipeline_value": 11279999.65862135,
+      "independent_value": 11279999.65862135,
+      "rel_err": 0.0,
+      "passed": true,
+      "note": "Lightest flagship dS modulus"
+    },
+    {
+      "check_id": "C10_CMMNS26_1p16M_H_dS_min_GeV",
+      "pipeline_value": 72111.17,
+      "independent_value": 72111.17,
+      "rel_err": 0.0,
+      "passed": true,
+      "note": "Global Hubble floor across 1.16M vacua"
+    },
+    {
+      "check_id": "C11_CMMNS26_1p16M_box_m_min_GeV",
+      "pipeline_value": 27415.9,
+      "independent_value": 27415.9,
+      "rel_err": 0.0,
+      "passed": true,
+      "note": "Uncorrelated box bound for 14 m_min <= H_dS outliers"
+    },
+    {
+      "check_id": "C12_DKMMR21_113b_log10_mmod_GeV",
+      "pipeline_value": -85.9514,
+      "independent_value": -85.9514,
+      "rel_err": 0.0,
+      "passed": true,
+      "note": "Extreme small-W0 CMP failure"
+    },
+    {
+      "check_id": "C13_MMNS24_Tab8a_log10_m32_eV",
+      "pipeline_value": -17.653,
+      "independent_value": -17.653,
+      "rel_err": 0.0,
+      "passed": true,
+      "note": "SMBH BHSR hit verification"
+    },
+    {
+      "check_id": "C14_MMNS24_Ex1_log10_lambda_um",
+      "pipeline_value": -19.4317,
+      "independent_value": -19.4317,
+      "rel_err": 0.0,
+      "passed": true,
+      "note": "Compton range check"
+    },
+    {
+      "check_id": "C15_CMMNS26_Ex1_M_s_GeV",
+      "pipeline_value": 1089008309169294.0,
+      "independent_value": 1089008309169294.0,
+      "rel_err": 0.0,
+      "passed": true,
+      "note": "Einstein-frame Type IIB string scale"
+    },
+    {
+      "check_id": "C16_CMMNS26_Ex1_M_KK_bulk_GeV",
+      "pipeline_value": 197600935302567.03,
+      "independent_value": 197600935302567.03,
+      "rel_err": 0.0,
+      "passed": true,
+      "note": "Bulk KK scale"
+    }
+  ]
+}
