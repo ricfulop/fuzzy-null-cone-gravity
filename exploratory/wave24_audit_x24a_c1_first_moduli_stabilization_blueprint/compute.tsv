@@ -1,0 +1,13 @@
+utc	load1	threads_cap	cpu_seconds	exit	job
+2026-12-04T16:26:07.695814+00:00	15.04	2	0.7433	1	python3 -I geometry.py /tmp/x24a.ZxFc4j/dkmmr/data.tar.gz
+2026-12-04T16:26:20.846066+00:00	14.48	2	0.7189	0	python3 -I geometry.py /tmp/x24a.ZxFc4j/dkmmr/data.tar.gz
+2026-12-04T16:26:22.048879+00:00	14.48	2	3.4511	0	python3 -m pytest -p
+2026-12-04T16:43:14.298055+00:00	15.14	2	18.4362	0	python3 verify_lean.py
+2026-12-04T16:55:57.338233+00:00	14.42	2	44.9358	0	python3 reproduce.py --no-download
+2026-12-04T16:56:53.490168+00:00	12.58	2	0.6972	0	python3 -I geometry.py /tmp/x24a.ZxFc4j/dkmmr/data.tar.gz
+2026-12-04T16:56:54.703663+00:00	12.29	2	1.1252	0	python3 -I heterotic.py /tmp/x24a.ZxFc4j/candidates_frozen.json
+2026-12-04T16:56:56.086993+00:00	12.29	2	0.6110	1	python3 -I mmns.py /tmp/x24a.ZxFc4j/mmns_dS/data.p
+2026-12-04T16:56:57.904443+00:00	12.29	2	2.2234	0	python3 lean_check.py
+2026-12-04T16:57:19.940031+00:00	12.18	2	0.5831	0	python3 -I -W error
+2026-12-04T16:57:44.822531+00:00	12.12	2	0.0591	0	python3 reproduce.py
+2026-12-04T16:57:45.029598+00:00	12.12	2	1.1394	0	python3 -m pytest -p

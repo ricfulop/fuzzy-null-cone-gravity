@@ -1,0 +1,92 @@
+{
+  "severity": {
+    "CRITICAL": 1,
+    "MAJOR": 8,
+    "MINOR": 7,
+    "VERIFIED_PASS": 13,
+    "OPEN": 7
+  },
+  "candidate_original": {
+    "K1": "NO-GO (scoped)",
+    "K1x": "HOLD",
+    "K2": "NO-GO (scoped)",
+    "K3": "HOLD",
+    "H1": "HOLD",
+    "H2": "HOLD",
+    "H3": "HOLD",
+    "A1": "NO-GO (scoped)",
+    "A2": "NO-GO (scoped)",
+    "A3": "NO-GO (scoped)",
+    "A4": "HOLD",
+    "L0": "NO-GO (scoped)"
+  },
+  "candidate_audit": {
+    "K1": "HOLD",
+    "K1x": "HOLD",
+    "K2": "NO-GO (scoped)",
+    "K3": "HOLD",
+    "H1": "HOLD",
+    "H2": "HOLD",
+    "H3": "HOLD",
+    "A1": "NO-GO (scoped)",
+    "A2": "HOLD",
+    "A3": "HOLD",
+    "A4": "HOLD"
+  },
+  "mechanisms": {
+    "KKLT": {
+      "state": "HOLD",
+      "audit": "AMENDED"
+    },
+    "heterotic": {
+      "state": "HOLD",
+      "audit": "CONFIRMED HOLD"
+    },
+    "IIA/non-geometric": {
+      "state": "HOLD",
+      "audit": "AMENDED"
+    }
+  },
+  "scoped_no_go": {
+    "K1": "NARROWED",
+    "K2": "UPHELD",
+    "A1": "UPHELD",
+    "A2": "NARROWED",
+    "A3": "NARROWED"
+  },
+  "aule_anti_d3_sensitivity": "HOLD",
+  "mj1": "INFERENCE-UPHELD",
+  "mj4": "NUMERICAL-ON-GRID",
+  "k3a": "GO-WITH-AMENDMENTS",
+  "next": {
+    "computation": "Pinned known-geometry K3a collapse, restriction and neutral-rank pilot",
+    "cpu_core_hours_cap": 2,
+    "full_pilot_cap": 10
+  },
+  "strict_tier_a": "OPEN",
+  "m02": "OPEN",
+  "c1_witness": false,
+  "numerics": {
+    "k1_split_rays": [
+      50,
+      51,
+      52
+    ],
+    "k1_d51_action": 297.5935714699352,
+    "k1x_mobile_d3": 4,
+    "k1x_min_divisors_met": 2,
+    "aule_mobile": -1,
+    "aule_window": [
+      0.006652350513165351,
+      0.6652350513165352
+    ],
+    "aule_m32_GeV": 78874830763.5041,
+    "22b_grid_floor_GeV": 1047458751651490.1,
+    "bhop_grid_floor_GeV": 1725303171783449.0,
+    "lg_flux_scaling": {
+      "tadpole": 36,
+      "gs": 0.25
+    },
+    "known_seed_slots": 7
+  }
+}
