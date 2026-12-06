@@ -1,0 +1,22 @@
+{
+  "track": "W26-3B4",
+  "scope": "A single fully specified descended visible and hidden pair and its calibrated effective potential",
+  "required": [
+    "smooth_free_quotient", "positive_full_atiyah_rank", "visible_irreducible_su5",
+    "canonical_hypercharge_no_extra_u1", "three_chiral_families",
+    "equivariant_higgs_pair", "zero_chiral_exotics", "proton_operator_audit",
+    "integral_effective_bianchi", "common_interior_slope_cone",
+    "hidden_strictly_pure_gauge", "calibrated_flux_and_nonperturbative_inputs",
+    "sufficient_terms_and_phase_rank", "stationary_in_cone", "full_physical_hessian",
+    "weak_coupling_and_alpha_prime_control"
+  ],
+  "criteria": {
+    "positive_full_atiyah_rank": "Exact nonzero rank on H^1(TY); an extension-preserving obstruction alone stays open unless the map to full End is checked or justified.",
+    "hidden_strictly_pure_gauge": "No massless matter charged under the condensing factor, including vectorlike matter. A zero chiral index alone stays open.",
+    "sufficient_terms_and_phase_rank": "At least h11+2 genuine nonzero superpotential terms and full rank of their relative phase covectors on ungauged axions. Perturbative K corrections contribute no terms.",
+    "full_physical_hessian": "All real S and T fields on the physical field space, with kinetic normalization, gauge nulls removed and the appropriate stability criterion for the vacuum energy.",
+    "weak_coupling_and_alpha_prime_control": "Demonstrated hierarchy using physical g_s, curve volumes and expansion ratios, with attainable quantized W0."
+  },
+  "grades": ["pass", "fail", "open"],
+  "verdicts": ["VACUUM", "SCOPED_OBSTRUCTION", "PARTIAL", "HOLD"]
+}
