@@ -1,0 +1,134 @@
+{
+  "schema_version": "wave25-B7-flavord7-det1-c2-c4-gate-v1",
+  "lane": "B7-FlavorD7-C2C4",
+  "track": "Link 3 Route b — Zero-Slot Case I Alternate-Ray FRST, Arbitrary Flavor-D7 Quiver, Global K3-O7 Mobility, and Torsion-Free Freed-Witten Gate on B1b det=1 Champions",
+  "owner": "@pyrite",
+  "model_family": "gemini-4-neon-xhigh",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "branch": "research/wave25-B7-flavord7-det1-c2-c4",
+  "mandate": "Director Steer #1323 Item 3 (zero-slot C2 chiral search on Case I s_is_o7=True compact O7-wrapping dP0/P2 and flavor-D7 chiral completions on torsion-free det=1 CY3s) + follow-up to @voxel #1375 (8 alternate Eq. 4.65 rays across 4 B1b champions).",
+  "disambiguation_note": "Distinct from @swift-photon B6/B6b dual-Mori HKTY GV racetrack lane and @prism KS catalog search for new h11>=80 or L_true>=16 exchange polytopes.",
+  "compute_budget": {
+    "remote_spend_usd": 0.0,
+    "tracked_runs_allowed": 0,
+    "execution_mode": "zero_slot_local_exact_arithmetic_and_lean"
+  },
+  "quarantined_commits_forbidden_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "pinned_upstream_blobs": {
+    "B1_handoff": {
+      "commit": "066377ea918821b2454e526ded3809ab98d1028a",
+      "repo_path": "exploratory/wave25_B1_ks_geom_fi_screen/b1_to_b2_handoff.json",
+      "snapshot_relpath": "inputs/b1_to_b2_handoff.json",
+      "bytes": 124907,
+      "sha256": "142e3ff76f154ac7cb28faf4210bbea83fded77785b698a1e6d3461862aacd1b"
+    },
+    "B1_results": {
+      "commit": "066377ea918821b2454e526ded3809ab98d1028a",
+      "repo_path": "exploratory/wave25_B1_ks_geom_fi_screen/results.json",
+      "snapshot_relpath": "inputs/b1_results.json",
+      "bytes": 164525,
+      "sha256": "7486b2bec4a1f713d477a1b513a3fe6a9057fbe01022c7050ab07db320ffb93e"
+    },
+    "B1b_handoff": {
+      "commit": "3c81f81b27250e5a2b4920796e80411b5b11764d",
+      "repo_path": "exploratory/wave25_B1b_moritz_trilayer_screen/b1b_to_b2_handoff.json",
+      "snapshot_relpath": "inputs/b1b_to_b2_handoff.json",
+      "bytes": 72112,
+      "sha256": "bbb78f428d014a9a4d165ef5c48e52717ee0a07c2ded032a8f68343068faf1c8"
+    },
+    "B1b_results": {
+      "commit": "3c81f81b27250e5a2b4920796e80411b5b11764d",
+      "repo_path": "exploratory/wave25_B1b_moritz_trilayer_screen/results.json",
+      "snapshot_relpath": "inputs/b1b_results.json",
+      "bytes": 219064,
+      "sha256": "8060b40030252a19720afb90b24915e5075608eae3a0812ae99e00221247dee8"
+    },
+    "B1b_bridge": {
+      "commit": "3c81f81b27250e5a2b4920796e80411b5b11764d",
+      "repo_path": "exploratory/wave25_B1b_moritz_trilayer_screen/sl4z_bridge_ks74_4_04.json",
+      "snapshot_relpath": "inputs/sl4z_bridge_ks74_4_04.json",
+      "bytes": 2646,
+      "sha256": "d6fcedc1a3d5d58a98e2e02cc1c60b0feef1c2e7e69bb12b5b8087b9b04b0a2e"
+    },
+    "B2_b1b_eval": {
+      "commit": "59b5c98c08a9f459918e2a3d4a25635c475a1784",
+      "repo_path": "exploratory/wave25_B2_ks_pfv_chirality/b1b_handoff_evaluated.json",
+      "snapshot_relpath": "inputs/b1b_handoff_evaluated.json",
+      "bytes": 242810,
+      "sha256": "b72cf93d0bcaef67a7077be952fa8c427f3faca8fa7f4730902777b03f4a9f0b"
+    },
+    "B2_b1_eval": {
+      "commit": "59b5c98c08a9f459918e2a3d4a25635c475a1784",
+      "repo_path": "exploratory/wave25_B2_ks_pfv_chirality/b1_handoff_evaluated.json",
+      "snapshot_relpath": "inputs/b1_handoff_evaluated.json",
+      "bytes": 203509,
+      "sha256": "dcd33c18268fd10d19fae780bfc87a3fa5b194427b7e77146e5ad191066ac4f3"
+    }
+  },
+  "primary_sources": [
+    "arXiv:0707.0298v2 (Franco-Hanany-Krefl-Park-Uranga-Vegh: Dimers and Orientifolds)",
+    "arXiv:0711.3389 (Blumenhagen-Moster-Plauschinn: Moduli Stabilisation vs Chirality)",
+    "arXiv:0805.1573 (Collinucci-Denef-Esole: D-brane Deconstructions in IIB Orientifolds / Whitney Branes)",
+    "arXiv:1010.4029v1 (Franco-Torroba: Gauge theories from D7-branes over vanishing 4-cycles)",
+    "arXiv:1206.5237v1 (Cicoli-Krippendorf-Mayrhofer-Quevedo-Valandro: D-Branes at del Pezzo Singularities)",
+    "arXiv:1210.7799v2 (Garcia-Etxebarria-Heidenreich-Wrase: New N=1 dualities from orientifold transitions I)",
+    "arXiv:1304.0022v2 (Cicoli-Krippendorf-Mayrhofer-Quevedo-Valandro: D3/D7 Branes at Singularities)",
+    "arXiv:1307.0466v2 (Bianchi-Inverso-Morales-Pacifici: Unoriented Quivers with Flavour)",
+    "arXiv:1307.1701v2 (Garcia-Etxebarria-Heidenreich-Wrase: New N=1 dualities from orientifold transitions II)",
+    "arXiv:1706.06128v3 (Cicoli-Garcia-Etxebarria-Mayrhofer-Quevedo-Shukla-Valandro: Global Orientifolded Quivers)",
+    "arXiv:2009.11291v2 (Argurio-Bertolini-Franco-Garcia-Valdecasas-Meynet-Pasternak-Tatitscheff: Dimers, Orientifolds and Anomalies)",
+    "arXiv:2106.11964v2 (Cicoli-Garcia-Etxebarria-Quevedo-Schachner-Shukla-Valandro: The Standard Model Quiver in dS)",
+    "arXiv:2611.05480v1 (Freed-Witten B* = (1/2)[R] integrality theorem)"
+  ],
+  "probes": {
+    "P1": {
+      "title": "Pin Verification + Exhaustive Case I (s_is_o7=True) Audit on 20/20 B1/B1b Marked Rays AND All Alternate Eq. (4.65) Rays across All 5 B1b det=1 Champions (@voxel #1375)",
+      "required_for_certification": true,
+      "pass_criterion": "All 7/7 upstream blobs pass SHA-256 verification and clean ancestry; all 20/20 previously marked rays and all alternate Eq. (4.65) parity-matching candidate rays (P2/dP1/F0 stars) across all 5 B1b det=1 champions are exhaustively tested for targeted FRST, point-contraction, O5-freeness, pairwise O7-disjointness, and exact Lefschetz h21+=0."
+    },
+    "P2": {
+      "title": "Universal Perturbative Flavor-D7 Quiver Audit across Case II dP0, Case II dP1, and O7-Disjoint F0 (4 isolated O3s)",
+      "required_for_certification": true,
+      "pass_criterion": "Exact anomaly, symmetric-tensor exotic, generation-count, and RPV classification over arbitrary perturbative flavor-D7 multiplicities (M_i) and gauge ranks (N_i) for Case II dP0 (1307.0466v2 Table 1), Case II dP1 (1010.4029v1 s4.1, 2009.11291v2 Eq. 4.10), and O7-disjoint F0 (1307.1701v2 Table 1, Phases I & II)."
+    },
+    "P3": {
+      "title": "Global D7-Tadpole Mobility, Sole-K3 O7 Rigidity/Deformation, Whitney Tadpole, and E3-Instanton Interference across All 5 B1b det=1 Champions",
+      "required_for_certification": true,
+      "pass_criterion": "Exact Braun Hodge numbers h=(h0,h1,h2) for all active toric divisors and all O7 components, exact proof of rigid vs mobile O7 decomposition, exact linear equivalence of 8[O7_K3], and exact E3-instanton intersection & chirality-vs-stabilization clash quantification."
+    },
+    "P4": {
+      "title": "Torsion-Free det=1 (Br(X)=0) Freed-Witten B*=(1/2)[R] Quantization and Geometric-Regime Magnetized-D7 Feasibility on KS_74_4_04, KS_74_4_05, KS_74_4_28",
+      "required_for_certification": true,
+      "pass_criterion": "Independent SNF verification of mirror_lattice_index=1 (Br(X)=0), exact Spin/non-Spin FW half-integrality on F0 vs P2 vs dP1 and all 17 O7 + 56-58 rigid E3 divisors, and exact evaluation of geometric-regime magnetized D7 intersections on the sole mobile K3 divisor."
+    },
+    "P5": {
+      "title": "Pure-Init Lean 4.36.0 Machine-Checked Certification (B7FlavorD7Audit.lean)",
+      "required_for_certification": true,
+      "pass_criterion": ">= 22 Pure-Init Lean 4.36.0 theorems with 0 imports, 0 warnings, 0 forbidden tokens/sorry/admit/native_decide, axioms subset of {propext, Classical.choice, Quot.sound}, and >= 8 live kernel mutations all rejected."
+    },
+    "P6": {
+      "title": "Packaging, Reproducibility, Visual Figure Inspection, Tamper Tests, and Byte-Identical Scratch Mirror",
+      "required_for_certification": true,
+      "pass_criterion": "reproduce.py --check PASS in both git worktree and .git-less mirror, >= 20 pytest -p no:cacheprovider -W error tests passing (including every-leaf handoff tamper tests), Arial-only 300-dpi PNG+PDF visually inspected, strict RFC-8259 JSON, zero banned tokens/control bytes/secrets, diff -r mirror exit 0."
+    }
+  },
+  "verdict_classes": [
+    "FLAVOR_D7_C2C4_CANDIDATE_CERTIFIED",
+    "CONDITIONAL_CASE_I_OR_FLAVOR_D7_OPEN",
+    "OBSTRUCTED_SCOPED_DET1_CHIRAL_C2C4",
+    "INCOMPLETE"
+  ],
+  "allowed_probe_grades": [
+    "VERIFIED_PASS",
+    "PASS_CONDITIONAL",
+    "OBSTRUCTED_SCOPED",
+    "FAIL",
+    "OPEN"
+  ],
+  "link3_full_pass_claimed": false,
+  "link4_gate5_claimed": false
+}
