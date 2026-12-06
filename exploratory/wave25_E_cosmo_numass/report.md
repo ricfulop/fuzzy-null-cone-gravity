@@ -2071,3 +2071,19 @@ Tests. 377 passed under -W error with 0 skipped, against 369 at D118: seven M35 
 Still open in this slice: M36, M37, M40 and M41, each for calcite's review in gate order.
 
 Commands from this folder: OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (377 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, fifty-ninth commit (E-cosmo D120)
+
+Calcite ruled on #11605 that M36 runs alone, on D119 at 52e90d60, with the global label() switch. The two in-box survival branches of label, UNRESOLVED_CONTACT and UNRESOLVED_CONVENTION, return SURVIVES_OSC_LCDM for the M36 run only, for every caller of label: point and interval endpoints, exact edges and partition probes. The switch _BLANKET_SURVIVAL is set by run_checks for the M36 run only, and blanket_survival returns the verdict unchanged outside it. The guards, the floor and box checks, the DE return and the strict kill are unchanged, and the existing check set is kept.
+
+Measured on 52e90d60 plus this change: the gate's 18 changed-at-freeze fixtures flip to SURVIVES_OSC_LCDM, namely B03, B11, B13, I02, I13, I17, I41, I43.p5 to I43.p8, R06, R07, R08, R12, R18, R19 and R20. I41 is read by no runner check, so its flip (UNRESOLVED_INTERVAL to SURVIVES_OSC_LCDM) is captured by a direct outcome assertion in the suite.
+
+Kill set: T17, T24, T31_partition, T32, T33, points and rows. T32 and T33 each see an NO S_max edge flip, S_max(NO, 0.0225) and S_max(NO, 0.022), which check_edges reads as SURVIVES_OSC_LCDM where the gate expects UNRESOLVED_CONVENTION. The changed record blocks are edges, intervals, partition and subregions. T34_gap_claim fails at the baseline too, so it is not a kill. No check is added.
+
+Results sha256 adc908647f721ad54bf145fc04e6263084ecd68187fac9b0982511e07b1b0a68 (was 0af3f47f8475a184ec5c262882f26a4a25d6a9dfaed4003cbe13f475594408c5). The regenerated record differs from the committed D119 record only in the decision, the open list and the M36 mutant entry (kills and expected both T17, T24, T31_partition, T32, T33, points and rows, as_expected true). Gate design_gate_v2_9.json is unchanged.
+
+Tests. 385 passed under -W error with 0 skipped, against 377 at D119: seven M36 tests (the switch and the identity when off; the branch mapping at the survival edge, just above and below it, at the kill sum, at the central and box floors, and for DE; the 18 flips, checked against the gate's two changed-at-freeze lists; B03, B11 and B13; I41 by a direct outcome; the measured kill set with the gate and the switch unchanged; the four changed blocks and the mutant entry) and one kill-table case. The T31_partition measured-mutant test is renamed to ten mutants, with M36 added to its list.
+
+Still open in this slice: M37, M40 and M41, each for calcite's ruling in gate order.
+
+Commands from this folder: OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (385 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.

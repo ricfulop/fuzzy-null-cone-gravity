@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D119).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D120).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -927,6 +927,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M32", ["T28", "T6"]),
     ("M34", ["T28"]),
     ("M35", ["points"]),
+    ("M36", ["T17", "T24", "T31_partition", "T32", "T33", "points", "rows"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -3989,6 +3990,144 @@ def test_M35_moves_no_record_and_its_mutant_entry_is_the_points_kill(gates):
     assert rp.MUTANTS["M35"][0] == "f60_decision" and rp.KILLED_BY["M35"] == M35_KILLS
 
 
+# ---------------------------------------------------------------- M36, the blanket survival of in-box survival points (D120)
+
+# calcite #11605 approves D120: M36 alone on D119 52e90d60, with the global label() switch for the M36 run only. The two in-box
+# survival branches of label, UNRESOLVED_CONTACT (an exact survival edge, or a lightest contact) and UNRESOLVED_CONVENTION (above the
+# survival edge), return SURVIVES_OSC_LCDM for every caller: point and interval endpoints, exact edges and partition probes. The
+# guards, the floor and box checks, the DE return and the strict kill are unchanged. Measured: the gate's 18 changed-at-freeze
+# fixtures flip, I41 included. The kill set is T17, T24, T31_partition, T32, T33, points and rows; T32 and T33 each see an NO S_max
+# edge flip, at 0.0225 and 0.022 eV. The changed blocks are edges, intervals, partition and subregions. T34_gap_claim fails at the
+# baseline too, so it is not a kill. No check is added. I41 is read by no runner check, so a direct outcome assertion captures it.
+M36_FLIPS = ["B03", "B11", "B13", "I02", "I13", "I17", "I41", "I43.p5", "I43.p6", "I43.p7", "I43.p8",
+             "R06", "R07", "R08", "R12", "R18", "R19", "R20"]
+M36_KILLS = ["T17", "T24", "T31_partition", "T32", "T33", "points", "rows"]
+M36_BLOCKS = ["edges", "intervals", "partition", "subregions"]
+
+
+def _m36_on():
+    return rp._BLANKET_SURVIVAL.set(True)
+
+
+def _m36_off(token):
+    rp._BLANKET_SURVIVAL.reset(token)
+
+
+def test_M36_the_switch_is_off_outside_a_run_and_the_branch_mapping_is_the_identity_when_off():
+    assert rp._BLANKET_SURVIVAL.get() is False
+    assert rp.blanket_survival("UNRESOLVED_CONTACT") == "UNRESOLVED_CONTACT"
+    assert rp.blanket_survival("UNRESOLVED_CONVENTION") == "UNRESOLVED_CONVENTION"
+    token = _m36_on()
+    try:
+        assert rp._BLANKET_SURVIVAL.get() is True
+        assert rp._F60_DECISION.get() is False and rp._JOINT_GUARD_HI.get() is False   # M36 leaves the other switches alone
+        assert rp.blanket_survival("UNRESOLVED_CONTACT") == "SURVIVES_OSC_LCDM"
+        assert rp.blanket_survival("UNRESOLVED_CONVENTION") == "SURVIVES_OSC_LCDM"
+    finally:
+        _m36_off(token)
+    assert rp._BLANKET_SURVIVAL.get() is False
+
+
+def test_M36_maps_the_two_in_box_survival_branches_and_keeps_the_other_returns(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    d = F(1, 10 ** 6)
+    e = F(1, 10 ** 9)
+    # (name, verdict under the gate, verdict under M36): the sums sit at the survival edge, just above and below it, at the kill
+    # sum, and just below the central and box floors at lightest mass 0
+    cases = [("survival", "UNRESOLVED_CONTACT", "SURVIVES_OSC_LCDM"),
+             ("survival+d", "UNRESOLVED_CONVENTION", "SURVIVES_OSC_LCDM"),
+             ("survival-d", "SURVIVES_OSC_LCDM", "SURVIVES_OSC_LCDM"),
+             ("kill_sum+d", "KILLED_OSC_95", "KILLED_OSC_95"),
+             ("central_floor-e", "MARGINAL_OSC", "MARGINAL_OSC"),
+             ("box_floor-e", "FAIL_OSC", "FAIL_OSC")]
+    for o in ("NO", "IO"):
+        t = th[o]
+        sums = {"survival": t["survival"], "survival+d": t["survival"] + d, "survival-d": t["survival"] - d,
+                "kill_sum+d": t["kill_sum"] + d, "central_floor-e": rp.SUM_ONLY_F60[(o, "best")] - e,
+                "box_floor-e": rp.SUM_ONLY_F60[(o, "min")] - e}
+        for name, want_base, want_m36 in cases:
+            assert rp.label(sums[name], o, None, th) == want_base, (o, name)
+            token = _m36_on()
+            try:
+                assert rp.label(sums[name], o, None, th) == want_m36, (o, name)
+            finally:
+                _m36_off(token)
+        assert rp.label(t["survival"], o, None, th, cosmology="DE") == "UNRESOLVED_DE"   # DE returns before the two branches
+        token = _m36_on()
+        try:
+            assert rp.label(t["survival"], o, None, th, cosmology="DE") == "UNRESOLVED_DE"
+        finally:
+            _m36_off(token)
+
+
+def test_M36_flips_exactly_the_gate_18_fixtures_with_I41_included(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    assert sorted(gate29["changed_at_freeze_v2_7"]["M36"]) == M36_FLIPS
+    assert sorted(gate29["changed_at_freeze_v2_8"]["M36"]) == M36_FLIPS   # the gate's own lists name the same 18 fixtures
+    base = _all_outcomes(gate29, th)
+    token = _m36_on()
+    try:
+        m36 = _all_outcomes(gate29, th)
+    finally:
+        _m36_off(token)
+    assert sorted(i for i in base if base[i] != m36[i]) == M36_FLIPS
+    assert all(m36[i] == "SURVIVES_OSC_LCDM" for i in M36_FLIPS)
+
+
+def test_M36_maps_the_convention_point_B03_and_the_lightest_contacts_B11_and_B13(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    pts = {p["id"]: p for p in gate29["box_fixtures"]}
+    ids = ("B03", "B11", "B13")
+    base = {i: rp.point_outcome(pts[i], th)[0] for i in ids}
+    token = _m36_on()
+    try:
+        m36 = {i: rp.point_outcome(pts[i], th)[0] for i in ids}
+    finally:
+        _m36_off(token)
+    assert base == {"B03": "UNRESOLVED_CONVENTION", "B11": "UNRESOLVED_CONTACT", "B13": "UNRESOLVED_CONTACT"}
+    assert m36 == {"B03": "SURVIVES_OSC_LCDM", "B11": "SURVIVES_OSC_LCDM", "B13": "SURVIVES_OSC_LCDM"}
+
+
+def test_M36_captures_I41_by_a_direct_outcome_assertion_because_no_runner_check_reads_it(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    fx = next(f for f in gate29["interval_fixtures"] if f["id"] == "I41")
+    assert rp.interval_outcome(fx, th)[0] == "UNRESOLVED_INTERVAL"
+    token = _m36_on()
+    try:
+        assert rp.interval_outcome(fx, th)[0] == "SURVIVES_OSC_LCDM"
+    finally:
+        _m36_off(token)
+    assert rp.interval_outcome(fx, th)[0] == "UNRESOLVED_INTERVAL"
+
+
+def test_M36_fails_the_measured_kill_set_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    base_fails, _ = rp.run_checks(gate28, gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M36")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M36_KILLS
+    for name in rp.KILL_CHECKS:
+        if name not in M36_KILLS:
+            assert fails[name] == [], name
+    assert fails["T34_gap_claim"] == base_fails["T34_gap_claim"]   # T34_gap_claim fails at the baseline too, so it is not a kill
+    assert fails["T32"] == ["S_max(NO, 0.0225): edge label SURVIVES_OSC_LCDM, gate says UNRESOLVED_CONVENTION"]
+    assert fails["T33"] == ["S_max(NO, 0.022): edge label SURVIVES_OSC_LCDM, gate says UNRESOLVED_CONVENTION"]
+    assert rp._BLANKET_SURVIVAL.get() is False    # run_checks resets the switch
+
+
+def test_M36_changes_only_the_edges_intervals_partition_and_subregion_blocks_and_its_mutant_entry_is_the_kill_set(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    _, under = rp.run_checks(gate28, gate29, "M36")
+    assert sorted(k for k in set(base) | set(under) if base.get(k) != under.get(k)) == M36_BLOCKS
+    assert rp.MUTANTS["M36"][0] == "blanket_survival" and rp.KILLED_BY["M36"] == M36_KILLS
+
+
 # ---------------------------------------------------------------- M18, the fixed-lightest box-range checks removed (D100)
 
 # The gate's M18 line is classify_interval with no box-range check, and the endpoints read without the box. calcite #8375
@@ -4187,8 +4326,9 @@ PARTITION_PROBE_CELLS = {"I19.p2": 1, "I19.p3": 3, "I43.p2": 1, "I43.p3": 3, "I4
 # The only mutants whose labels move at a breakpoint or a probe, measured at D102, with M20 added at D106 (I19.p2, I43.p2 and
 # I43.p9 move under it) and M21 at D107 (its probes I19.p1 to I43.p10 and the outside neighbours of its edges move under it).
 # M28 (D114) joins at D114: its non-strict 3x guard raises at I19's lowest breakpoint, 0.0675, which is exactly 3 x lightest.
+# M36 (D120) joins: its blanket survival moves the I43 cells and the S_max edge neighbour that the partition check reads.
 # Every other mutant passes this check.
-PARTITION_MEASURED_FAILS = ["M1", "M15", "M19", "M2", "M20", "M21", "M28", "M4", "M8"]
+PARTITION_MEASURED_FAILS = ["M1", "M15", "M19", "M2", "M20", "M21", "M28", "M36", "M4", "M8"]
 
 
 def _partition_record(gate28, th=None):
@@ -4277,7 +4417,7 @@ def test_T31_partition_fails_when_an_expect_moves_and_writes_nothing(gates):
     assert gate28 == before                                                             # the check reads and writes nothing
 
 
-def test_T31_partition_kills_exactly_the_nine_mutants_it_measures(gates):
+def test_T31_partition_kills_exactly_the_ten_mutants_it_measures(gates):
     gate28, gate29 = gates
     measured = sorted(m for m in rp.MUTANTS if rp.run_checks(gate28, gate29, m)[0]["T31_partition"])
     assert measured == PARTITION_MEASURED_FAILS

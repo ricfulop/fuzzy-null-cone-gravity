@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D119).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D120).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -55,7 +55,7 @@ Scope so far:
     gates by reference (D50), never as a decimal: each record equals its gate entry, rebuilds its radicands and certified
     bracket, and no bracket or long decimal appears in the handoff. It kills M5 and M24, the two mutants it measures.
 
-Outside this work (later slices): mutants M36 to M37, M40 and M41 (M1 to M35, M38, M39 and M42 are registered).
+Outside this work (later slices): mutants M37, M40 and M41 (M1 to M36, M38, M39 and M42 are registered).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
 bracket, and a bracket is used only when Rule E certifies it. Importing this module writes nothing.
@@ -212,6 +212,11 @@ _JOINT_GUARD_HI = contextvars.ContextVar("e_cosmo_joint_guard_hi", default=False
 # arguments, floor_sign, the enclosures, T21, T22, the reporting and the handoff keep Rule E. False outside a run; run_checks sets it
 # for the M35 run only.
 _F60_DECISION = contextvars.ContextVar("e_cosmo_f60_decision", default=False)
+# D120: the M36 switch of the run in progress (calcite #11605: M36 alone on D119 52e90d60, the global label() switch). The two
+# in-box survival branches of label, UNRESOLVED_CONTACT and UNRESOLVED_CONVENTION, return SURVIVES_OSC_LCDM instead, for every caller
+# of label: point and interval endpoints, exact edges and partition probes. The guards, the floor and box checks, the DE return and
+# the strict kill are unchanged. False outside a run; run_checks sets it for the M36 run only.
+_BLANKET_SURVIVAL = contextvars.ContextVar("e_cosmo_blanket_survival", default=False)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
@@ -342,6 +347,9 @@ MUTANTS = {
     "M35": ("f60_decision", "the decision floors at lightest mass 0 (the min and best corners, read by box_sign for a Fraction sum) "
                             "are the 60-decimal F60 strings used as exact constants, not Rule E; floor_sign, the enclosures, T21, "
                             "T22, the reporting and the handoff are unchanged"),
+    "M36": ("blanket_survival", "the in-box survival branches of label, UNRESOLVED_CONTACT and UNRESOLVED_CONVENTION, return "
+                                "SURVIVES_OSC_LCDM for every caller of label (the guards, the floor and box checks, the DE return and "
+                                "the strict kill are unchanged)"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -430,7 +438,13 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              # M35 (D119): measured under the mutant (calcite #11434, option (a)); not a gate name. Its four label flips are B27 and
              # B29, FAIL_OSC to MARGINAL_OSC, and B28 and B30, MARGINAL_OSC to SURVIVES_OSC_LCDM, the four sum-only floors' F60 sums.
              # The measured kill set is points alone. No check record moves. T34_gap_claim fails at the baseline too, so it is not a kill.
-             "M35": ["points"]}
+             "M35": ["points"],
+             # M36 (D120): measured under the mutant (calcite #11605: M36 alone on D119, the global label() switch); not a gate name.
+             # Its 18 fixture flips are the gate's changed-at-freeze list: B03, B11, B13, I02, I13, I17, I41, I43.p5 to I43.p8, R06, R07,
+             # R08, R12, R18, R19 and R20. The measured kill set is T17, T24, T31_partition, T32, T33, points and rows: T32 and T33 each see
+             # an NO S_max edge flip, at 0.0225 and 0.022 eV. The changed record blocks are edges, intervals, subregions and partition.
+             # T34_gap_claim fails at the baseline too, so it is not a kill.
+             "M36": ["T17", "T24", "T31_partition", "T32", "T33", "points", "rows"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes. T6 joined at D91 with M10:
 # no mutant before M10 changes a guard, so no kill set before D91 changes. T16 joined at D95 with M16: no mutant before M16
@@ -458,6 +472,9 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
 # M34 (D118) adds no check either: T28 already reads I42 and the M34 control, and the joint guard switch is off outside an M34 run.
 # M35 (D119) adds no check either: points already reads B27 to B30, the four sum-only fixtures that it moves, and the F60 switch is off
 # outside an M35 run.
+# M36 (D120) adds no check either: its kills are read by checks that KILL_CHECKS already holds (T17, T24, T31_partition, T32, T33,
+# points and rows), and the blanket survival switch is off outside an M36 run. I41 moves too, and no runner check reads it; the suite
+# captures its flip by a direct outcome assertion (calcite #11605).
 KILL_CHECKS =("constants", "rule_b", "T6", "T16", "T31", "T31_partition", "T31_handoff", "T32", "T33", "points", "rows",
                "T34", "T28", "T17", "T24", "T22", "T14", "T23")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -859,6 +876,12 @@ def three_x_rejects(s, lightest):
     return sign < 0 or (sign == 0 and _NONSTRICT_3X.get())
 
 
+def blanket_survival(verdict):
+    """M36 (D120): the survival verdict in place of an in-box UNRESOLVED_CONTACT or UNRESOLVED_CONVENTION (the two verdicts that
+    label passes here), when run_checks sets _BLANKET_SURVIVAL for the M36 run only; otherwise the verdict unchanged."""
+    return "SURVIVES_OSC_LCDM" if _BLANKET_SURVIVAL.get() else verdict
+
+
 def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gate", central_closed=False, box=True):
     """Gate rules.evaluation_order, steps 1 to 8, for one sum.
 
@@ -879,6 +902,8 @@ def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gat
     the M20 run only; the 3x guard, the input guards and the kill and survival thresholds stay exact.
     _POINT_RULE2_RAISE (M21, D107) makes the rule 2 box rejection raise for the M21 run only. The interval and joint callers
     never reach it, because they call label only on sums inside the box.
+    _BLANKET_SURVIVAL (M36, D120) returns SURVIVES_OSC_LCDM in place of UNRESOLVED_CONTACT and UNRESOLVED_CONVENTION, for the M36
+    run only, for every caller of label (blanket_survival).
     """
     one_of("ordering", ordering, ORDERINGS)
     one_of("cosmology", cosmology, COSMOLOGIES)
@@ -930,9 +955,9 @@ def label(s, ordering, lightest, th, cosmology="LCDM", closed=True, contact="gat
         return "KILLED_OSC_95"
     if contact == "gate":
         if sign_diff(s, t["survival"]) == 0 or contact_by_lightest:
-            return "UNRESOLVED_CONTACT"
+            return blanket_survival("UNRESOLVED_CONTACT")
     if sign_diff(s, t["survival"]) > 0:
-        return "UNRESOLVED_CONVENTION"
+        return blanket_survival("UNRESOLVED_CONVENTION")
     return "SURVIVES_OSC_LCDM"
 
 
@@ -2415,9 +2440,11 @@ def run_checks(gate28, gate29, mutant=None):
     malformed_token = _MALFORMED_UNRESOLVED.set(kind == "malformed_unresolved")   # M32 (D117): malformed bounds return UNRESOLVED_INTERVAL, M32 only
     joint_guard_token = _JOINT_GUARD_HI.set(kind == "joint_guard_hi")   # M34 (D118): the joint 3x guard reads lightest_hi, M34 only
     f60_token = _F60_DECISION.set(kind == "f60_decision")   # M35 (D119): box_sign compares the decision floors with F60 constants, M35 only
+    blanket_token = _BLANKET_SURVIVAL.set(kind == "blanket_survival")   # M36 (D120): label maps the in-box survival branches, M36 only
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _BLANKET_SURVIVAL.reset(blanket_token)
         _F60_DECISION.reset(f60_token)
         _JOINT_GUARD_HI.reset(joint_guard_token)
         _MALFORMED_UNRESOLVED.reset(malformed_token)
@@ -2567,6 +2594,8 @@ def _run_checks(gate28, gate29, mutant=None):
             pass                     # M34 (D118): classify_joint's 3x guard reads the joint guard switch, which run_checks sets
         elif kind == "f60_decision":
             pass                     # M35 (D119): box_sign reads the F60 switch, which run_checks sets
+        elif kind == "blanket_survival":
+            pass                     # M36 (D120): label reads the blanket survival switch, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -2658,7 +2687,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D119",
+        "decision": "D120",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -2686,7 +2715,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M36, M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M26, M27, M28, M29, M30, M31, M32, M33, M34, M35, M38, M39 and M42 are "
+        "open_in_slice_1": ["M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M26, M27, M28, M29, M30, M31, M32, M33, M34, M35, M36, M38, M39 and M42 are "
                             "registered)"],
     }
 
