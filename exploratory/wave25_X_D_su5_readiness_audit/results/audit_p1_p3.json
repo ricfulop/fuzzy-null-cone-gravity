@@ -1,0 +1,349 @@
+{
+  "P1": {
+    "bad_json": [],
+    "banned_hits": [],
+    "control_byte_hits": [],
+    "erratum51_findings": {
+      "design_gate_pilot_overall_prose_omits_stress_and_su3": true,
+      "has_overall_grade_flip_test": false,
+      "has_separate_verdict_py": false
+    },
+    "gate_immutable": true,
+    "grade": "AMENDED",
+    "input_sha256_checks": {
+      "calibration.json": {
+        "actual": "d9263a7f72353084c62ed0dd706cc1798f3c2e3d0a36483cacf35afb64500dcf",
+        "expected": "d9263a7f72353084c62ed0dd706cc1798f3c2e3d0a36483cacf35afb64500dcf",
+        "match": true
+      },
+      "design_gate.json": {
+        "actual": "9fb971ad1bd10c55ec1719f4e7356d1a410020b2e73ab4b0a113d3c1fdbb1b11",
+        "expected": "9fb971ad1bd10c55ec1719f4e7356d1a410020b2e73ab4b0a113d3c1fdbb1b11",
+        "match": true
+      },
+      "next_step.md": {
+        "actual": "5c602db44a8b4aa823fd65865fa4b1afa5cf5b1a70793ba9a7c892fa67253d62",
+        "expected": "5c602db44a8b4aa823fd65865fa4b1afa5cf5b1a70793ba9a7c892fa67253d62",
+        "match": true
+      },
+      "results.json": {
+        "actual": "176eebac4fafa50050717cbd19e6f9eb1af12bbbe76905edfe77d173eb91a5d3",
+        "expected": "176eebac4fafa50050717cbd19e6f9eb1af12bbbe76905edfe77d173eb91a5d3",
+        "match": true
+      },
+      "runtime_projection.json": {
+        "actual": "f09da91a57d80d8088476deb91fb93e5ad1fd057e449835fb6d9d94221158fc4",
+        "expected": "f09da91a57d80d8088476deb91fb93e5ad1fd057e449835fb6d9d94221158fc4",
+        "match": true
+      },
+      "su4.json": {
+        "actual": "5d9f9cb3f4ea684533d6e22909279a7138c352905678d28483b095a5d748e075",
+        "expected": "5d9f9cb3f4ea684533d6e22909279a7138c352905678d28483b095a5d748e075",
+        "match": true
+      }
+    },
+    "no_results_at_freeze": true,
+    "quarantine_clean": {
+      "audit_base": true,
+      "target_final": true,
+      "target_gate": true
+    },
+    "target_file_count": 8,
+    "target_pytest_pass": true,
+    "target_pytest_summary": "30 passed"
+  },
+  "P2": {
+    "alternatives": {
+      "pilot_14_30_setting": {
+        "D_law_dense_cubic": {
+          "c_s_per_sweep": 1.2455585399466664,
+          "n_post_burn": 363,
+          "tau_star_qualify": null,
+          "tau_star_snr5": 1.9780358969266538
+        },
+        "D_law_q34_spread_central": {
+          "c_s_per_sweep": 0.961631554210203,
+          "n_post_burn": 647,
+          "tau_star_qualify": 4.0,
+          "tau_star_snr5": 3.5255901523734026
+        }
+      },
+      "pilot_single_setting_40min": {
+        "D_law_dense_cubic": {
+          "c_s_per_sweep": 0.6227792699733332,
+          "n_post_burn": 3253,
+          "tau_star_qualify": 20.3,
+          "tau_star_snr5": 17.726035186508003
+        },
+        "D_law_q34_spread_central": {
+          "c_s_per_sweep": 0.4808157771051015,
+          "n_post_burn": 4391,
+          "tau_star_qualify": 27.4,
+          "tau_star_snr5": 23.927150477699552
+        }
+      }
+    },
+    "boundaries": {
+      "D_law_dense_cubic": {
+        "n_post_burn_7_15": 1326,
+        "tau_star_qualify": 8.25,
+        "tau_star_snr5": 7.225552615219678
+      },
+      "D_law_q34_spread_central": {
+        "n_post_burn_7_15": 1895,
+        "tau_star_qualify": 11.8,
+        "tau_star_snr5": 10.326110260815453
+      }
+    },
+    "c5_s_per_sweep": {
+      "D_law_dense_cubic": 0.6227792699733332,
+      "D_law_q23": 0.3101052937818949,
+      "D_law_q34_commuting": 0.41969997251477553,
+      "D_law_q34_spread_central": 0.4808157771051015,
+      "N_law_planning_cubic": 0.2969642972819009
+    },
+    "exponents": {
+      "q23": 1.516436440823567,
+      "q34_commuting": 2.160321272453005,
+      "q34_spread": 2.449561788164611
+    },
+    "grade": "VERIFIED_PASS",
+    "max_rel_diff": 0.0,
+    "mismatches": [],
+    "phi5": {
+      "law_A_commuting": 0.38094927040134796,
+      "law_A_spread": 0.3920130074728284,
+      "law_B_commuting": 0.41089283419649636,
+      "law_B_spread": 0.4213157867613036
+    },
+    "pilot_rows_7_15": [
+      {
+        "block_size": 117,
+        "c5_s_per_sweep": 0.3101052937818949,
+        "cost_law": "D_law_q23",
+        "n_post_burn": 3269,
+        "snr": 8.756295803708559,
+        "sweeps_per_chunk": 3869,
+        "tau_scenario": "measured_su4_spread",
+        "verdict": "QUALIFIES"
+      },
+      {
+        "block_size": 400,
+        "c5_s_per_sweep": 0.3101052937818949,
+        "cost_law": "D_law_q23",
+        "n_post_burn": 3269,
+        "snr": 4.718742065125042,
+        "sweeps_per_chunk": 3869,
+        "tau_scenario": "stress_20",
+        "verdict": "MARGINAL"
+      },
+      {
+        "block_size": 653,
+        "c5_s_per_sweep": 0.3101052937818949,
+        "cost_law": "D_law_q23",
+        "n_post_burn": 3269,
+        "snr": 3.6939747171840365,
+        "sweeps_per_chunk": 3869,
+        "tau_scenario": "measured_su3",
+        "verdict": "BLOCKED-MIXING"
+      },
+      {
+        "block_size": 117,
+        "c5_s_per_sweep": 0.41969997251477553,
+        "cost_law": "D_law_q34_commuting",
+        "n_post_burn": 2259,
+        "snr": 7.278989276573557,
+        "sweeps_per_chunk": 2859,
+        "tau_scenario": "measured_su4_spread",
+        "verdict": "QUALIFIES"
+      },
+      {
+        "block_size": 400,
+        "c5_s_per_sweep": 0.41969997251477553,
+        "cost_law": "D_law_q34_commuting",
+        "n_post_burn": 2259,
+        "snr": 3.922625920930453,
+        "sweeps_per_chunk": 2859,
+        "tau_scenario": "stress_20",
+        "verdict": "BLOCKED-MIXING"
+      },
+      {
+        "block_size": 653,
+        "c5_s_per_sweep": 0.41969997251477553,
+        "cost_law": "D_law_q34_commuting",
+        "n_post_burn": 2259,
+        "snr": 3.0707508011468025,
+        "sweeps_per_chunk": 2859,
+        "tau_scenario": "measured_su3",
+        "verdict": "BLOCKED-MIXING"
+      },
+      {
+        "block_size": 117,
+        "c5_s_per_sweep": 0.4808157771051015,
+        "cost_law": "D_law_q34_spread_central",
+        "n_post_burn": 1895,
+        "snr": 6.666802218530824,
+        "sweeps_per_chunk": 2495,
+        "tau_scenario": "measured_su4_spread",
+        "verdict": "QUALIFIES"
+      },
+      {
+        "block_size": 400,
+        "c5_s_per_sweep": 0.4808157771051015,
+        "cost_law": "D_law_q34_spread_central",
+        "n_post_burn": 1895,
+        "snr": 3.592720115180045,
+        "sweeps_per_chunk": 2495,
+        "tau_scenario": "stress_20",
+        "verdict": "BLOCKED-MIXING"
+      },
+      {
+        "block_size": 653,
+        "c5_s_per_sweep": 0.4808157771051015,
+        "cost_law": "D_law_q34_spread_central",
+        "n_post_burn": 1895,
+        "snr": 2.8124905087478917,
+        "sweeps_per_chunk": 2495,
+        "tau_scenario": "measured_su3",
+        "verdict": "BLOCKED-MIXING"
+      },
+      {
+        "block_size": 117,
+        "c5_s_per_sweep": 0.6227792699733332,
+        "cost_law": "D_law_dense_cubic",
+        "n_post_burn": 1326,
+        "snr": 5.57679558810261,
+        "sweeps_per_chunk": 1926,
+        "tau_scenario": "measured_su4_spread",
+        "verdict": "QUALIFIES"
+      },
+      {
+        "block_size": 400,
+        "c5_s_per_sweep": 0.6227792699733332,
+        "cost_law": "D_law_dense_cubic",
+        "n_post_burn": 1326,
+        "snr": 3.005318746659761,
+        "sweeps_per_chunk": 1926,
+        "tau_scenario": "stress_20",
+        "verdict": "BLOCKED-MIXING"
+      },
+      {
+        "block_size": 653,
+        "c5_s_per_sweep": 0.6227792699733332,
+        "cost_law": "D_law_dense_cubic",
+        "n_post_burn": 1326,
+        "snr": 2.3526548631019932,
+        "sweeps_per_chunk": 1926,
+        "tau_scenario": "measured_su3",
+        "verdict": "BLOCKED-MIXING"
+      },
+      {
+        "block_size": 117,
+        "c5_s_per_sweep": 0.2969642972819009,
+        "cost_law": "N_law_planning_cubic",
+        "n_post_burn": 3440,
+        "snr": 8.98239574862057,
+        "sweeps_per_chunk": 4040,
+        "tau_scenario": "measured_su4_spread",
+        "verdict": "QUALIFIES"
+      },
+      {
+        "block_size": 400,
+        "c5_s_per_sweep": 0.2969642972819009,
+        "cost_law": "N_law_planning_cubic",
+        "n_post_burn": 3440,
+        "snr": 4.840586660704704,
+        "sweeps_per_chunk": 4040,
+        "tau_scenario": "stress_20",
+        "verdict": "MARGINAL"
+      },
+      {
+        "block_size": 653,
+        "c5_s_per_sweep": 0.2969642972819009,
+        "cost_law": "N_law_planning_cubic",
+        "n_post_burn": 3440,
+        "snr": 3.789358370133259,
+        "sweeps_per_chunk": 4040,
+        "tau_scenario": "measured_su3",
+        "verdict": "BLOCKED-MIXING"
+      }
+    ],
+    "production_rows": [
+      {
+        "n_post_burn": 138132,
+        "snr": 56.91937387379087,
+        "tau_scenario": "measured_su4_spread",
+        "verdict": "QUALIFIES"
+      },
+      {
+        "n_post_burn": 138132,
+        "snr": 30.67368323773178,
+        "tau_scenario": "stress_20",
+        "verdict": "QUALIFIES"
+      },
+      {
+        "n_post_burn": 138132,
+        "snr": 24.01229158095345,
+        "tau_scenario": "measured_su3",
+        "verdict": "QUALIFIES"
+      }
+    ],
+    "raw_24i_stats": {
+      "su3_double_blocks": 13,
+      "su3_double_se": 0.03997163049625777,
+      "su3_measurements": 17400,
+      "su3_used": 16978,
+      "su4s_double_se": 0.016521651488797667
+    },
+    "sd": {
+      "sd_conservative": 0.7510203476133345,
+      "sd_su3_nominal": 0.5393602831199756,
+      "sd_su4_spread": 0.7510203476133345
+    },
+    "sweep_costs_s": {
+      "su2": 0.007366924307692304,
+      "su3": 0.032601735222222226,
+      "su4_commuting": 0.12676844741666665,
+      "su4_spread": 0.15204572020833326
+    },
+    "upstream_24i_status": "REWEIGHT-GO (UNAUDITED pending X24I)"
+  },
+  "P3": {
+    "downstream_bedd0ae_note": "bedd0ae (SU(5) pilot gate) defines tau_max over 4 observables (phase_real, phase_imag, S_B, R) vs 24I's 27 observables (which included influence_* and lambda1..10). At SU(4)_spread, tau(4-obs)=5.81 matches tau(27-obs)=5.81, whereas at SU(3) tau_max=32.64 was phase_real; dropping lambda/influence taus can under-detect slow eigenvalue/shape modes if SU(5) eigenvalues mix slower than phase_real.",
+    "flips_20min_dense_to_marginal_under_sdmax": true,
+    "grade": "AMENDED",
+    "hmc_step_size_scaling": {
+      "D4_to_D5_quarter_power": 1.1246826503806981,
+      "h5_24i_next_step": 0.048,
+      "h5_quarter_power_scaled": 0.04890268377607038,
+      "trajectory_length_ratio_fixed_steps": 0.8727272727272728
+    },
+    "phi5_se_propagation": {
+      "phi5_1se_adversarial": 0.33969028999184775,
+      "phi5_2se_adversarial": 0.2947813463047187,
+      "snr_40min_dense_1se_sdmax": 6.04384485927902
+    },
+    "pilot_20min_under_sdmax": {
+      "central_7_15_snr": 5.442525646053924,
+      "central_7_15_tau_star_snr5": 6.881808508833631,
+      "dense_7_15_snr_assumed_sd": 5.57679558810261,
+      "dense_7_15_snr_sdmax": 4.552685382908738,
+      "dense_7_15_tau_star_snr5_sdmax": 4.81545017557435,
+      "dense_7_15_verdict_sdmax": "MARGINAL"
+    },
+    "pilot_40min_single_setting_under_sdmax": {
+      "central_7_15_snr": 8.284715431227976,
+      "dense_7_15_snr": 7.130794300217847,
+      "dense_7_15_tau_star_snr5": 11.813468643396199,
+      "dense_7_15_verdict_sdmax": "QUALIFIES"
+    },
+    "production_24h_worst_tau_sdmax_snr": 19.602728334524333,
+    "variance_models": {
+      "sd_assumed_by_d959b63": 0.7510203476133345,
+      "sd_real_worst_case_sqrt_1_minus_phi5sq": 0.919959674101049,
+      "sd_su3_exact_bernoulli": 0.7162495208713168,
+      "sd_su3_used_double_se": 0.6446631011216775,
+      "sd_uniform_circle_1_over_sqrt2": 0.7071067811865475
+    }
+  }
+}
