@@ -1,0 +1,79 @@
+{
+ "schema": "wave25_b6_design_gate/1",
+ "lane": "wave25_B6_trilayer_torsion_gv",
+ "title": "Wave 25 Link 3 Route b Lane B6: Index-2 Z2 Discrete-Torsion, Freed-Witten Quantization, and Dual-Mori GV Racetrack Screen on CERTIFIED_H3_MINUS_LCS_TRILAYER Survivors",
+ "owner": "@swift-photon",
+ "baseline": {
+  "origin_main": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantine_commits_excluded": [
+   "c3c4dca",
+   "a0a5f68",
+   "417c8be"
+  ]
+ },
+ "pinned_inputs": {
+  "b1_to_b2_handoff_json": {
+   "path": "inputs/b1_to_b2_handoff.json",
+   "source": "066377e:exploratory/wave25_B1_ks_geom_fi_screen/b1_to_b2_handoff.json",
+   "sha256": "142e3ff76f154ac7cb28faf4210bbea83fded77785b698a1e6d3461862aacd1b"
+  },
+  "b1_handoff_evaluated_json": {
+   "path": "inputs/b1_handoff_evaluated.json",
+   "source": "03e7864:exploratory/wave25_B2_ks_pfv_chirality/b1_handoff_evaluated.json",
+   "sha256": "86dc38631bab0bb247b069449726c8fc09611c7f1c35857350f0f061fbb62597"
+  }
+ },
+ "targets": [
+  {
+   "polytope_id": "KS_59_3_02",
+   "b2_vertex_hash_id": "ks_h59_3_167d46278021",
+   "h11": 59,
+   "h21": 3,
+   "L_true": 32,
+   "certified_pfv_count": 70,
+   "expected_mirror_lattice_index": 2
+  },
+  {
+   "polytope_id": "KS_75_3_08",
+   "b2_vertex_hash_id": "ks_h75_3_10e89deb4185",
+   "h11": 75,
+   "h21": 3,
+   "L_true": 40,
+   "certified_pfv_count": 2,
+   "expected_mirror_lattice_index": 2
+  }
+ ],
+ "parameters": {
+  "mori_combination_max_degree": 3,
+  "gv_prefactor_ratio_scan": [
+   0.1,
+   1.0,
+   10.0
+  ],
+  "weak_coupling_gs_max": 0.25,
+  "small_w0_benchmark_threshold": 0.01,
+  "threads_max": 2,
+  "remote_spend_usd": 0.0
+ },
+ "headroom_guard": {
+  "policy": "Director #668/#850 local real-headroom gate",
+  "cpu_idle_min_pct": 15.0,
+  "mem_free_min_pct": 25.0
+ },
+ "verdict_rules": {
+  "overall_classes": [
+   "B6-RACETRACK-CANDIDATE",
+   "B6-CONDITIONAL-TORSION-HOLD",
+   "B6-NO-RACETRACK",
+   "B6-FAIL",
+   "B6-INCOMPLETE"
+  ],
+  "rule": "B6-FAIL if any G0/pin/consistency check fails; B6-INCOMPLETE if required stage did not run; B6-NO-RACETRACK if 0 PFVs have nonzero active hierarchy (s2 > s1 with nonzero coupled Mori shells); B6-CONDITIONAL-TORSION-HOLD if active hierarchy exists on mixed-parity PFVs only or index-2 torsion/GV n_q remain unresolved; B6-RACETRACK-CANDIDATE if all-even (2Z)^3 PFV with active hierarchy and weak-coupling racetrack exists (still conditional on exact HKTY GV n_q, Kahler uplift, and Link 4)."
+ },
+ "non_goals": [
+  "Does not compute full HKTY Picard-Fuchs genus-0 GV integers n_q; uses exact dual-Mori cone generators and O(1) prefactor sensitivity scan only",
+  "Does not claim Link 4 stabilization or C2 compact SM chiral spectrum",
+  "Zero Complex Langevin, zero linear contours, zero Spark SSH submissions, zero edits to paper folders"
+ ],
+ "status": "FROZEN_BEFORE_RUN"
+}

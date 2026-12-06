@@ -1,0 +1,12 @@
+<signal name="active_racetracks" label="Active Mori Racetracks" digits="0" better="higher" />
+<signal name="all_even_weak_gs" label="All-Even Weak-g_s Racetracks" digits="0" better="higher" />
+<signal name="max_delta_s" label="Max Hierarchy (s2 - s1)" digits="4" better="higher" />
+<signal name="q_pfv" label="D3 Flux Charge Q_PFV" digits="1" better="lower" />
+<signal name="delta_s" label="Racetrack Gap (s2 - s1)" digits="4" better="higher" />
+<signal name="best_gs" label="Best Scan Coupling g_s" digits="4" better="lower" />
+<signal name="lean_theorems" label="Pure-Init Lean Theorems" digits="0" better="higher" />
+<view headline="all_even_weak_gs active_racetracks max_delta_s">
+  <stats of="all_even_weak_gs active_racetracks max_delta_s lean_theorems" />
+  <chart y="delta_s q_pfv" phase="mori_racetrack_scan" mark="line" title="Mori Racetrack Gap Across 72 Trilayer PFVs" />
+  <table name="pfvs" columns="id Q all_even delta_s weak_gs_pass" last="10" title="Recent Trilayer PFV Racetrack Evaluations" />
+</view>

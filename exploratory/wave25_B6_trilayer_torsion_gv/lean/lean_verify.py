@@ -1,0 +1,120 @@
+"""Compile and mutation-test B6TorsionGV.lean under Lean 4.36.0 (pure Init)."""
+
+from __future__ import annotations
+
+import json
+import os
+import pathlib
+import re
+import subprocess
+import sys
+import tempfile
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent
+LEAN_BIN = "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean"
+SOURCE = HERE / "B6TorsionGV.lean"
+ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+MUTANTS = [
+    (
+        "M1_ks59_parity_mod3",
+        "theorem ks59_all_points_fourth_even :\n    ∀ v ∈ ks59Points, v.2.2.2 % 2 = 0 := by",
+        "theorem ks59_all_points_fourth_even :\n    ∀ v ∈ ks59Points, v.2.2.2 % 3 = 0 := by",
+    ),
+    (
+        "M2_all_even_3d_factor_2",
+        "4 * dot3 a1 a2 a3 b1 b2 b3 := by",
+        "2 * dot3 a1 a2 a3 b1 b2 b3 := by",
+    ),
+    (
+        "M3_ks59_margin_73",
+        "(32 - 12) * 4 - 11 = 69 ∧",
+        "(32 - 12) * 4 - 11 = 73 ∧",
+    ),
+    (
+        "M4_volume_factor_4",
+        "8 * (p * p * p) := by",
+        "4 * (p * p * p) := by",
+    ),
+    (
+        "M5_lefschetz_128_mismatch",
+        "13 + 115 = 4 * 32 ∧ 17 + 143 = 4 * 40 := by",
+        "13 + 115 = 4 * 33 ∧ 17 + 143 = 4 * 40 := by",
+    ),
+]
+
+
+def _run_lean(path: pathlib.Path) -> subprocess.CompletedProcess[str]:
+    env = dict(os.environ, ELAN_OFFLINE="1")
+    return subprocess.run([LEAN_BIN, str(path)], capture_output=True, text=True, env=env, check=False)
+
+
+def verify_lean(out_path: pathlib.Path | None = None) -> dict[str, object]:
+    text = SOURCE.read_text(encoding="utf-8")
+    res = _run_lean(SOURCE)
+    out = res.stdout + res.stderr
+
+    axioms: dict[str, list[str]] = {}
+    for name, body in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", out):
+        axioms[name.split(".")[-1]] = sorted(a.strip() for a in body.split(",") if a.strip())
+    for name in re.findall(r"'([^']+)' does not depend on any axioms", out):
+        axioms[name.split(".")[-1]] = []
+
+    theorems = re.findall(r"^theorem\s+(\w+)", text, flags=re.MULTILINE)
+    checks = {
+        "compiles": res.returncode == 0,
+        "no_error_text": "error" not in out.lower(),
+        "no_warning_text": "warning" not in out.lower(),
+        "no_sorry": "sorry" not in text.lower(),
+        "no_native_decide": "native_decide" not in text,
+        "axioms_subset": all(set(v) <= ALLOWED_AXIOMS for v in axioms.values()),
+        "axioms_cover_all_theorems": sorted(axioms) == sorted(theorems),
+        "no_classical_choice": all("Classical.choice" not in v for v in axioms.values()),
+        "theorem_count": len(theorems),
+    }
+
+    mutants_report = []
+    with tempfile.TemporaryDirectory(prefix="b6_lean_mut_") as scratch:
+        for label, old, new in MUTANTS:
+            if text.count(old) != 1:
+                raise RuntimeError(f"Mutant anchor not unique: {label}")
+            mpath = pathlib.Path(scratch) / f"{label}.lean"
+            mpath.write_text(text.replace(old, new, 1), encoding="utf-8")
+            mres = _run_lean(mpath)
+            mutants_report.append({"mutant": label, "killed": mres.returncode != 0})
+
+    killed = sum(1 for m in mutants_report if m["killed"])
+    ok = (
+        checks["compiles"]
+        and checks["no_error_text"]
+        and checks["no_warning_text"]
+        and checks["no_sorry"]
+        and checks["no_native_decide"]
+        and checks["axioms_subset"]
+        and checks["axioms_cover_all_theorems"]
+        and checks["no_classical_choice"]
+        and killed == len(MUTANTS)
+    )
+    payload = {
+        "lean_version": "4.36.0",
+        "pure_init": True,
+        "theorem_count": len(theorems),
+        "theorems": theorems,
+        "axioms": axioms,
+        "checks": checks,
+        "mutants": mutants_report,
+        "mutants_killed": killed,
+        "mutants_total": len(MUTANTS),
+        "pass": ok,
+    }
+    if out_path is not None:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    return payload
+
+
+if __name__ == "__main__":
+    p = verify_lean(ROOT / "results" / "lean_status.json")
+    print(json.dumps({"pass": p["pass"], "theorems": p["theorem_count"], "mutants": f"{p['mutants_killed']}/{p['mutants_total']}"}))
+    raise SystemExit(0 if p["pass"] else 1)
