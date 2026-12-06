@@ -1,0 +1,108 @@
+{
+  "brief_sha256": "d8c3429fac4f61576dbf703e4cc4c58c384d1df2ea1379c9356229775d90b130",
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "targets": [
+    "BHOP",
+    "m2",
+    "m4",
+    "m5",
+    "m7",
+    "m8",
+    "BCL-V0"
+  ],
+  "comparators": {
+    "m1": "C2 split-locus negative control",
+    "BCL-NA": "paratext S(U(4)xU(1)) proxy; direct C2 open"
+  },
+  "primary_rule": "Among C2-conditional candidates prefer an audited lift with exactly one Higgs pair and no added SM-charged light sector, computable family-independent B-L charges and no exact quark-Yukawa prohibition. Break ties by availability of a hidden completion witness and a sourced Yukawa texture. BHOP wins; its rank <=2 at tree level is a Leray-placement restriction rather than an exact residual gauge prohibition.",
+  "criteria": {
+    "freeze": {
+      "pass": "Completed marked geometry, a verified Y-preserving broken phase, primitive normalized Y, thresholds with their masses and scales recorded before calculation.",
+      "fail": "Exact obstruction to the specified phase with its required field content."
+    },
+    "operators": {
+      "pass": "All requested dimensions, bilinears and flavour contractions computed or exactly forbidden, including heavy tower and soft/ino dressing.",
+      "fail": "Certified contradiction to a required operator condition."
+    },
+    "lifetimes": {
+      "pass": "Both full summed lower lifetime envelopes exceed the strongest verified Super-K limits in their channels.",
+      "fail": "Computed lower envelope violates either limit on a physical frozen domain."
+    },
+    "gauge": {
+      "pass": "Two-loop MZ to Mstr matching with derived thresholds and explicit errors, no threshold fit.",
+      "fail": "Fitted thresholds submitted as predictions, or fully determined thresholds give a mismatch exceeding errors."
+    },
+    "higgs": {
+      "pass": "Measured Higgs matched for a vacuum-derived tan beta and spectrum within the M02 band, with input and perturbative errors.",
+      "fail": "No intersection for a complete verified spectrum and tan beta support over the M02 band."
+    }
+  },
+  "open_rule": "A named missing computation yields OPEN. A charge-allowed monomial, a gap in source data, and a failed illustrative control do not constitute a physical vacuum failure. C2 and C3 are independent of M02. Strict tier A verdicts remain FAIL under errata 40 and 43.",
+  "pass_reachability": "Synthetic all-PASS evidence grades are accepted. No physical PASS can be reached from incomplete sheets or conditional coefficients alone.",
+  "inputs": {
+    "MZ_GeV": 91.1876,
+    "alpha_em_MS_MZ_inverse": 127.93,
+    "sin2_theta_MS_MZ": 0.23122,
+    "alpha_s_MZ": 0.118,
+    "alpha_s_sigma": 0.0009,
+    "mh_GeV": 125.1,
+    "mt_GeV": 172.57,
+    "mt_direct_sigma": 0.29,
+    "mt_wide_sensitivity_GeV": 0.58,
+    "MW_GeV": 80.3692,
+    "MS_GeV": [
+      10000000000,
+      1000000000000
+    ],
+    "tan_beta_proxy": [
+      1,
+      1.1,
+      1.2,
+      1.3,
+      1.5,
+      2,
+      3
+    ],
+    "masses_reference": "All MSSM soft and ino masses and mA at MS, Xt=0. Diagnostic only. Split 1 TeV inos for replay only.",
+    "gstr_diagnostic": 0.7,
+    "string_prefactor_GeV": 527000000000000000,
+    "legacy_90CL_lifetimes_years": {
+      "e_pi": 2.4e+34,
+      "nu_K": 5.9e+33
+    },
+    "superk_rule": "Preserve legacy benchmark and separately apply any stronger verified result for identical channels. Label public preliminary numbers and provenance."
+  },
+  "running": {
+    "SM": "Buttazzo et al. NNLO m_t matching for quartic and Yukawa boundary, three-loop SM where available, two-loop for replay. Gauge diagnostic starts from MS-bar measured MZ inputs with top matching documented explicitly.",
+    "MSSM": "Two-loop gauge, two-loop third-family Yukawa where equations are available. One-loop MS-bar to DR-bar; MSSM-only running is a diagnostic where intermediate fields or kinetic mixing are unknown.",
+    "matching": "BGSS degenerate one-loop quartic with finite ino pieces. Split replay uses hybrid X22E EFT. No modeled splittings on physical sheets.",
+    "string": "Mstr = 5.27e17 gstr GeV in DR-bar; report alpha_i^-1(Mstr)-4pi/gstr^2 and the differences using SU(2) as reference. gstr=0.7 is a common diagnostic evaluation point, not a frozen physical value or a fit. Δ_i=4pi δ_i if written as a shift to 16pi²/g_i².",
+    "proton": "If no Wilson matrices, compute projected LEFT coefficient targets, and leading flavour-diagonal gauge-running/single-entry diagnostics only. Use explicit lattice form factors, arbitrary phases, and distinct coherent terms vs incoherent lepton channels. Physical lower/upper envelopes null if the true amplitude is unbounded by input."
+  },
+  "coefficient_ranges": {
+    "unknown_UV": "For diagnostic generic O(1) nonzero UV prefactors use magnitude [1/3,3] and all phases, a factor-three about unity. Treat zero as possible in physical data. This is a sensitivity range with no physical bound or distribution.",
+    "unknown_renormalizable": "Synthetic one-product stress test |lambda' lambda''|=1. Physical tensors unbounded by supplied compactification data. No neutrino alignment or small Yukawa inferred.",
+    "suppression_scales": "For the one-insertion BHOP diagnostic take M*=Mstr(gstr=0.7) or 2.4e18 GeV and vN=MS, only as sensitivity. For D5 use one projected UV coefficient and one common degenerate dressing loop, retaining mass/coupling dependence. Do not substitute this into full flavour matrices."
+  },
+  "controls": {
+    "high_loop2_GeV": 94600000000,
+    "high_legacy_pdg_GeV": 116000000000,
+    "split_loop2_GeV": 121000000,
+    "relative_scale_tolerance": 0.015,
+    "gut4d_tau_years": [
+      8e+26,
+      3e+27
+    ],
+    "negative_rpv_product": 1,
+    "negative_rpv_MS_GeV": 10000000000,
+    "negative_fit": "FAIL",
+    "positive_verdict": "M02-PASS"
+  },
+  "budget": {
+    "local_CPU_core_hours": 8,
+    "threads": 2,
+    "max_job_core_minutes": 30,
+    "load_limit": 16,
+    "remote_USD": 0
+  }
+}
