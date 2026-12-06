@@ -12,10 +12,15 @@ import numpy as np
 from verdict import loads_strict_json
 
 LANE_DIR = Path(__file__).resolve().parent
+HERMETIC_UPSTREAM_DIR = LANE_DIR / "inputs" / "upstream"
 DEFAULT_SCRATCH_ROOT = (
     Path(os.environ["WAVE25_SCRATCH_ROOT"])
     if os.environ.get("WAVE25_SCRATCH_ROOT")
-    else Path.home() / ".local/share/openresearch/files/scratch-db17dab4"
+    else (
+        HERMETIC_UPSTREAM_DIR
+        if HERMETIC_UPSTREAM_DIR.is_dir()
+        else Path.home() / ".local/share/openresearch/files/scratch-db17dab4"
+    )
 )
 
 
@@ -23,24 +28,49 @@ def load_design_gate(lane_dir: Path = LANE_DIR) -> dict[str, Any]:
     return loads_strict_json((lane_dir / "design_gate.json").read_text(encoding="utf-8"))
 
 
+def load_amendment_01(lane_dir: Path = LANE_DIR) -> dict[str, Any] | None:
+    p = lane_dir / "amendment_01.json"
+    if not p.is_file():
+        return None
+    doc = loads_strict_json(p.read_text(encoding="utf-8"))
+    if doc.get("schema") != "wave25_B8e_amendment_01_v1" or doc.get("amendment_id") != "B8e-AMD-01":
+        raise ValueError(f"Invalid amendment_01.json header in {p}")
+    return doc
+
+
 def load_verified_pin_bytes(
     slot: str,
     scratch_root: Path = DEFAULT_SCRATCH_ROOT,
     lane_dir: Path = LANE_DIR,
+    *,
+    allow_amendment_override: bool = True,
 ) -> tuple[bytes, str]:
-    """Load an immutable D00-pinned upstream file from scratch_root, asserting exact byte length and SHA-256."""
+    """Load an immutable D00-pinned (or amendment_01-overridden) upstream file, asserting exact byte length and SHA-256."""
     dg = load_design_gate(lane_dir)
     info = dg["upstream_immutable_pins"][slot]
     path = Path(scratch_root) / info["scratch_relpath"]
     if not path.exists():
         raise FileNotFoundError(f"Missing pinned upstream artifact {slot!r}: {path}")
     raw = path.read_bytes()
+    sha = hashlib.sha256(raw).hexdigest()
+    if len(raw) == info["bytes"] and sha == info["sha256"]:
+        return raw, sha
+    if allow_amendment_override:
+        amd = load_amendment_01(lane_dir)
+        overrides = (amd or {}).get("upstream_pin_overrides", {})
+        if slot in overrides:
+            ov = overrides[slot]
+            if ov.get("d00_sha256") != info["sha256"] or ov.get("d00_bytes") != info["bytes"]:
+                raise ValueError(f"amendment_01.json d00 anchor mismatch on {slot!r}")
+            if len(raw) == ov["bytes"] and sha == ov["sha256"]:
+                return raw, sha
+            raise ValueError(
+                f"Pin mismatch on {slot!r}: got ({len(raw)} B, {sha}), expected D00 ({info['bytes']} B, {info['sha256']}) "
+                f"or amendment_01 ({ov['bytes']} B, {ov['sha256']})"
+            )
     if len(raw) != info["bytes"]:
         raise ValueError(f"Pin byte length mismatch on {slot!r}: {len(raw)} != {info['bytes']}")
-    sha = hashlib.sha256(raw).hexdigest()
-    if sha != info["sha256"]:
-        raise ValueError(f"Pin SHA-256 mismatch on {slot!r}: {sha} != {info['sha256']}")
-    return raw, sha
+    raise ValueError(f"Pin SHA-256 mismatch on {slot!r}: {sha} != {info['sha256']}")
 
 
 def load_verified_pin_json(

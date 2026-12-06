@@ -188,3 +188,32 @@ def test_e6_deterministic_figure_arial_fonts_and_reproduce_check() -> None:
         dgp.write_text(dg_orig + " ", encoding="utf-8")
         with pytest.raises(ValueError, match="Frozen D00 immutability violation"):
             _check_frozen_d00(copy_root)
+        dgp.write_text(dg_orig, encoding="utf-8")
+
+        # Variant D: tamper hermetic vendored upstream file -> MUST fail closed!
+        v_pin = copy_root / "inputs" / "upstream" / "wave25-B8d-ks106-kahler-extcone-2026-12-05" / "wave25_handoff.json"
+        v_orig = v_pin.read_bytes()
+        v_pin.write_bytes(v_orig + b" ")
+        with pytest.raises(ValueError, match="Pin byte length mismatch"):
+            check_lane(lane_dir=copy_root, scratch_root=copy_root / "inputs" / "upstream")
+        v_pin.write_bytes(v_orig)
+
+        # Variant E: tamper amendment_01.json -> MUST fail handoff digest reconciliation!
+        ap = copy_root / "amendment_01.json"
+        a_orig = ap.read_text(encoding="utf-8")
+        ap.write_text(a_orig + " ", encoding="utf-8")
+        with pytest.raises(ValueError):
+            check_lane(lane_dir=copy_root, scratch_root=copy_root / "inputs" / "upstream")
+
+
+def test_e6_hermetic_vendoring_and_live_scratch_amendment_01() -> None:
+    hermetic_dir = LANE_DIR / "inputs" / "upstream"
+    assert hermetic_dir.is_dir()
+    res_herm = check_lane(lane_dir=LANE_DIR, scratch_root=hermetic_dir)
+    assert res_herm["upstream_pins_verified"] == 10
+
+    live_scratch = Path.home() / ".local" / "share" / "openresearch" / "files" / "scratch-db17dab4"
+    if (live_scratch / "wave25-B8d-ks106-kahler-extcone-2026-12-05" / "wave25_handoff.json").is_file():
+        res_live = check_lane(lane_dir=LANE_DIR, scratch_root=live_scratch)
+        assert res_live["handoff_sha256"] == res_herm["handoff_sha256"]
+        assert res_live["upstream_pins_verified"] == 10

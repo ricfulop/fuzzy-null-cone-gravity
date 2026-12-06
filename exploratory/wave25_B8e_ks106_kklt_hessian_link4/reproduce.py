@@ -23,6 +23,7 @@ if str(LANE_DIR) not in sys.path:
 
 from b8e_pins import (
     DEFAULT_SCRATCH_ROOT,
+    load_amendment_01,
     load_design_gate,
     load_verified_pin_bytes,
     load_verified_pin_json,
@@ -137,13 +138,26 @@ def build_expected_handoff(
     """Deterministically reconstruct wave25_handoff.json from verified lane artifacts & pinned upstream inputs."""
     dg = load_design_gate(lane_dir)
     d00_shas = _check_frozen_d00(lane_dir)
+    amd = load_amendment_01(lane_dir)
+    if amd is None:
+        raise FileNotFoundError(f"Missing required hermetic amendment file: {lane_dir / 'amendment_01.json'}")
+    hermetic_dir = lane_dir / "inputs" / "upstream"
     upstream_pins: dict[str, dict[str, Any]] = {}
     for slot in sorted(dg["upstream_immutable_pins"].keys()):
-        raw_p, sha_p = load_verified_pin_bytes(slot, scratch_root=scratch_root, lane_dir=lane_dir)
-        upstream_pins[slot] = {"sha256": sha_p, "bytes": len(raw_p)}
+        raw_h, sha_h = load_verified_pin_bytes(
+            slot, scratch_root=hermetic_dir, lane_dir=lane_dir, allow_amendment_override=False
+        )
+        # Also verify caller-supplied scratch_root (allowing exact amendment_01 overrides for live scratch mirrors)
+        if Path(scratch_root).resolve() != hermetic_dir.resolve():
+            load_verified_pin_bytes(
+                slot, scratch_root=scratch_root, lane_dir=lane_dir, allow_amendment_override=True
+            )
+        upstream_pins[slot] = {"sha256": sha_h, "bytes": len(raw_h)}
 
     docs: dict[str, dict[str, Any]] = {}
     artifact_shas: dict[str, dict[str, Any]] = {}
+    amd_raw = (lane_dir / "amendment_01.json").read_bytes()
+    artifact_shas["amendment_01.json"] = {"sha256": hashlib.sha256(amd_raw).hexdigest(), "bytes": len(amd_raw)}
     for rel in RESULT_FILES:
         p = lane_dir / rel
         raw = p.read_bytes()

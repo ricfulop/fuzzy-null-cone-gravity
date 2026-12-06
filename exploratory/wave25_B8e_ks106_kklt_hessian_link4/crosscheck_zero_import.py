@@ -30,10 +30,15 @@ import mpmath as mp
 import numpy as np
 
 LANE_DIR = Path(__file__).resolve().parent
+HERMETIC_UPSTREAM_DIR = LANE_DIR / "inputs" / "upstream"
 DEFAULT_SCRATCH_ROOT = (
     Path(os.environ["WAVE25_SCRATCH_ROOT"])
     if os.environ.get("WAVE25_SCRATCH_ROOT")
-    else Path.home() / ".local" / "share" / "openresearch" / "files" / "scratch-db17dab4"
+    else (
+        HERMETIC_UPSTREAM_DIR
+        if HERMETIC_UPSTREAM_DIR.is_dir()
+        else Path.home() / ".local" / "share" / "openresearch" / "files" / "scratch-db17dab4"
+    )
 )
 
 ALLOWED_ROOT_IMPORTS: frozenset[str] = frozenset(
