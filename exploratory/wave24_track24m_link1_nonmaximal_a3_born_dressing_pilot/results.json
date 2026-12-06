@@ -1,0 +1,85 @@
+{
+  "c5_link3": "NOT-READY",
+  "c5_scope": "Frozen N=8 MHV slice",
+  "c5_v2_2": "READY",
+  "candidate": "C1",
+  "continuation_authorized": false,
+  "controls": {
+    "bosonic": {
+      "a3_squared": 1,
+      "f00": [
+        "2702056903159/500000000000",
+        "67551422579/12500000000"
+      ],
+      "pilot_abs_a3_bound": null,
+      "ten_sqrt_f00_display": 23.246749893950764,
+      "tree_slack_lower": "2202056903159/500000000000"
+    },
+    "type_II": {
+      "a3_squared": 0,
+      "f00": [
+        "1202056903159/500000000000",
+        "30051422579/12500000000"
+      ],
+      "pilot_abs_a3_bound": null,
+      "ten_sqrt_f00_display": 15.505204952915006,
+      "tree_slack_lower": "1202056903159/500000000000"
+    }
+  },
+  "counts": {
+    "a3_coordinates": 2,
+    "a3_relation": 1,
+    "additional_contacts": 9,
+    "base_contacts": 4,
+    "free_dressing_parameters": 0,
+    "row_equations": 5
+  },
+  "link1": "LINK1-CONDITIONAL",
+  "link1_grades": {
+    "L1-a": "CERTIFIED",
+    "L1-b": "CERTIFIED",
+    "L1-c": "CERTIFIED",
+    "L1-d": "CONDITIONAL",
+    "L1-e": "CONDITIONAL",
+    "L1-f": "CONDITIONAL",
+    "L1-g": "OPEN"
+  },
+  "next_recommendation": {
+    "computation": "graviton\u2013photon rows",
+    "estimated_core_hours": [
+      6,
+      12
+    ],
+    "gate": "Freeze mixed-channel normalization, light spectrum and finite-transfer scheme, recover diagonal controls and certify a joint heavy-support enclosure with all new contacts profiled."
+  },
+  "pilot": "PILOT-FAIL [N2-data]",
+  "pilot_gates": {
+    "N1": "PASS",
+    "N2": "FAIL-data",
+    "N3": "NOT-RUN",
+    "N4": "NOT-RUN",
+    "N5": "NOT-RUN"
+  },
+  "replay_policy_benchmarks": {
+    "archive": {
+      "byte-only": 21
+    },
+    "git": {
+      "byte-only": 21,
+      "commit-backed": 21
+    }
+  },
+  "replay_records_per_environment": 184,
+  "row_recovery": {
+    "comparisons": 320,
+    "inherited_leaves": 83234,
+    "matches": 320
+  },
+  "severity": {
+    "CRITICAL": 0,
+    "MAJOR": 0,
+    "MINOR": 1,
+    "OPEN": 3,
+    "VERIFIED_PASS": 5
+  }
+}

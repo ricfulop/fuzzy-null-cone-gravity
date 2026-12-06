@@ -1,0 +1,4181 @@
+{
+  "link1": {
+    "definition_bytes_digest_mismatch": "LINK1-CONDITIONAL",
+    "grade_flip": "LINK1-CONDITIONAL",
+    "production_with_fixture": "LINK1-CONDITIONAL",
+    "single_item_ir_list": "LINK1-CONDITIONAL",
+    "synthetic_positive": "LINK1-PASS"
+  },
+  "records": {
+    "24H_adversarial/boolean_coefficient": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: exact rationals must be JSON strings or integers",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "24H_adversarial/boolean_species": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: species counts must be integers",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "24H_adversarial/both_agree": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: exactly one of E and lnE is required",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "24H_adversarial/coefficient_swap": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "sha256": "121843946f14c7d9a05e20ae8031c93cc93423626681c5c7d280d6c739ae3925",
+            "source": "24E:PC4_origin",
+            "verified": false
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "replay_policy": "commit-backed",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "24H_adversarial/commit_forgery": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "0000000000000000000000000000000000000000",
+            "commit_blob_verified": false,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "owning commit blob unavailable or did not verify",
+        "replay_policy": "commit-backed",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "24H_adversarial/digest_forgery": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "artifact bytes did not verify",
+        "replay_policy": "commit-backed",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "24H_adversarial/domain_swap": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "sha256": "c1ce3e96454220e5a59a35c13b8a1896146d8e63dff07861730925e3f1fc2f34",
+            "source": "24E:PC4_origin",
+            "verified": false
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "replay_policy": "commit-backed",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "24H_adversarial/keyhole_as_native": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "sha256": "fb233fed1bd4fe8e215cda4b5eea604c60f33ca2a6e32cbc6807108cb7b4227d",
+            "source": "24E:PC4_origin",
+            "verified": false
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "replay_policy": "commit-backed",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "24H_adversarial/missing_cutoff": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: exactly one of E and lnE is required",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "24H_adversarial/missing_provenance": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "24H_adversarial/off_slice": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: off the maximal MHV slice",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "24H_adversarial/path_forgery": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "artifact bytes did not verify",
+        "replay_policy": "commit-backed",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "24H_adversarial/reversed_coefficients": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: reversed interval",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "24H_adversarial/source_swap": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "sha256": "74a42c23ebbbffef7d542d8df4f78f42ce515d2fe2b45d930fafbb4c2bca4fc6",
+            "source": "24E:PC3_string_tree_box",
+            "verified": false
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "replay_policy": "commit-backed",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "24H_adversarial/tolerance_swap": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "sha256": "1d5ffc317f496078924f7e6d24d75ea62f99dfc13a5093a3607d87d9a826ad40",
+            "source": "24E:PC4_origin",
+            "verified": false
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "replay_policy": "commit-backed",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "24M/bare_byte_reference_without_authored_payload": {
+      "expected": "UNDECIDED[UNVERIFIED]",
+      "qualified_expected": true,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "sha256": "ef3307d000a7a5fdca0e184dd0c8994c3023760659e6fe0e3092ac5c9c3357f3",
+            "source": "24E:PC4_origin",
+            "verified": false
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "replay_policy": "byte-only",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "24M/bool_converted_bound": {
+      "expected": "INVALID[CONVERSION]",
+      "qualified_expected": true,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "c0eedcffb91a9ae12ae2c6ec80e0914d2de8e1d58bca02ea1e7dd77001e947cc",
+            "source": "audit:synthetic",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "INVALID[CONVERSION]",
+        "reason": "ValueError: exact rationals must be JSON strings or integers",
+        "replay_policy": "byte-only",
+        "scope": "CONVERSION"
+      }
+    },
+    "24M/five_shift_components": {
+      "expected": "INVALID[CONVERSION]",
+      "qualified_expected": true,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "c0eedcffb91a9ae12ae2c6ec80e0914d2de8e1d58bca02ea1e7dd77001e947cc",
+            "source": "audit:synthetic",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "INVALID[CONVERSION]",
+        "reason": "ValueError: conversion shift must contain exactly four intervals",
+        "replay_policy": "byte-only",
+        "scope": "CONVERSION"
+      }
+    },
+    "24M/four_scalar_shifts": {
+      "expected": "INVALID[CONVERSION]",
+      "qualified_expected": true,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "c0eedcffb91a9ae12ae2c6ec80e0914d2de8e1d58bca02ea1e7dd77001e947cc",
+            "source": "audit:synthetic",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "INVALID[CONVERSION]",
+        "reason": "ValueError: expected a closed interval [lo, hi]",
+        "replay_policy": "byte-only",
+        "scope": "CONVERSION"
+      }
+    },
+    "24M/missing_converted": {
+      "expected": "INVALID[CONVERSION]",
+      "qualified_expected": true,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "c0eedcffb91a9ae12ae2c6ec80e0914d2de8e1d58bca02ea1e7dd77001e947cc",
+            "source": "audit:synthetic",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "INVALID[CONVERSION]",
+        "reason": "KeyError: 'finite_transfer_coefficients'",
+        "replay_policy": "byte-only",
+        "scope": "CONVERSION"
+      }
+    },
+    "24M/nonnumeric_shift": {
+      "expected": "INVALID[CONVERSION]",
+      "qualified_expected": true,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "c0eedcffb91a9ae12ae2c6ec80e0914d2de8e1d58bca02ea1e7dd77001e947cc",
+            "source": "audit:synthetic",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "INVALID[CONVERSION]",
+        "reason": "ValueError: Invalid literal for Fraction: 'NaN'",
+        "replay_policy": "byte-only",
+        "scope": "CONVERSION"
+      }
+    },
+    "24M/nonobject_record": {
+      "expected": "INVALID[PARSE]",
+      "qualified_expected": true,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: record must be an object",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "24M/nonvector_converted": {
+      "expected": "INVALID[CONVERSION]",
+      "qualified_expected": true,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "c0eedcffb91a9ae12ae2c6ec80e0914d2de8e1d58bca02ea1e7dd77001e947cc",
+            "source": "audit:synthetic",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "INVALID[CONVERSION]",
+        "reason": "ValueError: converted box must contain exactly four intervals",
+        "replay_policy": "byte-only",
+        "scope": "CONVERSION"
+      }
+    },
+    "24M/nonzero_tolerance_conversion": {
+      "expected": "UNDECIDED[UNVERIFIED]",
+      "qualified_expected": true,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "f9a3bf43ca7e007458dd0ffdedc7fcc0f10fb566581877af41bf5aaa75f0006a",
+            "source": "audit:synthetic",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "reviewed conversion box does not contain the converted image",
+        "replay_policy": "byte-only",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "24M/reversed_shift": {
+      "expected": "INVALID[CONVERSION]",
+      "qualified_expected": true,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "c0eedcffb91a9ae12ae2c6ec80e0914d2de8e1d58bca02ea1e7dd77001e947cc",
+            "source": "audit:synthetic",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "INVALID[CONVERSION]",
+        "reason": "ValueError: reversed interval",
+        "replay_policy": "byte-only",
+        "scope": "CONVERSION"
+      }
+    },
+    "V_series/V01_legacy_v2_provenance_path_absent_at_commit": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "unsupported provenance schema",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "V_series/V02_sha256_only_binding_replay": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "74a42c23ebbbffef7d542d8df4f78f42ce515d2fe2b45d930fafbb4c2bca4fc6",
+            "source": "24E:PC4_origin",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "byte-only",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "V_series/V03_repo_path_at_wrong_commit": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "76e0353ab1bd88a52c881b0d0e2150e3997af03d",
+            "commit_blob_verified": false,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "owning commit blob unavailable or did not verify",
+        "replay_policy": "commit-backed",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "V_series/V04_conversion_without_declared_shift": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "658ef283057168330059c1a8606172e6486be43fd8d17201081f695190eeb6a8",
+            "source": "24E:audit-synthetic-admission",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "conversion without declared uncertainty",
+        "replay_policy": "commit-backed",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "V_series/V05_E_interior": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "47af8f56d08af08b46f4369481415e1f23201469c3c90fd7f12a05b5957cfc9d",
+            "source": "24E:audit-synthetic-admission",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REVIEWED-ADMISSION]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "commit-backed",
+        "scope": "REVIEWED-ADMISSION"
+      }
+    },
+    "V_series/V06_E_far_below_window": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: E outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "V_series/V07_replay_scope_in_class_result": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "67417f24a91d02fbe2af1f1003b1872c9f884ec322c90b22e06c400515869a43",
+            "source": "24E:PC1_T6",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "commit-backed",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "V_series/V08_admission_scope_in_class_result": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "a5a35d8b36fe7114724107662bed2ff7cc3584220e9075540694f3a5758e68dc",
+            "source": "24E:audit-synthetic-admission",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REVIEWED-ADMISSION]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "commit-backed",
+        "scope": "REVIEWED-ADMISSION"
+      }
+    },
+    "X24H_adversarial/A01_tampered_evidence_bytes": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "artifact bytes did not verify",
+        "replay_policy": "commit-backed",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "X24H_adversarial/A02_right_path_wrong_hash": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "1f6413791af45323a1318cd6c60b9fe0df49b17dc27a9963690bf22352ca74af",
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "artifact bytes did not verify",
+        "replay_policy": "commit-backed",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "X24H_adversarial/A03_right_path_other_real_commit": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "76e0353ab1bd88a52c881b0d0e2150e3997af03d",
+            "commit_blob_verified": false,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "owning commit blob unavailable or did not verify",
+        "replay_policy": "commit-backed",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "X24H_adversarial/A04_attested_but_misnormalized_mass_powers": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: light content or normalization off the certified N=8 slice",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "X24H_adversarial/A05_allowlisted_misnormalized_units": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: light content or normalization off the certified N=8 slice",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "X24H_adversarial/A06_allowlisted_wrong_cap": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: cap normalization must be x^-3",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "X24H_adversarial/A07_allowlisted_rescaled_by_8pi": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "abfb56052c9b857b4f639d5335dd8aa0901ac0655efc8a45b6eb61f024325e9f",
+            "source": "24E:audit-synthetic-admission",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[REVIEWED-ADMISSION]",
+        "reason": "between inner and outer sets",
+        "replay_policy": "commit-backed",
+        "scope": "REVIEWED-ADMISSION"
+      }
+    },
+    "X24H_adversarial/A08_conversion_box_too_narrow": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "658ef283057168330059c1a8606172e6486be43fd8d17201081f695190eeb6a8",
+            "source": "24E:audit-synthetic-admission",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "reviewed conversion box does not contain the converted image",
+        "replay_policy": "commit-backed",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "X24H_adversarial/A09_conversion_box_adequate": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "658ef283057168330059c1a8606172e6486be43fd8d17201081f695190eeb6a8",
+            "source": "24E:audit-synthetic-admission",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REVIEWED-CONVERSION]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "commit-backed",
+        "scope": "REVIEWED-CONVERSION"
+      }
+    },
+    "X24H_adversarial/A10_lnE_lower_edge_point": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "f22c3fcb3a88454ef71201179192def807f14a315658ac63bba6fe3bb62af1bc",
+            "source": "24E:audit-synthetic-admission",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REVIEWED-ADMISSION]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "commit-backed",
+        "scope": "REVIEWED-ADMISSION"
+      }
+    },
+    "X24H_adversarial/A11_lnE_upper_edge_point": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "0d937959653edf3ca7f3977a13ff44b626b35a82803002bb6f3d8247aeabb948",
+            "source": "24E:audit-synthetic-admission",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REVIEWED-ADMISSION]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "commit-backed",
+        "scope": "REVIEWED-ADMISSION"
+      }
+    },
+    "X24H_adversarial/A12_lnE_below_lower_edge": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lnE outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "X24H_adversarial/A13_lnE_above_upper_edge": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lnE outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "X24H_adversarial/A14_E_just_inside_lower_edge": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "b85d882412f2f1300cba36ce82af4fbe32aeea3b110389ed078b1b3b70be40f6",
+            "source": "24E:audit-synthetic-admission",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REVIEWED-ADMISSION]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "commit-backed",
+        "scope": "REVIEWED-ADMISSION"
+      }
+    },
+    "X24H_adversarial/A15_E_just_below_lower_edge": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: E outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "X24H_adversarial/A16_E_just_above_upper_edge": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: E outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "X24H_adversarial/A17_lambda_closed_full_window": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "8e78803684e0d2684c0c6dddd53eed46496d726b48f03315c991d11fccc46e22",
+            "source": "24E:audit-synthetic-admission",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REVIEWED-ADMISSION]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "commit-backed",
+        "scope": "REVIEWED-ADMISSION"
+      }
+    },
+    "X24H_adversarial/A18_lambda_below_edge": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lambda outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "X24H_adversarial/A19_extra_field_rider": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "sha256": "3517fd0ad4e06c3b544dd6fdef244d9768fc03bf55341d36eb188ee6bff6cabb",
+            "source": "24E:PC1_T6",
+            "verified": false
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "replay_policy": "commit-backed",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "X24H_adversarial/A20_provenance_extra_key": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "unsupported provenance schema",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "X24H_adversarial/A21_equivalent_rational_spelling": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "sha256": "47829747d39384d8f8f5caba43ef069b77cfefb20638555e2b7eee74c2627f92",
+            "source": "24E:PC4_origin",
+            "verified": false
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "replay_policy": "commit-backed",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "X24H_adversarial/A22_float_lambda": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: exact rationals must be JSON strings or integers",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "X24H_adversarial/A23_conversion_wrong_target": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "658ef283057168330059c1a8606172e6486be43fd8d17201081f695190eeb6a8",
+            "source": "24E:audit-synthetic-admission",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "replay_policy": "commit-backed",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "X24H_adversarial/A24_admission_missing_evidence": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "artifact bytes did not verify",
+        "replay_policy": "commit-backed",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "X24H_adversarial/A25_E_just_inside_upper_edge": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "04de43147de9b3b43859b0f508780f181ee937638e3a09af5f202ba99bde67c2",
+            "source": "24E:audit-synthetic-admission",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REVIEWED-ADMISSION]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "commit-backed",
+        "scope": "REVIEWED-ADMISSION"
+      }
+    },
+    "X24J/boolean_tolerance": {
+      "expected": "INVALID[PARSE]",
+      "qualified_expected": true,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: exact rationals must be JSON strings or integers",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "X24J/complete_large_tail": {
+      "expected": "REJECT[REVIEWED-CONVERSION]",
+      "qualified_expected": true,
+      "result": {
+        "class": "REJECT",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "3d7dbb162df5bbf21890a77908414a9875406275ecc20f35be131c186d1313e5",
+            "source": "audit:synthetic",
+            "verified": true
+          }
+        },
+        "min_margin": "4099528163482490970004245527/28000000000000000000000",
+        "provenance_binding": "sha256-only",
+        "qualified_class": "REJECT[REVIEWED-CONVERSION]",
+        "reason": "beyond the outer support at every corner",
+        "replay_policy": "byte-only",
+        "row": "R1",
+        "scope": "REVIEWED-CONVERSION",
+        "sign": -1
+      }
+    },
+    "X24J/empty_converted_box": {
+      "expected": "INVALID[CONVERSION]",
+      "qualified_expected": true,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "c0eedcffb91a9ae12ae2c6ec80e0914d2de8e1d58bca02ea1e7dd77001e947cc",
+            "source": "audit:synthetic",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "INVALID[CONVERSION]",
+        "reason": "ValueError: converted box must contain exactly four intervals",
+        "replay_policy": "byte-only",
+        "scope": "CONVERSION"
+      }
+    },
+    "X24J/lambda_rational_just_outside": {
+      "expected": "INVALID[PARSE]",
+      "qualified_expected": true,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lambda outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "X24J/lower_edge_inseparable": {
+      "expected": "INVALID[PARSE]",
+      "qualified_expected": true,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: E endpoint not separable from the rectangle edge; submit exact lnE",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "X24J/nonobject_slice": {
+      "expected": "INVALID[PARSE]",
+      "qualified_expected": true,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "AttributeError: 'list' object has no attribute 'get'",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "X24J/reversed_conversion_interval": {
+      "expected": "INVALID[CONVERSION]",
+      "qualified_expected": true,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "c0eedcffb91a9ae12ae2c6ec80e0914d2de8e1d58bca02ea1e7dd77001e947cc",
+            "source": "audit:synthetic",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "INVALID[CONVERSION]",
+        "reason": "ValueError: reversed interval",
+        "replay_policy": "byte-only",
+        "scope": "CONVERSION"
+      }
+    },
+    "X24J/reviewed_conversion_positive": {
+      "expected": "PASS[REVIEWED-CONVERSION]",
+      "qualified_expected": true,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "c0eedcffb91a9ae12ae2c6ec80e0914d2de8e1d58bca02ea1e7dd77001e947cc",
+            "source": "audit:synthetic",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REVIEWED-CONVERSION]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "byte-only",
+        "scope": "REVIEWED-CONVERSION"
+      }
+    },
+    "X24J/reviewed_sha_only": {
+      "expected": "PASS[REVIEWED-ADMISSION]",
+      "qualified_expected": true,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "74a42c23ebbbffef7d542d8df4f78f42ce515d2fe2b45d930fafbb4c2bca4fc6",
+            "source": "audit:synthetic",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REVIEWED-ADMISSION]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "byte-only",
+        "scope": "REVIEWED-ADMISSION"
+      }
+    },
+    "X24J/second_cutoff_false": {
+      "expected": "INVALID[PARSE]",
+      "qualified_expected": true,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: exactly one of E and lnE is required",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "X24J/shifted_outside": {
+      "expected": "UNDECIDED[UNVERIFIED]",
+      "qualified_expected": true,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "c0eedcffb91a9ae12ae2c6ec80e0914d2de8e1d58bca02ea1e7dd77001e947cc",
+            "source": "audit:synthetic",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "reviewed conversion box does not contain the converted image",
+        "replay_policy": "byte-only",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "X24J/tampered_sha_only": {
+      "expected": "UNDECIDED[UNVERIFIED]",
+      "qualified_expected": true,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "artifact bytes did not verify",
+        "replay_policy": "byte-only",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "X24J/truncated_shift": {
+      "expected": "INVALID[CONVERSION]",
+      "qualified_expected": true,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "reviewed admission",
+            "sha256": "3d7dbb162df5bbf21890a77908414a9875406275ecc20f35be131c186d1313e5",
+            "source": "audit:synthetic",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "INVALID[CONVERSION]",
+        "reason": "ValueError: conversion shift must contain exactly four intervals",
+        "replay_policy": "byte-only",
+        "scope": "CONVERSION"
+      }
+    },
+    "X24J/upper_edge_inseparable": {
+      "expected": "INVALID[PARSE]",
+      "qualified_expected": true,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: E endpoint not separable from the rectangle edge; submit exact lnE",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "X24J/uppercase_digest": {
+      "expected": "UNDECIDED[UNVERIFIED]",
+      "qualified_expected": true,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "AB35FF8592F8FCC93C7CC4DB6DF21CA9FE406155B4C8FEE534A4F0D699E54924",
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "artifact bytes did not verify",
+        "replay_policy": "byte-only",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "byte/24E/I1_E_above_W1": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lnE outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "byte/24E/I2_lambda_outside": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lambda outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "byte/24E/I3_cap_x4": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: cap normalization must be x^-3",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "byte/24E/I4_light_SM": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: light content or normalization off the certified N=8 slice",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "byte/24E/I5_off_slice": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: off the maximal MHV slice",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "byte/24E/NC1_strong_negative_g0": {
+      "expected": "REJECT",
+      "qualified_expected": false,
+      "result": {
+        "class": "REJECT",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "4160ba601289bc49b2cd558707328394c033d93a8505ffd91d20984f327a5a60",
+            "source": "24E:NC1_strong_negative_g0",
+            "verified": true
+          }
+        },
+        "min_margin": "10008794793085495366673/160000000000000000",
+        "provenance_binding": "sha256-only",
+        "qualified_class": "REJECT[REPLAY-BENCHMARK]",
+        "reason": "beyond the outer support at every corner",
+        "replay_policy": "byte-only",
+        "row": "R1",
+        "scope": "REPLAY-BENCHMARK",
+        "sign": -1
+      }
+    },
+    "byte/24E/NC2_minus_1e6_T6": {
+      "expected": "REJECT",
+      "qualified_expected": false,
+      "result": {
+        "class": "REJECT",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "5ef63b37f785368cd171342de7449d16bc43124bc8fd15d10eaf11e80fc88302",
+            "source": "24E:NC2_minus_1e6_T6",
+            "verified": true
+          }
+        },
+        "min_margin": "6008660113998903702287391/286720000000000000000",
+        "provenance_binding": "sha256-only",
+        "qualified_class": "REJECT[REPLAY-BENCHMARK]",
+        "reason": "beyond the outer support at every corner",
+        "replay_policy": "byte-only",
+        "row": "R1",
+        "scope": "REPLAY-BENCHMARK",
+        "sign": -1
+      }
+    },
+    "byte/24E/NC3_plus_1e6_T6": {
+      "expected": "REJECT",
+      "qualified_expected": false,
+      "result": {
+        "class": "REJECT",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "40f3e78d22c51af4c4bd655a22ed6bc0c7615cecda953434cdc639efbfb986ba",
+            "source": "24E:NC3_plus_1e6_T6",
+            "verified": true
+          }
+        },
+        "min_margin": "6008747337145836545739551/286720000000000000000",
+        "provenance_binding": "sha256-only",
+        "qualified_class": "REJECT[REPLAY-BENCHMARK]",
+        "reason": "beyond the outer support at every corner",
+        "replay_policy": "byte-only",
+        "row": "R1",
+        "scope": "REPLAY-BENCHMARK",
+        "sign": 1
+      }
+    },
+    "byte/24E/PC1_T6": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "67417f24a91d02fbe2af1f1003b1872c9f884ec322c90b22e06c400515869a43",
+            "source": "24E:PC1_T6",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "byte-only",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "byte/24E/PC2_T6_box": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "fc0cf5848df27cab005127f0f824b3c1104cfb6225bb691ac4f1253ec0a03cba",
+            "source": "24E:PC2_T6_box",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "byte-only",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "byte/24E/PC3_string_tree_box": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "950a0df245992492baca39e7843f55387fa85f2c956583f0a26c303e94c3d94e",
+            "source": "24E:PC3_string_tree_box",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "byte-only",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "byte/24E/PC4_origin": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "74a42c23ebbbffef7d542d8df4f78f42ce515d2fe2b45d930fafbb4c2bca4fc6",
+            "source": "24E:PC4_origin",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "byte-only",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "byte/24E/U1": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "2bdce31fcb83e004fdb20f6903cd520259fd28def1439a758f4d0ccf7cdf632c",
+            "source": "24E:U1",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "UNDECIDED[REPLAY-BENCHMARK]",
+        "reason": "between inner and outer sets",
+        "replay_policy": "byte-only",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "byte/24E/X1_T6_E_form": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "0aac4b82b8018b6d162e32e989c5ce1d39553f3c6a2ee2ecbab7082a7d7d80eb",
+            "source": "24E:X1_T6_E_form",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "byte-only",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "byte/24E/nearby_negative_g0_eighth": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "56654b30e69744378143153404d537f7aec93b34f60db5835c129022bc20e7dd",
+            "source": "24E:nearby_negative_g0_eighth",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "byte-only",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "byte/24E/nearby_negative_g2_only": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "5db262ad68dcef51acc913669edd7257b0ad9508d73690382b5358d6f41f11f9",
+            "source": "24E:nearby_negative_g2_only",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "byte-only",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "byte/24E/nearby_reverse_T6": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "754b4b137f7407db9be51f7a877ef43e6e0aa07fa17c9d72c5509e954365f437",
+            "source": "24E:nearby_reverse_T6",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "byte-only",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "byte/X24E/N8_Virasoro_Shapiro_tree": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "1f6413791af45323a1318cd6c60b9fe0df49b17dc27a9963690bf22352ca74af",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "222164e2c52aaafd576b4308c9227134646eea12e5e7873389d13eb467e9c042",
+            "source": "X24E:N8_Virasoro_Shapiro_tree",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "byte-only",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "byte/X24E/W1_one_tick": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lnE outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "byte/X24E/W2_one_tick": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lnE outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "byte/X24E/below_frozen_but_W2_safe": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lnE outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "byte/X24E/float_coefficient": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: exact rationals must be JSON strings or integers",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "byte/X24E/inner_above": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "1f6413791af45323a1318cd6c60b9fe0df49b17dc27a9963690bf22352ca74af",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "6a1e759b570399d6e7fe189c54f03eee260fd12ed201e5b886f270482920dd53",
+            "source": "X24E:inner_above",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "UNDECIDED[REPLAY-BENCHMARK]",
+        "reason": "between inner and outer sets",
+        "replay_policy": "byte-only",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "byte/X24E/inner_equality": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "1f6413791af45323a1318cd6c60b9fe0df49b17dc27a9963690bf22352ca74af",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "5e525f4b7babb809573ce25bf331f9edc00626d82e255deadd55903b53a11f9c",
+            "source": "X24E:inner_equality",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "byte-only",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "byte/X24E/keyhole_zero_unsubstantiated": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "1f6413791af45323a1318cd6c60b9fe0df49b17dc27a9963690bf22352ca74af",
+            "verified": true
+          },
+          "payload_authorization": {
+            "sha256": "658ef283057168330059c1a8606172e6486be43fd8d17201081f695190eeb6a8",
+            "source": "X24E:keyhole_zero_unsubstantiated",
+            "verified": false
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "replay_policy": "byte-only",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "byte/X24E/missing_norm": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: light content or normalization off the certified N=8 slice",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "byte/X24E/negative_tolerance": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: tolerances must be nonnegative",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "byte/X24E/nonpositive_E": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: E must be positive",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "byte/X24E/outer_above": {
+      "expected": "REJECT",
+      "qualified_expected": false,
+      "result": {
+        "class": "REJECT",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "1f6413791af45323a1318cd6c60b9fe0df49b17dc27a9963690bf22352ca74af",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "efb7ec669e408cab324129d6bbfb5701220fff8fa4f81ae76c862a64ff63322a",
+            "source": "X24E:outer_above",
+            "verified": true
+          }
+        },
+        "min_margin": "99160533462468823/100000000000000000000000000",
+        "provenance_binding": "sha256-only",
+        "qualified_class": "REJECT[REPLAY-BENCHMARK]",
+        "reason": "beyond the outer support at every corner",
+        "replay_policy": "byte-only",
+        "row": "R1",
+        "scope": "REPLAY-BENCHMARK",
+        "sign": 1
+      }
+    },
+    "byte/X24E/outer_equality": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "1f6413791af45323a1318cd6c60b9fe0df49b17dc27a9963690bf22352ca74af",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "6d6e1eec404b7c3600c521adfe1b718ea72a2cf31ae0407473373e9a769f640b",
+            "source": "X24E:outer_equality",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "UNDECIDED[REPLAY-BENCHMARK]",
+        "reason": "between inner and outer sets",
+        "replay_policy": "byte-only",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "byte/X24E/strong_contact": {
+      "expected": "REJECT",
+      "qualified_expected": false,
+      "result": {
+        "class": "REJECT",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "1f6413791af45323a1318cd6c60b9fe0df49b17dc27a9963690bf22352ca74af",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "4a2352da0bcba23d510016bbb5cc3e5735f0f14e10472f96a96ca32b83994d6f",
+            "source": "X24E:strong_contact",
+            "verified": true
+          }
+        },
+        "min_margin": "38083733845420544941889/80000000000000000",
+        "provenance_binding": "sha256-only",
+        "qualified_class": "REJECT[REPLAY-BENCHMARK]",
+        "reason": "beyond the outer support at every corner",
+        "replay_policy": "byte-only",
+        "row": "R1",
+        "scope": "REPLAY-BENCHMARK",
+        "sign": 1
+      }
+    },
+    "byte/X24E/strong_coupling": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lambda outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "byte/X24E/two_cutoffs_disagree": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: exactly one of E and lnE is required",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "byte/X24E/uncertain_sign_strong": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "1f6413791af45323a1318cd6c60b9fe0df49b17dc27a9963690bf22352ca74af",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "3e8927a35d8ab794aa3205d885eadb899fa2f448b75399eb3a3c7572dd486c82",
+            "source": "X24E:uncertain_sign_strong",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "UNDECIDED[REPLAY-BENCHMARK]",
+        "reason": "between inner and outer sets",
+        "replay_policy": "byte-only",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "byte/X24E/unknown_scheme": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "1f6413791af45323a1318cd6c60b9fe0df49b17dc27a9963690bf22352ca74af",
+            "verified": true
+          },
+          "payload_authorization": {
+            "sha256": "b98424578c3b312a1a5851686e9f920bf5a9608f045e4ccf8569684f650d9257",
+            "source": "X24E:unknown_scheme",
+            "verified": false
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "replay_policy": "byte-only",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "byte/X24E/window_both_closed": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "sha256": "1f6413791af45323a1318cd6c60b9fe0df49b17dc27a9963690bf22352ca74af",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "0823682f60a2f8101d752d6520997a68002eed51922f08484a771e28b3f2cf75",
+            "source": "X24E:window_both_closed",
+            "verified": true
+          }
+        },
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "byte-only",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "byte/X24E/wrong_dimension": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: light content or normalization off the certified N=8 slice",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "raw/24E/I1_E_above_W1": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lnE outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "raw/24E/I2_lambda_outside": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lambda outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "raw/24E/I3_cap_x4": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: cap normalization must be x^-3",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "raw/24E/I4_light_SM": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: light content or normalization off the certified N=8 slice",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "raw/24E/I5_off_slice": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: off the maximal MHV slice",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "raw/24E/NC1_strong_negative_g0": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/24E/NC2_minus_1e6_T6": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/24E/NC3_plus_1e6_T6": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/24E/PC1_T6": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/24E/PC2_T6_box": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/24E/PC3_string_tree_box": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/24E/PC4_origin": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/24E/U1": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/24E/X1_T6_E_form": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/24E/nearby_negative_g0_eighth": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/24E/nearby_negative_g2_only": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/24E/nearby_reverse_T6": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/X24E/N8_Virasoro_Shapiro_tree": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/X24E/W1_one_tick": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lnE outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "raw/X24E/W2_one_tick": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lnE outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "raw/X24E/below_frozen_but_W2_safe": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lnE outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "raw/X24E/float_coefficient": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: exact rationals must be JSON strings or integers",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "raw/X24E/inner_above": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/X24E/inner_equality": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/X24E/keyhole_zero_unsubstantiated": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/X24E/missing_norm": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: light content or normalization off the certified N=8 slice",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "raw/X24E/negative_tolerance": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: tolerances must be nonnegative",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "raw/X24E/nonpositive_E": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: E must be positive",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "raw/X24E/outer_above": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/X24E/outer_equality": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/X24E/strong_contact": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/X24E/strong_coupling": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lambda outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "raw/X24E/two_cutoffs_disagree": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: exactly one of E and lnE is required",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "raw/X24E/uncertain_sign_strong": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/X24E/unknown_scheme": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/X24E/window_both_closed": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no matching provenance",
+        "replay_policy": null,
+        "scope": "UNVERIFIED"
+      }
+    },
+    "raw/X24E/wrong_dimension": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: light content or normalization off the certified N=8 slice",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "reviewed/24E/I1_E_above_W1": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lnE outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "reviewed/24E/I2_lambda_outside": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lambda outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "reviewed/24E/I3_cap_x4": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: cap normalization must be x^-3",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "reviewed/24E/I4_light_SM": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: light content or normalization off the certified N=8 slice",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "reviewed/24E/I5_off_slice": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: off the maximal MHV slice",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "reviewed/24E/NC1_strong_negative_g0": {
+      "expected": "REJECT",
+      "qualified_expected": false,
+      "result": {
+        "class": "REJECT",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "4160ba601289bc49b2cd558707328394c033d93a8505ffd91d20984f327a5a60",
+            "source": "24E:NC1_strong_negative_g0",
+            "verified": true
+          }
+        },
+        "min_margin": "10008794793085495366673/160000000000000000",
+        "provenance_binding": "commit",
+        "qualified_class": "REJECT[REPLAY-BENCHMARK]",
+        "reason": "beyond the outer support at every corner",
+        "replay_policy": "commit-backed",
+        "row": "R1",
+        "scope": "REPLAY-BENCHMARK",
+        "sign": -1
+      }
+    },
+    "reviewed/24E/NC2_minus_1e6_T6": {
+      "expected": "REJECT",
+      "qualified_expected": false,
+      "result": {
+        "class": "REJECT",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "5ef63b37f785368cd171342de7449d16bc43124bc8fd15d10eaf11e80fc88302",
+            "source": "24E:NC2_minus_1e6_T6",
+            "verified": true
+          }
+        },
+        "min_margin": "6008660113998903702287391/286720000000000000000",
+        "provenance_binding": "commit",
+        "qualified_class": "REJECT[REPLAY-BENCHMARK]",
+        "reason": "beyond the outer support at every corner",
+        "replay_policy": "commit-backed",
+        "row": "R1",
+        "scope": "REPLAY-BENCHMARK",
+        "sign": -1
+      }
+    },
+    "reviewed/24E/NC3_plus_1e6_T6": {
+      "expected": "REJECT",
+      "qualified_expected": false,
+      "result": {
+        "class": "REJECT",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "40f3e78d22c51af4c4bd655a22ed6bc0c7615cecda953434cdc639efbfb986ba",
+            "source": "24E:NC3_plus_1e6_T6",
+            "verified": true
+          }
+        },
+        "min_margin": "6008747337145836545739551/286720000000000000000",
+        "provenance_binding": "commit",
+        "qualified_class": "REJECT[REPLAY-BENCHMARK]",
+        "reason": "beyond the outer support at every corner",
+        "replay_policy": "commit-backed",
+        "row": "R1",
+        "scope": "REPLAY-BENCHMARK",
+        "sign": 1
+      }
+    },
+    "reviewed/24E/PC1_T6": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "67417f24a91d02fbe2af1f1003b1872c9f884ec322c90b22e06c400515869a43",
+            "source": "24E:PC1_T6",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "commit-backed",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "reviewed/24E/PC2_T6_box": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "fc0cf5848df27cab005127f0f824b3c1104cfb6225bb691ac4f1253ec0a03cba",
+            "source": "24E:PC2_T6_box",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "commit-backed",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "reviewed/24E/PC3_string_tree_box": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "950a0df245992492baca39e7843f55387fa85f2c956583f0a26c303e94c3d94e",
+            "source": "24E:PC3_string_tree_box",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "commit-backed",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "reviewed/24E/PC4_origin": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "74a42c23ebbbffef7d542d8df4f78f42ce515d2fe2b45d930fafbb4c2bca4fc6",
+            "source": "24E:PC4_origin",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "commit-backed",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "reviewed/24E/U1": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "2bdce31fcb83e004fdb20f6903cd520259fd28def1439a758f4d0ccf7cdf632c",
+            "source": "24E:U1",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[REPLAY-BENCHMARK]",
+        "reason": "between inner and outer sets",
+        "replay_policy": "commit-backed",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "reviewed/24E/X1_T6_E_form": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "0aac4b82b8018b6d162e32e989c5ce1d39553f3c6a2ee2ecbab7082a7d7d80eb",
+            "source": "24E:X1_T6_E_form",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "commit-backed",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "reviewed/24E/nearby_negative_g0_eighth": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "56654b30e69744378143153404d537f7aec93b34f60db5835c129022bc20e7dd",
+            "source": "24E:nearby_negative_g0_eighth",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "commit-backed",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "reviewed/24E/nearby_negative_g2_only": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "5db262ad68dcef51acc913669edd7257b0ad9508d73690382b5358d6f41f11f9",
+            "source": "24E:nearby_negative_g2_only",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "commit-backed",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "reviewed/24E/nearby_reverse_T6": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_track24e_link1_one_loop_inclusion_island/results/c5_runs.json",
+            "sha256": "da590f9042d5918551d9f33754e938cadd86d4ac6c2a540eda49a3a2bfcf953d",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "754b4b137f7407db9be51f7a877ef43e6e0aa07fa17c9d72c5509e954365f437",
+            "source": "24E:nearby_reverse_T6",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "commit-backed",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "reviewed/X24E/N8_Virasoro_Shapiro_tree": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "ebd577c5579168e6c66bfb5fcd17f14403fc872f",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_audit_x24e_link1_one_loop_inclusion_island/adversarial_records.json",
+            "sha256": "1f6413791af45323a1318cd6c60b9fe0df49b17dc27a9963690bf22352ca74af",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "222164e2c52aaafd576b4308c9227134646eea12e5e7873389d13eb467e9c042",
+            "source": "X24E:N8_Virasoro_Shapiro_tree",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "commit-backed",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "reviewed/X24E/W1_one_tick": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lnE outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "reviewed/X24E/W2_one_tick": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lnE outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "reviewed/X24E/below_frozen_but_W2_safe": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lnE outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "reviewed/X24E/float_coefficient": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: exact rationals must be JSON strings or integers",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "reviewed/X24E/inner_above": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "ebd577c5579168e6c66bfb5fcd17f14403fc872f",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_audit_x24e_link1_one_loop_inclusion_island/adversarial_records.json",
+            "sha256": "1f6413791af45323a1318cd6c60b9fe0df49b17dc27a9963690bf22352ca74af",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "6a1e759b570399d6e7fe189c54f03eee260fd12ed201e5b886f270482920dd53",
+            "source": "X24E:inner_above",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[REPLAY-BENCHMARK]",
+        "reason": "between inner and outer sets",
+        "replay_policy": "commit-backed",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "reviewed/X24E/inner_equality": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "ebd577c5579168e6c66bfb5fcd17f14403fc872f",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_audit_x24e_link1_one_loop_inclusion_island/adversarial_records.json",
+            "sha256": "1f6413791af45323a1318cd6c60b9fe0df49b17dc27a9963690bf22352ca74af",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "5e525f4b7babb809573ce25bf331f9edc00626d82e255deadd55903b53a11f9c",
+            "source": "X24E:inner_equality",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "commit-backed",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "reviewed/X24E/keyhole_zero_unsubstantiated": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "ebd577c5579168e6c66bfb5fcd17f14403fc872f",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_audit_x24e_link1_one_loop_inclusion_island/adversarial_records.json",
+            "sha256": "1f6413791af45323a1318cd6c60b9fe0df49b17dc27a9963690bf22352ca74af",
+            "verified": true
+          },
+          "payload_authorization": {
+            "sha256": "658ef283057168330059c1a8606172e6486be43fd8d17201081f695190eeb6a8",
+            "source": "X24E:keyhole_zero_unsubstantiated",
+            "verified": false
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "replay_policy": "commit-backed",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "reviewed/X24E/missing_norm": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: light content or normalization off the certified N=8 slice",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "reviewed/X24E/negative_tolerance": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: tolerances must be nonnegative",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "reviewed/X24E/nonpositive_E": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: E must be positive",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "reviewed/X24E/outer_above": {
+      "expected": "REJECT",
+      "qualified_expected": false,
+      "result": {
+        "class": "REJECT",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "ebd577c5579168e6c66bfb5fcd17f14403fc872f",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_audit_x24e_link1_one_loop_inclusion_island/adversarial_records.json",
+            "sha256": "1f6413791af45323a1318cd6c60b9fe0df49b17dc27a9963690bf22352ca74af",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "efb7ec669e408cab324129d6bbfb5701220fff8fa4f81ae76c862a64ff63322a",
+            "source": "X24E:outer_above",
+            "verified": true
+          }
+        },
+        "min_margin": "99160533462468823/100000000000000000000000000",
+        "provenance_binding": "commit",
+        "qualified_class": "REJECT[REPLAY-BENCHMARK]",
+        "reason": "beyond the outer support at every corner",
+        "replay_policy": "commit-backed",
+        "row": "R1",
+        "scope": "REPLAY-BENCHMARK",
+        "sign": 1
+      }
+    },
+    "reviewed/X24E/outer_equality": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "ebd577c5579168e6c66bfb5fcd17f14403fc872f",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_audit_x24e_link1_one_loop_inclusion_island/adversarial_records.json",
+            "sha256": "1f6413791af45323a1318cd6c60b9fe0df49b17dc27a9963690bf22352ca74af",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "6d6e1eec404b7c3600c521adfe1b718ea72a2cf31ae0407473373e9a769f640b",
+            "source": "X24E:outer_equality",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[REPLAY-BENCHMARK]",
+        "reason": "between inner and outer sets",
+        "replay_policy": "commit-backed",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "reviewed/X24E/strong_contact": {
+      "expected": "REJECT",
+      "qualified_expected": false,
+      "result": {
+        "class": "REJECT",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "ebd577c5579168e6c66bfb5fcd17f14403fc872f",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_audit_x24e_link1_one_loop_inclusion_island/adversarial_records.json",
+            "sha256": "1f6413791af45323a1318cd6c60b9fe0df49b17dc27a9963690bf22352ca74af",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "4a2352da0bcba23d510016bbb5cc3e5735f0f14e10472f96a96ca32b83994d6f",
+            "source": "X24E:strong_contact",
+            "verified": true
+          }
+        },
+        "min_margin": "38083733845420544941889/80000000000000000",
+        "provenance_binding": "commit",
+        "qualified_class": "REJECT[REPLAY-BENCHMARK]",
+        "reason": "beyond the outer support at every corner",
+        "replay_policy": "commit-backed",
+        "row": "R1",
+        "scope": "REPLAY-BENCHMARK",
+        "sign": 1
+      }
+    },
+    "reviewed/X24E/strong_coupling": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: lambda outside the closed frozen rectangle",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "reviewed/X24E/two_cutoffs_disagree": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: exactly one of E and lnE is required",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    },
+    "reviewed/X24E/uncertain_sign_strong": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "ebd577c5579168e6c66bfb5fcd17f14403fc872f",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_audit_x24e_link1_one_loop_inclusion_island/adversarial_records.json",
+            "sha256": "1f6413791af45323a1318cd6c60b9fe0df49b17dc27a9963690bf22352ca74af",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "3e8927a35d8ab794aa3205d885eadb899fa2f448b75399eb3a3c7572dd486c82",
+            "source": "X24E:uncertain_sign_strong",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[REPLAY-BENCHMARK]",
+        "reason": "between inner and outer sets",
+        "replay_policy": "commit-backed",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "reviewed/X24E/unknown_scheme": {
+      "expected": "UNDECIDED",
+      "qualified_expected": false,
+      "result": {
+        "class": "UNDECIDED",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "ebd577c5579168e6c66bfb5fcd17f14403fc872f",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_audit_x24e_link1_one_loop_inclusion_island/adversarial_records.json",
+            "sha256": "1f6413791af45323a1318cd6c60b9fe0df49b17dc27a9963690bf22352ca74af",
+            "verified": true
+          },
+          "payload_authorization": {
+            "sha256": "b98424578c3b312a1a5851686e9f920bf5a9608f045e4ccf8569684f650d9257",
+            "source": "X24E:unknown_scheme",
+            "verified": false
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "replay_policy": "commit-backed",
+        "scope": "UNVERIFIED"
+      }
+    },
+    "reviewed/X24E/window_both_closed": {
+      "expected": "PASS",
+      "qualified_expected": false,
+      "result": {
+        "class": "PASS",
+        "dependencies": {
+          "artifact_bytes": {
+            "commit": "ebd577c5579168e6c66bfb5fcd17f14403fc872f",
+            "commit_blob_verified": true,
+            "repo_path": "exploratory/wave24_audit_x24e_link1_one_loop_inclusion_island/adversarial_records.json",
+            "sha256": "1f6413791af45323a1318cd6c60b9fe0df49b17dc27a9963690bf22352ca74af",
+            "verified": true
+          },
+          "payload_authorization": {
+            "basis": "pinned benchmark record",
+            "sha256": "0823682f60a2f8101d752d6520997a68002eed51922f08484a771e28b3f2cf75",
+            "source": "X24E:window_both_closed",
+            "verified": true
+          }
+        },
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "replay_policy": "commit-backed",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "reviewed/X24E/wrong_dimension": {
+      "expected": "INVALID",
+      "qualified_expected": false,
+      "result": {
+        "class": "INVALID",
+        "dependencies": {
+          "artifact_bytes": {
+            "verified": false
+          },
+          "payload_authorization": {
+            "verified": false
+          }
+        },
+        "provenance_binding": null,
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "ValueError: light content or normalization off the certified N=8 slice",
+        "replay_policy": null,
+        "scope": "PARSE"
+      }
+    }
+  }
+}

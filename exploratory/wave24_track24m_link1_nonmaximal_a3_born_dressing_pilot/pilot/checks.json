@@ -1,0 +1,179 @@
+{
+  "N1": {
+    "all_crossed_sums_zero": true,
+    "circular_control_detected": true,
+    "controls": {
+      "bosonic": {
+        "a3_squared": 1,
+        "f00": [
+          "2702056903159/500000000000",
+          "67551422579/12500000000"
+        ],
+        "pilot_abs_a3_bound": null,
+        "ten_sqrt_f00_display": 23.246749893950764,
+        "tree_slack_lower": "2202056903159/500000000000"
+      },
+      "type_II": {
+        "a3_squared": 0,
+        "f00": [
+          "1202056903159/500000000000",
+          "30051422579/12500000000"
+        ],
+        "pilot_abs_a3_bound": null,
+        "ten_sqrt_f00_display": 15.505204952915006,
+        "tree_slack_lower": "1202056903159/500000000000"
+      }
+    },
+    "corrected_column": [
+      "313/2500",
+      "629/20000",
+      "0",
+      "0"
+    ],
+    "crossed_residues": {
+      "k2_w10": [
+        "-40",
+        "40"
+      ],
+      "k2_w2": [
+        "-8",
+        "8"
+      ],
+      "k3_w10": [
+        "1920",
+        "-1920"
+      ],
+      "k3_w2": [
+        "384",
+        "-384"
+      ],
+      "k4_w10": [
+        "-102400",
+        "102400"
+      ],
+      "k4_w2": [
+        "-20480",
+        "20480"
+      ]
+    },
+    "dropped_crossed_detected": true,
+    "factor_two_coefficient": "-2",
+    "n8": {
+      "archived_box_replay_agrees": true,
+      "archived_leaves": 83234,
+      "bare_rows": {
+        "R1": [
+          "1",
+          "783127/21875000",
+          "0",
+          "25512851771/13671875000000"
+        ],
+        "R2": [
+          "1",
+          "394391/175000000",
+          "0",
+          "51518698627/7000000000000000"
+        ],
+        "R3": [
+          "0",
+          "2",
+          "313/2500",
+          "2349381/10937500"
+        ],
+        "R4": [
+          "0",
+          "2",
+          "629/20000",
+          "1183173/87500000"
+        ]
+      },
+      "comparisons": 320,
+      "matches": 320
+    },
+    "quadratic_coefficient": "-1",
+    "soft_z4": "5/3",
+    "swapped_column": [
+      "0",
+      "0",
+      "positive <1/q>",
+      "positive <1/q>"
+    ]
+  },
+  "N2": {
+    "counts": {
+      "a3_coordinates": 2,
+      "a3_relation": 1,
+      "additional_contacts": 9,
+      "base_contacts": 4,
+      "free_dressing_parameters": 0,
+      "row_equations": 5
+    },
+    "cut_requirements": {
+      "candidate": "C1",
+      "one_insertion_source": {
+        "all_plus": {
+          "born_and_cuts_present": true,
+          "checked": "Section 4 footnote 2 strips i(kappa/2)^(n-2+2L)(4pi)^(-(2-epsilon)L). Eq. 42 gives -10 in the authors' phase and normalization. Eqs. 43-48 give crossed triangles and bubbles, including the hard bubble polynomial. Eq. 49 gives a local R4 divergence. Eq. 47 retains R4 as a separate uncomputed finite rational term.",
+          "finite_rational_available": false
+        },
+        "reference": "https://www.alphaxiv.org/abs/1711.05526",
+        "single_minus": {
+          "born_and_bubbles_present": true,
+          "checked": "Eq. 42 gives -1 in the authors' unit-phase convention; the pilot uses twice the physical single-minus entry and normalizes with its own Born coefficient. Eqs. 50-54 give the single-minus bubble sum and UV cancellation. This does not determine the full finite non-bubble terms.",
+          "finite_rational_available": false,
+          "full_finite_cut_available": false
+        }
+      },
+      "remainder_checks": {
+        "common_finite_transfer_conversion_certified": false,
+        "complete_single_minus_finite_cut": false,
+        "dressed_nonmaximal_contact_columns_certified": false,
+        "rational_remainder_certified_or_proven_local": false
+      },
+      "scope": "Availability in the screened sources and pinned inputs. Missing inputs are not a sign or rank obstruction."
+    },
+    "pieces": {
+      "P1": {
+        "abs_a3_bound": null,
+        "base_H10_slack_lower": "10611797546446723/200000000000000",
+        "base_det_lower": "567041091/1000000000000",
+        "profiled_linear": null,
+        "profiled_quadratic": null,
+        "schur": null
+      },
+      "P2": {
+        "abs_a3_bound": null,
+        "base_H10_slack_lower": "2644368746446723/100000000000000",
+        "base_det_lower": "307477871/500000000000",
+        "profiled_linear": null,
+        "profiled_quadratic": null,
+        "schur": null
+      },
+      "P3": {
+        "abs_a3_bound": null,
+        "base_H10_slack_lower": "652511546446723/50000000000000",
+        "base_det_lower": "88556147/125000000000",
+        "profiled_linear": null,
+        "profiled_quadratic": null,
+        "schur": null
+      },
+      "P4": {
+        "abs_a3_bound": null,
+        "base_H10_slack_lower": "154547246446723/25000000000000",
+        "base_det_lower": "886251411/1000000000000",
+        "profiled_linear": null,
+        "profiled_quadratic": null,
+        "schur": null
+      }
+    },
+    "source_residues_per_lambda_over_2pi": [
+      "0",
+      "0"
+    ],
+    "tree_smearing_moments_degrees_0_to_2": [
+      "0",
+      "0",
+      "0"
+    ]
+  }
+}

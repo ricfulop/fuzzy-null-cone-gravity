@@ -1,0 +1,1717 @@
+{
+  "archive_vseries_changes": {
+    "V02_sha256_only_binding_replay": {
+      "archive": {
+        "class": "UNDECIDED",
+        "provenance_binding": "sha256-only",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "no verified finite-transfer enclosure",
+        "scope": "UNVERIFIED"
+      },
+      "git": {
+        "class": "PASS",
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "V05_E_interior": {
+      "archive": {
+        "class": "UNDECIDED",
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "provenance not verified at its commit or by sha256-only binding",
+        "scope": "UNVERIFIED"
+      },
+      "git": {
+        "class": "PASS",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REVIEWED-ADMISSION]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REVIEWED-ADMISSION"
+      }
+    },
+    "V07_replay_scope_in_class_result": {
+      "archive": {
+        "class": "UNDECIDED",
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "provenance not verified at its commit or by sha256-only binding",
+        "scope": "UNVERIFIED"
+      },
+      "git": {
+        "class": "PASS",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REPLAY-BENCHMARK]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REPLAY-BENCHMARK"
+      }
+    },
+    "V08_admission_scope_in_class_result": {
+      "archive": {
+        "class": "UNDECIDED",
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "provenance not verified at its commit or by sha256-only binding",
+        "scope": "UNVERIFIED"
+      },
+      "git": {
+        "class": "PASS",
+        "provenance_binding": "commit",
+        "qualified_class": "PASS[REVIEWED-ADMISSION]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REVIEWED-ADMISSION"
+      }
+    }
+  },
+  "link1_definition": {
+    "definition_bytes_digest_mismatch": "LINK1-CONDITIONAL",
+    "single_item_ir_list": "LINK1-CONDITIONAL",
+    "synthetic_positive": "LINK1-PASS"
+  },
+  "records": {
+    "boolean_tolerance": {
+      "admission": {
+        "kind": "native",
+        "provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        }
+      },
+      "archive": {
+        "class": "INVALID",
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "exact rationals must be JSON strings or integers",
+        "scope": "PARSE"
+      },
+      "expected": "INVALID[PARSE]",
+      "git": {
+        "class": "INVALID",
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "exact rationals must be JSON strings or integers",
+        "scope": "PARSE"
+      },
+      "record": {
+        "cap_normalization": "x^-3",
+        "coefficients": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "lambda": [
+          "1/800",
+          "1/800"
+        ],
+        "light_content": {
+          "gravitinos": 8,
+          "gravitons": 1,
+          "label": "N8",
+          "scalars": 70,
+          "vectors": 28,
+          "weyl": 56
+        },
+        "lnE": [
+          "-10",
+          "-42587/10000"
+        ],
+        "matching_provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        },
+        "normalization": {
+          "basis": [
+            "1",
+            "s^2+t^2+u^2",
+            "stu",
+            "(s^2+t^2+u^2)^2"
+          ],
+          "mass_powers": [
+            6,
+            10,
+            12,
+            14
+          ],
+          "units": "M_gap = 1, 8 pi G and the MHV spinor factor stripped, lambda = G_N M_gap^2"
+        },
+        "scheme": {
+          "name": "finite_transfer_mu_E",
+          "tolerance": [
+            0,
+            0,
+            false,
+            0
+          ]
+        },
+        "slice": {
+          "a3": "0",
+          "f0": "0",
+          "susy_slice": "maximal"
+        }
+      }
+    },
+    "complete_large_tail": {
+      "admission": {
+        "conversion_shift": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "finite_transfer_coefficients": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "100000000",
+            "100000000"
+          ]
+        ],
+        "kind": "conversion",
+        "provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        },
+        "target_scheme": "finite_transfer_mu_E"
+      },
+      "archive": {
+        "class": "REJECT",
+        "min_margin": "4099528163482490970004245527/28000000000000000000000",
+        "provenance_binding": "sha256-only",
+        "qualified_class": "REJECT[REVIEWED-CONVERSION]",
+        "reason": "beyond the outer support at every corner",
+        "row": "R1",
+        "scope": "REVIEWED-CONVERSION",
+        "sign": -1
+      },
+      "expected": "REJECT[REVIEWED-CONVERSION]",
+      "git": {
+        "class": "REJECT",
+        "min_margin": "4099528163482490970004245527/28000000000000000000000",
+        "provenance_binding": "sha256-only",
+        "qualified_class": "REJECT[REVIEWED-CONVERSION]",
+        "reason": "beyond the outer support at every corner",
+        "row": "R1",
+        "scope": "REVIEWED-CONVERSION",
+        "sign": -1
+      },
+      "record": {
+        "cap_normalization": "x^-3",
+        "coefficients": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "100000000",
+            "100000000"
+          ]
+        ],
+        "lambda": [
+          "1/800",
+          "1/800"
+        ],
+        "light_content": {
+          "gravitinos": 8,
+          "gravitons": 1,
+          "label": "N8",
+          "scalars": 70,
+          "vectors": 28,
+          "weyl": 56
+        },
+        "lnE": [
+          "-10",
+          "-42587/10000"
+        ],
+        "matching_provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        },
+        "normalization": {
+          "basis": [
+            "1",
+            "s^2+t^2+u^2",
+            "stu",
+            "(s^2+t^2+u^2)^2"
+          ],
+          "mass_powers": [
+            6,
+            10,
+            12,
+            14
+          ],
+          "units": "M_gap = 1, 8 pi G and the MHV spinor factor stripped, lambda = G_N M_gap^2"
+        },
+        "scheme": {
+          "name": "audit_keyhole",
+          "tolerance": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "slice": {
+          "a3": "0",
+          "f0": "0",
+          "susy_slice": "maximal"
+        }
+      }
+    },
+    "empty_converted_box": {
+      "admission": {
+        "conversion_shift": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "finite_transfer_coefficients": [],
+        "kind": "conversion",
+        "provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        },
+        "target_scheme": "finite_transfer_mu_E"
+      },
+      "archive": {
+        "class": "PASS",
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REVIEWED-CONVERSION]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REVIEWED-CONVERSION"
+      },
+      "expected": "UNDECIDED[UNVERIFIED]",
+      "git": {
+        "class": "PASS",
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REVIEWED-CONVERSION]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REVIEWED-CONVERSION"
+      },
+      "record": {
+        "cap_normalization": "x^-3",
+        "coefficients": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "lambda": [
+          "1/800",
+          "1/800"
+        ],
+        "light_content": {
+          "gravitinos": 8,
+          "gravitons": 1,
+          "label": "N8",
+          "scalars": 70,
+          "vectors": 28,
+          "weyl": 56
+        },
+        "lnE": [
+          "-10",
+          "-42587/10000"
+        ],
+        "matching_provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        },
+        "normalization": {
+          "basis": [
+            "1",
+            "s^2+t^2+u^2",
+            "stu",
+            "(s^2+t^2+u^2)^2"
+          ],
+          "mass_powers": [
+            6,
+            10,
+            12,
+            14
+          ],
+          "units": "M_gap = 1, 8 pi G and the MHV spinor factor stripped, lambda = G_N M_gap^2"
+        },
+        "scheme": {
+          "name": "audit_keyhole",
+          "tolerance": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "slice": {
+          "a3": "0",
+          "f0": "0",
+          "susy_slice": "maximal"
+        }
+      }
+    },
+    "lambda_rational_just_outside": {
+      "admission": null,
+      "archive": {
+        "class": "INVALID",
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "lambda outside the closed frozen rectangle",
+        "scope": "PARSE"
+      },
+      "expected": "INVALID[PARSE]",
+      "git": {
+        "class": "INVALID",
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "lambda outside the closed frozen rectangle",
+        "scope": "PARSE"
+      },
+      "record": {
+        "cap_normalization": "x^-3",
+        "coefficients": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "lambda": [
+          "0.00062499999999999999999999",
+          "1/800"
+        ],
+        "light_content": {
+          "gravitinos": 8,
+          "gravitons": 1,
+          "label": "N8",
+          "scalars": 70,
+          "vectors": 28,
+          "weyl": 56
+        },
+        "lnE": [
+          "-10",
+          "-42587/10000"
+        ],
+        "matching_provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        },
+        "normalization": {
+          "basis": [
+            "1",
+            "s^2+t^2+u^2",
+            "stu",
+            "(s^2+t^2+u^2)^2"
+          ],
+          "mass_powers": [
+            6,
+            10,
+            12,
+            14
+          ],
+          "units": "M_gap = 1, 8 pi G and the MHV spinor factor stripped, lambda = G_N M_gap^2"
+        },
+        "scheme": {
+          "name": "finite_transfer_mu_E",
+          "tolerance": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "slice": {
+          "a3": "0",
+          "f0": "0",
+          "susy_slice": "maximal"
+        }
+      }
+    },
+    "lower_edge_inseparable": {
+      "admission": {
+        "kind": "native",
+        "provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        }
+      },
+      "archive": {
+        "class": "INVALID",
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "E endpoint not separable from the rectangle edge; submit exact lnE",
+        "scope": "PARSE"
+      },
+      "expected": "INVALID[PARSE]",
+      "git": {
+        "class": "INVALID",
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "E endpoint not separable from the rectangle edge; submit exact lnE",
+        "scope": "PARSE"
+      },
+      "record": {
+        "E": [
+          "0.000045399929762484851535591515560550610237918088866564969259071305650999421614302281652525004545947782321708055089686028492945199117244520388837",
+          "1/100"
+        ],
+        "cap_normalization": "x^-3",
+        "coefficients": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "lambda": [
+          "1/800",
+          "1/800"
+        ],
+        "light_content": {
+          "gravitinos": 8,
+          "gravitons": 1,
+          "label": "N8",
+          "scalars": 70,
+          "vectors": 28,
+          "weyl": 56
+        },
+        "matching_provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        },
+        "normalization": {
+          "basis": [
+            "1",
+            "s^2+t^2+u^2",
+            "stu",
+            "(s^2+t^2+u^2)^2"
+          ],
+          "mass_powers": [
+            6,
+            10,
+            12,
+            14
+          ],
+          "units": "M_gap = 1, 8 pi G and the MHV spinor factor stripped, lambda = G_N M_gap^2"
+        },
+        "scheme": {
+          "name": "finite_transfer_mu_E",
+          "tolerance": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "slice": {
+          "a3": "0",
+          "f0": "0",
+          "susy_slice": "maximal"
+        }
+      }
+    },
+    "nonobject_slice": {
+      "admission": {
+        "kind": "native",
+        "provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        }
+      },
+      "archive": {
+        "class": "INVALID",
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "'list' object has no attribute 'get'",
+        "scope": "PARSE"
+      },
+      "expected": "INVALID[PARSE]",
+      "git": {
+        "class": "INVALID",
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "'list' object has no attribute 'get'",
+        "scope": "PARSE"
+      },
+      "record": {
+        "cap_normalization": "x^-3",
+        "coefficients": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "lambda": [
+          "1/800",
+          "1/800"
+        ],
+        "light_content": {
+          "gravitinos": 8,
+          "gravitons": 1,
+          "label": "N8",
+          "scalars": 70,
+          "vectors": 28,
+          "weyl": 56
+        },
+        "lnE": [
+          "-10",
+          "-42587/10000"
+        ],
+        "matching_provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        },
+        "normalization": {
+          "basis": [
+            "1",
+            "s^2+t^2+u^2",
+            "stu",
+            "(s^2+t^2+u^2)^2"
+          ],
+          "mass_powers": [
+            6,
+            10,
+            12,
+            14
+          ],
+          "units": "M_gap = 1, 8 pi G and the MHV spinor factor stripped, lambda = G_N M_gap^2"
+        },
+        "scheme": {
+          "name": "finite_transfer_mu_E",
+          "tolerance": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "slice": [
+          "maximal"
+        ]
+      }
+    },
+    "reversed_conversion_interval": {
+      "admission": {
+        "conversion_shift": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "finite_transfer_coefficients": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "-1"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "kind": "conversion",
+        "provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        },
+        "target_scheme": "finite_transfer_mu_E"
+      },
+      "archive": {
+        "qualified_class": "CRASH",
+        "reason": "ValueError('reversed interval')"
+      },
+      "expected": "UNDECIDED[UNVERIFIED]",
+      "git": {
+        "qualified_class": "CRASH",
+        "reason": "ValueError('reversed interval')"
+      },
+      "record": {
+        "cap_normalization": "x^-3",
+        "coefficients": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "lambda": [
+          "1/800",
+          "1/800"
+        ],
+        "light_content": {
+          "gravitinos": 8,
+          "gravitons": 1,
+          "label": "N8",
+          "scalars": 70,
+          "vectors": 28,
+          "weyl": 56
+        },
+        "lnE": [
+          "-10",
+          "-42587/10000"
+        ],
+        "matching_provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        },
+        "normalization": {
+          "basis": [
+            "1",
+            "s^2+t^2+u^2",
+            "stu",
+            "(s^2+t^2+u^2)^2"
+          ],
+          "mass_powers": [
+            6,
+            10,
+            12,
+            14
+          ],
+          "units": "M_gap = 1, 8 pi G and the MHV spinor factor stripped, lambda = G_N M_gap^2"
+        },
+        "scheme": {
+          "name": "audit_keyhole",
+          "tolerance": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "slice": {
+          "a3": "0",
+          "f0": "0",
+          "susy_slice": "maximal"
+        }
+      }
+    },
+    "reviewed_conversion_positive": {
+      "admission": {
+        "conversion_shift": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "finite_transfer_coefficients": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "kind": "conversion",
+        "provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        },
+        "target_scheme": "finite_transfer_mu_E"
+      },
+      "archive": {
+        "class": "PASS",
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REVIEWED-CONVERSION]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REVIEWED-CONVERSION"
+      },
+      "expected": "PASS[REVIEWED-CONVERSION]",
+      "git": {
+        "class": "PASS",
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REVIEWED-CONVERSION]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REVIEWED-CONVERSION"
+      },
+      "record": {
+        "cap_normalization": "x^-3",
+        "coefficients": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "lambda": [
+          "1/800",
+          "1/800"
+        ],
+        "light_content": {
+          "gravitinos": 8,
+          "gravitons": 1,
+          "label": "N8",
+          "scalars": 70,
+          "vectors": 28,
+          "weyl": 56
+        },
+        "lnE": [
+          "-10",
+          "-42587/10000"
+        ],
+        "matching_provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        },
+        "normalization": {
+          "basis": [
+            "1",
+            "s^2+t^2+u^2",
+            "stu",
+            "(s^2+t^2+u^2)^2"
+          ],
+          "mass_powers": [
+            6,
+            10,
+            12,
+            14
+          ],
+          "units": "M_gap = 1, 8 pi G and the MHV spinor factor stripped, lambda = G_N M_gap^2"
+        },
+        "scheme": {
+          "name": "audit_keyhole",
+          "tolerance": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "slice": {
+          "a3": "0",
+          "f0": "0",
+          "susy_slice": "maximal"
+        }
+      }
+    },
+    "reviewed_sha_only": {
+      "admission": {
+        "kind": "native",
+        "provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        }
+      },
+      "archive": {
+        "class": "PASS",
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REVIEWED-ADMISSION]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REVIEWED-ADMISSION"
+      },
+      "expected": "PASS[REVIEWED-ADMISSION]",
+      "git": {
+        "class": "PASS",
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REVIEWED-ADMISSION]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REVIEWED-ADMISSION"
+      },
+      "record": {
+        "cap_normalization": "x^-3",
+        "coefficients": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "lambda": [
+          "1/800",
+          "1/800"
+        ],
+        "light_content": {
+          "gravitinos": 8,
+          "gravitons": 1,
+          "label": "N8",
+          "scalars": 70,
+          "vectors": 28,
+          "weyl": 56
+        },
+        "lnE": [
+          "-10",
+          "-42587/10000"
+        ],
+        "matching_provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        },
+        "normalization": {
+          "basis": [
+            "1",
+            "s^2+t^2+u^2",
+            "stu",
+            "(s^2+t^2+u^2)^2"
+          ],
+          "mass_powers": [
+            6,
+            10,
+            12,
+            14
+          ],
+          "units": "M_gap = 1, 8 pi G and the MHV spinor factor stripped, lambda = G_N M_gap^2"
+        },
+        "scheme": {
+          "name": "finite_transfer_mu_E",
+          "tolerance": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "slice": {
+          "a3": "0",
+          "f0": "0",
+          "susy_slice": "maximal"
+        }
+      }
+    },
+    "second_cutoff_false": {
+      "admission": {
+        "kind": "native",
+        "provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        }
+      },
+      "archive": {
+        "class": "INVALID",
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "exactly one of E and lnE is required",
+        "scope": "PARSE"
+      },
+      "expected": "INVALID[PARSE]",
+      "git": {
+        "class": "INVALID",
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "exactly one of E and lnE is required",
+        "scope": "PARSE"
+      },
+      "record": {
+        "E": false,
+        "cap_normalization": "x^-3",
+        "coefficients": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "lambda": [
+          "1/800",
+          "1/800"
+        ],
+        "light_content": {
+          "gravitinos": 8,
+          "gravitons": 1,
+          "label": "N8",
+          "scalars": 70,
+          "vectors": 28,
+          "weyl": 56
+        },
+        "lnE": [
+          "-10",
+          "-42587/10000"
+        ],
+        "matching_provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        },
+        "normalization": {
+          "basis": [
+            "1",
+            "s^2+t^2+u^2",
+            "stu",
+            "(s^2+t^2+u^2)^2"
+          ],
+          "mass_powers": [
+            6,
+            10,
+            12,
+            14
+          ],
+          "units": "M_gap = 1, 8 pi G and the MHV spinor factor stripped, lambda = G_N M_gap^2"
+        },
+        "scheme": {
+          "name": "finite_transfer_mu_E",
+          "tolerance": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "slice": {
+          "a3": "0",
+          "f0": "0",
+          "susy_slice": "maximal"
+        }
+      }
+    },
+    "shifted_outside": {
+      "admission": {
+        "conversion_shift": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1/3",
+            "1/3"
+          ]
+        ],
+        "finite_transfer_coefficients": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "kind": "conversion",
+        "provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        },
+        "target_scheme": "finite_transfer_mu_E"
+      },
+      "archive": {
+        "class": "UNDECIDED",
+        "provenance_binding": "sha256-only",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "reviewed conversion box does not contain the converted image",
+        "scope": "UNVERIFIED"
+      },
+      "expected": "UNDECIDED[UNVERIFIED]",
+      "git": {
+        "class": "UNDECIDED",
+        "provenance_binding": "sha256-only",
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "reviewed conversion box does not contain the converted image",
+        "scope": "UNVERIFIED"
+      },
+      "record": {
+        "cap_normalization": "x^-3",
+        "coefficients": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "lambda": [
+          "1/800",
+          "1/800"
+        ],
+        "light_content": {
+          "gravitinos": 8,
+          "gravitons": 1,
+          "label": "N8",
+          "scalars": 70,
+          "vectors": 28,
+          "weyl": 56
+        },
+        "lnE": [
+          "-10",
+          "-42587/10000"
+        ],
+        "matching_provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        },
+        "normalization": {
+          "basis": [
+            "1",
+            "s^2+t^2+u^2",
+            "stu",
+            "(s^2+t^2+u^2)^2"
+          ],
+          "mass_powers": [
+            6,
+            10,
+            12,
+            14
+          ],
+          "units": "M_gap = 1, 8 pi G and the MHV spinor factor stripped, lambda = G_N M_gap^2"
+        },
+        "scheme": {
+          "name": "audit_keyhole",
+          "tolerance": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "slice": {
+          "a3": "0",
+          "f0": "0",
+          "susy_slice": "maximal"
+        }
+      }
+    },
+    "tampered_sha_only": {
+      "admission": {
+        "kind": "native",
+        "provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        }
+      },
+      "archive": {
+        "class": "UNDECIDED",
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "provenance not verified at its commit or by sha256-only binding",
+        "scope": "UNVERIFIED"
+      },
+      "expected": "UNDECIDED[UNVERIFIED]",
+      "git": {
+        "class": "UNDECIDED",
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "provenance not verified at its commit or by sha256-only binding",
+        "scope": "UNVERIFIED"
+      },
+      "record": {
+        "cap_normalization": "x^-3",
+        "coefficients": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "lambda": [
+          "1/800",
+          "1/800"
+        ],
+        "light_content": {
+          "gravitinos": 8,
+          "gravitons": 1,
+          "label": "N8",
+          "scalars": 70,
+          "vectors": 28,
+          "weyl": 56
+        },
+        "lnE": [
+          "-10",
+          "-42587/10000"
+        ],
+        "matching_provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        },
+        "normalization": {
+          "basis": [
+            "1",
+            "s^2+t^2+u^2",
+            "stu",
+            "(s^2+t^2+u^2)^2"
+          ],
+          "mass_powers": [
+            6,
+            10,
+            12,
+            14
+          ],
+          "units": "M_gap = 1, 8 pi G and the MHV spinor factor stripped, lambda = G_N M_gap^2"
+        },
+        "scheme": {
+          "name": "finite_transfer_mu_E",
+          "tolerance": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "slice": {
+          "a3": "0",
+          "f0": "0",
+          "susy_slice": "maximal"
+        }
+      }
+    },
+    "truncated_shift": {
+      "admission": {
+        "conversion_shift": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "finite_transfer_coefficients": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "kind": "conversion",
+        "provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        },
+        "target_scheme": "finite_transfer_mu_E"
+      },
+      "archive": {
+        "class": "PASS",
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REVIEWED-CONVERSION]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REVIEWED-CONVERSION"
+      },
+      "expected": "UNDECIDED[UNVERIFIED]",
+      "git": {
+        "class": "PASS",
+        "provenance_binding": "sha256-only",
+        "qualified_class": "PASS[REVIEWED-CONVERSION]",
+        "reason": "inside the certified inner set at every corner",
+        "scope": "REVIEWED-CONVERSION"
+      },
+      "record": {
+        "cap_normalization": "x^-3",
+        "coefficients": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "100000000",
+            "100000000"
+          ]
+        ],
+        "lambda": [
+          "1/800",
+          "1/800"
+        ],
+        "light_content": {
+          "gravitinos": 8,
+          "gravitons": 1,
+          "label": "N8",
+          "scalars": 70,
+          "vectors": 28,
+          "weyl": 56
+        },
+        "lnE": [
+          "-10",
+          "-42587/10000"
+        ],
+        "matching_provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        },
+        "normalization": {
+          "basis": [
+            "1",
+            "s^2+t^2+u^2",
+            "stu",
+            "(s^2+t^2+u^2)^2"
+          ],
+          "mass_powers": [
+            6,
+            10,
+            12,
+            14
+          ],
+          "units": "M_gap = 1, 8 pi G and the MHV spinor factor stripped, lambda = G_N M_gap^2"
+        },
+        "scheme": {
+          "name": "audit_keyhole",
+          "tolerance": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "slice": {
+          "a3": "0",
+          "f0": "0",
+          "susy_slice": "maximal"
+        }
+      }
+    },
+    "upper_edge_inseparable": {
+      "admission": {
+        "kind": "native",
+        "provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        }
+      },
+      "archive": {
+        "class": "INVALID",
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "E endpoint not separable from the rectangle edge; submit exact lnE",
+        "scope": "PARSE"
+      },
+      "expected": "INVALID[PARSE]",
+      "git": {
+        "class": "INVALID",
+        "qualified_class": "INVALID[PARSE]",
+        "reason": "E endpoint not separable from the rectangle edge; submit exact lnE",
+        "scope": "PARSE"
+      },
+      "record": {
+        "E": [
+          "1/1000",
+          "0.014140673341815505417090732413598105955996772310085435228247071183740993220870121608441110020167416946934579327897289636971947195871497107053"
+        ],
+        "cap_normalization": "x^-3",
+        "coefficients": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "lambda": [
+          "1/800",
+          "1/800"
+        ],
+        "light_content": {
+          "gravitinos": 8,
+          "gravitons": 1,
+          "label": "N8",
+          "scalars": 70,
+          "vectors": 28,
+          "weyl": 56
+        },
+        "matching_provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "ab35ff8592f8fcc93c7cc4db6df21ca9fe406155b4c8fee534a4f0d699e54924",
+          "source": "audit:synthetic"
+        },
+        "normalization": {
+          "basis": [
+            "1",
+            "s^2+t^2+u^2",
+            "stu",
+            "(s^2+t^2+u^2)^2"
+          ],
+          "mass_powers": [
+            6,
+            10,
+            12,
+            14
+          ],
+          "units": "M_gap = 1, 8 pi G and the MHV spinor factor stripped, lambda = G_N M_gap^2"
+        },
+        "scheme": {
+          "name": "finite_transfer_mu_E",
+          "tolerance": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "slice": {
+          "a3": "0",
+          "f0": "0",
+          "susy_slice": "maximal"
+        }
+      }
+    },
+    "uppercase_digest": {
+      "admission": null,
+      "archive": {
+        "class": "UNDECIDED",
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "provenance not verified at its commit or by sha256-only binding",
+        "scope": "UNVERIFIED"
+      },
+      "expected": "UNDECIDED[UNVERIFIED]",
+      "git": {
+        "class": "UNDECIDED",
+        "provenance_binding": null,
+        "qualified_class": "UNDECIDED[UNVERIFIED]",
+        "reason": "provenance not verified at its commit or by sha256-only binding",
+        "scope": "UNVERIFIED"
+      },
+      "record": {
+        "cap_normalization": "x^-3",
+        "coefficients": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "lambda": [
+          "1/800",
+          "1/800"
+        ],
+        "light_content": {
+          "gravitinos": 8,
+          "gravitons": 1,
+          "label": "N8",
+          "scalars": 70,
+          "vectors": 28,
+          "weyl": 56
+        },
+        "lnE": [
+          "-10",
+          "-42587/10000"
+        ],
+        "matching_provenance": {
+          "binding": "sha256-only",
+          "local_path": "evidence.json",
+          "sha256": "AB35FF8592F8FCC93C7CC4DB6DF21CA9FE406155B4C8FEE534A4F0D699E54924",
+          "source": "audit:synthetic"
+        },
+        "normalization": {
+          "basis": [
+            "1",
+            "s^2+t^2+u^2",
+            "stu",
+            "(s^2+t^2+u^2)^2"
+          ],
+          "mass_powers": [
+            6,
+            10,
+            12,
+            14
+          ],
+          "units": "M_gap = 1, 8 pi G and the MHV spinor factor stripped, lambda = G_N M_gap^2"
+        },
+        "scheme": {
+          "name": "finite_transfer_mu_E",
+          "tolerance": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "slice": {
+          "a3": "0",
+          "f0": "0",
+          "susy_slice": "maximal"
+        }
+      }
+    }
+  }
+}
