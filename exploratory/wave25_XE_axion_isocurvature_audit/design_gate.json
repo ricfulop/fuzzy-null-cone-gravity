@@ -1,0 +1,168 @@
+{
+  "audit_probes": {
+    "P1_provenance_and_hygiene": {
+      "checks": [
+        "Clean ancestry of cc56d75 and HEAD (git merge-base --is-ancestor c3c4dca exits 1; no quarantined Wave 12-13 ancestors a0a5f68/417c8be)",
+        "Gate immutability: design_gate.json blob SHA-256 unchanged from pre-compute commit b8e0042 to final commit cc56d75",
+        "Scratch mirror byte-identical to git tree at cc56d75",
+        "Target pytest -p no:cacheprovider -W error -v passes with 0 failed/skipped/warnings",
+        "COMMON_ADDENDUM section C compliance: strict RFC-8259 allow_nan=False / parse_constant, zero control bytes, zero banned tokens, __pycache__/.pyc teardown, presence/uniqueness of decisions.tsv, and full handoff leaf-tamper coverage beyond the 2 currently mutated fields"
+      ],
+      "scope": "Provenance, commit chronology, mirror parity, and Section C hygiene audit of cc56d75."
+    },
+    "P2_primary_sources": {
+      "checks": [
+        "arXiv:2110.00482 (BICEP/Keck XV) and arXiv:2405.19469: BK18+Planck+WMAP r_0.05 < 0.036 at 95% CL",
+        "Planck 2018 X (10.1051/0004-6361/201833887): generic scale-invariant uncorrelated CDI benchmark beta_iso < 0.038 (95% CL) and A_s normalization",
+        "arXiv:2606.11312 (Petretti et al. 2026): fixed n_II = 1 Planck beta_iso < 0.0245, Planck+ACT < 0.0336, Planck+SPT < 0.0262 (95% CL)",
+        "Simons Observatory SAT sigma(r) = 0.003; arXiv:2607.25285 LiteBIRD reformed delta r < 0.002 (68% CL); CMB-S4 Science Book r < 0.002 (95% CL)"
+      ],
+      "scope": "Independent verification of all frozen observational bounds, pivots, confidence levels, and literature attributions against primary PDFs/publications."
+    },
+    "P3_independent_numeric_replay": {
+      "checks": [
+        "Zero-import independent recomputation (decimal/mpmath/fractions) of H_*(r=0.036), H_ceil(beta_max=0.0245, f_I=1e12, F_a=1, D=2), and beta_iso(H=1e7, 1e8)",
+        "Sensitivity propagation for Planck A_s = (2.099 +/- 0.029)e-9 and CODATA M_Pl = 2.43536e18 GeV",
+        "Exact interval-arithmetic propagation across Link 3 uncertainty boxes ([H_lo, H_hi], [f_I_lo, f_I_hi], [F_a_lo, F_a_hi], [D_lo, D_hi])"
+      ],
+      "scope": "From-scratch high-precision replay of all derived corridor quantities and interval propagation."
+    },
+    "P4_adversarial_edge_and_physics_scope": {
+      "checks": [
+        "Python bool subclass leak: n_ii=True and correlation=False bypassing != 1.0 / != 0.0 guards in axion_beta_iso",
+        "Sign asymmetry: axion_hubble_ceiling accepts negative dln_omega_dtheta via abs(...) whereas axion_beta_iso rejects it via _finite_nonnegative",
+        "Boundary equality classification: high == threshold emits SURVIVES_CURRENT against strict '<' observational bounds and Lane E E-Schema equality-is-OPEN convention",
+        "Missing Gibbons-Hawking de Sitter temperature PQ-restoration check T_GH = H_*/(2*pi) < f_I",
+        "Missing linearization validity guard delta_theta = H_*/(2*pi*f_I) << theta_i vs exact non-Gaussian harmonic saturation P_S <= 4*F_a^2 at small theta_i and hilltop anharmonicity near theta_i -> pi"
+      ],
+      "scope": "Adversarial code edge cases and physical EFT/cosmology boundary checks."
+    },
+    "P5_eschema_contract_alignment": {
+      "checks": [
+        "Compatibility of handoff.json and classifier API with E-Schema (research/wave25_E_survival_schema, 8090d84)",
+        "Interval-propagated axion CDI classifier readiness for Link 3 fibered-IIB and axiverse producers",
+        "Explicit likelihood-convention, pivot, and scale-separation metadata labels"
+      ],
+      "scope": "Schema and producer-handoff audit for Link 3 backward filtering."
+    },
+    "P6_lean_formalization": {
+      "checks": [
+        "Lean 4.36.0 pure Init compilation (0 warnings, 0 sorry, no native_decide)",
+        "#print axioms subset of {propext, Classical.choice, Quot.sound}",
+        "Exact theorems: beta_iso algebraic inversion equivalence and monotonicity; exact rational enclosures for H_ceil and H_r (from verified rational pi enclosure); conservative interval classifier soundness and widening monotonicity; exact non-Gaussian harmonic saturation bound <= 4 vs linearized overflow; verdict reducer soundness and 5-class reachability",
+        "At least 4 live breaking Lean mutations verified to fail compilation"
+      ],
+      "scope": "Machine-checked pure-Init Lean 4.36.0 formalization of core inequalities, classifiers, and audit logic."
+    }
+  },
+  "auditor": "@swift-voxel",
+  "auditor_model_family": "Gemini",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "builder": "@swift-prism",
+  "builder_model_family": "OpenAI (gpt-6-luna)",
+  "cross_family_verified": true,
+  "figures": "none in Unit 1 gate freeze; any figures produced in Unit 2 must be 300-dpi PNG plus Arial-only PDF verified by /opt/homebrew/bin/pdffonts",
+  "frozen": true,
+  "frozen_utc_date": "2026-12-04",
+  "goal_alignment": {
+    "core_link": "Link 4",
+    "mechanism": "Cross-family verification and pure-Init Lean 4.36.0 certification of the primordial tensor r and pre-inflationary axion-CDI survival corridor (Link 4 Active Inverse Filter feeding backward into Link 3 B/C models, Erratum 36)."
+  },
+  "hygiene": {
+    "banned_token_policy": "zero case-insensitive occurrences of chr(111)+chr(114)+chr(120) in files, identifiers, and commit messages",
+    "control_bytes_policy": "zero bytes in 0x00-0x1F (except tab and newline) or 0x7F",
+    "json_standard": "RFC-8259 strict, allow_nan=False",
+    "no_push_or_pr": true,
+    "paper_folders_untouched": true,
+    "pytest_command": "pytest -p no:cacheprovider -W error -v",
+    "remote_spend_usd": 0
+  },
+  "lane": "wave25_XE_axion_isocurvature_audit",
+  "mirror_slug": "wave25-XE-axion-isocurvature-audit-2026-12-04",
+  "quarantine_check": "git merge-base --is-ancestor c3c4dca HEAD must exit 1",
+  "reachability_witnesses": {
+    "AMENDED": {
+      "P1_provenance_and_hygiene": "VERIFIED_PASS",
+      "P2_primary_sources": "VERIFIED_PASS",
+      "P3_independent_numeric_replay": "VERIFIED_PASS",
+      "P4_adversarial_edge_and_physics_scope": "MAJOR_DEFECT",
+      "P5_eschema_contract_alignment": "VERIFIED_PASS",
+      "P6_lean_formalization": "VERIFIED_PASS"
+    },
+    "CONFIRMED": {
+      "P1_provenance_and_hygiene": "VERIFIED_PASS",
+      "P2_primary_sources": "VERIFIED_PASS",
+      "P3_independent_numeric_replay": "VERIFIED_PASS",
+      "P4_adversarial_edge_and_physics_scope": "VERIFIED_PASS",
+      "P5_eschema_contract_alignment": "VERIFIED_PASS",
+      "P6_lean_formalization": "VERIFIED_PASS"
+    },
+    "CONFIRMED-WITH-CORRECTIONS": {
+      "P1_provenance_and_hygiene": "CONFIRMED_WITH_CORRECTIONS",
+      "P2_primary_sources": "VERIFIED_PASS",
+      "P3_independent_numeric_replay": "VERIFIED_PASS",
+      "P4_adversarial_edge_and_physics_scope": "VERIFIED_PASS",
+      "P5_eschema_contract_alignment": "VERIFIED_PASS",
+      "P6_lean_formalization": "VERIFIED_PASS"
+    },
+    "HOLD": {
+      "P1_provenance_and_hygiene": "VERIFIED_PASS",
+      "P2_primary_sources": "OPEN",
+      "P3_independent_numeric_replay": "VERIFIED_PASS",
+      "P4_adversarial_edge_and_physics_scope": "MAJOR_DEFECT",
+      "P5_eschema_contract_alignment": "VERIFIED_PASS",
+      "P6_lean_formalization": "VERIFIED_PASS"
+    },
+    "REFUTED": {
+      "P1_provenance_and_hygiene": "VERIFIED_PASS",
+      "P2_primary_sources": "VERIFIED_PASS",
+      "P3_independent_numeric_replay": "CRITICAL_DEFECT",
+      "P4_adversarial_edge_and_physics_scope": "OPEN",
+      "P5_eschema_contract_alignment": "VERIFIED_PASS",
+      "P6_lean_formalization": "VERIFIED_PASS"
+    }
+  },
+  "schema": "wave25_XE_axion_isocurvature_audit_gate_v1",
+  "target": {
+    "branch": "wave25_E_axion_isocurvature",
+    "commits": {
+      "amendment_gate_v3": "b8e00421ae44715e7f1503156b06354b7c61539b",
+      "final": "cc56d7509338f17bdea7d9a6bd62ce3f79683740",
+      "initial_gate_v1": "808525d34e2b484e0d86f2fe41c60ddaa02323dc",
+      "revision_gate_v2": "1f2da3edf66c53df64d03c8ceec1d4a0734c27a9"
+    },
+    "file_sha256_at_final": {
+      "design_gate.json": "4df2c3f9864c9413b6975dfab142742bd424abbf21df24452b3c325665d1e98b",
+      "handoff.json": "0f95eea05d76f2e8d63c6b5a6be24830fe31f2201f6a4efd84075770a7c38709",
+      "report.md": "189d34faea18cb3b35d28ad37d478c5316c793362cf167ebae2cf7a1efff52ce",
+      "reproduce.py": "b31e5e442f0e951b8b398fa72f244364a4377dbb2d60be210b927b5765a70be1",
+      "test_reproduce.py": "e63cb75e5c57cfe6e60cbaf307975dc69f5fdc1ce88ff35af31ecd79bd480758"
+    },
+    "folder": "exploratory/wave25_E_axion_isocurvature",
+    "mirror_dir": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave25_E_axion_isocurvature"
+  },
+  "verdict_rules": {
+    "computed_by": "verdict.py:compute_audit_verdict",
+    "overall_verdicts": [
+      "CONFIRMED",
+      "CONFIRMED-WITH-CORRECTIONS",
+      "AMENDED",
+      "HOLD",
+      "REFUTED"
+    ],
+    "precedence": [
+      "REFUTED if any probe is CRITICAL_DEFECT",
+      "HOLD if any probe is OPEN and none is CRITICAL_DEFECT",
+      "AMENDED if any probe is MAJOR_DEFECT and none is CRITICAL_DEFECT or OPEN",
+      "CONFIRMED-WITH-CORRECTIONS if any probe is CONFIRMED_WITH_CORRECTIONS and all others are VERIFIED_PASS",
+      "CONFIRMED if all probes are VERIFIED_PASS"
+    ],
+    "valid_probe_grades": [
+      "VERIFIED_PASS",
+      "CONFIRMED_WITH_CORRECTIONS",
+      "MAJOR_DEFECT",
+      "CRITICAL_DEFECT",
+      "OPEN"
+    ]
+  }
+}
