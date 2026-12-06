@@ -1,0 +1,69 @@
+{
+  "amendment_01_requirements": {
+    "S1_lean_additions": {
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "min_live_mutations_killed": 12,
+      "min_theorems": 24,
+      "required_theorems": [
+        "thm21_heavy_density_dB4_minus_B5_pp_exact",
+        "thm22_heavy_density_dB4_minus_B5_pm_exact",
+        "thm23_literal_eq33b_strict_interior_m_gt_1_negative",
+        "thm24_eq313_literal_g5_counterexample_vs_b5_cancellation"
+      ]
+    },
+    "S2_heavy_density_and_interior_witness": {
+      "min_pm_spins_checked": 27,
+      "min_pp_spins_checked": 16,
+      "primary_interior_literal_exact": "-83759563/455000000",
+      "primary_interior_repaired_exact": "178863241/227500000",
+      "primary_interior_sigma_exact": "99/100",
+      "require_b5_light_matter_vanishes_exact": true,
+      "require_eq313_counterexample_documented": true,
+      "require_heavy_density_recomputed_not_boolean_only": true,
+      "require_strict_interior_m_gt_1_witness": true
+    }
+  },
+  "amendment_date": "2026-12-05",
+  "amendment_id": "WAVE25-A2D-AMENDMENT-01",
+  "amends_gate_id": "WAVE25-A2D-HH-FLATSPACE-B4-CORRIDOR-V1",
+  "citation_and_framing_corrections": {
+    "equations_audited_corrected": [
+      "Eq. (2.7a)",
+      "Eq. (2.26a)-(2.26b)",
+      "Eq. (2.31a)-(2.31b)",
+      "Eq. (2.32a)-(2.32b)",
+      "Eq. (2.33)",
+      "Eq. (2.35a)",
+      "Eq. (3.3a)-(3.3b)",
+      "Eq. (3.4a)-(3.4b)",
+      "Eq. (3.6)",
+      "Eq. (3.8)-(3.9)",
+      "Eq. (3.13)-(3.14) [audited and distinguished: literal printed Eq. (3.13) O(p^2) term [f(0,-s)+f(0,s)]/s^2 vanishes on f=g5*t]",
+      "Eq. (A.3)",
+      "Eq. (B.1)"
+    ],
+    "frozen_eq311_citation_note": "Frozen Task-0 design_gate.json (682d3aab) listed 'Eq. (3.11)' in equations_audited in error; Eq. (3.11a/b) defines B_2^{(2),imp} and B_2^{(4),imp}, not B_4. The paper's own B_4^{(1),imp} is printed in Eq. (3.13) (with low-energy value Eq. (3.14)), whose literal O(p^2) bracket [f(0,-s) + f(0,s)]/s^2 is even in s and vanishes on f(s,u) = g_5*t. A2d instead certifies the explicit convergent linear combination B_4^{(1)}(x) - x*B_5^{(1)}(0) differentiated at x = p^2 = 0 (i.e. d_{p^2} B_4^{(1)}(0) - B_5^{(1)}(0)) directly from Eqs. (2.26a)-(2.26b), (2.32a)-(2.32b), (2.33), (2.35a), and (B.1).",
+    "frozen_key_framing_note": "The frozen Task-0 key name 'S2_exact_erratum_and_matter' is retained unchanged for immutable compatibility with 682d3aab. Scientifically, the text evidence supports 'literal-reading failure of printed Eq. (3.3b) vs Eq. (3.4b), repaired by the lane's explicit g_5-free B_5-subtracted derivative d_{p^2} B_4^{(1)}(0) - B_5^{(1)}(0)'; it does not assert author intent.",
+    "unsmeared_spin4_spin5_forward_caveat": "Following 2201.06602 p. 16, spin-4 and spin-5 forward-limit sum rules (B_4(0), d_{p^2} B_4(0), B_5(0)) are applied unsmeared at tree level (M << M_Pl); smearing those higher-spin sum rules is a technical modification neglected here."
+  },
+  "frozen_task0_commit": "682d3aab659ffe51aa34f69feeb77c4a275217ad",
+  "frozen_task0_sha256": {
+    "design_gate.json": "aa57da20dd62e7cc650d2607262c8adad924ca56bebd576afe1a2f4625ee386f",
+    "strict_json.py": "f7933cd18f397cc87495455d9238574873359c565558612c14dc069480678318",
+    "test_gate.py": "c8e0408d2989839bf0ef43a171c48d66bc889d4dac05c5d5866599247a850308",
+    "verdict.py": "9deedc76d7914d9645370863ec4b798b61cb88324e23415e5630b2bbf8af1e6c"
+  },
+  "guarded_verdict_code": {
+    "path": "verdict_guarded.py",
+    "sha256": "46c47067eb5505e05d275aa861df7093d7a5e5b54072c637b29f123036aa86c3"
+  },
+  "replaces_or_modifies_frozen_files": false,
+  "scope_guardrails": {
+    "link1_full_pass_granted_must_be_false": true,
+    "s3_continuum_artifact_unchanged_from_192ef90c": "9aec83e08705644402001d27780049f9c1840db6cd9b8145f01a9092273fffdc"
+  },
+  "trust_chain_direction": "reproduce.py (pins AMEND01_SHA256) -> design_gate_amendment_01.json (pins verdict_guarded.py + frozen Task-0) -> verdict_guarded.py -> frozen verdict.py (acyclic)"
+}
