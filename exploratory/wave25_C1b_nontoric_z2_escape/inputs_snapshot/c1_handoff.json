@@ -1,0 +1,86 @@
+{
+ "schema": "wave25_lane_handoff_v1",
+ "lane": "C1",
+ "link": 3,
+ "author": "helix (opus)",
+ "branch": "wave25/helix-lane",
+ "base_commit": "70cee3f",
+ "quarantine": {
+  "c3c4dca_is_ancestor": false,
+  "a0a5f68_is_ancestor": false,
+  "417c8be_is_ancestor": false
+ },
+ "gates": {
+  "design_gate.json": "7e6953d",
+  "design_gate_p5.json": "74971ed"
+ },
+ "verdict": "OBSTRUCTED_SCOPED",
+ "verdict_stage": "P5",
+ "prior_stage_verdict": "GO_GLOBAL_CANDIDATE",
+ "scope": "algebraic G4 flux (vertical + split-component matter-surface flux A(C1) + hypercharge) on B = Bl_{Gamma~} Bl_p P^3 with the tau_{4,1} top and split C1 = E1 on S = dP2",
+ "tier_labels": {
+  "dim4_rpv": "forbidden by exact Z2",
+  "dim5_QQQL_udue": "allowed (Erratum 25)",
+  "C2_pass": false,
+  "C4_pass": false
+ },
+ "numbers": {
+  "chi_Y4": "3294",
+  "chi_over_24": "549/4",
+  "h11_vertical": 8,
+  "h22_vertical_rank": 16,
+  "allowed_vertical_fluxes": 2,
+  "det_higgs_component_map": "-78/25",
+  "E6_excess_points": 6,
+  "A_C1_local": {
+   "E6": "3/5",
+   "SU7": "1/5",
+   "I6_node": "-6/5"
+  },
+  "solution_x_y_alpha": [
+   "330/1123",
+   "-780/1123",
+   "-65/1123"
+  ],
+  "G4_squared_algebraic": "2340/1123",
+  "n_D3_denominators": [
+   4492,
+   22460
+  ],
+  "n_D3_integral_for_some_hypercharge": false
+ },
+ "open": [
+  "mixed vertical/horizontal integral classes in H^4(Y,Z)",
+  "global engine computation of Ha(C1)^2 (node -6/5 verified in a local chart, p5_local_charts.py)",
+  "other P3 witnesses (62 clean Option A, 177 Option B)",
+  "vector-like triplet counts on C2 (genus 41), moduli stabilization, rank-3 Yukawa"
+ ],
+ "audits": {
+  "X-C1 P1-P3": "CONFIRMED_WITH_CORRECTIONS (@pyrite cb517c5)",
+  "X-C1 P4/P4b": "VERIFIED_WITH_CORRECTIONS (@swift-pumice a3259b0)",
+  "X-C1 P5a": "VERIFIED_PASS (@swift-pumice fc3e145)",
+  "X-C1 P5 parts 3-4": "AUDIT_OBSTRUCTED_SCOPED (@swift-pumice dffb2de, #960)",
+  "X-C1 a203232 local-chart replay": "VERIFIED_PASS (@swift-pumice #1041; c1 = 0 at q_C0 in subcase B is a removable 0/0, Check 3 is stated where c1 is a unit)"
+ },
+ "link4_slots": {
+  "gate5": "OPEN",
+  "predictions": [],
+  "reason": "no stabilized vacuum; P5 obstructed"
+ },
+ "compute": {
+  "backend": "local CPU",
+  "remote_spend_usd": 0,
+  "gpu_runs": 0
+ },
+ "artifacts_sha256": {
+  "report.md": "38073e9f84e56209769eccd6b8fd2b90abb1198d54e4c84f68d8afd8ff393b94",
+  "decisions.tsv": "d3faf597fbbab2b8dcd4817cbdca3b73282dbfdac9e384b1704f5e89060c746c",
+  "reproduce.py": "ef0c3b1a6dc459891ca6bd244f00d10f54dfc590e2461ed5f7b61b13788e1190",
+  "lean/C1Certificate.lean": "30bc7f777fff701e3403fd368205d1059c4f77948f0a20ee80061cef632c83e4",
+  "p5_local_charts_results.json": "b7355e09c3ac4418496e66c5137d64fee7c7567df683eefafb7bec897ffc5bb5",
+  "p5_c1_flux_results.json": "8405f2d6ef677896000120a89179532bd54b33a0cc3036403b945de2e8bdd906",
+  "p5_chirality_results.json": "b9a19da818db932d76d1661715065d79859b90197ce25f92a09a817a204fc9ee",
+  "p5_flux_lattice_results.json": "664d6f726d02440c03a7dc32c1e4e82b998105cf3bc5f10b5257d31c726a966f",
+  "p5_euler_results.json": "9eddfe810250dbf87d7c085896e9d35e4e7f56ae8b41b2ddc798134f46514e42"
+ }
+}

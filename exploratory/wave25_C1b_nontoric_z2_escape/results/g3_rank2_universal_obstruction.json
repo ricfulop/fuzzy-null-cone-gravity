@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "witness_type": "universal_vertical_flux_rank2_and_S_locality_obstruction",
+  "control_classification": "physical",
+  "statement": "By exact symbolic reduction over Q[K,L,S]/(K^2 S - K L S) (4 universal divisor relations placing all fiber*base pairs into C(B) plus exact 2D quotient spanned by {(e2,v), (e3,u)}), the transversal gauge-invariant vertical flux space of EVERY smooth flat tau_{4,1} fourfold over ANY smooth projective 3-fold base B of ARBITRARY Picard rank h^{1,1}(B) has rank <= 2, spanned by {A(C_H), A(M_5)}, with all pairings and chiralities strictly S-local; verified explicitly on all 8 smooth non-toric bases (h^{1,1}(B) in {3,4,5}, img_rank_S in {2,3,4}) and abstract flat tensors.",
+  "universal_proof_summary": {
+    "universal_rank_bound": 2,
+    "symbolic_arbitrary_h11_proof": {
+      "scope": "Exact symbolic proof over Q[K,L,S]/(K^2 S - K L S) valid for EVERY smooth flat tau_{4,1} fourfold over ANY smooth projective 3-fold base B of ARBITRARY Picard rank h^{1,1}(B) and arbitrary intersection tensor (closes nickel #9519 & helix #9529).",
+      "universal_divisor_relations_verified": [
+        "s = 0",
+        "v = u - e1 - e2 + L",
+        "w = 2u - e1 - 2e2 - 2e3 - e4 + K + L",
+        "e0 = S - e1 - e2 - e3 - e4"
+      ],
+      "all_fiber_times_base_in_constraint_subspace": true,
+      "rank_C_univ": 21,
+      "flat_quotient_dim_over_Q_KLS": 2,
+      "flat_quotient_pivots": [
+        [
+          "e0",
+          "e0"
+        ],
+        [
+          "e0",
+          "e1"
+        ]
+      ],
+      "canonical_matter_generators_span_quotient": [
+        [
+          "e2",
+          "v"
+        ],
+        [
+          "e3",
+          "u"
+        ]
+      ],
+      "nonflat_quotient_dim_over_Q_KLS": 3,
+      "nonflat_quotient_pivots": [
+        [
+          "e0",
+          "e0"
+        ],
+        [
+          "e0",
+          "e1"
+        ],
+        [
+          "e2",
+          "e3"
+        ]
+      ]
+    },
+    "canonical_basis": [
+      "A(C_H)",
+      "A(M_5)"
+    ],
+    "gamma_H": [
+      "1/5",
+      "-3/5",
+      "-2/5",
+      "-1/5"
+    ],
+    "t_H": "1/5",
+    "gamma_M": [
+      "-1/5",
+      "-2/5",
+      "-3/5",
+      "1/5"
+    ],
+    "t_M": "3/10",
+    "abstract_flat_trials_verified": 5,
+    "non_S_perturbation_invariance_trials_verified": 5,
+    "exact_closed_form_identities": {
+      "G_HH": "(4/5)*KKS - (12/5)*KSS - (4/5)*LLS + (2/5)*LSS + (6/5)*SSS",
+      "G_HM": "G_HH + (1/5)*KSS",
+      "G_MM": "G_HM + (6/5)*KKS - (4/5)*KSS",
+      "chi10_H": "(1/5)*KSS",
+      "chi10_M": "(6/5)*KKS - (4/5)*KSS",
+      "chi5M_H": "G_HM",
+      "chi5M_M": "G_MM",
+      "Lambda_H": "(2/5)*(L_S + S_S - K_S)",
+      "Lambda_M": "(2/5)*(L_S + S_S)",
+      "e6pt_H": "0",
+      "e6pt_M": "-1"
+    }
+  },
+  "explicit_base_rank_table": [
+    {
+      "base_id": "B0_BlGamma_Blp_P3_dP2",
+      "h11_B": 3,
+      "img_rank_S": 2,
+      "h22_vert_rank": 16,
+      "constraint_rank": 14,
+      "allowed_vertical_flux_rank": 2
+    },
+    {
+      "base_id": "B1_BlGamma4_Blp_P3_dP2",
+      "h11_B": 3,
+      "img_rank_S": 2,
+      "h22_vert_rank": 16,
+      "constraint_rank": 14,
+      "allowed_vertical_flux_rank": 2
+    },
+    {
+      "base_id": "B2_BlGamma4_Blp_Q3_dP2",
+      "h11_B": 3,
+      "img_rank_S": 2,
+      "h22_vert_rank": 16,
+      "constraint_rank": 14,
+      "allowed_vertical_flux_rank": 2
+    },
+    {
+      "base_id": "B3_Blp2_B0_dP2_DisjointControl",
+      "h11_B": 4,
+      "img_rank_S": 2,
+      "h22_vert_rank": 18,
+      "constraint_rank": 16,
+      "allowed_vertical_flux_rank": 2
+    },
+    {
+      "base_id": "B4_BlGamma23_Blp_P1P2_dP2",
+      "h11_B": 4,
+      "img_rank_S": 2,
+      "h22_vert_rank": 18,
+      "constraint_rank": 16,
+      "allowed_vertical_flux_rank": 2
+    },
+    {
+      "base_id": "B5_BlL3_B0_dP3",
+      "h11_B": 4,
+      "img_rank_S": 3,
+      "h22_vert_rank": 22,
+      "constraint_rank": 20,
+      "allowed_vertical_flux_rank": 2
+    },
+    {
+      "base_id": "B6_BlL4_BlL3_B0_dP4",
+      "h11_B": 5,
+      "img_rank_S": 4,
+      "h22_vert_rank": 28,
+      "constraint_rank": 26,
+      "allowed_vertical_flux_rank": 2
+    },
+    {
+      "base_id": "B7_BlL4_BlL3_B0_dP4_FlatOptB",
+      "h11_B": 5,
+      "img_rank_S": 4,
+      "h22_vert_rank": 28,
+      "constraint_rank": 26,
+      "allowed_vertical_flux_rank": 2
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+ "X5_vs_Y4_engine_agree_40_random": true,
+ "class_checks": {
+  "5_H": true,
+  "5_M": true
+ },
+ "fibre_curves": {
+  "10": {
+   "C_dot_E": [
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "C_dot_U": "1",
+   "rep": "10",
+   "sign": -1
+  },
+  "10b": {
+   "C_dot_E": [
+    "1",
+    "-1",
+    "0",
+    "1"
+   ],
+   "C_dot_U": "0",
+   "rep": "10",
+   "sign": 1
+  },
+  "5_H": {
+   "C_dot_E": [
+    "1",
+    "-1",
+    "0",
+    "0"
+   ],
+   "C_dot_U": "0",
+   "rep": "5bar",
+   "sign": -1
+  },
+  "5_M": {
+   "C_dot_E": [
+    "0",
+    "0",
+    "-1",
+    "1"
+   ],
+   "C_dot_U": "0",
+   "rep": "5bar",
+   "sign": 1
+  }
+ },
+ "anomaly_residual_uncorrected_nonzero": true,
+ "anomaly_holds_with_E6_excess_6": true,
+ "allowed_flux_dim_mod_null": 2,
+ "chirality_basis": [
+  {
+   "10": "2/5",
+   "5barM": "-24/5",
+   "5barH_C1": "0",
+   "5barH_C2": "26/5",
+   "H_pairing": "0",
+   "5barH_total_check": "True",
+   "anomaly": "0"
+  },
+  {
+   "10": "-21/5",
+   "5barM": "-32/5",
+   "5barH_C1": "3/5",
+   "5barH_C2": "8/5",
+   "H_pairing": "0",
+   "5barH_total_check": "True",
+   "anomaly": "0"
+  }
+ ],
+ "gram_basis": [
+  [
+   "26/5",
+   "11/5"
+  ],
+  [
+   "11/5",
+   "53/10"
+  ]
+ ],
+ "det_higgs_component_map": "-78/25",
+ "vertical_no_go": true,
+ "unique_flux_chi10_3_total_H_0": {
+  "coefficients": [
+   "165/568",
+   "-195/284"
+  ],
+  "10": "3",
+  "5barH_C1": "-117/284",
+  "5barH_C2": "117/284",
+  "5barM": "3",
+  "G4_squared": "585/284",
+  "n_D3": "77373/568",
+  "integral_component_chiralities": false
+ },
+ "verdict": "P5 vertical: pass criterion unreachable. On the 2-dimensional transversal gauge-invariant vertical flux space the Higgs-component map (chi_H(C1), chi_H(C2)) is invertible, so zero net chirality on both components forces G4 = 0 and chi(10) = 0."
+}
