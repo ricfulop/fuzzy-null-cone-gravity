@@ -324,6 +324,8 @@ def run_k5() -> dict[str, Any]:
         "k4a_zero_import_crosscheck_json": sha256_file(LANE_DIR / "results/k4a_zero_import_crosscheck.json"),
         "k4b_lean_status_json": sha256_file(LANE_DIR / "results/k4b_lean_status.json"),
         "lean_B10Cert_lean": sha256_file(LANE_DIR / "lean/B10Cert.lean"),
+        "task_k5_figure_and_handoff_py": sha256_file(LANE_DIR / "task_k5_figure_and_handoff.py"),
+        "decisions_tsv": sha256_file(LANE_DIR / "decisions.tsv"),
         "figure_pdf": fig_info["pdf_sha256"],
         "figure_png": fig_info["png_sha256"],
     }
@@ -336,7 +338,7 @@ def run_k5() -> dict[str, Any]:
     handoff: dict[str, Any] = {
         "schema_version": "wave25_b10_handoff_v1",
         "lane": "B10-KS114-R20-SmoothK3-L60",
-        "decision_id": "D04",
+        "decision_id": "D05",
         "owner": "pulsar",
         "routing_authority": "Director #9298 Option (b) disjoint Link 3 extension on KS_114_4_05 R20",
         "target_mark": {

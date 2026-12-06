@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import stat
 import struct
 import subprocess
@@ -160,7 +161,7 @@ def test_lean_version_enforcement_missing_and_wrong_version(monkeypatch: pytest.
 
 def test_zero_hardcoded_host_paths_and_all_files_raw_bytes_clean() -> None:
     res = check_banned_token_and_controls()
-    assert res["clean"] is True and res["files_scanned"] >= 25
+    assert res["clean"] is True and res["files_scanned"] >= 33
     forbidden_prefixes = ("/" + "Users" + "/", "/" + "var/folders" + "/")
     text_exts = {".py", ".json", ".md", ".tsv", ".lean", ".txt"}
     for p in sorted(LANE_DIR.rglob("*")):
@@ -168,6 +169,24 @@ def test_zero_hardcoded_host_paths_and_all_files_raw_bytes_clean() -> None:
             txt = p.read_text(encoding="utf-8")
             for pref in forbidden_prefixes:
                 assert pref not in txt, f"Hardcoded host path {pref!r} in {p}"
+
+
+def test_hermetic_vendored_upstream_pins_and_tamper_rejection(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("WAVE25_SCRATCH_ROOT", raising=False)
+    audit = verify_upstream_pins()
+    assert audit["pin_source"] == "vendored_inputs_upstream"
+    assert audit["all_upstream_pins_verified"] is True
+    assert audit["upstream_pins_count"] == 8
+
+    # Mutating a single byte in a copy of inputs/upstream/ must fail closed!
+    with tempfile.TemporaryDirectory() as td:
+        tmp_up = Path(td) / "upstream"
+        shutil.copytree(LANE_DIR / "inputs/upstream", tmp_up)
+        target = tmp_up / "wave25-B8d-ks106-kahler-extcone-2026-12-05/wave25_handoff.json"
+        target.write_bytes(target.read_bytes() + b" ")
+        tampered = verify_upstream_pins(tmp_up)
+        assert tampered["all_upstream_pins_verified"] is False
+        assert tampered["pins"]["b8d_handoff"]["match"] is False
 
 
 def _read_png_dpi(path: Path) -> tuple[float, float]:

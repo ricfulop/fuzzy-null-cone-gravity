@@ -2,7 +2,7 @@
 
 - **Lane:** `B10-KS114-R20-SmoothK3-L60` (`exploratory/wave25_B10_ks114_r20_smoothk3_l60/`)
 - **Branch:** `research/wave25-B10-ks114-r20-smoothk3-l60` (branched cleanly off `origin/main` `37e2de51`)
-- **Decision ID:** `D04` (frozen Task-0 gate `D00` at `6757ea07` and `D01` scientific outputs `k1`–`k4b` + `lean/B10Cert.lean` preserved 0-byte immutable; strictly additive pin update in `amendment_01.json`; `D04` closes `@voxel #10354` strict outward rounding on all displayed `>=`/`<=` inequalities in `report.md`, `wave25_handoff.json`, and figure Panels (c)–(d))
+- **Decision ID:** `D05` (frozen Task-0 gate `D00` at `6757ea07`, all `K1`–`K4b` result JSONs, `inputs/r20_primal_and_mirror_cones.json`, `lean/B10Cert.lean`, `task_k4a_zero_import_crosscheck.py`, and deterministic PDF/PNG figures preserved **0-byte immutable**; `D05` vendors all 8 pinned upstream JSONs hermetically under `inputs/upstream/` closing the `@spline #10505` / `@cipher #10599/#10605/#10640` / `@helix #10617` provenance/portability finding, advances `b8d_handoff` to `e38d0071` `eccc170d…`, pins `task_k5_figure_and_handoff.py` & `decisions.tsv` per `@torus #10478`, and prints exact unrounded $\tau_E$ beside floored bounds per `@spline #10475` / `@torus #10535`)
 - **Routing Authority:** Director `#9298` Option (b) — disjoint Link 3 extension on the highest-budget (`L_{\rm all}=60`) smooth-K3 `113/113` unconditional zero-flux geometry in the Wave 25 Kreuzer–Skarke archive.
 - **Target Mark:** `KS_114_4_05_CASE1_P2_R20_e4fdfaa6` ($h^{1,1}=114$, $h^{2,1}=4$, $\chi=220$, $L_{\rm all}=60$, $L_{\rm net}(\mathrm{SU}(7)\times\mathrm{SO}(3))=113/2=56.5$, $L_{\rm net}(\mathrm{SU}(8)\times\mathrm{SO}(4))=56$, `primal_fan_sha256 = e4fdfaa61aa048042bf8f6f336146a35bdd9bcf65c1d8f43dee5332a22174e3c`, 584 primal cones, 16-cone torsion-free mirror FRST).
 - **Fail-Closed Verdict:** **`B10-ALL-EVEN-WEAK-PFV-FOUND-KAHLER-PFAFFIAN-WALL`**
@@ -25,7 +25,7 @@ Lane B10 closes the M-lattice `all_even_both` obstruction previously encountered
 4. **Tasks `K4a` + `K4b` + `K5` (Zero-Import Cross-Check, Pure-`Init` Lean 4.36.0 Certificate, & Full Verification):**
    - `K4a`: AST-verified zero-local/peer-import standalone script re-derives `all_even #1/#2`, $\det(G_{16})=-15$ & $\mathbb{Z}_{15}$ isotropy, $R^*=181/28$, $E_{134}$ Farkas bound $18 c^2$, and non-Sherman–Morrison 50-digit FD Hessian (`2.17e-23` saxion, `3.31e-24` axion, `7.13e-50` no-scale identity) under `python3 -I -B`.
    - `K4b`: Pure-`Init` `lean/B10Cert.lean` compiles cleanly under Lean 4.36.0 (`rc=0`, zero warnings, **30 theorems**, **0 `Classical.choice`**, **12/12 live compiler mutants killed**).
-   - `K5`: 300-dpi Arial-only 4-panel figure (`figures/b10_ks114_r20_audit.{pdf,png}`, byte-deterministic across two independent runs with `CreationDate=None`), fail-closed `wave25_handoff.json`, 100% every-leaf tamper suite (13 SHA leaves + 29 verdict leaves), portable exact whole-token `resolve_lean_bin()` `4.36.0` enforcement (`ELAN_OFFLINE=1`, rejecting missing, `4.99.0`, `4.36.0-rc1`, `4.36.0.1`, & unparseable), raw-byte 25/25 hygiene + zero hardcoded host paths, and 32/32 isolated `pytest` passes.
+   - `K5`: 300-dpi Arial-only 4-panel figure (`figures/b10_ks114_r20_audit.{pdf,png}`, byte-deterministic across two independent runs with `CreationDate=None`), fail-closed `wave25_handoff.json`, 100% every-leaf tamper suite (15 SHA leaves + 29 verdict leaves), hermetic offline `inputs/upstream/` vendoring of all 8 pinned upstream JSONs (zero external scratch dependency), portable exact whole-token `resolve_lean_bin()` `4.36.0` enforcement (`ELAN_OFFLINE=1`, rejecting missing, `4.99.0`, `4.36.0-rc1`, `4.36.0.1`, & unparseable), raw-byte 33/33 hygiene + zero hardcoded host paths, and 33/33 isolated `pytest` passes.
 
 ---
 
@@ -62,7 +62,10 @@ All 19 K3–E3 intersections on $D_{152}$ (`[126, 127, 128, 129, 130, 134, 135, 
   - K3-disjoint 94 bulk divisors (69 rigid `E3` + 25 rigid `SO(8)`): **$R^* = 1$** (exact feasible witness with complementary divisor volumes $[0, 0, 0, 219]$).
 - **Exact Positive-Integer Farkas Walls on Stretched CY3 Cone ($W_{\rm CY3} t_s \ge c\,\mathbf{1}$, 512 walls):**
   - Hirzebruch $\mathbb{F}_2$ divisor $E_{134}$ ($D_{134}^3 = 8$, base $D_{129}$, fiber $D_7$): quadratic identity $\tau_{134}^{(s)} = y(x + y)$ verified on all 6,441 monomial pairs. Exact Farkas duals give $x \ge 17 c$ (17 unit-weight CY3 Mori walls `[8, 14, 22, 23, 28, 31, 37, 38, 41, 47, 55, 114, 117, 288, 301, 364, 481]`) and $y \ge c$ (wall `494`), proving **$\tau_{134}^{(s)}(t_s) \ge 18 c^2$** globally on the stretched CY3 cone.
-  - At $c=1$, this forces (strictly outward-floored) $\tau_{134}^{(E)} \ge 126.96$ ($\log_{10} e^{2\pi \tau_{134}^{(E)}} \ge \mathbf{346.45}$, exact $346.456804$) at `all_even #1` 5-shell, $\ge 125.12$ ($\ge \mathbf{341.44}$ decades, exact $341.447988$) at `all_even #1` covariant $D_\tau W=0$, and $\ge 238.34$ ($\ge \mathbf{650.37}$ decades, exact $650.373509$) at smallest-$|W_0|$.
+  - At $c=1$, the exact unrounded Einstein-frame volumes $\tau_{134}^{(E)} = 18/g_s$ and strictly outward-floored bounds are:
+    - `all_even #1` 5-shell ($g_s = 0.14177106$): exact $\tau_{134}^{(E)} = 126.965263$ ($\ge \mathbf{126.96}$) $\implies$ exact $\log_{10} e^{2\pi \tau_{134}^{(E)}} = 346.456804$ ($\ge \mathbf{346.45}$ decades);
+    - `all_even #1` covariant $D_\tau W = 0$ ($g_s = 0.14385075$): exact $\tau_{134}^{(E)} = 125.129693$ ($\ge \mathbf{125.12}$) $\implies$ exact $\log_{10} e^{2\pi \tau_{134}^{(E)}} = 341.447988$ ($\ge \mathbf{341.44}$ decades);
+    - Smallest-$|W_0|$ (`w[208]`, $g_s = 0.07552206$): exact $\tau_{134}^{(E)} = 238.340949$ ($\ge \mathbf{238.34}$) $\implies$ exact $\log_{10} e^{2\pi \tau_{134}^{(E)}} = 650.373509$ ($\ge \mathbf{650.37}$ decades).
   - Independently, Hirzebruch $\mathbb{F}_2$ divisor $E_{110}$ (base $D_{114}$, fiber $D_{98}$) satisfies $\tau_{110}^{(s)}(t_s) \ge 3 c^2$ via 2 unit-weight base walls + 1 fiber wall.
 - **Live 226×226 BBHL ($\chi=220$) AdS$_4$ SUGRA Critical Points (`all_even #1`, $g_s = 0.141771$, $|W_0| = 9.5573\times 10^{-6}$):**
 
@@ -80,7 +83,7 @@ All 19 K3–E3 intersections on $D_{152}$ (`[126, 127, 128, 129, 130, 134, 135, 
 
 - **Frozen `D00` Gate (`6757ea07`, 0-byte immutable):**
   - `design_gate.json` (`78fa2efac3bed2cd…`), `verdict.py` (`69f6d15d0ee0ac5c…`), `test_gate.py` (`1da4a38a36a5c201…`)
-  - `amendment_01.json` (`4ab1ba6d30a0ce3c…`): strictly additive update of `b6b_amd01_handoff` to `394b410867fdcc07…` (3,240 B); all **8/8** upstream mirror SHA-256 + byte pins verified.
+  - `amendment_01.json`: strictly additive overrides for `b6b_amd01_handoff` (`394b4108…`, 3,240 B) and `b8d_handoff` (`e38d0071` `eccc170d…`, 6,434 B; `m2a_lin_equiv_all10.json` 0-byte unchanged); all **8/8** pinned upstream JSONs vendored hermetically under `inputs/upstream/` (verified offline with zero external scratch dependency).
 - **Verification & Reproduction Commands (1-thread, zero remote spend):**
   ```bash
   nice -n 19 env PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -I -B exploratory/wave25_B10_ks114_r20_smoothk3_l60/reproduce.py --check

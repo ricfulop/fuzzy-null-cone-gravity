@@ -19,12 +19,8 @@ from scipy.spatial import ConvexHull
 import sympy as sp
 
 LANE_DIR = Path(__file__).resolve().parent
-SCRATCH_ROOT = Path(
-    os.environ.get(
-        "WAVE25_SCRATCH_ROOT",
-        str(Path.home() / ".local/share/openresearch/files/scratch-db17dab4"),
-    )
-)
+VENDORED_UPSTREAM_ROOT = LANE_DIR / "inputs/upstream"
+SCRATCH_ROOT = VENDORED_UPSTREAM_ROOT
 GATE_PATH = LANE_DIR / "design_gate.json"
 VERDICT_PATH = LANE_DIR / "verdict.py"
 TEST_GATE_PATH = LANE_DIR / "test_gate.py"
@@ -117,8 +113,18 @@ def strict_dump_json(path: Path, payload: Any) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def verify_upstream_pins(scratch_root: Path = SCRATCH_ROOT) -> dict[str, Any]:
-    """Verify frozen D00 SHAs and all 8 upstream mirror SHA-256 + byte-length pins."""
+def verify_upstream_pins(scratch_root: Path | None = None) -> dict[str, Any]:
+    """Verify frozen D00 SHAs and all 8 upstream SHA-256 + byte-length pins (hermetic inputs/upstream/ default)."""
+    if scratch_root is not None:
+        root = scratch_root
+        pin_source = "explicit_root_arg"
+    elif os.environ.get("WAVE25_SCRATCH_ROOT"):
+        root = Path(os.environ["WAVE25_SCRATCH_ROOT"])
+        pin_source = "env_WAVE25_SCRATCH_ROOT"
+    else:
+        root = VENDORED_UPSTREAM_ROOT
+        pin_source = "vendored_inputs_upstream"
+
     gate_sha = sha256_file(GATE_PATH)
     verdict_sha = sha256_file(VERDICT_PATH)
     test_gate_sha = sha256_file(TEST_GATE_PATH)
@@ -141,11 +147,12 @@ def verify_upstream_pins(scratch_root: Path = SCRATCH_ROOT) -> dict[str, Any]:
     all_ok = True
     for name, base_spec in gate["upstream_pins"].items():
         spec = overrides.get(name, base_spec)
-        p = scratch_root / spec["mirror_relpath"]
+        p = root / spec["mirror_relpath"]
         if not p.exists():
             pins_out[name] = {"exists": False, "match": False}
             all_ok = False
             continue
+        strict_load_json(p)
         actual_sha = sha256_file(p)
         actual_bytes = p.stat().st_size
         ok = (actual_sha == spec["sha256"]) and (actual_bytes == int(spec["bytes"]))
@@ -162,6 +169,7 @@ def verify_upstream_pins(scratch_root: Path = SCRATCH_ROOT) -> dict[str, Any]:
             "match": ok,
         }
     return {
+        "pin_source": pin_source,
         "d00_design_gate_sha256": gate_sha,
         "d00_verdict_sha256": verdict_sha,
         "d00_test_gate_sha256": test_gate_sha,

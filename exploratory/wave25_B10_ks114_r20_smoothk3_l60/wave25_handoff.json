@@ -1,6 +1,7 @@
 {
   "artifact_sha256": {
-    "amendment_01_json": "4ab1ba6d30a0ce3c7bfd21507d9caac5809a881adf7f56b4b898880f53fc75bd",
+    "amendment_01_json": "a4839a56fcf1cc5cc310fe17ed30b5a9e5ea602420e2d2a2850f5b59ccebba42",
+    "decisions_tsv": "4cc555324e42e7bf354d4f7c7c26f373d43a1e0cb3e9e59645f4ffdc453f15da",
     "design_gate_json": "78fa2efac3bed2cd1b5f63e1bb009032f69c9370b7c0957e09e9b3ae2c4d370e",
     "figure_pdf": "47f321e585b9c20a014e8a9d32a5d5ac1292f6fd898548928b403d32d98ed6dc",
     "figure_png": "f238e48537fca2bf04189c3ee6a8b60a7b86dfb3c3fa7475c0f2057801a8d33d",
@@ -11,10 +12,11 @@
     "k4b_lean_status_json": "f52833471179a7bae25535cd2fe749233ed0488cae42aef5237dc917993f20b8",
     "lean_B10Cert_lean": "dece14b4564298f3ee0693b609699bb0cc7a75f6500a313dcee66510222acdbc",
     "r20_primal_and_mirror_cones_json": "5a5fd4636000a4740b2180365c49b7da5bf6cac3766e7d43c077391ae57d723b",
+    "task_k5_figure_and_handoff_py": "36533e9b77065d31374f2729df717befe4c9397036d108fdd2982119b09183fc",
     "test_gate_py": "1da4a38a36a5c201c189021cb743f5049753f4170a201e32b998ced37a541770",
     "verdict_py": "69f6d15d0ee0ac5c49605787938ba8f0a71ba6d2532b32d5109f17521d8fc45c"
   },
-  "decision_id": "D04",
+  "decision_id": "D05",
   "fabricated_proxy_spectrum_used": false,
   "figure": {
     "pdf_relpath": "figures/b10_ks114_r20_audit.pdf",
@@ -23,7 +25,7 @@
     "png_sha256": "f238e48537fca2bf04189c3ee6a8b60a7b86dfb3c3fa7475c0f2057801a8d33d"
   },
   "frozen_d00_custody": {
-    "amendment_01_sha256": "4ab1ba6d30a0ce3c7bfd21507d9caac5809a881adf7f56b4b898880f53fc75bd",
+    "amendment_01_sha256": "a4839a56fcf1cc5cc310fe17ed30b5a9e5ea602420e2d2a2850f5b59ccebba42",
     "d00_commit": "6757ea07323411dca68d9c5d1c9c94fcc7aa034d",
     "d00_files_zero_byte_immutable": true,
     "design_gate_sha256": "78fa2efac3bed2cd1b5f63e1bb009032f69c9370b7c0957e09e9b3ae2c4d370e",
@@ -109,11 +111,12 @@
   },
   "upstream_pin_audit": {
     "all_upstream_pins_verified": true,
-    "amendment_01_sha256": "4ab1ba6d30a0ce3c7bfd21507d9caac5809a881adf7f56b4b898880f53fc75bd",
+    "amendment_01_sha256": "a4839a56fcf1cc5cc310fe17ed30b5a9e5ea602420e2d2a2850f5b59ccebba42",
     "d00_design_gate_sha256": "78fa2efac3bed2cd1b5f63e1bb009032f69c9370b7c0957e09e9b3ae2c4d370e",
     "d00_files_zero_byte_immutable": true,
     "d00_test_gate_sha256": "1da4a38a36a5c201c189021cb743f5049753f4170a201e32b998ced37a541770",
     "d00_verdict_sha256": "69f6d15d0ee0ac5c49605787938ba8f0a71ba6d2532b32d5109f17521d8fc45c",
+    "pin_source": "vendored_inputs_upstream",
     "pins": {
       "b1c_champion_polytopes": {
         "actual_bytes": 8922,
@@ -176,12 +179,12 @@
         "mirror_relpath": "wave25-B8c-flux-alpha-prime-control-2026-12-05/results/c3_bbhl_alpha_prime_control.json"
       },
       "b8d_handoff": {
-        "actual_bytes": 6391,
-        "actual_sha256": "f427418bc29a91627679556cd3477d131cad360f7741f58599ae93091a320f28",
-        "amended": false,
+        "actual_bytes": 6434,
+        "actual_sha256": "eccc170d5728ed873970bb20615506b9adf705ade91bcaf9ccc7ea363d51fd0f",
+        "amended": true,
         "exists": true,
-        "expected_bytes": 6391,
-        "expected_sha256": "f427418bc29a91627679556cd3477d131cad360f7741f58599ae93091a320f28",
+        "expected_bytes": 6434,
+        "expected_sha256": "eccc170d5728ed873970bb20615506b9adf705ade91bcaf9ccc7ea363d51fd0f",
         "match": true,
         "mirror_relpath": "wave25-B8d-ks106-kahler-extcone-2026-12-05/wave25_handoff.json"
       },

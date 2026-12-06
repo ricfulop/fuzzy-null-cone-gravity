@@ -41,6 +41,8 @@ DIGEST_KEY_TO_RELPATH: dict[str, str] = {
     "k4a_zero_import_crosscheck_json": "results/k4a_zero_import_crosscheck.json",
     "k4b_lean_status_json": "results/k4b_lean_status.json",
     "lean_B10Cert_lean": "lean/B10Cert.lean",
+    "task_k5_figure_and_handoff_py": "task_k5_figure_and_handoff.py",
+    "decisions_tsv": "decisions.tsv",
     "figure_pdf": "figures/b10_ks114_r20_audit.pdf",
     "figure_png": "figures/b10_ks114_r20_audit.png",
 }
