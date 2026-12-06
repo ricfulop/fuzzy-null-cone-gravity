@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": "wave29-route2-constraint-bank/1",
+  "title": "Wave 29 Route II Audited Waves 14-28 Constraint Bank Schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "baseline_commit",
+    "wave28_commits",
+    "excluded_refuted_sources",
+    "model_variables",
+    "blocks",
+    "constraints"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "wave29-route2-constraint-bank/1"
+    },
+    "baseline_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "wave28_commits": {
+      "type": "object",
+      "required": ["W28-A", "W28-B1", "W28-B2", "W28-C"],
+      "additionalProperties": false,
+      "properties": {
+        "W28-A": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"},
+        "W28-B1": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"},
+        "W28-B2": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"},
+        "W28-C": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"}
+      }
+    },
+    "excluded_refuted_sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["track_code", "commit_sha", "refuted_by_path", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "track_code": {"type": "string"},
+          "commit_sha": {"type": "string"},
+          "refuted_by_path": {"type": "string"},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "model_variables": {
+      "type": "array",
+      "minItems": 22,
+      "items": {
+        "type": "object",
+        "required": ["name", "domain_type", "units", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string"},
+          "domain_type": {"enum": ["int", "rational", "bool", "enum"]},
+          "units": {"type": "string"},
+          "description": {"type": "string"}
+        }
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "B1_lattice_tadpole",
+          "B2_moduli_axion",
+          "B3_uplift_vs_nonmetastable",
+          "B4_sm_cosmo_link1"
+        ]
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "constraints": {
+      "type": "array",
+      "minItems": 30,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "block",
+          "commit_sha",
+          "repo_path",
+          "line_or_equation",
+          "gate_id",
+          "constraint_kind",
+          "applies_to_modes",
+          "applies_to_cells",
+          "variables_used",
+          "symbolic_form",
+          "exact_rational_params",
+          "source_verification_anchor"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^C[1-4]_[A-Z0-9_]+$"},
+          "name": {"type": "string", "minLength": 5},
+          "block": {
+            "enum": [
+              "B1_lattice_tadpole",
+              "B2_moduli_axion",
+              "B3_uplift_vs_nonmetastable",
+              "B4_sm_cosmo_link1"
+            ]
+          },
+          "commit_sha": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"},
+          "repo_path": {"type": "string", "minLength": 5},
+          "line_or_equation": {"type": "string", "minLength": 2},
+          "gate_id": {"type": "string", "minLength": 2},
+          "constraint_kind": {
+            "enum": [
+              "rigorous_theorem_or_exact_arithmetic",
+              "eft_control_bound",
+              "experimental_day0_bound",
+              "conjectural_swampland_bound",
+              "catalog_scope_axiom"
+            ]
+          },
+          "applies_to_modes": {
+            "enum": ["Mode_A", "Mode_B", "Both"]
+          },
+          "applies_to_cells": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string"}
+          },
+          "variables_used": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string"}
+          },
+          "symbolic_form": {"type": "string", "minLength": 3},
+          "exact_rational_params": {
+            "type": "object",
+            "additionalProperties": {
+              "type": ["string", "integer", "boolean"]
+            }
+          },
+          "source_verification_anchor": {"type": "string", "minLength": 3}
+        }
+      }
+    }
+  }
+}
