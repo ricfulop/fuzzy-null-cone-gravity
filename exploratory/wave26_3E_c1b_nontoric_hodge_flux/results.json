@@ -1,0 +1,4012 @@
+{
+  "schema_version": 1,
+  "track_id": "W26-3E",
+  "date_utc": "2026-12-06",
+  "branch_name": "research/wave26-3E-c1b-nontoric-hodge-flux-2026-12-06",
+  "control_classification": "physical",
+  "origin_main_commit": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "upstream_c1b_commit": "4c4cf0f32ce33651155a0585ecb9c1aa395eab90",
+  "quarantined_commits_excluded": true,
+  "link4_status": "OPEN",
+  "non_overclaiming_flags": {
+    "link3_full_pass_claimed": false,
+    "link4_gate5_claimed": false,
+    "dim5_proton_decay_protected_by_z2": false,
+    "moduli_stabilization_claimed": false,
+    "c3_yukawa_rank3_claimed": false
+  },
+  "compute_budget": {
+    "remote_spend_usd": 0,
+    "tracked_runs_count": 0
+  },
+  "universal_tau41_verification": {
+    "y4_vs_x5_mismatches": 0,
+    "held_out_interpolation_checks_passed": 19824
+  },
+  "modp_irreducibility_audit": {
+    "prime": 1000003,
+    "divisors": {
+      "P = H-S-G1": {
+        "class_H_negS_negG1_negG2_negG3": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "h0": 1,
+        "h0_minus_P": 1,
+        "P_is_fixed_component": true
+      },
+      "H-S": {
+        "class_H_negS_negG1_negG2_negG3": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "h0": 3,
+        "h0_minus_P": 1,
+        "P_is_fixed_component": false
+      },
+      "H-S-G2": {
+        "class_H_negS_negG1_negG2_negG3": [
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "h0": 2,
+        "h0_minus_P": 0,
+        "P_is_fixed_component": false
+      },
+      "H-S-G3": {
+        "class_H_negS_negG1_negG2_negG3": [
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "h0": 2,
+        "h0_minus_P": 0,
+        "P_is_fixed_component": false
+      },
+      "H-S-G2-G3": {
+        "class_H_negS_negG1_negG2_negG3": [
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "h0": 1,
+        "h0_minus_P": 0,
+        "P_is_fixed_component": false
+      },
+      "2H-2S-G1 (REDUCIBLE_REJECTED)": {
+        "class_H_negS_negG1_negG2_negG3": [
+          2,
+          2,
+          1,
+          0,
+          0
+        ],
+        "h0": 3,
+        "h0_minus_P": 3,
+        "P_is_fixed_component": true
+      },
+      "L_B7 = 2H-S-G1 (REDUCIBLE_REJECTED)": {
+        "class_H_negS_negG1_negG2_negG3": [
+          2,
+          1,
+          1,
+          0,
+          0
+        ],
+        "h0": 4,
+        "h0_minus_P": 4,
+        "P_is_fixed_component": true
+      },
+      "3H-2S-G1 (IRREDUCIBLE_CUBIC)": {
+        "class_H_negS_negG1_negG2_negG3": [
+          3,
+          2,
+          1,
+          0,
+          0
+        ],
+        "h0": 10,
+        "h0_minus_P": 9,
+        "P_is_fixed_component": false
+      },
+      "3H-2S-G1-G2 (IRREDUCIBLE_CUBIC)": {
+        "class_H_negS_negG1_negG2_negG3": [
+          3,
+          2,
+          1,
+          1,
+          0
+        ],
+        "h0": 8,
+        "h0_minus_P": 7,
+        "P_is_fixed_component": false
+      },
+      "3H-2S-G1-G2-G3 = K-H (IRREDUCIBLE_CUBIC)": {
+        "class_H_negS_negG1_negG2_negG3": [
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        "h0": 6,
+        "h0_minus_P": 5,
+        "P_is_fixed_component": false
+      },
+      "c4_B7 = 4H-4S-2G2-2G3": {
+        "class_H_negS_negG1_negG2_negG3": [
+          4,
+          4,
+          0,
+          2,
+          2
+        ],
+        "h0": 9,
+        "h0_minus_P": 4,
+        "P_is_fixed_component": false
+      },
+      "rem_c0_Fac1 = 6H-5S-2G1-G2-G3": {
+        "class_H_negS_negG1_negG2_negG3": [
+          6,
+          5,
+          2,
+          1,
+          1
+        ],
+        "h0": 24,
+        "h0_minus_P": 24,
+        "P_is_fixed_component": true
+      },
+      "rem_c0_k0_realized = 9H-7S-3G1-2G2-2G3": {
+        "class_H_negS_negG1_negG2_negG3": [
+          9,
+          7,
+          3,
+          2,
+          2
+        ],
+        "h0": 58,
+        "h0_minus_P": 58,
+        "P_is_fixed_component": true
+      }
+    }
+  },
+  "universal_mod5_theta_theorem": {
+    "cycle_definition": "Theta = S_{H,C1} - (E1 + 3*E2 + 4*E3 + 5*E4)|_{E1} in H^{2,2}(Y4, Z)",
+    "exact_identity": "5*Theta = 5*A(C1) - 3*sum_{j=1}^4 j*(E_j.G1) - 3*sum_{j=1}^4 j*(E_j|_c) - pi^{-1}(E1)",
+    "c2_dot_Theta": -36,
+    "half_c2_dot_Theta": -18,
+    "consequence_all_H4_Z": "5*(G4.A(C1)) + 2*k == 0 (mod 5) for ANY Freed-Witten quantized G4 in H^4(Y4, Z) + c2/2",
+    "consequence_G4_AC1_zero": "5 | k unconditionally over all H^4(Y4, Z); minimal k=5 gives G_{4,Y}^2=60 and +/-2 chiral color-triplet exotics on C1/C2",
+    "consequence_BHV_DT_splitting": "G4.(5*A(C1)) = -2*k gives chi_triplet(C1)=chi_triplet(C2)=0 and chi_doublet(C1)=-k, chi_doublet(C2)=+k, but forces z(S_{H,C1}) == k (mod 5)"
+  },
+  "bases": [
+    {
+      "base_id": "B0_BlGamma_Blp_P3_dP2",
+      "short_id": "B0",
+      "description": "Bl_{nodal cubic Gamma~} Bl_p P^3, S=dP2, Option A (L=Kbar-H)",
+      "chi_Y4": "3294",
+      "chi_over_24": "549/4",
+      "c2_sq_hrr": "1578",
+      "c2_sq_vertical_proj": "1578",
+      "c2_sq_mod_8": 2,
+      "h22_vert_rank": 16,
+      "chirality_gram_3x3": [
+        [
+          "26/5",
+          "24/5",
+          "0"
+        ],
+        [
+          "24/5",
+          "44/5",
+          "3/5"
+        ],
+        [
+          "0",
+          "3/5",
+          "36/5"
+        ]
+      ],
+      "G4_alg_squared": "2340/1123",
+      "n_D3_without_hypercharge": "611847/4492",
+      "vertical_lattice_diagnostics": {
+        "det_Lambda_prod": "1308672",
+        "det_Lambda_vert_ext": "145408",
+        "ext_index_over_prod": 3,
+        "c2_in_Lambda_vert_ext": true,
+        "c2_half_in_Lambda_vert_ext": false,
+        "bisection_parity_c2_half_U_Da": {
+          "H": {
+            "value": 1,
+            "mod2": 1
+          },
+          "S": {
+            "value": 0,
+            "mod2": 0
+          },
+          "G": {
+            "value": 1,
+            "mod2": 1
+          }
+        },
+        "ac1_vert_sq": "117/1420",
+        "ac1_perp_sq": "10107/1420",
+        "wv_dot_S_H_C1": "1",
+        "theta_cycle_c2_pairing": -36,
+        "theta_cycle_self_intersection": 36
+      },
+      "hypercharge_geometry": {
+        "c_class_in_dP": [
+          0,
+          -1,
+          1
+        ],
+        "c_squared": -2,
+        "c_perp_pic_B": true,
+        "c_dot_T10": 0,
+        "c_dot_M5": 0,
+        "abs_c_dot_C1": 1,
+        "stueckelberg_massless_verified": true
+      },
+      "geometric_cycles_audited": [
+        {
+          "family_id": "B0_Lambda_vert_ext",
+          "hodge_component": "vertical",
+          "construction_type": "divisor_intersection",
+          "defining_equations": "D_a cap D_b + pi*(f_{G_k}) + pi^{-1}(E_1) in smooth resolution Y4",
+          "cycle_count": 16,
+          "wu_parity_all_pass": true,
+          "smoothness_verified": true,
+          "gauge_preserving_verified": true
+        },
+        {
+          "family_id": "B0_Remainder_E1_Hirzebruch_and_SHC1",
+          "hodge_component": "remainder",
+          "construction_type": "split_curve_p1_fibration",
+          "defining_equations": "E_i|_{E_1} (i=1..4) and S_{H,C1} = {e2=0, b0*u*e0*e3*e4 + b1*v=0}|_{C1=E1}",
+          "cycle_count": 5,
+          "wu_parity_all_pass": true,
+          "smoothness_verified": true,
+          "gauge_preserving_verified": true
+        },
+        {
+          "family_id": "B0_BCV_CompleteIntersection_H1_H2_H3a_H5",
+          "hodge_component": "horizontal_algebraic",
+          "construction_type": "complete_intersection_surface",
+          "defining_equations": "H1:{u=w=rho=0}, H2:{v=w=rho=0} (incl. verified irreducible delta=1 cubics), H3a:{w=a1*u+a2*v*e1*e2=rho=0}, H5:{w=Q2(u,v)=rho=0}",
+          "cycle_count": 12,
+          "wu_parity_all_pass": true,
+          "smoothness_verified": true,
+          "gauge_preserving_verified": true
+        }
+      ],
+      "configurations_audited": [
+        {
+          "config_id": "B0_VertExt_plus_Remainder",
+          "total_basis_rank": 21,
+          "vertical_ext_rank": 16,
+          "remainder_cycle_count": 5,
+          "bcv_surface_count": 0,
+          "bcv_surfaces": [],
+          "hodge_riemann_transversal_dim": 7,
+          "hodge_riemann_positive_definite": true,
+          "regimes": {
+            "SU5_avg": {
+              "k=0": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    101070,
+                    45855
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=1": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    10,
+                    1
+                  ],
+                  [
+                    101070,
+                    25641
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=2": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    10,
+                    7
+                  ],
+                  [
+                    101070,
+                    5427
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=3": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    10,
+                    3
+                  ],
+                  [
+                    101070,
+                    86283
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=4": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    10,
+                    9
+                  ],
+                  [
+                    101070,
+                    66069
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=5": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    101070,
+                    45855
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              }
+            },
+            "BHV_DT": {
+              "k=1": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    101070,
+                    39065
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=2": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    101070,
+                    32275
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              }
+            }
+          }
+        },
+        {
+          "config_id": "B0_H1_H2",
+          "total_basis_rank": 26,
+          "vertical_ext_rank": 16,
+          "remainder_cycle_count": 5,
+          "bcv_surface_count": 5,
+          "bcv_surfaces": [
+            {
+              "name": "H1_P",
+              "family": "H1",
+              "rho_class": [
+                1,
+                -1,
+                -1
+              ],
+              "self_intersection": 4,
+              "c2_pairing": 0,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "1031/284"
+            },
+            {
+              "name": "H1_G1",
+              "family": "H1",
+              "rho_class": [
+                0,
+                0,
+                1
+              ],
+              "self_intersection": 5,
+              "c2_pairing": 1,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "1173/284"
+            },
+            {
+              "name": "H2_P",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                -1
+              ],
+              "self_intersection": 2,
+              "c2_pairing": -2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "367/284"
+            },
+            {
+              "name": "H2_H",
+              "family": "H2",
+              "rho_class": [
+                1,
+                0,
+                0
+              ],
+              "self_intersection": 55,
+              "c2_pairing": 55,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "107/2"
+            },
+            {
+              "name": "H2_HS",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0
+              ],
+              "self_intersection": 29,
+              "c2_pairing": 27,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "4133/142"
+            }
+          ],
+          "hodge_riemann_transversal_dim": 12,
+          "hodge_riemann_positive_definite": true,
+          "regimes": {
+            "SU5_avg": {
+              "k=0": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    10,
+                    5
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=1": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    9
+                  ],
+                  [
+                    10,
+                    5
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=5": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    10,
+                    5
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              }
+            },
+            "BHV_DT": {
+              "k=1": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    10,
+                    5
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              }
+            }
+          }
+        },
+        {
+          "config_id": "B0_H3a_mod2_resolved_plus_H2",
+          "total_basis_rank": 28,
+          "vertical_ext_rank": 16,
+          "remainder_cycle_count": 5,
+          "bcv_surface_count": 7,
+          "bcv_surfaces": [
+            {
+              "name": "H3aG1_HS",
+              "family": "H3aG1",
+              "rho_class": [
+                1,
+                -1,
+                0
+              ],
+              "self_intersection": 41,
+              "c2_pairing": 43,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "5783/142"
+            },
+            {
+              "name": "H3aG1_H",
+              "family": "H3aG1",
+              "rho_class": [
+                1,
+                0,
+                0
+              ],
+              "self_intersection": 73,
+              "c2_pairing": 73,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "143/2"
+            },
+            {
+              "name": "H3aP_HS",
+              "family": "H3aP",
+              "rho_class": [
+                1,
+                -1,
+                0
+              ],
+              "self_intersection": 38,
+              "c2_pairing": 40,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "10723/284"
+            },
+            {
+              "name": "H3aP_H",
+              "family": "H3aP",
+              "rho_class": [
+                1,
+                0,
+                0
+              ],
+              "self_intersection": 65,
+              "c2_pairing": 61,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "125/2"
+            },
+            {
+              "name": "H2_P",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                -1
+              ],
+              "self_intersection": 2,
+              "c2_pairing": -2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "367/284"
+            },
+            {
+              "name": "H2_H",
+              "family": "H2",
+              "rho_class": [
+                1,
+                0,
+                0
+              ],
+              "self_intersection": 55,
+              "c2_pairing": 55,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "107/2"
+            },
+            {
+              "name": "H2_HS",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0
+              ],
+              "self_intersection": 29,
+              "c2_pairing": 27,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "4133/142"
+            }
+          ],
+          "hodge_riemann_transversal_dim": 14,
+          "hodge_riemann_positive_definite": true,
+          "regimes": {
+            "SU5_avg": {
+              "k=0": {
+                "solvable_in_Z": true,
+                "kernel_dim": 7,
+                "continuous_min_G4_sq": "2340/1123",
+                "babai_upper_G4_sq": "1313/2",
+                "tadpole_cap_G4_sq": "549/2",
+                "cvp_nodes_visited": 2,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0
+              },
+              "k=1": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    10,
+                    4
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=5": {
+                "solvable_in_Z": true,
+                "kernel_dim": 7,
+                "continuous_min_G4_sq": "69720/1123",
+                "babai_upper_G4_sq": "1433/2",
+                "tadpole_cap_G4_sq": "549/2",
+                "cvp_nodes_visited": 2,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0
+              }
+            },
+            "BHV_DT": {
+              "k=1": {
+                "solvable_in_Z": true,
+                "kernel_dim": 7,
+                "continuous_min_G4_sq": "46012/10107",
+                "babai_upper_G4_sq": "14113/2",
+                "tadpole_cap_G4_sq": "549/2",
+                "cvp_nodes_visited": 1,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0
+              }
+            }
+          }
+        }
+      ],
+      "flux_realization_status": "OBSTRUCTED",
+      "obstruction_certificate": {
+        "obstruction_codes": [
+          "FW_C2_PARITY_MOD8_OBSTRUCTION",
+          "GEOMETRIC_CYCLE_SPAN_NO_SOLUTION",
+          "HYPERCHARGE_EXOTIC_OR_MASS_OBSTRUCTION",
+          "NO_NONVERTICAL_CHIRAL_ESCAPE_IN_SCOPED_FAMILIES"
+        ],
+        "exact_witness_summary": "Universal Poincare-duality Theta theorem forces 5|k for G4.A(C1)=0 over all H^4(Y4,Z) (and yields +/-2 color-triplet exotics at k=5). Pure-vertical + H1/H2 fails Option-A mod-2 bisection parity; adding 100%-effective H3a(L+G1+u)+H3a(L+P+u) resolves mod-2 parity (SOLVABLE_Z=True) but exact Fincke-Pohst CVP proves 0 solutions <= chi/12=549/2 (Babai upper bounds: k=0 1313/2, k=5 1433/2, BHV k=1 14113/2).",
+        "open_scope_note": "Unconditional over all H^4(Y4,Z) for k=1..4 under G4.A(C1)=0 via Theta Poincare duality. Scoped to Lambda_vert_ext + smooth remainder (E_i|_{E1}, S_{H,C1}) + smooth irreducible BCV complete-intersection surfaces (H1, H2, H3a, H5) for k=5 and BHV doublet-triplet splitting k=1..4; non-CI Noether-Lefschetz Hodge loci and alternate split curves C1 != E1 remain open.",
+        "tested_cycle_count": 33,
+        "survivors_count": 0
+      }
+    },
+    {
+      "base_id": "B5_BlL3_B0_dP3",
+      "short_id": "B5",
+      "description": "Bl_{L3} B0, S=dP3, h11=4, img_rk=3, Option A (L=Kbar-H)",
+      "chi_Y4": "2838",
+      "chi_over_24": "473/4",
+      "c2_sq_hrr": "1426",
+      "c2_sq_vertical_proj": "1426",
+      "c2_sq_mod_8": 2,
+      "h22_vert_rank": 22,
+      "chirality_gram_3x3": [
+        [
+          "26/5",
+          "24/5",
+          "0"
+        ],
+        [
+          "24/5",
+          "38/5",
+          "3/5"
+        ],
+        [
+          "0",
+          "3/5",
+          "36/5"
+        ]
+      ],
+      "G4_alg_squared": "2340/811",
+      "n_D3_without_hypercharge": "378923/3244",
+      "vertical_lattice_diagnostics": {
+        "det_Lambda_prod": "18984960",
+        "det_Lambda_vert_ext": "2109440",
+        "ext_index_over_prod": 3,
+        "c2_in_Lambda_vert_ext": true,
+        "c2_half_in_Lambda_vert_ext": false,
+        "bisection_parity_c2_half_U_Da": {
+          "H": {
+            "value": 3,
+            "mod2": 1
+          },
+          "S": {
+            "value": 2,
+            "mod2": 0
+          },
+          "G1": {
+            "value": 1,
+            "mod2": 1
+          },
+          "G2": {
+            "value": -1,
+            "mod2": 1
+          }
+        },
+        "ac1_vert_sq": "117/1030",
+        "ac1_perp_sq": "7299/1030",
+        "wv_dot_S_H_C1": "1",
+        "theta_cycle_c2_pairing": -36,
+        "theta_cycle_self_intersection": 36
+      },
+      "hypercharge_geometry": {
+        "c_class_in_dP": [
+          0,
+          -1,
+          1,
+          0
+        ],
+        "c_squared": -2,
+        "c_perp_pic_B": true,
+        "c_dot_T10": 0,
+        "c_dot_M5": 0,
+        "abs_c_dot_C1": 1,
+        "stueckelberg_massless_verified": true
+      },
+      "geometric_cycles_audited": [
+        {
+          "family_id": "B5_Lambda_vert_ext",
+          "hodge_component": "vertical",
+          "construction_type": "divisor_intersection",
+          "defining_equations": "D_a cap D_b + pi*(f_{G_k}) + pi^{-1}(E_1) in smooth resolution Y4",
+          "cycle_count": 22,
+          "wu_parity_all_pass": true,
+          "smoothness_verified": true,
+          "gauge_preserving_verified": true
+        },
+        {
+          "family_id": "B5_Remainder_E1_Hirzebruch_and_SHC1",
+          "hodge_component": "remainder",
+          "construction_type": "split_curve_p1_fibration",
+          "defining_equations": "E_i|_{E_1} (i=1..4) and S_{H,C1} = {e2=0, b0*u*e0*e3*e4 + b1*v=0}|_{C1=E1}",
+          "cycle_count": 5,
+          "wu_parity_all_pass": true,
+          "smoothness_verified": true,
+          "gauge_preserving_verified": true
+        },
+        {
+          "family_id": "B5_BCV_CompleteIntersection_H1_H2_H3a_H5",
+          "hodge_component": "horizontal_algebraic",
+          "construction_type": "complete_intersection_surface",
+          "defining_equations": "H1:{u=w=rho=0}, H2:{v=w=rho=0} (incl. verified irreducible delta=1 cubics), H3a:{w=a1*u+a2*v*e1*e2=rho=0}, H5:{w=Q2(u,v)=rho=0}",
+          "cycle_count": 14,
+          "wu_parity_all_pass": true,
+          "smoothness_verified": true,
+          "gauge_preserving_verified": true
+        }
+      ],
+      "configurations_audited": [
+        {
+          "config_id": "B5_VertExt_plus_Remainder",
+          "total_basis_rank": 27,
+          "vertical_ext_rank": 22,
+          "remainder_cycle_count": 5,
+          "bcv_surface_count": 0,
+          "bcv_surfaces": [],
+          "hodge_riemann_transversal_dim": 7,
+          "hodge_riemann_positive_definite": true,
+          "regimes": {
+            "SU5_avg": {
+              "k=0": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    72990,
+                    68310
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=1": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    2
+                  ],
+                  [
+                    10,
+                    6
+                  ],
+                  [
+                    10,
+                    9
+                  ],
+                  [
+                    72990,
+                    9918
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=2": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    4
+                  ],
+                  [
+                    10,
+                    2
+                  ],
+                  [
+                    10,
+                    3
+                  ],
+                  [
+                    72990,
+                    24516
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=3": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    6
+                  ],
+                  [
+                    10,
+                    8
+                  ],
+                  [
+                    10,
+                    7
+                  ],
+                  [
+                    72990,
+                    39114
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=4": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    8
+                  ],
+                  [
+                    10,
+                    4
+                  ],
+                  [
+                    10,
+                    1
+                  ],
+                  [
+                    72990,
+                    53712
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=5": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    72990,
+                    68310
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              }
+            },
+            "BHV_DT": {
+              "k=1": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    2
+                  ],
+                  [
+                    10,
+                    6
+                  ],
+                  [
+                    10,
+                    3
+                  ],
+                  [
+                    72990,
+                    9866
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=2": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    4
+                  ],
+                  [
+                    10,
+                    2
+                  ],
+                  [
+                    10,
+                    1
+                  ],
+                  [
+                    72990,
+                    24412
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              }
+            }
+          }
+        },
+        {
+          "config_id": "B5_H1_H2",
+          "total_basis_rank": 33,
+          "vertical_ext_rank": 22,
+          "remainder_cycle_count": 5,
+          "bcv_surface_count": 6,
+          "bcv_surfaces": [
+            {
+              "name": "H1_P",
+              "family": "H1",
+              "rho_class": [
+                1,
+                -1,
+                -1,
+                0
+              ],
+              "self_intersection": 4,
+              "c2_pairing": 0,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "3739/1030"
+            },
+            {
+              "name": "H1_G1",
+              "family": "H1",
+              "rho_class": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "self_intersection": 5,
+              "c2_pairing": 1,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "2127/515"
+            },
+            {
+              "name": "H2_P",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                -1,
+                0
+              ],
+              "self_intersection": 2,
+              "c2_pairing": -2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "1331/1030"
+            },
+            {
+              "name": "H2_H",
+              "family": "H2",
+              "rho_class": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "self_intersection": 49,
+              "c2_pairing": 51,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "95/2"
+            },
+            {
+              "name": "H2_HS",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0
+              ],
+              "self_intersection": 29,
+              "c2_pairing": 27,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "5989/206"
+            },
+            {
+              "name": "H2_HSG2",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                -1
+              ],
+              "self_intersection": 19,
+              "c2_pairing": 17,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "78119/4120"
+            }
+          ],
+          "hodge_riemann_transversal_dim": 13,
+          "hodge_riemann_positive_definite": true,
+          "regimes": {
+            "SU5_avg": {
+              "k=0": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    5
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=1": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    10,
+                    4
+                  ],
+                  [
+                    10,
+                    2
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=5": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    5
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              }
+            },
+            "BHV_DT": {
+              "k=1": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    5
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              }
+            }
+          }
+        },
+        {
+          "config_id": "B5_H3a_mod2_resolved_plus_H2",
+          "total_basis_rank": 35,
+          "vertical_ext_rank": 22,
+          "remainder_cycle_count": 5,
+          "bcv_surface_count": 8,
+          "bcv_surfaces": [
+            {
+              "name": "H3aG1_HS",
+              "family": "H3aG1",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0
+              ],
+              "self_intersection": 41,
+              "c2_pairing": 43,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "8389/206"
+            },
+            {
+              "name": "H3aG1_H",
+              "family": "H3aG1",
+              "rho_class": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "self_intersection": 67,
+              "c2_pairing": 69,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "131/2"
+            },
+            {
+              "name": "H3aP_HS",
+              "family": "H3aP",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0
+              ],
+              "self_intersection": 38,
+              "c2_pairing": 40,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "7777/206"
+            },
+            {
+              "name": "H3aP_H",
+              "family": "H3aP",
+              "rho_class": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "self_intersection": 59,
+              "c2_pairing": 57,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "113/2"
+            },
+            {
+              "name": "H2_P",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                -1,
+                0
+              ],
+              "self_intersection": 2,
+              "c2_pairing": -2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "1331/1030"
+            },
+            {
+              "name": "H2_H",
+              "family": "H2",
+              "rho_class": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "self_intersection": 49,
+              "c2_pairing": 51,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "95/2"
+            },
+            {
+              "name": "H2_HS",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0
+              ],
+              "self_intersection": 29,
+              "c2_pairing": 27,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "5989/206"
+            },
+            {
+              "name": "H2_HSG2",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                -1
+              ],
+              "self_intersection": 19,
+              "c2_pairing": 17,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "78119/4120"
+            }
+          ],
+          "hodge_riemann_transversal_dim": 15,
+          "hodge_riemann_positive_definite": true,
+          "regimes": {
+            "SU5_avg": {
+              "k=0": {
+                "solvable_in_Z": true,
+                "kernel_dim": 8,
+                "continuous_min_G4_sq": "2340/811",
+                "babai_upper_G4_sq": "1769/2",
+                "tadpole_cap_G4_sq": "473/2",
+                "cvp_nodes_visited": 2,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0
+              },
+              "k=1": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    10,
+                    2
+                  ],
+                  [
+                    10,
+                    6
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=5": {
+                "solvable_in_Z": true,
+                "kernel_dim": 8,
+                "continuous_min_G4_sq": "51000/811",
+                "babai_upper_G4_sq": "1889/2",
+                "tadpole_cap_G4_sq": "473/2",
+                "cvp_nodes_visited": 2,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0
+              }
+            },
+            "BHV_DT": {
+              "k=1": {
+                "solvable_in_Z": true,
+                "kernel_dim": 8,
+                "continuous_min_G4_sq": "196052/36495",
+                "babai_upper_G4_sq": "4249/2",
+                "tadpole_cap_G4_sq": "473/2",
+                "cvp_nodes_visited": 1,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0
+              }
+            }
+          }
+        }
+      ],
+      "flux_realization_status": "OBSTRUCTED",
+      "obstruction_certificate": {
+        "obstruction_codes": [
+          "FW_C2_PARITY_MOD8_OBSTRUCTION",
+          "GEOMETRIC_CYCLE_SPAN_NO_SOLUTION",
+          "HYPERCHARGE_EXOTIC_OR_MASS_OBSTRUCTION",
+          "NO_NONVERTICAL_CHIRAL_ESCAPE_IN_SCOPED_FAMILIES"
+        ],
+        "exact_witness_summary": "Universal Poincare-duality Theta theorem forces 5|k for G4.A(C1)=0 over all H^4(Y4,Z) (and yields +/-2 color-triplet exotics at k=5). Pure-vertical + H1/H2 fails Option-A mod-2 bisection parity; adding 100%-effective H3a(L+G1+u)+H3a(L+P+u) resolves mod-2 parity (SOLVABLE_Z=True) but exact Fincke-Pohst CVP proves 0 solutions <= chi/12=473/2 (Babai upper bounds: k=0 1769/2, k=5 1889/2, BHV k=1 4249/2).",
+        "open_scope_note": "Unconditional over all H^4(Y4,Z) for k=1..4 under G4.A(C1)=0 via Theta Poincare duality. Scoped to Lambda_vert_ext + smooth remainder (E_i|_{E1}, S_{H,C1}) + smooth irreducible BCV complete-intersection surfaces (H1, H2, H3a, H5) for k=5 and BHV doublet-triplet splitting k=1..4; non-CI Noether-Lefschetz Hodge loci and alternate split curves C1 != E1 remain open.",
+        "tested_cycle_count": 41,
+        "survivors_count": 0
+      }
+    },
+    {
+      "base_id": "B6_BlL4_BlL3_B0_dP4",
+      "short_id": "B6",
+      "description": "Bl_{L4} Bl_{L3} B0, S=dP4, h11=5, img_rk=4, Option A (L=Kbar-H)",
+      "chi_Y4": "2382",
+      "chi_over_24": "397/4",
+      "c2_sq_hrr": "1274",
+      "c2_sq_vertical_proj": "1274",
+      "c2_sq_mod_8": 2,
+      "h22_vert_rank": 28,
+      "chirality_gram_3x3": [
+        [
+          "26/5",
+          "24/5",
+          "0"
+        ],
+        [
+          "24/5",
+          "32/5",
+          "3/5"
+        ],
+        [
+          "0",
+          "3/5",
+          "36/5"
+        ]
+      ],
+      "G4_alg_squared": "2340/499",
+      "n_D3_without_hypercharge": "193423/1996",
+      "vertical_lattice_diagnostics": {
+        "det_Lambda_prod": "235929600",
+        "det_Lambda_vert_ext": "26214400",
+        "ext_index_over_prod": 3,
+        "c2_in_Lambda_vert_ext": true,
+        "c2_half_in_Lambda_vert_ext": false,
+        "bisection_parity_c2_half_U_Da": {
+          "H": {
+            "value": 5,
+            "mod2": 1
+          },
+          "S": {
+            "value": 4,
+            "mod2": 0
+          },
+          "G1": {
+            "value": 1,
+            "mod2": 1
+          },
+          "G2": {
+            "value": -1,
+            "mod2": 1
+          },
+          "G3": {
+            "value": -1,
+            "mod2": 1
+          }
+        },
+        "ac1_vert_sq": "117/640",
+        "ac1_perp_sq": "4491/640",
+        "wv_dot_S_H_C1": "1",
+        "theta_cycle_c2_pairing": -36,
+        "theta_cycle_self_intersection": 36
+      },
+      "hypercharge_geometry": {
+        "c_class_in_dP": [
+          0,
+          -1,
+          1,
+          0,
+          0
+        ],
+        "c_squared": -2,
+        "c_perp_pic_B": true,
+        "c_dot_T10": 0,
+        "c_dot_M5": 0,
+        "abs_c_dot_C1": 1,
+        "stueckelberg_massless_verified": true
+      },
+      "geometric_cycles_audited": [
+        {
+          "family_id": "B6_Lambda_vert_ext",
+          "hodge_component": "vertical",
+          "construction_type": "divisor_intersection",
+          "defining_equations": "D_a cap D_b + pi*(f_{G_k}) + pi^{-1}(E_1) in smooth resolution Y4",
+          "cycle_count": 28,
+          "wu_parity_all_pass": true,
+          "smoothness_verified": true,
+          "gauge_preserving_verified": true
+        },
+        {
+          "family_id": "B6_Remainder_E1_Hirzebruch_and_SHC1",
+          "hodge_component": "remainder",
+          "construction_type": "split_curve_p1_fibration",
+          "defining_equations": "E_i|_{E_1} (i=1..4) and S_{H,C1} = {e2=0, b0*u*e0*e3*e4 + b1*v=0}|_{C1=E1}",
+          "cycle_count": 5,
+          "wu_parity_all_pass": true,
+          "smoothness_verified": true,
+          "gauge_preserving_verified": true
+        },
+        {
+          "family_id": "B6_BCV_CompleteIntersection_H1_H2_H3a_H5",
+          "hodge_component": "horizontal_algebraic",
+          "construction_type": "complete_intersection_surface",
+          "defining_equations": "H1:{u=w=rho=0}, H2:{v=w=rho=0} (incl. verified irreducible delta=1 cubics), H3a:{w=a1*u+a2*v*e1*e2=rho=0}, H5:{w=Q2(u,v)=rho=0}",
+          "cycle_count": 18,
+          "wu_parity_all_pass": true,
+          "smoothness_verified": true,
+          "gauge_preserving_verified": true
+        }
+      ],
+      "configurations_audited": [
+        {
+          "config_id": "B6_VertExt_plus_Remainder",
+          "total_basis_rank": 33,
+          "vertical_ext_rank": 28,
+          "remainder_cycle_count": 5,
+          "bcv_surface_count": 0,
+          "bcv_surfaces": [],
+          "hodge_riemann_transversal_dim": 7,
+          "hodge_riemann_positive_definite": true,
+          "regimes": {
+            "SU5_avg": {
+              "k=0": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    44910,
+                    35910
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=1": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    2
+                  ],
+                  [
+                    10,
+                    1
+                  ],
+                  [
+                    44910,
+                    44892
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=2": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    4
+                  ],
+                  [
+                    10,
+                    7
+                  ],
+                  [
+                    44910,
+                    8964
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=3": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    6
+                  ],
+                  [
+                    10,
+                    3
+                  ],
+                  [
+                    44910,
+                    17946
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=4": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    8
+                  ],
+                  [
+                    10,
+                    9
+                  ],
+                  [
+                    44910,
+                    26928
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=5": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    44910,
+                    35910
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              }
+            },
+            "BHV_DT": {
+              "k=1": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    2
+                  ],
+                  [
+                    10,
+                    8
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    44910,
+                    20840
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=2": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    10,
+                    4
+                  ],
+                  [
+                    10,
+                    6
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    44910,
+                    5770
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              }
+            }
+          }
+        },
+        {
+          "config_id": "B6_H1_H2",
+          "total_basis_rank": 41,
+          "vertical_ext_rank": 28,
+          "remainder_cycle_count": 5,
+          "bcv_surface_count": 8,
+          "bcv_surfaces": [
+            {
+              "name": "H1_P",
+              "family": "H1",
+              "rho_class": [
+                1,
+                -1,
+                -1,
+                0,
+                0
+              ],
+              "self_intersection": 4,
+              "c2_pairing": 0,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "2323/640"
+            },
+            {
+              "name": "H1_G1",
+              "family": "H1",
+              "rho_class": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "self_intersection": 5,
+              "c2_pairing": 1,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "2643/640"
+            },
+            {
+              "name": "H2_P",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                -1,
+                0,
+                0
+              ],
+              "self_intersection": 2,
+              "c2_pairing": -2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "827/640"
+            },
+            {
+              "name": "H2_H",
+              "family": "H2",
+              "rho_class": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "self_intersection": 43,
+              "c2_pairing": 47,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "83/2"
+            },
+            {
+              "name": "H2_HS",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0,
+                0
+              ],
+              "self_intersection": 29,
+              "c2_pairing": 27,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "29"
+            },
+            {
+              "name": "H2_HSG2",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                -1,
+                0
+              ],
+              "self_intersection": 19,
+              "c2_pairing": 17,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "48491/2560"
+            },
+            {
+              "name": "H2_HSG3",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0,
+                -1
+              ],
+              "self_intersection": 19,
+              "c2_pairing": 17,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "48491/2560"
+            },
+            {
+              "name": "H2_HSG23",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                -1,
+                -1
+              ],
+              "self_intersection": 9,
+              "c2_pairing": 7,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "5627/640"
+            }
+          ],
+          "hodge_riemann_transversal_dim": 15,
+          "hodge_riemann_positive_definite": true,
+          "regimes": {
+            "SU5_avg": {
+              "k=0": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    10,
+                    5
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=1": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    10,
+                    2
+                  ],
+                  [
+                    10,
+                    9
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=5": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    10,
+                    5
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              }
+            },
+            "BHV_DT": {
+              "k=1": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    10,
+                    5
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              }
+            }
+          }
+        },
+        {
+          "config_id": "B6_H3a_mod2_resolved_plus_H2",
+          "total_basis_rank": 43,
+          "vertical_ext_rank": 28,
+          "remainder_cycle_count": 5,
+          "bcv_surface_count": 10,
+          "bcv_surfaces": [
+            {
+              "name": "H3aG1_HS",
+              "family": "H3aG1",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0,
+                0
+              ],
+              "self_intersection": 41,
+              "c2_pairing": 43,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "1303/32"
+            },
+            {
+              "name": "H3aG1_H",
+              "family": "H3aG1",
+              "rho_class": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "self_intersection": 61,
+              "c2_pairing": 65,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "119/2"
+            },
+            {
+              "name": "H3aP_HS",
+              "family": "H3aP",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0,
+                0
+              ],
+              "self_intersection": 38,
+              "c2_pairing": 40,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "4831/128"
+            },
+            {
+              "name": "H3aP_H",
+              "family": "H3aP",
+              "rho_class": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "self_intersection": 53,
+              "c2_pairing": 53,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "101/2"
+            },
+            {
+              "name": "H2_P",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                -1,
+                0,
+                0
+              ],
+              "self_intersection": 2,
+              "c2_pairing": -2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "827/640"
+            },
+            {
+              "name": "H2_H",
+              "family": "H2",
+              "rho_class": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "self_intersection": 43,
+              "c2_pairing": 47,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "83/2"
+            },
+            {
+              "name": "H2_HS",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0,
+                0
+              ],
+              "self_intersection": 29,
+              "c2_pairing": 27,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "29"
+            },
+            {
+              "name": "H2_HSG2",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                -1,
+                0
+              ],
+              "self_intersection": 19,
+              "c2_pairing": 17,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "48491/2560"
+            },
+            {
+              "name": "H2_HSG3",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0,
+                -1
+              ],
+              "self_intersection": 19,
+              "c2_pairing": 17,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "48491/2560"
+            },
+            {
+              "name": "H2_HSG23",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                -1,
+                -1
+              ],
+              "self_intersection": 9,
+              "c2_pairing": 7,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "5627/640"
+            }
+          ],
+          "hodge_riemann_transversal_dim": 17,
+          "hodge_riemann_positive_definite": true,
+          "regimes": {
+            "SU5_avg": {
+              "k=0": {
+                "solvable_in_Z": true,
+                "kernel_dim": 10,
+                "continuous_min_G4_sq": "2340/499",
+                "babai_upper_G4_sq": "1233/2",
+                "tadpole_cap_G4_sq": "397/2",
+                "cvp_nodes_visited": 3,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0
+              },
+              "k=1": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    10,
+                    6
+                  ],
+                  [
+                    10,
+                    4
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=5": {
+                "solvable_in_Z": true,
+                "kernel_dim": 10,
+                "continuous_min_G4_sq": "32280/499",
+                "babai_upper_G4_sq": "1353/2",
+                "tadpole_cap_G4_sq": "397/2",
+                "cvp_nodes_visited": 3,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0
+              }
+            },
+            "BHV_DT": {
+              "k=1": {
+                "solvable_in_Z": true,
+                "kernel_dim": 10,
+                "continuous_min_G4_sq": "162044/22455",
+                "babai_upper_G4_sq": "3897/2",
+                "tadpole_cap_G4_sq": "397/2",
+                "cvp_nodes_visited": 1,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0
+              }
+            }
+          }
+        }
+      ],
+      "flux_realization_status": "OBSTRUCTED",
+      "obstruction_certificate": {
+        "obstruction_codes": [
+          "FW_C2_PARITY_MOD8_OBSTRUCTION",
+          "GEOMETRIC_CYCLE_SPAN_NO_SOLUTION",
+          "HYPERCHARGE_EXOTIC_OR_MASS_OBSTRUCTION",
+          "NO_NONVERTICAL_CHIRAL_ESCAPE_IN_SCOPED_FAMILIES"
+        ],
+        "exact_witness_summary": "Universal Poincare-duality Theta theorem forces 5|k for G4.A(C1)=0 over all H^4(Y4,Z) (and yields +/-2 color-triplet exotics at k=5). Pure-vertical + H1/H2 fails Option-A mod-2 bisection parity; adding 100%-effective H3a(L+G1+u)+H3a(L+P+u) resolves mod-2 parity (SOLVABLE_Z=True) but exact Fincke-Pohst CVP proves 0 solutions <= chi/12=397/2 (Babai upper bounds: k=0 1233/2, k=5 1353/2, BHV k=1 3897/2).",
+        "open_scope_note": "Unconditional over all H^4(Y4,Z) for k=1..4 under G4.A(C1)=0 via Theta Poincare duality. Scoped to Lambda_vert_ext + smooth remainder (E_i|_{E1}, S_{H,C1}) + smooth irreducible BCV complete-intersection surfaces (H1, H2, H3a, H5) for k=5 and BHV doublet-triplet splitting k=1..4; non-CI Noether-Lefschetz Hodge loci and alternate split curves C1 != E1 remain open.",
+        "tested_cycle_count": 51,
+        "survivors_count": 0
+      }
+    },
+    {
+      "base_id": "B7_BlL4_BlL3_B0_dP4_FlatOptB",
+      "short_id": "B7",
+      "description": "Flat Option B on Bl_{L3,L4} B0 with b2=2H-S-G2-G3, S=dP4, h11=5, img_rk=4",
+      "chi_Y4": "2184",
+      "chi_over_24": "91",
+      "c2_sq_hrr": "1208",
+      "c2_sq_vertical_proj": "1208",
+      "c2_sq_mod_8": 0,
+      "h22_vert_rank": 28,
+      "chirality_gram_3x3": [
+        [
+          "32/5",
+          "6",
+          "0"
+        ],
+        [
+          "6",
+          "38/5",
+          "3/5"
+        ],
+        [
+          "0",
+          "3/5",
+          "36/5"
+        ]
+      ],
+      "G4_alg_squared": "360/77",
+      "n_D3_without_hypercharge": "6827/77",
+      "vertical_lattice_diagnostics": {
+        "det_Lambda_prod": "291225600",
+        "det_Lambda_vert_ext": "32358400",
+        "ext_index_over_prod": 3,
+        "c2_in_Lambda_vert_ext": true,
+        "c2_half_in_Lambda_vert_ext": false,
+        "bisection_parity_c2_half_U_Da": {
+          "H": {
+            "value": 8,
+            "mod2": 0
+          },
+          "S": {
+            "value": 3,
+            "mod2": 1
+          },
+          "G1": {
+            "value": 2,
+            "mod2": 0
+          },
+          "G2": {
+            "value": 3,
+            "mod2": 1
+          },
+          "G3": {
+            "value": 3,
+            "mod2": 1
+          }
+        },
+        "ac1_vert_sq": "72/395",
+        "ac1_perp_sq": "2772/395",
+        "wv_dot_S_H_C1": "1",
+        "theta_cycle_c2_pairing": -36,
+        "theta_cycle_self_intersection": 36
+      },
+      "hypercharge_geometry": {
+        "c_class_in_dP": [
+          0,
+          -1,
+          1,
+          0,
+          0
+        ],
+        "c_squared": -2,
+        "c_perp_pic_B": true,
+        "c_dot_T10": 0,
+        "c_dot_M5": 0,
+        "abs_c_dot_C1": 1,
+        "stueckelberg_massless_verified": true
+      },
+      "geometric_cycles_audited": [
+        {
+          "family_id": "B7_Lambda_vert_ext",
+          "hodge_component": "vertical",
+          "construction_type": "divisor_intersection",
+          "defining_equations": "D_a cap D_b + pi*(f_{G_k}) + pi^{-1}(E_1) in smooth resolution Y4",
+          "cycle_count": 28,
+          "wu_parity_all_pass": true,
+          "smoothness_verified": true,
+          "gauge_preserving_verified": true
+        },
+        {
+          "family_id": "B7_Remainder_E1_Hirzebruch_and_SHC1",
+          "hodge_component": "remainder",
+          "construction_type": "split_curve_p1_fibration",
+          "defining_equations": "E_i|_{E_1} (i=1..4) and S_{H,C1} = {e2=0, b0*u*e0*e3*e4 + b1*v=0}|_{C1=E1}",
+          "cycle_count": 5,
+          "wu_parity_all_pass": true,
+          "smoothness_verified": true,
+          "gauge_preserving_verified": true
+        },
+        {
+          "family_id": "B7_BCV_CompleteIntersection_H1_H2_H3a_H5",
+          "hodge_component": "horizontal_algebraic",
+          "construction_type": "complete_intersection_surface",
+          "defining_equations": "H1:{u=w=rho=0}, H2:{v=w=rho=0} (incl. verified irreducible delta=1 cubics), H3a:{w=a1*u+a2*v*e1*e2=rho=0}, H5:{w=Q2(u,v)=rho=0}",
+          "cycle_count": 54,
+          "wu_parity_all_pass": true,
+          "smoothness_verified": true,
+          "gauge_preserving_verified": true
+        }
+      ],
+      "configurations_audited": [
+        {
+          "config_id": "B7_VertExt_plus_Remainder",
+          "total_basis_rank": 33,
+          "vertical_ext_rank": 28,
+          "remainder_cycle_count": 5,
+          "bcv_surface_count": 0,
+          "bcv_surfaces": [],
+          "hodge_riemann_transversal_dim": 7,
+          "hodge_riemann_positive_definite": true,
+          "regimes": {
+            "SU5_avg": {
+              "k=0": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    55440,
+                    29520
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=1": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    10,
+                    2
+                  ],
+                  [
+                    55440,
+                    29520
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=2": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    10,
+                    4
+                  ],
+                  [
+                    55440,
+                    29520
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=3": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    10,
+                    6
+                  ],
+                  [
+                    55440,
+                    29520
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=4": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    10,
+                    8
+                  ],
+                  [
+                    55440,
+                    29520
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=5": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    55440,
+                    29520
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              }
+            },
+            "BHV_DT": {
+              "k=1": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    55440,
+                    29540
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=2": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    55440,
+                    29560
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              }
+            }
+          }
+        },
+        {
+          "config_id": "B7_Fac1_H1_plus_IrreducibleH2_d1",
+          "total_basis_rank": 43,
+          "vertical_ext_rank": 28,
+          "remainder_cycle_count": 5,
+          "bcv_surface_count": 10,
+          "bcv_surfaces": [
+            {
+              "name": "H1_P",
+              "family": "H1",
+              "rho_class": [
+                1,
+                -1,
+                -1,
+                0,
+                0
+              ],
+              "self_intersection": 5,
+              "c2_pairing": 1,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "4103/790"
+            },
+            {
+              "name": "H1_G1",
+              "family": "H1",
+              "rho_class": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "self_intersection": 6,
+              "c2_pairing": 2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "456/79"
+            },
+            {
+              "name": "H1_HSG2",
+              "family": "H1",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                -1,
+                0
+              ],
+              "self_intersection": 4,
+              "c2_pairing": 2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "18/5"
+            },
+            {
+              "name": "H1_HSG3",
+              "family": "H1",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0,
+                -1
+              ],
+              "self_intersection": 4,
+              "c2_pairing": 2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "18/5"
+            },
+            {
+              "name": "H2_P",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                -1,
+                0,
+                0
+              ],
+              "self_intersection": 2,
+              "c2_pairing": -2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "306/395"
+            },
+            {
+              "name": "H2_HS",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0,
+                0
+              ],
+              "self_intersection": 24,
+              "c2_pairing": 22,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "9471/395"
+            },
+            {
+              "name": "H2_HSG23",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                -1,
+                -1
+              ],
+              "self_intersection": 14,
+              "c2_pairing": 12,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "69/5"
+            },
+            {
+              "name": "H2_G2",
+              "family": "H2",
+              "rho_class": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "self_intersection": 9,
+              "c2_pairing": 5,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "3454/395"
+            },
+            {
+              "name": "H2_G3",
+              "family": "H2",
+              "rho_class": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "self_intersection": 9,
+              "c2_pairing": 5,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "3454/395"
+            },
+            {
+              "name": "H2_KH_d1",
+              "family": "H2",
+              "rho_class": [
+                3,
+                -2,
+                -1,
+                -1,
+                -1
+              ],
+              "self_intersection": 42,
+              "c2_pairing": 48,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "3158/79"
+            }
+          ],
+          "hodge_riemann_transversal_dim": 17,
+          "hodge_riemann_positive_definite": true,
+          "regimes": {
+            "SU5_avg": {
+              "k=0": {
+                "solvable_in_Z": true,
+                "kernel_dim": 10,
+                "continuous_min_G4_sq": "360/77",
+                "babai_upper_G4_sq": "148",
+                "tadpole_cap_G4_sq": "182",
+                "cvp_nodes_visited": 25,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 7,
+                "min_G4_sq_within_tadpole": "148",
+                "max_N_D3": "17",
+                "verified_k0_witness": {
+                  "shifted_vertical_coords_B_ext": [
+                    22,
+                    21,
+                    -3,
+                    -3,
+                    4,
+                    5,
+                    -23,
+                    -2,
+                    4,
+                    2,
+                    5,
+                    -7,
+                    0,
+                    2,
+                    2,
+                    -2,
+                    -11,
+                    -2,
+                    2,
+                    0,
+                    -2,
+                    -11,
+                    -2,
+                    2,
+                    0,
+                    -2,
+                    6,
+                    6
+                  ],
+                  "shifted_nonvertical_coords": {
+                    "H1_P": 4,
+                    "H1_G1": 6,
+                    "H1_HSG2": 4,
+                    "H1_HSG3": 4,
+                    "H2_P": 4,
+                    "H2_HS": 1,
+                    "H2_HSG23": -1,
+                    "H2_G2": 1,
+                    "H2_G3": 1
+                  },
+                  "G4_squared": "148",
+                  "N_D3": "17",
+                  "chi_10": "3",
+                  "chi_5bar_M": "3",
+                  "chi_H_C1": "0",
+                  "chi_H_C2": "0",
+                  "hypercharge_k": 0,
+                  "note": "Explicit unbroken-SU(5) 3-generation geometric (2,2) flux (k=0, does not break SU(5)->SM)"
+                }
+              },
+              "k=1": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    10,
+                    6
+                  ],
+                  [
+                    10,
+                    4
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=2": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    10,
+                    2
+                  ],
+                  [
+                    10,
+                    8
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=3": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    10,
+                    8
+                  ],
+                  [
+                    10,
+                    2
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=4": {
+                "solvable_in_Z": false,
+                "snf_modular_obstructions": [
+                  [
+                    10,
+                    4
+                  ],
+                  [
+                    10,
+                    6
+                  ]
+                ],
+                "solutions_within_tadpole": 0
+              },
+              "k=5": {
+                "solvable_in_Z": true,
+                "kernel_dim": 10,
+                "continuous_min_G4_sq": "4980/77",
+                "babai_upper_G4_sq": "208",
+                "tadpole_cap_G4_sq": "182",
+                "cvp_nodes_visited": 6,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0,
+                "exact_min_G4_sq_above_cap": "208",
+                "exact_N_D3_at_min": "-13"
+              }
+            },
+            "BHV_DT": {
+              "k=1": {
+                "solvable_in_Z": true,
+                "kernel_dim": 10,
+                "continuous_min_G4_sq": "713/99",
+                "babai_upper_G4_sq": "532",
+                "tadpole_cap_G4_sq": "182",
+                "cvp_nodes_visited": 1,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0
+              },
+              "k=2": {
+                "solvable_in_Z": true,
+                "kernel_dim": 10,
+                "continuous_min_G4_sq": "10100/693",
+                "babai_upper_G4_sq": "1136",
+                "tadpole_cap_G4_sq": "182",
+                "cvp_nodes_visited": 1,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0
+              }
+            }
+          }
+        },
+        {
+          "config_id": "B7_Fac2_H1_plus_IrreducibleH2_d1",
+          "total_basis_rank": 42,
+          "vertical_ext_rank": 28,
+          "remainder_cycle_count": 5,
+          "bcv_surface_count": 9,
+          "bcv_surfaces": [
+            {
+              "name": "H1_HSG2_1",
+              "family": "H1",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                -1,
+                0
+              ],
+              "self_intersection": 4,
+              "c2_pairing": 2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "18/5"
+            },
+            {
+              "name": "H1_HSG2_2",
+              "family": "H1",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                -1,
+                0
+              ],
+              "self_intersection": 4,
+              "c2_pairing": 2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "18/5"
+            },
+            {
+              "name": "H1_HSG3_1",
+              "family": "H1",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0,
+                -1
+              ],
+              "self_intersection": 4,
+              "c2_pairing": 2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "18/5"
+            },
+            {
+              "name": "H2_P",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                -1,
+                0,
+                0
+              ],
+              "self_intersection": 2,
+              "c2_pairing": -2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "306/395"
+            },
+            {
+              "name": "H2_HS",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0,
+                0
+              ],
+              "self_intersection": 24,
+              "c2_pairing": 22,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "9471/395"
+            },
+            {
+              "name": "H2_HSG23",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                -1,
+                -1
+              ],
+              "self_intersection": 14,
+              "c2_pairing": 12,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "69/5"
+            },
+            {
+              "name": "H2_G2",
+              "family": "H2",
+              "rho_class": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "self_intersection": 9,
+              "c2_pairing": 5,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "3454/395"
+            },
+            {
+              "name": "H2_G3",
+              "family": "H2",
+              "rho_class": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "self_intersection": 9,
+              "c2_pairing": 5,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "3454/395"
+            },
+            {
+              "name": "H2_KH_d1",
+              "family": "H2",
+              "rho_class": [
+                3,
+                -2,
+                -1,
+                -1,
+                -1
+              ],
+              "self_intersection": 42,
+              "c2_pairing": 48,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "3158/79"
+            }
+          ],
+          "hodge_riemann_transversal_dim": 16,
+          "hodge_riemann_positive_definite": true,
+          "regimes": {
+            "SU5_avg": {
+              "k=0": {
+                "solvable_in_Z": true,
+                "kernel_dim": 9,
+                "continuous_min_G4_sq": "360/77",
+                "babai_upper_G4_sq": "1576",
+                "tadpole_cap_G4_sq": "182",
+                "cvp_nodes_visited": 1,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0
+              },
+              "k=5": {
+                "solvable_in_Z": true,
+                "kernel_dim": 9,
+                "continuous_min_G4_sq": "4980/77",
+                "babai_upper_G4_sq": "1636",
+                "tadpole_cap_G4_sq": "182",
+                "cvp_nodes_visited": 1,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0
+              }
+            },
+            "BHV_DT": {
+              "k=1": {
+                "solvable_in_Z": true,
+                "kernel_dim": 9,
+                "continuous_min_G4_sq": "713/99",
+                "babai_upper_G4_sq": "1068",
+                "tadpole_cap_G4_sq": "182",
+                "cvp_nodes_visited": 1,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0
+              }
+            }
+          }
+        },
+        {
+          "config_id": "B7_Fac3_H1_plus_IrreducibleH2_d1",
+          "total_basis_rank": 43,
+          "vertical_ext_rank": 28,
+          "remainder_cycle_count": 5,
+          "bcv_surface_count": 10,
+          "bcv_surfaces": [
+            {
+              "name": "H1_G2",
+              "family": "H1",
+              "rho_class": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "self_intersection": 5,
+              "c2_pairing": 1,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "1636/395"
+            },
+            {
+              "name": "H1_HSG2_1",
+              "family": "H1",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                -1,
+                0
+              ],
+              "self_intersection": 4,
+              "c2_pairing": 2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "18/5"
+            },
+            {
+              "name": "H1_HSG2_2",
+              "family": "H1",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                -1,
+                0
+              ],
+              "self_intersection": 4,
+              "c2_pairing": 2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "18/5"
+            },
+            {
+              "name": "H1_HSG3",
+              "family": "H1",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0,
+                -1
+              ],
+              "self_intersection": 4,
+              "c2_pairing": 2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "18/5"
+            },
+            {
+              "name": "H2_P",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                -1,
+                0,
+                0
+              ],
+              "self_intersection": 2,
+              "c2_pairing": -2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "306/395"
+            },
+            {
+              "name": "H2_HS",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0,
+                0
+              ],
+              "self_intersection": 24,
+              "c2_pairing": 22,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "9471/395"
+            },
+            {
+              "name": "H2_HSG23",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                -1,
+                -1
+              ],
+              "self_intersection": 14,
+              "c2_pairing": 12,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "69/5"
+            },
+            {
+              "name": "H2_G2",
+              "family": "H2",
+              "rho_class": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "self_intersection": 9,
+              "c2_pairing": 5,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "3454/395"
+            },
+            {
+              "name": "H2_G3",
+              "family": "H2",
+              "rho_class": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "self_intersection": 9,
+              "c2_pairing": 5,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "3454/395"
+            },
+            {
+              "name": "H2_KH_d1",
+              "family": "H2",
+              "rho_class": [
+                3,
+                -2,
+                -1,
+                -1,
+                -1
+              ],
+              "self_intersection": 42,
+              "c2_pairing": 48,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "3158/79"
+            }
+          ],
+          "hodge_riemann_transversal_dim": 17,
+          "hodge_riemann_positive_definite": true,
+          "regimes": {
+            "SU5_avg": {
+              "k=0": {
+                "solvable_in_Z": true,
+                "kernel_dim": 10,
+                "continuous_min_G4_sq": "360/77",
+                "babai_upper_G4_sq": "204",
+                "tadpole_cap_G4_sq": "182",
+                "cvp_nodes_visited": 5,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0,
+                "exact_min_G4_sq_above_cap": "204",
+                "exact_N_D3_at_min": "-11"
+              },
+              "k=5": {
+                "solvable_in_Z": true,
+                "kernel_dim": 10,
+                "continuous_min_G4_sq": "4980/77",
+                "babai_upper_G4_sq": "264",
+                "tadpole_cap_G4_sq": "182",
+                "cvp_nodes_visited": 4,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0,
+                "exact_min_G4_sq_above_cap": "264",
+                "exact_N_D3_at_min": "-41"
+              }
+            },
+            "BHV_DT": {
+              "k=1": {
+                "solvable_in_Z": true,
+                "kernel_dim": 10,
+                "continuous_min_G4_sq": "713/99",
+                "babai_upper_G4_sq": "540",
+                "tadpole_cap_G4_sq": "182",
+                "cvp_nodes_visited": 1,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0
+              }
+            }
+          }
+        },
+        {
+          "config_id": "B7_Fac4_H1_plus_IrreducibleH2_d1",
+          "total_basis_rank": 42,
+          "vertical_ext_rank": 28,
+          "remainder_cycle_count": 5,
+          "bcv_surface_count": 9,
+          "bcv_surfaces": [
+            {
+              "name": "H1_HS",
+              "family": "H1",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0,
+                0
+              ],
+              "self_intersection": 5,
+              "c2_pairing": 3,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "3983/790"
+            },
+            {
+              "name": "H1_HSG2",
+              "family": "H1",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                -1,
+                0
+              ],
+              "self_intersection": 4,
+              "c2_pairing": 2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "18/5"
+            },
+            {
+              "name": "H1_HSG3",
+              "family": "H1",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0,
+                -1
+              ],
+              "self_intersection": 4,
+              "c2_pairing": 2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "18/5"
+            },
+            {
+              "name": "H2_P",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                -1,
+                0,
+                0
+              ],
+              "self_intersection": 2,
+              "c2_pairing": -2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "306/395"
+            },
+            {
+              "name": "H2_HS",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0,
+                0
+              ],
+              "self_intersection": 24,
+              "c2_pairing": 22,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "9471/395"
+            },
+            {
+              "name": "H2_HSG23",
+              "family": "H2",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                -1,
+                -1
+              ],
+              "self_intersection": 14,
+              "c2_pairing": 12,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "69/5"
+            },
+            {
+              "name": "H2_G2",
+              "family": "H2",
+              "rho_class": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "self_intersection": 9,
+              "c2_pairing": 5,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "3454/395"
+            },
+            {
+              "name": "H2_G3",
+              "family": "H2",
+              "rho_class": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "self_intersection": 9,
+              "c2_pairing": 5,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "3454/395"
+            },
+            {
+              "name": "H2_KH_d1",
+              "family": "H2",
+              "rho_class": [
+                3,
+                -2,
+                -1,
+                -1,
+                -1
+              ],
+              "self_intersection": 42,
+              "c2_pairing": 48,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "3158/79"
+            }
+          ],
+          "hodge_riemann_transversal_dim": 16,
+          "hodge_riemann_positive_definite": true,
+          "regimes": {
+            "SU5_avg": {
+              "k=0": {
+                "solvable_in_Z": true,
+                "kernel_dim": 9,
+                "continuous_min_G4_sq": "360/77",
+                "babai_upper_G4_sq": "248",
+                "tadpole_cap_G4_sq": "182",
+                "cvp_nodes_visited": 5,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0,
+                "exact_min_G4_sq_above_cap": "212",
+                "exact_N_D3_at_min": "-15"
+              },
+              "k=5": {
+                "solvable_in_Z": true,
+                "kernel_dim": 9,
+                "continuous_min_G4_sq": "4980/77",
+                "babai_upper_G4_sq": "308",
+                "tadpole_cap_G4_sq": "182",
+                "cvp_nodes_visited": 4,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0,
+                "exact_min_G4_sq_above_cap": "272",
+                "exact_N_D3_at_min": "-45"
+              }
+            },
+            "BHV_DT": {
+              "k=1": {
+                "solvable_in_Z": true,
+                "kernel_dim": 9,
+                "continuous_min_G4_sq": "713/99",
+                "babai_upper_G4_sq": "572",
+                "tadpole_cap_G4_sq": "182",
+                "cvp_nodes_visited": 1,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0
+              }
+            }
+          }
+        },
+        {
+          "config_id": "B7_Fac1_H1_plus_H3a",
+          "total_basis_rank": 41,
+          "vertical_ext_rank": 28,
+          "remainder_cycle_count": 5,
+          "bcv_surface_count": 8,
+          "bcv_surfaces": [
+            {
+              "name": "H1_P",
+              "family": "H1",
+              "rho_class": [
+                1,
+                -1,
+                -1,
+                0,
+                0
+              ],
+              "self_intersection": 5,
+              "c2_pairing": 1,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "4103/790"
+            },
+            {
+              "name": "H1_G1",
+              "family": "H1",
+              "rho_class": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "self_intersection": 6,
+              "c2_pairing": 2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "456/79"
+            },
+            {
+              "name": "H1_HSG2",
+              "family": "H1",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                -1,
+                0
+              ],
+              "self_intersection": 4,
+              "c2_pairing": 2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "18/5"
+            },
+            {
+              "name": "H1_HSG3",
+              "family": "H1",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0,
+                -1
+              ],
+              "self_intersection": 4,
+              "c2_pairing": 2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "18/5"
+            },
+            {
+              "name": "H3a_H",
+              "family": "H3a",
+              "rho_class": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "self_intersection": 34,
+              "c2_pairing": 38,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "33"
+            },
+            {
+              "name": "H3a_HS",
+              "family": "H3a",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0,
+                0
+              ],
+              "self_intersection": 30,
+              "c2_pairing": 30,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "11679/395"
+            },
+            {
+              "name": "H3a_HSG2",
+              "family": "H3a",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                -1,
+                0
+              ],
+              "self_intersection": 23,
+              "c2_pairing": 23,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "9062/395"
+            },
+            {
+              "name": "H3a_HSG3",
+              "family": "H3a",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0,
+                -1
+              ],
+              "self_intersection": 23,
+              "c2_pairing": 23,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "9062/395"
+            }
+          ],
+          "hodge_riemann_transversal_dim": 15,
+          "hodge_riemann_positive_definite": true,
+          "regimes": {
+            "SU5_avg": {
+              "k=0": {
+                "solvable_in_Z": true,
+                "kernel_dim": 8,
+                "continuous_min_G4_sq": "360/77",
+                "babai_upper_G4_sq": "320",
+                "tadpole_cap_G4_sq": "182",
+                "cvp_nodes_visited": 2,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0
+              },
+              "k=5": {
+                "solvable_in_Z": true,
+                "kernel_dim": 8,
+                "continuous_min_G4_sq": "4980/77",
+                "babai_upper_G4_sq": "380",
+                "tadpole_cap_G4_sq": "182",
+                "cvp_nodes_visited": 2,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0
+              }
+            },
+            "BHV_DT": {
+              "k=1": {
+                "solvable_in_Z": true,
+                "kernel_dim": 8,
+                "continuous_min_G4_sq": "713/99",
+                "babai_upper_G4_sq": "8428",
+                "tadpole_cap_G4_sq": "182",
+                "cvp_nodes_visited": 1,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0
+              }
+            }
+          }
+        },
+        {
+          "config_id": "B7_Fac1_H1_plus_H5",
+          "total_basis_rank": 41,
+          "vertical_ext_rank": 28,
+          "remainder_cycle_count": 5,
+          "bcv_surface_count": 8,
+          "bcv_surfaces": [
+            {
+              "name": "H1_P",
+              "family": "H1",
+              "rho_class": [
+                1,
+                -1,
+                -1,
+                0,
+                0
+              ],
+              "self_intersection": 5,
+              "c2_pairing": 1,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "4103/790"
+            },
+            {
+              "name": "H1_G1",
+              "family": "H1",
+              "rho_class": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "self_intersection": 6,
+              "c2_pairing": 2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "456/79"
+            },
+            {
+              "name": "H1_HSG2",
+              "family": "H1",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                -1,
+                0
+              ],
+              "self_intersection": 4,
+              "c2_pairing": 2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "18/5"
+            },
+            {
+              "name": "H1_HSG3",
+              "family": "H1",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0,
+                -1
+              ],
+              "self_intersection": 4,
+              "c2_pairing": 2,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "18/5"
+            },
+            {
+              "name": "H5_H",
+              "family": "H5",
+              "rho_class": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "self_intersection": 60,
+              "c2_pairing": 76,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "56"
+            },
+            {
+              "name": "H5_HS",
+              "family": "H5",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0,
+                0
+              ],
+              "self_intersection": 44,
+              "c2_pairing": 52,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "16856/395"
+            },
+            {
+              "name": "H5_HSG2",
+              "family": "H5",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                -1,
+                0
+              ],
+              "self_intersection": 32,
+              "c2_pairing": 40,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "12588/395"
+            },
+            {
+              "name": "H5_HSG3",
+              "family": "H5",
+              "rho_class": [
+                1,
+                -1,
+                0,
+                0,
+                -1
+              ],
+              "self_intersection": 32,
+              "c2_pairing": 40,
+              "wu_parity_ok": true,
+              "sigma_perp_sq": "12588/395"
+            }
+          ],
+          "hodge_riemann_transversal_dim": 15,
+          "hodge_riemann_positive_definite": true,
+          "regimes": {
+            "SU5_avg": {
+              "k=0": {
+                "solvable_in_Z": true,
+                "kernel_dim": 8,
+                "continuous_min_G4_sq": "360/77",
+                "babai_upper_G4_sq": "244",
+                "tadpole_cap_G4_sq": "182",
+                "cvp_nodes_visited": 2,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0,
+                "exact_min_G4_sq_above_cap": "244",
+                "exact_N_D3_at_min": "-31"
+              },
+              "k=5": {
+                "solvable_in_Z": true,
+                "kernel_dim": 8,
+                "continuous_min_G4_sq": "4980/77",
+                "babai_upper_G4_sq": "304",
+                "tadpole_cap_G4_sq": "182",
+                "cvp_nodes_visited": 2,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0
+              }
+            },
+            "BHV_DT": {
+              "k=1": {
+                "solvable_in_Z": true,
+                "kernel_dim": 8,
+                "continuous_min_G4_sq": "713/99",
+                "babai_upper_G4_sq": "7136",
+                "tadpole_cap_G4_sq": "182",
+                "cvp_nodes_visited": 1,
+                "cvp_exhausted": true,
+                "solutions_within_tadpole": 0
+              }
+            }
+          }
+        }
+      ],
+      "flux_realization_status": "OBSTRUCTED",
+      "obstruction_certificate": {
+        "obstruction_codes": [
+          "GEOMETRIC_CYCLE_SPAN_NO_SOLUTION",
+          "HYPERCHARGE_EXOTIC_OR_MASS_OBSTRUCTION",
+          "NO_NONVERTICAL_CHIRAL_ESCAPE_IN_SCOPED_FAMILIES"
+        ],
+        "exact_witness_summary": "Universal Poincare-duality Theta theorem unconditionally forbids k=1..4 under G4.A(C1)=0 over ALL H^4(Y4,Z) (and forces +/-2 chiral color-triplet exotics at k=5). Explicit smooth irreducible BCV cycles (Fac1 H1 + H2) DO realize an unbroken-SU(5) 3-gen flux at k=0 with G4^2=148, N_D3=17 in Z_{>=0}, overcoming the pure-vertical wall (388->148<=182). However, for hypercharge-broken SM (k!=0), exact Fincke-Pohst CVP across all 4 reduced c4 factorizations and H2(incl. verified irreducible delta=1 cubic K-H)/H3a/H5 proves 0 solutions <= 182: k=5 (SU5_avg) has exact min G4^2=208 (N_D3=-13) plus triplet exotics, and BHV doublet-triplet splitting k=1 (exotic-free, G4.(5*A(C1))=-2) has 0 solutions <= 182 (Babai >= 462) due to cancelling +2772/395 of A(C1)_perp injected by S_{H,C1}.",
+        "open_scope_note": "Unconditional over all H^4(Y4,Z) for k=1..4 under G4.A(C1)=0 via Theta Poincare duality. Scoped to Lambda_vert_ext + smooth remainder (E_i|_{E1}, S_{H,C1}) + smooth irreducible BCV complete-intersection surfaces (H1, H2, H3a, H5) for k=5 and BHV doublet-triplet splitting k=1..4; non-CI Noether-Lefschetz Hodge loci and alternate split curves C1 != E1 remain open.",
+        "tested_cycle_count": 87,
+        "survivors_count": 0
+      }
+    }
+  ],
+  "lean_certificate": {
+    "lean_version": "4.36.0",
+    "lean_file": "lean/Wave26W3ECert.lean",
+    "zero_imports": true,
+    "zero_sorry_and_forbidden_tokens": true,
+    "zero_custom_axioms": true,
+    "theorem_count": 20,
+    "theorems": [
+      "hrr_c2_sq_all_four_bases",
+      "c2_sq_mod8_and_chi_mod24_dichotomy",
+      "wu_hrr_automatic_nd3_integrality",
+      "chirality_gram_g4_alg_B0_B5_B6_B7",
+      "hypercharge_massless_decoupling_all_bases",
+      "su5_cartan_hypercharge_vector",
+      "su5_weight_hypercharges_triplet_doublet",
+      "su5_gamma_H_exact",
+      "theta_cycle_divisibility_by_five",
+      "theta_cycle_c2_even_all_bases",
+      "universal_poincare_mod5_theorem",
+      "universal_five_divides_k_when_ac1_zero",
+      "bhv_doublet_triplet_splitting_exact",
+      "k5_su5_avg_exotic_triplets",
+      "enriched_vertical_index3_all_bases",
+      "optionA_bisection_parity_obstruction",
+      "b7_k0_realization_tadpole_and_orthogonality",
+      "b7_bhv_k1_ac1_perp_injection_bound",
+      "optionA_cvp_tadpole_violation_all_three",
+      "w26_3E_scoped_obstruction_verdict_sound"
+    ],
+    "axioms_used": [
+      "Quot.sound",
+      "propext"
+    ],
+    "live_mutations_total": 12,
+    "live_mutations_killed": 12,
+    "mutation_results": [
+      {
+        "mutation_id": "mut01_hrr_B7_corrupted",
+        "killed": true,
+        "returncode": 1
+      },
+      {
+        "mutation_id": "mut02_c2_mod8_B0_corrupted",
+        "killed": true,
+        "returncode": 1
+      },
+      {
+        "mutation_id": "mut03_wu_hrr_shift_corrupted",
+        "killed": true,
+        "returncode": 1
+      },
+      {
+        "mutation_id": "mut04_g4_alg_B7_corrupted",
+        "killed": true,
+        "returncode": 1
+      },
+      {
+        "mutation_id": "mut05_hypercharge_c2_corrupted",
+        "killed": true,
+        "returncode": 1
+      },
+      {
+        "mutation_id": "mut06_cartan_wY_corrupted",
+        "killed": true,
+        "returncode": 1
+      },
+      {
+        "mutation_id": "mut07_triplet_charge_corrupted",
+        "killed": true,
+        "returncode": 1
+      },
+      {
+        "mutation_id": "mut08_theta_c2_parity_corrupted",
+        "killed": true,
+        "returncode": 1
+      },
+      {
+        "mutation_id": "mut09_universal_mod5_corrupted",
+        "killed": true,
+        "returncode": 1
+      },
+      {
+        "mutation_id": "mut10_five_divides_k_corrupted",
+        "killed": true,
+        "returncode": 1
+      },
+      {
+        "mutation_id": "mut11_b7_k0_nd3_corrupted",
+        "killed": true,
+        "returncode": 1
+      },
+      {
+        "mutation_id": "mut12_verdict_sound_corrupted",
+        "killed": true,
+        "returncode": 1
+      }
+    ]
+  },
+  "figure_verification": {
+    "pdf_path": "figures/w26_3E_hodge_flux_summary.pdf",
+    "png_path": "figures/w26_3E_hodge_flux_summary.png",
+    "dpi": 300,
+    "fonts_found": [
+      "GOFYPY+Arial-BoldMT",
+      "GOFYPY+ArialMT"
+    ],
+    "arial_only_pdffonts_verified": true,
+    "forbidden_fonts_found": []
+  },
+  "open_scope_limits": [
+    "Link 4 (Cosmology / BAO / E-Matrix / E-Schema) is HARD-FROZEN and remains OPEN.",
+    "Erratum 25 binding: Z_2 matter parity forbids dimension-4 proton decay operators but does NOT forbid dimension-5 proton decay operators (QQQL / UUDE).",
+    "Unconditional mod-5 no-go for k=1..4 applies strictly to G4.A(C1)=0 (the C1b algebraic target) on C1=E1; under physical BHV doublet-triplet splitting G4.(5*A(C1))=-2k, the tadpole obstruction is proved within the scoped smooth irreducible BCV complete-intersection families (H1, H2, H3a, H5) plus Lambda_vert_ext and remainder surfaces.",
+    "Higher-codimension non-complete-intersection horizontal algebraic cycles (special Noether-Lefschetz Hodge loci beyond P_Y = F1*G1 + F2*G2 + F3*G3), alternative split Higgs curves C1' != E1 (e.g. h-E1-E3 with n_I6=4), complex-structure moduli stabilization, and C3 Yukawa rank-3 remain open."
+  ],
+  "gate_evaluation": {
+    "overall_verdict": "SCOPED_OBSTRUCTION",
+    "gate_ok": true,
+    "errors": [],
+    "realized_bases": [],
+    "obstructed_bases": [
+      "B0_BlGamma_Blp_P3_dP2",
+      "B5_BlL3_B0_dP3",
+      "B6_BlL4_BlL3_B0_dP4",
+      "B7_BlL4_BlL3_B0_dP4_FlatOptB"
+    ]
+  }
+}
