@@ -1,0 +1,61 @@
+{
+  "audit_gate_sha256": "61f73dc2b6f73a9ee597c574e4b1996a7b312180e559396c41f2001245369cb3",
+  "audit_id": "X25-A-U2T3",
+  "audit_summary_sha256": "e43f1e61d463160f6321ee263c358be09783d97180b373e22480c4eba63036af",
+  "auditor": "argon",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "core_link": "Link 1",
+  "counts": {
+    "critical": 0,
+    "major": 0,
+    "minor": 2,
+    "open": 2,
+    "verified_pass": 8
+  },
+  "findings": [
+    {
+      "id": "U2T3-F01",
+      "location": "u2t3_claim_check.py:130",
+      "severity": "MINOR",
+      "summary": "Import-time 53-bit truncation on default arguments: def linear_vs_helicity(beta=mp.mpf('0.8'), c=mp.mpf('0.3')) evaluates at module import when mp.mp.dps=15 (53-bit binary64), before build_results() sets mp.mp.dps=60. Thus linear_vs_helicity evaluates at the 53-bit shifted point (rel shift 2.97e-16 vs exact 0.8/0.3, while matching 53-bit float(0.8)/float(0.3) to 5.33e-31). Basis equality still holds to 3.62e-61; zero verdict impact. Fix: default to strings '0.8'/'0.3' and convert inside after dps=60.",
+      "verified": true
+    },
+    {
+      "id": "U2T3-F02",
+      "location": "u2t3_claim_check.py:152; test_u2t3_claim_check.py:39",
+      "severity": "MINOR",
+      "summary": "Missing duplicate-key rejection in JSON loaders: neither u2t3_claim_check.py:152 (which also omits parse_constant) nor test_u2t3_claim_check.py:39 passes object_pairs_hook to reject duplicate JSON keys.",
+      "verified": true
+    }
+  ],
+  "key_metrics": {
+    "M1_same_exact": "4/45",
+    "M2_common_exact": "52/1575",
+    "all_8_pins_match": true,
+    "f01_import_time_53bit_verified": true,
+    "f02_missing_dup_hook_verified": true,
+    "frozen_pass_text_FAIL_confirmed": true,
+    "lean_mutations_killed": 6,
+    "lean_theorem_count": 18,
+    "max_quadrature_rel_err_60d": 2.124516390186438e-56,
+    "n2_crossing_sum_rule_equality": true,
+    "overall_67_target_entries_max_rel_err": 3.899732142040922e-30,
+    "photon_ward_AB_alone_exact_zero": true,
+    "pure_gauge_tt_shift_breaks_C_plus_D_zero": true,
+    "pure_gauge_tt_shift_leaves_full_amplitude_invariant": true,
+    "trace_mode_4d_weyl_breaking_verified": true,
+    "tt_opp_C_and_D_individually_zero": true,
+    "tt_same_C_plus_D_exact_zero": true,
+    "unit2_gate_immutable": true
+  },
+  "schema_version": 1,
+  "scope": {
+    "link1_pass_claimed": false,
+    "remote_spend_usd": 0,
+    "tracked_runs_launched": 0,
+    "zero_target_imports_for_verdicts": true
+  },
+  "target_commit": "eaf5b4d645fec1af43828e0c4bd18a63bb1b65ef",
+  "verdict": "CONFIRMED-WITH-MINOR-NOTES"
+}

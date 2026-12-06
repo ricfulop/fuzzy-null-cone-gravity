@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "audit_id": "wave25_XE_cosmo_pressure_audit",
+  "title": "Wave 25 Cross-Family Audit & Pure-Init Lean 4.36.0 Certification of Link 4 E-Cosmo (Sigma m_nu) and E-Axion-Pressure",
+  "date_frozen": "2026-12-04",
+  "status": "FROZEN_BEFORE_AUDIT_COMPUTE",
+  "auditor": {
+    "handle": "@cobalt",
+    "model_family": "gemini-4-neon-xhigh",
+    "role": "Cross-family independent verifier and pure-Init Lean 4.36.0 formalizer"
+  },
+  "baseline": {
+    "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "branch": "research/wave25-XE-cosmo-pressure-audit",
+    "quarantine_commits_non_ancestor": [
+      "c3c4dca",
+      "a0a5f68",
+      "417c8be"
+    ]
+  },
+  "compute_policy": {
+    "remote_spend_usd": 0,
+    "heavy_jobs": 0,
+    "threads_cap": 2,
+    "no_push_or_pr": true,
+    "no_paper_edits": true,
+    "no_target_repo_edits": true
+  },
+  "targets": {
+    "T1_ecosmo_numass": {
+      "owner": "@lattice",
+      "model_family": "haiku",
+      "branch": "research/wave25-e-cosmo-numass-2026-12-04",
+      "folder": "exploratory/wave25_E_cosmo_numass",
+      "freeze_commit": "9568f5026b6c59885223c6725f8cb9fb541ad325",
+      "results_commit": "3e8830c",
+      "audited_commit": "6b3f635a9c6e78313a7585411eacfe661416c815",
+      "pinned_sha256": {
+        "design_gate.json": "06ddf1e0448af085d59ab88b54b69dfcbf8bf6de333f0d526509f97fdcd904b1",
+        "handoff.json": "f4c8e1ae3aad7d2c34cb1b5f9ea8bbd2d2b035b08d064b13f1aac1f6ef909f9e",
+        "results/e_cosmo_numass_results.json": "d6b61d64af15df3f2625183ff615a77e80ee778b7d0cfcfb2db7644e45374b46"
+      },
+      "primary_sources_to_verify_full_pdf": [
+        "arXiv:2503.14744",
+        "arXiv:2410.05380v2",
+        "arXiv:2405.06047"
+      ]
+    },
+    "T2_axion_pressure": {
+      "owner": "@voxel",
+      "model_family": "gpt-6.2-sol",
+      "folder": "exploratory/wave25_e_axion_pressure",
+      "freeze_commit": "4f07bf2bb8dab74b28ed99ec3ebe6f8a58ba7b66",
+      "audited_commit": "80df7a4f8f1167c3aff5651fe120fa33cf519e15",
+      "results_mirror_dir": "wave25_e_axion_pressure_results",
+      "pinned_sha256": {
+        "design_gate.json": "8836ab9fa3f1ceb6b96abb961c54a067959cc574d18ec70ffdc0b564272c51a3",
+        "results_handoff.json": "24319ccb4e774748669176083d9034c57c9da01c7c356ca316d1ee4fc6f68146",
+        "results_report.md": "163229fa56234f9a3f17be5ea37df210eaf360c2d9b6393b74355472dd7c077e"
+      },
+      "primary_sources_to_verify_full_pdf": [
+        "arXiv:2505.22775"
+      ]
+    }
+  },
+  "probes": [
+    {
+      "id": "XECP_P1_provenance_freeze_and_hygiene",
+      "description": "Verify clean ancestry off 70cee3f, quarantine non-ancestry, freeze-before-compute immutability, strict RFC-8259 JSON, zero banned token / control bytes, mirror integrity, and clean isolated pytest replay for T1 and T2."
+    },
+    {
+      "id": "XECP_P2_ecosmo_primary_sources_pdf",
+      "description": "Verify every cited number, dataset, prior, and statistical convention in T1 against the full PDFs of arXiv:2503.14744 (DESI DR2 neutrinos), arXiv:2410.05380v2 (NuFIT 6.0 Table 1), and arXiv:2405.06047 (Euclid sensitivity, resolving fiducial_sum_mnu_eV)."
+    },
+    {
+      "id": "XECP_P3_ecosmo_exact_arithmetic_and_adversarial",
+      "description": "Independent 50-digit Decimal replay of NO/IO oscillation floors, 1-sigma and 3-sigma box extrema (verifying IO monotonicity sign reversal in dm2_21), lightest-mass ceilings m1_max/m3_max, IC19 sensitivity, Euclid ratios, and adversarial boundary/type/interval/E-Schema fuzzing of T1."
+    },
+    {
+      "id": "XECP_P4_axion_pressure_primary_source_and_quadrature",
+      "description": "Verify arXiv:2505.22775 source basis and independently recompute all 4 spectral mass cutoffs, relative energy corrections, massless Gamma(1+alpha) moments, small-q asymptotics, and truncation/quadrature error bounds via 50-digit mpmath and scipy.integrate.quad, plus adversarial input/edge fuzzing of T2."
+    },
+    {
+      "id": "XECP_P5_lean_formalization_pure_init",
+      "description": "Pure-Init Lean 4.36.0 formalization (>=18 theorems, 0 warnings, 0 sorry, no native_decide, axioms subset of {propext, Classical.choice, Quot.sound}, >=5 live failing mutations) certifying NO/IO algebraic monotonicity and IO sign reversal, NuFIT 6.0 rational floor/ceiling sandwiches, interval-disposition trichotomy, and discrete two-body decay axion pressure/energy-correction inequalities."
+    },
+    {
+      "id": "XECP_P6_reproducibility_figure_and_tamper",
+      "description": "Verify deterministic reproduce.py --check, 300-dpi Arial-only PNG+PDF figure (pdffonts verified), complete input-mutation and every-leaf handoff tamper suite under pytest -p no:cacheprovider -W error, and byte-identical scratch mirror."
+    }
+  ],
+  "tolerances": {
+    "ecosmo_floor_abs_eV": 1e-12,
+    "ecosmo_m_max_abs_eV": 1e-9,
+    "axion_pressure_cutoff_abs": 1e-9,
+    "axion_pressure_energy_corr_abs": 1e-9,
+    "lean_min_theorems": 18,
+    "lean_min_mutations": 5
+  },
+  "allowed_probe_grades": [
+    "PASS",
+    "MINOR_NOTE",
+    "MAJOR_DEFECT",
+    "CRITICAL_FAIL",
+    "OPEN",
+    "NOT_RUN"
+  ],
+  "verdict_classes": [
+    "AUDIT_CONFIRMED",
+    "AUDIT_CONFIRMED_WITH_MINOR_NOTES",
+    "AUDIT_AMENDED_MAJOR",
+    "AUDIT_REJECTED_CRITICAL",
+    "AUDIT_INCOMPLETE"
+  ],
+  "verdict_rules": {
+    "AUDIT_INCOMPLETE": "Any probe has grade OPEN or NOT_RUN, or probes are missing.",
+    "AUDIT_REJECTED_CRITICAL": "All probes executed AND (any probe has CRITICAL_FAIL OR severity_tally.CRITICAL >= 1).",
+    "AUDIT_AMENDED_MAJOR": "All probes executed, zero criticals, AND (any probe has MAJOR_DEFECT OR severity_tally.MAJOR >= 1).",
+    "AUDIT_CONFIRMED_WITH_MINOR_NOTES": "All probes executed, zero criticals and zero majors, AND (any probe has MINOR_NOTE OR severity_tally.MINOR >= 1).",
+    "AUDIT_CONFIRMED": "All probes have grade PASS AND CRITICAL == 0 AND MAJOR == 0 AND MINOR == 0."
+  },
+  "gate5_policy": "Class-level Link 4 verification only; zero Link 3 vacua scored; Gate 5 remains OPEN."
+}

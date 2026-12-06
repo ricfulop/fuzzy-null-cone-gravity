@@ -1,0 +1,110 @@
+{
+  "audit_id": "wave25_X_E_qcd_audit",
+  "title": "Wave 25 Cross-Family Pre-Sweep Audit of the Pre-Inflationary QCD Axion Misalignment & CDI Corridor",
+  "created_on": "2026-12-04",
+  "auditor": {
+    "handle": "@xenon",
+    "model_family": "Gemini",
+    "role": "Cross-family independent verifier and pure-Init Lean 4.36.0 formalizer"
+  },
+  "target": {
+    "lane": "wave25_E_qcd_axion_misalignment",
+    "owner": "@swift-prism",
+    "model_family": "GPT",
+    "commit": "0b6a2d40af1bdb855ca8af5fd06ee0cdf93f11f2",
+    "gate_id": "W25-E-QCD-MISALIGNMENT-v1.1",
+    "disjointness_note": "Pre-sweep cross-family audit of @swift-prism E-QCD misalignment corridor at 0b6a2d4 before its local sweep slot in #850. Disjoint from X-E-AxionIso (69f07a4, @swift-voxel) and all active Track E audits."
+  },
+  "baseline_provenance": {
+    "anchor_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "excluded_commits": [
+      "c3c4dca",
+      "a0a5f68",
+      "417c8be"
+    ]
+  },
+  "pinned_target_sha256": {
+    "exploratory/wave25_E_qcd_axion_misalignment/README.md": "9a7540045b99a2353230cd94776310979c0102966a09e6616e1f9bbc70960067",
+    "exploratory/wave25_E_qcd_axion_misalignment/decisions.tsv": "29da0dbf6723bf937a6be9e0d29264e565e30c95dd225c514fb02369b42d0be5",
+    "exploratory/wave25_E_qcd_axion_misalignment/design_gate.json": "9140dc16c2a6875cd4642c6f59156718cb0d9bf0bbe2d6cf1d581791e1b5c669",
+    "exploratory/wave25_E_qcd_axion_misalignment/gate_contract.py": "dcde80e30def536fdf8e2128f1798a0c771f3314c5bff8bddac6c57ff22ce7a0",
+    "exploratory/wave25_E_qcd_axion_misalignment/patterns.json": "262b01f3f2a00f6c95a3e4eebf9d04cf4ba8542527af71de7d1453ee27d1e333",
+    "exploratory/wave25_E_qcd_axion_misalignment/plan.json": "4e0d5d9e4ca2a3d1491f03f08b395b512887eaf3adf76f411b19b2457fa340cb",
+    "exploratory/wave25_E_qcd_axion_misalignment/portability_reference.json": "a62347d75a51f32afdf59a299855c8fc1a8d8977ab92a262bff39815f5a9ba91",
+    "exploratory/wave25_E_qcd_axion_misalignment/reproduce.py": "3967708e69fbcbaa5537307ebe80e28564bcac2a9a4d57d5f58949d649af32a7",
+    "exploratory/wave25_E_qcd_axion_misalignment/test_gate.py": "b27a40b01cc33c59ede05fe7b6ab1ca00a4f49aef016cf8b7f1202fbf91baa0a",
+    "exploratory/wave25_E_qcd_axion_misalignment/test_reproduce.py": "f4df2755d3a4b8ba70c434ee68a4d85b108afd6af4fa481cf6d719185a38897e",
+    "exploratory/wave25_E_qcd_axion_misalignment/verdict.py": "c1e96442b632d33477c8b1940dc32fc1d42584d578538a738a69479c85702cef",
+    "exploratory/wave25_E_qcd_axion_misalignment/view.xml": "626fcd52d313042a2e959948b1b9e8866094f515fecdc944bcdbbcd2344633b2"
+  },
+  "primary_sources": [
+    "Petretti, Singh, Braglia, Chen, Fan, Li, arXiv:2606.11312v2 (Eqs. 2.1-2.9, Table 2, Table 4, Sec. 5.1)",
+    "Inherited CDI screening threshold at clean-base commit cc56d75 (beta_iso_max=0.0245, A_s=2.1e-9)"
+  ],
+  "scope_and_constraints": {
+    "remote_spend_usd": 0,
+    "compute_policy": "Local single-thread exact/50-digit symbolic verification, fault-injection probes, and Lean 4.36.0 proofs only; zero compute slot usage; Gate 5 remains OPEN.",
+    "gate_5_disclaimer": "Conditional Link 4 pre-sweep software, primary-source, and mathematical verification only. No stabilized Link 3 vacuum is scored and no Gate 5 credit is granted."
+  },
+  "probes": {
+    "Q1_primary_source_and_provenance": {
+      "description": "Primary PDF check of arXiv:2606.11312v2 Eqs. (2.1)-(2.9), Table 2, and Table 4 (Planck n_II=1 row), plus internal gate/code provenance audit (rev-2 design_gate.json SHA-256 vs reproduce.py hardcoded gate_sha256 and FROZEN_GATE_COMMIT, gate_contract duplicate-key JSON guard, raw json.load in reproduce.py).",
+      "pass_criteria": [
+        "Eq. (2.9) abundance fit, prefactor 0.27, exponent 7/6, and Table 4 Planck n_II=1 fiducials match arXiv:2606.11312v2 verbatim.",
+        "build_handoff() records the active rev-2 design_gate.json SHA-256 and commit rather than superseded rev-1 provenance.",
+        "parse_strict_json and handoff replay reject NaN/Infinity and duplicate JSON object keys."
+      ]
+    },
+    "Q2_verdict_and_boundary_contract": {
+      "description": "Adversarial contract audit of verdict.py and test_gate.py against rev-2 design_gate.json (D13 strict CDI boundary contact within 1e-12 -> UNDETERMINED; D14 JSON n_II=1 vs 1.0 equivalence; algebraic consistency check on D vs f_a; PQ boundary H_I == 2*pi*f_I; strict bool/finite/positive guards).",
+      "pass_criteria": [
+        "classify_point maps beta_iso within relative tolerance 1e-12 of beta_iso_max (exact contact, below-within-tol, above-within-tol) to UNDETERMINED per D13.",
+        "classify_point accepts JSON n_II=1.0 identically to n_II=1 per D14 while rejecting bool/non-finite/non-integral values.",
+        "All five verdict classes are reachable and test_gate.py matches the frozen rev-2 boundary policy."
+      ]
+    },
+    "Q3_50digit_misalignment_and_harmonic_variance": {
+      "description": "Independent 50-digit mpmath solution of Omega_a(theta_i, f_a) = Omega_DM across all 141 log-spaced f_a in [1e10, 1e17] GeV and 4 f_I/f_a ratios (564 rows), verifying portability_reference.json, exact analytic derivative D = d ln Omega_a / d theta_i, anharmonic_exponent consistency, hilltop regime near f_a = 1e10 GeV, and exact harmonic vs linear Taylor variance discrepancy across H_I up to H_I_PQ.",
+      "pass_criteria": [
+        "50-digit mpmath matches reproduce.py across all 564 rows to relative error <= 1e-11 (theta_i, D, H_iso, r_iso) and matches portability_reference.json.",
+        "abundance_response uses gate anharmonic_exponent consistently (no hardcoded 7/3 drift under exponent mutation).",
+        "Linear vs exact harmonic isocurvature variance discrepancy is quantified on both the CDI ceiling and the high-H_I pre-inflationary regime."
+      ]
+    },
+    "Q4_headroom_guards_and_handoff_integrity": {
+      "description": "Fault-injection audit of reproduce.py macOS/Linux headroom guards (_parse_local_headroom, check_environment_guards), canonical handoff replay, and every-leaf tamper sensitivity of verify_handoff.",
+      "pass_criteria": [
+        "macOS top/memory_pressure parser handles standard and edge outputs cleanly and enforces CPU idle >= 15% and free memory >= 25% fail-closed.",
+        "verify_handoff catches changed, missing, and added leaves across handoff payloads and rejects non-RFC JSON constants."
+      ]
+    },
+    "Q5_lean4_formalization": {
+      "description": "Pure-Init Lean 4.36.0 formalization (QcdAxionAudit.lean) of the strict CDI boundary trichotomy (D13), exact algebraic monotonicity of beta_iso(A_I) = A_I / (A_s + A_I), cleared-integer ratio bounds, linear vs harmonic variance inequality (2 s^2 (2+s^2) / (1+s^2)^2 < 4 s^2 for s > 0), PQ ceiling positivity, and 5-class audit verdict soundness.",
+      "pass_criteria": [
+        "At least 16 pure-Init Lean 4.36.0 theorems compile with 0 warnings, 0 sorry, 0 admit, 0 native_decide.",
+        "Axiom footprint restricted strictly to {propext, Classical.choice, Quot.sound}.",
+        "At least 5 live breaking mutations are independently compiled and confirmed to fail."
+      ]
+    }
+  },
+  "verdict_schema": {
+    "probe_grades": [
+      "VERIFIED_PASS",
+      "PASS_WITH_AMENDMENTS",
+      "BLOCKER_DEFECT",
+      "OPEN"
+    ],
+    "overall_verdicts": [
+      "VERIFIED_SWEEP_READY",
+      "CONFIRMED_WITH_AMENDMENTS",
+      "HOLD_PRESWEEP_FIXES_REQUIRED",
+      "AUDIT_INCOMPLETE"
+    ],
+    "precedence": [
+      "1. Any probe graded BLOCKER_DEFECT -> HOLD_PRESWEEP_FIXES_REQUIRED",
+      "2. Else any probe graded OPEN -> AUDIT_INCOMPLETE",
+      "3. Else any probe graded PASS_WITH_AMENDMENTS -> CONFIRMED_WITH_AMENDMENTS",
+      "4. Else all 5 probes graded VERIFIED_PASS -> VERIFIED_SWEEP_READY"
+    ]
+  }
+}

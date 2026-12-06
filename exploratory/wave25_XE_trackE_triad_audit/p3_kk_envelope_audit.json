@@ -1,0 +1,210 @@
+{
+  "adversarial_fuzzing": {
+    "bool_alpha_accepted": true,
+    "negative_sigma_accepted": true,
+    "three_shell_probe_target_lower": 0.0,
+    "three_shell_probe_true_lower": 28.444444444444443,
+    "three_shell_silently_drops_3rd_in_shortest": true
+  },
+  "envelope_verification": {
+    "all_r4_sharpness_witnesses_verified": true,
+    "max_abs_err_vs_handoff": 0.0,
+    "pairs": [
+      {
+        "birge_deflated_lower": 3.5887725284814866,
+        "birge_deflated_upper": 5.423545252583815,
+        "birge_deflation_factors": [
+          1.036436253730834,
+          1.0504962119757872
+        ],
+        "birge_deflation_raises_lower": true,
+        "half_radius_um": 16,
+        "independent_budget": 0.0,
+        "independent_lower": 3.3597848596882183,
+        "independent_orthogonal_cos0": 4.203022623413119,
+        "independent_upper": 5.0462603871380205,
+        "radius_um": 32,
+        "saved_budget": 0.0,
+        "saved_lower": 3.35978486,
+        "saved_upper": 5.046260387,
+        "sharpness_and_mc": {
+          "lower_witness_err": 7.061018436615996e-14,
+          "max_marginal_fit_recovery_err": 1.1102230246251565e-16,
+          "mc_max_observed": 5.044275587286961,
+          "mc_min_observed": 3.361491571928184,
+          "mc_trials": 10000,
+          "mc_violations": 0,
+          "omission_budget_hit_threshold_err": 0.0,
+          "upper_witness_err": 4.3520742565306136e-14
+        }
+      },
+      {
+        "birge_deflated_lower": 55.84572777027314,
+        "birge_deflated_upper": 72.24311894858836,
+        "birge_deflation_factors": [
+          1.0316811511207722,
+          1.0428115767996544
+        ],
+        "birge_deflation_raises_lower": true,
+        "half_radius_um": 20,
+        "independent_budget": 1.3306554039789367,
+        "independent_lower": 52.56504125537741,
+        "independent_orthogonal_cos0": 60.190402760916975,
+        "independent_upper": 67.81576426645654,
+        "radius_um": 40,
+        "saved_budget": 1.330655404,
+        "saved_lower": 52.565041255,
+        "saved_upper": 67.815764266,
+        "sharpness_and_mc": {
+          "lower_witness_err": 4.263256414560601e-14,
+          "max_marginal_fit_recovery_err": 1.7763568394002505e-15,
+          "mc_max_observed": 67.80357474016739,
+          "mc_min_observed": 52.57468367328573,
+          "mc_trials": 10000,
+          "mc_violations": 0,
+          "omission_budget_hit_threshold_err": 4.085620730620576e-14,
+          "upper_witness_err": 5.684341886080802e-14
+        }
+      },
+      {
+        "birge_deflated_lower": 270.3246696100397,
+        "birge_deflated_upper": 375.16023559587285,
+        "birge_deflation_factors": [
+          1.0312849162011173,
+          1.0225698603847966
+        ],
+        "birge_deflation_raises_lower": true,
+        "half_radius_um": 25,
+        "independent_budget": 6.224990898215759,
+        "independent_lower": 253.6796443190769,
+        "independent_orthogonal_cos0": 303.40417135337515,
+        "independent_upper": 353.1286983876734,
+        "radius_um": 50,
+        "saved_budget": 6.224990898,
+        "saved_lower": 253.679644319,
+        "saved_upper": 353.128698388,
+        "sharpness_and_mc": {
+          "lower_witness_err": 8.526512829121202e-14,
+          "max_marginal_fit_recovery_err": 2.7755575615628914e-17,
+          "mc_max_observed": 353.0204706537395,
+          "mc_min_observed": 253.7026591192173,
+          "mc_trials": 10000,
+          "mc_violations": 0,
+          "omission_budget_hit_threshold_err": 9.769962616701378e-14,
+          "upper_witness_err": 1.7053025658242404e-13
+        }
+      }
+    ],
+    "total_mc_trials": 30000,
+    "total_mc_violations": 0
+  },
+  "findings": [
+    {
+      "id": "P3-V01",
+      "severity": "VERIFIED_PASS",
+      "summary": "Provenance, quarantine exclusion, git-to-mirror byte-identity, target pytest (-W error), and byte-identical replay of results/handoff.json all pass cleanly; pre-run transcription fix (32 um chi2 272.82 -> 272.71) is transparently logged in decisions.tsv."
+    },
+    {
+      "id": "P3-V02",
+      "severity": "VERIFIED_PASS",
+      "summary": "Independent 50-digit Decimal derivation matches every handoff number to <= 1e-9; explicit R^4 witnesses attain both lower and upper extrema AND the exact omitted-response norm budget (residuals < 1e-12), and 30,000/30,000 random R^5 orientation trials obey the sharp bounds with 0 violations."
+    },
+    {
+      "id": "P3-V03",
+      "severity": "VERIFIED_PASS",
+      "summary": "All 6/6 Lee Table 11.4 marginals fail the common-Gaussian identity (HOLD confirmed). Directional diagnosis: 6/6 rows are strictly one-sided (tabulated_drop > (fitted/sigma)^2 by +4.56% to +10.35%, exact two-sided sign test p = 0.03125), consistent with systematic-quadrature or Birge sigma-inflation factors c in [1.0225, 1.0505]; removing such scalar inflation raises delta_chi2_lower across all 3 pairs, confirming HOLD is conservative against uncorrelated sigma inflation (while correlated nuisance refitting remains open). Even orthogonal templates (cos=0) at 32 um give delta_chi2 = 4.203 < 6.17."
+    },
+    {
+      "id": "P3-m01",
+      "severity": "MINOR",
+      "summary": "envelope() lacks arity, sign, and bool guards: passing 3 shells silently ignores the 3rd shell in shortest = abs(perp[0] - perp[1]) while summing all 3 in longest (probe gives lower=0.0 vs true 256/9 = 28.444); negative sigma and bool alpha are also accepted without raising ValueError (harmless on the frozen 2-shell positive-sigma gate)."
+    },
+    {
+      "id": "P3-m02",
+      "severity": "MINOR",
+      "summary": "Source and result artifacts are split across two mirror directories and include 0 figures and 0 Lean proofs (upgraded in our P4/P5)."
+    }
+  ],
+  "marginal_consistency_diagnosis": {
+    "all_6_inconsistent_confirmed": true,
+    "all_6_strictly_tabulated_gt_gaussian": true,
+    "max_ratio": 1.103542291375478,
+    "mean_ratio": 1.073127013243279,
+    "min_ratio": 1.0456491193673823,
+    "rows": [
+      {
+        "common_gaussian_drop": 2.537283819462888,
+        "consistent_after_rounding_guard": false,
+        "drop_over_gauss_ratio": 1.103542291375478,
+        "implied_sigma_inflation_c": 1.0504962119757872,
+        "range_um": 16,
+        "signed_excess_tab_minus_gauss": 0.262716180537112,
+        "tabulated_drop": 2.8
+      },
+      {
+        "common_gaussian_drop": 2.4368802390775164,
+        "consistent_after_rounding_guard": false,
+        "drop_over_gauss_ratio": 1.0874559847073817,
+        "implied_sigma_inflation_c": 1.0428115767996544,
+        "range_um": 20,
+        "signed_excess_tab_minus_gauss": 0.21311976092248375,
+        "tabulated_drop": 2.65
+      },
+      {
+        "common_gaussian_drop": 2.295225,
+        "consistent_after_rounding_guard": false,
+        "drop_over_gauss_ratio": 1.0456491193673823,
+        "implied_sigma_inflation_c": 1.0225698603847966,
+        "range_um": 25,
+        "signed_excess_tab_minus_gauss": 0.104775,
+        "tabulated_drop": 2.4
+      },
+      {
+        "common_gaussian_drop": 2.122509561225027,
+        "consistent_after_rounding_guard": false,
+        "drop_over_gauss_ratio": 1.0742001080476056,
+        "implied_sigma_inflation_c": 1.036436253730834,
+        "range_um": 32,
+        "signed_excess_tab_minus_gauss": 0.15749043877497304,
+        "tabulated_drop": 2.28
+      },
+      {
+        "common_gaussian_drop": 1.8978434153259327,
+        "consistent_after_rounding_guard": false,
+        "drop_over_gauss_ratio": 1.0643659975778814,
+        "implied_sigma_inflation_c": 1.0316811511207722,
+        "range_um": 40,
+        "signed_excess_tab_minus_gauss": 0.12215658467406719,
+        "tabulated_drop": 2.02
+      },
+      {
+        "common_gaussian_drop": 1.5890200357072009,
+        "consistent_after_rounding_guard": false,
+        "drop_over_gauss_ratio": 1.0635485783839456,
+        "implied_sigma_inflation_c": 1.0312849162011173,
+        "range_um": 50,
+        "signed_excess_tab_minus_gauss": 0.10097996429279905,
+        "tabulated_drop": 1.69
+      }
+    ],
+    "two_sided_sign_test_p_value": 0.03125
+  },
+  "probe": "P3_kk_torque_envelope",
+  "probe_grade": "PASS_WITH_MINOR_NOTES",
+  "provenance": {
+    "baseline_ancestor_ok": true,
+    "git_mirror_all_match": true,
+    "hygiene_issues": [],
+    "quarantine_exit_codes": {
+      "417c8be": 1,
+      "a0a5f68": 1,
+      "c3c4dca": 1
+    },
+    "replay_matches_results_handoff": true,
+    "sha256_all_match": true,
+    "target_pytest_rc": 0,
+    "target_pytest_summary": "5 passed",
+    "target_replay_rc": 0
+  },
+  "target_commit": "31127a1176c890fe7212c32e2608ad1b11e9bb32"
+}

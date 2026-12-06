@@ -1,0 +1,326 @@
+{
+  "P1_provenance_pins_and_suite": {
+    "all_95_pins_match": true,
+    "banned_token_hits": [],
+    "baseline_ancestor_ok": true,
+    "control_byte_hits": [],
+    "extra_files": [],
+    "git_checked": true,
+    "isolated_g0b_pytest_passed": 16,
+    "isolated_g0b_pytest_rc": 0,
+    "mirror_checked": true,
+    "mirror_core_6_g0b_results_match": true,
+    "missing_files": [],
+    "pin_mismatches": [],
+    "pinned_file_count": 95,
+    "quarantine_all_excluded": true,
+    "quarantine_exit_codes": {
+      "417c8be": 1,
+      "a0a5f68": 1,
+      "c3c4dca": 1
+    },
+    "strict_json_count": 27
+  },
+  "P2_zero_import_60d_spinor_bcfw": {
+    "all_60d_identities_pass": true,
+    "dps": 60,
+    "kinematics_tested": 6,
+    "max_errors": {
+      "m4_beta1_mm_s13_cut": "1.58885e-60",
+      "m4_beta1_mm_s14_cut": "7.41134e-61",
+      "m4_beta1_pp_s13_cut": "1.03399e-60",
+      "m4_beta2_s12_cut": "4.96468e-61",
+      "m4_min_s12_cut": "1.23823e-60",
+      "momentum_conservation": "4.97841e-60",
+      "naive_cont_beta0_neg1_err": "0.0",
+      "naive_cont_beta2_neg1_err": "0.0",
+      "naive_cont_grav_pos1_err": "0.0",
+      "schouten_identity": "0.0"
+    },
+    "seed11_exact": {
+      "graviton_mm_rel_gap": "-3/11",
+      "graviton_mm_z13": "-5/4",
+      "graviton_mm_z14": "-10/11",
+      "graviton_pp_rel_gap": "-3/11",
+      "graviton_pp_z13": "11/10",
+      "graviton_pp_z14": "4/5",
+      "momentum_conservation_zero": true,
+      "photon_rel_gap": "-11/3",
+      "photon_z12": "-1/4",
+      "photon_z14": "2/3",
+      "s12": -270,
+      "s12_plus_s13_plus_s14": 0,
+      "s13": 990,
+      "s14": -720
+    }
+  },
+  "P3_regrade_and_r8_contour": {
+    "bcfw_probe_s12_matches_minus270": true,
+    "beta3_pass": true,
+    "contour_graviton_b1_n4": [
+      {
+        "measured_err": "1.8075341e-6",
+        "predicted_r4": "1.8075309e-6",
+        "ratio": "1.0000018",
+        "rel_r": "1e-2"
+      },
+      {
+        "measured_err": "1.8075309e-10",
+        "predicted_r4": "1.8075309e-10",
+        "ratio": "1.0",
+        "rel_r": "1e-3"
+      },
+      {
+        "measured_err": "1.8075309e-14",
+        "predicted_r4": "1.8075309e-14",
+        "ratio": "1.0",
+        "rel_r": "1e-4"
+      },
+      {
+        "measured_err": "1.8075309e-18",
+        "predicted_r4": "1.8075309e-18",
+        "ratio": "1.0",
+        "rel_r": "1e-5"
+      }
+    ],
+    "contour_graviton_b1_n8": [
+      {
+        "measured_err": "3.2671678e-12",
+        "predicted_r8": "3.2671678e-12",
+        "ratio": "1.0",
+        "ratio_exact_1": true,
+        "rel_r": "1e-2"
+      },
+      {
+        "measured_err": "3.2671678e-20",
+        "predicted_r8": "3.2671678e-20",
+        "ratio": "1.0",
+        "ratio_exact_1": true,
+        "rel_r": "1e-3"
+      },
+      {
+        "measured_err": "3.2671678e-28",
+        "predicted_r8": "3.2671678e-28",
+        "ratio": "1.0",
+        "ratio_exact_1": true,
+        "rel_r": "1e-4"
+      },
+      {
+        "measured_err": "3.2671678e-36",
+        "predicted_r8": "3.2671678e-36",
+        "ratio": "1.0",
+        "ratio_exact_1": true,
+        "rel_r": "1e-5"
+      }
+    ],
+    "contour_photon_n8_zero_aliasing": [
+      {
+        "m4_beta2_err": "4.35611e-60",
+        "m4_min_err": "4.51169e-60",
+        "machine_zero_at_60d": true,
+        "rel_r": "1e-2"
+      },
+      {
+        "m4_beta2_err": "4.20831e-59",
+        "m4_min_err": "4.20831e-59",
+        "machine_zero_at_60d": true,
+        "rel_r": "1e-3"
+      },
+      {
+        "m4_beta2_err": "4.374e-58",
+        "m4_min_err": "4.37556e-58",
+        "machine_zero_at_60d": true,
+        "rel_r": "1e-4"
+      },
+      {
+        "m4_beta2_err": "6.312e-57",
+        "m4_min_err": "6.31169e-57",
+        "machine_zero_at_60d": true,
+        "rel_r": "1e-5"
+      }
+    ],
+    "d64_dps30_graviton": {
+      "honest_miss_confirmed": true,
+      "minus_minus_c_dev": "2.001875e-19",
+      "pass_1e-20_regrade": false,
+      "pass_1e-20_stored": false,
+      "plus_plus_c_dev": "6.648940e-20"
+    },
+    "d73_dps40_graviton": {
+      "max_beta0_beta2_rel": "8.9869e-37",
+      "pass_1e-20_regrade": true,
+      "pass_1e-20_stored": true,
+      "rows_conjugate_1e-18": true,
+      "rows_equal_1e-18": true
+    },
+    "d79_post_d77_photon": {
+      "c2_consistent_matches_stored": true,
+      "c2_consistent_regrade": true,
+      "graviton_rows_conjugate_regrade": true,
+      "graviton_rows_equal_regrade": true,
+      "graviton_sha_matches_d73": true,
+      "pass_1e-20_matches_stored": true,
+      "pass_1e-20_regrade": true
+    },
+    "exact_pre_to_post_minus1_flip": true,
+    "pre_d77_photon": {
+      "c2_consistent_matches_stored": true,
+      "c2_consistent_regrade": false,
+      "graviton_rows_conjugate_regrade": true,
+      "graviton_rows_equal_regrade": true,
+      "graviton_sha_matches_d73": true,
+      "pass_1e-20_matches_stored": true,
+      "pass_1e-20_regrade": false
+    }
+  },
+  "P4_adversarial_and_strict_json": {
+    "all_target_mutations_killed": true,
+    "g0b_f01_reproduced": true,
+    "g0b_f01_witnesses": {
+      "conj_imag_i_negi": false,
+      "neg_one": true,
+      "pos_one": true,
+      "pure_imag_i": true
+    },
+    "g0b_f02_reproduced": true,
+    "strict_json_all_pass": true,
+    "strict_json_probes": {
+      "dup_key": true,
+      "inf": true,
+      "int_4301_default": true,
+      "nan": true,
+      "neg_inf": true,
+      "neg_zero": true,
+      "overflow": true,
+      "subnormal_2p5e_324": true,
+      "underflow_1e_400": true,
+      "underflow_2p4e_324": true,
+      "zero_0e_400": true
+    },
+    "target_mutations": [
+      {
+        "file": "a3b/g0b_beta_photon_pole.py",
+        "id": "M1_sign_blind_c2",
+        "killed": true,
+        "rc": 1
+      },
+      {
+        "file": "results/a3b_g0b_beta_photon_pole_dps40.json",
+        "id": "M2_d79_record_1digit_tamper",
+        "killed": true,
+        "rc": 1
+      },
+      {
+        "file": "a3b/g0b_beta_photon_pole.py",
+        "id": "M3_beta_only_old_continuation",
+        "killed": true,
+        "rc": 1
+      },
+      {
+        "file": "src/g0b_bcfw.py",
+        "id": "M4_kit_cut_spin1_guard_removed",
+        "killed": true,
+        "rc": 1
+      }
+    ]
+  },
+  "P5_lean_verification": {
+    "all_mutations_killed": true,
+    "axiom_free_theorem_count": 9,
+    "axioms_allowed_only": true,
+    "compile_rc": 0,
+    "forbidden_tokens": [],
+    "import_count": 0,
+    "lean_file_sha256": "f1f73c6573c404692cd8906689c40cc9cc9637e311bef8f18b5c2c77ffd2a1e4",
+    "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "mutations": [
+      {
+        "id": "L1_i2_wrong_sign",
+        "killed": true,
+        "rc": 1
+      },
+      {
+        "id": "L2_photon_flip_wrong_sign",
+        "killed": true,
+        "rc": 1
+      },
+      {
+        "id": "L3_schouten_nonzero",
+        "killed": true,
+        "rc": 1
+      },
+      {
+        "id": "L4_seed11_s12_wrong",
+        "killed": true,
+        "rc": 1
+      },
+      {
+        "id": "L5_n8_r4_nonzero_claim",
+        "killed": true,
+        "rc": 1
+      },
+      {
+        "id": "L6_sign_blind_falsely_unique",
+        "killed": true,
+        "rc": 1
+      },
+      {
+        "id": "L7_verdict_wrong_class",
+        "killed": true,
+        "rc": 1
+      }
+    ],
+    "theorem_count": 24,
+    "used_axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "warning_free": true,
+    "zero_classical_choice": true
+  },
+  "audit_id": "X25-A3B-G0B-POLES",
+  "auditor": "@argon",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "builder": "@photon",
+  "builder_model_family": "claude-opus-4.6",
+  "design_gate_sha256": "08a9376563cacc81bc75755f0d04711361ea7b14a77f3e5806532a8282760768",
+  "findings": [
+    {
+      "id": "G0B-F01",
+      "location": "a3b/g0b_beta_graviton_pole.py:362",
+      "severity": "MINOR",
+      "summary": "Graviton-pole pass_1e-20 predicate checks c_mm == c_pp and |c| == 1 (sign- and phase-blind), accepting (-1, -1) and pure-imaginary (+i, +i) with Re(c)=0; does not alter scientific conclusion because stored D73 rows explicitly have c_real='1.0', |c_imag|<=2.3e-46, and photon-pole graviton_rows_conjugate_1e-18 + test_g0b_beta_poles.py:44 independently enforce c=+1 reality."
+    },
+    {
+      "id": "G0B-F02",
+      "location": "tests/test_g0b_beta_poles.py:34 & decisions.tsv (D75)",
+      "severity": "MINOR",
+      "summary": "D75 docstring quotes an r^4 circle systematic (2e-15 at r=1e-4) whereas an N=8 trapezoid circle around a simple pole has exact discrete-Fourier aliasing O((r/rho)^8) (verified exact ratio 1.000000 on M4^{beta^1} with rho_g = 3/11: 3.267e-36 at r=1e-5, 3.267e-28 at r=1e-4; 10^8 growth -> 2e-11), which makes D73's refutation of circle systematics 10^4x stronger than stated."
+    }
+  ],
+  "full_gravitational_consistency_claimed": false,
+  "link1_full_pass_claimed": false,
+  "open_scope_notes": [
+    "Tree-level 4D spinor-helicity BCFW pole certification only (D64-D79); does not grant full Link 1 PASS or full gravitational consistency.",
+    "D79 photon-pole PASS follows the post-hoc D77 i^(-2h)=-1 continuation fix (pre_d77 2981d7b2 FAIL honestly preserved); signed c=+1 still rests on the pinned graviton rows (35216a4d)."
+  ],
+  "pass_checks": {
+    "P1_provenance_95_pins_and_isolated_g0b_suite": true,
+    "P2_zero_import_60d_spinor_bcfw_and_t_eq_i": true,
+    "P3_contour_r8_aliasing_and_photon_zero_aliasing": true,
+    "P3_exact_fraction_regrade_all_4_records": true,
+    "P4_live_target_mutations_killed": true,
+    "P4_strict_json_contract_verified": true,
+    "P5_lean_24_pure_init_zero_classical_choice": true,
+    "P5_lean_7_live_mutations_killed": true
+  },
+  "schema": "wave25.X_A3b_g0b_poles_audit.results.v1",
+  "target_commit": "e96ade315b5a20f8b6602281bd5be9be7b0d3ace",
+  "target_repo_path": "exploratory/wave25_a_hgamma_dispersive",
+  "verdict": {
+    "critical_count": 0,
+    "major_count": 0,
+    "minor_count": 2,
+    "verdict": "CONFIRMED-WITH-MINOR-NOTES"
+  }
+}

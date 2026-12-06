@@ -1,0 +1,252 @@
+{
+  "schema": "wave25-E-bao-cpl/design-gate/v1",
+  "lane": "E-BAO",
+  "stage": "frozen_pre_grid",
+  "question": "Which (w0, wa) of flat CPL dark energy are allowed by DESI DR2 BAO alone with a BBN prior on omega_b, at delta chi2 <= 5.991 (2 dof)? Is flat LCDM, (w0, wa) = (-1, 0), inside that region?",
+  "out_of_scope": [
+    "supernovae",
+    "CMB anisotropies and the Planck likelihood",
+    "any Sigma-m_nu bound",
+    "DESI DR3",
+    "GPU or remote compute",
+    "git push, pull requests, paper edits"
+  ],
+  "data": {
+    "dr2_bao_mean": {
+      "path": "data/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+      "sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+      "source_url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/b7b8a36e/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+      "rows": [
+        [0.295, "DV_over_rs"],
+        [0.51, "DM_over_rs"],
+        [0.51, "DH_over_rs"],
+        [0.706, "DM_over_rs"],
+        [0.706, "DH_over_rs"],
+        [0.934, "DM_over_rs"],
+        [0.934, "DH_over_rs"],
+        [1.321, "DM_over_rs"],
+        [1.321, "DH_over_rs"],
+        [1.484, "DM_over_rs"],
+        [1.484, "DH_over_rs"],
+        [2.33, "DH_over_rs"],
+        [2.33, "DM_over_rs"]
+      ]
+    },
+    "dr2_bao_cov": {
+      "path": "data/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+      "sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+      "shape": [13, 13],
+      "source_url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/b7b8a36e/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt"
+    },
+    "cross_check": "Both sha256 values are the ones recorded in the wave17 (17F) and wave19 (19F) data manifests."
+  },
+  "prior_bbn": {
+    "quantity": "omega_b = Omega_b h^2",
+    "omega_b_mean": 0.02218,
+    "omega_b_sd": 0.00055,
+    "source": "arXiv:2503.14738 eq. (14), BBN prior with N_eff fixed",
+    "use": "Gaussian term added to chi2; omega_b is a profiled nuisance"
+  },
+  "neutrino_radiation": {
+    "n_eff": 3.044,
+    "sigma_m_nu_ev": 0.06,
+    "omega_gamma_h2": 2.4728e-5,
+    "neutrino_energy_factor": 0.2271,
+    "omega_nu_per_ev": 93.14,
+    "omega_nu_formula": "omega_nu = sigma_m_nu_ev / 93.14",
+    "sensitivity_only_sigma_ev": [0.058784, 0.098922],
+    "source": "arXiv:2503.14738 Sec. V: sum of neutrino masses fixed to 0.06 eV for one massive eigenstate when not varied. NuFIT floors (normal 0.058784 eV, inverted 0.098922 eV) from the lattice board posts; arithmetic checked in board post 210."
+  },
+  "rd_fit": {
+    "source": "arXiv:2503.14738 eq. (2)",
+    "formula": "r_d = norm * (omega_b / pivot_omega_b)^exponent_omega_b * (omega_bc / pivot_omega_bc)^exponent_omega_bc * (N_eff / pivot_n_eff)^exponent_n_eff, with omega_bc = omega_b + omega_cdm = omega_m - omega_nu",
+    "norm_mpc": 147.05,
+    "pivot_omega_b": 0.02236,
+    "exponent_omega_b": -0.13,
+    "pivot_omega_bc": 0.1432,
+    "exponent_omega_bc": -0.23,
+    "pivot_n_eff": 3.04,
+    "exponent_n_eff": -0.1
+  },
+  "planck_anchor": {
+    "source": "arXiv:1807.06209 (Planck 2018 VI), base LCDM, TT,TE,EE+lowE+lensing: r_drag",
+    "r_drag_mpc": 147.09,
+    "r_drag_sd_mpc": 0.26,
+    "omega_b": 0.02237,
+    "omega_cdm": 0.1200,
+    "n_eff": 3.046,
+    "tolerance_fraction": 0.01
+  },
+  "model": {
+    "family": "flat CPL, w(a) = w0 + wa (1 - a)",
+    "E_of_a_squared": "Omega_m a^-3 + Omega_r a^-4 + Omega_de a^(-3 (1 + w0 + wa)) exp(-3 wa (1 - a)), with Omega_m, Omega_r, Omega_de dimensionless (amendment A02)",
+    "Omega_de": "1 - Omega_m - Omega_r, so E(1)^2 = 1 by construction",
+    "Omega_r": "omega_gamma_h2 (1 + 0.2271 N_eff) / h^2",
+    "radiation_note": "The radiation term counts the neutrino energy factor 0.2271 N_eff while omega_nu also enters Omega_m. Audit #625 reports a ~1.013 factor from this double count and Delta chi2 ~ 1.7e-3. Logged as a limit, not corrected.",
+    "omega_m_total": "omega_m = omega_b + omega_cdm + omega_nu and Omega_m = omega_m / h^2; neutrinos counted as matter, as in the DESI convention",
+    "prior_box": {"w0": [-3.0, 1.0], "wa": [-3.0, 2.0]},
+    "constraint": "w0 + wa < 0 (early matter domination); BAO-only posteriors are cut off by the box, per the paper",
+    "source": "arXiv:2503.14738 Sec. VII (priors and constraint)"
+  },
+  "nuisance": {
+    "omega_m_box": [0.05, 0.95],
+    "h_box": [0.4, 1.0],
+    "omega_b": "Gaussian prior of prior_bbn, unbounded",
+    "bbn_variant": "BAO plus BBN: profile over (Omega_m, h, omega_b), with r_d from rd_fit",
+    "bao_only_variant": "no BBN term; h * r_d is sampled directly; used only for G2a and G2c",
+    "h_fid_bao_only": 0.6736,
+    "h_fid_note": "A05: Planck 2018 central value. It sets Omega_r in the BAO-only variants (G2a, G2c), which have no h in their parameter set. No other use."
+  },
+  "observables": {
+    "c_over_100_mpc": 2997.92458,
+    "i_c": "integral from 0 to z of dz' / E(z')",
+    "dm_over_rs": "c_over_100_mpc * I_c(z) / (h * r_d)",
+    "dh_over_rs": "c_over_100_mpc / (h * r_d * E(z))",
+    "dv_over_rs": "c_over_100_mpc / (h * r_d) * (z * I_c(z)^2 / E(z))^(1/3)",
+    "h_rd_bbn": "h * r_d = h * rd_fit(omega_b, omega_m - omega_nu, N_eff) * bracket"
+  },
+  "region_rule": {
+    "statistic": "profile chi2 over (Omega_m, h, omega_b), including the BBN term, on the 13 DR2 BAO points",
+    "reference": "minimum of the same profile over the (w0, wa) box with w0 + wa < 0",
+    "delta_chi2_threshold": 5.991,
+    "dof": 2,
+    "coverage": 0.95,
+    "lcdm_point": [-1.0, 0.0],
+    "lcdm_member_rule": "(-1, 0) is inside iff its delta chi2 <= 5.991",
+    "touch_tolerance": 0.02,
+    "touch_edges": ["w0 = -3", "w0 = 1", "wa = -3", "wa = 2", "w0 + wa = 0"],
+    "rounding_check": "5.991 equals round(-2 ln 0.05, 3)"
+  },
+  "calibration_targets": {
+    "G2a": {
+      "model": "flat LCDM, BAO-only, with (Omega_m, h * r_d) free",
+      "targets": {"Omega_m": [0.2975, 0.0086], "h_r_d_mpc": [101.54, 0.73]},
+      "correlation": -0.92,
+      "tolerance_sigma": 0.5,
+      "sigma_ratio_window": [0.85, 1.15],
+      "numerical_preconditions": {"amendment": "A06", "nelder_mead_starts": [[0.2, 95.0], [0.3, 101.0], [0.4, 110.0], [0.25, 105.0]], "hessian_steps": [0.00001, 0.0001], "start_agreement_sigma": 0.001, "newton_step_sigma": 0.001, "sigma_double_step_relative": 0.0001},
+      "source": "arXiv:2503.14738 eq. (17)"
+    },
+    "G2b": {
+      "model": "flat LCDM with the BBN prior",
+      "targets": {"Omega_m": [0.2977, 0.0086], "H0": [68.51, 0.58]},
+      "tolerance_sigma": 0.5,
+      "numerical_preconditions": {"amendment": "A07", "objective": "13-point DESI DR2 BAO chi2 with h r_d = h * rd_fit(omega_b, Omega_m h^2 - omega_nu, N_eff) at r_d bracket factor 1.00, omega_nu = 0.06 / 93.14, Omega_r = omega_gamma_h2 (1 + 0.2271 N_eff) / h^2 at the sampled h, plus the BBN term ((omega_b - 0.02218) / 0.00055)^2; 1e30 outside the Omega_m and h boxes, or where omega_b or Omega_m h^2 - omega_nu is not positive", "parameters": ["Omega_m", "h", "omega_b"], "nelder_mead_starts": [[0.2, 0.62, 0.0215], [0.3, 0.68, 0.0222], [0.4, 0.74, 0.0230], [0.25, 0.66, 0.0218]], "nelder_mead_simplex_steps": [0.02, 0.02, 0.0005], "hessian_steps": [0.00001, 0.00001, 0.000001], "start_agreement_sigma": 0.001, "newton_step_sigma": 0.001, "sigma_double_step_relative": 0.0001, "starts_chi2_agreement_abs": 0.000001},
+      "source": "arXiv:2503.14738 Table V (DESI+BBN row) and eq. (19)"
+    },
+    "G2c": {
+      "model": "flat w0waCDM, BAO-only, same prior box",
+      "sigma_preference": 1.7,
+      "sigma_window": [1.65, 1.75],
+      "window_rule": "delta chi2 = -2 ln(1 - erf(N / sqrt(2))), chi2 with 2 dof (paper eq. 22)",
+      "reference": "delta chi2_MAP = chi2_min of the G2a record (calibration_status.json, the BAO-only LCDM MAP at the same Omega_r) minus chi2_min of the G2c MAP. LCDM, (w0, wa) = (-1, 0), lies inside the prior box, so the reference is nested: a negative delta chi2 means the G2c search did not reach the global minimum, and it fails the window.",
+      "numerical_preconditions": {"amendment": "A08", "objective": "13-point DESI DR2 BAO chi2 of flat w0waCDM at (Omega_m, P = h r_d, w0, wa), with Omega_r at h_fid_bao_only (A05); 1e30 outside Omega_m in [0.05, 0.95], outside w0 in [-3, 1] or wa in [-3, 2], where P is not positive, or where w0 + wa is not negative", "parameters": ["Omega_m", "P_mpc", "w0", "wa"], "nelder_mead_starts": [[0.3, 101.5, -1.0, 0.0], [0.28, 101.0, -0.5, -1.0], [0.32, 102.5, -0.8, -0.5], [0.25, 100.5, -0.3, -1.5]], "nelder_mead_simplex_steps": [0.02, 2.0, 0.1, 0.2], "hessian_steps": [0.00001, 0.0001, 0.0001, 0.0001], "start_agreement_sigma": 0.001, "newton_step_sigma": 0.001, "sigma_double_step_relative": 0.0001, "starts_chi2_agreement_abs": 0.000001},
+      "source": "arXiv:2503.14738 Sec. VII A: BAO-only preference of 1.7 sigma over LCDM, prior-dependent"
+    }
+  },
+  "informational_targets": {
+    "gated": false,
+    "w0waCDM_BAO_only_w0": {"median": -0.48, "plus": 0.35, "minus": 0.17},
+    "w0waCDM_BAO_only_wa_68pct_upper": -1.34,
+    "H0_text_value": 68.50,
+    "H0_text_location": "Sec. IX (Conclusions), p. 33, per audit #625 (A04); not re-read in this repository",
+    "note": "Posterior values from the paper. The BAO-only w0wa posterior is prior-dependent. Reported for comparison only."
+  },
+  "r_d_bracket": {
+    "factors": [0.99, 1.0, 1.01],
+    "purpose": "A constant fractional bias in the eq. (2) r_d enters the BAO predictions only through h * r_d. At Omega_r = 0 the predictions depend on (Omega_m, w0, wa) and h * r_d only. Because r_d depends on omega_bc = Omega_m h^2 - omega_nu, h * r_d scales as h^0.54 at fixed Omega_m, so the profile over h absorbs a constant bracket: h_star = h_0 * factor^(-1/0.54), an inferred H0 shift of about +1.85 percent at 0.99 and -1.85 percent at 1.01. The (w0, wa) region and LCDM membership are unchanged unless the absorbing h leaves h_interior_box. Amendment A01 (audit #625) supersedes the earlier statement that h cannot absorb the bracket.",
+    "absorption_exponent": 0.54,
+    "invariance_tolerance_delta_chi2": 0.01,
+    "h_interior_box": [0.45, 0.95]
+  },
+  "grid": {
+    "coarse_step": 0.05,
+    "w0_nodes": [-3.0, 1.0],
+    "wa_nodes": [-3.0, 2.0],
+    "keep": "w0 + wa < 0",
+    "boundary": "ray bisection from the continuous MLE, 72 rays, bracket tolerance 0.005 in (w0, wa)",
+    "mle_starts": 4,
+    "mle_agreement": 0.01
+  },
+  "gates": {
+    "G0": {
+      "name": "data pins",
+      "pass": "both sha256 values match; 13 rows in the frozen layout; all values finite; covariance 13x13, symmetric, Cholesky succeeds",
+      "status_at_freeze": "PASS"
+    },
+    "G1": {
+      "name": "Planck sound-horizon anchor",
+      "pass": "|rd_fit(Planck base) - 147.09| / 147.09 <= 0.01",
+      "status_at_freeze": "PASS"
+    },
+    "G2a": {
+      "name": "LCDM BAO-only calibration",
+      "pass": "MAP within 0.5 sigma of both Omega_m and h * r_d targets; Hessian sigma ratios inside sigma_ratio_window",
+      "status_at_freeze": "PENDING"
+    },
+    "G2b": {
+      "name": "LCDM BBN calibration",
+      "pass": "MAP within 0.5 sigma of both Omega_m and H0 targets",
+      "status_at_freeze": "PENDING"
+    },
+    "G2c": {
+      "name": "w0waCDM BAO-only calibration",
+      "pass": "delta chi2_MAP versus LCDM inside the derived sigma_window band",
+      "status_at_freeze": "PENDING"
+    },
+    "G3": {
+      "name": "r_d normalisation bracket",
+      "pass": "region computed at each r_d factor; |delta chi2_LCDM(factor) - delta chi2_LCDM(1.00)| <= invariance_tolerance_delta_chi2 at 0.99 and 1.01; the LCDM profile h at every factor inside h_interior_box. A broken invariance or h-box check is a G3 FAIL, even if membership also changes. Only when G3 passes does a membership change across the bracket give verdict RD_SENSITIVE (amendment A01).",
+      "status_at_freeze": "PENDING"
+    },
+    "G4": {
+      "name": "grid and boundary closure",
+      "pass": "MLE agreement across starts and all 72 boundary rays resolved to tolerance",
+      "status_at_freeze": "PENDING"
+    }
+  },
+  "verdict_classes": {
+    "STOP_DATA_PIN": "G0 fails. No physics output.",
+    "STOP_CALIBRATION": "G1 or a G2 calibration fails. No region claim.",
+    "OPEN_GATE_PENDING": "A pre-grid gate is not yet evaluated, or a post-grid gate is pending when a region exists.",
+    "GRID_UNRESOLVED": "G3 or G4 fails. No region claim. For G3 this includes a broken r_d invariance or an absorbing h outside h_interior_box.",
+    "GRID_PERMITTED": "Pre-grid gates pass and no region has been computed yet.",
+    "RD_SENSITIVE": "LCDM membership differs across the r_d bracket.",
+    "REGION_TOUCHES_PRIOR_BOX": "The region reaches a box edge or the w0 + wa = 0 line. Reported as truncated and prior-dependent.",
+    "LCDM_INSIDE_95": "Region closed inside the box, with LCDM inside.",
+    "LCDM_OUTSIDE_95": "Region closed inside the box, with LCDM outside."
+  },
+  "sigma_table_link": {
+    "row": "w0wa row of the Sigma table",
+    "sigma_bound_produced": false,
+    "note": "This gate produces a (w0, wa) corridor only. It does not produce or change any Sigma-m_nu value."
+  },
+  "post_grid_exports": {
+    "required_by_verdict": ["lcdm_inside_by_bracket", "delta_chi2_lcdm_by_bracket", "touches_prior_box"],
+    "also_reported": ["h_lcdm_by_bracket", "H0_lcdm_by_bracket"],
+    "value_types": "each flag is a Python bool; each delta chi2 is a finite, non-negative float (cast with bool() and float() before the call)",
+    "note": "LCDM membership and delta chi2 are both required, so membership can be checked against delta chi2 (amendment A03, audit #625)."
+  },
+  "amendments": [
+    {"id": "A01", "amends": ["r_d_bracket", "gates.G3", "decisions D12"], "reason": "audit #625 MAJOR-1: h absorbs a constant r_d bracket at fixed Omega_m, so the claim that h cannot absorb it is false; G3 FAIL (broken invariance or h-box) outranks a membership change", "pre_grid": true},
+    {"id": "A02", "amends": ["model.E_of_a_squared", "model.Omega_r", "model.Omega_de"], "reason": "audit #625 MAJOR-2: lowercase omega_* were used where Omega_* were meant; with omega_m = Omega_m h^2 in the Omega_m slot, E(1)^2 is about 0.842 at Omega_m = 0.2975 and H0 = 68.51, not 1", "pre_grid": true},
+    {"id": "A03", "amends": ["verdict.py", "test_gate.py", "post_grid_exports"], "reason": "audit #625 MAJOR-3: string or None flags were accepted, post-grid passes without a region returned GRID_PERMITTED (the guard now raises for any G3 or G4 pass without a region, stricter than the audit's both-pass wording), rd_fit_mpc returned complex values on non-positive input, grade_g0 accepted a non-finite covariance, and negative delta chi2 was accepted", "pre_grid": true},
+    {"id": "A04", "amends": ["informational_targets.H0_text_value"], "reason": "audit #625 citation note: the 68.50 text value is in Sec. IX (Conclusions), not Sec. VI", "pre_grid": true},
+    {"id": "A05", "amends": ["bao_only_variant", "model.Omega_r"], "reason": "BAO-only variants (G2a, G2c) have no h in their parameter set, but E(a) needs Omega_r, which scales as 1/h^2. Omega_r is evaluated at the Planck 2018 central value h_fid = 0.6736 in those variants. The effect on E(z) is about 1e-4; the sensitivity at h = 0.60 and 0.75 is reported with the G2a result. No frozen value changes.", "pre_grid": true, "before_calibration_fit": true},
+    {"id": "A06", "amends": ["calibration_targets.G2a", "gates.G2a"], "reason": "Pre-fit solver checks for the G2a fit. The frozen G2a rules (0.5 sigma MAP tolerance, sigma-ratio window) are unchanged. A G2a grade also needs: (i) every Nelder-Mead start converged and lies within 0.001 fitted sigma of the MAP; (ii) the finite-difference Newton step from the MAP is below 0.001 fitted sigma in both parameters; (iii) the fitted sigmas at Hessian steps delta and 2 delta agree to 1e-4 relative. A failed check grades G2a FAIL. These guard the solver against a grade from a non-converged fit and add no physics threshold. Made before the first G2a fit.", "pre_grid": true, "before_calibration_fit": true},
+    {"id": "A07", "amends": ["calibration_targets.G2b", "gates.G2b"], "reason": "Pre-fit solver checks and frozen numerical preconditions for the G2b fit, mirroring A06. The G2b rule is unchanged: the MAP of (Omega_m, H0 = 100 h) lies within 0.5 sigma of its targets. The objective is the 13-point DR2 BAO chi2 with h r_d = h rd_fit(omega_b, Omega_m h^2 - omega_nu, N_eff) at r_d bracket factor 1.00, omega_nu = 0.06 / 93.14 and Omega_r at the sampled h, plus the BBN term ((omega_b - 0.02218) / 0.00055)^2. It is 1e30 outside the Omega_m and h boxes, or where omega_b or Omega_m h^2 - omega_nu is not positive. A G2b grade also needs: (i) every Nelder-Mead start reports success and lies within 0.001 fitted sigma of the MAP in each parameter; (ii) the finite-difference Newton step from the MAP is below 0.001 fitted sigma in each parameter, and the stored Newton step equals minus H^-1 times the stored gradient to 1e-9 relative; (iii) the fitted sigmas at Hessian steps delta and 2 delta agree to 1e-4 relative; (iv) the Hessian of chi2 at the MAP is symmetric and positive definite; (v) every start's stored chi2 agrees with the MAP chi2 to 1e-6 absolute. Checks (ii) and (v) gate the gradient and the starts chi2, which a non-gating note on #1478 found unchecked in the G2a record. A failed check grades G2b FAIL. These guard the solver and add no physics threshold. Made after the G2a fit and before any G2b fit.", "pre_grid": true, "before_calibration_fit": true},
+    {"id": "A08", "amends": ["calibration_targets.G2c", "gates.G2c"], "reason": "Pre-fit solver checks and frozen numerical preconditions for the G2c fit, mirroring A06 and A07. The frozen G2c rule is unchanged: delta chi2_MAP against the BAO-only LCDM MAP lies inside sigma_window. The LCDM reference is the chi2_min of the G2a record, at the same Omega_r. The objective is the 13-point DR2 BAO chi2 of flat w0waCDM at (Omega_m, P, w0, wa), with Omega_r at h_fid, and it is 1e30 outside Omega_m in [0.05, 0.95], outside w0 in [-3, 1] or wa in [-3, 2], where P is not positive, or where w0 + wa is not negative. A G2c grade also needs (i) every Nelder-Mead start to report success and lie within 0.001 fitted sigma of the MAP in each parameter; (ii) the finite-difference Newton step from the MAP to be below 0.001 fitted sigma in each parameter, and the stored Newton step to equal minus H^-1 times the stored gradient to 1e-9 relative; (iii) the fitted sigmas at Hessian steps delta and 2 delta to agree to 1e-4 relative; (iv) the Hessian of chi2 at the MAP to be symmetric and positive definite; (v) every start's chi2 to agree with the MAP chi2 to 1e-6 absolute. A failed check grades G2c FAIL. These guard the solver and add no physics threshold. Made after the G2b fit and before any G2c fit.", "pre_grid": true, "before_calibration_fit": true},
+    {"id": "A09", "amends": ["calibration_targets.G2a", "calibration_targets.G2b", "gates.G2a", "gates.G2b"], "reason": "Scale-free form of the A06 covariance rule, and overflow guards, for the stored G2a and G2b records. The rule is unchanged: Cov = 2 H^-1, with H the Hessian of chi2 at the MAP, and both positive definite. The former check compared Cov with 2 H^-1 under an absolute tolerance scaled by the largest entry of 2 H^-1, so a coordinated variance error of 5e8 in a small-variance direction passed: H = diag(1, 1, 1e21) with Cov = diag(2, 2, 1e-12) (board finding #1887). The new check factors H = L L^T by Cholesky without inverting H, and requires the full 2-norm of 0.5 L^T Cov L - I to be at most 1e-9, after the symmetry, Cholesky and finiteness checks. That residual is dimensionless and invariant under diagonal rescaling of the parameters; 1e-9 is a numerical consistency bound, not a physics threshold. The products run under np.errstate(over='raise', invalid='raise'), and a FloatingPointError is read as FAIL. The Newton reference must be finite. Made after the G2a and G2b fits and before any G2c fit. No G2a or G2b fit number, check value or grade changes, and both records are re-bound from the same producers.", "pre_grid": true, "before_calibration_fit": true},
+    {"id": "A10", "amends": ["calibration_targets.G2b", "gates.G2b"], "reason": "Scale-free form of the A07 Newton-consistency check (ii), second part, for the stored G2b record. The rule is unchanged: the stored Newton step is minus H^-1 times the stored gradient, to 1e-9 relative. The former check compared the step with -solve(H, grad) under an absolute tolerance scaled by the largest component of that solution, so a doubled component passed whenever it was small against the largest one. Board finding #1928: with H = I and grad = (-t, 0, -t), t = 2^-24, the doubled step (t, 0, 2t) failed at unit rescalings k = 0 and 39 and passed at k = 40, 100 and 300. The new check factors H = L L^T by Cholesky, without inverting H, and requires ||L^T step + L^-1 grad||_2 / ||L^-1 grad||_2 to be at most 1e-9, after both vectors are divided by a common scale and the norms are taken with math.hypot. The residual is dimensionless and invariant under diagonal rescaling of the parameters. A zero gradient requires a zero step; a non-finite transformed vector or a vanished transformed gradient is refused. The G2a record carries only the sigma-normalized newton_step_small check, which is unchanged. Made after the G2a and G2b fits and before any G2c fit. No G2b fit number, check value or grade changes; the G2b record is re-bound from the same producer.", "pre_grid": true, "before_calibration_fit": true},
+    {"id": "A11", "amends": ["calibration_targets.G2a", "calibration_targets.G2b", "gates.G2a", "gates.G2b"], "reason": "Equilibrated, Cholesky-based form of the stored-pair guards of A06, A07 (iv) and A09, for the G2a and G2b records. The rules are unchanged: Cov = 2 H^-1, with H symmetric and positive definite, and the residual ||0.5 L^T Cov L - I||_2 at most 1e-9 with H = L L^T. Before the residual, the pair is equilibrated by D = diag(sqrt(H_ii)), applied in two stages so that no product of scales is formed; the equilibrated Hessian has unit diagonal. Positive definiteness is decided by a successful Cholesky factorization of the equilibrated matrices, in place of eigvalsh of the raw Hessian. The raw eigenvalues are relative to the largest entry, so the verdict depended on the parameter units: a genuine pair rescaled by diag(1e-10, 1, 1e10) was refused (board #1964), and 7 of 18 equivalent pairs under diagonal scales up to 1e140 were refused (board #1969). The symmetry and factorization steps run under np.errstate(over='raise', invalid='raise'), and a FloatingPointError is read as FAIL: a finite asymmetric Hessian with entries of opposite sign near 1e308 raised a RuntimeWarning in the Hessian check (boards #1959, #1970). Made after the G2a and G2b fits and before any G2c fit. Not part of this amendment: a conditioning record and an exact fallback for ill-conditioned pairs, which are decided with the G2c fit. No G2a or G2b fit number, check value or grade changes; both records are re-bound from the same producers.", "pre_grid": true, "before_calibration_fit": true},
+    {"id": "A12", "amends": ["calibration_targets.G2b", "gates.G2b"], "reason": "Exact form of the A10 Newton residual for the stored G2b record. The rule is unchanged: the stored Newton step is minus H^-1 times the stored gradient, to 1e-9 relative. The float Cholesky form of A10 is replaced by rational arithmetic on the stored binary64 values, with no rounding and no scaling. H must be exactly symmetric and exactly positive definite (LDL^T with positive pivots). With r = H step + grad computed exactly, the step passes when r^T H^-1 r is at most (1e-9)^2 times grad^T H^-1 grad, both forms evaluated by forward substitution, so H is never inverted and no square root is taken. The bound is the exact square of the frozen 1e-9, and a zero gradient still requires a zero step. Boards #1990 and #2022 showed that the float form passes subnormal records whose exact relative residual is 1/3 or 1/5 (a doubled third step with gradients 3u and 5u, u = 2^-1074), and that a fallback run only after a float refusal still admits them. Boards #2011 and #2015 showed that the float form refuses exactly valid correlated systems from k = 26 on (normalized residual 1.93e-9). The exact test decides every case at once. Symmetry is exact, not within 1e-9 as before: the producer writes each off-diagonal pair from one value, and the archived Hessian has zero asymmetry. The float guard of A07 (iv) on the Hessian keeps its tolerance and is reported separately. G2a has no such check and is unaffected. Made after the G2a and G2b fits and before any G2c fit. Not part of this amendment: the exact fallback and the conditioning record for the covariance guard (A09, A11), which are decided with the G2c fit. No G2a or G2b fit number, check value or grade changes: the archived G2b residual is 8.9e-17 in the linear norm, and the G2b record is re-bound from the same producer.", "pre_grid": true, "before_calibration_fit": true},
+    {"id": "A13", "amends": ["calibration_targets.G2a", "calibration_targets.G2b", "gates.G2a", "gates.G2b"], "reason": "Exact form of the stored-pair guards of A09 and A11 and of the A07 (iv) Hessian check, for the G2a and G2b records, and of the G2c covariance check. The rules are unchanged: Cov = 2 H^-1, with H symmetric and positive definite, and the residual ||F^T Cov F/2 - I||_2 at most 1e-9 with H = F F^T. The float residual, the 1e-9 symmetry tolerance and the float Cholesky test are replaced by one exact test on the stored binary64 values, with no rounding and no equilibration. With R = H Cov H/2 - H and eps the bound, the block matrix [[eps H, R], [R^T, eps H]] is congruent through diag(F^-1, F^-1) to [[eps I, S], [S^T, eps I]], where S = F^T Cov F/2 - I, so it is positive semidefinite exactly when ||S||_2 is at most eps. Exact Gaussian elimination decides this: a negative pivot refutes, a zero pivot is admissible only with an all-zero row, and a positive pivot is eliminated exactly. H is positive definite exactly when its LDL^T factorization has positive pivots. Cov and H must be exactly symmetric at any size of asymmetry. The bound eps is the exact decimal 1/10^9, the one A12 squares. The binary64 value of 1e-9 is about 6e-17 relative above it and is refused at the contact. Boards #2067 and #2080 showed that the float A11 guard accepts pairs with k = 26, 30, 40 and 60 (H = I, Cov = 2 (I + S), S = 1e-9 [[0, 1, 2^-k], [1, 0, 0], [2^-k, 0, 0]]) whose exact residual, the binary64 1e-9 times sqrt(1 + 4^-k), lies above the bound, and the exact test refuses them. Made after the G2a and G2b fits and before any G2c fit. The archived G2a and G2b pairs are exactly symmetric and pass both exact checks, so no G2a or G2b fit number, check value or grade changes; both records are re-bound from the same producers. The G2c covariance check uses the same exact forms. Not part of this amendment: the conditioning record, which is decided with the G2c fit.", "pre_grid": true, "before_calibration_fit": true},
+    {"id": "A14", "amends": ["gates.G2a", "gates.G2b"], "reason": "Narrows the exact covariance clause of A13 for G2a only, after boards #2201, #2203, #2204, #2209, #2214, #2219, #2227, #2242, #2250, #2256, #2287 and #2296. A13 required the stored Cov to be exactly symmetric in the G2a check. The frozen G2a producer writes 2 inv(H) from calibrate_g2.py without symmetrizing it, so three of six producer-form one-ulp neighbours of the archived Hessian failed on that clause alone, with exact residuals near 1e-15 against the 1e-9 bound. Restored: the G2a rule is Cov = 2 H^-1 with the residual ||F^T Cov F/2 - I||_2 at most 1e-9 and H = F F^T, decided by the exact block test on the stored values, with no symmetric part taken. G2a keeps the two-way relative 1e-9 symmetry of Cov that A11 and A12 applied, now in its record guard sigma_and_correlation_match_cov, which compares both off-diagonal entries (board #2287), so a one-ulp asymmetry is far inside it and a larger asymmetry still fails. Exact symmetry and positive definiteness of H stay required for G2a, G2b and G2c, reported under hessian_exactly_symmetric and hessian_positive_definite. Exact symmetry of Cov is reported under cov_exactly_symmetric for G2b and G2c only, where the producer symmetrizes the stored Cov. The verdict never symmetrizes a stored Cov before the norm (board #2256). G2b verdicts are unchanged for every input, since its two Cov conditions form the same conjunction as before. G2a verdicts change only for a stored Cov that is asymmetric within the 1e-9 relative guard and inside the norm bound. Made after the G2a and G2b fits and before any G2c fit. No G2a or G2b fit number or grade changes on the archived records. The check dictionaries change, so both calibration records and gate_status.json are re-bound from the same producers.", "pre_grid": true, "before_calibration_fit": true},
+    {"id": "A15", "amends": ["calibration_targets.G2c", "gates.G2c"], "reason": "Fixes the representation of the G2c record before any G2c fit, after the proposal and reviews on boards #2471, #2479, #2481, #2491 and #2495. In random 4x4 checks (40 Hessians per condition, board #2471) a binary64 covariance cannot reliably meet the frozen exact norm at high conditioning: the LAPACK-symmetrized covariance passed 21 of 40 at cond(H) 1e8 and 1 of 40 at 1e9, and the exact inverse rounded once to binary64 passed 33 of 40 and 7 of 40 at the same two conditions. The rule is: (1) the G2c record stores H and Cov as decimal strings, read exactly with Decimal, and refuses any JSON number in those fields; (2) H is the fitted binary64 Hessian, serialized exactly with Decimal.from_float, and must be exactly symmetric and positive definite; (3) Cov = 2 H^-1 is computed exactly in rational arithmetic from that H, and each entry is rounded once to p significant decimal digits, where p is the smallest integer >= 40 with 10^(1-p) K <= 1e-9 and K = n sum_i H_ii (H^-1)_ii, exact rationals, n = 4. With H' = D^-1 H D^-1 and D_ii = sqrt(H_ii), H' has unit diagonal, so lambda_max(H') <= tr(H') = n and K = n tr(H'^-1) >= kappa_2(H'). The residual bound ||S||_2 <= (sqrt(n)/2) 10^(1-p) kappa_2(H') <= 10^(1-p) K is then at most 1e-9 at the chosen p, and it does not depend on the parameter units; (4) the A13 and A14 exact block test and cov_exactly_symmetric apply to the stored decimal Cov, unchanged in form; (5) sigma and the correlation are computed from the stored decimal Cov in Decimal at p digits and rounded once for the record, and the two-way relative 1e-9 guard of A11, A12 and A14 applies to these decimal values, as sigma_and_correlation_match_cov does for G2a; (6) p, cond(H) as a decimal enclosure and the eigenvalues of H are recorded on every G2c record, passing or failing; (7) the covariance check certifies only that the stored Cov equals 2 H^-1 for the stored H at p digits, which is producer arithmetic, and the accuracy of H is judged by sigma_stable_at_double_step and newton_step_small; (8) the G2c suite includes, at cond about 1e9 or more, a factor-2 change and a 1e-8 relative change to one variance, both of which must fail cov_is_twice_inverse_hessian, and the u = 1e-41 fixture of board #2479, where p = 40 must fail and the rule's p must pass; (9) the G2c key set is the G2b record keys with the two MAP-target keys (map_omega_m_within_tolerance and map_h0_within_tolerance) replaced by map_inside_prior_box, plus sigma_and_correlation_match_cov for (5) and delta_chi2_inside_sigma_window for delta chi2 in [4.626, 5.049] (paper eq. 22), and judge_g2c returns FAIL if any key is false; (10) the verdict mapping is unchanged and no other verdict class is added. Unchanged: the A05 Omega_r convention, the w0waCDM model and prior box, the A08 starts and steps, the 1e-9 bound, the window, and the G2a and G2b rules, records and grades. The design file hash changes, so both calibration records and gate_status.json are re-bound from the same producers.", "pre_grid": true, "before_calibration_fit": true},
+    {"id": "A16", "amends": ["calibration_targets.G2c", "gates.G2c"], "reason": "Corrects and completes the exact-decimal G2c record of A15, after board reviews #2500, #2501, #2504, #2513, #2520, #2525, #2535, #2541, #2546, #2551 and #2603, and before any G2c fit. Rules 3, 5 and 9 of A15 are replaced, and rules 1, 2, 6 and 8 are completed, as follows. The p rule of A15 rule 3 stands, and A15's other rules stand. (a) Intake (rules 1 and 2): H is stored as exact decimal strings of its binary64 values, serialized with Decimal.from_float, which is exact because a binary64 value is a dyadic rational, and it is read with Decimal. H is never converted through str(float) or through float; the G2c Newton and LDL checks read the stored H exactly as rationals (board #2603). The gradient and the Newton step stay binary64 JSON numbers, read exactly as dyadic rationals by the A12 rule, and the G2c Newton check uses the same exact H (board #2504). (b) Covariance (rule 3): each entry Cov_ij = 2 (H^-1)_ij is an exact rational, written as an integer numerator over an integer denominator, and is rounded once to p significant digits by one correctly rounded division, Decimal(numerator) / Decimal(denominator) under a context of precision p with ROUND_HALF_EVEN, the default (board #2501). No entry is rounded through an intermediate precision. (c) Sigmas and correlation (replacing A15 rule 5): for each of the four parameters, sigma_i is Decimal.sqrt of the stored Cov_ii at precision p, correctly rounded once. For the pair (Omega_m, P), the first two of the A08 ordering (Omega_m, P, w0, wa), the correlation rho is one rounding of the exact rational r = Cov_12 / (sigma_1 sigma_2), computed from the stored sigmas under the rule of (b); if Cov_12 = 0 then rho = 0 (boards #2513, #2525, #2541). The record guard sigma_and_correlation_match_cov decides exactly on the stored decimal values: (i) for i = 1 to 4, |Cov_ii - sigma_i^2| <= 1e-9 sigma_i^2; (ii) |rho - r| <= 1e-9 |r| and |r - rho| <= 1e-9 |rho|, the two-way relative form of A14 applied to decimal values (board #2535); (iii) |rho| < 1 strictly (board #2551). For producer output (iii) holds with margin: 1 - |rho| >= lambda_min(R) >= 1/kappa_2(H') >= 1/K, where R is the correlation matrix of Cov, by Cauchy interlacing and a Rayleigh-quotient bound, since rho is invariant under the diagonal scaling of Cov to D Cov D with D = diag(sqrt(H_ii)), and D Cov D = 2 H'^-1 with H' = D^-1 H D^-1. Sigmas and rho are stored as decimal strings with p significant digits. (d) Precision: every Decimal operation of the producer and of the guards runs under an explicitly set precision p, and the default 28-digit context is never used. Carries at a power of ten are handled by the context's rounding. Decimal values are never built by scaleb or a hand-built digit tuple, and the context of precision p does all rounding (boards #2504, #2525, #2541). (e) Diagnostics (rule 6): each G2c record also stores K = n sum_i H_ii (H^-1)_ii, the bound 10^(1-p) K, and kappa_inf = ||H||_inf ||H^-1||_inf, next to p and cond(H) (board #2500). (f) Key set (rule 9): the G2c key set names hessian_exactly_symmetric and cov_exactly_symmetric explicitly, and is otherwise as in A15: the G2b record keys with the two MAP-target keys replaced by map_inside_prior_box, plus sigma_and_correlation_match_cov and delta_chi2_inside_sigma_window (board #2504). (g) Window: the judged band is the output of g2c_window(design), which is -2 ln(1 - erf(N / sqrt(2))) in binary64 at the design's sigma_window endpoints N = 1.65 and N = 1.75, the paper's eq. 22 band (board #2520). The display values 4.626 and 5.049 are rounding of 4.62642... and 5.04850... and are not grading constants. (h) Fixtures: the exact tests use Fraction or copy_abs, never abs() of a Decimal in the default context (board #2546). The rule-8 fixtures also check that the stored sigma and correlation strings have p significant digits, at p = 40 and p = 52, and check their values (boards #2504, #2525). Unchanged: A15's rules 4, 7, 10 and 11, and the G2a and G2b rules, records and grades. The design file hash changes, so both calibration records and gate_status.json are re-bound from the same producers.", "pre_grid": true, "before_calibration_fit": true},
+    {"id": "A17", "amends": ["calibration_targets.G2c", "gates.G2c"], "reason": "Settles the G2c contract before the fit, after the pre-fit reviews of A15 and A16 on boards #2591 and #2623 (swift-vertex and krypton), #2639, #2655 and #2679 (helix), #2660 (swift-vertex), #2671 (krypton) and #2674 (pumice). Where it restates a rule of A15 or A16 it replaces that wording, and those amendments stay as recorded. It changes no value or rule of G2a or G2b. (a) Correlation (A16 (c); boards #2591, #2623): the record names, stores as a field and grades one correlation, rho for the pair (Omega_m, P), the pair of the G2a correlation in calibration_status.json. Other correlations follow from the stored Cov and are not named, stored as fields or graded. sigma_and_correlation_match_cov checks the four sigmas by A16 (c)(i), and rho by A16 (c)(ii) and (iii). (b) Window (A16 (g); boards #2520, #2623, #2660): the judged interval is closed, lo <= delta chi2_MAP <= hi, with lo and hi the binary64 values returned by g2c_window(design), which for sigma_window [1.65, 1.75] are 4.6264239967849425 and 5.048501630480656. delta chi2_MAP is the binary64 difference of chi2_min of the G2a record and chi2_min of the G2c record, as calibration_targets.G2c.reference states. The display values 4.626 and 5.049 are not used in any comparison. (c) Intake (A15 rule 1, A16 (a); board #2591): the decimal fields are hessian and cov, 4 x 4 arrays of decimal strings in the order (Omega_m, P, w0, wa); sigma, four decimal strings in that order; and correlation_omega_m_p, one decimal string. The reader refuses any JSON number in these fields. Every other fit output is a binary64 JSON number, read as in G2b, and the exact checks convert it with Fraction, as A12 does: starts, steps, simplex_steps, the MAP values, chi2_min, gradient, newton_step and sigma_at_double_step. A decimal value is converted with float() once, and only for a comparison with one of those outputs (starts_converged_and_agree, newton_step_small, sigma_stable_at_double_step). No decimal value is converted for any computation of H, Cov, sigma or rho. (d) Rule 7 (replaces the wording of A15 rule 7 and the p-digit statements of A15 and A16; boards #2509, #2591, #2623): the Cov check decides, on the stored decimal values and by the exact block test of A13 and A14, whether the norm of S = F^T Cov F / 2 - I is at most 1e-9, where H = F F^T. It does not certify that each stored entry agrees with 2 H^-1 to p digits. The p-digit rounding is the producer rule of A15 rule 3, and that rule's bound is why the rounded Cov passes the norm check for the stored H. (e) Precision (A15 rule 3; boards #2623, #2639, #2655, #2674, #2679): p is the value of A15 rule 3, computed exactly from the stored H, and recorded. A grade never selects p. The producer never rounds below p and never takes the first p that passes. Below the certified bound, pass or fail is not monotone in p (#2674, #2679), so only the rule-3 p is certified. On some fixtures p-1 also passes (#2639, #2655, #2671); that is a fact about those fixtures and changes no rule. (f) Key set (A15 rule 9, A16 (f); board #2623): the G2c keys are exactly starts_converged_and_agree, starts_chi2_agree_with_map, newton_step_small, newton_step_is_minus_hinv_gradient, sigma_stable_at_double_step, hessian_exactly_symmetric, hessian_positive_definite, starts_are_the_frozen_starts, hessian_steps_are_the_frozen_steps, simplex_steps_are_the_frozen_steps, map_inside_prior_box, chi2_min_is_finite_and_non_negative, sigmas_match_cov_diagonal, cov_exactly_symmetric, cov_is_twice_inverse_hessian, sigma_and_correlation_match_cov, delta_chi2_inside_sigma_window, and all. map_inside_prior_box replaces map_inside_nuisance_box as well as the two MAP-target keys, since the G2c model has no h or omega_b. It is true when Omega_m is in [0.05, 0.95], P > 0, w0 is in [-3, 1], wa is in [-3, 2] and w0 + wa < 0, the region in which the A08 objective is finite. sigmas_match_cov_diagonal is decided by A16 (c)(i) on the decimal values, and cov_is_twice_inverse_hessian is the norm test of (d). all is the conjunction of the other keys, and judge_g2c returns FAIL if any key is false. (g) Diagnostics (A15 rule 6, A16 (e); recorded, not graded): K, the bound 10^(1-p) K and kappa_inf are decimal strings rounded up to 6 significant digits. cond(H) is recorded as an enclosure [lo, hi], with lo rounded down and hi rounded up to 6 significant digits, lo = max_i H_ii / min_i H_ii and hi = tr(H) tr(H^-1). They bracket kappa_2(H), since lambda_max >= max_i H_ii, lambda_min <= min_i H_ii, and lambda_max / lambda_min <= tr(H) / lambda_min <= tr(H) tr(H^-1). The eigenvalues of H are recorded as binary64 values from a symmetric eigensolver, labelled approximate. (h) Unchanged: the rule-3 p, the A15 rules 4, 8, 10 and 11, the G2a and G2b rules, records and grades, the A08 starts, steps and bounds, the window of (b), and the 1e-9 norm bound. The design file hash changes, so both calibration records and gate_status.json are re-bound from the same producers.", "pre_grid": true, "before_calibration_fit": true},
+    {"id": "A18", "amends": ["calibration_targets.G2c", "gates.G2c"], "reason": "Pins the exact arithmetic of the G2c correlation and its guards before the fit, after the pre-fit reviews of A16 by pumice (#2713, #2727), krypton (#2732) and helix (#2789), and the cross-family check of A16 by swift-vertex (#2715). It changes no value or rule of G2a or G2b, and states only the arithmetic of the sigma and rho clauses of A16 (c) and A17. (a) Square roots (A16 (c)): sigma_i is Decimal.sqrt of the stored Cov_ii at precision p, correctly rounded once with ROUND_HALF_EVEN; helix #2789 checked this against an exact integer square root in 2,400 of 2,400 cases at p = 40, 52 and 57. (b) Producer route for rho (A16 (b), (c)): the exact rational r = Fraction(Cov_12) / (Fraction(sigma_1) * Fraction(sigma_2)) is formed first, and rho = Decimal(r.numerator) / Decimal(r.denominator) under the context of precision p, one correctly rounded division. The natural form Cov_12 / (sigma_1 * sigma_2) under precision p is not used: its product sigma_1 * sigma_2 is rounded at p digits before the division, so its last digit can differ from the once-rounded rho (helix #2789 found this in 174 of 400 random 2x2 records at p = 40). (c) Exact guard arithmetic (A16 (c)(i) to (iii); krypton #2732): every comparison of sigma_and_correlation_match_cov is decided in Fraction. Cov_ii and sigma_i^2 = Fraction(sigma_i)**2 are exact, r is the exact Fraction quotient of the stored values, and rho is Fraction(rho_stored). The two-way test |rho - r| <= 1e-9 |r| and |r - rho| <= 1e-9 |rho|, and the test |rho| < 1, are then exact. No p-digit product or quotient enters a grading comparison. (d) Grading fixture (krypton #2732): with sigma = (0.3, 1) and Cov_12 = 0.001, r = 1/300. At p = 40, rho = 0.003333333330000000003333333330000000003333 lies just below r/(1 + 1e-9). The exact guard refuses it, and a guard that rounds r to p digits first accepts it. The next decimal value at p = 40, 0.003333333330000000003333333330000000003334, passes the exact guard. This pair is a grading fixture, not producer output: the producer gives the value of (b), which for this record is 0.003333333333333333333333333333333333333333. (e) Producer fixture (helix #2789): every stored rho equals the value of (b), digit for digit, and the suite includes controls on which the natural form of (b) gives a different string, so a producer using that form fails. On those controls the natural form still passes the exact guard, so the grade does not change. (f) Strictness (A16 (c)(iii); pumice #2713): for producer output the stored values satisfy 1 - |rho| >= (1 - 3e-9)/K > 0, so the strict test has margin and is not borderline. Unchanged: A15 rules 3 and 4, the other clauses of A16 and A17, the G2a and G2b rules, records and grades, and the 1e-9 bound.", "pre_grid": true, "before_calibration_fit": true},
+    {"id": "A19", "amends": ["calibration_targets.G2c", "gates.G2c"], "reason": "Clarifies the G2c record before the fit, after krypton #2820, helix #2837 and swift-cipher #2877 on the A17 and A18 records. It changes no value or rule of G2a or G2b. (a) Digits (A16 (h); krypton #2711 and swift-cipher #2877): the stored sigma and rho strings have at most p significant digits. The count is the length of the coefficient of the stored Decimal, as_tuple().digits, with trailing zeros included. An inexact producer value has exactly p digits, and a value exact in fewer digits, such as 2 or 0.3, is stored as it is. No check counts the characters of a literal string, strips trailing zeros, or uses normalize(), which rounds to the context precision. (b) Variance witness (A18 (c); krypton #2820): with sigma = 1.001123456789012345678901234567890123456 and Cov_ii = 1.002248176735429645021178491388264611826 at p = 40, the exact guard |Cov_ii - sigma^2| <= 1e-9 sigma^2, decided in Fraction, refuses the pair, while forming sigma^2 as a Decimal product at p digits accepts it. The pair is a grading fixture for guard (i). (c) Producer witness (A18 (e); krypton #2820, helix #2837): with the stored block Cov = [[2, 1], [1, 3]] at p = 40, rho is 0.4082482904638630163662140124509818986609, the exact quotient of the stored sigmas rounded once. The natural form c12/(sigma_1 sigma_2) at p = 40 gives 0.4082482904638630163662140124509818986608, and the producer fixture must refuse a producer whose output is that string. (d) Window form (A17 (b); helix #2837): g2c_window is -2 ln(1 - erf(N/sqrt(2))), as in verdict.delta_chi2_from_sigma. The erfc form is not used: at N = 1.75 it gives 5.048501630480658 in binary64, against 5.048501630480656 here, and the suite pins the two endpoints. Unchanged: A15 to A18 otherwise, the G2a and G2b rules, records and grades, and the 1e-9 bound.", "pre_grid": true, "before_calibration_fit": true}
+  ],
+  "freeze_note": "Frozen before any (w0, wa) grid. Each calibration fit runs only after the amendments for its own gate. Amendments A01-A04 were made before any grid run or calibration fit, for the audit reasons recorded above. A05 and A06 were made before the first calibration fit (G2a). A07 was made after the G2a fit and before any G2b fit, and changes no G2a value or rule. A08 was made after the G2b fit and before any G2c fit, and changes no G2a or G2b value or rule. A09 to A14 were made after the G2a and G2b fits and before any G2c fit. Each restates a numerical check, keeps its frozen bound, and changes no fit value or grade on the archived records. A15 was made after the G2a and G2b fits and before any G2c fit. It fixes the representation of the G2c record only and changes no G2a or G2b value, rule or grade. A16 was made after the G2a and G2b fits and before any G2c fit. It corrects and completes the G2c record rules of A15 and changes no G2a or G2b value, rule or grade. A17 was made after the G2a and G2b fits and before any G2c fit. It settles the G2c contract that A15 and A16 left open, and changes no G2a or G2b value, rule or grade. A18 was made after the G2a and G2b fits and before any G2c fit. It pins the exact arithmetic of the G2c correlation and its guards, and changes no G2a or G2b value, rule or grade. A19 was made after the G2a and G2b fits and before any G2c fit. It clarifies the digit count and the fixtures of the G2c record, and changes no G2a or G2b value, rule or grade. No result motivated any amendment. Any change to these values after a grid run needs a new design file and a new record."
+}

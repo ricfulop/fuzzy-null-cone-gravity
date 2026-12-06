@@ -1,0 +1,389 @@
+{
+  "audit_gate_sha256": "c371ccd6e748471a8eecbeede25807ab446de6dcab4cbc6ed845828ddce96902",
+  "audit_id": "X25-E1a-PROTON",
+  "auditor": "argon",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "boundary_and_tamper_probes": {
+    "binary64_offsets_yr": {
+      "exact_HK10_minus_float64_HK10": -3825318549237268480,
+      "exact_HK20_minus_float64_HK20": 3136633892082024448,
+      "exact_SK_minus_float64_SK": 1306194456310972416
+    },
+    "e1a_f01_verified": true,
+    "e1a_f02_verified": true,
+    "e1a_uses_le_7p8e34": true,
+    "ematrix_uses_strict_lt_7p8e34": true,
+    "live_probes": {
+      "dup_key_check_directory_mismatches": [],
+      "exact_int_below_sk_interval_class": "NOT_EXCLUDED_BY_CURRENT_LIMIT",
+      "exact_int_hk10_plus_1_class": "HYPERK_10YR_FALSIFIABLE",
+      "exact_int_hk10_plus_3e18_class": "HYPERK_10YR_FALSIFIABLE",
+      "exact_int_sk_class": "HYPERK_10YR_FALSIFIABLE",
+      "exact_int_sk_minus_1_class": "HYPERK_10YR_FALSIFIABLE",
+      "exact_int_sk_singleton_interval_class": "NOT_EXCLUDED_BY_CURRENT_LIMIT",
+      "float_sk_class": "AT_THRESHOLD_NOT_EXCLUDED",
+      "int_10_310_outcome": "OverflowError: int too large to convert to float",
+      "tamper_plus_2e22_class": "HYPERK_10YR_FALSIFIABLE",
+      "tamper_plus_2e22_handoff_mismatches": []
+    }
+  },
+  "core_link": "Link 4",
+  "counts": {
+    "critical": 0,
+    "major": 2,
+    "minor": 3,
+    "open": 2,
+    "verified_pass": 8
+  },
+  "findings": [
+    {
+      "id": "E1A-F01",
+      "location": "verify_dim6_corridor.py:81-125",
+      "severity": "MAJOR",
+      "summary": "Exact-integer boundary misclassification & overflow crash: _check_positive accepts Python int, but comparisons use binary64 TAU_SK (1,306,194,456,310,972,416 yr below exact 24*10^33) and TAU_HK10 (3,825,318,549,237,268,480 yr above exact 78*10^33). survival_class(24*10^33) returns HYPERK_10YR_FALSIFIABLE (violating kill criterion #8), a 1.306e18-yr integer band strictly below 2.4e34 escapes EXCLUDED_NOW, a 3.825e18-yr band above 7.8e34 stays HYPERK_10YR_FALSIFIABLE, and survival_class(10**310) raises OverflowError.",
+      "verified": true
+    },
+    {
+      "id": "E1A-F02",
+      "location": "handoff_check.py:53-59,193; verify_dim6_corridor.py:30",
+      "severity": "MAJOR",
+      "summary": "Silent tamper bypass in handoff_check.py: _same uses rel_tol=1e-12 on exact threshold inputs and reachability controls, so tampering tau_superK_yr and point control 2.4e34 by +2.0e22 yr (which flips survival_class to HYPERK_10YR_FALSIFIABLE) yields 0 mismatches; additionally, neither JSON loader rejects duplicate keys, so duplicate class_physical entries pass with 0 mismatches.",
+      "verified": true
+    },
+    {
+      "id": "E1A-F03",
+      "location": "design_gate.json:73",
+      "severity": "MINOR",
+      "summary": "Primary-PDF locator precision in 1805.04163v2: design_gate.json cites Fig. 149 (actually Neutrino mass hierarchy/octant sensitivity, p. 228) instead of TABLE I (p. 17) and FIG. 164 (p. 249) for 10-yr p -> e+ pi0 sensitivity. TABLE XLVIII (p. 255) IS confirmed valid (7.8e34 yr at 1.9 Mt-yr, 187 kt fiducial), and 2203.02029v2 Sec. II p. 4 resolves provisional R2-03.",
+      "verified": true
+    },
+    {
+      "id": "E1A-F04",
+      "location": "verify_dim6_corridor.py:102; test_verify_dim6.py:265",
+      "severity": "MINOR",
+      "summary": "Cross-lane 7.8e34 boundary divergence & bytecode-fragile test: E1a rev 4 and builder gate d6f2f64e use <= 7.8e34 while E-Matrix AMD-06 classifier.py:482 uses strict < 7.8e34 (exact separation at tau = 7.8e34); plain pytest -p no:cacheprovider -W error fails test_no_bytecode_or_pytest_cache_left_behind unless run with python3 -B (as reproduce.py does, where 100/100 pass).",
+      "verified": true
+    },
+    {
+      "id": "E1A-F05",
+      "location": "design_gate.json:84-90,105",
+      "severity": "MINOR",
+      "summary": "Exact b2=-19/6 truncation delta & Yoo et al. lattice benchmark: float64 b2=-3.1666666666666665 shifts SM anchor lifetimes by <= 6.1e-15 rel (zero class change); minimal SU(5) with Yoo et al. (2111.01608v1) continuum W_0 and A_R=2.5 gives tau = 2.30e36 yr at (1e16 GeV, alpha_G^-1=38), 23.0x longer than inherited tau_ref=1e35, quantitatively reinforcing the gate's sensitivity-only normalization policy.",
+      "verified": true
+    }
+  ],
+  "lean": {
+    "admit_count": 0,
+    "axioms_used": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lean_version": "4.36.0",
+    "mutations_detail": [
+      {
+        "killed": true,
+        "name": "mut01_wrong_sm_beta_diff",
+        "returncode": 1
+      },
+      {
+        "killed": true,
+        "name": "mut02_wrong_10yr_gain_bracket",
+        "returncode": 1
+      },
+      {
+        "killed": true,
+        "name": "mut03_wrong_incoherent_helicity",
+        "returncode": 1
+      },
+      {
+        "killed": true,
+        "name": "mut04_wrong_f01_sk_class",
+        "returncode": 1
+      },
+      {
+        "killed": true,
+        "name": "mut05_wrong_f04_7p8e34_equality",
+        "returncode": 1
+      },
+      {
+        "killed": true,
+        "name": "mut06_wrong_verdict_precedence",
+        "returncode": 1
+      }
+    ],
+    "mutations_killed": 6,
+    "mutations_tested": 6,
+    "native_decide_count": 0,
+    "pure_init": true,
+    "returncode": 0,
+    "sorry_count": 0,
+    "status": "PASS",
+    "stderr": "",
+    "theorem_count": 16,
+    "theorems": [
+      "thm01_sm_beta_differences_exact",
+      "thm02_mssm_beta_differences_exact",
+      "thm03_scaling_crossover_at_38",
+      "thm04_scale_gain_10yr_exact_bracket",
+      "thm05_scale_gain_20yr_exact_bracket",
+      "thm06_incoherent_helicity_noncancellation",
+      "thm07_point_partition_characterization",
+      "thm08_interval_partition_characterization",
+      "thm09_singleton_interval_point_consistency",
+      "thm10_straddling_widening_monotonicity",
+      "thm11_normalization_window_equivalence",
+      "thm12_e1a_f01_binary64_sk_misclassification",
+      "thm13_e1a_f01_binary64_hk10_misclassification",
+      "thm14_e1a_f02_reltol_tamper_witness",
+      "thm15_e1a_vs_ematrix_7p8e34_separation",
+      "thm16_audit_verdict_soundness"
+    ],
+    "warnings": 0
+  },
+  "primary_sources": {
+    "HK_DR_2018_1805_04163v2": {
+      "discovery_3sigma_yr": 6.3e+34,
+      "exposure_mt_yr": 1.9,
+      "fiducial_kt": 187,
+      "fig_149_is_neutrino_mh_octant_not_proton_decay": true,
+      "limit_90cl_yr": 7.8e+34,
+      "proton_decay_90cl_figure": "FIG. 164 (p. 249); 3-sigma discovery is FIG. 163 (p. 249)",
+      "table_I_p17_verified": true,
+      "table_XLVIII_p255_verified": true,
+      "verified": true
+    },
+    "HK_SNOWMASS_2022_2203_02029v2": {
+      "exposure_mt_yr": 3.8,
+      "note": "Abstract p. 1 states 3.8 Mton-year over 20 years; Sec. II p. 4 (footer p. 3) states 10^35 years for p -> pi0 e+ citing Fig. 1 / Itow PoS ICRC2021 1192 with no confidence level in text.",
+      "reach_yr": 1e+35,
+      "resolves_provisional_R2_03": true,
+      "runtime_yr": 20,
+      "sec_II_p4_cl_stated": false,
+      "verified": true
+    },
+    "SK_2020_2010_16098v2": {
+      "cl": "90% CL",
+      "exposure_kt_yr": 450,
+      "fiducial_enlargement_kt": "22.5 -> 27.2",
+      "limit_yr": 2.4e+34,
+      "note": "Exact match to abstract and conclusion of arXiv:2010.16098v2.",
+      "verified": true
+    },
+    "YOO_LATTICE_2022_2111_01608v1": {
+      "continuum_Q2_0_W0_pi_plus_LL_GeV2": 0.151,
+      "continuum_Q2_0_W0_pi_plus_RL_GeV2": -0.159,
+      "eqs_12_15_incoherent_helicity_match_d6f2f64e": true,
+      "note": "Eqs. (12)-(15) and Eq. (2) confirm Gamma = m_p/(32*pi)*(1 - m_pi^2/m_p^2)^2*(|A_L|^2 + |A_R|^2) as m_e -> 0.",
+      "verified": true
+    }
+  },
+  "provenance": {
+    "all_14_pins_match": true,
+    "baseline_ancestor_ok": true,
+    "freeze_commit_gate_only": true,
+    "freeze_gate_unchanged_at_output": true,
+    "freeze_strictly_precedes_output": true,
+    "mirror_byte_identical_to_fa8f21fe": true,
+    "pin_checks": {
+      "T1:decisions.tsv": true,
+      "T1:design_gate.json": true,
+      "T1:handoff_check.py": true,
+      "T1:report.md": true,
+      "T1:reproduce.py": true,
+      "T1:run.sh": true,
+      "T1:test_handoff_tamper.py": true,
+      "T1:test_verify_dim6.py": true,
+      "T1:verification.json": true,
+      "T1:verify_dim6_corridor.py": true,
+      "T2:decisions.tsv": true,
+      "T2:design_gate.json": true,
+      "T2:design_gate_broad_superseded.json": true,
+      "T3:design_gate.json": true
+    },
+    "pinned_sha256_count": 14,
+    "plain_pytest_fails_bytecode_test": true,
+    "quarantine_all_excluded": true,
+    "quarantine_checks": {
+      "417c8be": true,
+      "a0a5f68": true,
+      "c3c4dca": true
+    },
+    "security_scan_hits": [],
+    "target_reproduce_B_passed": true,
+    "target_reproduce_B_pytest_count": 100
+  },
+  "rge_and_scaling_60d": {
+    "all_anchor_classes_match": true,
+    "anchor_count": 6,
+    "anchors": [
+      {
+        "alpha_G_inv_60d": 42.41217889908257,
+        "anchor": "SM_nonSUSY:alpha1=alpha2",
+        "class_inverted": "EXCLUDED_NOW",
+        "class_physical": "EXCLUDED_NOW",
+        "classes_match_target": true,
+        "rel_b2_truncation_shift": 2.3170122090222954e-15,
+        "rel_err_alpha_exact_b2": 2.8120709225917994e-17,
+        "rel_err_mismatch_exact_b2": 1.9557009092365783e-15,
+        "rel_err_scale_exact_b2": 6.324702833889401e-15,
+        "rel_err_tau_inv_exact_b2": 2.55448541969094e-14,
+        "rel_err_tau_phys_exact_b2": 2.5755687044604454e-14,
+        "rel_err_tau_phys_f64_b2": 2.3438674835582102e-14,
+        "robust_physical": true,
+        "scale_GeV_60d": 10310075218801.188,
+        "tau_inverted_yr_60d": 9.070544514266553e+22,
+        "tau_physical_yr_60d": 1.4075418325886453e+23,
+        "third_coupling_mismatch_60d": 5.582362385321101,
+        "triple_status": "OUTSIDE_TOLERANCE",
+        "window_hi_60d": 554157597266.9193,
+        "window_lo_60d": 170510029928.28287
+      },
+      {
+        "alpha_G_inv_60d": 40.35022522522522,
+        "anchor": "SM_nonSUSY:alpha1=alpha3",
+        "class_inverted": "EXCLUDED_NOW",
+        "class_physical": "EXCLUDED_NOW",
+        "classes_match_target": true,
+        "rel_b2_truncation_shift": 0.0,
+        "rel_err_alpha_exact_b2": 1.1833328681867656e-16,
+        "rel_err_mismatch_exact_b2": 4.978820087842197e-16,
+        "rel_err_scale_exact_b2": 1.3431375946191614e-15,
+        "rel_err_tau_inv_exact_b2": 5.381778494677036e-15,
+        "rel_err_tau_phys_exact_b2": 4.665526001233138e-15,
+        "rel_err_tau_phys_f64_b2": 4.665526001233138e-15,
+        "robust_physical": true,
+        "scale_GeV_60d": 242993103888350.72,
+        "tau_inverted_yr_60d": 3.092082416227269e+28,
+        "tau_physical_yr_60d": 3.930977222484282e+28,
+        "third_coupling_mismatch_60d": 3.6545195195195195,
+        "triple_status": "OUTSIDE_TOLERANCE",
+        "window_hi_60d": 1984239.4291642804,
+        "window_lo_60d": 610535.2089736247
+      },
+      {
+        "alpha_G_inv_60d": 47.02369565217391,
+        "anchor": "SM_nonSUSY:alpha2=alpha3",
+        "class_inverted": "BEYOND_HYPERK_10YR",
+        "class_physical": "BEYOND_HYPERK_10YR",
+        "classes_match_target": true,
+        "rel_b2_truncation_shift": 6.088889419547704e-15,
+        "rel_err_alpha_exact_b2": 6.472222607473568e-17,
+        "rel_err_mismatch_exact_b2": 7.395507639970254e-16,
+        "rel_err_scale_exact_b2": 7.555949309874994e-15,
+        "rel_err_tau_inv_exact_b2": 3.0071770676109674e-14,
+        "rel_err_tau_phys_exact_b2": 3.0077106848072445e-14,
+        "rel_err_tau_phys_f64_b2": 2.3988217428524888e-14,
+        "robust_physical": true,
+        "scale_GeV_60d": 9.706402697717469e+16,
+        "tau_inverted_yr_60d": 5.796514126909479e+38,
+        "tau_physical_yr_60d": 1.3592506323588616e+39,
+        "third_coupling_mismatch_60d": 10.582217391304347,
+        "triple_status": "OUTSIDE_TOLERANCE",
+        "window_hi_60d": 5.738456039166064e-05,
+        "window_lo_60d": 1.765678781281866e-05
+      },
+      {
+        "alpha_G_inv_60d": 26.030312696262698,
+        "anchor": "MSSM_1TeV:alpha1=alpha2",
+        "class_inverted": "BEYOND_HYPERK_10YR",
+        "class_physical": "HYPERK_10YR_FALSIFIABLE",
+        "classes_match_target": true,
+        "rel_b2_truncation_shift": 2.793471375186429e-16,
+        "rel_err_alpha_exact_b2": 4.3030919476474945e-17,
+        "rel_err_mismatch_exact_b2": 5.52094785757865e-16,
+        "rel_err_scale_exact_b2": 3.243764567299735e-15,
+        "rel_err_tau_inv_exact_b2": 1.3038970695875207e-14,
+        "rel_err_tau_phys_exact_b2": 1.2861396326447483e-14,
+        "rel_err_tau_phys_f64_b2": 1.2582049188928836e-14,
+        "robust_physical": false,
+        "scale_GeV_60d": 9849162078396944.0,
+        "tau_inverted_yr_60d": 2.005421007063039e+35,
+        "tau_physical_yr_60d": 4.41558972772787e+34,
+        "third_coupling_mismatch_60d": 0.6022750596638605,
+        "triple_status": "WITHIN_TOLERANCE",
+        "window_hi_60d": 1.7664684630955614,
+        "window_lo_60d": 0.5435287578755573
+      },
+      {
+        "alpha_G_inv_60d": 25.616248592743794,
+        "anchor": "MSSM_1TeV:alpha1=alpha3",
+        "class_inverted": "BEYOND_HYPERK_10YR",
+        "class_physical": "BEYOND_HYPERK_10YR",
+        "classes_match_target": true,
+        "rel_b2_truncation_shift": 0.0,
+        "rel_err_alpha_exact_b2": 1.169567952971307e-16,
+        "rel_err_mismatch_exact_b2": 1.117763976575065e-15,
+        "rel_err_scale_exact_b2": 2.3691110812516994e-16,
+        "rel_err_tau_inv_exact_b2": 1.0868575321743909e-15,
+        "rel_err_tau_phys_exact_b2": 4.0809692055302746e-16,
+        "rel_err_tau_phys_f64_b2": 4.0809692055302746e-16,
+        "robust_physical": false,
+        "scale_GeV_60d": 1.4608075440239058e+16,
+        "tau_inverted_yr_60d": 1.0020932733313333e+36,
+        "tau_physical_yr_60d": 2.06935917646103e+35,
+        "third_coupling_mismatch_60d": 0.351327118137252,
+        "triple_status": "WITHIN_TOLERANCE",
+        "window_hi_60d": 0.3769282823748064,
+        "window_lo_60d": 0.11597793303840197
+      },
+      {
+        "alpha_G_inv_60d": 25.879743931346734,
+        "anchor": "MSSM_1TeV:alpha2=alpha3",
+        "class_inverted": "BEYOND_HYPERK_10YR",
+        "class_physical": "BEYOND_HYPERK_10YR",
+        "classes_match_target": true,
+        "rel_b2_truncation_shift": 4.0282132674972846e-16,
+        "rel_err_alpha_exact_b2": 5.030938660869901e-19,
+        "rel_err_mismatch_exact_b2": 3.137529517210839e-15,
+        "rel_err_scale_exact_b2": 1.1724814685474008e-16,
+        "rel_err_tau_inv_exact_b2": 6.881171367907525e-16,
+        "rel_err_tau_phys_exact_b2": 3.996442762718509e-16,
+        "rel_err_tau_phys_f64_b2": 3.177050477877558e-18,
+        "robust_physical": true,
+        "scale_GeV_60d": 2.536671381378266e+16,
+        "tau_inverted_yr_60d": 8.926970106477147e+36,
+        "tau_physical_yr_60d": 1.9204791363946204e+36,
+        "third_coupling_mismatch_60d": 0.8431850835294048,
+        "triple_status": "WITHIN_TOLERANCE",
+        "window_hi_60d": 0.04061486455220337,
+        "window_lo_60d": 0.01249688140067796
+      }
+    ],
+    "corridor_row_count": 81,
+    "max_rel_b2_truncation_shift": 6.088889419547704e-15,
+    "max_rel_err_anchor_scale_exact_b2": 7.555949309874994e-15,
+    "max_rel_err_anchor_tau_exact_b2": 3.0162299718282735e-14,
+    "max_rel_err_anchor_tau_f64_b2": 2.3988217428524888e-14,
+    "max_rel_err_corridor_81_rows": 2.530223438558653e-16,
+    "max_rel_err_scaling_audit": 2.4238227146814404e-16,
+    "reachability_intervals_ok": 5,
+    "reachability_points_ok": 5,
+    "scale_gain_10yr_60d": 1.342674807141325,
+    "scale_gain_10yr_rel_err": 1.2266190732505142e-16,
+    "scale_gain_20yr_60d": 1.4287202148493998,
+    "scale_gain_20yr_rel_err": 1.051946214133297e-17,
+    "scaling_audit_row_count": 3,
+    "yoo_minimal_su5_lattice_benchmarks": {
+      "A_R_2.0": {
+        "ratio_to_tau_ref_1e35": 35.88737203046118,
+        "tau_SU5_yr": 3.5887372030461177e+36
+      },
+      "A_R_2.5": {
+        "ratio_to_tau_ref_1e35": 22.967918099495154,
+        "tau_SU5_yr": 2.2967918099495155e+36
+      },
+      "A_R_3.0": {
+        "ratio_to_tau_ref_1e35": 15.949943124649412,
+        "tau_SU5_yr": 1.5949943124649414e+36
+      }
+    }
+  },
+  "scope": {
+    "link4_vacuum_graded": false,
+    "remote_spend_usd": 0,
+    "tracked_runs_launched": 0,
+    "zero_target_imports_for_verdicts": true
+  },
+  "verdict": "AMENDED-WITH-MAJOR-CORRECTIONS"
+}

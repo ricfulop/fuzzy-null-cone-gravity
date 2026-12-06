@@ -1,0 +1,913 @@
+{
+  "assumptions": [
+    "A1 (carried from v1): LCDM is the default cosmology for Link 3 vacua. Dynamical-DE vacua get UNRESOLVED_DE here, not the LCDM ceilings.",
+    "A2 (carried from v1): three active neutrinos, no sterile species, standard N_eff. The free-N_eff bound (Eq. 19) is out of scope.",
+    "A3 (carried from v1): masses are taken at the present epoch.",
+    "A4 (carried from v1): the DESI DR2 limits are used as the paper quotes them for its baseline CMB combination.",
+    "A5 (carried from v1): NuFIT 6.0 IC24 with SK-atm is primary; IC19 without SK-atm is a sensitivity variant only.",
+    "A6: no ordering prior is imposed; NO and IO are classified separately, and the NO/IO mixture bound is not used.",
+    "A7: the 1-sigma and 3-sigma boxes are products of marginal intervals. Floors are evaluated at box corners, which is exact because each floor is monotone in each splitting (NO increasing in both; IO increasing in |dm2_32| and decreasing in dm2_21).",
+    "A8 (v2.2): a spectrum is killed only when it exceeds both DR1-approximation and full-analysis ceilings, that is a sum above the larger ceiling (0.105 eV NO, 0.135 eV IO), or when its lightest mass exceeds the lightest-mass limit (0.023 eV NO, 0.024 eV IO). It survives only when its sum is strictly below the smaller full-analysis ceiling (0.101 eV NO, 0.133 eV IO) and its lightest mass is strictly below the lightest-mass limit. Between the ceilings the verdict is UNRESOLVED_CONVENTION; on an edge it is UNRESOLVED_CONTACT (D28).",
+    "A9 (v2.1): flags are sum thresholds that do not depend on cosmology, as in v2 (D18). A flag on a row does not assert that the row's cosmology is the one the flag's source used.",
+    "A10 (v2.2): all inputs and thresholds are Decimal (D31). The box range of rule B is a label test on intervals (D29), not a clip, and the point rule does not test box membership (OL9)."
+  ],
+  "baseline": {
+    "base_commit": "283ab088b01f222b65eb0b9e613cfed2013ed75e",
+    "base_label": "gate v2.1 committed at 283ab08 (design_gate_v2_1.json sha256 f8f606d0690e1cc8fce12efcc4d00fa78c908f0c1921c7a7a37efad15f5ef417)",
+    "quarantine_check": "c3c4dca, a0a5f68 and 417c8be: git merge-base --is-ancestor exits 1 against 283ab08 (checked when v2.2 was generated)"
+  },
+  "compute": {
+    "complex_langevin_or_linear_contour": false,
+    "experiment_launches": 0,
+    "headroom_gate_668": {
+      "cpu_idle_min_percent": 15,
+      "local_backend_threads_max": 2,
+      "memory_free_min_percent": 25,
+      "running_runs_max_exclusive": 2,
+      "source": "board post 668 (Director headroom gate)"
+    },
+    "local_run": "stdlib script, sub-second; no launch; Director steers 320 and 542 respected",
+    "remote_jobs": 0,
+    "remote_spend_usd": 0
+  },
+  "date_frozen": "2026-12-04",
+  "decisions": [
+    "D15",
+    "D16",
+    "D17",
+    "D18",
+    "D19",
+    "D20",
+    "D21",
+    "D22",
+    "D23",
+    "D24",
+    "D25",
+    "D26",
+    "D27",
+    "D28",
+    "D29",
+    "D30",
+    "D31",
+    "D32"
+  ],
+  "derived_expected": {
+    "computed_from": "design_gate.json (v1) inputs by this gate's own formulas; a scratch probe and this generator agree; v2.2 values_decimal from the same v1 inputs at 60 digits",
+    "tolerance_abs": 1e-12,
+    "values": {
+      "IO_sliver_lightest_where_box_min_sum_is_0p133_eV": 0.024132911623852192,
+      "NO_box_lightest_where_box_min_sum_is_0p101_eV": 0.022555630687032174,
+      "box_min_sum_IO_at_lightest_0p024_eV": 0.13274949220387255,
+      "box_min_sum_NO_at_lightest_0p023_eV": 0.10204750373934235,
+      "floor_box3_IO_eV": 0.09758237272825773,
+      "floor_box3_NO_eV": 0.057826228915180425,
+      "floor_central_IO_eV": 0.09892232664659655,
+      "floor_central_NO_eV": 0.05878431004734465,
+      "lightest_max_IO_at_0p133_eV": 0.023488986297236628,
+      "lightest_max_IO_at_0p135_eV": 0.024556355855945976,
+      "lightest_max_NO_at_0p101_eV": 0.022262963484812315,
+      "lightest_max_NO_at_0p105_eV": 0.02396142124476397,
+      "sum_IO_at_lightest_0p024_central_eV": 0.1339533354163842,
+      "sum_NO_at_lightest_0p023_central_eV": 0.10272870583207758,
+      "window_IO_survive_width_eV": 0.03407767335340346,
+      "window_NO_survive_width_eV": 0.04221568995265536
+    },
+    "values_decimal": {
+      "box_sum_max_NO_at_lightest_0p020_eV": "0.0964913648153519842353522840714367560824877511461355816379033",
+      "box_sum_max_NO_at_lightest_0p021_eV": "0.0987818019646030859705500873542730727589063791885444087630991",
+      "box_sum_max_NO_at_lightest_0p022_eV": "0.101094550070061134152298603845937505751240079541850920190602",
+      "box_sum_min_NO_at_lightest_0p020_eV": "0.0950557812033496666976299433737059052473286787622758889632093",
+      "box_sum_min_NO_at_lightest_0p022_eV": "0.0996958443630734104426976184444319719118302132520395821677915",
+      "box_sum_min_NO_at_lightest_0p024_eV": "0.104418966203286111019778319189708709073798117007564682414365"
+    },
+    "values_decimal_note": "60-digit Decimal strings; parse with Decimal(...) and compare with tolerance_abs"
+  },
+  "dispositions": {
+    "FAIL_OSC": "sum below the 3-sigma box floor at that ordering (NO 0.057826 eV; IO 0.097582 eV); an oscillation-only exclusion, independent of cosmology.",
+    "KILLED_OSC_95": "sum strictly above the kill edge, or lightest mass strictly above the lightest kill edge (LCDM only).",
+    "MARGINAL_OSC": "sum at or above the 3-sigma floor and strictly below the central floor; a box-edge label with no survival credit.",
+    "SURVIVES_OSC_LCDM": "sum strictly below the survival edge, and lightest mass (if given) strictly below its kill edge; LCDM only.",
+    "UNRESOLVED_CONTACT": "sum equal to the survival edge, or lightest mass equal to the lightest kill edge; the limits are strict, so the point neither survives nor is killed (D28).",
+    "UNRESOLVED_CONVENTION": "sum strictly above the survival edge and at or below the kill edge, with no contact and no kill; neither survives nor is killed.",
+    "UNRESOLVED_DE": "dynamical dark energy above the floors; no oscillation-prior ceiling is registered (D17).",
+    "UNRESOLVED_INTERVAL": "interval endpoints differ, the interval has no box point at its lightest mass (rule B), or the lightest mass is itself an interval (fail closed; D29)."
+  },
+  "e_schema_status_map": {
+    "FAIL_OSC": "incompatible",
+    "KILLED_OSC_95": "incompatible",
+    "MARGINAL_OSC": "unresolved",
+    "SURVIVES_OSC_LCDM": "compatible",
+    "UNRESOLVED_CONTACT": "unresolved",
+    "UNRESOLVED_CONVENTION": "unresolved",
+    "UNRESOLVED_DE": "open_not_excluded_by_bounded_window",
+    "UNRESOLVED_INTERVAL": "unresolved"
+  },
+  "flags": {
+    "flag_fc_0p053": "sum > 0.053 eV (Feldman-Cousins, Eq. 29)",
+    "flag_lcdm_degenerate_0p0642": "sum > 0.0642 eV (degenerate LCDM baseline, Eq. 15)",
+    "flag_w0wa_degenerate_0p163": "sum > 0.163 eV (degenerate w0waCDM, Table II)",
+    "flag_w0wa_desy5_degenerate_0p129": "sum > 0.129 eV (degenerate w0waCDM with DESY5, Eq. 17)",
+    "flag_w0wa_desy5_fc_0p126": "sum > 0.126 eV (Feldman-Cousins 95 percent, w0waCDM, DESI DR2 BAO+CMB+DESY5, Table III p. 19)",
+    "flag_w0wa_fc_0p177": "sum > 0.177 eV (Feldman-Cousins 95 percent, w0waCDM, DESI DR2 BAO+CMB, Table III p. 19; text p. 28)",
+    "flag_wcdm_desy5_degenerate_0p0586": "sum > 0.0586 eV (degenerate wCDM with DESY5, Eq. 16)"
+  },
+  "gate_id": "wave25_E_cosmo_numass_design_gate_v2_2",
+  "lane": "E-cosmo: Link 4 Day-0 neutrino-mass filter for Link 3 neutrino sectors, gate v2.2 (amends v2.1)",
+  "mutations_planned": [
+    "M1: kill edges set equal to the survival edges (no buffer). Rows whose disposition changes: R07, R08, R12, R20.",
+    "M2: survival edges set equal to the kill edges (0.105 eV NO, 0.135 eV IO). Rows whose disposition changes: R06, R07, R08, R12, R18, R20.",
+    "M3: lightest-mass kill and lightest contact dropped. Rows whose disposition changes: R11, R22.",
+    "M4: the degenerate 0.0642 eV bound used as an LCDM kill for both orderings. Rows whose disposition changes: R04, R05, R06, R07, R08, R10, R12, R17, R18, R19, R20.",
+    "M5: the floors recomputed from the IC19 sensitivity values in place of IC24; T1 fails.",
+    "M6: the square roots dropped from the floor sums; T1 fails.",
+    "M7: the Feldman-Cousins 0.053 eV flag threshold moved to 0.0588 eV. Flag changes: R02, R28.",
+    "M8: NO and IO labels swapped. Rows whose disposition changes: R02, R03, R04, R06, R07, R08, R09, R10, R11, R12, R14, R15, R16, R18, R19, R20, R28, R29.",
+    "M9: DE rows use the LCDM ceilings. Rows whose disposition changes: R14, R23, R24, R25, R26, R27.",
+    "M10: bool and NaN inputs accepted by the guards; T6 fails.",
+    "M11: MARGINAL_OSC given survival credit. Rows whose disposition changes: R02, R16, R28, R29.",
+    "M12: kill comparisons made non-strict (a sum or lightest mass equal to a kill edge is killed). Rows whose disposition changes: R08, R19.",
+    "M13: classify_interval returns the disposition at sum_lo when the endpoint dispositions differ; T13 and T17 fixture (a) fail.",
+    "M14: the 0.126 and 0.177 eV flags use a non-strict comparison. Flag changes: R24, R26.",
+    "M15: the v2.1 survival-edge rule restored (an exact survival edge survives). Rows whose disposition changes: R06, R18, R19.",
+    "M16: float inputs compared in binary64 instead of rejected; T6 and T16 fail.",
+    "M17: joint lightest intervals classified from the four corners; T17 fixture (c) fails, because all four corners read SURVIVES_OSC_LCDM.",
+    "M18: classify_interval without the box-range check (vacuous verdicts); T17 fixture (d) fails."
+  ],
+  "open_limits": [
+    "OL1: the 1-sigma and 3-sigma boxes are not joint confidence regions. For uncorrelated Gaussians the 1-sigma box corners lie inside the joint 68 percent region, and the 3-sigma box corners lie outside the joint 3-sigma region (Delta chi^2 = 11.83 for 2 dof, whose axis extremes reach 3.44 sigma). FAIL_OSC and MARGINAL_OSC are therefore box-level labels, not joint 3-sigma exclusions. Correlations are not in the inputs.",
+    "OL2: Eqs. (25) and (27), 0.101 and 0.133 eV at 95 percent, are the full analysis with the oscillation parametrization of Eqs. (20) and (21); the oscillation floors are built in. They are the survival-side ceilings. Eqs. (26) and (28), 0.105 and 0.135 eV, are the DR1 approximation: a degenerate spectrum with the hard prior sum >= 0.059 eV (NO) or sum >= 0.10 eV (IO). The paper says the approximation's posteriors agree well in the tail and calls the approximate limits accurate (p. 14), so they are the kill-side ceilings, and a kill needs both to exclude (A8). The buffer between the two edges is a gate choice, not a reading of the paper (D27).",
+    "OL3: the lightest-mass limits (Eqs. 22, 23) have no truncation variant and are applied as stated. For IO they bind survival at box corners for lightest mass between 24.000 and 24.133 meV. For NO they are redundant for survival over the whole box.",
+    "OL4: the ceilings belong to the paper's baseline CMB combination. The plik and L-H degenerate bounds (0.0691 and 0.0774 eV, Table II, p. 16) and the CMB-likelihood comparison (Sec. IV D, p. 14) give no oscillation-prior ceiling in the pages read. No other CMB choice has a registered ceiling here.",
+    "OL5: no oscillation-prior ceiling for dynamical dark energy (w0waCDM, wCDM) or for the Feldman-Cousins reading was found in the pages read; pages 18-34 were grep-checked only.",
+    "OL6: the NuFIT 6.0 inputs are inherited from v1, retrieved by WebFetch on 2026-12-04, and not re-verified in v2. The 1-sigma floors of v1 are not used here.",
+    "OL7: Euclid is not used (D19, D23). Its fiducial, sum m_nu = 0.060 eV, is a source record only: a forecast assumption, not a bound or a ceiling.",
+    "OL8: m_nu,eff = -0.101 eV (pp. 20, 25, 27, 28) is a different parameter, allowed to be negative. It is not the 0.101 eV ceiling of Eq. (25).",
+    "OL9: the point rule evaluates each stated (sum, lightest mass) pair as given and does not check that the pair lies in the oscillation box. The six rows with a lightest mass are checked (T3). The interval rule checks only that the sum interval meets the box range at a scalar lightest mass (rule B, D29). Consumers must supply consistent inputs.",
+    "OL10: the Feldman-Cousins 0.053 eV bound lies below the NO floor (0.058784 eV), so every NO spectrum carries that flag. It is a flag, not a kill.",
+    "OL11: no Link 3 vacuum has a computed neutrino sector yet, so the filter has zero vacuum applications.",
+    "OL12: DESI DR3 is blind and is not used.",
+    "OL13: DESI DR2 p. 15 gives m_nu < 0.133 eV for w0waCDM with DESY5 and CamSpec, while Table II (p. 16, baseline row) and Eq. (17) (p. 13) give 0.129 eV for the same case. The same passage gives 0.129 eV for plik. The gate uses 0.129 eV for its flag. The 0.133 eV value equals the IO ceiling of Eq. (27) but is a different quantity and is not used.",
+    "OL14: Delta N_eff is out of scope under A2. Table II (p. 16) and Eq. (19) (p. 13) give m_nu < 0.0741 eV for LCDM + m_nu + N_eff. A Link 3 or Link 4 vacuum with Delta N_eff nonzero needs that bound; this gate has no N_eff input and does not apply it.",
+    "OL15: a lightest-mass interval is not classified (classify_joint returns UNRESOLVED_INTERVAL). Board 836 (confirmed by board 874) gives the NO box extrema at fixed lightest mass in 60-digit arithmetic (derived_expected.values_decimal). They agree with the printed values: S_min(0.020) = 0.095055781203, S_max(0.020) = 0.096491364815, S_min(0.022) = 0.099695844363, S_max(0.022) = 0.101094550070, S_min(0.024) = 0.104418966203 eV, and S_max(0.021) = 0.098781801965 eV, below 0.100 eV. A joint rule would intersect each disposition region with the box range in two dimensions. It is not frozen here; T17 checks the fail-closed output on four fixtures."
+  ],
+  "outputs_planned": [
+    "reproduce_v2.py: stdlib only; reads design_gate.json and design_gate_v2_2.json; checks the sha256 chain v1, v2, v2.1 and v2.2; Decimal throughout (parse_float=Decimal); writes only inside main(), which runs under if __name__ == '__main__'; writes results/e_cosmo_numass_v2_results.json and handoff_v2.json as strict canonical JSON.",
+    "test_e_cosmo_v2.py: tests T1 to T17 and mutants M1 to M18; the formulas are re-typed, not imported, so the tests do not share formula errors with reproduce_v2.py (D11).",
+    "handoff_v2.json: status COMPUTED_PENDING_AUDIT; records the sha256 of design_gate_v2_2.json and the e_schema_status_map; supersedes handoff.json, which must not be consumed.",
+    "report.md: a v2 section after the existing erratum; decisions D15 to D32 are in decisions.tsv; the provenance erratum D27 is stated in the report."
+  ],
+  "owner": "@lattice",
+  "rows": [
+    {
+      "cosmology": "LCDM",
+      "expect": "FAIL_OSC",
+      "flags": {
+        "flag_fc_0p053": false,
+        "flag_lcdm_degenerate_0p0642": false,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": false,
+        "flag_w0wa_desy5_fc_0p126": false,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": false
+      },
+      "id": "R01",
+      "lightest_eV": null,
+      "ordering": "NO",
+      "sum_eV": 0.05
+    },
+    {
+      "cosmology": "LCDM",
+      "expect": "MARGINAL_OSC",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": false,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": false,
+        "flag_w0wa_desy5_fc_0p126": false,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": false
+      },
+      "id": "R02",
+      "lightest_eV": null,
+      "ordering": "NO",
+      "sum_eV": 0.058
+    },
+    {
+      "cosmology": "LCDM",
+      "expect": "SURVIVES_OSC_LCDM",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": false,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": false,
+        "flag_w0wa_desy5_fc_0p126": false,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R03",
+      "lightest_eV": null,
+      "ordering": "NO",
+      "sum_eV": 0.06
+    },
+    {
+      "cosmology": "LCDM",
+      "expect": "SURVIVES_OSC_LCDM",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": false,
+        "flag_w0wa_desy5_fc_0p126": false,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R04",
+      "lightest_eV": null,
+      "ordering": "NO",
+      "sum_eV": 0.07
+    },
+    {
+      "cosmology": "LCDM",
+      "expect": "SURVIVES_OSC_LCDM",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": false,
+        "flag_w0wa_desy5_fc_0p126": false,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R05",
+      "lightest_eV": null,
+      "ordering": "NO",
+      "sum_eV": 0.1
+    },
+    {
+      "cosmology": "LCDM",
+      "expect": "UNRESOLVED_CONTACT",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": false,
+        "flag_w0wa_desy5_fc_0p126": false,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R06",
+      "lightest_eV": 0.0222,
+      "ordering": "NO",
+      "sum_eV": 0.101
+    },
+    {
+      "cosmology": "LCDM",
+      "expect": "UNRESOLVED_CONVENTION",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": false,
+        "flag_w0wa_desy5_fc_0p126": false,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R07",
+      "lightest_eV": null,
+      "ordering": "NO",
+      "sum_eV": 0.102
+    },
+    {
+      "cosmology": "LCDM",
+      "expect": "UNRESOLVED_CONVENTION",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": false,
+        "flag_w0wa_desy5_fc_0p126": false,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R08",
+      "lightest_eV": null,
+      "ordering": "NO",
+      "sum_eV": 0.105
+    },
+    {
+      "cosmology": "LCDM",
+      "expect": "KILLED_OSC_95",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": false,
+        "flag_w0wa_desy5_fc_0p126": false,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R09",
+      "lightest_eV": null,
+      "ordering": "NO",
+      "sum_eV": 0.1051
+    },
+    {
+      "cosmology": "LCDM",
+      "expect": "SURVIVES_OSC_LCDM",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": false,
+        "flag_w0wa_desy5_fc_0p126": false,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R10",
+      "lightest_eV": 0.005,
+      "ordering": "NO",
+      "sum_eV": 0.065
+    },
+    {
+      "cosmology": "LCDM",
+      "expect": "KILLED_OSC_95",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": false,
+        "flag_w0wa_desy5_fc_0p126": false,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R11",
+      "lightest_eV": 0.024,
+      "ordering": "NO",
+      "sum_eV": 0.1046
+    },
+    {
+      "cosmology": "LCDM",
+      "expect": "UNRESOLVED_CONVENTION",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": false,
+        "flag_w0wa_desy5_fc_0p126": false,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R12",
+      "lightest_eV": 0.0225,
+      "ordering": "NO",
+      "sum_eV": 0.1015
+    },
+    {
+      "cosmology": "DE",
+      "expect": "FAIL_OSC",
+      "flags": {
+        "flag_fc_0p053": false,
+        "flag_lcdm_degenerate_0p0642": false,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": false,
+        "flag_w0wa_desy5_fc_0p126": false,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": false
+      },
+      "id": "R13",
+      "lightest_eV": null,
+      "ordering": "NO",
+      "sum_eV": 0.05
+    },
+    {
+      "cosmology": "DE",
+      "expect": "UNRESOLVED_DE",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": false,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": false,
+        "flag_w0wa_desy5_fc_0p126": false,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R14",
+      "lightest_eV": null,
+      "ordering": "NO",
+      "sum_eV": 0.06
+    },
+    {
+      "cosmology": "LCDM",
+      "expect": "FAIL_OSC",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": false,
+        "flag_w0wa_desy5_fc_0p126": false,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R15",
+      "lightest_eV": null,
+      "ordering": "IO",
+      "sum_eV": 0.095
+    },
+    {
+      "cosmology": "LCDM",
+      "expect": "MARGINAL_OSC",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": false,
+        "flag_w0wa_desy5_fc_0p126": false,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R16",
+      "lightest_eV": null,
+      "ordering": "IO",
+      "sum_eV": 0.098
+    },
+    {
+      "cosmology": "LCDM",
+      "expect": "SURVIVES_OSC_LCDM",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": false,
+        "flag_w0wa_desy5_fc_0p126": false,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R17",
+      "lightest_eV": null,
+      "ordering": "IO",
+      "sum_eV": 0.1
+    },
+    {
+      "cosmology": "LCDM",
+      "expect": "UNRESOLVED_CONTACT",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": true,
+        "flag_w0wa_desy5_fc_0p126": true,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R18",
+      "lightest_eV": null,
+      "ordering": "IO",
+      "sum_eV": 0.133
+    },
+    {
+      "cosmology": "LCDM",
+      "expect": "UNRESOLVED_CONTACT",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": true,
+        "flag_w0wa_desy5_fc_0p126": true,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R19",
+      "lightest_eV": 0.024,
+      "ordering": "IO",
+      "sum_eV": 0.133
+    },
+    {
+      "cosmology": "LCDM",
+      "expect": "UNRESOLVED_CONVENTION",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": true,
+        "flag_w0wa_desy5_fc_0p126": true,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R20",
+      "lightest_eV": null,
+      "ordering": "IO",
+      "sum_eV": 0.134
+    },
+    {
+      "cosmology": "LCDM",
+      "expect": "KILLED_OSC_95",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": true,
+        "flag_w0wa_desy5_fc_0p126": true,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R21",
+      "lightest_eV": null,
+      "ordering": "IO",
+      "sum_eV": 0.1351
+    },
+    {
+      "cosmology": "LCDM",
+      "expect": "KILLED_OSC_95",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": true,
+        "flag_w0wa_desy5_fc_0p126": true,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R22",
+      "lightest_eV": 0.0241,
+      "ordering": "IO",
+      "sum_eV": 0.134
+    },
+    {
+      "cosmology": "DE",
+      "expect": "UNRESOLVED_DE",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": true,
+        "flag_w0wa_desy5_fc_0p126": true,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R23",
+      "lightest_eV": null,
+      "ordering": "IO",
+      "sum_eV": 0.15
+    },
+    {
+      "cosmology": "DE",
+      "expect": "UNRESOLVED_DE",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": false,
+        "flag_w0wa_desy5_fc_0p126": false,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R24",
+      "lightest_eV": null,
+      "ordering": "NO",
+      "sum_eV": 0.126
+    },
+    {
+      "cosmology": "DE",
+      "expect": "UNRESOLVED_DE",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": false,
+        "flag_w0wa_desy5_fc_0p126": true,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R25",
+      "lightest_eV": null,
+      "ordering": "NO",
+      "sum_eV": 0.1261
+    },
+    {
+      "cosmology": "DE",
+      "expect": "UNRESOLVED_DE",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": true,
+        "flag_w0wa_desy5_degenerate_0p129": true,
+        "flag_w0wa_desy5_fc_0p126": true,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R26",
+      "lightest_eV": null,
+      "ordering": "IO",
+      "sum_eV": 0.177
+    },
+    {
+      "cosmology": "DE",
+      "expect": "UNRESOLVED_DE",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": true,
+        "flag_w0wa_desy5_degenerate_0p129": true,
+        "flag_w0wa_desy5_fc_0p126": true,
+        "flag_w0wa_fc_0p177": true,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R27",
+      "lightest_eV": null,
+      "ordering": "IO",
+      "sum_eV": 0.1771
+    },
+    {
+      "cosmology": "DE",
+      "expect": "MARGINAL_OSC",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": false,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": false,
+        "flag_w0wa_desy5_fc_0p126": false,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": false
+      },
+      "id": "R28",
+      "lightest_eV": null,
+      "ordering": "NO",
+      "sum_eV": 0.058
+    },
+    {
+      "cosmology": "DE",
+      "expect": "MARGINAL_OSC",
+      "flags": {
+        "flag_fc_0p053": true,
+        "flag_lcdm_degenerate_0p0642": true,
+        "flag_w0wa_degenerate_0p163": false,
+        "flag_w0wa_desy5_degenerate_0p129": false,
+        "flag_w0wa_desy5_fc_0p126": false,
+        "flag_w0wa_fc_0p177": false,
+        "flag_wcdm_desy5_degenerate_0p0586": true
+      },
+      "id": "R29",
+      "lightest_eV": null,
+      "ordering": "IO",
+      "sum_eV": 0.0985
+    }
+  ],
+  "rules": {
+    "boundaries": "All comparisons are strict as written. A sum equal to the survival edge (0.101 eV NO, 0.133 eV IO), or a lightest mass equal to the lightest kill edge (0.023 eV NO, 0.024 eV IO), gives UNRESOLVED_CONTACT: the limits are strict upper bounds, so the point neither survives nor is killed (D28). A sum equal to the kill edge (0.105 eV NO, 0.135 eV IO) is not killed and stays UNRESOLVED_CONVENTION. A sum equal to the 3-sigma floor is MARGINAL_OSC; a sum equal to the central floor is not MARGINAL. Examples: sum 0.101 (NO) is UNRESOLVED_CONTACT; sum 0.105 (NO) is UNRESOLVED_CONVENTION; sum 0.1051 (NO) is KILLED_OSC_95; sum 0.100 (NO) with no lightest mass survives; lightest 0.024 (IO) with sum 0.100 is UNRESOLVED_CONTACT, not a kill.",
+    "box_range": "Rule B (box range; used by classify_interval and classify_joint only). For a scalar lightest mass x >= 0 the sums attainable in the 3-sigma product box form the closed interval [S_min(x), S_max(x)], where S_NO(x; a, b) = x + sqrt(x^2 + a) + sqrt(x^2 + b) and S_IO(x; c, a) = x + sqrt(x^2 + c) + sqrt(x^2 + c - a). NO: S_min = S_NO(x; a_lo, b_lo) and S_max = S_NO(x; a_hi, b_hi). IO: S_min = S_IO(x; c_lo, a_hi) and S_max = S_IO(x; c_hi, a_lo). Here a is Delta m^2_21 in [6.92, 8.05] x 1e-5 eV^2, b is NO Delta m^2_31 in [2.451, 2.578] x 1e-3 eV^2 and c is IO |Delta m^2_32| in [2.421, 2.547] x 1e-3 eV^2 (NuFIT 6.0 IC24 with SK-atm, 3 sigma). Each sum is monotone in each splitting (A7), so the corners are the extrema (T5).",
+    "evaluation_order": [
+      "1. Validate. ordering in {NO, IO}; cosmology in {LCDM, DE}; sum_eV and lightest_eV (if given) are Decimal or finite decimal strings; a float or bool raises TypeError; NaN, an infinity, a negative value, a non-decimal string, or sum_eV below 3 x lightest_eV raises ValueError. Never return a disposition for invalid input.",
+      "2. If sum_eV < floor_box3 -> FAIL_OSC.",
+      "3. If sum_eV < floor_central -> MARGINAL_OSC (box edge; no survival credit).",
+      "4. If cosmology is DE -> UNRESOLVED_DE (no oscillation-prior ceiling is registered for DE; D17).",
+      "5. If sum_eV > kill_sum, or lightest_eV is given and lightest_eV > kill_lightest -> KILLED_OSC_95.",
+      "6. If sum_eV = survival_edge, or lightest_eV is given and lightest_eV = kill_lightest -> UNRESOLVED_CONTACT.",
+      "7. If sum_eV > survival_edge -> UNRESOLVED_CONVENTION (the buffer includes the kill edge).",
+      "8. Otherwise -> SURVIVES_OSC_LCDM (sum_eV < survival_edge, and lightest_eV, if given, < kill_lightest)."
+    ],
+    "flags": "independent of the disposition, set when sum_eV is strictly above the threshold; flags never kill",
+    "interval": "classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest_eV=None): both endpoints are validated by rule 1, and the call raises if sum_lo > sum_hi. If lightest_eV is given and [sum_lo, sum_hi] does not meet the box range of rule B at that lightest mass (sum_hi < S_min or sum_lo > S_max), it returns UNRESOLVED_INTERVAL: the interval has no box point at that lightest mass, and it is not clipped. Otherwise it returns the point disposition at sum_lo when that equals the point disposition at sum_hi, and UNRESOLVED_INTERVAL when they differ. This is sound because, for fixed ordering, cosmology and lightest mass, the point dispositions are contiguous in sum (T13), so equal endpoints fix every sum in the interval.",
+    "joint": "classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi): if lightest_lo < lightest_hi it returns UNRESOLVED_INTERVAL (no joint rule is registered; OL15). If lightest_lo = lightest_hi it returns classify_interval at that lightest mass."
+  },
+  "sources": {
+    "desi_dr2": {
+      "baseline_cmb": {
+        "alternatives": {
+          "L-H_lcdm_degenerate_eV": {
+            "use": "no ceiling (OL4)",
+            "value": 0.0774,
+            "where": "Table II, p. 16"
+          },
+          "plik_lcdm_degenerate_eV": {
+            "use": "no ceiling (OL4)",
+            "value": 0.0691,
+            "where": "p. 15 text; Table II, p. 16"
+          }
+        },
+        "text": "The baseline CMB dataset includes the low-\u2113 SimAll and Commander likelihoods [53] and the high-\u2113 CamSpec likelihood [126] for Planck and CMB lensing reconstruction from Planck PR4 and ACT [54\u201356].",
+        "where": "Table II caption, p. 16; the same combination is listed on p. 12"
+      },
+      "citation": "DESI Collaboration (Elbers et al.), arXiv:2503.14744v3, revised 7 Oct 2025",
+      "cross_checks": [
+        "p. 13: the degenerate approximation is clearly incompatible with the non-zero squared mass differences",
+        "p. 13: oscillation lower limits quoted as sum >= 0.059 eV (NO) and >= 0.10 eV (IO); p. 23 quotes sum > 0.059 eV for NO",
+        "p. 13: the 0.129 eV w0waCDM bound with DESY5 remains consistent with the oscillation lower limit for both orderings",
+        "p. 15 text gives m_nu < 0.133 eV for w0waCDM with DESY5 and CamSpec; Table II and Eq. (17) give 0.129 eV (OL13)",
+        "p. 15: plik gives m_nu < 0.0691 eV and CamSpec m_nu < 0.0642 eV for LCDM with BAO; the baseline is CamSpec",
+        "p. 14: the DR1 approximation's posteriors 'agree well in the tail', and the paper calls the approximate limits accurate (D27)",
+        "p. 15 text gives m_nu < 0.133 eV for w0waCDM with DESY5 and CamSpec; Table II and Eq. (17) give 0.129 eV (OL13)"
+      ],
+      "page_convention": "printed page numbers of the PDF",
+      "values": {
+        "feldman_cousins_95_eV": {
+          "use": "flag only",
+          "value": 0.053,
+          "where": "Eq. (29), p. 17; abstract p. 3"
+        },
+        "lcdm_degenerate_bao_cmb_eV": {
+          "use": "flag only",
+          "value": 0.0642,
+          "where": "Eq. (15), p. 12; Table II caption, p. 16"
+        },
+        "lcdm_free_neff_eV": {
+          "use": "out of scope (A2)",
+          "value": 0.0741,
+          "where": "Eq. (19), p. 13"
+        },
+        "lightest_IO_95_eV": {
+          "use": "kill when the lightest mass is supplied",
+          "value": 0.024,
+          "where": "Eq. (23), p. 14"
+        },
+        "lightest_NO_95_eV": {
+          "use": "kill when the lightest mass is supplied",
+          "value": 0.023,
+          "where": "Eq. (22), p. 14"
+        },
+        "m_nu_eff_eV": {
+          "use": "not a ceiling; allowed negative",
+          "value": -0.101,
+          "where": "pp. 20, 25, 27, 28"
+        },
+        "p_NO_given_data": {
+          "use": "not used",
+          "value": 0.91,
+          "where": "Eq. (24), p. 14"
+        },
+        "sum_IO_95_dr1_hard_prior_eV": {
+          "provenance_v2_2": "Eq. (28), p. 14: DR1 degenerate-spectrum approximation with the hard prior sum >= 0.10 eV; the paper says its posteriors agree well in the tail. Kill-side ceiling (D27).",
+          "use": "kill edge (sum only)",
+          "value": 0.135,
+          "where": "Eq. (28), p. 14; prior cut at sum >= 0.10 eV"
+        },
+        "sum_IO_95_full_analysis_eV": {
+          "provenance_v2_2": "Eq. (27), p. 14: full analysis with the oscillation parametrization of Eq. (21); the oscillation floor is built in. Survival-side ceiling (D27).",
+          "use": "survival edge",
+          "value": 0.133,
+          "where": "Eq. (27), p. 14"
+        },
+        "sum_NO_95_dr1_hard_prior_eV": {
+          "provenance_v2_2": "Eq. (26), p. 14: DR1 degenerate-spectrum approximation with the hard prior sum >= 0.059 eV; the paper says its posteriors agree well in the tail. Kill-side ceiling (D27).",
+          "use": "kill edge (sum only)",
+          "value": 0.105,
+          "where": "Eq. (26), p. 14; prior cut at sum >= 0.059 eV"
+        },
+        "sum_NO_95_full_analysis_eV": {
+          "provenance_v2_2": "Eq. (25), p. 14: full analysis with the oscillation parametrization of Eq. (20); the oscillation floor is built in. Survival-side ceiling (D27).",
+          "use": "survival edge",
+          "value": 0.101,
+          "where": "Eq. (25), p. 14"
+        },
+        "w0wa_degenerate_bao_cmb_eV": {
+          "use": "flag only",
+          "value": 0.163,
+          "where": "Table II, p. 16; p. 28"
+        },
+        "w0wa_degenerate_desy5_eV": {
+          "use": "flag only",
+          "value": 0.129,
+          "where": "Eq. (17), p. 13"
+        },
+        "w0wa_fc_bao_cmb_eV": {
+          "use": "flag only",
+          "value": 0.177,
+          "where": "Table III, p. 19 (w0waCDM, DESI DR2 BAO+CMB, Feldman-Cousins 95 percent); p. 28 text (frequentist upper limit, only slightly higher than the Bayesian 0.163 eV)"
+        },
+        "w0wa_fc_desy5_eV": {
+          "use": "flag only",
+          "value": 0.126,
+          "where": "Table III, p. 19 (w0waCDM, DESI DR2 BAO+CMB+DESY5, Feldman-Cousins 95 percent); p. 19 text"
+        },
+        "wcdm_degenerate_desy5_eV": {
+          "use": "flag only",
+          "value": 0.0586,
+          "where": "Eq. (16), p. 13"
+        }
+      },
+      "verified_on": "full text of the v3 PDF, 34 pages, pdftotext -layout: pages 3, 12-17 read at the cited passages; pages 18-34 grep-checked for oscillation, ordering, w0wa and Feldman-Cousins lines. The PDF is held in scratch as untrusted data; v2.1 additions read at the cited lines: Table III p. 19 and text p. 28; Eq. (17) p. 13; p. 15 text; Table II caption p. 16; CMB list p. 12; v2.2: p. 14 read in full (Eqs. 20 to 28, the DR1 approximation statement, Eqs. 22 and 23); Eq. (17) p. 13; p. 15 text; Table II p. 16; Table III p. 19; p. 28 text"
+    },
+    "euclid_2024": {
+      "citation": "Euclid preparation: sensitivity to neutrino parameters, arXiv:2405.06047v1",
+      "fiducial_sum_meV": 60,
+      "fiducial_where": "pp. 2, 20, 25, 28 (also pp. 18, 38, 40 in the appendix)",
+      "forecast_meV": [
+        {
+          "case": "Euclid primary probes alone, LCDM + m_nu",
+          "sigma_meV": 56,
+          "where": "p. 2"
+        },
+        {
+          "case": "Euclid + Planck, 2.6 sigma evidence",
+          "sigma_meV": 23,
+          "where": "pp. 2, 25"
+        }
+      ],
+      "role": "source record only; not used (D19, D23); a forecast assumption, not a bound",
+      "verified_on": "primary PDF text read at the cited lines, pp. 2, 18, 20, 25, 28, 38, 40"
+    },
+    "nufit6": {
+      "IC24_SKatm": {
+        "IO_dm2_32_e3_eV2": {
+          "best": -2.484,
+          "sigma1_minus": 0.02,
+          "sigma1_plus": 0.02,
+          "sigma3_max": -2.421,
+          "sigma3_min": -2.547
+        },
+        "NO_dm2_31_e3_eV2": {
+          "best": 2.513,
+          "sigma1_minus": 0.019,
+          "sigma1_plus": 0.021,
+          "sigma3_max": 2.578,
+          "sigma3_min": 2.451
+        }
+      },
+      "citation": "NuFIT 6.0 three-flavour global analysis, arXiv:2410.05380v2, Table 1 (Section 2)",
+      "dm2_21_e5_eV2": {
+        "best": 7.49,
+        "sigma1_minus": 0.19,
+        "sigma1_plus": 0.19,
+        "sigma3_max": 8.05,
+        "sigma3_min": 6.92
+      },
+      "inherited_from": "design_gate.json (v1), values unchanged; not re-verified in v2",
+      "primary_variant": "IC24 with SK-atm",
+      "sensitivity_variant": "IC19 without SK-atm (no paper counterpart; sensitivity only)"
+    }
+  },
+  "status": "FROZEN_BEFORE_V2_CODE",
+  "supersedes": {
+    "amended_in_v2_2": [
+      "provenance of Eqs. (25) to (28) restated; the labels truncated and untruncated are retired; source keys renamed to full_analysis and dr1_hard_prior with values unchanged (D27; OL2)",
+      "A8 restated (D27, D28); A10 added (D31)",
+      "contact rule: UNRESOLVED_CONTACT at the survival edge and at the lightest kill edge; rows R06, R18 and R19 change (D28)",
+      "interval contract: rule B box range; fail closed on an empty box range and on joint lightest intervals; no clipping (D29; OL9, OL15)",
+      "rows R28 and R29 added (D30); derived_expected.values_decimal adds six 60-digit NO extrema (D30)",
+      "numerics: Decimal throughout; float and bool inputs rejected (D31)",
+      "compute: board 668 headroom gate replaces the 1-minute load guard (D31)",
+      "e_schema_status_map added (D32)",
+      "tests T1 to T17 and mutants M1 to M18 rewritten"
+    ],
+    "chain": [
+      "design_gate.json (v1, sha256 06ddf1e0448af085d59ab88b54b69dfcbf8bf6de333f0d526509f97fdcd904b1)",
+      "design_gate_v2.json (v2, sha256 0591f47cae06190bdddfe7bcbd6017548c2286f2f32633012973bc3e252f23f4)",
+      "design_gate_v2_1.json (v2.1, sha256 f8f606d0690e1cc8fce12efcc4d00fa78c908f0c1921c7a7a37efad15f5ef417)"
+    ],
+    "gate": "exploratory/wave25_E_cosmo_numass/design_gate_v2_1.json",
+    "kept_unedited_as_provenance": [
+      "design_gate.json",
+      "reproduce.py",
+      "test_e_cosmo.py",
+      "results/e_cosmo_numass_results.json",
+      "handoff.json",
+      "design_gate_v2.json",
+      "design_gate_v2_1.json"
+    ],
+    "sha256": "f8f606d0690e1cc8fce12efcc4d00fa78c908f0c1921c7a7a37efad15f5ef417",
+    "unchanged_from_v2_1": [
+      "thresholds (pinned values)",
+      "flags and the flag set",
+      "sources.nufit6 and sources.euclid_2024",
+      "rows R01 to R27 except R06, R18 and R19",
+      "assumptions A1 to A7 and A9",
+      "open limits OL1, OL3 to OL8 and OL10 to OL14",
+      "decisions D15 to D26, with D27 restating the provenance of D15 and D28 amending its boundary behaviour"
+    ],
+    "withdrawn": "handoff.json must not be consumed (it carries the withdrawn 4.249 meV and empty-IO claims)"
+  },
+  "tests_planned": [
+    "T1 (derived values): reproduce_v2.py recomputes the 16 values of derived_expected.values and the 6 strings of derived_expected.values_decimal from the v1 inputs in 60-digit Decimal arithmetic; each agrees to 1e-12. The six NO extrema agree with the board 836 values to 1e-12.",
+    "T2 (rows): all 29 rows R01 to R29 match their expected disposition and all seven flags. R06, R18 and R19 read UNRESOLVED_CONTACT (SURVIVES_OSC_LCDM in v2.1); R28 and R29 read MARGINAL_OSC.",
+    "T3 (achievability): each row with a lightest mass (R06, R10, R11, R12, R19, R22) satisfies S_min(x) <= sum <= S_max(x) for its ordering under rule B.",
+    "T4 (bisection): the four lightest-mass ceilings (lightest_max_NO_at_0p101_eV, lightest_max_NO_at_0p105_eV, lightest_max_IO_at_0p133_eV, lightest_max_IO_at_0p135_eV) satisfy S(x) <= bound < S(x + 1e-12) for the central sum S; the bisection tolerance is 1e-13 eV (D12).",
+    "T5 (monotonicity): on a 9 x 9 grid of (a, b) inside the NO 3-sigma ranges and of (c, a) inside the IO ranges, and at lightest masses 0, 0.020 and 0.024 eV, the NO sum increases in a and b, the IO sum increases in c and decreases in a, the grid extrema equal the corners of rule B, and the zero-lightest sums equal the floors.",
+    "T6 (input guards): bool, float, NaN, +inf, -inf, a non-decimal string, a negative sum or lightest mass, an unknown ordering or cosmology, and a sum below 3 x lightest each raise (TypeError for bool and float; ValueError otherwise); Decimal and finite decimal-string inputs are accepted.",
+    "T7 (strict JSON): the gate and the handoff parse with parse_constant rejecting NaN and infinities and object_pairs_hook rejecting duplicate keys; each file equals its canonical form (sort_keys, indent 2, ensure_ascii, allow_nan=False).",
+    "T8 (regeneration): regenerating the outputs in a temporary copy is byte-identical to the committed results and handoff.",
+    "T9 (pins): design_gate.json (sha256 06ddf1e0448af085d59ab88b54b69dfcbf8bf6de333f0d526509f97fdcd904b1), design_gate_v2.json (sha256 0591f47cae06190bdddfe7bcbd6017548c2286f2f32633012973bc3e252f23f4) and design_gate_v2_1.json (sha256 f8f606d0690e1cc8fce12efcc4d00fa78c908f0c1921c7a7a37efad15f5ef417) keep their sha256; the sha256 of design_gate_v2_2.json is recorded in handoff_v2.json.",
+    "T10 (banned token): the banned token, matched case-insensitively, is absent from folder names, file names and file contents in the lane and the mirror.",
+    "T11 (handoff): the headline in handoff_v2.json equals the headline in the results file; editing one leaf of the parsed handoff changes the parsed object.",
+    "T12 (redundancy and sliver): the NO box minimum sum at lightest 0.023 eV is 0.102047503739 eV, above 0.101 eV, so no box point with lightest above 0.023 eV has sum at or below 0.101 eV and the NO lightest limit does not bind NO survival (D20). The IO box minimum sum at lightest 0.024 eV is 0.132749492204 eV, below 0.133 eV, and the IO lightest limit binds survival only for lightest masses in (0.024, 0.024132911624] eV, the pinned IO_sliver value.",
+    "T13 (interval grid): for each ordering and cosmology, and for scalar lightest masses none, 0.0225, 0.023 and 0.024 eV, over the grid of multiples of 0.001 eV in [0, 0.200] eV plus the four box floors, every pair s_lo <= s_hi with s_lo >= 3 x lightest: classify_interval returns UNRESOLVED_INTERVAL when the interval misses the box range (lightest given) or when the grid labels on [s_lo, s_hi] are not all equal, and the shared label otherwise. The point labels form one contiguous run per label in each combination (FAIL_OSC, MARGINAL_OSC, then SURVIVES_OSC_LCDM or UNRESOLVED_DE, UNRESOLVED_CONTACT, UNRESOLVED_CONVENTION, KILLED_OSC_95).",
+    "T14 (flag strictness): the flags of R24 to R27 follow the strict rule; flag_w0wa_desy5_fc_0p126 is off at 0.126 eV and on at 0.1261 eV, and flag_w0wa_fc_0p177 is off at 0.177 eV and on at 0.1771 eV.",
+    "T15 (contact rule): sum 0.101 (NO) and 0.133 (IO) give UNRESOLVED_CONTACT; sum 0.105 (NO) and 0.135 (IO) give UNRESOLVED_CONVENTION; sum 0.100 with lightest 0.023 (NO) and sum 0.100 with lightest 0.024 (IO) give UNRESOLVED_CONTACT; lightest 0.0231 (NO) and 0.0241 (IO) give KILLED_OSC_95; sums 0.1011 (NO) and 0.1331 (IO) give UNRESOLVED_CONVENTION.",
+    "T16 (numerics): the thresholds and row sums parse as Decimal; a float input raises TypeError; the decimal string '0.101' (NO, LCDM) gives UNRESOLVED_CONTACT; the float 0.1 + 0.001 raises TypeError, because it is a float and not the exact decimal 0.101.",
+    "T17 (interval and joint fixtures, board 836 confirmed by board 874): (a) NO LCDM sum [0.100, 0.102] at lightest 0.022 gives UNRESOLVED_INTERVAL, with endpoints SURVIVES_OSC_LCDM and UNRESOLVED_CONVENTION; (b) joint lightest [0.020, 0.024] x sum [0.100, 0.102] gives UNRESOLVED_INTERVAL, and none of the four corners is box-feasible; (c) joint lightest [0.020, 0.021] x sum [0.100, 0.1005] gives UNRESOLVED_INTERVAL, although all four corners read SURVIVES_OSC_LCDM and S_max(0.021) = 0.098781801965 eV leaves no box point; (d) NO LCDM sum [0.0990, 0.0995] at lightest 0.020 gives UNRESOLVED_INTERVAL, because S_max(0.020) = 0.096491364815 eV is below 0.0990 eV."
+  ],
+  "thresholds": {
+    "IO": {
+      "floor_box3": 0.09758237272825773,
+      "floor_central": 0.09892232664659655,
+      "kill_lightest": 0.024,
+      "kill_sum": 0.135,
+      "survival_edge": 0.133
+    },
+    "NO": {
+      "floor_box3": 0.057826228915180425,
+      "floor_central": 0.05878431004734465,
+      "kill_lightest": 0.023,
+      "kill_sum": 0.105,
+      "survival_edge": 0.101
+    }
+  }
+}

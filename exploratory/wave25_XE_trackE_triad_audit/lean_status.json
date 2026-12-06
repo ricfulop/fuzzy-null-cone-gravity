@@ -1,0 +1,88 @@
+{
+  "axioms_subset_allowed": true,
+  "axioms_used": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "errors_count": 0,
+  "exit_code": 0,
+  "imports": [],
+  "lean_file": "TrackETriadAudit.lean",
+  "lean_file_sha256": "a94234b92e17a36fae1a02c96fee51028d5bea2767c80ac22f481ff49677f19e",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mutations": [
+    {
+      "exit_code": 1,
+      "id": "M1_thermal_6_above_0p17",
+      "rejected": true
+    },
+    {
+      "exit_code": 1,
+      "id": "M2_ew_crossover_410_above",
+      "rejected": true
+    },
+    {
+      "exit_code": 1,
+      "id": "M3_e1a_equals_e1b_boundary",
+      "rejected": true
+    },
+    {
+      "exit_code": 1,
+      "id": "M4_dune_true_crosses",
+      "rejected": true
+    },
+    {
+      "exit_code": 1,
+      "id": "M5_yoo_helicity_zero",
+      "rejected": true
+    },
+    {
+      "exit_code": 1,
+      "id": "M6_kk_reverse_triangle_bad_budget",
+      "rejected": true
+    },
+    {
+      "exit_code": 1,
+      "id": "M7_verdict_fail_confirmed",
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 7,
+  "mutations_total": 7,
+  "native_decide_count": 0,
+  "pass": true,
+  "probe": "P4_lean_formalization",
+  "probe_grade": "VERIFIED_PASS",
+  "pure_init": true,
+  "sorry_count": 0,
+  "theorem_count": 24,
+  "theorems": [
+    "thermal_cube_mono_count",
+    "thermal_cube_strict_mono_count",
+    "thermal_cube_mono_dilution",
+    "thermal_cube_mono_entropy",
+    "thermal_interval_soundness",
+    "act_p_act_lb_6_below_7_above",
+    "act_p_act_5_below_6_above",
+    "act_planck_lb_13_below_14_above",
+    "act_seven_diluted_2x_below",
+    "ew_crossover_flips_six_scalars",
+    "forecast_cutoffs_cmbs4_so",
+    "width_order_reversal",
+    "fourth_root_mass_scaling",
+    "e1a_mass_gain_brackets",
+    "yoo_helicity_incoherent_nonneg",
+    "e1a_vs_e1b_boundary_divergence",
+    "dune_channel_swap_flips_control",
+    "two_shell_total_chi2_nonneg",
+    "two_shell_perp_envelope_universal",
+    "two_shell_sharpness_attainment",
+    "reverse_triangle_omission_budget",
+    "birge_variance_inflation_direction",
+    "kk_3shell_counterexample",
+    "overall_verdict_all_five_reachable"
+  ],
+  "warnings": [],
+  "warnings_count": 0
+}

@@ -1,0 +1,61 @@
+{
+  "axioms_by_theorem": {
+    "PhaseDensityAudit.d2_verdict_reachability_and_flip": [],
+    "PhaseDensityAudit.negative_mixture_origin_unimodal": [],
+    "PhaseDensityAudit.negative_mixture_shift_in_negative_cosine_band": [],
+    "PhaseDensityAudit.pure_gaussian_exact_root_symmetry": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PhaseDensityAudit.quartic_ols_det_pos": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PhaseDensityAudit.spark_guard_exact_threshold_allows": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PhaseDensityAudit.spark_guard_one_kib_under_backs_off": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PhaseDensityAudit.tilted_gaussian_complete_square": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "axioms_used": [
+    "Quot.sound",
+    "propext"
+  ],
+  "file": "PhaseDensityAudit.lean",
+  "lean_version": "4.36.0",
+  "live_mutations_rejected": 4,
+  "mutations": [
+    {
+      "exit_code": 1,
+      "name": "M1_wrong_unimodal_threshold",
+      "rejected": true
+    },
+    {
+      "exit_code": 1,
+      "name": "M2_wrong_cosine_band",
+      "rejected": true
+    },
+    {
+      "exit_code": 1,
+      "name": "M3_wrong_verdict_flip",
+      "rejected": true
+    },
+    {
+      "exit_code": 1,
+      "name": "M4_wrong_spark_guard_boundary",
+      "rejected": true
+    }
+  ],
+  "native_decide_count": 0,
+  "pure_init": true,
+  "sorry_count": 0,
+  "theorem_count": 8,
+  "warnings": 0
+}

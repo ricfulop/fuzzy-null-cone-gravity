@@ -1,0 +1,107 @@
+{
+  "axioms_by_theorem": {
+    "HmrvTailAudit.thm01_phi_expansion_matches_348": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HmrvTailAudit.thm02_normalization_and_beta_cancellation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HmrvTailAudit.thm03_mu4_pole_moment_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HmrvTailAudit.thm04_residue_344_exact": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HmrvTailAudit.thm05_exact_bessel_struve_cancellation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HmrvTailAudit.thm06_exact_mellin_and_Q_J0_J1_coefficients": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HmrvTailAudit.thm07_bessel_ode_remainder_E5_exact": [],
+    "HmrvTailAudit.thm08_endpoint_asymptotics_9_11_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HmrvTailAudit.thm09_swift_pyrite_c13_slip_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HmrvTailAudit.thm10_linearity_and_threshold_monotonicity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "HmrvTailAudit.thm11_threshold_ordering_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HmrvTailAudit.thm12_verdict_reduction_soundness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "file": "HmrvTailAudit.lean",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mutations": [
+    {
+      "id": "M1_phi348_coeff_shift",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M2_ode_remainder_45_to_44",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M3_c13_coefficient_shift",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M4_threshold_ordering_flip",
+      "rejected": true,
+      "returncode": 1
+    }
+  ],
+  "mutations_rejected": 4,
+  "mutations_tested": 4,
+  "pure_init_only": true,
+  "schema": "wave25_X_A1_hmrv_lean_status_v1",
+  "status": "PASS",
+  "theorem_count": 12,
+  "theorems": [
+    "HmrvTailAudit.thm01_phi_expansion_matches_348",
+    "HmrvTailAudit.thm02_normalization_and_beta_cancellation",
+    "HmrvTailAudit.thm03_mu4_pole_moment_formula",
+    "HmrvTailAudit.thm04_residue_344_exact",
+    "HmrvTailAudit.thm05_exact_bessel_struve_cancellation",
+    "HmrvTailAudit.thm06_exact_mellin_and_Q_J0_J1_coefficients",
+    "HmrvTailAudit.thm07_bessel_ode_remainder_E5_exact",
+    "HmrvTailAudit.thm08_endpoint_asymptotics_9_11_13",
+    "HmrvTailAudit.thm09_swift_pyrite_c13_slip_witness",
+    "HmrvTailAudit.thm10_linearity_and_threshold_monotonicity",
+    "HmrvTailAudit.thm11_threshold_ordering_certificate",
+    "HmrvTailAudit.thm12_verdict_reduction_soundness"
+  ],
+  "warnings_count": 0
+}

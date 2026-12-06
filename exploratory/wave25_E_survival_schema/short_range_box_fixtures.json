@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "scope": "Synthetic conformance cases for a matched attractive single Yukawa term. No classification here is a physical model prediction.",
+  "reference": {
+    "branch_commit": "ff70da484d1c39cc1e53e0f007935c354831edcb",
+    "handoff": "wave25-E-short-range-gravity-v3-2026-12-04/handoff.json",
+    "likelihood_convention": "abs_alpha",
+    "construction": "gaussian_window_2sigma",
+    "positive_alpha_is_attractive": true,
+    "confidence_percent_reported": 95,
+    "alpha_lower": 1,
+    "alpha_lower_inclusive": true,
+    "range_lower_um": 38.6,
+    "range_lower_inclusive": false,
+    "range_upper_um": 100,
+    "range_upper_inclusive": true
+  },
+  "cases": [
+    {"id": "large_alpha_short_range", "alpha": [5, 5], "range_um": [20, 20], "expected": "disjoint"},
+    {"id": "large_alpha_in_window", "alpha": [5, 5], "range_um": [40, 40], "expected": "contained"},
+    {"id": "open_boundary_touch_only", "alpha": [5, 5], "range_um": [20, 38.6], "expected": "disjoint"},
+    {"id": "open_boundary_point", "alpha": [1, 1], "range_um": [38.6, 38.6], "expected": "disjoint"},
+    {"id": "open_boundary_straddle", "alpha": [5, 5], "range_um": [38.6, 50], "expected": "partial_overlap"},
+    {"id": "closed_upper_point", "alpha": [1, 1], "range_um": [100, 100], "expected": "contained"},
+    {"id": "closed_upper_touch_and_straddle", "alpha": [1, 1], "range_um": [100, 120], "expected": "partial_overlap"},
+    {"id": "above_use_window", "alpha": [1, 1], "range_um": [100.001, 120], "expected": "disjoint"},
+    {"id": "weak_inside_wavelength_window", "alpha": [0.01, 0.01], "range_um": [50, 50], "expected": "disjoint"},
+    {"id": "weak_box_alpha_touch", "alpha": [0.99, 1], "range_um": [50, 50], "expected": "partial_overlap"},
+    {"id": "closed_alpha_lower_box", "alpha": [1, 2], "range_um": [50, 50], "expected": "contained"},
+    {"id": "both_axes_straddle", "alpha": [0.99, 2], "range_um": [38.6, 120], "expected": "partial_overlap"}
+  ],
+  "schema_dispositions": {
+    "contained": "published_single_yukawa_exclusion",
+    "disjoint": "open_not_excluded_by_bounded_window",
+    "partial_overlap": "unresolved"
+  },
+  "precondition_failures": {
+    "missing_apparatus_match": "TEMPLATE_CHECK_REQUIRED",
+    "signed_positive_convention": "TEMPLATE_CHECK_REQUIRED",
+    "unresolved_tower": "TEMPLATE_CHECK_REQUIRED"
+  }
+}

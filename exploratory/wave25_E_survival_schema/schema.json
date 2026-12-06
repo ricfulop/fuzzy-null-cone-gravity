@@ -1,0 +1,383 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fuzzy-null-cone-gravity:wave25:day0-survival-filter:3",
+  "title": "Wave 25 Link 4 Day-0 Survival Filter v3",
+  "description": "Evidence-bearing envelope for model-class-specific Link 4 corridors. Semantic rule version 3.3.18 replays the pinned axiverse evaluator with conservative interval inputs, exact rational QCD thresholds, and explicitly identified exact rational direct-route BHSR exclusions with named witnesses and strict applicability/scope guards; every candidate axiverse screen record must be linked from the axiverse corridor and bound to its declared subcorridor, while axiverse assessments are limited to current-exclusion checks. A future check may reuse only the same validated current-exclusion record, independent of check order. Exact OPEN results may omit typed evidence only when no candidate axiverse screen exists. Supplied evidence uses status-specific claims and decisive results require it. Decisive identities and out-of-scope rows must be candidate-specific and evidenced; self-declared non-applicable axiverse subcorridors cannot support compatibility. Unreplayed nested mass/coupling payloads cannot support survives_day0; only exact raw top-level registered scalar axiverse subcorridor paths retain owner replay; traversal still scans every nested container. Mode detection uses per-row mass/coupling fields and recognized aliases, without combining sibling rows or normalizing shadow paths into the scalar allowlist. Explicit ledger keys and BHSR, axion, or superradiance mode/spectrum/ledger references in every corridor evidence record cannot support survives_day0. Short-range verdicts are bound to exact candidate coordinates and closed single-term fields; both supplied wavelength endpoints are checked for non-positivity before partial-coverage classification. Scientific limits are supplied by corridor owners; this schema does not invent or combine them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "candidate", "protocol", "corridors", "aggregate", "limitations"],
+  "properties": {
+    "schema_version": {"const": 3},
+    "candidate": {"$ref": "#/$defs/candidate"},
+    "protocol": {"$ref": "#/$defs/protocol"},
+    "corridors": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {"$ref": "#/$defs/corridor"}
+    },
+    "aggregate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "rule_version", "required_corridors"],
+      "properties": {
+        "status": {"enum": ["excluded", "survives_day0", "unresolved"]},
+        "rule_version": {"const": "3.3.18"},
+        "required_corridors": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/corridor_id"}
+        },
+        "exclusion_reasons": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "$defs": {
+    "corridor_id": {
+      "enum": [
+        "proton_decay",
+        "primordial_r_and_axion_isocurvature",
+        "thermal_axiverse_delta_neff",
+        "axiverse_fa_and_superradiance",
+        "bao_and_neutrino_mass",
+        "short_range_gravity"
+      ]
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "model_class", "class_scope", "parameters", "parameter_digest_algorithm", "parameter_set_sha256"],
+      "properties": {
+        "candidate_id": {"type": "string", "minLength": 1},
+        "model_class": {"type": "string", "minLength": 1},
+        "class_scope": {"type": "string", "minLength": 1},
+        "parameters": {"type": "object"},
+        "parameter_digest_algorithm": {"const": "exact_decimal_tagged_json_v1"},
+        "short_range_template": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["template_id", "term_count", "evidence_id"],
+          "properties": {
+            "template_id": {"enum": ["single_attractive_yukawa", "multiple_yukawa_terms", "other", "unknown"]},
+            "term_count": {"type": "integer", "minimum": 1},
+            "evidence_id": {"type": "string", "minLength": 1}
+          }
+        },
+        "parameter_set_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assessment_date", "assessor", "errata_snapshot", "source_commit"],
+      "properties": {
+        "assessment_date": {"type": "string", "format": "date"},
+        "assessor": {"type": "string", "minLength": 1},
+        "errata_snapshot": {"type": "string", "pattern": "^1-[0-9]+$"},
+        "source_commit": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"}
+      }
+    },
+    "corridor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["corridor_id", "owner", "version", "required", "applicability", "status", "scope", "checks", "evidence"],
+      "properties": {
+        "corridor_id": {"$ref": "#/$defs/corridor_id"},
+        "owner": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "required": {"const": true},
+        "applicability": {"enum": ["in_scope", "out_of_scope", "unknown"]},
+        "status": {"enum": ["compatible", "incompatible", "unresolved", "not_applicable"]},
+        "scope": {"type": "string", "minLength": 1},
+        "scope_reason": {"type": "string", "minLength": 1},
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/check"}
+        },
+        "evidence": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/evidence"}
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"applicability": {"const": "out_of_scope"}}, "required": ["applicability"]},
+          "then": {"required": ["scope_reason"], "properties": {"status": {"const": "not_applicable"}}}
+        },
+        {
+          "if": {"properties": {"applicability": {"const": "unknown"}}, "required": ["applicability"]},
+          "then": {"properties": {"status": {"const": "unresolved"}}}
+        },
+        {
+          "if": {"properties": {"status": {"enum": ["compatible", "incompatible"]}}, "required": ["status"]},
+          "then": {"properties": {"evidence": {"minItems": 1}}}
+        }
+      ]
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["check_id", "purpose", "status", "description", "assumptions"],
+      "properties": {
+        "check_id": {"type": "string", "minLength": 1},
+        "purpose": {"enum": ["current_exclusion", "future_sensitivity"]},
+        "status": {"enum": ["compatible", "incompatible", "unresolved", "not_applicable", "projected_test_priority", "beyond_projected_sensitivity", "open_not_excluded_by_bounded_window"]},
+        "description": {"type": "string", "minLength": 1},
+        "assumptions": {"type": "array", "items": {"type": "string"}},
+        "comparison": {"$ref": "#/$defs/comparison"},
+        "box_exclusion": {"$ref": "#/$defs/yukawa_box_exclusion"},
+        "axiverse_assessment": {"$ref": "#/$defs/axiverse_assessment"},
+        "unresolved_reason": {"type": "string", "minLength": 1},
+        "evidence_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"purpose": {"const": "current_exclusion"}}, "required": ["purpose"]},
+          "then": {
+            "properties": {"status": {"enum": ["compatible", "incompatible", "unresolved", "not_applicable", "open_not_excluded_by_bounded_window"]}},
+            "allOf": [
+              {
+                "if": {"properties": {"status": {"enum": ["compatible", "incompatible"]}}, "required": ["status"]},
+                "then": {
+                  "required": ["evidence_ids"],
+                  "properties": {"evidence_ids": {"minItems": 1}},
+                  "anyOf": [{"required": ["comparison"]}, {"required": ["box_exclusion"]}, {"required": ["axiverse_assessment"]}]
+                }
+              }
+            ]
+          },
+          "else": {
+            "properties": {"status": {"enum": ["projected_test_priority", "beyond_projected_sensitivity", "unresolved", "not_applicable"]}},
+            "allOf": [
+              {
+                "if": {"properties": {"status": {"enum": ["projected_test_priority", "beyond_projected_sensitivity"]}}, "required": ["status"]},
+                "then": {"required": ["comparison", "evidence_ids"], "properties": {"evidence_ids": {"minItems": 1}}}
+              }
+            ]
+          }
+        },
+        {
+          "if": {"properties": {"status": {"const": "unresolved"}}, "required": ["status"]},
+          "then": {"required": ["unresolved_reason"]}
+        },
+        {
+          "if": {"required": ["comparison"]},
+          "then": {"required": ["evidence_ids"], "properties": {"evidence_ids": {"minItems": 1}}}
+        },
+        {
+          "if": {"required": ["box_exclusion"]},
+          "then": {"required": ["evidence_ids"], "properties": {"evidence_ids": {"minItems": 1}}}
+        },
+        {
+          "if": {"properties": {"status": {"const": "open_not_excluded_by_bounded_window"}}, "required": ["status"]},
+          "then": {"required": ["evidence_ids"], "properties": {"evidence_ids": {"minItems": 1}}}
+        },
+        {
+          "if": {
+            "properties": {"comparison": {"properties": {"lhs": {"type": "null"}}, "required": ["lhs"]}},
+            "required": ["comparison"]
+          },
+          "then": {"properties": {"status": {"const": "unresolved"}}}
+        },
+        {
+          "if": {
+            "properties": {"comparison": {"properties": {"lhs": {"type": ["number", "object"]}}, "required": ["lhs"]}},
+            "required": ["comparison"]
+          },
+          "then": {"properties": {"comparison": {"required": ["candidate_label"]}}}
+        }
+      ]
+    },
+    "yukawa_box_exclusion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reference_id", "reference_sha256", "experiment", "construction", "likelihood_convention", "candidate_sign_convention", "apparatus_match", "candidate_model_id", "candidate_template_id"],
+      "properties": {
+        "reference_id": {"type": "string", "minLength": 1},
+        "reference_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "experiment": {"type": "string", "minLength": 1},
+        "construction": {"type": "string", "minLength": 1},
+        "likelihood_convention": {"type": "string", "minLength": 1},
+        "candidate_sign_convention": {"type": "string", "minLength": 1},
+        "apparatus_match": {"enum": ["matched", "unmatched", "unknown"]},
+        "candidate_model_id": {"type": "string", "minLength": 1},
+        "candidate_template_id": {"enum": ["single_attractive_yukawa", "multiple_yukawa_terms", "other", "unknown"]},
+        "match_evidence_id": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"apparatus_match": {"const": "matched"}}, "required": ["apparatus_match"]},
+          "then": {"required": ["match_evidence_id"]}
+        }
+      ]
+    },
+    "candidate_response_match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "parameter_set_sha256", "reference_id", "reference_sha256", "experiment", "construction", "likelihood_convention", "candidate_sign_convention", "candidate_template_id", "term_count", "apparatus_match", "response_complete", "short_range_alpha", "short_range_lambda_um"],
+      "properties": {
+        "candidate_id": {"type": "string", "minLength": 1},
+        "parameter_set_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "reference_id": {"type": "string", "minLength": 1},
+        "reference_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "experiment": {"type": "string", "minLength": 1},
+        "construction": {"type": "string", "minLength": 1},
+        "likelihood_convention": {"type": "string", "minLength": 1},
+        "candidate_sign_convention": {"type": "string", "minLength": 1},
+        "candidate_template_id": {"const": "single_attractive_yukawa"},
+        "term_count": {"const": 1},
+        "apparatus_match": {"const": "matched"},
+        "response_complete": {"const": true},
+        "short_range_alpha": {"anyOf": [{"$ref": "#/$defs/finite_interval"}, {"type": "null"}]},
+        "short_range_lambda_um": {"anyOf": [{"$ref": "#/$defs/finite_interval"}, {"type": "null"}]}
+      }
+    },
+    "candidate_yukawa_template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "parameter_set_sha256", "candidate_model_class", "candidate_class_scope", "template_id", "term_count", "short_range_alpha", "short_range_lambda_um"],
+      "properties": {
+        "candidate_id": {"type": "string", "minLength": 1},
+        "parameter_set_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "candidate_model_class": {"type": "string", "minLength": 1},
+        "candidate_class_scope": {"type": "string", "minLength": 1},
+        "template_id": {"const": "single_attractive_yukawa"},
+        "term_count": {"const": 1},
+        "short_range_alpha": {"anyOf": [{"$ref": "#/$defs/finite_interval"}, {"type": "null"}]},
+        "short_range_lambda_um": {"anyOf": [{"$ref": "#/$defs/finite_interval"}, {"type": "null"}]}
+      }
+    },
+    "axiverse_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "parameter_set_sha256", "reference_id", "owner_commit", "design_gate_sha256", "handoff_sha256", "verdict_py_sha256", "status", "scope_verified"],
+      "properties": {
+        "candidate_id": {"type": "string", "minLength": 1},
+        "parameter_set_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "reference_id": {"type": "string", "minLength": 1},
+        "owner_commit": {"type": "string", "minLength": 7},
+        "design_gate_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "handoff_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "verdict_py_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "status": {"enum": ["EXCLUDED", "SURVIVES_DAY0", "OPEN", "FLAGGED_FOR_FOLLOWUP"]},
+        "scope_verified": {"type": "boolean"}
+      }
+    },
+    "candidate_axiverse_screen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "parameter_set_sha256", "reference_id", "owner_commit", "design_gate_sha256", "handoff_sha256", "verdict_py_sha256", "subcorridor_id", "status", "scope_verified", "applicable"],
+      "properties": {
+        "candidate_id": {"type": "string", "minLength": 1},
+        "parameter_set_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "reference_id": {"type": "string", "minLength": 1},
+        "owner_commit": {"type": "string", "minLength": 7},
+        "design_gate_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "handoff_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "verdict_py_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "subcorridor_id": {"enum": ["bhsr", "qcd_cooling", "ula_structure"]},
+        "status": {"enum": ["EXCLUDED", "SURVIVES_DAY0", "OPEN", "FLAGGED_FOR_FOLLOWUP"]},
+        "scope_verified": {"type": "boolean"},
+        "applicable": {"const": true},
+        "evaluation_method": {"const": "exact_rational_direct_bhsr_v1"},
+        "exact_excluding_bhs": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"evaluation_method": {"const": "exact_rational_direct_bhsr_v1"}},
+            "required": ["evaluation_method"]
+          },
+          "then": {
+            "required": ["exact_excluding_bhs"],
+            "properties": {"status": {"enum": ["EXCLUDED", "OPEN"]}}
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evaluation_method": {"const": "exact_rational_direct_bhsr_v1"},
+              "status": {"const": "EXCLUDED"}
+            },
+            "required": ["evaluation_method", "status"]
+          },
+          "then": {"properties": {"exact_excluding_bhs": {"minItems": 1}}}
+        },
+        {
+          "if": {"required": ["exact_excluding_bhs"]},
+          "then": {"required": ["evaluation_method"]}
+        }
+      ]
+    },
+    "finite_interval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lower", "upper"],
+      "properties": {
+        "lower": {"type": ["number", "null"]},
+        "upper": {"type": ["number", "null"]}
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lhs", "operator", "rhs", "unit", "interpretation", "quantity", "threshold_label"],
+      "properties": {
+        "lhs": {
+          "oneOf": [
+            {"type": "number"},
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["lower", "upper"],
+              "properties": {
+                "lower": {"oneOf": [{"type": "number"}, {"type": "null"}]},
+                "upper": {"oneOf": [{"type": "number"}, {"type": "null"}]}
+              }
+            }
+          ]
+        },
+        "operator": {"enum": ["<", "<=", "=", ">=", ">", "in", "not_in"]},
+        "rhs": {},
+        "unit": {"type": "string", "minLength": 1},
+        "interpretation": {"type": "string", "minLength": 1},
+        "quantity": {"type": "string", "minLength": 1},
+        "threshold_label": {"type": "string", "minLength": 1},
+        "candidate_label": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"operator": {"enum": ["in", "not_in"]}}, "required": ["operator"]},
+          "then": {"properties": {"rhs": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}}},
+          "else": {"properties": {"rhs": {"type": "number"}}}
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "identifier", "locator", "claim"],
+      "properties": {
+        "kind": {"enum": ["primary_literature", "data_release", "peer_artifact", "internal_derivation", "candidate_response_match", "candidate_yukawa_template", "candidate_model_response", "candidate_axiverse_screen"]},
+        "identifier": {"type": "string", "minLength": 1},
+        "locator": {"type": "string", "minLength": 1},
+        "claim": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "candidate_response_match": {"$ref": "#/$defs/candidate_response_match"},
+        "candidate_yukawa_template": {"$ref": "#/$defs/candidate_yukawa_template"},
+        "candidate_axiverse_screen": {"$ref": "#/$defs/candidate_axiverse_screen"}
+      }
+    }
+  }
+}

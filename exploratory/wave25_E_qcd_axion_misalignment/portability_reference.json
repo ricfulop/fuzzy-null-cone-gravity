@@ -1,0 +1,27 @@
+{
+  "reference_platform": "macOS local Python 3.13.7, IEEE-754 double precision",
+  "configuration": {
+    "f_a_GeV": 1e12,
+    "fI_over_fa": 1.0
+  },
+  "expected": {
+    "omega_dm": 0.26306994384249882,
+    "theta_i": 0.93709275167925832,
+    "D": 2.3567121180109853,
+    "H_iso_GeV": 19362096.759355895,
+    "H_PQ_ceiling_GeV": 6283185307179.5859,
+    "r_iso_ceiling": 6.1012356143856112e-15,
+    "abundance_relative_residual": 3.5872192662814202e-15,
+    "response_fd_relative_error": 2.8848973635284169e-11
+  },
+  "tolerances": {
+    "omega_dm": {"absolute": 1e-14, "relative": 1e-13},
+    "theta_i": {"absolute": 5e-12, "relative": 1e-12},
+    "D": {"absolute": 5e-10, "relative": 1e-11},
+    "H_iso_GeV": {"absolute": 1e-5, "relative": 1e-10},
+    "H_PQ_ceiling_GeV": {"absolute": 1e-2, "relative": 1e-12},
+    "r_iso_ceiling": {"absolute": 1e-25, "relative": 1e-10},
+    "abundance_relative_residual": {"absolute": 1e-10, "relative": 1e-6},
+    "response_fd_relative_error": {"absolute": 1e-8, "relative": 1e-5}
+  }
+}

@@ -1,0 +1,19 @@
+decision_id	frozen_choice	reason_or_source
+D01	Pre-inflationary homogeneous QCD axion supplies all CDM	Distinct quantitative Link 4 bridge from a stabilized axion scale to the existing CDI filter
+D02	Use Eq. (2.9) anharmonic abundance fit in arXiv:2606.11312v2	Primary-source fit; no independent temperature-dependent axion evolution solver is claimed
+D03	Set Omega_DM=0.1194/(0.6737^2)	Derived from the paper's Planck n_II=1 Table 4 central values; fixed fiducial, no likelihood refit
+D04	Hold beta_iso_max=0.0245 and A_s=2.1e-9	Inherited from the prior clean-base Link 4 screening gate at cc56d75; no threshold tuning in this scan
+D05	Separate f_I from f_a and scan f_I/f_a in {0.01,0.1,1,10}	Eq. (2.2) of the source explicitly permits different inflationary and late-time decay constants
+D06	Require H_I<2*pi*f_I and report the active ceiling	Pre-inflationary PQ-survival condition; an isocurvature ceiling beyond restoration is outside scope
+D07	Use n_II=1 uncorrelated CDI only	Matches the inherited fixed-tilt threshold; tilted or correlated likelihoods remain unmodeled
+D08	Use f_a in [1e10,1e17] GeV with 141 log-spaced points	Finite diagnostic domain; avoids a numerically unresolvable endpoint of the fit and does not assert a fundamental range
+D09	Report r from standard vacuum tensor mapping only	Conditional conversion, not a claim that the model predicts tensor production
+D10	No stochastic sampling or graphics	The solver is a deterministic root-and-interval calculation; no plot is needed to expose its result
+D11	Check the local 1-minute load in-process and require load < 24 before work begins	The Spark SSH cancellation exposed that the saved local runner only recorded the load guard as not applicable; enforce the Mac launch guard inside the runner and record the sampled load
+D12	Supersede D11 with CPU-idle and free-memory headroom checks on macOS	Director steer #668 attributes high load averages to wait bursts; require CPU idle >= 15% and memory_pressure free >= 25%, record both readings, and verify active runs < 2 externally before an explicit local launch
+D13	Use strict CDI-boundary classification with a 1e-12 relative contact tolerance	E-Schema v2 D2-01 requires strict-bound contacts to remain unresolved; retain beta_iso_max=0.0245 and map near-contact points to UNDETERMINED rather than survival or exclusion
+D14	Treat JSON n_II=1 and n_II=1.0 as the same finite numeric input	JSON integer and integral-float representations have the same value; reject bool/non-finite inputs and keep finite values different from the frozen n_II=1 scope UNDETERMINED
+D15	Bind handoff provenance to the current gate revision	The handoff now reports the revision-2 digest and its freeze commit 0b6a2d4; the revision-1 digest remains only as superseded_gate_sha256 in the frozen gate
+D16	Use a hybrid root coordinate for abundance inversion	Bisect in theta below pi/2 and delta = pi - theta above pi/2; carry the stable complement through the hilltop logarithm and response to avoid cancellation at both endpoints
+D17	Derive the analytic response coefficient from the frozen anharmonic exponent	Use 2*n rather than a hardcoded 7/3 so the response remains mathematically consistent with the exponent recorded in the gate
+D18	Escape literal TeX braces in the generated report template	Run 37e151c0 completed all 564 propagation rows but failed at audit_export because str.format interpreted the n_{II} TeX subscript; retain the METRIC pattern and verify successful summary export on the corrected replay

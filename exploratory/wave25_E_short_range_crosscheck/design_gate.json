@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN",
+  "track": "wave25_E_short_range_crosscheck",
+  "purpose": "Independent cross-lab verification of the Link 4 short-range-gravity Day-0 filter built by a gpt-family builder (@calcite). Claude-family verifier (@swift-boron, haiku). Verifier sets no new experimental limits.",
+  "builder": {
+    "agent": "calcite",
+    "branch": "wave25/E-short-range-gravity",
+    "head": "b59ee387529d497340492b28d065ca00bc817776",
+    "design_gate_commit": "15fb51d7c4d2f99f16ff51f37e6e1e620184038b",
+    "report": "exploratory/wave25_E_short_range_gravity/report.md",
+    "handoff": "exploratory/wave25_E_short_range_gravity/handoff.json"
+  },
+  "baseline": "70cee3f",
+  "primary_sources": [
+    {"id": "Lee2020", "arxiv": "2002.11761", "citation": "J. G. Lee et al., New test of the gravitational 1/r^2 law at separations down to 52 um, PRL 124, 101101 (2020)", "status": "READ_FULL_TEXT"},
+    {"id": "Kapner2007", "arxiv": "hep-ph/0611184", "citation": "D. J. Kapner et al., Tests of the gravitational inverse-square law below the dark-energy length scale, PRL 98, 021101 (2007)", "status": "READ_FULL_TEXT"},
+    {"id": "Tan2020", "citation": "W.-H. Tan et al. (HUST), PRL 124 (2020). Calcite cites DOI 10.1103/PhysRevLett.124.051301; Lee2020 ref [29] cites PRL 124, 051310. Resolve before use.", "status": "PENDING"},
+    {"id": "AHN2003", "citation": "E. G. Adelberger, B. R. Heckel, A. E. Nelson, Ann. Rev. Nucl. Part. Sci. 53, 77 (2003). Lee2020 cites it as ref [2] for the toroidal radius bound. Used only to settle the alpha of the toroidal bound.", "status": "PENDING"}
+  ],
+  "claims": [
+    {"id": "C01", "calcite_statement": "An attractive, mass-proportional single Yukawa term with gravitational strength crosses the Eot-Wash exclusion at 38.6 um.", "source": "Lee2020 abstract and conclusion", "rule": "VERIFIED if the primary text states that |alpha| = 1 is excluded at 95% CL for lambda at or above 38.6 um. NOT_VERIFIED if the number or the strength differs. INCONCLUSIVE if the text is silent."},
+    {"id": "C02", "calcite_statement": "The authors toroidal interpretation gives a 30 um radius crossing.", "source": "Lee2020 conclusion: largest extra dimension must have a toroidal radius less than 30 um", "rule": "VERIFIED for the number and the word toroidal. The alpha of that model is a separate claim (C07c)."},
+    {"id": "C03", "calcite_statement": "Kapner et al. explicitly use alpha = 8/3 and lambda = R for one dominant compact extra dimension and report the earlier 44 um result.", "source": "Kapner2007 text and abstract", "rule": "VERIFIED if the text states alpha = 8/3, lambda = R for a single extra dimension and R <= 44 um at 95% CL."},
+    {"id": "C04", "calcite_statement": "The independent HUST publication reported a unit-strength crossing at 48 um.", "source": "Tan2020", "rule": "VERIFIED if the paper states a 95% unit-strength crossing at 48 um. NOT_VERIFIED if a different value is stated. INCONCLUSIVE while the primary text is unread."},
+    {"id": "C05", "calcite_statement": "The crossings 38.6 and 30 um correspond to mass energies 5.11210 and 6.57757 meV.", "source": "arithmetic with hbar c = 197.3269804 meV um", "rule": "VERIFIED if both recomputed values agree to within 5e-6 meV. The text of Lee2020 gives 5.1 meV for 38.6 um, which must also agree."},
+    {"id": "C06", "calcite_statement": "Lee et al. measured separations 52 um to 3.0 mm and fitted one Yukawa term at 66 assumed ranges between 5 um and 9 mm.", "source": "Lee2020 text", "rule": "VERIFIED if both the separation range and the 66-value lambda grid from 5 um to 9 mm are stated."},
+    {"id": "C07a", "calcite_statement": "The leading-mode exclusion applies in the screen for 30 < R < 52 um. Lower end: a bound R < 30 um is stated.", "source": "Lee2020 conclusion", "rule": "VERIFIED if the text states that R < 30 um is allowed, so R above 30 um is excluded."},
+    {"id": "C07b", "calcite_statement": "The flat-circle leading-mode window is restricted to R < 52 um, following Lee et al. geometrical scope.", "source": "Lee2020 text: the Yukawa form is a reasonable approximation for extra dimensions as long as the minimum separation is greater than the size of the largest extra dimension", "rule": "VERIFIED if the text gives this condition with s_min = 52 um."},
+    {"id": "C07c", "calcite_statement": "The 30 um leading-mode exclusion uses first-shell alpha = 8/3 with lambda = R.", "source": "Lee2020 does not state alpha for the toroidal bound. Kapner2007 gives alpha = 8/3 for one dimension. AHN2003 is pending.", "rule": "VERIFIED only if a primary source states that the 30 um toroidal bound is the alpha = 8/3, lambda = R single-dimension bound. INCONCLUSIVE if no primary source states it. NOT_VERIFIED if one states a different alpha."},
+    {"id": "C08", "calcite_statement": "KK tail ratios: potential tail/first = q/(1-q), force tail/first = q/(1-q) + x q / ((1+x)(1-q)^2), with x = r/R and q = exp(-x).", "source": "Verifier recomputation by direct truncated mode sums", "rule": "VERIFIED if both closed forms agree with sum_{n>=2} q^n / q and sum_{n>=2} (1+n x) q^n / ((1+x) q) to 1e-12 at 20 sampled x in [0.5, 10]."},
+    {"id": "C09", "calcite_statement": "Table at r = 52 um: R = 30 gives 21.46% potential and 37.99% force; R = 38.6 gives 35.13% and 62.38%; R = 52 gives 58.20% and 104.23%.", "source": "Verifier recomputation from C08", "rule": "VERIFIED if every recomputed entry agrees with the stated value to within 0.005 percentage points."},
+    {"id": "C10", "calcite_statement": "The table gives maxima of the pointwise relative tails over r >= 52 um.", "source": "Verifier scan of r in [52, 2000] um for each R in the table", "rule": "VERIFIED if both tail ratios are strictly decreasing in r for every tabulated R, so the maximum is at r = 52 um."},
+    {"id": "C11", "calcite_statement": "The 10 percent force-tail diagnostic crosses at R = 17.6991 um for r = 52 um.", "source": "Verifier root solve of force tail = 0.10", "rule": "VERIFIED if the recomputed root agrees with 17.6991 to within 5e-5 um."},
+    {"id": "C12", "calcite_statement": "Colocated pointlike sources give alpha_n = 8/3 per level: each massive spin-2 state carries 4/3 times the massless exchange for conserved sources, and two momentum signs per level.", "source": "Verifier exact-rational check of the static-source tensor contraction, plus mode count", "rule": "VERIFIED if the massive-to-massless ratio for static conserved sources is exactly 4/3 and the level degeneracy is 2 for n >= 1."},
+    {"id": "C13", "calcite_statement": "For identical profiles inside an arc of half-width w, alpha_1 >= 1 whenever w/R <= arccos(sqrt(3/8)) = 0.9117383.", "source": "Verifier analytic bound alpha_1 >= (8/3) cos^2(w/R), plus Monte Carlo check", "rule": "VERIFIED if arccos(sqrt(3/8)) agrees with 0.9117383 to 1e-7, and no sampled arc profile with w/R at or below the bound has alpha_1 < 1 - 1e-9."},
+    {"id": "C14", "calcite_statement": "Matched single-Yukawa rule: alpha >= 1 is excluded across the whole interval 38.6 < lambda <= 100 um.", "source": "Lee2020: alpha = 1 excluded for lambda >= 38.6 um; scan range 5 um to 9 mm (C01 and C06)", "rule": "VERIFIED if C01 and C06 are VERIFIED. The per-lambda curve in Lee2020 Fig. 5 is not machine-readable here, so the rule rests on the text statement."}
+  ],
+  "overall_rule": "NOT_VERIFIED if any of C01, C03, C07a, C07b or C09 is NOT_VERIFIED. Otherwise VERIFIED_WITH_OPEN_IDENTIFICATION if C07c is INCONCLUSIVE. Otherwise VERIFIED_WITH_PENDING_CROSSCHECK if C04 is INCONCLUSIVE.",
+  "verdict_vocabulary": ["VERIFIED", "NOT_VERIFIED", "INCONCLUSIVE"],
+  "scope_statement": [
+    "The verifier checks claims against primary text and first-principles recomputation. It does not set any new experimental limit.",
+    "The verifier does not read Lee2020 Fig. 5 numerically. Curve-level statements rest on the text.",
+    "No GPU, no remote compute, no push, no PR, no edits to paper1/ paper2/ paper3_su3_kms/ or paper4_4d_graviton_bootstrap/."
+  ]
+}

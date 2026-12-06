@@ -1,0 +1,193 @@
+{
+  "all_endpoint_checks_pass": true,
+  "all_pre_registered_pass": true,
+  "box_monotonicity": {
+    "IO_1sigma": {
+      "corner_max": 0.09934515615527142,
+      "corner_min": 0.09849767533469134,
+      "grid_max": 0.09934515615527142,
+      "grid_min": 0.09849767533469134,
+      "monotone_box_ok": true
+    },
+    "IO_3sigma": {
+      "corner_max": 0.100245316483352,
+      "corner_min": 0.09758237272825773,
+      "grid_max": 0.100245316483352,
+      "grid_min": 0.09758237272825773,
+      "monotone_box_ok": true
+    },
+    "NO_1sigma": {
+      "corner_max": 0.05910241271469553,
+      "corner_min": 0.05848396770205262,
+      "grid_max": 0.05910241271469553,
+      "grid_min": 0.05848396770205262,
+      "monotone_box_ok": true
+    },
+    "NO_3sigma": {
+      "corner_max": 0.0597461883216076,
+      "corner_min": 0.057826228915180425,
+      "grid_max": 0.0597461883216076,
+      "grid_min": 0.057826228915180425,
+      "monotone_box_ok": true
+    },
+    "all_monotone_box_ok": true
+  },
+  "compute": {
+    "remote_jobs": 0,
+    "remote_spend_usd": 0,
+    "stdlib_only": true
+  },
+  "disposition_examples": [
+    {
+      "disposition": "SURVIVES_LCDM",
+      "example_id": "NO_m1_0",
+      "fc_flag": true,
+      "ordering": "NO",
+      "sum_mnu_eV": 0.05878431004734465
+    },
+    {
+      "disposition": "SURVIVES_LCDM",
+      "example_id": "NO_m1_4meV",
+      "fc_flag": true,
+      "ordering": "NO",
+      "sum_mnu_eV": 0.06382331299196305
+    },
+    {
+      "disposition": "SURVIVES_ONLY_W0WA",
+      "example_id": "NO_m1_5meV",
+      "fc_flag": true,
+      "ordering": "NO",
+      "sum_mnu_eV": 0.06537356562061461
+    },
+    {
+      "disposition": "SURVIVES_ONLY_W0WA",
+      "example_id": "IO_m3_0",
+      "fc_flag": true,
+      "ordering": "IO",
+      "sum_mnu_eV": 0.09892232664659655
+    },
+    {
+      "disposition": "KILLED_95",
+      "example_id": "IO_m3_50meV",
+      "fc_flag": true,
+      "ordering": "IO",
+      "sum_mnu_eV": 0.1906624202283102
+    },
+    {
+      "disposition": "FAIL_OSC",
+      "example_id": "NO_stated_sum_0p0500",
+      "fc_flag": false,
+      "ordering": "NO",
+      "sum_mnu_eV": 0.05
+    },
+    {
+      "disposition": "SURVIVES_LCDM",
+      "example_id": "NO_stated_sum_0p0600",
+      "fc_flag": true,
+      "ordering": "NO",
+      "sum_mnu_eV": 0.06
+    }
+  ],
+  "endpoint_checks": {
+    "m1_max_NO_LCDM": true,
+    "m1_max_NO_w0wa": true,
+    "m3_max_IO_w0wa": true
+  },
+  "fc_flag_note": "The Feldman-Cousins bound lies below the NO floor, so the frequentist reading flags every NO spectrum. This is a flag, not a kill.",
+  "gate_path": "design_gate.json",
+  "gate_sha256": "06ddf1e0448af085d59ab88b54b69dfcbf8bf6de333f0d526509f97fdcd904b1",
+  "headline": {
+    "NO_floor_over_euclid_alone_sigma": 1.0497198222740116,
+    "NO_floor_over_euclid_plus_planck_sigma": 2.5558395672758545,
+    "bounds_eV": {
+      "fc_95": 0.053,
+      "lcdm_95": 0.0642,
+      "w0wa_95": 0.163
+    },
+    "fc_minus_NO_floor_eV": -0.00578431004734465,
+    "m1_max_NO_LCDM_eV": 0.004249100230424574,
+    "m1_max_NO_w0wa_eV": 0.04680988114620277,
+    "m3_max_IO_LCDM_eV": null,
+    "m3_max_IO_w0wa_eV": 0.03811393637465699,
+    "sum_min_IO_1sigma_box_eV": [
+      0.09849767533469134,
+      0.09934515615527142
+    ],
+    "sum_min_IO_3sigma_box_eV": [
+      0.09758237272825773,
+      0.100245316483352
+    ],
+    "sum_min_IO_eV": 0.09892232664659655,
+    "sum_min_NO_1sigma_box_eV": [
+      0.05848396770205262,
+      0.05910241271469553
+    ],
+    "sum_min_NO_3sigma_box_eV": [
+      0.057826228915180425,
+      0.0597461883216076
+    ],
+    "sum_min_NO_eV": 0.05878431004734465,
+    "window_width_NO_LCDM_eV": 0.005415689952655345
+  },
+  "lane": "E-cosmo",
+  "pre_registered_checks": {
+    "euclid_plus_planck_significance_of_NO_floor": {
+      "expected_range": [
+        2.5,
+        2.7
+      ],
+      "pass": true,
+      "value": 2.5558395672758545
+    },
+    "m1_max_NO_LCDM_eV": {
+      "expected_range": [
+        0.0038,
+        0.0046
+      ],
+      "pass": true,
+      "value": 0.004249100230424574
+    },
+    "m1_max_NO_w0wa_eV": {
+      "expected_range": [
+        0.044,
+        0.05
+      ],
+      "pass": true,
+      "value": 0.04680988114620277
+    },
+    "m3_max_IO_LCDM": {
+      "expected_range": "empty set",
+      "pass": true,
+      "value": null
+    },
+    "m3_max_IO_w0wa_eV": {
+      "expected_range": [
+        0.034,
+        0.04
+      ],
+      "pass": true,
+      "value": 0.03811393637465699
+    },
+    "sum_min_IO_eV": {
+      "expected_range": [
+        0.0985,
+        0.0995
+      ],
+      "pass": true,
+      "value": 0.09892232664659655
+    },
+    "sum_min_NO_eV": {
+      "expected_range": [
+        0.0585,
+        0.059
+      ],
+      "pass": true,
+      "value": 0.05878431004734465
+    }
+  },
+  "sensitivity_IC19": {
+    "m1_max_NO_LCDM_eV": 0.004111869365260645,
+    "sum_min_IO_eV": 0.09944663261412029,
+    "sum_min_NO_eV": 0.058993330403980394
+  }
+}

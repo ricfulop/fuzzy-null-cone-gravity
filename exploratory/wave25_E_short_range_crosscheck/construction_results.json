@@ -1,0 +1,544 @@
+{
+  "all_checks_pass": true,
+  "c04_verdict": "VERIFIED",
+  "checks": {
+    "abs_crossing_1_near_38_6_um": true,
+    "abs_crossing_8_3_near_30_um": true,
+    "c04_verified_on_abstract": true,
+    "label_fixtures_flip_as_stated": true,
+    "minus_crossing_1_near_26_9_um": true,
+    "one_sided_edge_within_1_percent": true,
+    "overall_if_c04_verified": true,
+    "plus_crossing_1_near_40_7_um": true,
+    "plus_crossing_8_3_near_31_7_um": true,
+    "table_rows_monotone": true,
+    "window_2sigma_within_tolerance": true
+  },
+  "construction_reading": {
+    "abs_alpha95": "symmetric Gaussian window of N(alpha*, sigma): integral from -|alpha95| to +|alpha95| equals 2-sigma coverage 0.9545 (text writes 0.95)",
+    "chi2_two_dof_coverage_of_6p17": 0.9542699660997818,
+    "signed_pm_alpha95": "Delta chi^2 = 6.17 surface (thesis Sec. 11.4 text)"
+  },
+  "coverage": {
+    "text_writes": 0.95,
+    "two_sigma": 0.9544997361036416
+  },
+  "crossings_um": {
+    "abs_alpha95_equals_1": 38.62979761555115,
+    "abs_alpha95_equals_8_3": 30.232854341528498,
+    "minus_alpha95_magnitude_equals_1": 26.953340963195465,
+    "plus_alpha95_equals_1": 40.66478429078844,
+    "plus_alpha95_equals_8_3": 31.693450779546684
+  },
+  "frozen_sha256": {
+    "design_gate.json": "e2bcaeeb029b50c83e5c48b5e0ab5d5c14777842d8c93cbafed8484e637c8873",
+    "results.json": "68e105635a9aa7a7625f0c3fa0e78c71fe87b18732546911782753eb09303966",
+    "sources.json": "0c3eb329849243d8ebb6f6ea59b30f5ef706912e58d4d4763ca4dbcfeb83a428",
+    "verify.py": "9ce2059dc713bf84ccc25301e24456bdd508859860319777d90c5ac6cbb33109"
+  },
+  "hust_abstract": {
+    "abstract_page": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.124.051301",
+    "body_read": false,
+    "doi": "10.1103/PhysRevLett.124.051301",
+    "index_check": "Scite verify_papers, 2026-12-04: verified; year 2020; no editorial notices; no contrasting evidence",
+    "paper": "Tan et al., Phys. Rev. Lett. 124, 051301 (2020)",
+    "quote_piece_1": "The result shows that, at a 95% confidence level, the gravitational inverse-square law holds (|\u03b1|\u22641)",
+    "quote_piece_2": "down to a length scale \u03bb=48  \u03bcm.",
+    "read_method": "summarising page fetch; the sentence came back in two pieces of at most 120 characters",
+    "title_as_indexed": "Improvement for Testing the Gravitational Inverse-Square Law at the Submillimeter Range"
+  },
+  "label_fixtures": [
+    {
+      "alpha_test": 1.0,
+      "column": "abs",
+      "excluded": true,
+      "expected": true,
+      "lambda_um": 40.0,
+      "limit": 0.877,
+      "ok": true
+    },
+    {
+      "alpha_test": 1.0,
+      "column": "plus",
+      "excluded": false,
+      "expected": false,
+      "lambda_um": 40.0,
+      "limit": 1.06,
+      "ok": true
+    },
+    {
+      "alpha_test": 0.6,
+      "column": "abs",
+      "excluded": true,
+      "expected": true,
+      "lambda_um": 45.0,
+      "limit": 0.585,
+      "ok": true
+    },
+    {
+      "alpha_test": 0.6,
+      "column": "plus",
+      "excluded": false,
+      "expected": false,
+      "lambda_um": 45.0,
+      "limit": 0.699,
+      "ok": true
+    }
+  ],
+  "one_sided_edge": {
+    "reading": "abs95 equals alpha* + z sigma to within the tolerance; the lower edge carries little mass",
+    "rows": [
+      {
+        "lambda_um": 10.0,
+        "mu_plus_z_sigma": 3090.0023379579525,
+        "rel_dev": 7.566206965945483e-07,
+        "table_abs95": 3090.0
+      },
+      {
+        "lambda_um": 11.0,
+        "mu_plus_z_sigma": 1354.1982114961309,
+        "rel_dev": 0.0031097862934302612,
+        "table_abs95": 1350.0
+      },
+      {
+        "lambda_um": 13.0,
+        "mu_plus_z_sigma": 358.5354848314831,
+        "rel_dev": 0.0012939141184315469,
+        "table_abs95": 359.0
+      },
+      {
+        "lambda_um": 14.0,
+        "mu_plus_z_sigma": 208.4790328183651,
+        "rel_dev": 0.002303042395986119,
+        "table_abs95": 208.0
+      },
+      {
+        "lambda_um": 16.0,
+        "mu_plus_z_sigma": 83.06062746515298,
+        "rel_dev": 0.0007304513873852518,
+        "table_abs95": 83.0
+      },
+      {
+        "lambda_um": 18.0,
+        "mu_plus_z_sigma": 39.18172053683145,
+        "rel_dev": 0.00046631283593249714,
+        "table_abs95": 39.2
+      },
+      {
+        "lambda_um": 20.0,
+        "mu_plus_z_sigma": 21.03522765610829,
+        "rel_dev": 0.0016775074337281076,
+        "table_abs95": 21.0
+      },
+      {
+        "lambda_um": 22.0,
+        "mu_plus_z_sigma": 12.383249138005372,
+        "rel_dev": 0.0013508759673087586,
+        "table_abs95": 12.4
+      },
+      {
+        "lambda_um": 25.0,
+        "mu_plus_z_sigma": 6.410286756138575,
+        "rel_dev": 0.0016073056466522906,
+        "table_abs95": 6.4
+      },
+      {
+        "lambda_um": 28.0,
+        "mu_plus_z_sigma": 3.7274677523410666,
+        "rel_dev": 0.0006788867718319945,
+        "table_abs95": 3.73
+      },
+      {
+        "lambda_um": 32.0,
+        "mu_plus_z_sigma": 2.080184772903799,
+        "rel_dev": 8.883312682651267e-05,
+        "table_abs95": 2.08
+      },
+      {
+        "lambda_um": 35.0,
+        "mu_plus_z_sigma": 1.4472265274241496,
+        "rel_dev": 0.0019127397074830113,
+        "table_abs95": 1.45
+      },
+      {
+        "lambda_um": 40.0,
+        "mu_plus_z_sigma": 0.8773810061278162,
+        "rel_dev": 0.00043444256307436616,
+        "table_abs95": 0.877
+      },
+      {
+        "lambda_um": 45.0,
+        "mu_plus_z_sigma": 0.5848878153454419,
+        "rel_dev": 0.00019176864027023859,
+        "table_abs95": 0.585
+      },
+      {
+        "lambda_um": 50.0,
+        "mu_plus_z_sigma": 0.4190003596858388,
+        "rel_dev": 8.584387561706434e-07,
+        "table_abs95": 0.419
+      },
+      {
+        "lambda_um": 56.0,
+        "mu_plus_z_sigma": 0.2997749113192059,
+        "rel_dev": 0.0007502956026469073,
+        "table_abs95": 0.3
+      },
+      {
+        "lambda_um": 63.0,
+        "mu_plus_z_sigma": 0.21803118348940445,
+        "rel_dev": 0.00014304352937821832,
+        "table_abs95": 0.218
+      },
+      {
+        "lambda_um": 71.0,
+        "mu_plus_z_sigma": 0.16150860268415726,
+        "rel_dev": 0.003033316764461391,
+        "table_abs95": 0.162
+      },
+      {
+        "lambda_um": 79.0,
+        "mu_plus_z_sigma": 0.12567195383636048,
+        "rel_dev": 0.0026035409812660087,
+        "table_abs95": 0.126
+      },
+      {
+        "lambda_um": 89.0,
+        "mu_plus_z_sigma": 0.09682263475812301,
+        "rel_dev": 0.0018285076482163858,
+        "table_abs95": 0.097
+      },
+      {
+        "lambda_um": 100.0,
+        "mu_plus_z_sigma": 0.07609867412505877,
+        "rel_dev": 0.006544724215942917,
+        "table_abs95": 0.0766
+      }
+    ],
+    "worst_rel_dev": 0.006544724215942917,
+    "z_two_sigma": 1.6901433780692878
+  },
+  "overall_if_c04_verified": "VERIFIED",
+  "run6302": {
+    "N120_fNm": "1.7514 +- 0.3756",
+    "note": "listed in App. A.1; below the 52 um floor in the PRL text",
+    "separation_um": "49.6 +- 0.7"
+  },
+  "schema_version": 1,
+  "scope": "post-verdict construction check; outside the frozen gate; frozen files unchanged",
+  "thesis_table_11_4": {
+    "citation": "J. G. Lee, PhD thesis, University of Washington (2020)",
+    "locators": [
+      "Sec. 11.4 Yukawa fits (text on the sign and |alpha| constructions)",
+      "Table 11.4 (lambda, alpha*, sigma, +alpha95, -alpha95, |alpha95|, chi^2)",
+      "App. A.1 data list (run6302 at s = 49.6 +- 0.7 um)"
+    ],
+    "read_via": "alphaXiv extraction, 2026-12-04",
+    "rows": [
+      [
+        0.01,
+        1530.0,
+        923.0,
+        3990.0,
+        -520.0,
+        3090.0
+      ],
+      [
+        0.011,
+        668.0,
+        406.0,
+        1730.0,
+        -232.0,
+        1350.0
+      ],
+      [
+        0.013,
+        176.0,
+        108.0,
+        465.0,
+        -63.5,
+        359.0
+      ],
+      [
+        0.014,
+        102.0,
+        63.0,
+        268.0,
+        -37.3,
+        208.0
+      ],
+      [
+        0.016,
+        40.3,
+        25.3,
+        106.0,
+        -15.2,
+        83.0
+      ],
+      [
+        0.018,
+        18.9,
+        12.0,
+        49.4,
+        -7.36,
+        39.2
+      ],
+      [
+        0.02,
+        10.1,
+        6.47,
+        26.3,
+        -4.02,
+        21.0
+      ],
+      [
+        0.022,
+        5.91,
+        3.83,
+        15.4,
+        -2.41,
+        12.4
+      ],
+      [
+        0.025,
+        3.03,
+        2.0,
+        7.9,
+        -1.27,
+        6.4
+      ],
+      [
+        0.028,
+        1.75,
+        1.17,
+        4.51,
+        -0.886,
+        3.73
+      ],
+      [
+        0.032,
+        0.963,
+        0.661,
+        2.56,
+        -0.507,
+        2.08
+      ],
+      [
+        0.035,
+        0.663,
+        0.464,
+        1.77,
+        -0.36,
+        1.45
+      ],
+      [
+        0.04,
+        0.394,
+        0.286,
+        1.06,
+        -0.226,
+        0.877
+      ],
+      [
+        0.045,
+        0.257,
+        0.194,
+        0.699,
+        -0.157,
+        0.585
+      ],
+      [
+        0.05,
+        0.179,
+        0.142,
+        0.494,
+        -0.117,
+        0.419
+      ],
+      [
+        0.056,
+        0.124,
+        0.104,
+        0.35,
+        -0.0884,
+        0.3
+      ],
+      [
+        0.063,
+        0.0862,
+        0.078,
+        0.251,
+        -0.0685,
+        0.218
+      ],
+      [
+        0.071,
+        0.0601,
+        0.06,
+        0.183,
+        -0.055,
+        0.162
+      ],
+      [
+        0.079,
+        0.0437,
+        0.0485,
+        0.14,
+        -0.0469,
+        0.126
+      ],
+      [
+        0.089,
+        0.0304,
+        0.0393,
+        0.106,
+        -0.0407,
+        0.097
+      ],
+      [
+        0.1,
+        0.021,
+        0.0326,
+        0.0813,
+        -0.0365,
+        0.0766
+      ]
+    ]
+  },
+  "track": "wave25_E_short_range_crosscheck",
+  "window_check_2sigma": {
+    "rows": [
+      {
+        "lambda_um": 10.0,
+        "rel_dev": 1.6271185077983783e-06,
+        "table_abs95": 3090.0,
+        "window_edge": 3090.005027796189
+      },
+      {
+        "lambda_um": 11.0,
+        "rel_dev": 0.0031107820110779965,
+        "table_abs95": 1350.0,
+        "window_edge": 1354.1995557149553
+      },
+      {
+        "lambda_um": 13.0,
+        "rel_dev": 0.0012927432794000795,
+        "table_abs95": 359.0,
+        "window_edge": 358.53590516269537
+      },
+      {
+        "lambda_um": 14.0,
+        "rel_dev": 0.002304356324934258,
+        "table_abs95": 208.0,
+        "window_edge": 208.47930611558633
+      },
+      {
+        "lambda_um": 16.0,
+        "rel_dev": 0.0007321773955577939,
+        "table_abs95": 83.0,
+        "window_edge": 83.0607707238313
+      },
+      {
+        "lambda_um": 18.0,
+        "rel_dev": 0.0004642363235884734,
+        "table_abs95": 39.2,
+        "window_edge": 39.181801936115335
+      },
+      {
+        "lambda_um": 20.0,
+        "rel_dev": 0.0016799113925554956,
+        "table_abs95": 21.0,
+        "window_edge": 21.035278139243665
+      },
+      {
+        "lambda_um": 22.0,
+        "rel_dev": 0.0013479928110046635,
+        "table_abs95": 12.4,
+        "window_edge": 12.383284889143543
+      },
+      {
+        "lambda_um": 25.0,
+        "rel_dev": 0.0016111560616718923,
+        "table_abs95": 6.4,
+        "window_edge": 6.4103113987947005
+      },
+      {
+        "lambda_um": 28.0,
+        "rel_dev": 0.000674218879449449,
+        "table_abs95": 3.73,
+        "window_edge": 3.7274851635796535
+      },
+      {
+        "lambda_um": 32.0,
+        "rel_dev": 9.57215836611552e-05,
+        "table_abs95": 2.08,
+        "window_edge": 2.0801991008940153
+      },
+      {
+        "lambda_um": 35.0,
+        "rel_dev": 0.0019036755542645167,
+        "table_abs95": 1.45,
+        "window_edge": 1.4472396704463164
+      },
+      {
+        "lambda_um": 40.0,
+        "rel_dev": 0.00044939853418865744,
+        "table_abs95": 0.877,
+        "window_edge": 0.8773941225144835
+      },
+      {
+        "lambda_um": 45.0,
+        "rel_dev": 0.0001670296051419047,
+        "table_abs95": 0.585,
+        "window_edge": 0.584902287680992
+      },
+      {
+        "lambda_um": 50.0,
+        "rel_dev": 4.58319127798092e-05,
+        "table_abs95": 0.419,
+        "window_edge": 0.4190192035714547
+      },
+      {
+        "lambda_um": 56.0,
+        "rel_dev": 0.0006668786703872831,
+        "table_abs95": 0.3,
+        "window_edge": 0.2997999363988838
+      },
+      {
+        "lambda_um": 63.0,
+        "rel_dev": 0.00032239588313689977,
+        "table_abs95": 0.218,
+        "window_edge": 0.21807028230252384
+      },
+      {
+        "lambda_um": 71.0,
+        "rel_dev": 0.0026064900190402524,
+        "table_abs95": 0.162,
+        "window_edge": 0.16157774861691548
+      },
+      {
+        "lambda_um": 79.0,
+        "rel_dev": 0.0016463917435333242,
+        "table_abs95": 0.126,
+        "window_edge": 0.1257925546403148
+      },
+      {
+        "lambda_um": 89.0,
+        "rel_dev": 0.000686370563226753,
+        "table_abs95": 0.097,
+        "window_edge": 0.097066577944633
+      },
+      {
+        "lambda_um": 100.0,
+        "rel_dev": 0.0003235793519110193,
+        "table_abs95": 0.0766,
+        "window_edge": 0.07657521382164362
+      }
+    ],
+    "worst_rel_dev": 0.0031107820110779965
+  },
+  "window_check_text_0p95": {
+    "reproduces_table": false,
+    "worst_rel_dev": 0.019334951249771304
+  }
+}

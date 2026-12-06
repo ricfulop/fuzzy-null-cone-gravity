@@ -1,0 +1,12 @@
+check_id	decision	basis
+-	freeze design gate before any source retrieval	commit 6bcab82 precedes all ten retrievals in sources.json
+P1	AMBIGUOUS	2.4e34 (p -> e+ pi0, 90% CL) matches arXiv:2010.16098; builder gave no exposure (source 450 kton-yr)
+P2	AMBIGUOUS	5.9e33 (p -> nubar K+, 90% CL) matches arXiv:1408.1195; builder gave no exposure (source 260 kton-yr)
+P3	AMBIGUOUS	7.8e34 matches arXiv:1805.04163 for p -> e+ pi0 at 90% CL, 1.9 Mton-yr; builder gave no channel and no CL
+P4	AMBIGUOUS	3.2e34 matches arXiv:1805.04163 for p -> nubar K+ at 90% CL, 1.9 Mton-yr; builder gave no channel and no CL
+P5	AMBIGUOUS	1.1e34 matches arXiv:2002.03005 (Ch. 6) for p -> K+ nu at 400 kt-yr; source states no CL, so none is inferred; builder gave no channel and no CL
+A1	AMBIGUOUS	0.17 matches the P-ACT-LB entry of Eq. (32) in arXiv:2503.14454v2 at 95%; builder named no data combination; the P-ACT entry is 0.14
+-	source-side silence rule	AMBIGUOUS when a source is silent on a field the builder states. This is not in the frozen text. No current check reaches it, because P5 is AMBIGUOUS on the builder side
+-	no builder number corrected	mismatches would be reported only; the builders decide, and none occurred
+-	discrepancy resolved against the cited source	Hyper-K Table XLVIII prints the nubar K+ current limit as 0.7e34 yr and cites [230] = arXiv:1408.1195, which gives 5.9e33 yr at 90% CL (260 kt-yr); corridors use 5.9e33 with its exposure; the origin of the 0.7e34 entry is not established
+-	budget	10 of 25 retrievals logged (5 primary texts used for verdicts, 1 primary text retrieved but not used, 4 search leads); zero compute; zero remote spend; no push or PR

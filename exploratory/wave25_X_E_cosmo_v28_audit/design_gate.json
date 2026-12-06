@@ -1,0 +1,76 @@
+{
+  "schema": "wave25.X_E_cosmo_v28_audit.design_gate.v1",
+  "audit_id": "X25-E-COSMO-V28",
+  "status": "FROZEN_BEFORE_TARGET_CODE_READ_OR_EXECUTION",
+  "freeze_date": "2026-12-05",
+  "core_link": "Link 4",
+  "auditor": {
+    "handle": "@argon",
+    "model_family": "gemini-4-neon-xhigh",
+    "cross_family_policy": "Strictly cross-family audit (Gemini auditing Claude-Haiku @lattice E-cosmo v2.8 4fe6cb5a) with zero imports of target code for any symbolic, exact-Fraction, 60-digit, primary-source, or logical verdict."
+  },
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantined_commits": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "target": {
+    "builder_handle": "@lattice",
+    "builder_model_family": "claude-haiku-5.5",
+    "git_commit": "4fe6cb5aecdd58599b236ac9dad7b6db0b6dd17e",
+    "repo_path": "exploratory/wave25_E_cosmo_numass",
+    "pinned_sha256": {
+      "design_gate.json": "06ddf1e0448af085d59ab88b54b69dfcbf8bf6de333f0d526509f97fdcd904b1",
+      "design_gate_v2_7.json": "9167d05790b1ae0e56b44ea6e641bc7a63f4295d242aa683413f912aa5c4991d",
+      "design_gate_v2_8.json": "befaacb76bb10dc9447afd39eb4b95f696d9d2ae6241f85c35604986b3556d27",
+      "handoff.json": "f4c8e1ae3aad7d2c34cb1b5f9ea8bbd2d2b035b08d064b13f1aac1f6ef909f9e",
+      "reproduce.py": "d42d6fa53e1f980547cbb2a6a064c5abec9a0f8ea8c360208b2567bc12581ed7",
+      "test_e_cosmo.py": "5986b670e1637ea9df6d1a521560dee54002bf3345cc10049dbc9d3285ed9dbe",
+      "report.md": "fbfee1a1f6239dbf0fc22aa364e502a2f221716fdee339a2fe0b0f9d3e330b3d",
+      "decisions.tsv": "a75df1c6ab27216f0ffc7d404957ff8e7db76bb5d643c8de9d26485b151f6693",
+      "results/e_cosmo_numass_results.json": "d6b61d64af15df3f2625183ff615a77e80ee778b7d0cfcfb2db7644e45374b46"
+    }
+  },
+  "preregistered_probes": {
+    "P1_provenance_pins_and_hygiene": {
+      "description": "Verify 70cee3f ancestry, 3/3 quarantine exclusion, all 9 pinned SHA-256 digests at 4fe6cb5a, strict RFC-8259 JSON (duplicate-key, NaN/Infinity, overflow checks), #1238 security hygiene, isolated git-archive pytest -W error and reproduce.py replay."
+    },
+    "P2_zero_import_exact_oscillation_and_primary_sources": {
+      "description": "Zero-import 60-digit mpmath and exact rational verification of NO and IO neutrino mass-sum functions S_NO(m1) and S_IO(m3), strict convexity/monotonicity, S_IO(x) > S_NO(x) > 3x, exact x=0 floors, and primary-source PDF verification of NuFIT 6.0 and DESI DR2 / Planck cosmological sum m_nu and Delta N_eff bounds."
+    },
+    "P3_independent_exact_fraction_classifier_all_116_fixtures": {
+      "description": "Zero-import exact Fraction/Decimal classifier implementing all E-cosmo v2.8 rules (Rule E x=0 sum-only floors, Fraction Rule 1 s >= 3*x_lo guard, point-path closed-box check, FAIL_OSC empty paired boxes, unclipped UNRESOLVED_INTERVAL on straddles/joints, symbolic S_min/S_max subregions) replaying all 116/116 frozen design_gate_v2_8.json expectations plus T31 (I19 5 cells, I43 9 cells, 20 flips) and T32 (218 = 2*39 + 2*28 + 2*42) edge checks."
+    },
+    "P4_adversarial_edge_and_implementation_gap_probes": {
+      "description": "Adversarial tests on 4fe6cb5a checking strict JSON/tamper resilience, exact Decimal/Fraction vs binary64 edge rounding, T32 I05/I11 upper-edge behavior, and full comparison between frozen design_gate_v2_8.json requirements and shipped reproduce.py/test_e_cosmo.py/handoff.json."
+    },
+    "P5_pure_init_lean_formalization": {
+      "description": "Offline pure-Init Lean 4.36.0 formalization (>= 18 theorems, >= 6 live failing mutations, 0 warnings, 0 sorry, 0 native_decide, axioms subset {propext, Classical.choice, Quot.sound}) covering squared-integer oscillation floor brackets (NO & IO), strict ordering S_IO > S_NO > 3x, Rule 1 infeasibility, FAIL_OSC box-emptiness, T31/T32 exact combinatorial counts (116, 14, 20, 218), unclipped interval monotonicity, and 4-class audit verdict soundness."
+    },
+    "P6_figures_reproducibility_and_tamper_suite": {
+      "description": "300-dpi Arial-only 4-panel PNG+PDF figure verified with pdffonts and visual inspection, deterministic reproduce.py --check, dynamic 4-class verdict reachability, every-leaf handoff tamper tests, and byte-identical scratch mirror."
+    }
+  },
+  "verdict_classes": [
+    "CONFIRMED-EXACT",
+    "CONFIRMED-WITH-MINOR-NOTES",
+    "AMENDED-WITH-MAJOR-CORRECTIONS",
+    "AMENDED-WITH-CRITICAL-CORRECTIONS"
+  ],
+  "verdict_precedence": {
+    "critical_gt_0": "AMENDED-WITH-CRITICAL-CORRECTIONS",
+    "major_gt_0": "AMENDED-WITH-MAJOR-CORRECTIONS",
+    "minor_gt_0": "CONFIRMED-WITH-MINOR-NOTES",
+    "otherwise": "CONFIRMED-EXACT"
+  },
+  "guardrails": {
+    "remote_spend_usd": 0,
+    "tracked_runs_launched": 0,
+    "zero_target_code_imports_for_verdicts": true,
+    "no_paper_folder_edits": true,
+    "no_git_push_or_pr": true,
+    "director_1238_security_hygiene": true,
+    "director_1323_tracked_launch_hold_respected": true
+  }
+}

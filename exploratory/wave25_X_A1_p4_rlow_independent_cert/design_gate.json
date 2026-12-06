@@ -1,0 +1,110 @@
+{
+  "audit_id": "X25-A-P4-RLOW",
+  "title": "Independent Non-Claude, Non-Bernstein Certification of All 1,500 HMRV Ex.1 R_low Ladder Polynomials (l <= 200), Controls C1-C5, and Pure-Init Lean 4.36.0 Formalization",
+  "core_link": "Link 1",
+  "auditor": "argon",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "target_builders": [
+    {
+      "handle": "swift-pyrite",
+      "model_family": "claude-haiku",
+      "lane": "P4 R_low Bernstein"
+    },
+    {
+      "handle": "cipher",
+      "model_family": "claude-opus",
+      "lane": "A1-loop per-poly dump"
+    }
+  ],
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantine_commits": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "target_pins": {
+    "p4_folder": "exploratory/wave25_p4_rlow_bernstein",
+    "p4_head_commit": "c946c583dfdddff04cf70aef9ab31a5e3fd05150",
+    "p4_reviewed_commit": "611ad5b9b2d255ca813b83e6d36772c8cd976cc2",
+    "p4_run_commit": "2a815cb736ec6b368a0a42fcaaee990d2f9f0dcd",
+    "p4_scratch_mirror": "wave25-p4-rlow-bernstein-2026-12-04",
+    "p4_blob_sha256": {
+      "design_gate.json": "06b8da4e809c29f2a2a35ef3289d4828cb1755e03abf22c28e0ccba4df66c436",
+      "design_gate_amendment_1.json": "e1961131965d70f320877c6e31fbf06a48ea73af6cc6541f77665ea081f2dd40",
+      "p4_core.py": "5f4f1d8469b81592ecda304513242e1c18baea5b40c7ec1551efbad71e46d14e",
+      "p4_results.json": "542a55dfd9c878122aac3b14e8cf5cfa95b9733e4443b52662ff491f972e7114",
+      "perpoly_comparison.json": "92b7d5552d6c38e97f895c70bbcd6e2bd19c983e75be21a987a6e02318320d86",
+      "compare_p4_perpoly.py": "74e7c7a0175bf8c0495f4383003ce391e5498d414f5d36e6546e433979e72b04",
+      "run_p4.py": "4be03b6a9c17fcaf7110174d842023d60156a3e42f8a660505058c6b5e5ed3e6",
+      "report.md": "123d82906f3d54302cad82c375dbdaeffab0a11fadcc3b3614c02fe1816efd24",
+      "decisions.tsv": "54b891c9add9751a168fa73cd201f892bde4f067112625357031843112b09dbf"
+    },
+    "cipher_dump_commit": "f15297ac73277c0763fa30f4f211f1f11d8d8f29",
+    "cipher_dump_path": "exploratory/wave25_A_hgamma_dispersive_pilot/g1_per_poly_verdicts_L200.json",
+    "cipher_dump_sha256": "3515bd4921899d3ede602bb3e812b9ad7a39999d4301b3ebc3f627562c7f5b60"
+  },
+  "ladder_c1_exact": [
+    "280033/10000",
+    "2801/100",
+    "281/10",
+    "29",
+    "30"
+  ],
+  "control_C1_c1_exact": "279/10",
+  "negative_controls": [
+    {
+      "id": "C2",
+      "c1": "55/2",
+      "l": 118,
+      "witness_Q1": "13/512",
+      "witness_Q2_upper": "13/512"
+    },
+    {
+      "id": "C3",
+      "c1": "27",
+      "l": 66,
+      "witness_Q1": "7/128",
+      "witness_Q2_upper": "37/1024"
+    },
+    {
+      "id": "C4",
+      "c1": "25",
+      "l": 22,
+      "witness_Q1": "165/1024",
+      "witness_Q2_upper": "79/512"
+    },
+    {
+      "id": "C5",
+      "poly": "1/2 - x",
+      "witness": "513/1024"
+    }
+  ],
+  "independent_methods": {
+    "M1_chebyshev_fourier_taylor3_mvt": "Zero-import from-scratch exact Fraction construction of Q1_l(x) and Q2cert_l(x) (K=200) converted algebraically via O(D^2) Chebyshev-basis Horner multiplication x=(1+u)/2 in outward-rounded high-precision mpmath.iv (dps >= int(0.65*D)+35) into exact Chebyshev enclosures c_k, then certified strictly positive on ALL theta in [0, pi] (bijecting to x in [0, 1]) via Higham IEEE-754 outward-rounded Taylor-3 Fourier-Cosine MVT adaptive bisection (100% disjoint from Bernstein subdivision and Descartes' rule of signs).",
+    "M2_exact_zz_sturm_sequences": "Pure exact integer Sturm sequence theorem (sympy.polys.rootisolation.dup_sturm, zero floats, zero intervals) across all even l <= 24 for Q1 across all 5 ladder values + C1 + C4 (25, l=22) proving exact root counts in [0, 1].",
+    "M3_exact_rational_witnesses_and_hashes": "Exact Fraction evaluation of all 7 negative witnesses (C2-C5 incl. 513/1024), exact primitive-integer SHA-256 verification of all 505 Q1 polynomials against cipher f15297a dump and swift-pyrite c946c58 p4_results.json, and exact reproduction of D10 Q2_bounds index defect at l=204.",
+    "M4_continuous_c1_convexity_extension": "Exploiting exact affinity of Q1_l(x; c1) and concavity of Q2cert_l(x; c1) in c1, certification at endpoints c1 = 27.9 and c1 = 30 proves strict positivity on [0, 1] for EVERY real c1 in [27.9, 30] and ALL l <= 200 (including vertex's repair c1=28.0034).",
+    "M5_pure_init_lean_4_36_0": "14 pure-Init Lean 4.36.0 theorems with >= 5 live failing mutations covering phi normalization, low-spin Q1 positivity, Q2 alternating remainder soundness, C5 513/1024 witness, D10 l>K+2 defect, Chebyshev multiplication, Taylor-3 MVT soundness, affine c1 convexity, finite-window vs tail separation at 28.0033, all-spin composition, and 4-class audit verdict soundness."
+  },
+  "verdict_policy": {
+    "CONFIRMED-EXACT": "0 CRITICAL, 0 MAJOR, 0 MINOR findings",
+    "CONFIRMED-WITH-MINOR-NOTES": "0 CRITICAL, 0 MAJOR, >= 1 MINOR findings",
+    "AMENDED-WITH-MAJOR-CORRECTIONS": "0 CRITICAL, >= 1 MAJOR findings",
+    "AMENDED-WITH-CRITICAL-CORRECTIONS": ">= 1 CRITICAL findings"
+  },
+  "scope_nonclaims": [
+    "Certifies the finite spin window l <= 200 on x in [0, 1] only; does not prove R_tail (l > 200).",
+    "At c1 = 28.0033, finite-window l <= 200 positivity does NOT rescue the refuted l -> inf / l >= 45,657 negativity (argon #691 / vertex #864).",
+    "Does not claim LINK1-PASS, physical sign resolution, or m_IR = H0 regulator closure."
+  ],
+  "guardrails": {
+    "remote_spend_usd": 0,
+    "tracked_runs_launched": 0,
+    "no_git_push_or_pr": true,
+    "no_paper_edits": true,
+    "never_import_target_code": true,
+    "strict_rfc8259_json": true,
+    "arial_only_300dpi_figures": true,
+    "pure_init_lean_4_36_0": true
+  }
+}

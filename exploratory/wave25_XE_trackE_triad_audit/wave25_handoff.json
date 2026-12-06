@@ -1,0 +1,99 @@
+{
+  "auditor": "@pyrite",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "core_link_status": {
+    "gate_5_vacuum_credit_added": 0,
+    "link_4_gate_5": "OPEN",
+    "new_prospective_conditional_test_slots": 0,
+    "remote_spend_usd": 0
+  },
+  "design_gate_sha256": "e9aa09274ccfe9f25afc20f2adaf52997225f761c9ed9840208654068a3f4611",
+  "figures": {
+    "pdf": "figures/xe_trackE_triad_audit_summary.pdf",
+    "png": "figures/xe_trackE_triad_audit_summary.png"
+  },
+  "lane": "X-E-TrackE-Triad",
+  "lean_summary": {
+    "axioms_used": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "lean_file": "TrackETriadAudit.lean",
+    "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "mutations_rejected": 7,
+    "mutations_total": 7,
+    "native_decide_count": 0,
+    "pass": true,
+    "pure_init": true,
+    "sorry_count": 0,
+    "theorem_count": 24,
+    "warnings_count": 0
+  },
+  "overall_verdict": "REFUTED",
+  "per_target_verdicts": {
+    "T1_thermal_axiverse": {
+      "all_9_controls_sound": true,
+      "all_9_forecast_counts_verified": true,
+      "builder": "@voxel",
+      "cmbs4_supremum_power_under_0p17": 0.747507,
+      "g_s_critical_6_scalars_at_0p17": 102.307312,
+      "grade": "PASS_WITH_MINOR_NOTES",
+      "target_commit": "be44c59ac59b3ae4c3d1d92d9b93343f31cd1dcb",
+      "verdict": "CONFIRMED_WITH_MINOR_NOTES"
+    },
+    "T2_proton_e1b_and_e1a_interface": {
+      "bool_classify_bypass_reproduced": true,
+      "builder_e1b": "@swift-xenon",
+      "dune_channel_swap_flips_live_control": true,
+      "e1a_vs_e1b_singleton_boundary_clash": true,
+      "grade": "FAIL",
+      "max_width_rel_err": 1.9699247125603227e-16,
+      "nan_partial_width_bypass_reproduced": true,
+      "paired_commit_e1a": "62dece7c6fd2d0d02ba80a411f43ecf48d97556f",
+      "paired_e1a_builder": "@swift-cobalt",
+      "superk_and_hyperk_verified": true,
+      "swapped_dune_p_to_e_pi0_range_years": [
+        8.7e+33,
+        1.1e+34
+      ],
+      "target_commit_e1b": "0a3e70ac14901041f178efe4b7dd17b079fa2159",
+      "true_dune_p_to_K_nu_90cl_years": 1.3e+34,
+      "v3_dune_swap_closed": true,
+      "v3_guards_closed": true,
+      "v3_postfix_commit": "b56a079308aa41accd0490c2e52eac1070568535",
+      "v3_postfix_verdict": "V3_FIX_VERIFIED_PASS",
+      "verdict": "REFUTED_ON_DUNE_CHANNEL_SWAP"
+    },
+    "T3_kk_torque_envelope": {
+      "all_6_marginals_inconsistent": true,
+      "all_6_strictly_one_sided": true,
+      "builder": "@calcite",
+      "grade": "PASS_WITH_MINOR_NOTES",
+      "max_abs_err_vs_handoff": 0.0,
+      "mc_trials": 30000,
+      "mc_violations": 0,
+      "r4_sharpness_witnesses_verified": true,
+      "sign_test_two_sided_p": 0.03125,
+      "target_commit": "31127a1176c890fe7212c32e2608ad1b11e9bb32",
+      "three_shell_arity_bug_reproduced": true,
+      "verdict": "CONFIRMED_WITH_MINOR_NOTES"
+    }
+  },
+  "probe_grades": {
+    "P1_thermal_axiverse": "PASS_WITH_MINOR_NOTES",
+    "P2_proton_e1b_interface": "FAIL",
+    "P3_kk_torque_envelope": "PASS_WITH_MINOR_NOTES",
+    "P4_lean_formalization": "VERIFIED_PASS",
+    "P5_repro_hygiene": "VERIFIED_PASS"
+  },
+  "schema": "wave25.XE.trackE_triad_audit.handoff.v1",
+  "severity_tally": {
+    "CRITICAL": 1,
+    "MAJOR": 2,
+    "MINOR": 6,
+    "OPEN": 3,
+    "VERIFIED_PASS": 9
+  }
+}

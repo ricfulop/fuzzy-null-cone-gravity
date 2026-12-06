@@ -1,0 +1,86 @@
+{
+  "audit_gate_sha256": "c371ccd6e748471a8eecbeede25807ab446de6dcab4cbc6ed845828ddce96902",
+  "audit_id": "X25-E1a-PROTON",
+  "audit_summary_sha256": "3e283c80f53abfbc85d7ac8c1b704a50a7852b6663048ac778a6a2779dd35bf8",
+  "auditor": "argon",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "core_link": "Link 4",
+  "counts": {
+    "critical": 0,
+    "major": 2,
+    "minor": 3,
+    "open": 2,
+    "verified_pass": 8
+  },
+  "findings": [
+    {
+      "id": "E1A-F01",
+      "location": "verify_dim6_corridor.py:81-125",
+      "severity": "MAJOR",
+      "summary": "Exact-integer boundary misclassification & overflow crash: _check_positive accepts Python int, but comparisons use binary64 TAU_SK (1,306,194,456,310,972,416 yr below exact 24*10^33) and TAU_HK10 (3,825,318,549,237,268,480 yr above exact 78*10^33). survival_class(24*10^33) returns HYPERK_10YR_FALSIFIABLE (violating kill criterion #8), a 1.306e18-yr integer band strictly below 2.4e34 escapes EXCLUDED_NOW, a 3.825e18-yr band above 7.8e34 stays HYPERK_10YR_FALSIFIABLE, and survival_class(10**310) raises OverflowError.",
+      "verified": true
+    },
+    {
+      "id": "E1A-F02",
+      "location": "handoff_check.py:53-59,193; verify_dim6_corridor.py:30",
+      "severity": "MAJOR",
+      "summary": "Silent tamper bypass in handoff_check.py: _same uses rel_tol=1e-12 on exact threshold inputs and reachability controls, so tampering tau_superK_yr and point control 2.4e34 by +2.0e22 yr (which flips survival_class to HYPERK_10YR_FALSIFIABLE) yields 0 mismatches; additionally, neither JSON loader rejects duplicate keys, so duplicate class_physical entries pass with 0 mismatches.",
+      "verified": true
+    },
+    {
+      "id": "E1A-F03",
+      "location": "design_gate.json:73",
+      "severity": "MINOR",
+      "summary": "Primary-PDF locator precision in 1805.04163v2: design_gate.json cites Fig. 149 (actually Neutrino mass hierarchy/octant sensitivity, p. 228) instead of TABLE I (p. 17) and FIG. 164 (p. 249) for 10-yr p -> e+ pi0 sensitivity. TABLE XLVIII (p. 255) IS confirmed valid (7.8e34 yr at 1.9 Mt-yr, 187 kt fiducial), and 2203.02029v2 Sec. II p. 4 resolves provisional R2-03.",
+      "verified": true
+    },
+    {
+      "id": "E1A-F04",
+      "location": "verify_dim6_corridor.py:102; test_verify_dim6.py:265",
+      "severity": "MINOR",
+      "summary": "Cross-lane 7.8e34 boundary divergence & bytecode-fragile test: E1a rev 4 and builder gate d6f2f64e use <= 7.8e34 while E-Matrix AMD-06 classifier.py:482 uses strict < 7.8e34 (exact separation at tau = 7.8e34); plain pytest -p no:cacheprovider -W error fails test_no_bytecode_or_pytest_cache_left_behind unless run with python3 -B (as reproduce.py does, where 100/100 pass).",
+      "verified": true
+    },
+    {
+      "id": "E1A-F05",
+      "location": "design_gate.json:84-90,105",
+      "severity": "MINOR",
+      "summary": "Exact b2=-19/6 truncation delta & Yoo et al. lattice benchmark: float64 b2=-3.1666666666666665 shifts SM anchor lifetimes by <= 6.1e-15 rel (zero class change); minimal SU(5) with Yoo et al. (2111.01608v1) continuum W_0 and A_R=2.5 gives tau = 2.30e36 yr at (1e16 GeV, alpha_G^-1=38), 23.0x longer than inherited tau_ref=1e35, quantitatively reinforcing the gate's sensitivity-only normalization policy.",
+      "verified": true
+    }
+  ],
+  "key_metrics": {
+    "all_14_pins_match": true,
+    "all_anchor_classes_match": true,
+    "anchors_verified_60d": 6,
+    "corridor_rows_verified_60d": 81,
+    "e1a_f01_verified": true,
+    "e1a_f02_verified": true,
+    "exact_HK10_minus_float64_HK10_yr": -3825318549237268480,
+    "exact_SK_minus_float64_SK_yr": 1306194456310972416,
+    "lean_mutations_killed": 6,
+    "lean_theorem_count": 16,
+    "max_rel_err_anchor_tau_exact_b2": 3.0162299718282735e-14,
+    "max_rel_err_corridor_81_rows": 2.530223438558653e-16,
+    "pinned_sha256_verified": 14,
+    "primary_pdfs_verified": 4,
+    "reachability_controls_verified": 10,
+    "resolves_provisional_R2_03": true,
+    "scale_gain_10yr_rel_err": 1.2266190732505142e-16,
+    "scale_gain_20yr_rel_err": 1.051946214133297e-17,
+    "target_reproduce_B_pytest_count": 100,
+    "yoo_su5_AR2p5_ratio_to_tau_ref": 22.967918099495154
+  },
+  "schema_version": 1,
+  "scope": {
+    "link4_vacuum_graded": false,
+    "remote_spend_usd": 0,
+    "tracked_runs_launched": 0,
+    "zero_target_imports_for_verdicts": true
+  },
+  "target_builder_gate_commit": "d6f2f64ec5ab30a2e169d393e5d4a82a169b426b",
+  "target_e1a_freeze_commit": "d39c50d3bc54a8469aaf5cb37eb90f70375e82e4",
+  "target_e1a_rev4_commit": "fa8f21fe8918cf2fc8d8872079757abff1fa0704",
+  "verdict": "AMENDED-WITH-MAJOR-CORRECTIONS"
+}

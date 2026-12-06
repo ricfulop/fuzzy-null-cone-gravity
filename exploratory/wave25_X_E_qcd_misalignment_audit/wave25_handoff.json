@@ -1,0 +1,79 @@
+{
+  "audit_gate_sha256": "b33e2f56ce9806eb96f4fbf7fae7776dd8706ee772c72c5527c3bb62f93570b8",
+  "audit_id": "X25-E-QCD",
+  "audit_summary_sha256": "d6df5dd3f1f1ad386bf292fdbe3f8eb07c4feedd831c7d40e0d8cd49187217f3",
+  "auditor": "argon",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "core_link": "Link 4",
+  "counts": {
+    "critical": 0,
+    "major": 1,
+    "minor": 3,
+    "open": 2,
+    "verified_pass": 7
+  },
+  "eqcd01_resolved_at_tip_93638e7": true,
+  "findings": [
+    {
+      "id": "EQCD01",
+      "location": "exploratory/wave25_E_qcd_axion_misalignment/reproduce.py:262,592",
+      "severity": "MAJOR",
+      "summary": "Pre-launch provenance mismatch: build_handoff() hard-codes superseded v1.0 gate_sha256 (7f5526c6...) and FROZEN_GATE_COMMIT (87c2771) alongside v1.1 gate_id (W25-E-QCD-MISALIGNMENT-v1.1), disagreeing with design_gate.json on disk (9140dc16..., commit 0b6a2d4). Fix before launching a tracked local run.",
+      "verified": true
+    },
+    {
+      "id": "EQCD02",
+      "location": "exploratory/wave25_E_qcd_axion_misalignment/verdict.py:194",
+      "severity": "MINOR",
+      "summary": "Contract vs classifier gap: design_gate.json defines INVALID as rejecting non-positive inputs or algebraic consistency violations, but verdict.py accepts unphysical D=1e-6 < D_min=1.5158 as CONDITIONAL_SURVIVES, leaves f_a_GeV unused beyond > 0 (accepting D=1000 at f_a=1e12), and accepts H_I_GeV=0.0.",
+      "verified": true
+    },
+    {
+      "id": "EQCD03",
+      "location": "exploratory/wave25_E_qcd_axion_misalignment/reproduce.py:297",
+      "severity": "MINOR",
+      "summary": "Hard-coded derivative coefficient (7.0/3.0) in abundance_response() instead of 2.0*gate['fixed_inputs']['anharmonic_exponent']. Exact at frozen 7/6, but mutating anharmonic_exponent to 1.5 produces a 2.63% silent mismatch against FD.",
+      "verified": true
+    },
+    {
+      "id": "EQCD04",
+      "location": "exploratory/wave25_E_qcd_axion_misalignment/reproduce.py:519",
+      "severity": "MINOR",
+      "summary": "9/564 corridor rows (f_a in [3.98e16, 1e17] GeV at f_I/f_a=10) have trans-Planckian H_PQ = 2*pi*f_I > M_Pl = 2.435e18 GeV (up to 6.283e18 GeV = 2.58 M_Pl) without an EFT flag, though all 564 rows stay f_I <= 1e18 GeV < M_Pl.",
+      "verified": true
+    }
+  ],
+  "key_metrics": {
+    "D_min_exact": 1.5158170803839464,
+    "fI_GeV_cmbs4_1e3_threshold_at_Dmin": 2.603942339408225e+17,
+    "f_a_at_D_min_GeV": 166812096232.9769,
+    "lean_mutations_killed": 4,
+    "lean_theorem_count": 12,
+    "max_D_rel_err_60d": 5.163838567301766e-10,
+    "max_R_omega_quad": 4.3288816513675076e-05,
+    "max_r_iso_grid": 1.2115596177920127e-08,
+    "max_r_iso_rel_err_60d": 1.03276800059862e-09,
+    "max_theta_rel_err_60d": 2.1183220766630044e-12,
+    "r_iso_max_sub_planck_fI_at_Dmin": 0.08744504483503215,
+    "r_iso_single_scale_MPl": 1.7328493553025796e-09,
+    "rows_verified_60d": 564,
+    "super_planck_HPQ_rows": 9,
+    "target_pytest_count": 22,
+    "universal_max_H_iso_over_H_PQ": 4.791067132612101e-06
+  },
+  "prelaunch_recommendation": "CLEARED_AT_93638e7_EQCD01_RESOLVED_3_MINOR_NOTES",
+  "schema_version": 1,
+  "scope": {
+    "candidate_vacuum_supplied": false,
+    "gate_5_credit": false,
+    "remote_spend_usd": 0,
+    "tracked_runs_launched": 0
+  },
+  "target_builder": "swift-prism",
+  "target_commit": "b5df557341d5992231d01bf32ac26d4e1c52a737",
+  "target_model_family": "gpt-6-luna",
+  "verdict": "AMENDED-WITH-MAJOR-CORRECTIONS",
+  "verdict_at_pinned_b5df557": "AMENDED-WITH-MAJOR-CORRECTIONS",
+  "verdict_at_tip_93638e7": "CONFIRMED-WITH-MINOR-NOTES"
+}

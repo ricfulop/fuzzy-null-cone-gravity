@@ -1,0 +1,99 @@
+{
+  "lean_version": "4.36.0",
+  "file": "AuditLink4Bridge.lean",
+  "pure_init": true,
+  "returncode": 0,
+  "warnings_count": 0,
+  "sorry_count": 0,
+  "native_decide_count": 0,
+  "theorem_count": 13,
+  "axioms_by_theorem": {
+    "Wave25XESchemaBridge.interval_lt_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Wave25XESchemaBridge.interval_le_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Wave25XESchemaBridge.interval_gt_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Wave25XESchemaBridge.interval_ge_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Wave25XESchemaBridge.interval_in_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Wave25XESchemaBridge.interval_crossing_requires_unresolved": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave25XESchemaBridge.aggregate_exclusion_monotone": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave25XESchemaBridge.aggregate_future_noninterference": [
+      "propext"
+    ],
+    "Wave25XESchemaBridge.aggregate_unresolved_blocks_survival": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave25XESchemaBridge.cleared_denom_gt_iff": [
+      "propext"
+    ],
+    "Wave25XESchemaBridge.decimal28_boundary_rounding_witness": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave25XESchemaBridge.repulsive_alpha_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Wave25XESchemaBridge.conjunctive_window_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "disallowed_axioms": {},
+  "mutations": [
+    {
+      "id": "M1_weaken_crossing_strict_to_le",
+      "returncode": 1,
+      "rejected_by_lean": true
+    },
+    {
+      "id": "M2_claim_excluded_returns_survives",
+      "returncode": 1,
+      "rejected_by_lean": true
+    },
+    {
+      "id": "M3_flip_decimal28_rounding_inequality",
+      "returncode": 1,
+      "rejected_by_lean": true
+    },
+    {
+      "id": "M4_claim_repulsive_alpha_positive",
+      "returncode": 1,
+      "rejected_by_lean": true
+    },
+    {
+      "id": "M5_drop_required_guard_in_unresolved_theorem",
+      "returncode": 1,
+      "rejected_by_lean": true
+    }
+  ],
+  "all_mutations_rejected": true,
+  "passed": true
+}

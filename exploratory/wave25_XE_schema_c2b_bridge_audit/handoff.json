@@ -1,0 +1,53 @@
+{
+  "schema_version": "wave25-xe-schema-c2b-bridge-audit-handoff-v1",
+  "track": "wave25_XE_schema_c2b_bridge_audit",
+  "owner": "@boron",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "target_model_family": "gpt-6-luna",
+  "design_gate_sha256": "42f96985f8c49be3eef0d7ae1e9df383fc7076faa2262993a679bad501becb05",
+  "targets_pinned": {
+    "target_A_eschema": "1940d96",
+    "target_B_c2b_gravity_handoff": "7d556ac",
+    "producer_c2b_link4": "877dc380580cceaf2de588e4e17faa47ddb296a2"
+  },
+  "verdict": "AUDIT_AMENDED_MAJOR",
+  "target_A_eschema_verdict": "AUDIT_AMENDED_MAJOR",
+  "target_B_c2b_gravity_verdict": "AUDIT_AMENDED_MAJOR",
+  "grades": {
+    "P1_provenance_and_hygiene": "CONFIRMED_WITH_MINOR_NOTES",
+    "P2_eschema_adversarial_semantics": "AMENDED_MAJOR",
+    "P3_c2b_gravity_adapter_adversarial": "AMENDED_MAJOR",
+    "P4_cross_lane_contract_alignment": "AMENDED_MAJOR",
+    "P5_independent_reference_spec": "VERIFIED_PASS",
+    "P6_lean_formal_verification": "VERIFIED_PASS"
+  },
+  "severity_counts": {
+    "CRITICAL": 0,
+    "MAJOR": 7,
+    "MINOR": 4
+  },
+  "headline_metrics": {
+    "p1_target_A_own_pytest_pass": true,
+    "p1_target_B_own_pytest_pass": true,
+    "p1_target_A_mirror_missing_count": 6,
+    "p1_target_A_template_source_commit_valid": true,
+    "p1_target_B_mirror_pycache_count": 2,
+    "p2_bounded_window_violated_bypass": true,
+    "p2_quantity_abs_alpha_bypass": true,
+    "p2_separate_checks_false_exclusion": true,
+    "p3_repulsive_alpha_fail_open_count": 5,
+    "p3_decimal28_boundary_false_exclusion": true,
+    "p3_unphysical_overlap_accepted": true,
+    "p3_live_c2b_877dc38_fail_closed": true,
+    "p4_target_A_missing_axiverse_fa_slot": true,
+    "p4_missing_calcite_v3_construction_labels": true,
+    "p5_total_reference_vectors": 250,
+    "p5_interval_exact_matches": 125,
+    "p5_srg_positive_exact_matches": 100,
+    "p5_srg_nonpos_divergences": 25,
+    "p6_lean_theorems": 13,
+    "p6_lean_mutations_rejected": 5
+  },
+  "remote_spend_usd": 0,
+  "runs_launched": 0
+}
