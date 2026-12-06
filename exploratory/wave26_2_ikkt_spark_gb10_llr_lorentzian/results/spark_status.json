@@ -1,0 +1,46 @@
+{
+  "target": "100.76.107.42",
+  "backend": "ssh",
+  "cloud_cost_usd": 0,
+  "readiness": {
+    "reachable": true,
+    "tools_found": true,
+    "ready": true,
+    "error": null
+  },
+  "local_fallback_hardware": "Apple M5 Max, arm64 macOS, one BLAS thread",
+  "runs": [
+    {
+      "id": "254d3e78-72fe-4db0-b2ae-91778795e2de",
+      "commit": "5281da4a3265a304a5f6fdef76ef805be39bdfda",
+      "summary": "Cancelled at 15 m 03 s. The submission exceeded the 900 s cap and captured no application log.",
+      "estimate": {
+        "duration_s": null,
+        "engine_price": null,
+        "stages_with_unknown_durations": [
+          "admission",
+          "probe"
+        ]
+      }
+    },
+    {
+      "id": "20f554d3-1300-4cc1-91bb-a486ad33c049",
+      "commit": "a4222ea9a0ce024ae099ab808c0b287c11d9ba31",
+      "summary": "Cancelled at 15 m 07 s with no application log. The execution service reported \"Connection timed out\" during submission.",
+      "estimate": {
+        "duration_s": null,
+        "engine_price": null,
+        "stages_with_unknown_durations": [
+          "admission",
+          "probe",
+          "kernel",
+          "lorentzian",
+          "refinement",
+          "density"
+        ]
+      },
+      "diagnostic": "Connection timed out",
+      "last_contact_since_utc": "2026-12-06T04:44:21.153Z"
+    }
+  ]
+}

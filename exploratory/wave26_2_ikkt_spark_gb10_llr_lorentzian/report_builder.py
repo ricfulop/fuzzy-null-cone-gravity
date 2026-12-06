@@ -36,7 +36,7 @@ def report():
     kernel = load(RESULTS / "gpu.json")
     result += ["## Kernel parity and sweep timing", "",
                f"The measured execution was `{kernel['execution']}` (`{kernel['machine']}`). "
-               f"Worst available FP64 scaled residual: {kernel['fp64_max_scaled_residual']:.3g}.",
+               f"The largest available FP64 scaled residual was {kernel['fp64_max_scaled_residual']:.3g}.",
                "", row("N", "CPU FP64 (s)", "CPU FP32 (s)", "GB10 FP64 (s)", "GB10 FP32 (s)", "Same-host FP64 speedup"),
                row("---", "---:", "---:", "---:", "---:", "---:")]
     timings = {(r["backend"], r["bits"], r["N"]): r["median_s"] for r in kernel["rows"]}
@@ -92,7 +92,7 @@ def report():
         "[Independent audit extraction](results/x24p_phase_audit.json)",
     ]
     result += ["", "## Phase density versus direct reweighting", "",
-               row("N", "Wang–Landau |mean phase|", "Direct |mean phase|", "Historical |mean phase|", "Between-replica SNR, density / direct", "Between-replica cost–variance ratio", "Qualified efficiency gain"),
+               row("N", "Wang–Landau phase modulus", "Direct phase modulus", "Historical phase modulus", "Between-replica SNR, density / direct", "Between-replica cost–variance ratio", "Qualified efficiency gain"),
                row("---", "---:", "---:", "---:", "---:", "---:", "---:")]
     density = load(RESULTS / "density.json")
     for key in ("4", "5"):
@@ -141,6 +141,16 @@ def report():
                "", "Each point uses 128 independent volume draws for its cutoff pair. Error bars are one "
                "leave-one-draw-out jackknife standard error. The vertical SNR line marks the frozen floor of 3. "
                "[Vector figure](figures/lorentzian_controls.pdf)", ""]
+    if (RESULTS / "validation.json").is_file():
+        checks = load(RESULTS / "validation.json")
+        needles = checks["lean"]
+        result += [
+            "## Verification", "",
+            f"Pytest passed all {checks['pytest_passed']} tests. Lean {needles['release']} checked "
+            f"{needles['theorems']} pure-Init theorems and rejected {needles['mutations_rejected']} "
+            "live mutations with zero warnings.",
+            "", checks["reproduce"], "",
+        ]
     return "\n".join(result)
 
 

@@ -1,0 +1,507 @@
+{
+  "cuda_completed": false,
+  "device_backend": null,
+  "execution": "local_cpu_fallback",
+  "fixed_case_counts": {
+    "4": 9,
+    "5": 5
+  },
+  "fp64_max_scaled_residual": 4.645802501815996e-14,
+  "gpu_error": null,
+  "machine": "arm64",
+  "residuals": {
+    "numpy-32": 6.799636586105777e-06,
+    "numpy-64": 4.645802501815996e-14
+  },
+  "rows": [
+    {
+      "N": 3,
+      "backend": "numpy",
+      "bits": 64,
+      "median_s": 0.0519447079859674,
+      "timings_s": [
+        0.0519447079859674,
+        0.049948166124522686,
+        0.06070304219610989
+      ]
+    },
+    {
+      "N": 4,
+      "backend": "numpy",
+      "bits": 64,
+      "fixed_cases": [
+        {
+          "action_relative": 5.161575865624547e-16,
+          "boson_force_relative": 0.0,
+          "dirac_scaled_max": 0.0,
+          "force_relative": 1.470947139233961e-15,
+          "logpf_absolute": 2.842170943040401e-14,
+          "logpf_scaled": 2.1386688207991178e-16,
+          "lu_logpf_scaled": 2.1386688207991178e-16,
+          "max_scaled_residual": 6.969026543612785e-15,
+          "phase_absolute": 6.969026543612785e-15,
+          "skew_scaled_max": 1.3286361047233946e-16,
+          "source": "24I-fixed-0"
+        },
+        {
+          "action_relative": 0.0,
+          "boson_force_relative": 0.0,
+          "dirac_scaled_max": 0.0,
+          "force_relative": 3.579576403727437e-15,
+          "logpf_absolute": 2.842170943040401e-14,
+          "logpf_scaled": 2.8416062848573845e-16,
+          "lu_logpf_scaled": 2.8416062848573845e-16,
+          "max_scaled_residual": 3.579576403727437e-15,
+          "phase_absolute": 2.671474153004283e-15,
+          "skew_scaled_max": 3.2668432554796437e-17,
+          "source": "24I-fixed-1"
+        },
+        {
+          "action_relative": 1.4741084410565408e-15,
+          "boson_force_relative": 0.0,
+          "dirac_scaled_max": 0.0,
+          "force_relative": 3.5937193452191164e-16,
+          "logpf_absolute": 7.105427357601002e-14,
+          "logpf_scaled": 6.191536421019565e-16,
+          "lu_logpf_scaled": 4.953229136815652e-16,
+          "max_scaled_residual": 1.6135367781472398e-15,
+          "phase_absolute": 1.6135367781472398e-15,
+          "skew_scaled_max": 7.616705395793744e-17,
+          "source": "24I-fixed-2"
+        },
+        {
+          "action_relative": 1.1831344220497728e-15,
+          "boson_force_relative": 0.0,
+          "dirac_scaled_max": 0.0,
+          "force_relative": 7.662225644411203e-16,
+          "logpf_absolute": 2.842170943040401e-14,
+          "logpf_scaled": 2.0464337844801102e-16,
+          "lu_logpf_scaled": 0.0,
+          "max_scaled_residual": 1.1831344220497728e-15,
+          "phase_absolute": 9.605356718627672e-16,
+          "skew_scaled_max": 1.2263878683807828e-16,
+          "source": "24I-spread-endpoint-0"
+        },
+        {
+          "action_relative": 0.0,
+          "boson_force_relative": 0.0,
+          "dirac_scaled_max": 0.0,
+          "force_relative": 9.29987634803474e-16,
+          "logpf_absolute": 2.842170943040401e-14,
+          "logpf_scaled": 2.0248757072817833e-16,
+          "lu_logpf_scaled": 2.0248757072817833e-16,
+          "max_scaled_residual": 3.0967063759893227e-15,
+          "phase_absolute": 3.0967063759893227e-15,
+          "skew_scaled_max": 1.300847556523751e-16,
+          "source": "24I-spread-endpoint-4"
+        },
+        {
+          "action_relative": 1.5234734330212434e-15,
+          "boson_force_relative": 0.0,
+          "dirac_scaled_max": 0.0,
+          "force_relative": 1.303620411632319e-15,
+          "logpf_absolute": 2.842170943040401e-14,
+          "logpf_scaled": 2.0254877159237836e-16,
+          "lu_logpf_scaled": 0.0,
+          "max_scaled_residual": 1.5234734330212434e-15,
+          "phase_absolute": 1.1032841307212493e-15,
+          "skew_scaled_max": 1.1963007125985827e-16,
+          "source": "24I-spread-endpoint-8"
+        },
+        {
+          "action_relative": 5.722002275730327e-16,
+          "boson_force_relative": 0.0,
+          "dirac_scaled_max": 0.0,
+          "force_relative": 2.107828208987821e-15,
+          "logpf_absolute": 8.526512829121202e-14,
+          "logpf_scaled": 6.235375015507132e-16,
+          "lu_logpf_scaled": 2.0784583385023775e-16,
+          "max_scaled_residual": 5.020216478494913e-15,
+          "phase_absolute": 5.020216478494913e-15,
+          "skew_scaled_max": 1.6425077775922084e-16,
+          "source": "24I-commuting-endpoint-0"
+        },
+        {
+          "action_relative": 7.746928009329258e-16,
+          "boson_force_relative": 0.0,
+          "dirac_scaled_max": 0.0,
+          "force_relative": 1.5220222286902178e-15,
+          "logpf_absolute": 5.684341886080802e-14,
+          "logpf_scaled": 4.158785913117636e-16,
+          "lu_logpf_scaled": 2.079392956558818e-16,
+          "max_scaled_residual": 7.338397831473715e-15,
+          "phase_absolute": 7.338397831473715e-15,
+          "skew_scaled_max": 1.3096793378322634e-16,
+          "source": "24I-commuting-endpoint-4"
+        },
+        {
+          "action_relative": 2.0038016881398651e-16,
+          "boson_force_relative": 0.0,
+          "dirac_scaled_max": 0.0,
+          "force_relative": 1.3030493116810737e-15,
+          "logpf_absolute": 0.0,
+          "logpf_scaled": 0.0,
+          "lu_logpf_scaled": 4.1885365451914685e-16,
+          "max_scaled_residual": 1.1473531885637226e-14,
+          "phase_absolute": 1.1473531885637226e-14,
+          "skew_scaled_max": 1.3061853781952582e-16,
+          "source": "24I-commuting-endpoint-8"
+        }
+      ],
+      "median_s": 0.5118111250922084,
+      "timings_s": [
+        0.2841890000272542,
+        0.7216240421403199,
+        0.5118111250922084
+      ]
+    },
+    {
+      "N": 5,
+      "backend": "numpy",
+      "bits": 64,
+      "fixed_cases": [
+        {
+          "action_relative": 3.7681799396103715e-16,
+          "boson_force_relative": 0.0,
+          "dirac_scaled_max": 0.0,
+          "force_relative": 3.949866442809921e-15,
+          "logpf_absolute": 8.526512829121202e-14,
+          "logpf_scaled": 3.7085074879198664e-16,
+          "lu_logpf_scaled": 9.889353301119643e-16,
+          "max_scaled_residual": 9.235560912961481e-15,
+          "phase_absolute": 9.235560912961481e-15,
+          "skew_scaled_max": 2.57019973313956e-16,
+          "source": "24P-fixed-0"
+        },
+        {
+          "action_relative": 3.840803943906713e-16,
+          "boson_force_relative": 0.0,
+          "dirac_scaled_max": 0.0,
+          "force_relative": 1.904971520034072e-14,
+          "logpf_absolute": 2.842170943040401e-14,
+          "logpf_scaled": 1.730302222029976e-16,
+          "lu_logpf_scaled": 3.460604444059952e-16,
+          "max_scaled_residual": 1.904971520034072e-14,
+          "phase_absolute": 1.1344393378044576e-14,
+          "skew_scaled_max": 3.4508038143388207e-17,
+          "source": "24P-fixed-1"
+        },
+        {
+          "action_relative": 1.2783209622594703e-15,
+          "boson_force_relative": 0.0,
+          "dirac_scaled_max": 0.0,
+          "force_relative": 4.844140757347442e-16,
+          "logpf_absolute": 2.842170943040401e-14,
+          "logpf_scaled": 1.316550028333348e-16,
+          "lu_logpf_scaled": 1.316550028333348e-16,
+          "max_scaled_residual": 1.3111994358853772e-15,
+          "phase_absolute": 1.3111994358853772e-15,
+          "skew_scaled_max": 1.0805225398628033e-16,
+          "source": "24P-fixed-2"
+        },
+        {
+          "action_relative": 0.0,
+          "boson_force_relative": 0.0,
+          "dirac_scaled_max": 0.0,
+          "force_relative": 2.900863662184118e-14,
+          "logpf_absolute": 1.1368683772161603e-13,
+          "logpf_scaled": 5.062006972099081e-16,
+          "lu_logpf_scaled": 7.593010458148622e-16,
+          "max_scaled_residual": 4.645802501815996e-14,
+          "phase_absolute": 4.645802501815996e-14,
+          "skew_scaled_max": 9.583088366031955e-17,
+          "source": "24P-fixed-3"
+        },
+        {
+          "action_relative": 7.009489450414388e-16,
+          "boson_force_relative": 0.0,
+          "dirac_scaled_max": 0.0,
+          "force_relative": 5.2409278934066115e-15,
+          "logpf_absolute": 5.684341886080802e-14,
+          "logpf_scaled": 6.009948875953156e-16,
+          "lu_logpf_scaled": 7.512436094941446e-16,
+          "max_scaled_residual": 1.0577262130422493e-14,
+          "phase_absolute": 1.0577262130422493e-14,
+          "skew_scaled_max": 1.892753185048088e-16,
+          "source": "24P-fixed-4"
+        }
+      ],
+      "median_s": 0.8951927090529352,
+      "timings_s": [
+        0.9029248328879476,
+        0.8951927090529352,
+        0.8318098750896752
+      ]
+    },
+    {
+      "N": 6,
+      "backend": "numpy",
+      "bits": 64,
+      "median_s": 2.6378399170935154,
+      "timings_s": [
+        2.534481584094465,
+        2.6378399170935154,
+        3.000601291889325
+      ]
+    },
+    {
+      "N": 8,
+      "backend": "numpy",
+      "bits": 64,
+      "median_s": 22.60389466700144,
+      "timings_s": [
+        22.60389466700144,
+        24.424022583989426,
+        20.30536058288999
+      ]
+    },
+    {
+      "N": 3,
+      "backend": "numpy",
+      "bits": 32,
+      "median_s": 0.04483425011858344,
+      "timings_s": [
+        0.04044420784339309,
+        0.04483425011858344,
+        0.04631129209883511
+      ]
+    },
+    {
+      "N": 4,
+      "backend": "numpy",
+      "bits": 32,
+      "fixed_cases": [
+        {
+          "action_relative": 2.301144070402891e-07,
+          "boson_force_relative": 8.039078838038065e-08,
+          "dirac_scaled_max": 6.769581716720222e-08,
+          "force_relative": 7.711927164988321e-07,
+          "logpf_absolute": 4.76408632721359e-06,
+          "logpf_scaled": 3.5848663193733376e-08,
+          "lu_logpf_scaled": 8.562402721379782e-09,
+          "max_scaled_residual": 8.767609929191605e-07,
+          "phase_absolute": 8.767609929191605e-07,
+          "skew_scaled_max": 0.0,
+          "source": "24I-fixed-0"
+        },
+        {
+          "action_relative": 1.3417235991801764e-07,
+          "boson_force_relative": 8.309311840105106e-08,
+          "dirac_scaled_max": 5.599466371670483e-08,
+          "force_relative": 2.0293860047943636e-06,
+          "logpf_absolute": 2.5328167509997e-06,
+          "logpf_scaled": 2.5323135526582934e-08,
+          "lu_logpf_scaled": 4.147249041766741e-08,
+          "max_scaled_residual": 2.0293860047943636e-06,
+          "phase_absolute": 1.605372581401811e-06,
+          "skew_scaled_max": 0.0,
+          "source": "24I-fixed-1"
+        },
+        {
+          "action_relative": 2.0943884604062814e-07,
+          "boson_force_relative": 9.310127460502868e-08,
+          "dirac_scaled_max": 5.1142571289088833e-08,
+          "force_relative": 1.6895793481267604e-07,
+          "logpf_absolute": 1.9878577006693376e-06,
+          "logpf_scaled": 1.7321819975166016e-08,
+          "lu_logpf_scaled": 9.304536420373416e-08,
+          "max_scaled_residual": 2.0943884604062814e-07,
+          "phase_absolute": 5.6326429604648407e-08,
+          "skew_scaled_max": 0.0,
+          "source": "24I-fixed-2"
+        },
+        {
+          "action_relative": 2.6075328266876536e-08,
+          "boson_force_relative": 6.821681790107976e-08,
+          "dirac_scaled_max": 4.735801583847084e-08,
+          "force_relative": 3.701557901746001e-07,
+          "logpf_absolute": 3.0624595694916934e-06,
+          "logpf_scaled": 2.2050470757075533e-08,
+          "lu_logpf_scaled": 2.9104857692661152e-08,
+          "max_scaled_residual": 3.701557901746001e-07,
+          "phase_absolute": 3.2757972006081656e-07,
+          "skew_scaled_max": 0.0,
+          "source": "24I-spread-endpoint-0"
+        },
+        {
+          "action_relative": 2.7170841785963443e-07,
+          "boson_force_relative": 9.312811757972528e-08,
+          "dirac_scaled_max": 7.210023178025253e-08,
+          "force_relative": 3.0876965148899104e-07,
+          "logpf_absolute": 1.206321684321665e-06,
+          "logpf_scaled": 8.59431583357603e-09,
+          "lu_logpf_scaled": 2.8865262709319682e-08,
+          "max_scaled_residual": 3.0876965148899104e-07,
+          "phase_absolute": 1.266734004040261e-07,
+          "skew_scaled_max": 0.0,
+          "source": "24I-spread-endpoint-4"
+        },
+        {
+          "action_relative": 2.577077964625135e-07,
+          "boson_force_relative": 9.790000452565677e-08,
+          "dirac_scaled_max": 5.3252298258746954e-08,
+          "force_relative": 3.772265064644713e-07,
+          "logpf_absolute": 3.122345049177966e-07,
+          "logpf_scaled": 2.2251552312402604e-09,
+          "lu_logpf_scaled": 2.0638400625113972e-08,
+          "max_scaled_residual": 3.772265064644713e-07,
+          "phase_absolute": 1.5450028995426314e-07,
+          "skew_scaled_max": 0.0,
+          "source": "24I-spread-endpoint-8"
+        },
+        {
+          "action_relative": 2.6111925660223645e-07,
+          "boson_force_relative": 7.291322444669193e-08,
+          "dirac_scaled_max": 6.20508146019501e-08,
+          "force_relative": 4.85946262591566e-07,
+          "logpf_absolute": 2.266702011866073e-06,
+          "logpf_scaled": 1.6576222162145248e-08,
+          "lu_logpf_scaled": 1.110107485572752e-07,
+          "max_scaled_residual": 4.85946262591566e-07,
+          "phase_absolute": 1.4156814633101874e-07,
+          "skew_scaled_max": 0.0,
+          "source": "24I-commuting-endpoint-0"
+        },
+        {
+          "action_relative": 1.4448449219987261e-07,
+          "boson_force_relative": 8.445981596816381e-08,
+          "dirac_scaled_max": 6.362971617134642e-08,
+          "force_relative": 4.552044398775896e-07,
+          "logpf_absolute": 1.6388628125696414e-06,
+          "logpf_scaled": 1.1990270316316596e-08,
+          "lu_logpf_scaled": 2.593784244762625e-09,
+          "max_scaled_residual": 1.2951193380654006e-06,
+          "phase_absolute": 1.2951193380654006e-06,
+          "skew_scaled_max": 0.0,
+          "source": "24I-commuting-endpoint-4"
+        },
+        {
+          "action_relative": 1.7825684400774156e-07,
+          "boson_force_relative": 8.074890058228971e-08,
+          "dirac_scaled_max": 7.479530607366763e-08,
+          "force_relative": 4.02481815861602e-07,
+          "logpf_absolute": 9.225235544363386e-07,
+          "logpf_scaled": 6.797662243044066e-09,
+          "lu_logpf_scaled": 8.379872708209743e-09,
+          "max_scaled_residual": 4.02481815861602e-07,
+          "phase_absolute": 3.316077668489904e-07,
+          "skew_scaled_max": 0.0,
+          "source": "24I-commuting-endpoint-8"
+        }
+      ],
+      "median_s": 0.18692458281293511,
+      "timings_s": [
+        0.2314521251246333,
+        0.1664896251168102,
+        0.18692458281293511
+      ]
+    },
+    {
+      "N": 5,
+      "backend": "numpy",
+      "bits": 32,
+      "fixed_cases": [
+        {
+          "action_relative": 5.827084456188543e-08,
+          "boson_force_relative": 7.366270554258888e-08,
+          "dirac_scaled_max": 6.054202154609408e-08,
+          "force_relative": 9.460820452612091e-07,
+          "logpf_absolute": 2.2442270619649207e-06,
+          "logpf_scaled": 9.761004329301062e-09,
+          "lu_logpf_scaled": 2.242036882772106e-08,
+          "max_scaled_residual": 9.460820452612091e-07,
+          "phase_absolute": 4.1143380193755244e-07,
+          "skew_scaled_max": 0.0,
+          "source": "24P-fixed-0"
+        },
+        {
+          "action_relative": 1.8653518826574995e-08,
+          "boson_force_relative": 7.801766125665877e-08,
+          "dirac_scaled_max": 8.424868965030978e-08,
+          "force_relative": 6.799636586105777e-06,
+          "logpf_absolute": 2.5599253774544195e-06,
+          "logpf_scaled": 1.558472258569334e-08,
+          "lu_logpf_scaled": 3.7381317355706286e-08,
+          "max_scaled_residual": 6.799636586105777e-06,
+          "phase_absolute": 4.68236697227093e-06,
+          "skew_scaled_max": 0.0,
+          "source": "24P-fixed-1"
+        },
+        {
+          "action_relative": 5.225456820273181e-07,
+          "boson_force_relative": 1.6210945045211824e-07,
+          "dirac_scaled_max": 5.954092771744231e-08,
+          "force_relative": 2.571175715227388e-07,
+          "logpf_absolute": 8.337667054547637e-07,
+          "logpf_scaled": 3.862172971607457e-09,
+          "lu_logpf_scaled": 2.3230484305236044e-08,
+          "max_scaled_residual": 5.225456820273181e-07,
+          "phase_absolute": 1.135925808294063e-07,
+          "skew_scaled_max": 0.0,
+          "source": "24P-fixed-2"
+        },
+        {
+          "action_relative": 8.067325727545311e-09,
+          "boson_force_relative": 9.37216603156313e-08,
+          "dirac_scaled_max": 1.0386537149025812e-07,
+          "force_relative": 5.402508504874388e-06,
+          "logpf_absolute": 4.752229955329312e-06,
+          "logpf_scaled": 2.1159724070960936e-08,
+          "lu_logpf_scaled": 2.2958055325422515e-08,
+          "max_scaled_residual": 5.402508504874388e-06,
+          "phase_absolute": 4.685232422703643e-06,
+          "skew_scaled_max": 0.0,
+          "source": "24P-fixed-3"
+        },
+        {
+          "action_relative": 4.834476020617177e-07,
+          "boson_force_relative": 1.299573872836854e-07,
+          "dirac_scaled_max": 3.090190247760231e-08,
+          "force_relative": 2.041124892768567e-06,
+          "logpf_absolute": 5.675096304003091e-07,
+          "logpf_scaled": 6.000173694106419e-09,
+          "lu_logpf_scaled": 1.312695918261149e-08,
+          "max_scaled_residual": 2.041124892768567e-06,
+          "phase_absolute": 1.2457483967058683e-06,
+          "skew_scaled_max": 0.0,
+          "source": "24P-fixed-4"
+        }
+      ],
+      "median_s": 0.6440318750683218,
+      "timings_s": [
+        0.6440318750683218,
+        0.7613591658882797,
+        0.6280788339208812
+      ]
+    },
+    {
+      "N": 6,
+      "backend": "numpy",
+      "bits": 32,
+      "median_s": 1.683572500012815,
+      "timings_s": [
+        2.1009405839722604,
+        1.683572500012815,
+        1.6397736251819879
+      ]
+    },
+    {
+      "N": 8,
+      "backend": "numpy",
+      "bits": 32,
+      "median_s": 12.083280166843906,
+      "timings_s": [
+        9.646465334109962,
+        12.841878042090684,
+        12.083280166843906
+      ]
+    }
+  ],
+  "sizes": [
+    3,
+    4,
+    5,
+    6,
+    8
+  ]
+}
