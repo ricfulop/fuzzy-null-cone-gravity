@@ -1,0 +1,30 @@
+{
+  "track": "W26-3B",
+  "baseline": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "candidate": "BCL 1404.2767, CICY 7862 / (Z2 x Z2), published split visible S(U(1)^5) bundle and Wilson line, trivial hidden bundle with Bianchi deficit assigned to five-branes",
+  "domain": {
+    "visible_background": "split locus with vanishing charged singlet vevs",
+    "stabilization_slice": "leading shift-symmetric Kahler potential and D-terms, one pure hidden condensate as the sole S,T-dependent superpotential term, allowing dependence of its prefactor on neutral fields; for the exact flat-axion certificate no additive term in W",
+    "weak_coupling_screen": "g_s <= 0.1 in a calibrated ten-dimensional normalization",
+    "large_volume_screen": "V >= 100 in string units and all primitive curve volumes parametrically above the string area"
+  },
+  "required": [
+    "exact_spectrum",
+    "effective_bianchi",
+    "interior_slope_stability",
+    "no_extra_visible_u1",
+    "matter_parity_and_proton_safety",
+    "coupled_stabilization",
+    "weak_coupling_and_large_volume"
+  ],
+  "verdicts": {
+    "SURVIVES": "All required gates have positive evidence for one identical compactification and vacuum. Only this branch releases Link 4.",
+    "OBSTRUCTED": "At least one required gate is disproved within the explicitly audited candidate and branch of its effective theory.",
+    "HOLD": "At least one required gate is unverified and none is disproved."
+  },
+  "evidence_states": {
+    "pass": "Positive evidence against the stated gate",
+    "fail": "A scoped counterexample or obstruction",
+    "unverified": "Missing evidence, or a check that cannot be executed on an established vacuum"
+  }
+}
