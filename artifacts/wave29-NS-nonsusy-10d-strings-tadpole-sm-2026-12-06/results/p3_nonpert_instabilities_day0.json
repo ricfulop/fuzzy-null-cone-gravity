@@ -1,0 +1,199 @@
+{
+  "pillar_id": "P3_nonpert_instabilities_day0",
+  "mpmath_dps": 120,
+  "bubble_of_nothing_audited": true,
+  "brane_nucleation_audited": true,
+  "day0_bounds_audited": true,
+  "nonpert_stable_day0_survivor_count": 0,
+  "instabilities_and_day0_obstructions_verified": true,
+  "bubble_of_nothing": {
+    "s_bon_formula": "S_BoN = pi * R^2 / (8 G_4) = pi^2 * (M_P * R)^2",
+    "hubble_4vol_4ln_MP_over_H0": 554.7307831420067,
+    "critical_MP_R_threshold": 7.532586729650655,
+    "critical_R_inv_GeV": 3.233099182799514e+17,
+    "critical_M_SS_GeV": 1.616549591399757e+17,
+    "topological_protection_absent_for_antiperiodic_SS_S1": true,
+    "periodic_spin_gb_bon_exists_2005_06494": true,
+    "scan": [
+      {
+        "M_SS_GeV": 100000000000000.0,
+        "M_P_times_R": 12176.8,
+        "S_BoN_exact_str": "1463410245.61464431503675881323",
+        "S_BoN_float": 1463410245.6146443,
+        "log_Gamma_H0_m4": -1463409728.5130124,
+        "catastrophic_instant_decay": false
+      },
+      {
+        "M_SS_GeV": 1e+16,
+        "M_P_times_R": 121.768,
+        "S_BoN_exact_str": "146341.024561464431503675881323",
+        "S_BoN_float": 146341.02456146444,
+        "log_Gamma_H0_m4": -145805.50224870234,
+        "catastrophic_instant_decay": false
+      },
+      {
+        "M_SS_GeV": 1e+17,
+        "M_P_times_R": 12.1768,
+        "S_BoN_exact_str": "1463.41024561464431503675881323",
+        "S_BoN_float": 1463.4102456146443,
+        "log_Gamma_H0_m4": -918.6775924805709,
+        "catastrophic_instant_decay": false
+      },
+      {
+        "M_SS_GeV": 1.7e+17,
+        "M_P_times_R": 7.162823529411765,
+        "S_BoN_exact_str": "506.370327202299070946975367901",
+        "S_BoN_float": 506.37032720229905,
+        "log_Gamma_H0_m4": 40.48483893602301,
+        "catastrophic_instant_decay": true
+      },
+      {
+        "M_SS_GeV": 3e+17,
+        "M_P_times_R": 4.058933333333333,
+        "S_BoN_exact_str": "162.601138401627146115195423693",
+        "S_BoN_float": 162.60113840162714,
+        "log_Gamma_H0_m4": 386.5259638871187,
+        "catastrophic_instant_decay": true
+      },
+      {
+        "M_SS_GeV": 5e+17,
+        "M_P_times_R": 2.43536,
+        "S_BoN_exact_str": "58.5364098245857726014703525293",
+        "S_BoN_float": 58.536409824585775,
+        "log_Gamma_H0_m4": 492.633994959224,
+        "catastrophic_instant_decay": true
+      }
+    ],
+    "string_scale_R_ls_decays_catastrophically": true
+  },
+  "charged_brane_nucleation": {
+    "orientifold_AdS3xS7_D1_nucleation": {
+      "beta_wgc_exact": "sqrt(3/2)",
+      "beta_wgc_str": "1.2247448713915890490986420373529457",
+      "beta_wgc_float": 1.224744871391589,
+      "super_extremal": true,
+      "critical_radius_x_star": "sqrt(2)",
+      "B_dim_p1_str": "0.40382196515535516573036373889961028",
+      "B_dim_p1_float": 0.4038219651553552,
+      "bounce_action_flux_scaling": "S_B ~ n^(1/2)",
+      "drives_flux_to_strong_coupling": true
+    },
+    "heterotic_AdS7xS3_NS5_nucleation": {
+      "beta_wgc_exact": "sqrt(5/3)",
+      "beta_wgc_str": "1.2909944487358056283930884665941332",
+      "beta_wgc_float": 1.2909944487358056,
+      "super_extremal": true,
+      "critical_radius_x_star": "sqrt(3/2)",
+      "B_dim_p5_str": "0.24739293868111009387598912982174282",
+      "B_dim_p5_float": 0.2473929386811101,
+      "bounce_action_flux_scaling": "S_B ~ n^4",
+      "drives_flux_to_strong_coupling": true
+    },
+    "heterotic_AdS4xS3xS3_NS5_nucleation_2604_18692": {
+      "equal_flux_beta_exact": "sqrt(5/3)",
+      "equal_flux_B_dim_p2_str": "0.27574913577542985777732115396860688",
+      "equal_flux_B_dim_p2_float": 0.27574913577542987,
+      "xi5_beta_max_float": 201.1585036476052,
+      "xi5_B_dim_p2_float": 3.0713941467992226e-08,
+      "suppression_collapse_ratio_xi5_over_eq": 1.1138363636796913e-07,
+      "drives_fluxes_into_BF_tachyonic_band": true
+    },
+    "any_nonperturbatively_stable_nonsusy_AdS_found": false
+  },
+  "kk_radion_tachyon_summary": {
+    "AdS3_x_S7_BF_tachyons": "ell in {2, 3, 4} (1811.11448)",
+    "AdS7_x_S3_BF_tachyons": "ell = 1 exact m^2 L^2 = -12 < -9 (1811.11448)",
+    "AdS4_x_S3_x_S3_BF_tachyons": "(1,+-1)(1,-+1) for 0.214 < n/n_tilde < 4.674 (2604.18692)",
+    "SO16_circle_moduli_tachyons": "99/107 tree-tachyonic; 8/8 tachyon-free extrema unstable (2307.13745)",
+    "Casimir_scale_separated_vacua_2507_17802": "perturbative & non-perturbative instabilities on flat-torus Casimir vacua"
+  },
+  "day0_observational_bounds": {
+    "fifth_force_and_equivalence_principle": {
+      "lee2020_lambda_max_um": 38.6,
+      "lee2020_m_mod_min_eV": 0.0051120979378238346,
+      "unstabilized_Nb_eq_Nf_dilaton_lambda_um": 1.3732601467891625e+32,
+      "microscope_eta_ep_max": 1.5e-15,
+      "generic_light_dilaton_eta_ep_violation_orders": 11.82,
+      "light_or_unstabilized_dilaton_excluded": true
+    },
+    "cosmological_moduli_problem_bbn": {
+      "required_m_mod_min_GeV": 30000.0,
+      "scan": [
+        {
+          "m_mod_GeV": 1e-09,
+          "T_RH_MeV": 5.4858895390255275e-21,
+          "passes_BBN_4MeV": false
+        },
+        {
+          "m_mod_GeV": 1.0,
+          "T_RH_MeV": 1.7347905935411834e-07,
+          "passes_BBN_4MeV": false
+        },
+        {
+          "m_mod_GeV": 1000.0,
+          "T_RH_MeV": 0.005485889539025528,
+          "passes_BBN_4MeV": false
+        },
+        {
+          "m_mod_GeV": 30000.0,
+          "T_RH_MeV": 0.9014236345517697,
+          "passes_BBN_4MeV": false
+        },
+        {
+          "m_mod_GeV": 1000000.0,
+          "T_RH_MeV": 173.47905935411836,
+          "passes_BBN_4MeV": true
+        },
+        {
+          "m_mod_GeV": 10000000000.0,
+          "T_RH_MeV": 173479059.35411835,
+          "passes_BBN_4MeV": true
+        }
+      ]
+    },
+    "dark_radiation_dneff_Nb_eq_Nf_hidden_sector": {
+      "threshold_95_CL": 0.17,
+      "dneff_per_thermal_boson_above_mt_str": "0.02677211768358738191655871",
+      "dneff_per_thermal_boson_above_mt_float": 0.026772117683587383,
+      "max_thermal_hidden_bosons_allowed": 6,
+      "required_hidden_bosons_SM_no_nuR": 62,
+      "dneff_thermal_62_hidden_bosons": 1.6598712963824176,
+      "dneff_thermal_68_hidden_bosons": 1.820504002483942,
+      "exceeds_0p17_by_factor": 9.763948802249516,
+      "unconfined_thermal_hidden_sector_excluded": true
+    },
+    "proton_decay_dim6": {
+      "superk_min_tau_yr": 2.4e+34,
+      "alpha_GUT_ref": 0.04,
+      "M_X_min_GeV": 6048927125510953.0,
+      "log10_M_X_min_GeV": 15.782,
+      "scan": [
+        {
+          "log10_M_X_GeV": 4,
+          "log10_tau_p_yr": -12.747,
+          "passes_SuperK_2p4e34_yr": false
+        },
+        {
+          "log10_M_X_GeV": 10,
+          "log10_tau_p_yr": 11.253,
+          "passes_SuperK_2p4e34_yr": false
+        },
+        {
+          "log10_M_X_GeV": 14,
+          "log10_tau_p_yr": 27.253,
+          "passes_SuperK_2p4e34_yr": false
+        },
+        {
+          "log10_M_X_GeV": 15,
+          "log10_tau_p_yr": 31.253,
+          "passes_SuperK_2p4e34_yr": false
+        },
+        {
+          "log10_M_X_GeV": 16,
+          "log10_tau_p_yr": 35.253,
+          "passes_SuperK_2p4e34_yr": true
+        }
+      ]
+    }
+  }
+}

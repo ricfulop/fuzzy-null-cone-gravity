@@ -1,0 +1,114 @@
+{
+  "pillar_id": "V1_lean4_36_certificate",
+  "grade": "PASS",
+  "build_succeeded": true,
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_file": "lean/Wave29TrackNS.lean",
+  "lean_file_sha256": "785970aaf50df25dea5b585fa4155f29f3913cdd2dc7fec8eefe4d2d191fa7d2",
+  "imports_beyond_init": 0,
+  "warning_count": 0,
+  "sorry_count": 0,
+  "classical_choice_count": 0,
+  "native_decide_count": 0,
+  "theorem_count": 22,
+  "zero_axiom_theorem_count": 15,
+  "axioms_by_theorem": {
+    "Wave29TrackNS.so16_10d_spectrum_and_anomaly_balance": [],
+    "Wave29TrackNS.sugimoto_usp32_spectrum_and_tadpole": [],
+    "Wave29TrackNS.sagnotti_0pb_spectrum_and_tadpole": [],
+    "Wave29TrackNS.einstein_frame_tadpole_and_casimir_exponents": [],
+    "Wave29TrackNS.orientifold_4d_monotonic_dilaton_runaway": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave29TrackNS.heterotic_4d_classical_ds_minkowski_nogo": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave29TrackNS.heterotic_4d_casimir_exact_vf_cancellation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave29TrackNS.heterotic_4d_casimir_universal_radion_tachyon": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave29TrackNS.heterotic_4d_casimir_hessian_det_strictly_negative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave29TrackNS.heterotic_4d_classical_slope_exceeds_tcc": [],
+    "Wave29TrackNS.banks_zaks_1loop_2loop_strictly_ads_theorem": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave29TrackNS.three_term_racetrack_ds_window": [],
+    "Wave29TrackNS.freund_rubin_super_extremal_wgc_nucleation": [],
+    "Wave29TrackNS.ads7_xs3_ell1_exact_bf_violation": [],
+    "Wave29TrackNS.ads3_xs7_ell234_bf_violation_det_signs": [],
+    "Wave29TrackNS.ads4_xs3xs3_equal_flux_bf_violation": [],
+    "Wave29TrackNS.sm_anomalies_and_ky_5_3_exact": [],
+    "Wave29TrackNS.so16_circle_census_zero_minima": [],
+    "Wave29TrackNS.bon_string_scale_catastrophic_decay": [],
+    "Wave29TrackNS.dark_radiation_nb_eq_nf_hidden_bosons_exceeds_0p17": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave29TrackNS.wave25_link1_certified_rationals_ordering": [],
+    "Wave29TrackNS.w29_ns_zero_unified_survivors_across_all_families": []
+  },
+  "mutations_tested": 10,
+  "mutations_rejected": 10,
+  "mutation_results": [
+    {
+      "mutation_id": "M01_break_so16_nF_minus_nB",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M02_break_orientifold_runaway",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M03_break_classical_het_nogo",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M04_break_casimir_radion_tachyon",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M05_break_casimir_hessian_det",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M06_break_banks_zaks_ads",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M07_break_ads7_xs3_ell1_eigenval",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M08_break_ads3_xs7_ell234_det",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M09_break_dark_radiation_0p17",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M10_break_zero_unified_survivors",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": "wave29-NS-handoff-v1",
+  "track_id": "wave29_NS_nonsusy_10d_strings_tadpole_sm",
+  "verdict": "SCOPED_OBSTRUCTION_NONSUSY_10D_STRINGS",
+  "pillar_grades": {
+    "P1_tadpole_ds_stability": "OBSTRUCTED",
+    "P2_chiral_sm_cc_audit": "OBSTRUCTED",
+    "P3_nonpert_instabilities_day0": "OBSTRUCTED",
+    "P4_link1_wave25_and_link4": "CERTIFIED_LINK1_FAILCLOSED_LINK4",
+    "V1_lean4_36_certificate": "PASS"
+  },
+  "errors": [],
+  "unified_survivor_count": 0,
+  "link4_credit": "OPEN",
+  "fabricated_proxy_spectrum_used": false,
+  "w26_1_used": false,
+  "link1_full_pass_granted": false,
+  "compute_spend_usd": 0,
+  "tracked_cloud_runs": 0,
+  "frozen_task0_sha256": {
+    "design_gate.json": "dce4ab283f4412560fc2329c9aef6068db648655216b1d9cf5a5685cd08280d2",
+    "verdict.py": "2e60dc273fa60eed27b5561f3ae5f5556d4d594faafbdb90f94adfd25608fdbe",
+    "test_gate.py": "cfe664951c0ad72fd8aeb632d4beba92c981c1736c4b42c2f1affa69203d674f",
+    "conftest.py": "b744e8fe36e59b2aa575fbbe57288f9e05872706a571817c9bd71837c39bb0fc"
+  },
+  "key_results_summary": {
+    "so16_10d_I_raw_positive": 725.967176354853,
+    "so16_10d_lambda_BRS": 0.7316736057994108,
+    "so16_10d_Lambda10_AGMV_2pi_alpha5": 0.03706701788972678,
+    "ads3_s7_bf_violating_ells": [
+      2,
+      3,
+      4
+    ],
+    "ads7_s3_bf_violating_ells": [
+      1
+    ],
+    "ads4_s3_s3_mu_bf_critical": 4.674083454884559,
+    "heterotic_4d_casimir_max_eta_V": -5.3341701702458115,
+    "sm_k_Y_exact": "5/3",
+    "sm_families_audited": 5,
+    "sm_2loop_min_overshoot_dex": 56.659,
+    "bon_critical_M_SS_GeV": 1.616549591399757e+17,
+    "d1_wgc_beta": 1.224744871391589,
+    "ns5_wgc_beta": 1.2909944487358056,
+    "dneff_thermal_62_hidden_bosons": 1.6598712963824176,
+    "proton_decay_M_X_min_GeV": 6048927125510953.0,
+    "wave25_diagnostic_benchmarks_admissible": 4,
+    "lean_theorems": 22,
+    "lean_zero_axiom_theorems": 15,
+    "lean_mutations_rejected": "10/10"
+  },
+  "independent_crosscheck_passed": true,
+  "figures_arial_only_300dpi": true,
+  "hygiene": {
+    "files_scanned": 24,
+    "banned_token_hits": 0,
+    "hardcoded_home_path_hits": 0,
+    "clean": true
+  },
+  "tamper_battery": {
+    "tamper_cases_tested": 12,
+    "tamper_cases_caught": 12,
+    "all_caught": true
+  },
+  "git_provenance": {
+    "mode": "git_worktree",
+    "head": "767d7a2d32754e95f77cc80a84299b7bee324bbe",
+    "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+    "baseline_ancestor_ok": true,
+    "quarantined_rc": {
+      "c3c4dca": 1,
+      "a0a5f68": 1,
+      "417c8be": 1
+    },
+    "quarantine_clean": true
+  },
+  "artifact_sha256": {
+    "design_gate.json": "dce4ab283f4412560fc2329c9aef6068db648655216b1d9cf5a5685cd08280d2",
+    "verdict.py": "2e60dc273fa60eed27b5561f3ae5f5556d4d594faafbdb90f94adfd25608fdbe",
+    "test_gate.py": "cfe664951c0ad72fd8aeb632d4beba92c981c1736c4b42c2f1affa69203d674f",
+    "conftest.py": "b744e8fe36e59b2aa575fbbe57288f9e05872706a571817c9bd71837c39bb0fc",
+    "pillar1_tadpole_ds_stability.py": "637a180d5356ba0d25f9824172a1c10566933ef0089aaf714e22e1ba5d6a484a",
+    "pillar2_chiral_sm_cc_audit.py": "3590211f659ce4f27ca5ff50c2c473fd1b84497ac5e5eb78138ef50ccace72b9",
+    "pillar3_instabilities_day0.py": "6fb01197b9265cad4b912125b27d8bdebdfee7c71eb1364a33f4636224183b74",
+    "pillar4_link1_wave25_and_link4.py": "81ea0330c074e13d0bcd124f9d0a3531aaab87395298c7e1dc644f5b3d360777",
+    "crosscheck_independent.py": "b8f9d05dbc33d0b04e360f7ab0738a230465a502bf177020fe6b2d3f9dfbde28",
+    "lean/Wave29TrackNS.lean": "785970aaf50df25dea5b585fa4155f29f3913cdd2dc7fec8eefe4d2d191fa7d2",
+    "lean_verify.py": "5b0082e4ab523f670b1324dd088b1f23b2b9b02810332bdc96770abd86b4d4b0",
+    "make_figures.py": "233ddb710b77b75d075645d981829d2cb023d45b6631549de8eddbf2bed032c3",
+    "reproduce.py": "6bc7dbcab02d977964e076fd97b918086c593d529df064070fcdfd06742bb347",
+    "test_track_w29_ns.py": "66af9360c9ce8082942aa44fdbbe68df3327d806a8456282b2c1eb6b36ba5008",
+    "decisions.tsv": "6937ba8bd4f942bfaa959c9c89a9a186010e500373f575872aa6bf68c8ccc44c",
+    "methods.md": "ad273804f56ee95ef3442eb6ca531a25a703bca2e9c90786e15cdb478615fc2e",
+    "report.md": "27e0ac2836438114240cd919c44d4fc1d789c8ebf9833f9a59f2c7f534dcc2ff",
+    "results/p1_tadpole_ds_stability.json": "e0d6a0348da9935d91f9b8f88f7143b854deb62909243813186bbf63c9b5d4af",
+    "results/p2_chiral_sm_cc_audit.json": "25994b808ff3454ade5d42e626286803ec733172c77e04faf379d306627e7f10",
+    "results/p3_nonpert_instabilities_day0.json": "1134eb73b05179b26c9f8883e869f790c7930993d181d7319ecee111abb0e316",
+    "results/p4_link1_wave25_and_link4.json": "0785962416eb352d54208c97c5e17a6eae87b17db3e81472f4f39cc219baea82",
+    "results/v1_lean_status.json": "c517c928e97790b2e5a97064794e1ed679949a9bd86a9e8aece9d1cff39efd2d",
+    "results/x1_independent_crosscheck.json": "0502541141eb5ba9dd8900521abbc3be35e037c50d36e04359461046a1a4576d",
+    "results/figure_font_audit.json": "dcc6a3311b2c708909e2f7b53d0e355d667d9f7ee87bc3f0e55691a5945fd435",
+    "figures/fig1_nonsusy_10d_tadpole_and_ds_obstruction.png": "e57d3284a9ca180cf3e846b9a977b34ee87d5c50388a5a97bdaf03951bd5cc2f",
+    "figures/fig1_nonsusy_10d_tadpole_and_ds_obstruction.pdf": "2db350ea617817e5e133c28392ed1bf7ff36837efd4a0f25f846140bbc700a73",
+    "figures/fig2_chiral_sm_2loop_cc_and_day0_obstructions.png": "2f369ad269a53414616a635d2e7353f7602bf0778807de8d56b0f3f88f122da5",
+    "figures/fig2_chiral_sm_2loop_cc_and_day0_obstructions.pdf": "398c797c90dfc12f104fde0905ef8485d59787fea4d40c2531303d3dc568e0c7"
+  }
+}
