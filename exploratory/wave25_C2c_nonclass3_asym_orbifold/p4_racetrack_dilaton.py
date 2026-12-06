@@ -88,19 +88,49 @@ def run_p4() -> Dict[str, Any]:
         A1 = m2_ms ** 2
         A2 = mp_ms ** (mp.mpf(3) / 2)
 
-        # Solve exact D_S W = W_S - W/(2s) = 0 at Im(S) = -3/(2*pi) (opposite condensate signs):
+        # Solve D_S W = W_S - W/(2s) = 0 at Im(S) = -3/(2*pi) (where exp(-a1*i*t0)=+1, exp(-a2*i*t0)=-1
+        # so W(s + i*t0) = A1*exp(-a1*s) - A2*exp(-a2*s) is strictly real) at 60-digit precision:
         def f_dsw(s: Any) -> Any:
             return mp.exp((a1 - a2) * s) - (A1 / A2) * (a1 + 1 / (2 * s)) / (a2 + 1 / (2 * s))
 
         s_star = mp.findroot(f_dsw, mp.mpf(printed_res_s))
-        # Verify residual |D_S W| / |W| < 1e-50
-        S_star = mp.mpc(s_star, -mp.mpf(3) / (2 * mp.pi))
-        W_star = A1 * mp.exp(-a1 * S_star) + A2 * mp.exp(-a2 * S_star)
-        WS_star = -a1 * A1 * mp.exp(-a1 * S_star) - a2 * A2 * mp.exp(-a2 * S_star)
-        DW_star = WS_star - W_star / (2 * s_star)
-        rel_dsw = abs(DW_star) / abs(W_star)
+        # IVT sign-change bracket at +-1e-50 around s_star:
+        eps_br = mp.mpf("1e-50")
+        ivt_bracket_ok = bool(f_dsw(s_star - eps_br) * f_dsw(s_star + eps_br) < 0)
 
-        # Exact 2x2 real Hessian of V(s, dt) = (1/(2s)) * ((2s)^2 |D_S W|^2 - 3 |W|^2)
+        # Evaluate W and its exact analytic derivatives W0, W1, W2, W3 at real s_star (t = t0):
+        e1 = A1 * mp.exp(-a1 * s_star)
+        e2 = A2 * mp.exp(-a2 * s_star)
+        W0 = e1 - e2
+        W1 = -a1 * e1 + a2 * e2
+        W2 = (a1 ** 2) * e1 - (a2 ** 2) * e2
+        W3 = -(a1 ** 3) * e1 + (a2 ** 3) * e2
+        DW_star = W1 - W0 / (2 * s_star)
+        rel_dsw = abs(DW_star) / abs(W0)
+
+        # Exact closed-form analytic 2x2 real Hessian of V(s, dt) at (s_star, dt=0) for K = -ln(2s):
+        # By S <-> Sbar symmetry on real W(s + i*t0), d_t V = 0 and H_st = 0 identically.
+        H_ss_an = (
+            -2 * W0 ** 2 / s_star ** 3
+            + 4 * W0 * W1 / s_star ** 2
+            - 2 * W0 * W2 / s_star
+            - 2 * W0 * W3
+            - 2 * W1 ** 2 / s_star
+            + 2 * W1 * W2
+            + 4 * s_star * W1 * W3
+            + 4 * s_star * W2 ** 2
+        )
+        H_tt_an = (
+            2 * W0 * W2 / s_star
+            + 2 * W0 * W3
+            - 2 * W1 ** 2 / s_star
+            - 2 * W1 * W2
+            - 4 * s_star * W1 * W3
+            + 4 * s_star * W2 ** 2
+        )
+        H_st_an = mp.mpf(0)
+
+        # Independent 60-digit finite-difference cross-check (h = 1e-18):
         def V_sugra(s: Any, dt: Any) -> Any:
             S = mp.mpc(s, -mp.mpf(3) / (2 * mp.pi) + dt)
             W = A1 * mp.exp(-a1 * S) + A2 * mp.exp(-a2 * S)
@@ -108,20 +138,25 @@ def run_p4() -> Dict[str, Any]:
             DW = WS - W / (2 * s)
             return (1 / (2 * s)) * ((2 * s) ** 2 * abs(DW) ** 2 - 3 * abs(W) ** 2)
 
-        h = mp.mpf("1e-12")
+        h = mp.mpf("1e-18")
         V0 = V_sugra(s_star, 0)
-        Vss = (V_sugra(s_star + h, 0) - 2 * V0 + V_sugra(s_star - h, 0)) / (h ** 2)
-        Vtt = (V_sugra(s_star, h) - 2 * V0 + V_sugra(s_star, -h)) / (h ** 2)
-        Vst = (
+        Vss_fd = (V_sugra(s_star + h, 0) - 2 * V0 + V_sugra(s_star - h, 0)) / (h ** 2)
+        Vtt_fd = (V_sugra(s_star, h) - 2 * V0 + V_sugra(s_star, -h)) / (h ** 2)
+        Vst_fd = (
             V_sugra(s_star + h, h)
             - V_sugra(s_star + h, -h)
             - V_sugra(s_star - h, h)
             + V_sugra(s_star - h, -h)
         ) / (4 * h ** 2)
-        det_H = Vss * Vtt - Vst ** 2
-        hess_pd = bool(Vss > 0 and Vtt > 0 and det_H > 0)
+        fd_rel_err = max(
+            abs(Vss_fd - H_ss_an) / abs(H_ss_an),
+            abs(Vtt_fd - H_tt_an) / abs(H_tt_an),
+            abs(Vst_fd) / min(abs(H_ss_an), abs(H_tt_an)),
+        )
+        det_H = H_ss_an * H_tt_an - H_st_an ** 2
+        hess_pd = bool(H_ss_an > 0 and H_tt_an > 0 and det_H > 0 and fd_rel_err < mp.mpf("1e-20"))
 
-        Lc_ms = abs(W_star) ** (mp.mpf(1) / 3)
+        Lc_ms = abs(W0) ** (mp.mpf(1) / 3)
         Lc_mp = Lc_ms / mp_over_ms
         # Check decoupling: m2_ms > Lc_ms and mp_ms > Lc_ms
         decouple_ok = bool(m2_ms > Lc_ms and mp_ms > Lc_ms)
@@ -129,7 +164,7 @@ def run_p4() -> Dict[str, Any]:
         g_str = 1 / mp.sqrt(s_star)
         alpha_str = (g_str ** 2) / (4 * mp.pi)
 
-        all_stationary_ok = all_stationary_ok and bool(rel_dsw < mp.mpf("1e-50") and V0 < 0)
+        all_stationary_ok = all_stationary_ok and bool(rel_dsw < mp.mpf("1e-50") and ivt_bracket_ok and V0 < 0)
         all_hessian_pd = all_hessian_pd and hess_pd
         all_decoupling_ok = all_decoupling_ok and decouple_ok
         # Weak coupling requires Re(S) >= 1.5 (g < 0.82, comparable to MSSM Re(S) ~ 2 -> g ~ 0.71):
@@ -144,7 +179,13 @@ def run_p4() -> Dict[str, Any]:
                 "g_str_equals_1_over_sqrt_ReS": mp.nstr(g_str, 8),
                 "alpha_str_equals_g2_over_4pi": mp.nstr(alpha_str, 8),
                 "rel_DSW_residual": mp.nstr(rel_dsw, 6),
+                "ivt_bracket_1e_50_sign_change": ivt_bracket_ok,
+                "V0_Ms4": mp.nstr(V0, 8),
                 "V0_negative_AdS": bool(V0 < 0),
+                "analytic_H_ss_Ms4": mp.nstr(H_ss_an, 10),
+                "analytic_H_tt_Ms4": mp.nstr(H_tt_an, 10),
+                "analytic_H_st_Ms4": "0",
+                "fd_vs_analytic_hessian_rel_err": mp.nstr(fd_rel_err, 6),
                 "hessian_positive_definite": hess_pd,
                 "log10_Lc_Mp": mp.nstr(mp.log10(Lc_mp), 6),
                 "printed_log10_Lc_Mp": printed_lc_s,

@@ -86,9 +86,15 @@ def test_04_p3_u1x_singlet_nogo_and_zero_discrete_parity() -> None:
     assert p3["abelian_dflat_fi_cancelled_exact"] is True
     assert p3["nonabelian_su2_dflat_exact"] is True
     assert p3["tree_superpotential_fflat_exact"] is True
-    assert p3["extra_continuous_u1_remaining"] == 2
+    assert p3["populated_cartan_rank"] == 7
+    assert p3["populated_cartan_rank_with_FI"] == 7
+    assert p3["unbroken_continuous_u1_count"] == 5
+    assert p3["extra_continuous_u1_remaining"] == 4
+    assert p3["sm_and_hidden_color_singlets_count"] == 13
+    assert p3["sm_only_neutral_rows_count"] == 25
     assert p3["u1x_unbreakable_by_any_Y0_singlets"] is True
-    assert p3["breaking_lattice_snf_invariants"] == [1] * 9
+    assert p3["breaking_lattice_snf_invariants"] == [1] * 7
+    assert p3["breaking_lattice_snf_with_FI"] == [1] * 7
     assert p3["surviving_sm_discrete_parity_order"] == 1
     assert p3["dim4_proton_decay_forbidden"] is False
     assert p3["claimed_grade"] == "OBSTRUCTED_SCOPED"
@@ -107,6 +113,12 @@ def test_05_p4_holomorphic_su3_2_protection_and_60digit_racetrack() -> None:
     assert p4["weak_coupling_and_kahler_control_ok"] is False
     assert Fraction("1/2") <= Fraction(p4["certified_ReS_exact"]) <= Fraction("7/2")
     assert len(p4["table3_60digit_sugra_audit"]) == 6
+    for row in p4["table3_60digit_sugra_audit"]:
+        assert row["ivt_bracket_1e_50_sign_change"] is True
+        assert row["analytic_H_st_Ms4"] == "0"
+        assert float(row["analytic_H_ss_Ms4"]) > 0
+        assert float(row["analytic_H_tt_Ms4"]) > 0
+        assert float(row["fd_vs_analytic_hessian_rel_err"]) < 1e-20
     assert p4["claimed_grade"] == "OBSTRUCTED_SCOPED"
 
 

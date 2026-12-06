@@ -7,6 +7,13 @@
     1,
     1,
     1,
+    1
+  ],
+  "breaking_lattice_snf_with_FI": [
+    1,
+    1,
+    1,
+    1,
     1,
     1,
     1
@@ -16,31 +23,160 @@
   "control_classification": "physical",
   "dim4_operator_audit": {
     "L_10 L_42 Ebar_6": {
-      "neutral_under_all_eq11_unbroken_U1s": true,
+      "neutral_component_count": 2,
+      "neutral_components": [
+        {
+          "all_5_unbroken_U1_charges": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "su2ab_weights": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "0"
+            ],
+            [
+              "-1/2",
+              "0"
+            ]
+          ]
+        },
+        {
+          "all_5_unbroken_U1_charges": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "su2ab_weights": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "-1/2",
+              "0"
+            ],
+            [
+              "1/2",
+              "0"
+            ]
+          ]
+        }
+      ],
+      "neutral_under_all_5_unbroken_Cartan_U1s": true,
       "sum_Q_X": "0",
       "sum_Q_Y": "0",
       "sum_Q_Z": "0"
     },
     "Q_48 L_10 Dbar_12": {
-      "neutral_under_all_eq11_unbroken_U1s": true,
+      "neutral_component_count": 1,
+      "neutral_components": [
+        {
+          "all_5_unbroken_U1_charges": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "su2ab_weights": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        }
+      ],
+      "neutral_under_all_5_unbroken_Cartan_U1s": true,
       "sum_Q_X": "0",
       "sum_Q_Y": "0",
       "sum_Q_Z": "0"
     },
     "Q_48 L_41 Dbar_12": {
-      "neutral_under_all_eq11_unbroken_U1s": true,
+      "neutral_component_count": 1,
+      "neutral_components": [
+        {
+          "all_5_unbroken_U1_charges": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "su2ab_weights": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1/2"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        }
+      ],
+      "neutral_under_all_5_unbroken_Cartan_U1s": true,
       "sum_Q_X": "0",
       "sum_Q_Y": "0",
       "sum_Q_Z": "0"
     },
     "Q_48 L_42 Dbar_44": {
-      "neutral_under_all_eq11_unbroken_U1s": true,
+      "neutral_component_count": 1,
+      "neutral_components": [
+        {
+          "all_5_unbroken_U1_charges": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "su2ab_weights": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "-1/2",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ]
+        }
+      ],
+      "neutral_under_all_5_unbroken_Cartan_U1s": true,
       "sum_Q_X": "0",
       "sum_Q_Y": "0",
       "sum_Q_Z": "0"
     },
     "Ubar_45 Dbar_12 Dbar_44": {
-      "neutral_under_all_eq11_unbroken_U1s": false,
+      "neutral_component_count": 0,
+      "neutral_components": [],
+      "neutral_under_all_5_unbroken_Cartan_U1s": false,
       "sum_Q_X": "-1",
       "sum_Q_Y": "0",
       "sum_Q_Z": "0"
@@ -58,13 +194,19 @@
     "-10",
     "-10"
   ],
-  "extra_continuous_u1_remaining": 2,
+  "extra_continuous_u1_remaining": 4,
   "model_id": "BKK_Z3_L30_1603_08313",
   "nonabelian_su2_dflat_exact": true,
   "obstruction_code": "UNBROKEN_NONANOMALOUS_U1X_AND_NO_DISCRETE_PARITY",
   "obstruction_witness_file": "results/witness_p3_u1x_parity.json",
+  "populated_cartan_rank": 7,
+  "populated_cartan_rank_with_FI": 7,
   "probe_id": "P3_dflat_fflat_and_discrete_parity",
+  "singlet_domain_scope": "SM-neutral (SU(3)_C x SU(2)_L x U(1)_Y trivial) AND singlet under hidden color SU(3)_1 x SU(3)_2 x SU(4)",
+  "sm_and_hidden_color_singlets_count": 13,
+  "sm_only_neutral_rows_count": 25,
   "surviving_sm_discrete_parity_order": 1,
   "tree_superpotential_fflat_exact": true,
-  "u1x_unbreakable_by_any_Y0_singlets": true
+  "u1x_unbreakable_by_any_Y0_singlets": true,
+  "unbroken_continuous_u1_count": 5
 }

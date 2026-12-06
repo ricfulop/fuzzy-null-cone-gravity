@@ -280,16 +280,16 @@ def build_figure(*, png_preview_path: Path | None = None) -> Tuple[Path, Path, l
     ax1.text(
         0.975,
         0.96,
-        "P3 Singlet No-Go:\n"
+        "P3 Singlet No-Go (SM + hidden color):\n"
         "Q_X . Q_A = 0  (FI xi_X = 0)\n"
-        "f_2: Q_X = +1; 12 singlets: Q_X = 0\n"
+        "f_2: Q_X = +1; 12 other singlets: 0\n"
         "0 negative singlets => U(1)_X unbroken\n"
-        "SNF = [1]^9 (0 discrete parity)",
+        "Populated rank 7 (5 U(1)s), SNF = [1]^7",
         transform=ax1.transAxes,
         ha="right",
         va="top",
         multialignment="left",
-        fontsize=7.3,
+        fontsize=7.2,
         bbox=dict(boxstyle="round,pad=0.38", facecolor="#F8F9FA", edgecolor="#888888", linewidth=0.7),
     )
 
@@ -301,7 +301,7 @@ def build_figure(*, png_preview_path: Path | None = None) -> Tuple[Path, Path, l
 
     ax2.axhspan(1.65, 2.35, color="#E6F4EA", alpha=0.85, zorder=0, label="Weak-coupling MSSM band (Re S ~ 2)")
     ax2.axhspan(0.0, 1.08, color="#FDECEA", alpha=0.75, zorder=0, label="Strong-coupling Re(S) <= 1.08 (g_s >= 0.96)")
-    ax2.plot(idx_b, res_vals, "o-", color="#1F77B4", linewidth=1.8, markersize=6.2, label="Exact 60-digit Re(S) (Table 3)")
+    ax2.plot(idx_b, res_vals, "o-", color="#1F77B4", linewidth=1.8, markersize=6.2, label="60-digit SUGRA Re(S) (Table 3)")
     ax2.plot(idx_b, gs_vals, "s--", color="#D62728", linewidth=1.6, markersize=5.8, label="String coupling g_s = Re(S)^(-1/2)")
     ax2.axhline(2.0, color="#2CA02C", linestyle=":", linewidth=1.1)
     for x, rv, gv in zip(idx_b, res_vals, gs_vals):
