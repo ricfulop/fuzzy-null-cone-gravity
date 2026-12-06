@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.4",
+  "track": "Wave 25 E1a dimension-6 gauge-mediated proton decay",
+  "status": "FROZEN_BEFORE_REPRODUCTION",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "supersedes": "design_gate_broad_superseded.json; v1.2 incorporates the independent helicity-width and lifetime-interval review, v1.3 adds explicit primary-source identifiers and structured channel, confidence, and exposure metadata, and v1.4 records the confidence-level comparability caveat for the 20-year scale-gain ratio after independent PDF review; the Director split p→e+π0 dimension-6 gauge mediation (E1a) from p→ν̄K+ dimension-5/RPV (E1b)",
+  "goal": "Build the p→e+π0 gauge-mediated lifetime and unification-scale corridor using explicit model Wilson coefficients, lattice hadronic inputs, running, and exposure-scoped experimental limits. A generic lifetime corridor is a Day-0 intake filter only and earns no Link 4 credit without an actual stabilized vacuum and derived EFT prediction.",
+  "scope": {
+    "included": [
+      "tree-level dimension-6 heavy gauge-boson exchange contributing to p→e+π0",
+      "Super-Kamiokande observed bound and Hyper-Kamiokande projected sensitivities for the same partial-lifetime normalization",
+      "mapping between mediator mass M_X, unified coupling, flavor amplitudes, running, and the experimentally bounded partial lifetime",
+      "distinction between the gauge-boson mass M_X and the coupling-unification scale M_U, with M_X/M_U supplied by the model's threshold spectrum"
+    ],
+    "excluded": [
+      "dimension-5 color-triplet exchange and R-parity-violating p→ν̄K+ amplitudes (E1b)",
+      "using operator allowance alone as a rate-level exclusion",
+      "treating an experiment sensitivity as a deterministic exclusion",
+      "assuming M_X equals M_U without a threshold calculation"
+    ]
+  },
+  "experimental_inputs": [
+    {
+      "channel": "p_to_e_pi0",
+      "channel_display": "p → e⁺π⁰",
+      "partial_lifetime_convention": "tau/B, equivalently inverse partial width",
+      "observed_90cl_lower_limit_years": 2.4e34,
+      "confidence_level_pct": 90,
+      "exposure_kton_years": 450,
+      "experiment": "Super-Kamiokande I-IV",
+      "source_identifier": "arXiv:2010.16098v2",
+      "source": "Phys. Rev. D 102 (2020) 112011; DOI 10.1103/PhysRevD.102.112011; 90% CL partial-lifetime lower limit"
+    },
+    {
+      "channel": "p_to_e_pi0",
+      "channel_display": "p → e⁺π⁰",
+      "projected_90cl_sensitivity_years": 7.8e34,
+      "confidence_level_pct": 90,
+      "exposure_mton_years": 1.9,
+      "runtime_years": 10,
+      "configuration": "one-tank Hyper-K design benchmark",
+      "source_identifier": "arXiv:1805.04163v2",
+      "source_locator": "Table I, Nucleon Decay Searches",
+      "source": "Hyper-Kamiokande Design Report; 1 tank for 10 years; Table I labels 7.8e34 years as a 90% CL upper limit"
+    },
+    {
+      "channel": "p_to_e_pi0",
+      "channel_display": "p → e⁺π⁰",
+      "projected_sensitivity_years": 1.0e35,
+      "confidence_level_pct": null,
+      "exposure_mton_years": 3.8,
+      "runtime_years": 20,
+      "confidence_label": "forecast sensitivity; the cited text does not state a confidence level",
+      "source_identifier": "arXiv:2203.02029v2",
+      "source_locator": "Section II, Fig. 1",
+      "source": "Hyper-Kamiokande Snowmass White Paper; states 3.8 Mton-year over 20 years and 1e35-year sensitivity for p→π0e+"
+    }
+  ],
+  "rate_model": {
+    "operator_convention": "C_I(M_had) = g_GUT^2 × R_I × F_I / M_X^2, where R_I is the stated running/matching factor and F_I is the stated flavor factor; sum contributions coherently within each final-positron-helicity amplitude, then add the two helicity rates incoherently",
+    "width_equation": "Gamma(p→e+pi0) = m_p/(32*pi) * (1 - m_pi^2/m_p^2)^2 * (abs(A_L)^2 + abs(A_R)^2) for a massless final positron, where A_h = sum_{I in final-helicity sector h} C_I(M_had)*W_I(M_had)",
+    "helicity_sum_policy": "A_L and A_R are separately coherent sums over all contributing Wilson coefficients, flavor terms, phases, and lattice form factors for each final positron helicity. Do not use abs(A_L + A_R)^2: opposite massless-positron helicities do not interfere. The reduced control A_L=1, A_R=-1 has width factor 2, not 0.",
+    "helicity_source": "Yoo et al., Phys. Rev. D 105, 074501 (2022), Eqs. 12–15; DOI 10.1103/PhysRevD.105.074501",
+    "power_law_at_fixed_inputs": "Gamma ∝ alpha_GUT^2 / M_X^4; tau/B ∝ M_X^4 * (alpha_GUT_inverse)^2",
+    "hadronic_input": "Use a cited lattice form factor W_I with renormalization scheme, scale, chirality, and covariance; do not substitute a generic alpha_H for W_I without an explicit convention map.",
+    "normalization_policy": "Do not impose a universal tau_ref(M_X, alpha_GUT) number. Any benchmark normalization must be reconstructed from the named Wilson-coefficient, running, flavor, and lattice inputs, with its assumptions and uncertainties serialized."
+  },
+  "conditional_scale_gain": {
+    "formula": "At fixed unified coupling and fixed coherent hadronic/running/flavor amplitude, a specified partial-lifetime-threshold ratio maps to a fourth-root mass-threshold ratio; a like-for-like experimental reach comparison also requires matched statistical confidence conventions.",
+    "hyperk_10y_1_9mton_years_mass_threshold_over_current": 1.3426748071413253,
+    "hyperk_20y_3_8mton_years_mass_threshold_over_current": 1.4287202148493998,
+    "hyperk_20y_confidence_comparison": {
+      "forecast_confidence_level_pct": null,
+      "observed_bound_confidence_level_pct": 90,
+      "status": "UNMATCHED_OR_UNSTATED_CONFIDENCE_LEVEL",
+      "mass_gain_interpretation": "Arithmetic fourth-root ratio only; do not interpret as a 90%-CL-equivalent mass reach.",
+      "source_note": "arXiv:2203.02029v2 gives no confidence level for the 1.0e35 yr p→e+π0 sensitivity. Comparisons to other-channel projections make a 3σ-discovery convention plausible but do not establish it for this channel."
+    },
+    "scope": "These ratios are not absolute M_X or M_U values and do not include threshold or amplitude uncertainty. The 10-year HK and current Super-K inputs both state 90% CL; the 20-year HK forecast CL is unstated, so its ratio is confidence-mixed and arithmetic only. Preserve source confidence metadata in any forecast corridor label."
+  },
+  "classification": {
+    "lifetime_interval_policy": "Carry the full closed prediction interval [tau_min, tau_max] in the same partial-lifetime convention; never classify from a central value when the interval is available.",
+    "already_excluded": "the full prediction interval is strictly below the observed Super-K lower limit: tau_max < limit",
+    "threshold_straddling_unresolved": "tau_min < observed Super-K lower limit <= tau_max; the allowed and excluded portions of the prediction envelope straddle the boundary, so return unresolved",
+    "at_threshold_not_excluded": "an exact singleton prediction tau_min = tau_max = observed Super-K lower limit is not excluded by the strict-below rule",
+    "not_excluded_by_current_limit": "tau_min >= observed Super-K lower limit, including an interval whose lower endpoint equals the boundary",
+    "within_forecast_corridor": "prediction is above the observed limit and at or below an exposure-specific Hyper-K sensitivity; report as forecast-testable, not guaranteed-excluded",
+    "beyond_reference_forecast": "prediction exceeds the stated Hyper-K sensitivity scenario",
+    "incomplete": "the named vacuum, stabilized spectrum, M_X/M_U threshold relation, flavor matrices, coherent dimension-6 Wilson coefficients, running, lattice form factors, or their uncertainties are missing"
+  },
+  "required_model_inputs_before_classification": [
+    "named compact vacuum with stabilized moduli and complete threshold spectrum",
+    "two-loop gauge-coupling matching with the unification scale M_U and coupling alpha_GUT",
+    "heavy gauge-boson masses and a derived M_X/M_U relation",
+    "all dimension-6 gauge-mediated Wilson coefficients for p→e+pi0, including flavor rotations and phases, combined coherently within each final positron helicity",
+    "short-distance and long-distance running to the lattice operator scheme and scale",
+    "lattice form factors and covariance for every contributing chirality/operator",
+    "closed partial-lifetime uncertainty interval in the same tau/B convention as the experiment, with both helicity contributions included"
+  ],
+  "reachability_control": {
+    "synthetic_partial_lifetimes_years": [
+      1.0e34,
+      5.0e34,
+      2.0e35
+    ],
+    "expected_classes": [
+      "already_excluded",
+      "within_forecast_corridor",
+      "beyond_reference_forecast"
+    ],
+    "note": "These are classifier fixtures, not physical GUT predictions.",
+    "synthetic_current_limit_intervals_years": [
+      [1.0e34, 1.5e34],
+      [2.3e34, 2.5e34],
+      [2.4e34, 2.4e34],
+      [2.4e34, 3.0e34],
+      [3.0e34, 3.5e34]
+    ],
+    "expected_current_limit_interval_classes": [
+      "already_excluded",
+      "threshold_straddling_unresolved",
+      "at_threshold_not_excluded",
+      "not_excluded_by_current_limit",
+      "not_excluded_by_current_limit"
+    ]
+  },
+  "guardrails": {
+    "remote_spend_usd": 0,
+    "no_gpu": true,
+    "no_paper_folder_edits": true,
+    "no_runs_until_this_gate_is_committed": true,
+    "no_cross_lane_p_to_nu_K_or_dimension5_work": true,
+    "no_git_push_or_pull_request": true
+  },
+  "freeze_date": "2026-12-04"
+}
