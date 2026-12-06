@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "design_gate_sha256": "1e998f6619523cc438a2b4acd682d98b73693af076ce461686bbe484cff54ef4",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "target_commit": "3d4bbf0204c3eb1d24b519e8d94830ede2d266b0",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "audited_model_family": "gpt-6-luna",
+  "audit_verdict": "AUDIT_AMENDED_MAJOR",
+  "amended_recommendation": "AMEND_C3: REOPEN_Z3_TO_HOLD (SU(5)xZ_3 (1,0,1,2) satisfies strict Tier A & SMxZ_3 B_3 forbids UDD+QQQL); UPGRADE_Z4_TARGET_TO_(1,3,2,0)_MOD_4 (forbids dim-4 + LH_u to all orders in S_2 AND bare dim-5 QQQL); REPAIR_ERRATA_18_26_AND_GRADE_DRIVEN_VERDICT; KEEP_4D_GEOMETRY_HOLD",
+  "severity_tally": {
+    "CRITICAL": 0,
+    "MAJOR": 4,
+    "MINOR": 4,
+    "VERIFIED_PASS": 2,
+    "OPEN": 2
+  },
+  "probe_grades": {
+    "XC3_P1_provenance_freeze_and_errata_compliance": "MAJOR_DEFECT",
+    "XC3_P2_verdict_reachability_and_tamper_audit": "MAJOR_DEFECT",
+    "XC3_P3_exhaustive_zk_charge_and_anomaly_classification": "MAJOR_DEFECT",
+    "XC3_P4_target_lean_replay_and_ftheory_scope": "PASS",
+    "XC3_P5_lean_universal_classification_formalization": "PASS"
+  },
+  "key_findings": {
+    "erratum_18_26_regression_detected": true,
+    "verdict_hardcoded_on_charge_fail": true,
+    "hardcoded_witness_flags": true,
+    "universal_qqql_plus_mu_zero_k2_to_6": true,
+    "su5_z3_strict_tier_a_anom_free_count": 2,
+    "su5_z3_witnesses": [
+      [
+        1,
+        0,
+        1,
+        2
+      ],
+      [
+        2,
+        0,
+        2,
+        1
+      ]
+    ],
+    "sm_z3_baryon_triality_count": 12,
+    "sm_z3_canonical_b3_verified": true,
+    "su5_z4_bare_mu_count": 3,
+    "su5_z4_dim5_forbid_s2_safe_count": 2,
+    "su5_z4_superior_witnesses": [
+      [
+        1,
+        3,
+        2,
+        0
+      ],
+      [
+        3,
+        1,
+        2,
+        0
+      ]
+    ],
+    "target_lean_replay_ok": true,
+    "audit_lean_theorems": 9,
+    "audit_lean_mutations_failed": "5/5"
+  },
+  "compute": {
+    "remote_spend_usd": 0,
+    "heavy_jobs": 0,
+    "push_or_pr": false
+  }
+}
