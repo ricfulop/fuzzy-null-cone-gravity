@@ -1,0 +1,14 @@
+{
+  "schema_version": "wave25-xa1b-audit-gate-amendment-v1",
+  "amendment_id": "A01",
+  "amends_frozen_gate_commit": "de1a1dab75e753e16623cae3a752843279297250",
+  "date_utc": "2026-12-05",
+  "reason": "Correct a single-nibble transcription typo at hex index 21 of target_artifacts_sha256['src/dh_crosscheck.py'] in frozen design_gate.json (6 -> 0). Frozen design_gate.json itself is preserved byte-identical to de1a1da; target file src/dh_crosscheck.py has not changed on disk since 2026-12-04 19:32 local time (prior to de1a1da).",
+  "target_artifacts_sha256_overrides": {
+    "src/dh_crosscheck.py": {
+      "frozen_gate_typo": "36c5c11a655a9917d16cd6c45e7ceca5dc4e7d92f8d374a0bd1cc2508119e368",
+      "corrected_sha256": "36c5c11a655a9917d16cd0c45e7ceca5dc4e7d92f8d374a0bd1cc2508119e368",
+      "diff_hex_index": 21
+    }
+  }
+}

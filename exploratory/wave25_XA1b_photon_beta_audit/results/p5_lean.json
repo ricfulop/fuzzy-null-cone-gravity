@@ -1,0 +1,127 @@
+{
+  "all_theorems_axiom_audited": true,
+  "axioms_allowed": true,
+  "axioms_per_theorem": {
+    "AuditXA1b.a4_charge_screening_calibration": [],
+    "AuditXA1b.all_four_verdicts_reachable": [],
+    "AuditXA1b.beta_sign_flip_invariance_and_negation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditXA1b.conformal_xi_unique_zero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditXA1b.dirac_over_scalar_weyl_ratio": [],
+    "AuditXA1b.dirac_vassilevich_a6_exact": [],
+    "AuditXA1b.euler_heisenberg_hmrv_scaling": [],
+    "AuditXA1b.fail_precedence": [
+      "propext"
+    ],
+    "AuditXA1b.hmrv_factor2_rescaling_impossible": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditXA1b.hmrv_g2_prime_requires_mostly_plus_signs": [],
+    "AuditXA1b.hmrv_h_kinematic_pos": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditXA1b.hmrv_h_mandelstam_identity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditXA1b.hmrv_signed_mostly_plus_impossible": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditXA1b.measured_xa1b34_verdict": [],
+    "AuditXA1b.p3_pythagorean_and_w_to_r_exact": [],
+    "AuditXA1b.qed_rn_electric_vs_magnetic_shift": [],
+    "AuditXA1b.s4_bochner_weitzenbock_positive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AuditXA1b.scalar_minimal_vassilevich_a6_exact": [],
+    "AuditXA1b.schwarzschild_radial_superluminal_qed": [],
+    "AuditXA1b.verified_pass_iff_all_verified": [
+      "propext"
+    ]
+  },
+  "axioms_used_union": [
+    "Quot.sound",
+    "propext"
+  ],
+  "compiles_clean": true,
+  "elapsed_seconds": 26.327,
+  "forbidden_hits": {
+    "admit": 0,
+    "custom_axiom_decl": 0,
+    "native_decide": 0,
+    "sorry": 0
+  },
+  "grade": "VERIFIED_PASS",
+  "has_warning": false,
+  "lean_file": "lean/AuditXA1b.lean",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mutations": [
+    {
+      "name": "mut1_dirac_Q_sign_flip",
+      "rejected_by_kernel": true,
+      "returncode": 1
+    },
+    {
+      "name": "mut2_conformal_xi_wrong_value",
+      "rejected_by_kernel": true,
+      "returncode": 1
+    },
+    {
+      "name": "mut3_factor2_false_reconciliation",
+      "rejected_by_kernel": true,
+      "returncode": 1
+    },
+    {
+      "name": "mut4_hmrv_g2_prime_wrong_sign",
+      "rejected_by_kernel": true,
+      "returncode": 1
+    },
+    {
+      "name": "mut5_w_to_r_wrong_ratio",
+      "rejected_by_kernel": true,
+      "returncode": 1
+    },
+    {
+      "name": "mut6_verdict_wrong_outcome",
+      "rejected_by_kernel": true,
+      "returncode": 1
+    }
+  ],
+  "mutations_killed": 6,
+  "mutations_total": 6,
+  "probe": "P5_lean_formalization",
+  "returncode": 0,
+  "theorem_count": 20,
+  "theorem_names": [
+    "dirac_vassilevich_a6_exact",
+    "scalar_minimal_vassilevich_a6_exact",
+    "conformal_xi_unique_zero",
+    "dirac_over_scalar_weyl_ratio",
+    "a4_charge_screening_calibration",
+    "s4_bochner_weitzenbock_positive",
+    "hmrv_factor2_rescaling_impossible",
+    "hmrv_signed_mostly_plus_impossible",
+    "hmrv_g2_prime_requires_mostly_plus_signs",
+    "qed_rn_electric_vs_magnetic_shift",
+    "schwarzschild_radial_superluminal_qed",
+    "euler_heisenberg_hmrv_scaling",
+    "hmrv_h_mandelstam_identity",
+    "hmrv_h_kinematic_pos",
+    "beta_sign_flip_invariance_and_negation",
+    "p3_pythagorean_and_w_to_r_exact",
+    "fail_precedence",
+    "verified_pass_iff_all_verified",
+    "all_four_verdicts_reachable",
+    "measured_xa1b34_verdict"
+  ],
+  "zero_sorry_and_forbidden": true
+}

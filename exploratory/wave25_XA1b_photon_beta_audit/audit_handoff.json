@@ -1,0 +1,108 @@
+{
+  "artifact_sha256": {
+    "design_gate.json": "3f9fc832352a8432dfd16c696ece0f0a8452f1bf1932f3b748f7be42c624b183",
+    "design_gate_amendment_01.json": "e52a450834efba51e315917a4b75e1b37e7971d8dd2c92db21919790dc6b4c43",
+    "figures/fig1_beta_sign_and_rescaling.pdf": "06c5a9c68c9065cc08e76d73d312baa867ff7bf08391d8ea0343585c4595ae65",
+    "figures/fig1_beta_sign_and_rescaling.png": "a73ac3c110098de3d77902dedafa40b87bbbbc2ad42177e95782602c7826b6fe",
+    "figures/fig2_exact_rational_tree_map.pdf": "0fa52f5fe50201e805ecade1a740cc6ab3acdf39b2fb75a8a5fed439794b3a95",
+    "figures/fig2_exact_rational_tree_map.png": "84d76717837875c99a191e31b4112e08c0bb219bc44c88ccab938faab0c2acdf",
+    "lean/AuditXA1b.lean": "c85edef1de33f83072f39d10e6872237f592545e29b37db72eeb54fe38491609",
+    "results/p1_provenance.json": "d66a6ae5a68c0a75be11d1fc129ace5a25ed37eeee051112edee2f8e41164e3d",
+    "results/p2_heat_kernel.json": "480e7f9f61fe2220bf94cd3ea9289c2d772665f80b315d9a4f2756bde70ea42a",
+    "results/p3_beta_map.json": "20a5e021651c3160fc91f9e2eed447cfca0ff8477939da8da6aa958e37196dc8",
+    "results/p4_handoff.json": "8f748391903d69fb9884d4535a54b32605be62a5f53f2dfb2290086c8faa1642",
+    "results/p5_lean.json": "1a4f2e87ccc92f63c4378f42c6037914081fb8ba08c0628583757775db4aecc5",
+    "verdict.py": "bbd7aef406e60d7bfd068d51c2b76197c3e2968626d41411c51a5f09df6ef4b4"
+  },
+  "audit_role": "Cross-family independent verifier and Lean 4.36.0 formalizer (gemini-4-neon-xhigh auditing Claude opus)",
+  "auditor": "quasar",
+  "findings_summary": {
+    "beta_squared_sum_rules_unaffected": true,
+    "critical_count": 0,
+    "finding_ids": [
+      "MAJOR-SIGN-01",
+      "MINOR-DOC-01"
+    ],
+    "hmrv_printed_over_true_mostly_plus_ratio": "-1/2",
+    "linear_in_beta_observables_require_sign_flip": true,
+    "major_count": 1,
+    "major_sign_01_confirmed_mostly_plus_beta_alpha_over_pi_m2": {
+      "complex_scalar": "-1/720",
+      "dirac": "1/360"
+    },
+    "major_sign_01_confirmed_mostly_plus_betahat_pi_M_eq_2m": {
+      "complex_scalar": "-1/180",
+      "dirac": "1/90"
+    },
+    "minor_count": 1,
+    "post_audit_erratum_e1_v2_major_sign_01_closed": true
+  },
+  "honest_scope_statement": "Audits @photon's spin-0 and spin-1/2 one-loop Drummond-Hathrell beta derivation and tree-level Weyl-FF amplitude map (A1b-2/A1b-3/A1b-4). Does NOT cover the W-boson sector (owned by A4b @lumen), loop-level dispersive positivity bounds (owned by @cipher), or grant full LINK1-PASS under Erratum 60.",
+  "probe_highlights": {
+    "P1_mirror_unchanged": true,
+    "P1_target_full_pytest_passed": 69,
+    "P1_target_sha256_matched": true,
+    "P2_conformal_xi_vanishes": true,
+    "P2_dirac_euclidean_mtw": {
+      "J2": "-1/30",
+      "P": "13/360",
+      "Q_MTW": "-1/360",
+      "RFF": "-1/144"
+    },
+    "P2_physical_anchors_all_locked": true,
+    "P2_scalar_minimal_euclidean_mtw": {
+      "J2": "-1/240",
+      "P": "1/360",
+      "Q_MTW": "1/720",
+      "RFF": "1/288"
+    },
+    "P2_x1_coefficients_mtw": {
+      "J2": "2",
+      "P": "-2",
+      "Q_MTW": "1"
+    },
+    "P2_x1_symbolic_proved": true,
+    "P3_all_signed_ratios_plus_one": true,
+    "P3_angles_checked": [
+      "3/5",
+      "5/13",
+      "8/17"
+    ],
+    "P3_flip_beta_sign_h_ratio": "-1",
+    "P3_w_to_r_f_ratios": [
+      "6/5",
+      "6/5",
+      "6/5"
+    ],
+    "P4_dirac_over_scalar_ratio": "-2",
+    "P4_rescaling_impossibility_proved": true,
+    "P5_lean_axioms_used": [
+      "Quot.sound",
+      "propext"
+    ],
+    "P5_lean_mutations_killed": 6,
+    "P5_lean_theorem_count": 20
+  },
+  "schema_version": "wave25-xa1b-audit-handoff-v1",
+  "target_builder": "photon",
+  "target_commits_pinned": {
+    "a1b3_heat_kernel": "233fce1",
+    "a1b4_beta_map": "7cf6eea"
+  },
+  "track_id": "wave25_XA1b_photon_beta_audit",
+  "verdict": {
+    "corrections_count": 2,
+    "fail_count": 0,
+    "link1_full_pass_granted": false,
+    "open_count": 0,
+    "overall_verdict": "AUDIT_VERIFIED_WITH_CORRECTIONS",
+    "probe_grades": {
+      "P1": "PASS_WITH_CORRECTIONS",
+      "P2": "VERIFIED_PASS",
+      "P3": "VERIFIED_PASS",
+      "P4": "PASS_WITH_CORRECTIONS",
+      "P5": "VERIFIED_PASS"
+    },
+    "verified_pass_count": 3
+  }
+}
