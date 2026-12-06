@@ -3320,6 +3320,7 @@ def _reduce_b8b_acyclic_manifest_core(
         audit_block["trusted_governance_amendment_sha256"] = (
             PINNED_AMD06_TRUST_ROOT_SHA256 if _trusted_root is None else None
         )
+        audit_block["trusted_root_override"] = _trusted_root is not None
 
     if synthetic_control_mode:
         return {
@@ -3394,7 +3395,6 @@ def reduce_b8b_synthetic_control_from_acyclic_manifest(
     geometry_registry: dict[tuple[str, str, str], dict[str, Any]] | None = None,
     allow_synthetic_expected_h11: int | None = None,
     bhsr_owner_dir: Path | None = None,
-    _trusted_root: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Explicitly separated non-production synthetic pipeline verification entry point (#9100).
 

@@ -1209,3 +1209,72 @@ def test_swift_helix_9100_production_trust_boundary_hardening() -> None:
         bad_amd.write_bytes((HERE / "amendment_06.json").read_bytes() + b" ")
         with pytest.raises(ValueError, match="Trusted production governance amendment SHA-256 mismatch"):
             load_trusted_production_root(bad_amd)
+
+    # 13 (torus #11730, independent replay of #11587): under PINNED declared digests, forged physical blobs must hit the blob-bytes check
+    mb13, msha13, sb13, cb13 = _make_phys_bundle(man_extra={"expected_physical_evidence_sha256": phys_shas})
+    for _slot in sorted(phys_blobs):
+        _one = dict(phys_blobs)
+        _one[_slot] = phys_blobs[_slot] + b" "
+        with pytest.raises(ValueError, match=f"Physical evidence SHA mismatch for '{_slot}'"):
+            reduce_b8b_from_acyclic_manifest(
+                _done_tasks(), honest_base_gates, mb13, msha13, sb13, cb13, physical_evidence_blobs=_one
+            )
+    with pytest.raises(ValueError, match="Physical evidence SHA mismatch for 'b8a_chambers_for_b8b'"):
+        reduce_b8b_from_acyclic_manifest(
+            _done_tasks(), honest_base_gates, mb13, msha13, sb13, cb13, physical_evidence_blobs=forged_blobs
+        )
+    hon13 = reduce_b8b_from_acyclic_manifest(
+        _done_tasks(), honest_base_gates, mb13, msha13, sb13, cb13, physical_evidence_blobs=phys_blobs
+    )
+    assert hon13["acyclic_manifest_audit"]["trusted_root_override"] is False
+    assert hon13["acyclic_manifest_audit"]["trusted_governance_amendment_sha256"] == PINNED_AMD06_TRUST_ROOT_SHA256
+
+    # 14 (cipher #11752): corridor-owner and manifest pins via _trusted_root (helix #11715 item 1)
+    c_map = json.loads(mb_c_f.decode("utf-8"))["expected_corridor_evidence_sha256"]
+    o_map = {k: hashlib.sha256(v).hexdigest() for k, v in forged_owner_blobs.items()}
+    root_ok = dict(
+        future_true_base_root,
+        solution_sha256=hashlib.sha256(sb_c_f).hexdigest(),
+        expected_corridor_evidence_sha256=dict(c_map),
+        expected_corridor_owner_evidence_sha256=dict(o_map),
+        expected_manifest_sha256=msha_c_f,
+    )
+
+    def _core(root):
+        return _reduce_b8b_acyclic_manifest_core(
+            _done_tasks(),
+            _certified_bulk_gates(),
+            mb_c_f,
+            msha_c_f,
+            sb_c_f,
+            cb_c_f,
+            synthetic_control_mode=False,
+            physical_evidence_blobs=forged_blobs,
+            corridor_owner_blobs=forged_owner_blobs,
+            _trusted_root=root,
+        )
+
+    ok = _core(root_ok)  # positive control: owner and manifest checks are reached
+    assert ok["acyclic_manifest_audit"]["trusted_governance_amendment_sha256"] is None
+    assert ok["acyclic_manifest_audit"]["trusted_root_override"] is True
+    bad_owner = dict(o_map)
+    bad_owner[sorted(bad_owner)[0]] = "0" * 64
+    with pytest.raises(ValueError, match="unpinned/forged corridor .* owner SHA-256"):
+        _core(dict(root_ok, expected_corridor_owner_evidence_sha256=bad_owner))
+    with pytest.raises(ValueError, match="unpinned/forged manifest SHA-256"):
+        _core(dict(root_ok, expected_manifest_sha256="0" * 64))
+
+    # 15 (cipher #11752): manifest pin via the PUBLIC API (helix #11715 item 2)
+    assert msha == load_trusted_production_root()["expected_manifest_sha256"]
+    mb_rs = json.dumps(json.loads(mb.decode("utf-8")), indent=1).encode("utf-8") + b"\n"
+    assert json.loads(mb_rs) == json.loads(mb) and mb_rs != mb
+    with pytest.raises(ValueError, match="unpinned/forged manifest SHA-256"):
+        reduce_b8b_from_acyclic_manifest(
+            _done_tasks(),
+            honest_base_gates,
+            mb_rs,
+            hashlib.sha256(mb_rs).hexdigest(),
+            sb,
+            cb,
+            physical_evidence_blobs=phys_blobs,
+        )
