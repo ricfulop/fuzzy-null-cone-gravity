@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "reference_rule": "Lee Fig. 5, abs_alpha, gaussian_window_2sigma, published v3 unit-strength box",
+  "classifier_commit": "436ae6bae08c350f3589cb3cadd18acf01fc1f97",
+  "fixture_scope": "Synthetic positive, matched single-Yukawa cases. Read each raw_case string directly with a decimal-preserving JSON parser.",
+  "cases": [
+    {
+      "id": "open_lower_endpoint",
+      "raw_case": "{\"model\":\"single_yukawa\",\"alpha\":[1,1],\"range_um\":[38.6,50]}",
+      "box_relation": "partial_overlap",
+      "reference_cli_verdict": "NO_EXCLUSION_FROM_THIS_RULE"
+    },
+    {
+      "id": "just_inside_open_lower_endpoint",
+      "raw_case": "{\"model\":\"single_yukawa\",\"alpha\":[1,1],\"range_um\":[38.60000000000000000001,50]}",
+      "box_relation": "contained",
+      "reference_cli_verdict": "PUBLISHED_SINGLE_YUKAWA_EXCLUSION"
+    },
+    {
+      "id": "closed_upper_endpoint",
+      "raw_case": "{\"model\":\"single_yukawa\",\"alpha\":[1,1],\"range_um\":[50,100]}",
+      "box_relation": "contained",
+      "reference_cli_verdict": "PUBLISHED_SINGLE_YUKAWA_EXCLUSION"
+    },
+    {
+      "id": "upper_endpoint_rounding_would_exclude",
+      "raw_case": "{\"model\":\"single_yukawa\",\"alpha\":[1,1],\"range_um\":[50,100.0000000000000000001]}",
+      "box_relation": "partial_overlap",
+      "reference_cli_verdict": "NO_EXCLUSION_FROM_THIS_RULE"
+    },
+    {
+      "id": "point_just_above_closed_upper_endpoint",
+      "raw_case": "{\"model\":\"single_yukawa\",\"alpha\":[1,1],\"range_um\":[100.0000000000000000001,100.0000000000000000001]}",
+      "box_relation": "disjoint",
+      "reference_cli_verdict": "NO_EXCLUSION_FROM_THIS_RULE"
+    },
+    {
+      "id": "strength_rounding_would_exclude",
+      "raw_case": "{\"model\":\"single_yukawa\",\"alpha\":[0.999999999999999999999,1],\"range_um\":[50,50]}",
+      "box_relation": "partial_overlap",
+      "reference_cli_verdict": "NO_EXCLUSION_FROM_THIS_RULE"
+    },
+    {
+      "id": "point_just_below_unit_strength",
+      "raw_case": "{\"model\":\"single_yukawa\",\"alpha\":[0.999999999999999999999,0.999999999999999999999],\"range_um\":[50,50]}",
+      "box_relation": "disjoint",
+      "reference_cli_verdict": "NO_EXCLUSION_FROM_THIS_RULE"
+    }
+  ]
+}
