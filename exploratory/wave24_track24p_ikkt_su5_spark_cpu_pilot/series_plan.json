@@ -13,6 +13,7 @@
   "brief": {
     "question": "Do warm-up and two serial CPU-bounded chunks yield qualified SU(5) statistics for this start?",
     "healthy": "Three separate admission checks and three independently hashed archives",
-    "worth_a_flag": "Missing checkpoint, bad continuity, or resource block"
+    "noise": "Every stage owns its own sweep counter. A reset at each sampling transition is expected.",
+    "worth_a_flag": "Report a missing completed checkpoint, non-finite measures, or a resource block."
   }
 }

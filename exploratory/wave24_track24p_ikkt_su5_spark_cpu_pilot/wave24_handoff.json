@@ -8,7 +8,7 @@
     "cross_start": "OPEN",
     "doubled_block": "OPEN",
     "dynamics": "OPEN",
-    "kernel": "OPEN",
+    "kernel": "PASS",
     "phase": "OPEN",
     "radial_cutoff": "OPEN",
     "ward": "OPEN",
@@ -32,18 +32,19 @@
   "recommendation": "HOLD",
   "remote_usd": 0,
   "research_files_sha256": {
-    "decisions.tsv": "fbea2804230823700cf97932bc8bb31e5e0e74467322bac3167e9085eadc0958",
+    "decisions.tsv": "9dbb7ec2090216f65bcd7dc0607184fc6c61aff18b4a080358e07b3a89a96aed",
     "design_gate.json": "da43fd9c60a7c33aa2371979e820f89a15b6200fb52df5714ae5d66628dfdcdf",
-    "figures/kernel_residuals.pdf": "dd6be62da9a8021b154874f8162a0789afc93cdb92b6496421474a62a565a8a7",
-    "figures/kernel_residuals.png": "4fa307532cb4c389fc02b092319fab83ab38ce00739083f7fd555bc7a656560c",
+    "figures/kernel_residuals.pdf": "08cb488833356df6f359519fa797721b2c8d934b3d62c8556f55e9c938b5e513",
+    "figures/kernel_residuals.png": "41f99ea1edb012f33ad25114febf4bf846a1ed7a0133f723a39d5a4f035fb459",
     "figures/phase_readiness.pdf": "902494a48a6f95fc8eea1a0270dc0957b8d0579650a5f46cfcbc0d19fb20a8f3",
     "figures/phase_readiness.png": "ad8be97a7fba78dafa17fa83e7f9443a4b41b4cab5ae4022e9abcc5a29594a90",
-    "findings.tsv": "5be224b60065dfd8747d0fbe8b21c23a7f32c88611782e2a593dfb7a79a206a0",
+    "findings.tsv": "77409d01590df270b3a6a4f31bf72b13e88a195140b9306a0d5d52cd8d8200c7",
     "readiness_spec.md": "3a465f724ffc577a9d3ada025def7b2ddd7c5a471f11948887073f49bf6f8660",
-    "report.md": "d33cda5ffd2f694481b65aa7b4ba958ece7010518facaf8f30d8001b9558f8c5",
-    "results/analysis.json": "a2781d9148b2e5bb082737b3473d12b8aba7f170f64e0a18f82371bf381ceeb8",
+    "report.md": "e09e56e9f95af12166c1d7f149e84624dd19cfb82662585bd9b73e29069e5b1c",
+    "results/analysis.json": "d69bced184e078eb370498c7aa6b20b0e094abe6720a07bf9e5ad436bb4164e2",
     "results/archive_24o_kernel.json": "9cba8d5f4faa3a598c69149a8484879f06dc8e8330825c037a9da0a3ca2a390a",
     "results/audited_inputs.json": "dcc045a52c1364ea316ed5ec26c4ebbb67139e982f77e43087cea4e8dff2416e",
+    "results/kernel.json": "43913c23e66212c6872dfe840abed3a2ddfd7164c1c6d23f06c28f5af6be4e16",
     "results/lean_status.json": "da7e4ae4d438d80336af84c22fed8d9ea94575ad0d468c0a807da761e074daa8",
     "results/mac_replay.json": "4c344d5136b454896ffabbcbc61713a614b19f194767ddc09575c588a41d6122",
     "run_contract.md": "af7f9ed98a5867c3a6797e124f010f672bc25ad61e0a2c0446c874444de8ed83",
@@ -56,6 +57,13 @@
         "chunk": null,
         "start": null,
         "status": "dependency-mismatch"
+      }
+    ],
+    "c8c56e11-cac5-46f7-a145-82304374f739": [
+      {
+        "chunk": null,
+        "start": null,
+        "status": "complete"
       }
     ]
   },
@@ -91,7 +99,7 @@
     "P02": "VERIFIED_PASS",
     "P03": "VERIFIED_PASS",
     "P04": "VERIFIED_PASS",
-    "P05": "OPEN",
+    "P05": "VERIFIED_PASS",
     "P06": "OPEN",
     "P07": "OPEN",
     "P08": "OPEN",
@@ -101,8 +109,8 @@
     "CRITICAL": 0,
     "MAJOR": 0,
     "MINOR": 0,
-    "OPEN": 5,
-    "VERIFIED_PASS": 4
+    "OPEN": 4,
+    "VERIFIED_PASS": 5
   },
   "starts": {
     "near-commuting": {

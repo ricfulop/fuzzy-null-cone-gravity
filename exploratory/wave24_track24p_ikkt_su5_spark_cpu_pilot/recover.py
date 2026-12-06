@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import sys
 import zlib
 
 from storage import OUT
@@ -66,7 +67,8 @@ def main():
     parser.add_argument("log", type=Path)
     parser.add_argument("run_id")
     options = parser.parse_args()
-    rows, artifacts = read(options.log.read_text(), options.run_id)
+    raw = sys.stdin.read() if str(options.log) == "-" else options.log.read_text()
+    rows, artifacts = read(raw, options.run_id)
     ledger = OUT / "cpu_ledger.jsonl"
     if any(json.loads(line).get("exp_run_id") == options.run_id for line in ledger.read_text().splitlines()):
         raise ValueError("run identity already ingested")
