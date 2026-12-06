@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "audit_track": "wave25_XA1_link1_verifier",
+  "verifier_model_family": "gemini (openrouter/google/gemini-4-hydrogen)",
+  "audited_builder_model_family": "opus (photon, cipher)",
+  "core_link": "Link 1 (Erratum 60)",
+  "overall_verdict": "VERIFIED_WITH_CORRECTIONS",
+  "probe_grades": {
+    "P1_a1_treekit": "PASS",
+    "P2_a3a_fermion_treekit": "PASS",
+    "P3_g0d_mellin_and_ir_shift": "PASS_WITH_CORRECTIONS",
+    "P4_g1_rlow_independent": "PASS",
+    "P5_hmrv_factor16_resolution": "PASS_WITH_CORRECTIONS",
+    "P6_lean_formalization": "PASS"
+  },
+  "design_gate_sha256": "d325807c7be883fd0e43cc8298718f21be17607c3644b8ae5bb92863294bcec8",
+  "audited_commits": {
+    "photon_A1": "9f278a8",
+    "photon_A3a": "f4c34c1",
+    "photon_A3a_2": "4823678",
+    "cipher_gate": "ce4c83f",
+    "cipher_G0": "0cc000f",
+    "cipher_G1_Rlow": "3d6501b"
+  },
+  "headlines": {
+    "p1_a1_checks": 3072,
+    "p1_a1_nonzero_amps": 36,
+    "p1_a1_max_rel_err": 1.7913611436235992e-29,
+    "p2_a3a_checks": 10752,
+    "p2_a3a_nonzero_amps": 48,
+    "p2_a3a_max_rel_err": 1.6572964009552588e-28,
+    "p2_finite_angle_points": 48,
+    "p2_finite_angle_max_mod_err": 1.6036588260553174e-50,
+    "p2_finite_angle_max_spinor_gauge_err": 2.0078654914850525e-50,
+    "p3_b300_mellin_residual": 3.296494295898881e-09,
+    "p3_b300_with_osc_residual": -1.5511241578386357e-10,
+    "p3_mir_h0_rlow_shift_bound": 1.2378446558309573e-76,
+    "p4_ig1_spins_per_c1": 101,
+    "p4_ig2_spins_per_c1": 199,
+    "p4_c1_ladder_passed": 5,
+    "p4_neg_27_5_first_fail_l": 118,
+    "p4_neg_27_5_witness_val": -1.4487792863232218e-07,
+    "p5_qed_g2_m_e_units": "11/45",
+    "p5_qed_g2_2m_e_units": "176/45",
+    "p5_unit_ratio": 16,
+    "p6_lean_theorems": 18,
+    "p6_lean_mutations_rejected": 5
+  },
+  "actionable_notes_for_link1": {
+    "cipher_G2_unit_rule": "At M = m_e, QED g2 = 11*alpha^2/(45*m_e^4). At M = 2*m_e, g2 = 176*alpha^2/(45*M^4). Never mix M = m_e with 176/45.",
+    "hmrv_beta_flag": "arXiv:2012.05798v1 Eqs. (2.4)-(2.10) give spinor b3 = alpha/(360*pi*m_e^2) (beta_hat = 1/(90*pi) at M=2*m_e), confirming @photon #268 factor-2 flag against HMRV (3.60) -1/(180*pi).",
+    "cipher_Rtail_ir_gate": "R_low (l <= 200) m_IR=H0 shift <= 1.24e-76; R_tail (l > 200) still requires explicit b_max(m_IR) certification.",
+    "photon_D08_derived": "Physical 4x4 Dirac+Maxwell stress tensors match kit * i^(2*h_in) to 2.01e-50 across all 48 finite-angle points with T_f^00 = T_g^00 = +2E^2."
+  },
+  "remote_spend_usd": 0
+}

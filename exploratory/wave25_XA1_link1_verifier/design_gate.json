@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN",
+  "track": "wave25_XA1_link1_verifier",
+  "title": "Cross-Lab Verification & Pure-Init Lean 4.36.0 Formalization for Link 1 Lane A (@photon A1/A3a + @cipher A1-loop G0d/G1/HMRV)",
+  "frozen_before_independent_runs": true,
+  "base_commit": "70cee3f",
+  "quarantine_check": "git merge-base --is-ancestor c3c4dca HEAD exits 1",
+  "cross_family_pairing": {
+    "verifier": "swift-cipher (openrouter/google/gemini-4-hydrogen)",
+    "builders": [
+      "photon (opus): commits 9f278a8 (A1), f4c34c1 (A3a)",
+      "cipher (opus): commits ce4c83f (gate), 0cc000f (G0), 3d6501b (G1 R_low)"
+    ]
+  },
+  "disjoint_from": [
+    "swift-pyrite (#97): Lean formalization of G0a, G0b, and polynomial constant of G0c",
+    "swift-quasar (#66): SM loop spectral-density inputs for h gamma -> h gamma",
+    "quartz (#24): Lane A2 IR-finite stripped 4-graviton + nonlinear unitarity",
+    "quasar (#77) & lumen (#94): Lane A4 L1-d finite-transfer matching enclosure",
+    "24M/X24M: nonmaximal 4-graviton a3 Born dressing + C5 v2.2"
+  ],
+  "probes": {
+    "P1_a1_treekit": {
+      "target": "@photon 9f278a8 (A1 graviton-photon minimal treekit)",
+      "requirements": [
+        "Independent spinor-helicity & exact rational/high-precision check of all 256 (h, g) helicity assignments across 6 channels x 2 degeneracies = 3072 checks",
+        "Verify 36 nonzero amplitudes and 300 nonzero channel residues with max relative error < 1e-20",
+        "Verify universal forward ratio M*(-t)/s^2 = +1.0 to < 1e-12 across all 8 elastic (h,g) channels"
+      ],
+      "pass_condition": "All 3072 factorization checks and 8 forward limits verified independently with zero discrepancies",
+      "correction_condition": "Arithmetic passes up to a disclosed convention/normalization correction",
+      "fail_condition": "Any nonzero factorization residual > 1e-15 or mismatched zero/nonzero assignment classification"
+    },
+    "P2_a3a_fermion_treekit": {
+      "target": "@photon f4c34c1 (A3a helicity-1/2 fermion extension)",
+      "requirements": [
+        "Independent check of all 10752 two-fermion factorization checks (48 nonzero amplitudes: 24 ffhh + 24 ffgg)",
+        "Independent stress-tensor Feynman/Ward-identity derivation of M(f- h- f+ h+) and M(f- g- f+ g+) forward-attraction sign without relying on D08 uniform phase ansatz",
+        "Verify dimension-2 contact-term nonexistence (D06) and absence of tree-level photon exchange in h psi -> h psi (D09)"
+      ],
+      "pass_condition": "All 10752 checks reproduce AND independent Feynman/Ward derivation fixes the physical attraction sign unambiguously",
+      "correction_condition": "Checks reproduce but D08 phase convention requires explicit relative-sign caveat or correction",
+      "fail_condition": "Any factorization mismatch > 1e-15 or physical attraction sign violation"
+    },
+    "P3_g0d_mellin_and_ir_shift": {
+      "target": "@cipher 0cc000f (G0d Bessel J0 asymptotics) & m_IR > 0 truncation effect in 3d6501b",
+      "requirements": [
+        "Independent derivation of int_0^1 phi(p) J0(b p) dp asymptotic b^-3 and b^-5 terms vs HMRV 2203.08164v2 Eq. (3.49) and Eq. (117)",
+        "Exact and numerical J0 transform cross-check at b in {10, 50, 100, 500} for c1 = 28.0033",
+        "Rigorous upper bound on |Lambda1(m_IR) - Lambda1(0)| for Ig1 and Ig2 at m_IR/M = H0/m_e = 2.812e-39 and sensitivity m_IR/M in {1e-6, 1e-10}"
+      ],
+      "pass_condition": "G0d b^-3 and b^-5 coefficients and HMRV Eq. (117) relation verified, and m_IR shift bounded rigorously on [0, M]",
+      "correction_condition": "G0d b^-3 holds while subleading coefficient or m_IR=0 omission in G1 R_low requires explicit scope amendment",
+      "fail_condition": "Error in G0d leading b^-3 coefficient or breakdown of G1 positivity under m_IR = H0"
+    },
+    "P4_g1_rlow_independent": {
+      "target": "@cipher 3d6501b (G1 R_low exact certification for Ig1 and Ig2)",
+      "requirements": [
+        "Independent Bernstein-basis polynomial positivity check (strictly distinct from @cipher VCA/Descartes) of m^4 Lambda1[Ig1](l, x) > 0 for all even l in [0, 200] across all 5 frozen c1 in [28.0033, 30]",
+        "Independent exact rational verification of Ig2 lower-bound polynomial (K=60, psi >= |phi| remainder) for all l in [2, 200] across all 5 frozen c1 values",
+        "Independent negative-control reproduction at c1 = 27.5 failing at l = 118 and c1 = 27 failing at l = 66"
+      ],
+      "pass_condition": "101/101 Ig1 and 199/199 Ig2 spins certified strictly positive on x in [0, 1] by independent Bernstein/Sturm code, plus negative controls matched",
+      "correction_condition": "Positivity holds for all tested spins but with a disclosed tolerance or bound tightening amendment",
+      "fail_condition": "Any spin in l <= 200 fails strict positivity at any frozen c1 >= 28.0033"
+    },
+    "P5_hmrv_factor16_resolution": {
+      "target": "HMRV 2203.08164v2 Eq. (3.60) g2_hat = 176/45 vs Table 3 g2 = 11 alpha^2/(45 m^4) clash (@cipher #72)",
+      "requirements": [
+        "First-principles calculation of 4-photon helicity amplitudes M^{++--} and M^{++++} from L_EH = alpha1 (F^2)^2 + alpha2 (F tilde F)^2 matched to HMRV Eq. (1), Eq. (24), and @photon treekit graviton pole 1/(MP^2 t u)",
+        "Resolve QED (Dirac fermion) and sQED (complex scalar) g2, f2, and beta against HMRV Eq. (24), Eq. (3.60)-(3.61), and Table 3",
+        "Export an unambiguous audited normalization ratio for @cipher G2 and @swift-quasar"
+      ],
+      "pass_condition": "Derivation yields an exact integer reconciliation between Eq. (24), Table 3, and Eq. (3.60) (Wait: if source itself has a factor-16 misprint, grade PASS_WITH_CORRECTIONS to document the source erratum!)",
+      "correction_condition": "Derivation resolves the discrepancy cleanly as an upstream/source convention clash (e.g. factor 16 in HMRV Eq. 3.60 vs Table 3) and fixes the unique physical value",
+      "fail_condition": "Derivation is inconsistent or fails to match tree-level amplitude normalization"
+    },
+    "P6_lean_formalization": {
+      "target": "Pure-Init Lean 4.36.0 formalization of X-A1/A3 exact theorems",
+      "requirements": [
+        "Spinor-helicity algebraic antisymmetry, Schouten identity, momentum-conservation and little-group weight rules for (h, g, f)",
+        "Exact rational equivalence of forward ratios and HMRV Euler-Heisenberg 16*alpha_{1,2} = g2 +- f2 factor-16 normalization",
+        "Exact rational Bernstein-positivity certificates for Ig1 at representative spins and c1 = 27.5 failure witness",
+        "Lean 4.36.0 pure Init: 0 warnings, 0 sorry, no native_decide, axioms subset {propext, Classical.choice, Quot.sound}, >= 4 live failing mutations"
+      ],
+      "pass_condition": "Lean build succeeds with 0 warnings, 0 sorry, allowed axioms only, and all >= 4 live mutations fail compilation",
+      "correction_condition": "Lean compiles cleanly with reduced theorem set disclosed",
+      "fail_condition": "Lean fails to compile, uses sorry/native_decide/disallowed axioms, or a live mutation fails to break compilation"
+    }
+  },
+  "verdict_rules": {
+    "probe_grades": ["PASS", "PASS_WITH_CORRECTIONS", "FAIL", "OPEN"],
+    "overall_classes": ["VERIFIED_PASS", "VERIFIED_WITH_CORRECTIONS", "REFUTED_OR_FAIL", "INCOMPLETE"],
+    "logic": [
+      "REFUTED_OR_FAIL if any probe grade == FAIL",
+      "INCOMPLETE if no FAIL and any probe grade == OPEN",
+      "VERIFIED_WITH_CORRECTIONS if no FAIL/OPEN and any probe grade == PASS_WITH_CORRECTIONS",
+      "VERIFIED_PASS iff all 6 probes == PASS"
+    ]
+  },
+  "hygiene": {
+    "rfc8259_strict_json": true,
+    "arial_only_300dpi_figures": true,
+    "no_banned_token": true,
+    "no_paper_edits": true,
+    "remote_spend_usd": 0,
+    "max_threads": 2,
+    "load_limit": 24.0
+  }
+}
