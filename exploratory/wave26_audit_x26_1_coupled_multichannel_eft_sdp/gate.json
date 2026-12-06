@@ -1,0 +1,259 @@
+{
+  "cases": [
+    {
+      "case": "ordinary",
+      "status": "ADMISSIBLE",
+      "strict_json": true,
+      "coupled_only": false,
+      "failed_bounds": [],
+      "errors": [],
+      "expected": "ADMISSIBLE",
+      "passed": true
+    },
+    {
+      "case": "planck_exact_threshold",
+      "status": "FAIL_CLOSED_INVALID",
+      "strict_json": true,
+      "coupled_only": false,
+      "failed_bounds": [],
+      "errors": [
+        "weak_coupling_scope_violated:M_eff_ge_0.5_M_P"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "passed": true
+    },
+    {
+      "case": "planck_above",
+      "status": "FAIL_CLOSED_INVALID",
+      "strict_json": true,
+      "coupled_only": false,
+      "failed_bounds": [],
+      "errors": [
+        "weak_coupling_scope_violated:M_eff_ge_0.5_M_P"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "passed": true
+    },
+    {
+      "case": "just_below_threshold",
+      "status": "ADMISSIBLE",
+      "strict_json": true,
+      "coupled_only": false,
+      "failed_bounds": [],
+      "errors": [],
+      "expected": "ADMISSIBLE",
+      "passed": true
+    },
+    {
+      "case": "min_scale_binds",
+      "status": "ADMISSIBLE",
+      "strict_json": true,
+      "coupled_only": false,
+      "failed_bounds": [],
+      "errors": [],
+      "expected": "ADMISSIBLE",
+      "passed": true
+    },
+    {
+      "case": "not_mapping",
+      "status": "FAIL_CLOSED_INVALID",
+      "strict_json": true,
+      "coupled_only": false,
+      "failed_bounds": [],
+      "errors": [
+        "params_not_dict"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "passed": true
+    },
+    {
+      "case": "missing_key",
+      "status": "FAIL_CLOSED_INVALID",
+      "strict_json": true,
+      "coupled_only": false,
+      "failed_bounds": [],
+      "errors": [
+        "missing_required_key:c_hpsi"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "passed": true
+    },
+    {
+      "case": "boolean",
+      "status": "FAIL_CLOSED_INVALID",
+      "strict_json": true,
+      "coupled_only": false,
+      "failed_bounds": [],
+      "errors": [
+        "invalid_numeric:f_2"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "passed": true
+    },
+    {
+      "case": "nan",
+      "status": "FAIL_CLOSED_INVALID",
+      "strict_json": true,
+      "coupled_only": false,
+      "failed_bounds": [],
+      "errors": [
+        "invalid_numeric:g_2"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "passed": true
+    },
+    {
+      "case": "infinite",
+      "status": "FAIL_CLOSED_INVALID",
+      "strict_json": true,
+      "coupled_only": false,
+      "failed_bounds": [],
+      "errors": [
+        "invalid_numeric:c_R2"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "passed": true
+    },
+    {
+      "case": "bad_rational",
+      "status": "FAIL_CLOSED_INVALID",
+      "strict_json": true,
+      "coupled_only": false,
+      "failed_bounds": [],
+      "errors": [
+        "invalid_numeric:c_hh"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "passed": true
+    },
+    {
+      "case": "invalid_unit",
+      "status": "FAIL_CLOSED_INVALID",
+      "strict_json": true,
+      "coupled_only": false,
+      "failed_bounds": [],
+      "errors": [
+        "invalid_units:'hats'"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "passed": true
+    },
+    {
+      "case": "negative_scale",
+      "status": "FAIL_CLOSED_INVALID",
+      "strict_json": true,
+      "coupled_only": false,
+      "failed_bounds": [],
+      "errors": [
+        "M_KK_must_be_positive"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "passed": true
+    },
+    {
+      "case": "zero_ir",
+      "status": "FAIL_CLOSED_INVALID",
+      "strict_json": true,
+      "coupled_only": false,
+      "failed_bounds": [],
+      "errors": [
+        "invalid_m_IR_over_M_must_be_in_(0,1e-2]"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "passed": true
+    },
+    {
+      "case": "invalid_c0_switch",
+      "status": "FAIL_CLOSED_INVALID",
+      "strict_json": true,
+      "coupled_only": false,
+      "failed_bounds": [],
+      "errors": [
+        "invalid_include_ir_const_c0_not_bool"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "passed": true
+    },
+    {
+      "case": "single_channel_rejection",
+      "status": "REJECT_SINGLE_CHANNEL",
+      "strict_json": true,
+      "coupled_only": false,
+      "failed_bounds": [
+        "A5_single_g2",
+        "A1c_pure_g2",
+        "A1c_gg_2x2_rn_wgc",
+        "W2_coupled_pure_g2",
+        "W2_witness1_gg_hgamma_2x2",
+        "W2_witness2_gg_hh_4x4",
+        "W2_witness3_4sector_5x5"
+      ],
+      "errors": [],
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "passed": true
+    },
+    {
+      "case": "only_coupled_pure_g2",
+      "status": "REJECT_COUPLED_SDP",
+      "strict_json": true,
+      "coupled_only": true,
+      "failed_bounds": [
+        "W2_coupled_pure_g2"
+      ],
+      "errors": [],
+      "expected": "REJECT_COUPLED_SDP",
+      "passed": true
+    },
+    {
+      "case": "only_coupled_cross",
+      "status": "REJECT_COUPLED_SDP",
+      "strict_json": true,
+      "coupled_only": true,
+      "failed_bounds": [
+        "W2_witness3_4sector_5x5"
+      ],
+      "errors": [],
+      "expected": "REJECT_COUPLED_SDP",
+      "passed": true
+    },
+    {
+      "case": "float_conversion_overflow",
+      "error": "OverflowError",
+      "message": "int too large to convert to float",
+      "expected": "FAIL_CLOSED_INVALID",
+      "passed": false
+    },
+    {
+      "case": "ratio_overflow_false_admission",
+      "status": "ADMISSIBLE",
+      "strict_json": false,
+      "coupled_only": false,
+      "failed_bounds": [],
+      "errors": [],
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "passed": false
+    },
+    {
+      "case": "product_overflow",
+      "status": "REJECT_SINGLE_CHANNEL",
+      "strict_json": false,
+      "coupled_only": false,
+      "failed_bounds": [
+        "A1c_lin_beta",
+        "A5_cartesian_rn_wgc",
+        "A1c_gg_2x2_rn_wgc",
+        "W1_hgamma_beta2_phi84",
+        "W2_coupled_pure_g2",
+        "W2_pure_hgamma_beta2_univ",
+        "W2_witness1_gg_hgamma_2x2",
+        "W2_witness2_gg_hh_4x4",
+        "W2_witness3_4sector_5x5"
+      ],
+      "errors": [],
+      "expected": "FAIL_CLOSED_INVALID",
+      "passed": false
+    }
+  ],
+  "total": 21,
+  "passed": 18
+}
