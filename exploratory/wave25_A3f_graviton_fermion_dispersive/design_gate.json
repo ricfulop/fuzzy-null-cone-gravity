@@ -1,0 +1,114 @@
+{
+  "schema_version": "wave25-a3f-design-gate-v1",
+  "track_id": "wave25-A3f-graviton-fermion-dispersive",
+  "owner": "@quasar (gemini-4-neon-xhigh)",
+  "core_link": "Link 1 (4D quantum gravity and light/matter EFT, Erratum 36 & Erratum 60)",
+  "erratum60_slot": "graviton_fermion_boxes",
+  "branch": "research/wave25-A3f-graviton-fermion-dispersive-2026-12-04",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantined_non_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "compute_policy": {
+    "remote_cloud_spend_usd": 0,
+    "tracked_compute_slots": 0,
+    "max_local_threads": 2,
+    "security_hygiene_rule": "Director #1238: never store, log, or commit run launch metadata or environment variable maps"
+  },
+  "conventions": {
+    "metric_signature": "Lorentzian mostly-plus eta = diag(-1, +1, +1, +1)",
+    "curvature_convention": "MTW Riemann (matching HMRV 2203.08164v2, BDS08 0812.4849, AdRJT 2012.05798, @photon Erratum E1 v2)",
+    "graviton_expansion": "g_{mu nu} = eta_{mu nu} + kappa h_{mu nu}, kappa = 2 / M_P = sqrt(32 pi G_N)",
+    "planck_mass_convention": "Reduced M_P = 1 / sqrt(8 pi G_N); non-reduced M_Pl = sqrt(8 pi) M_P explicitly tracked",
+    "polarization_basis": "Circular helicity basis (eps_+, eps_-, eps_{++,--} = eps_+/- otimes eps_+/-); fixed-phi linear polarization averaging forbidden (incorporating @swift-pumice #1237 & @photon #1239)",
+    "jacob_wick_helicities": {
+      "elastic_3_2": "h_+ psi_+ -> h_+ psi_+ (|J_z| = 3/2, all-outgoing 1^{+2}, 2^{+1/2}, 3^{-2}, 4^{-1/2})",
+      "elastic_5_2": "h_+ psi_- -> h_+ psi_- (|J_z| = 5/2, all-outgoing 1^{+2}, 2^{-1/2}, 3^{-2}, 4^{+1/2})",
+      "crossed_annihilation": "psi bar_psi -> h h"
+    }
+  },
+  "upstream_readonly_sha256": {
+    "wave25-laneA-hgamma-dispersive-2026-12-04/results/a1_treekit_checks.json": "aa1d9676340396e9d33c39054a85088eeccdb7859a2460780be7a07a81400d13",
+    "wave25-laneA-hgamma-dispersive-2026-12-04/results/beta_g2_handoff_v2.json": "7f8c4d1031a9570800c6d6f7d891e4a367c260568ab6477d2caf1b9cffa7ac02",
+    "wave25-A4b-sm-matching-enclosure-2026-12-04/c5_sm_contract_v1.py": "6dc9894045894cafb56a2623237e1a448955f6d1a7dd274abe13e565c37c2234",
+    "wave25-A4b-sm-matching-enclosure-2026-12-04/results/m4_results.json": "c3fa966549fb7be775a3408c06c91fe780f1063c85ea1c4fb6f9b8139ffc4838",
+    "wave25-A-sm-loop-inputs-2026-12-04/sm_light_spectrum_v1.json": "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08",
+    "wave25-XA1b-photon-beta-audit-2026-12-04/audit_handoff.json": "f88da0b8119fb06102570319290df2b2d36c6d537232a419677fb90f026e5a02"
+  },
+  "units": {
+    "U0_tree_and_eft_selection_rules": {
+      "description": "From-scratch 4D Einstein-Dirac vierbein + spin-connection Feynman engine in exact Gaussian rationals Q[i] and 60-digit mpmath across all 16 helicities (massless and massive m_psi > 0), graviton Ward identities, >=3 live mutations killed, A3a forward cross-check, and exact spinor-helicity EFT classification (zero local 3-pt h-psi-psibar operators; minimal elastic 4-pt contact spinor degree 8 / dim-12 / O(s^4)).",
+      "thresholds": {
+        "max_mpmath_rel_error": 1e-45,
+        "max_ward_residual": 1e-45,
+        "min_mutations_killed": 3,
+        "require_exact_qi_zero_residual": true,
+        "require_3pt_nogo_and_4pt_deg8_proved": true
+      }
+    },
+    "U1_sm_1loop_discontinuities": {
+      "description": "Exact closed-form and 60-digit mpmath 1-loop s-channel optical-theorem discontinuities Im M_{1-loop}(h psi -> h psi) for (a) IR-finite SM Yukawa/Higgs channel h psi -> H psi (top-Higgs benchmark m_t = 172.57 GeV, m_H = 125.11 GeV) and (b) SM QED/EM channel h psi -> gamma psi with explicit soft-photon IR regulator m_gamma = m_IR, exact simultaneous photon and graviton Ward identities, and >=5 combined live mutations killed.",
+      "thresholds": {
+        "max_ward_residual": 1e-45,
+        "max_closed_form_vs_quad_error": 1e-35,
+        "min_yukawa_mutations_killed": 2,
+        "min_qed_mutations_killed": 3,
+        "require_ir_regulator_explicit": true
+      }
+    },
+    "U2_spinning_dispersive_bounds": {
+      "description": "Exact half-integer Wigner-d (d^J_{3/2,3/2} and d^J_{5/2,5/2}, J = 3/2, 5/2, ...) partial-wave decomposition of stripped B2 (graviton-pole) and B4 (dim-12 contact c_{hpsi,0}) sum rules; exact-rational smeared-in-p functional on [0, M] cancelling/bounding the t-channel graviton pole to derive two-sided/lower bounds on c_{hpsi,0} M_P^2 M^4 with explicit finite-m_IR / ln(M/m_IR) disclosure and SM positive control.",
+      "thresholds": {
+        "min_finite_half_integer_spins": 50,
+        "require_exact_rational_pole_cancellation": true,
+        "require_bessel_large_j_matching": true,
+        "require_sm_positive_control_inside_cone": true,
+        "forbid_unconditional_mir_zero_overclaim": true
+      }
+    },
+    "U3_lean4_formalization": {
+      "description": "Pure-Init Lean 4.36.0 (ELAN_OFFLINE=1) formalization of the 3-pt h-psi-psibar local no-go theorem, minimal 4-pt elastic degree >= 8 theorem, half-integer Wigner-d identities, graviton-pole cancellation algebra, SM positivity inequality, and exact 5-class verdict reducer soundness.",
+      "thresholds": {
+        "min_theorems": 18,
+        "min_live_mutations_killed": 6,
+        "allowed_axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "forbid_classical_choice": true,
+        "max_warnings": 0
+      }
+    },
+    "U4_packaging_figures_and_c5sm_handoff": {
+      "description": "Two 300-dpi Arial-only (pdffonts verified) publication figures, grade-driven a3f_handoff.json formatted for Erratum-60 Slot 4 (graviton_fermion_boxes) read-only ingestion by A4b c5_sm_contract_v1, every-leaf tamper detection, read-only reproduce.py --check, and clean .git-less scratch mirror replay.",
+      "thresholds": {
+        "min_figures": 2,
+        "require_arial_only_pdffonts": true,
+        "require_every_leaf_tamper_test": true,
+        "require_mirror_diff_exit_0": true,
+        "require_zero_security_leaks": true
+      }
+    }
+  },
+  "verdict_classes": [
+    "A3F_CERTIFIED_DISPERSIVE",
+    "A3F_CERTIFIED_FINITE_WINDOW",
+    "A3F_CONDITIONAL",
+    "A3F_INCOMPLETE",
+    "A3F_FAIL"
+  ],
+  "valid_unit_grades": [
+    "VERIFIED_PASS",
+    "CERTIFIED_FINITE_WINDOW",
+    "CONDITIONAL",
+    "OPEN",
+    "FAIL"
+  ],
+  "erratum60_link1_guard": {
+    "link1_full_pass_granted": false,
+    "rationale": "Under Erratum 60, A3f populates Slot 4 (graviton_fermion_boxes) only and can NEVER unilaterally grant global LINK1-PASS, which requires all 7 independently audited cross-channel artifacts."
+  },
+  "honest_scope_statement": "A3f builds and certifies the mixed graviton-fermion (h psi -> h psi / psi bar_psi -> h h) tree EFT basis, 1-loop SM Yukawa and IR-regulated QED discontinuities, and half-integer Wigner-d smeared-in-b dispersive bounds as an Erratum-60 Slot 4 candidate. It does NOT claim unconditional m_IR -> 0 4D gravitational positivity without explicit infrared regulator/smearing scale disclosure, does NOT cover non-perturbative QCD hadronic loops, and does NOT grant global LINK1-PASS."
+}

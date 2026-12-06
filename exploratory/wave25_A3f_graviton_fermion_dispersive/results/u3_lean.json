@@ -1,0 +1,97 @@
+{
+  "axioms_by_theorem": {
+    "A3fGravitonFermion.thm01_nonminimal_weyl_3pt_nogo": [],
+    "A3fGravitonFermion.thm02_minimal_einstein_dirac_unique_dim2": [],
+    "A3fGravitonFermion.thm03_photon_wff_3pt_positive_control": [],
+    "A3fGravitonFermion.thm04_elastic_4pt_min_spinor_degree_ge_8": [
+      "propext",
+      "Quot.sound"
+    ],
+    "A3fGravitonFermion.thm05_elastic_4pt_degree_8_achieved": [],
+    "A3fGravitonFermion.thm06_single_flip_4pt_min_degree_6": [
+      "propext",
+      "Quot.sound"
+    ],
+    "A3fGravitonFermion.thm07_double_flip_4pt_min_degree_5": [
+      "propext",
+      "Quot.sound"
+    ],
+    "A3fGravitonFermion.thm08_mandelstam_tree_elastic_ratio": [
+      "propext"
+    ],
+    "A3fGravitonFermion.thm09_massless_yukawa_n2_moments": [],
+    "A3fGravitonFermion.thm10_b4_double_pole_total_derivative_zero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "A3fGravitonFermion.thm11_exact_moments_phi4": [],
+    "A3fGravitonFermion.thm12_ortho_psi4_exact_orthogonality": [],
+    "A3fGravitonFermion.thm13_harmonic_H4_exact": [],
+    "A3fGravitonFermion.thm14_upper_bound_prefactors": [],
+    "A3fGravitonFermion.thm15_geometric_series_identity_universal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "A3fGravitonFermion.thm16_su2_wigner_unitarity_rational_ub": [],
+    "A3fGravitonFermion.thm17_verdict_fail_precedence": [
+      "propext"
+    ],
+    "A3fGravitonFermion.thm18_verdict_certified_dispersive_iff": [
+      "propext"
+    ],
+    "A3fGravitonFermion.thm19_verdict_all_five_classes_reachable_and_erratum60_guard": [],
+    "A3fGravitonFermion.thm20_measured_a3f_verdict_is_certified_finite_window": [],
+    "A3fGravitonFermion.thm21_c2_moment_coefficients_exact": [],
+    "A3fGravitonFermion.thm22_b4_symmetric_residue_criterion_int": [
+      "propext"
+    ]
+  },
+  "axioms_subset_allowed": true,
+  "axioms_used_union": [
+    "Quot.sound",
+    "propext"
+  ],
+  "compiles_clean": true,
+  "elapsed_seconds": 20.763,
+  "forbidden_hits": [],
+  "grade": "VERIFIED_PASS",
+  "has_warning": false,
+  "lean_file": "lean/A3fGravitonFermion.lean",
+  "lean_version": "4.36.0",
+  "mutation_results": {
+    "mut1_false_nonminimal_3pt_poly": {
+      "rejected_by_kernel": true,
+      "returncode": 1
+    },
+    "mut2_false_elastic_4pt_degree_9": {
+      "rejected_by_kernel": true,
+      "returncode": 1
+    },
+    "mut3_wrong_yukawa_moment_ratio": {
+      "rejected_by_kernel": true,
+      "returncode": 1
+    },
+    "mut4_wrong_ortho_a1_coeff": {
+      "rejected_by_kernel": true,
+      "returncode": 1
+    },
+    "mut5_wrong_upper_bound_prefactor": {
+      "rejected_by_kernel": true,
+      "returncode": 1
+    },
+    "mut6_wrong_measured_verdict": {
+      "rejected_by_kernel": true,
+      "returncode": 1
+    },
+    "mut7_wrong_ortho_c2_coeff": {
+      "rejected_by_kernel": true,
+      "returncode": 1
+    }
+  },
+  "mutations_killed": 7,
+  "mutations_total": 7,
+  "theorem_count": 22,
+  "unit": "U3_lean4_formalization",
+  "zero_classical_choice": true,
+  "zero_sorry_and_forbidden": true
+}
