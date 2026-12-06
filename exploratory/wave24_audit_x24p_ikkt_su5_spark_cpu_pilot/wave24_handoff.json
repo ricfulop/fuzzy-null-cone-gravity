@@ -1,0 +1,239 @@
+{
+ "audit": "X24P",
+ "budget": {
+  "cap_core_s": 9000.0,
+  "gpu_launched": false,
+  "paid_usd": 0,
+  "rows": 8,
+  "spark_process_core_s": 815.207718864,
+  "spark_runs": [
+   "142b2184-156b-490d-869e-18c74a4af2fb"
+  ],
+  "stage_core_s": {
+   "stage1": 185.71154595200005,
+   "stage2": 629.329116048,
+   "stage3": 0.0,
+   "stage4": 500.0
+  },
+  "total_core_h": 0.3653354774622222,
+  "total_core_s": 1315.207718864,
+  "within_caps": true
+ },
+ "core_link": "Link 2 stays PARTIAL; Gate 4 stays OPEN.",
+ "findings": [
+  {
+   "id": "P01",
+   "severity": "VERIFIED_PASS"
+  },
+  {
+   "id": "P02",
+   "severity": "VERIFIED_PASS"
+  },
+  {
+   "id": "P03",
+   "severity": "OPEN"
+  },
+  {
+   "id": "P04",
+   "severity": "VERIFIED_PASS"
+  },
+  {
+   "id": "P05",
+   "severity": "VERIFIED_PASS"
+  },
+  {
+   "id": "P06",
+   "severity": "VERIFIED_PASS"
+  },
+  {
+   "id": "P07",
+   "severity": "OPEN"
+  },
+  {
+   "id": "P08",
+   "severity": "OPEN"
+  },
+  {
+   "id": "P09",
+   "severity": "OPEN"
+  },
+  {
+   "id": "P11",
+   "severity": "MINOR"
+  },
+  {
+   "id": "P12",
+   "severity": "MAJOR"
+  },
+  {
+   "id": "P16",
+   "severity": "MINOR"
+  },
+  {
+   "id": "X01",
+   "severity": "MAJOR"
+  },
+  {
+   "id": "X02",
+   "severity": "MAJOR"
+  },
+  {
+   "id": "X03",
+   "severity": "VERIFIED_PASS"
+  },
+  {
+   "id": "X04",
+   "severity": "VERIFIED_PASS"
+  },
+  {
+   "id": "X05",
+   "severity": "VERIFIED_PASS"
+  },
+  {
+   "id": "X06",
+   "severity": "MINOR"
+  },
+  {
+   "id": "X07",
+   "severity": "MINOR"
+  },
+  {
+   "id": "X08",
+   "severity": "VERIFIED_PASS"
+  },
+  {
+   "id": "X09",
+   "severity": "MINOR"
+  },
+  {
+   "id": "X10",
+   "severity": "MINOR"
+  },
+  {
+   "id": "X11",
+   "severity": "MINOR"
+  },
+  {
+   "id": "X12",
+   "severity": "OPEN"
+  },
+  {
+   "id": "X13",
+   "severity": "VERIFIED_PASS"
+  }
+ ],
+ "grades": {
+  "dynamics": {
+   "b_replay": "OPEN",
+   "b_reversibility": "PASS",
+   "b_scaling": "FAIL",
+   "b_singular": "PASS"
+  },
+  "overall": {
+   "a_chain": "PASS",
+   "a_fixed": "PASS",
+   "d_phase": "OPEN",
+   "e_ledger": "PASS",
+   "regrade": "SAME"
+  },
+  "procedural": {
+   "d10": "GRADE-NEUTRAL",
+   "d11": "CLEAN",
+   "e_freeze": "PASS"
+  },
+  "radial": {
+   "c_assoc": "PASS",
+   "c_equil": "PASS",
+   "c_identity": "PASS",
+   "c_robust": "ROBUST"
+  },
+  "strategy": {
+   "llr_pilot": "CPU-FEASIBLE",
+   "su6_cost": "HIGH"
+  }
+ },
+ "headline": {
+  "F2_refit_N5": 0.3164502931466123,
+  "cut95_phase_shift": {
+   "near-commuting": -0.02591777347060037,
+   "spread": -0.03146068698043525
+  },
+  "cut95_robust_median_abs_z": {
+   "near-commuting": 4.800441123644417,
+   "spread": 4.408648539554173
+  },
+  "dH_ratio_control_median": 3.644873825726945,
+  "dH_ratio_high_fraction_in_band": 0.5,
+  "dH_ratio_high_median": 4.4709613658701075,
+  "decay_rate_per_N2m1": {
+   "N3": 0.04374539808727743,
+   "N4": 0.042278883386557636,
+   "N5_24p": 0.06429946183206754,
+   "N5_pooled": 0.06429946183206754
+  },
+  "identity_max_abs_diff": 8.881784197001252e-15,
+  "identity_numbers_compared": 314,
+  "independent_c5_s_per_sweep": null,
+  "independent_n_post": null,
+  "independent_node_flag_rate": null,
+  "independent_phase_modulus": null,
+  "independent_ward_4SB": null,
+  "independent_ward_z": null,
+  "independent_z_vs_24p": null,
+  "kernel_chain_configs": 24,
+  "kernel_max_fixed_external": 9.351493947937879e-14,
+  "ledger_24p_core_s": 5625.930002768,
+  "llr_su6_pilot_core_h": 17.064721371503833,
+  "max_reversibility": {
+   "rev_dH": 3.765876499528531e-12,
+   "rev_dp": 2.1611389839869176e-13,
+   "rev_dx": 1.2415746258195386e-13
+  },
+  "node_flag_rate_24p": {
+   "near-commuting": 0.06498884995221409,
+   "spread": 0.06908302354399008
+  },
+  "pooled_phase_modulus_24p": [
+   0.21369893848793683,
+   0.02754151498434648
+  ],
+  "pq_lambda2_class": "FINITE-SAMPLE",
+  "projection_su6_core_h": 18.76451153944248,
+  "projection_su8_core_h": 30938.5554747109,
+  "tail_minus_bulk_re_w": 0.575760199512036,
+  "tail_minus_bulk_z": 9.751896561809207
+ },
+ "lean": {
+  "axioms": [
+   "propext"
+  ],
+  "live_mutations": 6,
+  "native_decide": 0,
+  "pass": true,
+  "sorry": 0,
+  "theorems": 33,
+  "warnings": 0
+ },
+ "scope": "Finite-N Euclidean massless SU(5) method audit; not large-N symmetry breaking, not Lorentzian time, not dynamical (3+1)D emergence, not gravitational consistency. Radial Ward is a radial-sector check only.",
+ "severity_tally": {
+  "CRITICAL": 0,
+  "MAJOR": 3,
+  "MINOR": 7,
+  "OPEN": 5,
+  "VERIFIED_PASS": 10
+ },
+ "target": {
+  "claimed_verdict": "SU5-MARGINAL",
+  "commit": "99925516696aa2730ba11846063545de13d03381",
+  "freeze": "f608a02b83070f05fe43da5164cccd9bfc274d2a",
+  "regrade_reducer_24p": "SU5-MARGINAL",
+  "track": "24P"
+ },
+ "verdict": {
+  "dynamics": "REAL-HMC-INTEGRATION-DEFECT",
+  "overall": "AMENDED",
+  "procedural": "GRADE-NEUTRAL",
+  "radial": "PHYSICAL-TAIL-OVERLAP",
+  "strategy": "(d)"
+ }
+}

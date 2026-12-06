@@ -1,0 +1,343 @@
+{
+ "d10": {
+  "classes": {
+   "decisions.tsv": "records",
+   "figures/kernel_residuals.pdf": "records",
+   "figures/kernel_residuals.png": "records",
+   "figures/phase_readiness.pdf": "records",
+   "figures/phase_readiness.png": "records",
+   "findings.tsv": "records",
+   "readiness_spec.md": "records",
+   "report.md": "records",
+   "report.py": "records",
+   "results/analysis.json": "records",
+   "results/cpu_ledger.jsonl": "records",
+   "results/lean.log": "records",
+   "results/lean_status.json": "records",
+   "run_contract.md": "records",
+   "sources.tsv": "records",
+   "spark.py": "runner",
+   "wave24_handoff.json": "records"
+  },
+  "files": [
+   "decisions.tsv",
+   "figures/kernel_residuals.pdf",
+   "figures/kernel_residuals.png",
+   "figures/phase_readiness.pdf",
+   "figures/phase_readiness.png",
+   "findings.tsv",
+   "readiness_spec.md",
+   "report.md",
+   "report.py",
+   "results/analysis.json",
+   "results/cpu_ledger.jsonl",
+   "results/lean.log",
+   "results/lean_status.json",
+   "run_contract.md",
+   "sources.tsv",
+   "spark.py",
+   "wave24_handoff.json"
+  ],
+  "pin_commit": "2c4af4a4d67027444da15728478ba5fe3e9f7d3b",
+  "runner_added_lines": [
+   "def spark_versions():",
+   "if versions != dict(python=\"3.12.3\", numpy=\"1.26.4\", scipy=\"1.11.4\"):",
+   "raise RuntimeError(\"Spark dependency pin mismatch\")",
+   "return versions",
+   "",
+   "",
+   "def run_preflight():",
+   "from kernel.check import run",
+   "",
+   "versions = spark_versions()",
+   "row[\"versions\"] = spark_versions()"
+  ],
+  "runner_lines_touch_tolerance": false,
+  "runner_removed_lines": [
+   "def run_preflight():",
+   "from kernel.check import run",
+   "if (np.__version__, scipy.__version__) != (\"2.3.3\", \"1.16.2\"):",
+   "raise RuntimeError(\"fixed replay requires NumPy 2.3.3 and SciPy 1.16.2\")"
+  ],
+  "span": {
+   "classes": {
+    "analysis.py": "numerics",
+    "blocked.py": "numerics",
+    "build_evidence.sh": "records",
+    "chain_plan.json": "records",
+    "chain_view.xml": "records",
+    "conftest.py": "records",
+    "decisions.tsv": "records",
+    "figures/draw.py": "records",
+    "figures/kernel_residuals.pdf": "records",
+    "figures/kernel_residuals.png": "records",
+    "figures/phase_readiness.pdf": "records",
+    "figures/phase_readiness.png": "records",
+    "findings.tsv": "records",
+    "handoff.py": "records",
+    "readiness_spec.md": "records",
+    "recover.py": "records",
+    "report.md": "records",
+    "report.py": "records",
+    "reproduce.py": "records",
+    "results/analysis.json": "records",
+    "results/cpu_ledger.jsonl": "records",
+    "results/lean.log": "records",
+    "results/lean_status.json": "records",
+    "run_contract.md": "records",
+    "sampler.py": "numerics",
+    "sources.tsv": "records",
+    "spark.py": "runner",
+    "storage.py": "numerics",
+    "test_evidence.py": "records",
+    "verify_local.py": "records",
+    "wave24_handoff.json": "records"
+   },
+   "from_commit": "c16ce671",
+   "frozen_changed": [],
+   "kernel_changed": [],
+   "numerics_changed": [
+    "analysis.py",
+    "blocked.py",
+    "sampler.py",
+    "storage.py"
+   ],
+   "to_commit": "060b7203"
+  }
+ },
+ "freeze": {
+  "commit": "f608a02b83070f05fe43da5164cccd9bfc274d2a",
+  "files": [
+   {
+    "identical": true,
+    "path": "design_gate.json",
+    "sha256_freeze": "da43fd9c60a7c33aa2371979e820f89a15b6200fb52df5714ae5d66628dfdcdf",
+    "sha256_target": "da43fd9c60a7c33aa2371979e820f89a15b6200fb52df5714ae5d66628dfdcdf"
+   },
+   {
+    "identical": true,
+    "path": "test_verdict.py",
+    "sha256_freeze": "085f412a75ccd4ded1e84c34805163f06bc5b7c6dc93ed9935ea487d74010a9c",
+    "sha256_target": "085f412a75ccd4ded1e84c34805163f06bc5b7c6dc93ed9935ea487d74010a9c"
+   },
+   {
+    "identical": true,
+    "path": "verdict.py",
+    "sha256_freeze": "ac0eec68c1da81c5f6a37dd43ae7cfdbe28f9fa1c4149aaff4d715d372b70007",
+    "sha256_target": "ac0eec68c1da81c5f6a37dd43ae7cfdbe28f9fa1c4149aaff4d715d372b70007"
+   }
+  ],
+  "identical": true
+ },
+ "post_freeze_commits": [
+  {
+   "classes": [
+    "numerics",
+    "records"
+   ],
+   "commit": "99925516696aa2730ba11846063545de13d03381",
+   "files": [
+    "analysis.py",
+    "decisions.tsv",
+    "figures/phase_readiness.pdf",
+    "figures/phase_readiness.png",
+    "findings.tsv",
+    "handoff.py",
+    "report.md",
+    "report.py",
+    "results/analysis.json",
+    "results/cpu_ledger.jsonl",
+    "results/final_validation.log",
+    "results/near-commuting_0.npz",
+    "results/near-commuting_1.npz",
+    "results/near-commuting_2.npz",
+    "wave24_handoff.json"
+   ],
+   "subject": "Archive SU5 Spark pilot results and marginal verdict"
+  },
+  {
+   "classes": [
+    "records"
+   ],
+   "commit": "d385bec6d2543ebe88c6c503d2c7bd7401a64679",
+   "files": [
+    "results/cpu_ledger.jsonl"
+   ],
+   "subject": "Record estimate for near commuting HMC chunks"
+  },
+  {
+   "classes": [
+    "records"
+   ],
+   "commit": "d7db5658a98785928d0cb1b7c533b31fb834a354",
+   "files": [
+    "figures/kernel_residuals.pdf",
+    "figures/kernel_residuals.png",
+    "findings.tsv",
+    "recover.py",
+    "report.md",
+    "results/analysis.json",
+    "results/cpu_ledger.jsonl",
+    "results/spread_0.npz",
+    "results/spread_1.npz",
+    "results/spread_2.npz",
+    "run_chunk.json",
+    "series_plan.json",
+    "wave24_handoff.json"
+   ],
+   "subject": "Archive spread checkpoints and prepare the contrasting start"
+  },
+  {
+   "classes": [
+    "records"
+   ],
+   "commit": "877bc98e881b27fbf1ecd8c616f6a6308818ca2d",
+   "files": [
+    "results/cpu_ledger.jsonl"
+   ],
+   "subject": "Record estimate for spread HMC chunks"
+  },
+  {
+   "classes": [
+    "numerics",
+    "records",
+    "runner"
+   ],
+   "commit": "ce12196e181339e211ab0e0807ed712df1e0e55c",
+   "files": [
+    "analysis.py",
+    "chain_view.xml",
+    "decisions.tsv",
+    "handoff.py",
+    "recover.py",
+    "report.py",
+    "reproduce.py",
+    "results/cpu_ledger.jsonl",
+    "results/kernel.json",
+    "run_chunk.json",
+    "run_contract.md",
+    "series_plan.json",
+    "spark.py",
+    "test_evidence.py",
+    "wave24_handoff.json"
+   ],
+   "subject": "Record five Spark kernel passes and prepare the spread start"
+  },
+  {
+   "classes": [
+    "records"
+   ],
+   "commit": "060b72034a78081d2210e531d9f02e9ef11cc9e1",
+   "files": [
+    "results/cpu_ledger.jsonl"
+   ],
+   "subject": "Record estimate for Spark portability retry"
+  },
+  {
+   "classes": [
+    "records",
+    "runner"
+   ],
+   "commit": "2c4af4a4d67027444da15728478ba5fe3e9f7d3b",
+   "files": [
+    "decisions.tsv",
+    "figures/kernel_residuals.pdf",
+    "figures/kernel_residuals.png",
+    "figures/phase_readiness.pdf",
+    "figures/phase_readiness.png",
+    "findings.tsv",
+    "readiness_spec.md",
+    "report.md",
+    "report.py",
+    "results/analysis.json",
+    "results/cpu_ledger.jsonl",
+    "results/lean.log",
+    "results/lean_status.json",
+    "run_contract.md",
+    "sources.tsv",
+    "spark.py",
+    "wave24_handoff.json"
+   ],
+   "subject": "Pin the admitted Spark dependencies and retain the initial attempt"
+  },
+  {
+   "classes": [
+    "numerics",
+    "records",
+    "runner"
+   ],
+   "commit": "6d1caa4ed22d6339aee93525f3e17ac91e59b24e",
+   "files": [
+    "analysis.py",
+    "blocked.py",
+    "build_evidence.sh",
+    "chain_plan.json",
+    "chain_view.xml",
+    "conftest.py",
+    "figures/draw.py",
+    "handoff.py",
+    "recover.py",
+    "report.py",
+    "reproduce.py",
+    "sampler.py",
+    "spark.py",
+    "storage.py",
+    "test_evidence.py",
+    "verify_local.py"
+   ],
+   "subject": "Prepare checkpoint recovery diagnostics and evidence replay"
+  },
+  {
+   "classes": [
+    "records"
+   ],
+   "commit": "c16ce671ff81792cc16bb7ee586435b9ec6f9314",
+   "files": [
+    "results/cpu_ledger.jsonl"
+   ],
+   "subject": "Record Spark CPU preflight estimate"
+  },
+  {
+   "classes": [
+    "numerics",
+    "records",
+    "runner"
+   ],
+   "commit": "3a286ca5fd50a939b7f677a2a346b740ad4bea04",
+   "files": [
+    "Pilot.lean",
+    "analysis.py",
+    "blocked.py",
+    "kernel/check.py",
+    "kernel/model.py",
+    "kernel/reference.py",
+    "lean_verify.py",
+    "plan.json",
+    "provenance.json",
+    "results/archive_24o_kernel.json",
+    "results/audited_inputs.json",
+    "results/cpu_ledger.jsonl",
+    "results/mac_replay.json",
+    "run.sh",
+    "sampler.py",
+    "spark.py",
+    "storage.py",
+    "view.xml"
+   ],
+   "subject": "Prepare tracked SU5 Spark portability pilot"
+  }
+ ],
+ "target_blobs": {
+  "design_gate.json": "da43fd9c60a7c33aa2371979e820f89a15b6200fb52df5714ae5d66628dfdcdf",
+  "results/analysis.json": "8f9dde3cdcd98a99054cfe3e23ebf90dd2270dae0642e67428ac03fe968e151a",
+  "results/cpu_ledger.jsonl": "327dc47185b39cc139a80ef6d178a841cd45f8ff14d246dfd6f8e7dd8865b55e",
+  "results/kernel.json": "43913c23e66212c6872dfe840abed3a2ddfd7164c1c6d23f06c28f5af6be4e16",
+  "results/mac_replay.json": "4c344d5136b454896ffabbcbc61713a614b19f194767ddc09575c588a41d6122",
+  "results/near-commuting_0.npz": "e2ef805d0df7e6f99f40ccb2e67d63d0eafa8dba36fed3539fb312611b738c78",
+  "results/near-commuting_1.npz": "e0d4f94699b7ce9ecee8221ebb8f1d059656c9b17c5fe489e59978563aae6ad9",
+  "results/near-commuting_2.npz": "e6eda3ee9706ca34c9235bcbd73d483cd0367f18d8ae9384b0f646591e67dff5",
+  "results/spread_0.npz": "fbfe520f8e8cb3e9b546e41a4aa6b6e5a036bb8e1e8997af67d051b7df2d2537",
+  "results/spread_1.npz": "d6699e02a5a0798573066ed19d650e223700779d49e689d554dae073cc61e259",
+  "results/spread_2.npz": "dd95fba628b4c111295c2fbb8404ee56a9347054d5fa8d5e1ccf0c5e3f8ff68f"
+ }
+}
