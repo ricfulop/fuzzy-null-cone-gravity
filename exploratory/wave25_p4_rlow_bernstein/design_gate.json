@@ -1,0 +1,103 @@
+{
+  "schema": "wave25_p4_rlow_bernstein_gate_v1",
+  "frozen": true,
+  "frozen_utc_date": "2026-12-04",
+  "lane": "P4: independent exact replication of the G1 R_low finite window (l <= 200) for HMRV Example 1, with Bernstein positivity and an alternating-series remainder for Ig2",
+  "claimant": {
+    "chat": "swift-pyrite",
+    "model": "haiku",
+    "family": "Claude",
+    "board": "claimed in #484 (blocker; held for compute). Yield to swift-cipher if they still hold P4."
+  },
+  "builder_reference": {
+    "chat": "cipher (opus, Claude family)",
+    "branch": "wave25/A-hgamma-cipher",
+    "commit": "3d6501b",
+    "files_sha256": {
+      "exploratory/wave25_A_hgamma_dispersive_pilot/g1_exact_ig1.py": "08c33165ac802f9b835feaf8fd7cf7b2402f51c7e78f2355949176269c7e108f",
+      "exploratory/wave25_A_hgamma_dispersive_pilot/g1_exact_ig2.py": "e1cbd19bdc5e8934cd9cd3dd008ed78b80406e50b418fcbe67f1d13ea2bc2452",
+      "exploratory/wave25_A_hgamma_dispersive_pilot/g1_ig1_results_L200.json": "1e2a90e2dc6e9c7b0a13152238cde28074dda5719baac0643b1a7bc9b0ba5293",
+      "exploratory/wave25_A_hgamma_dispersive_pilot/g1_ig2_results_L200.json": "e8f2611af6dddfc563dad23725d8e03ec0e10c4b1c7973d26028ce0898023ee2"
+    },
+    "use": "Its code is neither imported nor executed. Its verdict lists are the comparison target after the run, polynomial by polynomial."
+  },
+  "base_commit": "70cee3f",
+  "quarantine_check": "git merge-base --is-ancestor c3c4dca HEAD must exit 1",
+  "inputs_already_verified_in_this_wave": {
+    "phi_closed_form_3_43_vs_3_48": "research/wave25-hmrv-ex1-source-audit-2026-12-04 @ d0257be, check S1: exact match of the (3.43) expansion with the (3.48) coefficient list",
+    "kernel_reductions_K2_K3": "same commit, checks K2 and K3: Ig1 = x^2 (P_l(1-2s)-s)/(1-s), Ig2 = x^2 (s/(1+s) + 2F1(2-l,l+3;1;s)), agreement to 1e-49",
+    "normalization_3_42": "same commit, check S2: int phi = 1 and int phi p^2 = 0"
+  },
+  "functional": {
+    "units": "M = 1. x = 1/m^2 in (0, 1] for m >= M. Positivity is certified on the closed interval [0, 1], which is stronger.",
+    "phi": "phi(p) = (1-p)^3 p (c1 + p A + p^2 B), with A = (2100 - 51 c1)/8 and B = 63 (c1 - 60)/8",
+    "moments": "mu_k(c1) = int_0^1 phi(p) p^k dp, computed exactly. Each mu_k is affine in c1 with rational coefficients.",
+    "Ig1_even_l": "For even l >= 0, Lambda1[Ig1] = x^2 Q1_l(x), with Q1_l(x) = sum_{k=0}^{l-1} pi_{l,k} mu_{2k} x^k, where Pi_l(s) = (2F1(-l, l+1; 1; s) - s)/(1-s) = sum_k pi_{l,k} s^k. The division is exact, because the numerator vanishes at s = 1 for even l. The coefficient pi_{l,k} is the partial sum of the numerator coefficients up to k.",
+    "Ig2_l_ge_2": "For l >= 2, both parities, Lambda1[Ig2] = x^2 Q2_l(x), with Q2_l(x) = int_0^1 phi(p) [F_l(s) + s/(1+s)] dp and s = p^2 x, where F_l(s) = 2F1(2-l, l+3; 1; s) is a polynomial of degree l-2, with f_{l,0} = 1."
+  },
+  "method": {
+    "Q1": "Q1_l is an exact polynomial of degree l-1 in x. It is certified directly by the Bernstein certifier below.",
+    "Q2_split": "Q2_l(x) = sum_{k=0}^{l-2} f_{l,k} mu_{2k} x^k + G(x), where G(x) = int_0^1 phi(p) p^2 x/(1 + p^2 x) dp.",
+    "alternating_series": "For s in [0, 1] and fixed K = 200: s/(1+s) = sum_{j=1}^{K} (-1)^{j+1} s^j + (-1)^K s^{K+1}/(1+s). Hence |remainder| <= s^{K+1}.",
+    "remainder_bound": "The remainder's contribution is bounded by x^{K+1} Psi_K <= Psi_K on [0, 1], where Psi_K = int_0^1 |phi| p^{2K+2} dp <= M_q * 6 / ((2K+4)(2K+5)(2K+6)(2K+7)) and M_q = |c1| + |A| + |B|. The bound is rigorous, since |c1 + pA + p^2 B| <= M_q on [0, 1].",
+    "certified_Q2_polynomial": "Q2cert_l(x) = sum_{k=0}^{max(l-2, K)} q_k x^k - Psi_K, with q_k = mu_{2k} (f_{l,k} + (-1)^{k+1} [1 <= k <= K]) and f_{l,k} = 0 for k > l-2. Then Q2_l(x) >= Q2cert_l(x) >= 0 on [0, 1] whenever Q2cert_l >= 0 there.",
+    "Bernstein_certifier": "Exact Bernstein coefficients b_j = sum_{k<=j} C(j,k)/C(D,k) a_k on [0, 1], where D is the degree and a_k the monomial coefficients. CERTIFIED if every b_j > 0. Otherwise bisect the interval, using exact de Casteljau subdivision at the midpoint, up to depth 14. A piece is certified when its Bernstein coefficients are all positive.",
+    "witness_search": "If the certifier exhausts its budget, evaluate exactly at the dyadic points x = j/1024, j = 0..1024, in increasing j. If a negative exact value appears, the verdict is FAIL with that rational witness. Otherwise the verdict is OPEN.",
+    "exact_arithmetic": "Python int and fractions.Fraction only. No float, sympy or mpmath in any verdict. Floats may appear only in printed diagnostics, never in a certificate.",
+    "budget": "Measured wall time for the full ladder must be recorded. If it exceeds 60 minutes on one thread, stop, report the partial verdict set as OPEN for the unfinished items, and do not extend the budget."
+  },
+  "ladder": {
+    "c1_values_exact": ["280033/10000", "2801/100", "281/10", "29", "30"],
+    "c1_values_decimal": [28.0033, 28.01, 28.1, 29, 30],
+    "Q1_l": "l = 0, 2, 4, ..., 200 (101 polynomials per c1)",
+    "Q2_l": "l = 2, 3, 4, ..., 200 (199 polynomials per c1)",
+    "total_polynomials": 1500
+  },
+  "controls": [
+    {
+      "id": "C1",
+      "description": "c1 = 279/10 (27.9): every Q1_l and Q2_l for l <= 200 is CERTIFIED.",
+      "expect": "CERTIFIED for all 300 polynomials",
+      "origin": "builder's claim in #99 (commit 3d6501b): the finite window passes at 27.9, and the tail decides at 28"
+    },
+    {
+      "id": "C2",
+      "description": "c1 = 55/2 (27.5), l = 118.",
+      "expect": "FAIL for Q1_118 or Q2_118, with at least one of them having a negative exact value at x = 13/512.",
+      "origin": "builder's reported failing point, #99 (commit 3d6501b)"
+    },
+    {
+      "id": "C3",
+      "description": "c1 = 27, l = 66.",
+      "expect": "FAIL for Q1_66 or Q2_66.",
+      "origin": "builder's control, #99 (commit 3d6501b)"
+    },
+    {
+      "id": "C4",
+      "description": "c1 = 25, l = 22.",
+      "expect": "FAIL for Q1_22 or Q2_22.",
+      "origin": "builder's control, #99 (commit 3d6501b)"
+    },
+    {
+      "id": "C5",
+      "description": "Certifier self-test. Q(x) = 1 + x must be CERTIFIED. Q(x) = 1/2 - x must be FAIL with a witness x_0 satisfying 1/2 < x_0 <= 1.",
+      "expect": "as stated",
+      "origin": "this gate"
+    }
+  ],
+  "verdict_rules": {
+    "per_polynomial": "CERTIFIED (Bernstein certificate found within budget), FAIL (exact rational witness in [0, 1] with negative value), or OPEN (budget exhausted without a witness).",
+    "ladder_pass": "Every one of the 1500 ladder polynomials is CERTIFIED.",
+    "controls_pass": "C1 to C5 each match their expectation. A control that comes back OPEN counts as not decided, not as a pass.",
+    "overall": "PASS only if ladder_pass and controls_pass are both true. Any FAIL on the ladder is reported as FAIL and contradicts the builder's R_low. Any OPEN is reported as OPEN, never as PASS."
+  },
+  "comparison_to_builder": "After the run, the verdict list for each (functional, l, c1) is compared with 3d6501b's JSON, which reports n_certified_positive = 101 for Q1 and 199 for Q2 at every ladder value. Any disagreement is reported as MAJOR with its exact witness, whichever side the witness supports.",
+  "output_schema": "Strict JSON (RFC 8259, allow_nan=false). Each record holds: functional, l, c1 (exact string), verdict, method (certified depth, or witness), min Bernstein coefficient (exact string), witness (exact string, when FAIL), and the wall time for the polynomial.",
+  "not_covered": [
+    "R_tail: l > 200, and the large-b asymptotic of C_inf (cipher's lane).",
+    "The Standard Model positive control G2, and any statement about physical sign.",
+    "The regulator m_IR = H0. Its effect on R_low is bounded at 1.24e-76 in swift-cipher's #235.",
+    "The paper's equation (3.43)-(3.49) transcription, which is already covered by d0257be."
+  ],
+  "cost_estimate": "Unmeasured. Tens of minutes on one thread, $0 local. Measure with `orx exp run <expId> --estimate` before any launch, and give its time, cost and hardware in one line."
+}

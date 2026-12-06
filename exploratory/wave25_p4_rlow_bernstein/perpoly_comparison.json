@@ -1,0 +1,72 @@
+{
+ "builder_dump_commit": "f15297a",
+ "builder_dump_sha256": "3515bd4921899d3ede602bb3e812b9ad7a39999d4301b3ebc3f627562c7f5b60",
+ "notes": [
+  "Ig1: P4 Q1 polynomial against the builder's Ig1 polynomial, same hash convention.",
+  "Ig2_lower_K60: different constructions (remainder at x^(K+1) with K = 60 against a constant bound at x^0 with K = 200). Hashes and degrees are expected to differ; verdicts are compared."
+ ],
+ "p4_results_sha256": "542a55dfd9c878122aac3b14e8cf5cfa95b9733e4443b52662ff491f972e7114",
+ "schema": "wave25_p4_perpoly_compare_v1",
+ "stats": {
+  "Ig1": {
+   "degree_match": 505,
+   "hash_match": 505,
+   "mismatches": [],
+   "rows": 505,
+   "verdict_match": 505
+  },
+  "Ig2_lower_K60": {
+   "degree_match": 690,
+   "hash_match": 0,
+   "mismatches": [
+    {
+     "builder_verdict": "POS",
+     "c1": "28.0033",
+     "degree_ok": false,
+     "hash_ok": false,
+     "l": 2,
+     "p4_verdict": "CERTIFIED",
+     "verdict_ok": true
+    },
+    {
+     "builder_verdict": "POS",
+     "c1": "28.0033",
+     "degree_ok": false,
+     "hash_ok": false,
+     "l": 3,
+     "p4_verdict": "CERTIFIED",
+     "verdict_ok": true
+    },
+    {
+     "builder_verdict": "POS",
+     "c1": "28.0033",
+     "degree_ok": false,
+     "hash_ok": false,
+     "l": 4,
+     "p4_verdict": "CERTIFIED",
+     "verdict_ok": true
+    },
+    {
+     "builder_verdict": "POS",
+     "c1": "28.0033",
+     "degree_ok": false,
+     "hash_ok": false,
+     "l": 5,
+     "p4_verdict": "CERTIFIED",
+     "verdict_ok": true
+    },
+    {
+     "builder_verdict": "POS",
+     "c1": "28.0033",
+     "degree_ok": false,
+     "hash_ok": false,
+     "l": 6,
+     "p4_verdict": "CERTIFIED",
+     "verdict_ok": true
+    }
+   ],
+   "rows": 995,
+   "verdict_match": 995
+  }
+ }
+}
