@@ -1,0 +1,64 @@
+{
+  "budget": {
+    "caps_pass": true,
+    "hard_cap_seconds": 3600,
+    "stage_cpu_seconds": {
+      "kernel_checks": 10.892183,
+      "su2_control": 126.80390000000001,
+      "su3_reality_and_ref": 54.07800499999999,
+      "su4_flow": 1746.65857
+    },
+    "total_cpu_seconds": 1938.442796
+  },
+  "grades": {
+    "jacobian_fd_check": "PASS",
+    "kernel_cross_check": "PASS",
+    "negative_controls": "PASS",
+    "su2_zero_bias_control": "PASS",
+    "su3_real_invariance_obstruction": "FAIL",
+    "su4_cauchy_ward": "PASS",
+    "su4_dgx_cost_feasibility": "PASS",
+    "su4_efficiency_vs_reweight": "FAIL",
+    "su4_flow_stability": "PASS",
+    "su4_jacobian_phase": "PASS",
+    "su4_mobility_and_starts": "FAIL",
+    "su4_phase_improvement": "NEUTRAL"
+  },
+  "headlines": {
+    "su2_Tmax_abs_logdet_j": 2.826973144008767,
+    "su2_Tmax_ward_rw": 54.64143591935374,
+    "su2_Tmax_ward_se": 0.9696657886646194,
+    "su3_max_im_z_flowed": 1.4311272426769322e-13,
+    "su3_t0_avg_sign": 0.66625,
+    "su3_t0_avg_sign_se": 0.16888222333076636,
+    "su3_t0_ward_rw": 143.3956010997277,
+    "su4_best_T": 0.0022,
+    "su4_best_T_action_phase_re": 0.7691589560782889,
+    "su4_best_T_efficiency_ratio": 0.04283358659206594,
+    "su4_best_T_jac_phase_re": 0.9998504052757325,
+    "su4_best_T_phase_diff_z": 2.0180309922793187,
+    "su4_best_T_phase_re": 0.7808898078620855,
+    "su4_best_T_phase_se": 0.06323511207752879,
+    "su4_best_T_ward_rw": 262.61944253547074,
+    "su4_best_T_ward_se": 7.815300028396072,
+    "su4_empirical_sweep_cost_ratio": 47.37164982277964,
+    "su4_fitted_D_exponent": 2.8166550014339897,
+    "su4_flow_jac_cpu_sec": 2.2103916500000054,
+    "su4_t0_ref_phase_re": 0.5023734872949454,
+    "su4_t0_ref_phase_se": 0.16576982041116908,
+    "su4_tempered_t0_phase_re": 0.5481990504578633,
+    "su4_tempered_t0_phase_se": 0.059034127208254496,
+    "su5_projected_cpu_sec": 7.840033841026757,
+    "su5_projected_dgx_sec": 0.5226689227351171
+  },
+  "host": {
+    "estimated_peak_rss_mb": 512.0,
+    "load1_at_start": 16.9814453125,
+    "machine": "arm64",
+    "mem_available_mb_at_start": null,
+    "peak_rss_mb": 484.890625,
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.7"
+  },
+  "verdict": "HF-INCOMPLETE"
+}
