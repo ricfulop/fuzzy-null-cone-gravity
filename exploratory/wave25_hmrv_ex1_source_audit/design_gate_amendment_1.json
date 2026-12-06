@@ -1,0 +1,30 @@
+{
+  "schema": "wave25_hmrv_ex1_source_audit_gate_amendment_v1",
+  "amends": "design_gate.json (commit 5da058f)",
+  "amendment_index": 1,
+  "committed_before_any_E1_numerics": true,
+  "frozen_utc_date": "2026-12-04",
+  "reason": "Under the frozen pointwise E1 criterion, |I - S - E| <= 0.25 |E|, a 7% error in h(1) (h(1) -> h(1) + 10) would pass. Its own mutation control required it to fail. Writing the amendment before any E1 run keeps the change visible.",
+  "changes": {
+    "E1_primary": {
+      "statistic": "Fit R(b) = I(b) - S(b) on b in [250, 750] (200 uniform points) to the basis {cos(b - pi/4), sin(b - pi/4)} x {b^-9/2, b^-11/2} by least squares, for c1 in {28.5, 31}. Denote the fitted cos-coefficient at b^-9/2 by a_fit and the sin-coefficient by s_fit.",
+      "prediction": "a_pred = 6 h(1) sqrt(2/pi), with h(1) = c1 + A(c1) + B(c1) computed exactly from the closed form (3.43) at p = 1, which equals 5 c1/2 - 210. Also s_pred = 0.",
+      "accept": "For both c1: |a_fit - a_pred| <= 0.02 |a_pred| and |s_fit| <= 0.02 |a_pred|."
+    },
+    "E1_secondary_pointwise": {
+      "statement": "The frozen pointwise rule is kept as a sanity check. For c1 in {28.5, 31} and b in {250, 500, 750}: |I - S - E| <= 0.25 |E|, with E(b) = 6 h(1) sqrt(2/pi) b^-9/2 cos(b - pi/4).",
+      "accept": "Must hold at all six grid points."
+    },
+    "E1_mutation_controls": {
+      "M8_h1_shift": "Replace a_pred by 6 (h(1) + 10) sqrt(2/pi). The primary rule must FAIL. Expected deviation about 7 percent.",
+      "M9_prefactor_3": "Replace a_pred by 3 h(1) sqrt(2/pi). The primary rule must FAIL. Expected deviation 50 percent.",
+      "M10_null": "Replace a_pred by 0. The primary rule must FAIL.",
+      "pointwise_limitation": "M8 is expected to PASS the pointwise secondary rule. That is a known limit of a 25 percent tolerance, recorded here and not hidden."
+    }
+  },
+  "unchanged": [
+    "S1-S4 exact items, K1-K3 kernel checks, acceptance thresholds, and the list of text-level-only items in design_gate.json.",
+    "The grid c1 in {28.5, 31} and b in [250, 750]. None of the earlier run's values (c1 in {29, 30}, b in {100..1600}) is used for acceptance."
+  ],
+  "quadrature": "Composite Gauss-Legendre, 24 nodes per panel, 2000 panels on [0, 1] for the fit. 4000 panels on a subset, as a convergence check. Double precision. Predicted quadrature noise is far below the 2 percent tolerance; the run reports the measured value."
+}

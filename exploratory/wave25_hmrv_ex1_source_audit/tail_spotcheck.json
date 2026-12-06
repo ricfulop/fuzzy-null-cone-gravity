@@ -1,0 +1,120 @@
+{
+  "claims_under_test_from_337": {
+    "c1=28 first negative near b=176.5": null,
+    "c1=28.001 first negative near b=189.25": null,
+    "c1=28.002 first negative near b=208": null,
+    "c1=28.0033 min T near b=289.75 (cipher: 4.77e-5)": null
+  },
+  "fine_minimum_and_threshold_near_b289.75": {
+    "HMRV_delta_0.0033_gives_c1": 28.0033,
+    "c1=28.0033": {
+      "min_T_panels2000": 3.400230426651077e-05,
+      "min_T_panels4000": 3.400234927414879e-05,
+      "min_b_panels2000": 289.7639999999985,
+      "min_b_panels4000": 289.7639999999985
+    },
+    "c1=28.0034": {
+      "min_T_panels2000": 0.0009712761492799011,
+      "min_b_panels2000": 289.7639999999985
+    },
+    "c1_star_where_min_T_is_zero_linear": 28.003296372212407,
+    "margin_in_c1_at_0.0033": 3.627787592108689e-06,
+    "slope_dT_dc1_numeric": 9.372738450155747
+  },
+  "large_b_sanity_b3000_c1_28.0033": {
+    "T": 0.03411509410766904,
+    "leading_75_c1_minus_28_over_8": 0.03093749999999451
+  },
+  "quadrature": "composite Gauss-Legendre, 24 nodes, 2000 panels, double precision",
+  "scan_150_350": {
+    "28.0": {
+      "first_negative_b_on_scan": 176.5,
+      "n_negative_on_scan": 133,
+      "refined_min_T": -0.030895992800304806,
+      "refined_min_b": 289.76499999999953,
+      "scan_min_T": -0.03088234318014462,
+      "scan_min_b": 289.75,
+      "scan_step": 0.25
+    },
+    "28.001": {
+      "first_negative_b_on_scan": 189.25,
+      "n_negative_on_scan": 97,
+      "refined_min_T": -0.02152325454417572,
+      "refined_min_b": 289.76499999999953,
+      "scan_min_T": -0.021509605046781205,
+      "scan_min_b": 289.75,
+      "scan_step": 0.25
+    },
+    "28.002": {
+      "first_negative_b_on_scan": 208.0,
+      "n_negative_on_scan": 70,
+      "refined_min_T": -0.012150516207757457,
+      "refined_min_b": 289.76499999999953,
+      "scan_min_T": -0.0121368669017142,
+      "scan_min_b": 289.75,
+      "scan_step": 0.25
+    },
+    "28.0033": {
+      "first_negative_b_on_scan": null,
+      "n_negative_on_scan": 0,
+      "refined_min_T": 3.4043564711967725e-05,
+      "refined_min_b": 289.76499999999953,
+      "scan_min_T": 4.769272234631149e-05,
+      "scan_min_b": 289.75,
+      "scan_step": 0.25
+    }
+  },
+  "schema": "wave25_tail_spotcheck_v1",
+  "scope": "independent quadrature spot check of cipher #337 numbers; NOT a gated audit",
+  "three_term_endpoint_scaling_POST_HOC_c1_28.0033": {
+    "c1": 28.0033,
+    "c13_coefficient_I": 28361.17699762553,
+    "empirical_power_of_b_between_consecutive_points": [
+      0.16825848655655218,
+      -3.5871577730599293,
+      -4.38007178381554,
+      -6.213906364908861
+    ],
+    "rows": [
+      {
+        "analytic_c13_term_T": -6.844077084936641e-05,
+        "b": 200.0,
+        "residual_after_three_terms_T": -3.0377469764419907e-05,
+        "residual_after_two_terms_T": -9.881824061378636e-05
+      },
+      {
+        "analytic_c13_term_T": 6.836109938012023e-05,
+        "b": 289.75,
+        "residual_after_three_terms_T": 3.2332561427039774e-05,
+        "residual_after_two_terms_T": 0.00010069366080717179
+      },
+      {
+        "analytic_c13_term_T": -2.1561838570317798e-05,
+        "b": 400.0,
+        "residual_after_three_terms_T": -1.0169671494406063e-05,
+        "residual_after_two_terms_T": -3.173151006471975e-05
+      },
+      {
+        "analytic_c13_term_T": -3.619186380032066e-06,
+        "b": 600.0,
+        "residual_after_three_terms_T": -1.721926339154356e-06,
+        "residual_after_two_terms_T": -5.3411127191871355e-06
+      },
+      {
+        "analytic_c13_term_T": 6.174124855054928e-07,
+        "b": 800.0,
+        "residual_after_three_terms_T": 2.88175435771143e-07,
+        "residual_after_two_terms_T": 9.05587921276596e-07
+      }
+    ]
+  },
+  "two_term_check_b289.75_c1_28.0033": {
+    "b": 289.75,
+    "c1": 28.0033,
+    "endpoint_leading_plus_sine_T": -0.13602318236071417,
+    "exact_T": 4.769272234631149e-05,
+    "leading_75_c1_minus_28_over_8": 0.03093749999999451,
+    "mellin_part_T": 0.1359701814222533,
+    "two_term_residual_T": 0.00010069366080717355
+  }
+}

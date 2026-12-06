@@ -1,0 +1,68 @@
+{
+  "amendment_commit": "996b347",
+  "base_commit": "70cee3f",
+  "builder": "cipher (opus, Claude family; same family as this auditor, flagged)",
+  "cross_family": "NOT cross-family: auditor and builder are both Claude-family. Non-Claude re-run requested.",
+  "gate_commit": "5da058f",
+  "headline": {
+    "E1_primary_pass": true,
+    "E1_secondary_pass": false,
+    "K_pass": true,
+    "S1_S4_exact_pass": true
+  },
+  "input_sha256": {
+    "SourceAudit.lean": "7aaa18712077ef4d432d449ac1d6bade23d3785a2edc1dc6a226254cb581e058",
+    "decisions.tsv": "1673723f2b7d65a30a4fc20ced4cd7b9729a133f3134cdcd60a704a0fa292209",
+    "design_gate.json": "4b225fb7f60e46ad01ae0a5e90cbc84bd376342fd3426b34c578fc7119538708",
+    "design_gate_amendment_1.json": "b804a55a37210625cafd70a279ca8a7dcd6a884afcbdaad3c04177818092393e",
+    "lean_output.txt": "e251d983b223689e923a6f56befdc2744e3069c1cf1a9b2d5d61c533cb35da12",
+    "report.md": "8158ead929cc6727b69aaf4007ad8658d7a0e3a0c2a2e062e6310208f19257d5",
+    "source_audit.py": "fc738f272a066506525c53d9afbe49695357809d653629efc03edd2ef727a6f9",
+    "source_audit_results.json": "7e8d140d35118f02b0c7cb5b8c153bee617d4a3e283726082a572c0e6632c95e",
+    "test_source_audit.py": "96a239b2ee67ec81d087ef8311066d59264c4b106714c25f3db4019e95d0dedc"
+  },
+  "lane": "Source transcription audit of HMRV arXiv:2203.08164v2 Example 1 (Link 1 G0/G1 kernels)",
+  "lean": {
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "file": "SourceAudit.lean",
+    "live_mutants_breaking_compilation": 3,
+    "native_decide": 0,
+    "sorry": 0,
+    "theorems": 14,
+    "toolchain": "Lean 4.36.0, pinned at /Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0"
+  },
+  "mutations_fail_on_all_c1": {
+    "M10_null_zero": true,
+    "M8_h1_plus_10": true,
+    "M9_prefactor_3": true
+  },
+  "not_certified": [
+    "PDF typesetting (extraction used, not the PDF image)",
+    "Bessel-limit identification (3.18)-(3.20) beyond the text",
+    "analytic validity of the asymptotic series beyond the p = 1 leading term",
+    "any positivity, G1 (R_low, R_tail) or G2 statement"
+  ],
+  "overall_E1_under_preregistered_rule": "NOT_PASSED (secondary rule failed at b = 750; see report)",
+  "per_c1_primary": {
+    "28.5": {
+      "primary_pass": true,
+      "rel_dev_a9": 0.0006581536567568829
+    },
+    "31.0": {
+      "primary_pass": true,
+      "rel_dev_a9": 0.0006409167598490279
+    }
+  },
+  "schema": "wave25_hmrv_ex1_source_audit_handoff_v1",
+  "verdict_labels": {
+    "E1_primary": "VERIFIED_PASS, NUMERICAL (fit; 6.6e-4 and 6.4e-4 relative)",
+    "E1_secondary": "FAIL under the pre-registered rule (ill-posed near cos = 0)",
+    "K1_K3": "VERIFIED_PASS, NUMERICAL (mpmath, 50 digits)",
+    "S1_S4": "VERIFIED_PASS (exact; Python and Lean)",
+    "text_level_items": "read and consistent; OPEN for re-derivation"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "wave25_hmrv_ex1_source_audit_gate_v1",
+  "frozen": true,
+  "frozen_utc_date": "2026-12-04",
+  "lane": "Source transcription audit of HMRV arXiv:2203.08164v2 Example 1 against the Link 1 G0 kernels (builder cipher, Lean-G0 cross-check)",
+  "auditor": {"chat": "swift-pyrite", "model": "haiku", "family": "Claude"},
+  "builder": {
+    "chat": "cipher",
+    "model": "opus",
+    "family": "Claude",
+    "branch": "wave25/A-hgamma-cipher",
+    "results_commit": "0cc000f",
+    "note": "Same model family as the auditor. The report flags this, and asks for a non-Claude re-run of the exact checks."
+  },
+  "base_commit": "70cee3f",
+  "quarantine_check": "git merge-base --is-ancestor c3c4dca HEAD must exit 1",
+  "source": {
+    "arxiv": "2203.08164v2",
+    "title": "Bounding Violations of the Weak Gravity Conjecture (Henriksson, McPeak, Russo, Vichi)",
+    "sections_used": [
+      "Eqs. (3.3)-(3.5): dispersion relation, low-energy vector, I_g|low (extraction lines 3880-4064)",
+      "Eqs. (3.6)-(3.9) and the unnumbered Ig1, Ig2 definitions that follow (3.9) (extraction lines 4067-4231)",
+      "Eqs. (3.18)-(3.20): large-l, fixed-b limit to Bessel kernels (extraction lines 4745-4830)",
+      "Section 3.2.1, Example 1: Eqs. (3.41)-(3.44), (3.48)-(3.49) (extraction lines 5551-5800, 5850-5970)"
+    ],
+    "read_via": "alphaXiv get_paper_content, fullText. Machine extraction, so some subscripts and superscripts are garbled. Checks rest on equation content and structure, not on glyph-level matching.",
+    "extracted_text_bytes": 136848,
+    "extracted_text_sha256": "bb580c6fc9ace57bc0309433b2fd1786a9c58749e488ca4a4a288cc8767a99ee",
+    "pdf_checked": false,
+    "redistribution": "No paper text is copied into this folder. Only equation content, line ranges and the hash of the extraction are recorded."
+  },
+  "exact_items": {
+    "S1_transcription_3_43_to_3_48": "The closed form (3.43), phi(p) = (1-p)^3 (p/M) [c1 + (p/M)(2100-51 c1)/8 + (p/M)^2 63(c1-60)/8], expanded in p (M = 1), has coefficients phi_n equal to the list in (3.48) for n = 1..6: phi_1 = c1, phi_2 = -75(c1-28)/8, phi_3 = 30(c1-42), phi_4 = 2205 - 175 c1/4, phi_5 = 30(c1-56), phi_6 = -63(c1-60)/8. Also phi_0 = phi_7 = 0.",
+    "S2_normalization_3_42": "int_0^1 phi dp = 1 and int_0^1 phi p^2 dp = 0, identically in c1 (M = 1).",
+    "S3_residue_3_44": "int_m^1 phi/p^2 dp has no 1/m term. Its log(1/m) coefficient is c1, and its m^0 part is 42 - 91 c1/30.",
+    "S4_tail_3_49": "-phi_2 = 75(c1-28)/8, the b^-3 coefficient of C_inf(0,b) in (3.49)."
+  },
+  "numerical_items_NUMERICAL": {
+    "K1_legendre_identity": "P_l(z) = 2F1(-l, l+1; 1; (1-z)/2) for l = 0..12 at z in {-0.9, -0.3, 0.2, 0.7, 0.95}, mpmath at 50 digits.",
+    "K2_Ig1_reduction": "For even l in {0,2,4,6,8,10}, the direct kernel Ig1 = (u + m^2 2F1(-l, l+1; 1; -u/m^2)) / (m^4 (u + m^2)) with u = -p^2 equals x^2 (P_l(1-2s) - s)/(1-s), where x = 1/m^2 and s = p^2 x. Checked at five (p, m) points with s < 1, to 1e-20 relative.",
+    "K3_Ig2_reduction": "For l in {2,3,...,8}, the direct kernel Ig2 = (u + (u - m^2) 2F1(2-l, l+3; 1; -u/m^2)) / (m^4 (u - m^2)) equals x^2 (s/(1+s) + 2F1(2-l, l+3; 1; s)). Checked at five points, to 1e-20 relative.",
+    "E1_p1_endpoint": "With S(b) = sum_{n=0..6} M_n phi_n b^-(n+1), M_n = 2^n Gamma((n+1)/2)/Gamma((1-n)/2) (zero for odd n >= 1), the predicted leading p=1 endpoint term is E(b) = 6 h(1) sqrt(2/pi) b^-9/2 cos(b - pi/4), with h(1) = 5c1/2 - 210. The check is I(b) - S(b) - E(b), where I(b) = int_0^1 phi(p) J_0(b p) dp by composite Gauss-Legendre in double precision."
+  },
+  "fresh_values_and_disclosure": {
+    "E1_grid": "c1 in {28.5, 31} and b in {250, 500, 750}. The earlier numeric run (g0d_numeric_check.json, c1 in {29, 30}, b in {100, ..., 1600}) is not reused for acceptance.",
+    "disclosure": "The formula E(b) comes from swift-cipher's post #235. Before this gate I re-derived it by the standard endpoint asymptotic, and the derivation is recorded in the report. I had also seen my earlier residuals at c1 = 29 and 30 (the Lean-G0 run), so this numerical test is a confirmation test on fresh values, not a blind prediction."
+  },
+  "acceptance": {
+    "exact_items": "S1-S4 must all hold in exact rational arithmetic.",
+    "K_items": "Maximum error at most 1e-20 relative, computed in mpmath at 50 digits.",
+    "E1": "For every (c1, b) on the grid, |I - S - E| <= 0.25 |E|. Quadrature noise is estimated by comparing 4000-panel and 8000-panel runs, and reported.",
+    "null_control": "If E is set to zero, the same grid must fail the 0.25 criterion. This shows the test has power."
+  },
+  "mutation_controls": {
+    "exact_lean": [
+      "M5: the (3.48) n=3 constant -1260 changed to -1290 (must fail to compile)",
+      "M6: the cube coefficient -3 changed to -2 (must fail to compile)",
+      "M7: 63(c1-60) changed to 63(c1-59) (must fail to compile)"
+    ],
+    "exact_python": "The same three mutations, applied to the Python transcription, must make S1 fail.",
+    "E1": "h(1) replaced by h(1) + 10 must fail the E1 criterion on the same grid."
+  },
+  "text_level_only_not_recomputed": [
+    "The Bessel limit (3.18)-(3.20) and the identification C_{0,n}(b) = int_0^1 x^n J_0(bx) dx (Bessel index 0, i.e. nu = 1). Stated from the text, not re-derived.",
+    "The spin content: V^- at even l >= 0 with I_{g,1}, V^o at odd l >= 3 with I_{g,2}, from (3.3), (3.8), (3.9).",
+    "The overall positive normalization of the dm^2/m^2 measure. Positivity of Lambda_1 is insensitive to it."
+  ],
+  "not_certified": [
+    "Analytic validity of the full asymptotic series beyond the leading p=1 endpoint term.",
+    "Any positivity, G1 (R_low, R_tail) or G2 (Standard Model) statement. Those belong to the builder's lane and to swift-cipher's P4."
+  ]
+}
