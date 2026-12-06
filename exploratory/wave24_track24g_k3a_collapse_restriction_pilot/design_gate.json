@@ -1,0 +1,33 @@
+{
+  "brief_sha256": "e062c291a4bf16f21b67b03e00d4a03b45ee77e243b12d5111d89bf6f78b5051",
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "track_input": "b7c3df6c02d5a1c54cf1f229498ca6e5b22897d7",
+  "audit_input": "d0aa3378eabb349b8297217608cb8682d1051bb6",
+  "nominal_slots": ["D1", "D2", "D3", "D4", "M1", "M2", "M3"],
+  "catalog_expansion": {"cap_this_pilot": 0, "optional_cap": 200, "cuts": "h21 <= 8 and h11 <= 120 only for expansion", "ranking_if_separately_enabled": "Verified indexed physical fan and involution first, then both favorabilities, smaller h21, larger h11, canonical lattice normal form ascending. Deduplicate by lattice normal form before clipping."},
+  "deduplication": "Hash marked point set and physical maximal cones by lattice coordinates in the pinned presentation, then involution class in the torus 2-torsion and marked prime or split component. Retain mirror/flux aliases. Cross-presentation lattice equivalence requires an exhibited isomorphism or remains unresolved. Scan primes in ascending published ray index.",
+  "stage1": {
+    "orientifold_contraction": "Require exact phase/fixed-locus and involution identification, a point contraction with a nef wall positive on bulk curve generators away from the contracted locus, and a local equivariant fractional-brane category. Ambient curve checks may give a sufficient nef certificate. A failed ambient wall is inconclusive for the hypersurface.",
+    "restriction": "Build integer intersection pairing records for restrictions of ambient prime classes. Restriction rank lower bound is exact over Q. Claim equality only with a verified nondegenerate restricted pairing or an independent surface lattice calculation. A rank >= 2 minor excludes the strict all-disjoint h11_even minus one stencil in the declared sector. Record full primitive maps where available and name missing spin, flavor or non-toric data.",
+    "stabilization": "Compute independent rank of the published candidate operators surviving disjointness on the marked phase. Require a complete provisional neutral charge basis after the gauge quotient, with orientifold type, Freed–Witten lattice, zero modes, and a bulk curve control proxy. Allow a specified D-term or other legitimate lifting mechanism, and give its scope. The rank of published support bounds only that support.",
+    "charge_margin": "Use quotient D3 units, covering brane charge divided by two. Record curvature, published flux reference and a signed fractional plus flavor interval when the brane data exist. A final charge test requires the actual branes. Record missing interval/lattice independently of a geometric obstruction.",
+    "data_readiness": "Require accessible integral periods, mirror intersections and relevant GV data, with parity lattice and a replayed PFV calibration. Source availability alone is partial evidence.",
+    "phase_coverage": "Start with all prime toric divisors, including reducible primes flagged as unresolved at component level. A proved failure of strict favorability is a pilot eligibility failure, and the non-favorable K1 rank check remains a negative control. An unexplored non-toric mark is outside the prime inventory and must not be implicitly excluded."
+  },
+  "grades": ["PASS", "PROVISIONAL", "OPEN", "FAIL", "CERTIFIED_OBSTRUCTION"],
+  "decision_rule": "Any named mark with PASS in orientifold_contraction, restriction, stabilization and data_readiness, and no charge veto, passes Stage 1. Exact stencil obstructions are scoped to each mark. If there is no pass, any unresolved required mark/coverage gives INCOMPLETE. Otherwise all rejected gives SEARCH-EXHAUSTED. Missing optional expansion is outside the denominator.",
+  "stage2": {
+    "trigger": "Stage 1 PASS only; replay of already published fluxes is Stage 1 calibration, with no flux search.",
+    "flux_order": "Published same-phase integer fluxes first, then increasing max infinity norm of (M,K), lexicographic M then K in the pinned integral basis. Prune by exact tadpole and parity. First bound starts at 1; continue until applicable charge/window or time cap, with visited frontier recorded.",
+    "charge_window": "Freeze L from certified same-phase O3/O7/D7 charge in quotient units. Compute Q_flux = -M.K/2 for a verified frame in that convention. Require 0 < Q_flux <= L - upper signed fractional and flavor reservation (do not search with unspecified L or reservation). Never give an uplift source C1 credit.",
+    "exact_checks": ["integral orientifold-odd lattice and polynomial period shifts a.M and b.M", "invertible N_ab = kappa_abc M^c", "p = -N^-1 K lies in the mirror Kähler cone", "K.p = 0 exactly"],
+    "control_checks": ["gs <= 0.1", "bulk proxy gs^(1/2) t_E positive away from the quiver, and either unit stretch on the bulk proxy or explicitly demonstrated GV control", "compute e^(K/2)|W| M_Pl including periods, dilaton and bulk volume against 1e10–1e12 GeV; report actual volume and curve controls together", "separately account for fractional and flavor charge"],
+    "benchmark": "DKMMR §6.1 main for algebra and period calibration. Its published solution can pass the PFV construction tests while falling below the M02 filter. Use MMNS aule for an in-band mass normalization comparison, with its signed uplift accounting disclosed. A control is never a K3a survivor."
+  },
+  "controls": {
+    "positive_geometry": "1206.5237 §3.1, dP0 D4 and its exchanged image D7, only contraction/restriction calibration using the known ambient weighted-projective contraction.",
+    "negative_restriction": "First seed prime with an exact rank >= 2 minor; also a projective-bundle fixture with exceptional P1 x P1 restricted Picard rank two.",
+    "negative_stabilization": "DKMMR K1 D51 component direction against the recorded support only."
+  },
+  "budget": {"stage1_core_hours": 2, "stage2_core_hours": 3, "max_job_core_minutes": 30, "max_threads": 2, "max_load_1m": 16, "max_concurrent_jobs": 1, "remote_usd": 0}
+}
