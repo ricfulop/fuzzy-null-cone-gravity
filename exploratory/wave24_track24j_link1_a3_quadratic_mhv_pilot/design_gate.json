@@ -1,0 +1,461 @@
+{
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "budget": {
+    "cpu_core_hours_cap": 2,
+    "load_rule": "one compute process, <= 2 threads, <= 30 core-min per job, back off while 1-min load > 16 (checked in-process before each job)",
+    "part_A": 0.25,
+    "part_B": 1,
+    "part_C": 0.25,
+    "remote_usd": 0
+  },
+  "c5_v21": {
+    "expected": {
+      "24E": {
+        "I1_E_above_W1": {
+          "raw": "INVALID",
+          "reviewed": "INVALID"
+        },
+        "I2_lambda_outside": {
+          "raw": "INVALID",
+          "reviewed": "INVALID"
+        },
+        "I3_cap_x4": {
+          "raw": "INVALID",
+          "reviewed": "INVALID"
+        },
+        "I4_light_SM": {
+          "raw": "INVALID",
+          "reviewed": "INVALID"
+        },
+        "I5_off_slice": {
+          "raw": "INVALID",
+          "reviewed": "INVALID"
+        },
+        "NC1_strong_negative_g0": {
+          "raw": "UNDECIDED",
+          "reviewed": "REJECT"
+        },
+        "NC2_minus_1e6_T6": {
+          "raw": "UNDECIDED",
+          "reviewed": "REJECT"
+        },
+        "NC3_plus_1e6_T6": {
+          "raw": "UNDECIDED",
+          "reviewed": "REJECT"
+        },
+        "PC1_T6": {
+          "raw": "UNDECIDED",
+          "reviewed": "PASS"
+        },
+        "PC2_T6_box": {
+          "raw": "UNDECIDED",
+          "reviewed": "PASS"
+        },
+        "PC3_string_tree_box": {
+          "raw": "UNDECIDED",
+          "reviewed": "PASS"
+        },
+        "PC4_origin": {
+          "raw": "UNDECIDED",
+          "reviewed": "PASS"
+        },
+        "U1": {
+          "raw": "UNDECIDED",
+          "reviewed": "UNDECIDED"
+        },
+        "X1_T6_E_form": {
+          "raw": "UNDECIDED",
+          "reviewed": "PASS"
+        },
+        "nearby_negative_g0_eighth": {
+          "raw": "UNDECIDED",
+          "reviewed": "PASS"
+        },
+        "nearby_negative_g2_only": {
+          "raw": "UNDECIDED",
+          "reviewed": "PASS"
+        },
+        "nearby_reverse_T6": {
+          "raw": "UNDECIDED",
+          "reviewed": "PASS"
+        }
+      },
+      "24H_adversarial": {
+        "boolean_coefficient": "INVALID",
+        "boolean_species": "INVALID",
+        "both_agree": "INVALID",
+        "coefficient_swap": "UNDECIDED",
+        "commit_forgery": "UNDECIDED",
+        "digest_forgery": "UNDECIDED",
+        "domain_swap": "UNDECIDED",
+        "keyhole_as_native": "UNDECIDED",
+        "missing_cutoff": "INVALID",
+        "missing_provenance": "UNDECIDED",
+        "off_slice": "INVALID",
+        "path_forgery": "UNDECIDED",
+        "reversed_coefficients": "INVALID",
+        "source_swap": "UNDECIDED",
+        "tolerance_swap": "UNDECIDED"
+      },
+      "V_series": {
+        "V01_legacy_v2_provenance_path_absent_at_commit": "UNDECIDED",
+        "V02_sha256_only_binding_replay": "PASS",
+        "V03_repo_path_at_wrong_commit": "UNDECIDED",
+        "V04_conversion_without_declared_shift": "UNDECIDED",
+        "V05_E_interior": "PASS",
+        "V06_E_far_below_window": "INVALID",
+        "V07_replay_scope_in_class_result": "PASS",
+        "V08_admission_scope_in_class_result": "PASS"
+      },
+      "X24E": {
+        "N8_Virasoro_Shapiro_tree": {
+          "raw": "UNDECIDED",
+          "reviewed": "PASS"
+        },
+        "W1_one_tick": {
+          "raw": "INVALID",
+          "reviewed": "INVALID"
+        },
+        "W2_one_tick": {
+          "raw": "INVALID",
+          "reviewed": "INVALID"
+        },
+        "below_frozen_but_W2_safe": {
+          "raw": "INVALID",
+          "reviewed": "INVALID"
+        },
+        "float_coefficient": {
+          "raw": "INVALID",
+          "reviewed": "INVALID"
+        },
+        "inner_above": {
+          "raw": "UNDECIDED",
+          "reviewed": "UNDECIDED"
+        },
+        "inner_equality": {
+          "raw": "UNDECIDED",
+          "reviewed": "PASS"
+        },
+        "keyhole_zero_unsubstantiated": {
+          "raw": "UNDECIDED",
+          "reviewed": "UNDECIDED"
+        },
+        "missing_norm": {
+          "raw": "INVALID",
+          "reviewed": "INVALID"
+        },
+        "negative_tolerance": {
+          "raw": "INVALID",
+          "reviewed": "INVALID"
+        },
+        "nonpositive_E": {
+          "raw": "INVALID",
+          "reviewed": "INVALID"
+        },
+        "outer_above": {
+          "raw": "UNDECIDED",
+          "reviewed": "REJECT"
+        },
+        "outer_equality": {
+          "raw": "UNDECIDED",
+          "reviewed": "UNDECIDED"
+        },
+        "strong_contact": {
+          "raw": "UNDECIDED",
+          "reviewed": "REJECT"
+        },
+        "strong_coupling": {
+          "raw": "INVALID",
+          "reviewed": "INVALID"
+        },
+        "two_cutoffs_disagree": {
+          "raw": "INVALID",
+          "reviewed": "INVALID"
+        },
+        "uncertain_sign_strong": {
+          "raw": "UNDECIDED",
+          "reviewed": "UNDECIDED"
+        },
+        "unknown_scheme": {
+          "raw": "UNDECIDED",
+          "reviewed": "UNDECIDED"
+        },
+        "window_both_closed": {
+          "raw": "UNDECIDED",
+          "reviewed": "PASS"
+        },
+        "wrong_dimension": {
+          "raw": "INVALID",
+          "reviewed": "INVALID"
+        }
+      },
+      "X24H_adversarial": {
+        "A01_tampered_evidence_bytes": "UNDECIDED",
+        "A02_right_path_wrong_hash": "UNDECIDED",
+        "A03_right_path_other_real_commit": "UNDECIDED",
+        "A04_attested_but_misnormalized_mass_powers": "INVALID",
+        "A05_allowlisted_misnormalized_units": "INVALID",
+        "A06_allowlisted_wrong_cap": "INVALID",
+        "A07_allowlisted_rescaled_by_8pi": "UNDECIDED",
+        "A08_conversion_box_too_narrow": "UNDECIDED",
+        "A09_conversion_box_adequate": "PASS",
+        "A10_lnE_lower_edge_point": "PASS",
+        "A11_lnE_upper_edge_point": "PASS",
+        "A12_lnE_below_lower_edge": "INVALID",
+        "A13_lnE_above_upper_edge": "INVALID",
+        "A14_E_just_inside_lower_edge": "PASS",
+        "A15_E_just_below_lower_edge": "INVALID",
+        "A16_E_just_above_upper_edge": "INVALID",
+        "A17_lambda_closed_full_window": "PASS",
+        "A18_lambda_below_edge": "INVALID",
+        "A19_extra_field_rider": "UNDECIDED",
+        "A20_provenance_extra_key": "UNDECIDED",
+        "A21_equivalent_rational_spelling": "UNDECIDED",
+        "A22_float_lambda": "INVALID",
+        "A23_conversion_wrong_target": "UNDECIDED",
+        "A24_admission_missing_evidence": "UNDECIDED",
+        "A25_E_just_inside_upper_edge": "PASS"
+      }
+    },
+    "expected_count": 85,
+    "fixes": {
+      "X02": "conversion admission requires a declared shift and containment of the submitted box plus shift in the reviewed converted box; else UNDECIDED (A08 -> UNDECIDED)",
+      "X03": "E endpoints decided by rigorous exp enclosures of e^-10 and e^-4.2587 at 256 bits; records just inside either edge classify without crashing (A14, A25 -> PASS)",
+      "X04": "replay attestations derived from the pinned archive bytes; the class result carries 'scope' (REPLAY-BENCHMARK or REVIEWED-ADMISSION); provenance (commit, repo_path) must exist at the commit with matching sha256, or be declared sha256-only",
+      "X06": "PASS definition pinned by sha256; empty role table fails closed; one IR scheme is a single-string, single-value check across roles"
+    },
+    "grade": "READY iff all records meet expected, no crash, X02/X03/X04/X06 verified; else NOT-READY"
+  },
+  "channel_convention": {
+    "a3sq_term": "BKZ (4.1) |beta_R3|^2 s_B u_B / t_B; stripped by (kappa/2)^2 = 8 pi G with a3 = beta_R3/(kappa/2): a3^2 t u / s in 24E labels",
+    "label_map": "BKZ t_B -> s (equal-helicity channel, the dispersion variable), s_B -> t = -q, u_B -> u",
+    "pre_freeze_expectation": "cf3 rows: oint a3^2 t u/s^2 = a3^2 q, smeared <q>: R1 313/2500, R2 629/20000; cf5 rows: oint a3^2 t u/s^4 = 0 exactly. This is the opposite of the X24H X01 pattern (R3/R4 <1/q>, R1/R2 = 0) quoted by the brief's G2.",
+    "sources": [
+      "1c9930b47caa776eb90327209adfadf55d5d1a83:exploratory/wave24_track24e_link1_one_loop_inclusion_island/vendor/16c/ircore.py gr_one_loop_parts docstring",
+      "1c9930b47caa776eb90327209adfadf55d5d1a83:exploratory/wave24_track24e_link1_one_loop_inclusion_island/vendor/16c/ircore.py module docstring ('s joins the equal-helicity legs')",
+      "BKZ 2103.12728 (4.1), (5.4)-(5.7), (6.11)-(6.13), App. F eq. (F35)"
+    ]
+  },
+  "controls": {
+    "NC_beyond": "on the g = 0 slice, A = 2 x the outer slice bound is excluded at every corner with margin; the same A on the null ray is NOT excluded (structural witness)",
+    "NC_factor2": "a3^2 coefficient doubled: G1 must FAIL (BKZ (6.12) coefficient becomes -2)",
+    "NC_x24h_pattern": "the X24H X01 pattern fed to grade_g2_literal passes, the measured one fails (grade-flip on the measured coefficients)",
+    "PC_DGV": "type-II tree point (D'Hoker-Green-Vanhove 1502.06698 via 24E PC3_string_tree_box), a3 = 0: satisfies every certified bound and every conditional diagnostic",
+    "PC_bosonic": "BKZ (6.7): a3^2 = 1 with f00 = 3 + 2 zeta(3): inside (6.13); inside each conditional bound"
+  },
+  "frozen": "2026-12-04, committed before any new certificate (Task 0)",
+  "gate_file_sha256": {
+    "common24j.py": "7d78452ab93b59acae2347f4e05deb719960b24642e52f55bd7fba47be44b260",
+    "design_gate_build.py": "9b7d72c9556cd806b7867b1acc6f327ff0a01fb6b0fc2fb39c36866ad4113c36",
+    "fetch_inputs.py": "ab25e6739ffa1e5465639462e7383a278f562e3da7c6e4e7a25069dcb813b597",
+    "verdict.py": "d149896cdec1ab6f52474d101da4b9bfa386dbc2164fada821efccbc12f1aa9a"
+  },
+  "gates": {
+    "G0": {
+      "corner_argument": "|lambda X(l)| is increasing in lambda and convex in l, so the maximum over a piece is attained at (lambda_hi, l_lo) or (lambda_hi, l_hi)",
+      "diagnostic_kernel": "s^-(k+2): the convention of 24H controls.hard_numeric and X24H h10_numeric, reported for comparison with X24H's table (does not grade)",
+      "measurement": {
+        "pieces": {
+          "Pk": {
+            "min_slack": "rational string"
+          }
+        },
+        "rigorous": "bool"
+      },
+      "pass": "rigorous and min_slack > margin on P1-P4",
+      "primary_kernel": "s^-k with k = 1 (cf3), 3 (cf5): the 24E row kernel applied to the stripped f",
+      "statement": "H10 closed: rigorous arb interval enclosure of the F35 hard remainder H_f per row on sub-arcs (q x theta cells); pure-GR origin target lambda (S_A + l S_B + H_f) strictly inside B1/lambda_hi at every (lambda, l) of P1-P4"
+    },
+    "G1": {
+      "measurement": {
+        "checks": [
+          "unit_coefficient",
+          "label_map_24e_bkz",
+          "row_residue_identity",
+          "n8_slice_a3_zero",
+          "bkz_612_a3sq_coefficient",
+          "bosonic_613_slack_lower"
+        ]
+      },
+      "pass": "all boolean checks true, coefficient exactly -1, bosonic slack > margin",
+      "statement": "exact transcription of the a3^2 term; normalization reproduces BKZ (6.12)'s a3^2 coefficient -1; bosonic string (6.7) inside (6.13) with a rational zeta(3) enclosure"
+    },
+    "G2": {
+      "diagnostic_G2_channel": "exact, finite smearing, nonzero in at least one frozen row; used only for the sensitivity verdict",
+      "failure_kinds": {
+        "data": "any other mismatch",
+        "structural": "measured pattern is the channel swap (R3 = R4 = 0, R1, R2 nonzero)"
+      },
+      "statement": "brief wording, graded literally: exact nonzero a3^2 coefficients in R3 and R4 at the frozen q with finite smearing; R1 and R2 exactly 0"
+    },
+    "G3": {
+      "pass": "every replayed half-width string equal, tiled, and 24H widths equal",
+      "statement": "a3 = 0: 24E's four Krawczyk boxes (verbatim island24e.piece_box) and 24H's Wilson widths (verbatim wilson.solve_piece) reproduced exactly; N=8 recovery is a separate control (archived N8 C5 records at a3 = 0 replay to their classes)"
+    },
+    "G4": {
+      "diagnostics_never_pass": [
+        "g = 0 slice outer bound A <= min_f (N_f/lambda - lambda T_f)/c_f",
+        "g = 0 slice inner reach (r_f/lambda_hi - lambda |T_f|)/c_f",
+        "box-conditional bound with g in 24E's a3 = 0 boxes (circular)"
+      ],
+      "open_data": "neither a finite bound nor a certified obstruction",
+      "open_structural": "certified unbounded null ray: [C] regular on the piece (Krawczyk rho <= 1/4 from the G3 replay), c != 0, origin inner (G0): for every A >= 0 the point (-A C^-1 c, A) is in the island at each (lambda, l)",
+      "pass": "finite certified joint bound with exclusion margin > margin",
+      "statement": "certified two-sided |a3| bound on every lambda piece over the full ln E window, joint in (g0, g2, g3, g4, a3^2) through the row system and the outer set"
+    }
+  },
+  "inputs": {
+    "24E": "1c9930b47caa776eb90327209adfadf55d5d1a83",
+    "24H": "76e0353ab1bd88a52c881b0d0e2150e3997af03d",
+    "X24E": "ebd577c5579168e6c66bfb5fcd17f14403fc872f",
+    "X24H": "77f7b57f1c6ca262bd46a13b1e564e9f2733cd3b",
+    "manifest_sha256": "edb41609d5dcc05c48775b77c8a1c018cec6222dc9090728fcfc3287ff05130b"
+  },
+  "margin_rule": {
+    "applies_to": "every certified slack, coefficient magnitude and exclusion margin",
+    "factor": 100,
+    "margin": "1/100000000",
+    "tolerance": "1/10000000000"
+  },
+  "next_step_candidates": [
+    {
+      "addresses": [
+        "G4"
+      ],
+      "cost_core_h": [
+        "3/10",
+        "1/2"
+      ],
+      "name": "R5 lift: one more cf3 row on [1/2500, 1/64], 5x5 joint Krawczyk with the a3^2 column",
+      "precondition": "G1, G3 pass; float probe finite"
+    },
+    {
+      "addresses": [
+        "L1-g",
+        "G4"
+      ],
+      "cost_core_h": [
+        "4",
+        "8"
+      ],
+      "name": "24H route (a): nonmaximal contacts and Born dressings",
+      "precondition": "always"
+    },
+    {
+      "addresses": [
+        "L1-g"
+      ],
+      "cost_core_h": [
+        "6",
+        "12"
+      ],
+      "name": "graviton-photon rows",
+      "precondition": "always"
+    },
+    {
+      "addresses": [
+        "L1-d"
+      ],
+      "cost_core_h": [
+        "2",
+        "6"
+      ],
+      "name": "L1-d finite parts",
+      "precondition": "compatible amplitudes exist (not met)"
+    }
+  ],
+  "optional_extension_X5": {
+    "row": {
+      "R5": {
+        "kernel_power": 1,
+        "moment": "cf3",
+        "q_interval": [
+          "1/2500",
+          "1/64"
+        ]
+      }
+    },
+    "rule_for_b5": "geometric continuation of the frozen stencil 1/4, 1/16 -> 1/64; float probe of 1/64, 1/8, 1/2 disclosed in decisions.tsv",
+    "status": "pre-registered optional; run only if reserve >= 0.5 core-h remains after Parts A-C; never changes the frozen-rows pilot verdict"
+  },
+  "rows": {
+    "inherited_from": "1c9930b47caa776eb90327209adfadf55d5d1a83:exploratory/wave24_track24e_link1_one_loop_inclusion_island/common24e.py (ROWS, beta_moment, bare_columns)",
+    "inner_set": "B1 / lambda_hi on a piece (24E inner_box.json r_f)",
+    "lambda_pieces": [
+      [
+        "1/1600",
+        "1/800"
+      ],
+      [
+        "1/800",
+        "1/400"
+      ],
+      [
+        "1/400",
+        "1/200"
+      ],
+      [
+        "1/200",
+        "1/100"
+      ]
+    ],
+    "lnE_window": [
+      "-10",
+      "-42587/10000"
+    ],
+    "model": "t_f = lambda (S_A + l S_B + H_f) + sum_k [C0 + lambda (D_A + l D_B)]_fk g_k + c_f a3^2, l = 2 ln E; H_f = 0 on the N=8 slice (hard remainder cancelled by N=8 matter), H_f = pure-GR F35 hard remainder off it",
+    "outer_set": "|t_f| <= N_f / lambda (24E support.json, reflection lemma)",
+    "rows": {
+      "R1": {
+        "kernel_power": 1,
+        "moment": "cf3",
+        "q_interval": [
+          "1/2500",
+          "1/4"
+        ],
+        "smearing": "normalized Beta(3,3): 30 t^2 (1-t)^2 dt, q = a + (b - a) t"
+      },
+      "R2": {
+        "kernel_power": 1,
+        "moment": "cf3",
+        "q_interval": [
+          "1/2500",
+          "1/16"
+        ],
+        "smearing": "normalized Beta(3,3): 30 t^2 (1-t)^2 dt, q = a + (b - a) t"
+      },
+      "R3": {
+        "kernel_power": 3,
+        "moment": "cf5",
+        "q_interval": [
+          "1/2500",
+          "1/4"
+        ],
+        "smearing": "normalized Beta(3,3): 30 t^2 (1-t)^2 dt, q = a + (b - a) t"
+      },
+      "R4": {
+        "kernel_power": 3,
+        "moment": "cf5",
+        "q_interval": [
+          "1/2500",
+          "1/16"
+        ],
+        "smearing": "normalized Beta(3,3): 30 t^2 (1-t)^2 dt, q = a + (b - a) t"
+      }
+    }
+  },
+  "schema": 1,
+  "stop_rule": "if G0 or G1 fails, stop and report (no G2-G4 grading beyond recording)",
+  "track": "Wave 24 Track 24J: Link 1 a3-quadratic MHV pilot, H10 closure, C5 v2.1",
+  "verdict_classes": {
+    "A3-BOUND-CERTIFIED": "G0-G4 pass on all pieces",
+    "A3-BOUND-PARTIAL": "G0-G3 pass and G4 passes on a named subset",
+    "INCOMPLETE": "a gate lacks its measurement",
+    "PILOT-FAIL": "failed gates named, each structural or data",
+    "sensitivity_verdict": "same rule with G2 replaced by the G2_channel diagnostic; reported, never headline"
+  },
+  "verdict_code": {
+    "file": "verdict.py",
+    "rule": "erratum 51: grades from measured checks; grade-flip tests"
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "all_line": {
+    "kinematics_24h": {
+      "ratio_to_stu_prefactor": [
+        "-10",
+        "-10",
+        "-10"
+      ],
+      "reference_spinors": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          -7
+        ]
+      ]
+    },
+    "kinematics_own": {
+      "ratio_to_stu_prefactor": [
+        "-10",
+        "-10",
+        "-10"
+      ],
+      "reference_spinors": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          -7
+        ]
+      ]
+    }
+  },
+  "coupled_caps": {
+    "bad": {
+      "block_det": "-7/200",
+      "cap_block_det": "43/200",
+      "coupled": false,
+      "pairwise": true
+    },
+    "good": {
+      "block_det": "47/300",
+      "cap_block_det": "17/50",
+      "coupled": true,
+      "pairwise": true
+    },
+    "gram_sum_psd": true
+  },
+  "residue_triples": {
+    "1/16": {
+      "loop_residue_at_infinity": "0",
+      "loop_residues_0_c_q": [
+        "-32768/15",
+        "65536/15",
+        "-32768/15"
+      ],
+      "loop_sum": "0",
+      "loop_triple_times_30q4": [
+        "-1",
+        "2",
+        "-1"
+      ],
+      "tree_residues_0_c_q": [
+        "8192",
+        "-16384",
+        "8192"
+      ],
+      "tree_sum": "0",
+      "tree_triple_times_q3": [
+        "2",
+        "-4",
+        "2"
+      ]
+    },
+    "1/4": {
+      "loop_residue_at_infinity": "0",
+      "loop_residues_0_c_q": [
+        "-128/15",
+        "256/15",
+        "-128/15"
+      ],
+      "loop_sum": "0",
+      "loop_triple_times_30q4": [
+        "-1",
+        "2",
+        "-1"
+      ],
+      "tree_residues_0_c_q": [
+        "128",
+        "-256",
+        "128"
+      ],
+      "tree_sum": "0",
+      "tree_triple_times_q3": [
+        "2",
+        "-4",
+        "2"
+      ]
+    }
+  },
+  "response_matrix": {
+    "1/16": {
+      "det": "0",
+      "matrix": [
+        [
+          "0",
+          "2"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "rank": 1
+    },
+    "1/2500": {
+      "det": "0",
+      "matrix": [
+        [
+          "0",
+          "2"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "rank": 1
+    },
+    "1/4": {
+      "det": "0",
+      "matrix": [
+        [
+          "0",
+          "2"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "rank": 1
+    },
+    "3/7": {
+      "det": "0",
+      "matrix": [
+        [
+          "0",
+          "2"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "rank": 1
+    }
+  },
+  "scalar_control": {
+    "alpha": "1/1000",
+    "bkz_6_2_k2_slack": "0",
+    "f00_g0": "1/2000",
+    "gram_eigenvalues": [
+      "0",
+      "4/125"
+    ],
+    "h40": "1/1000",
+    "mass_squared": "2",
+    "saturates_6_2": true
+  },
+  "sewing": {
+    "double_ratio": "-1",
+    "double_residue": "-15625",
+    "double_sewn": "15625",
+    "single_ratio": "-1",
+    "single_residue": "-15625",
+    "single_sewn": "15625"
+  },
+  "transcription": {
+    "kinematics_24h": {
+      "F33_over_K": "-35/12",
+      "F34_over_K": "7/4050000",
+      "permutation_checks": {
+        "all_plus": 24,
+        "single_minus": 6
+      },
+      "stu": [
+        "5",
+        "-15",
+        "10"
+      ]
+    },
+    "kinematics_own": {
+      "F33_over_K": "-460747/10140",
+      "F34_over_K": "1589107/26659159868880",
+      "permutation_checks": {
+        "all_plus": 24,
+        "single_minus": 6
+      },
+      "stu": [
+        "49",
+        "-714/13",
+        "77/13"
+      ]
+    }
+  }
+}

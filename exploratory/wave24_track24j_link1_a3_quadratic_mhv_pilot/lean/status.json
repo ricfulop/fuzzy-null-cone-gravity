@@ -1,0 +1,164 @@
+{
+  "axioms": {
+    "Pilot24J.betaMean_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Pilot24J.bosonic_slack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Pilot24J.coeff_R1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Pilot24J.coeff_R2": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Pilot24J.flip_certified": [
+      "propext"
+    ],
+    "Pilot24J.flip_partial": [
+      "propext"
+    ],
+    "Pilot24J.measured_verdict": [
+      "propext"
+    ],
+    "Pilot24J.no_finite_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Pilot24J.ray_same_targets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Pilot24J.residue_cf3": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Pilot24J.residue_cf5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Pilot24J.sensitivity_verdict": [
+      "propext"
+    ],
+    "Pilot24J.stop_rule": [
+      "propext"
+    ],
+    "Pilot24J.tu_expand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Pilot24J.x02_conversion_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Pilot24J.x03_inseparable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Pilot24J.x03_separated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "axioms_allowed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms_ok": true,
+  "axioms_printed_for_every_theorem": true,
+  "covers": [
+    "Beta(3,3) mean (a+b)/2 and the exact a3^2 row coefficients 313/2500 (R1), 629/20000 (R2)",
+    "Laurent bookkeeping: s^-1 coefficient of a3^2 t u / s / s^k is q (k = 1) and 0 (k = 3)",
+    "rank lemma: targets unchanged along (g - A y, A) whenever C y = c; no finite bound on A",
+    "bosonic (6.13) slack >= 44041138/10^7 given zeta(3) >= 12020569/10^7",
+    "X02 conversion containment soundness; X03 edge separation and inseparability",
+    "hand model of verdict.pilot_verdict: measured, sensitivity, stop rule, grade flips"
+  ],
+  "cpu_s_children": 5.77,
+  "errors": 0,
+  "exit_code": 0,
+  "file": "lean/Pilot24J.lean",
+  "file_sha256": "9e73175f05786d92bdfdc3f7d5cbed13f8fc7f77c2caf855beac012cd93ddb1f",
+  "imports": [],
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mutations": [
+    {
+      "exit_code": 1,
+      "killed": true,
+      "name": "coeff_R1_off_by_one"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "name": "residue_cf5_claims_q"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "name": "ray_sign_flip"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "name": "bosonic_bound_tightened"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "name": "measured_verdict_drops_G2"
+    },
+    {
+      "exit_code": 1,
+      "killed": true,
+      "name": "x02_containment_reversed"
+    }
+  ],
+  "mutations_killed": 6,
+  "native_decide_free": true,
+  "not_covered": [
+    "G0 arb enclosures",
+    "G3 Krawczyk tiling and regularity of [C]",
+    "sympy BKZ transcription",
+    "zeta(3) enclosure",
+    "C5 classifier code",
+    "extraction from verdict.py (model is by hand)"
+  ],
+  "sorry_free": true,
+  "theorems": [
+    "betaMean_eq",
+    "coeff_R1",
+    "coeff_R2",
+    "tu_expand",
+    "residue_cf3",
+    "residue_cf5",
+    "ray_same_targets",
+    "no_finite_bound",
+    "bosonic_slack",
+    "x02_conversion_sound",
+    "x03_separated",
+    "x03_inseparable",
+    "measured_verdict",
+    "sensitivity_verdict",
+    "flip_certified",
+    "flip_partial",
+    "stop_rule"
+  ],
+  "warnings": 0
+}
