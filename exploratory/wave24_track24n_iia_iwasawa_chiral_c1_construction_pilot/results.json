@@ -1,0 +1,599 @@
+{
+ "track": "24N",
+ "measured": {
+  "I1": {
+   "P1_iwasawa_10d": {
+    "residual_zero": {
+     "jacobi": true,
+     "dJ_eq_2mt_ReOmega": true,
+     "dOmega_eq_minus_4_3_i_mt_JJ_plus_W2_J": true,
+     "W2_primitive_and_J_wedge_Omega_zero": true,
+     "i8_Omega_Omegabar_eq_J3_over_6": true,
+     "gs_dF2_eq_minus_10_mt2_ReOmega_eq325": true,
+     "eq39_at_m0_equals_eq325": true
+    },
+    "extra_exact_checks": {
+     "d_squared_zero_on_coframe": true,
+     "eq33_gsF2_eq_mt_J_over_3_plus_iW2": true,
+     "eq35_gsF6_eq_3mt_dvol6": true,
+     "convention_J3_eq_minus_6_dvol6": true,
+     "convention_Omega_Omegabar_eq_8i_dvol6": true,
+     "W2_wedge_Omega_zero": true,
+     "jacobi_k1_and_k2_numeric": true,
+     "L_H_eq38_at_m0": "1/L_H^2 = mt^2 (m = 0), L_H = 2 L_2 L_3/(k L_T)"
+    },
+    "source": "2107.00019 eqs. (3.1)-(3.9), (3.21)-(3.25) at general k (symbolic k, L_T, L_2, L_3, g_s)"
+   },
+   "P2_iwasawa_eft": {
+    "fterm_max_abs": 7.31511930420656e-99,
+    "spectrum_max_dev": 1.425533981160625e-46,
+    "n_real_fields": 14,
+    "gate_inputs_are_max_over": [
+     "candidate (k = 2, 12, -20, 20, 400)",
+     "generic point (k = 1, L = (1, 3/2, 2), g_s = 1/5)"
+    ],
+    "candidate": {
+     "fterm_max_abs": 7.31511930420656e-99,
+     "spectrum_max_dev": 1.425533981160625e-46,
+     "fermion_route_agreement": 1.425533981160625e-46,
+     "m2L2_direct": [
+      "-2.0",
+      "-2.0",
+      "-2.0",
+      "-9.539701962511734882952806906495965960874e-47",
+      "-9.539701962511734882952806906495965960874e-47",
+      "-9.539701962511734882952806906495965960874e-47",
+      "10.0",
+      "10.0",
+      "10.0",
+      "18.0",
+      "18.0",
+      "18.0",
+      "70.0",
+      "88.0"
+     ],
+     "m2L2_fermion": [
+      "-2.0",
+      "-2.0",
+      "-2.0",
+      "-1.071550679327132795827297076536257149486e-99",
+      "-3.714709021667393692201296531992358118219e-100",
+      "-1.142987391282274982215783548305340959452e-100",
+      "10.0",
+      "10.0",
+      "10.0",
+      "18.0",
+      "18.0",
+      "18.0",
+      "70.0",
+      "88.0"
+     ],
+     "fermion_mass_mu": [
+      "1.0",
+      "1.0",
+      "1.0",
+      "4.0",
+      "4.0",
+      "4.0",
+      "9.0"
+     ],
+     "V0": "-0.000007335421000188060099070294220272951690363",
+     "W0": "-533.3333333333333333333333333333333333333",
+     "n_massless_abs_le_1e-20": 3
+    },
+    "generic_point": {
+     "fterm_max_abs": 4.5719495651291e-100,
+     "spectrum_max_dev": 6.181438607670581e-48,
+     "fermion_route_agreement": 6.181438607670581e-48,
+     "fluxes": {
+      "f1": "25/6",
+      "f2": "-45/8",
+      "f3": "10",
+      "e0": "45/2"
+     }
+    },
+    "expected": [
+     -2,
+     -2,
+     -2,
+     0,
+     0,
+     0,
+     10,
+     10,
+     10,
+     18,
+     18,
+     18,
+     70,
+     88
+    ],
+    "source": "Caviezel et al. 0806.3458 section 5.2.3 / Table 2 (Iwasawa, 14 real fields); copied 24L engine sugra.py"
+   },
+   "P3_scaling": {
+    "exponent_match": {
+     "eq326_L_T": true,
+     "eq326_L_2": true,
+     "eq326_L_3": true,
+     "eq326_L_H": true,
+     "eq326_g_s": true,
+     "eq327_LKK2_over_LH2_exponent_minus_b": true,
+     "integral_family_c_b_a_eq_quarter_quarter_one": true,
+     "eq328_exponents_1_8_1_4_3_8_minus_1_8": true,
+     "integral_family_b_eq_quarter": true
+    },
+    "exponents_from_inverse_map": {
+     "L_T": "a/4 - b/4 - c/4",
+     "L_2": "a/4 - b/4 + c/4",
+     "L_3": "a/4 + b/4 - c/4",
+     "L_H": "a/4 + b/4 + c/4",
+     "g_s": "a/4 - 3*b/4 - 3*c/4"
+    },
+    "eq328_at_a1_bc_quarter": {
+     "L_T": "1/8",
+     "L_2": "1/4",
+     "L_H": "3/8",
+     "g_s": "-1/8"
+    },
+    "source": "2107.00019 eqs. (3.26)-(3.28): F6 ~ n^a, F2 along e35 ~ n^b, along e24 ~ n^c, along e16 ~ n^0"
+   },
+   "P4_laplacian": {
+    "residual_zero": {
+     "frame_coframe_duality": true,
+     "frame_brackets_equal_structure_constants": true,
+     "frame_divergence_free": true,
+     "base_fourier_mode_eigenvalue": true,
+     "lowest_landau_level_eigenvalue": true,
+     "theta_sum_gamma_invariant": true,
+     "lambda1_equals_base_mode_at_candidate": true
+    },
+    "gamma_generators": {
+     "a1": {
+      "label_shift": [
+       0,
+       0
+      ],
+      "phase_over_2pi_i": "1"
+     },
+     "a2": {
+      "label_shift": [
+       1,
+       0
+      ],
+      "phase_over_2pi_i": "0"
+     },
+     "a3": {
+      "label_shift": [
+       0,
+       0
+      ],
+      "phase_over_2pi_i": "m"
+     },
+     "a4": {
+      "label_shift": [
+       0,
+       1
+      ],
+      "phase_over_2pi_i": "0"
+     },
+     "a5": {
+      "label_shift": [
+       0,
+       0
+      ],
+      "phase_over_2pi_i": "mq"
+     },
+     "a6": {
+      "label_shift": [
+       0,
+       0
+      ],
+      "phase_over_2pi_i": "0"
+     }
+    },
+    "laplacian": "Delta = -sum_a E_a^2 / L_a^2 (unimodular nilpotent group, divergence-free frame)",
+    "lll_alpha": "pi k L_2/L_3",
+    "lll_eigenvalue": "4*pi**2/L_T**2 + 4*pi*k/(L_2*L_3)",
+    "nonzero_central_character_floor": "for central character (n1, n6) != 0 the operator is >= 4 pi^2 (n1^2 + n6^2)/L_T^2 because the base part is a sum of squares of skew-adjoint operators",
+    "lambda1_exact": "6*sqrt(5)*pi**2/25",
+    "spin2_m2LH2_exact": "100*pi**2/9",
+    "spin2_m2LH2": 109.66227112321509,
+    "central_floor_over_lambda1": "25/9",
+    "source": "2107.00019 App. C (C.8)-(C.13), generalised to twist k"
+   },
+   "P5_dgkt": {
+    "source": "replay24l/controls.py p1_dgkt_rigid (verbatim 24L)",
+    "dps": 100,
+    "fterm_max_abs": 2.28597478256455e-100,
+    "max_dev_from_expected": 5.258109035767292e-49,
+    "route_agreement": 5.258109035767292e-49,
+    "bf_ok": true,
+    "n_massless": 0,
+    "expected": [
+     70,
+     88,
+     10,
+     18,
+     10,
+     18,
+     10,
+     18
+    ],
+    "m2L2_direct": [
+     "10.0",
+     "10.0",
+     "10.0",
+     "18.0",
+     "18.0",
+     "18.0",
+     "70.0",
+     "88.0"
+    ],
+    "m2L2_fermion": [
+     "10.0",
+     "10.0",
+     "10.0",
+     "18.0",
+     "18.0",
+     "18.0",
+     "70.0",
+     "88.0"
+    ],
+    "min_m2L2": "10.0",
+    "vol_exponent": "1.5",
+    "e_minus_phi_exponent": "0.75"
+   },
+   "N1_closure_rejects": {
+    "plane": "(E6, E2, E3)",
+    "closed": false,
+    "fw_vector": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "fw_nonzero": true
+   },
+   "N2a_jacobi_rejects": {
+    "structure_constants": "[E2,E3] = E1, [E1,E4] = E5",
+    "jacobi_ok": false,
+    "d_squared_e5": {
+     "234": 1
+    }
+   },
+   "N2b_tadpole_rejects": {
+    "f1_tested": 13,
+    "tadpole_ok": false,
+    "bianchi_residual": {
+     "236": "-2",
+     "456": "-2",
+     "125": "2",
+     "134": "2"
+    },
+    "net_charge_2Q_minus_4n": [
+     -24,
+     -24,
+     -24,
+     -24
+    ],
+    "minus_k_f1": -26
+   },
+   "N3_cfi_spin2_below_4": {
+    "source": "replay24l vacuum.py, geometry.py, sugra.py (verbatim 24L) with the checks.py kk_and_control formula m^2 L^2 = 6 (mu1^2/R6) |V_R|/|V0|",
+    "dps": 100,
+    "h": 8,
+    "n_admissible_roots": 1,
+    "lam": "0.330970134212766434867885825954301952143",
+    "lam0": "0.75",
+    "t": "1.268038552748890633968762043978562674878",
+    "fterm_max_abs": 3.966429751939383e-99,
+    "V0": "-0.5688019534299957988077599909717277556846",
+    "V_R": "-1.243719700804805120447930558767467263201",
+    "m2L2_spin2_route_VR": "3.935808321242293930308403814209119408624",
+    "m2L2_spin2_route_60lam": "3.935808321242293930308403814209119408624",
+    "m2L2_spin2": 3.935808321242294,
+    "route_agreement": 4.286202717308531e-100,
+    "mu1sq_over_R6": "3/10",
+    "R6_hat_times_t_tau": "640",
+    "mu1sq_hat_times_t_tau": "192",
+    "hard_coded_640_192_agree_with_kk_geometry": true,
+    "casimir_formula_matches_all_blocks": true
+   }
+  },
+  "I2": {
+   "P1": {
+    "closure": {
+     "a": true,
+     "a_image": true,
+     "b": true,
+     "b_image": true,
+     "c": true,
+     "c_image": true,
+     "d": true,
+     "d_image": true,
+     "e": true,
+     "e_image": true
+    },
+    "calibration": {
+     "a": {
+      "J_zero": true,
+      "ReOmega_zero": true,
+      "ImOmega_period": 12.209471671615688
+     },
+     "a_image": {
+      "J_zero": true,
+      "ReOmega_zero": true,
+      "ImOmega_period": 12.209471671615688
+     },
+     "b": {
+      "J_zero": true,
+      "ReOmega_zero": true,
+      "ImOmega_period": 24.418943343231376
+     },
+     "b_image": {
+      "J_zero": true,
+      "ReOmega_zero": true,
+      "ImOmega_period": 24.418943343231376
+     },
+     "c": {
+      "J_zero": true,
+      "ReOmega_zero": true,
+      "ImOmega_period": 24.418943343231376
+     },
+     "c_image": {
+      "J_zero": true,
+      "ReOmega_zero": true,
+      "ImOmega_period": 24.418943343231376
+     },
+     "d": {
+      "J_zero": true,
+      "ReOmega_zero": true,
+      "ImOmega_period": 24.418943343231376
+     },
+     "d_image": {
+      "J_zero": true,
+      "ReOmega_zero": true,
+      "ImOmega_period": 24.418943343231376
+     },
+     "e": {
+      "J_zero": true,
+      "ReOmega_zero": true,
+      "ImOmega_period": 12.209471671615688
+     },
+     "e_image": {
+      "J_zero": true,
+      "ReOmega_zero": true,
+      "ImOmega_period": 12.209471671615688
+     }
+    },
+    "freed_witten": {
+     "a": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "a_image": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "b": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "b_image": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "c": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "c_image": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "d": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "d_image": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "e": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "e_image": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "chiral_index": {
+     "integral": true,
+     "torus_formula_agrees": true,
+     "I_ab": 1,
+     "I_ab_prime": -1
+    },
+    "tadpole": {
+     "bianchi_residual_zero": true,
+     "Q": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "n_O6": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "net_charge_2Q_minus_4n": [
+      -24,
+      -24,
+      -24,
+      -24
+     ],
+     "f1_integral": true,
+     "f1": 12,
+     "f1_frozen": 12,
+     "f1_in_F2": 12,
+     "bianchi_residual": {},
+     "convention": "dF2 = j3, cover units D6 = 1, O6 = -4, PD in the dvol6 = e123456 orientation of 2107.00019"
+    },
+    "h_bianchi": {
+     "dH_zero": true,
+     "H_restricted_zero_on_every_stack": true,
+     "dF4_eq_H_wedge_F2": true,
+     "dF6_eq_H_wedge_F4": true
+    },
+    "flux_integrality": {
+     "f1": true,
+     "f2": true,
+     "f3": true,
+     "e0": true,
+     "quantisation_tori_are_subalgebras": true,
+     "F2_periods_on_tori_equal_f1_f2_f3": true,
+     "F6_period_equals_e0": true
+    }
+   }
+  },
+  "I3": {
+   "fterm_max_abs": 7.31511930420656e-99,
+   "dterm_max_abs": 0.0,
+   "saxions_positive": true,
+   "eater_rank": 3,
+   "n_W_flat_axions": 3,
+   "chi_W_compatible": true,
+   "closed_massless_after_eating": 0,
+   "open_certified_flat_real": 15,
+   "twisted_moduli_uncomputed": 48,
+   "min_physical_m2L2": -1.7559223176554564
+  },
+  "I4": {
+   "all_field_lower_bound": null,
+   "spin2_m2L2": 109.66227112321509,
+   "g_s": 0.245710877643816,
+   "min_volume": 2.6832815729997477,
+   "exponent_match": {
+    "g_s": true,
+    "L_T": true,
+    "L_2": true,
+    "L_H": true,
+    "LKK2_over_LH2": true
+   }
+  }
+ },
+ "evaluation": {
+  "grades": {
+   "I1": {
+    "items": {
+     "P1_iwasawa_10d": "PASS",
+     "P2_iwasawa_eft": "PASS",
+     "P3_scaling": "PASS",
+     "P4_laplacian": "PASS",
+     "P5_dgkt": "PASS",
+     "N1_closure_rejects": "PASS",
+     "N2a_jacobi_rejects": "PASS",
+     "N2b_tadpole_rejects": "PASS",
+     "N3_cfi_spin2_below_4": "PASS"
+    },
+    "gate": "PASS"
+   },
+   "I2": {
+    "pairs": {
+     "P1": {
+      "items": {
+       "closure": "PASS",
+       "calibration": "PASS",
+       "freed_witten": "PASS",
+       "chiral_index": "PASS",
+       "tadpole": "PASS",
+       "h_bianchi": "PASS",
+       "flux_integrality": "PASS"
+      },
+      "gate": "PASS"
+     },
+     "P2": {
+      "items": {
+       "closure": "NOT_RUN",
+       "calibration": "NOT_RUN",
+       "freed_witten": "NOT_RUN",
+       "chiral_index": "NOT_RUN",
+       "tadpole": "NOT_RUN",
+       "h_bianchi": "NOT_RUN",
+       "flux_integrality": "NOT_RUN"
+      },
+      "gate": "NOT_RUN"
+     },
+     "P3": {
+      "items": {
+       "closure": "NOT_RUN",
+       "calibration": "NOT_RUN",
+       "freed_witten": "NOT_RUN",
+       "chiral_index": "NOT_RUN",
+       "tadpole": "NOT_RUN",
+       "h_bianchi": "NOT_RUN",
+       "flux_integrality": "NOT_RUN"
+      },
+      "gate": "NOT_RUN"
+     }
+    },
+    "gate": "PASS",
+    "chosen_pair": "P1"
+   },
+   "I3": {
+    "items": {
+     "susy_fd": "PASS",
+     "stueckelberg": "PASS",
+     "massless_zero": "FAIL",
+     "bf_stable": "PASS"
+    },
+    "gate": "FAIL"
+   },
+   "I4": {
+    "items": {
+     "kk_lower_bound": "NOT_RUN",
+     "g_s": "NOT_RUN",
+     "volumes": "NOT_RUN",
+     "n_dependence": "NOT_RUN"
+    },
+    "gate": "NOT_RUN"
+   }
+  },
+  "verdict": "SEED-PARTIAL",
+  "reason": "I3:massless_zero",
+  "recommendation": "HOLD: keep the Iwasawa branch as a live C1 route behind its named failure; run the single next computation; do not promote it to primary C1 yet (Gate ii is the user's decision)",
+  "next_computation": "Rigid fractional-D6 version of the Stage B configuration on the Iwasawa Z2xZ2 orbifold with discrete torsion: the exceptional 3-cycles at the theta, theta', theta theta' fixed 2-tori, fractional charges, twisted tadpoles and the projected open moduli (central translation, Wilson lines), keeping eater rank 3; exact integer arithmetic, <= 1 local core-hour"
+ },
+ "verdict_line": "SEED-PARTIAL [I3:massless_zero] -> HOLD",
+ "cpu_core_s": {
+  "stage_A_incl_debug": 135.315,
+  "stage_B": 0.836
+ },
+ "caps_core_s": {
+  "stage_A": 2700.0,
+  "stage_B": 2700.0,
+  "total": 5400.0
+ }
+}
