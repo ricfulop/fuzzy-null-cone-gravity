@@ -67,6 +67,7 @@ TOP_LEVEL_FILES = {
     "region_grid_status.json",
     "region_grid_map.csv",
     "upper_left_rays.py",
+    "upper_left_rays_status.json",
 }
 DATA_FILES = {"desi_gaussian_bao_ALL_GCcomb_mean.txt", "desi_gaussian_bao_ALL_GCcomb_cov.txt"}
 
