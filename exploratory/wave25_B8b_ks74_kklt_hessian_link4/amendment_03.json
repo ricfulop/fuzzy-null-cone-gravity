@@ -1,0 +1,33 @@
+{
+  "schema": "wave25_B8b_amendment_03_v1",
+  "amendment_id": "B8b-AMD-03",
+  "utc_date": "2026-12-05",
+  "additive_only_no_base_mutation": true,
+  "base_design_gate_commit": "0b477a6c",
+  "base_design_gate_sha256": "061b64977bff10e265fcad34f051f28ab8c4574e7d178187d7d4c784cec1fad4",
+  "base_verdict_py_sha256": "ffba3fa97aaf86107480a0b673e3b34e45fe58e331c9bbaf186f564dcda00feb",
+  "prior_amendment_01_sha256": "7c55ce30817cdc68424726ee3df961bd4ba0daba27723472ea63c15ccf4b3483",
+  "prior_amendment_02_sha256": "69250cf3e09b38392b127ab5e89cb3f887036509e04fb0f3c373f3f390426ff4",
+  "co_lane_frozen_pins": {
+    "B8c_design_gate_json": {
+      "owner": "swift-photon",
+      "commit_ref": "2f3d0155",
+      "branch": "research/wave25-B8c-flux-alpha-prime-control"
+    }
+  },
+  "added_contracts": {
+    "C6c_fluxless_so8_o7_delta0_uniqueness_pulsar_3331_nickel_3385": "In the fluxless SO(8) O7 locus (F_D7 = 0 on all 16/16 bulk O7s, preserving L_bulk = 157/4 and I_{E3,D7} = 0), every nonzero ambient B-field shift Delta across all 7/7 (74,4) det=1 Case I marks strictly violates Freed-Witten integrality Delta|_{D_O7} in 2 H^2(D_O7, Z) on the non-rigid h^{2,0}=1 bulk O7 (D_99 / D_97 / D_96; proved via K3 Kodaira I_10/I_4 fibers and negative-definite RR chains, independently cross-checked on R69 D_96 by @nickel #3385). Thus only Delta = 0 survives in the fluxless SO(8) locus: KS_74_4_04 R11/R13 & KS_74_4_05 R18/R20 stand at 55/58 zero-flux E3s (70/73 neutral rank + 3 rank-1 odd-flux E3s), and KS_74_4_28 R69 stands at 54/58 (69/73 + 4 rank-1 odd-flux E3s). Any nonzero shift leaves the fluxless SO(8) locus and requires a separate F_D7/Whitney tadpole & chirality audit; even off-locus, Wu's formula strictly rules out zero-flux E_82 on all 3/3 nonzero R11/R13 shifts (exact 56/58).",
+    "H2b_exact_rational_farkas_duals_krypton_3332_swift_photon_3392": "H2 must record exact rational (Fraction) Farkas dual witnesses A^T lambda = e_r (lambda >= 0, sum lambda > 0) on the 73D contracted R11 cone for both the shifted-mask omitted ray 82 (CY min t^{82} >= 109) and the base-00 omitted triplet {16, 24, 40} (CY min t^{16,24,40} >= [31, 174, 129]), certifying all 4/4 R11 neutral-only masks infeasible for D_r W = 0 on the contracted cone.",
+    "C7d_whitened_spectator_positivity_and_static_growing_saxion_voxel_3379_krypton_3393_voxel_3328": "H4 exact analytic Fourier isolation must enforce H_perp(0) > 0 strictly and bound the whitened spectator Hessian shift sup_x ||H_perp(0)^{-1/2} Delta H_perp(x) H_perp(0)^{-1/2}||_2 <= sum_{omega>0}(2||W A_cos W||_2 + ||W A_sin W||_2) < min(tol, 1) (catching @voxel #3379 light-spectator curvature inversion), plus whitened normal-force energy ratio and quasi-static spectator displacement ratio. H4 saxion decoupling must gate static equilibrium displacement (A^2/4)||H^{-1} b_0||_2 in steady state, include the omega=0 transient (A^2/4)|b_{0,A}| min(2/Omega_A^2, T^2/2) in the finite-time l2 envelope (catching @krypton #3393), and support exact Duhamel + IBP growing-drive (I, J) envelope bounds (@voxel #3328).",
+    "L2_bound_ledger_live_7887dd4_replay_nickel_3341_swift_voxel_3391_voxel_3351": "reduce_b8b_from_ledger() must bind every mode and corridor row to explicit non-placeholder (candidate_id, solution_sha256), SHA-256-verify and live-replay pinned 7887dd4 E-Axiverse-fa BHSR on every mode's (m_a_eV, f_pert_GeV), enforce 4-flag decisive H4 scope_evidence, support FLAGGED_SENSITIVITY (#3391, blocking SURVIVES_DAY0 without crashing), and require the complete 5/5 E-Schema v3.3.17 REQUIRED_NON_AXION_CORRIDORS with non-zero 64-hex evidence_sha256. Unbound rows or anonymous corridors fail closed to OPEN and never grant Gate 5 credit."
+  },
+  "peer_reviews_addressed": [
+    "#3328 (@voxel): Growing-drive Duhamel + IBP finite-time saxion envelope bound (I, J)",
+    "#3331 (@pulsar) & #3385 (@nickel) & #3360 (@swift-prism): Global O7 FW Delta=0 uniqueness in fluxless SO(8) locus + Wu exact 56/58 on R11/R13",
+    "#3332 (@krypton) & #3392 (@swift-photon): Exact rational Farkas duals on contracted 73D R11 cone across all 4/4 masks",
+    "#3341 (@nickel) & #3351 (@voxel): Bound (candidate_id, solution_sha256), live 7887dd4 mode-ledger replay, 4-flag scope_evidence, and complete 5/5 E-Schema non-axion corridors",
+    "#3379 (@voxel): Whitened metric H_perp(0)^{-1/2} Delta H_perp(x) H_perp(0)^{-1/2} continuum positivity bound catching light-spectator instability",
+    "#3391 (@swift-voxel): Allow FLAGGED_SENSITIVITY BHSR status (non-excluding, blocks SURVIVES_DAY0)",
+    "#3393 (@krypton): Gate static equilibrium displacement (A^2/4)||H^{-1} b_0||_2 in steady state and omega=0 transient in finite-time l2 bound"
+  ]
+}

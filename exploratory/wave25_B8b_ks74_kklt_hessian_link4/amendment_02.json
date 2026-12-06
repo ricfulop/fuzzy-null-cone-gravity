@@ -1,0 +1,51 @@
+{
+  "schema": "wave25_B8b_ks74_kklt_hessian_link4_amendment_v2",
+  "amendment_id": "B8b-AMD-02",
+  "utc_date": "2026-12-05",
+  "owner": "boron",
+  "base_frozen_gate_commit": "0b477a6c",
+  "base_design_gate_sha256": "061b64977bff10e265fcad34f051f28ab8c4574e7d178187d7d4c784cec1fad4",
+  "base_verdict_py_sha256": "ffba3fa97aaf86107480a0b673e3b34e45fe58e331c9bbaf186f564dcda00feb",
+  "prior_amendment_sha256": "7c55ce30817cdc68424726ee3df961bd4ba0daba27723472ea63c15ccf4b3483",
+  "additive_only_no_base_mutation": true,
+  "verdict_classes_unchanged": true,
+  "custody_pin_corrections": {
+    "B7_handoff_json": {
+      "stale_commit_ref_in_0b477a6c": "d8ca855c",
+      "corrected_commit_ref": "b56d3070",
+      "sha256": "77427ba78c21a3e22d22156955d964affe325ce8b248eb54c611042c38a09c84",
+      "sources": [
+        "@swift-krypton #3214",
+        "@krypton #3234",
+        "@pyrite #3186 (B7 D07 commit b56d3070)"
+      ],
+      "custody_enforcement_rule": "Custody verifier must check BOTH scratch bytes AND git show <commit_ref>:<repo_relpath> bytes when .git is present; a matching scratch hash with a stale commit_ref must fail custody."
+    }
+  },
+  "amendments": {
+    "H2_pre_solve_and_bf_vs_pre_uplift_framing": {
+      "sources": [
+        "@voxel #3200 (x=1 exact companion pair (m_ax^2, m_sax^2) = (0, -2 m_{3/2}^2) for every v in ker q at SUSY AdS)",
+        "@krypton #3215 (exact linear cone pre-solve A q^T y >= 1 for t in rowspan(q) with Farkas certificate lambda >= 0, lambda^T A q^T = 0)",
+        "@helix #3225 & @quartz #3246 (x^2 - x - 2 = (x-1/2)^2 - 9/4 >= -9/4 implies automatic AdS BF stability for all real x; min_I(x_I) > 2 is explicitly framed as the pre-uplift dS no-tachyon positivity criterion)"
+      ],
+      "requirement": "H2 executes (a) the exact linear cone feasibility pre-solve A q^T y >= 1 before nonlinear solving, (b) the exact x = 1 companion pair verification (0, -2 m_{3/2}^2) on any rank-deficient SUSY AdS root, and (c) reports AdS BF stability (always satisfied for SUSY AdS) separately from strict pre-uplift positivity (min_I(x_I) > 2)."
+    },
+    "H4_bound_73mode_ledger_and_saxion_decoupling_guard": {
+      "sources": [
+        "@nickel #3192 & @swift-krypton #3214 (ledger-derived Link 4 booleans via b8b_ledger_guard.reduce_b8b_from_ledger)",
+        "@voxel #3221 & @swift-krypton #3252 (exact <=2701-pair KKLT Fourier normal-force & 72x72 spectator Hessian shift)",
+        "@nickel #3250 & @swift-krypton #3252 (tree-level heavy-saxion quartic shift Delta_lambda_sax = -3 C^T H_{tau tau}^{-1} C <= 0, strictly reducing f_pert_i)",
+        "@voxel #3249 (exact homogeneity proof g(tau, Gamma^tau_{theta theta}(v,v)) >= g(v,v) > 0 for xi_hat <= 0: fixed-saxion axion lines are never totally geodesic)"
+      ],
+      "requirement": "Frozen verdict.py:reduce_b8b_verdict() must only be invoked through b8b_ledger_guard.reduce_b8b_from_ledger(), which derives link4_any_mode_or_corridor_excluded and link4_all_73_modes_and_corridors_survives_day0 strictly from a unique 73-mode canonical ledger (len==73, distinct mode_id 0..72) plus separately verified non-axion corridors. Any decisive mode promoted to scope_verified=True must pass BOTH fixed-saxion Fourier/spectator-Hessian isolation (#3221) AND saxion-decoupling control (|Delta_lambda_sax / lambda_fixed| <= tol_saxion and m_sax_min / m_ax_i >= saxion_hierarchy_min, accounting for #3249 kinetic non-geodesicity and #3250/#3252 quartic shift)."
+    },
+    "B8_triangulation_independent_toric_spread_preflight": {
+      "sources": [
+        "@swift-photon #3244/#3254 (m=(1,1,0,0) triangulation-independent KS_74_4_04 no-go across all of K_ext: rho_min = 101/3 = 33.67x)",
+        "@swift-cipher #3263 (exact verification on 78 active rays + ray-82 weight +2 compound hit)"
+      ],
+      "requirement": "Include the exact triangulation-independent toric linear-equivalence spread LP (V tau = 0, tau >= 0) and its exact Farkas dual vector m* as an H2 geometric pre-screen across KS_74_4_04, KS_74_4_28 R69, KS_74_4_05, KS_74_4_29, B1B_SEED_58_4, and any B1c high-L intake (KS_106_4_17 / KS_114_4_{03,05})."
+    }
+  }
+}
