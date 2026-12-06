@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D116).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D117).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -924,6 +924,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M28", ["T23", "T28", "T31_partition", "points"]),
     ("M29", ["T23", "T24", "T28"]),
     ("M31", ["T17", "T24"]),
+    ("M32", ["T28", "T6"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -3573,6 +3574,157 @@ def test_M31_moves_only_the_interval_and_straddle_records_and_leaves_the_joints_
     assert sorted(k for k in base["subregions"] if k != "straddles" and base["subregions"][k] != under["subregions"][k]) == []
     assert base["joints"] == under["joints"]
     assert base["reported"] == under["reported"]                                 # M30's reporting path is not touched
+    assert base["partition"] == under["partition"]
+
+
+# ---------------------------------------------------------------- M32, the malformed bound checks return UNRESOLVED_INTERVAL (D117)
+
+# calcite #11026 clears M31 at fab79c12 and proceeds to M32 alone, in gate order, with M34 held for review: where the bounds are
+# malformed, the checks return UNRESOLVED_INTERVAL instead of raising ValueError. These are reversed sum bounds in either route, and a
+# missing or reversed lightest bound in the joint route. Scalar validation, the point rule, the exact 3x guards and every well-formed
+# path are unchanged. The gate's structured M32 list names I38, I39 and I40 (design_gate_v2_9.json lines 535 to 539). Measured on
+# fab79c12 plus this change: exactly those three flip, each from RAISE_ValueError to UNRESOLVED_INTERVAL. I18 keeps its joint 3x raise
+# and B16 its point 3x raise. In the T6 battery only the row "sum_lo above sum_hi" changes. The measured kill set is T6 and T28 (the
+# I38, I39 and I40 lines of T28). The only record that moves is the joints record: the label, M34_label and reason of those entries.
+M32_FLIPS = ["I38", "I39", "I40"]
+M32_ROW = "sum_lo above sum_hi"
+M32_KILLS = ["T28", "T6"]
+M32_JOINT_FIELDS = ["M34_label", "label", "reason"]
+
+
+def _m32_on():
+    return rp._MALFORMED_UNRESOLVED.set(True)
+
+
+def _m32_off(token):
+    rp._MALFORMED_UNRESOLVED.reset(token)
+
+
+def test_M32_the_switch_is_off_outside_a_run_and_on_only_inside_one(gates):
+    assert rp._MALFORMED_UNRESOLVED.get() is False
+    token = _m32_on()
+    try:
+        assert rp._MALFORMED_UNRESOLVED.get() is True
+        assert rp._STEP3_BOUNDARY_LABEL.get() is False and rp._SUM_LO_3X.get() is False   # M32 leaves the other switches alone
+    finally:
+        _m32_off(token)
+    assert rp._MALFORMED_UNRESOLVED.get() is False
+
+
+def test_M32_flips_exactly_I38_I39_and_I40_from_RAISE_ValueError_to_UNRESOLVED_INTERVAL(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    base = _all_outcomes(gate29, th)
+    token = _m32_on()
+    try:
+        m32 = _all_outcomes(gate29, th)
+    finally:
+        _m32_off(token)
+    assert sorted(i for i in base if base[i] != m32[i]) == M32_FLIPS
+    assert {i: base[i] for i in M32_FLIPS} == {i: rp.RAISE for i in M32_FLIPS}
+    assert {i: m32[i] for i in M32_FLIPS} == {i: "UNRESOLVED_INTERVAL" for i in M32_FLIPS}
+
+
+def test_M32_each_flip_is_a_malformed_bound_and_the_controls_I18_and_B16_keep_their_raises(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    by = {fx["id"]: fx for fx in gate29["interval_fixtures"]}
+    pts = {p["id"]: p for p in gate29["box_fixtures"]}
+
+    def interval_result(fid):
+        fx = by[fid]
+        if fx["kind"] == "joint":
+            return tuple(rp.joint_outcome(fx, th=th))
+        return tuple(rp.interval_outcome(fx, th))
+
+    def point_result(pid):
+        try:
+            return tuple(rp.point_outcome(pts[pid], th))
+        except ValueError as err:
+            return (rp.RAISE, str(err))
+
+    ids = M32_FLIPS + ["I18"]
+    base = {fid: interval_result(fid) for fid in ids}
+    base_b16 = point_result("B16")
+    assert base == {"I38": (rp.RAISE, "sum_lo above sum_hi"),
+                    "I39": (rp.RAISE, "lightest_lo above lightest_hi"),
+                    "I40": (rp.RAISE, "missing lightest bound"),
+                    "I18": (rp.RAISE, "3x guard on lightest_lo")}
+    assert base_b16 == (rp.RAISE, "3x guard: sum below 3 x lightest")
+    token = _m32_on()
+    try:
+        m32 = {fid: interval_result(fid) for fid in ids}
+        m32_b16 = point_result("B16")
+    finally:
+        _m32_off(token)
+    assert m32 == {"I38": ("UNRESOLVED_INTERVAL", None), "I39": ("UNRESOLVED_INTERVAL", None),
+                   "I40": ("UNRESOLVED_INTERVAL", None), "I18": (rp.RAISE, "3x guard on lightest_lo")}
+    assert m32_b16 == (rp.RAISE, "3x guard: sum below 3 x lightest")
+
+
+def test_M32_changes_only_the_sum_bounds_row_of_the_T6_battery_and_every_other_row_still_raises(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    rows = rp.t6_battery(th)
+
+    def result(call):
+        try:
+            return ("returned", call())
+        except (TypeError, ValueError) as err:
+            return ("raised", type(err).__name__, str(err))
+
+    names = [name for name, _, _, _ in rows]
+    base = {name: result(call) for name, call, _, _ in rows}
+    token = _m32_on()
+    try:
+        m32 = {name: result(call) for name, call, _, _ in rows}
+    finally:
+        _m32_off(token)
+    assert [n for n in names if base[n] != m32[n]] == [M32_ROW]
+    assert base[M32_ROW] == ("raised", "ValueError", "sum_lo above sum_hi")
+    assert m32[M32_ROW] == ("returned", "UNRESOLVED_INTERVAL")
+    assert all(m32[n][0] == "raised" for n in names if n != M32_ROW)     # scalar validation and the 3x guards still raise
+
+
+def test_M32_fails_the_measured_kill_set_and_no_other_check_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    base_fails, _ = rp.run_checks(gate28, gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M32")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M32_KILLS
+    for name in rp.KILL_CHECKS:
+        if name not in M32_KILLS:
+            assert fails[name] == [], name
+    assert fails["T34_gap_claim"] == base_fails["T34_gap_claim"]   # T34_gap_claim fails at the baseline too, so it is not a kill
+    assert fails["T6"] == ["sum_lo above sum_hi: no exception, the gate expects ValueError"]
+    assert sorted(line.split(":", 1)[0] for line in fails["T28"]) == M32_FLIPS
+    assert rp._MALFORMED_UNRESOLVED.get() is False  # run_checks resets the switch
+
+
+def test_M32_leaves_T21_T34_and_the_sum_only_floors_and_the_edges_unchanged(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    fails, under = rp.run_checks(gate28, gate29, "M32")
+    assert fails["T21"] == [] and fails["T34"] == []
+    assert under["sum_only_floors"] == base["sum_only_floors"]
+    assert under["edges"] == base["edges"]
+
+
+def test_M32_moves_only_the_joints_record_and_only_three_fields_of_I38_I39_and_I40(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    _, under = rp.run_checks(gate28, gate29, "M32")
+    assert sorted(k for k in set(base) | set(under) if base.get(k) != under.get(k)) == ["joints"]
+    assert sorted(k for k in base["joints"] if base["joints"][k] != under["joints"][k]) == M32_FLIPS
+    for fid in M32_FLIPS:
+        b, m = base["joints"][fid], under["joints"][fid]
+        assert sorted(f for f in b if b[f] != m[f]) == M32_JOINT_FIELDS, fid
+        assert (b["label"], m["label"], m["M34_label"], m["reason"]) == (
+            rp.RAISE, "UNRESOLVED_INTERVAL", "UNRESOLVED_INTERVAL", None), fid
+    assert base["intervals"] == under["intervals"]
+    assert base["subregions"] == under["subregions"]
+    assert base["reported"] == under["reported"]
     assert base["partition"] == under["partition"]
 
 

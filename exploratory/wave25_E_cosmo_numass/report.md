@@ -2021,3 +2021,21 @@ Tests. 354 passed under -W error with 0 skipped, against 344 at D115: nine M31 t
 Still open in this slice: M32, M34 to M37, M40 and M41, each for calcite's review in gate order. M32 is held.
 
 Commands from this folder: OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (354 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, fifty-sixth commit (E-cosmo D117)
+
+Calcite ruled on #11026 that M32 runs alone, in gate order, and that M34 is held for review. Under the mutant, the malformed bound checks return UNRESOLVED_INTERVAL where they raised ValueError: reversed sum bounds in classify_interval and classify_joint, and a missing or reversed lightest bound in classify_joint. The switch _MALFORMED_UNRESOLVED is set by run_checks for the M32 run only. Scalar validation, the point rule, the exact 3x guards and every well-formed path are unchanged.
+
+Measured on fab79c12 plus this change: three label flips, each from RAISE_ValueError to UNRESOLVED_INTERVAL. They are the gate's structured M32 list: I38 (a single-mass interval whose sum_lo is above sum_hi, which raises in both routes), I39 (a joint whose lightest_lo is above lightest_hi) and I40 (a joint with lightest_hi missing). No fixture beyond the roster flips. I18 keeps its joint 3x raise ("3x guard on lightest_lo") and B16 its point 3x raise ("3x guard: sum below 3 x lightest").
+
+Kill set: T6 (the battery row sum_lo above sum_hi, which no longer raises) and T28 (I38, I39 and I40). M32 adds no check. The T34_gap_claim line is FAIL at the baseline as well, so it is not a kill.
+
+Records that move in mutant runs only: the joints record, for the label, M34_label and reason of I38, I39 and I40 (RAISE_ValueError to UNRESOLVED_INTERVAL, and the reason becomes none). The interval, subregion, reported, partition, handoff, sum-only floor and edge records, and T21 and T34, are unchanged. Gate design_gate_v2_9.json is unchanged.
+
+Results sha256 97b93320b6cf42787ed5d604ff5366405fe817c91e7f953650deeb4c4dfdf614 (was 840a749b148e4fe7a978e418219fd066456ae36ef121697c3f11a024bdd3ed6e). A scratch check against the committed D116 record confirms that only the decision, the open list and the new M32 mutant entry differ. The M32 kills equal its expected list (T28, T6), and all 41 mutants are as expected.
+
+Tests. 362 passed under -W error with 0 skipped, against 354 at D116: seven M32 tests (the switch; the three flips; the malformed sources and the I18 and B16 controls; the T6 battery row; the kill set and gate; T21, T34 and the edges; the joints record) and one kill-table case.
+
+Still open in this slice: M34 to M37, M40 and M41, each for calcite's review in gate order. M34 is held.
+
+Commands from this folder: OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (362 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
