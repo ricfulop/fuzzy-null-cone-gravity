@@ -1,0 +1,283 @@
+{
+  "schema_version": "wave27-3A-design-gate/1",
+  "track": "wave27_3A_constructive_iib_hydra_killer",
+  "track_code": "W27-3A",
+  "branch": "research/wave27-3A-constructive-iib-hydra-killer-2026-12-06",
+  "baseline_commit": "86058231da7fe02bdb454ce7ff76a36a8bbbe6a9",
+  "quarantined_non_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "core_objective": "Make-or-Break Test #2A: Constructively test the two genuinely unclosed Type IIB escapes around the Wave 25-26 Equal-Pfaffian KKLT (B8d-B10), Low-h11 LVS (W26-3A), and Medium-h11 Multi-Axion Hydra + Whitney/Jain SM (W26-3A3) walls: (Escape 1) Non-toric / quotient CICY and low-h11 n_a = 0 Swiss-cheese LVS with L_cov >= 168, CMP-safe SO(8) LVS, Split-SUSY Delta N_eff < 0.17, and U(1)-clean 3-gen chiral SM; and (Escape 2) Full-axion-lifted small-h11 (h11 in {2..6}) non-equal-Pfaffian KKLT / multi-instanton dS with A_a ~ O(1-10), 0 flat axions, all m_a > m_mod/2 (Delta N_eff = 0), t_min_str > 1, controlled anti-D3 dS uplift, and U(1)-clean 3-gen chiral SM on the exact same CY3. Score every genuine unified survivor (and EFT benchmarks) through pinned W26-1 uv_eft_gate.py and Wave 25 E-Matrix, or establish a Lean-4.36.0-certified obstruction.",
+  "compute_policy": {
+    "local_cpu_only": true,
+    "remote_spend_usd": 0,
+    "tracked_runs_count": 0,
+    "max_cpu_threads": 1,
+    "nice_level": 19
+  },
+  "pinned_upstream_references": {
+    "w26_3A_handoff_sha256": "caefa16d24c6f42a953895d2b0c7f4bdeecbe9d2781af139dea802d5014a2bfe",
+    "w26_3A_verdict": "SCOPED_OBSTRUCTION_LOW_H11_SM_VS_LVS",
+    "w26_3A3_handoff_sha256": "a241ef827b9f37e640f684f2bafe8d582a196a0fd5cbafb3cded63679cddc950",
+    "w26_3A3_verdict": "SCOPED_OBSTRUCTION_MED_H11_GOLDILOCKS_WALL",
+    "w26_1_uv_eft_gate_sha256": "382afb53176e2b82d4c238ac40295bce95f2882b4f95dbedae966ecd1f82bb66",
+    "w26_1_design_gate_sha256": "f9d2abd37f7fdc8db7d68f02c53663aa20db2f577626b25c1e795ffdcbf0c839",
+    "w26_1_verdict_sha256": "7439598f94715c57720119577249fc33315dece094f169eecfed9add029db2e1",
+    "w26_1_w1_json_sha256": "862347ee067b7fb4943723d33d1e6810eb273676dfa1f1cc9d46b08de3922190",
+    "w26_1_w2_json_sha256": "357f9e779c8f08d096575b86d473bbeec22a182fccc53d932e8a5a9787f15cca",
+    "w26_1_a5_handoff_sha256": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623",
+    "w26_1_a1c_handoff_sha256": "1dbeaafe758468649cf0e6e56ede25d84ed719f48401b9708faa235bc2898fe0",
+    "wave25_E_matrix_commit": "9c66164d3fbeca5d51146942510cc0497871722f",
+    "wave25_E_matrix_classifier_sha256": "9d4381cbd0d4a5c673e6f18b423dcc0d09a8edb9dad7d5b177210881ca80bc4d",
+    "wave25_E_schema_commit": "4986069a1aeb6ec422316f3a780688db919adb35",
+    "wave25_E_schema_rule_version": "3.3.18"
+  },
+  "primary_literature_sources": [
+    {
+      "id": "BK05",
+      "arxiv": "math/0505432",
+      "role": "Complete classification of all 16 non-simply-connected toric CY3 hypersurfaces in the 473,800,776 Kreuzer-Skarke database"
+    },
+    {
+      "id": "BMMVW06",
+      "arxiv": "hep-th/0610007",
+      "role": "Restriction-map and Stueckelberg rank bounds for massless hypercharge and lifting extra U(1)s on del Pezzo quivers"
+    },
+    {
+      "id": "BR10",
+      "arxiv": "1003.3235",
+      "role": "Classification of all 1,695 freely-acting discrete symmetries of projective CICY threefolds"
+    },
+    {
+      "id": "CKMQV12",
+      "arxiv": "1206.5237",
+      "role": "Global embedding of D3-branes at del Pezzo singularities, SO(8) gaugino condensation, and Sec. 5 h11 >= 9 extra-U(1) lifting bound"
+    },
+    {
+      "id": "CCQ12",
+      "arxiv": "1208.3562",
+      "role": "Dark radiation from volume-modulus decay in sequestered LVS (Phi -> a_b a_b vs Phi -> H_u H_d)"
+    },
+    {
+      "id": "AA15",
+      "arxiv": "1507.03235",
+      "role": "Generalized complete intersection Calabi-Yau threefolds (gCICYs)"
+    },
+    {
+      "id": "CM15",
+      "arxiv": "1511.05447",
+      "role": "Sequestered split-SUSY LVS dark radiation minimum Delta N_eff ~ 0.13-0.14 at n_a = 0"
+    },
+    {
+      "id": "CCM16",
+      "arxiv": "1602.06303",
+      "role": "Calabi-Yau threefolds with small Hodge numbers (tip of Hodge plot including CICY quotients)"
+    },
+    {
+      "id": "CGL16",
+      "arxiv": "1607.01830",
+      "role": "Complete Hodge numbers for all 1,695 freely-acting CICY quotients"
+    },
+    {
+      "id": "BLS17",
+      "arxiv": "1704.07812",
+      "role": "Freely-acting linear symmetries of toric CY3 hypersurfaces (h11 <= 3 scan and twisted tetra-quadric Z_2)"
+    },
+    {
+      "id": "BDGL18",
+      "arxiv": "1809.06861",
+      "role": "Conifold modulus destabilization bound g_s M^2 >= 46.1 for anti-D3 uplift"
+    },
+    {
+      "id": "CMW19",
+      "arxiv": "1902.01412",
+      "role": "Gaugino condensation, throat-gluing bound Re(T) >> M K, and small uplifts in KKLT"
+    },
+    {
+      "id": "CMW20",
+      "arxiv": "2003.04902",
+      "role": "Database of 2,004,513 CICY O3/O7 orientifolds (local SO(8) and non-local Whitney D3 tadpoles)"
+    },
+    {
+      "id": "AACQS20",
+      "arxiv": "2005.11329",
+      "role": "Systematic 2-cycle master formula for multi-modulus KKLT and LVS stabilization"
+    },
+    {
+      "id": "GHJ20",
+      "arxiv": "2009.03914",
+      "role": "Singular-bulk problem in KKLT de Sitter vacua (|d h|/h >= g_s M^2 tau_Sigma / V^(2/3))"
+    },
+    {
+      "id": "CQV20",
+      "arxiv": "2010.15903",
+      "role": "Explicit LVS anti-D3 de Sitter vacua with SO(8) gaugino condensation and Whitney brane"
+    },
+    {
+      "id": "CKMQSV21",
+      "arxiv": "2106.11964",
+      "role": "Orientifolded dP_5 Model I codimension-2 toric CICY (4, 52) and KS diagonal dP_2..dP_5 absence"
+    },
+    {
+      "id": "GW21",
+      "arxiv": "2112.12683",
+      "role": "129 new freely-acting cyclic quotients of favorable CICY threefolds"
+    },
+    {
+      "id": "CMS22",
+      "arxiv": "2201.02165",
+      "role": "Classification of all 57,885 coordinate divisor topologies of favorable pCICYs (0 rigid divisors)"
+    },
+    {
+      "id": "GHSV22",
+      "arxiv": "2202.04087",
+      "role": "LVS parametric tadpole constraint for warped anti-D3 dS uplift (L_cov >= 167.84)"
+    },
+    {
+      "id": "BBD22",
+      "arxiv": "2204.01130",
+      "role": "Dark radiation from string moduli decay to ALPs in KKLT vs LVS (kinematic decoupling m_a > m_mod/2)"
+    },
+    {
+      "id": "CQSV22",
+      "arxiv": "2204.13115",
+      "role": "Database of KS CY orientifolds up to h11 <= 12 (local SO(8) vs Whitney tadpoles and rigid divisor ceilings)"
+    },
+    {
+      "id": "BGK22",
+      "arxiv": "2206.08400",
+      "role": "Mass hierarchies and quantum gravity constraints in DKMM-refined KKLT"
+    },
+    {
+      "id": "MMNS24",
+      "arxiv": "2406.13751",
+      "role": "Candidate KKLT de Sitter vacua at large h11 = 93, 150 with conifold PFVs and anti-D3 uplift"
+    },
+    {
+      "id": "JAIN26A",
+      "arxiv": "2610.28730",
+      "role": "Universal no-go theorem against perturbative chiral D7 Standard Model under componentwise D7-tadpole cancellation on smooth O7^- orientifolds"
+    },
+    {
+      "id": "JAIN26B",
+      "arxiv": "2611.05480",
+      "role": "Simultaneous Freed-Witten quantization on smooth divisors with a single bulk B-field"
+    },
+    {
+      "id": "CMMNS26",
+      "arxiv": "2612.06295",
+      "role": "One million candidate KKLT de Sitter vacua on h11 = 347, h21 = 11 with PSO(8) compensator bundles"
+    }
+  ],
+  "frozen_physics_thresholds": {
+    "escape1_target_h11_min": 2,
+    "escape1_target_h11_max": 5,
+    "escape1_max_extra_flat_axions_na": 0,
+    "escape2_h11_min": 2,
+    "escape2_h11_max": 6,
+    "escape2_pfaffian_scale_min": "1",
+    "escape2_pfaffian_scale_max": "10",
+    "escape2_max_pfaffian_ratio": "10",
+    "escape2_require_zero_flat_axions": true,
+    "escape2_min_axion_to_modulus_mass_ratio": "1/2",
+    "min_L_cov_ghsv_floor": 168,
+    "ghsv_backreacted_floor_exact_ref": "167.84",
+    "kpv_min_flux_M": 12,
+    "bdgl_min_gs_M2": "461/10",
+    "ks_throat_min_gs_M": "1",
+    "kklt_singular_bulk_min_tau_over_Qthroat": "1",
+    "cmp_safe_V_min": "10000",
+    "cmp_safe_V_max": "100000000",
+    "cmp_min_modulus_mass_GeV": "30000",
+    "max_weak_coupling_gs": "3/10",
+    "min_curve_volume_string_frame": "1",
+    "max_alpha_prime_ratio_xi_hat_over_2V": "1/10",
+    "so8_gaugino_as_over_pi": "1/3",
+    "e3_instanton_as_over_pi": "2",
+    "dneff_upper_95": "0.17",
+    "forbid_fabricated_proxy_spectrum": true,
+    "pi_enclosure": [
+      "314159265/100000000",
+      "314159266/100000000"
+    ],
+    "zeta3_enclosure": [
+      "120205690/100000000",
+      "120205691/100000000"
+    ],
+    "independent_crosscheck_max_rel_err": "1/1000000000",
+    "min_lean_mutations_rejected": 6
+  },
+  "frozen_link4_thresholds": {
+    "proton_dim6_sk_min_yr": "2.4e34",
+    "proton_dim5_sk_min_yr": "5.9e33",
+    "bk18_r005_max_95": "0.036",
+    "pr4_beta_iso_max_95": "0.0245",
+    "thermal_dneff_max_95": "0.17",
+    "bhsr_smbh_band_eV": [
+      "2.6e-21",
+      "9.6e-17"
+    ],
+    "bhsr_stellar_band_eV": [
+      "1e-14",
+      "1e-10"
+    ],
+    "bhsr_smbh_fa_floor_GeV": "1e15",
+    "short_range_alpha_min": "1",
+    "short_range_lambda_um_open_lo": "38.6",
+    "short_range_lambda_um_closed_hi": "100"
+  },
+  "tasks": {
+    "E1_nontoric_quotient_lvs_escape": {
+      "description": "Constructive audit of Escape 1 across smooth projective CICYs (pCICY), freely-acting CICY and Batyrev-Kreuzer toric quotients X/Gamma, codimension-2 toric/generalized CICYs, and low-h11 n_a = 0 Swiss-cheese Whitney+SO(8) LVS: exact geometry, L_cov >= 168, chi_hat <= -46, CMP-safe SO(8) LVS, Split-SUSY Delta N_eff < 0.17, and same-CY3 U(1)-clean 3-gen chiral SM (fractional D3, magnetized D7, and quotient Wilson-line SM).",
+      "allowed_grades": [
+        "PASS_ESCAPE1_UNIFIED_SURVIVOR",
+        "PARTIAL_ESCAPE1_LVS_DR_PASS_SM_OR_RIGIDITY_BLOCKED",
+        "OBSTRUCTED_ESCAPE1_GEOMETRY_TADPOLE_OR_SM",
+        "OPEN"
+      ]
+    },
+    "E2_small_h11_nonequal_pfaffian_kklt_escape": {
+      "description": "Constructive audit of Escape 2 across concrete small-h11 (h11 in {2..6}, chi < 0 and chi >= 0) orientifolds with non-perturbative terms on every Kahler cycle (m >= h11), honest non-equal Pfaffians A_a in [1, 10], full 2*h11 x 2*h11 real scalar dS Hessian (0 flat axions, all m_a > m_mod/2 -> Delta N_eff = 0), t_min_str > 1, microscopic divisor rigidity, KKLT singular-bulk / throat-gluing control, and same-CY3 U(1)-clean 3-gen chiral SM.",
+      "allowed_grades": [
+        "PASS_ESCAPE2_UNIFIED_SURVIVOR",
+        "PARTIAL_ESCAPE2_EFT_KKLT_DS_PASS_MICROSCOPIC_OR_SM_BLOCKED",
+        "OBSTRUCTED_ESCAPE2_KKLT_CONTROL_OR_SM",
+        "OPEN"
+      ]
+    },
+    "E3_link1_uv_eft_and_link4_ematrix_scoring": {
+      "description": "Score every unified survivor (and clearly labeled EFT benchmarks) through read-only SHA-256-pinned W26-1 uv_eft_gate.py (Link 1 single-channel + coupled multi-channel SDP) and frozen Wave 25 E-Matrix / E-Schema v3.3.18 Day-0 corridors with fabricated_proxy_spectrum_used = false.",
+      "allowed_grades": [
+        "SURVIVES_LINK1_AND_LINK4_DAY0_UNIFIED",
+        "LINK1_ADMISSIBLE_LINK4_EXCLUDED_OR_UNRESOLVED_FAIL_CLOSED",
+        "REJECTED_BY_LINK1_COUPLED_SDP_OR_SINGLE_CHANNEL",
+        "OPEN"
+      ]
+    },
+    "V1_independent_crosscheck_and_lean": {
+      "description": "Independent zero-import SymPy/80-digit mpmath cross-check (max_rel_err <= 1e-9) and pure-Init Lean 4.36.0 certificate (0 imports beyond Init, 0 warnings, 0 sorry, 0 Classical.choice, 0 native_decide, >= 6 live failing mutations rejected).",
+      "allowed_grades": [
+        "PASS",
+        "FAIL",
+        "OPEN"
+      ]
+    },
+    "V2_reproducibility_figures_and_hygiene": {
+      "description": "Deterministic reproduce.py --check in repo and mirror, 300-dpi Arial-only PNG+PDF summary figures, strict RFC-8259 JSON, zero hardcoded user-home paths, zero banned tokens, and 100% pytest -W error pass.",
+      "allowed_grades": [
+        "PASS",
+        "FAIL",
+        "OPEN"
+      ]
+    }
+  },
+  "verdict_classes": [
+    "PASS_CONSTRUCTIVE_IIB_ESCAPE_UNIFIED_SURVIVOR",
+    "CONDITIONAL_CONSTRUCTIVE_ESCAPE_LINK1_PASS_LINK4_OPEN",
+    "EXCLUDED_ON_LINK1_OR_LINK4",
+    "SCOPED_OBSTRUCTION_BOTH_ESCAPES_CLOSED",
+    "INCOMPLETE_OR_FAILED_VERIFICATION"
+  ]
+}
