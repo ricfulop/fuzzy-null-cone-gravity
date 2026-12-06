@@ -1,0 +1,145 @@
+{
+  "verification_stage": "V1B_pure_init_lean_certificate",
+  "grade": "PASS",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "certificate_relative_path": "lean/Wave26Track3A3.lean",
+  "exported_theorems_count": 19,
+  "clean_compile_zero_warnings": true,
+  "source_hygiene_zero_counts": {
+    "imports_beyond_init": 0,
+    "sorry": 0,
+    "admit": 0,
+    "axiom": 0,
+    "native_decide": 0,
+    "Classical_choice": 0
+  },
+  "forbidden_axioms_found": [],
+  "axioms_by_theorem": {
+    "Wave26Track3A3.hrr_lefschetz_chi_hat_identity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave26Track3A3.weierstrass_11_491_exact_zero_chi_hat": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave26Track3A3.weierstrass_frontier_all_nonnegative_chi_hat": [],
+    "Wave26Track3A3.weierstrass_h11_ge_12_strictly_positive_chi_hat": [],
+    "Wave26Track3A3.local_so8_max_fails_ghsv_floor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave26Track3A3.flagship_all_clear_whitney_ghsv_and_o3_but_fail_local": [],
+    "Wave26Track3A3.dp0_curve_stretch_threshold_bracket": [],
+    "Wave26Track3A3.so8_sixfold_exponent_ratio": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave26Track3A3.bulk_axion_exact_shift_invariance": [],
+    "Wave26Track3A3.hodge_index_dp8_sos_identity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave26Track3A3.hodge_index_dp8_isotropic_forces_zero": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave26Track3A3.dp8_stueckelberg_extra_u1_obstruction": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave26Track3A3.jain_2610_28730_componentwise_d7_bounds": [],
+    "Wave26Track3A3.split_susy_cvis_lower_at_inv5": [],
+    "Wave26Track3A3.split_susy_na0_clears_0p17": [],
+    "Wave26Track3A3.multi_axion_hydra_split_susy_na_ge_1": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave26Track3A3.multi_axion_hydra_split_susy_full_mssm_na_ge_2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave26Track3A3.canonical_mssm_and_d7_excluded_all_na": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave26Track3A3.corpus25_counts_and_joint_disjointness": []
+  },
+  "live_mutations_tested": 12,
+  "live_mutations_rejected": 12,
+  "min_mutations_required": 6,
+  "mutations": [
+    {
+      "mutation_id": "mut01_hrr_lefschetz_wrong_coeff",
+      "kernel_rejected": true,
+      "exit_code": 1,
+      "first_diagnostic": "mut01_hrr_lefschetz_wrong_coeff.lean:25:2: error: omega could not prove the goal:"
+    },
+    {
+      "mutation_id": "mut02_weierstrass_11_491_nonzero",
+      "kernel_rejected": true,
+      "exit_code": 1,
+      "first_diagnostic": "mut02_weierstrass_11_491_nonzero.lean:44:38: error: omega could not prove the goal:"
+    },
+    {
+      "mutation_id": "mut03_weierstrass_h11_ge_12_flipped",
+      "kernel_rejected": true,
+      "exit_code": 1,
+      "first_diagnostic": "mut03_weierstrass_h11_ge_12_flipped.lean:53:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation_id": "mut04_local_so8_clears_ghsv",
+      "kernel_rejected": true,
+      "exit_code": 1,
+      "first_diagnostic": "mut04_local_so8_clears_ghsv.lean:70:28: error: omega could not prove the goal:"
+    },
+    {
+      "mutation_id": "mut05_flagship_local_false_clear",
+      "kernel_rejected": true,
+      "exit_code": 1,
+      "first_diagnostic": "mut05_flagship_local_false_clear.lean:79:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation_id": "mut06_dp0_stretch_false_upper_45",
+      "kernel_rejected": true,
+      "exit_code": 1,
+      "first_diagnostic": "mut06_dp0_stretch_false_upper_45.lean:95:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation_id": "mut07_hodge_index_dp8_wrong_sign",
+      "kernel_rejected": true,
+      "exit_code": 1,
+      "first_diagnostic": "mut07_hodge_index_dp8_wrong_sign.lean:172:2: error: omega could not prove the goal:"
+    },
+    {
+      "mutation_id": "mut08_stueckelberg_false_zero_extra_u1",
+      "kernel_rejected": true,
+      "exit_code": 1,
+      "first_diagnostic": "mut08_stueckelberg_false_zero_extra_u1.lean:248:53: error: omega could not prove the goal:"
+    },
+    {
+      "mutation_id": "mut09_jain_so8_false_embed",
+      "kernel_rejected": true,
+      "exit_code": 1,
+      "first_diagnostic": "mut09_jain_so8_false_embed.lean:258:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation_id": "mut10_split_susy_na0_false_exclude",
+      "kernel_rejected": true,
+      "exit_code": 1,
+      "first_diagnostic": "mut10_split_susy_na0_false_exclude.lean:287:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation_id": "mut11_hydra_na_ge_1_false_clear",
+      "kernel_rejected": true,
+      "exit_code": 1,
+      "first_diagnostic": "mut11_hydra_na_ge_1_false_clear.lean:313:28: error: maximum recursion depth has been reached"
+    },
+    {
+      "mutation_id": "mut12_corpus25_false_joint_survivor",
+      "kernel_rejected": true,
+      "exit_code": 1,
+      "first_diagnostic": "mut12_corpus25_false_joint_survivor.lean:373:2: error: Tactic `decide` proved that the proposition"
+    }
+  ]
+}
