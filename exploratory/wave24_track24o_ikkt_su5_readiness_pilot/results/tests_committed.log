@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-8.4.2, pluggy-1.6.0 -- /Library/Frameworks/Python.framework/Versions/3.13/bin/python3
+rootdir: /Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_23db0dd2-ca5d-4545-cc74-3e985e87197c/exploratory/wave24_track24o_ikkt_su5_readiness_pilot
+plugins: anyio-4.12.1, timeout-2.4.0, dash-3.2.0, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 39 items
+
+test_evidence.py::test_every_serialized_leaf_mutation_is_rejected PASSED [  2%]
+test_evidence.py::test_results_recompute_and_measured_reducer_flip PASSED [  5%]
+test_evidence.py::test_fixed_kernel_grade_mutation[matrix_max_abs] PASSED [  7%]
+test_evidence.py::test_fixed_kernel_grade_mutation[skew_max_abs] PASSED  [ 10%]
+test_evidence.py::test_fixed_kernel_grade_mutation[action_abs] PASSED    [ 12%]
+test_evidence.py::test_fixed_kernel_grade_mutation[phase_abs] PASSED     [ 15%]
+test_evidence.py::test_fixed_kernel_grade_mutation[anchor_unit_abs] PASSED [ 17%]
+test_evidence.py::test_fixed_kernel_grade_mutation[pf_squared_det_relative] PASSED [ 20%]
+test_evidence.py::test_fixed_kernel_grade_mutation[pf_abs_squared_det_abs_relative] PASSED [ 23%]
+test_evidence.py::test_fixed_kernel_grade_mutation[pf_mod_evaluator_relative] PASSED [ 25%]
+test_evidence.py::test_fixed_kernel_grade_mutation[force_relative] PASSED [ 28%]
+test_evidence.py::test_fixed_kernel_grade_mutation[boson_force_relative] PASSED [ 30%]
+test_evidence.py::test_fixed_kernel_grade_mutation[richardson_force_relative_max] PASSED [ 33%]
+test_evidence.py::test_fixed_kernel_grade_mutation[reversal_relative] PASSED [ 35%]
+test_evidence.py::test_fixed_kernel_grade_mutation[reflection_phase_abs] PASSED [ 38%]
+test_evidence.py::test_common_basis_normalization_and_weyl_conventions PASSED [ 41%]
+test_evidence.py::test_complex_determinant_and_distinct_fermion_check PASSED [ 43%]
+test_evidence.py::test_paired_block_and_planning_controls PASSED         [ 46%]
+test_evidence.py::test_lossless_archive_hygiene_codec PASSED             [ 48%]
+test_evidence.py::test_ledger_caps PASSED                                [ 51%]
+test_evidence.py::test_frozen_blobs_and_commit_scope PASSED              [ 53%]
+test_evidence.py::test_decision_and_finding_tables PASSED                [ 56%]
+test_evidence.py::test_hygiene_all_paths_content_and_archive_streams PASSED [ 58%]
+test_evidence.py::test_arials_and_dpi PASSED                             [ 61%]
+test_evidence.py::test_verified_arxiv_sources PASSED                     [ 64%]
+test_verdict.py::test_reachability[SU5-READY-changes0] PASSED            [ 66%]
+test_verdict.py::test_reachability[SU5-MARGINAL-changes1] PASSED         [ 69%]
+test_verdict.py::test_reachability[SU5-NO-GO-changes2] PASSED            [ 71%]
+test_verdict.py::test_reachability[INCOMPLETE-changes3] PASSED           [ 74%]
+test_verdict.py::test_live_grade_flip[kernel] PASSED                     [ 76%]
+test_verdict.py::test_live_grade_flip[warmup] PASSED                     [ 79%]
+test_verdict.py::test_live_grade_flip[blocks] PASSED                     [ 82%]
+test_verdict.py::test_live_grade_flip[dynamics] PASSED                   [ 84%]
+test_verdict.py::test_live_grade_flip[phase] PASSED                      [ 87%]
+test_verdict.py::test_live_grade_flip[ward] PASSED                       [ 89%]
+test_verdict.py::test_live_grade_flip[cross_start] PASSED                [ 92%]
+test_verdict.py::test_live_grade_flip[doubled_block] PASSED              [ 94%]
+test_verdict.py::test_live_grade_flip[radial_cutoff] PASSED              [ 97%]
+test_verdict.py::test_low_phase_requires_dynamics_evidence PASSED        [100%]
+
+============================== 39 passed in 1.88s ==============================
