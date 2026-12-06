@@ -634,3 +634,108 @@ theorem b2_layer2_upstream_binding_rejects_swap_and_alias :
 #print axioms bhsr_exact_fourth_power_order
 #print axioms ecosmo_lossless_echo_underflow_overflow_safe
 #print axioms b2_layer2_upstream_binding_rejects_swap_and_alias
+
+inductive AxSubGrade where
+  | excluded95
+  | flaggedSens
+  | withinScreen
+  | openSub
+  | notApplicable
+  deriving DecidableEq, Repr
+
+def reduceAxiverseD325 (g1 g2 g3 : AxSubGrade) : SlotStatus :=
+  if g1 = .excluded95 ∨ g2 = .excluded95 ∨ g3 = .excluded95 then SlotStatus.excluded
+  else if g1 = .openSub ∨ g2 = .openSub ∨ g3 = .openSub then SlotStatus.openSlot
+  else if g1 = .notApplicable ∧ g2 = .notApplicable ∧ g3 = .notApplicable then SlotStatus.openSlot
+  else if g1 = .flaggedSens ∨ g2 = .flaggedSens ∨ g3 = .flaggedSens then SlotStatus.unresolved
+  else if g1 = .withinScreen ∧ g2 = .withinScreen ∧ g3 = .withinScreen then SlotStatus.compatible
+  else SlotStatus.unresolved
+
+def isNotApp : AxSubGrade → Bool
+  | .notApplicable => true
+  | _ => false
+
+def isWithinOrNa : AxSubGrade → Bool
+  | .withinScreen => true
+  | .notApplicable => true
+  | _ => false
+
+def isSlotStatus : SlotStatus → SlotStatus → Bool
+  | .compatible, .compatible => true
+  | .excluded, .excluded => true
+  | .unresolved, .unresolved => true
+  | .openBounded, .openBounded => true
+  | .openSlot, .openSlot => true
+  | .templateRequired, .templateRequired => true
+  | _, _ => false
+
+def sumAxTriples (f : AxSubGrade → AxSubGrade → AxSubGrade → Nat) : Nat :=
+  let row (g1 g2 : AxSubGrade) : Nat :=
+    f g1 g2 .excluded95 + f g1 g2 .flaggedSens + f g1 g2 .withinScreen +
+    f g1 g2 .openSub + f g1 g2 .notApplicable
+  let plane (g1 : AxSubGrade) : Nat :=
+    row g1 .excluded95 + row g1 .flaggedSens + row g1 .withinScreen +
+    row g1 .openSub + row g1 .notApplicable
+  plane .excluded95 + plane .flaggedSens + plane .withinScreen +
+  plane .openSub + plane .notApplicable
+
+def countTripleStatus (target : SlotStatus) : Nat :=
+  sumAxTriples fun g1 g2 g3 => if isSlotStatus target (reduceAxiverseD325 g1 g2 g3) then 1 else 0
+
+def countNaTripleStatus (target : SlotStatus) : Nat :=
+  sumAxTriples fun g1 g2 g3 =>
+    let na := isNotApp g1 || isNotApp g2 || isNotApp g3
+    if na && isSlotStatus target (reduceAxiverseD325 g1 g2 g3) then 1 else 0
+
+def countDowngradedNaTriples : Nat :=
+  sumAxTriples fun g1 g2 g3 =>
+    let na := isNotApp g1 || isNotApp g2 || isNotApp g3
+    let allNa := isNotApp g1 && isNotApp g2 && isNotApp g3
+    let rawSurv := na && !allNa && isWithinOrNa g1 && isWithinOrNa g2 && isWithinOrNa g3
+    if rawSurv && isSlotStatus .unresolved (reduceAxiverseD325 g1 g2 g3) then 1 else 0
+
+def tier0OutOfScopeSlot : SlotStatus := SlotStatus.unresolved
+
+def eschemaAxiverseAccept (assessmentBound typedScreenLinked futureReuseAnchored nonNaRequired : Bool) : Bool :=
+  assessmentBound && typedScreenLinked && futureReuseAnchored && nonNaRequired
+
+-- (47) Settled q4/q7 Narrow D3-25: COMPATIBLE iff all 3 subcorridors are WITHIN_SCREEN; mixed-N/A EXCLUDED stays EXCLUDED and mixed-N/A OPEN stays OPEN (AMD-10).
+theorem amd10_q4_q7_narrow_d3_25_compatible_iff_all_three_within (g1 g2 g3 : AxSubGrade) :
+    (reduceAxiverseD325 g1 g2 g3 = SlotStatus.compatible ↔
+      g1 = .withinScreen ∧ g2 = .withinScreen ∧ g3 = .withinScreen) ∧
+    reduceAxiverseD325 .withinScreen .notApplicable .withinScreen = SlotStatus.unresolved ∧
+    reduceAxiverseD325 .excluded95 .notApplicable .withinScreen = SlotStatus.excluded ∧
+    reduceAxiverseD325 .openSub .notApplicable .withinScreen = SlotStatus.openSlot := by
+  cases g1 <;> cases g2 <;> cases g3 <;> simp [reduceAxiverseD325]
+
+-- (48) Tier 0 out_of_scope maps to unresolved and blocks SURVIVES_DAY0 in any aggregate corridor list (AMD-10).
+theorem amd10_tier0_out_of_scope_blocks_survives_day0 (rest : List SlotStatus) :
+    tier0OutOfScopeSlot = SlotStatus.unresolved ∧
+    aggregateList (tier0OutOfScopeSlot :: rest) ≠ AggStatus.survivesDay0 := by
+  refine ⟨rfl, ?_⟩
+  apply aggregate_noncompatible_blocks_survival (tier0OutOfScopeSlot :: rest) tier0OutOfScopeSlot
+  · simp
+  · decide
+
+-- (49) E-Schema intake acceptance requires bound owner assessment, check-linked typed screen, anchored future reuse, and mandatory N/A status (AMD-10).
+theorem amd10_eschema_assessment_and_typed_screen_binding (a b c d : Bool) :
+    eschemaAxiverseAccept a b c d = true ↔ a = true ∧ b = true ∧ c = true ∧ d = true := by
+  cases a <;> cases b <;> cases c <;> cases d <;> simp [eschemaAxiverseAccept]
+
+-- (50) Exact 125-triple Narrow D3-25 partition: total=(1,61,38,25), mixed-N/A=(0,24,19,18), downgraded=6 (AMD-10).
+theorem amd10_narrow_d3_25_exact_125_partition :
+    countTripleStatus .compatible = 1 ∧
+    countTripleStatus .excluded = 61 ∧
+    countTripleStatus .openSlot = 38 ∧
+    countTripleStatus .unresolved = 25 ∧
+    countNaTripleStatus .compatible = 0 ∧
+    countNaTripleStatus .excluded = 24 ∧
+    countNaTripleStatus .openSlot = 19 ∧
+    countNaTripleStatus .unresolved = 18 ∧
+    countDowngradedNaTriples = 6 := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+#print axioms amd10_q4_q7_narrow_d3_25_compatible_iff_all_three_within
+#print axioms amd10_tier0_out_of_scope_blocks_survives_day0
+#print axioms amd10_eschema_assessment_and_typed_screen_binding
+#print axioms amd10_narrow_d3_25_exact_125_partition

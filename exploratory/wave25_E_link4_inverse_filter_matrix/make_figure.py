@@ -137,7 +137,7 @@ def build_figures() -> None:
     for spine in ax_a.spines.values():
         spine.set_visible(False)
     ax_a.set_title(
-        "A. Fail-Closed Link 3 x Link 4 Survival Matrix (AMD-09, Gate 5: OPEN)",
+        "A. Fail-Closed Link 3 x Link 4 Survival Matrix (AMD-10, Gate 5: OPEN)",
         fontsize=10.8,
         fontweight="bold",
         pad=26,

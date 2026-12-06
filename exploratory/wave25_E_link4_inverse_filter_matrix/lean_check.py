@@ -1,4 +1,4 @@
-"""Compile pure-Init Lean 4.36.0 theorems and run 24 live Lean mutation checks."""
+"""Compile pure-Init Lean 4.36.0 theorems and run 28 live Lean mutation checks."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import hashlib
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -17,7 +18,18 @@ if str(TRACK_DIR) not in sys.path:
 
 import classifier as clf  # noqa: E402
 
-LEAN_BIN = "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean"
+
+def _resolve_lean_bin() -> str:
+    env_bin = os.environ.get("LEAN_BIN")
+    if env_bin:
+        return env_bin
+    elan_bin = pathlib.Path.home() / ".elan" / "toolchains" / "leanprover--lean4---v4.36.0" / "bin" / "lean"
+    if elan_bin.exists():
+        return str(elan_bin)
+    return shutil.which("lean") or "lean"
+
+
+LEAN_BIN = _resolve_lean_bin()
 LEAN_FILE = TRACK_DIR / "lean" / "InverseFilterMatrix.lean"
 OUT_STATUS = TRACK_DIR / "results" / "lean_status.json"
 ALLOWED_AXIOMS = {"propext", "Quot.sound", "Classical.choice"}
@@ -195,6 +207,26 @@ def check_lean() -> dict[str, Any]:
             "M24_b2_layer2_skips_id_or_vertex_hash",
             r"  shaBound && bridgeBound && idMatch && vertexHashMatch && geomMatch",
             "  shaBound && bridgeBound && geomMatch",
+        ),
+        (
+            "M25_d3_25_mixed_na_surviving_claims_compatible",
+            r"else if g1 = \.withinScreen ∧ g2 = \.withinScreen ∧ g3 = \.withinScreen then SlotStatus\.compatible\n  else SlotStatus\.unresolved",
+            "else if g1 = .withinScreen ∧ g2 = .withinScreen ∧ g3 = .withinScreen then SlotStatus.compatible\n  else SlotStatus.compatible",
+        ),
+        (
+            "M26_q7_mixed_na_excluded_downgrades_to_unresolved",
+            r"if g1 = \.excluded95 ∨ g2 = \.excluded95 ∨ g3 = \.excluded95 then SlotStatus\.excluded",
+            "if g1 = .excluded95 ∨ g2 = .excluded95 ∨ g3 = .excluded95 then\n    if g1 = .notApplicable ∨ g2 = .notApplicable ∨ g3 = .notApplicable then SlotStatus.unresolved else SlotStatus.excluded",
+        ),
+        (
+            "M27_eschema_skips_typed_screen_or_future_anchor",
+            r"assessmentBound && typedScreenLinked && futureReuseAnchored && nonNaRequired",
+            "assessmentBound && nonNaRequired",
+        ),
+        (
+            "M28_out_of_scope_maps_to_compatible",
+            r"def tier0OutOfScopeSlot : SlotStatus := SlotStatus\.unresolved",
+            "def tier0OutOfScopeSlot : SlotStatus := SlotStatus.compatible",
         ),
     ]
 
