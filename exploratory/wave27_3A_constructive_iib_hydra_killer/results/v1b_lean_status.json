@@ -1,0 +1,117 @@
+{
+  "task_id": "V1B_lean4_36_pure_init_certificate",
+  "grade": "PASS",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "imports_beyond_init": 0,
+  "warning_count": 0,
+  "sorry_count": 0,
+  "classical_choice_count": 0,
+  "native_decide_count": 0,
+  "theorem_count": 20,
+  "axioms_by_theorem": {
+    "Wave27Track3A.lefschetz_local_tadpole_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave27Track3A.whitney_chi_hat_ceiling": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave27Track3A.low_h11_u1_stueckelberg_wall_le5": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave27Track3A.low_h11_u1_stueckelberg_wall_le6": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave27Track3A.dp8_extra_u1_strictly_positive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave27Track3A.jain_so8_and_quotient_su5_dim_obstruction": [],
+    "Wave27Track3A.pcicy_cmw20_local_tadpole_fails_ghsv": [],
+    "Wave27Track3A.bk16_max_local_and_stretched_whitney_fail_ghsv": [],
+    "Wave27Track3A.bk16_h11_3_to_5_zero_diagonal_dp_and_all_fail_ghsv": [],
+    "Wave27Track3A.ckmqv21_whitney_half_integer_obstruction": [],
+    "Wave27Track3A.dp0_curve_stretch_floor_gt_45": [],
+    "Wave27Track3A.ckmqv21_dp5_curve_stretch_floor_gt_550": [],
+    "Wave27Track3A.split_susy_na0_clears_0p17_vs_na1_hydra": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave27Track3A.escape1_subfamily1d_whitney_split_destroys_ghsv": [],
+    "Wave27Track3A.kklt_chi_nonneg_small_h11_lefschetz_ceiling": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave27Track3A.kklt_singular_bulk_e3_and_so8_obstruction": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave27Track3A.kklt_singular_bulk_nc_exceeds_cmw19_h11_le_6_ceiling": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave27Track3A.kklt_kinematic_axion_decoupling_criterion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave27Track3A.kklt_extremal_h11_5_6_rstar_exceeds_so8_ratio": [],
+    "Wave27Track3A.w27_3A_unified_disjointness_zero_survivors": []
+  },
+  "mutations_tested": 10,
+  "mutations_rejected": 10,
+  "mutation_results": [
+    {
+      "mutation_id": "M01_break_lefschetz_ceiling",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M02_break_whitney_ceiling",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M03_break_u1_wall_le5",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M04_break_jain_su5_dim",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M05_break_bk16_ghsv_fail",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M06_break_dp0_stretch_floor",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M07_break_hydra_na1",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M08_break_chi_nonneg_ceiling",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M09_break_singular_bulk_nc_bound",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M10_break_zero_survivors",
+      "rejected_by_lean_kernel": true,
+      "exit_code": 1
+    }
+  ]
+}

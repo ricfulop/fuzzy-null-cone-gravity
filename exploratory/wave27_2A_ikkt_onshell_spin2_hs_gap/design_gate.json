@@ -1,0 +1,24 @@
+{
+  "track": "W27-2A",
+  "baseline": "86058231da7fe02bdb454ce7ff76a36a8bbbe6a9",
+  "target": "Lorentzian 10D IKKT with a 3+1D covariant matrix spacetime and nontrivial compact fuzzy factor, using a specified nonzero mass deformation or the complete one-loop effective action at that order.",
+  "evidence_contract": {
+    "admissible_saddle": "All ten variations must vanish as operator identities, or give a dimensionless per-equation residual at most 1e-8 relative to the sum of EOM term norms (zero for an exactly zero equation). Give regulator, representation, Lorentzian contour and constraints and bound numerical and truncation errors. Variations restricted to background moduli, classical undeformed backgrounds and probe treatments of compact dynamics are insufficient.",
+    "complete_physical_kernel": "Use the same action and saddle, a Lorentzian boundary prescription, gauge quotient or BRST reduction, constraints, and a derived conserved-source vertex. Include compact, fiber, frame, scalar, vector and constraint mixing or prove the needed block decomposition.",
+    "positive_newton": "A finite positive inverse Newton constant matched to the physical IR tensor response on the admissible saddle.",
+    "two_positive_helicities": "Exactly two independent massless helicity plus/minus two modes with positive residues after the constraint reduction.",
+    "fierz_pauli_ward": "Exact linearized diffeomorphism Ward identity for the sourced response and Fierz-Pauli exchange between conserved sources in the local flat limit, including its relative trace coefficient.",
+    "no_extra_ir_poles": "No extra light propagating scalar, vector or tensor pole inconsistent with pure GR, and no physical negative-residue or tachyonic pole in the claimed theory regime.",
+    "spin3_gap_and_coupling": "Compute the physical pole masses and conserved stress-source residues for spin 3 on the same saddle. Masses must be real with m/H at least 10 in the checked regime, and the hierarchy and suppression of IR stress-source exchange must persist in a stated controlled scaling limit.",
+    "spin4_gap_and_coupling": "Apply the spin-3 requirements independently to spin 4.",
+    "higher_spin_tail_control": "Give a uniform bound or exact reduction of the remaining spin tower, including source decoupling. A finite fiber cutoff needs a controlled cutoff limit.",
+    "link1_match": "Match the controlled 4D IR source exchange and helicity content to the W26-1 target.",
+    "certified_no_go": "A physical ghost, non-GR sourced pole, or unsuppressed light higher-spin obstruction proven throughout the declared target class relevant to retirement, or an exact impossibility proof covering all admissible saddles in that class. A failed example, a restricted action, an unknown mass, or a zero compact Laplacian term cannot certify retirement.",
+    "fabricated_proxy_spectrum_used": "Must be false for any conclusive grade. Missing, foreign and proxy values cannot be promoted to physical pole data."
+  },
+  "decisions": {
+    "SAVE_IKKT_GRAVITY": "Every affirmative predicate is certified true and no contradictory no-go flag is present.",
+    "RETIRE_IKKT_HIGHER_SPIN_OR_GHOST_NO_GO": "A scope-complete no-go is certified and a simultaneous affirmative case is absent.",
+    "HOLD_EXACT_OPEN_GAP": "Every other evidence state, including malformed or contradictory evidence."
+  }
+}
