@@ -1,0 +1,9 @@
+id	decision	alternatives_rejected	status
+D1-representation	Exact rationals as (num, den) pairs without normalisation; equality by cross-multiplication; c1-affine numbers as pairs (a, b)	Lean Rat, which is not in Init and would breach the pure-Init rule	adopted
+D2-scope-G0d	Lean certifies only the algebraic reduction of the Mellin coefficients; the analytic validity of the Mellin expansion stays OPEN	Formalising Mellin and Bessel asymptotics, which is outside pure Init	adopted
+D3-mellin-constants	M_n from the closed form (-1)^(n/2) 2^n (n!)^2 / (16^(n/2) ((n/2)!)^2), with odd n >= 1 set to zero; mpmath agreement checked to 1e-39	Formalising the Gamma half-integer identities, which is not done here	adopted
+D4-independence	Python re-derivation with fractions.Fraction written from scratch; no sympy; no builder code imported or executed	Reusing builder code, which would break independence	adopted
+D5-constant-part	m^0 part of int_m^1 phi/p^2 taken as sum over n>=2 of phi_n/(n-1), with the p^-2 term required to vanish; O(m^k) remainders not formalised	Symbolic m-dependence, which needs real-valued integration not present in Init	adopted
+D6-numeric-observation	G0d numeric check by composite Gauss-Legendre in double precision, reported as an observation with no pass or fail threshold	A post-look threshold, which would be a new gate after the freeze	adopted
+D7-gate-M4-wording	Gate text reads 'uses 51 instead of 52'; the executed mutation sets the a2 c1-coefficient from -51/8 to -52/8, a single-digit change	Rewriting the frozen gate after the fact	adopted (MINOR, recorded)
+D8-lean-header	Header comment reworded to avoid literal proof-token words, so the token scan stays clean; no semantic change	Keeping the literal words in comments	adopted

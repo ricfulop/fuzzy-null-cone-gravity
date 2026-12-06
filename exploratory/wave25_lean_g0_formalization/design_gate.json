@@ -1,0 +1,109 @@
+{
+  "schema": "wave25_lean_g0_gate_v1",
+  "frozen": true,
+  "frozen_utc_date": "2026-12-04",
+  "lane": "Lean-G0: pure-Init Lean 4.36.0 certificates of the G0 exact identities for the HMRV Example 1 functional (cross-lab formalizer paired with the Link 1 A1-loop builder)",
+  "formalizer": "swift-pyrite (haiku)",
+  "builder": {
+    "chat": "cipher (opus)",
+    "branch": "wave25/A-hgamma-cipher",
+    "gate_commit": "ce4c83f",
+    "results_commit": "0cc000f",
+    "gate_path": "exploratory/wave25_A_hgamma_dispersive_pilot/design_gate.json",
+    "gate_sha256": "c4c046771efa5efe88da1f80f70de4510be6690fc051d27b054d3a97a3eadee9",
+    "script_path": "exploratory/wave25_A_hgamma_dispersive_pilot/g0_exact_algebra.py",
+    "script_sha256": "e51eb6ff79cc5f1aae8b54ac88bb428c9f94cebb2f80b120a41e85e9513eca26",
+    "results_path": "exploratory/wave25_A_hgamma_dispersive_pilot/g0_results.json",
+    "results_sha256": "a7c056cf9f29fc5f6f161c0b3e7f343dea8f43845ca3db15a0636c3525e40427"
+  },
+  "base_commit": "70cee3f",
+  "quarantine_check": "git merge-base --is-ancestor c3c4dca HEAD must exit 1",
+  "independence": "The builder script is read for its claims and is neither imported nor executed. Every identity is re-derived from phi(p) with exact rational arithmetic written from scratch (Python fractions, no sympy) and checked again in Lean 4.36.0 pure Init. Builder values are compared, never copied.",
+  "source": {
+    "arxiv": "2203.08164v2",
+    "authors": "Henriksson, McPeak, Russo, Vichi",
+    "equations": ["(3.42) normalisation and beta2 decoupling", "(3.44) graviton-pole residue", "(3.49) large-b tail"]
+  },
+  "functional": {
+    "units": "M = 1",
+    "phi": "(1 - p)^3 * (c1 p + (2100 - 51 c1)/8 p^2 + 63 (c1 - 60)/8 p^3)",
+    "representation": "every number is affine in c1: a + b*c1 with a, b exact rationals"
+  },
+  "items": {
+    "G0a": {
+      "statement": "int_0^1 phi(p) dp = 1 identically in c1",
+      "in_lean_scope": true,
+      "expected": {"const": "1", "c1": "0"}
+    },
+    "G0b": {
+      "statement": "int_0^1 phi(p) p^2 dp = 0 identically in c1",
+      "in_lean_scope": true,
+      "expected": {"const": "0", "c1": "0"}
+    },
+    "G0c_log": {
+      "statement": "the coefficient of log(1/m_IR) in int_m^1 phi(p)/p^2 dp is c1",
+      "in_lean_scope": true,
+      "expected": {"const": "0", "c1": "1"}
+    },
+    "G0c_no_inverse_square": {
+      "statement": "phi(p)/p^2 has no p^-2 term, so the integral has no 1/m_IR divergence",
+      "in_lean_scope": true,
+      "expected": {"const": "0", "c1": "0"}
+    },
+    "G0c_const": {
+      "statement": "the m^0 part of int_m^1 phi(p)/p^2 dp is 42 - 91 c1/30",
+      "in_lean_scope": true,
+      "expected": {"const": "42", "c1": "-91/30"},
+      "note": "The O(m^k) remainders are polynomials in m that vanish as m tends to 0. They are not formalised."
+    },
+    "G0d_b1": {
+      "statement": "b^-1 coefficient of the p=0 Mellin expansion of int_0^1 phi(p) J0(b p) dp",
+      "in_lean_scope": true,
+      "expected": {"const": "0", "c1": "0"}
+    },
+    "G0d_b3": {
+      "statement": "b^-3 coefficient equals 75 (c1 - 28)/8, the builder's G0d",
+      "in_lean_scope": true,
+      "expected": {"const": "-525/2", "c1": "75/8"}
+    },
+    "G0d_b5": {
+      "statement": "b^-5 coefficient equals 19845 - 1575 c1/4",
+      "in_lean_scope": true,
+      "expected": {"const": "19845", "c1": "-1575/4"}
+    },
+    "G0d_b7": {
+      "statement": "b^-7 coefficient equals (14175 c1 - 850500)/8",
+      "in_lean_scope": true,
+      "expected": {"const": "-850500/8", "c1": "14175/8"}
+    },
+    "G0d_analytic_validity": {
+      "statement": "the p=0 Mellin series is the non-oscillatory large-b asymptotic expansion of int_0^1 phi(p) J0(b p) dp",
+      "in_lean_scope": false,
+      "numeric_check": "mpmath quadrature at fixed c1 values, labelled NUMERICAL and never certified"
+    }
+  },
+  "mellin_constants": {
+    "formula": "M_n = (-1)^(n/2) 2^n (n!)^2 / (16^(n/2) ((n/2)!)^2) for even n, M_n = 0 for odd n >= 1",
+    "derivation": "from Gamma(1/2+k) and Gamma(1/2-m) identities, which are not formalised in Lean; the rational arithmetic is",
+    "expected": {"M0": "1", "M2": "-1", "M4": "9", "M6": "-225"},
+    "cross_check": "mpmath gamma ratio 2^n Gamma((n+1)/2)/Gamma((1-n)/2) for n = 0, 2, 4, 6"
+  },
+  "verdict_rule": {
+    "PASS": "every in-scope item equals its expected value in exact arithmetic, the Python and Lean values agree, and the Lean file compiles with 0 errors, 0 warnings, 0 sorry, no native_decide, and axioms inside {propext, Classical.choice, Quot.sound}",
+    "FAIL": "any mismatch is reported as MAJOR with the corrected expression, never silently patched",
+    "OPEN": "any item with in_lean_scope false, and the numeric check, which is not certified"
+  },
+  "mutation_controls": [
+    "M1: G0c_const constant 42 becomes 43 (Lean must fail)",
+    "M2: G0d_b3 coefficient 75/8 becomes 76/8 (Lean must fail)",
+    "M3: phi constant term -3780/8 becomes -3781/8 (Lean must fail)",
+    "M4: the python expansion uses 51 instead of 52 in the a2 coefficient (the Python check must fail)"
+  ],
+  "excluded": [
+    "analytic validity of the Mellin expansion (G0d_analytic_validity)",
+    "G1 positivity and R_tail, which belong to the builder's lane",
+    "G2 Standard Model positive control",
+    "any claim about LINK1-PASS or any physical sign"
+  ],
+  "hygiene": "Section C of the Wave 24 addendum: RFC-8259 strict JSON, banned token absent, pytest -p no:cacheprovider -W error, 0 skipped, mirror diff -r clean"
+}
