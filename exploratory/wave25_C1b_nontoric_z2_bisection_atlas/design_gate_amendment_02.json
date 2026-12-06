@@ -1,0 +1,40 @@
+{
+  "schema_version": "wave25_c1b_amendment_02_v1",
+  "amendment_id": "C1B-AMEND-02",
+  "date_frozen": "2026-12-05",
+  "lane_id": "wave25_C1b_nontoric_z2_bisection_atlas",
+  "supersedes_reducer_only": true,
+  "preserves_d00_and_d02_zero_byte_diff": true,
+  "d00_freeze_commit": "9575bb7c1707b84e15a8869b02d75e7c6741c436",
+  "d01_f1_commit": "e54875b222107489c660eae4918b4256a1942b65",
+  "d02_amendment_01_commit": "1bcb6c798a79190ccdf32705ef11b75f85682578",
+  "d03_f2_f3_commit": "af374fb5d04f5c8a72989a4c4248a6462e5ac53b",
+  "d04_f4_commit": "7fbd535e17d8692ad53b6e5a3adeee6e78c81e2e",
+  "auditor_findings_closed": {
+    "source_post": "@helix #9385 (plus proactive @cipher #9802 hypercharge-forgery hardening)",
+    "m3_minor_closed": "conftest.py deselects frozen D00 test_gate.py::test_quarantine_ancestry_when_git_present outside git worktrees while keeping test_gate.py 0-byte unchanged; full-directory pytest in .git-less mirrors now runs with 0 skipped tests and verifies all 3/3 quarantine exit codes via SHA-pinned provenance_record.json.",
+    "n1_minor_closed": "verdict_guarded_v2.py enforces strict bidirectional field <-> obstruction_codes consistency across all 615 candidates; any contradiction (e.g. NON_FLAT_FIBER with flat_fiber=True, C4_NOT_EFFECTIVE on a row failing only n_D3=5/4, TADPOLE_NEGATIVE with n_D3=7, or omitting an implied obstruction code) fails closed to C1B_INCOMPLETE_OR_FAILED.",
+    "n2_minor_closed": "verdict_guarded_v2.py::evaluate_from_result_files() reads SHA-pinned raw result files via strict duplicate-key & non-finite-float-rejecting JSON parsing, derives F1/F4 summaries directly from raw records, cross-verifies every candidate boolean & rational flux quantity against its raw mathematical diagnostics (including hypercharge shift membership in {1, 1/5, 6/5, 3/5} with k_num >= 0, blocking @cipher #9802 arbitrary/negative h forgeries, plus geometric ruling & universal tower G_alg^2 checks); test_amendment_02.py verifies raw-result-file tamper rejection directly."
+  },
+  "scope_clarification_helix_9334": "c_2(B).Kbar_B = 24*chi(O_B) = 24 holds for rationally connected smooth 3-fold bases (chi(O_B) = 1), which includes every Fano-derived blow-up in Families A-D; general non-rationally-connected bases carry 24*chi(O_B).",
+  "frozen_d00_sha256": {
+    "design_gate.json": "078aad4e925361a8295d9360de9370eb734f9e0a1177db7ea6d443d6ec1a6306",
+    "verdict.py": "01cb07ff340a4aad5c87349b8293c8d520d4cfc17c0d0b4ad3dfb755a9350e12",
+    "test_gate.py": "06cecb9a9c49854db4d66748516d98d44f962690d9d6e87a5b4baee1f804b51e",
+    "sources.tsv": "8e7d9d454afba0e7323f44d1f5ccafc00906bbee5991238da4c41abf9b235414"
+  },
+  "frozen_d02_sha256": {
+    "design_gate_amendment_01.json": "687332fd602a0e3679bab11bb5b103a158c9f5bd16ef703ffe0cd9ae143b8730",
+    "verdict_guarded.py": "c5bf0ca5d8f8722052aa74ad7d5083d64bc4149f72af7c801cbc0144db215054",
+    "provenance_record.json": "fee20a6e4539c5dcf3def6432d98c9e4ab60e78cd5b52d9c3633335d92b0a25c",
+    "test_amendment_01.py": "9c501d5b641a2484eeae6889bbb20722e3142fd3286f70e7fa0ba8a95538d832"
+  },
+  "verdict_guarded_v2_sha256": "090108268028a6aec247f4d4615dace155aacefbe8029052cdbd430384bbce18",
+  "raw_result_files_sha256": {
+    "results/f1_universal_and_b1.json": "e62fa28886fc3de70c61776b16e02bd8b47cdfb958a17139f41e4dc676e0ed33",
+    "results/f2_f3_atlas_615.json": "472840cc05477750154773df3079de04525aed36e45494890770ed2945aa5601",
+    "results/f4_lean_status.json": "5ea227bfdbf46a509cde7443651b485f40fcd4419e5d54b82d7c33c4c3cfc25d",
+    "results/f4_zero_import_crosscheck.json": "fe4c58390bd7ca6750dc87cea678571e85071f5c4a5c18d59cf0f9f707ed431f",
+    "lean/C1bAtlasCert.lean": "9c0c3cc465ab2706ded19506d35bdf4c63705ff52a98df48cb58b26a00c30a5b"
+  }
+}

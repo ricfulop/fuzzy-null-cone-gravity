@@ -1,0 +1,96 @@
+{
+  "schema_version": "wave25-iwasawa-rigid-d6-dt-gate-v1",
+  "track": "D9(b)",
+  "title": "Type IIA Iwasawa Z2xZ2 Rigid Fractional-D6 Discrete-Torsion Integer & Universal Calibration Feasibility Screen",
+  "frozen_before_any_solver": true,
+  "base_commit": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "clean_wave15_ancestor": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "upstream_24n_commit": "e2eeb87266c6d2f5d1ef04ca8244a59e1fce4581",
+  "quarantined_forbidden_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "compute_budget": {
+    "remote_spend_usd": 0.0,
+    "local_core_h_cap": 1.0,
+    "execution_mode": "local_cpu_exact_symbolic_rational_and_lean"
+  },
+  "references": [
+    "Cribiori, Junghans, Van Riet, Wrase, Yamada (arXiv:2107.00019), eqs. (3.19)-(3.25) and App. C",
+    "Forste and Honecker (arXiv:1010.6070), Section 3 eqs. (35)-(52), Tables 6-7, and Table 11",
+    "Track 24N report & X24N M1-M3 audit (commit e2eeb87266c6d2f5d1ef04ca8244a59e1fce4581)"
+  ],
+  "conventions": {
+    "nilmanifold_algebra": "[E2,E3] = [E4,E5] = k E1, [E3,E4] = [E2,E5] = k E6; k in Z_{>=1}",
+    "alpha_basis": "[(0,1,2), (0,3,4), (1,4,5), (2,3,5)] = [e123, e145, e256, e346]",
+    "beta_basis": "[(3,4,5), (1,2,5), (0,2,3), (0,1,4)] = [e456, e236, e134, e125]",
+    "involutions": "sigma=(+,+,+,-,-,-), theta=(-,-,+,-,+,-), theta'=(+,-,-,-,-,+)",
+    "untwisted_tadpole_per_species": "2 * Q_K - 4 * eta_K * n_O6[K] = -k * f1 for K=0,1,2,3 (24N cover normalization)",
+    "discrete_torsion_sign_rule": "eta_K in {-1,+1}, prod_{K=0}^3 eta_K = -1 (48 surviving twisted 3-cycles, odd number of exotic O6 species)"
+  },
+  "thresholds": {
+    "num_random_su3_trials": 5000,
+    "random_seed": 20261205,
+    "bfgs_starts": 50,
+    "bfgs_min_tol": 1e-12,
+    "pairwise_num_tol": -1e-14,
+    "max_factorizable_wrap": 6,
+    "k_scan_max": 8,
+    "lean_min_theorems": 18,
+    "lean_min_mutations": 8,
+    "figure_dpi": 300
+  },
+  "gates": [
+    {
+      "id": "R0",
+      "name": "Controls and Conventions",
+      "criteria": [
+        "10D massless Type IIA SU(3)-structure (dJ = 2 mt ReO, gs dF2 = -10 mt^2 ReO) uniquely locks diagonal lengths L4=L2, L5=L3, L6=L1 (tau_1=tau_2=tau_3=1) and enforces k*f1 > 0 for all k >= 1",
+        "X24N M3 single-sign-flip negative control reproduces 2*4 - 4*8 = -24 and 2*4 + 4*8 = +40",
+        "Forste-Honecker 1010.6070 Table 11 (k=0 AAB b3=1/2, eta=(-1,+1,+1,+1)) positive control satisfies ReO=0, ImO>0, tadpole Q=[-16,8,8,16], and Theorem B at unlocked anisotropic moduli rho=(16,4,8) (ratio -1/17 >= -1/8)"
+      ]
+    },
+    {
+      "id": "R1",
+      "name": "Universal SLag Calibration Theorems A and B",
+      "criteria": [
+        "SymPy symbolic proof over general U = A + i B in SU(3) (no factorizability or subalgebra assumption) for all 6 pairwise sums q_I + q_J >= 0 and algebraic identity (1+2q)^3 - 27q^2 = (1-q)^2(1+8q) proving q_K >= -1/8",
+        "Exact witness U = exp(2*pi*i/3) I_3 attaining q = (-1/8, 3/8, 3/8, 3/8)",
+        "Deterministic 5000-trial Haar SU(3) check + 50-start BFGS global minimization (min >= -0.125 - 1e-12) + exhaustive primitive factorizable closed Iwasawa subalgebras |n2|,|m2|,|n3|,|m3| <= 6 with 0 violations"
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "Tilted Lattice Closure and Exact O6 Densities",
+      "criteria": [
+        "Classify all 8 tilt patterns (b1,b2,b3) in {0,1/2}^3 across k=1..8 for unit-area (1,0),(bi,1) and half-area (1,0),(bi,1/2) lattices",
+        "Verify smeared O6 densities n_O6[0..3] independently at GENERIC and GENERIC_2 with 100% agreement"
+      ]
+    },
+    {
+      "id": "R3",
+      "name": "Exhaustive Discrete-Torsion Obstruction Audit",
+      "criteria": [
+        "Classify all valid (family, k, b1, b2, b3, eta) combinations across k=1..8 and all 8 odd-exotic eta patterns for all quantized f1 >= 1",
+        "Verify continuous ceiling k*f1 <= 1 on unit-area BBB vs quantized k*f1 >= 4 (and half-integer f1=1/2 at k=4 gives -1/6 < -1/8), plus exact integer Farkas dual witnesses y=(9,1,1,1) etc."
+      ]
+    },
+    {
+      "id": "R4",
+      "name": "Scope and Surviving Escape-Hatch Audit",
+      "criteria": [
+        "Verify Z2xZ2 orbifold character action on all 24N P1 open directions (X24N M2) and twisted fixed-tori counts",
+        "Document the exact remaining escape hatches outside massless calibrated eta=-1 Iwasawa"
+      ]
+    },
+    {
+      "id": "R5",
+      "name": "Pure-Init Lean 4.36.0 Formalization and 300-dpi Figure",
+      "criteria": [
+        "Compile pure-Init Lean 4.36.0 module with >= 18 theorems, 0 warnings, 0 sorry, 0 native_decide, 0 Classical.choice",
+        "Pass >= 8 live Lean mutation rejection checks and produce 300-dpi Arial-only 2-panel PNG+PDF figure"
+      ]
+    }
+  ]
+}

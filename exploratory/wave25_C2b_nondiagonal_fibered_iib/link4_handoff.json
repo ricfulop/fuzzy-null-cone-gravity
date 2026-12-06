@@ -1,0 +1,180 @@
+{
+  "schema": "wave25-c2b-link4-handoff-v1",
+  "thermal_axiverse_delta_neff_for_voxel": {
+    "recipient": "@voxel",
+    "scope_verified": false,
+    "thermal_history_status": "OPEN (no reheating/branching/free-streaming history derived in this C1 preflight)",
+    "remainder_delta_neff_upper": null,
+    "poly249_pure_plvs_S8": {
+      "integral_axion_periods": [
+        1,
+        1,
+        1
+      ],
+      "divisor_basis": [
+        "D1 (K3)",
+        "D2 (K3)",
+        "D3 (K3)"
+      ],
+      "tau_i": [
+        792.9862904450417,
+        792.9862904450417,
+        792.9862904450417
+      ],
+      "K_ij_tree_diag": [
+        3.975654637789979e-07,
+        3.975654637789979e-07,
+        3.975654637789979e-07
+      ],
+      "ungauged_decay_constant_f_i_GeV": [
+        345622990292467.2,
+        345622990292467.2,
+        345622990292467.2
+      ],
+      "stueckelberg_Q_matrix_pure_primitive": [
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          -1,
+          0
+        ]
+      ],
+      "stueckelberg_Q_rank_max_zero_vev": 2,
+      "fi_numerator_matrix_At_symmetric_t": [
+        0,
+        0,
+        0
+      ],
+      "massless_axion_modes_guaranteed_by_theorem": ">= 1 (3 at Q=0; >= 1 for ANY Q, q, v>=0 at W_np=0)",
+      "visible_gauge_coupling_vectors": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "projected_axion_mass_matrix_GeV2": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "thermal_population_inferred": false
+    },
+    "poly249_nondiag_kklt_Nc8": {
+      "integral_axion_periods": [
+        1,
+        1,
+        1
+      ],
+      "divisor_basis": [
+        "D1 (K3, rigidified-conditional)",
+        "D2 (K3, rigidified-conditional)",
+        "D3 (K3, rigidified-conditional)"
+      ],
+      "tau_i": [
+        12.0,
+        12.0,
+        12.0
+      ],
+      "K_ij_tree_diag": [
+        0.001736111111111111,
+        0.001736111111111111,
+        0.001736111111111111
+      ],
+      "ungauged_decay_constant_f_i_GeV": [
+        2.2839524413712188e+16,
+        2.2839524413712188e+16,
+        2.2839524413712188e+16
+      ],
+      "all_3_axions_massive_by_NP": true,
+      "lightest_modulus_or_axion_mass_GeV": 217263886557456.1,
+      "gravitino_mass_GeV": 12569801904555.72,
+      "thermal_population_inferred": false
+    }
+  },
+  "short_range_gravity_for_calcite": {
+    "recipient": "@calcite",
+    "classification_status": "TEMPLATE_CHECK_REQUIRED",
+    "reason": "High-scale KK/modulus masses (>> meV) sit ~24-27 orders of magnitude above the 38.6 um (5.1 meV) torsion-balance window, and no visible D7 overlap or full-tower signed torque fit is computed here; exported for schema completeness with exact frame provenance.",
+    "frame_normalization": "4D Einstein frame, M_Pl = 2.43536e18 GeV, l_s = 2*pi*sqrt(alpha'), M_KK_light = M_Pl / sqrt(4*pi*V*t_max), conversion lambda[um] = 197.3269804 / E[meV].",
+    "candidates": [
+      {
+        "id": "poly249_nondiag_kklt_Nc8",
+        "lightest_kk_mode": {
+          "spin": 2,
+          "signed_strength_over_GN": null,
+          "visible_d7_overlap_provenance": "OPEN",
+          "mass_GeV": 8.096400599986942e+16,
+          "mass_meV": 8.096400599986943e+28,
+          "compton_wavelength_um": 2.437218588224479e-27
+        },
+        "lightest_modulus_mode": {
+          "spin": 0,
+          "signed_strength_over_GN": null,
+          "visible_d7_overlap_provenance": "OPEN",
+          "mass_GeV": 217263886557456.1,
+          "mass_meV": 2.172638865574561e+26,
+          "compton_wavelength_um": 9.082364470535984e-25
+        },
+        "in_38p6_to_100_um_exclusion_box": false
+      },
+      {
+        "id": "p11226_12_nondiag_kklt",
+        "lightest_kk_mode": {
+          "spin": 2,
+          "signed_strength_over_GN": null,
+          "visible_d7_overlap_provenance": "OPEN",
+          "mass_GeV": 4.674046059994377e+16,
+          "mass_meV": 4.674046059994377e+28,
+          "compton_wavelength_um": 4.221759432131856e-27
+        },
+        "in_38p6_to_100_um_exclusion_box": false
+      }
+    ]
+  },
+  "primordial_r_fibre_inflation_for_swift_prism": {
+    "recipient": "@swift-prism",
+    "source": "BCLS24 (arXiv:2406.01694 Table I)",
+    "published_r_corridor": [
+      0.006,
+      0.0086
+    ],
+    "published_ns_corridor": [
+      0.967,
+      0.967
+    ],
+    "unit_stretch_audit_verdict": "FAIL_STRETCH_AND_LOOP_CONTROL",
+    "details": "All 8 BCLS24 Table I Fibre Inflation benchmarks (M1-M8) violate unit stretch (M1-M6 have tau_str = 0.0072-0.0088, 227x-278x below 2; M7-M8 have tau_str = 0.251, 8x below 2 with |W0_hat| = 35-140) AND inherit pLVS 1-loop > BBHL control failure (|dY_1loop/dY_BBHL| = 1.18-1.29 > 1). Do NOT treat M1-M8 as controlled Link 3 vacua for Link 4 Gate 5 credit."
+  }
+}

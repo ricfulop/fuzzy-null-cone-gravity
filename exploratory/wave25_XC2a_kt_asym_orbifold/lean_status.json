@@ -1,0 +1,91 @@
+{
+  "all_mutations_rejected": true,
+  "axioms_audited_count": 24,
+  "axioms_used": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "forbidden_word_hits": [],
+  "grade": "VERIFIED_PASS",
+  "lean_file": "KTAsymOrbifoldAudit.lean",
+  "lean_file_sha256": "005fb2a995c388535698ea7edd2817ad21ea1c0491332970e03feb4f9a46465f",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mutation_count": 8,
+  "mutation_details": [
+    {
+      "failed_as_expected": true,
+      "name": "M1_f1_family_index_tamper",
+      "returncode": 1
+    },
+    {
+      "failed_as_expected": true,
+      "name": "M2_f2_cubic_gs_ratio_tamper",
+      "returncode": 1
+    },
+    {
+      "failed_as_expected": true,
+      "name": "M3_f1_u1_basis_orthogonality_tamper",
+      "returncode": 1
+    },
+    {
+      "failed_as_expected": true,
+      "name": "M4_f2_universal_z5_center_tamper",
+      "returncode": 1
+    },
+    {
+      "failed_as_expected": true,
+      "name": "M5_f1_farkas_functional_tamper",
+      "returncode": 1
+    },
+    {
+      "failed_as_expected": true,
+      "name": "M6_f2_5q3_minus_q4_target_tamper",
+      "returncode": 1
+    },
+    {
+      "failed_as_expected": true,
+      "name": "M7_dine_seiberg_derivative_sign_tamper",
+      "returncode": 1
+    },
+    {
+      "failed_as_expected": true,
+      "name": "M8_verdict_scoped_obstruction_tamper",
+      "returncode": 1
+    }
+  ],
+  "mutations_rejected": 8,
+  "probe": "K5_lean_formalization",
+  "pure_init_zero_imports": true,
+  "returncode": 0,
+  "schema": "wave25.XC2a.k5_lean_status.v1",
+  "standard_axioms_only": true,
+  "theorem_count": 24,
+  "theorems": [
+    "f1_su5_chiral_index_and_cubic_anomaly",
+    "f2_su5_chiral_index_and_witten_parity",
+    "f1_linear_gs_universality",
+    "f2_linear_gs_universality",
+    "f5_f6_table_vii_preserve_gs_anomalies",
+    "f1_cubic_gs_universality_all_triples",
+    "f2_cubic_gs_universality_all_triples",
+    "f1_u1_basis_metric_orthogonality",
+    "f1_su3_bar_uniqueness_couplings",
+    "f1_exact_dflat_witnesses",
+    "f2_exact_dflat_witnesses",
+    "f2_full_rank_discrete_remnant_trivial_on_su5_universal",
+    "f1_full_rank_discrete_remnant_trivial_on_su5_universal",
+    "f1_f2_so10_u1chi_odd_charge_theorem",
+    "f2_holomorphic_rpv_dim5_and_yukawas",
+    "f1_min5_farkas_holomorphic_obstruction_universal",
+    "f1_all8_holomorphic_rpv_unleashed",
+    "f2_f6_holomorphic_5q3_minus_q4_meson_protection_universal",
+    "f2_instanton_u1_3_gauge_invariance",
+    "f2_beta_ladder_and_f6_ir_free",
+    "dine_seiberg_potential_and_derivative_identity",
+    "dine_seiberg_derivative_sign_universal",
+    "f2_racetrack_dsw_and_eft_exponent_mismatch_universal",
+    "verdict_reducer_all_5_classes_and_actual_xc2a"
+  ],
+  "warning_count": 0
+}

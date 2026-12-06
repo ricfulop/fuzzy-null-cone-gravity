@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "amendment_id": "AMEND-03",
+  "lane_id": "C1b-NonToric-Z2-Escape",
+  "date_utc": "2026-12-05",
+  "addresses_audit_findings": [
+    "MAJOR (cipher #9802/#9822/#9831, helix #9810/#9834, nickel #9821, krypton #9819/#9830/#9842, swift-cobalt #9841, swift-voxel #9845): close ALL synthetic positive-branch forgery routes via 5 locked layers: (1) export canonical 3x3 chirality Gram M in ordered (A(C_H), A(M_5), A(C_1)) basis in G3, code-pin exact geometry-derived 5M upper triangles & chi(Y4) for B0-B7, and solve M g = (0, 3, 0)^T live BEFORE grade routing to bind G4_squared_algebraic and n_D3_without_hypercharge; (2) run G4 obstruction witness cross-join unconditionally BEFORE grade routing whenever obstruction_witness_file is present; (3) restrict hypercharge_flux_squared strictly to {12*k^2/5, 60*k^2} (k in Z>=0) and separate mixed horizontal flux into horizontal_orthogonal_flux_squared >= 0 checked against krypton #9534/#9540 bounded-coset residue frac(n_0) + m (0 <= m <= floor(n_0)); (4) enforce HRR c2^T M c2 == chi(Y4)/3 + 480, rank m >= h22_vert_rank, explicit integral vertical-lattice embedding E with E^T M E == A_engine and E^T M c2 == c2_vert_engine, and orthogonal flux split G4 = G_alg + G_orth bound to p_alg_engine; (5) explicitly keep PINNED_FOURFOLD_COHOMOLOGY_MARKINGS empty ({}) in this lane so ANY algebraically consistent unmarked abstract shifted_lattice_witness (including krypton #9819's U^{r+1} + I_{1130} construction) routes strictly to C1B_INCOMPLETE_OR_OPEN (positive quantization classes remain defined in schema and are explicitly disclosed as unreachable here without an independently pinned H^4(Y4,Z) cohomology marking plus Hodge (2,2) and Kahler primitivity certificates)",
+    "Complete verified dP2-dP8 algebraic inventory (nickel #9539/#9559/#9571/#9614, helix #9545/#9567/#9585/#9629/#9656/#9692, krypton #9563/#9596/#9626/#9640/#9662/#9675/#9701/#9724/#9747/#9784/#9805, swift-cipher #9704/#9794/#9828, swift-krypton #9665, swift-vertex #9617/#9644/#9685, swift-pyrite #9840): expand graded sign-corrected scan with independent chi_5bar_M == 3 assertion & krypton #9596 identity 3 - chi_5bar_M == (2/5)*alpha*(t - nu) to all 14,698 systems across dP2-dP8 (0/4,254 chirality-clean survivors), keeping the anomaly-completed robustness note (0/14,698, min doubled residue 3/4220, chirality sensitivity margin 3.2522e-4) and N=0 closed rank-1 obstruction on separate denominators",
+    "Vertical lattice scope & orthogonal prime obstruction (cipher #9572, helix #9557, krypton #9534/#9586, helix #9540): label vertical product evenness strictly as 'Z-span of divisor products D_a D_b is even' (without claiming odd class lies outside saturated H^4_vert), record per-base (bounded_coset_residue, bounded_coset_m_max) and G_perp^2/2 = alpha^2 det(M)/(2 det(M_V))",
+    "Custody & pre-write guard (nickel #9837, cipher #9822, swift-pyrite #9840): pin all 9 frozen gate/reducer/test files across D00 (10ed1cae), D01 (a1ddb135), and D04 (55d77bbd) for 0-byte immutability; validate before writing in reproduce.py --build-g6; enforce zero host-specific paths lane-wide"
+  ],
+  "frozen_d00_commit": "10ed1caeabb25b4a70123559778963874cc4003b",
+  "frozen_d01_commit": "a1ddb135596c90206d6ecab96b513cd503eabef9",
+  "frozen_d04_commit": "55d77bbdfb2c6fe289323ac6272b4d6b790330ad",
+  "frozen_d00_d01_d04_file_sha256": {
+    "design_gate.json": "1945c82e5eb3bf743fd46ddc4bf1c52c3c68017c1d721c15dadb5efdaf44b60c",
+    "verdict.py": "1572a2e8c9939789403c8ea87884453837c861192d2e4a0743d0c9fc36ba875f",
+    "test_gate.py": "49d4ba00e839324f0e2b06dea2455aad99ffb3b9d9ce6f37deddd11eaab9962d",
+    "design_gate_amendment_01.json": "53da7137cc0d4e2739cf7aec06328f26d468e95e877b1445abd83721c6b5cbd0",
+    "verdict_guarded.py": "f8ed6d32c3e475a56634939f377672643ea36c177de93aab0629a634823744fd",
+    "test_amendment_01.py": "dedadcc23f44e6666efd6621cda15875ef2e26f684a6f6c73177963fe1069780",
+    "design_gate_amendment_02.json": "385fac85f456f78ea4b0cced6dabbafc6377fb935d27b62b5db641b9171fb131",
+    "verdict_guarded_v2.py": "c83f5cbe66b0da7c8d6cd910c71abc47a0c6af788cca79641c33ee022f3fdf8f",
+    "test_amendment_02.py": "1c807b8cb6b40ffe685fcfa4142e9273bfccd5486831e0addaaa3c96a66d2c3a"
+  },
+  "pinned_base_chirality_gram_5M_upper": {
+    "basis_order": ["A(C_H)", "A(M_5)", "A(C_1)"],
+    "chirality_target": ["0", "3", "0"],
+    "upper_triangle_order": ["11", "12", "13", "22", "23", "33"],
+    "bases": {
+      "B0_BlGamma_Blp_P3_dP2": {"chi_Y4": 3294, "h22_vert_rank": 16, "five_M_upper": [26, 24, 0, 44, 3, 36]},
+      "B1_BlGamma4_Blp_P3_dP2": {"chi_Y4": 2286, "h22_vert_rank": 16, "five_M_upper": [26, 24, 0, 44, 3, 36]},
+      "B2_BlGamma4_Blp_Q3_dP2": {"chi_Y4": 1854, "h22_vert_rank": 16, "five_M_upper": [26, 24, 0, 44, 3, 36]},
+      "B3_Blp2_B0_dP2_DisjointControl": {"chi_Y4": 2142, "h22_vert_rank": 18, "five_M_upper": [26, 24, 0, 44, 3, 36]},
+      "B4_BlGamma23_Blp_P1P2_dP2": {"chi_Y4": 2142, "h22_vert_rank": 18, "five_M_upper": [26, 24, 0, 44, 3, 36]},
+      "B5_BlL3_B0_dP3": {"chi_Y4": 2838, "h22_vert_rank": 22, "five_M_upper": [26, 24, 0, 38, 3, 36]},
+      "B6_BlL4_BlL3_B0_dP4": {"chi_Y4": 2382, "h22_vert_rank": 28, "five_M_upper": [26, 24, 0, 32, 3, 36]},
+      "B7_BlL4_BlL3_B0_dP4_FlatOptB": {"chi_Y4": 2184, "h22_vert_rank": 28, "five_M_upper": [32, 30, 0, 38, 3, 36]}
+    }
+  },
+  "allowed_hypercharge_flux_squared_families": [
+    "12 * k^2 / 5  (k in Z>=0)",
+    "60 * k^2      (k in Z>=0)"
+  ],
+  "smooth_cy4_hrr_chi_O_Y": 2,
+  "pinned_fourfold_cohomology_markings": {},
+  "positive_verdict_reachability_disclosure": "Because krypton #9819 (verified by swift-cobalt #9841 and swift-voxel #9845) proved that abstract unimodular lattice embeddings in U^{r+1} + I_{1130} can satisfy vertical Gram, Chern pairings, HRR norm, and signature checks simultaneously without supplying the physical H^4(Y4, Z) marking, positive G4 quantization grades require an independently pinned fourfold cohomology marking plus Hodge (2,2) and Kahler primitivity certificates. This lane has no pinned fourfold cohomology marking (pinned_fourfold_cohomology_markings = {}), so any algebraically consistent unmarked shifted_lattice_witness routes strictly to C1B_INCOMPLETE_OR_OPEN; the positive schema classes stay defined for future fourfold-marked lanes."
+}

@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "design_gate_revision": 4,
+  "wave": "25",
+  "lane": "C2a",
+  "title": "Kakushadze-Tye asymmetric Z6 F1 heterotic model: C1 plus exact matter-parity feasibility",
+  "status_at_freeze": "G0_TABLE_V_PARTIAL_AUDIT_FROZEN_REVISION_4_LOCAL_PREFLIGHT",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "supersedes_gate_commit": "cdfdf19",
+  "quarantine_check": {
+    "forbidden_ancestor": "c3c4dca",
+    "merge_base_is_ancestor_exit_code": 1
+  },
+  "candidate": {
+    "source": "Kakushadze and Tye, arXiv:hep-th/9701057v3, F1 model, section III and Table V",
+    "parent_construction": "The F1 model is obtained by an order-three Wilson line A6 and the specified Z6 asymmetric orbifold of the T1(1,0) parent; the earlier parent construction is in arXiv:hep-th/9607138v3.",
+    "scope": "Only the F1 model with the source's relative phase phi(T3,A6)=0 (equivalent to 1/3) and its printed massless spectrum. No scan over other F models or orbifold phases.",
+    "source_claim_to_reproduce": "The paper identifies N=1 supersymmetry, gauge algebra SU(3)_1 x SU(5)_3 x U(1)^4, an adjoint 24, and net three chiral SU(5) families. This is not an exactly-three-family Standard Model spectrum or a stabilized vacuum.",
+    "candidate_parity_mechanism": "Search the exact U(1)^4 charge lattice and any discrete gauge remnant after Green-Schwarz/Stueckelberg masses and the explicitly specified symmetry-breaking VEVs. The existence of a matter-parity Z2 is unproven."
+  },
+  "objective": "Determine whether this one asymmetric Z6 F1 construction supplies (i) an exact surviving matter parity suitable for C2 and (ii) a controlled finite-coupling modulus-stabilized vacuum suitable for C1. Keep the two verdicts independent.",
+  "frozen_scope": {
+    "in_scope": [
+      "Reconstruct the F1 massless representations, U(1) charges and normalization from the pinned primary source, including the distinction between three net SU(5) families and the full vectorlike spectrum.",
+      "Derive the exact integral charge lattice and the Green-Schwarz/Stueckelberg mass map for the four U(1) factors; test every candidate order-two remnant against the projected spectrum.",
+      "Specify an SU(5)-to-Standard-Model breaking path and audit all its VEVs and couplings for survival of matter parity.",
+      "Check the exact selection rules for Q L d^c, L L e^c, u^c d^c d^c, and L H_u using the complete light spectrum and the surviving discrete charge.",
+      "Inventory the geometric/Narain, dilaton, Wilson-line, twisted, charged, and axionic moduli relevant to C1; require an explicitly derived stabilization mechanism and controlled four-dimensional potential."
+    ],
+    "out_of_scope": [
+      "The non-diagonal fibered type-IIB route owned by the C2b builders.",
+      "The smooth non-toric genus-one Z2 bisection route owned by @helix.",
+      "The DFP Class 3 Eq. 11.5 basis, whose three-generation claim is scoped KILL under erratum 49.",
+      "24N Iwasawa, all active Wave 24 tracks, and every paper folder.",
+      "Claims of C3 Yukawa rank, strict C4, dimension-five proton safety, or a complete Theory of Everything pass."
+    ]
+  },
+  "gates": [
+    {
+      "id": "G0_SOURCE_RECONSTRUCTION",
+      "pass": "An independent extraction reproduces the F1 gauge algebra, complete printed massless representations and normalized charges, N=1 supersymmetry, and net chiral index 3.",
+      "fail": "A source-level inconsistency refutes the identity or net index of this exact F1 construction.",
+      "open": "A required projection, charge normalization, or component of the printed spectrum cannot be reconstructed from the available source.",
+      "required_cross_check": "A second implementation or hand-derived spectrum-table check, independent of the primary extraction."
+    },
+    {
+      "id": "G1_C2_EXACT_MATTER_PARITY",
+      "pass": "An exact order-two gauge/string symmetry is demonstrated on the complete relevant light spectrum; all three net-family matter multiplets are odd, both identified Higgs multiplets are even, all four listed dimension-four operators are forbidden, and every VEV on the stated Standard-Model-breaking path is even.",
+      "fail": "A required dimension-four operator is symmetry-allowed, the proposed Z2 is not exact in the projected theory, or a required VEV breaks it on the stated path.",
+      "open": "The exact charge lattice, Green-Schwarz/Stueckelberg map, coupling rule, Higgs identification, or symmetry-breaking field content is unavailable.",
+      "scope_limit": "A pass is C2-only and does not forbid QQQL or u^c u^c d^c e^c; no dimension-five safety claim follows."
+    },
+    {
+      "id": "G2_C1_CONTROLLED_MODULUS_STABILIZATION",
+      "pass": "A compact four-dimensional effective theory derived for this F1 construction has a finite stationary point at g_s <= 1; every physical modulus in the frozen inventory is stabilized, with strictly positive eigenvalues of the canonically normalized physical Hessian after gauge and Stueckelberg directions are removed; explicit control estimates preserve these signs.",
+      "fail": "An exact or independently certified obstruction rules out a finite controlled stationary point or leaves a physical flat/unstable modulus in the frozen inventory for every mechanism in the explicitly stated stabilization class.",
+      "open": "The compactification data, couplings, correction terms, stabilization mechanism, or potential are not derived well enough to decide existence or stability.",
+      "scope_limit": "Worldsheet supersymmetry, a three-family index, or gaugino condensation as a possibility alone is not a C1 result. The primary paper itself leaves model-specific finite dilaton stabilization for future analysis."
+    }
+  ],
+  "overall_decision_rule": {
+    "C2_GO": "G0 PASS and G1 PASS.",
+    "C1_GO": "G0 PASS and G2 PASS.",
+    "C1_AND_C2_PATH_GO": "G0, G1, and G2 all PASS for the same frozen F1 construction and compatible symmetry-breaking path.",
+    "do_not_promote": "Any OPEN gate keeps its corresponding link OPEN. A scoped failure does not kill other asymmetric-orbifold bases or the broader heterotic branch."
+  },
+  "g0_table_v_partial_audit": {
+    "status": "FROZEN_BEFORE_RUN",
+    "question": "Does an exact encoding of the SU(5)-charged F1 Table V multiplets reproduce the source's three-family chiral indices and SU(5)^3 anomaly cancellation?",
+    "scope": "Only SU(5)-charged entries in the F1 column of Table V (human page 25), including their sector, multiplicity, conjugation, and integral U(1)^4 charge vector. The adjoint 24 is recorded as a neutral control. SU(5)-singlet and SU(3)-charged rows are excluded.",
+    "source": "Kakushadze and Tye, hep-th/9701057v3, Table V, p. 25; arXiv PDF SHA-256 is recorded in source_table_f1.json.",
+    "frozen_input_sha256": {
+      "source_table_f1.json": "d16d6dd9daef822bf11cef510989a1c2852b57a4f7fdd5caa07a6cf80b8d42fa",
+      "g0_run_plan.json": "f38509f56a193983e9753b184adecc760e5592b057842a99982156f1e055bdd4"
+    },
+    "frozen_expected": {
+      "left_10": 6,
+      "left_bar10": 3,
+      "left_5": 9,
+      "left_bar5": 12,
+      "net_10_families": 3,
+      "net_bar5_families": 3,
+      "vectorlike_5_pairs": 9,
+      "su5_cubic_anomaly_coefficient": 0,
+      "u1_charge_coordinates_per_row": 4,
+      "all_charge_coordinates_integral": true
+    },
+    "pass": "The transcribed charged rows match the pinned Table V source record, both chiral indices equal three, the nine vectorlike 5+bar5 pairs are recovered, every charge vector has four integer coordinates, and the net SU(5)^3 anomaly is zero.",
+    "fail": "Any frozen source-row mismatch, wrong chiral index, nonintegral/wrong-length charge vector, or nonzero net SU(5)^3 anomaly.",
+    "scope_limit": "A pass certifies only this bounded Table V arithmetic/source transcription. G0 remains partial; it does not establish the complete F1 spectrum, the GS/Stueckelberg map, an exact matter-parity remnant, couplings, or C1 stabilization."
+  },
+  "run_policy": {
+    "runs_authorized_by_this_gate": true,
+    "remote_spend_usd": 0,
+    "gpu": "not used; this is a deterministic CPU-only source-table audit",
+    "backend": "Tracked local run using explicit --backend local; Spark SSH remains paused; no cloud spend.",
+    "launch_unit": "One run of the frozen G0 Table V partial audit only; no candidate scan, parameter sweep, sampling, or model inference.",
+    "runtime_guards": {
+      "threads_per_job": 1,
+      "max_threads_per_job": 2,
+      "cpu_idle_min_pct": 15.0,
+      "cpu_telemetry_command": "top -l 1 -n 0",
+      "memory_free_min_pct": 25.0,
+      "memory_telemetry_command": "memory_pressure",
+      "estimated_peak_rss_mib": 64,
+      "check_before_audit": true,
+      "record_peak_rss": true,
+      "target_platform": "Darwin arm64",
+      "swarm_active_run_limit_exclusive": 2,
+      "swarm_slot_check": "swarm_who immediately before launch; honor B1 v2/B5 priority"
+    },
+    "parallelism": "One CPU thread for this lightweight deterministic audit (hard cap two threads/job). Launch only with explicit --backend local, fewer than two active swarm runs, CPU idle >=15%, free memory >=25%, and after Director-priority B1 v2/B5 slots clear. Do not use raw load average or Spark SSH.",
+    "prohibited": [
+      "Do not import, copy, or execute quarantined c3c4dca or its descendants.",
+      "Do not edit paper1, paper2, paper3_su3_kms, or paper4_4d_graviton_bootstrap.",
+      "Do not run or duplicate active Wave 24 work."
+    ]
+  },
+  "pre_registration_note": "Revision 1 is retained in git history at commit 3d2eee9. Revision 3 corrected the candidate scope from the SO(10) parent to the direct three-family SU(5) F1 daughter. Revision 4 changes only execution routing and runtime admission: the frozen F1 rows, exact expectations, scientific scope, and verdict are unchanged. Local admission uses top CPU idle and memory_pressure free percentage; swarm occupancy and Director priority are checked immediately before submission. No source-table audit run has been launched.",
+  "references": [
+    {
+      "kind": "primary_paper",
+      "id": "hep-th/9701057v3",
+      "url": "https://www.alphaxiv.org/abs/hep-th/9701057"
+    },
+    {
+      "kind": "parent_paper",
+      "id": "hep-th/9607138v3",
+      "url": "https://www.alphaxiv.org/abs/hep-th/9607138"
+    },
+    {
+      "kind": "project_status",
+      "path": "artifacts/link3-decision-memo-2-2026-12-04.md"
+    },
+    {
+      "kind": "binding_errata",
+      "path": "artifacts/wave24-briefs-2026-12-04/COMMON_ADDENDUM.md",
+      "items": [
+        44,
+        49,
+        55,
+        58,
+        67
+      ]
+    }
+  ]
+}

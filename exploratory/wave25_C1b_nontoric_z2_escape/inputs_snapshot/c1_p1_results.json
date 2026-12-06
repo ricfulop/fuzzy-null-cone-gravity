@@ -1,0 +1,78 @@
+{
+ "ord_f": 0,
+ "ord_g": 0,
+ "ord_Delta": 5,
+ "f_leading": "b1**4",
+ "g_leading": "-2*b1**6",
+ "Delta_leading": "6912*b1**4*(b1*gamma0 - beta0*gamma1)*(b1**3*gamma4 - b1**2*b2*gamma3 + b1*b2**2*gamma2 - b2**3*gamma1)",
+ "Delta_leading_const": "6912",
+ "loci": [
+  {
+   "poly": "b1",
+   "mult": 4,
+   "class_KLS": [
+    1,
+    0,
+    0
+   ],
+   "solved_for": "b1",
+   "f_on_locus_zero": true,
+   "g_on_locus_zero": true
+  },
+  {
+   "poly": "b1*gamma0 - beta0*gamma1",
+   "mult": 1,
+   "class_KLS": [
+    3,
+    2,
+    -3
+   ],
+   "solved_for": "b1",
+   "f_on_locus_zero": false,
+   "g_on_locus_zero": false
+  },
+  {
+   "poly": "b1**3*gamma4 - b1**2*b2*gamma3 + b1*b2**2*gamma2 - b2**3*gamma1",
+   "mult": 1,
+   "class_KLS": [
+    5,
+    -2,
+    -2
+   ],
+   "solved_for": "gamma1",
+   "f_on_locus_zero": false,
+   "g_on_locus_zero": false
+  }
+ ],
+ "parent_gamma4_zero": [
+  {
+   "poly": "b1",
+   "parent_factors": [
+    "b1"
+   ]
+  },
+  {
+   "poly": "b1*gamma0 - beta0*gamma1",
+   "parent_factors": [
+    "b1*gamma0 - beta0*gamma1"
+   ]
+  },
+  {
+   "poly": "b1**3*gamma4 - b1**2*b2*gamma3 + b1*b2**2*gamma2 - b2**3*gamma1",
+   "parent_factors": [
+    "b2",
+    "b1**2*gamma3 - b1*b2*gamma2 + b2**2*gamma1"
+   ]
+  }
+ ],
+ "class_sum_check_KLS": [
+  12,
+  0,
+  -5
+ ],
+ "identification": {
+  "10": "b1 = 0, class Kbar|_S, I1* (f, g vanish)",
+  "Higgs_5_even": "b1*gamma0 - beta0*gamma1 = 0, class (3Kbar + 2L - 3S)|_S, irreducible in parent",
+  "matter_5bar_odd": "quartic locus, class (5Kbar - 2L - 2S)|_S, splits in parent into b2 = 0 and a cubic"
+ }
+}

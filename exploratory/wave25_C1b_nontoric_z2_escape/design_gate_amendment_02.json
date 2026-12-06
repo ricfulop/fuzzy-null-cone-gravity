@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "amendment_id": "AMEND-02",
+  "lane_id": "C1b-NonToric-Z2-Escape",
+  "date_utc": "2026-12-05",
+  "addresses_audit_findings": [
+    "Y1 (MAJOR, cipher #9401, krypton #9417, helix #9445/#9502): strictly require chi_10, chi_5bar_M, chi_H_C1, chi_H_C2 as ints, smooth_fourfold_verified & smooth_cy4_premise as bools, exact rational G4_squared_algebraic & n_D3_without_hypercharge, live Wu/HRR recomputation chi/24 - G4^2/2 == n_D3 (rejecting witten_shifted_quantization_integral=True on fractional n_D3 under smooth_cy4_premise), and explicit failing_check on every non-quantized base",
+    "W1 (MINOR, cipher #9515) & Shifted-Lattice Witness (krypton #9523, helix #9529): allow rank-2 + A(C1) escape (G3=OBSTRUCTED_SCOPED with genuinely quantized G4) to reach C1B_CANDIDATE_FOUND / C1B_PASS_CONDITIONAL_BASE_LOCUS instead of GATE_ERROR; derive rank_obstructed & construction_obstructed dynamically; require a certified unimodular shifted_lattice_witness verifying G4 + c2/2 integral before grading any integral nonnegative n_D3 row as PASS (routing unwitnessed integral n_D3 to C1B_INCOMPLETE_OR_OPEN)",
+    "Y2 (MINOR, cipher #9401): parse every obstruction_witness_file as strict RFC-8259 JSON with control_classification=='physical' and verify 1-to-1 base_id + metric cross-join against g2/g3/g4 records",
+    "Y3 (MINOR, cipher #9401): require preregistered G2 family coverage (>=5 bases & >=3 Picard ranks, or explicit witnessed G2 construction_obstructed=True) before any OBSTRUCTED_* verdict; B0 alone yields C1B_INCOMPLETE_OR_OPEN",
+    "Y4 (MINOR, cipher #9401): pin all 6 frozen D00+D01 file SHA-256 digests including verdict_guarded.py and test_amendment_01.py for .git-less mirror tamper custody",
+    "Z1/Z2 (MINOR, cipher #9458, krypton #9477, helix #9490): pin basis-independent pre-fit B0 matrices C_H M2^-1 C_H^T and C3 M3^-1 C3^T plus basis-free G4^2=2340/1123, explicitly label C1-basis dets as basis-fitted, and remove any abs() sign fudge on signed det_3x3=+20214/125",
+    "Scope closures (helix #9334/#9529, krypton #9305/#9459/#9514, cipher #9471, nickel #9519): prove G3 vertical rank <= 2 symbolically over Q[K,L,S]/(K^2 S - K L S) for arbitrary h^{1,1}(B); include all 84 missing g=0 C1^2=1 classes on dP2-dP5 (0/1,400 algebraic splits); record chi(O_B)=c1.c2/24=1, general (c1(S)+b2|_S).N/4 mod 1 residue, c2(Y4)^2 === 2 (mod 8) middle-cohomology parity gap, and p-local Nikulin gluing cosets for open mixed horizontal+vertical flux completion"
+  ],
+  "frozen_d00_commit": "10ed1caeabb25b4a70123559778963874cc4003b",
+  "frozen_d01_commit": "a1ddb135596c90206d6ecab96b513cd503eabef9",
+  "frozen_d00_d01_file_sha256": {
+    "design_gate.json": "1945c82e5eb3bf743fd46ddc4bf1c52c3c68017c1d721c15dadb5efdaf44b60c",
+    "verdict.py": "1572a2e8c9939789403c8ea87884453837c861192d2e4a0743d0c9fc36ba875f",
+    "test_gate.py": "49d4ba00e839324f0e2b06dea2455aad99ffb3b9d9ce6f37deddd11eaab9962d",
+    "design_gate_amendment_01.json": "53da7137cc0d4e2739cf7aec06328f26d468e95e877b1445abd83721c6b5cbd0",
+    "verdict_guarded.py": "f8ed6d32c3e475a56634939f377672643ea36c177de93aab0629a634823744fd",
+    "test_amendment_01.py": "dedadcc23f44e6666efd6621cda15875ef2e26f684a6f6c73177963fe1069780"
+  },
+  "pi_star_A2ZP_monomial_ordering_doc": {
+    "source_file": "exploratory/wave25_C1_z2_bisection/p5_euler_results.json",
+    "source_key": "pi_star_A2ZP",
+    "ordered_monomial_keys": ["(1, 0, 0)", "(0, 1, 0)", "(0, 0, 1)"],
+    "ordered_values_HSG": ["48", "-24", "-12"]
+  },
+  "basis_independent_b0_targets": {
+    "credits": ["krypton #9477", "helix #9490", "cipher #9458"],
+    "C_H_M2inv_CH_T": [
+      ["117/1420", "-117/1420"],
+      ["-117/1420", "7501/1420"]
+    ],
+    "det_C_H_M2inv_CH_T": "1521/3550",
+    "C3_M3inv_C3_T": [
+      ["22/5", "-3/5", "1"],
+      ["-3/5", "36/5", "-36/5"],
+      ["1", "-36/5", "62/5"]
+    ],
+    "det_C3_M3inv_C3_T": "20214/125",
+    "basis_free_G4_squared_at_3_0_0": "2340/1123",
+    "signed_det_3x3_in_ordered_c1_basis": "20214/125"
+  },
+  "universal_congruence_scope_notes": {
+    "hrr_note": "c1(B).c2(B) = 24 * chi(O_B); equals 24 on rationally connected smooth 3-folds (chi(O_B)=1, helix #9334).",
+    "general_mod1_tadpole_residue": "chi(Y4)/24 === (c1(S) + b2|_S) . N / 4 (mod Z) holds for all smooth bases without assuming chi(O_B)=1 (krypton #9305, swift-vertex #9324).",
+    "wu_hrr_shifted_quantization": "On smooth compact Y4 with c1=0, x = G + c2/2 integral => n_D3 = chi/24 - G^2/2 = -30 chi(O_Y) - (x^2 - x.c2)/2 in Z (krypton #9417, swift-cipher #9437, helix #9445)."
+  },
+  "b0_prime_1123_gluing_coset_reference": {
+    "credits": ["krypton #9459", "helix #9467", "cipher #9471"],
+    "prime_p": 1123,
+    "w_vector": [330, -780, -65],
+    "half_norm_w_over_p_mod_Zp": "47/1123",
+    "required_orthogonal_h_half_norm_mod_Zp": "-47/1123",
+    "two_primary_residue_mod_1": "1/4"
+  }
+}

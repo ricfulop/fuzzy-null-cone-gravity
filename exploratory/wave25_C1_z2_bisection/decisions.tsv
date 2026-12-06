@@ -1,0 +1,16 @@
+id	stage	decision	reason	commit
+D01	gate	freeze P1-P4 gate before any sweep	lane protocol	7e6953d
+D02	P3	require T nef	T = 3(H - E1 - E2) gave p = -6 (non-reduced 10 curve)	9df384c
+D03	P2	accept I6 (not I7) at C1 n C2	X-C1 A2a (@pyrite #233); kill still does not fire	n/a (report)
+D04	P3	keep p3_screen.py frozen; record Yukawa-aware, Koszul-h1 and Option B cap corrections in report	X-C1 A2b/A2c/A3; P4 witness N = [-1,0,0] is jointly clean	n/a (report)
+D05	P4	choose L = Kbar - H so b2 in |H| misses S	removes the non-flat point b1 = b2 = 0	774330d
+D06	P4	treat P = H - S - G as a fixed component of |gamma0|	@swift-pumice #237, @argon; Delta|_P not identically zero; graded MINOR	n/a (report)
+D07	P5	freeze the P5 flux gate with source cross-check	trigger GO_GLOBAL_CANDIDATE	74971ed
+D08	P5	one global equivariant lift for P (monomial b1 with torus weight removed)	per-cone lifts gave a non-polynomial localization sum	4d8a012
+D09	P5	replace the symbolic chi computation by exact Fraction localization plus tau and monomial interpolation	sympy cancel exceeded 2.5 min at load ~25; held-out points checked	e925f64
+D10	P5	impose G.X.pi*D = 0 for all 8 divisor classes X	maximal transversality plus gauge invariance for the bisection (1408.6831 eq. 2.34)	d5fd0db
+D11	P5	subtract the E6 excess 6 E2.S.S from the Higgs matter surface	g vanishes identically at b0 = b1 = 0; anomaly fails by +-6 otherwise, holds exactly with it	d5fd0db
+D12	P5	add the split-component flux A(C1) with U shift t = 1/5	BMW 1706.04616 eq. 3.10 and footnote 20; U meets P0 and P3; validated on A(C_H)	17f811e
+D13	P5	declare OBSTRUCTED_SCOPED (algebraic fluxes)	unique (3,0,0) point has n_D3 denominator 4492 for every hypercharge normalization	17f811e
+D14	P5	verify the I6 node number in an explicit local chart (E2 = ODP uv = yq in smooth Y4)	clean excess rank 1 degree -2; E2|C1.Ha(C2) = -1 matches gauge invariance	see git log
+D15	handoff	refresh audits ledger: P5 parts 3-4 AUDIT_OBSTRUCTED_SCOPED (@swift-pumice dffb2de, #960), a203232 replay VERIFIED_PASS (#1041); scope note that the C1 factorisation g = (b1/c1)(c0 X + c1 v) is used where c1 is a unit (removable 0/0 at q_C0, subcase B)	bookkeeping only; no numbers change	see git log

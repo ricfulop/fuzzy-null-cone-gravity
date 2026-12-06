@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "witness_type": "exhaustive_dp2_to_dp8_algebraic_g4_quantization_obstruction",
+  "control_classification": "physical",
+  "statement": "Combining symbolic universal rank-2 vertical flux + S-locality with an exact Fraction scan over all 411 dP2-dP8 witnesses (66 Option A + 345 Option B) in pinned c1_p3_results.json across the complete dP2-dP8 genus-0 q in {-1,0,1} nef inventory (14698 systems screened) yields 0/4254 chirality-clean (chi_10=chi_5bar_M=3, chi_H1=chi_H2=0) algebraic splits admitting even a half-integer D3 tadpole under F_Y^2 in {12 k^2/5, 60 k^2} (and 0/14698 under the anomaly-completed robustness check); mixed horizontal+vertical integral classes in H^4(Y4, Z) remain strictly OPEN.",
+  "exact_optionA_N_minus_h_progression": {
+    "formula": "G4^2(dP_n) = 2340 / (1747 - 312*n) for n = 2, 3, 4 (N = -h, C1 = E1, n_E6 = 1)",
+    "dP2_B0": "2340/1123",
+    "dP3_B5": "2340/811",
+    "dP4_B6": "2340/499",
+    "step_per_blowup": -312
+  },
+  "exhaustive_dp2_dp8_scan": {
+    "inventory_scope": "Complete dP2-dP8 genus-0 q in {-1, 0, 1} nef inventory over all 411 pinned c1_p3_results.json witnesses on both N!=0 and N=0 branches (dP8 q=1 excluded by (5K-C1)^2=-4<0; nickel #9519/#9539/#9559/#9571/#9614, helix #9545/#9567/#9629/#9656, swift-cipher #9704). Global realizability and mixed fluxes remain OPEN.",
+    "total_systems_screened": 14698,
+    "total_clean_splits_audited": 4254,
+    "total_half_integer_tadpole_survivors": 0,
+    "all_screened_graded_half_integer_survivors": 0,
+    "krypton_9596_curve_identity_verified_count": 14698,
+    "graded_bucket_counts": {
+      "N_nonzero_dP2_to_dP7": {
+        "screened": 9148,
+        "chirality_clean": 2470,
+        "survivors": 0
+      },
+      "N_zero_dP2_to_dP7_and_dP8_m1": {
+        "screened": 2094,
+        "chirality_clean": 632,
+        "survivors": 0
+      },
+      "N_zero_dP8_q0": {
+        "screened": 3456,
+        "chirality_clean": 1152,
+        "survivors": 0,
+        "universal_G4_squared": "25/3"
+      }
+    },
+    "nonsingular_N_nonzero_m1_splits": {
+      "count": 542,
+      "all_G4_squared_strictly_positive": true,
+      "half_int_tadpole_survivors": 0,
+      "min_G4_squared_denominator": 5,
+      "min_denominator_witness": {
+        "dp_n": 6,
+        "option": "B_pass",
+        "N": [
+          -2,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          0
+        ],
+        "l": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "C1": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "n_E6_C1": 1,
+        "G4_squared": "24/5"
+      }
+    },
+    "singular_N_zero_m1_splits": {
+      "count": 348,
+      "half_int_tadpole_survivors": 0,
+      "min_G4_squared_denominator": 19,
+      "min_denominator_witness": {
+        "dp_n": 5,
+        "option": "A_pass",
+        "C1": [
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "n_E6_C1": 1,
+        "G4_squared": "36/19"
+      }
+    },
+    "smooth_g0_C1sq_0_or_1_splits_dP2_to_dP5": {
+      "count": 510,
+      "half_int_tadpole_survivors": 0,
+      "min_G4_squared_denominator": 16,
+      "min_denominator_witness": {
+        "dp_n": 5,
+        "option": "B_pass",
+        "N": [
+          -2,
+          -1,
+          -1,
+          -1,
+          -1,
+          0
+        ],
+        "l": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "C1": [
+          2,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "n_E6_C1": 1,
+        "G4_squared": "75/16"
+      }
+    },
+    "anomaly_completed_robustness_note": {
+      "scope_caveat": "Algebraic-completion robustness check (M[0][2] = nu - 2*t/5, non-E6 local geometric derivation open; NOT the graded equation per helix #9692).",
+      "systems_checked": 14698,
+      "half_int_tadpole_survivors": 0,
+      "min_doubled_residue_distance": "3/4220",
+      "min_residue_witness": {
+        "dp_n": 5,
+        "option": "B_pass",
+        "N": [
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          1
+        ],
+        "l": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "C1": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "n_E6_C1": 0,
+        "k": 2,
+        "G4_squared_completed": "2025/844",
+        "min_doubled_residue_distance": "3/4220"
+      },
+      "n0_closed_rank1_genus0_all_squares": {
+        "d_1_to_7_count": 73,
+        "d_1_to_8_count": 95,
+        "denom_dividing_5_hits": 0
+      }
+    },
+    "per_del_pezzo_summary": {
+      "dP2": {
+        "minus_one_curves": 3,
+        "nef_q0_curves": 2,
+        "nef_q1_curves": 1,
+        "systems_screened": 28,
+        "chirality_clean_systems": 12,
+        "min_denom_graded": 23
+      },
+      "dP3": {
+        "minus_one_curves": 6,
+        "nef_q0_curves": 3,
+        "nef_q1_curves": 2,
+        "systems_screened": 178,
+        "chirality_clean_systems": 70,
+        "min_denom_graded": 37
+      },
+      "dP4": {
+        "minus_one_curves": 10,
+        "nef_q0_curves": 5,
+        "nef_q1_curves": 5,
+        "systems_screened": 164,
+        "chirality_clean_systems": 62,
+        "min_denom_graded": 49
+      },
+      "dP5": {
+        "minus_one_curves": 16,
+        "nef_q0_curves": 10,
+        "nef_q1_curves": 16,
+        "systems_screened": 468,
+        "chirality_clean_systems": 142,
+        "min_denom_graded": 13
+      },
+      "dP6": {
+        "minus_one_curves": 27,
+        "nef_q0_curves": 27,
+        "nef_q1_curves": 72,
+        "systems_screened": 1820,
+        "chirality_clean_systems": 456,
+        "min_denom_graded": 1
+      },
+      "dP7": {
+        "minus_one_curves": 56,
+        "nef_q0_curves": 126,
+        "nef_q1_curves": 576,
+        "systems_screened": 8360,
+        "chirality_clean_systems": 2248,
+        "min_denom_graded": 3
+      },
+      "dP8": {
+        "minus_one_curves": 240,
+        "nef_q0_curves": 2160,
+        "nef_q1_curves": 0,
+        "systems_screened": 3680,
+        "chirality_clean_systems": 1264,
+        "min_denom_graded": 3
+      }
+    }
+  },
+  "explicit_8_base_summary": [
+    {
+      "base_id": "B0_BlGamma_Blp_P3_dP2",
+      "G4_squared_algebraic": "2340/1123",
+      "n_D3_without_hypercharge": "611847/4492",
+      "n_D3_denominators_over_hypercharge_scan": [
+        4492,
+        22460
+      ]
+    },
+    {
+      "base_id": "B1_BlGamma4_Blp_P3_dP2",
+      "G4_squared_algebraic": "2340/1123",
+      "n_D3_without_hypercharge": "423183/4492",
+      "n_D3_denominators_over_hypercharge_scan": [
+        4492,
+        22460
+      ]
+    },
+    {
+      "base_id": "B2_BlGamma4_Blp_Q3_dP2",
+      "G4_squared_algebraic": "2340/1123",
+      "n_D3_without_hypercharge": "342327/4492",
+      "n_D3_denominators_over_hypercharge_scan": [
+        4492,
+        22460
+      ]
+    },
+    {
+      "base_id": "B3_Blp2_B0_dP2_DisjointControl",
+      "G4_squared_algebraic": "2340/1123",
+      "n_D3_without_hypercharge": "396231/4492",
+      "n_D3_denominators_over_hypercharge_scan": [
+        4492,
+        22460
+      ]
+    },
+    {
+      "base_id": "B4_BlGamma23_Blp_P1P2_dP2",
+      "G4_squared_algebraic": "2340/1123",
+      "n_D3_without_hypercharge": "396231/4492",
+      "n_D3_denominators_over_hypercharge_scan": [
+        4492,
+        22460
+      ]
+    },
+    {
+      "base_id": "B5_BlL3_B0_dP3",
+      "G4_squared_algebraic": "2340/811",
+      "n_D3_without_hypercharge": "378923/3244",
+      "n_D3_denominators_over_hypercharge_scan": [
+        3244,
+        16220
+      ]
+    },
+    {
+      "base_id": "B6_BlL4_BlL3_B0_dP4",
+      "G4_squared_algebraic": "2340/499",
+      "n_D3_without_hypercharge": "193423/1996",
+      "n_D3_denominators_over_hypercharge_scan": [
+        1996,
+        9980
+      ]
+    },
+    {
+      "base_id": "B7_BlL4_BlL3_B0_dP4_FlatOptB",
+      "G4_squared_algebraic": "360/77",
+      "n_D3_without_hypercharge": "6827/77",
+      "n_D3_denominators_over_hypercharge_scan": [
+        77,
+        385
+      ]
+    }
+  ]
+}

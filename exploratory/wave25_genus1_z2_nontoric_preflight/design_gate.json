@@ -1,0 +1,40 @@
+{
+  "schema_version": "wave25-genus1-z2-nontoric-preflight-v1",
+  "gate_id": "W25-GENUS1-Z2-NONTORIC-PREFLIGHT",
+  "hypothesis": "A double cover of Z = B x P1, with B a smooth cubic threefold and smooth branch divisor D in |-2 K_Z|, gives a smooth Calabi-Yau fourfold with genus-one fibers and a degree-two multisection; the total space is non-toric.",
+  "fixed_geometry": {
+    "base": "smooth cubic hypersurface B3 in P4",
+    "ambient": "Z = B3 x P1",
+    "canonical_classes": "K_B = -2H; K_Z = -2H - 2F",
+    "branch_class": "D = -2K_Z = 4H + 4F",
+    "cover_line_bundle": "L = -K_Z = 2H + 2F"
+  },
+  "pre_registered_checks": [
+    "adjunction computes K_B and K_Z exactly",
+    "double-cover canonical bundle K_Y = pi*(K_Z + L) is trivial",
+    "|D| is very ample, so a generic branch divisor is smooth",
+    "generic fiber is a double cover of P1 branched at four points and has genus one",
+    "the pullback of B x {point} has fiber degree two",
+    "b3(B) = 10 and pullback injectivity implies b3(Y) > 0, excluding smooth projective toric Y",
+    "H^i(Y,O_Y) has Calabi-Yau fourfold values (1,0,0,0,1)"
+  ],
+  "decision_policy": {
+    "pass_label": "GEOMETRIC_BISECTION_CANDIDATE",
+    "z2_gauge_status": "OPEN_UNTIL_NO_GLOBAL_SECTION_OR_INDEX_TWO_IS_PROVED",
+    "fail_closed": true
+  },
+  "explicit_open_scope": [
+    "prove the generic fiber has no rational point/global section and has index exactly two",
+    "compute discriminant, resolved singular fibers, flux quantization, D3 tadpole, and charged matter",
+    "establish a stabilized vacuum or any Link 4 observable"
+  ],
+  "execution": {
+    "mode": "untracked-local-only",
+    "threads": 1,
+    "priority": "nice -n 19",
+    "backend": "local",
+    "tracked_run": false,
+    "launch_json": false,
+    "command": "python3 -I -B reproduce.py --check"
+  }
+}

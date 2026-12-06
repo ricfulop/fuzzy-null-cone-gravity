@@ -1,0 +1,104 @@
+{
+  "apparatus_coverage": {
+    "fitted_separations_um": [
+      "52",
+      "3000"
+    ],
+    "fitted_yukawa_range_um": [
+      "5",
+      "9000"
+    ],
+    "torque_channels": [
+      "18\u03c9",
+      "54\u03c9",
+      "120\u03c9"
+    ]
+  },
+  "apparatus_likelihood_replay": false,
+  "controls": {
+    "geometry_only": {
+      "actual": {
+        "lambda_um": null,
+        "reason": "missing required fields: frame_provenance, matched_response, modes, omitted_mode_bound, other_light_forces, other_light_forces_complete",
+        "verdict": "TEMPLATE_CHECK_REQUIRED"
+      },
+      "expected_verdict": "TEMPLATE_CHECK_REQUIRED",
+      "matches_expected": true
+    },
+    "matched_single_attractive_inside_window": {
+      "actual": {
+        "lambda_um": [
+          "41.109787583333333333333333333333333333333333333333",
+          "49.3317451"
+        ],
+        "lambda_um_exact_ratio": [
+          "493317451/12000000",
+          "493317451/10000000"
+        ],
+        "lambda_window_checks": {
+          "lower_strict_pass": true,
+          "upper_inclusive_pass": true
+        },
+        "reason": "entire matched attractive spin-2 box lies inside the published single-term exclusion window",
+        "verdict": "PUBLISHED_SINGLE_YUKAWA_EXCLUSION"
+      },
+      "expected_verdict": "PUBLISHED_SINGLE_YUKAWA_EXCLUSION",
+      "matches_expected": true
+    },
+    "sign_indefinite_coupling": {
+      "actual": {
+        "lambda_um": null,
+        "reason": "signed coupling interval is repulsive or sign-uncertain for the attractive-only rule",
+        "verdict": "TEMPLATE_CHECK_REQUIRED"
+      },
+      "expected_verdict": "TEMPLATE_CHECK_REQUIRED",
+      "matches_expected": true
+    },
+    "unresolved_tower": {
+      "actual": {
+        "lambda_um": null,
+        "reason": "missing required fields: frame_provenance",
+        "verdict": "TEMPLATE_CHECK_REQUIRED"
+      },
+      "expected_verdict": "TEMPLATE_CHECK_REQUIRED",
+      "matches_expected": true
+    },
+    "weak_positive_coupling": {
+      "actual": {
+        "lambda_um": [
+          "41.109787583333333333333333333333333333333333333333",
+          "49.3317451"
+        ],
+        "lambda_um_exact_ratio": [
+          "493317451/12000000",
+          "493317451/10000000"
+        ],
+        "lambda_window_checks": {
+          "lower_strict_pass": true,
+          "upper_inclusive_pass": true
+        },
+        "reason": "the entire parameter box does not satisfy the published single-term exclusion conditions",
+        "verdict": "NO_EXCLUSION_FROM_THIS_RULE"
+      },
+      "expected_verdict": "NO_EXCLUSION_FROM_THIS_RULE",
+      "matches_expected": true
+    }
+  },
+  "design_gate_sha256": "8d3ad8ab32e8dd2c1f11da2ac75d666346b97e08ccf3e1377abd2bd455078cbf",
+  "likelihood_convention": "abs_alpha",
+  "new_prospective_tests": 0,
+  "reference_filter_sha256": "1045e127023f3096c732d9b4552e9c7a341b3630ceb72c92e558643b02f935f0",
+  "schema_version": 2,
+  "single_yukawa_limit": {
+    "comparison_quantity": "abs_alpha",
+    "construction": "gaussian_window_2sigma",
+    "gaussian_2sigma_coverage_percent": 95.45,
+    "lambda_max_inclusive_um": "100",
+    "lambda_min_strict_um": "38.6",
+    "mode_sign_subset": "attractive_only",
+    "published_confidence_percent": 95,
+    "signed_alpha_min_inclusive": "1",
+    "source": "Lee et al. Fig. 5, 95% absolute-strength single-Yukawa crossing"
+  },
+  "vacuum_level_gate5_credit": false
+}
