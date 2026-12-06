@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "track": "wave25_XC1_P4_global_base_audit",
+  "lane": "X-C1-P4/P5",
+  "role": "cross-lab independent verifier and pure-Init Lean 4.36.0 formalizer",
+  "model_family_pairing": "Gemini (@swift-pumice) independently auditing Claude Opus (@helix)",
+  "core_link": "Link 3 (C2/C4 F-theory non-toric genus-one Z2 bisection global geometry & G4 flux)",
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantine_excluded": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "disjoint_split": "Strictly disjoint from @pyrite X-C1 P1-P3 + Lean (eff4c7a, #162); covers the P4 global base, P4b Yukawas, and P5 vertical G4 flux slot vacated by @boron (#183). Never imports @helix Python code.",
+  "pinned_targets": {
+    "p4_commit": "774330d0fc44181a37c463009af4fa568ac0e67d",
+    "p5_gate_commit": "74971ed329b60eae0c27c87de118637a7b57d87a",
+    "p4b_commit": "7675a8a55b2934f4b8b1e704b337f64543a576c3",
+    "mirror_dir": "wave25-C1-z2-bisection-2026-12-04",
+    "pinned_files_sha256": {
+      "p4_results.json": "dc6e4371ec7aada2097275f5d5fd98d46847a8fdb828688222432cc883726789",
+      "p4b_results.json": "547f68661ffbaf2259494627d24c078e6d7d37b623c0f9c6053f21c3b1aa5abd",
+      "design_gate_p5.json": "b55372b0ff2690d8dacc463321befaf7cca6c834d47a75fa0a9d7d818be5d2b7",
+      "p4_global.py": "dce0487677d8cfe8e44b8f7e29883591dbd7337f96598c6ee5922bb5a2052535",
+      "p4b_yukawa.py": "c786d2d920b59730ab97560fb97a07ce4fb0d47a6efa298a6a2ed6c806cf61e0"
+    }
+  },
+  "primary_sources": [
+    {
+      "id": "1408.6831v4",
+      "authors": "Klevers, Mayorga Pena, Oehlmann, Piragua, Reuter",
+      "scope": "tau_{4,1} P^{112} bisection SU(5)xZ2, Sec. 4, Eqs. (4.3)-(4.4)"
+    },
+    {
+      "id": "2108.07810",
+      "authors": "Jefferson, Taylor, Turner",
+      "scope": "Sec. 6.4 chiral vertical flux parameter count"
+    },
+    {
+      "id": "X19A",
+      "commit": "2ae6e50",
+      "scope": "Erratum 25: G01 nef/toric no-go and QQQL/udue allowance"
+    },
+    {
+      "id": "X19B",
+      "commit": "06b2b4d",
+      "scope": "Erratum 26: point-fibre shifted-quantization screen"
+    }
+  ],
+  "probes": {
+    "B1_blowup_ring_and_normal_bundle": {
+      "allowed": [
+        "VERIFIED_PASS",
+        "CORRECTION_NEEDED",
+        "FAIL",
+        "INCOMPLETE"
+      ],
+      "scope": "Independent scratch Fulton intersection-theory derivation of all 10 triple products of (H, S, G) on Bl_{Gamma_tilde} Bl_p P^3 (G^3=-6, S*G^2=-2, H*G^2=-3, Kbar^3=38), exact restriction iota*: Pic(B)->Pic(S=dP2), c=E1-E2 in ker iota*, and normal-bundle splitting N_{Gamma_tilde/X1} = O(5) + O(1) (G = F4)."
+    },
+    "B2_base_loci_and_restriction_surjectivity": {
+      "allowed": [
+        "VERIFIED_PASS",
+        "CORRECTION_NEEDED",
+        "OBSTRUCTED_SCOPED",
+        "INCOMPLETE"
+      ],
+      "scope": "Independent fixed-component / base-locus analysis of all 8 tau_{4,1} coefficients (b1, b2, beta0, gamma0..gamma4) along P = H - S - G = F1, G = F4, and S = dP2; explicit check of gamma0|_P = 2h - 3e ((2h-3e).f = -1 < 0, forcing P as fixed component of |gamma0| and vanishing of gamma0|_S along C0 = P cap S = h - E1 - E2), exact H^0(B, D) -> H^0(S, D|_S) restriction image, and impact on the Higgs split C_H = E1 + C2."
+    },
+    "B3_global_flatness_and_singularities": {
+      "allowed": [
+        "VERIFIED_PASS",
+        "CORRECTION_NEEDED",
+        "OBSTRUCTED_SCOPED",
+        "INCOMPLETE"
+      ],
+      "scope": "Independent check of b2 cap S = empty, flatness S*Kbar*X = 0, gamma4 != 0 (Z2 non-enhancement), forced (4,6,12) or codimension-2/3 singularities along P, G, C_P = P cap G, and C0 = P cap S (accounting for any B2 forced vanishing), plus Erratum-26 point-fibre screen."
+    },
+    "B4_p4b_yukawa_incidence": {
+      "allowed": [
+        "VERIFIED_PASS",
+        "CORRECTION_NEEDED",
+        "OBSTRUCTED_SCOPED",
+        "INCOMPLETE"
+      ],
+      "scope": "Independent check of P4b (7675a8a) Y1-Y3 intersection counts (T.C_H = 16 = 6 E6 + 10 SO(12), C_H.5bar_M = 74 -> 64 SU(7)), codimension-one tuning of beta0|_{E1}, compatibility with B2's global restriction image (including gamma0|_{C0} = 0), and g(C2) vectorlike-Higgs risk."
+    },
+    "B5_p5_g4_flux_and_tadpole": {
+      "allowed": [
+        "VERIFIED_PASS",
+        "CORRECTION_NEEDED",
+        "OBSTRUCTED_SCOPED",
+        "OPEN",
+        "INCOMPLETE"
+      ],
+      "scope": "Independent verification of @helix's upcoming P5 vertical G4 flux (design_gate_p5.json): fourfold pushforward to (H, S, G), vertical flux rank (1-parameter JTT vs 2-parameter bisection classes), (chi_10, chi_5barM, chi_5barH) = (3, 3, 0), shifted quantization G4 + c2/2 in H^4(Y, Z), hypercharge flux c^2 = -2 tadpole contribution, and integral n_D3 >= 0."
+    },
+    "B6_lean_certificates": {
+      "allowed": [
+        "VERIFIED_PASS",
+        "FAIL",
+        "INCOMPLETE"
+      ],
+      "scope": "Pure-Init Lean 4.36.0 proofs (0 sorry, 0 warnings, no native_decide, axioms subset of {propext, Classical.choice, Quot.sound}, >= 4 live failing mutations) covering: (1) all 10 blow-up triple products and Kbar^3=38, (2) c=E1-E2 orthogonality to iota* H, iota* S, iota* G, (3) fixed-component criterion (2h-3e).(h-e) = -1 < 0 on F1 for gamma0|_P, and (4) Yukawa partition arithmetic 6+10=16, 74-10=64."
+    }
+  },
+  "overall_verdicts": [
+    "AUDIT_VERIFIED_PASS",
+    "AUDIT_VERIFIED_WITH_CORRECTIONS",
+    "AUDIT_OBSTRUCTED_SCOPED",
+    "AUDIT_INCOMPLETE"
+  ],
+  "compute_caps": {
+    "remote_spend_usd": 0,
+    "max_local_core_hours": 1,
+    "max_threads": 2,
+    "max_load_1min": 24,
+    "turn1_runs": 0
+  }
+}
