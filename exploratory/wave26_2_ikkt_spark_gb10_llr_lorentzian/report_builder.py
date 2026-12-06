@@ -68,19 +68,23 @@ def report():
     result += ["", "Counts describe leapfrog nodes at fixed nominal trajectory length. "
                "Repeated momenta on checkpoint boundaries leave population rates unresolved. "
                "[Phase-path evidence](results/refinement.json)", "", "## Phase density versus direct reweighting", "",
-               row("N", "Wang–Landau |mean phase|", "Direct |mean phase|", "Historical |mean phase|", "Between-replica SE, density / direct", "Qualified efficiency gain"),
-               row("---", "---:", "---:", "---:", "---:", "---:")]
+               row("N", "Wang–Landau |mean phase|", "Direct |mean phase|", "Historical |mean phase|", "Between-replica SNR, density / direct", "Between-replica cost–variance ratio", "Qualified efficiency gain"),
+               row("---", "---:", "---:", "---:", "---:", "---:", "---:")]
     density = load(RESULTS / "density.json")
     for key in ("4", "5"):
         d = density[key]
         bias, direct, ref = d["density"], d["ordinary_reweighting"], d["historical_reference"]
         se = [math.sqrt(data["between_replica_variance_of_mean"]) for data in (bias, direct)]
+        snr = [arm["phase_modulus"] / error if error else None
+               for arm, error in zip((bias, direct), se)]
+        cost_variance_ratio = direct["cpu_s"] * se[1]**2 / (bias["cpu_s"] * se[0]**2) if se[0] else None
         efficiency = d["efficiency_gain"] if d["mixing_pass"] else None
         result.append(row(key, fmt(bias["phase_modulus"]), fmt(direct["phase_modulus"]),
                           f"{ref['modulus']:.4f} ± {ref['se']:.4f}",
-                          " / ".join(fmt(v) for v in se), fmt(efficiency)))
+                          " / ".join(fmt(v) for v in snr), fmt(cost_variance_ratio), fmt(efficiency)))
     result += ["", "The between-replica errors describe the observed spread of the complex mean. "
-               "These errors may miss common initialization bias. Stable block errors, cross-start agreement and qualifying refinement are required for an efficiency claim. "
+               "The cost–variance ratio divides direct CPU seconds times between-replica variance by the corresponding density quantity. "
+               "Common initialization bias can suppress this variance estimate. Stable block errors, cross-start agreement and qualifying refinement are required for an efficiency claim. "
                "[Phase-density evidence](results/density.json)", "",
                "## Larger-N cost scenarios", "",
                row("N", "Hypothetical phase modulus", "Spark CPU seconds per sweep proxy",
