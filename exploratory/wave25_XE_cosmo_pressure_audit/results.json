@@ -1,0 +1,483 @@
+{
+  "audit_id": "wave25_XE_cosmo_pressure_audit",
+  "audit_verdict": "AUDIT_AMENDED_MAJOR",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "design_gate_sha256": "f00c5d48360528acba4d7611ba7bad5f5f172c42cf4639b177d25b3dfca6fef8",
+  "probe_grades": {
+    "XECP_P1_provenance_freeze_and_hygiene": "MINOR_NOTE",
+    "XECP_P2_ecosmo_primary_sources_pdf": "MAJOR_DEFECT",
+    "XECP_P3_ecosmo_exact_arithmetic_and_adversarial": "MINOR_NOTE",
+    "XECP_P4_axion_pressure_primary_source_and_quadrature": "MINOR_NOTE",
+    "XECP_P5_lean_formalization_pure_init": "PASS",
+    "XECP_P6_reproducibility_figure_and_tamper": "PASS"
+  },
+  "probes": {
+    "XECP_P1_provenance_freeze_and_hygiene": {
+      "ancestry": {
+        "head_off_base": true,
+        "quarantine_clean": {
+          "417c8be": {
+            "head": true,
+            "t1": true,
+            "t2": true
+          },
+          "a0a5f68": {
+            "head": true,
+            "t1": true,
+            "t2": true
+          },
+          "c3c4dca": {
+            "head": true,
+            "t1": true,
+            "t2": true
+          }
+        },
+        "t1_off_base": true,
+        "t2_off_base": true
+      },
+      "freeze_immutability": {
+        "t1_gate_unchanged_since_freeze": true,
+        "t2_gate_unchanged_since_freeze": true
+      },
+      "grade": "MINOR_NOTE",
+      "hygiene": {
+        "t1_banned_files": [],
+        "t1_control_byte_files": [],
+        "t1_reproduce_has_main_guard": false,
+        "t1_scratch_mirror_dirs": [
+          "wave11-pillar4-flrw-ii1-cosmology-and-susy-sdp-2026-12-02",
+          "wave14-gate5-6-ikkt-cosmology-2026-12-02",
+          "wave15-audit-x15e-ikkt-cosmo-diamond-2026-12-02",
+          "wave15-track15e-ikkt-bootstrap-cosmo-2026-12-02",
+          "wave16-audit-x16f-cosmo-echo-2026-12-03",
+          "wave16-track16f-cosmo-echo-robustness-2026-12-03",
+          "wave17-audit-x17f-calibrated-echo-cosmo-2026-12-03",
+          "wave17-track17f-calibrated-echo-cosmo-2026-12-03",
+          "wave25-E-cosmo-numass-2026-12-04"
+        ],
+        "t2_banned_files": [],
+        "t2_control_byte_files": [],
+        "t2_reproduce_has_parse_constant": false,
+        "t2_src_mirror_byte_identical": true,
+        "t2_src_mirror_mismatches": []
+      },
+      "minor_notes": [
+        "T1 reproduce.py writes outputs on import (no __main__ guard; acknowledged in D11)",
+        "T2 reproduce.py loads design_gate.json without parse_constant / duplicate-key rejection"
+      ],
+      "probe_id": "XECP_P1_provenance_freeze_and_hygiene",
+      "sha_checks": {
+        "t1_design_gate_match": true,
+        "t1_handoff_match": true,
+        "t1_results_match": true,
+        "t2_design_gate_match": true,
+        "t2_results_handoff_match": true,
+        "t2_results_report_match": true
+      },
+      "t1_pytest": {
+        "failed": 0,
+        "passed": 22,
+        "returncode": 0,
+        "skipped": 0,
+        "tail": [
+          "test_e_cosmo.py::test_M2_swapped_ordering_labels_change_the_dispositions PASSED [ 86%]",
+          "test_e_cosmo.py::test_M3_ic19_as_primary_changes_the_headline PASSED     [ 90%]",
+          "test_e_cosmo.py::test_M4_dropping_the_square_roots_is_caught_by_T1 PASSED [ 95%]",
+          "test_e_cosmo.py::test_M5_moving_the_fc_threshold_changes_the_flag_set PASSED [100%]",
+          "",
+          "============================== 22 passed in 0.40s =============================="
+        ]
+      },
+      "t2_pytest": {
+        "failed": 0,
+        "passed": 6,
+        "returncode": 0,
+        "skipped": 0,
+        "tail": [
+          "test_reproduce.py::test_massless_energy_moment_and_pressure[0.6666666666666666] PASSED [ 50%]",
+          "test_reproduce.py::test_energy_correction_is_bounded_by_pressure_trace PASSED [ 66%]",
+          "test_reproduce.py::test_exact_single_momentum_and_mutated_input PASSED   [ 83%]",
+          "test_reproduce.py::test_each_handoff_value_rejects_tampering PASSED      [100%]",
+          "",
+          "============================== 6 passed in 0.32s ==============================="
+        ]
+      },
+      "t2_reproduce_check_ok": true
+    },
+    "XECP_P2_ecosmo_primary_sources_pdf": {
+      "desi_dr2_pdf_ground_truth": {
+        "effective_mass_lcdm_68_eV": "-0.101 +0.047/-0.056",
+        "lcdm_deg_LH_95_eV": 0.0774,
+        "lcdm_deg_cmb_baseline": "Planck PR4 CamSpec high-ell + Planck low-ell SimAll & Commander + Planck PR4 & ACT CMB lensing",
+        "lcdm_deg_plik_95_eV": 0.0691,
+        "lcdm_deg_plus_DESY5_95_eV": 0.0744,
+        "lcdm_deg_plus_Neff_95_eV": 0.0741,
+        "lcdm_deg_plus_PantheonPlus_95_eV": 0.0704,
+        "lcdm_deg_plus_Union3_95_eV": 0.0674,
+        "lcdm_deg_prior_gt0_95_eV": 0.0642,
+        "lcdm_deg_prior_gt0_sigma_eV": 0.02,
+        "lcdm_fc_ge0_95_eV": 0.053,
+        "lcdm_fc_mu0_eV": -0.036,
+        "lcdm_fc_sigma_eV": 0.043,
+        "osc_prior_IO_ml_95_eV": 0.024,
+        "osc_prior_IO_sum_95_eV": 0.133,
+        "osc_prior_IO_trunc100_95_eV": 0.135,
+        "osc_prior_NO_ml_95_eV": 0.023,
+        "osc_prior_NO_sum_95_eV": 0.101,
+        "osc_prior_NO_trunc059_95_eV": 0.105,
+        "osc_prior_P_IO": 0.09,
+        "osc_prior_P_NO": 0.91,
+        "osc_prior_bayes_factor_K_CamSpec": 10,
+        "osc_prior_bayes_factor_K_LH": 6,
+        "osc_prior_bayes_factor_K_plik": 8,
+        "profile_delta_chi2_IO_minus_NO": 4.6,
+        "w0wa_deg_plus_DESY5_95_eV": 0.129,
+        "w0wa_deg_prior_gt0_95_eV": 0.163,
+        "w0wa_fc_ge0_95_eV": 0.177
+      },
+      "desi_dr2_quote_checks": {
+        "cmb_release_was_unpinned_in_t1": true,
+        "fc_0053_matches_table3": true,
+        "lcdm_00642_matches_deg_prior_eq15": true,
+        "lcdm_sigma_0020_matches_abstract": true,
+        "ml_0023_misclassified_as_unverified_in_t1": true,
+        "t1_default_kill_uses_deg_prior_00642_without_osc_prior_bounds": true,
+        "w0wa_0163_matches_table2": true
+      },
+      "euclid_pdf_checks": {
+        "detection_2p6_4p0_matches_abstract": true,
+        "fiducial_was_null_in_t1": true,
+        "resolved_pdf_fiducial_eV": 0.06,
+        "resolved_pdf_w0wa_euclid_planck_sigma_eV": 0.038,
+        "sigma_planck_0023_matches_abstract_table5": true,
+        "sigma_primary_0056_matches_abstract_table5": true
+      },
+      "grade": "MAJOR_DEFECT",
+      "major_finding": "XECP-M1: T1 treats DESI DR2 Eq.(15) 0.0642 eV (unphysical Sum m_nu > 0 three-degenerate-mass prior) as a Day-0 LCDM kill rule and inverts it to m1_max = 4.249 meV & IO = empty, omitting DESI DR2 Sec. IV.C Eqs.(22)-(28) physical oscillation-prior 95% bounds on the exact same data: NO Sum m_nu < 0.101 eV (m1 < 23 meV, 5.4x looser), IO Sum m_nu < 0.133 eV (m3 < 24 meV, NOT empty), and P(IO) = 0.09 (Bayes factor K = 10, substantial preference, not 95% exclusion). Independently corroborates @swift-krypton #451 and adds Table II LCDM+Neff (< 0.0741 eV) & w0wa FC (< 0.177 eV) spread.",
+      "minor_finding": "XECP-m1: Full PDFs pin CMB baseline (Planck PR4 CamSpec + low-ell SimAll/Commander + PR4 & ACT lensing) and Euclid fiducial (Sum m_nu = 0.060 eV, resolving T1 null; 60/23 = 2.609 sigma vs 58.784/23 = 2.556 sigma).",
+      "nufit6_pdf_checks": {
+        "IC19_IO_exact": true,
+        "IC19_NO_exact": true,
+        "IC24_IO_exact": true,
+        "IC24_NO_exact": true,
+        "dm2_21_exact": true
+      },
+      "probe_id": "XECP_P2_ecosmo_primary_sources_pdf"
+    },
+    "XECP_P3_ecosmo_exact_arithmetic_and_adversarial": {
+      "adversarial_fuzz": {
+        "bool_false_output": [
+          "FAIL_OSC",
+          false
+        ],
+        "bool_true_output": [
+          "KILLED_95",
+          true
+        ],
+        "exact_contact_fc_0053": [
+          "FAIL_OSC",
+          false
+        ],
+        "exact_contact_lcdm_00642": [
+          "SURVIVES_LCDM",
+          true
+        ],
+        "exact_contact_w0wa_0163": [
+          "SURVIVES_ONLY_W0WA",
+          true
+        ],
+        "inf_total_output": [
+          "KILLED_95",
+          true
+        ],
+        "nan_total_output": [
+          "KILLED_95",
+          false
+        ],
+        "neg_inf_total_output": [
+          "FAIL_OSC",
+          false
+        ],
+        "negative_mass_output": [
+          "FAIL_OSC",
+          false
+        ],
+        "supports_interval_input": false
+      },
+      "arithmetic_replay_pass": true,
+      "diffs": {
+        "ic19_io_abs_diff": 1.3877787807814457e-17,
+        "ic19_no_abs_diff": 6.938893903907228e-18,
+        "io_1s_max_abs_diff": 1.3877787807814457e-17,
+        "io_1s_min_abs_diff": 0.0,
+        "io_3s_max_abs_diff": 1.3877787807814457e-17,
+        "io_3s_min_abs_diff": 1.3877787807814457e-17,
+        "m1_max_LCDM_abs_diff": 5.267227626282178e-14,
+        "m1_max_w0wa_abs_diff": 3.9718228705964975e-14,
+        "m3_max_LCDM_both_none": true,
+        "m3_max_w0wa_abs_diff": 1.482147737874584e-14,
+        "no_1s_max_abs_diff": 0.0,
+        "no_1s_min_abs_diff": 0.0,
+        "no_3s_max_abs_diff": 6.938893903907228e-18,
+        "no_3s_min_abs_diff": 0.0,
+        "sum_min_IO_abs_diff": 0.0,
+        "sum_min_NO_abs_diff": 0.0
+      },
+      "exact_55digit_values": {
+        "d_sum_IO_d_dm21_eV_inv": -10.186912844856606,
+        "m1_max_NO_LCDM_deg00642_eV_20d": "0.00424910023047724613",
+        "m1_max_NO_osc_prior_0101_eV_20d": "0.02226296348481230862",
+        "m1_max_NO_w0wa_0163_eV_20d": "0.04680988114624249052",
+        "m3_max_IO_osc_prior_0133_eV_20d": "0.02348898629723661186",
+        "m3_max_IO_w0wa_0163_eV_20d": "0.03811393637467180652",
+        "relaxation_factor_NO_osc_over_deg": 5.239453596582211,
+        "sum_min_IO_eV_20d": "0.09892232664659654478",
+        "sum_min_NO_eV_20d": "0.05878431004734465006"
+      },
+      "grade": "MINOR_NOTE",
+      "max_floor_abs_diff_eV": 0.0,
+      "max_m_ceiling_abs_diff_eV": 5.267227626282178e-14,
+      "minor_finding": "XECP-m2: T1 disposition() silently classifies NaN -> ('KILLED_95', False) and True -> ('KILLED_95', True), uses inclusive <= at published bounds (0.0642 -> SURVIVES_LCDM), and lacks an interval [lo, hi] straddle/unresolved API compatible with E-Schema 1940d96.",
+      "probe_id": "XECP_P3_ecosmo_exact_arithmetic_and_adversarial"
+    },
+    "XECP_P4_axion_pressure_primary_source_and_quadrature": {
+      "adversarial_fuzz": {
+        "decay_spectrum_neg_endpoint_exception": "TypeError",
+        "pressure_cutoff_nan_returns_silently": 0.9999999999998863,
+        "pressure_cutoff_neg_returns_silently": 1.1368683772161603e-13,
+        "pressure_cutoff_zero_returns_nonzero": 1.1368683772161603e-13
+      },
+      "all_analytic_lower_bound_ok": true,
+      "all_two_sided_energy_sandwich_ok": true,
+      "grade": "MINOR_NOTE",
+      "massless_moment_checks": {
+        "matter": {
+          "abs_err": 1.304512053934559e-13,
+          "exact_gamma_1_plus_alpha": 0.9027452929509336,
+          "quadrature_moment": 0.9027452929508032
+        },
+        "radiation": {
+          "abs_err": 7.271960811294775e-14,
+          "exact_gamma_1_plus_alpha": 0.8862269254527578,
+          "quadrature_moment": 0.8862269254526851
+        }
+      },
+      "max_abs_diff_ecorr_mpmath": 2.0941581801992015e-14,
+      "max_abs_diff_q_mpmath": 7.169265181516948e-14,
+      "max_abs_diff_q_scipy": 7.156775172489915e-14,
+      "minor_finding": "XECP-m3: T2 pressure_cutoff() lacks finite/domain guards: NaN silently returns ~1.0 (bypassing <= guard), negative epsilon silently returns 2^-43, epsilon=0 returns 2^-43 > 0, and negative endpoint raises downstream TypeError via complex power instead of ValueError. All 4 completed handoff cutoffs & energy corrections verify to < 1e-13 against independent 50-digit mpmath and SciPy quadrature.",
+      "numeric_replay_pass": true,
+      "probe_id": "XECP_P4_axion_pressure_primary_source_and_quadrature",
+      "rows_audit": [
+        {
+          "abs_diff_ecorr_mpmath": 6.4167421376382094e-15,
+          "abs_diff_mpmath": 5.000166947155549e-14,
+          "abs_diff_scipy": 5.00155472593633e-14,
+          "analytic_bracket_ok": true,
+          "analytic_lower_bound_q": 0.07071067811865475,
+          "background": "radiation",
+          "eps": 0.01,
+          "mpmath_50d_ecorr": "0.0051367814487048674326",
+          "mpmath_50d_q_cut": "0.073836965823538760856",
+          "mpmath_tail_24_to_32": 8.006754788035134e-12,
+          "scipy_quad_q_cut": 0.07383696582353877,
+          "single_momentum_q": 0.10050378152592121,
+          "target_ecorr": 0.005136781448698451,
+          "target_q_cut": 0.07383696582348875,
+          "target_tail_disagreement": 7.958078640513122e-12,
+          "two_sided_sandwich_ok": true
+        },
+        {
+          "abs_diff_ecorr_mpmath": 2.0941581801992015e-14,
+          "abs_diff_mpmath": 7.110978472724128e-14,
+          "abs_diff_scipy": 7.110978472724128e-14,
+          "analytic_bracket_ok": true,
+          "analytic_lower_bound_q": 0.22360679774997896,
+          "background": "radiation",
+          "eps": 0.1,
+          "mpmath_50d_ecorr": "0.054691461808144925303",
+          "mpmath_50d_q_cut": "0.26377172300244928455",
+          "mpmath_tail_24_to_32": 3.136286831368434e-11,
+          "scipy_quad_q_cut": 0.2637717230024493,
+          "single_momentum_q": 0.3333333333333333,
+          "target_ecorr": 0.05469146180812398,
+          "target_q_cut": 0.26377172300237817,
+          "target_tail_disagreement": 3.1377567211166024e-11,
+          "two_sided_sandwich_ok": true
+        },
+        {
+          "abs_diff_ecorr_mpmath": 9.302454639925628e-15,
+          "abs_diff_mpmath": 7.169265181516948e-14,
+          "abs_diff_scipy": 7.156775172489915e-14,
+          "analytic_bracket_ok": true,
+          "analytic_lower_bound_q": 0.05804986868524276,
+          "background": "matter",
+          "eps": 0.01,
+          "mpmath_50d_ecorr": "0.0053110947044319555819",
+          "mpmath_50d_q_cut": "0.066820580376501150104",
+          "mpmath_tail_24_to_32": 1.2848345044506979e-11,
+          "scipy_quad_q_cut": 0.06682058037650103,
+          "single_momentum_q": 0.10050378152592121,
+          "target_ecorr": 0.005311094704422653,
+          "target_q_cut": 0.06682058037642946,
+          "target_tail_disagreement": 1.2732925824820995e-11,
+          "two_sided_sandwich_ok": true
+        },
+        {
+          "abs_diff_ecorr_mpmath": 1.942890293094024e-15,
+          "abs_diff_mpmath": 1.6653345369377348e-14,
+          "abs_diff_scipy": 1.6819878823071122e-14,
+          "analytic_bracket_ok": true,
+          "analytic_lower_bound_q": 0.18356980291905117,
+          "background": "matter",
+          "eps": 0.1,
+          "mpmath_50d_ecorr": "0.057210778056690229013",
+          "mpmath_50d_q_cut": "0.25331665430521143374",
+          "mpmath_tail_24_to_32": 5.4040067788373436e-11,
+          "scipy_quad_q_cut": 0.2533166543052116,
+          "single_momentum_q": 0.3333333333333333,
+          "target_ecorr": 0.05721077805669217,
+          "target_q_cut": 0.2533166543051948,
+          "target_tail_disagreement": 5.411493475548923e-11,
+          "two_sided_sandwich_ok": true
+        }
+      ],
+      "source_2505_22775_verified": true,
+      "source_scope_note": "arXiv:2505.22775v1 Eq.(4)/(A8) derives f(q) ~ exp(-s^-1(y))/(|q|^3 H(s^-1(y))) for matter->radiation reheating with finite cutoff theta_*; for pure power-law a(t) ~ t^alpha with negligible backreaction, q^2 dq f(q) propto e^-x dx is exact. T2 honestly scopes this in design_gate.json & report.md."
+    },
+    "XECP_P5_lean_formalization_pure_init": {
+      "all_axioms_allowed": true,
+      "axiom_free_count": 7,
+      "axioms_by_theorem": {
+        "XECosmoPressureAudit.desi_ordering_ladder_and_fc_flag": [],
+        "XECosmoPressureAudit.discrete_three_w_strictly_decreasing": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "XECosmoPressureAudit.io_box_corner_min_and_max": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "XECosmoPressureAudit.io_sum_strict_anti_mono_d21": [
+          "propext",
+          "Quot.sound"
+        ],
+        "XECosmoPressureAudit.io_sum_strict_mono_d32": [
+          "propext",
+          "Quot.sound"
+        ],
+        "XECosmoPressureAudit.le_of_sq_le_nonneg": [
+          "propext",
+          "Quot.sound"
+        ],
+        "XECosmoPressureAudit.lt_of_sq_lt_nonneg": [
+          "propext",
+          "Quot.sound"
+        ],
+        "XECosmoPressureAudit.no_sum_strict_mono_d21": [
+          "propext",
+          "Quot.sound"
+        ],
+        "XECosmoPressureAudit.no_sum_strict_mono_d31": [
+          "propext",
+          "Quot.sound"
+        ],
+        "XECosmoPressureAudit.no_sum_strict_mono_m1": [
+          "propext",
+          "Quot.sound"
+        ],
+        "XECosmoPressureAudit.nufit6_ic24_io_floor_certified": [],
+        "XECosmoPressureAudit.nufit6_ic24_no_floor_certified": [],
+        "XECosmoPressureAudit.nufit6_m1_max_deg00642_bracket": [],
+        "XECosmoPressureAudit.nufit6_m1_max_phys_osc0101_gt_22mev": [],
+        "XECosmoPressureAudit.nufit6_m3_max_phys_osc0133_gt_23mev": [],
+        "XECosmoPressureAudit.pointwise_energy_correction_two_sided": [
+          "propext",
+          "Quot.sound"
+        ],
+        "XECosmoPressureAudit.single_momentum_cutoff_iff_and_brackets": [
+          "propext",
+          "Quot.sound"
+        ],
+        "XECosmoPressureAudit.strict_interval_trichotomy_contact_safe": [
+          "propext",
+          "Quot.sound"
+        ],
+        "XECosmoPressureAudit.verdict_precedence_certified": [],
+        "XECosmoPressureAudit.weighted_cohort_energy_sandwich": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "compile_ok": true,
+      "disallowed_axioms": {},
+      "grade": "PASS",
+      "lean_version_bin": "/Users/ricfulop/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+      "mutation_results": [
+        {
+          "id": "M1_wrong_no_floor_lower_bound",
+          "rejected_by_lean": true,
+          "returncode": 1
+        },
+        {
+          "id": "M2_wrong_io_dm21_sign_direction",
+          "rejected_by_lean": true,
+          "returncode": 1
+        },
+        {
+          "id": "M3_wrong_m1_deg00642_ceiling",
+          "rejected_by_lean": true,
+          "returncode": 1
+        },
+        {
+          "id": "M4_contact_unsafe_upper_interval",
+          "rejected_by_lean": true,
+          "returncode": 1
+        },
+        {
+          "id": "M5_wrong_lower_energy_sandwich_factor",
+          "rejected_by_lean": true,
+          "returncode": 1
+        },
+        {
+          "id": "M6_wrong_three_w_monotonicity_direction",
+          "rejected_by_lean": true,
+          "returncode": 1
+        }
+      ],
+      "mutations_rejected": 6,
+      "mutations_tested": 6,
+      "probe_id": "XECP_P5_lean_formalization_pure_init",
+      "pure_init_no_imports": true,
+      "theorem_count": 20,
+      "zero_native_decide": true,
+      "zero_sorry": true,
+      "zero_warnings": true
+    },
+    "XECP_P6_reproducibility_figure_and_tamper": {
+      "figure_pdf": "figures/xe_cosmo_pressure_audit.pdf",
+      "figure_png": "figures/xe_cosmo_pressure_audit.png",
+      "grade": "PASS",
+      "pdffonts": {
+        "arial_only": true,
+        "fonts": [
+          "GOFYPY+Arial-BoldMT",
+          "GOFYPY+ArialMT"
+        ],
+        "non_arial_fonts": []
+      },
+      "probe_id": "XECP_P6_reproducibility_figure_and_tamper"
+    }
+  },
+  "schema_version": 1,
+  "severity_tally": {
+    "CRITICAL": 0,
+    "MAJOR": 1,
+    "MINOR": 5,
+    "OPEN": 2,
+    "VERIFIED_PASS": 5
+  }
+}

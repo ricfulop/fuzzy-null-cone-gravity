@@ -1,0 +1,75 @@
+{
+  "amended_recommendation": "AMEND_T1_ECOSMO: LABEL_0.0642_STRICTLY_AS_DEGENERATE_SUM_GT_0_PRIOR; ADD_PHYSICAL_OSC_PRIOR_CEILINGS_(NO<0.101eV/m1<23meV,IO<0.133eV/m3<24meV,P_IO=0.09,K=10); PIN_PR4_CAMSPEC_ACT_AND_EUCLID_60meV; HARDEN_DISPOSITION_NAN_BOOL_AND_INTERVAL_API; CONFIRM_T2_AXION_PRESSURE_NUMERICS_TO_7.2e-14_WITH_DOMAIN_GUARD_HARDENING; KEEP_GATE5_OPEN",
+  "audit_id": "wave25_XE_cosmo_pressure_audit",
+  "audit_verdict": "AUDIT_AMENDED_MAJOR",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "compute": {
+    "heavy_jobs": 0,
+    "push_or_pr": false,
+    "remote_spend_usd": 0
+  },
+  "design_gate_sha256": "f00c5d48360528acba4d7611ba7bad5f5f172c42cf4639b177d25b3dfca6fef8",
+  "figure_arial_only": true,
+  "gate5_status": "OPEN",
+  "lean_certification": {
+    "all_axioms_allowed": true,
+    "axiom_free_count": 7,
+    "mutations_rejected": "6/6",
+    "theorem_count": 20,
+    "zero_sorry": true,
+    "zero_warnings": true
+  },
+  "probe_grades": {
+    "XECP_P1_provenance_freeze_and_hygiene": "MINOR_NOTE",
+    "XECP_P2_ecosmo_primary_sources_pdf": "MAJOR_DEFECT",
+    "XECP_P3_ecosmo_exact_arithmetic_and_adversarial": "MINOR_NOTE",
+    "XECP_P4_axion_pressure_primary_source_and_quadrature": "MINOR_NOTE",
+    "XECP_P5_lean_formalization_pure_init": "PASS",
+    "XECP_P6_reproducibility_figure_and_tamper": "PASS"
+  },
+  "schema_version": 1,
+  "severity_tally": {
+    "CRITICAL": 0,
+    "MAJOR": 1,
+    "MINOR": 5,
+    "OPEN": 2,
+    "VERIFIED_PASS": 5
+  },
+  "targets": {
+    "T1_ecosmo_numass": {
+      "audited_commit": "6b3f635a9c6e78313a7585411eacfe661416c815",
+      "disposition_bool_leak_reproduced": true,
+      "disposition_nan_leak_reproduced": true,
+      "isolated_pytest_passed": 22,
+      "lcdm_plus_neff_95_eV": 0.0741,
+      "max_floor_abs_diff_eV": 0.0,
+      "max_m_ceiling_abs_diff_eV": 5.267227626282178e-14,
+      "model_family": "haiku",
+      "nufit6_verbatim_match": true,
+      "owner": "@lattice",
+      "physical_osc_prior_IO_95_eV": 0.133,
+      "physical_osc_prior_IO_ml_95_eV": 0.024,
+      "physical_osc_prior_NO_95_eV": 0.101,
+      "physical_osc_prior_NO_ml_95_eV": 0.023,
+      "physical_osc_prior_P_IO": 0.09,
+      "physical_osc_prior_bayes_K": 10,
+      "resolved_cmb_baseline": "Planck PR4 CamSpec high-ell + Planck low-ell SimAll & Commander + Planck PR4 & ACT CMB lensing",
+      "resolved_euclid_fiducial_eV": 0.06
+    },
+    "T2_axion_pressure": {
+      "analytic_small_q_lower_bound_all_rows": true,
+      "audited_commit": "80df7a4f8f1167c3aff5651fe120fa33cf519e15",
+      "cutoff_nan_silent_bypass": true,
+      "cutoff_neg_silent_bypass": true,
+      "isolated_pytest_passed": 6,
+      "max_abs_diff_ecorr_mpmath": 2.0941581801992015e-14,
+      "max_abs_diff_q_mpmath": 7.169265181516948e-14,
+      "max_abs_diff_q_scipy": 7.156775172489915e-14,
+      "model_family": "gpt-6.2-sol",
+      "owner": "@voxel",
+      "reproduce_check_ok": true,
+      "two_sided_energy_sandwich_all_rows": true
+    }
+  }
+}
