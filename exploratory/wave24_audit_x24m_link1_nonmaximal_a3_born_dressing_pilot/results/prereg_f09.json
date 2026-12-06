@@ -1,0 +1,82 @@
+{
+  "D14_discloses_post_measurement_edit": false,
+  "D14_text": [
+    "D14\texecution\tVerdict implementation was written before the first evaluation but first committed with the measured pilot. The design JSON, datasets and expected-class rules were committed earlier."
+  ],
+  "commits": {
+    "controls": {
+      "blobs": {
+        "design_gate.json": "b61647abba32602cef7f9e9e20b852458cabe607",
+        "pilot/checks.json": "ba0b9a2f94343e91b4dc8fb5a29553517104cad5",
+        "pilot/cut_inventory.json": "10d1a5b384dbc3e0792b4e8bdae56fa00d9e810e",
+        "verdict.py": "a672060ac1d25513265809da3e09aa99527ddcd7"
+      },
+      "committed": "2026-12-04T17:41:18-05:00",
+      "sha": "6f24604b3a0a8cd57c2de96375289c6314a8ad7c",
+      "subject": "Implement gated pilot controls and portable C5 replay"
+    },
+    "cpu": {
+      "blobs": {
+        "design_gate.json": "b61647abba32602cef7f9e9e20b852458cabe607",
+        "pilot/checks.json": "ba0b9a2f94343e91b4dc8fb5a29553517104cad5",
+        "pilot/cut_inventory.json": "10d1a5b384dbc3e0792b4e8bdae56fa00d9e810e",
+        "verdict.py": "e1261881e9a1b80f7b3891434b31cf4ee54829c7"
+      },
+      "committed": "2026-12-04T17:48:09-05:00",
+      "sha": "6410ec9257241e49aaafc9964785c74d761d3fda",
+      "subject": "Record final reproduction and test CPU accounting"
+    },
+    "gate": {
+      "blobs": {
+        "design_gate.json": "b61647abba32602cef7f9e9e20b852458cabe607",
+        "pilot/checks.json": null,
+        "pilot/cut_inventory.json": null,
+        "verdict.py": null
+      },
+      "committed": "2026-12-04T17:37:43-05:00",
+      "sha": "7c62244ea380b5559ea871c77e7c34c47c6490bf",
+      "subject": "Freeze Wave 24M nonmaximal pilot and C5 replay design"
+    },
+    "results": {
+      "blobs": {
+        "design_gate.json": "b61647abba32602cef7f9e9e20b852458cabe607",
+        "pilot/checks.json": "ba0b9a2f94343e91b4dc8fb5a29553517104cad5",
+        "pilot/cut_inventory.json": "10d1a5b384dbc3e0792b4e8bdae56fa00d9e810e",
+        "verdict.py": "e1261881e9a1b80f7b3891434b31cf4ee54829c7"
+      },
+      "committed": "2026-12-04T17:47:29-05:00",
+      "sha": "ecc82aaeee1cfec221a089a69f692d747ea6491e",
+      "subject": "Record Track 24M pilot stop and verified C5 v2.2 handoff"
+    }
+  },
+  "edit_direction": "fail-closed (old predicate passes N2 on an empty check set; new one does not)",
+  "empty_checks_probe": {
+    "new_predicate": false,
+    "old_predicate": true
+  },
+  "measurements_unchanged_controls_to_results": true,
+  "n2_certified_new_predicate": false,
+  "n2_certified_old_predicate": false,
+  "remainder_checks_measured": {
+    "common_finite_transfer_conversion_certified": false,
+    "complete_single_minus_finite_cut": false,
+    "dressed_nonmaximal_contact_columns_certified": false,
+    "rational_remainder_certified_or_proven_local": false
+  },
+  "verdict_absent_at_gate": true,
+  "verdict_changed_after_measurements": true,
+  "verdict_diff": {
+    "added": [
+      "    checks = n2[\"cut_requirements\"][\"remainder_checks\"]",
+      "    certified = all(checks.get(key) is True for key in (",
+      "        \"complete_single_minus_finite_cut\", \"rational_remainder_certified_or_proven_local\",",
+      "        \"common_finite_transfer_conversion_certified\", \"dressed_nonmaximal_contact_columns_certified\",",
+      "    ))"
+    ],
+    "removed": [
+      "    certified = all(n2[\"cut_requirements\"][\"remainder_checks\"].values())"
+    ]
+  },
+  "verdict_effect_on_measured_data": "none",
+  "verdict_first_commit_is_measurement_commit": true
+}

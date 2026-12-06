@@ -1,0 +1,110 @@
+{
+  "c5_v2_2": "READY",
+  "circular_control_reported": true,
+  "circular_control_self_supplied_literal": true,
+  "commit": "6410ec9257241e49aaafc9964785c74d761d3fda",
+  "counting_prose_requires_tail_bound": true,
+  "counts": {
+    "a3_coordinates": 2,
+    "a3_relation": 1,
+    "additional_contacts": 9,
+    "base_contacts": 4,
+    "free_dressing_parameters": 0,
+    "row_equations": 5
+  },
+  "cut_remainder_checks": {
+    "common_finite_transfer_conversion_certified": false,
+    "complete_single_minus_finite_cut": false,
+    "dressed_nonmaximal_contact_columns_certified": false,
+    "rational_remainder_certified_or_proven_local": false
+  },
+  "cut_scope": "Availability in the screened sources and pinned inputs. Missing inputs are not a sign or rank obstruction.",
+  "design_gates": {
+    "N1": "All exact normalization, controls and a3=0 N=8 affine row recovery checks pass. Negative controls require failure for factor two, dropped crossed pole, wrong map and circular zero-slice input.",
+    "N2": "Candidate source and hard cut/rational remainder certified in common scheme. Missing data fail N2-data.",
+    "N3": "Profile every new contact. A linear a3 direction must survive on a full ln E window in one piece, with exclusion margin > 1e-8; record A separately.",
+    "N4": "Same piece as N3, certified nonzero joint Schur direction after eliminating R1-R4 with no remaining null family and a common target set.",
+    "N5": "First N3/N4 survivor only. Upper float estimate of the two-sided absolute bound <=10 sqrt(f00) at a matched control, or demonstrable exclusion of a specified matched point outside the applicability of BKZ. Report both controls wherever bounds are defined."
+  },
+  "findings": {
+    "F01": {
+      "severity": "VERIFIED_PASS",
+      "text": "Exact normalization, crossed-pole, soft logarithm and channel controls"
+    },
+    "F02": {
+      "severity": "VERIFIED_PASS",
+      "text": "320 exact N=8 affine checks with inherited enclosure scope"
+    },
+    "F03": {
+      "severity": "VERIFIED_PASS",
+      "text": "Exact C1 pure-GR source zero and tree-contact cancellation"
+    },
+    "F04": {
+      "severity": "OPEN",
+      "text": "Full finite remainder and nonmaximal contact dressing missing"
+    },
+    "F05": {
+      "severity": "OPEN",
+      "text": "Profiled response, joint support and useful bound unmeasured"
+    },
+    "F06": {
+      "severity": "VERIFIED_PASS",
+      "text": "C5 v2.2 replays and conversion validation on N=8 MHV"
+    },
+    "F07": {
+      "severity": "VERIFIED_PASS",
+      "text": "Git-free replay and byte policy reproduce the Git results"
+    },
+    "F08": {
+      "severity": "OPEN",
+      "text": "Scheme-valid g0 inequality and Standard Model coverage unestablished"
+    },
+    "F09": {
+      "severity": "MINOR",
+      "text": "Verdict implementation first committed with measured pilot rather than in the design commit"
+    }
+  },
+  "link1": "LINK1-CONDITIONAL",
+  "link1_grades": {
+    "L1-a": "CERTIFIED",
+    "L1-b": "CERTIFIED",
+    "L1-c": "CERTIFIED",
+    "L1-d": "CONDITIONAL",
+    "L1-e": "CONDITIONAL",
+    "L1-f": "CONDITIONAL",
+    "L1-g": "OPEN"
+  },
+  "n2_inputs_read_from_cut_inventory": true,
+  "n3_code_mentions_tail": false,
+  "n3_text_mentions_tail": false,
+  "next_recommendation": {
+    "computation": "graviton\u2013photon rows",
+    "estimated_core_hours": [
+      6,
+      12
+    ],
+    "gate": "Freeze mixed-channel normalization, light spectrum and finite-transfer scheme, recover diagonal controls and certify a joint heavy-support enclosure with all new contacts profiled."
+  },
+  "pilot": "PILOT-FAIL [N2-data]",
+  "pilot_gates": {
+    "N1": "PASS",
+    "N2": "FAIL-data",
+    "N3": "NOT-RUN",
+    "N4": "NOT-RUN",
+    "N5": "NOT-RUN"
+  },
+  "pilot_report_says_no_structural_failure": true,
+  "severity": {
+    "CRITICAL": 0,
+    "MAJOR": 0,
+    "MINOR": 1,
+    "OPEN": 3,
+    "VERIFIED_PASS": 5
+  },
+  "verdict_failure_labels": {
+    "N1": null,
+    "N2": "FAIL-data",
+    "N3": "FAIL-structural",
+    "N4": "FAIL-structural"
+  }
+}

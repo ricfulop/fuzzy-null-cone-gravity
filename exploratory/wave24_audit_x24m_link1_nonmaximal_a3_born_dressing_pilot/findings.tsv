@@ -1,0 +1,18 @@
+id	severity	finding
+F01	MINOR	N1 controls reproduce exactly (-1, (313/2500, 629/20000, 0, 0), crossed residues, 5/3), but 24M's circular zero-slice negative control returns True from a literal it supplies itself (pilot_checks.py lines 147-152); the audit's measured replacement (det C != 0, data-independent derived a3 bound) is flagged
+F02	VERIFIED_PASS	N=8 recovery reproduces on an 8-corner independent sample (8/8 inside pinned enclosures); full 320 not rerun
+F03	VERIFIED_PASS	C1 pure-GR source and all 9 bare new contacts vanish exactly (Phi[q^0..q^2] = 0); scope: bare columns only
+F04	OPEN	Data gap confirmed: no verified source gives the one-loop R^3-inserted single-minus finite part or rational terms; moot for the route (X01)
+F05	VERIFIED_PASS	Resolved negatively, no longer open: the profiled C1 a3 response is structurally absorbed by the dressed contacts (X01), so no measurement can make it useful
+F06	VERIFIED_PASS	C5 v2.2 replays 184 records per environment with 0 mismatches; 31 adversaries (61 evaluations), 0 critical deviations, 0 crashes
+F07	VERIFIED_PASS	Git-free replay: 21 byte-only benchmark qualifications identical, 21 commit-backed ones correctly lost without Git
+F08	OPEN	Confirmed open: no verified source gives a scheme-valid g0 inequality (finite-transfer analogue of BKZ (6.13)) or Standard Model coverage, and the audit derives neither
+F09	MINOR	Amended: verdict.py was also edited after the measurements (ecc82aa: all(values) -> 4 named keys); fail-closed, no verdict effect
+X01	MAJOR	N2-data mischaracterizes the stop: all 9 dressed C1 contact columns are nonzero at O(lambda ln E), 6 certified remainder-independent, the same order as a3; the route is structurally obstructed for any remainder data
+X02	MAJOR	N3 profiles only the 9 contacts of degree <= 8; degree-9 contacts enter C1 bare (y^3: -632736/18798828125, 0.62-23x the a3 response; x^3 y: 9.9-370x); the counting prose asks for an error bound beyond the truncation, but no gate text or verdict code implements one
+X03	MINOR	N2 inputs are hand-set booleans and the ordered gates stop at N2, so the data-independent structural N3 failure was never evaluated
+X04	MINOR	The post-measurement verdict.py edit is not disclosed in D14 (fail-closed: the old predicate passed N2 on an empty check set)
+X05	MINOR	C5 CLI accepts a duplicated JSON key (last value wins) and returns PASS[REPLAY-BENCHMARK] (adversary A14)
+X06	MINOR	C5 harness silently overwrites duplicate record ids: 16 items, 15 reported (adversary A31)
+X07	OPEN	Gluing finds a minimal-coupling x kappa_3 (a3) t13 residue <13>^2 [12]^2 [14]^2 [24]^2 in gamma+ gamma- h+ h+ (nonzero mod p at 3 seeds; analytic branch identity agrees), but 2510.12138 Table 2 lists no h+ h+ gamma+ gamma- entry; unresolved, first item of the G0 gate
+X08	VERIFIED_PASS	Hygiene: 24M pytest 80/0/0/0, Lean status reproduces byte-for-byte (12 theorems, 3/3 mutations), 4 reproduce modes pass read-only, figure Arial-only, ledger covers every output

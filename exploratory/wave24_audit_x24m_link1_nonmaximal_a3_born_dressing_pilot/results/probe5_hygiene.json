@@ -1,0 +1,149 @@
+{
+  "all_pass": true,
+  "clean_before": true,
+  "clone_head": "6410ec9257241e49aaafc9964785c74d761d3fda",
+  "figure_fonts": {
+    "figures/replay_policy.pdf": [
+      "ArialMT"
+    ]
+  },
+  "figure_fonts_arial_only": true,
+  "figure_png": {
+    "dpi_chunk_pHYs_300": true,
+    "sha256": "9ebf240ec7d270d7f4c457157a324ef69371d8311f4abfaf716c93a2e0661edb"
+  },
+  "jobs": {
+    "lean_24m": {
+      "clean_after": true,
+      "committed_status": {
+        "axioms": [
+          "propext"
+        ],
+        "mutations_failing": [
+          "conversion_shape",
+          "crossed_residue",
+          "first_failed_gate"
+        ],
+        "sorry": 0,
+        "theorems": 12,
+        "warnings": 0
+      },
+      "exit": 0,
+      "log": "results/probe5/lean_24m.log",
+      "state_after": {
+        "porcelain": "",
+        "pycache_dirs": []
+      },
+      "stdout_equals_committed_status": true,
+      "tail": [
+        "  \"version\": \"Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\",",
+        "  \"warnings\": 0",
+        "}"
+      ]
+    },
+    "pytest_24m": {
+      "clean_after": true,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 80,
+        "skipped": 0,
+        "warnings": 0
+      },
+      "exit": 0,
+      "log": "results/probe5/pytest_24m.log",
+      "state_after": {
+        "porcelain": "",
+        "pycache_dirs": []
+      },
+      "tail": [
+        "test_wave24m.py::test_hygiene_and_ledger PASSED                          [100%]",
+        "",
+        "============================== 80 passed in 1.83s =============================="
+      ]
+    },
+    "reproduce_archive_only": {
+      "clean_after": true,
+      "exit": 0,
+      "log": "results/probe5/reproduce_archive_only.log",
+      "state_after": {
+        "porcelain": "",
+        "pycache_dirs": []
+      },
+      "success_line": true,
+      "tail": [
+        "Pilot, C5, Lean, and handoff reproduced"
+      ]
+    },
+    "reproduce_default": {
+      "clean_after": true,
+      "exit": 0,
+      "log": "results/probe5/reproduce_default.log",
+      "state_after": {
+        "porcelain": "",
+        "pycache_dirs": []
+      },
+      "success_line": true,
+      "tail": [
+        "Pilot, C5, Lean, and handoff reproduced"
+      ]
+    },
+    "reproduce_figures": {
+      "clean_after": true,
+      "exit": 0,
+      "log": "results/probe5/reproduce_figures.log",
+      "state_after": {
+        "porcelain": "",
+        "pycache_dirs": []
+      },
+      "success_line": true,
+      "tail": [
+        "Matplotlib is building the font cache; this may take a moment.",
+        "Pilot, C5, Lean, and handoff reproduced"
+      ]
+    },
+    "reproduce_mirror_figures": {
+      "clean_after": true,
+      "exit": 0,
+      "log": "results/probe5/reproduce_mirror_figures.log",
+      "state_after": {
+        "porcelain": "",
+        "pycache_dirs": []
+      },
+      "success_line": true,
+      "tail": [
+        "Matplotlib is building the font cache; this may take a moment.",
+        "Mirror byte comparison passed",
+        "Pilot, C5, Lean, and handoff reproduced"
+      ]
+    }
+  },
+  "ledger_24m": {
+    "every_output_has_producer_row": true,
+    "jobs": [
+      "pilot_gates",
+      "replay_git",
+      "replay_archive",
+      "replay_archive_retry",
+      "lean_and_mutations",
+      "figure",
+      "build_results",
+      "pytest_first",
+      "build_results_after_hygiene",
+      "pytest_final",
+      "build_release",
+      "reproduce_release",
+      "pytest_release"
+    ],
+    "max_job_core_seconds": 18.49059,
+    "max_load_1m": 10.562,
+    "missing_producers": [],
+    "nonzero_exit_rows": [
+      "replay_archive",
+      "pytest_first"
+    ],
+    "reproduce_default_independent_of_mirror": true,
+    "rows": 13,
+    "total_core_seconds": 40.378451
+  }
+}

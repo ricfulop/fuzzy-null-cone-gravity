@@ -1,0 +1,141 @@
+{
+  "audited_commit": "6410ec9257241e49aaafc9964785c74d761d3fda",
+  "audits": "24M",
+  "base": "35f67a9beda43ede9f3e26620517ffbb4a975e1b",
+  "branch": "research/wave24-audit-x24m-link1-nonmaximal-a3-born-dressing-pilot-2026-12-04",
+  "c5_v2_2": "READY",
+  "dimension_count": {
+    "deficit": 9,
+    "dressed_contact_columns_nonzero_certified_remainder_independent": 6,
+    "dressed_contact_columns_nonzero_universal": 9,
+    "equations_needed_lower_bound_certified": 7,
+    "equations_needed_to_isolate_a3": 10,
+    "finite_row_set_suffices_without_tail_bound": false,
+    "new_equations_from_C1": 1,
+    "tail_contacts_entering_bare_at_d9": 2
+  },
+  "f04_three_way": "DATA-GAP-CONFIRMED",
+  "grades": {
+    "F01": "MINOR",
+    "F02": "VERIFIED_PASS",
+    "F03": "VERIFIED_PASS",
+    "F04": "OPEN",
+    "F05": "VERIFIED_PASS",
+    "F06": "VERIFIED_PASS",
+    "F07": "VERIFIED_PASS",
+    "F08": "OPEN",
+    "F09": "MINOR",
+    "X01": "MAJOR",
+    "X02": "MAJOR",
+    "X03": "MINOR",
+    "X04": "MINOR",
+    "X05": "MINOR",
+    "X06": "MINOR",
+    "X07": "OPEN",
+    "X08": "VERIFIED_PASS"
+  },
+  "graviton_photon_unknowns": {
+    "a3_exchange_P": 6,
+    "a3_separable_in_principle": true,
+    "four_photon_contacts_P_le_12_16": [
+      18,
+      30
+    ],
+    "min_local_contact_P_config_D": 8,
+    "mixed_contacts_P_le_12_16": [
+      28,
+      60
+    ],
+    "shared_island_coordinate": "a3 only (mixed rows contain no MHV g_k)",
+    "three_point_parity_even": 2
+  },
+  "headline": {
+    "B_ratio_abs_range": [
+      "0.0233177",
+      "2.80977"
+    ],
+    "bare_columns_zero": 9,
+    "c5_adversary_cases": 31,
+    "c5_adversary_evaluations": 61,
+    "c5_crashes": 0,
+    "c5_critical_deviations": 0,
+    "c5_records_git_archive": [
+      184,
+      184
+    ],
+    "cpu_core_seconds_before_release": 333.728053,
+    "cpu_probe2_core_seconds": 81.348644,
+    "dressed_columns_certified_remainder_independent": 6,
+    "dressed_columns_nonzero": 9,
+    "lean_24m_theorems": 12,
+    "ledger_24m_core_seconds": 40.378451,
+    "papers_verified": 12,
+    "phi_q3": "-632736/18798828125",
+    "pytest_24m": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 80,
+      "skipped": 0,
+      "warnings": 0
+    },
+    "tail_bare_exact": {
+      "x3y": "-10123776/18798828125",
+      "y3": "-632736/18798828125"
+    },
+    "tail_ratio_ranges": {
+      "x3y": [
+        "9.85281",
+        "370.172"
+      ],
+      "y3": [
+        "0.615801",
+        "23.1357"
+      ]
+    }
+  },
+  "input_sha256": {
+    "results/c5_audit.json": "545ab47c16893dd0459020b81e073c3304aa8670104603ccb12fb9d7c64c6a64",
+    "results/controls.json": "6d122012dfaa113ed03f9013a72293006e442a596937283cf5dd695cd0e859fb",
+    "results/dressed_exact.json": "812bae95cdae10c2e28f254a4995d15cadae89d98ce4bfcebe9005443f3dbc73",
+    "results/inputs_24m.json": "0f40d32ee4cf25a42b0953fa73fd80f033198d0c6d96e301fd4bc870412c3cef",
+    "results/literature.json": "99c7294536081364581011f2b3b8e2b09e55a54dc32a23e7175b5f87c157c036",
+    "results/prereg_f09.json": "b41f36b2f4990c360405e9d8767c53e0e11091e842a0744c0e8f9580e13633ff",
+    "results/probe2_summary.json": "d4a8c44c21806a2d019305d432fe87e6238c09a7be85988e585e3d3a01a63e4d",
+    "results/probe5_hygiene.json": "c73ef617579c995820da3309db0dd6f6184a7a8d42a85237c8ffb02428870859",
+    "results/unknown_count.json": "6762af7ce919ca41aa11d2f71396dc6d34fa48ecf6066f496ffce484acca5c06"
+  },
+  "link1_status": "LINK1-CONDITIONAL",
+  "link1_verdict": "CONFIRMED",
+  "next_computation": {
+    "computation": "graviton-photon G0 gate",
+    "cost_core_hours_max": 1.0,
+    "gate": "Fix the normalization of the minimal-coupling x kappa_3 t13 residue in gamma+ gamma- h+ h+ against 2510.12138 Eqs. (2.1)-(2.4) and resolve X07 (the residue's nonvanishing is already exact); then an exact tail-free a3 functional on the mixed rows that annihilates every local contact at P >= 8 (the whole tower, not a truncation), keeps a3 with a certified nonzero coefficient, and has a frozen finite-IR prescription; count unknowns against independent constraints (erratum 65) with no box derived at a3 = 0. PASS only if equations >= surviving unknowns + 1.",
+    "on_fail": "HOLD (d)",
+    "on_pass": "pilot (a): graviton-photon rows, 6-12 core-hours",
+    "remote_usd": 0
+  },
+  "pilot_label": "PILOT-FAIL [N2-data; N3-structural (certified)]",
+  "pilot_verdict": "AMENDED",
+  "pull_request": false,
+  "push": false,
+  "ranking": [
+    "(a) graviton-photon rows, gated by G0",
+    "(d) HOLD with reopen conditions",
+    "(c) L1-d finite parts (blocked)",
+    "(b) narrow 24M rerun (not justified)"
+  ],
+  "remote_spend_usd": 0,
+  "route_grade": "STRUCTURALLY-OBSTRUCTED",
+  "route_scope": "C1 and any single fixed-weight finite-IR nonmaximal four-graviton row of this class (24E ln E window, universal soft dressing)",
+  "schema": 1,
+  "tally": {
+    "CRITICAL": 0,
+    "MAJOR": 2,
+    "MINOR": 6,
+    "OPEN": 3,
+    "VERIFIED_PASS": 6
+  },
+  "track": "X24M",
+  "two_strike_count": 2,
+  "two_strike_recommendation": "RECOMMEND-CLOSE-SCOPED"
+}

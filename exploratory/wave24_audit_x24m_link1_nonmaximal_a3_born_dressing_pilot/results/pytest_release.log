@@ -1,0 +1,42 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-8.4.2, pluggy-1.6.0 -- /Library/Frameworks/Python.framework/Versions/3.13/bin/python3
+rootdir: /Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_4075c3e3-bc7d-8624-d193-f2359dec8417/exploratory/wave24_audit_x24m_link1_nonmaximal_a3_born_dressing_pilot
+plugins: anyio-4.12.1, timeout-2.4.0, dash-3.2.0, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 33 items
+
+test_x24m.py::test_banned_token_absent_in_bytes_and_paths PASSED         [  3%]
+test_x24m.py::test_banned_token_absent_in_compressed_binaries PASSED     [  6%]
+test_x24m.py::test_no_control_bytes_in_text_files PASSED                 [  9%]
+test_x24m.py::test_json_strict PASSED                                    [ 12%]
+test_x24m.py::test_figure_fonts_dpi_and_no_mathtext PASSED               [ 15%]
+test_x24m.py::test_decisions_and_findings_tables PASSED                  [ 18%]
+test_x24m.py::test_report_structure PASSED                               [ 21%]
+test_x24m.py::test_report_cites_only_verified_ids PASSED                 [ 24%]
+test_x24m.py::test_cpu_ledger_within_caps PASSED                         [ 27%]
+test_x24m.py::test_smearing_moments_exact PASSED                         [ 30%]
+test_x24m.py::test_bare_columns_exact PASSED                             [ 33%]
+test_x24m.py::test_exact_B_recomputed_from_closed_forms PASSED           [ 36%]
+test_x24m.py::test_dressed_columns_headline PASSED                       [ 39%]
+test_x24m.py::test_controls_c5_and_hygiene_headline PASSED               [ 42%]
+test_x24m.py::test_circular_zero_slice_control_is_measured PASSED        [ 45%]
+test_x24m.py::test_self_supplied_literal_detector PASSED                 [ 48%]
+test_x24m.py::test_24m_input_facts PASSED                                [ 51%]
+test_x24m.py::test_a3_residue_identity_exact PASSED                      [ 54%]
+test_x24m.py::test_unknown_counts_headline PASSED                        [ 57%]
+test_x24m.py::test_verdict_headline PASSED                               [ 60%]
+test_x24m.py::test_committed_verdict_and_handoff_match_recomputation PASSED [ 63%]
+test_x24m.py::test_every_handoff_field_mutation_is_detected PASSED       [ 66%]
+test_x24m.py::test_handoff_input_hashes_current PASSED                   [ 69%]
+test_x24m.py::test_flip_route_not_obstructed PASSED                      [ 72%]
+test_x24m.py::test_flip_route_undecided PASSED                           [ 75%]
+test_x24m.py::test_flip_next_computation_hold PASSED                     [ 78%]
+test_x24m.py::test_flip_c5_and_f06 PASSED                                [ 81%]
+test_x24m.py::test_flip_f04_and_f09_and_link1 PASSED                     [ 84%]
+test_x24m.py::test_flip_minor_findings PASSED                            [ 87%]
+test_x24m.py::test_flip_f01_f08_x02_x07 PASSED                           [ 90%]
+test_x24m.py::test_mutation_weight_breaks_cancellation PASSED            [ 93%]
+test_x24m.py::test_mutation_moment_order_breaks_cancellation PASSED      [ 96%]
+test_x24m.py::test_lean_source_generated_and_mutations_live PASSED       [100%]
+
+======================== 33 passed in 462.44s (0:07:42) ========================
