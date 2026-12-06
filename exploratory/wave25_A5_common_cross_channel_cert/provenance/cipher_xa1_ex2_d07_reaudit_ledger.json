@@ -1,0 +1,97 @@
+{
+ "K_tot_ub_max": 27.585121923107582,
+ "checks": {
+  "F01_F02_K_tot_max_below_audit_bound_102p5": true,
+  "F01_q_series_2k_minus_1": true,
+  "F01_q_series_64_over_4k_minus_63": true,
+  "F02_exact_origin_values": true,
+  "F02_residual_plus_sign": true,
+  "F03_handoff_sha_matches_blob": true,
+  "F03_p5c_f03_closed": true,
+  "F03_p5d_pass": true,
+  "F04_report_rounds_down": true,
+  "F05_p5b_all_detected": true,
+  "F05_p5c_tail_ir_closed": true,
+  "F06_directed_dyadic_down": true,
+  "F07_print_rounding_ratio_recorded": true,
+  "I01_comment_fixed": true
+ },
+ "findings": {
+  "F01": {
+   "closed_at_d07": true,
+   "evidence": [
+    "F01_q_series_2k_minus_1",
+    "F01_q_series_64_over_4k_minus_63",
+    "F01_F02_K_tot_max_below_audit_bound_102p5"
+   ],
+   "severity": "MAJOR"
+  },
+  "F02": {
+   "closed_at_d07": true,
+   "evidence": [
+    "F02_residual_plus_sign",
+    "F02_exact_origin_values",
+    "F01_F02_K_tot_max_below_audit_bound_102p5"
+   ],
+   "severity": "MAJOR"
+  },
+  "F03": {
+   "closed_at_d07": true,
+   "evidence": [
+    "F03_p5c_f03_closed",
+    "F03_p5d_pass",
+    "F03_handoff_sha_matches_blob"
+   ],
+   "severity": "MAJOR"
+  },
+  "F04": {
+   "closed_at_d07": true,
+   "evidence": [
+    "F04_report_rounds_down"
+   ],
+   "severity": "MINOR"
+  },
+  "F05": {
+   "closed_at_d07": true,
+   "evidence": [
+    "F05_p5c_tail_ir_closed",
+    "F05_p5b_all_detected"
+   ],
+   "severity": "MINOR"
+  },
+  "F06": {
+   "closed_at_d07": true,
+   "evidence": [
+    "F06_directed_dyadic_down"
+   ],
+   "severity": "MINOR"
+  },
+  "F07": {
+   "closed_at_d07": true,
+   "evidence": [
+    "F07_print_rounding_ratio_recorded"
+   ],
+   "severity": "MINOR"
+  },
+  "I01": {
+   "closed_at_d07": true,
+   "evidence": [
+    "I01_comment_fixed"
+   ],
+   "severity": "INFO"
+  }
+ },
+ "handoff_sha256": "907d22a55990ea5b1e0869f9c60fdbd7a636e9bef1c73a2121c2bf53692e8a84",
+ "notes": [
+  "I02 git-less test fallbacks (P5d pytest 17 passed, 0 skipped; ancestry checked from the repo)",
+  "I03-I06 unchanged from b41d2f50",
+  "S1 P5c scalar-only rows stop at scalar/dyadic consistency; coordinated scalar+dyadic numerical-guard coverage is peer evidence: #9252, #9229, #9310, #9321, #9296, #9322",
+  "S2 F01/F02 at D07: code fixes checked statically here; local series and uniform residual by peers (#9274, #9288, #9292), Gronwall inputs (#9313), remainder arithmetic (#9268, #9273); the D07 Jet2D integrals (K_Phi, K_Psi) were not replayed independently, but the audit clean-room K_tot < 102.5 already bounds the remainder"
+ ],
+ "open_findings": [],
+ "prior_verdict": "AUDIT_FINDINGS_MAJOR",
+ "prior_verdict_commit": "b41d2f50",
+ "schema": "wave25_XA1_ex2_audit_d07_ledger_v2",
+ "target_commit": "8d28dc9d",
+ "verdict_at_d07": "AUDIT_CONFIRMED_WITH_NOTES"
+}

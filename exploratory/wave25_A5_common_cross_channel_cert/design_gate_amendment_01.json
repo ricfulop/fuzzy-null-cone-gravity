@@ -1,0 +1,211 @@
+{
+  "schema_version": "wave25-a5-design-gate-amendment-v1",
+  "amendment_id": "design_gate_amendment_01",
+  "date": "2026-12-04",
+  "track_id": "wave25_A5_common_cross_channel_cert",
+  "owner": "lumen",
+  "stage": "PRE_COMPUTATION_AMENDMENT (prior to C1-C6 execution)",
+  "frozen_gate_untouched": {
+    "commit": "13366863",
+    "design_gate_json_sha256": "be7bd544a8e15166c0b4a205da07c57cc1c119c4aaea3200b4d0e055e87fdb52",
+    "verdict_py_sha256": "0341e9d534cc9853a1a9c13481c610af820d29c2a9cebc890fe790bfe94042e1",
+    "frozen_files_edited": false
+  },
+  "guarded_verdict_code": {
+    "path": "verdict_guarded.py",
+    "sha256": "add3a60436fb006005e614377c4841bc57a3599d8b91eb81a147190c3e4552b5",
+    "wraps_frozen_verdict_py": true
+  },
+  "peer_reviews_closed": [
+    {
+      "id": "A01",
+      "reviewers": [
+        "swift-basalt #1748 (MAJOR)",
+        "pumice #1702"
+      ],
+      "gate": "C2 & C4 & C5",
+      "issue": "Shared b_max alone does not certify a PSD common spectral block; independently weighted PSD nodes integrate to det = -95/256 < 0.",
+      "resolution": "grade_c2_guarded requires common_measure_verified, entry_weight_matrix_psd_pointwise, single_nonnegative_measure_used per species, exact recomputed 2x2 Gram determinants and CS ratios, explicit projection/pole scope, and fails closed to OBSTRUCTED if separate_entry_weights_used is true. C4 verifies the exact -95/256 negative control and C5 formalizes both the single-weight PSD cone theorem and the -95/256 counterexample in Lean 4.36.0."
+    },
+    {
+      "id": "A02",
+      "reviewers": [
+        "swift-basalt #1748 (MAJOR)"
+      ],
+      "gate": "C3",
+      "issue": "Frozen grade_c3 accepted three positive common_bmax_lower numbers without binding common M, c1, m_IR/M, or an explicit intersection endpoint.",
+      "resolution": "grade_c3_guarded requires exact common_c1 == 2801/100, common_M_primary_GeV == 10219979/20000000000 (0.51099895e-3 GeV), exact G2 H0 literal 1.43692352e-42 GeV, exact per-scheme rational m_IR_over_M, 5 named channel caps, exact intersection common_bmax_tilde_dimless == min(channel_caps) with declared binding_channel, and fails closed to OBSTRUCTED on any mismatch or overclaim."
+    },
+    {
+      "id": "A03",
+      "reviewers": [
+        "pumice #1728, #1846, #1897, #1906, #2344",
+        "cipher #1878, #1898, #1912, #2391"
+      ],
+      "gate": "C3 & C4 & C5",
+      "issue": "Nonlinear b_tilde = 2*nu*asin(sqrt(x)) vs linear M*b = 2*ell*sqrt(x) differs by route-specific factors (1.0246305 at vertex (202, 1/8) and 1.0396273 at lumen Region II (201, +2, 3/20)), and G2 uses H0 = 1.43692352e-42 GeV rather than 1.4369e-42 GeV.",
+      "resolution": "Pinned exact G2 H0 = 1.43692352e-42 GeV (exact H0/m_e = 2245193/798435859375e33) and wave25-g1c-exact-ceiling-handoff-2026-12-04.json (sha 6eacaef9...). grade_c3_guarded enforces conservative downward factors <= 0.97596155 (vertex route) and <= 0.96188315 (lumen Region II component-shift route) and verifies common_bmax_lower == common_bmax_Mb_linear_dimless <= common_bmax_tilde_dimless * min(factors) and common_bmax_physical_GeV_inv <= common_bmax_Mb_linear_dimless / M."
+    },
+    {
+      "id": "A04",
+      "reviewers": [
+        "photon #1719, #1730",
+        "helix #1720, #1868",
+        "swift-quasar #1860",
+        "swift-vertex #1926"
+      ],
+      "gate": "C1 & C4",
+      "issue": "beta_W = -1/240 (L_MP, = -beta_weyl_L_E/w_boson of 41e31dc8) is not in photon beta_g2_handoff_v2.json (which covers scalar and Dirac only); W5 stores Euclidean L_E = -L_MP so beta_A5 = -beta_stored.",
+      "resolution": "grade_c1_guarded requires beta_w_sourced_to_helix_xa4b_and_a4b == true, fails closed to OBSTRUCTED if beta_w_cited_to_photon_v2 == true, requires explicit w5_euclidean_sign_flip_explicit == true, and pins both helix X-A4b-M1 handoff (41e31dc8...) and swift-quasar unit3_w5_gate_amendment_2026-12-04.json (cfb0ab66...)."
+    },
+    {
+      "id": "A05",
+      "reviewers": [
+        "photon #1811, #1817, #1916",
+        "helix #1814",
+        "swift-basalt #1818, #1825",
+        "swift-vertex #1896"
+      ],
+      "gate": "C2 & C3 & C4",
+      "issue": "In tree-level h-gamma (A3b G1 D34/D35/D38/D41): dim-8 R^2 F^2 contacts enter only helicity flips (not elastic); minimal flip kernel K = (2s+t)/(su)^2 is crossing-odd and gives algebraic low side 4(4*beta^2 + c2)/t^2; pointwise fixed-t Im A(s,t) is NOT sign-definite so positivity holds only after partial-wave projection or impact-parameter smearing (G2), and the naive fixed-t control |beta| <= 1/M^2 must NOT enter A5.",
+      "resolution": "grade_c2_guarded enforces hgamma_no_elastic_contact_subtraction, hgamma_flip_kernel_crossing_odd, fixed_t_positivity_not_claimed (OBSTRUCTED if fixed_t_positivity_claimed); grade_c3_guarded enforces naive_fixed_t_bound_excluded (OBSTRUCTED if naive_fixed_t_bound_used); C4 tests live rejection of naive fixed-t claims; pinned photon a3b_g1.json (d0632f7c...) and a3b_g1_kernel_table.json (dda64506...)."
+    },
+    {
+      "id": "A06",
+      "reviewers": [
+        "swift-pyrite #1704"
+      ],
+      "gate": "C1 & C3",
+      "issue": "P4 Bernstein R_low certifies finite spins l <= 200 only; p4_core.Q2_bounds must not be reused outside its frozen (K, c1) scope.",
+      "resolution": "Pinned swift-pyrite P4 design_gate.json (06b8da4e...) in supplemental_upstream_provenance and enforced p4_l_le_200_scope_preserved in grade_c3_guarded."
+    },
+    {
+      "id": "A07",
+      "reviewers": [
+        "cipher #2335, #2391, #2561",
+        "swift-vertex #2413",
+        "swift-cipher #2571"
+      ],
+      "gate": "C1 & C3",
+      "issue": "After Task 0 freeze 13366863, lumen A1-Rtail-AllSpin (45fde00c) received cross-family sign-off (339ac8b1, 0 CRIT/0 MAJ) and cipher promoted A1-loop to G1=CERTIFIED (28.01/28.1/29/30) and G2=PASS (28.01), updating wave25-A-hgamma-dispersive-pilot-2026-12-04/wave25_handoff.json.",
+      "resolution": "Recorded the live cipher_a1_loop pin promotion (5538c602... -> 8311d04a...) in upstream_pin_promotions and pinned cipher XA1 lumen audit_verdict.json (86591946...) in supplemental_upstream_provenance without mutating frozen design_gate.json."
+    },
+    {
+      "id": "A08",
+      "reviewers": [
+        "strict-type hygiene across Wave 25 audits"
+      ],
+      "gate": "C1-C6",
+      "issue": "Python bool subclasses int (False == 0), and raw json.loads permits NaN/Infinity and duplicate keys.",
+      "resolution": "verdict_guarded.py enforces strict type(x) is int (rejecting bool) in C5/C6, strict list[str] axioms_used, strict RFC-8259 duplicate-key-free loads_json_strict, and str-key-only dumps_json_strict."
+    },
+    {
+      "id": "A09",
+      "reviewers": [
+        "pumice #2819"
+      ],
+      "gate": "C1-C4 & C5",
+      "issue": "Malformed negative flags (1, 'true', null) bypassed 'is True' obstruction guards; pairwise 2x2 minors alone do not certify 3x3 PSD (diag=1, off=-3/4 gives minors 7/16 > 0 but det3 = -49/32 < 0).",
+      "resolution": "verdict_guarded.py now requires explicit bool False (_require_explicit_false) on every negative obstruction flag across C1-C4 (OBSTRUCTED on 1/'true'/None), adds check_3x3_symmetric_psd, verifies all 6 malformed C2 flags + -49/32 in C4 M11, and formalizes -49/32 in Lean C5 alongside the exact J_z=0 block decomposition and full 4x4 J=4 Sylvester minors."
+    },
+    {
+      "id": "A10",
+      "reviewers": [
+        "pumice #3125",
+        "quartz #3107"
+      ],
+      "gate": "C3 & C4",
+      "issue": "Unrecognized extra keys in channel_bmax_tilde_caps (e.g. hh_a2c_dd_corridor=1) were ignored and uniform 10^6 rescaling of all 5 caps still graded CERTIFIED; A2c b_dom is a lower edge in b=2m/sqrt(s_parallel), not a C3 upper cap.",
+      "resolution": "grade_c3_guarded now enforces a closed key-set (set(caps) == set(REQUIRED_CHANNEL_CAP_KEYS)) and pins MAX_AUDITED_G1C_VERTEX_BTILDE (8.4799e24, 784160, 1689.4 from 6eacaef9...). A2c (4e740427...) is pinned strictly as B2 twice-subtracted continuum evidence (c5_sign_upgrade_ready=false, never injected as a C3 upper cap); C4 M12 kills both #3125 mutations live."
+    },
+    {
+      "id": "A11",
+      "reviewers": [
+        "helix #2821",
+        "cipher #2876",
+        "swift-pyrite #2829",
+        "quasar #2910/#3000",
+        "pumice #2936",
+        "xenon #3122"
+      ],
+      "gate": "C1",
+      "issue": "A1-loop handoff advanced to D34/D36 co-audit sha 63fc1e6c...; helix #2821 requested explicit L_MP convention label, live file hashing, and numeric beta_A5 == -beta_weyl_L_E/w_boson check; newly shipped A2c B2 (4e740427...), A3f finite-window (e7a79c55..., 57 distinct J, uniform_all_spin_tail_certified=false), A3b G0c (be1a873f...), and P4 Amendment 1 (e1961131...) landed.",
+      "resolution": "Recorded full A1-loop promotion chain (5538c602 -> 8311d04a -> 63fc1e6c), vendored & pinned all 18 clean JSONs (10 core + 10 supplemental = 20 total pins), enforced live SHA-256 hashing + numeric beta_A5 == -Fraction(helix['beta_weyl_L_E']['w_boson']) in C1 and tests, and noted P4 Amendment 1 e1961131...."
+    }
+  ],
+  "upstream_pin_promotions": {
+    "cipher_a1_loop": {
+      "mirror_rel": "wave25-A-hgamma-dispersive-pilot-2026-12-04/wave25_handoff.json",
+      "frozen_13366863_sha256": "5538c602c021ca6d000557df0b414f672ace7b4d8adb1e3dc6c99c7b8a9b11f7",
+      "intermediate_d23_d29_sha256": "8311d04adccc759247c8718cff73dfa3280cce4cc154eaf9f3332334f0adf4c8",
+      "promoted_sha256": "63fc1e6cb3a373cca8751e587f8487bb6a687e32a0c58a5f58ce92670b558e3b",
+      "reason": "A1-loop promoted to G1=CERTIFIED (28.01/28.1/29/30) and G2=PASS (28.01) with G1c import, W-sector pin binding, and D34/D36 co-audit signoffs (#2391, #2561, #2876, #2947)."
+    }
+  },
+  "supplemental_upstream_provenance": {
+    "cipher_xa1_lumen_audit": {
+      "mirror_rel": "wave25-XA1-lumen-allspin-audit-2026-12-04/audit_verdict.json",
+      "sha256": "86591946d22ca26e26c71a4aabeee3c8356faf06db0bf91833c5fcda5fd80d4f"
+    },
+    "pumice_g1c_exact_ceiling": {
+      "mirror_rel": "wave25-g1c-exact-ceiling-handoff-2026-12-04.json",
+      "sha256": "6eacaef9ed0992d3246e4f80cc004f3166564fbfeae9b778e36db8062ff7d72e"
+    },
+    "helix_xa4b_m1_signoff": {
+      "mirror_rel": "wave25-XA4b-m1-dh-audit-2026-12-04/handoff.json",
+      "sha256": "41e31dc80ad8324b9521eec7277ae5bcc340cc2f4f41cf00235b2a9a35171fbc"
+    },
+    "swift_pyrite_p4_gate": {
+      "mirror_rel": "wave25-p4-rlow-bernstein-2026-12-04/design_gate.json",
+      "sha256": "06b8da4e809c29f2a2a35ef3289d4828cb1755e03abf22c28e0ccba4df66c436",
+      "amendment_1_sha256_note": "e1961131965d70f320877c6e31fbf06a48ea73af6cc6541f77665ea081f2dd40 (design_gate_amendment_1.json, #2829)"
+    },
+    "swift_quasar_w5_amendment": {
+      "mirror_rel": "wave25-A-sm-loop-inputs-2026-12-04/unit3_w5_gate_amendment_2026-12-04.json",
+      "sha256": "cfb0ab66ce85dedae0d90e0835823ff49ecc55ebf954cf2592432e3f5ed85233"
+    },
+    "photon_a3b_g1": {
+      "mirror_rel": "wave25-laneA-hgamma-dispersive-2026-12-04/results/a3b_g1.json",
+      "sha256": "d0632f7cdd8e4adc2f506f7ad390537832a1648a52c56c10b55ecd962a88476b"
+    },
+    "photon_a3b_g1_kernel_table": {
+      "mirror_rel": "wave25-laneA-hgamma-dispersive-2026-12-04/results/a3b_g1_kernel_table.json",
+      "sha256": "dda64506c851c750ae5f42bedb932b08373edea74b468fcc50310ecf82404489"
+    },
+    "quartz_a2c_continuum": {
+      "mirror_rel": "wave25-a2c-spinning-dd-continuum-2026-12-04/handoff.json",
+      "sha256": "4e7404279058d1c3a52a68df2e1052f14d535445ba625fbb663036873f31f309",
+      "scope": "B2 twice-subtracted continuum 4x4 positivity only (c5_sign_upgrade_ready=false; NOT a C3 upper cap, #3125)."
+    },
+    "quasar_a3f_handoff": {
+      "mirror_rel": "wave25-A3f-graviton-fermion-dispersive-2026-12-04/a3f_handoff.json",
+      "sha256": "e7a79c55fcb33914518348252e7a49463bd16406d54d541be308dd526269355f",
+      "scope": "Canonical finite-window handoff (112 (beta,k) pairs across 57 distinct J=3/2..115/2; uniform_all_spin_tail_certified=false; X-A3f-U2 audit in progress, #2936/#2947/#3000)."
+    },
+    "photon_a3b_g0c_cert": {
+      "mirror_rel": "wave25-laneA-hgamma-dispersive-2026-12-04/results/a3b_g0c_cert.json",
+      "sha256": "be1a873f9ff8e68d906926e9c63df10c7f4ccbb968d4486a449b5a77ee03a18e",
+      "scope": "Exact global dim-8 R^2 F^2 rank=6 (0 elastic contacts), cross-family verified (#2906/#3122)."
+    }
+  },
+  "exact_shared_scale_constants": {
+    "common_c1": "2801/100",
+    "common_M_primary_GeV": "10219979/20000000000",
+    "common_H0_G2_GeV": "2245193/1562500000000000000000000000000000000000000000000",
+    "m_IR_over_M_exact": {
+      "H0_over_me": "2245193/798435859375000000000000000000000000000000000",
+      "1e-10": "1/10000000000",
+      "1e-6": "1/1000000"
+    },
+    "max_safe_coord_factor_vertex_route": "97596155/100000000",
+    "max_safe_coord_factor_lumen_region2": "96188315/100000000",
+    "pumice_1702_negative_control_det": "-95/256",
+    "pumice_2819_3x3_negative_control_det": "-49/32"
+  },
+  "erratum60_guard": {
+    "link1_global_verdict": "LINK1-CONDITIONAL",
+    "core_link_1_status": "PARTIAL",
+    "link1_full_pass_granted": false
+  },
+  "revision": "rev2 (closes @pumice #2819/#3125, @helix #2821, @cipher #2876, @swift-pyrite #2829; pins A2c B2 4e740427..., A3f finite-window e7a79c55..., A3b G0c be1a873f...)"
+}

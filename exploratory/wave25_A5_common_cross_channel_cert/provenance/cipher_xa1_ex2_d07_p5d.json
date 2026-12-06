@@ -1,0 +1,43 @@
+{
+ "P5d_pass": true,
+ "ancestry_ok": true,
+ "ancestry_rc": {
+  "417c8be": 1,
+  "6503cf13": 0,
+  "70cee3ff": 0,
+  "a0a5f68": 1,
+  "c3c4dca": 1,
+  "d8fe83d7": 0
+ },
+ "base_commit": "6503cf13",
+ "changed_files": [
+  "M audit_table2.py",
+  "M certify_ex2_allspin.py",
+  "M certify_g3_sm_and_ir.py",
+  "M decisions.tsv",
+  "M report.md",
+  "M reproduce.py",
+  "M results/e1_table2_audit.json",
+  "M results/e2_allspin_certification.json",
+  "M results/e3_g3_sm_upgrade.json",
+  "M test_ex2_cert.py",
+  "M wave25_handoff.json"
+ ],
+ "changed_outside_target": [],
+ "copy_unchanged_after_runs": true,
+ "design_gate_amendment01_sha_ok": true,
+ "files_in_copy": 27,
+ "frozen_byte_identical_to_base": {
+  "design_gate.json": true,
+  "verdict.py": true
+ },
+ "handoff_overall_verdict": "EX2_UNCONDITIONAL_CERTIFIED_G3_PASS",
+ "handoff_records_T3_remainder_constants": true,
+ "handoff_sha256": "907d22a55990ea5b1e0869f9c60fdbd7a636e9bef1c73a2121c2bf53692e8a84",
+ "pytest_rc": 0,
+ "pytest_summary": "17 passed in 1.82s",
+ "reproduce_check_line": "reproduce.py --check PASS: verdict=EX2_UNCONDITIONAL_CERTIFIED_G3_PASS rays=5/5 lean=22 thms (10/10 mut) handoff_sha=907d22a55990ea5b",
+ "reproduce_check_rc": 0,
+ "schema": "wave25_XA1_ex2_audit_p5d_v1",
+ "target_commit": "8d28dc9d"
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "track": "wave25_A2c_spinning_dd_continuum",
+  "lane": "A2c",
+  "core_link": "Core Link 1 (continuum spinning AdS-glued DD-strip positivity across all s_parallel >= 1 and m in Z)",
+  "overall_verdict": "A2C_ALL3_CONTINUUM_CERTIFIED",
+  "link1_recommendation": "PROMOTE_B2_SPINNING_DD_STRIP_CONTINUUM_BOUNDS",
+  "c5_sign_upgrade_ready": false,
+  "task_grades": {
+    "M1_LEAN_CONTINUUM_BRIDGE": "PASS",
+    "M2_HARDENED_1D_BLASCHKE_IV": "PASS",
+    "M3_UNIFORM_4X4_CONTINUUM_CERT": "PASS",
+    "M4_CONTINUUM_SYNTHESIS": "PASS"
+  },
+  "channel_continuum_status": {
+    "gamma_gamma_F4": "CONTINUUM_4X4_CERTIFIED",
+    "h_gamma_WF2": "CONTINUUM_4X4_CERTIFIED",
+    "h_h_B2_R3": "CONTINUUM_4X4_CERTIFIED"
+  },
+  "n_channels_1d_iv_certified": 3,
+  "n_channels_4x4_continuum_certified": 3,
+  "lean_summary": {
+    "n_theorems": 15,
+    "warnings": 0,
+    "sorry_count": 0,
+    "mutations_killed": 6,
+    "axioms_used": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "m2_1d_arb_summary": {
+    "arb_prec_bits": 80,
+    "zero_float_intermediate_bounds": true,
+    "b_cert_by_channel": {
+      "gamma_gamma_F4": 88,
+      "h_gamma_WF2": 166,
+      "h_h_B2_R3": 241
+    },
+    "compact_lower_by_channel": {
+      "gamma_gamma_F4": 0.007928463869910085,
+      "h_gamma_WF2": 0.009571608409363448,
+      "h_h_B2_R3": 0.004423910602460701
+    }
+  },
+  "m3_4x4_continuum_summary": {
+    "arb_prec_bits": 80,
+    "filon_l1_peano_constant_exact": "1/192",
+    "b_dom_by_channel": {
+      "gamma_gamma_F4": 246,
+      "h_gamma_WF2": 431,
+      "h_h_B2_R3": 555
+    },
+    "boxes_by_channel": {
+      "gamma_gamma_F4": 3164,
+      "h_gamma_WF2": 3888,
+      "h_h_B2_R3": 4384
+    },
+    "min_margin_by_channel": {
+      "gamma_gamma_F4": 5.186405176080676e-07,
+      "h_gamma_WF2": 7.917555274368358e-08,
+      "h_h_B2_R3": 4.4826723806526883e-07
+    },
+    "filon_vs_simpson_max_ratio": 0.08543719089012607,
+    "right_endpoint_mutation_all_pos": true,
+    "overthreshold_negative_witness_confirmed": true
+  },
+  "m4_moments_summary": {
+    "zero_b2_b4_conflation": true,
+    "max_rel_diff_vs_a2b_baseline": 2.2439824799563016e-12,
+    "max_rel_diff_ode_vs_spectral": 1.986069797676462e-12,
+    "eff_log_by_channel": {
+      "gamma_gamma_F4": 10.063590396200393,
+      "h_gamma_WF2": 22.494362767704743,
+      "h_h_B2_R3": 22.494362767704743
+    },
+    "abs_bound_over_8pi_GN_Lambda2_by_channel": {
+      "gamma_gamma_F4": 100.63590396200394,
+      "h_gamma_WF2": 224.94362767704743,
+      "h_h_B2_R3": 224.94362767704743
+    }
+  },
+  "audit_closures": {
+    "pumice_1185_1d_directed_rounding_closed": true,
+    "pumice_1023_1048_1055_continuum_4x4_closed": true,
+    "nickel_1288_right_endpoint_c4_boundary_term_retained": true,
+    "nickel_1380_1438_pumice_1386_exact_dyadic_export_closed": true,
+    "pumice_2898_arb_ball_endpoint_order_closed": true
+  },
+  "open_limits": [
+    "Bounds strictly target twice-subtracted B2 operators (photon F^4, mixed h-gamma W F^2, graviton B2 R^3); B4 four-times-subtracted R^4 g0 remains strictly separate (c5_sign_upgrade_ready=false).",
+    "AdS-glued DD-strip functional uses the frozen 2-mode {3, 5} wavepacket basis; higher-mode optimization and full crossing-symmetric nonlinear M3-style graviton loop completion remain separate lanes."
+  ],
+  "spend_and_runs": {
+    "tracked_runs": 0,
+    "remote_usd": 0.0
+  }
+}

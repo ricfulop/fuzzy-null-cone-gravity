@@ -1,0 +1,98 @@
+{
+  "schema_version": "wave25-a5-design-gate-amendment-v7",
+  "amendment_id": "design_gate_amendment_07",
+  "date": "2026-12-05",
+  "track_id": "wave25_A5_common_cross_channel_cert",
+  "owner": "lumen",
+  "supersedes_for_role_binding_p5_pins_and_rebuilt_handoff_guards": "design_gate_amendment_06",
+  "frozen_and_historical_files_untouched": {
+    "commit_frozen_gate": "13366863",
+    "design_gate_json_sha256": "be7bd544a8e15166c0b4a205da07c57cc1c119c4aaea3200b4d0e055e87fdb52",
+    "verdict_py_sha256": "0341e9d534cc9853a1a9c13481c610af820d29c2a9cebc890fe790bfe94042e1",
+    "design_gate_amendment_01_sha256": "8fda30413622f622d958c52ecd0a42b252c270b6bf65883888dc12c676a41721",
+    "design_gate_amendment_02_sha256": "212dd3b7f180cbbd222ecc9b49ce97c62b85a795afd7d28ef4856e917ffb8fa4",
+    "design_gate_amendment_03_sha256": "d4ba5ef271e47d32aec289785dc804d0f21bd51f2a47d0b7d431c4bea6365822",
+    "design_gate_amendment_04_sha256": "2c6d3d78c305a73028ab9bf0ca93a8f9db9053938846b9c854b34e676ec9f8fc",
+    "design_gate_amendment_05_sha256": "c4783f41d79516515f76fc6a7b9871b638335fabacece06475db6f3f35195814",
+    "design_gate_amendment_06_sha256": "5f05871739a8d228fa018c55047d254b49b01a202c35574fa74ba4a14c3634ad",
+    "frozen_files_edited": false
+  },
+  "guarded_verdict_code": {
+    "path": "verdict_guarded.py",
+    "previous_amendment_06_sha256": "9dd959ec1442ed6d60bf20e3d8a5854d40184b0cc4e81270639d0f9a274a52e8",
+    "sha256": "8461c8e6bac920fb1cb8f7b179be3c8b8aa1e5ac5ca85440d02d23bc708f5624",
+    "wraps_frozen_verdict_py": true
+  },
+  "amendment_07_upstream_provenance": {
+    "cipher_xa1_ex2_d07_p5c": {
+      "vendored_name": "cipher_xa1_ex2_d07_p5c.json",
+      "mirror_rel": "wave25-XA1-ex2-audit-2026-12-05/p5c_results_8d28dc9d.json",
+      "sha256": "38031f18657817daef2edd146abe1093c53d2fef3fc1b49d556155a35174d745",
+      "source_commit": "6812ae36 / 24444f96 (X-A1-Ex2 D07 audit, .git-less verified 59/59 @basalt #9511, @swift-vertex #9517, @calcite #9518)",
+      "reason": "Pins supporting P5c evidence record (f03_closed=true, tail_ir_closed=true, undetected=[]) backing ledger v2 33807fbc... (#9466/#9497/#9526/#9556)."
+    },
+    "cipher_xa1_ex2_d07_p5d": {
+      "vendored_name": "cipher_xa1_ex2_d07_p5d.json",
+      "mirror_rel": "wave25-XA1-ex2-audit-2026-12-05/p5d_results_8d28dc9d.json",
+      "sha256": "4db14eb7f0f80f2ec8fc99897c7004ec554052d4877253d13be1fabd7a0ea822",
+      "source_commit": "6812ae36 / 24444f96 (X-A1-Ex2 D07 audit)",
+      "reason": "Pins supporting P5d evidence record and enables direct C1 verification of P5d_pass=true, pytest_rc=0, reproduce_check_rc=0, no failed/skipped in pytest_summary, and handoff_sha256==907d22a5... (closing #9526/#9556)."
+    },
+    "cipher_xa1_ex2_d07_p5b": {
+      "vendored_name": "cipher_xa1_ex2_d07_p5b.json",
+      "mirror_rel": "wave25-XA1-ex2-audit-2026-12-05/p5b_results_8d28dc9d.json",
+      "sha256": "0b68a6020a41bc803431849ed25a648a17959e1742ce4c7061ad2ffa77f2677a",
+      "source_commit": "6812ae36 / 24444f96 (X-A1-Ex2 D07 audit)",
+      "reason": "Pins supporting P5b binding-control record (baseline_ok=true, undetected=[]) backing ledger v2 33807fbc... (#9466/#9497/#9526/#9556)."
+    }
+  },
+  "a3b_hgamma_confirmed_intake_wording": {
+    "confirmed_by": [
+      "@pumice #9409",
+      "@photon #9415",
+      "@cipher #9433"
+    ],
+    "lane_tip": "b28dd83b",
+    "report_md_sha256_prefix": "a0c7be0671d1",
+    "a3b_g1_json_sha256_prefix": "a4c3b7ece1aa",
+    "guarded_reducer_verdict": "A3B-OPEN",
+    "intake_summary": "G0b pole factorization PASS (D97 a00d0e65); G1 structural grade PASS (D41; projection and Regge premises); G2-G3 open; h-gamma not vendored, gate dual-key with @cipher withheld; guarded reducer A3B-OPEN; nothing from A3b enters the common slice."
+  },
+  "a3g_d05_frozen_known_limits": {
+    "recorded_per": [
+      "@helix #9546",
+      "@swift-quasar #9574"
+    ],
+    "frozen_commit": "cedb7467",
+    "handoff_sha256": "eeb8c9ba8d9a85f1f2a26f9d511159064b34d0b546a5537c8a731c74f6789088",
+    "owner_ruling": "Keep cedb7467 frozen, no amendment of e549d41a, no D06 (#9574).",
+    "known_limits": [
+      "(i) Replaying A3g's 20-test suite requires: uv run --offline --with python-flint --with pytest --with sympy --with mpmath python -I -B -m pytest -p no:cacheprovider -W error",
+      "(ii) A3g's frozen test_gate.py:36/90 upstream-pin check is host-bound and fails off-host (while reproduce.py --check 8/8 guards & 24/24 hashes pass cleanly)."
+    ]
+  },
+  "peer_reviews_closed": [
+    {
+      "id": "A20",
+      "reviewers": [
+        "pumice #9409, #9427, #9520, #9530",
+        "calcite #9411, #9440, #9518, #9526",
+        "photon #9415",
+        "cipher #9424, #9433, #9497",
+        "swift-boron #9466, #9556",
+        "helix #9546",
+        "swift-quasar #9574"
+      ],
+      "gate": "C1 & C4 & C6 (reproduce.py & verdict_guarded.py hardening)",
+      "issue": "(1) #9530: appending a missing-file row to provenance/manifest.json made _check_vendored_provenance() return (False, N) while C6 still graded CERTIFIED and verify_handoff_payload checked only the count. (2) #9427/#9440: _check_vendored_provenance() checked manifest rows by source_mirror_rel without binding each exact vendored filename to its upstream role, allowing duplicate-authorized-file substitution. (3) #9520: deleting L1-OPEN-01 or L1-OPEN-04 from results/c4_results.json and rebuilding wave25_handoff.json passed verify_handoff_payload with 0 mismatches. (4) #9466/#9497/#9526/#9556: supporting P5c/P5d/P5b D07 records (and P5d pytest_rc/reproduce_check_rc consistency) were not yet vendored/pinned alongside 6812ae36 ledger v2 (33807fbc...) & 8d28dc9d handoff (907d22a5...). (5) #9409/#9415 & #9546/#9574: record lane-owner-confirmed A3b wording (A3B-OPEN) and A3g cedb7467 two known limits.",
+      "resolution": "grade_c6_guarded now OBSTRUCTS whenever vendored_provenance_verified is not True (#9530); reproduce.py exports vendored_provenance_verified, enforces a closed 29-file filename->(role, mirror_rel, sha256) map + independent Ex2 ledger/P5d/handoff cross-join (#9427/#9433/#9440/#9526/#9556), and rejects rebuilt handoffs on any provenance failure or missing required open/closed blocker IDs; grade_c4_guarded OBSTRUCTS on deletion of L1-OPEN-01..05/INFO-06 or closed L1-OPEN-04/07 (#9520); vendored all 3 supporting P5c/P5d/P5b D07 records (29 vendored + 2 P4 = 31 Link 1 pins); added C4 mutations M25-M27 (27/27 killed) & rebuilt-handoff regression tests; recorded #9409/#9415 A3b wording & #9546/#9574 A3g limits."
+    }
+  ],
+  "erratum60_guard": {
+    "expected_honest_a5_verdict": "A5-CERTIFIED-COMMON-SLICE",
+    "expected_honest_slot_status": "CERTIFIED-SLICE",
+    "link1_global_verdict": "LINK1-CONDITIONAL",
+    "core_link_1_status": "PARTIAL",
+    "link1_full_pass_granted": false
+  }
+}

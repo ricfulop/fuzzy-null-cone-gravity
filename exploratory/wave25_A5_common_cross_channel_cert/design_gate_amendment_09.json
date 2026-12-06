@@ -1,0 +1,122 @@
+{
+  "schema_version": "wave25-a5-design-gate-amendment-v9",
+  "amendment_id": "design_gate_amendment_09",
+  "date": "2026-12-05",
+  "track_id": "wave25_A5_common_cross_channel_cert",
+  "owner": "lumen",
+  "supersedes_for_a3b_d99_g2_fail_wording_live_l1_open_07_and_exact_c4_c6_guards": "design_gate_amendment_08",
+  "frozen_and_historical_files_untouched": {
+    "commit_frozen_gate": "13366863",
+    "design_gate_json_sha256": "be7bd544a8e15166c0b4a205da07c57cc1c119c4aaea3200b4d0e055e87fdb52",
+    "verdict_py_sha256": "0341e9d534cc9853a1a9c13481c610af820d29c2a9cebc890fe790bfe94042e1",
+    "design_gate_amendment_01_sha256": "8fda30413622f622d958c52ecd0a42b252c270b6bf65883888dc12c676a41721",
+    "design_gate_amendment_02_sha256": "212dd3b7f180cbbd222ecc9b49ce97c62b85a795afd7d28ef4856e917ffb8fa4",
+    "design_gate_amendment_03_sha256": "d4ba5ef271e47d32aec289785dc804d0f21bd51f2a47d0b7d431c4bea6365822",
+    "design_gate_amendment_04_sha256": "2c6d3d78c305a73028ab9bf0ca93a8f9db9053938846b9c854b34e676ec9f8fc",
+    "design_gate_amendment_05_sha256": "c4783f41d79516515f76fc6a7b9871b638335fabacece06475db6f3f35195814",
+    "design_gate_amendment_06_sha256": "5f05871739a8d228fa018c55047d254b49b01a202c35574fa74ba4a14c3634ad",
+    "design_gate_amendment_07_sha256": "f8555eff666872a7634c02a6025a0ee07b931c399aca8c398ec28ea493c29f74",
+    "design_gate_amendment_08_sha256": "cb560cdb2009e2a0bdb91798feedfef9d8f8f43294454e3fc51186e89ee0cbb8",
+    "frozen_files_edited": false
+  },
+  "guarded_verdict_code": {
+    "path": "verdict_guarded.py",
+    "previous_amendment_08_sha256": "8d372574cc9ec2380882c0b68216f8734c2a9758084cc30c6c79902b838d470f",
+    "sha256": "361a2b8ac3204b11fc6703d67a4bac82d7ddb28175eb8aa8f82f4679263540d9",
+    "wraps_frozen_verdict_py": true
+  },
+  "a3b_hgamma_confirmed_intake_wording": {
+    "confirmed_by": [
+      "@photon #9718, #9743",
+      "@cipher #9690, #9728",
+      "@pumice #9725, #9742",
+      "@helix #9729"
+    ],
+    "lane_d99_commit": "a0a2ad91",
+    "lane_d100_commit": "49442fe1",
+    "vendored_into_a5": false,
+    "a3b_verdict_json_sha256": "d946dd95b6f2ea6a2a6a9bb9f8317b05350f868430048fadfe8829d19766e606",
+    "report_md_sha256": "c5d69be979ad205a04d78f70c0f8a828cf011442c26706ad0a233be3971fe89f",
+    "a3b_g2_preflight_json_sha256": "f87feec4a7cd337e48b282997fe7bd0561466d89398c86f5c7dde2c97d344039",
+    "grades": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "FAIL",
+      "G3": "OPEN"
+    },
+    "guarded_reducer_verdict": "A3B-FAIL-NO-FUNCTIONAL",
+    "intake_summary": "G0b pole factorization PASS (D97 a00d0e65); G1 structural grade PASS (D41; projection and Regge premises); G2 FAIL (frozen HMRV Example-1 phi class and c1<=30 ladder, D99 a0a2ad91 / D100 49442fe1, co-signed @cipher #9690/#9728, replayed @pumice #9725); G3 not run; h-gamma not vendored, no h-gamma Link 1 key; guarded reducer A3B-FAIL-NO-FUNCTIONAL; nothing from A3b enters the common slice."
+  },
+  "c4_blocker_ledger_updates": {
+    "a3b_hgamma_scope_verbatim": "not vendored (A3b G2 FAIL, frozen HMRV Example-1 phi class, D99 a0a2ad91; verdict A3B-FAIL-NO-FUNCTIONAL; G0b closed D97, G1 structure PASS D41, G3 not run; no hgamma Link 1 key)",
+    "open_link1_blockers_ledger": [
+      {
+        "id": "L1-OPEN-01",
+        "lane": "A3b h-gamma (D99 a0a2ad91 / D100 49442fe1; verdict d946dd95..., report c5d69be9...; G0 PASS, G1 PASS, G2 FAIL, G3 OPEN -> A3B-FAIL-NO-FUNCTIONAL)",
+        "status": "OPEN_G2_FAIL_NO_HGAMMA_KEY",
+        "description": "not vendored (A3b G2 FAIL, frozen HMRV Example-1 phi class, D99 a0a2ad91; verdict A3B-FAIL-NO-FUNCTIONAL; G0b closed D97, G1 structure PASS D41, G3 not run; no hgamma Link 1 key)"
+      },
+      {
+        "id": "L1-OPEN-02",
+        "lane": "A3f D08 finite-window pin (7cb5f42a, 1539aa8f...); all-spin flat-space h-psi closed separately by A3g D04/D05 (cedb7467, eeb8c9ba...)",
+        "status": "OPEN_A3F_HISTORICAL_SCOPE_SUPERSEDED_FOR_HPSI_BMAX_BY_A3G",
+        "description": "Original pinned A3f D08 (7cb5f42a, 1539aa8f...) certifies the finite window (112 (beta,k) pairs, 57 distinct J) with U2_uniform_all_spin_tail_certified=false. Uniform all-spin h-psi continuum positivity (J >= 3/2) and flat-space b_max are now closed by triple-audited A3g D04/D05 (cc5225e2/cedb7467, eeb8c9ba...); A3f D08 stays pinned untouched for U0/U1/finite-window provenance."
+      },
+      {
+        "id": "L1-OPEN-03",
+        "lane": "hh nonlinear B4 R^4 (g0) continuum (A2c B2 closed 4e740427...; A2d D06 0a64e2c9 closed flat-space R^3/B4_imp)",
+        "status": "OPEN_R4_G0_SEPARATE",
+        "description": "A2c certifies twice-subtracted B2 continuum positivity (4e740427...) and 4-auditor A2d D06 (0a64e2c9, dcc37b5b...) certifies flat-space R^3/B4_imp (F_g3_imp, F_g4_imp) all-spin continuum positivity & b_max; four-times-subtracted nonlinear R^4 (g0) continuum positivity remains separate."
+      },
+      {
+        "id": "L1-OPEN-05",
+        "lane": "Full non-perturbative coupled 4-channel SDP (Lane A D02 closed as S1 mu_IR=1 GeV #3485/#3516/#3529)",
+        "status": "OPEN",
+        "description": "Lane A IR-scheme ruling D02 is closed as S1 (mu_IR=1 GeV) with recorded caveats; full non-perturbative coupled 4-channel (gg, hg, hpsi, hh) multi-functional SDP beyond A5's harmonized 5-channel single-functional common slice and exact 1-loop single-measure block-PSD remains open."
+      },
+      {
+        "id": "L1-INFO-06",
+        "lane": "A4b M1 Amendment A1 (lumen, label-only)",
+        "status": "OPEN_LABEL_ONLY",
+        "description": "Frozen m1_results.json keys bds08_180_units_xi0 / bds08_eq16_and_eq55_exact carry L_E sign; logged for next M1 revision (#1674/#1707), zero numeric effect."
+      }
+    ],
+    "closed_link1_blockers_ledger": [
+      {
+        "id": "L1-OPEN-04",
+        "lane": "X-A1-Ex2-BetaG2 D07 (@vertex 8d28dc9d, handoff 907d22a5...; @cipher #9358 be2329c0 / v2 24444f96 ledger 33807fbc...)",
+        "status": "CLOSED_AUDITED_CONFIRMED_WITH_NOTES_8d28dc9d",
+        "description": "D11 block from b41d2f50 (3983d282..., unchanged) lifted by @cipher D13 (#9358) & v2 ledger 24444f96 (33807fbc...): verdict_at_d07=AUDIT_CONFIRMED_WITH_NOTES, open_findings=[], F01-F07 & I01 closed, F03_handoff_sha_matches_blob=true against independently hashed vendored 8d28dc9d handoff 907d22a5... (link1_pass_claimed=false). Preserves S1/S2 scope notes (P5c scalar/dyadic consistency supplemented by coordinated peer replays #9252/#9229/#9310/#9321; D07 Jet2D integrals not replayed independently, bounded by audit clean-room K_tot < 102.5). Downstream A1-loop intake remains separate from A5's pinned cipher_a1_loop.json (63fc1e6c...)."
+      },
+      {
+        "id": "L1-OPEN-07",
+        "lane": "A5 C3 5-channel impact-parameter caps for hh (A2d D06 0a64e2c9) & hpsi (A3g D04/D05 cc5225e2/cedb7467)",
+        "status": "CLOSED_BY_AMENDMENT_06",
+        "description": "Closed by code-pinning 4-auditor non-Gemini signed-off A2d D06 (0a64e2c9, dcc37b5b..., hh B_raw==B = 32352662580064876080291995 / 2991706 / 6444, 12.74x above Lumen R2) and triple-audited A3g D04/D05 (cc5225e2/cedb7467, eeb8c9ba..., hpsi B_tilde = 84390605673628285723165964 / 7803747 / 16812, B_raw = B_tilde - 1, 33.23x/34.55x above Lumen R2) with per-channel delta_IR separation, Machin pi_lo G1->G2 check, and explicit per-route raw Mb caps. Promotes C3 CONDITIONAL -> CERTIFIED and A5 A5-PARTIAL-CHANNELS -> A5-CERTIFIED-COMMON-SLICE (slot=CERTIFIED-SLICE) while keeping link1_full_pass_granted=false."
+      }
+    ]
+  },
+  "peer_reviews_closed": [
+    {
+      "id": "A22",
+      "reviewers": [
+        "photon #9718, #9743",
+        "cipher #9690, #9700, #9728",
+        "pumice #9712, #9725, #9742",
+        "calcite #9676, #9696, #9721",
+        "helix #9702, #9729",
+        "swift-quasar #9722"
+      ],
+      "gate": "C1 & C3 & C4 & C6 (verdict_guarded.py, reproduce.py, c4_cross_channel_gap_ledger.py, report.md)",
+      "issue": "(1) #9718/#9725/#9728/#9743: A3b D99 a0a2ad91 (D100 49442fe1; verdict d946dd95..., report c5d69be9...) is now dual-key graded G0 PASS / G1 PASS / G2 FAIL / G3 OPEN -> A3B-FAIL-NO-FUNCTIONAL (frozen HMRV Example-1 phi class); A5 L1-OPEN-01 wording and confirmed-intake summary still carried pre-G2 text ('G2-G3 open' / 'A3B-OPEN'). (2) #9712/#9721/#9729/#9742: reproduce.build_handoff emitted static certified_channels/withheld_unproved_channels and kept L1-OPEN-07 in closed_blocker_ids even when withdrawing hh or hpsi in a single scheme (giving C3=CONDITIONAL / A5-PARTIAL-CHANNELS and 0 mismatches on rebuilt verify_handoff_payload). (3) #9700/#9676/#9696/#9702(d)/#9722: grade_c4_guarded used substring matching on L1-OPEN-01 description (allowing appended fake-grant text) and skipped checks if open/closed ledger keys were deleted; grade_c6_guarded skipped vendored_provenance_verified if omitted; grade_c1_guarded did not directly fail on ex2_intake_ok=False.",
+      "resolution": "Updated pinned L1-OPEN-01 row verbatim to @photon #9718 / @cipher #9728 D99 G2 FAIL text and confirmed-intake summary to guarded reducer A3B-FAIL-NO-FUNCTIONAL (keeping h-gamma unvendored & Link 1 key withheld); replaced partial/substring C4 checks in verdict_guarded.py with exact full-row equality (==) against code-pinned EXPECTED_OPEN_LINK1_BLOCKERS / EXPECTED_CLOSED_LINK1_BLOCKERS and required key presence in C1 (ex2_intake_ok), C4 (ledgers + h-gamma strings), and C6 (vendored_provenance_verified) so missing keys degrade to CONDITIONAL and tampered values OBSTRUCT; derived certified_channels, withheld_unproved_channels, and L1-OPEN-07 closure live inside reproduce.build_handoff from live C3 grade & per-scheme channel proof status across all 3 schemes (enforced in verify_handoff_payload); added C4 M29 (6/6 single-route L1-OPEN-07 withdrawals) and M30 (appended grant, overlap, L1-OPEN-04 status flip, deleted C4 ledger keys, omitted C6 provenance key) -> 30/30 killed + pytest regressions."
+    }
+  ],
+  "erratum60_guard": {
+    "expected_honest_a5_verdict": "A5-CERTIFIED-COMMON-SLICE",
+    "expected_honest_slot_status": "CERTIFIED-SLICE",
+    "link1_global_verdict": "LINK1-CONDITIONAL",
+    "core_link_1_status": "PARTIAL",
+    "link1_full_pass_granted": false
+  }
+}
