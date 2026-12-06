@@ -1,0 +1,319 @@
+{
+  "stage": "E1_five_sum_rule_algebra",
+  "primary_reference": "HMRV 2203.08164v2 Eqs. (2.14)-(2.15), (3.3)-(3.10), (A.10)-(A.23), Footnote 16",
+  "spins_even_verified": [
+    0,
+    2,
+    4,
+    6,
+    8
+  ],
+  "spins_odd_verified": [
+    3,
+    5,
+    7
+  ],
+  "all_five_sum_rules_zero_residual": true,
+  "ibeta2_3_printed_double_pole_confirmed": true,
+  "z2_x_z2_em_duality_verified": true,
+  "tree_uv_completions_matched": true,
+  "footnote16_sign_typo_recorded": true,
+  "footnote16_erratum_record": {
+    "location": "2203.08164v2 Section 3.3, Footnote 16, p. 33",
+    "printed_text": "M^2 |beta| > 267.1 log(M/m_IR)",
+    "corrected_direction": "M^2 |beta| <= c1_lin * log(M/m_IR) + c0_lin (at g_2 = 0)",
+    "reason": "Dispersive positivity bounds |beta| from above; printed '>' reverses the inequality direction."
+  },
+  "ibeta2_3_double_pole_witnesses": {
+    "2": {
+      "parity_sector": "V+_22 (even l)",
+      "printed_formula": "I_{beta^2,2} + I_{beta^2,3}",
+      "fixed_formula": "I_{beta^2,2} - I_{beta^2,3}",
+      "printed_double_pole_coeff": "1/2",
+      "fixed_is_pure_polynomial_in_y": true,
+      "fixed_value_at_y1": "0",
+      "direct_derivation_zero_residual": true
+    },
+    "4": {
+      "parity_sector": "V+_22 (even l)",
+      "printed_formula": "I_{beta^2,2} + I_{beta^2,3}",
+      "fixed_formula": "I_{beta^2,2} - I_{beta^2,3}",
+      "printed_double_pole_coeff": "1/2",
+      "fixed_is_pure_polynomial_in_y": true,
+      "fixed_value_at_y1": "-7/2",
+      "direct_derivation_zero_residual": true
+    },
+    "6": {
+      "parity_sector": "V+_22 (even l)",
+      "printed_formula": "I_{beta^2,2} + I_{beta^2,3}",
+      "fixed_formula": "I_{beta^2,2} - I_{beta^2,3}",
+      "printed_double_pole_coeff": "1/2",
+      "fixed_is_pure_polynomial_in_y": true,
+      "fixed_value_at_y1": "-117/2",
+      "direct_derivation_zero_residual": true
+    },
+    "8": {
+      "parity_sector": "V+_22 (even l)",
+      "printed_formula": "I_{beta^2,2} + I_{beta^2,3}",
+      "fixed_formula": "I_{beta^2,2} - I_{beta^2,3}",
+      "printed_double_pole_coeff": "1/2",
+      "fixed_is_pure_polynomial_in_y": true,
+      "fixed_value_at_y1": "-231",
+      "direct_derivation_zero_residual": true
+    },
+    "3": {
+      "parity_sector": "V^o (odd l)",
+      "printed_formula": "I_{beta^2,2} - I_{beta^2,3}",
+      "fixed_formula": "I_{beta^2,2} + I_{beta^2,3}",
+      "printed_double_pole_coeff": "1/2",
+      "fixed_is_pure_polynomial_in_y": true,
+      "fixed_value_at_y1": "3/2",
+      "direct_derivation_zero_residual": true
+    },
+    "5": {
+      "parity_sector": "V^o (odd l)",
+      "printed_formula": "I_{beta^2,2} - I_{beta^2,3}",
+      "fixed_formula": "I_{beta^2,2} + I_{beta^2,3}",
+      "printed_double_pole_coeff": "1/2",
+      "fixed_is_pure_polynomial_in_y": true,
+      "fixed_value_at_y1": "-21",
+      "direct_derivation_zero_residual": true
+    },
+    "7": {
+      "parity_sector": "V^o (odd l)",
+      "printed_formula": "I_{beta^2,2} - I_{beta^2,3}",
+      "fixed_formula": "I_{beta^2,2} + I_{beta^2,3}",
+      "printed_double_pole_coeff": "1/2",
+      "fixed_is_pure_polynomial_in_y": true,
+      "fixed_value_at_y1": "-125",
+      "direct_derivation_zero_residual": true
+    }
+  },
+  "y1_pole_cancellations": {
+    "0": {
+      "Ig1": {
+        "denominator_in_y": "1",
+        "finite_at_y1": true,
+        "value_at_y1": "1"
+      },
+      "If": {
+        "denominator_in_y": "1",
+        "finite_at_y1": true,
+        "value_at_y1": "5/2"
+      },
+      "I01": {
+        "denominator_in_y": "1",
+        "finite_at_y1": true,
+        "value_at_y1": "0"
+      }
+    },
+    "2": {
+      "Ig1": {
+        "denominator_in_y": "1",
+        "finite_at_y1": true,
+        "value_at_y1": "-5"
+      },
+      "If": {
+        "denominator_in_y": "2*(y + 1)",
+        "finite_at_y1": true,
+        "value_at_y1": "-5"
+      },
+      "I01": {
+        "denominator_in_y": "1",
+        "finite_at_y1": true,
+        "value_at_y1": "0"
+      },
+      "Ig2": {
+        "denominator_in_y": "y + 1",
+        "finite_at_y1": true,
+        "value_at_y1": "3/2"
+      },
+      "I02": {
+        "denominator_in_y": "1",
+        "finite_at_y1": true,
+        "value_at_y1": "0"
+      },
+      "Ih_over_sqrt": {
+        "denominator_in_y": "8*(y + 1)",
+        "finite_at_y1": true,
+        "value_at_y1": "5/16"
+      }
+    },
+    "4": {
+      "Ig1": {
+        "denominator_in_y": "1",
+        "finite_at_y1": true,
+        "value_at_y1": "-19"
+      },
+      "If": {
+        "denominator_in_y": "2*(y + 1)",
+        "finite_at_y1": true,
+        "value_at_y1": "25/2"
+      },
+      "I01": {
+        "denominator_in_y": "1",
+        "finite_at_y1": true,
+        "value_at_y1": "70"
+      },
+      "Ig2": {
+        "denominator_in_y": "y + 1",
+        "finite_at_y1": true,
+        "value_at_y1": "31/2"
+      },
+      "I02": {
+        "denominator_in_y": "y + 1",
+        "finite_at_y1": true,
+        "value_at_y1": "-21"
+      },
+      "Ih_over_sqrt": {
+        "denominator_in_y": "24*(y + 1)",
+        "finite_at_y1": true,
+        "value_at_y1": "-13/48"
+      }
+    },
+    "6": {
+      "Ig1": {
+        "denominator_in_y": "1",
+        "finite_at_y1": true,
+        "value_at_y1": "-41"
+      },
+      "If": {
+        "denominator_in_y": "2*(y + 1)",
+        "finite_at_y1": true,
+        "value_at_y1": "139"
+      },
+      "I01": {
+        "denominator_in_y": "1",
+        "finite_at_y1": true,
+        "value_at_y1": "378"
+      },
+      "Ig2": {
+        "denominator_in_y": "y + 1",
+        "finite_at_y1": true,
+        "value_at_y1": "141/2"
+      },
+      "I02": {
+        "denominator_in_y": "y + 1",
+        "finite_at_y1": true,
+        "value_at_y1": "-87"
+      },
+      "Ih_over_sqrt": {
+        "denominator_in_y": "8*(y + 1)",
+        "finite_at_y1": true,
+        "value_at_y1": "-19/16"
+      }
+    },
+    "8": {
+      "Ig1": {
+        "denominator_in_y": "1",
+        "finite_at_y1": true,
+        "value_at_y1": "-71"
+      },
+      "If": {
+        "denominator_in_y": "2*(y + 1)",
+        "finite_at_y1": true,
+        "value_at_y1": "1013/2"
+      },
+      "I01": {
+        "denominator_in_y": "1",
+        "finite_at_y1": true,
+        "value_at_y1": "1188"
+      },
+      "Ig2": {
+        "denominator_in_y": "y + 1",
+        "finite_at_y1": true,
+        "value_at_y1": "421/2"
+      },
+      "I02": {
+        "denominator_in_y": "y + 1",
+        "finite_at_y1": true,
+        "value_at_y1": "-242"
+      },
+      "Ih_over_sqrt": {
+        "denominator_in_y": "8*(y + 1)",
+        "finite_at_y1": true,
+        "value_at_y1": "-39/16"
+      }
+    },
+    "3": {
+      "Ig2": {
+        "denominator_in_y": "y + 1",
+        "finite_at_y1": true,
+        "value_at_y1": "-9/2"
+      },
+      "I02": {
+        "denominator_in_y": "y + 1",
+        "finite_at_y1": true,
+        "value_at_y1": "3"
+      }
+    },
+    "5": {
+      "Ig2": {
+        "denominator_in_y": "y + 1",
+        "finite_at_y1": true,
+        "value_at_y1": "-69/2"
+      },
+      "I02": {
+        "denominator_in_y": "y + 1",
+        "finite_at_y1": true,
+        "value_at_y1": "24"
+      }
+    },
+    "7": {
+      "Ig2": {
+        "denominator_in_y": "y + 1",
+        "finite_at_y1": true,
+        "value_at_y1": "-251/2"
+      },
+      "I02": {
+        "denominator_in_y": "y + 1",
+        "finite_at_y1": true,
+        "value_at_y1": "102"
+      }
+    }
+  },
+  "z2_x_z2_duality_checks": {
+    "phi_f_negation_swaps_l0_V0_and_Vm0": true,
+    "phi_f_negation_swaps_even_Vp11_and_Vm": true,
+    "phi_h_negation_preserves_det_Vp": true
+  },
+  "tree_uv_checks": {
+    "massive_scalar_l0_exact": true,
+    "massive_axion_l0_exact": true,
+    "massive_spin2_l2_2x2_exact": true
+  },
+  "wigner_d_liouville_green_potentials": {
+    "d_l_0_0": {
+      "jacobi_a": 0,
+      "jacobi_b": 0,
+      "bessel_order_k": 0,
+      "uniform_nu_formula": "l + 1/2",
+      "dq_taylor_order4": "-th**4/378 - th**2/60 - 1/12",
+      "dq_at_zero": "-1/12"
+    },
+    "d_l_2_2": {
+      "jacobi_a": 0,
+      "jacobi_b": 4,
+      "bessel_order_k": 0,
+      "uniform_nu_formula": "l + 1/2",
+      "dq_taylor_order4": "31*th**4/189 + 59*th**2/60 + 47/12",
+      "dq_at_zero": "47/12"
+    },
+    "d_l_2_0": {
+      "jacobi_a": 2,
+      "jacobi_b": 2,
+      "bessel_order_k": 2,
+      "uniform_nu_formula": "l + 1/2",
+      "dq_taylor_order4": "5*th**4/126 + th**2/4 + 5/4",
+      "dq_at_zero": "5/4"
+    },
+    "d_l_2_m2": {
+      "jacobi_a": 4,
+      "jacobi_b": 0,
+      "bessel_order_k": 4,
+      "uniform_nu_formula": "l + 1/2",
+      "dq_taylor_order4": "th**2/20 + 5/4",
+      "dq_at_zero": "5/4"
+    }
+  }
+}
