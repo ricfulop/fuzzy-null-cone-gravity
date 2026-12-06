@@ -1,0 +1,81 @@
+{
+  "schema_version": "wave25-x-u2-t1-lean-status-v1",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_file": "lean/PhotonControlAudit.lean",
+  "lean_sha256": "29d774d0b89ce16b2dc007e56acb0665393baadc10ef074565da24ccf5b4a549",
+  "compiled_clean": true,
+  "theorem_count": 23,
+  "theorem_names": [
+    "thm01_mandelstam_sum",
+    "thm02_mandelstam_product",
+    "thm03_denominator_strictly_positive",
+    "thm04_crossing_symmetry_unpol",
+    "thm05_crossing_symmetry_pm",
+    "thm06_helicity_pp_strictly_positive",
+    "thm07_helicity_pm_nonnegative",
+    "thm08_helicity_average_identity",
+    "thm09_unpol_integrand_strictly_positive",
+    "thm10_textbook_bracket_equivalence",
+    "thm11_linear_pol_sum_equals_4_unpol",
+    "thm12_linear_xx_ne_yy_at_phi0",
+    "thm13_collinear_pm_vanishes",
+    "thm14_collinear_pp_survives",
+    "thm15_massless_limit_pp_vanishes",
+    "thm16_threshold_s_wave_dominance",
+    "thm17_integrated_bw_helicity_coeffs",
+    "thm18_optical_flux_phase_space_prefactor",
+    "thm19_control_points_exact_beta_sq",
+    "thm20_ward_cancellation_identity",
+    "thm21_swapped_propagator_breaks_ward",
+    "thm22_bw_prefactor_factor2_distinct",
+    "thm23_audit_verdict_5class_soundness"
+  ],
+  "warning_count": 0,
+  "sorry_count": 0,
+  "native_decide_count": 0,
+  "axioms_used": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms_within_allowed": true,
+  "mutations_killed": 7,
+  "mutations_total": 7,
+  "mutations": [
+    {
+      "mutation_id": "M1_corrupt_helicity_average_factor",
+      "killed": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M2_corrupt_textbook_bracket_sign",
+      "killed": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M3_corrupt_linear_xx_eq_yy",
+      "killed": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M4_corrupt_collinear_pm_nonzero",
+      "killed": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M5_corrupt_threshold_unpol_coeff",
+      "killed": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M6_corrupt_integrated_bw_coeff",
+      "killed": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M7_corrupt_optical_flux_prefactor",
+      "killed": true,
+      "exit_code": 1
+    }
+  ]
+}
