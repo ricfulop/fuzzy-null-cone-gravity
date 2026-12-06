@@ -1,0 +1,116 @@
+{
+  "default_background": "LCDM (assumption A1)",
+  "disposition_rule": {
+    "FAIL_OSC": "sum_mnu below sum_mnu_min for the stated ordering",
+    "FC_FLAG": "sum_mnu > FC bound (flag only)",
+    "KILLED_95": "fails the w0waCDM bound",
+    "SURVIVES_LCDM": "passes the floor and sum_mnu <= LCDM bound",
+    "SURVIVES_ONLY_W0WA": "fails the LCDM bound and passes the w0waCDM bound"
+  },
+  "filters": [
+    {
+      "background": "LCDM",
+      "bound_eV": 0.0642,
+      "confidence": 0.95,
+      "direction": "upper",
+      "filter_id": "E-cosmo.LCDM_bayes_95.sum_mnu",
+      "observable": "sum_mnu_eV",
+      "role": "default Day-0 kill rule",
+      "source": "arXiv:2503.14744 (DESI DR2 BAO plus CMB, quoted; CMB release not pinned)",
+      "statistic": "Bayesian"
+    },
+    {
+      "background": "w0waCDM",
+      "bound_eV": 0.163,
+      "confidence": 0.95,
+      "direction": "upper",
+      "filter_id": "E-cosmo.w0wa_95.sum_mnu",
+      "observable": "sum_mnu_eV",
+      "role": "sensitivity; applies only if the vacuum has dynamical dark energy",
+      "source": "arXiv:2503.14744",
+      "statistic": "Bayesian"
+    },
+    {
+      "background": "LCDM",
+      "bound_eV": 0.053,
+      "confidence": 0.95,
+      "direction": "upper",
+      "filter_id": "E-cosmo.FC_95.sum_mnu",
+      "observable": "sum_mnu_eV",
+      "role": "FLAG only; does not kill",
+      "source": "arXiv:2503.14744",
+      "statistic": "frequentist Feldman-Cousins with physical boundary"
+    },
+    {
+      "direction": "lower",
+      "filter_id": "E-cosmo.osc_floor.NO.sum_mnu",
+      "observable": "sum_mnu_eV",
+      "ordering": "NO",
+      "role": "oscillation floor (FAIL_OSC below this)",
+      "source": "arXiv:2410.05380 Table 1, IC24 with SK-atm, central values",
+      "value_eV": 0.05878431004734465
+    },
+    {
+      "direction": "lower",
+      "filter_id": "E-cosmo.osc_floor.IO.sum_mnu",
+      "observable": "sum_mnu_eV",
+      "ordering": "IO",
+      "role": "oscillation floor (FAIL_OSC below this)",
+      "source": "arXiv:2410.05380 Table 1, IC24 with SK-atm, central values",
+      "value_eV": 0.09892232664659655
+    },
+    {
+      "direction": "upper",
+      "filter_id": "E-cosmo.m1_max.NO.LCDM",
+      "observable": "m_lightest_eV",
+      "ordering": "NO",
+      "role": "lightest-state ceiling for NO under LCDM",
+      "source": "derived from the LCDM bound and the NO spectrum",
+      "value_eV": 0.004249100230424574
+    },
+    {
+      "direction": "upper",
+      "filter_id": "E-cosmo.m1_max.NO.w0wa",
+      "observable": "m_lightest_eV",
+      "ordering": "NO",
+      "role": "lightest-state ceiling for NO under w0waCDM",
+      "source": "derived from the w0waCDM bound and the NO spectrum",
+      "value_eV": 0.04680988114620277
+    },
+    {
+      "direction": "upper",
+      "filter_id": "E-cosmo.m3_max.IO.w0wa",
+      "observable": "m_lightest_eV",
+      "ordering": "IO",
+      "role": "lightest-state ceiling for IO under w0waCDM",
+      "source": "derived from the w0waCDM bound and the IO spectrum",
+      "value_eV": 0.03811393637465699
+    },
+    {
+      "direction": "upper",
+      "filter_id": "E-cosmo.m3_max.IO.LCDM",
+      "observable": "m_lightest_eV",
+      "ordering": "IO",
+      "role": "empty set: IO is excluded under LCDM for every lightest mass",
+      "source": "derived from the LCDM bound and the IO spectrum",
+      "value_eV": null
+    }
+  ],
+  "gate_sha256": "06ddf1e0448af085d59ab88b54b69dfcbf8bf6de333f0d526509f97fdcd904b1",
+  "handoff_id": "wave25_E_cosmo_numass_handoff_v1",
+  "headline": {
+    "m1_max_NO_LCDM_eV": 0.004249100230424574,
+    "m1_max_NO_w0wa_eV": 0.04680988114620277,
+    "m3_max_IO_LCDM_eV": null,
+    "m3_max_IO_w0wa_eV": 0.03811393637465699,
+    "sum_min_IO_eV": 0.09892232664659655,
+    "sum_min_NO_eV": 0.05878431004734465
+  },
+  "lane": "E-cosmo",
+  "open_limits_ref": "design_gate.json:open_limits",
+  "owner": "@lattice",
+  "results_file": "results/e_cosmo_numass_results.json",
+  "status": "COMPUTED_PENDING_CROSS_CHECK",
+  "vacuum_applications": 0,
+  "vacuum_applications_note": "No Link 3 vacuum has a computed neutrino sector (design_gate.json open_limits OL4)."
+}

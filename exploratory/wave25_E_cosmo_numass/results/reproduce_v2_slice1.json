@@ -1,0 +1,2569 @@
+{
+  "checks": {
+    "T14": "PASS",
+    "T16": "PASS",
+    "T17": "PASS",
+    "T21": "PASS",
+    "T22": "PASS",
+    "T23": "PASS",
+    "T24": "PASS",
+    "T28": "PASS",
+    "T31": "PASS",
+    "T31_handoff": "PASS",
+    "T31_partition": "PASS",
+    "T32": "PASS",
+    "T33": "PASS",
+    "T34": "PASS",
+    "T34_gap_claim": "FAIL",
+    "T6": "PASS",
+    "constants": "PASS",
+    "pairs": "PASS",
+    "points": "PASS",
+    "rows": "PASS",
+    "rule_b": "PASS"
+  },
+  "claims": {
+    "T34_printed_gap_bound": {
+      "edge": "S_max(NO, 0.0231)",
+      "exact_minimum_gap_eV": "0.000163049977",
+      "holds": false,
+      "holds_rounded_down": true,
+      "nearest_fixture": "B12",
+      "non_footprint_edges_with_fixtures": 21,
+      "printed_bound_eV": "1.6305e-4",
+      "reading": "own-lightest: each edge is compared with the fixture sums at its own lightest mass (D61)",
+      "rounded_down_bound_eV": "1.6304e-4"
+    }
+  },
+  "counts": {
+    "candidate_edges": 30,
+    "footprint": [
+      "IO box3 floor",
+      "IO central floor",
+      "NO box3 floor",
+      "NO central floor",
+      "S_max(IO, 0.0225)",
+      "S_max(NO, 0.022)",
+      "S_max(NO, 0.0225)",
+      "S_min(IO, 0.0225)",
+      "S_min(NO, 0.0225)"
+    ],
+    "non_footprint_reached_edges": 20,
+    "point_expectations": 44,
+    "reached_edges": 29,
+    "references": 9
+  },
+  "decision": "D124",
+  "edges": [
+    {
+      "bracket_41_hi_eV": "0.05878431004734465005886877119732399109608",
+      "bracket_41_lo_eV": "0.05878431004734465005886877119732399109607",
+      "corner": "best",
+      "crossing_intervals": [
+        "I14",
+        "I24"
+      ],
+      "edge_label": "SURVIVES_OSC_LCDM",
+      "footprint": true,
+      "in_box_label": "SURVIVES_OSC_LCDM",
+      "lightest_eV": "0",
+      "name": "NO central floor",
+      "near_fixtures": [
+        "B19",
+        "B20",
+        "B28",
+        "I23",
+        "I24",
+        "I25"
+      ],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "NO",
+      "outside_label": "MARGINAL_OSC",
+      "radicands_with_x2": [
+        "0.0000749",
+        "0.002513"
+      ],
+      "reached": true,
+      "tag": "T32"
+    },
+    {
+      "bracket_41_hi_eV": "0.1008691420896633098730462986203873391757",
+      "bracket_41_lo_eV": "0.10086914208966330987304629862038733917569",
+      "corner": "min",
+      "crossing_intervals": [
+        "I12",
+        "I19",
+        "I43"
+      ],
+      "edge_label": "SURVIVES_OSC_LCDM",
+      "footprint": true,
+      "in_box_label": "SURVIVES_OSC_LCDM",
+      "lightest_eV": "0.0225",
+      "name": "S_min(NO, 0.0225)",
+      "near_fixtures": [
+        "B01",
+        "B02",
+        "I19.p2",
+        "I19.p3",
+        "I43.p2",
+        "I43.p3"
+      ],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "NO",
+      "outside_label": "FAIL_OSC",
+      "radicands_with_x2": [
+        "0.00057545",
+        "0.00295725"
+      ],
+      "reached": true,
+      "tag": "T32"
+    },
+    {
+      "bracket_41_hi_eV": "0.10225894737214260193995442347856075932399",
+      "bracket_41_lo_eV": "0.10225894737214260193995442347856075932398",
+      "corner": "max",
+      "crossing_intervals": [
+        "I43"
+      ],
+      "edge_label": "UNRESOLVED_CONVENTION",
+      "footprint": true,
+      "in_box_label": "UNRESOLVED_CONVENTION",
+      "lightest_eV": "0.0225",
+      "name": "S_max(NO, 0.0225)",
+      "near_fixtures": [
+        "B03",
+        "B04",
+        "I43.p8",
+        "I43.p9"
+      ],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "NO",
+      "outside_label": "FAIL_OSC",
+      "radicands_with_x2": [
+        "0.00058675",
+        "0.00308425"
+      ],
+      "reached": true,
+      "tag": "T32"
+    },
+    {
+      "bracket_41_hi_eV": "0.09892232664659654478435371453273286720467",
+      "bracket_41_lo_eV": "0.09892232664659654478435371453273286720466",
+      "corner": "best",
+      "crossing_intervals": [
+        "I30"
+      ],
+      "edge_label": "SURVIVES_OSC_LCDM",
+      "footprint": true,
+      "in_box_label": "SURVIVES_OSC_LCDM",
+      "lightest_eV": "0",
+      "name": "IO central floor",
+      "near_fixtures": [
+        "B23",
+        "B24",
+        "B30",
+        "I29",
+        "I30",
+        "I31"
+      ],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "IO",
+      "outside_label": "MARGINAL_OSC",
+      "radicands_with_x2": [
+        "0.002484",
+        "0.0024091"
+      ],
+      "reached": true,
+      "tag": "T32"
+    },
+    {
+      "bracket_41_hi_eV": "0.12995900992914688563471527454828623050805",
+      "bracket_41_lo_eV": "0.12995900992914688563471527454828623050804",
+      "corner": "min",
+      "crossing_intervals": [],
+      "edge_label": "SURVIVES_OSC_LCDM",
+      "footprint": true,
+      "in_box_label": "SURVIVES_OSC_LCDM",
+      "lightest_eV": "0.0225",
+      "name": "S_min(IO, 0.0225)",
+      "near_fixtures": [
+        "B05",
+        "B06"
+      ],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "IO",
+      "outside_label": "FAIL_OSC",
+      "radicands_with_x2": [
+        "0.00292725",
+        "0.00284675"
+      ],
+      "reached": true,
+      "tag": "T33"
+    },
+    {
+      "bracket_41_hi_eV": "0.13238268015977133671650829569276814529923",
+      "bracket_41_lo_eV": "0.13238268015977133671650829569276814529922",
+      "corner": "max",
+      "crossing_intervals": [
+        "I11"
+      ],
+      "edge_label": "SURVIVES_OSC_LCDM",
+      "footprint": true,
+      "in_box_label": "SURVIVES_OSC_LCDM",
+      "lightest_eV": "0.0225",
+      "name": "S_max(IO, 0.0225)",
+      "near_fixtures": [],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "IO",
+      "outside_label": "FAIL_OSC",
+      "radicands_with_x2": [
+        "0.00305325",
+        "0.00298405"
+      ],
+      "reached": true,
+      "tag": "T33"
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.02",
+      "name": "S_min(NO, 0.020)",
+      "near_fixtures": [],
+      "nearest_fixture": "I04",
+      "nearest_fixture_sum_gap_eV": "0.003944218797",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0004692",
+        "0.002851"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.02",
+      "name": "S_max(NO, 0.020)",
+      "near_fixtures": [],
+      "nearest_fixture": "I04",
+      "nearest_fixture_sum_gap_eV": "0.002508635185",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0004805",
+        "0.002978"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.023",
+      "name": "S_min(NO, 0.023)",
+      "near_fixtures": [],
+      "nearest_fixture": "B11",
+      "nearest_fixture_sum_gap_eV": "0.000952496261",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0005982",
+        "0.00298"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.023",
+      "name": "S_max(NO, 0.023)",
+      "near_fixtures": [],
+      "nearest_fixture": "B11",
+      "nearest_fixture_sum_gap_eV": "0.000428523829",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0006095",
+        "0.003107"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.0231",
+      "name": "S_min(NO, 0.0231)",
+      "near_fixtures": [],
+      "nearest_fixture": "B12",
+      "nearest_fixture_sum_gap_eV": "0.001216226417",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.00060281",
+        "0.00298461"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.0231",
+      "name": "S_max(NO, 0.0231)",
+      "near_fixtures": [],
+      "nearest_fixture": "B12",
+      "nearest_fixture_sum_gap_eV": "0.000163049977",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.00061411",
+        "0.00311161"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.024",
+      "name": "S_min(IO, 0.024)",
+      "near_fixtures": [],
+      "nearest_fixture": "B13",
+      "nearest_fixture_sum_gap_eV": "0.000250507796",
+      "ordering": "IO",
+      "radicands_with_x2": [
+        "0.002997",
+        "0.0029165"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.024",
+      "name": "S_max(IO, 0.024)",
+      "near_fixtures": [],
+      "nearest_fixture": "B13",
+      "nearest_fixture_sum_gap_eV": "0.002145005991",
+      "ordering": "IO",
+      "radicands_with_x2": [
+        "0.003123",
+        "0.0030538"
+      ],
+      "reached": true
+    },
+    {
+      "bracket_41_hi_eV": "0.05782622891518042194946451900084384241393",
+      "bracket_41_lo_eV": "0.05782622891518042194946451900084384241392",
+      "corner": "min",
+      "crossing_intervals": [
+        "I14",
+        "I21"
+      ],
+      "edge_label": "MARGINAL_OSC",
+      "footprint": true,
+      "in_box_label": "MARGINAL_OSC",
+      "lightest_eV": "0",
+      "name": "NO box3 floor",
+      "near_fixtures": [
+        "B17",
+        "B18",
+        "B27",
+        "I20",
+        "I21",
+        "I22"
+      ],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "NO",
+      "outside_label": "FAIL_OSC",
+      "radicands_with_x2": [
+        "0.0000692",
+        "0.002451"
+      ],
+      "reached": true,
+      "tag": "T32"
+    },
+    {
+      "bracket_41_hi_eV": "0.09758237272825771894708531663029085936655",
+      "bracket_41_lo_eV": "0.09758237272825771894708531663029085936654",
+      "corner": "min",
+      "crossing_intervals": [
+        "I27"
+      ],
+      "edge_label": "MARGINAL_OSC",
+      "footprint": true,
+      "in_box_label": "MARGINAL_OSC",
+      "lightest_eV": "0",
+      "name": "IO box3 floor",
+      "near_fixtures": [
+        "B21",
+        "B22",
+        "B29",
+        "I26",
+        "I27",
+        "I28"
+      ],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "IO",
+      "outside_label": "FAIL_OSC",
+      "radicands_with_x2": [
+        "0.002421",
+        "0.0023405"
+      ],
+      "reached": true,
+      "tag": "T32"
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.022500000000000000000000000003",
+      "name": "S_min(NO, 0.022500000000000000000000000003)",
+      "near_fixtures": [],
+      "nearest_fixture": "B26",
+      "nearest_fixture_sum_gap_eV": "0.033369142090",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.000575450000000000000000000000135000000000000000000000000009",
+        "0.002957250000000000000000000000135000000000000000000000000009"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.022500000000000000000000000003",
+      "name": "S_max(NO, 0.022500000000000000000000000003)",
+      "near_fixtures": [],
+      "nearest_fixture": "B26",
+      "nearest_fixture_sum_gap_eV": "0.034758947372",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.000586750000000000000000000000135000000000000000000000000009",
+        "0.003084250000000000000000000000135000000000000000000000000009"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.0222",
+      "name": "S_min(NO, 0.0222)",
+      "near_fixtures": [],
+      "nearest_fixture": "R06",
+      "nearest_fixture_sum_gap_eV": "0.000835451758",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.00056204",
+        "0.00294384"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.0222",
+      "name": "S_max(NO, 0.0222)",
+      "near_fixtures": [],
+      "nearest_fixture": "R06",
+      "nearest_fixture_sum_gap_eV": "0.000559679586",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.00057334",
+        "0.00307084"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.005",
+      "name": "S_min(NO, 0.005)",
+      "near_fixtures": [],
+      "nearest_fixture": "R10",
+      "nearest_fixture_sum_gap_eV": "0.000534910335",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0000942",
+        "0.002476"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.005",
+      "name": "S_max(NO, 0.005)",
+      "near_fixtures": [],
+      "nearest_fixture": "R10",
+      "nearest_fixture_sum_gap_eV": "0.001290923367",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0001055",
+        "0.002603"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.024",
+      "name": "S_min(NO, 0.024)",
+      "near_fixtures": [],
+      "nearest_fixture": "R11",
+      "nearest_fixture_sum_gap_eV": "0.000181033797",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0006452",
+        "0.003027"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.024",
+      "name": "S_max(NO, 0.024)",
+      "near_fixtures": [],
+      "nearest_fixture": "R11",
+      "nearest_fixture_sum_gap_eV": "0.001182740279",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0006565",
+        "0.003154"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.0241",
+      "name": "S_min(IO, 0.0241)",
+      "near_fixtures": [],
+      "nearest_fixture": "R22",
+      "nearest_fixture_sum_gap_eV": "0.001062079473",
+      "ordering": "IO",
+      "radicands_with_x2": [
+        "0.00300181",
+        "0.00292131"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.0241",
+      "name": "S_max(IO, 0.0241)",
+      "near_fixtures": [],
+      "nearest_fixture": "R22",
+      "nearest_fixture_sum_gap_eV": "0.001331528622",
+      "ordering": "IO",
+      "radicands_with_x2": [
+        "0.00312781",
+        "0.00305861"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "min",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.022",
+      "name": "S_min(NO, 0.022)",
+      "near_fixtures": [],
+      "nearest_fixture": "I05",
+      "nearest_fixture_sum_gap_eV": "0.000304155637",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0005532",
+        "0.002935"
+      ],
+      "reached": true
+    },
+    {
+      "bracket_41_hi_eV": "0.10109455007006113415229860384593750575125",
+      "bracket_41_lo_eV": "0.10109455007006113415229860384593750575124",
+      "corner": "max",
+      "crossing_intervals": [
+        "I05"
+      ],
+      "edge_label": "UNRESOLVED_CONVENTION",
+      "footprint": true,
+      "in_box_label": "UNRESOLVED_CONVENTION",
+      "lightest_eV": "0.022",
+      "name": "S_max(NO, 0.022)",
+      "near_fixtures": [],
+      "nearest_fixture": null,
+      "nearest_fixture_sum_gap_eV": null,
+      "ordering": "NO",
+      "outside_label": "FAIL_OSC",
+      "radicands_with_x2": [
+        "0.0005645",
+        "0.003062"
+      ],
+      "reached": true,
+      "tag": "T33"
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.021",
+      "name": "S_max(NO, 0.021)",
+      "near_fixtures": [],
+      "nearest_fixture": "I08",
+      "nearest_fixture_sum_gap_eV": "0.001218198035",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.0005215",
+        "0.003019"
+      ],
+      "reached": true
+    },
+    {
+      "corner": "max",
+      "crossing_intervals": [],
+      "footprint": false,
+      "lightest_eV": "0.022500000000000000000000000004",
+      "name": "S_max(NO, 0.022500000000000000000000000004)",
+      "near_fixtures": [],
+      "nearest_fixture": "I42",
+      "nearest_fixture_sum_gap_eV": "0.042258947372",
+      "ordering": "NO",
+      "radicands_with_x2": [
+        "0.000586750000000000000000000000180000000000000000000000000016",
+        "0.003084250000000000000000000000180000000000000000000000000016"
+      ],
+      "reached": false
+    }
+  ],
+  "failures": {
+    "T34_gap_claim": [
+      "S_max(NO, 0.0231): nearest fixture B12 is 0.000163049977 eV away, below the printed 1.6305e-4"
+    ]
+  },
+  "flags": {
+    "M14_gate_rows": [
+      "R24",
+      "R26"
+    ],
+    "M14_non_strict_changes": [
+      [
+        "R24",
+        "flag_w0wa_desy5_fc_0p126"
+      ],
+      [
+        "R26",
+        "flag_w0wa_fc_0p177"
+      ]
+    ],
+    "boundary": {
+      "R24": {
+        "flag": "flag_w0wa_desy5_fc_0p126",
+        "set": false,
+        "sum_eV": "0.126"
+      },
+      "R25": {
+        "flag": "flag_w0wa_desy5_fc_0p126",
+        "set": true,
+        "sum_eV": "0.1261"
+      },
+      "R26": {
+        "flag": "flag_w0wa_fc_0p177",
+        "set": false,
+        "sum_eV": "0.177"
+      },
+      "R27": {
+        "flag": "flag_w0wa_fc_0p177",
+        "set": true,
+        "sum_eV": "0.1771"
+      }
+    },
+    "flags_checked": 203,
+    "reading": "rules.flags: a flag is set when sum_eV is strictly above its threshold; it is independent of the disposition and never kills (D76)",
+    "rows_checked": 29,
+    "thresholds_eV": {
+      "flag_fc_0p053": "0.053",
+      "flag_lcdm_degenerate_0p0642": "0.0642",
+      "flag_w0wa_degenerate_0p163": "0.163",
+      "flag_w0wa_desy5_degenerate_0p129": "0.129",
+      "flag_w0wa_desy5_fc_0p126": "0.126",
+      "flag_w0wa_fc_0p177": "0.177",
+      "flag_wcdm_desy5_degenerate_0p0586": "0.0586"
+    }
+  },
+  "gate": "wave25_E_cosmo_numass_reproduce_slice1",
+  "handoff": {
+    "design_gate_v2_8.json": [
+      {
+        "corner": "min",
+        "inclusion": "closed",
+        "lightest_eV": "0.0225",
+        "name": "S_min(NO, 0.0225)",
+        "ordering": "NO",
+        "rule": "rules.box_range"
+      },
+      {
+        "corner": "max",
+        "inclusion": "closed",
+        "lightest_eV": "0.0225",
+        "name": "S_max(NO, 0.0225)",
+        "ordering": "NO",
+        "rule": "rules.box_range"
+      },
+      {
+        "corner": "min",
+        "kind": "lower",
+        "lightest_eV": "0",
+        "name": "NO box3 floor",
+        "ordering": "NO",
+        "rule": "rules.sum_only_floors (rule E at lightest mass 0, D39)"
+      },
+      {
+        "corner": "best",
+        "kind": "central",
+        "lightest_eV": "0",
+        "name": "NO central floor",
+        "ordering": "NO",
+        "rule": "rules.sum_only_floors (rule E at lightest mass 0, D39)"
+      },
+      {
+        "corner": "min",
+        "kind": "lower",
+        "lightest_eV": "0",
+        "name": "IO box3 floor",
+        "ordering": "IO",
+        "rule": "rules.sum_only_floors (rule E at lightest mass 0, D39)"
+      },
+      {
+        "corner": "best",
+        "kind": "central",
+        "lightest_eV": "0",
+        "name": "IO central floor",
+        "ordering": "IO",
+        "rule": "rules.sum_only_floors (rule E at lightest mass 0, D39)"
+      }
+    ],
+    "design_gate_v2_9.json": [
+      {
+        "corner": "min",
+        "inclusion": "closed",
+        "lightest_eV": "0.0225",
+        "name": "S_min(NO, 0.0225)",
+        "ordering": "NO",
+        "rule": "rules.box_range"
+      },
+      {
+        "corner": "max",
+        "inclusion": "closed",
+        "lightest_eV": "0.0225",
+        "name": "S_max(NO, 0.0225)",
+        "ordering": "NO",
+        "rule": "rules.box_range"
+      },
+      {
+        "corner": "min",
+        "kind": "lower",
+        "lightest_eV": "0",
+        "name": "NO box3 floor",
+        "ordering": "NO",
+        "rule": "rules.sum_only_floors (rule E at lightest mass 0, D39)"
+      },
+      {
+        "corner": "best",
+        "kind": "central",
+        "lightest_eV": "0",
+        "name": "NO central floor",
+        "ordering": "NO",
+        "rule": "rules.sum_only_floors (rule E at lightest mass 0, D39)"
+      },
+      {
+        "corner": "min",
+        "kind": "lower",
+        "lightest_eV": "0",
+        "name": "IO box3 floor",
+        "ordering": "IO",
+        "rule": "rules.sum_only_floors (rule E at lightest mass 0, D39)"
+      },
+      {
+        "corner": "best",
+        "kind": "central",
+        "lightest_eV": "0",
+        "name": "IO central floor",
+        "ordering": "IO",
+        "rule": "rules.sum_only_floors (rule E at lightest mass 0, D39)"
+      },
+      {
+        "corner": "min",
+        "inclusion": "closed",
+        "lightest_eV": "0.0225",
+        "name": "S_min(IO, 0.0225)",
+        "ordering": "IO",
+        "rule": "rules.box_range"
+      },
+      {
+        "corner": "max",
+        "inclusion": "closed",
+        "lightest_eV": "0.022",
+        "name": "S_max(NO, 0.022)",
+        "ordering": "NO",
+        "rule": "rules.box_range"
+      },
+      {
+        "corner": "max",
+        "inclusion": "closed",
+        "lightest_eV": "0.0225",
+        "name": "S_max(IO, 0.0225)",
+        "ordering": "IO",
+        "rule": "rules.box_range"
+      }
+    ]
+  },
+  "intervals": {
+    "I01": {
+      "label": "FAIL_OSC",
+      "reason": null
+    },
+    "I02": {
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I03": {
+      "label": "SURVIVES_OSC_LCDM",
+      "reason": null
+    },
+    "I04": {
+      "label": "FAIL_OSC",
+      "reason": null
+    },
+    "I05": {
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I06": {
+      "label": "FAIL_OSC",
+      "reason": null
+    },
+    "I07": {
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I08": {
+      "label": "FAIL_OSC",
+      "reason": null
+    },
+    "I09": {
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I10": {
+      "label": "SURVIVES_OSC_LCDM",
+      "reason": null
+    },
+    "I11": {
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I12": {
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I13": {
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I14": {
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I15": {
+      "label": "FAIL_OSC",
+      "reason": null
+    },
+    "I16": {
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I17": {
+      "label": "UNRESOLVED_CONVENTION",
+      "reason": null
+    },
+    "I18": {
+      "label": "RAISE_ValueError",
+      "reason": "3x guard on lightest_lo"
+    }
+  },
+  "joints": {
+    "I06": {
+      "M34_label": "FAIL_OSC",
+      "label": "FAIL_OSC",
+      "reason": null
+    },
+    "I07": {
+      "M34_label": "UNRESOLVED_INTERVAL",
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I08": {
+      "M34_label": "FAIL_OSC",
+      "label": "FAIL_OSC",
+      "reason": null
+    },
+    "I09": {
+      "M34_label": "UNRESOLVED_INTERVAL",
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I16": {
+      "M34_label": "UNRESOLVED_INTERVAL",
+      "label": "UNRESOLVED_INTERVAL",
+      "reason": null
+    },
+    "I18": {
+      "M34_label": "RAISE_ValueError",
+      "label": "RAISE_ValueError",
+      "reason": "3x guard on lightest_lo"
+    },
+    "I34": {
+      "M34_label": "RAISE_ValueError",
+      "label": "RAISE_ValueError",
+      "reason": "3x guard on lightest_lo"
+    },
+    "I35": {
+      "M34_label": "FAIL_OSC",
+      "label": "FAIL_OSC",
+      "reason": null
+    },
+    "I37": {
+      "M34_label": "FAIL_OSC",
+      "label": "FAIL_OSC",
+      "reason": null
+    },
+    "I38": {
+      "M34_label": "RAISE_ValueError",
+      "label": "RAISE_ValueError",
+      "reason": "sum_lo above sum_hi"
+    },
+    "I39": {
+      "M34_label": "RAISE_ValueError",
+      "label": "RAISE_ValueError",
+      "reason": "lightest_lo above lightest_hi"
+    },
+    "I40": {
+      "M34_label": "RAISE_ValueError",
+      "label": "RAISE_ValueError",
+      "reason": "missing lightest bound"
+    },
+    "I42": {
+      "M34_label": "RAISE_ValueError",
+      "label": "FAIL_OSC",
+      "reason": null
+    }
+  },
+  "m15": {
+    "box_fixtures_and_probes": {
+      "B11": {
+        "M15": "UNRESOLVED_CONVENTION",
+        "expect": "UNRESOLVED_CONTACT",
+        "gate": "UNRESOLVED_CONTACT"
+      },
+      "B13": {
+        "M15": "SURVIVES_OSC_LCDM",
+        "expect": "UNRESOLVED_CONTACT",
+        "gate": "UNRESOLVED_CONTACT"
+      },
+      "I43.p5": {
+        "M15": "SURVIVES_OSC_LCDM",
+        "expect": "UNRESOLVED_CONTACT",
+        "gate": "UNRESOLVED_CONTACT"
+      }
+    },
+    "intervals": {},
+    "rows": {
+      "R06": {
+        "M15": "SURVIVES_OSC_LCDM",
+        "expect": "UNRESOLVED_CONTACT",
+        "gate": "UNRESOLVED_CONTACT"
+      },
+      "R18": {
+        "M15": "SURVIVES_OSC_LCDM",
+        "expect": "UNRESOLVED_CONTACT",
+        "gate": "UNRESOLVED_CONTACT"
+      },
+      "R19": {
+        "M15": "SURVIVES_OSC_LCDM",
+        "expect": "UNRESOLVED_CONTACT",
+        "gate": "UNRESOLVED_CONTACT"
+      }
+    }
+  },
+  "mutants": {
+    "M1": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": true,
+      "as_expected": true,
+      "expected": [
+        "T17",
+        "T22",
+        "T24",
+        "T31_partition",
+        "T32",
+        "T33",
+        "points",
+        "rows"
+      ],
+      "kills": [
+        "T17",
+        "T22",
+        "T24",
+        "T31_partition",
+        "T32",
+        "T33",
+        "points",
+        "rows"
+      ]
+    },
+    "M10": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T6"
+      ],
+      "kills": [
+        "T6"
+      ]
+    },
+    "M11": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T24",
+        "T32",
+        "points",
+        "rows"
+      ],
+      "kills": [
+        "T24",
+        "T32",
+        "points",
+        "rows"
+      ]
+    },
+    "M12": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "points",
+        "rows"
+      ],
+      "kills": [
+        "points",
+        "rows"
+      ]
+    },
+    "M13": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T17"
+      ],
+      "kills": [
+        "T17"
+      ]
+    },
+    "M14": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T14"
+      ],
+      "kills": [
+        "T14"
+      ]
+    },
+    "M15": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": true,
+      "as_expected": true,
+      "expected": [
+        "T24",
+        "T31_partition",
+        "points",
+        "rows"
+      ],
+      "kills": [
+        "T24",
+        "T31_partition",
+        "points",
+        "rows"
+      ]
+    },
+    "M16": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T16",
+        "T6"
+      ],
+      "kills": [
+        "T16",
+        "T6"
+      ]
+    },
+    "M17": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T17",
+        "T23",
+        "T28"
+      ],
+      "kills": [
+        "T17",
+        "T23",
+        "T28"
+      ]
+    },
+    "M18": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T17",
+        "T23",
+        "T24",
+        "T28"
+      ],
+      "kills": [
+        "T17",
+        "T23",
+        "T24",
+        "T28"
+      ]
+    },
+    "M19": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": true,
+      "as_expected": true,
+      "expected": [
+        "T23",
+        "T24",
+        "T31_partition",
+        "T32",
+        "T33",
+        "points"
+      ],
+      "kills": [
+        "T23",
+        "T24",
+        "T31_partition",
+        "T32",
+        "T33",
+        "points"
+      ]
+    },
+    "M2": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": true,
+      "as_expected": true,
+      "expected": [
+        "T17",
+        "T22",
+        "T24",
+        "T31_partition",
+        "T32",
+        "T33",
+        "points",
+        "rows"
+      ],
+      "kills": [
+        "T17",
+        "T22",
+        "T24",
+        "T31_partition",
+        "T32",
+        "T33",
+        "points",
+        "rows"
+      ]
+    },
+    "M20": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": true,
+      "as_expected": true,
+      "expected": [
+        "T24",
+        "T31_partition",
+        "T32",
+        "T33",
+        "points"
+      ],
+      "kills": [
+        "T24",
+        "T31_partition",
+        "T32",
+        "T33",
+        "points"
+      ]
+    },
+    "M21": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": true,
+      "as_expected": true,
+      "expected": [
+        "T23",
+        "T24",
+        "T31_partition",
+        "T32",
+        "T33",
+        "points",
+        "rows"
+      ],
+      "kills": [
+        "T23",
+        "T24",
+        "T31_partition",
+        "T32",
+        "T33",
+        "points",
+        "rows"
+      ]
+    },
+    "M22": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T17",
+        "T23",
+        "T28"
+      ],
+      "kills": [
+        "T17",
+        "T23",
+        "T28"
+      ]
+    },
+    "M23": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T17",
+        "T24"
+      ],
+      "kills": [
+        "T17",
+        "T24"
+      ]
+    },
+    "M24": {
+      "T31_handoff_fails": true,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T17",
+        "T22",
+        "T24",
+        "T31_handoff",
+        "T32",
+        "T33",
+        "T34",
+        "points",
+        "rows",
+        "rule_b"
+      ],
+      "kills": [
+        "T17",
+        "T22",
+        "T24",
+        "T31_handoff",
+        "T32",
+        "T33",
+        "T34",
+        "points",
+        "rows",
+        "rule_b"
+      ]
+    },
+    "M25": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T24",
+        "T32",
+        "T34",
+        "points"
+      ],
+      "kills": [
+        "T24",
+        "T32",
+        "T34",
+        "points"
+      ]
+    },
+    "M26": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T23",
+        "T28",
+        "points"
+      ],
+      "kills": [
+        "T23",
+        "T28",
+        "points"
+      ]
+    },
+    "M27": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T17",
+        "T24"
+      ],
+      "kills": [
+        "T17",
+        "T24"
+      ]
+    },
+    "M28": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": true,
+      "as_expected": true,
+      "expected": [
+        "T23",
+        "T28",
+        "T31_partition",
+        "points"
+      ],
+      "kills": [
+        "T23",
+        "T28",
+        "T31_partition",
+        "points"
+      ]
+    },
+    "M29": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T23",
+        "T24",
+        "T28"
+      ],
+      "kills": [
+        "T23",
+        "T24",
+        "T28"
+      ]
+    },
+    "M3": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "points",
+        "rows"
+      ],
+      "kills": [
+        "points",
+        "rows"
+      ]
+    },
+    "M30": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T22"
+      ],
+      "kills": [
+        "T22"
+      ]
+    },
+    "M31": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T17",
+        "T24"
+      ],
+      "kills": [
+        "T17",
+        "T24"
+      ]
+    },
+    "M32": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T28",
+        "T6"
+      ],
+      "kills": [
+        "T28",
+        "T6"
+      ]
+    },
+    "M33": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T24"
+      ],
+      "kills": [
+        "T24"
+      ]
+    },
+    "M34": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T28"
+      ],
+      "kills": [
+        "T28"
+      ]
+    },
+    "M35": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "points"
+      ],
+      "kills": [
+        "points"
+      ]
+    },
+    "M36": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": true,
+      "as_expected": true,
+      "expected": [
+        "T17",
+        "T24",
+        "T31_partition",
+        "T32",
+        "T33",
+        "points",
+        "rows"
+      ],
+      "kills": [
+        "T17",
+        "T24",
+        "T31_partition",
+        "T32",
+        "T33",
+        "points",
+        "rows"
+      ]
+    },
+    "M37": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": true,
+      "as_expected": true,
+      "expected": [
+        "T24",
+        "T31_partition",
+        "T32",
+        "T33",
+        "points"
+      ],
+      "kills": [
+        "T24",
+        "T31_partition",
+        "T32",
+        "T33",
+        "points"
+      ]
+    },
+    "M38": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T32"
+      ],
+      "kills": [
+        "T32"
+      ]
+    },
+    "M39": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T32"
+      ],
+      "kills": [
+        "T32"
+      ]
+    },
+    "M4": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": true,
+      "as_expected": true,
+      "expected": [
+        "T17",
+        "T22",
+        "T24",
+        "T31_partition",
+        "T32",
+        "T33",
+        "points",
+        "rows"
+      ],
+      "kills": [
+        "T17",
+        "T22",
+        "T24",
+        "T31_partition",
+        "T32",
+        "T33",
+        "points",
+        "rows"
+      ]
+    },
+    "M40": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T17",
+        "T23",
+        "T28"
+      ],
+      "kills": [
+        "T17",
+        "T23",
+        "T28"
+      ]
+    },
+    "M41": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T17",
+        "T24"
+      ],
+      "kills": [
+        "T17",
+        "T24"
+      ]
+    },
+    "M42": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T32"
+      ],
+      "kills": [
+        "T32"
+      ]
+    },
+    "M43": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T34"
+      ],
+      "kills": [
+        "T34"
+      ]
+    },
+    "M44": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T34"
+      ],
+      "kills": [
+        "T34"
+      ]
+    },
+    "M45": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T34"
+      ],
+      "kills": [
+        "T34"
+      ]
+    },
+    "M46": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T33"
+      ],
+      "kills": [
+        "T33"
+      ]
+    },
+    "M47": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T33"
+      ],
+      "kills": [
+        "T33"
+      ]
+    },
+    "M48": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T33"
+      ],
+      "kills": [
+        "T33"
+      ]
+    },
+    "M5": {
+      "T31_handoff_fails": true,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T22",
+        "T24",
+        "T31_handoff",
+        "T32",
+        "T34",
+        "points",
+        "rule_b"
+      ],
+      "kills": [
+        "T22",
+        "T24",
+        "T31_handoff",
+        "T32",
+        "T34",
+        "points",
+        "rule_b"
+      ]
+    },
+    "M6": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T22",
+        "T24",
+        "T32",
+        "T34",
+        "points",
+        "rows"
+      ],
+      "kills": [
+        "T22",
+        "T24",
+        "T32",
+        "T34",
+        "points",
+        "rows"
+      ]
+    },
+    "M7": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "T14"
+      ],
+      "kills": [
+        "T14"
+      ]
+    },
+    "M8": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": true,
+      "as_expected": true,
+      "expected": [
+        "T17",
+        "T24",
+        "T28",
+        "T31_partition",
+        "points",
+        "rows"
+      ],
+      "kills": [
+        "T17",
+        "T24",
+        "T28",
+        "T31_partition",
+        "points",
+        "rows"
+      ]
+    },
+    "M9": {
+      "T31_handoff_fails": false,
+      "T31_partition_fails": false,
+      "as_expected": true,
+      "expected": [
+        "points",
+        "rows"
+      ],
+      "kills": [
+        "points",
+        "rows"
+      ]
+    }
+  },
+  "open_in_slice_1": [],
+  "pairs": {
+    "nine": {
+      "exact": 228,
+      "exact_plus_joint_reached": 230,
+      "exact_plus_joint_static": 231,
+      "raw": 232
+    },
+    "per_reference": {
+      "IO box3 floor": {
+        "exact": 28,
+        "joint_reached": 0,
+        "joint_static": 0,
+        "raw": 28
+      },
+      "IO central floor": {
+        "exact": 28,
+        "joint_reached": 0,
+        "joint_static": 0,
+        "raw": 28
+      },
+      "NO box3 floor": {
+        "exact": 39,
+        "joint_reached": 0,
+        "joint_static": 0,
+        "raw": 39
+      },
+      "NO central floor": {
+        "exact": 39,
+        "joint_reached": 0,
+        "joint_static": 0,
+        "raw": 39
+      },
+      "S_max(IO, 0.0225)": {
+        "exact": 6,
+        "joint_reached": 0,
+        "joint_static": 0,
+        "raw": 6
+      },
+      "S_max(NO, 0.022)": {
+        "exact": 2,
+        "joint_reached": 0,
+        "joint_static": 1,
+        "raw": 2
+      },
+      "S_max(NO, 0.0225)": {
+        "exact": 40,
+        "joint_reached": 1,
+        "joint_static": 1,
+        "raw": 42
+      },
+      "S_min(IO, 0.0225)": {
+        "exact": 6,
+        "joint_reached": 0,
+        "joint_static": 0,
+        "raw": 6
+      },
+      "S_min(NO, 0.0225)": {
+        "exact": 40,
+        "joint_reached": 1,
+        "joint_static": 1,
+        "raw": 42
+      }
+    },
+    "reading": "sum fields at their own lightest mass; sum-only fields at the NO and IO floors; I35 at its own mass as a fixed interval, the same counts as a joint (D62); raw keeps every pair, and exact drops the four pairs of I38, the one raising interval (kind interval, gate line 1396): two sums at each of S_min(NO, 0.0225) and S_max(NO, 0.0225) (D64); the gate's builder, @calcite, names the raw count as the intended one, 218 and 232, and exact as its restriction to non-raising fixtures (#4803, D66)",
+    "six": {
+      "exact": 214,
+      "exact_plus_joint_reached": 216,
+      "exact_plus_joint_static": 216,
+      "raw": 218
+    }
+  },
+  "partition": {
+    "edges": {
+      "max": {
+        "ceiling": "0.10225894737214260193995442347856075932399",
+        "floor": "0.10225894737214260193995442347856075932398",
+        "in_box_label": "UNRESOLVED_CONVENTION",
+        "in_box_side": "floor",
+        "outside_label": "FAIL_OSC"
+      },
+      "min": {
+        "ceiling": "0.10086914208966330987304629862038733917570",
+        "floor": "0.10086914208966330987304629862038733917569",
+        "in_box_label": "SURVIVES_OSC_LCDM",
+        "in_box_side": "ceiling",
+        "outside_label": "FAIL_OSC"
+      }
+    },
+    "flips": {
+      "caught": 20,
+      "total": 20
+    },
+    "intervals": {
+      "I19": {
+        "breakpoints": [
+          {
+            "decimal": "0.0675",
+            "kind": "rat",
+            "reference": "FAIL_OSC"
+          },
+          {
+            "corner": "min",
+            "kind": "edge",
+            "reference": "SURVIVES_OSC_LCDM"
+          },
+          {
+            "decimal": "0.1009",
+            "kind": "rat",
+            "reference": "SURVIVES_OSC_LCDM"
+          }
+        ],
+        "cells": [
+          {
+            "hi": 0,
+            "hi_closed": true,
+            "holds": true,
+            "inside": true,
+            "lo": 0,
+            "lo_closed": true,
+            "reference": "FAIL_OSC",
+            "sample": null,
+            "verdict": "FAIL_OSC"
+          },
+          {
+            "hi": 1,
+            "hi_closed": false,
+            "holds": true,
+            "inside": true,
+            "lo": 0,
+            "lo_closed": false,
+            "reference": "FAIL_OSC",
+            "sample": "0.07",
+            "verdict": "FAIL_OSC"
+          },
+          {
+            "hi": 1,
+            "hi_closed": true,
+            "holds": true,
+            "inside": true,
+            "lo": 1,
+            "lo_closed": true,
+            "reference": "SURVIVES_OSC_LCDM",
+            "sample": null,
+            "verdict": "SURVIVES_OSC_LCDM"
+          },
+          {
+            "hi": 2,
+            "hi_closed": false,
+            "holds": true,
+            "inside": true,
+            "lo": 1,
+            "lo_closed": false,
+            "reference": "SURVIVES_OSC_LCDM",
+            "sample": "0.10088",
+            "verdict": "SURVIVES_OSC_LCDM"
+          },
+          {
+            "hi": 2,
+            "hi_closed": true,
+            "holds": true,
+            "inside": true,
+            "lo": 2,
+            "lo_closed": true,
+            "reference": "SURVIVES_OSC_LCDM",
+            "sample": null,
+            "verdict": "SURVIVES_OSC_LCDM"
+          }
+        ],
+        "flips": {
+          "caught": 7,
+          "total": 7
+        },
+        "probes": {
+          "I19.p1": {
+            "cell_verdict": "FAIL_OSC",
+            "cells": [
+              1
+            ],
+            "expect": "FAIL_OSC",
+            "holds": true,
+            "reference": "FAIL_OSC",
+            "sum_eV": "0.0700"
+          },
+          "I19.p2": {
+            "cell_verdict": "FAIL_OSC",
+            "cells": [
+              1
+            ],
+            "expect": "FAIL_OSC",
+            "holds": true,
+            "reference": "FAIL_OSC",
+            "sum_eV": "0.10086914208966330987304629862038733917569"
+          },
+          "I19.p3": {
+            "cell_verdict": "SURVIVES_OSC_LCDM",
+            "cells": [
+              3
+            ],
+            "expect": "SURVIVES_OSC_LCDM",
+            "holds": true,
+            "reference": "SURVIVES_OSC_LCDM",
+            "sum_eV": "0.10086914208966330987304629862038733917570"
+          },
+          "I19.p4": {
+            "cell_verdict": "SURVIVES_OSC_LCDM",
+            "cells": [
+              4
+            ],
+            "expect": "SURVIVES_OSC_LCDM",
+            "holds": true,
+            "reference": "SURVIVES_OSC_LCDM",
+            "sum_eV": "0.1009"
+          }
+        }
+      },
+      "I43": {
+        "breakpoints": [
+          {
+            "decimal": "0.1005",
+            "kind": "rat",
+            "reference": "FAIL_OSC"
+          },
+          {
+            "corner": "min",
+            "kind": "edge",
+            "reference": "SURVIVES_OSC_LCDM"
+          },
+          {
+            "decimal": "0.101",
+            "kind": "rat",
+            "reference": "UNRESOLVED_CONTACT"
+          },
+          {
+            "corner": "max",
+            "kind": "edge",
+            "reference": "UNRESOLVED_CONVENTION"
+          },
+          {
+            "decimal": "0.1025",
+            "kind": "rat",
+            "reference": "FAIL_OSC"
+          }
+        ],
+        "cells": [
+          {
+            "hi": 0,
+            "hi_closed": true,
+            "holds": true,
+            "inside": true,
+            "lo": 0,
+            "lo_closed": true,
+            "reference": "FAIL_OSC",
+            "sample": null,
+            "verdict": "FAIL_OSC"
+          },
+          {
+            "hi": 1,
+            "hi_closed": false,
+            "holds": true,
+            "inside": true,
+            "lo": 0,
+            "lo_closed": false,
+            "reference": "FAIL_OSC",
+            "sample": "0.1007",
+            "verdict": "FAIL_OSC"
+          },
+          {
+            "hi": 1,
+            "hi_closed": true,
+            "holds": true,
+            "inside": true,
+            "lo": 1,
+            "lo_closed": true,
+            "reference": "SURVIVES_OSC_LCDM",
+            "sample": null,
+            "verdict": "SURVIVES_OSC_LCDM"
+          },
+          {
+            "hi": 2,
+            "hi_closed": false,
+            "holds": true,
+            "inside": true,
+            "lo": 1,
+            "lo_closed": false,
+            "reference": "SURVIVES_OSC_LCDM",
+            "sample": "0.10087",
+            "verdict": "SURVIVES_OSC_LCDM"
+          },
+          {
+            "hi": 2,
+            "hi_closed": true,
+            "holds": true,
+            "inside": true,
+            "lo": 2,
+            "lo_closed": true,
+            "reference": "UNRESOLVED_CONTACT",
+            "sample": null,
+            "verdict": "UNRESOLVED_CONTACT"
+          },
+          {
+            "hi": 3,
+            "hi_closed": false,
+            "holds": true,
+            "inside": true,
+            "lo": 2,
+            "lo_closed": false,
+            "reference": "UNRESOLVED_CONVENTION",
+            "sample": "0.1015",
+            "verdict": "UNRESOLVED_CONVENTION"
+          },
+          {
+            "hi": 3,
+            "hi_closed": true,
+            "holds": true,
+            "inside": true,
+            "lo": 3,
+            "lo_closed": true,
+            "reference": "UNRESOLVED_CONVENTION",
+            "sample": null,
+            "verdict": "UNRESOLVED_CONVENTION"
+          },
+          {
+            "hi": 4,
+            "hi_closed": false,
+            "holds": true,
+            "inside": true,
+            "lo": 3,
+            "lo_closed": false,
+            "reference": "FAIL_OSC",
+            "sample": "0.1024",
+            "verdict": "FAIL_OSC"
+          },
+          {
+            "hi": 4,
+            "hi_closed": true,
+            "holds": true,
+            "inside": true,
+            "lo": 4,
+            "lo_closed": true,
+            "reference": "FAIL_OSC",
+            "sample": null,
+            "verdict": "FAIL_OSC"
+          }
+        ],
+        "flips": {
+          "caught": 13,
+          "total": 13
+        },
+        "probes": {
+          "I43.p1": {
+            "cell_verdict": "FAIL_OSC",
+            "cells": [
+              0
+            ],
+            "expect": "FAIL_OSC",
+            "holds": true,
+            "reference": "FAIL_OSC",
+            "sum_eV": "0.1005"
+          },
+          "I43.p10": {
+            "cell_verdict": "FAIL_OSC",
+            "cells": [
+              8
+            ],
+            "expect": "FAIL_OSC",
+            "holds": true,
+            "reference": "FAIL_OSC",
+            "sum_eV": "0.1025"
+          },
+          "I43.p2": {
+            "cell_verdict": "FAIL_OSC",
+            "cells": [
+              1
+            ],
+            "expect": "FAIL_OSC",
+            "holds": true,
+            "reference": "FAIL_OSC",
+            "sum_eV": "0.10086914208966330987304629862038733917569"
+          },
+          "I43.p3": {
+            "cell_verdict": "SURVIVES_OSC_LCDM",
+            "cells": [
+              3
+            ],
+            "expect": "SURVIVES_OSC_LCDM",
+            "holds": true,
+            "reference": "SURVIVES_OSC_LCDM",
+            "sum_eV": "0.10086914208966330987304629862038733917570"
+          },
+          "I43.p4": {
+            "cell_verdict": "SURVIVES_OSC_LCDM",
+            "cells": [
+              3
+            ],
+            "expect": "SURVIVES_OSC_LCDM",
+            "holds": true,
+            "reference": "SURVIVES_OSC_LCDM",
+            "sum_eV": "0.1009"
+          },
+          "I43.p5": {
+            "cell_verdict": "UNRESOLVED_CONTACT",
+            "cells": [
+              4
+            ],
+            "expect": "UNRESOLVED_CONTACT",
+            "holds": true,
+            "reference": "UNRESOLVED_CONTACT",
+            "sum_eV": "0.1010"
+          },
+          "I43.p6": {
+            "cell_verdict": "UNRESOLVED_CONVENTION",
+            "cells": [
+              5
+            ],
+            "expect": "UNRESOLVED_CONVENTION",
+            "holds": true,
+            "reference": "UNRESOLVED_CONVENTION",
+            "sum_eV": "0.1015"
+          },
+          "I43.p7": {
+            "cell_verdict": "UNRESOLVED_CONVENTION",
+            "cells": [
+              5
+            ],
+            "expect": "UNRESOLVED_CONVENTION",
+            "holds": true,
+            "reference": "UNRESOLVED_CONVENTION",
+            "sum_eV": "0.1022"
+          },
+          "I43.p8": {
+            "cell_verdict": "UNRESOLVED_CONVENTION",
+            "cells": [
+              5
+            ],
+            "expect": "UNRESOLVED_CONVENTION",
+            "holds": true,
+            "reference": "UNRESOLVED_CONVENTION",
+            "sum_eV": "0.10225894737214260193995442347856075932398"
+          },
+          "I43.p9": {
+            "cell_verdict": "FAIL_OSC",
+            "cells": [
+              7
+            ],
+            "expect": "FAIL_OSC",
+            "holds": true,
+            "reference": "FAIL_OSC",
+            "sum_eV": "0.10225894737214260193995442347856075932399"
+          }
+        }
+      }
+    },
+    "probes": 14,
+    "probes_holding": 14
+  },
+  "pins": {
+    "design_gate_v2_8.json": "befaacb76bb10dc9447afd39eb4b95f696d9d2ae6241f85c35604986b3556d27",
+    "design_gate_v2_9.json": "b0451d7e6d19b637c3ad623e7aff8e8bd3e7d59be6cafd5bc76bf18dcabbb730"
+  },
+  "reported_values": {
+    "box_edges_41": {
+      "IO 0 S_max": "0.10024531648335200589245600699030644408447",
+      "IO 0 S_min": "0.09758237272825771894708531663029085936655",
+      "IO 0.0225 S_max": "0.13238268015977133671650829569276814529922",
+      "IO 0.0225 S_min": "0.12995900992914688563471527454828623050804",
+      "IO 0.024 S_max": "0.13514500599082393113847803627949296238576",
+      "IO 0.024 S_min": "0.13274949220387255933232155485787341623793",
+      "IO 0.0241 S_max": "0.13533152862174774495296752631086431566283",
+      "IO 0.0241 S_min": "0.13293792052692231886824193119287913115128",
+      "NO 0 S_max": "0.05974618832160759686583913090875540018088",
+      "NO 0 S_min": "0.05782622891518042194946451900084384241393",
+      "NO 0.005 S_max": "0.06629092336738345853378745979455513156592",
+      "NO 0.005 S_min": "0.06446508966533965750248787636360968191114",
+      "NO 0.020 S_max": "0.09649136481535198423535228407143675608249",
+      "NO 0.020 S_min": "0.09505578120334966669762994337370590524733",
+      "NO 0.021 S_max": "0.09878180196460308597055008735427307275891",
+      "NO 0.021 S_min": "0.09736492586065529704807657111707840566251",
+      "NO 0.022 S_max": "0.10109455007006113415229860384593750575124",
+      "NO 0.022 S_min": "0.09969584436307341044269761844443197191183",
+      "NO 0.0222 S_max": "0.10155967958639545644723994258570909995508",
+      "NO 0.0222 S_min": "0.10016454824173677734506380153422343252779",
+      "NO 0.0225 S_max": "0.10225894737214260193995442347856075932399",
+      "NO 0.0225 S_min": "0.10086914208966330987304629862038733917570",
+      "NO 0.023 S_max": "0.10342852382874414318224253290944425392584",
+      "NO 0.023 S_min": "0.10204750373934234359122398235841734063825",
+      "NO 0.024 S_max": "0.10578274027903380091192336776008992677449",
+      "NO 0.024 S_min": "0.10441896620328611101977831918970870907380"
+    },
+    "floors_F60": {
+      "IO floor_box3": "0.097582372728257718947085316630290859366547488333974399237609",
+      "IO floor_central": "0.098922326646596544784353714532732867204660430858916457794407",
+      "NO floor_box3": "0.057826228915180421949464519000843842413927598494487623901443",
+      "NO floor_central": "0.058784310047344650058868771197323991096078591840596908337058"
+    },
+    "reading": "reported values (T22, D78): each sum-only floor is shown as its certified 60-place truncation, each box edge of derived_expected.box_edges_decimal as its certified nearest 41-place value, and each threshold as its exact decimal at 60 places; each shown value equals the gate's report string, and the same values shown from their binary64 nearest values (M30) do not",
+    "rendering": "exact",
+    "thresholds_60": {
+      "IO kill_lightest": "0.024000000000000000000000000000000000000000000000000000000000",
+      "IO kill_sum": "0.135000000000000000000000000000000000000000000000000000000000",
+      "IO survival_edge": "0.133000000000000000000000000000000000000000000000000000000000",
+      "NO kill_lightest": "0.023000000000000000000000000000000000000000000000000000000000",
+      "NO kill_sum": "0.105000000000000000000000000000000000000000000000000000000000",
+      "NO survival_edge": "0.101000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "subregions": {
+    "probes": {
+      "I19.p1": {
+        "inside_parent": true,
+        "label": "FAIL_OSC",
+        "reason": null
+      },
+      "I19.p2": {
+        "inside_parent": true,
+        "label": "FAIL_OSC",
+        "reason": null
+      },
+      "I19.p3": {
+        "inside_parent": true,
+        "label": "SURVIVES_OSC_LCDM",
+        "reason": null
+      },
+      "I19.p4": {
+        "inside_parent": true,
+        "label": "SURVIVES_OSC_LCDM",
+        "reason": null
+      },
+      "I43.p1": {
+        "inside_parent": true,
+        "label": "FAIL_OSC",
+        "reason": null
+      },
+      "I43.p10": {
+        "inside_parent": true,
+        "label": "FAIL_OSC",
+        "reason": null
+      },
+      "I43.p2": {
+        "inside_parent": true,
+        "label": "FAIL_OSC",
+        "reason": null
+      },
+      "I43.p3": {
+        "inside_parent": true,
+        "label": "SURVIVES_OSC_LCDM",
+        "reason": null
+      },
+      "I43.p4": {
+        "inside_parent": true,
+        "label": "SURVIVES_OSC_LCDM",
+        "reason": null
+      },
+      "I43.p5": {
+        "inside_parent": true,
+        "label": "UNRESOLVED_CONTACT",
+        "reason": null
+      },
+      "I43.p6": {
+        "inside_parent": true,
+        "label": "UNRESOLVED_CONVENTION",
+        "reason": null
+      },
+      "I43.p7": {
+        "inside_parent": true,
+        "label": "UNRESOLVED_CONVENTION",
+        "reason": null
+      },
+      "I43.p8": {
+        "inside_parent": true,
+        "label": "UNRESOLVED_CONVENTION",
+        "reason": null
+      },
+      "I43.p9": {
+        "inside_parent": true,
+        "label": "FAIL_OSC",
+        "reason": null
+      }
+    },
+    "straddles": {
+      "I05": {
+        "label": "UNRESOLVED_INTERVAL",
+        "reason": null
+      },
+      "I11": {
+        "label": "UNRESOLVED_INTERVAL",
+        "reason": null
+      },
+      "I12": {
+        "label": "UNRESOLVED_INTERVAL",
+        "reason": null
+      },
+      "I14": {
+        "label": "UNRESOLVED_INTERVAL",
+        "reason": null
+      },
+      "I19": {
+        "label": "UNRESOLVED_INTERVAL",
+        "reason": null
+      },
+      "I21": {
+        "label": "UNRESOLVED_INTERVAL",
+        "reason": null
+      },
+      "I24": {
+        "label": "UNRESOLVED_INTERVAL",
+        "reason": null
+      },
+      "I27": {
+        "label": "UNRESOLVED_INTERVAL",
+        "reason": null
+      },
+      "I30": {
+        "label": "UNRESOLVED_INTERVAL",
+        "reason": null
+      },
+      "I43": {
+        "label": "UNRESOLVED_INTERVAL",
+        "reason": null
+      }
+    }
+  },
+  "sum_only_floors": {
+    "box_fixtures": {
+      "B17": "NO floor_box3 L24",
+      "B18": "NO floor_box3 H24",
+      "B19": "NO floor_central L24",
+      "B20": "NO floor_central H24",
+      "B21": "IO floor_box3 L24",
+      "B22": "IO floor_box3 H24",
+      "B23": "IO floor_central L24",
+      "B24": "IO floor_central H24"
+    },
+    "floors": {
+      "IO floor_box3": {
+        "F60": "0.097582372728257718947085316630290859366547488333974399237609",
+        "bracket_24_above": "0.097582372728257718947086",
+        "bracket_24_below": "0.097582372728257718947085",
+        "sign_F60": -1,
+        "sign_F60_plus_1e-60": 1,
+        "sign_H24": 1,
+        "sign_L24": -1
+      },
+      "IO floor_central": {
+        "F60": "0.098922326646596544784353714532732867204660430858916457794407",
+        "bracket_24_above": "0.098922326646596544784354",
+        "bracket_24_below": "0.098922326646596544784353",
+        "sign_F60": -1,
+        "sign_F60_plus_1e-60": 1,
+        "sign_H24": 1,
+        "sign_L24": -1
+      },
+      "NO floor_box3": {
+        "F60": "0.057826228915180421949464519000843842413927598494487623901443",
+        "bracket_24_above": "0.057826228915180421949465",
+        "bracket_24_below": "0.057826228915180421949464",
+        "sign_F60": -1,
+        "sign_F60_plus_1e-60": 1,
+        "sign_H24": 1,
+        "sign_L24": -1
+      },
+      "NO floor_central": {
+        "F60": "0.058784310047344650058868771197323991096078591840596908337058",
+        "bracket_24_above": "0.058784310047344650058869",
+        "bracket_24_below": "0.058784310047344650058868",
+        "sign_F60": -1,
+        "sign_F60_plus_1e-60": 1,
+        "sign_H24": 1,
+        "sign_L24": -1
+      }
+    },
+    "interval_fixtures": {
+      "I20": [
+        "NO floor_box3 L24 - 1e-24",
+        "NO floor_box3 L24"
+      ],
+      "I21": [
+        "NO floor_box3 L24",
+        "NO floor_box3 H24"
+      ],
+      "I22": [
+        "NO floor_box3 H24",
+        "NO floor_box3 H24 + 1e-24"
+      ],
+      "I23": [
+        "NO floor_central L24 - 1e-24",
+        "NO floor_central L24"
+      ],
+      "I24": [
+        "NO floor_central L24",
+        "NO floor_central H24"
+      ],
+      "I25": [
+        "NO floor_central H24",
+        "NO floor_central H24 + 1e-24"
+      ],
+      "I26": [
+        "IO floor_box3 L24 - 1e-24",
+        "IO floor_box3 L24"
+      ],
+      "I27": [
+        "IO floor_box3 L24",
+        "IO floor_box3 H24"
+      ],
+      "I28": [
+        "IO floor_box3 H24",
+        "IO floor_box3 H24 + 1e-24"
+      ],
+      "I29": [
+        "IO floor_central L24 - 1e-24",
+        "IO floor_central L24"
+      ],
+      "I30": [
+        "IO floor_central L24",
+        "IO floor_central H24"
+      ],
+      "I31": [
+        "IO floor_central H24",
+        "IO floor_central H24 + 1e-24"
+      ]
+    },
+    "reading": "rules.sum_only_floors (T21, D77): F60 < F <= F60 + 1e-60 and L24 < F <= H24 with H24 = L24 + 1e-24, both by Rule E at lightest mass 0; the sums of B17 to B24 and I20 to I31 are the points of these brackets"
+  },
+  "t23": {
+    "outcomes": {
+      "B25": {
+        "expect": "RAISE_ValueError",
+        "holds": true,
+        "label": "RAISE_ValueError",
+        "path": "point",
+        "reason": "3x guard: sum below 3 x lightest"
+      },
+      "B26": {
+        "expect": "FAIL_OSC",
+        "holds": true,
+        "label": "FAIL_OSC",
+        "path": "point",
+        "reason": null
+      },
+      "I32": {
+        "expect": "RAISE_ValueError",
+        "holds": true,
+        "label": "RAISE_ValueError",
+        "path": "interval",
+        "reason": "3x guard on lightest"
+      },
+      "I33": {
+        "expect": "FAIL_OSC",
+        "holds": true,
+        "label": "FAIL_OSC",
+        "path": "interval",
+        "reason": null
+      },
+      "I34": {
+        "expect": "RAISE_ValueError",
+        "holds": true,
+        "label": "RAISE_ValueError",
+        "path": "joint",
+        "reason": "3x guard on lightest_lo"
+      },
+      "I35": {
+        "expect": "FAIL_OSC",
+        "holds": true,
+        "label": "FAIL_OSC",
+        "path": "joint",
+        "reason": null
+      },
+      "I36": {
+        "expect": "FAIL_OSC",
+        "holds": true,
+        "label": "FAIL_OSC",
+        "path": "interval",
+        "reason": null
+      },
+      "I37": {
+        "expect": "FAIL_OSC",
+        "holds": true,
+        "label": "FAIL_OSC",
+        "path": "joint",
+        "reason": null
+      }
+    },
+    "windows": {
+      "I36": {
+        "guard_field": "lightest_eV",
+        "guard_mass_eV": "0.0225",
+        "in_window": true,
+        "no_raise": true,
+        "sum_hi_eV": "0.0800",
+        "sum_lo_eV": "0.0600"
+      },
+      "I37": {
+        "guard_field": "lightest_lo_eV",
+        "guard_mass_eV": "0.0225",
+        "in_window": true,
+        "no_raise": true,
+        "sum_hi_eV": "0.0800",
+        "sum_lo_eV": "0.0600"
+      }
+    }
+  },
+  "table_coverage": {
+    "reached_masses_not_in_box_edges_decimal": [
+      [
+        "NO",
+        "0.022500000000000000000000000003"
+      ],
+      [
+        "NO",
+        "0.0231"
+      ]
+    ]
+  }
+}
