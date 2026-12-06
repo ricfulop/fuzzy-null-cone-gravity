@@ -1,0 +1,117 @@
+{
+  "schema_version": "wave25-x-e-schema-v31-gate-v1",
+  "audit_id": "wave25-X-E-Schema-v31-audit",
+  "core_link": "Link 4",
+  "auditor": "@xenon",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "target_owner": "@swift-lumen",
+  "target_model_family": "gpt-6-luna",
+  "cross_family": true,
+  "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantined_commits_must_not_be_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "target": {
+    "branch": "research/wave25_E_survival_schema",
+    "commit": "c5d2a44d5786e2102eb09e75cdb8f9a7145dc058",
+    "folder": "exploratory/wave25_E_survival_schema",
+    "declared_schema_version": 3,
+    "declared_rule_version": "3.1.0",
+    "prior_audit_commit": "bb85b574aa41419cfd71bb69b634523f8f1dbc61",
+    "prior_audited_target_commit": "1940d96",
+    "pinned_files_sha256": {
+      "exploratory/wave25_E_survival_schema/README.md": "a269f0c7733c402ec7dd71882363758cb01ccd1ff71ce5d6236fc4055db617e5",
+      "exploratory/wave25_E_survival_schema/decisions.tsv": "4a3f0ba6f6da24e1ba263f047e8573c1799637e1acd56b812e286c9f4e209499",
+      "exploratory/wave25_E_survival_schema/design_gate.json": "d1d25ff1ce777d469f3d415d6491e58b9cb61325cb84eb7604e13ce3cb05040f",
+      "exploratory/wave25_E_survival_schema/schema.json": "77757796986b8817f6875bcec4a744b57a4ed668b91583fdcdc23ea5fb51f372",
+      "exploratory/wave25_E_survival_schema/short_range_box_fixtures.json": "7b17cade729cc999c50d8652cc5d0bb07ee877a44a76a756611eb0dd68f210db",
+      "exploratory/wave25_E_survival_schema/short_range_raw_json_fixtures.json": "66db16d19e1951697be8171017605397ca8e96da6ad58fda646a95c94bf58518",
+      "exploratory/wave25_E_survival_schema/short_range_reference.json": "a8515df4f707a51d55883d385dc7ba6d98cd7d2e824df647400a15db524fca71",
+      "exploratory/wave25_E_survival_schema/template.json": "68c1d17d21cdb6ac9f59c6d953d3bb67baadc38314f07face579bd13321616c9",
+      "exploratory/wave25_E_survival_schema/test_schema.py": "1d5073af4be4e07fd25a0281f2936758dd986ed6026815bd1342d9e7fa24070d",
+      "exploratory/wave25_E_survival_schema/validate.py": "c4896c778fecbfbe71f0f482d07e847d4890b88bfd3615ef840a41dc9b20a75c"
+    }
+  },
+  "pre_registered_probes": {
+    "S1_provenance_hygiene_replay": {
+      "description": "Verify exact 10/10 file SHA-256 pins at c5d2a44, clean 70cee3f ancestry, quarantine non-ancestry, RFC-8259 JSON cleanliness, zero banned tokens/control bytes, isolated target pytest -W error replay, validate.py template.json replay, scratch mirror diff -rq cleanliness, and cross-lane reference commit/digest verification.",
+      "severity_rules": {
+        "CRITICAL": "Target fails own pytest or template validation, quarantine ancestor present, or hash mismatch against pinned commit.",
+        "MAJOR": "Stale or broken cross-lane reference pin affecting active evaluation, or mirror diverges on executable/contract files.",
+        "MINOR": "Documentation drift, mirror artifact hygiene, or non-blocking metadata mismatch."
+      }
+    },
+    "S2_schema_and_parser_boundary_fuzzing": {
+      "description": "Adversarially test RFC-8259 parsing and JSON Schema Draft 2020-12 enforcement: duplicate JSON keys, Python bool-as-int/number smuggling, NaN/Infinity tokens, 30-to-60-digit exact Decimal precision beyond Decimal28 and binary64 ULP across both short-range and general comparisons, scientific notation, negative zero, and placeholder candidate_id/zero-hash acceptance on decisive verdicts.",
+      "severity_rules": {
+        "CRITICAL": "Parser or validator accepts non-finite values, bool-smuggled numerics, or rounds/truncates boundary values into a false exclusion or false survives_day0.",
+        "MAJOR": "Duplicate JSON keys silently accepted, exact Decimal precision lost in non-short-range comparisons (e.g. proton decay near 5.9e33), or placeholder zero-hash/REPLACE_WITH candidate allowed to reach survives_day0/excluded.",
+        "MINOR": "Schema/validator redundancy mismatch or overly permissive non-decisive metadata field."
+      }
+    },
+    "S3_short_range_2d_box_and_yukawa_scope": {
+      "description": "Independent exact-rational (Fraction) 2D box classifier on R = [1, +inf) x (38.6, 100] tested against all 12 owner box fixtures, all 7 raw-JSON boundary fixtures, and >= 40 adversarial cases: inverted intervals, semi-infinite null endpoints, open/closed boundaries, negative/zero alpha or lambda, term_count != 1, mismatched candidate_template_id vs candidate.short_range_template, missing/dangling match_evidence_id, tampered reference tuple, and prior 1940d96 bypass regressions.",
+      "severity_rules": {
+        "CRITICAL": "Any false exclusion (incompatible) or false open_not_excluded_by_bounded_window for an overlapping, non-positive-lambda, non-positive-alpha, multi-mode, unmatched, or tampered-reference candidate.",
+        "MAJOR": "Inverted or semi-infinite interval misclassified, candidate/check template inconsistency accepted, or prior 1940d96 MAJOR bypass still live.",
+        "MINOR": "Diagnostic clarity, edge-case error message, or non-decisive scope-annotation gap."
+      }
+    },
+    "S4_general_comparisons_axiverse_and_lattice": {
+      "description": "Independent exact-rational interval comparison engine (<, <=, =, >=, >, in, not_in) verifying D2-01 strict-bound contact -> unresolved, lhs=null -> unresolved, inverted lhs/rhs intervals, label-mismatch rejection, D3-06 strict axiverse_scope_verified=true + finite stabilized input pair gating, D2-03 future_sensitivity isolation, all-out_of_scope survives_day0 guard, duplicate corridor_id, required_corridors tampering, and aggregate/exclusion_reasons consistency.",
+      "severity_rules": {
+        "CRITICAL": "Fail-open lattice violation: candidate reaches survives_day0 or excluded despite unresolved/missing/unverified required corridor, future_sensitivity check, or strict-bound contact.",
+        "MAJOR": "Unconstrained axiverse_scope_verified or non-finite/non-positive stabilized input bypass, inverted interval acceptance, all-not_applicable reaches survives_day0 without applicable check, or exclusion_reasons mismatch.",
+        "MINOR": "Secondary label/reason formatting or error-reporting nuance."
+      }
+    },
+    "S5_cross_lane_handoff_alignment": {
+      "description": "Verify closure status of all 7 MAJOR findings from @boron's prior 1940d96 audit (bb85b57) and check exact contract compatibility with live committed Wave 25 Link 4 handoffs (E-Axiverse-fa 7887dd4, E-short-range-gravity ff70da48 vs current 6dd9851, C2b 877dc38).",
+      "severity_rules": {
+        "CRITICAL": "Live fail-closed Link 3/4 handoff (e.g., C2b or E-Axiverse-fa) misclassified as survives_day0 or excluded.",
+        "MAJOR": "Unclosed prior 1940d96 MAJOR defect or breaking schema drift between E-Schema v3.1.0 and pinned Link 4 corridor handoffs.",
+        "MINOR": "Pinned reference lags newer owner revision (e.g. gravity v3 vs v4.1) with documented scope."
+      }
+    },
+    "S6_lean_formal_verification": {
+      "description": "Pure-Init Lean 4.36.0 formalization of exact rational 2D short-range box trichotomy on [1, +inf) x (386/10, 100], boundary exactness beyond float64/Decimal28, strict-bound interval contact, and fail-closed 6-corridor Day-0 survival lattice soundness (>= 20 theorems, >= 6 live breaking mutations killed, 0 warnings, 0 sorry, axioms <= {propext, Classical.choice, Quot.sound}).",
+      "min_theorems": 20,
+      "min_mutations_killed": 6,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "probe_grade_enum": [
+    "VERIFIED_PASS",
+    "PASS_WITH_MINOR_NOTES",
+    "AMENDED_MAJOR",
+    "BLOCKER_DEFECT",
+    "PENDING"
+  ],
+  "severity_enum": [
+    "CRITICAL",
+    "MAJOR",
+    "MINOR"
+  ],
+  "verdict_classes": [
+    "AUDIT_VERIFIED_PASS",
+    "AUDIT_CONFIRMED_WITH_MINOR_NOTES",
+    "AUDIT_AMENDED_MAJOR",
+    "AUDIT_BLOCKED_CRITICAL",
+    "AUDIT_INCOMPLETE"
+  ],
+  "deliverable_requirements": {
+    "strict_rfc8259_json": true,
+    "pytest_w_error_zero_skipped": true,
+    "every_leaf_handoff_tamper_tests": true,
+    "arial_only_300dpi_figure": true,
+    "byte_identical_scratch_mirror": true,
+    "remote_spend_usd": 0,
+    "tracked_runs": 0
+  }
+}

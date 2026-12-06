@@ -1,0 +1,80 @@
+{
+  "schema_version": "wave25-x-e-schema-v31-lean-status-v1",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_file": "lean/ESchemaV31Audit.lean",
+  "lean_sha256": "44c00cb94d576cf9ef0adf6dea50633c30c718e4dda018899fe0e89c23bfcf99",
+  "compiled_clean": true,
+  "theorem_count": 22,
+  "theorem_names": [
+    "thm01_qLe_refl",
+    "thm02_qLt_irrefl",
+    "thm03_qLt_asymm",
+    "thm04_box_contained_not_disjoint",
+    "thm05_box_classify_disjoint_iff",
+    "thm06_box_classify_contained_iff",
+    "thm07_box_trichotomy_complete",
+    "thm08_open_lower_boundary_disjoint",
+    "thm09_closed_upper_boundary_contained",
+    "thm10_sub_unit_alpha_always_disjoint",
+    "thm11_just_above_38p6_contained",
+    "thm12_just_above_100_disjoint",
+    "thm13_straddle_partial_overlap",
+    "thm14_proton_decay_exact_gap",
+    "thm15_scale_distinct_for_all_positive_B",
+    "thm16_strict_lt_contact_unresolved",
+    "thm17_strict_gt_contact_unresolved",
+    "thm18_aggregate_survives_soundness",
+    "thm19_incompatible_forces_excluded",
+    "thm20_future_sensitivity_invariance",
+    "thm21_bounded_window_open_never_compatible",
+    "thm22_oos_escape_hatch_and_hardened_fix"
+  ],
+  "warning_count": 0,
+  "sorry_count": 0,
+  "native_decide_count": 0,
+  "axioms_used": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms_within_allowed": true,
+  "mutations_killed": 7,
+  "mutations_total": 7,
+  "mutations": [
+    {
+      "mutation_id": "M1_flip_open_boundary_38p6_to_contained",
+      "killed": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M2_flip_closed_upper_100_to_disjoint",
+      "killed": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M3_corrupt_sub_unit_alpha_to_contained",
+      "killed": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M4_corrupt_strict_lt_contact_to_satisfied",
+      "killed": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M5_corrupt_incompatible_to_survives",
+      "killed": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M6_corrupt_bounded_window_open_to_compatible",
+      "killed": true,
+      "exit_code": 1
+    },
+    {
+      "mutation_id": "M7_corrupt_hardened_oos_block_to_survives",
+      "killed": true,
+      "exit_code": 1
+    }
+  ]
+}

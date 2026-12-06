@@ -1,0 +1,288 @@
+{
+  "schema_version": "wave25-x-e-schema-v31-results-v1",
+  "target_commit": "c5d2a44d5786e2102eb09e75cdb8f9a7145dc058",
+  "S1_provenance_hygiene_replay": {
+    "pinned_files_matched": 10,
+    "pinned_files_total": 10,
+    "sha_mismatches": [],
+    "baseline_ancestor_rc": 0,
+    "quarantine_ancestor_rcs": {
+      "c3c4dca": 1,
+      "a0a5f68": 1,
+      "417c8be": 1
+    },
+    "banned_token_hits": [],
+    "control_byte_hits": [],
+    "mirror_source_diff_rc": 0,
+    "target_pytest_rc": 0,
+    "target_pytest_summary": "60 passed in 6.14s",
+    "validate_template_rc": 0,
+    "short_range_ref_git_pin_exact": true
+  },
+  "S2_schema_and_parser_boundary_fuzzing": {
+    "duplicate_json_key_rejected": true,
+    "nan_token_rejected": true,
+    "infinity_token_rejected": true,
+    "bool_smuggling_rejected": 5,
+    "bool_smuggling_total": 5,
+    "raw_json_decimal_lt_5p89999e33_exact": true,
+    "eq_proton_1e13_gap_false_compatible": true,
+    "eq_1e400_vs_2e400_false_compatible": true,
+    "eq_1e_350_vs_2e_350_false_compatible": true,
+    "float_38p6_gt_decimal_38p6_false_compatible": true,
+    "placeholder_zero_hash_reaches_survives_day0": true
+  },
+  "S3_short_range_2d_box_and_yukawa_scope": {
+    "owner_box_fixtures_matched": 12,
+    "owner_box_fixtures_total": 12,
+    "owner_box_details": [
+      {
+        "id": "large_alpha_short_range",
+        "alpha": [
+          "5",
+          "5"
+        ],
+        "range_um": [
+          "20",
+          "20"
+        ],
+        "exact_relation": "disjoint",
+        "expected_status": "open_not_excluded_by_bounded_window",
+        "target_matches_exact": true
+      },
+      {
+        "id": "large_alpha_in_window",
+        "alpha": [
+          "5",
+          "5"
+        ],
+        "range_um": [
+          "40",
+          "40"
+        ],
+        "exact_relation": "contained",
+        "expected_status": "incompatible",
+        "target_matches_exact": true
+      },
+      {
+        "id": "open_boundary_touch_only",
+        "alpha": [
+          "5",
+          "5"
+        ],
+        "range_um": [
+          "20",
+          "38.6"
+        ],
+        "exact_relation": "disjoint",
+        "expected_status": "open_not_excluded_by_bounded_window",
+        "target_matches_exact": true
+      },
+      {
+        "id": "open_boundary_point",
+        "alpha": [
+          "1",
+          "1"
+        ],
+        "range_um": [
+          "38.6",
+          "38.6"
+        ],
+        "exact_relation": "disjoint",
+        "expected_status": "open_not_excluded_by_bounded_window",
+        "target_matches_exact": true
+      },
+      {
+        "id": "open_boundary_straddle",
+        "alpha": [
+          "5",
+          "5"
+        ],
+        "range_um": [
+          "38.6",
+          "50"
+        ],
+        "exact_relation": "partial_overlap",
+        "expected_status": "unresolved",
+        "target_matches_exact": true
+      },
+      {
+        "id": "closed_upper_point",
+        "alpha": [
+          "1",
+          "1"
+        ],
+        "range_um": [
+          "100",
+          "100"
+        ],
+        "exact_relation": "contained",
+        "expected_status": "incompatible",
+        "target_matches_exact": true
+      },
+      {
+        "id": "closed_upper_touch_and_straddle",
+        "alpha": [
+          "1",
+          "1"
+        ],
+        "range_um": [
+          "100",
+          "120"
+        ],
+        "exact_relation": "partial_overlap",
+        "expected_status": "unresolved",
+        "target_matches_exact": true
+      },
+      {
+        "id": "above_use_window",
+        "alpha": [
+          "1",
+          "1"
+        ],
+        "range_um": [
+          "100.001",
+          "120"
+        ],
+        "exact_relation": "disjoint",
+        "expected_status": "open_not_excluded_by_bounded_window",
+        "target_matches_exact": true
+      },
+      {
+        "id": "weak_inside_wavelength_window",
+        "alpha": [
+          "0.01",
+          "0.01"
+        ],
+        "range_um": [
+          "50",
+          "50"
+        ],
+        "exact_relation": "disjoint",
+        "expected_status": "open_not_excluded_by_bounded_window",
+        "target_matches_exact": true
+      },
+      {
+        "id": "weak_box_alpha_touch",
+        "alpha": [
+          "0.99",
+          "1"
+        ],
+        "range_um": [
+          "50",
+          "50"
+        ],
+        "exact_relation": "partial_overlap",
+        "expected_status": "unresolved",
+        "target_matches_exact": true
+      },
+      {
+        "id": "closed_alpha_lower_box",
+        "alpha": [
+          "1",
+          "2"
+        ],
+        "range_um": [
+          "50",
+          "50"
+        ],
+        "exact_relation": "contained",
+        "expected_status": "incompatible",
+        "target_matches_exact": true
+      },
+      {
+        "id": "both_axes_straddle",
+        "alpha": [
+          "0.99",
+          "2"
+        ],
+        "range_um": [
+          "38.6",
+          "120"
+        ],
+        "exact_relation": "partial_overlap",
+        "expected_status": "unresolved",
+        "target_matches_exact": true
+      }
+    ],
+    "raw_json_fixtures_matched": 7,
+    "raw_json_fixtures_total": 7,
+    "raw_fixture_details": [
+      {
+        "id": "open_lower_endpoint",
+        "exact_relation": "partial_overlap",
+        "expected_status": "unresolved",
+        "target_matches_exact": true
+      },
+      {
+        "id": "just_inside_open_lower_endpoint",
+        "exact_relation": "contained",
+        "expected_status": "incompatible",
+        "target_matches_exact": true
+      },
+      {
+        "id": "closed_upper_endpoint",
+        "exact_relation": "contained",
+        "expected_status": "incompatible",
+        "target_matches_exact": true
+      },
+      {
+        "id": "upper_endpoint_rounding_would_exclude",
+        "exact_relation": "partial_overlap",
+        "expected_status": "unresolved",
+        "target_matches_exact": true
+      },
+      {
+        "id": "point_just_above_closed_upper_endpoint",
+        "exact_relation": "disjoint",
+        "expected_status": "open_not_excluded_by_bounded_window",
+        "target_matches_exact": true
+      },
+      {
+        "id": "strength_rounding_would_exclude",
+        "exact_relation": "partial_overlap",
+        "expected_status": "unresolved",
+        "target_matches_exact": true
+      },
+      {
+        "id": "point_just_below_unit_strength",
+        "exact_relation": "disjoint",
+        "expected_status": "open_not_excluded_by_bounded_window",
+        "target_matches_exact": true
+      }
+    ],
+    "extended_exact_box_cases_matched": 15,
+    "extended_exact_box_cases_total": 15,
+    "scope_and_reference_tampers_rejected": 8,
+    "scope_and_reference_tampers_total": 8,
+    "s3_f1_contradictory_repulsive_term_accepted": true,
+    "s3_f2_inverted_lambda_as_missing_prediction": true,
+    "s3_f2_negative_unbounded_lambda_as_partial_coverage": true
+  },
+  "S4_general_comparisons_axiverse_and_lattice": {
+    "comparison_exact_matches": 12,
+    "comparison_exact_total": 12,
+    "lattice_fail_closed_guards_passed": 6,
+    "lattice_fail_closed_guards_total": 6,
+    "s4_f1_in_box_alpha5_lambda50_oos_survives_day0": true,
+    "s4_f1_asymmetry_neg_alpha_oos_blocked": true,
+    "s4_f2_axiverse_uncoupled_param_accepted": true,
+    "s4_f3_proton_single_check_accepted": true
+  },
+  "S5_cross_lane_handoff_alignment": {
+    "prior_1940d96_target_A_majors_closed": {
+      "XE-M1_bounded_window_bypass": true,
+      "XE-M2_quantity_abs_alpha_bypass": true,
+      "XE-M3_separate_checks_false_exclusion": true,
+      "XAB-M1_construction_key_enforced": true,
+      "XE-M4_sixth_axiverse_slot_required": true
+    },
+    "prior_1940d96_majors_closed_count": 5,
+    "prior_1940d96_majors_total": 5,
+    "prior_1940d96_mirror_minor_closed": true,
+    "gravity_v3_vs_v41_box_endpoints_identical": true,
+    "gravity_v41_adds_gaussian_coverage_pct": true,
+    "reference_lags_v41_coverage_field": true,
+    "template_protocol_source_commit": "f1d4b6d"
+  }
+}
