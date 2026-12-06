@@ -1,0 +1,78 @@
+# W27-2A2 · Derivations, assumptions, and replay
+
+## Source and background inputs
+
+The predecessor's report, methods, and result were read before the compact computations. Their SHA-256 values are in the result. Its classical equations are identities on an invariant core of the infinite-dimensional Lorentzian doubleton tensored with finite compact matrices. In B the external projection is the momentum embedding, with $a_1^2=a_2^2=3\Omega^2/2$. In C the external projection is the position embedding, with normalization $r^2=\Omega^2/96$. Both C radii solve $2a^2-\Omega a+3\Omega^2/32=0$. The trace used for classical finite-rank variations in that work leaves the infinite-dimensional quantum trace and Pfaffian contour to be specified.
+
+We read the five primary PDFs through targeted page queries. The computations below use the determinant and local expansion of Steinacker and Manta–Steinacker–Tran. The rotating compact construction of Manta–Steinacker solves a different, time-dependent reduced problem. Its outlook leaves full one-loop background evolution and higher-spin decoupling open. [Steinacker, Eqs. (6.19)–(6.32)](https://www.alphaxiv.org/pdf/2303.08012?page=23) · [Manta–Steinacker–Tran, Eq. (3.49)](https://www.alphaxiv.org/pdf/2411.02598?page=21) · [Manta–Steinacker–Tran, higher-spin gap](https://www.alphaxiv.org/pdf/2411.02598?page=33) · [Manta–Steinacker, outlook](https://www.alphaxiv.org/pdf/2509.24753?page=28)
+
+## Exact determinant reduction and its analytic inputs
+
+Define $D_A=[X_A,\cdot]$, $\Box=D_A D^A$, and $F_{AB}=[X_A,X_B]$. In background Feynman gauge the undeformed vector operator is $B_0=\Box\,\mathbf1_{10}+2\operatorname{ad}(F^A{}_B)$ and the ghost operator is $C_0=\Box$. Before gauge fixing, the bosonic tree operator includes $-D^A D_B$. The signed soft action adds $m_B^2\mathbf1$ to the vector operator. The polarized action adds the direction-dependent mass and the variation of the Myers term. A variation $a$ gives $\delta_aD_A=\operatorname{ad}(a_A)$ and $\delta_a\Box=\{D_A,\operatorname{ad}(a^A)\}$. The mixed variation of $\Box$ is $\{\operatorname{ad}(a_A),\operatorname{ad}(b^A)\}$, and the flux variations are $\delta_a F_{AB}=[a_A,X_B]+[X_A,a_B]$ and $\delta_b\delta_a F_{AB}=[a_A,b_B]+[b_A,a_B]$.
+
+On any invertible regulated subspace, the one-loop addition to the exact tree bilinear is
+$$
+\delta_b\delta_a\Gamma=\sum_{L=B,C,Q^2} w_L
+\operatorname{Tr}\left(L^{-1}\delta_b\delta_a L-
+                L^{-1}\delta_b L\,L^{-1}\delta_a L\right),
+\qquad (w_B,w_C,w_{Q^2})=(1/2,-1,-1/4).
+$$
+The squared chiral operator records the squared determinant part. The first-order Pfaffian phase needs its own contour prescription. The source exchange is $U^\dagger K_{\rm red}^{-1} U$, with $U$ the stress-source vertex and $K_{\rm red}$ the Hessian on the constraints and gauge quotient at the corrected saddle. For a physical and eliminable block split $(P,Z)$ one needs $K_{PP}-K_{PZ}K_{ZZ}^{-1}K_{ZP}$ and the consistently reduced source. A compact-singlet external leg can contribute to the trace through nonsinglet internal propagators. The finite compact eigenvalues below determine exact parts of the internal propagators, and the external doubleton operator, zero-mode subtraction, state, and source are required to evaluate the two trace terms and this reduction. In particular, a heat moment at a classical stationary point provides no finite pole shift.
+
+## A · Undeformed compact factors
+
+Write each active compact coordinate as $a$ times a generator. On two equal spheres $\operatorname{End}(V_j)\simeq\bigoplus_{l=0}^{N-1} V_l$ with $N=2j+1$. If $x=l(l+1)+r(r+1)$, then $\Box_K/a^2=x$ and $\sum_{ij}\operatorname{ad}(iF_{ij})^2/a^4=2x$ using ordered pairs. The all-singlet term is omitted from the mixed ratio, since its flux vanishes. The round $SU(3)$ construction uses eight coordinate matrices. With four spacetime matrices only six compact slots are available. For the explicit six-coordinate realization we retain the off-diagonal $SU(3)$ generators on $\operatorname{Sym}^N\mathbf3$, with $N$ the representation level. The two dropped Cartan operators commute with the scalar Laplacian. On weight $(p,q)$ in the irrep $(k,k)$, $C_2=k(k+2)$ and $h^2=(p^2+pq+q^2)/3$. Therefore
+$$
+\Box_K/a^2=C_2-h^2,\qquad
+\sum_{ij}\operatorname{ad}(iF_{ij})^2/a^4=C_2+2h^2.
+$$
+The flux coefficients follow by summing the ordered commutators of the six root directions. This gives one copy of each root square and three copies of each Cartan square. The multiplicities of $(k,k)$ are the weight counts of $\operatorname{End}(\operatorname{Sym}^k\mathbf3)$ minus those of $\operatorname{End}(\operatorname{Sym}^{k-1}\mathbf3)$. The code also constructs the explicit monomial generator matrices and checks six double-commutator equations at each of the four levels. For both compact families the rigid tree compact equation is $2a^2 X_i$. The finite trace identity in the predecessor provides the corresponding rigid-product no-go at tree level.
+
+For $s=0$ in the loop and at leading mixed order, Eqs. (6.30)–(6.31) give $G_N^{-1}=a^2\rho^{-2}\sum C_\Lambda^2/(12\mu_\Lambda^2)$ in these units. Eq. (7.22) replaces the denominator by $\mu_\Lambda^2+m_s^2/a^2$ and weights by the fiber multiplicities in the stated approximation. These formulas explain the positive sign of the mixed contribution and where the unknown fiber and background data enter. The finite-dimensional trace does not evaluate the full relative determinant. The actual background can require rotating or loop-shifted compact coordinates that change the kernel.
+
+In the reduced local action of Steinacker Eq. (4.44), write $x=\omega^2$ and $q^2=\boldsymbol{k}^2$. The displayed factors are $(q^2-x)(x-bq^2+m^2)$ for $b=1/5$ (transverse) and $3/5$ (longitudinal), apart from an overall coefficient. Besides $x=q^2$ there is a second root $x=bq^2-m^2$. Its frequency squared is negative when $q^2<m^2/b$. At distinct roots the two simple inverse-kernel residues have opposite signs. A source contraction can cancel a root. Eq. (4.46) adds terms of the form $V_{00}+V_{01}x$ and discusses stabilization. Its example values do not specify these coefficients on either audited compact background. Thus neither the simple inverse factors nor the examples fix the physical source residues, the full list of non-Ricci-flat dispersions, the extra metric scalar, or the spin-3/4 sector. [Steinacker, Eqs. (4.44)–(4.46)](https://www.alphaxiv.org/pdf/2601.08031?page=27)
+
+For a universal flat massless exchange $T\cdot T'+cTT'$ the static nonrelativistic source has $h_{00}$ proportional to $1+c$ and $h_{ij}$ proportional to $-c\delta_{ij}$. So $\gamma=-c/(1+c)$. Set $c=-1/2+\epsilon$ and assume $1+2\epsilon>0$. Then $\gamma-1=-4\epsilon/(1+2\epsilon)$ and the frozen strict bound gives $-23/4000046<\epsilon<23/3999954$. Lean checks the cross-multiplied bounds, strict endpoint, determinant identity, and residue denominator signs. This control uses no IKKT spectra. The numerical tolerance in the frozen gate uses the uncertainty quoted in the Cassini measurement. [Cassini solar conjunction measurement](https://doi.org/10.1038/nature01997)
+
+## B · Signed soft-mass coefficients
+
+Write $\operatorname{Str}$ with weights $(1,-2,-1/2)$ for vector, ghost and squared chiral operators. The undeformed identity coefficient is $10-2-8=0$. The linear spin insertion is traceless and the quadratic vector and half-spin traces cancel. The extra signed bosonic insertion is a scalar in vector space. In a compact $(l,r)$ harmonic with multiplicity $d=(2l+1)(2r+1)$ and $\lambda=\tfrac32[l(l+1)+r(r+1)]$, this yields
+$$
+\operatorname{Str}(1)=0,\qquad
+\operatorname{Str}(M^2)/\Omega^2=-30d,\qquad
+\operatorname{Str}(M^4)/\Omega^4=(90-60\lambda)d.
+$$
+These are compact moments after factoring out the external scalar principal operator. External linear spin insertions have zero vector trace and their undeformed squares cancel algebraically. The replay checks the formulas by explicit angular momentum tensor matrices. The vector addition is $-2a_i^2\boldsymbol S\cdot\boldsymbol L$ and the squared spinor addition is $-2a_i^2\boldsymbol s\cdot\boldsymbol L$, with spin $1$ and $1/2$ respectively. The vector and chiral dimensions are checked harmonic by harmonic.
+
+At a common external four-dimensional local heat density $A_0t^{-2}$, the proper-time effective action is $-\frac12\int dt\ t^{-1}\operatorname{Str} e^{-tL}$. Per compact state the $t\Omega^2$ coefficient of the supertrace is $+30$, which yields $-15 A_0\Omega^2\Lambda^2$ for a proper-time cutoff $t\ge\Lambda^{-2}$. The $t^2\Omega^4$ compact coefficient is $(45-30\lambda)d$. Rescaling both compact factors by $e^z$ at fixed $\Omega$ and external data gives $\partial_z \lambda=2\lambda$. Therefore the radial derivative of the effective action contains $+30 A_0\Omega^4(\sum d\lambda)\log\Lambda^2$. Corrections from the external heat coefficient multiplying the leading mismatch are independent of the compact dilation in this rigid factorization. Thus the bare predecessor saddle has a nonzero UV radial tadpole under the stated four-dimensional heat prescription. This calculation requires a nonzero $A_0$ for the high-virtuality regime in question. Equality of $\Lambda$ with $\Lambda_{\rm NC}$ and the true doubleton heat asymptotics beyond a local symbol approximation remain unverified.
+
+Both determinants are invariant under constant central shifts of $X$. As a result the loop term has zero second derivative in the constant central compact directions under a regulator preserving that invariance. A spacetime-dependent compact trace field has nonzero $\operatorname{ad}(\varphi\otimes1)$; its self-energy at a physical pole requires the above resolvent integral. The inherited $-3\Omega^2$ is its bare term. It does not supply the one-loop shift, nor does the UV mismatch yield the sign of the Einstein term. The local cutoff obstruction is recorded without a claim about all stable continuations.
+
+## C · Polarized coefficients and continuation
+
+For Hartnoll–Liu Eq. (3), the action term is $i\Omega\Psi^T C\hat N\Psi/8$, $\hat N=-\Gamma^7\Gamma^8\Gamma^9$ in zero-based labels. The $1/2$ in the kinetic bilinear makes the Dirac insertion $i\Omega\hat N/4$. Eq. (42) independently fixes the normalization at $a=3\Omega/8$. A literal $+3i\Omega\Gamma^{789}/8$ bilinear with the same kinetic convention has the opposite orientation and triple insertion magnitude. We evaluate it separately and give the reverse-orientation variant in the data. [Hartnoll–Liu, Eq. (3)](https://www.alphaxiv.org/pdf/2409.18706?page=5) · [Hartnoll–Liu, Eq. (42)](https://www.alphaxiv.org/pdf/2409.18706?page=11)
+
+In units $\Omega=1$, let $x=l(l+1)$ and $k=a^2x$. The seven unpolarized components give $k+1/32$. The three vector components have operator $k+3/32+(a-2a^2)\boldsymbol S\cdot\boldsymbol L$ in background Feynman gauge. The ghost is $k$. The compact part of the squared fermion operator has eigenvalues $(a l+\mu)^2$ and $(-a(l+1)+\mu)^2$, with multiplicities $8(2l+2)$ and $8(2l)$. The published value is $\mu=1/4$. The literal requested orientation has $\mu=-3/4$. The compact Clifford volume anticommutes with the unpolarized Clifford directions, so the linear mass cross term is confined to the compact directions. The traces of single external Lorentz generators and their traces against the compact spin insertions vanish. The undeformed external quadratic flux contribution cancels between the vector and spin traces. This leaves the reported endomorphism moments and still requires the external heat density for a full determinant.
+
+The second mass-squared moment for the published block has constant contribution $7/32^2+3(3/32)^2-8(1/4)^4=1/512$ per compact state. Its coefficient of $x$ cancels. The identity and first mass-squared moments vanish. The resulting local logarithmic heat coefficient is $1/1024$ per compact state before the $-1/2$ and the external density in the effective action. This identity coefficient has zero compact radial derivative at fixed external density. It does not by itself destabilize either saddle. The compact singlet $l=0$ is included since it may tensor a noncentral spacetime mode, even when the total matrix algebra excludes the total center.
+
+For the compact tree Hessian at $l\ge 1$, the vector mode of total angular momentum $l$ is longitudinal along a compact gauge orbit. The two compact-transverse blocks have total angular momentum $l\pm1$. At $a/\Omega=1/8$ the lower block eigenvalue is $l(l-5)\Omega^2/64$ with multiplicity $2l-1$. The $l=1$ member is the radial direction and is independent of the external background gauge condition. At the larger radius Eq. (30) agrees with the positive compact Hessian on the transverse blocks after restoring its kinetic normalization. These are tree eigenvalues in a block with positive spatial target sign. The full loop Hessian may mix modes and change their masses. [Hartnoll–Liu, Eqs. (26)–(30)](https://www.alphaxiv.org/pdf/2409.18706?page=9)
+
+In the formal time continuation within the unpolarized seven, the bosonic polynomial has real coefficients in a Hermitian generator basis, including the real trace of the Myers term. The mixed-index Hessian is symmetric with respect to the Lorentz-sign trace pairing. For the formal Dirac operator on a common core one may take $\Gamma^0$ anti-Hermitian and $\Gamma^i$ Hermitian. Multiplication by $\Gamma^0$ on the left gives a formally Hermitian operator since the spatial Clifford matrices and $i\hat N$ anticommute with $\Gamma^0$. This algebraic check does not define a self-adjoint domain or a real supersymmetric Pfaffian contour for the saddle. The paper distinguishes its Euclidean matrix integral and its Euclidean bulk solution from a Lorentzian matrix integral. In particular its bulk Wick-rotation comment concerning an imaginary axion does not prove an obstruction for the matrix saddle. [Hartnoll–Liu, discussion](https://www.alphaxiv.org/pdf/2409.18706?page=32)
+
+## Evidence grade and reproducibility
+
+The classifier grades a branch only when the complete exact evidence for a pass or a certified hard failure is present. The noncompact Lorentzian resolvent integrals are open for all three. Exact positive mixed coefficients, a local-theory UV obstruction, and compact tree instability are recorded in their calculated scope. No fabricated spectrum was used. Link 1 is **WITHHELD**. The referenced W26-1 evaluator requires matched $M_s,M_{\rm KK},g_2,f_2,g_3,\beta,c_{R^2},c_{h\psi}$ under a flat-space weakly coupled dispersive setup. Its source was read and hashed. No evaluation was performed.
+
+From the checkout root, with the pinned Python dependencies in the track directory and Lean 4.36.0 available, run
+
+```sh
+cd exploratory/wave27_2A2_ikkt_1loop_gravity_ppn_hs_gap
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
+nice -n 19 python3 -m pytest -p no:cacheprovider -W error
+nice -n 19 python3 -W error verify_lean.py
+nice -n 19 python3 -W error reproduce.py --check
+```
+
+Use `W27_LEAN` to select a Lean executable outside the default installed path, and `W27_ARIAL` to select the local Arial font file. The replay generates JSON and both figures in a temporary directory, recompiles the Pure-Init certificate and its live false mutations, and compares the outputs byte for byte. The image replay depends on the installed Arial binary and rendering stack. The Lean certificate covers the discrete decision logic and the algebra written in the certificate. It does not verify the relative Lorentzian determinant, spectra or contours.
