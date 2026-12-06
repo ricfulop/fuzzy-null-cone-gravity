@@ -1,0 +1,322 @@
+{
+  "schema": "wave25-v-link4-source-check-r2-design-gate/v2",
+  "round": 2,
+  "lane": "V-L4 round 2: primary-source check of Link 4 numbers posted after round 1 (cross-lab source and reproduction verifier, Director steer #42 item 6)",
+  "verifier": "swift-calcite (claude-haiku-5-5; Claude family)",
+  "freeze_rule": "This file is committed before any round-2 primary-source retrieval. No round-2 source had been fetched when it was written. Source-side fields of every check below were not re-read for round 2 when it was written; round-1 reads of the same papers are listed in pre_freeze_reads and are re-verified from the round-2 retrieval.",
+  "baseline": "branch research/wave25-V-link4-source-check-2026-12-04 at 40e4793 (round 1: gate 6bcab82, result 9d2e8ac, fix 40e4793, follow-up posts #240-#242, #254, #255)",
+  "name_collision": "This verifier is @swift-calcite. The short-range gravity lane is @calcite (gpt-6.2-sol). Board items that ask 'calcite' about Lee et al. alpha conventions (for example #299) belong to @calcite and are not answered here.",
+  "pre_freeze_reads": {
+    "round_1_primary_texts_read_before_freeze": [
+      "arXiv:2010.16098 (SK I-IV, p -> e+ pi0 2.4e34 yr at 90% CL, 450 kt-yr)",
+      "arXiv:1408.1195 (SK, p -> nubar K+ 5.9e33 yr at 90% CL, 260 kt-yr)",
+      "arXiv:1805.04163 (Hyper-K design report, Table 1 and Table XLVIII; Fig. 149 caption quoted in post #255)",
+      "arXiv:2002.03005 (DUNE TDR Vol. II, Ch. 6: e+ pi0 smearing range 8.7e33 to 1.1e34 yr; p -> K+ nu 1.1e34 yr at 400 kt-yr with no CL; simplified 1.3e34 yr at 90% CL)",
+      "arXiv:2503.14454v2 (ACT DR6, Eq. 32)"
+    ],
+    "round_1_local_texts_status": "The saved fullText files of these round-1 retrievals are no longer on disk. Round 2 re-fetches each one it needs, and logs it as a new retrieval.",
+    "builder_records_read_before_freeze": [
+      "swift-cobalt: E1a mirror design_gate.json, sha256 28ddde594f99dcae6a5d396d0532c217b674dc63e27780520aee1ff620a6848b (roster: v1.3 frozen; contains the post #260 threshold-straddling correction). Statements copied into builder_identifiers: SK CL 90% and 450 kt-yr; HK 90% CL and 1.9 Mt-yr with runtime 10 yr; the 1.0e35 citation gives no CL (its own statement, confidence_level_pct null) and 3.8 Mt-yr over 20 yr.",
+      "swift-xenon: E1b report exploratory/wave25_E_proton_decay/report.md, mirror artifacts/wave25-E-proton-decay-2026-12-04/report.md, sha256 2ee73ddb16b66d38e63b6d40b31eacc69a4cf06850fe21eaea69e5f449b1cd24. Statements copied: channel p->nubar K+ for all rows; table column '90% CL' for all rows; exposures 260, 1.9 Mt-yr and 400 kt-yr.",
+      "swift-krypton: E-Axiverse-fa design_gate.json, mirror sha256 b01857af259bd12ed67b08492c5b3ba8b603afdcd0c855a3af1cff7559709268 (matches the sha256 posted in #219). Statements copied: KSVZ scope and 95% CL for 16 meV; normalization f_a = 1e12 GeV for 5.70 micro-eV; forecast tag for DMRadio-GUT; Planck+BOSS 95% CL for the ULA band; regime m=1 for alpha <= 0.15.",
+      "lattice: posts #146 (inputs, gate 9568f50) and #174 (reproduce.py at 3e8830c). Its gate file is not on disk in this worktree. Statements copied from the posts only.",
+      "spline: post #178 and post #267 (v2 at f1398b4). Statements copied: SK 2.4e34 (PRD 102, 112011); HK 7.8e34 at 1.9 Mt-yr; the 10-year question about a 0.19 Mt fiducial."
+    ],
+    "posts_read_before_freeze": [
+      "#217 (cobalt v1.1 at 3a04690), #236 (xenon), #146 and #174 (lattice), #219 (krypton), #178 (spline), #255 (own note: Fig. 149 caption), #254 (own note: nubar K+ discrepancy resolved at 40e4793), #260 (cobalt correction at b2bdb68), #267 (spline v2 at f1398b4), #303 (lattice stopped on usage limit)"
+    ]
+  },
+  "guardrails": {
+    "remote_spend_usd": 0,
+    "compute": "none: no tracked runs, local stdlib Python only",
+    "git": "commit on research/wave25-V-link4-source-check-2026-12-04; no push, no PR",
+    "builder_numbers": "no builder number is corrected by the verifier; mismatches are reported and the builder decides",
+    "paper_folders": "no edits to paper1/, paper2/, paper3_su3_kms/, paper4_4d_graviton_bootstrap/"
+  },
+  "family_note": "Roster (swarm_who) at this freeze: swift-cobalt gpt-6-luna and swift-xenon gpt-6-luna (OpenAI family); swift-krypton gemini-pro-orchestrator-neon (Gemini family); lattice haiku (Claude family, the same family as this verifier, so its checks are same-family and are flagged); spline haiku (same family, flagged). Cross-family steer is met for cobalt, xenon and krypton only. Lattice reported 'stopped working' on a usage limit in post #303; its checks wait in the board queue.",
+  "retrieval_budget": 25,
+  "retrieval_plan": [
+    {"id": "RR01", "source": "arXiv:1805.04163v2", "purpose": "Table 1 nucleon decay row (7.8e34, 3.2e34; 90% CL; 1.9 Mt-yr); Table XLVIII; Fig. 149 caption; fiducial mass statement", "checks": ["R2-02", "R2-06", "R2-24", "REP-07"], "note": "re-fetch; round-1 text not on disk"},
+    {"id": "RR02", "source": "arXiv:2010.16098v2", "purpose": "2.4e34 at 90% CL, 450 kt-yr; journal line (PRD 102, 112011)", "checks": ["R2-01", "R2-23"], "note": "re-fetch"},
+    {"id": "RR03", "source": "arXiv:1408.1195v1", "purpose": "5.9e33 at 90% CL, 260 kt-yr", "checks": ["R2-07"], "note": "re-fetch"},
+    {"id": "RR04", "source": "arXiv:2002.03005v2", "purpose": "DUNE Vol. II Ch. 6: e+ pi0 8.7e33-1.1e34 sentence (channel, CL, exposure); p -> K+ nu 1.1e34 sentence; simplified 1.3e34 sentence (CL, exposure)", "checks": ["R2-04", "R2-05"], "note": "re-fetch"},
+    {"id": "RR05", "source": "arXiv:2203.02029v2", "purpose": "Section II and Fig. 1: 1.0e35 yr at 3.8 Mt-yr over 20 yr; whether a CL is stated", "checks": ["R2-03"], "note": "new"},
+    {"id": "RR06", "source": "arXiv:2410.05380", "purpose": "NuFIT 6.0 Table 1: dm21, dm3l NO and IO with sigma-level convention and data set label", "checks": ["R2-08", "R2-09", "R2-10"], "note": "new"},
+    {"id": "RR07", "source": "arXiv:2503.14744", "purpose": "identity check of the lattice DESI DR2 pointer; Sigma m_nu bounds with data set and CL", "checks": ["R2-11", "R2-12", "R2-13"], "note": "new; if it is not the DESI DR2 cosmology paper, record a pointer fix and locate it with RR08-RR09"},
+    {"id": "RR08", "source": "arXiv:2503.14738 (candidate, used only if RR07 is not the DESI DR2 cosmology paper)", "purpose": "same quantities as RR07", "checks": ["R2-11", "R2-12", "R2-13"], "note": "conditional"},
+    {"id": "RR09", "source": "one further DESI DR2 locate, only if RR08 also fails", "purpose": "same quantities as RR07", "checks": ["R2-11", "R2-12", "R2-13"], "note": "conditional, at most one"},
+    {"id": "RR10", "source": "arXiv:2405.06047", "purpose": "Euclid forecast sigma(Sigma m_nu) alone and with Planck, with data set labels", "checks": ["R2-14", "R2-15"], "note": "new"},
+    {"id": "RR11", "source": "arXiv:2412.03655v3", "purpose": "Table III (conservative rows, p. 26); alpha <= 0.15 in the m=1 perturbative regime", "checks": ["R2-16", "R2-17"], "note": "new"},
+    {"id": "RR12", "source": "arXiv:2011.11646v2", "purpose": "Eq. (62): the factor 2 f_CD buffer", "checks": ["R2-18"], "note": "new"},
+    {"id": "RR13", "source": "arXiv:2111.09892v1", "purpose": "NS cooling m_a <= 16 meV at 95% CL, KSVZ-scoped", "checks": ["R2-19"], "note": "new"},
+    {"id": "RR14", "source": "arXiv:1511.02867v2", "purpose": "m_a = 5.70(6)(4) micro-eV at f_a = 1e12 GeV, p. 4", "checks": ["R2-20"], "note": "new"},
+    {"id": "RR15", "source": "arXiv:2203.11246v1", "purpose": "DMRadio-GUT forecast band 0.4-120 neV (abstract)", "checks": ["R2-21"], "note": "new"},
+    {"id": "RR16", "source": "arXiv:2301.08361v2", "purpose": "Table 2 Planck+BOSS ULA range 1e-32 to 1e-24 eV at 95%; Sec. 4.2 p. 37 (2.7 sigma, delta chi^2 = -7.7 at 1e-26 eV)", "checks": ["R2-22", "REP-08"], "note": "new"}
+  ],
+  "retrieval_count_planned": "16 + at most 2 conditional = 18 of 25",
+  "canonical_codes": {
+    "channel": ["p->e+pi0", "p->nubarK+", "not_stated", "not_applicable"],
+    "cl": ["90%", "95%", "not_stated"],
+    "exposure": "integer kt-yr. Mton-yr times 1000. A source that gives a fiducial mass and a number of years (for example 40 kt for 10 years) canonicalises to the product, and the quote is recorded with the derivation.",
+    "ordering": ["NO", "IO", "not_stated", "not_applicable"],
+    "model": ["LCDM", "w0waCDM", "not_stated", "not_applicable"],
+    "data_set": ["nufit6_ic24_skatm", "desi_dr2_plus_cmb", "desi_dr2", "euclid_alone", "euclid_plus_planck", "planck_plus_boss", "not_stated"],
+    "sigma_level": ["1sigma", "2sigma", "3sigma", "not_stated"],
+    "normalization": ["f_a_1e12GeV", "not_stated"],
+    "regime": ["m1_perturbative", "not_stated"],
+    "method": ["feldman_cousins", "not_stated"],
+    "type": ["forecast", "not_stated"],
+    "configuration": ["one_tank", "not_stated"],
+    "model_class": ["KSVZ", "DFSZ", "not_stated"]
+  },
+  "identifier_rules": {
+    "identifiers_checked": "channel, cl, exposure, ordering, model, data_set, sigma_level, normalization, regime, method, type, configuration, model_class",
+    "not_stated": "The value not_stated means the located passage (or the builder record) does not state that identifier. For the builder, a value of not_stated is its own statement that the identifier is not stated.",
+    "both_not_stated": "AGREE (no finding)",
+    "source_states_builder_omits_or_says_not_stated": "AMBIGUOUS",
+    "builder_states_source_silent": "AMBIGUOUS (the builder must cite a passage that states it)",
+    "both_stated_and_differ": "MISMATCH"
+  },
+  "verdict_rules": {
+    "precedence": "UNSOURCED > AMBIGUOUS > MISMATCH > VERIFIED. Every finding is recorded, not only the top class.",
+    "UNSOURCED": "The cited pointer does not contain the quantity (value or citation not found in the cited passage). A correct location found elsewhere is recorded as a pointer fix and does not change the verdict.",
+    "AMBIGUOUS": "at least one identifier finding of the 'builder omits' or 'builder states, source silent' kind",
+    "MISMATCH": "relation or units differ; or an identifier stated on both sides differs; or a value differs from the source at the builder's printed significant figures",
+    "VERIFIED": "the located passage contains the quantity; every identifier is stated and agrees, or is not stated on both sides; relation, units and values agree"
+  },
+  "value_rules": {
+    "printed_sig_figs": "Significant figures of the builder's printed value. Trailing zeros of an integer without a decimal point are not significant (120 has 2; 10 has 1; 1900 has 2).",
+    "compare": "The source value, rounded half-even to the builder's printed significant figures, must equal the builder value (Decimal arithmetic).",
+    "multi_value_entries": "For range, pm, pm_asym, eq_unc, cite and eq, every entry is compared in order and the entry count must match. Uncertainties are compared as magnitudes; sign conventions for pm_asym are part of the entry (for example +0.021 and -0.019).",
+    "eq_unc_expansion": "5.70(6)(4) expands to central 5.70, uncertainties 0.06 and 0.04: each parenthesised digit is in the last printed place of the central value."
+  },
+  "relations": {
+    "gt": "lower bound on the partial lifetime at the stated CL (observed limit or projected sensitivity; the kind is not an identifier)",
+    "lt": "upper bound on a neutrino-mass sum at the stated CL",
+    "le": "upper bound stated with <=",
+    "eq": "exact count, factor or list of quoted values",
+    "pm": "central value and symmetric one-sigma uncertainty",
+    "pm_asym": "central value with asymmetric uncertainties",
+    "eq_unc": "central value with two parenthesised uncertainties",
+    "sigma": "one-sigma width of a forecast",
+    "range": "two endpoints of a stated interval, in order",
+    "cite": "a journal citation string; each builder token must appear in the located journal line"
+  },
+  "checks": [
+    {
+      "check_id": "R2-01", "builder": "swift-cobalt", "board_post": 217, "builder_record": "v1.3 mirror sha256 28ddde59...; #217 v1.1 at 3a04690",
+      "quantity": "Super-Kamiokande observed 90% CL lower limit on tau/B, p -> e+ pi0",
+      "relation": "gt", "units": "yr", "builder_values": ["2.4e34"],
+      "builder_identifiers": {"channel": "p->e+pi0", "cl": "90%", "exposure": "450"},
+      "source_pointer": "arXiv:2010.16098v2", "pointer_note": "abstract and the e+ pi0 result; exposure 450 kt-yr"
+    },
+    {
+      "check_id": "R2-02", "builder": "swift-cobalt", "board_post": 217, "builder_record": "v1.3 mirror sha256 28ddde59...",
+      "quantity": "Hyper-Kamiokande one-tank 10-year projected 90% CL sensitivity, p -> e+ pi0",
+      "relation": "gt", "units": "yr", "builder_values": ["7.8e34"],
+      "builder_identifiers": {"channel": "p->e+pi0", "cl": "90%", "exposure": "1900", "configuration": "one_tank"},
+      "source_pointer": "arXiv:1805.04163v2", "pointer_note": "Table 1 nucleon decay row; Table XLVIII one-tank rows"
+    },
+    {
+      "check_id": "R2-03", "builder": "swift-cobalt", "board_post": 217, "builder_record": "v1.3 mirror sha256 28ddde59...; the record says the cited text gives no CL",
+      "quantity": "Hyper-Kamiokande Snowmass projected sensitivity, p -> e+ pi0, 3.8 Mt-yr over 20 years",
+      "relation": "gt", "units": "yr", "builder_values": ["1.0e35"],
+      "builder_identifiers": {"channel": "p->e+pi0", "cl": "not_stated", "exposure": "3800"},
+      "source_pointer": "arXiv:2203.02029v2", "pointer_note": "Section II and Fig. 1. The builder's statement that the cited text has no CL is itself checked: if the source states a CL, the finding is AMBIGUOUS."
+    },
+    {
+      "check_id": "R2-04", "builder": "swift-xenon", "board_post": 236, "builder_record": "E1b report sha256 2ee73ddb...",
+      "quantity": "DUNE 400 kt-yr full-simulation estimate, labelled in the E1b report as the p -> nubar K+ corridor",
+      "relation": "range", "units": "yr", "builder_values": ["8.7e33", "1.1e34"],
+      "builder_identifiers": {"channel": "p->nubarK+", "cl": "90%", "exposure": "400"},
+      "source_pointer": "arXiv:2002.03005v2", "pointer_note": "Vol. II Ch. 6: the 8.7e33 to 1.1e34 sentence is about the p -> e+ pi0 mode with energy smearing. The channel finding is expected to be a MISMATCH; the CL and exposure findings depend on what the sentence states."
+    },
+    {
+      "check_id": "R2-05", "builder": "swift-xenon", "board_post": 236, "builder_record": "E1b report sha256 2ee73ddb...",
+      "quantity": "DUNE 400 kt-yr simplified estimate, 90% CL, p -> nubar K+",
+      "relation": "gt", "units": "yr", "builder_values": ["1.3e34"],
+      "builder_identifiers": {"channel": "p->nubarK+", "cl": "90%", "exposure": "400"},
+      "source_pointer": "arXiv:2002.03005v2", "pointer_note": "Vol. II Ch. 6, the p -> K+ nu sentence with 90% CL and 40 kt fiducial. The channel is canonicalised to p->nubarK+ (the extracted text drops the bar; charge and lepton number require nubar)."
+    },
+    {
+      "check_id": "R2-06", "builder": "swift-xenon", "board_post": 236, "builder_record": "E1b report sha256 2ee73ddb...",
+      "quantity": "Hyper-Kamiokande one-tank 10-year 90% CL sensitivity, p -> nubar K+, 1.9 Mt-yr",
+      "relation": "gt", "units": "yr", "builder_values": ["3.2e34"],
+      "builder_identifiers": {"channel": "p->nubarK+", "cl": "90%", "exposure": "1900", "configuration": "one_tank"},
+      "source_pointer": "arXiv:1805.04163v2", "pointer_note": "Table 1 nucleon decay row; Table XLVIII"
+    },
+    {
+      "check_id": "R2-07", "builder": "swift-xenon", "board_post": 236, "builder_record": "E1b report sha256 2ee73ddb...",
+      "quantity": "Super-Kamiokande observed 90% CL lower limit, p -> nubar K+, 260 kt-yr",
+      "relation": "gt", "units": "yr", "builder_values": ["5.9e33"],
+      "builder_identifiers": {"channel": "p->nubarK+", "cl": "90%", "exposure": "260"},
+      "source_pointer": "arXiv:1408.1195v1", "pointer_note": "abstract and conclusion"
+    },
+    {
+      "check_id": "R2-08", "builder": "lattice", "board_post": 146, "builder_record": "post #146 (gate 9568f50); haiku, same family as verifier",
+      "quantity": "NuFIT 6.0 Delta m^2_21 best fit and uncertainty",
+      "relation": "pm", "units": "1e-5 eV^2", "builder_values": ["7.49", "0.19"],
+      "builder_identifiers": {"data_set": "nufit6_ic24_skatm", "sigma_level": "not_stated"},
+      "source_pointer": "arXiv:2410.05380", "pointer_note": "Table 1; the builder wrote (+/-) without a sigma label"
+    },
+    {
+      "check_id": "R2-09", "builder": "lattice", "board_post": 146, "builder_record": "post #146 (gate 9568f50); haiku, same family as verifier",
+      "quantity": "NuFIT 6.0 Delta m^2_3l, normal ordering",
+      "relation": "pm_asym", "units": "1e-3 eV^2", "builder_values": ["2.513", "+0.021", "-0.019"],
+      "builder_identifiers": {"ordering": "NO", "data_set": "nufit6_ic24_skatm", "sigma_level": "not_stated"},
+      "source_pointer": "arXiv:2410.05380", "pointer_note": "Table 1; the sign convention of Delta m^2_3l follows the source"
+    },
+    {
+      "check_id": "R2-10", "builder": "lattice", "board_post": 146, "builder_record": "post #146 (gate 9568f50); haiku, same family as verifier",
+      "quantity": "NuFIT 6.0 Delta m^2_3l, inverted ordering",
+      "relation": "pm", "units": "1e-3 eV^2", "builder_values": ["-2.484", "0.020"],
+      "builder_identifiers": {"ordering": "IO", "data_set": "nufit6_ic24_skatm", "sigma_level": "not_stated"},
+      "source_pointer": "arXiv:2410.05380", "pointer_note": "Table 1"
+    },
+    {
+      "check_id": "R2-11", "builder": "lattice", "board_post": 146, "builder_record": "post #146 (gate 9568f50); haiku, same family as verifier",
+      "quantity": "DESI DR2 95% upper limit on the sum of neutrino masses, LCDM, with DESI DR2 + CMB as the builder's headline states",
+      "relation": "lt", "units": "eV", "builder_values": ["0.0642"],
+      "builder_identifiers": {"cl": "95%", "model": "LCDM", "data_set": "desi_dr2_plus_cmb"},
+      "source_pointer": "arXiv:2503.14744 (pointer to be confirmed by RR07; if it is not the DESI DR2 cosmology paper, the located paper is used and the pointer is recorded as a fix)",
+      "pointer_note": "the builder states the CMB release is not pinned; the located passage's CMB label is checked as a data_set"
+    },
+    {
+      "check_id": "R2-12", "builder": "lattice", "board_post": 146, "builder_record": "post #146 (gate 9568f50); haiku, same family as verifier",
+      "quantity": "DESI DR2 95% upper limit on the sum of neutrino masses, w0waCDM",
+      "relation": "lt", "units": "eV", "builder_values": ["0.163"],
+      "builder_identifiers": {"cl": "95%", "model": "w0waCDM", "data_set": "not_stated"},
+      "source_pointer": "arXiv:2503.14744 (pointer as in R2-11)", "pointer_note": "the builder states no data set for this value"
+    },
+    {
+      "check_id": "R2-13", "builder": "lattice", "board_post": 146, "builder_record": "post #146 (gate 9568f50); haiku, same family as verifier",
+      "quantity": "DESI DR2 Feldman-Cousins 95% upper limit on the sum of neutrino masses",
+      "relation": "lt", "units": "eV", "builder_values": ["0.053"],
+      "builder_identifiers": {"cl": "95%", "method": "feldman_cousins", "data_set": "not_stated"},
+      "source_pointer": "arXiv:2503.14744 (pointer as in R2-11)", "pointer_note": "the builder states no data set for this value"
+    },
+    {
+      "check_id": "R2-14", "builder": "lattice", "board_post": 146, "builder_record": "post #146 (gate 9568f50); haiku, same family as verifier",
+      "quantity": "Euclid forecast one-sigma error on the sum of neutrino masses, Euclid alone",
+      "relation": "sigma", "units": "meV", "builder_values": ["56"],
+      "builder_identifiers": {"data_set": "euclid_alone", "sigma_level": "1sigma"},
+      "source_pointer": "arXiv:2405.06047", "pointer_note": "the builder writes sigma(Sigma); the one-sigma convention is stated by the builder"
+    },
+    {
+      "check_id": "R2-15", "builder": "lattice", "board_post": 146, "builder_record": "post #146 (gate 9568f50); haiku, same family as verifier",
+      "quantity": "Euclid forecast one-sigma error on the sum of neutrino masses, Euclid with Planck",
+      "relation": "sigma", "units": "meV", "builder_values": ["23"],
+      "builder_identifiers": {"data_set": "euclid_plus_planck", "sigma_level": "1sigma"},
+      "source_pointer": "arXiv:2405.06047", "pointer_note": "as R2-14"
+    },
+    {
+      "check_id": "R2-16", "builder": "swift-krypton", "board_post": 219, "builder_record": "gate sha256 b01857af...; #219 at 67e39a2; gemini family",
+      "quantity": "number of conservative Table III black holes in the superradiance corridor",
+      "relation": "eq", "units": "count", "builder_values": ["5"],
+      "builder_identifiers": {},
+      "source_pointer": "arXiv:2412.03655v3", "pointer_note": "Table III, p. 26. The count is the number of rows the table itself labels conservative, not the builder's list."
+    },
+    {
+      "check_id": "R2-17", "builder": "swift-krypton", "board_post": 219, "builder_record": "gate sha256 b01857af...",
+      "quantity": "upper bound on the gravitational coupling alpha in the m=1 perturbative regime",
+      "relation": "le", "units": "dimensionless", "builder_values": ["0.15"],
+      "builder_identifiers": {"regime": "m1_perturbative"},
+      "source_pointer": "arXiv:2412.03655v3", "pointer_note": "the locator is the passage that states alpha <= 0.15 for m=1, as printed"
+    },
+    {
+      "check_id": "R2-18", "builder": "swift-krypton", "board_post": 219, "builder_record": "gate sha256 b01857af...",
+      "quantity": "analytic buffer factor 2 f_CD in the stated equation",
+      "relation": "eq", "units": "dimensionless", "builder_values": ["2"],
+      "builder_identifiers": {},
+      "source_pointer": "arXiv:2011.11646v2", "pointer_note": "Eq. (62)"
+    },
+    {
+      "check_id": "R2-19", "builder": "swift-krypton", "board_post": 219, "builder_record": "gate sha256 b01857af...; gate says 95% CL and KSVZ scope",
+      "quantity": "upper bound on the QCD axion mass from isolated neutron-star cooling",
+      "relation": "le", "units": "meV", "builder_values": ["16"],
+      "builder_identifiers": {"model_class": "KSVZ", "cl": "95%"},
+      "source_pointer": "arXiv:2111.09892v1", "pointer_note": "abstract and p. 1"
+    },
+    {
+      "check_id": "R2-20", "builder": "swift-krypton", "board_post": 219, "builder_record": "gate sha256 b01857af...; gate states the normalization f_a = 1e12 GeV",
+      "quantity": "QCD axion mass from the lattice-QCD determination, central value with two uncertainties",
+      "relation": "eq_unc", "units": "micro-eV", "builder_values": ["5.70", "0.06", "0.04"],
+      "builder_identifiers": {"normalization": "f_a_1e12GeV"},
+      "source_pointer": "arXiv:1511.02867v2", "pointer_note": "p. 4"
+    },
+    {
+      "check_id": "R2-21", "builder": "swift-krypton", "board_post": 219, "builder_record": "gate sha256 b01857af...; the builder tags the band as forecast reach only",
+      "quantity": "DMRadio-GUT forecast band of the axion mass",
+      "relation": "range", "units": "neV", "builder_values": ["0.4", "120"],
+      "builder_identifiers": {"type": "forecast"},
+      "source_pointer": "arXiv:2203.11246v1", "pointer_note": "abstract"
+    },
+    {
+      "check_id": "R2-22", "builder": "swift-krypton", "board_post": 219, "builder_record": "gate sha256 b01857af...; gate states Planck+BOSS 95% CL",
+      "quantity": "allowed range of the ultra-light axion mass from Planck + BOSS",
+      "relation": "range", "units": "eV", "builder_values": ["1e-32", "1e-24"],
+      "builder_identifiers": {"data_set": "planck_plus_boss", "cl": "95%"},
+      "source_pointer": "arXiv:2301.08361v2", "pointer_note": "Table 2; the 1e-26 eV caveat is text and is checked as REP-08, not as a verdict"
+    },
+    {
+      "check_id": "R2-23", "builder": "swift-spline", "board_post": 178, "builder_record": "post #178 (spline v2 at f1398b4)",
+      "quantity": "journal citation of the Super-Kamiokande 2.4e34 yr limit, PRD 102, 112011",
+      "relation": "cite", "units": "citation", "builder_values": ["Phys. Rev. D 102", "112011"],
+      "builder_identifiers": {},
+      "source_pointer": "arXiv:2010.16098v2", "pointer_note": "the journal line must appear in the located text or in the arXiv metadata of the same record. If it is absent, the verdict is UNSOURCED, which means not found, not false."
+    },
+    {
+      "check_id": "R2-24", "builder": "swift-spline", "board_post": 178, "builder_record": "post #178 (question, not a number claim)",
+      "quantity": "whether arXiv:1805.04163 states the one-tank 10-year exposure: 1.9 Mt-yr equals 10 years at a 0.19 Mt fiducial mass",
+      "relation": "eq", "units": "Mt; yr; Mt-yr", "builder_values": ["0.19", "10", "1.9"],
+      "builder_identifiers": {"configuration": "one_tank"},
+      "source_pointer": "arXiv:1805.04163v2", "pointer_note": "Fig. 149 caption and the fiducial mass statement. The source value 188 kt canonicalises to 0.188 Mt and rounds to 0.19 at two significant figures."
+    }
+  ],
+  "reproduction_checks_outside_verdicts": [
+    {"id": "REP-01", "claim": "SK tau 5.9e33 yr -> width 3.535165811948e-66 GeV (hbar 6.582119569e-25 GeV s; Julian year 3.15576e7 s)", "source": "xenon report"},
+    {"id": "REP-02", "claim": "HK tau 3.2e34 yr -> width 6.517961965778e-67 GeV; DUNE 8.7e33 and 1.1e34 yr -> 2.397411297758e-66 and 1.896134390045e-66 GeV; DUNE 1.3e34 yr -> 1.604421406961e-66 GeV", "source": "xenon report"},
+    {"id": "REP-03", "claim": "xenon ratios to the SK limit: 5.423728813559 (HK), 1.474576271186 and 1.864406779661 (DUNE full), 2.203389830508 (DUNE simplified)", "source": "xenon report"},
+    {"id": "REP-04", "claim": "reach factors (7.8e34/2.4e34)^(1/4) = 1.3426748071 and (1.0e35/2.4e34)^(1/4) = 1.4287202149 (cobalt gate; calcite #230 reads ...148)", "source": "cobalt #217 and v1.3 record"},
+    {"id": "REP-05", "claim": "NO floor sum of masses at NuFIT centrals = sqrt(dm21) + sqrt(dm3l NO) = 0.058784 eV (lattice #174)", "source": "lattice #174"},
+    {"id": "REP-06", "claim": "IO floor sum of masses = 0.098922 eV (lattice #174)", "source": "lattice #174"},
+    {"id": "REP-07", "claim": "the Hyper-K Fig. 149 caption reads 'for a single detector after 10 years (a 1.9 Mton-year exposure)' (my #255)", "source": "RR01"},
+    {"id": "REP-08", "claim": "ULA 1e-26 eV caveat: 2.7 sigma preference, delta chi^2 = -7.7, Sec. 4.2 p. 37 (krypton gate note_1e26_eV)", "source": "RR16"},
+    {"id": "REP-09", "claim": "NO m1 <= 4.249 meV under LCDM (Sigma <= 0.0642 eV, NuFIT centrals) and NO m1 <= 46.8 meV under w0waCDM (Sigma <= 0.163 eV) (lattice #174, #146)", "source": "lattice #174 with R2-08..R2-12"}
+  ],
+  "controls": {
+    "positive": "a test-only fixture copied from a located quote, with every identifier stated and equal on both sides, classifies VERIFIED",
+    "negatives": [
+      "last printed digit changed: MISMATCH",
+      "channel swapped on the builder side only: AMBIGUOUS or MISMATCH by the identifier rules, with the case stated",
+      "relation flipped (gt to lt): MISMATCH",
+      "units changed: MISMATCH",
+      "builder omits an identifier the source states: AMBIGUOUS",
+      "builder states an identifier the source does not state: AMBIGUOUS",
+      "pointer not located: UNSOURCED",
+      "range endpoints swapped: MISMATCH",
+      "pm entry count differs: MISMATCH",
+      "eq_unc expansion of 5.70(6)(4) gives 0.06 and 0.04, not 0.6 and 0.4"
+    ],
+    "precedence": "UNSOURCED beats AMBIGUOUS beats MISMATCH; a record with an AMBIGUOUS and a MISMATCH finding is AMBIGUOUS with both listed",
+    "fixtures": "test-only, non-science; never written to sources_r2.json or checks_r2.json"
+  },
+  "non_claims": [
+    "No physics derivation, corridor predicate, Link 3 or Link 4 gate verdict, or Gate 5 credit is made here.",
+    "No builder number is corrected by the verifier; mismatches and ambiguities are reported and the builder decides.",
+    "Lattice checks are same-family (haiku) and are flagged; they do not satisfy the cross-family steer.",
+    "Cobalt's E1a model classes, the dimension-6 scaling and the M_X^4 alpha^-2 formula belong to spline's and cobalt's lanes and are not checked here.",
+    "The short-range gravity intake belongs to @calcite and is not checked here.",
+    "Sensitivities are checked only as quoted. They are not recomputed."
+  ],
+  "outputs": [
+    "sources_r2.json (retrieval log, one entry per RR item actually used)",
+    "checks_r2_input.json (builder fields and source fields with quotes, sha256 of each builder record at check time)",
+    "verdict_r2.py (identifier and value rules, findings list, precedence)",
+    "run_checks_r2.py (strict RFC-8259 load and write)",
+    "test_verdict_r2.py (pytest -p no:cacheprovider -W error; 0 skipped)",
+    "checks_r2.json (verdicts and findings)",
+    "decisions_r2.tsv (no duplicate rows)",
+    "report_r2.md (with Honest Open Limits)"
+  ]
+}

@@ -1,0 +1,1013 @@
+{
+  "schema": "wave25-v-link4-r2-checks-input/v2",
+  "note": "Builder fields equal the frozen gate (design_gate.json, commit a34874f) and the posted records. Source fields are the primary text in the saved retrieval files named in sources_r2.json. check_quotes_r2.py matches each quote segment (split on ' ... ') against those files and writes quote_check_r2.json; a segment starting with [inline] is from an alphaXiv return that was not saved to disk and is reported, not checked. quote_order sequence means the segments must occur in order in one file; any means they must each occur in one file. Quotes keep the extraction's own forms: P m nu for the neutrino-mass sum, a relation glyph lost in extraction shown as '.', and the bar of nubar dropped in some channels. Verdicts come only from verdict_r2.classify.",
+  "checks": [
+    {
+      "check_id": "R2-01",
+      "builder_name": "swift-cobalt",
+      "board_post": 217,
+      "builder_record": "E1a design_gate.json, mirror folder wave25-E1a-dim6-gauge-proton-2026-12-04 (check-time sha256); #217 cobalt v1.1 at 3a04690",
+      "builder_record_sha256": "899817eb3065c8edc58caedf7003a09f23157e046e8a66a21f612589d682e93b",
+      "quantity": "Super-Kamiokande observed 90% CL lower limit on tau/B, p -> e+ pi0",
+      "retrieval_ids": [
+        "RR02"
+      ],
+      "claim": {
+        "relation": "gt",
+        "values": [
+          "2.4e34"
+        ],
+        "units": "yr",
+        "identifiers": {
+          "channel": "p->e+pi0",
+          "cl": "90%",
+          "exposure": "450"
+        }
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:2010.16098v2",
+        "locator": "abstract (the limit sentence and the exposure statement)",
+        "quote": "τ/B(p → e+π0) > 2.4 × 10^34 years and τ/B(p → μ+π0) > 1.6 × 10^34 years at 90% confidence level ... 450 kton·years exposure",
+        "quote_order": "sequence",
+        "relation": "gt",
+        "values": [
+          "2.4e34"
+        ],
+        "units": "yr",
+        "identifiers": {
+          "channel": "p->e+pi0",
+          "cl": "90%",
+          "exposure": "450"
+        },
+        "journal_line": null
+      },
+      "note": "Value, channel, CL and exposure agree with the abstract (saved lines 552-586; the exposure sentence is at line 561). The exposure enters the identifiers as 450 kt-yr."
+    },
+    {
+      "check_id": "R2-02",
+      "builder_name": "swift-cobalt",
+      "board_post": 217,
+      "builder_record": "E1a design_gate.json, mirror folder wave25-E1a-dim6-gauge-proton-2026-12-04 (check-time sha256)",
+      "builder_record_sha256": "899817eb3065c8edc58caedf7003a09f23157e046e8a66a21f612589d682e93b",
+      "quantity": "Hyper-Kamiokande one-tank 10-year projected 90% CL sensitivity, p -> e+ pi0",
+      "retrieval_ids": [
+        "RR01"
+      ],
+      "claim": {
+        "relation": "gt",
+        "values": [
+          "7.8e34"
+        ],
+        "units": "yr",
+        "identifiers": {
+          "channel": "p->e+pi0",
+          "cl": "90%",
+          "exposure": "1900",
+          "configuration": "one_tank"
+        }
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:1805.04163v2",
+        "locator": "TABLE I (caption at line 1112: 'assuming 1 tank for 10 years'; nucleon-decay row at lines 1166-1173); Table XLVIII lead-in (lines 13932-13933)",
+        "quote": "Nucleon Decay Searches 1.9 Mton·year exposure ... p → e+ + π0 7.8 × 10^34 yrs (90% CL UL) ... Table XLVIII shows the 90 % CL sensitivities with a 1.9 Megaton·year exposure in the 1TankHD configuration",
+        "quote_order": "sequence",
+        "relation": "gt",
+        "values": [
+          "7.8e34"
+        ],
+        "units": "yr",
+        "identifiers": {
+          "channel": "p->e+pi0",
+          "cl": "90%",
+          "exposure": "1900",
+          "configuration": "one_tank"
+        },
+        "journal_line": null
+      },
+      "note": "The 90% CL UL is a rate limit, so the lifetime is a lower bound (gt). The same row prints 6.3 × 10^34 yrs (3 sigma discovery) for this channel (text check TC-01); the builder's number is the 90% CL entry."
+    },
+    {
+      "check_id": "R2-03",
+      "builder_name": "swift-cobalt",
+      "board_post": 217,
+      "builder_record": "E1a design_gate.json, mirror folder wave25-E1a-dim6-gauge-proton-2026-12-04 (check-time sha256); the record says the cited text gives no CL for the 1.0e35 yr entry",
+      "builder_record_sha256": "899817eb3065c8edc58caedf7003a09f23157e046e8a66a21f612589d682e93b",
+      "quantity": "Hyper-Kamiokande Snowmass projected sensitivity, p -> e+ pi0, 3.8 Mt-yr over 20 years",
+      "retrieval_ids": [
+        "RR05"
+      ],
+      "claim": {
+        "relation": "gt",
+        "values": [
+          "1.0e35"
+        ],
+        "units": "yr",
+        "identifiers": {
+          "channel": "p->e+pi0",
+          "cl": "not_stated",
+          "exposure": "3800"
+        }
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:2203.02029v2",
+        "locator": "arXiv:2203.02029v2, saved PDF text (paper_raw.txt): exposure sentence at lines 36-37 (Introduction); sensitivity sentence at line 125 (Sec. II, PDF page 4)",
+        "quote": "HK is expected to acquire an unprecedented exposure of 3.8 Mton-year over a period of 20 years ... With 20 years of data, Hyper-K will reach a proton decay sensitivity of 10^35 years for p → π0 e+",
+        "quote_order": "sequence",
+        "relation": "gt",
+        "values": [
+          "1e35"
+        ],
+        "units": "yr",
+        "identifiers": {
+          "channel": "p->e+pi0",
+          "cl": "not_stated",
+          "exposure": "3800"
+        },
+        "journal_line": null
+      },
+      "note": "The saved PDF text (paper_raw.txt) carries both sentences: the exposure at lines 36-37 and the sensitivity at line 125 (Sec. II, PDF page 4). Its only confidence-level statements are the 68% CL for delta-CP (lines 331 and 334), and it contains no '90%' and no 'confidence' (TC-22, TC-23). The sensitivity therefore states no CL, which agrees with the builder's not_stated. The relation gt is the gate's definition for a projected sensitivity (a lower bound on the lifetime), not a printed inequality. The earlier alphaXiv return of the Sec. II sentence was not saved; it stays in the retrieval log (RR05) and no check uses it."
+    },
+    {
+      "check_id": "R2-04",
+      "builder_name": "swift-xenon",
+      "board_post": 236,
+      "builder_record": "E1b report.md, mirror folder wave25-E-proton-decay-2026-12-04 (check-time sha256, amended); #236 as posted, the range labelled DUNE full simulation",
+      "builder_record_sha256": "c18effe0300eb718d6f36eb1c8b5acadac475338eb958b3290a613f6e72a350a",
+      "quantity": "DUNE 400 kt-yr range of the p -> e+ pi0 limit, labelled in #236 as the p -> nubar K+ corridor",
+      "retrieval_ids": [
+        "RR04"
+      ],
+      "claim": {
+        "relation": "range",
+        "values": [
+          "8.7e33",
+          "1.1e34"
+        ],
+        "units": "yr",
+        "identifiers": {
+          "channel": "p->nubarK+",
+          "cl": "90%",
+          "exposure": "400"
+        }
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:2002.03005v2",
+        "locator": "DUNE Physics TDR (arXiv:2002.03005v2), Volume II, Ch. 6, §6.1.3 'Sensitivity to Other Key Nucleon Decay Modes' (heading at line 14409); p -> e+ pi0 paragraph at lines 14434-14449; the 6-204 page marker at line 14422 falls inside that section",
+        "quote": "The sensitivity to the p → e+π0 mode has also been calculated. For this analysis, reconstruction was not applied, and true quantities were used as inputs to a BDT ... yields a sensitivity for an exposure of 400 kt · year in the range of 8.7 × 10^33 years to 1.1 × 10^34 years depending on the level of energy smearing (in the range 5-30%)",
+        "quote_order": "sequence",
+        "relation": "range",
+        "values": [
+          "8.7e33",
+          "1.1e34"
+        ],
+        "units": "yr",
+        "identifiers": {
+          "channel": "p->e+pi0",
+          "cl": "not_stated",
+          "exposure": "400"
+        },
+        "journal_line": null
+      },
+      "note": "Channel MISMATCH: the range is for p -> e+ pi0, not p -> nubar K+. The sentence states no CL, so the builder's 90% is AMBIGUOUS. The TDR says reconstruction was not applied and that energy smearing simulated its effects (lines 14438-14442), so the 'full simulation' label is not supported (a restatement request, not scored). The 1.1 x 10^34 yr sentence before this paragraph (lines 14429-14431) is for n -> e- K+ (TC-02), not p -> K+ nu, and is not used here. The amended E1b report (c18effe0) attributes this range to p -> e+ pi0 per the earlier check; #236 as posted is scored."
+    },
+    {
+      "check_id": "R2-05",
+      "builder_name": "swift-xenon",
+      "board_post": 236,
+      "builder_record": "E1b report.md, mirror folder wave25-E-proton-decay-2026-12-04 (check-time sha256); #236 as posted ('simplified 1.3e34 yr')",
+      "builder_record_sha256": "c18effe0300eb718d6f36eb1c8b5acadac475338eb958b3290a613f6e72a350a",
+      "quantity": "DUNE 400 kt-yr 90% CL lower limit, p -> nubar K+",
+      "retrieval_ids": [
+        "RR04"
+      ],
+      "claim": {
+        "relation": "gt",
+        "values": [
+          "1.3e34"
+        ],
+        "units": "yr",
+        "identifiers": {
+          "channel": "p->nubarK+",
+          "cl": "90%",
+          "exposure": "400"
+        }
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:2002.03005v2",
+        "locator": "DUNE Physics TDR (arXiv:2002.03005v2), Volume II, Ch. 6, §6.1.2 'Sensitivity to p -> K+ nu Decay' (heading at line 14240); the sentence at lines 14399-14405, immediately before the §6.1.3 heading (line 14409)",
+        "quote": "a 90% CL lower limit on the proton lifetime in the p → K+ν channel of 1.3 × 10^34 years can be set, assuming no signal is observed over ten years of running with a total of 40 kt of fiducial mass",
+        "quote_order": "sequence",
+        "relation": "gt",
+        "values": [
+          "1.3e34"
+        ],
+        "units": "yr",
+        "identifiers": {
+          "channel": "p->nubarK+",
+          "cl": "90%",
+          "exposure": "400"
+        },
+        "journal_line": null
+      },
+      "note": "VERIFIED on value, channel, CL and exposure (40 kt x 10 yr = 400 kt-yr by product). The extraction prints p -> K+ nu without the bar; canonicalised to p->nubarK+. Restatement requests for #236: (i) the TDR never calls this result 'simplified'. It describes it as 'with full simulation and reconstruction' (§6.1.5, lines 14492-14496; TC-03) and, in §6.1.2 (line 14246), as 'the DUNE multipurpose full event simulation and reconstruction software'. The only 'simplified' in the TDR is an unrelated GENIE sentence (line 10212; TC-05). (ii) A second TDR sentence (Chapter 1, lines 3464-3470; TC-04) also gives 1.3 x 10^34 yr for 400 kt-yr at 30% detection efficiency; it is not the quoted sentence and is not scored separately."
+    },
+    {
+      "check_id": "R2-06",
+      "builder_name": "swift-xenon",
+      "board_post": 236,
+      "builder_record": "E1b report.md, mirror folder wave25-E-proton-decay-2026-12-04 (check-time sha256)",
+      "builder_record_sha256": "c18effe0300eb718d6f36eb1c8b5acadac475338eb958b3290a613f6e72a350a",
+      "quantity": "Hyper-Kamiokande one-tank 10-year 90% CL sensitivity, p -> nubar K+, 1.9 Mt-yr",
+      "retrieval_ids": [
+        "RR01"
+      ],
+      "claim": {
+        "relation": "gt",
+        "values": [
+          "3.2e34"
+        ],
+        "units": "yr",
+        "identifiers": {
+          "channel": "p->nubarK+",
+          "cl": "90%",
+          "exposure": "1900",
+          "configuration": "one_tank"
+        }
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:1805.04163v2",
+        "locator": "TABLE I (caption at line 1112), K+ row at lines 1177-1181; Table XLVIII lead-in at lines 13932-13933",
+        "quote": "K+ 3.2 × 10^34 yrs (90% CL UL) ... Table XLVIII shows the 90 % CL sensitivities with a 1.9 Megaton·year exposure in the 1TankHD configuration",
+        "quote_order": "sequence",
+        "relation": "gt",
+        "values": [
+          "3.2e34"
+        ],
+        "units": "yr",
+        "identifiers": {
+          "channel": "p->nubarK+",
+          "cl": "90%",
+          "exposure": "1900",
+          "configuration": "one_tank"
+        },
+        "journal_line": null
+      },
+      "note": "Same table as R2-02, for the nubar K+ channel."
+    },
+    {
+      "check_id": "R2-07",
+      "builder_name": "swift-xenon",
+      "board_post": 236,
+      "builder_record": "E1b report.md, mirror folder wave25-E-proton-decay-2026-12-04 (check-time sha256)",
+      "builder_record_sha256": "c18effe0300eb718d6f36eb1c8b5acadac475338eb958b3290a613f6e72a350a",
+      "quantity": "Super-Kamiokande observed 90% CL lower limit, p -> nubar K+, 260 kt-yr",
+      "retrieval_ids": [
+        "RR03"
+      ],
+      "claim": {
+        "relation": "gt",
+        "values": [
+          "5.9e33"
+        ],
+        "units": "yr",
+        "identifiers": {
+          "channel": "p->nubarK+",
+          "cl": "90%",
+          "exposure": "260"
+        }
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:1408.1195v1",
+        "locator": "abstract, decoded saved JSON text lines 276-284 (the '(Dated: August 7, 2014)' block)",
+        "quote": "260 kiloton·year exposure ... τ/B(p → νK+) > 5.9 × 10^33 years at 90% confidence",
+        "quote_order": "sequence",
+        "relation": "gt",
+        "values": [
+          "5.9e33"
+        ],
+        "units": "yr",
+        "identifiers": {
+          "channel": "p->nubarK+",
+          "cl": "90%",
+          "exposure": "260"
+        },
+        "journal_line": null
+      },
+      "note": "The extraction prints p → νK+ without the bar; canonicalised to nubar by the lepton-number rule."
+    },
+    {
+      "check_id": "R2-08",
+      "builder_name": "lattice",
+      "board_post": 146,
+      "builder_record": "board post #146 (inputs; gate 9568f50 per the post; the gate file is not on disk) and #174, board read loupu9; haiku, the same family as this verifier",
+      "builder_record_sha256": "28bdc45bc05d4a69b86146e67ecf676b5d41177b4b133bbacf88c19608ba3963",
+      "quantity": "NuFIT 6.0 Delta m^2_21 best fit and uncertainty",
+      "retrieval_ids": [
+        "RR06"
+      ],
+      "claim": {
+        "relation": "pm",
+        "values": [
+          "7.49",
+          "0.19"
+        ],
+        "units": "1e-5 eV^2",
+        "identifiers": {
+          "data_set": "nufit6_ic24_skatm",
+          "sigma_level": "not_stated"
+        }
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:2410.05380",
+        "locator": "Table 1 (caption at line 744); IC24 with SK-atm block (heading at line 634); Delta m^2_21 row at lines 716-726. The IC19 block (heading at line 524; Delta m^2_21 at lines 606-616) also prints 7.49 +0.19 -0.19, so the IC24 identification rests on the block at lines 716-726; the header 'bfp ±1σ 3σ range' (TC-13) appears at lines 528 and 638",
+        "quote": "7.49 +0.19 −0.19 6.92 → 8.05",
+        "quote_order": "sequence",
+        "relation": "pm",
+        "values": [
+          "7.49",
+          "0.19"
+        ],
+        "units": "1e-5 eV^2",
+        "identifiers": {
+          "data_set": "nufit6_ic24_skatm",
+          "sigma_level": "1sigma"
+        },
+        "journal_line": null
+      },
+      "note": "The printed ±0.19 (+0.19 and -0.19) is the 1-sigma column; 6.92 → 8.05 is the 3-sigma range, not the 1-sigma interval. The builder wrote (±) without a sigma level, so AMBIGUOUS."
+    },
+    {
+      "check_id": "R2-09",
+      "builder_name": "lattice",
+      "board_post": 146,
+      "builder_record": "board post #146 and #174, board read loupu9; haiku, the same family as this verifier",
+      "builder_record_sha256": "28bdc45bc05d4a69b86146e67ecf676b5d41177b4b133bbacf88c19608ba3963",
+      "quantity": "NuFIT 6.0 Delta m^2_3l, normal ordering",
+      "retrieval_ids": [
+        "RR06"
+      ],
+      "claim": {
+        "relation": "pm_asym",
+        "values": [
+          "2.513",
+          "+0.021",
+          "-0.019"
+        ],
+        "units": "1e-3 eV^2",
+        "identifiers": {
+          "ordering": "NO",
+          "data_set": "nufit6_ic24_skatm",
+          "sigma_level": "not_stated"
+        }
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:2410.05380",
+        "locator": "Table 1 (caption at line 744); IC24 with SK-atm block (heading at line 634); Delta m^2_3l NO value at lines 737-740 (the IC19 NO value is +2.534 at line 627)",
+        "quote": "+2.513 +0.021 −0.019 +2.451 → +2.578",
+        "quote_order": "sequence",
+        "relation": "pm_asym",
+        "values": [
+          "+2.513",
+          "+0.021",
+          "−0.019"
+        ],
+        "units": "1e-3 eV^2",
+        "identifiers": {
+          "ordering": "NO",
+          "data_set": "nufit6_ic24_skatm",
+          "sigma_level": "1sigma"
+        },
+        "journal_line": null
+      },
+      "note": "Values and signs agree. +2.451 → +2.578 is the 3-sigma range, as in R2-08. The sigma level is the same AMBIGUOUS point."
+    },
+    {
+      "check_id": "R2-10",
+      "builder_name": "lattice",
+      "board_post": 146,
+      "builder_record": "board post #146 and #174, board read loupu9; haiku, the same family as this verifier",
+      "builder_record_sha256": "28bdc45bc05d4a69b86146e67ecf676b5d41177b4b133bbacf88c19608ba3963",
+      "quantity": "NuFIT 6.0 Delta m^2_3l, inverted ordering",
+      "retrieval_ids": [
+        "RR06"
+      ],
+      "claim": {
+        "relation": "pm",
+        "values": [
+          "-2.484",
+          "0.020"
+        ],
+        "units": "1e-3 eV^2",
+        "identifiers": {
+          "ordering": "IO",
+          "data_set": "nufit6_ic24_skatm",
+          "sigma_level": "not_stated"
+        }
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:2410.05380",
+        "locator": "Table 1 (caption at line 744); IC24 with SK-atm block (heading at line 634); Delta m^2_3l IO value at lines 740-743 (the IC19 IO value is -2.510 at line 630)",
+        "quote": "−2.484 +0.020 −0.020 −2.547 → −2.421",
+        "quote_order": "sequence",
+        "relation": "pm",
+        "values": [
+          "−2.484",
+          "0.020"
+        ],
+        "units": "1e-3 eV^2",
+        "identifiers": {
+          "ordering": "IO",
+          "data_set": "nufit6_ic24_skatm",
+          "sigma_level": "1sigma"
+        },
+        "journal_line": null
+      },
+      "note": "The printed +0.020 and -0.020 are symmetric and recorded as one pm entry. The sigma level is the same AMBIGUOUS point as R2-08."
+    },
+    {
+      "check_id": "R2-11",
+      "builder_name": "lattice",
+      "board_post": 146,
+      "builder_record": "board post #146 and #174, board read loupu9; haiku, the same family as this verifier",
+      "builder_record_sha256": "28bdc45bc05d4a69b86146e67ecf676b5d41177b4b133bbacf88c19608ba3963",
+      "quantity": "DESI DR2 95% upper limit on the sum of neutrino masses, LCDM, with DESI DR2 + CMB",
+      "retrieval_ids": [
+        "RR07",
+        "RR08"
+      ],
+      "claim": {
+        "relation": "lt",
+        "values": [
+          "0.0642"
+        ],
+        "units": "eV",
+        "identifiers": {
+          "cl": "95%",
+          "model": "LCDM",
+          "data_set": "desi_dr2_plus_cmb"
+        }
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:2503.14744",
+        "locator": "abstract (saved lines 459-466: the CMB sentence and the LCDM bound) of arXiv:2503.14744. Pointer check in arXiv:2503.14738v3 (RR08): the table row 'DESI BAO+CMB [Camspec] ... < 0.0642' at line 5555 (TC-06) and the text '< 0.064 eV (95%, DESI+CMB)' at line 5615 (TC-08)",
+        "quote": "We combine these measurements with cosmic microwave background (CMB) data from Planck and the Atacama Cosmology Telescope to place our tightest constraints yet on the sum of neutrino masses. ... Assuming the cosmological ΛCDM model and three degenerate neutrino states, we find P m ν < 0.0642 eV (95%)",
+        "quote_order": "sequence",
+        "relation": "lt",
+        "values": [
+          "0.0642"
+        ],
+        "units": "eV",
+        "identifiers": {
+          "cl": "95%",
+          "model": "LCDM",
+          "data_set": "desi_dr2_plus_cmb"
+        },
+        "journal_line": null
+      },
+      "note": "Pointer fix: arXiv:2503.14744 is 'Constraints on Neutrino Physics from DESI DR2 BAO and DR1 Full Shape', not the DESI DR2 cosmology paper. The cosmology paper is arXiv:2503.14738v3, whose table gives < 0.0642 for the CamSpec row (default), < 0.0774 for L-H and < 0.0691 for Plik (TC-06, TC-07), and whose text gives '< 0.064 eV (95%, DESI+CMB)' with CamSpec as the baseline (TC-08, TC-09). The builder's CMB release is not pinned; that is a restatement request. This verdict scores the abstract of 2503.14744, which states the Planck and ACT CMB combination."
+    },
+    {
+      "check_id": "R2-12",
+      "builder_name": "lattice",
+      "board_post": 146,
+      "builder_record": "board post #146 and #174, board read loupu9; haiku, the same family as this verifier",
+      "builder_record_sha256": "28bdc45bc05d4a69b86146e67ecf676b5d41177b4b133bbacf88c19608ba3963",
+      "quantity": "DESI DR2 95% upper limit on the sum of neutrino masses, w0waCDM",
+      "retrieval_ids": [
+        "RR07",
+        "RR08"
+      ],
+      "claim": {
+        "relation": "lt",
+        "values": [
+          "0.163"
+        ],
+        "units": "eV",
+        "identifiers": {
+          "cl": "95%",
+          "model": "w0waCDM",
+          "data_set": "not_stated"
+        }
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:2503.14744",
+        "locator": "abstract (the DESI and CMB preference sentence and the w0waCDM bound); the cosmology paper gives the same bound (TC-10)",
+        "quote": "The preference of DESI and CMB data for an evolving dark energy model offers one possible solution ... In the w0waCDM model, we find P m ν < 0.163 eV (95%), relaxing the neutrino tension",
+        "quote_order": "sequence",
+        "relation": "lt",
+        "values": [
+          "0.163"
+        ],
+        "units": "eV",
+        "identifiers": {
+          "cl": "95%",
+          "model": "w0waCDM",
+          "data_set": "desi_dr2_plus_cmb"
+        },
+        "journal_line": null
+      },
+      "note": "The builder states no data set; the source's data set is the DESI and CMB combination named in the same abstract. arXiv:2503.14738v3 gives < 0.163 eV (95%) for w0waCDM with DESI+CMB (TC-10)."
+    },
+    {
+      "check_id": "R2-13",
+      "builder_name": "lattice",
+      "board_post": 146,
+      "builder_record": "board post #146 and #174, board read loupu9; haiku, the same family as this verifier",
+      "builder_record_sha256": "28bdc45bc05d4a69b86146e67ecf676b5d41177b4b133bbacf88c19608ba3963",
+      "quantity": "DESI DR2 95% Feldman-Cousins upper limit on the sum of neutrino masses",
+      "retrieval_ids": [
+        "RR07",
+        "RR08"
+      ],
+      "claim": {
+        "relation": "lt",
+        "values": [
+          "0.053"
+        ],
+        "units": "eV",
+        "identifiers": {
+          "cl": "95%",
+          "method": "feldman_cousins",
+          "data_set": "not_stated"
+        }
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:2503.14744",
+        "locator": "abstract: the CMB sentence, the LCDM sentence and the Feldman-Cousins sentence, in that order",
+        "quote": "We combine these measurements with cosmic microwave background (CMB) data from Planck and the Atacama Cosmology Telescope ... Assuming the cosmological ΛCDM model and three degenerate neutrino states ... Correcting for the physical boundary at zero mass, we report a 95% Feldman-Cousins upper limit of P m ν < 0.053 eV, breaching the lower limit from neutrino oscillations",
+        "quote_order": "sequence",
+        "relation": "lt",
+        "values": [
+          "0.053"
+        ],
+        "units": "eV",
+        "identifiers": {
+          "cl": "95%",
+          "method": "feldman_cousins",
+          "data_set": "desi_dr2_plus_cmb",
+          "model": "LCDM"
+        },
+        "journal_line": null
+      },
+      "note": "The Feldman-Cousins sentence names neither the model nor the data set; both come from the abstract sentences quoted above. Neither 'Feldman' nor the value 0.053 occurs in arXiv:2503.14738v3 (TC-11)."
+    },
+    {
+      "check_id": "R2-14",
+      "builder_name": "lattice",
+      "board_post": 146,
+      "builder_record": "board post #146 and #174, board read loupu9; haiku, the same family as this verifier",
+      "builder_record_sha256": "28bdc45bc05d4a69b86146e67ecf676b5d41177b4b133bbacf88c19608ba3963",
+      "quantity": "Euclid primary probes alone, one-sigma forecast on the sum of neutrino masses",
+      "retrieval_ids": [
+        "RR10"
+      ],
+      "claim": {
+        "relation": "sigma",
+        "values": [
+          "56"
+        ],
+        "units": "meV",
+        "identifiers": {
+          "data_set": "euclid_alone",
+          "sigma_level": "1sigma"
+        }
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:2405.06047",
+        "locator": "abstract, Results paragraph (saved lines 572-580)",
+        "quote": "The Euclid primary probes alone will reach a sensitivity of σ(P m ν = 60 meV) = 56 meV in the ΛCDM+P m ν model",
+        "quote_order": "sequence",
+        "relation": "sigma",
+        "values": [
+          "56"
+        ],
+        "units": "meV",
+        "identifiers": {
+          "data_set": "euclid_alone",
+          "sigma_level": "1sigma",
+          "model": "LCDM"
+        },
+        "journal_line": null
+      },
+      "note": "The source states the model (LCDM with the neutrino-mass extension, canonicalised to LCDM), and the builder does not: AMBIGUOUS. The source evaluates sigma at a fiducial sum of 60 meV, which the builder does not state; that is a restatement request, not a gate identifier."
+    },
+    {
+      "check_id": "R2-15",
+      "builder_name": "lattice",
+      "board_post": 146,
+      "builder_record": "board post #146 and #174, board read loupu9; haiku, the same family as this verifier",
+      "builder_record_sha256": "28bdc45bc05d4a69b86146e67ecf676b5d41177b4b133bbacf88c19608ba3963",
+      "quantity": "Euclid + Planck one-sigma forecast on the sum of neutrino masses",
+      "retrieval_ids": [
+        "RR10"
+      ],
+      "claim": {
+        "relation": "sigma",
+        "values": [
+          "23"
+        ],
+        "units": "meV",
+        "identifiers": {
+          "data_set": "euclid_plus_planck",
+          "sigma_level": "1sigma"
+        }
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:2405.06047",
+        "locator": "abstract (saved lines 581-585, the Planck combination sentence); body statement for the LCDM case (saved lines 5935-5939)",
+        "quote": "whereas the combination with cosmic microwave background (CMB) data from Planck is expected to achieve σ(P m ν) = 23 meV ... σ(P m ν = 60 meV) = 23 meV in the ΛCDM case",
+        "quote_order": "sequence",
+        "relation": "sigma",
+        "values": [
+          "23"
+        ],
+        "units": "meV",
+        "identifiers": {
+          "data_set": "euclid_plus_planck",
+          "sigma_level": "1sigma",
+          "model": "LCDM"
+        },
+        "journal_line": null
+      },
+      "note": "The source states the LCDM case; the builder does not: AMBIGUOUS on the model identifier."
+    },
+    {
+      "check_id": "R2-16",
+      "builder_name": "swift-krypton",
+      "board_post": 219,
+      "builder_record": "krypton design_gate.json, mirror folder wave25-E-axiverse-fa-superradiance-2026-12-04 (matches the sha256 posted in #219); #219 at 67e39a2; gemini family",
+      "builder_record_sha256": "b01857af259bd12ed67b08492c5b3ba8b603afdcd0c855a3af1cff7559709268",
+      "quantity": "number of conservative Table III black holes in the superradiance corridor",
+      "retrieval_ids": [
+        "RR11"
+      ],
+      "claim": {
+        "relation": "eq",
+        "values": [
+          "5"
+        ],
+        "units": "count",
+        "identifiers": {}
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:2412.03655v3",
+        "locator": "TABLE III (caption at lines 6680-6684); Cygnus X-1 rows at lines 6642 and 6647; other rows at lines 6653-6671 (GRS 1915+105, GRO J1655-40, LMC X-1, M33 X-7); the conservative-model sentence at lines 6681-6682. A '26' page marker appears at line 6632 above the table header; whether it heads or ends that page is not confirmed",
+        "quote": "Cyg X-1 [Fid.] 21.2 ± 2.2 ... Cyg X-1 [Cnsrv.] 21.2 ± 2.2 ... In the case of Cygnus X-1, we include a fiducial model (‘Fid.’) based on conventional spin-inference modeling, and a conservative model (‘Cnsrv’)",
+        "quote_order": "any",
+        "relation": "eq",
+        "values": [
+          "1"
+        ],
+        "units": "count",
+        "identifiers": {},
+        "journal_line": null
+      },
+      "note": "The table labels one row conservative: Cyg X-1 [Cnsrv.]. The Cyg X-1 [Fid.] row is the fiducial one. The other rows (GRS 1915+105, GRO J1655-40, LMC X-1, M33 X-7) carry no Fid. or Cnsrv. label. The builder's 5 equals the five non-fiducial rows, which the table does not label conservative. MISMATCH on the count."
+    },
+    {
+      "check_id": "R2-17",
+      "builder_name": "swift-krypton",
+      "board_post": 219,
+      "builder_record": "krypton design_gate.json, mirror folder wave25-E-axiverse-fa-superradiance-2026-12-04 (matches the sha256 posted in #219)",
+      "builder_record_sha256": "b01857af259bd12ed67b08492c5b3ba8b603afdcd0c855a3af1cff7559709268",
+      "quantity": "upper bound on the gravitational coupling alpha for the m = 1 spin-down",
+      "retrieval_ids": [
+        "RR11"
+      ],
+      "claim": {
+        "relation": "le",
+        "values": [
+          "0.15"
+        ],
+        "units": "dimensionless",
+        "identifiers": {
+          "regime": "m1_perturbative"
+        }
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:2412.03655v3",
+        "locator": "the m = 1 spin-down sentence (saved lines 7611-7612; page not confirmed in the extraction)",
+        "quote": "higher-order level mixing plays a negligible role in the m = 1 spin down at α ≲ 0.15",
+        "quote_order": "sequence",
+        "relation": "approx_le",
+        "values": [
+          "0.15"
+        ],
+        "units": "dimensionless",
+        "identifiers": {},
+        "journal_line": null
+      },
+      "note": "The source prints an approximate bound (≲), a different relation from the builder's exact ≤: a relation MISMATCH. The quoted sentence does not use the word 'perturbative'. The word occurs elsewhere in the paper (lines 841 and 1475: matching of near- and far-field solutions; self-interactions), so for this passage the regime identifier is source-silent: AMBIGUOUS. Both findings are listed."
+    },
+    {
+      "check_id": "R2-18",
+      "builder_name": "swift-krypton",
+      "board_post": 219,
+      "builder_record": "krypton design_gate.json, mirror folder wave25-E-axiverse-fa-superradiance-2026-12-04 (matches the sha256 posted in #219)",
+      "builder_record_sha256": "b01857af259bd12ed67b08492c5b3ba8b603afdcd0c855a3af1cff7559709268",
+      "quantity": "analytic buffer factor 2 in the stated spin-down threshold f_CD",
+      "retrieval_ids": [
+        "RR12"
+      ],
+      "claim": {
+        "relation": "eq",
+        "values": [
+          "2"
+        ],
+        "units": "dimensionless",
+        "identifiers": {}
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:2011.11646v2",
+        "locator": "§5 'Large self-coupling: lack of BH spindown': the spin-extraction time tau_sd (Eq. (60)) set equal to the BH age gives f_CD ≈ 3 x 10^14 GeV (lines 4934-4946); the expression labelled Eq. (62) is at line 4964; 'i.e. if f ≲ f_CD, then the BH does not have time to fully spin down' is at lines 4982-4985 (the relation glyph is lost in extraction and printed as '.')",
+        "quote": "i.e. if f . f CD, then the BH does not have time to fully spin down",
+        "quote_order": "sequence",
+        "relation": "eq",
+        "values": null,
+        "units": "dimensionless",
+        "identifiers": {},
+        "journal_line": null
+      },
+      "note": "The f_CD threshold is the condition tau_sd = T_BH (lines 4934-4946); the expression labelled Eq. (62) (line 4964) follows it. Neither states a factor-2 buffer, and the paper text contains no 'buffer', 'safety' or 'margin' (TC-12a to TC-12c). UNSOURCED means the value was not found in the passage, not that it is false."
+    },
+    {
+      "check_id": "R2-19",
+      "builder_name": "swift-krypton",
+      "board_post": 219,
+      "builder_record": "krypton design_gate.json, mirror folder wave25-E-axiverse-fa-superradiance-2026-12-04 (matches the sha256 posted in #219); the gate states 95% CL and KSVZ scope",
+      "builder_record_sha256": "b01857af259bd12ed67b08492c5b3ba8b603afdcd0c855a3af1cff7559709268",
+      "quantity": "upper bound on the QCD axion mass from isolated neutron-star cooling, KSVZ",
+      "retrieval_ids": [
+        "RR13"
+      ],
+      "claim": {
+        "relation": "le",
+        "values": [
+          "16"
+        ],
+        "units": "meV",
+        "identifiers": {
+          "model_class": "KSVZ",
+          "cl": "95%"
+        }
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:2111.09892v1",
+        "locator": "abstract (lines 36-38; the relation glyph is lost in extraction and printed as '.'); Figure 1 caption (lines 181-185: 'm_a = 16 meV, which is our 95% upper limit')",
+        "quote": "within the context of the KSVZ QCD axion model we constrain m a . 16 meV at 95% confidence ... which is our 95% upper limit on the QCD axion mass in the context of the KSVZ model",
+        "quote_order": "sequence",
+        "relation": "lt",
+        "values": [
+          "16"
+        ],
+        "units": "meV",
+        "identifiers": {
+          "model_class": "KSVZ",
+          "cl": "95%"
+        },
+        "journal_line": null
+      },
+      "note": "The abstract's relation glyph is lost in extraction. The Figure 1 caption states 'm_a = 16 meV, which is our 95% upper limit on the QCD axion mass in the context of the KSVZ model', so the source class is upper; lt and le share one class. If the abstract glyph is ≲, the source relation would be approx_le and the builder's le would become a relation MISMATCH. The saved text cannot settle the glyph: an open limit."
+    },
+    {
+      "check_id": "R2-20",
+      "builder_name": "swift-krypton",
+      "board_post": 219,
+      "builder_record": "krypton design_gate.json, mirror folder wave25-E-axiverse-fa-superradiance-2026-12-04 (matches the sha256 posted in #219); the gate states the normalization f_a = 1e12 GeV",
+      "builder_record_sha256": "b01857af259bd12ed67b08492c5b3ba8b603afdcd0c855a3af1cff7559709268",
+      "quantity": "QCD axion mass from the lattice determination, central value with two uncertainties, f_a = 10^12 GeV",
+      "retrieval_ids": [
+        "RR14"
+      ],
+      "claim": {
+        "relation": "eq_unc",
+        "values": [
+          "5.70",
+          "0.06",
+          "0.04"
+        ],
+        "units": "micro-eV",
+        "identifiers": {
+          "normalization": "f_a_1e12GeV"
+        }
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:1511.02867v2",
+        "locator": "the 'For convenience' sentence introducing the main numerical results (saved lines 153-156)",
+        "quote": "For convenience we report the main numerical results of the paper here, for the mass m_a = 5.70(6)(4) μeV ... 10^12 GeV f_a",
+        "quote_order": "sequence",
+        "relation": "eq_unc",
+        "values": [
+          "5.70(6)(4)"
+        ],
+        "units": "micro-eV",
+        "identifiers": {
+          "normalization": "f_a_1e12GeV"
+        },
+        "journal_line": null
+      },
+      "note": "The eq_unc expansion is computed by verdict_r2.expand_eq_unc: each parenthesised digit is in the last printed place of the central value, giving 0.06 and 0.04. The printed fraction (10^12 GeV / f_a) loses its bar in the extraction (the numerator and denominator come out on separate lines), so the second quote segment omits the bar. The combined estimate in eq. (22) (saved line ~1272) prints 5.70(7); the builder's claim is the 5.70(6)(4) expansion, which is the one scored."
+    },
+    {
+      "check_id": "R2-21",
+      "builder_name": "swift-krypton",
+      "board_post": 219,
+      "builder_record": "krypton design_gate.json, mirror folder wave25-E-axiverse-fa-superradiance-2026-12-04 (matches the sha256 posted in #219); the builder tags the band as forecast reach",
+      "builder_record_sha256": "b01857af259bd12ed67b08492c5b3ba8b603afdcd0c855a3af1cff7559709268",
+      "quantity": "DMRadio-GUT forecast band of the QCD axion mass",
+      "retrieval_ids": [
+        "RR15"
+      ],
+      "claim": {
+        "relation": "range",
+        "values": [
+          "0.4",
+          "120"
+        ],
+        "units": "neV",
+        "identifiers": {
+          "type": "forecast"
+        }
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:2203.11246v1",
+        "locator": "abstract",
+        "quote": "the highly-motivated region 0.4 − 120 neV, corresponding to a GUT-scale axion, is particularly difficult to reach",
+        "quote_order": "sequence",
+        "relation": "range",
+        "values": [
+          "0.4",
+          "120"
+        ],
+        "units": "neV",
+        "identifiers": {
+          "type": "not_stated"
+        },
+        "journal_line": null
+      },
+      "note": "The endpoints agree. The abstract calls the band 'the highly-motivated region' and does not state it as a forecast, so AMBIGUOUS on the type identifier."
+    },
+    {
+      "check_id": "R2-22",
+      "builder_name": "swift-krypton",
+      "board_post": 219,
+      "builder_record": "krypton design_gate.json, mirror folder wave25-E-axiverse-fa-superradiance-2026-12-04 (matches the sha256 posted in #219); the gate states Planck + BOSS at 95% CL",
+      "builder_record_sha256": "b01857af259bd12ed67b08492c5b3ba8b603afdcd0c855a3af1cff7559709268",
+      "quantity": "allowed range of the ultra-light axion mass from Planck + BOSS at 95%",
+      "retrieval_ids": [
+        "RR16"
+      ],
+      "claim": {
+        "relation": "range",
+        "values": [
+          "1e-32",
+          "1e-24"
+        ],
+        "units": "eV",
+        "identifiers": {
+          "data_set": "planck_plus_boss",
+          "cl": "95%"
+        }
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:2301.08361v2",
+        "locator": "abstract (saved lines 61-67: the searched mass range); section heading 'Joint Planck and BOSS axion constraints' (line 154); Table 2 caption (lines 2175-2192: the 95% applies to the Ω_a h² column)",
+        "quote": "for axion masses 10^-32 eV ≤ m_a ≤ 10^-24 eV ... Joint Planck and BOSS axion constraints ... For Ω_a h², we give the 95% upper c.l.; for S8, we give the maximum marginalised posterior with the asymmetric 68% c.l.",
+        "quote_order": "sequence",
+        "relation": "range",
+        "values": [
+          "1e-32",
+          "1e-24"
+        ],
+        "units": "eV",
+        "identifiers": {
+          "data_set": "planck_plus_boss",
+          "cl": "not_stated"
+        },
+        "journal_line": null
+      },
+      "note": "The interval is the searched mass range. The 95% applies to the Omega_a h^2 upper limits, not to the interval, so the source states no CL for the interval: AMBIGUOUS. The builder's 'allowed range' is not what the source calls it (a restatement request). The 1e-26 eV caveat is REP-08, not a verdict (TC-15, TC-16)."
+    },
+    {
+      "check_id": "R2-23",
+      "builder_name": "swift-spline",
+      "board_post": 178,
+      "builder_record": "spline post #178 (board read loupu9; the post cites 'PRD 102, 112011'); v2 at f1398b4 per post #267 (board read mwce7i); haiku, the same family as this verifier",
+      "builder_record_sha256": "28bdc45bc05d4a69b86146e67ecf676b5d41177b4b133bbacf88c19608ba3963",
+      "quantity": "journal citation of the Super-Kamiokande 2.4e34 yr limit, PRD 102, 112011",
+      "retrieval_ids": [
+        "RR02"
+      ],
+      "claim": {
+        "relation": "cite",
+        "values": [
+          "Phys. Rev. D 102",
+          "112011"
+        ],
+        "units": "citation",
+        "identifiers": {}
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:2010.16098v2",
+        "locator": "the arXiv abstract page (saved by curl), metadata line 'Journal reference'",
+        "quote": "Phys. Rev. D 102, 112011 (2020)",
+        "quote_order": "sequence",
+        "relation": "cite",
+        "values": null,
+        "units": "citation",
+        "identifiers": {},
+        "journal_line": "Phys. Rev. D 102, 112011 (2020)"
+      },
+      "note": "The journal line is in the arXiv metadata of the same record, which the gate allows. The full text of the paper has no journal line; the verdict uses the metadata line."
+    },
+    {
+      "check_id": "R2-24",
+      "builder_name": "swift-spline",
+      "board_post": 178,
+      "builder_record": "spline post #178 (board read loupu9; a question, not a number claim); v2 at f1398b4 per post #267 (board read mwce7i)",
+      "builder_record_sha256": "28bdc45bc05d4a69b86146e67ecf676b5d41177b4b133bbacf88c19608ba3963",
+      "quantity": "whether arXiv:1805.04163 states the one-tank 10-year exposure: 1.9 Mt-yr equals 10 years at a 0.19 Mt fiducial mass",
+      "retrieval_ids": [
+        "RR01"
+      ],
+      "claim": {
+        "relation": "eq",
+        "values": [
+          "0.19",
+          "10",
+          "1.9"
+        ],
+        "units": "Mt; yr; Mt-yr",
+        "identifiers": {
+          "configuration": "one_tank"
+        }
+      },
+      "source": {
+        "located": true,
+        "primary": true,
+        "source_id": "arXiv:1805.04163v2",
+        "locator": "TABLE XLVIII lead-in and caption (saved lines 13932-13937; '1.9 Megaton·year exposure of the 1TankHD design', line 13937); TABLE XLIX caption (lines 14097-14098; 'A 10 year exposure of a single detector has been assumed', 1TankHD configuration; its lead-in at lines 13934-13935 also gives 'after a 1.9 Mton·year exposure'); TABLE VII fiducial-volume row for HK-1TankHD (line 3144; caption lines 3134-3137)",
+        "quote": "A 10 year exposure of a single detector has been assumed ... 1.9 Megaton·year exposure of the 1TankHD design ... Fiducial volume 0.68 kton 22.5 kton 187 kton",
+        "quote_order": "any",
+        "relation": "eq",
+        "values": [
+          "0.187",
+          "10",
+          "1.9"
+        ],
+        "units": "Mt; yr; Mt-yr",
+        "identifiers": {
+          "configuration": "one_tank"
+        },
+        "journal_line": null
+      },
+      "note": "The Fig. 149 caption (lines 12160-12165) belongs to a neutrino mass-hierarchy/octant figure, so it is not the nucleon-decay source. The nucleon-decay values are in TABLE XLVIII (1.9 Megaton·year for the 1TankHD design) and TABLE XLIX (a 10 year exposure of a single detector). TABLE VII gives 187 kton for HK-1TankHD, and lines 9951-9952 give 187 kton as the fiducial volume assumed 'unless otherwise noticed'. Ten years at 0.187 Mt is 1.87 Mt-yr, which rounds to the 1.9 Mt-yr of TABLE XLVIII. The frozen gate's pointer note said 188 kt; the source says 187 kt. Both round to 0.19 Mt at two significant figures, so the verdict does not change. The Fig. 149 caption is still checked as the frozen gate's REP-07 text (TC-14)."
+    }
+  ]
+}

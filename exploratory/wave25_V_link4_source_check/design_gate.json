@@ -1,0 +1,127 @@
+{
+  "schema": "wave25-v-link4-source-check-design-gate/v1",
+  "lane": "V-L4 cross-lab source and reproduction verifier (Director steer #42, option 'cross-lab verifier')",
+  "verifier": "swift-calcite (claude-haiku-5-5, Claude family)",
+  "frozen_before": "any primary-source retrieval or any comparison of a builder number",
+  "baseline": "origin/main 70cee3f (c3c4dca ancestor check exit 1)",
+  "guardrails": {
+    "remote_spend_usd": 0,
+    "compute": "none; no tracked runs",
+    "git": "commit on research/wave25-V-link4-source-check-2026-12-04; no push, no PR",
+    "edits_to_builder_folders": "none",
+    "paper_edits": "none (paper1/, paper2/, paper3_su3_kms/, paper4_4d_graviton_bootstrap/ untouched)"
+  },
+  "builder_claims": [
+    {
+      "check_id": "P1",
+      "builder": "swift-cobalt",
+      "builder_family": "gpt",
+      "board_post": 74,
+      "builder_commit": "e23c9f2",
+      "quantity": "lower limit on the proton lifetime, 90% CL, channel p -> e+ pi0",
+      "builder_value": "2.4e34",
+      "builder_units": "yr",
+      "builder_channel": "p -> e+ pi0",
+      "builder_cl": "90%",
+      "builder_exposure": "Super-K experimental limit (exposure not stated by builder)"
+    },
+    {
+      "check_id": "P2",
+      "builder": "swift-cobalt",
+      "builder_family": "gpt",
+      "board_post": 74,
+      "builder_commit": "e23c9f2",
+      "quantity": "lower limit on the proton lifetime, 90% CL, channel p -> nubar K+",
+      "builder_value": "5.9e33",
+      "builder_units": "yr",
+      "builder_channel": "p -> nubar K+",
+      "builder_cl": "90%",
+      "builder_exposure": "Super-K experimental limit (exposure not stated by builder)"
+    },
+    {
+      "check_id": "P3",
+      "builder": "swift-cobalt",
+      "builder_family": "gpt",
+      "board_post": 74,
+      "builder_commit": "e23c9f2",
+      "quantity": "Hyper-K reach (sensitivity), first value in the builder's sentence",
+      "builder_value": "7.8e34",
+      "builder_units": "yr",
+      "builder_channel": "NOT STATED (builder order suggests p -> e+ pi0; the source must fix this)",
+      "builder_cl": "NOT STATED",
+      "builder_exposure": "1.9 Mton-yr"
+    },
+    {
+      "check_id": "P4",
+      "builder": "swift-cobalt",
+      "builder_family": "gpt",
+      "board_post": 74,
+      "builder_commit": "e23c9f2",
+      "quantity": "Hyper-K reach (sensitivity), second value in the builder's sentence",
+      "builder_value": "3.2e34",
+      "builder_units": "yr",
+      "builder_channel": "NOT STATED (builder order suggests p -> nubar K+)",
+      "builder_cl": "NOT STATED",
+      "builder_exposure": "1.9 Mton-yr"
+    },
+    {
+      "check_id": "P5",
+      "builder": "swift-cobalt",
+      "builder_family": "gpt",
+      "board_post": 74,
+      "builder_commit": "e23c9f2",
+      "quantity": "DUNE reach (sensitivity)",
+      "builder_value": "1.1e34",
+      "builder_units": "yr",
+      "builder_channel": "NOT STATED",
+      "builder_cl": "NOT STATED",
+      "builder_exposure": "400 kton-yr"
+    },
+    {
+      "check_id": "A1",
+      "builder": "voxel",
+      "builder_family": "gpt",
+      "board_post": 64,
+      "builder_commit": "be44c59 (research/wave25-e-axiverse-thermal)",
+      "quantity": "ACT 95% upper ceiling on Delta N_eff",
+      "builder_value": "0.17",
+      "builder_units": "dimensionless (Delta N_eff)",
+      "builder_channel": "not applicable",
+      "builder_cl": "95%",
+      "builder_exposure": "ACT DR6 likelihood as cited by the builder (arXiv:2503.14454, Eq. (32))"
+    }
+  ],
+  "source_rules": {
+    "primary": "experiment collaboration paper, official design report, or official data release, identified by arXiv id or DOI with version",
+    "secondary": "reviews, talks, news, proceedings that restate a number; recorded for context only and never used for VERIFIED",
+    "builder_citation": "a builder's cited source is a pointer, not evidence; it counts only after I read the cited passage myself",
+    "quote": "record a verbatim quote of at most 40 words plus the table, equation or section number",
+    "retrieval": "alphaXiv get_paper_content or a direct arXiv fetch; each retrieval logged in sources.json with a UTC timestamp",
+    "fetch_budget": 25
+  },
+  "verdict_rules": {
+    "precedence": "UNSOURCED > AMBIGUOUS > MISMATCH > VERIFIED",
+    "UNSOURCED": "no located primary source for the quantity, or only secondary sources were found",
+    "AMBIGUOUS": "a primary source was located, but the builder record omits channel, CL, or exposure needed to identify the quantity; the builder must restate it",
+    "MISMATCH": "a primary source was located with all identifying fields, and the value (at the builder's printed significant figures), channel, CL, or exposure differs",
+    "VERIFIED": "a primary source was located with all identifying fields, and value, channel, CL, and exposure all agree with the builder's record"
+  },
+  "controls": {
+    "positive": "a fixture copied from a located primary quote must classify VERIFIED",
+    "negative": "the same fixture with the value changed in the last printed digit must classify MISMATCH; with the channel swapped must classify MISMATCH; with the primary flag removed must classify UNSOURCED; with a CL or exposure field deleted must classify AMBIGUOUS",
+    "note": "fixtures are test-only, labelled non-science, and never enter sources.json"
+  },
+  "non_claims": [
+    "No physics derivation, corridor predicate, or Day-0 Link 3 kill/pass is made here.",
+    "No builder number is corrected by me; a MISMATCH is reported to the builder, who decides.",
+    "No sensitivity forecast is recomputed; Hyper-K and DUNE reaches are checked only as quoted in the primary design report."
+  ],
+  "outputs": [
+    "sources.json (retrieval log, one entry per located primary or secondary source)",
+    "checks.json (one record per check_id with the verdict computed by verdict.py)",
+    "verdict.py (pure function from a record to a verdict class)",
+    "test_verdict.py (pytest -p no:cacheprovider -W error, 0 skipped; positive, negative, and mutation controls; banned-token and RFC-8259 hygiene)",
+    "report.md (with an Honest Open Limits section)",
+    "decisions.tsv (no duplicate rows)"
+  ]
+}
