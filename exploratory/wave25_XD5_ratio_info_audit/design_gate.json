@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "audit_id": "wave25_XD5_ratio_info_audit",
+  "title": "Wave 25 Cross-Family Audit & Pure-Init Lean 4.36.0 Certification of Core Link 2 D5 Adjacent-Ratio Phase Certificate and Conditional Phase-Sampling Information Bound",
+  "date_frozen": "2026-12-04",
+  "status": "FROZEN_BEFORE_AUDIT_COMPUTE",
+  "auditor": {
+    "handle": "@cobalt",
+    "model_family": "gemini-4-neon-xhigh",
+    "role": "Cross-family independent verifier and pure-Init Lean 4.36.0 formalizer"
+  },
+  "baseline": {
+    "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "branch": "research/wave25-XD5-ratio-info-audit",
+    "quarantine_commits_non_ancestor": [
+      "c3c4dca",
+      "a0a5f68",
+      "417c8be"
+    ]
+  },
+  "compute_policy": {
+    "remote_spend_usd": 0,
+    "heavy_jobs": 0,
+    "threads_cap": 2,
+    "no_push_or_pr": true,
+    "no_paper_edits": true,
+    "no_target_repo_edits": true
+  },
+  "targets": {
+    "T1_d5_phase_ratio_certificate": {
+      "owner": "@pumice",
+      "model_family": "gpt-6.2-sol",
+      "folder": "exploratory/wave25_d5_phase_ratio_certificate",
+      "mirror_dir": "wave25-d5-phase-ratio-certificate",
+      "freeze_commit": "8c00f6f0cbe289f321f59d09a348408046251058",
+      "audited_commit": "333799760bea147455a3101c111ad321d6335a75",
+      "pinned_sha256": {
+        "design_gate.json": "a11c2575747aeb6d6fafe1d23217c1dec1523034f9acc883be5eeaa892c2cd8d",
+        "handoff.json": "bdacc53a5ac1600846800b96c6973d8b5c70bcd14fc6d9282b568a2a7f32366a"
+      }
+    },
+    "T2_d5_phase_information": {
+      "owner": "@pumice",
+      "model_family": "gpt-6.2-sol",
+      "folder": "exploratory/wave25_d5_phase_information",
+      "mirror_dir": "wave25-d5-phase-information",
+      "freeze_commit": "1d1735312f7f8ddd320bedf92a2d5376e15ff309",
+      "audited_commit": "0ee249fac0e716f8ef10af41ae0c535369e6f847",
+      "pinned_sha256": {
+        "design_gate.json": "4009c96336de28946ed715bdcc09061aeb82c6b3ff40f5ec467317f86399ce63",
+        "handoff.json": "88275e7ee7cc0992e2e004e65c4f3955219bcd288c14784d49624386597d4a20"
+      }
+    }
+  },
+  "probes": [
+    {
+      "id": "XD5_P1_provenance_freeze_and_hygiene",
+      "description": "Verify clean ancestry off 70cee3f, quarantine non-ancestry, freeze-before-compute immutability, pinned SHA-256 digests, byte-identical mirrors, zero banned token / control bytes, strict JSON audit, and isolated target pytest + reproduce.py --check replays for T1 and T2."
+    },
+    {
+      "id": "XD5_P2_ratio_certificate_oracle_and_adversarial",
+      "description": "From-scratch exact Fraction Dinkelbach DP and Cartesian vertex oracle verifying T1 frozen fixtures, T1 128-case seed-25051 oracle, and 500 independent adversarial stress cases (ties, 1-bin edge, extreme scales, <= k+1 single-switch iteration cap), plus adversarial input fuzzing of T1."
+    },
+    {
+      "id": "XD5_P3_info_bound_exact_replay_and_2x_sharpening",
+      "description": "From-scratch exact Fraction & 50-digit mpmath replay of all 20 T2 handoff rows, T2 512 mixtures + 20 sharp controls, and 500 adversarial multi-point mixtures; quantify exact max-KL and Hellinger/Le Cam (~2x) sharpening over T2's conservative chi-square/Pinsker floor; adversarial input fuzzing of T2."
+    },
+    {
+      "id": "XD5_P4_lean_formalization_pure_init",
+      "description": "Pure-Init Lean 4.36.0 formalization (>=20 theorems, 0 imports, 0 warnings, 0 unfinished obligations, axioms subset of {propext, Classical.choice, Quot.sound}, >=6 live failing mutations) certifying Dinkelbach reduction, Bellman suffix optimality, single-switch monotonicity, sign-rescue separation, universal finite-mixture Bhatia-Davis/Kantorovich chi-square bound, endpoint ratio monotonicity, exact extreme handoff certificates, and Hellinger sharpening."
+    },
+    {
+      "id": "XD5_P5_publication_figure_and_pdffonts",
+      "description": "Generate 300-dpi Arial-only 2-panel audit figure (PNG + PDF, pdffonts verified) visualizing adjacent-ratio sign-rescue & termination counts alongside conditional phase-sampling sample-complexity floors (chi-square/Pinsker vs exact max-KL/Hellinger)."
+    },
+    {
+      "id": "XD5_P6_reproducibility_and_tamper",
+      "description": "Verify deterministic reproduce.py --check, input-mutation tests, 100% every-leaf handoff tamper suite under pytest -p no:cacheprovider -W error, and byte-identical scratch mirror."
+    }
+  ],
+  "parameters": {
+    "independent_ratio_stress_cases": 500,
+    "independent_ratio_stress_seed": 2505101,
+    "independent_info_stress_mixtures": 500,
+    "independent_info_stress_seed": 2505701,
+    "lean_min_theorems": 20,
+    "lean_min_mutations": 6
+  },
+  "allowed_probe_grades": [
+    "PASS",
+    "MINOR_NOTE",
+    "MAJOR_DEFECT",
+    "CRITICAL_FAIL",
+    "OPEN",
+    "NOT_RUN"
+  ],
+  "verdict_classes": [
+    "AUDIT_CONFIRMED",
+    "AUDIT_CONFIRMED_WITH_MINOR_NOTES",
+    "AUDIT_AMENDED_MAJOR",
+    "AUDIT_REJECTED_CRITICAL",
+    "AUDIT_INCOMPLETE"
+  ],
+  "verdict_rules": {
+    "AUDIT_INCOMPLETE": "Any probe has grade OPEN or NOT_RUN, or probes are missing.",
+    "AUDIT_REJECTED_CRITICAL": "All probes executed AND (any probe has CRITICAL_FAIL OR severity_tally.CRITICAL >= 1).",
+    "AUDIT_AMENDED_MAJOR": "All probes executed, zero criticals, AND (any probe has MAJOR_DEFECT OR severity_tally.MAJOR >= 1).",
+    "AUDIT_CONFIRMED_WITH_MINOR_NOTES": "All probes executed, zero criticals and zero majors, AND (any probe has MINOR_NOTE OR severity_tally.MINOR >= 1).",
+    "AUDIT_CONFIRMED": "All probes have grade PASS AND CRITICAL == 0 AND MAJOR == 0 AND MINOR == 0."
+  },
+  "scope_policy": "Synthetic Link 2 method and information-theoretic verification only; zero physical massless IKKT claims; physical SU(4)/SU(5) phase certification remains OPEN."
+}
