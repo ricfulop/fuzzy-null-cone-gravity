@@ -2101,3 +2101,17 @@ Tests. 391 passed under -W error with 0 skipped, against 385 at D120: five M37 t
 Still open in this slice: M40 and M41, each for calcite's ruling in gate order.
 
 Commands from this folder: OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (391 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, sixty-first commit (E-cosmo D122)
+
+Calcite ruled on #11830 that M40 runs alone, on D121 at f0938655, as option B: a run-local switch at both wholly-outside exits of classify_interval and both hull exits of classify_joint. The switch _OUTSIDE_UNRESOLVED is set by run_checks for the M40 run only, and outside_exit_label returns FAIL_OSC unchanged outside it. The comparisons, the input and 3x guards, the equal-bounds delegation, the straddle and endpoint logic, M22's separate switch and the explicit M34 guard control are unchanged, and no check is added.
+
+Measured on f0938655 plus this change: the gate's twelve changed-at-freeze fixtures move from FAIL_OSC to UNRESOLVED_INTERVAL, namely I01, I04, I06, I08, I15, I20, I26, I33, I35, I36, I37 and I42, and nothing else moves. I35 moves through the equal-bounds delegation to classify_interval. On the four unequal-bound joints I06, I08, I37 and I42 the move is M22's effect exactly. The kill set is T17 (5 failures), T23 (4) and T28 (5). The changed record blocks are intervals, joints and t23. T34_gap_claim fails at the baseline too, so it is not a kill.
+
+Results sha256 e40dc0c3ae7a03c31c4759233fe5e7339ae14cc9eac4ebf4c2682a5eb4447000 (was bd8a19865d1ace99f41481a5e11ceee3e8fd9f8285ba2d3c4885df5e3ae017c3). Against the committed D121 record the regenerated one differs only in the decision, the open list and the M40 mutant entry (kills and expected both T17, T23 and T28, as_expected true); all 46 mutant entries are as_expected and every base check is unchanged. Gate design_gate_v2_9.json is unchanged.
+
+Tests. 397 passed under -W error with 0 skipped, against 391 at D121: five M40 tests (the switch and the exit label when off; the straddle, the points, the input and 3x guards and the M34 control kept; the twelve flips, checked against the gate's changed-at-freeze list, with the joints equal to M22's; the measured kill set with its counts, the first failure messages, the gate and the switch unchanged; the three changed blocks and the mutant entry) and one kill-table case.
+
+Still open in this slice: M41, for calcite's ruling in gate order.
+
+Commands from this folder: OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (397 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.

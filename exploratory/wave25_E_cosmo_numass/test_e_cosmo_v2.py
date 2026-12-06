@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D121).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D122).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -929,6 +929,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M35", ["points"]),
     ("M36", ["T17", "T24", "T31_partition", "T32", "T33", "points", "rows"]),
     ("M37", ["T24", "T31_partition", "T32", "T33", "points"]),
+    ("M40", ["T17", "T23", "T28"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -4231,6 +4232,107 @@ def test_M37_changes_only_the_edges_partition_and_subregion_blocks_and_its_mutan
     _, under = rp.run_checks(gate28, gate29, "M37")
     assert sorted(k for k in set(base) | set(under) if base.get(k) != under.get(k)) == M37_BLOCKS
     assert rp.MUTANTS["M37"][0] == "upper_edge_untested" and rp.KILLED_BY["M37"] == M37_KILLS
+
+
+# ---------------------------------------------------------------- M40, the wholly-outside exits return UNRESOLVED_INTERVAL (D122)
+
+# calcite #11830 approves D122: option B, M40 alone on D121 f0938655, with a run-local switch at the two wholly-outside exits of
+# classify_interval and the two hull exits of classify_joint. The equal-bounds delegation, the comparisons, the input and 3x guards, the
+# straddle and endpoint logic and M22's separate switch are unchanged, and the explicit M34 guard control still raises. Measured: the
+# gate's twelve changed-at-freeze fixtures move from FAIL_OSC to UNRESOLVED_INTERVAL, and no other fixture moves. On the four unequal-bound
+# joints (I06, I08, I37 and I42) the move is M22's effect exactly. The kill set is T17 (5), T23 (4) and T28 (5); the changed record blocks
+# are intervals, joints and t23. T34_gap_claim fails at the baseline too, so it is not a kill. No check is added.
+M40_FLIPS = ["I01", "I04", "I06", "I08", "I15", "I20", "I26", "I33", "I35", "I36", "I37", "I42"]
+M40_JOINT_FLIPS = ["I06", "I08", "I37", "I42"]
+M40_KILLS = ["T17", "T23", "T28"]
+M40_COUNTS = {"T17": 5, "T23": 4, "T28": 5}
+M40_BLOCKS = ["intervals", "joints", "t23"]
+
+
+def _m40_on():
+    return rp._OUTSIDE_UNRESOLVED.set(True)
+
+
+def _m40_off(token):
+    rp._OUTSIDE_UNRESOLVED.reset(token)
+
+
+def test_M40_the_switch_is_off_outside_a_run_and_the_exit_label_is_fail_osc_when_off():
+    assert rp._OUTSIDE_UNRESOLVED.get() is False
+    assert rp.outside_exit_label() == "FAIL_OSC"
+    token = _m40_on()
+    try:
+        assert rp._OUTSIDE_UNRESOLVED.get() is True
+        assert rp.outside_exit_label() == "UNRESOLVED_INTERVAL"
+        assert rp._UPPER_EDGE_UNTESTED.get() is False and rp._JOINT_HULL_OFF.get() is False   # M40 leaves the other switches alone
+    finally:
+        _m40_off(token)
+    assert rp._OUTSIDE_UNRESOLVED.get() is False
+
+
+def test_M40_keeps_the_straddles_the_points_the_input_and_3x_guards_and_the_m34_control(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    fixtures = {fx["id"]: fx for fx in gate29["interval_fixtures"]}
+    points = {p["id"]: p for p in gate29["box_fixtures"]}
+    base_points = {i: rp.point_outcome(p, th)[0] for i, p in points.items()}
+    token = _m40_on()
+    try:
+        assert {i: rp.point_outcome(p, th)[0] for i, p in points.items()} == base_points   # points never reach the exits
+        assert rp.interval_outcome(fixtures["I05"], th)[0] == "UNRESOLVED_INTERVAL"        # a straddle keeps its own label
+        assert rp.joint_outcome(fixtures["I42"], guard_bound="hi", th=th)[0] == rp.RAISE  # the M34 control still raises
+        with pytest.raises(ValueError):
+            rp.classify_interval("NO", "LCDM", "0.04", "0.05", "0.0225", th)              # the 3x guard raises before the exits
+    finally:
+        _m40_off(token)
+
+
+def test_M40_flips_exactly_the_gate_twelve_fixtures_and_its_joints_are_the_m22_flips(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    assert sorted(gate29["changed_at_freeze_v2_8"]["M40"]) == M40_FLIPS   # the gate's own list names the same twelve fixtures
+    base = _all_outcomes(gate29, th)
+    token = _m40_on()
+    try:
+        m40 = _all_outcomes(gate29, th)
+    finally:
+        _m40_off(token)
+    assert sorted(i for i in base if base[i] != m40[i]) == M40_FLIPS
+    assert all(base[i] == "FAIL_OSC" and m40[i] == "UNRESOLVED_INTERVAL" for i in M40_FLIPS)
+    hull_token = rp._JOINT_HULL_OFF.set(True)   # M22's joints, measured with its own switch
+    try:
+        m22 = _all_outcomes(gate29, th)
+    finally:
+        rp._JOINT_HULL_OFF.reset(hull_token)
+    assert sorted(i for i in base if base[i] != m22[i]) == M40_JOINT_FLIPS   # M22 flips the four unequal-bound joints and nothing else
+    assert {i: m40[i] for i in M40_JOINT_FLIPS} == {i: m22[i] for i in M40_JOINT_FLIPS}
+
+
+def test_M40_fails_the_measured_kill_set_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    base_fails, _ = rp.run_checks(gate28, gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M40")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M40_KILLS
+    assert {k: len(fails[k]) for k in M40_KILLS} == M40_COUNTS
+    for name in rp.KILL_CHECKS:
+        if name not in M40_KILLS:
+            assert fails[name] == [], name
+    assert fails["T34_gap_claim"] == base_fails["T34_gap_claim"]   # T34_gap_claim fails at the baseline too, so it is not a kill
+    assert fails["T17"][:2] == ["I01: the rule gives UNRESOLVED_INTERVAL, the gate expects FAIL_OSC",
+                                "I04: the rule gives UNRESOLVED_INTERVAL, the gate expects FAIL_OSC"]
+    assert fails["T28"][:2] == ["I06: classify_joint gives UNRESOLVED_INTERVAL, the gate expects FAIL_OSC",
+                                "I08: classify_joint gives UNRESOLVED_INTERVAL, the gate expects FAIL_OSC"]
+    assert rp._OUTSIDE_UNRESOLVED.get() is False   # run_checks resets the switch
+
+
+def test_M40_changes_only_the_interval_joint_and_t23_blocks_and_its_mutant_entry_is_the_kill_set(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    _, under = rp.run_checks(gate28, gate29, "M40")
+    assert sorted(k for k in set(base) | set(under) if base.get(k) != under.get(k)) == M40_BLOCKS
+    assert rp.MUTANTS["M40"][0] == "outside_unresolved" and rp.KILLED_BY["M40"] == M40_KILLS
 
 
 # ---------------------------------------------------------------- M18, the fixed-lightest box-range checks removed (D100)
