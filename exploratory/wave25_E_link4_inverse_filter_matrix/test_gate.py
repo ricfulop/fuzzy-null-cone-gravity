@@ -1453,32 +1453,69 @@ def test_amd10_strict_bundle_tier1_and_tier2_all_edges() -> None:
     )
     assert r_true["sub_verdicts"]["qcd_cooling"] == "EXCLUDED_95" and r_true["status"] == "EXCLUDED"
 
-    # E-Schema {"lower": lo, "upper": hi} interval dict translation & null-bound rejection
-    r_iv = clf.evaluate_axiverse_strict_bundle(
-        {
-            "axiverse_scope_verified": True,
-            "axiverse_subcorridors": {
-                "bhsr": {
-                    "applicable": True,
-                    "m_a_eV": {"lower": Decimal("1e-12"), "upper": Decimal("5e-12")},
-                    "f_pert_GeV": {"lower": Decimal("2e16"), "upper": Decimal("3e16")},
+    # E-Schema {"lower": lo, "upper": hi} closed + 6 unusable/one-sided variants (@voxel #12359, @calcite #12365)
+    bhsr_variants = {
+        "closed": {"lower": Decimal("1e-12"), "upper": Decimal("5e-12")},
+        "null_lower": {"lower": None, "upper": Decimal("5e-12")},
+        "null_upper": {"lower": Decimal("1e-12"), "upper": None},
+        "both_null": {"lower": None, "upper": None},
+        "reversed": {"lower": Decimal("5e-12"), "upper": Decimal("1e-12")},
+        "bool_ep": {"lower": True, "upper": Decimal("5e-12")},
+        "extra_key": {"lower": Decimal("1e-12"), "upper": Decimal("5e-12"), "extra": 1},
+    }
+    for iv_val in bhsr_variants.values():
+        r_iv = clf.evaluate_axiverse_strict_bundle(
+            {
+                "axiverse_scope_verified": True,
+                "axiverse_subcorridors": {
+                    "bhsr": {
+                        "applicable": True,
+                        "route": "direct",
+                        "m_a_eV": iv_val,
+                        "f_pert_GeV": {"lower": Decimal("2e16"), "upper": Decimal("3e16")},
+                    },
+                    "qcd_cooling": dict(na_bhsr),
+                    "ula_structure": dict(na_ula),
                 },
-                "qcd_cooling": dict(na_bhsr),
-                "ula_structure": dict(na_ula),
             },
-        },
-        namespace="e_schema",
-        strict_decimal=True,
-    )
-    assert r_iv["sub_verdicts"]["bhsr"] == "OPEN" and r_iv["status"] == "OPEN"
-    with pytest.raises(ValueError, match="E-Schema interval dict"):
+            namespace="e_schema",
+            strict_decimal=True,
+        )
+        assert r_iv["sub_verdicts"]["bhsr"] == "OPEN" and r_iv["status"] == "OPEN"
+
+    # @calcite #12365 one-sided null endpoints on BOTH m_a_eV and f_pert_GeV return OPEN
+    for fld in ("m_a_eV", "f_pert_GeV"):
+        for ep in ("lower", "upper"):
+            bhsr_partial = {
+                "applicable": True,
+                "route": "direct",
+                "m_a_eV": {"lower": Decimal("1e-12"), "upper": Decimal("5e-12")},
+                "f_pert_GeV": {"lower": Decimal("2e16"), "upper": Decimal("3e16")},
+            }
+            bhsr_partial[fld] = {**bhsr_partial[fld], ep: None}
+            r_one = clf.evaluate_axiverse_strict_bundle(
+                {
+                    "axiverse_scope_verified": True,
+                    "axiverse_subcorridors": {
+                        "bhsr": bhsr_partial,
+                        "qcd_cooling": dict(na_bhsr),
+                        "ula_structure": dict(na_ula),
+                    },
+                },
+                namespace="e_schema",
+                strict_decimal=True,
+            )
+            assert r_one["sub_verdicts"]["bhsr"] == "OPEN" and r_one["status"] == "OPEN"
+
+    # Closed float dict under strict_decimal=True still raises TypeError (no float coercion bypass)
+    with pytest.raises(TypeError, match="strict_decimal=True"):
         clf.evaluate_axiverse_strict_bundle(
             {
                 "axiverse_scope_verified": True,
                 "axiverse_subcorridors": {
                     "bhsr": {
                         "applicable": True,
-                        "m_a_eV": {"lower": None, "upper": Decimal("5e-12")},
+                        "m_a_eV": {"lower": 1e-12, "upper": 5e-12},
                         "f_pert_GeV": Decimal("2e16"),
                     },
                     "qcd_cooling": dict(na_bhsr),
@@ -1656,6 +1693,32 @@ def test_amd10_eschema_tier0_routing_and_record_gates() -> None:
         )
     assert "decisive status" not in str(excinfo.value).lower()
 
+    # @calcite #12290 / @swift-boron #12362: evidence-only linked candidate_axiverse_screen trigger
+    # (NO axiverse_assessment, NO axiverse_subcorridors, NO synthetic linked_candidate_screen flag) must reject!
+    with pytest.raises(ValueError, match="pinned owner assessment record"):
+        clf.evaluate_axiverse_eschema_corridor(
+            {"parameters": {}},
+            {
+                "applicability": "in_scope",
+                "status": "unresolved",
+                "evidence": [
+                    {"identifier": "ref1", "kind": "literature", "claim": "primary"},
+                    {
+                        "identifier": "synthetic-axiverse-bhsr",
+                        "kind": "candidate_axiverse_screen",
+                        "candidate_axiverse_screen": {"subcorridor_id": "bhsr", "status": "OPEN"},
+                    },
+                ],
+                "checks": [
+                    {
+                        "purpose": "current_exclusion",
+                        "status": "unresolved",
+                        "evidence_ids": ["ref1", "synthetic-axiverse-bhsr"],
+                    }
+                ],
+            },
+        )
+
     # 4. Genuine 4986069a corridor['evidence'] shape (no source_ids) passes with bound assessment (@calcite #12188)
     in_compat_ok = clf.evaluate_axiverse_eschema_corridor(
         cand_comp,
@@ -1746,3 +1809,69 @@ def test_amd10_eschema_tier0_routing_and_record_gates() -> None:
     )
     assert in_mixed_ok["status"] == "UNRESOLVED" and in_mixed_ok["e_schema_status"] == "unresolved"
     assert in_mixed_ok["d3_25_na_downgraded"] is True and in_mixed_ok["assessment_bound"] is True
+
+    # 5. Bound OPEN acceptance regressions for all 7 @voxel #12359 & 4 @calcite #12365 E-Schema interval variants
+    # keeping original null/unusable endpoints untouched in candidate parameter digest
+    iv_variants = [
+        ("closed", "m_a_eV", {"lower": Decimal("1e-12"), "upper": Decimal("5e-12")}),
+        ("null_lower_m", "m_a_eV", {"lower": None, "upper": Decimal("5e-12")}),
+        ("null_upper_m", "m_a_eV", {"lower": Decimal("1e-12"), "upper": None}),
+        ("both_null_m", "m_a_eV", {"lower": None, "upper": None}),
+        ("reversed_m", "m_a_eV", {"lower": Decimal("5e-12"), "upper": Decimal("1e-12")}),
+        ("bool_ep_m", "m_a_eV", {"lower": True, "upper": Decimal("5e-12")}),
+        ("extra_key_m", "m_a_eV", {"lower": Decimal("1e-12"), "upper": Decimal("5e-12"), "extra": 1}),
+        ("null_lower_f", "f_pert_GeV", {"lower": None, "upper": Decimal("3e16")}),
+        ("null_upper_f", "f_pert_GeV", {"lower": Decimal("2e16"), "upper": None}),
+    ]
+    for _lbl, target_fld, target_val in iv_variants:
+        bhsr_open_iv = {
+            "applicable": True,
+            "route": "direct",
+            "m_a_eV": {"lower": Decimal("1e-12"), "upper": Decimal("5e-12")},
+            "f_pert_GeV": {"lower": Decimal("2e16"), "upper": Decimal("3e16")},
+        }
+        bhsr_open_iv[target_fld] = target_val
+        p_iv = {
+            "axiverse_scope_verified": True,
+            "axiverse_subcorridors": {"bhsr": bhsr_open_iv, "qcd_cooling": na_row, "ula_structure": na_row},
+        }
+        cand_iv, assess_iv = _make_bound_eschema_candidate_and_assessment(p_iv, "OPEN")
+        r_bound_iv = clf.evaluate_axiverse_eschema_corridor(
+            cand_iv,
+            {
+                "applicability": "in_scope",
+                "status": "unresolved",
+                "source_ids": ["ref1"],
+                "checks": [{"purpose": "current_exclusion", "status": "unresolved", "axiverse_assessment": assess_iv}],
+            },
+            strict_decimal=True,
+        )
+        assert r_bound_iv["status"] == "OPEN" and r_bound_iv["e_schema_status"] == "unresolved"
+        assert r_bound_iv["assessment_bound"] is True
+
+    # Null-endpoint interval CANNOT be claimed as SURVIVES_DAY0 / compatible
+    bad_one_params = {
+        "axiverse_scope_verified": True,
+        "axiverse_subcorridors": {
+            "bhsr": {
+                "applicable": True,
+                "route": "direct",
+                "m_a_eV": {"lower": None, "upper": Decimal("1e-20")},
+                "f_pert_GeV": Decimal("1e12"),
+            },
+            "qcd_cooling": qcd_sub,
+            "ula_structure": ula_sub,
+        },
+    }
+    cand_bad_one, assess_bad_one = _make_bound_eschema_candidate_and_assessment(bad_one_params, "SURVIVES_DAY0")
+    with pytest.raises(ValueError, match="does not follow"):
+        clf.evaluate_axiverse_eschema_corridor(
+            cand_bad_one,
+            {
+                "applicability": "in_scope",
+                "status": "compatible",
+                "source_ids": ["ref1"],
+                "checks": [{"purpose": "current_exclusion", "status": "compatible", "axiverse_assessment": assess_bad_one}],
+            },
+            strict_decimal=True,
+        )

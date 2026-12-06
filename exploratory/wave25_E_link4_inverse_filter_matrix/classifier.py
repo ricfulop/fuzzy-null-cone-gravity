@@ -462,6 +462,10 @@ ESCHEMA_AXIVERSE_NUMERIC_INTERVAL_FIELDS: frozenset[str] = frozenset(
     }
 )
 
+ESCHEMA_AXIVERSE_NONNEGATIVE_INTERVAL_FIELDS: frozenset[str] = frozenset(
+    {"local_dm_fraction", "omega_a_h2"}
+)
+
 
 def _reject_json_constant(token: str) -> Any:
     raise ValueError(f"Non-RFC-8259 JSON constant rejected: {token!r}")
@@ -2206,6 +2210,36 @@ def compute_eschema_parameter_digest(parameters: Mapping[str, Any]) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
+def _project_eschema_closed_interval_dict(
+    iv_map: Mapping[str, Any],
+    *,
+    positive: bool,
+) -> list[Any] | None:
+    """Project valid closed E-Schema {'lower', 'upper'} objects to [lo, hi]; else fail closed to None (OPEN)."""
+    if set(iv_map.keys()) != {"lower", "upper"}:
+        return None
+    lo, hi = iv_map["lower"], iv_map["upper"]
+    if lo is None or hi is None:
+        return None
+    if (
+        isinstance(lo, bool)
+        or isinstance(hi, bool)
+        or not isinstance(lo, (int, float, Decimal))
+        or not isinstance(hi, (int, float, Decimal))
+    ):
+        return None
+    try:
+        lo_d = lo if isinstance(lo, Decimal) else Decimal(str(lo))
+        hi_d = hi if isinstance(hi, Decimal) else Decimal(str(hi))
+    except DecimalException:
+        return None
+    if not lo_d.is_finite() or not hi_d.is_finite() or lo_d > hi_d:
+        return None
+    if (positive and lo_d <= Decimal(0)) or (not positive and lo_d < Decimal(0)):
+        return None
+    return [lo, hi]
+
+
 def _normalize_strict_axiverse_subcorridor(
     sub_id: str,
     raw_sub: Any,
@@ -2239,18 +2273,20 @@ def _normalize_strict_axiverse_subcorridor(
 
     translated = dict(raw_sub)
     if namespace == "e_schema":
+        if sub_id == "bhsr":
+            route = translated.get("route")
+            if route == "direct":
+                translated.pop("tau_a", None)
+                translated.pop("instanton_prefactor_GeV", None)
+            elif route == "iib_instanton":
+                translated.pop("m_a_eV", None)
+                translated.pop("f_pert_GeV", None)
         for field in ESCHEMA_AXIVERSE_NUMERIC_INTERVAL_FIELDS:
             if field in translated and isinstance(translated[field], Mapping):
-                iv_map = translated[field]
-                if (
-                    set(iv_map.keys()) != {"lower", "upper"}
-                    or iv_map["lower"] is None
-                    or iv_map["upper"] is None
-                ):
-                    raise ValueError(
-                        f"{sub_id}.{field}: E-Schema interval dict must have non-null 'lower' and 'upper' keys"
-                    )
-                translated[field] = [iv_map["lower"], iv_map["upper"]]
+                translated[field] = _project_eschema_closed_interval_dict(
+                    translated[field],
+                    positive=(field not in ESCHEMA_AXIVERSE_NONNEGATIVE_INTERVAL_FIELDS),
+                )
 
     if "scope_verified" in raw_sub:
         local_sv = raw_sub["scope_verified"]
