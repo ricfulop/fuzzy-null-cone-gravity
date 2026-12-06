@@ -1,0 +1,8 @@
+date	decision_id	summary	rationale
+2026-12-04	D01	Claim cross-family pre-launch audit X-D1-Pilot of @swift-quartz commit 5fc8892 (Claude Haiku)	Disjoint from completed X-D1 (d959b63, @swift-photon), completed D1-direct (9f18993, @xenon), and @swift-pumice B5 (C1 P5). High leverage before first SU(5) two-start production launch; zero compute/remote spend.
+2026-12-04	D02	Freeze design_gate.json and grade-driven verdict.py before running any audit probe	Enforces Errata 33 and 51: 10 pinned target SHA-256 digests, 5 pre-registered probes (P1-P5), all 4 overall verdicts reachable via single-probe mutation, strict fail-closed validation.
+2026-12-04	D03	Execute Probes P1-P4 against pinned 5fc8892 using independent octonion-Clifford engine and deterministic fault injection	P4 VERIFIED_PASS (max kernel/phase/force diff <= 6.32e-14, 24I anchor bit-exact); P1-P3 BLOCKER_DEFECT with 3 CRITICAL, 6 MAJOR, 2 MINOR live-reproduced pre-launch defects. Deterministic sentinel 99.5 used for read_load1 bypass check so JSON replay is bit-reproducible.
+2026-12-04	D04	Add P3-F4 corroborating @nickel #700 and @basalt #689 zero-denominator additive sum loss (-3/8 vs 0)	Live-reproduced on d4c_export at 5fc8892: dropping momenta on HOLD-ZERO-DENOMINATOR changes exact pooled C=-3/8 to 0. Brings verified finding tally to 3 CRITICAL, 7 MAJOR, 2 MINOR.
+2026-12-04	D05	Complete P5 pure-Init Lean 4.36.0 formalization, Arial-only 300-dpi figure, reproduce.py --check, and 100% handoff-leaf tamper suite	20 pure-Init Lean theorems (0 warn, 0 sorry, standard axioms, 6/6 live mutations killed), Arial-only PDF verified via pdffonts, deterministic results.json and wave25_handoff.json, full -W error pytest suite.
+
+
