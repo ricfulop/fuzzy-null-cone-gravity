@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D118).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D119).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -926,6 +926,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M31", ["T17", "T24"]),
     ("M32", ["T28", "T6"]),
     ("M34", ["T28"]),
+    ("M35", ["points"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -3856,6 +3857,136 @@ def test_M34_moves_only_the_joints_record_and_only_the_label_and_reason_of_I42(g
     assert base["subregions"] == under["subregions"]
     assert base["reported"] == under["reported"]
     assert base["partition"] == under["partition"]
+
+
+# ---------------------------------------------------------------- M35, the decision floors at lightest mass 0 as F60 constants (D119)
+
+# calcite #11434 rules that M35 runs alone on D118 4dc3c0b1, option (a): at lightest mass 0, the min and best floors that box_sign
+# reads compare a Fraction sum with the pinned 60-decimal F60 string as an exact constant, not with Rule E. Edge arguments,
+# floor_sign, the enclosures, T21, T22, the reporting and the handoff keep Rule E. Measured on 4dc3c0b1 plus this change: four
+# fixtures flip, B27 and B29 from FAIL_OSC to MARGINAL_OSC, and B28 and B30 from MARGINAL_OSC to SURVIVES_OSC_LCDM. The only check
+# that fails is points, and no record moves. T34_gap_claim fails at the baseline too, so it is not a kill. M35 adds no check.
+M35_FLIPS = ["B27", "B28", "B29", "B30"]
+M35_KILLS = ["points"]
+M35_LINES = ["B27: label MARGINAL_OSC, gate says FAIL_OSC", "B28: label SURVIVES_OSC_LCDM, gate says MARGINAL_OSC",
+             "B29: label MARGINAL_OSC, gate says FAIL_OSC", "B30: label SURVIVES_OSC_LCDM, gate says MARGINAL_OSC"]
+
+
+def _m35_on():
+    return rp._F60_DECISION.set(True)
+
+
+def _m35_off(token):
+    rp._F60_DECISION.reset(token)
+
+
+def test_M35_the_switch_is_off_outside_a_run_and_the_pinned_constants_are_the_gate_strings(gates):
+    _, gate29 = gates
+    assert rp._F60_DECISION.get() is False
+    token = _m35_on()
+    try:
+        assert rp._F60_DECISION.get() is True
+        assert rp._JOINT_GUARD_HI.get() is False and rp._SUM_LO_3X.get() is False   # M35 leaves the other switches alone
+    finally:
+        _m35_off(token)
+    assert rp._F60_DECISION.get() is False
+    sd = gate29["derived_expected"]["sum_only_floors_decimal"]
+    for ordering in ("NO", "IO"):
+        assert rp.SUM_ONLY_F60[(ordering, "min")] == rp.dec_fraction(sd[ordering]["floor_box3"]["F60"])
+        assert rp.SUM_ONLY_F60[(ordering, "best")] == rp.dec_fraction(sd[ordering]["floor_central"]["F60"])
+        assert gate29["thresholds"][ordering]["floor_box3_report_F60"] == sd[ordering]["floor_box3"]["F60"]
+        assert gate29["thresholds"][ordering]["floor_central_report_F60"] == sd[ordering]["floor_central"]["F60"]
+
+
+def test_M35_the_decision_floor_is_the_constant_only_for_a_fraction_sum_at_lightest_zero_min_or_best(gates):
+    s = rp.dec_fraction("0.0578")
+    box = rp.box_edge("NO", "min", rp.ZERO)
+    central = rp.central_edge("IO")
+    assert rp.f60_decision_floor(s, box) is None and rp.f60_decision_floor(s, central) is None   # off outside a run
+    token = _m35_on()
+    try:
+        assert rp.f60_decision_floor(s, box) == rp.SUM_ONLY_F60[("NO", "min")]
+        assert rp.f60_decision_floor(s, central) == rp.SUM_ONLY_F60[("IO", "best")]
+        assert rp.f60_decision_floor(box, box) is None                                    # an Edge sum keeps Rule E
+        assert rp.f60_decision_floor(s, rp.box_edge("NO", "min", rp.dec_fraction("0.01"))) is None   # a fixed-mass edge too
+    finally:
+        _m35_off(token)
+
+
+def test_M35_flips_exactly_B27_to_B30_from_FAIL_OSC_and_MARGINAL_OSC(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    base = _all_outcomes(gate29, th)
+    token = _m35_on()
+    try:
+        m35 = _all_outcomes(gate29, th)
+    finally:
+        _m35_off(token)
+    assert sorted(i for i in base if base[i] != m35[i]) == M35_FLIPS
+    assert (base["B27"], m35["B27"]) == ("FAIL_OSC", "MARGINAL_OSC")
+    assert (base["B29"], m35["B29"]) == ("FAIL_OSC", "MARGINAL_OSC")
+    assert (base["B28"], m35["B28"]) == ("MARGINAL_OSC", "SURVIVES_OSC_LCDM")
+    assert (base["B30"], m35["B30"]) == ("MARGINAL_OSC", "SURVIVES_OSC_LCDM")
+
+
+def test_M35_keeps_the_raises_and_reasons_of_the_other_points_and_the_flipped_points_have_no_reason(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    pts = {p["id"]: p for p in gate29["box_fixtures"]}
+    ids = ["B16", "B25", "B26", "B27", "B28", "B29", "B30"]
+    base = {i: rp.point_outcome(pts[i], th) for i in ids}
+    token = _m35_on()
+    try:
+        m35 = {i: rp.point_outcome(pts[i], th) for i in ids}
+    finally:
+        _m35_off(token)
+    assert base["B16"] == m35["B16"] == (rp.RAISE, "3x guard: sum below 3 x lightest")
+    assert base["B25"] == m35["B25"] == (rp.RAISE, "3x guard: sum below 3 x lightest")
+    assert base["B26"] == m35["B26"] == ("FAIL_OSC", None)
+    for i in ("B27", "B28", "B29", "B30"):
+        assert m35[i][1] is None
+
+
+def test_M35_fails_the_measured_kill_set_points_only_and_no_other_check_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    base_fails, _ = rp.run_checks(gate28, gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M35")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M35_KILLS
+    for name in rp.KILL_CHECKS:
+        if name not in M35_KILLS:
+            assert fails[name] == [], name
+    assert fails["T34_gap_claim"] == base_fails["T34_gap_claim"]   # T34_gap_claim fails at the baseline too, so it is not a kill
+    assert fails["points"] == M35_LINES
+    assert rp._F60_DECISION.get() is False        # run_checks resets the switch
+
+
+def test_M35_leaves_floor_sign_T21_T22_the_edges_and_the_edge_labels_unchanged(gates):
+    gate28, gate29 = gates
+    th = rp.thresholds(gate29)
+    box = rp.box_edge("NO", "min", rp.ZERO)
+    f60 = rp.SUM_ONLY_F60[("NO", "min")]
+    _, base_rec = rp.run_checks(gate28, gate29)
+    base_edge_label = rp.label(box, "NO", None, th)
+    fails, under = rp.run_checks(gate28, gate29, "M35")
+    assert fails["T21"] == [] and fails["T22"] == []
+    for field in ("edges", "sum_only_floors", "reported", "handoff"):
+        assert under[field] == base_rec[field], field
+    token = _m35_on()
+    try:
+        assert rp.floor_sign(f60, box) == -1                          # floor_sign stays Rule E: the F60 string lies below the edge
+        assert rp.label(box, "NO", None, th) == base_edge_label       # an Edge argument keeps Rule E
+    finally:
+        _m35_off(token)
+
+
+def test_M35_moves_no_record_and_its_mutant_entry_is_the_points_kill(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    _, under = rp.run_checks(gate28, gate29, "M35")
+    assert sorted(k for k in set(base) | set(under) if base.get(k) != under.get(k)) == []
+    assert rp.MUTANTS["M35"][0] == "f60_decision" and rp.KILLED_BY["M35"] == M35_KILLS
 
 
 # ---------------------------------------------------------------- M18, the fixed-lightest box-range checks removed (D100)

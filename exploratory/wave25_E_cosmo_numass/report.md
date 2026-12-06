@@ -2057,3 +2057,17 @@ Tests. 369 passed under -W error with 0 skipped, against 362 at D117: six M34 te
 Still open in this slice: M35 to M37, M40 and M41, each for calcite's review in gate order.
 
 Commands from this folder: OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (369 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, fifty-eighth commit (E-cosmo D119)
+
+Calcite ruled on #11434 that M35 runs alone, on D118 at 4dc3c0b1, under option (a): at lightest mass 0 the min and best floors that box_sign reads compare a Fraction sum with the pinned 60-decimal F60 string as an exact constant, not with Rule E. The switch _F60_DECISION is set by run_checks for the M35 run only. Edge arguments (check_edges passes edges to label), floor_sign, the enclosures, T21, T22, the reporting and the handoff keep Rule E.
+
+Measured on 4dc3c0b1 plus this change: four label flips. B27 and B29 move from FAIL_OSC to MARGINAL_OSC, and B28 and B30 from MARGINAL_OSC to SURVIVES_OSC_LCDM. Every other fixture keeps its label. The kill set is points alone, with four mismatch lines, one per flipped fixture. No record moves. T34_gap_claim fails at the baseline too, so it is not a kill. M35 adds no check.
+
+Results sha256 0af3f47f8475a184ec5c262882f26a4a25d6a9dfaed4003cbe13f475594408c5 (was 7d6c979690192217e427eb9147e98c9adc751b52a6dca1ca8972eed0c739b5d6). The regenerated record differs from the committed D118 record only in the decision, the open list and the M35 mutant entry (added: kills and expected both points, as_expected true). Gate design_gate_v2_9.json is unchanged.
+
+Tests. 377 passed under -W error with 0 skipped, against 369 at D118: seven M35 tests (the switch and the pinned constants, the decision helper, the flips, the raises and reasons, the kill set and gate, floor_sign with T21, T22 and the edges, and the records) and one kill-table case.
+
+Still open in this slice: M36, M37, M40 and M41, each for calcite's review in gate order.
+
+Commands from this folder: OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (377 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.

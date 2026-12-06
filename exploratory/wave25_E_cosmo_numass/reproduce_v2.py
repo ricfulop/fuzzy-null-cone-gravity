@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D118).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D119).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -55,7 +55,7 @@ Scope so far:
     gates by reference (D50), never as a decimal: each record equals its gate entry, rebuilds its radicands and certified
     bracket, and no bracket or long decimal appears in the handoff. It kills M5 and M24, the two mutants it measures.
 
-Outside this work (later slices): mutants M35 to M37, M40 and M41 (M1 to M34, M38, M39 and M42 are registered).
+Outside this work (later slices): mutants M36 to M37, M40 and M41 (M1 to M35, M38, M39 and M42 are registered).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
 bracket, and a bracket is used only when Rule E certifies it. Importing this module writes nothing.
@@ -207,6 +207,11 @@ _MALFORMED_UNRESOLVED = contextvars.ContextVar("e_cosmo_malformed_unresolved", d
 # instead of lightest_lo. The operand only: the diagnostic text, the M34 control (guard_bound "hi") and the rest of classify_joint are
 # unchanged. False outside a run; run_checks sets it for the M34 run only.
 _JOINT_GUARD_HI = contextvars.ContextVar("e_cosmo_joint_guard_hi", default=False)
+# D119: the M35 switch of the run in progress (calcite #11434: M35 alone on D118 4dc3c0b1, option (a)): at lightest mass 0, the min and
+# best floors that box_sign reads compare a Fraction sum with the pinned F60 string as an exact constant, not with Rule E. Edge
+# arguments, floor_sign, the enclosures, T21, T22, the reporting and the handoff keep Rule E. False outside a run; run_checks sets it
+# for the M35 run only.
+_F60_DECISION = contextvars.ContextVar("e_cosmo_f60_decision", default=False)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
@@ -334,6 +339,9 @@ MUTANTS = {
                                     "point rule, the 3x guards and the well-formed paths are unchanged"),
     "M34": ("joint_guard_hi", "the joint 3x guard reads lightest_hi instead of lightest_lo for the default guard bound (the operand "
                              "only: the diagnostic text, the M34 control and the rest of classify_joint are unchanged)"),
+    "M35": ("f60_decision", "the decision floors at lightest mass 0 (the min and best corners, read by box_sign for a Fraction sum) "
+                            "are the 60-decimal F60 strings used as exact constants, not Rule E; floor_sign, the enclosures, T21, "
+                            "T22, the reporting and the handoff are unchanged"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -418,7 +426,11 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              # I42 (a joint with sum_hi equal to 3 x lightest_lo and a larger lightest_hi), FAIL_OSC to RAISE_ValueError, with the
              # unchanged text "3x guard on lightest_lo" as its reason. The measured kill set is T28 alone: its I42 line, and its
              # changed-set line, which reads [] because the default and the explicit hi reading now agree.
-             "M34": ["T28"]}
+             "M34": ["T28"],
+             # M35 (D119): measured under the mutant (calcite #11434, option (a)); not a gate name. Its four label flips are B27 and
+             # B29, FAIL_OSC to MARGINAL_OSC, and B28 and B30, MARGINAL_OSC to SURVIVES_OSC_LCDM, the four sum-only floors' F60 sums.
+             # The measured kill set is points alone. No check record moves. T34_gap_claim fails at the baseline too, so it is not a kill.
+             "M35": ["points"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes. T6 joined at D91 with M10:
 # no mutant before M10 changes a guard, so no kill set before D91 changes. T16 joined at D95 with M16: no mutant before M16
@@ -444,6 +456,8 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
 # M32 (D117) adds no check either: T6 and T28 already read the battery row and the three malformed fixtures that it moves, and the
 # malformed switch is off outside an M32 run.
 # M34 (D118) adds no check either: T28 already reads I42 and the M34 control, and the joint guard switch is off outside an M34 run.
+# M35 (D119) adds no check either: points already reads B27 to B30, the four sum-only fixtures that it moves, and the F60 switch is off
+# outside an M35 run.
 KILL_CHECKS =("constants", "rule_b", "T6", "T16", "T31", "T31_partition", "T31_handoff", "T32", "T33", "points", "rows",
                "T34", "T28", "T17", "T24", "T22", "T14", "T23")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -694,6 +708,14 @@ def linear_floor(e):
 SUM_ONLY_LITERAL = {("NO", "min"): Fraction("0.057826228915180425"), ("NO", "best"): Fraction("0.05878431004734465"),
                     ("IO", "min"): Fraction("0.09758237272825773"), ("IO", "best"): Fraction("0.09892232664659655")}
 
+# D119 (M35): the four 60-decimal F60 strings of the gate's sum-only floors (derived_expected.sum_only_floors_decimal, which the
+# *_report_F60 thresholds repeat), keyed by (ordering, corner). "min" is the 3-sigma box floor S_min(0) and "best" the central floor,
+# both at lightest mass 0. Each literal is the exact rational of its string; the suite proves that each equals the gate's string.
+SUM_ONLY_F60 = {("NO", "min"): Fraction("0.057826228915180421949464519000843842413927598494487623901443"),
+                ("NO", "best"): Fraction("0.058784310047344650058868771197323991096078591840596908337058"),
+                ("IO", "min"): Fraction("0.097582372728257718947085316630290859366547488333974399237609"),
+                ("IO", "best"): Fraction("0.098922326646596544784353714532732867204660430858916457794407")}
+
 
 def sum_only_literal(e):
     """M25 (D111): the literal that stands for a sum-only floor (lightest mass 0, corner "min" or "best") when run_checks sets
@@ -769,9 +791,22 @@ def edge_binary64(e):
     return to_binary64(e.lightest) + math.sqrt(to_binary64(e.A)) + math.sqrt(to_binary64(e.B))
 
 
+def f60_decision_floor(s, e):
+    """M35 (D119): the pinned F60 rational that stands for a decision floor at lightest mass 0 (corner "min" or "best") when
+    run_checks sets _F60_DECISION for the M35 run only, for a Fraction sum s; otherwise None. An Edge s keeps Rule E, and so
+    does every reader outside box_sign."""
+    if not _F60_DECISION.get() or not isinstance(s, Fraction) or e.lightest != 0 or e.corner not in ("min", "best"):
+        return None
+    return SUM_ONLY_F60[(e.ordering, e.corner)]
+
+
 def box_sign(s, e):
-    """Sign of s - e for a box edge or a floor (the classifier's comparisons). Under M20 (D106) the sum, given as a
+    """Sign of s - e for a box edge or a floor (the classifier's comparisons). Under M35 (D119) a Fraction sum against a
+    lightest-mass-0 min or best floor is compared with its F60 constant (f60_decision_floor). Under M20 (D106) the sum, given as a
     Fraction or an Edge, and the edge e are read in binary64 and compared there; otherwise this is the exact sign_diff."""
+    f60 = f60_decision_floor(s, e)
+    if f60 is not None:
+        return (s > f60) - (s < f60)
     if not _BINARY64_COMPARE.get():
         return sign_diff(s, e)
     a = edge_binary64(s) if isinstance(s, Edge) else to_binary64(s)
@@ -2379,9 +2414,11 @@ def run_checks(gate28, gate29, mutant=None):
     step3_token = _STEP3_BOUNDARY_LABEL.set(kind == "step3_boundary")   # M31 (D116): step (iii) returns UNRESOLVED_BOUNDARY_OR_STRADDLE, M31 only
     malformed_token = _MALFORMED_UNRESOLVED.set(kind == "malformed_unresolved")   # M32 (D117): malformed bounds return UNRESOLVED_INTERVAL, M32 only
     joint_guard_token = _JOINT_GUARD_HI.set(kind == "joint_guard_hi")   # M34 (D118): the joint 3x guard reads lightest_hi, M34 only
+    f60_token = _F60_DECISION.set(kind == "f60_decision")   # M35 (D119): box_sign compares the decision floors with F60 constants, M35 only
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _F60_DECISION.reset(f60_token)
         _JOINT_GUARD_HI.reset(joint_guard_token)
         _MALFORMED_UNRESOLVED.reset(malformed_token)
         _STEP3_BOUNDARY_LABEL.reset(step3_token)
@@ -2528,6 +2565,8 @@ def _run_checks(gate28, gate29, mutant=None):
             pass                     # M32 (D117): classify_interval and classify_joint read the malformed switch, which run_checks sets
         elif kind == "joint_guard_hi":
             pass                     # M34 (D118): classify_joint's 3x guard reads the joint guard switch, which run_checks sets
+        elif kind == "f60_decision":
+            pass                     # M35 (D119): box_sign reads the F60 switch, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -2619,7 +2658,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D118",
+        "decision": "D119",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -2647,7 +2686,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M35-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M26, M27, M28, M29, M30, M31, M32, M33, M34, M38, M39 and M42 are "
+        "open_in_slice_1": ["M36, M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M26, M27, M28, M29, M30, M31, M32, M33, M34, M35, M38, M39 and M42 are "
                             "registered)"],
     }
 
