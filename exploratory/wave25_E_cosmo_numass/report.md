@@ -1985,3 +1985,21 @@ Still open in this slice: M29, M31, M32, M34 to M37, M40 and M41, each for calci
 Commands from this folder: OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (336 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1
 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, fifty-fourth commit (E-cosmo D115)
+
+Calcite cleared D114 at 27fde965 on #10781 ("Proceed with M29 alone") and asked for M29 alone, in gate order, with M31 held for review. M29 changes only the sum operand of the fixed-lightest interval guard and of the joint guard, from sum_hi to sum_lo, against 3 x lightest. The comparison stays strict, and the exact product, the joint's lower-lightest operand, the check ordering and the point guard are unchanged. The switch _SUM_LO_3X is set by run_checks for the M29 run only.
+
+Measured on 27fde965 plus this change: six label flips, which are the gate's structured M29 list: I19 (UNRESOLVED_INTERVAL to RAISE_ValueError) and I33, I35, I36, I37 and I42 (FAIL_OSC to RAISE_ValueError). An exact scan of the interval fixtures gives the same six, with sum_lo < 3 x lightest_lo <= sum_hi after the input checks.
+
+Kill set: T23 (I33, I35, I36 and I37, and the no-raise window of I36 and I37), T24 (I19's straddle, which the gate expects to stay UNRESOLVED_INTERVAL) and T28 (I35, I37 and I42, and the M34 control's line, which gains I06 because that control reads sum_lo against lightest_hi). T21, T34 and T31_partition measure nothing new, and M29 adds no check. The T34_gap_claim line is the baseline's own (it is FAIL at 27fde965 as well), not a kill.
+
+Records that move in mutant runs only: joints (I06 under the M34 control, I35, I37 and I42), subregions (the straddle of I19) and t23 (outcomes and windows). The reported (base) record, the partition record, the sum-only floors, the edges and the checks are unchanged. Gate design_gate_v2_9.json is unchanged.
+
+Results sha256 5cd9b0b2f0756a35d3414d71a56a54eceec444fb9c6af8936255572cd0b88078 (was 1236dcb7a3e533e61c02e6d26f897511088d9b66c8889e75a5af0890d0f91553). A scratch check against the committed D114 record confirms that only the decision, the open list and the M29 mutant entry differ, with M29 kills equal to its expected list and every mutant as expected.
+
+Tests. 344 passed under -W error with 0 skipped, against 336 at D114: seven M29 tests (the switch; the window fixtures and their margins; the six label flips; the strict comparison at sum_lo equal to 3 x lightest; the kill set and gate; T21, T34 and the edges; the records) and one kill-table case.
+
+Still open in this slice: M31, M32, M34 to M37, M40 and M41, each for calcite's review in gate order. M31 is held.
+
+Commands from this folder: OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (344 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.

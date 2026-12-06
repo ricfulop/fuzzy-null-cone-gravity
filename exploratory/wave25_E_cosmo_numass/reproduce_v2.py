@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D114).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D115).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -55,7 +55,7 @@ Scope so far:
     gates by reference (D50), never as a decimal: each record equals its gate entry, rebuilds its radicands and certified
     bracket, and no bracket or long decimal appears in the handoff. It kills M5 and M24, the two mutants it measures.
 
-Outside this work (later slices): mutants M29, M31, M32, M34 to M37, M40 and M41 (M1 to M28, M30, M33, M38, M39 and M42 are registered).
+Outside this work (later slices): mutants M31, M32, M34 to M37, M40 and M41 (M1 to M30, M33, M38, M39 and M42 are registered).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
 bracket, and a bracket is used only when Rule E certifies it. Importing this module writes nothing.
@@ -188,6 +188,11 @@ _SUM_STRADDLE_LABEL = contextvars.ContextVar("e_cosmo_sum_straddle_label", defau
 # joint (classify_joint, on sum_hi against lightest_lo). The product stays exact. False outside a run; run_checks sets it for the M28
 # run only.
 _NONSTRICT_3X = contextvars.ContextVar("e_cosmo_nonstrict_3x", default=False)
+# D115: the M29 switch of the run in progress (calcite #10781: M29 alone, in gate order): the fixed-lightest interval guard
+# (classify_interval) and the joint guard (classify_joint) read sum_lo, not sum_hi, in their 3x comparison. The comparison stays
+# strict, and the exact product, the joint's lower-lightest operand and the point guard are unchanged. False outside a run;
+# run_checks sets it for the M29 run only.
+_SUM_LO_3X = contextvars.ContextVar("e_cosmo_sum_lo_3x", default=False)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
@@ -304,6 +309,9 @@ MUTANTS = {
     "M28": ("nonstrict_3x", "the 3x guard is non-strict: a sum equal to 3 x lightest raises, at the point, fixed-lightest interval "
                             "and joint guards (sum_hi, and lightest_lo for the joint), with the exact product unchanged; the equality "
                             "cases are B26, I33, I35 and I42, and a sum strictly above 3 x lightest keeps its label"),
+    "M29": ("sum_lo_3x", "the fixed-lightest interval guard and the joint guard read sum_lo, not sum_hi, in their 3x comparison, "
+                        "still strict, with the exact product, the joint's lower-lightest operand and the point guard unchanged; "
+                        "the six candidates of the gate's M29 list are I19, I33, I35, I36, I37 and I42"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -366,7 +374,13 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              # freeze fixtures B26, I33, I35 and I42, each FAIL_OSC to RAISE_ValueError. The measured kill set reads T23 (B26, I33, I35),
              # T28 (I35 and I42, and the M34 control's line, which goes empty), points (B26) and T31_partition (I19's first breakpoint,
              # the rational 0.0675, which is exactly 3 x lightest and is not a fixture endpoint). T21, T24 and T34 measure nothing new.
-             "M28": ["T23", "T28", "T31_partition", "points"]}
+             "M28": ["T23", "T28", "T31_partition", "points"],
+             # M29 (D115): measured under the mutant (calcite #10781, gate order); not a gate name. Its six label flips are the gate's M29
+             # list, I19, I33, I35, I36, I37 and I42: I19 from UNRESOLVED_INTERVAL, the other five from FAIL_OSC, each to RAISE_ValueError.
+             # The measured kill set reads T23 (I33, I35, I36 and I37, and the no-raise window of I36 and I37), T24 (I19's straddle, which
+             # the gate expects to stay UNRESOLVED_INTERVAL) and T28 (I35, I37 and I42, and the M34 control's line, which gains I06).
+             # T21, T34 and T31_partition measure nothing new. The T34_gap_claim line is the baseline's own and is not a kill.
+             "M29": ["T23", "T24", "T28"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes. T6 joined at D91 with M10:
 # no mutant before M10 changes a guard, so no kill set before D91 changes. T16 joined at D95 with M16: no mutant before M16
@@ -385,6 +399,8 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
 # decimal switch is off outside an M26 run. M27 (D113) adds no check either: T17 and T24 already read the straddles it moves, and
 # the straddle label switch is off outside an M27 run. M28 (D114) adds no check either: T23, T28, T31_partition and points already read
 # the four equality fixtures and I19's first breakpoint that it moves, and the non-strict switch is off outside an M28 run.
+# M29 (D115) adds no check either: T23, T24 and T28 already read the six window fixtures, I19's straddle and the M34 control that it
+# moves, and the sum-lo switch is off outside an M29 run.
 KILL_CHECKS =("constants", "rule_b", "T6", "T16", "T31", "T31_partition", "T31_handoff", "T32", "T33", "points", "rows",
                "T34", "T28", "T17", "T24", "T22", "T14", "T23")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -1177,7 +1193,7 @@ def classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest, th, compare
     """rules.interval (D33, D37, D38, D40, D43; T17), steps (i) to (iii), for one sum interval at one lightest mass.
     lightest is None for a sum-only interval: its box is the floor S_min(0), and it has no upper edge.
 
-    The checks come first: sum_lo above sum_hi raises ValueError, and so does the 3x guard on sum_hi (equality passes;
+    The checks come first: sum_lo above sum_hi raises ValueError, and so does the 3x guard on sum_hi, or on sum_lo under M29 (D115, M29 run only; equality passes;
     M28, D114, makes equality raise too, for the M28 run only).
     Then (i) FAIL_OSC when sum_hi < S_min(x), or when sum_lo > S_max(x) for a box mass. (ii) An interval that straddles
     an edge or the floor is UNRESOLVED_INTERVAL and is not clipped: sum_lo < S_min(x) <= sum_hi, or sum_lo <= S_max(x)
@@ -1198,7 +1214,8 @@ def classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest, th, compare
         lightest = checked_input("lightest", lightest)
     if sum_lo > sum_hi:
         raise ValueError("sum_lo above sum_hi")
-    if lightest is not None and three_x_rejects(sum_hi, lightest):
+    guard_sum = sum_lo if _SUM_LO_3X.get() else sum_hi   # M29 (D115): the fixed-lightest 3x guard reads sum_lo, M29 run only
+    if lightest is not None and three_x_rejects(guard_sum, lightest):
         raise ValueError("3x guard on lightest")
     if _INTERVAL_BOXFREE.get() and lightest is not None:   # M18 (D100): no fixed-lightest box-range checks, box-free endpoints
         lo_label = label(max(sum_lo, three_x(lightest)), ordering, lightest, th, cosmology, contact=contact, box=False)
@@ -1257,7 +1274,7 @@ def classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi
                    contact="gate"):
     """rules.joint (D33, D37, D43, OL15), after the input checks of step 1. Raises ValueError before any label for a
     missing lightest bound, lightest_lo above lightest_hi, sum_lo above sum_hi, or sum_hi below 3 x lightest_lo
-    (equality passes, unless M28 (D114) makes equality raise too for the M28 run only; the guard reads lightest_lo, never
+    (equality passes, unless M28 (D114) makes equality raise too for the M28 run only; the guard reads sum_lo under M29 (D115, that run only) and lightest_lo, never
     lightest_hi; guard_bound="hi" is only the M34 control of
     T28). If lightest_lo = lightest_hi the call is the interval rule at that mass (I35), which needs the thresholds
     th; th=None with equal bounds raises TypeError. Otherwise the joint is FAIL_OSC when sum_hi < S_min(lightest_lo)
@@ -1282,7 +1299,8 @@ def classify_joint(ordering, cosmology, sum_lo, sum_hi, lightest_lo, lightest_hi
     if sum_lo > sum_hi:
         raise ValueError("sum_lo above sum_hi")
     guard_x = lightest_lo if guard_bound == "lo" else lightest_hi
-    if three_x_rejects(sum_hi, guard_x):
+    guard_sum = sum_lo if _SUM_LO_3X.get() else sum_hi   # M29 (D115): the joint 3x guard reads sum_lo, M29 run only
+    if three_x_rejects(guard_sum, guard_x):
         raise ValueError("3x guard on lightest_%s" % guard_bound)
     if lightest_lo == lightest_hi:
         if th is None:
@@ -2303,9 +2321,11 @@ def run_checks(gate28, gate29, mutant=None):
     decimal_3x_token = _DECIMAL_3X.set(kind == "decimal_3x")   # M26 (D112): the 3x thresholds are Decimal products, M26 run only
     sum_straddle_token = _SUM_STRADDLE_LABEL.set(kind == "sum_straddle")   # M27 (D113): the sum-only floor straddle is labelled, M27 run only
     nonstrict_3x_token = _NONSTRICT_3X.set(kind == "nonstrict_3x")   # M28 (D114): the 3x guards reject equality, M28 run only
+    sum_lo_3x_token = _SUM_LO_3X.set(kind == "sum_lo_3x")   # M29 (D115): the interval and joint 3x guards read sum_lo, M29 run only
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _SUM_LO_3X.reset(sum_lo_3x_token)
         _NONSTRICT_3X.reset(nonstrict_3x_token)
         _SUM_STRADDLE_LABEL.reset(sum_straddle_token)
         _DECIMAL_3X.reset(decimal_3x_token)
@@ -2440,6 +2460,8 @@ def _run_checks(gate28, gate29, mutant=None):
             pass                                # M27 (D113): classify_interval reads the straddle label switch, which run_checks sets
         elif kind == "nonstrict_3x":
             pass                                # M28 (D114): three_x_rejects reads the non-strict switch, which run_checks sets
+        elif kind == "sum_lo_3x":
+            pass                     # M29 (D115): classify_interval and classify_joint read the sum_lo switch, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -2531,7 +2553,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D114",
+        "decision": "D115",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -2559,7 +2581,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M29, M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M26, M27, M28, M30, M33, M38, M39 and M42 are "
+        "open_in_slice_1": ["M31, M32, M34-M37, M40 and M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M26, M27, M28, M29, M30, M33, M38, M39 and M42 are "
                             "registered)"],
     }
 

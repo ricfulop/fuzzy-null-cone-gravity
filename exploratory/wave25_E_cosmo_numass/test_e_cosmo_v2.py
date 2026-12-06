@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D114).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D115).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -922,6 +922,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M26", ["T23", "T28", "points"]),
     ("M27", ["T17", "T24"]),
     ("M28", ["T23", "T28", "T31_partition", "points"]),
+    ("M29", ["T23", "T24", "T28"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -3270,6 +3271,146 @@ def test_M28_moves_only_the_joints_partition_and_t23_records_and_leaves_the_repo
     assert sorted(k for k in set(base) | set(under) if base.get(k) != under.get(k)) == ["joints", "partition", "t23"]
     assert sorted(k for k in base["joints"] if base["joints"][k] != under["joints"][k]) == ["I35", "I42"]
     assert base["reported"] == under["reported"]
+
+
+# ---------------------------------------------------------------- M29, the window guard reads sum_lo (D115)
+
+# calcite #10781 clears D114 at 27fde965 and proceeds to M29 alone, in gate order: the fixed-lightest interval guard (classify_interval)
+# and the joint guard (classify_joint) read sum_lo, not sum_hi, in their 3x comparison. The comparison stays strict, and the exact product,
+# the joint's lower-lightest operand and the point guard are unchanged. The gate's structured M29 list names I19, I33, I35, I36, I37 and I42
+# (design_gate_v2_9.json lines 522 to 529). An exact scan of the interval fixtures gives the same six: sum_lo < 3 x lightest_lo <= sum_hi
+# after the input checks. Measured on 27fde965 plus this change: six label flips, I19 from UNRESOLVED_INTERVAL and the other five from
+# FAIL_OSC, each to RAISE_ValueError. The measured kill set is T23 (I33, I35, I36 and I37, and the no-raise window of I36 and I37), T24
+# (I19's straddle) and T28 (I35, I37 and I42, and the M34 control's line, which gains I06). The records that move are joints, subregions
+# (the straddle of I19) and t23 (outcomes and windows). Partition, the sum-only floors, the edges and the reported record do not move.
+M29_WINDOW = ["I19", "I33", "I35", "I36", "I37", "I42"]
+M29_KILLS = ["T23", "T24", "T28"]
+M29_JOINTS_MOVED = ["I06", "I35", "I37", "I42"]
+
+
+def _m29_on():
+    return rp._SUM_LO_3X.set(True)
+
+
+def _m29_off(token):
+    rp._SUM_LO_3X.reset(token)
+
+
+def _m29_window(gate29):
+    """The interval fixtures whose sum_lo is below 3 x lightest_lo and whose sum_hi is not, after the input checks. A sum-only
+    fixture has no lightest mass, and a joint with a missing or inverted bound fails the input checks, so neither is scanned."""
+    out = []
+    for fx in gate29["interval_fixtures"]:
+        if fx.get("kind") == "joint" and ("lightest_lo_eV" in fx or "lightest_hi_eV" in fx):
+            lo_m, hi_m = fx.get("lightest_lo_eV"), fx.get("lightest_hi_eV")
+            if lo_m is None or hi_m is None or rp.dec_fraction(lo_m) > rp.dec_fraction(hi_m):
+                continue
+            mass = lo_m
+        else:
+            mass = fx.get("lightest_eV")
+            if mass is None:
+                continue
+        lo, hi = rp.dec_fraction(fx["sum_lo_eV"]), rp.dec_fraction(fx["sum_hi_eV"])
+        if lo <= hi and lo < 3 * rp.dec_fraction(mass) <= hi:
+            out.append(fx["id"])
+    return sorted(out)
+
+
+def test_M29_the_switch_is_off_outside_a_run_and_on_only_inside_one(gates):
+    assert rp._SUM_LO_3X.get() is False
+    token = _m29_on()
+    try:
+        assert rp._SUM_LO_3X.get() is True
+        assert rp._NONSTRICT_3X.get() is False and rp._SUM_STRADDLE_LABEL.get() is False   # M29 leaves the other switches alone
+    finally:
+        _m29_off(token)
+    assert rp._SUM_LO_3X.get() is False
+
+
+def test_M29_the_window_fixtures_are_exactly_the_gates_six_and_each_has_sum_lo_below_three_times_its_mass(gates):
+    _, gate29 = gates
+    assert _m29_window(gate29) == M29_WINDOW
+    by = {fx["id"]: fx for fx in gate29["interval_fixtures"]}
+    for fid in M29_WINDOW:
+        fx = by[fid]
+        mass_field = "lightest_lo_eV" if fx.get("kind") == "joint" and "lightest_lo_eV" in fx else "lightest_eV"
+        mass = rp.dec_fraction(fx[mass_field])
+        assert rp.dec_fraction(fx["sum_lo_eV"]) < 3 * mass <= rp.dec_fraction(fx["sum_hi_eV"]), fid
+
+
+def test_M29_labels_exactly_the_six_window_fixtures_and_they_raise(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    base = _all_outcomes(gate29, th)
+    token = _m29_on()
+    try:
+        m29 = _all_outcomes(gate29, th)
+    finally:
+        _m29_off(token)
+    assert sorted(i for i in base if base[i] != m29[i]) == M29_WINDOW
+    assert base["I19"] == "UNRESOLVED_INTERVAL"
+    assert {i: base[i] for i in M29_WINDOW[1:]} == {i: "FAIL_OSC" for i in M29_WINDOW[1:]}
+    assert {i: m29[i] for i in M29_WINDOW} == {i: "RAISE_ValueError" for i in M29_WINDOW}
+
+
+def test_M29_keeps_the_strict_comparison_when_sum_lo_equals_three_times_the_lightest_mass(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    # sum_lo is exactly 3 x 0.0225 = 0.0675 in both calls: the strict comparison passes, so neither guard raises under M29
+    cases = {
+        "interval": lambda: rp.classify_interval("NO", "LCDM", "0.0675", "0.0800", "0.0225", th),
+        "joint": lambda: rp.classify_joint("NO", "LCDM", "0.0675", "0.0800", "0.0225", "0.0300", th=th),
+    }
+    base = {k: f() for k, f in cases.items()}
+    token = _m29_on()
+    try:
+        m29 = {k: f() for k, f in cases.items()}
+    finally:
+        _m29_off(token)
+    assert m29 == base
+
+
+def test_M29_fails_the_measured_kill_set_and_no_other_check_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    base_fails, _ = rp.run_checks(gate28, gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M29")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M29_KILLS
+    for name in rp.KILL_CHECKS:
+        if name not in M29_KILLS:
+            assert fails[name] == [], name
+    assert fails["T34_gap_claim"] == base_fails["T34_gap_claim"]   # the printed-bound line is the baseline's own, not a kill
+    assert sorted(line.split(":", 1)[0] for line in fails["T23"]) == ["I33", "I35", "I36", "I36", "I37", "I37"]
+    assert sorted(line.split(":", 1)[0] for line in fails["T24"]) == ["I19"]
+    t28 = fails["T28"]
+    assert sorted(line.split(":", 1)[0] for line in t28 if line.startswith(("I35:", "I37:", "I42:"))) == ["I35", "I37", "I42"]
+    assert any(line.startswith("the guard on lightest_hi changes ['I06']") for line in t28)
+    assert rp._SUM_LO_3X.get() is False          # run_checks resets the switch
+
+
+def test_M29_leaves_T21_T34_and_the_sum_only_floors_and_the_edges_unchanged(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    fails, under = rp.run_checks(gate28, gate29, "M29")
+    assert fails["T21"] == [] and fails["T34"] == []
+    assert under["sum_only_floors"] == base["sum_only_floors"]
+    assert under["edges"] == base["edges"]
+
+
+def test_M29_moves_only_the_joints_subregions_and_t23_records_and_leaves_the_reported_record(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    _, under = rp.run_checks(gate28, gate29, "M29")
+    assert sorted(k for k in set(base) | set(under) if base.get(k) != under.get(k)) == ["joints", "subregions", "t23"]
+    assert sorted(k for k in base["joints"] if base["joints"][k] != under["joints"][k]) == M29_JOINTS_MOVED
+    st_b, st_m = base["subregions"]["straddles"], under["subregions"]["straddles"]
+    assert sorted(k for k in st_b if st_b[k] != st_m[k]) == ["I19"]
+    assert sorted(k for k in base["subregions"] if k != "straddles" and base["subregions"][k] != under["subregions"][k]) == []
+    t_b, t_m = base["t23"]["outcomes"], under["t23"]["outcomes"]
+    assert sorted(k for k in t_b if t_b[k] != t_m[k]) == ["I33", "I35", "I36", "I37"]
+    assert base["reported"] == under["reported"]
+    assert base["partition"] == under["partition"]
 
 
 # ---------------------------------------------------------------- M18, the fixed-lightest box-range checks removed (D100)
