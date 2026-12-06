@@ -1,0 +1,6 @@
+<signal name="largest_single_momentum_relative_bias" label="Maximum cutoff change versus single momentum (%)" digits="4" scale="100" />
+<signal name="max_cutoff_disagreement" label="Largest numerical cutoff shift (×10⁻⁹)" digits="5" scale="1000000000" better="lower" />
+<signal name="rows_count" label="Pressure cuts evaluated" digits="0" />
+<view headline="largest_single_momentum_relative_bias rows_count">
+  <stats of="largest_single_momentum_relative_bias max_cutoff_disagreement rows_count" />
+</view>

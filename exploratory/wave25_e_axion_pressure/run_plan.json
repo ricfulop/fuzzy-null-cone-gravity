@@ -1,0 +1,12 @@
+{
+  "plan": [
+    {"phase":"checks","of":1,"unit":"suite"},
+    {"phase":"integrate","of":4,"unit":"cuts"},
+    {"phase":"export","of":1,"unit":"handoff"}
+  ],
+  "brief": {
+    "question":"How does the full decay spectrum shift the pressure-based mass cutoff from a single-momentum proxy?",
+    "healthy":"All four cutoffs pass the frozen step and truncation gate of 1e-8.",
+    "worth_a_flag":"A missing handoff or cutoff convergence failure."
+  }
+}
