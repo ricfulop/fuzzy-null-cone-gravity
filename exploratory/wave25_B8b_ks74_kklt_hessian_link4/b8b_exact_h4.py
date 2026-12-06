@@ -88,6 +88,14 @@ REQUIRED_PHYSICAL_EVIDENCE_SLOTS: frozenset[str] = frozenset(
         "b8c_c3_bbhl_control",
     }
 )
+# Code-pinned immutable physical evidence SHA-256 digests closing @swift-boron #11420 self-supplied forge attack!
+PINNED_PHYSICAL_EVIDENCE_SHA256: dict[str, str] = {
+    "h1_calibration": "7f975c346ae9985074877be3133cf18d1098e05d331080fb78786ab54bb2ab96",
+    "h2_nullspace_and_farkas": "156750eabb01ef248a40e99b93ca713fba287482d9bccf32179d3023991e9be3",
+    "h3_kklt_hessian_and_obstruction": "bcb3aa79d5367de4dd7edbfa734f0c44d78a456883ce7dd5f5901a97e69c9593",
+    "b8a_chambers_for_b8b": "d6acfeec44b2e798501e4b10514bd26989dbf2e9093210d596a029fbdb44e5d2",
+    "b8c_c3_bbhl_control": "c60e402902717053c7496f460a06ad5a6435c72c1bbe4f40d8b8d95c0443d9f0",
+}
 
 REQUIRED_NON_AXION_CORRIDORS: frozenset[str] = frozenset(
     {
@@ -2773,15 +2781,21 @@ def _verify_physical_base_gates_against_evidence(
     parsed_docs: dict[str, dict[str, Any]] = {}
     verified_shas: dict[str, str] = {}
     for slot in sorted(REQUIRED_PHYSICAL_EVIDENCE_SLOTS):
+        pinned_sha = PINNED_PHYSICAL_EVIDENCE_SHA256[slot]
         exp_sha = exp_phys[slot]
         if not _is_valid_sha256(exp_sha):
             raise ValueError(f"Invalid expected_physical_evidence_sha256 for {slot!r}: {exp_sha!r}")
+        if exp_sha != pinned_sha:
+            raise ValueError(
+                f"Production reducer rejected unpinned/forged physical evidence SHA-256 on {slot!r}: "
+                f"manifest declares {exp_sha} != code-pinned {pinned_sha} (#11420)"
+            )
         blob = physical_evidence_blobs[slot]
         if not isinstance(blob, (bytes, bytearray)):
             raise TypeError(f"physical_evidence_blobs[{slot!r}] must be bytes")
         actual_sha = hashlib.sha256(bytes(blob)).hexdigest()
-        if actual_sha != exp_sha:
-            raise ValueError(f"Physical evidence SHA mismatch for {slot!r}: {actual_sha} != {exp_sha}")
+        if actual_sha != pinned_sha:
+            raise ValueError(f"Physical evidence SHA mismatch for {slot!r}: {actual_sha} != {pinned_sha}")
         doc = loads_strict_json_decimal(bytes(blob).decode("utf-8"))
         if not isinstance(doc, dict):
             raise ValueError(f"Physical evidence {slot!r} must be a JSON object")
@@ -2818,14 +2832,14 @@ def _verify_physical_base_gates_against_evidence(
     if not isinstance(b8a_chambers, dict) or not b8a_chambers:
         raise ValueError("Digest-bound b8a_chambers_for_b8b missing non-empty 'chambers' dict")
     poly_prefix = "_".join(candidate_id.split("_")[:4])
+    # Match B8a chamber strictly by bound_fan_sha or exact mark_id (no sibling-prefix bleed, #11420 Nit!)
     matched_b8a_chambers = [
         rec
-        for cname, rec in b8a_chambers.items()
+        for rec in b8a_chambers.values()
         if isinstance(rec, dict)
         and (
             rec.get("primal_fan_sha256") == bound_fan_sha
             or rec.get("mark_id") == candidate_id
-            or cname.startswith(poly_prefix)
         )
     ]
     b8a_certified = bool(

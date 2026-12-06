@@ -35,6 +35,7 @@ if str(HERE) not in sys.path:
 
 from b8b_exact_h4 import (
     PHYSICAL_VACUUM_CLASSIFICATION,
+    PINNED_PHYSICAL_EVIDENCE_SHA256,
     REQUIRED_NON_AXION_CORRIDORS,
     SYNTHETIC_CONTROL_CLASSIFICATION,
     certify_approx_plane_spectator_floor_exact,
@@ -1001,4 +1002,44 @@ def test_swift_helix_9100_production_trust_boundary_hardening() -> None:
     with pytest.raises(ValueError, match="missing valid 64-hex owner_evidence_sha256"):
         reduce_b8b_from_acyclic_manifest(
             _done_tasks(), honest_base_gates, mb_c, msha_c, sb_c, cb_c, physical_evidence_blobs=phys_blobs
+        )
+
+    # 9. Close @swift-boron #11420 MAJOR: self-consistent forged physical evidence set (forged H3/B8a/B8c with
+    # recomputed expected_physical_evidence_sha256 and recomputed manifest SHA) MUST be rejected against
+    # code-pinned PINNED_PHYSICAL_EVIDENCE_SHA256!
+    assert phys_shas == PINNED_PHYSICAL_EVIDENCE_SHA256
+    forged_h3 = json.loads(phys_blobs["h3_kklt_hessian_and_obstruction"].decode("utf-8"))
+    forged_h3["h3_summary"]["physical_bulk_kklt_vacuum_found_on_74_4"] = True
+    forged_h3["physical_vacuum_gate_cert"] = {
+        "control_classification": PHYSICAL_VACUUM_CLASSIFICATION,
+        "candidate_id": cand_id,
+        "primal_fan_sha256": fan_sha,
+        "physical_bulk_kklt_vacuum_found": True,
+        "forward_73mod_diw_converged_and_x_gt_2": True,
+        "hessian_146x146_fd_verified_pos_def": True,
+        "unconditional_73_zero_flux_and_torsion_verified": True,
+        "local_S_quiver_and_ds_uplift_verified": True,
+    }
+    forged_b8a = json.loads(phys_blobs["b8a_chambers_for_b8b"].decode("utf-8"))
+    forged_b8a["chambers"]["KS_74_4_04_R11_canonical"]["stretched_aligned_feasible"] = True
+    forged_b8c = json.loads(phys_blobs["b8c_c3_bbhl_control"].decode("utf-8"))
+    forged_b8c["chamber_verdicts_preview"]["KS_74_4_04"]["alpha_prime_gv_control_certified"] = True
+    forged_b8c["expects_from_B8c_ks74_04"][0]["alpha_prime_gv_control_certified"] = True
+
+    forged_blobs = dict(phys_blobs)
+    forged_blobs["h3_kklt_hessian_and_obstruction"] = _dump_canonical(forged_h3)
+    forged_blobs["b8a_chambers_for_b8b"] = _dump_canonical(forged_b8a)
+    forged_blobs["b8c_c3_bbhl_control"] = _dump_canonical(forged_b8c)
+    forged_shas = {k: hashlib.sha256(v).hexdigest() for k, v in forged_blobs.items()}
+
+    mb_f, msha_f, sb_f, cb_f = _make_phys_bundle(man_extra={"expected_physical_evidence_sha256": forged_shas})
+    with pytest.raises(ValueError, match="unpinned/forged physical evidence SHA-256"):
+        reduce_b8b_from_acyclic_manifest(
+            _done_tasks(),
+            _certified_bulk_gates(),
+            mb_f,
+            msha_f,
+            sb_f,
+            cb_f,
+            physical_evidence_blobs=forged_blobs,
         )
