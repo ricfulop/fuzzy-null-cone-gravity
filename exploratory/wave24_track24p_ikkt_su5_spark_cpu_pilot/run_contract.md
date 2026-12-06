@@ -1,0 +1,9 @@
+# Tracked execution and recovery
+
+Use the repository-root entry point `bash exploratory/wave24_track24p_ikkt_su5_spark_cpu_pilot/run.sh` for the tracked Spark CPU node. The admitted user host is 100.76.107.42, with host execution, no container and one BLAS thread. The first committed run omits `run_chunk.json`, so the entry point executes the portability gate. The retry pins the installed Spark stack to Python 3.12.3, NumPy 1.26.4 and SciPy 1.11.4. The macOS replay provenance names its independent stack.
+
+Before each launch, review the tracked estimate for the actual host, record it in the CPU ledger, verify the compressed Git archive size and the recorded source commit, and launch only one run. The inherited frozen baseline makes the full compressed archive about 248 MB. This track adds about 57 kB for the first preflight snapshot. A state of submitting for more than 900 seconds requires cancellation and terminates this pilot as INCOMPLETE.
+
+Retrieve the full tracked log locally. Run `python3 -B recover.py LOG RUN_UUID` in this folder to reconstruct the numbered records and verify SHA-256. This produces machine-readable kernel evidence or the appropriate phase-chain archive and a run ledger row. A short log preview cannot reconstruct an archive.
+
+A later authorized execution that clears portability runs separate snapshots for each start and each chunk. Commit `run_chunk.json` with the start label, chunk index 0 (warm-up), 1 or 2 (production), `kernel_sha256`, `portability_run_id` and, for a production chunk, the immediately preceding snapshot's `previous_sha256`. Each successive snapshot contains that predecessor checkpoint. Archive metadata records initial and final state provenance, RNG continuity and the fixed step after qualified warm-up. Generate handoff outputs with `bash build_evidence.sh`, then verify with `python3 -B reproduce.py --check`.

@@ -1,0 +1,84 @@
+{
+  "cross_start": {},
+  "grades": {
+    "admission": "PASS",
+    "blocks": "OPEN",
+    "cross_start": "OPEN",
+    "doubled_block": "OPEN",
+    "dynamics": "OPEN",
+    "kernel": "OPEN",
+    "phase": "OPEN",
+    "radial_cutoff": "OPEN",
+    "ward": "OPEN",
+    "warmup": "OPEN"
+  },
+  "load_admission": [
+    {
+      "chunk": null,
+      "exp_run_id": "6ac2b8e9-e84a-4806-a648-6eb727bcd191",
+      "load1": 2.5947265625,
+      "mem_avail_gb": 18.915815424,
+      "start": null,
+      "status": "dependency-mismatch"
+    }
+  ],
+  "load_limit": 16,
+  "radial_ward_scope": "radial-sector check only; test pre-refresh configurations, PQ and reflection-even reweighted",
+  "scaling": {
+    "anchors": [
+      {
+        "N": 3,
+        "kind": "real sign",
+        "point": [
+          0.7047140335009587,
+          0.015429941857240002
+        ]
+      },
+      {
+        "N": 4,
+        "kind": "complex phase modulus",
+        "point": [
+          0.5303684895071876,
+          0.007810157310060208
+        ]
+      }
+    ],
+    "crossover_reason": "No matched-precision IKKT phase-DOS CPU timing curve exists in the eligible evidence.",
+    "empirical_crossover_N": null,
+    "grade": "OPEN",
+    "prior_source": "309b2bb485d7ed4c1a0c0b34bf52ac31015986d7:exploratory/wave24_audit_x24i_ikkt_unpolarized_reweighting_preflight/wave24_handoff.json",
+    "reason": "No SU(5) production sweeps; the all-N fit and c5-based tables are unavailable.",
+    "su5_descriptive": {}
+  },
+  "starts": {
+    "near-commuting": {
+      "blocks_grade": "OPEN",
+      "chunks": [],
+      "doubled_block": {
+        "grade": "OPEN"
+      },
+      "dynamics_grade": "OPEN",
+      "n_post": 0,
+      "phase_grade": "OPEN",
+      "radial_cutoff_grade": "OPEN",
+      "ward_grade": "OPEN",
+      "ward_scope": "radial-sector check only; test pre-refresh configurations, PQ and reflection-even reweighted",
+      "warmup_grade": "OPEN"
+    },
+    "spread": {
+      "blocks_grade": "OPEN",
+      "chunks": [],
+      "doubled_block": {
+        "grade": "OPEN"
+      },
+      "dynamics_grade": "OPEN",
+      "n_post": 0,
+      "phase_grade": "OPEN",
+      "radial_cutoff_grade": "OPEN",
+      "ward_grade": "OPEN",
+      "ward_scope": "radial-sector check only; test pre-refresh configurations, PQ and reflection-even reweighted",
+      "warmup_grade": "OPEN"
+    }
+  },
+  "verdict": "INCOMPLETE"
+}

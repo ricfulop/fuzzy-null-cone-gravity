@@ -92,15 +92,21 @@ def compare(current, archive, mac):
     return dict(passed=passed, limits=limits, cases=rows)
 
 
-def run_preflight():
+def spark_versions():
     import numpy as np
     import scipy
-    from kernel.check import run
 
     versions = dict(python=platform.python_version(), numpy=np.__version__, scipy=scipy.__version__)
     print("VERSIONS " + strict(versions), flush=True)
-    if (np.__version__, scipy.__version__) != ("2.3.3", "1.16.2"):
-        raise RuntimeError("fixed replay requires NumPy 2.3.3 and SciPy 1.16.2")
+    if versions != dict(python="3.12.3", numpy="1.26.4", scipy="1.11.4"):
+        raise RuntimeError("Spark dependency pin mismatch")
+    return versions
+
+
+def run_preflight():
+    from kernel.check import run
+
+    versions = spark_versions()
     marker("fixed-configurations", 0, 5, "cases")
     current = run(lambda step: marker("fixed-configurations", step, 5, "cases", cases=step))
     marker("archive-agreement", 0, 1, "check")
@@ -141,6 +147,7 @@ def run_chain(config, row):
     caps = DESIGN["cpu_caps_s"]
     cap = caps["measurement_chunk"] if chunk else caps["warmup"]
     row["cap_core_s"] = cap
+    row["versions"] = spark_versions()
     resource.setrlimit(resource.RLIMIT_CPU, (cap, cap))
     target = DESIGN["hmc"]["warmup_target_sweeps"] if chunk == 0 else None
     progress = lambda n, a: marker("sampling", n, target, "sweeps", sweeps=n, acceptance=a)

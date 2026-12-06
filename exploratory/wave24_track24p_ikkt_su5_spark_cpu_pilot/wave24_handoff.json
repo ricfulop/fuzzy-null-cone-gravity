@@ -1,0 +1,131 @@
+{
+  "freeze": "f608a02b83070f05fe43da5164cccd9bfc274d2a",
+  "gate4": "OPEN",
+  "gpu_launched": false,
+  "grades": {
+    "admission": "PASS",
+    "blocks": "OPEN",
+    "cross_start": "OPEN",
+    "doubled_block": "OPEN",
+    "dynamics": "OPEN",
+    "kernel": "OPEN",
+    "phase": "OPEN",
+    "radial_cutoff": "OPEN",
+    "ward": "OPEN",
+    "warmup": "OPEN"
+  },
+  "lean": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mutations": 6,
+    "sorry": 0,
+    "theorems": 11,
+    "warnings": 0
+  },
+  "link2": "PARTIAL",
+  "pr": false,
+  "pushed": false,
+  "radial_ward_scope": "radial-sector check only; test pre-refresh configurations, PQ and reflection-even reweighted",
+  "recommendation": "HOLD",
+  "remote_usd": 0,
+  "research_files_sha256": {
+    "decisions.tsv": "fbea2804230823700cf97932bc8bb31e5e0e74467322bac3167e9085eadc0958",
+    "design_gate.json": "da43fd9c60a7c33aa2371979e820f89a15b6200fb52df5714ae5d66628dfdcdf",
+    "figures/kernel_residuals.pdf": "dd6be62da9a8021b154874f8162a0789afc93cdb92b6496421474a62a565a8a7",
+    "figures/kernel_residuals.png": "4fa307532cb4c389fc02b092319fab83ab38ce00739083f7fd555bc7a656560c",
+    "figures/phase_readiness.pdf": "902494a48a6f95fc8eea1a0270dc0957b8d0579650a5f46cfcbc0d19fb20a8f3",
+    "figures/phase_readiness.png": "ad8be97a7fba78dafa17fa83e7f9443a4b41b4cab5ae4022e9abcc5a29594a90",
+    "findings.tsv": "5be224b60065dfd8747d0fbe8b21c23a7f32c88611782e2a593dfb7a79a206a0",
+    "readiness_spec.md": "3a465f724ffc577a9d3ada025def7b2ddd7c5a471f11948887073f49bf6f8660",
+    "report.md": "d33cda5ffd2f694481b65aa7b4ba958ece7010518facaf8f30d8001b9558f8c5",
+    "results/analysis.json": "a2781d9148b2e5bb082737b3473d12b8aba7f170f64e0a18f82371bf381ceeb8",
+    "results/archive_24o_kernel.json": "9cba8d5f4faa3a598c69149a8484879f06dc8e8330825c037a9da0a3ca2a390a",
+    "results/audited_inputs.json": "dcc045a52c1364ea316ed5ec26c4ebbb67139e982f77e43087cea4e8dff2416e",
+    "results/lean_status.json": "da7e4ae4d438d80336af84c22fed8d9ea94575ad0d468c0a807da761e074daa8",
+    "results/mac_replay.json": "4c344d5136b454896ffabbcbc61713a614b19f194767ddc09575c588a41d6122",
+    "run_contract.md": "0b406b29920c3a71b927f321fbe37a3f37f6a55935910588f6336a1f87d24a2c",
+    "sources.tsv": "02bd62fda2793c335484aeade2624d374eadb84930cc76ba4893a1013baf88ed",
+    "verdict.py": "ac0eec68c1da81c5f6a37dd43ae7cfdbe28f9fa1c4149aaff4d715d372b70007"
+  },
+  "runs": {
+    "6ac2b8e9-e84a-4806-a648-6eb727bcd191": "dependency-mismatch"
+  },
+  "scaling": {
+    "anchors": [
+      {
+        "N": 3,
+        "kind": "real sign",
+        "point": [
+          0.7047140335009587,
+          0.015429941857240002
+        ]
+      },
+      {
+        "N": 4,
+        "kind": "complex phase modulus",
+        "point": [
+          0.5303684895071876,
+          0.007810157310060208
+        ]
+      }
+    ],
+    "crossover_reason": "No matched-precision IKKT phase-DOS CPU timing curve exists in the eligible evidence.",
+    "empirical_crossover_N": null,
+    "grade": "OPEN",
+    "prior_source": "309b2bb485d7ed4c1a0c0b34bf52ac31015986d7:exploratory/wave24_audit_x24i_ikkt_unpolarized_reweighting_preflight/wave24_handoff.json",
+    "reason": "No SU(5) production sweeps; the all-N fit and c5-based tables are unavailable.",
+    "su5_descriptive": {}
+  },
+  "schema": "wave24_handoff/24p/v1",
+  "severity_by_finding": {
+    "P01": "VERIFIED_PASS",
+    "P02": "VERIFIED_PASS",
+    "P03": "VERIFIED_PASS",
+    "P04": "VERIFIED_PASS",
+    "P05": "OPEN",
+    "P06": "OPEN",
+    "P07": "OPEN",
+    "P08": "OPEN",
+    "P09": "OPEN"
+  },
+  "severity_tally": {
+    "CRITICAL": 0,
+    "MAJOR": 0,
+    "MINOR": 0,
+    "OPEN": 5,
+    "VERIFIED_PASS": 4
+  },
+  "starts": {
+    "near-commuting": {
+      "B": null,
+      "K_blocks": null,
+      "acceptance": null,
+      "c5_cpu_per_sweep": null,
+      "doubled": null,
+      "n_post": 0,
+      "node_windings": null,
+      "nominal": null,
+      "sample_phase": null,
+      "tau_max": null,
+      "ward": null
+    },
+    "spread": {
+      "B": null,
+      "K_blocks": null,
+      "acceptance": null,
+      "c5_cpu_per_sweep": null,
+      "doubled": null,
+      "n_post": 0,
+      "node_windings": null,
+      "nominal": null,
+      "sample_phase": null,
+      "tau_max": null,
+      "ward": null
+    }
+  },
+  "track": "24P",
+  "verdict": "INCOMPLETE"
+}

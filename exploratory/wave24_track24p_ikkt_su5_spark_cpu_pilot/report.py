@@ -58,8 +58,15 @@ def write():
         "## Certified", "",
         "The adjoint dimension is 24 and the Euclidean Weyl matrix dimension is 384. "
         "The radial degree is 432 from 240 real bosonic coordinates and the degree-192 Pfaffian. "
-        "Under the finite, real Hermitian massless measure, the radial conditional integral gives the Ward target 432. "
+        "At every angular configuration with positive quartic action, the radial density is proportional to "
+        "r to the power 431 times exp(−S_B), with S_B proportional to r to the fourth power. "
+        "The conditional distribution of S_B is Gamma(shape 108, rate 1), giving the Ward target 432. "
         "This is a radial-sector check only. It is blind to phase and angular sampling errors.", "",
+        "For unit phase weights the total single-draw variance is 1 − |mean phase|². The square root gives "
+        "the frozen sigma_max. The conservative SNR proxy combines it with the estimated phase autocorrelation. "
+        "The measured SNR uses the complex delete-block jackknife. The block size is max(50, ceil(20 times "
+        "the largest estimated integrated autocorrelation time)), using both phase components and the full "
+        "observable suite. Doubled blocks and radial cutoffs test sensitivity within each observed series.", "",
         "Lean verifies dimension and degree arithmetic, finite unit-modulus variance in denominator-cleared "
         "rational coordinates, block-floor implications and CPU cap arithmetic subject to the component bounds. "
         "The analytic radial integral and numerical HMC validation stand outside the Lean certificate.", "",
@@ -124,7 +131,7 @@ def write():
         "An empirical phase-DOS/LLR crossover requires a matched-precision cost curve. "
         "The [readiness specification](readiness_spec.md) gives the comparison contract and the separate GB10 checks.", "",
         "Full grade and numeric leaves are in [analysis](results/analysis.json) and [handoff](wave24_handoff.json). "
-        "The [CPU ledger](results/cpu_ledger.jsonl) distinguishes observed CPU from submission and connection records. "
+        "The [CPU ledger](results/cpu_ledger.jsonl) distinguishes observed application CPU from submission and connection records. "
         "The [finding register](findings.tsv) records " + ", ".join(f"{s} {v}" for s, v in tally.items()) + ".", "",
         "Run python3 -B reproduce.py --check for deterministic archived replay. "
         "The [method decisions](decisions.tsv) and [verified sources](sources.tsv) document choices and provenance.", "",
