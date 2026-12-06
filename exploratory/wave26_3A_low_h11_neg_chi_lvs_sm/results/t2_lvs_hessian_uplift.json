@@ -1,0 +1,1582 @@
+{
+  "task": "T2_lvs_hessian_control_and_uplift",
+  "grade": "PASS_CONTROLLED_ADS_SAXION_ONLY_OR_AXION_FLAT",
+  "models_audited": 18,
+  "resolved_curve_stretch_pass_count": 8,
+  "resolved_curve_stretch_pass_ids": [
+    "P4_11169_O7_mid",
+    "P4_11169_O7_small",
+    "KS_3_243_p2_O7_mid",
+    "KS_3_243_p2_O7_small",
+    "BMP07_P4_13335",
+    "CKMQV12_4_112",
+    "CKMQV12_AppA_4_214",
+    "KS_6_248_p0_O7_small"
+  ],
+  "controlled_ads_saxion_pass_count": 8,
+  "controlled_ads_saxion_pass_ids": [
+    "P4_11169_O7_mid",
+    "P4_11169_O7_small",
+    "KS_3_243_p2_O7_mid",
+    "KS_3_243_p2_O7_small",
+    "BMP07_P4_13335",
+    "CKMQV12_4_112",
+    "CKMQV12_AppA_4_214",
+    "KS_6_248_p0_O7_small"
+  ],
+  "controlled_ds_full_hessian_pass_count": 0,
+  "controlled_ds_full_hessian_pass_ids": [],
+  "bulk_axion_zero_mode_universal": true,
+  "bulk_axion_lift_demonstration": {
+    "d2V_dcb2_at_Ab_zero": 0.0,
+    "d2V_dcb2_at_Ab_nonzero_test": 5.2662669454776116e-08,
+    "m2_cb_canonical_test_planck2": 9.136166007093024e-05,
+    "lifted_strictly_positive": true,
+    "physical_lvs_scaling_note": "At physical LVS volumes V >= 10^4 (tau_b >= 10^3), m_{c_b} ~ m_{3/2} exp(-pi tau_b) is exponentially ultralight (<< 10^{-100} eV), making c_b an effectively massless dark-radiation axion in modulus decay."
+  },
+  "models": [
+    {
+      "model_id": "P4_11169_O7_big",
+      "h11": 2,
+      "lvs_exists": true,
+      "chi_raw": -540,
+      "chi_hat": -36.0,
+      "xi_hat": 0.0872284,
+      "u_s_asymp_chi_hat": 0.425504,
+      "u_s_asymp_chi_raw": 2.588001,
+      "t_min_str_asymp_chi_hat": 0.922501,
+      "t_min_str_asymp_chi_raw": 2.275083,
+      "t_min_str_exact_gs01": 0.928386,
+      "e3_curvature_shifted_action_gs01": 0.305951,
+      "visible_cycle_collapsed": false,
+      "resolved_curve_stretch_pass": false,
+      "all_curves_including_visible_gt_1": false,
+      "exact_sugra_gs01": {
+        "converged": true,
+        "g_s": 0.1,
+        "W0": 1.0,
+        "tau_b_einstein": 42487333.08838461,
+        "tau_s_einstein": [
+          4.309506787134181
+        ],
+        "u_s_string": [
+          0.4309506787134181
+        ],
+        "V_einstein": 21758637651.700985,
+        "V_string": 688068537.6167259,
+        "V_AdS_planck4": -1.8542003630414446e-34,
+        "is_AdS": true,
+        "m32_planck": 1.02766910922815e-11,
+        "alpha_prime_ratio": 6.338642107419795e-11,
+        "noscale_contraction": 3.0000000000950795,
+        "noscale_exact_residual": 0.0,
+        "noscale_gt_3": true,
+        "max_grad_rel_residual": 7.606282738018325e-38,
+        "k_metric_min_eig": 4.1547253547493283e-16,
+        "k_metric_pos_def": true,
+        "saxion_axion_cross_hessian_max": 0.0,
+        "bulk_axion_O1_shift_delta_V": 0.0,
+        "saxion_m2_planck2": [
+          2.487462547617706e-33,
+          2.956159005002534e-19
+        ],
+        "axion_m2_planck2": [
+          0.0,
+          3.0106979612447614e-19
+        ],
+        "saxion_m2_L_AdS2": [
+          40.24585363909952,
+          4782911918138470.0
+        ],
+        "axion_m2_L_AdS2": [
+          0.0,
+          4871153120107765.0
+        ],
+        "all_saxions_strictly_positive": true,
+        "all_blowup_axions_strictly_positive": true,
+        "bulk_axion_exact_zero_mode": true
+      },
+      "k3_fiber_6x6_hessian_audit": null,
+      "ds_uplift_audit": {
+        "tbrane_Vs_max_E3": 0.004912,
+        "tbrane_Vs_max_GC_SO8": 1.061,
+        "tbrane_lambda_W_at_Vs_max_E3": 1215543.9171,
+        "tbrane_lambda_W_at_Vs_max_GC_SO8": 5627.5181,
+        "tbrane_controlled_ds_pass": false,
+        "antiD3_GHSV_L_cov_min_optimistic_E3": 49.46,
+        "antiD3_GHSV_L_cov_min_optimistic_GC": 41.76,
+        "antiD3_GHSV_L_cov_min_backreacted_GC": 167.84,
+        "model_L_cov_local_SO8": 276.0,
+        "antiD3_clears_optimistic_GC_local_SO8": true,
+        "antiD3_clears_backreacted_GC_local_SO8": true
+      },
+      "controlled_ads_saxion_pass": false,
+      "controlled_ds_full_hessian_pass": false
+    },
+    {
+      "model_id": "P4_11169_O7_mid",
+      "h11": 2,
+      "lvs_exists": true,
+      "chi_raw": -540,
+      "chi_hat": -396.0,
+      "xi_hat": 0.95951245,
+      "u_s_asymp_chi_hat": 2.10458,
+      "u_s_asymp_chi_raw": 2.588001,
+      "t_min_str_asymp_chi_hat": 2.051624,
+      "t_min_str_asymp_chi_raw": 2.275083,
+      "t_min_str_exact_gs01": 2.054222,
+      "e3_curvature_shifted_action_gs01": 1.984914,
+      "visible_cycle_collapsed": false,
+      "resolved_curve_stretch_pass": true,
+      "all_curves_including_visible_gt_1": true,
+      "exact_sugra_gs01": {
+        "converged": true,
+        "g_s": 0.1,
+        "W0": 1.0,
+        "tau_b_einstein": 2.558183546024805e+38,
+        "tau_s_einstein": [
+          21.099135254254364
+        ],
+        "u_s_string": [
+          2.109913525425436
+        ],
+        "V_einstein": 3.214696997787865e+56,
+        "V_string": 1.0165764500314924e+55,
+        "V_AdS_planck4": -1.2917760422304598e-172,
+        "is_AdS": true,
+        "m32_planck": 6.955765905895638e-58,
+        "alpha_prime_ratio": 4.719332447365204e-56,
+        "noscale_contraction": 3.0,
+        "noscale_exact_residual": 7.745183829698637e-121,
+        "noscale_gt_3": true,
+        "max_grad_rel_residual": 1.308160460697633e-134,
+        "k_metric_min_eig": 1.1460349462416131e-77,
+        "k_metric_pos_def": true,
+        "saxion_axion_cross_hessian_max": 0.0,
+        "bulk_axion_O1_shift_delta_V": 0.0,
+        "saxion_m2_planck2": [
+          1.7416968668679948e-171,
+          3.3692674692864926e-110
+        ],
+        "axion_m2_planck2": [
+          0.0,
+          3.381974539008423e-110
+        ],
+        "saxion_m2_L_AdS2": [
+          40.44888920204792,
+          7.824732830937726e+62
+        ],
+        "axion_m2_L_AdS2": [
+          0.0,
+          7.8542435262281965e+62
+        ],
+        "all_saxions_strictly_positive": true,
+        "all_blowup_axions_strictly_positive": true,
+        "bulk_axion_exact_zero_mode": true
+      },
+      "k3_fiber_6x6_hessian_audit": null,
+      "ds_uplift_audit": {
+        "tbrane_Vs_max_E3": 0.054034,
+        "tbrane_Vs_max_GC_SO8": 11.6712,
+        "tbrane_lambda_W_at_Vs_max_E3": 273281.2048,
+        "tbrane_lambda_W_at_Vs_max_GC_SO8": 1265.1908,
+        "tbrane_controlled_ds_pass": false,
+        "antiD3_GHSV_L_cov_min_optimistic_E3": 49.46,
+        "antiD3_GHSV_L_cov_min_optimistic_GC": 41.76,
+        "antiD3_GHSV_L_cov_min_backreacted_GC": 167.84,
+        "model_L_cov_local_SO8": 138.0,
+        "antiD3_clears_optimistic_GC_local_SO8": true,
+        "antiD3_clears_backreacted_GC_local_SO8": false
+      },
+      "controlled_ads_saxion_pass": true,
+      "controlled_ds_full_hessian_pass": false
+    },
+    {
+      "model_id": "P4_11169_O7_small",
+      "h11": 2,
+      "lvs_exists": true,
+      "chi_raw": -540,
+      "chi_hat": -540.0,
+      "xi_hat": 1.30842606,
+      "u_s_asymp_chi_hat": 2.588001,
+      "u_s_asymp_chi_raw": 2.588001,
+      "t_min_str_asymp_chi_hat": 2.275083,
+      "t_min_str_asymp_chi_raw": 2.275083,
+      "t_min_str_exact_gs01": 2.277424,
+      "e3_curvature_shifted_action_gs01": 2.468329,
+      "visible_cycle_collapsed": false,
+      "resolved_curve_stretch_pass": true,
+      "all_curves_including_visible_gt_1": true,
+      "exact_sugra_gs01": {
+        "converged": true,
+        "g_s": 0.1,
+        "W0": 1.0,
+        "tau_b_einstein": 1.7070822439742596e+47,
+        "tau_s_einstein": [
+          25.933294691247056
+        ],
+        "u_s_string": [
+          2.5933294691247055
+        ],
+        "V_einstein": 5.541459459899977e+69,
+        "V_string": 1.7523633454770432e+68,
+        "V_AdS_planck4": -2.7979529898100544e-212,
+        "is_AdS": true,
+        "m32_planck": 4.035160761674417e-71,
+        "alpha_prime_ratio": 3.7333183924885484e-69,
+        "noscale_contraction": 3.0,
+        "noscale_exact_residual": 2.323555148909591e-120,
+        "noscale_gt_3": true,
+        "max_grad_rel_residual": 5.550025828515894e-171,
+        "k_metric_min_eig": 2.5736671138245787e-95,
+        "k_metric_pos_def": true,
+        "saxion_axion_cross_hessian_max": 0.0,
+        "bulk_axion_O1_shift_delta_V": 0.0,
+        "saxion_m2_planck2": [
+          3.7733610318408227e-211,
+          1.71600892913799e-136
+        ],
+        "axion_m2_planck2": [
+          0.0,
+          1.7212744544044996e-136
+        ],
+        "saxion_m2_L_AdS2": [
+          40.458446359711566,
+          1.8399261196177052e+76
+        ],
+        "axion_m2_L_AdS2": [
+          0.0,
+          1.845571881307433e+76
+        ],
+        "all_saxions_strictly_positive": true,
+        "all_blowup_axions_strictly_positive": true,
+        "bulk_axion_exact_zero_mode": true
+      },
+      "k3_fiber_6x6_hessian_audit": null,
+      "ds_uplift_audit": {
+        "tbrane_Vs_max_E3": 0.073682,
+        "tbrane_Vs_max_GC_SO8": 15.9153,
+        "tbrane_lambda_W_at_Vs_max_E3": 35715.863,
+        "tbrane_lambda_W_at_Vs_max_GC_SO8": 165.3512,
+        "tbrane_controlled_ds_pass": false,
+        "antiD3_GHSV_L_cov_min_optimistic_E3": 49.46,
+        "antiD3_GHSV_L_cov_min_optimistic_GC": 41.76,
+        "antiD3_GHSV_L_cov_min_backreacted_GC": 167.84,
+        "model_L_cov_local_SO8": 20.0,
+        "antiD3_clears_optimistic_GC_local_SO8": false,
+        "antiD3_clears_backreacted_GC_local_SO8": false
+      },
+      "controlled_ads_saxion_pass": true,
+      "controlled_ds_full_hessian_pass": false
+    },
+    {
+      "model_id": "P4_11226_K3",
+      "h11": 2,
+      "lvs_exists": false,
+      "obstruction": "NO_DIAGONAL_BLOWUP_DIVISOR (pure K3 fibration over P^1)",
+      "resolved_curve_stretch_pass": false,
+      "all_curves_including_visible_gt_1": false,
+      "controlled_ads_pass": false,
+      "controlled_ds_pass": false
+    },
+    {
+      "model_id": "KS_3_243_p2_O7_mid",
+      "h11": 3,
+      "lvs_exists": true,
+      "chi_raw": -480,
+      "chi_hat": -352.0,
+      "xi_hat": 0.85289995,
+      "u_s_asymp_chi_hat": 0.77213,
+      "u_s_asymp_chi_raw": 0.949488,
+      "t_min_str_asymp_chi_hat": 1.242683,
+      "t_min_str_asymp_chi_raw": 1.378033,
+      "t_min_str_exact_gs01": 1.243518,
+      "e3_curvature_shifted_action_gs01": 0.648169,
+      "visible_cycle_collapsed": false,
+      "resolved_curve_stretch_pass": true,
+      "all_curves_including_visible_gt_1": true,
+      "exact_sugra_gs01": {
+        "converged": true,
+        "g_s": 0.1,
+        "W0": 1.0,
+        "tau_b_einstein": 182038675828341.8,
+        "tau_s_einstein": [
+          7.904722389244156,
+          7.731689284051266
+        ],
+        "u_s_string": [
+          0.7904722389244155,
+          0.7731689284051266
+        ],
+        "V_einstein": 1.9296919909007593e+20,
+        "V_string": 6.102221873831314e+18,
+        "V_AdS_planck4": -1.4405804147774076e-63,
+        "is_AdS": true,
+        "m32_planck": 1.1587693725442771e-21,
+        "alpha_prime_ratio": 6.988437727262377e-20,
+        "noscale_contraction": 3.0,
+        "noscale_exact_residual": 2.7108143403945228e-120,
+        "noscale_gt_3": true,
+        "max_grad_rel_residual": 7.503654298579984e-40,
+        "k_metric_min_eig": 2.2632572900318216e-29,
+        "k_metric_pos_def": true,
+        "saxion_axion_cross_hessian_max": 0.0,
+        "bulk_axion_O1_shift_delta_V": 0.0,
+        "saxion_m2_planck2": [
+          1.9380782112360848e-62,
+          1.2351628987429456e-38,
+          1.2918023371260614e-38
+        ],
+        "axion_m2_planck2": [
+          0.0,
+          1.247872229576756e-38,
+          1.3048036560130248e-38
+        ],
+        "saxion_m2_L_AdS2": [
+          40.36036151863584,
+          2.5722192653864403e+25,
+          2.6901705532189927e+25
+        ],
+        "axion_m2_L_AdS2": [
+          0.0,
+          2.5986863699717284e+25,
+          2.717245721158796e+25
+        ],
+        "all_saxions_strictly_positive": true,
+        "all_blowup_axions_strictly_positive": true,
+        "bulk_axion_exact_zero_mode": true
+      },
+      "k3_fiber_6x6_hessian_audit": null,
+      "ds_uplift_audit": {
+        "tbrane_Vs_max_E3": 0.04803,
+        "tbrane_Vs_max_GC_SO8": 10.3744,
+        "tbrane_lambda_W_at_Vs_max_E3": 255389.5972,
+        "tbrane_lambda_W_at_Vs_max_GC_SO8": 1182.3592,
+        "tbrane_controlled_ds_pass": false,
+        "antiD3_GHSV_L_cov_min_optimistic_E3": 49.46,
+        "antiD3_GHSV_L_cov_min_optimistic_GC": 41.76,
+        "antiD3_GHSV_L_cov_min_backreacted_GC": 167.84,
+        "model_L_cov_local_SO8": 124.0,
+        "antiD3_clears_optimistic_GC_local_SO8": true,
+        "antiD3_clears_backreacted_GC_local_SO8": false
+      },
+      "controlled_ads_saxion_pass": true,
+      "controlled_ds_full_hessian_pass": false
+    },
+    {
+      "model_id": "KS_3_243_p2_O7_small",
+      "h11": 3,
+      "lvs_exists": true,
+      "chi_raw": -480,
+      "chi_hat": -482.0,
+      "xi_hat": 1.16789141,
+      "u_s_asymp_chi_hat": 0.952124,
+      "u_s_asymp_chi_raw": 0.949488,
+      "t_min_str_asymp_chi_hat": 1.379945,
+      "t_min_str_asymp_chi_raw": 1.378033,
+      "t_min_str_exact_gs01": 1.380683,
+      "e3_curvature_shifted_action_gs01": 0.828143,
+      "visible_cycle_collapsed": false,
+      "resolved_curve_stretch_pass": true,
+      "all_curves_including_visible_gt_1": true,
+      "exact_sugra_gs01": {
+        "converged": true,
+        "g_s": 0.1,
+        "W0": 1.0,
+        "tau_b_einstein": 3.6757436841534234e+17,
+        "tau_s_einstein": [
+          9.704803979128615,
+          9.53142528440374
+        ],
+        "u_s_string": [
+          0.9704803979128616,
+          0.953142528440374
+        ],
+        "V_einstein": 1.7508958858649555e+25,
+        "V_string": 5.5368189451514734e+23,
+        "V_AdS_planck4": -2.1443763321938505e-78,
+        "is_AdS": true,
+        "m32_planck": 1.2770993384310544e-26,
+        "alpha_prime_ratio": 1.0546592024293815e-24,
+        "noscale_contraction": 3.0,
+        "noscale_exact_residual": 1.1617775744547955e-120,
+        "noscale_gt_3": true,
+        "max_grad_rel_residual": 5.998766072281467e-43,
+        "k_metric_min_eig": 5.550994845199857e-36,
+        "k_metric_pos_def": true,
+        "saxion_axion_cross_hessian_max": 0.0,
+        "bulk_axion_O1_shift_delta_V": 0.0,
+        "saxion_m2_planck2": [
+          2.8868194551746345e-77,
+          2.2912805764551792e-48,
+          2.3762905340591488e-48
+        ],
+        "axion_m2_planck2": [
+          0.0,
+          2.3104069954710337e-48,
+          2.3957723194367094e-48
+        ],
+        "saxion_m2_L_AdS2": [
+          40.38683991938875,
+          3.2055202373610914e+30,
+          3.3244498622516044e+30
+        ],
+        "axion_m2_L_AdS2": [
+          0.0,
+          3.2322782537531397e+30,
+          3.351705039085648e+30
+        ],
+        "all_saxions_strictly_positive": true,
+        "all_blowup_axions_strictly_positive": true,
+        "bulk_axion_exact_zero_mode": true
+      },
+      "k3_fiber_6x6_hessian_audit": null,
+      "ds_uplift_audit": {
+        "tbrane_Vs_max_E3": 0.065768,
+        "tbrane_Vs_max_GC_SO8": 14.2059,
+        "tbrane_lambda_W_at_Vs_max_E3": 29675.6365,
+        "tbrane_lambda_W_at_Vs_max_GC_SO8": 137.3872,
+        "tbrane_controlled_ds_pass": false,
+        "antiD3_GHSV_L_cov_min_optimistic_E3": 49.46,
+        "antiD3_GHSV_L_cov_min_optimistic_GC": 41.76,
+        "antiD3_GHSV_L_cov_min_backreacted_GC": 167.84,
+        "model_L_cov_local_SO8": 16.0,
+        "antiD3_clears_optimistic_GC_local_SO8": false,
+        "antiD3_clears_backreacted_GC_local_SO8": false
+      },
+      "controlled_ads_saxion_pass": true,
+      "controlled_ds_full_hessian_pass": false
+    },
+    {
+      "model_id": "BMP07_P4_13335",
+      "h11": 3,
+      "lvs_exists": true,
+      "chi_raw": -144,
+      "chi_hat": -138.0,
+      "xi_hat": 0.33437555,
+      "u_s_asymp_chi_hat": 1.042209,
+      "u_s_asymp_chi_raw": 1.072203,
+      "t_min_str_asymp_chi_hat": 1.443751,
+      "t_min_str_asymp_chi_raw": 1.464379,
+      "t_min_str_exact_gs01": 1.447461,
+      "e3_curvature_shifted_action_gs01": 0.922571,
+      "visible_cycle_collapsed": true,
+      "resolved_curve_stretch_pass": true,
+      "all_curves_including_visible_gt_1": false,
+      "exact_sugra_gs01": {
+        "converged": true,
+        "g_s": 0.1,
+        "W0": 1.0,
+        "tau_b_einstein": 9.530008773696373e+18,
+        "tau_s_einstein": [
+          10.475713960970463
+        ],
+        "u_s_string": [
+          1.0475713960970463
+        ],
+        "V_einstein": 2.311439035906232e+27,
+        "V_string": 7.3094120260874135e+25,
+        "V_AdS_planck4": -2.4390738746305836e-85,
+        "is_AdS": true,
+        "m32_planck": 9.673921495502943e-29,
+        "alpha_prime_ratio": 2.2872944354605094e-27,
+        "noscale_contraction": 3.0,
+        "noscale_exact_residual": 1.1617775744547955e-120,
+        "noscale_gt_3": true,
+        "max_grad_rel_residual": 1.154164665675655e-49,
+        "k_metric_min_eig": 8.257995891280004e-39,
+        "k_metric_pos_def": true,
+        "saxion_axion_cross_hessian_max": 0.0,
+        "bulk_axion_O1_shift_delta_V": 0.0,
+        "saxion_m2_planck2": [
+          3.284347288166308e-84,
+          1.591145514612864e-52
+        ],
+        "axion_m2_planck2": [
+          0.0,
+          1.6032306866530154e-52
+        ],
+        "saxion_m2_L_AdS2": [
+          40.39665205298976,
+          1.9570692767809523e+33
+        ],
+        "axion_m2_L_AdS2": [
+          0.0,
+          1.971933736811277e+33
+        ],
+        "all_saxions_strictly_positive": true,
+        "all_blowup_axions_strictly_positive": true,
+        "bulk_axion_exact_zero_mode": true
+      },
+      "k3_fiber_6x6_hessian_audit": null,
+      "ds_uplift_audit": {
+        "tbrane_Vs_max_E3": 0.01883,
+        "tbrane_Vs_max_GC_SO8": 4.0673,
+        "tbrane_lambda_W_at_Vs_max_E3": 67537.8584,
+        "tbrane_lambda_W_at_Vs_max_GC_SO8": 312.6753,
+        "tbrane_controlled_ds_pass": false,
+        "antiD3_GHSV_L_cov_min_optimistic_E3": 49.46,
+        "antiD3_GHSV_L_cov_min_optimistic_GC": 41.76,
+        "antiD3_GHSV_L_cov_min_backreacted_GC": 167.84,
+        "model_L_cov_local_SO8": 24.0,
+        "antiD3_clears_optimistic_GC_local_SO8": false,
+        "antiD3_clears_backreacted_GC_local_SO8": false
+      },
+      "controlled_ads_saxion_pass": true,
+      "controlled_ds_full_hessian_pass": false
+    },
+    {
+      "model_id": "CKMQV12_4_112",
+      "h11": 4,
+      "lvs_exists": true,
+      "chi_raw": -216,
+      "chi_hat": -144.0,
+      "xi_hat": 0.34891362,
+      "u_s_asymp_chi_hat": 1.072203,
+      "u_s_asymp_chi_raw": 1.404983,
+      "t_min_str_asymp_chi_hat": 1.464379,
+      "t_min_str_asymp_chi_raw": 1.676295,
+      "t_min_str_exact_gs01": 1.487328,
+      "e3_curvature_shifted_action_gs01": 0.981073,
+      "visible_cycle_collapsed": true,
+      "resolved_curve_stretch_pass": true,
+      "all_curves_including_visible_gt_1": false,
+      "exact_sugra_gs01": {
+        "converged": true,
+        "g_s": 0.1,
+        "W0": 1.0,
+        "tau_b_einstein": 6105.219208073708,
+        "tau_s_einstein": [
+          11.060730172185592
+        ],
+        "u_s_string": [
+          1.106073017218559
+        ],
+        "V_einstein": 37473.77125967093,
+        "V_string": 1185.0246969671725,
+        "V_AdS_planck4": -3.39256190325293e-16,
+        "is_AdS": true,
+        "m32_planck": 5.966087512686503e-06,
+        "alpha_prime_ratio": 0.000147217866985905,
+        "noscale_contraction": 3.0002208430565007,
+        "noscale_exact_residual": 7.745183829698637e-121,
+        "noscale_gt_3": true,
+        "max_grad_rel_residual": 1.9537381530454483e-36,
+        "k_metric_min_eig": 2.010720076344654e-08,
+        "k_metric_pos_def": true,
+        "saxion_axion_cross_hessian_max": 0.0,
+        "bulk_axion_O1_shift_delta_V": 0.0,
+        "saxion_m2_planck2": [
+          4.510953792753435e-15,
+          1.7110020272004556e-08
+        ],
+        "axion_m2_planck2": [
+          0.0,
+          1.7845720221337025e-08
+        ],
+        "saxion_m2_L_AdS2": [
+          39.88979940287731,
+          151301766.27520418
+        ],
+        "axion_m2_L_AdS2": [
+          0.0,
+          157807468.78244847
+        ],
+        "all_saxions_strictly_positive": true,
+        "all_blowup_axions_strictly_positive": true,
+        "bulk_axion_exact_zero_mode": true
+      },
+      "k3_fiber_6x6_hessian_audit": null,
+      "ds_uplift_audit": {
+        "tbrane_Vs_max_E3": 0.019649,
+        "tbrane_Vs_max_GC_SO8": 4.2441,
+        "tbrane_lambda_W_at_Vs_max_E3": 166466.2357,
+        "tbrane_lambda_W_at_Vs_max_GC_SO8": 770.677,
+        "tbrane_controlled_ds_pass": false,
+        "antiD3_GHSV_L_cov_min_optimistic_E3": 49.46,
+        "antiD3_GHSV_L_cov_min_optimistic_GC": 41.76,
+        "antiD3_GHSV_L_cov_min_backreacted_GC": 167.84,
+        "model_L_cov_local_SO8": 60.0,
+        "antiD3_clears_optimistic_GC_local_SO8": true,
+        "antiD3_clears_backreacted_GC_local_SO8": false
+      },
+      "controlled_ads_saxion_pass": true,
+      "controlled_ds_full_hessian_pass": false
+    },
+    {
+      "model_id": "CKMQV12_AppA_4_214",
+      "h11": 4,
+      "lvs_exists": true,
+      "chi_raw": -420,
+      "chi_hat": -420.0,
+      "xi_hat": 1.01766471,
+      "u_s_asymp_chi_hat": 2.188777,
+      "u_s_asymp_chi_raw": 2.188777,
+      "t_min_str_asymp_chi_hat": 2.09226,
+      "t_min_str_asymp_chi_raw": 2.09226,
+      "t_min_str_exact_gs01": 2.094808,
+      "e3_curvature_shifted_action_gs01": 2.069109,
+      "visible_cycle_collapsed": true,
+      "resolved_curve_stretch_pass": true,
+      "all_curves_including_visible_gt_1": false,
+      "exact_sugra_gs01": {
+        "converged": true,
+        "g_s": 0.1,
+        "W0": 1.0,
+        "tau_b_einstein": 8.817068754017215e+39,
+        "tau_s_einstein": [
+          21.94109385729831
+        ],
+        "u_s_string": [
+          2.194109385729831
+        ],
+        "V_einstein": 6.504723399403613e+58,
+        "V_string": 2.056974149150856e+57,
+        "V_AdS_planck4": -1.590308366320653e-179,
+        "is_AdS": true,
+        "m32_planck": 3.4376065517325525e-60,
+        "alpha_prime_ratio": 2.4736934953622782e-58,
+        "noscale_contraction": 3.0,
+        "noscale_exact_residual": 1.5490367659397273e-120,
+        "noscale_gt_3": true,
+        "max_grad_rel_residual": 6.446629414026021e-139,
+        "k_metric_min_eig": 9.6474560477009e-81,
+        "k_metric_pos_def": true,
+        "saxion_axion_cross_hessian_max": 0.0,
+        "bulk_axion_O1_shift_delta_V": 0.0,
+        "saxion_m2_planck2": [
+          2.1443112502208837e-178,
+          8.902314392333394e-115
+        ],
+        "axion_m2_planck2": [
+          0.0,
+          8.934600850660267e-115
+        ],
+        "saxion_m2_L_AdS2": [
+          40.45085775122925,
+          1.6793562646463044e+65
+        ],
+        "axion_m2_L_AdS2": [
+          0.0,
+          1.6854468680180715e+65
+        ],
+        "all_saxions_strictly_positive": true,
+        "all_blowup_axions_strictly_positive": true,
+        "bulk_axion_exact_zero_mode": true
+      },
+      "k3_fiber_6x6_hessian_audit": null,
+      "ds_uplift_audit": {
+        "tbrane_Vs_max_E3": 0.057308,
+        "tbrane_Vs_max_GC_SO8": 12.3786,
+        "tbrane_lambda_W_at_Vs_max_E3": 38836.7284,
+        "tbrane_lambda_W_at_Vs_max_GC_SO8": 179.7997,
+        "tbrane_controlled_ds_pass": false,
+        "antiD3_GHSV_L_cov_min_optimistic_E3": 49.46,
+        "antiD3_GHSV_L_cov_min_optimistic_GC": 41.76,
+        "antiD3_GHSV_L_cov_min_backreacted_GC": 167.84,
+        "model_L_cov_local_SO8": 20.0,
+        "antiD3_clears_optimistic_GC_local_SO8": false,
+        "antiD3_clears_backreacted_GC_local_SO8": false
+      },
+      "controlled_ads_saxion_pass": true,
+      "controlled_ds_full_hessian_pass": false
+    },
+    {
+      "model_id": "CGMPQV17_4_214",
+      "h11": 4,
+      "lvs_exists": true,
+      "chi_raw": -420,
+      "chi_hat": -24.0,
+      "xi_hat": 0.05815227,
+      "u_s_asymp_chi_hat": 0.098343,
+      "u_s_asymp_chi_raw": 0.662879,
+      "t_min_str_asymp_chi_hat": 0.443492,
+      "t_min_str_asymp_chi_raw": 1.151415,
+      "t_min_str_exact_gs01": 0.458283,
+      "e3_curvature_shifted_action_gs01": -0.353322,
+      "visible_cycle_collapsed": true,
+      "resolved_curve_stretch_pass": false,
+      "all_curves_including_visible_gt_1": false,
+      "exact_sugra_gs01": {
+        "converged": false,
+        "g_s": 0.1,
+        "W0": 1.0,
+        "tau_b_einstein": 78.74042747500238,
+        "tau_s_einstein": [
+          1.0501149876862386,
+          1.0501149876862386
+        ],
+        "u_s_string": [
+          0.10501149876862385,
+          0.10501149876862385
+        ],
+        "V_einstein": 53.88124034947786,
+        "V_string": 1.703874426593169,
+        "V_AdS_planck4": -1.4381164194152674e-13,
+        "is_AdS": true,
+        "m32_planck": 0.00406924019487917,
+        "alpha_prime_ratio": 0.017064716887807398,
+        "noscale_contraction": 3.025817358286688,
+        "noscale_exact_residual": 1.1617775744547955e-120,
+        "noscale_gt_3": true,
+        "max_grad_rel_residual": 10774289.68026458,
+        "k_metric_min_eig": 0.00011157828831357621,
+        "k_metric_pos_def": true,
+        "saxion_axion_cross_hessian_max": 0.0,
+        "bulk_axion_O1_shift_delta_V": 0.0,
+        "saxion_m2_planck2": [
+          -9.8063216844009e-07,
+          0.006400315333244148,
+          0.006696534156972181
+        ],
+        "axion_m2_planck2": [
+          0.0,
+          0.003700298448597606,
+          0.003969868691862588
+        ],
+        "saxion_m2_L_AdS2": [
+          -20456594.92933426,
+          133514545418.64888,
+          139693853708.20605
+        ],
+        "axion_m2_L_AdS2": [
+          0.0,
+          77190519459.51913,
+          82813921841.11327
+        ],
+        "all_saxions_strictly_positive": false,
+        "all_blowup_axions_strictly_positive": true,
+        "bulk_axion_exact_zero_mode": true
+      },
+      "k3_fiber_6x6_hessian_audit": null,
+      "ds_uplift_audit": {
+        "tbrane_Vs_max_E3": 0.029473,
+        "tbrane_Vs_max_GC_SO8": 6.3661,
+        "tbrane_lambda_W_at_Vs_max_E3": 123236.3509,
+        "tbrane_lambda_W_at_Vs_max_GC_SO8": 570.5387,
+        "tbrane_controlled_ds_pass": false,
+        "antiD3_GHSV_L_cov_min_optimistic_E3": 55.76,
+        "antiD3_GHSV_L_cov_min_optimistic_GC": 48.06,
+        "antiD3_GHSV_L_cov_min_backreacted_GC": 192.03,
+        "model_L_cov_local_SO8": 220.0,
+        "antiD3_clears_optimistic_GC_local_SO8": true,
+        "antiD3_clears_backreacted_GC_local_SO8": true
+      },
+      "controlled_ads_saxion_pass": false,
+      "controlled_ds_full_hessian_pass": false
+    },
+    {
+      "model_id": "CMV11_4_106_O7_x8",
+      "h11": 4,
+      "lvs_exists": true,
+      "chi_raw": -204,
+      "chi_hat": -28.0,
+      "xi_hat": 0.06784431,
+      "u_s_asymp_chi_hat": 0.217973,
+      "u_s_asymp_chi_raw": 0.81919,
+      "t_min_str_asymp_chi_hat": 0.466876,
+      "t_min_str_asymp_chi_raw": 0.905091,
+      "t_min_str_exact_gs01": 0.509989,
+      "e3_curvature_shifted_action_gs01": -0.156578,
+      "visible_cycle_collapsed": false,
+      "resolved_curve_stretch_pass": false,
+      "all_curves_including_visible_gt_1": false,
+      "exact_sugra_gs01": {
+        "converged": false,
+        "g_s": 0.1,
+        "W0": 1.0,
+        "tau_b_einstein": 75.35928690405234,
+        "tau_s_einstein": [
+          2.60088401015209
+        ],
+        "u_s_string": [
+          0.260088401015209
+        ],
+        "V_einstein": 50.0,
+        "V_string": 1.5811388300841898,
+        "V_AdS_planck4": 4.952188849763117e-05,
+        "is_AdS": false,
+        "m32_planck": 0.004090839393631599,
+        "alpha_prime_ratio": 0.021454255949647363,
+        "noscale_contraction": 3.032530341056044,
+        "noscale_exact_residual": 3.8725919148493183e-121,
+        "noscale_gt_3": true,
+        "max_grad_rel_residual": 2.1881517230724166,
+        "k_metric_min_eig": 0.00011777376559188948,
+        "k_metric_pos_def": true,
+        "saxion_axion_cross_hessian_max": 0.0,
+        "bulk_axion_O1_shift_delta_V": 0.0,
+        "saxion_m2_planck2": [
+          -5.9561156883383005e-06,
+          0.07402119130271731
+        ],
+        "axion_m2_planck2": [
+          0.0,
+          0.005361035029016371
+        ],
+        "saxion_m2_L_AdS2": [
+          -0.36081715796984637,
+          4484.149951566854
+        ],
+        "axion_m2_L_AdS2": [
+          0.0,
+          324.7676042850917
+        ],
+        "all_saxions_strictly_positive": false,
+        "all_blowup_axions_strictly_positive": true,
+        "bulk_axion_exact_zero_mode": true
+      },
+      "k3_fiber_6x6_hessian_audit": {
+        "bare_lvs_no_loops": {
+          "tau_fiber_einstein": 2.0,
+          "tau_base_einstein": 4913495.074854048,
+          "tau_s_einstein": 12.01458438471397,
+          "V_einstein": 3474351.8050809703,
+          "V_AdS_planck4": 4.448040867121164e-18,
+          "max_grad_rel_residual": 2.227145700835138,
+          "saxion_m2_planck2": [
+            1.1635801644592019e-18,
+            3.735962637560768e-18,
+            1.015179730191224e-09
+          ],
+          "axion_m2_planck2": [
+            0.0,
+            0.0,
+            3.782070117967417e-11
+          ],
+          "saxion_m2_L_AdS2": [
+            0.7847815696074895,
+            2.519735822466984,
+            684692268.2490524
+          ],
+          "axion_m2_L_AdS2": [
+            0.0,
+            0.0,
+            25508332.078894954
+          ],
+          "all_3_saxions_positive": true,
+          "zero_axion_modes_count": 2
+        },
+        "with_bhp_loops_and_f4": {
+          "tau_fiber_einstein": 45691733226657.89,
+          "tau_base_einstein": 24.589435584070298,
+          "tau_s_einstein": 15.323373516497707,
+          "V_einstein": 83106937.02539206,
+          "V_AdS_planck4": 2.560670415771214e-22,
+          "max_grad_rel_residual": 1.727914245047087,
+          "saxion_m2_planck2": [
+            3.016215956082434e-22,
+            1.1111930569212037e-21,
+            1.2555881607633267e-12
+          ],
+          "axion_m2_planck2": [
+            0.0,
+            0.0,
+            7.122308984302391e-14
+          ],
+          "saxion_m2_L_AdS2": [
+            3.533702663379293,
+            13.018384366188004,
+            14710071468.356142
+          ],
+          "axion_m2_L_AdS2": [
+            0.0,
+            0.0,
+            834427063.3701195
+          ],
+          "all_3_saxions_positive": true,
+          "zero_axion_modes_count": 2
+        }
+      },
+      "ds_uplift_audit": {
+        "tbrane_Vs_max_E3": 0.017192,
+        "tbrane_Vs_max_GC_SO8": 3.7136,
+        "tbrane_lambda_W_at_Vs_max_E3": 119192.4017,
+        "tbrane_lambda_W_at_Vs_max_GC_SO8": 551.8167,
+        "tbrane_controlled_ds_pass": false,
+        "antiD3_GHSV_L_cov_min_optimistic_E3": 53.77,
+        "antiD3_GHSV_L_cov_min_optimistic_GC": 46.07,
+        "antiD3_GHSV_L_cov_min_backreacted_GC": 184.4,
+        "model_L_cov_local_SO8": 112.0,
+        "antiD3_clears_optimistic_GC_local_SO8": true,
+        "antiD3_clears_backreacted_GC_local_SO8": false
+      },
+      "controlled_ads_saxion_pass": false,
+      "controlled_ds_full_hessian_pass": false
+    },
+    {
+      "model_id": "CCDGMS17_AppA_4_106_O7_x7",
+      "h11": 4,
+      "lvs_exists": true,
+      "chi_raw": -204,
+      "chi_hat": -192.0,
+      "xi_hat": 0.46521816,
+      "u_s_asymp_chi_hat": 0.786741,
+      "u_s_asymp_chi_raw": 0.81919,
+      "t_min_str_asymp_chi_hat": 0.886984,
+      "t_min_str_asymp_chi_raw": 0.905091,
+      "t_min_str_exact_gs01": 0.890013,
+      "e3_curvature_shifted_action_gs01": 0.375456,
+      "visible_cycle_collapsed": false,
+      "resolved_curve_stretch_pass": false,
+      "all_curves_including_visible_gt_1": false,
+      "exact_sugra_gs01": {
+        "converged": true,
+        "g_s": 0.1,
+        "W0": 1.0,
+        "tau_b_einstein": 322283658873679.94,
+        "tau_s_einstein": [
+          7.9212276291960535
+        ],
+        "u_s_string": [
+          0.7921227629196053
+        ],
+        "V_einstein": 4.54569110918745e+20,
+        "V_string": 1.4374737444609495e+19,
+        "V_AdS_planck4": -5.900459066265062e-65,
+        "is_AdS": true,
+        "m32_planck": 4.919093541090808e-22,
+        "alpha_prime_ratio": 1.618179660768196e-20,
+        "noscale_contraction": 3.0,
+        "noscale_exact_residual": 3.8725919148493183e-121,
+        "noscale_gt_3": true,
+        "max_grad_rel_residual": 4.38215344149409e-43,
+        "k_metric_min_eig": 7.220789627716876e-30,
+        "k_metric_pos_def": true,
+        "saxion_axion_cross_hessian_max": 0.0,
+        "bulk_axion_O1_shift_delta_V": 0.0,
+        "saxion_m2_planck2": [
+          7.93866915543383e-64,
+          2.3377980035977486e-39
+        ],
+        "axion_m2_planck2": [
+          0.0,
+          2.361277724383006e-39
+        ],
+        "saxion_m2_L_AdS2": [
+          40.36297379379468,
+          1.1886183654575648e+26
+        ],
+        "axion_m2_L_AdS2": [
+          0.0,
+          1.2005562776716324e+26
+        ],
+        "all_saxions_strictly_positive": true,
+        "all_blowup_axions_strictly_positive": true,
+        "bulk_axion_exact_zero_mode": true
+      },
+      "k3_fiber_6x6_hessian_audit": {
+        "bare_lvs_no_loops": {
+          "tau_fiber_einstein": 3324240516186.5396,
+          "tau_base_einstein": 498636077427980.94,
+          "tau_s_einstein": 7.9212276291960535,
+          "V_einstein": 4.54569110918745e+20,
+          "V_AdS_planck4": -5.900459066265062e-65,
+          "max_grad_rel_residual": 8.077350831708848e-27,
+          "saxion_m2_planck2": [
+            -1.3568044334096197e-81,
+            7.93866915543383e-64,
+            2.3377980035977486e-39
+          ],
+          "axion_m2_planck2": [
+            0.0,
+            0.0,
+            2.361277724383006e-39
+          ],
+          "saxion_m2_L_AdS2": [
+            -6.898468838638e-17,
+            40.36297379379468,
+            1.1886183654575648e+26
+          ],
+          "axion_m2_L_AdS2": [
+            0.0,
+            0.0,
+            1.2005562776716324e+26
+          ],
+          "all_3_saxions_positive": false,
+          "zero_axion_modes_count": 2
+        },
+        "with_bhp_loops_and_f4": {
+          "tau_fiber_einstein": 72312100291.76256,
+          "tau_base_einstein": 3403609889353603.0,
+          "tau_s_einstein": 7.922285059693968,
+          "V_einstein": 4.576308241159554e+20,
+          "V_AdS_planck4": -5.785719339665269e-65,
+          "max_grad_rel_residual": 2.1557266301674327e-29,
+          "saxion_m2_planck2": [
+            1.5199362230525726e-66,
+            7.784685830089225e-64,
+            2.3072449412644475e-39
+          ],
+          "axion_m2_planck2": [
+            0.0,
+            0.0,
+            2.330414710358172e-39
+          ],
+          "saxion_m2_L_AdS2": [
+            0.0788114390184285,
+            40.36500237776625,
+            1.1963481837668603e+26
+          ],
+          "axion_m2_L_AdS2": [
+            0.0,
+            0.0,
+            1.2083621276173055e+26
+          ],
+          "all_3_saxions_positive": true,
+          "zero_axion_modes_count": 2
+        }
+      },
+      "ds_uplift_audit": {
+        "tbrane_Vs_max_E3": 0.117891,
+        "tbrane_Vs_max_GC_SO8": 25.4645,
+        "tbrane_lambda_W_at_Vs_max_E3": 15684.6265,
+        "tbrane_lambda_W_at_Vs_max_GC_SO8": 72.614,
+        "tbrane_controlled_ds_pass": false,
+        "antiD3_GHSV_L_cov_min_optimistic_E3": 53.77,
+        "antiD3_GHSV_L_cov_min_optimistic_GC": 46.07,
+        "antiD3_GHSV_L_cov_min_backreacted_GC": 184.4,
+        "model_L_cov_local_SO8": 28.0,
+        "antiD3_clears_optimistic_GC_local_SO8": false,
+        "antiD3_clears_backreacted_GC_local_SO8": false
+      },
+      "controlled_ads_saxion_pass": false,
+      "controlled_ds_full_hessian_pass": false
+    },
+    {
+      "model_id": "CGLP24_4_110_antiD3",
+      "h11": 4,
+      "lvs_exists": true,
+      "chi_raw": -212,
+      "chi_hat": -192.0,
+      "xi_hat": 0.46521816,
+      "u_s_asymp_chi_hat": 0.786741,
+      "u_s_asymp_chi_raw": 0.840469,
+      "t_min_str_asymp_chi_hat": 0.886984,
+      "t_min_str_asymp_chi_raw": 0.916771,
+      "t_min_str_exact_gs01": 0.890013,
+      "e3_curvature_shifted_action_gs01": 0.375456,
+      "visible_cycle_collapsed": false,
+      "resolved_curve_stretch_pass": false,
+      "all_curves_including_visible_gt_1": false,
+      "exact_sugra_gs01": {
+        "converged": true,
+        "g_s": 0.1,
+        "W0": 1.0,
+        "tau_b_einstein": 322283658873679.94,
+        "tau_s_einstein": [
+          7.9212276291960535
+        ],
+        "u_s_string": [
+          0.7921227629196053
+        ],
+        "V_einstein": 4.54569110918745e+20,
+        "V_string": 1.4374737444609495e+19,
+        "V_AdS_planck4": -5.900459066265062e-65,
+        "is_AdS": true,
+        "m32_planck": 4.919093541090808e-22,
+        "alpha_prime_ratio": 1.618179660768196e-20,
+        "noscale_contraction": 3.0,
+        "noscale_exact_residual": 3.8725919148493183e-121,
+        "noscale_gt_3": true,
+        "max_grad_rel_residual": 4.38215344149409e-43,
+        "k_metric_min_eig": 7.220789627716876e-30,
+        "k_metric_pos_def": true,
+        "saxion_axion_cross_hessian_max": 0.0,
+        "bulk_axion_O1_shift_delta_V": 0.0,
+        "saxion_m2_planck2": [
+          7.93866915543383e-64,
+          2.3377980035977486e-39
+        ],
+        "axion_m2_planck2": [
+          0.0,
+          2.361277724383006e-39
+        ],
+        "saxion_m2_L_AdS2": [
+          40.36297379379468,
+          1.1886183654575648e+26
+        ],
+        "axion_m2_L_AdS2": [
+          0.0,
+          1.2005562776716324e+26
+        ],
+        "all_saxions_strictly_positive": true,
+        "all_blowup_axions_strictly_positive": true,
+        "bulk_axion_exact_zero_mode": true
+      },
+      "k3_fiber_6x6_hessian_audit": {
+        "bare_lvs_no_loops": {
+          "tau_fiber_einstein": 3324240516186.5396,
+          "tau_base_einstein": 498636077427980.94,
+          "tau_s_einstein": 7.9212276291960535,
+          "V_einstein": 4.54569110918745e+20,
+          "V_AdS_planck4": -5.900459066265062e-65,
+          "max_grad_rel_residual": 8.077350831708848e-27,
+          "saxion_m2_planck2": [
+            -1.3568044334096197e-81,
+            7.93866915543383e-64,
+            2.3377980035977486e-39
+          ],
+          "axion_m2_planck2": [
+            0.0,
+            0.0,
+            2.361277724383006e-39
+          ],
+          "saxion_m2_L_AdS2": [
+            -6.898468838638e-17,
+            40.36297379379468,
+            1.1886183654575648e+26
+          ],
+          "axion_m2_L_AdS2": [
+            0.0,
+            0.0,
+            1.2005562776716324e+26
+          ],
+          "all_3_saxions_positive": false,
+          "zero_axion_modes_count": 2
+        },
+        "with_bhp_loops_and_f4": {
+          "tau_fiber_einstein": 72312100291.76256,
+          "tau_base_einstein": 3403609889353603.0,
+          "tau_s_einstein": 7.922285059693968,
+          "V_einstein": 4.576308241159554e+20,
+          "V_AdS_planck4": -5.785719339665269e-65,
+          "max_grad_rel_residual": 2.1557266301674327e-29,
+          "saxion_m2_planck2": [
+            1.5199362230525726e-66,
+            7.784685830089225e-64,
+            2.3072449412644475e-39
+          ],
+          "axion_m2_planck2": [
+            0.0,
+            0.0,
+            2.330414710358172e-39
+          ],
+          "saxion_m2_L_AdS2": [
+            0.0788114390184285,
+            40.36500237776625,
+            1.1963481837668603e+26
+          ],
+          "axion_m2_L_AdS2": [
+            0.0,
+            0.0,
+            1.2083621276173055e+26
+          ],
+          "all_3_saxions_positive": true,
+          "zero_axion_modes_count": 2
+        }
+      },
+      "ds_uplift_audit": {
+        "tbrane_Vs_max_E3": 0.117891,
+        "tbrane_Vs_max_GC_SO8": 25.4645,
+        "tbrane_lambda_W_at_Vs_max_E3": 17925.2874,
+        "tbrane_lambda_W_at_Vs_max_GC_SO8": 82.9874,
+        "tbrane_controlled_ds_pass": false,
+        "antiD3_GHSV_L_cov_min_optimistic_E3": 53.77,
+        "antiD3_GHSV_L_cov_min_optimistic_GC": 46.07,
+        "antiD3_GHSV_L_cov_min_backreacted_GC": 184.4,
+        "model_L_cov_local_SO8": 32.0,
+        "antiD3_clears_optimistic_GC_local_SO8": false,
+        "antiD3_clears_backreacted_GC_local_SO8": false
+      },
+      "controlled_ads_saxion_pass": false,
+      "controlled_ds_full_hessian_pass": false
+    },
+    {
+      "model_id": "CKKMQV13_4_70_dP6",
+      "h11": 4,
+      "lvs_exists": true,
+      "chi_raw": -132,
+      "chi_hat": -132.0,
+      "xi_hat": 0.31983748,
+      "u_s_asymp_chi_hat": 0.701527,
+      "u_s_asymp_chi_raw": 0.701527,
+      "t_min_str_asymp_chi_hat": 0.683875,
+      "t_min_str_asymp_chi_raw": 0.683875,
+      "t_min_str_exact_gs01": 0.686497,
+      "e3_curvature_shifted_action_gs01": 0.331917,
+      "visible_cycle_collapsed": true,
+      "resolved_curve_stretch_pass": false,
+      "all_curves_including_visible_gt_1": false,
+      "exact_sugra_gs01": {
+        "converged": true,
+        "g_s": 0.1,
+        "W0": 1.0,
+        "tau_b_einstein": 7629526786061.784,
+        "tau_s_einstein": [
+          7.069174165656837
+        ],
+        "u_s_string": [
+          0.7069174165656837
+        ],
+        "V_einstein": 1.655727628977302e+18,
+        "V_string": 5.235870492438481e+16,
+        "V_AdS_planck4": -9.406225622403138e-58,
+        "is_AdS": true,
+        "m32_planck": 1.350504719717064e-19,
+        "alpha_prime_ratio": 3.0542913751014778e-18,
+        "noscale_contraction": 3.0,
+        "noscale_exact_residual": 7.745183829698637e-121,
+        "noscale_gt_3": true,
+        "max_grad_rel_residual": 9.106634315349487e-41,
+        "k_metric_min_eig": 1.2884455182574625e-26,
+        "k_metric_pos_def": true,
+        "saxion_axion_cross_hessian_max": 0.0,
+        "bulk_axion_O1_shift_delta_V": 0.0,
+        "saxion_m2_planck2": [
+          1.265020145063898e-56,
+          1.3991079996866096e-34
+        ],
+        "axion_m2_planck2": [
+          0.0,
+          1.414852617454229e-34
+        ],
+        "saxion_m2_L_AdS2": [
+          40.34626201345697,
+          4.462282925749639e+23
+        ],
+        "axion_m2_L_AdS2": [
+          0.0,
+          4.512498448105768e+23
+        ],
+        "all_saxions_strictly_positive": true,
+        "all_blowup_axions_strictly_positive": true,
+        "bulk_axion_exact_zero_mode": true
+      },
+      "k3_fiber_6x6_hessian_audit": null,
+      "ds_uplift_audit": {
+        "tbrane_Vs_max_E3": 0.054034,
+        "tbrane_Vs_max_GC_SO8": 11.6712,
+        "tbrane_lambda_W_at_Vs_max_E3": 17136.5087,
+        "tbrane_lambda_W_at_Vs_max_GC_SO8": 79.3357,
+        "tbrane_controlled_ds_pass": false,
+        "antiD3_GHSV_L_cov_min_optimistic_E3": 52.61,
+        "antiD3_GHSV_L_cov_min_optimistic_GC": 44.91,
+        "antiD3_GHSV_L_cov_min_backreacted_GC": 179.94,
+        "model_L_cov_local_SO8": 18.0,
+        "antiD3_clears_optimistic_GC_local_SO8": false,
+        "antiD3_clears_backreacted_GC_local_SO8": false
+      },
+      "controlled_ads_saxion_pass": false,
+      "controlled_ds_full_hessian_pass": false
+    },
+    {
+      "model_id": "CKMQV21_4_52_ModelI",
+      "h11": 4,
+      "lvs_exists": true,
+      "chi_raw": -96,
+      "chi_hat": -56.0,
+      "xi_hat": 0.13568863,
+      "u_s_asymp_chi_hat": 0.274629,
+      "u_s_asymp_chi_raw": 0.393371,
+      "t_min_str_asymp_chi_hat": 0.37056,
+      "t_min_str_asymp_chi_raw": 0.443492,
+      "t_min_str_exact_gs01": 0.374269,
+      "e3_curvature_shifted_action_gs01": -0.053179,
+      "visible_cycle_collapsed": true,
+      "resolved_curve_stretch_pass": false,
+      "all_curves_including_visible_gt_1": false,
+      "exact_sugra_gs01": {
+        "converged": true,
+        "g_s": 0.1,
+        "W0": 1.0,
+        "tau_b_einstein": 86195.95542809032,
+        "tau_s_einstein": [
+          2.801542793658034,
+          2.801542793658034
+        ],
+        "u_s_string": [
+          0.2801542793658034,
+          0.2801542793658034
+        ],
+        "V_einstein": 1988256.1833354568,
+        "V_string": 62874.1811125336,
+        "V_AdS_planck4": -5.814992254499545e-22,
+        "is_AdS": true,
+        "m32_planck": 1.1246364940662814e-07,
+        "alpha_prime_ratio": 1.0790488735539177e-06,
+        "noscale_contraction": 3.0000016185741836,
+        "noscale_exact_residual": 3.8725919148493183e-121,
+        "noscale_gt_3": true,
+        "max_grad_rel_residual": 3.5737018841260953e-37,
+        "k_metric_min_eig": 1.009451231162691e-10,
+        "k_metric_pos_def": true,
+        "saxion_axion_cross_hessian_max": 0.0,
+        "bulk_axion_O1_shift_delta_V": 0.0,
+        "saxion_m2_planck2": [
+          7.773617729103787e-21,
+          1.4585172783098358e-11,
+          1.4585218393454233e-11
+        ],
+        "axion_m2_planck2": [
+          0.0,
+          1.4998581153342217e-11,
+          1.499863145706941e-11
+        ],
+        "saxion_m2_L_AdS2": [
+          40.104702064333914,
+          75246047516.98125,
+          75246282824.37572
+        ],
+        "axion_m2_L_AdS2": [
+          0.0,
+          77378853643.71669,
+          77379113164.581
+        ],
+        "all_saxions_strictly_positive": true,
+        "all_blowup_axions_strictly_positive": true,
+        "bulk_axion_exact_zero_mode": true
+      },
+      "k3_fiber_6x6_hessian_audit": null,
+      "ds_uplift_audit": {
+        "tbrane_Vs_max_E3": 0.017192,
+        "tbrane_Vs_max_GC_SO8": 3.7136,
+        "tbrane_lambda_W_at_Vs_max_E3": 74330.9851,
+        "tbrane_lambda_W_at_Vs_max_GC_SO8": 344.1249,
+        "tbrane_controlled_ds_pass": false,
+        "antiD3_GHSV_L_cov_min_optimistic_E3": 51.79,
+        "antiD3_GHSV_L_cov_min_optimistic_GC": 44.09,
+        "antiD3_GHSV_L_cov_min_backreacted_GC": 176.77,
+        "model_L_cov_local_SO8": 44.0,
+        "antiD3_clears_optimistic_GC_local_SO8": false,
+        "antiD3_clears_backreacted_GC_local_SO8": false
+      },
+      "controlled_ads_saxion_pass": false,
+      "controlled_ds_full_hessian_pass": false
+    },
+    {
+      "model_id": "KS_5_251_p2_O7_big",
+      "h11": 5,
+      "lvs_exists": true,
+      "chi_raw": -492,
+      "chi_hat": -26.0,
+      "xi_hat": 0.06299829,
+      "u_s_asymp_chi_hat": 0.342519,
+      "u_s_asymp_chi_raw": 2.432271,
+      "t_min_str_asymp_chi_hat": 0.82767,
+      "t_min_str_asymp_chi_raw": 2.205571,
+      "t_min_str_exact_gs01": 0.834266,
+      "e3_curvature_shifted_action_gs01": 0.223,
+      "visible_cycle_collapsed": false,
+      "resolved_curve_stretch_pass": false,
+      "all_curves_including_visible_gt_1": false,
+      "exact_sugra_gs01": {
+        "converged": true,
+        "g_s": 0.1,
+        "W0": 1.0,
+        "tau_b_einstein": 1219777.473776238,
+        "tau_s_einstein": [
+          3.479998919177591
+        ],
+        "u_s_string": [
+          0.3479998919177591
+        ],
+        "V_einstein": 105843307.26253104,
+        "V_string": 3347059.260346395,
+        "V_AdS_planck4": -1.4407242002798433e-27,
+        "is_AdS": true,
+        "m32_planck": 2.1126210183477453e-09,
+        "alpha_prime_ratio": 9.410991403871941e-09,
+        "noscale_contraction": 3.000000014116487,
+        "noscale_exact_residual": 3.8725919148493183e-121,
+        "noscale_gt_3": true,
+        "max_grad_rel_residual": 4.774390856990091e-38,
+        "k_metric_min_eig": 5.040806507128484e-13,
+        "k_metric_pos_def": true,
+        "saxion_axion_cross_hessian_max": 0.0,
+        "bulk_axion_O1_shift_delta_V": 0.0,
+        "saxion_m2_planck2": [
+          1.9297897289529817e-26,
+          8.055243797658391e-15
+        ],
+        "axion_m2_planck2": [
+          0.0,
+          8.239192425372143e-15
+        ],
+        "saxion_m2_L_AdS2": [
+          40.18374360432364,
+          16773322325175.957
+        ],
+        "axion_m2_L_AdS2": [
+          0.0,
+          17156355998820.13
+        ],
+        "all_saxions_strictly_positive": true,
+        "all_blowup_axions_strictly_positive": true,
+        "bulk_axion_exact_zero_mode": true
+      },
+      "k3_fiber_6x6_hessian_audit": null,
+      "ds_uplift_audit": {
+        "tbrane_Vs_max_E3": 0.003548,
+        "tbrane_Vs_max_GC_SO8": 0.7663,
+        "tbrane_lambda_W_at_Vs_max_E3": 1256641.0868,
+        "tbrane_lambda_W_at_Vs_max_GC_SO8": 5817.7828,
+        "tbrane_controlled_ds_pass": false,
+        "antiD3_GHSV_L_cov_min_optimistic_E3": 49.46,
+        "antiD3_GHSV_L_cov_min_optimistic_GC": 41.76,
+        "antiD3_GHSV_L_cov_min_backreacted_GC": 167.84,
+        "model_L_cov_local_SO8": 256.0,
+        "antiD3_clears_optimistic_GC_local_SO8": true,
+        "antiD3_clears_backreacted_GC_local_SO8": true
+      },
+      "controlled_ads_saxion_pass": false,
+      "controlled_ds_full_hessian_pass": false
+    },
+    {
+      "model_id": "KS_6_248_p0_O7_small",
+      "h11": 6,
+      "lvs_exists": true,
+      "chi_raw": -484,
+      "chi_hat": -486.0,
+      "xi_hat": 1.17758346,
+      "u_s_asymp_chi_hat": 2.412456,
+      "u_s_asymp_chi_raw": 2.405833,
+      "t_min_str_asymp_chi_hat": 2.196568,
+      "t_min_str_asymp_chi_raw": 2.193551,
+      "t_min_str_exact_gs01": 2.198994,
+      "e3_curvature_shifted_action_gs01": 2.292786,
+      "visible_cycle_collapsed": false,
+      "resolved_curve_stretch_pass": true,
+      "all_curves_including_visible_gt_1": true,
+      "exact_sugra_gs01": {
+        "converged": true,
+        "g_s": 0.1,
+        "W0": 1.0,
+        "tau_b_einstein": 1.0680363504571466e+44,
+        "tau_s_einstein": [
+          24.177863932382955
+        ],
+        "u_s_string": [
+          2.4177863932382957
+        ],
+        "V_einstein": 8.672045420808517e+64,
+        "V_string": 2.7423415502188265e+63,
+        "V_AdS_planck4": -7.047426227087954e-198,
+        "is_AdS": true,
+        "m32_planck": 2.578478166332431e-66,
+        "alpha_prime_ratio": 2.1470401003562666e-64,
+        "noscale_contraction": 3.0,
+        "noscale_exact_residual": 2.7108143403945228e-120,
+        "noscale_gt_3": true,
+        "max_grad_rel_residual": 1.147386393942306e-158,
+        "k_metric_min_eig": 6.574900656075514e-89,
+        "k_metric_pos_def": true,
+        "saxion_axion_cross_hessian_max": 0.0,
+        "bulk_axion_O1_shift_delta_V": 0.0,
+        "saxion_m2_planck2": [
+          9.503552760679949e-197,
+          6.086988822917145e-127
+        ],
+        "axion_m2_planck2": [
+          0.0,
+          6.1070226017778055e-127
+        ],
+        "saxion_m2_L_AdS2": [
+          40.45541927413784,
+          2.591153973143043e+71
+        ],
+        "axion_m2_L_AdS2": [
+          0.0,
+          2.5996820988225955e+71
+        ],
+        "all_saxions_strictly_positive": true,
+        "all_blowup_axions_strictly_positive": true,
+        "bulk_axion_exact_zero_mode": true
+      },
+      "k3_fiber_6x6_hessian_audit": null,
+      "ds_uplift_audit": {
+        "tbrane_Vs_max_E3": 0.066314,
+        "tbrane_Vs_max_GC_SO8": 14.3238,
+        "tbrane_lambda_W_at_Vs_max_E3": 29593.9975,
+        "tbrane_lambda_W_at_Vs_max_GC_SO8": 137.0092,
+        "tbrane_controlled_ds_pass": false,
+        "antiD3_GHSV_L_cov_min_optimistic_E3": 49.46,
+        "antiD3_GHSV_L_cov_min_optimistic_GC": 41.76,
+        "antiD3_GHSV_L_cov_min_backreacted_GC": 167.84,
+        "model_L_cov_local_SO8": 16.0,
+        "antiD3_clears_optimistic_GC_local_SO8": false,
+        "antiD3_clears_backreacted_GC_local_SO8": false
+      },
+      "controlled_ads_saxion_pass": true,
+      "controlled_ds_full_hessian_pass": false
+    },
+    {
+      "model_id": "KS_6_248_p0_O7_big",
+      "h11": 6,
+      "lvs_exists": true,
+      "chi_raw": -484,
+      "chi_hat": -18.0,
+      "xi_hat": 0.0436142,
+      "u_s_asymp_chi_hat": 0.268051,
+      "u_s_asymp_chi_raw": 2.405833,
+      "t_min_str_asymp_chi_hat": 0.732189,
+      "t_min_str_asymp_chi_raw": 2.193551,
+      "t_min_str_exact_gs01": 0.739705,
+      "e3_curvature_shifted_action_gs01": 0.148581,
+      "visible_cycle_collapsed": false,
+      "resolved_curve_stretch_pass": false,
+      "all_curves_including_visible_gt_1": false,
+      "exact_sugra_gs01": {
+        "converged": true,
+        "g_s": 0.1,
+        "W0": 1.0,
+        "tau_b_einstein": 49518.208105254686,
+        "tau_s_einstein": [
+          2.73581394446311
+        ],
+        "u_s_string": [
+          0.273581394446311
+        ],
+        "V_einstein": 865744.0531352476,
+        "V_string": 27377.2307865322,
+        "V_AdS_planck4": -2.318425627577218e-21,
+        "is_AdS": true,
+        "m32_planck": 2.5828258498579734e-07,
+        "alpha_prime_ratio": 7.965415200929805e-07,
+        "noscale_contraction": 3.000001194812756,
+        "noscale_exact_residual": 3.8725919148493183e-121,
+        "noscale_gt_3": true,
+        "max_grad_rel_residual": 5.492426087442207e-37,
+        "k_metric_min_eig": 3.058650338941314e-10,
+        "k_metric_pos_def": true,
+        "saxion_axion_cross_hessian_max": 0.0,
+        "bulk_axion_O1_shift_delta_V": 0.0,
+        "saxion_m2_planck2": [
+          3.098567198751087e-20,
+          7.32305533386866e-11
+        ],
+        "axion_m2_planck2": [
+          0.0,
+          7.535588672016436e-11
+        ],
+        "saxion_m2_L_AdS2": [
+          40.09488803817001,
+          94758985323.00134
+        ],
+        "axion_m2_L_AdS2": [
+          0.0,
+          97509127518.02885
+        ],
+        "all_saxions_strictly_positive": true,
+        "all_blowup_axions_strictly_positive": true,
+        "bulk_axion_exact_zero_mode": true
+      },
+      "k3_fiber_6x6_hessian_audit": null,
+      "ds_uplift_audit": {
+        "tbrane_Vs_max_E3": 0.002456,
+        "tbrane_Vs_max_GC_SO8": 0.5305,
+        "tbrane_lambda_W_at_Vs_max_E3": 1420511.8777,
+        "tbrane_lambda_W_at_Vs_max_GC_SO8": 6576.4439,
+        "tbrane_controlled_ds_pass": false,
+        "antiD3_GHSV_L_cov_min_optimistic_E3": 49.46,
+        "antiD3_GHSV_L_cov_min_optimistic_GC": 41.76,
+        "antiD3_GHSV_L_cov_min_backreacted_GC": 167.84,
+        "model_L_cov_local_SO8": 256.0,
+        "antiD3_clears_optimistic_GC_local_SO8": true,
+        "antiD3_clears_backreacted_GC_local_SO8": true
+      },
+      "controlled_ads_saxion_pass": false,
+      "controlled_ds_full_hessian_pass": false
+    }
+  ]
+}
