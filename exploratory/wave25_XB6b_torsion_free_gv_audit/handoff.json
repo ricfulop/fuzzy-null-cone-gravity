@@ -1,0 +1,79 @@
+{
+  "schema": "wave25_xb6b_audit_handoff_v1",
+  "audit_lane": "wave25_XB6b_torsion_free_gv_audit",
+  "auditor": "cobalt",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "target_builder": "swift-photon",
+  "target_commit": "fcc57db550f813711abfab5f8b0baecd0a47db9b",
+  "task0_freeze_commit": "5afdfe22a41038df839b00df7e4959b2a2fdbec2",
+  "design_gate_sha256": "8f3b575bb6b368f423949c1cd19c60d9e196193c199aee331b338b8fbfb4cdd4",
+  "verdict_py_sha256": "45d79bcf50c949e6dbc61f7e3c9092b4b71ab407a803c7b7a986b23a916cbeff",
+  "verdict": "AUDIT_AMENDED_MAJOR",
+  "counts": {
+    "CRITICAL": 0,
+    "MAJOR": 2,
+    "MINOR": 4,
+    "PASS": 6,
+    "OPEN": 2
+  },
+  "completed_probes": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+  ],
+  "core_verified_metrics": {
+    "pinned_files_verified": 17,
+    "unmodified_target_pytest_passed": 9,
+    "total_lattice_classes_verified": 4349,
+    "total_nonzero_gv_verified": 555,
+    "bad_integrability_count": 0,
+    "non_integer_gv_count": 0,
+    "d06_smax13_classes": 2379,
+    "d06_smax13_w12_5th_shell": 17000,
+    "opp_sign_13_max_gs_rel_diff": 0.0,
+    "opp_sign_13_max_w0_rel_diff": 0.0
+  },
+  "major_amendments": {
+    "XB6B_M1_same_sign_racetracks": {
+      "ks74_28_w2_Q_PFV": "19",
+      "ks74_28_w2_tau_re": 10.000162952227065,
+      "ks74_28_w2_gs_5shell": 0.11944960277960241,
+      "ks74_28_w2_gs_DW0": 0.12275029323770432,
+      "ks74_28_w2_w0_dkm": 0.00032139204063079434,
+      "ks74_28_w2_case1_margin": "35/2",
+      "ks74_28_2x2_Q_PFV": "38",
+      "ks74_28_2x2_tau_re": 5.000081476113532,
+      "ks74_28_2x2_gs_5shell": 0.23889920555920482,
+      "ks74_28_2x2_gs_DW0": 0.24550058647540865,
+      "ks74_28_2x2_w0_dkm": 0.00032139204063079434,
+      "amended_ks74_28_pass_count": 1,
+      "amended_total_weak_gs_small_w0_count": 18,
+      "amended_lp_s2_pass_count": 14,
+      "amended_lp_5shell_complete_count": 12
+    },
+    "XB6B_M2_handoff_tamper_gap": {
+      "target_handoff_total_leaves": 32,
+      "target_handoff_unchecked_leaves": 11,
+      "live_tamper_reproduce_rc": 0,
+      "live_tamper_tautological_test_rc": 0
+    }
+  },
+  "lean": {
+    "lean_version": "4.36.0",
+    "source_sha256": "dca04a96ba6dee38a17ee373de4d3660fe8bab9ba4fdefc3e1e954dc9ad4acc9",
+    "theorem_count": 22,
+    "axiom_free_theorem_count": 13,
+    "mutations_failed": 8,
+    "mutations_total": 8,
+    "zero_classical_choice": true
+  },
+  "pinned_artifacts_sha256": {
+    "audit_results_json": "8fd60920f48159174fc70a82c32df33605f38d81e31a82d7f30da53539fb6d91",
+    "lean_status_json": "d5ed907a48233ce5f0398b1c86846d1aa7919a148208121366e768e1be1b623c",
+    "figure_png": "97a81bdded5a4f376d626086e485fc2628737dc2935c2725af506406fd367c08",
+    "figure_pdf": "561968b44507b78afeb2faf2bd7ac893dfee1677f6cd1a7d4d74e672e2ff3de6"
+  }
+}
