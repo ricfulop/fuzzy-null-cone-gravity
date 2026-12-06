@@ -1,0 +1,115 @@
+{
+ "analysis_sha256": "3839ebd6be625407f0103094af040d100800f72d17b6977cba9da01267c49cdc",
+ "audited_commit": "eefeaf0b054e809864cac72757271c0107540127",
+ "audited_track": "24I",
+ "auditor_model": "claude-opus-5.5",
+ "branch": "research/wave24-audit-x24i-ikkt-unpolarized-reweighting-preflight-2026-12-04",
+ "cap_core_hours": 4.0,
+ "complete": true,
+ "core_h_per_start_snr5_F2": {
+  "5": 0.4954589026874443,
+  "6": 4.701089121524587,
+  "8": 548.9296332620006
+ },
+ "cpu_core_hours": 2.8669654738888894,
+ "cutoff_grades": {
+  "aligned": "PASS",
+  "pre_refresh": "PASS"
+ },
+ "finding_severities": {
+  "I01": "MINOR",
+  "I02": "VERIFIED_PASS",
+  "I03": "VERIFIED_PASS",
+  "I04": "VERIFIED_PASS",
+  "I05": "VERIFIED_PASS",
+  "I06": "VERIFIED_PASS",
+  "I07": "VERIFIED_PASS",
+  "I08": "MINOR",
+  "I09": "VERIFIED_PASS",
+  "I10": "VERIFIED_PASS",
+  "I11": "VERIFIED_PASS",
+  "I12": "VERIFIED_PASS",
+  "I13": "VERIFIED_PASS",
+  "I14": "MINOR",
+  "I15": "OPEN",
+  "I16": "MINOR",
+  "X01": "MINOR",
+  "X02": "OPEN",
+  "X03": "VERIFIED_PASS",
+  "X04": "VERIFIED_PASS",
+  "X05": "MINOR",
+  "X06": "MINOR",
+  "X07": "MINOR",
+  "X08": "OPEN",
+  "X09": "MINOR",
+  "X10": "OPEN",
+  "X11": "VERIFIED_PASS"
+ },
+ "gpu": false,
+ "lean": {
+  "mutations_killed": 5,
+  "ok": true,
+  "theorems": 18,
+  "warnings": 0
+ },
+ "ledger_lines_counted": 23,
+ "mirror": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave24-audit-x24i-ikkt-unpolarized-reweighting-preflight-2026-12-04/",
+ "named_changes": [
+  "timing",
+  "su3_only_projection"
+ ],
+ "needs_user": [
+  "Approve or reject the recommended next step (the audit only recommends).",
+  "Choose whether 24I's next-step design is amended as named before any SU(5) run.",
+  "Any remote or GPU spend (including DGX Spark / GB10) is Gate i and needs separate authorization."
+ ],
+ "pr": false,
+ "push": false,
+ "reducer_verdicts": {
+  "aligned": "REWEIGHT-GO",
+  "pre_refresh": "REWEIGHT-GO"
+ },
+ "remote_usd": 0,
+ "reproduction_ok": true,
+ "schema": "wave24_handoff/x24i/v1",
+ "scope_flags": [
+  "su3_calibration_is_real_sign",
+  "plain_reweighting_su8_beyond_80h",
+  "projection_missed_m4"
+ ],
+ "severity_tally": {
+  "CRITICAL": 0,
+  "MAJOR": 0,
+  "MINOR": 9,
+  "OPEN": 4,
+  "VERIFIED_PASS": 14
+ },
+ "stage_cpu_s": {
+  "analysis": 29.713836,
+  "kernel": 156.075279,
+  "su3": 3535.0712510000003,
+  "su4": 6600.215340000001
+ },
+ "su3_sign": {
+  "24i": 0.6994252873563218,
+  "24i_se": 0.03997163049625777,
+  "audit_pooled": 0.7056401268566772,
+  "audit_se": 0.016726415750650852,
+  "z": -0.14342982069205007
+ },
+ "su4_phase": {
+  "24i_abs": 0.5389882330941057,
+  "24i_se": 0.011910642808504575,
+  "audit_abs": 0.5238663827151971,
+  "audit_se": 0.01034463272826373,
+  "z": -0.9585492708477785
+ },
+ "track": "X24I",
+ "verdict_line": "REWEIGHT-GO CONFIRMED-WITH-SCOPE; SU(3) calibration OK; 6ff03d8 GRADE-NEUTRAL; recommend (b)",
+ "verdicts": {
+  "change_6ff03d8": "GRADE-NEUTRAL",
+  "recommendation": "b",
+  "reweight_go": "CONFIRMED-WITH-SCOPE",
+  "su3_calibration": "OK"
+ }
+}

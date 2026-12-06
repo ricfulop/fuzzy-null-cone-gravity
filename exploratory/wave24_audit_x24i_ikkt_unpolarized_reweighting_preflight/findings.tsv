@@ -1,0 +1,28 @@
+id	source	criterion	finding	severity_24i	severity_audit	basis	kind
+I01	24I	design	Pre-measurement design and reducer	VERIFIED_PASS	MINOR	frozen reducer reproduced (True); post-freeze change 6ff03d8 matches the frozen text: False; grade effect GRADE-NEUTRAL	numerical+forensic
+I02	24I	shape	Stored polarized shape archive, method only	VERIFIED_PASS	VERIFIED_PASS	rank caps measured on 24I rows; no SSB inference; control descriptive; archive method only	certified (rank) + inspection
+I03	24I	kernel	Finite-configuration kernel comparison	VERIFIED_PASS	VERIFIED_PASS	audit kernel A vs 24I on 9 regenerated configs and 79 endpoints	numerical
+I04	24I	negative_fermion	Wrong fermion sector detected	VERIFIED_PASS	VERIFIED_PASS	independent kernel agrees with 24I's fermion sector, so a wrong sector would have been caught	numerical
+I05	24I	negative_truncation	Truncated-chain control rejected	VERIFIED_PASS	VERIFIED_PASS	recomputed: 100-row SU(2) prefix fails doubled-block qualification	numerical
+I06	24I	calibration_ward	Small-N Ward control	VERIFIED_PASS	VERIFIED_PASS	recomputed PASS; Ward is blind to angular sampling and phase (scope)	certified+numerical
+I07	24I	su2_phase	SU(2) positive phase control	VERIFIED_PASS	VERIFIED_PASS	SU(2) Pf >= 0 (certified, hep-th/0003223); recomputed	certified
+I08	24I	projection	Heuristic SU(4) stop projection	MINOR	MINOR	F1 predicted m4 0.4317 vs measured 0.5304 (z 12.6); production CPU per sweep 3.10x 24I's kernel timing; grade-neutral (m3 10.4 SE above STOP)	numerical
+I09	24I	mobility	SU(4) blocked mobility	VERIFIED_PASS	VERIFIED_PASS	recomputed	numerical
+I10	24I	phase	SU(4) phase SNR	VERIFIED_PASS	VERIFIED_PASS	recomputed; independent SU(4) phase OK	numerical
+I11	24I	start	SU(4) start agreement	VERIFIED_PASS	VERIFIED_PASS	recomputed	numerical
+I12	24I	ward	SU(4) Ward test	VERIFIED_PASS	VERIFIED_PASS	recomputed PASS; phase- and angle-blind control (scope)	certified+numerical
+I13	24I	blocks	SU(4) block-size stability	VERIFIED_PASS	VERIFIED_PASS	recomputed	numerical
+I14	24I	cutoffs	SU(4) paired radial-cutoff stability	VERIFIED_PASS	MINOR	pre-refresh column PASS, aligned PASS; change GRADE-NEUTRAL	numerical+forensic
+I15	24I	large_n	Large-N order and Lorentzian dynamics	OPEN	OPEN	confirmed open	scope
+I16	24I	path_substeps	HMC-node phase continuity is numerical; finite substeps can miss Pfaffian zeros	MINOR	MINOR	confirmed; audit reversibility monitor PASS	numerical
+X01	X24I	su3_real_sign	SU(3) Pfaffian is real (d = 8 < 10); the SU(3) 'phase' calibration is a sign average, a different problem class from the complex SU(4) phase		MINOR	null-direction argument (hep-th/0003223) and max |Im w| over 320 configurations	certified+numerical
+X02	X24I	ward_blind	Ward 4<S_B> = 18d holds conditionally on every angular configuration, so pq and reweighted Ward tests cannot detect a wrong phase or a wrong angular distribution		OPEN	angular bins max |z| 2.89; arbitrary angular weights max Ward |z| 3.38 while gap3 shifts >= 4.0 SE	certified+numerical
+X03	X24I	su3_calibration	24I SU(3) sign calibration grades OK		VERIFIED_PASS	flips 128, SE ratio 0.95, z vs independent -0.14, max z between independent 0.41	numerical
+X04	X24I	indep_su4	Independent SU(4) chains: phase OK, Ward PASS, distributions OK		VERIFIED_PASS	audit_chains su4_hmc_*	numerical
+X05	X24I	change_6ff03d8	6ff03d8 graded GRADE-NEUTRAL		MINOR	both cutoff definitions through 24I's reducer; git forensics	numerical+forensic
+X06	X24I	next_step_timing	24I's projection timing is 3.10x the measured production CPU per sweep		MINOR	kernel/cross_checks.json vs chain metadata	numerical
+X07	X24I	pilot_warmup	SU(5) pilot: 600 warm-up sweeps take 57% of a 20-minute chunk at leapfrog 14-30		MINOR	cubic timing model	numerical
+X08	X24I	reach	Plain reweighting reach: SNR-5 phase costs ~549 core-h per start at SU(8) and ~3.7e+07 at SU(12); published SSB evidence needs N >= 12 (factorization) or large N (GEM, CLM)		OPEN	phase-decay fit F2 and literature.tsv	numerical+literature
+X09	X24I	dod_scope	24I report states the DoD nonperturbative UV gate 'receives' the finite-N evidence; at N <= 4 this is method-readiness only		MINOR	report.md text inspection; erratum 62	inspection
+X10	X24I	gb10	GB10 (DGX Spark) has no official FP64 figure; NVIDIA calls FP64 a non-target use; erratum 66 keeps it unverified		OPEN	literature.tsv web rows	literature
+X11	X24I	citations	All 24I arXiv IDs and the 2411.18678 Eq. (3.4) / Appendix A pointer verified via alphaXiv		VERIFIED_PASS	literature.tsv	literature

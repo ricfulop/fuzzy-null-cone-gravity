@@ -1,0 +1,27 @@
+{
+ "status": "post-freeze amendments to audit_design.json, committed before any amended chain ran; audit_design.json itself is unchanged",
+ "trigger": {
+  "event": "su3_hmc_plus attempt 1 stalled: 0 of 9046 HMC trajectories accepted in 900.0 CPU s, step size driven to the 0.02 clip; only the isotropic dilatation moved the chain (ratio, gap3, gap4 constant)",
+  "diagnosis": "The frozen start draw (seed 24931 + 7, first spread draw with positive Pfaffian sign) lies next to a Pfaffian zero wall: |grad S_eff| = 2325.5 against a median of 44.6 (maximum 74.5) over 20 reference spread draws at SU(3). The force agrees with central finite differences to 8e-8 relative at that state, so the integrator and force are correct; a -log|Pf| barrier with |grad| ~ 2.4e3 needs a step below ~1e-3, under the 0.02 clip. Dilatation cannot help because the wall distance is scale invariant. The three other frozen starts have |grad| 53.5, 79.2, 85.4 and accept trajectories at eps0.",
+  "evidence_file": "chains/failed/su3_hmc_plus_attempt1_c000.npz",
+  "evidence_sha256": "79aefb833822a819a51169007bf3a22a5ef5d3366f3fe3f19b26b80ba629b94f",
+  "collateral": "su3_hmc_minus attempt 1 was killed by the auditor after about 235 CPU s while the cause was diagnosed; it saved no chunk. Both losses are booked in results/cpu_ledger.jsonl against the SU(3) stage."
+ },
+ "A1_start_rule": {
+  "applies_to": "every HMC chain",
+  "rule": "Draw the frozen start exactly as before (rng seed + 7, same draw order). Compute a reference median |grad S_eff| from 20 draws of the same coordinate distribution with rng seed + 11 (sign ignored). Reject a start draw while its |grad S_eff| exceeds 10 times that median, and continue drawing from the same seed + 7 stream.",
+  "effect_on_frozen_starts": "Only su3_hmc_plus changes. su3_hmc_minus, su4_hmc_spread and su4_hmc_commuting accept their first frozen draw, so their starts are byte-identical to the frozen design.",
+  "bias": "None for the stationary law: the start only affects burn-in, which the frozen 500-sweep burn removes; the rule is sign blind."
+ },
+ "A2_su3_targets": {
+  "reason": "Keep the independent SU(3) stage within its 3600 CPU-s cap after the 1135 CPU s lost to attempt 1.",
+  "cpu_target_s": {"su3_hmc_plus": 700, "su3_hmc_minus": 700, "su3_gibbs": 1000},
+  "chunk_cpu_s": 700,
+  "stage_total_s": "1135 + 2400 = 3535 <= 3600"
+ },
+ "A3_stall_guard": {
+  "applies_to": "every HMC chunk",
+  "rule": "If HMC acceptance over the most recent 300 sweeps of a chunk falls below 0.05, save the chunk with stalled = true and exit with status 3, which stops the manifest. No threshold of any estimator is changed."
+ },
+ "unchanged": "All estimators, precision targets, grade rules, verdict.py, burn lengths, step-size adaptation, seeds and the SU(4) targets."
+}

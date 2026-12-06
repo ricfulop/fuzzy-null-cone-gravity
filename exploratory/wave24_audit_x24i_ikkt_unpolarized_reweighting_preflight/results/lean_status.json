@@ -1,0 +1,59 @@
+{
+ "axioms": [
+  "Quot.sound",
+  "propext"
+ ],
+ "axioms_ok": true,
+ "covers": "adjoint dimension, Weyl size 16d, Pfaffian degree 8d, radial count 10d + 8d = 18d, Ward targets 54/144/270, rank caps min(10, d), projection exponent 12/5, cubic cost-ratio brackets at N = 5, 6, 8, 12, stage caps, observed CPU ledger (stage caps and total, generated from the ledger lines present when lean_verify.py ran)",
+ "cpu_s_including_lean_children": 4.980117,
+ "errors": 0,
+ "exit_codes": {
+  "X24I.lean": 0,
+  "X24IBudget.lean": 0
+ },
+ "files": [
+  "X24I.lean",
+  "X24IBudget.lean"
+ ],
+ "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "ledger_ceil_s": {
+  "analysis": 25,
+  "kernel": 157,
+  "su3": 3536,
+  "su4": 6601
+ },
+ "ledger_total_ceil_s": 10319,
+ "mutations": {
+  "cost_su6": {
+   "exit": 1,
+   "first_error": "/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_d9448273-57d5-381a-ebf5-371ebc6b2449/exploratory/wave24_audit_x24i_ikkt_unpolarized_reweighting_preflight/X24IMutation.lean:48:75: error: Tactic `decide` proved that the proposition",
+   "killed": true
+  },
+  "ledger_total": {
+   "exit": 1,
+   "first_error": "/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_d9448273-57d5-381a-ebf5-371ebc6b2449/exploratory/wave24_audit_x24i_ikkt_unpolarized_reweighting_preflight/X24IMutation.lean:8:76: error: Tactic `decide` proved that the proposition",
+   "killed": true
+  },
+  "pf_degree": {
+   "exit": 1,
+   "first_error": "/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_d9448273-57d5-381a-ebf5-371ebc6b2449/exploratory/wave24_audit_x24i_ikkt_unpolarized_reweighting_preflight/X24IMutation.lean:29:2: error: omega could not prove the goal:",
+   "killed": true
+  },
+  "rank_cap": {
+   "exit": 1,
+   "first_error": "/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_d9448273-57d5-381a-ebf5-371ebc6b2449/exploratory/wave24_audit_x24i_ikkt_unpolarized_reweighting_preflight/X24IMutation.lean:37:90: error: Tactic `decide` proved that the proposition",
+   "killed": true
+  },
+  "ward_su4": {
+   "exit": 1,
+   "first_error": "/Users/ricfulop/.local/share/openresearch/worktrees/db17dab4-9ce6-4c05-8419-37d96ef81d19/chat_d9448273-57d5-381a-ebf5-371ebc6b2449/exploratory/wave24_audit_x24i_ikkt_unpolarized_reweighting_preflight/X24IMutation.lean:35:89: error: Tactic `decide` proved that the proposition",
+   "killed": true
+  }
+ },
+ "native_decide": 0,
+ "no_axiom_theorems": 15,
+ "ok": true,
+ "sorry": 0,
+ "theorems": 18,
+ "warnings": 0
+}
