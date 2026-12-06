@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "design_gate_sha256": "838ca94277b2a6ef0843f2ff08d9c6bf869db612c3fcda5e10d011202618b5c2",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "audited_model_family": "gpt-6.2-sol",
+  "verdicts": {
+    "D5_verdict": "CONFIRMED_WITH_MINOR_NOTES",
+    "D4_verdict": "CONFIRMED_WITH_MINOR_NOTES",
+    "joint_verdict": "AUDIT_CONFIRMED_WITH_MINOR_NOTES"
+  },
+  "severity_tally": {
+    "CRITICAL": 0,
+    "MAJOR": 0,
+    "MINOR": 4,
+    "VERIFIED_PASS": 8,
+    "OPEN": 2
+  },
+  "D5_summary": {
+    "freeze_commit": "7c2c1dd18bb9c8699f08a3f15133f7c62bcb18e1",
+    "final_commit": "d0149e3bf2713b5dbb404e19de6986a992423cee",
+    "design_gate_sha256": "0a9f4efde13539442e7f9eeb4df7b3b0967def707b5b275ee04bd25df961a40e",
+    "grades": {
+      "D5_P1_provenance_freeze_hygiene": "PASS",
+      "D5_P2_independent_minimax_and_oracle": "PASS",
+      "D5_P3_adversarial_contract_and_tamper": "PASS_WITH_MINOR",
+      "D5_P4_lean_universal_formalization": "PASS"
+    },
+    "frozen_controls_verified": "4/4",
+    "stress_cases_verified": "256/256",
+    "adversarial_invalid_rejected": "16/16",
+    "handoff_tamper_caught": "20/20",
+    "lean_theorems": 10,
+    "lean_mutations_failed": "4/4",
+    "omitted_mass_exact_threshold": "2",
+    "minor_count": 2
+  },
+  "D4_summary": {
+    "freeze_commit": "c048d1d16fe354972499f5d9f83071572c57564a",
+    "correction_commit": "52739e0b0ebfd7dc8516fadc80cd1acd50153dda",
+    "final_commit": "72d93768c6f18caafc1f630e3daf2c18cf7cee9a",
+    "final_design_gate_sha256": "c44bfea47676e8ece2ef990d10b08854cb37c20ea960ad7e0b08f627591b8100",
+    "grades": {
+      "D4_P1_provenance_freeze_correction_hygiene": "PASS_WITH_MINOR",
+      "D4_P2_independent_exact_controls_and_pooling": "PASS",
+      "D4_P3_noncommuting_bound_sharpness_and_adversarial": "PASS_WITH_MINOR",
+      "D4_P4_lean_identities_and_bound_formalization": "PASS"
+    },
+    "exact_controls_verified": "6/6",
+    "factor_of_3_correction_verified": true,
+    "two_block_pooling_exact": "1/4",
+    "two_block_wrong_conj_exact": "I/4",
+    "noncommuting_samples_verified": "1000/1000",
+    "sharpened_2_3_bound_violations": 0,
+    "lean_theorems": 8,
+    "lean_mutations_failed": "4/4",
+    "minor_count": 2
+  },
+  "compute": {
+    "remote_spend_usd": 0,
+    "heavy_jobs": 0,
+    "push_or_pr": false
+  }
+}

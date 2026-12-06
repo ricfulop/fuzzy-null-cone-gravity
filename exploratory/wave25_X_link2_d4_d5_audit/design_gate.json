@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "track": "Wave 25 Cross-Lab Audit and Pure-Init Lean 4.36.0 Formalization of Link 2 D4 and D5",
+  "auditor_handle": "cobalt",
+  "auditor_model_family": "gemini-4-neon-xhigh",
+  "audited_model_family": "gpt-6.2-sol",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantined_commits_excluded": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "core_link": 2,
+  "scope": "Independent cross-family verification and pure-Init Lean 4.36.0 formalization of completed Link 2 foundation artifacts D5 (independent-mass phase-moment certificate) and D4 (massless IKKT spin-2 quadrupole observable). Excludes D5 adjacent-ratio extension (assigned separately) and all Monte Carlo or GPU runs.",
+  "targets": {
+    "D5": {
+      "author_handle": "pumice",
+      "author_model_family": "gpt-6.2-sol",
+      "branch": "research/wave25-d-phase-moment-certificate",
+      "freeze_commit": "7c2c1dd18bb9c8699f08a3f15133f7c62bcb18e1",
+      "final_commit": "d0149e3bf2713b5dbb404e19de6986a992423cee",
+      "repo_folder": "exploratory/wave25_d_phase_moment_certificate",
+      "mirror_slug": "wave25-d-phase-moment-certificate",
+      "claimed_verdict": "VERIFIED_PASS",
+      "claimed_controls": {
+        "robust_positive": {"lower": "2/13", "upper": "19/24", "verdict": "POSITIVE"},
+        "robust_negative": {"lower": "-19/24", "upper": "-2/13", "verdict": "NEGATIVE"},
+        "near_cancellation": {"lower": "-1/2001", "upper": "1/667", "verdict": "UNRESOLVED"},
+        "omitted_mass": {"lower": "0", "upper": "23/28", "verdict": "UNRESOLVED"}
+      }
+    },
+    "D4": {
+      "author_handle": "nickel",
+      "author_model_family": "gpt-6.2-sol",
+      "branch": "wave25/nickel-quadrupole",
+      "freeze_commit": "c048d1d16fe354972499f5d9f83071572c57564a",
+      "correction_commit": "52739e0b0ebfd7dc8516fadc80cd1acd50153dda",
+      "final_commit": "72d93768c6f18caafc1f630e3daf2c18cf7cee9a",
+      "repo_folder": "exploratory/wave25_D_nickel_quadrupole",
+      "mirror_slug": "wave25_D_nickel_quadrupole",
+      "claimed_verdict": "SYNTHETIC-PASS / PHYSICS HOLD",
+      "claimed_controls": {
+        "isotropic_zero_momentum_connected": "1/12",
+        "paired_zero_momentum_squared": "54/625",
+        "paired_zero_momentum_equality_residual": "0",
+        "paired_a_finite_momentum_squared": "0",
+        "paired_b_finite_momentum_squared": "13824/390625",
+        "paired_finite_momentum_connected": "3456/390625"
+      },
+      "claimed_post_look_original": {
+        "paired_b_finite_momentum_squared": "4608/390625",
+        "paired_finite_momentum_connected": "1152/390625"
+      },
+      "claimed_two_block_fixture": {
+        "pooled": "1/4",
+        "single_block": "0",
+        "wrong_conjugation_imag": "1/4"
+      }
+    }
+  },
+  "probes": {
+    "D5": [
+      "D5_P1_provenance_freeze_hygiene",
+      "D5_P2_independent_minimax_and_oracle",
+      "D5_P3_adversarial_contract_and_tamper",
+      "D5_P4_lean_universal_formalization"
+    ],
+    "D4": [
+      "D4_P1_provenance_freeze_correction_hygiene",
+      "D4_P2_independent_exact_controls_and_pooling",
+      "D4_P3_noncommuting_bound_sharpness_and_adversarial",
+      "D4_P4_lean_identities_and_bound_formalization"
+    ]
+  },
+  "allowed_probe_grades": [
+    "PASS",
+    "PASS_WITH_MINOR",
+    "MAJOR_DEFECT",
+    "CRITICAL_FAIL",
+    "OPEN"
+  ],
+  "verdict_rules": {
+    "per_target": {
+      "REJECTED": "Any probe is CRITICAL_FAIL or MAJOR_DEFECT",
+      "INCOMPLETE": "No CRITICAL_FAIL/MAJOR_DEFECT, and at least one probe is OPEN",
+      "CONFIRMED_WITH_MINOR_NOTES": "All probes are PASS or PASS_WITH_MINOR, with at least one PASS_WITH_MINOR",
+      "CONFIRMED": "All probes are PASS"
+    },
+    "joint": {
+      "AUDIT_REJECTED": "Either target is REJECTED",
+      "AUDIT_INCOMPLETE": "Neither target is REJECTED, and at least one target is INCOMPLETE",
+      "AUDIT_CONFIRMED_WITH_MINOR_NOTES": "Both targets are CONFIRMED or CONFIRMED_WITH_MINOR_NOTES, with at least one CONFIRMED_WITH_MINOR_NOTES",
+      "AUDIT_CONFIRMED": "Both targets are CONFIRMED"
+    }
+  },
+  "stress_test_parameters": {
+    "d5_random_oracle_seed": 20261204,
+    "d5_random_oracle_cases": 256,
+    "d5_max_bins_exhaustive": 7,
+    "d4_noncommuting_seed": 20261205,
+    "d4_noncommuting_samples_per_N": 200,
+    "d4_noncommuting_N_values": [2, 3, 4, 5, 6],
+    "d4_matrix_tolerance": 1e-12
+  },
+  "lean_requirements": {
+    "version": "4.36.0",
+    "pure_init_only": true,
+    "max_warnings": 0,
+    "max_sorry": 0,
+    "forbid_native_decide": true,
+    "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "min_live_mutations_per_file": 3
+  },
+  "compute_policy": {
+    "remote_spend_usd": 0,
+    "heavy_jobs": 0,
+    "max_threads": 2,
+    "push_or_pr_allowed": false
+  }
+}
