@@ -1,0 +1,274 @@
+{
+  "schema_version": "wave28-A-design-gate/1",
+  "track": "wave28_A_mtheory_g2_moduli_axiverse_sm",
+  "track_code": "W28-A",
+  "branch": "research/wave28-A-mtheory-g2-moduli-axiverse-sm-2026-12-06",
+  "baseline_commit": "86058231da7fe02bdb454ce7ff76a36a8bbbe6a9",
+  "quarantined_non_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "core_objective": "Audit non-perturbative 11D M-theory on compact G2-holonomy seven-manifolds X7 across four pillars: (P1) explicit compact G2 families (Joyce orbifolds, TCS, ETCS, local Higgs/conical models) for simultaneous 3-generation chiral SM/SU(5) + discrete Wilson line (k_Y=5/3, doublet-triplet splitting) AND two isolated rigid associative S^3/Gamma cycles with matched gauge kinetic proportionality (f1 ~ f2, Q-P=3); (P2) 120-digit mpmath full (2 b3 + 2) x (2 b3 + 2) real dS moduli stabilization, exact Hessian positive-definiteness, meson F-term dS uplift sensitivity, volume/cycle supergravity control (s_i > 1, V7 >> 1, M11 vs MGUT, alpha_GUT^-1 ~ 25), and ansatz-vs-exact-metric audit; (P3) G2 Axiverse Hydra (b3 light axions, Delta N_eff < 0.17 from ACT DR6), BBN/CMP (T_rh > 4 MeV), SMBH and stellar-mass BHSR, non-thermal Wino LSP DM vs H.E.S.S. 2026 IGS line limits + Fermi-LAT + LHC, and Friedmann-Witten enhanced proton decay vs Super-K / Hyper-K; and (P4) read-only SHA-256-pinned W26-1 Link-1 coupled multi-channel SDP EFT gate with fail-closed Link-4 governance and pure-Init Lean 4.36.0 certification.",
+  "compute_policy": {
+    "local_cpu_only": true,
+    "remote_spend_usd": 0,
+    "tracked_runs_count": 0,
+    "max_cpu_threads": 1,
+    "nice_level": 19
+  },
+  "pinned_upstream_references": {
+    "w26_1_uv_eft_gate_sha256": "382afb53176e2b82d4c238ac40295bce95f2882b4f95dbedae966ecd1f82bb66",
+    "w26_1_design_gate_sha256": "f9d2abd37f7fdc8db7d68f02c53663aa20db2f577626b25c1e795ffdcbf0c839",
+    "w26_1_verdict_sha256": "7439598f94715c57720119577249fc33315dece094f169eecfed9add029db2e1",
+    "w26_1_w1_json_sha256": "862347ee067b7fb4943723d33d1e6810eb273676dfa1f1cc9d46b08de3922190",
+    "w26_1_w2_json_sha256": "357f9e779c8f08d096575b86d473bbeec22a182fccc53d932e8a5a9787f15cca",
+    "w26_1_a5_handoff_sha256": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623",
+    "w26_1_a1c_handoff_sha256": "1dbeaafe758468649cf0e6e56ede25d84ed719f48401b9708faa235bc2898fe0"
+  },
+  "primary_literature_sources": [
+    {
+      "id": "AW01",
+      "arxiv": "hep-th/0109152",
+      "role": "Acharya-Witten: codim-4 ADE gauge singularities and codim-7 isolated conical chiral matter singularities on G2 manifolds; local hyper-Kahler quotients and SU(5) Wilson-line breaking"
+    },
+    {
+      "id": "FW02",
+      "arxiv": "hep-th/0211269",
+      "role": "Friedmann-Witten: M11 vs MGUT vs alpha_GUT^-1 relations, Ray-Singer torsion thresholds L(Q), doublet-triplet splitting on S^3/Z_q, and M-theory enhanced dim-6 proton decay p -> e+_L pi^0"
+    },
+    {
+      "id": "BL04",
+      "arxiv": "hep-th/0411071",
+      "role": "Barrett-Lukas: classification of 16 Joyce G2 orbifolds T^7/Gamma, Betti numbers (b2, b3), and leading two-term blowup Kahler potential (no codim-7 chiral singularities)"
+    },
+    {
+      "id": "ABKKS07",
+      "arxiv": "hep-th/0701034",
+      "role": "Acharya-Bobkov-Kane-Kumar-Shao: fluxless G2 moduli stabilization via two strong hidden gauge sectors (SU(P+1) x SU(Q)) and TeV-100 TeV gravitino mass"
+    },
+    {
+      "id": "ABKKS08",
+      "arxiv": "0801.0478",
+      "role": "Acharya-Bobkov-Kane-Kumar-Shao: G2-MSSM soft SUSY breaking, gaugino mass suppression, Wino LSP, and Q-P=3 microscopic bounds"
+    },
+    {
+      "id": "ABKKSW08",
+      "arxiv": "0804.0863",
+      "role": "Acharya-Kumar-Bobkov-Kane-Shao-Watson: G2 moduli decay widths D_X, pre-BBN reheating temperature T_rh, and non-thermal Wino dark matter relic density"
+    },
+    {
+      "id": "AB08",
+      "arxiv": "0810.3285",
+      "role": "Acharya-Bobkov: Kahler independence of G2-MSSM for general degree-7/3 homogeneous V_X, exact F-term meson dS condition P_eff=61.648, phi_c^2=0.746, and s_i = (a_i/N_i)(3 Q P_eff)/(14 pi (Q-P))"
+    },
+    {
+      "id": "ABK10",
+      "arxiv": "1004.5138",
+      "role": "Acharya-Bobkov-Kumar: G2 M-theory Axiverse, axion decay constants f_a ~ M_GUT, exponentially spread axion mass spectrum, strong CP solution"
+    },
+    {
+      "id": "AKK10",
+      "arxiv": "1006.3272",
+      "role": "Acharya-Kane-Kuflik: generic lightest modulus mass m_mod <= O(m_{3/2}), BBN lower bound m_{3/2} >= 30 TeV, non-thermal Wino cosmology"
+    },
+    {
+      "id": "AKK12",
+      "arxiv": "1204.2795",
+      "role": "Acharya-Kane-Kumar: G2-MSSM review, 125 GeV Higgs, non-thermal Wino relic density, and astrophysical constraints"
+    },
+    {
+      "id": "CHNP12",
+      "arxiv": "1207.4470",
+      "role": "Corti-Haskins-Nordstrom-Pacini: Twisted Connected Sum (TCS) G2 manifolds from semi-Fano 3-folds, b2=0 2-connected Betti numbers, rigid S^1 x S^2 associatives"
+    },
+    {
+      "id": "HNT13",
+      "arxiv": "1304.7987",
+      "role": "Higaki-Nakayama-Takahashi: Moduli-Induced Axion Problem and dark radiation branching ratios"
+    },
+    {
+      "id": "CLPS13",
+      "arxiv": "1307.4082",
+      "role": "Cohen-Lisanti-Pierce-Slatyer: Wino Dark Matter Under Siege (Sommerfeld-enhanced gamma-ray line and continuum bounds)"
+    },
+    {
+      "id": "SK14_Knu",
+      "arxiv": "1408.1195",
+      "role": "Super-Kamiokande: tau/B(p -> K+ nubar) > 5.9 x 10^33 yr (90% CL)"
+    },
+    {
+      "id": "HM14",
+      "arxiv": "1412.4123",
+      "role": "Halverson-Morrison: ~50M TCS G2 landscape, abelian gauge symmetry, M2-instantons, and absence of compact codim-7 singular limits"
+    },
+    {
+      "id": "AP15",
+      "arxiv": "1512.07907",
+      "role": "Acharya-Pongkitivanichkul: The Axiverse induced Dark Radiation Problem, Delta N_eff ~ N scaling in G2 M-theory, and hierarchical a_i escape conditions"
+    },
+    {
+      "id": "GJKY17",
+      "arxiv": "1702.05435",
+      "role": "Guio-Jockers-Klemm-Yeh: TCS G2 4D N=1 effective action in the Kovalev limit, K = -4 ln(nu+nu_bar) - 3 ln(kappa+kappa_bar) - 3 ln V_gS, extended N=2/N=4 local gauge sectors"
+    },
+    {
+      "id": "BSN17",
+      "arxiv": "1708.07215",
+      "role": "Braun-Schafer-Nameki: compact singular TCS G2 manifolds with non-Abelian gauge groups (SU(2), SU(5), G2) via M/Het/F duality; strictly non-chiral (codim-4/6 only)"
+    },
+    {
+      "id": "BDZHLMSN18",
+      "arxiv": "1803.02343",
+      "role": "Braun-Del Zotto-Halverson-Larfors-Morrison-Schafer-Nameki: infinitely many M2-instanton corrections and wall-crossing on elliptically fibered TCS G2 manifolds"
+    },
+    {
+      "id": "HK18",
+      "arxiv": "1805.04163",
+      "role": "Hyper-Kamiokande Design Report: projected proton decay sensitivity tau(p -> e+ pi0) ~ 7.8 x 10^34 yr (10 yr) to 1.3 x 10^35 yr (20 yr)"
+    },
+    {
+      "id": "NORD18",
+      "arxiv": "1809.09083",
+      "role": "Nordstrom: Extra-Twisted Connected Sum (ETCS) G2 manifolds, even b3 in [60, 156] for pi/4 matchings, torsion H^4, smooth 2-connected constructions"
+    },
+    {
+      "id": "BCHSN18",
+      "arxiv": "1812.06072",
+      "role": "Braun-Cizel-Hubner-Schafer-Nameki: Higgs bundles for M-theory on G2 manifolds; confirms TCS is strictly non-chiral and compact codim-7 G2 existence remains open"
+    },
+    {
+      "id": "SK20_epi0",
+      "arxiv": "2010.16098",
+      "role": "Super-Kamiokande I-IV: tau/B(p -> e+ pi0) > 2.4 x 10^34 yr (90% CL)"
+    },
+    {
+      "id": "HESS22",
+      "arxiv": "2207.10471",
+      "role": "H.E.S.S. Inner Galaxy Survey continuum dark matter annihilation limits (W+ W- channel)"
+    },
+    {
+      "id": "AB23",
+      "arxiv": "2309.12869",
+      "role": "Acharya-Baldwin: Coulomb and Higgs phases of Joyce-Karigiannis codim-4 desingularizations (local models; global compact singular chiral G2 still open)"
+    },
+    {
+      "id": "WM24",
+      "arxiv": "2412.03655",
+      "role": "Witte-Mummery: relativistic n <= 5 stellar-mass black hole superradiance axion bounds (mass window and f_a ceiling)"
+    },
+    {
+      "id": "ACT25",
+      "arxiv": "2503.14454",
+      "role": "ACT DR6 + Planck + lensing + DESI BAO (P-ACT-LB): N_eff = 2.86 +- 0.13 and 95% CL upper limit Delta N_eff < 0.17"
+    },
+    {
+      "id": "HESS26",
+      "arxiv": "2608.07234",
+      "role": "H.E.S.S. Inner Galaxy Survey 546h gamma-ray spectral line search (Aug 2026): <sigma v>_line < 2.3e-28 cm^3/s (1 TeV), 6.5e-28 (2.9 TeV), 2.4e-27 (10 TeV); thermal Wino excluded for all profiles and non-thermal Wino excluded up to ~10 TeV (Einasto/NFW)"
+    },
+    {
+      "id": "CCTW26",
+      "arxiv": "2610.40895",
+      "role": "Cheng-Caputo-Tomaselli-Witte (Oct 2026): stellar perturbations can quench SMBH superradiance clouds, whereas stellar-mass BHSR spin-down (~minutes) remains robust"
+    }
+  ],
+  "frozen_physics_thresholds": {
+    "mpmath_working_dps": 120,
+    "M_P_GeV": "2.43536e18",
+    "M_GUT_GeV_ref": "2.1e16",
+    "alpha_GUT_inv_ref": "25",
+    "g2_homogeneity_degree": "7/3",
+    "abkks_min_Q_minus_P_ds": 3,
+    "abkks_peff_zero_cc_ref": "61.648",
+    "abkks_meson_phic2_zero_cc_ref": "0.746",
+    "min_sugra_3cycle_volume_si": "1",
+    "min_sugra_total_volume_V7": "10",
+    "max_controlled_meson_phic2": "0.25",
+    "bbn_min_T_rh_MeV": "4.0",
+    "act_dr6_dneff_max_95": "0.17",
+    "dneff_prefactor_low_Trh": "43/7",
+    "dm_omega_h2_observed": "0.120",
+    "hess_2026_line_1TeV_cm3s": "2.3e-28",
+    "hess_2026_line_2p9TeV_cm3s": "6.5e-28",
+    "hess_2026_line_10TeV_cm3s": "2.4e-27",
+    "hess_2026_cnfw_relaxation_factor": "5.8",
+    "lhc_wino_disappearing_track_min_GeV": "500.0",
+    "proton_dim6_sk_min_yr": "2.4e34",
+    "proton_dim5_sk_min_yr": "5.9e33",
+    "proton_dim6_hk_10yr_yr": "7.8e34",
+    "proton_dim6_hk_20yr_yr": "1.3e35",
+    "bhsr_stellar_band_eV": [
+      "1e-14",
+      "1e-10"
+    ],
+    "bhsr_smbh_band_eV": [
+      "2.6e-21",
+      "9.6e-17"
+    ],
+    "bhsr_stellar_fa_floor_GeV": "1e14",
+    "bhsr_smbh_fa_floor_GeV": "1e15",
+    "forbid_fabricated_proxy_spectrum": true,
+    "independent_crosscheck_max_rel_err": "1e-9",
+    "min_lean_mutations_rejected": 6
+  },
+  "tasks": {
+    "P1_g2_geometry_chiral_sm": {
+      "description": "Audit explicit compact G2-holonomy families (Joyce orbifold resolutions, TCS, ETCS, local Higgs/conical models) for simultaneous 3-generation chiral SM/SU(5) + Wilson line (k_Y=5/3, doublet-triplet splitting) AND two isolated rigid associative Q1, Q2 ~ S^3/Gamma cycles with proportional gauge kinetic functions (f1 ~ f2, Q-P=3).",
+      "allowed_grades": [
+        "PASS_EXPLICIT_COMPACT_G2_CHIRAL_SM_AND_RACETRACK",
+        "OPEN_GLOBAL_EXISTENCE_ONLY_LOCAL_CONSISTENT",
+        "OBSTRUCTED_COMPACT_G2_FAMILIES_NO_CHIRAL_SM_OR_RACETRACK",
+        "OPEN"
+      ]
+    },
+    "P2_120digit_g2_ds_moduli_stab": {
+      "description": "120-digit mpmath full (2 b3 + 2) x (2 b3 + 2) real Hessian dS moduli stabilization across realistic b3 scans (diagonal monomial, non-diagonal multi-term V_X, non-proportional f1 != f2, TCS Kovalev-limit K_TCS), exact flat-axion count, meson VEV quartic-Kahler sensitivity, pigeonhole s_i <= V_Q / b3 supergravity bound, M11 vs MGUT, and ansatz-vs-exact-metric audit.",
+      "allowed_grades": [
+        "PASS_CONTROLLED_COMPACT_METRIC_DS_STABILIZATION",
+        "PARTIAL_ANSATZ_EFT_DS_NO_COMPACT_METRIC_OR_FLAT_AXIONS",
+        "OBSTRUCTED_MODULI_STAB_CONTROL_OR_TACHYON",
+        "OPEN"
+      ]
+    },
+    "P3_g2_axiverse_hydra_and_day0_bounds": {
+      "description": "Full b3-axion spectrum (m_{a,k}, f_{a,k}), lightest modulus decay & BBN/CMP (T_rh > 4 MeV), G2 Multi-Axion Dark Radiation Hydra vs ACT DR6 Delta N_eff < 0.17 (and exact clash with s_i > 1 SUGRA control), SMBH & stellar BHSR, non-thermal Wino LSP DM vs H.E.S.S. 2026 IGS + Fermi-LAT + LHC, and Friedmann-Witten proton decay vs Super-K / Hyper-K.",
+      "allowed_grades": [
+        "PASS_ALL_DAY0_COSMO_AND_PARTICLE_BOUNDS",
+        "PARTIAL_TUNED_CORRIDOR_WITH_SEVERE_TENSIONS",
+        "OBSTRUCTED_G2_HYDRA_WINO_BHSR_OR_PROTON_DECAY",
+        "OPEN"
+      ]
+    },
+    "P4_link1_w26_1_eft_gate_and_link4_audit": {
+      "description": "Evaluate any genuine unified compact G2 survivors (and clearly labeled EFT-only G2 benchmarks + coupled-SDP adversarial probes) through read-only SHA-256-pinned W26-1 uv_eft_gate.py with fabricated_proxy_spectrum_used = false and fail-closed Link-4 governance.",
+      "allowed_grades": [
+        "SURVIVES_LINK1_AND_LINK4_UNIFIED",
+        "EFT_BENCHMARK_LINK1_ADMISSIBLE_ZERO_UNIFIED_LINK4_OPEN",
+        "REJECTED_BY_LINK1_COUPLED_SDP_OR_SINGLE_CHANNEL",
+        "OPEN"
+      ]
+    },
+    "V1_independent_crosscheck_and_lean": {
+      "description": "Independent zero-import high-precision cross-check (max_rel_err <= 1e-9) and pure-Init Lean 4.36.0 certificate (0 imports beyond Init, 0 warnings, 0 sorry, 0 Classical.choice, 0 native_decide, >= 6 live failing kernel mutations rejected).",
+      "allowed_grades": [
+        "PASS",
+        "FAIL",
+        "OPEN"
+      ]
+    },
+    "V2_reproducibility_figures_and_hygiene": {
+      "description": "Deterministic reproduce.py --check, 300-dpi Arial-only PNG+PDF figures verified by pdffonts, strict RFC-8259 JSON, zero hardcoded user-home paths, zero banned tokens, Task-0 0-byte diff + SHA-256 invariance, byte-identical mirror, and 100% pytest -p no:cacheprovider -W error pass.",
+      "allowed_grades": [
+        "PASS",
+        "FAIL",
+        "OPEN"
+      ]
+    }
+  },
+  "verdict_classes": [
+    "SURVIVOR_G2_MTHEORY_TOE_CANDIDATE",
+    "SCOPED_OBSTRUCTION_G2_MTHEORY",
+    "HOLD_EXACT_OPEN_GAP"
+  ]
+}
