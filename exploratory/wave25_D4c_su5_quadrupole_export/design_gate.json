@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "scope": "Prospective sidecar export only for the massless SU(5) real-Hermitian pilot",
+  "observable_source_commit": "72d93768c6f18caafc1f630e3daf2c18cf7cee9a",
+  "index_base": 0,
+  "four_plane": [0, 1, 2, 3],
+  "transverse_axes": [0, 1, 2],
+  "momentum_axis": 3,
+  "momentum_grid_dimensionless": [0, 0.25, 0.5, 1, 2, 4],
+  "normalization": "R^2 = sum_mu Tr(A_mu^2)/5 for the ten reconstructed Hermitian matrices, X_mu = A_mu/R",
+  "operator": "W_ab(p) = Tr(exp(i p X_3) {X_a,X_b})/10; Q_ab(p) = W_ab(p) - delta_ab sum_c W_cc(p)/3",
+  "weight": "Same anchored complex Pfaffian phase w as the parent pilot on each selected post-burn sample",
+  "block_keys": ["start_id", "chain_id", "block_id", "first_sample_index", "sample_count"],
+  "block_weight": "D = sum(w), shared by all momentum rows",
+  "block_momentum_fields": {
+    "u_plus": "sum(w Q(p))",
+    "u_minus": "sum(w Q(-p))",
+    "m": "sum(w tr(Q(-p) Q(p)))"
+  },
+  "encoding": "Complex values are finite [real, imaginary] pairs. Tensors are row-major 3 by 3 arrays of complex pairs.",
+  "matching_rule": "Match exactly the sample rows and block IDs used by the pilot phase analysis. If final block boundaries are determined after sampling, retain per-sample sidecar moments until final aggregation.",
+  "verification_control": "For two one-row blocks use H=diag(1/2,-1/2,0) and (w,Q(p),Q(-p))=(1,0,0),(i,iH,-iH). Pooled D=1+i, U_plus=-H, U_minus=H, M=i/2, C=1/4.",
+  "interpretation": "Fixed ambient plane, dimensionless exploratory geometry. No effect on pilot qualification, no N<=4 backfill and no propagation claim.",
+  "requested_runs": 0
+}
