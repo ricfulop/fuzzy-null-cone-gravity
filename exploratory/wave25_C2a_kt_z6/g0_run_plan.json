@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "experiment": "wave25-C2a-G0-F1-table-v-chiral-index",
+  "frozen_gate_revision": 4,
+  "run_count": 1,
+  "hypothesis": "An exact transcription of the F1 SU(5)-charged Table V rows reproduces three net 10+bar5 families and zero SU(5)^3 anomaly.",
+  "inputs": [
+    "design_gate.json",
+    "source_table_f1.json"
+  ],
+  "input_sha256": {
+    "source_table_f1.json": "d16d6dd9daef822bf11cef510989a1c2852b57a4f7fdd5caa07a6cf80b8d42fa"
+  },
+  "primary_source": {
+    "arxiv_id": "hep-th/9701057v3",
+    "table": "V",
+    "human_page": 25,
+    "pdf_sha256": "668a9918a5b45d7324425f256e97e362cdbbefaffeb34fb31e350bde6e39c28c"
+  },
+  "frozen_expected": {
+    "left_10": 6,
+    "left_bar10": 3,
+    "left_5": 9,
+    "left_bar5": 12,
+    "net_10_families": 3,
+    "net_bar5_families": 3,
+    "vectorlike_5_pairs": 9,
+    "su5_cubic_anomaly_coefficient": 0,
+    "u1_charge_coordinates_per_row": 4,
+    "all_charge_coordinates_integral": true
+  },
+  "run": {
+    "backend": "local",
+    "platform": "Darwin arm64",
+    "threads": 1,
+    "max_threads_per_run": 2,
+    "cloud_spend_usd": 0,
+    "cpu_idle_min_pct": 15.0,
+    "cpu_telemetry_command": [
+      "top",
+      "-l",
+      "1",
+      "-n",
+      "0"
+    ],
+    "memory_free_min_pct": 25.0,
+    "memory_telemetry_command": [
+      "memory_pressure"
+    ],
+    "swarm_active_run_limit_exclusive": 2,
+    "swarm_slots_must_be_checked_immediately_before_launch": true,
+    "slot_priority_precondition": "Do not launch while Director-priority B1 v2 or B5 is waiting for the same slot.",
+    "estimated_peak_rss_mib": 64,
+    "peak_rss_recorded": true
+  },
+  "stages": [
+    {
+      "phase": "guard",
+      "of": 1,
+      "unit": "preflight_checks"
+    },
+    {
+      "phase": "audit",
+      "of": 8,
+      "unit": "source_rows"
+    },
+    {
+      "phase": "export",
+      "of": 1,
+      "unit": "handoff"
+    }
+  ],
+  "stop_rules": [
+    "Stop before source arithmetic if the explicit local backend, Darwin arm64 host, CPU-idle threshold, free-memory threshold, or thread cap fails.",
+    "Immediately before tracked submission, stop if swarm_who reports two or more active runs or a higher-priority B1 v2/B5 claim is waiting for the slot.",
+    "Stop and preserve the partial output if any source/input hash, frozen integer expectation, or handoff tamper check fails."
+  ],
+  "outputs": [
+    "results.json",
+    "handoff.json",
+    "stdout JSON summary"
+  ],
+  "runtime_guard": {
+    "check_before_audit": true,
+    "abort_before_audit_if": [
+      "backend is not explicit local",
+      "platform is not Darwin arm64",
+      "CPU idle is below 15 percent in top -l 1 -n 0",
+      "system-wide free memory is below 25 percent in memory_pressure",
+      "thread count exceeds two"
+    ],
+    "external_launch_preconditions": [
+      "swarm_who immediately before submission confirms fewer than two active runs",
+      "no higher-priority B1 v2 or B5 claim is waiting for the available local slot"
+    ],
+    "record": [
+      "cpu_idle_pct",
+      "memory_free_pct",
+      "threads",
+      "peak_rss_bytes"
+    ],
+    "raw_load_average_is_not_a_guard": true
+  }
+}

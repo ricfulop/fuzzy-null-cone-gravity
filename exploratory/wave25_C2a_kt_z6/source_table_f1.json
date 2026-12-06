@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "arxiv_id": "hep-th/9701057v3",
+    "title": "A Classification of 3-Family Grand Unification in String Theory II. The SU(5) and SU(6) Models",
+    "authors": ["Zurab Kakushadze", "S.-H. Henry Tye"],
+    "table": "V",
+    "human_page": 25,
+    "url": "https://arxiv.org/pdf/hep-th/9701057",
+    "pdf_sha256": "668a9918a5b45d7324425f256e97e362cdbbefaffeb34fb31e350bde6e39c28c"
+  },
+  "model": {
+    "name": "F1",
+    "gauge_group": "SU(3)_1 x SU(5)_3 x U(1)^4",
+    "relative_phase_phi_T3_A6": "0 (equivalent construction at 1/3)",
+    "u1_normalization_radii": [
+      "1/(3*sqrt(2))",
+      "1/(2*sqrt(3))",
+      "1/(2*sqrt(3))",
+      "1/(3*sqrt(10))"
+    ],
+    "charge_convention": "The four printed integer coordinates in Table V, before multiplication by the listed U(1) normalization radii."
+  },
+  "scope": "All F1 Table V entries charged under SU(5), plus the neutral adjoint 24 control. Rows are all left-handed as printed. SU(5)-singlet and SU(3)-charged rows are intentionally not transcribed.",
+  "rows": [
+    {"sector": "U", "su5_rep": "24", "conjugate": false, "multiplicity": 1, "u1_charges": [0, 0, 0, 0]},
+    {"sector": "T3", "su5_rep": "10", "conjugate": false, "multiplicity": 6, "u1_charges": [1, -1, -1, -2]},
+    {"sector": "T3", "su5_rep": "5", "conjugate": false, "multiplicity": 6, "u1_charges": [1, -1, -1, 4]},
+    {"sector": "T3", "su5_rep": "5", "conjugate": true, "multiplicity": 6, "u1_charges": [-2, 1, -1, 1]},
+    {"sector": "T3", "su5_rep": "5", "conjugate": true, "multiplicity": 3, "u1_charges": [1, 0, 2, 1]},
+    {"sector": "T6", "su5_rep": "5", "conjugate": false, "multiplicity": 3, "u1_charges": [2, 1, 1, -1]},
+    {"sector": "T6", "su5_rep": "10", "conjugate": true, "multiplicity": 3, "u1_charges": [-1, -1, 1, 2]},
+    {"sector": "T6", "su5_rep": "5", "conjugate": true, "multiplicity": 3, "u1_charges": [-1, -1, 1, -4]}
+  ]
+}
