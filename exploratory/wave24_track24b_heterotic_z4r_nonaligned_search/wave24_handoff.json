@@ -1,0 +1,116 @@
+{
+  "M02": "UNASSESSED",
+  "controls": {
+    "T1_T2": [
+      {
+        "grade": "CERTIFIED_NULL",
+        "target": "hb2-h3/hb3-h2/hb4-h4/hb5-h5/hb6-h6/deltab1-delta1/deltab2-delta2/deltab3-delta3",
+        "target_parts": 512
+      },
+      {
+        "grade": "CERTIFIED_NULL",
+        "target": "hb2-h3/hb3-h2/hb4-h4/hb5-h5/hb6-h6/deltab1-delta1/deltab2-delta3/deltab3-delta2",
+        "target_parts": 512
+      }
+    ],
+    "aligned_R": 7,
+    "aligned_upper": [
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "published": {
+      "abelian_rank": 7,
+      "higgs_bound": 5,
+      "triplet_bound": 3,
+      "unbroken_U1": 2
+    }
+  },
+  "core_link": 3,
+  "counts": {
+    "EXCLUDED-DFLAT": 512,
+    "OPEN": 1023,
+    "WITNESS": 1
+  },
+  "coverage": [
+    512,
+    1536
+  ],
+  "decision_owner": "orchestrator",
+  "design_gate": "a3a58637a959ccd7642ceeb7d218cfc58fe10602",
+  "fixed_strata_counts": {
+    "DFLAT_nonaligned": 311808,
+    "after_Weyl": 2611200,
+    "expanded_projected_lifts": 23040,
+    "labeled_axes": 17233920,
+    "nonaligned": 1320960
+  },
+  "gate": "C2 with strict C4 tier A",
+  "model": "Kappl et al., arXiv:1012.4574v1",
+  "publication": {
+    "pull_request": false,
+    "push": false
+  },
+  "recommendation": "REOPEN_PENDING_AUDIT",
+  "residual_count": 1023,
+  "residual_file": "results.json",
+  "scope": [
+    "leading-order D-flatness",
+    "F-flatness unchecked",
+    "C2 Higgs doublets and colour triplets",
+    "X23D group and prescribed charges"
+  ],
+  "spend_USD": 0,
+  "strict_tier_A": "WITNESS_PENDING_AUDIT",
+  "track": "24B",
+  "verdict": "WITNESS",
+  "witness": {
+    "Higgs_triplet_ranks": [
+      5,
+      3
+    ],
+    "gauge_equivalent_to_aligned": true,
+    "grade": "WITNESS",
+    "odd_theta4": 1,
+    "parity_e": [
+      0,
+      1,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "parity_order": 2,
+    "rank_U1": 8,
+    "support_dim": 28
+  },
+  "witness_file": "certificates/witness.json"
+}
