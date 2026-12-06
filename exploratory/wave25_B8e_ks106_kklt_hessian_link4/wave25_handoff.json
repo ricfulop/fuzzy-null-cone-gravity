@@ -1,0 +1,156 @@
+{
+  "anchor_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "artifact_digests": {
+    "amendment_01.json": {
+      "bytes": 1187,
+      "sha256": "d9bca0b60c7c6739a2b01f406c72f277fce829ca77ed2bbb38045181096954e6"
+    },
+    "figures/b8e_ks106_overview.pdf": {
+      "bytes": 84704,
+      "sha256": "2b4b17b8e8fd163cbca7e309c9b68ae244d1fe9bf3d322891d489a4d816b8bc0"
+    },
+    "figures/b8e_ks106_overview.png": {
+      "bytes": 1428536,
+      "sha256": "e78e0324aca6e107252e737b4f448cdf0a7f89784b58ffdbab99519adb6986a7"
+    },
+    "lean/B8eKS106Cert.lean": {
+      "bytes": 18001,
+      "sha256": "f1740ce562fd9419959640157bbb3fd7265e232cb2f48a43ff3a222a11c0537e"
+    },
+    "results/e1_b8d_intake_and_farkas_nogo.json": {
+      "bytes": 17816,
+      "sha256": "8476f6beb6f17a89b03e5b80612e0f9f656ce3f5a73b5199dd57b069d73af967"
+    },
+    "results/e2_worldsheet_vs_pfaffian_frontier.json": {
+      "bytes": 28760,
+      "sha256": "21d4dbb0c85c52c9fbc325f07567775592fdf3db46c5896d91cddc378b394c3c"
+    },
+    "results/e3_210x210_hessian_and_218x218_schur.json": {
+      "bytes": 16550,
+      "sha256": "2622b8053df55a0cf4f42e8a90b66e72f5c2baa23017cb7a57444fb871e6915e"
+    },
+    "results/e4_105mode_link4_and_trust_boundary.json": {
+      "bytes": 4731,
+      "sha256": "f92fbaab59f113874e0a7fac75c059ff4363a011a7e74f5320d0c30e09baa5bb"
+    },
+    "results/e5_lean_status.json": {
+      "bytes": 6054,
+      "sha256": "909cc3b4b9316884cc83acf4e799ba873df84fce65077ec4f6d1401916b46591"
+    },
+    "results/e5_zero_import_crosscheck.json": {
+      "bytes": 2162,
+      "sha256": "56b6ef02770cbec012398b2663ab27bc56abef905f57c050422e41cca8f3d400"
+    }
+  },
+  "base_commit": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "branch": "research/wave25-B8e-ks106-kklt-hessian-link4",
+  "frozen_d00_sha256": {
+    "design_gate.json": "1e32694de77e105fbd18004c9878eaf3c2a586430617a74de7a103a14323f2cc",
+    "test_gate.py": "a72ffbc8027a03b772c5c211b8fbdc8891837a1ff31d914a22a7f7eb8477040d",
+    "verdict.py": "bf4aa6c2db9cb4566a75c49e9f4a241594c99a7530b1f72665c155791f2bf5cb"
+  },
+  "gate_5_credit": "OPEN",
+  "key_certified_metrics": {
+    "e1_86source_ker_q_dim": 19,
+    "e1_exact_Q_farkas_duals_verified_4chambers": 384,
+    "e1_shared_mandatory_positive_k3_e3_rays": [
+      129,
+      131,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139
+    ],
+    "e2_exact_Q_factored_rank2_e3_bounds_verified": 31,
+    "e2_r19_can_exact_cmin1_decades_lb": 33.434760918973296,
+    "e2_r19_flop_exact_cmin1_decades_lb": 66.86952183794659,
+    "e2_r30_both_exact_cmin1_decades_lb": 312.05776857708406,
+    "e3_coupled_218x218_d7_schur_controls_verified": 7,
+    "e3_r19_80d_cholesky_pairing_ax": 2.9100210227980837e-81,
+    "e3_r19_80d_dw_rel_norm": 1.1468924578217177e-85,
+    "e3_r19_pi_shifted_rays": [
+      118,
+      119,
+      123
+    ],
+    "e3_r30_pi_shifted_rays": [
+      118,
+      119,
+      123,
+      126,
+      128
+    ],
+    "e4_fabricated_proxy_spectrum_used": false,
+    "e4_trust_boundary_production_vs_synthetic_hardened": true,
+    "e5a_80d_axion_2nd_scalar_fd_max_rel_err": 3.2898681357779147e-36,
+    "e5a_80d_ker_q_O1_shift_max_rel_err": 0.0,
+    "e5a_80d_saxion_2nd_scalar_fd_max_rel_err": 6.492323527274826e-30,
+    "e5a_zero_repo_import_verified": true,
+    "e5b_classical_choice_count": 0,
+    "e5b_live_mutations_rejected": 12,
+    "e5b_pure_init_lean_theorems": 36
+  },
+  "lane": "B8e-KS106-KKLT-Hessian-Link4",
+  "open_scope_not_closed": [
+    "Sub-stretched worldsheet-controlled regime (c_min < 1) with explicit non-perturbative 19 K3-E3 Pfaffian prefactors A_e(z, Phi) and full worldsheet instanton resummation on KS_106_4_17 P2/dP0 rows R19/R30.",
+    "Explicit open-string stabilization of the 4 smooth disjoint K3 D7-pair positions (218 real scalars) clearing the 4D Schur-complement SUSY mass gate alongside alpha'/GV certification from B8c.",
+    "Same-sign Re(tau)!=0 racetracks on KS_106_4_17 (or KS_114_4_05 R20 L=60) and non-ambient Noether-Lefschetz / Whitney flux completions on KS_74_4_28 R69 w[2] (owned by B9)."
+  ],
+  "owner": "boron",
+  "physical_gates": {
+    "b8c_alpha_prime_and_gv_control_certified": false,
+    "b8e_controlled_worldsheet_and_pfaffian_vacuum_available": false,
+    "coupled_218x218_d7_position_schur_certified": false,
+    "e1_b8d_intake_and_farkas_nogo_verified": true,
+    "e2_bbhl_metric_and_pareto_frontier_verified": true,
+    "forward_105mod_diw_converged_and_x_gt_2": false,
+    "hessian_210x210_fd_verified_pos_def": false,
+    "link4_all_105_modes_and_corridors_survives_day0": false,
+    "link4_any_mode_or_corridor_excluded": false,
+    "physical_19_k3_e3_pfaffians_and_local_S_ds_uplift_verified": false
+  },
+  "physical_verdict": "OBSTRUCTED_WORLDSHEET_OR_PFAFFIAN_CONTROL",
+  "schema": "wave25_B8e_handoff_v1",
+  "target_polytope": {
+    "chambers_from_b8d": [
+      "KS_106_4_17_R19_canonical",
+      "KS_106_4_17_R19_best_2face_flop",
+      "KS_106_4_17_R30_canonical",
+      "KS_106_4_17_R30_best_2face_flop"
+    ],
+    "chi_cy3": 204,
+    "contracted_bulk_moduli": 105,
+    "e3_k3_disjoint": 63,
+    "e3_k3_intersecting": 19,
+    "h11": 106,
+    "h21": 4,
+    "k3_mobile_ray": 140,
+    "polytope_id": "KS_106_4_17",
+    "real_bulk_scalars": 210,
+    "real_coupled_bulk_plus_4d7_scalars": 218,
+    "so8_rigid_o7": 23
+  },
+  "task_status": {
+    "E1_b8d_intake_and_86source_farkas_nogo": "COMPLETED",
+    "E2_105mod_worldsheet_vs_pfaffian_frontier": "COMPLETED",
+    "E3_210x210_susy_hessian_and_218x218_d7_schur": "COMPLETED",
+    "E4_105mode_exact_rational_link4_and_trust_boundary": "COMPLETED",
+    "E5_zero_import_80digit_crosscheck_and_pure_init_lean": "COMPLETED",
+    "E6_figures_reproduce_check_and_tamper_suite": "COMPLETED"
+  },
+  "upstream_immutable_pins_sha256": {
+    "B1c_results": "42d51a597122bffcd9f4e98df1a272b3668a267601427c50b2bc5cb40d3a4661",
+    "B2_D26_full_h2_fw_and_torsion": "48215f3286bdb5737b18aabaf7ca67b997875022208f9ef1b3c72c9f32a2671e",
+    "B8b_D14_handoff": "ff67a4801325fcddf0c2cc69004ed66bb984277449404b79e4922f4b8a1d2aa8",
+    "B8b_design_gate": "061b64977bff10e265fcad34f051f28ab8c4574e7d178187d7d4c784cec1fad4",
+    "B8c_D08_c3_bbhl_control": "c60e402902717053c7496f460a06ad5a6435c72c1bbe4f40d8b8d95c0443d9f0",
+    "B8d_D01_chambers_for_b8b": "e0a8eee8d0da769b3d4f4d176179547e9fab5cdaabf68833b3019b07e5906242",
+    "B8d_D01_handoff": "f427418bc29a91627679556cd3477d131cad360f7741f58599ae93091a320f28",
+    "B8d_D01_m3_farkas_extcone": "dc76b57e74bbb26ee381e58cf5a486b17b68549df83c1289b16e73db16f8363e",
+    "E_Axiverse_fa_design_gate": "b01857af259bd12ed67b08492c5b3ba8b603afdcd0c855a3af1cff7559709268",
+    "E_Axiverse_fa_verdict_py": "ffd5783cc0cdd5a2ea4d44e7257ac67fced3383b3589a4beaf49e52cde3aafc2"
+  }
+}

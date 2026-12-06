@@ -1,0 +1,70 @@
+{
+  "ast_zero_import_audit": {
+    "forbidden_repo_imports": [],
+    "imports_detected": [
+      "__future__",
+      "ast",
+      "decimal",
+      "fractions",
+      "hashlib",
+      "json",
+      "math",
+      "mpmath",
+      "numpy",
+      "os",
+      "pathlib",
+      "sys",
+      "typing"
+    ],
+    "source_file": "crosscheck_zero_import.py",
+    "zero_repo_import_verified": true
+  },
+  "cross_comparison_vs_e2_e3": {
+    "counterexample_9363_sigma_min_abs_diff": 0.0,
+    "r19_rank2_decades_rel_diff": 0.0,
+    "r30_rank2_decades_rel_diff": 1.8215671771288283e-16
+  },
+  "e5a_summary": {
+    "all_80digit_and_exact_fraction_crosschecks_passed": true,
+    "zero_repo_import_verified": true
+  },
+  "independent_80digit_r19_checks": {
+    "axion_2nd_scalar_fd_80d_max_rel_err": 3.2898681357779147e-36,
+    "exact_Q_V_s_r19_exact_str": "20300651/48",
+    "exact_Q_tau_s_matches_b8d_all_105": true,
+    "ker_q_86source_O1_shift_max_rel_err_80d": 0.0,
+    "probe_rays_6": [
+      1,
+      3,
+      118,
+      123,
+      131,
+      139
+    ],
+    "r19_dw_stationarity_rel_80d": 1.2076844448587806e-85,
+    "r19_noscale_bbhl_abs_err_80d": 2.0198851259229682e-78,
+    "rank2_w72_decades_lb_80d": {
+      "tau_s_14_r30_both": 312.0577685770841,
+      "tau_s_3_over_2_r19_can": 33.434760918973296,
+      "tau_s_3_r19_flop": 66.86952183794659
+    },
+    "saxion_2nd_scalar_fd_80d_max_rel_err": 6.492323527274826e-30,
+    "working_dps": 80,
+    "xi_bbhl_80d_vs_b8d_60d_abs_err": 2.1707815849690665e-61
+  },
+  "independent_80digit_schur_checks": {
+    "c0_det_factorization_rel_err_80d": 1.6010250920424237e-80,
+    "counterexample_9363_9378_fails_gt_2": true,
+    "counterexample_9363_9378_sigma_min_80d": 1.8801765969992825,
+    "regime2_b_1p5_orthogonal_offdiag_80d": 2.1084395886461046e-81,
+    "regime2_b_1p5_passes_gt_2": true,
+    "regime2_b_1p5_sigma_min_80d": 2.3259406699226015
+  },
+  "independent_exact_fraction_bhsr_checks": {
+    "binary64_collapses_both_pairs": true,
+    "exact_fraction_splits_0p05fCD_pm_1e_20": true,
+    "exact_fraction_splits_2fCD_pm_1e_20": true
+  },
+  "schema": "wave25_B8e_task_e5a_zero_import_crosscheck_v1",
+  "task_id": "E5a"
+}
