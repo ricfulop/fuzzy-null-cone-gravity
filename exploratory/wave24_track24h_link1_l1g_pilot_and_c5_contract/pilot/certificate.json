@@ -1,0 +1,175 @@
+{
+  "transcription": {
+    "stu_ordered": [
+      "5",
+      "-15",
+      "10"
+    ],
+    "F33_stripped_over_K": "-35/12",
+    "F34_stripped_over_K": "7/4050000",
+    "h_factor": "625",
+    "g_factor": "390625",
+    "all_plus_permutations": 24,
+    "single_minus_permutations": 6
+  },
+  "poles": [
+    {
+      "q": "1/4",
+      "loop_residues_0_center_q": [
+        "-128/15",
+        "256/15",
+        "-128/15"
+      ],
+      "tree_a3_residues_0_center_q": [
+        "128",
+        "-256",
+        "128"
+      ],
+      "loop_contour": "0",
+      "a3_contour": "0"
+    },
+    {
+      "q": "1/16",
+      "loop_residues_0_center_q": [
+        "-32768/15",
+        "65536/15",
+        "-32768/15"
+      ],
+      "tree_a3_residues_0_center_q": [
+        "8192",
+        "-16384",
+        "8192"
+      ],
+      "loop_contour": "0",
+      "a3_contour": "0"
+    }
+  ],
+  "tree_parity": {
+    "single_a3_residue": "-15625",
+    "double_a3_residue": "-15625",
+    "broedel_dixon_all_line_before_invariant_sign": "4687500",
+    "all_plus_over_single_minus_tree_abs": "10",
+    "f0_local_matrix_element": "38281250"
+  },
+  "coupled_caps": {
+    "feasible": [
+      "1/3",
+      "1/5",
+      "1/12",
+      "1/20",
+      "1"
+    ],
+    "independent_minors_miss": [
+      "1/2",
+      "1/4",
+      "-1/4",
+      "1/5",
+      "1"
+    ],
+    "infeasible_block_det": "-7/200",
+    "kernels_at_mass_squared_2": {
+      "1/4": {
+        "h_J0": "65536/759375",
+        "h_J4": "-7648/253125",
+        "g_J4_div_sqrt70": "1/60"
+      },
+      "1/16": {
+        "h_J0": "67108864/992436543",
+        "h_J4": "10260608/330812181",
+        "g_J4_div_sqrt70": "1/63"
+      }
+    }
+  },
+  "consistency": {
+    "hard_F35_per_lambda_bounds_by_row": [
+      "3657807616/531441",
+      "3657807616/531441",
+      "58524921856/4782969",
+      "58524921856/4782969"
+    ],
+    "outer_support_margin_min": "764480526907178429/478296900000000",
+    "outer_support_consistent": true,
+    "reference_benchmark_available": true,
+    "pure_gr_origin": {
+      "P1": {
+        "rigorous_slack_lower": "28898871478491491040306283/765275040000000000000000",
+        "rigorous_joint_origin": true,
+        "numeric_min_slack": 53.05881542460505
+      },
+      "P2": {
+        "rigorous_slack_lower": "-1587500489594268959693717/382637520000000000000000",
+        "rigorous_joint_origin": false,
+        "numeric_min_slack": 26.44334284921011
+      },
+      "P3": {
+        "rigorous_slack_lower": "-9209093481615708959693717/191318760000000000000000",
+        "rigorous_joint_origin": false,
+        "numeric_min_slack": 13.04954169842022
+      },
+      "P4": {
+        "rigorous_slack_lower": "-11114491729621068959693717/95659380000000000000000",
+        "rigorous_joint_origin": false,
+        "numeric_min_slack": 6.180511396840442
+      }
+    },
+    "hard_integral_per_lambda_numeric": [
+      -0.9022737269532094,
+      -1.0306423647358594,
+      -0.7644276213427991,
+      -0.7123312192750927
+    ],
+    "hard_integral_order_48_to_80_max_difference": 2.4868995751603507e-14,
+    "joint_pure_gr_diagonal_witness": "Origin only on the pieces with nonnegative rigorous slack; neighboring Wilson boxes have only a necessary row-wise comparison"
+  },
+  "controls": {
+    "string_tree_archive_class": "PASS",
+    "gamma_series_inside_archived_control": true,
+    "weak_scalar": {
+      "mass_squared": "2",
+      "alpha": "1/1000",
+      "g0": "1/2000",
+      "h40": "1/1000",
+      "a3": "0",
+      "s_channel_gram_nonzero_eigenvalue": "4/125"
+    },
+    "sign_deformation": {
+      "f0": "-1/2000",
+      "matched_even_f0": "1/2000",
+      "flagged": true
+    },
+    "strong_control": {
+      "lambda_times_g0": "100",
+      "flagged": true
+    },
+    "contradictory_cutoffs": "INVALID"
+  },
+  "rank": {
+    "row_order": [
+      "h_fourth",
+      "g_zeroth_contour"
+    ],
+    "matrix": [
+      [
+        "0",
+        "2"
+      ],
+      [
+        "0",
+        "0"
+      ]
+    ],
+    "at_zero_new_couplings": 1,
+    "determinant": "0",
+    "required_margin": "1/100000000"
+  },
+  "grades": {
+    "transcription": "PASS",
+    "poles": "PASS",
+    "tree_parity": "PASS",
+    "coupled_caps": "PASS",
+    "rank": "STRUCTURAL",
+    "consistency": "OPEN",
+    "positive_controls": "PASS",
+    "negative_controls": "PASS"
+  }
+}

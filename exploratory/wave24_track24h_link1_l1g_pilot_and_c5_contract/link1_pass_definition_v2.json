@@ -1,0 +1,17 @@
+{
+  "schema": 2,
+  "scope": "Erratum 60; retain the L1-a through L1-g conjunction. The N=8 MHV necessary-condition result is a partial step.",
+  "grades": ["L1-a", "L1-b", "L1-c", "L1-d", "L1-e", "L1-f", "L1-g"],
+  "required_artifacts": {
+    "spectrum": {"spectrum": "Standard Model", "requires_nonempty": ["thresholds", "ir_scheme"]},
+    "normalization": {"requires_nonempty": ["conventions"]},
+    "mixed_wilson_boxes": {"requires_nonempty": ["four-graviton", "graviton-photon", "graviton-fermion"]},
+    "common_certificate": {"requires_nonempty": ["four-graviton", "graviton-photon", "graviton-fermion", "certificate"]},
+    "rigorous_l1d": {"grade": "CERTIFIED", "requires_nonempty": ["matching_enclosure"]},
+    "sm_positive_control": {"spectrum": "Standard Model", "grade": "PASS", "requires_nonempty": ["control", "certificate"]}
+  },
+  "verification": "One common contract id; typed artifact documents and vetted references (reviewer-approved path, SHA-256, full Git commit). The resolver must read committed bytes, verify content and provenance, and reject all unapproved references. An artifact digest authenticates bytes, whose physics is an explicit review dependency. No native SM artifact is approved by this track.",
+  "track_maximum": "LINK1-CONDITIONAL",
+  "archived_24e": "LINK1-CONDITIONAL",
+  "reachability": "Use separate synthetic approval and committed fixtures to reach LINK1-PASS in tests; production has no synthetic approval and must never accept those fixtures. Change one grade with all else fixed to test every grade-driven transition."
+}

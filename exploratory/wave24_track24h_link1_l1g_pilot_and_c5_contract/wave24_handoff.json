@@ -1,0 +1,64 @@
+{
+  "track": "24H",
+  "recommendation": "HOLD Link 1 PARTIAL; admit verified finite-transfer C5 inputs on the frozen slice",
+  "verdicts": {
+    "link1": "LINK1-CONDITIONAL",
+    "archived_link1_v2": "LINK1-CONDITIONAL",
+    "l1_d": "CONDITIONAL",
+    "l1_g": "OPEN",
+    "c5_slice": "READY",
+    "c5_link3": "NOT-READY",
+    "pilot": "PILOT-FAIL-STRUCTURAL"
+  },
+  "stage1_grades": {
+    "transcription": "PASS",
+    "poles": "PASS",
+    "tree_parity": "PASS",
+    "coupled_caps": "PASS",
+    "rank": "STRUCTURAL",
+    "consistency": "OPEN",
+    "positive_controls": "PASS",
+    "negative_controls": "PASS"
+  },
+  "stage2_grades": {
+    "support": "NOT_RUN",
+    "enclosures": "NOT_RUN"
+  },
+  "rank": 1,
+  "rank_determinant": "0",
+  "critical_c5_cases": {
+    "two_cutoffs_disagree": "INVALID",
+    "below_frozen_but_W2_safe": "INVALID",
+    "keyhole_zero_unsubstantiated": "UNDECIDED"
+  },
+  "new_adversaries": 15,
+  "certified_coefficient_pieces": 4,
+  "exact_box_vertices": 64,
+  "gap_GeV": [
+    305222500000000000,
+    1220890000000000000
+  ],
+  "dimensional_proxy_GeV": 7.223122973975274e-20,
+  "link4_finding": "No derived Link 4 falsifier from Link 1.",
+  "severity_tally": {
+    "MAJOR": 1,
+    "OPEN": 3,
+    "VERIFIED_PASS": 8
+  },
+  "next_computation": {
+    "scope": "nonmaximal graviton contacts and a3 dressings",
+    "core_hours": [
+      4,
+      8
+    ]
+  },
+  "files": [
+    "link1_pass_definition_v2.json",
+    "c5_interface_v2.py",
+    "replay_results.json",
+    "wilson_box_widths.json",
+    "observable_map_v2.json",
+    "pilot/certificate.json"
+  ],
+  "remote_spend_usd": 0
+}
