@@ -1,0 +1,138 @@
+{
+  "candidate_status": "Z3_STRICT_TIER_A_CHARGE_WITNESS; PUBLISHED_Z4_GEOMETRY_CANDIDATE; PHYSICS_UNVERIFIED",
+  "current_recommendation": "HOLD_Z3_TIER_A_CHARGE_CLASS; HOLD_Z4_GEOMETRY",
+  "candidate_stage_evidence": {
+    "g1_compact_geometry_and_exact_group_verified": false,
+    "g2_exact_global_spectrum_verified": false,
+    "g3_quantized_flux_and_stabilization_verified": false,
+    "g4_proton_lifetime_verified": false
+  },
+  "g0_charge_class_pass": true,
+  "g1_geometry_and_exact_group_pass": false,
+  "g2_exact_global_spectrum_pass": false,
+  "g3_flux_and_stabilization_pass": false,
+  "g4_proton_lifetime_pass": false,
+  "named_candidate": "P3 x V5 complete intersection O(2,1) x O(2,1)",
+  "named_z3_candidate": "P2 x V5 hypersurface O(3,2)",
+  "z3_strict_tier_a_charge_witnesses": [
+    {
+      "name": "Z3-A",
+      "charges_mod3": {
+        "10_matter": 1,
+        "5bar_matter": 0,
+        "5_Hu": 1,
+        "5bar_Hd": 2
+      },
+      "operator_charge_mod3": {
+        "up_yukawa_10_10_5Hu": 0,
+        "down_yukawa_10_5bar_5barHd": 0,
+        "mu_5Hu_5barHd": 0,
+        "dimension4_10_5bar_5bar": 1,
+        "dimension4_5bar_5Hu": 1,
+        "dimension5_10_10_10_5bar": 0
+      },
+      "anomaly_residues_mod3": {
+        "su5_squared_z3_mod3": 0,
+        "gravity_squared_z3_no_rhns_mod3": 0,
+        "gravity_squared_z3_three_rhns_mod3": 0
+      },
+      "right_handed_neutrino_charge_mod3": 2,
+      "dirac_neutrino_allowed": true,
+      "anomaly_free_in_cross_audit": true,
+      "cross_audit_anomaly_flag_matches_recomputation": true,
+      "strict_tier_a_operator_gate_pass": true
+    },
+    {
+      "name": "Z3-B",
+      "charges_mod3": {
+        "10_matter": 2,
+        "5bar_matter": 0,
+        "5_Hu": 2,
+        "5bar_Hd": 1
+      },
+      "operator_charge_mod3": {
+        "up_yukawa_10_10_5Hu": 0,
+        "down_yukawa_10_5bar_5barHd": 0,
+        "mu_5Hu_5barHd": 0,
+        "dimension4_10_5bar_5bar": 2,
+        "dimension4_5bar_5Hu": 2,
+        "dimension5_10_10_10_5bar": 0
+      },
+      "anomaly_residues_mod3": {
+        "su5_squared_z3_mod3": 0,
+        "gravity_squared_z3_no_rhns_mod3": 0,
+        "gravity_squared_z3_three_rhns_mod3": 0
+      },
+      "right_handed_neutrino_charge_mod3": 1,
+      "dirac_neutrino_allowed": true,
+      "anomaly_free_in_cross_audit": true,
+      "cross_audit_anomaly_flag_matches_recomputation": true,
+      "strict_tier_a_operator_gate_pass": true
+    }
+  ],
+  "z3_strict_tier_a_charge_witness_count": 2,
+  "z3_literal_order_two_subgroup_available": false,
+  "v5_geometry_arithmetic": {
+    "ambient_dimension": 6,
+    "codimension": 2,
+    "fourfold_dimension": 4,
+    "p3_adjunction_coefficient": 0,
+    "v5_adjunction_coefficient": 0,
+    "fiber_adjunction_coefficient": 0,
+    "fiber_degree": 4
+  },
+  "published_compact_4d_z4_geometry_candidate_found": true,
+  "candidate_base_is_non_toric": true,
+  "candidate_exact_tate_shafarevich_order_independently_verified": false,
+  "candidate_global_matter_parity_spectrum_verified": false,
+  "z3_nontrivial_order_two_residues": [],
+  "z4_target_charge_assignment_mod4": {
+    "10_matter": 1,
+    "5bar_matter": 1,
+    "5_Hu": 2,
+    "5bar_Hd": 2
+  },
+  "z4_operator_charge_mod4": {
+    "up_yukawa_10_10_5Hu": 0,
+    "down_yukawa_10_5bar_5barHd": 0,
+    "mu_5Hu_5barHd": 0,
+    "dimension4_10_5bar_5bar": 3,
+    "dimension4_5bar_5Hu": 3,
+    "dimension5_10_10_10_5bar": 0
+  },
+  "z4_target_assignment_passes_operator_gate": true,
+  "z4_anomaly_assumptions": {
+    "schema_version": 1,
+    "group_order": 4,
+    "number_of_generations": 3,
+    "right_handed_neutrino_count": 3,
+    "right_handed_neutrino_charge_mod4": 1,
+    "target_charge_assignment_mod4": {
+      "10_matter": 1,
+      "5bar_matter": 1,
+      "5_Hu": 2,
+      "5bar_Hd": 2
+    },
+    "source": {
+      "audit_commit": "f4c9547",
+      "target_commit": "caa0a898",
+      "finding": "V01-V04",
+      "report_path": "artifacts/wave25-X-C3-z3-z4-multisection-audit-2026-12-04/report.md",
+      "report_sha256": "038431de6ac2e55751d9b234e04b8b9d441265c4c45503cfd6072204e731a955"
+    },
+    "scope_limit": "conditional SU(5) charge-level anomaly witness; not a matter-surface assignment, flux vacuum, or stabilized model"
+  },
+  "z4_anomaly_assumptions_match_pinned_manifest": true,
+  "z4_anomaly_residues_mod4": {
+    "su5_squared_z4": 0,
+    "gravity_squared_z4_no_rhns": 1,
+    "gravity_squared_z4_with_declared_rhns": 0
+  },
+  "z4_anomaly_free_with_declared_rhns": true,
+  "z4_target_g0_pass": true,
+  "c1_stabilized_witness_found": false,
+  "c2_exact_three_family_witness_found": false,
+  "c4_proton_lifetime_witness_found": false,
+  "runs_authorized": 0,
+  "remote_spend_usd": 0
+}
