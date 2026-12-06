@@ -1,0 +1,6 @@
+id	choice	reason
+E01	Use pair ranges tabulated without interpolation	Avoid estimating covariance or a likelihood shape across ranges.
+E02	Envelope all correlations compatible with scalar fits	The inter-template covariance is absent from the public summary.
+E03	Use a guarded Gaussian consistency test	The published profile refits nuisances separately, which can violate a common quadratic representation.
+E04	Use 6.17 as a diagnostic contour only	A new confidence calibration and a full response are outside this run.
+E05	Keep the design correction in history	The 32 µm minimum chi-squared was transcribed as 272.82 and corrected to 272.71 from Table 11.4 before evaluation.

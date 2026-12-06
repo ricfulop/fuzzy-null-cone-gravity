@@ -1,0 +1,7 @@
+<signal name="radius_um" label="Circle radius" unit="µm" digits="0" />
+<signal name="delta_chi2_lower" label="Lowest idealized Δχ²" digits="4" />
+<signal name="omission_budget" label="Idealized omitted-response allowance" digits="4" />
+<view headline="delta_chi2_lower">
+  <stats of="radius_um delta_chi2_lower omission_budget" />
+  <chart y="delta_chi2_lower" phase="evaluate" ghost="false" mark="points" />
+</view>
