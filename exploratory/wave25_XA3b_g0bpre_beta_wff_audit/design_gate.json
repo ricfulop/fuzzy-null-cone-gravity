@@ -1,0 +1,127 @@
+{
+  "schema": "wave25_XA3b_g0bpre_beta_wff_audit_gate_v1",
+  "frozen": true,
+  "frozen_utc_date": "2026-12-04",
+  "audit_lane": "X-A3b-G0bPre: Cross-Family Verification and Pure-Init Lean 4.36.0 Audit of Wave 25 Link 1 A3b G0b-pre (beta W F F Compton Engine, 0e8f906f) and Amendment 02 (29bda6c1)",
+  "auditor": {
+    "handle": "cobalt",
+    "model_family": "gemini-4-neon-xhigh"
+  },
+  "target": {
+    "builder_handle": "photon",
+    "builder_model_family": "opus",
+    "core_link": "Core Link 1 (external-graviton gamma h -> gamma h & gamma gamma -> h h Compton engine at O(beta^0, beta^1, beta^2) with Weyl coupling beta W F F)",
+    "target_folder": "exploratory/wave25_a_hgamma_dispersive",
+    "target_mirror_dir": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave25-laneA-hgamma-dispersive-2026-12-04",
+    "base_commit_origin_main": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "quarantined_commits_must_not_be_ancestors": [
+      "c3c4dca",
+      "a0a5f68",
+      "417c8be"
+    ],
+    "pinned_commits": {
+      "a3b_freeze_commit": "2e64feebe18201f4cc727e2be999fab2b5ffd851",
+      "a3b_amendment_01_commit": "be5b1a171e87b419b00ec0c68d2ee4f54531677c",
+      "erratum_e1_commit": "2c63746a2845e0e6d24b9b332226852aa703fb2a",
+      "a3b_amendment_02_commit": "29bda6c1a7d052fa9671184586d430ab2a66b48b",
+      "target_head_commit": "0e8f906f4c14f4fc3c9c1bddaeef469fbfbbe054"
+    },
+    "pinned_file_sha256_at_target_head": {
+      "a3b/design_gate.json": "553a36089c172afd5840ee1e2f5375d55974c8fc63d12c60c9a387fbeb076a63",
+      "a3b/design_gate_amendment_01.json": "2c4ba0d9a9459c1eff059dbf14c781ba236b504e7107f99ee07ec2684f3ec055",
+      "a3b/design_gate_amendment_02.json": "14d0d6869819da7d1efa63960eef22cd8fa81a97cdd5b662ee211a15d5db781a",
+      "a3b/run_g0a.py": "229f0262a74d850ba65a768c57fc48499897586bff820a3fbb7f6fc6ac0fd2be",
+      "a3b/run_g0b_pre.py": "0bca5d9db5e59ced933426c53d4df1b82641e67cd9ad62b3285f7e40de8b2347",
+      "a3b/verdict.py": "d2a59f2b2bb08a2dcb33b5be43bb9c95e1430a29a53072cef977dcbf2883ad1a",
+      "decisions.tsv": "8f2433c9ad5e0e7abeae12b95336f48f0b51de58561fca01a0aa6951d9c7cbf5",
+      "report.md": "9ba59df4d10e18c77c46e412d59cbb2022bd8c8774ac17a32a602b6a86958ada",
+      "results/a3b_g0a.json": "cd8df328f827dfc798f5c6e31d377802907648ea0b55d185179bdac8c701925d",
+      "results/a3b_g0b_pre.json": "5d6bbcfe1d82afe567d1db725c19b3d112e3890895e99aa02a0f322504ef87e1",
+      "results/beta_g2_handoff.json": "ad2fd3d418e1ca30fafe95c44d0b53a6cb462d9bf4df4f86a9859a6a852caafc",
+      "results/beta_g2_handoff_v2.json": "7f8c4d1031a9570800c6d6f7d891e4a367c260568ab6477d2caf1b9cffa7ac02",
+      "src/compton_feynman.py": "b5398df29c51cedfd58f360e2c18946a92eddc244fb7fd5adf1c6263cfe56f9c",
+      "tests/test_a3b_amendment.py": "96e86fb1c30dde8bf26c6fecc246c065ed8afbe9098d82864983f198d8a39f1d",
+      "tests/test_g0b_pre.py": "86ae0956fad8ebb542bf6d22212b1c775b0e0778953a1458aade8b5aa12fabc3"
+    }
+  },
+  "zero_overlap_scope": {
+    "distinct_from": [
+      "wave25-XA3b-g0a-erratum-e1-audit-2026-12-04 (cobalt: G0a 5b130c16 + Erratum E1 2c63746a before beta W F F existed)",
+      "basalt #1369 (4-channel pre-commit preview of #1228; did not audit committed 0e8f906f 32-config G0b-pre, test_g0b_pre.py, O(beta^1/beta^2) external Ward identities, crossed gg->hh O(beta^1/beta^2), or Pure-Init Lean)",
+      "swift-pumice #1433 (1-loop f fbar partial-wave analysis flagging 6th channel (-1<->-3))",
+      "quasar A3f (6155b4f: graviton-fermion h psi -> h psi channel)"
+    ],
+    "new_coverage": [
+      "Provenance, amendment_02 XA3B-M1 closure, hygiene, and clean-archive isolated pytest replay of 0e8f906f (including test_g0b_pre.py)",
+      "Independent Vandermonde beta^0/beta^1/beta^2 extraction + cubic-zero check across ALL 32 channel-helicity configs (16 gh->gh + 16 gg->hh), closed-form Mandelstam verification (both channels + CEMZ s^3 cancellation), and selection-rule audit vs results/a3b_g0b_pre.json",
+      "First external photon U(1) & graviton linearized diffeomorphism Ward-identity audit AT ORDER beta^1 AND ORDER beta^2 on compton_feynman.py, plus wider De Donder xi sweep & S_EH invariance at beta != 0 and amendment_02 B2 metric-signature proof",
+      "Audit of 6th Jacob-Wick channel (-1<->-3) coverage, G0b pole-factorization readiness, W-vs-R / no-contact beta mutations, and beta=0 G0a regression preservation",
+      "Adversarial guard, strict-JSON, and tamper audit of a3b/run_g0b_pre.py and tests/test_g0b_pre.py",
+      "Zero-import Pure-Init Lean 4.36.0 formalization (>=18 theorems, >=6 live failing mutations) covering CEMZ s^3 cancellation (4 s^2 u + 4 u^2 s = -4 t s u), exact elastic/flip O(beta, beta^2) Mandelstam ratios & signs, 6-channel 4x4 Jacob-Wick partition (2+2+2+4+2+4=16), Vandermonde quadratic extraction, metric-signature parity under g->-g, and 5-class audit verdict precedence"
+    ]
+  },
+  "probes": [
+    {
+      "id": "P1",
+      "name": "provenance_amendment02_hygiene_and_clean_archive_replay",
+      "description": "Verify ancestry off 70cee3f and quarantine exit 1, immutability of a3b/design_gate.json, amendment_01, and amendment_02 (verifying XA3B-M1 closure), all 15 pinned SHA-256 digests at 0e8f906f, strict RFC-8259 duplicate-key-free JSON + zero banned tokens + zero control bytes across all committed files, and clean-archive isolated pytest -W error replay including test_g0b_pre.py."
+    },
+    {
+      "id": "P2",
+      "name": "all_32_config_beta_order_split_and_exact_closed_forms",
+      "description": "Independently extract A0, A1, A2 (plus A3 cubic residual) across all 32 configurations (16 gh->gh + 16 gg->hh) at 0e8f906f, verify against results/a3b_g0b_pre.json, check exact closed-form Mandelstam formulas on both channels (incl. CEMZ s^3 cancellation in the s<->u-symmetric elastic sum), and verify all selection rules."
+    },
+    {
+      "id": "P3",
+      "name": "order_beta1_beta2_ward_identities_gauge_eh_and_signature_map",
+      "description": "Independently verify external photon U(1) and graviton linearized diffeomorphism Ward identities at O(beta^1) and O(beta^2) on elastic and flip channels of both gh->gh and gg->hh, verify wider De Donder xi sweep and S_EH sign cancellation at beta != 0, and verify amendment_02 B2 metric-signature parity (g -> -g)."
+    },
+    {
+      "id": "P4",
+      "name": "sixth_channel_g0b_pole_readiness_and_beta_mutations",
+      "description": "Audit coverage of the 6th 4x4 Jacob-Wick channel (-1 <-> -3) flagged in #1433 against amendment_01 and 0e8f906f, verify pole-free vs pole-bearing structure of O(beta^1, beta^2) channels for upcoming G0b factorization, test live beta=0 G0a regression invariance, and run live O(beta) contact-drop mutation checking Ward violation."
+    },
+    {
+      "id": "P5",
+      "name": "runner_test_hygiene_and_cross_artifact_consistency",
+      "description": "Audit a3b/run_g0b_pre.py and tests/test_g0b_pre.py for strict JSON, non-tautological tamper detection, guard coverage, and cross-artifact numerical consistency with results/a3b_g0b_pre.json, decisions.tsv, and report.md."
+    },
+    {
+      "id": "P6",
+      "name": "pure_init_lean_formalization_and_mutation_certification",
+      "description": "Compile zero-import Pure-Init Lean 4.36.0 certificate (AuditA3bG0bPre.lean) with >=18 theorems, 0 warnings, 0 unfinished obligations, axioms subset {propext, Classical.choice, Quot.sound}, and >=6 live failing mutations."
+    }
+  ],
+  "tolerances": {
+    "beta_order_split_rel_tol": 1e-12,
+    "cubic_residual_abs_tol": 1e-12,
+    "ward_identity_beta_rel_tol": 1e-12,
+    "gauge_and_eh_beta_rel_tol": 1e-12,
+    "exact_rational_abs_tol": 0,
+    "lean_min_theorems": 18,
+    "lean_min_failing_mutations": 6
+  },
+  "severity_rubric": {
+    "CRITICAL": "Refutes O(beta^1) or O(beta^2) Weyl Compton amplitudes, breaks O(beta^1/beta^2) photon/graviton Ward or gauge invariance, falsifies amendment_02 B2 signature sign map, breaks beta=0 G0a regression, breaks freeze integrity, or fails clean-archive replay.",
+    "MAJOR": "Substantive physics, selection-rule, specification, or preregistered-gate omission/inconsistency that affects downstream G0b/G1 validity (e.g., missing channel in amendment_01 4x4 matrix, broken quadratic truncation, or wrong selection rule) without invalidating core amplitudes.",
+    "MINOR": "Non-fatal discrepancy, test/tamper tautology, missing defensive guard (duplicate keys/NaN/control bytes), or wording drift that does not invalidate core amplitudes or verdicts.",
+    "PASS": "Independently reproduced and verified within preregistered tolerance.",
+    "OPEN": "Honest open physics or engineering stage outside G0b-pre scope (e.g., full 60-digit G0b pole-factorization residues, G0c dim-8 contact basis, G1-G3 Compton dispersive bounds, LINK1-PASS)."
+  },
+  "verdict_precedence": [
+    "AUDIT_INCOMPLETE",
+    "AUDIT_REFUTED_CRITICAL",
+    "AUDIT_AMENDED_MAJOR",
+    "AUDIT_CONFIRMED_WITH_MINOR_NOTES",
+    "AUDIT_CONFIRMED"
+  ],
+  "compute_budget": {
+    "max_threads": 2,
+    "heavy_compute_jobs": 0,
+    "remote_spend_usd": 0
+  },
+  "honest_scope": [
+    "Read-only cross-family audit of photon commit 0e8f906f (and amendment_02 29bda6c1); zero edits to photon's branch or folder, zero edits to paper1-paper4, zero git push or PR.",
+    "Audit certifies G0b-pre beta W F F Compton engine and selection rules; it does not certify full G0b/G0c/G1-G3 or claim LINK1-PASS."
+  ]
+}
