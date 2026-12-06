@@ -1,0 +1,131 @@
+{
+  "forecasts": {
+    "CMB_S4_HISTORICAL_DESIGN": {
+      "cuts": {
+        "null_95_power_at_5sigma": {
+          "delta_neff_threshold": "0.19934562",
+          "first_certified_sm_plateau_count_above": 8
+        },
+        "null_median_5sigma": {
+          "delta_neff_threshold": "0.15",
+          "first_certified_sm_plateau_count_above": 6
+        },
+        "null_median_one_sided_95": {
+          "delta_neff_threshold": "0.04934562",
+          "first_certified_sm_plateau_count_above": 2
+        }
+      },
+      "sigma": "0.03",
+      "source": "https://www.alphaxiv.org/pdf/1907.04473?page=41",
+      "status": "historical design sensitivity only, project shut down"
+    },
+    "SO_PLANCK_GOAL": {
+      "cuts": {
+        "null_95_power_at_5sigma": {
+          "delta_neff_threshold": "0.33224270",
+          "first_certified_sm_plateau_count_above": 13
+        },
+        "null_median_5sigma": {
+          "delta_neff_threshold": "0.25",
+          "first_certified_sm_plateau_count_above": 10
+        },
+        "null_median_one_sided_95": {
+          "delta_neff_threshold": "0.08224270",
+          "first_certified_sm_plateau_count_above": 4
+        }
+      },
+      "sigma": "0.05",
+      "source": "https://www.alphaxiv.org/pdf/1808.07445?page=47",
+      "status": "published design forecast with negligible additional systematics"
+    },
+    "SO_PLANCK_NOMINAL": {
+      "cuts": {
+        "null_95_power_at_5sigma": {
+          "delta_neff_threshold": "0.46513978",
+          "first_certified_sm_plateau_count_above": 18
+        },
+        "null_median_5sigma": {
+          "delta_neff_threshold": "0.35",
+          "first_certified_sm_plateau_count_above": 14
+        },
+        "null_median_one_sided_95": {
+          "delta_neff_threshold": "0.11513978",
+          "first_certified_sm_plateau_count_above": 5
+        }
+      },
+      "sigma": "0.07",
+      "source": "https://www.alphaxiv.org/pdf/1808.07445?page=47",
+      "status": "published design forecast with systematics proxy"
+    }
+  },
+  "gate_5": "OPEN. This is one class-level Day-0 screen and zero new model-derived conditional falsifier tests. The forecast columns are single-hypothesis sensitivities, with no observed comparison or program-wide significance.",
+  "observed": {
+    "confidence": "0.95",
+    "delta_neff_upper": "0.17",
+    "first_certified_sm_plateau_count_above": 7,
+    "id": "ACT_DR6_P_ACT_LB_POSITIVE_EXCESS",
+    "source": "https://www.alphaxiv.org/pdf/2503.14454?page=29"
+  },
+  "per_sm_plateau_scalar": {
+    "delta_neff_lower": "0.026772117683",
+    "delta_neff_upper": "0.026772117684"
+  },
+  "schema": "wave25-e-thermal-axiverse/v1",
+  "scope": "Free-streaming ultrarelativistic real scalars that achieved Bose-Einstein equilibrium and decoupled before neutrinos in the instantaneous approximation. Each group has bounds on its coupled-bath entropy degrees of freedom and its subsequent visible entropy dilution before neutrino decoupling. Standard neutrino and photon evolution thereafter, and additive nonnegative contributions only.",
+  "synthetic_controls": {
+    "interval_crosses_limit": {
+      "decision": "OPEN",
+      "delta_neff_lower": "0.146962242637",
+      "delta_neff_upper": "0.187404823788",
+      "reason": "Upper endpoint is unbounded or the interval meets the limit."
+    },
+    "missing_thermal_history": {
+      "decision": "OPEN",
+      "delta_neff_lower": null,
+      "delta_neff_upper": null,
+      "reason": "Applicable thermal history and evidence required."
+    },
+    "mixed_6_plateau_plus_1_g60": {
+      "decision": "TENSION_95",
+      "delta_neff_lower": "0.218349859433",
+      "delta_neff_upper": "0.218349859440",
+      "reason": "Lower endpoint exceeds the positive-excess limit."
+    },
+    "sm_plateau_1": {
+      "decision": "WITHIN_95_SCREEN",
+      "delta_neff_lower": "0.026772117683",
+      "delta_neff_upper": "0.026772117684",
+      "reason": "Upper endpoint is below the positive-excess limit."
+    },
+    "sm_plateau_6": {
+      "decision": "WITHIN_95_SCREEN",
+      "delta_neff_lower": "0.160632706098",
+      "delta_neff_upper": "0.160632706104",
+      "reason": "Upper endpoint is below the positive-excess limit."
+    },
+    "sm_plateau_7": {
+      "decision": "TENSION_95",
+      "delta_neff_lower": "0.187404823781",
+      "delta_neff_upper": "0.187404823788",
+      "reason": "Lower endpoint exceeds the positive-excess limit."
+    },
+    "sm_plateau_7_diluted_twice": {
+      "decision": "WITHIN_95_SCREEN",
+      "delta_neff_lower": "0.074371653601",
+      "delta_neff_upper": "0.074371653608",
+      "reason": "Upper endpoint is below the positive-excess limit."
+    },
+    "unknown_remainder_blows_no_exclusion": {
+      "decision": "OPEN",
+      "delta_neff_lower": "0.026772117683",
+      "delta_neff_upper": null,
+      "reason": "Upper endpoint is unbounded or the interval meets the limit."
+    },
+    "unknown_remainder_preserves_excluding_lower": {
+      "decision": "TENSION_95",
+      "delta_neff_lower": "0.187404823781",
+      "delta_neff_upper": null,
+      "reason": "Lower endpoint exceeds the positive-excess limit."
+    }
+  }
+}
