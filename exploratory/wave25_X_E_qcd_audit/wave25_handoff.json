@@ -1,0 +1,74 @@
+{
+  "anchor_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "audit_id": "wave25_X_E_qcd_audit",
+  "auditor": "@xenon",
+  "design_gate_sha256": "d8ff6a8fcb3072a44845701cfb26f3440922acee0ecabb3aaaf61b9775277d5b",
+  "finding_ids_all": [
+    "Q1-F1",
+    "Q1-F2",
+    "Q2-F1",
+    "Q2-F2",
+    "Q2-F3",
+    "Q3-F1",
+    "Q3-F0"
+  ],
+  "finding_ids_live_b5df557": [
+    "Q1-F1",
+    "Q2-F3",
+    "Q3-F1",
+    "Q3-F0"
+  ],
+  "gate_5_open": true,
+  "key_metrics": {
+    "q1_actual_rev2_gate_sha256": "9140dc16c2a6875cd4642c6f59156718cb0d9bf0bbe2d6cf1d581791e1b5c669",
+    "q1_inherited_As_vs_table4_rel_diff": 0.001476471218870958,
+    "q1_live_b5df557_emitted_commit": "87c2771",
+    "q1_live_b5df557_emitted_gate_sha256": "7f5526c636266544bd9417532fd96c7ddc9cc201943fdbf0c0cf46ad2a61b147",
+    "q1_live_b5df557_stale_sha_bug": true,
+    "q2_d13_closed_in_b5df557": true,
+    "q2_d14_closed_in_b5df557": true,
+    "q2_live_exact_contact_verdict": "UNDETERMINED",
+    "q2_pinned_exact_contact_verdict": "CONDITIONAL_SURVIVES",
+    "q3_exponent_mut_rel_err_live": 0.1253101808363362,
+    "q3_harmonic_max_rel_diff_on_ceiling": 1.9778312123379297e-11,
+    "q3_harmonic_max_s_on_ceiling": 3.6311900825787144e-06,
+    "q3_hilltop_pi_minus_theta_1e10": 4.593408365526396e-06,
+    "q3_max_rel_D": 5.163837788619873e-10,
+    "q3_max_rel_H_iso": 5.163839505445816e-10,
+    "q3_max_rel_r_iso": 1.0327680730509418e-09,
+    "q3_max_rel_theta_i": 2.118398279009156e-12,
+    "q3_portability_1e12_r_iso_rel_diff": 2.973791206703018e-15,
+    "q3_pq_limited_rows_total": 0,
+    "q3_rows_verified": 564,
+    "q4_headroom_and_tamper_pass": true,
+    "q5_lean_mutations_killed": 6,
+    "q5_lean_sorry_count": 0,
+    "q5_lean_theorem_count": 20,
+    "q5_lean_warnings": 0
+  },
+  "live_tip_checked_commit": "b5df557341d5992231d01bf32ac26d4e1c52a737",
+  "overall_verdict": "HOLD_PRESWEEP_FIXES_REQUIRED",
+  "pinned_target_commit": "0b6a2d40af1bdb855ca8af5fd06ee0cdf93f11f2",
+  "pinned_target_files_verified": 12,
+  "probe_grades": {
+    "Q1_primary_source_and_provenance": "BLOCKER_DEFECT",
+    "Q2_verdict_and_boundary_contract": "BLOCKER_DEFECT",
+    "Q3_50digit_misalignment_and_harmonic_variance": "BLOCKER_DEFECT",
+    "Q4_headroom_guards_and_handoff_integrity": "VERIFIED_PASS",
+    "Q5_lean4_formalization": "VERIFIED_PASS"
+  },
+  "remote_spend_usd": 0,
+  "schema_version": 1,
+  "severity_counts_live_b5df557": {
+    "CRITICAL": 1,
+    "MAJOR": 1,
+    "MINOR": 2
+  },
+  "severity_counts_pinned_0b6a2d4": {
+    "CRITICAL": 3,
+    "MAJOR": 2,
+    "MINOR": 2
+  },
+  "target_owner": "@swift-prism",
+  "verdict_py_sha256": "f13378bee800ae30a4742ab470032e7bf08897cb5855bd7f3970d157ffee423c"
+}
