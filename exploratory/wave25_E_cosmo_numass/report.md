@@ -2115,3 +2115,17 @@ Tests. 397 passed under -W error with 0 skipped, against 391 at D121: five M40 t
 Still open in this slice: M41, for calcite's ruling in gate order.
 
 Commands from this folder: OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (397 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, sixty-second commit (E-cosmo D123)
+
+Calcite ruled on #11894 that M41 runs alone, on D122 at 07708fa5, as option A: a run-local switch at the one step (ii) straddle return of classify_interval, labelled UNRESOLVED_BOUNDARY_OR_STRADDLE only at a fixed lightest mass. The switch _RAW_BOUNDARY_STRADDLE is set by run_checks for the M41 run only. The sum-only straddles, the guard order, the endpoint logic, M27's sum-only policy, M31's step (iii) policy and M40's outside exits are unchanged, and no check is added.
+
+Measured on 07708fa5 plus this change: the gate's five changed-at-freeze fixtures move from UNRESOLVED_INTERVAL to UNRESOLVED_BOUNDARY_OR_STRADDLE, namely I05, I11, I12, I19 and I43, and nothing else moves. No point, joint, row or subregion-probe label changes, and the sum-only straddles I14, I21 and I27 keep UNRESOLVED_INTERVAL. The kill set is T17 (3 failures) and T24 (5). The changed record blocks are intervals (I05, I11 and I12) and subregions (the straddles I05, I11, I12, I19 and I43). T34_gap_claim fails at the baseline too, so it is not a kill.
+
+Results sha256 6e95d44068a8f80f9ef8966f380c1d5de1dcfac03b67cbc741b08488e7fdd423 (was e40dc0c3ae7a03c31c4759233fe5e7339ae14cc9eac4ebf4c2682a5eb4447000). Against the committed D122 record the regenerated one differs only in the decision, one new M41 mutant entry (kills and expected both T17 and T24, as_expected true) and the open list, which is now empty. All 47 mutant entries are as_expected.
+
+Tests. 403 passed under -W error with 0 skipped, against 397 at D122: five M41 tests (the switch and the label when off; the sum-only straddles, the outside exits, the points and the 3x and M34 guards kept; the five flips against the gate's changed-at-freeze list; the measured kill set with its counts and first messages; the two changed blocks and the mutant entry) and one kill-table case.
+
+Still open in this slice: nothing. The open list named only M41, and with M41 registered it is empty.
+
+Commands from this folder: OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (403 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.

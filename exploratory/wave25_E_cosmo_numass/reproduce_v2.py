@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D122).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D123).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -55,7 +55,7 @@ Scope so far:
     gates by reference (D50), never as a decimal: each record equals its gate entry, rebuilds its radicands and certified
     bracket, and no bracket or long decimal appears in the handoff. It kills M5 and M24, the two mutants it measures.
 
-Outside this work (later slices): mutant M41 (M1 to M40 and M42 are registered).
+Outside this work (later slices): none (M1 to M41 and M42 to M48 are registered).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
 bracket, and a bracket is used only when Rule E certifies it. Importing this module writes nothing.
@@ -227,6 +227,11 @@ _UPPER_EDGE_UNTESTED = contextvars.ContextVar("e_cosmo_upper_edge_untested", def
 # functions. The comparisons, the input and 3x guards, the equal-bounds delegation, the straddle and endpoint logic, and M22's switch are
 # unchanged. False outside a run; run_checks sets it for the M40 run only.
 _OUTSIDE_UNRESOLVED = contextvars.ContextVar("e_cosmo_outside_unresolved", default=False)
+# D123: the M41 switch of the run in progress (calcite #11894: option A on D122 07708fa5, M41 alone). The step (ii) straddle return of
+# classify_interval returns UNRESOLVED_BOUNDARY_OR_STRADDLE instead of UNRESOLVED_INTERVAL for an interval at a fixed lightest mass with a
+# box edge inside it. A sum-only straddle (lightest None) keeps UNRESOLVED_INTERVAL, and so does every other return. False outside a run;
+# run_checks sets it for the M41 run only.
+_RAW_BOUNDARY_STRADDLE = contextvars.ContextVar("e_cosmo_raw_boundary_straddle", default=False)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
@@ -367,6 +372,10 @@ MUTANTS = {
                                   "return UNRESOLVED_INTERVAL instead of FAIL_OSC, for every caller of those functions (the "
                                   "comparisons, the input and 3x guards, the equal-bounds delegation, the straddle and endpoint "
                                   "logic and M22's switch are unchanged)"),
+    "M41": ("raw_boundary_straddle", "the step (ii) straddle return of classify_interval, for an interval at a fixed lightest mass "
+                                    "with a box edge inside it, returns UNRESOLVED_BOUNDARY_OR_STRADDLE instead of UNRESOLVED_INTERVAL "
+                                    "(the sum-only straddles, the other returns, and every point, joint, row and subregion-probe label "
+                                    "are unchanged)"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -475,7 +484,15 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              # delegation), and I06, I08, I37 and I42 (joints), each FAIL_OSC to UNRESOLVED_INTERVAL and nothing else moved. On the four
              # unequal-bound joints it is M22's effect exactly. The kill set is T17 (5), T23 (4) and T28 (5). The changed record blocks
              # are intervals, joints and t23. T34_gap_claim fails at the baseline too, so it is not a kill.
-             "M40": ["T17", "T23", "T28"]}
+             "M40": ["T17", "T23", "T28"],
+             # M41 (D123): measured under the mutant (calcite #11894 approves option A on D122 07708fa5: M41 alone, a run-local switch at
+             # the step (ii) straddle return of classify_interval, labelled only at a fixed lightest mass); not a gate name. Its five
+             # fixture flips are the gate's changed-at-freeze list: I05, I11, I12, I19 and I43, each UNRESOLVED_INTERVAL to
+             # UNRESOLVED_BOUNDARY_OR_STRADDLE, and nothing else in the points, joints, rows or subregion probes moved. The kill set is
+             # T17 (3) and T24 (5). The changed record blocks are intervals (I05, I11 and I12) and subregions (the straddles I05, I11, I12, I19
+             # and I43). T34_gap_claim fails at the baseline too, so it
+             # is not a kill.
+             "M41": ["T17", "T24"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes. T6 joined at D91 with M10:
 # no mutant before M10 changes a guard, so no kill set before D91 changes. T16 joined at D95 with M16: no mutant before M16
@@ -510,6 +527,8 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
 # points), and the upper-edge switch is off outside an M37 run (calcite #11710).
 # M40 (D122) adds no check either: its kills are read by checks that KILL_CHECKS already holds (T17, T23 and T28), and the
 # outside-exit switch is off outside an M40 run (calcite #11830).
+# M41 (D123) adds no check either: its kills are read by checks that KILL_CHECKS already holds (T17 and T24), and the straddle label
+# switch is off outside an M41 run (calcite #11894).
 KILL_CHECKS =("constants", "rule_b", "T6", "T16", "T31", "T31_partition", "T31_handoff", "T32", "T33", "points", "rows",
                "T34", "T28", "T17", "T24", "T22", "T14", "T23")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -1353,14 +1372,14 @@ def classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest, th, compare
     Then (i) FAIL_OSC when sum_hi < S_min(x), or when sum_lo > S_max(x) for a box mass (UNRESOLVED_INTERVAL for the M40 run only,
     D122, through outside_exit_label). (ii) An interval that straddles
     an edge or the floor is UNRESOLVED_INTERVAL and is not clipped: sum_lo < S_min(x) <= sum_hi, or sum_lo <= S_max(x)
-    < sum_hi. (iii) Otherwise the point label at sum_lo when it equals the point label at sum_hi, and UNRESOLVED_INTERVAL
+    < sum_hi (UNRESOLVED_BOUNDARY_OR_STRADDLE at a fixed lightest mass for the M41 run only, D123). (iii) Otherwise the point label at sum_lo when it equals the point label at sum_hi, and UNRESOLVED_INTERVAL
     when they differ (M31, D116: UNRESOLVED_BOUNDARY_OR_STRADDLE for the M31 run only). Step (iii) is sound because, inside the box for fixed ordering, cosmology and lightest mass, the
     point labels are monotone in sum. compare_ends=False is the control mutant of T17: step (iii) returns the label at
     sum_lo without comparing the two endpoints. contact is passed to each point label (M15 is contact="v21", D75). _STRADDLE_INBOX (M23, D109) makes a straddle take the
     label of its one in-box endpoint, unclipped, for the M23 run only; a straddle with no in-box endpoint stays
     UNRESOLVED_INTERVAL. M33's clip to the box edge is a different control and is not used here. _SUM_STRADDLE_LABEL (M27, D113)
     returns UNRESOLVED_INTERVAL_STRADDLE for a sum-only straddle of either sum-only floor, S_min(0) or the central floor, by Rule E
-    (sum_lo < floor <= sum_hi), for the M27 run only; a fixed-mass straddle and a step (iii) disagreement keep UNRESOLVED_INTERVAL."""
+    (sum_lo < floor <= sum_hi), for the M27 run only; a fixed-mass straddle keeps UNRESOLVED_INTERVAL outside the M41 run (D123), and a step (iii) disagreement keeps it outside the M31 run (D116)."""
     one_of("ordering", ordering, ORDERINGS)
     one_of("cosmology", cosmology, COSMOLOGIES)
     one_of("contact", contact, CONTACTS)
@@ -1398,7 +1417,7 @@ def classify_interval(ordering, cosmology, sum_lo, sum_hi, lightest, th, compare
             hi_in = box_sign(sum_hi, floor) >= 0 and (top is None or box_sign(sum_hi, top) <= 0)
             if lo_in != hi_in:   # exactly one endpoint is in the box; with neither, the straddle stays UNRESOLVED_INTERVAL
                 return label(sum_lo if lo_in else sum_hi, ordering, lightest, th, cosmology, contact=contact)
-        return "UNRESOLVED_INTERVAL"
+        return "UNRESOLVED_BOUNDARY_OR_STRADDLE" if (_RAW_BOUNDARY_STRADDLE.get() and lightest is not None) else "UNRESOLVED_INTERVAL"   # M41 (D123): fixed lightest only, M41 run only
     # Now sum_lo >= S_min(x), and S_min(x) >= 3 x lightest (each square root in it is at least x), so label's own
     # 3x guard cannot raise at either endpoint.
     lo_label = label(sum_lo, ordering, lightest, th, cosmology, contact=contact)
@@ -2496,9 +2515,11 @@ def run_checks(gate28, gate29, mutant=None):
     blanket_token = _BLANKET_SURVIVAL.set(kind == "blanket_survival")   # M36 (D120): label maps the in-box survival branches, M36 only
     upper_token = _UPPER_EDGE_UNTESTED.set(kind == "upper_edge_untested")   # M37 (D121): label skips the above-S_max rejection, M37 only
     outside_token = _OUTSIDE_UNRESOLVED.set(kind == "outside_unresolved")   # M40 (D122): the wholly-outside exits return UNRESOLVED_INTERVAL, M40 only
+    raw_straddle_token = _RAW_BOUNDARY_STRADDLE.set(kind == "raw_boundary_straddle")   # M41 (D123): the step (ii) fixed-lightest straddle returns UNRESOLVED_BOUNDARY_OR_STRADDLE, M41 only
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _RAW_BOUNDARY_STRADDLE.reset(raw_straddle_token)
         _OUTSIDE_UNRESOLVED.reset(outside_token)
         _UPPER_EDGE_UNTESTED.reset(upper_token)
         _BLANKET_SURVIVAL.reset(blanket_token)
@@ -2657,6 +2678,8 @@ def _run_checks(gate28, gate29, mutant=None):
             pass                     # M37 (D121): label reads the upper-edge switch, which run_checks sets
         elif kind == "outside_unresolved":
             pass                     # M40 (D122): classify_interval and classify_joint read the outside-exit switch, which run_checks sets
+        elif kind == "raw_boundary_straddle":
+            pass                     # M41 (D123): classify_interval reads the straddle label switch, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -2748,7 +2771,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D122",
+        "decision": "D123",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},
@@ -2776,8 +2799,7 @@ def build_report():
         "table_coverage": {"reached_masses_not_in_box_edges_decimal": [
             [o, x] for o, x in uncovered_lightests(gate29)]},
         "edges": edges,
-        "open_in_slice_1": ["M41 (M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16, M17, M18, M19, M20, M21, M22, M23, M24, M25, M26, M27, M28, M29, M30, M31, M32, M33, M34, M35, M36, M37, M38, M39, M40 and M42 are "
-                            "registered)"],
+        "open_in_slice_1": [],
     }
 
 

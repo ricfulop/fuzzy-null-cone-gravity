@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D122).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D123).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -930,6 +930,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M36", ["T17", "T24", "T31_partition", "T32", "T33", "points", "rows"]),
     ("M37", ["T24", "T31_partition", "T32", "T33", "points"]),
     ("M40", ["T17", "T23", "T28"]),
+    ("M41", ["T17", "T24"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -4333,6 +4334,108 @@ def test_M40_changes_only_the_interval_joint_and_t23_blocks_and_its_mutant_entry
     _, under = rp.run_checks(gate28, gate29, "M40")
     assert sorted(k for k in set(base) | set(under) if base.get(k) != under.get(k)) == M40_BLOCKS
     assert rp.MUTANTS["M40"][0] == "outside_unresolved" and rp.KILLED_BY["M40"] == M40_KILLS
+
+
+# ---------------------------------------------------------------- M41, the fixed-lightest straddle raw label (D123)
+
+# The gate's M41 line (v2.8, D51): an interval of rules.interval step (ii) at a fixed lightest mass, with a box edge inside it, returns
+# the AMD-07 raw label UNRESOLVED_BOUNDARY_OR_STRADDLE instead of UNRESOLVED_INTERVAL. calcite #11894 approves option A on D122 07708fa5,
+# M41 alone: a run-local switch at the step (ii) straddle return of classify_interval, labelled only when lightest is not None. Measured:
+# the gate's five changed-at-freeze fixtures I05, I11, I12, I19 and I43 move from UNRESOLVED_INTERVAL to UNRESOLVED_BOUNDARY_OR_STRADDLE,
+# and no other fixture moves. The sum-only straddles I14, I21 and I27 keep UNRESOLVED_INTERVAL; option B would move them, and it was not
+# approved. The kill set is T17 (3) and T24 (5); the changed record blocks are intervals (I05, I11, I12) and subregions (the straddles
+# I05, I11, I12, I19 and I43). T34_gap_claim fails at the baseline too, so it is not a kill. No check is added.
+M41_FLIPS = ["I05", "I11", "I12", "I19", "I43"]
+M41_KILLS = ["T17", "T24"]
+M41_COUNTS = {"T17": 3, "T24": 5}
+M41_BLOCKS = ["intervals", "subregions"]
+
+
+def _m41_on():
+    return rp._RAW_BOUNDARY_STRADDLE.set(True)
+
+
+def _m41_off(token):
+    rp._RAW_BOUNDARY_STRADDLE.reset(token)
+
+
+def test_M41_the_switch_is_off_outside_a_run_and_the_fixed_lightest_straddle_keeps_its_label_when_off(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    fixtures = {fx["id"]: fx for fx in gate29["interval_fixtures"]}
+    assert rp._RAW_BOUNDARY_STRADDLE.get() is False
+    assert rp.interval_outcome(fixtures["I05"], th)[0] == "UNRESOLVED_INTERVAL"
+    token = _m41_on()
+    try:
+        assert rp._RAW_BOUNDARY_STRADDLE.get() is True
+        assert rp.interval_outcome(fixtures["I05"], th)[0] == "UNRESOLVED_BOUNDARY_OR_STRADDLE"
+        assert rp._OUTSIDE_UNRESOLVED.get() is False and rp._STEP3_BOUNDARY_LABEL.get() is False   # M41 leaves the other switches alone
+    finally:
+        _m41_off(token)
+    assert rp._RAW_BOUNDARY_STRADDLE.get() is False
+
+
+def test_M41_keeps_the_sum_only_straddles_the_outside_exits_the_points_and_the_3x_and_m34_guards(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    fixtures = {fx["id"]: fx for fx in gate29["interval_fixtures"]}
+    points = {p["id"]: p for p in gate29["box_fixtures"]}
+    base_points = {i: rp.point_outcome(p, th)[0] for i, p in points.items()}
+    token = _m41_on()
+    try:
+        assert {i: rp.point_outcome(p, th)[0] for i, p in points.items()} == base_points   # points never reach the straddle return
+        for fid in ("I14", "I21", "I27"):                                                   # sum-only straddles: lightest None, label kept
+            assert rp.interval_outcome(fixtures[fid], th)[0] == "UNRESOLVED_INTERVAL", fid
+        assert rp.interval_outcome(fixtures["I01"], th)[0] == "FAIL_OSC"                  # wholly outside stays FAIL_OSC
+        assert rp.joint_outcome(fixtures["I42"], guard_bound="hi", th=th)[0] == rp.RAISE  # the M34 control still raises
+        with pytest.raises(ValueError):
+            rp.classify_interval("NO", "LCDM", "0.04", "0.05", "0.0225", th)              # the 3x guard raises before the straddle return
+    finally:
+        _m41_off(token)
+
+
+def test_M41_flips_exactly_the_gate_five_fixtures_and_gives_each_its_measured_verdict(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    assert sorted(gate29["changed_at_freeze_v2_8"]["M41"]) == M41_FLIPS   # the gate's own list names the same five fixtures
+    base = _all_outcomes(gate29, th)
+    token = _m41_on()
+    try:
+        m41 = _all_outcomes(gate29, th)
+    finally:
+        _m41_off(token)
+    assert sorted(i for i in base if base[i] != m41[i]) == M41_FLIPS
+    assert all(base[i] == "UNRESOLVED_INTERVAL" and m41[i] == "UNRESOLVED_BOUNDARY_OR_STRADDLE" for i in M41_FLIPS)
+
+
+def test_M41_fails_the_measured_kill_set_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    base_fails, _ = rp.run_checks(gate28, gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M41")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M41_KILLS
+    assert {k: len(fails[k]) for k in M41_KILLS} == M41_COUNTS
+    for name in rp.KILL_CHECKS:
+        if name not in M41_KILLS:
+            assert fails[name] == [], name
+    assert fails["T34_gap_claim"] == base_fails["T34_gap_claim"]   # T34_gap_claim fails at the baseline too, so it is not a kill
+    assert fails["T17"] == [f"{i}: the rule gives UNRESOLVED_BOUNDARY_OR_STRADDLE, the gate expects UNRESOLVED_INTERVAL"
+                            for i in ("I05", "I11", "I12")]
+    assert fails["T24"] == [f"{i}: the rule gives UNRESOLVED_BOUNDARY_OR_STRADDLE, the gate expects UNRESOLVED_INTERVAL"
+                            for i in M41_FLIPS]
+    assert rp._RAW_BOUNDARY_STRADDLE.get() is False   # run_checks resets the switch
+
+
+def test_M41_changes_only_the_interval_and_subregion_blocks_and_its_mutant_entry_is_the_kill_set(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    _, under = rp.run_checks(gate28, gate29, "M41")
+    assert sorted(k for k in set(base) | set(under) if base.get(k) != under.get(k)) == M41_BLOCKS
+    assert sorted(i for i in base["intervals"] if base["intervals"][i] != under["intervals"][i]) == ["I05", "I11", "I12"]
+    straddles = base["subregions"]["straddles"]
+    assert sorted(i for i in straddles if straddles[i] != under["subregions"]["straddles"][i]) == M41_FLIPS
+    assert rp.MUTANTS["M41"][0] == "raw_boundary_straddle" and rp.KILLED_BY["M41"] == M41_KILLS
 
 
 # ---------------------------------------------------------------- M18, the fixed-lightest box-range checks removed (D100)
