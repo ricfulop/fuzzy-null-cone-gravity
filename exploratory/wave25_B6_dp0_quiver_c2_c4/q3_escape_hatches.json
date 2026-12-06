@@ -1,0 +1,178 @@
+{
+  "dp1_compact_o7_orientifolds": {
+    "N5_SU5_tree_level_rpv_O1": true,
+    "N5_higgs_5_5bar_pairs": 0,
+    "N5_superpotential": "W = lambda * eps_{ij} * Y * A^i * B^j + (1/(2*mu)) * eps_{ij} * Z * A^i * A^j * X (Eq. 6.33)",
+    "grade": "OBSTRUCTED_SCOPED",
+    "primary_source": "arXiv:1210.7799v2 Sec. 6.1 (Eqs. 6.1-6.4, Eq. 6.33)",
+    "requires_compact_O7_on_dP1": true,
+    "surface": "dP_1",
+    "theory_a_checks": [
+      {
+        "N": 5,
+        "anomalies": [
+          0,
+          0
+        ],
+        "antisym_count_SU_N": 3,
+        "gauge_group": "SU(5)",
+        "sym_Z_dim": 1
+      },
+      {
+        "N": 6,
+        "anomalies": [
+          0,
+          0
+        ],
+        "antisym_count_SU_N": 3,
+        "gauge_group": "SU(2) x SU(6)",
+        "sym_Z_dim": 3
+      },
+      {
+        "N": 7,
+        "anomalies": [
+          0,
+          0
+        ],
+        "antisym_count_SU_N": 3,
+        "gauge_group": "SU(3) x SU(7)",
+        "sym_Z_dim": 6
+      },
+      {
+        "N": 8,
+        "anomalies": [
+          0,
+          0
+        ],
+        "antisym_count_SU_N": 3,
+        "gauge_group": "SU(4) x SU(8)",
+        "sym_Z_dim": 10
+      },
+      {
+        "N": 9,
+        "anomalies": [
+          0,
+          0
+        ],
+        "antisym_count_SU_N": 3,
+        "gauge_group": "SU(5) x SU(9)",
+        "sym_Z_dim": 15
+      }
+    ]
+  },
+  "f0_compact_o7_orientifolds": {
+    "b1b_o7_disjoint_4_o3_compatibility_note": "Compact-O7 F_0 orientifolds require s_is_o7 = True; O7-disjoint 4-O3 F_0 marks (per @voxel #1045) sit outside the compact-O7 1210.7799 Sec. 6.2 template.",
+    "grade": "OBSTRUCTED_SCOPED",
+    "phase_i_checks": [
+      {
+        "N": 3,
+        "anomalies": [
+          0,
+          0
+        ],
+        "even_chirality_mod_2_obstructs_3_families": true,
+        "family_multiplicity": 2,
+        "gauge_group": "SU(1) x SU(5)",
+        "sym_exotic_dim": 1
+      },
+      {
+        "N": 4,
+        "anomalies": [
+          0,
+          0
+        ],
+        "even_chirality_mod_2_obstructs_3_families": true,
+        "family_multiplicity": 2,
+        "gauge_group": "SU(2) x SU(6)",
+        "sym_exotic_dim": 3
+      },
+      {
+        "N": 5,
+        "anomalies": [
+          0,
+          0
+        ],
+        "even_chirality_mod_2_obstructs_3_families": true,
+        "family_multiplicity": 2,
+        "gauge_group": "SU(3) x SU(7)",
+        "sym_exotic_dim": 6
+      },
+      {
+        "N": 6,
+        "anomalies": [
+          0,
+          0
+        ],
+        "even_chirality_mod_2_obstructs_3_families": true,
+        "family_multiplicity": 2,
+        "gauge_group": "SU(4) x SU(8)",
+        "sym_exotic_dim": 10
+      },
+      {
+        "N": 7,
+        "anomalies": [
+          0,
+          0
+        ],
+        "even_chirality_mod_2_obstructs_3_families": true,
+        "family_multiplicity": 2,
+        "gauge_group": "SU(5) x SU(9)",
+        "sym_exotic_dim": 15
+      }
+    ],
+    "primary_source": "arXiv:1210.7799v2 Sec. 6.2 (Fig. 6, Eqs. 6.45-6.47)",
+    "requires_compact_O7_on_F0": true,
+    "surface": "F_0 = P^1 x P^1",
+    "universal_mod2_3_family_obstruction": true
+  },
+  "grade": "PASS_CONDITIONAL",
+  "h11_minus_exchanged_dp0": {
+    "grade": "PASS_CONDITIONAL",
+    "left_right_2_3_2": {
+      "all_4_dim4_rpv_forbidden_by_U1_BL": true,
+      "exact_matter_parity_PM_eq_minus1_pow_3BL": {
+        "higgs_even_H": true,
+        "matter_odd_Q_L_Q_R_L_L_L_R": true
+      },
+      "families": 3,
+      "gauge_group": "SU(3)_C x SU(2)_L x SU(2)_R x U(1)_{B-L}",
+      "higgs_bidoublets": 3,
+      "honest_open_requirements": [
+        "Requires h^{1,1}_- >= 1 exchange-involution CY3 (B5) + compact flavor D7-branes cancelling tadpoles",
+        "Requires U(1)_{B-L} breaking via B-L-even scalar (e.g. Delta_R with 3(B-L)=+-6) to preserve discrete P_M = (-1)^{3(B-L)}",
+        "Tree-level lepton Yukawas and mu-term are absent in minimal dP_0 (1304.0022 Sec. 3.3, p. 23)"
+      ],
+      "operator_3BL_charges": {
+        "L_H_u_rpv": -3,
+        "L_L_e_c_rpv": -3,
+        "Q_L_H_Q_R_yukawa": 0,
+        "Q_L_d_c_rpv": -3,
+        "u_c_d_c_d_c_rpv": -3
+      },
+      "su2L_doublets": 18,
+      "su2R_doublets": 18,
+      "su3_cubic_anomaly": 0,
+      "symmetric_tensor_exotics": 0,
+      "u1_bl_anomalies_zero": true
+    },
+    "primary_sources": [
+      "arXiv:1206.5237v1 Sec. 3.4 (Trinification)",
+      "arXiv:1304.0022v2 Sec. 3 (Left-Right (2,3,2) + flavor D7s)"
+    ],
+    "surface": "Exchanged dP_0 pair (D_q1 <-> D_q2, h^{1,1}_- >= 1)",
+    "swarm_lane_alignment": "Directly aligns with @swift-cipher Lane B5 (GL(4,Z) exchange involutions, h^{1,1}_- >= 1).",
+    "trinification_3_3_3": {
+      "anomalies": [
+        0,
+        0,
+        0
+      ],
+      "families": 3,
+      "higgs_present": true,
+      "symmetric_tensor_exotics": 0
+    }
+  },
+  "probe": "Q3_dp1_f0_and_h11minus_escape_hatches",
+  "schema": "wave25.B6.q3_escape_hatches.v1",
+  "summary_statement": "Pure-D3 compact-O7 F_0 (even families 2k != 3, 2*Sym in Phase I) and dP_1 (N=5 tree-level RPV & 0 Higgses) remain OBSTRUCTED_SCOPED. In contrast, the h^{1,1}_- >= 1 exchanged dP_0 pair (1304.0022 (2,3,2) Left-Right quiver, aligned with @swift-cipher B5) is PASS_CONDITIONAL: zero symmetric-tensor exotics, 3 families + 3 Higgs bidoublets, exact anomaly-free U(1)_{B-L} forbidding all 4 dim-4 RPV operators at tree level, conditional on a compact B5 CY3 + flavor D7 embedding and B-L-even breaking."
+}

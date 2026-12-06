@@ -1,0 +1,4791 @@
+{
+  "schema": "wave25_b6_results/1",
+  "overall_verdict": "B6-CONDITIONAL-TORSION-HOLD",
+  "headroom": {
+    "cpu_idle_pct": 20.12,
+    "mem_free_pct": 65.0,
+    "pass": true
+  },
+  "pins_ok": true,
+  "lean_pass": true,
+  "lean_theorems": 15,
+  "lean_mutants_killed": 5,
+  "polytopes": {
+    "KS_59_3_02": {
+      "polytope_id": "KS_59_3_02",
+      "b2_vertex_hash_id": "ks_h59_3_167d46278021",
+      "L_true": 32,
+      "mirror_lattice_index": 2,
+      "snf_points": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "snf_vertices": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "all_points_fourth_coord_even": true,
+      "brauer_z2_torsion": true,
+      "mori_generators": [
+        [
+          0,
+          -1,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "effective_mori_curves_deg_le_3": 39,
+      "cubic": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "c2": [
+        12,
+        24,
+        12
+      ],
+      "distinct_integral_phases_observed": 2,
+      "n_matrix_recomputed_exact": true
+    },
+    "KS_75_3_08": {
+      "polytope_id": "KS_75_3_08",
+      "b2_vertex_hash_id": "ks_h75_3_10e89deb4185",
+      "L_true": 40,
+      "mirror_lattice_index": 2,
+      "snf_points": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "snf_vertices": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "all_points_fourth_coord_even": true,
+      "brauer_z2_torsion": true,
+      "mori_generators": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ]
+      ],
+      "effective_mori_curves_deg_le_3": 47,
+      "cubic": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            2,
+            8,
+            2
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "c2": [
+        12,
+        44,
+        12
+      ],
+      "distinct_integral_phases_observed": 1,
+      "n_matrix_recomputed_exact": true
+    }
+  },
+  "summary_counts": {
+    "total_pfvs_evaluated": 72,
+    "all_even_pfvs": 6,
+    "mixed_parity_pfvs": 66,
+    "geometric_two_shell_hierarchies": 72,
+    "opposite_sign_unweighted_hierarchies": 10,
+    "same_sign_unweighted_hierarchies": 62,
+    "all_even_active_racetrack_count": 6,
+    "weak_gs_all_even_racetrack_count": 0,
+    "weak_gs_any_parity_racetrack_count": 2,
+    "weak_gs_opposite_sign_unweighted_count": 2,
+    "cancelled_nonzero_shells_before_s2_pfvs": 3,
+    "genuine_sub_2x_exponential_hierarchies": 4,
+    "max_delta_s": 1.0,
+    "best_all_even_w0_est": 0.03333333333333334
+  },
+  "witness_records": [
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 0,
+      "Q_PFV": "6",
+      "Q_PFV_float": 6.0,
+      "L_budget": "32",
+      "margin": "26",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/2",
+        "1/2",
+        "1"
+      ],
+      "M": [
+        4,
+        -2,
+        2
+      ],
+      "K_pub": [
+        -1,
+        3,
+        -1
+      ],
+      "mirror_volume_p": "1/2",
+      "mirror_volume_float": 0.5,
+      "divisor_volumes_tau": [
+        "1/2",
+        "3/2",
+        "1/2"
+      ],
+      "s1": "1/2",
+      "s1_float": 0.5,
+      "s1_net_M_dot_q": 6,
+      "s2": "1",
+      "s2_float": 1.0,
+      "s2_net_M_dot_q": 24,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.510786713942398,
+        "rho_10": 0.7169268732259991
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.3750000000000001,
+        "rho_10": 0.03750000000000002
+      },
+      "rho1_gs": 1.510786713942398,
+      "rho1_w0_est": 0.3750000000000001,
+      "best_gs_in_rho_scan": 0.7169268732259991,
+      "best_w0_in_rho_scan": 0.03750000000000002,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 1,
+      "Q_PFV": "12",
+      "Q_PFV_float": 12.0,
+      "L_budget": "32",
+      "margin": "20",
+      "all_even_M": true,
+      "all_even_K": true,
+      "all_even_both": true,
+      "fw_torsion_class": "ALL_EVEN_TOR_SAFE",
+      "p": [
+        "1",
+        "1",
+        "2"
+      ],
+      "M": [
+        4,
+        -2,
+        2
+      ],
+      "K_pub": [
+        -2,
+        6,
+        -2
+      ],
+      "mirror_volume_p": "4",
+      "mirror_volume_float": 4.0,
+      "divisor_volumes_tau": [
+        "2",
+        "6",
+        "2"
+      ],
+      "s1": "1",
+      "s1_float": 1.0,
+      "s1_net_M_dot_q": 6,
+      "s2": "2",
+      "s2_float": 2.0,
+      "s2_net_M_dot_q": 24,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 1.0,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 3.021573427884796,
+        "rho_10": 1.4338537464519983
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.3750000000000001,
+        "rho_10": 0.03750000000000002
+      },
+      "rho1_gs": 3.021573427884796,
+      "rho1_w0_est": 0.3750000000000001,
+      "best_gs_in_rho_scan": 1.4338537464519983,
+      "best_w0_in_rho_scan": 0.03750000000000002,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 2,
+      "Q_PFV": "12",
+      "Q_PFV_float": 12.0,
+      "L_budget": "32",
+      "margin": "20",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/2",
+        "1/2",
+        "2"
+      ],
+      "M": [
+        4,
+        -2,
+        4
+      ],
+      "K_pub": [
+        -2,
+        6,
+        -1
+      ],
+      "mirror_volume_p": "1",
+      "mirror_volume_float": 1.0,
+      "divisor_volumes_tau": [
+        "1",
+        "3",
+        "1/2"
+      ],
+      "s1": "1/2",
+      "s1_float": 0.5,
+      "s1_net_M_dot_q": 2,
+      "s2": "1",
+      "s2_float": 1.0,
+      "s2_net_M_dot_q": 6,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.7533562442637949,
+        "rho_10": 0.7673005058188787
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.16666666666666669,
+        "rho_10": 0.01666666666666667
+      },
+      "rho1_gs": 1.7533562442637949,
+      "rho1_w0_est": 0.16666666666666669,
+      "best_gs_in_rho_scan": 0.7673005058188787,
+      "best_w0_in_rho_scan": 0.01666666666666667,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 3,
+      "Q_PFV": "12",
+      "Q_PFV_float": 12.0,
+      "L_budget": "32",
+      "margin": "20",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "3/2",
+        "1/2",
+        "1"
+      ],
+      "M": [
+        6,
+        -2,
+        2
+      ],
+      "K_pub": [
+        -1,
+        7,
+        -2
+      ],
+      "mirror_volume_p": "1",
+      "mirror_volume_float": 1.0,
+      "divisor_volumes_tau": [
+        "1/2",
+        "5/2",
+        "1"
+      ],
+      "s1": "1/2",
+      "s1_float": 0.5,
+      "s1_net_M_dot_q": 2,
+      "s2": "1",
+      "s2_float": 1.0,
+      "s2_net_M_dot_q": 6,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.7533562442637949,
+        "rho_10": 0.7673005058188787
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.16666666666666669,
+        "rho_10": 0.01666666666666667
+      },
+      "rho1_gs": 1.7533562442637949,
+      "rho1_w0_est": 0.16666666666666669,
+      "best_gs_in_rho_scan": 0.7673005058188787,
+      "best_w0_in_rho_scan": 0.01666666666666667,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 4,
+      "Q_PFV": "12",
+      "Q_PFV_float": 12.0,
+      "L_budget": "32",
+      "margin": "20",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/4",
+        "1/4",
+        "1/2"
+      ],
+      "M": [
+        2,
+        2,
+        -8
+      ],
+      "K_pub": [
+        -1,
+        -3,
+        2
+      ],
+      "mirror_volume_p": "1/16",
+      "mirror_volume_float": 0.0625,
+      "divisor_volumes_tau": [
+        "1/8",
+        "3/8",
+        "1/8"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": -6,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": -24,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.755393356971199,
+        "rho_10": 0.35846343661299956
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.3750000000000001,
+        "rho_10": 0.03750000000000002
+      },
+      "rho1_gs": 0.755393356971199,
+      "rho1_w0_est": 0.3750000000000001,
+      "best_gs_in_rho_scan": 0.35846343661299956,
+      "best_w0_in_rho_scan": 0.03750000000000002,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 5,
+      "Q_PFV": "12",
+      "Q_PFV_float": 12.0,
+      "L_budget": "32",
+      "margin": "20",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "3/4",
+        "1/4",
+        "1"
+      ],
+      "M": [
+        6,
+        -2,
+        4
+      ],
+      "K_pub": [
+        -1,
+        7,
+        -1
+      ],
+      "mirror_volume_p": "1/4",
+      "mirror_volume_float": 0.25,
+      "divisor_volumes_tau": [
+        "1/4",
+        "5/4",
+        "1/4"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": -2,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": -4,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.1330900354567985,
+        "rho_10": 0.42581937044407964
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.25000000000000006,
+        "rho_10": 0.025
+      },
+      "rho1_gs": 1.1330900354567985,
+      "rho1_w0_est": 0.25000000000000006,
+      "best_gs_in_rho_scan": 0.42581937044407964,
+      "best_w0_in_rho_scan": 0.025,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 6,
+      "Q_PFV": "12",
+      "Q_PFV_float": 12.0,
+      "L_budget": "32",
+      "margin": "20",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/4",
+        "1/4",
+        "1/2"
+      ],
+      "M": [
+        8,
+        -4,
+        4
+      ],
+      "K_pub": [
+        -1,
+        3,
+        -1
+      ],
+      "mirror_volume_p": "1/16",
+      "mirror_volume_float": 0.0625,
+      "divisor_volumes_tau": [
+        "1/8",
+        "3/8",
+        "1/8"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": 12,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": 48,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.755393356971199,
+        "rho_10": 0.35846343661299956
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.7500000000000002,
+        "rho_10": 0.07500000000000004
+      },
+      "rho1_gs": 0.755393356971199,
+      "rho1_w0_est": 0.7500000000000002,
+      "best_gs_in_rho_scan": 0.35846343661299956,
+      "best_w0_in_rho_scan": 0.07500000000000004,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 7,
+      "Q_PFV": "12",
+      "Q_PFV_float": 12.0,
+      "L_budget": "32",
+      "margin": "20",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/4",
+        "1/4",
+        "1/2"
+      ],
+      "M": [
+        10,
+        -2,
+        -4
+      ],
+      "K_pub": [
+        -2,
+        0,
+        1
+      ],
+      "mirror_volume_p": "1/16",
+      "mirror_volume_float": 0.0625,
+      "divisor_volumes_tau": [
+        "1/8",
+        "3/8",
+        "1/8"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": 6,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": 24,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.755393356971199,
+        "rho_10": 0.35846343661299956
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.3750000000000001,
+        "rho_10": 0.03750000000000002
+      },
+      "rho1_gs": 0.755393356971199,
+      "rho1_w0_est": 0.3750000000000001,
+      "best_gs_in_rho_scan": 0.35846343661299956,
+      "best_w0_in_rho_scan": 0.03750000000000002,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 8,
+      "Q_PFV": "12",
+      "Q_PFV_float": 12.0,
+      "L_budget": "32",
+      "margin": "20",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/8",
+        "1/8",
+        "1/2"
+      ],
+      "M": [
+        2,
+        2,
+        -16
+      ],
+      "K_pub": [
+        -1,
+        -3,
+        1
+      ],
+      "mirror_volume_p": "1/64",
+      "mirror_volume_float": 0.015625,
+      "divisor_volumes_tau": [
+        "1/16",
+        "3/16",
+        "1/32"
+      ],
+      "s1": "1/8",
+      "s1_float": 0.125,
+      "s1_net_M_dot_q": 4,
+      "s2": "1/4",
+      "s2_float": 0.25,
+      "s2_net_M_dot_q": 12,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.125,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.4383390610659487,
+        "rho_10": 0.19182512645471966
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.33333333333333337,
+        "rho_10": 0.03333333333333334
+      },
+      "rho1_gs": 0.4383390610659487,
+      "rho1_w0_est": 0.33333333333333337,
+      "best_gs_in_rho_scan": 0.19182512645471966,
+      "best_w0_in_rho_scan": 0.03333333333333334,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 9,
+      "Q_PFV": "14",
+      "Q_PFV_float": 14.0,
+      "L_budget": "32",
+      "margin": "18",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/2",
+        "1/2",
+        "1"
+      ],
+      "M": [
+        0,
+        2,
+        -6
+      ],
+      "K_pub": [
+        -1,
+        -5,
+        3
+      ],
+      "mirror_volume_p": "1/2",
+      "mirror_volume_float": 0.5,
+      "divisor_volumes_tau": [
+        "1/2",
+        "3/2",
+        "1/2"
+      ],
+      "s1": "1/2",
+      "s1_float": 0.5,
+      "s1_net_M_dot_q": -6,
+      "s2": "1",
+      "s2_float": 1.0,
+      "s2_net_M_dot_q": -24,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.510786713942398,
+        "rho_10": 0.7169268732259991
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.3750000000000001,
+        "rho_10": 0.03750000000000002
+      },
+      "rho1_gs": 1.510786713942398,
+      "rho1_w0_est": 0.3750000000000001,
+      "best_gs_in_rho_scan": 0.7169268732259991,
+      "best_w0_in_rho_scan": 0.03750000000000002,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 10,
+      "Q_PFV": "14",
+      "Q_PFV_float": 14.0,
+      "L_budget": "32",
+      "margin": "18",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/2",
+        "1",
+        "3"
+      ],
+      "M": [
+        4,
+        -2,
+        2
+      ],
+      "K_pub": [
+        -4,
+        5,
+        -1
+      ],
+      "mirror_volume_p": "9/2",
+      "mirror_volume_float": 4.5,
+      "divisor_volumes_tau": [
+        "3",
+        "15/2",
+        "3/2"
+      ],
+      "s1": "1/2",
+      "s1_float": 0.5,
+      "s1_net_M_dot_q": 4,
+      "s2": "1",
+      "s2_float": 1.0,
+      "s2_net_M_dot_q": 6,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 2.8596008673801268,
+        "rho_10": 0.9236725485348062
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.6666666666666666,
+        "rho_10": 0.06666666666666667
+      },
+      "rho1_gs": 2.8596008673801268,
+      "rho1_w0_est": 0.6666666666666666,
+      "best_gs_in_rho_scan": 0.9236725485348062,
+      "best_w0_in_rho_scan": 0.06666666666666667,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 11,
+      "Q_PFV": "14",
+      "Q_PFV_float": 14.0,
+      "L_budget": "32",
+      "margin": "18",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "2",
+        "1",
+        "3/2"
+      ],
+      "M": [
+        4,
+        -2,
+        2
+      ],
+      "K_pub": [
+        -1,
+        8,
+        -4
+      ],
+      "mirror_volume_p": "9/2",
+      "mirror_volume_float": 4.5,
+      "divisor_volumes_tau": [
+        "3/2",
+        "6",
+        "3"
+      ],
+      "s1": "1/2",
+      "s1_float": 0.5,
+      "s1_net_M_dot_q": 4,
+      "s2": "1",
+      "s2_float": 1.0,
+      "s2_net_M_dot_q": 6,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 2.8596008673801268,
+        "rho_10": 0.9236725485348062
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.6666666666666666,
+        "rho_10": 0.06666666666666667
+      },
+      "rho1_gs": 2.8596008673801268,
+      "rho1_w0_est": 0.6666666666666666,
+      "best_gs_in_rho_scan": 0.9236725485348062,
+      "best_w0_in_rho_scan": 0.06666666666666667,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 12,
+      "Q_PFV": "14",
+      "Q_PFV_float": 14.0,
+      "L_budget": "32",
+      "margin": "18",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1",
+        "1/2",
+        "3/2"
+      ],
+      "M": [
+        4,
+        -2,
+        4
+      ],
+      "K_pub": [
+        -1,
+        8,
+        -2
+      ],
+      "mirror_volume_p": "9/8",
+      "mirror_volume_float": 1.125,
+      "divisor_volumes_tau": [
+        "3/4",
+        "3",
+        "3/4"
+      ],
+      "s1": "1/2",
+      "s1_float": 0.5,
+      "s1_net_M_dot_q": -2,
+      "s2": "1",
+      "s2_float": 1.0,
+      "s2_net_M_dot_q": 6,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": true,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.7533562442637949,
+        "rho_10": 0.7673005058188787
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.16666666666666669,
+        "rho_10": 0.01666666666666667
+      },
+      "rho1_gs": 1.7533562442637949,
+      "rho1_w0_est": 0.16666666666666669,
+      "best_gs_in_rho_scan": 0.7673005058188787,
+      "best_w0_in_rho_scan": 0.01666666666666667,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 13,
+      "Q_PFV": "14",
+      "Q_PFV_float": 14.0,
+      "L_budget": "32",
+      "margin": "18",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1",
+        "1/2",
+        "3/2"
+      ],
+      "M": [
+        6,
+        -2,
+        2
+      ],
+      "K_pub": [
+        -2,
+        7,
+        -1
+      ],
+      "mirror_volume_p": "9/8",
+      "mirror_volume_float": 1.125,
+      "divisor_volumes_tau": [
+        "3/4",
+        "3",
+        "3/4"
+      ],
+      "s1": "1/2",
+      "s1_float": 0.5,
+      "s1_net_M_dot_q": -2,
+      "s2": "1",
+      "s2_float": 1.0,
+      "s2_net_M_dot_q": 6,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": true,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.7533562442637949,
+        "rho_10": 0.7673005058188787
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.16666666666666669,
+        "rho_10": 0.01666666666666667
+      },
+      "rho1_gs": 1.7533562442637949,
+      "rho1_w0_est": 0.16666666666666669,
+      "best_gs_in_rho_scan": 0.7673005058188787,
+      "best_w0_in_rho_scan": 0.01666666666666667,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 14,
+      "Q_PFV": "14",
+      "Q_PFV_float": 14.0,
+      "L_budget": "32",
+      "margin": "18",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/2",
+        "1/2",
+        "1"
+      ],
+      "M": [
+        8,
+        -2,
+        -2
+      ],
+      "K_pub": [
+        -3,
+        1,
+        1
+      ],
+      "mirror_volume_p": "1/2",
+      "mirror_volume_float": 0.5,
+      "divisor_volumes_tau": [
+        "1/2",
+        "3/2",
+        "1/2"
+      ],
+      "s1": "1/2",
+      "s1_float": 0.5,
+      "s1_net_M_dot_q": 6,
+      "s2": "1",
+      "s2_float": 1.0,
+      "s2_net_M_dot_q": 24,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.510786713942398,
+        "rho_10": 0.7169268732259991
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.3750000000000001,
+        "rho_10": 0.03750000000000002
+      },
+      "rho1_gs": 1.510786713942398,
+      "rho1_w0_est": 0.3750000000000001,
+      "best_gs_in_rho_scan": 0.7169268732259991,
+      "best_w0_in_rho_scan": 0.03750000000000002,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 15,
+      "Q_PFV": "14",
+      "Q_PFV_float": 14.0,
+      "L_budget": "32",
+      "margin": "18",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/2",
+        "1/4",
+        "3/2"
+      ],
+      "M": [
+        4,
+        -2,
+        8
+      ],
+      "K_pub": [
+        -1,
+        8,
+        -1
+      ],
+      "mirror_volume_p": "9/32",
+      "mirror_volume_float": 0.28125,
+      "divisor_volumes_tau": [
+        "3/8",
+        "3/2",
+        "3/16"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": -2,
+      "s2": "3/4",
+      "s2_float": 0.75,
+      "s2_net_M_dot_q": -4,
+      "s2_over_s1": "3",
+      "s1_over_delta_s": 0.5,
+      "cancelled_nonzero_shells_before_s2_count": 1,
+      "cancelled_nonzero_shells_before_s2": [
+        "1/2"
+      ],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.7533562442637949,
+        "rho_10": 0.7673005058188787
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.5443310539518175,
+        "rho_10": 0.1721325931647741
+      },
+      "rho1_gs": 1.7533562442637949,
+      "rho1_w0_est": 0.5443310539518175,
+      "best_gs_in_rho_scan": 0.7673005058188787,
+      "best_w0_in_rho_scan": 0.1721325931647741,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 16,
+      "Q_PFV": "14",
+      "Q_PFV_float": 14.0,
+      "L_budget": "32",
+      "margin": "18",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "5/4",
+        "1/4",
+        "3/4"
+      ],
+      "M": [
+        10,
+        -2,
+        2
+      ],
+      "K_pub": [
+        -1,
+        8,
+        -1
+      ],
+      "mirror_volume_p": "9/32",
+      "mirror_volume_float": 0.28125,
+      "divisor_volumes_tau": [
+        "3/16",
+        "21/16",
+        "3/8"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": -2,
+      "s2": "3/4",
+      "s2_float": 0.75,
+      "s2_net_M_dot_q": -4,
+      "s2_over_s1": "3",
+      "s1_over_delta_s": 0.5,
+      "cancelled_nonzero_shells_before_s2_count": 1,
+      "cancelled_nonzero_shells_before_s2": [
+        "1/2"
+      ],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.7533562442637949,
+        "rho_10": 0.7673005058188787
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.5443310539518175,
+        "rho_10": 0.1721325931647741
+      },
+      "rho1_gs": 1.7533562442637949,
+      "rho1_w0_est": 0.5443310539518175,
+      "best_gs_in_rho_scan": 0.7673005058188787,
+      "best_w0_in_rho_scan": 0.1721325931647741,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 17,
+      "Q_PFV": "18",
+      "Q_PFV_float": 18.0,
+      "L_budget": "32",
+      "margin": "14",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/2",
+        "1/4",
+        "1/2"
+      ],
+      "M": [
+        4,
+        2,
+        -8
+      ],
+      "K_pub": [
+        -1,
+        -4,
+        3
+      ],
+      "mirror_volume_p": "3/32",
+      "mirror_volume_float": 0.09375,
+      "divisor_volumes_tau": [
+        "1/8",
+        "1/2",
+        "3/16"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": -8,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": -20,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.9759906329155857,
+        "rho_10": 0.40153044207954064
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.8,
+        "rho_10": 0.08000000000000004
+      },
+      "rho1_gs": 0.9759906329155857,
+      "rho1_w0_est": 0.8,
+      "best_gs_in_rho_scan": 0.40153044207954064,
+      "best_w0_in_rho_scan": 0.08000000000000004,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 18,
+      "Q_PFV": "18",
+      "Q_PFV_float": 18.0,
+      "L_budget": "32",
+      "margin": "14",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/4",
+        "1/4",
+        "3/4"
+      ],
+      "M": [
+        10,
+        -2,
+        -6
+      ],
+      "K_pub": [
+        -3,
+        0,
+        1
+      ],
+      "mirror_volume_p": "3/32",
+      "mirror_volume_float": 0.09375,
+      "divisor_volumes_tau": [
+        "3/16",
+        "9/16",
+        "1/8"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": 8,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": 20,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.9759906329155857,
+        "rho_10": 0.40153044207954064
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.8,
+        "rho_10": 0.08000000000000004
+      },
+      "rho1_gs": 0.9759906329155857,
+      "rho1_w0_est": 0.8,
+      "best_gs_in_rho_scan": 0.40153044207954064,
+      "best_w0_in_rho_scan": 0.08000000000000004,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 19,
+      "Q_PFV": "18",
+      "Q_PFV_float": 18.0,
+      "L_budget": "32",
+      "margin": "14",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/3",
+        "1/6",
+        "1/2"
+      ],
+      "M": [
+        4,
+        2,
+        -12
+      ],
+      "K_pub": [
+        -1,
+        -4,
+        2
+      ],
+      "mirror_volume_p": "1/24",
+      "mirror_volume_float": 0.041666666666666664,
+      "divisor_volumes_tau": [
+        "1/12",
+        "1/3",
+        "1/12"
+      ],
+      "s1": "1/6",
+      "s1_float": 0.16666666666666666,
+      "s1_net_M_dot_q": 2,
+      "s2": "1/3",
+      "s2_float": 0.3333333333333333,
+      "s2_net_M_dot_q": -6,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": true,
+      "delta_s": 0.16666666666666666,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.5844520814212649,
+        "rho_10": 0.25576683527295957
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.16666666666666669,
+        "rho_10": 0.01666666666666667
+      },
+      "rho1_gs": 0.5844520814212649,
+      "rho1_w0_est": 0.16666666666666669,
+      "best_gs_in_rho_scan": 0.25576683527295957,
+      "best_w0_in_rho_scan": 0.01666666666666667,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 20,
+      "Q_PFV": "18",
+      "Q_PFV_float": 18.0,
+      "L_budget": "32",
+      "margin": "14",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "2/3",
+        "1/3",
+        "1/2"
+      ],
+      "M": [
+        4,
+        2,
+        -6
+      ],
+      "K_pub": [
+        -1,
+        -4,
+        4
+      ],
+      "mirror_volume_p": "1/6",
+      "mirror_volume_float": 0.16666666666666666,
+      "divisor_volumes_tau": [
+        "1/6",
+        "2/3",
+        "1/3"
+      ],
+      "s1": "1/6",
+      "s1_float": 0.16666666666666666,
+      "s1_net_M_dot_q": -8,
+      "s2": "1/3",
+      "s2_float": 0.3333333333333333,
+      "s2_net_M_dot_q": -14,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.16666666666666666,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.8359103657528568,
+        "rho_10": 0.2945415000403374
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.142857142857143,
+        "rho_10": 0.11428571428571431
+      },
+      "rho1_gs": 0.8359103657528568,
+      "rho1_w0_est": 1.142857142857143,
+      "best_gs_in_rho_scan": 0.2945415000403374,
+      "best_w0_in_rho_scan": 0.11428571428571431,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 21,
+      "Q_PFV": "18",
+      "Q_PFV_float": 18.0,
+      "L_budget": "32",
+      "margin": "14",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/6",
+        "1/3",
+        "1"
+      ],
+      "M": [
+        8,
+        -2,
+        -6
+      ],
+      "K_pub": [
+        -4,
+        -1,
+        1
+      ],
+      "mirror_volume_p": "1/6",
+      "mirror_volume_float": 0.16666666666666666,
+      "divisor_volumes_tau": [
+        "1/3",
+        "5/6",
+        "1/6"
+      ],
+      "s1": "1/6",
+      "s1_float": 0.16666666666666666,
+      "s1_net_M_dot_q": 8,
+      "s2": "1/3",
+      "s2_float": 0.3333333333333333,
+      "s2_net_M_dot_q": 14,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.16666666666666666,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.8359103657528568,
+        "rho_10": 0.2945415000403374
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.142857142857143,
+        "rho_10": 0.11428571428571431
+      },
+      "rho1_gs": 0.8359103657528568,
+      "rho1_w0_est": 1.142857142857143,
+      "best_gs_in_rho_scan": 0.2945415000403374,
+      "best_w0_in_rho_scan": 0.11428571428571431,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 22,
+      "Q_PFV": "18",
+      "Q_PFV_float": 18.0,
+      "L_budget": "32",
+      "margin": "14",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/3",
+        "1/6",
+        "1/2"
+      ],
+      "M": [
+        10,
+        -4,
+        6
+      ],
+      "K_pub": [
+        -1,
+        5,
+        -1
+      ],
+      "mirror_volume_p": "1/24",
+      "mirror_volume_float": 0.041666666666666664,
+      "divisor_volumes_tau": [
+        "1/12",
+        "1/3",
+        "1/12"
+      ],
+      "s1": "1/6",
+      "s1_float": 0.16666666666666666,
+      "s1_net_M_dot_q": -4,
+      "s2": "1/3",
+      "s2_float": 0.3333333333333333,
+      "s2_net_M_dot_q": 12,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": true,
+      "delta_s": 0.16666666666666666,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.5844520814212649,
+        "rho_10": 0.25576683527295957
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.33333333333333337,
+        "rho_10": 0.03333333333333334
+      },
+      "rho1_gs": 0.5844520814212649,
+      "rho1_w0_est": 0.33333333333333337,
+      "best_gs_in_rho_scan": 0.25576683527295957,
+      "best_w0_in_rho_scan": 0.03333333333333334,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 23,
+      "Q_PFV": "18",
+      "Q_PFV_float": 18.0,
+      "L_budget": "32",
+      "margin": "14",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/6",
+        "1/6",
+        "1/3"
+      ],
+      "M": [
+        12,
+        -6,
+        6
+      ],
+      "K_pub": [
+        -1,
+        3,
+        -1
+      ],
+      "mirror_volume_p": "1/54",
+      "mirror_volume_float": 0.018518518518518517,
+      "divisor_volumes_tau": [
+        "1/18",
+        "1/6",
+        "1/18"
+      ],
+      "s1": "1/6",
+      "s1_float": 0.16666666666666666,
+      "s1_net_M_dot_q": 18,
+      "s2": "1/3",
+      "s2_float": 0.3333333333333333,
+      "s2_net_M_dot_q": 72,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.16666666666666666,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.5035955713141327,
+        "rho_10": 0.23897562440866635
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.1250000000000002,
+        "rho_10": 0.11250000000000006
+      },
+      "rho1_gs": 0.5035955713141327,
+      "rho1_w0_est": 1.1250000000000002,
+      "best_gs_in_rho_scan": 0.23897562440866635,
+      "best_w0_in_rho_scan": 0.11250000000000006,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 24,
+      "Q_PFV": "18",
+      "Q_PFV_float": 18.0,
+      "L_budget": "32",
+      "margin": "14",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/3",
+        "1/6",
+        "1/2"
+      ],
+      "M": [
+        14,
+        -2,
+        -6
+      ],
+      "K_pub": [
+        -2,
+        1,
+        1
+      ],
+      "mirror_volume_p": "1/24",
+      "mirror_volume_float": 0.041666666666666664,
+      "divisor_volumes_tau": [
+        "1/12",
+        "1/3",
+        "1/12"
+      ],
+      "s1": "1/6",
+      "s1_float": 0.16666666666666666,
+      "s1_net_M_dot_q": -2,
+      "s2": "1/3",
+      "s2_float": 0.3333333333333333,
+      "s2_net_M_dot_q": 6,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": true,
+      "delta_s": 0.16666666666666666,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.5844520814212649,
+        "rho_10": 0.25576683527295957
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.16666666666666669,
+        "rho_10": 0.01666666666666667
+      },
+      "rho1_gs": 0.5844520814212649,
+      "rho1_w0_est": 0.16666666666666669,
+      "best_gs_in_rho_scan": 0.25576683527295957,
+      "best_w0_in_rho_scan": 0.01666666666666667,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 25,
+      "Q_PFV": "18",
+      "Q_PFV_float": 18.0,
+      "L_budget": "32",
+      "margin": "14",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/12",
+        "1/6",
+        "1/4"
+      ],
+      "M": [
+        14,
+        -8,
+        6
+      ],
+      "K_pub": [
+        -1,
+        2,
+        -1
+      ],
+      "mirror_volume_p": "1/96",
+      "mirror_volume_float": 0.010416666666666666,
+      "divisor_volumes_tau": [
+        "1/24",
+        "5/48",
+        "1/24"
+      ],
+      "s1": "1/12",
+      "s1_float": 0.08333333333333333,
+      "s1_net_M_dot_q": 28,
+      "s2": "1/6",
+      "s2_float": 0.16666666666666666,
+      "s2_net_M_dot_q": 76,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.08333333333333333,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.30951480797472086,
+        "rho_10": 0.13108776867837876
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 2.578947368421053,
+        "rho_10": 0.2578947368421054
+      },
+      "rho1_gs": 0.30951480797472086,
+      "rho1_w0_est": 2.578947368421053,
+      "best_gs_in_rho_scan": 0.13108776867837876,
+      "best_w0_in_rho_scan": 0.2578947368421054,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 26,
+      "Q_PFV": "24",
+      "Q_PFV_float": 24.0,
+      "L_budget": "32",
+      "margin": "8",
+      "all_even_M": true,
+      "all_even_K": true,
+      "all_even_both": true,
+      "fw_torsion_class": "ALL_EVEN_TOR_SAFE",
+      "p": [
+        "1/2",
+        "1/2",
+        "1"
+      ],
+      "M": [
+        2,
+        2,
+        -8
+      ],
+      "K_pub": [
+        -2,
+        -6,
+        4
+      ],
+      "mirror_volume_p": "1/2",
+      "mirror_volume_float": 0.5,
+      "divisor_volumes_tau": [
+        "1/2",
+        "3/2",
+        "1/2"
+      ],
+      "s1": "1/2",
+      "s1_float": 0.5,
+      "s1_net_M_dot_q": -6,
+      "s2": "1",
+      "s2_float": 1.0,
+      "s2_net_M_dot_q": -24,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.510786713942398,
+        "rho_10": 0.7169268732259991
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.3750000000000001,
+        "rho_10": 0.03750000000000002
+      },
+      "rho1_gs": 1.510786713942398,
+      "rho1_w0_est": 0.3750000000000001,
+      "best_gs_in_rho_scan": 0.7169268732259991,
+      "best_w0_in_rho_scan": 0.03750000000000002,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 27,
+      "Q_PFV": "24",
+      "Q_PFV_float": 24.0,
+      "L_budget": "32",
+      "margin": "8",
+      "all_even_M": true,
+      "all_even_K": true,
+      "all_even_both": true,
+      "fw_torsion_class": "ALL_EVEN_TOR_SAFE",
+      "p": [
+        "1/2",
+        "1/2",
+        "1"
+      ],
+      "M": [
+        8,
+        -4,
+        4
+      ],
+      "K_pub": [
+        -2,
+        6,
+        -2
+      ],
+      "mirror_volume_p": "1/2",
+      "mirror_volume_float": 0.5,
+      "divisor_volumes_tau": [
+        "1/2",
+        "3/2",
+        "1/2"
+      ],
+      "s1": "1/2",
+      "s1_float": 0.5,
+      "s1_net_M_dot_q": 12,
+      "s2": "1",
+      "s2_float": 1.0,
+      "s2_net_M_dot_q": 48,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.510786713942398,
+        "rho_10": 0.7169268732259991
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.7500000000000002,
+        "rho_10": 0.07500000000000004
+      },
+      "rho1_gs": 1.510786713942398,
+      "rho1_w0_est": 0.7500000000000002,
+      "best_gs_in_rho_scan": 0.7169268732259991,
+      "best_w0_in_rho_scan": 0.07500000000000004,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 28,
+      "Q_PFV": "24",
+      "Q_PFV_float": 24.0,
+      "L_budget": "32",
+      "margin": "8",
+      "all_even_M": true,
+      "all_even_K": true,
+      "all_even_both": true,
+      "fw_torsion_class": "ALL_EVEN_TOR_SAFE",
+      "p": [
+        "1/2",
+        "1/2",
+        "1"
+      ],
+      "M": [
+        10,
+        -2,
+        -4
+      ],
+      "K_pub": [
+        -4,
+        0,
+        2
+      ],
+      "mirror_volume_p": "1/2",
+      "mirror_volume_float": 0.5,
+      "divisor_volumes_tau": [
+        "1/2",
+        "3/2",
+        "1/2"
+      ],
+      "s1": "1/2",
+      "s1_float": 0.5,
+      "s1_net_M_dot_q": 6,
+      "s2": "1",
+      "s2_float": 1.0,
+      "s2_net_M_dot_q": 24,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.510786713942398,
+        "rho_10": 0.7169268732259991
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.3750000000000001,
+        "rho_10": 0.03750000000000002
+      },
+      "rho1_gs": 1.510786713942398,
+      "rho1_w0_est": 0.3750000000000001,
+      "best_gs_in_rho_scan": 0.7169268732259991,
+      "best_w0_in_rho_scan": 0.03750000000000002,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 29,
+      "Q_PFV": "24",
+      "Q_PFV_float": 24.0,
+      "L_budget": "32",
+      "margin": "8",
+      "all_even_M": true,
+      "all_even_K": true,
+      "all_even_both": true,
+      "fw_torsion_class": "ALL_EVEN_TOR_SAFE",
+      "p": [
+        "1/4",
+        "1/4",
+        "1"
+      ],
+      "M": [
+        2,
+        2,
+        -16
+      ],
+      "K_pub": [
+        -2,
+        -6,
+        2
+      ],
+      "mirror_volume_p": "1/8",
+      "mirror_volume_float": 0.125,
+      "divisor_volumes_tau": [
+        "1/4",
+        "3/4",
+        "1/8"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": 4,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": 12,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.8766781221318974,
+        "rho_10": 0.3836502529094393
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.33333333333333337,
+        "rho_10": 0.03333333333333334
+      },
+      "rho1_gs": 0.8766781221318974,
+      "rho1_w0_est": 0.33333333333333337,
+      "best_gs_in_rho_scan": 0.3836502529094393,
+      "best_w0_in_rho_scan": 0.03333333333333334,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 30,
+      "Q_PFV": "24",
+      "Q_PFV_float": 24.0,
+      "L_budget": "32",
+      "margin": "8",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "3/4",
+        "1/4",
+        "1/2"
+      ],
+      "M": [
+        6,
+        2,
+        -8
+      ],
+      "K_pub": [
+        -1,
+        -5,
+        4
+      ],
+      "mirror_volume_p": "1/8",
+      "mirror_volume_float": 0.125,
+      "divisor_volumes_tau": [
+        "1/8",
+        "5/8",
+        "1/4"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": -8,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": -24,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.8766781221318974,
+        "rho_10": 0.3836502529094393
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.6666666666666667,
+        "rho_10": 0.06666666666666668
+      },
+      "rho1_gs": 0.8766781221318974,
+      "rho1_w0_est": 0.6666666666666667,
+      "best_gs_in_rho_scan": 0.3836502529094393,
+      "best_w0_in_rho_scan": 0.06666666666666668,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 31,
+      "Q_PFV": "24",
+      "Q_PFV_float": 24.0,
+      "L_budget": "32",
+      "margin": "8",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/4",
+        "1/4",
+        "1"
+      ],
+      "M": [
+        8,
+        -4,
+        8
+      ],
+      "K_pub": [
+        -2,
+        6,
+        -1
+      ],
+      "mirror_volume_p": "1/8",
+      "mirror_volume_float": 0.125,
+      "divisor_volumes_tau": [
+        "1/4",
+        "3/4",
+        "1/8"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": 4,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": 12,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.8766781221318974,
+        "rho_10": 0.3836502529094393
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.33333333333333337,
+        "rho_10": 0.03333333333333334
+      },
+      "rho1_gs": 0.8766781221318974,
+      "rho1_w0_est": 0.33333333333333337,
+      "best_gs_in_rho_scan": 0.3836502529094393,
+      "best_w0_in_rho_scan": 0.03333333333333334,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 32,
+      "Q_PFV": "24",
+      "Q_PFV_float": 24.0,
+      "L_budget": "32",
+      "margin": "8",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/4",
+        "1/4",
+        "1"
+      ],
+      "M": [
+        10,
+        -2,
+        -8
+      ],
+      "K_pub": [
+        -4,
+        0,
+        1
+      ],
+      "mirror_volume_p": "1/8",
+      "mirror_volume_float": 0.125,
+      "divisor_volumes_tau": [
+        "1/4",
+        "3/4",
+        "1/8"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": 8,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": 24,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.8766781221318974,
+        "rho_10": 0.3836502529094393
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.6666666666666667,
+        "rho_10": 0.06666666666666668
+      },
+      "rho1_gs": 0.8766781221318974,
+      "rho1_w0_est": 0.6666666666666667,
+      "best_gs_in_rho_scan": 0.3836502529094393,
+      "best_w0_in_rho_scan": 0.06666666666666668,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 33,
+      "Q_PFV": "24",
+      "Q_PFV_float": 24.0,
+      "L_budget": "32",
+      "margin": "8",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "3/4",
+        "1/4",
+        "1/2"
+      ],
+      "M": [
+        12,
+        -4,
+        4
+      ],
+      "K_pub": [
+        -1,
+        7,
+        -2
+      ],
+      "mirror_volume_p": "1/8",
+      "mirror_volume_float": 0.125,
+      "divisor_volumes_tau": [
+        "1/8",
+        "5/8",
+        "1/4"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": 4,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": 12,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.8766781221318974,
+        "rho_10": 0.3836502529094393
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.33333333333333337,
+        "rho_10": 0.03333333333333334
+      },
+      "rho1_gs": 0.8766781221318974,
+      "rho1_w0_est": 0.33333333333333337,
+      "best_gs_in_rho_scan": 0.3836502529094393,
+      "best_w0_in_rho_scan": 0.03333333333333334,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 34,
+      "Q_PFV": "24",
+      "Q_PFV_float": 24.0,
+      "L_budget": "32",
+      "margin": "8",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/8",
+        "1/8",
+        "1/4"
+      ],
+      "M": [
+        4,
+        4,
+        -16
+      ],
+      "K_pub": [
+        -1,
+        -3,
+        2
+      ],
+      "mirror_volume_p": "1/128",
+      "mirror_volume_float": 0.0078125,
+      "divisor_volumes_tau": [
+        "1/32",
+        "3/32",
+        "1/32"
+      ],
+      "s1": "1/8",
+      "s1_float": 0.125,
+      "s1_net_M_dot_q": -12,
+      "s2": "1/4",
+      "s2_float": 0.25,
+      "s2_net_M_dot_q": -48,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.125,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.3776966784855995,
+        "rho_10": 0.17923171830649978
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.7500000000000002,
+        "rho_10": 0.07500000000000004
+      },
+      "rho1_gs": 0.3776966784855995,
+      "rho1_w0_est": 0.7500000000000002,
+      "best_gs_in_rho_scan": 0.17923171830649978,
+      "best_w0_in_rho_scan": 0.07500000000000004,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 35,
+      "Q_PFV": "24",
+      "Q_PFV_float": 24.0,
+      "L_budget": "32",
+      "margin": "8",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "3/8",
+        "1/8",
+        "1/2"
+      ],
+      "M": [
+        6,
+        2,
+        -16
+      ],
+      "K_pub": [
+        -1,
+        -5,
+        2
+      ],
+      "mirror_volume_p": "1/32",
+      "mirror_volume_float": 0.03125,
+      "divisor_volumes_tau": [
+        "1/16",
+        "5/16",
+        "1/16"
+      ],
+      "s1": "1/8",
+      "s1_float": 0.125,
+      "s1_net_M_dot_q": 2,
+      "s2": "1/4",
+      "s2_float": 0.25,
+      "s2_net_M_dot_q": 4,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.125,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.5665450177283993,
+        "rho_10": 0.21290968522203982
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.25000000000000006,
+        "rho_10": 0.025
+      },
+      "rho1_gs": 0.5665450177283993,
+      "rho1_w0_est": 0.25000000000000006,
+      "best_gs_in_rho_scan": 0.21290968522203982,
+      "best_w0_in_rho_scan": 0.025,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 36,
+      "Q_PFV": "24",
+      "Q_PFV_float": 24.0,
+      "L_budget": "32",
+      "margin": "8",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "3/8",
+        "1/8",
+        "1/2"
+      ],
+      "M": [
+        12,
+        -4,
+        8
+      ],
+      "K_pub": [
+        -1,
+        7,
+        -1
+      ],
+      "mirror_volume_p": "1/32",
+      "mirror_volume_float": 0.03125,
+      "divisor_volumes_tau": [
+        "1/16",
+        "5/16",
+        "1/16"
+      ],
+      "s1": "1/8",
+      "s1_float": 0.125,
+      "s1_net_M_dot_q": -4,
+      "s2": "1/4",
+      "s2_float": 0.25,
+      "s2_net_M_dot_q": -8,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.125,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.5665450177283993,
+        "rho_10": 0.21290968522203982
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.5000000000000001,
+        "rho_10": 0.05
+      },
+      "rho1_gs": 0.5665450177283993,
+      "rho1_w0_est": 0.5000000000000001,
+      "best_gs_in_rho_scan": 0.21290968522203982,
+      "best_w0_in_rho_scan": 0.05,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 37,
+      "Q_PFV": "24",
+      "Q_PFV_float": 24.0,
+      "L_budget": "32",
+      "margin": "8",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/8",
+        "1/8",
+        "1/4"
+      ],
+      "M": [
+        16,
+        -8,
+        8
+      ],
+      "K_pub": [
+        -1,
+        3,
+        -1
+      ],
+      "mirror_volume_p": "1/128",
+      "mirror_volume_float": 0.0078125,
+      "divisor_volumes_tau": [
+        "1/32",
+        "3/32",
+        "1/32"
+      ],
+      "s1": "1/8",
+      "s1_float": 0.125,
+      "s1_net_M_dot_q": 24,
+      "s2": "1/4",
+      "s2_float": 0.25,
+      "s2_net_M_dot_q": 96,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.125,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.3776966784855995,
+        "rho_10": 0.17923171830649978
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.5000000000000004,
+        "rho_10": 0.15000000000000008
+      },
+      "rho1_gs": 0.3776966784855995,
+      "rho1_w0_est": 1.5000000000000004,
+      "best_gs_in_rho_scan": 0.17923171830649978,
+      "best_w0_in_rho_scan": 0.15000000000000008,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 38,
+      "Q_PFV": "26",
+      "Q_PFV_float": 26.0,
+      "L_budget": "32",
+      "margin": "6",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/2",
+        "1/2",
+        "1"
+      ],
+      "M": [
+        6,
+        -4,
+        6
+      ],
+      "K_pub": [
+        -1,
+        7,
+        -3
+      ],
+      "mirror_volume_p": "1/2",
+      "mirror_volume_float": 0.5,
+      "divisor_volumes_tau": [
+        "1/2",
+        "3/2",
+        "1/2"
+      ],
+      "s1": "1/2",
+      "s1_float": 0.5,
+      "s1_net_M_dot_q": 12,
+      "s2": "1",
+      "s2_float": 1.0,
+      "s2_net_M_dot_q": 48,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.510786713942398,
+        "rho_10": 0.7169268732259991
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.7500000000000002,
+        "rho_10": 0.07500000000000004
+      },
+      "rho1_gs": 1.510786713942398,
+      "rho1_w0_est": 0.7500000000000002,
+      "best_gs_in_rho_scan": 0.7169268732259991,
+      "best_w0_in_rho_scan": 0.07500000000000004,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 39,
+      "Q_PFV": "26",
+      "Q_PFV_float": 26.0,
+      "L_budget": "32",
+      "margin": "6",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/2",
+        "1",
+        "3"
+      ],
+      "M": [
+        6,
+        -2,
+        -2
+      ],
+      "K_pub": [
+        -8,
+        1,
+        1
+      ],
+      "mirror_volume_p": "9/2",
+      "mirror_volume_float": 4.5,
+      "divisor_volumes_tau": [
+        "3",
+        "15/2",
+        "3/2"
+      ],
+      "s1": "1/2",
+      "s1_float": 0.5,
+      "s1_net_M_dot_q": 6,
+      "s2": "1",
+      "s2_float": 1.0,
+      "s2_net_M_dot_q": 10,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 2.609355163423866,
+        "rho_10": 0.8959192306480589
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.8999999999999999,
+        "rho_10": 0.08999999999999998
+      },
+      "rho1_gs": 2.609355163423866,
+      "rho1_w0_est": 0.8999999999999999,
+      "best_gs_in_rho_scan": 0.8959192306480589,
+      "best_w0_in_rho_scan": 0.08999999999999998,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 40,
+      "Q_PFV": "26",
+      "Q_PFV_float": 26.0,
+      "L_budget": "32",
+      "margin": "6",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/2",
+        "1/2",
+        "1"
+      ],
+      "M": [
+        10,
+        -4,
+        2
+      ],
+      "K_pub": [
+        -3,
+        5,
+        -1
+      ],
+      "mirror_volume_p": "1/2",
+      "mirror_volume_float": 0.5,
+      "divisor_volumes_tau": [
+        "1/2",
+        "3/2",
+        "1/2"
+      ],
+      "s1": "1/2",
+      "s1_float": 0.5,
+      "s1_net_M_dot_q": 12,
+      "s2": "1",
+      "s2_float": 1.0,
+      "s2_net_M_dot_q": 48,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.510786713942398,
+        "rho_10": 0.7169268732259991
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.7500000000000002,
+        "rho_10": 0.07500000000000004
+      },
+      "rho1_gs": 1.510786713942398,
+      "rho1_w0_est": 0.7500000000000002,
+      "best_gs_in_rho_scan": 0.7169268732259991,
+      "best_w0_in_rho_scan": 0.07500000000000004,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 41,
+      "Q_PFV": "26",
+      "Q_PFV_float": 26.0,
+      "L_budget": "32",
+      "margin": "6",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1",
+        "1/2",
+        "3/2"
+      ],
+      "M": [
+        10,
+        -2,
+        -2
+      ],
+      "K_pub": [
+        -4,
+        5,
+        1
+      ],
+      "mirror_volume_p": "9/8",
+      "mirror_volume_float": 1.125,
+      "divisor_volumes_tau": [
+        "3/4",
+        "3",
+        "3/4"
+      ],
+      "s1": "1/2",
+      "s1_float": 0.5,
+      "s1_net_M_dot_q": -2,
+      "s2": "1",
+      "s2_float": 1.0,
+      "s2_net_M_dot_q": 6,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": true,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.7533562442637949,
+        "rho_10": 0.7673005058188787
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.16666666666666669,
+        "rho_10": 0.01666666666666667
+      },
+      "rho1_gs": 1.7533562442637949,
+      "rho1_w0_est": 0.16666666666666669,
+      "best_gs_in_rho_scan": 0.7673005058188787,
+      "best_w0_in_rho_scan": 0.01666666666666667,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 42,
+      "Q_PFV": "26",
+      "Q_PFV_float": 26.0,
+      "L_budget": "32",
+      "margin": "6",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/6",
+        "1/12",
+        "1/6"
+      ],
+      "M": [
+        16,
+        2,
+        -16
+      ],
+      "K_pub": [
+        -1,
+        -2,
+        2
+      ],
+      "mirror_volume_p": "1/288",
+      "mirror_volume_float": 0.003472222222222222,
+      "divisor_volumes_tau": [
+        "1/72",
+        "1/18",
+        "1/48"
+      ],
+      "s1": "1/12",
+      "s1_float": 0.08333333333333333,
+      "s1_net_M_dot_q": -16,
+      "s2": "1/6",
+      "s2_float": 0.16666666666666666,
+      "s2_net_M_dot_q": -32,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.08333333333333333,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.37769667848559946,
+        "rho_10": 0.14193979014802655
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 2.0,
+        "rho_10": 0.2
+      },
+      "rho1_gs": 0.37769667848559946,
+      "rho1_w0_est": 2.0,
+      "best_gs_in_rho_scan": 0.14193979014802655,
+      "best_w0_in_rho_scan": 0.2,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 43,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": true,
+      "all_even_both": true,
+      "fw_torsion_class": "ALL_EVEN_TOR_SAFE",
+      "p": [
+        "1",
+        "1",
+        "2"
+      ],
+      "M": [
+        8,
+        -2,
+        -2
+      ],
+      "K_pub": [
+        -6,
+        2,
+        2
+      ],
+      "mirror_volume_p": "4",
+      "mirror_volume_float": 4.0,
+      "divisor_volumes_tau": [
+        "2",
+        "6",
+        "2"
+      ],
+      "s1": "1",
+      "s1_float": 1.0,
+      "s1_net_M_dot_q": 6,
+      "s2": "2",
+      "s2_float": 2.0,
+      "s2_net_M_dot_q": 24,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 1.0,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 3.021573427884796,
+        "rho_10": 1.4338537464519983
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.3750000000000001,
+        "rho_10": 0.03750000000000002
+      },
+      "rho1_gs": 3.021573427884796,
+      "rho1_w0_est": 0.3750000000000001,
+      "best_gs_in_rho_scan": 1.4338537464519983,
+      "best_w0_in_rho_scan": 0.03750000000000002,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 44,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/2",
+        "1",
+        "3/2"
+      ],
+      "M": [
+        6,
+        -4,
+        4
+      ],
+      "K_pub": [
+        -2,
+        7,
+        -4
+      ],
+      "mirror_volume_p": "9/4",
+      "mirror_volume_float": 2.25,
+      "divisor_volumes_tau": [
+        "3/2",
+        "15/4",
+        "3/2"
+      ],
+      "s1": "1/2",
+      "s1_float": 0.5,
+      "s1_net_M_dot_q": 14,
+      "s2": "1",
+      "s2_float": 1.0,
+      "s2_net_M_dot_q": 38,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.8570888478483252,
+        "rho_10": 0.7865266120702725
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.2894736842105265,
+        "rho_10": 0.12894736842105256
+      },
+      "rho1_gs": 1.8570888478483252,
+      "rho1_w0_est": 1.2894736842105265,
+      "best_gs_in_rho_scan": 0.7865266120702725,
+      "best_w0_in_rho_scan": 0.12894736842105256,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 45,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/2",
+        "1",
+        "3/2"
+      ],
+      "M": [
+        8,
+        -4,
+        2
+      ],
+      "K_pub": [
+        -4,
+        5,
+        -2
+      ],
+      "mirror_volume_p": "9/4",
+      "mirror_volume_float": 2.25,
+      "divisor_volumes_tau": [
+        "3/2",
+        "15/4",
+        "3/2"
+      ],
+      "s1": "1/2",
+      "s1_float": 0.5,
+      "s1_net_M_dot_q": 14,
+      "s2": "1",
+      "s2_float": 1.0,
+      "s2_net_M_dot_q": 38,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.8570888478483252,
+        "rho_10": 0.7865266120702725
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.2894736842105265,
+        "rho_10": 0.12894736842105256
+      },
+      "rho1_gs": 1.8570888478483252,
+      "rho1_w0_est": 1.2894736842105265,
+      "best_gs_in_rho_scan": 0.7865266120702725,
+      "best_w0_in_rho_scan": 0.12894736842105256,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 46,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/2",
+        "1/2",
+        "2"
+      ],
+      "M": [
+        8,
+        -2,
+        -4
+      ],
+      "K_pub": [
+        -6,
+        2,
+        1
+      ],
+      "mirror_volume_p": "1",
+      "mirror_volume_float": 1.0,
+      "divisor_volumes_tau": [
+        "1",
+        "3",
+        "1/2"
+      ],
+      "s1": "1/2",
+      "s1_float": 0.5,
+      "s1_net_M_dot_q": 6,
+      "s2": "1",
+      "s2_float": 1.0,
+      "s2_net_M_dot_q": 18,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.7533562442637949,
+        "rho_10": 0.7673005058188787
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.5,
+        "rho_10": 0.05000000000000001
+      },
+      "rho1_gs": 1.7533562442637949,
+      "rho1_w0_est": 0.5,
+      "best_gs_in_rho_scan": 0.7673005058188787,
+      "best_w0_in_rho_scan": 0.05000000000000001,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 47,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "3/2",
+        "1/2",
+        "1"
+      ],
+      "M": [
+        14,
+        -2,
+        -2
+      ],
+      "K_pub": [
+        -3,
+        5,
+        2
+      ],
+      "mirror_volume_p": "1",
+      "mirror_volume_float": 1.0,
+      "divisor_volumes_tau": [
+        "1/2",
+        "5/2",
+        "1"
+      ],
+      "s1": "1/2",
+      "s1_float": 0.5,
+      "s1_net_M_dot_q": -2,
+      "s2": "1",
+      "s2_float": 1.0,
+      "s2_net_M_dot_q": -6,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.5,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.7533562442637949,
+        "rho_10": 0.7673005058188787
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.16666666666666669,
+        "rho_10": 0.01666666666666667
+      },
+      "rho1_gs": 1.7533562442637949,
+      "rho1_w0_est": 0.16666666666666669,
+      "best_gs_in_rho_scan": 0.7673005058188787,
+      "best_w0_in_rho_scan": 0.01666666666666667,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 48,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/4",
+        "1/4",
+        "1/2"
+      ],
+      "M": [
+        0,
+        4,
+        -12
+      ],
+      "K_pub": [
+        -1,
+        -5,
+        3
+      ],
+      "mirror_volume_p": "1/16",
+      "mirror_volume_float": 0.0625,
+      "divisor_volumes_tau": [
+        "1/8",
+        "3/8",
+        "1/8"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": -12,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": -48,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.755393356971199,
+        "rho_10": 0.35846343661299956
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.7500000000000002,
+        "rho_10": 0.07500000000000004
+      },
+      "rho1_gs": 0.755393356971199,
+      "rho1_w0_est": 0.7500000000000002,
+      "best_gs_in_rho_scan": 0.35846343661299956,
+      "best_w0_in_rho_scan": 0.07500000000000004,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 49,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/4",
+        "1/2",
+        "3/2"
+      ],
+      "M": [
+        6,
+        -4,
+        8
+      ],
+      "K_pub": [
+        -2,
+        7,
+        -2
+      ],
+      "mirror_volume_p": "9/16",
+      "mirror_volume_float": 0.5625,
+      "divisor_volumes_tau": [
+        "3/4",
+        "15/8",
+        "3/8"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": 6,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": 8,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.6014982444412444,
+        "rho_10": 0.478403320831484
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.1250000000000002,
+        "rho_10": 0.11249999999999998
+      },
+      "rho1_gs": 1.6014982444412444,
+      "rho1_w0_est": 1.1250000000000002,
+      "best_gs_in_rho_scan": 0.478403320831484,
+      "best_w0_in_rho_scan": 0.11249999999999998,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 50,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/4",
+        "1/4",
+        "1/2"
+      ],
+      "M": [
+        6,
+        2,
+        -12
+      ],
+      "K_pub": [
+        -2,
+        -4,
+        3
+      ],
+      "mirror_volume_p": "1/16",
+      "mirror_volume_float": 0.0625,
+      "divisor_volumes_tau": [
+        "1/8",
+        "3/8",
+        "1/8"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": -6,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": -24,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.755393356971199,
+        "rho_10": 0.35846343661299956
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.3750000000000001,
+        "rho_10": 0.03750000000000002
+      },
+      "rho1_gs": 0.755393356971199,
+      "rho1_w0_est": 0.3750000000000001,
+      "best_gs_in_rho_scan": 0.35846343661299956,
+      "best_w0_in_rho_scan": 0.03750000000000002,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 51,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/4",
+        "1/2",
+        "3/2"
+      ],
+      "M": [
+        8,
+        -4,
+        4
+      ],
+      "K_pub": [
+        -4,
+        5,
+        -1
+      ],
+      "mirror_volume_p": "9/16",
+      "mirror_volume_float": 0.5625,
+      "divisor_volumes_tau": [
+        "3/4",
+        "15/8",
+        "3/8"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": 8,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": 12,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.4298004336900634,
+        "rho_10": 0.4618362742674031
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.3333333333333333,
+        "rho_10": 0.13333333333333333
+      },
+      "rho1_gs": 1.4298004336900634,
+      "rho1_w0_est": 1.3333333333333333,
+      "best_gs_in_rho_scan": 0.4618362742674031,
+      "best_w0_in_rho_scan": 0.13333333333333333,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 52,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1",
+        "1/2",
+        "3/4"
+      ],
+      "M": [
+        8,
+        -4,
+        4
+      ],
+      "K_pub": [
+        -1,
+        8,
+        -4
+      ],
+      "mirror_volume_p": "9/16",
+      "mirror_volume_float": 0.5625,
+      "divisor_volumes_tau": [
+        "3/8",
+        "3/2",
+        "3/4"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": 8,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": 12,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.4298004336900634,
+        "rho_10": 0.4618362742674031
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.3333333333333333,
+        "rho_10": 0.13333333333333333
+      },
+      "rho1_gs": 1.4298004336900634,
+      "rho1_w0_est": 1.3333333333333333,
+      "best_gs_in_rho_scan": 0.4618362742674031,
+      "best_w0_in_rho_scan": 0.13333333333333333,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 53,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/2",
+        "1/4",
+        "3/4"
+      ],
+      "M": [
+        8,
+        -4,
+        8
+      ],
+      "K_pub": [
+        -1,
+        8,
+        -2
+      ],
+      "mirror_volume_p": "9/64",
+      "mirror_volume_float": 0.140625,
+      "divisor_volumes_tau": [
+        "3/16",
+        "3/4",
+        "3/16"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": -4,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": 12,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": true,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.8766781221318974,
+        "rho_10": 0.3836502529094393
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.33333333333333337,
+        "rho_10": 0.03333333333333334
+      },
+      "rho1_gs": 0.8766781221318974,
+      "rho1_w0_est": 0.33333333333333337,
+      "best_gs_in_rho_scan": 0.3836502529094393,
+      "best_w0_in_rho_scan": 0.03333333333333334,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 54,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/4",
+        "1/4",
+        "1/2"
+      ],
+      "M": [
+        10,
+        -6,
+        8
+      ],
+      "K_pub": [
+        -1,
+        5,
+        -2
+      ],
+      "mirror_volume_p": "1/16",
+      "mirror_volume_float": 0.0625,
+      "divisor_volumes_tau": [
+        "1/8",
+        "3/8",
+        "1/8"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": 18,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": 72,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.755393356971199,
+        "rho_10": 0.35846343661299956
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.1250000000000002,
+        "rho_10": 0.11250000000000006
+      },
+      "rho1_gs": 0.755393356971199,
+      "rho1_w0_est": 1.1250000000000002,
+      "best_gs_in_rho_scan": 0.35846343661299956,
+      "best_w0_in_rho_scan": 0.11250000000000006,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 55,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1",
+        "1/2",
+        "3/4"
+      ],
+      "M": [
+        12,
+        -4,
+        2
+      ],
+      "K_pub": [
+        -2,
+        7,
+        -2
+      ],
+      "mirror_volume_p": "9/16",
+      "mirror_volume_float": 0.5625,
+      "divisor_volumes_tau": [
+        "3/8",
+        "3/2",
+        "3/4"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": 6,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": 8,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.6014982444412444,
+        "rho_10": 0.478403320831484
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.1250000000000002,
+        "rho_10": 0.11249999999999998
+      },
+      "rho1_gs": 1.6014982444412444,
+      "rho1_w0_est": 1.1250000000000002,
+      "best_gs_in_rho_scan": 0.478403320831484,
+      "best_w0_in_rho_scan": 0.11249999999999998,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 56,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/2",
+        "1/4",
+        "3/4"
+      ],
+      "M": [
+        12,
+        -4,
+        4
+      ],
+      "K_pub": [
+        -2,
+        7,
+        -1
+      ],
+      "mirror_volume_p": "9/64",
+      "mirror_volume_float": 0.140625,
+      "divisor_volumes_tau": [
+        "3/16",
+        "3/4",
+        "3/16"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": -4,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": 12,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": true,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.8766781221318974,
+        "rho_10": 0.3836502529094393
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.33333333333333337,
+        "rho_10": 0.03333333333333334
+      },
+      "rho1_gs": 0.8766781221318974,
+      "rho1_w0_est": 0.33333333333333337,
+      "best_gs_in_rho_scan": 0.3836502529094393,
+      "best_w0_in_rho_scan": 0.03333333333333334,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 57,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/4",
+        "1/4",
+        "1/2"
+      ],
+      "M": [
+        14,
+        -6,
+        4
+      ],
+      "K_pub": [
+        -2,
+        4,
+        -1
+      ],
+      "mirror_volume_p": "1/16",
+      "mirror_volume_float": 0.0625,
+      "divisor_volumes_tau": [
+        "1/8",
+        "3/8",
+        "1/8"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": 18,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": 72,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.755393356971199,
+        "rho_10": 0.35846343661299956
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.1250000000000002,
+        "rho_10": 0.11250000000000006
+      },
+      "rho1_gs": 0.755393356971199,
+      "rho1_w0_est": 1.1250000000000002,
+      "best_gs_in_rho_scan": 0.35846343661299956,
+      "best_w0_in_rho_scan": 0.11250000000000006,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 58,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/4",
+        "1/4",
+        "1/2"
+      ],
+      "M": [
+        14,
+        -2,
+        -8
+      ],
+      "K_pub": [
+        -3,
+        -1,
+        2
+      ],
+      "mirror_volume_p": "1/16",
+      "mirror_volume_float": 0.0625,
+      "divisor_volumes_tau": [
+        "1/8",
+        "3/8",
+        "1/8"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": 6,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": 24,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.755393356971199,
+        "rho_10": 0.35846343661299956
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.3750000000000001,
+        "rho_10": 0.03750000000000002
+      },
+      "rho1_gs": 0.755393356971199,
+      "rho1_w0_est": 0.3750000000000001,
+      "best_gs_in_rho_scan": 0.35846343661299956,
+      "best_w0_in_rho_scan": 0.03750000000000002,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 59,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "3/4",
+        "1/4",
+        "1"
+      ],
+      "M": [
+        14,
+        -2,
+        -4
+      ],
+      "K_pub": [
+        -3,
+        5,
+        1
+      ],
+      "mirror_volume_p": "1/4",
+      "mirror_volume_float": 0.25,
+      "divisor_volumes_tau": [
+        "1/4",
+        "5/4",
+        "1/4"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": -2,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": -4,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.1330900354567985,
+        "rho_10": 0.42581937044407964
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.25000000000000006,
+        "rho_10": 0.025
+      },
+      "rho1_gs": 1.1330900354567985,
+      "rho1_w0_est": 0.25000000000000006,
+      "best_gs_in_rho_scan": 0.42581937044407964,
+      "best_w0_in_rho_scan": 0.025,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 60,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/4",
+        "1/4",
+        "1/2"
+      ],
+      "M": [
+        16,
+        -4,
+        -4
+      ],
+      "K_pub": [
+        -3,
+        1,
+        1
+      ],
+      "mirror_volume_p": "1/16",
+      "mirror_volume_float": 0.0625,
+      "divisor_volumes_tau": [
+        "1/8",
+        "3/8",
+        "1/8"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": 12,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": 48,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.755393356971199,
+        "rho_10": 0.35846343661299956
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.7500000000000002,
+        "rho_10": 0.07500000000000004
+      },
+      "rho1_gs": 0.755393356971199,
+      "rho1_w0_est": 0.7500000000000002,
+      "best_gs_in_rho_scan": 0.35846343661299956,
+      "best_w0_in_rho_scan": 0.07500000000000004,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 61,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/8",
+        "1/4",
+        "3/2"
+      ],
+      "M": [
+        6,
+        -4,
+        16
+      ],
+      "K_pub": [
+        -2,
+        7,
+        -1
+      ],
+      "mirror_volume_p": "9/64",
+      "mirror_volume_float": 0.140625,
+      "divisor_volumes_tau": [
+        "3/8",
+        "15/16",
+        "3/32"
+      ],
+      "s1": "1/8",
+      "s1_float": 0.125,
+      "s1_net_M_dot_q": 6,
+      "s2": "1/4",
+      "s2_float": 0.25,
+      "s2_net_M_dot_q": 8,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.125,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.8007491222206222,
+        "rho_10": 0.239201660415742
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.1250000000000002,
+        "rho_10": 0.11249999999999998
+      },
+      "rho1_gs": 0.8007491222206222,
+      "rho1_w0_est": 1.1250000000000002,
+      "best_gs_in_rho_scan": 0.239201660415742,
+      "best_w0_in_rho_scan": 0.11249999999999998,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 62,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/4",
+        "1/8",
+        "3/4"
+      ],
+      "M": [
+        8,
+        -4,
+        16
+      ],
+      "K_pub": [
+        -1,
+        8,
+        -1
+      ],
+      "mirror_volume_p": "9/256",
+      "mirror_volume_float": 0.03515625,
+      "divisor_volumes_tau": [
+        "3/32",
+        "3/8",
+        "3/64"
+      ],
+      "s1": "1/8",
+      "s1_float": 0.125,
+      "s1_net_M_dot_q": -4,
+      "s2": "3/8",
+      "s2_float": 0.375,
+      "s2_net_M_dot_q": -8,
+      "s2_over_s1": "3",
+      "s1_over_delta_s": 0.5,
+      "cancelled_nonzero_shells_before_s2_count": 1,
+      "cancelled_nonzero_shells_before_s2": [
+        "1/4"
+      ],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.8766781221318974,
+        "rho_10": 0.3836502529094393
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.088662107903635,
+        "rho_10": 0.3442651863295482
+      },
+      "rho1_gs": 0.8766781221318974,
+      "rho1_w0_est": 1.088662107903635,
+      "best_gs_in_rho_scan": 0.3836502529094393,
+      "best_w0_in_rho_scan": 0.3442651863295482,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 63,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/8",
+        "1/8",
+        "1/2"
+      ],
+      "M": [
+        10,
+        -6,
+        16
+      ],
+      "K_pub": [
+        -1,
+        5,
+        -1
+      ],
+      "mirror_volume_p": "1/64",
+      "mirror_volume_float": 0.015625,
+      "divisor_volumes_tau": [
+        "1/16",
+        "3/16",
+        "1/32"
+      ],
+      "s1": "1/8",
+      "s1_float": 0.125,
+      "s1_net_M_dot_q": 4,
+      "s2": "1/4",
+      "s2_float": 0.25,
+      "s2_net_M_dot_q": 12,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.125,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.4383390610659487,
+        "rho_10": 0.19182512645471966
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.33333333333333337,
+        "rho_10": 0.03333333333333334
+      },
+      "rho1_gs": 0.4383390610659487,
+      "rho1_w0_est": 0.33333333333333337,
+      "best_gs_in_rho_scan": 0.19182512645471966,
+      "best_w0_in_rho_scan": 0.03333333333333334,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 64,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/8",
+        "1/8",
+        "1/2"
+      ],
+      "M": [
+        14,
+        -2,
+        -16
+      ],
+      "K_pub": [
+        -3,
+        -1,
+        1
+      ],
+      "mirror_volume_p": "1/64",
+      "mirror_volume_float": 0.015625,
+      "divisor_volumes_tau": [
+        "1/16",
+        "3/16",
+        "1/32"
+      ],
+      "s1": "1/8",
+      "s1_float": 0.125,
+      "s1_net_M_dot_q": 12,
+      "s2": "1/4",
+      "s2_float": 0.25,
+      "s2_net_M_dot_q": 36,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.125,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.4383390610659487,
+        "rho_10": 0.19182512645471966
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.0,
+        "rho_10": 0.10000000000000002
+      },
+      "rho1_gs": 0.4383390610659487,
+      "rho1_w0_est": 1.0,
+      "best_gs_in_rho_scan": 0.19182512645471966,
+      "best_w0_in_rho_scan": 0.10000000000000002,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 65,
+      "Q_PFV": "28",
+      "Q_PFV_float": 28.0,
+      "L_budget": "32",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "3/8",
+        "1/8",
+        "1/4"
+      ],
+      "M": [
+        14,
+        2,
+        -12
+      ],
+      "K_pub": [
+        -1,
+        -3,
+        3
+      ],
+      "mirror_volume_p": "1/64",
+      "mirror_volume_float": 0.015625,
+      "divisor_volumes_tau": [
+        "1/32",
+        "5/32",
+        "1/16"
+      ],
+      "s1": "1/8",
+      "s1_float": 0.125,
+      "s1_net_M_dot_q": -12,
+      "s2": "1/4",
+      "s2_float": 0.25,
+      "s2_net_M_dot_q": -36,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.125,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.4383390610659487,
+        "rho_10": 0.19182512645471966
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 1.0,
+        "rho_10": 0.10000000000000002
+      },
+      "rho1_gs": 0.4383390610659487,
+      "rho1_w0_est": 1.0,
+      "best_gs_in_rho_scan": 0.19182512645471966,
+      "best_w0_in_rho_scan": 0.10000000000000002,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 66,
+      "Q_PFV": "30",
+      "Q_PFV_float": 30.0,
+      "L_budget": "32",
+      "margin": "2",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1",
+        "1/4",
+        "1/2"
+      ],
+      "M": [
+        8,
+        2,
+        -8
+      ],
+      "K_pub": [
+        -1,
+        -6,
+        5
+      ],
+      "mirror_volume_p": "5/32",
+      "mirror_volume_float": 0.15625,
+      "divisor_volumes_tau": [
+        "1/8",
+        "3/4",
+        "5/16"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": -8,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": -24,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.8766781221318974,
+        "rho_10": 0.3836502529094393
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.6666666666666667,
+        "rho_10": 0.06666666666666668
+      },
+      "rho1_gs": 0.8766781221318974,
+      "rho1_w0_est": 0.6666666666666667,
+      "best_gs_in_rho_scan": 0.3836502529094393,
+      "best_w0_in_rho_scan": 0.06666666666666668,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 67,
+      "Q_PFV": "30",
+      "Q_PFV_float": 30.0,
+      "L_budget": "32",
+      "margin": "2",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/4",
+        "1/4",
+        "5/4"
+      ],
+      "M": [
+        10,
+        -2,
+        -10
+      ],
+      "K_pub": [
+        -5,
+        0,
+        1
+      ],
+      "mirror_volume_p": "5/32",
+      "mirror_volume_float": 0.15625,
+      "divisor_volumes_tau": [
+        "5/16",
+        "15/16",
+        "1/8"
+      ],
+      "s1": "1/4",
+      "s1_float": 0.25,
+      "s1_net_M_dot_q": 8,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": 24,
+      "s2_over_s1": "2",
+      "s1_over_delta_s": 1.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.25,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.8766781221318974,
+        "rho_10": 0.3836502529094393
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.6666666666666667,
+        "rho_10": 0.06666666666666668
+      },
+      "rho1_gs": 0.8766781221318974,
+      "rho1_w0_est": 0.6666666666666667,
+      "best_gs_in_rho_scan": 0.3836502529094393,
+      "best_w0_in_rho_scan": 0.06666666666666668,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 68,
+      "Q_PFV": "30",
+      "Q_PFV_float": 30.0,
+      "L_budget": "32",
+      "margin": "2",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "4/5",
+        "1/5",
+        "1/2"
+      ],
+      "M": [
+        8,
+        2,
+        -10
+      ],
+      "K_pub": [
+        -1,
+        -6,
+        4
+      ],
+      "mirror_volume_p": "1/10",
+      "mirror_volume_float": 0.1,
+      "divisor_volumes_tau": [
+        "1/10",
+        "3/5",
+        "1/5"
+      ],
+      "s1": "1/5",
+      "s1_float": 0.2,
+      "s1_net_M_dot_q": 2,
+      "s2": "3/10",
+      "s2_float": 0.3,
+      "s2_net_M_dot_q": -12,
+      "s2_over_s1": "3/2",
+      "s1_over_delta_s": 2.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": true,
+      "delta_s": 0.09999999999999998,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.2859600867380127,
+        "rho_10": 0.1396322459727153
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.008230452674897115,
+        "rho_10": 8.230452674897117e-05
+      },
+      "rho1_gs": 0.2859600867380127,
+      "rho1_w0_est": 0.008230452674897115,
+      "best_gs_in_rho_scan": 0.1396322459727153,
+      "best_w0_in_rho_scan": 8.230452674897117e-05,
+      "passes_weak_gs_and_small_w0": true,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_59_3_02",
+      "witness_index": 69,
+      "Q_PFV": "30",
+      "Q_PFV_float": 30.0,
+      "L_budget": "32",
+      "margin": "2",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "3/10",
+        "1/5",
+        "1"
+      ],
+      "M": [
+        12,
+        -2,
+        -10
+      ],
+      "K_pub": [
+        -4,
+        1,
+        1
+      ],
+      "mirror_volume_p": "1/10",
+      "mirror_volume_float": 0.1,
+      "divisor_volumes_tau": [
+        "1/5",
+        "7/10",
+        "1/10"
+      ],
+      "s1": "1/5",
+      "s1_float": 0.2,
+      "s1_net_M_dot_q": -2,
+      "s2": "3/10",
+      "s2_float": 0.3,
+      "s2_net_M_dot_q": 12,
+      "s2_over_s1": "3/2",
+      "s1_over_delta_s": 2.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": true,
+      "delta_s": 0.09999999999999998,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.2859600867380127,
+        "rho_10": 0.1396322459727153
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": 0.008230452674897115,
+        "rho_10": 8.230452674897117e-05
+      },
+      "rho1_gs": 0.2859600867380127,
+      "rho1_w0_est": 0.008230452674897115,
+      "best_gs_in_rho_scan": 0.1396322459727153,
+      "best_w0_in_rho_scan": 8.230452674897117e-05,
+      "passes_weak_gs_and_small_w0": true,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_75_3_08",
+      "witness_index": 0,
+      "Q_PFV": "36",
+      "Q_PFV_float": 36.0,
+      "L_budget": "40",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/2",
+        "1/2",
+        "1/3"
+      ],
+      "M": [
+        12,
+        -6,
+        14
+      ],
+      "K_pub": [
+        -1,
+        3,
+        -3
+      ],
+      "mirror_volume_p": "11/24",
+      "mirror_volume_float": 0.4583333333333333,
+      "divisor_volumes_tau": [
+        "5/12",
+        "2",
+        "1/2"
+      ],
+      "s1": "1/3",
+      "s1_float": 0.3333333333333333,
+      "s1_net_M_dot_q": 14,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": 6,
+      "s2_over_s1": "3/2",
+      "s1_over_delta_s": 2.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.16666666666666669,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": null,
+        "rho_10": 0.5627817997499899
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": null,
+        "rho_10": 0.11292181069958851
+      },
+      "rho1_gs": null,
+      "rho1_w0_est": null,
+      "best_gs_in_rho_scan": 0.5627817997499899,
+      "best_w0_in_rho_scan": 0.11292181069958851,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    },
+    {
+      "polytope_id": "KS_75_3_08",
+      "witness_index": 1,
+      "Q_PFV": "36",
+      "Q_PFV_float": 36.0,
+      "L_budget": "40",
+      "margin": "4",
+      "all_even_M": true,
+      "all_even_K": false,
+      "all_even_both": false,
+      "fw_torsion_class": "HALF_INT_SHIFT_MIXED_PARITY",
+      "p": [
+        "1/3",
+        "1/2",
+        "1/2"
+      ],
+      "M": [
+        14,
+        -6,
+        12
+      ],
+      "K_pub": [
+        -3,
+        3,
+        -1
+      ],
+      "mirror_volume_p": "11/24",
+      "mirror_volume_float": 0.4583333333333333,
+      "divisor_volumes_tau": [
+        "1/2",
+        "2",
+        "5/12"
+      ],
+      "s1": "1/3",
+      "s1_float": 0.3333333333333333,
+      "s1_net_M_dot_q": 14,
+      "s2": "1/2",
+      "s2_float": 0.5,
+      "s2_net_M_dot_q": 6,
+      "s2_over_s1": "3/2",
+      "s1_over_delta_s": 2.0,
+      "cancelled_nonzero_shells_before_s2_count": 0,
+      "cancelled_nonzero_shells_before_s2": [],
+      "unweighted_opposite_sign_M_dot_q": false,
+      "delta_s": 0.16666666666666669,
+      "has_active_racetrack_hierarchy": true,
+      "gs_by_rho": {
+        "rho_0.1": null,
+        "rho_1": null,
+        "rho_10": 0.5627817997499899
+      },
+      "w0_est_by_rho": {
+        "rho_0.1": null,
+        "rho_1": null,
+        "rho_10": 0.11292181069958851
+      },
+      "rho1_gs": null,
+      "rho1_w0_est": null,
+      "best_gs_in_rho_scan": 0.5627817997499899,
+      "best_w0_in_rho_scan": 0.11292181069958851,
+      "passes_weak_gs_and_small_w0": false,
+      "link4_status": "OPEN_no_exact_HKTY_GV_or_uplift"
+    }
+  ]
+}

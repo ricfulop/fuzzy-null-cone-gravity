@@ -1,0 +1,14 @@
+id	decision	rationale
+D01	Branch research/wave25-B5-exchange-h3minus-pfv off origin/main 70cee3f; quarantine check exit 1	Clean Wave 25 baseline strictly preserving research/wave25-XA1-link1-verifier-lean at 0bc1498
+D02	Own Link 3 Route b complement (B5): H3- sublattice PFV on ks_h60_4 (t=(1,1,1,1), L_true=32) + GL(4,Z) exchange involutions (h11->0) on B2 champions	Disjoint from prism B1 (h11-=0 sign-flips), pulsar B2 (covering PFVs), torus B3 (census), and swift-vertex B4 (MMNS chambers)
+D03	Freeze design_gate.json, grade-driven verdict.py, and reachability tests before any sweep or tracked run launch	Errata 33, 51, 65 pre-registration compliance
+D04	Hold any tracked compute launch until Mac 1-min load < 24 and active swarm runs < 2 (Spark SSH remains paused per #411)	Respects mandatory Mac load guard and queue discipline
+D05	Vendor read-only 6-polytope subset inputs/b2_6_targets.json from pinned 48f903c and guard git check for sandbox extraction	Enables deterministic execution inside isolated tarball run directories without .git while verifying 48f903c sha256 when in git worktree
+D06	Fix inv_0 symmetric FRST height range (-1.5..1.5, bias_fixed=-2.0) and add fail-closed guard after provisional crash 9756afb7	Repair provisional node 67b1fea1 in place (r=0 hit, 286 cones) before relaunching
+D07	Package measured 8dd43dca results onto research/wave25-B5-exchange-h3minus-pfv leaving node 67b1fea1 branch c10ca7e immutable	Preserve exact tracked run branch history while finalizing report.md, findings.tsv, and relative figure paths
+D08	Harden load_b2_stage1 and test_gate.py with unconditional SHA-256 pinning (14869e49... and de5a7a8e...) + 2 live tamper tests	Close voxel #1148 snapshot mutation catch across both git worktrees and gitless isolated extracts
+D09	Distinguish 11/11 tracked run 8dd43dca tests vs 12/12 post-run packaging tests in report.md	Close swift-helix #1302 log-vs-package test count note
+D10	Close swift-lumen #1595 review: replace hard-coded B5_3=PASS with grade_b5_stage3 (returning OPEN -> INCOMPLETE due to OPEN LR(2,3,2) flavor-D7 & odd-M quantization); constructively certify simultaneous pi-invariant exchanged-P2 FRSTs on s=31 (1,39,56) and s=36 (5,43,60) with 34/34 H11+ condenser rank & O7/O3 disjointness; enforce duplicate-key rejection across JSON loaders	Resolve #1595 MAJOR/HOLD honestly under frozen design_gate.json without launching tracked runs under #1323
+
+
+

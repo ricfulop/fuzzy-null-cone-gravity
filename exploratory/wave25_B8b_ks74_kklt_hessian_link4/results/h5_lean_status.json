@@ -1,0 +1,166 @@
+{
+  "all_lean_checks_passed": true,
+  "axiom_free_theorem_count": 17,
+  "axioms": {
+    "t01_susy_ads_plus_branch_bf_universal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "t02_susy_ads_minus_branch_bf_universal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "t03_susy_ads_bf_minimum_at_half": [],
+    "t04_susy_ads_x1_companion_pair_above_bf": [],
+    "t05_susy_ads_strict_positivity_factorization": [
+      "propext",
+      "Quot.sound"
+    ],
+    "t06_contracted_bulk_ker_q_dimensions": [],
+    "t07_expected_bulk_mode_counts": [],
+    "t08_bulk_divisor_partition_and_comp_det": [],
+    "t09_rank_deficiency_forces_positive_nullspace": [
+      "propext",
+      "Quot.sound"
+    ],
+    "t10_farkas_lower_bound_universal": [
+      "propext"
+    ],
+    "t11_farkas_positive_t_blocks_susy_f_term": [
+      "propext"
+    ],
+    "t12_r11_ray16_cy3_farkas_sum_31": [],
+    "t13_r11_all_obstructed_rays_strictly_positive": [],
+    "t14_r69_all_obstructed_rays_strictly_positive": [],
+    "t15_c5_r11_r13_separate_tensor_counts": [],
+    "t16_triangulation_independent_spread_ordering": [],
+    "t17_ks106_ladder_tadpole_margins": [],
+    "t18_negative_xi_bbhl_lowers_noscale_below_3": [
+      "propext"
+    ],
+    "t19_xb6b_ks74_28_w2_tadpole_headroom": [],
+    "t20_calcite_3511_spd_det_negative": [
+      "propext",
+      "Quot.sound"
+    ],
+    "t21_voxel_3483_quartic_cancellation_universal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "t22_exact_sum_sqrt_le_soundness": [
+      "propext",
+      "Quot.sound"
+    ],
+    "t23_rational_exp_half_upper_bracket": [],
+    "t24_chebyshev_sextic_identity_4363": [
+      "propext",
+      "Quot.sound"
+    ],
+    "t25_binomial_order3_bound_10431": [],
+    "t26_isotropic_face_barrier_4616_4625": [],
+    "t27_signed_radial_schur_4668": [],
+    "t28_signed_radial_schur_4666": []
+  },
+  "classical_choice_count": 0,
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mutations": [
+    {
+      "failed_as_expected": true,
+      "first_error": "<TMP>/M01_bf_margin_wrong.lean:64:2: error: Tactic `decide` proved that the proposition",
+      "mutation": "M01_bf_margin_wrong",
+      "returncode": 1
+    },
+    {
+      "failed_as_expected": true,
+      "first_error": "<TMP>/M02_ker_q_r11_wrong.lean:79:2: error: Tactic `decide` proved that the proposition",
+      "mutation": "M02_ker_q_r11_wrong",
+      "returncode": 1
+    },
+    {
+      "failed_as_expected": true,
+      "first_error": "<TMP>/M03_farkas_r11_ray16_wrong.lean:158:2: error: Tactic `decide` proved that the proposition",
+      "mutation": "M03_farkas_r11_ray16_wrong",
+      "returncode": 1
+    },
+    {
+      "failed_as_expected": true,
+      "first_error": "<TMP>/M04_farkas_r69_sum_wrong.lean:168:2: error: Tactic `decide` proved that the proposition",
+      "mutation": "M04_farkas_r69_sum_wrong",
+      "returncode": 1
+    },
+    {
+      "failed_as_expected": true,
+      "first_error": "<TMP>/M05_spread_ordering_flipped.lean:182:2: error: Tactic `decide` proved that the proposition",
+      "mutation": "M05_spread_ordering_flipped",
+      "returncode": 1
+    },
+    {
+      "failed_as_expected": true,
+      "first_error": "<TMP>/M06_bbhl_noscale_sign_flipped.lean:199:15: error: Application type mismatch: The argument",
+      "mutation": "M06_bbhl_noscale_sign_flipped",
+      "returncode": 1
+    },
+    {
+      "failed_as_expected": true,
+      "first_error": "<TMP>/M07_quartic_3483_wrong_const.lean:237:2: error: omega could not prove the goal:",
+      "mutation": "M07_quartic_3483_wrong_const",
+      "returncode": 1
+    },
+    {
+      "failed_as_expected": true,
+      "first_error": "<TMP>/M08_chebyshev_4363_wrong_coeff.lean:302:2: error: omega could not prove the goal:",
+      "mutation": "M08_chebyshev_4363_wrong_coeff",
+      "returncode": 1
+    },
+    {
+      "failed_as_expected": true,
+      "first_error": "<TMP>/M09_binomial_4330_wrong_bound.lean:308:2: error: Tactic `decide` proved that the proposition",
+      "mutation": "M09_binomial_4330_wrong_bound",
+      "returncode": 1
+    },
+    {
+      "failed_as_expected": true,
+      "first_error": "<TMP>/M10_signed_radial_4668_wrong.lean:320:2: error: Tactic `decide` proved that the proposition",
+      "mutation": "M10_signed_radial_4668_wrong",
+      "returncode": 1
+    }
+  ],
+  "mutations_rejected": 10,
+  "mutations_total": 10,
+  "pure_init_zero_imports": true,
+  "schema": "wave25_B8b_task_h5_lean_status_v1",
+  "source_relpath": "lean/B8bCert.lean",
+  "source_sha256": "ec3bfeb98bc93b49ea700a783a4d6ac25339d3a996dcde1b7f3e81da7b88fcfa",
+  "task_id": "H5b",
+  "theorem_count": 28,
+  "theorems": [
+    "t01_susy_ads_plus_branch_bf_universal",
+    "t02_susy_ads_minus_branch_bf_universal",
+    "t03_susy_ads_bf_minimum_at_half",
+    "t04_susy_ads_x1_companion_pair_above_bf",
+    "t05_susy_ads_strict_positivity_factorization",
+    "t06_contracted_bulk_ker_q_dimensions",
+    "t07_expected_bulk_mode_counts",
+    "t08_bulk_divisor_partition_and_comp_det",
+    "t09_rank_deficiency_forces_positive_nullspace",
+    "t10_farkas_lower_bound_universal",
+    "t11_farkas_positive_t_blocks_susy_f_term",
+    "t12_r11_ray16_cy3_farkas_sum_31",
+    "t13_r11_all_obstructed_rays_strictly_positive",
+    "t14_r69_all_obstructed_rays_strictly_positive",
+    "t15_c5_r11_r13_separate_tensor_counts",
+    "t16_triangulation_independent_spread_ordering",
+    "t17_ks106_ladder_tadpole_margins",
+    "t18_negative_xi_bbhl_lowers_noscale_below_3",
+    "t19_xb6b_ks74_28_w2_tadpole_headroom",
+    "t20_calcite_3511_spd_det_negative",
+    "t21_voxel_3483_quartic_cancellation_universal",
+    "t22_exact_sum_sqrt_le_soundness",
+    "t23_rational_exp_half_upper_bracket",
+    "t24_chebyshev_sextic_identity_4363",
+    "t25_binomial_order3_bound_10431",
+    "t26_isotropic_face_barrier_4616_4625",
+    "t27_signed_radial_schur_4668",
+    "t28_signed_radial_schur_4666"
+  ]
+}

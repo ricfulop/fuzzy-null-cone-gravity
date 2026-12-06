@@ -1,0 +1,128 @@
+{
+  "anchor_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "artifact_sha256": {
+    "figures/b8d_ks106_kahler_extcone_summary.pdf": {
+      "bytes": 61270,
+      "sha256": "85bbce0c1ae6dfeaf412efa2a6a908e488c0342ce13f3ceb9b2d58a912a291ee"
+    },
+    "figures/b8d_ks106_kahler_extcone_summary.png": {
+      "bytes": 841154,
+      "sha256": "f17e1f0b6d1f2e2aa0315f3396ee8a058ecc53fc4762f1c4addebe79c4408e40"
+    },
+    "lean/B8dKS106Cert.lean": {
+      "bytes": 9570,
+      "sha256": "b9b943a577c4466be74b3d3a22163196fec7629e5a0f9672ef888f9f742a738e"
+    },
+    "results/b8d_ks106_chambers_for_b8b.json": {
+      "bytes": 431046,
+      "sha256": "e0a8eee8d0da769b3d4f4d176179547e9fab5cdaabf68833b3019b07e5906242"
+    },
+    "results/m1_geometry_and_involution.json": {
+      "bytes": 23467,
+      "sha256": "63babdaedf79f815ef1d4bf1eeca0d409508e9f174c4b46c62ebadda33e63be2"
+    },
+    "results/m2a_lin_equiv_all10.json": {
+      "bytes": 120072,
+      "sha256": "87ca0f64be61c96e9aa558e18988d3ca8cf35e30b0253d16389c8a77e2ae3a6a"
+    },
+    "results/m2b_stretched_tips_and_concave.json": {
+      "bytes": 8626,
+      "sha256": "31e040951a776025c22bf6043ff87d1598645062a5668f0976adcdb000f00f88"
+    },
+    "results/m3_farkas_pfaffian_and_extcone.json": {
+      "bytes": 1110385,
+      "sha256": "dc76b57e74bbb26ee381e58cf5a486b17b68549df83c1289b16e73db16f8363e"
+    },
+    "results/m5_lean_status.json": {
+      "bytes": 3183,
+      "sha256": "4b21f0e653dad02c13908bd5f797982a107822bb218bca3ff706790bc089436f"
+    }
+  },
+  "base_commit": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "branch": "research/wave25-B8d-ks106-kahler-extcone",
+  "compute": {
+    "remote_spend_usd": 0.0,
+    "tracked_runs": 0,
+    "zero_slot_local_only": true
+  },
+  "explicit_open_scope": [
+    "Equal-Pfaffian 105-bulk KKLT alignment on KS_106_4_17 is strictly obstructed across all phases of K_ext (exact R* = 23/6 at m* = [4,2,1,1]); non-uniform Pfaffian hierarchy (>= 14.69 decades at w[72]) or K3-E3 Pfaffian computation on the 19 genus-0 curves remains required downstream.",
+    "210x210 KKLT saxion+axion Hessian stabilization, dS uplift, and 105-mode E-Axiverse-fa Link 4 Gate 5 survival remain strictly OPEN (owned by downstream B8b / E-Axiverse-fa intake consuming results/b8d_ks106_chambers_for_b8b.json).",
+    "Along the un-optimized stretched CY3 tip ray at w[72] (g_s = 0.122421), matching the smallest E3 divisor to tau_E3,E = 1.901 shrinks the minimum string-frame curve volume to lambda_s = 0.4824 < 1 (worldsheet instanton e^{-2pi*0.4824} ~ 4.8%), while BBHL alpha'^3 control passes by > 4 orders of magnitude (eps_BBHL = 4.46e-6 << 0.05).",
+    "Local Case I SU(7)xSO(3) Higgsing, dim-4 R-parity violation, and full Link 3 closure remain strictly OPEN."
+  ],
+  "frozen_task0_sha256": {
+    "design_gate.json": "569d7360c39923ef481ad865b0116b5219d1934a71efa4e964c37f3432688916",
+    "test_gate.py": "32f17dcea9dc523749ab66344e21a8983966e61ccedf5415d62d269bbadbcb38",
+    "verdict.py": "64341177eeeb04835020826c61c6290787326cec466606e0961172c25c7bcaf0"
+  },
+  "lane": "B8d-KS106-Kahler-ExtCone",
+  "link3_full_pass_claimed": false,
+  "link4_gate5_claimed": false,
+  "model_family": "gemini-4-neon-xhigh",
+  "outcome_flags": {
+    "aligned_interior_chamber_found": false,
+    "extcone_exhaustively_obstructed": true,
+    "pins_and_quarantine_ok": true,
+    "stretched_curve_control_met": false
+  },
+  "owner": "@pyrite",
+  "pinned_upstream_sha256": {
+    "B1c_champion_polytopes": "a067f15b94042b6f83995d5d7af400c8c5fcb8ac197700e3ff851a42cd0035cf",
+    "B1c_handoff": "5bd80caeb8c19a82441b7f018002a5d5bda264523845d544b3c2485f80176a36",
+    "B1c_results": "42d51a597122bffcd9f4e98df1a272b3668a267601427c50b2bc5cb40d3a4661",
+    "B2_d26_witnesses": "48215f3286bdb5737b18aabaf7ca67b997875022208f9ef1b3c72c9f32a2671e",
+    "B8a_d05_handoff": "ad21ddd4d9cbd3a7012ce5ae45f21a18ad8395ac972faa93ff79e56d723a4b63",
+    "B8b_d12_handoff": "b635fd2e142f0c1fc94118ca543e257ce45c946c7c232f29aae53af0bfe332ec",
+    "B8b_gate": "061b64977bff10e265fcad34f051f28ab8c4574e7d178187d7d4c784cec1fad4",
+    "B8c_c3": "c60e402902717053c7496f460a06ad5a6435c72c1bbe4f40d8b8d95c0443d9f0",
+    "B8c_c4": "c9b0fbee60fe3b7917f2a33974cf3fc7766ef2108bfcb10e0d6a9dca3c230de1"
+  },
+  "probe_grades": {
+    "M1": "VERIFIED_PASS",
+    "M2": "OBSTRUCTED_SCOPED",
+    "M3": "OBSTRUCTED_SCOPED",
+    "M4": "VERIFIED_PASS",
+    "M5": "VERIFIED_PASS",
+    "M6": "VERIFIED_PASS"
+  },
+  "schema_version": "wave25-B8d-ks106-kahler-extcone-handoff-v1",
+  "summary_metrics": {
+    "m1_all_19_k3_e3_genus_zero": true,
+    "m1_automorphism_group_order": 2,
+    "m1_chi_ks106": 204,
+    "m1_e3_k3_disjoint_count": 63,
+    "m1_e3_k3_intersecting_count": 19,
+    "m1_r19_vs_r30_d_cube_diffs": 39,
+    "m1_swap_r19_shared_with_r30": 202,
+    "m1_xi_bbhl_float": -0.4942942899371892,
+    "m2a_high_L_marks_audited": 10,
+    "m2a_ks106_dp0_R_star_exact": "23/6",
+    "m2a_ks106_k3_disjoint_86_R_star_exact": "1",
+    "m2a_spread_gain_vs_ks74_04_exact": "202/23",
+    "m2a_strong_duality_over_Q_count": 10,
+    "m2b_concave_kkt_certified_count": 8,
+    "m2b_r19_cy3_tip_V_s": 422930.2291666667,
+    "m2b_r30_cy3_tip_V_s": 2703535.9382720506,
+    "m3_extcone_genuine_2face_flops_total": 2,
+    "m3_extcone_r19_distinct_chambers": 5,
+    "m3_extcone_r30_distinct_chambers": 5,
+    "m3_pfaffian_log10_gain_vs_ks74_04_exact": "196/17",
+    "m3_r19_cy3_max_hom_t_ratio_exact": "22",
+    "m3_r19_cy3_stretched_farkas_count": 97,
+    "m3_r30_cy3_max_hom_t_ratio_exact": "25",
+    "m3_r30_cy3_stretched_farkas_count": 95,
+    "m3_w72_all_even_min_pfaffian_log10": 14.694413247367436,
+    "m4_contract_fields_count": 38,
+    "m4_exported_chambers_count": 4,
+    "m4_r19_w72_bbhl_metric_cond": 6566.6093327331755,
+    "m4_r19_w72_rescaled_V_E": 1108164.7350626339,
+    "m4_r19_w72_rescaled_lambda_s": 0.4823628001711071,
+    "m4_r30_w72_bbhl_metric_cond": 20259.63736528396,
+    "m5_lean_classical_choice_used": false,
+    "m5_lean_mutations_rejected": 12,
+    "m5_lean_theorems_count": 28
+  },
+  "verdict": "OBSTRUCTED_SCOPED_EQUAL_PFAFFIAN_ALIGNMENT",
+  "verdict_reason": "Rigorous triangulation-independent linear-equivalence (R*>1) and exact concave KKT / Farkas obstruction certified for equal-Pfaffian KKLT alignment across all audited chambers; non-uniform Pfaffian hierarchy bounds and 105-modulus chamber exports remain valid inputs for B8b."
+}

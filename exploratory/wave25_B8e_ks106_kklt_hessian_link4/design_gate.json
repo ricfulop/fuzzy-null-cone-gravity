@@ -1,0 +1,162 @@
+{
+  "anchor_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "base_commit": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+  "branch": "research/wave25-B8e-ks106-kklt-hessian-link4",
+  "compute_policy": {
+    "remote_spend_usd_cap": 0,
+    "tracked_runs_authorized": false,
+    "zero_slot_local_1thread_nice19_only": true
+  },
+  "contracts": {
+    "C1_ks106_dp0_scope_and_86_vs_105_split": "Strictly scoped to KS_106_4_17 P2/dP0 rows R19 (ef94b3dd) and R30 (5e244fb2) plus their B8d D01 2-face flops (105/105 full contracted-bulk neutral rank = 63 K3-disjoint E3 + 19 K3-intersecting E3 + 23 rigid SO(8); dP1/F0 rows remain 104/105 with L_all OPEN). Separates the 86-source K3-disjoint truncation from the full 105-source system.",
+    "C2_86source_farkas_to_f_term_nogo": "Independently certifies over exact Q (zero residual against exported 643 CY3 walls across all 4/4 B8d D01 chambers) which bulk rays are strictly sign-definite on the entire open CY3 Kahler cone K_CY3^o, proving that withholding any sign-definite K3-intersecting E3 instanton (including ray 139) forces D_{I*}W = K_{I*}W != 0 for all Pfaffians A_a and induces exact ker(q) axionic zero modes.",
+    "C3_worldsheet_vs_pfaffian_pareto_frontier": "Maps the explicit quantitative tradeoff between stretched CY3 worldsheet instanton control (min_C v_C(t_s) >= c_min in {1.0, 0.5, 0.2, 0.1}) and required non-uniform Pfaffian hierarchy log10(A_max/A_min) at pinned B1c witnesses w[72] (g_s=0.12242136, |W_0|=6.51233e-6, Q_PFV=36), w[4], and w[64], alongside B8d D01's exact triangulation-independent equal-Pfaffian obstruction (R* = 23/6, min >= 14.69 decades at w[72]).",
+    "C4_210x210_susy_ads_pairing_and_bbhl_c8": "Evaluates full 105x105 negative-xi_BBHL (chi=+204, xi=-0.49429429, xi_hat=-11.53983950 at w[72]) Kahler metrics, exact no-scale identity K^{IJ}K_I K_J = 3 + 3*xi_hat/(4V - xi_hat), complex-step derivative checks, live 210x210 saxion+axion FD Hessians, 80-digit canonical SUSY-AdS pairing m_+-^2/m_{3/2}^2 = x_I^2 - 2 +- x_I (strict positivity <=> min x_I > 2), and explicit pi-shifted axion phases on negative-t^r sign-definite rays ({118, 123} on R19).",
+    "C5_coupled_218x218_d7_position_schur_gate": "Implements the exact 4D Schur-complement SUSY mass gate B^H B + C^H C - 4 I_4 - J^H H^{-1} J > 0 for the 105 Kahler + 4 smooth disjoint K3 D7-pair position moduli (218 real variables), certifying all 3 exact algebraic sharpness regimes (C=0: b^2 > 2a+4 => b > 2*sqrt(2) and sigma_min(B) > 2; C!=0: exact 3-regime determinant det(D_c^T D_c - 4I_2) > 0). Conditional linear-algebraic gate with open physical couplings clearly labeled.",
+    "C6_105mode_exact_rational_bhsr_and_trust_boundary": "Screens all 105 canonical axion modes via exact-Fraction direct BHSR replay against pinned 036e2c03/7887dd4 E-Axiverse-fa design_gate.json + verdict.py. Enforces B8b D14 (#9100/#9223/#9239) production vs synthetic trust-boundary separation from Day 0: production reducers require PHYSICAL_VACUUM_CANDIDATE across all layers and digest-bound upstream artifacts (zero hardcoded gate booleans), while synthetic pipeline verification uses a separate control_only=True entry point returning no production verdict.",
+    "C7_zero_import_crosscheck_pure_init_lean_and_tamper": "Requires an AST-audited zero-import 80-digit crosscheck, a Pure-Init (0 imports, 0 Classical.choice) Lean 4.36.0 certificate (>= 24 theorems, >= 10 live mutations rejected), a 300-dpi Arial-only figure, and a deterministic reproduce.py --check rejecting 100% of single-leaf mutations on wave25_handoff.json."
+  },
+  "frozen_at_task": "D00",
+  "immutable_after_freeze": true,
+  "lane": "B8e-KS106-KKLT-Hessian-Link4",
+  "owner": "boron",
+  "quarantine_forbidden_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "required_gates": [
+    "e1_b8d_intake_and_farkas_nogo_verified",
+    "e2_bbhl_metric_and_pareto_frontier_verified",
+    "b8e_controlled_worldsheet_and_pfaffian_vacuum_available",
+    "b8c_alpha_prime_and_gv_control_certified",
+    "forward_105mod_diw_converged_and_x_gt_2",
+    "hessian_210x210_fd_verified_pos_def",
+    "coupled_218x218_d7_position_schur_certified",
+    "physical_19_k3_e3_pfaffians_and_local_S_ds_uplift_verified",
+    "link4_any_mode_or_corridor_excluded",
+    "link4_all_105_modes_and_corridors_survives_day0"
+  ],
+  "required_tasks": [
+    "E1_b8d_intake_and_86source_farkas_nogo",
+    "E2_105mod_worldsheet_vs_pfaffian_frontier",
+    "E3_210x210_susy_hessian_and_218x218_d7_schur",
+    "E4_105mode_exact_rational_link4_and_trust_boundary",
+    "E5_zero_import_80digit_crosscheck_and_pure_init_lean",
+    "E6_figures_reproduce_check_and_tamper_suite"
+  ],
+  "schema": "wave25_B8e_design_gate_v1",
+  "target_polytope": {
+    "chambers_from_b8d": [
+      "KS_106_4_17_R19_canonical",
+      "KS_106_4_17_R19_best_2face_flop",
+      "KS_106_4_17_R30_canonical",
+      "KS_106_4_17_R30_best_2face_flop"
+    ],
+    "chi_cy3": 204,
+    "contracted_bulk_moduli": 105,
+    "e3_k3_disjoint": 63,
+    "e3_k3_intersecting": 19,
+    "h11": 106,
+    "h21": 4,
+    "k3_mobile_ray": 140,
+    "polytope_id": "KS_106_4_17",
+    "real_bulk_scalars": 210,
+    "real_coupled_bulk_plus_4d7_scalars": 218,
+    "so8_rigid_o7": 23
+  },
+  "upstream_immutable_pins": {
+    "B1c_results": {
+      "bytes": 330413,
+      "commit_ref": "8509785a",
+      "repo_relpath": "exploratory/wave25_B1c_high_L_ks_screen/results/b1c_results.json",
+      "scratch_relpath": "wave25-B1c-high-L-ks-screen-2026-12-04/results/b1c_results.json",
+      "sha256": "42d51a597122bffcd9f4e98df1a272b3668a267601427c50b2bc5cb40d3a4661"
+    },
+    "B2_D26_full_h2_fw_and_torsion": {
+      "bytes": 1696825,
+      "commit_ref": "46d2c69e",
+      "repo_relpath": "exploratory/wave25_B2_ks_pfv_chirality/case1_full_h2_fw_and_torsion_witnesses.json",
+      "scratch_relpath": "wave25-B2-ks-pfv-chirality-2026-12-04/case1_full_h2_fw_and_torsion_witnesses.json",
+      "sha256": "48215f3286bdb5737b18aabaf7ca67b997875022208f9ef1b3c72c9f32a2671e"
+    },
+    "B8b_D14_handoff": {
+      "bytes": 6093,
+      "commit_ref": "9de0193a",
+      "repo_relpath": "exploratory/wave25_B8b_ks74_kklt_hessian_link4/wave25_handoff.json",
+      "scratch_relpath": "wave25-B8b-ks74-kklt-hessian-link4-2026-12-05/wave25_handoff.json",
+      "sha256": "ff67a4801325fcddf0c2cc69004ed66bb984277449404b79e4922f4b8a1d2aa8"
+    },
+    "B8b_design_gate": {
+      "bytes": 8604,
+      "commit_ref": "0b477a6c",
+      "repo_relpath": "exploratory/wave25_B8b_ks74_kklt_hessian_link4/design_gate.json",
+      "scratch_relpath": "wave25-B8b-ks74-kklt-hessian-link4-2026-12-05/design_gate.json",
+      "sha256": "061b64977bff10e265fcad34f051f28ab8c4574e7d178187d7d4c784cec1fad4"
+    },
+    "B8c_D08_c3_bbhl_control": {
+      "bytes": 36571,
+      "commit_ref": "891bc31c",
+      "repo_relpath": "exploratory/wave25_B8c_flux_alpha_prime_control/results/c3_bbhl_alpha_prime_control.json",
+      "scratch_relpath": "wave25-B8c-flux-alpha-prime-control-2026-12-05/results/c3_bbhl_alpha_prime_control.json",
+      "sha256": "c60e402902717053c7496f460a06ad5a6435c72c1bbe4f40d8b8d95c0443d9f0"
+    },
+    "B8d_D01_chambers_for_b8b": {
+      "bytes": 431046,
+      "commit_ref": "f85cc990",
+      "repo_relpath": "exploratory/wave25_B8d_ks106_kahler_extcone/results/b8d_ks106_chambers_for_b8b.json",
+      "scratch_relpath": "wave25-B8d-ks106-kahler-extcone-2026-12-05/results/b8d_ks106_chambers_for_b8b.json",
+      "sha256": "e0a8eee8d0da769b3d4f4d176179547e9fab5cdaabf68833b3019b07e5906242"
+    },
+    "B8d_D01_handoff": {
+      "bytes": 6391,
+      "commit_ref": "f85cc990",
+      "repo_relpath": "exploratory/wave25_B8d_ks106_kahler_extcone/wave25_handoff.json",
+      "scratch_relpath": "wave25-B8d-ks106-kahler-extcone-2026-12-05/wave25_handoff.json",
+      "sha256": "f427418bc29a91627679556cd3477d131cad360f7741f58599ae93091a320f28"
+    },
+    "B8d_D01_m3_farkas_extcone": {
+      "bytes": 1110385,
+      "commit_ref": "f85cc990",
+      "repo_relpath": "exploratory/wave25_B8d_ks106_kahler_extcone/results/m3_farkas_pfaffian_and_extcone.json",
+      "scratch_relpath": "wave25-B8d-ks106-kahler-extcone-2026-12-05/results/m3_farkas_pfaffian_and_extcone.json",
+      "sha256": "dc76b57e74bbb26ee381e58cf5a486b17b68549df83c1289b16e73db16f8363e"
+    },
+    "E_Axiverse_fa_design_gate": {
+      "bytes": 17362,
+      "commit_ref": "036e2c03",
+      "repo_relpath": "exploratory/wave25_E_axiverse_fa_superradiance/design_gate.json",
+      "scratch_relpath": "wave25-E-axiverse-fa-superradiance-2026-12-04/design_gate.json",
+      "sha256": "b01857af259bd12ed67b08492c5b3ba8b603afdcd0c855a3af1cff7559709268"
+    },
+    "E_Axiverse_fa_verdict_py": {
+      "bytes": 21730,
+      "commit_ref": "036e2c03",
+      "repo_relpath": "exploratory/wave25_E_axiverse_fa_superradiance/verdict.py",
+      "scratch_relpath": "wave25-E-axiverse-fa-superradiance-2026-12-04/verdict.py",
+      "sha256": "ffd5783cc0cdd5a2ea4d44e7257ac67fced3383b3589a4beaf49e52cde3aafc2"
+    }
+  },
+  "valid_verdicts": [
+    "BLOCKED",
+    "OBSTRUCTED_WORLDSHEET_OR_PFAFFIAN_CONTROL",
+    "OBSTRUCTED_HESSIAN_OR_OPEN_D7_SCHUR",
+    "BULK_105MOD_KKLT_CERTIFIED_LINK4_EXCLUDED",
+    "BULK_105MOD_KKLT_CERTIFIED_CONDITIONAL_OPEN",
+    "FULL_C1_C2_LINK4_SURVIVES_DAY0"
+  ],
+  "verification_thresholds": {
+    "bbhl_noscale_max_abs_err": 1e-11,
+    "diw_stationarity_max_rel_residual": 1e-30,
+    "hessian_210x210_fd_vs_analytic_max_rel_err": 1e-06,
+    "hessian_80digit_2nd_fd_max_rel_err": 1e-10,
+    "ker_q_86source_nullspace_max_rel_residual": 1e-30,
+    "metric_cond_rel_err_vs_b8d": 1e-11,
+    "min_lean_live_mutations_rejected": 10,
+    "min_pure_init_lean_theorems": 24,
+    "pfaffian_hierarchy_physical_ceiling_decades": 20.0,
+    "stretched_curve_volume_string_min": 1.0,
+    "susy_ads_pairing_max_rel_err": 1e-12,
+    "zero_import_crosscheck_max_rel_err": 1e-30
+  }
+}

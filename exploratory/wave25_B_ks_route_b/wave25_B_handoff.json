@@ -1,0 +1,57 @@
+{
+ "schema": "wave25_B_handoff/1",
+ "lane": "B (Link 3 route b, Kreuzer-Skarke catalogue)",
+ "role": "B3 shared input inventory, replay harness and verification",
+ "baseline": "origin/main 70cee3f",
+ "headline": {
+  "census_decision": "PASS",
+  "total_rows": 473800776,
+  "distinct_hodge_pairs": 30108,
+  "primary_window": {
+   "h11_min": 2,
+   "h12_max": 5,
+   "rows": 6472,
+   "distinct_pairs": 265,
+   "odd_sum_rows": 622
+  },
+  "sensitivity_rows": {
+   "h12_le_10": 1056121,
+   "h12_le_20": 62592618
+  },
+  "control_rows": {
+   "seed_93_5": 133,
+   "mirror_101_1": 1,
+   "mirror_1_101": 1
+  },
+  "crosscheck_decision": "PASS",
+  "crosscheck_checks": 13,
+  "b2_replay_decision": "IDENTITIES_REPLAYED_PARTIAL",
+  "b2_replay_checks_total": 1122,
+  "b2_replay_checks_failed": 0,
+  "b2_replay_not_replayed": 22,
+  "lean_compiles": true,
+  "lean_mutants_killed": 3
+ },
+ "pinned_sha256": {
+  "design_gate.json": "eeec08a816e6a5be670744ffe3c21c208fd894272a7dd045f2f041700bb574da",
+  "census_stage0.json": "7238ae6b20ad6980e98dcc8ee0ffe05404e5746326eb57f87e7f09845a7fdcf0",
+  "census_hodge_pairs.json": "899bc3635c07327f1aa345ea04db8292c3330b8d8f94ede36bbe05b0b59e8c56",
+  "crosscheck_external.json": "c8b225e5559efad491e28d3d9b0329dc3ae4b0b4d1bd7fcfc8011ebdbada7a54",
+  "b2_stage1_replay.json": "12dfeefd723388bcd2c8fdffebaa751cf45aaeacc3127e59ef919c8913ab0a2a",
+  "lean/lean_status.json": "e1a88205d22eb2d37993cb6cbbe6ad503178d5298c2962b7c472b26efc5e9a7d",
+  "inputs/hf_tree_polytopes4d.json": "c835ae68e4a0869c896810ab33b19314353ea5df081fbe74f6df1ed3f365983b",
+  "inputs/alltoric.spec.gz": "5101f5a8f98b664c70424b2aaf9846c15121207bea4d57e389adf98984fd0038",
+  "inputs/x23g_ks_count.json": "f26ec783f38f847dcedd9502da85b014d147a75946b6e0d5f8c8e5751550128f",
+  "inputs/pulsar_e0375d0_stage1_pfv_results.json": "de5a7a8efadb7baf43b19c8c50b7ccf378a2f5c89cc83175661355896b8fd4df",
+  "inputs/pulsar_79f0d31_b2_handoff.json": "44d133ce7a0f0cdfc1c086bd0a770d00407c0e3dbc2eab7534d9d8bc0432abdf",
+  "inputs/b1_catalog_table_57e4b969.tsv": "f50159891dd0caba8d360cac89da317cb18ccb4c93a01fabfb3154c6b7b0d4df",
+  "inputs/prism_b1v2_b1_to_b2_handoff.json": "142e3ff76f154ac7cb28faf4210bbea83fded77785b698a1e6d3461862aacd1b",
+  "inputs/prism_b1b_to_b2_handoff.json": "bbb78f428d014a9a4d165ef5c48e52717ee0a07c2ded032a8f68343068faf1c8",
+  "inputs/prism_b1b_handoff_summary.json": "f115e2baf7e8b7d03b53939f5492efa261a7fc3d1857c0bca1f69e5d43fbeab3",
+  "inputs/prism_b1b_sl4z_bridge_ks74_4_04.json": "d6fcedc1a3d5d58a98e2e02cc1c60b0feef1c2e7e69bb12b5b8087b9b04b0a2e",
+  "inputs/prism_b1b_case1_p2_marks.json": "f98c46a15ba48755bdc474f8b98c0d73c2f7e8e596674b0dd4fdf8de1b2ad3bb",
+  "scan_reconciliation.json": "ec0b9540ac3283129364a2fc5735327d7960179dc3baa09ee03d4cb69f953038"
+ },
+ "replay": "python3 -I reproduce.py --offline (no network). --live re-runs the census and rebuilds the pins.",
+ "scope": "Inventory, external cross-check, identity replay and scan reconciliation only. No stage 1 to stage 3 result and no C1 claim."
+}

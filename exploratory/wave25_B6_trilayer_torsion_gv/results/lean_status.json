@@ -1,0 +1,97 @@
+{
+  "lean_version": "4.36.0",
+  "pure_init": true,
+  "theorem_count": 15,
+  "theorems": [
+    "sum_fourthEven",
+    "neg_fourthEven",
+    "ks59_all_points_fourth_even",
+    "ks75_all_points_fourth_even",
+    "snf_index2_det_prod",
+    "all_even_3d_pfv_div4",
+    "all_even_M_coupling_even",
+    "positive_mori_combo_pos",
+    "ks59_all_even_witness_exact",
+    "ks75_witness_exact",
+    "b6_pfv_counts_exact",
+    "racetrack_gap_strict_pos",
+    "double_cover_volume_scales_by_8",
+    "verdict_fail_precedence",
+    "trilayer_lefschetz_exact"
+  ],
+  "axioms": {
+    "sum_fourthEven": [
+      "Quot.sound",
+      "propext"
+    ],
+    "neg_fourthEven": [
+      "Quot.sound",
+      "propext"
+    ],
+    "all_even_3d_pfv_div4": [
+      "Quot.sound",
+      "propext"
+    ],
+    "all_even_M_coupling_even": [
+      "Quot.sound",
+      "propext"
+    ],
+    "positive_mori_combo_pos": [
+      "Quot.sound",
+      "propext"
+    ],
+    "racetrack_gap_strict_pos": [
+      "Quot.sound",
+      "propext"
+    ],
+    "double_cover_volume_scales_by_8": [
+      "propext"
+    ],
+    "verdict_fail_precedence": [
+      "propext"
+    ],
+    "ks59_all_points_fourth_even": [],
+    "ks75_all_points_fourth_even": [],
+    "snf_index2_det_prod": [],
+    "ks59_all_even_witness_exact": [],
+    "ks75_witness_exact": [],
+    "b6_pfv_counts_exact": [],
+    "trilayer_lefschetz_exact": []
+  },
+  "checks": {
+    "compiles": true,
+    "no_error_text": true,
+    "no_warning_text": true,
+    "no_sorry": true,
+    "no_native_decide": true,
+    "axioms_subset": true,
+    "axioms_cover_all_theorems": true,
+    "no_classical_choice": true,
+    "theorem_count": 15
+  },
+  "mutants": [
+    {
+      "mutant": "M1_ks59_parity_mod3",
+      "killed": true
+    },
+    {
+      "mutant": "M2_all_even_3d_factor_2",
+      "killed": true
+    },
+    {
+      "mutant": "M3_ks59_margin_73",
+      "killed": true
+    },
+    {
+      "mutant": "M4_volume_factor_4",
+      "killed": true
+    },
+    {
+      "mutant": "M5_lefschetz_128_mismatch",
+      "killed": true
+    }
+  ],
+  "mutants_killed": 5,
+  "mutants_total": 5,
+  "pass": true
+}

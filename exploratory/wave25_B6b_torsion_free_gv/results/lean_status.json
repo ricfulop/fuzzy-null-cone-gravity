@@ -1,0 +1,123 @@
+{
+  "lean_version": "4.36.0",
+  "pure_init": true,
+  "theorem_count": 26,
+  "theorems": [
+    "sl4z_bridge_det_one",
+    "sl4z_dual_vertices_map_exact",
+    "sl4z_primal_vertices_map_exact",
+    "ks74_28_unimodular_det_one",
+    "ks74_04_unimodular_det_one",
+    "ks74_05_unimodular_det_one",
+    "ks74_28_w10_pfv_and_action_refutation",
+    "ks74_28_w2_and_2x2_same_sign_phase_flip",
+    "ks74_04_alt_w8_pfv_certified",
+    "ks74_04_alt_w17_pfv_certified",
+    "ks74_04_alt_w41_pfv_certified",
+    "ks74_04_alt_fiber_sum_k1_zero",
+    "ks74_04_alt_fiber_sum_k2_to_k5_zero",
+    "ks74_04_alt_active_shells_exact",
+    "krypton_1483_multicover_cancellation",
+    "case_i_p2_tadpole_margins",
+    "glsm_balance_ks74_28",
+    "glsm_balance_ks74_04_alt",
+    "hkty_mobius_invert_exact",
+    "hkty_negative_ell_residue_sign",
+    "b6b_lefschetz_det1_budget",
+    "b6b_verdict_dominance",
+    "hkty_negative_ell_quad_sign_mr2_zero",
+    "b6b_amd01_amended_counts_exact",
+    "b6b_guarded_hierarchy_rejects_contradiction",
+    "b6b_case_i_w2_vs_2x2_split"
+  ],
+  "axioms": {
+    "krypton_1483_multicover_cancellation": [
+      "propext"
+    ],
+    "hkty_mobius_invert_exact": [
+      "propext"
+    ],
+    "b6b_verdict_dominance": [
+      "propext"
+    ],
+    "sl4z_bridge_det_one": [],
+    "sl4z_dual_vertices_map_exact": [],
+    "sl4z_primal_vertices_map_exact": [],
+    "ks74_28_unimodular_det_one": [],
+    "ks74_04_unimodular_det_one": [],
+    "ks74_05_unimodular_det_one": [],
+    "ks74_28_w10_pfv_and_action_refutation": [],
+    "ks74_28_w2_and_2x2_same_sign_phase_flip": [],
+    "ks74_04_alt_w8_pfv_certified": [],
+    "ks74_04_alt_w17_pfv_certified": [],
+    "ks74_04_alt_w41_pfv_certified": [],
+    "ks74_04_alt_fiber_sum_k1_zero": [],
+    "ks74_04_alt_fiber_sum_k2_to_k5_zero": [],
+    "ks74_04_alt_active_shells_exact": [],
+    "case_i_p2_tadpole_margins": [],
+    "glsm_balance_ks74_28": [],
+    "glsm_balance_ks74_04_alt": [],
+    "hkty_negative_ell_residue_sign": [],
+    "b6b_lefschetz_det1_budget": [],
+    "hkty_negative_ell_quad_sign_mr2_zero": [],
+    "b6b_amd01_amended_counts_exact": [],
+    "b6b_guarded_hierarchy_rejects_contradiction": [],
+    "b6b_case_i_w2_vs_2x2_split": []
+  },
+  "checks": {
+    "compiles": true,
+    "no_error_text": true,
+    "no_warning_text": true,
+    "no_sorry": true,
+    "no_native_decide": true,
+    "axioms_subset": true,
+    "axioms_cover_all_theorems": true,
+    "no_classical_choice": true,
+    "theorem_count": 26
+  },
+  "mutants": [
+    {
+      "mutant": "M1_sl4z_det_two",
+      "killed": true
+    },
+    {
+      "mutant": "M2_ks74_28_unimodular_index2",
+      "killed": true
+    },
+    {
+      "mutant": "M3_w10_eff_ratio_false",
+      "killed": true
+    },
+    {
+      "mutant": "M4_fiber_k1_nonzero",
+      "killed": true
+    },
+    {
+      "mutant": "M5_active_shell_s2_minus_188",
+      "killed": true
+    },
+    {
+      "mutant": "M6_case_i_tadpole_148",
+      "killed": true
+    },
+    {
+      "mutant": "M7_mobius_factor_4",
+      "killed": true
+    },
+    {
+      "mutant": "M8_w2_tadpole_19_broken",
+      "killed": true
+    },
+    {
+      "mutant": "M9_amd01_amended_sum_19",
+      "killed": true
+    },
+    {
+      "mutant": "M10_case_i_2x2_false_bound",
+      "killed": true
+    }
+  ],
+  "mutants_killed": 10,
+  "mutants_total": 10,
+  "pass": true
+}

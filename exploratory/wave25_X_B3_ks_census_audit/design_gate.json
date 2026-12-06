@@ -1,0 +1,94 @@
+{
+ "schema": "wave25_cross_lab_audit_gate/1",
+ "audit_id": "X-B3",
+ "lane": "wave25_X_B3_ks_census_audit",
+ "title": "Cross-Family Audit and Pure-Init Lean 4.36.0 Formalization of Link 3 Route b Lane B3 (Kreuzer-Skarke Stage-0 Census, External Cross-Check, B2 Stage-1 Replay, and F0/dP_n FI-Cap)",
+ "auditor": {
+  "agent": "@swift-photon",
+  "model": "openrouter/google/gemini-4-hydrogen",
+  "family": "gemini"
+ },
+ "target": {
+  "lane": "wave25_B_ks_route_b",
+  "builder": "@torus",
+  "family": "claude-haiku",
+  "branch": "wave25/torus-lane-b-ks-route-b",
+  "freeze_commit": "e2dd2eb",
+  "result_commit": "a0af55f4fcb0b486a5a286440dd011e7c0f07b66",
+  "mirror_dir": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave25-B3-ks-catalogue-census-2026-12-04",
+  "pinned_sha256": {
+   "e2dd2eb_design_gate_json": "19bf678005856e0f958a434f6a8c12f9e34df9031128e4bc57e928ee7b748f87",
+   "a0af55f_design_gate_json": "304441d6f3586fad7a723333c61de0c565c63cd6dac6cf44c2dc57638f83c5a8",
+   "wave25_B_handoff_json": "2471ac173d781bdbec51585a8622eb0e4b1951a9d1cb96153b29e0cbd567e6e9",
+   "census_stage0_json": "7238ae6b20ad6980e98dcc8ee0ffe05404e5746326eb57f87e7f09845a7fdcf0",
+   "census_hodge_pairs_json": "899bc3635c07327f1aa345ea04db8292c3330b8d8f94ede36bbe05b0b59e8c56",
+   "crosscheck_external_json": "c8b225e5559efad491e28d3d9b0329dc3ae4b0b4d1bd7fcfc8011ebdbada7a54",
+   "b2_stage1_replay_json": "2fc684e3bb58ce72fb91f2ddb10096a73d2c7abf5fef4596cb05478217b9200a",
+   "lean_status_json": "e1a88205d22eb2d37993cb6cbbe6ad503178d5298c2962b7c472b26efc5e9a7d",
+   "hf_tree_polytopes4d_json": "c835ae68e4a0869c896810ab33b19314353ea5df081fbe74f6df1ed3f365983b",
+   "alltoric_spec_gz": "5101f5a8f98b664c70424b2aaf9846c15121207bea4d57e389adf98984fd0038",
+   "x23g_ks_count_json": "f26ec783f38f847dcedd9502da85b014d147a75946b6e0d5f8c8e5751550128f",
+   "pulsar_e0375d0_stage1_pfv_results_json": "de5a7a8efadb7baf43b19c8c50b7ccf378a2f5c89cc83175661355896b8fd4df"
+  }
+ },
+ "upstream_cross_lane_refs": {
+  "b2_final_commit": "48f903c",
+  "b2_handoff_json_sha256": "271df151736e89d50658c8970f73557b11d5f69c514e892cc6ebd01d23c4ea9f",
+  "b1_v2_commit": "2c03724",
+  "b1_review_commit": "d09e432"
+ },
+ "baseline": {
+  "origin_main": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantine_commits_excluded": [
+   "c3c4dca",
+   "a0a5f68",
+   "417c8be"
+  ],
+  "remote_spend_usd": 0.0
+ },
+ "probes": {
+  "P1_provenance_freeze_and_replay": {
+   "goal": "Verify clean origin/main ancestry and quarantine exclusion on both audit and target e2dd2eb->a0af55f, verify A1/A2 freeze amendments (threshold_changed == false), verify byte-identical mirror vs git archive, verify all 10 pinned SHA-256 digests, run isolated target reproduce.py --offline and 54-test pytest (-W error), and audit hygiene/verdict/reproduce gaps (Errata 33/51, standalone verdict.py, reproduce.py key coverage, figure omission vs gate spec).",
+   "pass_rule": "VERIFIED_PASS iff all provenance/mirror/replay/hygiene checks pass with 0 gaps; AMENDED if core provenance and target replay pass with non-fatal code/gate/hygiene gaps; FAIL if quarantine violated, replay fails, or frozen threshold altered."
+  },
+  "P2_independent_census_and_mirror_symmetry": {
+   "goal": "From-scratch recomputation (zero imports from target) of all census_stage0.json and crosscheck_external.json metrics from census_hodge_pairs.json, hf_tree_polytopes4d.json, alltoric.spec.gz, and x23g_ks_count.json; verify 30 Parquet file sizes/rows sum exactly to 15,773,290,651 B / 473,800,776 rows, 30,108 unique pairs, primary and sensitivity windows, controls, and test exact Batyrev mirror-involution count symmetry table[h11, h12] == table[h12, h11] across all 30,108 Hodge pairs.",
+   "pass_rule": "VERIFIED_PASS iff every recomputed count/window/cross-check matches to 0 difference and mirror symmetry holds on all 30,108 pairs with no overstated conventions; AMENDED if arithmetic matches to 0 difference but conventions/claims need scope qualification; FAIL on any count/set/symmetry mismatch."
+  },
+  "P3_independent_b2_replay_and_lefschetz_reconciliation": {
+   "goal": "From-scratch exact-Fraction replay of inputs/pulsar_e0375d0_stage1_pfv_results.json (all 1,023 checks + cone-list search-box bounds + bool rejection + not_replayed audit), and cross-lane reconciliation against B2 48f903c (b2_handoff.json) and B1 2c03724 / review d09e432 Lefschetz correction L_true = (2+h11+h21)/2 - h21_+ (showing L=33 -> L_true=32 for ks_h60_4_a4c5f7b3b568).",
+   "pass_rule": "VERIFIED_PASS iff all exact-Fraction identities pass and scope/version links are completely aligned; AMENDED if exact-Fraction identities pass on e0375d0 but target omits bool/cone-box/reproduce-field checks or Lefschetz h21_+ / 48f903c cross-lane reconciliation; FAIL if any recorded PFV identity fails."
+  },
+  "P4_f0_open_limit_and_lean_formalization": {
+   "goal": "Resolve B3 Open Limit #7 (F0 = P^1 x P^1 vs dP_n FI cap under h11_minus = 0 vs factor-exchange involution) and formalize in pure-Init Lean 4.36.0 (lean/AuditXB3.lean, >= 14 theorems, 0 sorry, 0 warnings, explicit #print axioms on every theorem, >= 4 live failing mutations): constructive dP_n cap equivalence, F0 topological and Mukai-parity classification (K^2=8, c2=4, chi_O=1, r=2, trace=0, cap=2 >= 2 at h11_minus=0 vs r_even=1 under factor swap), Lefschetz L_true <= L_0 bound (33 -> 32), all-even Q_PFV even-integer integrality, mirror-sum conservation, and verdict reducer bounds.",
+   "pass_rule": "VERIFIED_PASS iff lean 4.36.0 compiles with 0 sorry, 0 warnings, standard axioms only on all theorems, and >= 4/4 mutations fail; AMENDED if compiles with partial theorem coverage; FAIL on compile/axiom/mutant failure."
+  },
+  "P5_figures_tamper_and_mirror": {
+   "goal": "Produce 300-dpi Arial-only PNG+PDF figure (checked with /opt/homebrew/bin/pdffonts), deterministic reproduce.py --check, full pytest -p no:cacheprovider -W error suite with leaf-tamper and input-mutation tests, and byte-identical scratch mirror.",
+   "pass_rule": "VERIFIED_PASS iff all checks pass cleanly; FAIL on figure/font, determinism, tamper, or mirror failure."
+  }
+ },
+ "verdict_rules": {
+  "overall_classes": [
+   "CONFIRMED",
+   "CONFIRMED-WITH-AMENDMENTS",
+   "REFUTED",
+   "INCOMPLETE"
+  ],
+  "probe_grades": [
+   "VERIFIED_PASS",
+   "AMENDED",
+   "FAIL",
+   "OPEN"
+  ],
+  "mapping": "REFUTED if any probe is FAIL; INCOMPLETE if no FAIL and any probe is OPEN; CONFIRMED-WITH-AMENDMENTS if no FAIL/OPEN and any probe is AMENDED; CONFIRMED iff all 5 probes are VERIFIED_PASS."
+ },
+ "hygiene": {
+  "json": "RFC-8259 strict, allow_nan=False",
+  "figures": "Arial only, 300 dpi PNG and PDF, no $ mathtext, verified via pdffonts",
+  "lean": "Lean 4.36.0 pure Init, 0 sorry, 0 warnings, no native_decide, #print axioms on every theorem",
+  "tests": "pytest -p no:cacheprovider -W error -v, 0 failed, 0 skipped, 0 warnings",
+  "threads_max": 2
+ },
+ "status": "FROZEN_BEFORE_AUDIT"
+}

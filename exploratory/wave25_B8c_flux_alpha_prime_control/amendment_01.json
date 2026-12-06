@@ -1,0 +1,110 @@
+{
+  "additive_only_no_base_mutation": true,
+  "amendment_id": "B8c-AMD-01",
+  "amends_frozen_gate_sha256": "cc58fff91ffe64162a15092bab8bae0f374d8fd7147d1bf2e76b4cbf9415c536",
+  "amends_frozen_verdict_sha256": "90e3ef4aa0fbdda0204a967b88df8f3f5b83f07b6fd9b22190bd8ddc1814fa9c",
+  "b8_interface_contract_refinements": {
+    "b6b_results_json_fields_voxel_3399": [
+      "witness_index",
+      "chamber_id",
+      "M",
+      "K_pub",
+      "p",
+      "Q_PFV",
+      "L_budget",
+      "margin",
+      "multi_shell_li2.gs",
+      "multi_shell_li2.w0_dkm",
+      "lp_complete_s2",
+      "lp_complete_multi"
+    ],
+    "completeness_tier_policy_voxel_3399_prism_3512": {
+      "frozen_smax12_five_shell_complete_indices": [
+        8,
+        9,
+        17,
+        29,
+        38,
+        41,
+        49,
+        53,
+        54,
+        64,
+        65
+      ],
+      "frozen_smax12_s2_only_indices_requiring_smax13_replay": [
+        12,
+        13
+      ],
+      "rule": "Never promote w[12,13] to five-shell LP-complete at frozen S_max=12; preserve s2-only tier and cite explicit S_max=13 replay (2,379 classes) separately."
+    },
+    "flux_transport_source_fields_voxel_3399": [
+      "basis_map.P",
+      "basis_map.convention",
+      "native.N",
+      "native.M",
+      "native.K_pub",
+      "native.p",
+      "native.mori_pairings",
+      "native_mori_rays",
+      "native_sole_negative_mori_ray",
+      "source.N",
+      "source.M",
+      "source.K_pub",
+      "source.p",
+      "inside_frozen_native_flux_box"
+    ]
+  },
+  "basis_direction_regression_krypton_3453": {
+    "native_16cone_mori_rays_count": 12,
+    "native_pairings_total": 156,
+    "required_transport_rule": "p_native = P^T p_source; applying native 16-cone Mori rays to raw p_source produces false >= +1/8 feasibility on all 13 witnesses, whereas p_native reveals negative row (0,0,1,0) on all 13/13 (w[8,9,12,13,17] margins [-1/2, -1/2, -1, -1, -1/8]).",
+    "source_equivalent_separating_ray": [
+      0,
+      0,
+      -1,
+      2
+    ]
+  },
+  "date_utc": "2026-12-05",
+  "owner": "swift-photon",
+  "pinned_companion_artifacts": {
+    "B8a_design_gate_json": {
+      "commit_ref": "b153b958",
+      "repo_relpath": "exploratory/wave25_B8a_ks74_kahler_extcone/design_gate.json",
+      "scratch_relpath": "wave25-B8a-ks74-kahler-extcone-2026-12-05/design_gate.json",
+      "sha256": "011a483758cbb25b7fdba89b1c62c9e8738675fb26718b650e4ce4c37303f01d"
+    },
+    "B8a_verdict_py": {
+      "commit_ref": "b153b958",
+      "repo_relpath": "exploratory/wave25_B8a_ks74_kahler_extcone/verdict.py",
+      "scratch_relpath": "wave25-B8a-ks74-kahler-extcone-2026-12-05/verdict.py",
+      "sha256": "604bcc8a49e1f4ac16ef6e140e0a1ab6cc45b9430fd9c18d97d6be689b167a46"
+    },
+    "flux_transport_json": {
+      "commit_ref": "external_scratch_artifact",
+      "scratch_relpath": "wave25-voxel-ks74_4_04-flux-transport.json",
+      "sha256": "42166c41c3c4fc78303eae5ea95cf6e83a8d4549701607881b7401b51e68af1c"
+    }
+  },
+  "schema": "wave25_B8c_amendment_v1",
+  "verdict_guard_basalt_3432": {
+    "chamber_scope_statuses": [
+      "OBSTRUCTED",
+      "CONDITIONAL",
+      "CERTIFIED"
+    ],
+    "closes": "Makes all 4 declared B8c verdict classes cleanly reachable and mutually exclusive in verdict_guarded.py via explicit chamber_scope_status without editing frozen 2f3d0155 verdict.py."
+  },
+  "zero_torsion_case_i_upgrade_pulsar_3428_nickel_3477": {
+    "castelnuovo_rational_surfaces_total": "775/775",
+    "r11_e82_blowdowns": [
+      65,
+      69,
+      73,
+      77,
+      95
+    ],
+    "scope": "All 610/610 rigid E3s (incl. 232/232 B7 D07 E3s & E82) and 165/165 rigid O7s across all 11/11 Case I marks have Tors H^2(E, Z) = 0; meanwhile #3331/#3385 exclude nonzero Delta in fluxless-SO(8) across all 7/7 (74,4) det=1 marks."
+  }
+}

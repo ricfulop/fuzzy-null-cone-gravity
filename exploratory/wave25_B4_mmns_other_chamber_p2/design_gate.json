@@ -1,0 +1,52 @@
+{
+  "schema": "wave25_B4_mmns_other_chamber_p2_gate_v1",
+  "frozen_utc_date": "2026-12-04",
+  "base_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+  "quarantine_check": "git merge-base --is-ancestor c3c4dca HEAD must exit 1",
+  "core_link": "Link 3 (C1 moduli stabilization + quiver C2)",
+  "mechanism": "Construct explicit other-chamber regular fine star triangulations (FRSTs) activating the polytope-level strict-ready P2 triangles on MMNS aule (300), orome (312), and manwe (37) left open by X24G (Erratum 64), and test exact point-contraction isolation, 92/149-condenser disjointness, O7 avoidance, and Freed-Witten Z/2 B-field compatibility.",
+  "disjoint_from": [
+    "24K/X24K published orome AdS/dS rho=r rays 82/86/87",
+    "B1 prism small-h21 (2..4) KS catalog",
+    "B2 pulsar Q<=L PFV on B1",
+    "B3 torus 23G/24K regression harness",
+    "24N Iwasawa IIA",
+    "C1 helix Z2 bisection",
+    "C2a/C2b orbifold and fibered IIB"
+  ],
+  "sources": {
+    "mmns": {
+      "url": "https://raw.githubusercontent.com/AndreasSchachner/kklt_de_sitter_vacua/83c2eb2e24fddad696424cf851fb130c67321ffa/data/dS_examples/data.p",
+      "sha256": "2c1e8871bbcc6c2636599060b4ab11c1082b58a88d75db74633f1ea2c6632b84",
+      "licence": "Apache-2.0 (not committed)",
+      "note": "Downloaded at runtime into untracked temp cache and verified by exact SHA-256 before restricted unpickling"
+    },
+    "x24g_reference": {
+      "commit": "dfec09c",
+      "aule_strict_ready_p2": 300,
+      "orome_strict_ready_p2": 312,
+      "manwe_strict_ready_p2": 37
+    }
+  },
+  "cohort": [
+    {"name": "aule", "poly_id": 8, "h11": 93, "h21": 5, "L_budget": 50, "strict_ready_p2_expected": 300},
+    {"name": "orome", "poly_id": 9, "h11": 93, "h21": 5, "L_budget": 50, "strict_ready_p2_expected": 312},
+    {"name": "manwe", "poly_id": 28, "h11": 150, "h21": 8, "L_budget": 80, "strict_ready_p2_expected": 37}
+  ],
+  "stages": {
+    "S0_calibration": "Rebuild aule/AdS, orome/AdS, manwe/AdS from pinned MMNS data; verify Hodge (h11,h21), published O7/O3 counts, strict-ready P2 counts (300, 312, 37), and published r >= 2 negative control.",
+    "S1_frst_and_adjacency_screen": "For all 649 strict-ready P2 triangles across aule, orome, manwe: lift using exact integer/rational height vector h(p) forcing the P2 star (a,b,s),(b,c,s),(c,a,s), certify every 4-cone of the resulting FRST by exact hyperplane inequality, verify 2-face P2 topology, check 2-cone disjointness against published rigid condensers and O7 divisors.",
+    "S2_exact_ring_contraction_fw": "Run full exact rational intersection Ring, S^3=9, c2.S=-6 (chi_top=3, chi_O=1), r=1, exact disjoint-condenser rank d_pub == h11-1, exact ambient-nef contraction_cert + isolation (killed_surfaces == [] and forced_surfaces_exact == []), O7 intersection check, and Z/2 Freed-Witten B-field linear system over GF(2) on all S1 full-disjoint candidates plus at least 15 deterministic sample chambers (5 per polytope) to characterize failure mechanisms."
+  },
+  "compute_limits": {
+    "backend": "local CPU or ssh spark-0808, 1 heavy job, <= 2 threads",
+    "remote_spend_usd": 0,
+    "mac_load_guard_max": 24.0
+  },
+  "verdict_classes": [
+    "OTHER_CHAMBER_P2_SURVIVOR",
+    "OTHER_CHAMBER_P2_CONDITIONAL_O7_QUIVER",
+    "OTHER_CHAMBER_P2_OBSTRUCTED_SCOPED",
+    "INCOMPLETE"
+  ]
+}

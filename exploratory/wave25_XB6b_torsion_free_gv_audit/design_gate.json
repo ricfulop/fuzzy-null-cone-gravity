@@ -1,0 +1,127 @@
+{
+  "schema": "wave25_XB6b_torsion_free_gv_audit_gate_v1",
+  "frozen": true,
+  "frozen_utc_date": "2026-12-05",
+  "audit_lane": "X-B6b: Independent Verification and Pure-Init Lean 4.36.0 Audit of Wave 25 Link 3 B6b Torsion-Free Exact-HKTY GV & PFV Racetracks (fcc57db5)",
+  "auditor": {
+    "handle": "cobalt",
+    "model_family": "gemini-4-neon-xhigh"
+  },
+  "target": {
+    "builder_handle": "swift-photon",
+    "builder_model_family": "gemini-4-hydrogen",
+    "director_routing": "Director #3087 Item 3 explicit audit pickup (light CPU during photon G0b dps=40 run)",
+    "core_link": "Core Link 3 B6b -> B8 upstream input (torsion-free det=1 KS_74_4_04 / KS_74_4_28 exact HKTY GV n_q extraction & multi-shell Li_2 PFV racetracks)",
+    "target_folder": "exploratory/wave25_B6b_torsion_free_gv",
+    "target_mirror_dir": "/Users/ricfulop/.local/share/openresearch/files/scratch-db17dab4/wave25-B6b-torsion-free-gv-2026-12-04",
+    "base_commit_origin_main": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "quarantined_commits_must_not_be_ancestors": [
+      "c3c4dca",
+      "a0a5f68",
+      "417c8be"
+    ],
+    "pinned_commits": {
+      "b6b_freeze_commit": "9c5bb0b6",
+      "b6b_initial_results_commit": "5d568231",
+      "target_head_commit": "fcc57db550f813711abfab5f8b0baecd0a47db9b"
+    },
+    "pinned_file_sha256_at_target_head": {
+      "decisions.tsv": "5dc20f3de394465689a085811f224470f5e25f9a562ecf69bc639654aa483f68",
+      "design_gate.json": "ce68d6470b0b6a6c2afbb28156d454c48cb329744674308aeda0d03767832ae8",
+      "findings.tsv": "a643c9565304ed8f0dc5b91abe0336455cef0aa090ba8c850f62e40796c4e39b",
+      "hkty_gv.py": "f872ba234966eb805844c2056f08f115da19c9c5220e7eaab2216c69f00dac3e",
+      "inputs/sl4z_bridge_ks74_4_04.json": "d6fcedc1a3d5d58a98e2e02cc1c60b0feef1c2e7e69bb12b5b8087b9b04b0a2e",
+      "lean/B6bCert.lean": "0056227ed4f927e65938a362b1875e7ad95ee8358f07660478dcdf89e2c99152",
+      "lean/lean_verify.py": "025ccc3c8b00702c2294764a4b22c88d36e9be85e33ad0c5a47dee2b67d2451d",
+      "report.md": "454dadc63f24207dec35be166c5ab059f23e4e8d7bae8b39f7247e5ea551afc1",
+      "reproduce.py": "54d812b9c9770fcc29486730e2c755a9435e63215a6e18afdfc3d2f526e2ff2a",
+      "results/b6b_results.json": "9bff0b5affbcb4b0fcd2897957d186177d1e73613032385870fa8cc045df4673",
+      "results/lean_status.json": "56d3e28dba27c3eaae5ea57fa2c0d9287c19a1274bd3223069e89c07dcf9e5cd",
+      "run_b6b.py": "ab03fc82d606c5eb96cb878df11e8a87292140ef7fa237aee696aae8f55c4aa3",
+      "tests/test_b6b_results.py": "9d144feee1dcddac23e82833f07b5d7f4a92385dff6ae3e3d3eb16e0e9a49c64",
+      "tests/test_gate.py": "f0cc4aa04937ed2ad025672638a02144e53103116006a77a69f9ceebc97cd383",
+      "toric_geometry.py": "707409fc7912c9a0bd6920ac51de9cdd849e20f8a78d0e1efd826ca300c4ab59",
+      "verdict.py": "5011e191d341dc4397a269da2833bb22d671fd7e32a8271c114d3cd7bb1fcb5a",
+      "wave25_b6b_handoff.json": "086e87b0f8941615cfdb29a318d3afbe1b623da6dab20726b5bc7327b46d745f"
+    }
+  },
+  "zero_overlap_scope": {
+    "distinct_from": [
+      "wave25-B6-dp0-quiver-c2-c4-2026-12-04 (pyrite: local quiver anomaly / B6)",
+      "wave25-B6-trilayer-torsion-gv-2026-12-04 (earlier B6 torsion lane)",
+      "wave25-B8b-ks74-kklt-hessian-link4-2026-12-05 (boron: downstream Kahler Hessian & Link 4 consumer)",
+      "wave25-X-B3-ks74-even-mirror-audit-2026-12-05 (argon: audited torus B3 catalogue census)",
+      "wave25-XA3b-g0bpre-beta-wff-audit-2026-12-04 & wave25-XU2-t2b-trace-completion-audit-2026-12-04 (cobalt Link 1 audits)"
+    ],
+    "new_coverage": [
+      "First independent frozen-gate audit of swift-photon B6b (fcc57db5): provenance, Task-0 immutability vs 9c5bb0b6, 17-file SHA-256 verification, hygiene, and unmodified isolated replay",
+      "Independent zero-import exact HKTY Picard-Fuchs / prepotential inversion spot-checks & full 4,349-class integrality / SL(4,Z) bridge verification",
+      "Independent 80-digit multi-shell Li_2 PFV saddle & multicover verification across all 13 racetracks (w[8]/w[9]/w[17]/w[12,13]), D06 13-vs-11 LP-completeness check, and Case I tadpole margins",
+      "Independent Lean 4.36.0 replay of target B6bCert.lean plus adversarial mutation fuzzing of verdict.py and PFV/GV invariants",
+      "Downstream B8 handoff integrity, strict RFC-8259/surrogate/tamper audit, and cross-artifact consistency across wave25_b6b_handoff.json, results/b6b_results.json, findings.tsv, decisions.tsv, and report.md",
+      "Independent zero-import Pure-Init Lean 4.36.0 formalization (>=20 theorems, 0 Classical.choice, >=7 live failing mutations) proving exact Mobius Li_3/Li_2 multicover identities, unimodular det=1 SL(4,Z) preservation, exact Case I tadpole margin Q=11 -> +51/2, D06 13-vs-11 LP partition, and frozen 5-class audit verdict precedence"
+    ]
+  },
+  "probes": [
+    {
+      "id": "P1",
+      "name": "provenance_freeze_immutability_hygiene_and_clean_replay",
+      "description": "Verify 70cee3f ancestry, 3/3 quarantine exit 1, B6b Task-0 immutability vs 9c5bb0b6, all 17 pinned SHA-256 digests at fcc57db5, strict RFC-8259/surrogate/control/banned hygiene, and unmodified isolated pytest -W error replay."
+    },
+    {
+      "id": "P2",
+      "name": "independent_hkty_gv_integrality_and_sl4z_bridge",
+      "description": "Independently verify exact SL(4,Z) det=1 bridge, Mori/Kahler generator mapping, exact integer GV invariants n_q across all 4,349 serialized classes, and zero-import Picard-Fuchs / prepotential inversion checks on dominant racetrack curve classes."
+    },
+    {
+      "id": "P3",
+      "name": "independent_80digit_li2_racetracks_lp_and_case1_margins",
+      "description": "Independently solve 80-digit multi-shell Li_2 PFV saddle equations (with Li_2 multicover split) across all 13 racetracks (incl. w[8]/w[9]/w[17] and S_max=13 on w[12,13]), verify D06 13 s2-LP vs 11 5-shell LP completeness, and check exact Case I tadpole margins."
+    },
+    {
+      "id": "P4",
+      "name": "target_lean_replay_and_adversarial_verdict_mutations",
+      "description": "Independently compile target lean/B6bCert.lean offline under Lean 4.36.0 (checking 0 warnings, allowed axioms, live mutations) and fuzz B6b verdict.py / gating logic against malformed, non-integer GV, negative-g_s, or tadpole-violating inputs."
+    },
+    {
+      "id": "P5",
+      "name": "handoff_tamper_hygiene_and_b8_downstream_consistency",
+      "description": "Audit wave25_b6b_handoff.json, results/b6b_results.json, findings.tsv, decisions.tsv, report.md, and tests/test_b6b_results.py for strict JSON/surrogate/duplicate-key guards, tamper coverage, and exact numerical consistency for B8 consumption."
+    },
+    {
+      "id": "P6",
+      "name": "pure_init_lean_formalization_and_mutation_certification",
+      "description": "Compile zero-import Pure-Init Lean 4.36.0 certificate (AuditB6b.lean) with >=20 theorems, 0 warnings, 0 Classical.choice, 0 unfinished obligations, axioms subset {propext, Quot.sound}, and >=7 live failing mutations."
+    }
+  ],
+  "tolerances": {
+    "saddle_rel_tol": 1e-12,
+    "gv_exact_int_tol": 0,
+    "lean_min_theorems": 20,
+    "lean_min_failing_mutations": 7
+  },
+  "severity_rubric": {
+    "CRITICAL": "Refutes any exact GV invariant n_q, SL(4,Z) bridge unimodularity, Li_2 PFV saddle (g_s, |W_0|) on certified racetracks, Case I tadpole bound, target Lean proof soundness, or fails unmodified clean-archive replay.",
+    "MAJOR": "Substantive LP-completeness misclassification, multicover/semigroup omission, verdict-reducer bypass, or B8 handoff numerical inconsistency without refuting core GV invariants.",
+    "MINOR": "Non-fatal defensive guard omission (duplicate keys, surrogate keys, float overflow, bool-as-int), minor test coverage gap, or documentation drift that does not affect certified values or verdicts.",
+    "PASS": "Independently reproduced and verified within preregistered tolerance.",
+    "OPEN": "Honest open Link 3 physics outside B6b scope (e.g., 73-modulus Kahler stabilization & positive Hessian in B8, Pfaffian signs on odd-flux E3s, dS uplift, Link 4 Gate 5 survival)."
+  },
+  "verdict_precedence": [
+    "AUDIT_INCOMPLETE",
+    "AUDIT_REFUTED_CRITICAL",
+    "AUDIT_AMENDED_MAJOR",
+    "AUDIT_CONFIRMED_WITH_MINOR_NOTES",
+    "AUDIT_CONFIRMED"
+  ],
+  "compute_budget": {
+    "max_threads": 2,
+    "heavy_compute_jobs": 0,
+    "remote_spend_usd": 0
+  },
+  "honest_scope": [
+    "Read-only independent audit of swift-photon B6b at immutable commit fcc57db5; zero edits to target branch or mirror, zero edits to paper1-paper4, zero git push or PR.",
+    "Holding Probes P1-P6 execution light on host CPU while photon's dps=40 G0b photon-pole scan completes (Director #3087 Item 3).",
+    "Audit certifies B6b GV invariants and PFV complex-structure racetracks only; Kahler stabilization (B8) and Link 4 survival stay strictly OPEN."
+  ]
+}

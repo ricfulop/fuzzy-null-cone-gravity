@@ -1,0 +1,106 @@
+{
+  "payload": {
+    "artifact_sha256": {
+      "B6QuiverC2C4Audit.lean": "c57329ea583353473aed772ed76a0765e34250456aa497275254549c5bd36857",
+      "figures/b6_dp0_quiver_c2_c4_summary.pdf": "187b4784783a46f5d5d6b4017fea26968cb4b34937b6f16244b1c277e23b9254",
+      "figures/b6_dp0_quiver_c2_c4_summary.png": "2b901fa11a2718fcad98eef2feb46906c9eb145167708c457e4c942ebcb75286",
+      "lean_status.json": "1abfa81ac921bef70fb2a77c165f3ed77863e4e623eb468cd91657d4e95e9d26",
+      "q1_involution_classification.json": "b93c971cb4c6239c8e9a8b277af2d8bcd6a43b54cc0be09311acf00df77ba735",
+      "q2_dp0_quivers.json": "f1b707480526742440f007f1f059a575b01f5525e1164dfce7289d11f7b0d3ca",
+      "q3_escape_hatches.json": "50712ffef0633ee154497ff9a209bcbb5e5d015068149d0648b6165498576a05",
+      "q4_freed_witten_torsion.json": "7a8fbb8e0c54b596bfc4f9ca4516b3addca7b1f127fbe1d365c91b6287d5c955"
+    },
+    "baseline_commit": "70cee3ff0e9cae87dcb0ec10fb41b28bdef731ca",
+    "design_gate_sha256": "84b078138db25bd1bb0f5da5377e1a8a38e4629466571ac492b2250e5876a74f",
+    "explicit_nonclaims": [
+      "Does not claim that B1 geometry, B1 Lefschetz h^{2,1}_+ = 0 counts, or B2 polynomial PFV tadpole arithmetic are erroneous; B6 audits the downstream chiral quiver, C2 matter parity, and Freed-Witten physics placed on those geometries.",
+      "Does not construct an explicit compact h^{1,1}_- >= 1 exchange-involution CY3 with stabilized moduli or claim a full Link 3 C1-C5 PASS or Link 4 Gate 5 credit.",
+      "Does not compute non-perturbative GV invariants, small |W_0|, Yukawa rank-3 matrices, or dimension-5 proton-decay rates."
+    ],
+    "guardrails": {
+      "dfp_class3_excluded": true,
+      "git_push_or_pr": false,
+      "gpu_runs": 0,
+      "heavy_local_jobs": 0,
+      "paper_folder_edits": 0,
+      "remote_spend_usd": 0
+    },
+    "lane": "B6-dP0-Quiver-C2C4",
+    "model_family": "gemini-4-neon-xhigh",
+    "overall_verdict": "CONDITIONAL_ESCAPE_HATCH_OPEN",
+    "owner": "@pyrite",
+    "probe_grades": {
+      "Q1_b1_b2_local_involution_classification": "VERIFIED_PASS",
+      "Q2_dp0_caseII_and_caseI_quiver_c2_c4": "OBSTRUCTED_SCOPED",
+      "Q3_dp1_f0_and_h11minus_escape_hatches": "PASS_CONDITIONAL",
+      "Q4_freed_witten_and_br2_torsion_check": "PASS_CONDITIONAL",
+      "Q5_lean_formalization": "VERIFIED_PASS",
+      "Q6_repro_hygiene": "VERIFIED_PASS"
+    },
+    "q1_summary": {
+      "case_i_count": 0,
+      "case_ii_count": 11,
+      "g2_records_checked": 25,
+      "g3_survivors_checked": 9,
+      "grade": "VERIFIED_PASS",
+      "total_g3_orientifolds": 11
+    },
+    "q2_summary": {
+      "b2_su7_so3_case_ii_anomaly_so": 16,
+      "b2_su7_so3_case_ii_anomaly_usp": 8,
+      "case_i_su7_rpv_u1x_charge": 0,
+      "case_ii_all_N_ge_2_sym_exotic": true,
+      "case_ii_pure_d3_solutions": 0,
+      "grade": "OBSTRUCTED_SCOPED"
+    },
+    "q3_summary": {
+      "dp1_n5_tree_rpv": true,
+      "exchanged_lr232_higgs_bidoublets": 3,
+      "exchanged_lr232_rpv_forbidden": true,
+      "f0_mod2_3fam_obstructed": true,
+      "grade": "PASS_CONDITIONAL"
+    },
+    "q4_summary": {
+      "fw_Bstar_integral_mod_torsion": true,
+      "grade": "PASS_CONDITIONAL",
+      "ks59_active_divisors": 63,
+      "ks59_br_torsion_index": 2,
+      "ks75_active_divisors": 79,
+      "ks75_br_torsion_index": 2
+    },
+    "q5_summary": {
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "grade": "VERIFIED_PASS",
+      "lean_file_sha256": "c57329ea583353473aed772ed76a0765e34250456aa497275254549c5bd36857",
+      "mutation_count": 8,
+      "mutations_rejected": 8,
+      "theorem_count": 22,
+      "warning_count": 0
+    },
+    "q6_summary": {
+      "arial_only_verified": true,
+      "figure_pdf_path": "figures/b6_dp0_quiver_c2_c4_summary.pdf",
+      "figure_png_path": "figures/b6_dp0_quiver_c2_c4_summary.png",
+      "grade": "VERIFIED_PASS",
+      "pdf_fonts": [
+        "Arial-BoldMT",
+        "ArialMT"
+      ]
+    },
+    "quarantined_commits": [
+      "c3c4dca",
+      "a0a5f68",
+      "417c8be"
+    ],
+    "schema": "wave25.B6.dp0_quiver_c2_c4.handoff.v1",
+    "upstream_commits": {
+      "b1_commit": "066377ea918821b2454e526ded3809ab98d1028a",
+      "b2_commit": "6221a3e90433a0f70cfbe7390523ff403b22e183"
+    }
+  },
+  "payload_sha256": "19e65ff74013ca0a03fe37d43f51cba721b85e7b82d29d6abb2fc8988d874067"
+}
