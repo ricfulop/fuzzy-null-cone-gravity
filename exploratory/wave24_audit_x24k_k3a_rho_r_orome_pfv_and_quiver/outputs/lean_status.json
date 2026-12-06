@@ -1,0 +1,131 @@
+{
+ "axioms_ok": true,
+ "axioms_used": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "errors": 0,
+ "every_theorem_printed": true,
+ "exit_code": 0,
+ "mutations": [
+  {
+   "after": "(34 + 166 : Nat) / 4 = 51",
+   "before": "(34 + 166 : Nat) / 4 = 50",
+   "exit_code": 1,
+   "name": "L_value",
+   "rejected": true
+  },
+  {
+   "after": "= 2 * 50 := by decide",
+   "before": "= 2 * 51 := by decide",
+   "exit_code": 1,
+   "name": "published_charge",
+   "rejected": true
+  },
+  {
+   "after": "neutralRank 9 4 = 89",
+   "before": "neutralRank 9 4 = 88",
+   "exit_code": 1,
+   "name": "neutral_rank",
+   "rejected": true
+  },
+  {
+   "after": "n + 1 \u2264 (n + 3) / 2 \u2194 n \u2264 2",
+   "before": "n + 1 \u2264 (n + 3) / 2 \u2194 n \u2264 1",
+   "exit_code": 1,
+   "name": "cap_bound",
+   "rejected": true
+  },
+  {
+   "after": "(17 * 48) % 6 \u2260 0",
+   "before": "(17 * 48) % 5 \u2260 0",
+   "exit_code": 1,
+   "name": "F10_print",
+   "rejected": true
+  },
+  {
+   "after": "(34 + 166 : Int) = 4 + 2 * ((93 - a) - a) + 2 * ((5 - b) - b) \u2192 a = 0 \u2227 b = 1",
+   "before": "(34 + 166 : Int) = 4 + 2 * ((93 - a) - a) + 2 * ((5 - b) - b) \u2192 a = 0 \u2227 b = 0",
+   "exit_code": 1,
+   "name": "lefschetz",
+   "rejected": true
+  },
+  {
+   "after": "(93 + 4 - 4) - (1 + k + e) + rv + (k - 2) = 93 - 2 - e + rv",
+   "before": "(93 + 4 - 4) - (1 + k + e) + rv + (k - 2) = 93 - 3 - e + rv",
+   "exit_code": 1,
+   "name": "saturation",
+   "rejected": true
+  },
+  {
+   "after": "(2 : Int) = 1 - 4 + 1",
+   "before": "(2 : Int) \u2260 1 - 4 + 1",
+   "exit_code": 1,
+   "name": "trace_pdp3c",
+   "rejected": true
+  }
+ ],
+ "mutations_rejected": 8,
+ "native_decide": false,
+ "sorry": 0,
+ "theorem_count": 54,
+ "theorems": [
+  "L_aule_AdS",
+  "L_aule_dS",
+  "L_orome_AdS",
+  "L_orome_dS",
+  "QO_twice_L",
+  "lefschetz_orome",
+  "lefschetz_aule",
+  "Q_aule_published",
+  "Kp_aule_published",
+  "Q_aule_minimum_Q",
+  "Kp_aule_minimum_Q",
+  "Q_aule_all_even_minimum_Q",
+  "Kp_aule_all_even_minimum_Q",
+  "Q_orome_published",
+  "Kp_orome_published",
+  "Q_orome_minimum_Q",
+  "Kp_orome_minimum_Q",
+  "Q_orome_all_even_minimum_Q",
+  "Kp_orome_all_even_minimum_Q",
+  "minor_rank_82_all_three",
+  "neutral_rank_82_all_three",
+  "minor_rank_82_all_three_cf_deleted",
+  "neutral_rank_82_all_three_cf_deleted",
+  "minor_rank_82_per_target",
+  "neutral_rank_82_per_target",
+  "minor_rank_82_per_target_cf_deleted",
+  "neutral_rank_82_per_target_cf_deleted",
+  "minor_rank_86_all_three",
+  "neutral_rank_86_all_three",
+  "minor_rank_86_all_three_cf_deleted",
+  "neutral_rank_86_all_three_cf_deleted",
+  "minor_rank_86_per_target",
+  "neutral_rank_86_per_target",
+  "minor_rank_86_per_target_cf_deleted",
+  "neutral_rank_86_per_target_cf_deleted",
+  "minor_rank_87_all_three",
+  "neutral_rank_87_all_three",
+  "minor_rank_87_all_three_cf_deleted",
+  "neutral_rank_87_all_three_cf_deleted",
+  "minor_rank_87_per_target",
+  "neutral_rank_87_per_target",
+  "minor_rank_87_per_target_cf_deleted",
+  "neutral_rank_87_per_target_cf_deleted",
+  "trace_one_minus_n",
+  "trace_dP3_dP2",
+  "cap_iff",
+  "cap_F0",
+  "caps_short",
+  "coupled_bounds",
+  "F10_lattice",
+  "saturation_identity",
+  "saturation_iff",
+  "saturation_needs_e_le_one",
+  "trace_controls"
+ ],
+ "toolchain": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "warnings": 0
+}
