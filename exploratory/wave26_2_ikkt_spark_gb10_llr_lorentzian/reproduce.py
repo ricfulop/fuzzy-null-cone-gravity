@@ -94,6 +94,41 @@ def check_parity():
     return count
 
 
+
+def check_statistics():
+    """Rebuild recorded threshold counts, circular moments and control bounds."""
+    refinement = load(RESULTS / "refinement.json")
+    checked = 0
+    for start in ("spread", "near-commuting"):
+        row = refinement[start]
+        for divisor, maxima in row["phase_path_maxima_rad"].items():
+            failures = row["numeric_failures"][divisor]
+            assert len(maxima) + failures == row["trajectories"]
+            jumps = failures + sum(value > refinement["threshold_rad"] for value in maxima)
+            assert jumps == row["jump_counts_including_failures"][divisor]
+            assert jumps / row["trajectories"] == row["jump_fractions"][divisor]
+            checked += 1
+
+    for arm in load(RESULTS / "density.json").values():
+        for group in ("density", "ordinary_reweighting"):
+            for row in arm[group]["rows"]:
+                bins = row["phase_quenched_bin_masses"]
+                conditional = row["conditional_bin_phases"]
+                assert math.isclose(sum(bins), 1.0, abs_tol=1e-12)
+                assert sum(row["bin_counts"]) == row["held_out_draws"]
+                reconstructed = sum(mass * complex(*phase) for mass, phase in zip(bins, conditional) if mass)
+                assert abs(reconstructed - complex(*row["phase"])) <= 1e-12
+                checked += 1
+
+    lorentzian = load(RESULTS / "lorentzian.json")
+    rows = lorentzian["rows"]
+    assert all(sum(row["pfaffian_sign_counts"].values()) == row["draws"] for row in rows)
+    assert max(x for row in rows for x in row["controls"].values()) == lorentzian["max_control_residual"]
+    snrs = [row[name]["weight_snr"] for row in rows for name in ("fermionic", "bosonic")]
+    assert (min(snrs) if all(x is not None for x in snrs) else None) == lorentzian["min_weight_snr"]
+    return checked + len(rows)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
@@ -104,9 +139,11 @@ def main():
     if args.check:
         assert path.read_text() == rendered, "Archived result summary differs"
         count = check_parity()
+        statistics = check_statistics()
         for item in ROOT.rglob("*.json"):
             load(item)
-        print(f"Verified 1 deterministic summary, 4 checkpoint hashes and {count} FP64 parity cases")
+        print(f"Verified 1 deterministic summary, 4 checkpoint hashes, "
+              f"{count} FP64 parity cases and {statistics} statistical records")
     else:
         RESULTS.mkdir(exist_ok=True)
         path.write_text(rendered)
