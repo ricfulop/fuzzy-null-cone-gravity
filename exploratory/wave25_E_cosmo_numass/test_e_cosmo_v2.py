@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D113).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D114).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -921,6 +921,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M25", ["T24", "T32", "T34", "points"]),
     ("M26", ["T23", "T28", "points"]),
     ("M27", ["T17", "T24"]),
+    ("M28", ["T23", "T28", "T31_partition", "points"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -3135,6 +3136,142 @@ def test_M27_moves_only_the_interval_and_straddle_records_and_leaves_the_joints_
     assert base["reported"] == under["reported"]                                 # M30's reporting path is not touched
 
 
+# ---------------------------------------------------------------- M28, the 3x guard is non-strict (D114)
+
+# calcite #10603 clears D113 at fb974095 (keep both floors for M27) and proceeds to M28 alone, in gate order: the 3x guard rejects a sum
+# equal to 3 x lightest as well as a sum below it, at the point guard (label), the fixed-lightest interval guard (classify_interval, on
+# sum_hi) and the joint guard (classify_joint, on sum_hi against lightest_lo). The gate's M28 line reads "the 3x guard is non-strict: a
+# sum equal to 3 x lightest raises ... Changed at freeze: B26, I33, I35"; the structured changed_at_freeze lists add I42, and calcite asks
+# for all four equality cases. The product stays exact, and _NONSTRICT_3X is on for the M28 run only. Measured on fb974095 plus this
+# change: four label flips (B26, I33, I35, I42), each FAIL_OSC to RAISE_ValueError. The kill set is T23 (B26, I33, I35), T28 (I35 and
+# I42, and the M34 control's line, which goes empty), points (B26) and T31_partition (I19's lowest breakpoint, 0.0675, which is exactly
+# 3 x lightest and is not a fixture endpoint). The records that move are joints (I35, I42), partition (I19) and t23 (outcomes).
+M28_FREEZE = ["B26", "I33", "I35", "I42"]
+M28_KILLS = ["T23", "T28", "T31_partition", "points"]
+M28_CONTROLS_ABOVE = ("I19.p1", "I06", "I36", "I37", "B07")   # strictly above 3 x lightest, margins 0.0025 to 0.0225; I39 is malformed
+# (lightest_lo above lightest_hi), so it expects RAISE_ValueError in every run and is not a control
+M28_CONTROLS_BELOW = ("B25", "I32", "I34")                          # strictly below by about 3e-30: the base guard raises
+
+
+def _m28_on():
+    return rp._NONSTRICT_3X.set(True)
+
+
+def _m28_off(token):
+    rp._NONSTRICT_3X.reset(token)
+
+
+def test_M28_the_switch_is_off_outside_a_run_and_on_only_inside_one(gates):
+    assert rp._NONSTRICT_3X.get() is False
+    token = _m28_on()
+    try:
+        assert rp._NONSTRICT_3X.get() is True
+        assert rp._SUM_STRADDLE_LABEL.get() is False and rp._DECIMAL_3X.get() is False   # M28 leaves the other switches alone
+    finally:
+        _m28_off(token)
+    assert rp._NONSTRICT_3X.get() is False
+
+
+def test_M28_the_four_freeze_fixtures_sit_exactly_at_three_times_their_lightest_mass_and_no_other_fixture_does(gates):
+    _, gate29 = gates
+    by = {fx["id"]: fx for fx in gate29["interval_fixtures"]}
+    margin = {}
+    for p in gate29["box_fixtures"] + gate29["rows"] + gate29["subregion_probes"]:
+        if p.get("sum_eV") is not None and p.get("lightest_eV") is not None:
+            margin[p["id"]] = rp.dec_fraction(p["sum_eV"]) - 3 * rp.dec_fraction(p["lightest_eV"])
+    for fid, fx in by.items():
+        if fx.get("kind") == "joint":
+            margin[fid] = rp.dec_fraction(fx["sum_hi_eV"]) - 3 * rp.dec_fraction(fx["lightest_lo_eV"])
+        elif fx.get("lightest_eV") is not None:
+            margin[fid] = rp.dec_fraction(fx["sum_hi_eV"]) - 3 * rp.dec_fraction(fx["lightest_eV"])
+    assert sorted(i for i, m in margin.items() if m == 0) == M28_FREEZE
+    for fid in M28_CONTROLS_ABOVE:
+        assert margin[fid] > 0, fid
+    for fid in M28_CONTROLS_BELOW:
+        assert margin[fid] < 0, fid
+
+
+def test_M28_labels_exactly_the_four_equality_fixtures_and_they_raise_instead_of_failing_osc(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    base = _all_outcomes(gate29, th)
+    token = _m28_on()
+    try:
+        m28 = _all_outcomes(gate29, th)
+    finally:
+        _m28_off(token)
+    assert sorted(i for i in base if base[i] != m28[i]) == M28_FREEZE
+    assert {i: base[i] for i in M28_FREEZE} == {i: "FAIL_OSC" for i in M28_FREEZE}
+    assert {i: m28[i] for i in M28_FREEZE} == {i: "RAISE_ValueError" for i in M28_FREEZE}
+
+
+def test_M28_keeps_the_canonical_label_strictly_above_three_times_the_lightest_mass_and_the_base_raise_below(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    base = _all_outcomes(gate29, th)
+    token = _m28_on()
+    try:
+        m28 = _all_outcomes(gate29, th)
+    finally:
+        _m28_off(token)
+    for fid in M28_CONTROLS_ABOVE:
+        assert m28[fid] == base[fid] and m28[fid] != "RAISE_ValueError", fid
+    for fid in M28_CONTROLS_BELOW:
+        assert base[fid] == "RAISE_ValueError" and m28[fid] == base[fid], fid
+
+
+def test_M28_I19s_lowest_breakpoint_moves_from_fail_osc_to_a_raise_at_exactly_three_times_its_lightest_mass(gates):
+    _, gate29 = gates
+    th = rp.thresholds(gate29)
+    fx = {f["id"]: f for f in gate29["interval_fixtures"]}["I19"]
+    light = rp.dec_fraction(fx["lightest_eV"])
+    template = {"ordering": fx["ordering"], "cosmology": fx["cosmology"], "lightest_eV": fx["lightest_eV"]}
+    first = next(bp for bp in rp.PARTITION_SPECS["I19"]["bp"] if bp[0] == "rat")
+    assert rp.dec_fraction(first[1]) - 3 * light == 0
+    assert rp._partition_label(first[1], template, th) == "FAIL_OSC"
+    token = _m28_on()
+    try:
+        assert rp._partition_label(first[1], template, th) == "RAISE_ValueError"
+    finally:
+        _m28_off(token)
+
+
+def test_M28_fails_the_measured_kill_set_and_no_other_check_and_leaves_the_gate_and_the_switch_unchanged(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M28")
+    assert gate29 == before                       # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M28_KILLS
+    for name in rp.KILL_CHECKS:
+        if name not in M28_KILLS:
+            assert fails[name] == [], name
+    assert sorted(line.split(":", 1)[0] for line in fails["points"]) == ["B26"]
+    assert sorted(line.split(":", 1)[0] for line in fails["T23"]) == ["B26", "I33", "I35"]
+    assert sorted(line.split(":", 1)[0] for line in fails["T31_partition"]) == ["I19"]
+    t28 = fails["T28"]
+    assert sum(1 for line in t28 if line.startswith("I35:")) == 1 and sum(1 for line in t28 if line.startswith("I42:")) == 1
+    assert any(line.startswith("the guard on lightest_hi changes []") for line in t28)
+    assert rp._NONSTRICT_3X.get() is False       # run_checks resets the switch
+
+
+def test_M28_leaves_T21_T34_and_the_sum_only_floors_and_the_edges_unchanged(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    fails, under = rp.run_checks(gate28, gate29, "M28")
+    assert fails["T21"] == [] and fails["T34"] == []
+    assert under["sum_only_floors"] == base["sum_only_floors"]
+    assert under["edges"] == base["edges"]
+
+
+def test_M28_moves_only_the_joints_partition_and_t23_records_and_leaves_the_reported_record(gates):
+    gate28, gate29 = gates
+    _, base = rp.run_checks(gate28, gate29)
+    _, under = rp.run_checks(gate28, gate29, "M28")
+    assert sorted(k for k in set(base) | set(under) if base.get(k) != under.get(k)) == ["joints", "partition", "t23"]
+    assert sorted(k for k in base["joints"] if base["joints"][k] != under["joints"][k]) == ["I35", "I42"]
+    assert base["reported"] == under["reported"]
+
+
 # ---------------------------------------------------------------- M18, the fixed-lightest box-range checks removed (D100)
 
 # The gate's M18 line is classify_interval with no box-range check, and the endpoints read without the box. calcite #8375
@@ -3332,8 +3469,9 @@ PARTITION_BRACKETS = {
 PARTITION_PROBE_CELLS = {"I19.p2": 1, "I19.p3": 3, "I43.p2": 1, "I43.p3": 3, "I43.p8": 5, "I43.p9": 7}
 # The only mutants whose labels move at a breakpoint or a probe, measured at D102, with M20 added at D106 (I19.p2, I43.p2 and
 # I43.p9 move under it) and M21 at D107 (its probes I19.p1 to I43.p10 and the outside neighbours of its edges move under it).
+# M28 (D114) joins at D114: its non-strict 3x guard raises at I19's lowest breakpoint, 0.0675, which is exactly 3 x lightest.
 # Every other mutant passes this check.
-PARTITION_MEASURED_FAILS = ["M1", "M15", "M19", "M2", "M20", "M21", "M4", "M8"]
+PARTITION_MEASURED_FAILS = ["M1", "M15", "M19", "M2", "M20", "M21", "M28", "M4", "M8"]
 
 
 def _partition_record(gate28, th=None):
@@ -3422,7 +3560,7 @@ def test_T31_partition_fails_when_an_expect_moves_and_writes_nothing(gates):
     assert gate28 == before                                                             # the check reads and writes nothing
 
 
-def test_T31_partition_kills_exactly_the_eight_mutants_it_measures(gates):
+def test_T31_partition_kills_exactly_the_nine_mutants_it_measures(gates):
     gate28, gate29 = gates
     measured = sorted(m for m in rp.MUTANTS if rp.run_checks(gate28, gate29, m)[0]["T31_partition"])
     assert measured == PARTITION_MEASURED_FAILS

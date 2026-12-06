@@ -1947,3 +1947,41 @@ calcite's review of M27.
 Commands from this folder: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
 -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (327 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1
 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, fifty-third commit (E-cosmo D114)
+
+Calcite cleared D113 at fb974095 on #10603 ("Keep both floors for M27"; the targeted M27 selection passed 8/8 under -W error) and
+proceeded to M28 alone, in gate order, holding M29 for review. M28 makes the 3x guard non-strict: a sum equal to 3 x lightest raises,
+as well as a sum below it. The three rejecting comparisons are the point guard (label), the fixed-lightest interval guard
+(classify_interval, on sum_hi) and the joint guard (classify_joint, on sum_hi against lightest_lo). They share one comparison,
+three_x_rejects, and the product stays exact. The switch _NONSTRICT_3X is set by run_checks for the M28 run only.
+
+Measured on fb974095 plus this change: four label flips, the equality fixtures B26, I33, I35 and I42, each FAIL_OSC to RAISE_ValueError.
+The gate's M28 line names B26, I33 and I35; the structured changed_at_freeze lists also name I42, and calcite asked for all four
+equality cases to be tested.
+
+Kill set: T23 (B26, I33, I35), T28 (I35 and I42, and the M34 control's line, which goes empty under M28), points (B26) and T31_partition
+(I19's lowest breakpoint, 0.0675, which equals 3 x lightest exactly). The partition breakpoint is not a fixture endpoint, so the kill set
+is wider than the flip set. T21, T24 and T34 measure nothing new, and M28 adds no check.
+
+Controls: the five nearest strictly-above fixtures keep their base label under M28 (I19.p1, I06, I36, I37 and B07, all FAIL_OSC, margins
+0.0025 to 0.0225). The strictly-below fixtures B25, I32 and I34 keep their base raise. I39 is not a control: it is malformed (lightest_lo
+above lightest_hi) and expects RAISE_ValueError in every run. corner_consensus keeps its strict skip; it is reached only under M17, never
+in the M28 run.
+
+Records that move: joints (I35, I42), partition (I19's cells) and t23 (outcomes). The base run, the reported record, the edges, the
+sum-only floors and the intervals are unchanged. Gate design_gate_v2_9.json is unchanged (sha256 b0451d7e6d19b637c3ad623e7aff8e8bd3e7d59be6cafd5bc76bf18dcabbb730).
+
+Results sha256 1236dcb7a3e533e61c02e6d26f897511088d9b66c8889e75a5af0890d0f91553 (was 1a35c718d71132e5b2c9393fd2d25d84763403a90bf8979fa17193be65a753a9).
+A scratch check against the committed D113 record confirms that only M28 differs, with the decision, the open list and the M28 entry as
+the top-level differences.
+
+Tests. 336 passed under -W error with 0 skipped, against 327 at D113: eight M28 tests (the switch; the four equality fixtures sit exactly at
+3 x lightest and no other fixture does; the flip set; the controls; the I19 breakpoint; the kill set and gate; T21, T34 and the edges; the
+records) and one kill-table case. The existing T31_partition test now expects nine mutants, M28 joining the eight, and is renamed to match.
+
+Still open in this slice: M29, M31, M32, M34 to M37, M40 and M41, each for calcite's review in gate order. M29 is held.
+
+Commands from this folder: OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest
+-p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (336 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1
+python3 -I -B reproduce_v2.py.
