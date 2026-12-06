@@ -768,7 +768,7 @@ T14 (the flags) is built. check_T14 reads the seven flag thresholds from their d
 - **The thresholds.** The seven are 0.053, 0.0642, 0.163, 0.129, 0.126, 0.177 and 0.0586 eV (test: thresholds). Each name's spelling (0p126 for 0.126) matches its definition, and a definition that disagrees with its name raises ValueError (test: refused).
 - **Every row.** All 29 rows and their 203 flags follow the strict rule. The gate's flag values equal the rule's, so the gate has no flag to correct (test: every flag).
 - **The boundary rows.** R24 (0.126) and R26 (0.177) have their named flag off, and R25 (0.1261) and R27 (0.1771) have it on. The rule gives the same values at the four sums, computed from the rule itself and not read from the gate (test: boundary pairs). A flag that breaks the rule on R24 is caught (test: caught).
-- **M14, as a control.** With >= in place of > for the two named flags, only R24 and R26 change, as the gate's M14 says. M14 is not yet in the mutant roster; the M1 to M42 slice registers it (test: M14 control).
+- **M14, as a control.** With >= in place of > for the two named flags, only R24 and R26 change, as the gate's M14 says. M14 was not in the mutant roster until D124, which registers it (see the D124 section; test: M14 control).
 - **Labels.** Flipping every flag leaves every label unchanged, so the flags do not reach a disposition (test: flipping).
 
 Results sha256 99de5cc73172bfe6f5721addc7d6dc9be71e2d48aa430042695797246c8290e4 (was 4c6b74cab918797ee515eac1f25de2c0eb08f0588c363f0e2e4d538be8e53e47). The file changes in three places: the decision field (D76), a new flags block, and T14 removed from the open list. The checks, the pair counts 218 and 232, the mutants M43 to M48 and the T34 claim are unchanged; T34_gap_claim is still FAIL, as before.
@@ -2129,3 +2129,19 @@ Tests. 403 passed under -W error with 0 skipped, against 397 at D122: five M41 t
 Still open in this slice: nothing. The open list named only M41, and with M41 registered it is empty.
 
 Commands from this folder: OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (403 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.
+
+## Reproduce step, slice 2, sixty-third commit (E-cosmo D124)
+
+Calcite ruled on #12306 that M14 is registered alone on D123 at 5689ee78, as option A: a run-local switch _NONSTRICT_FLAGS, read by strict_flags only for the two named flags M14_FLAGS (the 0.126 and 0.177 eV flags of R24 and R26). Those flags are set at or above their thresholds instead of strictly above them, in both the per-row and the boundary evaluations of check_T14. The ordinary strict rule, the gate and every label are unchanged, and no check is added; T14 is already in KILL_CHECKS.
+
+Measured on 5689ee78 plus this change. Scouted in memory before the ruling (#12282): the baseline T14 has no failure, and under M14 it fails four times. The four diagnostics, now pinned in the tests, are the per-row flags of R24 and R26 (the gate says False, the strict rule gives True) and the boundary records of R24 and R26 at 0.126 and 0.177 eV (the gate says False, the rule gives True, the table says False). The M14 control still names R24 and R26. No other check moves, and the kill set is T14 alone, as KILLED_BY records.
+
+Results sha256 5a27c5fdc2f69b89c56847761122e9eae7223bd9d0043fccf502f72fc4a5d681 (the D124 checkpoint for downstream review; D123's 6e95d44068a8f80f9ef8966f380c1d5de1dcfac03b67cbc741b08488e7fdd423 is kept as historical provenance). Against the committed D123 record the regenerated one differs only in the decision and the new M14 entry (kills T14, expected T14, as_expected true). The roster is M1 to M48, 48 mutant entries, all as_expected, and open_in_slice_1 is empty.
+
+Reconciled text. The reproduce_v2.py docstring now reads "M1 to M48 are registered; M14 was registered at D124". The report's M14 note (the D123 history) now says M14 was not in the roster until D124. The D87 test, test_T14_joins_the_roster_at_D87_and_no_other_registered_mutant_moves_a_flag, now allows M7 and M14 to move a flag, since M14 trips T14 by design.
+
+Tests. 408 passed under -W error with 0 skipped, against 403 at D123: four M14 tests (the switch off outside a run and the ordinary strict rule kept; the four pinned diagnostics and no other kill; the clean baseline T14 and the control; the 48-mutation roster and the record's entries) and one kill-table case.
+
+Still open in this slice: nothing. The open list is empty, and the roster is complete at M1 to M48.
+
+Commands from this folder: OMP_NUM_THREADS=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 python3 -I -B -W error -m pytest -p no:cacheprovider -rf -q --tb=line test_e_cosmo.py test_e_cosmo_v2.py (408 passed, 0 skipped); PYTHONDONTWRITEBYTECODE=1 python3 -I -B reproduce_v2.py.

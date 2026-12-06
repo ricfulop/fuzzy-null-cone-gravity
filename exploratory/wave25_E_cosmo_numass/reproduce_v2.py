@@ -1,4 +1,4 @@
-"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D123).
+"""Wave 25 E-cosmo reproduce step (gate v2.9; decisions D57 to D124).
 
 Scope so far:
   - strict reading of the pinned gates v2.8 and v2.9: sha256 pin, ASCII, no duplicate keys, no
@@ -55,7 +55,7 @@ Scope so far:
     gates by reference (D50), never as a decimal: each record equals its gate entry, rebuilds its radicands and certified
     bracket, and no bracket or long decimal appears in the handoff. It kills M5 and M24, the two mutants it measures.
 
-Outside this work (later slices): none (M1 to M41 and M42 to M48 are registered).
+Outside this work (later slices): none (M1 to M48 are registered; M14 was registered at D124, calcite #12306).
 
 Exactness: verdicts use fractions.Fraction only. Decimal reads the gate's strings and places a
 bracket, and a bracket is used only when Rule E certifies it. Importing this module writes nothing.
@@ -232,6 +232,11 @@ _OUTSIDE_UNRESOLVED = contextvars.ContextVar("e_cosmo_outside_unresolved", defau
 # box edge inside it. A sum-only straddle (lightest None) keeps UNRESOLVED_INTERVAL, and so does every other return. False outside a run;
 # run_checks sets it for the M41 run only.
 _RAW_BOUNDARY_STRADDLE = contextvars.ContextVar("e_cosmo_raw_boundary_straddle", default=False)
+# D124: the M14 switch of the run in progress (calcite #12306: option A on D123 5689ee78, M14 alone, T14 only). strict_flags sets
+# the two named flags, M14_FLAGS, at or above their threshold instead of strictly above it, in both the per-row and the boundary
+# evaluations of check_T14. Every other flag and the ordinary strict rule are unchanged. False outside a run; run_checks sets it for
+# the M14 run only.
+_NONSTRICT_FLAGS = contextvars.ContextVar("e_cosmo_nonstrict_flags", default=False)
 OTHER_ORDERING = {"NO": "IO", "IO": "NO"}
 
 BOX_TEXT = ("[6.92, 8.05] x 1e-5", "[2.451, 2.578] x 1e-3", "[2.421, 2.547] x 1e-3")
@@ -376,6 +381,7 @@ MUTANTS = {
                                     "with a box edge inside it, returns UNRESOLVED_BOUNDARY_OR_STRADDLE instead of UNRESOLVED_INTERVAL "
                                     "(the sum-only straddles, the other returns, and every point, joint, row and subregion-probe label "
                                     "are unchanged)"),
+    "M14": ("flag_nonstrict", "the 0.126 and 0.177 eV flags use >= in place of > (the gate's M14: flag changes R24, R26) for both the per-row and the boundary evaluations of check_T14 (T14 only; every other flag and the ordinary strict rule are unchanged)"),
 }
 # The check the gate names as the one that kills each mutant (alone).
 KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M47": ["T33"], "M48": ["T33"],
@@ -492,7 +498,12 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
              # T17 (3) and T24 (5). The changed record blocks are intervals (I05, I11 and I12) and subregions (the straddles I05, I11, I12, I19
              # and I43). T34_gap_claim fails at the baseline too, so it
              # is not a kill.
-             "M41": ["T17", "T24"]}
+             "M41": ["T17", "T24"],
+             # M14 (D124): measured under the mutant (calcite #12306: option A on D123 5689ee78, M14 alone, a run-local switch that
+             # strict_flags reads for the two named flags R24 and R26). T14 fails four times: the per-row flags of R24 and R26, and the
+             # boundary records of R24 and R26 at 0.126 and 0.177 eV. The baseline T14 is clean, the control still names R24 and R26,
+             # and no other check moves.
+             "M14": ["T14"]}
 # The checks whose failure counts as a kill. T34_gap_claim reports a printed bound and is not a kill. T14 joined at D87
 # with M7; no registered mutant before M7 moves a flag, so no kill set before D87 changes. T6 joined at D91 with M10:
 # no mutant before M10 changes a guard, so no kill set before D91 changes. T16 joined at D95 with M16: no mutant before M16
@@ -529,6 +540,8 @@ KILLED_BY = {"M43": ["T34"], "M44": ["T34"], "M45": ["T34"], "M46": ["T33"], "M4
 # outside-exit switch is off outside an M40 run (calcite #11830).
 # M41 (D123) adds no check either: its kills are read by checks that KILL_CHECKS already holds (T17 and T24), and the straddle label
 # switch is off outside an M41 run (calcite #11894).
+# M14 (D124) adds no check either: its kill is read by T14, which KILL_CHECKS already holds, and the flag switch is off outside
+# an M14 run (calcite #12306).
 KILL_CHECKS =("constants", "rule_b", "T6", "T16", "T31", "T31_partition", "T31_handoff", "T32", "T33", "points", "rows",
                "T34", "T28", "T17", "T24", "T22", "T14", "T23")
 # The ten T24 intervals that T34's text names as the step (ii) crossings of the footprint.
@@ -2086,8 +2099,10 @@ def flag_thresholds(gate):
 
 def strict_flags(s, th_by_flag):
     """rules.flags for one sum (a Fraction): each flag is set when the sum is strictly above its threshold. No label
-    reads a flag, so a flag never kills."""
-    return {name: s > th for name, th in th_by_flag.items()}
+    reads a flag, so a flag never kills. M14 (D124): under the M14 run only, the two named flags are set at or above their
+    threshold, in both the per-row and the boundary evaluations of check_T14 (calcite #12306)."""
+    nonstrict = _NONSTRICT_FLAGS.get()
+    return {name: (s >= th if (nonstrict and name in M14_FLAGS) else s > th) for name, th in th_by_flag.items()}
 
 
 def check_T14(gate, override=None):
@@ -2516,9 +2531,11 @@ def run_checks(gate28, gate29, mutant=None):
     upper_token = _UPPER_EDGE_UNTESTED.set(kind == "upper_edge_untested")   # M37 (D121): label skips the above-S_max rejection, M37 only
     outside_token = _OUTSIDE_UNRESOLVED.set(kind == "outside_unresolved")   # M40 (D122): the wholly-outside exits return UNRESOLVED_INTERVAL, M40 only
     raw_straddle_token = _RAW_BOUNDARY_STRADDLE.set(kind == "raw_boundary_straddle")   # M41 (D123): the step (ii) fixed-lightest straddle returns UNRESOLVED_BOUNDARY_OR_STRADDLE, M41 only
+    flag_nonstrict_token = _NONSTRICT_FLAGS.set(kind == "flag_nonstrict")   # M14 (D124): strict_flags reads the two named flags at or above their thresholds, M14 only
     try:
         return _run_checks(gate28, gate29, mutant)
     finally:
+        _NONSTRICT_FLAGS.reset(flag_nonstrict_token)
         _RAW_BOUNDARY_STRADDLE.reset(raw_straddle_token)
         _OUTSIDE_UNRESOLVED.reset(outside_token)
         _UPPER_EDGE_UNTESTED.reset(upper_token)
@@ -2680,6 +2697,8 @@ def _run_checks(gate28, gate29, mutant=None):
             pass                     # M40 (D122): classify_interval and classify_joint read the outside-exit switch, which run_checks sets
         elif kind == "raw_boundary_straddle":
             pass                     # M41 (D123): classify_interval reads the straddle label switch, which run_checks sets
+        elif kind == "flag_nonstrict":
+            pass                     # M14 (D124): strict_flags reads the flag switch, which run_checks sets
         elif kind == "interval":
             compare_ends = False     # M13: step (iii) returns the label at sum_lo without comparing the endpoints
         elif kind == "clip":
@@ -2771,7 +2790,7 @@ def build_report():
         "non_footprint_edges_with_fixtures": len(gaps)}}
     return {
         "gate": "wave25_E_cosmo_numass_reproduce_slice1",
-        "decision": "D123",
+        "decision": "D124",
         "pins": {"design_gate_v2_8.json": PIN28, "design_gate_v2_9.json": PIN29},
         "checks": {k: ("PASS" if not v else "FAIL") for k, v in base.items()},
         "failures": {k: v for k, v in base.items() if v},

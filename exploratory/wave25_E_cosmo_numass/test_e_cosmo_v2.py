@@ -1,4 +1,4 @@
-"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D123).
+"""Tests for the E-cosmo reproduce step (gate v2.9; decisions D57 to D124).
 
 Run from this folder, writing no bytecode and no pytest cache:
 
@@ -931,6 +931,7 @@ def test_the_pair_count_item_is_closed_by_the_builder_sign_off():
     ("M37", ["T24", "T31_partition", "T32", "T33", "points"]),
     ("M40", ["T17", "T23", "T28"]),
     ("M41", ["T17", "T24"]),
+    ("M14", ["T14"]),
 ])
 def test_mutants_are_killed_by_the_check_the_gate_names(gates, mutant, kills):
     gate28, gate29 = gates
@@ -1380,12 +1381,13 @@ def test_M7_strict_probes_at_the_moved_threshold_read_off_off_on():
 
 def test_T14_joins_the_roster_at_D87_and_no_other_registered_mutant_moves_a_flag(gates):
     """#6991 (calcite): on the D85 head T14 fails on none of the registered mutants, and an M7 injection trips only T14.
-    D87 adds T14 to KILL_CHECKS, so the roster grows by one check and no other kill set changes."""
+    D87 adds T14 to KILL_CHECKS, so the roster grows by one check and no other kill set changes. D124 registers M14, the
+    non-strict 0.126 and 0.177 eV flags, which trips T14 by design, so the two mutants that move a flag are M7 and M14."""
     gate28, gate29 = gates
     assert "T14" in rp.KILL_CHECKS
     for name in rp.MUTANTS:
         fails, _ = rp.run_checks(gate28, gate29, name)
-        assert (fails["T14"] == []) == (name != "M7"), name
+        assert (fails["T14"] == []) == (name not in ("M7", "M14")), name
 
 
 # ---------------------------------------------------------------- the floor mode of a run, nested and copied calls (D88)
@@ -5046,6 +5048,88 @@ def test_no_banned_token_anywhere_in_the_lane():
         rel = path.relative_to(HERE).as_posix()
         assert BANNED not in rel.lower(), rel
         assert BANNED.encode("ascii") not in path.read_bytes().lower(), rel
+
+
+# ---------------------------------------------------------------- M14, the non-strict 0.126 and 0.177 eV flags (D124)
+
+# The gate's M14 line (design_gate_v2_9.json, line 1477): the 0.126 and 0.177 eV flags use a non-strict comparison, and the flag
+# changes are R24 and R26. calcite #12306 approves option A on D123 5689ee78: M14 alone, a run-local switch that strict_flags reads for
+# the two named flags, in both the per-row and the boundary evaluations of check_T14. Measured: T14 alone fails, four times, the
+# per-row flags of R24 and R26 and the boundary records of R24 and R26 at 0.126 and 0.177 eV. The baseline T14 is clean and the control
+# still names R24 and R26. No check is added, and the gate and the ordinary strict rule are unchanged.
+M14_KILLS = ["T14"]
+M14_COUNTS = {"T14": 4}
+M14_DIAGNOSTICS = [
+    "R24 flag_w0wa_desy5_fc_0p126: gate says False, the strict rule gives True",
+    "R26 flag_w0wa_fc_0p177: gate says False, the strict rule gives True",
+    "R24 flag_w0wa_desy5_fc_0p126 at 0.126: the gate says False, the rule gives True, the table says False",
+    "R26 flag_w0wa_fc_0p177 at 0.177: the gate says False, the rule gives True, the table says False",
+]
+M14_ROSTER = ["M%d" % i for i in range(1, 49)]
+
+
+def _m14_on():
+    return rp._NONSTRICT_FLAGS.set(True)
+
+
+def _m14_off(token):
+    rp._NONSTRICT_FLAGS.reset(token)
+
+
+def test_M14_the_switch_is_off_outside_a_run_and_the_ordinary_strict_rule_is_unchanged(gates):
+    _, gate29 = gates
+    th = rp.flag_thresholds(gate29)
+    assert rp._NONSTRICT_FLAGS.get() is False
+    assert rp.strict_flags(Fraction("0.126"), th)["flag_w0wa_desy5_fc_0p126"] is False   # the ordinary rule: strictly above only
+    token = _m14_on()
+    try:
+        assert rp._NONSTRICT_FLAGS.get() is True
+        on = rp.strict_flags(Fraction("0.126"), th)
+        assert on["flag_w0wa_desy5_fc_0p126"] is True                                   # the named flag reads >= under M14
+        assert on["flag_w0wa_fc_0p177"] is False
+        assert rp.strict_flags(Fraction("0.177"), th)["flag_w0wa_fc_0p177"] is True
+        for name in th:
+            if name not in rp.M14_FLAGS:
+                assert on[name] == (Fraction("0.126") > th[name])                       # every other flag keeps the strict rule
+    finally:
+        _m14_off(token)
+    assert rp._NONSTRICT_FLAGS.get() is False
+    assert rp.strict_flags(Fraction("0.126"), th)["flag_w0wa_desy5_fc_0p126"] is False
+
+
+def test_M14_fails_T14_with_exactly_the_four_pinned_diagnostics_and_nothing_else(gates):
+    gate28, gate29 = gates
+    before = copy.deepcopy(gate29)
+    base_fails, _ = rp.run_checks(gate28, gate29)
+    fails, _ = rp.run_checks(gate28, gate29, "M14")
+    assert gate29 == before                                                              # the mutant writes nothing into the gate
+    assert sorted(k for k in rp.KILL_CHECKS if fails[k]) == M14_KILLS
+    assert {k: len(fails[k]) for k in M14_KILLS} == M14_COUNTS
+    assert fails["T14"] == M14_DIAGNOSTICS
+    for name in rp.KILL_CHECKS:
+        if name not in M14_KILLS:
+            assert fails[name] == [], name
+    assert fails["T34_gap_claim"] == base_fails["T34_gap_claim"]                         # T34_gap_claim fails at the baseline too
+    assert rp._NONSTRICT_FLAGS.get() is False                                            # run_checks resets the switch
+
+
+def test_M14_the_baseline_T14_is_clean_and_the_control_still_names_R24_and_R26(gates):
+    _, gate29 = gates
+    fails, record = rp.check_T14(gate29)
+    assert fails == []
+    assert record["M14_non_strict_changes"] == [["R24", "flag_w0wa_desy5_fc_0p126"], ["R26", "flag_w0wa_fc_0p177"]]
+    assert record["M14_gate_rows"] == rp.M14_GATE_ROWS == ["R24", "R26"]
+
+
+def test_M14_the_roster_is_the_48_mutations_and_the_record_holds_each_as_expected(gates):
+    assert sorted(rp.MUTANTS, key=lambda s: int(s[1:])) == M14_ROSTER
+    assert sorted(rp.KILLED_BY, key=lambda s: int(s[1:])) == M14_ROSTER
+    assert rp.MUTANTS["M14"][0] == "flag_nonstrict" and rp.KILLED_BY["M14"] == M14_KILLS
+    report = rp.build_report()
+    assert report["decision"] == "D124" and report["open_in_slice_1"] == []
+    assert sorted(report["mutants"], key=lambda s: int(s[1:])) == M14_ROSTER
+    assert all(v["as_expected"] for v in report["mutants"].values())
+    assert report["mutants"]["M14"]["kills"] == M14_KILLS and report["mutants"]["M14"]["expected"] == M14_KILLS
 
 
 def test_output_file_is_the_regenerated_report(gates):
