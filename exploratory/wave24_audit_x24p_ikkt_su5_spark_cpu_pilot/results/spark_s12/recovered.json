@@ -1,0 +1,108 @@
+{
+ "admission": [
+  {
+   "admitted": true,
+   "arch": "aarch64",
+   "exp_run_id": "142b2184-156b-490d-869e-18c74a4af2fb",
+   "host": "spark-0808",
+   "host_ok": true,
+   "label": "s12",
+   "load1": 2.47509765625,
+   "mem_avail_gb": 16.97185516357422,
+   "mem_floor_gb": 1.0,
+   "numpy": "1.26.4",
+   "os": "linux",
+   "python": "3.12.3",
+   "scipy": "1.11.4",
+   "threads": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+   },
+   "threads_ok": true,
+   "wait_wall_s": 0.00011920928955078125
+  },
+  {
+   "admitted": true,
+   "arch": "aarch64",
+   "exp_run_id": "142b2184-156b-490d-869e-18c74a4af2fb",
+   "host": "spark-0808",
+   "host_ok": true,
+   "label": "s12-stage2",
+   "load1": 3.16064453125,
+   "mem_avail_gb": 14.74367904663086,
+   "mem_floor_gb": 1.0,
+   "numpy": "1.26.4",
+   "os": "linux",
+   "python": "3.12.3",
+   "scipy": "1.11.4",
+   "threads": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+   },
+   "threads_ok": true,
+   "wait_wall_s": 0.00010061264038085938
+  }
+ ],
+ "files": {
+  "stage1.json": {
+   "bytes": 631547,
+   "sha256": "088a5af8543f375952aef3269d1f83868bb82bf6d19a926e04b877f3789bff0e"
+  },
+  "stage2.json": {
+   "bytes": 65104,
+   "sha256": "246bddbae1833348b28564c64ba941821841a77f8b805f6a79199615d97a3e7a"
+  },
+  "stage2_states.npz": {
+   "bytes": 134965,
+   "sha256": "e18fb402a439bac2b3a34cc090e953568461a2848fd483ce2841068562465c80"
+  }
+ },
+ "ledger": [
+  {
+   "arch": "aarch64",
+   "core_s": 185.71154595200005,
+   "exp_run_id": "142b2184-156b-490d-869e-18c74a4af2fb",
+   "gpu": false,
+   "host": "spark-0808",
+   "label": "s12-stage1",
+   "load1": 2.47509765625,
+   "mem_avail_gb": 16.97185516357422,
+   "paid_usd": 0,
+   "peak_rss_mb": 75.69140625,
+   "process_cpu_s": 571.831311952,
+   "stage": "stage1",
+   "status": "complete",
+   "threads": 1,
+   "wall_s": 571.8088500499725
+  },
+  {
+   "arch": "aarch64",
+   "core_s": 629.1322828,
+   "core_s_unattributed": 0.1968332479999617,
+   "exp_run_id": "142b2184-156b-490d-869e-18c74a4af2fb",
+   "gpu": false,
+   "host": "spark-0808",
+   "label": "s12-stage2",
+   "load1": 3.16064453125,
+   "mem_avail_gb": 14.74367904663086,
+   "paid_usd": 0,
+   "peak_rss_mb": 80.9140625,
+   "process_cpu_s": 815.207718864,
+   "stage": "stage2",
+   "status": "complete",
+   "threads": 1,
+   "wall_s": 243.4366147518158
+  }
+ ],
+ "log_sha256": "18dd963a7626ebf5ffebabf570e88e58db5676b64e1696f436d8dbfb00f1611d",
+ "problems": [],
+ "summary": [
+  "complete"
+ ]
+}
