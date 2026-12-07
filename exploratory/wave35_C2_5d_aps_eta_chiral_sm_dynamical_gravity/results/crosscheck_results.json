@@ -1,0 +1,214 @@
+{
+  "crosscheck": "W35-C2 Independent Zero-Local-Import Verification",
+  "ast_audit": {
+    "ast_zero_local_imports_verified": true,
+    "imports_detected": [
+      "__future__",
+      "ast",
+      "fractions",
+      "hashlib",
+      "json",
+      "math",
+      "mpmath",
+      "numpy",
+      "pathlib",
+      "typing"
+    ]
+  },
+  "mpmath_dps": 120,
+  "checks_passed": 21,
+  "checks_total": 21,
+  "all_passed": true,
+  "max_rel_err": 2.9046682478056455e-12,
+  "checks": [
+    {
+      "name": "C01_explicit_SU2_Berger_S3_matrix_spectrum_n0_to_6",
+      "expected": 0.0,
+      "computed": 8.881784197001252e-16,
+      "abs_err": 8.881784197001252e-16,
+      "rel_err": 8.881784197001252e-16,
+      "tol": 1e-13,
+      "passed": true
+    },
+    {
+      "name": "C02_S1_eta_polylog_Fourier_vs_Hurwitz_zeta",
+      "expected": 0.3110177634953864,
+      "computed": 0.3110177634953864,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "tol": 1e-15,
+      "passed": true
+    },
+    {
+      "name": "C03_CP2_Spin_c_index_45_and_48",
+      "expected": 21.0,
+      "computed": 21.0,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "tol": 0.0,
+      "passed": true
+    },
+    {
+      "name": "C04_K3xS1_45weyl_BL_phase_real",
+      "expected": 0.6665112509731168,
+      "computed": 0.6665112509731168,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "tol": 1e-14,
+      "passed": true
+    },
+    {
+      "name": "C05_K3xS1_45weyl_BL_phase_imag",
+      "expected": -0.7454949713621487,
+      "computed": -0.7454949713621487,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "tol": 1e-14,
+      "passed": true
+    },
+    {
+      "name": "C06_Berger_Pontryagin_mp_quad_vs_exact",
+      "expected": -0.019830446277222136,
+      "computed": -0.019830446277222136,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "tol": 1e-15,
+      "passed": true
+    },
+    {
+      "name": "C07_4D_curved_SU5_phase_atan2_vs_mpmath",
+      "expected": -0.0008122180318219652,
+      "computed": -0.0008122180318243244,
+      "abs_err": 2.3592239273284576e-15,
+      "rel_err": 2.9046682478056455e-12,
+      "tol": 1e-13,
+      "passed": true
+    },
+    {
+      "name": "C08_4D_curved_SM_U1Y_phase_atan2_vs_mpmath",
+      "expected": -0.04920595879665224,
+      "computed": -0.049205958796666116,
+      "abs_err": 1.3877787807814457e-14,
+      "rel_err": 2.820346996014361e-13,
+      "tol": 1e-13,
+      "passed": true
+    },
+    {
+      "name": "C09_c_Weyl_and_a_Euler_exact",
+      "expected": 5.2444444444444445,
+      "computed": 5.2444444444444445,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "tol": 0.0,
+      "passed": true
+    },
+    {
+      "name": "C10_pure_induced_xi0_pE_lo_Newton_120dps",
+      "expected": 0.2092559595172937,
+      "computed": 0.2092559595172937,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "tol": 1e-15,
+      "passed": true
+    },
+    {
+      "name": "C11_pure_induced_xi0_pE_hi_Newton_120dps",
+      "expected": 0.9227012253090939,
+      "computed": 0.9227012253090939,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "tol": 1e-15,
+      "passed": true
+    },
+    {
+      "name": "C12_resummed_Lambda_crit_over_MP",
+      "expected": 9.391637136387306,
+      "computed": 9.391637136387306,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "tol": 1e-14,
+      "passed": true
+    },
+    {
+      "name": "C13_resummed_pole_LHC_14TeV_Newton_120dps",
+      "expected": 0.7067628791997939,
+      "computed": 0.7067628791997939,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "tol": 1e-13,
+      "passed": true
+    },
+    {
+      "name": "C13_resummed_pole_W34C_SMG_3p29e15_Newton_120dps",
+      "expected": 1.504530545832158,
+      "computed": 1.504530545832158,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "tol": 1e-13,
+      "passed": true
+    },
+    {
+      "name": "C13_resummed_pole_M_P_reduced_Newton_120dps",
+      "expected": 3.145738756442455,
+      "computed": 3.145738756442455,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "tol": 1e-13,
+      "passed": true
+    },
+    {
+      "name": "C13_resummed_pole_M_Pl_full_Newton_120dps",
+      "expected": 4.676786878344411,
+      "computed": 4.676786878344411,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "tol": 1e-13,
+      "passed": true
+    },
+    {
+      "name": "C14_Stelle_A1c_breach_M_over_M2",
+      "expected": 3.6016662810427067,
+      "computed": 3.6016662810427067,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "tol": 1e-15,
+      "passed": true
+    },
+    {
+      "name": "C15_CC_overshoot_dex_W34C_PT",
+      "expected": 107.70131212381936,
+      "computed": 107.70131212381936,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "tol": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "C16_Wave25_5_of_5_live_SHA256_match",
+      "expected": 5.0,
+      "computed": 5.0,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "tol": 0.0,
+      "passed": true
+    },
+    {
+      "name": "C17_Wave25_exact_Fraction_H0_and_bmax_identity",
+      "expected": 1.0,
+      "computed": 1.0,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "tol": 0.0,
+      "passed": true
+    },
+    {
+      "name": "C18_Verdict_and_Option3_classification_consistent",
+      "expected": 1.0,
+      "computed": 1.0,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "tol": 0.0,
+      "passed": true
+    }
+  ]
+}
