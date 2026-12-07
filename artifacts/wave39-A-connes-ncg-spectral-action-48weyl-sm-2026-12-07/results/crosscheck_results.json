@@ -1,0 +1,48 @@
+{
+  "ast_audit": {
+    "imported_root_modules": [
+      "__future__",
+      "ast",
+      "fractions",
+      "json",
+      "math",
+      "mpmath",
+      "pathlib",
+      "sys",
+      "typing"
+    ],
+    "local_imports_found": [],
+    "zero_local_imports_verified": true
+  },
+  "checks": {
+    "ast_zero_local_imports": true,
+    "p1_anomalies_and_gut_5_3": true,
+    "p1_s2xs2_indep_a4_rel_err_lt_1e11": true,
+    "p2_a1c_breach_err_lt_1e14": true,
+    "p2_cc_floor_dex_err_lt_1e12": true,
+    "p2_rk4_2loop_triangle_diff_lt_1e4": true,
+    "p2_stelle_M2_rel_err_lt_1e14": true,
+    "p3_bv_complex_z1_err_lt_1e12": true,
+    "p3_bv_eucl_zero_err_lt_1e25": true,
+    "p4_wave25_and_lean_gate_passed": true
+  },
+  "crosscheck": "W39-A independent zero-local-import crosscheck",
+  "crosscheck_zero_local_imports_and_pass": true,
+  "metrics": {
+    "p1_s2xs2_indep_a4_rel_err": 6.890885804846091e-16,
+    "p2_a1c_breach_err": 0.0,
+    "p2_cc_floor_dex_err": 0.0,
+    "p2_rk4_2loop_log10_crossings": {
+      "12": 13.037161442404289,
+      "13": 14.23466983356807,
+      "23": 16.460526602433454
+    },
+    "p2_rk4_vs_dop853_max_diff": 6.533049656809453e-10,
+    "p2_stelle_M2_rel_err": 0.0,
+    "p3_bv_z0_abs_err": 1.8620114414809627e-30,
+    "p3_bv_z0_indep": 6.768124170804878,
+    "p3_bv_z1_abs_err": 8.08736951879739e-16,
+    "p3_bv_z1_indep_im": 32.98975276532161,
+    "p3_bv_z1_indep_re": 6.67717724518034
+  }
+}
