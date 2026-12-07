@@ -1,0 +1,96 @@
+{
+  "axioms_used": [
+    "Quot.sound",
+    "propext"
+  ],
+  "bounded_scope_note": "Pure-Init Lean 4.36.0 kernel proofs cover exact integer/rational DOF supertraces, fermion-dominance discriminant/root destruction, constructive repair thresholds, quartic Vise cardinality scaling, QCD confinement DOF jump, master quadratic balance, Cribiori-Tonioni CEB vanishing, nuCKN BBN ceiling, and 3-way fail-closed gate logic; continuum 120-digit integrals and loop functions are verified in Python/SymPy and cross-checked independently.",
+  "build_ok": true,
+  "classical_choice_used": false,
+  "lean_file": "lean/Wave33TrackA.lean",
+  "lean_file_sha256": "2402879e8551c92740878014ef66eaa818c922505286f761498da0c776e9cc74",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mutation_results": [
+    {
+      "id": "M01_fake_positive_sm_delta",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M02_fake_graviton_flips_delta",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M03_fake_48weyl_delta_count",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M04_fake_fermion_root_sign_flip",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M05_fake_species_split_ratio_half",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M06_fake_r3_min_bosons_60",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M07_fake_7_thermal_bosons_pass_neff",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M08_fake_qcd_dof_jump_19",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M09_fake_nuckn_0p64_passes_bbn",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M10_fake_verdict_bypasses_integrity",
+      "rejected": true,
+      "returncode": 1
+    }
+  ],
+  "mutations_escaped": 0,
+  "mutations_rejected": 10,
+  "mutations_total": 10,
+  "native_decide_count": 0,
+  "pure_init_no_mathlib": true,
+  "sorry_count": 0,
+  "stderr": "",
+  "theorem_count": 20,
+  "theorems": [
+    "sm_boson_count_unbroken_eq_broken",
+    "sm_delta_45weyl_no_graviton",
+    "graviton_bulk_dof_and_delta_45weyl",
+    "sm_delta_48weyl_with_graviton",
+    "fermion_pos_lambda_no_real_root",
+    "repair_r1b_neg_lambda_positive_discriminant",
+    "repair_r2a_species_split_45weyl",
+    "repair_r2a_species_split_48weyl",
+    "repair_r3_min_bosons_45weyl",
+    "repair_r3_min_bosons_48weyl",
+    "repair_r3_thermal_neff_ceiling_exact",
+    "vise_quartic_cardinality_scaling",
+    "vise_lhc_exceeds_holographic_floor",
+    "qcd_confinement_dof_jump_exact",
+    "master_quadratic_balance_identity",
+    "cribiori_tonioni_ceb_vanishes",
+    "nuckn_bbn_ceiling_violated_at_desi_fits",
+    "verdict_fail_closed_on_integrity_or_repairs",
+    "verdict_scoped_obstruction_sound",
+    "verdict_constructive_viable_requires_all"
+  ],
+  "warnings": 0,
+  "zero_axiom_theorem_count": 10
+}

@@ -1,0 +1,193 @@
+{
+  "candidate_summary": [
+    {
+      "id": "baseline_2611_sm_45weyl_posL",
+      "obstruction_gates": [
+        "P1_fermion_dominance_Delta_minus_60_destroys_large_N_root_and_flips_entropy_concavity",
+        "P2_BranchA_cutoff_9p44meV_fails_LHC_by_minus_15p17_dex_and_excises_QED_m_e",
+        "P3_EWSB_destroys_dS_saddle_on_BranchA",
+        "P4_fixed_N_crushes_inflation_and_BranchA_excises_Wave25_Link1_electron_floor"
+      ],
+      "p1_ok": false,
+      "p2_ok": false,
+      "p3_ok": false,
+      "p4_ok": false,
+      "role": "baseline"
+    },
+    {
+      "id": "repair_r1a_graviton_ghost_horizon_posL",
+      "obstruction_gates": [
+        "P1_bulk_graviton_10_minus_8_equals_plus2_leaves_Delta_minus_60_or_minus_66",
+        "P1_horizon_edge_O_sqrtN_and_Polchinski_phase_O_1_cannot_flip_bulk_sign",
+        "P2_Vise_unrepaired"
+      ],
+      "p1_ok": false,
+      "p2_ok": false,
+      "p3_ok": false,
+      "p4_ok": false,
+      "role": "constructive_repair"
+    },
+    {
+      "id": "repair_r1b_fermion_dominated_negL_AdS_to_dS",
+      "obstruction_gates": [
+        "P2_BranchA_5p12meV_fails_LHC_by_minus_15p44_dex",
+        "P2_BranchB_14TeV_fails_Higgs_nat_644x_and_violates_SGH_by_plus_60p68_dex",
+        "P3_BranchA_EW_overshoot_plus_26p75_dex_and_BranchB_2loop_Higgs_753x",
+        "P4_positive_V_inf_destroys_real_dS_saddle_completely_during_inflation"
+      ],
+      "p1_ok": true,
+      "p2_ok": false,
+      "p3_ok": false,
+      "p4_ok": false,
+      "role": "constructive_repair"
+    },
+    {
+      "id": "repair_r2a_holographic_and_species_split_cardinality",
+      "obstruction_gates": [
+        "P1_species_split_hard_cutoff_breaks_gauge_Ward_identities",
+        "P2_Bekenstein_82p3MeV_fails_LHC_by_minus_5p23_dex_and_CKN_3p81meV_by_minus_15p57_dex",
+        "P2_species_split_BranchB_fails_Higgs_644x_and_N_B_over_SGH_plus_61p16_dex",
+        "P4_dynamical_nuCKN_DESI_fits_fail_BBN_and_Planck_CMB_by_33p6_to_56p0_sigma"
+      ],
+      "p1_ok": false,
+      "p2_ok": false,
+      "p3_ok": false,
+      "p4_ok": false,
+      "role": "constructive_repair"
+    },
+    {
+      "id": "repair_r2b_blinov_draper_depleted_dos",
+      "obstruction_gates": [
+        "P2_loses_physical_Higgs_pole_mass_stability_local_dMH2_over_mH2_5p03e15",
+        "P2_no_known_unitary_local_Lorentz_invariant_microscopic_formulation",
+        "P3_does_not_suppress_classical_tree_EW_QCD_phase_transition_latent_heat",
+        "P4_dynamical_CKN_DESI_violates_BBN_and_CMB_while_CEB_forbids_inflation"
+      ],
+      "p1_ok": false,
+      "p2_ok": false,
+      "p3_ok": false,
+      "p4_ok": false,
+      "role": "constructive_repair"
+    },
+    {
+      "id": "repair_r3_heavy_dark_bosons_10TeV",
+      "obstruction_gates": [
+        "P1_remains_fermion_dominated_up_to_108p2_TeV_due_to_slow_tau_threshold",
+        "P2_above_108p2_TeV_fails_Higgs_by_3p85e4_and_N_over_SGH_by_plus_64p2_dex",
+        "P4_fixed_N_crushes_GUT_inflation_below_H_BBN"
+      ],
+      "p1_ok": false,
+      "p2_ok": false,
+      "p3_ok": false,
+      "p4_ok": false,
+      "role": "constructive_repair"
+    },
+    {
+      "id": "repair_r3_light_cold_secluded_bosons",
+      "obstruction_gates": [
+        "P2_BranchA_max_cutoff_4p70meV_fails_LHC_by_minus_15p47_dex",
+        "P2_BranchB_14TeV_fails_Higgs_nat_644x_and_violates_SGH_by_plus_60p68_dex",
+        "P3_BranchA_EWSB_destroys_dS_saddle_and_BranchB_2loop_Higgs_753x",
+        "P4_fixed_N_crushes_GUT_inflation_by_minus_55p0_dex_BrA_and_minus_85p3_dex_BrB"
+      ],
+      "p1_ok": true,
+      "p2_ok": false,
+      "p3_ok": false,
+      "p4_ok": false,
+      "role": "constructive_repair"
+    }
+  ],
+  "cosmological_coupling_constraints": {
+    "cribiori_tonioni_CEB_q_1_3_allows_inflation": false,
+    "fixed_N_GUT_inflation_suppression_BrA_dex": -54.99866239092693,
+    "fixed_N_GUT_inflation_suppression_BrB_dex": -85.34088598702023,
+    "nuCKN_DESI_DR2_DESY5_CMB_sigma": 51.02365842473773,
+    "nuCKN_DESI_DR2_Pantheon_CMB_sigma": 33.56031674154599,
+    "nuCKN_nu_max_BBN_dNeff_0p17": "0.5076028863234018",
+    "nuCKN_nu_max_Planck_CMB_3sigma": "0.06663061248300383"
+  },
+  "downstream_consumers": [
+    "W33-B",
+    "W33-C"
+  ],
+  "exact_benchmarks": {
+    "BranchA_holographic_saturation": {
+      "Ltilde_eq_GeV": "9.440961739927055e-12",
+      "N": "3.312443160144714e+122",
+      "N_over_SGH_obs": 1.0,
+      "dMH2_veltman_over_mH2": "3.396041656050674e-81",
+      "fails": [
+        "LHC_14TeV (-15.17 dex)",
+        "QED_m_e (-7.73 dex)",
+        "BBN_1MeV (-8.02 dex)",
+        "EWSB_pretuning (+26.75 dex R1b / saddle lost R3)"
+      ]
+    },
+    "BranchB_LHC_14TeV": {
+      "EW_latent_heat_frac_shift_R1b": "2.365584935584156e-5",
+      "Ltilde_eq_GeV": 14000.0,
+      "N": "1.601753298171598e+183",
+      "N_over_SGH_obs": "4.835564629285959e+60",
+      "QCD_latent_heat_frac_shift_R1b": "4.38487106917808e-19",
+      "dMH2_top_over_mH2": 933.3146495336273,
+      "dMH2_veltman_over_mH2": 644.0414971887378,
+      "fails": [
+        "Higgs_1loop_644x_and_2loop_753x",
+        "Superholographic_N (+60.68 dex)",
+        "Fixed_N_GUT_inflation (-85.34 dex R3 / no saddle R1b)"
+      ],
+      "log10_N_over_SGH_obs": 60.6844471921866
+    },
+    "BranchB_SuperGUT_1e16GeV": {
+      "Ltilde_eq_GeV": 1e+16,
+      "N": "4.169495257631191e+230",
+      "log10_N_over_SGH_obs": 108.09993504947364,
+      "log10_dMH2_veltman_over_mH2": 26.51739456556867
+    },
+    "Higgs_naturalness_ceiling": {
+      "Ltilde_nat_top_only_GeV": "528.5955954138614",
+      "Ltilde_nat_veltman_GeV": "633.9461099652402",
+      "Ltilde_nat_veltman_log10_N_over_SGH": 55.30814441450557,
+      "veltman_mH2_coeff": "-8.138365355762592",
+      "veltman_mu2_coeff": "-4.069182677881296"
+    },
+    "S_GH_obs": "3.3124431601447138223e+122",
+    "eps_G_obs_GeV": "9.4409617399270553997e-12"
+  },
+  "frozen_verdict": "SCOPED_OBSTRUCTION_CARDINAL_SM",
+  "master_equations": {
+    "exact_2611_eq49_eps_G4": "eps_G^4 = 4*pi*Lambda/G = 32*pi^2*rho_Lambda (note: 2611.26170v1 Eq. 3 prints an extra 1/3 typo)",
+    "kinematic_cardinality_law": "N = (3/4) * (Ltilde_eq / sqrt(Lambda_eff))^4",
+    "master_quadratic": "A * rho_Lambda_eff^2 + rho_Lambda_eff - rho_Lambda_bare = 0,  A = T_SM * N / (96*pi^2*M_P^4)",
+    "vacuum_energy_balance_law": "rho_Lambda_eff = rho_Lambda_bare - (T_SM(Ltilde_eq)/(128*pi^2)) * Ltilde_eq^4"
+  },
+  "requirements_for_W33B_W33C_to_break_vise": [
+    "Decouple the global vacuum-energy mode-counting scale (meV / S_GH) from local collider momentum transfers (>= 14 TeV) without destroying Lorentz-invariant unitarity or gauge Ward identities.",
+    "Resolve the global-vs-local Higgs pole-mass split (where depleted-DOS R2b yields |dM_H^2|/m_H^2 ~ 5.03e+15 at R_loc = 1/m_H despite UV-finite vacuum energy).",
+    "Provide a Lorentzian dynamical law for cardinality evolution N(t) that permits high-scale inflation (V_inf^{1/4} ~ 10^{16} GeV), preserves EW/QCD phase transitions without +55 dex pre-tuning, and satisfies Planck R_CMB (|nu| <= 0.067) and BBN (Delta N_eff <= 0.17).",
+    "Supply a non-perturbative UV completion consistent with audited Wave 25 A5/A1c/A2d/A3g dispersive positivity bounds."
+  ],
+  "schema_version": "wave33-A-interface-spec-v1",
+  "sector_balance_requirements": {
+    "cold_secluded_Td_over_Tgamma_ceiling_61_bosons": "0.1886231757143736",
+    "hadronic_zero_crossing_45weyl_eV": "0.0269013261488836",
+    "hadronic_zero_crossing_48weyl_eV": "0.003778168535547628",
+    "max_thermalized_light_bosons_dNeff_0p17": 6,
+    "min_extra_bosons_45weyl_posL": 61,
+    "min_extra_bosons_48weyl_posL": 67,
+    "negative_bare_CC_option_R1b_restores_P1_saddle": true,
+    "sm_45weyl_plus_graviton_delta": -60,
+    "sm_48weyl_plus_graviton_delta": -66,
+    "species_split_eta_crit_45weyl": "1/3",
+    "species_split_eta_crit_48weyl": "5/16"
+  },
+  "source_track": "wave33_A_cardinal_rg_gr_standard_model",
+  "viable_survivors_count": 0,
+  "wave25_link1_floor": {
+    "BranchA_excises_electron_QED_floor": true,
+    "BranchB_diagnostic_IR_EFT_compatible": true,
+    "all_7_pins_verified": true,
+    "global_verdict": "LINK1-CONDITIONAL",
+    "link1_full_pass_granted": false
+  }
+}

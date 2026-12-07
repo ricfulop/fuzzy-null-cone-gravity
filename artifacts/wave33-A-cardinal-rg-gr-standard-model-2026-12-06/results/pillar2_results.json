@@ -1,0 +1,680 @@
+{
+  "checks": {
+    "all_repairs_scanned_across_vise": true,
+    "branch_a_lhc_and_qed_cutoff_audited": true,
+    "branch_b_higgs_stability_and_superholographic_n_audited": true,
+    "exact_vise_identity_proven": true,
+    "super_gut_proton_decay_scale_tested": true
+  },
+  "execution_ok": true,
+  "mpmath_dps": 120,
+  "per_repair_vise_scorecard": {
+    "R1a_graviton_ghost_horizon_posL": {
+      "branchA_Ltilde_GeV": 9.440961739927056e-12,
+      "branchB_exists": false,
+      "clears_vise": false,
+      "vise_failure": "Still Delta = -60 < 0; no large-N saddle."
+    },
+    "R1b_fermion_dominated_negL_BranchA": {
+      "Ltilde_GeV": 5.116225975906872e-12,
+      "N_over_SGH": 1.0,
+      "clears_vise": false,
+      "dMH2_veltman_over_mH2": 3.3960416560506745e-81,
+      "vise_failure": "Ltilde_eq ~ 5.12 meV fails LHC 14 TeV by -15.44 dex and excises QED electron scale."
+    },
+    "R1b_fermion_dominated_negL_BranchB": {
+      "Ltilde_GeV": 14000.0,
+      "N_over_SGH": 4.835564629285959e+60,
+      "clears_vise": false,
+      "dMH2_top_over_mH2": 933.3146495336273,
+      "dMH2_veltman_over_mH2": 644.0414971887377,
+      "log10_N_over_SGH": 60.6844471921866,
+      "vise_failure": "At 14 TeV: |dM_H^2|/m_H^2 = 644.0 (Veltman) / 933.3 (top) and N/S_GH = 4.84e+60 (+60.68 dex)."
+    },
+    "R2a_species_split_and_holographic": {
+      "Ltilde_B_at_Ltilde_F_14TeV_GeV": 18425.036181334894,
+      "clears_vise": false,
+      "dMH2_top_over_mH2": 933.3146495336273,
+      "log10_N_B_over_SGH": 61.161568446906266,
+      "vise_failure": "Holographic Bekenstein gives 82.3 MeV (-5.23 dex vs LHC); species-split at 14 TeV gives N_B/S_GH = 1.45e+61 (+61.16 dex) and |dM_H^2|/m_H^2 = 644.0 (Veltman)."
+    },
+    "R2b_blinov_draper_depleted_dos": {
+      "Ltilde_eff_collider_GeV": 2.43536e+18,
+      "N_dep_over_SGH": 0.05305164769729845,
+      "clears_vise": false,
+      "local_Higgs_dMH2_veltman_over_mH2": 5028507573835935.0,
+      "log10_local_Higgs_dMH2_over_mH2": 15.701439108590368,
+      "vise_failure": "Evades LHC cutoff & N<=S_GH, but loses physical Higgs pole-mass stability (local |dM_H^2|/m_H^2 = 5.03e+15 at R=1/m_H) and lacks unitary local UV theory."
+    },
+    "R3_heavy_and_light_cold_BranchB": {
+      "Ltilde_GeV": 14000.0,
+      "clears_vise": false,
+      "dMH2_veltman_over_mH2": 644.0414971887377,
+      "log10_N_over_SGH": 60.6844471921866,
+      "vise_failure": "Identical kinematic Vise: Branch A gives <= 4.70 meV (-15.47 dex vs LHC); Branch B at 14 TeV gives |dM_H^2|/m_H^2 = 644.0 and N/S_GH = 4.84e+60 (+60.68 dex)."
+    },
+    "baseline_sm_45weyl_posL": {
+      "branchA_Ltilde_GeV": 9.440961739927056e-12,
+      "branchB_exists": false,
+      "clears_vise": false,
+      "vise_failure": "No real dS root for N > N_G/60; Branch A Ltilde ~ 9.44 meV fails LHC by -15.17 dex."
+    }
+  },
+  "scoped_obstruction_proven": true,
+  "status": "OBSTRUCTED_EXACT_TWO_BRANCH_COLLIDER_HIGGS_HOLOGRAPHIC_VISE",
+  "sympy_algebra": {
+    "geometric_mean_at_SGH_exact": true,
+    "kinematic_cardinality_law_exact": true,
+    "vacuum_energy_balance_law_exact": true,
+    "veltman_higgs_mass_identity_exact": true
+  },
+  "toe_clear": false,
+  "vise_scan": {
+    "branchA_summary": {
+      "Ltilde_GeV": "9.440961739927055e-12",
+      "N_over_SGH_obs": "1.0",
+      "N_required": "3.312443160144714e+122",
+      "T_R3_light": 78.15120208578803,
+      "T_SM_45weyl": 17.15120208578803,
+      "dMH2_top_over_mH2": "6.359997214660099e-55",
+      "dMH2_veltman_over_mH2": "3.396041656050674e-81",
+      "label": "BranchA_SGH_9p44meV",
+      "log10_Ltilde_GeV": -11.024983762368413,
+      "log10_N_over_SGH_obs": 8.409226496411033e-122,
+      "log10_N_required": 122.52014843473437,
+      "log10_dMH2_veltman_over_mH2": -80.46902699131324,
+      "passes_Higgs_nat_veltman": true,
+      "passes_LHC_14TeV": false,
+      "passes_holographic_N_le_SGH": true,
+      "rho_bare_R3_GeV4": "5.166175531790766e-46",
+      "rho_bare_SM_GeV4": "1.330118366003357e-46"
+    },
+    "curve_grid": [
+      {
+        "log10_Ltilde_GeV": -12.0,
+        "log10_N_over_SGH": -3.900064950526351,
+        "log10_dMH2_top_over_mH2": -58.09660802507574,
+        "log10_dMH2_veltman_over_mH2": -86.31912441710277
+      },
+      {
+        "log10_Ltilde_GeV": -11.5,
+        "log10_N_over_SGH": -1.900064950526351,
+        "log10_dMH2_top_over_mH2": -56.09660802507574,
+        "log10_dMH2_veltman_over_mH2": -83.31912441710277
+      },
+      {
+        "log10_Ltilde_GeV": -11.0,
+        "log10_N_over_SGH": 0.099935049473649,
+        "log10_dMH2_top_over_mH2": -54.09660802507574,
+        "log10_dMH2_veltman_over_mH2": -80.31912441710277
+      },
+      {
+        "log10_Ltilde_GeV": -10.5,
+        "log10_N_over_SGH": 2.099935049473649,
+        "log10_dMH2_top_over_mH2": -52.09660802507574,
+        "log10_dMH2_veltman_over_mH2": -77.31912441710277
+      },
+      {
+        "log10_Ltilde_GeV": -10.0,
+        "log10_N_over_SGH": 4.099935049473649,
+        "log10_dMH2_top_over_mH2": -50.09660802507574,
+        "log10_dMH2_veltman_over_mH2": -74.31912441710277
+      },
+      {
+        "log10_Ltilde_GeV": -9.5,
+        "log10_N_over_SGH": 6.099935049473649,
+        "log10_dMH2_top_over_mH2": -48.09660802507574,
+        "log10_dMH2_veltman_over_mH2": -71.31912441710277
+      },
+      {
+        "log10_Ltilde_GeV": -9.0,
+        "log10_N_over_SGH": 8.099935049473649,
+        "log10_dMH2_top_over_mH2": -46.09660802507574,
+        "log10_dMH2_veltman_over_mH2": -68.31912441710277
+      },
+      {
+        "log10_Ltilde_GeV": -8.5,
+        "log10_N_over_SGH": 10.099935049473649,
+        "log10_dMH2_top_over_mH2": -44.09660802507574,
+        "log10_dMH2_veltman_over_mH2": -65.31912441710277
+      },
+      {
+        "log10_Ltilde_GeV": -8.0,
+        "log10_N_over_SGH": 12.099935049473649,
+        "log10_dMH2_top_over_mH2": -42.09660802507574,
+        "log10_dMH2_veltman_over_mH2": -62.31912441710277
+      },
+      {
+        "log10_Ltilde_GeV": -7.5,
+        "log10_N_over_SGH": 14.099935049473649,
+        "log10_dMH2_top_over_mH2": -40.09660802507574,
+        "log10_dMH2_veltman_over_mH2": -59.31912441710277
+      },
+      {
+        "log10_Ltilde_GeV": -7.0,
+        "log10_N_over_SGH": 16.09993504947365,
+        "log10_dMH2_top_over_mH2": -38.09660802507574,
+        "log10_dMH2_veltman_over_mH2": -56.31912441710277
+      },
+      {
+        "log10_Ltilde_GeV": -6.5,
+        "log10_N_over_SGH": 18.09993504947365,
+        "log10_dMH2_top_over_mH2": -36.09660802507574,
+        "log10_dMH2_veltman_over_mH2": -53.31912441710277
+      },
+      {
+        "log10_Ltilde_GeV": -6.0,
+        "log10_N_over_SGH": 20.09993504947365,
+        "log10_dMH2_top_over_mH2": -34.09660802507574,
+        "log10_dMH2_veltman_over_mH2": -50.31912441710277
+      },
+      {
+        "log10_Ltilde_GeV": -5.5,
+        "log10_N_over_SGH": 22.09993504947365,
+        "log10_dMH2_top_over_mH2": -32.09660802507574,
+        "log10_dMH2_veltman_over_mH2": -47.31912441710277
+      },
+      {
+        "log10_Ltilde_GeV": -5.0,
+        "log10_N_over_SGH": 24.09993504947365,
+        "log10_dMH2_top_over_mH2": -30.09660802507574,
+        "log10_dMH2_veltman_over_mH2": -44.31912441710278
+      },
+      {
+        "log10_Ltilde_GeV": -4.5,
+        "log10_N_over_SGH": 26.09993504947365,
+        "log10_dMH2_top_over_mH2": -28.09660802507575,
+        "log10_dMH2_veltman_over_mH2": -41.31912441710283
+      },
+      {
+        "log10_Ltilde_GeV": -4.0,
+        "log10_N_over_SGH": 28.09993504947365,
+        "log10_dMH2_top_over_mH2": -26.096608025075835,
+        "log10_dMH2_veltman_over_mH2": -38.31912441710333
+      },
+      {
+        "log10_Ltilde_GeV": -3.5,
+        "log10_N_over_SGH": 30.09993504947365,
+        "log10_dMH2_top_over_mH2": -24.09660802507671,
+        "log10_dMH2_veltman_over_mH2": -35.31912441710839
+      },
+      {
+        "log10_Ltilde_GeV": -3.0,
+        "log10_N_over_SGH": 32.09993504947365,
+        "log10_dMH2_top_over_mH2": -22.09660802508546,
+        "log10_dMH2_veltman_over_mH2": -32.319124417158925
+      },
+      {
+        "log10_Ltilde_GeV": -2.5,
+        "log10_N_over_SGH": 34.09993504947365,
+        "log10_dMH2_top_over_mH2": -20.09660802517296,
+        "log10_dMH2_veltman_over_mH2": -29.319124417664312
+      },
+      {
+        "log10_Ltilde_GeV": -2.0,
+        "log10_N_over_SGH": 36.09993504947365,
+        "log10_dMH2_top_over_mH2": -18.096608026047953,
+        "log10_dMH2_veltman_over_mH2": -26.31912442271819
+      },
+      {
+        "log10_Ltilde_GeV": -1.5,
+        "log10_N_over_SGH": 38.09993504947365,
+        "log10_dMH2_top_over_mH2": -16.096608034797892,
+        "log10_dMH2_veltman_over_mH2": -23.319124473256927
+      },
+      {
+        "log10_Ltilde_GeV": -1.0,
+        "log10_N_over_SGH": 40.09993504947365,
+        "log10_dMH2_top_over_mH2": -14.096608122297255,
+        "log10_dMH2_veltman_over_mH2": -20.319124978644044
+      },
+      {
+        "log10_Ltilde_GeV": -0.5,
+        "log10_N_over_SGH": 42.09993504947365,
+        "log10_dMH2_top_over_mH2": -12.096608997289684,
+        "log10_dMH2_veltman_over_mH2": -17.319130032487667
+      },
+      {
+        "log10_Ltilde_GeV": 0.0,
+        "log10_N_over_SGH": 44.09993504947365,
+        "log10_dMH2_top_over_mH2": -10.096617747092774,
+        "log10_dMH2_veltman_over_mH2": -14.319180568171229
+      },
+      {
+        "log10_Ltilde_GeV": 0.5,
+        "log10_N_over_SGH": 46.09993504947365,
+        "log10_dMH2_top_over_mH2": -8.09670523300649,
+        "log10_dMH2_veltman_over_mH2": -11.319685649981082
+      },
+      {
+        "log10_Ltilde_GeV": 1.0,
+        "log10_N_over_SGH": 48.09993504947365,
+        "log10_dMH2_top_over_mH2": -6.097578882839734,
+        "log10_dMH2_veltman_over_mH2": -8.324709204360149
+      },
+      {
+        "log10_Ltilde_GeV": 1.5,
+        "log10_N_over_SGH": 50.09993504947365,
+        "log10_dMH2_top_over_mH2": -4.106196811148197,
+        "log10_dMH2_veltman_over_mH2": -5.3724346786229455
+      },
+      {
+        "log10_Ltilde_GeV": 2.0,
+        "log10_N_over_SGH": 52.09993504947365,
+        "log10_dMH2_top_over_mH2": -2.1824413412594987,
+        "log10_dMH2_veltman_over_mH2": -2.70788122839358
+      },
+      {
+        "log10_Ltilde_GeV": 2.5,
+        "log10_N_over_SGH": 54.09993504947365,
+        "log10_dMH2_top_over_mH2": -0.5721936818766443,
+        "log10_dMH2_veltman_over_mH2": -0.806271091827938
+      },
+      {
+        "log10_Ltilde_GeV": 3.0,
+        "log10_N_over_SGH": 56.09993504947365,
+        "log10_dMH2_top_over_mH2": 0.6299234816196322,
+        "log10_dMH2_veltman_over_mH2": 0.4562833282201532
+      },
+      {
+        "log10_Ltilde_GeV": 3.5,
+        "log10_N_over_SGH": 58.09993504947365,
+        "log10_dMH2_top_over_mH2": 1.670760002363641,
+        "log10_dMH2_veltman_over_mH2": 1.507805522283333
+      },
+      {
+        "log10_Ltilde_GeV": 4.0,
+        "log10_N_over_SGH": 60.09993504947365,
+        "log10_dMH2_top_over_mH2": 2.677301180907254,
+        "log10_dMH2_veltman_over_mH2": 2.5160615650869014
+      },
+      {
+        "log10_Ltilde_GeV": 4.5,
+        "log10_N_over_SGH": 62.09993504947365,
+        "log10_dMH2_top_over_mH2": 3.678217759308691,
+        "log10_dMH2_veltman_over_mH2": 3.5172231369426457
+      },
+      {
+        "log10_Ltilde_GeV": 5.0,
+        "log10_N_over_SGH": 64.09993504947364,
+        "log10_dMH2_top_over_mH2": 4.678336111620111,
+        "log10_dMH2_veltman_over_mH2": 4.517373595240926
+      },
+      {
+        "log10_Ltilde_GeV": 5.5,
+        "log10_N_over_SGH": 66.09993504947364,
+        "log10_dMH2_top_over_mH2": 5.678350625299923,
+        "log10_dMH2_veltman_over_mH2": 5.517392085540954
+      },
+      {
+        "log10_Ltilde_GeV": 6.0,
+        "log10_N_over_SGH": 68.09993504947364,
+        "log10_dMH2_top_over_mH2": 6.67835234466475,
+        "log10_dMH2_veltman_over_mH2": 6.5173942792626205
+      },
+      {
+        "log10_Ltilde_GeV": 6.5,
+        "log10_N_over_SGH": 70.09993504947364,
+        "log10_dMH2_top_over_mH2": 7.678352543403221,
+        "log10_dMH2_veltman_over_mH2": 7.517394533107684
+      },
+      {
+        "log10_Ltilde_GeV": 7.0,
+        "log10_N_over_SGH": 72.09993504947364,
+        "log10_dMH2_top_over_mH2": 8.6783525659573,
+        "log10_dMH2_veltman_over_mH2": 8.517394561939533
+      },
+      {
+        "log10_Ltilde_GeV": 7.5,
+        "log10_N_over_SGH": 74.09993504947364,
+        "log10_dMH2_top_over_mH2": 9.678352568480731,
+        "log10_dMH2_veltman_over_mH2": 9.517394565167452
+      },
+      {
+        "log10_Ltilde_GeV": 8.0,
+        "log10_N_over_SGH": 76.09993504947364,
+        "log10_dMH2_top_over_mH2": 10.678352568759877,
+        "log10_dMH2_veltman_over_mH2": 10.517394565524718
+      },
+      {
+        "log10_Ltilde_GeV": 8.5,
+        "log10_N_over_SGH": 78.09993504947364,
+        "log10_dMH2_top_over_mH2": 11.678352568790473,
+        "log10_dMH2_veltman_over_mH2": 11.517394565563892
+      },
+      {
+        "log10_Ltilde_GeV": 9.0,
+        "log10_N_over_SGH": 80.09993504947364,
+        "log10_dMH2_top_over_mH2": 12.6783525687938,
+        "log10_dMH2_veltman_over_mH2": 12.517394565568154
+      },
+      {
+        "log10_Ltilde_GeV": 9.5,
+        "log10_N_over_SGH": 82.09993504947364,
+        "log10_dMH2_top_over_mH2": 13.678352568794159,
+        "log10_dMH2_veltman_over_mH2": 13.517394565568615
+      },
+      {
+        "log10_Ltilde_GeV": 10.0,
+        "log10_N_over_SGH": 84.09993504947364,
+        "log10_dMH2_top_over_mH2": 14.678352568794198,
+        "log10_dMH2_veltman_over_mH2": 14.517394565568665
+      },
+      {
+        "log10_Ltilde_GeV": 10.5,
+        "log10_N_over_SGH": 86.09993504947364,
+        "log10_dMH2_top_over_mH2": 15.678352568794201,
+        "log10_dMH2_veltman_over_mH2": 15.51739456556867
+      },
+      {
+        "log10_Ltilde_GeV": 11.0,
+        "log10_N_over_SGH": 88.09993504947364,
+        "log10_dMH2_top_over_mH2": 16.678352568794203,
+        "log10_dMH2_veltman_over_mH2": 16.51739456556867
+      },
+      {
+        "log10_Ltilde_GeV": 11.5,
+        "log10_N_over_SGH": 90.09993504947364,
+        "log10_dMH2_top_over_mH2": 17.678352568794203,
+        "log10_dMH2_veltman_over_mH2": 17.51739456556867
+      },
+      {
+        "log10_Ltilde_GeV": 12.0,
+        "log10_N_over_SGH": 92.09993504947364,
+        "log10_dMH2_top_over_mH2": 18.678352568794203,
+        "log10_dMH2_veltman_over_mH2": 18.51739456556867
+      },
+      {
+        "log10_Ltilde_GeV": 12.5,
+        "log10_N_over_SGH": 94.09993504947364,
+        "log10_dMH2_top_over_mH2": 19.678352568794203,
+        "log10_dMH2_veltman_over_mH2": 19.51739456556867
+      },
+      {
+        "log10_Ltilde_GeV": 13.0,
+        "log10_N_over_SGH": 96.09993504947364,
+        "log10_dMH2_top_over_mH2": 20.678352568794203,
+        "log10_dMH2_veltman_over_mH2": 20.51739456556867
+      },
+      {
+        "log10_Ltilde_GeV": 13.5,
+        "log10_N_over_SGH": 98.09993504947364,
+        "log10_dMH2_top_over_mH2": 21.678352568794203,
+        "log10_dMH2_veltman_over_mH2": 21.51739456556867
+      },
+      {
+        "log10_Ltilde_GeV": 14.0,
+        "log10_N_over_SGH": 100.09993504947364,
+        "log10_dMH2_top_over_mH2": 22.678352568794203,
+        "log10_dMH2_veltman_over_mH2": 22.51739456556867
+      },
+      {
+        "log10_Ltilde_GeV": 14.5,
+        "log10_N_over_SGH": 102.09993504947364,
+        "log10_dMH2_top_over_mH2": 23.678352568794203,
+        "log10_dMH2_veltman_over_mH2": 23.51739456556867
+      },
+      {
+        "log10_Ltilde_GeV": 15.0,
+        "log10_N_over_SGH": 104.09993504947364,
+        "log10_dMH2_top_over_mH2": 24.678352568794203,
+        "log10_dMH2_veltman_over_mH2": 24.51739456556867
+      },
+      {
+        "log10_Ltilde_GeV": 15.5,
+        "log10_N_over_SGH": 106.09993504947364,
+        "log10_dMH2_top_over_mH2": 25.678352568794203,
+        "log10_dMH2_veltman_over_mH2": 25.51739456556867
+      },
+      {
+        "log10_Ltilde_GeV": 16.0,
+        "log10_N_over_SGH": 108.09993504947364,
+        "log10_dMH2_top_over_mH2": 26.678352568794203,
+        "log10_dMH2_veltman_over_mH2": 26.51739456556867
+      },
+      {
+        "log10_Ltilde_GeV": 16.5,
+        "log10_N_over_SGH": 110.09993504947364,
+        "log10_dMH2_top_over_mH2": 27.678352568794203,
+        "log10_dMH2_veltman_over_mH2": 27.51739456556867
+      },
+      {
+        "log10_Ltilde_GeV": 17.0,
+        "log10_N_over_SGH": 112.09993504947364,
+        "log10_dMH2_top_over_mH2": 28.678352568794203,
+        "log10_dMH2_veltman_over_mH2": 28.51739456556867
+      },
+      {
+        "log10_Ltilde_GeV": 17.5,
+        "log10_N_over_SGH": 114.09993504947364,
+        "log10_dMH2_top_over_mH2": 29.678352568794203,
+        "log10_dMH2_veltman_over_mH2": 29.51739456556867
+      },
+      {
+        "log10_Ltilde_GeV": 18.0,
+        "log10_N_over_SGH": 116.09993504947364,
+        "log10_dMH2_top_over_mH2": 30.678352568794203,
+        "log10_dMH2_veltman_over_mH2": 30.51739456556867
+      }
+    ],
+    "exact_naturalness_ceilings_GeV": {
+      "Ltilde_nat_top_only_GeV": "528.5955954138614",
+      "Ltilde_nat_veltman_GeV": "633.9461099652402",
+      "Ltilde_nat_veltman_log10_N_over_SGH": 55.30814441450557,
+      "veltman_mH2_coeff": "-8.138365355762592",
+      "veltman_mu2_coeff": "-4.069182677881296"
+    },
+    "landmark_table": [
+      {
+        "Ltilde_GeV": "9.440961739927055e-12",
+        "N_over_SGH_obs": "1.0",
+        "N_required": "3.312443160144714e+122",
+        "T_R3_light": 78.15120208578803,
+        "T_SM_45weyl": 17.15120208578803,
+        "dMH2_top_over_mH2": "6.359997214660099e-55",
+        "dMH2_veltman_over_mH2": "3.396041656050674e-81",
+        "label": "BranchA_SGH_9p44meV",
+        "log10_Ltilde_GeV": -11.024983762368413,
+        "log10_N_over_SGH_obs": 8.409226496411033e-122,
+        "log10_N_required": 122.52014843473437,
+        "log10_dMH2_veltman_over_mH2": -80.46902699131324,
+        "passes_Higgs_nat_veltman": true,
+        "passes_LHC_14TeV": false,
+        "passes_holographic_N_le_SGH": true,
+        "rho_bare_R3_GeV4": "5.166175531790766e-46",
+        "rho_bare_SM_GeV4": "1.330118366003357e-46"
+      },
+      {
+        "Ltilde_GeV": "0.08226844635064079",
+        "N_over_SGH_obs": "5.765914951975625e+39",
+        "N_required": "1.909926554464779e+162",
+        "T_R3_light": 41.96796241031413,
+        "T_SM_45weyl": -19.032037589685874,
+        "dMH2_top_over_mH2": "3.667119747843501e-15",
+        "dMH2_veltman_over_mH2": "1.486876771895478e-21",
+        "label": "Bekenstein_82p3MeV",
+        "log10_Ltilde_GeV": -1.0847667043191218,
+        "log10_N_over_SGH_obs": 39.76086823219716,
+        "log10_N_required": 162.28101666693152,
+        "log10_dMH2_veltman_over_mH2": -20.827725023074166,
+        "passes_Higgs_nat_veltman": true,
+        "passes_LHC_14TeV": false,
+        "passes_holographic_N_le_SGH": false,
+        "rho_bare_R3_GeV4": "1.52174313758825e-6",
+        "rho_bare_SM_GeV4": "-6.900947992964361e-7"
+      },
+      {
+        "Ltilde_GeV": "0.00051099895",
+        "N_over_SGH_obs": "8.582525065431866e+30",
+        "N_required": "2.842912644976035e+153",
+        "T_R3_light": 72.92983969458949,
+        "T_SM_45weyl": 11.929839694589493,
+        "dMH2_top_over_mH2": "5.458483551057808e-24",
+        "dMH2_veltman_over_mH2": "8.538776169625083e-35",
+        "label": "QED_me_0p511MeV",
+        "log10_Ltilde_GeV": -3.291579992252126,
+        "log10_N_over_SGH_obs": 30.933615080465145,
+        "log10_N_required": 153.4537635151995,
+        "log10_dMH2_veltman_over_mH2": -34.06860437063019,
+        "passes_Higgs_nat_veltman": true,
+        "passes_LHC_14TeV": false,
+        "passes_holographic_N_le_SGH": false,
+        "rho_bare_R3_GeV4": "3.936185660755442e-15",
+        "rho_bare_SM_GeV4": "6.438799829754454e-16"
+      },
+      {
+        "Ltilde_GeV": "528.5955954138614",
+        "N_over_SGH_obs": "9.827186756099198e+54",
+        "N_required": "3.255199755370551e+177",
+        "T_R3_light": 2.4152431521079696,
+        "T_SM_45weyl": -58.58475684789203,
+        "dMH2_top_over_mH2": "1.0",
+        "dMH2_veltman_over_mH2": "0.6386788718900505",
+        "label": "Higgs_naturalness_top",
+        "log10_Ltilde_GeV": 2.723123539999958,
+        "log10_N_over_SGH_obs": 54.99242920947348,
+        "log10_N_required": 177.51257764420785,
+        "log10_dMH2_veltman_over_mH2": -0.19471745048258945,
+        "passes_Higgs_nat_veltman": true,
+        "passes_LHC_14TeV": false,
+        "passes_holographic_N_le_SGH": false,
+        "rho_bare_R3_GeV4": "149260641.69897",
+        "rho_bare_SM_GeV4": "-3620504375.827576"
+      },
+      {
+        "Ltilde_GeV": "633.9461099652402",
+        "N_over_SGH_obs": "2.033032936256748e+55",
+        "N_required": "6.73430604405259e+177",
+        "T_R3_light": 2.0651753954653147,
+        "T_SM_45weyl": -58.93482460453468,
+        "dMH2_top_over_mH2": "1.536596458102272",
+        "dMH2_veltman_over_mH2": "1.0",
+        "label": "Higgs_naturalness_veltman",
+        "log10_Ltilde_GeV": 2.8020523412579803,
+        "log10_N_over_SGH_obs": 55.30814441450557,
+        "log10_N_required": 177.82829284923994,
+        "log10_dMH2_veltman_over_mH2": 1.6818452992822066e-121,
+        "passes_Higgs_nat_veltman": true,
+        "passes_LHC_14TeV": false,
+        "passes_holographic_N_le_SGH": false,
+        "rho_bare_R3_GeV4": "264032016.2779711",
+        "rho_bare_SM_GeV4": "-7534798547.131546"
+      },
+      {
+        "Ltilde_GeV": "14000.0",
+        "N_over_SGH_obs": "4.835564629285959e+60",
+        "N_required": "1.601753298171598e+183",
+        "T_R3_light": 1.0028347589503517,
+        "T_SM_45weyl": -59.99716524104965,
+        "dMH2_top_over_mH2": "933.3146495336273",
+        "dMH2_veltman_over_mH2": "644.0414971887378",
+        "label": "LHC_14TeV",
+        "log10_Ltilde_GeV": 4.146128035678238,
+        "log10_N_over_SGH_obs": 60.6844471921866,
+        "log10_N_required": 183.20459562692096,
+        "log10_dMH2_veltman_over_mH2": 2.8089138509304172,
+        "passes_Higgs_nat_veltman": false,
+        "passes_LHC_14TeV": true,
+        "passes_holographic_N_le_SGH": false,
+        "rho_bare_R3_GeV4": "30495222482955.25",
+        "rho_bare_SM_GeV4": "-1824455012197099.0"
+      },
+      {
+        "Ltilde_GeV": "100000.0",
+        "N_over_SGH_obs": "1.258737148398053e+64",
+        "N_required": "4.169495257631191e+186",
+        "T_R3_light": 1.0000556471146678,
+        "T_SM_45weyl": -59.99994435288533,
+        "dMH2_top_over_mH2": "47679.98516641885",
+        "dMH2_veltman_over_mH2": "32913.46422142633",
+        "label": "FCC_100TeV",
+        "log10_Ltilde_GeV": 5.0,
+        "log10_N_over_SGH_obs": 64.09993504947364,
+        "log10_N_required": 186.620083484208,
+        "log10_dMH2_veltman_over_mH2": 4.517373595240926,
+        "passes_Higgs_nat_veltman": false,
+        "passes_LHC_14TeV": true,
+        "passes_holographic_N_le_SGH": false,
+        "rho_bare_R3_GeV4": "7.916157958895483e+16",
+        "rho_bare_SM_GeV4": "-4.749426078366205e+18"
+      },
+      {
+        "Ltilde_GeV": "1.0e+16",
+        "N_over_SGH_obs": "1.258737148398053e+108",
+        "N_required": "4.169495257631191e+230",
+        "T_R3_light": 1.0,
+        "T_SM_45weyl": -60.0,
+        "dMH2_top_over_mH2": "4.768179198809571e+26",
+        "dMH2_veltman_over_mH2": "3.291505351814682e+26",
+        "label": "SuperGUT_proton_decay_1e16GeV",
+        "log10_Ltilde_GeV": 16.0,
+        "log10_N_over_SGH_obs": 108.09993504947364,
+        "log10_N_required": 230.620083484208,
+        "log10_dMH2_veltman_over_mH2": 26.51739456556867,
+        "passes_Higgs_nat_veltman": false,
+        "passes_LHC_14TeV": true,
+        "passes_holographic_N_le_SGH": false,
+        "rho_bare_R3_GeV4": "7.915717472057638e+60",
+        "rho_bare_SM_GeV4": "-4.749430483234583e+62"
+      },
+      {
+        "Ltilde_GeV": "2.43536e+18",
+        "N_over_SGH_obs": "4.427797226783351e+117",
+        "N_required": "1.466682663836624e+240",
+        "T_R3_light": 1.0,
+        "T_SM_45weyl": -60.0,
+        "dMH2_top_over_mH2": "2.827996749978906e+31",
+        "dMH2_veltman_over_mH2": "1.95218469133753e+31",
+        "label": "Planck_MP_2p44e18GeV",
+        "log10_Ltilde_GeV": 18.386563168613165,
+        "log10_N_over_SGH_obs": 117.64618772392632,
+        "log10_N_required": 240.16633615866067,
+        "log10_dMH2_veltman_over_mH2": 31.290520902795002,
+        "passes_Higgs_nat_veltman": false,
+        "passes_LHC_14TeV": true,
+        "passes_holographic_N_le_SGH": false,
+        "rho_bare_R3_GeV4": "2.784472668927195e+70",
+        "rho_bare_SM_GeV4": "-1.670683601356317e+72"
+      }
+    ],
+    "lhc_14TeV_summary": {
+      "Ltilde_GeV": "14000.0",
+      "N_over_SGH_obs": "4.835564629285959e+60",
+      "N_required": "1.601753298171598e+183",
+      "T_R3_light": 1.0028347589503517,
+      "T_SM_45weyl": -59.99716524104965,
+      "dMH2_top_over_mH2": "933.3146495336273",
+      "dMH2_veltman_over_mH2": "644.0414971887378",
+      "label": "LHC_14TeV",
+      "log10_Ltilde_GeV": 4.146128035678238,
+      "log10_N_over_SGH_obs": 60.6844471921866,
+      "log10_N_required": 183.20459562692096,
+      "log10_dMH2_veltman_over_mH2": 2.8089138509304172,
+      "passes_Higgs_nat_veltman": false,
+      "passes_LHC_14TeV": true,
+      "passes_holographic_N_le_SGH": false,
+      "rho_bare_R3_GeV4": "30495222482955.25",
+      "rho_bare_SM_GeV4": "-1824455012197099.0"
+    },
+    "simultaneous_pass_count": 0,
+    "super_gut_1e16GeV_summary": {
+      "Ltilde_GeV": "1.0e+16",
+      "N_over_SGH_obs": "1.258737148398053e+108",
+      "N_required": "4.169495257631191e+230",
+      "T_R3_light": 1.0,
+      "T_SM_45weyl": -60.0,
+      "dMH2_top_over_mH2": "4.768179198809571e+26",
+      "dMH2_veltman_over_mH2": "3.291505351814682e+26",
+      "label": "SuperGUT_proton_decay_1e16GeV",
+      "log10_Ltilde_GeV": 16.0,
+      "log10_N_over_SGH_obs": 108.09993504947364,
+      "log10_N_required": 230.620083484208,
+      "log10_dMH2_veltman_over_mH2": 26.51739456556867,
+      "passes_Higgs_nat_veltman": false,
+      "passes_LHC_14TeV": true,
+      "passes_holographic_N_le_SGH": false,
+      "rho_bare_R3_GeV4": "7.915717472057638e+60",
+      "rho_bare_SM_GeV4": "-4.749430483234583e+62"
+    }
+  }
+}
