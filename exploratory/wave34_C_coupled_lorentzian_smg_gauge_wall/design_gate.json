@@ -1,0 +1,39 @@
+{
+  "schema": "W34-C/task-0/v1",
+  "baseline": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "quarantine": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "verdict_enum": [
+    "CONSTRUCTIVE_COUPLED_SMG_GAUGE_WALL_VIABLE",
+    "SCOPED_OBSTRUCTION_COUPLED_SMG_GAUGE",
+    "HOLD_EXACT_OPEN_GAP"
+  ],
+  "constructive_required": [
+    "microscopic_local_coupled_wall", "certified_width_limit",
+    "complete_chiral_spatial_poles", "all_quotient_triality_with_spin_scope",
+    "triality_invariant_spatial_mirror_gapping", "matched_wave25_amplitudes"
+  ],
+  "obstruction_required": [
+    "exact_obstruction", "obstruction_applies_to_target"
+  ],
+  "controls": {
+    "widths": [2, 3, 4, 5, 6],
+    "gauge": "Gauss-reduced square C8 with Gram electric kernel on all four links, magnetic holonomy and chord-dressed endpoint hopping",
+    "ssh_ratio": "1/4",
+    "mirror": "Four right-wall complex modes with centered pair-density quartics and a quartic pair exchange",
+    "spectral": "One spatial Brillouin zone of exact single-defect propagation from the interacting cell, elementary and commutator interpolators in explicitly dressed sectors",
+    "wave25": "Pinned A5 C3/C4, A1c E3, A2d S4, A3g G2 with exact physical and raw-coordinate comparisons",
+    "limits": "Projected endpoint and one-defect calculations alone cannot certify the target or prove its impossibility. An obstruction requires an exact failure applicable to a stated target class, such as a surviving anomaly or a doubling theorem with its premises established."
+  },
+  "constants": {
+    "fabricated_proxy_spectrum_used": false,
+    "link3_full_pass": false,
+    "link4_day0_pass": false,
+    "gate5_credit": "OPEN",
+    "remote_cloud_spend_usd": 0,
+    "tracked_cloud_runs": 0
+  }
+}
