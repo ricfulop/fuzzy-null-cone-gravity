@@ -1,0 +1,36 @@
+{
+  "baseline": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "verdicts": [
+    "N6_FINITE_SPIN_PRIMAL_CERTIFIED",
+    "HIGHER_SPIN_TOWER_FORCED_DUAL_CERTIFIED",
+    "HOLD_EXACT_OPEN_GAP"
+  ],
+  "common_evidence": [
+    "audited_linearized_floor",
+    "common_ir_finite_graviton_sm_operator",
+    "uniform_certified_stripped_dressed_error_through_planck",
+    "crossing_light_cuts_and_contour_control",
+    "coupled_helicity_nonlinear_unitarity_and_inelastic_grams",
+    "continuum_energy_transfer_and_all_orbital_spin_control",
+    "particle_spin_resolved_separately_from_orbital_spin",
+    "exact_or_at_least_80_digits_with_certified_remainders",
+    "no_proxy_spectrum"
+  ],
+  "primal_evidence": [
+    "explicit_physical_amplitude_and_uv_completion",
+    "verified_particle_spin_at_most_two"
+  ],
+  "dual_evidence": [
+    "strict_separation_after_all_error_budgets",
+    "excludes_the_full_finite_particle_spin_class",
+    "rules_out_every_finite_particle_spin_cap_and_requires_particle_tower"
+  ],
+  "conflict_policy": "HOLD if both or neither certificate pass; reject unknown fields and non-boolean inputs",
+  "controls": {
+    "physical_status": "Operator identities, finite-resolution angular and cone controls, and conditional error bounds cannot replace missing physical evidence.",
+    "orbital_spin_caps": [4, 8, 16, 32],
+    "dyadic_energy_grids_in_tan_half_angle": [8, 32, 128],
+    "comparison_transfer_t_over_M_squared": "-1/2",
+    "minimum_working_decimal_digits": 80
+  }
+}
