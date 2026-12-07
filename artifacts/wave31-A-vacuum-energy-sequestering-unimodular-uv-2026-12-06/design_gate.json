@@ -1,0 +1,142 @@
+{
+  "schema_version": "wave31-A-design-gate-v1",
+  "track_id": "wave31_A_vacuum_energy_sequestering_unimodular_uv",
+  "track_title": "Wave 31 Track W31-A: Vacuum-Energy Sequestering & Unimodular Gravity UV & String-Unlock Audit",
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "branch": "research/wave31-A-vacuum-energy-sequestering-unimodular-uv-2026-12-06",
+  "quarantined_commits": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "verdict_enum": [
+    "SURVIVOR_SEQUESTERED_UNIMODULAR_TOE",
+    "SCOPED_OBSTRUCTION_SEQUESTERED_UNIMODULAR",
+    "HOLD_EXACT_OPEN_GAP"
+  ],
+  "governance_invariants": {
+    "fabricated_proxy_spectrum_used": false,
+    "w26_1_ab0ae252_dependency_used": false,
+    "remote_cloud_spend_usd": 0,
+    "tracked_cloud_runs": 0,
+    "banned_token_hits_allowed": 0,
+    "min_mpmath_dps": 100,
+    "max_crosscheck_rel_err": 1e-9,
+    "min_crosscheck_checks": 14,
+    "min_lean_theorems": 14,
+    "min_lean_mutations_rejected": 6,
+    "min_figures_count": 2,
+    "min_figure_dpi": 300,
+    "required_pdf_font_family": "Arial"
+  },
+  "wave25_link1_pins": {
+    "exploratory/wave25_A5_common_cross_channel_cert/wave25_handoff.json": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623",
+    "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3",
+    "exploratory/wave25_A1c_wgc_matrix_cert/wave25_handoff.json": "1dbeaafe758468649cf0e6e56ede25d84ed719f48401b9708faa235bc2898fe0",
+    "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8",
+    "exploratory/wave25_A1c_wgc_matrix_cert/inputs/sm_light_spectrum_v1.json": "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08",
+    "exploratory/wave25_A2d_hh_flatspace_b4_corridor/wave25_handoff.json": "dcc37b5b4dedc537646a62c2f1b878b6b08362d8c3df74d77749525856dff2e8",
+    "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/a3g_handoff.json": "eeb8c9ba8d9a85f1f2a26f9d511159064b34d0b546a5537c8a731c74f6789088"
+  },
+  "primary_literature_grounding": {
+    "pillar1_sequestering": [
+      "1309.6562v2",
+      "1406.0711v3",
+      "1505.01492v2",
+      "1507.04158v2",
+      "1604.04000v1",
+      "1606.04958v1",
+      "1705.08950v1",
+      "1812.11625v3",
+      "1903.02829v1",
+      "1903.07612v1",
+      "2303.17723v1"
+    ],
+    "pillar2_unimodular": [
+      "0807.1293",
+      "1301.0879",
+      "1301.5130v3",
+      "1409.3573v2",
+      "1502.05278v2",
+      "1505.01995v4",
+      "1505.04978v4",
+      "1605.02667v1",
+      "1907.11173v1",
+      "2006.06698v3",
+      "2105.13886v1",
+      "2108.11520",
+      "2203.15714v3",
+      "2207.08499v2",
+      "2301.01662v1",
+      "2301.03503v2"
+    ],
+    "pillar3_string_unlock_predecessors": [
+      "W28-B2 (1912.10047v2, 2107.09064v3, 2406.13751v2, 2612.06295v1, 2610.28730, 0711.3389)",
+      "W29-G (2010.10519v3, 2109.00029, 2204.13115, 2207.14319, 1511.03209)",
+      "W29-NS (hep-th/9905159, hep-th/9509080, hep-th/0004165, 1507.06147, 1502.03087, 1701.06629, 2307.13745, 2406.00185, 2412.01914, 2604.18692)"
+    ],
+    "pillar4_cosmo_ir": [
+      "1406.0711v3",
+      "1604.04000v1",
+      "1903.02829v1",
+      "2207.08499v2",
+      "2303.17723v1"
+    ]
+  },
+  "pillar_gates": {
+    "pillar1": {
+      "required_checks": [
+        "matter_loop_cancellation_verified",
+        "graviton_loop_m6_mp2_overshoot_quantified",
+        "nonminimal_higgs_and_weyl_anomaly_audited",
+        "omnia_sequestra_uv_future_efolds_quantified",
+        "phase_transition_volume_ratios_and_ads_failure_quantified",
+        "membrane_nucleation_bt_wgc_audited"
+      ],
+      "graviton_loop_1tev_min_overshoot_dex": 25.0,
+      "omnia_sequestra_planck_min_future_efolds": 90.0
+    },
+    "pillar2": {
+      "required_checks": [
+        "propagating_dof_equals_2_verified",
+        "tree_amplitude_and_soft_graviton_equivalence_verified",
+        "wave25_link1_pins_and_sm_calibration_verified",
+        "phase_transition_pretuning_jumps_quantified",
+        "nonminimal_essential_beta_split_exact",
+        "one_loop_counterterms_and_euclidean_unboundedness_audited"
+      ],
+      "required_graviton_dof": 2,
+      "ew_pretuning_min_dex": 50.0,
+      "qcd_pretuning_min_dex": 40.0
+    },
+    "pillar3": {
+      "required_checks": [
+        "constant_shift_derivative_invariance_verified",
+        "w29_ns_non_cc_walls_quantified",
+        "w28_b2_no_antid3_tadpole_and_sm_walls_quantified",
+        "w29_g_cy4_master_zero_throat_tc_deficits_quantified",
+        "ads_minkowski_ds_spacetime_average_audited",
+        "ten_d_vs_four_d_weyl_frame_mismatch_verified"
+      ],
+      "w28_b2_published_vacua_count": 16,
+      "w29_g_geometries_count": 11,
+      "w29_ns_families_count": 5
+    },
+    "pillar4": {
+      "required_checks": [
+        "inflation_worldvolume_suppression_quantified",
+        "global_sequestering_crunch_and_os_future_efolds_quantified",
+        "ppn_fifth_force_bbn_audited",
+        "sm_higgs_metastability_kps16_bound_verified"
+      ],
+      "ppn_gamma_cassini_tol": 2.3e-5,
+      "ppn_beta_llr_tol": 8.0e-5
+    }
+  },
+  "task0_frozen_files": [
+    "design_gate.json",
+    "verdict.py",
+    "test_gate.py",
+    "conftest.py"
+  ]
+}

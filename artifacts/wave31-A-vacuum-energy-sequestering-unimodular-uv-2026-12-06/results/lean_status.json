@@ -1,0 +1,123 @@
+{
+  "axioms_by_theorem": {
+    "Wave31TrackA.aghm15_eq345_gauge_cancellation_and_r2_coeff": [],
+    "Wave31TrackA.clp19_eq36_omnia_sequestra_rho2_identity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave31TrackA.constant_shift_preserves_runaway_slope": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave31TrackA.hvsg20_nonminimal_essential_beta_split": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave31TrackA.kp13_global_v_vac_exact_cancellation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave31TrackA.kp16_graviton_loop_noncancellation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave31TrackA.kps16_ds_seesaw_exact_identity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave31TrackA.kps16_eq34_euclidean_stability_sign_flip": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave31TrackA.lpp23_bp_membrane_wgc_violation": [],
+    "Wave31TrackA.ten_d_to_four_d_weyl_exponent_nonzero": [],
+    "Wave31TrackA.unimodular_dof_count_exact": [],
+    "Wave31TrackA.verdict_integrity_failure_forces_hold": [
+      "propext"
+    ],
+    "Wave31TrackA.verdict_overclaim_forces_hold": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Wave31TrackA.verdict_w31_a_witness_is_scoped_obstruction": [],
+    "Wave31TrackA.w28_b2_no_antid3_gauss_law_overflow": [],
+    "Wave31TrackA.w29_g_cy4_master_zero_throat_inequality": [],
+    "Wave31TrackA.w29_ns_dark_radiation_max_bosons": [],
+    "Wave31TrackA.w29_ns_orientifold_and_casimir_tachyon": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "build_ok": true,
+  "classical_choice_used": false,
+  "clean_exit_code": 0,
+  "external_imports": [],
+  "lean_file": "lean/Wave31TrackA.lean",
+  "lean_file_sha256": "02bd2a5f5f6b92874d9ecf86f2aa59ce298ad2106cff3d4e5b4bfadd7f48aa7f",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mutation_results": [
+    {
+      "exit_code": 1,
+      "mutation_id": "M01_kp13_wrong_cancellation",
+      "rejected_by_kernel": true
+    },
+    {
+      "exit_code": 1,
+      "mutation_id": "M02_clp19_wrong_w_coeff",
+      "rejected_by_kernel": true
+    },
+    {
+      "exit_code": 1,
+      "mutation_id": "M03_kps16_seesaw_wrong_rhs",
+      "rejected_by_kernel": true
+    },
+    {
+      "exit_code": 1,
+      "mutation_id": "M04_kps16_linear_stable_claim",
+      "rejected_by_kernel": true
+    },
+    {
+      "exit_code": 1,
+      "mutation_id": "M05_lpp23_wgc_relax_N2",
+      "rejected_by_kernel": true
+    },
+    {
+      "exit_code": 1,
+      "mutation_id": "M06_aghm15_wrong_r2_coeff",
+      "rejected_by_kernel": true
+    },
+    {
+      "exit_code": 1,
+      "mutation_id": "M07_hvsg20_zero_split_claim",
+      "rejected_by_kernel": true
+    },
+    {
+      "exit_code": 1,
+      "mutation_id": "M08_w28_b2_positive_rem_claim",
+      "rejected_by_kernel": true
+    },
+    {
+      "exit_code": 1,
+      "mutation_id": "M09_w29_g_cqsv22_positive_tc",
+      "rejected_by_kernel": true
+    },
+    {
+      "exit_code": 1,
+      "mutation_id": "M10_verdict_allow_overclaim_obstruction",
+      "rejected_by_kernel": true
+    }
+  ],
+  "mutations_escaped": 0,
+  "mutations_rejected": 10,
+  "mutations_total": 10,
+  "native_decide_count": 0,
+  "observed_axioms_union": [
+    "Quot.sound",
+    "propext"
+  ],
+  "pure_init_no_mathlib": true,
+  "sorry_count": 0,
+  "theorem_count": 18,
+  "warnings": 0,
+  "zero_axiom_theorem_count": 8
+}
