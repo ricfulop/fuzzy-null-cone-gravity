@@ -1,0 +1,98 @@
+{
+  "breach_count": 0,
+  "breach_ids": [],
+  "closed_count": 8,
+  "closed_ids": [
+    "M1_tsamis_woodard_ir_graviton_screening",
+    "M2_chu_quantum_horizon_chaos_screening",
+    "M3_branchina_spinodal_rg_ir_screening",
+    "M4_fab_four_center_manifold_self_tuning",
+    "M5_kaloper_westphal_4form_membrane_discharge",
+    "M6_giudice_mccullough_you_sol_cc",
+    "M7_gkr_and_mmn_rolling_bounce_relaxation",
+    "M8_post_reheating_local_causal_weinberg_screening"
+  ],
+  "gate_histogram": {
+    "D3_G1": {
+      "FAIL": 8,
+      "OPEN": 0,
+      "PASS": 0
+    },
+    "D3_G2": {
+      "FAIL": 8,
+      "OPEN": 0,
+      "PASS": 0
+    },
+    "D3_G3": {
+      "FAIL": 8,
+      "OPEN": 0,
+      "PASS": 0
+    },
+    "D3_G4": {
+      "FAIL": 5,
+      "OPEN": 1,
+      "PASS": 2
+    },
+    "D3_G5": {
+      "FAIL": 8,
+      "OPEN": 0,
+      "PASS": 0
+    },
+    "D3_G6": {
+      "FAIL": 4,
+      "OPEN": 0,
+      "PASS": 4
+    }
+  },
+  "governance": {
+    "distinct_paper1_paper2_regulators_preserved": true,
+    "fabricated_proxy_spectrum_used": false,
+    "gate5_credit": "OPEN",
+    "link1_full_pass": false,
+    "link1_global_verdict": "LINK1-CONDITIONAL",
+    "link3_full_pass": false,
+    "link4_day0_pass": false,
+    "quarantine_exit_codes": {
+      "417c8bef2b3726c30a28f50eb7ae417347029945": 1,
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8": 1,
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9": 1
+    },
+    "remote_cloud_spend_usd": 0,
+    "single_threaded_cpu_only": true,
+    "tracked_cloud_runs": 0,
+    "unaudited_candidate_tags": {
+      "2d7ad976": "W26-1R_UNAUDITED_CANDIDATE"
+    }
+  },
+  "mechanism_count": 8,
+  "open_gap_count": 0,
+  "open_gap_ids": [],
+  "pillar_flags": {
+    "p1_ir_screening_and_nbreak_verified": true,
+    "p2_membrane_sol_and_bounce_verified": true,
+    "p3_causal_timing_weinberg_ppn_verified": true,
+    "p4_crosscheck_and_lean_verified": true,
+    "p4_wave25_link1_floor_verified": true
+  },
+  "rationale": "All 8/8 pre-registered Door D3 mechanisms (IR graviton secular screening, quantum horizon chaos, withdrawn R+R^2 spinodal RG, Fab-Four self-tuning, Kaloper-Westphal 4-form discharge, SOL, rolling/bounce relaxation, and generic post-reheating local causal screening) failed quantitative causal-timing, perturbative-validity, Weinberg no-go, or fifth-force/empty-universe gates.",
+  "schema_version": "w40d3-verdict-v1",
+  "summary_counts": {
+    "crosscheck_max_rel_err": 1.540336998240722e-16,
+    "crosscheck_passed": 22,
+    "crosscheck_total": 22,
+    "figures_arial_only": true,
+    "figures_count": 2,
+    "lean_mutations_rejected": 10,
+    "lean_mutations_total": 10,
+    "lean_theorems": 16,
+    "lean_zero_axiom_theorems": 9
+  },
+  "task0_sha256": {
+    "design_gate.json": "ce4b4320544350b559e802eed2ab25973f81f541ef858e7959332b6ec31a5ca4",
+    "tests/conftest.py": "cb824aabf1367ded4919478daedc9728f636843dbcd4f87910cf052c21fa11e7",
+    "tests/test_gate.py": "f4a0ced77532c431f1941b2687e6bc2383e213f405f6c4e6ea869bfbf668c248",
+    "verdict.py": "c182860b9edea6b2d7637d1dd0bca5f52156d946c47002b6f63260709646eda1"
+  },
+  "track": "W40-D3",
+  "verdict": "SCOPED_OBSTRUCTION_DOOR_D3_CLOSED"
+}
