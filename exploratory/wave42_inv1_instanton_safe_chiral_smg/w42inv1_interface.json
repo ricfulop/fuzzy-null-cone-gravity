@@ -1,0 +1,481 @@
+{
+ "custody": {
+  "predecessor_sha256": {
+   "W34-C/results.json": "d846ff70fa72680b99025df68d801ec4fbb10c024dd9873051ff30b36a726f51",
+   "W34-C/w34c_interface.json": "61cd7cdbfaced4a61376004c6644a54908a08919e3e1b02856ca881e8f19091d",
+   "W35-C1/results.json": "72175adcbe48bb4530eee9a548da27a4d8da6a4f3ed83eb4b46d8e040a507d84",
+   "W35-C1/w35c1_interface.json": "d9e8176abff8a62fcf2121f6ed2871cf6755ca8ae7d901db08c2f0fd5e8716de"
+  },
+  "quarantine_exit_codes": {
+   "417c8bef2b3726c30a28f50eb7ae417347029945": 1,
+   "a0a5f688fbb2e7f5059e872d5cf42876024236f8": 1,
+   "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9": 1
+  },
+  "quarantine_object_present": {
+   "417c8bef2b3726c30a28f50eb7ae417347029945": true,
+   "a0a5f688fbb2e7f5059e872d5cf42876024236f8": true,
+   "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9": true
+  },
+  "task0_commit": "010e038ae835447b7594fe9efb8137da15f15f8f",
+  "task0_diff_bytes": 0,
+  "task0_files": [
+   "exploratory/wave42_inv1_instanton_safe_chiral_smg/design_gate.json",
+   "exploratory/wave42_inv1_instanton_safe_chiral_smg/test_gate.py",
+   "exploratory/wave42_inv1_instanton_safe_chiral_smg/verdict.py"
+  ],
+  "task0_is_ancestor_of_head": true,
+  "task0_parent": [
+   "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb"
+  ],
+  "task0_sha256": {
+   "design_gate.json": "13ba8d01f8398fbba681f8aaeb9bf9a78d844e531ac8165a93f8aa6aac8d6a70",
+   "test_gate.py": "fae3e7421d1195a1e6370dde9c959e43cc81ab82c2c671e1a978ad454689f861",
+   "verdict.py": "4439c2bf1798d8be43270cceafd5a49dfbf386989ec4a7e836f9db70ef492be7"
+  }
+ },
+ "evidence": {
+  "A_B_minus_L_exact": true,
+  "A_U1_B_explicitly_broken": true,
+  "A_U1_L_explicitly_broken": true,
+  "A_certified_gap_positive": true,
+  "A_gauge_invariance_exact": true,
+  "A_instanton_channel_nonzero": true,
+  "A_kappa0_control_reproduces_W35C1_ward_zero": true,
+  "A_minimal_order_theorem_certified": true,
+  "A_proton_dim6_amplitudes_zero": true,
+  "A_triality_exact": true,
+  "A_unique_ground_state": true,
+  "A_zero_bilinear_condensates": true,
+  "B_analytic_floor_certified": true,
+  "B_charged_threshold_positive": true,
+  "B_gauge_field_dynamical": true,
+  "B_gauss_law_exact": true,
+  "B_hermitian_exact": true,
+  "B_neutral_gap_floor": true,
+  "B_no_monotonic_collapse": true,
+  "B_transfer_positivity": true,
+  "B_unitarity": true,
+  "B_wall_decoupling": true,
+  "custody_task0_frozen": true,
+  "no_fabricated_proxy": true,
+  "quarantine_clean": true,
+  "w34c_onsite_mirror_replayed": true,
+  "w35c1_slab_baseline_replayed": true
+ },
+ "figure_audit": {
+  "mechanism_1a": {
+   "dpi": 300,
+   "font_names": [
+    "Arial-BoldMT",
+    "ArialMT"
+   ],
+   "pixel_dimensions": [
+    2160,
+    825
+   ]
+  },
+  "mechanism_1b": {
+   "dpi": 300,
+   "font_names": [
+    "Arial-BoldMT",
+    "ArialMT"
+   ],
+   "pixel_dimensions": [
+    2160,
+    825
+   ]
+  }
+ },
+ "lean": {
+  "axiom_free": 15,
+  "rejected_live_mutations": 18,
+  "sorry": 0,
+  "standard_axioms_only": {
+   "lowDegreeConservesL": [
+    "propext",
+    "Quot.sound"
+   ],
+   "minimalDegreeBminusL": [
+    "propext",
+    "Quot.sound"
+   ],
+   "minimalDegreeTriality": [
+    "propext",
+    "Quot.sound"
+   ]
+  },
+  "theorems": 18,
+  "version": "Lean (version 4.36.0",
+  "warnings": 0
+ },
+ "measurement_disclosure": "Gate unitarity uses numpy.linalg.eigh (LAPACK divide and conquer). This is the routine of the W35-C1 dense check, and it reproduces the archived W35-C1 width-2 residual. A first full sweep used scipy.linalg.eigh with its default MRRR driver. Those residuals are pinned under mrrr_solver_diagnostic and exceed 1e-13 at w = 4 and 5. The switch was made after that sweep.",
+ "mechanism_1A": {
+  "N_T_inequality": {
+   "N_T_squared": "10890000",
+   "exact_norm_sum_value": "1344 sqrt(6) = 3292.11...",
+   "holds": true,
+   "lhs_4a(2a+6b)^2": "169495243204/15625"
+  },
+  "bilinear_label_shifts": {
+   "anomalous": 1128,
+   "leaving_sector": 2256,
+   "normal_offdiagonal": 1128
+  },
+  "block_dimensions": {
+   "-1": 40,
+   "-2": 1,
+   "0": 112,
+   "1": 40,
+   "2": 1
+  },
+  "dodecic_charges": [
+   {
+    "2T3": 0,
+    "3B": 9,
+    "6Y": 0,
+    "L": 3,
+    "colour_weight": [
+     3,
+     3,
+     3
+    ]
+   }
+  ],
+  "dodecic_monomials": 576,
+  "minimal_order": {
+   "Z3_parity_integerB": 6,
+   "Z3_parity_integerB_hypercharge": 6,
+   "plus_B_minus_L": 12,
+   "plus_B_minus_L_hypercharge": 12
+  },
+  "proton_operator_sector_test": {
+   "QQQL": {
+    "any_monomial_preserves_sector": false,
+    "monomials_checked": 48
+   },
+   "uude": {
+    "any_monomial_preserves_sector": false,
+    "monomials_checked": 9
+   }
+  },
+  "sector_dimension": 518010,
+  "selection_rules": {
+   "H0": {
+    "B_minus_L_preserved": true,
+    "delta_3B_values": [
+     0
+    ],
+    "delta_L_values": [
+     0
+    ],
+    "nonzeros": 9083712,
+    "triality_preserved": true
+   },
+   "T": {
+    "B_minus_L_preserved": true,
+    "delta_3B_values": [
+     9
+    ],
+    "delta_L_values": [
+     3
+    ],
+    "nonzeros": 172800,
+    "triality_preserved": true
+   }
+  },
+  "spectra": [
+   {
+    "certified_gap_lower_bound": 1.0000000000000036,
+    "commutator_H_B_on_ground_norm": 3.7020763379204107e-31,
+    "commutator_H_L_on_ground_norm": 3.82424061090473e-31,
+    "ground_energy": -29.23368793961409,
+    "ground_residual": 4.5455629202902655e-14,
+    "instanton_vertex_expectation": 3.2827168534633334e-19,
+    "kappa": "0",
+    "lambda": 0.0,
+    "max_abs_centered_density": 6.328271240363392e-14,
+    "rigorous_gap_lower_bound": "1",
+    "sector_gap": 2.000000000000039
+   },
+   {
+    "certified_gap_lower_bound": 0.750000027747479,
+    "commutator_H_B_on_ground_norm": 0.0027019367523174968,
+    "commutator_H_L_on_ground_norm": 0.0027019367523174963,
+    "ground_energy": -29.233687967361565,
+    "ground_residual": 6.968088708216483e-14,
+    "instanton_vertex_expectation": 0.0003662689533162054,
+    "kappa": "1/4",
+    "lambda": 7.575757575757576e-05,
+    "max_abs_centered_density": 9.636735853746359e-14,
+    "rigorous_gap_lower_bound": "3/4",
+    "sector_gap": 1.999999938391678
+   },
+   {
+    "certified_gap_lower_bound": 0.5000001109916283,
+    "commutator_H_B_on_ground_norm": 0.005403914078089053,
+    "commutator_H_L_on_ground_norm": 0.0054039140780890536,
+    "ground_energy": -29.233688050605714,
+    "ground_residual": 1.0089025319589126e-13,
+    "instanton_vertex_expectation": 0.0007325586976962334,
+    "kappa": "1/2",
+    "lambda": 0.00015151515151515152,
+    "max_abs_centered_density": 3.980149543281186e-14,
+    "rigorous_gap_lower_bound": "1/2",
+    "sector_gap": 1.9999997535624345
+   },
+   {
+    "certified_gap_lower_bound": 0.2500002497370346,
+    "commutator_H_B_on_ground_norm": 0.008105972557018898,
+    "commutator_H_L_on_ground_norm": 0.008105972557018898,
+    "ground_energy": -29.23368818935112,
+    "ground_residual": 1.3254313016491867e-13,
+    "instanton_vertex_expectation": 0.001098890027153178,
+    "kappa": "3/4",
+    "lambda": 0.00022727272727272727,
+    "max_abs_centered_density": 3.8413716652030416e-14,
+    "rigorous_gap_lower_bound": "1/4",
+    "sector_gap": 1.9999994454991565
+   },
+   {
+    "certified_gap_lower_bound": null,
+    "commutator_H_B_on_ground_norm": 0.04325863161112307,
+    "commutator_H_L_on_ground_norm": 0.04325863161112307,
+    "ground_energy": -29.233695051556964,
+    "ground_residual": 2.892883559410728e-13,
+    "instanton_vertex_expectation": 0.005874466485171529,
+    "kappa": "4",
+    "lambda": 0.0012121212121212121,
+    "max_abs_centered_density": 5.3734794391857577e-14,
+    "rigorous_gap_lower_bound": null,
+    "sector_gap": 1.9999842046614376
+   },
+   {
+    "certified_gap_lower_bound": null,
+    "commutator_H_B_on_ground_norm": 0.17475335847892884,
+    "commutator_H_L_on_ground_norm": 0.17475335847892884,
+    "ground_energy": -29.23380383843709,
+    "ground_residual": 7.611381406410549e-14,
+    "instanton_vertex_expectation": 0.024376419687064062,
+    "kappa": "16",
+    "lambda": 0.0048484848484848485,
+    "max_abs_centered_density": 5.4289905904170155e-14,
+    "rigorous_gap_lower_bound": null,
+    "sector_gap": 1.9997414474971578
+   },
+   {
+    "certified_gap_lower_bound": null,
+    "commutator_H_B_on_ground_norm": 0.8927674740876137,
+    "commutator_H_L_on_ground_norm": 0.8927674740876137,
+    "ground_energy": -29.236323150999702,
+    "ground_residual": 6.353723068431642e-14,
+    "instanton_vertex_expectation": 0.19689034057707264,
+    "kappa": "64",
+    "lambda": 0.019393939393939394,
+    "max_abs_centered_density": 6.572520305780927e-14,
+    "rigorous_gap_lower_bound": null,
+    "sector_gap": 1.9934726243204395
+   }
+  ]
+ },
+ "mechanism_1B": {
+  "dense_check_replay": [
+   {
+    "lowest_two": [
+     -6.133531464719767,
+     -5.787454329489284
+    ],
+    "minimum_transfer_eigenvalue": 0.426691053267254,
+    "profile": "w35c1_uniform",
+    "unitarity_entrywise_error": 2.4424906541753444e-15,
+    "width": 2
+   },
+   {
+    "lowest_two": [
+     -6.133531464719767,
+     -5.787454329489284
+    ],
+    "minimum_transfer_eigenvalue": 0.426691053267254,
+    "profile": "w35c1_tapered",
+    "unitarity_entrywise_error": 2.4424906541753444e-15,
+    "width": 2
+   }
+  ],
+  "mrrr_solver_diagnostic": [
+   {
+    "eigenvector_orthogonality_max": 1.9284705748924123e-13,
+    "profile": "stabilized",
+    "unitarity_entry_max": 3.8117101674643436e-14,
+    "width": 2
+   },
+   {
+    "eigenvector_orthogonality_max": 3.520629243471693e-13,
+    "profile": "stabilized",
+    "unitarity_entry_max": 6.824963336606033e-14,
+    "width": 3
+   },
+   {
+    "eigenvector_orthogonality_max": 4.6454108848191826e-12,
+    "profile": "stabilized",
+    "unitarity_entry_max": 3.070876886113183e-13,
+    "width": 4
+   },
+   {
+    "eigenvector_orthogonality_max": 3.893932478115879e-11,
+    "profile": "stabilized",
+    "unitarity_entry_max": 9.069098808838788e-13,
+    "width": 5
+   }
+  ],
+  "profiles": {
+   "stabilized": [
+    {
+     "charged_threshold": 1.6162651815402782,
+     "dimension": 480,
+     "left_chiral_occupation": 5.553896780325754e-05,
+     "min_transfer_eigenvalue": 0.3015140694415289,
+     "neutral_gap": 1.1662778597289485,
+     "pure_gauge_gap": 1.2315239990875109,
+     "unitarity_entry_max": 2.4424906541753444e-15,
+     "width": 2
+    },
+    {
+     "charged_threshold": 1.27779033817685,
+     "dimension": 2208,
+     "left_chiral_occupation": 5.196926279509259e-08,
+     "min_transfer_eigenvalue": 0.20679969766923817,
+     "neutral_gap": 1.121806144781515,
+     "pure_gauge_gap": 1.157793752856753,
+     "unitarity_entry_max": 3.9968028886505635e-15,
+     "width": 3
+    },
+    {
+     "charged_threshold": 1.1109125315942268,
+     "dimension": 7936,
+     "left_chiral_occupation": 4.230340771483463e-11,
+     "min_transfer_eigenvalue": 0.15092583173293955,
+     "neutral_gap": 1.0978397070658046,
+     "pure_gauge_gap": 1.11949092346084,
+     "unitarity_entry_max": 7.771561172376096e-15,
+     "width": 4
+    },
+    {
+     "charged_threshold": 1.0207622444419902,
+     "dimension": 24960,
+     "left_chiral_occupation": 3.1519329878071325e-14,
+     "min_transfer_eigenvalue": 0.11205345600513852,
+     "neutral_gap": 1.0831941918030488,
+     "pure_gauge_gap": 1.0971518292312232,
+     "unitarity_entry_max": 8.215650382226158e-15,
+     "width": 5
+    }
+   ],
+   "w35c1_tapered": [
+    {
+     "charged_threshold": 1.433154112616685,
+     "dimension": 480,
+     "left_chiral_occupation": 0.00022529213283432124,
+     "min_transfer_eigenvalue": 0.42669105326725437,
+     "neutral_gap": 0.3460771352304759,
+     "pure_gauge_gap": 0.21357337308308852,
+     "unitarity_entry_max": 1.8188375038672244e-15,
+     "width": 2
+    },
+    {
+     "charged_threshold": 0.9746559896816787,
+     "dimension": 2208,
+     "left_chiral_occupation": 7.97858129231401e-07,
+     "min_transfer_eigenvalue": 0.3447950115234463,
+     "neutral_gap": 0.22759183157784513,
+     "pure_gauge_gap": 0.19646778675363952,
+     "unitarity_entry_max": 2.4424906541753444e-15,
+     "width": 3
+    },
+    {
+     "charged_threshold": 0.6493344817467661,
+     "dimension": 7936,
+     "left_chiral_occupation": 2.6831840500353693e-09,
+     "min_transfer_eigenvalue": 0.29457151924856334,
+     "neutral_gap": 0.19727785752745408,
+     "pure_gauge_gap": 0.19564648217936212,
+     "unitarity_entry_max": 5.551115123125783e-15,
+     "width": 4
+    },
+    {
+     "charged_threshold": 0.3225016971278869,
+     "dimension": 24960,
+     "left_chiral_occupation": 1.0283328824259477e-11,
+     "min_transfer_eigenvalue": 0.25373292079443366,
+     "neutral_gap": 0.19565376582370675,
+     "pure_gauge_gap": 0.19563892214986028,
+     "unitarity_entry_max": 9.2148511043888e-15,
+     "width": 5
+    }
+   ],
+   "w35c1_uniform": [
+    {
+     "charged_threshold": 1.433154112616685,
+     "dimension": 480,
+     "left_chiral_occupation": 0.00022529213283432124,
+     "min_transfer_eigenvalue": 0.42669105326725437,
+     "neutral_gap": 0.3460771352304759,
+     "pure_gauge_gap": 0.21357337308308852,
+     "unitarity_entry_max": 1.8188375038672244e-15,
+     "width": 2
+    },
+    {
+     "charged_threshold": 0.947288820284081,
+     "dimension": 2208,
+     "left_chiral_occupation": 1.1560095126136248e-06,
+     "min_transfer_eigenvalue": 0.3426248472440538,
+     "neutral_gap": 0.2722723757099068,
+     "pure_gauge_gap": 0.15193501959730557,
+     "unitarity_entry_max": 2.886579864025407e-15,
+     "width": 3
+    },
+    {
+     "charged_threshold": 0.5764211304329105,
+     "dimension": 7936,
+     "left_chiral_occupation": 9.774458931596754e-09,
+     "min_transfer_eigenvalue": 0.29204303333258236,
+     "neutral_gap": 0.22208338701527275,
+     "pure_gauge_gap": 0.11715178666506855,
+     "unitarity_entry_max": 3.9968028886505635e-15,
+     "width": 4
+    },
+    {
+     "charged_threshold": 0.22252500938297626,
+     "dimension": 24960,
+     "left_chiral_occupation": 1.3927603404843588e-10,
+     "min_transfer_eigenvalue": 0.2499685963886863,
+     "neutral_gap": 0.18665815078122705,
+     "pure_gauge_gap": 0.09487152059989179,
+     "unitarity_entry_max": 9.880984919163893e-15,
+     "width": 5
+    }
+   ]
+  },
+  "stabilized_gap_ratio_w5_over_w4": 0.9866596961573754
+ },
+ "open_limits": [
+  "1A is a zero-dimensional on-site mirror: 48 complex fermion modes without spatial hopping, spin or a continuum limit. It is not a lattice chiral gauge theory.",
+  "1A certifies the gap only for kappa <= 3/4, i.e. lambda = kappa/3300 <= 2.3e-4 in units of the quartic coupling. kappa = 4, 16, 64 are ground-sector Lanczos data only.",
+  "U(1)_{B-L} is exact by construction. Proton stability rests on lepton triality together with B-L. Triality alone admits the sextic u u d e nu nu with dB = 1 and dL = 3.",
+  "1B is a finite Z2 Gauss-law slab with w <= 5 and one periodic physical site. The stabilized neutral gap still decreases slowly (1.166 to 1.083), and the charged threshold decreases from 1.62 to 1.02. Nothing is proven beyond w = 5.",
+  "The stabilized couplings depend on position along the extra dimension: transverse electric 0.35 * 0.4^s. The bulk therefore has no translation-invariant infinite-width limit.",
+  "The analytic floor 26/25 bounds the pure-gauge loop chain only. The neutral gap with matter is measured, not bounded.",
+  "No claim of full 4D quantum-gravitational consistency is made. The Paper I and Paper II regulators are not equated."
+ ],
+ "policy": {
+  "fabricated_proxy_spectrum_used": false,
+  "full_4d_gravitational_consistency_claimed": false,
+  "gate5_credit": "OPEN",
+  "link3_full_pass": false,
+  "link4_day0_pass": false,
+  "paper_regulators_equated": false,
+  "remote_cloud_spend_usd": 0
+ },
+ "remote_cloud_spend_usd": 0,
+ "track": "W42-INV1",
+ "tracked_cloud_runs": 0,
+ "verdict": "WALL_BROKEN_CONSTRUCTIVE"
+}
