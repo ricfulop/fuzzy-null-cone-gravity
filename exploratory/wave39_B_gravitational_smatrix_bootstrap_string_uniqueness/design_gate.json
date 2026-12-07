@@ -1,0 +1,37 @@
+{
+  "baseline": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "quarantined_commits": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "audited_files": {
+    "A5 c3": ["exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json", "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3"],
+    "A5 c4": ["exploratory/wave25_A5_common_cross_channel_cert/results/c4_results.json", "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0"],
+    "A1c e3": ["exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json", "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8"],
+    "A2d S4": ["exploratory/wave25_A2d_hh_flatspace_b4_corridor/results/stage_S4_ir_corridor.json", "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578"],
+    "A3g g2": ["exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/results/g2_bmax_corridor.json", "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e"]
+  },
+  "scope": {
+    "link1_grade": "LINK1-CONDITIONAL",
+    "link1_full_pass": false,
+    "link3_full_pass": false,
+    "link4_day0_pass": false,
+    "gate5_credit": "OPEN",
+    "fabricated_proxy_spectrum_used": false
+  },
+  "domains": {
+    "constructive": ["explicit_nonstring_graviton_amplitude", "all_spin_d4_unitarity", "crossing", "polynomial_boundedness", "six_point_factorization", "four_dimensional_ir_prescription"],
+    "obstruction": ["exact_exclusion_witness", "precise_excluded_family", "independent_witness_replay"]
+  },
+  "verdicts": [
+    "CONSTRUCTIVE_NONSTRING_GRAVITON_AMPLITUDE",
+    "HOLD_EXACT_OPEN_GAP",
+    "SCOPED_OBSTRUCTION_STRING_UNIQUENESS_OR_4D_GAP"
+  ],
+  "rules": [
+    "Accept only literal boolean true for positive evidence.",
+    "A scoped obstruction may exclude a named candidate or class under stated assumptions. It never rules out all non-string completions by default.",
+    "Finite four-point residue sweeps, missing equations, and diagnostic projection signs in the wrong polarization channel do not certify any required constructive property."
+  ]
+}
