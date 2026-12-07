@@ -1,0 +1,161 @@
+{
+  "all_expected_theorems_audited": true,
+  "all_lean_gates_passed": true,
+  "all_mutations_rejected": true,
+  "certificate_file": "lean/Wave36CAudit.lean",
+  "certificate_sha256": "0b099c852df7db8f65deaeefc8b08b74c4fde4d38629e7e81bf235c6bc3edec6",
+  "compile_exit_code": 0,
+  "compile_warning_count": 0,
+  "external_imports": [],
+  "forbidden_axioms_found": [],
+  "forbidden_source_tokens": {
+    "Classical.choice": 0,
+    "admit": 0,
+    "axiom": 0,
+    "extern": 0,
+    "implemented_by": 0,
+    "native_decide": 0,
+    "sorry": 0,
+    "unsafe": 0
+  },
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_version_is_4_36_0": true,
+  "mutations": [
+    {
+      "description": "Tighten Bernstein lower bound 934148 -> 934149 in left theorem",
+      "error_summary": "omega could not prove the goal:",
+      "exit_code": 1,
+      "id": "M01_bernstein_bound_tightened_by_1",
+      "rejected": true
+    },
+    {
+      "description": "Corrupt Dong Appendix D exact minimum 233537 -> 233538",
+      "error_summary": "Tactic `decide` proved that the proposition",
+      "exit_code": 1,
+      "id": "M02_bernstein_min_numerator_corrupted",
+      "rejected": true
+    },
+    {
+      "description": "Corrupt Q_hom_left constant coefficient 84 -> 83",
+      "error_summary": "omega could not prove the goal:",
+      "exit_code": 1,
+      "id": "M03_Q_hom_left_leading_coeff_corrupted",
+      "rejected": true
+    },
+    {
+      "description": "Remove k_y sign flip in dirichletReflect (must break helicity flip)",
+      "error_summary": "Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "exit_code": 1,
+      "id": "M04_dirichlet_reflection_drops_k_flip",
+      "rejected": true
+    },
+    {
+      "description": "Claim parity-odd crossing preserves +1 sign instead of flipping to -1",
+      "error_summary": "unsolved goals",
+      "exit_code": 1,
+      "id": "M05_parity_odd_crossing_sign_inverted",
+      "rejected": true
+    },
+    {
+      "description": "Corrupt W35-C2 exact c_Weyl = 73/30 -> 71/30",
+      "error_summary": "Tactic `decide` proved that the proposition",
+      "exit_code": 1,
+      "id": "M06_w35c2_c_weyl_corrupted",
+      "rejected": true
+    },
+    {
+      "description": "Corrupt 2106.10274 exact I_g2 = 557/15 -> 559/15",
+      "error_summary": "Tactic `decide` proved that the proposition",
+      "exit_code": 1,
+      "id": "M07_ads4_2106_10274_I_g2_corrupted",
+      "rejected": true
+    },
+    {
+      "description": "Corrupt 3D conformal collider bound 1/12 -> 1/10",
+      "error_summary": "Tactic `decide` proved that the proposition",
+      "exit_code": 1,
+      "id": "M08_conformal_collider_gamma_max_corrupted",
+      "rejected": true
+    },
+    {
+      "description": "Invert audited Wave 25 A5 < A2d hierarchy 504 < 6444 -> 6444 < 504",
+      "error_summary": "Tactic `decide` proved that the proposition",
+      "exit_code": 1,
+      "id": "M09_wave25_hierarchy_inverted",
+      "rejected": true
+    },
+    {
+      "description": "Spoof live W36-C verdict to constructiveBreakthrough instead of scopedObstruction",
+      "error_summary": "Tactic `decide` proved that the proposition",
+      "exit_code": 1,
+      "id": "M10_live_verdict_spoofed_constructive",
+      "rejected": true
+    }
+  ],
+  "mutations_rejected": 10,
+  "mutations_total": 10,
+  "public_theorems": [
+    "dong_appendix_d_identity_left",
+    "dong_appendix_d_lower_bound_left",
+    "dong_appendix_d_identity_right",
+    "dong_appendix_d_lower_bound_right",
+    "dong_appendix_d_strict_pos_and_exact_ratio",
+    "dong_bernstein_all_14_coeffs_ge_min",
+    "dirichlet_helicity_flip_involution",
+    "wigner_crossing_parity_odd_sign_flip",
+    "wigner_crossing_phase_spin_obstruction",
+    "w35c2_and_wgc_one_loop_exact_rationals",
+    "ads4_2106_10274_exact_functional_integrals",
+    "ads4_cft3_collider_and_graviton_slope_exact",
+    "wave25_audited_link1_exact_hierarchy",
+    "live_w36c_verdict_and_fail_closed",
+    "constructive_breakthrough_soundness",
+    "all_three_verdicts_reachable"
+  ],
+  "public_theorems_count": 16,
+  "pure_init_zero_external_imports": true,
+  "theorem_axioms": {
+    "ads4_2106_10274_exact_functional_integrals": [],
+    "ads4_cft3_collider_and_graviton_slope_exact": [],
+    "all_three_verdicts_reachable": [],
+    "constructive_breakthrough_soundness": [
+      "propext"
+    ],
+    "dirichlet_helicity_flip_involution": [
+      "propext"
+    ],
+    "dong_appendix_d_identity_left": [
+      "propext",
+      "Quot.sound"
+    ],
+    "dong_appendix_d_identity_right": [
+      "propext",
+      "Quot.sound"
+    ],
+    "dong_appendix_d_lower_bound_left": [
+      "propext",
+      "Quot.sound"
+    ],
+    "dong_appendix_d_lower_bound_right": [
+      "propext",
+      "Quot.sound"
+    ],
+    "dong_appendix_d_strict_pos_and_exact_ratio": [
+      "propext",
+      "Quot.sound"
+    ],
+    "dong_bernstein_all_14_coeffs_ge_min": [],
+    "live_w36c_verdict_and_fail_closed": [],
+    "w35c2_and_wgc_one_loop_exact_rationals": [],
+    "wave25_audited_link1_exact_hierarchy": [],
+    "wigner_crossing_parity_odd_sign_flip": [
+      "propext"
+    ],
+    "wigner_crossing_phase_spin_obstruction": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "zero_forbidden_axioms": true,
+  "zero_forbidden_source_tokens": true
+}
