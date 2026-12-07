@@ -1,0 +1,40 @@
+{
+  "baseline": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "outcomes": [
+    "CONSTRUCTIVE_SOFT_CODE_PROTOTYPE_VIABLE",
+    "SCOPED_OBSTRUCTION_SOFT_CODE_TRADEOFF",
+    "HOLD_EXACT_OPEN_GAP"
+  ],
+  "boost": {
+    "N": [64, 128, 256, 512, 1024],
+    "parent_jmax": [5, 5, 6, 7, 8],
+    "ceiling": 9,
+    "widths": [0, 0.75, 1.5, 2.5, 4, 8, 16, "flat"],
+    "rapidity": [0.1, 0.3],
+    "reconstructions": ["sandwich", "success_Petz"],
+    "columns": "Q<=9 for the literal low error; stretch (+/-) and their one-step descendants for the separate tradeoff energy norm",
+    "certified_scope": "Fixed stretched diagonal commutator witness for diagonal Gaussian contraction, clipped Qf and Hermitian sandwich reconstruction",
+    "constructive_threshold": "Each observable in the frozen joint diagnostic, including descendant energy and unconditioned first-action fidelity, <=0.01 at the largest three N; also requires uniform analytic convergence on the declared probe domain"
+  },
+  "qpr": {
+    "strengths": [0, 0.1, 0.25, 0.5, 1, 2, 4],
+    "time": 1,
+    "geometry": "Abstract triple Venn diagram, each atom one four-anyon SU(2)_2 singlet multiplicity factor",
+    "required": "Exact two pentagon sectors; joint common state and independent dynamics control; incompatible overlap witness; finite-size OTOC"
+  },
+  "entropy": {
+    "p": "1/4",
+    "q": ["1/16", "1/8", "1/4", "3/8", "1/2", "5/8", "3/4", "7/8", "15/16"],
+    "required": "Arb finite-jump identity, running modular integral, same-stress different-entropy witness and fixed/moving screen interface test"
+  },
+  "common": ["baseline_verified", "boost_diagnostics_verified", "qpr_controls_verified", "entropy_controls_verified", "link1_provenance_verified", "lean_verified"],
+  "viable": ["joint_threshold_verified", "analytic_joint_limit_verified"],
+  "obstruction": ["positive_sandwich_floor_certified", "sandwich_scope_verified"],
+  "credit": {
+    "fabricated_proxy_spectrum_used": false,
+    "link1_full_pass": false,
+    "link3_full_pass": false,
+    "link4_day0_pass": false,
+    "gate5_credit": "OPEN"
+  }
+}
