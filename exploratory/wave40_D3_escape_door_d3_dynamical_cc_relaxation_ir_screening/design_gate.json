@@ -1,0 +1,171 @@
+{
+  "schema_version": "w40d3-design-gate-v1",
+  "track": "W40-D3",
+  "title": "Operation Thread the Needle: Constructive Breach Attempt on Escape Door D3 (Dynamical CC Relaxation, IR Graviton Secular Screening and Causal-Timing Theorems)",
+  "branch": "research/wave40-D3-escape-door-d3-dynamical-cc-relaxation-ir-screening-2026-12-07",
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "quarantined_commits": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "verdict_enum": [
+    "CONSTRUCTIVE_DOOR_D3_BREACH",
+    "HOLD_EXACT_OPEN_GAP",
+    "SCOPED_OBSTRUCTION_DOOR_D3_CLOSED"
+  ],
+  "governance": {
+    "fabricated_proxy_spectrum_used": false,
+    "link1_global_verdict": "LINK1-CONDITIONAL",
+    "link1_full_pass": false,
+    "link3_full_pass": false,
+    "link4_day0_pass": false,
+    "gate5_credit": "OPEN",
+    "remote_cloud_spend_usd": 0,
+    "tracked_cloud_runs": 0,
+    "single_threaded_cpu_only": true,
+    "distinct_paper1_paper2_regulators_preserved": true,
+    "unaudited_candidate_tags": {
+      "2d7ad976": "W26-1R_UNAUDITED_CANDIDATE"
+    }
+  },
+  "precision_and_verification_gates": {
+    "min_mpmath_dps": 80,
+    "independent_zero_local_import_crosscheck": true,
+    "lean_version": "4.36.0",
+    "lean_pure_init_only": true,
+    "min_lean_theorems": 14,
+    "min_lean_live_mutations_rejected": 10,
+    "min_figures_count": 2,
+    "figure_dpi": 300,
+    "figure_font_family": "Arial",
+    "figure_palette": "Okabe-Ito",
+    "strict_rfc8259_json": true
+  },
+  "door_d3_gates": [
+    {
+      "id": "D3_G1",
+      "short_name": "UV/EW/QCD Vacuum Relaxation",
+      "description": "Simultaneously relaxes UV (+120 dex), EW (+54.67 dex), and QCD (+43.80 dex) vacuum-energy jumps down to rho_Lambda_obs ~ 2.52e-47 GeV^4."
+    },
+    {
+      "id": "D3_G2",
+      "short_name": "Causal FLRW Timeline",
+      "description": "Fits within the real causal FLRW timeline (~60 e-folds inflation, radiation/BBN T_RH >= 4.1 MeV, recombination, late-time w ~ -1, +109.85 dex horizon entropy growth)."
+    },
+    {
+      "id": "D3_G3",
+      "short_name": "Perturbative and Gauge Control",
+      "description": "Survives W37-A / 2611.02120 1-loop breakdown N_break = (S_dS/8)^(1/3), Garriga-Tanaka gauge invariance, and non-withdrawn UV/EFT stability without NEC-violating bounce or R=0 singularities."
+    },
+    {
+      "id": "D3_G4",
+      "short_name": "Weinberg/PPN/Fifth-Force",
+      "description": "Evades Weinberg 1989 no-go without violating Cassini PPN (|gamma-1| <= 2.3e-5), Lee 2020 (38.6 um / 5.112 meV), MICROSCOPE, BBN |Delta G/G|, GW170817, or chameleon lambda_0 <= 1 Mpc."
+    },
+    {
+      "id": "D3_G5",
+      "short_name": "No Empty-Universe/Runaway",
+      "description": "Avoids empty-universe reheating failure, runaway instability, domain-wall overclosure, or trans-Planckian Swampland/WGC obstruction."
+    },
+    {
+      "id": "D3_G6",
+      "short_name": "No Multiverse/Hidden Tuning",
+      "description": "Avoids trading the CC problem for anthropic/eternal-inflation measure tuning, hidden-sector degeneracy tuning, or unexplained Lambda=0+ to Lambda_obs retuning."
+    }
+  ],
+  "gate_status_enum": [
+    "PASS",
+    "OPEN",
+    "FAIL"
+  ],
+  "mechanisms": [
+    {
+      "id": "M1_tsamis_woodard_ir_graviton_screening",
+      "family": "P1_IR_Secular_Screening",
+      "name": "Tsamis-Woodard 2-Loop & Nonlocal IR Graviton Secular Screening",
+      "primary_papers": ["hep-ph/9602315", "0706.0295", "1606.06967", "2611.02120"]
+    },
+    {
+      "id": "M2_chu_quantum_horizon_chaos_screening",
+      "family": "P1_IR_Secular_Screening",
+      "name": "Chu Quantum Horizon Chaos / Kitazawa Logarithmic Entropy Screening",
+      "primary_papers": ["2611.32839"]
+    },
+    {
+      "id": "M3_branchina_spinodal_rg_ir_screening",
+      "family": "P1_IR_Secular_Screening",
+      "name": "Branchina-Gandolfo-Pernace R+R^2 Spinodal IR Screening (v3 Withdrawn)",
+      "primary_papers": ["2609.29979"]
+    },
+    {
+      "id": "M4_fab_four_center_manifold_self_tuning",
+      "family": "P1_IR_Secular_Screening",
+      "name": "Mu-Tian-Cao-Zhu Fab-Four Center-Manifold Self-Tuning",
+      "primary_papers": ["2603.23263"]
+    },
+    {
+      "id": "M5_kaloper_westphal_4form_membrane_discharge",
+      "family": "P2_Membrane_4Form_Discharge",
+      "name": "Kaloper-Westphal Dual 4-Form Irrational Membrane Discharge",
+      "primary_papers": ["2204.13124", "2202.06977", "2303.17723"]
+    },
+    {
+      "id": "M6_giudice_mccullough_you_sol_cc",
+      "family": "P2_SOL_and_Cosmo_Relaxation",
+      "name": "Giudice-McCullough-You Self-Organised Localisation (SOL) for CC",
+      "primary_papers": ["2105.08617"]
+    },
+    {
+      "id": "M7_gkr_and_mmn_rolling_bounce_relaxation",
+      "family": "P2_SOL_and_Cosmo_Relaxation",
+      "name": "Graham-Kaplan-Rajendran & Martens-Mukohyama-Namba Rolling/Bounce Relaxation",
+      "primary_papers": ["1902.06793", "2205.11754"]
+    },
+    {
+      "id": "M8_post_reheating_local_causal_weinberg_screening",
+      "family": "P3_Post_Reheating_Causal_Timing",
+      "name": "Generic Post-Reheating Local Causal Phase-Transition Screening",
+      "primary_papers": ["1502.05296", "1208.4612"]
+    }
+  ],
+  "shared_campaign_constants": {
+    "M_Pl_GeV": 1.22089e19,
+    "M_P_reduced_GeV": 2.43536e18,
+    "H0_GeV": 1.43692352e-42,
+    "Omega_Lambda": 0.6847,
+    "rho_Lambda_obs_GeV4": 2.515447e-47,
+    "ew_jump_GeV4": 1.1888e8,
+    "ew_transition_dex": 54.67,
+    "qcd_jump_GeV4": 1.6e-3,
+    "qcd_transition_dex": 43.80,
+    "flrw_horizon_entropy_growth_dex": 109.85,
+    "cassini_gamma_minus_1_bound": 2.3e-5,
+    "lee_2020_length_um": 38.6,
+    "lee_2020_mass_meV": 5.112,
+    "bbn_reheating_floor_MeV": 4.1,
+    "gw170817_cT_upper": 1.4e-15
+  },
+  "pinned_wave25_files": {
+    "A5_c3": {
+      "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json",
+      "sha256": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3"
+    },
+    "A5_c4": {
+      "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c4_results.json",
+      "sha256": "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0"
+    },
+    "A1c_e3": {
+      "path": "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json",
+      "sha256": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8"
+    },
+    "A2d_s4": {
+      "path": "exploratory/wave25_A2d_hh_flatspace_b4_corridor/results/stage_S4_ir_corridor.json",
+      "sha256": "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578"
+    },
+    "A3g_g2": {
+      "path": "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/results/g2_bmax_corridor.json",
+      "sha256": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e"
+    }
+  }
+}
