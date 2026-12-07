@@ -1,0 +1,10 @@
+step	decision	reason	evidence
+T0	gate frozen before any sweep	design_gate.json, verdict.py, test_gate.py committed first	test_gate.py 11 passed
+T0	common level k(A) = floor(A/4), q = exp(i pi/(k+2))	brief asks k ~ A/(4 G hbar); one level shared by 2A register, 2B deformation and the corners	design_gate.json scales.level
+T0	2A primary response gamma = 1 (enlarging)	brief asks boosts to enlarge B(A_hat); gamma = 1 conserves slack exactly so the dressing is exactly covariant	controls: gamma = 2, extracting clock
+T0	2A gating KMS state is the stationary Gibbs state exp(-2 pi (Q - b))	KMS detailed balance must be preserved by the dressed boost flow; register-only Gibbs states are diagnostics	design_gate.json inventions.2A.declared_kms_states
+T0	2B rotations stay classical; boosts carry q-number structure functions	keeps L_z the honest integer generator so the classical defect [K_x,K_y] + i L_z is well defined	Hopf U_q(su(1,1)) modules kept as a non-gating diagnostic
+T0	2B gating corner is compact SU(2)_k at the same q	corner Gauss-law group is compact; twisted noncompact form reported as a diagnostic	design_gate.json inventions.2B.corner
+T0	2C code depends on the reduced density matrix only	a branch-wise rule can signal; the reduced-state rule is declared, the branch-wise rule is a diagnostic	design_gate.json inventions.2C.state_dependence_rule
+T0	IR family for 2A uses single k = 1 spectators plus every admissible register value	register-top states exist at every area, so the result does not hinge on the multi-spectator reading of Route III-B	design_gate.json inventions.2A.ir_family
+T0	wall break requires a vanishing defect in the boost-stationary KMS state	a construction that only relocates the defect away from one probe does not restore boost closure in the geometric thermal state; Theorem A predicts failure for finite positive covariant models	design_gate.json predictions_preregistered.theorem_A
