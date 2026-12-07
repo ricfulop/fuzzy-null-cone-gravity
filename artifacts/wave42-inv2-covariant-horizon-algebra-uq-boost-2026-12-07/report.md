@@ -253,7 +253,10 @@ Chebyshev indices (results/lean_status.json lines 2-308).
   area, including the C0 static control and 2C's fixed-code diagnostic.
 * figures/fig2_theorem_a_kms_floor.pdf: (a) BW defect ||D||_rho against ||L_z||_rho for every
   numeric rung, with the excluded region below the diagonal and the spin-2 floor at 1; (b) BW defect
-  against the Hilbert-space dimension of each numeric rung.
+  against the Hilbert-space dimension of each numeric rung. In panel (a) the 2A single-graviton points
+  at b_max = 10, 20 and 40 lie within 0.015 of the 2C points at budgets 2, 3 and 6, because the 2A
+  graviton factor and the 2C code contain the same shells (j <= 4, 5 and 8; dimensions 21, 32 and
+  77). They are hidden under the 2C markers; panel (b) separates them by dimension.
 * figures/fig3_corner_area_sewing.pdf: (a) S_tot against A with the local exponents;
   (b) compact-Gram minimum relative eigenvalue against n at A = 128 and 65536; (c) ghost counts of
   the twisted diagnostic.
