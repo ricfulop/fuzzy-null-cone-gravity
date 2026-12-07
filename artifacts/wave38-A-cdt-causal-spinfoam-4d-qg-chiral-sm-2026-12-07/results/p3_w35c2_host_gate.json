@@ -1,0 +1,172 @@
+{
+  "causal_spinfoam_w35c2_scorecard": {
+    "criteria": {
+      "C1_propagating_ghost_free_4d_spin2_graviton": {
+        "pass": false,
+        "quantitative_evidence": {
+          "han_2602_uv_fixed_point_frozen_bulk": true,
+          "melon_deg_power_enhancement": 1,
+          "non_regge_area_fluctuations_generate_Weyl2": true,
+          "requires_gamma_to_0_destroying_area_gap": true,
+          "single_simplex_regge_propagator_bbmp_limit": true,
+          "single_simplex_truncation_only": true,
+          "solar_horizon_min_4simplices_log10": 48.477884497718264,
+          "summary": "Matches Regge graviton propagator ONLY on 1 simplex in the BBMP limit (gamma -> 0, j -> inf), which destroys the LQG area gap. At finite gamma, curved 4D geometries suffer exp(-c*gamma*A/l_P^2 * delta^2) flatness suppression (requiring ~10^48.5 simplices for a 1 M_sun horizon), non-Regge area modes induce Weyl^2 corrections, melonic bubbles diverge as log(Lambda) (Lambda*log(Lambda) degenerate), and the 2602.18665 UV fixed point is topological with frozen bulk degrees of freedom."
+        },
+        "score_0_to_1": 0.25,
+        "status": "OBSTRUCTED"
+      },
+      "C2_continuum_lorentzian_unitarity_causality_boost_invariance": {
+        "pass": false,
+        "quantitative_evidence": {
+          "dynamical_physical_boost_generator_constructed": false,
+          "multi_vertex_causal_refinement_proven": false,
+          "single_vertex_causal_rigidity_verified": true,
+          "single_vertex_noncausal_configs_excluded": 992,
+          "summary": "Bianchi-Chen-Gamonal (2601.23162v1) Toller T-matrix vertex cleanly eliminates the single-vertex EPRL cosine and 992 non-causal configurations to select exp(+i S_Regge/hbar), but vertex finiteness with Toller poles, degenerate saddles, multi-vertex causal amplitudes, continuum refinement, and a unitary physical boost generator with matter clocks remain unproven.",
+          "toller_vertex_finiteness_proven": false,
+          "w34b_boost_tradeoff_rhs": "50/7"
+        },
+        "score_0_to_1": 0.35,
+        "status": "OBSTRUCTED_PARTIAL"
+      },
+      "C3_anomaly_free_48_weyl_chiral_sm_without_doublers": {
+        "pass": false,
+        "quantitative_evidence": {
+          "barnett_smolin_1507_01232_doubling": true,
+          "bianchi_1012_4719_naive_edge_diff_no_5d_aps": true,
+          "doubler_free_48weyl_construction_exists": false,
+          "summary": "Barnett-Smolin (1507.01232) proves Hamiltonian LQG suffers from Nielsen-Ninomiya fermion doubling (restoring vector-like mirror spectrum to cancel anomalies); covariant spinfoam fermions (1012.4719) use naive dual-edge differences with neither Ginsparg-Wilson/overlap structure nor W35-C2 5D APS inflow."
+        },
+        "score_0_to_1": 0.0,
+        "status": "OBSTRUCTED"
+      },
+      "C4_controlled_ew_qcd_cosmological_constant": {
+        "pass": false,
+        "quantitative_evidence": {
+          "area_gap_at_gamma_bh_lP2": 5.170045537719107,
+          "dynamical_cc_cancellation_exists": false,
+          "ew_overshoot_dex": 54.66842115676959,
+          "log10_Lambda_obs_lP2": -121.546706060817,
+          "log10_cs_quantum_group_level_k": 123.44628330690365,
+          "log10_dS_horizon_area_quanta": 122.4095428111857,
+          "qcd_overshoot_dex": 43.79826158333829,
+          "summary": "Planckian area gap Delta_A = 5.17 l_P^2 sits 122.4 orders of magnitude below the observed dS horizon area (quantum-group level k ~ 10^123.4); no spinfoam mechanism cancels the str[a_0]=-68 quartic vacuum energy or post-inflationary EW (+54.67 dex) / QCD (+43.80 dex) shifts."
+        },
+        "score_0_to_1": 0.0,
+        "status": "OBSTRUCTED"
+      }
+    },
+    "criteria_passed": 0,
+    "criteria_total": 4,
+    "weighted_score_out_of_4": 0.6
+  },
+  "cdt_w35c2_scorecard": {
+    "criteria": {
+      "C1_propagating_ghost_free_4d_spin2_graviton": {
+        "pass": false,
+        "quantitative_evidence": {
+          "local_spin2_1_over_r2_confirmed": false,
+          "measured_correlator": "1D global spatial 3-volume N_3(t) (l=0 minisuperspace mode only)",
+          "spectral_dim_uv": 1.8162962962962963,
+          "summary": "Reproduces S^4 minisuperspace cos^3 profile and N4^(-1/4) volume-fluctuation scaling, but has 0 confirmed local propagating spin-2 helicities or 1/r^2 graviton correlator; A-C_dS continuum UV limit sits within 0.5 sigma of temporal collapse (eta_t = 0.24 +/- 0.02 < 0.25) and inherits W37-B ASQG+SM48 obstructions if sharing the continuum ASQG fixed point.",
+          "uv_continuum_delta_z_sigma": 1.5000000000000013,
+          "uv_time_collapse_margin_eta_t": 0.010000000000000009
+        },
+        "score_0_to_1": 0.0,
+        "status": "OBSTRUCTED_UNPROVEN"
+      },
+      "C2_continuum_lorentzian_unitarity_causality_boost_invariance": {
+        "pass": false,
+        "quantitative_evidence": {
+          "lattice_reflection_positivity": true,
+          "liv_fine_tuning_dex_vs_fermi": 16.43440313283613,
+          "liv_fine_tuning_dex_vs_lhaaso": 14.141491027394329,
+          "preferred_foliation_breaks_local_boosts": true,
+          "radiative_liv_qcd_em_splitting_exp_cutoff": 0.008809436775978894,
+          "summary": "Discrete transfer-matrix reflection positivity holds on foliated lattices, but the fixed proper-time foliation breaks local boost symmetry; coupling SM fields to a preferred-frame cutoff triggers O(g^2/(6 pi^2)) radiative LIV requiring 14.1-16.4 dex fine-tuning against LHAASO/Fermi-LAT bounds unless a continuum Lorentz-invariant UV fixed point is proved.",
+          "w34b_boost_tradeoff_rhs": "50/7"
+        },
+        "score_0_to_1": 0.25,
+        "status": "OBSTRUCTED"
+      },
+      "C3_anomaly_free_48_weyl_chiral_sm_without_doublers": {
+        "pass": false,
+        "quantitative_evidence": {
+          "doubler_free_48weyl_construction_exists": false,
+          "euclidean_4d_net_chirality": 0,
+          "five_d_aps_inflow_present": false,
+          "spatial_3d_net_chirality": 0,
+          "spatial_3d_species_count": 8,
+          "summary": "Local Hermitian fermion discretizations on foliated 3D spatial triangulations suffer Nielsen-Ninomiya doubling (net chirality 0; 4L+4R in 3D, 8L+8R in 4D), and 4D CDT lacks the 5D bulk APS eta-invariant inflow required by W35-C2 for anomaly-free 48-Weyl SM."
+        },
+        "score_0_to_1": 0.0,
+        "status": "OBSTRUCTED"
+      },
+      "C4_controlled_ew_qcd_cosmological_constant": {
+        "pass": false,
+        "quantitative_evidence": {
+          "bare_kappa4_tuning_log10": -121.546706060817,
+          "dynamical_cc_mechanism": false,
+          "ew_overshoot_dex": 54.66842115676959,
+          "planck_unreduced_overshoot_dex": 122.94694592050308,
+          "qcd_overshoot_dex": 43.79826158333829,
+          "str_a0_48_weyl": -68,
+          "summary": "CDT requires bare kappa_4 -> kappa_4^c(kappa_0, Delta) fine-tuning at ~10^-122; no dynamical mechanism compensates str[a_0]=-68 quartic vacuum energy (+122.9 dex) or post-inflationary EW (+54.67 dex) and QCD (+43.80 dex) phase-transition jumps."
+        },
+        "score_0_to_1": 0.0,
+        "status": "OBSTRUCTED"
+      }
+    },
+    "criteria_passed": 0,
+    "criteria_total": 4,
+    "weighted_score_out_of_4": 0.25
+  },
+  "cross_track_uv_host_comparison": [
+    {
+      "C1_spin2_graviton": "OBSTRUCTED_UNPROVEN (minisuperspace N_3 only; marginal A-CdS)",
+      "C2_lorentz_unitarity": "OBSTRUCTED (reflection-positive lattice, preferred foliation LIV 14-16 dex)",
+      "C3_48w_chiral_sm": "OBSTRUCTED (Nielsen-Ninomiya doubling, no 5D APS inflow)",
+      "C4_cc_ew_qcd": "OBSTRUCTED (kappa_4 -> kappa_4^c tuning vs +54.67/+43.80 dex)",
+      "criteria_passed": "0/4",
+      "framework": "4D CDT (W38-A)"
+    },
+    {
+      "C1_spin2_graviton": "OBSTRUCTED (1-simplex BBMP gamma->0 only; flatness + Weyl^2 + melon)",
+      "C2_lorentz_unitarity": "OBSTRUCTED_PARTIAL (1-vertex causal rigidity; Toller finiteness & multi-vertex open)",
+      "C3_48w_chiral_sm": "OBSTRUCTED (LQG doubling 1507.01232; naive 1012.4719 edge diff)",
+      "C4_cc_ew_qcd": "OBSTRUCTED (Delta_A vs 10^-122 Lambda_obs; k~10^123.4; no EW/QCD cancellation)",
+      "criteria_passed": "0/4",
+      "framework": "Causal Lorentzian EPRL Spinfoams (W38-A)"
+    },
+    {
+      "C1_spin2_graviton": "OBSTRUCTED (c_Weyl=73/30 Stelle ghost + exact 48W/12V G_ind cancellation)",
+      "C2_lorentz_unitarity": "OBSTRUCTED (finite-H integer eta obstruction + ghost pole)",
+      "C3_48w_chiral_sm": "PASS_IN_CONTINUUM_HOST (48-Weyl anomaly-free on K3, CP^2, RP^5, S^4)",
+      "C4_cc_ew_qcd": "OBSTRUCTED (str[a_0]=-68 quartic +107.7 dex at W34-C floor)",
+      "criteria_passed": "1/4 (matter regulator only; needs independent UV gravity host)",
+      "framework": "5D APS Slab Induced Gravity (W35-C2 ref)"
+    },
+    {
+      "C1_spin2_graviton": "OBSTRUCTED (ASQG gauge/phase-wrap; IDG complex poles under SM48 1-loop)",
+      "C2_lorentz_unitarity": "OBSTRUCTED (IDG Godel acausality & complex-s dispersion failure)",
+      "C3_48w_chiral_sm": "OBSTRUCTED (minimal f_y <= -551G/(640pi); IDG decoupled U(1) Landau 10^42.6 GeV)",
+      "C4_cc_ew_qcd": "OBSTRUCTED (E(0)=1 tadpole / MICROSCOPE WEP; EW +54.67 / QCD +43.80 dex)",
+      "criteria_passed": "0/4",
+      "framework": "Lorentzian Form-Factor ASQG & Nonlocal IDG (W37-B ref)"
+    }
+  ],
+  "p3_w35c2_both_discrete_models_obstructed": true,
+  "p3_w35c2_four_criteria_host_found": false,
+  "pillar": "P3_unified_discrete_4d_qg_vs_w35c2_48weyl_uv_host_gate",
+  "schema_version": "w38a-pillar3-v1",
+  "sm48_exact_invariants": {
+    "N_S": 4,
+    "N_V": 12,
+    "N_W": 48,
+    "a_euler_exact": "253/90",
+    "c_weyl_exact": "73/30",
+    "str_a0_exact": -68
+  },
+  "track": "W38-A"
+}
