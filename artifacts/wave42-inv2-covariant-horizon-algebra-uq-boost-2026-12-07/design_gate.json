@@ -1,0 +1,179 @@
+{
+  "lane": "W42-INV2",
+  "title": "Covariant, quantum-group and state-dependent horizon algebras against the 50/7 and 5 sqrt(109)/7 boost-compression wall",
+  "freeze_rule": "This file, verdict.py and test_gate.py are frozen at the Task-0 commit and are never edited afterwards. Every stage computes the summary consumed by verdict.reduce; thresholds and rules live only here.",
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "branch": "research/wave42-inv2-covariant-horizon-algebra-uq-boost-2026-12-07",
+  "quarantined_commits": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "prior_tracks_read_only": {
+    "route_III_B": {
+      "final_commit": "776c6af8b5c3852e230f3d367ad988594cadaf4e",
+      "task0_commit": "21541e5b11e8a5389a2a8b369873252f5065b6d9",
+      "path": "exploratory/wave29_route3b_deformed_corner_typeii1_sewing",
+      "facts_used": "probe b = 5 sqrt(109)/7 on |2,+-2;3,+-3>; exact depth profile d^2 = 2725/49 (depth 0..2), 1296/49 (depth 3), 0 (depth >= 4); IR shell defect 2; extracting-clock thermal floor 7.457361779"
+    },
+    "W34_B": {
+      "final_commit": "dd487c39791330cd8de13e47b55483d034e8fadf",
+      "task0_commit": "dfe99f379757c24d5d6d53c3d3fdbfcd8da3f4b3",
+      "path": "exploratory/wave34_B_soft_nonisometric_boost_qpr_backreaction",
+      "facts_used": "D + 9 delta + 2 delta^2 + delta_L + (137/252) eps_desc^2 >= 50/7 for state-independent encodings with clipped energy Q_f = min(Q, 9); same-stress coherent entropy gap 0.145839613919 nats"
+    },
+    "paper2_generators": "paper2/verification/projection_and_constraint_defects.py :: build_spin2_gelfand_naimark_generators (imported read-only)"
+  },
+  "outcomes": [
+    "WALL_BROKEN_CONSTRUCTIVE",
+    "PARTIAL_BREAKTHROUGH",
+    "STRONGER_NOGO_PROVED",
+    "HOLD_INCONCLUSIVE"
+  ],
+  "probe": {
+    "states": ["|2,+2;3,+3>", "|2,-2;3,-3>"],
+    "sector": "two distinguishable spin-2 Gel'fand-Naimark gravitons (k0 = 2, c = 0) at radial label k = 1, shells j >= 2",
+    "cost": "Q = omega(j1) + omega(j2), omega(j) = 1 + (j - 1)(j + 2)/2; probe cost 9",
+    "defect_operator": "D = [X, Y] + i L with X, Y, L the invention's representatives of K_x, K_y, L_z (total two-particle generators); the static Paper II case is D = [P K_x P, P K_y P] + i P L_z P with P = 1(Q <= 9)",
+    "probe_defect_op": "P_op = max over the two probes of ||D psi||",
+    "probe_defect_diag": "P_diag = max over the two probes of |<psi, D psi>|",
+    "baseline_targets": {
+      "b_exact": "5*sqrt(109)/7",
+      "b_float": 7.457361792078965,
+      "diag_exact": "50/7",
+      "depth_profile_d_sq": {"0": "2725/49", "1": "2725/49", "2": "2725/49", "3": "1296/49", "4": "0", "5": "0", "6": "0"},
+      "ir_single_shell_defect_exact": 2
+    }
+  },
+  "scales": {
+    "areas_planck": [128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536],
+    "level": "k(A) = floor(A/4) (k ~ A/(4 G hbar)), p = k + 2, q = exp(i pi / p); shared by all three inventions",
+    "brown_york_ceiling": "n_F(A) = floor(A/(4 pi)) in budget units (declared input inherited from Route III-B)",
+    "corner_cells": "N_cell(A) = 2 floor((floor(sqrt(A)) + 1)^2 / 2) spin-1/2 punctures (Route III-B pixelization)",
+    "numeric_ladders": {
+      "2A_register_tops_bw": [10, 20, 40, 81],
+      "2A_register_tops_two_graviton_bw": [10, 20, 40],
+      "2B_single_graviton_p": [8, 12, 16, 24, 32, 48],
+      "2B_two_graviton_p": [7, 8, 9],
+      "2C_single_graviton_budget": [1, 2, 3, 4, 5, 6],
+      "2C_two_graviton_budget": [1, 2, 3, 4],
+      "2C_code_budget_vs_area": "l(A) = 1 + log2(A/128)"
+    }
+  },
+  "inventions": {
+    "2A": {
+      "name": "dynamical horizon-area ceiling register",
+      "hilbert_space": "two-graviton GN space tensor register span{|b>: b = 0..b_max}, b_max = n_F(A); the register is the spin-(b_max/2) irrep of U_q(sl_2) at the common q, with area operator A_hat proportional to J_0 + b_max/2",
+      "ceiling": "B(A_hat) = b (budget units); admissible states satisfy Q <= b <= b_max",
+      "dressing": "K~_a = sum over cost steps Delta of K_a^(Delta) (x) S^(gamma Delta), S^n the exact truncated register shift (polar part of the U_q raising operator E^n), gamma = 1 (enlarging, Raychaudhuri-sign response) is primary; gamma = 2 and the extracting sign (Route III-B clock, b -> b - Delta) are controls",
+      "probe_embedding": "psi (x) |b = 9>: the probe sits at its own dynamical ceiling (slack s = b - Q = 0)",
+      "declared_kms_states": {
+        "stationary_geometric": "rho proportional to exp(-2 pi H_mod) on the admissible space with H_mod = Q - b for gamma = 1 (the Gibbs form that keeps the graviton factor exp(-2 pi Q) and is a function of the conserved slack, so it commutes with every dressed boost); for the extracting control H_mod = Q + h",
+        "bisognano_wichmann": "rho_BW = exp(-2 pi X~)/Z on the admissible dressed space",
+        "diagnostics_not_gating": ["register Gibbs exp(-pi b) at the declared calibration", "flat register", "register tracial with area-law degeneracy exp(pi b)"]
+      },
+      "ir_family": "IR graviton |2,m1> with any single k = 1 spectator |j2,m2> and any admissible register value; E = max ||D^(11) phi|| with D^(11) the IR graviton's own dressed defect"
+    },
+    "2B": {
+      "name": "q-Gel'fand-Naimark deformed Lorentz algebra at a root of unity",
+      "single_particle_rep": "shells 2 <= j <= p - 3, classical so(3) rotations L, K_z with C_j = i sqrt(w_j/(4 j^2 - 1)), w_j = [j - 2]_q [j + 2]_q, [n]_q = sin(n pi/p)/sin(pi/p); K_x = i[L_y, K_z], K_y = -i[L_x, K_z]",
+      "deformed_relations": "[L_a, L_b] = i eps L_c, [L_a, K_b] = i eps K_c, [K_a, K_b] = -i eps_abc L_c Phi_p(J) with Phi_p(j) = [2j + 1]_q/(2j + 1); closure exact on the finite space because w_(p-2) = [p - 4]_q [p]_q = 0",
+      "two_particle": "primitive coproduct K = K(1) + K(2), L = L(1) + L(2)",
+      "hopf_channel_diagnostic": "Drinfeld-Jimbo U_q(su(1,1)) finite unitary lowest-weight modules D_kappa^(p), weights kappa..p - kappa, [J_+, J_-] = -[2 J_0]_q (not gating)",
+      "declared_kms_states": {
+        "bisognano_wichmann": "rho_BW = exp(-2 pi X)/Z with X the q-GN K_x (single graviton and two-graviton numeric ladders)"
+      },
+      "ir_family": "IR graviton |2,m1> with any spectator state; E = max ||D^(11) phi||",
+      "corner": "SU(2)_k fusion at the same q (compact form, gating); twisted noncompact form with loop value -[2]_q (diagnostic)"
+    },
+    "2C": {
+      "name": "state-dependent complexity-graded modular code",
+      "code": "for a reference state rho, C_l(rho) = direct sum of the full (j1, j2) shell blocks within l boost steps (|j1 - j1'| + |j2 - j2'| <= l) of a shell pair in supp(rho); rotation covariant, true (unclipped) costs; X = Pi K_x Pi, Y = Pi K_y Pi, L = Pi L_z Pi on the code",
+      "state_dependence_rule": "the code is a function of the system's reduced density matrix only (reduced-state rule, declared); the branch-wise rule is a diagnostic",
+      "area_response": "state-dependent modular operator A_hat_rho = A_0 - 4 G K_rho with K_rho = -log rho (first law of entanglement to first order; W34-B running modular response for finite jumps)",
+      "declared_kms_states": {
+        "bisognano_wichmann": "rho_BW = exp(-2 pi X)/Z on the code"
+      },
+      "ir_family": "IR graviton |2,m1> with any single k = 1 spectator, each configuration encoded in its own reduced-state code at budget l >= 1 (gating); the fixed-code worst case is a diagnostic",
+      "signaling_test": "Alice's reduced state p|psi+><psi+| + (1 - p)|chi><chi| with chi = |3,3;3,3>, purified by Bob; Bob measures in two bases or not at all; compare Alice's expectation values of all words of length <= 6 in X, Y under the declared rule",
+      "scalar_stress_test": "W34-B finite jumps rho(q) = diag(q, 1 - q) (x) I_m/m, p = 1/4, q in {1/16, 1/8, 1/4, 3/8, 1/2, 5/8, 3/4, 7/8, 15/16}, m in {1, 2, 4, 8, 16, 32, 64}; modular response residual |Delta S_gen| and the same-stress coherent gap"
+    }
+  },
+  "controls": {
+    "C0_static_brown_york": "static total ceiling at n_F(A) (Paper I budget control)",
+    "C_hard_9": "static ceiling at 9 (Paper II Prop 3 / W34-B hard edge)",
+    "C_extracting_clock": "Route III-B construction A sign: dressing lowers the register when the cost rises (b -> b - Delta), stationary KMS weight exp(-2 pi h)"
+  },
+  "metrics": {
+    "eps_desc": "max over first descendants of the probes of |Q_encoded - Q_true| (0 when descendants keep their true cost)",
+    "delta_first_action": "max over the probes and a in {x, y} of ||X_a psi - K_a psi|| in the common shell embedding",
+    "w34b_slack": "P_diag + 9 delta + 2 delta^2 + delta_L + (137/252) eps_desc^2 - 50/7 (negative means the construction lies outside W34-B's encoding class)",
+    "ir_leak": "E = max over the declared IR family of ||D^(11) phi||",
+    "sewing": "two-diamond Temperley-Lieb link-state Gram on n = 2..14 interface points at the gating loop value, ghosts = eigenvalues below -1e-12 max|eig|; N-diamond chain T_N = sym(G exp(-H_S)^N), N = 1..8, n = 10; spin-1/2 F-block orthogonality for every admissible label; 2C adds the code-overlap Gram Pi_1 Pi_2 Pi_1",
+    "area": "S_tot(A) = log(number of SU(2)_k singlet paths of N_cell spin-1/2 punctures) + invention bulk log-dimension (2A: log(n_F + 1); 2B: 2 log(k^2 - 4); 2C: log dim C_l(A)(psi)); alpha_loc = log(S_tot(A_top)/S_tot(A_prev))/log(A_top/A_prev); subdivision = exact path-concatenation gluing over a declared family of 2- and 3-region splits",
+    "kms_residual": "max over declared states of |phi(A B) - phi(B sigma_(i beta)(A))| / (||A|| ||B||) on fixed pseudo-random test operators (seed 42), beta = 2 pi",
+    "stationarity_residual": "||[X, rho]||_F / (||X||_F ||rho||_F) for every declared state",
+    "k_bw": "||D||_rho = sqrt(Tr(rho D^dagger D)) in the Bisognano-Wichmann state",
+    "l_rms_bw": "||L||_rho = sqrt(Tr(rho L^2)) in the same state (Theorem A floor)",
+    "theorem_a_identity_residual": "|Tr(rho L D) - i(Tr(rho Y^2) + Tr(rho L^2))| / (Tr(rho Y^2) + Tr(rho L^2))",
+    "k_probe_stationary": "2A only: sqrt(sum_b p(b | probe) ||D~ (psi (x) |b>)||^2) under the stationary geometric KMS state",
+    "signaling": "max over words and Bob's choices of |<W>_choice - <W>_no measurement| under the declared rule",
+    "scalar_stress_modular_residual": "2C only: max |Delta S_gen| with the modular area response over the declared jumps"
+  },
+  "thresholds": {
+    "baseline_abs": 1e-12,
+    "paper2_crosscheck_abs": 1e-12,
+    "construction_validity_rel": 1e-10,
+    "probe_top_abs": 1e-3,
+    "probe_monotone_rungs": 4,
+    "probe_monotone_slack": 1e-15,
+    "eps_desc_abs": 1e-12,
+    "delta_top_abs": 1e-3,
+    "ir_top_abs": 1e-3,
+    "sew_rel": -1e-12,
+    "f_orth_abs": 1e-10,
+    "alpha_abs": 0.01,
+    "subdivision_nats": 1e-9,
+    "kms_residual": 1e-10,
+    "stationarity": 1e-10,
+    "k_defect_top_abs": 1e-3,
+    "signaling_abs": 1e-12,
+    "scalar_modular_abs": 1e-12,
+    "theorem_a_identity_rel": 1e-9,
+    "floor_rel": 1e-9,
+    "ir_floor_value": 1.0,
+    "mirror_floor_value": 7.457
+  },
+  "flags": {
+    "PROBE_BREAK": "probe_op at the top area rung <= probe_top_abs and probe_diag at the top rung <= probe_top_abs and probe_op non-increasing over the last probe_monotone_rungs area rungs and eps_desc_top <= eps_desc_abs and delta_top <= delta_top_abs and w34b_slack_top < 0",
+    "IR_CLEAN": "ir_leak at the top area rung <= ir_top_abs",
+    "SEW_OK": "zero ghosts in every gating Gram at every rung and chain/code-overlap minimum relative eigenvalue >= sew_rel and F-block orthogonality deviation <= f_orth_abs",
+    "AREA_OK": "|alpha_loc - 1| <= alpha_abs and subdivision deviation <= subdivision_nats",
+    "KMS_EXACT": "kms_residual <= kms_residual and stationarity <= stationarity for every declared gating state",
+    "NO_SIGNAL": "signaling <= signaling_abs",
+    "SCALAR_OK": "2C: scalar_stress_modular_residual <= scalar_modular_abs (other inventions: not applicable, counted true)",
+    "KMS_DEFECT_OK": "k_bw at the top numeric rung <= k_defect_top_abs and, where defined, k_probe_stationary at the top area rung <= k_defect_top_abs",
+    "PARTIAL": "PROBE_BREAK and IR_CLEAN and SEW_OK and AREA_OK and KMS_EXACT and NO_SIGNAL and SCALAR_OK",
+    "WALL": "PARTIAL and KMS_DEFECT_OK"
+  },
+  "rules": {
+    "COMMON": "baseline reproduced (|b - 5 sqrt(109)/7| <= baseline_abs, exact depth profile) and Paper II generator cross-check <= paper2_crosscheck_abs and construction validity (2A register U_q relations, 2B deformed closure, Hermiticity, rotation covariance) <= construction_validity_rel",
+    "NOGO_FLOOR": "Lean core verified (0 errors, 0 warnings, 0 sorry, every mutation killed) and, for every invention and every numeric rung, theorem_a_identity_residual <= theorem_a_identity_rel and k_bw >= l_rms_bw (1 - floor_rel) and the single IR graviton l_rms_bw >= ir_floor_value (1 - floor_rel), and 2A's k_probe_stationary >= mirror_floor_value at every area rung with A >= 256 for both dressing signs",
+    "label_order": "if not COMMON: HOLD_INCONCLUSIVE. Else if some invention has WALL: WALL_BROKEN_CONSTRUCTIVE. Else join, in this order, PARTIAL_BREAKTHROUGH (some invention has PARTIAL) and STRONGER_NOGO_PROVED (NOGO_FLOOR); if neither fires: HOLD_INCONCLUSIVE.",
+    "malformed": "any missing key, wrong type or non-finite number gives HOLD_INCONCLUSIVE"
+  },
+  "predictions_preregistered": {
+    "theorem_A": "For Hermitian L, X on a finite-dimensional space, Y := -i[L, X], D := [X, Y] + i L and any state rho commuting with X: Tr(rho L D) = i(Tr(rho Y^2) + Tr(rho L^2)), hence ||D||_rho >= ||L||_rho. For a spin-2 particle (shells j >= 2) and rho also commuting with L_x (true when X is the x-component of a vector operator), ||L_z||_rho >= 1. KMS_DEFECT_OK is therefore expected to fail for every finite, positive-metric, rotation-covariant construction.",
+    "relocation": "2A with an exactly covariant register dressing is, sector by conserved slack s, a static ceiling b_max - s; E_2A = 2 at every area.",
+    "mirror_floor": "The stationary KMS state of the enlarging dressing weights the register by exp(+2 pi b) and pins the probe at sqrt((2725/49)(1 - e^(-6 pi)) + (1296/49)(e^(-6 pi) - e^(-8 pi))) = 7.457361779..., the same value as the extracting-clock floor.",
+    "2B_scaling": "P_2B(k) = 2(1 - [5]_q/5) + 3(1 - [7]_q/7) ~ 32 pi^2/(k + 2)^2 and E_2B = 2(1 - [5]_q/5) ~ 8 pi^2/(k + 2)^2.",
+    "2C": "P_2C = 0 for l >= 1; reduced-state rule gives zero signaling; the branch-wise rule signals for long words.",
+    "expected_label": "PARTIAL_BREAKTHROUGH + STRONGER_NOGO_PROVED"
+  },
+  "scope": {
+    "finite_models_only": true,
+    "no_claim_of_four_dimensional_gravitational_consistency": true,
+    "paper_regulators_not_equated": "Paper I occupation cost is used only as the budget unit of the Paper II probe; Paper II corner constructions are never identified with Paper I's regulator",
+    "remote_spend_usd": 0
+  }
+}
