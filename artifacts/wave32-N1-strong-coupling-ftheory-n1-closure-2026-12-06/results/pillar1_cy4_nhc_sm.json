@@ -1,0 +1,1322 @@
+{
+  "chllt19_f11_audit": {
+    "chllt19_allowed_Kbar3_list": [
+      2,
+      6,
+      10,
+      18,
+      30,
+      90
+    ],
+    "chllt19_integer_nD3_solutions": [
+      {
+        "G4_sq_over_2": "45/4",
+        "Kbar3": 2,
+        "chi_over_24": "53/4",
+        "n_D3": 2
+      },
+      {
+        "G4_sq_over_2": "15/4",
+        "Kbar3": 6,
+        "chi_over_24": "63/4",
+        "n_D3": 12
+      },
+      {
+        "G4_sq_over_2": "9/4",
+        "Kbar3": 10,
+        "chi_over_24": "73/4",
+        "n_D3": 16
+      },
+      {
+        "G4_sq_over_2": "5/4",
+        "Kbar3": 18,
+        "chi_over_24": "93/4",
+        "n_D3": 22
+      },
+      {
+        "G4_sq_over_2": "3/4",
+        "Kbar3": 30,
+        "chi_over_24": "123/4",
+        "n_D3": 30
+      },
+      {
+        "G4_sq_over_2": "1/4",
+        "Kbar3": 90,
+        "chi_over_24": "273/4",
+        "n_D3": 68
+      }
+    ],
+    "low_h11_nonanticanonical_bases_2605_03963": [
+      {
+        "Kbar3": 64,
+        "anticanonical_nD3_integer": false,
+        "base": "P3",
+        "h11_B3": 1
+      },
+      {
+        "Kbar3": 54,
+        "anticanonical_nD3_integer": false,
+        "base": "P1xP2",
+        "h11_B3": 2
+      },
+      {
+        "Kbar3": 62,
+        "anticanonical_nD3_integer": false,
+        "base": "F3_tilde",
+        "h11_B3": 2
+      },
+      {
+        "Kbar3": 48,
+        "anticanonical_nD3_integer": false,
+        "base": "P1xP1xP1",
+        "h11_B3": 3
+      }
+    ],
+    "note": "Anticanonical F11 hits codim-1 (4,6,12) on any base with an NHC fixed divisor (W28-B1). Non-anticanonical F11 on low-h11 bases (h11(B3)<=3) fails CY4 Master TC because h11(Y4)<<h31(Y4), lacks verified matter parity (dim-4 RPV open; Z2 C1b requires G4^2/2>=208>182), and lacks exact h^0=1 Higgs root-bundle + moduli stabilization."
+  },
+  "cy4_catalog": [
+    {
+      "chi_Y4": 1820448,
+      "class_key": "WANG20_max_h11",
+      "dim_nhc_gauge_bosons": 1402032,
+      "h11_B3": 181819,
+      "h11_B_toric": 181200,
+      "h11_Y4": 303148,
+      "h21_Y4": 0,
+      "h22_Y4": 1213644,
+      "h31_Y4": 252,
+      "h31_is_lower_bound": false,
+      "has_rigid_E6_or_E7_or_SU3": false,
+      "id": "WANG20_max_h11",
+      "n_nontoric_blowups": 619,
+      "nhc_factor_count": 60505,
+      "nhc_factors": {
+        "E8": 2561,
+        "F4": 7576,
+        "G2": 20168,
+        "SU2": 30200
+      },
+      "nhc_to_h11B3_fraction": 0.3327760025079887,
+      "non_nhc_kahler_moduli_count": 121314,
+      "q_o_cov": 151704.0,
+      "q_o_quot": 75852.0,
+      "q_o_quot_exact": "75852",
+      "q_rem_after_sm_quot": 75852.0,
+      "q_sm_quot": 0.0,
+      "rank_nhc": 121328,
+      "shioda_tate_wazir_verified": true,
+      "sm_obstructions": [
+        "Zero non-Higgsable E7, E6, or SU(3) factors; G_NHC = E8^2561 x F4^7576 x G2^20168 x SU(2)^30200.",
+        "Endpoint gauge saturation (2001.07258v4 Sec. 3.2): any further non-Abelian or Abelian tuning forces codim-1 (4,6,12).",
+        "Rigid E8 -> G_SM vertical/remainder flux breaking unconditionally obstructed (2207.14319v2 Sec. 5.2: either codim-2 (4,6) conformal matter or chi_{(3,2)_{1/6}} = 0 identically).",
+        "F4 -> G_SM embedding fails group-theoretically (2001.07258v4 Sec. 6.2: wrong hypercharges, no complex chiral reps).",
+        "60,505 disconnected NHC pure-YM sectors (1,402,032 gauge bosons) trigger catastrophic dark glueball overclosure / Delta N_eff >> 0.17 under democratic reheating (1609.02151v1)."
+      ],
+      "source": "2001.07258v4 Sec. 2-3, 6.2",
+      "tc_margins": {
+        "alpha_0_44": {
+          "alpha_exact": "11/25",
+          "clears_tc_after_sm": true,
+          "margin_after_sm_quot": 75741.12,
+          "margin_before_sm_quot": 75741.12,
+          "q_cs_min_quot": 110.88,
+          "q_cs_min_quot_exact": "2772/25"
+        },
+        "alpha_1_2": {
+          "alpha_exact": "1/2",
+          "clears_tc_after_sm": true,
+          "margin_after_sm_quot": 75726.0,
+          "margin_before_sm_quot": 75726.0,
+          "q_cs_min_quot": 126.0,
+          "q_cs_min_quot_exact": "126"
+        },
+        "alpha_1_3": {
+          "alpha_exact": "1/3",
+          "clears_tc_after_sm": true,
+          "margin_after_sm_quot": 75768.0,
+          "margin_before_sm_quot": 75768.0,
+          "q_cs_min_quot": 84.0,
+          "q_cs_min_quot_exact": "84"
+        }
+      }
+    },
+    {
+      "chi_Y4": 17568,
+      "class_key": "WANG20_intermediate_endpoints",
+      "dim_nhc_gauge_bosons": 13744,
+      "h11_B3": 1747,
+      "h11_B_toric": 1727,
+      "h11_Y4": 2916,
+      "h21_Y4": 0,
+      "h22_Y4": 11724,
+      "h31_Y4": 4,
+      "h31_is_lower_bound": false,
+      "has_rigid_E6_or_E7_or_SU3": false,
+      "id": "WANG20_end_1727",
+      "n_nontoric_blowups": 20,
+      "nhc_factor_count": 578,
+      "nhc_factors": {
+        "E8": 26,
+        "F4": 72,
+        "G2": 192,
+        "SU2": 288
+      },
+      "nhc_to_h11B3_fraction": 0.3308528906697195,
+      "non_nhc_kahler_moduli_count": 1169,
+      "q_o_cov": 1464.0,
+      "q_o_quot": 732.0,
+      "q_o_quot_exact": "732",
+      "q_rem_after_sm_quot": 732.0,
+      "q_sm_quot": 0.0,
+      "rank_nhc": 1168,
+      "shioda_tate_wazir_verified": true,
+      "sm_obstructions": [
+        "Zero E7, E6, or SU(3); same E8/F4/saturation no-go as WANG20_max_h11.",
+        "h^{3,1} = 4 fails Lambda_obs flux-counting floor by >69 dex.",
+        "578 disconnected NHC pure-YM sectors (13,744 gauge bosons)."
+      ],
+      "source": "2001.07258v4 App. A.1 (mirror of 4-moduli base)",
+      "tc_margins": {
+        "alpha_0_44": {
+          "alpha_exact": "11/25",
+          "clears_tc_after_sm": true,
+          "margin_after_sm_quot": 730.24,
+          "margin_before_sm_quot": 730.24,
+          "q_cs_min_quot": 1.76,
+          "q_cs_min_quot_exact": "44/25"
+        },
+        "alpha_1_2": {
+          "alpha_exact": "1/2",
+          "clears_tc_after_sm": true,
+          "margin_after_sm_quot": 730.0,
+          "margin_before_sm_quot": 730.0,
+          "q_cs_min_quot": 2.0,
+          "q_cs_min_quot_exact": "2"
+        },
+        "alpha_1_3": {
+          "alpha_exact": "1/3",
+          "clears_tc_after_sm": true,
+          "margin_after_sm_quot": 730.6666666666666,
+          "margin_before_sm_quot": 730.6666666666666,
+          "q_cs_min_quot": 1.3333333333333333,
+          "q_cs_min_quot_exact": "4/3"
+        }
+      }
+    },
+    {
+      "chi_Y4": 19728,
+      "class_key": "WANG20_intermediate_endpoints",
+      "dim_nhc_gauge_bosons": 15400,
+      "h11_B3": 1964,
+      "h11_B_toric": 1943,
+      "h11_Y4": 3277,
+      "h21_Y4": 0,
+      "h22_Y4": 13164,
+      "h31_Y4": 3,
+      "h31_is_lower_bound": false,
+      "has_rigid_E6_or_E7_or_SU3": false,
+      "id": "WANG20_end_1943",
+      "n_nontoric_blowups": 21,
+      "nhc_factor_count": 650,
+      "nhc_factors": {
+        "E8": 29,
+        "F4": 81,
+        "G2": 216,
+        "SU2": 324
+      },
+      "nhc_to_h11B3_fraction": 0.33095723014256617,
+      "non_nhc_kahler_moduli_count": 1314,
+      "q_o_cov": 1644.0,
+      "q_o_quot": 822.0,
+      "q_o_quot_exact": "822",
+      "q_rem_after_sm_quot": 822.0,
+      "q_sm_quot": 0.0,
+      "rank_nhc": 1312,
+      "shioda_tate_wazir_verified": true,
+      "sm_obstructions": [
+        "Zero E7, E6, or SU(3); endpoint gauge saturation.",
+        "h^{3,1} = 3 fails Lambda_obs flux-counting floor by >72 dex.",
+        "650 disconnected NHC pure-YM sectors (15,400 gauge bosons)."
+      ],
+      "source": "2001.07258v4 Sec. 5.1 (mirror of P1xP2 CY4)",
+      "tc_margins": {
+        "alpha_0_44": {
+          "alpha_exact": "11/25",
+          "clears_tc_after_sm": true,
+          "margin_after_sm_quot": 820.68,
+          "margin_before_sm_quot": 820.68,
+          "q_cs_min_quot": 1.32,
+          "q_cs_min_quot_exact": "33/25"
+        },
+        "alpha_1_2": {
+          "alpha_exact": "1/2",
+          "clears_tc_after_sm": true,
+          "margin_after_sm_quot": 820.5,
+          "margin_before_sm_quot": 820.5,
+          "q_cs_min_quot": 1.5,
+          "q_cs_min_quot_exact": "3/2"
+        },
+        "alpha_1_3": {
+          "alpha_exact": "1/3",
+          "clears_tc_after_sm": true,
+          "margin_after_sm_quot": 821.0,
+          "margin_before_sm_quot": 821.0,
+          "q_cs_min_quot": 1.0,
+          "q_cs_min_quot_exact": "1"
+        }
+      }
+    },
+    {
+      "chi_Y4": 20448,
+      "class_key": "WANG20_intermediate_endpoints",
+      "dim_nhc_gauge_bosons": 15952,
+      "h11_B3": 2036,
+      "h11_B_toric": 2015,
+      "h11_Y4": 3397,
+      "h21_Y4": 0,
+      "h22_Y4": 13644,
+      "h31_Y4": 3,
+      "h31_is_lower_bound": false,
+      "has_rigid_E6_or_E7_or_SU3": false,
+      "id": "WANG20_end_2015",
+      "n_nontoric_blowups": 21,
+      "nhc_factor_count": 674,
+      "nhc_factors": {
+        "E8": 30,
+        "F4": 84,
+        "G2": 224,
+        "SU2": 336
+      },
+      "nhc_to_h11B3_fraction": 0.33104125736738704,
+      "non_nhc_kahler_moduli_count": 1362,
+      "q_o_cov": 1704.0,
+      "q_o_quot": 852.0,
+      "q_o_quot_exact": "852",
+      "q_rem_after_sm_quot": 852.0,
+      "q_sm_quot": 0.0,
+      "rank_nhc": 1360,
+      "shioda_tate_wazir_verified": true,
+      "sm_obstructions": [
+        "Zero E7, E6, or SU(3); endpoint gauge saturation.",
+        "h^{3,1} = 3 fails Lambda_obs flux-counting floor by >72 dex.",
+        "674 disconnected NHC pure-YM sectors (15,952 gauge bosons)."
+      ],
+      "source": "2001.07258v4 App. A.2 (mirror of F1_tilde CY4)",
+      "tc_margins": {
+        "alpha_0_44": {
+          "alpha_exact": "11/25",
+          "clears_tc_after_sm": true,
+          "margin_after_sm_quot": 850.68,
+          "margin_before_sm_quot": 850.68,
+          "q_cs_min_quot": 1.32,
+          "q_cs_min_quot_exact": "33/25"
+        },
+        "alpha_1_2": {
+          "alpha_exact": "1/2",
+          "clears_tc_after_sm": true,
+          "margin_after_sm_quot": 850.5,
+          "margin_before_sm_quot": 850.5,
+          "q_cs_min_quot": 1.5,
+          "q_cs_min_quot_exact": "3/2"
+        },
+        "alpha_1_3": {
+          "alpha_exact": "1/3",
+          "clears_tc_after_sm": true,
+          "margin_after_sm_quot": 851.0,
+          "margin_before_sm_quot": 851.0,
+          "q_cs_min_quot": 1.0,
+          "q_cs_min_quot_exact": "1"
+        }
+      }
+    },
+    {
+      "chi_Y4": 22776,
+      "class_key": "WANG20_intermediate_endpoints",
+      "dim_nhc_gauge_bosons": 17697,
+      "h11_B3": 2270,
+      "h11_B_toric": 2249,
+      "h11_Y4": 3786,
+      "h21_Y4": 0,
+      "h22_Y4": 15196,
+      "h31_Y4": 2,
+      "h31_is_lower_bound": true,
+      "has_rigid_E6_or_E7_or_SU3": false,
+      "id": "WANG20_end_2249",
+      "n_nontoric_blowups": 21,
+      "nhc_factor_count": 752,
+      "nhc_factors": {
+        "E8": 33,
+        "F4": 94,
+        "G2": 250,
+        "SU2": 375
+      },
+      "nhc_to_h11B3_fraction": 0.3312775330396476,
+      "non_nhc_kahler_moduli_count": 1518,
+      "q_o_cov": 1898.0,
+      "q_o_quot": 949.0,
+      "q_o_quot_exact": "949",
+      "q_rem_after_sm_quot": 949.0,
+      "q_sm_quot": 0.0,
+      "rank_nhc": 1515,
+      "shioda_tate_wazir_verified": true,
+      "sm_obstructions": [
+        "Zero E7, E6, or SU(3); endpoint gauge saturation.",
+        "Small h^{3,1} fails Lambda_obs flux-counting floor.",
+        "752 disconnected NHC pure-YM sectors (17,697 gauge bosons)."
+      ],
+      "source": "2001.07258v4 Sec. 5.2",
+      "tc_margins": {
+        "alpha_0_44": {
+          "alpha_exact": "11/25",
+          "clears_tc_after_sm": true,
+          "margin_after_sm_quot": 948.12,
+          "margin_before_sm_quot": 948.12,
+          "q_cs_min_quot": 0.88,
+          "q_cs_min_quot_exact": "22/25"
+        },
+        "alpha_1_2": {
+          "alpha_exact": "1/2",
+          "clears_tc_after_sm": true,
+          "margin_after_sm_quot": 948.0,
+          "margin_before_sm_quot": 948.0,
+          "q_cs_min_quot": 1.0,
+          "q_cs_min_quot_exact": "1"
+        },
+        "alpha_1_3": {
+          "alpha_exact": "1/3",
+          "clears_tc_after_sm": true,
+          "margin_after_sm_quot": 948.3333333333334,
+          "margin_before_sm_quot": 948.3333333333334,
+          "q_cs_min_quot": 0.6666666666666666,
+          "q_cs_min_quot_exact": "2/3"
+        }
+      }
+    },
+    {
+      "chi_Y4": 23328,
+      "class_key": "WANG20_intermediate_endpoints",
+      "dim_nhc_gauge_bosons": 18160,
+      "h11_B3": 2325,
+      "h11_B_toric": 2303,
+      "h11_Y4": 3878,
+      "h21_Y4": 0,
+      "h22_Y4": 15564,
+      "h31_Y4": 2,
+      "h31_is_lower_bound": false,
+      "has_rigid_E6_or_E7_or_SU3": false,
+      "id": "WANG20_end_2303",
+      "n_nontoric_blowups": 22,
+      "nhc_factor_count": 770,
+      "nhc_factors": {
+        "E8": 34,
+        "F4": 96,
+        "G2": 256,
+        "SU2": 384
+      },
+      "nhc_to_h11B3_fraction": 0.3311827956989247,
+      "non_nhc_kahler_moduli_count": 1555,
+      "q_o_cov": 1944.0,
+      "q_o_quot": 972.0,
+      "q_o_quot_exact": "972",
+      "q_rem_after_sm_quot": 972.0,
+      "q_sm_quot": 0.0,
+      "rank_nhc": 1552,
+      "shioda_tate_wazir_verified": true,
+      "sm_obstructions": [
+        "Zero E7, E6, or SU(3); mirror of smooth P3 CY4 (h^{3,1}=2).",
+        "h^{3,1} = 2 fails Lambda_obs flux-counting floor by >76 dex.",
+        "770 disconnected NHC pure-YM sectors (18,160 gauge bosons)."
+      ],
+      "source": "2001.07258v4 App. A.3 (mirror of P3 CY4)",
+      "tc_margins": {
+        "alpha_0_44": {
+          "alpha_exact": "11/25",
+          "clears_tc_after_sm": true,
+          "margin_after_sm_quot": 971.12,
+          "margin_before_sm_quot": 971.12,
+          "q_cs_min_quot": 0.88,
+          "q_cs_min_quot_exact": "22/25"
+        },
+        "alpha_1_2": {
+          "alpha_exact": "1/2",
+          "clears_tc_after_sm": true,
+          "margin_after_sm_quot": 971.0,
+          "margin_before_sm_quot": 971.0,
+          "q_cs_min_quot": 1.0,
+          "q_cs_min_quot_exact": "1"
+        },
+        "alpha_1_3": {
+          "alpha_exact": "1/3",
+          "clears_tc_after_sm": true,
+          "margin_after_sm_quot": 971.3333333333334,
+          "margin_before_sm_quot": 971.3333333333334,
+          "q_cs_min_quot": 0.6666666666666666,
+          "q_cs_min_quot_exact": "2/3"
+        }
+      }
+    },
+    {
+      "chi_Y4": 26256,
+      "class_key": "WANG20_intermediate_endpoints",
+      "dim_nhc_gauge_bosons": 20368,
+      "h11_B3": 2613,
+      "h11_B_toric": 2591,
+      "h11_Y4": 4358,
+      "h21_Y4": 0,
+      "h22_Y4": 17516,
+      "h31_Y4": 10,
+      "h31_is_lower_bound": true,
+      "has_rigid_E6_or_E7_or_SU3": false,
+      "id": "WANG20_end_2591",
+      "n_nontoric_blowups": 22,
+      "nhc_factor_count": 866,
+      "nhc_factors": {
+        "E8": 38,
+        "F4": 108,
+        "G2": 288,
+        "SU2": 432
+      },
+      "nhc_to_h11B3_fraction": 0.33141982395713737,
+      "non_nhc_kahler_moduli_count": 1747,
+      "q_o_cov": 2188.0,
+      "q_o_quot": 1094.0,
+      "q_o_quot_exact": "1094",
+      "q_rem_after_sm_quot": 1094.0,
+      "q_sm_quot": 0.0,
+      "rank_nhc": 1744,
+      "shioda_tate_wazir_verified": true,
+      "sm_obstructions": [
+        "Zero E7, E6, or SU(3); endpoint gauge saturation.",
+        "Small h^{3,1} fails Lambda_obs flux-counting floor.",
+        "866 disconnected NHC pure-YM sectors (20,368 gauge bosons)."
+      ],
+      "source": "2001.07258v4 App. A.4 (seed S1 max reflexive polytope)",
+      "tc_margins": {
+        "alpha_0_44": {
+          "alpha_exact": "11/25",
+          "clears_tc_after_sm": true,
+          "margin_after_sm_quot": 1089.6,
+          "margin_before_sm_quot": 1089.6,
+          "q_cs_min_quot": 4.4,
+          "q_cs_min_quot_exact": "22/5"
+        },
+        "alpha_1_2": {
+          "alpha_exact": "1/2",
+          "clears_tc_after_sm": true,
+          "margin_after_sm_quot": 1089.0,
+          "margin_before_sm_quot": 1089.0,
+          "q_cs_min_quot": 5.0,
+          "q_cs_min_quot_exact": "5"
+        },
+        "alpha_1_3": {
+          "alpha_exact": "1/3",
+          "clears_tc_after_sm": true,
+          "margin_after_sm_quot": 1090.6666666666667,
+          "margin_before_sm_quot": 1090.6666666666667,
+          "q_cs_min_quot": 3.3333333333333335,
+          "q_cs_min_quot_exact": "10/3"
+        }
+      }
+    },
+    {
+      "chi_Y4": 1820448,
+      "class_key": "TW15_M_max",
+      "dim_nhc_gauge_bosons": 2920,
+      "h11_B3": 99,
+      "h11_B_toric": 99,
+      "h11_Y4": 252,
+      "h21_Y4": 0,
+      "h22_Y4": 1213644,
+      "h31_Y4": 303148,
+      "h31_is_lower_bound": false,
+      "has_rigid_E6_or_E7_or_SU3": false,
+      "id": "TW15_M_max",
+      "n_nontoric_blowups": 0,
+      "nhc_factor_count": 49,
+      "nhc_factors": {
+        "E8": 9,
+        "F4": 8,
+        "G2": 16,
+        "SU2": 16
+      },
+      "nhc_to_h11B3_fraction": 0.494949494949495,
+      "non_nhc_kahler_moduli_count": 50,
+      "q_o_cov": 151704.0,
+      "q_o_quot": 75852.0,
+      "q_o_quot_exact": "75852",
+      "q_rem_after_sm_quot": 75852.0,
+      "q_sm_quot": 0.0,
+      "rank_nhc": 152,
+      "shioda_tate_wazir_verified": true,
+      "sm_obstructions": [
+        "Fails CY4 Master Inequality by -25,197.33 quotient units at alpha_TC=1/3.",
+        "Zero E7, E6, or SU(3); cannot tune SU(5)/SU(3)/SU(2) (1511.03209v3 abstract).",
+        "Rigid E8 -> G_SM flux breaking obstructed (2207.14319v2 Sec. 5.2)."
+      ],
+      "source": "1511.03209v3 Sec. 2 (mirror of WANG20_max_h11)",
+      "tc_margins": {
+        "alpha_0_44": {
+          "alpha_exact": "11/25",
+          "clears_tc_after_sm": false,
+          "margin_after_sm_quot": -57533.12,
+          "margin_before_sm_quot": -57533.12,
+          "q_cs_min_quot": 133385.12,
+          "q_cs_min_quot_exact": "3334628/25"
+        },
+        "alpha_1_2": {
+          "alpha_exact": "1/2",
+          "clears_tc_after_sm": false,
+          "margin_after_sm_quot": -75722.0,
+          "margin_before_sm_quot": -75722.0,
+          "q_cs_min_quot": 151574.0,
+          "q_cs_min_quot_exact": "151574"
+        },
+        "alpha_1_3": {
+          "alpha_exact": "1/3",
+          "clears_tc_after_sm": false,
+          "margin_after_sm_quot": -25197.333333333332,
+          "margin_before_sm_quot": -25197.333333333332,
+          "q_cs_min_quot": 101049.33333333333,
+          "q_cs_min_quot_exact": "303148/3"
+        }
+      }
+    },
+    {
+      "chi_Y4": 2088,
+      "class_key": "LT22_E6_dP4",
+      "dim_nhc_gauge_bosons": 78,
+      "h11_B3": 4,
+      "h11_B_toric": 4,
+      "h11_Y4": 11,
+      "h21_Y4": 0,
+      "h22_Y4": 1404,
+      "h31_Y4": 329,
+      "h31_is_lower_bound": true,
+      "has_rigid_E6_or_E7_or_SU3": true,
+      "id": "LT22_E6_dP4",
+      "n_nontoric_blowups": 0,
+      "nhc_factor_count": 1,
+      "nhc_factors": {
+        "E6": 1
+      },
+      "nhc_to_h11B3_fraction": 0.25,
+      "non_nhc_kahler_moduli_count": 3,
+      "q_o_cov": 174.0,
+      "q_o_quot": 87.0,
+      "q_o_quot_exact": "87",
+      "q_rem_after_sm_quot": 68.0,
+      "q_sm_quot": 19.0,
+      "rank_nhc": 6,
+      "shioda_tate_wazir_verified": true,
+      "sm_obstructions": [
+        "Exact Euler-Hodge bound chi(Y4)=2088 with h11(Y4)=11 forces h31(Y4) - h21(Y4) = 329 => h31(Y4) >= 329.",
+        "Fails Tadpole Conjecture at alpha_TC=1/3: Q_CS >= 109.67 > Q_rem = 68 (deficit -41.67 quot; even before Q_SM=19, Q_O=87 < 109.67).",
+        "C_27 = 0 trivial and h^{2,0}(dP_4)=0 => strictly zero tree-level SM Yukawa couplings (y_t = 0, rank 0; 2207.14319v2 p. 39).",
+        "2 unstabilized base Kahler saxions + unstabilized C4 axions; zero dS uplift."
+      ],
+      "source": "2207.14319v2 Sec. 6 (hypersurface in P1-bundle over P1xF1)",
+      "tc_margins": {
+        "alpha_0_44": {
+          "alpha_exact": "11/25",
+          "clears_tc_after_sm": false,
+          "margin_after_sm_quot": -76.76,
+          "margin_before_sm_quot": -57.76,
+          "q_cs_min_quot": 144.76,
+          "q_cs_min_quot_exact": "3619/25"
+        },
+        "alpha_1_2": {
+          "alpha_exact": "1/2",
+          "clears_tc_after_sm": false,
+          "margin_after_sm_quot": -96.5,
+          "margin_before_sm_quot": -77.5,
+          "q_cs_min_quot": 164.5,
+          "q_cs_min_quot_exact": "329/2"
+        },
+        "alpha_1_3": {
+          "alpha_exact": "1/3",
+          "clears_tc_after_sm": false,
+          "margin_after_sm_quot": -41.666666666666664,
+          "margin_before_sm_quot": -22.666666666666668,
+          "q_cs_min_quot": 109.66666666666667,
+          "q_cs_min_quot_exact": "329/3"
+        }
+      }
+    },
+    {
+      "chi_Y4": 1176,
+      "class_key": "Li26_E7_dP6",
+      "dim_nhc_gauge_bosons": 133,
+      "h11_B3": 5,
+      "h11_B_toric": 5,
+      "h11_Y4": 13,
+      "h21_Y4": 0,
+      "h22_Y4": 796,
+      "h31_Y4": 175,
+      "h31_is_lower_bound": true,
+      "has_rigid_E6_or_E7_or_SU3": true,
+      "id": "Li26_E7_dP6",
+      "n_nontoric_blowups": 0,
+      "nhc_factor_count": 1,
+      "nhc_factors": {
+        "E7": 1
+      },
+      "nhc_to_h11B3_fraction": 0.2,
+      "non_nhc_kahler_moduli_count": 4,
+      "q_o_cov": 98.0,
+      "q_o_quot": 49.0,
+      "q_o_quot_exact": "49",
+      "q_rem_after_sm_quot": 13.0,
+      "q_sm_quot": 36.0,
+      "rank_nhc": 7,
+      "shioda_tate_wazir_verified": true,
+      "sm_obstructions": [
+        "Exact Euler-Hodge bound chi(Y4)=1176 with h11(Y4)=13 forces h31(Y4) - h21(Y4) = 175 => h31(Y4) >= 175.",
+        "Fails Tadpole Conjecture at alpha_TC=1/3: Q_CS >= 58.33 >> Q_rem = 13 (deficit -45.33 quot; even before Q_SM=36, Q_O=49 < 58.33).",
+        "195 bulk vector-like exotic pairs (Table 4.2: 65 doublets, 61 color triplets, 26 Ubar-like, 21 Q-like, 22 Ebar-like) with uncomputed masses.",
+        "No rank-1 top Yukawa guaranteed (Sigma-C-C on P1 gives rank-3 identity texture for uniform Higgs) + codim-3 (4,6,12) non-flat loci.",
+        "2 unstabilized base Kahler saxions + unstabilized C4 axions; zero dS uplift."
+      ],
+      "source": "2608.14844v1 Sec. 4.5 (hypersurface in P1-bundle over P1xdP2)",
+      "tc_margins": {
+        "alpha_0_44": {
+          "alpha_exact": "11/25",
+          "clears_tc_after_sm": false,
+          "margin_after_sm_quot": -64.0,
+          "margin_before_sm_quot": -28.0,
+          "q_cs_min_quot": 77.0,
+          "q_cs_min_quot_exact": "77"
+        },
+        "alpha_1_2": {
+          "alpha_exact": "1/2",
+          "clears_tc_after_sm": false,
+          "margin_after_sm_quot": -74.5,
+          "margin_before_sm_quot": -38.5,
+          "q_cs_min_quot": 87.5,
+          "q_cs_min_quot_exact": "175/2"
+        },
+        "alpha_1_3": {
+          "alpha_exact": "1/3",
+          "clears_tc_after_sm": false,
+          "margin_after_sm_quot": -45.333333333333336,
+          "margin_before_sm_quot": -9.333333333333334,
+          "q_cs_min_quot": 58.333333333333336,
+          "q_cs_min_quot_exact": "175/3"
+        }
+      }
+    }
+  ],
+  "global_embedding_audit": {
+    "master_inequality_grid": [
+      {
+        "alpha_label": "alpha_1_3",
+        "alpha_tc": 0.3333333333333333,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 50,
+        "min_h11_B3_if_zero_hidden_nhc": 78,
+        "min_h11_Y4_exact": "254/3",
+        "min_h11_Y4_int": 85,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 15,
+        "q_sm_quot": 19,
+        "sm_sector": "LT22_E6_dP4"
+      },
+      {
+        "alpha_label": "alpha_1_3",
+        "alpha_tc": 0.3333333333333333,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 100,
+        "min_h11_B3_if_zero_hidden_nhc": 95,
+        "min_h11_Y4_exact": "304/3",
+        "min_h11_Y4_int": 102,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 32,
+        "q_sm_quot": 19,
+        "sm_sector": "LT22_E6_dP4"
+      },
+      {
+        "alpha_label": "alpha_1_3",
+        "alpha_tc": 0.3333333333333333,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 150,
+        "min_h11_B3_if_zero_hidden_nhc": 111,
+        "min_h11_Y4_exact": "118",
+        "min_h11_Y4_int": 118,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 48,
+        "q_sm_quot": 19,
+        "sm_sector": "LT22_E6_dP4"
+      },
+      {
+        "alpha_label": "alpha_1_3",
+        "alpha_tc": 0.3333333333333333,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 200,
+        "min_h11_B3_if_zero_hidden_nhc": 128,
+        "min_h11_Y4_exact": "404/3",
+        "min_h11_Y4_int": 135,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 65,
+        "q_sm_quot": 19,
+        "sm_sector": "LT22_E6_dP4"
+      },
+      {
+        "alpha_label": "alpha_1_3",
+        "alpha_tc": 0.3333333333333333,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 252,
+        "min_h11_B3_if_zero_hidden_nhc": 145,
+        "min_h11_Y4_exact": "152",
+        "min_h11_Y4_int": 152,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 82,
+        "q_sm_quot": 19,
+        "sm_sector": "LT22_E6_dP4"
+      },
+      {
+        "alpha_label": "alpha_0_44",
+        "alpha_tc": 0.44,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 50,
+        "min_h11_B3_if_zero_hidden_nhc": 99,
+        "min_h11_Y4_exact": "106",
+        "min_h11_Y4_int": 106,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 36,
+        "q_sm_quot": 19,
+        "sm_sector": "LT22_E6_dP4"
+      },
+      {
+        "alpha_label": "alpha_0_44",
+        "alpha_tc": 0.44,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 100,
+        "min_h11_B3_if_zero_hidden_nhc": 137,
+        "min_h11_Y4_exact": "144",
+        "min_h11_Y4_int": 144,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 74,
+        "q_sm_quot": 19,
+        "sm_sector": "LT22_E6_dP4"
+      },
+      {
+        "alpha_label": "alpha_0_44",
+        "alpha_tc": 0.44,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 150,
+        "min_h11_B3_if_zero_hidden_nhc": 175,
+        "min_h11_Y4_exact": "182",
+        "min_h11_Y4_int": 182,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 112,
+        "q_sm_quot": 19,
+        "sm_sector": "LT22_E6_dP4"
+      },
+      {
+        "alpha_label": "alpha_0_44",
+        "alpha_tc": 0.44,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 200,
+        "min_h11_B3_if_zero_hidden_nhc": 213,
+        "min_h11_Y4_exact": "220",
+        "min_h11_Y4_int": 220,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 150,
+        "q_sm_quot": 19,
+        "sm_sector": "LT22_E6_dP4"
+      },
+      {
+        "alpha_label": "alpha_0_44",
+        "alpha_tc": 0.44,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 252,
+        "min_h11_B3_if_zero_hidden_nhc": 253,
+        "min_h11_Y4_exact": "6488/25",
+        "min_h11_Y4_int": 260,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 190,
+        "q_sm_quot": 19,
+        "sm_sector": "LT22_E6_dP4"
+      },
+      {
+        "alpha_label": "alpha_1_2",
+        "alpha_tc": 0.5,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 50,
+        "min_h11_B3_if_zero_hidden_nhc": 111,
+        "min_h11_Y4_exact": "118",
+        "min_h11_Y4_int": 118,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 48,
+        "q_sm_quot": 19,
+        "sm_sector": "LT22_E6_dP4"
+      },
+      {
+        "alpha_label": "alpha_1_2",
+        "alpha_tc": 0.5,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 100,
+        "min_h11_B3_if_zero_hidden_nhc": 161,
+        "min_h11_Y4_exact": "168",
+        "min_h11_Y4_int": 168,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 98,
+        "q_sm_quot": 19,
+        "sm_sector": "LT22_E6_dP4"
+      },
+      {
+        "alpha_label": "alpha_1_2",
+        "alpha_tc": 0.5,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 150,
+        "min_h11_B3_if_zero_hidden_nhc": 211,
+        "min_h11_Y4_exact": "218",
+        "min_h11_Y4_int": 218,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 148,
+        "q_sm_quot": 19,
+        "sm_sector": "LT22_E6_dP4"
+      },
+      {
+        "alpha_label": "alpha_1_2",
+        "alpha_tc": 0.5,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 200,
+        "min_h11_B3_if_zero_hidden_nhc": 261,
+        "min_h11_Y4_exact": "268",
+        "min_h11_Y4_int": 268,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 198,
+        "q_sm_quot": 19,
+        "sm_sector": "LT22_E6_dP4"
+      },
+      {
+        "alpha_label": "alpha_1_2",
+        "alpha_tc": 0.5,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 252,
+        "min_h11_B3_if_zero_hidden_nhc": 313,
+        "min_h11_Y4_exact": "320",
+        "min_h11_Y4_int": 320,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 250,
+        "q_sm_quot": 19,
+        "sm_sector": "LT22_E6_dP4"
+      },
+      {
+        "alpha_label": "alpha_1_3",
+        "alpha_tc": 0.3333333333333333,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 50,
+        "min_h11_B3_if_zero_hidden_nhc": 145,
+        "min_h11_Y4_exact": "458/3",
+        "min_h11_Y4_int": 153,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 82,
+        "q_sm_quot": 36,
+        "sm_sector": "Li26_E7_dP6"
+      },
+      {
+        "alpha_label": "alpha_1_3",
+        "alpha_tc": 0.3333333333333333,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 100,
+        "min_h11_B3_if_zero_hidden_nhc": 162,
+        "min_h11_Y4_exact": "508/3",
+        "min_h11_Y4_int": 170,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 99,
+        "q_sm_quot": 36,
+        "sm_sector": "Li26_E7_dP6"
+      },
+      {
+        "alpha_label": "alpha_1_3",
+        "alpha_tc": 0.3333333333333333,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 150,
+        "min_h11_B3_if_zero_hidden_nhc": 178,
+        "min_h11_Y4_exact": "186",
+        "min_h11_Y4_int": 186,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 115,
+        "q_sm_quot": 36,
+        "sm_sector": "Li26_E7_dP6"
+      },
+      {
+        "alpha_label": "alpha_1_3",
+        "alpha_tc": 0.3333333333333333,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 200,
+        "min_h11_B3_if_zero_hidden_nhc": 195,
+        "min_h11_Y4_exact": "608/3",
+        "min_h11_Y4_int": 203,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 132,
+        "q_sm_quot": 36,
+        "sm_sector": "Li26_E7_dP6"
+      },
+      {
+        "alpha_label": "alpha_1_3",
+        "alpha_tc": 0.3333333333333333,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 252,
+        "min_h11_B3_if_zero_hidden_nhc": 212,
+        "min_h11_Y4_exact": "220",
+        "min_h11_Y4_int": 220,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 149,
+        "q_sm_quot": 36,
+        "sm_sector": "Li26_E7_dP6"
+      },
+      {
+        "alpha_label": "alpha_0_44",
+        "alpha_tc": 0.44,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 50,
+        "min_h11_B3_if_zero_hidden_nhc": 166,
+        "min_h11_Y4_exact": "174",
+        "min_h11_Y4_int": 174,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 103,
+        "q_sm_quot": 36,
+        "sm_sector": "Li26_E7_dP6"
+      },
+      {
+        "alpha_label": "alpha_0_44",
+        "alpha_tc": 0.44,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 100,
+        "min_h11_B3_if_zero_hidden_nhc": 204,
+        "min_h11_Y4_exact": "212",
+        "min_h11_Y4_int": 212,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 141,
+        "q_sm_quot": 36,
+        "sm_sector": "Li26_E7_dP6"
+      },
+      {
+        "alpha_label": "alpha_0_44",
+        "alpha_tc": 0.44,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 150,
+        "min_h11_B3_if_zero_hidden_nhc": 242,
+        "min_h11_Y4_exact": "250",
+        "min_h11_Y4_int": 250,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 179,
+        "q_sm_quot": 36,
+        "sm_sector": "Li26_E7_dP6"
+      },
+      {
+        "alpha_label": "alpha_0_44",
+        "alpha_tc": 0.44,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 200,
+        "min_h11_B3_if_zero_hidden_nhc": 280,
+        "min_h11_Y4_exact": "288",
+        "min_h11_Y4_int": 288,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 217,
+        "q_sm_quot": 36,
+        "sm_sector": "Li26_E7_dP6"
+      },
+      {
+        "alpha_label": "alpha_0_44",
+        "alpha_tc": 0.44,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 252,
+        "min_h11_B3_if_zero_hidden_nhc": 320,
+        "min_h11_Y4_exact": "8188/25",
+        "min_h11_Y4_int": 328,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 257,
+        "q_sm_quot": 36,
+        "sm_sector": "Li26_E7_dP6"
+      },
+      {
+        "alpha_label": "alpha_1_2",
+        "alpha_tc": 0.5,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 50,
+        "min_h11_B3_if_zero_hidden_nhc": 178,
+        "min_h11_Y4_exact": "186",
+        "min_h11_Y4_int": 186,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 115,
+        "q_sm_quot": 36,
+        "sm_sector": "Li26_E7_dP6"
+      },
+      {
+        "alpha_label": "alpha_1_2",
+        "alpha_tc": 0.5,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 100,
+        "min_h11_B3_if_zero_hidden_nhc": 228,
+        "min_h11_Y4_exact": "236",
+        "min_h11_Y4_int": 236,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 165,
+        "q_sm_quot": 36,
+        "sm_sector": "Li26_E7_dP6"
+      },
+      {
+        "alpha_label": "alpha_1_2",
+        "alpha_tc": 0.5,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 150,
+        "min_h11_B3_if_zero_hidden_nhc": 278,
+        "min_h11_Y4_exact": "286",
+        "min_h11_Y4_int": 286,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 215,
+        "q_sm_quot": 36,
+        "sm_sector": "Li26_E7_dP6"
+      },
+      {
+        "alpha_label": "alpha_1_2",
+        "alpha_tc": 0.5,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 200,
+        "min_h11_B3_if_zero_hidden_nhc": 328,
+        "min_h11_Y4_exact": "336",
+        "min_h11_Y4_int": 336,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 265,
+        "q_sm_quot": 36,
+        "sm_sector": "Li26_E7_dP6"
+      },
+      {
+        "alpha_label": "alpha_1_2",
+        "alpha_tc": 0.5,
+        "exceeds_stretched_cone_gut_cap_63_if_zero_hidden": true,
+        "h31_Y4": 252,
+        "min_h11_B3_if_zero_hidden_nhc": 380,
+        "min_h11_Y4_exact": "388",
+        "min_h11_Y4_int": 388,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 317,
+        "q_sm_quot": 36,
+        "sm_sector": "Li26_E7_dP6"
+      }
+    ],
+    "z3_exact_global_embedding_audit": {
+      "LT22_E6_dP4": {
+        "min_h11_B3_if_zero_hidden_nhc": 95,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 32,
+        "zero_hidden_nhc_and_h11B3_le_63_and_h31_ge_100": "UNSAT"
+      },
+      "Li26_E7_dP6": {
+        "min_h11_B3_if_zero_hidden_nhc": 162,
+        "min_hidden_nhc_rank_if_h11B3_le_63": 99,
+        "zero_hidden_nhc_and_h11B3_le_63_and_h31_ge_100": "UNSAT"
+      }
+    }
+  },
+  "mpmath_dps": 120,
+  "nhc_dark_glueball_and_dneff_audit": {
+    "c_neff_prefactor": 2.2016023312292328,
+    "g_vis_s_cmb_std_43_11": 3.909090909090909,
+    "g_vis_s_rh_mssm": 228.75,
+    "per_group_audit": [
+      {
+        "c2": 2,
+        "confinement_evals": {
+          "alpha_inv_24": {
+            "alpha_uv_inv": 24.0,
+            "lambda_conf_GeV": 243231.13418818617,
+            "log10_lambda_conf_GeV": 5.386019164929251,
+            "log10_omega_h2_democratic_3to2_rd": 12.873940619205861,
+            "log10_xi_required_no_overclosure": 14.750535418114339,
+            "omega_h2_democratic_no3to2": 67564203941162.83,
+            "overcloses_democratic": true
+          },
+          "alpha_inv_30": {
+            "alpha_uv_inv": 30.0,
+            "lambda_conf_GeV": 454.22021366481874,
+            "log10_lambda_conf_GeV": 2.6572664572455675,
+            "log10_omega_h2_democratic_3to2_rd": 9.978293853465628,
+            "log10_xi_required_no_overclosure": 12.021782710430656,
+            "omega_h2_democratic_no3to2": 126172281573.56078,
+            "overcloses_democratic": true
+          }
+        },
+        "delta_neff_glueball_to_axion_mssm_std": 0.10565582216349297,
+        "delta_neff_glueball_to_axion_sm_std": 0.2918889981394327,
+        "delta_neff_unconfined_mssm_hnr": 0.04751831436328062,
+        "delta_neff_unconfined_mssm_std": 0.058144639701000374,
+        "dim": 3,
+        "g_hid_gluons": 6,
+        "group": "SU2",
+        "violates_dneff_0_17_axion_decay_mssm": false,
+        "violates_dneff_0_17_unconfined_mssm": false
+      },
+      {
+        "c2": 3,
+        "confinement_evals": {
+          "alpha_inv_24": {
+            "alpha_uv_inv": 24.0,
+            "lambda_conf_GeV": 1057684423.3888315,
+            "log10_lambda_conf_GeV": 9.024356108507494,
+            "log10_omega_h2_democratic_3to2_rd": 16.80731472065696,
+            "log10_xi_required_no_overclosure": 18.38887236169258,
+            "omega_h2_democratic_no3to2": 2.938012287191199e+17,
+            "overcloses_democratic": true
+          },
+          "alpha_inv_30": {
+            "alpha_uv_inv": 30.0,
+            "lambda_conf_GeV": 16039382.217343759,
+            "log10_lambda_conf_GeV": 7.205187636718372,
+            "log10_omega_h2_democratic_3to2_rd": 14.793900867777461,
+            "log10_xi_required_no_overclosure": 16.56970388990346,
+            "omega_h2_democratic_no3to2": 4455383949262155.0,
+            "overcloses_democratic": true
+          }
+        },
+        "delta_neff_glueball_to_axion_mssm_std": 0.39070749598849874,
+        "delta_neff_glueball_to_axion_sm_std": 1.0793841478340644,
+        "delta_neff_unconfined_mssm_hnr": 0.1267155049687483,
+        "delta_neff_unconfined_mssm_std": 0.155052372536001,
+        "dim": 8,
+        "g_hid_gluons": 16,
+        "group": "SU3",
+        "violates_dneff_0_17_axion_decay_mssm": true,
+        "violates_dneff_0_17_unconfined_mssm": false
+      },
+      {
+        "c2": 4,
+        "confinement_evals": {
+          "alpha_inv_24": {
+            "alpha_uv_inv": 24.0,
+            "lambda_conf_GeV": 69746847124.17992,
+            "log10_lambda_conf_GeV": 10.843524580296616,
+            "log10_omega_h2_democratic_3to2_rd": 18.860616696157276,
+            "log10_xi_required_no_overclosure": 20.208040833481704,
+            "omega_h2_democratic_no3to2": 1.9374124201161085e+19,
+            "overcloses_democratic": true
+          },
+          "alpha_inv_30": {
+            "alpha_uv_inv": 30.0,
+            "lambda_conf_GeV": 3014034550.7801294,
+            "log10_lambda_conf_GeV": 9.479148226454775,
+            "log10_omega_h2_democratic_3to2_rd": 17.279190426142844,
+            "log10_xi_required_no_overclosure": 18.843664479639862,
+            "omega_h2_democratic_no3to2": 8.37231819661147e+17,
+            "overcloses_democratic": true
+          }
+        },
+        "delta_neff_glueball_to_axion_mssm_std": 0.8239530678854605,
+        "delta_neff_glueball_to_axion_sm_std": 2.2762856847286876,
+        "delta_neff_unconfined_mssm_hnr": 0.22175213369530955,
+        "delta_neff_unconfined_mssm_std": 0.27134165193800175,
+        "dim": 14,
+        "g_hid_gluons": 28,
+        "group": "G2",
+        "violates_dneff_0_17_axion_decay_mssm": true,
+        "violates_dneff_0_17_unconfined_mssm": true
+      },
+      {
+        "c2": 9,
+        "confinement_evals": {
+          "alpha_inv_24": {
+            "alpha_uv_inv": 24.0,
+            "lambda_conf_GeV": 75070971004401.78,
+            "log10_lambda_conf_GeV": 13.875472033278486,
+            "log10_omega_h2_democratic_3to2_rd": 22.319169532511197,
+            "log10_xi_required_no_overclosure": 23.239988286463575,
+            "omega_h2_democratic_no3to2": 2.085304750122272e+22,
+            "overcloses_democratic": true
+          },
+          "alpha_inv_30": {
+            "alpha_uv_inv": 30.0,
+            "lambda_conf_GeV": 18581575858420.773,
+            "log10_lambda_conf_GeV": 13.269082542682112,
+            "log10_omega_h2_democratic_3to2_rd": 21.70857282478906,
+            "log10_xi_required_no_overclosure": 22.6335987958672,
+            "omega_h2_democratic_no3to2": 5.161548849561326e+21,
+            "overcloses_democratic": true
+          }
+        },
+        "delta_neff_glueball_to_axion_mssm_std": 4.739540285444906,
+        "delta_neff_glueball_to_axion_sm_std": 13.093643466417552,
+        "delta_neff_unconfined_mssm_hnr": 0.8236507822968641,
+        "delta_neff_unconfined_mssm_std": 1.0078404214840064,
+        "dim": 52,
+        "g_hid_gluons": 104,
+        "group": "F4",
+        "violates_dneff_0_17_axion_decay_mssm": true,
+        "violates_dneff_0_17_unconfined_mssm": true
+      },
+      {
+        "c2": 12,
+        "confinement_evals": {
+          "alpha_inv_24": {
+            "alpha_uv_inv": 24.0,
+            "lambda_conf_GeV": 303292397290931.4,
+            "log10_lambda_conf_GeV": 14.48186152387486,
+            "log10_omega_h2_democratic_3to2_rd": 22.92555902310757,
+            "log10_xi_required_no_overclosure": 23.846377777059946,
+            "omega_h2_democratic_no3to2": 8.424788813636983e+22,
+            "overcloses_democratic": true
+          },
+          "alpha_inv_30": {
+            "alpha_uv_inv": 30.0,
+            "lambda_conf_GeV": 106431309576011.66,
+            "log10_lambda_conf_GeV": 14.027069405927579,
+            "log10_omega_h2_democratic_3to2_rd": 22.470766905160293,
+            "log10_xi_required_no_overclosure": 23.391585659112668,
+            "omega_h2_democratic_no3to2": 2.956425266000324e+22,
+            "overcloses_democratic": true
+          }
+        },
+        "delta_neff_glueball_to_axion_mssm_std": 8.138128901856101,
+        "delta_neff_glueball_to_axion_sm_std": 22.482720244385327,
+        "delta_neff_unconfined_mssm_hnr": 1.2354761734452961,
+        "delta_neff_unconfined_mssm_std": 1.5117606322260098,
+        "dim": 78,
+        "g_hid_gluons": 156,
+        "group": "E6",
+        "violates_dneff_0_17_axion_decay_mssm": true,
+        "violates_dneff_0_17_unconfined_mssm": true
+      },
+      {
+        "c2": 18,
+        "confinement_evals": {
+          "alpha_inv_24": {
+            "alpha_uv_inv": 24.0,
+            "lambda_conf_GeV": 1225324210194198.2,
+            "log10_lambda_conf_GeV": 15.088251014471233,
+            "log10_omega_h2_democratic_3to2_rd": 23.531948513703945,
+            "log10_xi_required_no_overclosure": 24.45276726765632,
+            "omega_h2_democratic_no3to2": 3.4036783616505504e+23,
+            "overcloses_democratic": true
+          },
+          "alpha_inv_30": {
+            "alpha_uv_inv": 30.0,
+            "lambda_conf_GeV": 609615876735847.1,
+            "log10_lambda_conf_GeV": 14.785056269173046,
+            "log10_omega_h2_democratic_3to2_rd": 23.22875376840576,
+            "log10_xi_required_no_overclosure": 24.149572522358135,
+            "omega_h2_democratic_no3to2": 1.693377435377353e+23,
+            "overcloses_democratic": true
+          }
+        },
+        "delta_neff_glueball_to_axion_mssm_std": 16.578069227024933,
+        "delta_neff_glueball_to_axion_sm_std": 45.799236792408976,
+        "delta_neff_unconfined_mssm_hnr": 2.106645270105441,
+        "delta_neff_unconfined_mssm_std": 2.5777456934110163,
+        "dim": 133,
+        "g_hid_gluons": 266,
+        "group": "E7",
+        "violates_dneff_0_17_axion_decay_mssm": true,
+        "violates_dneff_0_17_unconfined_mssm": true
+      },
+      {
+        "c2": 30,
+        "confinement_evals": {
+          "alpha_inv_24": {
+            "alpha_uv_inv": 24.0,
+            "lambda_conf_GeV": 3744230761153370.0,
+            "log10_lambda_conf_GeV": 15.573362606948333,
+            "log10_omega_h2_democratic_3to2_rd": 24.017060106181045,
+            "log10_xi_required_no_overclosure": 24.93787886013342,
+            "omega_h2_democratic_no3to2": 1.0400641003203805e+24,
+            "overcloses_democratic": true
+          },
+          "alpha_inv_30": {
+            "alpha_uv_inv": 30.0,
+            "lambda_conf_GeV": 2462894221402662.5,
+            "log10_lambda_conf_GeV": 15.39144575976942,
+            "log10_omega_h2_democratic_3to2_rd": 23.835143259002134,
+            "log10_xi_required_no_overclosure": 24.75596201295451,
+            "omega_h2_democratic_no3to2": 6.841372837229618e+23,
+            "overcloses_democratic": true
+          }
+        },
+        "delta_neff_glueball_to_axion_mssm_std": 38.04819002791929,
+        "delta_neff_glueball_to_axion_sm_std": 105.11345083362093,
+        "delta_neff_unconfined_mssm_hnr": 3.928180654031198,
+        "delta_neff_unconfined_mssm_std": 4.806623548616031,
+        "dim": 248,
+        "g_hid_gluons": 496,
+        "group": "E8",
+        "violates_dneff_0_17_axion_decay_mssm": true,
+        "violates_dneff_0_17_unconfined_mssm": true
+      }
+    ],
+    "wang20_democratic_unconfined_delta_neff_mssm": 27173.54849642432,
+    "wang20_full_nhc_g_hid_gluons": 2804064,
+    "wang20_min_xi_T_for_dneff_0_17": 19.99513581702147
+  },
+  "pillar": "pillar1_cy4_nhc_3gen_sm_audit",
+  "pillar1_verdict": "OBSTRUCTED_CONCRETE_N1_AND_STRETCHED_CONE_EMBEDDING",
+  "wang20_asymptotic_nhc_divisor_fraction_exact": "1/3"
+}

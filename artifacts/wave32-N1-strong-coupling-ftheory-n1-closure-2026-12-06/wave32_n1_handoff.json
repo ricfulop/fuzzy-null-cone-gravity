@@ -1,0 +1,189 @@
+{
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "branch": "research/wave32-N1-strong-coupling-ftheory-n1-closure-2026-12-06",
+  "concrete_n1_class_verdicts": {
+    "CHLLT19_NonAnticanonical_LowH11_F11": "SCOPED_OBSTRUCTION",
+    "LT22_E6_dP4": "SCOPED_OBSTRUCTION",
+    "Li26_E7_dP6": "SCOPED_OBSTRUCTION",
+    "TW15_M_max": "SCOPED_OBSTRUCTION",
+    "WANG20_intermediate_endpoints": "SCOPED_OBSTRUCTION",
+    "WANG20_max_h11": "SCOPED_OBSTRUCTION",
+    "WeaklyCurved_StretchedCone_Global_E6E7_Embedding": "SCOPED_OBSTRUCTION"
+  },
+  "governance_and_provenance": {
+    "fabricated_proxy_spectrum_used": false,
+    "quarantine_exit_codes": {
+      "417c8bef2b3726c30a28f50eb7ae417347029945": 1,
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8": 1,
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9": 1
+    },
+    "remote_cloud_spend_usd": 0,
+    "single_threaded_local_cpu_only": true,
+    "task0_immutability": {
+      "all_4_hashes_match": true,
+      "files": {
+        "conftest.py": {
+          "actual_sha256": "64027ec1a4329fdb085faf93734d4f9c186283f7d8b39217c5356fdce08526ff",
+          "expected_sha256": "64027ec1a4329fdb085faf93734d4f9c186283f7d8b39217c5356fdce08526ff",
+          "match": true
+        },
+        "design_gate.json": {
+          "actual_sha256": "6070abd480f606521e97cb1e541d1fcf10b7e7b66bccbbbfb26bcd15147679df",
+          "expected_sha256": "6070abd480f606521e97cb1e541d1fcf10b7e7b66bccbbbfb26bcd15147679df",
+          "match": true
+        },
+        "test_gate.py": {
+          "actual_sha256": "36a5339aa6c5e782a01dad4a84de8b480432abaeffb3c460133e1f9aead4a80b",
+          "expected_sha256": "36a5339aa6c5e782a01dad4a84de8b480432abaeffb3c460133e1f9aead4a80b",
+          "match": true
+        },
+        "verdict.py": {
+          "actual_sha256": "73345ccce914e4ad2a28496c5854c11bc37ed100c8325213e158895703bbdf47",
+          "expected_sha256": "73345ccce914e4ad2a28496c5854c11bc37ed100c8325213e158895703bbdf47",
+          "match": true
+        }
+      },
+      "git_diff_bytes": 0,
+      "task0_freeze_commit": "5b9eca1ad37cdb24be746f13e9ce763bdacb91ed"
+    },
+    "tracked_cloud_runs": 0,
+    "w26_1_dependency_used": false,
+    "w26_1r_status": "W26-1R_UNAUDITED_CANDIDATE",
+    "wave25_link1_pins_verified": true
+  },
+  "lane": "W32-N1",
+  "pillars_summary": {
+    "pillar1_cy4_nhc_3gen_sm_audit": {
+      "li26_h31_lb": 175,
+      "li26_tc_deficit_alpha_1_3": -45.333333333333336,
+      "lt22_h31_lb": 329,
+      "lt22_tc_deficit_alpha_1_3": -41.666666666666664,
+      "verdict": "OBSTRUCTED_CONCRETE_N1_AND_STRETCHED_CONE_EMBEDDING",
+      "wang20_chi_Y4": 1820448,
+      "wang20_democratic_unconfined_delta_neff_mssm": 27173.54849642432,
+      "wang20_nhc_dim": 1402032,
+      "wang20_nhc_factors": 60505,
+      "wang20_nhc_rank": 121328,
+      "wang20_q_o_quot": 75852,
+      "z3_global_embedding_stretched_cone_li26": "UNSAT",
+      "z3_global_embedding_stretched_cone_lt22": "UNSAT"
+    },
+    "pillar2_yukawa_dts_proton_stability": {
+      "e1a_model_rate_classification_for_n1": "INCOMPLETE (no stabilized vacuum or M_X/M_U threshold spectrum)",
+      "general_E6_78_bulk_higgs_exists": false,
+      "li26_total_bulk_exotic_pairs": 195,
+      "lt22_C27_identically_trivial": true,
+      "lt22_tree_level_top_yukawa_rank": 0,
+      "superk_yoo22_su5_M_X_min_GeV_a24": 4066213555723763.5,
+      "verdict": "OBSTRUCTED_LT22_ZERO_YUKAWA_AND_LI26_EXOTIC_YUKAWA_PROTON_VISE"
+    },
+    "pillar3_kahler_stab_species_stretched_cone": {
+      "N_sp_ceiling_for_MGUT": 14827.445824,
+      "cmp_kklt_m32_min_GeV": 413.0752471469817,
+      "cmp_lvs_log10_Nvac_req": 91.05078240371799,
+      "cmp_tbrane_ds_log10_Nvac_req": 92.24238582895191,
+      "verdict": "OBSTRUCTED_SPECIES_SCALE_STRETCHED_CONE_CMP_AND_STRONG_GS_KAHLER_WALLS",
+      "wang20_Lambda_sp_bosonic_GeV": 1368221231924067.0,
+      "wang20_Lambda_sp_geom_GeV": 3737976773940356.0,
+      "wang20_non_nhc_kahler_deficit": 121314
+    },
+    "pillar4_uplift_and_wave25_link1": {
+      "junghans_max_Q3_cov_E8_chi200": 271.61365743464575,
+      "junghans_max_Q3_cov_E8_chi960": 458.1756620449191,
+      "pure_d_term_possible": false,
+      "verdict": "OBSTRUCTED_UPLIFT_CONTROL_AND_STRONG_COUPLING_LINK1_OPEN",
+      "w26_1r_status": "W26-1R_UNAUDITED_CANDIDATE",
+      "wang20_hlss_kklt_W0_min_cmp": 7075718.513258998,
+      "wang20_junghans_lambda_W_chi200": 558.5286153605962,
+      "wave25_a5_global_verdict": "LINK1-CONDITIONAL"
+    }
+  },
+  "residual_open_corners": [
+    {
+      "exact_open_gap": "Stretched-cone volume scaling and perturbative 10D supergravity break down at V_E ~ O(1); requires non-toric CY4 base clearing CY4 Master TC + CMP with non-trivial matter curves, rank-1 top Yukawa, exotic decoupling, and computed g_s ~ O(1) N=1 Kahler potential and uplift.",
+      "id": "N1-R1",
+      "title": "Strongly-curved V_E ~ O(1) moderate-h11 non-toric E6/E7 flux-broken models"
+    },
+    {
+      "exact_open_gap": "Bypasses 7-brane NHC gauge saturation and rigid-divisor flux-breaking Yukawa obstructions, but requires explicit quiver/del Pezzo singularity embedding, chirality without exotics, proton-decay suppression, Kahler stabilization, and controlled dS uplift.",
+      "id": "N1-R2",
+      "title": "D3-brane probe SM on moderate-h11 high-tadpole strong-coupling CY4"
+    },
+    {
+      "exact_open_gap": "Strong-coupling g_s ~ O(1) F-theory lacks a computable N=1 Kahler potential K(T, S, U), non-Lagrangian codim-2/3 (4,6)/(4,6,12) Yukawa/proton-decay amplitudes, and same-model Link-1 dispersive Wilson coefficients.",
+      "id": "N1-R3",
+      "title": "Non-Lagrangian E8 conformal matter and non-perturbative N=1 Kahler potential at g_s ~ O(1)"
+    }
+  ],
+  "schema_version": "wave32-n1-handoff-v1",
+  "track_id": "wave32_N1_strong_coupling_ftheory_n1_closure",
+  "verdict_evaluation": {
+    "all_verification_passed": true,
+    "concrete_n1_hold_count": 0,
+    "concrete_n1_obstructed_count": 7,
+    "concrete_n1_survivor_count": 0,
+    "gate_5_credit": "OPEN",
+    "link1_full_pass_granted": false,
+    "link3_full_pass_claimed": false,
+    "link4_day0_pass_claimed": false,
+    "reasons": [
+      "All 7/7 audited concrete N1 classes are quantitatively obstructed across Pillars 1-4; 3 unconstructed residual open corner(s) explicitly preserved."
+    ],
+    "residual_open_corners_count": 3,
+    "unified_survivor_count": 0,
+    "valid_verdict_enum": [
+      "SURVIVOR_N1_STRONG_FTHEORY_TOE_CANDIDATE",
+      "SCOPED_OBSTRUCTION_N1_STRONG_FTHEORY",
+      "HOLD_EXACT_OPEN_GAP"
+    ],
+    "verdict": "SCOPED_OBSTRUCTION_N1_STRONG_FTHEORY"
+  },
+  "verification": {
+    "v1a_independent_crosscheck": {
+      "all_passed": true,
+      "max_rel_err": 0.0,
+      "total_checks": 34,
+      "zero_local_imports_verified": true
+    },
+    "v1b_lean4": {
+      "adversarial_mutations_rejected": 10,
+      "adversarial_mutations_total": 10,
+      "forbidden_axioms_found": [],
+      "honest_bounded_scope": "Pure-Init Lean 4.36.0 kernel verification covers exact integer/rational CY4 Euler and Shioda-Tate-Wazir identities, CY4 Master Tadpole Inequality, LT22/Li26 Euler-Hodge TC obstructions and global stretched-cone embedding contradiction, LT22 C_27=0 and E6 mod-3 bulk-Higgs charge no-go, Li26 bulk exotic sum, WANG20 unconditional species-scale ceiling below M_GUT and M_X^min, Junghans T-brane exact rational identities and tadpole ceiling, pure D-term SUSY AdS vanishing, and 3-way verdict gate soundness. Does not formalize continuous 10D supergravity PDEs, toric triangulations, or non-perturbative Kahler potentials.",
+      "lean_file_sha256": "4d99c1deb0308e54114e6ddfa0937f79e52f7ef1044d0a7be71328bbd3c6a181",
+      "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "pure_init_zero_imports": true,
+      "theorem_count_audited": 16
+    },
+    "v2_figures_and_hygiene": {
+      "all_arial_only": true,
+      "banned_token_scan": {
+        "clean": true,
+        "files_scanned": 21,
+        "hits": []
+      },
+      "figures_count": 2,
+      "pdffonts_audit": [
+        {
+          "arial_only_verified": true,
+          "fonts": [
+            "GOFYPY+Arial-BoldMT",
+            "BWGHJF+Arial-ItalicMT",
+            "GOFYPY+ArialMT"
+          ],
+          "pdf": "fig1_n1_cy4_landscape_and_species_vise.pdf"
+        },
+        {
+          "arial_only_verified": true,
+          "fonts": [
+            "GOFYPY+Arial-BoldMT",
+            "BWGHJF+Arial-ItalicMT",
+            "GOFYPY+ArialMT"
+          ],
+          "pdf": "fig2_n1_uplift_glueball_and_obstruction_matrix.pdf"
+        }
+      ]
+    }
+  },
+  "wave": "Wave 32"
+}
