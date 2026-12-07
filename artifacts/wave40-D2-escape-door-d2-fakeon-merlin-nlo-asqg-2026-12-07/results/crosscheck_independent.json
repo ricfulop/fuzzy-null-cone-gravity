@@ -1,0 +1,122 @@
+{
+  "pillar": "P4_independent_crosscheck",
+  "ast_audit": {
+    "ast_verified_zero_local_imports": true,
+    "imports_found": [
+      "__future__",
+      "ast",
+      "fractions",
+      "hashlib",
+      "json",
+      "math",
+      "mpmath",
+      "numpy",
+      "pathlib",
+      "sympy",
+      "typing"
+    ],
+    "disallowed_imports": []
+  },
+  "crosscheck_count": 15,
+  "crosscheck_passed_count": 15,
+  "crosscheck_passed": true,
+  "wave25_live_sha256": {
+    "c3": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3",
+    "c4": "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0",
+    "e3": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8",
+    "s4": "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578",
+    "g2": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e"
+  },
+  "checks": [
+    {
+      "check_id": "C01_sm48_heat_kernel_sympy",
+      "passed": true,
+      "max_abs_or_rel_err": 0.0,
+      "detail": "SymPy exact c_Weyl=73/30, a_Euler=253/90, str[a_0]=-68, str[k_1]=2/3-4*xi"
+    },
+    {
+      "check_id": "C02_spin2_width_direct_helicity_sum",
+      "passed": true,
+      "max_abs_or_rel_err": 1.3877787807814457e-17,
+      "detail": "Direct channel sum 73/(240*pi) and 293/(960*pi) with scalaron"
+    },
+    {
+      "check_id": "C03_kubo_kugo_secant_and_gl_quadrature",
+      "passed": true,
+      "max_abs_or_rel_err": 1.4840252441424672e-15,
+      "detail": "Secant pole + GL continuum: Z+Z*=1.9685459973, C=0.9685459973, sum-rule defect=1.48e-15"
+    },
+    {
+      "check_id": "C04_fakeon_average_cut_and_matsui_wake",
+      "passed": true,
+      "max_abs_or_rel_err": 0.0,
+      "detail": "Im G_FK == 0 identically; time-symmetric 50/50 split gives max advanced fringe = 0.022472"
+    },
+    {
+      "check_id": "C05_wave25_a1c_stelle_breach_ratio",
+      "passed": true,
+      "max_abs_or_rel_err": 4.440892098500626e-16,
+      "detail": "Live e2_wgc_matrix_allspin c1_eff=3243/125 -> M/M2 > 3.60166628"
+    },
+    {
+      "check_id": "C06_buoninfante_hidden_partner_scaling",
+      "passed": true,
+      "max_abs_or_rel_err": 0.0003086535080990136,
+      "detail": "m2/MP=0.1: Z+Z*=1.999384, interference=3.35e+06"
+    },
+    {
+      "check_id": "C07_kuntz_pt_2x2_exceptional_point_sympy",
+      "passed": true,
+      "max_abs_or_rel_err": 0.0,
+      "detail": "SymPy confirms H_PT eigenvalues split to E +/- i*g at gapless continuum Delta_E = 0"
+    },
+    {
+      "check_id": "C08_dual_iho_fourier_sici_closed_form",
+      "passed": true,
+      "max_abs_or_rel_err": 8.327576856234549e-42,
+      "detail": "Independent Si/Ci identity confirms PV 3D Fourier transform = cos(mu_2 r)/(4*pi*r)"
+    },
+    {
+      "check_id": "C09_dual_iho_sm48_landau_pole",
+      "passed": true,
+      "max_abs_or_rel_err": 0.0,
+      "detail": "beta_tot=109/6, SM48 accel=545/399, mu_Landau(mu2=2MP)=17.571374 MP"
+    },
+    {
+      "check_id": "C10_cc_ew_qcd_quartic_overshoots",
+      "passed": true,
+      "max_abs_or_rel_err": 0.0,
+      "detail": "EW=+54.67 dex, QCD=+43.80 dex, M_P quartic=+119.17 dex"
+    },
+    {
+      "check_id": "C11_nlo_yukawa_2510_09572_7x7_eig",
+      "passed": true,
+      "max_abs_or_rel_err": 4.440892098500626e-16,
+      "detail": "SM45 Theta_y=0.871634 -> SM48 Theta_y=0.924249 (>0, 16/15 boost)"
+    },
+    {
+      "check_id": "C12_lorentzian_asqg_sm48_spectral",
+      "passed": true,
+      "max_abs_or_rel_err": 0.0,
+      "detail": "IR boost 69/20 (3.393x), PRW+SM48 g_*=0.364391, Im Gamma_TT>0"
+    },
+    {
+      "check_id": "C13_eps_2405_08862_sympy_and_rk4",
+      "passed": true,
+      "max_abs_or_rel_err": 1.876179756555975e-07,
+      "detail": "FP=(-0.81877, 3.16278), RK4 IR positivity ratio=515.47 at beta_h->-inf"
+    },
+    {
+      "check_id": "C14_knorr_wrapping_and_minimal_fy_wall",
+      "passed": true,
+      "max_abs_or_rel_err": 0.0,
+      "detail": "g_wrap(+1)=0.763526, g_ALR_SM48=0.392226, eta_flip=28/13>2"
+    },
+    {
+      "check_id": "C15_wave25_5files_live_replay",
+      "passed": true,
+      "max_abs_or_rel_err": 0.0,
+      "detail": "5/5 Wave 25 files live-hashed; corridor 234817 < 1849017.4 < 4904323 < 7803747; LINK1-CONDITIONAL; 30/30 muts"
+    }
+  ]
+}

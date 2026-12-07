@@ -1,0 +1,139 @@
+{
+  "pillar": "P4_lean_formal_certificate",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "pure_init_no_mathlib": true,
+  "lean_file": "exploratory/wave40_D2_escape_door_d2_fakeon_merlin_nlo_asqg/lean/Wave40D2DoorD2Cert.lean",
+  "lean_file_sha256": "08bf28bff7acb4ee939118ff3b974f680a404fdada91ef0de1e2088202e10c55",
+  "clean_build_passed": true,
+  "zero_warnings": true,
+  "forbidden_token_hits": {},
+  "theorem_count": 16,
+  "theorems": [
+    "sm48_weyl_euler_and_cc_traces",
+    "sm48_induced_newton_cancellation",
+    "sm48_minimal_and_conformal_k1",
+    "sm48_spin2_width_exact_coefficients",
+    "kubo_kugo_anti_instability_theorem",
+    "matsui_kl_trilemma_obstruction",
+    "wave25_a1c_stelle_breach_threshold",
+    "kuntz_pt_sm48_nonhermitian_and_stelle_sign",
+    "dual_iho_t_channel_physical_pole_in_region",
+    "dual_iho_sm48_landau_pole_beta",
+    "lorentzian_asqg_sm48_ir_boost_and_alr_threshold",
+    "knorr_sm48_wrapping_and_alr_onshell_shift",
+    "nlo_yukawa_sm48_shift_and_minimal_vertex_wall",
+    "eps_2405_08862_four_photon_positivity_laws",
+    "wave25_corridor_strict_hierarchy",
+    "w40_d2_verdict_classifier_soundness"
+  ],
+  "axiom_audit": {
+    "sm48_weyl_euler_and_cc_traces": [],
+    "sm48_induced_newton_cancellation": [
+      "propext"
+    ],
+    "sm48_minimal_and_conformal_k1": [],
+    "sm48_spin2_width_exact_coefficients": [],
+    "kubo_kugo_anti_instability_theorem": [
+      "propext"
+    ],
+    "matsui_kl_trilemma_obstruction": [
+      "propext"
+    ],
+    "wave25_a1c_stelle_breach_threshold": [
+      "propext"
+    ],
+    "kuntz_pt_sm48_nonhermitian_and_stelle_sign": [
+      "propext"
+    ],
+    "dual_iho_t_channel_physical_pole_in_region": [
+      "propext"
+    ],
+    "dual_iho_sm48_landau_pole_beta": [],
+    "lorentzian_asqg_sm48_ir_boost_and_alr_threshold": [],
+    "knorr_sm48_wrapping_and_alr_onshell_shift": [],
+    "nlo_yukawa_sm48_shift_and_minimal_vertex_wall": [],
+    "eps_2405_08862_four_photon_positivity_laws": [
+      "propext"
+    ],
+    "wave25_corridor_strict_hierarchy": [],
+    "w40_d2_verdict_classifier_soundness": []
+  },
+  "forbidden_axioms_found": [],
+  "mutations_killed": 12,
+  "mutations_total": 12,
+  "mutation_results": [
+    {
+      "mutation_id": "M01_corrupt_c_weyl_73_to_74",
+      "killed": true,
+      "returncode": 1,
+      "diagnostic_excerpt": "error: Wave40D2DoorD2Cert.lean:59:2: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation_id": "M02_corrupt_str_a0_sign_positive",
+      "killed": true,
+      "returncode": 1,
+      "diagnostic_excerpt": "error: Wave40D2DoorD2Cert.lean:59:2: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation_id": "M03_corrupt_k1_cancellation_nonzero",
+      "killed": true,
+      "returncode": 1,
+      "diagnostic_excerpt": "error: Wave40D2DoorD2Cert.lean:71:13: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation_id": "M04_corrupt_spin2_width_den_240_to_120",
+      "killed": true,
+      "returncode": 1,
+      "diagnostic_excerpt": "error: Wave40D2DoorD2Cert.lean:98:2: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation_id": "M05_flip_kubo_kugo_anti_instability",
+      "killed": true,
+      "returncode": 1,
+      "diagnostic_excerpt": "error: Wave40D2DoorD2Cert.lean:116:4: Type mismatch"
+    },
+    {
+      "mutation_id": "M06_corrupt_matsui_trilemma_allow_pos_norm",
+      "killed": true,
+      "returncode": 1,
+      "diagnostic_excerpt": "error: Wave40D2DoorD2Cert.lean:133:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "mutation_id": "M07_corrupt_a1c_threshold_bound_direction",
+      "killed": true,
+      "returncode": 1,
+      "diagnostic_excerpt": "error: Wave40D2DoorD2Cert.lean:149:45: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation_id": "M08_corrupt_pt_i_squared_plus_one",
+      "killed": true,
+      "returncode": 1,
+      "diagnostic_excerpt": "error: Wave40D2DoorD2Cert.lean:166:23: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation_id": "M09_corrupt_dual_iho_t_channel_positive",
+      "killed": true,
+      "returncode": 1,
+      "diagnostic_excerpt": "error: Wave40D2DoorD2Cert.lean:193:28: Application type mismatch: The argument"
+    },
+    {
+      "mutation_id": "M10_corrupt_dual_iho_landau_109_to_107",
+      "killed": true,
+      "returncode": 1,
+      "diagnostic_excerpt": "error: Wave40D2DoorD2Cert.lean:206:2: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation_id": "M11_corrupt_minimal_vertex_wall_under_2",
+      "killed": true,
+      "returncode": 1,
+      "diagnostic_excerpt": "error: Wave40D2DoorD2Cert.lean:243:2: Tactic `decide` proved that the proposition"
+    },
+    {
+      "mutation_id": "M12_corrupt_verdict_classifier_to_breach",
+      "killed": true,
+      "returncode": 1,
+      "diagnostic_excerpt": "error: Wave40D2DoorD2Cert.lean:325:28: Tactic `decide` proved that the proposition"
+    }
+  ],
+  "lean_passed": true
+}
