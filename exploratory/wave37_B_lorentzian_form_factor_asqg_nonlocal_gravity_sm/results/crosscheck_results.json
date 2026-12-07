@@ -1,0 +1,268 @@
+{
+  "schema_version": "w37b-crosscheck-v1",
+  "ast_import_audit": {
+    "imported_modules": [
+      "__future__",
+      "ast",
+      "fractions",
+      "hashlib",
+      "json",
+      "math",
+      "mpmath",
+      "numpy",
+      "pathlib",
+      "typing"
+    ],
+    "relative_imports": [],
+    "disallowed_imports": [],
+    "zero_local_imports_verified": true
+  },
+  "checks_total": 18,
+  "checks_passed": 18,
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "xc01_sm48_c_weyl_and_unitarity",
+      "passed": true,
+      "independent_value": 0.45329841391162456,
+      "recorded_value": 0.45329841391162456,
+      "criterion": "exact Fraction + abs diff < 1e-14"
+    },
+    {
+      "name": "xc02_knorr_eqC4_phase_and_quadrature",
+      "passed": true,
+      "independent_value": {
+        "Phi2_s1": 0.0833662903034277,
+        "lnZ2_X1_quad": -0.06424553760836954
+      },
+      "recorded_value": {
+        "Phi2_s1_closed": 0.0833662903034277
+      },
+      "criterion": "Phi2 err < 1e-14 and direct Eq. (C4) quadrature matches ln Z_2(X=1) = -0.06425"
+    },
+    {
+      "name": "xc03_knorr_Ah_Ch_benchmarks",
+      "passed": true,
+      "independent_value": {
+        "Ah_1": 0.11140846016432673,
+        "Ah_m1": 0.03846244458054137,
+        "Ch_1": 0.29470347606484143
+      },
+      "recorded_value": {
+        "Ah_1": 0.11140846016432673,
+        "Ah_m1": 0.03846244458054137,
+        "Ch_1": 0.29470347606484143
+      },
+      "criterion": "abs diff < 1e-15"
+    },
+    {
+      "name": "xc04_knorr_sm48_phase_wrapping_thresholds",
+      "passed": true,
+      "independent_value": {
+        "g_wrap_b1": 0.763526315809165,
+        "g_wrap_bm1": 0.9791977102098057
+      },
+      "recorded_value": {
+        "g_wrap_b1": 0.763526315809165,
+        "g_wrap_bm1": 0.9791977102098057
+      },
+      "criterion": "abs diff < 1e-14"
+    },
+    {
+      "name": "xc05_alr_onshell_gstar_and_ir_rationals",
+      "passed": true,
+      "independent_value": {
+        "g_iii": 1.173849762403266,
+        "ir_pure": "61/60",
+        "ir_sm48": "69/20"
+      },
+      "recorded_value": {
+        "g_iii": 1.173849762403266
+      },
+      "criterion": "exact g* = 380*pi/1017 & 61/60 + 73/30 = 69/20"
+    },
+    {
+      "name": "xc06_alr_eqC2_harmonic_gauge_exact",
+      "passed": true,
+      "independent_value": {
+        "ATT_11": 0.3236150509535205,
+        "A0_11": -0.3448357100324399
+      },
+      "recorded_value": {
+        "ATT_11_target": 0.3236150509535205,
+        "A0_11_target": -0.3448357100324399
+      },
+      "criterion": "80-digit exact match < 1e-70"
+    },
+    {
+      "name": "xc07_alr_uv_sign_split_and_herglotz_uhp",
+      "passed": true,
+      "independent_value": {
+        "dec_uv_neg": true,
+        "sm48_pos": true,
+        "herglotz_pos": true
+      },
+      "recorded_value": {
+        "dec_uv_last": -1.749854690352728e-11,
+        "sm48_min": 6.393825032280229e-10,
+        "herglotz_min": 0.0006327417135048715
+      },
+      "criterion": "Decoupled TT UV < 0 vs Coupled ii + SM48 strictly positive & Herglotz UHP > 0"
+    },
+    {
+      "name": "xc08_idg_exp_n1_n2_pole_equation_residual",
+      "passed": true,
+      "independent_value": {
+        "|D_exp1|": 2.7613831621842485e-18,
+        "|D_exp2|": 2.0340475929454372e-17
+      },
+      "recorded_value": {
+        "z_e1": [
+          -1.7776461815840339,
+          0.8679723837768248
+        ],
+        "z_e2": [
+          -0.07303718482214268,
+          1.5827966912647526
+        ]
+      },
+      "criterion": "independent |D(z*)| < 1e-12 for physical-sheet complex poles"
+    },
+    {
+      "name": "xc09_idg_kuzmin_n2_pole_equation_residual",
+      "passed": true,
+      "independent_value": {
+        "|D_kuzmin2|": 4.2728727203098715e-17
+      },
+      "recorded_value": {
+        "z_k2": [
+          -0.02156666268268748,
+          1.2945275722366643
+        ]
+      },
+      "criterion": "independent |D(z*)| < 1e-12 for Kuzmin n=2 complex pole"
+    },
+    {
+      "name": "xc10_godel_2605_01413_exact_solution_r1",
+      "passed": true,
+      "independent_value": {
+        "zeta": 0.8826917690315224,
+        "r_c_MP": 2.6071804250962827,
+        "eom_max_resid": 0.0
+      },
+      "recorded_value": {
+        "zeta": 0.8826917690315224,
+        "r_c_MP": 2.6071804250962827
+      },
+      "criterion": "independent power-series Ein(-u) root & EoM Eqs. (32)-(34) residual < 1e-60"
+    },
+    {
+      "name": "xc11_idg_conical_domain_and_double_exp_growth",
+      "passed": true,
+      "independent_value": {
+        "theta_n1_deg": 90.0,
+        "theta_n2_deg": 45.0,
+        "kuzmin_R5_log10": 12.891003208015677
+      },
+      "recorded_value": {
+        "n1_deg": 90.0,
+        "n2_deg": 45.0
+      },
+      "criterion": "exact pi/(2n) & double-exponential growth violates |s|^2 dispersion bound"
+    },
+    {
+      "name": "xc12_nonlocal_fy_64pt_gauss_legendre_quadrature",
+      "passed": true,
+      "independent_value": {
+        "EH": -0.33422538049298023,
+        "IDG_exp_c1": -0.16603749150778002,
+        "eta_0p415": -0.2898771477011081,
+        "eta_2": -0.03580986219567645
+      },
+      "recorded_value": {
+        "EH": -0.33422538049298023,
+        "IDG_exp_c1": -0.16603749150778002,
+        "eta_0p415": -0.28987714769320183,
+        "eta_2": -0.03580986219567645
+      },
+      "criterion": "64-pt Gauss-Legendre agrees with mpmath Pillar 3 & exact -9/(80*pi) at eta=2"
+    },
+    {
+      "name": "xc13_powerlaw_eta_28_13_and_w31ab_551_ceiling",
+      "passed": true,
+      "independent_value": {
+        "eta_crit_tot": "28/13",
+        "w31_ceil": -0.2740449176363573
+      },
+      "recorded_value": {
+        "eta_crit_tot": "28/13",
+        "w31_ceil": -0.2740449176363573
+      },
+      "criterion": "exact 28/13 > 2 and -551/(640*pi) match"
+    },
+    {
+      "name": "xc14_cc_vise_ew_qcd_moffat_and_dep_fp",
+      "passed": true,
+      "independent_value": {
+        "str_a0": -68,
+        "ew_dex": 54.66842115676959,
+        "qcd_dex": 43.79826158333829,
+        "moffat_r": 16.483477817902912,
+        "dep_lam": "-11/6",
+        "dep_g_pi": "2/7"
+      },
+      "recorded_value": {
+        "str_a0": -68,
+        "ew_dex": 54.66842115676959,
+        "qcd_dex": 43.79826158333829,
+        "moffat_r": 16.483477817902912
+      },
+      "criterion": "exact str[a_0]=-68, Lambda_*=-11/6, G_*=2*pi/7, EW/QCD/Moffat < 1e-12"
+    },
+    {
+      "name": "xc15_wave25_5of5_independent_sha256",
+      "passed": true,
+      "independent_value": {
+        "A5_c3": true,
+        "A5_c4": true,
+        "A1c_e3": true,
+        "A2d_s4": true,
+        "A3g_g2": true
+      },
+      "recorded_value": true,
+      "criterion": "5/5 exact SHA-256 live replay from disk"
+    },
+    {
+      "name": "xc16_wave25_independent_exact_fractions",
+      "passed": true,
+      "independent_value": {
+        "M2_eq_2M1": true,
+        "c1": "2801/100",
+        "A_eff": "76677/1000",
+        "g2_shift": true
+      },
+      "recorded_value": true,
+      "criterion": "exact Fraction equality"
+    },
+    {
+      "name": "xc17_governance_and_verdict_consistency",
+      "passed": true,
+      "independent_value": {
+        "verdict": "SCOPED_OBSTRUCTION_NONLOCAL_FORM_FACTOR_QG",
+        "quarantine_all_1": true
+      },
+      "recorded_value": "SCOPED_OBSTRUCTION_NONLOCAL_FORM_FACTOR_QG",
+      "criterion": "frozen governance invariants & quarantine rc=1"
+    },
+    {
+      "name": "xc18_lean_certificate_pass_and_mutations",
+      "passed": true,
+      "independent_value": {
+        "theorems": 15,
+        "mutations_rejected": 12
+      },
+      "recorded_value": true,
+      "criterion": ">= 10 theorems, >= 8 live mutations rejected, Pure-Init, 0 warnings"
+    }
+  ]
+}
