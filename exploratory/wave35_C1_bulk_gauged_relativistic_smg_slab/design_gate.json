@@ -1,0 +1,56 @@
+{
+  "track": "W35-C1",
+  "baseline": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "quarantine": ["c3c4dca468a3024c2850e16d0cb2809dc2bc34e9", "a0a5f688fbb2e7f5059e872d5cf42876024236f8", "417c8bef2b3726c30a28f50eb7ae417347029945"],
+  "verdicts": [
+    "CONSTRUCTIVE_BULK_GAUGED_CHIRAL_SM_VIABLE",
+    "SCOPED_OBSTRUCTION_BULK_GAUGE_OR_DOUBLING_WALL",
+    "HOLD_EXACT_OPEN_GAP"
+  ],
+  "integrity": ["custody", "primary_sources", "link1_floor"],
+  "constructive": [
+    "dynamical_full_sm_bulk_and_boundary_gauging",
+    "controlled_width_volume_and_cutoff_limits",
+    "positive_unitary_physical_space",
+    "width_uniform_mirror_and_bulk_gaps_and_exponential_tunneling",
+    "single_chiral_sm_spectrum_and_complete_ir_interpolators",
+    "golterman_shamir_hypotheses_resolved",
+    "symmetry_unbroken_and_no_extra_ir_sector",
+    "weak_instanton_selection_reproduced",
+    "triality_proton_ward_identity"
+  ],
+  "obstructions": {
+    "literal_quartic_weak_instanton": [
+      "literal_kinetic_gauge_and_quartics_conserve_onsite_lepton_number",
+      "finite_width_gauge_invariant_lepton_current",
+      "weak_unit_instanton_allowed_by_target",
+      "physical_wall_nonzero_lepton_index",
+      "target_has_no_anomaly_matching_remainder"
+    ],
+    "complete_reduced_model_vectorlike": [
+      "full_reduced_interacting_target_model",
+      "complete_ir_interpolators_all_charges",
+      "golterman_shamir_hypotheses_satisfied",
+      "paired_relativistic_continuum_spectrum"
+    ]
+  },
+  "finite_controls": {
+    "widths": [2, 3, 4],
+    "wilson_mass": 0.75,
+    "wilson_r": 1.0,
+    "bulk_step": 1.0,
+    "gauge_group": "Z2",
+    "compact_spatial_volume": 1,
+    "mirror_pair_couplings": [0.0, 0.5, 1.0, 2.0, 4.0],
+    "gauge_profiles": ["uniform", "tapered_magnetic_stiffness"],
+    "green_imaginary_frequencies": [0.1, 0.35, 1.0],
+    "width_uniform_claim_requires_limit": true,
+    "tapered_stiffness_is_prescribed_gradient_flow": false,
+    "twist_is_interacting_brillouin_zone_momentum": false,
+    "finite_volume_no_ssb_claim_allowed": false
+  },
+  "fabricated_proxy_spectrum_used": false,
+  "link3_full_pass": false,
+  "link4_day0_pass": false,
+  "gate5_credit": "OPEN"
+}
