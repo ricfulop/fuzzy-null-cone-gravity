@@ -1,0 +1,246 @@
+{
+  "schema_version": "w39c-design-gate-v1",
+  "track": "W39-C",
+  "title": "Master 39-Wave Cross-Paradigm ToE Obstruction and Escape Blueprint",
+  "branch": "research/wave39-C-master-39wave-toe-obstruction-and-escape-blueprint-2026-12-07",
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "quarantined_commits": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "verdict_enum": [
+    "TOE_CONSTRUCTIVE_SURVIVOR_FOUND",
+    "MASTER_NECESSARY_ESCAPE_BLUEPRINT_VERIFIED",
+    "INCONSISTENT_LEDGER"
+  ],
+  "governance": {
+    "fabricated_proxy_spectrum_used": false,
+    "link1_global_verdict": "LINK1-CONDITIONAL",
+    "link1_full_pass": false,
+    "link3_full_pass": false,
+    "link4_day0_pass": false,
+    "gate5_credit": "OPEN",
+    "remote_cloud_spend_usd": 0,
+    "tracked_cloud_runs": 0,
+    "excluded_refuted_commits": [
+      "ab0ae252"
+    ],
+    "unaudited_candidate_tags": {
+      "2d7ad976": "W26-1R_UNAUDITED_CANDIDATE"
+    },
+    "single_threaded_cpu_only": true,
+    "distinct_paper1_paper2_regulators_preserved": true
+  },
+  "precision_and_verification_gates": {
+    "min_mpmath_dps": 80,
+    "independent_zero_local_import_crosscheck": true,
+    "lean_version": "4.36.0",
+    "lean_pure_init_only": true,
+    "min_lean_theorems": 16,
+    "min_lean_live_mutations_rejected": 10,
+    "min_figures_count": 3,
+    "figure_dpi": 300,
+    "figure_font_family": "Arial",
+    "figure_palette": "Okabe-Ito",
+    "strict_rfc8259_json": true
+  },
+  "joint_toe_gates": [
+    {
+      "id": "G1",
+      "short_name": "4D Spin-2 GR",
+      "description": "Ghost-free 2-polarization 4D spin-2 Einstein gravity in the IR with controlled UV completion"
+    },
+    {
+      "id": "G2",
+      "short_name": "Lorentzian Unitarity",
+      "description": "Lorentzian causality, unitarity, and boost invariance (W34-B, W36-C)"
+    },
+    {
+      "id": "G3",
+      "short_name": "48-Weyl Chiral SM",
+      "description": "Anomaly-free 48-Weyl (+3 nu_R) chiral Standard Model without doublers and with Super-K proton stability"
+    },
+    {
+      "id": "G4",
+      "short_name": "Moduli/Fifth-Force/BBN",
+      "description": "Moduli stabilization, Lee 2020 fifth-force (38.6 um / 5.112 meV), BBN reheating (4.1 MeV), and SME stability"
+    },
+    {
+      "id": "G5",
+      "short_name": "Controlled CC (EW/QCD)",
+      "description": "Controlled cosmological constant across electroweak (+54.67 dex) and QCD (+43.80 dex) phase transitions"
+    },
+    {
+      "id": "G6",
+      "short_name": "FLRW +109.85 dex S_H",
+      "description": "Realistic FLRW cosmological history with +109.85 dex horizon entropy growth (W37-A)"
+    }
+  ],
+  "gate_status_enum": [
+    "PASS",
+    "PARTIAL",
+    "OPEN",
+    "FAIL"
+  ],
+  "paradigms": [
+    {
+      "id": "P01",
+      "name": "Geometric CY Strings / KKLT",
+      "family": "String_MTheory",
+      "source_tracks": ["W28-B2", "W29-G", "W31-A"]
+    },
+    {
+      "id": "P02",
+      "name": "Strong-Coupling F-Theory CY4",
+      "family": "String_MTheory",
+      "source_tracks": ["W32-N1"]
+    },
+    {
+      "id": "P03",
+      "name": "Non-Geometric String Islands & Misaligned SUSY",
+      "family": "String_MTheory",
+      "source_tracks": ["W36-A"]
+    },
+    {
+      "id": "P04",
+      "name": "Zero-Dilaton Singular G2 M-Theory",
+      "family": "String_MTheory",
+      "source_tracks": ["W37-C", "W38-C"]
+    },
+    {
+      "id": "P05",
+      "name": "Hyperbolic Casimir M-Theory",
+      "family": "String_MTheory",
+      "source_tracks": ["W37-C", "W38-C"]
+    },
+    {
+      "id": "P06",
+      "name": "Local Unimodular & Quadratic ASQG",
+      "family": "Continuum_Nonlocal_LV",
+      "source_tracks": ["W31-AB"]
+    },
+    {
+      "id": "P07",
+      "name": "Lorentzian Form-Factor ASQG",
+      "family": "Continuum_Nonlocal_LV",
+      "source_tracks": ["W37-B"]
+    },
+    {
+      "id": "P08",
+      "name": "Nonlocal Entire-Function IDG",
+      "family": "Continuum_Nonlocal_LV",
+      "source_tracks": ["W37-B"]
+    },
+    {
+      "id": "P09",
+      "name": "Kaloper-Padilla Sequestering & Unimodular CC",
+      "family": "Continuum_Nonlocal_LV",
+      "source_tracks": ["W31-A", "W31-AB"]
+    },
+    {
+      "id": "P10",
+      "name": "4D Twistor & Celestial Gravity",
+      "family": "Discrete_Twistor_FiniteH",
+      "source_tracks": ["W31-B2"]
+    },
+    {
+      "id": "P11",
+      "name": "Cardinal RG=GR & Late-Freezing N(t)",
+      "family": "Holographic_Emergent_Cardinal",
+      "source_tracks": ["W33-A", "W34-A"]
+    },
+    {
+      "id": "P12",
+      "name": "Finite-H Boost Codes & 5D SMG/APS Slab",
+      "family": "Discrete_Twistor_FiniteH",
+      "source_tracks": ["W33-B", "W33-C", "W34-B", "W34-C", "W35-C1", "W35-C2"]
+    },
+    {
+      "id": "P13",
+      "name": "IKKT Type IIB Matrix Model",
+      "family": "Holographic_Emergent_Cardinal",
+      "source_tracks": ["W36-B"]
+    },
+    {
+      "id": "P14",
+      "name": "4D Static-Patch dS Holography",
+      "family": "Holographic_Emergent_Cardinal",
+      "source_tracks": ["W36-C", "W37-A"]
+    },
+    {
+      "id": "P15",
+      "name": "4D CDT & Causal Lorentzian Spinfoams",
+      "family": "Discrete_Twistor_FiniteH",
+      "source_tracks": ["W38-A"]
+    },
+    {
+      "id": "P16",
+      "name": "Horava-Lifshitz z=3 & Khronometric Gravity",
+      "family": "Continuum_Nonlocal_LV",
+      "source_tracks": ["W38-B"]
+    }
+  ],
+  "shared_campaign_constants": {
+    "sm48_N_S": 4,
+    "sm48_N_W": 48,
+    "sm48_N_V": 12,
+    "c_weyl_exact": "73/30",
+    "a_euler_exact": "253/90",
+    "str_a0_sm48_exact": -68,
+    "str_a0_sm48_plus_gr_exact": -66,
+    "str_a0_sm48_plus_hl_exact": -65,
+    "ew_transition_dex": 54.67,
+    "qcd_transition_dex": 43.80,
+    "flrw_horizon_entropy_growth_dex": 109.85,
+    "lee_2020_length_um": 38.6,
+    "lee_2020_mass_meV": 5.112,
+    "bbn_reheating_floor_MeV": 4.1,
+    "superk_proton_lifetime_yr": 2.4e34,
+    "wave25_a1c_pure_g2_signed_exact": "-3243/125",
+    "wave25_a5_common_c1_exact": "2801/100",
+    "wave25_common_M_primary_GeV_exact": "10219979/20000000000"
+  },
+  "escape_doors": [
+    {
+      "id": "D1",
+      "name": "Non-TCS Compact Singular G2 / Chiral Hyperbolic M-Theory",
+      "upstream_tracks": ["W37-C", "W38-C"],
+      "core_requirement": "Construct non-TCS compact singular G2 or chiral hyperbolic H^7/Gamma M-theory avoiding Lambda_sp collapse, BBN T_RH < 4.1 MeV bottleneck, and CC overshoot"
+    },
+    {
+      "id": "D2",
+      "name": "Planck-Scale Non-Perturbative 4D QG inside 2410.21499 Eikonal Loophole",
+      "upstream_tracks": ["W36-C", "W37-B"],
+      "core_requirement": "Resolve full Lorentzian 2-to-2 unitarity inside the Planckian double-trace eikonal saturation loophole, achieve f_y > 0 for 48-Weyl SM, and control EW/QCD CC"
+    },
+    {
+      "id": "D3",
+      "name": "Non-Autonomous Cosmological Vacuum Dynamics",
+      "upstream_tracks": ["W34-A", "W37-A"],
+      "core_requirement": "Escape both W34-A Compression-Screening / Blinov-Draper walls and W37-A static-patch negative-shock / Type II_infty collapse while sustaining +109.85 dex FLRW horizon entropy growth"
+    }
+  ],
+  "pinned_wave25_files": {
+    "A5_c3": {
+      "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json",
+      "sha256": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3"
+    },
+    "A5_c4": {
+      "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c4_results.json",
+      "sha256": "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0"
+    },
+    "A1c_e3": {
+      "path": "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json",
+      "sha256": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8"
+    },
+    "A2d_s4": {
+      "path": "exploratory/wave25_A2d_hh_flatspace_b4_corridor/results/stage_S4_ir_corridor.json",
+      "sha256": "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578"
+    },
+    "A3g_g2": {
+      "path": "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/results/g2_bmax_corridor.json",
+      "sha256": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e"
+    }
+  }
+}
