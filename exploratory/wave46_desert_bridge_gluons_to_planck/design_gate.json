@@ -1,0 +1,41 @@
+{
+  "baseline": "a3877c2a74acfb918fc71d9095581578be6c5df8",
+  "labels_in_priority_order": [
+    "DESERT_BRIDGE_CONSISTENT_ARCHITECTURE_FOUND",
+    "DESERT_VISE_OBSTRUCTED_EXACT_NOGO",
+    "PARTIAL_DESERT_STABILITY_OR_UNIFICATION_ONLY"
+  ],
+  "rules": {
+    "full": "At least one and the same architecture satisfies every full requirement with affirmative evidence. D is a control unless supplied as a complete EFT with matching.",
+    "exact_no_go": "Exact proof covering every candidate class in the requested domain, including their permitted symmetry realizations and representations. Finite scans, missing information, and a conditional obstruction for one class are insufficient.",
+    "partial": "Completed baseline and quantitative architecture controls with at least one resolved result, when neither higher rule is met. Missing or nonboolean inputs are errors."
+  },
+  "full_requirements": [
+    "complete_particle_content_and_matching",
+    "precision_two_loop_perturbative_global_stability",
+    "architecture_specific_phenomenology",
+    "proton_lifetime",
+    "strict_species_ceiling",
+    "matched_live_uv_gate_admission",
+    "inv1_and_principal3d_dynamical_matching"
+  ],
+  "numerics": {
+    "MP_GeV": 2.43536e18,
+    "SMG_GeV": 3.29e15,
+    "top_sigmas": [-2, -1, 0, 1, 2],
+    "D_thresholds_GeV": [1e3, 1e5, 1e7, 1e9, 1e11, 1e13, 1e15, 1e17],
+    "relative_ode_tolerance": 2e-10,
+    "tight_relative_ode_tolerance": 2e-12,
+    "unification_inverse_alpha_residual": 1e-7,
+    "perturbativity_cutoff": "All squared gauge and Yukawa couplings strictly below 4*pi and all quartic magnitudes strictly below 4*pi",
+    "species": "W45 pure annihilation fixed horizon 20.5, baseline cW=73/30, anchor 3.92231443625155e17 GeV treated as an exact decimal for the conditional budget. Strict inequality. The W45 full coupled root is a separate number.",
+    "low_energy": "Three-loop matched QCD as a perturbative control. Mark alpha_s >= 0.5 explicitly and provide no physical perturbative value past the marker."
+  },
+  "architecture_controls": {
+    "A": "Real scalar threshold plus decoupled axion; a common Majorana scale with three equal seesaw Yukawas is a stability sensitivity, alongside the symmetry-preserving scalar-only control. Test charge obstruction for an unbroken native symmetry and state requirements for a dressed mass.",
+    "B": "One published Pati-Salam gauge model with fixed scalar content and matching as a concrete control. Identify which stability, unification, and proton results require additional UV data. Never equate GUT and mediator masses as an identity.",
+    "C": "Single degenerate Dirac copies of Q, U, D, L, E as separate minimal gauge-only candidates and a decoupled dark SU(3) Yang-Mills benchmark. Numerical scan plus crossings; a finite scan never proves exact exclusion of all extensions.",
+    "D": "Exact finite optimal integer counts for copies of one specified free real singlet or one specified electroweak-neutral color triplet Dirac pair in the strict one-loop AF and fixed-horizon species inequalities. The joint Higgs and gauge checks are conditional on an explicit spectator EFT; report a bound or unavailable when extra interactions are unspecified."
+  },
+  "provenance": "Only UV Wilson coefficients of a specified matched amplitude may satisfy the live-gate flag. Inherited numerical controls must be identified explicitly; missing coefficients are not zero."
+}
