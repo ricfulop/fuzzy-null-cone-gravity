@@ -1,0 +1,174 @@
+{
+  "custody": {
+    "baseline": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+    "predecessor_sha256": {
+      "report.md": "ccf1145553c9d809eca6d54ef76d0310bc2acd9497f2184238835d3cb56a1e29",
+      "results.json": "d846ff70fa72680b99025df68d801ec4fbb10c024dd9873051ff30b36a726f51",
+      "w34c_interface.json": "61cd7cdbfaced4a61376004c6644a54908a08919e3e1b02856ca881e8f19091d"
+    },
+    "quarantine_exit_codes": {
+      "417c8bef2b3726c30a28f50eb7ae417347029945": 1,
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8": 1,
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9": 1
+    },
+    "task0_commit": "67c76aa67812b9f89a66e5b6d54174a9476260e1",
+    "task0_diff_bytes": 0,
+    "task0_sha256": {
+      "design_gate.json": "c25391b18d8d5957b46d940c6eb608c7be29dbfc74635605bd7b33c3d44e2e4a",
+      "test_gate.py": "5d7226697e0d7cf4bb91feed64ad9ff1bb405641dc5e4acdc592bfd6a6cbf51c",
+      "verdict.py": "7e3685561cd4996a809c71a3c33f766b84936cd6b6a5bdd6ec71717cb1dea3c4"
+    }
+  },
+  "evidence": {
+    "complete_ir_interpolators_all_charges": false,
+    "controlled_width_volume_and_cutoff_limits": false,
+    "custody": true,
+    "dynamical_full_sm_bulk_and_boundary_gauging": false,
+    "finite_width_gauge_invariant_lepton_current": true,
+    "full_reduced_interacting_target_model": false,
+    "golterman_shamir_hypotheses_resolved": false,
+    "golterman_shamir_hypotheses_satisfied": false,
+    "link1_floor": true,
+    "literal_kinetic_gauge_and_quartics_conserve_onsite_lepton_number": true,
+    "paired_relativistic_continuum_spectrum": false,
+    "physical_wall_nonzero_lepton_index": true,
+    "positive_unitary_physical_space": false,
+    "primary_sources": true,
+    "single_chiral_sm_spectrum_and_complete_ir_interpolators": false,
+    "symmetry_unbroken_and_no_extra_ir_sector": false,
+    "target_has_no_anomaly_matching_remainder": true,
+    "triality_proton_ward_identity": true,
+    "weak_instanton_selection_reproduced": false,
+    "weak_unit_instanton_allowed_by_target": true,
+    "width_uniform_mirror_and_bulk_gaps_and_exponential_tunneling": false
+  },
+  "fabricated_proxy_spectrum_used": false,
+  "gate5_credit": "OPEN",
+  "golterman_shamir": {
+    "complete_target_interpolators": false,
+    "cusp_or_continuum_established": false,
+    "free_pair": true,
+    "physical_interacting_resolution": false
+  },
+  "lean": {
+    "axiom_free_declarations": [
+      "quarkHypercharge",
+      "leptonHypercharge",
+      "leptonQuarticCharge",
+      "unitWeakLeptonIndex",
+      "weakIndexAllowedByTriality",
+      "protonOneForbidden",
+      "protonTwoForbidden",
+      "wilsonCornerMassSeparation",
+      "gaussLinkCancellation"
+    ],
+    "imports": [
+      "Init"
+    ],
+    "rejected_live_mutations": [
+      "quarkHypercharge",
+      "leptonHypercharge",
+      "leptonQuarticCharge",
+      "unitWeakLeptonIndex",
+      "weakIndexAllowedByTriality",
+      "protonOneForbidden",
+      "protonTwoForbidden",
+      "wilsonCornerMassSeparation",
+      "gaussLinkCancellation"
+    ],
+    "scope": "Finite integer and Boolean statements. Ward matching and spectra are outside the proof.",
+    "version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+  },
+  "link1_floor": {
+    "baseline": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+    "common_M_GeV": "10219979/20000000000",
+    "common_c1": "2801/100",
+    "comparisons": {
+      "1e-10": {
+        "A1c_physical_b_GeV_inv_lower": "10830543678773542002947353091174127828756086926639139598743463/2993155353253689176481146537402947624255349848014848",
+        "A2d_raw_Mb": 2991706,
+        "A3g_raw_Mb": 7803746,
+        "A5_binding_tilde_b": "234817",
+        "A5_physical_b_GeV_inv": "410666392061000/929089",
+        "A5_raw_Mb": "4517330312671/20000000",
+        "m_IR_over_M": "1/10000000000"
+      },
+      "1e-6": {
+        "A1c_physical_b_GeV_inv_lower": "11946853894822936001759885823170322951499855081231263699460079/1532495540865888858358347027150309183618739122183602176",
+        "A2d_raw_Mb": 6444,
+        "A3g_raw_Mb": 16811,
+        "A5_binding_tilde_b": "504",
+        "A5_physical_b_GeV_inv": "1385111736000/1459997",
+        "A5_raw_Mb": "1211972769/2500000",
+        "m_IR_over_M": "1/1000000"
+      },
+      "H0_over_me": {
+        "A1c_physical_b_GeV_inv_lower": "6349235539246058515234109179958717938051955189057511735255251/162259276829213363391578010288128",
+        "A2d_raw_Mb": 32352662580064876080291995,
+        "A3g_raw_Mb": 84390605673628285723165963,
+        "A5_binding_tilde_b": "2539355299168082207482407",
+        "A5_physical_b_GeV_inv": "48851261482659745863842624294841000/10219979",
+        "A5_raw_Mb": "48851261482659745863842624294841/20000000",
+        "m_IR_over_M": "2245193/798435859375000000000000000000000000000000000"
+      }
+    },
+    "new_amplitude_matched": false,
+    "source_blobs": {
+      "A1c": {
+        "path": "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json",
+        "sha256": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8"
+      },
+      "A2d": {
+        "path": "exploratory/wave25_A2d_hh_flatspace_b4_corridor/results/stage_S4_ir_corridor.json",
+        "sha256": "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578"
+      },
+      "A3g": {
+        "path": "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/results/g2_bmax_corridor.json",
+        "sha256": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e"
+      },
+      "A5": {
+        "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json",
+        "sha256": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3"
+      },
+      "A5_scope": {
+        "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c4_results.json",
+        "sha256": "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0"
+      }
+    },
+    "status": {
+      "core_link_1_status": "PARTIAL",
+      "link1_full_pass_granted": false,
+      "link1_global_verdict": "LINK1-CONDITIONAL"
+    }
+  },
+  "link3_full_pass": false,
+  "link4_day0_pass": false,
+  "literal_quartic_target_wall": true,
+  "obstruction_assumptions": [
+    "At fixed finite slab width the full gauge-invariant lepton charge is onsite.",
+    "The prescribed flow comparison uses only background fields.",
+    "The physical target contains three SM families with standard lepton charges, including singlet neutrinos.",
+    "Weak unit instantons belong to the target.",
+    "The target has no lepton-charged extra sector, spontaneous breaking, or surviving anomaly inflow."
+  ],
+  "open_work": [
+    "Dynamical flowed or disk Hamiltonian with an independent unitarity proof.",
+    "Non-Abelian 3+1-dimensional interacting spectrum with all local interpolators and limit control.",
+    "Critical coupling and spontaneous symmetry breaking for the spatial SM model.",
+    "Physical gravity and proton-amplitude matching."
+  ],
+  "proton": {
+    "matched_coefficients": null,
+    "triality_preserving_symmetry_and_vacuum_forbid_both_coefficients": true,
+    "uv_proton_protection_credited_for_real_world": false
+  },
+  "remote_cloud_spend_usd": 0,
+  "scope": {
+    "gauge_spectrum": "Dynamical Z2, one periodic physical site, all transverse slices active.",
+    "quartics": "Spatial spinful gauge-invariant operators and exact charges.",
+    "wall_spectrum": "Free Wilson\u2013Dirac full 1D/3D Hamiltonian plus interacting finite twisted control."
+  },
+  "track": "W35-C1",
+  "tracked_cloud_runs": 0,
+  "verdict": "SCOPED_OBSTRUCTION_BULK_GAUGE_OR_DOUBLING_WALL"
+}
