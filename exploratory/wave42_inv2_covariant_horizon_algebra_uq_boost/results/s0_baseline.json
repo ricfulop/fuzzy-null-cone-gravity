@@ -1,0 +1,104 @@
+{
+  "b_exact": "5*sqrt(109)/7",
+  "b_exact_float": 7.45736179207896,
+  "baseline_b_abs_err": 0.0,
+  "convention": {
+    "note": "Paper II's (K_x, K_y) equal minus the standard components (rotation by pi about z); [K_x, K_y] + i L_z is unchanged by this map",
+    "paper2_basis_lx_ky_minus_i_kz_residual": 5.67659900149518,
+    "paper2_kxky_plus_i_lz_residual": 1.46549439250521e-14,
+    "standard_boost_closure_max_residual": 1.46549439250521e-14,
+    "standard_vector_relation_max_residual": 8.43769498715119e-15
+  },
+  "diag_exact_depth0": "50/7",
+  "diag_matches_50_over_7": true,
+  "exact_depth_profile_d_sq": {
+    "0": "2725/49",
+    "1": "2725/49",
+    "2": "2725/49",
+    "3": "1296/49",
+    "4": "0",
+    "5": "0",
+    "6": "0"
+  },
+  "exact_profile_matches_gate": true,
+  "float_profile": {
+    "j_hi": 6,
+    "rows": [
+      {
+        "block_23_opnorm": 7.14285714285714,
+        "ceiling": 9,
+        "depth": 0,
+        "lie_vs_identity_err": 8.88178419700125e-16,
+        "probe_diag": 7.14285714285714,
+        "probe_op": 7.45736179207896
+      },
+      {
+        "block_23_opnorm": 7.14285714285714,
+        "ceiling": 10,
+        "depth": 1,
+        "lie_vs_identity_err": 8.88178419700125e-16,
+        "probe_diag": 7.14285714285714,
+        "probe_op": 7.45736179207896
+      },
+      {
+        "block_23_opnorm": 7.14285714285714,
+        "ceiling": 11,
+        "depth": 2,
+        "lie_vs_identity_err": 8.88178419700125e-16,
+        "probe_diag": 7.14285714285714,
+        "probe_op": 7.45736179207896
+      },
+      {
+        "block_23_opnorm": 5.14285714285714,
+        "ceiling": 12,
+        "depth": 3,
+        "lie_vs_identity_err": 8.89096712220721e-16,
+        "probe_diag": 5.14285714285714,
+        "probe_op": 5.14285714285714
+      },
+      {
+        "block_23_opnorm": 0.0,
+        "ceiling": 13,
+        "depth": 4,
+        "lie_vs_identity_err": 4.03987433057547e-17,
+        "probe_diag": 0.0,
+        "probe_op": 0.0
+      },
+      {
+        "block_23_opnorm": 0.0,
+        "ceiling": 14,
+        "depth": 5,
+        "lie_vs_identity_err": 4.03987433057547e-17,
+        "probe_diag": 0.0,
+        "probe_op": 0.0
+      },
+      {
+        "block_23_opnorm": 0.0,
+        "ceiling": 15,
+        "depth": 6,
+        "lie_vs_identity_err": 4.03987433057547e-17,
+        "probe_diag": 0.0,
+        "probe_op": 0.0
+      }
+    ]
+  },
+  "intermediate_cost_contributions_exact": {
+    "12": "-2*I",
+    "13": "-36*I/7",
+    "6": "15*I/7"
+  },
+  "ir_single_shell": {
+    "defect_opnorm": 2.0,
+    "identity_err": 4.44089209850063e-16,
+    "pkp_norm": 0.0,
+    "shell": 2
+  },
+  "paper2_crosscheck": {
+    "generator_max_abs_diff": 0.0,
+    "paper2_block_23_defect_at_B9": 7.14285714285714,
+    "paper2_parent_interior_closure_err": 2.57232207336003e-13
+  },
+  "paper2_crosscheck_max_abs": 8.88178419700125e-16,
+  "paper2_crosscheck_note": "Paper II reports the (j1, j2) = (2, 3) block operator norm of D at B = 9, which is the diagonal value 50/7; the full ||D psi|| = 5 sqrt(109)/7 also counts the off-block components",
+  "stage": "s0_baseline"
+}
