@@ -1,0 +1,78 @@
+{
+  "track_id": "W40-D2",
+  "title": "Operation Thread the Needle: Constructive Breach Attempt on Escape Door D2 (Fakeon/Merlin/PT Unitary Quadratic Gravity + NLO ASQG Coupled to 48-Weyl SM)",
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "branch": "research/wave40-D2-escape-door-d2-fakeon-merlin-nlo-asqg-2026-12-07",
+  "allowed_verdicts": [
+    "CONSTRUCTIVE_DOOR_D2_BREACH",
+    "SCOPED_OBSTRUCTION_DOOR_D2_CLOSED",
+    "HOLD_EXACT_OPEN_GAP"
+  ],
+  "governance_invariants": {
+    "quarantined_non_ancestors": [
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+      "417c8bef2b3726c30a28f50eb7ae417347029945"
+    ],
+    "link1_global_verdict": "LINK1-CONDITIONAL",
+    "link1_full_pass": false,
+    "link3_full_pass": false,
+    "link4_day0_pass": false,
+    "gate5_credit": "OPEN",
+    "fabricated_proxy_spectrum_used": false,
+    "paper1_paper2_regulators_kept_distinct": true,
+    "refuted_w26_1_sha_prefix": "ab0ae252",
+    "refuted_w26_1_excluded": true,
+    "w26_1r_tag_if_mentioned": "W26-1R_UNAUDITED_CANDIDATE",
+    "remote_cloud_spend_usd": 0,
+    "tracked_cloud_runs": 0,
+    "local_single_threaded_cpu_only": true
+  },
+  "shared_sm48_baselines": {
+    "n_real_scalars": 4,
+    "n_weyl_fermions": 48,
+    "n_dirac_equivalents": 24,
+    "n_gauge_vectors": 12,
+    "c_weyl_48_exact": "73/30",
+    "a_euler_48_exact": "253/90",
+    "str_a0_48_exact": -68,
+    "str_k1_minimal_exact": "2/3",
+    "str_k1_conformal_exact": "0",
+    "a1c_pure_g2_slope_exact": "-3243/125",
+    "a1c_stelle_breach_ratio_sq_exact": "3243/250",
+    "ew_cc_overshoot_dex_min": 54.0,
+    "qcd_cc_overshoot_dex_min": 43.0,
+    "quartic_cc_overshoot_dex_min": 60.0
+  },
+  "scheme_criteria_keys": [
+    "clears_lorentzian_unitarity",
+    "clears_microcausality_and_interferometry",
+    "clears_curved_bg_and_stability",
+    "clears_dispersion_positivity_and_vertices",
+    "clears_sm48_subplanckian_uv_completion",
+    "clears_cc_catastrophe"
+  ],
+  "branch_a_schemes": [
+    "A1_anselmi_fakeon",
+    "A2_donoghue_menezes_merlin",
+    "A3_buoninfante_hidden_partner",
+    "A4_kuntz_pt_qg",
+    "A5_kumar_marto_dual_iho"
+  ],
+  "branch_b_schemes": [
+    "B1_lorentzian_nlo_asqg_sm48"
+  ],
+  "verification_floors": {
+    "min_lean_theorems": 10,
+    "min_lean_mutations_killed": 8,
+    "min_crosscheck_checks": 10,
+    "min_figures": 2,
+    "mpmath_min_dps": 60,
+    "pinned_wave25_files_required": 5
+  },
+  "decision_rules": {
+    "CONSTRUCTIVE_DOOR_D2_BREACH": "At least one explicit scheme in Branch A or Branch B clears all 6 scheme_criteria_keys simultaneously (including clears_cc_catastrophe).",
+    "SCOPED_OBSTRUCTION_DOOR_D2_CLOSED": "No scheme clears all 6 criteria, AND BOTH Branch A (every scheme in branch_a_schemes) AND Branch B (every scheme in branch_b_schemes) have verified parameter-space-wide obstructions with zero unclosed non-perturbative core-gravity open gaps.",
+    "HOLD_EXACT_OPEN_GAP": "No scheme clears all 6 criteria, and at least one branch retains an explicitly identified rigorous non-perturbative open theoretical gap (without a truncation-independent no-go theorem closing its core-gravity sector)."
+  }
+}

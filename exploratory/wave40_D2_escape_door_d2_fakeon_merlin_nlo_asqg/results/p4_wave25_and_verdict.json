@@ -1,0 +1,300 @@
+{
+  "pillar": "P4_wave25_and_verdict",
+  "wave25_live_replay": {
+    "pinned_files_verified_count": 5,
+    "pinned_files": {
+      "A5_c3": {
+        "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json",
+        "sha256": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3",
+        "bytes": 18081
+      },
+      "A5_c4": {
+        "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c4_results.json",
+        "sha256": "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0",
+        "bytes": 20950
+      },
+      "A1c_e3": {
+        "path": "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json",
+        "sha256": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8",
+        "bytes": 111917
+      },
+      "A2d_S4": {
+        "path": "exploratory/wave25_A2d_hh_flatspace_b4_corridor/results/stage_S4_ir_corridor.json",
+        "sha256": "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578",
+        "bytes": 24469
+      },
+      "A3g_g2": {
+        "path": "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/results/g2_bmax_corridor.json",
+        "sha256": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e",
+        "bytes": 6704
+      }
+    },
+    "aux_e2_pure_g2_file": {
+      "path": "exploratory/wave25_A1c_wgc_matrix_cert/results/e2_wgc_matrix_allspin.json",
+      "sha256": "9745acefe61c2fbc19466a56f21892b65e41ba447ee01ecc7b4c4aea2012dc7c",
+      "c1_eff_exact_rational": "3243/125"
+    },
+    "corridor_hierarchy_1e_m10": {
+      "A5_binding_b_tilde": 234817,
+      "A1c_wgc_limiting_b_tilde": 1849017.4396615562,
+      "A2d_hh_F_g3_b_tilde": 4904323,
+      "A3g_hpsi_b_tilde": 7803747,
+      "strict_order_holds": true
+    },
+    "assertions": {
+      "common_c1_eq_2801_over_100": true,
+      "common_M_primary_eq_me": true,
+      "a5_c3_certified": true,
+      "a5_c4_certified": true,
+      "a5_c4_mutations_30_of_30_killed": true,
+      "link1_global_verdict_is_conditional": true,
+      "link1_full_pass_granted_is_false": true,
+      "a1c_all_sm_inside_benchmarks": true,
+      "a1c_pure_g2_slope_eq_3243_over_125": true,
+      "a2d_continuous_amgm_verified": true,
+      "a3g_grade_verified_pass": true,
+      "corridor_hierarchy_strict_A5_lt_A1c_lt_A2d_lt_A3g": true
+    }
+  },
+  "git_and_task0_governance": {
+    "head_at_run": "1859b53ca971b7674f14c466be6c515f9199c4af",
+    "branch": "research/wave40-D2-escape-door-d2-fakeon-merlin-nlo-asqg-2026-12-07",
+    "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+    "baseline_is_ancestor": true,
+    "quarantine_checks": {
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9": {
+        "is_ancestor_exit_code": 1,
+        "non_ancestor_verified": true
+      },
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8": {
+        "is_ancestor_exit_code": 1,
+        "non_ancestor_verified": true
+      },
+      "417c8bef2b3726c30a28f50eb7ae417347029945": {
+        "is_ancestor_exit_code": 1,
+        "non_ancestor_verified": true
+      }
+    },
+    "quarantined_non_ancestors_verified": true,
+    "task0_freeze_commit": "1859b53ca971b7674f14c466be6c515f9199c4af",
+    "task0_git_diff_bytes": 0,
+    "task0_sha256_matches": {
+      "exploratory/wave40_D2_escape_door_d2_fakeon_merlin_nlo_asqg/design_gate.json": true,
+      "exploratory/wave40_D2_escape_door_d2_fakeon_merlin_nlo_asqg/verdict.py": true,
+      "exploratory/wave40_D2_escape_door_d2_fakeon_merlin_nlo_asqg/tests/conftest.py": true,
+      "exploratory/wave40_D2_escape_door_d2_fakeon_merlin_nlo_asqg/tests/test_gate.py": true
+    },
+    "task0_immutable_verified": true
+  },
+  "evidence_input": {
+    "governance": {
+      "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "quarantined_non_ancestors_verified": true,
+      "link1_global_verdict": "LINK1-CONDITIONAL",
+      "link1_full_pass": false,
+      "link3_full_pass": false,
+      "link4_day0_pass": false,
+      "gate5_credit": "OPEN",
+      "fabricated_proxy_spectrum_used": false,
+      "paper1_paper2_regulators_kept_distinct": true,
+      "refuted_w26_1_excluded": true,
+      "remote_cloud_spend_usd": 0,
+      "tracked_cloud_runs": 0
+    },
+    "verification": {
+      "wave25_pinned_files_verified": 5,
+      "crosscheck_passed": true,
+      "crosscheck_count": 15,
+      "lean_passed": true,
+      "lean_theorem_count": 16,
+      "lean_mutations_killed": 12,
+      "lean_mutations_total": 12
+    },
+    "schemes": {
+      "A1_anselmi_fakeon": {
+        "clears_lorentzian_unitarity": true,
+        "clears_microcausality_and_interferometry": false,
+        "clears_curved_bg_and_stability": false,
+        "clears_dispersion_positivity_and_vertices": false,
+        "clears_sm48_subplanckian_uv_completion": false,
+        "clears_cc_catastrophe": false,
+        "has_verified_param_space_non_cc_obstruction": true,
+        "has_rigorous_nonperturbative_open_gap": true
+      },
+      "A2_donoghue_menezes_merlin": {
+        "clears_lorentzian_unitarity": false,
+        "clears_microcausality_and_interferometry": false,
+        "clears_curved_bg_and_stability": false,
+        "clears_dispersion_positivity_and_vertices": false,
+        "clears_sm48_subplanckian_uv_completion": false,
+        "clears_cc_catastrophe": false,
+        "has_verified_param_space_non_cc_obstruction": true,
+        "has_rigorous_nonperturbative_open_gap": false
+      },
+      "A3_buoninfante_hidden_partner": {
+        "clears_lorentzian_unitarity": false,
+        "clears_microcausality_and_interferometry": false,
+        "clears_curved_bg_and_stability": false,
+        "clears_dispersion_positivity_and_vertices": false,
+        "clears_sm48_subplanckian_uv_completion": false,
+        "clears_cc_catastrophe": false,
+        "has_verified_param_space_non_cc_obstruction": true,
+        "has_rigorous_nonperturbative_open_gap": true
+      },
+      "A4_kuntz_pt_qg": {
+        "clears_lorentzian_unitarity": false,
+        "clears_microcausality_and_interferometry": false,
+        "clears_curved_bg_and_stability": false,
+        "clears_dispersion_positivity_and_vertices": false,
+        "clears_sm48_subplanckian_uv_completion": false,
+        "clears_cc_catastrophe": false,
+        "has_verified_param_space_non_cc_obstruction": true,
+        "has_rigorous_nonperturbative_open_gap": true
+      },
+      "A5_kumar_marto_dual_iho": {
+        "clears_lorentzian_unitarity": false,
+        "clears_microcausality_and_interferometry": false,
+        "clears_curved_bg_and_stability": false,
+        "clears_dispersion_positivity_and_vertices": false,
+        "clears_sm48_subplanckian_uv_completion": false,
+        "clears_cc_catastrophe": false,
+        "has_verified_param_space_non_cc_obstruction": true,
+        "has_rigorous_nonperturbative_open_gap": false
+      },
+      "B1_lorentzian_nlo_asqg_sm48": {
+        "clears_lorentzian_unitarity": false,
+        "clears_microcausality_and_interferometry": false,
+        "clears_curved_bg_and_stability": false,
+        "clears_dispersion_positivity_and_vertices": false,
+        "clears_sm48_subplanckian_uv_completion": false,
+        "clears_cc_catastrophe": false,
+        "has_verified_param_space_non_cc_obstruction": false,
+        "has_rigorous_nonperturbative_open_gap": true
+      }
+    }
+  },
+  "frozen_verdict_output": {
+    "track_id": "W40-D2",
+    "verdict": "HOLD_EXACT_OPEN_GAP",
+    "integrity_passed": true,
+    "integrity_failures": [],
+    "breaching_schemes": [],
+    "branch_a_all_obstructed": true,
+    "branch_b_all_obstructed": false,
+    "all_cc_obstructed": true,
+    "unclosed_open_gap_schemes": [
+      "B1_lorentzian_nlo_asqg_sm48"
+    ],
+    "branch_a_summary": [
+      {
+        "scheme": "A1_anselmi_fakeon",
+        "criteria": {
+          "clears_lorentzian_unitarity": true,
+          "clears_microcausality_and_interferometry": false,
+          "clears_curved_bg_and_stability": false,
+          "clears_dispersion_positivity_and_vertices": false,
+          "clears_sm48_subplanckian_uv_completion": false,
+          "clears_cc_catastrophe": false
+        },
+        "clears_all_6": false,
+        "clears_non_cc_5": false,
+        "has_verified_param_space_non_cc_obstruction": true,
+        "has_rigorous_nonperturbative_open_gap": true,
+        "effective_unclosed_open_gap": false,
+        "cc_obstructed": true
+      },
+      {
+        "scheme": "A2_donoghue_menezes_merlin",
+        "criteria": {
+          "clears_lorentzian_unitarity": false,
+          "clears_microcausality_and_interferometry": false,
+          "clears_curved_bg_and_stability": false,
+          "clears_dispersion_positivity_and_vertices": false,
+          "clears_sm48_subplanckian_uv_completion": false,
+          "clears_cc_catastrophe": false
+        },
+        "clears_all_6": false,
+        "clears_non_cc_5": false,
+        "has_verified_param_space_non_cc_obstruction": true,
+        "has_rigorous_nonperturbative_open_gap": false,
+        "effective_unclosed_open_gap": false,
+        "cc_obstructed": true
+      },
+      {
+        "scheme": "A3_buoninfante_hidden_partner",
+        "criteria": {
+          "clears_lorentzian_unitarity": false,
+          "clears_microcausality_and_interferometry": false,
+          "clears_curved_bg_and_stability": false,
+          "clears_dispersion_positivity_and_vertices": false,
+          "clears_sm48_subplanckian_uv_completion": false,
+          "clears_cc_catastrophe": false
+        },
+        "clears_all_6": false,
+        "clears_non_cc_5": false,
+        "has_verified_param_space_non_cc_obstruction": true,
+        "has_rigorous_nonperturbative_open_gap": true,
+        "effective_unclosed_open_gap": false,
+        "cc_obstructed": true
+      },
+      {
+        "scheme": "A4_kuntz_pt_qg",
+        "criteria": {
+          "clears_lorentzian_unitarity": false,
+          "clears_microcausality_and_interferometry": false,
+          "clears_curved_bg_and_stability": false,
+          "clears_dispersion_positivity_and_vertices": false,
+          "clears_sm48_subplanckian_uv_completion": false,
+          "clears_cc_catastrophe": false
+        },
+        "clears_all_6": false,
+        "clears_non_cc_5": false,
+        "has_verified_param_space_non_cc_obstruction": true,
+        "has_rigorous_nonperturbative_open_gap": true,
+        "effective_unclosed_open_gap": false,
+        "cc_obstructed": true
+      },
+      {
+        "scheme": "A5_kumar_marto_dual_iho",
+        "criteria": {
+          "clears_lorentzian_unitarity": false,
+          "clears_microcausality_and_interferometry": false,
+          "clears_curved_bg_and_stability": false,
+          "clears_dispersion_positivity_and_vertices": false,
+          "clears_sm48_subplanckian_uv_completion": false,
+          "clears_cc_catastrophe": false
+        },
+        "clears_all_6": false,
+        "clears_non_cc_5": false,
+        "has_verified_param_space_non_cc_obstruction": true,
+        "has_rigorous_nonperturbative_open_gap": false,
+        "effective_unclosed_open_gap": false,
+        "cc_obstructed": true
+      }
+    ],
+    "branch_b_summary": [
+      {
+        "scheme": "B1_lorentzian_nlo_asqg_sm48",
+        "criteria": {
+          "clears_lorentzian_unitarity": false,
+          "clears_microcausality_and_interferometry": false,
+          "clears_curved_bg_and_stability": false,
+          "clears_dispersion_positivity_and_vertices": false,
+          "clears_sm48_subplanckian_uv_completion": false,
+          "clears_cc_catastrophe": false
+        },
+        "clears_all_6": false,
+        "clears_non_cc_5": false,
+        "has_verified_param_space_non_cc_obstruction": false,
+        "has_rigorous_nonperturbative_open_gap": true,
+        "effective_unclosed_open_gap": true,
+        "cc_obstructed": true
+      }
+    ]
+  },
+  "exact_open_theoretical_gaps_branch_b": [
+    "G1_unified_lorentzian_nlo_frg_sm48: No unified self-consistent Lorentzian NLO FRG flow at 2-loop spin-2 + exact 48-Weyl SM with vertex self-feedback (2610.29717) and nonzero cosmological constant lambda_* != 0 has yet been solved.",
+    "G2_gauge_invariant_lorentzian_2to2_smatrix: Resolving the exact de Donder gauge-positivity clash (2405.08862 requires beta_h <= -1 while 2507.22169/2606.19321 Lorentzian spectral positivity requires harmonic beta_h = +1) requires a gauge-invariant non-perturbative 2->2 Lorentzian gravitational scattering amplitude tested against the Haring-Zhiboedov (2410.21499) eikonal double-trace sum rule and Wave 25 smeared dispersive bounds.",
+    "G3_gate5_cc_and_ew_qcd_screening: Even if G1 and G2 close, ASQG leaves the cosmological constant UV-relevant (Re theta_Lambda in [1.62, 3.60], amplifying UV perturbations by 97-217 dex from M_P to H_0) with 0.00 dex dynamical EW (+54.67 dex) / QCD (+43.80 dex) vacuum-energy screening (Gate 5 = OPEN)."
+  ]
+}
