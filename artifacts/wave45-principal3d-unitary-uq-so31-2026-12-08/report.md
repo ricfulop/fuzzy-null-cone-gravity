@@ -278,7 +278,7 @@ nu^c. Each component carries a multiplicity, 6Y and 3(B - L). The table:
 - cancels every abelian, mixed and non-abelian sum (`common.py:901-911`, `s3_chirality_sewing_area.py:112-128`);
 - matches the W42-INV1 field charges (`sources.json`);
 - matches the Lean `family` list. Lean proves eleven anomaly sums zero, 48 components and four doublets per family
-  (`lean/Wave45Principal3D.lean:972-984`).
+  (`lean/Wave45Principal3D.lean:955-984`).
 
 ### Sewing with the outgoing Koszul sign
 
@@ -315,7 +315,7 @@ JSON.
 - **Norm.**
   - The norm is v^T G v = (delta^4 - 3 delta^2 + 1)/(delta^2 - 1) = [5]_q/[3]_q.
   - With y = delta^2 - 4 this equals (y^2 + 5y + 5)/(y + 3), which is positive for y >= 0. Lean proves this as
-    `charged_y_shift` and `charged_norm_pos` (`lean/Wave45Principal3D.lean:887-902`).
+    `charged_y_shift` and `charged_norm_pos` (`lean/Wave45Principal3D.lean:881-902`).
   - P3D-A: 1.70468 at p = 34, falling to 1.6666668 at p = 16386, with relative error at most 1.5e-15 against
     mpmath.
   - P3D-B: exactly 5/3 (Lean `charged_norm_q1`).
@@ -346,7 +346,8 @@ The work is done in `s4_theorem_a.py:26-134` with `common.py:860-894`.
 **The identity.** For each boost K_a and transverse rotation L_b (b != a), set Y = -i[L_b, K_a] and
 D = [K_a, Y] + i L_b. For every state rho with [rho, K_a] = 0, Tr(rho L_b D) = i (Tr rho Y^2 + Tr rho L_b^2). By
 Cauchy-Schwarz this gives ||D||_rho >= ||L_b||_rho. Lean proves the identity as `theorem_A`
-(`lean/Wave45Principal3D.lean:632-662`), and all six (a, b) instances as `theorem_A_zx` ... `theorem_A_yz`.
+(`lean/Wave45Principal3D.lean:632-662`), and all six (a, b) instances as `theorem_A_zx` ... `theorem_A_yz`
+(`lean/Wave45Principal3D.lean:730-751`).
 
 **Instances.** Each design has 360 instances:
 - f and g on single-particle truncations, with the Bisognano-Wichmann state exp(-2 pi K_a)/Z and the trace state;
