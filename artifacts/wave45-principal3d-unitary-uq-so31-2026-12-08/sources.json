@@ -1,0 +1,76 @@
+{
+  "note": "No paper folder was read or edited. Every prior-lane file listed was read only; its digest is the SHA-256 of the file at the baseline commit 3241bf0a5cd758179e5495d98673a57e67ecb6e3 (identical to the working tree). Standard results are used as definitions and are not attributed to any new reading in this lane.",
+  "paper_files_read": [],
+  "prior_tracks_read_only": [
+    {
+      "files_read": {
+        "README.md": "0857977f575f63061c8bbb0a9d62d2d3c6bfa17dcdbe02a1e86bbbbb99f5525e",
+        "common.py": "8a7f18fbf3a37c240d7d5b0a9997c5643f2ff14464a081ba6f4f909c56a49cba",
+        "conftest.py": "5f6e9b6f0f6c8461a02e2d9e5f5dd4ac363f8f366b8fabc55c0d242c3f9421ef",
+        "decisions.tsv": "7634f462045f24f92a3970ff6e414bc55f0a914b58f4387b8451a10361f1767d",
+        "design_gate.json": "f048c2df8f1208465ec1103577cbe5339f6c91f73cdcb4c6f608ea2bea81f6a8",
+        "freeze_record.json": "6dc3342ab975b028ddc9d8b2418f3bffa58f221b5538552fad212964b720cf6e",
+        "lean/Wave44Lorentz3D.lean": "64cbe50e0d24d0fea45b8c3280f4e2f1e9dccb788151027174716aebd6f4a5fe",
+        "lean_verify.py": "91d124506658692813a2bffb718e9c34e4c8399b78dd763735114ca7b1d6abd5",
+        "report.md": "682e31f78c4665e583e3e844856c4df78daa9b30cad7813080043c04f7069cfb",
+        "reproduce.py": "87df8a6b496c74ff40047bd0a7ffda7d2d4bfd6c7ad8049b6d9cb9b43bea5693",
+        "results/s2_unitarity.json": "cbe11bd9a6489886dbf0e82075242bc8dc34a2d583df9c308fe07d3b9f83083e",
+        "s3_chirality_sewing_area.py": "4e2d70d6ef4a1dedb08cc404f35e1c5d39306ca83bce98c27a78ca41c74d4e82",
+        "s5_summary.py": "75e96b3d4fe3a6e58692da8fe613300dbec751e6576e167813b1b8a251eea074",
+        "sources.json": "1bbb7df0295177d1277f2b9bc547f3692724a696eaba26745193e31166c15664",
+        "test_gate.py": "bdba418a965d3310466787a4221ff66f59b73308b333d10bf887609050eb8cad",
+        "test_hygiene.py": "023f6d6649bf1a215261ed82083cc918cdc41be96025d2ce9aed17ec8ea1be6f",
+        "test_lean.py": "1f6462a02722d557e70fc82ca800f7761ffa0ad829ac2799574c072b0ff2d2e5",
+        "verdict.py": "f098bdb5830363392133a323a5972a2dc872aaf235d5a5fc0f2a6f4068bae74c"
+      },
+      "final_commit": "7cfe1e8b8b030c24ad6dd0c113251724fd82aec7",
+      "name": "W44-LORENTZ3D six-generator 3+1D U_q(so(3,1)) with Koszul-graded chiral matter",
+      "path": "exploratory/wave44_lorentz3d_uq_so31_chiral_matter",
+      "task0_commit": "b010ac5132db8516928dff36324feb5bd962b2b6",
+      "used_for": "the escaped obstruction and the conventions: the q-Lorentz Hopf *-algebra U_q(sl2)_A (x) U_q(sl2)_B with L_i = A_i + B_i, K_i = -i(A_i - B_i), the factor-exchanging star, the symmetric Drinfeld-Jimbo coproduct and the factorwise R-matrix; the finite-module weight-shift no-go and its p-independent IR floor 1, 4, 5, 8 (results/s2_unitarity.json, reproduced exactly in S0); the 15-commutator bookkeeping, Theorem A, the KMS residual and the 48-component anomaly table; the area model with two chiral corner sectors (s3_chirality_sewing_area.py); the Lean QLorentz block (copied into lean/Wave45Principal3D.lean section 2); deliverable, reproduction, figure and test conventions"
+    },
+    {
+      "files_read": {
+        "design_gate.json": "b537ecae00de5bf27b805c5b821bfef93f108dd75378b40c0593ff2c18e1544a",
+        "evidence/sewing.json": "962ac5a664ef6efa3f5745f7b627f08ca80b0a7be5688c5c207668e571e8ff50",
+        "report.md": "c8ab05d05da47d4525fda61254d2c4987243735c66089ae7cdbeba603d306a88",
+        "sewing.py": "a284cdbc67082467afcc040fc79296df4f55da5d32ddb75b89943332019e059c",
+        "verdict.py": "4d33f9e864c6cfa1c925ea8e962fef75e6e4ec8b18e1a33ec2e0b6212114d16e"
+      },
+      "final_commit": "6be27ad9d5a193560eda0a7e3a891e45d6aba97f",
+      "name": "W44 audit X-FUSIONB of the W43 Hopf q-Lorentz chiral lane",
+      "path": "exploratory/wave44_audit_x_fusionb_hopf_qlorentz_chiral",
+      "task0_commit": "7e73c59fe9e6e1ab79514e9f1b9cd7f115972f38",
+      "used_for": "link-state sewing conventions (standard modules with t through-lines, Jones-Wenzl P_4 graviton puncture, loop value -delta for the Fermi corner) and the charged two-through-line gff amendment: rank 1, norm (d^4 - 3 d^2 + 1)/(d^2 - 1) = [5]_q/[3]_q, one ghost under the inherited reversal sign and none under the outgoing sign (evidence/sewing.json at p in {7, 8, 9, 34}, reproduced exactly in S0)"
+    },
+    {
+      "files_read": {
+        "report.md": "b3f26f77fadeade416ebfad9341cac96c5b83301b804bc1843dbb0a7eeb9c161"
+      },
+      "final_commit": "cc7ae4d936ea8b744a51c3aca55743b2ed8f1317",
+      "name": "W43-FUSION-B 2+1D U_q(su(1,1)) multi-particle Hopf spacetime with Koszul-graded chiral matter",
+      "path": "exploratory/wave43_fusion_b_multiparticle_qlorentz_chiral_matter",
+      "task0_commit": "4de67bcbf5b4270e329fe3649d4c89f56d94ad34",
+      "used_for": "the area model statement S_tot = log(singlet paths of N_cell spin-1/2 punctures) + 48 N_cell log 2 - log 2 + log dim(physical two-graviton sector) (report.md lines 149-150), checked against the W44 implementation that this lane reuses; no W43 code is executed"
+    },
+    {
+      "files_read": {
+        "algebra.py": "853118df6e14d1640ca72352d2f2c3f4f7d998dcc8f658a7331809c6564ddb13"
+      },
+      "final_commit": "f159fb345e431e90adbe01d18fabfbcd9ffb16f7",
+      "name": "W42-INV1 instanton-safe 48-Weyl chiral matter",
+      "path": "exploratory/wave42_inv1_instanton_safe_chiral_smg",
+      "task0_commit": "010e038ae835447b7594fe9efb8137da15f15f8f",
+      "used_for": "matter content only: FIELD_CHARGES (algebra.py lines 41-42, 6Y, 3B and L per field) agree with the (6Y, 3(B - L)) table of common.py SM16 and of the Lean family list; no code from that lane is executed and no INV-1 dynamics is used"
+    }
+  ],
+  "standard_background_not_reread": [
+    "unitary principal series of SL(2, C) in the Gel'fand-Naimark parametrization (k0, c = i rho) with K-types j = |k0|, |k0| + 1, ... (M. A. Naimark, Linear Representations of the Lorentz Group, Pergamon 1964; I. M. Gel'fand, R. A. Minlos and Z. Ya. Shapiro, Representations of the Rotation and Lorentz Groups and their Applications, Pergamon 1963)",
+    "deforming maps from classical to quantum generators (T. L. Curtright and C. K. Zachos, Phys. Lett. B 243 (1990) 237)",
+    "Drinfeld-Jimbo quantum enveloping algebra U_q(sl_2), its coproduct and universal R-matrix (V. G. Drinfeld, ICM 1986; M. Jimbo, Lett. Math. Phys. 10 (1985) 63)",
+    "quantum Lorentz group of Podles and Woronowicz, named only to state that design A is not that construction (P. Podles and S. L. Woronowicz, Commun. Math. Phys. 130 (1990) 381)",
+    "Temperley-Lieb standard modules, Gram determinants and Jones-Wenzl projectors (H. Wenzl, C. R. Math. Rep. Acad. Sci. Canada 9 (1987) 5)",
+    "Bisognano-Wichmann modular structure of the Rindler wedge (J. J. Bisognano and E. H. Wichmann, J. Math. Phys. 16 (1975) 985)",
+    "Koszul sign rule for graded tensor products; ballot and Catalan numbers"
+  ]
+}
