@@ -1,0 +1,1443 @@
+{
+ "audited_commit": "6578ac8c9a83c7c8027b67e0bb4f1df08a04161e",
+ "comparison": {
+  "gg_pm": {
+   "audit_source": "stress tensor",
+   "audit_structure": [
+    0,
+    0,
+    4
+   ],
+   "ratio_spread": 2.5091040356528538e-14,
+   "w45_exponents_s_t_u": [
+    0.0,
+    0.0,
+    4.0
+   ]
+  },
+  "gg_pp": {
+   "audit_source": "stress tensor",
+   "audit_structure": [
+    4,
+    0,
+    0
+   ],
+   "ratio_spread": 5.10702591327572e-15,
+   "w45_exponents_s_t_u": [
+    4.0,
+    0.0,
+    0.0
+   ]
+  },
+  "gg_to_psi_pm": {
+   "audit_source": "stress tensor and counting",
+   "audit_structure": [
+    0,
+    1.5,
+    2.5
+   ],
+   "ratio_spread": 1772.9482332157233,
+   "w45_exponents_s_t_u": [
+    0.0,
+    0.5,
+    3.5
+   ]
+  },
+  "gpsi_12": {
+   "audit_source": "stress tensor and counting",
+   "audit_structure": [
+    2.5,
+    0,
+    1.5
+   ],
+   "ratio_spread": 42.25505652741262,
+   "w45_exponents_s_t_u": [
+    1.5,
+    0.0,
+    2.5
+   ]
+  },
+  "gpsi_32": {
+   "audit_source": "stress tensor and counting",
+   "audit_structure": [
+    1.5,
+    0,
+    2.5
+   ],
+   "ratio_spread": 42.255056527412606,
+   "w45_exponents_s_t_u": [
+    0.5,
+    0.0,
+    3.5
+   ]
+  },
+  "hg_pm": {
+   "audit_source": "little-group counting",
+   "audit_structure": [
+    1,
+    0,
+    3
+   ],
+   "ratio_spread": 4.440892098500626e-16,
+   "w45_exponents_s_t_u": [
+    1.0,
+    0.0,
+    3.0
+   ]
+  },
+  "hg_pp": {
+   "audit_source": "little-group counting",
+   "audit_structure": [
+    3,
+    0,
+    1
+   ],
+   "ratio_spread": 4.440892098500626e-16,
+   "w45_exponents_s_t_u": [
+    3.0,
+    0.0,
+    1.0
+   ]
+  },
+  "hh_pm": {
+   "audit_source": "little-group counting",
+   "audit_structure": [
+    0,
+    0,
+    4
+   ],
+   "ratio_spread": 4.440892098500626e-16,
+   "w45_exponents_s_t_u": [
+    0.0,
+    0.0,
+    4.0
+   ]
+  },
+  "hh_pp": {
+   "audit_source": "little-group counting",
+   "audit_structure": [
+    4,
+    0,
+    0
+   ],
+   "ratio_spread": 4.440892098500626e-16,
+   "w45_exponents_s_t_u": [
+    4.0,
+    0.0,
+    0.0
+   ]
+  },
+  "hh_to_gg_pm": {
+   "audit_source": "little-group counting",
+   "audit_structure": [
+    0,
+    1,
+    3
+   ],
+   "ratio_spread": 4.440892098500626e-16,
+   "w45_exponents_s_t_u": [
+    0.0,
+    1.0,
+    3.0
+   ]
+  },
+  "hh_to_psi_pm": {
+   "audit_source": "little-group counting",
+   "audit_structure": [
+    0,
+    1.5,
+    2.5
+   ],
+   "ratio_spread": 4.440892098500626e-16,
+   "w45_exponents_s_t_u": [
+    0.0,
+    1.5,
+    2.5
+   ]
+  },
+  "hpsi_32": {
+   "audit_source": "little-group counting",
+   "audit_structure": [
+    2.5,
+    0,
+    1.5
+   ],
+   "ratio_spread": 4.440892098500626e-16,
+   "w45_exponents_s_t_u": [
+    2.5,
+    0.0,
+    1.5
+   ]
+  },
+  "hpsi_52": {
+   "audit_source": "little-group counting",
+   "audit_structure": [
+    1.5,
+    0,
+    2.5
+   ],
+   "ratio_spread": 4.440892098500626e-16,
+   "w45_exponents_s_t_u": [
+    1.5,
+    0.0,
+    2.5
+   ]
+  },
+  "psipsi_pm": {
+   "audit_source": "stress tensor",
+   "audit_structure": "u^2 |u^2 - (3/2) s t|",
+   "ratio_spread": 2774.615863818724,
+   "w45_exponents_s_t_u": [
+    0.0,
+    0.0,
+    4.0
+   ]
+  },
+  "psipsi_pp": {
+   "audit_source": "stress tensor",
+   "audit_structure": "s^2 |s^2 - (3/2) t u|",
+   "ratio_spread": 0.5469812389470661,
+   "w45_exponents_s_t_u": [
+    4.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "crossing_pairs_repaired": {
+  "gpsi_12<->gpsi_32": {
+   "crossed_exponents_of_first": [
+    1.5,
+    0,
+    2.5
+   ],
+   "exact_pair": true,
+   "max_rel_mismatch_at_audit_points": 0.0,
+   "second": [
+    1.5,
+    0,
+    2.5
+   ]
+  },
+  "hpsi_32<->hpsi_52": {
+   "crossed_exponents_of_first": [
+    1.5,
+    0.0,
+    2.5
+   ],
+   "exact_pair": true,
+   "max_rel_mismatch_at_audit_points": 0.0,
+   "second": [
+    1.5,
+    0.0,
+    2.5
+   ]
+  }
+ },
+ "crossing_pairs_w45": {
+  "gpsi_12<->gpsi_32": {
+   "crossed_exponents_of_first": [
+    2.5,
+    0.0,
+    1.5
+   ],
+   "exact_pair": false,
+   "max_rel_mismatch_at_audit_points": 1869.9999151896595,
+   "second": [
+    0.5,
+    0.0,
+    3.5
+   ]
+  },
+  "hpsi_32<->hpsi_52": {
+   "crossed_exponents_of_first": [
+    1.5,
+    0.0,
+    2.5
+   ],
+   "exact_pair": true,
+   "max_rel_mismatch_at_audit_points": 0.0,
+   "second": [
+    1.5,
+    0.0,
+    2.5
+   ]
+  }
+ },
+ "fermion_crossing_prefactor_trigger": true,
+ "little_group_counting": {
+  "gg_to_psi_pm": {
+   "N_exponents_s_t_u": [
+    0.0,
+    0.5,
+    1.5
+   ],
+   "all_incoming_helicities": [
+    1,
+    -1,
+    -0.5,
+    0.5
+   ],
+   "allowed_poles": "s only",
+   "expected_prefactor_exponents": [
+    0,
+    1.5,
+    2.5
+   ],
+   "max_log_residual": 5.551115123125783e-15,
+   "measured_helicity_weights": [
+    1.0,
+    -1.0,
+    -0.5,
+    0.5
+   ],
+   "numerator": "<2|3|1] <23> [14] / s",
+   "prefactor_exponents_from_N": [
+    0.0,
+    1.5,
+    2.5
+   ],
+   "prefactor_matches_expected": true,
+   "weights_match": true
+  },
+  "gpsi_12": {
+   "N_exponents_s_t_u": [
+    1.5,
+    0.0,
+    0.5
+   ],
+   "all_incoming_helicities": [
+    1,
+    0.5,
+    -1,
+    -0.5
+   ],
+   "allowed_poles": "t only",
+   "expected_prefactor_exponents": [
+    2.5,
+    0,
+    1.5
+   ],
+   "max_log_residual": 5.10702591327572e-15,
+   "measured_helicity_weights": [
+    1.0,
+    0.5,
+    -1.0,
+    -0.5
+   ],
+   "numerator": "<3|2|1] <34> [12] / t",
+   "prefactor_exponents_from_N": [
+    2.5,
+    0.0,
+    1.5
+   ],
+   "prefactor_matches_expected": true,
+   "weights_match": true
+  },
+  "gpsi_32": {
+   "N_exponents_s_t_u": [
+    0.5,
+    0.0,
+    1.5
+   ],
+   "all_incoming_helicities": [
+    1,
+    -0.5,
+    -1,
+    0.5
+   ],
+   "allowed_poles": "t only",
+   "expected_prefactor_exponents": [
+    1.5,
+    0,
+    2.5
+   ],
+   "max_log_residual": 4.884981308350689e-15,
+   "measured_helicity_weights": [
+    1.0,
+    -0.5,
+    -1.0,
+    0.5
+   ],
+   "numerator": "<3|4|1] <32> [14] / t",
+   "prefactor_exponents_from_N": [
+    1.5,
+    0.0,
+    2.5
+   ],
+   "prefactor_matches_expected": true,
+   "weights_match": true
+  },
+  "hg_pm": {
+   "N_exponents_s_t_u": [
+    1.0,
+    0.0,
+    3.0
+   ],
+   "all_incoming_helicities": [
+    2,
+    -1,
+    -2,
+    1
+   ],
+   "allowed_poles": "s, t, u",
+   "expected_prefactor_exponents": [
+    1,
+    0,
+    3
+   ],
+   "max_log_residual": 9.769962616701378e-15,
+   "measured_helicity_weights": [
+    2.0,
+    -1.0,
+    -2.0,
+    1.0
+   ],
+   "numerator": "<3|4|1]^2 <32>^2 [14]^2 / (s t u)",
+   "prefactor_exponents_from_N": [
+    1.0,
+    0.0,
+    3.0
+   ],
+   "prefactor_matches_expected": true,
+   "weights_match": true
+  },
+  "hg_pp": {
+   "N_exponents_s_t_u": [
+    3.0,
+    0.0,
+    1.0
+   ],
+   "all_incoming_helicities": [
+    2,
+    1,
+    -2,
+    -1
+   ],
+   "allowed_poles": "s, t, u",
+   "expected_prefactor_exponents": [
+    3,
+    0,
+    1
+   ],
+   "max_log_residual": 1.3322676295501878e-14,
+   "measured_helicity_weights": [
+    2.0,
+    1.0,
+    -2.0,
+    -1.0
+   ],
+   "numerator": "<3|2|1]^2 <34>^2 [12]^2 / (s t u)",
+   "prefactor_exponents_from_N": [
+    3.0,
+    0.0,
+    1.0
+   ],
+   "prefactor_matches_expected": true,
+   "weights_match": true
+  },
+  "hh_pm": {
+   "N_exponents_s_t_u": [
+    0.0,
+    0.0,
+    4.0
+   ],
+   "all_incoming_helicities": [
+    2,
+    -2,
+    -2,
+    2
+   ],
+   "allowed_poles": "s, t",
+   "expected_prefactor_exponents": [
+    0,
+    0,
+    4
+   ],
+   "max_log_residual": 1.687538997430238e-14,
+   "measured_helicity_weights": [
+    2.0,
+    -2.0,
+    -2.0,
+    2.0
+   ],
+   "numerator": "[14]^4 <23>^4 / (s t u)",
+   "prefactor_exponents_from_N": [
+    0.0,
+    0.0,
+    4.0
+   ],
+   "prefactor_matches_expected": true,
+   "weights_match": true
+  },
+  "hh_pp": {
+   "N_exponents_s_t_u": [
+    4.0,
+    0.0,
+    0.0
+   ],
+   "all_incoming_helicities": [
+    2,
+    2,
+    -2,
+    -2
+   ],
+   "allowed_poles": "t, u",
+   "expected_prefactor_exponents": [
+    4,
+    0,
+    0
+   ],
+   "max_log_residual": 1.509903313490213e-14,
+   "measured_helicity_weights": [
+    2.0,
+    2.0,
+    -2.0,
+    -2.0
+   ],
+   "numerator": "[12]^4 <34>^4 / (s t u)",
+   "prefactor_exponents_from_N": [
+    4.0,
+    0.0,
+    0.0
+   ],
+   "prefactor_matches_expected": true,
+   "weights_match": true
+  },
+  "hh_to_gg_pm": {
+   "N_exponents_s_t_u": [
+    0.0,
+    1.0,
+    3.0
+   ],
+   "all_incoming_helicities": [
+    2,
+    -2,
+    -1,
+    1
+   ],
+   "allowed_poles": "s, t, u",
+   "expected_prefactor_exponents": [
+    0,
+    1,
+    3
+   ],
+   "max_log_residual": 1.199040866595169e-14,
+   "measured_helicity_weights": [
+    2.0,
+    -2.0,
+    -1.0,
+    1.0
+   ],
+   "numerator": "<2|3|1]^2 <23>^2 [14]^2 / (s t u)",
+   "prefactor_exponents_from_N": [
+    0.0,
+    1.0,
+    3.0
+   ],
+   "prefactor_matches_expected": true,
+   "weights_match": true
+  },
+  "hh_to_psi_pm": {
+   "N_exponents_s_t_u": [
+    0.0,
+    1.5,
+    2.5
+   ],
+   "all_incoming_helicities": [
+    2,
+    -2,
+    -0.5,
+    0.5
+   ],
+   "allowed_poles": "s, t (fermion), u (fermion)",
+   "expected_prefactor_exponents": [
+    0,
+    1.5,
+    2.5
+   ],
+   "max_log_residual": 9.381384558082573e-15,
+   "measured_helicity_weights": [
+    2.0,
+    -2.0,
+    -0.5,
+    0.5
+   ],
+   "numerator": "<2|3|1]^3 <23> [14] / (s t u)",
+   "prefactor_exponents_from_N": [
+    0.0,
+    1.5,
+    2.5
+   ],
+   "prefactor_matches_expected": true,
+   "weights_match": true
+  },
+  "hpsi_32": {
+   "N_exponents_s_t_u": [
+    2.5,
+    0.0,
+    1.5
+   ],
+   "all_incoming_helicities": [
+    2,
+    0.5,
+    -2,
+    -0.5
+   ],
+   "allowed_poles": "s (fermion), t, u (fermion)",
+   "expected_prefactor_exponents": [
+    2.5,
+    0,
+    1.5
+   ],
+   "max_log_residual": 1.0658141036401503e-14,
+   "measured_helicity_weights": [
+    2.0,
+    0.5,
+    -2.0,
+    -0.5
+   ],
+   "numerator": "<3|2|1]^3 <34> [12] / (s t u)",
+   "prefactor_exponents_from_N": [
+    2.5,
+    0.0,
+    1.5
+   ],
+   "prefactor_matches_expected": true,
+   "weights_match": true
+  },
+  "hpsi_52": {
+   "N_exponents_s_t_u": [
+    1.5,
+    0.0,
+    2.5
+   ],
+   "all_incoming_helicities": [
+    2,
+    -0.5,
+    -2,
+    0.5
+   ],
+   "allowed_poles": "s (fermion), t, u (fermion)",
+   "expected_prefactor_exponents": [
+    1.5,
+    0,
+    2.5
+   ],
+   "max_log_residual": 1.3322676295501878e-14,
+   "measured_helicity_weights": [
+    2.0,
+    -0.5,
+    -2.0,
+    0.5
+   ],
+   "numerator": "<3|4|1]^3 <32> [14] / (s t u)",
+   "prefactor_exponents_from_N": [
+    1.5,
+    0.0,
+    2.5
+   ],
+   "prefactor_matches_expected": true,
+   "weights_match": true
+  }
+ },
+ "little_group_counting_all_consistent": true,
+ "mismatched_channels": [
+  "gg_to_psi_pm",
+  "gpsi_12",
+  "gpsi_32",
+  "psipsi_pm",
+  "psipsi_pp"
+ ],
+ "repair_sign_gg_to_psi_pm": -1,
+ "repair_sign_rule": "the fits above measure |M| only, so they do not fix the relative sign of the gamma-gamma -> psi-psibar off-diagonal; the repair takes the sign for which the exactly rank-1 leading UV level residue is g g^T (three-cycle product >= 0), as a unitary completion requires; p1_exact_levels.py records the other sign as the diagnostic variant repaired_naive_sign",
+ "repair_used_in_F2": {
+  "gg_to_psi_pm": [
+   0,
+   1.5,
+   2.5
+  ],
+  "gpsi_12": [
+   2.5,
+   0,
+   1.5
+  ],
+  "gpsi_32": [
+   1.5,
+   0,
+   2.5
+  ]
+ },
+ "schema_version": "w46_xfermionscat_p1_prefactor_v1",
+ "singular_without_exchange_repaired": {
+  "gg_pm": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    -1.0,
+    -1.0,
+    3.0
+   ],
+   "singular_without_exchange": []
+  },
+  "gg_pp": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    3.0,
+    -1.0,
+    -1.0
+   ],
+   "singular_without_exchange": []
+  },
+  "gg_to_psi_pm": {
+   "allowed_poles": "s",
+   "amplitude_exponents_s_t_u": [
+    -1,
+    0.5,
+    1.5
+   ],
+   "singular_without_exchange": []
+  },
+  "gpsi_12": {
+   "allowed_poles": "t",
+   "amplitude_exponents_s_t_u": [
+    1.5,
+    -1,
+    0.5
+   ],
+   "singular_without_exchange": []
+  },
+  "gpsi_32": {
+   "allowed_poles": "t",
+   "amplitude_exponents_s_t_u": [
+    0.5,
+    -1,
+    1.5
+   ],
+   "singular_without_exchange": []
+  },
+  "hg_pm": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    0.0,
+    -1.0,
+    2.0
+   ],
+   "singular_without_exchange": []
+  },
+  "hg_pp": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    2.0,
+    -1.0,
+    0.0
+   ],
+   "singular_without_exchange": []
+  },
+  "hh_pm": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    -1.0,
+    -1.0,
+    3.0
+   ],
+   "singular_without_exchange": []
+  },
+  "hh_pp": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    3.0,
+    -1.0,
+    -1.0
+   ],
+   "singular_without_exchange": []
+  },
+  "hh_to_gg_pm": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    -1.0,
+    0.0,
+    2.0
+   ],
+   "singular_without_exchange": []
+  },
+  "hh_to_psi_pm": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    -1.0,
+    0.5,
+    1.5
+   ],
+   "singular_without_exchange": []
+  },
+  "hpsi_32": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    1.5,
+    -1.0,
+    0.5
+   ],
+   "singular_without_exchange": []
+  },
+  "hpsi_52": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    0.5,
+    -1.0,
+    1.5
+   ],
+   "singular_without_exchange": []
+  },
+  "psipsi_pm": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    -1.0,
+    -1.0,
+    3.0
+   ],
+   "singular_without_exchange": []
+  },
+  "psipsi_pp": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    3.0,
+    -1.0,
+    -1.0
+   ],
+   "singular_without_exchange": []
+  }
+ },
+ "singular_without_exchange_w45": {
+  "gg_pm": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    -1.0,
+    -1.0,
+    3.0
+   ],
+   "singular_without_exchange": []
+  },
+  "gg_pp": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    3.0,
+    -1.0,
+    -1.0
+   ],
+   "singular_without_exchange": []
+  },
+  "gg_to_psi_pm": {
+   "allowed_poles": "s",
+   "amplitude_exponents_s_t_u": [
+    -1.0,
+    -0.5,
+    2.5
+   ],
+   "singular_without_exchange": [
+    "t"
+   ]
+  },
+  "gpsi_12": {
+   "allowed_poles": "t",
+   "amplitude_exponents_s_t_u": [
+    0.5,
+    -1.0,
+    1.5
+   ],
+   "singular_without_exchange": []
+  },
+  "gpsi_32": {
+   "allowed_poles": "t",
+   "amplitude_exponents_s_t_u": [
+    -0.5,
+    -1.0,
+    2.5
+   ],
+   "singular_without_exchange": [
+    "s"
+   ]
+  },
+  "hg_pm": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    0.0,
+    -1.0,
+    2.0
+   ],
+   "singular_without_exchange": []
+  },
+  "hg_pp": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    2.0,
+    -1.0,
+    0.0
+   ],
+   "singular_without_exchange": []
+  },
+  "hh_pm": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    -1.0,
+    -1.0,
+    3.0
+   ],
+   "singular_without_exchange": []
+  },
+  "hh_pp": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    3.0,
+    -1.0,
+    -1.0
+   ],
+   "singular_without_exchange": []
+  },
+  "hh_to_gg_pm": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    -1.0,
+    0.0,
+    2.0
+   ],
+   "singular_without_exchange": []
+  },
+  "hh_to_psi_pm": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    -1.0,
+    0.5,
+    1.5
+   ],
+   "singular_without_exchange": []
+  },
+  "hpsi_32": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    1.5,
+    -1.0,
+    0.5
+   ],
+   "singular_without_exchange": []
+  },
+  "hpsi_52": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    0.5,
+    -1.0,
+    1.5
+   ],
+   "singular_without_exchange": []
+  },
+  "psipsi_pm": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    -1.0,
+    -1.0,
+    3.0
+   ],
+   "singular_without_exchange": []
+  },
+  "psipsi_pp": {
+   "allowed_poles": "stu",
+   "amplitude_exponents_s_t_u": [
+    3.0,
+    -1.0,
+    -1.0
+   ],
+   "singular_without_exchange": []
+  }
+ },
+ "stress_tensor_agrees_with_counting": {
+  "gg_to_psi_pm": true,
+  "gpsi_12": true,
+  "gpsi_32": true
+ },
+ "stress_tensor_amplitudes": {
+  "crossing_identical_to_fermion_antifermion_ratio_spread": -1.5543122344752192e-15,
+  "gamma(+1) gamma(+1) -> gamma(+1) gamma(+1)": {
+   "closed_form_ratio_spread": 8.881784197001252e-16,
+   "diagrams": "t+u+s",
+   "is_monomial": true,
+   "monomial_fit": {
+    "exponents_half_integer": [
+     3.0,
+     -1.0,
+     -1.0
+    ],
+    "exponents_s_t_u": [
+     3.0000000000000004,
+     -0.9999999999999978,
+     -0.9999999999999976
+    ],
+    "max_abs_dev_from_half_integer": 2.4424906541753444e-15,
+    "max_log_residual": 6.661338147750939e-15
+   },
+   "times_stu_exponents": [
+    4.0,
+    0.0,
+    0.0
+   ]
+  },
+  "gamma(+1) gamma(-1) -> gamma(+1) gamma(-1)": {
+   "closed_form_ratio_spread": 6.341593916658894e-12,
+   "diagrams": "t+u+s",
+   "is_monomial": true,
+   "monomial_fit": {
+    "exponents_half_integer": [
+     -1.0,
+     -1.0,
+     3.0
+    ],
+    "exponents_s_t_u": [
+     -0.999999999998824,
+     -1.0000000000004976,
+     2.999999999998831
+    ],
+    "max_abs_dev_from_half_integer": 1.1759482276829658e-12,
+    "max_log_residual": 3.0535574069290305e-12
+   },
+   "times_stu_exponents": [
+    0.0,
+    0.0,
+    4.0
+   ]
+  },
+  "gamma(+1) gamma(-1) -> psibar(+1/2) psi(-1/2), p3 = psibar": {
+   "closed_form_ratio_spread": 3.9968028886505635e-15,
+   "diagrams": "s",
+   "is_monomial": true,
+   "monomial_fit": {
+    "exponents_half_integer": [
+     -1.0,
+     0.5,
+     1.5
+    ],
+    "exponents_s_t_u": [
+     -1.000000000000001,
+     0.5000000000000004,
+     1.4999999999999998
+    ],
+    "max_abs_dev_from_half_integer": 1.1102230246251565e-15,
+    "max_log_residual": 2.6645352591003757e-15
+   },
+   "times_stu_exponents": [
+    0.0,
+    1.5,
+    2.5
+   ]
+  },
+  "gamma(+1) psi(+1/2): lambda = 1/2": {
+   "closed_form_ratio_spread": 4.440892098500626e-16,
+   "diagrams": "t",
+   "is_monomial": true,
+   "monomial_fit": {
+    "exponents_half_integer": [
+     1.5,
+     -1.0,
+     0.5
+    ],
+    "exponents_s_t_u": [
+     1.4999999999999987,
+     -0.9999999999999983,
+     0.500000000000001
+    ],
+    "max_abs_dev_from_half_integer": 1.6653345369377348e-15,
+    "max_log_residual": 5.329070518200751e-15
+   },
+   "times_stu_exponents": [
+    2.5,
+    0.0,
+    1.5
+   ]
+  },
+  "gamma(+1) psi(-1/2): lambda = 3/2": {
+   "closed_form_ratio_spread": 2.886579864025407e-15,
+   "diagrams": "t",
+   "is_monomial": true,
+   "monomial_fit": {
+    "exponents_half_integer": [
+     0.5,
+     -1.0,
+     1.5
+    ],
+    "exponents_s_t_u": [
+     0.49999999999999867,
+     -0.9999999999999983,
+     1.5000000000000009
+    ],
+    "max_abs_dev_from_half_integer": 1.6653345369377348e-15,
+    "max_log_residual": 4.440892098500626e-15
+   },
+   "times_stu_exponents": [
+    1.5,
+    0.0,
+    2.5
+   ]
+  },
+  "phi phi' -> phi phi' (control)": {
+   "closed_form_ratio_spread": 5.329070518200751e-15,
+   "diagrams": "t",
+   "is_monomial": true,
+   "monomial_fit": {
+    "exponents_half_integer": [
+     1.0,
+     -1.0,
+     1.0
+    ],
+    "exponents_s_t_u": [
+     0.9999999999999993,
+     -0.9999999999999986,
+     1.000000000000001
+    ],
+    "max_abs_dev_from_half_integer": 1.4432899320127035e-15,
+    "max_log_residual": 4.440892098500626e-15
+   },
+   "times_stu_exponents": [
+    2.0,
+    0.0,
+    2.0
+   ]
+  },
+  "psi(-1/2) chi(+1/2) -> same (distinct species)": {
+   "closed_form_ratio_spread": 1.3322676295501878e-15,
+   "diagrams": "t",
+   "is_monomial": false,
+   "monomial_fit": {
+    "exponents_half_integer": [
+     1.0,
+     -1.0,
+     1.0
+    ],
+    "exponents_s_t_u": [
+     0.9934986491647666,
+     -1.0397255977842772,
+     1.0462269486195115
+    ],
+    "max_abs_dev_from_half_integer": 0.04622694861951149,
+    "max_log_residual": 0.027282279288391664
+   }
+  },
+  "psi(-1/2) chi(-1/2) -> same (distinct species)": {
+   "closed_form_ratio_spread": 8.881784197001252e-16,
+   "diagrams": "t",
+   "is_monomial": false,
+   "monomial_fit": {
+    "exponents_half_integer": [
+     2.0,
+     -1.0,
+     0.5
+    ],
+    "exponents_s_t_u": [
+     1.8451644774773008,
+     -1.1218166584240477,
+     0.2766521809467487
+    ],
+    "max_abs_dev_from_half_integer": 0.2233478190532513,
+    "max_log_residual": 0.11425363894993223
+   }
+  },
+  "psi_L psi_L -> psi_L psi_L, Fermi sign -1": {
+   "closed_form_ratio_spread": 8.881784197001252e-16,
+   "diagrams": "t+u",
+   "is_monomial": false,
+   "monomial_fit": {
+    "exponents_half_integer": [
+     3.5,
+     -1.0,
+     -1.0
+    ],
+    "exponents_s_t_u": [
+     3.3329754306244905,
+     -1.1666947134969037,
+     -1.1662807171275826
+    ],
+    "max_abs_dev_from_half_integer": 0.16702456937550947,
+    "max_log_residual": 0.07744119613767664
+   }
+  },
+  "psi_L psi_L -> psi_L psi_L, wrong sign +1 (diagnostic)": {
+   "diagrams": "t+u",
+   "is_monomial": false,
+   "monomial_fit": {
+    "exponents_half_integer": [
+     5.0,
+     -2.0,
+     -2.0
+    ],
+    "exponents_s_t_u": [
+     4.790047915439572,
+     -1.898750506682164,
+     -1.891297408757406
+    ],
+    "max_abs_dev_from_half_integer": 0.20995208456042835,
+    "max_log_residual": 2.928575965304958
+   }
+  },
+  "psi_L(-1/2) psibar(+1/2) -> same, Fermi sign -1": {
+   "closed_form_ratio_spread": 1.5543122344752192e-15,
+   "diagrams": "t+s",
+   "is_monomial": false,
+   "monomial_fit": {
+    "exponents_half_integer": [
+     1.0,
+     -1.0,
+     1.0
+    ],
+    "exponents_s_t_u": [
+     1.1430938536076736,
+     -1.007737532205558,
+     0.8646436785978863
+    ],
+    "max_abs_dev_from_half_integer": 0.14309385360767357,
+    "max_log_residual": 0.0672081194515525
+   }
+  }
+ },
+ "w45_implemented_prefactor_exponents": {
+  "mech_b_sm48_pole_free": {
+   "gg_pm": {
+    "exponents_s_t_u": [
+     0.0,
+     0.0,
+     4.0
+    ],
+    "max_log_residual": 2.842170943040401e-14
+   },
+   "gg_pp": {
+    "exponents_s_t_u": [
+     4.0,
+     0.0,
+     0.0
+    ],
+    "max_log_residual": 2.1316282072803006e-14
+   },
+   "gg_to_psi_pm": {
+    "exponents_s_t_u": [
+     0.0,
+     0.5,
+     3.5
+    ],
+    "max_log_residual": 2.1316282072803006e-14
+   },
+   "gpsi_12": {
+    "exponents_s_t_u": [
+     1.5,
+     0.0,
+     2.5
+    ],
+    "max_log_residual": 2.1316282072803006e-14
+   },
+   "gpsi_32": {
+    "exponents_s_t_u": [
+     0.5,
+     0.0,
+     3.5
+    ],
+    "max_log_residual": 7.105427357601002e-15
+   },
+   "hg_pm": {
+    "exponents_s_t_u": [
+     1.0,
+     0.0,
+     3.0
+    ],
+    "max_log_residual": 2.842170943040401e-14
+   },
+   "hg_pp": {
+    "exponents_s_t_u": [
+     3.0,
+     0.0,
+     1.0
+    ],
+    "max_log_residual": 2.1316282072803006e-14
+   },
+   "hh_pm": {
+    "exponents_s_t_u": [
+     0.0,
+     0.0,
+     4.0
+    ],
+    "max_log_residual": 2.842170943040401e-14
+   },
+   "hh_pp": {
+    "exponents_s_t_u": [
+     4.0,
+     0.0,
+     0.0
+    ],
+    "max_log_residual": 2.1316282072803006e-14
+   },
+   "hh_to_gg_pm": {
+    "exponents_s_t_u": [
+     0.0,
+     1.0,
+     3.0
+    ],
+    "max_log_residual": 2.1316282072803006e-14
+   },
+   "hh_to_psi_pm": {
+    "exponents_s_t_u": [
+     0.0,
+     1.5,
+     2.5
+    ],
+    "max_log_residual": 2.1316282072803006e-14
+   },
+   "hpsi_32": {
+    "exponents_s_t_u": [
+     2.5,
+     0.0,
+     1.5
+    ],
+    "max_log_residual": 3.552713678800501e-14
+   },
+   "hpsi_52": {
+    "exponents_s_t_u": [
+     1.5,
+     0.0,
+     2.5
+    ],
+    "max_log_residual": 2.1316282072803006e-14
+   },
+   "psipsi_pm": {
+    "exponents_s_t_u": [
+     0.0,
+     0.0,
+     4.0
+    ],
+    "max_log_residual": 2.842170943040401e-14
+   },
+   "psipsi_pp": {
+    "exponents_s_t_u": [
+     4.0,
+     0.0,
+     0.0
+    ],
+    "max_log_residual": 2.1316282072803006e-14
+   }
+  },
+  "mech_c_sm48_hybrid": {
+   "gg_pm": {
+    "exponents_s_t_u": [
+     0.0,
+     0.0,
+     4.0
+    ],
+    "max_log_residual": 4.263256414560601e-14
+   },
+   "gg_pp": {
+    "exponents_s_t_u": [
+     4.0,
+     0.0,
+     0.0
+    ],
+    "max_log_residual": 2.1316282072803006e-14
+   },
+   "gg_to_psi_pm": {
+    "exponents_s_t_u": [
+     0.0,
+     0.5,
+     3.5
+    ],
+    "max_log_residual": 2.1316282072803006e-14
+   },
+   "gpsi_12": {
+    "exponents_s_t_u": [
+     1.5,
+     0.0,
+     2.5
+    ],
+    "max_log_residual": 2.1316282072803006e-14
+   },
+   "gpsi_32": {
+    "exponents_s_t_u": [
+     0.5,
+     0.0,
+     3.5
+    ],
+    "max_log_residual": 7.105427357601002e-15
+   },
+   "hg_pm": {
+    "exponents_s_t_u": [
+     1.0,
+     0.0,
+     3.0
+    ],
+    "max_log_residual": 2.842170943040401e-14
+   },
+   "hg_pp": {
+    "exponents_s_t_u": [
+     3.0,
+     0.0,
+     1.0
+    ],
+    "max_log_residual": 2.1316282072803006e-14
+   },
+   "hh_pm": {
+    "exponents_s_t_u": [
+     0.0,
+     0.0,
+     4.0
+    ],
+    "max_log_residual": 2.842170943040401e-14
+   },
+   "hh_pp": {
+    "exponents_s_t_u": [
+     4.0,
+     0.0,
+     0.0
+    ],
+    "max_log_residual": 2.1316282072803006e-14
+   },
+   "hh_to_gg_pm": {
+    "exponents_s_t_u": [
+     0.0,
+     1.0,
+     3.0
+    ],
+    "max_log_residual": 2.1316282072803006e-14
+   },
+   "hh_to_psi_pm": {
+    "exponents_s_t_u": [
+     0.0,
+     1.5,
+     2.5
+    ],
+    "max_log_residual": 2.1316282072803006e-14
+   },
+   "hpsi_32": {
+    "exponents_s_t_u": [
+     2.5,
+     0.0,
+     1.5
+    ],
+    "max_log_residual": 3.552713678800501e-14
+   },
+   "hpsi_52": {
+    "exponents_s_t_u": [
+     1.5,
+     0.0,
+     2.5
+    ],
+    "max_log_residual": 2.1316282072803006e-14
+   },
+   "psipsi_pm": {
+    "exponents_s_t_u": [
+     0.0,
+     0.0,
+     4.0
+    ],
+    "max_log_residual": 2.1316282072803006e-14
+   },
+   "psipsi_pp": {
+    "exponents_s_t_u": [
+     4.0,
+     0.0,
+     0.0
+    ],
+    "max_log_residual": 2.1316282072803006e-14
+   }
+  }
+ },
+ "w45_mech_b_equals_mech_c": true
+}

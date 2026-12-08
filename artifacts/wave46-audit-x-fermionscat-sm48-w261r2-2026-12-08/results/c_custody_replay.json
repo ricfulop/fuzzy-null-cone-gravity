@@ -1,0 +1,244 @@
+{
+  "audited_final_commit": "6578ac8c9a83c7c8027b67e0bb4f1df08a04161e",
+  "custody": {
+    "C1_frozen_files_identical": true,
+    "C2_ancestry_ok": true,
+    "C3_freeze_tree_without_outputs": true,
+    "C4_lane_unchanged_on_main": true,
+    "C5_lane_mirror_parity": true,
+    "C6_no_quarantined_ancestor": true,
+    "author_diff_file_count": 62,
+    "author_diff_within_own_prefixes": true,
+    "custody_breach": false,
+    "freeze_commit_files": [
+      "exploratory/wave45_fermionscat_sm48_chiral_w261r2/design_gate.json",
+      "exploratory/wave45_fermionscat_sm48_chiral_w261r2/tests/test_gate.py",
+      "exploratory/wave45_fermionscat_sm48_chiral_w261r2/verdict.py"
+    ],
+    "freeze_tree_output_files": [],
+    "frozen_files": {
+      "design_gate.json": {
+        "blobs": {
+          "31c1d609": "cfbd47cf1e24513df292354817fd84c89de963d7",
+          "6578ac8c": "cfbd47cf1e24513df292354817fd84c89de963d7",
+          "a3877c2a": "cfbd47cf1e24513df292354817fd84c89de963d7"
+        },
+        "identical": true
+      },
+      "tests/test_gate.py": {
+        "blobs": {
+          "31c1d609": "249852f4f45a798b50f0efd17221d4d0897eb05b",
+          "6578ac8c": "249852f4f45a798b50f0efd17221d4d0897eb05b",
+          "a3877c2a": "249852f4f45a798b50f0efd17221d4d0897eb05b"
+        },
+        "identical": true
+      },
+      "verdict.py": {
+        "blobs": {
+          "31c1d609": "ab3628a26d7f14bc9bf4f9394eec00ed9bc3ffec",
+          "6578ac8c": "ab3628a26d7f14bc9bf4f9394eec00ed9bc3ffec",
+          "a3877c2a": "ab3628a26d7f14bc9bf4f9394eec00ed9bc3ffec"
+        },
+        "identical": true
+      }
+    },
+    "mirror_parity": {
+      "6578ac8c": {
+        "identical": true,
+        "lane_files": 31,
+        "mirror_files": 31
+      },
+      "a3877c2a": {
+        "identical": true,
+        "lane_files": 31,
+        "mirror_files": 31
+      }
+    },
+    "quarantine_ancestry": {
+      "417c8bef": {
+        "6578ac8c": false,
+        "HEAD": false,
+        "a3877c2a": false
+      },
+      "a0a5f688": {
+        "6578ac8c": false,
+        "HEAD": false,
+        "a3877c2a": false
+      },
+      "c3c4dca4": {
+        "6578ac8c": false,
+        "HEAD": false,
+        "a3877c2a": false
+      }
+    }
+  },
+  "replay": {
+    "P1_check_failed": false,
+    "P2_pytest_failed": false,
+    "P3_lean_failed": false,
+    "P4_mutations_failed": false,
+    "check_not_portable_to_main": true,
+    "clone_clean_after_replay": true,
+    "diagnostic_check_on_main": {
+      "exit": 1,
+      "tail": [
+        "\"sub_verdict\": \"POLE_FREE_SM48_W261R2_ADMISSIBLE_BELOW_SPECIES_CEILING\",",
+        "\"verdict\": \"SM48_COUPLED_SCATTER_W261R2_ADMISSIBLE\"",
+        "}"
+      ]
+    },
+    "hygiene_check": {
+      "exit": 0,
+      "tail": [
+        "\"S.file_scope\": true,",
+        "\"S.pinned_inputs_and_amd01_verified\": true",
+        "}"
+      ]
+    },
+    "lean": {
+      "axiom_reports": 34,
+      "axioms_seen": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axioms_within_allowed": true,
+      "compile_exit": 0,
+      "error_lines": 0,
+      "forbidden_tokens": [],
+      "lean_version": "4.36.0 (commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)",
+      "mutations": [
+        {
+          "name": "m01_sm48_weyl_count_47",
+          "rejected": true,
+          "target_unique": true
+        },
+        {
+          "name": "m02_sm48_cW_wrong_71_30",
+          "rejected": true,
+          "target_unique": true
+        },
+        {
+          "name": "m03_sm48_cW_fermion_wrong",
+          "rejected": true,
+          "target_unique": true
+        },
+        {
+          "name": "m04_anomaly_TrY_nonzero",
+          "rejected": true,
+          "target_unique": true
+        },
+        {
+          "name": "m05_anomaly_TrY3_nonzero",
+          "rejected": true,
+          "target_unique": true
+        },
+        {
+          "name": "m06_em_Q2_wrong_15",
+          "rejected": true,
+          "target_unique": true
+        },
+        {
+          "name": "m07_chiral_allow_flip",
+          "rejected": true,
+          "target_unique": true
+        },
+        {
+          "name": "m08_proton_dim6_div_by_3",
+          "rejected": true,
+          "target_unique": true
+        },
+        {
+          "name": "m09_proton_monomials_wrong",
+          "rejected": true,
+          "target_unique": true
+        },
+        {
+          "name": "m10_vs_fact_off_by_one",
+          "rejected": true,
+          "target_unique": true
+        },
+        {
+          "name": "m11_vs_n2_faulty_3_64",
+          "rejected": true,
+          "target_unique": true
+        },
+        {
+          "name": "m12_vs_n2_vstu_wrong_1_32",
+          "rejected": true,
+          "target_unique": true
+        },
+        {
+          "name": "m13_unitarity_factor_2_not_4",
+          "rejected": true,
+          "target_unique": true
+        },
+        {
+          "name": "m14_klt_rank1_sign_flip",
+          "rejected": true,
+          "target_unique": true
+        },
+        {
+          "name": "m15_species_congruence_strict",
+          "rejected": true,
+          "target_unique": true
+        },
+        {
+          "name": "m16_species_ceiling_reversed",
+          "rejected": true,
+          "target_unique": true
+        },
+        {
+          "name": "m17_hw_ratio_1_4_12",
+          "rejected": true,
+          "target_unique": true
+        },
+        {
+          "name": "m18_hw_sm48_ratio_wrong",
+          "rejected": true,
+          "target_unique": true
+        },
+        {
+          "name": "m19_a3g_parity_even",
+          "rejected": true,
+          "target_unique": true
+        },
+        {
+          "name": "m20_a3g_headroom_overclaim",
+          "rejected": true,
+          "target_unique": true
+        },
+        {
+          "name": "m21_rn_wgc_tradeoff_779",
+          "rejected": true,
+          "target_unique": true
+        },
+        {
+          "name": "m22_optical_w43_wrong",
+          "rejected": true,
+          "target_unique": true
+        }
+      ],
+      "mutations_rejected": 22,
+      "mutations_total": 22,
+      "theorem_count": 34,
+      "warning_lines": 0
+    },
+    "pytest": {
+      "exit": 0,
+      "other_outcomes": false,
+      "passed": 15,
+      "summary": "15 passed"
+    },
+    "replay_breach": false,
+    "reproduce_check": {
+      "exit": 0,
+      "tail": [
+        "\"sub_verdict\": \"POLE_FREE_SM48_W261R2_ADMISSIBLE_BELOW_SPECIES_CEILING\",",
+        "\"verdict\": \"SM48_COUPLED_SCATTER_W261R2_ADMISSIBLE\"",
+        "}"
+      ]
+    }
+  },
+  "schema_version": "w46_xfermionscat_c_custody_v1"
+}
