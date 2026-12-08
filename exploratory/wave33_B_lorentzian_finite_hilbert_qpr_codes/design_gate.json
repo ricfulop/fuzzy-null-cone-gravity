@@ -1,0 +1,56 @@
+{
+  "baseline": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "verdicts": [
+    "CONSTRUCTIVE_LORENTZIAN_FINITE_H_PROTOTYPE",
+    "SCOPED_OBSTRUCTION_LORENTZIAN_FINITE_H",
+    "HOLD_EXACT_OPEN_GAP"
+  ],
+  "thresholds": {
+    "identity_tolerance": 1e-10,
+    "entanglement_variation_min": 0.02,
+    "unpaired_qpr_gap_min": 0.001,
+    "boost_error_factor": 1.0,
+    "finite_jump_relative_entropy_min": 0.01,
+    "mutations_min": 6
+  },
+  "qpr": {
+    "overlap_punctures": [4, 6, 8, 10],
+    "complement_punctures": 6,
+    "rapidity_pairs": [[0.0, 0.7], [-0.6, 1.1]],
+    "times": [0.0, 0.125, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0],
+    "seeds": [337, 338, 339],
+    "fusion_level": 2,
+    "matching": "Paired families for a specified overlap dictionary and common comparison time; geometric overlap and multitrajectory consistency required for constructive verdict."
+  },
+  "boost": {
+    "shells": [2, 3, 4, 5],
+    "budget_sweep": [9, 10, 11, 12, 13, 14, 15],
+    "dimensions": [128, 256, 512],
+    "baseline_norm_squared": "2725/49",
+    "edge_norm_squared": "4",
+    "cases": ["retained_words", "exact_energy_ceiling", "Fourier_bridge"],
+    "probe_set": "Both stretched two-graviton states, the five j=2 first-particle edge states with fixed j=3 spectator, and phase-balanced pair superpositions. Two-step word closure for probe evaluation.",
+    "scoped_theorem": "Energy-intertwining into a fundamental space with the exact ceiling annihilates the forbidden eigenspaces. When the admitted sector is isometrically encoded and both reconstructed Hermitian boosts intertwine the admitted projected moves, the compressed defect transfers exactly."
+  },
+  "eft": {
+    "cavity_radii": [4, 8, 16],
+    "bridge_sizes": [4, 8, 16, 32],
+    "bridge_coupling": 0.2,
+    "fixed_mass_parameter": 0.1,
+    "matching": "A full pass requires a physical 4D amplitude map to the audited floor, beyond a discrete transition element, alongside controlled dispersion and area counting."
+  },
+  "equilibrium": {
+    "input_dimensions": [16, 64, 256],
+    "reference_probability": "1/4",
+    "finite_jump_probability": "3/4",
+    "matching": "A full pass requires Lambda selection independent of observed curvature plus a physical generalized entropy response, including finite stress jumps."
+  },
+  "decision_order": "Valid evidence and all constructive gates; otherwise valid evidence and exact obstruction in the declared class reproduced by positive controls and matched edge tests; otherwise hold.",
+  "invariants": {
+    "fabricated_proxy_spectrum_used": false,
+    "link1_full_pass": false,
+    "link3_full_pass": false,
+    "link4_day0_pass": false,
+    "gate5_credit": "OPEN"
+  }
+}
