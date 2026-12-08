@@ -1,0 +1,98 @@
+{
+  "schema_version": "wave29-NS-design-gate-v1",
+  "track_id": "wave29_NS_nonsusy_10d_strings_tadpole_sm",
+  "wave": 29,
+  "branch_name": "research/wave29-NS-nonsusy-10d-strings-tadpole-sm-2026-12-06",
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "quarantined_commits": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "refuted_tracks_forbidden": [
+    "wave26_1_coupled_multichannel_eft_sdp",
+    "ab0ae252909ea3676fcc61daf1d6cb4ac542625e"
+  ],
+  "compute_policy": {
+    "remote_cloud_spend_usd": 0,
+    "tracked_cloud_runs": 0,
+    "single_threaded_local_cpu": true,
+    "mpmath_dps_required": 120
+  },
+  "verdict_enum": [
+    "SURVIVOR_NONSUSY_10D_STRING_TOE",
+    "SCOPED_OBSTRUCTION_NONSUSY_10D_STRINGS",
+    "HOLD_EXACT_OPEN_GAP"
+  ],
+  "strict_invariants": {
+    "fabricated_proxy_spectrum_used": false,
+    "w26_1_used": false,
+    "link1_full_pass_granted": false,
+    "require_zero_unified_survivors_for_obstruction": true,
+    "require_link3_and_link1_for_link4_credit": true
+  },
+  "pinned_wave25_link1_references": {
+    "wave25_A5_handoff": {
+      "relpath": "exploratory/wave25_A5_common_cross_channel_cert/wave25_handoff.json",
+      "sha256": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623",
+      "expected_verdict": "A5-CERTIFIED-COMMON-SLICE",
+      "expected_link1_global_verdict": "LINK1-CONDITIONAL",
+      "common_c1_rational": "2801/100"
+    },
+    "wave25_A1c_handoff": {
+      "relpath": "exploratory/wave25_A1c_wgc_matrix_cert/wave25_handoff.json",
+      "sha256": "1dbeaafe758468649cf0e6e56ede25d84ed719f48401b9708faa235bc2898fe0",
+      "expected_verdict": "A1C_UNCONDITIONAL_WGC_MATRIX_CERTIFIED",
+      "pure_g2_c1_rational": "3243/125",
+      "lin_beta_c1_rational": "18909/1000",
+      "full_rn_wgc_c1_rational": "19191/250"
+    },
+    "wave25_A2d_handoff": {
+      "relpath": "exploratory/wave25_A2d_hh_flatspace_b4_corridor/wave25_handoff.json",
+      "sha256": "dcc37b5b4dedc537646a62c2f1b878b6b08362d8c3df74d77749525856dff2e8",
+      "expected_verdict": "A2D_HH_FLATSPACE_R3_B4_CORRIDOR_CERTIFIED"
+    },
+    "wave25_A3g_handoff": {
+      "relpath": "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/a3g_handoff.json",
+      "sha256": "eeb8c9ba8d9a85f1f2a26f9d511159064b34d0b546a5537c8a731c74f6789088",
+      "expected_verdict": "A3G_CERTIFIED_ALLSPIN_BMAX"
+    }
+  },
+  "frozen_physics_thresholds": {
+    "M_P_reduced_GeV": 2.43536e18,
+    "H0_GeV": 1.43692352e-42,
+    "Lambda_obs_over_MP4": 1.0e-120,
+    "weak_coupling_gs_max": 0.3,
+    "large_volume_R_min_ls": 2.0,
+    "k_Y_GUT_exact": "5/3",
+    "m_higgs_obs_GeV": 125.1,
+    "thermal_dneff_max_95": 0.17,
+    "short_range_lee2020_lambda_um_max": 38.6,
+    "short_range_lee2020_m_mod_min_eV": 5.112e-3,
+    "microscope_eta_ep_max": 1.5e-15,
+    "cmp_bbn_m_mod_min_GeV": 3.0e4,
+    "proton_lifetime_superk_min_yr": 2.4e34,
+    "hubble_4vol_log_threshold": 560.0
+  },
+  "lean_requirements": {
+    "lean_version_substring": "4.36.0",
+    "max_imports_beyond_init": 0,
+    "max_classical_choice": 0,
+    "max_native_decide": 0,
+    "max_sorry": 0,
+    "max_warnings": 0,
+    "min_theorems": 16,
+    "min_live_mutations_rejected": 6
+  },
+  "required_pillars": [
+    "P1_tadpole_ds_stability",
+    "P2_chiral_sm_cc_audit",
+    "P3_nonpert_instabilities_day0",
+    "P4_link1_wave25_and_link4",
+    "V1_lean4_36_certificate"
+  ],
+  "scope_boundaries": [
+    "Perturbative weak-coupling (g_s << 1) and large-volume (R >> l_s) static 4D vacua of the three tachyon-free 10D non-SUSY strings: SO(16)xSO(16) heterotic, Sugimoto USp(32) BSB, and Sagnotti Type 0'B U(32), plus 4D Scherk-Schwarz / CY3 / asymmetric-orbifold heterotic descendants.",
+    "Non-perturbative strong-coupling (g_s >= 1) dynamics, tuned 3-loop-and-higher multi-term racetracks, time-dependent quintessence or climbing-scalar cosmologies, and AdS5 dark-bubble braneworlds are explicitly outside static 4D perturbative de Sitter scope."
+  ]
+}
