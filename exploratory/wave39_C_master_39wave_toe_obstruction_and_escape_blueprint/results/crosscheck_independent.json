@@ -1,0 +1,87 @@
+{
+  "all_checks_passed": true,
+  "ast_import_audit": {
+    "disallowed_or_local_imports": [],
+    "imported_top_level_modules": [
+      "__future__",
+      "ast",
+      "fractions",
+      "hashlib",
+      "json",
+      "math",
+      "os",
+      "pathlib",
+      "re",
+      "subprocess",
+      "sys",
+      "typing"
+    ],
+    "zero_local_imports_verified": true
+  },
+  "checks": [
+    {
+      "detail": "modules=['__future__', 'ast', 'fractions', 'hashlib', 'json', 'math', 'os', 'pathlib', 're', 'subprocess', 'sys', 'typing']",
+      "id": "X01_ast_zero_local_imports",
+      "passed": true
+    },
+    {
+      "detail": "c_Weyl=73/30, a_Euler=253/90, str[a_0]=-68",
+      "id": "X02_sm48_heat_kernel_rationals",
+      "passed": true
+    },
+    {
+      "detail": "EW=54.6740, QCD=43.8030, FLRW=109.8491, Lee=5.1121 meV",
+      "id": "X03_physical_scale_constants",
+      "passed": true
+    },
+    {
+      "detail": "bundles=25, sha_mismatches=0",
+      "id": "X04_25_bundle_sha256_replay",
+      "passed": true
+    },
+    {
+      "detail": "paradigms=16, joint_surv=0, cc_oracle_surv=0, g5_fails=16, min_fails=2",
+      "id": "X05_matrix_zero_survivors_and_g5_universal_fail",
+      "passed": true
+    },
+    {
+      "detail": "lean_rows=16, exact_cell_matches=96/96",
+      "id": "X06_python_lean_96cell_exact_parity",
+      "passed": true
+    },
+    {
+      "detail": "tracks=23, reported_theorems=314, mutations_rejected=222, all_clean=True",
+      "id": "X07_waves31_38_lean_totals",
+      "passed": true
+    },
+    {
+      "detail": "sha_ok=True, c1=2801/100, hier_ok=True, a5_muts=30/30",
+      "id": "X08_wave25_5of5_sha256_and_3of3_exact_hierarchy",
+      "passed": true
+    },
+    {
+      "detail": "id551_ok=True, barv_ok=True, bd_gap=0.308270",
+      "id": "X09_cross_wave_algebraic_identities",
+      "passed": true
+    },
+    {
+      "detail": "door_ids=['D1', 'D2', 'D3'], all_unclosed=True",
+      "id": "X10_three_unclosed_escape_doors",
+      "passed": true
+    },
+    {
+      "detail": "exit_codes={'c3c4dca468a3024c2850e16d0cb2809dc2bc34e9': 1, 'a0a5f688fbb2e7f5059e872d5cf42876024236f8': 1, '417c8bef2b3726c30a28f50eb7ae417347029945': 1}",
+      "id": "X11_quarantine_non_ancestors",
+      "passed": true
+    },
+    {
+      "detail": "theorems=20, muts=12/12, passed=True",
+      "id": "X12_w39c_lean_certificate_gate",
+      "passed": true
+    }
+  ],
+  "checks_passed": 12,
+  "checks_total": 12,
+  "schema_version": "w39c-crosscheck-v1",
+  "track": "W39-C"
+}
