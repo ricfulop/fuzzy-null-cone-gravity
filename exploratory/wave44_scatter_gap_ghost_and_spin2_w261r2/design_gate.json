@@ -1,0 +1,170 @@
+{
+  "schema_version": "w44_scatter_design_gate_v1",
+  "track_id": "W44-SCATTER",
+  "wave": 44,
+  "title": "Gap-Ghost 4-Point Decoupling & Crossing-Symmetric Spin-2 + Photon Scattering Above 625/36 Scored Live on W26-1R2",
+  "created_date": "2026-12-08",
+  "branch": "research/wave44-scatter-gap-ghost-and-spin2-w261r2-2026-12-08",
+  "lane_relpath": "exploratory/wave44_scatter_gap_ghost_and_spin2_w261r2",
+  "mirror_relpath": "artifacts/wave44-scatter-gap-ghost-and-spin2-w261r2-2026-12-08",
+  "freeze_rule": "design_gate.json, verdict.py, and tests/test_gate.py are committed at Task-0 before any production sweep and are never modified afterwards. reproduce.py --check verifies their SHA-256 against the Task-0 freeze commit.",
+  "git_baseline": {
+    "base_commit": "9a62ab4147278e8bb5a6a19fb6c58462354e852f",
+    "quarantined_non_ancestors": [
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+      "417c8bef2b3726c30a28f50eb7ae417347029945"
+    ],
+    "no_push_no_pr": true,
+    "allowed_write_paths": [
+      "exploratory/wave44_scatter_gap_ghost_and_spin2_w261r2/",
+      "artifacts/wave44-scatter-gap-ghost-and-spin2-w261r2-2026-12-08/"
+    ]
+  },
+  "compute_policy": {
+    "remote_cloud_usd": 0,
+    "gpu_spend_usd": 0,
+    "single_thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "lean_version": "4.36.0",
+    "lean_flags": ["-j1"],
+    "lean_imports": "Pure-Init only"
+  },
+  "pinned_read_only_inputs_sha256": {
+    "exploratory/wave42_inv3_ghostfree_sm48_uv_graviton_synthesis/results.json": "1f82c9c95b72e6eea6a16889c5ad4f78779d15a44ee8a20d26fddb2861fa73d0",
+    "exploratory/wave43_fusion_a_smg_softcut_spin2_amplitude/results.json": "7c0f64c13b46684f904f73524a4720057d6911159feaae51fc41f67f5fa55c88",
+    "exploratory/wave43_fusion_a_smg_softcut_spin2_amplitude/optical.py": "628fec24261b1918ccee59393539c8587cd53e7b0524f8aade9447bc8de4055f",
+    "exploratory/wave43_fusion_b_multiparticle_qlorentz_chiral_matter/s4_b2_spectral.py": "fbea028f0b87f5f58a8cbc382a8133f9c7bb434bcbd3f8005a77d219d8fb6a13",
+    "exploratory/wave43_fusion_b_multiparticle_qlorentz_chiral_matter/results/s4_b2_spectral.json": "4de30cd75371154a9cbb7f0c7b9217033f7d9e5a3a443c148962ac438dcebdfc",
+    "exploratory/wave29_w26_1r_coupled_eft_sdp_repair/mps.py": "f4eda30512c8100013ef4bdbca3a91c41c3ba702944361a2e541e096db89b5c2",
+    "exploratory/wave29_w26_1r_coupled_eft_sdp_repair/results/gate_bounds.json": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+    "exploratory/wave43_w26_1r2_uv_gate_patch/uv_eft_gate.py": "613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646",
+    "exploratory/wave43_w26_1r2_uv_gate_patch/results/gate_bounds.json": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+    "artifacts/wave43-w26-1r2-amd01-acceptance-2026-12-08.json": "e89a2657e92269dfeef1f105a05e785884de0361aef382885d85a27aa3922ccc"
+  },
+  "pillar_S1": {
+    "question": "Do W43-FUSION-B's O(A^-1) discrete gap ghosts decouple or blow up in 4-point dispersive sum rules M_m(A) = sum_{j=1}^{n_max} |r_j| / z_j^m and MPS(3,2) positivity functionals?",
+    "areas": [128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536],
+    "moments_m": [0, 1, 2, 3, 4],
+    "scale_maps": {
+      "task_map": "Lambda_q^2 = M_P^2 / k with k = floor(A/4), p = k + 2, n_max = floor((p - 1)/2), t_n = 4 mu^2 [n]_q^2, t_(n_max) = Lambda_q^2",
+      "fixed_MP": "Lambda_q = M_P (t_(n_max) = 1 in reduced Planck units), same n_max = floor((p - 1)/2) q-lattice",
+      "fixed_Lambda_SMG": "Lambda_q = Lambda_SMG = 3.29e15 GeV (M_P = 2.43536e18 GeV), same n_max = floor((p - 1)/2) q-lattice",
+      "horizon_map_diagnostic": "4 mu^2 = 16 pi / A (diagnostic only)"
+    },
+    "constants": {
+      "M_P_GeV": "2435360000000000000/1",
+      "Lambda_SMG_GeV": "3290000000000000/1",
+      "c_W": "73/30",
+      "kappa_over_pi_formula": "73 / (480 pi^2)"
+    },
+    "thresholds": {
+      "laurent_identity_rel_max": 1e-12,
+      "sum_rule_rel_max": 1e-12,
+      "decouple_slope_max": -0.5,
+      "decouple_top_max": 1e-3,
+      "blowup_slope_tol": 0.15,
+      "ir_cut_weak_limit_rel_max": 0.05
+    },
+    "required_checks": [
+      "S1.laurent_identity_certified",
+      "S1.direct_arb_poles_certified",
+      "S1.mps32_functional_evaluated",
+      "S1.ir_cut_weak_limit_evaluated"
+    ],
+    "classification_rules": {
+      "S1_DECOUPLES": "All required checks true, and for m in {1,2,3,4} under task_map, fixed_MP, and fixed_Lambda_SMG, fitted top-4-rung log-log slope <= -0.5 and M_m(65536) <= 1e-3, and MPS(3,2) negative ghost shift magnitude <= 1e-3.",
+      "S1_IR_AMPLIFICATION_OBSTRUCTION": "All required checks true, and under task_map, fixed_MP, and fixed_Lambda_SMG: M_1(65536) > M_1(128) (logarithmic growth), M_m(A) for m in {2,3,4} has fitted top-4-rung log-log slope within 0.15 of 3(m-1) (task_map) and 2(m-1) (fixed_MP and fixed_Lambda_SMG), MPS(3,2) dimensionless J=2 ghost shift is strictly negative and grows monotonically at top 4 rungs, and IR-truncated ghost moments (z_j >= m_IR^2) remain O(1) converging to the wrong-sign continuum cut integral."
+    }
+  },
+  "pillar_S2": {
+    "question": "Can crossing-symmetric coupled (hh, h-gamma, gamma-gamma) 4-point scattering amplitudes with genuine O(s^2) 4-point absorption beat W43-FUSION-A's 625/36 floor, satisfy coupled multi-channel partial-wave unitarity across J = 0..20, and score status == ADMISSIBLE live on the patched AMD-01-verified W26-1R2 UV-EFT gate?",
+    "spins_even_hh_gg": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+    "spins_hgamma": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20],
+    "uv_scale_primary_GeV": "3290000000000000/1",
+    "uv_scale_secondary_GeV": "10000000000000000/1",
+    "m_IR_over_M_primary": "1/1000000",
+    "w43_fusion_a_bound": {
+      "two_spin_dual_trace": "-625/18",
+      "two_spin_max_floor": "625/36"
+    },
+    "mechanisms": [
+      "mech_a_mandelstam_ds",
+      "mech_b_regge_continuum",
+      "mech_c_hybrid_finite_width"
+    ],
+    "thresholds": {
+      "crossing_residual_max": 1e-12,
+      "einstein_residue_rel_max": 1e-10,
+      "unitarity_min_eig_gt": 0.0,
+      "regge_exponent_strictly_lt": 2.0
+    },
+    "required_checks": [
+      "S2.two_spin_dual_reproduced",
+      "S2.multispin_dual_J0_20_certified",
+      "S2.finite_spin_cutoff_nogo_certified",
+      "S2.all_three_mechanisms_scored_live_w261r2"
+    ],
+    "per_mechanism_pass_criteria": [
+      "crossing_exact",
+      "einstein_residue_unit",
+      "beats_625_over_36",
+      "beats_multispin_floor",
+      "coupled_unitarity_J0_20",
+      "regge_softened_lt_s2",
+      "w26_1r2_admissible",
+      "a2d_a3g_consistent"
+    ],
+    "classification_rules": {
+      "S2_COMPLETION_PASS": "All required checks true, and at least one mechanism satisfies all 8 per_mechanism_pass_criteria.",
+      "S2_POLE_FREE_CONTINUUM_PASS": "S2_COMPLETION_PASS holds for at least one mechanism with pole_free_continuum == true (zero sharp massive poles on the physical sheet).",
+      "S2_ALL_MECHANISMS_OBSTRUCTED": "All required checks true, zero mechanisms satisfy all 8 per_mechanism_pass_criteria, and an exact obstruction is certified."
+    }
+  },
+  "scope_invariants": [
+    "S.baseline_and_quarantine",
+    "S.file_scope",
+    "S.pinned_inputs_and_amd01_verified",
+    "S.no_refuted_w26_1_citation",
+    "S.no_full_consistency_claim",
+    "S.regulators_not_equated"
+  ],
+  "deliverables": [
+    "D.frozen_gate_unchanged",
+    "D.reproduce_check_pass",
+    "D.pytest_clean",
+    "D.lean_clean",
+    "D.lean_mutations_killed",
+    "D.figures_ok",
+    "D.mirror_identical",
+    "D.hygiene_clean",
+    "D.zero_remote_compute"
+  ],
+  "verdict_rules": {
+    "outcomes": [
+      "SCATTER_BREAKTHROUGH_W261R2_ADMISSIBLE",
+      "PARTIAL_S1_OR_S2_ONLY",
+      "DOUBLE_OBSTRUCTION_EXACT_NOGO",
+      "HOLD_OPEN_GAP",
+      "REFUTED"
+    ],
+    "precedence": [
+      "1. REFUTED if any scope_invariant is not True, or if any required internal consistency check in pillar_S1 or pillar_S2 is explicitly False, or if both S1_DECOUPLES and S1_IR_AMPLIFICATION_OBSTRUCTION are True, or if both S2_COMPLETION_PASS and S2_ALL_MECHANISMS_OBSTRUCTED are True.",
+      "2. HOLD_OPEN_GAP if any deliverable is not True, or if any required check is missing/non-boolean, or if either pillar is neither pass nor certified obstruction.",
+      "3. SCATTER_BREAKTHROUGH_W261R2_ADMISSIBLE if S1_DECOUPLES is True AND S2_COMPLETION_PASS is True.",
+      "4. PARTIAL_S1_OR_S2_ONLY if (S1_DECOUPLES is True AND S2_ALL_MECHANISMS_OBSTRUCTED is True) OR (S1_IR_AMPLIFICATION_OBSTRUCTION is True AND S2_COMPLETION_PASS is True).",
+      "5. DOUBLE_OBSTRUCTION_EXACT_NOGO if S1_IR_AMPLIFICATION_OBSTRUCTION is True AND S2_ALL_MECHANISMS_OBSTRUCTED is True."
+    ]
+  },
+  "honest_scope_policy": {
+    "full_gravitational_consistency_claimed": false,
+    "paper_regulators_equated": false,
+    "refuted_w26_1_cited_as_valid": false,
+    "trans_planckian_eikonalization_claimed": false
+  }
+}
