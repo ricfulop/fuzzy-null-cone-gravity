@@ -1,0 +1,105 @@
+{
+  "schema_version": "wave29-route2-handoff/1",
+  "track_code": "W29-R2",
+  "branch": "research/wave29-route2-inverse-design-smt-milp-2026-12-06",
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "task0_freeze_commit": "880cc50d1dc01b74e3d1e45c8c82d51548d9da3f",
+  "task0_frozen_files_verified": true,
+  "quarantined_ancestors_clean": true,
+  "compute_spend_usd": 0,
+  "tracked_runs_count": 0,
+  "refuted_w26_1_cited_as_valid": false,
+  "git_provenance": {
+    "constraints_checked": 40,
+    "all_verified": true,
+    "failures": []
+  },
+  "verdict_summary": {
+    "verdict": "AUDITED_UNSAT_NOVEL_SAT_WITH_EXPLICIT_GAPS",
+    "audited_cells_total": 9,
+    "audited_cells_unsat": 9,
+    "novel_cells_total": 7,
+    "novel_cells_sat": [
+      "N1_non_anticanonical_high_tadpole_Ftheory_CY4",
+      "N2_nontoric_noncomponentwise_IIB_KKLT",
+      "N3_non_TCS_low_b3_codim7_G2",
+      "N4_dark_dimension_mesoscopic_1D",
+      "N5b_asymptotic_rolling_quintessence_TCC",
+      "N6_nonLagrangian_4D_continuum_UV"
+    ],
+    "novel_cells_unsat": [
+      "N5a_asymptotic_rolling_quintessence_Strong_dS"
+    ],
+    "total_muses_extracted": 31,
+    "lean_ok": true,
+    "crosscheck_ok": true,
+    "figures_ok": true,
+    "relaxation_ok": true,
+    "link3_full_pass_claimed": false,
+    "link4_day0_pass_claimed": false,
+    "gate_5_credit": "OPEN",
+    "fabricated_proxy_spectrum_used": false,
+    "reasons": []
+  },
+  "crosscheck_summary": {
+    "passed": true,
+    "checks_passed": 14,
+    "checks_total": 14,
+    "max_rel_err": 7.283893128768282e-17,
+    "ast_zero_local_imports": true
+  },
+  "lean_summary": {
+    "lean_passed": true,
+    "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "theorems_count": 22,
+    "warnings_count": 0,
+    "sorry_count": 0,
+    "classical_choice_count": 0,
+    "native_decide_count": 0,
+    "mutations_rejected": 12,
+    "mutations_total": 12
+  },
+  "figures_summary": {
+    "schema_version": "wave29-route2-figures-status/1",
+    "figures": [
+      {
+        "pdf": "figures/fig1_unsat_core_graph_and_mcs_rank.pdf",
+        "png": "figures/fig1_unsat_core_graph_and_mcs_rank.png"
+      },
+      {
+        "pdf": "figures/fig2_modeA_modeB_parameter_landscape.pdf",
+        "png": "figures/fig2_modeA_modeB_parameter_landscape.png"
+      }
+    ],
+    "pdffonts_audit": {
+      "all_arial_only": true,
+      "files": {
+        "fig1_unsat_core_graph_and_mcs_rank.pdf": {
+          "fonts": [
+            "GOFYPY+Arial-BoldMT",
+            "GOFYPY+ArialMT"
+          ],
+          "non_arial_fonts": [],
+          "arial_only": true
+        },
+        "fig2_modeA_modeB_parameter_landscape.pdf": {
+          "fonts": [
+            "GOFYPY+Arial-BoldMT",
+            "GOFYPY+ArialMT"
+          ],
+          "non_arial_fonts": [],
+          "arial_only": true
+        }
+      }
+    }
+  },
+  "result_sha256": {
+    "constraint_bank.json": "bddcd233ab40b30c5b8ca17d3ad0109620dce43a7c72c075c6b09678b46df5cf",
+    "results/p1_mus_mcs_catalog.json": "082bbdf58f064564abf392d1a32c8f603bc849e326a46e188c9b84834e6ec78d",
+    "results/p2_sat_witnesses_and_relaxation.json": "2d8d14d9cdc8d67d7a45cfe531d6e15ee4819f6f233c95b402446789bf1f9f30",
+    "results/p3_full_cell_matrix.json": "35f1c15664ae739292b45bfed864b8ab74deb099b40808d4ac97360d078070ce",
+    "results/v1a_independent_crosscheck.json": "d730d4bc7fdb3f627c0875e633c700ab8f88f6808cdf3760ea7be6c093971b07",
+    "results/v1b_lean_status.json": "191f74760c640b550bb7b87066629dfd1d75fa99a1d20cf7112615cbf0d6ca82",
+    "results/v2_figures_status.json": "384cabf53c70abd62012be64680f207205e58448180880853317bf8e4669e2c3"
+  }
+}
