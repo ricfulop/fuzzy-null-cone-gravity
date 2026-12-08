@@ -1,0 +1,205 @@
+--- a/exploratory/wave29_w26_1r_coupled_eft_sdp_repair/uv_eft_gate.py
++++ b/exploratory/wave43_w26_1r2_uv_gate_patch/uv_eft_gate.py
+@@ -25,12 +25,34 @@
+   * the graviton-pole constant is the exact MPS(3, 2) value c0(eps) at the given
+     m_IR / M, and every response discloses the certified finite-IR corridor.
+ 
++Input-validation patch W43-W26-1R2 (Wave 43).  The bounds, margins, logarithm
++brackets and corridor are unchanged; the gate still pins results/gate_bounds.json
++with SHA-256 eef277c3...  The patch closes the three defects found by the X26-1R
++audit and hardens the validation layer:
++
++  * product terms: a term is admitted only if |t| < 1e300, as documented ("every
++    product term must stay below 1e300"); the pinned gate compared with > and
++    admitted |t| = 1e300 exactly (X26-1R limits_positive_exact, beta_squared_exact);
++  * inputs: unchanged, |x| <= 1e150 is admitted and |x| > 1e150 rejected ("inputs
++    above 1e150 are rejected"; X26-1R huge_scale_ratio needs exactly 1e150);
++  * strings: the 64-character limit applies to the raw string, before whitespace
++    is trimmed (X26-1R guard_trim_length);
++  * control values: an error message describes an untrusted value without
++    converting a large integer or any container to text, so any value of any type
++    in units, include_ir_const_c0 or a key gives a structured rejection
++    (X26-1R direct_oversize_units);
++  * params is read once through a snapshot of its stored items, so a dict subclass
++    cannot redirect a lookup; the bounds file is parsed from the bytes that were
++    hashed; any unexpected exception becomes FAIL_CLOSED_INVALID with
++    internal_error:<type>, so no exception escapes evaluate_uv_vacuum.
++
+ Stdlib only.  Reads results/gate_bounds.json (pinned by SHA-256 below).
+ """
+ from __future__ import annotations
+ 
+ import bisect
+ import hashlib
++import json
+ import math
+ import re
+ from decimal import ROUND_HALF_EVEN, Decimal, localcontext
+@@ -38,8 +60,6 @@
+ from functools import lru_cache
+ from pathlib import Path
+ from typing import Any
+-
+-import verdict as V
+ 
+ LANE = Path(__file__).resolve().parent
+ BOUNDS_RELPATH = Path("results") / "gate_bounds.json"
+@@ -60,6 +80,10 @@
+ DEFAULT_M_IR_OVER_M = Q(1, 10 ** 6)
+ LOG_PRECISIONS = (50, 200, 1000, 4000)
+ MAX_REPORTED_ERRORS = 12
++# An int of at most 2000 bits has at most 603 decimal digits, below the smallest int-to-str
++# limit CPython allows (640), so repr of such an int can never raise.
++SHORT_INT_BITS_MAX = 2000
++SHORT_STR_CHARS_MAX = 1024
+ 
+ _DEC_RE = re.compile(r"([+-]?)([0-9]*)(?:\.([0-9]*))?(?:[eE]([+-]?[0-9]+))?")
+ _RAT_RE = re.compile(r"([+-]?[0-9]+)/([0-9]+)")
+@@ -118,11 +142,11 @@
+         if q is None:
+             return None, "not_a_number"
+     elif kind is str:
++        if len(value) > MAX_STRING_LENGTH:  # W43 patch: the raw length, before trimming
++            return None, "string_too_long"
+         text = value.strip()
+         if not text:
+             return None, "empty_string"
+-        if len(text) > MAX_STRING_LENGTH:
+-            return None, "string_too_long"
+         m = _RAT_RE.fullmatch(text)
+         if m:
+             den = int(m.group(2))
+@@ -235,6 +259,25 @@
+             "c0_const": Q(raw["c0_const"]), "c0_polys": {k: Q(v) for k, v in raw["c0_polys"].items()}}
+ 
+ 
++def _reject_json_constant(token: str) -> Any:
++    raise ValueError(f"non-finite JSON constant {token!r}")
++
++
++def _json_object_no_duplicates(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
++    out: dict[str, Any] = {}
++    for key, value in pairs:
++        if key in out:
++            raise ValueError(f"duplicate JSON key {key!r}")
++        out[key] = value
++    return out
++
++
++def _strict_json_from_bytes(raw_bytes: bytes) -> Any:
++    """RFC 8259 JSON (no NaN or Infinity, no duplicate keys), decoded from the given bytes."""
++    return json.loads(raw_bytes.decode("utf-8"), parse_constant=_reject_json_constant,
++                      object_pairs_hook=_json_object_no_duplicates)
++
++
+ @lru_cache(maxsize=8)
+ def _load(lane: str) -> dict[str, Any]:
+     path = Path(lane) / BOUNDS_RELPATH
+@@ -242,7 +285,7 @@
+     digest = hashlib.sha256(raw_bytes).hexdigest()
+     if digest != BOUNDS_SHA256:
+         raise RuntimeError(f"gate_bounds.json SHA-256 mismatch ({digest})")
+-    doc = V.load_strict_json(path)
++    doc = _strict_json_from_bytes(raw_bytes)  # W43 patch: parse the bytes that were hashed
+     if doc.get("schema") != "w26_1r_gate_bounds_v1" or not all(v is True for v in doc["checks"].values()):
+         raise RuntimeError("gate_bounds.json is not fully certified")
+     table = [(Q(e["eps_max"]), e) for e in doc["corridor_table"]]
+@@ -321,8 +364,36 @@
+     }
+ 
+ 
++_TYPE_NAME_GETTER = type.__dict__["__name__"]
++
++
++def _type_name(value: Any) -> str:
++    """Name of the value's class, read from the type object itself, so no user code runs (W43 patch)."""
++    try:
++        name = _TYPE_NAME_GETTER.__get__(type(value))
++    except Exception:  # noqa: BLE001 - a description must never fail
++        return "unknown"
++    return name if type(name) is str else "unknown"
++
++
+ def _short(value: Any) -> str:
+-    text = repr(value)
++    """Bounded description of an untrusted value (W43 patch).
++
++    Never raises, never converts an int above SHORT_INT_BITS_MAX bits or any container
++    to text, and calls repr only on exact str, int, float, bool and None values."""
++    try:
++        kind = type(value)
++        if kind is str:
++            text = repr(value) if len(value) <= SHORT_STR_CHARS_MAX else repr(value[:40])
++        elif kind is int:
++            bits = value.bit_length()
++            text = repr(value) if bits <= SHORT_INT_BITS_MAX else f"<int with {bits} bits>"
++        elif kind is float or kind is bool or value is None:
++            text = repr(value)
++        else:
++            text = "<" + _type_name(value) + ">"
++    except Exception:  # noqa: BLE001 - a description must never fail
++        text = "<unrepresentable>"
+     return text if len(text) <= 40 else text[:37] + "..."
+ 
+ 
+@@ -338,21 +409,40 @@
+       include_ir_const_c0 (bool, default True).
+     Numbers may be ints, finite floats (read as their shortest round-trip decimal) or strings
+     ('12', '-3.5e-7', '7/3').  Unknown keys are rejected.
++
++    Guards (W43 patch): |input| <= 1e150, every product term |t| < 1e300, strings of at most
++    64 raw characters, integers of at most 600 bits, decimal exponents |e| <= 1000.  Any other
++    value, of any type, gives a structured FAIL_CLOSED_INVALID response; no exception escapes.
+     """
++    try:
++        return _evaluate(params, bounds, lane_dir)
++    except Exception as exc:  # noqa: BLE001 - W43 patch: fail closed on anything unexpected
++        reasons = [f"internal_error:{_type_name(exc)}"]
++        try:
++            return _invalid_response(reasons, bounds)
++        except Exception:  # noqa: BLE001 - caller-supplied bounds without a usable sha256
++            return _invalid_response(reasons)
++
++
++def _evaluate(params: Any, bounds: dict[str, Any] | None, lane_dir: Path | None) -> dict[str, Any]:
+     if bounds is None:
+         try:
+             bounds = load_certified_bounds(lane_dir)
+         except Exception as exc:  # fail closed: no certified bounds, no admission
+             return _invalid_response([f"certified_bounds_unavailable:{type(exc).__name__}"])
+-    if not isinstance(params, dict):
++    if not issubclass(type(params), dict):  # W43 patch: the real type, not a spoofed __class__
+         return _invalid_response(["params_not_dict"], bounds)
+ 
+     errors: list[str] = []
+-    for k in params:
++    snapshot: dict[str, Any] = {}
++    for k, v in dict.items(params):  # W43 patch: stored items, read once, no overridden method
+         if type(k) is not str:
+             errors.append("non_string_key")
+         elif k not in ALLOWED_KEYS:
+             errors.append(f"unknown_key:{_short(k)}")
++        else:
++            snapshot[k] = v
++    params = snapshot
+     parsed: dict[str, Q] = {}
+     for k in REQUIRED_KEYS + OPTIONAL_NUMERIC_KEYS:
+         if k not in params:
+@@ -403,7 +493,7 @@
+     else:
+         hat = {"g2": parsed["g_2"], "f2": parsed["f_2"], "g3": parsed["g_3"], "beta": parsed["beta"],
+                "c_hpsi": parsed["c_hpsi"], "c_R2F2": parsed["c_R2F2"], "c_hh": parsed["c_hh"], "c_4psi": parsed["c_4psi"]}
+-    guard = [k for k, v in hat.items() if abs(v) > TERM_MAGNITUDE_MAX]
++    guard = [k for k, v in hat.items() if abs(v) >= TERM_MAGNITUDE_MAX]  # W43 patch: admit only |t| < 1e300
+     if guard:
+         return _invalid_response([f"term_magnitude_guard:{k}" for k in guard], bounds)
+     terms = {
+@@ -411,7 +501,7 @@
+         "c_hh": hat["c_hh"], "abs_beta_g3": abs(hat["beta"] * hat["g3"]), "abs_c_R2F2": abs(hat["c_R2F2"]),
+         "abs_g3": abs(hat["g3"]), "c_4psi": hat["c_4psi"], "abs_c_hpsi": abs(hat["c_hpsi"]),
+     }
+-    guard = [k for k, v in terms.items() if abs(v) > TERM_MAGNITUDE_MAX]
++    guard = [k for k, v in terms.items() if abs(v) >= TERM_MAGNITUDE_MAX]  # W43 patch: admit only |t| < 1e300
+     if guard:
+         return _invalid_response([f"term_magnitude_guard:{k}" for k in guard], bounds)
+ 

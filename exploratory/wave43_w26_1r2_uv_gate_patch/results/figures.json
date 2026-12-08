@@ -1,0 +1,47 @@
+{
+  "D.figures_ok": true,
+  "checks": {
+    "pdf_fonts_arial_only": true,
+    "pdf_fonts_embedded": true,
+    "png_300_dpi": true,
+    "png_visually_inspected": true
+  },
+  "pdf_file": "figures/uv_gate_patch.pdf",
+  "pdf_fonts": [
+    {
+      "emb": "yes",
+      "name": "Arial-BoldMT",
+      "sub": "yes",
+      "type": "CID TrueType"
+    },
+    {
+      "emb": "yes",
+      "name": "ArialMT",
+      "sub": "yes",
+      "type": "CID TrueType"
+    }
+  ],
+  "pdf_sha256": "c5b97829197970ee6b265a3b83fa280cbafbfd30de86f66214ca8617ae7f9371",
+  "png": {
+    "dpi_x": 300,
+    "dpi_y": 300,
+    "height": 1770,
+    "width": 2160
+  },
+  "png_file": "figures/uv_gate_patch.png",
+  "png_sha256": "1e260a7c9b23fd143451b688ae4d1d9cec68799a90840a171506a31640850010",
+  "visual_inspection": {
+    "earlier_render": "a first render placed the panel (a) legend over the 216/216 label; legends were moved before this inspection",
+    "inspected": true,
+    "observations": [
+      "four panels render; every axis label, tick label, legend entry and bar annotation is readable and none overlap",
+      "(a) pinned 21/21 and 212/216 against patched 21/21 and 216/216",
+      "(b) eight clauses, patched gate passes 75/75; grey bars show the rows the pinned gate gets right",
+      "(c) eleven rows (W26-1R generator, nine boundary families, isolated children) totalling 40,606, title states 0 mismatches",
+      "(d) M1, M2, M4, M5 labelled detected; M3 labelled as surviving the frozen X26-1R probe rule while failing six boundary rows",
+      "text is Arial; no mathtext; no clipped text at the panel edges"
+    ],
+    "png": "figures/uv_gate_patch.png",
+    "png_sha256": "1e260a7c9b23fd143451b688ae4d1d9cec68799a90840a171506a31640850010"
+  }
+}

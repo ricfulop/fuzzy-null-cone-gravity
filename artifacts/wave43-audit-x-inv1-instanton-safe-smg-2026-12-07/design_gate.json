@@ -1,0 +1,32 @@
+{
+  "track": "W43-XINV1",
+  "baseline": "41c9103d4139b2107d9999b92626c6f3e0ee792d",
+  "audited_commit": "f159fb345e431e90adbe01d18fabfbcd9ffb16f7",
+  "audited_freeze": "010e038ae835447b7594fe9efb8137da15f15f8f",
+  "quarantine": ["c3c4dca468a3024c2850e16d0cb2809dc2bc34e9", "a0a5f688fbb2e7f5059e872d5cf42876024236f8", "417c8bef2b3726c30a28f50eb7ae417347029945"],
+  "rules": {
+    "custody_integrity": "Pinned ancestor relations, three freeze files at both revisions, committed target mirror and manifest, three quarantine commands exit 1, hygiene and independent sources without target imports.",
+    "live_replay": "Target byte replay 10/10, 153 warning-as-error tests, Lean 4.36.0 pure Init 18 theorems with zero warnings/sorry and 18/18 live mutation kills.",
+    "mechanism_1a_exact": "Confirm minimal degrees 6 and 12 including gauge-invariant saturating witnesses, 576 monomials, Lie-algebra singlets, charges (3,3), forbidden dimension-six proton channels, exact upper norm <= 1344 sqrt(6) <= 3300, full-space 1-kappa gap proof and 2256 zero off-diagonal/anomalous bilinears.",
+    "mechanism_1a_spectrum": "Dimension 518010 and invariant sector. At kappa=0 Ward control and unperturbed E0 agree; at 1/4,1/2,3/4 require |<T>| and commutator norm above 1e-6, gaps matching archived values, eigenpair residual <=1e-8 and centered densities <=1e-10.",
+    "mechanism_1b_spectrum": "Exact basis, termwise Gauss law, symmetric and nontrivially dynamical matrix, gaps matching published values within 5.1e-7, width-5 / width-4 gap ratio >=0.95, probe charged thresholds >=0.1, strictly decreasing left occupation and agreement at width 5 to 2 percent, transfer eigenvalue >=0.112 across widths, rigorous 26/25 floor scoped to pure gauge.",
+    "mechanism_1b_unitary": "Prove exact finite-H unitarity from integer-scaled symmetry. Compare scipy.linalg.eigh default and numpy.linalg.eigh using identical fixed blocks, ordering and propagation time 0.73 and entrywise maxima of both U*U-I and V^T V-I. Verify backward accuracy and the spectral Gram defect identity, with a solver-independent expm check of the largest-error blocks. Exact residual decimals are library-dependent.",
+    "first_sweep_gate": "Pass only if the archived first sweep AND independently replayed SciPy first-sweep protocol satisfy the frozen 1e-13 ceiling at every width. A post-sweep switch cannot rescue this protocol flag. Report independent NumPy residuals and whether they meet 1e-13; compare the published 3.07e-13, 9.07e-13 and 8.2e-15 values with actual backend output.",
+    "claims_need_no_correction": "No extra material amendment to the audited scope or quantitative claims. Document corresponding counterevidence when false."
+  },
+  "verdicts": {
+    "REFUTED": "Any essential claim fails: custody integrity, either 1A flag, 1B spectrum or 1B physical unitarity.",
+    "AMENDED": "All essential claims pass, but first_sweep_gate, live_replay or claims_need_no_correction fails.",
+    "VERIFIED_PASS": "All eight flags pass."
+  },
+  "tolerances": {
+    "spectrum_abs": 5.1e-7,
+    "occupation_relative_at_w5": 0.02,
+    "lapack_entry_gate": 1e-13,
+    "lapack_backward_normalized": 5e-13,
+    "gram_identity_entry": 2e-13,
+    "expm_unitarity_entry": 1e-13
+  },
+  "compute": "Local CPU only, one thread, Lean -j1, zero remote spend",
+  "missing_evidence": "Reject incomplete or non-boolean inputs. A failed essential flag requires a demonstrated failure, not an unexecuted check."
+}

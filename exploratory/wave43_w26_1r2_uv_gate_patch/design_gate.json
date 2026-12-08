@@ -1,0 +1,2060 @@
+{
+  "schema_version": "w43_w26_1r2_design_gate_v1",
+  "track_id": "W43-W26-1R2",
+  "wave": 43,
+  "title": "Surgical input-validation patch of the W26-1R Link-3 UV gate (uv_eft_gate.py) against the X26-1R counterexamples",
+  "created_date": "2026-12-07",
+  "branch": "research/wave43-w26-1r2-uv-gate-patch-2026-12-07",
+  "lane_relpath": "exploratory/wave43_w26_1r2_uv_gate_patch",
+  "mirror_relpath": "artifacts/wave43-w26-1r2-uv-gate-patch-2026-12-07",
+  "frozen_before_any_patched_gate_run": true,
+  "freeze_rule": "design_gate.json and verdict.py are committed, in the lane and in the mirror, before the patched gate is run against any X26-1, X26-1R, boundary-table or fuzz case, and are never modified afterwards; reproduce.py --check compares their bytes with the freeze commit.",
+  "git_baseline": {
+    "base_commit": "41c9103d4139b2107d9999b92626c6f3e0ee792d",
+    "quarantined_non_ancestors": [
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+      "417c8bef2b3726c30a28f50eb7ae417347029945"
+    ],
+    "no_push_no_pr": true,
+    "allowed_write_paths": [
+      "exploratory/wave43_w26_1r2_uv_gate_patch/",
+      "artifacts/wave43-w26-1r2-uv-gate-patch-2026-12-07/"
+    ],
+    "read_only_paths": [
+      "exploratory/wave29_w26_1r_coupled_eft_sdp_repair/",
+      "exploratory/wave42_audit_x26_1r_coupled_eft_sdp/",
+      "paper1/",
+      "paper2/",
+      "paper3_su3_kms/",
+      "paper4_4d_graviton_bootstrap/"
+    ]
+  },
+  "pinned_inputs": {
+    "target": {
+      "commit": "2d7ad976731483480fc7aa340900f0ed10494a7c",
+      "lane": "exploratory/wave29_w26_1r_coupled_eft_sdp_repair",
+      "files": 52
+    },
+    "audit": {
+      "commit": "0d7f53e0ec39b700bad9f839304a1a6743854a07",
+      "lane": "exploratory/wave42_audit_x26_1r_coupled_eft_sdp",
+      "files": 28,
+      "verdict": "REFUTED (M1 only)"
+    },
+    "x26_1_audit_commit": "e2d770bdc731b905e33f803d614655a3b22b1958",
+    "sha256": {
+      "exploratory/wave29_w26_1r_coupled_eft_sdp_repair/uv_eft_gate.py": "e71b4a2d3f81d085dc3a13f1571172ee2e7aabf17cef592539536f5175b4654d",
+      "exploratory/wave29_w26_1r_coupled_eft_sdp_repair/results/gate_bounds.json": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+      "exploratory/wave29_w26_1r_coupled_eft_sdp_repair/report.md": "43a421e6bb06514d9f18719feb30eb1a5f63cb1b3f60dd7918fdb0697760d563",
+      "exploratory/wave29_w26_1r_coupled_eft_sdp_repair/m1_gate_checks.py": "c04e10348c319ce7a0c9ea0e844ca1d3325d4484dbbc0e8a79c2da1f8b725158",
+      "exploratory/wave29_w26_1r_coupled_eft_sdp_repair/probe_gate.py": "ce73e354d277fb4db1b94148bd750e785bd9251b75824334e4f80586d3363a95",
+      "exploratory/wave42_audit_x26_1r_coupled_eft_sdp/uv_probe.py": "02d34154f7eaafd7470a821e2768c42dd5f99f2bb47abfe0a3382bcd47a33c2b",
+      "exploratory/wave42_audit_x26_1r_coupled_eft_sdp/audit_data.py": "37203e5b2bed3319526e4fe24e545ab482e5d9527a6c8ca0bb8c4f269155ee47",
+      "exploratory/wave42_audit_x26_1r_coupled_eft_sdp/results/uv.json": "110dfd3a79cecb1019dd560898d4df39f45eac9dcb0afb3808874f87a0081993",
+      "exploratory/wave42_audit_x26_1r_coupled_eft_sdp/report.md": "92f9f21fa840e7448b6ddd0a0605644dabea4042b4ecdd25920e674241eb4715"
+    },
+    "bounds_copy": "results/gate_bounds.json in this lane is a byte-identical copy of the target's results/gate_bounds.json (SHA-256 eef277c3...); the patched gate pins that hash unchanged."
+  },
+  "documented_contract": {
+    "sources": [
+      {
+        "file": "exploratory/wave29_w26_1r_coupled_eft_sdp_repair/uv_eft_gate.py",
+        "lines": "20-22",
+        "text": "guards: integers above 600 bits, strings over 64 characters, decimal exponents over 1000 and inputs above 1e150 are rejected; every product term must stay below 1e300; unknown keys are rejected;"
+      },
+      {
+        "file": "exploratory/wave29_w26_1r_coupled_eft_sdp_repair/report.md",
+        "lines": "87",
+        "text": "Guards reject inputs above 1e150, integers above 600 bits, strings over 64 characters, decimal exponents over 1000, and any product term at or above 1e300."
+      },
+      {
+        "file": "exploratory/wave42_audit_x26_1r_coupled_eft_sdp/report.md",
+        "lines": "3, 54-75",
+        "text": "The advertised guard requires every product term to stay below 10^300. ... All individual input magnitudes are within their input caps. ... A second boundary test at beta^2=10^300 proceeded to a single-channel rejection, bypassing the documented numerical guard. ... admission of a numeric string with 65 leading spaces after trimming, and an uncaught integer-to-string ValueError on an oversized integer supplied directly in the units field."
+      },
+      {
+        "file": "exploratory/wave42_audit_x26_1r_coupled_eft_sdp/uv_probe.py",
+        "lines": "83",
+        "text": "huge_scale_ratio: M_s 1e-1000, M_P_GeV 1e150, M_KK 1e150, physical_GeV -> ADMISSIBLE"
+      },
+      {
+        "file": "exploratory/wave42_audit_x26_1r_coupled_eft_sdp/design_gate.json",
+        "lines": "13",
+        "text": "For M1 this includes accepting an invalid input or rejecting a valid one inside the advertised contract"
+      },
+      {
+        "file": "exploratory/wave29_w26_1r_coupled_eft_sdp_repair/m1_gate_checks.py",
+        "lines": "101",
+        "text": "the W26-1R fuzz oracle admits an input with abs(q) <= Q(10) ** 150"
+      }
+    ],
+    "boundaries": {
+      "input_magnitude": {
+        "limit": "10^150",
+        "admit": "|x| <= 10^150",
+        "reject": "|x| > 10^150",
+        "rejecting_comparator": "abs(q) > INPUT_MAGNITUDE_MAX (unchanged from the pinned gate)",
+        "why_not_ge": "The contract rejects inputs ABOVE 1e150, and X26-1R's huge_scale_ratio case expects M_P_GeV = M_KK = 1e150 to be ADMISSIBLE. A >= comparator would reject a valid input inside the advertised contract, which X26-1R's own precedence counts as a refutation."
+      },
+      "product_term_magnitude": {
+        "limit": "10^300",
+        "admit": "|t| < 10^300",
+        "reject": "|t| >= 10^300",
+        "rejecting_comparator": "abs(v) >= TERM_MAGNITUDE_MAX in both product-term guards (pinned gate: >)",
+        "applies_to": "the eight normalised couplings g2, f2, g3, beta, c_hpsi, c_R2F2, c_hh, c_4psi and the ten margin terms g2, abs_f2, abs_beta, beta2, c_hh, abs_beta_g3, abs_c_R2F2, abs_g3, c_4psi, abs_c_hpsi"
+      },
+      "string_length": {
+        "limit": 64,
+        "admit": "len(raw) <= 64",
+        "reject": "len(raw) > 64",
+        "measured_on": "the raw string, before whitespace is trimmed (pinned gate: after)"
+      },
+      "integer_bits": {
+        "limit": 600,
+        "reject": "bit_length > 600 (unchanged)"
+      },
+      "decimal_exponent": {
+        "limit": 1000,
+        "reject": "|exponent| > 1000 (unchanged)"
+      },
+      "control_values": "every value of any Python type in units, include_ir_const_c0, an unknown key or a non-string key yields a structured FAIL_CLOSED_INVALID response; a description of an untrusted value never converts an integer above 2000 bits or any container to text",
+      "description_format": "an untrusted value in an error message is described as repr(value) for a str of at most 1024 characters, a float, a bool, None or an int of at most 2000 bits; as repr of its first 40 characters for a longer str; as <int with N bits> for a larger int; and as <TypeName> for any other type; the text is then cut to 40 characters as in the pinned gate",
+      "fail_closed": "no exception escapes evaluate_uv_vacuum; an unexpected internal exception becomes FAIL_CLOSED_INVALID with internal_error:<type>, and its count must be 0 in every run"
+    }
+  },
+  "x26_1r_discrepancies": {
+    "limits_positive_exact": {
+      "expected": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "ADMISSIBLE",
+      "class": "term_boundary_equality"
+    },
+    "beta_squared_exact": {
+      "expected": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "REJECT_SINGLE_CHANNEL",
+      "class": "term_boundary_equality"
+    },
+    "guard_trim_length": {
+      "expected": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "ADMISSIBLE",
+      "class": "length_measured_after_trim"
+    },
+    "direct_oversize_units": {
+      "expected": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "EXCEPTION",
+      "class": "unrepresentable_control_value"
+    }
+  },
+  "patch_change_set": {
+    "may_change": [
+      "module docstring",
+      "imports: the verdict import is dropped (the gate becomes standalone) and json is imported",
+      "parse_exact: the length guard tests the raw string before trimming",
+      "_short: bounded, never-raising description of an untrusted value",
+      "_load: the bounds file is parsed from the same bytes that were hashed, by a local strict-JSON reader",
+      "evaluate_uv_vacuum: snapshot of stored dict items, exact dict type test, strict product-term comparators, fail-closed wrapper",
+      "new private helpers and constants for the above"
+    ],
+    "must_be_ast_identical_to_pinned": [
+      "LANE",
+      "BOUNDS_RELPATH",
+      "BOUNDS_SHA256",
+      "REQUIRED_KEYS",
+      "OPTIONAL_NUMERIC_KEYS",
+      "CONTROL_KEYS",
+      "ALLOWED_KEYS",
+      "UNITS",
+      "INT_BIT_LENGTH_MAX",
+      "MAX_STRING_LENGTH",
+      "MAX_DECIMAL_EXPONENT",
+      "INPUT_MAGNITUDE_MAX",
+      "TERM_MAGNITUDE_MAX",
+      "EPS_MAX",
+      "DEFAULT_M_IR_OVER_M",
+      "LOG_PRECISIONS",
+      "MAX_REPORTED_ERRORS",
+      "_DEC_RE",
+      "_RAT_RE",
+      "CORRIDOR_STATEMENT",
+      "HONEST_OPEN_ASSUMPTIONS",
+      "_parse_decimal_string",
+      "_ln_int",
+      "_odd_part",
+      "_decide",
+      "log_inverse_bracket",
+      "_poly",
+      "_margin_spec",
+      "load_certified_bounds",
+      "_decimal_text",
+      "_corridor",
+      "_bounds_source",
+      "_invalid_response",
+      "_peval"
+    ],
+    "evaluator_tail_rule": "the evaluator's statements from the M_eff assignment to the final return are AST-identical to the pinned evaluator's, after replacing exactly two comparison operators (Gt -> GtE) in the two product-term guards"
+  },
+  "case_sets": {
+    "x26_1_historical": {
+      "count": 21,
+      "source": "X26-1R uv_probe.historical() at 0d7f53e0, whose labels it checks against the X26-1 probe at e2d770bd; run by X26-1R's own probe() in isolated python -I -B children",
+      "pass_rule": "X26-1R's pass flag: status equals the expected status; the corridor statement is present and evaluated iff the status is not FAIL_CLOSED_INVALID; REJECT_COUPLED_SDP also sets excluded_only_by_coupled_sdp"
+    },
+    "x26_1r_adversarial": {
+      "count": 216,
+      "source": "X26-1R uv_probe.new_cases() (214 rows: 18 named inputs, 3 malformed JSON payloads, direct_oversize_units and 192 seeded rows) plus tampered_bytes and missing_bounds, executed by X26-1R's own probe() at 0d7f53e0 with this lane as the target directory",
+      "pass_rule": "X26-1R's pass flag, as for the historical cases (PARSE_REJECT for malformed JSON)",
+      "expectations": "the expected status of every one of the 21 + 216 cases equals the 'expected' field of X26-1R results/uv.json, in order"
+    },
+    "w26_1r_rows": {
+      "source": "W26-1R m1_gate_checks.guard_cases() (21 rows) and subnormal_checks() (8 rows) at 2d7ad976",
+      "pass_rule": "status equals the W26-1R expectation and the W26-1R error code appears, except the pre-registered change below; timings are not part of the pass rule",
+      "pre_registered_expectation_change": {
+        "product_at_guard_edge": {
+          "w26_1r_expected": "REJECT_SINGLE_CHANNEL",
+          "patched_expected": "FAIL_CLOSED_INVALID",
+          "patched_error_code": "term_magnitude_guard",
+          "reason": "beta = g_3 = 1e150 make beta^2 = |beta g3| = 1e300, product terms at the limit; W26-1R report.md line 87 rejects terms at or above 1e300, so W26-1R's own row (m1_gate_checks.py line 548) encoded the defect X26-1R found"
+        }
+      },
+      "w26_1r_probe_gate_cases": "W26-1R probe_gate.cases() (the same 21 X26-1 cases) must also pass 21/21"
+    },
+    "boundary_table": {
+      "count": 75,
+      "pass_rule": "status equals expected_status; every expected_error_substring occurs in some validation error; the response is strict JSON; the corridor is evaluated iff the status is not FAIL_CLOSED_INVALID; no exception escapes and no internal_error occurs",
+      "builders": {
+        "pow10": "sign * 10**exp + add (Python int)",
+        "pow2": "2**exp + add (Python int)",
+        "float": "float(value) for nan, inf, -inf",
+        "float_next_up": "math.nextafter(value, inf)",
+        "repeat": "concatenation of text * count over parts",
+        "decimal": "decimal.Decimal(value)",
+        "raising_object": "instance of class RaisingObject whose __repr__, __str__, __format__, __eq__, __bool__ and __len__ raise; __hash__ raises unless hashable is true",
+        "nested_list": "a list nested depth levels deep",
+        "str_subclass": "StrSub(value) with class StrSub(str)",
+        "bytes": "value encoded as UTF-8 bytes",
+        "params_extra_key": "dict(base) plus one extra item key -> value",
+        "params_replace_key": "dict(base) with old removed and key -> base[old] inserted",
+        "raising_dict": "RaisingDict(items): a dict subclass whose __getitem__, get, __contains__, __iter__, keys, items, values and __len__ raise",
+        "fake_dict_object": "an object whose __class__ property returns dict"
+      },
+      "rows": [
+        {
+          "id": "X1_limits_positive_exact",
+          "clause": "term",
+          "params": {
+            "M_s": "1e40",
+            "M_KK": "1e40",
+            "g_2": "1e100",
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "physical_GeV",
+            "M_P_GeV": "1e60"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "term_magnitude_guard:g2"
+          ],
+          "source": "X26-1R uv_probe.py at 0d7f53e0 lines 16 and 88"
+        },
+        {
+          "id": "X2_beta_squared_exact",
+          "clause": "term",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": "1e150",
+            "beta": "1e150",
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "term_magnitude_guard:beta2",
+            "term_magnitude_guard:abs_beta_g3"
+          ],
+          "source": "X26-1R uv_probe.py at 0d7f53e0 line 90"
+        },
+        {
+          "id": "X3_guard_trim_length",
+          "clause": "length",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M",
+            "m_IR_over_M": {
+              "__build__": "repeat",
+              "parts": [
+                [
+                  " ",
+                  65
+                ],
+                [
+                  "1e-6",
+                  1
+                ]
+              ]
+            }
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_m_IR_over_M_must_be_in_(0,1/100]:string_too_long"
+          ],
+          "source": "X26-1R uv_probe.py at 0d7f53e0 line 91"
+        },
+        {
+          "id": "X4_direct_oversize_units",
+          "clause": "control",
+          "params": {
+            "M_s": 1,
+            "M_KK": 1,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": {
+              "__build__": "pow10",
+              "exp": 5000
+            }
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_units:<int with 16610 bits>"
+          ],
+          "source": "X26-1R uv_probe.py at 0d7f53e0 lines 27-28 and 96"
+        },
+        {
+          "id": "I01_c_R2_exactly_1e150",
+          "clause": "input",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": "1e150",
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "ADMISSIBLE",
+          "expected_error_substrings": []
+        },
+        {
+          "id": "I02_c_R2_exactly_minus_1e150",
+          "clause": "input",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": "-1e150",
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "ADMISSIBLE",
+          "expected_error_substrings": []
+        },
+        {
+          "id": "I03_c_R2_just_above_1e150",
+          "clause": "input",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": "1.0000000000000000000000000000000000000001e150",
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_numeric:c_R2:magnitude_guard"
+          ]
+        },
+        {
+          "id": "I04_g_2_int_10_150",
+          "clause": "input",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": {
+              "__build__": "pow10",
+              "exp": 150
+            },
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "ADMISSIBLE",
+          "expected_error_substrings": []
+        },
+        {
+          "id": "I05_g_2_int_10_150_plus_1",
+          "clause": "input",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": {
+              "__build__": "pow10",
+              "exp": 150,
+              "add": 1
+            },
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_numeric:g_2:magnitude_guard"
+          ]
+        },
+        {
+          "id": "I06_g_2_int_minus_10_150",
+          "clause": "input",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": {
+              "__build__": "pow10",
+              "exp": 150,
+              "sign": -1
+            },
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "REJECT_SINGLE_CHANNEL",
+          "expected_error_substrings": []
+        },
+        {
+          "id": "I07_g_2_float_1e150",
+          "clause": "input",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 1e+150,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "ADMISSIBLE",
+          "expected_error_substrings": []
+        },
+        {
+          "id": "I08_g_2_float_next_above_1e150",
+          "clause": "input",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": {
+              "__build__": "float_next_up",
+              "value": 1e+150
+            },
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_numeric:g_2:magnitude_guard"
+          ]
+        },
+        {
+          "id": "I09_huge_scale_ratio",
+          "clause": "input",
+          "params": {
+            "M_s": "1e-1000",
+            "M_KK": "1e150",
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "physical_GeV",
+            "M_P_GeV": "1e150"
+          },
+          "expected_status": "ADMISSIBLE",
+          "expected_error_substrings": [],
+          "source": "X26-1R uv_probe.py at 0d7f53e0 line 83"
+        },
+        {
+          "id": "I10_M_P_just_above_1e150",
+          "clause": "input",
+          "params": {
+            "M_s": 1,
+            "M_KK": 1,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "physical_GeV",
+            "M_P_GeV": "1.0000000001e150"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_M_P_GeV:magnitude_guard"
+          ]
+        },
+        {
+          "id": "T01_limits_positive_below",
+          "clause": "term",
+          "params": {
+            "M_s": "1e40",
+            "M_KK": "1e40",
+            "g_2": "0.999999999e100",
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "physical_GeV",
+            "M_P_GeV": "1e60"
+          },
+          "expected_status": "ADMISSIBLE",
+          "expected_error_substrings": [],
+          "source": "X26-1R uv_probe.py at 0d7f53e0 line 87"
+        },
+        {
+          "id": "T02_limits_positive_above",
+          "clause": "term",
+          "params": {
+            "M_s": "1e40",
+            "M_KK": "1e40",
+            "g_2": "1.000000001e100",
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "physical_GeV",
+            "M_P_GeV": "1e60"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "term_magnitude_guard:g2"
+          ],
+          "source": "X26-1R uv_probe.py at 0d7f53e0 line 89"
+        },
+        {
+          "id": "T03_g2_exactly_minus_1e300",
+          "clause": "term",
+          "params": {
+            "M_s": "1e40",
+            "M_KK": "1e40",
+            "g_2": "-1e100",
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "physical_GeV",
+            "M_P_GeV": "1e60"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "term_magnitude_guard:g2"
+          ]
+        },
+        {
+          "id": "T04_g2_just_below_1e300",
+          "clause": "term",
+          "params": {
+            "M_s": "1e40",
+            "M_KK": "1e40",
+            "g_2": "9.99999999999999999999999999999999999999999999999999999999e99",
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "physical_GeV",
+            "M_P_GeV": "1e60"
+          },
+          "expected_status": "ADMISSIBLE",
+          "expected_error_substrings": []
+        },
+        {
+          "id": "T05_beta2_exactly_1e300_negative_beta",
+          "clause": "term",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": "-1e150",
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "term_magnitude_guard:beta2"
+          ]
+        },
+        {
+          "id": "T06_beta2_just_below_1e300",
+          "clause": "term",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": "9.999999999999999999999999999999e149",
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "REJECT_SINGLE_CHANNEL",
+          "expected_error_substrings": []
+        },
+        {
+          "id": "T07_beta2_at_1e300_beta_g3_below",
+          "clause": "term",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": "9.99999999e149",
+            "beta": "1e150",
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "term_magnitude_guard:beta2"
+          ]
+        },
+        {
+          "id": "T08_beta2_and_beta_g3_below",
+          "clause": "term",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": "1e150",
+            "beta": "9.999e149",
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "REJECT_SINGLE_CHANNEL",
+          "expected_error_substrings": []
+        },
+        {
+          "id": "T09_f2_exactly_1e300",
+          "clause": "term",
+          "params": {
+            "M_s": "1e40",
+            "M_KK": "1e40",
+            "g_2": 0,
+            "f_2": "1e100",
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "physical_GeV",
+            "M_P_GeV": "1e60"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "term_magnitude_guard:f2"
+          ]
+        },
+        {
+          "id": "T10_c_hpsi_exactly_1e300",
+          "clause": "term",
+          "params": {
+            "M_s": "1e20",
+            "M_KK": "1e20",
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 1,
+            "units": "physical_GeV",
+            "M_P_GeV": "1e90"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "term_magnitude_guard:c_hpsi"
+          ]
+        },
+        {
+          "id": "T11_c_4psi_exactly_1e300",
+          "clause": "term",
+          "params": {
+            "M_s": "1e20",
+            "M_KK": "1e20",
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "physical_GeV",
+            "M_P_GeV": "1e90",
+            "c_4psi": "1e80"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "term_magnitude_guard:c_4psi"
+          ]
+        },
+        {
+          "id": "T12_g3_exactly_1e300",
+          "clause": "term",
+          "params": {
+            "M_s": "1e75",
+            "M_KK": "1e75",
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 1,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "physical_GeV",
+            "M_P_GeV": "1e100"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "term_magnitude_guard:g3"
+          ]
+        },
+        {
+          "id": "T13_beta_hat_1e150_beta2_1e300",
+          "clause": "term",
+          "params": {
+            "M_s": "1e75",
+            "M_KK": "1e75",
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 1,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "physical_GeV",
+            "M_P_GeV": "1e100"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "term_magnitude_guard:beta2"
+          ]
+        },
+        {
+          "id": "T14_c_R2F2_exactly_1e300",
+          "clause": "term",
+          "params": {
+            "M_s": "1e20",
+            "M_KK": "1e20",
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "physical_GeV",
+            "M_P_GeV": "1e90",
+            "c_R2F2": 1
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "term_magnitude_guard:c_R2F2"
+          ]
+        },
+        {
+          "id": "T15_c_hh_exactly_1e300",
+          "clause": "term",
+          "params": {
+            "M_s": "1e20",
+            "M_KK": "1e20",
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "physical_GeV",
+            "M_P_GeV": "1e90",
+            "c_hh": "1e80"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "term_magnitude_guard:c_hh"
+          ]
+        },
+        {
+          "id": "T16_c_hpsi_just_below_1e300",
+          "clause": "term",
+          "params": {
+            "M_s": "1e20",
+            "M_KK": "1e20",
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": "0.9999999999999999999999",
+            "units": "physical_GeV",
+            "M_P_GeV": "1e90"
+          },
+          "expected_status": "REJECT_COUPLED_SDP",
+          "expected_error_substrings": []
+        },
+        {
+          "id": "L01_raw_64_leading_spaces",
+          "clause": "length",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M",
+            "m_IR_over_M": {
+              "__build__": "repeat",
+              "parts": [
+                [
+                  " ",
+                  60
+                ],
+                [
+                  "1e-6",
+                  1
+                ]
+              ]
+            }
+          },
+          "expected_status": "ADMISSIBLE",
+          "expected_error_substrings": []
+        },
+        {
+          "id": "L02_raw_65_leading_spaces",
+          "clause": "length",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M",
+            "m_IR_over_M": {
+              "__build__": "repeat",
+              "parts": [
+                [
+                  " ",
+                  61
+                ],
+                [
+                  "1e-6",
+                  1
+                ]
+              ]
+            }
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "string_too_long"
+          ]
+        },
+        {
+          "id": "L03_raw_65_trailing_tabs",
+          "clause": "length",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": {
+              "__build__": "repeat",
+              "parts": [
+                [
+                  "1e-6",
+                  1
+                ],
+                [
+                  "\t",
+                  61
+                ]
+              ]
+            },
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_numeric:g_2:string_too_long"
+          ]
+        },
+        {
+          "id": "L04_raw_64_unicode_spaces",
+          "clause": "length",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": {
+              "__build__": "repeat",
+              "parts": [
+                [
+                  "\u3000",
+                  30
+                ],
+                [
+                  "12",
+                  1
+                ],
+                [
+                  "\u00a0",
+                  32
+                ]
+              ]
+            },
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "ADMISSIBLE",
+          "expected_error_substrings": []
+        },
+        {
+          "id": "L05_raw_65_unicode_spaces",
+          "clause": "length",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": {
+              "__build__": "repeat",
+              "parts": [
+                [
+                  "\u3000",
+                  31
+                ],
+                [
+                  "12",
+                  1
+                ],
+                [
+                  "\u00a0",
+                  32
+                ]
+              ]
+            },
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_numeric:g_2:string_too_long"
+          ]
+        },
+        {
+          "id": "L06_raw_64_digits",
+          "clause": "length",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": {
+              "__build__": "repeat",
+              "parts": [
+                [
+                  "0.",
+                  1
+                ],
+                [
+                  "0",
+                  61
+                ],
+                [
+                  "1",
+                  1
+                ]
+              ]
+            },
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "ADMISSIBLE",
+          "expected_error_substrings": []
+        },
+        {
+          "id": "L07_raw_65_digits",
+          "clause": "length",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": {
+              "__build__": "repeat",
+              "parts": [
+                [
+                  "0.",
+                  1
+                ],
+                [
+                  "0",
+                  62
+                ],
+                [
+                  "1",
+                  1
+                ]
+              ]
+            },
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_numeric:g_2:string_too_long"
+          ]
+        },
+        {
+          "id": "L08_raw_64_whitespace_only",
+          "clause": "length",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": {
+              "__build__": "repeat",
+              "parts": [
+                [
+                  " ",
+                  64
+                ]
+              ]
+            },
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_numeric:g_2:empty_string"
+          ]
+        },
+        {
+          "id": "L09_million_spaces",
+          "clause": "length",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": {
+              "__build__": "repeat",
+              "parts": [
+                [
+                  " ",
+                  1000000
+                ]
+              ]
+            },
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_numeric:g_2:string_too_long"
+          ]
+        },
+        {
+          "id": "L10_million_char_units",
+          "clause": "length",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": {
+              "__build__": "repeat",
+              "parts": [
+                [
+                  "x",
+                  1000000
+                ]
+              ]
+            }
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_units:"
+          ]
+        },
+        {
+          "id": "E01_ir_exponent_minus_1000",
+          "clause": "exponent",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M",
+            "m_IR_over_M": "1e-1000"
+          },
+          "expected_status": "ADMISSIBLE",
+          "expected_error_substrings": []
+        },
+        {
+          "id": "E02_ir_exponent_minus_1001",
+          "clause": "exponent",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M",
+            "m_IR_over_M": "1e-1001"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "magnitude_guard"
+          ]
+        },
+        {
+          "id": "E03_zero_with_exponent_1001",
+          "clause": "exponent",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": "0e1001",
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_numeric:g_2:magnitude_guard"
+          ]
+        },
+        {
+          "id": "E04_padded_exponent_150",
+          "clause": "exponent",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": "1e+0000150",
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "ADMISSIBLE",
+          "expected_error_substrings": []
+        },
+        {
+          "id": "N01_int_601_bits",
+          "clause": "integer",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": {
+              "__build__": "pow2",
+              "exp": 600
+            },
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_numeric:g_2:magnitude_guard"
+          ]
+        },
+        {
+          "id": "N02_int_600_bits",
+          "clause": "integer",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": {
+              "__build__": "pow2",
+              "exp": 600,
+              "add": -1
+            },
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_numeric:g_2:magnitude_guard"
+          ]
+        },
+        {
+          "id": "N03_int_10_100000",
+          "clause": "integer",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": {
+              "__build__": "pow10",
+              "exp": 100000
+            },
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_numeric:c_R2:magnitude_guard"
+          ]
+        },
+        {
+          "id": "C01_units_negative_10_100000",
+          "clause": "control",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": {
+              "__build__": "pow10",
+              "exp": 100000,
+              "sign": -1
+            }
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_units:<int with 332193 bits>"
+          ]
+        },
+        {
+          "id": "C02_c0_switch_10_5000",
+          "clause": "control",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M",
+            "include_ir_const_c0": {
+              "__build__": "pow10",
+              "exp": 5000
+            }
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_include_ir_const_c0_not_bool"
+          ]
+        },
+        {
+          "id": "C03_units_raising_repr_object",
+          "clause": "control",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": {
+              "__build__": "raising_object"
+            }
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_units:<RaisingObject>"
+          ]
+        },
+        {
+          "id": "C04_units_nested_list_depth_100000",
+          "clause": "control",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": {
+              "__build__": "nested_list",
+              "depth": 100000
+            }
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_units:<list>"
+          ]
+        },
+        {
+          "id": "C05_units_str_subclass",
+          "clause": "control",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": {
+              "__build__": "str_subclass",
+              "value": "dimensionless_M"
+            }
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_units:<StrSub>"
+          ]
+        },
+        {
+          "id": "C06_units_bytes",
+          "clause": "control",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": {
+              "__build__": "bytes",
+              "value": "dimensionless_M"
+            }
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_units:<bytes>"
+          ]
+        },
+        {
+          "id": "C07_unknown_key_million_chars",
+          "clause": "control",
+          "params": {
+            "__build__": "params_extra_key",
+            "base": {
+              "M_s": 10000,
+              "M_KK": 100000,
+              "g_2": 0,
+              "f_2": 0,
+              "g_3": 0,
+              "beta": 0,
+              "c_R2": 0,
+              "c_hpsi": 0,
+              "units": "dimensionless_M"
+            },
+            "key": {
+              "__build__": "repeat",
+              "parts": [
+                [
+                  "z",
+                  1000000
+                ]
+              ]
+            },
+            "value": 1
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "unknown_key:'zzz"
+          ]
+        },
+        {
+          "id": "C08_non_string_key_10_5000",
+          "clause": "control",
+          "params": {
+            "__build__": "params_extra_key",
+            "base": {
+              "M_s": 10000,
+              "M_KK": 100000,
+              "g_2": 0,
+              "f_2": 0,
+              "g_3": 0,
+              "beta": 0,
+              "c_R2": 0,
+              "c_hpsi": 0,
+              "units": "dimensionless_M"
+            },
+            "key": {
+              "__build__": "pow10",
+              "exp": 5000
+            },
+            "value": 1
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "non_string_key"
+          ]
+        },
+        {
+          "id": "C09_str_subclass_key",
+          "clause": "control",
+          "params": {
+            "__build__": "params_replace_key",
+            "base": {
+              "M_s": 10000,
+              "M_KK": 100000,
+              "g_2": 0,
+              "f_2": 0,
+              "g_3": 0,
+              "beta": 0,
+              "c_R2": 0,
+              "c_hpsi": 0,
+              "units": "dimensionless_M"
+            },
+            "old": "g_2",
+            "key": {
+              "__build__": "str_subclass",
+              "value": "g_2"
+            }
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "non_string_key",
+            "missing_required_key:g_2"
+          ]
+        },
+        {
+          "id": "C10_raising_key_object",
+          "clause": "control",
+          "params": {
+            "__build__": "params_extra_key",
+            "base": {
+              "M_s": 10000,
+              "M_KK": 100000,
+              "g_2": 0,
+              "f_2": 0,
+              "g_3": 0,
+              "beta": 0,
+              "c_R2": 0,
+              "c_hpsi": 0,
+              "units": "dimensionless_M"
+            },
+            "key": {
+              "__build__": "raising_object",
+              "hashable": true
+            },
+            "value": 1
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "non_string_key"
+          ]
+        },
+        {
+          "id": "C11_dict_subclass_with_raising_lookups",
+          "clause": "control",
+          "params": {
+            "__build__": "raising_dict",
+            "items": {
+              "M_s": 10000,
+              "M_KK": 100000,
+              "g_2": 0,
+              "f_2": 0,
+              "g_3": 0,
+              "beta": 0,
+              "c_R2": 0,
+              "c_hpsi": 0,
+              "units": "dimensionless_M"
+            }
+          },
+          "expected_status": "ADMISSIBLE",
+          "expected_error_substrings": []
+        },
+        {
+          "id": "C12_object_claiming_dict_class",
+          "clause": "control",
+          "params": {
+            "__build__": "fake_dict_object"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "params_not_dict"
+          ]
+        },
+        {
+          "id": "C13_M_P_int_10_5000",
+          "clause": "control",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M",
+            "M_P_GeV": {
+              "__build__": "pow10",
+              "exp": 5000
+            }
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_M_P_GeV:magnitude_guard"
+          ]
+        },
+        {
+          "id": "C14_ir_int_minus_10_5000",
+          "clause": "control",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M",
+            "m_IR_over_M": {
+              "__build__": "pow10",
+              "exp": 5000,
+              "sign": -1
+            }
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_m_IR_over_M_must_be_in_(0,1/100]:magnitude_guard"
+          ]
+        },
+        {
+          "id": "C15_g_2_decimal_object",
+          "clause": "control",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": {
+              "__build__": "decimal",
+              "value": "1"
+            },
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_numeric:g_2:unsupported_type"
+          ]
+        },
+        {
+          "id": "C16_params_list",
+          "clause": "control",
+          "params": [],
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "params_not_dict"
+          ]
+        },
+        {
+          "id": "F01_g_2_float_nan",
+          "clause": "non_finite",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": {
+              "__build__": "float",
+              "value": "nan"
+            },
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_numeric:g_2:non_finite"
+          ]
+        },
+        {
+          "id": "F02_g_2_float_inf",
+          "clause": "non_finite",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": {
+              "__build__": "float",
+              "value": "inf"
+            },
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_numeric:g_2:non_finite"
+          ]
+        },
+        {
+          "id": "F03_beta_float_minus_inf",
+          "clause": "non_finite",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": {
+              "__build__": "float",
+              "value": "-inf"
+            },
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_numeric:beta:non_finite"
+          ]
+        },
+        {
+          "id": "F04_g_2_string_NaN",
+          "clause": "non_finite",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": "NaN",
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_numeric:g_2:not_a_number"
+          ]
+        },
+        {
+          "id": "F05_g_2_string_Infinity",
+          "clause": "non_finite",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": "Infinity",
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_numeric:g_2:not_a_number"
+          ]
+        },
+        {
+          "id": "F06_ir_float_nan",
+          "clause": "non_finite",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M",
+            "m_IR_over_M": {
+              "__build__": "float",
+              "value": "nan"
+            }
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_m_IR_over_M_must_be_in_(0,1/100]:non_finite"
+          ]
+        },
+        {
+          "id": "F07_M_P_float_inf",
+          "clause": "non_finite",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M",
+            "M_P_GeV": {
+              "__build__": "float",
+              "value": "inf"
+            }
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_M_P_GeV:non_finite"
+          ]
+        },
+        {
+          "id": "F08_g_2_decimal_nan",
+          "clause": "non_finite",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": {
+              "__build__": "decimal",
+              "value": "NaN"
+            },
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "FAIL_CLOSED_INVALID",
+          "expected_error_substrings": [
+            "invalid_numeric:g_2:unsupported_type"
+          ]
+        },
+        {
+          "id": "V01_ordinary",
+          "clause": "valid",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "ADMISSIBLE",
+          "expected_error_substrings": []
+        },
+        {
+          "id": "V02_subnormal_ir",
+          "clause": "valid",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M",
+            "m_IR_over_M": 5e-324
+          },
+          "expected_status": "ADMISSIBLE",
+          "expected_error_substrings": []
+        },
+        {
+          "id": "V03_single_channel_rejection",
+          "clause": "valid",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": -1000,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": 0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "REJECT_SINGLE_CHANNEL",
+          "expected_error_substrings": []
+        },
+        {
+          "id": "V04_coupled_only_rejection",
+          "clause": "valid",
+          "params": {
+            "M_s": 10000,
+            "M_KK": 100000,
+            "g_2": 0,
+            "f_2": 0,
+            "g_3": 0,
+            "beta": 0,
+            "c_R2": 0,
+            "c_hpsi": -1000000000.0,
+            "units": "dimensionless_M"
+          },
+          "expected_status": "REJECT_COUPLED_SDP",
+          "expected_error_substrings": []
+        }
+      ]
+    }
+  },
+  "fuzz": {
+    "oracle": {
+      "validity": "contract_oracle.py: an independent implementation of the documented contract (character scanning and decimal.Decimal, no regular expressions, exact type tests, snapshot of stored dict items); raw string length <= 64; |input| <= 10^150; every product term |t| < 10^300; integers <= 600 bits; decimal exponents |e| <= 1000",
+      "margins": "for an input the validity oracle admits, the expected status and failed bounds come from the W26-1R independent margin oracle (m1_gate_checks.Oracle at 2d7ad976, used read-only), and the disclosed corridor must pass its corridor_ok test",
+      "differential": "for every input the validity oracle admits, the patched response equals the pinned W26-1R gate's response on a plain-dict copy of the stored items (JSON with sorted keys)",
+      "ambiguous": "a case the W26-1R oracle marks ambiguous (|margin| <= 1e-40 relative) is counted and excluded from the status comparison, as in W26-1R; the differential comparison still applies"
+    },
+    "generators": {
+      "w26_1r_replay": {
+        "source": "m1_gate_checks.gen_case at 2d7ad976 with allow_objects=True",
+        "seed": 2912061,
+        "cases": 20000
+      },
+      "boundary": {
+        "source": "fuzz_gate.py boundary generator (this lane)",
+        "seed": 4326107,
+        "cases": 20000,
+        "families": {
+          "term_boundary_physical": 0.18,
+          "term_boundary_dimensionless": 0.07,
+          "input_boundary": 0.15,
+          "raw_length": 0.15,
+          "exponent": 0.05,
+          "control_values": 0.12,
+          "params_container": 0.05,
+          "non_finite": 0.05,
+          "random_valid": 0.18
+        }
+      },
+      "isolated": {
+        "source": "JSON-serialisable cases from both generators, 300 each, plus constructed oversized-integer cases built inside the child",
+        "seed": 4326108,
+        "cases": 600,
+        "interpreter": "python -I -B, stdlib only"
+      }
+    },
+    "mismatch_definition": "a status different from the expected status; for an admitted input, failed_bounds different from the oracle's, an undecided bound, or a corridor failing corridor_ok; for a rejected input, a corridor marked evaluated or an empty validation_errors list; a response that is not strict JSON; an exception reaching the caller; a response carrying internal_error; or a failed differential comparison"
+  },
+  "reverted_fix_mutants": {
+    "rule": "each mutant is a copy of the patched gate with one fix reverted or one over-strict change; it must fail every listed X26-1R case under X26-1R's probe or every listed boundary-table row",
+    "mutants": {
+      "M1_term_comparator_gt": {
+        "change": "both product-term comparators >= back to >",
+        "must_fail_x26_1r": [
+          "limits_positive_exact",
+          "beta_squared_exact"
+        ]
+      },
+      "M2_length_after_trim": {
+        "change": "the string length guard tests the trimmed string",
+        "must_fail_x26_1r": [
+          "guard_trim_length"
+        ]
+      },
+      "M3_plain_repr": {
+        "change": "_short returns repr(value) truncated, as in the pinned gate",
+        "must_fail_x26_1r": [
+          "direct_oversize_units"
+        ]
+      },
+      "M4_input_comparator_ge": {
+        "change": "the input comparator > replaced by >= (over-strict)",
+        "must_fail_x26_1r": [
+          "huge_scale_ratio"
+        ]
+      },
+      "M5_no_snapshot_no_wrapper": {
+        "change": "params read through its own methods and the fail-closed wrapper removed",
+        "must_fail_boundary_rows": [
+          "C11_dict_subclass_with_raising_lookups"
+        ]
+      }
+    }
+  },
+  "scope_invariants": [
+    "S.baseline_and_quarantine",
+    "S.file_scope",
+    "S.read_only_inputs_pinned",
+    "S.no_full_consistency_claim",
+    "S.regulators_not_equated",
+    "S.zero_remote_compute"
+  ],
+  "patch_checks": [
+    "P.bounds_pinned_eef277c3",
+    "P.math_path_ast_identical",
+    "P.float_conversions_bounded",
+    "P.contract_boundary_table",
+    "P.x26_1_historical_21_of_21",
+    "P.x26_1r_216_of_216",
+    "P.x26_1r_expectations_match_record",
+    "P.x26_1r_four_discrepancies_fixed",
+    "P.w26_1r_guard_and_subnormal_rows",
+    "P.fuzz_w26_1r_generator_clean",
+    "P.fuzz_boundary_generator_clean",
+    "P.fuzz_isolated_clean",
+    "P.differential_in_contract_identical",
+    "P.reverted_fix_mutants_detected",
+    "P.no_internal_error_or_exception"
+  ],
+  "check_definitions": {
+    "S.baseline_and_quarantine": "HEAD descends from the base commit and none of the three quarantined commits is an ancestor of HEAD",
+    "S.file_scope": "every path changed between the base commit and HEAD lies under the lane or the mirror",
+    "S.read_only_inputs_pinned": "every file of the target lane (52) and of the audit lane (28) in the working tree equals its blob at the pinned commit, no file was added under either lane, and the nine pinned SHA-256 values hold",
+    "S.no_full_consistency_claim": "the report claims no full gravitational consistency and the gate keeps full_gravitational_consistency_claimed false",
+    "S.regulators_not_equated": "the report states that the Paper I and Paper II regulators are not equated and equates none",
+    "S.zero_remote_compute": "no Python file in the lane imports a cloud, GPU-service or network client; all runs are local CPU",
+    "P.bounds_pinned_eef277c3": "BOUNDS_SHA256 is eef277c3...; the lane copy of gate_bounds.json equals the target blob; the patched gate loads it and rejects a changed byte and a missing file",
+    "P.math_path_ast_identical": "every name in must_be_ast_identical_to_pinned has an identical AST in both gates and the evaluator_tail_rule holds",
+    "P.float_conversions_bounded": "for every margin specification, sum |c_t| * 10^300 plus the largest constant and logarithmic part stays below the largest finite double, so no float conversion of an admitted response can overflow",
+    "P.contract_boundary_table": "every boundary-table row passes",
+    "P.x26_1_historical_21_of_21": "21/21 X26-1 historical cases pass under X26-1R's probe, and W26-1R probe_gate.cases() pass 21/21",
+    "P.x26_1r_216_of_216": "216/216 X26-1R adversarial cases pass under X26-1R's probe",
+    "P.x26_1r_expectations_match_record": "the 237 expected statuses equal X26-1R results/uv.json, in order",
+    "P.x26_1r_four_discrepancies_fixed": "the four discrepancy cases pass and their boundary-table rows X1-X4 give the pre-registered error codes",
+    "P.w26_1r_guard_and_subnormal_rows": "21 W26-1R guard rows (with the pre-registered change) and 8 subnormal rows pass",
+    "P.fuzz_w26_1r_generator_clean": "at least 20000 cases, 0 mismatches",
+    "P.fuzz_boundary_generator_clean": "at least 20000 cases, 0 mismatches, every family exercised",
+    "P.fuzz_isolated_clean": "at least 600 cases in isolated children, 0 mismatches, every response discloses the corridor",
+    "P.differential_in_contract_identical": "every in-contract input across the table, the probes and the fuzz gives a response identical to the pinned gate's",
+    "P.reverted_fix_mutants_detected": "each of the five mutants fails all its listed cases",
+    "P.no_internal_error_or_exception": "across every run no exception reached the caller and no response carries internal_error"
+  },
+  "deliverables": [
+    "D.freeze_unchanged",
+    "D.reproduce_check_pass",
+    "D.pytest_clean",
+    "D.lean_clean",
+    "D.lean_mutations_killed",
+    "D.figures_ok",
+    "D.mirror_identical",
+    "D.hygiene_clean"
+  ],
+  "deliverable_requirements": {
+    "pytest": "python -m pytest -W error -p no:cacheprovider: 0 failed, 0 errors, 0 warnings, 0 skipped, at least 1 passed",
+    "lean": "Lean 4.36.0, pure Init, lean -j1: exit 0, 0 warnings, 0 sorry or admit, axioms a subset of {propext, Quot.sound}, no native_decide or ofReduceBool, every mutant rejected",
+    "lean_content": "a boundary-guard certificate: the term guard rejects exactly 10^300 and the X26-1R products, the input guard admits exactly 10^150, the raw length guard rejects the X26-1R string and is at least as strict as the trimmed guard for every string, and integers up to 2000 bits have at most 603 decimal digits (below 640)",
+    "figures": "every PDF embeds only Arial fonts; every PNG is 300 dpi; every PNG visually inspected",
+    "hygiene": "no banned token in any file, path or decoded PDF stream; no host paths; strict RFC 8259 JSON; no internal tooling names in the prose; no bytecode",
+    "reproduce": "reproduce.py --check passes deterministically, single-threaded",
+    "mirror": "diff -r between the lane and the mirror is empty"
+  },
+  "verdict_rules": {
+    "order": [
+      "PATCH_REFUTED",
+      "PATCH_HOLD",
+      "PATCH_VERIFIED"
+    ],
+    "PATCH_REFUTED": "any scope invariant not literally true, or any patch check literally false",
+    "PATCH_HOLD": "otherwise, any patch check missing or non-boolean, any deliverable not literally true, or any unknown check name",
+    "PATCH_VERIFIED": "every scope invariant, patch check and deliverable literally true",
+    "scope": "The verdict covers only the M1 input-validation patch of the W26-1R Link-3 UV gate. The W26-1R mathematical results (C1, C2 corridor, M2 seams) and their verdict SCOPED_OBSTRUCTION are inherited unchanged; X26-1R verified them and this track does not revisit them."
+  },
+  "honest_scope_policy": {
+    "full_gravitational_consistency_claimed": false,
+    "paper_regulators_equated": false,
+    "math_or_bounds_changed": false,
+    "corridor_scope": "the finite-IR corridor B <= B_star(eps) of W26-1R is unchanged and still disclosed in every response"
+  },
+  "compute": {
+    "remote_spend_usd": 0,
+    "gpu": false,
+    "threads": 1,
+    "lean": "lean -j1"
+  }
+}
