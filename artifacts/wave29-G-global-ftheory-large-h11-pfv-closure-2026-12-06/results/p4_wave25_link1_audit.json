@@ -1,0 +1,147 @@
+{
+  "task_id": "P4_wave25_link1_eft_gate",
+  "grade": "DIAGNOSTIC_WEAK_IIB_WAVE25_LINK1_ADMISSIBLE_ZERO_UNIFIED_SURVIVORS",
+  "w26_1_dependency_used": false,
+  "fabricated_proxy_spectrum_used": false,
+  "unified_survivor_count": 0,
+  "link1_admissible_unified_count": 0,
+  "link4_day0_survives_unified_count": 0,
+  "gate_5_credit": "OPEN",
+  "audited_wave25_baseline_sha256_verified": {
+    "exploratory/wave25_A5_common_cross_channel_cert/wave25_handoff.json": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623",
+    "exploratory/wave25_A5_common_cross_channel_cert/results/c2_results.json": "619180e2688bd959c0ba59207de11deda79c7b54691125e044c205ba6ff45b04",
+    "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3",
+    "exploratory/wave25_A1c_wgc_matrix_cert/wave25_handoff.json": "1dbeaafe758468649cf0e6e56ede25d84ed719f48401b9708faa235bc2898fe0",
+    "exploratory/wave25_A1c_wgc_matrix_cert/results/e2_wgc_matrix_allspin.json": "9745acefe61c2fbc19466a56f21892b65e41ba447ee01ecc7b4c4aea2012dc7c",
+    "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8",
+    "exploratory/wave25_A2d_hh_flatspace_b4_corridor/wave25_handoff.json": "dcc37b5b4dedc537646a62c2f1b878b6b08362d8c3df74d77749525856dff2e8",
+    "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/a3g_handoff.json": "eeb8c9ba8d9a85f1f2a26f9d511159064b34d0b546a5537c8a731c74f6789088"
+  },
+  "audited_wave25_upstream_status": {
+    "A5_verdict": "A5-CERTIFIED-COMMON-SLICE",
+    "A5_link1_global_verdict": "LINK1-CONDITIONAL",
+    "A5_link1_full_pass_granted": false,
+    "A5_c2_sm_hadronic_cs_ratio": "0.857322929174",
+    "A5_c3_rn_wgc_log10_hierarchy": 42.888,
+    "A5_c3_binding_H0_over_me_GeV_inv": "4.779976e+27",
+    "A1c_verdict": "A1C_UNCONDITIONAL_WGC_MATRIX_CERTIFIED",
+    "A1c_link1_full_pass_granted": false,
+    "A1c_lin_beta_c1_exact": "18909/1000",
+    "A1c_rn_wgc_c1_exact": "19191/250",
+    "A2d_verdict": "A2D_HH_FLATSPACE_R3_B4_CORRIDOR_CERTIFIED",
+    "A3g_verdict": "A3G_CERTIFIED_ALLSPIN_BMAX"
+  },
+  "live_wave25_a1c_calibration": {
+    "sm_positive_at_me_H0_all_6_pass": true,
+    "sm_positive_ln_me_over_H0": 88.766926499502,
+    "sm_positive_pure_g2_margin": 2.9566311777276e+38,
+    "sm_positive_full_rn_wgc_margin": 2.1502772201655e+38,
+    "sm_reverse_sign_all_6_rejected": true,
+    "sm_reverse_sign_pure_g2_margin": -2.9566311777276e+38,
+    "a1c_off_diagonal_matrix_det_mutation_rejected": true,
+    "a1c_off_diagonal_witness_det_ub": -0.15294177945777224
+  },
+  "weak_iib_diagnostic_benchmarks": [
+    {
+      "id": "MMNS24_Ex1",
+      "gs": 0.0657,
+      "V_E": 36460.0,
+      "H_dS_GeV": 618824289.12778,
+      "M_s_GeV": 1821550629461900.0,
+      "M_KK_bulk_GeV": 624808784759090.0,
+      "m_wKK_GeV": 5409007378434.5,
+      "log10_H_dS_over_M_KK_bulk": -6.0041797754433,
+      "log10_H_dS_over_m_wKK": -3.9415502222513,
+      "weak_coupling_dispersive_premises_met": true,
+      "wave25_a1c_sm_ir_all_6_pass": true,
+      "wave25_a5_5ch_corridor_valid": true,
+      "diagnostic_eft_benchmark_not_unified_survivor": true,
+      "link4_status": "OPEN (0 unified microscopic survivors; Pillars 1-3 fail)"
+    },
+    {
+      "id": "MMNS24_Ex4",
+      "gs": 0.0404,
+      "V_E": 13400.0,
+      "H_dS_GeV": 68001368400.286,
+      "M_s_GeV": 2660732281152100.0,
+      "M_KK_bulk_GeV": 1217741306168200.0,
+      "m_wKK_GeV": 32674046774334.0,
+      "log10_H_dS_over_M_KK_bulk": -4.2530373855343,
+      "log10_H_dS_over_m_wKK": -2.681685274265,
+      "weak_coupling_dispersive_premises_met": true,
+      "wave25_a1c_sm_ir_all_6_pass": true,
+      "wave25_a5_5ch_corridor_valid": true,
+      "diagnostic_eft_benchmark_not_unified_survivor": true,
+      "link4_status": "OPEN (0 unified microscopic survivors; Pillars 1-3 fail)"
+    },
+    {
+      "id": "CMMNS26_Ex1",
+      "gs": 0.2653,
+      "V_E": 205000.0,
+      "H_dS_GeV": 171054064.82365,
+      "M_s_GeV": 1088969255324300.0,
+      "M_KK_bulk_GeV": 197600935302570.0,
+      "m_wKK_GeV": 7375526191062.8,
+      "log10_H_dS_over_M_KK_bulk": -6.0626555969475,
+      "log10_H_dS_over_m_wKK": -4.634659610611,
+      "weak_coupling_dispersive_premises_met": true,
+      "wave25_a1c_sm_ir_all_6_pass": true,
+      "wave25_a5_5ch_corridor_valid": true,
+      "diagnostic_eft_benchmark_not_unified_survivor": true,
+      "link4_status": "OPEN (0 unified microscopic survivors; Pillars 1-3 fail)"
+    },
+    {
+      "id": "CMMNS26_Ex3",
+      "gs": 0.0671,
+      "V_E": 757000.0,
+      "H_dS_GeV": 366114.88668034,
+      "M_s_GeV": 401874941356820.0,
+      "M_KK_bulk_GeV": 82710564253292.0,
+      "m_wKK_GeV": 161428953137.99,
+      "log10_H_dS_over_M_KK_bulk": -8.3539435954152,
+      "log10_H_dS_over_m_wKK": -5.6443640422015,
+      "weak_coupling_dispersive_premises_met": true,
+      "wave25_a1c_sm_ir_all_6_pass": true,
+      "wave25_a5_5ch_corridor_valid": true,
+      "diagnostic_eft_benchmark_not_unified_survivor": true,
+      "link4_status": "OPEN (0 unified microscopic survivors; Pillars 1-3 fail)"
+    }
+  ],
+  "strong_ftheory_benchmarks": [
+    {
+      "id": "TW15_M_max_h31",
+      "weak_coupling_eft_valid": false,
+      "link1_status": "OPEN_STRONG_COUPLING_MATCHING_ABSENT",
+      "reason": "No stabilized vacuum or same-model Wilson coefficients; weak-coupling dispersive matching assumptions of Wave 25 A5/A1c (M << M_P, g_s << 1, tree-level Regge < s^2) are unverified.",
+      "link4_status": "OPEN"
+    },
+    {
+      "id": "WANG20_X4_max_h11",
+      "weak_coupling_eft_valid": false,
+      "link1_status": "OPEN_STRONG_COUPLING_MATCHING_ABSENT",
+      "reason": "No stabilized vacuum or same-model Wilson coefficients; weak-coupling dispersive matching assumptions of Wave 25 A5/A1c (M << M_P, g_s << 1, tree-level Regge < s^2) are unverified.",
+      "link4_status": "OPEN"
+    },
+    {
+      "id": "BBGL20_CP3_elliptic_CY4",
+      "weak_coupling_eft_valid": true,
+      "link1_status": "OPEN_NO_STABILIZED_MODEL_WILSON_COEFFS",
+      "reason": "No stabilized vacuum or same-model Wilson coefficients; weak-coupling dispersive matching assumptions of Wave 25 A5/A1c (M << M_P, g_s << 1, tree-level Regge < s^2) are unverified.",
+      "link4_status": "OPEN"
+    },
+    {
+      "id": "LT22_E6_dP4_flux_breaking",
+      "weak_coupling_eft_valid": false,
+      "link1_status": "OPEN_STRONG_COUPLING_MATCHING_ABSENT",
+      "reason": "No stabilized vacuum or same-model Wilson coefficients; weak-coupling dispersive matching assumptions of Wave 25 A5/A1c (M << M_P, g_s << 1, tree-level Regge < s^2) are unverified.",
+      "link4_status": "OPEN"
+    },
+    {
+      "id": "CHLLT19_F11_QSM_Kbar3_90",
+      "weak_coupling_eft_valid": false,
+      "link1_status": "OPEN_STRONG_COUPLING_MATCHING_ABSENT",
+      "reason": "No stabilized vacuum or same-model Wilson coefficients; weak-coupling dispersive matching assumptions of Wave 25 A5/A1c (M << M_P, g_s << 1, tree-level Regge < s^2) are unverified.",
+      "link4_status": "OPEN"
+    }
+  ]
+}

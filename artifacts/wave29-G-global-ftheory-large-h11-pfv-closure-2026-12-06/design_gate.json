@@ -1,0 +1,228 @@
+{
+  "schema_version": "wave29-G-design-gate/1",
+  "track": "wave29_G_global_ftheory_large_h11_pfv_closure",
+  "track_code": "W29-G",
+  "branch": "research/wave29-G-global-ftheory-large-h11-pfv-closure-2026-12-06",
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "quarantined_non_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "core_objective": "Audit global non-componentwise F-theory and large-h11 conifold-PFV KKLT closure across four pillars in 120-digit mpmath with Pure-Init Lean 4.36.0 formal certification: (P1) exact constructive search for Q_O^cov > 504, BDGL g_s M^2 >= 46.1, Q_rem^cov >= 6, ED3 string-frame divisor volume tau_{s,min}^{ED3}, and non-componentwise chiral SM escape across Kreuzer-Skarke local-SO(8) orientifolds up to h11=491/h21=491, h11_- >= 1 divisor-exchange orientifolds, global Whitney-brane CY3 orientifolds, extremal F-theory CY4 fourfolds, exceptional flux breaking, and non-anticanonical F11; (P2) universal KKLT Lambda_obs vs 30 TeV CMP vs Tadpole Conjecture vise theorem intersecting Denef-Douglas, Bousso-Polchinski, and Mazo-Odlyzko flux-vacua counts against linear Tadpole Conjecture and Plauschinn LCS cone-narrowing bounds across the CY3/CY4 tadpole envelope; (P3) non-anti-D3 uplift audit covering T-brane LVS volume and warping bounds, non-ISD F-term KKLT/LVS warping bounds, and pure D-term no-go; and (P4) Link-1 EFT dispersive positivity scoring anchored strictly on audited Wave 25 A5/A1c/A2d/A3g baselines (never refuted W26-1) with fail-closed Link-3/Link-4 governance.",
+  "compute_policy": {
+    "local_cpu_only": true,
+    "remote_spend_usd": 0,
+    "tracked_runs_count": 0,
+    "max_cpu_threads": 1,
+    "nice_level": 19
+  },
+  "link1_baseline_policy": {
+    "forbid_refuted_w26_1_baseline": true,
+    "refuted_w26_1_commit": "ab0ae252",
+    "required_audited_baseline": "wave25_A5_A1c_A2d_A3g_on_1dcaa9a6"
+  },
+  "pinned_wave25_link1_sha256": {
+    "exploratory/wave25_A5_common_cross_channel_cert/wave25_handoff.json": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623",
+    "exploratory/wave25_A5_common_cross_channel_cert/results/c2_results.json": "619180e2688bd959c0ba59207de11deda79c7b54691125e044c205ba6ff45b04",
+    "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3",
+    "exploratory/wave25_A1c_wgc_matrix_cert/wave25_handoff.json": "1dbeaafe758468649cf0e6e56ede25d84ed719f48401b9708faa235bc2898fe0",
+    "exploratory/wave25_A1c_wgc_matrix_cert/results/e2_wgc_matrix_allspin.json": "9745acefe61c2fbc19466a56f21892b65e41ba447ee01ecc7b4c4aea2012dc7c",
+    "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8",
+    "exploratory/wave25_A2d_hh_flatspace_b4_corridor/wave25_handoff.json": "dcc37b5b4dedc537646a62c2f1b878b6b08362d8c3df74d77749525856dff2e8",
+    "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/a3g_handoff.json": "eeb8c9ba8d9a85f1f2a26f9d511159064b34d0b546a5537c8a731c74f6789088"
+  },
+  "primary_literature_sources": [
+    {
+      "id": "BP00",
+      "arxiv": "hep-th/0004134",
+      "role": "Bousso-Polchinski four-form flux discretuum spacing and minimum cycle count for Lambda_obs tuning"
+    },
+    {
+      "id": "KS00",
+      "arxiv": "hep-th/0002240",
+      "role": "Kreuzer-Skarke complete classification of 473,800,776 reflexive 4-polytopes with h11 + h21 <= 502 and extremal (491,11)/(11,491)"
+    },
+    {
+      "id": "DD04",
+      "arxiv": "hep-th/0404116",
+      "role": "Denef-Douglas continuous flux vacua index formula (2*pi*L_*)^{2m}/(2m)! and finite-L breakdown criteria"
+    },
+    {
+      "id": "BMP07",
+      "arxiv": "0711.3389",
+      "role": "Blumenhagen-Moster-Plauschinn chirality vs Kahler stabilization obstruction for h11_- = 0"
+    },
+    {
+      "id": "TW15",
+      "arxiv": "1511.03209",
+      "role": "Taylor-Wang maximal-h31 elliptic CY4 M_max (252,0,303148), chi/24 = 75852, and Mazo-Odlyzko theta-function lattice counting"
+    },
+    {
+      "id": "BDGL18",
+      "arxiv": "1809.06861",
+      "role": "Bena-Dudas-Grana-Lust conifold modulus destabilization floor g_s M^2 >= 46.1 (sqrt(g_s)*M > 6.8)"
+    },
+    {
+      "id": "CHLLT19",
+      "arxiv": "1903.00009",
+      "role": "Cvetic-Halverson-Lin-Liu-Tian Quadrillion F-theory Standard Models (anticanonical F11 ansatz)"
+    },
+    {
+      "id": "WANG20",
+      "arxiv": "2001.07258",
+      "role": "Yi-Nan Wang maximal-h11 elliptic CY4 (303148,0,252), h11(B3)=181819, chi/24 = 75852"
+    },
+    {
+      "id": "BBGL20",
+      "arxiv": "2010.10519",
+      "role": "Bena-Blaback-Grana-Lust Tadpole Conjecture (alpha_TC > 1/3, empirical 0.44, D7-moduli 1/2, and 4*alpha_TC > 1 Whitney backfire)"
+    },
+    {
+      "id": "CQV20",
+      "arxiv": "2010.15903",
+      "role": "Crino-Quevedo-Valandro explicit Whitney orientifold anti-D3 LVS dS construction and Lefschetz/Whitney D3-charge formulas"
+    },
+    {
+      "id": "MPW21",
+      "arxiv": "2105.09326",
+      "role": "Marchesano-Prieto-Wiesner LCS F-theory flux vacua and linear-scenario caveat to the Tadpole Conjecture"
+    },
+    {
+      "id": "DKMMR21",
+      "arxiv": "2107.09064",
+      "role": "Demirtas-Kim-McAllister-Moritz-Rios-Tascon small-W_0 SUSY AdS vacua and Appendix A KS throat matching"
+    },
+    {
+      "id": "PLAUSCHINN21",
+      "arxiv": "2109.00029",
+      "role": "Plauschinn Tadpole Conjecture at large complex structure with stretched-cone narrowing bound Eq. (4.20)"
+    },
+    {
+      "id": "CQSV22",
+      "arxiv": "2204.13115",
+      "role": "Crino-Quevedo-Schachner-Valandro orientifold database with (11,491) local |Q_D3|=504 and Whitney |Q_D3|=6664"
+    },
+    {
+      "id": "LT22",
+      "arxiv": "2207.14319",
+      "role": "Li-Taylor exceptional flux breaking of rigid E6/E7 (and E8 no-go) in 4D F-theory"
+    },
+    {
+      "id": "CGG24",
+      "arxiv": "2407.02565",
+      "role": "Cao-Gao-Gao 320M Kreuzer-Skarke divisor-exchange and multi-reflection orientifolds with h11_- up to 6"
+    },
+    {
+      "id": "CGLP24",
+      "arxiv": "2412.08723",
+      "role": "Cicoli-Grassi-Lacombe-Pedro chiral global embedding of Fibre Inflation with Whitney branes and anti-D3 uplift"
+    },
+    {
+      "id": "HLSS25",
+      "arxiv": "2512.17995",
+      "role": "Hebecker-Lust-Schachner-Schreyer warping corrections to F-term uplifting (KKLT control condition epsilon * V^{2/3} >> 1 vs LVS)"
+    },
+    {
+      "id": "JUNGHANS26",
+      "arxiv": "2609.35985",
+      "role": "Junghans control problem of de Sitter vacua with T-brane uplift (exact string-frame volume bound and lambda_W >= O(1) across O(600) models)"
+    },
+    {
+      "id": "JAIN26",
+      "arxiv": "2610.28730",
+      "role": "Jain componentwise D7-tadpole cancellation no-go on smooth O7^- orientifolds (I_Q = 0 != 3)"
+    },
+    {
+      "id": "CMMNS26",
+      "arxiv": "2612.06295",
+      "role": "Compagnin-MacFadden-McAllister-Moritz-Nally-Schachner 1,159,086 compensated candidate dS vacua at (347,11) with corrected V_up factor of 2"
+    }
+  ],
+  "frozen_physics_thresholds": {
+    "mpmath_dps": 120,
+    "M_P_GeV": "2435360000000000000",
+    "lambda_obs_Mpl4": "1e-120",
+    "cmp_min_modulus_mass_GeV": "30000",
+    "ks_max_h11_plus_h21": 502,
+    "ks_local_so8_max_QO_cov": 504,
+    "ks_local_so8_max_QO_quot": 252,
+    "target_QO_cov_strict_gt": 504,
+    "bdgl_min_gs_M2": "461/10",
+    "kpv_min_flux_M": 12,
+    "max_weak_coupling_gs": "3/10",
+    "min_ed3_string_frame_vol": "1",
+    "min_Q_rem_cov_sm_quiver": 6,
+    "min_Q_rem_quot_sm_quiver": 3,
+    "tadpole_conjecture_alpha_min": "1/3",
+    "tadpole_conjecture_alpha_empirical": "44/100",
+    "tadpole_conjecture_alpha_d7": "1/2",
+    "tadpole_conjecture_alpha_upper": "2/3",
+    "tbrane_metastability_alpha_min": "1",
+    "tbrane_metastability_alpha_max": "9/8",
+    "tbrane_warping_control_lambda_max": "1",
+    "required_chiral_generations_IQ": 3,
+    "forbid_fabricated_proxy_spectrum": true,
+    "independent_crosscheck_max_rel_err": "1/1000000000",
+    "min_lean_mutations_rejected": 6
+  },
+  "tasks": {
+    "P1_global_tadpole_and_sm_escape": {
+      "description": "Exact 120-digit constructive audit of maximal-tadpole Kreuzer-Skarke local-SO(8) orientifolds (h11 up to 491, h21 up to 491), h11_- >= 1 divisor-exchange orientifolds, global Whitney-brane CY3 orientifolds (CQSV (11,491) Q_O^cov=6664, CGLP24), extremal F-theory CY4 fourfolds (M_max, X_4^{max h11}), exceptional flux breaking (Li-Taylor E6/E7/E8), and non-anticanonical F11 for simultaneous Q_O^cov > 504, g_s M^2 >= 46.1, Q_rem^cov >= 6, tau_{s,min}^{ED3} >= 1, and chiral SM compatibility.",
+      "allowed_grades": [
+        "PASS_GLOBAL_MODEL_QGT504_BDGL_QREM_SM",
+        "PARTIAL_LOCAL_EXCEEDS_OR_SM_ESCAPES_NO_UNIFIED_MODEL",
+        "OBSTRUCTED_TADPOLE_WHITNEY_BACKFIRE_AND_SM_GAP",
+        "OPEN"
+      ]
+    },
+    "P2_kklt_lambda_cmp_tadpole_vise": {
+      "description": "Exact 120-digit quantitative and analytic proof of the universal KKLT Lambda_obs vs 30 TeV CMP vs Tadpole Conjecture vise theorem, coupling CMP-forced |V_AdS| lower bounds, BDGL KS throat charge Q_throat(|W_0|, g_s M^2 >= 46.1), Denef-Douglas/Bousso-Polchinski/Mazo-Odlyzko vacuum counts, linear Tadpole Conjecture, Plauschinn LCS cone narrowing, and the exact CY4 master inequality h11(Y4) - h21(Y4) + 8 >= (4*alpha_TC - 1)*h31(Y4) + 4*(Q_throat^quot + Q_SM^quot).",
+      "allowed_grades": [
+        "PASS_SIMULTANEOUS_CMP_LAMBDA_OBS_AND_TADPOLE",
+        "OBSTRUCTED_GLOBAL_KKLT_VISE_WITH_SCOPED_FRONTIER",
+        "OBSTRUCTED_UNCONDITIONAL_ALL_CY3_CY4",
+        "OPEN"
+      ]
+    },
+    "P3_non_antid3_uplift_and_ftheory": {
+      "description": "Exact quantitative audit of non-anti-D3 uplifts in Type IIB and global F-theory: pure D-term AdS no-go, T-brane LVS exact string-frame volume bound and warping parameter lambda_W (Junghans 2609.35985), non-ISD F-term KKLT/LVS warping stability (HLSS 2512.17995), and CMP-forced Lambda_obs fine-tuning floor in LVS and F-term KKLT.",
+      "allowed_grades": [
+        "PASS_CONTROLLED_NON_ANTID3_DS_WITH_LAMBDA_OBS",
+        "OBSTRUCTED_TBRANE_AND_KKLT_FTERM_CONTROL_WALLS",
+        "OPEN"
+      ]
+    },
+    "P4_wave25_link1_eft_gate": {
+      "description": "Audited Wave 25 A5/A1c/A2d/A3g Link-1 EFT dispersive positivity scoring (strictly zero dependency on refuted W26-1) for any unified survivors and diagnostic weakly-coupled IIB benchmarks, with honest OPEN status for strongly-coupled F-theory models and fail-closed Link-3/Link-4 governance.",
+      "allowed_grades": [
+        "SURVIVES_WAVE25_LINK1_UNIFIED",
+        "DIAGNOSTIC_WEAK_IIB_WAVE25_LINK1_ADMISSIBLE_ZERO_UNIFIED_SURVIVORS",
+        "STRONG_FTHEORY_LINK1_OPEN_ZERO_UNIFIED_SURVIVORS",
+        "REJECTED_BY_WAVE25_LINK1",
+        "OPEN"
+      ]
+    },
+    "V1_crosscheck_and_lean": {
+      "description": "Zero-local-import SymPy/120-digit mpmath independent cross-check (max_rel_err <= 1e-9) and Pure-Init Lean 4.36.0 certificate (0 imports beyond Init, 0 warnings, 0 sorry, 0 Classical.choice, 0 native_decide, >= 6 live failing kernel mutations rejected).",
+      "allowed_grades": [
+        "PASS",
+        "FAIL",
+        "OPEN"
+      ]
+    },
+    "V2_repro_figures_hygiene": {
+      "description": "Deterministic reproduce.py --check, 300-dpi Arial-only PNG+PDF figures verified via pdffonts, strict RFC-8259 JSON, Task-0 0-byte diff and SHA-256 immutability, zero banned CLI tokens/user-home paths/secrets, and 100% pytest -p no:cacheprovider -W error pass.",
+      "allowed_grades": [
+        "PASS",
+        "FAIL",
+        "OPEN"
+      ]
+    }
+  },
+  "verdict_classes": [
+    "SURVIVOR_GLOBAL_FTHEORY_PFV_KKLT",
+    "SCOPED_OBSTRUCTION_GLOBAL_KKLT_VISE",
+    "HOLD_EXACT_OPEN_GAP"
+  ]
+}
