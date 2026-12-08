@@ -1,0 +1,84 @@
+{
+  "pins": {
+    "W28-A report": {
+      "file": "report.md",
+      "sha256": "c0500431cee2f25b7ad22f593b3c026f33fef81d8f0f7520dcf8bd680cef3710"
+    },
+    "W28-A handoff": {
+      "file": "wave28_A_handoff.json",
+      "sha256": "1062b63dcfd7527ebef0f6b75eeb0f3c38b19b38c89ec94d7a7ba2ebba7405ba"
+    },
+    "W29 Route II report": {
+      "file": "report.md",
+      "sha256": "527cf1313305f73e270371773ce224b68bd07a5d4b4b52fd2236afc86b7d5244"
+    },
+    "W29 witness ledger": {
+      "file": "p2_sat_witnesses_and_relaxation.json",
+      "sha256": "2d8d14d9cdc8d67d7a45cfe531d6e15ee4819f6f233c95b402446789bf1f9f30"
+    }
+  },
+  "w29_n3_row": {
+    "cell_id": "N3_non_TCS_low_b3_codim7_G2",
+    "mode": "Mode_A",
+    "short_label": "Novel: Low-b3 Codim-7 G2",
+    "witness_tuple": {
+      "h11": 0,
+      "h21_or_b3": 2,
+      "h11_minus": 0,
+      "Q_max": "0",
+      "Q_throat": "0",
+      "Q_rem": "0",
+      "g_s": "1/2",
+      "V_E": "4882/100",
+      "M_flux": 0,
+      "K_flux": 0,
+      "N_cond": 15,
+      "P_eff": "3",
+      "G_hid_rank": 14,
+      "n_axion": 2,
+      "n_flat": 0,
+      "m_32": "50000",
+      "m_mod": "100000",
+      "m_KK": "8160000000000000",
+      "lambda_DE": "0",
+      "k_Y": "5/3",
+      "N_gen": 3,
+      "n_exotic_MZ": 0,
+      "is_metastable_dS": true,
+      "corner_class": "N3_non_TCS_low_b3_codim7_G2",
+      "delta_N_eff": "0",
+      "phi_c2": "1/5",
+      "tau_p_dim6_1e34": "265/100",
+      "link1_a5_margin": "2801/100"
+    },
+    "z3_substitution_sat": true,
+    "interval_checks_120dps": {
+      "b3_exact_hydra_survivor_eq_2": true,
+      "hydra_dneff_lt_0p17": true,
+      "pigeonhole_s_min_gt_1": true,
+      "meson_phic2_le_0p25": true,
+      "delta_Q_ge_3": true,
+      "proton_s3_z6_ge_2p4e34": true,
+      "cmp_ge_30TeV": true,
+      "outside_all_proved_G2_catalogs_b3_lt_23": true
+    },
+    "interval_enclosures_120dps": {
+      "g2_hydra_delta_N_eff": [
+        "0.0",
+        "0.0"
+      ],
+      "pigeonhole_s_min": [
+        "24.41",
+        "24.41"
+      ]
+    },
+    "interval_verified_120dps": true,
+    "outside_waves_14_28_catalogs": true,
+    "microscopic_gap_tags": [
+      "GAP_N3_COMPACT_CODIM7_G2_MANIFOLD_AT_B3_EQ_2: Zero compact G2 manifolds with b_3 = 2 and codim-7 chiral singularities are known (min TCS b_3=23, min Joyce b_3=43)",
+      "GAP_N3_NON_ABKKS_CONTROLLED_UPLIFT_AND_AXION_LIFT: Must replace ABKKS meson uplift (phi_c^2 = 0.7462 > 0.25, b_3 flat axions) with a controlled sub-Planckian uplift lifting all b_3 axions",
+      "GAP_N3_NON_WINO_DARK_MATTER: Must replace thermal/non-thermal Wino DM (excluded 13.4x-77.8x by HESS 2026) with QCD axion, Higgsino, or decoupled dark sector",
+      "GAP_N3_HYPER_K_PROTON_TESTABLE: Lens space S^3/Z_6 gives tau_p ~ 2.65e34 yr (passes Super-K 2.4e34 yr, testable by Hyper-K 10-yr 7.8e34 yr)"
+    ]
+  }
+}
