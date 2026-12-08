@@ -1,0 +1,413 @@
+{
+  "checks": {
+    "P.w26_1r_guard_and_subnormal_rows": true,
+    "w26_rows_differential_identical": true,
+    "w26_rows_no_internal_error": true,
+    "w26_rows_oracle_agrees_with_expected": true
+  },
+  "expectation_changed": [
+    "product_at_guard_edge"
+  ],
+  "guard_rows": [
+    {
+      "case": "int_10_400",
+      "differential_identical": null,
+      "errors": [
+        "invalid_numeric:g_2:magnitude_guard"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "oracle_agrees": true,
+      "oracle_valid": false,
+      "passed": true,
+      "status": "FAIL_CLOSED_INVALID",
+      "w26_1r_expected": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "int_10_100000",
+      "differential_identical": null,
+      "errors": [
+        "invalid_numeric:g_2:magnitude_guard"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "oracle_agrees": true,
+      "oracle_valid": false,
+      "passed": true,
+      "status": "FAIL_CLOSED_INVALID",
+      "w26_1r_expected": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "float_products_1e308",
+      "differential_identical": null,
+      "errors": [
+        "invalid_numeric:g_3:magnitude_guard",
+        "invalid_numeric:beta:magnitude_guard"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "oracle_agrees": true,
+      "oracle_valid": false,
+      "passed": true,
+      "status": "FAIL_CLOSED_INVALID",
+      "w26_1r_expected": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "string_exponent_huge",
+      "differential_identical": null,
+      "errors": [
+        "invalid_numeric:g_2:magnitude_guard"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "oracle_agrees": true,
+      "oracle_valid": false,
+      "passed": true,
+      "status": "FAIL_CLOSED_INVALID",
+      "w26_1r_expected": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "string_very_long",
+      "differential_identical": null,
+      "errors": [
+        "invalid_numeric:g_2:string_too_long"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "oracle_agrees": true,
+      "oracle_valid": false,
+      "passed": true,
+      "status": "FAIL_CLOSED_INVALID",
+      "w26_1r_expected": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "string_rational_zero_den",
+      "differential_identical": null,
+      "errors": [
+        "invalid_numeric:c_hh:zero_denominator"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "oracle_agrees": true,
+      "oracle_valid": false,
+      "passed": true,
+      "status": "FAIL_CLOSED_INVALID",
+      "w26_1r_expected": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "physical_hat_overflow",
+      "differential_identical": null,
+      "errors": [
+        "term_magnitude_guard:g2"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "oracle_agrees": true,
+      "oracle_valid": false,
+      "passed": true,
+      "status": "FAIL_CLOSED_INVALID",
+      "w26_1r_expected": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "product_at_guard_edge",
+      "differential_identical": null,
+      "errors": [
+        "term_magnitude_guard:beta2",
+        "term_magnitude_guard:abs_beta_g3"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "oracle_agrees": true,
+      "oracle_valid": false,
+      "passed": true,
+      "status": "FAIL_CLOSED_INVALID",
+      "w26_1r_expected": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "input_just_above_guard",
+      "differential_identical": null,
+      "errors": [
+        "invalid_numeric:beta:magnitude_guard"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "oracle_agrees": true,
+      "oracle_valid": false,
+      "passed": true,
+      "status": "FAIL_CLOSED_INVALID",
+      "w26_1r_expected": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "subnormal_float_ir",
+      "differential_identical": true,
+      "errors": [],
+      "expected": "ADMISSIBLE",
+      "oracle_agrees": true,
+      "oracle_valid": true,
+      "passed": true,
+      "status": "ADMISSIBLE",
+      "w26_1r_expected": "ADMISSIBLE"
+    },
+    {
+      "case": "tiny_string_ir",
+      "differential_identical": true,
+      "errors": [],
+      "expected": "ADMISSIBLE",
+      "oracle_agrees": true,
+      "oracle_valid": true,
+      "passed": true,
+      "status": "ADMISSIBLE",
+      "w26_1r_expected": "ADMISSIBLE"
+    },
+    {
+      "case": "ir_exponent_beyond_bound",
+      "differential_identical": null,
+      "errors": [
+        "invalid_m_IR_over_M_must_be_in_(0,1/100]:magnitude_guard"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "oracle_agrees": true,
+      "oracle_valid": false,
+      "passed": true,
+      "status": "FAIL_CLOSED_INVALID",
+      "w26_1r_expected": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "ir_float_one_percent",
+      "differential_identical": true,
+      "errors": [],
+      "expected": "ADMISSIBLE",
+      "oracle_agrees": true,
+      "oracle_valid": true,
+      "passed": true,
+      "status": "ADMISSIBLE",
+      "w26_1r_expected": "ADMISSIBLE"
+    },
+    {
+      "case": "ir_just_above_one_percent",
+      "differential_identical": null,
+      "errors": [
+        "invalid_m_IR_over_M_must_be_in_(0,1/100]:out_of_range"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "oracle_agrees": true,
+      "oracle_valid": false,
+      "passed": true,
+      "status": "FAIL_CLOSED_INVALID",
+      "w26_1r_expected": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "unknown_key",
+      "differential_identical": null,
+      "errors": [
+        "unknown_key:'c_hhh'"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "oracle_agrees": true,
+      "oracle_valid": false,
+      "passed": true,
+      "status": "FAIL_CLOSED_INVALID",
+      "w26_1r_expected": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "unicode_digits",
+      "differential_identical": null,
+      "errors": [
+        "invalid_numeric:g_2:not_a_number"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "oracle_agrees": true,
+      "oracle_valid": false,
+      "passed": true,
+      "status": "FAIL_CLOSED_INVALID",
+      "w26_1r_expected": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "underscored_digits",
+      "differential_identical": null,
+      "errors": [
+        "invalid_numeric:g_2:not_a_number"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "oracle_agrees": true,
+      "oracle_valid": false,
+      "passed": true,
+      "status": "FAIL_CLOSED_INVALID",
+      "w26_1r_expected": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "nan_float",
+      "differential_identical": null,
+      "errors": [
+        "invalid_numeric:g_2:non_finite"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "oracle_agrees": true,
+      "oracle_valid": false,
+      "passed": true,
+      "status": "FAIL_CLOSED_INVALID",
+      "w26_1r_expected": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "inf_float",
+      "differential_identical": null,
+      "errors": [
+        "invalid_numeric:g_2:non_finite"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "oracle_agrees": true,
+      "oracle_valid": false,
+      "passed": true,
+      "status": "FAIL_CLOSED_INVALID",
+      "w26_1r_expected": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "fraction_object",
+      "differential_identical": null,
+      "errors": [
+        "invalid_numeric:g_2:unsupported_type"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "oracle_agrees": true,
+      "oracle_valid": false,
+      "passed": true,
+      "status": "FAIL_CLOSED_INVALID",
+      "w26_1r_expected": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "non_string_key",
+      "differential_identical": null,
+      "errors": [
+        "non_string_key"
+      ],
+      "expected": "FAIL_CLOSED_INVALID",
+      "oracle_agrees": true,
+      "oracle_valid": false,
+      "passed": true,
+      "status": "FAIL_CLOSED_INVALID",
+      "w26_1r_expected": "FAIL_CLOSED_INVALID"
+    }
+  ],
+  "guard_rows_passed": 21,
+  "in_contract_identical": 11,
+  "in_contract_rows": 11,
+  "source": "exploratory/wave29_w26_1r_coupled_eft_sdp_repair/m1_gate_checks.py at 2d7ad976731483480fc7aa340900f0ed10494a7c",
+  "subnormal": {
+    "all_passed": true,
+    "rows": [
+      {
+        "g_2": 0,
+        "log_M_over_m_IR": 744.4281322176367,
+        "m_IR_over_M": "5e-324",
+        "passed": true,
+        "reference_log": "744.428132217637",
+        "status": "ADMISSIBLE"
+      },
+      {
+        "g_2": -1000000.0,
+        "log_M_over_m_IR": 744.4281322176367,
+        "m_IR_over_M": "5e-324",
+        "passed": true,
+        "reference_log": "744.428132217637",
+        "status": "REJECT_SINGLE_CHANNEL"
+      },
+      {
+        "g_2": 0,
+        "log_M_over_m_IR": 736.8272297580946,
+        "m_IR_over_M": "1e-320",
+        "passed": true,
+        "reference_log": "736.827229758095",
+        "status": "ADMISSIBLE"
+      },
+      {
+        "g_2": -1000000.0,
+        "log_M_over_m_IR": 736.8272297580946,
+        "m_IR_over_M": "1e-320",
+        "passed": true,
+        "reference_log": "736.827229758095",
+        "status": "REJECT_SINGLE_CHANNEL"
+      },
+      {
+        "g_2": 0,
+        "log_M_over_m_IR": 708.3964185322641,
+        "m_IR_over_M": "2.2250738585072014e-308",
+        "passed": true,
+        "reference_log": "708.396418532264",
+        "status": "ADMISSIBLE"
+      },
+      {
+        "g_2": -1000000.0,
+        "log_M_over_m_IR": 708.3964185322641,
+        "m_IR_over_M": "2.2250738585072014e-308",
+        "passed": true,
+        "reference_log": "708.396418532264",
+        "status": "REJECT_SINGLE_CHANNEL"
+      },
+      {
+        "g_2": 0,
+        "log_M_over_m_IR": 690.7755278982137,
+        "m_IR_over_M": "1e-300",
+        "passed": true,
+        "reference_log": "690.775527898214",
+        "status": "ADMISSIBLE"
+      },
+      {
+        "g_2": -1000000.0,
+        "log_M_over_m_IR": 690.7755278982137,
+        "m_IR_over_M": "1e-300",
+        "passed": true,
+        "reference_log": "690.775527898214",
+        "status": "REJECT_SINGLE_CHANNEL"
+      }
+    ]
+  },
+  "subnormal_differential": [
+    {
+      "differential_identical": true,
+      "expected": "ADMISSIBLE",
+      "g_2": 0,
+      "m_IR_over_M": "5e-324",
+      "status": "ADMISSIBLE"
+    },
+    {
+      "differential_identical": true,
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "g_2": -1000000.0,
+      "m_IR_over_M": "5e-324",
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "differential_identical": true,
+      "expected": "ADMISSIBLE",
+      "g_2": 0,
+      "m_IR_over_M": "1e-320",
+      "status": "ADMISSIBLE"
+    },
+    {
+      "differential_identical": true,
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "g_2": -1000000.0,
+      "m_IR_over_M": "1e-320",
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "differential_identical": true,
+      "expected": "ADMISSIBLE",
+      "g_2": 0,
+      "m_IR_over_M": "2.2250738585072014e-308",
+      "status": "ADMISSIBLE"
+    },
+    {
+      "differential_identical": true,
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "g_2": -1000000.0,
+      "m_IR_over_M": "2.2250738585072014e-308",
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "differential_identical": true,
+      "expected": "ADMISSIBLE",
+      "g_2": 0,
+      "m_IR_over_M": "1e-300",
+      "status": "ADMISSIBLE"
+    },
+    {
+      "differential_identical": true,
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "g_2": -1000000.0,
+      "m_IR_over_M": "1e-300",
+      "status": "REJECT_SINGLE_CHANNEL"
+    }
+  ]
+}

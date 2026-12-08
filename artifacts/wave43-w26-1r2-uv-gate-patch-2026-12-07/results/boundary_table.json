@@ -1,0 +1,1940 @@
+{
+  "admitted_rows": 21,
+  "admitted_rows_differential_identical": 21,
+  "by_clause_total_passed": {
+    "control": [
+      17,
+      17
+    ],
+    "exponent": [
+      4,
+      4
+    ],
+    "input": [
+      10,
+      10
+    ],
+    "integer": [
+      3,
+      3
+    ],
+    "length": [
+      11,
+      11
+    ],
+    "non_finite": [
+      8,
+      8
+    ],
+    "term": [
+      18,
+      18
+    ],
+    "valid": [
+      4,
+      4
+    ]
+  },
+  "checks": {
+    "P.contract_boundary_table": true,
+    "x_rows_pass": true
+  },
+  "passed": 75,
+  "rows": [
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "term",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "X1_limits_positive_exact",
+      "oracle_reasons": [
+        "term_magnitude_at_limit"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "term_magnitude_guard:g2"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "ADMISSIBLE"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "term",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "X2_beta_squared_exact",
+      "oracle_reasons": [
+        "term_magnitude_at_limit"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "term_magnitude_guard:beta2",
+        "term_magnitude_guard:abs_beta_g3"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "length",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "X3_guard_trim_length",
+      "oracle_reasons": [
+        "eps:raw_length"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_m_IR_over_M_must_be_in_(0,1/100]:string_too_long"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "ADMISSIBLE"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "control",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "X4_direct_oversize_units",
+      "oracle_reasons": [
+        "units"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_units:<int with 16610 bits>"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "EXCEPTION:ValueError"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "input",
+      "differential_identical": true,
+      "exception": null,
+      "expected_status": "ADMISSIBLE",
+      "id": "I01_c_R2_exactly_1e150",
+      "oracle_reasons": [],
+      "oracle_valid": true,
+      "passed": true,
+      "patched_errors": [],
+      "patched_status": "ADMISSIBLE",
+      "pinned_gate_status": "ADMISSIBLE"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "input",
+      "differential_identical": true,
+      "exception": null,
+      "expected_status": "ADMISSIBLE",
+      "id": "I02_c_R2_exactly_minus_1e150",
+      "oracle_reasons": [],
+      "oracle_valid": true,
+      "passed": true,
+      "patched_errors": [],
+      "patched_status": "ADMISSIBLE",
+      "pinned_gate_status": "ADMISSIBLE"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "input",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "I03_c_R2_just_above_1e150",
+      "oracle_reasons": [
+        "c_R2:input_magnitude"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_numeric:c_R2:magnitude_guard"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "input",
+      "differential_identical": true,
+      "exception": null,
+      "expected_status": "ADMISSIBLE",
+      "id": "I04_g_2_int_10_150",
+      "oracle_reasons": [],
+      "oracle_valid": true,
+      "passed": true,
+      "patched_errors": [],
+      "patched_status": "ADMISSIBLE",
+      "pinned_gate_status": "ADMISSIBLE"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "input",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "I05_g_2_int_10_150_plus_1",
+      "oracle_reasons": [
+        "g_2:input_magnitude"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_numeric:g_2:magnitude_guard"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "input",
+      "differential_identical": true,
+      "exception": null,
+      "expected_status": "REJECT_SINGLE_CHANNEL",
+      "id": "I06_g_2_int_minus_10_150",
+      "oracle_reasons": [],
+      "oracle_valid": true,
+      "passed": true,
+      "patched_errors": [],
+      "patched_status": "REJECT_SINGLE_CHANNEL",
+      "pinned_gate_status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "input",
+      "differential_identical": true,
+      "exception": null,
+      "expected_status": "ADMISSIBLE",
+      "id": "I07_g_2_float_1e150",
+      "oracle_reasons": [],
+      "oracle_valid": true,
+      "passed": true,
+      "patched_errors": [],
+      "patched_status": "ADMISSIBLE",
+      "pinned_gate_status": "ADMISSIBLE"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "input",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "I08_g_2_float_next_above_1e150",
+      "oracle_reasons": [
+        "g_2:input_magnitude"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_numeric:g_2:magnitude_guard"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "input",
+      "differential_identical": true,
+      "exception": null,
+      "expected_status": "ADMISSIBLE",
+      "id": "I09_huge_scale_ratio",
+      "oracle_reasons": [],
+      "oracle_valid": true,
+      "passed": true,
+      "patched_errors": [],
+      "patched_status": "ADMISSIBLE",
+      "pinned_gate_status": "ADMISSIBLE"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "input",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "I10_M_P_just_above_1e150",
+      "oracle_reasons": [
+        "M_P:input_magnitude"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_M_P_GeV:magnitude_guard"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "term",
+      "differential_identical": true,
+      "exception": null,
+      "expected_status": "ADMISSIBLE",
+      "id": "T01_limits_positive_below",
+      "oracle_reasons": [],
+      "oracle_valid": true,
+      "passed": true,
+      "patched_errors": [],
+      "patched_status": "ADMISSIBLE",
+      "pinned_gate_status": "ADMISSIBLE"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "term",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "T02_limits_positive_above",
+      "oracle_reasons": [
+        "term_magnitude"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "term_magnitude_guard:g2"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "term",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "T03_g2_exactly_minus_1e300",
+      "oracle_reasons": [
+        "term_magnitude_at_limit"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "term_magnitude_guard:g2"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "term",
+      "differential_identical": true,
+      "exception": null,
+      "expected_status": "ADMISSIBLE",
+      "id": "T04_g2_just_below_1e300",
+      "oracle_reasons": [],
+      "oracle_valid": true,
+      "passed": true,
+      "patched_errors": [],
+      "patched_status": "ADMISSIBLE",
+      "pinned_gate_status": "ADMISSIBLE"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "term",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "T05_beta2_exactly_1e300_negative_beta",
+      "oracle_reasons": [
+        "term_magnitude_at_limit"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "term_magnitude_guard:beta2"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "term",
+      "differential_identical": true,
+      "exception": null,
+      "expected_status": "REJECT_SINGLE_CHANNEL",
+      "id": "T06_beta2_just_below_1e300",
+      "oracle_reasons": [],
+      "oracle_valid": true,
+      "passed": true,
+      "patched_errors": [],
+      "patched_status": "REJECT_SINGLE_CHANNEL",
+      "pinned_gate_status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "term",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "T07_beta2_at_1e300_beta_g3_below",
+      "oracle_reasons": [
+        "term_magnitude_at_limit"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "term_magnitude_guard:beta2"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "term",
+      "differential_identical": true,
+      "exception": null,
+      "expected_status": "REJECT_SINGLE_CHANNEL",
+      "id": "T08_beta2_and_beta_g3_below",
+      "oracle_reasons": [],
+      "oracle_valid": true,
+      "passed": true,
+      "patched_errors": [],
+      "patched_status": "REJECT_SINGLE_CHANNEL",
+      "pinned_gate_status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "term",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "T09_f2_exactly_1e300",
+      "oracle_reasons": [
+        "term_magnitude_at_limit"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "term_magnitude_guard:f2"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "term",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "T10_c_hpsi_exactly_1e300",
+      "oracle_reasons": [
+        "term_magnitude_at_limit"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "term_magnitude_guard:c_hpsi"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "REJECT_COUPLED_SDP"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "term",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "T11_c_4psi_exactly_1e300",
+      "oracle_reasons": [
+        "term_magnitude_at_limit"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "term_magnitude_guard:c_4psi"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "ADMISSIBLE"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "term",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "T12_g3_exactly_1e300",
+      "oracle_reasons": [
+        "term_magnitude_at_limit"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "term_magnitude_guard:g3"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "REJECT_COUPLED_SDP"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "term",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "T13_beta_hat_1e150_beta2_1e300",
+      "oracle_reasons": [
+        "term_magnitude_at_limit"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "term_magnitude_guard:beta2"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "term",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "T14_c_R2F2_exactly_1e300",
+      "oracle_reasons": [
+        "term_magnitude_at_limit"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "term_magnitude_guard:c_R2F2"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "REJECT_COUPLED_SDP"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "term",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "T15_c_hh_exactly_1e300",
+      "oracle_reasons": [
+        "term_magnitude_at_limit"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "term_magnitude_guard:c_hh"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "ADMISSIBLE"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "term",
+      "differential_identical": true,
+      "exception": null,
+      "expected_status": "REJECT_COUPLED_SDP",
+      "id": "T16_c_hpsi_just_below_1e300",
+      "oracle_reasons": [],
+      "oracle_valid": true,
+      "passed": true,
+      "patched_errors": [],
+      "patched_status": "REJECT_COUPLED_SDP",
+      "pinned_gate_status": "REJECT_COUPLED_SDP"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "length",
+      "differential_identical": true,
+      "exception": null,
+      "expected_status": "ADMISSIBLE",
+      "id": "L01_raw_64_leading_spaces",
+      "oracle_reasons": [],
+      "oracle_valid": true,
+      "passed": true,
+      "patched_errors": [],
+      "patched_status": "ADMISSIBLE",
+      "pinned_gate_status": "ADMISSIBLE"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "length",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "L02_raw_65_leading_spaces",
+      "oracle_reasons": [
+        "eps:raw_length"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_m_IR_over_M_must_be_in_(0,1/100]:string_too_long"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "ADMISSIBLE"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "length",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "L03_raw_65_trailing_tabs",
+      "oracle_reasons": [
+        "g_2:raw_length"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_numeric:g_2:string_too_long"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "ADMISSIBLE"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "length",
+      "differential_identical": true,
+      "exception": null,
+      "expected_status": "ADMISSIBLE",
+      "id": "L04_raw_64_unicode_spaces",
+      "oracle_reasons": [],
+      "oracle_valid": true,
+      "passed": true,
+      "patched_errors": [],
+      "patched_status": "ADMISSIBLE",
+      "pinned_gate_status": "ADMISSIBLE"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "length",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "L05_raw_65_unicode_spaces",
+      "oracle_reasons": [
+        "g_2:raw_length"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_numeric:g_2:string_too_long"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "ADMISSIBLE"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "length",
+      "differential_identical": true,
+      "exception": null,
+      "expected_status": "ADMISSIBLE",
+      "id": "L06_raw_64_digits",
+      "oracle_reasons": [],
+      "oracle_valid": true,
+      "passed": true,
+      "patched_errors": [],
+      "patched_status": "ADMISSIBLE",
+      "pinned_gate_status": "ADMISSIBLE"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "length",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "L07_raw_65_digits",
+      "oracle_reasons": [
+        "g_2:raw_length"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_numeric:g_2:string_too_long"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "length",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "L08_raw_64_whitespace_only",
+      "oracle_reasons": [
+        "g_2:empty"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_numeric:g_2:empty_string"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "length",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "L09_million_spaces",
+      "oracle_reasons": [
+        "g_2:raw_length"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_numeric:g_2:string_too_long"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "length",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "L10_million_char_units",
+      "oracle_reasons": [
+        "units"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_units:'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..."
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "exponent",
+      "differential_identical": true,
+      "exception": null,
+      "expected_status": "ADMISSIBLE",
+      "id": "E01_ir_exponent_minus_1000",
+      "oracle_reasons": [],
+      "oracle_valid": true,
+      "passed": true,
+      "patched_errors": [],
+      "patched_status": "ADMISSIBLE",
+      "pinned_gate_status": "ADMISSIBLE"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "exponent",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "E02_ir_exponent_minus_1001",
+      "oracle_reasons": [
+        "eps:exponent"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_m_IR_over_M_must_be_in_(0,1/100]:magnitude_guard"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "exponent",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "E03_zero_with_exponent_1001",
+      "oracle_reasons": [
+        "g_2:exponent"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_numeric:g_2:magnitude_guard"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "exponent",
+      "differential_identical": true,
+      "exception": null,
+      "expected_status": "ADMISSIBLE",
+      "id": "E04_padded_exponent_150",
+      "oracle_reasons": [],
+      "oracle_valid": true,
+      "passed": true,
+      "patched_errors": [],
+      "patched_status": "ADMISSIBLE",
+      "pinned_gate_status": "ADMISSIBLE"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "integer",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "N01_int_601_bits",
+      "oracle_reasons": [
+        "g_2:int_bits"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_numeric:g_2:magnitude_guard"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "integer",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "N02_int_600_bits",
+      "oracle_reasons": [
+        "g_2:input_magnitude"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_numeric:g_2:magnitude_guard"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "integer",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "N03_int_10_100000",
+      "oracle_reasons": [
+        "c_R2:int_bits"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_numeric:c_R2:magnitude_guard"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "control",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "C01_units_negative_10_100000",
+      "oracle_reasons": [
+        "units"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_units:<int with 332193 bits>"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "EXCEPTION:ValueError"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "control",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "C02_c0_switch_10_5000",
+      "oracle_reasons": [
+        "c0_switch"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_include_ir_const_c0_not_bool"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "control",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "C03_units_raising_repr_object",
+      "oracle_reasons": [
+        "units"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_units:<RaisingObject>"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "EXCEPTION:RuntimeError"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "control",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "C04_units_nested_list_depth_100000",
+      "oracle_reasons": [
+        "units"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_units:<list>"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "EXCEPTION:RecursionError"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "control",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "C05_units_str_subclass",
+      "oracle_reasons": [
+        "units"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_units:<StrSub>"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "EXCEPTION:RuntimeError"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "control",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "C06_units_bytes",
+      "oracle_reasons": [
+        "units"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_units:<bytes>"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "control",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "C07_unknown_key_million_chars",
+      "oracle_reasons": [
+        "unknown_key"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "unknown_key:'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz..."
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "control",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "C08_non_string_key_10_5000",
+      "oracle_reasons": [
+        "key_type"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "non_string_key"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "control",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "C09_str_subclass_key",
+      "oracle_reasons": [
+        "key_type",
+        "missing:g_2"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "non_string_key",
+        "missing_required_key:g_2"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "control",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "C10_raising_key_object",
+      "oracle_reasons": [
+        "key_type"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "non_string_key"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "control",
+      "differential_identical": true,
+      "exception": null,
+      "expected_status": "ADMISSIBLE",
+      "id": "C11_dict_subclass_with_raising_lookups",
+      "oracle_reasons": [],
+      "oracle_valid": true,
+      "passed": true,
+      "patched_errors": [],
+      "patched_status": "ADMISSIBLE",
+      "pinned_gate_status": "EXCEPTION:RuntimeError"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "control",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "C12_object_claiming_dict_class",
+      "oracle_reasons": [
+        "not_a_dict"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "params_not_dict"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "EXCEPTION:RuntimeError"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "control",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "C13_M_P_int_10_5000",
+      "oracle_reasons": [
+        "M_P:int_bits"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_M_P_GeV:magnitude_guard"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "control",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "C14_ir_int_minus_10_5000",
+      "oracle_reasons": [
+        "eps:int_bits"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_m_IR_over_M_must_be_in_(0,1/100]:magnitude_guard"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "control",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "C15_g_2_decimal_object",
+      "oracle_reasons": [
+        "g_2:type"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_numeric:g_2:unsupported_type"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "control",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "C16_params_list",
+      "oracle_reasons": [
+        "not_a_dict"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "params_not_dict"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "non_finite",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "F01_g_2_float_nan",
+      "oracle_reasons": [
+        "g_2:non_finite"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_numeric:g_2:non_finite"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "non_finite",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "F02_g_2_float_inf",
+      "oracle_reasons": [
+        "g_2:non_finite"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_numeric:g_2:non_finite"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "non_finite",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "F03_beta_float_minus_inf",
+      "oracle_reasons": [
+        "beta:non_finite"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_numeric:beta:non_finite"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "non_finite",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "F04_g_2_string_NaN",
+      "oracle_reasons": [
+        "g_2:syntax"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_numeric:g_2:not_a_number"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "non_finite",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "F05_g_2_string_Infinity",
+      "oracle_reasons": [
+        "g_2:syntax"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_numeric:g_2:not_a_number"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "non_finite",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "F06_ir_float_nan",
+      "oracle_reasons": [
+        "eps:non_finite"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_m_IR_over_M_must_be_in_(0,1/100]:non_finite"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "non_finite",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "F07_M_P_float_inf",
+      "oracle_reasons": [
+        "M_P:non_finite"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_M_P_GeV:non_finite"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "non_finite",
+      "differential_identical": null,
+      "exception": null,
+      "expected_status": "FAIL_CLOSED_INVALID",
+      "id": "F08_g_2_decimal_nan",
+      "oracle_reasons": [
+        "g_2:type"
+      ],
+      "oracle_valid": false,
+      "passed": true,
+      "patched_errors": [
+        "invalid_numeric:g_2:unsupported_type"
+      ],
+      "patched_status": "FAIL_CLOSED_INVALID",
+      "pinned_gate_status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "valid",
+      "differential_identical": true,
+      "exception": null,
+      "expected_status": "ADMISSIBLE",
+      "id": "V01_ordinary",
+      "oracle_reasons": [],
+      "oracle_valid": true,
+      "passed": true,
+      "patched_errors": [],
+      "patched_status": "ADMISSIBLE",
+      "pinned_gate_status": "ADMISSIBLE"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "valid",
+      "differential_identical": true,
+      "exception": null,
+      "expected_status": "ADMISSIBLE",
+      "id": "V02_subnormal_ir",
+      "oracle_reasons": [],
+      "oracle_valid": true,
+      "passed": true,
+      "patched_errors": [],
+      "patched_status": "ADMISSIBLE",
+      "pinned_gate_status": "ADMISSIBLE"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "valid",
+      "differential_identical": true,
+      "exception": null,
+      "expected_status": "REJECT_SINGLE_CHANNEL",
+      "id": "V03_single_channel_rejection",
+      "oracle_reasons": [],
+      "oracle_valid": true,
+      "passed": true,
+      "patched_errors": [],
+      "patched_status": "REJECT_SINGLE_CHANNEL",
+      "pinned_gate_status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "checks": {
+        "corridor": true,
+        "differential": true,
+        "error_codes": true,
+        "no_internal_error": true,
+        "oracle_agrees": true,
+        "status": true,
+        "strict_json": true
+      },
+      "clause": "valid",
+      "differential_identical": true,
+      "exception": null,
+      "expected_status": "REJECT_COUPLED_SDP",
+      "id": "V04_coupled_only_rejection",
+      "oracle_reasons": [],
+      "oracle_valid": true,
+      "passed": true,
+      "patched_errors": [],
+      "patched_status": "REJECT_COUPLED_SDP",
+      "pinned_gate_status": "REJECT_COUPLED_SDP"
+    }
+  ],
+  "rows_where_pinned_gate_differs": [
+    "X1_limits_positive_exact",
+    "X2_beta_squared_exact",
+    "X3_guard_trim_length",
+    "X4_direct_oversize_units",
+    "T03_g2_exactly_minus_1e300",
+    "T05_beta2_exactly_1e300_negative_beta",
+    "T07_beta2_at_1e300_beta_g3_below",
+    "T09_f2_exactly_1e300",
+    "T10_c_hpsi_exactly_1e300",
+    "T11_c_4psi_exactly_1e300",
+    "T12_g3_exactly_1e300",
+    "T13_beta_hat_1e150_beta2_1e300",
+    "T14_c_R2F2_exactly_1e300",
+    "T15_c_hh_exactly_1e300",
+    "L02_raw_65_leading_spaces",
+    "L03_raw_65_trailing_tabs",
+    "L05_raw_65_unicode_spaces",
+    "C01_units_negative_10_100000",
+    "C03_units_raising_repr_object",
+    "C04_units_nested_list_depth_100000",
+    "C05_units_str_subclass",
+    "C11_dict_subclass_with_raising_lookups",
+    "C12_object_claiming_dict_class"
+  ],
+  "total": 75
+}

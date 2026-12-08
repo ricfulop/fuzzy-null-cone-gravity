@@ -1,0 +1,122 @@
+{
+  "ast": {
+    "evaluator_tail_gt_to_gte_replacements": 2,
+    "evaluator_tail_identical_after_two_flips": true,
+    "evaluator_tail_statements": 21,
+    "names_checked": 34,
+    "names_identical": 34,
+    "names_not_identical": [],
+    "ok": true,
+    "top_level_names_added": [
+      "SHORT_INT_BITS_MAX",
+      "SHORT_STR_CHARS_MAX",
+      "_TYPE_NAME_GETTER",
+      "_evaluate",
+      "_json_object_no_duplicates",
+      "_reject_json_constant",
+      "_strict_json_from_bytes",
+      "_type_name"
+    ],
+    "top_level_names_changed": [
+      "_load",
+      "_short",
+      "evaluate_uv_vacuum",
+      "parse_exact"
+    ],
+    "top_level_names_removed": []
+  },
+  "bounds_pin": {
+    "checks": {
+      "changed_byte_rejected": true,
+      "constant_is_eef277c3": true,
+      "lane_copy_equals_target_blob": true,
+      "lane_copy_sha256_is_eef277c3": true,
+      "loaded_bounds_sha256_is_eef277c3": true,
+      "missing_file_rejected": true
+    },
+    "corridor_rows": 272,
+    "coupled_margins": 4,
+    "ok": true,
+    "single_channel_margins": 6
+  },
+  "checks": {
+    "P.bounds_pinned_eef277c3": true,
+    "P.float_conversions_bounded": true,
+    "P.math_path_ast_identical": true
+  },
+  "diff": {
+    "file": "results/gate_patch.diff",
+    "lines_added": 100,
+    "lines_removed": 10
+  },
+  "float_bound": {
+    "largest_sum_abs_term_coefficients": "404460033779/64864800000",
+    "log_inverse_eps_bound": 2500,
+    "margins": {
+      "coupled:pure_g2": {
+        "below_float_max": true,
+        "constant_part_bound_decimal": "1.478879e+05",
+        "margin_bound_over_float_max": "5.563087e-09",
+        "sum_abs_term_coefficients": "72077218553/72072000000"
+      },
+      "coupled:rn_wgc_2x2": {
+        "below_float_max": true,
+        "constant_part_bound_decimal": "4.703859e+05",
+        "margin_bound_over_float_max": "3.338180e-08",
+        "sum_abs_term_coefficients": "389255213603/64864800000"
+      },
+      "coupled:rn_wgc_4x4": {
+        "below_float_max": true,
+        "constant_part_bound_decimal": "4.938715e+05",
+        "margin_bound_over_float_max": "3.446295e-08",
+        "sum_abs_term_coefficients": "401862115379/64864800000"
+      },
+      "coupled:rn_wgc_5x5": {
+        "below_float_max": true,
+        "constant_part_bound_decimal": "5.065837e+05",
+        "margin_bound_over_float_max": "3.468574e-08",
+        "sum_abs_term_coefficients": "404460033779/64864800000"
+      },
+      "single:A1c_gg_2x2_rn_wgc": {
+        "below_float_max": true,
+        "constant_part_bound_decimal": "1.920505e+05",
+        "margin_bound_over_float_max": "3.337611e-08",
+        "sum_abs_term_coefficients": "6"
+      },
+      "single:A1c_lin_beta": {
+        "below_float_max": true,
+        "constant_part_bound_decimal": "4.730975e+04",
+        "margin_bound_over_float_max": "5.562685e-09",
+        "sum_abs_term_coefficients": "1"
+      },
+      "single:A1c_pure_g2": {
+        "below_float_max": true,
+        "constant_part_bound_decimal": "6.490007e+04",
+        "margin_bound_over_float_max": "5.562685e-09",
+        "sum_abs_term_coefficients": "1"
+      },
+      "single:A5_cartesian_rn_wgc": {
+        "below_float_max": true,
+        "constant_part_bound_decimal": "2.591150e+05",
+        "margin_bound_over_float_max": "3.337611e-08",
+        "sum_abs_term_coefficients": "6"
+      },
+      "single:A5_single_g2": {
+        "below_float_max": true,
+        "constant_part_bound_decimal": "7.002500e+04",
+        "margin_bound_over_float_max": "5.562685e-09",
+        "sum_abs_term_coefficients": "1"
+      },
+      "single:W26_1R_hgamma_beta2_univ": {
+        "below_float_max": true,
+        "constant_part_bound_decimal": "5.962205e+04",
+        "margin_bound_over_float_max": "5.562685e-09",
+        "sum_abs_term_coefficients": "1"
+      }
+    },
+    "note": "normalised couplings and terms are below 1e300, M_eff and c_R2 at most 1e150 and log(M/m_IR) below 2500, so every float in an admitted response is finite",
+    "ok": true
+  },
+  "patched_gate_sha256": "613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646",
+  "pinned_gate_sha256": "e71b4a2d3f81d085dc3a13f1571172ee2e7aabf17cef592539536f5175b4654d"
+}

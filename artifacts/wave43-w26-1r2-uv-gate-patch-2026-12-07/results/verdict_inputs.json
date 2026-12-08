@@ -1,0 +1,88 @@
+{
+  "checks": {
+    "D.figures_ok": true,
+    "D.freeze_unchanged": true,
+    "D.hygiene_clean": true,
+    "D.lean_clean": true,
+    "D.lean_mutations_killed": true,
+    "D.mirror_identical": true,
+    "D.pytest_clean": true,
+    "D.reproduce_check_pass": true,
+    "P.bounds_pinned_eef277c3": true,
+    "P.contract_boundary_table": true,
+    "P.differential_in_contract_identical": true,
+    "P.float_conversions_bounded": true,
+    "P.fuzz_boundary_generator_clean": true,
+    "P.fuzz_isolated_clean": true,
+    "P.fuzz_w26_1r_generator_clean": true,
+    "P.math_path_ast_identical": true,
+    "P.no_internal_error_or_exception": true,
+    "P.reverted_fix_mutants_detected": false,
+    "P.w26_1r_guard_and_subnormal_rows": true,
+    "P.x26_1_historical_21_of_21": true,
+    "P.x26_1r_216_of_216": true,
+    "P.x26_1r_expectations_match_record": true,
+    "P.x26_1r_four_discrepancies_fixed": true,
+    "S.baseline_and_quarantine": true,
+    "S.file_scope": true,
+    "S.no_full_consistency_claim": true,
+    "S.read_only_inputs_pinned": true,
+    "S.regulators_not_equated": true,
+    "S.zero_remote_compute": true
+  },
+  "patch_check_sources": {
+    "P.bounds_pinned_eef277c3": "results/static_checks.json",
+    "P.contract_boundary_table": "results/boundary_table.json",
+    "P.differential_in_contract_identical": "boundary_table, x26_replay, w26_rows and fuzz records",
+    "P.float_conversions_bounded": "results/static_checks.json",
+    "P.fuzz_boundary_generator_clean": "results/fuzz.json",
+    "P.fuzz_isolated_clean": "results/fuzz.json",
+    "P.fuzz_w26_1r_generator_clean": "results/fuzz.json",
+    "P.math_path_ast_identical": "results/static_checks.json",
+    "P.no_internal_error_or_exception": "boundary_table, x26_replay, w26_rows and fuzz records",
+    "P.reverted_fix_mutants_detected": "results/mutants.json",
+    "P.w26_1r_guard_and_subnormal_rows": "results/w26_rows.json",
+    "P.x26_1_historical_21_of_21": "results/x26_replay.json",
+    "P.x26_1r_216_of_216": "results/x26_replay.json",
+    "P.x26_1r_expectations_match_record": "results/x26_replay.json",
+    "P.x26_1r_four_discrepancies_fixed": "results/x26_replay.json + results/boundary_table.json (rows X1-X4)"
+  },
+  "rules": "design_gate.json and verdict.py, frozen at 496f85048193554020f7c21d2d8d6ac7bda0a798",
+  "scope_detail": {
+    "baseline": {
+      "base_is_ancestor_of_HEAD": true,
+      "quarantined_ancestors_of_HEAD": []
+    },
+    "compute": {
+      "network_or_gpu_imports": [],
+      "remote_commands": []
+    },
+    "file_scope": {
+      "paths_changed_since_base": 86,
+      "paths_outside_lane_or_mirror": []
+    },
+    "prose": {
+      "consistency_lines_all_negated": true,
+      "consistency_sentence_present": true,
+      "gate_flag_false": true,
+      "regulator_lines_all_negated": true,
+      "regulator_sentence_present": true
+    },
+    "read_only_inputs": {
+      "lanes": {
+        "exploratory/wave29_w26_1r_coupled_eft_sdp_repair": {
+          "files_on_disk": 52,
+          "identical": true,
+          "pinned_files": 52
+        },
+        "exploratory/wave42_audit_x26_1r_coupled_eft_sdp": {
+          "files_on_disk": 28,
+          "identical": true,
+          "pinned_files": 28
+        }
+      },
+      "pinned_sha256_hold": 9,
+      "pinned_sha256_total": 9
+    }
+  }
+}

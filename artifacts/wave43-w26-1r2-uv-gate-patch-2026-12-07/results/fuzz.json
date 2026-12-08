@@ -1,0 +1,245 @@
+{
+  "boundary": {
+    "ambiguous": 0,
+    "by_expected": {
+      "ADMISSIBLE": 3999,
+      "FAIL_CLOSED_INVALID": 13441,
+      "REJECT_COUPLED_SDP": 1023,
+      "REJECT_SINGLE_CHANNEL": 1537
+    },
+    "by_status": {
+      "ADMISSIBLE": 3999,
+      "FAIL_CLOSED_INVALID": 13441,
+      "REJECT_COUPLED_SDP": 1023,
+      "REJECT_SINGLE_CHANNEL": 1537
+    },
+    "cases": 20000,
+    "clean": true,
+    "corridor_missing": 0,
+    "differential_compared": 6559,
+    "differential_identical": 6559,
+    "every_family_exercised": true,
+    "exceptions": 0,
+    "families": {
+      "control_values": {
+        "admitted": 51,
+        "cases": 2368,
+        "mismatches": 0,
+        "rejected_invalid": 2317
+      },
+      "exponent": {
+        "admitted": 365,
+        "cases": 986,
+        "mismatches": 0,
+        "rejected_invalid": 621
+      },
+      "input_boundary": {
+        "admitted": 1397,
+        "cases": 2962,
+        "mismatches": 0,
+        "rejected_invalid": 1565
+      },
+      "non_finite": {
+        "admitted": 0,
+        "cases": 1010,
+        "mismatches": 0,
+        "rejected_invalid": 1010
+      },
+      "params_container": {
+        "admitted": 379,
+        "cases": 958,
+        "mismatches": 0,
+        "rejected_invalid": 579
+      },
+      "random_valid": {
+        "admitted": 2202,
+        "cases": 3675,
+        "mismatches": 0,
+        "rejected_invalid": 1473
+      },
+      "raw_length": {
+        "admitted": 1275,
+        "cases": 2985,
+        "mismatches": 0,
+        "rejected_invalid": 1710
+      },
+      "term_boundary_dimensionless": {
+        "admitted": 480,
+        "cases": 1377,
+        "mismatches": 0,
+        "rejected_invalid": 897
+      },
+      "term_boundary_physical": {
+        "admitted": 410,
+        "cases": 3679,
+        "mismatches": 0,
+        "rejected_invalid": 3269
+      }
+    },
+    "internal_errors": 0,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "near_threshold": 3241,
+    "non_strict_json": 0,
+    "pinned_divergence": {
+      "ADMISSIBLE | M_KK:raw_length": 97,
+      "ADMISSIBLE | M_P:raw_length": 125,
+      "ADMISSIBLE | M_s:raw_length": 105,
+      "ADMISSIBLE | beta:raw_length": 79,
+      "ADMISSIBLE | c_4psi:raw_length": 98,
+      "ADMISSIBLE | c_R2:raw_length": 96,
+      "ADMISSIBLE | c_R2F2:raw_length": 92,
+      "ADMISSIBLE | c_hh:raw_length": 108,
+      "ADMISSIBLE | c_hpsi:raw_length": 110,
+      "ADMISSIBLE | eps:raw_length": 97,
+      "ADMISSIBLE | f_2:raw_length": 108,
+      "ADMISSIBLE | g_2:raw_length": 92,
+      "ADMISSIBLE | g_3:raw_length": 123,
+      "ADMISSIBLE | term_magnitude_at_limit": 161,
+      "EXCEPTION:RecursionError | units": 6,
+      "EXCEPTION:RuntimeError | key_type": 63,
+      "EXCEPTION:RuntimeError | not_a_dict": 83,
+      "EXCEPTION:RuntimeError | units": 69,
+      "EXCEPTION:ValueError | units": 31,
+      "REJECT_COUPLED_SDP | term_magnitude_at_limit": 379,
+      "REJECT_SINGLE_CHANNEL | beta:raw_length": 36,
+      "REJECT_SINGLE_CHANNEL | f_2:raw_length": 13,
+      "REJECT_SINGLE_CHANNEL | g_2:raw_length": 18,
+      "REJECT_SINGLE_CHANNEL | term_magnitude_at_limit": 814
+    }
+  },
+  "checks": {
+    "P.fuzz_boundary_generator_clean": true,
+    "P.fuzz_isolated_clean": true,
+    "P.fuzz_w26_1r_generator_clean": true,
+    "differential_all_identical": true,
+    "no_exception_or_internal_error": true,
+    "oracle_M_P_default_matches_bounds": true
+  },
+  "isolated": {
+    "ambiguous": 0,
+    "by_expected": {
+      "ADMISSIBLE": 206,
+      "FAIL_CLOSED_INVALID": 290,
+      "REJECT_COUPLED_SDP": 51,
+      "REJECT_SINGLE_CHANNEL": 59
+    },
+    "by_status": {
+      "ADMISSIBLE": 206,
+      "FAIL_CLOSED_INVALID": 290,
+      "REJECT_COUPLED_SDP": 51,
+      "REJECT_SINGLE_CHANNEL": 59
+    },
+    "cases": 606,
+    "clean": true,
+    "constructed_cases": 6,
+    "corridor_missing": 0,
+    "differential_compared": 316,
+    "differential_identical": 316,
+    "exceptions": 0,
+    "families": {
+      "constructed": {
+        "admitted": 0,
+        "cases": 6,
+        "mismatches": 0,
+        "rejected_invalid": 6
+      },
+      "control_values": {
+        "admitted": 2,
+        "cases": 13,
+        "mismatches": 0,
+        "rejected_invalid": 11
+      },
+      "exponent": {
+        "admitted": 10,
+        "cases": 12,
+        "mismatches": 0,
+        "rejected_invalid": 2
+      },
+      "input_boundary": {
+        "admitted": 30,
+        "cases": 59,
+        "mismatches": 0,
+        "rejected_invalid": 29
+      },
+      "non_finite": {
+        "admitted": 0,
+        "cases": 19,
+        "mismatches": 0,
+        "rejected_invalid": 19
+      },
+      "random_valid": {
+        "admitted": 43,
+        "cases": 64,
+        "mismatches": 0,
+        "rejected_invalid": 21
+      },
+      "raw_length": {
+        "admitted": 22,
+        "cases": 54,
+        "mismatches": 0,
+        "rejected_invalid": 32
+      },
+      "term_boundary_dimensionless": {
+        "admitted": 6,
+        "cases": 19,
+        "mismatches": 0,
+        "rejected_invalid": 13
+      },
+      "term_boundary_physical": {
+        "admitted": 4,
+        "cases": 60,
+        "mismatches": 0,
+        "rejected_invalid": 56
+      }
+    },
+    "internal_errors": 0,
+    "interpreter": "python -I -B (stdlib only)",
+    "mismatch_count": 0,
+    "mismatches": [],
+    "near_threshold": 75,
+    "non_strict_json": 0,
+    "pinned_divergence": {},
+    "requested": 606,
+    "returned": 606
+  },
+  "oracles": {
+    "differential": "exploratory/wave29_w26_1r_coupled_eft_sdp_repair/uv_eft_gate.py at 2d7ad976731483480fc7aa340900f0ed10494a7c",
+    "margins": "exploratory/wave29_w26_1r_coupled_eft_sdp_repair/m1_gate_checks.py Oracle at 2d7ad976731483480fc7aa340900f0ed10494a7c",
+    "validity": "contract_oracle.py (this lane)"
+  },
+  "seeds": {
+    "boundary": 4326107,
+    "isolated": 4326108,
+    "w26_1r_replay": 2912061
+  },
+  "total_cases": 40606,
+  "w26_1r_replay": {
+    "ambiguous": 0,
+    "by_expected": {
+      "ADMISSIBLE": 8470,
+      "FAIL_CLOSED_INVALID": 6354,
+      "REJECT_COUPLED_SDP": 2101,
+      "REJECT_SINGLE_CHANNEL": 3075
+    },
+    "by_status": {
+      "ADMISSIBLE": 8470,
+      "FAIL_CLOSED_INVALID": 6354,
+      "REJECT_COUPLED_SDP": 2101,
+      "REJECT_SINGLE_CHANNEL": 3075
+    },
+    "cases": 20000,
+    "clean": true,
+    "corridor_missing": 0,
+    "differential_compared": 13646,
+    "differential_identical": 13646,
+    "exceptions": 0,
+    "families": {},
+    "internal_errors": 0,
+    "mismatch_count": 0,
+    "mismatches": [],
+    "near_threshold": 1155,
+    "non_strict_json": 0,
+    "pinned_divergence": {}
+  }
+}

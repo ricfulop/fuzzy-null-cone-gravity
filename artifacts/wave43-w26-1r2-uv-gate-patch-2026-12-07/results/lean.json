@@ -1,0 +1,156 @@
+{
+  "D.lean_clean": true,
+  "D.lean_mutations_killed": true,
+  "axioms_by_theorem": {
+    "admitted_inputs_fit_the_int_guard": [],
+    "dropWhile_length_le": [
+      "propext"
+    ],
+    "exponent_guard": [],
+    "float_conversions_bounded": [],
+    "input_admits_limit": [],
+    "input_rejects_above": [],
+    "length_guard_tight": [],
+    "pinned_admitted_limit": [],
+    "python_whitespace_count": [],
+    "raw_guard_at_least_as_strict": [
+      "propext"
+    ],
+    "short_int_digits": [],
+    "short_int_digits_tight": [],
+    "short_int_repr_bounded": [],
+    "strict_input_comparator_rejects_huge_scale_ratio": [],
+    "term_admits_just_below": [],
+    "term_admits_rational_just_below": [],
+    "term_rejects_limit": [],
+    "term_rejects_negative_limit": [],
+    "trimmed_length_le": [
+      "propext"
+    ],
+    "x26_beta_squared_exact": [],
+    "x26_beta_squared_exact_pinned": [],
+    "x26_beta_squared_inputs_admitted": [],
+    "x26_guard_trim_length": [],
+    "x26_guard_trim_length_pinned": [],
+    "x26_guard_trim_length_trimmed": [],
+    "x26_huge_scale_ratio_inputs": [],
+    "x26_huge_scale_ratio_weak_coupling": [],
+    "x26_limits_positive_above": [],
+    "x26_limits_positive_below": [],
+    "x26_limits_positive_exact": [],
+    "x26_limits_positive_exact_pinned": []
+  },
+  "axioms_used": [
+    "propext"
+  ],
+  "checks": {
+    "all_mutants_rejected": true,
+    "axioms_allowed": true,
+    "axioms_print_exit_0": true,
+    "compiles_exit_0": true,
+    "every_theorem_has_axiom_report": true,
+    "no_warnings_or_messages": true,
+    "pure_init_no_forbidden_tokens": true,
+    "version_4_36_0": true
+  },
+  "command": "lean -j1 W43_UV_Gate_Guards.lean (LEAN_NUM_THREADS=1, ELAN_OFFLINE=1)",
+  "forbidden_tokens": [],
+  "lean_version": "4.36.0",
+  "mutants": {
+    "digits_602": {
+      "anchor_occurrences": 1,
+      "breaks": "2000-bit integers would fit in 602 digits",
+      "rejected": true
+    },
+    "exponent_limit_1001": {
+      "anchor_occurrences": 1,
+      "breaks": "the exponent limit moves by one",
+      "rejected": true
+    },
+    "float_bound_10_310": {
+      "anchor_occurrences": 1,
+      "breaks": "terms of 10^310 would overflow a double",
+      "rejected": true
+    },
+    "input_guard_strict": {
+      "anchor_occurrences": 1,
+      "breaks": "the input guard rejects exactly 10^150 (huge_scale_ratio)",
+      "rejected": true
+    },
+    "length_guard_trimmed": {
+      "anchor_occurrences": 1,
+      "breaks": "the length guard measures the trimmed string again (X26-1R discrepancy 3)",
+      "rejected": true
+    },
+    "length_limit_65": {
+      "anchor_occurrences": 1,
+      "breaks": "the length limit moves by one",
+      "rejected": true
+    },
+    "term_guard_pinned_comparator": {
+      "anchor_occurrences": 1,
+      "breaks": "the product-term guard admits |t| = 10^300 again (X26-1R discrepancies 1 and 2)",
+      "rejected": true
+    },
+    "term_limit_10_299": {
+      "anchor_occurrences": 1,
+      "breaks": "the term limit moves",
+      "rejected": true
+    },
+    "whitespace_without_space": {
+      "anchor_occurrences": 1,
+      "breaks": "U+0020 leaves the whitespace set",
+      "rejected": true
+    },
+    "x26_product_g2_1e99": {
+      "anchor_occurrences": 1,
+      "breaks": "the X26-1R product is no longer at the limit",
+      "rejected": true
+    },
+    "x26_string_64_spaces": {
+      "anchor_occurrences": 1,
+      "breaks": "the X26-1R string fits in 64 raw characters",
+      "rejected": true
+    }
+  },
+  "mutants_rejected": 11,
+  "mutants_total": 11,
+  "sorry_or_admit": 0,
+  "source": "exploratory/wave43_w26_1r2_uv_gate_patch/lean/W43_UV_Gate_Guards.lean",
+  "source_sha256": "f908eb41dd4385a7d3be3a033fe1617b5d6aeda4931bc16bc7dc1ed6c50657ce",
+  "theorem_names": [
+    "term_rejects_limit",
+    "term_rejects_negative_limit",
+    "term_admits_just_below",
+    "term_admits_rational_just_below",
+    "pinned_admitted_limit",
+    "x26_limits_positive_exact",
+    "x26_limits_positive_exact_pinned",
+    "x26_limits_positive_below",
+    "x26_limits_positive_above",
+    "x26_beta_squared_inputs_admitted",
+    "x26_beta_squared_exact",
+    "x26_beta_squared_exact_pinned",
+    "input_admits_limit",
+    "input_rejects_above",
+    "x26_huge_scale_ratio_inputs",
+    "x26_huge_scale_ratio_weak_coupling",
+    "strict_input_comparator_rejects_huge_scale_ratio",
+    "admitted_inputs_fit_the_int_guard",
+    "x26_guard_trim_length",
+    "x26_guard_trim_length_pinned",
+    "x26_guard_trim_length_trimmed",
+    "length_guard_tight",
+    "python_whitespace_count",
+    "dropWhile_length_le",
+    "trimmed_length_le",
+    "raw_guard_at_least_as_strict",
+    "short_int_digits",
+    "short_int_digits_tight",
+    "short_int_repr_bounded",
+    "exponent_guard",
+    "float_conversions_bounded"
+  ],
+  "theorems": 31,
+  "warnings": 0
+}
