@@ -1,0 +1,148 @@
+{
+  "axioms_used": [
+    "Quot.sound",
+    "propext"
+  ],
+  "bounded_scope": "Lean 4.36.0 (Pure Init) kernel-verifies exact integer/rational algebraic identities: compression cancellation of N_eff, screening Sigma identity, R1b quadratic monotonicity, critical elasticity lower bound (>8e52), CKN elasticity halving, nullspace dominance, W33-B transfer invariants, 2608.10495v2 GSL phantom-divide k=2 and DESI z=1 exclusion of BH k=1, 2504.15332v1 bare Lambda_0 > 90% floor, tracker-vs-acceleration disjointness, Blinov-Draper UV tail factors and CC-vs-Higgs disjointness, Compton-box mode hierarchy, Wave 25 3/3 negative controls, electron QED clearance, and 3-way gate soundness. Continuum 120-digit integrals and cosmological ODE trajectories are verified in Python/SymPy and an independent cross-checker.",
+  "classical_choice_used": false,
+  "compile_ok": true,
+  "lean_file": "lean/Wave34TrackA.lean",
+  "lean_file_sha256": "1f78b07d86b172b49b10493c3abe2a4e1160fd82121de2ea9a9d3c5884045084",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "live_mutations_escaped": 0,
+  "live_mutations_rejected": 10,
+  "live_mutations_total": 10,
+  "mutation_results": [
+    {
+      "id": "M01_p1_break_compression_cancellation",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M02_p1_forge_low_critical_elasticity",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M03_p1_break_r1b_monotonicity_direction",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M04_p1_break_w33b_stretched_norm",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M05_p2_allow_bh_k1_phantom_divide",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M06_p2_forge_desi_z1_allows_bh_k1",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M07_p2_forge_bare_lambda0_below_90pct",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M08_p3_collapse_blinov_draper_disjointness",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M09_p4_forge_wave25_2x2_positive_det",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M10_gate_allow_forged_link1_viable",
+      "rejected": true,
+      "returncode": 1
+    }
+  ],
+  "native_decide_count": 0,
+  "passed": true,
+  "per_theorem_axioms": {
+    "blinov_draper_cc_vs_higgs_disjoint": [
+      "propext",
+      "Quot.sound"
+    ],
+    "blinov_draper_uv_tail_factors": [],
+    "branch_a_collapse_sigma_ceiling": [],
+    "ckn_elasticity_halves_sigma": [
+      "propext",
+      "Quot.sound"
+    ],
+    "compression_cancellation_identity": [
+      "propext"
+    ],
+    "compton_box_no_gravitational_compression": [],
+    "critical_elasticity_lower_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "decoupled_14tev_clears_electron_floor": [],
+    "gate_fail_closed_governance": [
+      "propext"
+    ],
+    "gate_obstruction_soundness": [
+      "propext"
+    ],
+    "gate_viable_soundness": [
+      "propext"
+    ],
+    "gsl_desi_z1_excludes_bh_k1": [],
+    "gsl_phantom_divide_k_equals_two": [],
+    "master_quadratic_r1b_monotonicity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "nuckn_bare_lambda0_exceeds_90pct": [],
+    "null_state_dominance": [
+      "propext",
+      "Quot.sound"
+    ],
+    "screening_sigma_identity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "tracker_bbn_vs_acceleration_disjoint": [
+      "propext",
+      "Quot.sound"
+    ],
+    "w33b_transfer_invariants": [],
+    "wave25_negative_controls_exact": []
+  },
+  "pure_init_zero_imports": true,
+  "schema_version": "wave34-A-lean-status-v1",
+  "sorry_count": 0,
+  "theorem_count": 20,
+  "theorem_names": [
+    "compression_cancellation_identity",
+    "screening_sigma_identity",
+    "master_quadratic_r1b_monotonicity",
+    "branch_a_collapse_sigma_ceiling",
+    "critical_elasticity_lower_bound",
+    "ckn_elasticity_halves_sigma",
+    "null_state_dominance",
+    "w33b_transfer_invariants",
+    "gsl_phantom_divide_k_equals_two",
+    "gsl_desi_z1_excludes_bh_k1",
+    "nuckn_bare_lambda0_exceeds_90pct",
+    "tracker_bbn_vs_acceleration_disjoint",
+    "blinov_draper_uv_tail_factors",
+    "blinov_draper_cc_vs_higgs_disjoint",
+    "compton_box_no_gravitational_compression",
+    "wave25_negative_controls_exact",
+    "decoupled_14tev_clears_electron_floor",
+    "gate_fail_closed_governance",
+    "gate_viable_soundness",
+    "gate_obstruction_soundness"
+  ],
+  "warning_count": 0,
+  "zero_axiom_theorem_count": 9
+}
