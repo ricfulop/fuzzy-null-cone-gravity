@@ -1,0 +1,143 @@
+{
+  "schema_version": "wave30-Q-design-gate-v1",
+  "track_id": "wave30_Q_string_quintessence_fifth_force_alpha",
+  "track_code": "W30-Q",
+  "target_route2_cell": "N5b_asymptotic_rolling_quintessence_TCC",
+  "freeze_date_utc": "2026-12-06",
+  "branch": "research/wave30-Q-string-quintessence-fifth-force-alpha-2026-12-06",
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "quarantined_non_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "refuted_excluded_commits": [
+    "ab0ae252909ea3676fcc61daf1d6cb4ac542625e"
+  ],
+  "governance": {
+    "fabricated_proxy_spectrum_used": false,
+    "refuted_w26_1_cited_as_valid": false,
+    "remote_cloud_spend_usd": 0,
+    "tracked_cloud_runs": 0,
+    "single_thread_local_cpu_only": true,
+    "allow_link4_credit_without_unified_survivor": false
+  },
+  "audited_wave25_pins": {
+    "exploratory/wave25_E_bao_cpl/data/desi_gaussian_bao_ALL_GCcomb_mean.txt": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+    "exploratory/wave25_E_bao_cpl/data/desi_gaussian_bao_ALL_GCcomb_cov.txt": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+    "exploratory/wave25_E_bao_cpl/design_gate.json": "181e4e62d68ed098c6c0875356c387865f3bce27f0f24ff64efdfb80d59635f4",
+    "exploratory/wave25_E_bao_cpl/region_grid_status.json": "7de55d7bf3c902663748b6488e8cba1a5b69381339502318f827b41699a1f4a6",
+    "exploratory/wave25_E_bao_cpl/region_grid_map.csv": "42c841123e29210f1ece954727847885297e4b4f574687ede8050d63da7fd9a9",
+    "exploratory/wave25_A5_common_cross_channel_cert/wave25_handoff.json": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623",
+    "exploratory/wave25_A1c_wgc_matrix_cert/wave25_handoff.json": "1dbeaafe758468649cf0e6e56ede25d84ed719f48401b9708faa235bc2898fe0",
+    "exploratory/wave25_A2d_hh_flatspace_b4_corridor/wave25_handoff.json": "dcc37b5b4dedc537646a62c2f1b878b6b08362d8c3df74d77749525856dff2e8",
+    "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/a3g_handoff.json": "eeb8c9ba8d9a85f1f2a26f9d511159064b34d0b546a5537c8a731c74f6789088"
+  },
+  "physics_constants_and_experimental_bounds": {
+    "reduced_planck_mass_GeV": 2.43536e18,
+    "H0_fid_km_s_Mpc": 68.5,
+    "H0_fid_yr_inv": 7.0052e-11,
+    "H0_fid_GeV": 1.4619e-42,
+    "H0_fid_eV": 1.4619e-33,
+    "alpha_em_low_energy": 0.0072973525693,
+    "alpha_s_MZ": 0.1180,
+    "qcd_rg_amplification_K": 40.0,
+    "damour_donoghue_1007_2792": {
+      "source": "arXiv:1007.2792v2 Eqs. (2)-(7), (72)-(76), (89)-(90), (108)-(109), Table 1",
+      "normalization": "phi_DD = sqrt(4*pi*G)*varphi_can = varphi_can / (sqrt(2)*M_P); d_X = sqrt(2)*beta_X",
+      "Ti_minus_Q_prime_mhat": 0.01028,
+      "Pt_minus_Q_prime_mhat": 0.00695,
+      "delta_Q_prime_mhat_Pt_minus_Ti": 0.00333,
+      "Ti_Q_prime_e": 0.00204,
+      "Pt_Q_prime_e": 0.00409,
+      "delta_Q_prime_e_Pt_minus_Ti": 0.00205
+    },
+    "microscope_ep_2209_15487": {
+      "source": "arXiv:2209.15487v1 (PRL 129, 121102, 2022)",
+      "eta_central": -1.5e-15,
+      "eta_stat_1sigma": 2.3e-15,
+      "eta_syst_1sigma": 1.5e-15,
+      "eta_combined_1sigma": 2.745906043549196e-15,
+      "eta_benchmark_abs_max": 1.5e-15,
+      "eta_2sigma_abs_max": 7.0e-15
+    },
+    "cassini_ppn_2003": {
+      "source": "Bertotti, Iess, Tortora, Nature 425 (2003) 374; Will Living Rev. Rel. 17 (2014) 4",
+      "abs_gamma_minus_1_max": 2.3e-5,
+      "formula": "1 - gamma_PPN = 2 * d_g^2 / (1 + d_g^2) = 4 * beta_m^2 / (1 + 2 * beta_m^2)"
+    },
+    "atomic_clock_alpha_2301_03433": {
+      "source": "Filzinger et al., arXiv:2301.03433 (PRL 130, 253001, 2023) Suppl. Eqs. (9)-(10)",
+      "dlnalpha_dt_central_yr_inv": 1.8e-19,
+      "dlnalpha_dt_1sigma_yr_inv": 2.5e-19,
+      "abs_dlnalpha_dt_2sigma_max_yr_inv": 6.8e-19,
+      "abs_dlnalpha_dt_conservative_benchmark_yr_inv": 1.0e-18,
+      "c2_dlnalpha_dPhi_sun_central": -2.4e-9,
+      "c2_dlnalpha_dPhi_sun_1sigma": 3.0e-9,
+      "abs_c2_dlnalpha_dPhi_sun_2sigma_max": 8.4e-9
+    },
+    "oklo_reactor_1503_06011": {
+      "source": "Davis & Hamdan, arXiv:1503.06011v2 (Phys. Rev. C 92, 014309, 2015)",
+      "z_oklo": 0.14,
+      "lookback_gyr": 1.8,
+      "abs_delta_alpha_over_alpha_95cl_max": 1.1e-8
+    },
+    "quasar_cmb_bbn_alpha": {
+      "quasar_source": "Murphy et al. 2022 / Wei et al. arXiv:2409.01554",
+      "quasar_z_ref": 1.5,
+      "quasar_abs_delta_alpha_over_alpha_max": 1.0e-6,
+      "cmb_source": "Tohfa et al. arXiv:2307.06768 / Planck 2015",
+      "cmb_z_ref": 1100.0,
+      "cmb_abs_delta_alpha_over_alpha_max": 2.0e-3,
+      "bbn_source": "Meissner, Metsch, Meyer arXiv:2305.15849",
+      "bbn_z_ref": 1.0e9,
+      "bbn_abs_delta_alpha_over_alpha_max": 2.0e-2
+    },
+    "cosmology_and_sm_gates": {
+      "ebao_delta_chi2_95cl_2dof": 5.991,
+      "ebao_cpl_ref_chi2_min": 5.618375,
+      "ebao_lcdm_chi2_min": 10.283603,
+      "route2_n5b_witness_lambda": 0.85,
+      "tcc_4d_lower_bound_lambda_sq": "2/3",
+      "strong_ds_4d_lower_bound_lambda_sq": "2",
+      "cmp_heavy_modulus_min_GeV": 30000.0,
+      "submm_isl_mass_min_eV": 1.0e-3,
+      "lhc_soft_susy_min_GeV": 1000.0,
+      "act_dr6_delta_neff_max": 0.17,
+      "smbh_bhsr_window_eV": [2.6e-21, 9.6e-17],
+      "stellar_bh_bhsr_window_eV": [1.0e-13, 2.0e-11],
+      "bbn_hubble_floor_MP": 1.0e-42
+    }
+  },
+  "required_candidate_families": [
+    "R1_asymptotic_iib_tree_flux_runaway",
+    "R2_asymptotic_iib_alpha_prime_and_loop_volume",
+    "R3_asymptotic_iia_and_heterotic_dilaton_runaway",
+    "R4_asymptotic_decompactification_higher_d_ds",
+    "R5_fibred_cy3_rolling_fibre_d7_on_fibre",
+    "R6_fibred_cy3_rolling_fibre_d7_on_blowup_sequestered",
+    "R7_fibred_cy3_rolling_fibre_d3_at_singularity_1loop_thresh",
+    "R8_fibred_cy3_rolling_fibre_d3_at_singularity_local_n4_s_tau2_mixing",
+    "R9_multifield_hyperbolic_plane_nongeodesic_turns",
+    "R10_lvs_axion_hilltop_non_asymptotic",
+    "R11_s_dual_dilaton_hilltop_strong_coupling"
+  ],
+  "verification_thresholds": {
+    "crosscheck_max_rel_err": 1.0e-9,
+    "lean_required_version_substring": "4.36.0",
+    "lean_min_theorems": 14,
+    "lean_min_mutations_killed": 6,
+    "lean_max_external_imports": 0,
+    "lean_max_classical_choice": 0,
+    "lean_max_native_decide": 0,
+    "lean_max_sorry": 0,
+    "lean_max_warnings": 0,
+    "figures_min_count": 2,
+    "figures_required_dpi": 300
+  },
+  "verdict_enum": [
+    "SURVIVOR_STRING_QUINTESSENCE_N5B",
+    "SCOPED_OBSTRUCTION_STRING_QUINTESSENCE_N5B",
+    "HOLD_EXACT_OPEN_GAP"
+  ]
+}
