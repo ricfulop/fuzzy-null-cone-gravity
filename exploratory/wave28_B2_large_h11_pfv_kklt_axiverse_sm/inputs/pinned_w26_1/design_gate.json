@@ -1,0 +1,139 @@
+{
+  "schema_version": "wave26-1-coupled-multichannel-eft-sdp-design-gate-v1",
+  "track_id": "wave26_1_coupled_multichannel_eft_sdp",
+  "wave": "Wave 26",
+  "track_code": "W26-1",
+  "created_date": "2026-12-06",
+  "branch": "research/wave26-1-coupled-multichannel-eft-sdp-2026-12-06",
+  "lane_relpath": "exploratory/wave26_1_coupled_multichannel_eft_sdp",
+  "scratch_mirror_slug": "wave26-1-coupled-multichannel-eft-sdp-2026-12-06",
+  "git_baseline": {
+    "origin_main_commit": "37e2de51df4232ac5de1b33b1e43e86c6a74e3d4",
+    "quarantined_commits_must_not_be_ancestors": [
+      "c3c4dca",
+      "a0a5f68",
+      "417c8be"
+    ]
+  },
+  "physics_targets": {
+    "l1_open_01": "Resolve A3b (21ccfbd5) c1=84 undecided cutoff band (4.4144e-4, 4.4145e-4) at J<=200, certify all-spin continuum h-gamma positivity and flat-space impact-parameter corridor across all 3 A5 IR scales, and integrate exact 1-loop SM charged-matter (e, mu, tau, q, pi/K, W+-) helicity discontinuities (I_1, I_3) in Erratum E1 mostly-plus conventions.",
+    "l1_open_05": "Formulate and certify all-spin continuum coupled multi-channel (hh, hgamma, gamma_gamma, hpsi) block-PSD dispersive SDP with exact dual matrix PSD witnesses strictly tighter than A5's Cartesian single-channel intersection.",
+    "link3_uv_matching_gate": "Deliver deterministic fail-closed evaluator uv_eft_gate.py grading UV Wilson coefficients / cutoff scales (M_s, M_KK, g_2, f_2, g_3, beta, c_R2, c_hpsi) against single-channel (A5, A1c, A2d, A3g) and coupled multi-channel (W1, W2) bounds with explicit honest scope disclosures."
+  },
+  "conventions_and_constants": {
+    "metric_signature": "(-,+,+,+) MTW mostly-plus (Erratum E1 / A5 / HMRV 2203.08164v2)",
+    "planck_convention": "reduced M_P = M_Pl/sqrt(8*pi), kappa = 2/M_P",
+    "wick_sign": "L_MP = -L_E (beta_Dirac = +1/360, beta_scalar = -1/720, beta_W = -1/240 per alpha/(pi m^2))",
+    "alpha_em_exact": "1/137.035999084",
+    "M_P_GeV_exact": "2.43536e18",
+    "H0_GeV_exact": "1.43692352e-42",
+    "m_e_GeV_exact": "0.51099895e-3",
+    "M_W_GeV_exact": "80.3692",
+    "a5_shared_mir_over_M_scales": {
+      "H0_over_me": "2245193/798435859375000000000000000000000000000000000",
+      "1e-10": "1/10000000000",
+      "1e-6": "1/1000000"
+    },
+    "a5_binding_lumen_r2_caps_tilde": {
+      "H0_over_me": 2539355299168082207482407,
+      "1e-10": 234817,
+      "1e-6": 504
+    }
+  },
+  "pinned_wave25_upstream_sha256": {
+    "a5_handoff.json": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623",
+    "a1c_handoff.json": "1dbeaafe758468649cf0e6e56ede25d84ed719f48401b9708faa235bc2898fe0",
+    "a3g_handoff.json": "eeb8c9ba8d9a85f1f2a26f9d511159064b34d0b546a5537c8a731c74f6789088",
+    "a2d_handoff.json": "dcc37b5b4dedc537646a62c2f1b878b6b08362d8c3df74d77749525856dff2e8",
+    "sm_light_spectrum_v1.json": "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08",
+    "u2t3_amendment_v3.json": "753679158374717de220a5946382de24251d3f9791aedf0b948e88dd64adb736",
+    "w_sector_v1.json": "b34bd3e93279a0ce9e27ddfb5cc8757a2f2a61715e1268868cc971bae552fa4f",
+    "a3b_21ccfbd5_report_md": "00c8c3f9930db149e59d0eeb5c468be52d061416605dc4d98ca4de8526e1d4c2",
+    "a3b_21ccfbd5_g2_preflight_py": "c9d742f1919218d343dc8e69f8750ee11abf98fcbe18a7caa7ff4e1d75d35e24",
+    "a3b_21ccfbd5_verdict_json": "d946dd95b6f2ea6a2a6a9bb9f8317b05350f868430048fadfe8829d19766e606"
+  },
+  "verdict_classes": [
+    "W26_1_COUPLED_MULTICHANNEL_CERTIFIED",
+    "W26_1_PARTIAL_SINGLE_CHANNEL_ONLY",
+    "W26_1_HGAMMA_OPEN",
+    "W26_1_INCOMPLETE",
+    "W26_1_OBSTRUCTED"
+  ],
+  "stage_thresholds": {
+    "W1_hgamma_g2_g3_and_sm_loops": {
+      "a3b_undecided_band_lower": "44144/100000000",
+      "a3b_undecided_band_upper": "44145/100000000",
+      "max_resolved_gap_rational": "1/1000000000000",
+      "required_mir_schemes": [
+        "H0_over_me",
+        "1e-10",
+        "1e-6"
+      ],
+      "required_sm_rosters": [
+        "hadronic_piK",
+        "sm_light_spectrum_v1_msbar_uds",
+        "quark_uds_constituent_proxy"
+      ],
+      "required_spins_ward_checked": [
+        "complex_scalar",
+        "dirac_fermion",
+        "w_boson"
+      ]
+    },
+    "W2_coupled_multichannel_sdp": {
+      "required_channels": [
+        "hh",
+        "hgamma",
+        "gamma_gamma",
+        "hpsi"
+      ],
+      "min_j_cut": 100,
+      "max_x0_rational": "1/8",
+      "required_witness_ids": [
+        "coupled_gg_hgamma_beta2_g2",
+        "coupled_gg_hh_4x4_cross",
+        "coupled_4sector_hh_hgamma_gg_hpsi"
+      ],
+      "min_offdiag_mutation_controls": 2,
+      "min_improvement_over_a5_pct": "1/100"
+    },
+    "W3_link3_uv_matching_gate": {
+      "min_unit_cases": 10,
+      "require_coupled_excludes_cartesian_survivor": true,
+      "require_fail_closed_invalid_rejection": true,
+      "require_honest_open_assumptions": true
+    },
+    "W4_lean4_certificate": {
+      "required_lean_version_prefix": "4.36.0",
+      "required_imports": [
+        "Init"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "forbidden_axioms": [
+        "Classical.choice"
+      ],
+      "min_theorem_count": 24,
+      "min_axiom_free_theorems": 10,
+      "min_live_mutations": 8
+    },
+    "W5_packaging_hygiene_replay": {
+      "require_arial_only_pdfs": true,
+      "require_300dpi_pngs": true,
+      "require_zero_banned_tokens": true,
+      "require_zero_host_paths": true,
+      "require_strict_rfc8259_json": true,
+      "require_reproduce_check_pass": true,
+      "require_leaf_tamper_100pct": true,
+      "require_zero_remote_spend": true,
+      "require_link1_full_pass_false": true
+    }
+  },
+  "honest_scope_policy": {
+    "link1_full_pass_claimed": false,
+    "link1_full_pass_granted": false,
+    "rationale": "Weakly coupled / tree-level Regge < s^2 flat-space m_IR dispersive scope; nonlinear 4-subtracted R^4 g_0 smeared continuum positivity (L1-OPEN-03) and non-perturbative QCD hadronic light-by-light below mu_IR=1 GeV remain open outside tree-level scope, so link1_full_pass_claimed stays false."
+  }
+}

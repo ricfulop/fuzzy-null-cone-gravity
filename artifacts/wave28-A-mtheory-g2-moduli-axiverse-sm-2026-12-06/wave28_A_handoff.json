@@ -1,0 +1,105 @@
+{
+  "schema_version": "wave28-A-handoff/1",
+  "track": "wave28_A_mtheory_g2_moduli_axiverse_sm",
+  "track_code": "W28-A",
+  "branch": "research/wave28-A-mtheory-g2-moduli-axiverse-sm-2026-12-06",
+  "baseline_commit": "86058231da7fe02bdb454ce7ff76a36a8bbbe6a9",
+  "compute_policy": {
+    "local_cpu_only": true,
+    "remote_spend_usd": 0,
+    "tracked_runs_count": 0,
+    "max_cpu_threads": 1
+  },
+  "verdict_summary": {
+    "verdict": "SCOPED_OBSTRUCTION_G2_MTHEORY",
+    "link3_full_pass_claimed": false,
+    "link4_day0_pass_claimed": false,
+    "gate_5_credit": "OPEN",
+    "fabricated_proxy_spectrum_used": false,
+    "unified_compact_g2_survivors": 0,
+    "link1_admissible_unified_survivors": 0,
+    "link4_day0_survives_unified_count": 0,
+    "eft_dynamical_walls_hit": 4,
+    "grades": {
+      "P1_g2_geometry_chiral_sm": "OBSTRUCTED_COMPACT_G2_FAMILIES_NO_CHIRAL_SM_OR_RACETRACK",
+      "P2_120digit_g2_ds_moduli_stab": "OBSTRUCTED_MODULI_STAB_CONTROL_OR_TACHYON",
+      "P3_g2_axiverse_hydra_and_day0_bounds": "OBSTRUCTED_G2_HYDRA_WINO_BHSR_OR_PROTON_DECAY",
+      "P4_link1_w26_1_eft_gate_and_link4_audit": "EFT_BENCHMARK_LINK1_ADMISSIBLE_ZERO_UNIFIED_LINK4_OPEN",
+      "V1_independent_crosscheck_and_lean": "PASS",
+      "V2_reproducibility_figures_and_hygiene": "PASS"
+    },
+    "reasons": [
+      "compact_g2_geometry_and_eft_dynamical_walls_obstructed:P1=OBSTRUCTED_COMPACT_G2_FAMILIES_NO_CHIRAL_SM_OR_RACETRACK,P2=OBSTRUCTED_MODULI_STAB_CONTROL_OR_TACHYON,P3=OBSTRUCTED_G2_HYDRA_WINO_BHSR_OR_PROTON_DECAY,P4=EFT_BENCHMARK_LINK1_ADMISSIBLE_ZERO_UNIFIED_LINK4_OPEN,walls=4"
+    ]
+  },
+  "task0_frozen_sha256": {
+    "design_gate.json": "70984d68fb3681bedba9976b066e58c1ee1af1d8fd501d9ac2bb1aa221a55900",
+    "verdict.py": "9818ff7f2087f650d1d10595d41ea34a6a4792b017cd577be565a866502f999f",
+    "test_gate.py": "1511ab6b8f9c2fe1d47c1a390999668366c1fd2436c4794613bcabf0d5b8b78e"
+  },
+  "pinned_w26_1_sha256": {
+    "uv_eft_gate.py": "382afb53176e2b82d4c238ac40295bce95f2882b4f95dbedae966ecd1f82bb66",
+    "design_gate.json": "f9d2abd37f7fdc8db7d68f02c53663aa20db2f577626b25c1e795ffdcbf0c839",
+    "verdict.py": "7439598f94715c57720119577249fc33315dece094f169eecfed9add029db2e1",
+    "results/w1_hgamma_g2_g3_sm.json": "862347ee067b7fb4943723d33d1e6810eb273676dfa1f1cc9d46b08de3922190",
+    "results/w2_coupled_multichannel_sdp.json": "357f9e779c8f08d096575b86d473bbeec22a182fccc53d932e8a5a9787f15cca",
+    "inputs/a5_handoff.json": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623",
+    "inputs/a1c_handoff.json": "1dbeaafe758468649cf0e6e56ede25d84ed719f48401b9708faa235bc2898fe0"
+  },
+  "result_json_sha256": {
+    "p1_g2_geometry_chiral_sm.json": "17ccc817f6a9142fc131d969079b6613112fb68e9508104b5fac1ab9d8073c81",
+    "p2_120digit_g2_ds_moduli_stab.json": "3067acb438cc4dc7997fb357f0b6f9afcfd5fbe90c4d4b4c77487acbefbda411",
+    "p3_g2_axiverse_hydra_day0.json": "554032efa237e625a940fb4aa6d74c24d8c375a006f50924340ee914e784aa8b",
+    "p4_link1_w26_1_and_link4.json": "1fb8250b4827aab99799ebfa2fd5413f1a93cc430014579847ce0164ae4e9b3d",
+    "v1a_independent_crosscheck.json": "e038e61ea4d9942fcaa269f8140eec00d22a105aa02fbda47469021609b66370",
+    "v1b_lean_status.json": "9d95ac409cf70f35c422a930affb5b44670a9b9162c603b3156b0de1bffe6630"
+  },
+  "verification": {
+    "v1a_crosscheck_grade": "PASS",
+    "v1a_high_precision_max_rel_err": 1.9555911339404659e-16,
+    "v1b_lean_grade": "PASS",
+    "v1b_lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "v1b_theorem_count": 19,
+    "v1b_mutations_rejected": 10,
+    "v1b_mutations_tested": 10,
+    "hygiene": {
+      "files_scanned": 23,
+      "banned_token_violations": 0,
+      "hardcoded_home_path_violations": 0,
+      "strict_rfc8259_json_all_pass": true
+    },
+    "figures": [
+      {
+        "png": "fig1_g2_moduli_stab_control_and_meson_vev.png",
+        "pdf": "fig1_g2_moduli_stab_control_and_meson_vev.pdf",
+        "dpi": 300,
+        "embedded_fonts": [
+          "Arial-BoldMT (CID)",
+          "ArialMT (CID)"
+        ]
+      },
+      {
+        "png": "fig2_g2_axiverse_hydra_wino_proton_guillotines.png",
+        "pdf": "fig2_g2_axiverse_hydra_wino_proton_guillotines.pdf",
+        "dpi": 300,
+        "embedded_fonts": [
+          "Arial-BoldMT (CID)",
+          "ArialMT (CID)"
+        ]
+      }
+    ]
+  },
+  "headline_metrics": {
+    "P1_compact_g2_unified_survivors": 0,
+    "P2_exact_compact_singular_g2_metrics": 0,
+    "P2_AB08_Peff_120dps": 61.64828108190599,
+    "P2_AB08_meson_phic2": 0.7462234097717091,
+    "P2_AB08_flat_axions_2term_racetrack": 2,
+    "P3_Hydra_realistic_b3ge23_plus_SUGRA_survivors": 0,
+    "P3_Wino_100pct_all_excluded_200GeV_to_10TeV_Einasto": true,
+    "P3_G2_MSSM_nonthermal_Wino_grid_survivors_Einasto": 0,
+    "P3_Proton_minimal_S3Z2_C1_excluded_SuperK": true,
+    "P4_EFT_BM1_FW_Link1_status": "ADMISSIBLE",
+    "P4_EFT_BM4_CoupledSDP_status": "REJECT_COUPLED_SDP"
+  }
+}

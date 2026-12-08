@@ -1,0 +1,115 @@
+{
+  "task_id": "P4_link1_w26_1_eft_gate_and_link4_audit",
+  "grade": "EFT_BENCHMARK_LINK1_ADMISSIBLE_ZERO_UNIFIED_LINK4_OPEN",
+  "pinned_w26_1_sha256_verified": {
+    "uv_eft_gate.py": "382afb53176e2b82d4c238ac40295bce95f2882b4f95dbedae966ecd1f82bb66",
+    "design_gate.json": "f9d2abd37f7fdc8db7d68f02c53663aa20db2f577626b25c1e795ffdcbf0c839",
+    "verdict.py": "7439598f94715c57720119577249fc33315dece094f169eecfed9add029db2e1",
+    "results/w1_hgamma_g2_g3_sm.json": "862347ee067b7fb4943723d33d1e6810eb273676dfa1f1cc9d46b08de3922190",
+    "results/w2_coupled_multichannel_sdp.json": "357f9e779c8f08d096575b86d473bbeec22a182fccc53d932e8a5a9787f15cca",
+    "inputs/a5_handoff.json": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623",
+    "inputs/a1c_handoff.json": "1dbeaafe758468649cf0e6e56ede25d84ed719f48401b9708faa235bc2898fe0"
+  },
+  "fabricated_proxy_spectrum_used": false,
+  "unified_compact_g2_survivors": 0,
+  "link1_admissible_unified_survivors": 0,
+  "link4_day0_survives_unified_count": 0,
+  "link3_full_pass_claimed": false,
+  "link4_day0_pass_claimed": false,
+  "gate_5_credit": "OPEN",
+  "eft_only_benchmark_evaluations": [
+    {
+      "benchmark_id": "EFT_BM1_FW_S3Z2_G2_MINIMAL",
+      "category": "EFT_ONLY_BENCHMARK_NOT_UNIFIED_SURVIVOR",
+      "description": "Friedmann-Witten S^3/Z_2 G2 EFT scales (M_11=1.93e17 GeV, M_KK=7.94e16 GeV) with tree-level + 1-loop positive Euler-Heisenberg Wilson coefficients (dimensionless_M units).",
+      "M_s_GeV": 1.929075e+17,
+      "M_KK_GeV": 7.937709e+16,
+      "status": "ADMISSIBLE",
+      "admissible": true,
+      "single_channel_pass": true,
+      "coupled_multichannel_pass": true,
+      "excluded_only_by_coupled_sdp": false,
+      "min_single_channel_margin": 223.88764144213368,
+      "min_coupled_margin": 90.90534284915466,
+      "failed_bounds": [],
+      "validation_errors": []
+    },
+    {
+      "benchmark_id": "EFT_BM2_AB08_RACETRACK_MODULI_EFT",
+      "category": "EFT_ONLY_BENCHMARK_NOT_UNIFIED_SURVIVOR",
+      "description": "AB08 Eq. (147) b3=2 dS ansatz EFT scales (V_X=17226.5 -> M_11=3.29e+16 GeV, M_KK=8.16e+15 GeV) with O(1) gravitational/KK Wilson coefficients.",
+      "M_s_GeV": 3.2888207050513824e+16,
+      "M_KK_GeV": 8163367861767136.0,
+      "status": "ADMISSIBLE",
+      "admissible": true,
+      "single_channel_pass": true,
+      "coupled_multichannel_pass": true,
+      "excluded_only_by_coupled_sdp": false,
+      "min_single_channel_margin": 223.7376414421337,
+      "min_coupled_margin": 90.85284284915467,
+      "failed_bounds": [],
+      "validation_errors": []
+    },
+    {
+      "benchmark_id": "EFT_BM3_SMALL_V7_STRONG_COUPLING_BOUNDARY",
+      "category": "STRESS_TEST_WEAK_COUPLING_SCOPE",
+      "description": "Small-volume G2 regime (M_eff >= 0.5 M_P) testing fail-closed weak-coupling scope rejection on uv_eft_gate.py.",
+      "M_s_GeV": 1.5e+18,
+      "M_KK_GeV": 1.3e+18,
+      "status": "FAIL_CLOSED_INVALID",
+      "admissible": false,
+      "single_channel_pass": false,
+      "coupled_multichannel_pass": false,
+      "excluded_only_by_coupled_sdp": false,
+      "min_single_channel_margin": null,
+      "min_coupled_margin": null,
+      "failed_bounds": [],
+      "validation_errors": [
+        "weak_coupling_scope_violated:M_eff_ge_0.5_M_P"
+      ]
+    },
+    {
+      "benchmark_id": "EFT_BM4_COUPLED_SDP_NONMINIMAL_PROBE",
+      "category": "ADVERSARIAL_COUPLED_SDP_PROBE",
+      "description": "Cartesian single-channel survivor with large non-minimal graviton-photon beta = 15.0 that triggers REJECT_COUPLED_SDP on W26-1 coupled multi-channel SDP.",
+      "M_s_GeV": 1.929075e+17,
+      "M_KK_GeV": 7.937709e+16,
+      "status": "REJECT_COUPLED_SDP",
+      "admissible": false,
+      "single_channel_pass": true,
+      "coupled_multichannel_pass": false,
+      "excluded_only_by_coupled_sdp": true,
+      "min_single_channel_margin": 11.925721717249743,
+      "min_coupled_margin": -134.08465715084532,
+      "failed_bounds": [
+        "W2_pure_hgamma_beta2_univ"
+      ],
+      "validation_errors": []
+    },
+    {
+      "benchmark_id": "EFT_BM5_NEGATIVE_G2_SINGLE_CHANNEL_PROBE",
+      "category": "ADVERSARIAL_SINGLE_CHANNEL_PROBE",
+      "description": "Unphysical negative g_2=-1000 violating single-channel positivity (verifies REJECT_SINGLE_CHANNEL).",
+      "M_s_GeV": 1.929075e+17,
+      "M_KK_GeV": 7.937709e+16,
+      "status": "REJECT_SINGLE_CHANNEL",
+      "admissible": false,
+      "single_channel_pass": false,
+      "coupled_multichannel_pass": false,
+      "excluded_only_by_coupled_sdp": false,
+      "min_single_channel_margin": -681.6359188857623,
+      "min_coupled_margin": -743.4375112772149,
+      "failed_bounds": [
+        "A5_single_g2",
+        "A1c_pure_g2",
+        "A1c_gg_2x2_rn_wgc",
+        "W2_coupled_pure_g2",
+        "W2_witness1_gg_hgamma_2x2",
+        "W2_witness2_gg_hh_4x4",
+        "W2_witness3_4sector_5x5"
+      ],
+      "validation_errors": []
+    }
+  ],
+  "honest_link1_link4_assessment": "Weakly coupled 4D G2 M-theory EFT benchmarks (M_eff ~ 1e16 - 8e16 GeV << 0.5 M_P with O(1) KK-loop / 11D R^4 Wilson coefficients) are ADMISSIBLE on pinned W26-1 single-channel and coupled multi-channel SDP positivity bounds. However, because ZERO explicit compact G2 manifolds simultaneously clear Pillars 1, 2, and 3 (0 unified compact survivors), Link 3 and Link 4 remain fail-closed OPEN (zero Link 4 credit claimed; fabricated_proxy_spectrum_used = false)."
+}

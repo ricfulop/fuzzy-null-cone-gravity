@@ -1,0 +1,163 @@
+{
+  "schema_version": "wave28-B2-handoff/1",
+  "track": "wave28_B2_large_h11_pfv_kklt_axiverse_sm",
+  "track_code": "W28-B2",
+  "branch": "research/wave28-B2-large-h11-pfv-kklt-axiverse-sm-2026-12-06",
+  "baseline_commit": "86058231da7fe02bdb454ce7ff76a36a8bbbe6a9",
+  "frozen_task0_sha256": {
+    "design_gate.json": "8ef92124d25cfc1ae8642f6e2efb82791c39670936511d78195c26446b4f6f37",
+    "verdict.py": "38b3fc81b74e2c14128f2c11f9cfb18d41b68ccdddef9c512fb8af35172634d1",
+    "test_gate.py": "9a83e1bd37c82f79110c4b003a8a344ace89908da83c3581f9954bc165eeb5d4"
+  },
+  "pinned_w26_1_sha256": {
+    "uv_eft_gate.py": "382afb53176e2b82d4c238ac40295bce95f2882b4f95dbedae966ecd1f82bb66",
+    "design_gate.json": "f9d2abd37f7fdc8db7d68f02c53663aa20db2f577626b25c1e795ffdcbf0c839",
+    "verdict.py": "7439598f94715c57720119577249fc33315dece094f169eecfed9add029db2e1",
+    "results/w1_hgamma_g2_g3_sm.json": "862347ee067b7fb4943723d33d1e6810eb273676dfa1f1cc9d46b08de3922190",
+    "results/w2_coupled_multichannel_sdp.json": "357f9e779c8f08d096575b86d473bbeec22a182fccc53d932e8a5a9787f15cca",
+    "inputs/a5_handoff.json": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623",
+    "inputs/a1c_handoff.json": "1dbeaafe758468649cf0e6e56ede25d84ed719f48401b9708faa235bc2898fe0"
+  },
+  "verdict_summary": {
+    "verdict": "SCOPED_OBSTRUCTION_LARGE_H11_PFV_KKLT",
+    "link3_full_pass_claimed": false,
+    "link4_day0_pass_claimed": false,
+    "gate_5_credit": "OPEN",
+    "fabricated_proxy_spectrum_used": false,
+    "unified_survivor_count": 0,
+    "link1_admissible_unified_count": 0,
+    "link4_day0_survives_unified_count": 0,
+    "grades": {
+      "P1_vacuum_reaudit": "PARTIAL_BULK_CLEAR_BDGL_AND_CONTROL_OBSTRUCTED",
+      "P2_axiverse_cosmology": "BIFURCATED_SMALL_W0_CMP_KILL_MOD_W0_HIGH_CC_NO_QCD_AXION",
+      "P3_chiral_sm_audit": "OBSTRUCTED_CHIRAL_SM_NOGO_AND_ZERO_TADPOLE",
+      "P4_link1_eft_gate": "DIAGNOSTIC_EFT_LINK1_ADMISSIBLE_ZERO_UNIFIED_SURVIVORS",
+      "V1_crosscheck_and_lean": "PASS",
+      "V2_repro_figures_hygiene": "PASS"
+    },
+    "reasons": [
+      "scoped_obstruction_established:P1=PARTIAL_BULK_CLEAR_BDGL_AND_CONTROL_OBSTRUCTED,P2=BIFURCATED_SMALL_W0_CMP_KILL_MOD_W0_HIGH_CC_NO_QCD_AXION,P3=OBSTRUCTED_CHIRAL_SM_NOGO_AND_ZERO_TADPOLE,P4=DIAGNOSTIC_EFT_LINK1_ADMISSIBLE_ZERO_UNIFIED_SURVIVORS"
+    ]
+  },
+  "pillar1_headline": {
+    "flagship_ds_audited": 11,
+    "flagship_ds_clearing_overall_singular_bulk": 11,
+    "flagship_ds_passing_bdgl_46p1": 0,
+    "flagship_ds_passing_all_p1_controls": 0,
+    "max_flagship_gsM2": 44.842132,
+    "bdgl_floor": 46.1,
+    "mmns24_passing_gsM_ge_1": 1,
+    "mmns24_passing_Vols_Cmin_ge_1": 0,
+    "mmns24_passing_frey_polchinski": 0,
+    "cmmns26_passing_Vols_Cmin_ge_1": 5,
+    "cmmns26_passing_frey_polchinski_via_compensator": 6,
+    "all_flagship_ds_Q_rem_cov_zero": true,
+    "max_abs_diff_g_X_N1_vs_published_tables": 0.000574,
+    "cmmns26_table6_high_gsM_passing_bdgl": 0,
+    "cmmns26_1p16M_ensemble_V23_over_QO_range": [
+      9.6575,
+      23.255
+    ],
+    "dkmmr21_ads_audited": 5,
+    "dkmmr21_ads_upliftable_at_bdgl": 0,
+    "honest_ensemble_caveat": "All 11 published flagship dS vacua (5 MMNS24 + 6 CMMNS26) and all 5 CMMNS26 Table 6 high-gsM families have g_s M^2 <= 44.842 < 46.1; CMMNS26 Sec. 6.1 notes one additional unpublished parent among the 119 parents with an offset having g_s M > 3 whose exact M is not tabulated in the PDF and is therefore marked unverified rather than claimed excluded."
+  },
+  "pillar2_headline": {
+    "flagship_ds_audited": 11,
+    "flagship_ds_passing_cmp_30TeV": 11,
+    "flagship_ds_total_kahler_axions_in_bhsr": 0,
+    "flagship_ds_passing_dneff": 11,
+    "flagship_ds_min_m_min_GeV": 11279999.65862135,
+    "flagship_ds_max_m_min_GeV": 1779472088982.3345,
+    "cmmns26_1p16M_H_dS_min_GeV": 72111.17,
+    "cmmns26_1p16M_guaranteed_cmp_clear_count": 1159072,
+    "cmmns26_1p16M_m_min_le_HdS_outliers": 14,
+    "cmmns26_1p16M_uncorrelated_box_m_min_floor_GeV": 27415.9,
+    "cmmns26_1p16M_H_dS_min_clears_cmp_30TeV": true,
+    "flagship_ds_log10_V0_over_Lambda_obs_range": [
+      94.831,
+      105.369
+    ],
+    "flagship_ds_with_realistic_CC": 0,
+    "flagship_ds_with_light_qcd_axion": 0,
+    "dkmmr21_small_w0_ads_audited": 5,
+    "dkmmr21_small_w0_ads_passing_cmp_30TeV": 0,
+    "dkmmr21_max_orders_below_cmp": 90.428,
+    "dkmmr21_min_orders_below_cmp": 12.611,
+    "mmns24_appc_small_w0_passing_cmp": 0,
+    "mmns24_appc_small_w0_total": 6,
+    "mmns24_appc_bhsr_hits": [
+      "MMNS24_Tab8_a"
+    ]
+  },
+  "pillar3_headline": {
+    "published_vacua_audited": 16,
+    "flagship_ds_audited": 11,
+    "cmmns26_ensemble_vacua_audited": 1159086,
+    "chiral_sm_survivors_published": 0,
+    "chiral_sm_survivors_cmmns26_ensemble": 0,
+    "all_audited_blocked_by_sm1_jain_2610_28730": true,
+    "all_ds_have_exact_zero_Q_rem": true,
+    "all_cmmns26_have_zero_spare_rigid_divisors": true,
+    "all_audited_have_h11_minus_zero_bmp07_obstruction": true,
+    "residual_open_frontier_outside_published_class": "Non-componentwise global Whitney / F-theory 4-fold chiral SM embeddings at large h11 with h11_- >= 1 or non-Abelian flux, larger D3 tadpole Q_O > 504 (F-theory CY4), g_s M^2 >= 46.1, and simultaneous Kahler moduli stabilization without breaking Frey-Polchinski quantization or ED3 zero-mode neutrality (zero explicit models to date)."
+  },
+  "pillar4_headline": {
+    "grade": "DIAGNOSTIC_EFT_LINK1_ADMISSIBLE_ZERO_UNIFIED_SURVIVORS",
+    "gate_5_credit": "OPEN",
+    "fabricated_proxy_spectrum_used": false,
+    "unified_survivor_count": 0,
+    "flagship_ds_benchmarks_scored": 11,
+    "dkmmr21_ads_benchmarks_scored": 5,
+    "all_bulk_cutoff_link1_admissible": true,
+    "all_warped_throat_cutoff_link1_admissible": true,
+    "live_calibration": {
+      "admissible_case": "ADMISSIBLE",
+      "reject_coupled_sdp_case": "REJECT_COUPLED_SDP",
+      "reject_coupled_sdp_only_flag": true,
+      "reject_single_channel_case": "REJECT_SINGLE_CHANNEL"
+    }
+  },
+  "verification_headline": {
+    "crosscheck_checks_passed": 16,
+    "crosscheck_checks_total": 16,
+    "crosscheck_max_rel_err": 0.0,
+    "crosscheck_local_imports": 0,
+    "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "lean_theorems": 16,
+    "lean_mutations_rejected": 10,
+    "lean_mutations_tested": 10,
+    "figures": [
+      {
+        "png": "fig1_pillar1_sb_bdgl_control_audit.png",
+        "pdf": "fig1_pillar1_sb_bdgl_control_audit.pdf",
+        "pdf_fonts": [
+          "GOFYPY+Arial-BoldMT (CID)",
+          "GOFYPY+ArialMT (CID)"
+        ]
+      },
+      {
+        "png": "fig2_pillar2_pillar3_cosmo_bhsr_sm_obstruction.png",
+        "pdf": "fig2_pillar2_pillar3_cosmo_bhsr_sm_obstruction.pdf",
+        "pdf_fonts": [
+          "GOFYPY+Arial-BoldMT (CID)",
+          "GOFYPY+ArialMT (CID)"
+        ]
+      }
+    ],
+    "hygiene": {
+      "text_files_scanned": 32,
+      "json_files_validated": 13,
+      "banned_token_hits": 0,
+      "hardcoded_user_home_hits": 0,
+      "secret_hits": 0
+    }
+  },
+  "compute_policy": {
+    "local_cpu_only": true,
+    "remote_spend_usd": 0,
+    "tracked_runs_count": 0,
+    "max_cpu_threads": 1,
+    "nice_level": 19
+  }
+}
