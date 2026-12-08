@@ -1,0 +1,161 @@
+{
+  "schema_version": "w39a-design-gate-v1",
+  "track": "W39-A",
+  "title": "Connes-Chamseddine NCG Spectral Action & 48-Weyl SM",
+  "branch": "research/wave39-A-connes-ncg-spectral-action-48weyl-sm-2026-12-07",
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "quarantined_commits": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "verdict_enum": [
+    "CONSTRUCTIVE_NCG_SPECTRAL_TOE_CANDIDATE",
+    "HOLD_EXACT_OPEN_GAP",
+    "SCOPED_OBSTRUCTION_NCG_SPECTRAL_ACTION"
+  ],
+  "governance": {
+    "fabricated_proxy_spectrum_used": false,
+    "link1_global_verdict": "LINK1-CONDITIONAL",
+    "link1_full_pass": false,
+    "link3_full_pass": false,
+    "link4_day0_pass": false,
+    "gate5_credit": "OPEN",
+    "remote_cloud_spend_usd": 0,
+    "tracked_cloud_runs": 0,
+    "excluded_refuted_commits": [
+      "ab0ae252"
+    ],
+    "unaudited_candidate_tags": {
+      "2d7ad976": "W26-1R_UNAUDITED_CANDIDATE"
+    },
+    "single_threaded_cpu_only": true,
+    "distinct_paper1_paper2_regulators_preserved": true
+  },
+  "precision_and_verification_gates": {
+    "min_mpmath_dps": 80,
+    "independent_zero_local_import_crosscheck": true,
+    "lean_version": "4.36.0",
+    "lean_pure_init_only": true,
+    "min_lean_theorems": 10,
+    "min_lean_live_mutations_rejected": 8,
+    "min_figures_count": 2,
+    "figure_dpi": 300,
+    "figure_font_family": "Arial",
+    "figure_palette": "Okabe-Ito",
+    "strict_rfc8259_json": true
+  },
+  "pillars": {
+    "P1_finite_spectral_triple_and_48weyl_heat_kernel": {
+      "description": "Explicit 96x96 construction of the finite spectral triple (A_F = C + H + M_3(C), H_F = C^96, D_F, J_F, gamma_F) for 48 Weyl fermions (3 generations including 3 nu_R) in KO-dimension 6 mod 8; exact verification of order-zero, order-one, unimodularity det(u)=1 hypercharge quantization, gauge anomaly cancellation, nonvanishing internal spectral torsion and Majorana calculus blindness (2511.08159), and exact Seeley-DeWitt coefficients (a_0, a_2, a_4) on M x F verified against Gilkey theorem and bare Dirac eigenvalues on S^2 x S^2.",
+      "primary_references": [
+        "arXiv:hep-th/9606001v1",
+        "arXiv:hep-th/0608226v2",
+        "arXiv:hep-th/0610241v1",
+        "arXiv:hep-th/0306138v3",
+        "arXiv:1906.09583v2",
+        "arXiv:2511.05909v1",
+        "arXiv:2511.08159v3"
+      ],
+      "benchmark_targets": {
+        "dim_H_F": 96,
+        "n_generations": 3,
+        "n_weyl_fermions": 48,
+        "dim_spinor_tensor_H_F": 384,
+        "ko_dim_mod_8": 6,
+        "ko_signs_eps_eps1_eps2": [
+          1,
+          1,
+          -1
+        ],
+        "gut_u1_normalization_exact": "5/3",
+        "a0_coeff_over_pi2_exact": "48",
+        "a2_R_coeff_over_pi2_exact": "4",
+        "a4_C2_coeff_eucl_over_pi2_exact": "-3/10",
+        "a4_E4_coeff_eucl_over_pi2_exact": "11/60",
+        "a4_R2_coeff_exact": "0",
+        "a4_conformal_xi_H_exact": "1/6"
+      }
+    },
+    "P2_phenomenology_gravity_stelle_ghost_and_cc_crucible": {
+      "description": "Quantitative 2-loop SM gauge coupling unification mismatch vs Pati-Salam (1507.08161) and B-L (2010.04960, 2012.11196) intermediate-scale repairs; minimal CCM Higgs mass (~170 GeV vs 125.1 GeV) and sigma-singlet stabilization (1208.1030) plus spectral B-L symmetry-breaking obstruction (2012.11196 Eqs. 37-46); exact gravitational Weyl-squared a_4 sector (Euclidean alpha_0 = -3*f_0/(10*pi^2), Lorentzian alpha_Lor = +3*f_0/(10*pi^2) = +3/(20*g_unif^2)), sub-Planckian spin-2 ghost/tachyon mass M_2 = sqrt(5/3)*g_unif*M_P and Wave 25 A1c breach M/M_2 > sqrt(3243/250) connecting to W35-C2; and bare quartic f_4*Lambda^4 cosmological constant overshoot (+100 to +122 dex) with 0.00 dex screening of EW (+54.67 dex) and QCD (+43.80 dex) latent heat.",
+      "primary_references": [
+        "arXiv:hep-th/9606001v1",
+        "arXiv:hep-th/0608226v2",
+        "arXiv:hep-th/0610241v1",
+        "arXiv:1208.1030v2",
+        "arXiv:1301.4687v2",
+        "arXiv:1507.08161v1",
+        "arXiv:1805.00411v1",
+        "arXiv:1906.09583v2",
+        "arXiv:2010.04960v3",
+        "arXiv:2012.11196v1",
+        "arXiv:2511.05909v1"
+      ],
+      "benchmark_targets": {
+        "m_Z_GeV": 91.1876,
+        "alpha_em_inv_mZ": 127.951,
+        "sin2_thetaW_mZ": 0.23122,
+        "alpha_s_mZ": 0.1180,
+        "m_top_pole_GeV": 172.69,
+        "m_H_exp_GeV": 125.11,
+        "v_EW_GeV": 246.22,
+        "reduced_planck_mass_GeV": 2.435323e18,
+        "full_planck_mass_GeV": 1.220890e19,
+        "ccm_alpha_C_times_g2_exact": "3/20",
+        "stelle_M2_over_gMP_squared_exact": "5/3",
+        "w35c2_A1c_pure_g2_slope_exact": "-3243/125",
+        "w35c2_stelle_A1c_breach_M_over_M2_sq_exact": "3243/250",
+        "ew_tree_latent_heat_dex": 54.67,
+        "qcd_bag_latent_heat_dex": 43.8,
+        "rho_lambda_ref_GeV4": 2.546e-47
+      }
+    },
+    "P3_lorentzian_spectral_triples_nonlocal_and_quantization": {
+      "description": "Audit of Lorentzian spectral triples (Barrett hep-th/0608221, twisted Devastato-Filaci-Martinetti-Singh 2002.11700, Krein indefinite Besnard-Brouder 2010.04960, Eckstein-Iochum 1902.05306, Chamseddine 2511.05909); exact Barvinsky-Vilkovisky nonlocal graviton form factor K_kin(z) = z/12 + z^2*(f_1(z) - f_5(z)/2) from Kurkov-Lizzi-Vassilevich (1312.2235, 1906.09583) establishing real Euclidean tachyon zero z_* = 6.76812..., non-propagating UV asymptotics K_kin -> -1/2, exponential Lorentzian timelike blowup h(-s/Lambda^2) ~ exp(+s/(4*Lambda^2)), complex-plane zeros hitting W37-B's nonlocal dispersion wall, and absence of any non-perturbative Lorentzian quantum gravitational path integral.",
+      "primary_references": [
+        "arXiv:hep-th/0608221v2",
+        "arXiv:1312.2235v1",
+        "arXiv:1805.00411v1",
+        "arXiv:1902.05306v1",
+        "arXiv:1906.09583v2",
+        "arXiv:2002.11700v2",
+        "arXiv:2010.04960v3",
+        "arXiv:2511.05909v1"
+      ],
+      "benchmark_targets": {
+        "bv_linear_coeff_exact": "1/12",
+        "bv_quad_coeff_exact": "-1/40",
+        "bv_uv_limit_exact": "-1/2",
+        "bv_trunc_zero_exact": "10/3",
+        "bv_timelike_exp_exponent_exact": "1/4",
+        "chamseddine_2511_quantized_volume_min_int": 5
+      }
+    },
+    "P4_wave25_link1_floor_crosscheck_and_lean": {
+      "description": "Live SHA-256 and exact Fraction replay of all 5 pinned audited Wave 25 files on origin/main (1dcaa9a6), AST-verified zero-local-import cross-checker, and Pure-Init Lean 4.36.0 formal certificate.",
+      "pinned_wave25_files": {
+        "A5_c3": {
+          "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json",
+          "sha256": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3"
+        },
+        "A5_c4": {
+          "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c4_results.json",
+          "sha256": "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0"
+        },
+        "A1c_e3": {
+          "path": "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json",
+          "sha256": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8"
+        },
+        "A2d_s4": {
+          "path": "exploratory/wave25_A2d_hh_flatspace_b4_corridor/results/stage_S4_ir_corridor.json",
+          "sha256": "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578"
+        },
+        "A3g_g2": {
+          "path": "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/results/g2_bmax_corridor.json",
+          "sha256": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e"
+        }
+      }
+    }
+  }
+}
