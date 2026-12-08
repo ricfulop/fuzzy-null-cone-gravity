@@ -1,0 +1,3975 @@
+{
+  "boost": {
+    "arb_transition_diagonals": {
+      "first_action_norm_squared_arb_X_Y": [
+        "[4.97619047619047619047619 +/- 4.77e-25]",
+        "[4.97619047619047619047619 +/- 4.77e-25]"
+      ],
+      "transition_diagonals": {
+        "2->3": {
+          "ball": "[-2.00000000000000000000000000000 +/- 3e-34]",
+          "exact": "-2"
+        },
+        "3->2": {
+          "ball": "[2.14285714285714285714285714286 +/- 2.86e-30]",
+          "exact": "15/7"
+        },
+        "3->4": {
+          "ball": "[-5.14285714285714285714285714286 +/- 2.86e-30]",
+          "exact": "-36/7"
+        }
+      }
+    },
+    "diagnostics_verified": true,
+    "dimensions": [
+      {
+        "N": 64,
+        "admitted_dimension": 95,
+        "admitted_dropped": 40,
+        "commutator_profile_error": 1.464484751053976e-15,
+        "commutator_targets_all_retained": false,
+        "parent": 1024,
+        "parent_jmax": 5,
+        "parent_lie_probe": 1.4217791915866692e-15
+      },
+      {
+        "N": 128,
+        "admitted_dimension": 95,
+        "admitted_dropped": 0,
+        "commutator_profile_error": 1.464484751053976e-15,
+        "commutator_targets_all_retained": false,
+        "parent": 1024,
+        "parent_jmax": 5,
+        "parent_lie_probe": 1.4217791915866692e-15
+      },
+      {
+        "N": 256,
+        "admitted_dimension": 95,
+        "admitted_dropped": 0,
+        "commutator_profile_error": 1.464484751053976e-15,
+        "commutator_targets_all_retained": false,
+        "parent": 2025,
+        "parent_jmax": 6,
+        "parent_lie_probe": 1.4217791915866692e-15
+      },
+      {
+        "N": 512,
+        "admitted_dimension": 95,
+        "admitted_dropped": 0,
+        "commutator_profile_error": 1.464484751053976e-15,
+        "commutator_targets_all_retained": true,
+        "parent": 3600,
+        "parent_jmax": 7,
+        "parent_lie_probe": 1.4217791915866692e-15
+      },
+      {
+        "N": 1024,
+        "admitted_dimension": 95,
+        "admitted_dropped": 0,
+        "commutator_profile_error": 1.464484751053976e-15,
+        "commutator_targets_all_retained": true,
+        "parent": 5929,
+        "parent_jmax": 8,
+        "parent_lie_probe": 1.4217791915866692e-15
+      }
+    ],
+    "exact_full_norm_squared_cross_coefficient": "172/147",
+    "exact_profile_divided_by_i_order_source_swap_and_two_cost16_outputs": {
+      "12": [
+        "-2",
+        "-15/7",
+        "4*sqrt(21)/21",
+        "-2*sqrt(5)/7"
+      ],
+      "13": [
+        "-36/7",
+        "0",
+        "-4*sqrt(21)/21",
+        "2*sqrt(5)/7"
+      ],
+      "6": [
+        "15/7",
+        "15/7",
+        "0",
+        "0"
+      ]
+    },
+    "floor_certified": true,
+    "joint_pass": false,
+    "max_diagonal_formula_error": 8.881784197001252e-16,
+    "max_full_lie_formula_error": 1.4217791915866692e-15,
+    "minimum_action_stability_floor_slack": -8.881784197001252e-16,
+    "minimum_floor_slack": -8.881784197001252e-16,
+    "rows": [
+      {
+        "N": 64,
+        "admitted_space_gram_opnorm": 1.0,
+        "eps_edge": 0.0,
+        "eps_global": 0.0,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0,
+        "joint_max_error": 7.142857142857142,
+        "lie_opnorm": 7.142857142857142,
+        "lie_stretched_diagonal": 7.142857142857142,
+        "method": "sandwich",
+        "nested_opnorm": 5.4712340776429516,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.5,
+        "probe_gram_opnorm": 0.0,
+        "rank": 55,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9617947477541341,
+            "overlap_opnorm": 0.01928052214399556,
+            "parent_enlargement_encoded_opnorm": 1.527490105576353e-07,
+            "transport_opnorm": 0.019413251223416108
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7097808957071515,
+            "overlap_opnorm": 0.15690784041192374,
+            "parent_enlargement_encoded_opnorm": 0.00010080390059749589,
+            "transport_opnorm": 0.15995300507702154
+          }
+        ],
+        "rapidity_overlap_max": 0.15690784041192374,
+        "rapidity_transport_max": 0.15995300507702154,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 7.142857142857143,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 0
+      },
+      {
+        "N": 64,
+        "admitted_space_gram_opnorm": 1.0,
+        "eps_edge": 0.0,
+        "eps_global": 0.0,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0,
+        "joint_max_error": 7.142857142857142,
+        "lie_opnorm": 7.142857142857142,
+        "lie_stretched_diagonal": 7.142857142857142,
+        "method": "success_Petz",
+        "nested_opnorm": 5.4712340776429516,
+        "petz_reference_rotation_opnorm": 0.0,
+        "probe_descendant_overlap_error": 0.5,
+        "probe_gram_opnorm": 0.0,
+        "rank": 55,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9617947477541341,
+            "overlap_opnorm": 0.01928052214399556,
+            "parent_enlargement_encoded_opnorm": 1.527490105576353e-07,
+            "transport_opnorm": 0.019413251223416108
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7097808957071515,
+            "overlap_opnorm": 0.15690784041192374,
+            "parent_enlargement_encoded_opnorm": 0.00010080390059749589,
+            "transport_opnorm": 0.15995300507702154
+          }
+        ],
+        "rapidity_overlap_max": 0.15690784041192374,
+        "rapidity_transport_max": 0.15995300507702154,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 0
+      },
+      {
+        "N": 64,
+        "admitted_space_gram_opnorm": 1.0,
+        "eps_edge": 0.0010063878837075356,
+        "eps_global": 0.0010063878837075356,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1501871.0001357577,
+        "joint_max_error": 7.142856917784513,
+        "lie_opnorm": 7.142856917784513,
+        "lie_stretched_diagonal": 7.142856917784513,
+        "method": "sandwich",
+        "nested_opnorm": 5.471233896227188,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.49999994373241263,
+        "probe_gram_opnorm": 0.0,
+        "rank": 64,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9617947489751006,
+            "overlap_opnorm": 0.01928052150207904,
+            "parent_enlargement_encoded_opnorm": 1.5274901072380336e-07,
+            "transport_opnorm": 0.01941325059922644
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7097809028910772,
+            "overlap_opnorm": 0.15690783471689285,
+            "parent_enlargement_encoded_opnorm": 0.00010080390130902986,
+            "transport_opnorm": 0.15995300074790267
+          }
+        ],
+        "rapidity_overlap_max": 0.15690783471689285,
+        "rapidity_transport_max": 0.15995300074790267,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 7.142856917784514,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 0.75
+      },
+      {
+        "N": 64,
+        "admitted_space_gram_opnorm": 1.0,
+        "eps_edge": 0.0010063878837075356,
+        "eps_global": 0.0010063878837075356,
+        "eps_low": 0.0,
+        "first_action_opnorm": 1.9758521158481948,
+        "inverse_filter_norm": 1501871.0001357577,
+        "joint_max_error": 26.211076211078495,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 26.211076211078495,
+        "petz_reference_rotation_opnorm": 0.35233290937233763,
+        "probe_descendant_overlap_error": 0.49999994373241263,
+        "probe_gram_opnorm": 0.0,
+        "rank": 64,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9617947489751006,
+            "overlap_opnorm": 0.00014525439258883388,
+            "parent_enlargement_encoded_opnorm": 1.5274901072380336e-07,
+            "transport_opnorm": 0.19594887150290818
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7097809028910772,
+            "overlap_opnorm": 0.010974718098243687,
+            "parent_enlargement_encoded_opnorm": 0.00010080390130902986,
+            "transport_opnorm": 0.549637911100026
+          }
+        ],
+        "rapidity_overlap_max": 0.010974718098243687,
+        "rapidity_transport_max": 0.549637911100026,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 0.75
+      },
+      {
+        "N": 64,
+        "admitted_space_gram_opnorm": 1.0,
+        "eps_edge": 0.4060058497098381,
+        "eps_global": 0.4060058497098381,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 35.00726304580836,
+        "joint_max_error": 7.102029356213588,
+        "lie_opnorm": 7.102029356213588,
+        "lie_stretched_diagonal": 7.102029356213588,
+        "method": "sandwich",
+        "nested_opnorm": 5.437580966568532,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.4908421805556329,
+        "probe_gram_opnorm": 0.0,
+        "rank": 64,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9620150871129203,
+            "overlap_opnorm": 0.019164802821287186,
+            "parent_enlargement_encoded_opnorm": 2.1690402535165277e-07,
+            "transport_opnorm": 0.019300548452320463
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7110889005546993,
+            "overlap_opnorm": 0.15588140053665692,
+            "parent_enlargement_encoded_opnorm": 0.00010629394357888121,
+            "transport_opnorm": 0.15916393934045792
+          }
+        ],
+        "rapidity_overlap_max": 0.15588140053665692,
+        "rapidity_transport_max": 0.15916393934045792,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 7.102029356213589,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 1.5
+      },
+      {
+        "N": 64,
+        "admitted_space_gram_opnorm": 1.0,
+        "eps_edge": 0.4060058497098381,
+        "eps_global": 0.4060058497098381,
+        "eps_low": 0.0,
+        "first_action_opnorm": 1.8603278121444151,
+        "inverse_filter_norm": 35.00726304580836,
+        "joint_max_error": 26.211076211078495,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 26.211076211078495,
+        "petz_reference_rotation_opnorm": 0.2794651144906187,
+        "probe_descendant_overlap_error": 0.4908421805556329,
+        "probe_gram_opnorm": 0.0,
+        "rank": 64,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9620150871129203,
+            "overlap_opnorm": 0.00014525439258883388,
+            "parent_enlargement_encoded_opnorm": 2.1690402535165277e-07,
+            "transport_opnorm": 0.18466730752111002
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7110889005546993,
+            "overlap_opnorm": 0.010974718098243687,
+            "parent_enlargement_encoded_opnorm": 0.00010629394357888121,
+            "transport_opnorm": 0.5217736510599489
+          }
+        ],
+        "rapidity_overlap_max": 0.010974718098243687,
+        "rapidity_transport_max": 0.5217736510599489,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 1.5
+      },
+      {
+        "N": 64,
+        "admitted_space_gram_opnorm": 1.0,
+        "eps_edge": 1.460256767879915,
+        "eps_global": 1.460256767879915,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 3.596639725569282,
+        "joint_max_error": 6.271434388927358,
+        "lie_opnorm": 6.271434388927358,
+        "lie_stretched_diagonal": 6.271434388927358,
+        "method": "sandwich",
+        "nested_opnorm": 4.6890312093975925,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.3815361206589391,
+        "probe_gram_opnorm": 0.0,
+        "rank": 64,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9664138340209201,
+            "overlap_opnorm": 0.016864481298719092,
+            "parent_enlargement_encoded_opnorm": 1.506499091154196e-06,
+            "transport_opnorm": 0.01704962847557813
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7380549954843363,
+            "overlap_opnorm": 0.13554797023880838,
+            "parent_enlargement_encoded_opnorm": 0.000340549600705455,
+            "transport_opnorm": 0.1430618260596554
+          }
+        ],
+        "rapidity_overlap_max": 0.13554797023880838,
+        "rapidity_transport_max": 0.1430618260596554,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 6.271434388927358,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 2.5
+      },
+      {
+        "N": 64,
+        "admitted_space_gram_opnorm": 1.0,
+        "eps_edge": 1.460256767879915,
+        "eps_global": 1.460256767879915,
+        "eps_low": 0.0,
+        "first_action_opnorm": 1.3193343562539617,
+        "inverse_filter_norm": 3.596639725569282,
+        "joint_max_error": 26.211076211078495,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 26.211076211078495,
+        "petz_reference_rotation_opnorm": 0.13480108871497798,
+        "probe_descendant_overlap_error": 0.3815361206589391,
+        "probe_gram_opnorm": 0.0,
+        "rank": 64,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9664138340209201,
+            "overlap_opnorm": 0.00014525439258883388,
+            "parent_enlargement_encoded_opnorm": 1.506499091154196e-06,
+            "transport_opnorm": 0.13173130661552132
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7380549954843363,
+            "overlap_opnorm": 0.010974718098243687,
+            "parent_enlargement_encoded_opnorm": 0.000340549600705455,
+            "transport_opnorm": 0.3890257721401041
+          }
+        ],
+        "rapidity_overlap_max": 0.010974718098243687,
+        "rapidity_transport_max": 0.3890257721401041,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 2.5
+      },
+      {
+        "N": 64,
+        "admitted_space_gram_opnorm": 1.0,
+        "eps_edge": 2.4261226388505337,
+        "eps_global": 2.4261226388505337,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.6487212707001282,
+        "joint_max_error": 6.891207242860388,
+        "lie_opnorm": 4.111340081656451,
+        "lie_stretched_diagonal": 4.111340081656451,
+        "method": "sandwich",
+        "nested_opnorm": 6.891207242860388,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.2151085876345385,
+        "probe_gram_opnorm": 0.0,
+        "rank": 64,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9777252159414129,
+            "overlap_opnorm": 0.01097125102966967,
+            "parent_enlargement_encoded_opnorm": 3.2729869090092154e-06,
+            "transport_opnorm": 0.011306110036918142
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.8087297768926102,
+            "overlap_opnorm": 0.08404092930333795,
+            "parent_enlargement_encoded_opnorm": 0.0007162379247780719,
+            "transport_opnorm": 0.10398012334947557
+          }
+        ],
+        "rapidity_overlap_max": 0.08404092930333795,
+        "rapidity_transport_max": 0.10398012334947557,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 4.111340081656451,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 4
+      },
+      {
+        "N": 64,
+        "admitted_space_gram_opnorm": 1.0,
+        "eps_edge": 2.4261226388505337,
+        "eps_global": 2.4261226388505337,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.7044733919524224,
+        "inverse_filter_norm": 1.6487212707001282,
+        "joint_max_error": 26.211076211078495,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 26.211076211078495,
+        "petz_reference_rotation_opnorm": 0.05596327516000677,
+        "probe_descendant_overlap_error": 0.2151085876345385,
+        "probe_gram_opnorm": 0.0,
+        "rank": 64,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9777252159414129,
+            "overlap_opnorm": 0.00014525439258883388,
+            "parent_enlargement_encoded_opnorm": 3.2729869090092154e-06,
+            "transport_opnorm": 0.07153337583601073
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.8087297768926102,
+            "overlap_opnorm": 0.010974718098243687,
+            "parent_enlargement_encoded_opnorm": 0.0007162379247780719,
+            "transport_opnorm": 0.23776696623697616
+          }
+        ],
+        "rapidity_overlap_max": 0.010974718098243687,
+        "rapidity_transport_max": 0.23776696623697616,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 4
+      },
+      {
+        "N": 64,
+        "admitted_space_gram_opnorm": 1.0,
+        "eps_edge": 3.529987610338382,
+        "eps_global": 3.529987610338382,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.1331484530668263,
+        "joint_max_error": 18.459624892516565,
+        "lie_opnorm": 1.3999658602499452,
+        "lie_stretched_diagonal": 1.399965860249945,
+        "method": "sandwich",
+        "nested_opnorm": 18.459624892516565,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.06559247186857842,
+        "probe_gram_opnorm": 0.0,
+        "rank": 64,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9918587513336938,
+            "overlap_opnorm": 0.0036312468709193135,
+            "parent_enlargement_encoded_opnorm": 4.75941876063777e-06,
+            "transport_opnorm": 0.00457064491522435
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.8977162774444156,
+            "overlap_opnorm": 0.021053711405512713,
+            "parent_enlargement_encoded_opnorm": 0.0010364533520035126,
+            "transport_opnorm": 0.07087747390234882
+          }
+        ],
+        "rapidity_overlap_max": 0.021053711405512713,
+        "rapidity_transport_max": 0.07087747390234882,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 1.399965860249945,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 8
+      },
+      {
+        "N": 64,
+        "admitted_space_gram_opnorm": 1.0,
+        "eps_edge": 3.529987610338382,
+        "eps_global": 3.529987610338382,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.20833197356272362,
+        "inverse_filter_norm": 1.1331484530668263,
+        "joint_max_error": 26.211076211078495,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 26.211076211078495,
+        "petz_reference_rotation_opnorm": 0.014237842607002513,
+        "probe_descendant_overlap_error": 0.06559247186857842,
+        "probe_gram_opnorm": 0.0,
+        "rank": 64,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9918587513336938,
+            "overlap_opnorm": 0.00014525439258883388,
+            "parent_enlargement_encoded_opnorm": 4.75941876063777e-06,
+            "transport_opnorm": 0.022967736488091035
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.8977162774444156,
+            "overlap_opnorm": 0.010974718098243687,
+            "parent_enlargement_encoded_opnorm": 0.0010364533520035126,
+            "transport_opnorm": 0.11704601537298615
+          }
+        ],
+        "rapidity_overlap_max": 0.010974718098243687,
+        "rapidity_transport_max": 0.11704601537298615,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 8
+      },
+      {
+        "N": 64,
+        "admitted_space_gram_opnorm": 1.0,
+        "eps_edge": 3.8769329379053765,
+        "eps_global": 3.8769329379053765,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0317434074991025,
+        "joint_max_error": 24.011885438268536,
+        "lie_opnorm": 0.3806808582778771,
+        "lie_stretched_diagonal": 0.3806808582778771,
+        "method": "sandwich",
+        "nested_opnorm": 24.011885438268536,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.01727272390108109,
+        "probe_gram_opnorm": 0.0,
+        "rank": 64,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9971633762163579,
+            "overlap_opnorm": 0.0008820505256581512,
+            "parent_enlargement_encoded_opnorm": 5.226735955819222e-06,
+            "transport_opnorm": 0.0029269284206757985
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9312054008973315,
+            "overlap_opnorm": 0.0023341503989700056,
+            "parent_enlargement_encoded_opnorm": 0.001137354410878779,
+            "transport_opnorm": 0.0679550815478442
+          }
+        ],
+        "rapidity_overlap_max": 0.0023341503989700056,
+        "rapidity_transport_max": 0.0679550815478442,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 0.3806808582778771,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 16
+      },
+      {
+        "N": 64,
+        "admitted_space_gram_opnorm": 1.0,
+        "eps_edge": 3.8769329379053765,
+        "eps_global": 3.8769329379053765,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0544186534434534,
+        "inverse_filter_norm": 1.0317434074991025,
+        "joint_max_error": 26.211076211078495,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 26.211076211078495,
+        "petz_reference_rotation_opnorm": 0.003570362316217452,
+        "probe_descendant_overlap_error": 0.01727272390108109,
+        "probe_gram_opnorm": 0.0,
+        "rank": 64,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9971633762163579,
+            "overlap_opnorm": 0.00014525439258883388,
+            "parent_enlargement_encoded_opnorm": 5.226735955819222e-06,
+            "transport_opnorm": 0.00795146230326812
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9312054008973315,
+            "overlap_opnorm": 0.010974718098243687,
+            "parent_enlargement_encoded_opnorm": 0.001137354410878779,
+            "transport_opnorm": 0.08090032327652202
+          }
+        ],
+        "rapidity_overlap_max": 0.010974718098243687,
+        "rapidity_transport_max": 0.08090032327652202,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 16
+      },
+      {
+        "N": 64,
+        "admitted_space_gram_opnorm": 1.0,
+        "eps_edge": 4.0,
+        "eps_global": 4.0,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0,
+        "joint_max_error": 26.211076211078495,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "sandwich",
+        "nested_opnorm": 26.211076211078495,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.0,
+        "probe_gram_opnorm": 0.0,
+        "rank": 64,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9991436965915242,
+            "overlap_opnorm": 0.00014525439258883388,
+            "parent_enlargement_encoded_opnorm": 5.392509974734158e-06,
+            "transport_opnorm": 0.0027926780908568314
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9437164418799008,
+            "overlap_opnorm": 0.010974718098243687,
+            "parent_enlargement_encoded_opnorm": 0.0011731636442027457,
+            "transport_opnorm": 0.06863492371601433
+          }
+        ],
+        "rapidity_overlap_max": 0.010974718098243687,
+        "rapidity_transport_max": 0.06863492371601433,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 0.0,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": "flat"
+      },
+      {
+        "N": 64,
+        "admitted_space_gram_opnorm": 1.0,
+        "eps_edge": 4.0,
+        "eps_global": 4.0,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0,
+        "joint_max_error": 26.211076211078495,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 26.211076211078495,
+        "petz_reference_rotation_opnorm": 3.2499136879890877e-16,
+        "probe_descendant_overlap_error": 0.0,
+        "probe_gram_opnorm": 0.0,
+        "rank": 64,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9991436965915242,
+            "overlap_opnorm": 0.00014525439258883388,
+            "parent_enlargement_encoded_opnorm": 5.392509974734158e-06,
+            "transport_opnorm": 0.0027926780908568314
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9437164418799008,
+            "overlap_opnorm": 0.010974718098243687,
+            "parent_enlargement_encoded_opnorm": 0.0011731636442027457,
+            "transport_opnorm": 0.06863492371601433
+          }
+        ],
+        "rapidity_overlap_max": 0.010974718098243687,
+        "rapidity_transport_max": 0.06863492371601433,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": "flat"
+      },
+      {
+        "N": 128,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.0,
+        "eps_global": 0.0,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0,
+        "joint_max_error": 9.611627433697075,
+        "lie_opnorm": 7.457361792078964,
+        "lie_stretched_diagonal": 7.142857142857142,
+        "method": "sandwich",
+        "nested_opnorm": 9.611627433697075,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.5,
+        "probe_gram_opnorm": 0.0,
+        "rank": 95,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9619240717809089,
+            "overlap_opnorm": 0.019285618311211672,
+            "parent_enlargement_encoded_opnorm": 1.527498523501355e-07,
+            "transport_opnorm": 0.020144553746094113
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7182281740921992,
+            "overlap_opnorm": 0.15731684050247383,
+            "parent_enlargement_encoded_opnorm": 0.00010084927806667785,
+            "transport_opnorm": 0.16433225327055448
+          }
+        ],
+        "rapidity_overlap_max": 0.15731684050247383,
+        "rapidity_transport_max": 0.16433225327055448,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 7.142857142857143,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 0
+      },
+      {
+        "N": 128,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.0,
+        "eps_global": 0.0,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0,
+        "joint_max_error": 9.611627433697075,
+        "lie_opnorm": 7.457361792078964,
+        "lie_stretched_diagonal": 7.142857142857142,
+        "method": "success_Petz",
+        "nested_opnorm": 9.611627433697075,
+        "petz_reference_rotation_opnorm": 0.0,
+        "probe_descendant_overlap_error": 0.5,
+        "probe_gram_opnorm": 0.0,
+        "rank": 95,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9619240717809089,
+            "overlap_opnorm": 0.019285618311211672,
+            "parent_enlargement_encoded_opnorm": 1.527498523501355e-07,
+            "transport_opnorm": 0.020144553746094113
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7182281740921992,
+            "overlap_opnorm": 0.15731684050247383,
+            "parent_enlargement_encoded_opnorm": 0.00010084927806667785,
+            "transport_opnorm": 0.16433225327055448
+          }
+        ],
+        "rapidity_overlap_max": 0.15731684050247383,
+        "rapidity_transport_max": 0.16433225327055448,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 0
+      },
+      {
+        "N": 128,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.0010063878837075356,
+        "eps_global": 0.0010063878837075356,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1501871.0001357577,
+        "joint_max_error": 9.611627024879464,
+        "lie_opnorm": 7.457361507205462,
+        "lie_stretched_diagonal": 7.142856917784513,
+        "method": "sandwich",
+        "nested_opnorm": 9.611627024879464,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.49999994373241263,
+        "probe_gram_opnorm": 0.0,
+        "rank": 128,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9619240730018809,
+            "overlap_opnorm": 0.019285617670441405,
+            "parent_enlargement_encoded_opnorm": 1.5274985251868693e-07,
+            "transport_opnorm": 0.020144552976103514
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7182281812798663,
+            "overlap_opnorm": 0.1573168348990249,
+            "parent_enlargement_encoded_opnorm": 0.00010084927879100716,
+            "transport_opnorm": 0.1643322475716691
+          }
+        ],
+        "rapidity_overlap_max": 0.1573168348990249,
+        "rapidity_transport_max": 0.1643322475716691,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 7.142856917784514,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 0.75
+      },
+      {
+        "N": 128,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.0010063878837075356,
+        "eps_global": 0.0010063878837075356,
+        "eps_low": 0.0,
+        "first_action_opnorm": 1.9758521158481948,
+        "inverse_filter_norm": 1501871.0001357577,
+        "joint_max_error": 27.449558140168428,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 27.449558140168428,
+        "petz_reference_rotation_opnorm": 0.35233290937233763,
+        "probe_descendant_overlap_error": 0.49999994373241263,
+        "probe_gram_opnorm": 0.0,
+        "rank": 128,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9619240730018809,
+            "overlap_opnorm": 0.00012320357001616156,
+            "parent_enlargement_encoded_opnorm": 1.5274985251868693e-07,
+            "transport_opnorm": 0.19572397023071345
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7182281812798663,
+            "overlap_opnorm": 0.009248280579574145,
+            "parent_enlargement_encoded_opnorm": 0.00010084927879100716,
+            "transport_opnorm": 0.543944366960528
+          }
+        ],
+        "rapidity_overlap_max": 0.009248280579574145,
+        "rapidity_transport_max": 0.543944366960528,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 0.75
+      },
+      {
+        "N": 128,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.4060058497098381,
+        "eps_global": 0.4060058497098381,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 35.00726304580836,
+        "joint_max_error": 9.539885282983791,
+        "lie_opnorm": 7.407023238379507,
+        "lie_stretched_diagonal": 7.102029356213588,
+        "method": "sandwich",
+        "nested_opnorm": 9.539885282983791,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.4908421805556329,
+        "probe_gram_opnorm": 0.0,
+        "rank": 128,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9621444111742888,
+            "overlap_opnorm": 0.019170087263447596,
+            "parent_enlargement_encoded_opnorm": 2.1690516125684744e-07,
+            "transport_opnorm": 0.020008649559249223
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7195361976512268,
+            "overlap_opnorm": 0.15630543771897853,
+            "parent_enlargement_encoded_opnorm": 0.00010634094450793339,
+            "transport_opnorm": 0.16332471478847746
+          }
+        ],
+        "rapidity_overlap_max": 0.15630543771897853,
+        "rapidity_transport_max": 0.16332471478847746,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 7.102029356213589,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 1.5
+      },
+      {
+        "N": 128,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.4060058497098381,
+        "eps_global": 0.4060058497098381,
+        "eps_low": 0.0,
+        "first_action_opnorm": 1.8603278121444151,
+        "inverse_filter_norm": 35.00726304580836,
+        "joint_max_error": 27.449558140168428,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 27.449558140168428,
+        "petz_reference_rotation_opnorm": 0.2794651144906187,
+        "probe_descendant_overlap_error": 0.4908421805556329,
+        "probe_gram_opnorm": 0.0,
+        "rank": 128,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9621444111742888,
+            "overlap_opnorm": 0.00012320357001616156,
+            "parent_enlargement_encoded_opnorm": 2.1690516125684744e-07,
+            "transport_opnorm": 0.18445814143648875
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7195361976512268,
+            "overlap_opnorm": 0.009248280579574145,
+            "parent_enlargement_encoded_opnorm": 0.00010634094450793339,
+            "transport_opnorm": 0.516422384483018
+          }
+        ],
+        "rapidity_overlap_max": 0.009248280579574145,
+        "rapidity_transport_max": 0.516422384483018,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 1.5
+      },
+      {
+        "N": 128,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 1.460256767879915,
+        "eps_global": 1.460256767879915,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 3.596639725569282,
+        "joint_max_error": 8.19966428926232,
+        "lie_opnorm": 6.481097169755993,
+        "lie_stretched_diagonal": 6.271434388927358,
+        "method": "sandwich",
+        "nested_opnorm": 8.19966428926232,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.3815361206589391,
+        "probe_gram_opnorm": 0.0,
+        "rank": 128,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9665431584946833,
+            "overlap_opnorm": 0.01687227521460943,
+            "parent_enlargement_encoded_opnorm": 1.5065001890394868e-06,
+            "transport_opnorm": 0.01752220769801867
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7465024915173638,
+            "overlap_opnorm": 0.13617144480263638,
+            "parent_enlargement_encoded_opnorm": 0.00034057934387737686,
+            "transport_opnorm": 0.1448602005634807
+          }
+        ],
+        "rapidity_overlap_max": 0.13617144480263638,
+        "rapidity_transport_max": 0.1448602005634807,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 6.271434388927358,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 2.5
+      },
+      {
+        "N": 128,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 1.460256767879915,
+        "eps_global": 1.460256767879915,
+        "eps_low": 0.0,
+        "first_action_opnorm": 1.3193343562539617,
+        "inverse_filter_norm": 3.596639725569282,
+        "joint_max_error": 27.449558140168428,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 27.449558140168428,
+        "petz_reference_rotation_opnorm": 0.13480108871497798,
+        "probe_descendant_overlap_error": 0.3815361206589391,
+        "probe_gram_opnorm": 0.0,
+        "rank": 128,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9665431584946833,
+            "overlap_opnorm": 0.00012320357001616156,
+            "parent_enlargement_encoded_opnorm": 1.5065001890394868e-06,
+            "transport_opnorm": 0.13155064275510767
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7465024915173638,
+            "overlap_opnorm": 0.009248280579574145,
+            "parent_enlargement_encoded_opnorm": 0.00034057934387737686,
+            "transport_opnorm": 0.38418831179976676
+          }
+        ],
+        "rapidity_overlap_max": 0.009248280579574145,
+        "rapidity_transport_max": 0.38418831179976676,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 2.5
+      },
+      {
+        "N": 128,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 2.4261226388505337,
+        "eps_global": 2.4261226388505337,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.6487212707001282,
+        "joint_max_error": 8.372148766442637,
+        "lie_opnorm": 4.21343158441663,
+        "lie_stretched_diagonal": 4.111340081656451,
+        "method": "sandwich",
+        "nested_opnorm": 8.372148766442637,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.2151085876345385,
+        "probe_gram_opnorm": 0.0,
+        "rank": 128,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9778545410430802,
+            "overlap_opnorm": 0.010983792486766508,
+            "parent_enlargement_encoded_opnorm": 3.2729880691499245e-06,
+            "transport_opnorm": 0.011496281629087212
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.817177575818129,
+            "overlap_opnorm": 0.08503682024964959,
+            "parent_enlargement_encoded_opnorm": 0.0007162629778483884,
+            "transport_opnorm": 0.10225161120789178
+          }
+        ],
+        "rapidity_overlap_max": 0.08503682024964959,
+        "rapidity_transport_max": 0.10225161120789178,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 4.111340081656451,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 4
+      },
+      {
+        "N": 128,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 2.4261226388505337,
+        "eps_global": 2.4261226388505337,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.7044733919524224,
+        "inverse_filter_norm": 1.6487212707001282,
+        "joint_max_error": 27.449558140168428,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 27.449558140168428,
+        "petz_reference_rotation_opnorm": 0.05596327516000677,
+        "probe_descendant_overlap_error": 0.2151085876345385,
+        "probe_gram_opnorm": 0.0,
+        "rank": 128,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9778545410430802,
+            "overlap_opnorm": 0.00012320357001616156,
+            "parent_enlargement_encoded_opnorm": 3.2729880691499245e-06,
+            "transport_opnorm": 0.07136609923404807
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.817177575818129,
+            "overlap_opnorm": 0.009248280579574145,
+            "parent_enlargement_encoded_opnorm": 0.0007162629778483884,
+            "transport_opnorm": 0.23288272724274572
+          }
+        ],
+        "rapidity_overlap_max": 0.009248280579574145,
+        "rapidity_transport_max": 0.23288272724274572,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 4
+      },
+      {
+        "N": 128,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 3.529987610338382,
+        "eps_global": 3.529987610338382,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.1331484530668263,
+        "joint_max_error": 19.462752051133798,
+        "lie_opnorm": 1.427910212782433,
+        "lie_stretched_diagonal": 1.399965860249945,
+        "method": "sandwich",
+        "nested_opnorm": 19.462752051133798,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.06559247186857842,
+        "probe_gram_opnorm": 0.0,
+        "rank": 128,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9919880769994616,
+            "overlap_opnorm": 0.0036490019174617583,
+            "parent_enlargement_encoded_opnorm": 4.759419962994105e-06,
+            "transport_opnorm": 0.0044809052430705805
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9061643484841113,
+            "overlap_opnorm": 0.02245111849198318,
+            "parent_enlargement_encoded_opnorm": 0.001036477438669858,
+            "transport_opnorm": 0.06465040286351445
+          }
+        ],
+        "rapidity_overlap_max": 0.02245111849198318,
+        "rapidity_transport_max": 0.06465040286351445,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 1.399965860249945,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 8
+      },
+      {
+        "N": 128,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 3.529987610338382,
+        "eps_global": 3.529987610338382,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.20833197356272362,
+        "inverse_filter_norm": 1.1331484530668263,
+        "joint_max_error": 27.449558140168428,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 27.449558140168428,
+        "petz_reference_rotation_opnorm": 0.014237842607002513,
+        "probe_descendant_overlap_error": 0.06559247186857842,
+        "probe_gram_opnorm": 0.0,
+        "rank": 128,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9919880769994616,
+            "overlap_opnorm": 0.00012320357001616156,
+            "parent_enlargement_encoded_opnorm": 4.759419962994105e-06,
+            "transport_opnorm": 0.022797045018401078
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9061643484841113,
+            "overlap_opnorm": 0.009248280579574145,
+            "parent_enlargement_encoded_opnorm": 0.001036477438669858,
+            "transport_opnorm": 0.11126063183376977
+          }
+        ],
+        "rapidity_overlap_max": 0.009248280579574145,
+        "rapidity_transport_max": 0.11126063183376977,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 8
+      },
+      {
+        "N": 128,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 3.8769329379053765,
+        "eps_global": 3.8769329379053765,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0317434074991025,
+        "joint_max_error": 25.17557203132827,
+        "lie_opnorm": 0.3878114987340343,
+        "lie_stretched_diagonal": 0.3806808582778771,
+        "method": "sandwich",
+        "nested_opnorm": 25.17557203132827,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.01727272390108109,
+        "probe_gram_opnorm": 0.0,
+        "rank": 128,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9972927020644279,
+            "overlap_opnorm": 0.0009016813101122567,
+            "parent_enlargement_encoded_opnorm": 5.226737169723219e-06,
+            "transport_opnorm": 0.0026612671845494883
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9396535598772983,
+            "overlap_opnorm": 0.0006690300449733172,
+            "parent_enlargement_encoded_opnorm": 0.0011373783555949928,
+            "transport_opnorm": 0.060782808157792204
+          }
+        ],
+        "rapidity_overlap_max": 0.0009016813101122567,
+        "rapidity_transport_max": 0.060782808157792204,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 0.3806808582778771,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 16
+      },
+      {
+        "N": 128,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 3.8769329379053765,
+        "eps_global": 3.8769329379053765,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0544186534434534,
+        "inverse_filter_norm": 1.0317434074991025,
+        "joint_max_error": 27.449558140168428,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 27.449558140168428,
+        "petz_reference_rotation_opnorm": 0.003570362316217452,
+        "probe_descendant_overlap_error": 0.01727272390108109,
+        "probe_gram_opnorm": 0.0,
+        "rank": 128,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9972927020644279,
+            "overlap_opnorm": 0.00012320357001616156,
+            "parent_enlargement_encoded_opnorm": 5.226737169723219e-06,
+            "transport_opnorm": 0.007749719094194031
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9396535598772983,
+            "overlap_opnorm": 0.009248280579574145,
+            "parent_enlargement_encoded_opnorm": 0.0011373783555949928,
+            "transport_opnorm": 0.07420198715262184
+          }
+        ],
+        "rapidity_overlap_max": 0.009248280579574145,
+        "rapidity_transport_max": 0.07420198715262184,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 16
+      },
+      {
+        "N": 128,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 4.0,
+        "eps_global": 4.0,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0,
+        "joint_max_error": 27.449558140168428,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "sandwich",
+        "nested_opnorm": 27.449558140168428,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.0,
+        "probe_gram_opnorm": 0.0,
+        "rank": 128,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9992730225047622,
+            "overlap_opnorm": 0.00012320357001616156,
+            "parent_enlargement_encoded_opnorm": 5.392511192568833e-06,
+            "transport_opnorm": 0.0024981897174886154
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9521646322956276,
+            "overlap_opnorm": 0.009248280579574145,
+            "parent_enlargement_encoded_opnorm": 0.001173187549387781,
+            "transport_opnorm": 0.06139625593325382
+          }
+        ],
+        "rapidity_overlap_max": 0.009248280579574145,
+        "rapidity_transport_max": 0.06139625593325382,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 0.0,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": "flat"
+      },
+      {
+        "N": 128,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 4.0,
+        "eps_global": 4.0,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0,
+        "joint_max_error": 27.449558140168428,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 27.449558140168428,
+        "petz_reference_rotation_opnorm": 3.2499136879890877e-16,
+        "probe_descendant_overlap_error": 0.0,
+        "probe_gram_opnorm": 0.0,
+        "rank": 128,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9992730225047622,
+            "overlap_opnorm": 0.00012320357001616156,
+            "parent_enlargement_encoded_opnorm": 5.392511192568833e-06,
+            "transport_opnorm": 0.0024981897174886154
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9521646322956276,
+            "overlap_opnorm": 0.009248280579574145,
+            "parent_enlargement_encoded_opnorm": 0.001173187549387781,
+            "transport_opnorm": 0.06139625593325382
+          }
+        ],
+        "rapidity_overlap_max": 0.009248280579574145,
+        "rapidity_transport_max": 0.06139625593325382,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": "flat"
+      },
+      {
+        "N": 256,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.0,
+        "eps_global": 0.0,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0,
+        "joint_max_error": 9.611627433697075,
+        "lie_opnorm": 7.457361792078964,
+        "lie_stretched_diagonal": 7.142857142857142,
+        "method": "sandwich",
+        "nested_opnorm": 9.611627433697075,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.5,
+        "probe_gram_opnorm": 0.0,
+        "rank": 95,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9619237803257831,
+            "overlap_opnorm": 0.019285767577666025,
+            "parent_enlargement_encoded_opnorm": 3.0330399405891847e-10,
+            "transport_opnorm": 0.020144699597739336
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7180670609907606,
+            "overlap_opnorm": 0.15741687138135854,
+            "parent_enlargement_encoded_opnorm": 1.802149251425222e-06,
+            "transport_opnorm": 0.1644296835936778
+          }
+        ],
+        "rapidity_overlap_max": 0.15741687138135854,
+        "rapidity_transport_max": 0.1644296835936778,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 7.142857142857143,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 0
+      },
+      {
+        "N": 256,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.0,
+        "eps_global": 0.0,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0,
+        "joint_max_error": 9.611627433697075,
+        "lie_opnorm": 7.457361792078964,
+        "lie_stretched_diagonal": 7.142857142857142,
+        "method": "success_Petz",
+        "nested_opnorm": 9.611627433697075,
+        "petz_reference_rotation_opnorm": 0.0,
+        "probe_descendant_overlap_error": 0.5,
+        "probe_gram_opnorm": 0.0,
+        "rank": 95,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9619237803257831,
+            "overlap_opnorm": 0.019285767577666025,
+            "parent_enlargement_encoded_opnorm": 3.0330399405891847e-10,
+            "transport_opnorm": 0.020144699597739336
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7180670609907606,
+            "overlap_opnorm": 0.15741687138135854,
+            "parent_enlargement_encoded_opnorm": 1.802149251425222e-06,
+            "transport_opnorm": 0.1644296835936778
+          }
+        ],
+        "rapidity_overlap_max": 0.15741687138135854,
+        "rapidity_transport_max": 0.1644296835936778,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 0
+      },
+      {
+        "N": 256,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.0010063878837075356,
+        "eps_global": 0.0010063878837075356,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 8.240193953271421e+18,
+        "joint_max_error": 9.611627024879757,
+        "lie_opnorm": 7.457361507205462,
+        "lie_stretched_diagonal": 7.142856917784513,
+        "method": "sandwich",
+        "nested_opnorm": 9.611627024879757,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.49999994373241263,
+        "probe_gram_opnorm": 0.0,
+        "rank": 256,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9619237815467617,
+            "overlap_opnorm": 0.0192857669368957,
+            "parent_enlargement_encoded_opnorm": 3.033039944490503e-10,
+            "transport_opnorm": 0.020144698827851283
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7180670681801276,
+            "overlap_opnorm": 0.15741686577788985,
+            "parent_enlargement_encoded_opnorm": 1.8021492639579326e-06,
+            "transport_opnorm": 0.16442967790326013
+          }
+        ],
+        "rapidity_overlap_max": 0.15741686577788985,
+        "rapidity_transport_max": 0.16442967790326013,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 7.142856917784514,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 0.75
+      },
+      {
+        "N": 256,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.0010063878837075356,
+        "eps_global": 0.0010063878837075356,
+        "eps_low": 0.0,
+        "first_action_opnorm": 1.9758521158481948,
+        "inverse_filter_norm": 8.240193953271421e+18,
+        "joint_max_error": 27.685501412222468,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 27.685501412222468,
+        "petz_reference_rotation_opnorm": 0.35233290937233763,
+        "probe_descendant_overlap_error": 0.49999994373241263,
+        "probe_gram_opnorm": 0.0,
+        "rank": 256,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9619237815467617,
+            "overlap_opnorm": 0.00012307438440606333,
+            "parent_enlargement_encoded_opnorm": 3.033039944490503e-10,
+            "transport_opnorm": 0.19572528553817614
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7180670681801276,
+            "overlap_opnorm": 0.009162515313321684,
+            "parent_enlargement_encoded_opnorm": 1.8021492639579326e-06,
+            "transport_opnorm": 0.5442387973123625
+          }
+        ],
+        "rapidity_overlap_max": 0.009162515313321684,
+        "rapidity_transport_max": 0.5442387973123625,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 0.75
+      },
+      {
+        "N": 256,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.4060058497098381,
+        "eps_global": 0.4060058497098381,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 53577.73606727449,
+        "joint_max_error": 9.540388648362354,
+        "lie_opnorm": 7.407023238379517,
+        "lie_stretched_diagonal": 7.102029356213588,
+        "method": "sandwich",
+        "nested_opnorm": 9.540388648362354,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.4908421805556329,
+        "probe_gram_opnorm": 0.0,
+        "rank": 256,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9621441239257422,
+            "overlap_opnorm": 0.0191702365166289,
+            "parent_enlargement_encoded_opnorm": 5.081739190494787e-10,
+            "transport_opnorm": 0.020008806891723976
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7193771779487447,
+            "overlap_opnorm": 0.15640545901327454,
+            "parent_enlargement_encoded_opnorm": 1.972770295908079e-06,
+            "transport_opnorm": 0.16342270263207948
+          }
+        ],
+        "rapidity_overlap_max": 0.15640545901327454,
+        "rapidity_transport_max": 0.16342270263207948,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 7.102029356213589,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 1.5
+      },
+      {
+        "N": 256,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.4060058497098381,
+        "eps_global": 0.4060058497098381,
+        "eps_low": 0.0,
+        "first_action_opnorm": 1.8603278121444151,
+        "inverse_filter_norm": 53577.73606727449,
+        "joint_max_error": 27.685501412222468,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 27.685501412222468,
+        "petz_reference_rotation_opnorm": 0.2794651144906187,
+        "probe_descendant_overlap_error": 0.4908421805556329,
+        "probe_gram_opnorm": 0.0,
+        "rank": 256,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9621441239257422,
+            "overlap_opnorm": 0.00012307438440606333,
+            "parent_enlargement_encoded_opnorm": 5.081739190494787e-10,
+            "transport_opnorm": 0.18445927130084397
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7193771779487447,
+            "overlap_opnorm": 0.009162515313321684,
+            "parent_enlargement_encoded_opnorm": 1.972770295908079e-06,
+            "transport_opnorm": 0.5166764094344289
+          }
+        ],
+        "rapidity_overlap_max": 0.009162515313321684,
+        "rapidity_transport_max": 0.5166764094344289,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 1.5
+      },
+      {
+        "N": 256,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 1.460256767879915,
+        "eps_global": 1.460256767879915,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 50.400444778065456,
+        "joint_max_error": 8.21629044062438,
+        "lie_opnorm": 6.481098075185935,
+        "lie_stretched_diagonal": 6.271434388927358,
+        "method": "sandwich",
+        "nested_opnorm": 8.21629044062438,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.3815361206589391,
+        "probe_gram_opnorm": 0.0,
+        "rank": 256,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9665430983723552,
+            "overlap_opnorm": 0.01687242424657331,
+            "parent_enlargement_encoded_opnorm": 3.980055514926035e-09,
+            "transport_opnorm": 0.017525693907782382
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7464688279045747,
+            "overlap_opnorm": 0.13627097858028672,
+            "parent_enlargement_encoded_opnorm": 7.981247048522305e-06,
+            "transport_opnorm": 0.14499156378818637
+          }
+        ],
+        "rapidity_overlap_max": 0.13627097858028672,
+        "rapidity_transport_max": 0.14499156378818637,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 6.271434388927358,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 2.5
+      },
+      {
+        "N": 256,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 1.460256767879915,
+        "eps_global": 1.460256767879915,
+        "eps_low": 0.0,
+        "first_action_opnorm": 1.3193343562539617,
+        "inverse_filter_norm": 50.400444778065456,
+        "joint_max_error": 27.685501412222468,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 27.685501412222468,
+        "petz_reference_rotation_opnorm": 0.13480108871497798,
+        "probe_descendant_overlap_error": 0.3815361206589391,
+        "probe_gram_opnorm": 0.0,
+        "rank": 256,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9665430983723552,
+            "overlap_opnorm": 0.00012307438440606333,
+            "parent_enlargement_encoded_opnorm": 3.980055514926035e-09,
+            "transport_opnorm": 0.1317100134676521
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7464688279045747,
+            "overlap_opnorm": 0.009162515313321684,
+            "parent_enlargement_encoded_opnorm": 7.981247048522305e-06,
+            "transport_opnorm": 0.38759317207517446
+          }
+        ],
+        "rapidity_overlap_max": 0.009162515313321684,
+        "rapidity_transport_max": 0.38759317207517446,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 2.5
+      },
+      {
+        "N": 256,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 2.4261226388505337,
+        "eps_global": 2.4261226388505337,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 4.6239531527820805,
+        "joint_max_error": 8.37990162671578,
+        "lie_opnorm": 4.213696307535271,
+        "lie_stretched_diagonal": 4.111340081656451,
+        "method": "sandwich",
+        "nested_opnorm": 8.37990162671578,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.2151085876345385,
+        "probe_gram_opnorm": 0.0,
+        "rank": 256,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9778552882241178,
+            "overlap_opnorm": 0.01098447600497021,
+            "parent_enlargement_encoded_opnorm": 8.668414152810934e-09,
+            "transport_opnorm": 0.01166485187782909
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.8175965194913112,
+            "overlap_opnorm": 0.08517593314838734,
+            "parent_enlargement_encoded_opnorm": 1.7152773208984382e-05,
+            "transport_opnorm": 0.10292663105803905
+          }
+        ],
+        "rapidity_overlap_max": 0.08517593314838734,
+        "rapidity_transport_max": 0.10292663105803905,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 4.111340081656451,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 4
+      },
+      {
+        "N": 256,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 2.4261226388505337,
+        "eps_global": 2.4261226388505337,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.7044733919524224,
+        "inverse_filter_norm": 4.6239531527820805,
+        "joint_max_error": 27.685501412222468,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 27.685501412222468,
+        "petz_reference_rotation_opnorm": 0.05596327516000677,
+        "probe_descendant_overlap_error": 0.2151085876345385,
+        "probe_gram_opnorm": 0.0,
+        "rank": 256,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9778552882241178,
+            "overlap_opnorm": 0.00012307438440606333,
+            "parent_enlargement_encoded_opnorm": 8.668414152810934e-09,
+            "transport_opnorm": 0.0717654772944965
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.8175965194913112,
+            "overlap_opnorm": 0.009162515313321684,
+            "parent_enlargement_encoded_opnorm": 1.7152773208984382e-05,
+            "transport_opnorm": 0.2398437222044049
+          }
+        ],
+        "rapidity_overlap_max": 0.009162515313321684,
+        "rapidity_transport_max": 0.2398437222044049,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 4
+      },
+      {
+        "N": 256,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 3.529987610338382,
+        "eps_global": 4.773585258332437,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.4664030537175992,
+        "joint_max_error": 19.60522095843797,
+        "lie_opnorm": 1.429453197692014,
+        "lie_stretched_diagonal": 1.399965860249945,
+        "method": "sandwich",
+        "nested_opnorm": 19.60522095843797,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.06559247186857842,
+        "probe_gram_opnorm": 0.0,
+        "rank": 256,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9919899466849731,
+            "overlap_opnorm": 0.0036656709232002482,
+            "parent_enlargement_encoded_opnorm": 1.264201339134151e-08,
+            "transport_opnorm": 0.004723924145848532
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9072152118692558,
+            "overlap_opnorm": 0.023836026984284657,
+            "parent_enlargement_encoded_opnorm": 2.5450044183593042e-05,
+            "transport_opnorm": 0.06433697966597769
+          }
+        ],
+        "rapidity_overlap_max": 0.023836026984284657,
+        "rapidity_transport_max": 0.06433697966597769,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 1.399965860249945,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 8
+      },
+      {
+        "N": 256,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 3.529987610338382,
+        "eps_global": 4.773585258332437,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.20833197356272362,
+        "inverse_filter_norm": 1.4664030537175992,
+        "joint_max_error": 27.685501412222468,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 27.685501412222468,
+        "petz_reference_rotation_opnorm": 0.014237842607002513,
+        "probe_descendant_overlap_error": 0.06559247186857842,
+        "probe_gram_opnorm": 0.0,
+        "rank": 256,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9919899466849731,
+            "overlap_opnorm": 0.00012307438440606333,
+            "parent_enlargement_encoded_opnorm": 1.264201339134151e-08,
+            "transport_opnorm": 0.02279378144306312
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9072152118692558,
+            "overlap_opnorm": 0.009162515313321684,
+            "parent_enlargement_encoded_opnorm": 2.5450044183593042e-05,
+            "transport_opnorm": 0.11038641123849877
+          }
+        ],
+        "rapidity_overlap_max": 0.009162515313321684,
+        "rapidity_transport_max": 0.11038641123849877,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 8
+      },
+      {
+        "N": 256,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 3.8769329379053765,
+        "eps_global": 6.3611362945274905,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.1004323246496268,
+        "joint_max_error": 25.385424591563297,
+        "lie_opnorm": 0.3886554028874733,
+        "lie_stretched_diagonal": 0.3806808582778771,
+        "method": "sandwich",
+        "nested_opnorm": 25.385424591563297,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.01727272390108109,
+        "probe_gram_opnorm": 0.0,
+        "rank": 256,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9972950082322753,
+            "overlap_opnorm": 0.0009410209022487903,
+            "parent_enlargement_encoded_opnorm": 1.3905962934093495e-08,
+            "transport_opnorm": 0.0026784760914066925
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9409504547448202,
+            "overlap_opnorm": 0.002468120874565161,
+            "parent_enlargement_encoded_opnorm": 2.8306860960415448e-05,
+            "transport_opnorm": 0.06019717306680977
+          }
+        ],
+        "rapidity_overlap_max": 0.002468120874565161,
+        "rapidity_transport_max": 0.06019717306680977,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 0.3806808582778771,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 16
+      },
+      {
+        "N": 256,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 3.8769329379053765,
+        "eps_global": 6.3611362945274905,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0544186534434534,
+        "inverse_filter_norm": 1.1004323246496268,
+        "joint_max_error": 27.685501412222468,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 27.685501412222468,
+        "petz_reference_rotation_opnorm": 0.003570362316217452,
+        "probe_descendant_overlap_error": 0.01727272390108109,
+        "probe_gram_opnorm": 0.0,
+        "rank": 256,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9972950082322753,
+            "overlap_opnorm": 0.00012307438440606333,
+            "parent_enlargement_encoded_opnorm": 1.3905962934093495e-08,
+            "transport_opnorm": 0.00775058741890905
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9409504547448202,
+            "overlap_opnorm": 0.009162515313321684,
+            "parent_enlargement_encoded_opnorm": 2.8306860960415448e-05,
+            "transport_opnorm": 0.07341461423840828
+          }
+        ],
+        "rapidity_overlap_max": 0.009162515313321684,
+        "rapidity_transport_max": 0.07341461423840828,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 16
+      },
+      {
+        "N": 256,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 4.0,
+        "eps_global": 7.0,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0,
+        "joint_max_error": 27.685501412222468,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "sandwich",
+        "nested_opnorm": 27.685501412222468,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.0,
+        "probe_gram_opnorm": 0.0,
+        "rank": 256,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9992754931115104,
+            "overlap_opnorm": 0.00012307438440606333,
+            "parent_enlargement_encoded_opnorm": 1.4356954569670276e-08,
+            "transport_opnorm": 0.00251427907123144
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9535542457812428,
+            "overlap_opnorm": 0.009162515313321684,
+            "parent_enlargement_encoded_opnorm": 2.9363048190916914e-05,
+            "transport_opnorm": 0.06071430978428255
+          }
+        ],
+        "rapidity_overlap_max": 0.009162515313321684,
+        "rapidity_transport_max": 0.06071430978428255,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 0.0,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": "flat"
+      },
+      {
+        "N": 256,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 4.0,
+        "eps_global": 7.0,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0,
+        "joint_max_error": 27.685501412222468,
+        "lie_opnorm": 8.881784197001252e-16,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 27.685501412222468,
+        "petz_reference_rotation_opnorm": 3.2499136879890877e-16,
+        "probe_descendant_overlap_error": 0.0,
+        "probe_gram_opnorm": 0.0,
+        "rank": 256,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9992754931115104,
+            "overlap_opnorm": 0.00012307438440606333,
+            "parent_enlargement_encoded_opnorm": 1.4356954569670276e-08,
+            "transport_opnorm": 0.00251427907123144
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9535542457812428,
+            "overlap_opnorm": 0.009162515313321684,
+            "parent_enlargement_encoded_opnorm": 2.9363048190916914e-05,
+            "transport_opnorm": 0.06071430978428255
+          }
+        ],
+        "rapidity_overlap_max": 0.009162515313321684,
+        "rapidity_transport_max": 0.06071430978428255,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": "flat"
+      },
+      {
+        "N": 512,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.0,
+        "eps_global": 0.0,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0,
+        "joint_max_error": 9.611627433697075,
+        "lie_opnorm": 7.457361792078964,
+        "lie_stretched_diagonal": 7.142857142857142,
+        "method": "sandwich",
+        "nested_opnorm": 9.611627433697075,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.5,
+        "probe_gram_opnorm": 0.0,
+        "rank": 95,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9619237809010864,
+            "overlap_opnorm": 0.019285767282900258,
+            "parent_enlargement_encoded_opnorm": 5.013573665998279e-13,
+            "transport_opnorm": 0.02014469930913243
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7180699037290798,
+            "overlap_opnorm": 0.15741509753390853,
+            "parent_enlargement_encoded_opnorm": 2.67725241371553e-08,
+            "transport_opnorm": 0.16442795226803458
+          }
+        ],
+        "rapidity_overlap_max": 0.15741509753390853,
+        "rapidity_transport_max": 0.16442795226803458,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 7.142857142857143,
+        "sandwich_analytic_full_lie_norm": 7.457361792078965,
+        "stretched_rotation_error": 0.0,
+        "width": 0
+      },
+      {
+        "N": 512,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.0,
+        "eps_global": 0.0,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0,
+        "joint_max_error": 9.611627433697075,
+        "lie_opnorm": 7.457361792078964,
+        "lie_stretched_diagonal": 7.142857142857142,
+        "method": "success_Petz",
+        "nested_opnorm": 9.611627433697075,
+        "petz_reference_rotation_opnorm": 0.0,
+        "probe_descendant_overlap_error": 0.5,
+        "probe_gram_opnorm": 0.0,
+        "rank": 95,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9619237809010864,
+            "overlap_opnorm": 0.019285767282900258,
+            "parent_enlargement_encoded_opnorm": 5.013573665998279e-13,
+            "transport_opnorm": 0.02014469930913243
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7180699037290798,
+            "overlap_opnorm": 0.15741509753390853,
+            "parent_enlargement_encoded_opnorm": 2.67725241371553e-08,
+            "transport_opnorm": 0.16442795226803458
+          }
+        ],
+        "rapidity_overlap_max": 0.15741509753390853,
+        "rapidity_transport_max": 0.16442795226803458,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 0
+      },
+      {
+        "N": 512,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.0010063878837075356,
+        "eps_global": 0.0010063878837075356,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 5.137883775344865e+46,
+        "joint_max_error": 9.611627024879757,
+        "lie_opnorm": 7.457361507205462,
+        "lie_stretched_diagonal": 7.142856917784513,
+        "method": "sandwich",
+        "nested_opnorm": 9.611627024879757,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.49999994373241263,
+        "probe_gram_opnorm": 0.0,
+        "rank": 512,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9619237821220654,
+            "overlap_opnorm": 0.019285766642129932,
+            "parent_enlargement_encoded_opnorm": 5.013573673670001e-13,
+            "transport_opnorm": 0.020144698539244374
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.718069910918482,
+            "overlap_opnorm": 0.15741509193043984,
+            "parent_enlargement_encoded_opnorm": 2.6772524317823303e-08,
+            "transport_opnorm": 0.16442794657759102
+          }
+        ],
+        "rapidity_overlap_max": 0.15741509193043984,
+        "rapidity_transport_max": 0.16442794657759102,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 7.142856917784514,
+        "sandwich_analytic_full_lie_norm": 7.457361507205462,
+        "stretched_rotation_error": 0.0,
+        "width": 0.75
+      },
+      {
+        "N": 512,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.0010063878837075356,
+        "eps_global": 0.0010063878837075356,
+        "eps_low": 0.0,
+        "first_action_opnorm": 1.9758521158481948,
+        "inverse_filter_norm": 5.137883775344865e+46,
+        "joint_max_error": 1.9758521158481948,
+        "lie_opnorm": 1.4217791915866692e-15,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 3.076740298213702e-15,
+        "petz_reference_rotation_opnorm": 0.35233290937233763,
+        "probe_descendant_overlap_error": 0.49999994373241263,
+        "probe_gram_opnorm": 0.0,
+        "rank": 512,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9619237821220654,
+            "overlap_opnorm": 4.825607032854506e-07,
+            "parent_enlargement_encoded_opnorm": 5.013573673670001e-13,
+            "transport_opnorm": 0.1951107063561213
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.718069910918482,
+            "overlap_opnorm": 0.0003244642032856916,
+            "parent_enlargement_encoded_opnorm": 2.6772524317823303e-08,
+            "transport_opnorm": 0.5305700329634115
+          }
+        ],
+        "rapidity_overlap_max": 0.0003244642032856916,
+        "rapidity_transport_max": 0.5305700329634115,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 0.75
+      },
+      {
+        "N": 512,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.4060058497098381,
+        "eps_global": 0.4060058497098381,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 476097684132.39935,
+        "joint_max_error": 9.540388648362576,
+        "lie_opnorm": 7.407023238379517,
+        "lie_stretched_diagonal": 7.102029356213588,
+        "method": "sandwich",
+        "nested_opnorm": 9.540388648362576,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.4908421805556329,
+        "probe_gram_opnorm": 0.0,
+        "rank": 512,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9621441244975203,
+            "overlap_opnorm": 0.019170236221863132,
+            "parent_enlargement_encoded_opnorm": 9.794163619862298e-13,
+            "transport_opnorm": 0.02000880660585484
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7193800074147928,
+            "overlap_opnorm": 0.15640368516582473,
+            "parent_enlargement_encoded_opnorm": 3.063044709437023e-08,
+            "transport_opnorm": 0.16342097819682147
+          }
+        ],
+        "rapidity_overlap_max": 0.15640368516582473,
+        "rapidity_transport_max": 0.16342097819682147,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 7.102029356213589,
+        "sandwich_analytic_full_lie_norm": 7.407023238379517,
+        "stretched_rotation_error": 0.0,
+        "width": 1.5
+      },
+      {
+        "N": 512,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.4060058497098381,
+        "eps_global": 0.4060058497098381,
+        "eps_low": 0.0,
+        "first_action_opnorm": 1.8603278121444151,
+        "inverse_filter_norm": 476097684132.39935,
+        "joint_max_error": 1.8603278121444151,
+        "lie_opnorm": 1.4217791915866692e-15,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 3.076740298213702e-15,
+        "petz_reference_rotation_opnorm": 0.2794651144906187,
+        "probe_descendant_overlap_error": 0.4908421805556329,
+        "probe_gram_opnorm": 0.0,
+        "rank": 512,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9621441244975203,
+            "overlap_opnorm": 4.825607032854506e-07,
+            "parent_enlargement_encoded_opnorm": 9.794163619862298e-13,
+            "transport_opnorm": 0.1839709045168529
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7193800074147928,
+            "overlap_opnorm": 0.0003244642032856916,
+            "parent_enlargement_encoded_opnorm": 3.063044709437023e-08,
+            "transport_opnorm": 0.5058498631038381
+          }
+        ],
+        "rapidity_overlap_max": 0.0003244642032856916,
+        "rapidity_transport_max": 0.5058498631038381,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 1.5
+      },
+      {
+        "N": 512,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 1.460256767879915,
+        "eps_global": 1.460256767879915,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 15994.49692703551,
+        "joint_max_error": 8.216303911267515,
+        "lie_opnorm": 6.481098075185935,
+        "lie_stretched_diagonal": 6.271434388927358,
+        "method": "sandwich",
+        "nested_opnorm": 8.216303911267515,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.3815361206589391,
+        "probe_gram_opnorm": 0.0,
+        "rank": 512,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9665432491916299,
+            "overlap_opnorm": 0.01687242425636719,
+            "parent_enlargement_encoded_opnorm": 8.398626468940305e-12,
+            "transport_opnorm": 0.01752621617422131
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7464783950067408,
+            "overlap_opnorm": 0.13626922898856492,
+            "parent_enlargement_encoded_opnorm": 1.472723590587389e-07,
+            "transport_opnorm": 0.14499371033915104
+          }
+        ],
+        "rapidity_overlap_max": 0.13626922898856492,
+        "rapidity_transport_max": 0.14499371033915104,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 6.271434388927358,
+        "sandwich_analytic_full_lie_norm": 6.481098075185934,
+        "stretched_rotation_error": 0.0,
+        "width": 2.5
+      },
+      {
+        "N": 512,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 1.460256767879915,
+        "eps_global": 1.460256767879915,
+        "eps_low": 0.0,
+        "first_action_opnorm": 1.3193343562539617,
+        "inverse_filter_norm": 15994.49692703551,
+        "joint_max_error": 1.460256767879915,
+        "lie_opnorm": 1.4217791915866692e-15,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 3.076740298213702e-15,
+        "petz_reference_rotation_opnorm": 0.13480108871497798,
+        "probe_descendant_overlap_error": 0.3815361206589391,
+        "probe_gram_opnorm": 0.0,
+        "rank": 512,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9665432491916299,
+            "overlap_opnorm": 4.825607032854506e-07,
+            "parent_enlargement_encoded_opnorm": 8.398626468940305e-12,
+            "transport_opnorm": 0.13183748067445714
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7464783950067408,
+            "overlap_opnorm": 0.0003244642032856916,
+            "parent_enlargement_encoded_opnorm": 1.472723590587389e-07,
+            "transport_opnorm": 0.3902602026592108
+          }
+        ],
+        "rapidity_overlap_max": 0.0003244642032856916,
+        "rapidity_transport_max": 0.3902602026592108,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 2.5
+      },
+      {
+        "N": 512,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 2.4261226388505337,
+        "eps_global": 2.4261226388505337,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 43.87084603329354,
+        "joint_max_error": 8.168621280783276,
+        "lie_opnorm": 4.213696307535271,
+        "lie_stretched_diagonal": 4.111340081656451,
+        "method": "sandwich",
+        "nested_opnorm": 8.168621280783276,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.2151085876345385,
+        "probe_gram_opnorm": 0.0,
+        "rank": 512,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9778752032143228,
+            "overlap_opnorm": 0.010984733673822139,
+            "parent_enlargement_encoded_opnorm": 9.481293319571398e-11,
+            "transport_opnorm": 0.011726287379381103
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.8187149802811524,
+            "overlap_opnorm": 0.08519448579233886,
+            "parent_enlargement_encoded_opnorm": 6.272345953502418e-07,
+            "transport_opnorm": 0.10311937228118291
+          }
+        ],
+        "rapidity_overlap_max": 0.08519448579233886,
+        "rapidity_transport_max": 0.10311937228118291,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 4.111340081656451,
+        "sandwich_analytic_full_lie_norm": 4.213696307535271,
+        "stretched_rotation_error": 0.0,
+        "width": 4
+      },
+      {
+        "N": 512,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 2.4261226388505337,
+        "eps_global": 2.4261226388505337,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.7044733919524224,
+        "inverse_filter_norm": 43.87084603329354,
+        "joint_max_error": 2.4261226388505337,
+        "lie_opnorm": 1.4217791915866692e-15,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 3.076740298213702e-15,
+        "petz_reference_rotation_opnorm": 0.05596327516000677,
+        "probe_descendant_overlap_error": 0.2151085876345385,
+        "probe_gram_opnorm": 0.0,
+        "rank": 512,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9778752032143228,
+            "overlap_opnorm": 4.825607032854506e-07,
+            "parent_enlargement_encoded_opnorm": 9.481293319571398e-11,
+            "transport_opnorm": 0.07267931126255026
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.8187149802811524,
+            "overlap_opnorm": 0.0003244642032856916,
+            "parent_enlargement_encoded_opnorm": 6.272345953502418e-07,
+            "transport_opnorm": 0.25681781714648555
+          }
+        ],
+        "rapidity_overlap_max": 0.0003244642032856916,
+        "rapidity_transport_max": 0.25681781714648555,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 4
+      },
+      {
+        "N": 512,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 3.529987610338382,
+        "eps_global": 4.779863919318107,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 2.573617508407875,
+        "joint_max_error": 11.866993179169883,
+        "lie_opnorm": 1.4294531976920137,
+        "lie_stretched_diagonal": 1.399965860249945,
+        "method": "sandwich",
+        "nested_opnorm": 11.866993179169883,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.06559247186857842,
+        "probe_gram_opnorm": 0.0,
+        "rank": 512,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9922612722779164,
+            "overlap_opnorm": 0.0036803551585600225,
+            "parent_enlargement_encoded_opnorm": 6.221053062864122e-10,
+            "transport_opnorm": 0.005090778011183727
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.922710731439414,
+            "overlap_opnorm": 0.024977194812397314,
+            "parent_enlargement_encoded_opnorm": 3.639576436629159e-06,
+            "transport_opnorm": 0.050425650747587286
+          }
+        ],
+        "rapidity_overlap_max": 0.024977194812397314,
+        "rapidity_transport_max": 0.050425650747587286,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 1.399965860249945,
+        "sandwich_analytic_full_lie_norm": 1.4294531976920133,
+        "stretched_rotation_error": 0.0,
+        "width": 8
+      },
+      {
+        "N": 512,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 3.529987610338382,
+        "eps_global": 4.779863919318107,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.20833197356272362,
+        "inverse_filter_norm": 2.573617508407875,
+        "joint_max_error": 3.529987610338382,
+        "lie_opnorm": 1.4217791915866692e-15,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 3.076740298213702e-15,
+        "petz_reference_rotation_opnorm": 0.014237842607002513,
+        "probe_descendant_overlap_error": 0.06559247186857842,
+        "probe_gram_opnorm": 0.0,
+        "rank": 512,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9922612722779164,
+            "overlap_opnorm": 4.825607032854506e-07,
+            "parent_enlargement_encoded_opnorm": 6.221053062864122e-10,
+            "transport_opnorm": 0.023084732077577764
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.922710731439414,
+            "overlap_opnorm": 0.0003244642032856916,
+            "parent_enlargement_encoded_opnorm": 3.639576436629159e-06,
+            "transport_opnorm": 0.11016570031077198
+          }
+        ],
+        "rapidity_overlap_max": 0.0003244642032856916,
+        "rapidity_transport_max": 0.11016570031077198,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 8
+      },
+      {
+        "N": 512,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 3.8769329379053765,
+        "eps_global": 8.684737266268668,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.2665898417818306,
+        "joint_max_error": 5.446717649472086,
+        "lie_opnorm": 0.3886554028874733,
+        "lie_stretched_diagonal": 0.3806808582778771,
+        "method": "sandwich",
+        "nested_opnorm": 5.446717649472086,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.01727272390108109,
+        "probe_gram_opnorm": 0.0,
+        "rank": 512,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9978530481227383,
+            "overlap_opnorm": 0.000988609806382712,
+            "parent_enlargement_encoded_opnorm": 9.994959941043226e-10,
+            "transport_opnorm": 0.0016018672613667129
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9729822588783776,
+            "overlap_opnorm": 0.006122962417543516,
+            "parent_enlargement_encoded_opnorm": 5.8245076905422074e-06,
+            "transport_opnorm": 0.018428363187724523
+          }
+        ],
+        "rapidity_overlap_max": 0.006122962417543516,
+        "rapidity_transport_max": 0.018428363187724523,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 0.3806808582778771,
+        "sandwich_analytic_full_lie_norm": 0.38865540288747324,
+        "stretched_rotation_error": 0.0,
+        "width": 16
+      },
+      {
+        "N": 512,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 3.8769329379053765,
+        "eps_global": 8.684737266268668,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0544186534434534,
+        "inverse_filter_norm": 1.2665898417818306,
+        "joint_max_error": 3.8769329379053765,
+        "lie_opnorm": 1.4217791915866692e-15,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 3.076740298213702e-15,
+        "petz_reference_rotation_opnorm": 0.003570362316217452,
+        "probe_descendant_overlap_error": 0.01727272390108109,
+        "probe_gram_opnorm": 0.0,
+        "rank": 512,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9978530481227383,
+            "overlap_opnorm": 4.825607032854506e-07,
+            "parent_enlargement_encoded_opnorm": 9.994959941043226e-10,
+            "transport_opnorm": 0.006345492302939769
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9729822588783776,
+            "overlap_opnorm": 0.0003244642032856916,
+            "parent_enlargement_encoded_opnorm": 5.8245076905422074e-06,
+            "transport_opnorm": 0.04403572936989227
+          }
+        ],
+        "rapidity_overlap_max": 0.0003244642032856916,
+        "rapidity_transport_max": 0.04403572936989227,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 16
+      },
+      {
+        "N": 512,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 4.0,
+        "eps_global": 11.0,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0,
+        "joint_max_error": 4.0,
+        "lie_opnorm": 1.4217791915866692e-15,
+        "lie_stretched_diagonal": 0.0,
+        "method": "sandwich",
+        "nested_opnorm": 3.076740298213702e-15,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.0,
+        "probe_gram_opnorm": 0.0,
+        "rank": 512,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9999905595766837,
+            "overlap_opnorm": 4.825607032854506e-07,
+            "parent_enlargement_encoded_opnorm": 1.1707060307865105e-09,
+            "transport_opnorm": 0.00026502543857293893
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.994670012802002,
+            "overlap_opnorm": 0.0003244642032856916,
+            "parent_enlargement_encoded_opnorm": 6.816879901154707e-06,
+            "transport_opnorm": 0.018986476785595917
+          }
+        ],
+        "rapidity_overlap_max": 0.0003244642032856916,
+        "rapidity_transport_max": 0.018986476785595917,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 0.0,
+        "sandwich_analytic_full_lie_norm": 0.0,
+        "stretched_rotation_error": 0.0,
+        "width": "flat"
+      },
+      {
+        "N": 512,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 4.0,
+        "eps_global": 11.0,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0,
+        "joint_max_error": 4.0,
+        "lie_opnorm": 1.4217791915866692e-15,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 3.076740298213702e-15,
+        "petz_reference_rotation_opnorm": 3.2499136879890877e-16,
+        "probe_descendant_overlap_error": 0.0,
+        "probe_gram_opnorm": 0.0,
+        "rank": 512,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9999905595766837,
+            "overlap_opnorm": 4.825607032854506e-07,
+            "parent_enlargement_encoded_opnorm": 1.1707060307865105e-09,
+            "transport_opnorm": 0.00026502543857293893
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.994670012802002,
+            "overlap_opnorm": 0.0003244642032856916,
+            "parent_enlargement_encoded_opnorm": 6.816879901154707e-06,
+            "transport_opnorm": 0.018986476785595917
+          }
+        ],
+        "rapidity_overlap_max": 0.0003244642032856916,
+        "rapidity_transport_max": 0.018986476785595917,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": "flat"
+      },
+      {
+        "N": 1024,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.0,
+        "eps_global": 0.0,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0,
+        "joint_max_error": 9.611627433697075,
+        "lie_opnorm": 7.457361792078964,
+        "lie_stretched_diagonal": 7.142857142857142,
+        "method": "sandwich",
+        "nested_opnorm": 9.611627433697075,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.5,
+        "probe_gram_opnorm": 0.0,
+        "rank": 95,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9619237809001395,
+            "overlap_opnorm": 0.019285767283385536,
+            "parent_enlargement_encoded_opnorm": 8.012798134717879e-16,
+            "transport_opnorm": 0.020144699309608244
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7180698618693084,
+            "overlap_opnorm": 0.15741512373856464,
+            "parent_enlargement_encoded_opnorm": 3.484967564623862e-10,
+            "transport_opnorm": 0.16442797788094538
+          }
+        ],
+        "rapidity_overlap_max": 0.15741512373856464,
+        "rapidity_transport_max": 0.16442797788094538,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 7.142857142857143,
+        "sandwich_analytic_full_lie_norm": 7.457361792078965,
+        "stretched_rotation_error": 0.0,
+        "width": 0
+      },
+      {
+        "N": 1024,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.0,
+        "eps_global": 0.0,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0,
+        "joint_max_error": 9.611627433697075,
+        "lie_opnorm": 7.457361792078964,
+        "lie_stretched_diagonal": 7.142857142857142,
+        "method": "success_Petz",
+        "nested_opnorm": 9.611627433697075,
+        "petz_reference_rotation_opnorm": 0.0,
+        "probe_descendant_overlap_error": 0.5,
+        "probe_gram_opnorm": 0.0,
+        "rank": 95,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9619237809001395,
+            "overlap_opnorm": 0.019285767283385536,
+            "parent_enlargement_encoded_opnorm": 8.012798134717879e-16,
+            "transport_opnorm": 0.020144699309608244
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7180698618693084,
+            "overlap_opnorm": 0.15741512373856464,
+            "parent_enlargement_encoded_opnorm": 3.484967564623862e-10,
+            "transport_opnorm": 0.16442797788094538
+          }
+        ],
+        "rapidity_overlap_max": 0.15741512373856464,
+        "rapidity_transport_max": 0.16442797788094538,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 0
+      },
+      {
+        "N": 1024,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.0010063878837075356,
+        "eps_global": 0.0010063878837075356,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 6.700729775213659e+98,
+        "joint_max_error": 9.611627024879757,
+        "lie_opnorm": 7.457361507205462,
+        "lie_stretched_diagonal": 7.142856917784513,
+        "method": "sandwich",
+        "nested_opnorm": 9.611627024879757,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.49999994373241263,
+        "probe_gram_opnorm": 0.0,
+        "rank": 1024,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9619237821211185,
+            "overlap_opnorm": 0.01928576664261521,
+            "parent_enlargement_encoded_opnorm": 8.012798147448348e-16,
+            "transport_opnorm": 0.020144698539720188
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7180698690587103,
+            "overlap_opnorm": 0.15741511813509595,
+            "parent_enlargement_encoded_opnorm": 3.484967587710643e-10,
+            "transport_opnorm": 0.16442797219050215
+          }
+        ],
+        "rapidity_overlap_max": 0.15741511813509595,
+        "rapidity_transport_max": 0.16442797219050215,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 7.142856917784514,
+        "sandwich_analytic_full_lie_norm": 7.457361507205462,
+        "stretched_rotation_error": 0.0,
+        "width": 0.75
+      },
+      {
+        "N": 1024,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.0010063878837075356,
+        "eps_global": 0.0010063878837075356,
+        "eps_low": 0.0,
+        "first_action_opnorm": 1.9758521158481948,
+        "inverse_filter_norm": 6.700729775213659e+98,
+        "joint_max_error": 1.9758521158481948,
+        "lie_opnorm": 1.4217791915866692e-15,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 4.149637907893906e-15,
+        "petz_reference_rotation_opnorm": 0.35233290937233763,
+        "probe_descendant_overlap_error": 0.49999994373241263,
+        "probe_gram_opnorm": 0.0,
+        "rank": 1024,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9619237821211185,
+            "overlap_opnorm": 9.62255275460684e-10,
+            "parent_enlargement_encoded_opnorm": 8.012798147448348e-16,
+            "transport_opnorm": 0.19511255109112502
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7180698690587103,
+            "overlap_opnorm": 5.760434888981623e-06,
+            "parent_enlargement_encoded_opnorm": 3.484967587710643e-10,
+            "transport_opnorm": 0.5309386300212889
+          }
+        ],
+        "rapidity_overlap_max": 5.760434888981623e-06,
+        "rapidity_transport_max": 0.5309386300212889,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 0.75
+      },
+      {
+        "N": 1024,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.4060058497098381,
+        "eps_global": 0.4060058497098381,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 5.087805799803549e+24,
+        "joint_max_error": 9.540388648362576,
+        "lie_opnorm": 7.407023238379517,
+        "lie_stretched_diagonal": 7.102029356213588,
+        "method": "sandwich",
+        "nested_opnorm": 9.540388648362576,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.4908421805556329,
+        "probe_gram_opnorm": 0.0,
+        "rank": 1024,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9621441244965807,
+            "overlap_opnorm": 0.01917023622234841,
+            "parent_enlargement_encoded_opnorm": 1.6677216564702552e-15,
+            "transport_opnorm": 0.020008806606327503
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7193799658230746,
+            "overlap_opnorm": 0.15640371137048087,
+            "parent_enlargement_encoded_opnorm": 4.188054299030163e-10,
+            "transport_opnorm": 0.1634210036664667
+          }
+        ],
+        "rapidity_overlap_max": 0.15640371137048087,
+        "rapidity_transport_max": 0.1634210036664667,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 7.102029356213589,
+        "sandwich_analytic_full_lie_norm": 7.407023238379517,
+        "stretched_rotation_error": 0.0,
+        "width": 1.5
+      },
+      {
+        "N": 1024,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 0.4060058497098381,
+        "eps_global": 0.4060058497098381,
+        "eps_low": 0.0,
+        "first_action_opnorm": 1.8603278121444151,
+        "inverse_filter_norm": 5.087805799803549e+24,
+        "joint_max_error": 1.8603278121444151,
+        "lie_opnorm": 1.4217791915866692e-15,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 4.149637907893906e-15,
+        "petz_reference_rotation_opnorm": 0.2794651144906187,
+        "probe_descendant_overlap_error": 0.4908421805556329,
+        "probe_gram_opnorm": 0.0,
+        "rank": 1024,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9621441244965807,
+            "overlap_opnorm": 9.62255275460684e-10,
+            "parent_enlargement_encoded_opnorm": 1.6677216564702552e-15,
+            "transport_opnorm": 0.18397222571947278
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7193799658230746,
+            "overlap_opnorm": 5.760434888981623e-06,
+            "parent_enlargement_encoded_opnorm": 4.188054299030163e-10,
+            "transport_opnorm": 0.5061124362438167
+          }
+        ],
+        "rapidity_overlap_max": 5.760434888981623e-06,
+        "rapidity_transport_max": 0.5061124362438167,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 1.5
+      },
+      {
+        "N": 1024,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 1.460256767879915,
+        "eps_global": 1.460256767879915,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 784063053.1366782,
+        "joint_max_error": 8.216303911267515,
+        "lie_opnorm": 6.481098075185935,
+        "lie_stretched_diagonal": 6.271434388927358,
+        "method": "sandwich",
+        "nested_opnorm": 8.216303911267515,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.3815361206589391,
+        "probe_gram_opnorm": 0.0,
+        "rank": 1024,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9665432491914193,
+            "overlap_opnorm": 0.016872424256852467,
+            "parent_enlargement_encoded_opnorm": 1.475891127697039e-14,
+            "transport_opnorm": 0.017526216174438166
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7464783853752688,
+            "overlap_opnorm": 0.13626925519322103,
+            "parent_enlargement_encoded_opnorm": 2.29208339021095e-09,
+            "transport_opnorm": 0.1449937159270929
+          }
+        ],
+        "rapidity_overlap_max": 0.13626925519322103,
+        "rapidity_transport_max": 0.1449937159270929,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 6.271434388927358,
+        "sandwich_analytic_full_lie_norm": 6.481098075185934,
+        "stretched_rotation_error": 0.0,
+        "width": 2.5
+      },
+      {
+        "N": 1024,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 1.460256767879915,
+        "eps_global": 1.460256767879915,
+        "eps_low": 0.0,
+        "first_action_opnorm": 1.3193343562539617,
+        "inverse_filter_norm": 784063053.1366782,
+        "joint_max_error": 1.460256767879915,
+        "lie_opnorm": 1.4217791915866692e-15,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 4.149637907893906e-15,
+        "petz_reference_rotation_opnorm": 0.13480108871497798,
+        "probe_descendant_overlap_error": 0.3815361206589391,
+        "probe_gram_opnorm": 0.0,
+        "rank": 1024,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9665432491914193,
+            "overlap_opnorm": 9.62255275460684e-10,
+            "parent_enlargement_encoded_opnorm": 1.475891127697039e-14,
+            "transport_opnorm": 0.13183419012388864
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.7464783853752688,
+            "overlap_opnorm": 5.760434888981623e-06,
+            "parent_enlargement_encoded_opnorm": 2.29208339021095e-09,
+            "transport_opnorm": 0.38963653619543304
+          }
+        ],
+        "rapidity_overlap_max": 5.760434888981623e-06,
+        "rapidity_transport_max": 0.38963653619543304,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 2.5
+      },
+      {
+        "N": 1024,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 2.4261226388505337,
+        "eps_global": 2.4261226388505337,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 2980.9579870417283,
+        "joint_max_error": 8.168621281940814,
+        "lie_opnorm": 4.213696307535271,
+        "lie_stretched_diagonal": 4.111340081656451,
+        "method": "sandwich",
+        "nested_opnorm": 8.168621281940814,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.2151085876345385,
+        "probe_gram_opnorm": 0.0,
+        "rank": 1024,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9778752048784136,
+            "overlap_opnorm": 0.01098473367426726,
+            "parent_enlargement_encoded_opnorm": 2.1482445036500713e-13,
+            "transport_opnorm": 0.011726309152277967
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.8187159311219815,
+            "overlap_opnorm": 0.08519451197635888,
+            "parent_enlargement_encoded_opnorm": 1.1554816330461261e-08,
+            "transport_opnorm": 0.1031205202027131
+          }
+        ],
+        "rapidity_overlap_max": 0.08519451197635888,
+        "rapidity_transport_max": 0.1031205202027131,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 4.111340081656451,
+        "sandwich_analytic_full_lie_norm": 4.213696307535271,
+        "stretched_rotation_error": 0.0,
+        "width": 4
+      },
+      {
+        "N": 1024,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 2.4261226388505337,
+        "eps_global": 2.4261226388505337,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.7044733919524224,
+        "inverse_filter_norm": 2980.9579870417283,
+        "joint_max_error": 2.4261226388505337,
+        "lie_opnorm": 1.4217791915866692e-15,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 4.149637907893906e-15,
+        "petz_reference_rotation_opnorm": 0.05596327516000677,
+        "probe_descendant_overlap_error": 0.2151085876345385,
+        "probe_gram_opnorm": 0.0,
+        "rank": 1024,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9778752048784136,
+            "overlap_opnorm": 9.62255275460684e-10,
+            "parent_enlargement_encoded_opnorm": 2.1482445036500713e-13,
+            "transport_opnorm": 0.07267393937273524
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.8187159311219815,
+            "overlap_opnorm": 5.760434888981623e-06,
+            "parent_enlargement_encoded_opnorm": 1.1554816330461261e-08,
+            "transport_opnorm": 0.2559301397208193
+          }
+        ],
+        "rapidity_overlap_max": 5.760434888981623e-06,
+        "rapidity_transport_max": 0.2559301397208193,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 4
+      },
+      {
+        "N": 1024,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 3.529987610338382,
+        "eps_global": 4.779863919318107,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 7.3890560989306495,
+        "joint_max_error": 11.867226594885157,
+        "lie_opnorm": 1.4294531976920137,
+        "lie_stretched_diagonal": 1.399965860249945,
+        "method": "sandwich",
+        "nested_opnorm": 11.867226594885157,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.06559247186857842,
+        "probe_gram_opnorm": 0.0,
+        "rank": 1024,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9922621376573072,
+            "overlap_opnorm": 0.003680349668607766,
+            "parent_enlargement_encoded_opnorm": 1.531621814242737e-11,
+            "transport_opnorm": 0.005116746863999694
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9231578008705861,
+            "overlap_opnorm": 0.024973322778979665,
+            "parent_enlargement_encoded_opnorm": 2.723292363633393e-07,
+            "transport_opnorm": 0.051604781946945975
+          }
+        ],
+        "rapidity_overlap_max": 0.024973322778979665,
+        "rapidity_transport_max": 0.051604781946945975,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 1.399965860249945,
+        "sandwich_analytic_full_lie_norm": 1.4294531976920133,
+        "stretched_rotation_error": 0.0,
+        "width": 8
+      },
+      {
+        "N": 1024,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 3.529987610338382,
+        "eps_global": 4.779863919318107,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.20833197356272362,
+        "inverse_filter_norm": 7.3890560989306495,
+        "joint_max_error": 3.529987610338382,
+        "lie_opnorm": 1.4217791915866692e-15,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 4.149637907893906e-15,
+        "petz_reference_rotation_opnorm": 0.014237842607002513,
+        "probe_descendant_overlap_error": 0.06559247186857842,
+        "probe_gram_opnorm": 0.0,
+        "rank": 1024,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9922621376573072,
+            "overlap_opnorm": 9.62255275460684e-10,
+            "parent_enlargement_encoded_opnorm": 1.531621814242737e-11,
+            "transport_opnorm": 0.02308258281278399
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9231578008705861,
+            "overlap_opnorm": 5.760434888981623e-06,
+            "parent_enlargement_encoded_opnorm": 2.723292363633393e-07,
+            "transport_opnorm": 0.10979690541004704
+          }
+        ],
+        "rapidity_overlap_max": 5.760434888981623e-06,
+        "rapidity_transport_max": 0.10979690541004704,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 8
+      },
+      {
+        "N": 1024,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 3.8769329379053765,
+        "eps_global": 9.704490555402135,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.6487212707001282,
+        "joint_max_error": 5.448034139532363,
+        "lie_opnorm": 0.3886554028874733,
+        "lie_stretched_diagonal": 0.3806808582778771,
+        "method": "sandwich",
+        "nested_opnorm": 5.448034139532363,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.01727272390108109,
+        "probe_gram_opnorm": 0.0,
+        "rank": 1024,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9978580519529404,
+            "overlap_opnorm": 0.0009884641401762817,
+            "parent_enlargement_encoded_opnorm": 5.7066957019948453e-11,
+            "transport_opnorm": 0.0017206222233438052
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9756167421735242,
+            "overlap_opnorm": 0.006021522715034636,
+            "parent_enlargement_encoded_opnorm": 9.896631703014758e-07,
+            "transport_opnorm": 0.01919656642085365
+          }
+        ],
+        "rapidity_overlap_max": 0.006021522715034636,
+        "rapidity_transport_max": 0.01919656642085365,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 0.3806808582778771,
+        "sandwich_analytic_full_lie_norm": 0.38865540288747324,
+        "stretched_rotation_error": 0.0,
+        "width": 16
+      },
+      {
+        "N": 1024,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 3.8769329379053765,
+        "eps_global": 9.704490555402135,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0544186534434534,
+        "inverse_filter_norm": 1.6487212707001282,
+        "joint_max_error": 3.8769329379053765,
+        "lie_opnorm": 1.4217791915866692e-15,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 4.149637907893906e-15,
+        "petz_reference_rotation_opnorm": 0.003570362316217452,
+        "probe_descendant_overlap_error": 0.01727272390108109,
+        "probe_gram_opnorm": 0.0,
+        "rank": 1024,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9978580519529404,
+            "overlap_opnorm": 9.62255275460684e-10,
+            "parent_enlargement_encoded_opnorm": 5.7066957019948453e-11,
+            "transport_opnorm": 0.0062818716730173065
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9756167421735242,
+            "overlap_opnorm": 5.760434888981623e-06,
+            "parent_enlargement_encoded_opnorm": 9.896631703014758e-07,
+            "transport_opnorm": 0.03634291157562988
+          }
+        ],
+        "rapidity_overlap_max": 5.760434888981623e-06,
+        "rapidity_transport_max": 0.03634291157562988,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": 16
+      },
+      {
+        "N": 1024,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 4.0,
+        "eps_global": 16.0,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0,
+        "joint_max_error": 4.0,
+        "lie_opnorm": 1.4217791915866692e-15,
+        "lie_stretched_diagonal": 0.0,
+        "method": "sandwich",
+        "nested_opnorm": 4.149637907893906e-15,
+        "petz_reference_rotation_opnorm": null,
+        "probe_descendant_overlap_error": 0.0,
+        "probe_gram_opnorm": 0.0,
+        "rank": 1024,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9999999338720513,
+            "overlap_opnorm": 9.62255275460684e-10,
+            "parent_enlargement_encoded_opnorm": 8.853335610040114e-11,
+            "transport_opnorm": 1.8426231261271366e-05
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9996582573751257,
+            "overlap_opnorm": 5.760434888981623e-06,
+            "parent_enlargement_encoded_opnorm": 1.5314284933363134e-06,
+            "transport_opnorm": 0.004004460954782415
+          }
+        ],
+        "rapidity_overlap_max": 5.760434888981623e-06,
+        "rapidity_transport_max": 0.004004460954782415,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": 0.0,
+        "sandwich_analytic_full_lie_norm": 0.0,
+        "stretched_rotation_error": 0.0,
+        "width": "flat"
+      },
+      {
+        "N": 1024,
+        "admitted_space_gram_opnorm": 0.0,
+        "eps_edge": 4.0,
+        "eps_global": 16.0,
+        "eps_low": 0.0,
+        "first_action_opnorm": 0.0,
+        "inverse_filter_norm": 1.0,
+        "joint_max_error": 4.0,
+        "lie_opnorm": 1.4217791915866692e-15,
+        "lie_stretched_diagonal": 0.0,
+        "method": "success_Petz",
+        "nested_opnorm": 4.149637907893906e-15,
+        "petz_reference_rotation_opnorm": 3.2499136879890877e-16,
+        "probe_descendant_overlap_error": 0.0,
+        "probe_gram_opnorm": 0.0,
+        "rank": 1024,
+        "rapidity": [
+          {
+            "eta": 0.1,
+            "min_encoded_success_on_probe_span": 0.9999999338720513,
+            "overlap_opnorm": 9.62255275460684e-10,
+            "parent_enlargement_encoded_opnorm": 8.853335610040114e-11,
+            "transport_opnorm": 1.8426231261271366e-05
+          },
+          {
+            "eta": 0.3,
+            "min_encoded_success_on_probe_span": 0.9996582573751257,
+            "overlap_opnorm": 5.760434888981623e-06,
+            "parent_enlargement_encoded_opnorm": 1.5314284933363134e-06,
+            "transport_opnorm": 0.004004460954782415
+          }
+        ],
+        "rapidity_overlap_max": 5.760434888981623e-06,
+        "rapidity_transport_max": 0.004004460954782415,
+        "sample_pareto_nondominated": true,
+        "sandwich_analytic_diagonal": null,
+        "sandwich_analytic_full_lie_norm": null,
+        "stretched_rotation_error": 0.0,
+        "width": "flat"
+      }
+    ],
+    "sandwich_scope_verified": true
+  },
+  "corridor": {
+    "free_retained_model_dc_over_c": 0,
+    "global_status": "LINK1-CONDITIONAL",
+    "matched_dispersive_functionals_available": false,
+    "observational_benchmarks": {
+      "Fermi_LAT": {
+        "energy_GeV": 30,
+        "linear_EQG_GeV": 9.272e+19,
+        "linear_abs_dc_over_c": 3.2355478861087144e-19,
+        "quadratic_EQG_GeV": 130000000000.0,
+        "quadratic_abs_dc_over_c": 7.988165680473373e-20
+      },
+      "LHAASO": {
+        "energy_GeV": 7000,
+        "linear_EQG_GeV": 1.1e+20,
+        "linear_abs_dc_over_c": 6.363636363636364e-17,
+        "quadratic_EQG_GeV": 720000000000.0,
+        "quadratic_abs_dc_over_c": 1.4178240740740742e-16
+      }
+    },
+    "pins": {
+      "A1c": {
+        "path": "exploratory/wave25_A1c_wgc_matrix_cert/wave25_handoff.json",
+        "sha256": "1dbeaafe758468649cf0e6e56ede25d84ed719f48401b9708faa235bc2898fe0"
+      },
+      "A2d": {
+        "path": "exploratory/wave25_A2d_hh_flatspace_b4_corridor/wave25_handoff.json",
+        "sha256": "dcc37b5b4dedc537646a62c2f1b878b6b08362d8c3df74d77749525856dff2e8"
+      },
+      "A3g": {
+        "path": "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/a3g_handoff.json",
+        "sha256": "eeb8c9ba8d9a85f1f2a26f9d511159064b34d0b546a5537c8a731c74f6789088"
+      },
+      "A5": {
+        "path": "exploratory/wave25_A5_common_cross_channel_cert/wave25_handoff.json",
+        "sha256": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623"
+      }
+    },
+    "pins_verified": true,
+    "rows": {
+      "1e-10": {
+        "A1c_physical_b_exact_GeV_inverse": "10830543678773542002947353091174127828756086926639139598743463/2993155353253689176481146537402947624255349848014848",
+        "A2d_raw_Mb": 2991706,
+        "A3g_raw_Mb": 7803746,
+        "A5_physical_b_display_floor_GeV_inverse": "4.420097e+08",
+        "A5_physical_b_exact_GeV_inverse": "410666392061000/929089"
+      },
+      "1e-6": {
+        "A1c_physical_b_exact_GeV_inverse": "11946853894822936001759885823170322951499855081231263699460079/1532495540865888858358347027150309183618739122183602176",
+        "A2d_raw_Mb": 6444,
+        "A3g_raw_Mb": 16811,
+        "A5_physical_b_display_floor_GeV_inverse": "9.487086e+05",
+        "A5_physical_b_exact_GeV_inverse": "1385111736000/1459997"
+      },
+      "H0_over_me": {
+        "A1c_physical_b_exact_GeV_inverse": "6349235539246058515234109179958717938051955189057511735255251/162259276829213363391578010288128",
+        "A2d_raw_Mb": 32352662580064876080291995,
+        "A3g_raw_Mb": 84390605673628285723165963,
+        "A5_physical_b_display_floor_GeV_inverse": "4.779976e+27",
+        "A5_physical_b_exact_GeV_inverse": "48851261482659745863842624294841000/10219979"
+      }
+    },
+    "soft_boost_physical_dispersion_map_available": false,
+    "stipulated_diagonal_counterexample_secant_shifts": [
+      "3/800",
+      "3/400",
+      "11/800"
+    ]
+  },
+  "entropy": {
+    "constant_area_generic_jump_impossible": true,
+    "controls_verified": true,
+    "fixed_baseline_loop_KL_sum_arb_nats": "[1.09861228866810969139524523692 +/- 2.53e-30]",
+    "interface_scope": {
+      "W33A_cardinality_law_tested": true,
+      "W34A_frozen_GSL_monotonicity_tested_conditionally": true,
+      "local_cutoff_fixed_is_algebraically_allowed_under_global_local_decoupling": true,
+      "microscopic_stress_to_geometry_map_derived": false,
+      "positive_entropy_jump_decreases_fixed_cutoff_global_cardinality": true
+    },
+    "moving_screen_example": {
+      "area_baseline_nats": 4.852030263919617,
+      "fixed_cardinality_cutoff_ratio": 1.0137589768644668,
+      "fixed_cutoff_cardinality_ratio": 0.9468063201782759,
+      "lambda_ratio": 1.0277072631732906,
+      "q": "1/2"
+    },
+    "noncommuting_path": {
+      "endpoint_area_arb_nats": "[0.1458396139191208995562022 +/- 1.33e-26]",
+      "endpoint_commutator_Frobenius": 0.1767766952966369,
+      "modular_integral_nats": 0.14583961391912095
+    },
+    "rows": [
+      {
+        "integrated_running_modular_area_nats": 0.32854348591234905,
+        "linear_Sgen_delta_nats": -0.12255368178707848,
+        "linear_area_delta_nats": 0.20598980412527057,
+        "matter_entropy_delta_nats": -0.32854348591234905,
+        "nonlinear_Sgen_delta_ball": "[+/- 7.06e-58]",
+        "nonlinear_area_delta_nats": 0.32854348591234905,
+        "q": "1/16",
+        "relative_entropy_arb": "[0.12255368178707848235374763198320 +/- 2.23e-33]",
+        "relative_entropy_nats": 0.12255368178707848,
+        "stress_delta_units": -0.1875
+      },
+      {
+        "integrated_running_modular_area_nats": 0.18556498336237157,
+        "linear_Sgen_delta_nats": -0.04823844727885785,
+        "linear_area_delta_nats": 0.13732653608351372,
+        "matter_entropy_delta_nats": -0.18556498336237157,
+        "nonlinear_Sgen_delta_ball": "[+/- 9.76e-58]",
+        "nonlinear_area_delta_nats": 0.18556498336237157,
+        "q": "1/8",
+        "relative_entropy_arb": "[0.048238447278857852579111946747396 +/- 2.97e-34]",
+        "relative_entropy_nats": 0.04823844727885785,
+        "stress_delta_units": -0.125
+      },
+      {
+        "integrated_running_modular_area_nats": -0.0,
+        "linear_Sgen_delta_nats": 0.0,
+        "linear_area_delta_nats": 0.0,
+        "matter_entropy_delta_nats": 0.0,
+        "nonlinear_Sgen_delta_ball": "[+/- 6.97e-58]",
+        "nonlinear_area_delta_nats": 0.0,
+        "q": "1/4",
+        "relative_entropy_arb": "0",
+        "relative_entropy_nats": 0.0,
+        "stress_delta_units": 0.0
+      },
+      {
+        "integrated_running_modular_area_nats": -0.09922809353917371,
+        "linear_Sgen_delta_nats": -0.03809844254434,
+        "linear_area_delta_nats": -0.13732653608351372,
+        "matter_entropy_delta_nats": 0.09922809353917371,
+        "nonlinear_Sgen_delta_ball": "[+/- 9.41e-58]",
+        "nonlinear_area_delta_nats": -0.09922809353917371,
+        "q": "3/8",
+        "relative_entropy_arb": "[0.038098442544340001859431152577559 +/- 2.81e-34]",
+        "relative_entropy_nats": 0.03809844254434,
+        "stress_delta_units": 0.125
+      },
+      {
+        "integrated_running_modular_area_nats": -0.13081203594113697,
+        "linear_Sgen_delta_nats": -0.14384103622589045,
+        "linear_area_delta_nats": -0.27465307216702745,
+        "matter_entropy_delta_nats": 0.13081203594113697,
+        "nonlinear_Sgen_delta_ball": "[+/- 9.56e-58]",
+        "nonlinear_area_delta_nats": -0.13081203594113697,
+        "q": "1/2",
+        "relative_entropy_arb": "[0.14384103622589046371960950299691 +/- 3.72e-33]",
+        "relative_entropy_nats": 0.14384103622589045,
+        "stress_delta_units": 0.25
+      },
+      {
+        "integrated_running_modular_area_nats": -0.0992280935391737,
+        "linear_Sgen_delta_nats": -0.3127515147113674,
+        "linear_area_delta_nats": -0.41197960825054114,
+        "matter_entropy_delta_nats": 0.09922809353917371,
+        "nonlinear_Sgen_delta_ball": "[+/- 1.32e-57]",
+        "nonlinear_area_delta_nats": -0.09922809353917371,
+        "q": "5/8",
+        "relative_entropy_arb": "[0.31275151471136742470824246180819 +/- 7.07e-34]",
+        "relative_entropy_nats": 0.3127515147113674,
+        "stress_delta_units": 0.375
+      },
+      {
+        "integrated_running_modular_area_nats": 8.323871427302932e-18,
+        "linear_Sgen_delta_nats": -0.5493061443340549,
+        "linear_area_delta_nats": -0.5493061443340549,
+        "matter_entropy_delta_nats": 0.0,
+        "nonlinear_Sgen_delta_ball": "[+/- 1.36e-57]",
+        "nonlinear_area_delta_nats": 0.0,
+        "q": "3/4",
+        "relative_entropy_arb": "[0.54930614433405484569762261846126 +/- 2.86e-33]",
+        "relative_entropy_nats": 0.5493061443340549,
+        "stress_delta_units": 0.5
+      },
+      {
+        "integrated_running_modular_area_nats": 0.18556498336237184,
+        "linear_Sgen_delta_nats": -0.8721976637799401,
+        "linear_area_delta_nats": -0.6866326804175685,
+        "matter_entropy_delta_nats": -0.18556498336237157,
+        "nonlinear_Sgen_delta_ball": "[+/- 1.83e-57]",
+        "nonlinear_area_delta_nats": 0.18556498336237157,
+        "q": "7/8",
+        "relative_entropy_arb": "[0.87219766377994012112554587443929 +/- 1.80e-35]",
+        "relative_entropy_nats": 0.8721976637799401,
+        "stress_delta_units": 0.625
+      },
+      {
+        "integrated_running_modular_area_nats": 0.3285434859123496,
+        "linear_Sgen_delta_nats": -1.0838394343716744,
+        "linear_area_delta_nats": -0.7552959484593255,
+        "matter_entropy_delta_nats": -0.32854348591234905,
+        "nonlinear_Sgen_delta_ball": "[+/- 1.80e-57]",
+        "nonlinear_area_delta_nats": 0.32854348591234905,
+        "q": "15/16",
+        "relative_entropy_arb": "[1.0838394343716744623245872142904 +/- 7.77e-33]",
+        "relative_entropy_nats": 1.0838394343716744,
+        "stress_delta_units": 0.6875
+      }
+    ],
+    "same_stress_coherent_entropy_gap_arb_nats": "[0.145839613919120899556202213288 +/- 2.39e-31]",
+    "same_stress_coherent_entropy_gap_nats": 0.1458396139191209
+  },
+  "lean": {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "imports": [
+      "Init"
+    ],
+    "live_mutations_rejected": [
+      "underestimate_energy_penalty",
+      "reverse_ceiling_penalty",
+      "erase_hard_gap",
+      "alter_flat_coefficient",
+      "allow_large_defect",
+      "overstate_Bell_deficit",
+      "flip_cocycle_sign",
+      "drop_entropy_distinction"
+    ],
+    "proved": [
+      "softFloor",
+      "stabilityFloor",
+      "hardWitnessFloor",
+      "flatEndpoint",
+      "noJointSmallErrors",
+      "bellDeficit",
+      "areaPotentialCocycle",
+      "sameStressObstruction",
+      "fixedAreaResidual"
+    ],
+    "verified": true,
+    "version": "4.36.0"
+  },
+  "provenance": {
+    "baseline": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+    "dependencies": {
+      "matplotlib": "3.10.6",
+      "numpy": "2.3.3",
+      "pillow": "11.3.0",
+      "python-flint": "0.9.0",
+      "scipy": "1.16.2",
+      "sympy": "1.14.0"
+    },
+    "local_only": true,
+    "pinned_spin2": {
+      "paper2/verification/fuzzy_scaling_resolution.py": "2d05f4b80491c41b9a7caa8cddfe5da72e575d8d191118bb65ee6264b5bf56ea",
+      "paper2/verification/projection_and_constraint_defects.py": "4cf44e41162895cf7cfb631ada0179efb670cd1d007eadadf372ee2dfa4478f5"
+    },
+    "quarantine_ancestry_exit": {
+      "417c8bef2b3726c30a28f50eb7ae417347029945": 1,
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8": 1,
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9": 1
+    },
+    "remote_spend_usd": 0,
+    "task0_commit": "dfe99f379757c24d5d6d53c3d3fdbfcd8da3f4b3",
+    "task0_diff_bytes": 0,
+    "task0_sha256": {
+      "design_gate.json": "48d1929d2b5cb11c65d607407a2d9bd1d37f511424d625438b79e1b204e930e7",
+      "test_gate.py": "d48d309c66ec82e846e86b0d9a07524fb5a52867a750b3cfaa61d28a1ca10207",
+      "verdict.py": "6d9649b5731dfc05d27859ac7adb06d0f914e20611365f5182e6f9fcfcad6f13"
+    },
+    "tracked_cloud_runs": 0
+  },
+  "qpr": {
+    "bell_control": {
+      "achieving_acceptances": [
+        0.7499999999999999,
+        0.75
+      ],
+      "minimax_Bell_acceptance_deficit": 0.25,
+      "pair_L1_spectral": 0.0,
+      "single_triple_marginal_error": 2.220446049250313e-16,
+      "sum_projector_top_eigenvalue": 1.4999999999999996
+    },
+    "controls_verified": true,
+    "dimensions": {
+      "ambient": 128,
+      "each_diamond": 16,
+      "each_pair": 4,
+      "triple": 2
+    },
+    "geometry": {
+      "half_duration": 2,
+      "membership_by_atom": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "metric_area_assignment_derived": false,
+      "minkowski_dimensions": "2+1",
+      "region_atoms_spatial_witnesses": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "slice_time": 0,
+      "spatial_centers": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "pentagon": {
+      "four_sigma_paths": {
+        "0": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "2": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ]
+      },
+      "fusion_label_tuples": 81,
+      "nonempty_total_charge_sectors": 106
+    },
+    "rows": [
+      {
+        "closed": {
+          "direct_vs_sewn_triple_trace_norm": 1.1527756336890508e-16,
+          "pair_L1_spectral_by_12_23_13": [
+            6.452659753501762e-17,
+            2.648257250579213e-16,
+            3.39982333151098e-16
+          ],
+          "pair_max_L1_spectral": 3.39982333151098e-16,
+          "pair_max_trace_norm_after_pullback": 4.196405061128342e-16,
+          "triple_max_L1_spectral": 4.485981879015888e-16
+        },
+        "g": 0,
+        "global_pair_12_entropy_nats": 7.982715887909382e-16,
+        "otoc_all_to_all": 0.0,
+        "otoc_chain": 0.0,
+        "shared": {
+          "direct_vs_sewn_triple_trace_norm": 3.056265732929336e-16,
+          "pair_L1_spectral_by_12_23_13": [
+            3.854321927712747e-16,
+            4.0932155424404675e-16,
+            1.5100436504061905e-15
+          ],
+          "pair_max_L1_spectral": 1.5100436504061905e-15,
+          "pair_max_trace_norm_after_pullback": 6.589528423538893e-16,
+          "triple_max_L1_spectral": 3.9438512761325427e-16
+        }
+      },
+      {
+        "closed": {
+          "direct_vs_sewn_triple_trace_norm": 1.576213700060856e-16,
+          "pair_L1_spectral_by_12_23_13": [
+            0.0024951157373956827,
+            0.008467286860012559,
+            0.00281022006924416
+          ],
+          "pair_max_L1_spectral": 0.008467286860012559,
+          "pair_max_trace_norm_after_pullback": 0.11412138472770583,
+          "triple_max_L1_spectral": 0.0023043597670778454
+        },
+        "g": 0.1,
+        "global_pair_12_entropy_nats": 0.06395275094178383,
+        "otoc_all_to_all": 0.00531677458196599,
+        "otoc_chain": 1.4173158200873682e-20,
+        "shared": {
+          "direct_vs_sewn_triple_trace_norm": 3.0444273447339114e-16,
+          "pair_L1_spectral_by_12_23_13": [
+            4.1474798855717365e-16,
+            3.052842267176059e-16,
+            1.4907102245317883e-16
+          ],
+          "pair_max_L1_spectral": 4.1474798855717365e-16,
+          "pair_max_trace_norm_after_pullback": 9.793597440252094e-16,
+          "triple_max_L1_spectral": 6.774095173689432e-16
+        }
+      },
+      {
+        "closed": {
+          "direct_vs_sewn_triple_trace_norm": 2.3592239273284576e-16,
+          "pair_L1_spectral_by_12_23_13": [
+            0.014341300356096131,
+            0.04196726095237603,
+            0.023457913936551986
+          ],
+          "pair_max_L1_spectral": 0.04196726095237603,
+          "pair_max_trace_norm_after_pullback": 0.273425949324775,
+          "triple_max_L1_spectral": 0.011536212009625374
+        },
+        "g": 0.25,
+        "global_pair_12_entropy_nats": 0.2648833072307868,
+        "otoc_all_to_all": 0.03278522380681237,
+        "otoc_chain": 8.398747697457862e-16,
+        "shared": {
+          "direct_vs_sewn_triple_trace_norm": 4.440892098500626e-16,
+          "pair_L1_spectral_by_12_23_13": [
+            7.528699885739343e-16,
+            7.745540320236444e-16,
+            1.1462185367516753e-15
+          ],
+          "pair_max_L1_spectral": 1.1462185367516753e-15,
+          "pair_max_trace_norm_after_pullback": 7.541472833559495e-16,
+          "triple_max_L1_spectral": 2.636779683484747e-16
+        }
+      },
+      {
+        "closed": {
+          "direct_vs_sewn_triple_trace_norm": 6.206335383118183e-17,
+          "pair_L1_spectral_by_12_23_13": [
+            0.05075846687959344,
+            0.10433399894491935,
+            0.14821440109730413
+          ],
+          "pair_max_L1_spectral": 0.14821440109730413,
+          "pair_max_trace_norm_after_pullback": 0.5085873746631778,
+          "triple_max_L1_spectral": 0.06793982115344382
+        },
+        "g": 0.5,
+        "global_pair_12_entropy_nats": 0.6495904981028364,
+        "otoc_all_to_all": 0.12581273674073823,
+        "otoc_chain": 3.3692158710335253e-12,
+        "shared": {
+          "direct_vs_sewn_triple_trace_norm": 4.440892098500626e-16,
+          "pair_L1_spectral_by_12_23_13": [
+            2.5153490401663703e-16,
+            2.8275992658421956e-16,
+            7.112366251504909e-17
+          ],
+          "pair_max_L1_spectral": 2.8275992658421956e-16,
+          "pair_max_trace_norm_after_pullback": 7.897674080628202e-16,
+          "triple_max_L1_spectral": 2.498001805406602e-16
+        }
+      },
+      {
+        "closed": {
+          "direct_vs_sewn_triple_trace_norm": 1.7772239894833365e-16,
+          "pair_L1_spectral_by_12_23_13": [
+            0.22104404816866807,
+            0.41500893143450424,
+            0.1314191132477291
+          ],
+          "pair_max_L1_spectral": 0.41500893143450424,
+          "pair_max_trace_norm_after_pullback": 0.9929177087462833,
+          "triple_max_L1_spectral": 0.17685529291695312
+        },
+        "g": 1,
+        "global_pair_12_entropy_nats": 1.144633050188651,
+        "otoc_all_to_all": 0.43464200991789465,
+        "otoc_chain": 1.2695503641778769e-08,
+        "shared": {
+          "direct_vs_sewn_triple_trace_norm": 2.7755575615628914e-16,
+          "pair_L1_spectral_by_12_23_13": [
+            2.914335439641036e-16,
+            2.220446049250313e-16,
+            3.3306690738754696e-16
+          ],
+          "pair_max_L1_spectral": 3.3306690738754696e-16,
+          "pair_max_trace_norm_after_pullback": 6.031333169834639e-16,
+          "triple_max_L1_spectral": 4.440892098500626e-16
+        }
+      },
+      {
+        "closed": {
+          "direct_vs_sewn_triple_trace_norm": 1.777223989483336e-16,
+          "pair_L1_spectral_by_12_23_13": [
+            0.4460752631192685,
+            0.10093816493047257,
+            0.44317391796649214
+          ],
+          "pair_max_L1_spectral": 0.4460752631192685,
+          "pair_max_trace_norm_after_pullback": 1.4017298979686914,
+          "triple_max_L1_spectral": 0.3451466143049993
+        },
+        "g": 2,
+        "global_pair_12_entropy_nats": 1.1957106497497743,
+        "otoc_all_to_all": 0.830069768713608,
+        "otoc_chain": 3.716979183348122e-05,
+        "shared": {
+          "direct_vs_sewn_triple_trace_norm": 2.1759881554888078e-16,
+          "pair_L1_spectral_by_12_23_13": [
+            2.220446049250313e-16,
+            1.942890293094024e-16,
+            7.494005416219807e-16
+          ],
+          "pair_max_L1_spectral": 7.494005416219807e-16,
+          "pair_max_trace_norm_after_pullback": 5.249522954280416e-16,
+          "triple_max_L1_spectral": 3.885780586188048e-16
+        }
+      },
+      {
+        "closed": {
+          "direct_vs_sewn_triple_trace_norm": 1.1188630228279524e-16,
+          "pair_L1_spectral_by_12_23_13": [
+            0.547038446455047,
+            0.06399505829138112,
+            0.13221814309160004
+          ],
+          "pair_max_L1_spectral": 0.547038446455047,
+          "pair_max_trace_norm_after_pullback": 1.4465530246055618,
+          "triple_max_L1_spectral": 0.37736540377120187
+        },
+        "g": 4,
+        "global_pair_12_entropy_nats": 1.3117188092649457,
+        "otoc_all_to_all": 0.9471527820217647,
+        "otoc_chain": 0.03877081664806898,
+        "shared": {
+          "direct_vs_sewn_triple_trace_norm": 2.2204460492503126e-16,
+          "pair_L1_spectral_by_12_23_13": [
+            1.942890293094024e-16,
+            5.551115123125783e-16,
+            3.3306690738754696e-16
+          ],
+          "pair_max_L1_spectral": 5.551115123125783e-16,
+          "pair_max_trace_norm_after_pullback": 4.996003610813204e-16,
+          "triple_max_L1_spectral": 2.7755575615628914e-16
+        }
+      }
+    ]
+  }
+}

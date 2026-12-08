@@ -1,0 +1,76 @@
+{
+  "checks": {
+    "ewsb_tree_and_mass_threshold_response_quantified": true,
+    "qcd_chiral_condensate_response_quantified": true,
+    "two_loop_lambda_phi4_and_top_yukawa_audited": true,
+    "w31_a_unimodular_pretuning_comparison_quantified": true
+  },
+  "execution_ok": true,
+  "mpmath_dps": 120,
+  "phase_transition_audit": {
+    "branchA_fixed_N_SGH_obs": {
+      "bosonic_delta_pos_dS_saddle_survives_EWSB": false,
+      "r1b_EW_125p13_overshoot_dex": 26.748786535106685,
+      "r1b_EW_125p25_overshoot_dex": 26.749202825080474,
+      "r1b_EW_125p25_rho_eff_GeV4": "1.411945884572798e-20",
+      "r1b_QCD_bag_overshoot_dex": 21.313706748391034,
+      "r1b_QCD_bag_rho_eff_GeV4": "5.17990715162894e-26",
+      "r1b_QCD_chiral_overshoot_dex": 20.821169756614413,
+      "still_requires_pretuning_on_branchA": true
+    },
+    "branchB_fixed_N_14TeV": {
+      "N_lhc": "1.601753298171598e+183",
+      "branchB_genuinely_suppresses_ew_qcd_latent_heat": true,
+      "qcd_confinement_dof_jump": 23,
+      "r1b_T_broken_14TeV": "-59.99716524104965",
+      "r1b_T_relative_threshold_shift": "-4.724598250585962e-5",
+      "r1b_T_unbroken_14TeV": -60.0,
+      "r1b_frac_shift_ew_full_with_thresholds": "2.365584935584156e-5",
+      "r1b_frac_shift_ew_tree_at_GUT_1e16GeV": "1.25152809985614e-55",
+      "r1b_frac_shift_ew_tree_only": "3.257984310477096e-8",
+      "r1b_frac_shift_qcd_tree_only": "4.38487106917808e-19",
+      "r1b_rho_bare_post_ew_GeV4": "-1824455012197099.0",
+      "r3_light_T_broken_14TeV": "1.002834758950352",
+      "r3_light_frac_shift_ew_full_with_thresholds": "-0.001418328345726086",
+      "r3_light_frac_shift_ew_tree_only": "-1.949170863871878e-6"
+    },
+    "w31a_unimodular_pretuning_reference_dex": {
+      "EW_1loop_top_CW_dex": 53.82594749626921,
+      "EW_tree_125p13_dex": 54.67366432926905,
+      "EW_tree_125p25_dex": 54.67449690921663,
+      "QCD_bag_dex": 43.80350475583775,
+      "QCD_chiral_dex": 42.81843077228451
+    }
+  },
+  "scoped_obstruction_proven": true,
+  "status": "PARTIAL_BRANCH_B_SUPPRESSES_EW_QCD_LATENT_HEAT_BUT_BRANCH_A_FAILS_AND_2LOOP_HIGGS_DIVERGES_ON_BRANCH_B",
+  "sympy_algebra": {
+    "master_quadratic_residual_zero": true,
+    "phase_transition_elasticity_large_N": "1/2",
+    "phase_transition_elasticity_small_N": "1",
+    "recovers_2611_eq110_at_NG": true,
+    "two_loop_bubble_deriv_limit_x0": "0",
+    "two_loop_bubble_deriv_limit_xinf": "0",
+    "two_loop_bubble_fixed_N_exact": true,
+    "two_loop_bubble_scale_deriv_exact": true
+  },
+  "toe_clear": false,
+  "two_loop_stability_audit": {
+    "branchA_onshell_Higgs_mH_over_Ltilde_eq": "13253946308330.96",
+    "branchA_onshell_Higgs_outside_momentum_ball": true,
+    "two_loop_bubble_max_delta_T": "0.0002012811391717887",
+    "two_loop_bubble_peak_h": "0.1230684057111537",
+    "two_loop_bubble_peak_x": "5.265579809201111",
+    "two_loop_cc_remains_bounded_at_fixed_N": true,
+    "two_loop_higgs_dMH2_over_mH2": {
+      "BranchA_9p44meV": "1.166083193967945e-55",
+      "BranchB_14TeV": "753.2643144358698",
+      "BranchB_GUT_1e16GeV": "2.770480342831357e+27"
+    },
+    "two_loop_pert_params": {
+      "3_lam_over_16pi2": "0.002453283659709584",
+      "Nc_CF_gs2_over_16pi2": "0.03437746770784939",
+      "Nc_yt2_over_16pi2": "0.01866446159689733"
+    }
+  }
+}

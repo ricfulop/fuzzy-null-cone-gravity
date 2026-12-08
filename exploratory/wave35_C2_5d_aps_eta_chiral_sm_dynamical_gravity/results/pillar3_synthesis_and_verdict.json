@@ -1,0 +1,105 @@
+{
+  "pillar": "P3_waves32_34_option2_vs_option3_synthesis",
+  "predecessor_cross_audit": [
+    {
+      "track": "W31-AB",
+      "verdict": "SCOPED_OBSTRUCTION_CROSS_AXIS_AB",
+      "option2_impact": "OBSTRUCTED",
+      "key_theorem_or_obstruction": "0/28 survivors across CC-sequestered string inversion and local unimodular ASQG; local quadratic gravity C^2 spin-2 ghost (residue -1, tree g_2 = -2/(m_2^2 M_P^2)) breaches Wave 25 A1c pure-g2 slope -3243/125 for M/m_2 > 3.6017; audited nonlocal form factors fail Kallen-Lehmann positivity, physical-sheet analyticity, or UHP Regge growth.",
+      "cross_check_with_w35c2": "W35-C2 Pillar 2 independently reproduces the exact Stelle C^2 ghost residue -1 and A1c ratio M/M_2 > 3.601666 triggered automatically by the 48-Weyl+12-V+4-S chiral SM c_Weyl = 73/30 running and resummed physical-sheet poles."
+    },
+    {
+      "track": "W31-B2",
+      "verdict": "SCOPED_OBSTRUCTION_4D_TWISTOR_CELESTIAL",
+      "option2_impact": "OBSTRUCTED",
+      "key_theorem_or_obstruction": "Witten-Berkovits twistor strings yield conformal supergravity with alpha C^2 double-pole spin-2 dipole (or ghost with positive Einstein term); Skinner N=8 Einstein supergravity lacks 3-gen chiral SM; fourth-order scalar lacks positive spectral representation.",
+      "cross_check_with_w35c2": "W35-C2 Pillar 2 proves an exact fermion-vector G_ind^{-1} cancellation (48*(1/6) + 12*(-2/3) = 0) so at conformal Higgs coupling xi = 1/6 the induced 48-Weyl SM gravitational action degenerates identically to pure C^2 dipole gravity (M_{P,ind}^2 = 0), matching W31-B2's dipole obstruction."
+    },
+    {
+      "track": "W32-N6",
+      "verdict": "HOLD_EXACT_OPEN_GAP",
+      "option2_impact": "UNCLOSED_OPEN_GAP",
+      "key_theorem_or_obstruction": "L1-OPEN-03 remains open: no certified finite-resolution map from IR-finite dressed scattering or 4D gravity EEC observables to crossed complex amplitudes and unweighted inelastic Gram matrices at fixed G_N M_P^2 = 1/(8 pi).",
+      "cross_check_with_w35c2": "Prevents claiming Link-1 or IR-finite S-matrix closure for any standalone 4D chiral SM + gravity wall without an explicit UV-complete gravitational scattering host."
+    },
+    {
+      "track": "W34-A",
+      "verdict": "SCOPED_OBSTRUCTION_DECOUPLED_CARDINAL",
+      "option2_impact": "OBSTRUCTED",
+      "key_theorem_or_obstruction": "Exact Non-Isometric Compression-Screening Tradeoff Theorem: compressing N_eff -> N_fund <= S_GH,obs with physical eta_RG <= 1 collapses EW/QCD vacuum-energy screening back to +26.75 to +26.90 dex EW overshoot; eta_RG >= 1.05e53 triggers catastrophic UV-cutoff drift; keeping uncompressed trace causes Null-State Gravitation Paradox.",
+      "cross_check_with_w35c2": "Closes the non-isometric cardinality escape from W35-C2 Pillar 2's quartic vacuum-energy shift Delta rho_Lambda = -(17/(16 pi^2)) Lambda_SMG^4 (+62.22 dex at 14 TeV, +107.70 dex at W34-C SMG floor, +119.18 dex at M_P) with wrong AdS sign str[a_0] = -68."
+    },
+    {
+      "track": "W34-B",
+      "verdict": "SCOPED_OBSTRUCTION_SOFT_CODE_TRADEOFF",
+      "option2_impact": "OBSTRUCTED",
+      "key_theorem_or_obstruction": "Soft Gaussian-taper spin-2 codes cannot simultaneously send descendant energy-intertwining error eps_desc = max(3 r^{9/2}, 4 r^8) and boost-commutator defect d = 2(1-r^9) + (36/7)(1-r^{16}) to zero; finite-entropy running modular response cannot be represented by a scalar stress expectation.",
+      "cross_check_with_w35c2": "Independently obstructs finite-H Lorentz/boost gravitational kinematics on the exact finite-H Hilbert space where W35-C2 Pillar 1 already proves lim_{delta->0} eta_delta(H_5^{finite}) in Z destroys the continuous curved 4D chiral phase."
+    },
+    {
+      "track": "W34-C",
+      "verdict": "HOLD_EXACT_OPEN_GAP",
+      "option2_impact": "OPEN_PREDECESSOR_NOW_AUDITED_BY_W35C2",
+      "key_theorem_or_obstruction": "3-gen SM with nu_R = 3 cancels Spin and Spin^c 3(B-L) lepton-triality Dai-Freed anomalies across all 4 SM quotients in fixed continuum background (conditional single-operator proton floor Lambda_SMG >= 3.29e15 GeV), leaving coupled slab gauge dynamics and dynamical 4D spin geometry open.",
+      "cross_check_with_w35c2": "W35-C2 closes the dynamical-gravity side of W34-C's open list: continuum 48-Weyl chiral SM is 100% anomaly-free and bulk-metric-extension-independent on fixed curved Spin/Spin^c backgrounds (Option 3 viable in continuum), whereas coupling directly to dynamical 4D gravity or truncating to finite-H hits four independent exact obstructions (Option 2 obstructed)."
+    }
+  ],
+  "option2_standalone_4d_toe_matrix": {
+    "p1_finite_H_continuum_phase_closed": false,
+    "p2_ghost_free_tachyon_free_standalone_gravity": false,
+    "p2_cc_vacuum_energy_natural_without_host": false,
+    "w34a_cardinality_screening_viable": false,
+    "w34b_boost_entropy_backreaction_viable": false,
+    "w32n6_ir_finite_graviton_sm_bootstrap_closed": false
+  },
+  "option2_criteria_passed_count": 0,
+  "option2_criteria_total": 6,
+  "option3_background_matter_regulator_matrix": {
+    "continuum_48_weyl_no_pure_grav_framing_anomaly": true,
+    "continuum_48_weyl_K3_CP2_RP5_S4_anomaly_free": true,
+    "curved_berger_bulk_extension_independence_verified": true,
+    "parity_odd_weyl_anomaly_vanishes_2512_05545": true,
+    "requires_independent_uv_complete_gravity_host": true,
+    "finite_H_continuum_limit_and_local_slab_gauge_remain_open_engineering_tasks": true
+  },
+  "verdict_record": {
+    "track": "W35-C2",
+    "verdict": "SCOPED_OBSTRUCTION_CURVED_SLAB_GRAVITY",
+    "option_classification": "OPTION_3_MATTER_REGULATOR_NEEDING_INDEPENDENT_UV_GRAVITY_HOST",
+    "standalone_option2_viable": false,
+    "continuum_48_weyl_matter_regulator_consistent": true,
+    "obstruction_reasons": [
+      "P1_finite_H_cutoff_integer_eta_and_bulk_extension_dependence",
+      "P2_irreducible_c_weyl_73_30_stelle_ghost_or_physical_sheet_pole",
+      "P2_exact_48W_12V_G_ind_cancellation_dipole_or_tachyon",
+      "P2_quartic_Lambda_SMG_4_vacuum_energy_overshoot",
+      "P3_waves32_34_non_wilsonian_option2_obstruction"
+    ],
+    "flags": {
+      "p1_continuum_48_weyl_curved_phase_consistent": true,
+      "p1_finite_H_cutoff_obstructs_exact_continuum_phase": true,
+      "p2_stelle_ghost_or_physical_sheet_pole_obstructed": true,
+      "p2_induced_newton_cancellation_or_tachyon_obstructed": true,
+      "p2_quartic_cc_shift_obstructed": true,
+      "p3_waves32_34_option2_obstructed": true,
+      "p3_option3_background_matter_regulator_consistent": true,
+      "p4_wave25_link1_floor_verified": true,
+      "open_construction_gaps_remain": true
+    },
+    "governance": {
+      "fabricated_proxy_spectrum_used": false,
+      "link1_full_pass": false,
+      "link3_full_pass": false,
+      "link4_day0_pass": false,
+      "gate5_credit": "OPEN",
+      "remote_cloud_spend_usd": 0,
+      "tracked_cloud_runs": 0,
+      "quarantine_exit_codes": {
+        "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9": 1,
+        "a0a5f688fbb2e7f5059e872d5cf42876024236f8": 1,
+        "417c8bef2b3726c30a28f50eb7ae417347029945": 1
+      }
+    }
+  },
+  "synthesis_theorem": "A 3-generation 48-Weyl (+3 nu_R) chiral SM 5D domain-wall / APS regulator is anomaly-free and bulk-metric-extension-independent on fixed curved Spin and Spin^c backgrounds in the continuum limit (Option 3 viable as a non-perturbative matter regulator), whereas coupling a finite-H chiral SM wall directly to dynamical 4D gravity as a standalone 4D ToE (Option 2) is multiply obstructed by: (i) finite-H integer eta collapse destroying the continuous curved 4D chiral phase; (ii) exact 48-Weyl + 12-vector G_ind^{-1} cancellation leaving conformal dipole gravity (xi=1/6), anti-gravity (xi>1/6), or sub-cutoff Euclidean spin-2 tachyons (xi=0); (iii) irreducible c_Weyl = 73/30 > 0 forcing a Stelle spin-2 ghost (residue -1, breaching A1c for M/M_2 > 3.6017) or physical-sheet complex spin-2 pole pair below Lambda_crit = 9.392 M_P; (iv) wrong-sign quartic vacuum energy shift str[a_0] = -68 giving Delta rho_Lambda ~ -(17/(16 pi^2)) Lambda_SMG^4 (+62.22 to +121.98 dex); and (v) Wave 34-A cardinality-screening, Wave 34-B soft-boost tradeoff, and Wave 32-N6 IR-finite S-matrix obstructions. Consequently, the finite-H chiral SM wall strictly functions as a non-perturbative matter regulator needing an independent UV-complete gravitational host."
+}

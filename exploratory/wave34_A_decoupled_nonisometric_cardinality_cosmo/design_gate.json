@@ -1,0 +1,86 @@
+{
+  "schema_version": "wave34-A-design-gate-v1",
+  "track_id": "wave34_A_decoupled_nonisometric_cardinality_cosmo",
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "branch": "research/wave34-A-decoupled-nonisometric-cardinality-cosmo-2026-12-06",
+  "quarantined_commits": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "verdict_enum": [
+    "CONSTRUCTIVE_DECOUPLED_CARDINAL_VIABLE",
+    "SCOPED_OBSTRUCTION_DECOUPLED_CARDINAL",
+    "HOLD_EXACT_OPEN_GAP"
+  ],
+  "governance": {
+    "remote_cloud_spend_usd_max": 0,
+    "tracked_cloud_runs_max": 0,
+    "fabricated_proxy_spectrum_used_required": false,
+    "link1_full_pass_granted_forbidden": true,
+    "link3_full_pass_default": false,
+    "link4_day0_pass_default": false,
+    "gate_5_credit_default": "OPEN",
+    "no_publications_talk": true
+  },
+  "quantitative_thresholds": {
+    "pillar1_nonisometric_decoupling": {
+      "lhc_cutoff_min_GeV": 14000.0,
+      "w33c_smg_floor_GeV": 3291808845833450.0,
+      "super_gut_scale_GeV": 1e16,
+      "S_GH_obs_ceiling": 3.312443160144714e122,
+      "max_physical_uv_ir_elasticity_eta_RG": 100.0,
+      "max_ew_latent_heat_frac_shift_without_pretuning": 1.0,
+      "require_fundamental_trace_completeness": true,
+      "min_decoupled_architectures_tested": 4
+    },
+    "pillar2_dynamical_Nt_cosmology": {
+      "min_dynamical_laws_tested": 3,
+      "inflation_efolds_min": 60.0,
+      "inflation_ns_min": 0.957,
+      "inflation_ns_max": 0.973,
+      "inflation_r_max": 0.036,
+      "bbn_delta_neff_max": 0.17,
+      "planck_R_CMB_mean": 1.7502,
+      "planck_R_CMB_sigma": 0.0046,
+      "planck_R_CMB_max_sigma": 2.0,
+      "nu_ckn_cmb_ceiling": 0.0666,
+      "desi_dr2_bao_max_reduced_chi2": 2.0,
+      "max_bare_lambda0_fraction": 0.9,
+      "require_gsl_monotonic_dN_dt_ge_0": true,
+      "require_holographic_N_le_S_GH_obs": true
+    },
+    "pillar3_local_higgs_pole_mass": {
+      "m_H_GeV": 125.25,
+      "lhc_unitarity_min_GeV": 14000.0,
+      "max_natural_delta_mH2_over_mH2": 1.0,
+      "blinov_draper_cc_finiteness_n_min_exclusive": 1.3333333333333333,
+      "blinov_draper_cc_natural_n_max": 2.0
+    },
+    "pillar4_audited_wave25_link1": {
+      "required_pinned_files_count": 7,
+      "electron_mass_GeV": 0.00051099895,
+      "required_a5_global_verdict": "LINK1-CONDITIONAL",
+      "required_a5_link1_full_pass_granted": false,
+      "required_negative_controls_rejected": 3
+    },
+    "verification": {
+      "mpmath_dps_min": 100,
+      "crosscheck_max_rel_err": 1e-12,
+      "lean_min_theorems": 12,
+      "lean_min_live_mutations_rejected": 6,
+      "lean_max_mutations_escaped": 0,
+      "figures_min_count": 2,
+      "figures_dpi_min": 300
+    }
+  },
+  "audited_wave25_pins": {
+    "exploratory/wave25_A5_common_cross_channel_cert/wave25_handoff.json": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623",
+    "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3",
+    "exploratory/wave25_A5_common_cross_channel_cert/results/c4_results.json": "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0",
+    "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8",
+    "exploratory/wave25_A2d_hh_flatspace_b4_corridor/results/stage_S4_ir_corridor.json": "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578",
+    "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/results/g2_bmax_corridor.json": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e",
+    "exploratory/wave25_A5_common_cross_channel_cert/provenance/sm_light_spectrum_v1.json": "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08"
+  }
+}

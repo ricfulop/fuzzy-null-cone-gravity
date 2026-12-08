@@ -1,0 +1,288 @@
+{
+  "candidate_evaluations": [
+    {
+      "id": "baseline_2611_sm_45weyl_posL",
+      "label": "Baseline 2611.26170v1 extended to 3-gen SM (45W/48W, Lambda_bare > 0)",
+      "obstruction_gates": [
+        "P1_fermion_dominance_Delta_minus_60_destroys_large_N_root_and_flips_entropy_concavity",
+        "P2_BranchA_cutoff_9p44meV_fails_LHC_by_minus_15p17_dex_and_excises_QED_m_e",
+        "P3_EWSB_destroys_dS_saddle_on_BranchA",
+        "P4_fixed_N_crushes_inflation_and_BranchA_excises_Wave25_Link1_electron_floor"
+      ],
+      "p1_neff_and_collider_ok": false,
+      "p1_saddle_and_concave_entropy_ok": false,
+      "p2_cardinality_over_sgh": 1.0,
+      "p2_higgs_correction_ratio": 3.4e-81,
+      "p2_lhc_cutoff_GeV": 9.440961739927056e-12,
+      "p2_simultaneous_lambda_lhc_higgs_holo_ok": false,
+      "p3_phase_transitions_and_2loop_ok": false,
+      "p4_cmb_r_sigma": 0.13,
+      "p4_delta_neff": 0.0,
+      "p4_inflation_bbn_cmb_desi_link1_ok": false,
+      "role": "baseline",
+      "unitary_local_uv_formulation_exists": false
+    },
+    {
+      "id": "repair_r1a_graviton_ghost_horizon_posL",
+      "label": "Repair R1a: 1-loop graviton + FP ghosts + conformal mode + S^2 horizon edge modes (Lambda_bare > 0)",
+      "obstruction_gates": [
+        "P1_bulk_graviton_10_minus_8_equals_plus2_leaves_Delta_minus_60_or_minus_66",
+        "P1_horizon_edge_O_sqrtN_and_Polchinski_phase_O_1_cannot_flip_bulk_sign",
+        "P2_Vise_unrepaired"
+      ],
+      "p1_neff_and_collider_ok": false,
+      "p1_saddle_and_concave_entropy_ok": false,
+      "p2_cardinality_over_sgh": 1.0,
+      "p2_higgs_correction_ratio": 3.4e-81,
+      "p2_lhc_cutoff_GeV": 9.440961739927056e-12,
+      "p2_simultaneous_lambda_lhc_higgs_holo_ok": false,
+      "p3_phase_transitions_and_2loop_ok": false,
+      "p4_cmb_r_sigma": 0.13,
+      "p4_delta_neff": 0.0,
+      "p4_inflation_bbn_cmb_desi_link1_ok": false,
+      "role": "constructive_repair",
+      "unitary_local_uv_formulation_exists": false
+    },
+    {
+      "id": "repair_r1b_fermion_dominated_negL_AdS_to_dS",
+      "label": "Repair R1b: Fermion-dominated negative bare CC (Lambda_bare < 0, AdS-to-dS saddle)",
+      "obstruction_gates": [
+        "P2_BranchA_5p12meV_fails_LHC_by_minus_15p44_dex",
+        "P2_BranchB_14TeV_fails_Higgs_nat_644x_and_violates_SGH_by_plus_60p68_dex",
+        "P3_BranchA_EW_overshoot_plus_26p75_dex_and_BranchB_2loop_Higgs_753x",
+        "P4_positive_V_inf_destroys_real_dS_saddle_completely_during_inflation"
+      ],
+      "p1_neff_and_collider_ok": true,
+      "p1_saddle_and_concave_entropy_ok": true,
+      "p2_cardinality_over_sgh": 4.835564629285959e+60,
+      "p2_higgs_correction_ratio": 644.0414971887378,
+      "p2_lhc_cutoff_GeV": 14000.0,
+      "p2_simultaneous_lambda_lhc_higgs_holo_ok": false,
+      "p3_phase_transitions_and_2loop_ok": false,
+      "p4_cmb_r_sigma": 0.13,
+      "p4_delta_neff": 0.0,
+      "p4_inflation_bbn_cmb_desi_link1_ok": false,
+      "role": "constructive_repair",
+      "unitary_local_uv_formulation_exists": false
+    },
+    {
+      "id": "repair_r2a_holographic_and_species_split_cardinality",
+      "label": "Repair R2a: Bekenstein/CKN holographic cardinality or species-split N_F/N_B < 1/3",
+      "obstruction_gates": [
+        "P1_species_split_hard_cutoff_breaks_gauge_Ward_identities",
+        "P2_Bekenstein_82p3MeV_fails_LHC_by_minus_5p23_dex_and_CKN_3p81meV_by_minus_15p57_dex",
+        "P2_species_split_BranchB_fails_Higgs_644x_and_N_B_over_SGH_plus_61p16_dex",
+        "P4_dynamical_nuCKN_DESI_fits_fail_BBN_and_Planck_CMB_by_33p6_to_56p0_sigma"
+      ],
+      "p1_neff_and_collider_ok": false,
+      "p1_saddle_and_concave_entropy_ok": true,
+      "p2_cardinality_over_sgh": 1.4506693887857948e+61,
+      "p2_higgs_correction_ratio": 644.0414971887378,
+      "p2_lhc_cutoff_GeV": 0.08226844635064079,
+      "p2_simultaneous_lambda_lhc_higgs_holo_ok": false,
+      "p3_phase_transitions_and_2loop_ok": false,
+      "p4_cmb_r_sigma": 51.02365842473773,
+      "p4_delta_neff": 0.3152018151570344,
+      "p4_inflation_bbn_cmb_desi_link1_ok": false,
+      "role": "constructive_repair",
+      "unitary_local_uv_formulation_exists": false
+    },
+    {
+      "id": "repair_r2b_blinov_draper_depleted_dos",
+      "label": "Repair R2b: Blinov-Draper 2107.03530 scale-dependent depleted DOS L_eff(p)=min(L, M_Pl/p^2)",
+      "obstruction_gates": [
+        "P2_loses_physical_Higgs_pole_mass_stability_local_dMH2_over_mH2_5p03e15",
+        "P2_no_known_unitary_local_Lorentz_invariant_microscopic_formulation",
+        "P3_does_not_suppress_classical_tree_EW_QCD_phase_transition_latent_heat",
+        "P4_dynamical_CKN_DESI_violates_BBN_and_CMB_while_CEB_forbids_inflation"
+      ],
+      "p1_neff_and_collider_ok": true,
+      "p1_saddle_and_concave_entropy_ok": false,
+      "p2_cardinality_over_sgh": 0.05305164769729845,
+      "p2_higgs_correction_ratio": 5028507573835935.0,
+      "p2_lhc_cutoff_GeV": 2.43536e+18,
+      "p2_simultaneous_lambda_lhc_higgs_holo_ok": false,
+      "p3_phase_transitions_and_2loop_ok": false,
+      "p4_cmb_r_sigma": 0.13,
+      "p4_delta_neff": 0.0,
+      "p4_inflation_bbn_cmb_desi_link1_ok": false,
+      "role": "constructive_repair",
+      "unitary_local_uv_formulation_exists": false
+    },
+    {
+      "id": "repair_r3_heavy_dark_bosons_10TeV",
+      "label": "Repair R3-heavy: +61 heavy dark bosons at m_b = 10 TeV (e.g. SU(6) dark YM)",
+      "obstruction_gates": [
+        "P1_remains_fermion_dominated_up_to_108p2_TeV_due_to_slow_tau_threshold",
+        "P2_above_108p2_TeV_fails_Higgs_by_3p85e4_and_N_over_SGH_by_plus_64p2_dex",
+        "P4_fixed_N_crushes_GUT_inflation_below_H_BBN"
+      ],
+      "p1_neff_and_collider_ok": true,
+      "p1_saddle_and_concave_entropy_ok": false,
+      "p2_cardinality_over_sgh": 1.723943220589721e+64,
+      "p2_higgs_correction_ratio": 38454.90420186044,
+      "p2_lhc_cutoff_GeV": 108176.0453410262,
+      "p2_simultaneous_lambda_lhc_higgs_holo_ok": false,
+      "p3_phase_transitions_and_2loop_ok": false,
+      "p4_cmb_r_sigma": 0.13,
+      "p4_delta_neff": 0.0,
+      "p4_inflation_bbn_cmb_desi_link1_ok": false,
+      "role": "constructive_repair",
+      "unitary_local_uv_formulation_exists": false
+    },
+    {
+      "id": "repair_r3_light_cold_secluded_bosons",
+      "label": "Repair R3-light-cold: +61 ultra-light secluded dark bosons (T_d/T_gamma <= 0.1886)",
+      "obstruction_gates": [
+        "P2_BranchA_max_cutoff_4p70meV_fails_LHC_by_minus_15p47_dex",
+        "P2_BranchB_14TeV_fails_Higgs_nat_644x_and_violates_SGH_by_plus_60p68_dex",
+        "P3_BranchA_EWSB_destroys_dS_saddle_and_BranchB_2loop_Higgs_753x",
+        "P4_fixed_N_crushes_GUT_inflation_by_minus_55p0_dex_BrA_and_minus_85p3_dex_BrB"
+      ],
+      "p1_neff_and_collider_ok": true,
+      "p1_saddle_and_concave_entropy_ok": true,
+      "p2_cardinality_over_sgh": 4.835564629285959e+60,
+      "p2_higgs_correction_ratio": 644.0414971887378,
+      "p2_lhc_cutoff_GeV": 14000.0,
+      "p2_simultaneous_lambda_lhc_higgs_holo_ok": false,
+      "p3_phase_transitions_and_2loop_ok": false,
+      "p4_cmb_r_sigma": 0.13,
+      "p4_delta_neff": 0.16,
+      "p4_inflation_bbn_cmb_desi_link1_ok": false,
+      "role": "constructive_repair",
+      "unitary_local_uv_formulation_exists": false
+    }
+  ],
+  "crosscheck_summary": {
+    "ast_zero_local_imports": true,
+    "checks_passed": 20,
+    "checks_total": 20,
+    "max_rel_err": 2.3413713336276003e-16,
+    "passed": true
+  },
+  "fabricated_proxy_spectrum_used": false,
+  "figure_audit": {
+    "all_pdf_arial_only": true,
+    "all_png_ge_300dpi": true,
+    "figure_count": 2,
+    "figures": [
+      {
+        "arial_only": true,
+        "pdf": "fig1_cardinal_sm_stress_and_vise.pdf",
+        "pdf_fonts": [
+          "Arial-BoldMT",
+          "ArialMT"
+        ],
+        "png": "fig1_cardinal_sm_stress_and_vise.png",
+        "png_dpi": 300.99
+      },
+      {
+        "arial_only": true,
+        "pdf": "fig2_phase_transitions_inflation_and_desi_cmb.pdf",
+        "pdf_fonts": [
+          "Arial-BoldMT",
+          "ArialMT"
+        ],
+        "png": "fig2_phase_transitions_inflation_and_desi_cmb.png",
+        "png_dpi": 300.99
+      }
+    ]
+  },
+  "frozen_verdict": "SCOPED_OBSTRUCTION_CARDINAL_SM",
+  "gate_5_credit": "OPEN",
+  "git_provenance": {
+    "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+    "baseline_is_ancestor": true,
+    "branch": "research/wave33-A-cardinal-rg-gr-standard-model-2026-12-06",
+    "head_sha": "35f01d57bdd6f63597c03469ebfbaceff5095913",
+    "quarantine_clean": true,
+    "quarantined_commit_exit_codes": {
+      "417c8bef2b3726c30a28f50eb7ae417347029945": 1,
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8": 1,
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9": 1
+    },
+    "task0_diff_bytes": 0,
+    "task0_freeze_commit": "35f01d57bdd6f63597c03469ebfbaceff5095913",
+    "task0_freeze_verified": true,
+    "task0_sha256_actual": {
+      "conftest.py": "17d3b716b6286f1c7e0eead55036db332321a9422d7774b67b1947920db57f94",
+      "design_gate.json": "1796eae375cacf2344bb7ba8130fed0647ee30559602cfde6f3ab7a1f98c8289",
+      "test_gate.py": "a39cdd77d59bb5a937d9ff7c9575f777952f0fac654744f027bba9749d1afd5c",
+      "verdict.py": "d167bc4a0fe956002dcf063dd48be27fe6e2a921a4d0787aa48205c1f2aebd69"
+    },
+    "task0_sha256_matches": {
+      "conftest.py": true,
+      "design_gate.json": true,
+      "test_gate.py": true,
+      "verdict.py": true
+    }
+  },
+  "hygiene_audit": {
+    "banned_token_files": [],
+    "banned_token_hits": 0,
+    "home_path_leak_files": [],
+    "home_path_leak_hits": 0,
+    "json_errors": [],
+    "strict_rfc8259_json": true
+  },
+  "lean4_summary": {
+    "axioms_used": [
+      "Quot.sound",
+      "propext"
+    ],
+    "build_ok": true,
+    "classical_choice_used": false,
+    "lean_file": "lean/Wave33TrackA.lean",
+    "lean_file_sha256": "2402879e8551c92740878014ef66eaa818c922505286f761498da0c776e9cc74",
+    "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "mutations_escaped": 0,
+    "mutations_rejected": 10,
+    "mutations_total": 10,
+    "native_decide_count": 0,
+    "pure_init_no_mathlib": true,
+    "sorry_count": 0,
+    "theorem_count": 20,
+    "warnings": 0,
+    "zero_axiom_theorem_count": 10
+  },
+  "link1_full_pass_granted": false,
+  "link3_full_pass_claimed": false,
+  "link4_day0_pass_claimed": false,
+  "open_corners": [
+    "Open Corner C1 (Microscopic Unitary DOS Depletion): No known Lorentz-invariant, unitary, gauge-invariant microscopic quantum gravity theory realizes Blinov-Draper scale-dependent density-of-states depletion L_eff(p) = min(L, M_Pl/p^2) while simultaneously stabilizing the localized on-shell Higgs pole mass and suppressing classical tree-level EW/QCD phase-transition latent heat.",
+    "Open Corner C2 (Lorentzian Dynamical Cardinality Law): 2611.26170v1 is restricted to Euclidean S^4 minisuperspace at fixed N; a fully covariant Lorentzian action for dynamical N(t) that reconciles high-scale inflation, Branch-B EW/QCD suppression, and Planck CMB shift priors (|nu| <= 0.067) remains unconstructed.",
+    "Open Corner C3 (Non-Perturbative All-Loop / Momentum-Dependent Cardinality): Extension beyond leading Weyl order to momentum-dependent 2-point functions, non-perturbative QCD confinement, and full 4-channel coupled dispersive positivity (Wave 25 A5 L1-OPEN-01..05) remains open."
+  ],
+  "remote_cloud_spend_usd": 0,
+  "schema_version": "wave33-A-handoff-v1",
+  "track_id": "wave33_A_cardinal_rg_gr_standard_model",
+  "track_title": "Wave 33 Track W33-A: Non-Wilsonian Cardinal RG=GR Extended to 3-Gen Standard Model, Phase Transitions, 2-Loop Stability & Collider/Cosmological Vise",
+  "tracked_cloud_runs": 0,
+  "verdict_details": {
+    "constructive_repairs_tested": 6,
+    "gate_5_credit": "OPEN",
+    "integrity_failures": [],
+    "integrity_passed": true,
+    "link1_full_pass_granted": false,
+    "link3_full_pass_claimed": false,
+    "link4_day0_pass_claimed": false,
+    "obstructed_candidates": [
+      "baseline_2611_sm_45weyl_posL",
+      "repair_r1a_graviton_ghost_horizon_posL",
+      "repair_r1b_fermion_dominated_negL_AdS_to_dS",
+      "repair_r2a_holographic_and_species_split_cardinality",
+      "repair_r2b_blinov_draper_depleted_dos",
+      "repair_r3_heavy_dark_bosons_10TeV",
+      "repair_r3_light_cold_secluded_bosons"
+    ],
+    "pillar_statuses": {
+      "pillar1": "BASELINE_OBSTRUCTED_REPAIRS_R1B_AND_R3_LIGHT_CLEAR_PILLAR1_ONLY",
+      "pillar2": "OBSTRUCTED_EXACT_TWO_BRANCH_COLLIDER_HIGGS_HOLOGRAPHIC_VISE",
+      "pillar3": "PARTIAL_BRANCH_B_SUPPRESSES_EW_QCD_LATENT_HEAT_BUT_BRANCH_A_FAILS_AND_2LOOP_HIGGS_DIVERGES_ON_BRANCH_B",
+      "pillar4": "OBSTRUCTED_FIXED_N_INFLATION_CRUSH_AND_DYNAMICAL_N_BBN_CMB_TENSION"
+    },
+    "verdict": "SCOPED_OBSTRUCTION_CARDINAL_SM",
+    "viable_candidates": []
+  },
+  "w26_1_ab0ae252_dependency_used": false
+}

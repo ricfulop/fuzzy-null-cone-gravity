@@ -1,0 +1,107 @@
+{
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "downstream_consumers": [
+    "W34-B",
+    "W34-C"
+  ],
+  "frozen_verdict": "SCOPED_OBSTRUCTION_DECOUPLED_CARDINAL",
+  "governance_flags": {
+    "fabricated_proxy_spectrum_used": false,
+    "gate_5_credit": "OPEN",
+    "link1_full_pass_granted": false,
+    "link3_full_pass": false,
+    "link4_day0_pass": false,
+    "remote_cloud_spend_usd": 0,
+    "tracked_cloud_runs": 0
+  },
+  "pillar1_nonisometric_decoupling_contract": {
+    "branch_a_collapse_ew_overshoot_dex": 26.749212466210622,
+    "branch_a_collapse_qcd_overshoot_dex": 21.313717006868174,
+    "compression_ratios_at_S_GH_obs": {
+      "LHC_14TeV": {
+        "Ltilde_local_GeV": 14000.0,
+        "kappa_comp": "2.0680108253411235668e-61",
+        "log10_N_eff_over_S_GH_obs": 60.6844471921866,
+        "log10_kappa_comp": -60.6844471921866
+      },
+      "SuperGUT_1e16GeV": {
+        "Ltilde_local_GeV": 1e+16,
+        "kappa_comp": "7.9444703866304602942e-109",
+        "log10_N_eff_over_S_GH_obs": 108.09993504947364,
+        "log10_kappa_comp": -108.09993504947364
+      },
+      "W33C_SMG_3p29e15GeV": {
+        "Ltilde_local_GeV": 3291808845833450.0,
+        "kappa_comp": "6.7659147084042675153e-107",
+        "log10_N_eff_over_S_GH_obs": 106.16967348126025,
+        "log10_kappa_comp": -106.16967348126025
+      }
+    },
+    "eta_RG_crit_ew_100pct_R1b": "1.05027657127699942e+53",
+    "eta_RG_crit_ew_1pct_R1b": "1.56757697205522301e+55",
+    "master_theorem": "For any fundamental 1-loop trace Gamma_1 = N_fund * gamma_SM(Ltilde_local) under smooth constraint N_fund = Phi(L, Ltilde_local) with UV-IR elasticity eta_RG = -d(ln Ltilde_local)/d(ln L)|_{N_fund}, N_eff cancels identically in kappa_comp * Ltilde_local^4 = (4/3)*N_fund*Lambda_eff^2, giving A_eff = eta_RG * T_SM * N_fund / (96*pi^2*M_P^4) and Sigma = (1/4)*eta_RG*|T_SM|*(N_fund/S_GH_obs).",
+    "w34b_coupling_requirement": "Any non-isometric Lorentzian code V: H_eff -> H_fund in W34-B must either accept that fundamental-trace vacuum energy cannot screen EW/QCD latent heat (collapsing to +26.75 dex EW) or construct an explicit unitary mechanism explaining how null states in ker(V) gravitate without violating Akers et al. Theorem H.1 or W33-B's Exact Transfer Theorem.",
+    "w34c_coupling_requirement": "At W33-C's conditional SMG proton-decay floor Ltilde_SMG = 3.292e15 GeV (kappa=1), non-isometric compression into S_GH_obs requires kappa_comp = 6.76e-107 (-106.17 dex) and still clears Wave 25's m_e IR floor (+18.81 dex), but leaves local Higgs pole-mass instability (10^25 x) and EW/QCD latent-heat collapse unresolved."
+  },
+  "pillar2_cosmology_contract": {
+    "cosmo_kinematic_only_pass_count": 9,
+    "dynamical_Nt_laws_tested": 4,
+    "full_pillar2_simultaneous_pass_count": 0,
+    "key_finding": "Late-freezing / covariant scalar-cardinality N(t) laws (D1 z_f >= 5, D2a lam_V <= 0.7, D2b lam_early >= 25, D3 z_step >= 5, D4 z_act >= 2) genuinely clear GUT inflation (N_e=60, n_s=0.9667, r=0.0033), BBN (Delta N_eff <= 0.17), Planck R_CMB (<= 2 sigma), DESI DR2 13-point BAO, and GSL (dN/dt >= 0) \u2014 breaking W33-A's 33.6-56.0 sigma nuCKN CMB wall. However, NO holographic law (N(t) <= S_GH_obs) avoids >90% bare Lambda_0 / N_inf pre-tuning or EWSB latent-heat collapse, and Bekenstein-Hawking horizon entropy (k=1) strictly forbids phantom-divide crossing under 2608.10495v2 GSL (requires k=2).",
+    "lcdm_planck_DESI_DR2_chi2_profiled": 14.852539829894047,
+    "lcdm_planck_R_CMB": 1.7496031787000184
+  },
+  "pillar3_higgs_separation_contract": {
+    "Lambda_CKN_Compton_MPl_GeV": 39104831285.19788,
+    "Ltilde_nat_veltman_GeV": 634.0772222085905,
+    "blinov_draper_cc_finiteness_n_min": "4/3",
+    "blinov_draper_higgs_naturalness_n_max": 1.0250634283706574,
+    "compton_box_N_14TeV": 156099389.5009662,
+    "compton_box_S_BH": 2.9851117953900497e+34,
+    "intervals_strictly_disjoint": true,
+    "key_theorem": "Global holographic CC screening is structurally separated from the local electroweak Higgs hierarchy: inside R_H = 1/m_H, N_box(14 TeV) = 1.56e8 << S_BH(R_H) = 2.99e34, LHC optical-theorem unitarity pins kappa(k) ~ 1 up to TeV scales, and Blinov-Draper power-law depletion has strictly disjoint intervals for CC finiteness (n > 4/3) vs local Higgs naturalness (n <= 1.028).",
+    "n2_CKN_full_dMH2_over_mH2_with_3_2_tail": 7547996446113019.0,
+    "optical_theorem_kappa_max_3TeV": 0.04467265819152914
+  },
+  "pillar4_audited_wave25_link1_floor": {
+    "a5_global_verdict": "LINK1-CONDITIONAL",
+    "all_7_pins_verified": true,
+    "common_5ch_corridor_schemes": {
+      "1e-10": {
+        "a2d_hh_raw_Mb": 2991706,
+        "a3g_hpsi_raw_Mb": 7803746,
+        "binding_channel": "gg_g1c_lumen_route",
+        "certified_5ch_corridor": true,
+        "common_bmax_physical_GeV_inv_exact": "410666392061000/929089",
+        "common_bmax_physical_GeV_inv_float": 442009700.0,
+        "common_bmax_tilde": "234817/1"
+      },
+      "1e-6": {
+        "a2d_hh_raw_Mb": 6444,
+        "a3g_hpsi_raw_Mb": 16811,
+        "binding_channel": "gg_g1c_lumen_route",
+        "certified_5ch_corridor": true,
+        "common_bmax_physical_GeV_inv_exact": "1385111736000/1459997",
+        "common_bmax_physical_GeV_inv_float": 948708.6,
+        "common_bmax_tilde": "504/1"
+      },
+      "H0_over_me": {
+        "a2d_hh_raw_Mb": 32352662580064876080291995,
+        "a3g_hpsi_raw_Mb": 84390605673628285723165963,
+        "binding_channel": "gg_g1c_lumen_route",
+        "certified_5ch_corridor": true,
+        "common_bmax_physical_GeV_inv_exact": "48851261482659745863842624294841000/10219979",
+        "common_bmax_physical_GeV_inv_float": 4.779977e+27,
+        "common_bmax_tilde": "2539355299168082207482407/1"
+      }
+    },
+    "decoupled_14TeV_clears_me_dex": 7.437708027930364,
+    "link1_full_pass_granted": false,
+    "negative_controls_rejected": 3,
+    "sm_pure_g2_min_lhs_lb": 2.8974985557689293e+38,
+    "sm_rn_wgc_min_lhs_lb": 2.0911445977627338e+38
+  },
+  "schema_version": "wave34-A-interface-spec-v1",
+  "source_track": "wave34_A_decoupled_nonisometric_cardinality_cosmo",
+  "survivors_count": 0
+}

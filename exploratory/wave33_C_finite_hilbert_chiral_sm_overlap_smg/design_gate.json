@@ -1,0 +1,40 @@
+{
+  "baseline": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "target": "A joint local and unitary finite-Hilbert-space regulator with precisely the three-generation chiral Standard Model and its gravity interface",
+  "verdicts": [
+    "CONSTRUCTIVE_FINITE_H_CHIRAL_SM_VIABLE",
+    "SCOPED_OBSTRUCTION_FINITE_H_CHIRAL_SM",
+    "HOLD_EXACT_OPEN_GAP"
+  ],
+  "routes": ["craig_overlap", "domain_wall_smg"],
+  "states": ["proved", "obstructed", "open"],
+  "gates": [
+    "full_finite_H_positive_transfer",
+    "three_chiral_generations_no_light_mirrors",
+    "dynamical_spin_geometry_and_anomaly_trivialization",
+    "EW_and_proton_matching",
+    "audited_Link1_matching"
+  ],
+  "protocol": {
+    "viable": "One single route proves every target gate; results cannot be combined across routes.",
+    "scoped_obstruction": "Both named routes must have at least one proof of obstruction for the scope of the route including its tested repairs; narrower counterexamples do not qualify.",
+    "hold": "All other states, including incomplete, missing or malformed evidence.",
+    "finite_controls": [
+      "Exact cyclic hard support witness and same-support Gram repair; connected-group positive-type extension and analyticity limitation",
+      "Finite Hermitian domain-wall lift and finite-size tunneling probe",
+      "Exact finite interaction benchmark with bilinear and symmetry checks; separate zero-frequency propagator and continuum hypothesis audit",
+      "Exact left-handed multiplet anomaly traces and curved-coframe mixed anomaly coefficient, with and without three singlet neutrinos",
+      "Explicit operator and Yukawa charge audit, conditional dimension-six rate and no UV matching inferred",
+      "Pinned A5/A1c/A2d/A3g provenance and channel-specific IR coordinate comparison"
+    ]
+  },
+  "invariants": {
+    "fabricated_proxy_spectrum_used": false,
+    "link1_full_pass": false,
+    "link3_full_pass": false,
+    "link4_day0_pass": false,
+    "gate5_credit": "OPEN",
+    "remote_cloud_spend_usd": 0,
+    "tracked_cloud_runs": 0
+  }
+}
