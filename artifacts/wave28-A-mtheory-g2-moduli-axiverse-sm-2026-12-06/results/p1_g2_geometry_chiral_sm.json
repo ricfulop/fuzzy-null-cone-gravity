@@ -1,0 +1,376 @@
+{
+  "task_id": "P1_g2_geometry_chiral_sm",
+  "grade": "OBSTRUCTED_COMPACT_G2_FAMILIES_NO_CHIRAL_SM_OR_RACETRACK",
+  "summary_counts": {
+    "compact_g2_families_audited": 3,
+    "local_noncompact_frameworks_audited": 1,
+    "explicit_compact_g2_chiral_3gen_sm_count": 0,
+    "explicit_compact_g2_matched_racetrack_pair_count": 0,
+    "explicit_compact_g2_simultaneous_p1_survivors": 0,
+    "tcs_codim7_chiral_count_across_50M_pairs": 0,
+    "etcs_codim7_chiral_count": 0,
+    "joyce_orbifold_codim7_chiral_count": 0,
+    "min_known_compact_g2_b3_tcs": 23,
+    "min_known_compact_g2_b3_joyce": 43,
+    "min_known_compact_g2_b3_etcs_table4": 60
+  },
+  "compact_g2_families": [
+    {
+      "family_id": "G2-F1-JOYCE-ORBIFOLDS",
+      "name": "Joyce Orbifold Resolutions T^7/Gamma (Joyce 1996/2000; Barrett-Lukas hep-th/0411071; Joyce-Karigiannis 2021; Acharya-Baldwin 2309.12869)",
+      "compact_existence_proved": true,
+      "known_examples_order": 100,
+      "b2_range": [
+        0,
+        36
+      ],
+      "b3_range": [
+        43,
+        215
+      ],
+      "canonical_benchmarks": [
+        {
+          "name": "Joyce_Z2_3_minimal",
+          "b2": 0,
+          "b3": 43,
+          "pi1": "trivial"
+        },
+        {
+          "name": "Joyce_Z2_3_resolved_12",
+          "b2": 12,
+          "b3": 43,
+          "pi1": "trivial"
+        },
+        {
+          "name": "Barrett_Lukas_16_orbifold_groups",
+          "b2_min": 0,
+          "b3_min": 43,
+          "orbifold_groups_classified": 16
+        }
+      ],
+      "max_singularity_codimension_realized": 6,
+      "codim4_nonabelian_ade_compact_realized": true,
+      "codim7_chiral_singularities_compact_realized": false,
+      "chiral_sm_3gen_count": 0,
+      "wilson_line_su5_doublet_triplet_compact_count": 0,
+      "matched_racetrack_rigid_S3_Gamma_pair_count": 0,
+      "exact_global_kahler_potential_known": false,
+      "kahler_potential_status": "Asymptotic 2-term small-blowup expansion U << s (hep-th/0411071) with negative blowup terms; no exact global metric or singular-limit K",
+      "unified_p1_survivors": 0,
+      "obstruction_summary": "Resolutions of T^7/Gamma realize only smooth or codim-4/6 orbifold loci (fixed T^3/Gamma'); zero compact codim-7 conical chiral singularities and zero matched rigid S^3/Gamma racetrack pairs constructed."
+    },
+    {
+      "family_id": "G2-F2-TCS",
+      "name": "Twisted Connected Sums TCS (Kovalev 2003; CHNP 1207.4470; Halverson-Morrison 1412.4123; GJKY 1702.05435; Braun-Schafer-Nameki 1708.07215; Braun et al. 1803.02343 & 1812.06072)",
+      "compact_existence_proved": true,
+      "known_examples_order": 50000000,
+      "b2_range": [
+        0,
+        20
+      ],
+      "b3_range": [
+        23,
+        250
+      ],
+      "parity_invariant": "b2(X7) + b3(X7) == 1 (mod 2) always",
+      "chnp_quartic_b3_values": [
+        91,
+        93,
+        95,
+        101,
+        103,
+        107,
+        109,
+        111,
+        117,
+        123,
+        125,
+        133,
+        139,
+        155
+      ],
+      "chnp_quartic_count": 14,
+      "max_singularity_codimension_realized": 6,
+      "codim4_nonabelian_ade_compact_realized": true,
+      "codim4_singular_examples": "Braun-Schafer-Nameki 1708.07215 Sec. 6.3: compact singular TCS with SU(2), SU(5), G2, and large-rank non-Higgsable/Higgsable gauge groups via M/Het/F duality",
+      "codim7_chiral_singularities_compact_realized": false,
+      "chiral_sm_3gen_count": 0,
+      "wilson_line_su5_doublet_triplet_compact_count": 0,
+      "matched_racetrack_rigid_S3_Gamma_pair_count": 0,
+      "associative_cycle_obstruction": "Canonical CHNP rigid associatives have topology S^1 x S^2 (b1 = 1 -> adjoint chiral multiplet spoils pure SYM gaugino condensation); elliptically fibered TCS rational homology S^3 cycles receive infinitely many M2-instantons with wall-crossing (1803.02343), not a 2-term isolated proportional racetrack.",
+      "exact_global_kahler_potential_known": false,
+      "kahler_potential_status": "Kovalev large-neck limit only: K_TCS = -4 ln(nu+nu_bar) - 3 ln(kappa+kappa_bar) - 3 ln V_gS (1702.05435 Eq. 4.13); breaks down away from T >> 1 where light KK modes m_KK^2 ~ O(T^-1) appear and no-scale inequality forbids tree-level AdS.",
+      "unified_p1_survivors": 0,
+      "obstruction_summary": "STRUCTURAL NO-GO FOR CHIRAL MATTER: Gluing S^1 x ACyl-CY3 restricts singularities strictly to codimension <= 6 (1708.07215 p. 39, 1812.06072 p. 4); every TCS M-theory compactification is strictly non-chiral (chi_net = 0)."
+    },
+    {
+      "family_id": "G2-F3-ETCS",
+      "name": "Extra-Twisted Connected Sums ETCS (Nordstrom 1809.09083; Goette-Nordstrom 2010.16367)",
+      "compact_existence_proved": true,
+      "known_examples_order": 1000,
+      "b2_range": [
+        0,
+        10
+      ],
+      "b3_range": [
+        60,
+        156
+      ],
+      "parity_invariant": "Relaxes TCS parity: Table 4 pi/4-matchings have b2 = 0 and even b3 in [60, 156] with torsion TH^4 in {Z_2, Z_3, Z_4}",
+      "etcs_table4_b3_values": [
+        60,
+        64,
+        68,
+        72,
+        74,
+        78,
+        78,
+        82,
+        86,
+        86,
+        92,
+        92,
+        96,
+        100,
+        102,
+        102,
+        106,
+        124,
+        124,
+        134,
+        134,
+        148,
+        148,
+        156,
+        156
+      ],
+      "etcs_table4_count": 25,
+      "max_singularity_codimension_realized": 6,
+      "codim4_nonabelian_ade_compact_realized": false,
+      "codim7_chiral_singularities_compact_realized": false,
+      "chiral_sm_3gen_count": 0,
+      "wilson_line_su5_doublet_triplet_compact_count": 0,
+      "matched_racetrack_rigid_S3_Gamma_pair_count": 0,
+      "exact_global_kahler_potential_known": false,
+      "kahler_potential_status": "No global Kahler potential derived; asymptotic cylindrical neck gluing inherits Kovalev-limit approximation.",
+      "unified_p1_survivors": 0,
+      "obstruction_summary": "All constructed ETCS 7-manifolds are smooth 2-connected (pi_1 = 0, b2 = 0) cylindrical gluings of Z_k-quotiented ACyl CY3 blocks; zero compact codim-7 chiral singularities and zero chiral SM + racetrack realizations."
+    },
+    {
+      "family_id": "G2-F4-LOCAL-CONES-HIGGS",
+      "name": "Local Non-Compact G2 Cones & Higgs Bundles (Acharya-Witten hep-th/0109152; Friedmann-Witten hep-th/0211269; Pantev-Wijnholt 0905.1968; BCHSN 1812.06072)",
+      "compact_existence_proved": false,
+      "known_examples_order": 0,
+      "b2_range": null,
+      "b3_range": null,
+      "max_singularity_codimension_realized": 7,
+      "codim4_nonabelian_ade_compact_realized": false,
+      "codim7_chiral_singularities_compact_realized": false,
+      "local_chiral_su5_engineering_possible": true,
+      "local_wilson_line_kY_5_3_possible": true,
+      "chiral_sm_3gen_count": 0,
+      "wilson_line_su5_doublet_triplet_compact_count": 0,
+      "matched_racetrack_rigid_S3_Gamma_pair_count": 0,
+      "exact_global_kahler_potential_known": false,
+      "kahler_potential_status": "Non-compact local models only (no finite V_7, no 4D gravity, no moduli stabilization).",
+      "unified_p1_survivors": 0,
+      "obstruction_summary": "Local unfolding of ADE fibers over Q = S^3/Z_q engineers chiral 10 + 5-bar matter and Wilson-line doublet-triplet splitting locally, but embedding into a compact G2 manifold with torsion-free singular metric + matched hidden racetrack remains completely open after 25 years (2001-2026)."
+    }
+  ],
+  "local_wilson_line_lens_space_audit": [
+    {
+      "lens_space": "S^3/Z_2",
+      "q": 2,
+      "w_min_L": 1,
+      "valid_su5_breaking_wilson_line": true,
+      "k_Y_exact": "5/3",
+      "L_Q_ray_singer_torsion": 8.0,
+      "L_Q_pow_2_3": 4.0,
+      "fw_a_ratio_VX_over_VQ_7_3": 0.273979,
+      "V7_dimless_at_alpha_inv_25": 500.7003,
+      "M_11_GeV": 1.929075e+17,
+      "M_KK_bulk_GeV": 7.937709e+16,
+      "M_11_over_M_GUT": 9.186073,
+      "doublet_triplet_splitting_mechanism": "Witten discrete Z_q symmetry on S^3/Z_q forbids dim-4 & dim-5 proton decay locally"
+    },
+    {
+      "lens_space": "S^3/Z_3",
+      "q": 3,
+      "w_min_L": 1,
+      "valid_su5_breaking_wilson_line": true,
+      "k_Y_exact": "5/3",
+      "L_Q_ray_singer_torsion": 9.0,
+      "L_Q_pow_2_3": 4.32674871,
+      "fw_a_ratio_VX_over_VQ_7_3": 0.29636,
+      "V7_dimless_at_alpha_inv_25": 541.6011,
+      "M_11_GeV": 1.854805e+17,
+      "M_KK_bulk_GeV": 7.546971e+16,
+      "M_11_over_M_GUT": 8.832406,
+      "doublet_triplet_splitting_mechanism": "Witten discrete Z_q symmetry on S^3/Z_q forbids dim-4 & dim-5 proton decay locally"
+    },
+    {
+      "lens_space": "S^3/Z_4",
+      "q": 4,
+      "w_min_L": 1,
+      "valid_su5_breaking_wilson_line": true,
+      "k_Y_exact": "5/3",
+      "L_Q_ray_singer_torsion": 8.0,
+      "L_Q_pow_2_3": 4.0,
+      "fw_a_ratio_VX_over_VQ_7_3": 0.273979,
+      "V7_dimless_at_alpha_inv_25": 500.7003,
+      "M_11_GeV": 1.929075e+17,
+      "M_KK_bulk_GeV": 7.937709e+16,
+      "M_11_over_M_GUT": 9.186073,
+      "doublet_triplet_splitting_mechanism": "Witten discrete Z_q symmetry on S^3/Z_q forbids dim-4 & dim-5 proton decay locally"
+    },
+    {
+      "lens_space": "S^3/Z_5",
+      "q": 5,
+      "valid_su5_breaking_wilson_line": false,
+      "reason": "5*w == 0 (mod q) for all w; hypercharge Z_q Wilson line is trivial on X,Y bosons"
+    },
+    {
+      "lens_space": "S^3/Z_6",
+      "q": 6,
+      "w_min_L": 1,
+      "valid_su5_breaking_wilson_line": true,
+      "k_Y_exact": "5/3",
+      "L_Q_ray_singer_torsion": 6.0,
+      "L_Q_pow_2_3": 3.30192725,
+      "fw_a_ratio_VX_over_VQ_7_3": 0.226165,
+      "V7_dimless_at_alpha_inv_25": 413.319,
+      "M_11_GeV": 2.123222e+17,
+      "M_KK_bulk_GeV": 8.979256e+16,
+      "M_11_over_M_GUT": 10.110581,
+      "doublet_triplet_splitting_mechanism": "Witten discrete Z_q symmetry on S^3/Z_q forbids dim-4 & dim-5 proton decay locally"
+    },
+    {
+      "lens_space": "S^3/Z_7",
+      "q": 7,
+      "w_min_L": 3,
+      "valid_su5_breaking_wilson_line": true,
+      "k_Y_exact": "5/3",
+      "L_Q_ray_singer_torsion": 5.27114277,
+      "L_Q_pow_2_3": 3.02879481,
+      "fw_a_ratio_VX_over_VQ_7_3": 0.207457,
+      "V7_dimless_at_alpha_inv_25": 379.1296,
+      "M_11_GeV": 2.21689e+17,
+      "M_KK_bulk_GeV": 9.491743e+16,
+      "M_11_over_M_GUT": 10.556621,
+      "doublet_triplet_splitting_mechanism": "Witten discrete Z_q symmetry on S^3/Z_q forbids dim-4 & dim-5 proton decay locally"
+    },
+    {
+      "lens_space": "S^3/Z_8",
+      "q": 8,
+      "w_min_L": 5,
+      "valid_su5_breaking_wilson_line": true,
+      "k_Y_exact": "5/3",
+      "L_Q_ray_singer_torsion": 4.6862915,
+      "L_Q_pow_2_3": 2.80039654,
+      "fw_a_ratio_VX_over_VQ_7_3": 0.191813,
+      "V7_dimless_at_alpha_inv_25": 350.5399,
+      "M_11_GeV": 2.305523e+17,
+      "M_KK_bulk_GeV": 9.982412e+16,
+      "M_11_over_M_GUT": 10.978679,
+      "doublet_triplet_splitting_mechanism": "Witten discrete Z_q symmetry on S^3/Z_q forbids dim-4 & dim-5 proton decay locally"
+    },
+    {
+      "lens_space": "S^3/Z_9",
+      "q": 9,
+      "w_min_L": 2,
+      "valid_su5_breaking_wilson_line": true,
+      "k_Y_exact": "5/3",
+      "L_Q_ray_singer_torsion": 4.21120002,
+      "L_Q_pow_2_3": 2.60777778,
+      "fw_a_ratio_VX_over_VQ_7_3": 0.178619,
+      "V7_dimless_at_alpha_inv_25": 326.4288,
+      "M_11_GeV": 2.389153e+17,
+      "M_KK_bulk_GeV": 1.045036e+17,
+      "M_11_over_M_GUT": 11.376917,
+      "doublet_triplet_splitting_mechanism": "Witten discrete Z_q symmetry on S^3/Z_q forbids dim-4 & dim-5 proton decay locally"
+    },
+    {
+      "lens_space": "S^3/Z_12",
+      "q": 12,
+      "w_min_L": 7,
+      "valid_su5_breaking_wilson_line": true,
+      "k_Y_exact": "5/3",
+      "L_Q_ray_singer_torsion": 3.21539031,
+      "L_Q_pow_2_3": 2.17849115,
+      "fw_a_ratio_VX_over_VQ_7_3": 0.149215,
+      "V7_dimless_at_alpha_inv_25": 272.6928,
+      "M_11_GeV": 2.613974e+17,
+      "M_KK_bulk_GeV": 1.173135e+17,
+      "M_11_over_M_GUT": 12.447495,
+      "doublet_triplet_splitting_mechanism": "Witten discrete Z_q symmetry on S^3/Z_q forbids dim-4 & dim-5 proton decay locally"
+    }
+  ],
+  "abkks_hidden_racetrack_rank_audit": [
+    {
+      "Q_minus_P": 1,
+      "ds_zero_cc_solution_exists": false,
+      "P_eff_analytic_0810_3285": null,
+      "reason": "3*(Q-P) - 2*sqrt(6*(Q-P)) <= 0; discriminant cannot tune V_0 = 0 (requires Q - P >= 3)"
+    },
+    {
+      "Q_minus_P": 2,
+      "ds_zero_cc_solution_exists": false,
+      "P_eff_analytic_0810_3285": null,
+      "reason": "3*(Q-P) - 2*sqrt(6*(Q-P)) <= 0; discriminant cannot tune V_0 = 0 (requires Q - P >= 3)"
+    },
+    {
+      "Q_minus_P": 3,
+      "ds_zero_cc_solution_exists": true,
+      "P_eff_analytic_0810_3285": 63.465095,
+      "exp_minus_Peff_over_dQ": 6.493613e-10,
+      "benchmark_P": 27,
+      "benchmark_Q": 30,
+      "V_Q_at_Q30": 101.0078,
+      "single_cycle_unified_ADE_rank_A_n": 57,
+      "max_b3_for_democratic_si_ge_1_at_Q30": 101,
+      "electroweak_hierarchy_viable": true
+    },
+    {
+      "Q_minus_P": 4,
+      "ds_zero_cc_solution_exists": true,
+      "P_eff_analytic_0810_3285": 21.19246,
+      "exp_minus_Peff_over_dQ": 0.005001012,
+      "benchmark_P": 26,
+      "benchmark_Q": 30,
+      "V_Q_at_Q30": 25.2966,
+      "single_cycle_unified_ADE_rank_A_n": 56,
+      "max_b3_for_democratic_si_ge_1_at_Q30": 25,
+      "electroweak_hierarchy_viable": false
+    },
+    {
+      "Q_minus_P": 5,
+      "ds_zero_cc_solution_exists": true,
+      "P_eff_analytic_0810_3285": 14.995905,
+      "exp_minus_Peff_over_dQ": 0.04982786,
+      "benchmark_P": 25,
+      "benchmark_Q": 30,
+      "V_Q_at_Q30": 14.32,
+      "single_cycle_unified_ADE_rank_A_n": 55,
+      "max_b3_for_democratic_si_ge_1_at_Q30": 14,
+      "electroweak_hierarchy_viable": false
+    },
+    {
+      "Q_minus_P": 6,
+      "ds_zero_cc_solution_exists": true,
+      "P_eff_analytic_0810_3285": 12.444444,
+      "exp_minus_Peff_over_dQ": 0.1256727,
+      "benchmark_P": 24,
+      "benchmark_Q": 30,
+      "V_Q_at_Q30": 9.903,
+      "single_cycle_unified_ADE_rank_A_n": 54,
+      "max_b3_for_democratic_si_ge_1_at_Q30": 9,
+      "electroweak_hierarchy_viable": false
+    }
+  ],
+  "key_structural_findings": [
+    "Every known compact G2 construction (Joyce orbifold resolutions, ~50M TCS matching pairs, ETCS quotients) achieves at most codimension-6 singularities and yields strictly zero net 4D chirality (chi_net = 0).",
+    "TCS satisfies b2 + b3 == 1 (mod 2) and is strictly non-chiral by construction (1708.07215 p. 39, 1812.06072 p. 4); ETCS relaxes parity (even b3 in [60, 156] for Table 4) but remains smooth 2-connected with 0 codim-7 singularities.",
+    "Local codim-7 cones and Higgs bundles (hep-th/0109152, 1812.06072) engineer SU(5) chiral matter and k_Y = 5/3 Wilson-line doublet-triplet splitting on S^3/Z_q locally, but zero global compact singular G2 embeddings exist.",
+    "ABKKS dS moduli stabilization requires two hidden sectors with Q - P = 3 (P_eff = 61.648) on proportional rigid b1(Q) = 0 cycles f1 = f2; single-cycle Wilson-line breaking SU(P+1+Q) -> SU(P+1) x SU(Q) x U(1) demands a colossal A_{P+Q} singularity (e.g., A_57 for P=27, Q=30), while no compact G2 manifold exhibits even two isolated rigid S^3/Gamma cycles in the same homology class alongside a chiral SU(5) sector."
+  ]
+}
