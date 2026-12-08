@@ -1,0 +1,115 @@
+{
+  "schema_version": "w37b-pillar4-v1",
+  "wave25_link1_floor": {
+    "schema_version": "w37b-wave25-floor-v1",
+    "all_5_of_5_sha256_verified": true,
+    "all_exact_fraction_checks_passed": true,
+    "p4_wave25_link1_floor_verified": true,
+    "file_checks": {
+      "A5_c3": {
+        "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json",
+        "expected_sha256": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3",
+        "actual_sha256": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3",
+        "sha256_match": true
+      },
+      "A5_c4": {
+        "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c4_results.json",
+        "expected_sha256": "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0",
+        "actual_sha256": "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0",
+        "sha256_match": true
+      },
+      "A1c_e3": {
+        "path": "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json",
+        "expected_sha256": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8",
+        "actual_sha256": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8",
+        "sha256_match": true
+      },
+      "A2d_s4": {
+        "path": "exploratory/wave25_A2d_hh_flatspace_b4_corridor/results/stage_S4_ir_corridor.json",
+        "expected_sha256": "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578",
+        "actual_sha256": "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578",
+        "sha256_match": true
+      },
+      "A3g_g2": {
+        "path": "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/results/g2_bmax_corridor.json",
+        "expected_sha256": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e",
+        "actual_sha256": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e",
+        "sha256_match": true
+      }
+    },
+    "exact_fraction_checks": {
+      "c3_M2_eq_2_M1": true,
+      "c3_M1_matches_s4_M1": true,
+      "c3_M2_matches_s4_M2": true,
+      "c3_c1_exact_2801_over_100": true,
+      "c3_H0_positive_rational": true,
+      "c3_coord_factors_strictly_below_one": true,
+      "c3_corridor_no_inconsistency": true,
+      "c3_dual_rtail_verified": true,
+      "c4_erratum60_conditional_enforced": true,
+      "c4_d35_naive_fixed_t_rejected": true,
+      "e3_all_sm_inside_all_benchmarks": true,
+      "e3_recomp_rel_err_lt_1e14": true,
+      "s4_continuous_amgm_verified": true,
+      "s4_Aeff_g3_exact_76677_over_1000": true,
+      "s4_b2_1e10_strictly_positive_lt_1e_m17": true,
+      "g2_grade_VERIFIED_PASS": true,
+      "g2_coord_factor_exact_one": true,
+      "g2_b_tilde_eq_b_raw_plus_1_all_3_scales": true
+    },
+    "exact_rationals": {
+      "common_M_primary_GeV": "10219979/20000000000",
+      "common_M_secondary_GeV": "10219979/10000000000",
+      "common_c1": "2801/100",
+      "common_H0_GeV": "2245193/1562500000000000000000000000000000000000000000000",
+      "s4_F_g3_A_eff": "76677/1000",
+      "lumen_coord_factor": "19237663/20000000",
+      "vertex_coord_factor": "19519231/20000000"
+    }
+  },
+  "quarantine_exit_codes": {
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9": 1,
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8": 1,
+    "417c8bef2b3726c30a28f50eb7ae417347029945": 1
+  },
+  "all_quarantined_exit_1": true,
+  "verdict_reduction": {
+    "verdict": "SCOPED_OBSTRUCTION_NONLOCAL_FORM_FACTOR_QG",
+    "rationale": "Both Lorentzian form-factor ASQG and nonlocal IDG hosts coupled to the 48-Weyl SM face quantitative scoped obstructions in spectral positivity/poles, causality/dispersion compatibility, or Yukawa/hypercharge and cosmological-constant closure.",
+    "asqg_host_viable": false,
+    "idg_host_viable": false,
+    "matter_cc_viable": false,
+    "obstruction_reasons": [
+      "P1_lorentzian_form_factor_asqg_sm48_spectral_pole_or_gauge_obstruction",
+      "P2_nonlocal_idg_sm48_complex_poles_acausal_godel_and_dispersion_obstruction",
+      "P3_nonlocal_minimal_fy_ceiling_idg_decoupling_and_cc_vise_obstruction"
+    ],
+    "open_construction_gaps_remain": true,
+    "flags": {
+      "p1_pure_gravity_reproduced": true,
+      "p1_sm48_asqg_unitary_pole_free": false,
+      "p1_sm48_asqg_obstructed": true,
+      "p2_idg_sm48_causal_dispersive_viable": false,
+      "p2_idg_obstructed": true,
+      "p3_nonlocal_fy_and_cc_vise_closed": false,
+      "p3_fy_or_cc_vise_obstructed": true,
+      "p4_wave25_link1_floor_verified": true,
+      "open_construction_gaps_remain": true
+    },
+    "governance": {
+      "fabricated_proxy_spectrum_used": false,
+      "link1_global_verdict": "LINK1-CONDITIONAL",
+      "link1_full_pass": false,
+      "link3_full_pass": false,
+      "link4_day0_pass": false,
+      "gate5_credit": "OPEN",
+      "remote_cloud_spend_usd": 0,
+      "tracked_cloud_runs": 0,
+      "quarantine_exit_codes": {
+        "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9": 1,
+        "a0a5f688fbb2e7f5059e872d5cf42876024236f8": 1,
+        "417c8bef2b3726c30a28f50eb7ae417347029945": 1
+      }
+    }
+  }
+}
