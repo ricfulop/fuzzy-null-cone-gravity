@@ -1,0 +1,230 @@
+{
+  "barvinsky_vilkovisky_nonlocal_audit": {
+    "closed_form_vs_quadrature_max_err": 1.0542197943230523e-80,
+    "complex_plane_conjugate_zero_tower": {
+      "hits_W37B_nonlocal_complex_pole_wall": true,
+      "n_complex_pairs_certified": 5,
+      "zeros_upper_half_plane": [
+        {
+          "abs_z": 33.65870590917896,
+          "arg_z_over_pi": 0.4364323453423482,
+          "im_z": 32.98975276532161,
+          "index": 1,
+          "re_z": 6.67717724518034,
+          "residual_abs": 6.73183927668396e-81,
+          "residue_im": 0.1606086563547958,
+          "residue_re": -0.6797003454344577
+        },
+        {
+          "abs_z": 59.264500161792206,
+          "arg_z_over_pi": 0.45833904558288147,
+          "im_z": 58.75762295697173,
+          "index": 2,
+          "re_z": 7.73451510266917,
+          "residual_abs": 4.641069412839896e-81,
+          "residue_im": 0.09040317039882553,
+          "residue_re": -0.6724125084518393
+        },
+        {
+          "abs_z": 84.57246081343843,
+          "arg_z_over_pi": 0.46824778580542337,
+          "im_z": 84.15203768890139,
+          "index": 3,
+          "re_z": 8.422332268813522,
+          "residual_abs": 1.3121596478073397e-80,
+          "residue_im": 0.06320280625734492,
+          "residue_re": -0.6699880813022185
+        },
+        {
+          "abs_z": 109.79330441363426,
+          "arg_z_over_pi": 0.4740708967691968,
+          "im_z": 109.42923814830543,
+          "index": 4,
+          "re_z": 8.93373003545641,
+          "residual_abs": 1.6216629369923436e-80,
+          "residue_im": 0.04863886546237136,
+          "residue_re": -0.6688596000680397
+        },
+        {
+          "abs_z": 134.9776416335105,
+          "arg_z_over_pi": 0.4779540494529324,
+          "im_z": 134.65403632893265,
+          "index": 5,
+          "re_z": 9.340997873400607,
+          "residual_abs": 1.9093631755941373e-80,
+          "residue_im": 0.03954545910045819,
+          "residue_re": -0.6682352213028029
+        }
+      ]
+    },
+    "exact_closed_form_identity": "K_kin(z) = z/12 + z^2*(f_1(z) - f_5(z)/2) = (1 + z/4)*h(z) - 1",
+    "exact_gaussian_cutoff_eucl_tachyon_zero": {
+      "K_prime_at_z_star": -0.032133314573836905,
+      "is_negative_residue_tachyon_ghost": true,
+      "pE_over_Lambda": 2.6015618714158766,
+      "relative_residue_vs_graviton": -2.59336250986021,
+      "residual_abs": 2.1084395886461046e-81,
+      "z_star_80dps": "6.76812417080487843920501001338",
+      "z_star_float": 6.768124170804878
+    },
+    "lorentzian_timelike_exponential_blowup": {
+      "asymptotic_formula": "K_kin(-s/Lambda^2) ~ -(1/4)*sqrt(pi*s/Lambda^2)*exp(+s/(4*Lambda^2))",
+      "checks": [
+        {
+          "K_kin_timelike": -1.0,
+          "asym_ratio_exact_over_laplace": 0.4151074974205947,
+          "log10_abs_K_kin": 0.0,
+          "s_over_Lambda2": 4.0
+        },
+        {
+          "K_kin_timelike": -73.24001817143684,
+          "asym_ratio_exact_over_laplace": 0.7568251914412606,
+          "log10_abs_K_kin": 1.864748443381622,
+          "s_over_Lambda2": 16.0
+        },
+        {
+          "K_kin_timelike": -55556.736049705665,
+          "asym_ratio_exact_over_laplace": 0.9000092300271242,
+          "log10_abs_K_kin": 4.7447367230763655,
+          "s_over_Lambda2": 40.0
+        },
+        {
+          "K_kin_timelike": -306300866675.6018,
+          "asym_ratio_exact_over_laplace": 0.9600000000016582,
+          "log10_abs_K_kin": 11.486148225640719,
+          "s_over_Lambda2": 100.0
+        }
+      ],
+      "exponential_growth_rate_exact": "1/4",
+      "violates_polynomial_boundedness_and_a5_dispersion": true
+    },
+    "non_propagating_uv_asymptotics_1312_2235": {
+      "checks": [
+        {
+          "K_kin": -0.10297750844766373,
+          "abs_diff": 0.09702249155233626,
+          "asym_m0p5_plus_3_over_z": -0.2,
+          "z": 10.0
+        },
+        {
+          "K_kin": -0.435036455572216,
+          "abs_diff": 0.004963544427784034,
+          "asym_m0p5_plus_3_over_z": -0.44,
+          "z": 50.0
+        },
+        {
+          "K_kin": -0.48473876018915146,
+          "abs_diff": 0.00026123981084854247,
+          "asym_m0p5_plus_3_over_z": -0.485,
+          "z": 200.0
+        },
+        {
+          "K_kin": -0.4969899149011166,
+          "abs_diff": 1.0085098883403499e-05,
+          "asym_m0p5_plus_3_over_z": -0.497,
+          "z": 1000.0
+        }
+      ],
+      "uv_limit_exact": "-1/2",
+      "uv_propagator_G_E_limit": "-2"
+    },
+    "taylor_coefficients_exact": {
+      "c1_einstein_hilbert": "1/12",
+      "c2_weyl_squared_a4": "-1/40",
+      "c3_a6": "1/336",
+      "truncated_a4_euclidean_zero_exact": "10/3",
+      "truncated_a4_euclidean_zero_float": 3.3333333333333335
+    },
+    "universal_laplace_positive_cutoffs": {
+      "ivt_guaranteed_all_laplace_positive_cutoffs": true,
+      "power_law_inv1plusu4_eucl_zero": 3.103304805006386,
+      "power_law_inv1plusu4_residual": 0.0,
+      "two_exp_mixture_eucl_zero": 5.641253243609365,
+      "two_exp_mixture_residual": 9.224423200326708e-82
+    }
+  },
+  "lorentzian_and_quantization_audit": {
+    "any_lorentzian_bosonic_spectral_action_constructed": false,
+    "any_nonperturbative_lorentzian_qg_path_integral": false,
+    "hyperbolic_trace_class_obstruction": {
+      "exp_minus_D2_over_Lambda2_trace_class": false,
+      "lorentzian_dirac_elliptic": false,
+      "lorentzian_resolvent_compact": false,
+      "reason": "Non-compact Lorentz boost group SO+(1,3) gives infinite light-cone phase-space volume for every eigenvalue shell k^2 = -k_0^2 + |k|^2 = const."
+    },
+    "ko_dimension_product_audit": {
+      "euclidean_forbids_simultaneous_J_and_gamma_projection": true,
+      "euclidean_product_ko_dim_mod_8": 2,
+      "euclidean_total_signs": {
+        "eps": -1,
+        "eps_double_prime": -1,
+        "eps_prime": 1
+      },
+      "lorentzian_allows_simultaneous_J_and_gamma_projection": true,
+      "lorentzian_product_ko_dim_mod_8": 0,
+      "lorentzian_total_signs": {
+        "eps": 1,
+        "eps_double_prime": 1,
+        "eps_prime": 1
+      }
+    },
+    "proposals_audit_matrix": [
+      {
+        "bosonic_gravity_action_present": true,
+        "fermion_doubling_solved_natively": false,
+        "key_obstruction": "Truncated a_4 yields sub-Planckian spin-2 ghost/tachyon; full f(D^2/Lambda^2) hits BV tachyon + timelike exp blowup; +119.7 dex CC floor.",
+        "ko_dim_total_mod_8": 2,
+        "lorentzian_bosonic_spectral_action": false,
+        "nonperturbative_lorentzian_qg_path_integral": false,
+        "proposal": "Chamseddine-Connes-Marcolli Euclidean Spectral Action (hep-th/9606001, 0608226, 0610241)",
+        "signature": "Euclidean (4,0)"
+      },
+      {
+        "bosonic_gravity_action_present": false,
+        "fermion_doubling_solved_natively": true,
+        "key_obstruction": "Solves fermionic doubling & Majorana seesaw in Lorentzian signature, but hyperbolic D_M has non-compact resolvent; explicitly lacks Lorentzian bosonic spectral action (p. 11).",
+        "ko_dim_total_mod_8": 0,
+        "lorentzian_bosonic_spectral_action": false,
+        "nonperturbative_lorentzian_qg_path_integral": false,
+        "proposal": "Barrett Lorentzian Spectral Triple (hep-th/0608221)",
+        "signature": "Lorentzian (3,1) / (1,3)"
+      },
+      {
+        "bosonic_gravity_action_present": false,
+        "fermion_doubling_solved_natively": true,
+        "key_obstruction": "Induces Lorentzian fermionic action and sigma scalar via twist, but admits no Lorentzian bosonic spectral action (1906.09583 p. 66; 2002.11700 p. 7).",
+        "ko_dim_total_mod_8": 0,
+        "lorentzian_bosonic_spectral_action": false,
+        "nonperturbative_lorentzian_qg_path_integral": false,
+        "proposal": "Twisted Spectral Triples (Devastato-Filaci-Martinetti-Singh 2002.11700)",
+        "signature": "Euclidean -> Lorentzian transition via twist rho"
+      },
+      {
+        "bosonic_gravity_action_present": false,
+        "fermion_doubling_solved_natively": true,
+        "key_obstruction": "Replaces spectral action with Connes-Lott Yang-Mills action, explicitly omitting gravity (2010.04960 p. 1); spectral action version (2012.11196) breaks B-L symmetry-breaking constraint.",
+        "ko_dim_total_mod_8": 0,
+        "lorentzian_bosonic_spectral_action": false,
+        "nonperturbative_lorentzian_qg_path_integral": false,
+        "proposal": "Indefinite Krein Spectral Triple + Connes-Lott B-L (Besnard-Brouder 2010.04960)",
+        "signature": "Lorentzian globally hyperbolic"
+      },
+      {
+        "bosonic_gravity_action_present": true,
+        "fermion_doubling_solved_natively": false,
+        "key_obstruction": "Volume quantization q(M) >= 5 is purely Euclidean/kinematic (like classical fixed-volume unimodular gravity; 0.00 dex screening of EW/QCD latent heat); matrix Feynman rules assume flat Euclidean R^4 with gravity turned off (p. 83).",
+        "ko_dim_total_mod_8": 2,
+        "lorentzian_bosonic_spectral_action": false,
+        "nonperturbative_lorentzian_qg_path_integral": false,
+        "proposal": "Two-Sided Heisenberg Volume Quantization & Matrix Spectral Action (Chamseddine 2511.05909)",
+        "signature": "Euclidean compact Riemannian spin 4-manifold (flat R^4 for matrix quantization)"
+      }
+    ]
+  },
+  "pillar": "P3_lorentzian_spectral_triples_nonlocal_and_quantization",
+  "verdict_inputs": {
+    "lorentzian_bosonic_spectral_action_constructed": false,
+    "nonlocal_entire_cutoff_hits_dispersion_or_tachyon_wall": true,
+    "nonperturbative_lorentzian_qg_path_integral_constructed": false
+  }
+}
