@@ -1,0 +1,36 @@
+{
+  "baseline": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "scope": "4D asymptotically flat gravity–SM, with hh, hγ, γγ helicity channels and all cut states accounted for",
+  "normalization": {
+    "planck": "reduced M_P=(8πG_N)^(-1/2)",
+    "couplings": ["M^8 g_0", "M^4 g_2", "M^4 f_2", "M^6 g_3", "M^2 β"],
+    "g_0": "MHV analytic s^4 coefficient after common light-cut subtraction",
+    "cubic_slice": "3 |γ| M^4 ≤ 1 in CEMZ normalization, including γ=0",
+    "c4_target": "M=M_P, with pole mass Re√s and width −2 Im√s"
+  },
+  "common": [
+    "same_ir_safe_operator_and_dispersion",
+    "all_helicity_crossing_and_light_cut_matching",
+    "all_energy_spin_tails_certified"
+  ],
+  "l1_open_03": {
+    "close": "All common gates, certified physical primal and dual for both extrema in the same slice, and two nonnegative endpoint gaps each at most 1/100 in M^8 g_0 including all errors.",
+    "statuses": ["CLOSED", "OPEN"],
+    "max_endpoint_gap": "1/100"
+  },
+  "c4": {
+    "NO_RESONANCE_SURVIVES": "PRIMAL_FEASIBLE. At least one small-cubic physical completion survives the no-resonance restriction. Requires verified absence of stable or narrow J≥4 poles with mass below M_P on the specified physical and adjacent sheets.",
+    "HIGHER_SPIN_FORCED": "DUAL_INFEASIBLE. Outward-rounded strictly separating dual excludes the entire no-resonance small-cubic class, with a pole-sensitive argument rather than a bound on total discontinuity alone.",
+    "HOLD_TRUNCATION_GAP": "Neither direction verified, or incompatible certificates claimed.",
+    "narrow_width_fraction": "1/10",
+    "no_resonance_scope": "physical sheet and sheets adjacent across the physical cuts for the coupled amplitudes, with 0 ≤ Γ/m ≤ 1/10"
+  },
+  "preflight": "A physical optimization requires an identified common operator, dispersion map and error model. Diagnostic cones cannot satisfy the physical gates.",
+  "local_control": {
+    "spins": [4, 6, 8, 10],
+    "j_max": [4, 6, 10],
+    "sqrt_s_over_M": [[1, 2, 4], [1, 2, 4, 16], [1, 2, 4, 16, 64]],
+    "arithmetic": "Rational witnesses, Arb 128-bit or better, and single-threaded numerical solve",
+    "scope": "Rank-one analytic partial-wave model without a gravity crossing map, solely to audit the Schur cone, energy truncation and continuum-versus-pole inference."
+  }
+}
