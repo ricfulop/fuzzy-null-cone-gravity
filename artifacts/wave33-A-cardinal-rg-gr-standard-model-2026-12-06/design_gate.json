@@ -1,0 +1,114 @@
+{
+  "schema_version": "wave33-A-design-gate-v1",
+  "track_id": "wave33_A_cardinal_rg_gr_standard_model",
+  "track_title": "Wave 33 Track W33-A: Non-Wilsonian Cardinal RG=GR Extended to 3-Gen Standard Model, Phase Transitions, 2-Loop Stability & Collider/Cosmological Vise",
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "branch": "research/wave33-A-cardinal-rg-gr-standard-model-2026-12-06",
+  "quarantined_commits": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "verdict_enum": [
+    "CONSTRUCTIVE_SM_CARDINAL_VIABLE",
+    "SCOPED_OBSTRUCTION_CARDINAL_SM",
+    "HOLD_EXACT_OPEN_GAP"
+  ],
+  "governance_invariants": {
+    "fabricated_proxy_spectrum_used": false,
+    "w26_1_ab0ae252_dependency_used": false,
+    "remote_cloud_spend_usd": 0,
+    "tracked_cloud_runs": 0,
+    "banned_token_hits_allowed": 0,
+    "home_path_leak_hits_allowed": 0,
+    "min_mpmath_dps": 100,
+    "max_crosscheck_rel_err": 1e-9,
+    "min_crosscheck_checks": 16,
+    "min_lean_theorems": 16,
+    "min_lean_mutations_rejected": 6,
+    "min_figures_count": 2,
+    "min_figure_dpi": 300,
+    "required_pdf_font_family": "Arial",
+    "min_constructive_repairs_tested": 3
+  },
+  "quantitative_viability_thresholds": {
+    "lhc_min_cutoff_GeV": 14000.0,
+    "higgs_mass_GeV": 125.13,
+    "max_higgs_correction_ratio": 1.0,
+    "max_cardinality_over_sgh": 1.0,
+    "max_delta_neff": 0.17,
+    "max_cmb_shift_sigma": 3.0
+  },
+  "wave25_link1_pins": {
+    "exploratory/wave25_A5_common_cross_channel_cert/wave25_handoff.json": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623",
+    "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3",
+    "exploratory/wave25_A1c_wgc_matrix_cert/wave25_handoff.json": "1dbeaafe758468649cf0e6e56ede25d84ed719f48401b9708faa235bc2898fe0",
+    "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8",
+    "exploratory/wave25_A1c_wgc_matrix_cert/inputs/sm_light_spectrum_v1.json": "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08",
+    "exploratory/wave25_A2d_hh_flatspace_b4_corridor/wave25_handoff.json": "dcc37b5b4dedc537646a62c2f1b878b6b08362d8c3df74d77749525856dff2e8",
+    "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/a3g_handoff.json": "eeb8c9ba8d9a85f1f2a26f9d511159064b34d0b546a5537c8a731c74f6789088"
+  },
+  "primary_literature_grounding": {
+    "cardinal_rg_gr": [
+      "2611.26170v1",
+      "2008.09430v2",
+      "2109.09496v2",
+      "2404.12357v2",
+      "2503.17203v2",
+      "2505.11330v2"
+    ],
+    "ckn_holographic_uv_ir": [
+      "hep-th/9803132v2",
+      "1911.05778v1",
+      "2107.03530v1"
+    ],
+    "cosmology_desi_inflation": [
+      "2406.09964v2",
+      "2504.15332v1",
+      "2507.02738v1"
+    ]
+  },
+  "pillar_gates": {
+    "pillar1": {
+      "required_checks": [
+        "baseline_2611_eqs_29_76_reproduced",
+        "sm_3gen_exact_thresholds_and_dof_audited",
+        "fermion_dominance_root_loss_and_entropy_sign_proven",
+        "repair_r1_graviton_ghost_horizon_tested",
+        "repair_r2_holographic_species_and_depleted_dos_tested",
+        "repair_r3_bosonic_dark_sector_neff_collider_tested"
+      ]
+    },
+    "pillar2": {
+      "required_checks": [
+        "exact_vise_identity_proven",
+        "branch_a_lhc_and_qed_cutoff_audited",
+        "branch_b_higgs_stability_and_superholographic_n_audited",
+        "super_gut_proton_decay_scale_tested",
+        "all_repairs_scanned_across_vise"
+      ]
+    },
+    "pillar3": {
+      "required_checks": [
+        "ewsb_tree_and_mass_threshold_response_quantified",
+        "qcd_chiral_condensate_response_quantified",
+        "two_loop_lambda_phi4_and_top_yukawa_audited",
+        "w31_a_unimodular_pretuning_comparison_quantified"
+      ]
+    },
+    "pillar4": {
+      "required_checks": [
+        "fixed_n_inflation_suppression_quantified",
+        "dynamical_n_ckn_desi_bao_and_cmb_bbn_audited",
+        "cribiori_tonioni_uv_ir_inflation_bound_quantified",
+        "wave25_link1_pins_and_ir_floor_calibrated"
+      ]
+    }
+  },
+  "task0_frozen_files": [
+    "design_gate.json",
+    "verdict.py",
+    "test_gate.py",
+    "conftest.py"
+  ]
+}
