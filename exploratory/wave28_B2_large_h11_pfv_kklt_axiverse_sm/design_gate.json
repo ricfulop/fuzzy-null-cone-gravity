@@ -1,0 +1,203 @@
+{
+  "schema_version": "wave28-B2-design-gate/1",
+  "track": "wave28_B2_large_h11_pfv_kklt_axiverse_sm",
+  "track_code": "W28-B2",
+  "branch": "research/wave28-B2-large-h11-pfv-kklt-axiverse-sm-2026-12-06",
+  "baseline_commit": "86058231da7fe02bdb454ce7ff76a36a8bbbe6a9",
+  "quarantined_non_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "core_objective": "Audit all published large-h11 conifold-PFV KKLT de Sitter and supersymmetric AdS vacua (DKMM19 1912.10047, DKMMR21 2107.09064, MMNS24 2406.13751, CMMNS26 2612.06295) across four pillars in 120-digit mpmath: (P1) exact vacuum re-audit of AdS->dS uplift, warped throat hierarchy, overall and divisor-level Singular-Bulk warping vs BDGL g_s M^2 >= 46.1, KPV M > 12, remaining D3 tadpole Q_rem, and alpha'/instanton control; (P2) high-h11 axiverse and cosmology audit covering exact gravitino/modulus masses vs 30 TeV CMP floor, Lee-2020 fifth-force bound, Delta N_eff < 0.17, stellar/SMBH BHSR + bosenova self-interaction thresholds, and the observed cosmological constant vise; (P3) same-CY3 3-generation U(1)_Y-clean chiral Standard Model embedding audit against Jain 2610.28730 componentwise O7-/SO(8) no-go, zero remaining tadpole, rigid-divisor stabilization and lossless compensator lock-in, and h11_- = 0 BMP07 D-term/charged-instanton obstruction; and (P4) SHA-256-pinned W26-1 Link-1 coupled multi-channel SDP scoring with fail-closed Link-4 governance and Pure-Init Lean 4.36.0 certification.",
+  "compute_policy": {
+    "local_cpu_only": true,
+    "remote_spend_usd": 0,
+    "tracked_runs_count": 0,
+    "max_cpu_threads": 1,
+    "nice_level": 19
+  },
+  "pinned_w26_1_sha256": {
+    "uv_eft_gate.py": "382afb53176e2b82d4c238ac40295bce95f2882b4f95dbedae966ecd1f82bb66",
+    "design_gate.json": "f9d2abd37f7fdc8db7d68f02c53663aa20db2f577626b25c1e795ffdcbf0c839",
+    "verdict.py": "7439598f94715c57720119577249fc33315dece094f169eecfed9add029db2e1",
+    "results/w1_hgamma_g2_g3_sm.json": "862347ee067b7fb4943723d33d1e6810eb273676dfa1f1cc9d46b08de3922190",
+    "results/w2_coupled_multichannel_sdp.json": "357f9e779c8f08d096575b86d473bbeec22a182fccc53d932e8a5a9787f15cca",
+    "inputs/a5_handoff.json": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623",
+    "inputs/a1c_handoff.json": "1dbeaafe758468649cf0e6e56ede25d84ed719f48401b9708faa235bc2898fe0"
+  },
+  "primary_literature_sources": [
+    {
+      "id": "BMP07",
+      "arxiv": "0711.3389",
+      "role": "Moduli stabilization vs chirality tension in Type IIB orientifolds: magnetized D7 U(1) FI D-terms and charged Kahler moduli obstructing nonperturbative superpotentials"
+    },
+    {
+      "id": "BDGL18",
+      "arxiv": "1809.06861",
+      "role": "Bena-Dudas-Grana-Lust conifold modulus destabilization bound sqrt(g_s)*M > 6.8 (g_s M^2 >= 46.1) for a single anti-D3 brane in a KS throat"
+    },
+    {
+      "id": "CMW19",
+      "arxiv": "1902.01412",
+      "role": "Carta-Moritz-Westphal throat-gluing and warping control in KKLT"
+    },
+    {
+      "id": "DKMM19",
+      "arxiv": "1912.10047",
+      "role": "Demirtas-Kim-McAllister-Moritz perturbatively flat vacua (PFV) construction and CP4_[1,1,1,6,9] benchmark |W_0| = 2.037e-8"
+    },
+    {
+      "id": "GHJ20",
+      "arxiv": "2009.03914",
+      "role": "Gao-Hebecker-Junghans singular-bulk problem in KKLT (|d h|/h >= g_s M^2 tau_Sigma / V_E^(2/3)) and large-h11 / dual Coxeter scaling"
+    },
+    {
+      "id": "MMLMS21",
+      "arxiv": "2103.06812",
+      "role": "Mehta-Demirtas-Long-Marsh-McAllister-Stott black-hole superradiance exclusions and bosenova f_pert thresholds across 1 <= h11 <= 491"
+    },
+    {
+      "id": "DKMMR21",
+      "arxiv": "2107.09064",
+      "role": "Demirtas-Kim-McAllister-Moritz-Rios-Tascon explicit SUSY AdS vacua at h11 = 51, 81, 113, 214 with |W_0| in [1.13e-95, 4.1e-21]"
+    },
+    {
+      "id": "BGK22",
+      "arxiv": "2206.08400",
+      "role": "Blumenhagen-Gligovic-Kaddachi mass hierarchies and species-scale decoupling constraints in DKMM-refined KKLT"
+    },
+    {
+      "id": "GMMM23",
+      "arxiv": "2309.13145",
+      "role": "Gendler-Marsh-McAllister-Moritz axion couplings, kinetic isolation, and cosmological bounds in the Kreuzer-Skarke axiverse"
+    },
+    {
+      "id": "MMNS24",
+      "arxiv": "2406.13751",
+      "role": "McAllister-Moritz-Nally-Schachner Candidate de Sitter Vacua: 5 benchmark compactifications (30 dS vacua) at h11 = 93, 150 plus Table 8-10 AdS vacua"
+    },
+    {
+      "id": "CG25",
+      "arxiv": "2507.12516",
+      "role": "Cheng-Gendler Universality in the Axiverse: universal divisor-volume approximation for f_a,I and m_a,I across Kreuzer-Skarke CY3s"
+    },
+    {
+      "id": "JAIN26A",
+      "arxiv": "2610.28730",
+      "role": "Mudit Jain no-go theorem proving zero net quark-doublet chirality I_Q = 0 for componentwise D7-tadpole cancellation on smooth O7^- orientifolds (including symplectic factors, repeated classes, and Whitney remainders)"
+    },
+    {
+      "id": "JAIN26B",
+      "arxiv": "2611.05480",
+      "role": "Mudit Jain simultaneous Freed-Witten period quantization on smooth divisors with bulk B_2,+ = (1/2)[R]"
+    },
+    {
+      "id": "CMMNS26",
+      "arxiv": "2612.06295",
+      "role": "Compagnin-MacFadden-McAllister-Moritz-Nally-Schachner A Landscape from a Polytope: 1,159,086 compensated candidate dS vacua on h11 = 347, h21 = 11 with PSO(8) compensator bundles"
+    }
+  ],
+  "frozen_physics_thresholds": {
+    "mpmath_dps": 120,
+    "M_P_GeV": "2435360000000000000",
+    "hbar_c_GeV_um": "1.973269804e-10",
+    "lambda_obs_Mpl4": "1e-120",
+    "kpv_min_flux_M": 12,
+    "ks_throat_min_gs_M": "1",
+    "bdgl_min_gs_M2": "461/10",
+    "singular_bulk_min_V23_over_Qthroat": "1",
+    "singular_bulk_min_V23_over_QO": "1",
+    "ghj20_max_gsM2_tau_over_V23": "1",
+    "max_weak_coupling_gs": "3/10",
+    "min_potent_curve_vol_string_frame": "1",
+    "max_divisor_warping_g_N1": "1",
+    "cmp_min_modulus_mass_GeV": "30000",
+    "dneff_upper_95": "17/100",
+    "bhsr_stellar_band_eV": [
+      "1e-13",
+      "1e-11"
+    ],
+    "bhsr_stellar_extended_band_eV": [
+      "2.6e-14",
+      "2.2e-11"
+    ],
+    "bhsr_stellar_fa_free_GeV": "1e14",
+    "bhsr_stellar_fa_cutoff_GeV": "1e12",
+    "bhsr_smbh_band_eV": [
+      "1e-21",
+      "1e-16"
+    ],
+    "bhsr_smbh_exact_MMLMS21_band_eV": [
+      "2.6e-21",
+      "9.6e-17"
+    ],
+    "bhsr_smbh_fa_free_GeV": "1e16",
+    "bhsr_smbh_fa_cutoff_GeV": "1e15",
+    "short_range_lee2020_lo_um": "38.6",
+    "short_range_lee2020_hi_um": "100.0",
+    "required_chiral_generations_IQ": 3,
+    "min_d3_sm_quiver_covering_charge": 6,
+    "forbid_fabricated_proxy_spectrum": true,
+    "independent_crosscheck_max_rel_err": "1/1000000000",
+    "min_lean_mutations_rejected": 6
+  },
+  "tasks": {
+    "P1_vacuum_reaudit": {
+      "description": "120-digit mpmath re-audit of all published MMNS24 (5 dS + Table 8/9 AdS), CMMNS26 (6 flagship dS + 1,159,086 ensemble bounds), DKMMR21 (5 AdS), and DKMM19 (1 PFV) vacua for AdS->dS uplift, warping hierarchy, Singular-Bulk V_E^(2/3)/Q_throat and V_E^(2/3)/Q_O, GHJ20 Eq. (4.2), BDGL g_s M^2 >= 46.1, KPV M > 12, Frey-Polchinski quantization, Q_rem, and alpha'/instanton control.",
+      "allowed_grades": [
+        "PASS_CONTROLLED_DS_WITH_BDGL_AND_SB",
+        "PARTIAL_BULK_CLEAR_BDGL_AND_CONTROL_OBSTRUCTED",
+        "OBSTRUCTED_SINGULAR_BULK_AND_BDGL",
+        "OPEN"
+      ]
+    },
+    "P2_axiverse_cosmology": {
+      "description": "120-digit mpmath audit of gravitino mass m_3/2, Hubble scale H_dS, lightest modulus mass m_min, full h11 Kahler axion mass and decay-constant spectra, stellar/SMBH BHSR + bosenova thresholds, 30 TeV CMP/BBN floor, Lee-2020 fifth-force bound, Delta N_eff < 0.17, and observed cosmological constant vise across published large-h11 vacua and generic stretched-cone axiverse comparisons.",
+      "allowed_grades": [
+        "PASS_COSMO_AXIVERSE_AND_REALISTIC_CC",
+        "BIFURCATED_SMALL_W0_CMP_KILL_MOD_W0_HIGH_CC_NO_QCD_AXION",
+        "OBSTRUCTED_CMP_OR_BHSR_ALL_VACUA",
+        "OPEN"
+      ]
+    },
+    "P3_chiral_sm_audit": {
+      "description": "Same-CY3 3-generation U(1)_Y-clean chiral Standard Model embedding audit across all published DKMMR21, MMNS24, and CMMNS26 orientifolds: Jain 2610.28730 componentwise O7-/SO(8) and Whitney-remainder no-go (I_Q = 0 != 3), zero remaining D3 tadpole Q_rem = 0, rigid-divisor stabilization and lossless PSO(8) compensator lock-in, and h11_- = 0 BMP07 D-term/charged-instanton obstruction.",
+      "allowed_grades": [
+        "PASS_SAME_CY3_CHIRAL_SM",
+        "OBSTRUCTED_CHIRAL_SM_NOGO_AND_ZERO_TADPOLE",
+        "OPEN"
+      ]
+    },
+    "P4_link1_eft_gate": {
+      "description": "SHA-256-pinned W26-1 uv_eft_gate.py single-channel and coupled multi-channel SDP scoring of diagnostic closed-string EFTs from published vacua and any unified survivors, enforcing fabricated_proxy_spectrum_used = false and fail-closed Link-4 governance.",
+      "allowed_grades": [
+        "SURVIVES_LINK1_UNIFIED",
+        "DIAGNOSTIC_EFT_LINK1_ADMISSIBLE_ZERO_UNIFIED_SURVIVORS",
+        "REJECTED_BY_LINK1_SDP",
+        "OPEN"
+      ]
+    },
+    "V1_crosscheck_and_lean": {
+      "description": "Zero-local-import SymPy/120-digit mpmath independent cross-check (max_rel_err <= 1e-9) and Pure-Init Lean 4.36.0 certificate (0 imports beyond Init, 0 warnings, 0 sorry, 0 Classical.choice, 0 native_decide, >= 6 live failing kernel mutations rejected).",
+      "allowed_grades": [
+        "PASS",
+        "FAIL",
+        "OPEN"
+      ]
+    },
+    "V2_repro_figures_hygiene": {
+      "description": "Deterministic reproduce.py --check, 300-dpi Arial-only PNG+PDF figures verified via pdffonts, strict RFC-8259 JSON, Task-0 0-byte diff/SHA-256 immutability, zero banned tokens/user-home paths/secrets, and 100% pytest -p no:cacheprovider -W error pass.",
+      "allowed_grades": [
+        "PASS",
+        "FAIL",
+        "OPEN"
+      ]
+    }
+  },
+  "verdict_classes": [
+    "SURVIVOR_LARGE_H11_PFV_KKLT",
+    "SCOPED_OBSTRUCTION_LARGE_H11_PFV_KKLT",
+    "HOLD_EXACT_OPEN_GAP"
+  ]
+}
