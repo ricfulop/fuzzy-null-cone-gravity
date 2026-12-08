@@ -1,0 +1,40 @@
+{
+  "amended_check": {
+    "P.reverted_fix_mutants_detected": true
+  },
+  "amended_evaluation": {
+    "deliverables_not_true": [],
+    "patch_checks_false": [],
+    "patch_checks_missing_or_non_boolean": [],
+    "scope_invariants_not_true": [],
+    "unknown_checks": [],
+    "verdict": "PATCH_VERIFIED"
+  },
+  "amended_per_mutant": {
+    "M1_term_comparator_gt": true,
+    "M2_length_after_trim": true,
+    "M3_plain_repr": true,
+    "M4_input_comparator_ge": true,
+    "M5_no_snapshot_no_wrapper": true
+  },
+  "frozen_m3": {
+    "change": "_short returns repr(value) truncated, as in the pinned gate",
+    "must_fail_x26_1r": [
+      "direct_oversize_units"
+    ]
+  },
+  "frozen_rule": "each mutant is a copy of the patched gate with one fix reverted or one over-strict change; it must fail every listed X26-1R case under X26-1R's probe or every listed boundary-table row",
+  "id": "AMD-01",
+  "m3_boundary_rows_failed": [
+    "C01_units_negative_10_100000",
+    "C03_units_raising_repr_object",
+    "C04_units_nested_list_depth_100000",
+    "C05_units_str_subclass",
+    "C06_units_bytes",
+    "X4_direct_oversize_units"
+  ],
+  "m3_x26_probe_failed_cases": [],
+  "observation": "M3 (the pinned _short, repr then truncate) raises ValueError on units = 10^5000 inside the evaluator; the patch's fail-closed wrapper, which M3 keeps, turns it into FAIL_CLOSED_INVALID with internal_error:ValueError, and X26-1R's probe checks only the status and the corridor flags, so the case passes",
+  "proposed_m3_rule": "M3 must fail boundary-table row X4_direct_oversize_units, the frozen row for the same X26-1R case, whose criteria require the error code invalid_units:<int with 16610 bits> and no internal_error",
+  "status": "proposed after the freeze by this track; not accepted here; the frozen verdict in results/verdict.json stands unless a reviewer accepts this amendment"
+}

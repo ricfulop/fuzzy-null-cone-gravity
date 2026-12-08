@@ -1,0 +1,15 @@
+id	date	decision	reason	evidence
+D01	2026-12-07	Branch research/wave43-w26-1r2-uv-gate-patch-2026-12-07 from base 41c9103d; none of the three quarantined commits is an ancestor	brief rule 1	results/verdict_inputs.json scope_detail.baseline
+D02	2026-12-07	Task-0 freeze 496f8504 of design_gate.json and verdict.py, in the lane and the mirror, before any patched-gate run	brief rule 4	git show --stat 496f8504
+D03	2026-12-07	Input comparator kept as > so that abs(x) = 1e150 is admitted	W26-1R report.md line 87 and gate docstring lines 20-22; X26-1R huge_scale_ratio expects ADMISSIBLE at 1e150	boundary rows I01-I09; mutant M4 fails huge_scale_ratio
+D04	2026-12-07	Coupling and term comparators changed to >= so that only abs(t) < 1e300 is admitted	documented: every product term must stay below 1e300; X26-1R limits_positive_exact and beta_squared_exact	boundary rows X1, X2, T01-T18
+D05	2026-12-07	String length measured on the raw value before trimming	X26-1R guard_trim_length: 65 spaces then 1e-6	boundary rows X3, L01-L11
+D06	2026-12-07	Bounded never-raising _short, fail-closed wrapper, stored-item snapshot, exact dict type test	X26-1R direct_oversize_units; boundary table control rows C01-C17	boundary rows X4, C01-C17
+D07	2026-12-07	Bounds parsed from the hashed bytes by a local strict JSON reader; verdict import dropped	standalone gate; the parsed bytes are the hashed bytes	results/static_checks.json bounds_pin
+D08	2026-12-07	W26-1R guard row product_at_guard_edge expected FAIL_CLOSED_INVALID (pre-registered change)	beta^2 = abs(beta g3) = 1e300 is at the documented limit	results/w26_rows.json
+D09	2026-12-07	Fuzz of 40,606 cases: W26-1R generator 20,000, boundary generator 20,000, isolated children 606	design_gate.json fuzz section	results/fuzz.json
+D10	2026-12-07	Frozen verdict PATCH_REFUTED reported as computed; frozen files not modified	mutant M3 survives X26-1R's status-only probe because the fail-closed wrapper masks it	results/mutants.json; results/verdict.json
+D11	2026-12-07	Amendment AMD-01 proposed (M3 judged on boundary row X4) and not self-accepted	keeps the pre-registration intact while recording the evidence	results/amendment_01.json
+D12	2026-12-07	Lean certificate in pure Init with decide +kernel, 31 theorems and 11 semantic mutants	deliverable requirement lean and lean_content	results/lean.json
+D13	2026-12-07	Local CPU only, one thread, lean -j1, no remote or GPU spend	brief rule 3	results/verdict_inputs.json scope_detail.compute
+D14	2026-12-07	PDF hygiene decoder reads each stream's own /Filter entry and records an undecodable stream as a finding	the scanner read a font descriptor's /Flags as the /Fl filter and crashed on the re-rendered figure	hygiene.py; tests/test_w43_patch.py

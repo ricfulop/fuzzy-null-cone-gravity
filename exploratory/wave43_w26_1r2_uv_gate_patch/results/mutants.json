@@ -1,0 +1,131 @@
+{
+  "checks": {
+    "P.reverted_fix_mutants_detected": false
+  },
+  "mutants": {
+    "M1_term_comparator_gt": {
+      "boundary_rows_failed": [
+        "T03_g2_exactly_minus_1e300",
+        "T05_beta2_exactly_1e300_negative_beta",
+        "T07_beta2_at_1e300_beta_g3_below",
+        "T09_f2_exactly_1e300",
+        "T10_c_hpsi_exactly_1e300",
+        "T11_c_4psi_exactly_1e300",
+        "T12_g3_exactly_1e300",
+        "T13_beta_hat_1e150_beta2_1e300",
+        "T14_c_R2F2_exactly_1e300",
+        "T15_c_hh_exactly_1e300",
+        "X1_limits_positive_exact",
+        "X2_beta_squared_exact"
+      ],
+      "boundary_rows_total": 75,
+      "change": "both product-term comparators >= back to >",
+      "detected": true,
+      "detected_by_any_harness": true,
+      "harness": "X26-1R probe",
+      "listed_cases_failed": {
+        "beta_squared_exact": true,
+        "limits_positive_exact": true
+      },
+      "mutant_sha256": "414723507a4a0a0d9b793b7cc13caeb0cea199f6790a2581cd6c7d33360f91f3",
+      "x26_probe_failed_cases": [
+        "beta_squared_exact",
+        "limits_positive_exact"
+      ],
+      "x26_probe_total": 237
+    },
+    "M2_length_after_trim": {
+      "boundary_rows_failed": [
+        "L02_raw_65_leading_spaces",
+        "L03_raw_65_trailing_tabs",
+        "L05_raw_65_unicode_spaces",
+        "L09_million_spaces",
+        "X3_guard_trim_length"
+      ],
+      "boundary_rows_total": 75,
+      "change": "the string length guard tests the trimmed string",
+      "detected": true,
+      "detected_by_any_harness": true,
+      "harness": "X26-1R probe",
+      "listed_cases_failed": {
+        "guard_trim_length": true
+      },
+      "mutant_sha256": "29f27366b9a83c44ebfbf68891a4e2aed3d35c90931146ac0cd67760cba0bba3",
+      "x26_probe_failed_cases": [
+        "guard_trim_length"
+      ],
+      "x26_probe_total": 237
+    },
+    "M3_plain_repr": {
+      "boundary_rows_failed": [
+        "C01_units_negative_10_100000",
+        "C03_units_raising_repr_object",
+        "C04_units_nested_list_depth_100000",
+        "C05_units_str_subclass",
+        "C06_units_bytes",
+        "X4_direct_oversize_units"
+      ],
+      "boundary_rows_total": 75,
+      "change": "_short returns repr(value) truncated, as in the pinned gate",
+      "detected": false,
+      "detected_by_any_harness": true,
+      "harness": "X26-1R probe",
+      "listed_cases_failed": {
+        "direct_oversize_units": false
+      },
+      "mutant_sha256": "2cb91bfa7801c151366e161b47f9b0bdb1592f31dedc7fb943119f9b19efd13b",
+      "x26_probe_failed_cases": [],
+      "x26_probe_total": 237
+    },
+    "M4_input_comparator_ge": {
+      "boundary_rows_failed": [
+        "E04_padded_exponent_150",
+        "I01_c_R2_exactly_1e150",
+        "I02_c_R2_exactly_minus_1e150",
+        "I04_g_2_int_10_150",
+        "I06_g_2_int_minus_10_150",
+        "I07_g_2_float_1e150",
+        "I09_huge_scale_ratio",
+        "T05_beta2_exactly_1e300_negative_beta",
+        "T07_beta2_at_1e300_beta_g3_below",
+        "T08_beta2_and_beta_g3_below",
+        "X2_beta_squared_exact"
+      ],
+      "boundary_rows_total": 75,
+      "change": "the input comparator > replaced by >= (over-strict)",
+      "detected": true,
+      "detected_by_any_harness": true,
+      "harness": "X26-1R probe",
+      "listed_cases_failed": {
+        "huge_scale_ratio": true
+      },
+      "mutant_sha256": "bdbe0d0b0751df9a9d0a73b0aee98f35e6b996a85db84075ff0bdad5c4989a48",
+      "x26_probe_failed_cases": [
+        "huge_scale_ratio"
+      ],
+      "x26_probe_total": 237
+    },
+    "M5_no_snapshot_no_wrapper": {
+      "boundary_rows_failed": [
+        "C11_dict_subclass_with_raising_lookups",
+        "C12_object_claiming_dict_class"
+      ],
+      "boundary_rows_total": 75,
+      "change": "params read through its own methods and the fail-closed wrapper removed",
+      "detected": true,
+      "detected_by_any_harness": true,
+      "harness": "boundary table",
+      "listed_cases_failed": {
+        "C11_dict_subclass_with_raising_lookups": true
+      },
+      "mutant_sha256": "53295cc3bd5d09ceca27a1340f171b60a35073b0b1c4261b43f6e9081220304c",
+      "x26_probe_failed_cases": [],
+      "x26_probe_total": 237
+    }
+  },
+  "patched_gate_sha256": "613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646",
+  "rule": "each mutant is a copy of the patched gate with one fix reverted or one over-strict change; it must fail every listed X26-1R case under X26-1R's probe or every listed boundary-table row",
+  "surviving_under_frozen_rule": [
+    "M3_plain_repr"
+  ]
+}
