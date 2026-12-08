@@ -1,0 +1,129 @@
+{
+  "track": "W42-INV1",
+  "title": "Instanton-safe 48-Weyl chiral SMG and stabilized bulk-gauged slab",
+  "baseline": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "branch": "research/wave42-inv1-instanton-safe-chiral-smg-2026-12-07",
+  "quarantine": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "inputs": {
+    "W34-C": "94e64b949e4fde5c8cb078c858172095604055e0",
+    "W35-C1": "2753ed238485967805791f7bde605178527da35c",
+    "W35-C1_task0": "67c76aa67812b9f89a66e5b6d54174a9476260e1"
+  },
+  "verdicts": [
+    "WALL_BROKEN_CONSTRUCTIVE",
+    "PARTIAL_BREAKTHROUGH_1A_ONLY",
+    "PARTIAL_BREAKTHROUGH_1B_ONLY",
+    "OBSTRUCTED_EXACT_NOGO"
+  ],
+  "decision_rule": "Integrity keys must all be the literal boolean true, otherwise no verdict is issued (fail closed). 1A passes iff every mechanism_1A criterion is the literal boolean true; 1B likewise. Both pass: WALL_BROKEN_CONSTRUCTIVE. Only 1A: PARTIAL_BREAKTHROUGH_1A_ONLY. Only 1B: PARTIAL_BREAKTHROUGH_1B_ONLY. Neither: OBSTRUCTED_EXACT_NOGO.",
+  "integrity": [
+    "custody_task0_frozen",
+    "quarantine_clean",
+    "w34c_onsite_mirror_replayed",
+    "w35c1_slab_baseline_replayed",
+    "no_fabricated_proxy"
+  ],
+  "mechanism_1A": {
+    "fock_space": "Three families x 16 on-site complex modes (48 Weyl components, SM plus nu_R), W34-C layout per family.",
+    "hamiltonian": "H(kappa) = sum_f [-(V_q,f + h.c.) - (V_l,f + h.c.)] - (kappa / N_T) (T + T^dag)",
+    "quartics": "W34-C V_q = eps_ab Q^{ia} Q^{jb} u_i d_j and V_l = L^1 L^2 e nu (creation vertices, unit coefficients)",
+    "dodecic_vertex": "T = tr(V_1 eps V_2 eps V_3 eps) with V_f^{bc} = eps_ad Phi_f^{abc} L_f^d and Phi_f^{abc} = eps_ijk Q_f^{ia} Q_f^{jb} Q_f^{kc} (creation operators, eps_01 = 1). Field content per family: one Q of each colour and one L; total 9 Q and 3 L, Delta B = Delta L = 3.",
+    "N_T": "3300",
+    "N_T_certificate": "N_T >= 2 * sum_terms prod_f ||V_f^{(bc)}||, with exact rational bounds ||V^{00}||^2, ||V^{11}||^2 <= 4801/100 and ||V^{01}||^2 <= 2401/100 certified by exact LDL inertia; ||T + T^dag|| <= 2 ||T||.",
+    "kappa_control": "0",
+    "kappa_certified": ["1/4", "1/2", "3/4"],
+    "kappa_sector_only_supplementary": ["4", "16", "64"],
+    "ground_sector": "Direct sum over n of B(n)^{(x)3} restricted to total 2T3 = 0, where B(n) is the single-family block with q - 2u = 3n, u - d = 0, colour weight zero, (n_nu - n_e) = 0 and (n_L1 - n_e) + (n_L2 - n_e) = n.",
+    "uniqueness_certificate": "kappa < 1/2: Weyl bound gap >= 1 - 2 kappa on the full Fock space. Any kappa < 1: every sector other than the ground sector has energy >= 3 e0 + 1 - kappa (single-family unique ground state with exact gap 1 from W34-C exact inertia), compared with the ground-sector Lanczos energy E0.",
+    "criteria": [
+      "A_gauge_invariance_exact",
+      "A_triality_exact",
+      "A_B_minus_L_exact",
+      "A_proton_dim6_amplitudes_zero",
+      "A_U1_L_explicitly_broken",
+      "A_U1_B_explicitly_broken",
+      "A_instanton_channel_nonzero",
+      "A_unique_ground_state",
+      "A_certified_gap_positive",
+      "A_zero_bilinear_condensates",
+      "A_kappa0_control_reproduces_W35C1_ward_zero",
+      "A_minimal_order_theorem_certified"
+    ],
+    "thresholds": {
+      "instanton_expectation_min_abs": 1e-6,
+      "commutator_norm_min": 1e-6,
+      "sector_gap_min": 1e-3,
+      "certified_gap_min": 1e-3,
+      "bilinear_abs_tol": 1e-10,
+      "eigen_residual_max": 1e-8
+    },
+    "minimal_order_claims": {
+      "Z3_lep_fermion_parity_and_integer_B_only": 6,
+      "with_exact_U1_B_minus_L": 12,
+      "degree_at_most_5_conserves_L": true
+    }
+  },
+  "mechanism_1B": {
+    "gauss_space": "W35-C1 open w-slice chain, one periodic physical site, four unit-Z2-charge flavours, two-component Wilson spinor per slice, dynamical Z2 loop link per slice, Gauss-fixed transverse links; neutral sector has 2^w C(8w,2) states.",
+    "widths": [2, 3, 4, 5],
+    "fixed": {
+      "wilson_mass": 0.75,
+      "wilson_r": 1.0,
+      "bulk_step": 1.0,
+      "mirror_pair_coupling": 4.0,
+      "magnetic_plaquette_K": 0.18,
+      "twist": 0.0,
+      "static_charges": "W35-C1 convention"
+    },
+    "baseline_w35c1": {
+      "loop_electric": 0.35,
+      "transverse_electric": 0.35,
+      "profiles": ["uniform", "tapered_magnetic_stiffness"],
+      "archived_neutral_gaps": {"uniform": [0.346077, 0.272272, 0.222083], "tapered": [0.346077, 0.227592, 0.197278]},
+      "replay_tolerance": 1e-6
+    },
+    "stabilized_design": {
+      "name": "anisotropic confining electric scaling",
+      "loop_electric_uniform": 1.4,
+      "transverse_electric_profile": "0.35 * 0.4^s for transverse link s (s = 0 adjoins the physical wall)",
+      "magnetic_plaquette_K_uniform": 0.18,
+      "analytic_pure_gauge_floor": "loop_electric - 2 K = 26/25 (open transverse-field Ising chain with h = 0.7, J = 0.18)"
+    },
+    "criteria": [
+      "B_gauss_law_exact",
+      "B_hermitian_exact",
+      "B_gauge_field_dynamical",
+      "B_neutral_gap_floor",
+      "B_no_monotonic_collapse",
+      "B_charged_threshold_positive",
+      "B_unitarity",
+      "B_transfer_positivity",
+      "B_wall_decoupling",
+      "B_analytic_floor_certified"
+    ],
+    "thresholds": {
+      "neutral_gap_floor": 0.5,
+      "saturation_ratio_w5_over_w4_min": 0.95,
+      "charged_threshold_min": 0.1,
+      "unitarity_entry_max": 1e-13,
+      "unitarity_time": 0.73,
+      "transfer_tau": 0.2,
+      "left_chiral_occupation_max_w4_w5": 1e-8,
+      "left_chiral_occupation_strictly_decreasing": true
+    }
+  },
+  "pre_freeze_scope": "Before this commit: W35-C1 baseline replay at widths 2-4 to identify the gap-limiting excitation (loop-flux mode with loop-electric field h = 0.175 and plaquette J = 0.18); exterior-algebra construction of T (576 monomials, invariance under colour and weak generators) and isovector norm estimates; dense-eigensolver timing on random matrices. No Mechanism 1A spectral computation and no stabilized-slab diagonalization were run.",
+  "policy": {
+    "fabricated_proxy_spectrum_used": false,
+    "link3_full_pass": false,
+    "link4_day0_pass": false,
+    "gate5_credit": "OPEN",
+    "full_4d_gravitational_consistency_claimed": false,
+    "paper_regulators_equated": false,
+    "remote_cloud_spend_usd": 0
+  }
+}

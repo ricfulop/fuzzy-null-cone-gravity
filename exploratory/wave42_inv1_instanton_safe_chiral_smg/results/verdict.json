@@ -1,0 +1,209 @@
+{
+ "checks": {
+  "1A": {
+   "A_B_minus_L_exact": {
+    "H0_and_T_preserve_B_minus_L": true,
+    "ground_state_B_minus_L_zero": true,
+    "lean": true
+   },
+   "A_U1_B_explicitly_broken": {
+    "T_delta_3B_is_9": true,
+    "commutator_H_B_on_ground": true
+   },
+   "A_U1_L_explicitly_broken": {
+    "T_nonzero_in_sector": true,
+    "commutator_H_L_on_ground": true
+   },
+   "A_certified_gap_positive": {
+    "N_T_inequality": true,
+    "frozen_certificate_bound": true,
+    "isovector_norms_exact": true,
+    "lanczos_free_bound": true,
+    "lean": true,
+    "single_family_gap_exact": true,
+    "variational_margin_nonnegative": true
+   },
+   "A_gauge_invariance_exact": {
+    "dodecic_colour_weak_commutators_zero_and_neutral": true,
+    "lean": true,
+    "lepton_quartic_singlet": true,
+    "quark_quartic_singlet": true,
+    "sector_hypercharge_zero": true
+   },
+   "A_instanton_channel_nonzero": {
+    "T_has_the_unit_weak_instanton_charges": true,
+    "ground_expectation_of_T": true
+   },
+   "A_kappa0_control_reproduces_W35C1_ward_zero": {
+    "commutators_zero": true,
+    "ground_energy_three_families": true,
+    "instanton_vertex_zero": true
+   },
+   "A_minimal_order_theorem_certified": {
+    "dodecic_witness_gauge_singlet": true,
+    "enumeration_matches_claims": true,
+    "lean": true,
+    "sextic_witness_gauge_singlet": true
+   },
+   "A_proton_dim6_amplitudes_zero": {
+    "H_commutes_with_Z3_lep": true,
+    "QQQL_and_uude_leave_ground_sector": true,
+    "lean": true
+   },
+   "A_triality_exact": {
+    "H0_and_T_preserve_L_mod_3": true,
+    "H0_delta_L_is_0": true,
+    "T_delta_L_is_3": true,
+    "ground_state_L_mod_3_zero": true,
+    "lean": true
+   },
+   "A_unique_ground_state": {
+    "eigen_residual": true,
+    "full_space_gap_bound": true,
+    "sector_gap": true
+   },
+   "A_zero_bilinear_condensates": {
+    "all_bilinears_leave_sector": true,
+    "densities_half": true
+   }
+  },
+  "1B": {
+   "B_analytic_floor_certified": {
+    "exact_pure_gauge_gap_above_bound": true,
+    "lean": true,
+    "uniform_bound_equals_26_over_25": true
+   },
+   "B_charged_threshold_positive": {
+    "all_widths": true
+   },
+   "B_gauge_field_dynamical": {
+    "electric_field_not_conserved": true,
+    "loop_flux_fluctuates": true
+   },
+   "B_gauss_law_exact": {
+    "dimension_formula": true,
+    "flavour_blocks_closed": true,
+    "lean": true
+   },
+   "B_hermitian_exact": {
+    "skew_part_has_no_entries": true
+   },
+   "B_neutral_gap_floor": {
+    "all_widths": true
+   },
+   "B_no_monotonic_collapse": {
+    "w5_over_w4": true
+   },
+   "B_transfer_positivity": {
+    "all_widths": true
+   },
+   "B_unitarity": {
+    "all_widths": true
+   },
+   "B_wall_decoupling": {
+    "strictly_decreasing": true,
+    "w4_w5_below_max": true
+   }
+  },
+  "integrity": {
+   "custody_task0_frozen": {
+    "task0": true
+   },
+   "no_fabricated_proxy": {
+    "lanczos_residuals": true,
+    "lean_clean": true,
+    "policy_flag": true,
+    "sector_dimension_from_blocks": true,
+    "slab_residuals": true
+   },
+   "quarantine_clean": {
+    "not_ancestors": true
+   },
+   "w34c_onsite_mirror_replayed": {
+    "inertia_components": true,
+    "lepton_and_product_gap": true,
+    "negative_inertia": true,
+    "quark_ground_energy": true
+   },
+   "w35c1_slab_baseline_replayed": {
+    "dense_check": true,
+    "replay_rows": true,
+    "w35c1_quartics_conserve_L": true
+   }
+  }
+ },
+ "evidence": {
+  "A_B_minus_L_exact": true,
+  "A_U1_B_explicitly_broken": true,
+  "A_U1_L_explicitly_broken": true,
+  "A_certified_gap_positive": true,
+  "A_gauge_invariance_exact": true,
+  "A_instanton_channel_nonzero": true,
+  "A_kappa0_control_reproduces_W35C1_ward_zero": true,
+  "A_minimal_order_theorem_certified": true,
+  "A_proton_dim6_amplitudes_zero": true,
+  "A_triality_exact": true,
+  "A_unique_ground_state": true,
+  "A_zero_bilinear_condensates": true,
+  "B_analytic_floor_certified": true,
+  "B_charged_threshold_positive": true,
+  "B_gauge_field_dynamical": true,
+  "B_gauss_law_exact": true,
+  "B_hermitian_exact": true,
+  "B_neutral_gap_floor": true,
+  "B_no_monotonic_collapse": true,
+  "B_transfer_positivity": true,
+  "B_unitarity": true,
+  "B_wall_decoupling": true,
+  "custody_task0_frozen": true,
+  "no_fabricated_proxy": true,
+  "quarantine_clean": true,
+  "w34c_onsite_mirror_replayed": true,
+  "w35c1_slab_baseline_replayed": true
+ },
+ "verdict": "WALL_BROKEN_CONSTRUCTIVE",
+ "w35c1_replay_rows": [
+  {
+   "left_occupation_relative_error": 1.8046605070806033e-14,
+   "neutral_gap_error": 1.7763568394002505e-15,
+   "profile": "w35c1_uniform",
+   "threshold_error": 2.6645352591003757e-15,
+   "width": 2
+  },
+  {
+   "left_occupation_relative_error": 6.411312543370266e-15,
+   "neutral_gap_error": 1.7763568394002505e-15,
+   "profile": "w35c1_uniform",
+   "threshold_error": 8.881784197001252e-16,
+   "width": 3
+  },
+  {
+   "left_occupation_relative_error": 8.136014959734673e-13,
+   "neutral_gap_error": 3.552713678800501e-15,
+   "profile": "w35c1_uniform",
+   "threshold_error": 3.552713678800501e-15,
+   "width": 4
+  },
+  {
+   "left_occupation_relative_error": 1.8046605070806033e-14,
+   "neutral_gap_error": 1.7763568394002505e-15,
+   "profile": "w35c1_tapered",
+   "threshold_error": 2.6645352591003757e-15,
+   "width": 2
+  },
+  {
+   "left_occupation_relative_error": 2.4417571336417606e-14,
+   "neutral_gap_error": 8.881784197001252e-16,
+   "profile": "w35c1_tapered",
+   "threshold_error": 0.0,
+   "width": 3
+  },
+  {
+   "left_occupation_relative_error": 2.3326249665152044e-12,
+   "neutral_gap_error": 2.6645352591003757e-15,
+   "profile": "w35c1_tapered",
+   "threshold_error": 1.7763568394002505e-15,
+   "width": 4
+  }
+ ]
+}
