@@ -1,0 +1,175 @@
+{
+  "schema_version": "wave29-route2-lean-status/1",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_file": "lean/Wave29Route2InverseDesign.lean",
+  "lean_passed": true,
+  "returncode": 0,
+  "pure_init_only": true,
+  "external_imports": [],
+  "theorems_count": 22,
+  "theorem_names": [
+    "thm01_bdgl_cmw_nc_floor_ge_70",
+    "thm02_A1_small_h11_kklt_singular_bulk_unsat",
+    "thm03_A1_small_h11_extra_u1_unsat",
+    "thm04_A2_large_h11_pfv_bdgl_shortfall_unsat",
+    "thm05_A2_large_h11_ed3_control_unsat",
+    "thm06_A2_large_h11_jain_and_zero_tadpole_unsat",
+    "thm07_A2_large_h11_cc_discretuum_vise_unsat",
+    "thm08_A3_A4_lvs_bulk_axion_flatness_unsat",
+    "thm09_A3_A4_jain_vs_whitney_split_dilemma_unsat",
+    "thm10_A4_med_h11_lvs_hydra_unsat",
+    "thm11_A5_ftheory_rigid_discriminant_vs_bdgl_unsat",
+    "thm12_A5_w27_3b_diophantine_mod395_unsat",
+    "thm13_A5_kodaira_4612_minimality_unsat",
+    "thm14_A6_c1b_mod5_poincare_tadpole_and_exotic_unsat",
+    "thm15_A7_N3_g2_hydra_universal_unsat_for_all_b3_ge_3",
+    "thm16_N3_g2_hydra_unique_b3_eq_2_clears",
+    "thm17_A7_g2_abkks_meson_wino_proton_unsat",
+    "thm18_A8_heterotic_and_asym_orbifold_unsat",
+    "thm19_A9_massive_iia_dgkt_o6_saturation_unsat",
+    "thm20_N5a_strong_ds_vs_ebao_thawing_unsat",
+    "thm21_N5b_N4_tcc_ebao_window_nonempty",
+    "thm22_disjoint_mus_no_single_axiom_rescue"
+  ],
+  "axiom_audit_count": 22,
+  "axiom_lines": [
+    "'Wave29Route2.thm01_bdgl_cmw_nc_floor_ge_70' depends on axioms: [propext, Quot.sound]",
+    "'Wave29Route2.thm02_A1_small_h11_kklt_singular_bulk_unsat' depends on axioms: [propext, Quot.sound]",
+    "'Wave29Route2.thm03_A1_small_h11_extra_u1_unsat' depends on axioms: [propext, Quot.sound]",
+    "'Wave29Route2.thm04_A2_large_h11_pfv_bdgl_shortfall_unsat' depends on axioms: [propext, Quot.sound]",
+    "'Wave29Route2.thm05_A2_large_h11_ed3_control_unsat' depends on axioms: [propext, Quot.sound]",
+    "'Wave29Route2.thm06_A2_large_h11_jain_and_zero_tadpole_unsat' depends on axioms: [propext, Quot.sound]",
+    "'Wave29Route2.thm07_A2_large_h11_cc_discretuum_vise_unsat' depends on axioms: [propext, Quot.sound]",
+    "'Wave29Route2.thm08_A3_A4_lvs_bulk_axion_flatness_unsat' depends on axioms: [propext, Quot.sound]",
+    "'Wave29Route2.thm09_A3_A4_jain_vs_whitney_split_dilemma_unsat' depends on axioms: [propext, Quot.sound]",
+    "'Wave29Route2.thm10_A4_med_h11_lvs_hydra_unsat' depends on axioms: [propext, Quot.sound]",
+    "'Wave29Route2.thm11_A5_ftheory_rigid_discriminant_vs_bdgl_unsat' depends on axioms: [propext, Quot.sound]",
+    "'Wave29Route2.thm12_A5_w27_3b_diophantine_mod395_unsat' depends on axioms: [propext, Quot.sound]",
+    "'Wave29Route2.thm13_A5_kodaira_4612_minimality_unsat' depends on axioms: [propext, Quot.sound]",
+    "'Wave29Route2.thm14_A6_c1b_mod5_poincare_tadpole_and_exotic_unsat' depends on axioms: [propext, Quot.sound]",
+    "'Wave29Route2.thm15_A7_N3_g2_hydra_universal_unsat_for_all_b3_ge_3' depends on axioms: [propext, Quot.sound]",
+    "'Wave29Route2.thm16_N3_g2_hydra_unique_b3_eq_2_clears' does not depend on any axioms",
+    "'Wave29Route2.thm17_A7_g2_abkks_meson_wino_proton_unsat' does not depend on any axioms",
+    "'Wave29Route2.thm18_A8_heterotic_and_asym_orbifold_unsat' depends on axioms: [propext, Quot.sound]",
+    "'Wave29Route2.thm19_A9_massive_iia_dgkt_o6_saturation_unsat' depends on axioms: [propext, Quot.sound]",
+    "'Wave29Route2.thm20_N5a_strong_ds_vs_ebao_thawing_unsat' depends on axioms: [propext, Quot.sound]",
+    "'Wave29Route2.thm21_N5b_N4_tcc_ebao_window_nonempty' does not depend on any axioms",
+    "'Wave29Route2.thm22_disjoint_mus_no_single_axiom_rescue' does not depend on any axioms"
+  ],
+  "warnings_count": 0,
+  "sorry_count": 0,
+  "classical_choice_count": 0,
+  "native_decide_count": 0,
+  "mutations_total": 12,
+  "mutations_rejected": 12,
+  "mutations": [
+    {
+      "mutation_id": "M01_bdgl_nc_floor_overclaim_71",
+      "returncode": 1,
+      "rejected_by_kernel": true,
+      "stderr_head": [
+        "<tmpdir>/M01_bdgl_nc_floor_overclaim_71.lean:35:2: error: omega could not prove the goal:",
+        "a possible counterexample may satisfy the constraints"
+      ]
+    },
+    {
+      "mutation_id": "M02_A1_small_h11_overclaim_h11_7",
+      "returncode": 1,
+      "rejected_by_kernel": true,
+      "stderr_head": [
+        "<tmpdir>/M02_A1_small_h11_overclaim_h11_7.lean:45:2: error: omega could not prove the goal:",
+        "a possible counterexample may satisfy the constraints"
+      ]
+    },
+    {
+      "mutation_id": "M03_A1_extra_u1_overclaim_h11_7",
+      "returncode": 1,
+      "rejected_by_kernel": true,
+      "stderr_head": [
+        "<tmpdir>/M03_A1_extra_u1_overclaim_h11_7.lean:55:2: error: omega could not prove the goal:",
+        "a possible counterexample may satisfy the constraints"
+      ]
+    },
+    {
+      "mutation_id": "M04_A2_bdgl_ceiling_relaxed_47000",
+      "returncode": 1,
+      "rejected_by_kernel": true,
+      "stderr_head": [
+        "<tmpdir>/M04_A2_bdgl_ceiling_relaxed_47000.lean:68:2: error: omega could not prove the goal:",
+        "a possible counterexample may satisfy the constraints"
+      ]
+    },
+    {
+      "mutation_id": "M05_A2_ed3_control_relaxed_1200",
+      "returncode": 1,
+      "rejected_by_kernel": true,
+      "stderr_head": [
+        "<tmpdir>/M05_A2_ed3_control_relaxed_1200.lean:79:2: error: omega could not prove the goal:",
+        "a possible counterexample may satisfy the constraints"
+      ]
+    },
+    {
+      "mutation_id": "M06_A3_A4_whitney_cap_raised_170",
+      "returncode": 1,
+      "rejected_by_kernel": true,
+      "stderr_head": [
+        "<tmpdir>/M06_A3_A4_whitney_cap_raised_170.lean:128:78: error: Application type mismatch: The argument",
+        "  hcap"
+      ]
+    },
+    {
+      "mutation_id": "M07_A4_hydra_dneff_threshold_25pct",
+      "returncode": 1,
+      "rejected_by_kernel": true,
+      "stderr_head": [
+        "<tmpdir>/M07_A4_hydra_dneff_threshold_25pct.lean:142:83: error: Application type mismatch: The argument",
+        "  hact"
+      ]
+    },
+    {
+      "mutation_id": "M08_A5_diophantine_rhs_divisible_395",
+      "returncode": 1,
+      "rejected_by_kernel": true,
+      "stderr_head": [
+        "<tmpdir>/M08_A5_diophantine_rhs_divisible_395.lean:160:83: error: Application type mismatch: The argument",
+        "  heq"
+      ]
+    },
+    {
+      "mutation_id": "M09_A6_c1b_tadpole_cap_raised_220",
+      "returncode": 1,
+      "rejected_by_kernel": true,
+      "stderr_head": [
+        "<tmpdir>/M09_A6_c1b_tadpole_cap_raised_220.lean:206:12: error: omega could not prove the goal:",
+        "a possible counterexample may satisfy the constraints"
+      ]
+    },
+    {
+      "mutation_id": "M10_A7_N3_g2_hydra_overclaim_b3_ge_2",
+      "returncode": 1,
+      "rejected_by_kernel": true,
+      "stderr_head": [
+        "<tmpdir>/M10_A7_N3_g2_hydra_overclaim_b3_ge_2.lean:217:30: error: omega could not prove the goal:",
+        "No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants."
+      ]
+    },
+    {
+      "mutation_id": "M11_N5a_ebao_ceiling_relaxed_142",
+      "returncode": 1,
+      "rejected_by_kernel": true,
+      "stderr_head": [
+        "<tmpdir>/M11_N5a_ebao_ceiling_relaxed_142.lean:274:78: error: Application type mismatch: The argument",
+        "  hebao"
+      ]
+    },
+    {
+      "mutation_id": "M12_N5b_tcc_window_false_upper_bound",
+      "returncode": 1,
+      "rejected_by_kernel": true,
+      "stderr_head": [
+        "<tmpdir>/M12_N5b_tcc_window_false_upper_bound.lean:291:2: error: Tactic `decide` proved that the proposition",
+        "  (3 * 17 * 17 \u2265 2 * 20 * 20 \u2227 100 * 17 \u2264 133 * 20 \u2227 17 * 17 > 2 * 20 * 20) \u2227"
+      ]
+    }
+  ]
+}

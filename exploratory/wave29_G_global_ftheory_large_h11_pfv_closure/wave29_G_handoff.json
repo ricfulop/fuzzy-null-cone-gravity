@@ -1,0 +1,143 @@
+{
+  "schema_version": "wave29-G-handoff/1",
+  "track": "wave29_G_global_ftheory_large_h11_pfv_closure",
+  "track_code": "W29-G",
+  "branch": "research/wave29-G-global-ftheory-large-h11-pfv-closure-2026-12-06",
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "task0_commit": "092f8f41600a4dd7e0ecbf9fbb260a5d7445f66c",
+  "quarantined_non_ancestors": [
+    "c3c4dca",
+    "a0a5f68",
+    "417c8be"
+  ],
+  "compute_audit": {
+    "local_cpu_only": true,
+    "remote_spend_usd": 0,
+    "tracked_runs_count": 0,
+    "single_threaded": true
+  },
+  "verdict_summary": {
+    "verdict": "SCOPED_OBSTRUCTION_GLOBAL_KKLT_VISE",
+    "link3_full_pass_claimed": false,
+    "link4_day0_pass_claimed": false,
+    "gate_5_credit": "OPEN",
+    "fabricated_proxy_spectrum_used": false,
+    "w26_1_dependency_used": false,
+    "unified_survivor_count": 0,
+    "link1_admissible_unified_count": 0,
+    "link4_day0_survives_unified_count": 0,
+    "grades": {
+      "P1_global_tadpole_and_sm_escape": "OBSTRUCTED_TADPOLE_WHITNEY_BACKFIRE_AND_SM_GAP",
+      "P2_kklt_lambda_cmp_tadpole_vise": "OBSTRUCTED_GLOBAL_KKLT_VISE_WITH_SCOPED_FRONTIER",
+      "P3_non_antid3_uplift_and_ftheory": "OBSTRUCTED_TBRANE_AND_KKLT_FTERM_CONTROL_WALLS",
+      "P4_wave25_link1_eft_gate": "DIAGNOSTIC_WEAK_IIB_WAVE25_LINK1_ADMISSIBLE_ZERO_UNIFIED_SURVIVORS",
+      "V1_crosscheck_and_lean": "PASS",
+      "V2_repro_figures_hygiene": "PASS"
+    },
+    "reasons": [
+      "scoped_obstruction_established:P1=OBSTRUCTED_TADPOLE_WHITNEY_BACKFIRE_AND_SM_GAP,P2=OBSTRUCTED_GLOBAL_KKLT_VISE_WITH_SCOPED_FRONTIER,P3=OBSTRUCTED_TBRANE_AND_KKLT_FTERM_CONTROL_WALLS,P4=DIAGNOSTIC_WEAK_IIB_WAVE25_LINK1_ADMISSIBLE_ZERO_UNIFIED_SURVIVORS"
+    ]
+  },
+  "key_metrics": {
+    "p1_unified_survivor_count": 0,
+    "p1_ks_local_so8_max_QO_cov": 504,
+    "p1_ks_local_so8_max_QO_quot": 252,
+    "p1_cqsv22_whitney_QO_cov": 6664,
+    "p1_cqsv22_whitney_n_D7_moduli": 12796,
+    "p1_cqsv22_whitney_tc_deficit_alpha_1_3_quot": 1097.3333333333,
+    "p1_lt22_e6_sec6_QO_cov": 174,
+    "p1_lt22_e6_sec6_Q_rem_quot": 68,
+    "p2_cmp_m32_min_GeV": 413.07524714698,
+    "p2_cmp_log10_Nvac_req_floor": 88.936053260245,
+    "p2_ks_491_11_full_QO_dd_log10_Nvac": 52.997224149189,
+    "p2_ks_491_11_full_QO_mo_b3_log10_Nvac": 31.960930135211,
+    "p2_modW0_ncf2_h21_min_MO": 64,
+    "p2_modW0_ncf2_h21_min_BP": 51,
+    "p2_modW0_ncf2_h21_max_Plauschinn_c1": 39,
+    "p2_tauS1_ncf2_L_bulk_quot": -15.510851604155,
+    "p3_lvs_ads_cmp_log10_Nvac_req": 91.050782403718,
+    "p3_tbrane_dS_cmp_log10_Nvac_req": 92.242385828952,
+    "p3_tbrane_max_Q3_cov_Nc6": 2.1729092594772,
+    "p3_hlss_fterm_kklt_min_log10_Nvac_req": 98.377911390698,
+    "p4_wave25_pinned_sha256_verified_count": 8,
+    "p4_weak_iib_diagnostic_admissible_count": 4,
+    "p4_strong_ftheory_open_count": 5,
+    "v1a_checks_passed": 16,
+    "v1a_checks_total": 16,
+    "v1a_max_rel_err": 3.0376671e-14,
+    "v1b_lean_theorem_count": 18,
+    "v1b_lean_zero_axiom_theorem_count": 15,
+    "v1b_lean_mutations_rejected": 12,
+    "v1b_lean_mutations_tested": 12
+  },
+  "residual_open_frontier": [
+    "R1: Large-h^{1,1}(Y_4) >> h^{3,1}(Y_4) >= 100 strongly-coupled F-theory CY4s (e.g. WANG20 X_4^{max h11} with (303148,0,252), Q_O^quot = 75852 >> 84) satisfy the CY4 master inequality, but have 0 explicit Kahler stabilization, 0 weak-coupling control, 0 chiral SM, and 0 controlled dS uplift.",
+    "R2: Non-generic measure-zero LCS flux families evading the Tadpole Conjecture (alpha_TC < 1/4, e.g. MPW21 2105.09326 linear scenario) would invert 4*alpha_TC - 1 > 0 if ever completed with full Kahler stabilization, BDGL throat, and chiral SM (0 explicit models).",
+    "R3: Intermediate-(h11, h21) non-componentwise CY3 orientifolds (h21 ~ 35-180) remain arithmetically open under linear TC + C_mod=1 Denef-Douglas alone when Plauschinn LCS cone narrowing is omitted, though blocked for all local-SO(8) orientifolds by Jain 2610.28730 and lacking any explicit PFV/KKLT realization (0 explicit models).",
+    "R4: Non-ISD F-term uplifted LVS (HLSS 2512.17995, V_E^{-1/2} or V_E^{-1/6} warping suppression) avoids KKLT warping wall, but still requires CMP-forced N_vac >= 10^{91.05} and has 0 explicit global flux realizations with small epsilon, tadpole cancellation, and chiral SM."
+  ],
+  "verification": {
+    "task0_immutability": {
+      "task0_commit": "092f8f41600a4dd7e0ecbf9fbb260a5d7445f66c",
+      "sha256_verified": {
+        "design_gate.json": true,
+        "verdict.py": true,
+        "test_gate.py": true,
+        "conftest.py": true
+      },
+      "git_diff_bytes_vs_task0": 0
+    },
+    "hygiene": {
+      "files_scanned": 26,
+      "strict_rfc8259_json_files_checked": 9,
+      "crosscheck_ast_local_imports": 0,
+      "violations": [],
+      "hygiene_pass": true
+    },
+    "figures": {
+      "figures": [
+        {
+          "stem": "figures/fig1_global_tadpole_whitney_backfire_and_cy4_master",
+          "png_sha256": "e1212c33ee20c6785ec8aeb0fb3ef2b89d0cf63ebae6e92f7d88460e7e6c4198",
+          "pdf_sha256": "445694ab41127ba09e67aeab4d7a888477307632729af02700547f2636044f02",
+          "png_dpi_x": 300.0,
+          "png_dpi_y": 300.0,
+          "pdf_fonts": [
+            "GOFYPY+Arial-BoldMT",
+            "GOFYPY+ArialMT"
+          ]
+        },
+        {
+          "stem": "figures/fig2_kklt_lambda_cmp_vise_and_non_antid3_control",
+          "png_sha256": "afd73ae24a85439a04f3b97fe6505d9af1c62564efdce1ed7c5d7050dd22f699",
+          "pdf_sha256": "b5fb9cd5a8388ef34d84875b344729e9420d69a5d13ed83d84c270c6ac4b5db5",
+          "png_dpi_x": 300.0,
+          "png_dpi_y": 300.0,
+          "pdf_fonts": [
+            "GOFYPY+Arial-BoldMT",
+            "GOFYPY+ArialMT"
+          ]
+        }
+      ],
+      "all_300dpi_arial_only": true
+    }
+  },
+  "artifact_sha256": {
+    "design_gate.json": "3644500699bd8d4d138c545bfd6d8525a165518347fba6271003d195f66b8d81",
+    "verdict.py": "f7dcc5d249683fbeffe6b8b2b5615e0c961c1137fd74c6bfcb460b0b87ae9737",
+    "test_gate.py": "650ef30bdf5319d34a963b602f9b1924f68f7fb16755c09743d615c95206c4de",
+    "conftest.py": "af8a1482653f0a85602c7a36fb66db3a5832391b199289322db892dbe7e2ecd5",
+    "results/p1_global_tadpole_sm.json": "64e2e2b4abd0794383bda5383764e7d075bb194e3fcc6b5424430d662b5d24d6",
+    "results/p2_kklt_vise_theorem.json": "d0dba919b972cb73136b01d7871dd8d7626dbd74f3cc0e2f534c43e8c0ee0130",
+    "results/p3_non_antid3_uplift.json": "a4244dc73f05a435abebe489e41aa6c9bca1901929020a03c20ce14752b3ae32",
+    "results/p4_wave25_link1_audit.json": "f8b57c51f5e7da6e813520481c513de8cdd0dcc71893f8f52e16636f6ef17855",
+    "results/v1a_independent_crosscheck.json": "468823c57a88329db57527c37bc94bdfa0aab825a0f30767b7a33c4cb9f20f13",
+    "results/v1b_lean_status.json": "47bd48b163a2537f5d09f448a2490658ad101768643643492d87587b18f426ae",
+    "results/figure_font_audit.json": "f1e70cbf4c3f594349cc444c44763846d73ed6003b48daddc3f0271fc73caab2",
+    "lean/Wave29TrackG.lean": "eadbb14538998e63d7727d5c3c9b160d0b6c2fc142264d26473b4ea1279c8bf0",
+    "figures/fig1_global_tadpole_whitney_backfire_and_cy4_master.png": "e1212c33ee20c6785ec8aeb0fb3ef2b89d0cf63ebae6e92f7d88460e7e6c4198",
+    "figures/fig1_global_tadpole_whitney_backfire_and_cy4_master.pdf": "445694ab41127ba09e67aeab4d7a888477307632729af02700547f2636044f02",
+    "figures/fig2_kklt_lambda_cmp_vise_and_non_antid3_control.png": "afd73ae24a85439a04f3b97fe6505d9af1c62564efdce1ed7c5d7050dd22f699",
+    "figures/fig2_kklt_lambda_cmp_vise_and_non_antid3_control.pdf": "b5fb9cd5a8388ef34d84875b344729e9420d69a5d13ed83d84c270c6ac4b5db5"
+  }
+}

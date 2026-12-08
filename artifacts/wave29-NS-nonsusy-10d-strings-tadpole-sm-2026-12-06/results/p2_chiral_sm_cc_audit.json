@@ -1,0 +1,197 @@
+{
+  "pillar_id": "P2_chiral_sm_cc_audit",
+  "mpmath_dps": 120,
+  "all_sm_families_audited": true,
+  "two_loop_cc_restoration_audited": true,
+  "tachyon_and_moduli_stab_audited": true,
+  "higgs_hierarchy_and_ky_audited": true,
+  "stabilized_weak_coupling_ds_3gen_sm_survivor_count": 0,
+  "zero_stabilized_ds_sm_survivors_verified": true,
+  "sm_anomaly_and_ky_audit": {
+    "n_generations": 3,
+    "anomalies_per_generation": {
+      "grav_2_U1Y": "0",
+      "U1Y_cubed": "0",
+      "SU3_2_U1Y": "0",
+      "SU2_2_U1Y": "0",
+      "SU3_cubed": 0,
+      "SU2_doublets_per_gen_even": 4,
+      "all_cancel_identically": true
+    },
+    "k_Y_exact": "5/3",
+    "sin2_theta_W_GUT_exact": "3/8",
+    "sm_massless_bosons_dof": 28,
+    "sm_massless_fermions_dof_no_nuR": 90,
+    "sm_massless_fermions_dof_with_nuR": 96,
+    "sm_nF_minus_nB_no_nuR": 62,
+    "sm_nF_minus_nB_with_nuR": 68,
+    "required_hidden_sector_boson_excess_for_Nb_eq_Nf": 62
+  },
+  "one_loop_vs_two_loop_cc_and_higgs": {
+    "bessel_to_zeta_limit_rel_err": 1.2344612737209515e-13,
+    "exact_1loop_massless_coeff_93zeta5_over_1024pi6_str": "0.000097956273475283032692921761817642008",
+    "hagedorn_winding_tachyon_radius_ls": 1.4142135623730951,
+    "c_higgs_1loop_top_gauge": 0.003039635509270133,
+    "log10_Lambda_obs_over_MP4": -120.0,
+    "log10_Lambda_EW_over_MP4": -65.546,
+    "log10_Lambda_QCD_over_MP4": -76.342,
+    "scale_scan": [
+      {
+        "log10_M_SS_GeV": 3,
+        "M_s_eff_GeV": 200000.0,
+        "R_times_Ms": 100.0,
+        "log10_Lambda1_generic_over_MP4": -62.559,
+        "log10_Lambda1_Nb_eq_Nf_over_MP4": -328.718,
+        "log10_Lambda2_restored_over_MP4": -63.341,
+        "two_loop_overshoot_vs_Lambda_obs_dex": 56.659,
+        "log10_Higgs_finetuning_Delta_EW": -0.712,
+        "exceeds_Lambda_obs_at_2loop": true
+      },
+      {
+        "log10_M_SS_GeV": 4,
+        "M_s_eff_GeV": 2000000.0,
+        "R_times_Ms": 100.0,
+        "log10_Lambda1_generic_over_MP4": -58.559,
+        "log10_Lambda1_Nb_eq_Nf_over_MP4": -324.718,
+        "log10_Lambda2_restored_over_MP4": -59.341,
+        "two_loop_overshoot_vs_Lambda_obs_dex": 60.659,
+        "log10_Higgs_finetuning_Delta_EW": 1.288,
+        "exceeds_Lambda_obs_at_2loop": true
+      },
+      {
+        "log10_M_SS_GeV": 6,
+        "M_s_eff_GeV": 200000000.0,
+        "R_times_Ms": 100.0,
+        "log10_Lambda1_generic_over_MP4": -50.559,
+        "log10_Lambda1_Nb_eq_Nf_over_MP4": -316.718,
+        "log10_Lambda2_restored_over_MP4": -51.341,
+        "two_loop_overshoot_vs_Lambda_obs_dex": 68.659,
+        "log10_Higgs_finetuning_Delta_EW": 5.288,
+        "exceeds_Lambda_obs_at_2loop": true
+      },
+      {
+        "log10_M_SS_GeV": 10,
+        "M_s_eff_GeV": 2000000000000.0,
+        "R_times_Ms": 100.0,
+        "log10_Lambda1_generic_over_MP4": -34.559,
+        "log10_Lambda1_Nb_eq_Nf_over_MP4": -300.718,
+        "log10_Lambda2_restored_over_MP4": -35.341,
+        "two_loop_overshoot_vs_Lambda_obs_dex": 84.659,
+        "log10_Higgs_finetuning_Delta_EW": 13.288,
+        "exceeds_Lambda_obs_at_2loop": true
+      },
+      {
+        "log10_M_SS_GeV": 14,
+        "M_s_eff_GeV": 2e+16,
+        "R_times_Ms": 100.0,
+        "log10_Lambda1_generic_over_MP4": -18.559,
+        "log10_Lambda1_Nb_eq_Nf_over_MP4": -284.718,
+        "log10_Lambda2_restored_over_MP4": -19.341,
+        "two_loop_overshoot_vs_Lambda_obs_dex": 100.659,
+        "log10_Higgs_finetuning_Delta_EW": 21.288,
+        "exceeds_Lambda_obs_at_2loop": true
+      },
+      {
+        "log10_M_SS_GeV": 16,
+        "M_s_eff_GeV": 5e+17,
+        "R_times_Ms": 25.0,
+        "log10_Lambda1_generic_over_MP4": -10.559,
+        "log10_Lambda1_Nb_eq_Nf_over_MP4": -73.26,
+        "log10_Lambda2_restored_over_MP4": -11.341,
+        "two_loop_overshoot_vs_Lambda_obs_dex": 108.659,
+        "log10_Higgs_finetuning_Delta_EW": 25.288,
+        "exceeds_Lambda_obs_at_2loop": true
+      }
+    ],
+    "min_2loop_overshoot_dex_across_scan": 56.659
+  },
+  "audited_families": [
+    {
+      "family_id": "F1_CY3_SO16xSO16_LineBundle_1507_06147",
+      "primary_sources": [
+        "1507.06147",
+        "1407.6362"
+      ],
+      "chiral_3gen_sm_constructed": true,
+      "k_Y_5_3_and_anomaly_free": true,
+      "Nb_eq_Nf_1loop_suppressed": false,
+      "tree_tachyon_free_at_large_vol": true,
+      "two_loop_cc_compatible_with_Lambda_obs": false,
+      "all_geometric_and_dilaton_moduli_stabilized_weak_dS": false,
+      "primary_obstruction": "Inherits unsuppressed 10D SO(16)xSO(16) 1-loop tadpole (V_1 > 0 runaway in dilaton & Kahler moduli, Lambda_1/M_P^4 >> 10^-120 by >100 dex); zero moduli stabilization; O(10^28) Higgs tuning.",
+      "stabilized_weak_coupling_ds_3gen_sm_survivors": 0
+    },
+    {
+      "family_id": "F2_ScherkSchwarz_SuperNoScale_1502_03087_2206_09732",
+      "primary_sources": [
+        "1502.03087",
+        "1701.06629",
+        "2206.09732"
+      ],
+      "chiral_3gen_sm_constructed": true,
+      "k_Y_5_3_and_anomaly_free": true,
+      "Nb_eq_Nf_1loop_suppressed": true,
+      "tree_tachyon_free_at_large_vol": true,
+      "two_loop_cc_compatible_with_Lambda_obs": false,
+      "all_geometric_and_dilaton_moduli_stabilized_weak_dS": false,
+      "primary_obstruction": "N_b^0=N_f^0 + Sigma(1)=0 exponentially suppresses 1-loop CC, but generic 2-loop sunset diagrams restore power-law Lambda_2 ~ g_s^2/(16pi^2 R^4) overshooting Lambda_obs by >=55-100 dex (unless both Abel-Stewart 1701.06629 2-loop criteria hold, unconstructed for 3-gen SM); dilaton and geometric moduli remain unstabilized (runaway R->inf or collapse to Hagedorn tachyon wall R_H=sqrt(2 alpha')).",
+      "stabilized_weak_coupling_ds_3gen_sm_survivors": 0
+    },
+    {
+      "family_id": "F3_FreeFermionic_Orbifold_DTermUplift_2011_04113_2306_16878",
+      "primary_sources": [
+        "2011.04113",
+        "2202.04507",
+        "2306.16878",
+        "2412.01914"
+      ],
+      "chiral_3gen_sm_constructed": true,
+      "k_Y_5_3_and_anomaly_free": true,
+      "Nb_eq_Nf_1loop_suppressed": true,
+      "tree_tachyon_free_at_large_vol": true,
+      "two_loop_cc_compatible_with_Lambda_obs": false,
+      "all_geometric_and_dilaton_moduli_stabilized_weak_dS": false,
+      "primary_obstruction": "Anomalous U(1) D-term uplifts sign of 1-loop potential at fixed moduli, but does NOT stabilize dilaton runaway (phi -> -inf) or full T,U,Wilson-line moduli space; Banks-Zaks 1-vs-2-loop stabilization (2412.01914) proves strictly AdS_4 (Lambda/M_P^4 ~ -1.31e-13) and leaves >20 moduli unfixed.",
+      "stabilized_weak_coupling_ds_3gen_sm_survivors": 0
+    },
+    {
+      "family_id": "F4_SO16xSO16_Circle_Torus_Enhancements_2307_13745",
+      "primary_sources": [
+        "2307.13745"
+      ],
+      "chiral_3gen_sm_constructed": false,
+      "k_Y_5_3_and_anomaly_free": false,
+      "Nb_eq_Nf_1loop_suppressed": false,
+      "tree_tachyon_free_at_large_vol": false,
+      "two_loop_cc_compatible_with_Lambda_obs": false,
+      "all_geometric_and_dilaton_moduli_stabilized_weak_dS": false,
+      "circle_census": {
+        "total_maximal_enhancements": 107,
+        "tree_tachyonic_enhancements": 99,
+        "tachyon_free_enhancements": 8,
+        "tachyon_free_with_positive_Lambda1": 8,
+        "local_maxima": 1,
+        "saddle_points": 3,
+        "tachyon_boundary_points": 4,
+        "local_minima": 0
+      },
+      "primary_obstruction": "Exact lattice classification on S^1 finds 107 maximal enhancement points: 99 have tree-level tachyons, 8 are tachyon-free (all Lambda_1 > 0), and 0/8 are local minima (1 maximum, 3 saddles, 4 on tachyonic boundaries), plus overall dilaton runaway.",
+      "stabilized_weak_coupling_ds_3gen_sm_survivors": 0
+    },
+    {
+      "family_id": "F5_Rigid_Quasicrystalline_Asymmetric_Orbifolds_2406_00185",
+      "primary_sources": [
+        "2406.00185"
+      ],
+      "chiral_3gen_sm_constructed": false,
+      "k_Y_5_3_and_anomaly_free": false,
+      "Nb_eq_Nf_1loop_suppressed": false,
+      "tree_tachyon_free_at_large_vol": true,
+      "two_loop_cc_compatible_with_Lambda_obs": false,
+      "all_geometric_and_dilaton_moduli_stabilized_weak_dS": false,
+      "dilaton_only_canonical_slope_4d": 2.8284271247461903,
+      "primary_obstruction": "Freezes all geometric moduli (only 1 neutral scalar: the dilaton) in 4D/6D/8D with chiral matter and Lambda_1 > 0, but (i) no 3-gen SM with k_Y=5/3 and Higgs exists, (ii) dilaton runs away with canonical 4D slope |nabla V|/V = 2*sqrt(2) = 2.828 > sqrt(2/3), and (iii) charged massless scalars generically acquire negative 1-loop masses (tachyonic).",
+      "stabilized_weak_coupling_ds_3gen_sm_survivors": 0
+    }
+  ]
+}

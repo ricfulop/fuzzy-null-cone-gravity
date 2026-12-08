@@ -1,0 +1,186 @@
+{
+  "schema": "w29-r3b-design-gate/1",
+  "track": "W29-R3B",
+  "title": "Compact and quantum-group-deformed corner-algebra sewing: Paper II Type II_1 horizon-entropy bridge and Wave 12 IR-lock non-circularity",
+  "frozen_before_numerical_sweeps": true,
+  "frozen_utc": "2026-12-06T19:05:00Z",
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "branch": "research/wave29-route3b-deformed-corner-typeii1-sewing-2026-12-06",
+  "quarantined_commits_must_not_be_ancestors": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "file_scope": [
+    "exploratory/wave29_route3b_deformed_corner_typeii1_sewing/",
+    "artifacts/wave29-route3b-deformed-corner-typeii1-sewing-2026-12-06/"
+  ],
+  "compute": {
+    "remote_spend_usd": 0,
+    "backend": "local CPU only",
+    "thread_env": {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "VECLIB_MAXIMUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1"},
+    "python_warnings": "error",
+    "lean": "Lean 4.36.0, pure Init, ELAN_OFFLINE=1"
+  },
+  "scope_statement": [
+    "All models are finite-dimensional (matrix, fusion-path and clock truncations) or closed-form counting formulas. Model dimensions are reported with every number.",
+    "No statement here is a proof of four-dimensional quantum-gravitational consistency. Positive results are scoped to the declared finite models.",
+    "Paper I's total occupation budget is used only as the Prop 3 baseline control C0. It is a different regulator from the Paper II corner constructions A, A_cyc, B_q and B_cl, and the two are never equated.",
+    "The Planck pixel density j_max ~ sqrt(A/(G hbar)) is a declared input (Paper II), not a derived quantity."
+  ],
+  "read_only_inputs": [
+    {"id": "paper2_v053_tex", "ref": "d0e2d6f80f3b083569a599cc073305abb3bbe3de:paper2/paper2_einstein_gravity.tex", "sha256": "f9a5cde260aef8ea484274f021b1233f9a5dccd3382881137e4ed871fa13327f", "use": "Brown-York finite ball E_max = R/G, A^(3/4) undeformed gluing bound, Prop 3 compression identity, Double Entropic Bound"},
+    {"id": "paper2_main_tex", "ref": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb:paper2/paper2_einstein_gravity.tex", "sha256": "45496ddd746cd5574f5e7738cc639db5181c5376810465934421c2a6eb97174a", "use": "Sec. corner_obstructions (A^(3/4)), Sec. projection (Prop 3)"},
+    {"id": "paper2_prop3_code", "ref": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb:paper2/verification/projection_and_constraint_defects.py", "sha256": "4cf44e41162895cf7cfb631ada0179efb670cd1d007eadadf372ee2dfa4478f5", "use": "spin-2 Gel'fand-Naimark generators and the B = 9 two-body baseline (imported read-only for cross-check)"},
+    {"id": "wave12_report", "ref": "d0e2d6f80f3b083569a599cc073305abb3bbe3de:exploratory/wave12_reverse_physics_postulate_lattice/report.md", "sha256": "90496f188afaf6dac95dea6fe7f1f294bfe1a3b75a9a2faa5f134c3fe13bf2c1", "use": "k_dS lock statement"},
+    {"id": "wave12_lean", "ref": "d0e2d6f80f3b083569a599cc073305abb3bbe3de:exploratory/wave12_reverse_physics_postulate_lattice/wave12_reverse_physics_lattice.lean", "sha256": "20b49cc1319eebd9d1217606e48d193ef8696ae296dd070291e793a3fa1df3d0", "use": "Lambda_obs * G * hbar * gamma_BI * k_dS = 3 pi; S_dS = gamma_BI * k_dS"},
+    {"id": "wave12_driver", "ref": "d0e2d6f80f3b083569a599cc073305abb3bbe3de:exploratory/wave12_reverse_physics_postulate_lattice/build_reverse_physics_lattice.py", "sha256": "b68d67d2d2f2e4091d8440a5c080c932cab4f1bf996c5861f439b4478e70c7a9", "use": "LAMBDA_OBS_LP2 = 2.888e-122, k_dS = 3 pi / (gamma_BI Lambda)"},
+    {"id": "wave14_gate3_report", "ref": "89cf71b102ab93445035fc9917d84d5a8a8e188f:exploratory/wave14_gate3_nonlinear_corner_regulator/report.md", "sha256": "6a2735404cbe9648c7d51a54b5cf120d299ca1ccd017de844204b90a4edde84f", "use": "projector rigidity; Jones index rigidity of the Temperley-Lieb Markov trace"},
+    {"id": "front4_prop3_report", "ref": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb:exploratory/observer_dressed_typeII1_prop3/report.md", "sha256": "e00849d5e25a12c481e2326df0cdc97eeef5ed8d8334e9a6bf0071cb0b7e0c1e", "use": "7.457362 worst-vector baseline; bare Boltzmann clock floor"}
+  ],
+  "units_and_scales": {
+    "units": "G = hbar = c = k_B = 1; A denotes A_*/(G hbar)",
+    "radius": "R = sqrt(A / (4 pi))",
+    "brown_york_ceiling": "E_max = R / G (Paper II)",
+    "clock_quantum": "hbar kappa with kappa = 1/R; one Paper I budget unit is identified with one clock quantum (declared)",
+    "fourier_cutoff": "n_F(A) = floor(E_max R / hbar) = floor(A / (4 pi))",
+    "geometric_inverse_temperature": "beta = 2 pi in units of the boost charge (Bisognano-Wichmann / Unruh)",
+    "pixelization": {"j_max": "floor(sqrt(A))", "N_cell": "2 * floor((j_max + 1)^2 / 2)"}
+  },
+  "baseline_prop3": {
+    "operator": "D_xy(P) = [P K_x P, P K_y P] - P [K_x, K_y] P on two spin-2 gravitons (Paper II GN generators, c = 0, k_0 = 2), K = K^(1) + K^(2)",
+    "projector": "P_B = 1(omega(j1) + omega(j2) <= B), omega(j) = 1 + (j - 1)(j + 2)/2, B = 9",
+    "baseline_definition": "b = largest singular value of D_xy(P_9) restricted to the columns of the (j1 = 2, j2 = 3) multiplet",
+    "probe_definition": "psi = unit vector in the top right-singular subspace of that restriction",
+    "expected_exact_value": "5 * sqrt(109) / 7",
+    "reproduction_tolerance": 1e-12,
+    "paper2_cross_check": "block operator norm on (2,3) at B = 9 must equal 50/7 and at B = 12 must equal 36/7 to 1e-12"
+  },
+  "constructions": {
+    "C0": {
+      "role": "control: Paper I total occupation budget, undressed (REG:PaperI_total_budget)",
+      "admissible": true,
+      "two_graviton_projector": "P = 1(omega1 + omega2 <= B(A)), B(A) = n_F(A)",
+      "geometric_KMS_state": "rho = P exp(-2 pi omega_tot) P / Z",
+      "kms_covariance_claim": "none (undressed)"
+    },
+    "A": {
+      "role": "compact periodic Euclidean boost / KMS edge-mode clock; finite crossed product with normalized trace tau(1) = 1 (REG:Route3B_A_periodic_clock)",
+      "admissible": true,
+      "clock": "integer boost charge h in {0, ..., n_F(A)} conjugate to the periodic Euclidean boost angle eta_E in [0, 2 pi)",
+      "dressing": "exact Z-shift dressing K^d = sum_ij K_ij |i><j| (x) S^(omega_j - omega_i), compressed by P_A = 1(0 <= h) 1(omega + h <= n_F(A)); the dressed generators conserve H_mod = omega + h",
+      "geometric_KMS_clock_state": "p(h) proportional to exp(-2 pi h)",
+      "non_KMS_clock_states": ["Boltzmann at beta in {2, 1, 1/2, 1/8, 1/32}", "uniform on {0..n_F} (tracial fibre)", "Gamma profile p(h) proportional to h^28 exp(-h)", "Gaussian profile centred at 20 with width 2"],
+      "per_cell_corner": "N_cell compact boost charges h_c in {0, ..., n_c}, n_c = 1 (primary), sensitivity n_c in {2, 3}",
+      "sewing": "BY boost-charge matching h_L = h_R on each shared cell (entangling product of a bounded charge set; no group law, so no flatness projector exists)",
+      "kms_covariance_claim": "dressed generators commute with H_mod"
+    },
+    "A_cyc": {
+      "role": "fully periodic variant: both eta_E and h discrete and cyclic (Z_n Weyl pair, n = n_F + 1) (REG:Route3B_A_cyclic_clock)",
+      "admissible": true,
+      "dressing": "cyclic-shift dressing; conserves (omega + h) mod n only",
+      "graviton_truncation": "per-particle j <= 5 (the cyclic clock cannot express a total Brown-York ceiling)",
+      "geometric_KMS_state": "rho proportional to exp(-2 pi (omega + h_rep)), h_rep in {0..n-1}",
+      "per_cell_corner": "Z_n charges with Gauss law sum h_c = 0 mod n",
+      "sewing": "Z_n fusion category (abelian TQFT gluing)",
+      "kms_covariance_claim": "dressed generators commute with H_mod (tested; expected to fail at the wrap)"
+    },
+    "B_q": {
+      "role": "U_q(sl_2) at q = exp(i pi/(k+2)) spin-truncated edge algebra (REG:Route3B_B_Uq_root_of_unity)",
+      "admissible": true,
+      "level_schedule": "k(A) = 2 j_max(A); fixed-k controls k in {2, 3, 4, 10}",
+      "two_graviton_projector": "P = P_BY(n_F(A)) * P_window(k): j1, j2 <= k/2 and total spin J obeying the SU(2)_k fusion rule |j1 - j2| <= J <= min(j1 + j2, k - j1 - j2)",
+      "geometric_KMS_state": "rho = P exp(-2 pi omega_tot) P / Z",
+      "corner": "N_cell spin-1/2 punctures, SU(2)_k singlet (Gauss law) sector, Verlinde count",
+      "sewing": "SU(2)_k fusion category gluing (Turaev-Viro / Reshetikhin-Turaev); contrast: entangling product with free interface labels",
+      "kms_covariance_claim": "none (undressed)"
+    },
+    "B_cl": {
+      "role": "classical compact SU(2) comparison with spin cutoff j_max on every corner label (REG:Route3B_B_classical_SU2_cutoff)",
+      "admissible": true,
+      "two_graviton_projector": "P = P_BY(n_F(A)) * P_window_cl(j_max): j1, j2 <= j_max and |j1 - j2| <= J <= min(j1 + j2, j_max)",
+      "geometric_KMS_state": "rho = P exp(-2 pi omega_tot) P / Z",
+      "corner": "N_cell spin-1/2 punctures, classical SU(2) singlet sector (ballot count)",
+      "sewing": "classical recoupling with interface channels cut at j_max",
+      "kms_covariance_claim": "none (undressed)"
+    },
+    "diagnostics_not_admissible": {
+      "B_q_window_only": "P_window(k) without the Brown-York ceiling (drops Paper II's finite-ball ceiling); reported to isolate the window effect",
+      "B_pp_noBY": "per-particle cutoff j <= j_max with no channel cutoff and no Brown-York ceiling; reported as the IR-clean reference"
+    }
+  },
+  "ladders": {
+    "area_T2": [64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536],
+    "area_T3": [128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536],
+    "k_window_diagnostic": [6, 8, 10, 11, 12, 14, 16, 22, 32, 44, 64],
+    "gram_points_2m": [2, 4, 6, 8, 10, 12, 14],
+    "jones_levels": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "generic_delta_ghost_controls": [1.2, 1.5, 1.7, 1.8, 1.9],
+    "chain_lengths_N": [1, 2, 3, 4, 5, 6, 7, 8],
+    "fmatrix_levels": [2, 3, 4, 5, 6, 7, 8],
+    "classical_fmatrix_cutoffs": [2, 3, 4],
+    "subdivision": {"N_out": [16, 32, 64, 128], "n_diamonds": [2, 4, 8], "m_int": [2, 4, 8, 16]},
+    "lambda_sweep_log10": [-130, -110],
+    "lambda_sweep_points": 21
+  },
+  "tests": {
+    "T1_sewing_positivity": {
+      "two_diamond_operator": "T_sew^(2) = sewing Gram G (reflection pairing of interface states); for B: Temperley-Lieb link-state Gram G_ab = delta^loops(a,b), delta = [2]_q; for A: charge-matching projector on the two-sided interface",
+      "n_diamond_operator": "T_sew^(N) = sym(G T_D^N), T_D = exp(-H_S), H_S = sum_i (1 - e_i / delta) for B (G-self-adjoint); T_D = exp(-2 pi sum_c h_c) for A",
+      "ghost_count": "number of eigenvalues of G below -1e-10 * max|eigenvalue|",
+      "lambda_min_rel": "min eigenvalue of T_sew^(N) divided by max |eigenvalue|",
+      "positive_rule": "ghosts == 0 and lambda_min_rel >= -1e-10 for all tested sizes and chain lengths; for B_q additionally rank(G) == Verlinde count and max ||F F^T - 1|| <= 1e-12 over SU(2)_k F-matrices",
+      "ghost_control_rule": "generic (non-Jones) delta must show ghosts > 0 for some tested size (sensitivity check)",
+      "associativity_rule": "classical SU(2) F-matrices truncated at j_max are reported; a truncation defect > 1e-6 marks B_cl sewing as non-associative"
+    },
+    "T2_area_law": {
+      "S_max": "log of the dimension of the gauge-invariant (Gauss-law) corner space at the declared pixelization (exact integers or high-precision closed forms)",
+      "alpha_loc": "[ln S(A_10) - ln S(A_9)] / [ln A_10 - ln A_9] on area_T2",
+      "alpha_fit": "least-squares slope of ln S versus ln A over the top 6 points of area_T2",
+      "exponent_rule": "|alpha_loc - 1| <= 0.02 and |alpha_fit - 1| <= 0.03",
+      "bulk_control": "S_rad = (4/3) (4 pi^3 / 45)^(1/4) (A/(4 pi))^(3/4) (two polarizations at E = E_max) must fit alpha within 0.75 +/- 0.01",
+      "subdivision_rule": "S_glued computed with the construction's own sewing must equal S_single exactly (equal integer dimensions) for every subdivision grid point",
+      "labels": ["AREA_LAW_CLEAN", "AREA_LAW_SINGLE_DIAMOND_ONLY", "NO_AREA_LAW"],
+      "deb_diagnostic": "report S_max / (A/4) at the literal Planck pixelization and the calibrated pixel area a_0* = 4 S_max / N_cell needed to saturate the Double Entropic Bound (calibration, not derivation)"
+    },
+    "T3_boost_defect": {
+      "b": "baseline 5 sqrt(109)/7 = 7.457361792...",
+      "P_series": "probe defect ||D psi|| (with psi (x) clock state for A) along area_T3",
+      "E_series": "at-edge IR leakage: largest ||D^(11) phi|| over unit phi with the IR graviton at j1 = 2, where D^(11) is the compression defect of the IR graviton's own boosts K^(1); maximised over all admissible spectator states",
+      "K_series": "RMS defect sqrt(Tr(rho D^dagger D)) in the construction's geometric KMS state on the two-graviton sector",
+      "tracial_diagnostic": "RMS defect in the uniform (tracial) state with the trace bound sqrt(tau(L_z^2)); reported, not decisive",
+      "vanishes": "value at the top of the ladder <= 0.01 b",
+      "kms_state_geometric": "rho >= 0, Tr rho = 1, [P, H_mod] = 0, beta = 2 pi",
+      "kms_covariant": "for dressed constructions the dressed generators commute with H_mod (||[K^d, H_mod]|| <= 1e-12 ||K^d||); undressed constructions make no covariance claim and pass this item by convention",
+      "eliminated_rule": "P, E and K all vanish in the geometric KMS state, and kms_state_geometric and kms_covariant both hold",
+      "kms_break_rule": "not eliminated, and P and E vanish either for some non-geometric-KMS auxiliary state family or for a variant whose kms_covariant item fails",
+      "constant_o1_rule": "neither of the above",
+      "labels": ["DEFECT_ELIMINATED", "KMS_BREAK", "CONSTANT_O1_OBSTRUCTION"]
+    },
+    "T4_ir_lock": {
+      "wave12_lock": "k_dS = 3 pi / (gamma_BI Lambda_obs), gamma_BI = 0.274067, Lambda_obs l_P^2 = 2.888e-122 (target log10 k_dS ~ 123.08)",
+      "elasticity": "e(Lambda) = d ln k_lock / d ln Lambda over 21 log-spaced inputs in [1e-130, 1e-110], 50-digit arithmetic",
+      "ablation": "remove every Lambda-type input (Lambda_obs, A_dS, R_dS, H_0, k_dS, N_dS, S_dS); the remaining system (DEB saturation on the surviving corner algebra, S = gamma k, positivity, area law) is solved for k in a tested range",
+      "non_circular_rule": "some Lambda-free lock has a unique solution with |log10 k - log10 k_dS| <= 0.05",
+      "tautological_rule": "max |e + 1| <= 1e-12 over >= 20 decades and the ablated system admits solutions for every tested k",
+      "labels": ["NON_CIRCULAR_DERIVATION", "TAUTOLOGICAL_REENCODING", "INDETERMINATE"]
+    }
+  },
+  "verdict_rules": {
+    "construction_cures_both": "positivity POSITIVE and area AREA_LAW_CLEAN and defect DEFECT_ELIMINATED",
+    "route_labels": {
+      "ROUTE_III_B_CURES_BOTH": "some admissible construction cures both",
+      "ROUTE_III_B_PARTIAL": "no construction cures both, but some admissible construction is POSITIVE with AREA_LAW_CLEAN, or some admissible construction reaches DEFECT_ELIMINATED",
+      "ROUTE_III_B_FAILS": "otherwise"
+    },
+    "reported_together_with": "the T4 IR-lock label"
+  },
+  "deliverable_contract": {
+    "figures": "Arial-only PDF and 300-dpi PNG: S_max versus A, boost-compression defect versus the 7.46 baseline, sewing positivity and IR lock",
+    "json": "RFC 8259 strict (allow_nan = False)",
+    "tests": "pytest -p no:cacheprovider -W error, 0 skipped",
+    "lean": "pure Init, 0 warnings, 0 sorry, clean #print axioms, mutation kill tests",
+    "mirror": "artifacts/wave29-route3b-deformed-corner-typeii1-sewing-2026-12-06/ byte-identical to the exploratory folder (diff -r empty)",
+    "git": "local commits only; no push; no pull request"
+  }
+}

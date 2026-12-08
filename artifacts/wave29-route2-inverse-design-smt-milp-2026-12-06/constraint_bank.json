@@ -1,0 +1,1341 @@
+{
+  "schema_version": "wave29-route2-constraint-bank/1",
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "wave28_commits": {
+    "W28-A": "43ef78dc",
+    "W28-B1": "6de5892d",
+    "W28-B2": "729a5551",
+    "W28-C": "a6b63a93"
+  },
+  "excluded_refuted_sources": [
+    {
+      "track_code": "W26-1",
+      "commit_sha": "ab0ae252909ea3676fcc61daf1d6cb4ac542625e",
+      "refuted_by_path": "exploratory/wave26_audit_x26_1_coupled_multichannel_eft_sdp/report.md",
+      "reason": "REFUTED by X26-1-C1 (Compton beta^2 residue 1759/660 != 3) and X26-1-C2 (negative h-gamma diagonal at J=201, x=1/2, m_IR/M=1e-3). Replaced exclusively by audited Wave 25 A5, A1c, A2d, and A3g."
+    }
+  ],
+  "model_variables": [
+    {
+      "name": "h11",
+      "domain_type": "int",
+      "units": "1",
+      "description": "Kahler Hodge number h^{1,1} (or b_2 for G2 manifolds)"
+    },
+    {
+      "name": "h21_or_b3",
+      "domain_type": "int",
+      "units": "1",
+      "description": "Complex-structure Hodge number h^{2,1} (or b_3 for G2 manifolds)"
+    },
+    {
+      "name": "h11_minus",
+      "domain_type": "int",
+      "units": "1",
+      "description": "Orientifold-odd Kahler Hodge number h^{1,1}_-"
+    },
+    {
+      "name": "Q_max",
+      "domain_type": "rational",
+      "units": "1",
+      "description": "Total available D3/M2 tadpole budget (L_W, L_loc, or chi(Y_4)/24)"
+    },
+    {
+      "name": "Q_throat",
+      "domain_type": "rational",
+      "units": "1",
+      "description": "D3 tadpole charge allocated to warped throat uplift (2 K M covering or K M)"
+    },
+    {
+      "name": "g_s",
+      "domain_type": "rational",
+      "units": "1",
+      "description": "String coupling constant g_s"
+    },
+    {
+      "name": "V_E",
+      "domain_type": "rational",
+      "units": "l_s^6",
+      "description": "Einstein-frame compact internal volume V_E (or V_7 in M-theory)"
+    },
+    {
+      "name": "M_flux",
+      "domain_type": "int",
+      "units": "1",
+      "description": "RR F_3 throat flux quantum M"
+    },
+    {
+      "name": "K_flux",
+      "domain_type": "int",
+      "units": "1",
+      "description": "NSNS H_3 throat flux quantum K"
+    },
+    {
+      "name": "N_cond",
+      "domain_type": "int",
+      "units": "1",
+      "description": "Hidden condensing gauge dual Coxeter number h^v = N_c (1 for E3)"
+    },
+    {
+      "name": "P_eff",
+      "domain_type": "rational",
+      "units": "1",
+      "description": "Effective racetrack exponent difference (Delta Q = Q - P in G2 or effective condensate rank)"
+    },
+    {
+      "name": "G_hid_rank",
+      "domain_type": "int",
+      "units": "1",
+      "description": "Hidden gauge rank / Kodaira discriminant order on rigid divisor"
+    },
+    {
+      "name": "n_axion",
+      "domain_type": "int",
+      "units": "1",
+      "description": "Number of light closed-string axions (or extra non-NP LVS axions n_a)"
+    },
+    {
+      "name": "n_flat",
+      "domain_type": "int",
+      "units": "1",
+      "description": "Number of exactly flat perturbative axion or modulus zero modes"
+    },
+    {
+      "name": "m_32",
+      "domain_type": "rational",
+      "units": "GeV",
+      "description": "Gravitino mass m_{3/2}"
+    },
+    {
+      "name": "m_mod",
+      "domain_type": "rational",
+      "units": "GeV",
+      "description": "Lightest stabilized modulus mass m_mod"
+    },
+    {
+      "name": "m_KK",
+      "domain_type": "rational",
+      "units": "GeV",
+      "description": "Lowest Kaluza-Klein tower mass scale m_KK"
+    },
+    {
+      "name": "lambda_DE",
+      "domain_type": "rational",
+      "units": "1",
+      "description": "Asymptotic dark-energy slope M_P |V'|/V (Mode B) or 0 for metastable dS (Mode A)"
+    },
+    {
+      "name": "k_Y",
+      "domain_type": "rational",
+      "units": "1",
+      "description": "Hypercharge Kac-Moody level normalization (canonical 5/3)"
+    },
+    {
+      "name": "N_gen",
+      "domain_type": "int",
+      "units": "1",
+      "description": "Net chiral Standard Model generations chi_net"
+    },
+    {
+      "name": "n_exotic_MZ",
+      "domain_type": "int",
+      "units": "1",
+      "description": "Vector-like or chiral exotics surviving at M_Z"
+    },
+    {
+      "name": "is_metastable_dS",
+      "domain_type": "bool",
+      "units": "bool",
+      "description": "True for Mode A (metastable dS), False for Mode B (non-metastable / rolling / Dark Dimension)"
+    },
+    {
+      "name": "corner_class",
+      "domain_type": "enum",
+      "units": "enum",
+      "description": "Paradigm cell identifier (A1-A9 audited Waves 14-28; N1-N6 novel corners)"
+    }
+  ],
+  "blocks": [
+    "B1_lattice_tadpole",
+    "B2_moduli_axion",
+    "B3_uplift_vs_nonmetastable",
+    "B4_sm_cosmo_link1"
+  ],
+  "constraints": [
+    {
+      "id": "C1_D3_M2_INTEGRALITY",
+      "name": "Shifted D3/M2 tadpole integrality and non-negative remaining budget",
+      "block": "B1_lattice_tadpole",
+      "commit_sha": "6de5892d",
+      "repo_path": "artifacts/wave28-B1-strong-ftheory-nhc-e8-direct-sm-2026-12-06/report.md",
+      "line_or_equation": "L51-L60, G_4 + c_2/2 in H^4(Y, Z), 0 <= N_D3 <= Q_max",
+      "gate_id": "W28-B1/Sec.3",
+      "constraint_kind": "rigorous_theorem_or_exact_arithmetic",
+      "applies_to_modes": "Both",
+      "applies_to_cells": [
+        "A1_metastable_small_h11_KKLT",
+        "A2_metastable_KS_PFV_KKLT_large_h11",
+        "A3_metastable_LVS_low_h11",
+        "A4_metastable_LVS_med_h11_Goldilocks",
+        "A5_anticanonical_F11_NHC_Ftheory",
+        "A6_nontoric_C1b_Z2_Ftheory",
+        "N1_non_anticanonical_high_tadpole_Ftheory_CY4",
+        "N2_nontoric_noncomponentwise_IIB_KKLT"
+      ],
+      "variables_used": [
+        "Q_max",
+        "Q_throat"
+      ],
+      "symbolic_form": "0 <= Q_throat <= Q_max and N_D3_rem = Q_max - Q_flux_total >= 0 (integral)",
+      "exact_rational_params": {
+        "min_N_D3": "0"
+      },
+      "source_verification_anchor": "G_4+c_2/2"
+    },
+    {
+      "id": "C1_W27_3B_SHIFTED_MOD5_MOD79",
+      "name": "W27-3B shifted vertical flux mod-5 and mod-79 glue obstruction on Y31/Y32",
+      "block": "B1_lattice_tadpole",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave27_3B_direct_sm_ftheory_hor_vert_g4/report.md",
+      "line_or_equation": "L23-L37, det L = 2^8 3^4 5 79, N_D3 = 13429/395",
+      "gate_id": "W27-3B/ShiftedGluing",
+      "constraint_kind": "rigorous_theorem_or_exact_arithmetic",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A5_anticanonical_F11_NHC_Ftheory"
+      ],
+      "variables_used": [
+        "Q_max"
+      ],
+      "symbolic_form": "v_5(det L) = 1 and v_79(det L) = 1 => half-integral orthogonal glue h in (1/2)Lambda cannot cancel 1/395",
+      "exact_rational_params": {
+        "N_D3_vertical": "13429/395",
+        "det_L": "8190720",
+        "prime_obstructions": "5,79"
+      },
+      "source_verification_anchor": "13429/395"
+    },
+    {
+      "id": "C1_C1B_W26_3E_MOD5_POINCARE",
+      "name": "W25-C1b / W26-3E universal mod-5 Poincare duality and Fincke-Pohst CVP tadpole veto",
+      "block": "B1_lattice_tadpole",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave26_3E_c1b_nontoric_hodge_flux/report.md",
+      "line_or_equation": "L20-L34, 5(G_4 . A(C_1)) + 2k == 0 (mod 5); B7 k=5 G_4^2 = 208 > 182",
+      "gate_id": "W26-3E/CVP-G4",
+      "constraint_kind": "rigorous_theorem_or_exact_arithmetic",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A6_nontoric_C1b_Z2_Ftheory"
+      ],
+      "variables_used": [
+        "Q_max",
+        "k_Y",
+        "N_gen",
+        "n_exotic_MZ"
+      ],
+      "symbolic_form": "5|k under G_4.A(C_1)=0 => G_4^2 >= 148 + 60 = 208 > 182 = chi(Y_4)/12 and n_exotic_MZ >= 2",
+      "exact_rational_params": {
+        "B7_G4_sq_cap": "182",
+        "B7_k5_G4_sq_min": "208",
+        "B7_k5_triplet_exotics": "2"
+      },
+      "source_verification_anchor": "148 + 60 = 208 > 182"
+    },
+    {
+      "id": "C1_W28_B1_RIGID_DISCRIMINANT_CEILING",
+      "name": "W28-B1 Kodaira rigid-divisor discriminant ceiling (24 A-type, 42 D-type, 30 E8)",
+      "block": "B1_lattice_tadpole",
+      "commit_sha": "6de5892d",
+      "repo_path": "artifacts/wave28-B1-strong-ftheory-nhc-e8-direct-sm-2026-12-06/report.md",
+      "line_or_equation": "L43-L45, split I_N <= 24, split I_m* h^v <= 42 vs 70 floor",
+      "gate_id": "W28-B1/Sec.2",
+      "constraint_kind": "rigorous_theorem_or_exact_arithmetic",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A5_anticanonical_F11_NHC_Ftheory"
+      ],
+      "variables_used": [
+        "N_cond",
+        "G_hid_rank"
+      ],
+      "symbolic_form": "N_cond <= 42 (split D-type ceiling; A-type <= 24; generic E8 = 30) on P^2-bundle rigid prime",
+      "exact_rational_params": {
+        "A_type_max": "24",
+        "D_type_max": "42",
+        "E8_h_dual": "30"
+      },
+      "source_verification_anchor": "h^\\vee=2m+6\\le42"
+    },
+    {
+      "id": "C1_W28_B1_KODAIRA_4612_ANTICANONICAL",
+      "name": "W28-B1 anticanonical F11 fixed-divisor (4,6,12) non-minimality with generic NHC",
+      "block": "B1_lattice_tadpole",
+      "commit_sha": "6de5892d",
+      "repo_path": "artifacts/wave28-B1-strong-ftheory-nhc-e8-direct-sm-2026-12-06/report.md",
+      "line_or_equation": "L23, S_7 = S_9 = K_bar forces ord(f,g,Delta) >= (4,6,12) on fixed NHC divisor",
+      "gate_id": "W28-B1/FixedDivisor",
+      "constraint_kind": "rigorous_theorem_or_exact_arithmetic",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A5_anticanonical_F11_NHC_Ftheory"
+      ],
+      "variables_used": [
+        "G_hid_rank",
+        "N_gen"
+      ],
+      "symbolic_form": "Generic NHC divisor fixed in |K_bar| => anticanonical F11 (S_7=S_9=K_bar) hits codim-1 (4,6,12) non-minimality",
+      "exact_rational_params": {
+        "nonminimal_ord_f": "4",
+        "nonminimal_ord_g": "6",
+        "nonminimal_ord_Delta": "12"
+      },
+      "source_verification_anchor": "(4,6,12)"
+    },
+    {
+      "id": "C1_W28_A_G2_TCS_PARITY_AND_FLOOR",
+      "name": "W28-A compact G2 Betti parity (b2 + b3 == 1 mod 2 in TCS) and b3 >= 23 floor",
+      "block": "B1_lattice_tadpole",
+      "commit_sha": "43ef78dc",
+      "repo_path": "exploratory/wave28_A_mtheory_g2_moduli_axiverse_sm/report.md",
+      "line_or_equation": "L16, L33-L35, TCS b_2 + b_3 == 1 mod 2, b_3 >= 23; Joyce b_3 >= 43; ETCS b_3 >= 60",
+      "gate_id": "W28-A/Pillar1",
+      "constraint_kind": "rigorous_theorem_or_exact_arithmetic",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A7_TCS_ETCS_Joyce_G2"
+      ],
+      "variables_used": [
+        "h11",
+        "h21_or_b3"
+      ],
+      "symbolic_form": "h21_or_b3 >= 23 (and in TCS: (h11 + h21_or_b3) mod 2 == 1)",
+      "exact_rational_params": {
+        "tcs_min_b3": "23",
+        "joyce_min_b3": "43",
+        "etcs_min_b3": "60"
+      },
+      "source_verification_anchor": "b_2 + b_3 \\equiv 1 \\pmod 2"
+    },
+    {
+      "id": "C1_W28_A_G2_CODIM7_CHIRALITY",
+      "name": "W28-A compact G2 codimension-7 singularity requirement for chiral fermions",
+      "block": "B1_lattice_tadpole",
+      "commit_sha": "43ef78dc",
+      "repo_path": "exploratory/wave28_A_mtheory_g2_moduli_axiverse_sm/report.md",
+      "line_or_equation": "L16, L33-L35, proved compact G2 families stop at codim <= 6 => chi_net = 0",
+      "gate_id": "W28-A/Pillar1",
+      "constraint_kind": "rigorous_theorem_or_exact_arithmetic",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A7_TCS_ETCS_Joyce_G2"
+      ],
+      "variables_used": [
+        "N_gen"
+      ],
+      "symbolic_form": "max_singularity_codim <= 6 => N_gen == 0 (chiral SM requires codim-7 conical singularity)",
+      "exact_rational_params": {
+        "proved_compact_max_codim": "6",
+        "required_chiral_codim": "7"
+      },
+      "source_verification_anchor": "\\chi_{\\rm net} = 0"
+    },
+    {
+      "id": "C1_CANONICAL_KY_5_OVER_3",
+      "name": "Canonical hypercharge Kac-Moody normalization k_Y = 5/3 and chi_net = 3",
+      "block": "B1_lattice_tadpole",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave26_3B3_low_h11_heterotic_monad_stab/report.md",
+      "line_or_equation": "L8-L9, k_Y = 5/3 and (h^1, h^2)(Y, V) = (3, 0)",
+      "gate_id": "W26-3B3/Spectrum",
+      "constraint_kind": "rigorous_theorem_or_exact_arithmetic",
+      "applies_to_modes": "Both",
+      "applies_to_cells": [
+        "A1_metastable_small_h11_KKLT",
+        "A2_metastable_KS_PFV_KKLT_large_h11",
+        "A3_metastable_LVS_low_h11",
+        "A4_metastable_LVS_med_h11_Goldilocks",
+        "A5_anticanonical_F11_NHC_Ftheory",
+        "A6_nontoric_C1b_Z2_Ftheory",
+        "A7_TCS_ETCS_Joyce_G2",
+        "A8_heterotic_CICY_and_asym_orbifold",
+        "A9_massive_IIA_DGKT_Iwasawa",
+        "N1_non_anticanonical_high_tadpole_Ftheory_CY4",
+        "N2_nontoric_noncomponentwise_IIB_KKLT",
+        "N3_non_TCS_low_b3_codim7_G2",
+        "N4_dark_dimension_mesoscopic_1D",
+        "N5a_asymptotic_rolling_quintessence_Strong_dS",
+        "N5b_asymptotic_rolling_quintessence_TCC",
+        "N6_nonLagrangian_4D_continuum_UV"
+      ],
+      "variables_used": [
+        "k_Y",
+        "N_gen"
+      ],
+      "symbolic_form": "k_Y == 5/3 and N_gen == 3",
+      "exact_rational_params": {
+        "k_Y": "5/3",
+        "N_gen": "3"
+      },
+      "source_verification_anchor": "k_Y=5/3"
+    },
+    {
+      "id": "C1_IIB_JAIN_COMPONENTWISE_SO8_NOGO",
+      "name": "Jain 2610.28730 componentwise O7-/SO(8) D7-SM no-go and Q_rem >= 6 fractional D3 floor",
+      "block": "B1_lattice_tadpole",
+      "commit_sha": "729a5551",
+      "repo_path": "exploratory/wave28_B2_large_h11_pfv_kklt_axiverse_sm/report.md",
+      "line_or_equation": "L25-L29, L77, SM-1 Jain 6+4=10>8 (I_Q=0!=3) and SM-2 Q_rem < 6",
+      "gate_id": "W28-B2/Pillar3-SM1-SM2",
+      "constraint_kind": "rigorous_theorem_or_exact_arithmetic",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A1_metastable_small_h11_KKLT",
+        "A2_metastable_KS_PFV_KKLT_large_h11",
+        "A3_metastable_LVS_low_h11",
+        "A4_metastable_LVS_med_h11_Goldilocks"
+      ],
+      "variables_used": [
+        "Q_max",
+        "Q_throat",
+        "N_gen"
+      ],
+      "symbolic_form": "Componentwise O7-/SO(8) yields N_gen = 0 unless Q_rem = Q_max - Q_throat - Q_bundle >= 6 for fractional D3 SM",
+      "exact_rational_params": {
+        "so8_label_cap": "8",
+        "u3_u2_labels": "10",
+        "min_frac_d3_Qrem": "6"
+      },
+      "source_verification_anchor": "I_Q = 0 \\ne 3"
+    },
+    {
+      "id": "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+      "name": "BMP07 and dP8 Stueckelberg extra-U(1) cancellation floor h11_minus >= 5 (vs catalog h11_minus)",
+      "block": "B1_lattice_tadpole",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave26_3A3_goldilocks_med_h11_lvs_so8_ds_sm_dr/report.md",
+      "line_or_equation": "L28-L30, L44, dP8 Hodge-index rank-1 => 5 extra U(1)s; max h11_- = 3 (0 on 4/4 flagships)",
+      "gate_id": "W26-3A3/G3-Wall3A-3C",
+      "constraint_kind": "rigorous_theorem_or_exact_arithmetic",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A1_metastable_small_h11_KKLT",
+        "A2_metastable_KS_PFV_KKLT_large_h11",
+        "A3_metastable_LVS_low_h11",
+        "A4_metastable_LVS_med_h11_Goldilocks",
+        "N2_nontoric_noncomponentwise_IIB_KKLT"
+      ],
+      "variables_used": [
+        "h11_minus",
+        "n_exotic_MZ"
+      ],
+      "symbolic_form": "h11_minus >= 5 (for U(1)-clean dP8 quiver) or h11_minus >= 1 (for magnetized D7 BMP07)",
+      "exact_rational_params": {
+        "dp8_extra_u1s": "5",
+        "w26_3a3_max_h11_minus": "3",
+        "w28_b2_h11_minus": "0"
+      },
+      "source_verification_anchor": "\\max h^{1,1}_- = 3"
+    },
+    {
+      "id": "C1_IIB_LVS_LOCAL_SO8_TADPOLE_CEILING",
+      "name": "Low/med-h11 local-SO(8) and Whitney-split tadpole ceiling (L_loc <= 152 < 167.84)",
+      "block": "B1_lattice_tadpole",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave26_3A3_goldilocks_med_h11_lvs_so8_ds_sm_dr/report.md",
+      "line_or_equation": "L23, L31, L42, max L_loc = 152 < 167.84; Whitney split drops 4/4 flagships to <= 140",
+      "gate_id": "W26-3A3/G1-Wall3D",
+      "constraint_kind": "rigorous_theorem_or_exact_arithmetic",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A3_metastable_LVS_low_h11",
+        "A4_metastable_LVS_med_h11_Goldilocks"
+      ],
+      "variables_used": [
+        "Q_max",
+        "h11"
+      ],
+      "symbolic_form": "Splitting Whitney to host chiral D7s forces Q_max <= 152 (<= 140 on flagships; <= 138 at h11 <= 6)",
+      "exact_rational_params": {
+        "med_h11_max_L_loc": "152",
+        "flagship_split_max": "140",
+        "low_h11_max_L_loc": "138"
+      },
+      "source_verification_anchor": "max $L_{\\rm loc} = 152 < 167.84$"
+    },
+    {
+      "id": "C1_IIA_DGKT_O6_SATURATION",
+      "name": "Massive IIA Iwasawa shape lock and fractional-D6 O6 tadpole saturation",
+      "block": "B1_lattice_tadpole",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave26_3C2_direct_sm_ftheory_and_flat_dgkt_d6/report.md",
+      "line_or_equation": "L3, L11, fractional-D6 stencils saturate bulk O6 charge leaving zero bulk NS flux",
+      "gate_id": "W26-3C2/IIA-DGKT",
+      "constraint_kind": "rigorous_theorem_or_exact_arithmetic",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A9_massive_IIA_DGKT_Iwasawa"
+      ],
+      "variables_used": [
+        "Q_max",
+        "K_flux"
+      ],
+      "symbolic_form": "Fractional D6 saturates bulk O6 charge => K_flux == 0 (precluding DGKT bulk stabilization)",
+      "exact_rational_params": {
+        "bulk_ns_flux_max": "0"
+      },
+      "source_verification_anchor": "saturate the bulk O6 charge"
+    },
+    {
+      "id": "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+      "name": "Full axion stabilization (n_flat = 0) and positive-definite radial Hessian",
+      "block": "B2_moduli_axion",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave25_B8b_ks74_kklt_hessian_link4/report.md",
+      "line_or_equation": "L18-L24, Farkas-to-F-term SUSY no-go and ker(q) exact zero modes",
+      "gate_id": "W25-B8b/H2-H3",
+      "constraint_kind": "rigorous_theorem_or_exact_arithmetic",
+      "applies_to_modes": "Both",
+      "applies_to_cells": [
+        "A1_metastable_small_h11_KKLT",
+        "A2_metastable_KS_PFV_KKLT_large_h11",
+        "A3_metastable_LVS_low_h11",
+        "A4_metastable_LVS_med_h11_Goldilocks",
+        "A5_anticanonical_F11_NHC_Ftheory",
+        "A6_nontoric_C1b_Z2_Ftheory",
+        "A7_TCS_ETCS_Joyce_G2",
+        "A8_heterotic_CICY_and_asym_orbifold",
+        "A9_massive_IIA_DGKT_Iwasawa",
+        "N1_non_anticanonical_high_tadpole_Ftheory_CY4",
+        "N2_nontoric_noncomponentwise_IIB_KKLT",
+        "N3_non_TCS_low_b3_codim7_G2",
+        "N4_dark_dimension_mesoscopic_1D",
+        "N5a_asymptotic_rolling_quintessence_Strong_dS",
+        "N5b_asymptotic_rolling_quintessence_TCC",
+        "N6_nonLagrangian_4D_continuum_UV"
+      ],
+      "variables_used": [
+        "n_flat"
+      ],
+      "symbolic_form": "n_flat == 0 (all geometric/axionic moduli stabilized with positive-definite Hessian)",
+      "exact_rational_params": {
+        "required_n_flat": "0"
+      },
+      "source_verification_anchor": "exact continuous axionic shift symmetry"
+    },
+    {
+      "id": "C2_WEAK_COUPLING_GS_CONTROL",
+      "name": "Weak-coupling string perturbation control (g_s < 1; strict IIB g_s <= 3/10)",
+      "block": "B2_moduli_axion",
+      "commit_sha": "729a5551",
+      "repo_path": "exploratory/wave28_B2_large_h11_pfv_kklt_axiverse_sm/design_gate.json",
+      "line_or_equation": "frozen_physics_thresholds.max_weak_coupling_gs = 3/10",
+      "gate_id": "W28-B2/Pillar1-Control",
+      "constraint_kind": "eft_control_bound",
+      "applies_to_modes": "Both",
+      "applies_to_cells": [
+        "A1_metastable_small_h11_KKLT",
+        "A2_metastable_KS_PFV_KKLT_large_h11",
+        "A3_metastable_LVS_low_h11",
+        "A4_metastable_LVS_med_h11_Goldilocks",
+        "A8_heterotic_CICY_and_asym_orbifold",
+        "A9_massive_IIA_DGKT_Iwasawa",
+        "N2_nontoric_noncomponentwise_IIB_KKLT",
+        "N4_dark_dimension_mesoscopic_1D",
+        "N5a_asymptotic_rolling_quintessence_Strong_dS",
+        "N5b_asymptotic_rolling_quintessence_TCC"
+      ],
+      "variables_used": [
+        "g_s"
+      ],
+      "symbolic_form": "0 < g_s <= 3/10 (general weak coupling g_s < 1)",
+      "exact_rational_params": {
+        "max_gs_perturbative": "3/10",
+        "max_gs_strict": "1"
+      },
+      "source_verification_anchor": "\"max_weak_coupling_gs\": \"3/10\""
+    },
+    {
+      "id": "C2_ALPHA_PRIME_AND_ED3_CONTROL",
+      "name": "Alpha-prime / worldsheet-instanton and string-frame ED3 volume control (Vol_s >= 1)",
+      "block": "B2_moduli_axion",
+      "commit_sha": "729a5551",
+      "repo_path": "exploratory/wave28_B2_large_h11_pfv_kklt_axiverse_sm/report.md",
+      "line_or_equation": "L23, L42-L44, Vol_s(C_min) >= 1 and tau_{s,min}^{ED3} >= 1 (vs 0.039-0.234)",
+      "gate_id": "W28-B2/Pillar1-AlphaPrime",
+      "constraint_kind": "eft_control_bound",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A1_metastable_small_h11_KKLT",
+        "A2_metastable_KS_PFV_KKLT_large_h11",
+        "A3_metastable_LVS_low_h11",
+        "A4_metastable_LVS_med_h11_Goldilocks",
+        "N2_nontoric_noncomponentwise_IIB_KKLT"
+      ],
+      "variables_used": [
+        "V_E",
+        "g_s"
+      ],
+      "symbolic_form": "V_E >= 100 and string-frame curve/ED3 control tau_s_min >= 1 (published CMMNS26 has tau_s_min <= 234/1000)",
+      "exact_rational_params": {
+        "min_tau_s_ed3": "1",
+        "cmmns26_max_tau_s_ed3": "234/1000"
+      },
+      "source_verification_anchor": "0.039, 0.234"
+    },
+    {
+      "id": "C2_W28_A_G2_ABKKS_DELTA_Q_AND_MESON",
+      "name": "W28-A G2 ABKKS Delta Q >= 3, canonical meson VEV phi_c^2 <= 1/4, and b_3 flat axions",
+      "block": "B2_moduli_axion",
+      "commit_sha": "43ef78dc",
+      "repo_path": "exploratory/wave28_A_mtheory_g2_moduli_axiverse_sm/report.md",
+      "line_or_equation": "L17, ABKKS Q-P=3, phi_c^2 = 0.7462 > 0.25, exact b_3 flat axions, Pigeonhole s_min <= V_Q/b_3",
+      "gate_id": "W28-A/Pillar2",
+      "constraint_kind": "eft_control_bound",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A7_TCS_ETCS_Joyce_G2",
+        "N3_non_TCS_low_b3_codim7_G2"
+      ],
+      "variables_used": [
+        "P_eff",
+        "h21_or_b3",
+        "n_flat",
+        "V_E"
+      ],
+      "symbolic_form": "P_eff >= 3, phi_c^2 <= 1/4 (ABKKS zero-CC fixes 7462/10000), s_min = V_Q/b_3 >= 1",
+      "exact_rational_params": {
+        "min_delta_Q": "3",
+        "abkks_phic2": "7462/10000",
+        "max_ctrl_phic2": "1/4",
+        "V_Q15": "4882/100"
+      },
+      "source_verification_anchor": "0.7462"
+    },
+    {
+      "id": "C2_LVS_PERTURBATIVE_BULK_AXION_FLATNESS",
+      "name": "Perturbative Swiss-cheese LVS universal bulk axion + n_a extra axion flatness",
+      "block": "B2_moduli_axion",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave26_3A3_goldilocks_med_h11_lvs_so8_ds_sm_dr/report.md",
+      "line_or_equation": "L26, L43, 1 universal bulk axion + n_a in {4,7} flat axions (total 5 or 8)",
+      "gate_id": "W26-3A3/G2",
+      "constraint_kind": "rigorous_theorem_or_exact_arithmetic",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A3_metastable_LVS_low_h11",
+        "A4_metastable_LVS_med_h11_Goldilocks"
+      ],
+      "variables_used": [
+        "n_axion",
+        "n_flat"
+      ],
+      "symbolic_form": "Perturbative LVS leaves n_flat >= 1 + n_a (with n_a >= 4 in med-h11 KS flagships, n_a >= 0 in low-h11)",
+      "exact_rational_params": {
+        "min_bulk_flat_axions": "1",
+        "med_h11_min_na": "4"
+      },
+      "source_verification_anchor": "1 universal bulk axion"
+    },
+    {
+      "id": "C2_W27_3B_EXCEPTIONAL_ONLY_FLAT_BULK_AXION",
+      "name": "W27-3B / W28-B1 exceptional-only F-theory superpotential leaves >= 1 flat bulk axion",
+      "block": "B2_moduli_axion",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave27_3B_direct_sm_ftheory_hor_vert_g4/report.md",
+      "line_or_equation": "L3, L61, L69, exceptional-only W leaves ungauged bulk axion exactly flat for any W_0",
+      "gate_id": "W27-3B/HessianNullity",
+      "constraint_kind": "rigorous_theorem_or_exact_arithmetic",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A5_anticanonical_F11_NHC_Ftheory",
+        "A6_nontoric_C1b_Z2_Ftheory"
+      ],
+      "variables_used": [
+        "n_flat"
+      ],
+      "symbolic_form": "Exceptional-only phase charges annihilate bulk axion => n_flat >= 1",
+      "exact_rational_params": {
+        "min_null_directions": "1"
+      },
+      "source_verification_anchor": "ungauged bulk axion exactly flat"
+    },
+    {
+      "id": "C2_W26_3B_HETEROTIC_ATIYAH_AND_FLAT_AXIONS",
+      "name": "W26-3B/3B2/3B3/3B4/3D heterotic Atiyah rank deficit and physical flat axion zero modes",
+      "block": "B2_moduli_axion",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave26_3B2_nonsplit_heterotic_racetrack/report.md",
+      "line_or_equation": "L3, L10, L14, Atiyah rank 0/20, >= 2 physical flat axions in 2-exp truncation",
+      "gate_id": "W26-3B2/Atiyah-Hessian",
+      "constraint_kind": "rigorous_theorem_or_exact_arithmetic",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A8_heterotic_CICY_and_asym_orbifold"
+      ],
+      "variables_used": [
+        "n_flat",
+        "h21_or_b3"
+      ],
+      "symbolic_form": "Heterotic 1- or 2-condensate racetrack leaves n_flat >= 2 physical flat axions and unlifted CS moduli",
+      "exact_rational_params": {
+        "min_het_flat_axions": "2",
+        "atiyah_rank_max": "1"
+      },
+      "source_verification_anchor": "At least 2 physical null directions"
+    },
+    {
+      "id": "C2_W26_3D_ASYM_ORBIFOLD_NO_INMODEL_VACUUM",
+      "name": "W26-3D asymmetric non-Class-3 Z2 x Z2 orbifold moduli stabilization obstruction",
+      "block": "B2_moduli_axion",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave26_3D_c2c_asym_orbifold_moduli_stab/report.md",
+      "line_or_equation": "L6, L12-L20, 14 real DOF (SO(4)^4 level 1), 0 physical in-model branches pass",
+      "gate_id": "W26-3D/ModuliStab",
+      "constraint_kind": "rigorous_theorem_or_exact_arithmetic",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A8_heterotic_CICY_and_asym_orbifold"
+      ],
+      "variables_used": [
+        "n_flat",
+        "G_hid_rank"
+      ],
+      "symbolic_form": "Audited DFP Class 0/1b/2a asymmetric orbifolds admit 0 stabilized physical vacua (n_flat >= 1)",
+      "exact_rational_params": {
+        "class0_real_dof": "14",
+        "passing_branches": "0"
+      },
+      "source_verification_anchor": "No physical, in-model branch passes the gate"
+    },
+    {
+      "id": "C3_A_BDGL_CONIFOLD_STABILITY",
+      "name": "BDGL anti-D3 conifold stability floor g_s M^2 >= 46.1 (plus KPV M > 12, g_s M >= 1)",
+      "block": "B3_uplift_vs_nonmetastable",
+      "commit_sha": "729a5551",
+      "repo_path": "exploratory/wave28_B2_large_h11_pfv_kklt_axiverse_sm/report.md",
+      "line_or_equation": "L23, BDGL 1809.06861 g_s M^2 >= 46.1, KPV M > 12, g_s M >= 1",
+      "gate_id": "W28-B2/Pillar1-BDGL",
+      "constraint_kind": "eft_control_bound",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A1_metastable_small_h11_KKLT",
+        "A2_metastable_KS_PFV_KKLT_large_h11",
+        "A3_metastable_LVS_low_h11",
+        "A4_metastable_LVS_med_h11_Goldilocks",
+        "A5_anticanonical_F11_NHC_Ftheory",
+        "N2_nontoric_noncomponentwise_IIB_KKLT"
+      ],
+      "variables_used": [
+        "g_s",
+        "M_flux",
+        "is_metastable_dS"
+      ],
+      "symbolic_form": "is_metastable_dS => g_s * M_flux^2 >= 461/10 and M_flux >= 13 and g_s * M_flux >= 1",
+      "exact_rational_params": {
+        "bdgl_gs_M2_min": "461/10",
+        "kpv_M_min_strict": "12",
+        "ks_gs_M_min": "1"
+      },
+      "source_verification_anchor": "46.1"
+    },
+    {
+      "id": "C3_A_CMW_THROAT_CONDENSATE_FLOOR",
+      "name": "CMW19 / W27-3A / W28-B1 single-throat KKLT condensate floor (3/2) g_s M^2 <= N_cond (N_cond >= 70)",
+      "block": "B3_uplift_vs_nonmetastable",
+      "commit_sha": "6de5892d",
+      "repo_path": "artifacts/wave28-B1-strong-ftheory-nhc-e8-direct-sm-2026-12-06/report.md",
+      "line_or_equation": "L45, N_c > (3/2) g_s M^2 >= 69.15 => integer N_cond >= 70",
+      "gate_id": "W28-B1/ThroatScreen",
+      "constraint_kind": "eft_control_bound",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A1_metastable_small_h11_KKLT",
+        "A5_anticanonical_F11_NHC_Ftheory"
+      ],
+      "variables_used": [
+        "N_cond",
+        "g_s",
+        "M_flux",
+        "is_metastable_dS"
+      ],
+      "symbolic_form": "N_cond > (3/2) * g_s * M_flux^2 (with g_s M^2 >= 461/10 => N_cond >= 70)",
+      "exact_rational_params": {
+        "coeff": "3/2",
+        "Nc_strict_lower": "1383/20",
+        "Nc_int_floor": "70"
+      },
+      "source_verification_anchor": "69.15"
+    },
+    {
+      "id": "C3_A_SMALL_H11_CMW_NC_CEILING",
+      "name": "W27-3A small-h11 CMW19 dual Coxeter ceiling N_cond <= 10 h11 <= 60 (perturbative SO(8) N_c = 6)",
+      "block": "B3_uplift_vs_nonmetastable",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave27_3A_constructive_iib_hydra_killer/report.md",
+      "line_or_equation": "L29, Wall E2-B: N_c <= 10 h^{1,1} <= 60 (SO(8) N_c=6, E3 N_c=1) vs N_c > 69.15",
+      "gate_id": "W27-3A/Wall-E2B",
+      "constraint_kind": "rigorous_theorem_or_exact_arithmetic",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A1_metastable_small_h11_KKLT"
+      ],
+      "variables_used": [
+        "h11",
+        "N_cond"
+      ],
+      "symbolic_form": "2 <= h11 <= 6 and N_cond <= 10 * h11 (perturbative IIB: N_cond <= 6)",
+      "exact_rational_params": {
+        "h11_max": "6",
+        "cmw_Nc_per_h11": "10",
+        "so8_Nc": "6"
+      },
+      "source_verification_anchor": "10 h^{1,1} \\le 60"
+    },
+    {
+      "id": "C3_A_BDGL_SINGULAR_BULK_V23_OVER_QTHROAT",
+      "name": "GHJ20 / BDGL Singular-Bulk control V_E^(2/3) / Q_throat >= 1 and Q_throat >= (3/2) g_s M^2",
+      "block": "B3_uplift_vs_nonmetastable",
+      "commit_sha": "729a5551",
+      "repo_path": "exploratory/wave28_B2_large_h11_pfv_kklt_axiverse_sm/report.md",
+      "line_or_equation": "L17, V_E^{2/3}/Q_throat >= 1 (small-h11 <= 0.125; large-h11 PFV clears 8.30-69.22)",
+      "gate_id": "W28-B2/Pillar1-SingularBulk",
+      "constraint_kind": "eft_control_bound",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A1_metastable_small_h11_KKLT",
+        "A2_metastable_KS_PFV_KKLT_large_h11",
+        "N2_nontoric_noncomponentwise_IIB_KKLT"
+      ],
+      "variables_used": [
+        "V_E",
+        "Q_throat",
+        "g_s",
+        "M_flux",
+        "K_flux"
+      ],
+      "symbolic_form": "V_E^2 >= Q_throat^3 and Q_throat == 2 * K_flux * M_flux and Q_throat >= (3/2) * g_s * M_flux^2",
+      "exact_rational_params": {
+        "min_V23_over_Qthroat": "1",
+        "small_h11_max_ratio": "125/1000"
+      },
+      "source_verification_anchor": "0.125"
+    },
+    {
+      "id": "C3_A_GHSV_TADPOLE_AND_TC_FLOOR",
+      "name": "GHSV backreacted anti-D3 throat floor + Tadpole Conjecture L_W >= 167.84 + (2/3) h^{2,1}",
+      "block": "B3_uplift_vs_nonmetastable",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave27_3A_constructive_iib_hydra_killer/report.md",
+      "line_or_equation": "L17, L_W >= 167.84 + (2/3) h^{2,1}_-",
+      "gate_id": "W27-3A/Escape1-GHSV",
+      "constraint_kind": "eft_control_bound",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A3_metastable_LVS_low_h11",
+        "A4_metastable_LVS_med_h11_Goldilocks",
+        "N2_nontoric_noncomponentwise_IIB_KKLT"
+      ],
+      "variables_used": [
+        "Q_max",
+        "h21_or_b3"
+      ],
+      "symbolic_form": "Q_max >= 16784/100 + (2/3) * h21_or_b3 (with bare GHSV floor Q_max >= 16784/100)",
+      "exact_rational_params": {
+        "ghsv_floor": "16784/100",
+        "tc_slope": "2/3"
+      },
+      "source_verification_anchor": "167.84"
+    },
+    {
+      "id": "C3_A_W28_B2_PUBLISHED_PFV_CEILING",
+      "name": "W28-B2 audited large-h11 PFV catalog bounds (g_s M^2 <= 44.842, Q_rem = 0, h21 <= 11)",
+      "block": "B3_uplift_vs_nonmetastable",
+      "commit_sha": "729a5551",
+      "repo_path": "exploratory/wave28_B2_large_h11_pfv_kklt_axiverse_sm/report.md",
+      "line_or_equation": "L23, L42, CMMNS26 Ex. 1 peaks at g_s M^2 = 44.842 < 46.1; Q_rem = 0; h21 in [5, 11]",
+      "gate_id": "W28-B2/Pillar1-Catalog",
+      "constraint_kind": "catalog_scope_axiom",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A2_metastable_KS_PFV_KKLT_large_h11"
+      ],
+      "variables_used": [
+        "g_s",
+        "M_flux",
+        "Q_max",
+        "Q_throat",
+        "h21_or_b3"
+      ],
+      "symbolic_form": "g_s * M_flux^2 <= 44842/1000 and Q_rem == 0 and h21_or_b3 <= 11",
+      "exact_rational_params": {
+        "max_gs_M2_catalog": "44842/1000",
+        "catalog_Q_rem": "0",
+        "catalog_h21_max": "11"
+      },
+      "source_verification_anchor": "44.842 < 46.1"
+    },
+    {
+      "id": "C3_A_LAMBDA_OBS_DISCRETUUM_TUNING",
+      "name": "Observed CC Lambda_obs = 1e-120 M_P^4 discretuum tuning vs CMP-safe AdS depth",
+      "block": "B3_uplift_vs_nonmetastable",
+      "commit_sha": "729a5551",
+      "repo_path": "exploratory/wave28_B2_large_h11_pfv_kklt_axiverse_sm/report.md",
+      "line_or_equation": "L24, L66-L67, CMP-safe moderate-|W_0| dS overshoots 10^-120 by 93.4-105.4 decades at h21 <= 11",
+      "gate_id": "W28-B2/Pillar2-CCVise",
+      "constraint_kind": "eft_control_bound",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A2_metastable_KS_PFV_KKLT_large_h11",
+        "N1_non_anticanonical_high_tadpole_Ftheory_CY4",
+        "N2_nontoric_noncomponentwise_IIB_KKLT"
+      ],
+      "variables_used": [
+        "h21_or_b3",
+        "m_mod",
+        "is_metastable_dS"
+      ],
+      "symbolic_form": "m_mod >= 30000 GeV and Lambda_obs ~ 1e-120 M_P^4 requires Bousso-Polchinski flux dimension h21_or_b3 >= 50 (fails at h21 <= 11)",
+      "exact_rational_params": {
+        "min_h21_bp_tuning": "50",
+        "cmmns26_min_cc_overshoot_decades": "934/10"
+      },
+      "source_verification_anchor": "93.4"
+    },
+    {
+      "id": "C3_B_SWAMPLAND_STRONG_DS_SLOPE",
+      "name": "Mode B Strong de Sitter / asymptotic 4D exponential slope lambda_DE >= sqrt(2)",
+      "block": "B3_uplift_vs_nonmetastable",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave25_E_bao_cpl/report.md",
+      "line_or_equation": "L7, L98, Mode B asymptotic slope lambda_DE^2 >= 2 tested against frozen E-BAO corridor",
+      "gate_id": "W29-R2/ModeB-StrongDS",
+      "constraint_kind": "conjectural_swampland_bound",
+      "applies_to_modes": "Mode_B",
+      "applies_to_cells": [
+        "N5a_asymptotic_rolling_quintessence_Strong_dS"
+      ],
+      "variables_used": [
+        "lambda_DE",
+        "is_metastable_dS"
+      ],
+      "symbolic_form": "not is_metastable_dS and lambda_DE^2 >= 2 (Strong dS / asymptotic 4D string bound)",
+      "exact_rational_params": {
+        "lambda_DE_sq_min": "2"
+      },
+      "source_verification_anchor": "5.991"
+    },
+    {
+      "id": "C3_B_SWAMPLAND_TCC_SLOPE",
+      "name": "Mode B TCC asymptotic rolling slope lambda_DE >= sqrt(2/3)",
+      "block": "B3_uplift_vs_nonmetastable",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave25_E_bao_cpl/report.md",
+      "line_or_equation": "L7, L98, Mode B TCC asymptotic slope lambda_DE^2 >= 2/3 tested against E-BAO",
+      "gate_id": "W29-R2/ModeB-TCC",
+      "constraint_kind": "conjectural_swampland_bound",
+      "applies_to_modes": "Mode_B",
+      "applies_to_cells": [
+        "N4_dark_dimension_mesoscopic_1D",
+        "N5b_asymptotic_rolling_quintessence_TCC"
+      ],
+      "variables_used": [
+        "lambda_DE",
+        "is_metastable_dS"
+      ],
+      "symbolic_form": "not is_metastable_dS and lambda_DE^2 >= 2/3 (TCC asymptotic bound)",
+      "exact_rational_params": {
+        "lambda_DE_sq_min": "2/3"
+      },
+      "source_verification_anchor": "w0 + wa < 0"
+    },
+    {
+      "id": "C3_B_EBAO_Q8Q9_W0WA_95CL",
+      "name": "E-BAO q8/q9 DESI DR2 BAO+BBN 95% CL (Delta chi^2 <= 5.991) non-phantom thawing slope ceiling",
+      "block": "B3_uplift_vs_nonmetastable",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave25_E_bao_cpl/chord_witnesses.py",
+      "line_or_equation": "L3-L8, region_grid_map.csv Delta chi^2 <= 5.991 => thawing w_0 <= -0.75 (lambda_DE <= 1.33 < sqrt(2))",
+      "gate_id": "W25-E-BAO/G3-G4-q8-q9",
+      "constraint_kind": "experimental_day0_bound",
+      "applies_to_modes": "Mode_B",
+      "applies_to_cells": [
+        "N4_dark_dimension_mesoscopic_1D",
+        "N5a_asymptotic_rolling_quintessence_Strong_dS",
+        "N5b_asymptotic_rolling_quintessence_TCC",
+        "N6_nonLagrangian_4D_continuum_UV"
+      ],
+      "variables_used": [
+        "lambda_DE",
+        "is_metastable_dS"
+      ],
+      "symbolic_form": "0 <= lambda_DE <= 133/100 (exact FRW thawing map into frozen E-BAO region_grid_map.csv Delta chi^2 <= 5.991)",
+      "exact_rational_params": {
+        "dchi2_max": "5991/1000",
+        "thawing_w0_max": "-3/4",
+        "const_wa0_w0_max": "-4/5",
+        "lambda_DE_thawing_max": "133/100"
+      },
+      "source_verification_anchor": "q9"
+    },
+    {
+      "id": "C3_B_GRAVITY_V41_SHORT_RANGE_38P6UM",
+      "name": "Gravity v4.1 Eot-Wash short-range exclusion (38.6 um single Yukawa; 30 um flat circle)",
+      "block": "B3_uplift_vs_nonmetastable",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave25_E_short_range_gravity/report.md",
+      "line_or_equation": "L3, L7-L8, L22, 38.6 um (5.1121 meV) single Yukawa; 30 um (6.5776 meV) toroidal circle",
+      "gate_id": "W25-Gravity-v4.1",
+      "constraint_kind": "experimental_day0_bound",
+      "applies_to_modes": "Both",
+      "applies_to_cells": [
+        "A1_metastable_small_h11_KKLT",
+        "A2_metastable_KS_PFV_KKLT_large_h11",
+        "A3_metastable_LVS_low_h11",
+        "A4_metastable_LVS_med_h11_Goldilocks",
+        "A5_anticanonical_F11_NHC_Ftheory",
+        "A6_nontoric_C1b_Z2_Ftheory",
+        "A7_TCS_ETCS_Joyce_G2",
+        "A8_heterotic_CICY_and_asym_orbifold",
+        "A9_massive_IIA_DGKT_Iwasawa",
+        "N1_non_anticanonical_high_tadpole_Ftheory_CY4",
+        "N2_nontoric_noncomponentwise_IIB_KKLT",
+        "N3_non_TCS_low_b3_codim7_G2",
+        "N4_dark_dimension_mesoscopic_1D",
+        "N5a_asymptotic_rolling_quintessence_Strong_dS",
+        "N5b_asymptotic_rolling_quintessence_TCC",
+        "N6_nonLagrangian_4D_continuum_UV"
+      ],
+      "variables_used": [
+        "m_KK",
+        "m_mod"
+      ],
+      "symbolic_form": "m_KK >= 6.5776e-12 GeV (R_KK <= 30 um for flat circle) and m_mod not in (1.973e-12, 5.1121e-12) GeV",
+      "exact_rational_params": {
+        "single_yukawa_lo_um": "386/10",
+        "single_yukawa_hi_um": "100",
+        "circle_lo_um": "30",
+        "circle_m_KK_min_eV": "657757/100000000"
+      },
+      "source_verification_anchor": "38.6"
+    },
+    {
+      "id": "C3_B_DARK_DIMENSION_SCALING",
+      "name": "Mode B Dark Dimension single mesoscopic extra dimension (R <= 30 um, m_KK >= 6.5776 meV, 5D species scale)",
+      "block": "B3_uplift_vs_nonmetastable",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave25_E_short_range_gravity/report.md",
+      "line_or_equation": "L8, L22, L42, one dominant flat circle alpha_1=8/3, R <= 30 um (m_KK >= 6.57757 meV), Lambda_sp=(m_KK M_P^2)^(1/3)",
+      "gate_id": "W25-Gravity-v4.1/Circle",
+      "constraint_kind": "eft_control_bound",
+      "applies_to_modes": "Mode_B",
+      "applies_to_cells": [
+        "N4_dark_dimension_mesoscopic_1D"
+      ],
+      "variables_used": [
+        "m_KK",
+        "V_E",
+        "is_metastable_dS"
+      ],
+      "symbolic_form": "not is_metastable_dS and 657757/100000000000000000 <= m_KK <= 1973269804/10000000000000000000 (1 <= R_um <= 30)",
+      "exact_rational_params": {
+        "R_min_um": "1",
+        "R_max_um": "30",
+        "m_KK_min_eV": "657757/100000000",
+        "alpha_1_circle": "8/3"
+      },
+      "source_verification_anchor": "6.57757 meV"
+    },
+    {
+      "id": "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+      "name": "Exact 3 chiral SM generations and 0 vector-like/chiral exotics at M_Z",
+      "block": "B4_sm_cosmo_link1",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave26_3B_smooth_heterotic_cicy_moduli_sm/report.md",
+      "line_or_equation": "L13, L16, 3 MSSM families, 0 chiral exotics, 0 extra massless U(1)s",
+      "gate_id": "W26-3B/VisibleSpectrum",
+      "constraint_kind": "experimental_day0_bound",
+      "applies_to_modes": "Both",
+      "applies_to_cells": [
+        "A1_metastable_small_h11_KKLT",
+        "A2_metastable_KS_PFV_KKLT_large_h11",
+        "A3_metastable_LVS_low_h11",
+        "A4_metastable_LVS_med_h11_Goldilocks",
+        "A5_anticanonical_F11_NHC_Ftheory",
+        "A6_nontoric_C1b_Z2_Ftheory",
+        "A7_TCS_ETCS_Joyce_G2",
+        "A8_heterotic_CICY_and_asym_orbifold",
+        "A9_massive_IIA_DGKT_Iwasawa",
+        "N1_non_anticanonical_high_tadpole_Ftheory_CY4",
+        "N2_nontoric_noncomponentwise_IIB_KKLT",
+        "N3_non_TCS_low_b3_codim7_G2",
+        "N4_dark_dimension_mesoscopic_1D",
+        "N5a_asymptotic_rolling_quintessence_Strong_dS",
+        "N5b_asymptotic_rolling_quintessence_TCC",
+        "N6_nonLagrangian_4D_continuum_UV"
+      ],
+      "variables_used": [
+        "N_gen",
+        "n_exotic_MZ"
+      ],
+      "symbolic_form": "N_gen == 3 and n_exotic_MZ == 0",
+      "exact_rational_params": {
+        "N_gen": "3",
+        "n_exotic_MZ": "0"
+      },
+      "source_verification_anchor": "extra visible Abelian vector"
+    },
+    {
+      "id": "C4_CMP_30TEV_FLOOR",
+      "name": "Cosmological Moduli Problem floor m_32, m_mod >= 30 TeV (or decoupled)",
+      "block": "B4_sm_cosmo_link1",
+      "commit_sha": "729a5551",
+      "repo_path": "exploratory/wave28_B2_large_h11_pfv_kklt_axiverse_sm/report.md",
+      "line_or_equation": "L18, L24, 30 TeV CMP floor on lightest modulus and gravitino mass",
+      "gate_id": "W28-B2/Pillar2-CMP",
+      "constraint_kind": "experimental_day0_bound",
+      "applies_to_modes": "Both",
+      "applies_to_cells": [
+        "A1_metastable_small_h11_KKLT",
+        "A2_metastable_KS_PFV_KKLT_large_h11",
+        "A3_metastable_LVS_low_h11",
+        "A4_metastable_LVS_med_h11_Goldilocks",
+        "A5_anticanonical_F11_NHC_Ftheory",
+        "A6_nontoric_C1b_Z2_Ftheory",
+        "A7_TCS_ETCS_Joyce_G2",
+        "A8_heterotic_CICY_and_asym_orbifold",
+        "A9_massive_IIA_DGKT_Iwasawa",
+        "N1_non_anticanonical_high_tadpole_Ftheory_CY4",
+        "N2_nontoric_noncomponentwise_IIB_KKLT",
+        "N3_non_TCS_low_b3_codim7_G2",
+        "N4_dark_dimension_mesoscopic_1D",
+        "N5a_asymptotic_rolling_quintessence_Strong_dS",
+        "N5b_asymptotic_rolling_quintessence_TCC",
+        "N6_nonLagrangian_4D_continuum_UV"
+      ],
+      "variables_used": [
+        "m_32",
+        "m_mod"
+      ],
+      "symbolic_form": "m_32 >= 30000 GeV and m_mod >= 30000 GeV (or decoupled in non-SUSY/Dark Dimension Mode B)",
+      "exact_rational_params": {
+        "cmp_min_GeV": "30000"
+      },
+      "source_verification_anchor": "30\\,\\text{TeV}"
+    },
+    {
+      "id": "C4_BHSR_STELLAR_AND_SMBH",
+      "name": "Stellar-mass [1e-14, 1e-10] eV and SMBH [2.6e-21, 9.6e-17] eV black-hole superradiance exclusions",
+      "block": "B4_sm_cosmo_link1",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave25_E_link4_inverse_filter_matrix/report.md",
+      "line_or_equation": "L21, L30, L96, stellar [1e-14, 1e-10] eV (f_a >= 1e14 GeV), SMBH [2.6e-21, 9.6e-17] eV (f_a >= 1e15 GeV)",
+      "gate_id": "W25-E-Matrix/BHSR",
+      "constraint_kind": "experimental_day0_bound",
+      "applies_to_modes": "Both",
+      "applies_to_cells": [
+        "A1_metastable_small_h11_KKLT",
+        "A2_metastable_KS_PFV_KKLT_large_h11",
+        "A3_metastable_LVS_low_h11",
+        "A4_metastable_LVS_med_h11_Goldilocks",
+        "A5_anticanonical_F11_NHC_Ftheory",
+        "A6_nontoric_C1b_Z2_Ftheory",
+        "A7_TCS_ETCS_Joyce_G2",
+        "A8_heterotic_CICY_and_asym_orbifold",
+        "A9_massive_IIA_DGKT_Iwasawa",
+        "N1_non_anticanonical_high_tadpole_Ftheory_CY4",
+        "N2_nontoric_noncomponentwise_IIB_KKLT",
+        "N3_non_TCS_low_b3_codim7_G2",
+        "N4_dark_dimension_mesoscopic_1D",
+        "N5a_asymptotic_rolling_quintessence_Strong_dS",
+        "N5b_asymptotic_rolling_quintessence_TCC",
+        "N6_nonLagrangian_4D_continuum_UV"
+      ],
+      "variables_used": [
+        "n_axion",
+        "m_mod"
+      ],
+      "symbolic_form": "No unquenched axion with f_a >= 1e14 GeV inside [1e-14, 1e-10] eV (stellar) or f_a >= 1e15 GeV inside [2.6e-21, 9.6e-17] eV (SMBH)",
+      "exact_rational_params": {
+        "stellar_lo_eV": "1/100000000000000",
+        "stellar_hi_eV": "1/10000000000",
+        "stellar_fa_GeV": "100000000000000",
+        "smbh_lo_eV": "26/10000000000000000000000",
+        "smbh_hi_eV": "96/1000000000000000000",
+        "smbh_fa_GeV": "1000000000000000"
+      },
+      "source_verification_anchor": "2.6e-21"
+    },
+    {
+      "id": "C4_W28_A_WINO_HESS_FERMILAT",
+      "name": "W28-A HESS 2026 546h + Fermi-LAT + LHC disappearing tracks Wino DM exclusion",
+      "block": "B4_sm_cosmo_link1",
+      "commit_sha": "43ef78dc",
+      "repo_path": "exploratory/wave28_A_mtheory_g2_moduli_axiverse_sm/report.md",
+      "line_or_equation": "L20, 77.8x Einasto and 13.4x cNFW excess at 2.9 TeV; 0 canonical G2-MSSM survivors",
+      "gate_id": "W28-A/Pillar3B-Wino",
+      "constraint_kind": "experimental_day0_bound",
+      "applies_to_modes": "Mode_A",
+      "applies_to_cells": [
+        "A7_TCS_ETCS_Joyce_G2"
+      ],
+      "variables_used": [
+        "m_32"
+      ],
+      "symbolic_form": "Canonical G2-MSSM Wino DM exceeds HESS 2026 by >= 13.4x (cNFW) / 77.8x (Einasto) => 0 survivors",
+      "exact_rational_params": {
+        "einasto_excess": "778/10",
+        "cnfw_excess": "134/10",
+        "lhc_min_GeV": "500"
+      },
+      "source_verification_anchor": "77.8\\times"
+    },
+    {
+      "id": "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+      "name": "Multi-Axion Hydra dark radiation ceiling Delta N_eff < 0.17 (ACT DR6 95% CL)",
+      "block": "B4_sm_cosmo_link1",
+      "commit_sha": "43ef78dc",
+      "repo_path": "exploratory/wave28_A_mtheory_g2_moduli_axiverse_sm/report.md",
+      "line_or_equation": "L18 (G2 Hydra: (43/49)(b_3-2)/(1+(9/7)/(b_3-1)) < 0.17 => b_3 <= 2) + W26-3A3 L33-34 (LVS n_a >= 1 => >= 0.2066)",
+      "gate_id": "W28-A/Pillar3A+W26-3A3/G4",
+      "constraint_kind": "experimental_day0_bound",
+      "applies_to_modes": "Both",
+      "applies_to_cells": [
+        "A1_metastable_small_h11_KKLT",
+        "A2_metastable_KS_PFV_KKLT_large_h11",
+        "A3_metastable_LVS_low_h11",
+        "A4_metastable_LVS_med_h11_Goldilocks",
+        "A5_anticanonical_F11_NHC_Ftheory",
+        "A6_nontoric_C1b_Z2_Ftheory",
+        "A7_TCS_ETCS_Joyce_G2",
+        "A8_heterotic_CICY_and_asym_orbifold",
+        "A9_massive_IIA_DGKT_Iwasawa",
+        "N1_non_anticanonical_high_tadpole_Ftheory_CY4",
+        "N2_nontoric_noncomponentwise_IIB_KKLT",
+        "N3_non_TCS_low_b3_codim7_G2",
+        "N4_dark_dimension_mesoscopic_1D",
+        "N5a_asymptotic_rolling_quintessence_Strong_dS",
+        "N5b_asymptotic_rolling_quintessence_TCC",
+        "N6_nonLagrangian_4D_continuum_UV"
+      ],
+      "variables_used": [
+        "n_axion",
+        "h21_or_b3"
+      ],
+      "symbolic_form": "Delta N_eff < 17/100 (forces n_a == 0 in LVS split-SUSY; forces b_3 <= 2 in low-T_rh G2; KKLT m_a > m_mod/2 gives 0)",
+      "exact_rational_params": {
+        "dneff_max": "17/100",
+        "lvs_na0_dneff": "1322/10000",
+        "lvs_na1_dneff": "2066/10000",
+        "g2_hydra_pref": "43/49",
+        "g2_hydra_c": "9/7"
+      },
+      "source_verification_anchor": "17.74"
+    },
+    {
+      "id": "C4_PROTON_DECAY_SK_HK",
+      "name": "Super-K 90% CL dim-6 (2.4e34 yr) and dim-5 (5.9e33 yr) proton lifetime bounds",
+      "block": "B4_sm_cosmo_link1",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave25_E_link4_inverse_filter_matrix/report.md",
+      "line_or_equation": "L93-L94, SK dim-6 >= 2.4e34 yr, dim-5 >= 5.9e33 yr (HK 10yr forecast 7.8e34 / 3.2e34 yr)",
+      "gate_id": "W25-E1a-E1b/Proton",
+      "constraint_kind": "experimental_day0_bound",
+      "applies_to_modes": "Both",
+      "applies_to_cells": [
+        "A1_metastable_small_h11_KKLT",
+        "A2_metastable_KS_PFV_KKLT_large_h11",
+        "A3_metastable_LVS_low_h11",
+        "A4_metastable_LVS_med_h11_Goldilocks",
+        "A5_anticanonical_F11_NHC_Ftheory",
+        "A6_nontoric_C1b_Z2_Ftheory",
+        "A7_TCS_ETCS_Joyce_G2",
+        "A8_heterotic_CICY_and_asym_orbifold",
+        "A9_massive_IIA_DGKT_Iwasawa",
+        "N1_non_anticanonical_high_tadpole_Ftheory_CY4",
+        "N2_nontoric_noncomponentwise_IIB_KKLT",
+        "N3_non_TCS_low_b3_codim7_G2",
+        "N4_dark_dimension_mesoscopic_1D",
+        "N5a_asymptotic_rolling_quintessence_Strong_dS",
+        "N5b_asymptotic_rolling_quintessence_TCC",
+        "N6_nonLagrangian_4D_continuum_UV"
+      ],
+      "variables_used": [
+        "m_KK"
+      ],
+      "symbolic_form": "tau(p -> e+ pi0) >= 2.4e34 yr and tau(p -> K+ nu) >= 5.9e33 yr (W28-A S^3/Z_2 gives 1.81e34 < 2.4e34 yr)",
+      "exact_rational_params": {
+        "sk_dim6_yr": "24000000000000000000000000000000000",
+        "sk_dim5_yr": "5900000000000000000000000000000000",
+        "g2_s3z2_yr": "18100000000000000000000000000000000"
+      },
+      "source_verification_anchor": "2.4e34"
+    },
+    {
+      "id": "C4_LINK1_AUDITED_W25_A5_A1C_A2D_A3G",
+      "name": "Audited Wave 25 A5/A1c/A2d/A3g dispersive positivity corridors (excluding refuted W26-1)",
+      "block": "B4_sm_cosmo_link1",
+      "commit_sha": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+      "repo_path": "exploratory/wave25_A5_common_cross_channel_cert/report.md",
+      "line_or_equation": "L13-L21, L60-L70 (A5 c_1=28.01, 5-channel b_max) + A1c L33-L37 (25.944, 18.909, 76.764) + A2d/A3g",
+      "gate_id": "W25-A5/C2-C3+W25-A1c/E2",
+      "constraint_kind": "rigorous_theorem_or_exact_arithmetic",
+      "applies_to_modes": "Both",
+      "applies_to_cells": [
+        "A1_metastable_small_h11_KKLT",
+        "A2_metastable_KS_PFV_KKLT_large_h11",
+        "A3_metastable_LVS_low_h11",
+        "A4_metastable_LVS_med_h11_Goldilocks",
+        "A5_anticanonical_F11_NHC_Ftheory",
+        "A6_nontoric_C1b_Z2_Ftheory",
+        "A7_TCS_ETCS_Joyce_G2",
+        "A8_heterotic_CICY_and_asym_orbifold",
+        "A9_massive_IIA_DGKT_Iwasawa",
+        "N1_non_anticanonical_high_tadpole_Ftheory_CY4",
+        "N2_nontoric_noncomponentwise_IIB_KKLT",
+        "N3_non_TCS_low_b3_codim7_G2",
+        "N4_dark_dimension_mesoscopic_1D",
+        "N5a_asymptotic_rolling_quintessence_Strong_dS",
+        "N5b_asymptotic_rolling_quintessence_TCC",
+        "N6_nonLagrangian_4D_continuum_UV"
+      ],
+      "variables_used": [
+        "g_s",
+        "m_KK"
+      ],
+      "symbolic_form": "Weakly coupled EFT satisfies A5 c_1=28.01, A1c pure g_2 25.944, lin_beta 18.909, RN-WGC 76.764, A2d hh, A3g h-psi",
+      "exact_rational_params": {
+        "a5_c1": "2801/100",
+        "a1c_pure_g2": "3243/125",
+        "a1c_lin_beta": "18909/1000",
+        "a1c_rn_wgc": "19191/250"
+      },
+      "source_verification_anchor": "28.01"
+    },
+    {
+      "id": "C4_W28_C_CONTINUUM_UV_GRAVITY",
+      "name": "W28-C continuum UV gravity analyticity, CEMZ eikonal, finite-spin Regge, and AS matter audit",
+      "block": "B4_sm_cosmo_link1",
+      "commit_sha": "a6b63a93",
+      "repo_path": "artifacts/wave28-C-asymptotic-safety-nonlocal-smatrix-positivity-2026-12-06/report.md",
+      "line_or_equation": "L39-L55, Modesto off-axis growth, finite-spin J>2 UHP growth, AS regulator dependence, gamma=0 open window",
+      "gate_id": "W28-C/C1-C4",
+      "constraint_kind": "rigorous_theorem_or_exact_arithmetic",
+      "applies_to_modes": "Both",
+      "applies_to_cells": [
+        "N6_nonLagrangian_4D_continuum_UV"
+      ],
+      "variables_used": [
+        "m_KK",
+        "k_Y"
+      ],
+      "symbolic_form": "Continuum UV must avoid Modesto entire off-axis growth and finite-spin J>2 poles; requires gamma ~ 0 or infinite tower & regulator-independent SM",
+      "exact_rational_params": {
+        "cemz_gamma_small_cap": "1",
+        "as_bY_num": "41"
+      },
+      "source_verification_anchor": "3|\\gamma|/b^4"
+    }
+  ]
+}

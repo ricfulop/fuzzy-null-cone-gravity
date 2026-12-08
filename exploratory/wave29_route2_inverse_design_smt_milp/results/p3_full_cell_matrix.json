@@ -1,0 +1,2039 @@
+{
+  "schema_version": "wave29-route2-cell-matrix/1",
+  "gate_track_code": "W29-R2",
+  "cells": {
+    "A1_metastable_small_h11_KKLT": {
+      "cell_id": "A1_metastable_small_h11_KKLT",
+      "mode": "Mode_A",
+      "category": "audited_mode_a",
+      "short_label": "Small-h11 KKLT",
+      "description": "W27-3A Escape 2: h11 in [2,6] IIB orientifold KKLT + anti-D3 throat",
+      "status": "UNSAT",
+      "active_constraints": [
+        "SCOPE_A1_SMALL_H11_DOMAIN",
+        "C1_CANONICAL_KY_5_OVER_3",
+        "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+        "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+        "C2_WEAK_COUPLING_GS_CONTROL",
+        "C3_A_BDGL_CONIFOLD_STABILITY",
+        "C3_A_CMW_THROAT_CONDENSATE_FLOOR",
+        "C3_A_SMALL_H11_CMW_NC_CEILING",
+        "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+        "C4_CMP_30TEV_FLOOR",
+        "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+        "C4_LINK1_AUDITED_W25_A5_A1C_A2D_A3G"
+      ],
+      "milp_crosscheck": {
+        "milp_status": "UNSAT",
+        "highs_status": 2,
+        "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+      },
+      "milp_crosscheck_consistent": true,
+      "marco_iterations": 6,
+      "marco_enumeration_complete": true,
+      "muses": [
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "SCOPE_A1_SMALL_H11_DOMAIN"
+        ],
+        [
+          "C3_A_BDGL_CONIFOLD_STABILITY",
+          "C3_A_CMW_THROAT_CONDENSATE_FLOOR",
+          "C3_A_SMALL_H11_CMW_NC_CEILING",
+          "SCOPE_A1_SMALL_H11_DOMAIN"
+        ]
+      ],
+      "mus_count": 2,
+      "all_muses_verified_minimal": true,
+      "mcses": [
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C3_A_BDGL_CONIFOLD_STABILITY"
+        ],
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C3_A_CMW_THROAT_CONDENSATE_FLOOR"
+        ],
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C3_A_SMALL_H11_CMW_NC_CEILING"
+        ],
+        [
+          "SCOPE_A1_SMALL_H11_DOMAIN"
+        ]
+      ],
+      "mcs_count": 4,
+      "all_mcses_verified_reiter": true,
+      "min_any_mcs_size": 1,
+      "min_physics_mcs_size": 2,
+      "physics_mcs_count": 3,
+      "one_axiom_relaxations": [
+        {
+          "relaxed_constraint": "SCOPE_A1_SMALL_H11_DOMAIN",
+          "is_scope_axiom": true,
+          "status_after_1_relaxation": "SAT"
+        },
+        {
+          "relaxed_constraint": "C1_CANONICAL_KY_5_OVER_3",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_WEAK_COUPLING_GS_CONTROL",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C3_A_BDGL_CONIFOLD_STABILITY",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C3_A_CMW_THROAT_CONDENSATE_FLOOR",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C3_A_SMALL_H11_CMW_NC_CEILING",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_CMP_30TEV_FLOOR",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_LINK1_AUDITED_W25_A5_A1C_A2D_A3G",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        }
+      ],
+      "any_physics_1_axiom_rescues": false
+    },
+    "A2_metastable_KS_PFV_KKLT_large_h11": {
+      "cell_id": "A2_metastable_KS_PFV_KKLT_large_h11",
+      "mode": "Mode_A",
+      "category": "audited_mode_a",
+      "short_label": "Large-h11 PFV KKLT",
+      "description": "W28-B2: Published MMNS24/CMMNS26 large-h11 conifold-PFV KKLT dS",
+      "status": "UNSAT",
+      "active_constraints": [
+        "SCOPE_A2_LARGE_H11_PFV_DOMAIN",
+        "C3_A_W28_B2_PUBLISHED_PFV_CEILING",
+        "C3_A_BDGL_CONIFOLD_STABILITY",
+        "C2_ALPHA_PRIME_AND_ED3_CONTROL",
+        "C1_IIB_JAIN_COMPONENTWISE_SO8_NOGO",
+        "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+        "C3_A_LAMBDA_OBS_DISCRETUUM_TUNING",
+        "C4_CMP_30TEV_FLOOR",
+        "C1_CANONICAL_KY_5_OVER_3",
+        "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+        "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+        "C2_WEAK_COUPLING_GS_CONTROL",
+        "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+        "C4_LINK1_AUDITED_W25_A5_A1C_A2D_A3G"
+      ],
+      "milp_crosscheck": {
+        "milp_status": "UNSAT",
+        "highs_status": 2,
+        "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+      },
+      "milp_crosscheck_consistent": true,
+      "marco_iterations": 13,
+      "marco_enumeration_complete": true,
+      "muses": [
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "SCOPE_A2_LARGE_H11_PFV_DOMAIN"
+        ],
+        [
+          "C1_IIB_JAIN_COMPONENTWISE_SO8_NOGO",
+          "C3_A_W28_B2_PUBLISHED_PFV_CEILING",
+          "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+          "SCOPE_A2_LARGE_H11_PFV_DOMAIN"
+        ],
+        [
+          "C2_ALPHA_PRIME_AND_ED3_CONTROL",
+          "SCOPE_A2_LARGE_H11_PFV_DOMAIN"
+        ],
+        [
+          "C3_A_BDGL_CONIFOLD_STABILITY",
+          "C3_A_W28_B2_PUBLISHED_PFV_CEILING"
+        ],
+        [
+          "C3_A_LAMBDA_OBS_DISCRETUUM_TUNING",
+          "C3_A_W28_B2_PUBLISHED_PFV_CEILING",
+          "C4_CMP_30TEV_FLOOR"
+        ]
+      ],
+      "mus_count": 5,
+      "all_muses_verified_minimal": true,
+      "mcses": [
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C1_IIB_JAIN_COMPONENTWISE_SO8_NOGO",
+          "C2_ALPHA_PRIME_AND_ED3_CONTROL",
+          "C3_A_BDGL_CONIFOLD_STABILITY",
+          "C3_A_LAMBDA_OBS_DISCRETUUM_TUNING"
+        ],
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C1_IIB_JAIN_COMPONENTWISE_SO8_NOGO",
+          "C2_ALPHA_PRIME_AND_ED3_CONTROL",
+          "C3_A_BDGL_CONIFOLD_STABILITY",
+          "C4_CMP_30TEV_FLOOR"
+        ],
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C2_ALPHA_PRIME_AND_ED3_CONTROL",
+          "C3_A_BDGL_CONIFOLD_STABILITY",
+          "C3_A_LAMBDA_OBS_DISCRETUUM_TUNING",
+          "C4_EXACT_3GEN_ZERO_EXOTICS_MZ"
+        ],
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C2_ALPHA_PRIME_AND_ED3_CONTROL",
+          "C3_A_BDGL_CONIFOLD_STABILITY",
+          "C4_CMP_30TEV_FLOOR",
+          "C4_EXACT_3GEN_ZERO_EXOTICS_MZ"
+        ],
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C2_ALPHA_PRIME_AND_ED3_CONTROL",
+          "C3_A_W28_B2_PUBLISHED_PFV_CEILING"
+        ],
+        [
+          "C3_A_BDGL_CONIFOLD_STABILITY",
+          "C3_A_LAMBDA_OBS_DISCRETUUM_TUNING",
+          "SCOPE_A2_LARGE_H11_PFV_DOMAIN"
+        ],
+        [
+          "C3_A_BDGL_CONIFOLD_STABILITY",
+          "C4_CMP_30TEV_FLOOR",
+          "SCOPE_A2_LARGE_H11_PFV_DOMAIN"
+        ],
+        [
+          "C3_A_W28_B2_PUBLISHED_PFV_CEILING",
+          "SCOPE_A2_LARGE_H11_PFV_DOMAIN"
+        ]
+      ],
+      "mcs_count": 8,
+      "all_mcses_verified_reiter": true,
+      "min_any_mcs_size": 2,
+      "min_physics_mcs_size": 3,
+      "physics_mcs_count": 5,
+      "one_axiom_relaxations": [
+        {
+          "relaxed_constraint": "SCOPE_A2_LARGE_H11_PFV_DOMAIN",
+          "is_scope_axiom": true,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C3_A_W28_B2_PUBLISHED_PFV_CEILING",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C3_A_BDGL_CONIFOLD_STABILITY",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_ALPHA_PRIME_AND_ED3_CONTROL",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_IIB_JAIN_COMPONENTWISE_SO8_NOGO",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C3_A_LAMBDA_OBS_DISCRETUUM_TUNING",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_CMP_30TEV_FLOOR",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_CANONICAL_KY_5_OVER_3",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_WEAK_COUPLING_GS_CONTROL",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_LINK1_AUDITED_W25_A5_A1C_A2D_A3G",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        }
+      ],
+      "any_physics_1_axiom_rescues": false
+    },
+    "A3_metastable_LVS_low_h11": {
+      "cell_id": "A3_metastable_LVS_low_h11",
+      "mode": "Mode_A",
+      "category": "audited_mode_a",
+      "short_label": "Low-h11 LVS",
+      "description": "W26-3A/3A2 & W27-3A Escape 1: h11 in [2,6] chi<0 Swiss-cheese LVS",
+      "status": "UNSAT",
+      "active_constraints": [
+        "SCOPE_A3_LOW_H11_LVS_DOMAIN",
+        "C2_LVS_PERTURBATIVE_BULK_AXION_FLATNESS",
+        "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+        "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+        "C1_IIB_JAIN_COMPONENTWISE_SO8_NOGO",
+        "C1_IIB_LVS_LOCAL_SO8_TADPOLE_CEILING",
+        "C3_A_GHSV_TADPOLE_AND_TC_FLOOR",
+        "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+        "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+        "C1_CANONICAL_KY_5_OVER_3",
+        "C2_WEAK_COUPLING_GS_CONTROL",
+        "C4_CMP_30TEV_FLOOR"
+      ],
+      "milp_crosscheck": {
+        "milp_status": "UNSAT",
+        "highs_status": 2,
+        "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+      },
+      "milp_crosscheck_consistent": true,
+      "marco_iterations": 15,
+      "marco_enumeration_complete": true,
+      "muses": [
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "SCOPE_A3_LOW_H11_LVS_DOMAIN"
+        ],
+        [
+          "C1_IIB_JAIN_COMPONENTWISE_SO8_NOGO",
+          "C1_IIB_LVS_LOCAL_SO8_TADPOLE_CEILING",
+          "C3_A_GHSV_TADPOLE_AND_TC_FLOOR",
+          "C4_EXACT_3GEN_ZERO_EXOTICS_MZ"
+        ],
+        [
+          "C2_LVS_PERTURBATIVE_BULK_AXION_FLATNESS",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "SCOPE_A3_LOW_H11_LVS_DOMAIN"
+        ]
+      ],
+      "mus_count": 3,
+      "all_muses_verified_minimal": true,
+      "mcses": [
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C1_IIB_JAIN_COMPONENTWISE_SO8_NOGO",
+          "C2_LVS_PERTURBATIVE_BULK_AXION_FLATNESS"
+        ],
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C1_IIB_JAIN_COMPONENTWISE_SO8_NOGO",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN"
+        ],
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C1_IIB_LVS_LOCAL_SO8_TADPOLE_CEILING",
+          "C2_LVS_PERTURBATIVE_BULK_AXION_FLATNESS"
+        ],
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C1_IIB_LVS_LOCAL_SO8_TADPOLE_CEILING",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN"
+        ],
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C2_LVS_PERTURBATIVE_BULK_AXION_FLATNESS",
+          "C3_A_GHSV_TADPOLE_AND_TC_FLOOR"
+        ],
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C2_LVS_PERTURBATIVE_BULK_AXION_FLATNESS",
+          "C4_EXACT_3GEN_ZERO_EXOTICS_MZ"
+        ],
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "C3_A_GHSV_TADPOLE_AND_TC_FLOOR"
+        ],
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "C4_EXACT_3GEN_ZERO_EXOTICS_MZ"
+        ],
+        [
+          "C1_IIB_JAIN_COMPONENTWISE_SO8_NOGO",
+          "SCOPE_A3_LOW_H11_LVS_DOMAIN"
+        ],
+        [
+          "C1_IIB_LVS_LOCAL_SO8_TADPOLE_CEILING",
+          "SCOPE_A3_LOW_H11_LVS_DOMAIN"
+        ],
+        [
+          "C3_A_GHSV_TADPOLE_AND_TC_FLOOR",
+          "SCOPE_A3_LOW_H11_LVS_DOMAIN"
+        ],
+        [
+          "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+          "SCOPE_A3_LOW_H11_LVS_DOMAIN"
+        ]
+      ],
+      "mcs_count": 12,
+      "all_mcses_verified_reiter": true,
+      "min_any_mcs_size": 2,
+      "min_physics_mcs_size": 3,
+      "physics_mcs_count": 8,
+      "one_axiom_relaxations": [
+        {
+          "relaxed_constraint": "SCOPE_A3_LOW_H11_LVS_DOMAIN",
+          "is_scope_axiom": true,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_LVS_PERTURBATIVE_BULK_AXION_FLATNESS",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_IIB_JAIN_COMPONENTWISE_SO8_NOGO",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_IIB_LVS_LOCAL_SO8_TADPOLE_CEILING",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C3_A_GHSV_TADPOLE_AND_TC_FLOOR",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_CANONICAL_KY_5_OVER_3",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_WEAK_COUPLING_GS_CONTROL",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_CMP_30TEV_FLOOR",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        }
+      ],
+      "any_physics_1_axiom_rescues": false
+    },
+    "A4_metastable_LVS_med_h11_Goldilocks": {
+      "cell_id": "A4_metastable_LVS_med_h11_Goldilocks",
+      "mode": "Mode_A",
+      "category": "audited_mode_a",
+      "short_label": "Med-h11 LVS Goldilocks",
+      "description": "W26-3A3: h11 in [7,25] chi<0 KS toric LVS + SO(8) + Whitney",
+      "status": "UNSAT",
+      "active_constraints": [
+        "SCOPE_A4_MED_H11_GOLDILOCKS_DOMAIN",
+        "C2_LVS_PERTURBATIVE_BULK_AXION_FLATNESS",
+        "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+        "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+        "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+        "C1_IIB_JAIN_COMPONENTWISE_SO8_NOGO",
+        "C1_IIB_LVS_LOCAL_SO8_TADPOLE_CEILING",
+        "C3_A_GHSV_TADPOLE_AND_TC_FLOOR",
+        "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+        "C1_CANONICAL_KY_5_OVER_3",
+        "C2_WEAK_COUPLING_GS_CONTROL",
+        "C4_CMP_30TEV_FLOOR"
+      ],
+      "milp_crosscheck": {
+        "milp_status": "UNSAT",
+        "highs_status": 2,
+        "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+      },
+      "milp_crosscheck_consistent": true,
+      "marco_iterations": 16,
+      "marco_enumeration_complete": true,
+      "muses": [
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "SCOPE_A4_MED_H11_GOLDILOCKS_DOMAIN"
+        ],
+        [
+          "C1_IIB_JAIN_COMPONENTWISE_SO8_NOGO",
+          "C1_IIB_LVS_LOCAL_SO8_TADPOLE_CEILING",
+          "C3_A_GHSV_TADPOLE_AND_TC_FLOOR",
+          "C4_EXACT_3GEN_ZERO_EXOTICS_MZ"
+        ],
+        [
+          "C2_LVS_PERTURBATIVE_BULK_AXION_FLATNESS",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "SCOPE_A4_MED_H11_GOLDILOCKS_DOMAIN"
+        ],
+        [
+          "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+          "SCOPE_A4_MED_H11_GOLDILOCKS_DOMAIN"
+        ]
+      ],
+      "mus_count": 4,
+      "all_muses_verified_minimal": true,
+      "mcses": [
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C1_IIB_JAIN_COMPONENTWISE_SO8_NOGO",
+          "C2_LVS_PERTURBATIVE_BULK_AXION_FLATNESS",
+          "C4_MULTI_AXION_HYDRA_DNEFF_0P17"
+        ],
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C1_IIB_JAIN_COMPONENTWISE_SO8_NOGO",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "C4_MULTI_AXION_HYDRA_DNEFF_0P17"
+        ],
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C1_IIB_LVS_LOCAL_SO8_TADPOLE_CEILING",
+          "C2_LVS_PERTURBATIVE_BULK_AXION_FLATNESS",
+          "C4_MULTI_AXION_HYDRA_DNEFF_0P17"
+        ],
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C1_IIB_LVS_LOCAL_SO8_TADPOLE_CEILING",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "C4_MULTI_AXION_HYDRA_DNEFF_0P17"
+        ],
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C2_LVS_PERTURBATIVE_BULK_AXION_FLATNESS",
+          "C3_A_GHSV_TADPOLE_AND_TC_FLOOR",
+          "C4_MULTI_AXION_HYDRA_DNEFF_0P17"
+        ],
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C2_LVS_PERTURBATIVE_BULK_AXION_FLATNESS",
+          "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+          "C4_MULTI_AXION_HYDRA_DNEFF_0P17"
+        ],
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "C3_A_GHSV_TADPOLE_AND_TC_FLOOR",
+          "C4_MULTI_AXION_HYDRA_DNEFF_0P17"
+        ],
+        [
+          "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+          "C4_MULTI_AXION_HYDRA_DNEFF_0P17"
+        ],
+        [
+          "C1_IIB_JAIN_COMPONENTWISE_SO8_NOGO",
+          "SCOPE_A4_MED_H11_GOLDILOCKS_DOMAIN"
+        ],
+        [
+          "C1_IIB_LVS_LOCAL_SO8_TADPOLE_CEILING",
+          "SCOPE_A4_MED_H11_GOLDILOCKS_DOMAIN"
+        ],
+        [
+          "C3_A_GHSV_TADPOLE_AND_TC_FLOOR",
+          "SCOPE_A4_MED_H11_GOLDILOCKS_DOMAIN"
+        ],
+        [
+          "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+          "SCOPE_A4_MED_H11_GOLDILOCKS_DOMAIN"
+        ]
+      ],
+      "mcs_count": 12,
+      "all_mcses_verified_reiter": true,
+      "min_any_mcs_size": 2,
+      "min_physics_mcs_size": 4,
+      "physics_mcs_count": 8,
+      "one_axiom_relaxations": [
+        {
+          "relaxed_constraint": "SCOPE_A4_MED_H11_GOLDILOCKS_DOMAIN",
+          "is_scope_axiom": true,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_LVS_PERTURBATIVE_BULK_AXION_FLATNESS",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_IIB_JAIN_COMPONENTWISE_SO8_NOGO",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_IIB_LVS_LOCAL_SO8_TADPOLE_CEILING",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C3_A_GHSV_TADPOLE_AND_TC_FLOOR",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_CANONICAL_KY_5_OVER_3",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_WEAK_COUPLING_GS_CONTROL",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_CMP_30TEV_FLOOR",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        }
+      ],
+      "any_physics_1_axiom_rescues": false
+    },
+    "A5_anticanonical_F11_NHC_Ftheory": {
+      "cell_id": "A5_anticanonical_F11_NHC_Ftheory",
+      "mode": "Mode_A",
+      "category": "audited_mode_a",
+      "short_label": "Anticanonical F11+NHC",
+      "description": "W26-3C3, W27-3B, W28-B1: Anticanonical F11 direct-SM F-theory + rigid NHC",
+      "status": "UNSAT",
+      "active_constraints": [
+        "SCOPE_A5_ANTICANONICAL_F11_DOMAIN",
+        "C1_W28_B1_RIGID_DISCRIMINANT_CEILING",
+        "C3_A_BDGL_CONIFOLD_STABILITY",
+        "C3_A_CMW_THROAT_CONDENSATE_FLOOR",
+        "C1_W28_B1_KODAIRA_4612_ANTICANONICAL",
+        "C1_D3_M2_INTEGRALITY",
+        "C1_W27_3B_SHIFTED_MOD5_MOD79",
+        "C2_W27_3B_EXCEPTIONAL_ONLY_FLAT_BULK_AXION",
+        "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+        "C1_CANONICAL_KY_5_OVER_3",
+        "C4_EXACT_3GEN_ZERO_EXOTICS_MZ"
+      ],
+      "milp_crosscheck": {
+        "milp_status": "UNSAT",
+        "highs_status": 2,
+        "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+      },
+      "milp_crosscheck_consistent": true,
+      "marco_iterations": 16,
+      "marco_enumeration_complete": true,
+      "muses": [
+        [
+          "C1_D3_M2_INTEGRALITY",
+          "C1_W28_B1_KODAIRA_4612_ANTICANONICAL"
+        ],
+        [
+          "C1_W27_3B_SHIFTED_MOD5_MOD79"
+        ],
+        [
+          "C1_W28_B1_RIGID_DISCRIMINANT_CEILING",
+          "C3_A_BDGL_CONIFOLD_STABILITY",
+          "C3_A_CMW_THROAT_CONDENSATE_FLOOR"
+        ],
+        [
+          "C2_W27_3B_EXCEPTIONAL_ONLY_FLAT_BULK_AXION",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN"
+        ]
+      ],
+      "mus_count": 4,
+      "all_muses_verified_minimal": true,
+      "mcses": [
+        [
+          "C1_D3_M2_INTEGRALITY",
+          "C1_W27_3B_SHIFTED_MOD5_MOD79",
+          "C1_W28_B1_RIGID_DISCRIMINANT_CEILING",
+          "C2_W27_3B_EXCEPTIONAL_ONLY_FLAT_BULK_AXION"
+        ],
+        [
+          "C1_D3_M2_INTEGRALITY",
+          "C1_W27_3B_SHIFTED_MOD5_MOD79",
+          "C1_W28_B1_RIGID_DISCRIMINANT_CEILING",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN"
+        ],
+        [
+          "C1_D3_M2_INTEGRALITY",
+          "C1_W27_3B_SHIFTED_MOD5_MOD79",
+          "C2_W27_3B_EXCEPTIONAL_ONLY_FLAT_BULK_AXION",
+          "C3_A_BDGL_CONIFOLD_STABILITY"
+        ],
+        [
+          "C1_D3_M2_INTEGRALITY",
+          "C1_W27_3B_SHIFTED_MOD5_MOD79",
+          "C2_W27_3B_EXCEPTIONAL_ONLY_FLAT_BULK_AXION",
+          "C3_A_CMW_THROAT_CONDENSATE_FLOOR"
+        ],
+        [
+          "C1_D3_M2_INTEGRALITY",
+          "C1_W27_3B_SHIFTED_MOD5_MOD79",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "C3_A_BDGL_CONIFOLD_STABILITY"
+        ],
+        [
+          "C1_D3_M2_INTEGRALITY",
+          "C1_W27_3B_SHIFTED_MOD5_MOD79",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "C3_A_CMW_THROAT_CONDENSATE_FLOOR"
+        ],
+        [
+          "C1_W27_3B_SHIFTED_MOD5_MOD79",
+          "C1_W28_B1_KODAIRA_4612_ANTICANONICAL",
+          "C1_W28_B1_RIGID_DISCRIMINANT_CEILING",
+          "C2_W27_3B_EXCEPTIONAL_ONLY_FLAT_BULK_AXION"
+        ],
+        [
+          "C1_W27_3B_SHIFTED_MOD5_MOD79",
+          "C1_W28_B1_KODAIRA_4612_ANTICANONICAL",
+          "C1_W28_B1_RIGID_DISCRIMINANT_CEILING",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN"
+        ],
+        [
+          "C1_W27_3B_SHIFTED_MOD5_MOD79",
+          "C1_W28_B1_KODAIRA_4612_ANTICANONICAL",
+          "C2_W27_3B_EXCEPTIONAL_ONLY_FLAT_BULK_AXION",
+          "C3_A_BDGL_CONIFOLD_STABILITY"
+        ],
+        [
+          "C1_W27_3B_SHIFTED_MOD5_MOD79",
+          "C1_W28_B1_KODAIRA_4612_ANTICANONICAL",
+          "C2_W27_3B_EXCEPTIONAL_ONLY_FLAT_BULK_AXION",
+          "C3_A_CMW_THROAT_CONDENSATE_FLOOR"
+        ],
+        [
+          "C1_W27_3B_SHIFTED_MOD5_MOD79",
+          "C1_W28_B1_KODAIRA_4612_ANTICANONICAL",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "C3_A_BDGL_CONIFOLD_STABILITY"
+        ],
+        [
+          "C1_W27_3B_SHIFTED_MOD5_MOD79",
+          "C1_W28_B1_KODAIRA_4612_ANTICANONICAL",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "C3_A_CMW_THROAT_CONDENSATE_FLOOR"
+        ]
+      ],
+      "mcs_count": 12,
+      "all_mcses_verified_reiter": true,
+      "min_any_mcs_size": 4,
+      "min_physics_mcs_size": 4,
+      "physics_mcs_count": 12,
+      "one_axiom_relaxations": [
+        {
+          "relaxed_constraint": "SCOPE_A5_ANTICANONICAL_F11_DOMAIN",
+          "is_scope_axiom": true,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_W28_B1_RIGID_DISCRIMINANT_CEILING",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C3_A_BDGL_CONIFOLD_STABILITY",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C3_A_CMW_THROAT_CONDENSATE_FLOOR",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_W28_B1_KODAIRA_4612_ANTICANONICAL",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_D3_M2_INTEGRALITY",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_W27_3B_SHIFTED_MOD5_MOD79",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_W27_3B_EXCEPTIONAL_ONLY_FLAT_BULK_AXION",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_CANONICAL_KY_5_OVER_3",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        }
+      ],
+      "any_physics_1_axiom_rescues": false
+    },
+    "A6_nontoric_C1b_Z2_Ftheory": {
+      "cell_id": "A6_nontoric_C1b_Z2_Ftheory",
+      "mode": "Mode_A",
+      "category": "audited_mode_a",
+      "short_label": "Non-toric C1b Z2",
+      "description": "W25-C1b & W26-3E: Smooth non-toric tau_{4,1} SU(5)xZ2 F-theory fourfolds",
+      "status": "UNSAT",
+      "active_constraints": [
+        "SCOPE_A6_C1B_B7_DOMAIN",
+        "C1_C1B_W26_3E_MOD5_POINCARE",
+        "C1_D3_M2_INTEGRALITY",
+        "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+        "C2_W27_3B_EXCEPTIONAL_ONLY_FLAT_BULK_AXION",
+        "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+        "C1_CANONICAL_KY_5_OVER_3"
+      ],
+      "milp_crosscheck": {
+        "milp_status": "UNSAT",
+        "highs_status": 2,
+        "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+      },
+      "milp_crosscheck_consistent": true,
+      "marco_iterations": 9,
+      "marco_enumeration_complete": true,
+      "muses": [
+        [
+          "C1_C1B_W26_3E_MOD5_POINCARE",
+          "C1_D3_M2_INTEGRALITY",
+          "SCOPE_A6_C1B_B7_DOMAIN"
+        ],
+        [
+          "C1_C1B_W26_3E_MOD5_POINCARE",
+          "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+          "SCOPE_A6_C1B_B7_DOMAIN"
+        ],
+        [
+          "C2_W27_3B_EXCEPTIONAL_ONLY_FLAT_BULK_AXION",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN"
+        ]
+      ],
+      "mus_count": 3,
+      "all_muses_verified_minimal": true,
+      "mcses": [
+        [
+          "C1_C1B_W26_3E_MOD5_POINCARE",
+          "C2_W27_3B_EXCEPTIONAL_ONLY_FLAT_BULK_AXION"
+        ],
+        [
+          "C1_C1B_W26_3E_MOD5_POINCARE",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN"
+        ],
+        [
+          "C1_D3_M2_INTEGRALITY",
+          "C2_W27_3B_EXCEPTIONAL_ONLY_FLAT_BULK_AXION",
+          "C4_EXACT_3GEN_ZERO_EXOTICS_MZ"
+        ],
+        [
+          "C1_D3_M2_INTEGRALITY",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "C4_EXACT_3GEN_ZERO_EXOTICS_MZ"
+        ],
+        [
+          "C2_W27_3B_EXCEPTIONAL_ONLY_FLAT_BULK_AXION",
+          "SCOPE_A6_C1B_B7_DOMAIN"
+        ],
+        [
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "SCOPE_A6_C1B_B7_DOMAIN"
+        ]
+      ],
+      "mcs_count": 6,
+      "all_mcses_verified_reiter": true,
+      "min_any_mcs_size": 2,
+      "min_physics_mcs_size": 2,
+      "physics_mcs_count": 4,
+      "one_axiom_relaxations": [
+        {
+          "relaxed_constraint": "SCOPE_A6_C1B_B7_DOMAIN",
+          "is_scope_axiom": true,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_C1B_W26_3E_MOD5_POINCARE",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_D3_M2_INTEGRALITY",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_W27_3B_EXCEPTIONAL_ONLY_FLAT_BULK_AXION",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_CANONICAL_KY_5_OVER_3",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        }
+      ],
+      "any_physics_1_axiom_rescues": false
+    },
+    "A7_TCS_ETCS_Joyce_G2": {
+      "cell_id": "A7_TCS_ETCS_Joyce_G2",
+      "mode": "Mode_A",
+      "category": "audited_mode_a",
+      "short_label": "Compact G2 (TCS/Joyce)",
+      "description": "W28-A: Compact TCS/ETCS/Joyce G2 M-theory + ABKKS meson F-term dS",
+      "status": "UNSAT",
+      "active_constraints": [
+        "SCOPE_A7_COMPACT_G2_DOMAIN",
+        "C1_W28_A_G2_TCS_PARITY_AND_FLOOR",
+        "C1_W28_A_G2_CODIM7_CHIRALITY",
+        "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+        "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+        "C2_W28_A_G2_ABKKS_DELTA_Q_AND_MESON",
+        "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+        "C4_W28_A_WINO_HESS_FERMILAT",
+        "C4_PROTON_DECAY_SK_HK",
+        "C1_CANONICAL_KY_5_OVER_3"
+      ],
+      "milp_crosscheck": {
+        "milp_status": "UNSAT",
+        "highs_status": 2,
+        "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+      },
+      "milp_crosscheck_consistent": true,
+      "marco_iterations": 12,
+      "marco_enumeration_complete": true,
+      "muses": [
+        [
+          "C1_W28_A_G2_CODIM7_CHIRALITY",
+          "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+          "SCOPE_A7_COMPACT_G2_DOMAIN"
+        ],
+        [
+          "C1_W28_A_G2_TCS_PARITY_AND_FLOOR",
+          "C4_MULTI_AXION_HYDRA_DNEFF_0P17"
+        ],
+        [
+          "C2_W28_A_G2_ABKKS_DELTA_Q_AND_MESON",
+          "SCOPE_A7_COMPACT_G2_DOMAIN"
+        ],
+        [
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "SCOPE_A7_COMPACT_G2_DOMAIN"
+        ],
+        [
+          "C4_PROTON_DECAY_SK_HK",
+          "SCOPE_A7_COMPACT_G2_DOMAIN"
+        ],
+        [
+          "C4_W28_A_WINO_HESS_FERMILAT",
+          "SCOPE_A7_COMPACT_G2_DOMAIN"
+        ]
+      ],
+      "mus_count": 6,
+      "all_muses_verified_minimal": true,
+      "mcses": [
+        [
+          "C1_W28_A_G2_CODIM7_CHIRALITY",
+          "C1_W28_A_G2_TCS_PARITY_AND_FLOOR",
+          "C2_W28_A_G2_ABKKS_DELTA_Q_AND_MESON",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "C4_PROTON_DECAY_SK_HK",
+          "C4_W28_A_WINO_HESS_FERMILAT"
+        ],
+        [
+          "C1_W28_A_G2_CODIM7_CHIRALITY",
+          "C2_W28_A_G2_ABKKS_DELTA_Q_AND_MESON",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+          "C4_PROTON_DECAY_SK_HK",
+          "C4_W28_A_WINO_HESS_FERMILAT"
+        ],
+        [
+          "C1_W28_A_G2_TCS_PARITY_AND_FLOOR",
+          "C2_W28_A_G2_ABKKS_DELTA_Q_AND_MESON",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+          "C4_PROTON_DECAY_SK_HK",
+          "C4_W28_A_WINO_HESS_FERMILAT"
+        ],
+        [
+          "C1_W28_A_G2_TCS_PARITY_AND_FLOOR",
+          "SCOPE_A7_COMPACT_G2_DOMAIN"
+        ],
+        [
+          "C2_W28_A_G2_ABKKS_DELTA_Q_AND_MESON",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+          "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+          "C4_PROTON_DECAY_SK_HK",
+          "C4_W28_A_WINO_HESS_FERMILAT"
+        ],
+        [
+          "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+          "SCOPE_A7_COMPACT_G2_DOMAIN"
+        ]
+      ],
+      "mcs_count": 6,
+      "all_mcses_verified_reiter": true,
+      "min_any_mcs_size": 2,
+      "min_physics_mcs_size": 6,
+      "physics_mcs_count": 4,
+      "one_axiom_relaxations": [
+        {
+          "relaxed_constraint": "SCOPE_A7_COMPACT_G2_DOMAIN",
+          "is_scope_axiom": true,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_W28_A_G2_TCS_PARITY_AND_FLOOR",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_W28_A_G2_CODIM7_CHIRALITY",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_W28_A_G2_ABKKS_DELTA_Q_AND_MESON",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_W28_A_WINO_HESS_FERMILAT",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_PROTON_DECAY_SK_HK",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_CANONICAL_KY_5_OVER_3",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        }
+      ],
+      "any_physics_1_axiom_rescues": false
+    },
+    "A8_heterotic_CICY_and_asym_orbifold": {
+      "cell_id": "A8_heterotic_CICY_and_asym_orbifold",
+      "mode": "Mode_A",
+      "category": "audited_mode_a",
+      "short_label": "Heterotic & Asym. Orb.",
+      "description": "W26-3B/3B2/3B3/3B4 & W26-3D: Smooth heterotic CICYs and Z2xZ2 asym. orbifolds",
+      "status": "UNSAT",
+      "active_constraints": [
+        "SCOPE_A8_HETEROTIC_ASYM_DOMAIN",
+        "C2_W26_3B_HETEROTIC_ATIYAH_AND_FLAT_AXIONS",
+        "C2_W26_3D_ASYM_ORBIFOLD_NO_INMODEL_VACUUM",
+        "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+        "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+        "C1_CANONICAL_KY_5_OVER_3",
+        "C2_WEAK_COUPLING_GS_CONTROL"
+      ],
+      "milp_crosscheck": {
+        "milp_status": "UNSAT",
+        "highs_status": 2,
+        "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+      },
+      "milp_crosscheck_consistent": true,
+      "marco_iterations": 6,
+      "marco_enumeration_complete": true,
+      "muses": [
+        [
+          "C2_W26_3B_HETEROTIC_ATIYAH_AND_FLAT_AXIONS",
+          "C2_W26_3D_ASYM_ORBIFOLD_NO_INMODEL_VACUUM",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN"
+        ],
+        [
+          "C2_W26_3D_ASYM_ORBIFOLD_NO_INMODEL_VACUUM",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+          "SCOPE_A8_HETEROTIC_ASYM_DOMAIN"
+        ]
+      ],
+      "mus_count": 2,
+      "all_muses_verified_minimal": true,
+      "mcses": [
+        [
+          "C2_W26_3B_HETEROTIC_ATIYAH_AND_FLAT_AXIONS",
+          "C4_EXACT_3GEN_ZERO_EXOTICS_MZ"
+        ],
+        [
+          "C2_W26_3B_HETEROTIC_ATIYAH_AND_FLAT_AXIONS",
+          "SCOPE_A8_HETEROTIC_ASYM_DOMAIN"
+        ],
+        [
+          "C2_W26_3D_ASYM_ORBIFOLD_NO_INMODEL_VACUUM"
+        ],
+        [
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN"
+        ]
+      ],
+      "mcs_count": 4,
+      "all_mcses_verified_reiter": true,
+      "min_any_mcs_size": 1,
+      "min_physics_mcs_size": 1,
+      "physics_mcs_count": 3,
+      "one_axiom_relaxations": [
+        {
+          "relaxed_constraint": "SCOPE_A8_HETEROTIC_ASYM_DOMAIN",
+          "is_scope_axiom": true,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_W26_3B_HETEROTIC_ATIYAH_AND_FLAT_AXIONS",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_W26_3D_ASYM_ORBIFOLD_NO_INMODEL_VACUUM",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "SAT"
+        },
+        {
+          "relaxed_constraint": "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "SAT"
+        },
+        {
+          "relaxed_constraint": "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C1_CANONICAL_KY_5_OVER_3",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_WEAK_COUPLING_GS_CONTROL",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        }
+      ],
+      "any_physics_1_axiom_rescues": true
+    },
+    "A9_massive_IIA_DGKT_Iwasawa": {
+      "cell_id": "A9_massive_IIA_DGKT_Iwasawa",
+      "mode": "Mode_A",
+      "category": "audited_mode_a",
+      "short_label": "Massive IIA / DGKT",
+      "description": "W26-3C & W26-3C2: Strict SU(3) Iwasawa and flat fractional-D6 DGKT",
+      "status": "UNSAT",
+      "active_constraints": [
+        "SCOPE_A9_MASSIVE_IIA_DOMAIN",
+        "C1_IIA_DGKT_O6_SATURATION",
+        "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+        "C1_CANONICAL_KY_5_OVER_3",
+        "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+        "C2_WEAK_COUPLING_GS_CONTROL"
+      ],
+      "milp_crosscheck": {
+        "milp_status": "UNSAT",
+        "highs_status": 2,
+        "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+      },
+      "milp_crosscheck_consistent": true,
+      "marco_iterations": 4,
+      "marco_enumeration_complete": true,
+      "muses": [
+        [
+          "C1_IIA_DGKT_O6_SATURATION",
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "SCOPE_A9_MASSIVE_IIA_DOMAIN"
+        ]
+      ],
+      "mus_count": 1,
+      "all_muses_verified_minimal": true,
+      "mcses": [
+        [
+          "C1_IIA_DGKT_O6_SATURATION"
+        ],
+        [
+          "C2_ZERO_FLAT_AXIONS_AND_HESSIAN"
+        ],
+        [
+          "SCOPE_A9_MASSIVE_IIA_DOMAIN"
+        ]
+      ],
+      "mcs_count": 3,
+      "all_mcses_verified_reiter": true,
+      "min_any_mcs_size": 1,
+      "min_physics_mcs_size": 1,
+      "physics_mcs_count": 2,
+      "one_axiom_relaxations": [
+        {
+          "relaxed_constraint": "SCOPE_A9_MASSIVE_IIA_DOMAIN",
+          "is_scope_axiom": true,
+          "status_after_1_relaxation": "SAT"
+        },
+        {
+          "relaxed_constraint": "C1_IIA_DGKT_O6_SATURATION",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "SAT"
+        },
+        {
+          "relaxed_constraint": "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "SAT"
+        },
+        {
+          "relaxed_constraint": "C1_CANONICAL_KY_5_OVER_3",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_WEAK_COUPLING_GS_CONTROL",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        }
+      ],
+      "any_physics_1_axiom_rescues": true
+    },
+    "N1_non_anticanonical_high_tadpole_Ftheory_CY4": {
+      "cell_id": "N1_non_anticanonical_high_tadpole_Ftheory_CY4",
+      "mode": "Mode_A",
+      "category": "novel_mode_a",
+      "short_label": "Novel: Non-F11 CY4",
+      "description": "Non-anticanonical high-tadpole F-theory CY4 outside F11 and P2-bundle ceilings",
+      "status": "SAT",
+      "active_constraints": [
+        "SCOPE_N1_NOVEL_NON_F11_CY4",
+        "C1_D3_M2_INTEGRALITY",
+        "C1_CANONICAL_KY_5_OVER_3",
+        "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+        "C3_A_BDGL_CONIFOLD_STABILITY",
+        "C3_A_CMW_THROAT_CONDENSATE_FLOOR",
+        "C3_A_BDGL_SINGULAR_BULK_V23_OVER_QTHROAT",
+        "C3_A_LAMBDA_OBS_DISCRETUUM_TUNING",
+        "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+        "C4_CMP_30TEV_FLOOR",
+        "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+        "C4_PROTON_DECAY_SK_HK",
+        "C4_LINK1_AUDITED_W25_A5_A1C_A2D_A3G"
+      ],
+      "milp_crosscheck": {
+        "milp_status": "SAT",
+        "highs_status": 0,
+        "opt_x": [
+          8.0,
+          100.0,
+          500.0,
+          74.0,
+          14.0
+        ]
+      },
+      "milp_crosscheck_consistent": true,
+      "sat_witnesses": [
+        {
+          "witness_tuple": {
+            "h11": 12,
+            "h21_or_b3": 160,
+            "h11_minus": 0,
+            "Q_max": "600",
+            "Q_throat": "140",
+            "Q_rem": "460",
+            "g_s": "1/4",
+            "V_E": "25000",
+            "M_flux": 14,
+            "K_flux": 5,
+            "N_cond": 74,
+            "P_eff": "74",
+            "G_hid_rank": 74,
+            "n_axion": 12,
+            "n_flat": 0,
+            "m_32": "1000000",
+            "m_mod": "50000000",
+            "m_KK": "2000000000000000",
+            "lambda_DE": "0",
+            "k_Y": "5/3",
+            "N_gen": 3,
+            "n_exotic_MZ": 0,
+            "is_metastable_dS": true,
+            "corner_class": "N1_non_anticanonical_high_tadpole_Ftheory_CY4",
+            "delta_N_eff": "0",
+            "tau_p_dim6_1e34": "85/10",
+            "link1_a5_margin": "2801/100"
+          },
+          "z3_substitution_sat": true,
+          "interval_checks_120dps": {
+            "bdgl_gs_M2_ge_46p1": true,
+            "cmw_Nc_gt_1p5_gs_M2": true,
+            "singular_bulk_V23_over_Qthroat_ge_1": true,
+            "Q_throat_eq_2KM": true,
+            "Q_rem_ge_6": true,
+            "h21_bp_tuning_ge_50": true,
+            "cmp_ge_30TeV": true,
+            "dneff_lt_0p17": true,
+            "proton_dim6_ge_2p4e34": true,
+            "outside_W28_B1_P2_ceiling_42": true
+          },
+          "interval_enclosures_120dps": {
+            "g_s_M2": [
+              "49.0",
+              "49.0"
+            ],
+            "V_E_2_3_over_Q_throat": [
+              "6.107056952416775",
+              "6.107056952416775"
+            ],
+            "three_halves_g_s_M2": [
+              "73.5",
+              "73.5"
+            ]
+          },
+          "interval_verified_120dps": true,
+          "outside_waves_14_28_catalogs": true,
+          "microscopic_gap_tags": [
+            "GAP_N1_NON_ANTICANONICAL_CY4_CONSTRUCTION: Requires explicit smooth CY4 outside anticanonical F11 (S_7=S_9=K_bar) with global G_4 in H^4(Y_4, Z + c_2/2) giving 3 chiral families, 1 Higgs pair, 0 exotics",
+            "GAP_N1_BEYOND_P2_RIGID_DISCRIMINANT_CEILING: Requires non-P^2-bundle base hosting N_cond >= 74 without codim-1 (4,6,12) non-minimality, or a controlled finite-volume non-anti-D3 dS uplift",
+            "GAP_N1_FULL_RANK_M5_NHC_PREFACTORS: Requires all h^{1,1}(B)=12 Kahler axions lifted by non-vanishing M5/NHC superpotential terms (n_flat = 0)",
+            "GAP_N1_COMPLEX_STRUCTURE_PERIOD_AND_LAMBDA_OBS_TUNING: Requires explicit period stabilization of h^{2,1}=160 moduli and cancellation of V_0 to 1e-120 M_P^4"
+          ]
+        }
+      ]
+    },
+    "N2_nontoric_noncomponentwise_IIB_KKLT": {
+      "cell_id": "N2_nontoric_noncomponentwise_IIB_KKLT",
+      "mode": "Mode_A",
+      "category": "novel_mode_a",
+      "short_label": "Novel: Non-comp. IIB",
+      "description": "Balanced non-toric/non-componentwise IIB KKLT with h11_->=5, h21>=50, g_s M^2>=46.1",
+      "status": "SAT",
+      "active_constraints": [
+        "SCOPE_N2_NOVEL_NONCOMPONENTWISE_IIB",
+        "C1_D3_M2_INTEGRALITY",
+        "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+        "C1_CANONICAL_KY_5_OVER_3",
+        "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+        "C2_WEAK_COUPLING_GS_CONTROL",
+        "C2_ALPHA_PRIME_AND_ED3_CONTROL",
+        "C3_A_BDGL_CONIFOLD_STABILITY",
+        "C3_A_BDGL_SINGULAR_BULK_V23_OVER_QTHROAT",
+        "C3_A_GHSV_TADPOLE_AND_TC_FLOOR",
+        "C3_A_LAMBDA_OBS_DISCRETUUM_TUNING",
+        "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+        "C4_CMP_30TEV_FLOOR",
+        "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+        "C4_PROTON_DECAY_SK_HK",
+        "C4_LINK1_AUDITED_W25_A5_A1C_A2D_A3G"
+      ],
+      "milp_crosscheck": {
+        "milp_status": "SAT",
+        "highs_status": 0,
+        "opt_x": [
+          200.0,
+          100.0,
+          5.0,
+          350.0,
+          14.0
+        ]
+      },
+      "milp_crosscheck_consistent": true,
+      "sat_witnesses": [
+        {
+          "witness_tuple": {
+            "h11": 48,
+            "h21_or_b3": 120,
+            "h11_minus": 6,
+            "Q_max": "420",
+            "Q_throat": "140",
+            "Q_rem": "280",
+            "g_s": "1/4",
+            "V_E": "25000",
+            "M_flux": 14,
+            "K_flux": 5,
+            "N_cond": 6,
+            "P_eff": "6",
+            "G_hid_rank": 4,
+            "n_axion": 48,
+            "n_flat": 0,
+            "m_32": "200000",
+            "m_mod": "10000000",
+            "m_KK": "500000000000000",
+            "lambda_DE": "0",
+            "k_Y": "5/3",
+            "N_gen": 3,
+            "n_exotic_MZ": 0,
+            "is_metastable_dS": true,
+            "corner_class": "N2_nontoric_noncomponentwise_IIB_KKLT",
+            "delta_N_eff": "0",
+            "tau_s_ed3": "3/2",
+            "tau_p_dim6_1e34": "60/10",
+            "link1_a5_margin": "2801/100"
+          },
+          "z3_substitution_sat": true,
+          "interval_checks_120dps": {
+            "bdgl_gs_M2_ge_46p1": true,
+            "weak_coupling_gs_le_0p3": true,
+            "singular_bulk_V23_over_Qthroat_ge_1": true,
+            "Q_throat_ge_1p5_gs_M2": true,
+            "ghsv_plus_tc_cleared": true,
+            "h11_minus_ge_5": true,
+            "ed3_control_tau_s_ge_1": true,
+            "h21_bp_tuning_ge_50": true,
+            "cmp_ge_30TeV": true,
+            "outside_W27_3A_and_W28_B2_catalogs": true
+          },
+          "interval_enclosures_120dps": {
+            "g_s_M2": [
+              "49.0",
+              "49.0"
+            ],
+            "V_E_2_3_over_Q_throat": [
+              "6.107056952416775",
+              "6.107056952416775"
+            ],
+            "ghsv_plus_tc_floor": [
+              "247.84",
+              "247.84"
+            ]
+          },
+          "interval_verified_120dps": true,
+          "outside_waves_14_28_catalogs": true,
+          "microscopic_gap_tags": [
+            "GAP_N2_BALANCED_CY3_ORIENTIFOLD_WITH_H11_MINUS: Requires explicit orientifolded CY3 at (h11, h21, h11_-)=(48, 120, 6) with Q_max >= 420 (absent from CMMNS26 h11_-=0, h21=11)",
+            "GAP_N2_NONCOMPONENTWISE_SM_AVOIDING_JAIN: Requires explicit non-componentwise/recombined D7 or fractional-D3 SM (N_gen=3, k_Y=5/3, 0 exotics) bypassing Jain 2610.28730",
+            "GAP_N2_SIMULTANEOUS_BDGL_AND_ED3_CONTROL: Requires explicit PFV achieving both g_s M^2 >= 46.1 and string-frame ED3 volume tau_{s,min} >= 1 (all CMMNS26 flagships have <= 0.234)",
+            "GAP_N2_STABILIZED_CS_MODULI_WITHIN_TADPOLE: Requires stabilizing all 120 complex-structure moduli with Q_flux^{CS} <= Q_rem - 6 = 274"
+          ]
+        }
+      ]
+    },
+    "N3_non_TCS_low_b3_codim7_G2": {
+      "cell_id": "N3_non_TCS_low_b3_codim7_G2",
+      "mode": "Mode_A",
+      "category": "novel_mode_a",
+      "short_label": "Novel: Low-b3 Codim-7 G2",
+      "description": "Non-TCS codim-7 chiral G2 with non-ABKKS uplift, non-Wino DM, tested against Hydra",
+      "status": "SAT",
+      "active_constraints": [
+        "SCOPE_N3_NON_TCS_CODIM7_G2",
+        "C1_CANONICAL_KY_5_OVER_3",
+        "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+        "C2_W28_A_G2_ABKKS_DELTA_Q_AND_MESON",
+        "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+        "C4_CMP_30TEV_FLOOR",
+        "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+        "C4_PROTON_DECAY_SK_HK",
+        "C4_LINK1_AUDITED_W25_A5_A1C_A2D_A3G"
+      ],
+      "milp_crosscheck": {
+        "milp_status": "SAT",
+        "highs_status": 0,
+        "opt_x": [
+          2.0,
+          3.0,
+          0.0
+        ]
+      },
+      "milp_crosscheck_consistent": true,
+      "sat_witnesses": [
+        {
+          "witness_tuple": {
+            "h11": 0,
+            "h21_or_b3": 2,
+            "h11_minus": 0,
+            "Q_max": "0",
+            "Q_throat": "0",
+            "Q_rem": "0",
+            "g_s": "1/2",
+            "V_E": "4882/100",
+            "M_flux": 0,
+            "K_flux": 0,
+            "N_cond": 15,
+            "P_eff": "3",
+            "G_hid_rank": 14,
+            "n_axion": 2,
+            "n_flat": 0,
+            "m_32": "50000",
+            "m_mod": "100000",
+            "m_KK": "8160000000000000",
+            "lambda_DE": "0",
+            "k_Y": "5/3",
+            "N_gen": 3,
+            "n_exotic_MZ": 0,
+            "is_metastable_dS": true,
+            "corner_class": "N3_non_TCS_low_b3_codim7_G2",
+            "delta_N_eff": "0",
+            "phi_c2": "1/5",
+            "tau_p_dim6_1e34": "265/100",
+            "link1_a5_margin": "2801/100"
+          },
+          "z3_substitution_sat": true,
+          "interval_checks_120dps": {
+            "b3_exact_hydra_survivor_eq_2": true,
+            "hydra_dneff_lt_0p17": true,
+            "pigeonhole_s_min_gt_1": true,
+            "meson_phic2_le_0p25": true,
+            "delta_Q_ge_3": true,
+            "proton_s3_z6_ge_2p4e34": true,
+            "cmp_ge_30TeV": true,
+            "outside_all_proved_G2_catalogs_b3_lt_23": true
+          },
+          "interval_enclosures_120dps": {
+            "g2_hydra_delta_N_eff": [
+              "0.0",
+              "0.0"
+            ],
+            "pigeonhole_s_min": [
+              "24.41",
+              "24.41"
+            ]
+          },
+          "interval_verified_120dps": true,
+          "outside_waves_14_28_catalogs": true,
+          "microscopic_gap_tags": [
+            "GAP_N3_COMPACT_CODIM7_G2_MANIFOLD_AT_B3_EQ_2: Zero compact G2 manifolds with b_3 = 2 and codim-7 chiral singularities are known (min TCS b_3=23, min Joyce b_3=43)",
+            "GAP_N3_NON_ABKKS_CONTROLLED_UPLIFT_AND_AXION_LIFT: Must replace ABKKS meson uplift (phi_c^2 = 0.7462 > 0.25, b_3 flat axions) with a controlled sub-Planckian uplift lifting all b_3 axions",
+            "GAP_N3_NON_WINO_DARK_MATTER: Must replace thermal/non-thermal Wino DM (excluded 13.4x-77.8x by HESS 2026) with QCD axion, Higgsino, or decoupled dark sector",
+            "GAP_N3_HYPER_K_PROTON_TESTABLE: Lens space S^3/Z_6 gives tau_p ~ 2.65e34 yr (passes Super-K 2.4e34 yr, testable by Hyper-K 10-yr 7.8e34 yr)"
+          ]
+        }
+      ]
+    },
+    "N4_dark_dimension_mesoscopic_1D": {
+      "cell_id": "N4_dark_dimension_mesoscopic_1D",
+      "mode": "Mode_B",
+      "category": "novel_mode_b",
+      "short_label": "Novel: Dark Dimension",
+      "description": "Mode B: 1 mesoscopic extra dimension R in [1,30] um, TCC/Casimir DE, 5D species scale",
+      "status": "SAT",
+      "active_constraints": [
+        "SCOPE_N4_DARK_DIMENSION",
+        "C1_CANONICAL_KY_5_OVER_3",
+        "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+        "C2_WEAK_COUPLING_GS_CONTROL",
+        "C3_B_DARK_DIMENSION_SCALING",
+        "C3_B_GRAVITY_V41_SHORT_RANGE_38P6UM",
+        "C3_B_SWAMPLAND_TCC_SLOPE",
+        "C3_B_EBAO_Q8Q9_W0WA_95CL",
+        "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+        "C4_CMP_30TEV_FLOOR",
+        "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+        "C4_PROTON_DECAY_SK_HK",
+        "C4_LINK1_AUDITED_W25_A5_A1C_A2D_A3G"
+      ],
+      "milp_crosscheck": {
+        "milp_status": "SAT",
+        "highs_status": 0,
+        "opt_x": [
+          1.0,
+          0.816496580927726
+        ]
+      },
+      "milp_crosscheck_consistent": true,
+      "sat_witnesses": [
+        {
+          "witness_tuple": {
+            "h11": 2,
+            "h21_or_b3": 2,
+            "h11_minus": 0,
+            "Q_max": "24",
+            "Q_throat": "0",
+            "Q_rem": "24",
+            "g_s": "1/10",
+            "V_E": "10000000",
+            "M_flux": 0,
+            "K_flux": 0,
+            "N_cond": 0,
+            "P_eff": "0",
+            "G_hid_rank": 0,
+            "n_axion": 1,
+            "n_flat": 0,
+            "m_32": "1000000000",
+            "m_mod": "1000000000",
+            "m_KK": "3946539608/100000000000000000000",
+            "R_KK_um": "5",
+            "lambda_DE": "9/10",
+            "k_Y": "5/3",
+            "N_gen": 3,
+            "n_exotic_MZ": 0,
+            "is_metastable_dS": false,
+            "corner_class": "N4_dark_dimension_mesoscopic_1D",
+            "delta_N_eff": "1/20",
+            "tau_p_dim6_1e34": "100",
+            "link1_a5_margin": "2801/100"
+          },
+          "z3_substitution_sat": true,
+          "interval_checks_120dps": {
+            "R_KK_le_30um_gravity_v41": true,
+            "m_KK_ge_6p5776meV": true,
+            "species_scale_reduced_in_1e8_1e10_GeV": true,
+            "species_scale_full_in_1e9_1e10_GeV": true,
+            "tcc_slope_cleared": true,
+            "ebao_95cl_thawing_cleared": true,
+            "force_tail_at_52um_sub_1pct": true,
+            "dneff_lt_0p17": true,
+            "outside_all_mode_a_catalogs": true
+          },
+          "interval_enclosures_120dps": {
+            "m_KK_meV": [
+              "39.46539608",
+              "39.46539608"
+            ],
+            "Lambda_species_reduced_GeV": [
+              "616284059.0936474",
+              "616284059.0936474"
+            ],
+            "Lambda_species_full_MPl_GeV": [
+              "1805209266.764085",
+              "1805209266.764085"
+            ],
+            "radial_force_tail_at_52um": [
+              "5.819806599682629e-5",
+              "5.819806599682629e-5"
+            ],
+            "thawing_cpl_and_ebao": {
+              "w0_exact": -0.8737750864438366,
+              "w0_cpl": -0.8750414629565817,
+              "wa_cpl": -0.17518388631712337,
+              "max_cpl_err": 0.006241473691795285,
+              "grid_w0": -0.9,
+              "grid_wa": -0.2,
+              "delta_chi2": 3.17055171687,
+              "inside_95cl": true,
+              "grid_distance": 0.03519613714129922
+            }
+          },
+          "interval_verified_120dps": true,
+          "outside_waves_14_28_catalogs": true,
+          "microscopic_gap_tags": [
+            "GAP_N4_EXPLICIT_STRING_DARK_DIMENSION_GEOMETRY: Requires explicit compactification stabilizing 1 mesoscopic dimension at R=5 um and 5 transverse dimensions at Lambda_sp^{-1} with n_flat=0",
+            "GAP_N4_BARYON_SYMMETRY_AT_LOW_SPECIES_SCALE: With Lambda_sp=(m_KK M_P^2)^(1/3)=6.16e8 GeV (1.81e9 GeV in M_Pl) << M_GUT, requires exact discrete baryon symmetry suppressing dim-6 and dim-5 proton decay below Super-K bounds",
+            "GAP_N4_FULL_KK_TOWER_GRAVITY_TEMPLATE: Wave 25 Gravity v4.1 requires full-tower matched torque template (higher-shell radial tail is 5.82e-5 at R=5 um, r=52 um)",
+            "GAP_N4_ASTRO_KK_GRAVITON_REHEATING: Requires MeV-GeV low reheating avoiding SN1987A/NS KK-graviton overproduction while matching Omega_DM"
+          ]
+        }
+      ]
+    },
+    "N5a_asymptotic_rolling_quintessence_Strong_dS": {
+      "cell_id": "N5a_asymptotic_rolling_quintessence_Strong_dS",
+      "mode": "Mode_B",
+      "category": "novel_mode_b",
+      "short_label": "Mode B: Strong dS Roll",
+      "description": "Mode B: Canonical single-field rolling quintessence under Strong dS lambda >= sqrt(2)",
+      "status": "UNSAT",
+      "active_constraints": [
+        "SCOPE_N5A_STRONG_DS_ROLLING",
+        "C1_CANONICAL_KY_5_OVER_3",
+        "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+        "C2_WEAK_COUPLING_GS_CONTROL",
+        "C3_B_SWAMPLAND_STRONG_DS_SLOPE",
+        "C3_B_EBAO_Q8Q9_W0WA_95CL",
+        "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+        "C4_CMP_30TEV_FLOOR",
+        "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+        "C4_PROTON_DECAY_SK_HK",
+        "C4_LINK1_AUDITED_W25_A5_A1C_A2D_A3G"
+      ],
+      "milp_crosscheck": {
+        "milp_status": "UNSAT",
+        "highs_status": 2,
+        "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)"
+      },
+      "milp_crosscheck_consistent": true,
+      "marco_iterations": 4,
+      "marco_enumeration_complete": true,
+      "muses": [
+        [
+          "C3_B_EBAO_Q8Q9_W0WA_95CL",
+          "C3_B_SWAMPLAND_STRONG_DS_SLOPE",
+          "SCOPE_N5A_STRONG_DS_ROLLING"
+        ]
+      ],
+      "mus_count": 1,
+      "all_muses_verified_minimal": true,
+      "mcses": [
+        [
+          "C3_B_EBAO_Q8Q9_W0WA_95CL"
+        ],
+        [
+          "C3_B_SWAMPLAND_STRONG_DS_SLOPE"
+        ],
+        [
+          "SCOPE_N5A_STRONG_DS_ROLLING"
+        ]
+      ],
+      "mcs_count": 3,
+      "all_mcses_verified_reiter": true,
+      "min_any_mcs_size": 1,
+      "min_physics_mcs_size": 1,
+      "physics_mcs_count": 2,
+      "one_axiom_relaxations": [
+        {
+          "relaxed_constraint": "SCOPE_N5A_STRONG_DS_ROLLING",
+          "is_scope_axiom": true,
+          "status_after_1_relaxation": "SAT"
+        },
+        {
+          "relaxed_constraint": "C1_CANONICAL_KY_5_OVER_3",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C2_WEAK_COUPLING_GS_CONTROL",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C3_B_SWAMPLAND_STRONG_DS_SLOPE",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "SAT"
+        },
+        {
+          "relaxed_constraint": "C3_B_EBAO_Q8Q9_W0WA_95CL",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "SAT"
+        },
+        {
+          "relaxed_constraint": "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_CMP_30TEV_FLOOR",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_PROTON_DECAY_SK_HK",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        },
+        {
+          "relaxed_constraint": "C4_LINK1_AUDITED_W25_A5_A1C_A2D_A3G",
+          "is_scope_axiom": false,
+          "status_after_1_relaxation": "UNSAT"
+        }
+      ],
+      "any_physics_1_axiom_rescues": true
+    },
+    "N5b_asymptotic_rolling_quintessence_TCC": {
+      "cell_id": "N5b_asymptotic_rolling_quintessence_TCC",
+      "mode": "Mode_B",
+      "category": "novel_mode_b",
+      "short_label": "Mode B: TCC Rolling DE",
+      "description": "Mode B: Asymptotic thawing quintessence under TCC sqrt(2/3) <= lambda <= 1.33",
+      "status": "SAT",
+      "active_constraints": [
+        "SCOPE_N5B_TCC_ROLLING",
+        "C1_CANONICAL_KY_5_OVER_3",
+        "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+        "C2_WEAK_COUPLING_GS_CONTROL",
+        "C3_B_SWAMPLAND_TCC_SLOPE",
+        "C3_B_EBAO_Q8Q9_W0WA_95CL",
+        "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+        "C4_CMP_30TEV_FLOOR",
+        "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+        "C4_PROTON_DECAY_SK_HK",
+        "C4_LINK1_AUDITED_W25_A5_A1C_A2D_A3G"
+      ],
+      "milp_crosscheck": {
+        "milp_status": "SAT",
+        "highs_status": 0,
+        "opt_x": [
+          0.816496580927726
+        ]
+      },
+      "milp_crosscheck_consistent": true,
+      "sat_witnesses": [
+        {
+          "witness_tuple": {
+            "h11": 3,
+            "h21_or_b3": 3,
+            "h11_minus": 0,
+            "Q_max": "24",
+            "Q_throat": "0",
+            "Q_rem": "24",
+            "g_s": "1/10",
+            "V_E": "5000",
+            "M_flux": 0,
+            "K_flux": 0,
+            "N_cond": 0,
+            "P_eff": "0",
+            "G_hid_rank": 0,
+            "n_axion": 1,
+            "n_flat": 0,
+            "m_32": "500000",
+            "m_mod": "1000000",
+            "m_KK": "1000000000000000",
+            "lambda_DE": "17/20",
+            "k_Y": "5/3",
+            "N_gen": 3,
+            "n_exotic_MZ": 0,
+            "is_metastable_dS": false,
+            "corner_class": "N5b_asymptotic_rolling_quintessence_TCC",
+            "delta_N_eff": "0",
+            "tau_p_dim6_1e34": "80/10",
+            "link1_a5_margin": "2801/100"
+          },
+          "z3_substitution_sat": true,
+          "interval_checks_120dps": {
+            "tcc_slope_ge_sqrt_2_3": true,
+            "below_strong_ds_sqrt_2": true,
+            "ebao_95cl_thawing_cleared": true,
+            "weak_coupling_gs_le_0p3": true,
+            "cmp_ge_30TeV": true,
+            "dneff_lt_0p17": true,
+            "proton_dim6_ge_2p4e34": true,
+            "outside_all_mode_a_catalogs": true
+          },
+          "interval_enclosures_120dps": {
+            "lambda_DE_squared": [
+              "0.7225",
+              "0.7225"
+            ],
+            "thawing_cpl_and_ebao": {
+              "w0_exact": -0.887681736547147,
+              "w0_cpl": -0.8891297856762842,
+              "wa_cpl": -0.155892967969102,
+              "max_cpl_err": 0.005736449443231262,
+              "grid_w0": -0.9,
+              "grid_wa": -0.15,
+              "delta_chi2": 3.16182706938,
+              "inside_95cl": true,
+              "grid_distance": 0.012364814229432591
+            }
+          },
+          "interval_verified_120dps": true,
+          "outside_waves_14_28_catalogs": true,
+          "microscopic_gap_tags": [
+            "GAP_N5B_ROLLING_MODULUS_FIFTH_FORCE_DECOUPLING: Light rolling quintessence field (m_phi ~ H_0) must decouple from visible SM baryons to pass Eot-Wash/MICROSCOPE equivalence-principle bounds",
+            "GAP_N5B_NO_VARIATION_OF_FUNDAMENTAL_CONSTANTS: Rolling modulus must avoid time-variation of alpha_em and Yukawa couplings beyond atomic-clock limits",
+            "GAP_N5B_SUB_STRONG_DS_SLOPE_ORIGIN: Realizing sqrt(2/3) <= lambda_DE = 0.85 < sqrt(2) requires sub-asymptotic or curved multi-field trajectory plus explicit 3-gen SM",
+            "GAP_N5B_CMB_SNIA_TIGHTENING_OPEN: Frozen E-BAO is BAO+BBN only (Delta chi^2 = 3.12 <= 5.991); adding CMB+SNIa tightens thawing constraints further"
+          ]
+        }
+      ]
+    },
+    "N6_nonLagrangian_4D_continuum_UV": {
+      "cell_id": "N6_nonLagrangian_4D_continuum_UV",
+      "mode": "Mode_B",
+      "category": "novel_mode_b",
+      "short_label": "Novel: 4D Continuum UV",
+      "description": "Mode B/Non-Lagrangian: Planck-scale gamma=0 continuum UV window from W28-C",
+      "status": "SAT",
+      "active_constraints": [
+        "SCOPE_N6_CONTINUUM_4D_UV",
+        "C1_CANONICAL_KY_5_OVER_3",
+        "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+        "C3_B_EBAO_Q8Q9_W0WA_95CL",
+        "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+        "C4_CMP_30TEV_FLOOR",
+        "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+        "C4_PROTON_DECAY_SK_HK",
+        "C4_W28_C_CONTINUUM_UV_GRAVITY",
+        "C4_LINK1_AUDITED_W25_A5_A1C_A2D_A3G"
+      ],
+      "milp_crosscheck": {
+        "milp_status": "SAT",
+        "highs_status": 0,
+        "opt_x": [
+          0.0,
+          0.0
+        ]
+      },
+      "milp_crosscheck_consistent": true,
+      "sat_witnesses": [
+        {
+          "witness_tuple": {
+            "h11": 0,
+            "h21_or_b3": 0,
+            "h11_minus": 0,
+            "Q_max": "0",
+            "Q_throat": "0",
+            "Q_rem": "0",
+            "g_s": "1",
+            "V_E": "1",
+            "M_flux": 0,
+            "K_flux": 0,
+            "N_cond": 0,
+            "P_eff": "0",
+            "G_hid_rank": 0,
+            "n_axion": 0,
+            "n_flat": 0,
+            "m_32": "2435360000000000000",
+            "m_mod": "2435360000000000000",
+            "m_KK": "2435360000000000000",
+            "lambda_DE": "0",
+            "k_Y": "5/3",
+            "N_gen": 3,
+            "n_exotic_MZ": 0,
+            "is_metastable_dS": false,
+            "corner_class": "N6_nonLagrangian_4D_continuum_UV",
+            "delta_N_eff": "0",
+            "cemz_gamma": "0",
+            "tau_p_dim6_1e34": "100",
+            "link1_a5_margin": "2801/100"
+          },
+          "z3_substitution_sat": true,
+          "interval_checks_120dps": {
+            "cemz_gamma_zero_avoids_eikonal_advance": true,
+            "planck_scale_uv_cutoff": true,
+            "ebao_lcdm_inside_95cl": true,
+            "dneff_lt_0p17": true,
+            "outside_weak_coupling_string_catalogs": true
+          },
+          "interval_enclosures_120dps": {
+            "M_UV_over_M_P": [
+              "1.0",
+              "1.0"
+            ],
+            "ebao_lcdm": {
+              "grid_w0": -1.0,
+              "grid_wa": 0.0,
+              "delta_chi2": 4.66522726432,
+              "inside_95cl": true,
+              "grid_distance": 0.0
+            }
+          },
+          "interval_verified_120dps": true,
+          "outside_waves_14_28_catalogs": true,
+          "microscopic_gap_tags": [
+            "GAP_N6_NO_DEMONSTRATED_4D_CONTINUUM_UV_MODEL: W28-C established zero regulator-independent continuum 4D UV models match SM couplings and on-shell unitary amplitudes",
+            "GAP_N6_NONPERTURBATIVE_PLANCK_MATCHING_OUTSIDE_WEAK_EFT: Evading CEMZ/A5 weak-coupling dispersion requires first new dynamics near M_P where weak-coupling matching fails",
+            "GAP_N6_NO_MODESTO_OR_FINITE_SPIN_COMPLETION: Must avoid entire nonlocal off-axis growth and finite-spin J>2 upper-half-plane Regge violations proved in W28-C"
+          ]
+        }
+      ]
+    }
+  }
+}

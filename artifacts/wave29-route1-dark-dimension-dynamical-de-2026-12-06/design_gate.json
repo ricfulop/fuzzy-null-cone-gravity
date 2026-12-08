@@ -1,0 +1,45 @@
+{
+  "baseline": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "question": "Does a specified no-uplift microscopic model clear I1 through I4 at the same parameter point with a robust neighborhood?",
+  "margin": "Use closed independent +/-5% neighborhoods in nonzero scanned physical inputs, before propagating derived quantities. A zero is held fixed only by the declared model ansatz. A numerical stress grid is diagnostic, never a whole-box certificate. For exclusion use the most permissive endpoints. Published thresholds are unchanged.",
+  "constants": {
+    "hbar_c_eV_um": "0.1973269804",
+    "rho_de_quarter_eV": "0.00225",
+    "reduced_planck_GeV": "2.435e18",
+    "max_delta_neff": "0.17",
+    "cassini_abs_gamma_minus_one": "0.00005",
+    "max_radion_mass_over_H0_for_light_subclass": 10,
+    "max_Hinf_over_species": "0.01",
+    "BBN_Treh_floor_GeV": "0.005",
+    "omega_m_fixed_trajectory": 0.30,
+    "a_start": 0.001,
+    "h_fixed_trajectory": 0.6736,
+    "max_cpl_whitened_residual_norm": 1.0,
+    "proton_lifetime_years": {"SK_e_pi": "2.4e34", "SK_nu_K": "5.9e33", "HK_e_pi": "7.8e34", "HK_nu_K": "3.2e34"}
+  },
+  "domain": {
+    "equal_radius_dimensions": [1, 2],
+    "lambda_dd_central": ["0.001", "0.003", "0.01", "0.03", "0.1"],
+    "lambda_exp_central": [0, 0.25, 0.5, 1.0, 1.4142135623730951, 2.0, 4.898979485566356],
+    "radion_taylor_mass_over_H0_central": [0.3, 1, 3],
+    "radion_taylor_displacement_Mp_central": [0.05, 0.3, 1.0],
+    "alpha_GUT_central": "0.04",
+    "thermal_axion_gstar_s_dec": [10.75, 20, 60, 106.75],
+    "candidate_families": ["one- or two-equal-radius dark dimension, static radius or rolling dark sector", "four-dimensional asymptotic canonical quintessence and its microscopic completions"],
+    "proof_subclass": "Unscreened, massless, universal radion coupled through the factorizable Einstein-frame induced metric with n equal flat radii, n=1 or 2. The massless Cassini limit applies without a finite-range approximation. A separate light benchmark with m/H0 <= 10 is diagnostic.",
+    "proton_subclass": "Dimension-6 gauge exchange with alpha_GUT=0.04 +/-5%, mediator at or below the species scale and effective hadronic factor 0.1 +/-5%. Separately give dimension-5 dressed coefficient thresholds in a declared normalization."
+  },
+  "projection": "At a=1 define w0=w(1), wa=-dw/dln(a)(1). For minimally coupled canonical scalar solve against matter and radiation and shoot the initial dark-energy density to flatness today. Project onto frozen DESI DR2 CPL priors and delta-chi2<=5.991 at each pinned r_d bracket factor. Also score direct trajectory distances on the same pinned 13-point BAO data, and check whitened distance residual at the projected CPL fit. Level is a CPL screen, with no calibrated direct-trajectory confidence claim. Coupled-background and perturbation likelihoods require an explicit coupled model.",
+  "gates": {
+    "I1": "PASS only if the matched torque exclusion for the full candidate force law and long-range scalar bounds are cleared on the whole box. Published single-Yukawa, circle-crossing, and first-shell screens retain their template scope.",
+    "I2": "PASS only with model-matched SN II cooling, neutron-star heat and halo, diffuse gamma, BBN and CMB deposition limits, Delta Neff < 0.17, and BAO consistency. Use the pinned CPL projection with diagnostic whitened distance residual <=1 for CPL transfer, and require a model-specific analysis if fluid coupling invalidates this transfer.",
+    "I3": "PASS only if SK limits and forecast HK targets hold for the actual dimension-5 and dimension-6 operators, H_inf/Lambda_sp <=0.01 with viable reheating/abundances, Lambda_sp <= M_P and M <= min(m_KK,Lambda_sp), and audited Link 1 premises and all required channel overlaps hold for this amplitude.",
+    "I4": "PASS only with an explicit localized anomaly-consistent three-generation chiral spectrum and k_Y=5/3, an actual stabilized orthogonal scalar sector, and calculated visible scalar charges and axion/radion radiation budget. An individually certified conditional box may retain specified UV gaps only beyond these tested conditions."
+  },
+  "reducer": {
+    "PASS": "All four binary gates clear on one verified 5% box and the matching microscopic construction is supplied.",
+    "CONDITIONAL_VIABLE": "All four binary gates clear on one verified 5% box under one explicit consistent sector assignment, with the remaining UV construction gaps enumerated. A missing gate input never counts as clear.",
+    "SCOPED_OBSTRUCTION": "Interval and independent Lean certificate cover the whole declared verdict domain. Additional exclusions of strict subclasses are recorded without implying whole-domain emptiness.",
+    "HOLD_EXACT_OPEN_GAP": "No shared proven box and no certified exclusion of the whole declared verdict domain."
+  }
+}
