@@ -1,0 +1,135 @@
+{
+  "schema_version": "w36c-design-gate-v1",
+  "track": "W36-C",
+  "title": "IR-Finite 4D Gravity Positivity & AdS4/CFT3 Bootstrap for N6",
+  "branch": "research/wave36-C-ir-finite-4d-gravity-ads4-boundary-bootstrap-n6-2026-12-07",
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "quarantined_commits": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "verdict_enum": [
+    "CONSTRUCTIVE_IR_FINITE_4D_BOUND_OR_N6_BREAKTHROUGH",
+    "HOLD_EXACT_OPEN_GAP",
+    "SCOPED_OBSTRUCTION_BOUNDARY_OR_ADS4_LIMIT"
+  ],
+  "governance": {
+    "fabricated_proxy_spectrum_used": false,
+    "link1_global_verdict": "LINK1-CONDITIONAL",
+    "link1_full_pass": false,
+    "link3_full_pass": false,
+    "link4_day0_pass": false,
+    "gate5_credit": "OPEN",
+    "remote_cloud_spend_usd": 0,
+    "tracked_cloud_runs": 0,
+    "excluded_refuted_commits": [
+      "ab0ae252"
+    ],
+    "unaudited_candidate_tags": {
+      "2d7ad976": "W26-1R_UNAUDITED_CANDIDATE"
+    },
+    "single_threaded_cpu_only": true,
+    "distinct_paper1_paper2_regulators_preserved": true
+  },
+  "precision_and_verification_gates": {
+    "min_mpmath_dps": 80,
+    "independent_zero_local_import_crosscheck": true,
+    "lean_version": "4.36.0",
+    "lean_pure_init_only": true,
+    "min_lean_theorems": 8,
+    "min_lean_live_mutations_rejected": 8,
+    "min_figures_count": 2,
+    "figure_dpi": 300,
+    "figure_font_family": "Arial",
+    "figure_palette": "Okabe-Ito",
+    "strict_rfc8259_json": true
+  },
+  "pillars": {
+    "P1_dirichlet_slab_iso12_reproduction_and_stress_test": {
+      "description": "Independent first-principles reproduction and stress-test of arXiv:2610.19149v2 (Dong, Nov 30 2026) ISO(1,2) AdS4-flat Dirichlet-slab functional, Appendix D PSD kernel on both cuts, leading O(G_N) constant 4.53, parameter/stability scaling (Y_0*Lambda, a, k_max, n=1 stable mode), wall tension / even-mode radion / C_infinity audit, Wave 25 A5/A1c comparison, and Section 6 Regge absorption suppression.",
+      "primary_reference": "arXiv:2610.19149v2",
+      "benchmark_targets": {
+        "Y0_Lambda_nominal": 65,
+        "k_max_over_Lambda_nominal": 0.2405,
+        "q_max_over_Lambda_exact": "1/sqrt(2)",
+        "profile_shape_a": 0.5,
+        "target_grav_log_replacement_constant": 4.53,
+        "target_grav_log_replacement_rel_tol": 0.01,
+        "target_g3_over_g2_ratio": 0.023,
+        "target_g2_wall_layer_fraction": 5.96e-08,
+        "target_g3_wall_layer_fraction": 8.58e-06,
+        "target_bernstein_min_exact": "233537/4718592"
+      }
+    },
+    "P2_spinning_dd_strip_extension_and_l1_open_03_test": {
+      "description": "Explicit construction and stress-test of the spinning photon (F^4, WFF) and graviton (R^3, R^4, scalar-graviton) reflection basis and s_parallel <-> u_parallel crossing matrix between parallel Dirichlet walls, joint mode-polarization Gram PSD test, ISO(1,3) vs ISO(1,2) assumption audit for L1-OPEN-03, and comparison against W35-C2 c_Weyl = 73/30 one-loop running and WGC extremal black-hole shift.",
+      "references": [
+        "arXiv:2610.19149v2",
+        "arXiv:2201.06602v1",
+        "arXiv:2203.08164v2",
+        "arXiv:2109.13937v1",
+        "arXiv:1906.07734v1"
+      ],
+      "cross_track_benchmarks": {
+        "w35_c2_c_weyl_48_exact": "73/30",
+        "a1c_pure_g2_log_slope_exact": "3243/125",
+        "a1c_wgc_comb_log_slope_exact": "19191/250"
+      }
+    },
+    "P3_ads4_cft3_dispersive_bootstrap_and_n6_test": {
+      "description": "Exact AdS4/CFT3 dispersive sum rules for <phi phi phi phi>, <TTTT>, and <TTJJ> in the controlled large-c_T, large-Delta_gap flat-space limit (2106.10274, 2201.06602, 1708.05718, 2609.13370, 2602.13383, 2412.14094, 2410.21499, 2512.17828, 2610.24496, 2106.04606, 2611.11028, 2609.31055): quantitative bounds on g_2, R^3, R^4, WFF vs Delta_gap, non-phase-blind higher-spin tower test for N6, and exact gap audit separating AdS4 (Lambda < 0) from 4D flat/dS (Lambda > 0) + chiral SM.",
+      "references": [
+        "arXiv:2106.10274v1",
+        "arXiv:2201.06602v1",
+        "arXiv:1708.05718v1",
+        "arXiv:2609.13370v1",
+        "arXiv:2602.13383v1",
+        "arXiv:2412.14094v1",
+        "arXiv:2410.21499v1",
+        "arXiv:2512.17828v1",
+        "arXiv:2610.24496v1",
+        "arXiv:2106.04606v2",
+        "arXiv:2611.11028v1",
+        "arXiv:2609.31055v2"
+      ],
+      "benchmark_targets": {
+        "c_T_free_over_c_T_ratio_denom_exact": 256,
+        "ads4_g2_log_coeff_2106_10274": 17.64,
+        "ads4_g2_cT_prefactor_2106_10274": 4516.0,
+        "ads4_p_min_R_AdS_exact": "3/2",
+        "conformal_collider_gamma_max_exact": "1/12"
+      }
+    },
+    "P4_wave25_link1_floor_crosscheck_and_lean": {
+      "description": "Live SHA-256 and exact Fraction replay of all 5 pinned audited Wave 25 files on origin/main (1dcaa9a6), AST-verified zero-local-import cross-checker, and Pure-Init Lean 4.36.0 formal certificate.",
+      "pinned_wave25_files": {
+        "A5_c3": {
+          "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json",
+          "sha256": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3"
+        },
+        "A5_c4": {
+          "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c4_results.json",
+          "sha256": "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0"
+        },
+        "A1c_e3": {
+          "path": "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json",
+          "sha256": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8"
+        },
+        "A2d_s4": {
+          "path": "exploratory/wave25_A2d_hh_flatspace_b4_corridor/results/stage_S4_ir_corridor.json",
+          "sha256": "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578"
+        },
+        "A3g_g2": {
+          "path": "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/results/g2_bmax_corridor.json",
+          "sha256": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e"
+        }
+      }
+    }
+  },
+  "decision_rules": {
+    "rule_1_constructive": "Return CONSTRUCTIVE_IR_FINITE_4D_BOUND_OR_N6_BREAKTHROUGH iff governance holds, P4 Wave 25 floor passes, AND either (a) the Dirichlet-slab mechanism reproduces the scalar functional AND closes the spinning crossing-symmetric PSD Gram bound for photons/gravitons WITHOUT asymptotic-flat-4D boundary or spinning-crossing obstructions, OR (b) the AdS4/CFT3 dispersive bootstrap verifies bounds AND unconditionally closes N6 + flat/dS chiral-SM transfer WITHOUT AdS4-limit obstructions.",
+    "rule_2_scoped_obstruction": "Return SCOPED_OBSTRUCTION_BOUNDARY_OR_ADS4_LIMIT iff governance holds, P4 Wave 25 floor passes, Rule 1 does not hold, AND BOTH routes hit proven structural obstructions: at least one boundary/spinning-crossing obstruction in Pillars 1-2 AND an AdS4 flat/dS/chiral-SM limit obstruction in Pillar 3 (even if intermediate scalar DD-slab reproduction and conditional sub-Planckian AdS4 higher-spin results pass).",
+    "rule_3_hold_open_gap": "Return HOLD_EXACT_OPEN_GAP iff governance holds, P4 Wave 25 floor passes, Rule 1 does not hold, and at least one of the two routes remains unobstructed with only open construction gaps remaining."
+  }
+}

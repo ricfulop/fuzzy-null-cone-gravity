@@ -1,0 +1,82 @@
+{
+  "all_crosschecks_passed": true,
+  "ast_import_audit": {
+    "disallowed_or_local_imports": [],
+    "imported_top_level_modules": [
+      "__future__",
+      "ast",
+      "fractions",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "pathlib",
+      "scipy",
+      "typing"
+    ],
+    "zero_local_imports_ast_verified": true
+  },
+  "pillar1_crosscheck": {
+    "aflp_discrete_torsion_alt_tau_abs": 1.5624628216923808e-48,
+    "all_pillar1_checks_passed": true,
+    "btv_4d_dblquad_rel_diff": 1.7675173242608975e-05,
+    "btv_6d_dblquad_rel_diff": 3.4303679868140906e-07,
+    "btv_8d_dblquad_rel_diff": 4.96437395191795e-15,
+    "delta27_heisenberg_commuting_pairs_exact": 297,
+    "det_G_L_exact_fraction": "5",
+    "glue_b_norm2_exact_fraction": "12/5"
+  },
+  "pillar2_crosscheck": {
+    "all_pillar2_checks_passed": true,
+    "dkv_pairs_with_u1_le_9": 0,
+    "dkv_pairs_without_u1_le_9": [
+      [
+        1,
+        1,
+        "7/12",
+        true
+      ],
+      [
+        1,
+        2,
+        "25/48",
+        true
+      ]
+    ],
+    "kac_dp_counts_E8_E7_product": [
+      15,
+      44,
+      660
+    ],
+    "proto_graviton_dblquad_Omega": 0.007822883133870993,
+    "proto_graviton_rel_diff": 2.8827485725891606e-15
+  },
+  "pillar3_crosscheck": {
+    "all_pillar3_checks_passed": true,
+    "btv_beta_exact_fractions": {
+      "SO(10)": "9",
+      "SU(2)": "-121/6",
+      "SU(3)": "-67/2",
+      "SU(5)": "3/2"
+    },
+    "dps_fifth_force_range_um": 136.16855310306377,
+    "scipy_3loop_ds_r2_range": [
+      1.4239060848443417,
+      1.989974682673723
+    ],
+    "scipy_3loop_ds_r3_range": [
+      0.5679295625929247,
+      0.9924810119504722
+    ]
+  },
+  "pillar4_crosscheck": {
+    "digests": {
+      "A1c_e3": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8",
+      "A2d_S4": "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578",
+      "A3g_g2": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e",
+      "A5_c3": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3",
+      "A5_c4": "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0"
+    },
+    "verified_5_of_5_disk_sha256": true
+  }
+}

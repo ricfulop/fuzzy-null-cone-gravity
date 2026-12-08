@@ -1,0 +1,285 @@
+{
+  "a5_dispersion_audit": {
+    "a5_l1_open_03_axiom_compatibility_matrix": [
+      {
+        "axiom": "Relativistic light-cone microcausality [O(x), O(y)] = 0 for (x-y)^2 < 0",
+        "horava_z3_status": "VIOLATED",
+        "mechanism": "Unbounded group velocity v_g(k) ~ 3*(k/M_*)^2 -> infinity propagates signals outside the relativistic light cone along preferred-foliation slices t = const; instantaneous 1/k^2 lapse/shift exchange.",
+        "required_by_A5_L1_OPEN_03": true
+      },
+      {
+        "axiom": "Lorentz-invariant Mandelstam (s, t, u) analyticity & s <-> u crossing",
+        "horava_z3_status": "VIOLATED",
+        "mechanism": "Explicit SO(3,1) -> SO(3) breaking makes 2->2 amplitudes functions of (omega, |k_vec|, angles) rather than Lorentz invariants (s, t, u); relativistic crossing contour does not exist.",
+        "required_by_A5_L1_OPEN_03": true
+      },
+      {
+        "axiom": "Twice-subtracted Froissart/Martin-Jin polynomial boundedness |M(s,t)| = o(|s|^2)",
+        "horava_z3_status": "INAPPLICABLE_OUTSIDE_FRAMEWORK",
+        "mechanism": "Relativistic Froissart bound depends on Lorentz-invariant microcausality and mass-gap/analytic Lehmann ellipse; z=3 UV scattering obeys anisotropic scaling omega ~ k^3/M_*^2.",
+        "required_by_A5_L1_OPEN_03": true
+      },
+      {
+        "axiom": "Subluminal IR graviton/khronon propagation c <= 1 (relativistic causality cone)",
+        "horava_z3_status": "VIOLATED_BY_CHERENKOV_REQUIREMENT",
+        "mechanism": "Absence of vacuum gravitational Cherenkov radiation (1711.08845 Sec. II.4) forces c_T >= 1 and c_S >= 1 (typically c_S >> 1), lying strictly outside subluminal relativistic EFT positivity.",
+        "required_by_A5_L1_OPEN_03": true
+      },
+      {
+        "axiom": "Black-hole Killing event horizon & standard Bekenstein-Hawking causal structure",
+        "horava_z3_status": "REPLACED_BY_UNIVERSAL_HORIZON",
+        "mechanism": "Superluminal modes penetrate relativistic Killing horizons and are trapped only at a foliation-dependent universal horizon (1701.06087 Sec. III).",
+        "required_by_A5_L1_OPEN_03": false
+      }
+    ],
+    "all_positive_k_strictly_superluminal": true,
+    "closes_L1_OPEN_03": false,
+    "superluminal_velocity_profile": [
+      {
+        "k_over_Mstar": 0.01,
+        "strictly_superluminal": true,
+        "v_group_over_c": 1.0000000249999998,
+        "v_group_sq_minus_1": 5.00000004e-08,
+        "v_phase_over_c": 1.000000005
+      },
+      {
+        "k_over_Mstar": 0.1,
+        "strictly_superluminal": true,
+        "v_group_over_c": 1.0002499887508125,
+        "v_group_sq_minus_1": 0.0005000399960004,
+        "v_phase_over_c": 1.0000499987500624
+      },
+      {
+        "k_over_Mstar": 0.31622776601683794,
+        "strictly_superluminal": true,
+        "v_group_over_c": 1.0248883059162888,
+        "v_group_sq_minus_1": 0.0503960396039604,
+        "v_phase_over_c": 1.004987562112089
+      },
+      {
+        "k_over_Mstar": 1.0,
+        "strictly_superluminal": true,
+        "v_group_over_c": 2.8284271247461903,
+        "v_group_sq_minus_1": 7.0,
+        "v_phase_over_c": 1.4142135623730951
+      },
+      {
+        "k_over_Mstar": 3.1622776601683795,
+        "strictly_superluminal": true,
+        "v_group_over_c": 29.950619425320674,
+        "v_group_sq_minus_1": 896.039603960396,
+        "v_phase_over_c": 10.04987562112089
+      },
+      {
+        "k_over_Mstar": 10.0,
+        "strictly_superluminal": true,
+        "v_group_over_c": 299.99500062494377,
+        "v_group_sq_minus_1": 89996.00039996,
+        "v_phase_over_c": 100.00499987500625
+      },
+      {
+        "k_over_Mstar": 100.0,
+        "strictly_superluminal": true,
+        "v_group_over_c": 29999.99995,
+        "v_group_sq_minus_1": 899999996.0,
+        "v_phase_over_c": 10000.00005
+      },
+      {
+        "k_over_Mstar": 1000.0,
+        "strictly_superluminal": true,
+        "v_group_over_c": 2999999.9999995,
+        "v_group_sq_minus_1": 8999999999996.0,
+        "v_phase_over_c": 1000000.0000005
+      }
+    ],
+    "superluminal_z3_incompatible_with_a5_relativistic_dispersion": true,
+    "v_group_asymptotic_formula": "3 * (k / M_*)^2",
+    "v_group_at_k_eq_10Mstar": 299.99500062494377,
+    "v_group_at_k_eq_Mstar": 2.8284271247461903
+  },
+  "chiral_fermions_z3": {
+    "chiral_sm48_anomalies_preserved_at_odd_z3": true,
+    "continuum_z3_weyl_dispersion_samples": [
+      {
+        "group_velocity_over_c": 1.0003,
+        "k_over_Mstar": 0.01,
+        "omega_over_Mstar": 0.010001,
+        "superluminal": true
+      },
+      {
+        "group_velocity_over_c": 1.03,
+        "k_over_Mstar": 0.1,
+        "omega_over_Mstar": 0.101,
+        "superluminal": true
+      },
+      {
+        "group_velocity_over_c": 1.75,
+        "k_over_Mstar": 0.5,
+        "omega_over_Mstar": 0.625,
+        "superluminal": true
+      },
+      {
+        "group_velocity_over_c": 4.0,
+        "k_over_Mstar": 1.0,
+        "omega_over_Mstar": 2.0,
+        "superluminal": true
+      },
+      {
+        "group_velocity_over_c": 13.0,
+        "k_over_Mstar": 2.0,
+        "omega_over_Mstar": 10.0,
+        "superluminal": true
+      },
+      {
+        "group_velocity_over_c": 301.0,
+        "k_over_Mstar": 10.0,
+        "omega_over_Mstar": 1010.0,
+        "superluminal": true
+      }
+    ],
+    "sm48_anomaly_audit": {
+      "Tr_SU2_sq_Y": "0",
+      "Tr_SU3_cubed": 0,
+      "Tr_SU3_sq_Y": "0",
+      "Tr_Y": "0",
+      "Tr_Y3": "0",
+      "all_6_anomalies_cancel_exact": true,
+      "even_z_breaks_chirality_and_kills_abj_1505_00715": true,
+      "n_SU2_doublets": 12,
+      "n_weyl_total": 48,
+      "odd_z3_preserves_chirality_and_abj_anomaly_0905_2928_1204_3833": true,
+      "witten_su2_global_anomaly_free": true
+    },
+    "weighted_scaling_dimensions_z3": {
+      "four_fermion_NJL_coupling_0905_2928": "0",
+      "gauge_coupling_g_canonical": "1",
+      "gauge_spatial_Ai_canonical": "0",
+      "gauge_temporal_A0_canonical": "2",
+      "higgs_polynomial_phi_2n_any_n": "0",
+      "higgs_scalar_phi": "0",
+      "lagrangian_L": "6",
+      "measure_dt_d3x": "-6",
+      "space_x": "-1",
+      "time_t": "-3",
+      "weyl_fermion_psi": "3/2"
+    },
+    "z3_matter_gauge_or_2loop_lv_obstructed": true,
+    "z3_matter_obstructions": {
+      "berger_sphere_lifshitz_gravitational_instanton_chiral_violation_1204_3833": true,
+      "dimensionless_higgs_infinite_polynomial_tower_2209_11060": true,
+      "gauge_vertex_vs_lightcone_incompatibility_2209_11060": true,
+      "two_loop_quadratic_flavor_lv_divergence_1204_2246_kappa": -3.49e-05
+    }
+  },
+  "mpmath_dps": 100,
+  "pillar": "P3_sm48_z3_chiral_fermions_vacuum_energy_and_a5_dispersion",
+  "vacuum_energy_cc_vise": {
+    "ir_phase_transition_cc_vise": {
+      "Delta_V_EW_GeV4": 118880914.16162813,
+      "Delta_V_QCD_GeV4": 0.0016,
+      "bbn_G_C_over_G_N_allowed_interval": [
+        "7/8",
+        "9/8"
+      ],
+      "ew_overshoot_dex": 54.66925373671717,
+      "ir_cc_screening_mechanism_exists": false,
+      "max_ir_screening_dex_allowed_by_bbn": 0.057991946977686754,
+      "planck_MP4_overshoot_dex": 120.14036788229306,
+      "qcd_overshoot_dex": 43.79826158333829,
+      "rho_lambda_ref_GeV4": 2.546e-47
+    },
+    "supertrace_a0": {
+      "N_B_SM48": 28,
+      "N_F_SM48": 96,
+      "str_a0_SM48": -68,
+      "str_a0_SM48_plus_GR": -66,
+      "str_a0_SM48_plus_HL": -65
+    },
+    "uv_vacuum_energy_benchmarks_at_Lambda_MP": [
+      {
+        "Lambda_UV_GeV": 2.435323e+18,
+        "M_star_GeV": 100000000.0,
+        "log10_abs_rho_vac_GeV4": 93.75774179195903,
+        "overshoot_dex_above_obs_CC": 140.3518833926414
+      },
+      {
+        "Lambda_UV_GeV": 2.435323e+18,
+        "M_star_GeV": 10000000000.0,
+        "log10_abs_rho_vac_GeV4": 89.75774179195903,
+        "overshoot_dex_above_obs_CC": 136.3518833926414
+      },
+      {
+        "Lambda_UV_GeV": 2.435323e+18,
+        "M_star_GeV": 1e+16,
+        "log10_abs_rho_vac_GeV4": 77.75774179214424,
+        "overshoot_dex_above_obs_CC": 124.35188339282661
+      },
+      {
+        "Lambda_UV_GeV": 2.435323e+18,
+        "M_star_GeV": 2.435323e+18,
+        "log10_abs_rho_vac_GeV4": 73.24670630658449,
+        "overshoot_dex_above_obs_CC": 119.84084790726685
+      }
+    ],
+    "vacuum_energy_scaling_table": [
+      {
+        "Lambda_over_Mstar": 0.01,
+        "extra_dex_worse_than_z1": 1.085736201591399e-09,
+        "quadrature_rel_err": 1.0644899573408128e-101,
+        "ratio_rho_vac_exact_to_z1": 1.0000000025,
+        "ratio_rho_vac_exact_to_z3_asymp": 15000.0000375
+      },
+      {
+        "Lambda_over_Mstar": 0.1,
+        "extra_dex_worse_than_z1": 1.0857045388092574e-05,
+        "quadrature_rel_err": 8.720083753876078e-102,
+        "ratio_rho_vac_exact_to_z1": 1.000024999583349,
+        "ratio_rho_vac_exact_to_z3_asymp": 150.00374993750233
+      },
+      {
+        "Lambda_over_Mstar": 1.0,
+        "extra_dex_worse_than_z1": 0.08598639637511757,
+        "quadrature_rel_err": 0.0,
+        "ratio_rho_vac_exact_to_z1": 1.21895141649746,
+        "ratio_rho_vac_exact_to_z3_asymp": 1.82842712474619
+      },
+      {
+        "Lambda_over_Mstar": 10.0,
+        "extra_dex_worse_than_z1": 1.8239734476300498,
+        "quadrature_rel_err": 0.0,
+        "ratio_rho_vac_exact_to_z1": 66.67660024999583,
+        "ratio_rho_vac_exact_to_z3_asymp": 1.0001490037499374
+      },
+      {
+        "Lambda_over_Mstar": 100.0,
+        "extra_dex_worse_than_z1": 3.823908747458302,
+        "quadrature_rel_err": 0.0,
+        "ratio_rho_vac_exact_to_z1": 6666.666766660001,
+        "ratio_rho_vac_exact_to_z3_asymp": 1.000000014999
+      },
+      {
+        "Lambda_over_Mstar": 1000.0,
+        "extra_dex_worse_than_z1": 5.823908740944971,
+        "quadrature_rel_err": 0.0,
+        "ratio_rho_vac_exact_to_z1": 666666.6666676666,
+        "ratio_rho_vac_exact_to_z3_asymp": 1.0000000000015
+      },
+      {
+        "Lambda_over_Mstar": 1000000.0,
+        "extra_dex_worse_than_z1": 11.823908740944319,
+        "quadrature_rel_err": 0.0,
+        "ratio_rho_vac_exact_to_z1": 666666666666.6666,
+        "ratio_rho_vac_exact_to_z3_asymp": 1.0
+      }
+    ],
+    "vacuum_energy_sextic_and_zero_cc_screening": true,
+    "z3_to_z1_asymptotic_prefactor_exact": "2/3",
+    "z3_uv_weighted_dimension_exact": 6
+  },
+  "verdict_inputs": {
+    "chiral_sm48_anomalies_preserved_at_odd_z3": true,
+    "superluminal_z3_incompatible_with_a5_relativistic_dispersion": true,
+    "vacuum_energy_sextic_and_zero_cc_screening": true,
+    "z3_matter_gauge_or_2loop_lv_obstructed": true
+  }
+}

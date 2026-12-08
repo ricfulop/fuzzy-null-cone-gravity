@@ -1,0 +1,98 @@
+{
+  "all_5_files_verified": true,
+  "base_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "exact_rational_anchors": {
+    "H0_over_me_exact": "2245193/798435859375000000000000000000000000000000000",
+    "a3g_a_eff_pure_exact": "3012167884248318102666823279283/633825300114114700748351602688",
+    "common_H0_GeV": "2245193/1562500000000000000000000000000000000000000000000",
+    "common_M_primary_GeV": "10219979/20000000000",
+    "common_M_secondary_GeV": "10219979/10000000000",
+    "common_c1": "2801/100",
+    "open_link1_blocker_ids": [
+      "L1-OPEN-01",
+      "L1-OPEN-02",
+      "L1-OPEN-03",
+      "L1-OPEN-05",
+      "L1-INFO-06"
+    ]
+  },
+  "honesty_floor": {
+    "fabricated_proxy_spectrum_used": false,
+    "gate5_credit": "OPEN",
+    "link1_full_pass": false,
+    "link1_status": "LINK1-CONDITIONAL",
+    "link3_full_pass": false,
+    "link4_day0_pass": false,
+    "paper1_paper2_regulators_equated": false,
+    "refuted_w26_1_ab0ae252_cited": false
+  },
+  "pillar": "P4_audited_wave25_link1_floor",
+  "verified_files": {
+    "A1c_e3": {
+      "checks": {
+        "all_3_schemes_exceed_a5_cap": true,
+        "all_sm_inside_all_benchmarks": true,
+        "h0_over_me_exact_equals_a5": true,
+        "m_ref_equals_a5_m_primary": true
+      },
+      "exact_fraction_checks_passed": true,
+      "path": "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json",
+      "sha256": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8"
+    },
+    "A2d_S4": {
+      "checks": {
+        "continuous_all_m_amgm_verified": true,
+        "fg3_and_fg4_exceed_a5_lumen_cap": true,
+        "fg4_physical_bmax_matches_a5_all_schemes": true,
+        "h0_over_me_exact_equals_a5": true
+      },
+      "exact_fraction_checks_passed": true,
+      "path": "exploratory/wave25_A2d_hh_flatspace_b4_corridor/results/stage_S4_ir_corridor.json",
+      "sha256": "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578"
+    },
+    "A3g_g2": {
+      "checks": {
+        "a_eff_pure_exact_matches_a5": true,
+        "b_raw_equals_b_tilde_minus_1_all_schemes": true,
+        "coord_factor_exact_one": true,
+        "delta_ir_formula_exact_all_schemes": true,
+        "grade_verified_pass": true,
+        "j0_4_counterexample_verified": true,
+        "physical_bmax_matches_a5_all_schemes": true
+      },
+      "exact_fraction_checks_passed": true,
+      "path": "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/results/g2_bmax_corridor.json",
+      "sha256": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e"
+    },
+    "A5_c3": {
+      "checks": {
+        "all_3_schemes_5ch_certified": true,
+        "c1_is_2801_over_100": true,
+        "corridor_consistent": true,
+        "dual_rtail_verified": true,
+        "guarded_grade_certified": true,
+        "h0_exact_match": true,
+        "m_primary_exact_match": true,
+        "m_secondary_is_2x_primary": true,
+        "naive_fixed_t_excluded": true,
+        "p4_scope_preserved": true,
+        "rn_wgc_sign_verified": true
+      },
+      "exact_fraction_checks_passed": true,
+      "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json",
+      "sha256": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3"
+    },
+    "A5_c4": {
+      "checks": {
+        "guarded_grade_certified": true,
+        "link1_pass_not_forged": true,
+        "open_blockers_disclosed": true,
+        "open_blockers_nonempty_confirming_conditional": true,
+        "zero_mutations_escaped": true
+      },
+      "exact_fraction_checks_passed": true,
+      "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c4_results.json",
+      "sha256": "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0"
+    }
+  }
+}

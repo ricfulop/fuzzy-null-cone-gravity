@@ -1,0 +1,132 @@
+{
+  "gate_id": "W36-A_nongeometric_string_islands_misaligned_susy_sm_task0",
+  "gate_version": "1.0.0",
+  "frozen": true,
+  "frozen_rule": "This file, verdict.py, test_gate.py, and conftest.py are sealed in the dedicated Task-0 commit before any domain computation code exists. All four files must remain byte-identical through final HEAD (0-byte git diff and 4/4 SHA-256 parity).",
+  "track": "W36-A",
+  "track_title": "Non-Geometric String Islands & Misaligned-SUSY SM",
+  "branch": "research/wave36-A-nongeometric-string-islands-misaligned-susy-sm-2026-12-07",
+  "lane_folder": "exploratory/wave36_A_nongeometric_string_islands_misaligned_susy_sm",
+  "artifacts_folder": "artifacts/wave36-A-nongeometric-string-islands-misaligned-susy-sm-2026-12-07",
+  "base_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "quarantined_commits_must_not_be_ancestors": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "compute_policy": {
+    "execution_mode": "single_threaded_local_cpu_only",
+    "remote_cloud_spend_usd": "$0",
+    "tracked_cloud_runs": 0
+  },
+  "verdict_enum": [
+    "CONSTRUCTIVE_NONGEOMETRIC_ISLAND_CANDIDATE",
+    "HOLD_EXACT_OPEN_GAP",
+    "SCOPED_OBSTRUCTION_NONGEOMETRIC_ISLAND"
+  ],
+  "honesty_floor_required": {
+    "link1_status": "LINK1-CONDITIONAL",
+    "link1_full_pass": false,
+    "link3_full_pass": false,
+    "link4_day0_pass": false,
+    "gate5_credit": "OPEN",
+    "fabricated_proxy_spectrum_used": false,
+    "paper1_paper2_regulators_equated": false,
+    "refuted_w26_1_ab0ae252_cited": false
+  },
+  "pinned_wave25_link1_files": {
+    "A5_c3": {
+      "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json",
+      "sha256": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3"
+    },
+    "A5_c4": {
+      "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c4_results.json",
+      "sha256": "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0"
+    },
+    "A1c_e3": {
+      "path": "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json",
+      "sha256": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8"
+    },
+    "A2d_S4": {
+      "path": "exploratory/wave25_A2d_hh_flatspace_b4_corridor/results/stage_S4_ir_corridor.json",
+      "sha256": "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578"
+    },
+    "A3g_g2": {
+      "path": "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/results/g2_bmax_corridor.json",
+      "sha256": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e"
+    }
+  },
+  "primary_literature_arxiv_ids": [
+    "2607.15349",
+    "2602.07113",
+    "2406.00129",
+    "2406.00185",
+    "2611.25020",
+    "2611.37764",
+    "2501.17228",
+    "2407.09597",
+    "2206.09732",
+    "2303.04489",
+    "1710.09237",
+    "1701.06629",
+    "2512.20570",
+    "hep-th/9503055"
+  ],
+  "pre_registered_candidates": [
+    "C1a_typeII_abelian_v1zero",
+    "C1a_typeII_nonabelian_v1zero",
+    "C1b_het_quasicrystal_z5",
+    "C1b_het_rigid_z2z2",
+    "C1c_het_super_noscale_3gen",
+    "C1d_het_pointwise_v1zero",
+    "C1e_n4_sdual_islands",
+    "R1_discrete_torsion_z2z2",
+    "R2_z5_shift_wilson_scan",
+    "R3_dilaton_pert_np_modular",
+    "R4_hybrid_orientifold_dark_dim"
+  ],
+  "simultaneous_pass_thresholds": {
+    "n_geom_moduli_exact": 0,
+    "modular_invariance_max_rel_err": 1e-20,
+    "tachyon_free_required": true,
+    "level_matched_required": true,
+    "cc_v1_over_mp4_max": 1e-120,
+    "two_loop_v2_suppressed_required": true,
+    "sm_gauge_group_required": true,
+    "chiral_generations_exact": 3,
+    "no_light_exotics_required": true,
+    "qcd_asymptotically_free_required": true,
+    "g_s_max_exclusive": 1.0,
+    "dilaton_stabilized_min_required": true,
+    "lambda_min_strict_positive": true,
+    "fifth_force_and_kk_bounds_pass_required": true
+  },
+  "obstruction_codes": [
+    "DKV_TYPEII_CENTRAL_CHARGE_CHIRALITY_OBSTRUCTION",
+    "HET_POINTWISE_KILLING_SPINOR_NOGO",
+    "SURVIVING_GEOMETRIC_MODULUS_REQUIRED",
+    "RIGID_STRING_SCALE_V1_UNSUPPRESSED",
+    "NONZERO_NB_MINUS_NF_STRING_SCALE_CC",
+    "TWO_LOOP_V2_RESURGENCE_UNSUPPRESSED",
+    "NO_3GEN_CHIRAL_SM_OR_IR_FREE_QCD",
+    "NON_CHIRAL_SPECTRUM",
+    "ZERO_GAUGE_RANK_EXTENDED_SUSY",
+    "DISCRETE_TORSION_ORBIT_VANISHES",
+    "DINE_SEIBERG_DILATON_RUNAWAY_OR_MAX",
+    "STRONG_COUPLING_MODULAR_FIXED_POINT",
+    "LOOP_EXPANSION_BREAKDOWN_3LOOP_DS",
+    "DS_SADDLE_AND_FIFTH_FORCE_LIGHT_MODULI",
+    "TACHYON_WALL_AT_STRING_SCALE_RADIUS",
+    "UNCLOSED_IN_SCOPE_GAP"
+  ],
+  "verification_thresholds": {
+    "min_lean_theorems": 8,
+    "min_lean_mutations_killed": 8,
+    "lean_zero_imports_required": true,
+    "lean_zero_axioms_required": true,
+    "min_verdict_mutations_killed": 12,
+    "min_figures": 2,
+    "figure_dpi_exact": 300,
+    "figure_font_family_only": "Arial"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "schema_version": "w37b-design-gate-v1",
+  "track": "W37-B",
+  "title": "Lorentzian Form-Factor ASQG & Nonlocal Gravity + 48-Weyl SM",
+  "branch": "research/wave37-B-lorentzian-form-factor-asqg-nonlocal-gravity-sm-2026-12-07",
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "quarantined_commits": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "verdict_enum": [
+    "CONSTRUCTIVE_FORM_FACTOR_QG_CANDIDATE",
+    "HOLD_EXACT_OPEN_GAP",
+    "SCOPED_OBSTRUCTION_NONLOCAL_FORM_FACTOR_QG"
+  ],
+  "governance": {
+    "fabricated_proxy_spectrum_used": false,
+    "link1_global_verdict": "LINK1-CONDITIONAL",
+    "link1_full_pass": false,
+    "link3_full_pass": false,
+    "link4_day0_pass": false,
+    "gate5_credit": "OPEN",
+    "remote_cloud_spend_usd": 0,
+    "tracked_cloud_runs": 0,
+    "excluded_refuted_commits": [
+      "ab0ae252"
+    ],
+    "unaudited_candidate_tags": {
+      "2d7ad976": "W26-1R_UNAUDITED_CANDIDATE"
+    },
+    "single_threaded_cpu_only": true,
+    "distinct_paper1_paper2_regulators_preserved": true
+  },
+  "precision_and_verification_gates": {
+    "min_mpmath_dps": 80,
+    "independent_zero_local_import_crosscheck": true,
+    "lean_version": "4.36.0",
+    "lean_pure_init_only": true,
+    "min_lean_theorems": 10,
+    "min_lean_live_mutations_rejected": 8,
+    "min_figures_count": 2,
+    "figure_dpi": 300,
+    "figure_font_family": "Arial",
+    "figure_palette": "Okabe-Ito",
+    "strict_rfc8259_json": true
+  },
+  "pillars": {
+    "P1_lorentzian_form_factor_asqg_and_sm48_crucible": {
+      "description": "Independent high-precision reproduction of Knorr (2606.18343 Eqs. C5-C9, D1-D3, A1-A6) and Assant-Litim-Reichert (2606.19321 Secs. IV-VI, Eq. 79, Apps. B-C) pure-gravity Lorentzian graviton spectral functions, sum rules, and form factors, followed by coupling to the exact 48-Weyl SM (N_S=4, N_W=48, N_V=12, c_Weyl=73/30) via Callan-Symanzik matter spectral flow and fluctuation fRG backreaction.",
+      "primary_references": [
+        "arXiv:2606.18343v1",
+        "arXiv:2606.19321v1",
+        "arXiv:2606.13098v1",
+        "arXiv:2507.22169v1",
+        "arXiv:2507.17862v2",
+        "arXiv:2102.02217v3",
+        "arXiv:1710.04669v3",
+        "arXiv:1510.07018v2",
+        "arXiv:1311.2898v4"
+      ],
+      "benchmark_targets": {
+        "knorr_beta1_Ah_exact": "7/(20*pi)",
+        "knorr_beta_m1_Ah_exact": "29/(240*pi)",
+        "knorr_beta1_Ch_target": 0.2947,
+        "knorr_beta1_Ch_tol": 0.001,
+        "knorr_gstar_nominal": 0.5,
+        "alr_alpha1_beta1_ATT_exact": "61/(60*pi)",
+        "alr_alpha1_beta1_A0_exact": "-13/(12*pi)",
+        "alr_uv_eta_TT_ghost_crit_exact": "10/11",
+        "alr_onshell_gstar_exact": "380*pi/1017",
+        "sm48_c_weyl_exact": "73/30",
+        "sm48_ATT_matter_exact": "73/(30*pi)",
+        "sm48_N_S": 4,
+        "sm48_N_W": 48,
+        "sm48_N_V": 12
+      }
+    },
+    "P2_nonlocal_idg_causality_dispersion_unitarity": {
+      "description": "Audit of ghost-free entire-function nonlocal IDG (exponential exp((-z)^n) and asymptotically polynomial Kuzmin/Tomboulis Ein(p(z)), 2405.14056) under 1-loop 48-Weyl SM dressing (physical-sheet complex pole re-emergence), 2605.01413 exact acausal Godel-type vacuum solutions and conical convergence domain Theta=pi/(2n), complex-s exponential/double-exponential growth vs A5/A1c/W36-C/2410.21499 twice-subtracted dispersion relations, Shapiro time-delay causality (1803.08748), and 2-to-2 partial-wave unitarity (2610.29717, hep-ph/0404182).",
+      "primary_references": [
+        "arXiv:2405.14056v2",
+        "arXiv:2605.01413v2",
+        "arXiv:2306.09416v2",
+        "arXiv:2603.25709v2",
+        "arXiv:2211.05606v1",
+        "arXiv:2210.16072v1",
+        "arXiv:2111.12365v1",
+        "arXiv:1907.02903v1",
+        "arXiv:1803.08748v1",
+        "arXiv:2610.29717v1",
+        "arXiv:2410.21499v1",
+        "arXiv:1908.02416v2",
+        "arXiv:hep-ph/0404182v2"
+      ],
+      "benchmark_targets": {
+        "godel_vacuum_expH_formula": "1 - (9/8)*lambda",
+        "godel_omega2_formula": "zeta * Lambda_star^2 / 6",
+        "conical_half_angle_formula": "pi / (2*n)",
+        "sm48_han_willenbrock_N_exact": "292/3",
+        "sm48_tree_unitarity_Ecm_over_MPl_exact": "sqrt(15/73)"
+      }
+    },
+    "P3_nonlocal_yukawa_hypercharge_and_cc_vise": {
+      "description": "Extension of W31-AB's exact local unimodular f_y <= -551*G/(640*pi) < 0 theorem to momentum-dependent form factors F_C(p^2), F_R(p^2) (minimal-vertex threshold integral audit + 3-loop SM RG + non-minimal/NLO 2510.09572 & 2610.29717 conditional scope), plus quantitative cosmological constant vise testing 1407.2086 (zero-momentum tadpole E(0)=1 & WEP/Lambda_G<1 MeV obstruction) and AS UV fixed-point relevant-direction tuning against W35-C2 str[a_0]=-68 and EW (+54.67 dex) / QCD (+43.80 dex) latent heat.",
+      "primary_references": [
+        "arXiv:2610.29717v1",
+        "arXiv:2606.13098v1",
+        "arXiv:2510.09572v1",
+        "arXiv:1407.2086v1",
+        "arXiv:2405.08860v2",
+        "arXiv:1907.11173v1",
+        "arXiv:1307.3536v4"
+      ],
+      "benchmark_targets": {
+        "w31ab_local_fR_fy_ceiling_coeff_exact": "-551/(640*pi)",
+        "w35c2_str_a0_48_exact": -68,
+        "w35c2_str_a0_48_plus_grav_exact": -66,
+        "ew_tree_latent_heat_dex": 54.67,
+        "qcd_bag_latent_heat_dex": 43.8,
+        "moffat_1407_2086_pG_over_LambdaG": 16.49,
+        "moffat_1407_2086_LambdaG_MeV_upper": 1.0,
+        "microscope_wep_eta_bound": 1.5e-15
+      }
+    },
+    "P4_wave25_link1_floor_crosscheck_and_lean": {
+      "description": "Live SHA-256 and exact Fraction replay of all 5 pinned audited Wave 25 files on origin/main (1dcaa9a6), AST-verified zero-local-import cross-checker, and Pure-Init Lean 4.36.0 formal certificate.",
+      "pinned_wave25_files": {
+        "A5_c3": {
+          "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json",
+          "sha256": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3"
+        },
+        "A5_c4": {
+          "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c4_results.json",
+          "sha256": "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0"
+        },
+        "A1c_e3": {
+          "path": "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json",
+          "sha256": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8"
+        },
+        "A2d_s4": {
+          "path": "exploratory/wave25_A2d_hh_flatspace_b4_corridor/results/stage_S4_ir_corridor.json",
+          "sha256": "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578"
+        },
+        "A3g_g2": {
+          "path": "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/results/g2_bmax_corridor.json",
+          "sha256": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e"
+        }
+      }
+    }
+  }
+}

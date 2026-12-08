@@ -1,0 +1,125 @@
+{
+  "all_mutations_rejected": true,
+  "axiom_audit": {
+    "W36A.aflp_2407_09597_massless_dof_counts": [],
+    "W36A.btv_2406_00185_beta_functions_exact": [],
+    "W36A.btv_2406_00185_massless_dof_and_anomaly": [],
+    "W36A.dine_seiberg_three_loop_breakdown": [
+      "propext"
+    ],
+    "W36A.dine_seiberg_two_loop_curvature_and_ads": [
+      "propext"
+    ],
+    "W36A.dkv_quark_doublet_exceeds_half": [],
+    "W36A.dkv_ramond_vacuum_excess_strict_pos": [
+      "propext"
+    ],
+    "W36A.dkv_sm_central_charge_exceeds_nine": [
+      "propext"
+    ],
+    "W36A.dkv_without_u1_only_two_pairs": [
+      "propext"
+    ],
+    "W36A.heterotic_s3_single_chirality_no_local_susy": [],
+    "W36A.heterotic_z2xz2_single_chirality_no_local_susy": [],
+    "W36A.sduality_fricke_strong_coupling_floor": [],
+    "W36A.single_instanton_breakdown_threshold": [
+      "propext"
+    ],
+    "W36A.wave25_link1_exact_rational_anchors": []
+  },
+  "certificate_relpath": "exploratory/wave36_A_nongeometric_string_islands_misaligned_susy_sm/lean/W36A_Cert.lean",
+  "certificate_sha256": "3882cc3e4d821171ffa493322540b35a4aad2a9fa778b4806a6565fce5f2d8c7",
+  "compile_returncode": 0,
+  "external_imports_count": 0,
+  "forbidden_token_counts": {
+    "Classical.choice": 0,
+    "admit": 0,
+    "axiom_decl": 0,
+    "native_decide": 0,
+    "sorry": 0,
+    "unsafe": 0
+  },
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mutation_results": [
+    {
+      "error_excerpt": ": Type mismatch",
+      "mutation_id": "M01_dkv_flip_central_charge_bound",
+      "rejected_by_lean": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": ": Application type mismatch: The argument",
+      "mutation_id": "M02_dkv_false_third_pair_k2_eq_3",
+      "rejected_by_lean": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": ": Tactic `decide` proved that the proposition",
+      "mutation_id": "M03_dkv_quark_doublet_below_half",
+      "rejected_by_lean": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": ": Type mismatch",
+      "mutation_id": "M04_dkv_ramond_excess_flipped",
+      "rejected_by_lean": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": ": Tactic `decide` proved that the proposition",
+      "mutation_id": "M05_het_z2xz2_claim_false_counterexample",
+      "rejected_by_lean": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": ": Tactic `decide` proved that the proposition",
+      "mutation_id": "M06_het_s3_claim_survivor_exists",
+      "rejected_by_lean": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": ": Tactic `decide` proved that the proposition",
+      "mutation_id": "M07_btv_wrong_nb_minus_nf",
+      "rejected_by_lean": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": ": Tactic `decide` proved that the proposition",
+      "mutation_id": "M08_btv_claim_su3_asymptotically_free",
+      "rejected_by_lean": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": ": Tactic `decide` proved that the proposition",
+      "mutation_id": "M09_aflp_wrong_ell3_count",
+      "rejected_by_lean": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": ": unsolved goals",
+      "mutation_id": "M10_dine_seiberg_2loop_positive_curv",
+      "rejected_by_lean": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": ": Application type mismatch: The argument",
+      "mutation_id": "M11_dine_seiberg_3loop_tighten_false_bound",
+      "rejected_by_lean": true,
+      "returncode": 1
+    },
+    {
+      "error_excerpt": ": Tactic `decide` proved that the proposition",
+      "mutation_id": "M12_link1_corrupt_m_sec_ratio",
+      "rejected_by_lean": true,
+      "returncode": 1
+    }
+  ],
+  "mutations_rejected": 12,
+  "mutations_tested": 12,
+  "theorems_count": 14,
+  "theorems_empty_axiom_set_count": 8,
+  "theorems_propext_only_count": 6,
+  "warnings_count": 0,
+  "zero_classical_choice_and_zero_user_axioms": true
+}

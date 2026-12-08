@@ -1,0 +1,34 @@
+{
+  "track": "W36-B",
+  "baseline": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "quarantine": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "fixed": {
+    "link1_status": "LINK1-CONDITIONAL",
+    "link1_full_pass": false,
+    "link3_full_pass": false,
+    "link4_day0_pass": false,
+    "gate5_credit": "OPEN",
+    "fabricated_proxy_spectrum_used": false,
+    "remote_cloud_spend_usd": 0,
+    "tracked_cloud_runs": 0
+  },
+  "obstruction_scope": "Exact finite Hermitian covariant realization and undeformed equal-grade self-adjoint chiral blocks. Limits, nonexact cutoffs and mechanisms outside these hypotheses require separate audits.",
+  "evidence": {
+    "pins_verified": "All five pinned Wave 25 files match and their reported numerical relations replay exactly.",
+    "finite_covariance_obstruction": "Prove absence of a nontrivial exact finite positive-inner-product representation and identify the cutoff defect.",
+    "balanced_chirality_obstruction": "Prove equal chiral nullities for the ordinary finite block and verify explicit matrix controls.",
+    "physical_covariant_exchange": "On-shell Lorentzian reduced Green function, spin-2 pole and residue, higher-spin separation, PPN, tensor-wave propagation, lensing and curvature.",
+    "physical_one_loop_matching": "Common compactification and stable saddle with Einstein normalization, curvature-squared form factors, broken multiplet thresholds, vacuum response and acceleration.",
+    "physical_chiral_sm": "Three protected generations, physical mirror decoupling, hypercharge, extra gauge boson and exotic decoupling, and viable scales on the same saddle."
+  },
+  "precedence": [
+    "HOLD_EXACT_OPEN_GAP if pins fail, required keys are missing, or evidence conflicts.",
+    "CONSTRUCTIVE_IKKT_TOE_CANDIDATE if every physical target is verified and no scoped obstruction applies to the tested construction.",
+    "SCOPED_OBSTRUCTION_IKKT_MATRIX_GRAVITY if both exact obstructions are verified and their corresponding physical targets are absent.",
+    "HOLD_EXACT_OPEN_GAP otherwise."
+  ]
+}

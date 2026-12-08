@@ -1,0 +1,87 @@
+{
+  "all_mutations_rejected": true,
+  "axiom_audit": {
+    "classical_choice_used": false,
+    "clean_pure_init_kernel": true,
+    "native_decide_used": false,
+    "sorry_ax_used": false
+  },
+  "certificate_file": "exploratory/wave38_A_cdt_causal_spinfoam_4d_qg_chiral_sm/lean/Wave38ACdtSpinfoamCert.lean",
+  "compile_ok": true,
+  "external_imports_count": 0,
+  "forbidden_hits": [],
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mutations": [
+    {
+      "id": "M01_cdt_delta0_omega0_wrong_factor",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M02_cdt_2408_wrong_eh_ratio",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M03_cdt_uv_eta_t_false_margin",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M04_cdt_spectral_dim_uv_wrong_bracket",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M05_spinfoam_wrong_noncausal_count",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M06_spinfoam_cocausal_wrong_triangle_parity",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M07_spinfoam_zero_five_closure_false_zero",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M08_melon_wrong_rank_drop",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M09_nielsen_ninomiya_nonzero_chirality",
+      "rejected": true,
+      "returncode": 1
+    },
+    {
+      "id": "M10_sm48_wrong_str_a0",
+      "rejected": true,
+      "returncode": 1
+    }
+  ],
+  "mutations_rejected": 10,
+  "mutations_total": 10,
+  "pure_init_only": true,
+  "schema_version": "w38a-lean-verify-v1",
+  "theorem_count": 12,
+  "theorems": [
+    "cdt_minisuperspace_delta0_omega0_identity",
+    "cdt_2408_eq23_vs_eh_exact_ratio",
+    "cdt_2408_uv_scaling_boundary",
+    "cdt_spectral_dim_monotonic_and_uv_bracket",
+    "spinfoam_4simplex_wedge_partition_1024",
+    "spinfoam_causal_vs_cocausal_triangle_parity",
+    "spinfoam_causal_cocausal_disjoint",
+    "spinfoam_zero_five_timelike_closure_impossible",
+    "spinfoam_melon_degenerate_rank_drop_and_power",
+    "nielsen_ninomiya_3d_and_4d_net_chirality_zero",
+    "sm48_invariants_and_w34b_boost_constants",
+    "wave25_link1_exact_hierarchy_and_w35c2_gate"
+  ],
+  "track": "W38-A",
+  "warnings_count": 0
+}
