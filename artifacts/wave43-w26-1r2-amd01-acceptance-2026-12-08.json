@@ -1,0 +1,14 @@
+{
+  "accepted_at_utc": "2026-12-08T05:30:00Z",
+  "accepted_by": "ricfulop",
+  "accepted_verdict": "PATCH_VERIFIED",
+  "amendment_id": "AMD-01",
+  "amendment_source": "exploratory/wave43_w26_1r2_uv_gate_patch/results/amendment_01.json",
+  "authorization_ref": "msg_4cd4a4cb",
+  "bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+  "frozen_verdict": "PATCH_REFUTED",
+  "lane_commit": "ef784e0c2f2ec925f3c2278d28dfe46444963478",
+  "lane_freeze_commit": "496f85048193554020f7c21d2d8d6ac7bda0a798",
+  "rationale": "All 237/237 X26-1 and X26-1R replay cases plus 40,606 fuzz cases pass with AST-identical math path. Mutant M3_plain_repr is caught by frozen boundary row X4_direct_oversize_units; X26-1R's probe missed M3 only because the new fail-closed wrapper safely intercepted the ValueError. Lane files and manifest remain unmodified.",
+  "status": "ACCEPTED"
+}
