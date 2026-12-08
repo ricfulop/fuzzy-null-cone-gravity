@@ -1,0 +1,23 @@
+{
+  "baseline": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "verdicts": [
+    "N6_PRIMAL_FEASIBLE_CONTINUUM_CERTIFIED",
+    "HIGHER_SPIN_FORCED_DUAL_CERTIFIED",
+    "HOLD_EXACT_OPEN_GAP"
+  ],
+  "common": ["physical_4d_ir_safe_operator", "physical_sm_helicity_channels", "crossing_and_light_cuts", "continuum_ir_and_spin_control", "no_proxy_spectrum"],
+  "primal": ["explicit_finite_spin_amplitude", "nonlinear_unitarity_all_channels", "inelastic_completion", "dispersive_positivity", "monotone_grid_and_degree_convergence"],
+  "dual": ["exact_strict_separation", "precision_at_least_80_digits_or_rational", "valid_on_full_physical_cone", "uniform_over_all_finite_spin_caps", "excludes_finite_uv_particle_spin_without_identifying_it_with_orbital_J"],
+  "restricted_certificates_never_promote": true,
+  "conflicting_complete_evidence_returns_hold": true,
+  "J_max": [0, 2, 4, 8, 16, 32, 64],
+  "include_unbounded_J": true,
+  "moment_audit_spins": [0, 200],
+  "energy_nodes": [8, 16, 32],
+  "polynomial_degrees": [4, 8, 16],
+  "arb_precision_bits": 384,
+  "lean_mutations_minimum": 6,
+  "link3_full_pass_claimed": false,
+  "link4_day0_pass_claimed": false,
+  "gate5_credit": "OPEN"
+}
