@@ -1,0 +1,1725 @@
+{
+  "schema_version": "wave31_ab_pillar1_v1",
+  "summary": {
+    "total_cells": 19,
+    "audited_cell_count": 11,
+    "novel_and_w30_cell_count": 8,
+    "audited_unsat_count_mode0": 11,
+    "audited_unsat_count_mode1": 11,
+    "audited_flipped_by_cc_sequestering": 0,
+    "novel_sat_cells_mode0": [
+      "N1_non_anticanonical_high_tadpole_Ftheory_CY4",
+      "N2_nontoric_noncomponentwise_IIB_KKLT",
+      "N3_non_TCS_low_b3_codim7_G2",
+      "N4b_W30D_nonminimal_dark_dim",
+      "N6_nonLagrangian_4D_continuum_UV"
+    ],
+    "novel_sat_cells_mode1": [
+      "N1_non_anticanonical_high_tadpole_Ftheory_CY4",
+      "N2_nontoric_noncomponentwise_IIB_KKLT",
+      "N3_non_TCS_low_b3_codim7_G2",
+      "N4b_W30D_nonminimal_dark_dim",
+      "N6_nonLagrangian_4D_continuum_UV"
+    ],
+    "novel_unsat_cells_mode1": [
+      "N4a_W30D_minimal_flat_5um",
+      "N5a_asymptotic_rolling_quintessence_Strong_dS",
+      "N5b_W30Q_string_quintessence_TCC"
+    ],
+    "milp_z3_agreement_all": true,
+    "non_cc_mus_verified_all_audited": true,
+    "mode1_novel_sat_all_have_open_gaps": true,
+    "mode1_constructed_survivor_count": 0,
+    "constructed_survivor_all_gates_closed": false,
+    "key_finding": "Relaxing ALL cosmological-constant, de Sitter uplift, and rolling-DE constraints (Mode 1) rescues ZERO of 11 audited string cells (A1-A11 remain 11/11 UNSAT in both Z3 MARCO and HiGHS MILP due to irreducible non-CC cores) and rescues ZERO of the W30-D minimal flat 5 um or W30-Q rolling-quintessence obstructions; all 5 Mode-1 SAT novel islands (N1, N2, N3, N4b, N6) remain HOLD_EXACT_OPEN_GAP."
+  },
+  "w29g_cy4_master_non_cc_deficits": [
+    {
+      "model": "CQSV22_Whitney_(11,491)",
+      "h31": 13288,
+      "Q_O_quot": 3332,
+      "margin_alpha_1_3": -1097.333333,
+      "exact_num": -3292,
+      "exact_den": 3
+    },
+    {
+      "model": "BBGL20_CP3_CY4",
+      "h31": 3878,
+      "Q_O_quot": 972,
+      "margin_alpha_1_3": -320.666667,
+      "exact_num": -962,
+      "exact_den": 3
+    },
+    {
+      "model": "TW15_M_max",
+      "h31": 303148,
+      "Q_O_quot": 75852,
+      "margin_alpha_1_3": -25197.333333,
+      "exact_num": -75592,
+      "exact_den": 3
+    },
+    {
+      "model": "CQV20_Whitney_(2,132)",
+      "h31": 617,
+      "Q_O_quot": 146,
+      "margin_alpha_1_3": -59.666667,
+      "exact_num": -179,
+      "exact_den": 3
+    }
+  ],
+  "cells": [
+    {
+      "cell_id": "A1_metastable_small_h11_KKLT",
+      "is_audited_cell": true,
+      "modes": {
+        "mode0_unsequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 7,
+          "relaxed_cc_clauses": [],
+          "marco_iterations": 5,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+              "SCOPE_A1_SMALL_H11_KKLT"
+            ],
+            [
+              "C3_A_BDGL_CONIFOLD_STABILITY",
+              "C3_A_CMW_THROAT_CONDENSATE_FLOOR",
+              "SCOPE_A1_SMALL_H11_KKLT"
+            ]
+          ],
+          "mus_count": 2,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+              "C3_A_BDGL_CONIFOLD_STABILITY"
+            ],
+            [
+              "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+              "C3_A_CMW_THROAT_CONDENSATE_FLOOR"
+            ],
+            [
+              "SCOPE_A1_SMALL_H11_KKLT"
+            ]
+          ],
+          "mcs_count": 3,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 2,
+          "physics_mcs_count": 2
+        },
+        "mode1_cc_sequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 4,
+          "relaxed_cc_clauses": [
+            "C3_A_BDGL_CONIFOLD_STABILITY",
+            "C3_A_CMW_THROAT_CONDENSATE_FLOOR",
+            "C3_A_LAMBDA_OBS_DISCRETUUM_TUNING"
+          ],
+          "marco_iterations": 3,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+              "SCOPE_A1_SMALL_H11_KKLT"
+            ]
+          ],
+          "mus_count": 1,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR"
+            ],
+            [
+              "SCOPE_A1_SMALL_H11_KKLT"
+            ]
+          ],
+          "mcs_count": 2,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 1,
+          "physics_mcs_count": 1,
+          "non_cc_mus_verified": true
+        }
+      },
+      "ablation_delta": {
+        "mode0_status": "UNSAT",
+        "mode1_status": "UNSAT",
+        "flipped_by_cc_sequestering": false,
+        "mus_count_mode0": 2,
+        "mus_count_mode1": 1,
+        "cc_muses_removed": 1
+      }
+    },
+    {
+      "cell_id": "A2_metastable_KS_PFV_KKLT_large_h11",
+      "is_audited_cell": true,
+      "modes": {
+        "mode0_unsequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 7,
+          "relaxed_cc_clauses": [],
+          "marco_iterations": 7,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C1_D3_M2_INTEGRALITY",
+              "SCOPE_A2_KS_PFV_KKLT"
+            ],
+            [
+              "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+              "SCOPE_A2_KS_PFV_KKLT"
+            ],
+            [
+              "C2_ALPHA_PRIME_AND_ED3_CONTROL",
+              "SCOPE_A2_KS_PFV_KKLT"
+            ],
+            [
+              "C3_A_BDGL_CONIFOLD_STABILITY",
+              "SCOPE_A2_KS_PFV_KKLT"
+            ],
+            [
+              "C3_A_LAMBDA_OBS_DISCRETUUM_TUNING",
+              "SCOPE_A2_KS_PFV_KKLT"
+            ]
+          ],
+          "mus_count": 5,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C1_D3_M2_INTEGRALITY",
+              "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+              "C2_ALPHA_PRIME_AND_ED3_CONTROL",
+              "C3_A_BDGL_CONIFOLD_STABILITY",
+              "C3_A_LAMBDA_OBS_DISCRETUUM_TUNING"
+            ],
+            [
+              "SCOPE_A2_KS_PFV_KKLT"
+            ]
+          ],
+          "mcs_count": 2,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 5,
+          "physics_mcs_count": 1
+        },
+        "mode1_cc_sequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 5,
+          "relaxed_cc_clauses": [
+            "C3_A_BDGL_CONIFOLD_STABILITY",
+            "C3_A_LAMBDA_OBS_DISCRETUUM_TUNING"
+          ],
+          "marco_iterations": 5,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C1_D3_M2_INTEGRALITY",
+              "SCOPE_A2_KS_PFV_KKLT"
+            ],
+            [
+              "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+              "SCOPE_A2_KS_PFV_KKLT"
+            ],
+            [
+              "C2_ALPHA_PRIME_AND_ED3_CONTROL",
+              "SCOPE_A2_KS_PFV_KKLT"
+            ]
+          ],
+          "mus_count": 3,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C1_D3_M2_INTEGRALITY",
+              "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+              "C2_ALPHA_PRIME_AND_ED3_CONTROL"
+            ],
+            [
+              "SCOPE_A2_KS_PFV_KKLT"
+            ]
+          ],
+          "mcs_count": 2,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 3,
+          "physics_mcs_count": 1,
+          "non_cc_mus_verified": true
+        }
+      },
+      "ablation_delta": {
+        "mode0_status": "UNSAT",
+        "mode1_status": "UNSAT",
+        "flipped_by_cc_sequestering": false,
+        "mus_count_mode0": 5,
+        "mus_count_mode1": 3,
+        "cc_muses_removed": 2
+      }
+    },
+    {
+      "cell_id": "A3_metastable_LVS_low_h11",
+      "is_audited_cell": true,
+      "modes": {
+        "mode0_unsequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 6,
+          "relaxed_cc_clauses": [],
+          "marco_iterations": 6,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+              "SCOPE_A3_LVS_LOW_H11"
+            ],
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "SCOPE_A3_LVS_LOW_H11"
+            ],
+            [
+              "C3_A_GHSV_LVS_DS_TADPOLE_167P84",
+              "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+              "SCOPE_A3_LVS_LOW_H11"
+            ]
+          ],
+          "mus_count": 3,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "C3_A_GHSV_LVS_DS_TADPOLE_167P84"
+            ],
+            [
+              "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "C4_EXACT_3GEN_ZERO_EXOTICS_MZ"
+            ],
+            [
+              "SCOPE_A3_LVS_LOW_H11"
+            ]
+          ],
+          "mcs_count": 3,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 3,
+          "physics_mcs_count": 2
+        },
+        "mode1_cc_sequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 5,
+          "relaxed_cc_clauses": [
+            "C3_A_GHSV_LVS_DS_TADPOLE_167P84"
+          ],
+          "marco_iterations": 4,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+              "SCOPE_A3_LVS_LOW_H11"
+            ],
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "SCOPE_A3_LVS_LOW_H11"
+            ]
+          ],
+          "mus_count": 2,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN"
+            ],
+            [
+              "SCOPE_A3_LVS_LOW_H11"
+            ]
+          ],
+          "mcs_count": 2,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 2,
+          "physics_mcs_count": 1,
+          "non_cc_mus_verified": true
+        }
+      },
+      "ablation_delta": {
+        "mode0_status": "UNSAT",
+        "mode1_status": "UNSAT",
+        "flipped_by_cc_sequestering": false,
+        "mus_count_mode0": 3,
+        "mus_count_mode1": 2,
+        "cc_muses_removed": 1
+      }
+    },
+    {
+      "cell_id": "A4_metastable_LVS_med_h11_Goldilocks",
+      "is_audited_cell": true,
+      "modes": {
+        "mode0_unsequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 7,
+          "relaxed_cc_clauses": [],
+          "marco_iterations": 7,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+              "SCOPE_A4_LVS_MED_H11"
+            ],
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "SCOPE_A4_LVS_MED_H11"
+            ],
+            [
+              "C3_A_GHSV_LVS_DS_TADPOLE_167P84",
+              "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+              "SCOPE_A4_LVS_MED_H11"
+            ],
+            [
+              "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+              "SCOPE_A4_LVS_MED_H11"
+            ]
+          ],
+          "mus_count": 4,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "C3_A_GHSV_LVS_DS_TADPOLE_167P84",
+              "C4_MULTI_AXION_HYDRA_DNEFF_0P17"
+            ],
+            [
+              "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+              "C4_MULTI_AXION_HYDRA_DNEFF_0P17"
+            ],
+            [
+              "SCOPE_A4_LVS_MED_H11"
+            ]
+          ],
+          "mcs_count": 3,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 4,
+          "physics_mcs_count": 2
+        },
+        "mode1_cc_sequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 6,
+          "relaxed_cc_clauses": [
+            "C3_A_GHSV_LVS_DS_TADPOLE_167P84"
+          ],
+          "marco_iterations": 5,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+              "SCOPE_A4_LVS_MED_H11"
+            ],
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "SCOPE_A4_LVS_MED_H11"
+            ],
+            [
+              "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+              "SCOPE_A4_LVS_MED_H11"
+            ]
+          ],
+          "mus_count": 3,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C1_IIB_H11_MINUS_BMP07_DP8_FLOOR",
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "C4_MULTI_AXION_HYDRA_DNEFF_0P17"
+            ],
+            [
+              "SCOPE_A4_LVS_MED_H11"
+            ]
+          ],
+          "mcs_count": 2,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 3,
+          "physics_mcs_count": 1,
+          "non_cc_mus_verified": true
+        }
+      },
+      "ablation_delta": {
+        "mode0_status": "UNSAT",
+        "mode1_status": "UNSAT",
+        "flipped_by_cc_sequestering": false,
+        "mus_count_mode0": 4,
+        "mus_count_mode1": 3,
+        "cc_muses_removed": 1
+      }
+    },
+    {
+      "cell_id": "A5_anticanonical_F11_NHC_Ftheory",
+      "is_audited_cell": true,
+      "modes": {
+        "mode0_unsequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 6,
+          "relaxed_cc_clauses": [],
+          "marco_iterations": 7,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C1_F11_MOD5_MOD79_GLUE"
+            ],
+            [
+              "C1_KODAIRA_MINIMALITY_4612",
+              "SCOPE_A5_ANTICANONICAL_F11"
+            ],
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "SCOPE_A5_ANTICANONICAL_F11"
+            ],
+            [
+              "C3_A_BDGL_CONIFOLD_STABILITY",
+              "C3_A_CMW_THROAT_CONDENSATE_FLOOR",
+              "SCOPE_A5_ANTICANONICAL_F11"
+            ]
+          ],
+          "mus_count": 4,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C1_F11_MOD5_MOD79_GLUE",
+              "C1_KODAIRA_MINIMALITY_4612",
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "C3_A_BDGL_CONIFOLD_STABILITY"
+            ],
+            [
+              "C1_F11_MOD5_MOD79_GLUE",
+              "C1_KODAIRA_MINIMALITY_4612",
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "C3_A_CMW_THROAT_CONDENSATE_FLOOR"
+            ],
+            [
+              "C1_F11_MOD5_MOD79_GLUE",
+              "SCOPE_A5_ANTICANONICAL_F11"
+            ]
+          ],
+          "mcs_count": 3,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 4,
+          "physics_mcs_count": 2
+        },
+        "mode1_cc_sequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 4,
+          "relaxed_cc_clauses": [
+            "C3_A_BDGL_CONIFOLD_STABILITY",
+            "C3_A_CMW_THROAT_CONDENSATE_FLOOR"
+          ],
+          "marco_iterations": 5,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C1_F11_MOD5_MOD79_GLUE"
+            ],
+            [
+              "C1_KODAIRA_MINIMALITY_4612",
+              "SCOPE_A5_ANTICANONICAL_F11"
+            ],
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "SCOPE_A5_ANTICANONICAL_F11"
+            ]
+          ],
+          "mus_count": 3,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C1_F11_MOD5_MOD79_GLUE",
+              "C1_KODAIRA_MINIMALITY_4612",
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN"
+            ],
+            [
+              "C1_F11_MOD5_MOD79_GLUE",
+              "SCOPE_A5_ANTICANONICAL_F11"
+            ]
+          ],
+          "mcs_count": 2,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 3,
+          "physics_mcs_count": 1,
+          "non_cc_mus_verified": true
+        }
+      },
+      "ablation_delta": {
+        "mode0_status": "UNSAT",
+        "mode1_status": "UNSAT",
+        "flipped_by_cc_sequestering": false,
+        "mus_count_mode0": 4,
+        "mus_count_mode1": 3,
+        "cc_muses_removed": 1
+      }
+    },
+    {
+      "cell_id": "A6_nontoric_C1b_Z2_Ftheory",
+      "is_audited_cell": true,
+      "modes": {
+        "mode0_unsequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 4,
+          "relaxed_cc_clauses": [],
+          "marco_iterations": 5,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C1_C1B_M2_TADPOLE_182",
+              "SCOPE_A6_NONTORIC_C1B"
+            ],
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "SCOPE_A6_NONTORIC_C1B"
+            ],
+            [
+              "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+              "SCOPE_A6_NONTORIC_C1B"
+            ]
+          ],
+          "mus_count": 3,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C1_C1B_M2_TADPOLE_182",
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "C4_EXACT_3GEN_ZERO_EXOTICS_MZ"
+            ],
+            [
+              "SCOPE_A6_NONTORIC_C1B"
+            ]
+          ],
+          "mcs_count": 2,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 3,
+          "physics_mcs_count": 1
+        },
+        "mode1_cc_sequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 4,
+          "relaxed_cc_clauses": [],
+          "marco_iterations": 5,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C1_C1B_M2_TADPOLE_182",
+              "SCOPE_A6_NONTORIC_C1B"
+            ],
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "SCOPE_A6_NONTORIC_C1B"
+            ],
+            [
+              "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+              "SCOPE_A6_NONTORIC_C1B"
+            ]
+          ],
+          "mus_count": 3,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C1_C1B_M2_TADPOLE_182",
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "C4_EXACT_3GEN_ZERO_EXOTICS_MZ"
+            ],
+            [
+              "SCOPE_A6_NONTORIC_C1B"
+            ]
+          ],
+          "mcs_count": 2,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 3,
+          "physics_mcs_count": 1,
+          "non_cc_mus_verified": true
+        }
+      },
+      "ablation_delta": {
+        "mode0_status": "UNSAT",
+        "mode1_status": "UNSAT",
+        "flipped_by_cc_sequestering": false,
+        "mus_count_mode0": 3,
+        "mus_count_mode1": 3,
+        "cc_muses_removed": 0
+      }
+    },
+    {
+      "cell_id": "A7_TCS_ETCS_Joyce_G2",
+      "is_audited_cell": true,
+      "modes": {
+        "mode0_unsequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 7,
+          "relaxed_cc_clauses": [],
+          "marco_iterations": 8,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C1_G2_CODIM7_CHIRALITY",
+              "SCOPE_A7_SMOOTH_G2"
+            ],
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "SCOPE_A7_SMOOTH_G2"
+            ],
+            [
+              "C3_A_W28A_G2_ZERO_CC_MESON_BOUND",
+              "SCOPE_A7_SMOOTH_G2"
+            ],
+            [
+              "C4_DARK_MATTER_RELIC_AND_ID",
+              "SCOPE_A7_SMOOTH_G2"
+            ],
+            [
+              "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+              "SCOPE_A7_SMOOTH_G2"
+            ],
+            [
+              "C4_PROTON_DECAY_SK_HK",
+              "SCOPE_A7_SMOOTH_G2"
+            ]
+          ],
+          "mus_count": 6,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C1_G2_CODIM7_CHIRALITY",
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "C3_A_W28A_G2_ZERO_CC_MESON_BOUND",
+              "C4_DARK_MATTER_RELIC_AND_ID",
+              "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+              "C4_PROTON_DECAY_SK_HK"
+            ],
+            [
+              "SCOPE_A7_SMOOTH_G2"
+            ]
+          ],
+          "mcs_count": 2,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 6,
+          "physics_mcs_count": 1
+        },
+        "mode1_cc_sequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 6,
+          "relaxed_cc_clauses": [
+            "C3_A_W28A_G2_ZERO_CC_MESON_BOUND"
+          ],
+          "marco_iterations": 7,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C1_G2_CODIM7_CHIRALITY",
+              "SCOPE_A7_SMOOTH_G2"
+            ],
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "SCOPE_A7_SMOOTH_G2"
+            ],
+            [
+              "C4_DARK_MATTER_RELIC_AND_ID",
+              "SCOPE_A7_SMOOTH_G2"
+            ],
+            [
+              "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+              "SCOPE_A7_SMOOTH_G2"
+            ],
+            [
+              "C4_PROTON_DECAY_SK_HK",
+              "SCOPE_A7_SMOOTH_G2"
+            ]
+          ],
+          "mus_count": 5,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C1_G2_CODIM7_CHIRALITY",
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "C4_DARK_MATTER_RELIC_AND_ID",
+              "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+              "C4_PROTON_DECAY_SK_HK"
+            ],
+            [
+              "SCOPE_A7_SMOOTH_G2"
+            ]
+          ],
+          "mcs_count": 2,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 5,
+          "physics_mcs_count": 1,
+          "non_cc_mus_verified": true
+        }
+      },
+      "ablation_delta": {
+        "mode0_status": "UNSAT",
+        "mode1_status": "UNSAT",
+        "flipped_by_cc_sequestering": false,
+        "mus_count_mode0": 6,
+        "mus_count_mode1": 5,
+        "cc_muses_removed": 1
+      }
+    },
+    {
+      "cell_id": "A8_heterotic_CICY_and_asym_orbifold",
+      "is_audited_cell": true,
+      "modes": {
+        "mode0_unsequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 3,
+          "relaxed_cc_clauses": [],
+          "marco_iterations": 3,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "SCOPE_A8_HETEROTIC_CICY_ASYM"
+            ]
+          ],
+          "mus_count": 1,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN"
+            ],
+            [
+              "SCOPE_A8_HETEROTIC_CICY_ASYM"
+            ]
+          ],
+          "mcs_count": 2,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 1,
+          "physics_mcs_count": 1
+        },
+        "mode1_cc_sequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 3,
+          "relaxed_cc_clauses": [],
+          "marco_iterations": 3,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "SCOPE_A8_HETEROTIC_CICY_ASYM"
+            ]
+          ],
+          "mus_count": 1,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN"
+            ],
+            [
+              "SCOPE_A8_HETEROTIC_CICY_ASYM"
+            ]
+          ],
+          "mcs_count": 2,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 1,
+          "physics_mcs_count": 1,
+          "non_cc_mus_verified": true
+        }
+      },
+      "ablation_delta": {
+        "mode0_status": "UNSAT",
+        "mode1_status": "UNSAT",
+        "flipped_by_cc_sequestering": false,
+        "mus_count_mode0": 1,
+        "mus_count_mode1": 1,
+        "cc_muses_removed": 0
+      }
+    },
+    {
+      "cell_id": "A9_massive_IIA_DGKT_Iwasawa",
+      "is_audited_cell": true,
+      "modes": {
+        "mode0_unsequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 3,
+          "relaxed_cc_clauses": [],
+          "marco_iterations": 3,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "SCOPE_A9_MASSIVE_IIA_DGKT"
+            ]
+          ],
+          "mus_count": 1,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN"
+            ],
+            [
+              "SCOPE_A9_MASSIVE_IIA_DGKT"
+            ]
+          ],
+          "mcs_count": 2,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 1,
+          "physics_mcs_count": 1
+        },
+        "mode1_cc_sequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 3,
+          "relaxed_cc_clauses": [],
+          "marco_iterations": 3,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "SCOPE_A9_MASSIVE_IIA_DGKT"
+            ]
+          ],
+          "mus_count": 1,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN"
+            ],
+            [
+              "SCOPE_A9_MASSIVE_IIA_DGKT"
+            ]
+          ],
+          "mcs_count": 2,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 1,
+          "physics_mcs_count": 1,
+          "non_cc_mus_verified": true
+        }
+      },
+      "ablation_delta": {
+        "mode0_status": "UNSAT",
+        "mode1_status": "UNSAT",
+        "flipped_by_cc_sequestering": false,
+        "mus_count_mode0": 1,
+        "mus_count_mode1": 1,
+        "cc_muses_removed": 0
+      }
+    },
+    {
+      "cell_id": "A10_W29G_global_whitney_cy4",
+      "is_audited_cell": true,
+      "modes": {
+        "mode0_unsequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 3,
+          "relaxed_cc_clauses": [],
+          "marco_iterations": 4,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C1_CY4_MASTER_TADPOLE_TC",
+              "SCOPE_A10_W29G_WHITNEY_CY4"
+            ],
+            [
+              "C3_A_W29G_DS_THROAT_AND_CMP_413GEV",
+              "SCOPE_A10_W29G_WHITNEY_CY4"
+            ]
+          ],
+          "mus_count": 2,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C1_CY4_MASTER_TADPOLE_TC",
+              "C3_A_W29G_DS_THROAT_AND_CMP_413GEV"
+            ],
+            [
+              "SCOPE_A10_W29G_WHITNEY_CY4"
+            ]
+          ],
+          "mcs_count": 2,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 2,
+          "physics_mcs_count": 1
+        },
+        "mode1_cc_sequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 2,
+          "relaxed_cc_clauses": [
+            "C3_A_W29G_DS_THROAT_AND_CMP_413GEV"
+          ],
+          "marco_iterations": 3,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C1_CY4_MASTER_TADPOLE_TC",
+              "SCOPE_A10_W29G_WHITNEY_CY4"
+            ]
+          ],
+          "mus_count": 1,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C1_CY4_MASTER_TADPOLE_TC"
+            ],
+            [
+              "SCOPE_A10_W29G_WHITNEY_CY4"
+            ]
+          ],
+          "mcs_count": 2,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 1,
+          "physics_mcs_count": 1,
+          "non_cc_mus_verified": true
+        }
+      },
+      "ablation_delta": {
+        "mode0_status": "UNSAT",
+        "mode1_status": "UNSAT",
+        "flipped_by_cc_sequestering": false,
+        "mus_count_mode0": 2,
+        "mus_count_mode1": 1,
+        "cc_muses_removed": 1
+      }
+    },
+    {
+      "cell_id": "A11_W29NS_nonsusy_10d_strings",
+      "is_audited_cell": true,
+      "modes": {
+        "mode0_unsequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 6,
+          "relaxed_cc_clauses": [],
+          "marco_iterations": 8,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C2_W29NS_NO_RUNAWAY_OR_BF_TACHYON",
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "SCOPE_A11_W29NS_NONSUSY_10D"
+            ],
+            [
+              "C2_W29NS_NO_RUNAWAY_OR_BF_TACHYON",
+              "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+              "SCOPE_A11_W29NS_NONSUSY_10D"
+            ],
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+              "SCOPE_A11_W29NS_NONSUSY_10D"
+            ],
+            [
+              "C3_A_W29NS_2LOOP_CC_AND_CASIMIR_DS",
+              "SCOPE_A11_W29NS_NONSUSY_10D"
+            ],
+            [
+              "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+              "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+              "SCOPE_A11_W29NS_NONSUSY_10D"
+            ]
+          ],
+          "mus_count": 5,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C2_W29NS_NO_RUNAWAY_OR_BF_TACHYON",
+              "C3_A_W29NS_2LOOP_CC_AND_CASIMIR_DS",
+              "C4_EXACT_3GEN_ZERO_EXOTICS_MZ"
+            ],
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "C3_A_W29NS_2LOOP_CC_AND_CASIMIR_DS",
+              "C4_MULTI_AXION_HYDRA_DNEFF_0P17"
+            ],
+            [
+              "SCOPE_A11_W29NS_NONSUSY_10D"
+            ]
+          ],
+          "mcs_count": 3,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 3,
+          "physics_mcs_count": 2
+        },
+        "mode1_cc_sequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 5,
+          "relaxed_cc_clauses": [
+            "C3_A_W29NS_2LOOP_CC_AND_CASIMIR_DS"
+          ],
+          "marco_iterations": 7,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C2_W29NS_NO_RUNAWAY_OR_BF_TACHYON",
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "SCOPE_A11_W29NS_NONSUSY_10D"
+            ],
+            [
+              "C2_W29NS_NO_RUNAWAY_OR_BF_TACHYON",
+              "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+              "SCOPE_A11_W29NS_NONSUSY_10D"
+            ],
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+              "SCOPE_A11_W29NS_NONSUSY_10D"
+            ],
+            [
+              "C4_EXACT_3GEN_ZERO_EXOTICS_MZ",
+              "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+              "SCOPE_A11_W29NS_NONSUSY_10D"
+            ]
+          ],
+          "mus_count": 4,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C2_W29NS_NO_RUNAWAY_OR_BF_TACHYON",
+              "C4_EXACT_3GEN_ZERO_EXOTICS_MZ"
+            ],
+            [
+              "C2_ZERO_FLAT_AXIONS_AND_HESSIAN",
+              "C4_MULTI_AXION_HYDRA_DNEFF_0P17"
+            ],
+            [
+              "SCOPE_A11_W29NS_NONSUSY_10D"
+            ]
+          ],
+          "mcs_count": 3,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 2,
+          "physics_mcs_count": 2,
+          "non_cc_mus_verified": true
+        }
+      },
+      "ablation_delta": {
+        "mode0_status": "UNSAT",
+        "mode1_status": "UNSAT",
+        "flipped_by_cc_sequestering": false,
+        "mus_count_mode0": 5,
+        "mus_count_mode1": 4,
+        "cc_muses_removed": 1
+      }
+    },
+    {
+      "cell_id": "N1_non_anticanonical_high_tadpole_Ftheory_CY4",
+      "is_audited_cell": false,
+      "modes": {
+        "mode0_unsequestered": {
+          "z3_status": "SAT",
+          "milp_status": "SAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 14,
+          "relaxed_cc_clauses": [],
+          "mus_count": 0,
+          "mcs_count": 0,
+          "min_physics_mcs_size": 0,
+          "muses": [],
+          "mcses": []
+        },
+        "mode1_cc_sequestered": {
+          "z3_status": "SAT",
+          "milp_status": "SAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 10,
+          "relaxed_cc_clauses": [
+            "C3_A_BDGL_CONIFOLD_STABILITY",
+            "C3_A_BDGL_SINGULAR_BULK_V23_OVER_QTHROAT",
+            "C3_A_CMW_THROAT_CONDENSATE_FLOOR",
+            "C3_A_LAMBDA_OBS_DISCRETUUM_TUNING"
+          ],
+          "mus_count": 0,
+          "mcs_count": 0,
+          "min_physics_mcs_size": 0,
+          "muses": [],
+          "mcses": []
+        }
+      },
+      "ablation_delta": {
+        "mode0_status": "SAT",
+        "mode1_status": "SAT",
+        "flipped_by_cc_sequestering": false,
+        "mus_count_mode0": 0,
+        "mus_count_mode1": 0,
+        "cc_muses_removed": 0
+      }
+    },
+    {
+      "cell_id": "N2_nontoric_noncomponentwise_IIB_KKLT",
+      "is_audited_cell": false,
+      "modes": {
+        "mode0_unsequestered": {
+          "z3_status": "SAT",
+          "milp_status": "SAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 17,
+          "relaxed_cc_clauses": [],
+          "mus_count": 0,
+          "mcs_count": 0,
+          "min_physics_mcs_size": 0,
+          "muses": [],
+          "mcses": []
+        },
+        "mode1_cc_sequestered": {
+          "z3_status": "SAT",
+          "milp_status": "SAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 13,
+          "relaxed_cc_clauses": [
+            "C3_A_BDGL_CONIFOLD_STABILITY",
+            "C3_A_BDGL_SINGULAR_BULK_V23_OVER_QTHROAT",
+            "C3_A_GHSV_LVS_DS_TADPOLE_167P84",
+            "C3_A_LAMBDA_OBS_DISCRETUUM_TUNING"
+          ],
+          "mus_count": 0,
+          "mcs_count": 0,
+          "min_physics_mcs_size": 0,
+          "muses": [],
+          "mcses": []
+        }
+      },
+      "ablation_delta": {
+        "mode0_status": "SAT",
+        "mode1_status": "SAT",
+        "flipped_by_cc_sequestering": false,
+        "mus_count_mode0": 0,
+        "mus_count_mode1": 0,
+        "cc_muses_removed": 0
+      }
+    },
+    {
+      "cell_id": "N3_non_TCS_low_b3_codim7_G2",
+      "is_audited_cell": false,
+      "modes": {
+        "mode0_unsequestered": {
+          "z3_status": "SAT",
+          "milp_status": "SAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 11,
+          "relaxed_cc_clauses": [],
+          "mus_count": 0,
+          "mcs_count": 0,
+          "min_physics_mcs_size": 0,
+          "muses": [],
+          "mcses": []
+        },
+        "mode1_cc_sequestered": {
+          "z3_status": "SAT",
+          "milp_status": "SAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 10,
+          "relaxed_cc_clauses": [
+            "C3_A_W28A_G2_ZERO_CC_MESON_BOUND"
+          ],
+          "mus_count": 0,
+          "mcs_count": 0,
+          "min_physics_mcs_size": 0,
+          "muses": [],
+          "mcses": []
+        }
+      },
+      "ablation_delta": {
+        "mode0_status": "SAT",
+        "mode1_status": "SAT",
+        "flipped_by_cc_sequestering": false,
+        "mus_count_mode0": 0,
+        "mus_count_mode1": 0,
+        "cc_muses_removed": 0
+      }
+    },
+    {
+      "cell_id": "N4a_W30D_minimal_flat_5um",
+      "is_audited_cell": false,
+      "modes": {
+        "mode0_unsequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 5,
+          "relaxed_cc_clauses": [],
+          "marco_iterations": 4,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C2_W30D_MINIMAL_DIRAC_NEUTRINO_49P5MEV",
+              "SCOPE_N4A_W30D_MINIMAL_5UM"
+            ],
+            [
+              "C4_W30D_LANGHOFF_SPIN2_CASCADE_0P2UM",
+              "SCOPE_N4A_W30D_MINIMAL_5UM"
+            ]
+          ],
+          "mus_count": 2,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C2_W30D_MINIMAL_DIRAC_NEUTRINO_49P5MEV",
+              "C4_W30D_LANGHOFF_SPIN2_CASCADE_0P2UM"
+            ],
+            [
+              "SCOPE_N4A_W30D_MINIMAL_5UM"
+            ]
+          ],
+          "mcs_count": 2,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 2,
+          "physics_mcs_count": 1
+        },
+        "mode1_cc_sequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 5,
+          "relaxed_cc_clauses": [],
+          "marco_iterations": 4,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C2_W30D_MINIMAL_DIRAC_NEUTRINO_49P5MEV",
+              "SCOPE_N4A_W30D_MINIMAL_5UM"
+            ],
+            [
+              "C4_W30D_LANGHOFF_SPIN2_CASCADE_0P2UM",
+              "SCOPE_N4A_W30D_MINIMAL_5UM"
+            ]
+          ],
+          "mus_count": 2,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C2_W30D_MINIMAL_DIRAC_NEUTRINO_49P5MEV",
+              "C4_W30D_LANGHOFF_SPIN2_CASCADE_0P2UM"
+            ],
+            [
+              "SCOPE_N4A_W30D_MINIMAL_5UM"
+            ]
+          ],
+          "mcs_count": 2,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 2,
+          "physics_mcs_count": 1
+        }
+      },
+      "ablation_delta": {
+        "mode0_status": "UNSAT",
+        "mode1_status": "UNSAT",
+        "flipped_by_cc_sequestering": false,
+        "mus_count_mode0": 2,
+        "mus_count_mode1": 2,
+        "cc_muses_removed": 0
+      }
+    },
+    {
+      "cell_id": "N4b_W30D_nonminimal_dark_dim",
+      "is_audited_cell": false,
+      "modes": {
+        "mode0_unsequestered": {
+          "z3_status": "SAT",
+          "milp_status": "SAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 9,
+          "relaxed_cc_clauses": [],
+          "mus_count": 0,
+          "mcs_count": 0,
+          "min_physics_mcs_size": 0,
+          "muses": [],
+          "mcses": []
+        },
+        "mode1_cc_sequestered": {
+          "z3_status": "SAT",
+          "milp_status": "SAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 9,
+          "relaxed_cc_clauses": [],
+          "mus_count": 0,
+          "mcs_count": 0,
+          "min_physics_mcs_size": 0,
+          "muses": [],
+          "mcses": []
+        }
+      },
+      "ablation_delta": {
+        "mode0_status": "SAT",
+        "mode1_status": "SAT",
+        "flipped_by_cc_sequestering": false,
+        "mus_count_mode0": 0,
+        "mus_count_mode1": 0,
+        "cc_muses_removed": 0
+      }
+    },
+    {
+      "cell_id": "N5a_asymptotic_rolling_quintessence_Strong_dS",
+      "is_audited_cell": false,
+      "modes": {
+        "mode0_unsequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 4,
+          "relaxed_cc_clauses": [],
+          "marco_iterations": 5,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C3_B_EBAO_DIRECT_QUINTESSENCE_95CL",
+              "C3_B_SWAMPLAND_STRONG_DS_SLOPE",
+              "SCOPE_N5A_STRONG_DS_ROLLING"
+            ],
+            [
+              "C4_W30Q_FIFTH_FORCE_AND_ALPHA_DRIFT",
+              "SCOPE_N5A_STRONG_DS_ROLLING"
+            ]
+          ],
+          "mus_count": 2,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C3_B_EBAO_DIRECT_QUINTESSENCE_95CL",
+              "C4_W30Q_FIFTH_FORCE_AND_ALPHA_DRIFT"
+            ],
+            [
+              "C3_B_SWAMPLAND_STRONG_DS_SLOPE",
+              "C4_W30Q_FIFTH_FORCE_AND_ALPHA_DRIFT"
+            ],
+            [
+              "SCOPE_N5A_STRONG_DS_ROLLING"
+            ]
+          ],
+          "mcs_count": 3,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 2,
+          "physics_mcs_count": 2
+        },
+        "mode1_cc_sequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 2,
+          "relaxed_cc_clauses": [
+            "C3_B_EBAO_DIRECT_QUINTESSENCE_95CL",
+            "C3_B_SWAMPLAND_STRONG_DS_SLOPE"
+          ],
+          "marco_iterations": 3,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C4_W30Q_FIFTH_FORCE_AND_ALPHA_DRIFT",
+              "SCOPE_N5A_STRONG_DS_ROLLING"
+            ]
+          ],
+          "mus_count": 1,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C4_W30Q_FIFTH_FORCE_AND_ALPHA_DRIFT"
+            ],
+            [
+              "SCOPE_N5A_STRONG_DS_ROLLING"
+            ]
+          ],
+          "mcs_count": 2,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 1,
+          "physics_mcs_count": 1
+        }
+      },
+      "ablation_delta": {
+        "mode0_status": "UNSAT",
+        "mode1_status": "UNSAT",
+        "flipped_by_cc_sequestering": false,
+        "mus_count_mode0": 2,
+        "mus_count_mode1": 1,
+        "cc_muses_removed": 1
+      }
+    },
+    {
+      "cell_id": "N5b_W30Q_string_quintessence_TCC",
+      "is_audited_cell": false,
+      "modes": {
+        "mode0_unsequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 6,
+          "relaxed_cc_clauses": [],
+          "marco_iterations": 4,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C3_B_W30Q_LIGHT_VOLUME_AND_FTERM_VISE"
+            ],
+            [
+              "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+              "SCOPE_N5B_W30Q_ROLLING_QUINTESSENCE"
+            ]
+          ],
+          "mus_count": 2,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C3_B_W30Q_LIGHT_VOLUME_AND_FTERM_VISE",
+              "C4_MULTI_AXION_HYDRA_DNEFF_0P17"
+            ],
+            [
+              "C3_B_W30Q_LIGHT_VOLUME_AND_FTERM_VISE",
+              "SCOPE_N5B_W30Q_ROLLING_QUINTESSENCE"
+            ]
+          ],
+          "mcs_count": 2,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 2,
+          "physics_mcs_count": 1
+        },
+        "mode1_cc_sequestered": {
+          "z3_status": "UNSAT",
+          "milp_status": "UNSAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 3,
+          "relaxed_cc_clauses": [
+            "C3_B_EBAO_DIRECT_QUINTESSENCE_95CL",
+            "C3_B_SWAMPLAND_TCC_SLOPE",
+            "C3_B_W30Q_LIGHT_VOLUME_AND_FTERM_VISE"
+          ],
+          "marco_iterations": 3,
+          "marco_complete": true,
+          "muses": [
+            [
+              "C4_MULTI_AXION_HYDRA_DNEFF_0P17",
+              "SCOPE_N5B_W30Q_ROLLING_QUINTESSENCE"
+            ]
+          ],
+          "mus_count": 1,
+          "all_muses_minimal": true,
+          "mcses": [
+            [
+              "C4_MULTI_AXION_HYDRA_DNEFF_0P17"
+            ],
+            [
+              "SCOPE_N5B_W30Q_ROLLING_QUINTESSENCE"
+            ]
+          ],
+          "mcs_count": 2,
+          "all_mcses_reiter": true,
+          "min_physics_mcs_size": 1,
+          "physics_mcs_count": 1
+        }
+      },
+      "ablation_delta": {
+        "mode0_status": "UNSAT",
+        "mode1_status": "UNSAT",
+        "flipped_by_cc_sequestering": false,
+        "mus_count_mode0": 2,
+        "mus_count_mode1": 1,
+        "cc_muses_removed": 1
+      }
+    },
+    {
+      "cell_id": "N6_nonLagrangian_4D_continuum_UV",
+      "is_audited_cell": false,
+      "modes": {
+        "mode0_unsequestered": {
+          "z3_status": "SAT",
+          "milp_status": "SAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 8,
+          "relaxed_cc_clauses": [],
+          "mus_count": 0,
+          "mcs_count": 0,
+          "min_physics_mcs_size": 0,
+          "muses": [],
+          "mcses": []
+        },
+        "mode1_cc_sequestered": {
+          "z3_status": "SAT",
+          "milp_status": "SAT",
+          "milp_z3_agree": true,
+          "active_clause_count": 7,
+          "relaxed_cc_clauses": [
+            "C3_B_EBAO_DIRECT_QUINTESSENCE_95CL"
+          ],
+          "mus_count": 0,
+          "mcs_count": 0,
+          "min_physics_mcs_size": 0,
+          "muses": [],
+          "mcses": []
+        }
+      },
+      "ablation_delta": {
+        "mode0_status": "SAT",
+        "mode1_status": "SAT",
+        "flipped_by_cc_sequestering": false,
+        "mus_count_mode0": 0,
+        "mus_count_mode1": 0,
+        "cc_muses_removed": 0
+      }
+    }
+  ],
+  "mode1_novel_witnesses": {
+    "N1_non_anticanonical_high_tadpole_Ftheory_CY4": {
+      "mode1_witness": {
+        "h11": 8,
+        "h21": 10,
+        "h31": 60,
+        "Q_max": 87,
+        "Q_throat": 0,
+        "Q_flux": 20,
+        "Q_SM": 3,
+        "n_flat": 0
+      },
+      "iv_checks": {
+        "tc_satisfied": true,
+        "tadpole_margin_ge_6": true
+      },
+      "iv_intervals": {
+        "tadpole_margin_quot": [
+          "64.0",
+          "64.0"
+        ]
+      },
+      "row_status": "HOLD_EXACT_OPEN_GAP",
+      "unclosed_microscopic_gaps": [
+        "GAP_N1_YUKAWA_AND_MODULI_STAB: LT22_E6_dP4 (Q_O^quot=87) lacks Yukawa couplings and explicit full-rank Kahler/CS moduli stabilization (n_flat=0 unconstructed).",
+        "GAP_N1_SEQUESTERING_UV_EMBEDDING: Kaloper-Padilla (1309.6562) vacuum sequestering requires finite 4-volume crunching spacetime and global 4-form constraints with no known F-theory UV completion.",
+        "GAP_N1_LINK1_STRONG_COUPLING: F-theory g_s ~ O(1) lacks matched 4-channel Wilson coefficients for Wave 25 A5/A1c."
+      ]
+    },
+    "N2_nontoric_noncomponentwise_IIB_KKLT": {
+      "mode1_witness": {
+        "h11": 20,
+        "h21": 24,
+        "h11_minus": 5,
+        "Q_max": 40,
+        "Q_throat": 0,
+        "Q_flux": 8,
+        "Q_SM": 3,
+        "g_s": "1/5",
+        "tau_s_ed3": "3/2",
+        "n_flat": 0
+      },
+      "iv_checks": {
+        "tc_satisfied": true,
+        "tadpole_margin_ge_6": true,
+        "bmp07_cleared": true,
+        "ed3_controlled": true
+      },
+      "iv_intervals": {
+        "tadpole_margin_quot": [
+          "29.0",
+          "29.0"
+        ]
+      },
+      "row_status": "HOLD_EXACT_OPEN_GAP",
+      "unclosed_microscopic_gaps": [
+        "GAP_N2_EXPLICIT_NONCOMP_CY3_SM: No constructed CY3 orientifold simultaneously realizes h11_minus >= 5, non-componentwise I_Q != 0 (Jain escape), tau_s_ed3 >= 1, 3-gen SM k_Y=5/3, and full-rank n_flat=0 AdS stabilization.",
+        "GAP_N2_SEQUESTERING_UV_EMBEDDING: No Type IIB string realization of Kaloper-Padilla sequestering removing |V_AdS| ~ 1e-31 M_P^4 without a crunching spacetime or light moduli backreaction."
+      ]
+    },
+    "N3_non_TCS_low_b3_codim7_G2": {
+      "mode1_witness": {
+        "b3": 2,
+        "max_codim": 7,
+        "n_flat": 0,
+        "tau_p_1e34": "2.65345",
+        "k_Y": "5/3"
+      },
+      "iv_checks": {
+        "g2_hydra_cleared_at_b3_eq_2": true,
+        "proton_superk_cleared": true
+      },
+      "iv_intervals": {
+        "hydra_lhs": [
+          "0.0",
+          "0.0"
+        ],
+        "hydra_rhs": [
+          "1904.0",
+          "1904.0"
+        ]
+      },
+      "row_status": "HOLD_EXACT_OPEN_GAP",
+      "unclosed_microscopic_gaps": [
+        "GAP_N3_NO_KNOWN_COMPACT_SINGULAR_B3_EQ_2_G2: W30-N3 established 0 known compact torsion-free singular codim-7 G2 manifolds with b_3 = 2 (smooth Joyce >= 4, rect TCS >= 4, ETCS >= 3).",
+        "GAP_N3_NONPROPORTIONAL_RACETRACK_AND_SEQUESTERING: Proportional 2-term racetracks carry an exact flat axion (W30-N3); non-proportional F-term stabilization + M-theory sequestering UV completion remain unconstructed."
+      ]
+    },
+    "N4b_W30D_nonminimal_dark_dim": {
+      "mode1_witness": {
+        "R_KK_um": "1/5",
+        "m_KK_eV": "0.9866349",
+        "delta_N_eff": "0.14"
+      },
+      "iv_checks": {
+        "langhoff_spin2_cleared": true,
+        "dneff_cleared": true
+      },
+      "iv_intervals": {
+        "m_KK_eV": [
+          "0.986634902",
+          "0.986634902"
+        ]
+      },
+      "row_status": "HOLD_EXACT_OPEN_GAP",
+      "unclosed_microscopic_gaps": [
+        "GAP_N4B_5D_STRING_COMPLETION_AND_PROTON_PROTECTION: W30-D found no 5D string completion unifying localized 3-gen SM, anomaly-free B_3/P_6 proton protection (|C_p| < 3.5e-33 GeV^-2), and stabilized radion.",
+        "GAP_N4B_EOTWASH_AND_XRAY_LIKELIHOOD: Full run-calibrated Eot-Wash multi-harmonic nuisance fit and joint X/gamma/CMB tower likelihood remain uncomputed.",
+        "GAP_N4B_LINK1_TOWER_REBUILD: 4D zero-mode EFT breaks at m_KK ~ 1 eV; Link-1 amplitudes must be rebuilt above the tower."
+      ]
+    },
+    "N6_nonLagrangian_4D_continuum_UV": {
+      "mode1_witness": {
+        "h11": 0,
+        "h21": 0,
+        "n_flat": 0,
+        "cemz_gamma": "0",
+        "k_Y": "5/3"
+      },
+      "iv_checks": {
+        "zero_extra_moduli": true
+      },
+      "iv_intervals": {
+        "cemz_gamma": [
+          "0.0",
+          "0.0"
+        ]
+      },
+      "row_status": "HOLD_EXACT_OPEN_GAP",
+      "unclosed_microscopic_gaps": [
+        "GAP_N6_UNIMODULAR_LOCAL_OBSTRUCTED: Pillars 2-3 prove ALL local ghost-free/tachyon-free/Higgs-predictive unimodular AS regimes (U1-U4) are obstructed (f_y < 0 Yukawa Landau pole or spin-2 tachyon/Stelle ghost).",
+        "GAP_N6_NONLOCAL_LORENTZIAN_UNIMODULAR_FRG: Full nonlocal Lorentzian unimodular FRG with positive Kallen-Lehmann spectrality and matched 4-channel Wave 25 Link-1 amplitudes remains unconstructed."
+      ]
+    }
+  }
+}
