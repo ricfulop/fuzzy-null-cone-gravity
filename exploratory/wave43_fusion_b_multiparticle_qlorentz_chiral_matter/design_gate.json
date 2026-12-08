@@ -1,0 +1,167 @@
+{
+  "lane": "W43-FUSION-B",
+  "title": "Multi-particle Hopf / spin-network q-Lorentz upgrade of the 2B deformation, coupled to 48-Weyl chiral matter, with a spectral-softening test against the INV-3 zero-pole condition",
+  "freeze_rule": "This file, verdict.py and test_gate.py are frozen at the Task-0 commit and are never edited afterwards. Every stage computes the summary consumed by verdict.reduce; thresholds and rules live only here.",
+  "baseline_commit": "41c9103d4139b2107d9999b92626c6f3e0ee792d",
+  "branch": "research/wave43-fusion-b-multiparticle-qlorentz-chiral-matter-2026-12-07",
+  "quarantined_commits": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "prior_tracks_read_only": {
+    "W42_INV2": {
+      "final_commit": "19c798d6317382c5c355919e85c95b17a72ad264",
+      "task0_commit": "ecffb66bafb2f228d96361fc96e0b3e53bd8a639",
+      "path": "exploratory/wave42_inv2_covariant_horizon_algebra_uq_boost",
+      "facts_used": "2B q-GN module (shells k0..p-1-k0, w_j = [j - k0]_q [j + k0]_q, classical rotations, primitive two-particle coproduct); closed forms P_2B = 2(1 - [5]_q/5) + 3(1 - [7]_q/7), E_2B = 2(1 - [5]_q/5); Theorem A (||D||_rho >= ||L||_rho for [rho, X] = 0); SU(2)_k corner sewing (Temperley-Lieb Grams at loop value [2]_q, chains, F-blocks, singlet-path area law, twisted loop value -[2]_q diagnostic with 625 ghosts per area)"
+    },
+    "W42_INV1": {
+      "final_commit": "f159fb34",
+      "path": "exploratory/wave42_inv1_instanton_safe_chiral_smg",
+      "facts_used": "48 left-handed Weyl fermions (3 generations of 16, including nu_R) as the chiral matter content; exact U(1)_{B-L}; no further INV-1 dynamics is used"
+    },
+    "W42_INV3": {
+      "final_commit": "ccacd94a",
+      "task0_commit": "63266a20040a78170c3b0b55fc0e58805ecde010",
+      "path": "exploratory/wave42_inv3_ghostfree_sm48_uv_graviton_synthesis",
+      "facts_used": "D(s) = -s + s^2 Pi(s), G = -1/D, F = D/s^2 = Pi - 1/s, M_P = 1, upper lip s = t + i0; SM48 C^2 anomaly (4 + 3*48 + 12*12)/120 = 73/30; literal-sign floor Im Pi(t + i0) = kappa = 73/(480 pi), log coefficient k = kappa/pi = 73/(480 pi^2); matter-only Euclidean zero of D at x = -s = 21.2372893605; boxes LEFT [-128,-1]x[-4,4] and UPPER [3,11]x[3,11]; prior (W35-C2) sign uses Pi = +2k log(-s); the literal positive cut has the wrong Kallen-Lehmann sign for G (stated by INV-3)"
+    }
+  },
+  "outcomes": [
+    "FUSION_CONSTRUCTIVE_BRIDGE",
+    "PARTIAL_HOPF_ONLY",
+    "OBSTRUCTED_EXACT_NOGO",
+    "HOLD_INCONCLUSIVE"
+  ],
+  "scales": {
+    "areas_planck": [128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536],
+    "level_primary": "k(A) = floor(A/4) (k ~ A/(4 G hbar)), p = k + 2, q = exp(i pi/p); gating for every B1 and B2 metric",
+    "level_secondary": "k2(A) = floor(sqrt(A)), p2 = k2 + 2 (diagnostic: the 'k ~ sqrt(A)' scaling branch, never gating)",
+    "q_number": "[x]_q = sin(pi x/p)/sin(pi/p) for real x",
+    "corner_cells": "N_cell(A) = 2 floor((floor(sqrt(A)) + 1)^2/2) spin-1/2 punctures (inherited from W42-INV2)",
+    "numeric_ladders": {
+      "theorem_a_hopf_p": [8, 12, 16, 24, 32, 48, 64],
+      "theorem_a_unbraided_p": [8, 12, 16, 24, 32],
+      "theorem_a_qgn_p": [7, 8, 9],
+      "closure_small_p": [7, 8, 9, 10, 12, 16],
+      "coassociativity_p": [7, 8, 9],
+      "b2_certified_small_area_max": 2048
+    }
+  },
+  "B1": {
+    "question": "Does a genuine Hopf-algebraic (braided, spin-network) coproduct keep the 2B virtues on two-graviton and graviton-fermion states: small commutator defect, ghost-free sewing with chiral edge fermions, alpha -> 1, and compatibility with Theorem A?",
+    "models": {
+      "H_genuine_hopf": "Drinfeld-Jimbo U_q(su(1,1)) Hopf algebra on the three generators that carry the probe defect (J_0 = L_z, J_+ = K_x + i K_y, J_- = K_x - i K_y) with [J_0, J_pm] = pm J_pm, [J_+, J_-] = -[2 J_0]_q, coproduct Delta(J_0) = J_0 (x) 1 + 1 (x) J_0, Delta(J_pm) = J_pm (x) q^(J_0) + q^(-J_0) (x) J_pm, universal R-matrix R = q^(2 J_0 (x) J_0) sum_n q^(n(n-1)/2) (q - q^-1)^n/[n]_q! (q^(n J_0) J_+^n (x) (-J_-)^n q^(-n J_0)). Single particles are finite unitary helicity modules at the root of unity: D^+_kappa (weights kappa..p - kappa, J_+|n> = sqrt([n + 1]_q [2 kappa + n]_q)|n + 1>) and D^-_kappa (weights -(p - kappa)..-kappa). Graviton: kappa = 2 (both helicity signs); chiral Weyl fermion: kappa = 1/2, D^+ only (one helicity; its CPT partner is D^-_(1/2)).",
+      "U_unbraided": "the same single-particle helicity modules with the primitive (unbraided) coproduct J_pm (x) 1 + 1 (x) J_pm: the 'unbraided matrix truncation'",
+      "G_2B_qgn": "the W42-INV2 2B q-Gel'fand-Naimark modules with primitive coproduct: graviton k0 = 2 (shells 2..p - 3), Weyl fermion k0 = 1/2 (shells 1/2..p - 3/2), w_j = [j - k0]_q [j + k0]_q, C_j = i sqrt(w_j/(4 j^2 - 1)), classical rotations"
+    },
+    "states": {
+      "probe_two_graviton": "H and U: |m1 = 2> (x) |m2 = 3> in D^+_2 (x) D^+_2 and |-2> (x) |-3> in D^-_2 (x) D^-_2 (the helicity image of |2,+-2;3,+-3>); G: |2,+-2;3,+-3> (W42-INV2 probe)",
+      "ir_graviton_fermion": "H and U: |2> (x) |1/2> in D^+_2 (x) D^+_(1/2), |-2> (x) |1/2> in D^-_2 (x) D^+_(1/2), and the two-graviton lowest pair |2> (x) |2>; G: |2,+-2;1/2,+-1/2> and |2,+-2;2,+-2>",
+      "defect_operator": "D = [X, Y] + i L with X, Y, L the model's two-particle representatives of K_x, K_y, L_z; H: Delta(K_x), Delta(K_y), Delta(J_0); defect value ||D psi|| for normalized psi"
+    },
+    "metrics": {
+      "probe_defect": "max over the two probe states of ||D psi||, per area rung (primary level)",
+      "ir_defect": "max over the declared IR states of ||D psi||, per area rung",
+      "scaling_slope": "least-squares slope of log(defect) against log(A) over the top 4 area rungs",
+      "first_action_delta": "H only, diagnostic: max over probe states and a in {x, y} of ||Delta(K_a) psi - K_a^prim psi||",
+      "naive_hermiticity_defect": "H only, diagnostic: ||(Delta(K_x) - Delta(K_x)^dagger) psi|| on the probe states in the naive tensor inner product",
+      "closure_residual": "H: max over declared small-p two-particle modules of ||[Delta J_+, Delta J_-] + [2 Delta J_0]_q|| / max(1, ||[2 Delta J_0]_q||); U and G: the same quantity for their two-particle generators is reported (non-closure)",
+      "coassociativity_residual": "H: max ||(Delta (x) id) Delta(x) - (id (x) Delta) Delta(x)|| over x in {J_0, J_+, J_-} on graviton (x) graviton (x) fermion modules",
+      "r_matrix": "H, diagnostic: R intertwining residual ||R Delta(x) - Delta^op(x) R||, braiding (flip o R) eigenphases on low lowest-weight components and their deviation from the classical exchange sign",
+      "full_hopf_indefinite_certificate": "H, per area rung: the smallest total weight M* with [2 M*]_q < 0 for the two-graviton product D^+_2 (x) D^+_2, and N(M*) > N(M* - 1) for the weight multiplicities N (rank-nullity gives a nonzero lowest-weight vector v at M*; the Hopf relation gives h(Delta J_+ v, Delta J_+ v) = [2 M*]_q h(v, v) for every invariant Hermitian form h, so no positive-definite invariant metric exists on the untruncated product)",
+      "physical_sector": "H: the truncated (Mack-Schomerus) physical sector of D_kappa1 (x) D_kappa2 is the direct sum of the unitary modules D_M with M = kappa1 + kappa2 + n < p/2; its Shapovalov norms prod_(s < r) [s + 1]_q [2M + s]_q are recorded",
+      "sewing": "SU(2)_k corner at the primary level with chiral edge fermions on the spin-1/2 punctures: Temperley-Lieb link-state Grams on n = 2..14 interface points for (b) bosonic loop value [2]_q, (f-naive) Fermi loop sign, loop value -[2]_q, ungraded pairing, (f-graded) Fermi loop sign with the Koszul-graded inner product G_graded = (-1)^(n(n-1)/2) G_naive; chain T_N = sym(G exp(-H_S)^N), N = 1..8, n = 10 for each form; mixed graviton + fermion Grams with one spin-2 puncture (Jones-Wenzl P_4 on four strands) plus n_f = 0..10 fermion points; spin-1/2 F-block orthogonality; ghosts = eigenvalues below -1e-12 max|eig|; Koszul identity residual max |G_naive - (-1)^floor(n/2) S G_b S| with S the diagonal sign matrix of the link states",
+      "area": "S_tot(A) = log(SU(2)_k singlet paths of N_cell fermionic spin-1/2 punctures) + N_cell * 48 * log 2 (one mode of each of the 48 chiral Weyl species per cell) - log 2 (global fermion-parity superselection) + log(dim of the H physical two-graviton sector at the primary level); alpha_loc = log(S_tot(A_top)/S_tot(A_prev))/log(A_top/A_prev); subdivision = exact parity-graded path-concatenation gluing over the W42-INV2 split family",
+      "theorem_a": "Bisognano-Wichmann state rho = exp(-2 pi X)/Z on every numeric rung: H physical sectors (two-graviton kappa = (2, 2), graviton-fermion kappa = (2, 1/2), single graviton, single fermion) at p in theorem_a_hopf_p; U full products at theorem_a_unbraided_p; G two-particle q-GN at theorem_a_qgn_p. Record ||D||_rho, ||L||_rho, the identity residual |Tr(rho L D) - i(Tr(rho Y^2) + Tr(rho L^2))| / (Tr(rho Y^2) + Tr(rho L^2)), stationarity ||[X, rho]||_F/(||X||_F ||rho||_F), the KMS residual (W42-INV2 definition, seed 42), and for H the helicity floor kappa_tot = sum of the lowest weights (L = Delta(J_0) >= kappa_tot on lowest-weight sectors)"
+    }
+  },
+  "B2": {
+    "question": "Does the finite-level 2B background soften the SM48 (48 chiral Weyl fermions plus 4 scalars and 12 vectors) spin-2 absorptive density so that INV-3's zero-pole condition holds (0 first-sheet ghosts or tachyons besides the Einstein pole, with the 73/30 IR log retained), or does the finite discrete cutoff leave a hard UV singularity, a complex pole pair or other poles?",
+    "convention_gating": "INV-3 literal convention: D(s) = -s + s^2 Pi(s), Im Pi(t + i0) >= 0, Einstein residue of G = -1/D equal to +1; a first-sheet pole of G other than s = 0 is a ghost if its residue is negative and a tachyon if it lies at s < 0",
+    "convention_diagnostic": "Kallen-Lehmann-consistent (unitary) convention: Pi -> -Pi (Im Pi(t + i0) <= 0, the W35-C2 prior sign); E(s) = 1 - s Pi(s), G = 1/(s E(s)); reported, never gating",
+    "gating_model_B2Q": "2B discrete q-momentum spectrum at level k(A): single-particle q-momenta P_n = mu_A [n]_q, n = 1..n_max with n_max = floor((p - 1)/2) (monotone branch of [n]_q); spin-2 pair levels t_n = 4 P_n^2 = 4 mu_A^2 [n]_q^2; weights r_n = (kappa_SM48/pi)(t_n - t_(n-1)) with t_0 = 0, i.e. r_n = (kappa_SM48/pi) 4 mu_A^2 [2n - 1]_q; Pi_q(s) = sum_n r_n/(t_n - s) (unsubtracted, UV finite because the sum is finite); energy map: the top level equals the task scale, t_(n_max) = Lambda_q^2 = M_P^2/k(A); every species of the SM48 label lives on the same q-lattice, so the coarse-grained IR density equals kappa_SM48 = 73/(480 pi) and the 48-Weyl part carries 144/292 of it",
+    "variants_diagnostic": {
+      "B2Phi": "structure-function form factor: levels 4 mu^2 n^2, weights (kappa/pi) 4 mu^2 (2n - 1) Phi_p(n), Phi_p(n) = [2n + 1]_q/(2n + 1), n = 1..floor((p - 1)/2), same top scale",
+      "envelopes": "continuum envelopes rho_env(t) = kappa 1[t <= t_max] (B2Q, hard edge) and kappa Phi_p(sqrt(t)/(2 mu)) (B2Phi, soft edge)",
+      "B2A_angular": "angular q-truncation only (1 <= j <= k/2, continuous energy): the spin-2 channel weight is a sum of squared q-Clebsch-Gordan coefficients, which is 1 by orthogonality, and the massless kinematics are scale free, so Im Pi = kappa at every t (persistent floor; the INV-3 theorem applies)",
+      "horizon_map": "same B2Q lattice with mu = 1/R, R = sqrt(A/(4 pi)) (unitary-convention diagnostic)",
+      "weyl_only": "B2Q with kappa_W = (144/292) kappa_SM48"
+    },
+    "metrics": {
+      "ghost_count": "number of zeros of D on the first sheet other than s = 0 (gating model, INV-3 convention), counted on the whole plane: sign changes of F = Pi - 1/s in every gap of (0, t_max), none above t_max (F < 0 there), none on s < 0 (F > 0 there), none off the real axis (F is a Pick function); the theorem (rational Pick interlacing) predicts exactly n_max",
+      "residues": "residue of G at each zero z: -1/(z^2 F'(z)); the sum rule over all poles of G is 1/W with W = 1 + sum_n r_n, so the ghost residues sum to 1/W - 1",
+      "inv3_boxes": "argument-principle winding of D over INV-3's LEFT and UPPER boxes (diagnostic: blind to real-axis poles)",
+      "complex_zero_count": "winding of D over an upper half-plane box [-2 t_max, 2 t_max] x [1e-3 t_max, 2 t_max] for areas A <= b2_certified_small_area_max (expected 0)",
+      "ir_log_slope_ratio": "top area rung: least-squares slope of Pi_q(-x) against log x over 40 log-spaced points in [100 t_1, t_max/100], divided by -kappa_SM48/pi",
+      "weight_above_edge": "spectral weight of the gating model above t_max (exactly zero for a finite spectrum)",
+      "angular_channel_weight_dev": "B2A: max over p at the area rungs and over the declared spin-2 recouplings of |sum |q-CG|^2 - 1|",
+      "unitary_convention": "W' = sum_n r_n; G = 1/(s E) has a Euclidean tachyonic ghost iff W' > 1 and otherwise only positive-residue real poles (diagnostic, for the task map and the horizon map)"
+    }
+  },
+  "thresholds": {
+    "inv2_closed_form_abs": 1e-12,
+    "construction_validity_rel": 1e-10,
+    "inv3_root_abs": 1e-9,
+    "probe_top_abs": 1e-3,
+    "ir_top_abs": 1e-3,
+    "scaling_slope_max": -0.9,
+    "monotone_rungs": 4,
+    "monotone_slack": 1e-15,
+    "closure_rel": 1e-10,
+    "coassociativity_abs": 1e-10,
+    "sew_rel": -1e-12,
+    "f_orth_abs": 1e-10,
+    "koszul_identity_abs": 1e-12,
+    "alpha_abs": 0.01,
+    "subdivision_nats": 1e-9,
+    "theorem_a_identity_rel": 1e-9,
+    "floor_rel": 1e-9,
+    "stationarity": 1e-10,
+    "kms_residual": 1e-10,
+    "ir_log_ratio_abs": 0.02,
+    "weight_above_edge_abs": 0.0,
+    "residue_sum_rule_rel": 1e-9,
+    "angular_channel_abs": 1e-12
+  },
+  "flags": {
+    "COMMON": "inv2_probe_closed_form_max_abs <= inv2_closed_form_abs (2B probe and IR closed forms reproduced at all ten areas) and construction_validity_max_rel <= construction_validity_rel (module relations, Hopf homomorphism, R-matrix intertwining, q-GN fermion closure, Hermiticity) and inv3_euclidean_root_abs_err <= inv3_root_abs",
+    "B1_HOPF_SCALING": "H probe defect at the top area <= probe_top_abs and H IR defect at the top area <= ir_top_abs and both scaling slopes <= scaling_slope_max and both series non-increasing over the last monotone_rungs rungs",
+    "B1_CLOSURE": "H closure_residual_max <= closure_rel and H coassociativity_residual_max <= coassociativity_abs",
+    "B1_SEW_OK": "graded fermionic Gram ghosts total == 0 and graded chain minimum relative eigenvalue >= sew_rel and mixed graviton + fermion graded ghosts total == 0 and F-block orthogonality deviation <= f_orth_abs and Koszul identity residual <= koszul_identity_abs",
+    "B1_AREA_OK": "|alpha_loc - 1| <= alpha_abs and subdivision deviation <= subdivision_nats (with the edge fermions included)",
+    "B1_THEOREM_A_OK": "for every numeric rung: identity residual <= theorem_a_identity_rel and k_bw >= l_rms (1 - floor_rel) and l_rms >= helicity floor (1 - floor_rel), and stationarity_max <= stationarity and kms_residual_max <= kms_residual",
+    "B1_PASS": "B1_HOPF_SCALING and B1_CLOSURE and B1_SEW_OK and B1_AREA_OK and B1_THEOREM_A_OK",
+    "B2_PASS": "gating ghost_count == 0 at every area rung and |ir_log_slope_ratio_top - 1| <= ir_log_ratio_abs and weight_above_edge <= weight_above_edge_abs",
+    "O1_B2_INTERLACING": "at every area rung the gating ghost_count equals n_levels >= 1, every residue is negative, and the residue sum rule holds to residue_sum_rule_rel",
+    "O2_B1_FULL_HOPF": "at every area rung the full-Hopf indefiniteness certificate holds",
+    "O3_B2_ANGULAR": "angular_channel_weight_dev_max <= angular_channel_abs (angular q-truncation leaves the persistent floor untouched)",
+    "LEAN_OK": "0 errors, 0 warnings, 0 sorry, theorems > 0, every mutation killed",
+    "NOGO_EXACT": "LEAN_OK and (O1_B2_INTERLACING or O2_B1_FULL_HOPF)"
+  },
+  "rules": {
+    "label_order": "if not COMMON: HOLD_INCONCLUSIVE. Else if B1_PASS and B2_PASS: FUSION_CONSTRUCTIVE_BRIDGE. Else join, in this order, PARTIAL_HOPF_ONLY (B1_PASS and not B2_PASS) and OBSTRUCTED_EXACT_NOGO (NOGO_EXACT); if neither fires: HOLD_INCONCLUSIVE.",
+    "malformed": "any missing key, wrong type or non-finite number gives HOLD_INCONCLUSIVE",
+    "fermion_statistics": "Fermi statistics of the edge fermions is carried by a Z2 grading (Koszul signs), not by the ribbon twist; the naive (ungraded) Fermi-loop Gram is reported as a diagnostic and is never gating"
+  },
+  "predictions_preregistered": {
+    "B1_hopf_defect": "Delta(D) = i(Delta(J_0) - [2 Delta(J_0)]_q/2) is a function of the total weight M only: ||D psi|| = |M - [2M]_q/2| ~ M (4 M^2 - 1) pi^2/(6 p^2). Probe (M = 5): ~ 82.5 pi^2/p^2; graviton-fermion (M = 5/2): ~ 10 pi^2/p^2; slope -2 in A at the primary level and -1 at the secondary level",
+    "B1_unbraided": "the primitive coproduct gives sum_i (m_i - [2 m_i]_q/2) (also O(A^-2)) but does not close: [K_x, K_y] + (i/2)[2 L_z]_q != 0 on two-particle states",
+    "B1_first_action_and_braiding": "Delta(K_a) differs from the primitive generators and the braiding differs from the classical exchange at O(1/p) = O(A^-1)",
+    "B1_full_hopf": "the untruncated Hopf product of two finite unitary modules admits no positive-definite invariant metric at any area (weights M in (p/2, p) force ghosts or null vectors); the truncated physical sector is unitary",
+    "B1_fermions": "the Fermi-loop Gram equals (-1)^floor(n/2) S G_b S; floor(n/2) is odd exactly when n(n-1)/2 is odd, so the naive Gram has Catalan-many ghosts at n = 2, 3 mod 4 (625 per area over n = 2..14) and the Koszul-graded Gram has none",
+    "B1_theorem_a": "Theorem A holds on every rung and the helicity floor gives ||D||_rho >= ||L||_rho >= kappa_tot (4 for two gravitons, 5/2 for graviton + fermion), so no KMS defect is removed",
+    "B2_interlacing": "for any finite positive spectrum, F = Pi - 1/s is a rational Pick function with n_max + 1 positive atoms: D has exactly n_max further zeros, one in each gap (0, t_1), (t_1, t_2), ..., (t_(n_max - 1), t_(n_max)), each a pole of G with negative residue (a massive ghost); no complex pair, no tachyon, no hard singularity; INV-3's LEFT and UPPER boxes read winding 0 and miss them",
+    "B2_continuum": "a continuous envelope with finite weight is pole-free in the INV-3 convention (winding 0) but carries the wrong Kallen-Lehmann sign; the hard step has a log branch point at t_max",
+    "B2_unitary_diagnostic": "in the KL-consistent convention the finite spectrum has only positive-residue real poles iff W' < 1: true for the task map (W' = (kappa/pi)/k), false for the horizon map from A = 256 on",
+    "expected_label": "PARTIAL_HOPF_ONLY + OBSTRUCTED_EXACT_NOGO"
+  },
+  "scope": {
+    "finite_models_only": true,
+    "no_claim_of_four_dimensional_gravitational_consistency": true,
+    "hopf_scope": "H is a genuine Hopf deformation of the so(2,1) subalgebra (L_z, K_x, K_y) that carries the defect, not of the full so(3,1)",
+    "paper_regulators_not_equated": "Paper I and Paper II regulators are never identified; no paper folder is read for physics or edited",
+    "remote_spend_usd": 0
+  }
+}
