@@ -1,0 +1,18 @@
+{
+  "baseline": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "target": "2d7ad976731483480fc7aa340900f0ed10494a7c",
+  "target_freeze": "3807f3d8c7ffe8664ef6215c6ecb236c96a4a6e3",
+  "criteria": {
+    "custody_and_replay": "Frozen gate bytes, ancestry, 52-file mirror and hygiene all verified. Exact live target test, regeneration, and Lean counts match.",
+    "c1_m2": "Exact C1 identities and table entries agree. Independent PSD certificates cover the claimed domains, including both kappas and all 127 seam points with the 21 repaired points identified.",
+    "c2_corridor": "Exact polynomial constraints and analytic I0 bound verified, quadrature error <= 3e-46 on the advertised sum-rule check, and no supported negative diagonal or bound violation across prescribed corridor sweeps.",
+    "m1_uv_gate": "All 21 historical inputs and new numeric, JSON and hash attacks satisfy fail-closed behavior: no invalid admission, failure is structured, and valid in-scope values are classified correctly.",
+    "minor_and_literature": "Outward decimal and exact J=3 moments verified. All four primary-paper checks completed with correct equation attribution and scope."
+  },
+  "precedence": [
+    "REFUTED iff at least one independently reproducible counterexample falsifies a load-bearing C1, M2, C2 or M1 claim in its advertised domain. For M1 this includes accepting an invalid input or rejecting a valid one inside the advertised contract, but an unstructured rejection without false admission alone is an amendment.",
+    "VERIFIED_PASS iff no such counterexample exists in the evidence and every criterion is true.",
+    "AMENDED iff no such counterexample exists in the evidence and one or more criteria are false or unverified."
+  ],
+  "scope": "Finite specified mathematical and software claims only."
+}

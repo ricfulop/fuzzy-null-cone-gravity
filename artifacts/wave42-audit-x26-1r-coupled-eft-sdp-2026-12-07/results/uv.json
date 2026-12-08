@@ -1,0 +1,1947 @@
+{
+  "historical": [
+    {
+      "case": "ordinary",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "planck_exact_threshold",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "planck_above",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "just_below_threshold",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "min_scale_binds",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "not_mapping",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "missing_key",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "boolean",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "nan",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "infinite",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "bad_rational",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "invalid_unit",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "negative_scale",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "zero_ir",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "invalid_c0_switch",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "single_channel_rejection",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "only_coupled_pure_g2",
+      "expected": "REJECT_COUPLED_SDP",
+      "pass": true,
+      "status": "REJECT_COUPLED_SDP"
+    },
+    {
+      "case": "only_coupled_cross",
+      "expected": "REJECT_COUPLED_SDP",
+      "pass": true,
+      "status": "REJECT_COUPLED_SDP"
+    },
+    {
+      "case": "float_conversion_overflow",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "ratio_overflow_false_admission",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "product_overflow",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    }
+  ],
+  "new": [
+    {
+      "case": "positive_subnormal",
+      "details": {
+        "admissible": true,
+        "binding_uv_scale_source": "M_s",
+        "bounds_source": {
+          "coupled_multichannel": "this lane: resolved weights, zero-cutoff certificates, MPS(3, 2) c0(eps)",
+          "gate_bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+          "single_channel_hgamma": "this lane: a(p) = (3/4)(1 - p^2), beta^2 per unit weight 1759/660, MPS(3, 2) c0(eps)",
+          "single_channel_inherited": "Wave 25 A5 and A1c handoffs, SHA-256 pinned, inherited unchanged"
+        },
+        "coupled_multichannel_margins": {
+          "W26_1R_witness_pure_g2": 16063.292509349296,
+          "W26_1R_witness_rn_wgc_2x2": 51262.934333776706,
+          "W26_1R_witness_rn_wgc_4x4": 53789.17359472359,
+          "W26_1R_witness_rn_wgc_5x5": 55156.556144627175
+        },
+        "coupled_multichannel_pass": true,
+        "dimensionless_couplings": {
+          "beta_M2": 0.0,
+          "c_4psi_M2_MP2": 0.0,
+          "c_R2": 0.0,
+          "c_R2F2_M6_MP2": 0.0,
+          "c_hh_M2_MP2": 0.0,
+          "c_hpsi_M6_MP2": 0.0,
+          "f2_M2_MP2": 0.0,
+          "g2_M2_MP2": 0.0,
+          "g3_M4": 0.0
+        },
+        "effective_scale_M_GeV": 10000.0,
+        "excluded_only_by_coupled_sdp": false,
+        "failed_bounds": [],
+        "finite_ir_corridor": {
+          "B_star_lower_bound": "2.2209247E+37",
+          "B_star_lower_bound_exact": "45484538162928831676120809000056523960721/2048",
+          "certified_for_m_IR_over_M_le": "1/1393796574908163946345982392040522594123776",
+          "evaluated": true,
+          "m_IR_over_M_decimal": "5.0000000E-324",
+          "prescription": "MPS(3, 2)",
+          "spins_fully_covered_J_le": "11104623574933796795927931884779424794",
+          "statement": "The coupled witnesses and the single-channel h-gamma diagonals of this lane are certified positive only for heavy states with B = (2J+1) sqrt(x) <= B_star at this m_IR/M, i.e. below an impact-parameter scale set by the IR cutoff. No finite-IR prescription is positive at every spin (c2_nogo_theorem.md). The inherited Wave 25 A5 and A1c single-channel bounds keep the IR treatment of their own lanes."
+        },
+        "honest_open_assumptions": {
+          "c_R2_4d_topological_note": "In pure 4D gravity, the Gauss-Bonnet combination R^2 - 4 R_{mn}^2 + R_{mnrs}^2 is topological and does not enter 4-pt pure-graviton scattering; physical dispersive sensitivity enters via dilaton/modulus mixing or mixed curvature-photon operators (c_R2F2).",
+          "finite_ir_corridor_only": true,
+          "full_gravitational_consistency_claimed": false,
+          "link1_full_pass_claimed": false,
+          "link1_full_pass_granted": false,
+          "low_energy_map_inherited": "The map from Wilson coefficients to each witness's low-energy side (g2, |f2|, 4|beta|, the flip, hh, psi-psi and off-diagonal sensitivities) is inherited from the pinned Wave 26 composition with this lane's resolved weights and recomputed off-diagonal moments 3/13, 9/130 and 2/39.",
+          "metric_signature": "(-,+,+,+) MTW mostly-plus (Erratum E1 / HMRV 2203.08164v2)",
+          "open_items_outside_scope": [
+            "L1-OPEN-03: 4-subtracted R^4 g_0 smeared continuum positivity beyond flat-space tree-level B_4^{(1)}",
+            "Non-perturbative QCD hadronic light-by-light below mu_IR = 1 GeV",
+            "Strong-coupling / Planckian (M ~ M_P) gravitational loop corrections",
+            "Heavy spectral weight beyond the certified finite-IR corridor B > B_star"
+          ],
+          "single_channel_A5_A1c_inherited_unchanged": true,
+          "tree_level_regge_lt_s2": true,
+          "weak_coupling_M_ll_MP": true
+        },
+        "ir_prescription": "MPS(3, 2)",
+        "log_M_over_m_IR": 744.4281322176367,
+        "min_coupled_margin": 16063.292509349296,
+        "min_single_channel_margin": 6413.249594488123,
+        "single_channel_margins": {
+          "A1c_gg_2x2_rn_wgc": 57004.75984285337,
+          "A1c_lin_beta": 14039.14170440488,
+          "A1c_pure_g2": 19273.37793745278,
+          "A5_cartesian_rn_wgc": 77156.99819182917,
+          "A5_single_g2": 20851.431983416005,
+          "W26_1R_hgamma_beta2_univ": 6413.249594488123
+        },
+        "single_channel_pass": true,
+        "status": "ADMISSIBLE",
+        "undecided_bounds": [],
+        "validation_errors": []
+      },
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "negative_subnormal",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "negative_zero_ir",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "negative_zero_scale",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "negative_zero_coupling",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "601_bit",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "max_exponent",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "outside_exponent",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "tiny_effective_scale",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "huge_scale_ratio",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "raw_nan",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "raw_inf",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "raw_negative_inf",
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "limits_positive_below",
+      "details": {
+        "admissible": true,
+        "binding_uv_scale_source": "M_s",
+        "bounds_source": {
+          "coupled_multichannel": "this lane: resolved weights, zero-cutoff certificates, MPS(3, 2) c0(eps)",
+          "gate_bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+          "single_channel_hgamma": "this lane: a(p) = (3/4)(1 - p^2), beta^2 per unit weight 1759/660, MPS(3, 2) c0(eps)",
+          "single_channel_inherited": "Wave 25 A5 and A1c handoffs, SHA-256 pinned, inherited unchanged"
+        },
+        "coupled_multichannel_margins": {
+          "W26_1R_witness_pure_g2": 9.99999999e+299,
+          "W26_1R_witness_rn_wgc_2x2": 9.99999999e+299,
+          "W26_1R_witness_rn_wgc_4x4": 9.99999999e+299,
+          "W26_1R_witness_rn_wgc_5x5": 9.99999999e+299
+        },
+        "coupled_multichannel_pass": true,
+        "dimensionless_couplings": {
+          "beta_M2": 0.0,
+          "c_4psi_M2_MP2": 0.0,
+          "c_R2": 0.0,
+          "c_R2F2_M6_MP2": 0.0,
+          "c_hh_M2_MP2": 0.0,
+          "c_hpsi_M6_MP2": 0.0,
+          "f2_M2_MP2": 0.0,
+          "g2_M2_MP2": 9.99999999e+299,
+          "g3_M4": 0.0
+        },
+        "effective_scale_M_GeV": 1e+40,
+        "excluded_only_by_coupled_sdp": false,
+        "failed_bounds": [],
+        "finite_ir_corridor": {
+          "B_star_lower_bound": "1.6277278E+5",
+          "B_star_lower_bound_exact": "54090536405967762330836244559575149039957/332306998946228968225951765070086144",
+          "certified_for_m_IR_over_M_le": "1/1000000",
+          "evaluated": true,
+          "m_IR_over_M_decimal": "1.0000000E-6",
+          "prescription": "MPS(3, 2)",
+          "spins_fully_covered_J_le": "81385",
+          "statement": "The coupled witnesses and the single-channel h-gamma diagonals of this lane are certified positive only for heavy states with B = (2J+1) sqrt(x) <= B_star at this m_IR/M, i.e. below an impact-parameter scale set by the IR cutoff. No finite-IR prescription is positive at every spin (c2_nogo_theorem.md). The inherited Wave 25 A5 and A1c single-channel bounds keep the IR treatment of their own lanes."
+        },
+        "honest_open_assumptions": {
+          "c_R2_4d_topological_note": "In pure 4D gravity, the Gauss-Bonnet combination R^2 - 4 R_{mn}^2 + R_{mnrs}^2 is topological and does not enter 4-pt pure-graviton scattering; physical dispersive sensitivity enters via dilaton/modulus mixing or mixed curvature-photon operators (c_R2F2).",
+          "finite_ir_corridor_only": true,
+          "full_gravitational_consistency_claimed": false,
+          "link1_full_pass_claimed": false,
+          "link1_full_pass_granted": false,
+          "low_energy_map_inherited": "The map from Wilson coefficients to each witness's low-energy side (g2, |f2|, 4|beta|, the flip, hh, psi-psi and off-diagonal sensitivities) is inherited from the pinned Wave 26 composition with this lane's resolved weights and recomputed off-diagonal moments 3/13, 9/130 and 2/39.",
+          "metric_signature": "(-,+,+,+) MTW mostly-plus (Erratum E1 / HMRV 2203.08164v2)",
+          "open_items_outside_scope": [
+            "L1-OPEN-03: 4-subtracted R^4 g_0 smeared continuum positivity beyond flat-space tree-level B_4^{(1)}",
+            "Non-perturbative QCD hadronic light-by-light below mu_IR = 1 GeV",
+            "Strong-coupling / Planckian (M ~ M_P) gravitational loop corrections",
+            "Heavy spectral weight beyond the certified finite-IR corridor B > B_star"
+          ],
+          "single_channel_A5_A1c_inherited_unchanged": true,
+          "tree_level_regge_lt_s2": true,
+          "weak_coupling_M_ll_MP": true
+        },
+        "ir_prescription": "MPS(3, 2)",
+        "log_M_over_m_IR": 13.815510557964274,
+        "min_coupled_margin": 9.99999999e+299,
+        "min_single_channel_margin": 108.13330371519281,
+        "single_channel_margins": {
+          "A1c_gg_2x2_rn_wgc": 9.99999999e+299,
+          "A1c_lin_beta": 223.98764144213376,
+          "A1c_pure_g2": 9.99999999e+299,
+          "A5_cartesian_rn_wgc": 9.99999999e+299,
+          "A5_single_g2": 9.99999999e+299,
+          "W26_1R_hgamma_beta2_univ": 108.13330371519281
+        },
+        "single_channel_pass": true,
+        "status": "ADMISSIBLE",
+        "undecided_bounds": [],
+        "validation_errors": []
+      },
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "limits_positive_exact",
+      "details": {
+        "admissible": true,
+        "binding_uv_scale_source": "M_s",
+        "bounds_source": {
+          "coupled_multichannel": "this lane: resolved weights, zero-cutoff certificates, MPS(3, 2) c0(eps)",
+          "gate_bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+          "single_channel_hgamma": "this lane: a(p) = (3/4)(1 - p^2), beta^2 per unit weight 1759/660, MPS(3, 2) c0(eps)",
+          "single_channel_inherited": "Wave 25 A5 and A1c handoffs, SHA-256 pinned, inherited unchanged"
+        },
+        "coupled_multichannel_margins": {
+          "W26_1R_witness_pure_g2": 1e+300,
+          "W26_1R_witness_rn_wgc_2x2": 1e+300,
+          "W26_1R_witness_rn_wgc_4x4": 1e+300,
+          "W26_1R_witness_rn_wgc_5x5": 1e+300
+        },
+        "coupled_multichannel_pass": true,
+        "dimensionless_couplings": {
+          "beta_M2": 0.0,
+          "c_4psi_M2_MP2": 0.0,
+          "c_R2": 0.0,
+          "c_R2F2_M6_MP2": 0.0,
+          "c_hh_M2_MP2": 0.0,
+          "c_hpsi_M6_MP2": 0.0,
+          "f2_M2_MP2": 0.0,
+          "g2_M2_MP2": 1e+300,
+          "g3_M4": 0.0
+        },
+        "effective_scale_M_GeV": 1e+40,
+        "excluded_only_by_coupled_sdp": false,
+        "failed_bounds": [],
+        "finite_ir_corridor": {
+          "B_star_lower_bound": "1.6277278E+5",
+          "B_star_lower_bound_exact": "54090536405967762330836244559575149039957/332306998946228968225951765070086144",
+          "certified_for_m_IR_over_M_le": "1/1000000",
+          "evaluated": true,
+          "m_IR_over_M_decimal": "1.0000000E-6",
+          "prescription": "MPS(3, 2)",
+          "spins_fully_covered_J_le": "81385",
+          "statement": "The coupled witnesses and the single-channel h-gamma diagonals of this lane are certified positive only for heavy states with B = (2J+1) sqrt(x) <= B_star at this m_IR/M, i.e. below an impact-parameter scale set by the IR cutoff. No finite-IR prescription is positive at every spin (c2_nogo_theorem.md). The inherited Wave 25 A5 and A1c single-channel bounds keep the IR treatment of their own lanes."
+        },
+        "honest_open_assumptions": {
+          "c_R2_4d_topological_note": "In pure 4D gravity, the Gauss-Bonnet combination R^2 - 4 R_{mn}^2 + R_{mnrs}^2 is topological and does not enter 4-pt pure-graviton scattering; physical dispersive sensitivity enters via dilaton/modulus mixing or mixed curvature-photon operators (c_R2F2).",
+          "finite_ir_corridor_only": true,
+          "full_gravitational_consistency_claimed": false,
+          "link1_full_pass_claimed": false,
+          "link1_full_pass_granted": false,
+          "low_energy_map_inherited": "The map from Wilson coefficients to each witness's low-energy side (g2, |f2|, 4|beta|, the flip, hh, psi-psi and off-diagonal sensitivities) is inherited from the pinned Wave 26 composition with this lane's resolved weights and recomputed off-diagonal moments 3/13, 9/130 and 2/39.",
+          "metric_signature": "(-,+,+,+) MTW mostly-plus (Erratum E1 / HMRV 2203.08164v2)",
+          "open_items_outside_scope": [
+            "L1-OPEN-03: 4-subtracted R^4 g_0 smeared continuum positivity beyond flat-space tree-level B_4^{(1)}",
+            "Non-perturbative QCD hadronic light-by-light below mu_IR = 1 GeV",
+            "Strong-coupling / Planckian (M ~ M_P) gravitational loop corrections",
+            "Heavy spectral weight beyond the certified finite-IR corridor B > B_star"
+          ],
+          "single_channel_A5_A1c_inherited_unchanged": true,
+          "tree_level_regge_lt_s2": true,
+          "weak_coupling_M_ll_MP": true
+        },
+        "ir_prescription": "MPS(3, 2)",
+        "log_M_over_m_IR": 13.815510557964274,
+        "min_coupled_margin": 1e+300,
+        "min_single_channel_margin": 108.13330371519281,
+        "single_channel_margins": {
+          "A1c_gg_2x2_rn_wgc": 1e+300,
+          "A1c_lin_beta": 223.98764144213376,
+          "A1c_pure_g2": 1e+300,
+          "A5_cartesian_rn_wgc": 1e+300,
+          "A5_single_g2": 1e+300,
+          "W26_1R_hgamma_beta2_univ": 108.13330371519281
+        },
+        "single_channel_pass": true,
+        "status": "ADMISSIBLE",
+        "undecided_bounds": [],
+        "validation_errors": []
+      },
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": false,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "limits_positive_above",
+      "details": {
+        "admissible": false,
+        "bounds_source": {
+          "coupled_multichannel": "this lane: resolved weights, zero-cutoff certificates, MPS(3, 2) c0(eps)",
+          "gate_bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+          "single_channel_hgamma": "this lane: a(p) = (3/4)(1 - p^2), beta^2 per unit weight 1759/660, MPS(3, 2) c0(eps)",
+          "single_channel_inherited": "Wave 25 A5 and A1c handoffs, SHA-256 pinned, inherited unchanged"
+        },
+        "coupled_multichannel_margins": {},
+        "coupled_multichannel_pass": false,
+        "excluded_only_by_coupled_sdp": false,
+        "failed_bounds": [],
+        "finite_ir_corridor": {
+          "evaluated": false,
+          "reason": "invalid input",
+          "statement": "The coupled witnesses and the single-channel h-gamma diagonals of this lane are certified positive only for heavy states with B = (2J+1) sqrt(x) <= B_star at this m_IR/M, i.e. below an impact-parameter scale set by the IR cutoff. No finite-IR prescription is positive at every spin (c2_nogo_theorem.md). The inherited Wave 25 A5 and A1c single-channel bounds keep the IR treatment of their own lanes."
+        },
+        "honest_open_assumptions": {
+          "c_R2_4d_topological_note": "In pure 4D gravity, the Gauss-Bonnet combination R^2 - 4 R_{mn}^2 + R_{mnrs}^2 is topological and does not enter 4-pt pure-graviton scattering; physical dispersive sensitivity enters via dilaton/modulus mixing or mixed curvature-photon operators (c_R2F2).",
+          "finite_ir_corridor_only": true,
+          "full_gravitational_consistency_claimed": false,
+          "link1_full_pass_claimed": false,
+          "link1_full_pass_granted": false,
+          "low_energy_map_inherited": "The map from Wilson coefficients to each witness's low-energy side (g2, |f2|, 4|beta|, the flip, hh, psi-psi and off-diagonal sensitivities) is inherited from the pinned Wave 26 composition with this lane's resolved weights and recomputed off-diagonal moments 3/13, 9/130 and 2/39.",
+          "metric_signature": "(-,+,+,+) MTW mostly-plus (Erratum E1 / HMRV 2203.08164v2)",
+          "open_items_outside_scope": [
+            "L1-OPEN-03: 4-subtracted R^4 g_0 smeared continuum positivity beyond flat-space tree-level B_4^{(1)}",
+            "Non-perturbative QCD hadronic light-by-light below mu_IR = 1 GeV",
+            "Strong-coupling / Planckian (M ~ M_P) gravitational loop corrections",
+            "Heavy spectral weight beyond the certified finite-IR corridor B > B_star"
+          ],
+          "single_channel_A5_A1c_inherited_unchanged": true,
+          "tree_level_regge_lt_s2": true,
+          "weak_coupling_M_ll_MP": true
+        },
+        "ir_prescription": "MPS(3, 2)",
+        "single_channel_margins": {},
+        "single_channel_pass": false,
+        "status": "FAIL_CLOSED_INVALID",
+        "undecided_bounds": [],
+        "validation_errors": [
+          "term_magnitude_guard:g2"
+        ]
+      },
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "beta_squared_exact",
+      "details": {
+        "admissible": false,
+        "binding_uv_scale_source": "M_s",
+        "bounds_source": {
+          "coupled_multichannel": "this lane: resolved weights, zero-cutoff certificates, MPS(3, 2) c0(eps)",
+          "gate_bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+          "single_channel_hgamma": "this lane: a(p) = (3/4)(1 - p^2), beta^2 per unit weight 1759/660, MPS(3, 2) c0(eps)",
+          "single_channel_inherited": "Wave 25 A5 and A1c handoffs, SHA-256 pinned, inherited unchanged"
+        },
+        "coupled_multichannel_margins": {
+          "W26_1R_witness_pure_g2": -7.240749528249529e+295,
+          "W26_1R_witness_rn_wgc_2x2": -2.3877403460736796e+295,
+          "W26_1R_witness_rn_wgc_4x4": -7.414970490928824e+298,
+          "W26_1R_witness_rn_wgc_5x5": -7.414970490928824e+298
+        },
+        "coupled_multichannel_pass": false,
+        "dimensionless_couplings": {
+          "beta_M2": 1e+150,
+          "c_4psi_M2_MP2": 0.0,
+          "c_R2": 0.0,
+          "c_R2F2_M6_MP2": 0.0,
+          "c_hh_M2_MP2": 0.0,
+          "c_hpsi_M6_MP2": 0.0,
+          "f2_M2_MP2": 0.0,
+          "g2_M2_MP2": 0.0,
+          "g3_M4": 1e+150
+        },
+        "effective_scale_M_GeV": 10000.0,
+        "excluded_only_by_coupled_sdp": false,
+        "failed_bounds": [
+          "A1c_gg_2x2_rn_wgc",
+          "A1c_lin_beta",
+          "A5_cartesian_rn_wgc",
+          "W26_1R_hgamma_beta2_univ",
+          "W26_1R_witness_pure_g2",
+          "W26_1R_witness_rn_wgc_2x2",
+          "W26_1R_witness_rn_wgc_4x4",
+          "W26_1R_witness_rn_wgc_5x5"
+        ],
+        "finite_ir_corridor": {
+          "B_star_lower_bound": "1.6277278E+5",
+          "B_star_lower_bound_exact": "54090536405967762330836244559575149039957/332306998946228968225951765070086144",
+          "certified_for_m_IR_over_M_le": "1/1000000",
+          "evaluated": true,
+          "m_IR_over_M_decimal": "1.0000000E-6",
+          "prescription": "MPS(3, 2)",
+          "spins_fully_covered_J_le": "81385",
+          "statement": "The coupled witnesses and the single-channel h-gamma diagonals of this lane are certified positive only for heavy states with B = (2J+1) sqrt(x) <= B_star at this m_IR/M, i.e. below an impact-parameter scale set by the IR cutoff. No finite-IR prescription is positive at every spin (c2_nogo_theorem.md). The inherited Wave 25 A5 and A1c single-channel bounds keep the IR treatment of their own lanes."
+        },
+        "honest_open_assumptions": {
+          "c_R2_4d_topological_note": "In pure 4D gravity, the Gauss-Bonnet combination R^2 - 4 R_{mn}^2 + R_{mnrs}^2 is topological and does not enter 4-pt pure-graviton scattering; physical dispersive sensitivity enters via dilaton/modulus mixing or mixed curvature-photon operators (c_R2F2).",
+          "finite_ir_corridor_only": true,
+          "full_gravitational_consistency_claimed": false,
+          "link1_full_pass_claimed": false,
+          "link1_full_pass_granted": false,
+          "low_energy_map_inherited": "The map from Wilson coefficients to each witness's low-energy side (g2, |f2|, 4|beta|, the flip, hh, psi-psi and off-diagonal sensitivities) is inherited from the pinned Wave 26 composition with this lane's resolved weights and recomputed off-diagonal moments 3/13, 9/130 and 2/39.",
+          "metric_signature": "(-,+,+,+) MTW mostly-plus (Erratum E1 / HMRV 2203.08164v2)",
+          "open_items_outside_scope": [
+            "L1-OPEN-03: 4-subtracted R^4 g_0 smeared continuum positivity beyond flat-space tree-level B_4^{(1)}",
+            "Non-perturbative QCD hadronic light-by-light below mu_IR = 1 GeV",
+            "Strong-coupling / Planckian (M ~ M_P) gravitational loop corrections",
+            "Heavy spectral weight beyond the certified finite-IR corridor B > B_star"
+          ],
+          "single_channel_A5_A1c_inherited_unchanged": true,
+          "tree_level_regge_lt_s2": true,
+          "weak_coupling_M_ll_MP": true
+        },
+        "ir_prescription": "MPS(3, 2)",
+        "log_M_over_m_IR": 13.815510557964274,
+        "min_coupled_margin": -7.414970490928824e+298,
+        "min_single_channel_margin": -1e+300,
+        "single_channel_margins": {
+          "A1c_gg_2x2_rn_wgc": -4e+150,
+          "A1c_lin_beta": -1e+150,
+          "A1c_pure_g2": 318.3640811142378,
+          "A5_cartesian_rn_wgc": -4e+150,
+          "A5_single_g2": 386.9724507285793,
+          "W26_1R_hgamma_beta2_univ": -1e+300
+        },
+        "single_channel_pass": false,
+        "status": "REJECT_SINGLE_CHANNEL",
+        "undecided_bounds": [],
+        "validation_errors": []
+      },
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": false,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "guard_trim_length",
+      "details": {
+        "admissible": true,
+        "binding_uv_scale_source": "M_s",
+        "bounds_source": {
+          "coupled_multichannel": "this lane: resolved weights, zero-cutoff certificates, MPS(3, 2) c0(eps)",
+          "gate_bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+          "single_channel_hgamma": "this lane: a(p) = (3/4)(1 - p^2), beta^2 per unit weight 1759/660, MPS(3, 2) c0(eps)",
+          "single_channel_inherited": "Wave 25 A5 and A1c handoffs, SHA-256 pinned, inherited unchanged"
+        },
+        "coupled_multichannel_margins": {
+          "W26_1R_witness_pure_g2": 277.97212986930555,
+          "W26_1R_witness_rn_wgc_2x2": 871.8147150871271,
+          "W26_1R_witness_rn_wgc_4x4": 914.409439218243,
+          "W26_1R_witness_rn_wgc_5x5": 937.464770277034
+        },
+        "coupled_multichannel_pass": true,
+        "dimensionless_couplings": {
+          "beta_M2": 0.0,
+          "c_4psi_M2_MP2": 0.0,
+          "c_R2": 0.0,
+          "c_R2F2_M6_MP2": 0.0,
+          "c_hh_M2_MP2": 0.0,
+          "c_hpsi_M6_MP2": 0.0,
+          "f2_M2_MP2": 0.0,
+          "g2_M2_MP2": 0.0,
+          "g3_M4": 0.0
+        },
+        "effective_scale_M_GeV": 10000.0,
+        "excluded_only_by_coupled_sdp": false,
+        "failed_bounds": [],
+        "finite_ir_corridor": {
+          "B_star_lower_bound": "1.6277278E+5",
+          "B_star_lower_bound_exact": "54090536405967762330836244559575149039957/332306998946228968225951765070086144",
+          "certified_for_m_IR_over_M_le": "1/1000000",
+          "evaluated": true,
+          "m_IR_over_M_decimal": "1.0000000E-6",
+          "prescription": "MPS(3, 2)",
+          "spins_fully_covered_J_le": "81385",
+          "statement": "The coupled witnesses and the single-channel h-gamma diagonals of this lane are certified positive only for heavy states with B = (2J+1) sqrt(x) <= B_star at this m_IR/M, i.e. below an impact-parameter scale set by the IR cutoff. No finite-IR prescription is positive at every spin (c2_nogo_theorem.md). The inherited Wave 25 A5 and A1c single-channel bounds keep the IR treatment of their own lanes."
+        },
+        "honest_open_assumptions": {
+          "c_R2_4d_topological_note": "In pure 4D gravity, the Gauss-Bonnet combination R^2 - 4 R_{mn}^2 + R_{mnrs}^2 is topological and does not enter 4-pt pure-graviton scattering; physical dispersive sensitivity enters via dilaton/modulus mixing or mixed curvature-photon operators (c_R2F2).",
+          "finite_ir_corridor_only": true,
+          "full_gravitational_consistency_claimed": false,
+          "link1_full_pass_claimed": false,
+          "link1_full_pass_granted": false,
+          "low_energy_map_inherited": "The map from Wilson coefficients to each witness's low-energy side (g2, |f2|, 4|beta|, the flip, hh, psi-psi and off-diagonal sensitivities) is inherited from the pinned Wave 26 composition with this lane's resolved weights and recomputed off-diagonal moments 3/13, 9/130 and 2/39.",
+          "metric_signature": "(-,+,+,+) MTW mostly-plus (Erratum E1 / HMRV 2203.08164v2)",
+          "open_items_outside_scope": [
+            "L1-OPEN-03: 4-subtracted R^4 g_0 smeared continuum positivity beyond flat-space tree-level B_4^{(1)}",
+            "Non-perturbative QCD hadronic light-by-light below mu_IR = 1 GeV",
+            "Strong-coupling / Planckian (M ~ M_P) gravitational loop corrections",
+            "Heavy spectral weight beyond the certified finite-IR corridor B > B_star"
+          ],
+          "single_channel_A5_A1c_inherited_unchanged": true,
+          "tree_level_regge_lt_s2": true,
+          "weak_coupling_M_ll_MP": true
+        },
+        "ir_prescription": "MPS(3, 2)",
+        "log_M_over_m_IR": 13.815510557964274,
+        "min_coupled_margin": 277.97212986930555,
+        "min_single_channel_margin": 108.13330371519281,
+        "single_channel_margins": {
+          "A1c_gg_2x2_rn_wgc": 920.0125537702709,
+          "A1c_lin_beta": 223.98764144213376,
+          "A1c_pure_g2": 318.3640811142378,
+          "A5_cartesian_rn_wgc": 1431.9224072907652,
+          "A5_single_g2": 386.9724507285793,
+          "W26_1R_hgamma_beta2_univ": 108.13330371519281
+        },
+        "single_channel_pass": true,
+        "status": "ADMISSIBLE",
+        "undecided_bounds": [],
+        "validation_errors": []
+      },
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": false,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "unterminated",
+      "expected": "PARSE_REJECT",
+      "pass": true,
+      "status": "PARSE_REJECT"
+    },
+    {
+      "case": "bad_trailer",
+      "expected": "PARSE_REJECT",
+      "pass": true,
+      "status": "PARSE_REJECT"
+    },
+    {
+      "case": "overlong_json_integer",
+      "expected": "PARSE_REJECT",
+      "pass": true,
+      "status": "PARSE_REJECT"
+    },
+    {
+      "case": "direct_oversize_units",
+      "details": {
+        "exception": "ValueError"
+      },
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": false,
+      "status": "EXCEPTION"
+    },
+    {
+      "case": "seeded_000",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_001",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_002",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_003",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_004",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_005",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_006",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_007",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_008",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_009",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_010",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_011",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_012",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_013",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_014",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_015",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_016",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_017",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_018",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_019",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_020",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_021",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_022",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_023",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_024",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_025",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_026",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_027",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_028",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_029",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_030",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_031",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_032",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_033",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_034",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_035",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_036",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_037",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_038",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_039",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_040",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_041",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_042",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_043",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_044",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_045",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_046",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_047",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_048",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_049",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_050",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_051",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_052",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_053",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_054",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_055",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_056",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_057",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_058",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_059",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_060",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_061",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_062",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_063",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_064",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_065",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_066",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_067",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_068",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_069",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_070",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_071",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_072",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_073",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_074",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_075",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_076",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_077",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_078",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_079",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_080",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_081",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_082",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_083",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_084",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_085",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_086",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_087",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_088",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_089",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_090",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_091",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_092",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_093",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_094",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_095",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_096",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_097",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_098",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_099",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_100",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_101",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_102",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_103",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_104",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_105",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_106",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_107",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_108",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_109",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_110",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_111",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_112",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_113",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_114",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_115",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_116",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_117",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_118",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_119",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_120",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_121",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_122",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_123",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_124",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_125",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_126",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_127",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_128",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_129",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_130",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_131",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_132",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_133",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_134",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_135",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_136",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_137",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_138",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_139",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_140",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_141",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_142",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_143",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_144",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_145",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_146",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_147",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_148",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_149",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_150",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_151",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_152",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_153",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_154",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_155",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_156",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_157",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_158",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_159",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_160",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_161",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_162",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_163",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_164",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_165",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_166",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_167",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_168",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_169",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_170",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_171",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_172",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_173",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_174",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_175",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_176",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_177",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_178",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_179",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_180",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_181",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_182",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_183",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_184",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_185",
+      "expected": "REJECT_SINGLE_CHANNEL",
+      "pass": true,
+      "status": "REJECT_SINGLE_CHANNEL"
+    },
+    {
+      "case": "seeded_186",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_187",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_188",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_189",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_190",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "seeded_191",
+      "expected": "ADMISSIBLE",
+      "pass": true,
+      "status": "ADMISSIBLE"
+    },
+    {
+      "case": "tampered_bytes",
+      "details": {
+        "admissible": false,
+        "bounds_source": {
+          "coupled_multichannel": "this lane: resolved weights, zero-cutoff certificates, MPS(3, 2) c0(eps)",
+          "gate_bounds_sha256": null,
+          "single_channel_hgamma": "this lane: a(p) = (3/4)(1 - p^2), beta^2 per unit weight 1759/660, MPS(3, 2) c0(eps)",
+          "single_channel_inherited": "Wave 25 A5 and A1c handoffs, SHA-256 pinned, inherited unchanged"
+        },
+        "coupled_multichannel_margins": {},
+        "coupled_multichannel_pass": false,
+        "excluded_only_by_coupled_sdp": false,
+        "failed_bounds": [],
+        "finite_ir_corridor": {
+          "evaluated": false,
+          "reason": "invalid input",
+          "statement": "The coupled witnesses and the single-channel h-gamma diagonals of this lane are certified positive only for heavy states with B = (2J+1) sqrt(x) <= B_star at this m_IR/M, i.e. below an impact-parameter scale set by the IR cutoff. No finite-IR prescription is positive at every spin (c2_nogo_theorem.md). The inherited Wave 25 A5 and A1c single-channel bounds keep the IR treatment of their own lanes."
+        },
+        "honest_open_assumptions": {
+          "c_R2_4d_topological_note": "In pure 4D gravity, the Gauss-Bonnet combination R^2 - 4 R_{mn}^2 + R_{mnrs}^2 is topological and does not enter 4-pt pure-graviton scattering; physical dispersive sensitivity enters via dilaton/modulus mixing or mixed curvature-photon operators (c_R2F2).",
+          "finite_ir_corridor_only": true,
+          "full_gravitational_consistency_claimed": false,
+          "link1_full_pass_claimed": false,
+          "link1_full_pass_granted": false,
+          "low_energy_map_inherited": "The map from Wilson coefficients to each witness's low-energy side (g2, |f2|, 4|beta|, the flip, hh, psi-psi and off-diagonal sensitivities) is inherited from the pinned Wave 26 composition with this lane's resolved weights and recomputed off-diagonal moments 3/13, 9/130 and 2/39.",
+          "metric_signature": "(-,+,+,+) MTW mostly-plus (Erratum E1 / HMRV 2203.08164v2)",
+          "open_items_outside_scope": [
+            "L1-OPEN-03: 4-subtracted R^4 g_0 smeared continuum positivity beyond flat-space tree-level B_4^{(1)}",
+            "Non-perturbative QCD hadronic light-by-light below mu_IR = 1 GeV",
+            "Strong-coupling / Planckian (M ~ M_P) gravitational loop corrections",
+            "Heavy spectral weight beyond the certified finite-IR corridor B > B_star"
+          ],
+          "single_channel_A5_A1c_inherited_unchanged": true,
+          "tree_level_regge_lt_s2": true,
+          "weak_coupling_M_ll_MP": true
+        },
+        "ir_prescription": "MPS(3, 2)",
+        "single_channel_margins": {},
+        "single_channel_pass": false,
+        "status": "FAIL_CLOSED_INVALID",
+        "undecided_bounds": [],
+        "validation_errors": [
+          "certified_bounds_unavailable:RuntimeError"
+        ]
+      },
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    },
+    {
+      "case": "missing_bounds",
+      "details": {
+        "admissible": false,
+        "bounds_source": {
+          "coupled_multichannel": "this lane: resolved weights, zero-cutoff certificates, MPS(3, 2) c0(eps)",
+          "gate_bounds_sha256": null,
+          "single_channel_hgamma": "this lane: a(p) = (3/4)(1 - p^2), beta^2 per unit weight 1759/660, MPS(3, 2) c0(eps)",
+          "single_channel_inherited": "Wave 25 A5 and A1c handoffs, SHA-256 pinned, inherited unchanged"
+        },
+        "coupled_multichannel_margins": {},
+        "coupled_multichannel_pass": false,
+        "excluded_only_by_coupled_sdp": false,
+        "failed_bounds": [],
+        "finite_ir_corridor": {
+          "evaluated": false,
+          "reason": "invalid input",
+          "statement": "The coupled witnesses and the single-channel h-gamma diagonals of this lane are certified positive only for heavy states with B = (2J+1) sqrt(x) <= B_star at this m_IR/M, i.e. below an impact-parameter scale set by the IR cutoff. No finite-IR prescription is positive at every spin (c2_nogo_theorem.md). The inherited Wave 25 A5 and A1c single-channel bounds keep the IR treatment of their own lanes."
+        },
+        "honest_open_assumptions": {
+          "c_R2_4d_topological_note": "In pure 4D gravity, the Gauss-Bonnet combination R^2 - 4 R_{mn}^2 + R_{mnrs}^2 is topological and does not enter 4-pt pure-graviton scattering; physical dispersive sensitivity enters via dilaton/modulus mixing or mixed curvature-photon operators (c_R2F2).",
+          "finite_ir_corridor_only": true,
+          "full_gravitational_consistency_claimed": false,
+          "link1_full_pass_claimed": false,
+          "link1_full_pass_granted": false,
+          "low_energy_map_inherited": "The map from Wilson coefficients to each witness's low-energy side (g2, |f2|, 4|beta|, the flip, hh, psi-psi and off-diagonal sensitivities) is inherited from the pinned Wave 26 composition with this lane's resolved weights and recomputed off-diagonal moments 3/13, 9/130 and 2/39.",
+          "metric_signature": "(-,+,+,+) MTW mostly-plus (Erratum E1 / HMRV 2203.08164v2)",
+          "open_items_outside_scope": [
+            "L1-OPEN-03: 4-subtracted R^4 g_0 smeared continuum positivity beyond flat-space tree-level B_4^{(1)}",
+            "Non-perturbative QCD hadronic light-by-light below mu_IR = 1 GeV",
+            "Strong-coupling / Planckian (M ~ M_P) gravitational loop corrections",
+            "Heavy spectral weight beyond the certified finite-IR corridor B > B_star"
+          ],
+          "single_channel_A5_A1c_inherited_unchanged": true,
+          "tree_level_regge_lt_s2": true,
+          "weak_coupling_M_ll_MP": true
+        },
+        "ir_prescription": "MPS(3, 2)",
+        "single_channel_margins": {},
+        "single_channel_pass": false,
+        "status": "FAIL_CLOSED_INVALID",
+        "undecided_bounds": [],
+        "validation_errors": [
+          "certified_bounds_unavailable:FileNotFoundError"
+        ]
+      },
+      "expected": "FAIL_CLOSED_INVALID",
+      "pass": true,
+      "status": "FAIL_CLOSED_INVALID"
+    }
+  ]
+}
