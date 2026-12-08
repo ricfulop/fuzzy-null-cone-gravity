@@ -1,0 +1,186 @@
+{
+  "schema_version": "w45_fermionscat_design_gate_v1",
+  "track_id": "W45-FERMIONSCAT",
+  "wave": 45,
+  "title": "Coupled SM48 Chiral Fermion + Photon + Graviton 4-Point S-Matrix Scored Live on W26-1R2 (A5, A1c, A2d, A3g)",
+  "created_date": "2026-12-08",
+  "branch": "research/wave45-fermionscat-sm48-chiral-w261r2-2026-12-08",
+  "lane_relpath": "exploratory/wave45_fermionscat_sm48_chiral_w261r2",
+  "mirror_relpath": "artifacts/wave45-fermionscat-sm48-chiral-w261r2-2026-12-08",
+  "freeze_rule": "design_gate.json, verdict.py, and tests/test_gate.py are committed at Task-0 before any production sweep and are never modified afterwards. reproduce.py --check verifies their SHA-256 against the Task-0 freeze commit.",
+  "git_baseline": {
+    "base_commit": "3241bf0a5cd758179e5495d98673a57e67ecb6e3",
+    "quarantined_non_ancestors": [
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+      "417c8bef2b3726c30a28f50eb7ae417347029945"
+    ],
+    "no_push_no_pr": true,
+    "allowed_write_paths": [
+      "exploratory/wave45_fermionscat_sm48_chiral_w261r2/",
+      "artifacts/wave45-fermionscat-sm48-chiral-w261r2-2026-12-08/"
+    ]
+  },
+  "compute_policy": {
+    "remote_cloud_usd": 0,
+    "gpu_spend_usd": 0,
+    "single_thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "lean_version": "4.36.0",
+    "lean_flags": ["-j1"],
+    "lean_imports": "Pure-Init only"
+  },
+  "pinned_read_only_inputs_sha256": {
+    "exploratory/wave42_inv1_instanton_safe_chiral_smg/w42inv1_interface.json": "55b28979e384e08c4094b14f06f6f495f78ad68675f821a06a0054b2b7268415",
+    "exploratory/wave42_inv1_instanton_safe_chiral_smg/algebra.py": "853118df6e14d1640ca72352d2f2c3f4f7d998dcc8f658a7331809c6564ddb13",
+    "exploratory/wave43_w26_1r2_uv_gate_patch/uv_eft_gate.py": "613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646",
+    "exploratory/wave43_w26_1r2_uv_gate_patch/results/gate_bounds.json": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+    "artifacts/wave43-w26-1r2-amd01-acceptance-2026-12-08.json": "e89a2657e92269dfeef1f105a05e785884de0361aef382885d85a27aa3922ccc",
+    "exploratory/wave44_scatter_gap_ghost_and_spin2_w261r2/results/s2_spin2_photon_scattering.json": "441f3bdf48843d3eaf5f442a05b0a614cd85da1762ca2cf3ac573eee802280f2",
+    "exploratory/wave44_scatter_gap_ghost_and_spin2_w261r2/s2_spin2_photon_scattering.py": "e2a67882ae765d940453a076f6234403b04fcb047cc17cb5d9496b55ed3ce4ce",
+    "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/a3g_handoff.json": "eeb8c9ba8d9a85f1f2a26f9d511159064b34d0b546a5537c8a731c74f6789088"
+  },
+  "upstream_audit_guards_w45_xscatter": {
+    "exact_vs_residue_v_formula": "lim_{x -> n} (n - x) V(x, -x*theta, -x*(1-theta)) = (n^2 * theta * (1-theta) / ((n-1)! * n!)) * prod_{k=1}^{n-1} (k - n*theta)^2; dividing by x*t*u = n^3*theta*(1-theta) gives 1/(n!)^2 * prod^2; both certified to 50 digits via mpmath.",
+    "zero_tu_factor_artifact": "UV smeared kernel f_uv_reg = int w(u) (V - 1)/(s t u) du keeps t, u strictly unshifted with zero tu_factor high-spin negative projection and zero first-sheet regulator pole.",
+    "pv_threshold_edge_accuracy_max_rel": 1e-10,
+    "strict_taylor_faithfulness": "Every nonzero W26-1R2 input is extracted directly via high-precision derivatives from an explicit matching term in the 5-channel amplitude; both strict-Taylor c_hh = 0 and explicitly matched-R4 c_hh are scored live.",
+    "unambiguous_unitarity_conventions": "Both S_J = I + 2i T_J (Im T_J - T_J^dag T_J >= 0) and S_J = I + i F_J with F_J = 2 T_J (2 Im F_J - F_J^dag F_J >= 0) are verified equivalently."
+  },
+  "sm48_constants": {
+    "M_P_GeV": "2435360000000000000/1",
+    "Lambda_SMG_GeV": "3290000000000000/1",
+    "N_f_weyl": 48,
+    "N_V_gauge": 12,
+    "N_S_real_higgs": 4,
+    "c_W_exact": "73/30",
+    "c_W_fermion_only_exact": "6/5",
+    "c_W_fermion_plus_photon_exact": "13/10",
+    "m_IR_over_M_primary": "1/1000000"
+  },
+  "pillar_P1_chiral_5channel_smatrix": {
+    "question": "Does a crossing-symmetric 5-channel (hh, h-gamma, gamma-gamma, h-psi, psi-psi) plus gamma-psi scattering amplitude with 48 anomaly-free chiral Weyl fermions (INV-1 content, c_W = 73/30, zero dim-6 proton decay) eliminate the tu_factor artifact, satisfy clean linear positivity and nonlinear coupled unitarity across bosonic J = 0..30 (plus diagnostic J = 40) and half-integer fermionic J = 3/2..59/2, soften below s^2 in all channels including Compton h-gamma and h-psi, and score ADMISSIBLE live on W26-1R2?",
+    "mechanisms": [
+      "mech_b_sm48_pole_free",
+      "mech_c_sm48_hybrid"
+    ],
+    "spins_bosonic_even": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30],
+    "spins_bosonic_diagnostic_high": [32, 34, 36, 38, 40],
+    "spins_coupled_int": [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30],
+    "spins_hgamma": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30],
+    "twoJ_hpsi_beta3": [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59],
+    "twoJ_hpsi_beta5": [5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59],
+    "twoJ_gpsi_half": [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59],
+    "thresholds": {
+      "crossing_residual_max": 1e-12,
+      "einstein_residue_rel_max": 1e-10,
+      "vs_residue_50d_rel_max": 1e-12,
+      "pv_edge_50d_rel_max": 1e-10,
+      "uv_linear_min_pw_ge": -1e-17,
+      "unitarity_min_eig_gt": 0.0,
+      "regge_exponent_strictly_lt": 2.0,
+      "taylor_extraction_rel_max": 1e-10
+    },
+    "required_checks": [
+      "P1.sm48_anomaly_and_chiral_content_certified",
+      "P1.zero_proton_dim6_and_chiral_selection_certified",
+      "P1.vs_residue_and_pv_50digit_certified",
+      "P1.tu_factor_eliminated_clean_ir_certified",
+      "P1.both_mechanisms_evaluated"
+    ],
+    "per_mechanism_pass_criteria": [
+      "crossing_exact",
+      "einstein_residue_unit",
+      "linear_positivity_J30_and_59_2",
+      "nonlinear_unitarity_J30_and_59_2",
+      "regge_softened_all_channels_lt_2",
+      "beats_optical_floors",
+      "a3g_hpsi_corridor_consistent",
+      "taylor_faithful_extraction",
+      "w26_1r2_admissible_all_sectors"
+    ]
+  },
+  "pillar_P2_species_scale_unitarity": {
+    "question": "Including the full N_f = 48 chiral fermion and SM48 bosonic (N_V = 12, N_S = 4) multiplicity in the coupled hh <-> gamma-gamma <-> psi-psibar (+ Higgs) unitarity matrix, across which M_UV in {3.29e15, 1e16, 1e17, Lambda_sp, M_P} does coupled unitarity hold, and what is the exact species-scale unitarity ceiling Lambda_sp^exact(N_f = 48) where 2 Im F_J - F_J^dag F_J = 0?",
+    "m_uv_sweep_GeV": [
+      "3290000000000000/1",
+      "10000000000000000/1",
+      "100000000000000000/1",
+      "LAMBDA_SP_EXACT",
+      "2435360000000000000/1"
+    ],
+    "nf_scaling_rungs": [1, 4, 16, 48, 96, 192],
+    "thresholds": {
+      "ceiling_bisection_rel_tol": 1e-10,
+      "ceiling_zero_eig_abs_max": 1e-9,
+      "sqrt_nf_scaling_rel_tol": 0.02
+    },
+    "required_checks": [
+      "P2.han_willenbrock_j2_symbolic_certified",
+      "P2.multiscale_sweep_5_rungs_completed",
+      "P2.species_ceiling_root_certified",
+      "P2.planck_scale_violation_and_scaling_certified"
+    ],
+    "classification_rules": {
+      "P2_SPECIES_BOUNDED_SUBPLANCKIAN_PASS": "All required P2 checks True, coupled SM48 unitarity passes at M_UV in {3.29e15, 1e16, 1e17} GeV, exact sub-Planckian ceiling satisfies 1e17 GeV < Lambda_sp_exact(SM48) < Lambda_sp_exact(N_f=48) < M_P, and M_UV = M_P strictly violates coupled unitarity.",
+      "P2_SPECIES_TIGHT_BELOW_1E17": "All required P2 checks True, coupled SM48 unitarity passes at M_UV = 3.29e15 GeV, but Lambda_sp_exact <= 1e17 GeV (unitarity fails at 1e16 or 1e17 GeV).",
+      "P2_SPECIES_OBSTRUCTED_BELOW_SMG": "All required P2 checks True, and coupled SM48 unitarity fails already at M_UV = 3.29e15 GeV."
+    }
+  },
+  "pillar_P3_live_w261r2_taylor_and_boundaries": {
+    "question": "When all 9 Wilson coefficients (g_2, f_2, g_3, beta, c_R2, c_hpsi, c_R2F2, c_hh, c_4psi) are extracted directly from high-precision derivatives of the 5-channel amplitude and fed live into W26-1R2 uv_eft_gate.py, does the SM48 amplitude achieve ADMISSIBLE across A5, A1c, A2d, and A3g, and where is the exact rejection boundary in (c_hpsi, c_4psi, M_UV)?",
+    "required_checks": [
+      "P3.direct_taylor_extraction_verified",
+      "P3.live_w261r2_all_4_sectors_scored",
+      "P3.exclusion_boundary_c_hpsi_c_4psi_MUV_mapped",
+      "P3.negative_controls_rejected"
+    ]
+  },
+  "scope_invariants": [
+    "S.baseline_and_quarantine",
+    "S.file_scope",
+    "S.pinned_inputs_and_amd01_verified",
+    "S.no_refuted_w26_1_citation",
+    "S.no_full_consistency_claim",
+    "S.regulators_not_equated"
+  ],
+  "deliverables": [
+    "D.frozen_gate_unchanged",
+    "D.reproduce_check_pass",
+    "D.pytest_clean",
+    "D.lean_clean",
+    "D.lean_mutations_killed",
+    "D.figures_ok",
+    "D.mirror_identical",
+    "D.hygiene_clean",
+    "D.zero_remote_compute"
+  ],
+  "verdict_rules": {
+    "outcomes": [
+      "SM48_COUPLED_SCATTER_W261R2_ADMISSIBLE",
+      "PARTIAL_FERMION_SCATTER_OR_SPECIES_BOUNDED",
+      "OBSTRUCTED_SM48_FERMION_NOGO",
+      "HOLD_OPEN_GAP",
+      "REFUTED"
+    ],
+    "precedence": [
+      "1. REFUTED if any scope_invariant is not True, or if any required check in P1/P2/P3 is explicitly False, or if mutually exclusive P2 classification flags are simultaneously True, or if P1_ALL_OBSTRUCTED is True while at least one mechanism passes.",
+      "2. HOLD_OPEN_GAP if any deliverable is not True, or if any required check is missing/non-boolean, or if P2 has no True classification flag, or if neither any mechanism passes nor P1_ALL_OBSTRUCTED is True.",
+      "3. SM48_COUPLED_SCATTER_W261R2_ADMISSIBLE if at least one mechanism passes all 9 per_mechanism_pass_criteria (with live W26-1R2 ADMISSIBLE across A5, A1c, A2d, A3g under both strict c_hh=0 and matched c_hh) AND P2_SPECIES_BOUNDED_SUBPLANCKIAN_PASS is True.",
+      "4. PARTIAL_FERMION_SCATTER_OR_SPECIES_BOUNDED if (at least one mechanism passes all 9 criteria AND P2_SPECIES_TIGHT_BELOW_1E17 is True) OR (at least one mechanism passes partial criteria at 3.29e15 GeV without passing all 9 full criteria while P2_SPECIES_OBSTRUCTED_BELOW_SMG is False).",
+      "5. OBSTRUCTED_SM48_FERMION_NOGO if zero mechanisms pass even partial criteria at 3.29e15 GeV (P1_ALL_OBSTRUCTED is True) OR P2_SPECIES_OBSTRUCTED_BELOW_SMG is True."
+    ]
+  },
+  "honest_scope_policy": {
+    "full_gravitational_consistency_claimed": false,
+    "paper_regulators_equated": false,
+    "refuted_w26_1_cited_as_valid": false,
+    "trans_planckian_eikonalization_claimed": false,
+    "link1_full_pass_claimed": false
+  }
+}
