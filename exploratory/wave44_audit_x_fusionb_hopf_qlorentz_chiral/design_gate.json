@@ -1,0 +1,32 @@
+{
+  "audit": "W44-XFUSIONB",
+  "baseline": "9a62ab4147278e8bb5a6a19fb6c58462354e852f",
+  "target_freeze": "4de67bcb",
+  "target_final": "cc7ae4d9",
+  "target_frozen_files": ["design_gate.json", "verdict.py", "test_gate.py", "conftest.py"],
+  "target_mirror_files": 39,
+  "quarantine": ["c3c4dca468a3024c2850e16d0cb2809dc2bc34e9", "a0a5f688fbb2e7f5059e872d5cf42876024236f8", "417c8bef2b3726c30a28f50eb7ae417347029945"],
+  "areas": [128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536],
+  "top_pair_defects": {"gg_probe": 3.0325e-6, "gg_ir": 1.5438e-6, "gf_ir": 3.6758e-7},
+  "thresholds": {"operator_abs": 1e-10, "benchmark_rel": 0.001, "slope_error": 0.01, "sewing_relative_eigenvalue": -1e-12, "kms_identity_rel": 1e-9, "kms_stationarity_abs": 1e-10, "alpha": 0.99564, "alpha_abs": 0.00001, "residue_sum_abs": 1e-12},
+  "stress": {
+    "words": ["ggg", "ggf", "gff", "fgfgf", "gfgfg"],
+    "small_p": [7, 8, 9],
+    "controls": ["primitive helicity", "primitive q-Gelfand-Naimark", "bosonic link Gram", "negative-loop ungraded Gram"],
+    "boundary": "Compare genuine module endpoints and deliberately compressed interior endpoints, fixed IR weights and weights tracking p, odd whole words with even and odd numbers of fermion strands, and different Koszul parenthesizations."
+  },
+  "claims": {
+    "custody": "Pinned ancestry including all quarantine exit codes, four unchanged frozen files, and 39 byte-identical mirrored target files.",
+    "upstream_replay": "Live check, pytest with warnings fatal, 35 Lean theorems and 27 rejected mutations agree with the frozen target.",
+    "b1_hopf": "Declared Hopf pair and triple closure, coassociativity, low-channel R intertwiner, fixed weight scaling, full-product O2 and ribbon statistics obstruction.",
+    "b1_sewing": "Unchanged scoped even-interface ghost counts and graded positivity; area exponent and 43 thermal rows reproduce.",
+    "b2_spectral": "Exact gap count and residue signs, residue sum and certified contour exclusion for the literal convention; horizon-map W prime exceeds one from area 256.",
+    "stress_scope": "Any additional sign, truncation or scaling qualification must be reported when it changes how a target statement can be read, while a counterexample inside the original central hypotheses refutes the relevant pillar."
+  },
+  "binary_rules": {
+    "REFUTED": "A confirmed custody integrity failure or an independent counterexample to a central claim under its declared hypotheses.",
+    "AMENDED": "No refutation, but at least one required check is unverified, a replay diverges, or a material scope or quantitative amendment is supported.",
+    "VERIFIED_PASS": "All required evidence is present and passing, with no refutation or material amendment."
+  },
+  "scope": "Finite specified so(2,1), spin-network and spectral models. Local single-thread CPU only. Distinct paper regulators."
+}

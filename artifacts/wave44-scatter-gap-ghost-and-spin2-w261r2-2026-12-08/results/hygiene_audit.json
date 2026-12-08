@@ -1,0 +1,129 @@
+{
+  "all_scope_ok": true,
+  "git": {
+    "all_quarantined_excluded": true,
+    "base_commit_ancestor_ok": true,
+    "branch": "research/wave44-scatter-gap-ghost-and-spin2-w261r2-2026-12-08",
+    "branch_ok": true,
+    "file_scope_ok": true,
+    "freeze_commit_ancestor_ok": true,
+    "frozen_gate_checks": {
+      "design_gate.json": {
+        "disk_sha256": "87041b36c7cb29baae2cb0ede93c2d3ad21436192fae1ed6ef877542d878edf1",
+        "freeze_sha256": "87041b36c7cb29baae2cb0ede93c2d3ad21436192fae1ed6ef877542d878edf1",
+        "ok": true
+      },
+      "tests/test_gate.py": {
+        "disk_sha256": "40210e7a2bb9416fe4a63dd82da5df0c3df6dfa6ec4fb689965491df4862bd20",
+        "freeze_sha256": "40210e7a2bb9416fe4a63dd82da5df0c3df6dfa6ec4fb689965491df4862bd20",
+        "ok": true
+      },
+      "verdict.py": {
+        "disk_sha256": "01f5c6120c33209d969c8d808866cf7842039eea157af019c1aad78c85a40daa",
+        "freeze_sha256": "01f5c6120c33209d969c8d808866cf7842039eea157af019c1aad78c85a40daa",
+        "ok": true
+      }
+    },
+    "frozen_gate_unchanged": true,
+    "head_commit": "1d7dc02b96ed3d53a7f54e6ab1e402f7a68c266a",
+    "outside_scope_paths": [],
+    "quarantine_checks": {
+      "417c8bef2b3726c30a28f50eb7ae417347029945": {
+        "excluded_ok": true,
+        "exit_code": 1
+      },
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8": {
+        "excluded_ok": true,
+        "exit_code": 1
+      },
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9": {
+        "excluded_ok": true,
+        "exit_code": 1
+      }
+    },
+    "touched_paths_count": 54
+  },
+  "hygiene_clean": true,
+  "lane_scan": {
+    "clean": true,
+    "exists": true,
+    "file_count": 27,
+    "json_count": 8,
+    "pdf_count": 2,
+    "png_count": 2,
+    "violations": []
+  },
+  "mirror_comparison": {
+    "diffs": [],
+    "lane_file_count": 27,
+    "mirror_exists": true,
+    "mirror_file_count": 27,
+    "mirror_identical": true
+  },
+  "mirror_scan": {
+    "clean": true,
+    "exists": true,
+    "file_count": 27,
+    "json_count": 8,
+    "pdf_count": 2,
+    "png_count": 2,
+    "violations": []
+  },
+  "pins": {
+    "all_pins_ok": true,
+    "amd01_accepted_ok": true,
+    "pins": {
+      "artifacts/wave43-w26-1r2-amd01-acceptance-2026-12-08.json": {
+        "actual": "e89a2657e92269dfeef1f105a05e785884de0361aef382885d85a27aa3922ccc",
+        "expected": "e89a2657e92269dfeef1f105a05e785884de0361aef382885d85a27aa3922ccc",
+        "ok": true
+      },
+      "exploratory/wave29_w26_1r_coupled_eft_sdp_repair/mps.py": {
+        "actual": "f4eda30512c8100013ef4bdbca3a91c41c3ba702944361a2e541e096db89b5c2",
+        "expected": "f4eda30512c8100013ef4bdbca3a91c41c3ba702944361a2e541e096db89b5c2",
+        "ok": true
+      },
+      "exploratory/wave29_w26_1r_coupled_eft_sdp_repair/results/gate_bounds.json": {
+        "actual": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+        "expected": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+        "ok": true
+      },
+      "exploratory/wave42_inv3_ghostfree_sm48_uv_graviton_synthesis/results.json": {
+        "actual": "1f82c9c95b72e6eea6a16889c5ad4f78779d15a44ee8a20d26fddb2861fa73d0",
+        "expected": "1f82c9c95b72e6eea6a16889c5ad4f78779d15a44ee8a20d26fddb2861fa73d0",
+        "ok": true
+      },
+      "exploratory/wave43_fusion_a_smg_softcut_spin2_amplitude/optical.py": {
+        "actual": "628fec24261b1918ccee59393539c8587cd53e7b0524f8aade9447bc8de4055f",
+        "expected": "628fec24261b1918ccee59393539c8587cd53e7b0524f8aade9447bc8de4055f",
+        "ok": true
+      },
+      "exploratory/wave43_fusion_a_smg_softcut_spin2_amplitude/results.json": {
+        "actual": "7c0f64c13b46684f904f73524a4720057d6911159feaae51fc41f67f5fa55c88",
+        "expected": "7c0f64c13b46684f904f73524a4720057d6911159feaae51fc41f67f5fa55c88",
+        "ok": true
+      },
+      "exploratory/wave43_fusion_b_multiparticle_qlorentz_chiral_matter/results/s4_b2_spectral.json": {
+        "actual": "4de30cd75371154a9cbb7f0c7b9217033f7d9e5a3a443c148962ac438dcebdfc",
+        "expected": "4de30cd75371154a9cbb7f0c7b9217033f7d9e5a3a443c148962ac438dcebdfc",
+        "ok": true
+      },
+      "exploratory/wave43_fusion_b_multiparticle_qlorentz_chiral_matter/s4_b2_spectral.py": {
+        "actual": "fbea028f0b87f5f58a8cbc382a8133f9c7bb434bcbd3f8005a77d219d8fb6a13",
+        "expected": "fbea028f0b87f5f58a8cbc382a8133f9c7bb434bcbd3f8005a77d219d8fb6a13",
+        "ok": true
+      },
+      "exploratory/wave43_w26_1r2_uv_gate_patch/results/gate_bounds.json": {
+        "actual": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+        "expected": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+        "ok": true
+      },
+      "exploratory/wave43_w26_1r2_uv_gate_patch/uv_eft_gate.py": {
+        "actual": "613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646",
+        "expected": "613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646",
+        "ok": true
+      }
+    }
+  },
+  "schema_version": "w44_scatter_hygiene_v1"
+}

@@ -1,0 +1,148 @@
+{
+  "lane": "W44-LORENTZ3D",
+  "title": "Upgrade of the W43-FUSION-B 2+1D U_q(su(1,1)) multi-particle Hopf model to a six-generator 3+1D q-Lorentz Hopf algebra with Koszul-graded 48-Weyl chiral matter: 15 commutators, *-structures at |q| = 1 and real q, chirality, sewing, area law and a 3+1D Theorem A",
+  "freeze_rule": "This file, verdict.py and test_gate.py are frozen at the Task-0 commit and are never edited afterwards. Stages compute the summary consumed by verdict.reduce; thresholds live only here and the label rules only in verdict.py, which implements the 'flags' and 'rules' sections below.",
+  "baseline_commit": "9a62ab4147278e8bb5a6a19fb6c58462354e852f",
+  "branch": "research/wave44-lorentz3d-uq-so31-chiral-matter-2026-12-08",
+  "quarantined_commits": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "prior_tracks_read_only": {
+    "W43_FUSION_B": {
+      "final_commit": "cc7ae4d936ea8b744a51c3aca55743b2ed8f1317",
+      "task0_commit": "4de67bcbf5b4270e329fe3649d4c89f56d94ad34",
+      "path": "exploratory/wave43_fusion_b_multiparticle_qlorentz_chiral_matter",
+      "facts_used": "2+1D Drinfeld-Jimbo U_q(su(1,1)) model on (L_z, K_x, K_y) at k = floor(A/4), p = k + 2, q = exp(i pi/p); its two-particle defect |M - [2M]_q/2| (committed IR series, M = 4, used as a reproduction target); Koszul grading versus the Fermi-loop sign of the SU(2)_k corner (Temperley-Lieb Grams, chains, Jones-Wenzl P_4 mixed punctures); area model 48 N_cell log 2 - log 2 plus singlet paths; Bisognano-Wichmann statistics and the KMS residual definition; deliverable and Lean conventions"
+    },
+    "W42_INV2": {
+      "final_commit": "19c798d6317382c5c355919e85c95b17a72ad264",
+      "task0_commit": "ecffb66bafb2f228d96361fc96e0b3e53bd8a639",
+      "path": "exploratory/wave42_inv2_covariant_horizon_algebra_uq_boost",
+      "facts_used": "2B q-Gel'fand-Naimark module with six Hermitian generators (shells k0..p - 1 - k0, w_j = [j - k0]_q [j + k0]_q, classical rotations), its probe and IR closed forms P_2B = 2(1 - [5]_q/5) + 3(1 - [7]_q/7) and E_2B = 2(1 - [5]_q/5); Theorem A (||D||_rho >= ||L||_rho for [rho, X] = 0) and its single-graviton IR corollary; W42-INV2 writes K_x = i[L_y, K_z], K_y = -i[L_x, K_z], which is the standard vector convention rotated by pi about z on (K_x, K_y) only: it preserves the (L_z, K_x, K_y) subalgebra and the closed forms but not the six-generator vector relations, so this lane uses the standard vector convention"
+    },
+    "W42_INV1": {
+      "final_commit": "f159fb345e431e90adbe01d18fabfbcd9ffb16f7",
+      "task0_commit": "010e038ae835447b7594fe9efb8137da15f15f8f",
+      "path": "exploratory/wave42_inv1_instanton_safe_chiral_smg",
+      "facts_used": "matter content only: 48 left-handed Weyl components (three families of 16 including nu_R) with exact U(1)_{B-L}; no INV-1 dynamics is used"
+    }
+  },
+  "outcomes": [
+    "LORENTZ3D_CONSTRUCTIVE_BREAKTHROUGH",
+    "PARTIAL_3D_IR_UNITARY_WITH_EXACT_FINITE_NOGO",
+    "OBSTRUCTED_3D_EXACT_NOGO",
+    "HOLD_INCONCLUSIVE"
+  ],
+  "scales": {
+    "areas_planck": [128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536],
+    "level_primary": "k(A) = floor(A/4), p = k + 2; every gated series uses it",
+    "level_secondary": "k2(A) = floor(sqrt(A)), p2 = k2 + 2 (design 3D-A diagnostic only, never gating)",
+    "corner_cells": "N_cell(A) = 2 floor((floor(sqrt(A)) + 1)^2/2) spin-1/2 punctures per chiral sector (inherited from W42-INV2 and W43-FUSION-B)",
+    "numeric_ladders": {
+      "theorem_a_qgn_single_p": [8, 12, 16, 24, 32],
+      "theorem_a_qgn_two_p": [7, 8],
+      "sewing_points_max": 8,
+      "sewing_chain_sectors": [[4, 4], [4, 5], [5, 5]],
+      "sewing_chain_n": [1, 2, 3, 4, 5, 6, 7, 8],
+      "mixed_graviton_fermions_max": 6,
+      "random_inner_products": 16
+    }
+  },
+  "algebra": {
+    "complexification": "so(3,1)_C = sl(2)_A (+) sl(2)_B with A_i = (L_i + i K_i)/2, B_i = (L_i - i K_i)/2, so L_i = A_i + B_i and K_i = -i (A_i - B_i); classically [L_i, L_j] = i eps_ijk L_k, [L_i, K_j] = i eps_ijk K_k, [K_i, K_j] = -i eps_ijk L_k (15 commutators among the six generators)",
+    "quantization": "U_q(sl2)_A (x) U_q(sl2)_B (Drinfeld-Jimbo, both factors at the same q): [A_z, E_A] = E_A, [A_z, F_A] = -F_A, [E_A, F_A] = [2 A_z]_q, the same for B, and every A generator commutes with every B generator (15 defining relations); Cartesian form A_x = (E_A + F_A)/2, A_y = (E_A - F_A)/(2i), A_z, likewise for B; the Lorentz generators are L_i = A_i + B_i and K_i = -i (A_i - B_i)",
+    "coproduct": "symmetric Drinfeld-Jimbo form in each factor: Delta(A_z) = A_z (x) 1 + 1 (x) A_z, Delta(E_A) = E_A (x) q^(A_z) + q^(-A_z) (x) E_A, Delta(F_A) = F_A (x) q^(A_z) + q^(-A_z) (x) F_A, likewise for B; Delta(L_i), Delta(K_i) follow linearly",
+    "r_matrix": "R = R_A (R_B)_21^(-1) (quantum-double orientation), with R_X = q^(2 X_z (x) X_z) sum_n q^(n(n-1)/2) (q - q^-1)^n/[n]_q! (q^(n X_z) E_X^n (x) F_X^n q^(-n X_z))",
+    "modules": "(j_A, j_B) = V_jA (x) V_jB with the standard U_q(su2) spin-j module V_j: A_z|m> = m|m>, E|m> = sqrt([j - m]_q [j + m + 1]_q)|m + 1>, F = E^T; single particles: graviton g = (2,0) (+) (0,2) (helicities +-2), chiral Weyl fermion f = (1/2,0), its mirror fbar = (0,1/2) (diagnostic and Dirac pairing only), vector v = (1/2,1/2) (invariant-form test only); multi-particle states carry the coproduct action",
+    "star_compact": "E_X^* = F_X, X_z^* = X_z for X in {A, B} (the compact real form su(2) (+) su(2), in which L_i is Hermitian and K_i anti-Hermitian)",
+    "star_lorentz": "E_A^* = F_B, F_A^* = E_B, A_z^* = B_z and the B -> A images (the so(3,1) real form: classically L_i^* = L_i and K_i^* = K_i); an invariant Hermitian form G on a module satisfies X^dagger G = G X^* for the six generators",
+    "chirality_grading": "Gamma_A = exp(2 pi i A_z), Gamma_B = exp(2 pi i B_z) (group-like because A_z, B_z are primitive, central on type-1 modules, (-1)^(2 j_A) and (-1)^(2 j_B) on (j_A, j_B)); the fermion parity (-1)^F = Gamma_A Gamma_B = exp(2 pi i L_z) is the Koszul grading"
+  },
+  "designs": {
+    "A": "root of unity q = exp(i pi/p), [x]_q = sin(pi x/p)/sin(pi/p); single-particle modules need 2j <= k (level-k truncation; holds for the declared particles at every rung)",
+    "B": "real q = exp(-pi/p), [x]_q = sinh(pi x/p)/sinh(pi/p) (same |log q| as A); no truncation",
+    "B1_diagnostic": "real q = exp(-1/p), [x]_q = sinh(x/p)/sinh(1/p); recorded next to B and never gating",
+    "H_comparison": "Hermitian six-generator W42-INV2 2B q-Gel'fand-Naimark modules at q = exp(i pi/p): graviton k0 = 2 (shells 2..p - 3), Weyl fermion k0 = 1/2 (shells 1/2..p - 3/2), K_z |j,m> = C_j sqrt(j^2 - m^2)|j-1,m> - C_(j+1) sqrt((j+1)^2 - m^2)|j+1,m>, C_j = i sqrt(w_j/(4 j^2 - 1)), K_x = -i[L_y, K_z], K_y = i[L_x, K_z]; two-particle states use the primitive coproduct; not a Hopf-algebra module; used for Theorem A only"
+  },
+  "metrics": {
+    "comm15": "for every design and rung: the 15 defect operators D_XY = [X, Y] - (classical right-hand side) for the pairs of the six Lorentz generators on the modules f, g, g (x) f and g (x) g (two-particle via Delta); worst_by_rung = max over the 15 pairs of the operator norm ||D_XY|| (the worst case over all states of the module); closed form: the defects are diagonal in the weight basis, the four deformed pairs ([L_x,L_y], [K_x,K_y], [L_x,K_y], [K_x,L_y]) give max over weights (a, b) of |delta(a)| + |delta(b)| with delta(x) = x - [2x]_q/2, and the other eleven are exactly zero; gating series are the 40-digit closed forms, verified against dense numerics",
+    "hopf6": "on two-particle modules g (x) g, g (x) f, f (x) fbar, Dirac (x) Dirac and three-particle modules g (x) g (x) f, g (x) f (x) fbar, f (x) f (x) f, at every rung: closure residual = max over the 15 defining relations of ||lhs - rhs|| / max(1, ||rhs||) on the coproduct images; coassociativity = max over the six generators of ||(Delta (x) id) Delta(X) - (id (x) Delta) Delta(X)||; R-matrix = max ||R Delta(X) - Delta^op(X) R|| / (||R|| ||Delta(X)||) on g (x) g, g (x) f, f (x) f, f (x) fbar; QYBE = ||R12 R13 R23 - R23 R13 R12|| / ||R||^3 on f (x) f (x) f, g (x) f (x) fbar, g (x) g (x) f; star_hopf = the smaller of the Lorentz-star coalgebra residuals max_X ||(G (x) G)^-1 Delta(X)^dagger (G (x) G) - Delta(X^*)|| (compatible) and the same with Delta^op (anti-compatible), with G the invariant form [[0, 1], [1, 0]] on Dirac and on g",
+    "unitarity_uv": "Lorentz star: on Dirac = f (+) fbar, g, v, Dirac (x) Dirac, g (x) Dirac, g (x) g, the real space of invariant Hermitian forms; positivity margin = max over unit Frobenius-norm forms of the smallest eigenvalue; isotropic certificate = number of weight vectors u with G_uu = 0 for every invariant form (every weight vector with a_u != b_u is one); posdef_by_rung = every declared module has no isotropic weight vector and margin > posdef_margin_min; certificate_by_rung = every declared module has at least one isotropic weight vector",
+    "unitarity_ir": "ir_herm_lb_by_rung = 2 max |Im lambda_z(psi)| over the K_z eigenvectors psi (weight vectors) of f, g, g (x) f and g (x) g; for every positive-definite inner product G, ||(K_z - K_z^(dagger_G)) psi||_G >= 2 |Im lambda_z(psi)| ||psi||_G (Cauchy-Schwarz), so this is a lower bound on the Lorentz Hermiticity defect of the declared IR states in every positive inner product; the compact-form value (max over the six generators) and a check of the bound on random positive inner products are recorded",
+    "chirality": "on f (x) f, f (x) f (x) f, g (x) f, g (x) f (x) f, g (x) g (x) f: mirror components = dimension of the Gamma_B = -1 subspace; centrality residual = max ||[Gamma_A or Gamma_B, Delta(X) or R]||; weyl_intertwiner_dim = dimension of the space of maps T with T X_f = X_fbar T for all six generators; casimir_gap = |C_A(f) - C_A(fbar)| with C_A = F_A E_A + [A_z]_q [A_z + 1]_q; anomaly_sums_zero = the 48 left-handed Weyl components (three families of Q, u^c, d^c, L, e^c, nu^c) have sum Y = sum Y^3 = sum (B-L) = sum (B-L)^3 = 0",
+    "sewing": "doubled corner (A and B chiral sectors) at loop value delta = [2]_q of the design: Gram = G_TL(n_L, delta_L) (x) G_TL(n_R, delta_R) on link states, n_L, n_R in 0..sewing_points_max (n_L + n_R >= 1); forms: bosonic (delta_L = delta_R = delta), naive Fermi (both -delta, ungraded), full-word Koszul ((-1)^(tri(n_L + n_R)) times naive), graded tensor product ((-1)^(tri(n_L) + tri(n_R)) times naive, gating); mixed: one graviton puncture (Jones-Wenzl P_4 on four A strands) plus n_L A fermions and n_R B fermions, n_L, n_R in 0..mixed_graviton_fermions_max; chains T_N = sym(G exp(-H)^N) with H = sum (1 - e_i/delta) over both sectors on sewing_chain_sectors; ghosts = eigenvalues below -1e-12 max|eig|; identity residual = max |G_naive - (-1)^(floor(n_L/2) + floor(n_R/2)) (S_L (x) S_R)(G_b (x) G_b)(S_L (x) S_R)|",
+    "area": "S_tot(A) = 2 log(singlet paths of N_cell spin-1/2 punctures in one chiral sector; level-k paths for A, untruncated paths for B) + 48 N_cell log 2 - log 2 + log(dim of the two-graviton module g (x) g); alpha_loc = log(S_tot(A_top)/S_tot(A_prev))/log(A_top/A_prev); subdivision = path-concatenation gluing of each chiral sector and parity-graded gluing of the fermion modes over the inherited split family",
+    "theorem_a_3d": "Hermitian H-comparison modules: single graviton and single Weyl fermion at theorem_a_qgn_single_p, two-particle graviton (x) graviton and graviton (x) fermion at theorem_a_qgn_two_p; for each boost direction a in {x, y, z}, rho_a = exp(-2 pi K_a)/Z (and, single-particle only, the tracial state 1/d) and each transverse b != a with c the third index: Y_ab = eps_bac K_c (so [L_b, K_a] = i Y_ab), D_ab = [K_a, Y_ab] + i L_b; record ||D_ab||_rho, ||L_b||_rho, the identity residual |Tr(rho L_b D_ab) - i(Tr(rho Y_ab^2) + Tr(rho L_b^2))| / (Tr(rho Y_ab^2) + Tr(rho L_b^2)), stationarity ||[K_a, rho]||_F/(||K_a||_F ||rho||_F), the KMS residual (Bisognano-Wichmann states, W42-INV2 definition, seed 42), the transverse sum Tr(rho (L^2 - L_a^2)) against the floor k0 on single-particle rungs, and the spread of ||D_ab||_rho over the six (a, b) pairs relative to its mean"
+  },
+  "thresholds": {
+    "w43_reproduction_rel": 1e-12,
+    "inv2_closed_form_abs": 1e-12,
+    "construction_validity_rel": 1e-10,
+    "closure_rel": 1e-10,
+    "coassociativity_abs": 1e-10,
+    "r_matrix_rel": 1e-10,
+    "qybe_rel": 1e-10,
+    "star_hopf_abs": 1e-10,
+    "comm15_top_abs": 1e-3,
+    "scaling_slope_max": -0.9,
+    "monotone_rungs": 4,
+    "monotone_slack": 1e-15,
+    "exact_commutator_abs": 1e-12,
+    "closed_form_abs": 1e-11,
+    "posdef_margin_min": 1e-9,
+    "ir_herm_top_abs": 1e-3,
+    "casimir_gap_min": 0.5,
+    "centrality_abs": 1e-12,
+    "sew_rel": -1e-12,
+    "koszul_identity_abs": 1e-12,
+    "alpha_abs": 0.01,
+    "subdivision_nats": 1e-9,
+    "theorem_a_identity_rel": 1e-9,
+    "floor_rel": 1e-9,
+    "stationarity": 1e-10,
+    "kms_residual": 1e-10,
+    "direction_spread_rel": 1e-8
+  },
+  "flags": {
+    "COMMON": "w43_ir_reproduction_max_rel <= w43_reproduction_rel (the 3D-A two-graviton defect at total A-weight 4 equals the committed W43-FUSION-B IR series at all ten rungs) and inv2_qgn_closed_form_max_abs <= inv2_closed_form_abs and construction_validity_max_rel <= construction_validity_rel",
+    "HOPF6_d": "closure_residual_max <= closure_rel and coassociativity_residual_max <= coassociativity_abs and r_matrix_residual_max <= r_matrix_rel and qybe_residual_max <= qybe_rel and star_hopf_residual <= star_hopf_abs",
+    "COMM15_d": "gg and gf worst-case series: top rung <= comm15_top_abs, least-squares log-log slope over the top monotone_rungs rungs <= scaling_slope_max, non-increasing over those rungs; exact_commutators_max_abs <= exact_commutator_abs; closed_form_max_abs <= closed_form_abs",
+    "CHIRAL_d": "mirror_components_total == 0 and centrality_residual_max <= centrality_abs and weyl_intertwiner_dim == 0 and casimir_gap_min >= casimir_gap_min and anomaly_sums_zero",
+    "SEW_d": "graded_ghosts_total == 0 (sectors and mixed) and graded_chain_min_rel_eig >= sew_rel and koszul_identity_residual_max <= koszul_identity_abs",
+    "AREA_d": "|alpha_local_top - 1| <= alpha_abs and subdivision_max_dev_nats <= subdivision_nats",
+    "THEOREM_A_3D_OK": "identity_residual_max <= theorem_a_identity_rel and ||D_ab||_rho >= ||L_b||_rho (1 - floor_rel) for every instance and the transverse sum >= floor (1 - floor_rel) on every single-particle rung and stationarity_max <= stationarity and kms_residual_max <= kms_residual and direction_spread_max <= direction_spread_rel",
+    "CONSTRUCTIVE_d": "HOPF6_d and COMM15_d and CHIRAL_d and SEW_d and AREA_d and THEOREM_A_3D_OK",
+    "UV_UNITARY_d": "posdef_by_rung is true at every rung (an exact positive-definite Lorentz-star-invariant inner product on every declared module)",
+    "IR_UNITARY_d": "ir_herm_lb_by_rung: top rung <= ir_herm_top_abs, slope over the top monotone_rungs rungs <= scaling_slope_max, non-increasing over those rungs",
+    "NOGO_CERT_d": "certificate_by_rung is true at every rung and posdef_by_rung is false at every rung",
+    "LEAN_OK": "0 errors, 0 warnings, 0 sorry, theorems > 0, mutations_total > 0 and every mutation killed",
+    "NOGO_EXACT": "LEAN_OK and NOGO_CERT_A and NOGO_CERT_B"
+  },
+  "rules": {
+    "label_order": "If not COMMON: HOLD_INCONCLUSIVE. Else if, for some design d in {A, B}, CONSTRUCTIVE_d and UV_UNITARY_d and IR_UNITARY_d: LORENTZ3D_CONSTRUCTIVE_BREAKTHROUGH. Else if NOGO_EXACT and, for some design d, CONSTRUCTIVE_d and IR_UNITARY_d and not UV_UNITARY_d: PARTIAL_3D_IR_UNITARY_WITH_EXACT_FINITE_NOGO. Else if NOGO_EXACT: OBSTRUCTED_3D_EXACT_NOGO. Else HOLD_INCONCLUSIVE.",
+    "malformed": "any missing key, wrong type, wrong list length or non-finite number gives HOLD_INCONCLUSIVE",
+    "fermion_statistics": "Fermi statistics is carried by the Z2 Koszul grading (-1)^F = Gamma_A Gamma_B, not by the R-matrix braiding; the naive and full-word conventions are diagnostics and never gating",
+    "design_B1": "the q = exp(-1/p) parameterization is computed and reported but never enters the summary"
+  },
+  "predictions_preregistered": {
+    "comm15": "eleven of the 15 commutators hold exactly on every module of both designs; the four deformed ones equal combinations of delta_A = (i/2)([2 A_z]_q - 2 A_z) and delta_B; the Weyl fermion (spin 1/2 is undeformed) has zero defect; worst cases |delta(4)| ~ 42 pi^2/p^2 on g (x) g and |delta(5/2)| ~ 10 pi^2/p^2 on g (x) f for A and B (opposite signs), 42/p^2 and 10/p^2 for B1; slope -2 at the primary level and -1 at the secondary level",
+    "hopf6": "exact (rounding level) for both designs: tensor product of two U_q(sl2) Hopf algebras with a quasitriangular structure",
+    "star": "Lorentz and compact stars are both Hopf-compatible (Delta o * = (* (x) *) o Delta) at real q and both anti-compatible (Delta o * = tau o (* (x) *) o Delta) at |q| = 1; the mismatch residual of the other orientation is O(1/p)",
+    "uv": "no positive-definite Lorentz-star-invariant inner product on any declared module of either design at any rung (weight-shift no-go: positivity forces conj(K_A weight) = K_B weight (real q) or its inverse (|q| = 1) on every weight vector, while E_A multiplies the K_A weight by q^2 and leaves the K_B weight fixed, so every root vector acts as zero); invariant forms exist and are indefinite: Dirac (2,2), graviton (5,5), vector (3,1)",
+    "ir": "ir_herm_lb = 2 max |a - b| = 8 at every rung for both designs (4 for g, 1 for f), independent of p; IR_UNITARY fails for both designs (Lorentz Hermiticity defect exponent 0 in 1/p); in the compact inner product the naive two-particle Hermiticity defect of the rotations is O(1/p) for A and 0 for B",
+    "chirality": "Gamma_B = +1 on every product of left-handed Weyl fermions and gravitons (0 mirror components); f and fbar are inequivalent; the 48-component U(1)_Y and U(1)_{B-L} gravitational and cubic anomaly sums vanish",
+    "sewing": "graded tensor-product form ghost-free in every sector; full-word Koszul convention negative definite exactly in the sectors with n_L and n_R both odd; naive form negative definite exactly when floor(n_L/2) + floor(n_R/2) is odd",
+    "area": "alpha_loc within 1% of 1 at the top pair of rungs; exact subdivision",
+    "theorem_a_3d": "identity at rounding level in all three boost directions; ||D_ab||_rho >= ||L_b||_rho with ||L_b||_rho >= sqrt(k0/2) on single particles (graviton >= 1, Weyl >= 1/2), so boost-stationary KMS states carry O(1) defects in every direction; the six (a, b) instances agree by rotation covariance",
+    "expected_label": "OBSTRUCTED_3D_EXACT_NOGO"
+  },
+  "scope": {
+    "finite_models_only": true,
+    "no_claim_of_four_dimensional_gravitational_consistency": true,
+    "hopf_scope": "the q-Lorentz Hopf algebra here is the tensor product U_q(sl2) (x) U_q(sl2) with the Lorentz (factor-exchanging) star and the quantum-double R-matrix orientation; its finite-dimensional modules are the q-deformed (j_A, j_B) representations, not unitary representations of the Lorentz group",
+    "paper_regulators_not_equated": "Paper I and Paper II regulators are never identified with each other or with the level k; no paper folder is read or edited",
+    "remote_spend_usd": 0
+  }
+}

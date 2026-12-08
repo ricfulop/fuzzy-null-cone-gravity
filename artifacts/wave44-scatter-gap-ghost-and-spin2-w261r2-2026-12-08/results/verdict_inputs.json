@@ -1,0 +1,72 @@
+{
+  "deliverables": {
+    "D.figures_ok": true,
+    "D.frozen_gate_unchanged": true,
+    "D.hygiene_clean": true,
+    "D.lean_clean": true,
+    "D.lean_mutations_killed": true,
+    "D.mirror_identical": true,
+    "D.pytest_clean": true,
+    "D.reproduce_check_pass": true,
+    "D.zero_remote_compute": true
+  },
+  "pillar_S1": {
+    "S1.direct_arb_poles_certified": true,
+    "S1.ir_cut_weak_limit_evaluated": true,
+    "S1.laurent_identity_certified": true,
+    "S1.mps32_functional_evaluated": true,
+    "S1_DECOUPLES": false,
+    "S1_IR_AMPLIFICATION_OBSTRUCTION": true
+  },
+  "pillar_S2": {
+    "S2.all_three_mechanisms_scored_live_w261r2": true,
+    "S2.finite_spin_cutoff_nogo_certified": true,
+    "S2.multispin_dual_J0_20_certified": true,
+    "S2.two_spin_dual_reproduced": true,
+    "S2_ALL_MECHANISMS_OBSTRUCTED": false,
+    "mechanisms": {
+      "mech_a_mandelstam_ds": {
+        "a2d_a3g_consistent": true,
+        "beats_625_over_36": true,
+        "beats_multispin_floor": true,
+        "coupled_unitarity_J0_20": false,
+        "crossing_exact": true,
+        "einstein_residue_unit": true,
+        "pole_free_continuum": true,
+        "regge_softened_lt_s2": false,
+        "w26_1r2_admissible": true
+      },
+      "mech_b_regge_continuum": {
+        "a2d_a3g_consistent": true,
+        "beats_625_over_36": true,
+        "beats_multispin_floor": true,
+        "coupled_unitarity_J0_20": true,
+        "crossing_exact": true,
+        "einstein_residue_unit": true,
+        "pole_free_continuum": true,
+        "regge_softened_lt_s2": true,
+        "w26_1r2_admissible": true
+      },
+      "mech_c_hybrid_finite_width": {
+        "a2d_a3g_consistent": true,
+        "beats_625_over_36": true,
+        "beats_multispin_floor": true,
+        "coupled_unitarity_J0_20": true,
+        "crossing_exact": true,
+        "einstein_residue_unit": true,
+        "pole_free_continuum": false,
+        "regge_softened_lt_s2": true,
+        "w26_1r2_admissible": true
+      }
+    }
+  },
+  "schema_version": "w44_scatter_verdict_inputs_v1",
+  "scope_invariants": {
+    "S.baseline_and_quarantine": true,
+    "S.file_scope": true,
+    "S.no_full_consistency_claim": true,
+    "S.no_refuted_w26_1_citation": true,
+    "S.pinned_inputs_and_amd01_verified": true,
+    "S.regulators_not_equated": true
+  }
+}
