@@ -1,0 +1,96 @@
+{
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "file": "lean/Wave35C2Audit.lean",
+  "file_sha256": "f04934f6159f56f3d57d9019efefc4dfa6dca3b261cb71f84665ea5ce11a0aec",
+  "pure_init_only": true,
+  "external_imports_count": 0,
+  "sorry_count": 0,
+  "admit_count": 0,
+  "axiom_decl_count": 0,
+  "classical_choice_used": false,
+  "native_decide_used": false,
+  "warnings_count": 0,
+  "compiled_cleanly": true,
+  "theorems_total": 17,
+  "zero_axiom_theorems_count": 14,
+  "axiom_audit_lines": [
+    "'Wave35C2Audit.thm01_weyl_counts' does not depend on any axioms",
+    "'Wave35C2Audit.thm02_sm_hypercharge_anomalies_cancel' does not depend on any axioms",
+    "'Wave35C2Audit.thm03_45weyl_BL_anomalous_vs_48weyl_cancels' does not depend on any axioms",
+    "'Wave35C2Audit.thm04_all_3BL_charges_odd' does not depend on any axioms",
+    "'Wave35C2Audit.thm05_cp2_spinc_45_odd_vs_48_even_and_I6' does not depend on any axioms",
+    "'Wave35C2Audit.thm06_rp5_spin_z4_45_anomalous_vs_48_cancels' does not depend on any axioms",
+    "'Wave35C2Audit.thm07_s4_su2_and_su5_instanton_parity' does not depend on any axioms",
+    "'Wave35C2Audit.thm08_su5_10_plus_5bar_traces' does not depend on any axioms",
+    "'Wave35C2Audit.thm09_finite_H_balanced_eta_even' depends on axioms: [propext, Quot.sound]",
+    "'Wave35C2Audit.thm10_berger_pontryagin_rational_part' does not depend on any axioms",
+    "'Wave35C2Audit.thm11_seeley_dewitt_48_weyl' does not depend on any axioms",
+    "'Wave35C2Audit.thm12_fermion_vector_G_ind_cancellation' depends on axioms: [propext, Quot.sound]",
+    "'Wave35C2Audit.thm13_pure_induced_xi0_tachyon_criterion' does not depend on any axioms",
+    "'Wave35C2Audit.thm14_stelle_a1c_breach_interval' does not depend on any axioms",
+    "'Wave35C2Audit.thm15_quartic_cc_str_a0_negative' does not depend on any axioms",
+    "'Wave35C2Audit.thm16_any_obstruction_forces_scoped_obstruction' depends on axioms: [propext]",
+    "'Wave35C2Audit.thm17_w35c2_observed_verdict' does not depend on any axioms"
+  ],
+  "live_mutations_total": 8,
+  "live_mutations_rejected": 8,
+  "mutations": [
+    {
+      "id": "M01_forge_45weyl_BL_zero",
+      "description": "Claiming 45-Weyl (no nu_R) has vanishing 3(B-L) mixed gravitational anomaly must fail.",
+      "rejected": true,
+      "returncode": 1,
+      "error_excerpt": "M01_forge_45weyl_BL_zero.lean:72:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M02_forge_45weyl_CP2_index_even",
+      "description": "Claiming 45-Weyl CP^2 Spin^c Dirac index is even must fail.",
+      "rejected": true,
+      "returncode": 1,
+      "error_excerpt": "M02_forge_45weyl_CP2_index_even.lean:101:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M03_forge_45weyl_RP5_mod16_zero",
+      "description": "Claiming 45-Weyl cancels RP^5 Spin-Z_4 anomaly must fail.",
+      "rejected": true,
+      "returncode": 1,
+      "error_excerpt": "M03_forge_45weyl_RP5_mod16_zero.lean:106:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M04_forge_c_Weyl_wrong_71_over_30",
+      "description": "Corrupting c_Weyl = 73/30 to 71/30 must fail.",
+      "rejected": true,
+      "returncode": 1,
+      "error_excerpt": "M04_forge_c_Weyl_wrong_71_over_30.lean:162:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M05_forge_G_ind_positive_at_xi_gt_1_6",
+      "description": "Claiming positive induced Newton constant for xi > 1/6 must fail.",
+      "rejected": true,
+      "returncode": 1,
+      "error_excerpt": "M05_forge_G_ind_positive_at_xi_gt_1_6.lean:178:2: error: omega could not prove the goal:"
+    },
+    {
+      "id": "M06_forge_A_ind_above_inv_e",
+      "description": "Reversing pure-induced xi=0 tachyon inequality A_ind < 1/e must fail.",
+      "rejected": true,
+      "returncode": 1,
+      "error_excerpt": "M06_forge_A_ind_above_inv_e.lean:188:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M07_forge_str_a0_positive_dS",
+      "description": "Flipping quartic vacuum energy sign from AdS (str[a_0] = -68 < 0) to dS must fail.",
+      "rejected": true,
+      "returncode": 1,
+      "error_excerpt": "M07_forge_str_a0_positive_dS.lean:209:2: error: Tactic `decide` proved that the proposition"
+    },
+    {
+      "id": "M08_forge_constructive_option2_verdict",
+      "description": "Forging CONSTRUCTIVE / Option 2 verdict from observed W35-C2 flags must fail.",
+      "rejected": true,
+      "returncode": 1,
+      "error_excerpt": "M08_forge_constructive_option2_verdict.lean:279:2: error: Tactic `decide` proved that the proposition"
+    }
+  ],
+  "honest_bounded_scope": "Certifies the exact finite/algebraic core (SM 45 vs 48 Weyl anomaly traces, CP^2 Spin^c index parity & I_6, RP^5 mod-16, S^4 instanton parity, SU(5) q^5, finite-H integer eta parity, Berger Pontryagin rational coefficient, Seeley-DeWitt c_Weyl=73/30 & a_Euler=253/90, exact fermion-vector G_ind^{-1} cancellation, minimal-xi tachyon bound A_ind < 100/272 < 1/e, Stelle A1c breach interval, str[a_0]=-68, and 3-way verdict classifier soundness). Continuum Galerkin spectral convergence and transcendental root finding are verified separately in Python."
+}

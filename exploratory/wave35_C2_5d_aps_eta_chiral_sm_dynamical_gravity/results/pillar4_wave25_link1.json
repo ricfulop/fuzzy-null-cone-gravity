@@ -1,0 +1,136 @@
+{
+  "pillar": "P4_wave25_link1_floor_and_interface",
+  "git_provenance": {
+    "branch": "research/wave35-C2-5d-aps-eta-chiral-sm-dynamical-gravity-2026-12-07",
+    "head_commit": "3c162d200537d8fed21949a3aa287f032f26af90",
+    "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+    "baseline_is_ancestor_rc": 0,
+    "quarantine_exit_codes": {
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9": 1,
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8": 1,
+      "417c8bef2b3726c30a28f50eb7ae417347029945": 1
+    },
+    "all_three_quarantined_excluded": true
+  },
+  "verified_inputs": {
+    "A5_c3": {
+      "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json",
+      "sha256": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3",
+      "sha256_match": true
+    },
+    "A5_c4": {
+      "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c4_results.json",
+      "sha256": "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0",
+      "sha256_match": true
+    },
+    "A1c_e3": {
+      "path": "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json",
+      "sha256": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8",
+      "sha256_match": true
+    },
+    "A2d_s4": {
+      "path": "exploratory/wave25_A2d_hh_flatspace_b4_corridor/results/stage_S4_ir_corridor.json",
+      "sha256": "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578",
+      "sha256_match": true
+    },
+    "A3g_g2": {
+      "path": "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/results/g2_bmax_corridor.json",
+      "sha256": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e",
+      "sha256_match": true
+    }
+  },
+  "common_constants": {
+    "common_c1": "2801/100",
+    "common_M_primary_GeV": "10219979/20000000000",
+    "common_H0_GeV": "2245193/1562500000000000000000000000000000000000000000000",
+    "H0_over_me": "2245193/798435859375000000000000000000000000000000000",
+    "A1c_pure_g2_slope_exact": "-3243/125",
+    "A1c_pure_g2_slope_float": -25.944
+  },
+  "link1_status": {
+    "core_link_1_status": "PARTIAL",
+    "link1_full_pass_granted": false,
+    "link1_global_verdict": "LINK1-CONDITIONAL",
+    "a5_c4_mutations_killed": "30/30",
+    "a1c_all_sm_inside_all_benchmarks": true,
+    "a2d_all_m_amgm_verified": true,
+    "a3g_grade": "VERIFIED_PASS"
+  },
+  "scheme_comparison": {
+    "1e-6": {
+      "M_GeV": "10219979/20000000000",
+      "m_IR_over_M": "1/1000000",
+      "A5_binding_channel": "gg_g1c_lumen_route",
+      "A5_binding_tilde_b": "504",
+      "A5_raw_Mb": "1211972769/2500000",
+      "A5_b_GeV_inv": "1385111736000/1459997",
+      "A5_b_GeV_inv_float": 948708.6178944203,
+      "A2d_raw_Mb": 6444,
+      "A3g_raw_Mb": 16811,
+      "A1c_b_GeV_inv_lower": "11946853894822936001759885823170322951499855081231263699460079/1532495540865888858358347027150309183618739122183602176",
+      "A1c_b_GeV_inv_lower_float": 7795685.909841368,
+      "A1c_pure_g2_M_g_ub_float": 25.944000000162543,
+      "A1c_pure_g2_M_g_exact_ref": "3243/125",
+      "hierarchy_A5_lt_A2d_A3g_A1c_verified": true
+    },
+    "1e-10": {
+      "M_GeV": "10219979/20000000000",
+      "m_IR_over_M": "1/10000000000",
+      "A5_binding_channel": "gg_g1c_lumen_route",
+      "A5_binding_tilde_b": "234817",
+      "A5_raw_Mb": "4517330312671/20000000",
+      "A5_b_GeV_inv": "410666392061000/929089",
+      "A5_b_GeV_inv_float": 442009745.09546447,
+      "A2d_raw_Mb": 2991706,
+      "A3g_raw_Mb": 7803746,
+      "A1c_b_GeV_inv_lower": "10830543678773542002947353091174127828756086926639139598743463/2993155353253689176481146537402947624255349848014848",
+      "A1c_b_GeV_inv_lower_float": 3618436866.9672537,
+      "A1c_pure_g2_M_g_ub_float": 25.944,
+      "A1c_pure_g2_M_g_exact_ref": "3243/125",
+      "hierarchy_A5_lt_A2d_A3g_A1c_verified": true
+    },
+    "H0_over_me": {
+      "M_GeV": "10219979/20000000000",
+      "m_IR_over_M": "2245193/798435859375000000000000000000000000000000000",
+      "A5_binding_channel": "gg_g1c_lumen_route",
+      "A5_binding_tilde_b": "2539355299168082207482407",
+      "A5_raw_Mb": "48851261482659745863842624294841/20000000",
+      "A5_b_GeV_inv": "48851261482659745863842624294841000/10219979",
+      "A5_b_GeV_inv_float": 4.779976698842507e+27,
+      "A2d_raw_Mb": 32352662580064876080291995,
+      "A3g_raw_Mb": 84390605673628285723165963,
+      "A1c_b_GeV_inv_lower": "6349235539246058515234109179958717938051955189057511735255251/162259276829213363391578010288128",
+      "A1c_b_GeV_inv_lower_float": 3.9130185116805195e+28,
+      "A1c_pure_g2_M_g_ub_float": 25.944,
+      "A1c_pure_g2_M_g_exact_ref": "3243/125",
+      "hierarchy_A5_lt_A2d_A3g_A1c_verified": true
+    }
+  },
+  "provenance_ledger": {
+    "audited_link1_floor_source": "Wave 25 A5/A1c/A2d/A3g on origin/main 1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+    "excluded_refuted_commits": {
+      "ab0ae252": "EXCLUDED_REFUTED_W26_1_NEVER_CITED_AS_EVIDENCE"
+    },
+    "unaudited_candidates": {
+      "2d7ad976": "W26-1R_UNAUDITED_CANDIDATE"
+    },
+    "new_amplitude_matched_by_w35c2": false
+  },
+  "governance": {
+    "fabricated_proxy_spectrum_used": false,
+    "link1_full_pass": false,
+    "link3_full_pass": false,
+    "link4_day0_pass": false,
+    "gate5_credit": "OPEN",
+    "remote_cloud_spend_usd": 0,
+    "tracked_cloud_runs": 0,
+    "quarantine_exit_codes": {
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9": 1,
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8": 1,
+      "417c8bef2b3726c30a28f50eb7ae417347029945": 1
+    }
+  },
+  "summary_flags": {
+    "p4_wave25_link1_floor_verified": true
+  }
+}
