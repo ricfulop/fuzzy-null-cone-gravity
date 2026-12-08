@@ -1,0 +1,135 @@
+{
+  "schema_version": "w37a-design-gate-v1",
+  "track": "W37-A",
+  "title": "4D Static-Patch dS Holography, Negative Shocks & Matter",
+  "branch": "research/wave37-A-4d-ds-static-patch-holography-negative-shocks-2026-12-07",
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "quarantined_commits": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "verdict_enum": [
+    "CONSTRUCTIVE_4D_DS_HOLOGRAPHY_CANDIDATE",
+    "HOLD_EXACT_OPEN_GAP",
+    "SCOPED_OBSTRUCTION_4D_DS_STATIC_PATCH"
+  ],
+  "governance": {
+    "fabricated_proxy_spectrum_used": false,
+    "link1_global_verdict": "LINK1-CONDITIONAL",
+    "link1_full_pass": false,
+    "link3_full_pass": false,
+    "link4_day0_pass": false,
+    "gate5_credit": "OPEN",
+    "remote_cloud_spend_usd": 0,
+    "tracked_cloud_runs": 0,
+    "excluded_refuted_commits": [
+      "ab0ae252"
+    ],
+    "unaudited_candidate_tags": {
+      "2d7ad976": "W26-1R_UNAUDITED_CANDIDATE"
+    },
+    "single_threaded_cpu_only": true,
+    "distinct_paper1_paper2_regulators_preserved": true
+  },
+  "precision_and_verification_gates": {
+    "min_mpmath_dps": 80,
+    "independent_zero_local_import_crosscheck": true,
+    "lean_version": "4.36.0",
+    "lean_pure_init_only": true,
+    "min_lean_theorems": 10,
+    "min_lean_live_mutations_rejected": 8,
+    "min_figures_count": 2,
+    "figure_dpi": 300,
+    "figure_font_family": "Arial",
+    "figure_palette": "Okabe-Ito",
+    "strict_rfc8259_json": true
+  },
+  "pillars": {
+    "P1_negative_shocks_trace_positivity_and_anti_scrambling": {
+      "description": "Independent reproduction and 4D extension of arXiv:2607.14042v1 (including Appendix C SdS_4 shockwaves and observer recoil), W36-C exact dS_4 S^2 Green function sign-flip at theta_* = 2*arcsin(exp(-1/2)) = 74.6781 deg, and arXiv:2607.13665v1 anti-scrambling crossed-product non-traciality; quantitative computation of regularized worldline OTOC, cyclicity-interchanged lateral Borel resummations F_12 and F_14, Cauchy-Schwarz positivity breach, and quantitative stress-test of four candidate repairs (stringy/Regge smearing, finite observer mass recoil, non-tracial state, and arXiv:2612.04480v1 midpoint-screen diagrammatic rules).",
+      "references": [
+        "arXiv:2607.14042v1",
+        "arXiv:2607.13665v1",
+        "arXiv:2612.04480v1",
+        "arXiv:2508.14478v2",
+        "arXiv:2609.19454v1"
+      ],
+      "benchmark_targets": {
+        "w36c_ds4_s2_zero_mode_flip_deg": 74.67813522940088,
+        "sds4_nariai_Gm_exact_expr": "1/(3*sqrt(3))",
+        "sds4_recoil_dipole_coeff_expr": "1/(2*m)",
+        "sds4_l0_spherical_avg_small_m_expr": "-G/(2)"
+      }
+    },
+    "P2_4d_gravitons_ds4_self_energy_boosts_and_sphere_phase": {
+      "description": "Verification of 4D static-patch propagating gravitons (2 helicity-pm2 modes, IR-finite free static-patch two-point function in arXiv:1405.3827v2, hidden SL(2,R) QNM structure in arXiv:1109.4942v2), dimensionally regulated BPHZ 1-loop graviton self-energy on dS_4 (arXiv:2611.02120v1: single-log mode coefficient 3041/(2304*pi^2) and nonlocal triple-log Newtonian potential breakdown -8*N_e^3/S_dS + gravitational slip -16*N_e^2/S_dS), sub-horizon Lorentz/boost algebra and W34-B exact soft-code tradeoff D + 9*delta + 2*delta^2 + delta_L + (137/252)*eps_desc^2 >= 50/7, and exact Polchinski sphere partition function phase in dS_4 (arXiv:2412.14014v3 and arXiv:2511.01400v2).",
+      "references": [
+        "arXiv:2611.02120v1",
+        "arXiv:1405.3827v2",
+        "arXiv:1109.4942v2",
+        "arXiv:2412.14014v3",
+        "arXiv:2511.01400v2",
+        "arXiv:2206.10780v5"
+      ],
+      "benchmark_targets": {
+        "gw_1loop_single_log_rational": "3041/2304",
+        "newton_potential_1loop_triple_log_Sds_coeff": -8,
+        "grav_slip_1loop_double_log_Sds_coeff": -16,
+        "polchinski_pure_d4_phase_pow_i": 6,
+        "polchinski_with_observer_universal_pow_i": 3,
+        "polchinski_count_density_final_sign": 1,
+        "w34b_boost_tradeoff_rhs_exact": "50/7",
+        "w34b_boost_tradeoff_eps2_coeff_exact": "137/252"
+      }
+    },
+    "P3_chiral_sm_matter_and_dynamic_flrw_horizon_expansion": {
+      "description": "Coupling W35-C2 continuum 48-Weyl (+3 nu_R) chiral SM matter and observer worldline/Poincare scattering (arXiv:2610.20707v1, arXiv:2612.04480v1) to static-patch dS holography (arXiv:2206.10780v5, arXiv:2308.03663v3, arXiv:2609.19454v1) across real FLRW cosmic history: inflation (H_inf ~ 10^13 GeV, S_dS ~ 10^12) -> EWSB -> QCD -> BBN/CMB -> late-time Lambda (S_dS ~ 2.9e122 - 3.3e122). Tests ~110 dex horizon-entropy growth, EW/QCD latent heat vs fixed-H horizon area, Type II_1 -> Type II_infty breakdown, and W34-A N(t) / Null-State Paradox.",
+      "references": [
+        "arXiv:2610.20707v1",
+        "arXiv:2612.04480v1",
+        "arXiv:2206.10780v5",
+        "arXiv:2308.03663v3",
+        "arXiv:2609.19454v1"
+      ],
+      "cross_track_benchmarks": {
+        "w35c2_n_weyl_consistent": 48,
+        "w35c2_c_weyl_exact": "73/30",
+        "w35c2_str_a0_exact": -68,
+        "w35c2_cc_overshoot_dex_w34c_smg": 107.70131212381936,
+        "w34a_ew_branch_a_overshoot_dex": 26.749212466210622,
+        "w34a_qcd_branch_a_overshoot_dex": 21.313717006868174
+      }
+    },
+    "P4_wave25_link1_floor_crosscheck_and_lean": {
+      "description": "Live SHA-256 and exact Fraction replay of all 5 pinned audited Wave 25 files on origin/main (1dcaa9a6), AST-verified zero-local-import cross-checker, and Pure-Init Lean 4.36.0 formal certificate.",
+      "pinned_wave25_files": {
+        "A5_c3": {
+          "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json",
+          "sha256": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3"
+        },
+        "A5_c4": {
+          "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c4_results.json",
+          "sha256": "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0"
+        },
+        "A1c_e3": {
+          "path": "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json",
+          "sha256": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8"
+        },
+        "A2d_s4": {
+          "path": "exploratory/wave25_A2d_hh_flatspace_b4_corridor/results/stage_S4_ir_corridor.json",
+          "sha256": "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578"
+        },
+        "A3g_g2": {
+          "path": "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/results/g2_bmax_corridor.json",
+          "sha256": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e"
+        }
+      }
+    }
+  },
+  "decision_rules": {
+    "rule_1_constructive": "Return CONSTRUCTIVE_4D_DS_HOLOGRAPHY_CANDIDATE iff governance and P4 Wave 25 Link-1 floor pass, AND all three physics pillars clear constructively without structural obstruction: (P1) a constructive repair restores simultaneous cyclicity and trace positivity for 4D gravitational dS_4 worldline OTOCs (G_N > 0), (P2) 2 propagating local helicity-pm2 gravitons reproduce sub-horizon Newton's law, Lorentz/boost algebra, and real positive sphere phase without secular IR or boost-tradeoff obstruction, AND (P3) continuum 48-Weyl chiral SM and dynamic FLRW horizon expansion (~110 dex entropy growth and EW/QCD transitions) embed consistently without fixed-dimension/Null-State obstruction.",
+    "rule_2_scoped_obstruction": "Return SCOPED_OBSTRUCTION_4D_DS_STATIC_PATCH iff governance and P4 Wave 25 Link-1 floor pass, Rule 1 does not hold, AND Pillar 1 verifies a structural negative-shock trace-positivity/cyclicity/non-traciality obstruction in 4D gravitational dS_4 surviving all tested repairs, TOGETHER WITH at least one verified structural obstruction in Pillar 2 (1-loop nonlocal secular Newton breakdown or finite-dimensional sub-horizon boost obstruction) or Pillar 3 (dynamic FLRW horizon-entropy growth, EW/QCD vacuum-energy shift, or Type II_1 -> II_infty / Null-State obstruction).",
+    "rule_3_hold_open_gap": "Return HOLD_EXACT_OPEN_GAP iff governance and P4 Wave 25 Link-1 floor pass, and neither Rule 1 nor Rule 2 holds (only open construction gaps remain)."
+  }
+}

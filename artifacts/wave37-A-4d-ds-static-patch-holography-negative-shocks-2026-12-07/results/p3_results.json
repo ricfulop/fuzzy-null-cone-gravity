@@ -1,0 +1,169 @@
+{
+  "chiral_sm_and_scattering": {
+    "a_euler_exact": "253/90",
+    "c_weyl_exact": "73/30",
+    "g_star_sm_standard_45W": 106.75,
+    "g_star_sm_thermal_48W": 112.0,
+    "n_dirac_equiv": 24,
+    "n_gauge_vectors": 12,
+    "n_real_scalars": 4,
+    "n_weyl_fermions": 48,
+    "poincare_gluon_smatrix_2610_20707": {
+      "chiral_higgs_ew_qcd_break_conformal_invariance": true,
+      "conformal_invariance_required": true,
+      "dynamical_gravity_included": false,
+      "finite_dim_type_ii1_hilbert_space": false,
+      "k_T_scaling_checks": [
+        {
+          "flat_parke_taylor_recovered_only_at_kT_to_0": true,
+          "k_T_over_k": 0.0001,
+          "non_mhv_over_mhv_scaling_kT_over_k": 0.0001
+        },
+        {
+          "flat_parke_taylor_recovered_only_at_kT_to_0": false,
+          "k_T_over_k": 0.01,
+          "non_mhv_over_mhv_scaling_kT_over_k": 0.01
+        },
+        {
+          "flat_parke_taylor_recovered_only_at_kT_to_0": false,
+          "k_T_over_k": 0.5,
+          "non_mhv_over_mhv_scaling_kT_over_k": 0.5
+        },
+        {
+          "flat_parke_taylor_recovered_only_at_kT_to_0": false,
+          "k_T_over_k": 2.0,
+          "non_mhv_over_mhv_scaling_kT_over_k": 2.0
+        }
+      ],
+      "patch": "expanding_poincare_patch_not_static_patch"
+    },
+    "str_a0_exact": -68,
+    "worldline_rules_2612_04480_has_4d_chiral_sm_or_gauge": false
+  },
+  "flrw_cosmic_history": {
+    "algebraic_and_null_state_obstructions": {
+      "avoids_w34a_Nt_and_null_state_paradox": false,
+      "clpw_type_ii1_survives_flrw_expansion": false,
+      "fixed_H_static_patch_screens_ew_qcd_latent_heat": false,
+      "fixed_dim_inf_hilbert_space_can_embed_rad_or_late_dS": false,
+      "witten_2308_03663_unnormalizable_psi_hh_forces_type_ii_infty": true
+    },
+    "constants": {
+      "H0_Planck18_GeV": 1.4378e-42,
+      "H_Lambda_Planck18_GeV": 1.1897306311716111e-42,
+      "Lambda_over_MPl2_Planck18": 2.848823007020459e-122,
+      "M_P_reduced_GeV": 2.435323203596526e+18,
+      "M_Pl_unreduced_GeV": 1.22089e+19,
+      "rho_Lambda_Planck18_GeV4": 2.5184408465941934e-47
+    },
+    "epochs": [
+      {
+        "H_GeV": 10000000000000.0,
+        "S_horizon": 4682771276665.125,
+        "S_matter_Hubble": null,
+        "epoch": "1_Inflation_1e13GeV",
+        "log10_S_horizon": 12.670502945800855,
+        "log10_S_matter_Hubble": null,
+        "log10_S_over_S_inf": 0.0,
+        "rho_vac_or_DeltaV_GeV4": 1.779239731792694e+63
+      },
+      {
+        "H_GeV": 3.574187469313323e-14,
+        "S_horizon": 3.6656271624942596e+65,
+        "S_matter_Hubble": 1.7431060038880842e+49,
+        "epoch": "2_EWSB_159p5GeV",
+        "log10_S_horizon": 65.56414829000269,
+        "log10_S_matter_Hubble": 49.24132379875876,
+        "log10_S_over_S_inf": 52.89364534420184,
+        "rho_vac_or_DeltaV_GeV4": 118786018.205192
+      },
+      {
+        "H_GeV": 2.5671656235675203e-20,
+        "S_horizon": 7.105508587511872e+77,
+        "S_matter_Hubble": 2.49733168486953e+58,
+        "epoch": "3_QCD_155MeV",
+        "log10_S_horizon": 77.85159516865968,
+        "log10_S_matter_Hubble": 58.397476227310165,
+        "log10_S_over_S_inf": 65.18109222285884,
+        "rho_vac_or_DeltaV_GeV4": 0.0016000000000000003
+      },
+      {
+        "H_GeV": 1.4378e-42,
+        "S_horizon": 2.2651970493905982e+122,
+        "S_matter_Hubble": 3.1306972802690967e+88,
+        "epoch": "4_Today_H0_67p4",
+        "log10_S_horizon": 122.35510598724983,
+        "log10_S_matter_Hubble": 88.4956410759642,
+        "log10_S_over_S_inf": 109.68460304144897,
+        "rho_vac_or_DeltaV_GeV4": 2.5184408465941934e-47
+      },
+      {
+        "H_GeV": 1.1897306311716111e-42,
+        "S_horizon": 3.308305899504306e+122,
+        "S_matter_Hubble": 3.1306972802690967e+88,
+        "epoch": "5_LateTime_Lambda_Asymptote",
+        "log10_S_horizon": 122.5196056593825,
+        "log10_S_matter_Hubble": 88.4956410759642,
+        "log10_S_over_S_inf": 109.84910271358164,
+        "rho_vac_or_DeltaV_GeV4": 2.5184408465941934e-47
+      }
+    ],
+    "ew_qcd_vacuum_energy_vs_fixed_H": {
+      "DeltaV_EW_GeV4": 118786018.205192,
+      "DeltaV_EW_over_rho_Lambda": 4.7166491270117366e+54,
+      "DeltaV_EW_over_rho_Lambda_dex": 54.6736335701464,
+      "DeltaV_QCD_GeV4": 0.0016000000000000003,
+      "DeltaV_QCD_over_rho_Lambda": 6.353137109270428e+43,
+      "DeltaV_QCD_over_rho_Lambda_dex": 43.80298822809727,
+      "S_dS_at_DeltaV_EW": 7.014102195047747e+67,
+      "S_dS_at_DeltaV_QCD": 5.207357943962617e+78,
+      "w34a_branch_a_ew_overshoot_dex_ref": 26.749212466210622,
+      "w34a_branch_a_qcd_overshoot_dex_ref": 21.313717006868174,
+      "w35c2_quartic_smg_overshoot_dex_ref": 107.70131212381936
+    },
+    "flrw_entropy_growth_rates": [
+      {
+        "dlnS_dNe": 0.004,
+        "epsilon": 0.002,
+        "regime": "Slow_roll_inflation_Starobinsky",
+        "w": -0.9987
+      },
+      {
+        "dlnS_dNe": 4.0,
+        "epsilon": 2.0,
+        "regime": "Radiation_domination_EWSB_QCD",
+        "w": 0.3333333333333333
+      },
+      {
+        "dlnS_dNe": 3.0,
+        "epsilon": 1.5,
+        "regime": "Matter_domination_recombination",
+        "w": 0.0
+      },
+      {
+        "dlnS_dNe": 0.0,
+        "epsilon": 0.0,
+        "regime": "Pure_dS_late_asymptote",
+        "w": -1.0
+      }
+    ],
+    "horizon_entropy_growth": {
+      "S_SM_EWSB_over_S_inf_dex": 36.57082085295791,
+      "S_dS_Lambda_Planck18": 3.308305899504306e+122,
+      "S_dS_Lambda_canonical_2p9e122": 2.9e+122,
+      "S_dS_inf_1e13GeV": 4682771276665.125,
+      "S_dS_inf_Starobinsky_1p4e13GeV": 2389169018706.6963,
+      "S_rad_today_Hubble": 3.1306972802690967e+88,
+      "S_rad_today_over_S_inf_dex": 75.82513813016335,
+      "growth_dex_1e13_to_2p9e122": 109.7918950520981,
+      "growth_dex_1e13_to_Planck18": 109.84910271358164,
+      "growth_dex_Starobinsky_to_Planck18": 110.14135878493812
+    }
+  },
+  "mpmath_dps": 85,
+  "pillar": "P3_chiral_sm_matter_and_dynamic_flrw_horizon_expansion",
+  "summary_flags": {
+    "p3_chiral_sm_and_flrw_expansion_embedded_consistently": false,
+    "p3_dynamic_flrw_entropy_ew_qcd_or_type_ii1_obstructed": true
+  }
+}
