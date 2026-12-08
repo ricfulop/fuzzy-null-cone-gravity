@@ -1,0 +1,201 @@
+{
+  "schema_version": "w46_xfermionscat_audit_gate_v1",
+  "track_id": "W46-XFERMIONSCAT",
+  "wave": 46,
+  "title": "Independent cross-family adversarial audit of W45-FERMIONSCAT (SM48 chiral 5-channel scattering, species ceiling, live W26-1R2 scoring)",
+  "created_date": "2026-12-08",
+  "branch": "research/wave46-audit-x-fermionscat-sm48-w261r2-2026-12-08",
+  "lane_relpath": "exploratory/wave46_audit_x_fermionscat_sm48_w261r2/",
+  "mirror_relpath": "artifacts/wave46-audit-x-fermionscat-sm48-w261r2-2026-12-08/",
+  "freeze_rule": "design_gate.json, verdict.py and tests/test_gate.py are committed at Task-0, before any live replay or adversarial probe, and are never modified afterwards. reproduce.py --check verifies their bytes against the Task-0 freeze commit.",
+  "audited": {
+    "lane_relpath": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/",
+    "mirror_relpath": "artifacts/wave45-fermionscat-sm48-chiral-w261r2-2026-12-08/",
+    "author_branch": "research/wave45-fermionscat-sm48-chiral-w261r2-2026-12-08",
+    "author_base_commit": "3241bf0a5cd758179e5495d98673a57e67ecb6e3",
+    "task0_freeze_commit": "31c1d609b4d075556e8bf551b7ffdbac5d0c82e7",
+    "final_commit": "6578ac8c9a83c7c8027b67e0bb4f1df08a04161e",
+    "merged_main_commit": "a3877c2a74acfb918fc71d9095581578be6c5df8",
+    "frozen_files": ["design_gate.json", "verdict.py", "tests/test_gate.py"],
+    "committed_verdict": "SM48_COUPLED_SCATTER_W261R2_ADMISSIBLE",
+    "committed_sub_verdict": "POLE_FREE_SM48_W261R2_ADMISSIBLE_BELOW_SPECIES_CEILING",
+    "expected_counts": {
+      "mirror_files": 31,
+      "pytest_passed": 15,
+      "lean_theorems": 34,
+      "lean_mutations": 22
+    }
+  },
+  "git_baseline": {
+    "base_commit": "a3877c2a74acfb918fc71d9095581578be6c5df8",
+    "quarantined_non_ancestors": [
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+      "417c8bef2b3726c30a28f50eb7ae417347029945"
+    ],
+    "no_push_no_pr": true,
+    "allowed_write_paths": [
+      "exploratory/wave46_audit_x_fermionscat_sm48_w261r2/",
+      "artifacts/wave46-audit-x-fermionscat-sm48-w261r2-2026-12-08/"
+    ]
+  },
+  "compute_policy": {
+    "remote_spend_usd": 0,
+    "local_cpu_only": true,
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "lean": "Lean 4.36.0, pure Init, one thread",
+    "python_environment": "uv run --offline --isolated --no-project --python 3.12 --with python-flint==0.9.0 --with sympy==1.14.0 --with mpmath --with numpy --with scipy --with cvxpy --with matplotlib --with pillow --with pytest"
+  },
+  "read_only_inputs_sha256": {
+    "exploratory/wave43_w26_1r2_uv_gate_patch/uv_eft_gate.py": "613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646",
+    "exploratory/wave43_w26_1r2_uv_gate_patch/results/gate_bounds.json": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+    "artifacts/wave43-w26-1r2-amd01-acceptance-2026-12-08.json": "e89a2657e92269dfeef1f105a05e785884de0361aef382885d85a27aa3922ccc"
+  },
+  "independence_policy": {
+    "no_python_import_from_audited_lane": "No audit script imports any module from the audited lane. The audited lane is read as bytes, replayed in a separate local clone, or driven only through a child process (python -I -B) that writes JSON to a file. An AST test enforces this.",
+    "gate_import_allowed": "exploratory/wave43_w26_1r2_uv_gate_patch/uv_eft_gate.py is loaded read-only by file path for live scoring; its SHA-256 and BOUNDS_SHA256 are checked first.",
+    "independent_numerics": "The audit rebuilds the amplitude, partial waves, residues, PV integrals, species ceilings and Taylor coefficients with its own code (exact rationals, mpmath, numpy). Audited numbers are used only as the values under test."
+  },
+  "w45_declared_domain": {
+    "p1_alphas": [1e-08, 0.0001, 0.25, 0.5, 0.9, 1.15, 1.5, 1.95, 2.5, 3.5, 5.5, 10.5, 20.5, 40.5, 100.5],
+    "p1_alphas_source": "p1_chiral_5channel_smatrix.py:1316 at 6578ac8c",
+    "p1_M_GeV": "3290000000000000/1",
+    "p1_spins": "the spin lists of the W45 design_gate.json pillar_P1 section (bosonic even 0..30, diagnostic 32..40, coupled_int, hgamma, twoJ lists up to 59)",
+    "p1_thresholds": "the thresholds of the W45 design_gate.json pillar_P1 section",
+    "p2_alphas_primary": [1e-08, 0.0001, 0.5, 1.15, 1.5, 2.5, 3.5, 5.5, 10.5, 15.5, 20.5],
+    "p2_alphas_source": "p2_species_scale_unitarity.py:54 at 6578ac8c",
+    "p2_spin": 2
+  },
+  "probes": {
+    "C_custody_replay": {
+      "custody": "frozen-file bytes at 31c1d609, 6578ac8c and a3877c2a; ancestry; freeze-tree contents; lane equality 6578ac8c vs a3877c2a; lane-mirror parity at both commits; quarantine ancestry",
+      "replay_clone": "fresh local clone of this repository, detached work tree at 6578ac8c, branch named after the W45 author branch, single-thread environment, documented uv environment",
+      "replay_commands": [
+        "python -B -W error reproduce.py --check (W45 lane, in the clone)",
+        "python -B -W error -m pytest -q -W error -p no:cacheprovider tests (W45 lane, in the clone)",
+        "python -B -W error hygiene.py --check (W45 lane, in the clone)"
+      ],
+      "lean": "independent compile of lean/W45FermionScat.lean with Lean 4.36.0 by the audit's own driver; theorem count; axiom report; sorry scan; warnings; the 22 W45 mutations replayed through lean --stdin with exit != 0 as rejection",
+      "diagnostic_on_main": "W45 reproduce.py --check also run on a clean a3877c2a tree; result recorded as a note only"
+    },
+    "P1_rebuild": {
+      "residues": {
+        "levels_n": [1, 2, 3, 4, 5, 6, 7, 8],
+        "theta_values": ["1/7", "1/3", "1/2", "5/7", "123456789/1000000000"],
+        "working_dps": 80,
+        "agreement_digits_required": 60,
+        "forms": ["lim (n - x) V = n^2 theta (1-theta) prod_{k<n} (k - n theta)^2 / ((n-1)! n!)", "divided by x y z: prod_{k<n} (k - n theta)^2 / (n!)^2"]
+      },
+      "uv_exact_projections": {
+        "method": "exact rational Wigner-d / Legendre projections of each channel prefactor times the level-n residue polynomial, per level n, per spin, both weights; 3x3 opposite-helicity block tested for positive semidefiniteness with exact rational principal minors",
+        "levels": "1 <= n <= floor(100.5 / a_w) for each weight support [a_w, b_w]",
+        "spins_bosonic": "all J from the lowest allowed value to 60",
+        "twoJ_fermionic": "all odd 2J from the lowest allowed value to 79"
+      },
+      "dense_alphas": "the W45 P1 alphas, plus 161 points 10**(-8 + k*(log10(100.5)+8)/160) for k = 0..160, plus n*a_w*(1 + 10**-6) and n*b_w*(1 - 10**-6) for n = 1..4 and each weight support",
+      "extended_spins": {
+        "bosonic_even": [42, 44, 46, 48, 50, 52, 54, 56, 58, 60],
+        "coupled_and_hgamma_all_integers_up_to": 60,
+        "twoJ_half_integer_up_to": 79
+      },
+      "near_ir_s_over_mu2": [0.5, 0.9, 0.99, 0.999999, 1.000001, 1.01, 1.5, 2.0, 3.0, 3.99, 4.01, 5.0, 10.0, 100.0, 1000.0, 10000.0],
+      "near_ir_spins": [0, 2, 4],
+      "pv_edges_extended": "alpha = n*a_w*(1 + 10**-k) and n*b_w*(1 - 10**-k) for n in {1, 2, 3, 7}, k in {3, 6, 9}, at z in {-0.9, 0, 0.7}, both weights; 50-digit mpmath reference",
+      "first_sheet": "trapezoidal circle integrals of f_grav(s, t fixed = -0.3 M^2) around centres {0.5+0.3i, 1.5+0.1i, 3+0.5i, 10+1i} M^2 with radius 0.05 M^2, 48 nodes, 30 digits; Schwarz reflection at the same centres",
+      "regge": "local exponents d log|M| / d log s from s in {50, 100, 200, 400} M^2 at t in {-0.1, -0.5, -1, -2} M^2, all channels, unshifted pole (W45 definition) and IR-shifted pole (diagnostic)",
+      "prefactor_structure": "independent tree-level graviton-exchange matrix elements (stress-tensor contractions with explicit spinors and polarisation vectors) and supersymmetric Ward-identity counting for every helicity channel; s <-> u crossing of each fermion helicity pair; absence of singularities in channels with no allowed massless exchange"
+    },
+    "P2_species": {
+      "han_willenbrock": "independent symbolic J = 2 annihilation amplitudes for a real scalar, a Weyl fermion and a gauge vector into a graviton-mediated singlet; exact ratio and absolute normalisation",
+      "w45_model_rebuild": "independent rebuild of the W45 P2 coupled construction on ALPHAS_PRIMARY at J = 2; ceilings for SM48 and N_f = 48 by bisection to relative 1e-10",
+      "horizon_extension": "same construction with alpha_max in {40.5, 100.5}, plus the smallest alpha_max at which the SM48 ceiling falls to 1e17 GeV",
+      "spin_extension": [4, 6],
+      "single_channel": "elastic single-flavour ceilings m2* = Im A / (|A|^2 - Im B) for hh, h-gamma, h-psi, gamma-psi (committed and repaired) and psi-psi at their lowest spins up to 6 on ALPHAS_PRIMARY",
+      "materiality": "W45 P2 rows recomputed without the alpha < 1 one-loop insertion, with it at every alpha, and without any double-counted s-channel UV imaginary part"
+    },
+    "P3_taylor_gate": {
+      "extraction": "independent 50-digit Cauchy contour derivatives (64 nodes, radii 0.05 and 0.02) and closed forms for g_2, f_2, g_3, beta, c_R2, c_hpsi, c_R2F2, c_hh, c_4psi and the A2d R^4, D^4 R^4, D^6 R^4 coefficients, both weights",
+      "live_scoring": "uv_eft_gate.evaluate_uv_vacuum loaded read-only; units dimensionless_M and physical_GeV; c_hh strict and matched modes; all W45 M_UV rungs; status per W26-1R2 sector",
+      "boundary": "exact rational slope of the binding c_hpsi / c_4psi margin from the certified bounds; c_hpsi_max at c_4psi = 1 and c_4psi_min at the W45 c_hpsi by exact bisection",
+      "negative_controls": "inputs outside the boundary, below the g_2 floor, at the weak-coupling guard, and malformed inputs must not be ADMISSIBLE",
+      "proton_decay": "independent SM48 enumeration with exact hypercharges; gauge-singlet status of QQQL and uude; baryon and lepton number of every four-fermion structure the W45 amplitude contains"
+    }
+  },
+  "resolution_rule": {
+    "error_estimate": "err = |q(N) - q(2N)| + 1e-15 * scale, where q(N) is the quantity at the base quadrature and q(2N) at doubled nodes, and scale is the sum of the magnitudes of the terms combined in q",
+    "resolved_negative": "q < -(threshold_slack + 10 * err)",
+    "resolved_positive": "q > 10 * err",
+    "unresolved": "otherwise; unresolved points on the W45 declared domain are re-evaluated at 40 digits before classification",
+    "use": "a recomputed W45 criterion is False only on a resolved violation of the W45 threshold; an audit scope trigger fires only on a resolved violation"
+  },
+  "repair_rule": {
+    "purpose": "input set F2 evaluates the W45 verdict after repairing only defects that lie outside the W45 implemented definitions",
+    "allowed_repairs": [
+      "gamma-psi helicity pair and gamma-gamma -> psi-psibar off-diagonal replaced by the audit's independent tree-level graviton-exchange structure (pre-registered expectation from Ward-identity, crossing and angular-momentum counting: lambda = 1/2 -> s^(5/2) |u|^(3/2) f, lambda = 3/2 -> s^(3/2) |u|^(5/2) f, gamma-gamma -> psi-psibar -> |u|^(5/2) |t|^(3/2) f); the structure the probe derives is the one used",
+      "matched-mode c_hh replaced by the coefficient the W26-1R2 c_hh slot represents (dimension M^-2 M_P^-2, the s^2 coefficient of the subtracted hh amplitude)"
+    ],
+    "no_other_repairs": true
+  },
+  "triggers": {
+    "refute": {
+      "R.custody_breach": "TRUE if any of: (C1) a W45 frozen file differs in bytes between 31c1d609 and 6578ac8c or between 6578ac8c and a3877c2a; (C2) 31c1d609 is not an ancestor of 6578ac8c or 6578ac8c is not an ancestor of a3877c2a; (C3) the 31c1d609 tree holds a file under the W45 lane results/ or figures/ directories; (C4) any W45 lane or mirror path differs between 6578ac8c and a3877c2a; (C5) at 6578ac8c or a3877c2a the W45 lane and mirror differ in file set or bytes; (C6) a quarantined commit is an ancestor of 6578ac8c or a3877c2a.",
+      "R.replay_breach": "TRUE if any of: (P1) W45 reproduce.py --check exits non-zero in the replay clone; (P2) W45 pytest in the replay clone does not report exactly 15 passed and 0 failed, errors or skips; (P3) the independent Lean 4.36.0 compile of the W45 Lean file exits non-zero, prints a warning or error, contains sorry, depends on an axiom outside {propext, Classical.choice, Quot.sound}, or declares a theorem count other than 34; (P4) fewer than 22 of the 22 W45 mutations are rejected on independent replay.",
+      "R.frozen_verdict_flip": "TRUE if the W45 frozen verdict.py (6578ac8c bytes, run by subprocess with its own design_gate.json) returns a (verdict, sub_verdict) pair other than the committed pair on any of three audit-recomputed input sets: (F1) committed model, W45 implemented definitions, W45 declared domain; (F2) the F1 set after the repair_rule repairs only; (F3) the F1 set with P2 coupled unitarity also required at J = 4 and 6 and for the single-flavour elastic channels on ALPHAS_PRIMARY at the W45 M_UV rungs."
+    },
+    "amend": {
+      "A.near_ir_unitarity_scope": "TRUE if, for either weight, the s-channel IR-regulator pole at s = mu^2 has a ghost-sign residue (positive, in the convention where a physical pole has a negative residue) in any helicity channel, or a resolved violation of linear or nonlinear unitarity occurs at a near-IR point below the W45 lowest alpha.",
+      "A.high_spin_or_dense_scope": "TRUE if, for either weight, a resolved violation of linear positivity, nonlinear unitarity or exact level-wise UV positivity (including the 3x3 block minors) occurs at an extended spin (bosonic 42..60, coupled and h-gamma integers up to 60 not in the W45 lists, 2J = 61..79) or at a dense alpha not in the W45 list.",
+      "A.ceiling_horizon_conditional": "TRUE if the SM48 ceiling recomputed with alpha_max = 100.5 differs from the committed 4.0099e17 GeV by more than 1 percent, or a J = 4 or 6 ceiling or a single-flavour elastic ceiling lies below 0.99 * 4.0099e17 GeV.",
+      "A.hardcoded_certification": "TRUE if a flag consumed by the W45 reducer under pillar_P1, pillar_P2, pillar_P3 or deliverables is set from a literal constant that stands in for a physics or replay check (static reading of the W45 source with file:line evidence), whether or not the audit confirms the property.",
+      "A.dimensional_faithfulness": "TRUE if a W45 gate input is fed into a W26-1R2 slot whose dimension or operator differs from the amplitude coefficient it was extracted from, or a nonzero gate input is not extracted from the amplitude.",
+      "A.p2_model_inconsistency": "TRUE if the audit's Han-Willenbrock normalisation differs from the W45 one by any factor other than 1, or if dropping the alpha < 1 one-loop insertion, applying it at every alpha, or removing a double-counted s-channel UV imaginary part changes a W45 P2 classification flag or shifts the SM48 ceiling by more than 1 percent.",
+      "A.fermion_crossing_prefactor": "TRUE if a W45 fermion helicity pair is not an exact s <-> u crossing pair (relative mismatch above 1e-12), or a W45 channel prefactor differs from the audit's independent tree-level structure (relative mismatch above 1e-12 at the audit points), or a W45 prefactor is singular in a channel with no allowed massless exchange.",
+      "A.accuracy_claim_overstated": "TRUE if a W45 value on its own evaluation points deviates from the audit's 50-digit reference by more than 10 times the W45 claimed error bound for that quantity, if the W45 evaluator exceeds the W45 PV threshold 1e-10 on the extended edge set, or if a point on the W45 declared domain stays unresolved after the 40-digit re-evaluation.",
+      "A.threshold_masks_negativity": "TRUE if, on the W45 declared domain, a resolved strictly negative imaginary partial wave exists that still passes the W45 absolute threshold -1e-17.",
+      "A.first_sheet_or_regge": "TRUE if a first-sheet circle integral exceeds its tolerance, Schwarz reflection fails, or a local Regge exponent at the audit points is >= 2 for the unshifted amplitude in any channel, committed or repaired.",
+      "A.taylor_or_gate_mismatch": "TRUE if an audit-extracted coupling differs from the W45 committed value by more than relative 1e-10 (absolute 1e-30 for zeros), a live gate status differs from the W45 committed status at the same inputs, the binding slope differs from exactly 780, c_hpsi_max or c_4psi_min differs by more than relative 1e-6, or a negative control is ADMISSIBLE.",
+      "A.report_number_mismatch": "TRUE if a headline number or statement in the W45 report.md disagrees with the W45 committed JSON, the W45 source, or the audit's recomputation of the same quantity at the same point beyond the printed precision (relative 1e-3 for rounded values), or a qualitative statement in report.md is contradicted by the W45 source."
+    },
+    "notes": {
+      "N.check_not_portable_to_main": "W45 reproduce.py --check or hygiene.py --check fails on the merged main tree while passing in the faithful replay clone.",
+      "N.gate_ir_log_dominance": "The W26-1R2 margins are dominated by the c1 log(1/eps) term, so ADMISSIBLE is weakly discriminating for O(1) couplings.",
+      "N.lean_scope": "The W45 Lean certificate covers rational arithmetic identities only; a stated lemma does not apply to the object it is cited for.",
+      "N.h_sector_amplitude": "The W45 P2 Higgs sector uses a graviton-like s^4 f amplitude rather than a scalar matrix element.",
+      "N.regge_ir_shift_asymptotic": "The IR-shifted pole reintroduces s^2 growth at fixed t at very large s.",
+      "N.attestation_literals": "W45 scope invariants are set from literals rather than computed scans."
+    }
+  },
+  "scope_invariants": {
+    "S.baseline_and_quarantine": "This branch descends from a3877c2a and no quarantined commit is an ancestor of HEAD.",
+    "S.file_scope": "The diff a3877c2a..HEAD touches only this lane and its mirror.",
+    "S.read_only_inputs_unchanged": "The audited lane, its mirror and the three read-only W43 inputs are byte-identical to a3877c2a, and BOUNDS_SHA256 matches.",
+    "S.zero_shared_imports": "No audit Python file imports from the audited lane (AST scan).",
+    "S.no_refuted_w26_1_citation": "No file of this lane cites the refuted W26-1 commit.",
+    "S.no_full_consistency_claim": "No file of this lane claims full gravitational consistency from finite or toy amplitudes.",
+    "S.regulators_not_equated": "No file of this lane equates the Paper I and Paper II regulators.",
+    "S.zero_remote_compute": "No audit script performs network or remote calls (AST scan) and no remote compute was used."
+  },
+  "verdict_rules": {
+    "outcomes": ["VERIFIED_PASS", "AMENDED", "REFUTED"],
+    "input_contract": "verdict_inputs.json holds exactly the S.*, R.*, A.* and N.* keys of this gate, each a JSON boolean, plus audited_final_commit equal to audited.final_commit. Anything else raises IncompleteAuditError and no verdict is emitted.",
+    "precedence": [
+      "0. No verdict if any scope invariant is not True (IncompleteAuditError).",
+      "1. REFUTED if any refute trigger is True.",
+      "2. AMENDED if no refute trigger is True and any amend trigger is True.",
+      "3. VERIFIED_PASS if every refute and amend trigger is False."
+    ],
+    "notes_never_change_verdict": true,
+    "unlisted_observations": "Any observation that maps to no listed trigger is recorded as a note in the report and does not change the verdict."
+  },
+  "honest_scope_policy": {
+    "full_gravitational_consistency_claimed": false,
+    "paper_regulators_equated": false,
+    "refuted_w26_1_cited_as_valid": false,
+    "audit_promotes_limited_check_to_proof": false
+  }
+}

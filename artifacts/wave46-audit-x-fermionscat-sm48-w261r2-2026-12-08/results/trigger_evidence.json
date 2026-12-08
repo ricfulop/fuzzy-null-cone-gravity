@@ -1,0 +1,280 @@
+{
+ "audited_final_commit": "6578ac8c9a83c7c8027b67e0bb4f1df08a04161e",
+ "schema_version": "w46_xfermionscat_trigger_evidence_v1",
+ "scope_invariants_evidence": {
+  "affirmative_claims": {
+   "full_consistency": [],
+   "regulators_equated": []
+  },
+  "changed_paths_outside_scope": [],
+  "child_harness_launches": [
+   {
+    "file": "p1_prefactor_feynman.py",
+    "isolated_flags": true,
+    "line": 408
+   },
+   {
+    "file": "p1_rebuild.py",
+    "isolated_flags": true,
+    "line": 629
+   },
+   {
+    "file": "p1_reference_50d.py",
+    "isolated_flags": true,
+    "line": 48
+   },
+   {
+    "file": "p2_species_audit.py",
+    "isolated_flags": true,
+    "line": 89
+   }
+  ],
+  "child_harness_process_only_imports": [
+   "p1_chiral_5channel_smatrix",
+   "p2_species_scale_unitarity"
+  ],
+  "network_findings": {},
+  "pinned_inputs": {
+   "artifacts/wave43-w26-1r2-amd01-acceptance-2026-12-08.json": true,
+   "exploratory/wave43_w26_1r2_uv_gate_patch/results/gate_bounds.json": true,
+   "exploratory/wave43_w26_1r2_uv_gate_patch/uv_eft_gate.py": true
+  },
+  "py_files_scanned": 21,
+  "quarantined_ancestor_of_HEAD": {
+   "417c8bef": false,
+   "a0a5f688": false,
+   "c3c4dca4": false
+  },
+  "read_only_diff": [],
+  "read_only_status": [],
+  "refuted_prefix_hits": [],
+  "shared_import_findings": {},
+  "source_text_files_scanned": 26
+ },
+ "trigger_evidence": {
+  "A.accuracy_claim_overstated": {
+   "alpha55_exceeds_10x_claim": true,
+   "pv_extended_exceeds_w45_threshold": true,
+   "taylor_moments_exceed_10x_claim": true,
+   "w45_domain_unresolved_after_40_digits": false
+  },
+  "A.ceiling_horizon_conditional": {
+   "alpha_max_100_5_SM48_GeV": 4.732563972775e+16,
+   "lowest_single_flavour_frozen_GeV": null,
+   "spin_ceilings_GeV": [
+    4.842958509094e+17,
+    5.343586992199e+17,
+    5.275725813928e+17,
+    5.613083668649e+17
+   ]
+  },
+  "A.dimensional_faithfulness": {
+   "nonfaithful_inputs": [
+    "c_hh|matched"
+   ]
+  },
+  "A.fermion_crossing_prefactor": {
+   "crossing_pairs_w45": {
+    "gpsi_12<->gpsi_32": false,
+    "hpsi_32<->hpsi_52": true
+   },
+   "mismatched_channels": [
+    "gg_to_psi_pm",
+    "gpsi_12",
+    "gpsi_32",
+    "psipsi_pm",
+    "psipsi_pp"
+   ],
+   "singular_without_exchange_w45": {
+    "gg_to_psi_pm": [
+     "t"
+    ],
+    "gpsi_32": [
+     "s"
+    ]
+   }
+  },
+  "A.first_sheet_or_regge": {
+   "p1_rebuild": false
+  },
+  "A.hardcoded_certification": {
+   "counted_sites": [
+    "exploratory/wave45_fermionscat_sm48_chiral_w261r2/sm48_chiral_content.py:125",
+    "exploratory/wave45_fermionscat_sm48_chiral_w261r2/reproduce.py:138"
+   ]
+  },
+  "A.high_spin_or_dense_scope": {
+   "diagnostic_naive_sign_negative_total": 58,
+   "diagnostic_variants_not_counted": [
+    "repaired_naive_sign"
+   ],
+   "exact_J_max": 60,
+   "exact_levelwise_negative_total": 0,
+   "exact_levelwise_negative_w45_spins": 0,
+   "exact_levelwise_uv_violation_extended_spins": false,
+   "exact_n_max": {
+    "mech_b_sm48_pole_free": 100,
+    "mech_c_sm48_hybrid": 118
+   },
+   "exact_twoJ_max": 79,
+   "exact_variants_counted": [
+    "lane",
+    "repaired"
+   ],
+   "float_scan_counts": {
+    "mech_b_sm48_pole_free": {
+     "lin": {
+      "dense": 0,
+      "ext_other": 0,
+      "ext_spin": 0,
+      "w45": 0
+     },
+     "nl": {
+      "dense": 551,
+      "ext_other": 0,
+      "ext_spin": 118,
+      "w45": 0
+     }
+    },
+    "mech_c_sm48_hybrid": {
+     "lin": {
+      "dense": 1,
+      "ext_other": 0,
+      "ext_spin": 0,
+      "w45": 0
+     },
+     "nl": {
+      "dense": 382,
+      "ext_other": 0,
+      "ext_spin": 92,
+      "w45": 0
+     }
+    }
+   },
+   "float_scan_resolved_violation": true,
+   "violating_alpha_range": {
+    "mech_b_sm48_pole_free": [
+     36.69199254146084,
+     100.50000000000013
+    ],
+    "mech_c_sm48_hybrid": [
+     1.0039980039890353,
+     87.02670164736021
+    ]
+   }
+  },
+  "A.near_ir_unitarity_scope": {
+   "ghost_sign_residue_at_s_eq_mu2": true,
+   "p1_rebuild": true,
+   "violations_at_or_above_4mu2": 56,
+   "violations_below_4mu2": 1520
+  },
+  "A.p2_model_inconsistency": {
+   "SM48_rel_shift": {
+    "diag_without_s_channel_uv_im": 0.0003958145074919,
+    "insertion_every_alpha": 0.07586264586533,
+    "no_alpha_lt_1_insertion": 0.0
+   },
+   "hw_factor": [
+    1.0000000000000018,
+    0.9999999999999989,
+    0.9999999999999982
+   ],
+   "rung_flag_change": {
+    "diag_without_s_channel_uv_im": false,
+    "insertion_every_alpha": false,
+    "no_alpha_lt_1_insertion": false
+   }
+  },
+  "A.report_number_mismatch": {
+   "contradicted_statements": [
+    "rank1_factorization",
+    "higher_spin_block_size",
+    "four_link1_sectors_scored_live",
+    "pass_all_p1_checks_across_interval",
+    "all_nine_couplings_extracted"
+   ],
+   "numbers_beyond_printed_precision": []
+  },
+  "A.taylor_or_gate_mismatch": {
+   "coupling_deviations_over_1e-10": [],
+   "negative_controls_all_rejected": true,
+   "slope_exact_780": true,
+   "status_mismatches": 0,
+   "wall_max_rel_dev": 2.72695650605e-12
+  },
+  "A.threshold_masks_negativity": {
+   "p1_rebuild": false
+  },
+  "R.custody_breach": {
+   "C1_frozen_files_identical": true,
+   "C2_ancestry_ok": true,
+   "C3_freeze_tree_without_outputs": true,
+   "C4_lane_unchanged_on_main": true,
+   "C5_lane_mirror_parity": true,
+   "C6_no_quarantined_ancestor": true
+  },
+  "R.frozen_verdict_flip": {
+   "committed_pair": [
+    "SM48_COUPLED_SCATTER_W261R2_ADMISSIBLE",
+    "POLE_FREE_SM48_W261R2_ADMISSIBLE_BELOW_SPECIES_CEILING"
+   ],
+   "pair_differs_from_committed": {
+    "F1": false,
+    "F2": true,
+    "F3": false
+   },
+   "pairs": {
+    "F1": [
+     "SM48_COUPLED_SCATTER_W261R2_ADMISSIBLE",
+     "POLE_FREE_SM48_W261R2_ADMISSIBLE_BELOW_SPECIES_CEILING"
+    ],
+    "F2": [
+     "REFUTED",
+     null
+    ],
+    "F3": [
+     "SM48_COUPLED_SCATTER_W261R2_ADMISSIBLE",
+     "POLE_FREE_SM48_W261R2_ADMISSIBLE_BELOW_SPECIES_CEILING"
+    ]
+   }
+  },
+  "R.replay_breach": {
+   "P1_check_failed": false,
+   "P2_pytest_failed": false,
+   "P3_lean_failed": false,
+   "P4_mutations_failed": false
+  }
+ },
+ "values": {
+  "A.accuracy_claim_overstated": true,
+  "A.ceiling_horizon_conditional": true,
+  "A.dimensional_faithfulness": true,
+  "A.fermion_crossing_prefactor": true,
+  "A.first_sheet_or_regge": false,
+  "A.hardcoded_certification": true,
+  "A.high_spin_or_dense_scope": true,
+  "A.near_ir_unitarity_scope": true,
+  "A.p2_model_inconsistency": true,
+  "A.report_number_mismatch": true,
+  "A.taylor_or_gate_mismatch": false,
+  "A.threshold_masks_negativity": false,
+  "N.attestation_literals": true,
+  "N.check_not_portable_to_main": true,
+  "N.gate_ir_log_dominance": true,
+  "N.h_sector_amplitude": true,
+  "N.lean_scope": true,
+  "N.regge_ir_shift_asymptotic": true,
+  "R.custody_breach": false,
+  "R.frozen_verdict_flip": true,
+  "R.replay_breach": false,
+  "S.baseline_and_quarantine": true,
+  "S.file_scope": true,
+  "S.no_full_consistency_claim": true,
+  "S.no_refuted_w26_1_citation": true,
+  "S.read_only_inputs_unchanged": true,
+  "S.regulators_not_equated": true,
+  "S.zero_remote_compute": true,
+  "S.zero_shared_imports": true
+ }
+}

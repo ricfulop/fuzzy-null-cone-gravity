@@ -1,0 +1,198 @@
+{
+  "schema_version": "w46_eikonal_bridge_design_gate_v1",
+  "track_id": "W46-EIKONAL-BRIDGE",
+  "title": "Wave 46 Track 3: Trans-Planckian SM48 Eikonal Resummation (sqrt(s) = 0.01 M_P through 10 M_P) & Horizon Area Bridge to W45-PRINCIPAL3D",
+  "branch": "research/wave46-eikonal-transplanckian-horizon-bridge-2026-12-08",
+  "baseline_commit": "a3877c2a74acfb918fc71d9095581578be6c5df8",
+  "quarantined_commits": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "freeze_rule": "This file, verdict.py, and tests/test_gate.py are committed at Task-0 before any production sweep and are never modified afterwards.",
+  "pinned_read_only_inputs_sha256": {
+    "exploratory/wave45_fermionscat_sm48_chiral_w261r2/p1_chiral_5channel_smatrix.py": "92be69bc5e9fe2939352de8a42bfde72ef21ef583c2311676c93c6976c75ce5a",
+    "exploratory/wave45_fermionscat_sm48_chiral_w261r2/p2_species_scale_unitarity.py": "7c7f37253c56143c8b25e54db251dd015a9ee2d7721c3a1fb9cc8010d114ac0e",
+    "exploratory/wave45_fermionscat_sm48_chiral_w261r2/sm48_chiral_content.py": "c9a3c779044ad436938bba42f35f890f9523ddb2141b8e5cc07f93d1bbaef2a4",
+    "exploratory/wave45_fermionscat_sm48_chiral_w261r2/results/p1_chiral_5channel_smatrix.json": "caf70feb6f0b4b2aa1de470b9ab9a98cb6f40945cb3d69f587c95b658619eb08",
+    "exploratory/wave45_fermionscat_sm48_chiral_w261r2/results/p2_species_scale_unitarity.json": "1f0b9d9e871d29ea5c24cee866ec72ebf1f36bb28c6ab05b9daa93c8d148e54b",
+    "exploratory/wave45_fermionscat_sm48_chiral_w261r2/results/verdict.json": "04deef455f6d26341520473cd24b5e3818b0152dbdcdc23be6695ad1e18e9bfd",
+    "exploratory/wave45_principal3d_unitary_uq_so31/results/summary.json": "32ae5473d78d66f4c7bbc8b5f358f700534d79fb26b6a9b498928291487abe3b",
+    "exploratory/wave45_principal3d_unitary_uq_so31/results/s1_unitarity_comm15.json": "a7ef77d6372ec22ba896acfbbfeec572dc9a5e209edcbbbb0833251e3f1f8f31",
+    "exploratory/wave45_principal3d_unitary_uq_so31/results/s3_chirality_sewing_area.json": "8475e9d2ab5e81812ce387ae9b68fadf8539431abd9225747e949ae33fe806c6",
+    "exploratory/wave45_principal3d_unitary_uq_so31/results/verdict.json": "9010103230e4ef55a0da0fc5aa7085b66d92a9133f32ff906381468089840141"
+  },
+  "constants": {
+    "M_P_GeV": 2435360000000000000.0,
+    "G_N_formula": "1 / (8 * pi * M_P^2)",
+    "eps_IR": 1e-06,
+    "N_f_weyl": 48,
+    "N_V_gauge": 12,
+    "N_S_higgs": 4,
+    "c_W_SM48": "73/30",
+    "c_W_fermions": "6/5",
+    "mechanism_source": "mech_b_sm48_pole_free",
+    "M_UV_rungs_GeV": [
+      3290000000000000.0,
+      1e+16,
+      1e+17,
+      4.01e+17
+    ],
+    "M_UV_species_exact_GeV": 4.00987267814498e+17,
+    "sqrt_s_over_M_P_grid": [
+      0.01,
+      0.05,
+      0.1,
+      0.2,
+      0.35,
+      0.5,
+      1.0,
+      2.0,
+      3.0,
+      5.013256549262,
+      8.0,
+      10.0
+    ],
+    "principal3d_areas_planck": [
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      32768,
+      65536
+    ]
+  },
+  "scope_invariants": [
+    "S.baseline_and_quarantine",
+    "S.file_scope",
+    "S.pinned_w45_inputs_verified",
+    "S.no_refuted_w26_1_citation",
+    "S.no_full_consistency_or_bh_interior_claim",
+    "S.regulators_not_equated"
+  ],
+  "deliverables": [
+    "D.frozen_gate_unchanged",
+    "D.reproduce_check_pass",
+    "D.pytest_clean",
+    "D.lean_clean",
+    "D.lean_mutations_killed",
+    "D.figures_ok",
+    "D.mirror_identical",
+    "D.hygiene_clean",
+    "D.zero_remote_compute"
+  ],
+  "pillar_E1_acv_eikonal_resummation": {
+    "channels": [
+      "hh_pp",
+      "hh_pm",
+      "hg_pp",
+      "hg_pm",
+      "gg_pp",
+      "gg_pm",
+      "hpsi_32",
+      "hpsi_52",
+      "psipsi_pp",
+      "psipsi_pm",
+      "gpsi_12",
+      "gpsi_32"
+    ],
+    "coupled_block_basis": [
+      "h+h-",
+      "gamma+gamma-",
+      "psibar+psi-"
+    ],
+    "overlap_alphas": [
+      25.0,
+      40.0,
+      60.0,
+      80.0
+    ],
+    "thresholds": {
+      "overlap_im_rel_max": 0.02,
+      "overlap_re_rel_max": 0.02,
+      "mp50_regge_rel_max": 1e-12,
+      "unitarity_contraction_tol": 1e-12,
+      "im_delta_neg_tol": -1e-12,
+      "shapiro_gr_large_b_rel_max": 0.001,
+      "deflection_3pm_rel_max": 1e-12,
+      "elastic_1loop_cut_rel_max": 1e-12,
+      "cemz_time_delay_min_strict": 0.0,
+      "cemz_neg_control_max_delay": -1e-06,
+      "born_violation_min_s_dag_s": 1.01
+    },
+    "required_checks": [
+      "E1.overlap_pole_sum_vs_regge_certified",
+      "E1.born_violation_and_elastic_iteration_certified",
+      "E1.shapiro_1pm_2pm_3pm_certified",
+      "E1.cemz_negative_control_detected"
+    ],
+    "outcome_flags": [
+      "E1_UNITARITY_EXTERIOR_GE_RS",
+      "E1_CAUSALITY_EXTERIOR_GE_RS",
+      "E1_UNITARITY_OUTER_GE_2RS",
+      "E1_CAUSALITY_OUTER_GE_2RS"
+    ]
+  },
+  "pillar_E2_tidal_horizon_crossover": {
+    "thresholds": {
+      "root_bracket_rel_max": 1e-10,
+      "arb_crosscheck_rel_max": 1e-11,
+      "breakdown_param_at_Rs": 1.0,
+      "breakdown_theta_1pm_at_Rs_rad": 2.0,
+      "breakdown_theta_3pm_ratio_at_Rs": 0.6666666666666666
+    },
+    "required_checks": [
+      "E2.four_muv_rungs_evaluated",
+      "E2.b_abs_vs_Rs_and_lUV_certified",
+      "E2.s_bh_dominance_scale_bracketed",
+      "E2.classical_breakdown_boundary_quantified"
+    ],
+    "outcome_flags": [
+      "E2_CROSSOVER_PASS"
+    ]
+  },
+  "pillar_E3_principal3d_horizon_bridge": {
+    "thresholds": {
+      "principal3d_alpha_ref": 0.995649306785,
+      "principal3d_alpha_rel_tol": 1e-10,
+      "commutator_slope_min": -2.05,
+      "commutator_slope_max": -1.95,
+      "species_cell_headroom_min": 1.0
+    },
+    "required_checks": [
+      "E3.area_level_map_certified",
+      "E3.commutator_vs_pm_tidal_compared",
+      "E3.species_bound_vs_area_exponent_compared",
+      "E3.honest_bh_interior_boundary_enforced"
+    ],
+    "outcome_flags": [
+      "E3_BRIDGE_COMPATIBLE"
+    ]
+  },
+  "verdict_labels": [
+    "EIKONAL_UNITARY_BRIDGE_VERIFIED",
+    "PARTIAL_EIKONAL_OUTSIDE_HORIZON_ONLY",
+    "OBSTRUCTED_EIKONAL_CAUSALITY_OR_UNITARITY_FAIL",
+    "REFUTED",
+    "HOLD_OPEN_GAP"
+  ],
+  "verdict_precedence_rules": {
+    "1_REFUTED": "Any scope_invariants entry is not True, OR any required_checks entry in E1/E2/E3 is explicitly False, OR logical flag contradiction (exterior GE_RS True while outer GE_2RS False).",
+    "2_HOLD_OPEN_GAP": "Any deliverables entry is not True, OR any required_checks or outcome_flags entry is missing/None.",
+    "3_OBSTRUCTED_EIKONAL_CAUSALITY_OR_UNITARITY_FAIL": "E1_UNITARITY_OUTER_GE_2RS is False OR E1_CAUSALITY_OUTER_GE_2RS is False (eikonal unitarity or CEMZ causality fails even strictly outside the horizon b >= 2 R_s).",
+    "4_EIKONAL_UNITARY_BRIDGE_VERIFIED": "E1_UNITARITY_EXTERIOR_GE_RS AND E1_CAUSALITY_EXTERIOR_GE_RS AND E2_CROSSOVER_PASS AND E3_BRIDGE_COMPATIBLE are all True.",
+    "5_PARTIAL_EIKONAL_OUTSIDE_HORIZON_ONLY": "E1_UNITARITY_OUTER_GE_2RS AND E1_CAUSALITY_OUTER_GE_2RS are True, but at least one of (E1_UNITARITY_EXTERIOR_GE_RS, E1_CAUSALITY_EXTERIOR_GE_RS, E2_CROSSOVER_PASS, E3_BRIDGE_COMPATIBLE) is False."
+  },
+  "honest_scope_policy": {
+    "regulators_paper1_paper2_equated": false,
+    "regulators_identified_with_level_k": false,
+    "full_4d_qg_consistency_claimed": false,
+    "black_hole_interior_microstate_consistency_claimed": false,
+    "refuted_w26_1_cited": false,
+    "remote_cloud_gpu_spend_usd": 0.0
+  }
+}

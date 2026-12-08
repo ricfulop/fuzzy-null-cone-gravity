@@ -1,0 +1,362 @@
+{
+ "all_banned_token_free": true,
+ "all_png_300_dpi": true,
+ "arial_only": true,
+ "audited_final_commit": "6578ac8c9a83c7c8027b67e0bb4f1df08a04161e",
+ "figures": {
+  "fig1_reducer_flip": {
+   "axes_titles": 0,
+   "banned_token_free": true,
+   "case": "live W26-1R2 gate (AMD-01, read-only), rung Lambda_SMG, dimensionless_M units, both mechanisms; deterministic, no seeds",
+   "font_sizes_pt": [
+    6.4,
+    6.6,
+    6.8,
+    7.0,
+    7.2,
+    8.0,
+    10.0
+   ],
+   "fonts_resolved": [
+    "Arial"
+   ],
+   "height_in": 2.9,
+   "panels": {
+    "a": "W45 reducer verdicts on F1, F2, F3 and three sensitivity sets",
+    "b": "rn_wgc_5x5 margin of matched and repaired c_hh minus the strict margin"
+   },
+   "pdf": "figures/fig1_reducer_flip.pdf",
+   "pdf_compression_level": 6,
+   "pdf_fonts": [
+    "BEKHNX+ArialMT",
+    "BUOQLI+Arial-BoldMT"
+   ],
+   "pdf_sha256": "a6a6d7c0d470be3a04c7ccd3f81fd632077e0087023a014fb97ddb1e3b72ad42",
+   "png": "figures/fig1_reducer_flip.png",
+   "png_dpi": [
+    299.9994,
+    299.9994
+   ],
+   "png_pixels": [
+    2160,
+    870
+   ],
+   "png_sha256": "b325e31d069dd29386165270e7a7e8a1211529bdf079063245d8e87274eeeae8",
+   "resolution": "gate margins as recorded (10 significant digits); identical at every sub-Planckian rung",
+   "slope_rule": "none (bars are differences of two gate margins)",
+   "text_off_canvas": [],
+   "text_overlaps": [],
+   "values": {
+    "margin_shifts": {
+     "mech_b_sm48_pole_free": {
+      "delta_matched": 0.09445294399995419,
+      "delta_repaired": 0.0,
+      "strict_margin": 939.5047299125
+     },
+     "mech_c_sm48_hybrid": {
+      "delta_matched": 0.12061955039996519,
+      "delta_repaired": 0.0,
+      "strict_margin": 937.9262695656
+     }
+    },
+    "verdicts": {
+     "F1": "SM48_COUPLED_SCATTER_W261R2_ADMISSIBLE",
+     "F2": "REFUTED",
+     "F3": "SM48_COUPLED_SCATTER_W261R2_ADMISSIBLE",
+     "S_F2_without_strict_improvement_clause": "SM48_COUPLED_SCATTER_W261R2_ADMISSIBLE",
+     "S_c_hh_repair_only": "REFUTED",
+     "S_gamma_psi_repair_only": "SM48_COUPLED_SCATTER_W261R2_ADMISSIBLE"
+    }
+   },
+   "width_in": 7.2
+  },
+  "fig2_p1_dense_onset": {
+   "axes_titles": 0,
+   "banned_token_free": true,
+   "case": "W45 amplitude rebuilt by the audit (mpmath); panel a also shows the W45 code values from the child replay; deterministic, no seeds",
+   "font_sizes_pt": [
+    6.4,
+    6.6,
+    7.0,
+    8.0,
+    10.0
+   ],
+   "fonts_resolved": [
+    "Arial"
+   ],
+   "height_in": 2.9,
+   "panels": {
+    "a": "dense-alpha linear violation window (mech_c, gg parity block, 2J = 4)",
+    "b": "lowest 2J with a resolved nonlinear violation against alpha, both mechanisms, lane model"
+   },
+   "pdf": "figures/fig2_p1_dense_onset.pdf",
+   "pdf_compression_level": 6,
+   "pdf_fonts": [
+    "MWOAYY+Arial-BoldMT",
+    "RFNGSC+ArialMT"
+   ],
+   "pdf_sha256": "b300eb5560f2adcfb9133983f59de4de8197764be54153a7eed5e543710911c4",
+   "png": "figures/fig2_p1_dense_onset.png",
+   "png_dpi": [
+    299.9994,
+    299.9994
+   ],
+   "png_pixels": [
+    2160,
+    870
+   ],
+   "png_sha256": "e77e044aaf9341207154bda895f039e22f7b7ec8789ec1e39d9b5ba37931bee8",
+   "resolution": "191 alphas in [1e-8, 100.5] (176 not on the 15-point W45 P1 grid), 2J <= 120; resolution rule of p1_rebuild (q(N) against q(2N))",
+   "slope_rule": "none (panel a joins points in alpha order; panel b shows points only)",
+   "text_off_canvas": [],
+   "text_overlaps": [],
+   "values": {
+    "onset_points": {
+     "mech_b_sm48_pole_free": [
+      [
+       36.691992541,
+       78
+      ],
+      [
+       40.5,
+       80
+      ],
+      [
+       42.372572792,
+       82
+      ],
+      [
+       48.932609015,
+       86
+      ],
+      [
+       56.50825681,
+       92
+      ],
+      [
+       65.256751111,
+       98
+      ],
+      [
+       75.359669648,
+       106
+      ],
+      [
+       87.026701647,
+       112
+      ],
+      [
+       100.5,
+       120
+      ]
+     ],
+     "mech_c_sm48_hybrid": [
+      [
+       1.003998004,
+       4
+      ],
+      [
+       36.691992541,
+       86
+      ],
+      [
+       40.5,
+       88
+      ],
+      [
+       42.372572792,
+       88
+      ],
+      [
+       48.932609015,
+       94
+      ],
+      [
+       56.50825681,
+       100
+      ],
+      [
+       65.256751111,
+       106
+      ],
+      [
+       75.359669648,
+       112
+      ],
+      [
+       87.026701647,
+       120
+      ]
+     ]
+    },
+    "window_rows": 9
+   },
+   "width_in": 7.2
+  },
+  "fig3_p2_ceiling": {
+   "axes_titles": 0,
+   "banned_token_free": true,
+   "case": "W45 J = 2 ceiling definition rebuilt by the audit (lane model; W45 primary alphas, plus alpha_max in panel a); deterministic, no seeds",
+   "font_sizes_pt": [
+    6.4,
+    7.0,
+    8.0,
+    10.0
+   ],
+   "fonts_resolved": [
+    "Arial"
+   ],
+   "height_in": 2.9,
+   "panels": {
+    "a": "SM48 J = 2 ceiling against alpha_max",
+    "b": "J = 2, 4, 6 ceilings, SM48 and N_f = 48"
+   },
+   "pdf": "figures/fig3_p2_ceiling.pdf",
+   "pdf_compression_level": 6,
+   "pdf_fonts": [
+    "DFISSX+ArialMT",
+    "MWOAYY+Arial-BoldMT"
+   ],
+   "pdf_sha256": "2c5aaad9fb3cd077319bcb316790f14fabf6a000a7c7033b3eb556a43c0035c5",
+   "png": "figures/fig3_p2_ceiling.png",
+   "png_dpi": [
+    299.9994,
+    299.9994
+   ],
+   "png_pixels": [
+    2160,
+    870
+   ],
+   "png_sha256": "1ebdb990cba21f30749c1cb2d154b2658025cf3dcb18089c637f2025dfb81d27",
+   "resolution": "each ceiling is a certified root (root_certified in the record); points only, no interpolation between alpha_max values",
+   "slope_rule": "none",
+   "text_off_canvas": [],
+   "text_overlaps": [],
+   "values": {
+    "alpha_max_crossing_1e17": 54.69921875,
+    "committed_GeV": 4.009872678144975e+17,
+    "horizon_rows": [
+     [
+      20.5,
+      4.009846496018e+17
+     ],
+     [
+      30.5,
+      3.29217928293e+17
+     ],
+     [
+      40.5,
+      2.841495276916e+17
+     ],
+     [
+      50.5,
+      2.522593905055e+17
+     ],
+     [
+      60.5,
+      8.213351044373e+16
+     ],
+     [
+      100.5,
+      4.732563972775e+16
+     ]
+    ],
+    "spin_ceilings_GeV": {
+     "N_f = 48": [
+      4.810110368301e+17,
+      5.343586992199e+17,
+      5.613083668649e+17
+     ],
+     "SM48": [
+      4.009846496468e+17,
+      4.842958509094e+17,
+      5.275725813928e+17
+     ]
+    }
+   },
+   "width_in": 7.2
+  },
+  "fig4_p3_accuracy": {
+   "axes_titles": 0,
+   "banned_token_free": true,
+   "case": "both mechanisms at the W45 extraction point; exact zeros omitted; deterministic, no seeds",
+   "font_sizes_pt": [
+    6.4,
+    6.8,
+    7.0,
+    8.0,
+    10.0
+   ],
+   "fonts_resolved": [
+    "Arial"
+   ],
+   "height_in": 3.1,
+   "panels": {
+    "a": "relative deviation of each nonzero W45 Taylor coupling from the audit reference",
+    "b": "relative deviation of the W45 weight moments from adaptive 70-digit moments"
+   },
+   "pdf": "figures/fig4_p3_accuracy.pdf",
+   "pdf_compression_level": 6,
+   "pdf_fonts": [
+    "GKSBEO+ArialMT",
+    "MWOAYY+Arial-BoldMT"
+   ],
+   "pdf_sha256": "bb40107034067fe9773dc02d62a7d238beb0787637e16a0c81c41dd8b0fad8b8",
+   "png": "figures/fig4_p3_accuracy.png",
+   "png_dpi": [
+    299.9994,
+    299.9994
+   ],
+   "png_pixels": [
+    2160,
+    930
+   ],
+   "png_sha256": "44188e11f273e28fa0ddbc51a9e9f629d63d1c6f34436db1cacb3ad99880c9a1",
+   "resolution": "reference at 70 digits, Cauchy contours of 64 nodes at radii ['0.05', '0.02']",
+   "slope_rule": "none",
+   "text_off_canvas": [],
+   "text_overlaps": [],
+   "values": {
+    "rel_dev": {
+     "mech_b_sm48_pole_free": {
+      "c_4psi": 1.811135815765e-71,
+      "c_hpsi": 4.871098780281e-21,
+      "g0_R4": 4.871098780281e-21,
+      "g2_D4R4": 2.822256786152e-21,
+      "g3_D6R4": 4.370366730497e-21,
+      "g_2": 1.811135815765e-71
+     },
+     "mech_c_sm48_hybrid": {
+      "beta": 1.454090281799e-16,
+      "c_4psi": 1.811135815765e-71,
+      "c_R2F2": 7.434154171885e-21,
+      "c_hpsi": 5.794584302924e-16,
+      "f_2": 1.115123125783e-20,
+      "g0_R4": 5.794584302924e-16,
+      "g2_D4R4": 1.398097880192e-15,
+      "g3_D6R4": 1.864301989686e-15,
+      "g_2": 1.811135815765e-71,
+      "g_3": 8.848768742173e-21
+     }
+    },
+    "weight_moment_rel_dev": {
+     "mech_b_sm48_pole_free": {
+      "2": 5.526307605107e-70,
+      "3": 2.745189370937e-68,
+      "5": 2.013457124148e-65,
+      "6": 3.742888567908e-64
+     },
+     "mech_c_sm48_hybrid": {
+      "2": 2.908212052823e-16,
+      "3": 5.795027242354e-16,
+      "5": 1.3981028382e-15,
+      "6": 1.864300973441e-15
+     }
+    }
+   },
+   "width_in": 7.2
+  }
+ },
+ "layout_clean": true,
+ "schema_version": "w46_xfermionscat_figures_v1"
+}

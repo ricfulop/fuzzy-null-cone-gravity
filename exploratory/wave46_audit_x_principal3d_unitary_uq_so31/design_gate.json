@@ -1,0 +1,20 @@
+{
+  "audit": "W46-XPRINCIPAL3D",
+  "base": "a3877c2a74acfb918fc71d9095581578be6c5df8",
+  "source_commit": "e0a76d1d548a4aa6d7b9bb06a42eed93f8499b3c",
+  "source_freeze": "3f5afd8bdb97e983d88049e231b46af256c01503",
+  "areas": [128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536],
+  "rho": [0, 0.25, 1, 4, 10],
+  "binary_evidence": {
+    "custody": "Four unchanged freeze files, 39 byte-identical mirror files, pinned source identical to merged source, ancestry exit codes 1.",
+    "replay": "Live source reproduction, warning-strict tests and Lean succeed. Environment-only byte drift with live physics and Lean tests passing is a replay amendment, not a custody contradiction.",
+    "finite_core": "Rebuild Hermiticity at rounding, all 15 fixed-IR defects zero or O(A^-2), undeformed edge law, zero rho=1 same-rho Weyl intertwiners and gap tending to one, positive corrected gff norm, ballot exponent and 360-instance Theorem A envelope at reported precision. Compare targeted norms to stated precision allowing floating-point implementation differences. A reproducible contradiction to these scoped claims fails the core.",
+    "extension_complete": "All three probes evaluated. Independently test both chiral factors and cross relations, full and compressed exchange, actual triple nesting, charged diagram Gram including radical and uncorrected control, and both centrality cutoffs.",
+    "extension_amendment": "Any of: cross-relation obstruction to a stronger exact Hopf claim, material exchange-norm defect or non-phase exchange spectrum, charge sign failure or required reinterpretation, vanishing rho=0 chirality gap, cutoff-sensitive centrality, or domain restriction that materially changes interpretation."
+  },
+  "verdict": {
+    "VERIFIED_PASS": "Custody, replay, finite core and extension complete, with no extension amendment.",
+    "AMENDED": "Custody and finite core hold. Replay or extension requires qualification, or evidence is incomplete.",
+    "REFUTED": "A reproducible contradiction to source custody or a claimed scoped finite core result."
+  }
+}

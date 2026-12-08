@@ -1,0 +1,850 @@
+{
+ "all_evidence_lines_verified": true,
+ "attestation_literals": {
+  "all_lines_ok": true,
+  "note": true,
+  "sites": [
+   {
+    "expected_line": 125,
+    "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/reproduce.py",
+    "line": 125,
+    "line_ok": true,
+    "text": "\"S.no_refuted_w26_1_citation\": True,"
+   },
+   {
+    "expected_line": 126,
+    "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/reproduce.py",
+    "line": 126,
+    "line_ok": true,
+    "text": "\"S.no_full_consistency_claim\": True,"
+   },
+   {
+    "expected_line": 127,
+    "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/reproduce.py",
+    "line": 127,
+    "line_ok": true,
+    "text": "\"S.regulators_not_equated\": True,"
+   }
+  ]
+ },
+ "audited_final_commit": "6578ac8c9a83c7c8027b67e0bb4f1df08a04161e",
+ "hardcoded_certification": {
+  "all_lines_ok": true,
+  "counted_sites": 2,
+  "sites": [
+   {
+    "chain": [
+     {
+      "expected_line": 189,
+      "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/sm48_chiral_content.py",
+      "line": 189,
+      "line_ok": true,
+      "text": "qqql_all_violate_triality and uude_all_violate_triality and inv1_proton_zero and chiral_selection_ok"
+     },
+     {
+      "expected_line": 376,
+      "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/sm48_chiral_content.py",
+      "line": 376,
+      "line_ok": true,
+      "text": "\"P1.zero_proton_dim6_and_chiral_selection_certified\": sm48[\"zero_proton_dim6_and_chiral_selection_certified\"],"
+     },
+     {
+      "expected_line": 1593,
+      "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/p1_chiral_5channel_smatrix.py",
+      "line": 1593,
+      "line_ok": true,
+      "text": "\"P1.zero_proton_dim6_and_chiral_selection_certified\": sm48_doc[\"gate_flags\"][\"P1.zero_proton_dim6_and_chiral_selection_certified\"],"
+     }
+    ],
+    "consumed_flag": "pillar_P1 / P1.zero_proton_dim6_and_chiral_selection_certified",
+    "counted": true,
+    "expected_line": 125,
+    "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/sm48_chiral_content.py",
+    "line": 125,
+    "line_ok": true,
+    "stands_in_for": "the chiral helicity-selection property of the amplitude; no amplitude is evaluated",
+    "text": "chiral_selection_ok = True"
+   },
+   {
+    "consumed_flag": "deliverables / D.zero_remote_compute",
+    "counted": true,
+    "expected_line": 138,
+    "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/reproduce.py",
+    "line": 138,
+    "line_ok": true,
+    "stands_in_for": "a compute-policy scan; no network or remote-call check is run",
+    "text": "\"D.zero_remote_compute\": True,"
+   },
+   {
+    "consumed_flag": null,
+    "counted": false,
+    "expected_line": 177,
+    "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/sm48_chiral_content.py",
+    "line": 177,
+    "line_ok": true,
+    "note": "recorded in sm48_chiral_content.json only; the reducer does not read it",
+    "stands_in_for": "a dimension-6 projection of the S-matrix",
+    "text": "\"smatrix_dim6_QQQL_projection\": 0,"
+   },
+   {
+    "consumed_flag": null,
+    "counted": false,
+    "expected_line": 178,
+    "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/sm48_chiral_content.py",
+    "line": 178,
+    "line_ok": true,
+    "note": "recorded in sm48_chiral_content.json only; the reducer does not read it",
+    "stands_in_for": "a dimension-6 projection of the S-matrix",
+    "text": "\"smatrix_dim6_uude_projection\": 0,"
+   },
+   {
+    "consumed_flag": null,
+    "counted": false,
+    "expected_line": 1553,
+    "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/p1_chiral_5channel_smatrix.py",
+    "line": 1553,
+    "line_ok": true,
+    "note": "recorded in a3g_hpsi_corridor_check; a3g_consistent (p1:1503-1511) does not read it",
+    "stands_in_for": "the A3g local-pole criterion",
+    "text": "\"local_graviton_pole_v_coeff_zero\": True,"
+   },
+   {
+    "consumed_flag": "pillar_P1 / mechanisms.mech_b_sm48_pole_free.pole_free_continuum",
+    "counted": false,
+    "expected_line": 945,
+    "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/p1_chiral_5channel_smatrix.py",
+    "line": 945,
+    "line_ok": true,
+    "note": "a model declaration of the C^2 weight on [1, 2]; the audit's first-sheet circle integrals find no singularity at its four centres, so it is not counted",
+    "stands_in_for": "absence of poles in the mech_b continuum",
+    "text": "\"pole_free_continuum\": True,"
+   }
+  ],
+  "trigger": true
+ },
+ "notes": {
+  "N.check_not_portable_to_main": {
+   "main_tree_check_exit": 1,
+   "note": true,
+   "replay_clone_check_exit": 0
+  },
+  "N.gate_ir_log_dominance": {
+   "log_share_by_bound": {
+    "A1c_gg_2x2_rn_wgc": 0.8844746227346,
+    "A1c_lin_beta": 0.8752045963058,
+    "A1c_pure_g2": 0.9039949753413,
+    "A5_cartesian_rn_wgc": 0.9986052243902,
+    "A5_single_g2": 0.9948582476824,
+    "W26_1R_hgamma_beta2_univ": 0.9148769223217,
+    "W26_1R_witness_pure_g2": 0.9415789765677,
+    "W26_1R_witness_rn_wgc_2x2": 0.9233902742285,
+    "W26_1R_witness_rn_wgc_4x4": 0.9229868384431,
+    "W26_1R_witness_rn_wgc_5x5": 0.9228172102832
+   },
+   "min_log_share": 0.8752045963058,
+   "note": true
+  },
+  "N.h_sector_amplitude": {
+   "detail": "the real-scalar (Higgs) flavour-diagonal J = 2 entry projects the graviton-like s^4 f_lin structure with d^2_00, not a scalar-scalar graviton-exchange matrix element",
+   "note": true,
+   "sites": [
+    {
+     "expected_line": 157,
+     "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/p2_species_scale_unitarity.py",
+     "line": 157,
+     "line_ok": true,
+     "text": "t_hh_lin = P1.N_IDENT_T * 0.5 * complex(np.dot(w, d2_00 * ((s ** 4) * f_lin)))"
+    },
+    {
+     "expected_line": 191,
+     "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/p2_species_scale_unitarity.py",
+     "line": 191,
+     "line_ok": true,
+     "text": "sectors.append((\"H\", math.sqrt(1.0 * n_s / 120.0)))"
+    }
+   ]
+  },
+  "N.lean_scope": {
+   "all_lines_ok": true,
+   "misapplied": [
+    {
+     "checked": {
+      "expected_line": 282,
+      "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/lean/W45FermionScat.lean",
+      "line": 282,
+      "line_ok": true,
+      "text": "\u2227 ((-1 : Rat) / 20) ^ 2 = t_v * t_f"
+     },
+     "doc": {
+      "expected_line": 273,
+      "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/lean/W45FermionScat.lean",
+      "line": 273,
+      "line_ok": true,
+      "text": "exact rank-1 cross-channel products, and exact SM48-to-fermion squared ceiling ratio 36/73 < 1. -/"
+     },
+     "issue": "cited for exact rank-1 factorization; checks one sign-blind square, while the committed matrix has rank 3 (report_statements.rank1_factorization)",
+     "theorem": {
+      "expected_line": 274,
+      "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/lean/W45FermionScat.lean",
+      "line": 274,
+      "line_ok": true,
+      "text": "theorem han_willenbrock_j2_ratios_and_ceiling_ratio :"
+     }
+    },
+    {
+     "checked": {
+      "expected_line": 336,
+      "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/lean/W45FermionScat.lean",
+      "line": 336,
+      "line_ok": true,
+      "text": "0 \u2264 base + ((3 : Rat) / 25) * c_hh := by"
+     },
+     "doc": {
+      "expected_line": 333,
+      "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/lean/W45FermionScat.lean",
+      "line": 333,
+      "line_ok": true,
+      "text": "passing at strict-Taylor c_hh = 0 implies strictly larger margin at any matched c_hh >= 0. -/"
+     },
+     "issue": "the docstring promises a strictly larger margin; the statement is non-strict and says nothing about the matched input's dimension (P3 F2 flip)",
+     "theorem": {
+      "expected_line": 334,
+      "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/lean/W45FermionScat.lean",
+      "line": 334,
+      "line_ok": true,
+      "text": "theorem w26_1r2_c_hh_monotonicity (base c_hh : Rat)"
+     }
+    },
+    {
+     "checked": {
+      "expected_line": 147,
+      "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/lean/W45FermionScat.lean",
+      "line": 147,
+      "line_ok": true,
+      "text": "(h_conserved : dN_L - dN_R = 0) :"
+     },
+     "issue": "helicity conservation enters as a hypothesis on two integers; no amplitude is involved",
+     "theorem": {
+      "expected_line": 146,
+      "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/lean/W45FermionScat.lean",
+      "line": 146,
+      "line_ok": true,
+      "text": "theorem chiral_helicity_selection_rule (dN_L dN_R : Int)"
+     }
+    }
+   ],
+   "note": true,
+   "number_carriers_mentioned": [
+    "Int",
+    "Nat",
+    "Rat"
+   ],
+   "real_or_complex_analysis_present": false,
+   "theorem_count": 34
+  },
+  "N.regge_ir_shift_asymptotic": {
+   "audit_points_max_exponent_shifted": 1.871444319313,
+   "audit_points_max_exponent_unshifted": 1.871444319315,
+   "audit_points_s_over_M2": [
+    50.0,
+    100.0,
+    200.0,
+    400.0
+   ],
+   "detail": "the IR shift leaves -mu^2 s^2 / t^2 at fixed t (exponent 2), invisible at s <= 400 M^2 where mu^2 = 1e-12 M^2 makes it negligible",
+   "difference": "s^4 [1/((s-mu^2)(t-mu^2)(u-mu^2)) - 1/(s t u)], u = -s - t",
+   "grows_as_s2": true,
+   "limit_over_s2_at_fixed_t": "mu2/(t*(mu2 - t))",
+   "note": true
+  }
+ },
+ "report_statements": {
+  "all_report_lines_ok": true,
+  "contradicted_statements": [
+   "rank1_factorization",
+   "higher_spin_block_size",
+   "four_link1_sectors_scored_live",
+   "pass_all_p1_checks_across_interval",
+   "all_nine_couplings_extracted"
+  ],
+  "items": [
+   {
+    "claim": "exact rank-1 cross-channel factorization of the J = 2 annihilation matrix",
+    "contradicted": true,
+    "contradicted_by": "W45 committed JSON (matrix of rank 3) and the W45 source (sign of d2_0m1)",
+    "evidence": {
+     "audit_matrix": {
+      "eigenvalues_times_120": [
+       -15.999999999999982,
+       -3.428328510059893e-16,
+       9.606256212722226e-15
+      ],
+      "rank_one": true
+     },
+     "source_sites": [
+      {
+       "expected_line": 301,
+       "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/sm48_chiral_content.py",
+       "line": 301,
+       "line_ok": true,
+       "note": "sign of d^2_{0,-1}; the standard element is -sqrt(3/2) sin cos",
+       "text": "d2_0m1 = sp.sqrt(6) * zv * sp.sqrt(1 - zv ** 2) / 2"
+      },
+      {
+       "expected_line": 315,
+       "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/sm48_chiral_content.py",
+       "line": 315,
+       "line_ok": true,
+       "note": "squares only (lines 315-317): blind to the off-diagonal signs",
+       "text": "rank1_sv = sp.simplify(t_sv_gn ** 2 - t_ss_gn * t_vv_gn) == 0"
+      }
+     ],
+     "w45_committed_matrix": {
+      "diag_times_120": [
+       -1.0,
+       -3.0,
+       -12.0
+      ],
+      "eigenvalues_times_120": [
+       -15.392199390981027,
+       -3.37761850224016,
+       2.7698178932211865
+      ],
+      "numerical_rank": 3,
+      "offdiag_times_120": {
+       "t_sf": 1.7320508075688772,
+       "t_sv": -3.4641016151377544,
+       "t_vf": -6.0
+      },
+      "pairwise_square_checks_hold": true,
+      "source": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/results/sm48_chiral_content.json (han_willenbrock_j2)",
+      "three_cycle_product_times_120_cubed": 36.0
+     }
+    },
+    "id": "rank1_factorization",
+    "report": {
+     "expected_line": 60,
+     "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/report.md",
+     "line": 60,
+     "line_ok": true,
+     "text": "Symbolic 4D stress-energy tensor contractions in `sm48_chiral_content.py` derive the exact Einstein $J = 2$ $s$-channel gravitational annihilation amplitudes per species (`-1/120`, `-3/120`, `-12/120`"
+    }
+   },
+   {
+    "claim": "higher-spin coupled 4 x 4 blocks {h+h-, V_sing, Psi_sing, H_sing}",
+    "contradicted": true,
+    "contradicted_by": "W45 source: the tested matrix is 3 x 3 (h+h-, V_sing, Psi_sing); H_sing is absent",
+    "evidence": {
+     "rows_of_tested_matrix": 3,
+     "source_sites": [
+      {
+       "expected_line": 320,
+       "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/p2_species_scale_unitarity.py",
+       "line": 320,
+       "line_ok": true,
+       "text": "\"\"\"Verify full coupled 4x4 {h+h-, V_sing(12), Psi_sing(48), H_sing(4)} unitarity at J = 4..30"
+      },
+      {
+       "expected_line": 358,
+       "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/p2_species_scale_unitarity.py",
+       "line": 358,
+       "line_ok": true,
+       "note": "the matrix that is tested",
+       "text": "M3 = np.array([[t44, t42_uv, t41_uv], [t42_uv, t22, t21_uv], [t41_uv, t21_uv, t11]], dtype=complex)"
+      }
+     ]
+    },
+    "id": "higher_spin_block_size",
+    "report": {
+     "expected_line": 73,
+     "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/report.md",
+     "line": 73,
+     "line_ok": true,
+     "text": "Higher-spin coupled $4 \\times 4$ blocks ($J \\in \\{4, 6, 8, 10, 20, 30\\}$) remain strictly positive at both $\\Lambda_{\\rm SMG}$ (`min U_F = +5.70e-11`) and `1e17 GeV` (`min U_F = +4.87e-5`). On the pur"
+    }
+   },
+   {
+    "also_at": [
+     {
+      "expected_line": 1,
+      "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/report.md",
+      "line": 1,
+      "line_ok": true,
+      "text": "# Wave 45 Track 3 (`W45-FERMIONSCAT`): Coupled SM48 Chiral Fermion + Photon + Graviton 4-Point S-Matrix Scored Live on `W26-1R2` (`A5`, `A1c`, `A2d`, `A3g`)"
+     },
+     {
+      "expected_line": 129,
+      "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/report.md",
+      "line": 129,
+      "line_ok": true,
+      "text": "| `W26_1R_witness_rn_wgc_5x5` (`A3g` + `c_4psi`) | `+939.505` | `+939.599` | `+937.926` |"
+     }
+    ],
+    "claim": "Taylor-extracted coefficients scored live through W26-1R2 across A5, A1c, A2d and A3g",
+    "contradicted": true,
+    "contradicted_by": "the read-only W26-1R2 gate holds no A2d or A3g sector; W45 checks them outside the gate",
+    "evidence": {
+     "audit_gate_sectors_scored": {
+      "bounds": [
+       "A1c_gg_2x2_rn_wgc",
+       "A1c_lin_beta",
+       "A1c_pure_g2",
+       "A5_cartesian_rn_wgc",
+       "A5_single_g2",
+       "W26_1R_hgamma_beta2_univ",
+       "W26_1R_witness_pure_g2",
+       "W26_1R_witness_rn_wgc_2x2",
+       "W26_1R_witness_rn_wgc_4x4",
+       "W26_1R_witness_rn_wgc_5x5"
+      ],
+      "has_A1c": true,
+      "has_A2d": false,
+      "has_A3g": false,
+      "has_A5": true
+     },
+     "gate_bound_names": [
+      "A1c_gg_2x2_rn_wgc",
+      "A1c_lin_beta",
+      "A1c_pure_g2",
+      "A5_cartesian_rn_wgc",
+      "A5_single_g2",
+      "W26_1R_hgamma_beta2_univ",
+      "W26_1R_witness_pure_g2",
+      "W26_1R_witness_rn_wgc_2x2",
+      "W26_1R_witness_rn_wgc_4x4",
+      "W26_1R_witness_rn_wgc_5x5"
+     ],
+     "gate_bounds_file": "exploratory/wave43_w26_1r2_uv_gate_patch/results/gate_bounds.json",
+     "gate_has_A2d_bound": false,
+     "gate_has_A3g_bound": false,
+     "w45_a2d_check": {
+      "expected_line": 337,
+      "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/p3_live_w261r2_scoring.py",
+      "line": 337,
+      "line_ok": true,
+      "note": "an in-script inequality check, not a W26-1R2 sector",
+      "text": "\"a2d_positivity_and_moment_bounds_pass\": bool("
+     },
+     "w45_a3g_check": {
+      "expected_line": 1510,
+      "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/p1_chiral_5channel_smatrix.py",
+      "line": 1510,
+      "line_ok": true,
+      "note": "an impact-parameter comparison inside P1, not a W26-1R2 sector",
+      "text": "and max_spec_b_tilde < b_tilde_max_a3g"
+     }
+    },
+    "id": "four_link1_sectors_scored_live",
+    "report": {
+     "expected_line": 15,
+     "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/report.md",
+     "line": 15,
+     "line_ok": true,
+     "text": "We construct and verify a crossing-symmetric 5-channel 4-point gravitational scattering amplitude `(hh, h-gamma, gamma-gamma, h-psi, psi-psi)` (plus `gamma-psi`) coupled to the exact anomaly-free 48-W"
+    }
+   },
+   {
+    "claim": "both mechanisms pass all P1 checks across alpha in [1e-8, 100.5]",
+    "contradicted": true,
+    "contradicted_by": "the W45 evaluator itself (child replay) gives resolved negative J = 2 linear partial waves for mech_c at alpha in [1.004, 1.09], inside the stated interval",
+    "evidence": {
+     "audit_evaluator_mech_b_dense_on_w45_spins": {
+      "count": 1,
+      "sample": [
+       {
+        "alpha": 36.69199254146084,
+        "block": "hh_pp",
+        "err": 8.180105183391e-20,
+        "quantity": "nl",
+        "tag": "dense",
+        "twoJ": 80,
+        "value": -4.356211571059e-11
+       }
+      ]
+     },
+     "w45_alpha_grid": [
+      1e-08,
+      0.0001,
+      0.25,
+      0.5,
+      0.9,
+      1.15,
+      1.5,
+      1.95,
+      2.5,
+      3.5,
+      5.5,
+      10.5,
+      20.5,
+      40.5,
+      100.5
+     ],
+     "w45_evaluator_child_replay_mech_c_gg_parity_J2": [
+      {
+       "alpha": 1.0039980039890353,
+       "audit_class_lin": "resolved_negative",
+       "audit_err_lin": 3.484318347414e-22,
+       "audit_lin": -7.639408038202e-13,
+       "twoJ": 4,
+       "w45_lin": -7.639408968413e-13
+      },
+      {
+       "alpha": 1.01,
+       "audit_class_lin": "resolved_negative",
+       "audit_err_lin": 4.179562466967e-22,
+       "audit_lin": -7.697689620331e-12,
+       "twoJ": 4,
+       "w45_lin": -7.697689749922e-12
+      },
+      {
+       "alpha": 1.02,
+       "audit_class_lin": "resolved_negative",
+       "audit_err_lin": 5.198239168653e-22,
+       "audit_lin": -1.340820386285e-11,
+       "twoJ": 4,
+       "w45_lin": -1.340820385576e-11
+      },
+      {
+       "alpha": 1.03,
+       "audit_class_lin": "resolved_negative",
+       "audit_err_lin": 5.928583095489e-22,
+       "audit_lin": -1.578535793017e-11,
+       "twoJ": 4,
+       "w45_lin": -1.578535812999e-11
+      },
+      {
+       "alpha": 1.05,
+       "audit_class_lin": "resolved_negative",
+       "audit_err_lin": 7.301623078555e-22,
+       "audit_lin": -1.505415221883e-11,
+       "twoJ": 4,
+       "w45_lin": -1.505415261012e-11
+      },
+      {
+       "alpha": 1.07,
+       "audit_class_lin": "resolved_negative",
+       "audit_err_lin": 8.493717186055e-22,
+       "audit_lin": -9.621729013041e-12,
+       "twoJ": 4,
+       "w45_lin": -9.621729150035e-12
+      },
+      {
+       "alpha": 1.09,
+       "audit_class_lin": "resolved_negative",
+       "audit_err_lin": 9.613915565765e-22,
+       "audit_lin": -9.091542077101e-13,
+       "twoJ": 4,
+       "w45_lin": -9.091541005091e-13
+      }
+     ]
+    },
+    "id": "pass_all_p1_checks_across_interval",
+    "report": {
+     "expected_line": 37,
+     "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/report.md",
+     "line": 37,
+     "line_ok": true,
+     "text": "Using an exponential boundary-layer composite Gauss-Legendre quadrature (`256` nodes resolving the forward graviton Coulomb pole at $\\mu^2 / s \\sim 10^{-13}$ to `6.02e-14` under grid doubling `128 -> "
+    }
+   },
+   {
+    "also_at": [
+     {
+      "expected_line": 98,
+      "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/report.md",
+      "line": 98,
+      "line_ok": true,
+      "text": "All 9 `W26-1R2` inputs plus `A2d` graviton $R^4$/$D^4 R^4$/$D^6 R^4$ coefficients are extracted directly from 50-digit complex-Cauchy contour derivatives of our 5-channel amplitudes (max error `5.08e-"
+     }
+    ],
+    "claim": "all 9 W26-1R2 couplings are extracted directly by Cauchy contour derivatives",
+    "contradicted": true,
+    "contradicted_by": "W45 source: c_R2 is declared 0 for both mechanisms, not extracted (the zero is physically motivated; the statement is what is contradicted)",
+    "evidence": {
+     "source_sites": [
+      {
+       "expected_line": 259,
+       "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/p3_live_w261r2_scoring.py",
+       "line": 259,
+       "line_ok": true,
+       "text": "\"c_R2\": mp.mpf(0),"
+      },
+      {
+       "expected_line": 273,
+       "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/p3_live_w261r2_scoring.py",
+       "line": 273,
+       "line_ok": true,
+       "text": "\"c_R2\": mp.mpf(0),"
+      }
+     ]
+    },
+    "id": "all_nine_couplings_extracted",
+    "report": {
+     "expected_line": 22,
+     "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/report.md",
+     "line": 22,
+     "line_ok": true,
+     "text": "4. **Strict Taylor faithfulness and all-channel Regge softening:** All 9 `W26-1R2` couplings plus `A2d` $(g_0^{(R^4)}, g_2^{(D^4 R^4)}, g_3^{(D^6 R^4)})$ are extracted directly via 50-digit complex-Ca"
+    }
+   }
+  ],
+  "numbers": [
+   {
+    "abs_tolerance": 400984649646800.0,
+    "audit_source": "p2_species_audit.json ceilings_J2_w45def.SM48",
+    "audit_value": 4.009846496468e+17,
+    "id": "SM48_ceiling_GeV",
+    "ok": true,
+    "printed": "4.010e17",
+    "rel_dev": 3.828164797211334e-05,
+    "report": {
+     "expected_line": 73,
+     "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/report.md",
+     "line": 73,
+     "line_ok": true,
+     "text": "Higher-spin coupled $4 \\times 4$ blocks ($J \\in \\{4, 6, 8, 10, 20, 30\\}$) remain strictly positive at both $\\Lambda_{\\rm SMG}$ (`min U_F = +5.70e-11`) and `1e17 GeV` (`min U_F = +4.87e-5`). On the pur"
+    }
+   },
+   {
+    "abs_tolerance": 481011036830100.0,
+    "audit_source": "p2_species_audit.json ceilings_J2_w45def.Nf48",
+    "audit_value": 4.810110368301e+17,
+    "id": "Nf48_ceiling_GeV",
+    "ok": true,
+    "printed": "4.810e17",
+    "rel_dev": 2.294506623528135e-05,
+    "report": {
+     "expected_line": 70,
+     "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/report.md",
+     "line": 70,
+     "line_ok": true,
+     "text": "| $\\Lambda_{\\rm sp}^{\\rm exact}(N_f = 48)$ | `4.810e+17` | `0.197513` | `-2.687` | `-9.43e-13` (root `0`) | `Nf=48 CEILING` |"
+    }
+   },
+   {
+    "abs_tolerance": 0.0007022468831767835,
+    "audit_source": "sqrt(36/73)",
+    "audit_value": 0.7022468831767834,
+    "id": "ceiling_ratio_pure_annihilation",
+    "ok": true,
+    "printed": "0.702246883177",
+    "rel_dev": 3.084449604453995e-13,
+    "report": {
+     "expected_line": 73,
+     "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/report.md",
+     "line": 73,
+     "line_ok": true,
+     "text": "Higher-spin coupled $4 \\times 4$ blocks ($J \\in \\{4, 6, 8, 10, 20, 30\\}$) remain strictly positive at both $\\Lambda_{\\rm SMG}$ (`min U_F = +5.70e-11`) and `1e17 GeV` (`min U_F = +4.87e-5`). On the pur"
+    }
+   },
+   {
+    "abs_tolerance": 0.005,
+    "audit_source": "0.5 M_P / audit SM48 ceiling",
+    "audit_value": 3.0367247251798073,
+    "id": "tightening_vs_weak_coupling_guard",
+    "ok": true,
+    "printed": "3.04",
+    "rel_dev": 0.0010785550606661621,
+    "report": {
+     "expected_line": 73,
+     "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/report.md",
+     "line": 73,
+     "line_ok": true,
+     "text": "Higher-spin coupled $4 \\times 4$ blocks ($J \\in \\{4, 6, 8, 10, 20, 30\\}$) remain strictly positive at both $\\Lambda_{\\rm SMG}$ (`min U_F = +5.70e-11`) and `1e17 GeV` (`min U_F = +4.87e-5`). On the pur"
+    }
+   },
+   {
+    "abs_tolerance": 0.78,
+    "audit_source": "exact rational slope (1/25)/(1/19500)",
+    "audit_value": 780.0,
+    "id": "tradeoff_slope",
+    "ok": true,
+    "printed": "780.0000000005",
+    "rel_dev": 6.410188619226504e-13,
+    "report": {
+     "expected_line": 134,
+     "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/report.md",
+     "line": 134,
+     "line_ok": true,
+     "text": "- **2D `(c_4psi, |c_hpsi|)` tradeoff wall:** Exact linear boundary with live slope `d|c_hpsi|_max / d(c_4psi) = 780.0000000005` (`mech_b`) and `780.0000000005` (`mech_c`), confirming the exact rationa"
+    }
+   },
+   {
+    "abs_tolerance": 0.9395047299125,
+    "audit_source": "p3 live strict",
+    "audit_value": 939.5047299125,
+    "id": "rn_wgc_5x5_mech_b_strict",
+    "ok": true,
+    "printed": "939.505",
+    "rel_dev": 2.874785952485179e-07,
+    "report": {
+     "expected_line": 129,
+     "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/report.md",
+     "line": 129,
+     "line_ok": true,
+     "text": "| `W26_1R_witness_rn_wgc_5x5` (`A3g` + `c_4psi`) | `+939.505` | `+939.599` | `+937.926` |"
+    }
+   },
+   {
+    "abs_tolerance": 0.9395991828565,
+    "audit_source": "p3 live matched",
+    "audit_value": 939.5991828565,
+    "id": "rn_wgc_5x5_mech_b_matched",
+    "ok": true,
+    "printed": "939.599",
+    "rel_dev": 1.946111738441111e-07,
+    "report": {
+     "expected_line": 129,
+     "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/report.md",
+     "line": 129,
+     "line_ok": true,
+     "text": "| `W26_1R_witness_rn_wgc_5x5` (`A3g` + `c_4psi`) | `+939.505` | `+939.599` | `+937.926` |"
+    }
+   },
+   {
+    "abs_tolerance": 0.9379262695656,
+    "audit_source": "p3 live strict",
+    "audit_value": 937.9262695656,
+    "id": "rn_wgc_5x5_mech_c_strict",
+    "ok": true,
+    "printed": "937.926",
+    "rel_dev": 2.8740596006928577e-07,
+    "report": {
+     "expected_line": 129,
+     "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/report.md",
+     "line": 129,
+     "line_ok": true,
+     "text": "| `W26_1R_witness_rn_wgc_5x5` (`A3g` + `c_4psi`) | `+939.505` | `+939.599` | `+937.926` |"
+    }
+   },
+   {
+    "abs_tolerance": 0.0007871078660188407,
+    "audit_source": "p3 reference",
+    "audit_value": 0.7871078660188408,
+    "id": "c_hpsi_mech_b",
+    "ok": true,
+    "printed": "0.787107866019",
+    "rel_dev": 2.0226704446050674e-13,
+    "report": {
+     "expected_line": 107,
+     "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/report.md",
+     "line": 107,
+     "line_ok": true,
+     "text": "| `c_hpsi` ($\\hat{c}_{h\\psi}$, `A3g`) | `0.787107866019` | `1.005162919936` | $M^{-6} M_P^{-2}$ |"
+    }
+   },
+   {
+    "abs_tolerance": 0.0010051629199364642,
+    "audit_source": "p3 reference",
+    "audit_value": 1.0051629199364642,
+    "id": "c_hpsi_mech_c",
+    "ok": true,
+    "printed": "1.005162919936",
+    "rel_dev": 4.619104621642712e-13,
+    "report": {
+     "expected_line": 107,
+     "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/report.md",
+     "line": 107,
+     "line_ok": true,
+     "text": "| `c_hpsi` ($\\hat{c}_{h\\psi}$, `A3g`) | `0.787107866019` | `1.005162919936` | $M^{-6} M_P^{-2}$ |"
+    }
+   },
+   {
+    "abs_tolerance": 0.001402412524746,
+    "audit_source": "p1_rebuild.json w45_definitions mech_b regge max_exponent",
+    "audit_value": 1.402412524746,
+    "id": "regge_max_mech_b",
+    "ok": true,
+    "printed": "1.402",
+    "rel_dev": 0.00029415363790677765,
+    "report": {
+     "expected_line": 22,
+     "file": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/report.md",
+     "line": 22,
+     "line_ok": true,
+     "text": "4. **Strict Taylor faithfulness and all-channel Regge softening:** All 9 `W26-1R2` couplings plus `A2d` $(g_0^{(R^4)}, g_2^{(D^4 R^4)}, g_3^{(D^6 R^4)})$ are extracted directly via 50-digit complex-Ca"
+    }
+   }
+  ],
+  "numbers_beyond_printed_precision": [],
+  "trigger": true
+ },
+ "schema_version": "w46_xfermionscat_static_evidence_v1",
+ "w45_recomputed_scope_and_deliverables": {
+  "deliverables": {
+   "D.figures_ok": true,
+   "D.frozen_gate_unchanged": true,
+   "D.hygiene_clean": true,
+   "D.lean_clean": true,
+   "D.lean_mutations_killed": true,
+   "D.mirror_identical": true,
+   "D.pytest_clean": true,
+   "D.reproduce_check_pass": true,
+   "D.zero_remote_compute": true
+  },
+  "evidence": {
+   "affirmative_claims": {
+    "full_consistency": [],
+    "regulators_equated": []
+   },
+   "amd01_status": {
+    "accepted_verdict": "PATCH_VERIFIED",
+    "bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+    "status": "ACCEPTED"
+   },
+   "figures": {
+    "figures/fig1_p1_chiral_5channel_unitarity.pdf": {
+     "fonts": [
+      "ArialMT"
+     ]
+    },
+    "figures/fig1_p1_chiral_5channel_unitarity.png": {
+     "dpi": [
+      299.9994,
+      299.9994
+     ]
+    },
+    "figures/fig2_p2_species_scale_ceiling.pdf": {
+     "fonts": [
+      "ArialMT"
+     ]
+    },
+    "figures/fig2_p2_species_scale_ceiling.png": {
+     "dpi": [
+      299.9994,
+      299.9994
+     ]
+    },
+    "figures/fig3_p3_w261r2_taylor_and_boundaries.pdf": {
+     "fonts": [
+      "ArialMT"
+     ]
+    },
+    "figures/fig3_p3_w261r2_taylor_and_boundaries.png": {
+     "dpi": [
+      299.9994,
+      299.9994
+     ]
+    }
+   },
+   "files_scanned": 31,
+   "hygiene_findings": {},
+   "network_findings": {},
+   "pinned_inputs_match": {
+    "artifacts/wave43-w26-1r2-amd01-acceptance-2026-12-08.json": true,
+    "exploratory/wave43_w26_1r2_uv_gate_patch/results/gate_bounds.json": true,
+    "exploratory/wave43_w26_1r2_uv_gate_patch/uv_eft_gate.py": true
+   },
+   "refuted_prefix_hits": [],
+   "w45_author_base_is_ancestor": true
+  },
+  "scope_invariants": {
+   "S.baseline_and_quarantine": true,
+   "S.file_scope": true,
+   "S.no_full_consistency_claim": true,
+   "S.no_refuted_w26_1_citation": true,
+   "S.pinned_inputs_and_amd01_verified": true,
+   "S.regulators_not_equated": true
+  }
+ }
+}
