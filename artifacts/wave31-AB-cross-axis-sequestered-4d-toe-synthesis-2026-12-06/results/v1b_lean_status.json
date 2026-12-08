@@ -1,0 +1,99 @@
+{
+  "schema_version": "wave31_ab_lean_status_v1",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_file": "lean/Wave31ABCrossAxis.lean",
+  "kernel_exit_code": 0,
+  "lean_passed": true,
+  "lean_pure_init": true,
+  "lean_sorry_count": 0,
+  "native_decide_count": 0,
+  "warning_free": true,
+  "classical_choice_used": false,
+  "sorry_ax_used": false,
+  "theorem_count": 18,
+  "theorems": [
+    "thm01_a1_bmp07_noncc_unsat",
+    "thm02_a2_pfv_ed3_and_qrem_noncc",
+    "thm03_a5_f11_mod5_diophantine_unsat",
+    "thm04_a6_c1b_tadpole_208_gt_182",
+    "thm05_a7_g2_hydra_smooth_b3_ge_3_unsat",
+    "thm06_a10_cy4_master_noncc_deficits",
+    "thm07_a11_w29ns_noncc_exclusion",
+    "thm08_n4a_w30d_minimal_5um_noncc_unsat",
+    "thm09_u1_eh_exact_signs",
+    "thm10_u2_fR_exact_global_ceiling",
+    "thm11_u3a_tachyon_free_quadrant_fy_neg",
+    "thm12_u3b_fig10_triple_forces_spin2_tachyon",
+    "thm13_u3c_sigma_floor_and_b_gt_17",
+    "thm14_riabokon_2508_beta_h_bracket",
+    "thm15_superconvergence_negative_continuum",
+    "thm16_stelle_ghost_violates_a1c_floor",
+    "thm17_knorr_platania_fp1_violates_positivity_and_wgc",
+    "thm18_cemz_shapiro_advance_at_bM_eq_1"
+  ],
+  "mutations_tested": 10,
+  "lean_mutations_rejected": 10,
+  "mutation_results": [
+    {
+      "mutation_id": "M01_a1_bmp07_flip_bound",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "mutation_id": "M02_a5_f11_diophantine_false",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "mutation_id": "M03_a7_g2_hydra_false_b3_ge_2",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "mutation_id": "M04_a10_cy4_master_wrong_dir",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "mutation_id": "M05_u2_fR_overclaim_ceiling",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "mutation_id": "M06_u3b_fig10_overclaim_u",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "mutation_id": "M07_u3c_b_overclaim_18",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "mutation_id": "M08_riabokon_wrong_bracket",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "mutation_id": "M09_stelle_a1c_r3_false",
+      "exit_code": 1,
+      "rejected": true
+    },
+    {
+      "mutation_id": "M10_knorr_platania_sign_flip",
+      "exit_code": 1,
+      "rejected": true
+    }
+  ],
+  "axioms_report": [
+    "'Wave31AB.thm01_a1_bmp07_noncc_unsat' depends on axioms: [propext, Quot.sound]",
+    "'Wave31AB.thm05_a7_g2_hydra_smooth_b3_ge_3_unsat' depends on axioms: [propext, Quot.sound]",
+    "'Wave31AB.thm10_u2_fR_exact_global_ceiling' depends on axioms: [propext]",
+    "'Wave31AB.thm11_u3a_tachyon_free_quadrant_fy_neg' depends on axioms: [propext]",
+    "'Wave31AB.thm12_u3b_fig10_triple_forces_spin2_tachyon' depends on axioms: [propext]",
+    "'Wave31AB.thm13_u3c_sigma_floor_and_b_gt_17' depends on axioms: [propext]",
+    "'Wave31AB.thm15_superconvergence_negative_continuum' depends on axioms: [propext]",
+    "'Wave31AB.thm16_stelle_ghost_violates_a1c_floor' depends on axioms: [propext, Quot.sound]",
+    "'Wave31AB.thm18_cemz_shapiro_advance_at_bM_eq_1' depends on axioms: [propext]"
+  ]
+}

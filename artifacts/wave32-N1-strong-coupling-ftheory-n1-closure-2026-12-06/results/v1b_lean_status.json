@@ -1,0 +1,112 @@
+{
+  "adversarial_mutations_rejected": 10,
+  "adversarial_mutations_total": 10,
+  "all_mutations_rejected": true,
+  "axiom_audit_lines": [
+    "'Wave32N1.wang20_euler_and_tadpole' does not depend on any axioms",
+    "'Wave32N1.wang20_nhc_rank_stw_and_dim' does not depend on any axioms",
+    "'Wave32N1.wang20_asymptotic_nhc_fraction_one_third' does not depend on any axioms",
+    "'Wave32N1.cy4_master_inequality_alpha_one_third' depends on axioms: [propext, Quot.sound]",
+    "'Wave32N1.lt22_euler_hodge_tc_obstruction' depends on axioms: [propext, Quot.sound]",
+    "'Wave32N1.li26_euler_hodge_tc_obstruction' depends on axioms: [propext, Quot.sound]",
+    "'Wave32N1.global_embedding_vise_lt22_impossible' depends on axioms: [propext, Quot.sound]",
+    "'Wave32N1.global_embedding_vise_li26_impossible' depends on axioms: [propext, Quot.sound]",
+    "'Wave32N1.lt22_c27_identically_zero' depends on axioms: [propext, Quot.sound]",
+    "'Wave32N1.e6_bulk_higgs_mod3_charge_obstruction' depends on axioms: [propext, Quot.sound]",
+    "'Wave32N1.li26_table_4_2_exotic_pair_count' does not depend on any axioms",
+    "'Wave32N1.wang20_unconditional_species_scale_below_mgut_and_mx' does not depend on any axioms",
+    "'Wave32N1.junghans_tbrane_exact_rationals_and_wang20_violation' does not depend on any axioms",
+    "'Wave32N1.pure_d_term_vanishes_at_susy_ads' does not depend on any axioms",
+    "'Wave32N1.w32_n1_verdict_is_scoped_obstruction' does not depend on any axioms",
+    "'Wave32N1.survivor_requires_zero_gap_candidate' does not depend on any axioms"
+  ],
+  "check_id": "V1B_pure_init_lean4_verification",
+  "exit_code": 0,
+  "forbidden_axioms_checked": [
+    "sorryAx",
+    "Classical.choice",
+    "Lean.ofReduceBool",
+    "Lean.trustCompiler"
+  ],
+  "forbidden_axioms_found": [],
+  "honest_bounded_scope": "Pure-Init Lean 4.36.0 kernel verification covers exact integer/rational CY4 Euler and Shioda-Tate-Wazir identities, CY4 Master Tadpole Inequality, LT22/Li26 Euler-Hodge TC obstructions and global stretched-cone embedding contradiction, LT22 C_27=0 and E6 mod-3 bulk-Higgs charge no-go, Li26 bulk exotic sum, WANG20 unconditional species-scale ceiling below M_GUT and M_X^min, Junghans T-brane exact rational identities and tadpole ceiling, pure D-term SUSY AdS vanishing, and 3-way verdict gate soundness. Does not formalize continuous 10D supergravity PDEs, toric triangulations, or non-perturbative Kahler potentials.",
+  "lean_binary": "/Users/ricfulop/.elan/bin/lean",
+  "lean_file": "lean/Wave32N1StrongFtheory.lean",
+  "lean_file_sha256": "4d99c1deb0308e54114e6ddfa0937f79e52f7ef1044d0a7be71328bbd3c6a181",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mutations": [
+    {
+      "description": "Mutate WANG20 Q_O^quot from 75852 to 75853",
+      "exit_code": 1,
+      "id": "M01_wang20_wrong_tadpole",
+      "rejected_by_kernel": true,
+      "stderr_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/w32_n1_lean_mut_tr4l5s58/M01_wang20_wrong_tadpole.lean:32:2: error: Tactic `decide` proved that the proposition\n  cy4Chi 303148 0 252 = 1820448 \u2227 1820448 = 24 * 75853\nis false\n'Wave32N1.wang2"
+    },
+    {
+      "description": "Mutate WANG20 NHC rank sum from 121328 to 121327",
+      "exit_code": 1,
+      "id": "M02_wang20_wrong_stw_rank",
+      "rejected_by_kernel": true,
+      "stderr_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/w32_n1_lean_mut_tr4l5s58/M02_wang20_wrong_stw_rank.lean:40:2: error: Tactic `decide` proved that the proposition\n  2561 * 8 + 7576 * 4 + 20168 * 2 + 30200 * 1 = 121327 \u2227\n    181819 + 121328 +"
+    },
+    {
+      "description": "Claim LT22 h^{3,1} >= 330 instead of exact tight bound 329",
+      "exit_code": 1,
+      "id": "M03_lt22_weaken_h31_bound_to_330",
+      "rejected_by_kernel": true,
+      "stderr_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/w32_n1_lean_mut_tr4l5s58/M03_lt22_weaken_h31_bound_to_330.lean:75:9: error: Application type mismatch: The argument\n  h1\nhas type\n  329 \u2264 h31\nbut is expected to have type\n  330 \u2264 h31\nin the a"
+    },
+    {
+      "description": "Flip Li26 TC obstruction from 3 * 49 < h31 to h31 < 3 * 49",
+      "exit_code": 1,
+      "id": "M04_li26_claim_tc_clears",
+      "rejected_by_kernel": true,
+      "stderr_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/w32_n1_lean_mut_tr4l5s58/M04_li26_claim_tc_clears.lean:90:13: error: Application type mismatch: The argument\n  h2\nhas type\n  3 * 49 < h31\nbut is expected to have type\n  h31 < 3 * 49\nin the ap"
+    },
+    {
+      "description": "Relax LT22 global embedding cap from h11B3 <= 63 to h11B3 <= 96 (where solution exists)",
+      "exit_code": 1,
+      "id": "M05_global_vise_relax_cap_to_96",
+      "rejected_by_kernel": true,
+      "stderr_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/w32_n1_lean_mut_tr4l5s58/M05_global_vise_relax_cap_to_96.lean:104:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d \u2265 0\n  c \u2265 0\n  b \u2265 100\n  0"
+    },
+    {
+      "description": "Claim LT22 C_27 equals 1 instead of 0",
+      "exit_code": 1,
+      "id": "M06_lt22_c27_nonzero",
+      "rejected_by_kernel": true,
+      "stderr_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/w32_n1_lean_mut_tr4l5s58/M06_lt22_c27_nonzero.lean:129:2: error: omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arit"
+    },
+    {
+      "description": "Change E6 bulk Higgs charge obstruction rhs from -4 to -3 (which IS divisible by 3)",
+      "exit_code": 1,
+      "id": "M07_e6_mod3_divisible_rhs",
+      "rejected_by_kernel": true,
+      "stderr_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/w32_n1_lean_mut_tr4l5s58/M07_e6_mod3_divisible_rhs.lean:137:2: error: omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear"
+    },
+    {
+      "description": "Flip WANG20 unconditional species scale inequality to claim Lambda_sp > M_GUT",
+      "exit_code": 1,
+      "id": "M08_species_scale_wrong_direction",
+      "rejected_by_kernel": true,
+      "stderr_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/w32_n1_lean_mut_tr4l5s58/M08_species_scale_wrong_direction.lean:166:2: error: Tactic `decide` proved that the proposition\n  303148 + 121328 = 424476 \u2227\n    2 + 2 * 181819 + 2 * 252 + 2 * 14020"
+    },
+    {
+      "description": "Claim optimal alpha 20/19 > 9/8 instead of < 9/8",
+      "exit_code": 1,
+      "id": "M09_junghans_wrong_alpha_window",
+      "rejected_by_kernel": true,
+      "stderr_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/w32_n1_lean_mut_tr4l5s58/M09_junghans_wrong_alpha_window.lean:183:2: error: Tactic `decide` proved that the proposition\n  19 < 20 \u2227\n    9 * 19 < 20 * 8 \u2227\n      10 * 19 = 190 \u2227 55 * 19 * 8 = 1"
+    },
+    {
+      "description": "Attempt to prove W32-N1 7/7 obstructed run yields Verdict.survivor",
+      "exit_code": 1,
+      "id": "M10_verdict_false_survivor",
+      "rejected_by_kernel": true,
+      "stderr_excerpt": "/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/w32_n1_lean_mut_tr4l5s58/M10_verdict_false_survivor.lean:222:2: error: Tactic `rfl` failed: The left-hand side\n  classifyVerdict 7 7 0 0 false\nis not definitionally equal to the right-hand si"
+    }
+  ],
+  "pure_init_zero_imports": true,
+  "theorem_count_audited": 16,
+  "zero_warnings": true
+}

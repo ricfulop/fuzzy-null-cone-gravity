@@ -1,0 +1,276 @@
+{
+  "schema_version": "wave31_ab_pillar3_v1",
+  "summary": {
+    "wave25_floor_anchored": true,
+    "wave25_handoffs_sha256_verified": true,
+    "link1_full_pass_granted": false,
+    "link1_full_pass_strictly_proved": false,
+    "refuted_w26_1_cited_as_valid": false,
+    "subaudit_verdicts": {
+      "local_quadratic_stelle_tachyon": "SCOPED_OBSTRUCTION",
+      "nonlocal_form_factors": "SCOPED_OBSTRUCTION",
+      "cemz_shapiro_causality": "SCOPED_OBSTRUCTION",
+      "knorr_platania_as_landscape": "SCOPED_OBSTRUCTION"
+    },
+    "key_finding": "Every local higher-curvature escape from Pillar 2 (b > 0 Stelle spin-2 ghost, b < -2/3 spin-2 tachyon) fails unitarity/microcausality; every audited nonlocal form factor fails either Kallen-Lehmann positivity (superconvergence at eta < 0), physical-sheet analyticity (tanh poles at +/- 0.8603i/c_X), or UHP Regge boundedness (Modesto exp(-(-s)^4) exploding as exp(+r^4) at arg s = pi/4); sub-Planckian C^3 fails CEMZ Shapiro causality without an infinite spin tower; and Knorr-Platania AS FP1/FP2 violate flat-space positivity (P1=-0.08758) and WGC (P2=-0.07284) without matched Wave 25 A5/A1c Lorentzian 4-channel amplitudes."
+  },
+  "wave25_link1_floor": {
+    "all_sha256_verified": true,
+    "anchors": {
+      "A5": {
+        "path": "exploratory/wave25_A5_common_cross_channel_cert/wave25_handoff.json",
+        "expected_sha256": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623",
+        "actual_sha256": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623",
+        "sha256_match": true,
+        "loaded_keys": [
+          "a5_verdict",
+          "amendment_01_sha256",
+          "amendment_02_sha256",
+          "amendment_03_sha256",
+          "amendment_04_sha256",
+          "amendment_05_sha256",
+          "amendment_06_sha256",
+          "amendment_07_sha256",
+          "amendment_08_sha256",
+          "amendment_09_sha256"
+        ],
+        "scoped_verdict": null,
+        "link1_full_pass_granted": false,
+        "c_1_exact": "2801/100"
+      },
+      "A1c": {
+        "path": "exploratory/wave25_A1c_wgc_matrix_cert/wave25_handoff.json",
+        "expected_sha256": "1dbeaafe758468649cf0e6e56ede25d84ed719f48401b9708faa235bc2898fe0",
+        "actual_sha256": "1dbeaafe758468649cf0e6e56ede25d84ed719f48401b9708faa235bc2898fe0",
+        "sha256_match": true,
+        "loaded_keys": [
+          "artifact_sha256",
+          "branch",
+          "e1_summary",
+          "e2_summary",
+          "e3_summary",
+          "e4_summary",
+          "e5_summary",
+          "failure_reasons",
+          "git_provenance",
+          "honest_scope_disclosures"
+        ],
+        "pure_g2_exact": "3243/125",
+        "lin_beta_exact": "18909/1000",
+        "full_rn_wgc_exact": "19191/250"
+      },
+      "A2d": {
+        "path": "exploratory/wave25_A2d_hh_flatspace_b4_corridor/wave25_handoff.json",
+        "expected_sha256": "dcc37b5b4dedc537646a62c2f1b878b6b08362d8c3df74d77749525856dff2e8",
+        "actual_sha256": "dcc37b5b4dedc537646a62c2f1b878b6b08362d8c3df74d77749525856dff2e8",
+        "sha256_match": true,
+        "loaded_keys": [
+          "a5_c3_pending_channel_certificate",
+          "amendment_01_passed",
+          "amendment_id",
+          "certified_functionals",
+          "errors",
+          "gate_id",
+          "incomplete",
+          "link1_full_pass_granted",
+          "overall_verdict",
+          "owner"
+        ],
+        "b_max_eps_1e-6": 6444,
+        "b_max_eps_1e-10": 2991706
+      },
+      "A3g": {
+        "path": "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/a3g_handoff.json",
+        "expected_sha256": "eeb8c9ba8d9a85f1f2a26f9d511159064b34d0b546a5537c8a731c74f6789088",
+        "actual_sha256": "eeb8c9ba8d9a85f1f2a26f9d511159064b34d0b546a5537c8a731c74f6789088",
+        "sha256_match": true,
+        "loaded_keys": [
+          "a5_c3_pending_channel_certificate",
+          "erratum60_slot",
+          "explicit_premises_and_honest_scope",
+          "g1_continuum_summary",
+          "g2_corridor_summary",
+          "g3_lean_summary",
+          "g4_verification_summary",
+          "link1_full_pass_granted",
+          "overall_verdict",
+          "owner"
+        ],
+        "b_max_eps_1e-6": 16811,
+        "b_max_eps_1e-10": 7803746
+      }
+    },
+    "refuted_w26_1_commit": "ab0ae252",
+    "refuted_w26_1_cited_as_valid": false,
+    "unaudited_w26_1r_tag": "W26-1R_UNAUDITED_CANDIDATE",
+    "link1_full_pass_granted": false
+  },
+  "subaudit_3a_local_quadratic": {
+    "subaudit_id": "local_quadratic_stelle_tachyon",
+    "branches": {
+      "b_gt_0_stelle_ghost": {
+        "pole_location": "s = +m_2^2 = +k^2 / b > 0",
+        "residue_ratio_to_graviton": -1.0,
+        "unitarity_violated": true,
+        "u3c_min_b_for_fy_pos": 17.027734155110387,
+        "u3c_max_m2_over_k": 0.24233802793403367,
+        "u3c_spin0_tachyon_m0sq_over_k2_at_threshold": -0.7777777777777778,
+        "tree_g2_sign": -1,
+        "a1c_pure_g2_c1": 25.944,
+        "m_over_m2_exceeding_a1c_numerical_floor": 3.6016662810427063
+      },
+      "b_lt_0_spin2_tachyon": {
+        "pole_location": "s = m_2^2 = k^2 / b < 0 (spacelike tachyon)",
+        "fig10_higgs_predictive_max_b": -0.6666666666666666,
+        "fig10_m2sq_over_k2_upper_bound_for_b_in_neg1_neg2thirds": -1.5,
+        "microcausality_and_uhp_analyticity_violated": true
+      },
+      "b_eq_0_fR_starobinsky": {
+        "ghost_free_and_tachyon_free_for_a_le_0": true,
+        "obstructed_by_pillar2_theorem_U2": true,
+        "pillar2_max_fy_over_G": -0.2740449176363573
+      }
+    },
+    "verdict": "SCOPED_OBSTRUCTION"
+  },
+  "subaudit_3b_nonlocal_form_factors": {
+    "subaudit_id": "nonlocal_form_factors",
+    "superconvergence_w29l": {
+      "graviton_pole_Z0": 1.0,
+      "required_continuum_integral": -1.0,
+      "branch_discontinuity_2sin_pi_eta_over_2": {
+        "-0.5": -1.414213562373095,
+        "-1.0": -2.0,
+        "-1.5": -1.4142135623730951,
+        "-1.9": -0.31286893008046196
+      },
+      "all_powerlaw_continuum_negative": true,
+      "kallen_lehmann_positivity_violated": true
+    },
+    "draper_knorr_tanh_2007_00733": {
+      "first_three_imaginary_poles_y_n": [
+        0.8603335890193798,
+        3.4256184594817283,
+        6.437298179171947
+      ],
+      "complex_residual_at_i_y1": 0.0,
+      "physical_sheet_complex_poles_violate_analyticity": true
+    },
+    "modesto_entire_1107_2403": {
+      "uhp_ray": "arg(s) = pi/4",
+      "growth_evaluations": {
+        "r=1.0": {
+          "abs_form_factor_at_arg_pi_over_4": 2.718281828459045,
+          "log10_abs_form_factor": 0.4342944819032518,
+          "ratio_to_s_squared": 2.718281828459045
+        },
+        "r=2.0": {
+          "abs_form_factor_at_arg_pi_over_4": 8886110.520507872,
+          "log10_abs_form_factor": 6.948711710452029,
+          "ratio_to_s_squared": 2221527.630126968
+        },
+        "r=3.0": {
+          "abs_form_factor_at_arg_pi_over_4": 1.5060973145850306e+35,
+          "log10_abs_form_factor": 35.1778530341634,
+          "ratio_to_s_squared": 1.673441460650034e+34
+        }
+      },
+      "violates_a2d_a3g_polynomial_regge_bound": true
+    },
+    "verdict": "SCOPED_OBSTRUCTION"
+  },
+  "subaudit_3c_cemz_shapiro": {
+    "subaudit_id": "cemz_shapiro_causality",
+    "r2_c2_tree_gamma_4d": 0.0,
+    "goroff_sagnotti_c3_induced_in_as": true,
+    "b_crit_times_M_at_L_over_b_10": 1.0683815794485019,
+    "shapiro_delay_samples": [
+      {
+        "L_over_b": 2.0,
+        "b_times_M": 1.0,
+        "shapiro_delay_units_4GNE": -2.3068528194400546,
+        "superluminal_advance": true
+      },
+      {
+        "L_over_b": 10.0,
+        "b_times_M": 1.0,
+        "shapiro_delay_units_4GNE": -0.6974149070059541,
+        "superluminal_advance": true
+      },
+      {
+        "L_over_b": 100.0,
+        "b_times_M": 0.7,
+        "shapiro_delay_units_4GNE": -7.889623649913618,
+        "superluminal_advance": true
+      }
+    ],
+    "all_subplanckian_samples_superluminal": true,
+    "finite_spin_J_gt_2_violates_a2d_a3g_o_s2": true,
+    "a2d_hh_bmax_1e-6": 6444,
+    "a3g_hpsi_bmax_1e-6": 16811,
+    "planck_scale_gamma_loophole_note": "If |gamma| <= O(1)/M_P^4 (M ~ M_P), CEMZ perturbative eikonal breaks down at b ~ M_P^-1, which simultaneously exits the weak-coupling Wave 25 A5/A1c/A2d/A3g dispersive EFT regime.",
+    "verdict": "SCOPED_OBSTRUCTION"
+  },
+  "subaudit_3d_knorr_platania": {
+    "subaudit_id": "knorr_platania_as_landscape",
+    "source_paper": "2405.08860v2 (Knorr & Platania 2024)",
+    "fp1": {
+      "w_plus": 0.00792,
+      "w_minus": 0.0955,
+      "w_C": 0.00055,
+      "P1": -0.08758,
+      "P2": -0.07284,
+      "P3": -0.08758,
+      "P_WGC_over_8piGN": -0.07284,
+      "violates_flat_positivity_and_wgc": true
+    },
+    "fp2_extended_strabe_samples": [
+      {
+        "w_plus": -0.5,
+        "w_minus": -0.058766,
+        "w_C": -0.011681,
+        "P1": -1.441234,
+        "P2": -1.464596,
+        "P3": -0.441234,
+        "all_violated": true
+      },
+      {
+        "w_plus": -1.0,
+        "w_minus": -0.33237,
+        "w_C": -0.018112,
+        "P1": -2.66763,
+        "P2": -2.703855,
+        "P3": -0.66763,
+        "all_violated": true
+      },
+      {
+        "w_plus": -2.0,
+        "w_minus": -0.954263,
+        "w_C": -0.027441,
+        "P1": -5.045737,
+        "P2": -5.100619,
+        "P3": -1.045737,
+        "all_violated": true
+      },
+      {
+        "w_plus": -4.0,
+        "w_minus": -2.30367,
+        "w_C": -0.041099,
+        "P1": -9.69633,
+        "P2": -9.778529,
+        "P3": -1.69633,
+        "all_violated": true
+      }
+    ],
+    "all_fp2_samples_violated": true,
+    "wave25_a1c_comparison": {
+      "a1c_pure_g2_exact": "3243/125",
+      "a1c_full_rn_wgc_exact": "19191/250",
+      "a5_c1_exact": "2801/100",
+      "a5_global_status": null,
+      "missing_matched_4channel_lorentzian_amplitudes": true,
+      "assessment": "Knorr-Platania FP1/FP2 exhibit Planck-scale O(1/M_P^4) violations of flat-space positivity (P1=-0.08758) and electric WGC (P2=-0.07284) across the entire landscape and along the entire RG flow. Although O(1/M_P^4) negativity sits within naive gravitational uncertainty at M ~ M_P, that strong-coupling regime lies outside Wave 25 A5/A1c weak-coupling dispersion premises (M << M_P) and supplies zero matched Lorentzian 4-channel (gamma-gamma, h-gamma, hh, h-psi) amplitudes."
+    },
+    "verdict": "SCOPED_OBSTRUCTION"
+  }
+}

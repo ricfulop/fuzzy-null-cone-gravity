@@ -1,0 +1,94 @@
+{
+  "schema_version": "wave31_ab_design_gate_v1",
+  "track": "W31-AB",
+  "title": "Cross-Axis A+B Synthesis: CC-Sequestered Z3/MILP String Inversion (Waves 14-30) & Unimodular Asymptotic Safety + 3-Loop 5-Coupling Standard Model Audit",
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "branch": "research/wave31-AB-cross-axis-sequestered-4d-toe-synthesis-2026-12-06",
+  "quarantined_commits": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "verdict_enum": [
+    "SURVIVOR_CROSS_AXIS_AB_TOE_CANDIDATE",
+    "SCOPED_OBSTRUCTION_CROSS_AXIS_AB",
+    "HOLD_EXACT_OPEN_GAP"
+  ],
+  "row_status_enum": [
+    "SURVIVOR",
+    "SCOPED_OBSTRUCTION",
+    "HOLD_EXACT_OPEN_GAP"
+  ],
+  "wave25_link1_floor_anchors": {
+    "A5": {
+      "path": "exploratory/wave25_A5_common_cross_channel_cert/wave25_handoff.json",
+      "sha256": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623",
+      "scoped_verdict": "LINK1-CONDITIONAL",
+      "link1_full_pass_granted": false,
+      "c_1_exact": "2801/100"
+    },
+    "A1c": {
+      "path": "exploratory/wave25_A1c_wgc_matrix_cert/wave25_handoff.json",
+      "sha256": "1dbeaafe758468649cf0e6e56ede25d84ed719f48401b9708faa235bc2898fe0",
+      "pure_g2_exact": "3243/125",
+      "lin_beta_exact": "18909/1000",
+      "full_rn_wgc_exact": "19191/250"
+    },
+    "A2d": {
+      "path": "exploratory/wave25_A2d_hh_flatspace_b4_corridor/wave25_handoff.json",
+      "sha256": "dcc37b5b4dedc537646a62c2f1b878b6b08362d8c3df74d77749525856dff2e8",
+      "b_max_eps_1e-6": 6444,
+      "b_max_eps_1e-10": 2991706
+    },
+    "A3g": {
+      "path": "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/a3g_handoff.json",
+      "sha256": "eeb8c9ba8d9a85f1f2a26f9d511159064b34d0b546a5537c8a731c74f6789088",
+      "b_max_eps_1e-6": 16811,
+      "b_max_eps_1e-10": 7803746
+    }
+  },
+  "provenance_guards": {
+    "refuted_w26_1_commit": "ab0ae252",
+    "unaudited_w26_1r_commit": "2d7ad976",
+    "unaudited_w26_1r_required_tag": "W26-1R_UNAUDITED_CANDIDATE",
+    "fabricated_proxy_spectrum_used_must_be": false,
+    "remote_cloud_spend_usd_must_be": 0,
+    "tracked_cloud_runs_must_be": 0
+  },
+  "thresholds": {
+    "pillar1_audited_cells_required": 11,
+    "pillar1_modes_required": ["mode0_unsequestered", "mode1_cc_sequestered"],
+    "pillar2_buttazzo_max_abs_err": 0.0005,
+    "pillar2_w29l_mh_max_abs_err_gev": 0.05,
+    "pillar2_rk4_crosscheck_max_rel_err": 1e-6,
+    "pillar2_pdg_higgs_mass_gev": 125.13,
+    "pillar2_pdg_higgs_sigma_gev": 0.11,
+    "pillar2_required_local_regimes": [
+      "U1_EH",
+      "U2_fR",
+      "U3_local_quadratic",
+      "U4_sym_breaking_masses"
+    ],
+    "pillar3_required_subaudits": [
+      "local_quadratic_stelle_tachyon",
+      "nonlocal_form_factors",
+      "cemz_shapiro_causality",
+      "knorr_platania_as_landscape"
+    ],
+    "pillar4_min_decision_matrix_rows": 20,
+    "lean_min_rejected_mutations": 6,
+    "figures_min_count": 2,
+    "figures_min_dpi": 300
+  },
+  "governance_defaults_when_not_survivor": {
+    "link3_full_pass_claimed": false,
+    "link4_day0_pass_claimed": false,
+    "gate_5_credit": "OPEN"
+  },
+  "task0_frozen_files": [
+    "design_gate.json",
+    "verdict.py",
+    "test_gate.py",
+    "conftest.py"
+  ]
+}
