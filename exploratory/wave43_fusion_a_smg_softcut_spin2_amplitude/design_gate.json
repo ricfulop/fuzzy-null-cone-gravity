@@ -1,0 +1,23 @@
+{
+  "baseline": "41c9103d4139b2107d9999b92626c6f3e0ee792d",
+  "run_policy": "Single-thread local CPU verification, no GPU or remote compute, local commits only.",
+  "propagator": {
+    "normalization": "s in reduced Planck mass squared; G=-1/D; unit Einstein residue; upper lip.",
+    "models": ["finite lattice band with taper", "squared threshold form factor", "fractional Stieltjes tail"],
+    "gravity_scope": "Any nonnegative measure in the Pick once-subtracted inverse class with nonnegative linear slope. Parameterize by moment, support, and real gap endpoints. Use a continuous-tail and a persistent-tail control.",
+    "benchmark_GeV": ["3.29e15", "1e16", "1e17", "1e18"],
+    "signed_propagator": "Pass if at least one nonzero SM48 soft cut, with residue 1, has rigorous global first-sheet pole exclusion, regular upper-lip Im G >= 0, and a Pick inverse or s^2 G, with outward-rounded Arb checks.",
+    "physical_propagator": "Pass if an A1 model also has a genuine positive Kallen-Lehmann spectral measure with its unit Einstein atom, or the corresponding Herglotz sign for the full propagator."
+  },
+  "amplitude": {
+    "physical_amplitude": "Pass only with crossing and factorized residue 1 in physical hh, h-gamma and gamma-gamma, the SM48 logarithm, a common infrared-finite optical matrix at all sub-Planckian energies and allowed spins, no narrow J>=4 sub-Planckian poles, and a reproducible physical Link 1 comparison.",
+    "restricted_test": "Test the literal INV-3 continuum order plus factorized Einstein exchange and additive two-point SM48 dressings. Check the infrared optical inequality in a fixed projection with explicit regulator scope. Separate necessary optical constraints, regulator diagnostics and any restricted dual from general cross-channel feasibility."
+  },
+  "verdict_order": [
+    "FUSION_GHOST_FREE_ACHIEVED: physical_propagator and physical_amplitude",
+    "PARTIAL_PROPAGATOR_ONLY: signed_propagator or physical_propagator, with physical_amplitude false",
+    "PARTIAL_AMPLITUDE_ONLY: physical_amplitude, with signed_propagator and physical_propagator false",
+    "OBSTRUCTED_EXACT_BOUND: neither arm passes and an exact obstruction is certified"
+  ],
+  "comparators": ["Wave 25 A5", "Wave 25 A1c", "Wave 25 A2d", "Wave 25 A3g", "W26-1R diagnostic"]
+}
