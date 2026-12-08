@@ -1,0 +1,528 @@
+{
+  "calculations": {
+    "GUT": {
+      "SU5_common_chirality_three_10_plus_5bar": "9*T2**2 - 6*T4",
+      "Spin10_common_chirality_three_16": "9*T2**2/4 - 3*T4",
+      "T2_T4_convention": "defining trace of curvature powers two and four"
+    },
+    "SM_6D_spin_index": {
+      "4D_SM_gravitational_mixed_trace_linear": 0,
+      "4D_SM_perturbative_anomaly_trace_cubic": 0,
+      "4D_weak_doublets": 12,
+      "opposite_chirality_control_with_three_negative_sterile_neutrinos": {
+        "I8": "3*A*B/4 - 3*A*y**2/8 + B**2/4 - B*p1/4 + B*y**2/4 + p1*y**2/8 - 3*y**4/16",
+        "I8_vector_tangent_traces": "3*A*B/4 - 3*A*y**2/8 + B**2/4 - B*q/8 + B*y**2/4 + q*y**2/16 - 3*y**4/16",
+        "ch4": "3*A*B/4 - 3*A*y**2/8 + B**2/4 + B*y**2/4 - 3*y**4/16",
+        "odd_color_cubic_coefficient": 0,
+        "signed_dimension": 0,
+        "tr_F2": "12*B - 6*y**2",
+        "tr_F4": "18*A*B - 9*A*y**2 + 6*B**2 + 6*B*y**2 - 9*y**4/2"
+      },
+      "per_species_per_generation_TrF4": {
+        "L": "B**2/2 + 3*B*y**2/2 + y**4/8",
+        "Q": "A**2 + 6*A*B + A*y**2/3 + 3*B**2/2 + B*y**2/2 + 4*C*y/3 + y**4/216",
+        "dc": "A**2/2 + 2*A*y**2/3 - 4*C*y/3 + y**4/27",
+        "ec": "y**4",
+        "uc": "A**2/2 + 8*A*y**2/3 + 8*C*y/3 + 16*y**4/27"
+      },
+      "same_chirality_with_ordinary_Higgs": {
+        "I8": "A**2/4 + 3*A*B/4 - A*p1/4 + 11*A*y**2/24 + B**2/4 - B*p1/4 + B*y**2/4 + C*y/3 + 7*p1**2/128 - 5*p1*y**2/24 - p2/32 + 95*y**4/432",
+        "I8_vector_tangent_traces": "A**2/4 + 3*A*B/4 - A*q/8 + 11*A*y**2/24 + B**2/4 - B*q/8 + B*y**2/4 + C*y/3 + 5*q**2/512 - 5*q*y**2/48 + r4/128 + 95*y**4/432",
+        "ch4": "A**2/4 + 3*A*B/4 + 11*A*y**2/24 + B**2/4 + B*y**2/4 + C*y/3 + 95*y**4/432",
+        "odd_color_cubic_coefficient": "1/3",
+        "signed_dimension": 45,
+        "tr_F2": "12*A + 12*B + 10*y**2",
+        "tr_F4": "6*A**2 + 18*A*B + 11*A*y**2 + 6*B**2 + 6*B*y**2 + 8*C*y + 95*y**4/18"
+      },
+      "same_positive_chirality": {
+        "I8": "A**2/4 + 3*A*B/4 - A*p1/4 + 11*A*y**2/24 + B**2/4 - B*p1/4 + B*y**2/4 + C*y/3 + 7*p1**2/128 - 5*p1*y**2/24 - p2/32 + 95*y**4/432",
+        "I8_vector_tangent_traces": "A**2/4 + 3*A*B/4 - A*q/8 + 11*A*y**2/24 + B**2/4 - B*q/8 + B*y**2/4 + C*y/3 + 5*q**2/512 - 5*q*y**2/48 + r4/128 + 95*y**4/432",
+        "ch4": "A**2/4 + 3*A*B/4 + 11*A*y**2/24 + B**2/4 + B*y**2/4 + C*y/3 + 95*y**4/432",
+        "odd_color_cubic_coefficient": "1/3",
+        "signed_dimension": 45,
+        "tr_F2": "12*A + 12*B + 10*y**2",
+        "tr_F4": "6*A**2 + 18*A*B + 11*A*y**2 + 6*B**2 + 6*B*y**2 + 8*C*y + 95*y**4/18"
+      },
+      "with_three_positive_sterile_neutrinos": {
+        "I8": "A**2/4 + 3*A*B/4 - A*p1/4 + 11*A*y**2/24 + B**2/4 - B*p1/4 + B*y**2/4 + C*y/3 + 7*p1**2/120 - 5*p1*y**2/24 - p2/30 + 95*y**4/432",
+        "I8_vector_tangent_traces": "A**2/4 + 3*A*B/4 - A*q/8 + 11*A*y**2/24 + B**2/4 - B*q/8 + B*y**2/4 + C*y/3 + q**2/96 - 5*q*y**2/48 + r4/120 + 95*y**4/432",
+        "ch4": "A**2/4 + 3*A*B/4 + 11*A*y**2/24 + B**2/4 + B*y**2/4 + C*y/3 + 95*y**4/432",
+        "odd_color_cubic_coefficient": "1/3",
+        "signed_dimension": 48,
+        "tr_F2": "12*A + 12*B + 10*y**2",
+        "tr_F4": "6*A**2 + 18*A*B + 11*A*y**2 + 6*B**2 + 6*B*y**2 + 8*C*y + 95*y**4/18"
+      }
+    },
+    "classical": {
+      "SO(10)": {
+        "Tr_adj2_over_tr_def2": 8,
+        "adjoint_dimension": 45,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 5,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": 2
+      },
+      "SO(11)": {
+        "Tr_adj2_over_tr_def2": 9,
+        "adjoint_dimension": 55,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 5,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": 3
+      },
+      "SO(12)": {
+        "Tr_adj2_over_tr_def2": 10,
+        "adjoint_dimension": 66,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 6,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": 4
+      },
+      "SO(13)": {
+        "Tr_adj2_over_tr_def2": 11,
+        "adjoint_dimension": 78,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 6,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": 5
+      },
+      "SO(14)": {
+        "Tr_adj2_over_tr_def2": 12,
+        "adjoint_dimension": 91,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 7,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": 6
+      },
+      "SO(15)": {
+        "Tr_adj2_over_tr_def2": 13,
+        "adjoint_dimension": 105,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 7,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": 7
+      },
+      "SO(16)": {
+        "Tr_adj2_over_tr_def2": 14,
+        "adjoint_dimension": 120,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 8,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": 8
+      },
+      "SO(3)": {
+        "Tr_adj2_over_tr_def2": 1,
+        "adjoint_dimension": 3,
+        "lambda_vs_adjoint_squared": "1/2",
+        "lambda_vs_defining_squared": "1/2",
+        "rank": 1,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": -5
+      },
+      "SO(4)": {
+        "Tr_adj2_over_tr_def2": 2,
+        "adjoint_dimension": 6,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 2,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": -4
+      },
+      "SO(5)": {
+        "Tr_adj2_over_tr_def2": 3,
+        "adjoint_dimension": 10,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 2,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": -3
+      },
+      "SO(6)": {
+        "Tr_adj2_over_tr_def2": 4,
+        "adjoint_dimension": 15,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 3,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": -2
+      },
+      "SO(7)": {
+        "Tr_adj2_over_tr_def2": 5,
+        "adjoint_dimension": 21,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 3,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": -1
+      },
+      "SO(8)": {
+        "Tr_adj2_over_tr_def2": 6,
+        "adjoint_dimension": 28,
+        "lambda_vs_adjoint_squared": "1/12",
+        "lambda_vs_defining_squared": 3,
+        "rank": 4,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": 0
+      },
+      "SO(9)": {
+        "Tr_adj2_over_tr_def2": 7,
+        "adjoint_dimension": 36,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 4,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": 1
+      },
+      "SU(10)": {
+        "Tr_adj2_over_tr_def2": 20,
+        "adjoint_dimension": 99,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 9,
+        "tr_def2_squared_coefficient": 6,
+        "tr_def4_coefficient": 20
+      },
+      "SU(11)": {
+        "Tr_adj2_over_tr_def2": 22,
+        "adjoint_dimension": 120,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 10,
+        "tr_def2_squared_coefficient": 6,
+        "tr_def4_coefficient": 22
+      },
+      "SU(12)": {
+        "Tr_adj2_over_tr_def2": 24,
+        "adjoint_dimension": 143,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 11,
+        "tr_def2_squared_coefficient": 6,
+        "tr_def4_coefficient": 24
+      },
+      "SU(2)": {
+        "Tr_adj2_over_tr_def2": 4,
+        "adjoint_dimension": 3,
+        "lambda_vs_adjoint_squared": "1/2",
+        "lambda_vs_defining_squared": 8,
+        "rank": 1,
+        "tr_def2_squared_coefficient": 6,
+        "tr_def4_coefficient": 4
+      },
+      "SU(3)": {
+        "Tr_adj2_over_tr_def2": 6,
+        "adjoint_dimension": 8,
+        "lambda_vs_adjoint_squared": "1/4",
+        "lambda_vs_defining_squared": 9,
+        "rank": 2,
+        "tr_def2_squared_coefficient": 6,
+        "tr_def4_coefficient": 6
+      },
+      "SU(4)": {
+        "Tr_adj2_over_tr_def2": 8,
+        "adjoint_dimension": 15,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 3,
+        "tr_def2_squared_coefficient": 6,
+        "tr_def4_coefficient": 8
+      },
+      "SU(5)": {
+        "Tr_adj2_over_tr_def2": 10,
+        "adjoint_dimension": 24,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 4,
+        "tr_def2_squared_coefficient": 6,
+        "tr_def4_coefficient": 10
+      },
+      "SU(6)": {
+        "Tr_adj2_over_tr_def2": 12,
+        "adjoint_dimension": 35,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 5,
+        "tr_def2_squared_coefficient": 6,
+        "tr_def4_coefficient": 12
+      },
+      "SU(7)": {
+        "Tr_adj2_over_tr_def2": 14,
+        "adjoint_dimension": 48,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 6,
+        "tr_def2_squared_coefficient": 6,
+        "tr_def4_coefficient": 14
+      },
+      "SU(8)": {
+        "Tr_adj2_over_tr_def2": 16,
+        "adjoint_dimension": 63,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 7,
+        "tr_def2_squared_coefficient": 6,
+        "tr_def4_coefficient": 16
+      },
+      "SU(9)": {
+        "Tr_adj2_over_tr_def2": 18,
+        "adjoint_dimension": 80,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 8,
+        "tr_def2_squared_coefficient": 6,
+        "tr_def4_coefficient": 18
+      },
+      "Sp(1)": {
+        "Tr_adj2_over_tr_def2": 4,
+        "adjoint_dimension": 3,
+        "lambda_vs_adjoint_squared": "1/2",
+        "lambda_vs_defining_squared": 8,
+        "rank": 1,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": 10
+      },
+      "Sp(2)": {
+        "Tr_adj2_over_tr_def2": 6,
+        "adjoint_dimension": 10,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 2,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": 12
+      },
+      "Sp(3)": {
+        "Tr_adj2_over_tr_def2": 8,
+        "adjoint_dimension": 21,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 3,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": 14
+      },
+      "Sp(4)": {
+        "Tr_adj2_over_tr_def2": 10,
+        "adjoint_dimension": 36,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 4,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": 16
+      },
+      "Sp(5)": {
+        "Tr_adj2_over_tr_def2": 12,
+        "adjoint_dimension": 55,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 5,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": 18
+      },
+      "Sp(6)": {
+        "Tr_adj2_over_tr_def2": 14,
+        "adjoint_dimension": 78,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 6,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": 20
+      },
+      "Sp(7)": {
+        "Tr_adj2_over_tr_def2": 16,
+        "adjoint_dimension": 105,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 7,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": 22
+      },
+      "Sp(8)": {
+        "Tr_adj2_over_tr_def2": 18,
+        "adjoint_dimension": 136,
+        "lambda_vs_adjoint_squared": null,
+        "lambda_vs_defining_squared": null,
+        "rank": 8,
+        "tr_def2_squared_coefficient": 3,
+        "tr_def4_coefficient": 24
+      }
+    },
+    "exceptional": {
+      "E6": {
+        "adjoint_dimension": 78,
+        "lambda_vs_adjoint_squared": "1/32",
+        "rank": 6,
+        "roots": 72
+      },
+      "E7": {
+        "adjoint_dimension": 133,
+        "lambda_vs_adjoint_squared": "1/54",
+        "rank": 7,
+        "roots": 126
+      },
+      "E8": {
+        "adjoint_dimension": 248,
+        "lambda_vs_adjoint_squared": "1/100",
+        "rank": 8,
+        "roots": 240
+      },
+      "F4": {
+        "adjoint_dimension": 52,
+        "lambda_vs_adjoint_squared": "5/108",
+        "rank": 4,
+        "roots": 48
+      },
+      "G2": {
+        "adjoint_dimension": 14,
+        "lambda_vs_adjoint_squared": "5/32",
+        "rank": 2,
+        "roots": 12
+      }
+    },
+    "loops": {
+      "minimal_SM": {
+        "R2_heat_kernel_density": "2*(xi - 1/6)**2",
+        "Weyl": 45,
+        "a_parity_even_matter": "1991/720",
+        "all_plus_coefficient_relative_to_pure_GR": -30,
+        "c_parity_even_matter": "283/120",
+        "physical_boson_states_with_gravity": 30,
+        "physical_fermion_states": 90,
+        "real_scalar": 4,
+        "two_loop_all_plus_minimal_state_count_log_coefficient": "15/2",
+        "vector": 12
+      },
+      "pure_GR": {
+        "R3_counterterm_coefficient_kappa_over_2_squared": "-209/1440",
+        "all_plus_log_coefficient": "-1/4",
+        "all_plus_uv_amplitude_coefficient": "209/24"
+      },
+      "with_three_sterile_Weyl": {
+        "R2_heat_kernel_density": "2*(xi - 1/6)**2",
+        "Weyl": 48,
+        "a_parity_even_matter": "253/90",
+        "all_plus_coefficient_relative_to_pure_GR": -33,
+        "c_parity_even_matter": "73/30",
+        "physical_boson_states_with_gravity": 30,
+        "physical_fermion_states": 96,
+        "real_scalar": 4,
+        "two_loop_all_plus_minimal_state_count_log_coefficient": "33/4",
+        "vector": 12
+      }
+    },
+    "poles": {
+      "auxiliary_determinant": "t*x - x**2",
+      "auxiliary_pure_fourth_order_determinant": "-x**2",
+      "coupling_growing_linearly_mass_limit": "-h**2/x",
+      "fixed_source_mass_limit": 0,
+      "fourth_order_kernel": "x*(-t + x)",
+      "residue_at_mass_squared": "1/t",
+      "residue_at_zero": "-1/t",
+      "second_order_determinant": "x",
+      "second_order_kernel": "x",
+      "separated_poles": "(1/(-t + x) - 1/x)/t",
+      "two_field_two_derivative_kinetic_det": -1
+    },
+    "precision": {
+      "checks": 24,
+      "max_scaled_residual_less_than": "1e-110",
+      "working_digits": 125
+    },
+    "published_holomorphic_field_content": {
+      "BSS_simple_group_lhs": {
+        "E6": "5/2",
+        "E7": "5/2",
+        "E8": "5/2",
+        "F4": "5/2",
+        "G2": "5/2",
+        "SO(3)": "5/2",
+        "SO(8)": "5/2",
+        "SU(2)": "5/2",
+        "SU(3)": "5/2",
+        "Sp(1)": "5/2"
+      },
+      "BSS_simple_group_necessary_condition_target": "5/2",
+      "SM_pure_holomorphic_bf_gauge_quartic_rank": 2,
+      "SM_pure_holomorphic_bf_tr_adj_F4": "9*A**2 + 8*B**2",
+      "SM_with_one_eta_I8_before_tree_exchange": "3*A**2/8 + B**2/3 + 7*q**2/480 - q*(6*A + 4*B)/48",
+      "SM_with_one_eta_determinant": "-1/7680",
+      "bare_SM_quartic_matrix_rank_in_A_B_q": 3,
+      "bare_poisson_bf_plus_holomorphic_bf_SM_I8": "3*A**2/8 + B**2/3 + 13*q**2/960 - q*(6*A + 4*B)/48",
+      "bare_pure_gravitational_q_squared_coefficient_by_group": {
+        "E6": "79/960",
+        "E7": "67/480",
+        "E8": "83/320",
+        "F4": "53/960",
+        "G2": "1/64",
+        "SM": "13/960",
+        "SO(10)": "23/480",
+        "SO(11)": "7/120",
+        "SO(12)": "67/960",
+        "SO(13)": "79/960",
+        "SO(14)": "23/240",
+        "SO(15)": "53/480",
+        "SO(16)": "121/960",
+        "SO(3)": "1/240",
+        "SO(4)": "7/960",
+        "SO(5)": "11/960",
+        "SO(6)": "1/60",
+        "SO(7)": "11/480",
+        "SO(8)": "29/960",
+        "SO(9)": "37/960",
+        "SU(10)": "5/48",
+        "SU(11)": "121/960",
+        "SU(12)": "3/20",
+        "SU(2)": "1/240",
+        "SU(3)": "3/320",
+        "SU(4)": "1/60",
+        "SU(5)": "5/192",
+        "SU(6)": "3/80",
+        "SU(7)": "49/960",
+        "SU(8)": "1/15",
+        "SU(9)": "27/320",
+        "Sp(1)": "1/240",
+        "Sp(2)": "11/960",
+        "Sp(3)": "11/480",
+        "Sp(4)": "37/960",
+        "Sp(5)": "7/120",
+        "Sp(6)": "79/960",
+        "Sp(7)": "53/480",
+        "Sp(8)": "137/960"
+      },
+      "vector_tangent_tr4_equals_half_q_squared_on_Hamiltonian_background": true
+    }
+  },
+  "verdict": {
+    "fabricated_proxy_spectrum_used": false,
+    "gate5_credit": "OPEN",
+    "inputs": {
+      "actual_4d_lorentzian_nonselfdual_completion": false,
+      "conformal_weyl_dipole_in_tested_twistor_string": true,
+      "exact_crosscheck_passed": true,
+      "full_nonselfdual_uv_control_with_sm": false,
+      "higgs_ew_fifth_force_proton_checks": false,
+      "link1_matched_in_certified_domain": false,
+      "negative_or_dipole_rho_poles_in_tested_local_lorentzian_completion": true,
+      "nonzero_irreducible_sm_quartic_for_equal_6d_chirality_lift": true,
+      "pdf_sources_checked": true,
+      "pinned_link1_sources_checked": true,
+      "positive_physical_spin2_and_other_propagating_poles": false,
+      "three_gen_no_proxy": true,
+      "three_gen_twistor_spectrum_and_local_global_anomaly_cancellation": false,
+      "uncanceled_sm_quartic_for_literal_costello_field_content": true,
+      "uncanceled_uv_operator_in_tested_einstein_sector": true
+    },
+    "link1_full_pass_granted": false,
+    "link1_status": "PARTIAL",
+    "link3_full_pass_claimed": false,
+    "link4_day0_pass_claimed": false,
+    "remote_cloud_spend_usd": 0,
+    "tracked_cloud_runs": 0,
+    "verdict": "SCOPED_OBSTRUCTION_4D_TWISTOR_CELESTIAL"
+  }
+}

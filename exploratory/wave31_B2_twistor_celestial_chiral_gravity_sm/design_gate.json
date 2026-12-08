@@ -1,0 +1,47 @@
+{
+  "protocol": "W31-B2 Task 0",
+  "baseline": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "verdicts": [
+    "SURVIVOR_4D_TWISTOR_CELESTIAL_TOE",
+    "SCOPED_OBSTRUCTION_4D_TWISTOR_CELESTIAL",
+    "HOLD_EXACT_OPEN_GAP"
+  ],
+  "evidence_required": [
+    "pdf_sources_checked",
+    "pinned_link1_sources_checked",
+    "exact_crosscheck_passed",
+    "three_gen_no_proxy"
+  ],
+  "survivor_requires_all": [
+    "actual_4d_lorentzian_nonselfdual_completion",
+    "three_gen_twistor_spectrum_and_local_global_anomaly_cancellation",
+    "positive_physical_spin2_and_other_propagating_poles",
+    "full_nonselfdual_uv_control_with_sm",
+    "link1_matched_in_certified_domain",
+    "higgs_ew_fifth_force_proton_checks"
+  ],
+  "scoped_obstruction_requires_any": [
+    "conformal_weyl_dipole_in_tested_twistor_string",
+    "nonzero_irreducible_sm_quartic_for_equal_6d_chirality_lift",
+    "uncanceled_sm_quartic_for_literal_costello_field_content",
+    "negative_or_dipole_rho_poles_in_tested_local_lorentzian_completion",
+    "uncanceled_uv_operator_in_tested_einstein_sector"
+  ],
+  "criteria": {
+    "integrity": "All named inputs must be exact JSON booleans with no extra keys. Missing or malformed data or failed evidence checks gives HOLD. A putative survivor that still triggers a scoped obstruction gives HOLD for inconsistent inputs.",
+    "twistor_sm": "Audit the stipulated three generations in two explicit tests: common positive 6D Weyl chirality as a conditional index diagnostic and the literal published Costello field content. Vary sterile neutrinos and ordinary Higgs separately. No inferred twistor lifts or six-dimensional chirality assignments from 4D chirality.",
+    "quartic": "A nonzero F_Y tr_F(F_3^3) coefficient in the conditional lift obstructs any sum of products of invariant degree-two curvature polynomials. For literature examples use each source's trace normalization. Keep spin-index and holomorphic determinant polynomials separate.",
+    "poles": "A physical negative residue, or a nonzero double pole incompatible with a positive spectral measure, is a perturbative obstruction for the specified local kinetic operator with the standard Lorentzian Hilbert space.",
+    "uv": "A nonzero on-shell UV operator or physical scale dependence in the stated theory and conventions suffices for a scoped failure of the original couplings to close. Pure GR and minimal-matter limits do not substitute for full interacting SM gravitational amplitudes.",
+    "link1": "A5, A1c, A2d and A3g on the pinned baseline are the only certified floor. Full matching requires physical residues and a source-to-normalization and kinematics map.",
+    "scope": "A scoped obstruction requires at least one verified exact obstruction for the named row. Unresolved extensions are retained in the report. Failed implementation checks give HOLD pending repair."
+  },
+  "precision_digits_min": 100,
+  "lean_adversarial_mutations_min_if_available": 6,
+  "remote_cloud_spend_usd": 0,
+  "tracked_cloud_runs": 0,
+  "fabricated_proxy_spectrum_used": false,
+  "link3_full_pass_claimed": false,
+  "link4_day0_pass_claimed": false,
+  "gate5_credit": "OPEN"
+}
