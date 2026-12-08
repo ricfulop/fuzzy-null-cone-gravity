@@ -1,0 +1,144 @@
+{
+  "checks": {
+    "nonminimal_essential_beta_split_exact": true,
+    "one_loop_counterterms_and_euclidean_unboundedness_audited": true,
+    "phase_transition_pretuning_jumps_quantified": true,
+    "propagating_dof_equals_2_verified": true,
+    "tree_amplitude_and_soft_graviton_equivalence_verified": true,
+    "wave25_link1_pins_and_sm_calibration_verified": true
+  },
+  "execution_ok": true,
+  "hvsg20_nonminimal_rg_split": {
+    "conformal_1_6": {
+      "beta_GR_over_Delta": 0.09422870078737412,
+      "beta_UG_over_Delta": -0.03242277876554809,
+      "diff_UG_minus_GR_over_Delta": -0.12665147955292222,
+      "exact_minus_15_over_2pi2_G_xi": -0.12665147955292222,
+      "max_identity_err": 0.0,
+      "xi": 0.16666666666666666
+    },
+    "minimal_0": {
+      "beta_GR_over_Delta": -0.0366444947506455,
+      "beta_UG_over_Delta": -0.0366444947506455,
+      "diff_UG_minus_GR_over_Delta": 0.0,
+      "exact_minus_15_over_2pi2_G_xi": 0.0,
+      "max_identity_err": 0.0,
+      "xi": 0.0
+    },
+    "moderate_10": {
+      "beta_GR_over_Delta": 82.54012017375464,
+      "beta_UG_over_Delta": 74.9410314005793,
+      "diff_UG_minus_GR_over_Delta": -7.599088773175333,
+      "exact_minus_15_over_2pi2_G_xi": -7.599088773175333,
+      "max_identity_err": 1.5490367659397273e-120,
+      "xi": 10.0
+    },
+    "order1_1": {
+      "beta_GR_over_Delta": 1.3818520762420834,
+      "beta_UG_over_Delta": 0.62194319892455,
+      "diff_UG_minus_GR_over_Delta": -0.7599088773175333,
+      "exact_minus_15_over_2pi2_G_xi": -0.7599088773175333,
+      "max_identity_err": 1.9362959574246591e-121,
+      "xi": 1.0
+    }
+  },
+  "mpmath_dps": 120,
+  "phase_transition_pretuning_wall": {
+    "EW_1loop_CW_top_3mt4_over_16pi2": {
+      "delta_V_GeV4": "16848557.449084319996",
+      "required_Lambda_int_pretuning_dex": 53.82594749626921,
+      "requires_retuning_across_transition": true
+    },
+    "EW_tree_mH2v2_over_8": {
+      "delta_V_GeV4": "118880914.161628125",
+      "required_Lambda_int_pretuning_dex": 54.67449690921663,
+      "requires_retuning_across_transition": true
+    },
+    "GUT_1e16GeV4": {
+      "delta_V_GeV4": "1.0e+64",
+      "required_Lambda_int_pretuning_dex": 110.59938477318182,
+      "requires_retuning_across_transition": true
+    },
+    "QCD_bag_0p2GeV4": {
+      "delta_V_GeV4": "0.0016",
+      "required_Lambda_int_pretuning_dex": 43.80350475583775,
+      "requires_retuning_across_transition": true
+    },
+    "QCD_chiral_fpi2_mpi2": {
+      "delta_V_GeV4": "0.000165594534669316",
+      "required_Lambda_int_pretuning_dex": 42.81843077228451,
+      "requires_retuning_across_transition": true
+    }
+  },
+  "pillar": "pillar2",
+  "scoped_obstruction_proven": true,
+  "status": "OBSTRUCTED_UNIMODULAR_PHASE_TRANSITION_PRETUNING_AND_UV_NONCOMPLETENESS",
+  "symbolic_and_dof_audit": {
+    "aghm15_eq345_onshell_1loop_exact": true,
+    "aghm15_euler_coeff_gr": "53/45",
+    "aghm15_euler_coeff_ug": "119/90",
+    "aghm15_euler_diff_ug_minus_gr": "13/90",
+    "aghm15_gauge_alpha_cancellation_exact": true,
+    "aghm15_onshell_formula": "119*E4/90 - 83*R_sq/120",
+    "agm16_tt_propagator_residue_matches_gr": true,
+    "all_local_graviton_dof_equal_2": true,
+    "graviton_local_dof_gr": 2,
+    "graviton_local_dof_local_sequestering": 2,
+    "graviton_local_dof_ug_ht89": 2,
+    "graviton_local_dof_ug_tdiff": 2,
+    "hvsg20_agrees_at_xi_zero": true,
+    "hvsg20_beta_split_exact": true,
+    "hvsg20_beta_split_formula": "-15*Delta*G_dimless*xi/(2*pi**2)"
+  },
+  "toe_clear": false,
+  "uv_and_thermodynamic_obstructions": {
+    "asymptotic_safety_unitarity_and_lorentzian_open_dbep19": true,
+    "euclidean_longitudinal_diff_unbounded_crggm22_eq109": true,
+    "fixed_background_volume_form_omega_required_in_wtdiff": true,
+    "ht89_state_superselection_no_dynamical_selection_bd22": true,
+    "perturbatively_nonrenormalizable_1loop_matter_2loop_gravity": true
+  },
+  "wave25_link1_audit": {
+    "actual_digests": {
+      "exploratory/wave25_A1c_wgc_matrix_cert/inputs/sm_light_spectrum_v1.json": "cd81fa85b903cdc51b374afe4d8c3807060a0fafe486a8360cc0a21cebff6c08",
+      "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8",
+      "exploratory/wave25_A1c_wgc_matrix_cert/wave25_handoff.json": "1dbeaafe758468649cf0e6e56ede25d84ed719f48401b9708faa235bc2898fe0",
+      "exploratory/wave25_A2d_hh_flatspace_b4_corridor/wave25_handoff.json": "dcc37b5b4dedc537646a62c2f1b878b6b08362d8c3df74d77749525856dff2e8",
+      "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/a3g_handoff.json": "eeb8c9ba8d9a85f1f2a26f9d511159064b34d0b546a5537c8a731c74f6789088",
+      "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3",
+      "exploratory/wave25_A5_common_cross_channel_cert/wave25_handoff.json": "d81a35c921b66aaace82743821dec9759cd60ca1b36a63db781f6b2184848623"
+    },
+    "all_pins_verified": true,
+    "live_sm_positivity_calibration": {
+      "a1c_matrix_det_mutation_ub": -0.15294177945777224,
+      "live_negative_control_rejected": true,
+      "live_sm_positivity_pass": true,
+      "log_me_over_H0": 88.76692649950243,
+      "m_e_GeV": "0.00051099895",
+      "neg_control_flipped_pure_g2_margin": "-2.956631177727598e+38",
+      "neg_control_flipped_rn_wgc_margin": "-2.150277220165526e+38",
+      "sm_pure_g2_dimless_margin": "2.956631177727598e+38",
+      "sm_rn_wgc_dimless_margin": "2.150277220165526e+38"
+    },
+    "pin_matches": {
+      "exploratory/wave25_A1c_wgc_matrix_cert/inputs/sm_light_spectrum_v1.json": true,
+      "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json": true,
+      "exploratory/wave25_A1c_wgc_matrix_cert/wave25_handoff.json": true,
+      "exploratory/wave25_A2d_hh_flatspace_b4_corridor/wave25_handoff.json": true,
+      "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/a3g_handoff.json": true,
+      "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json": true,
+      "exploratory/wave25_A5_common_cross_channel_cert/wave25_handoff.json": true
+    },
+    "unimodular_ir_eft_diagnostic_status": "IR_EFT_LINK1_ADMISSIBLE_DIAGNOSTIC_ONLY_UV_NONCOMPLETE",
+    "wave25_certified_parameters": {
+      "A1c_full_rn_wgc_c1": "19191/250",
+      "A1c_lin_beta_c1": "18909/1000",
+      "A1c_pure_g2_c1": "3243/125",
+      "A2d_hh_bmax_1e6": 6444,
+      "A3g_hpsi_bmax_1e6": 16811,
+      "A5_common_c1": "2801/100",
+      "A5_global_verdict": "LINK1-CONDITIONAL",
+      "A5_link1_full_pass_granted": false
+    }
+  }
+}
