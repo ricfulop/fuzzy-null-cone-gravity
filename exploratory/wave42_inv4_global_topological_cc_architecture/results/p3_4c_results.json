@@ -1,0 +1,435 @@
+{
+  "desi_dr2_lcdm_replay": {
+    "abs_diff_vs_pinned_g2a": 1.4210854715202004e-14,
+    "chi2_live": 10.284034117635736,
+    "chi2_pinned_g2a": 10.28403411763575,
+    "delta_chi2_vs_g2c_mle": 4.66563003318611,
+    "inside_95_cl": true,
+    "omega_m_prof": 0.2971359551724114,
+    "p_mpc_prof": 101.54910550956777
+  },
+  "hde_event_horizon_bao_scan": [
+    {
+      "c": 0.6,
+      "chi2": 17.012664637329095,
+      "delta_chi2_vs_g2c_mle": 11.39426055287947,
+      "inside_95_cl_bao": false,
+      "phantom_nec_violation": true,
+      "w0": -1.252740012651745,
+      "wa_tangent": 0.5447753828888343
+    },
+    {
+      "c": 0.7,
+      "chi2": 12.115247789616411,
+      "delta_chi2_vs_g2c_mle": 6.4968437051667856,
+      "inside_95_cl_bao": false,
+      "phantom_nec_violation": true,
+      "w0": -1.1213962013205434,
+      "wa_tangent": 0.4179966071019941
+    },
+    {
+      "c": 0.8,
+      "chi2": 10.082132286106535,
+      "delta_chi2_vs_g2c_mle": 4.4637282016569095,
+      "inside_95_cl_bao": true,
+      "phantom_nec_violation": true,
+      "w0": -1.022888342822142,
+      "wa_tangent": 0.33362115174995904
+    },
+    {
+      "c": 0.9,
+      "chi2": 9.775282981910783,
+      "delta_chi2_vs_g2c_mle": 4.156878897461157,
+      "inside_95_cl_bao": true,
+      "phantom_nec_violation": false,
+      "w0": -0.9462711195456077,
+      "wa_tangent": 0.2743416503209512
+    },
+    {
+      "c": 1.0,
+      "chi2": 10.50154764406322,
+      "delta_chi2_vs_g2c_mle": 4.883143559613593,
+      "inside_95_cl_bao": true,
+      "phantom_nec_violation": false,
+      "w0": -0.8849773409243802,
+      "wa_tangent": 0.23091593639996724
+    },
+    {
+      "c": 1.1,
+      "chi2": 11.83533694445934,
+      "delta_chi2_vs_g2c_mle": 6.216932860009715,
+      "inside_95_cl_bao": false,
+      "phantom_nec_violation": false,
+      "w0": -0.8348278856888305,
+      "wa_tangent": 0.19802903804955696
+    },
+    {
+      "c": 1.2,
+      "chi2": 13.512911665642518,
+      "delta_chi2_vs_g2c_mle": 7.894507581192892,
+      "inside_95_cl_bao": false,
+      "phantom_nec_violation": false,
+      "w0": -0.7930366729925391,
+      "wa_tangent": 0.17244051088886156
+    }
+  ],
+  "hde_hubble_horizon_link4_thermal": {
+    "dneff_bbn": 13.339721806895925,
+    "status": "EXCLUDED"
+  },
+  "p3_4c_bao_link4_scoring_verified": true,
+  "pillar": "P3_Architecture_4C_BAO_Link4_And_NoGo_Synthesis",
+  "scored_architectures": [
+    {
+      "bao_link4_compatible": true,
+      "bao_score": {
+        "chi2": 10.284034117635736,
+        "delta_chi2_vs_g2c_mle": 4.66563003318611,
+        "inside_95_cl": true,
+        "omega_m_prof": 0.2971359551724114,
+        "p_mpc_prof": 101.54910550956777,
+        "w0": -1.0,
+        "wa": 0.0
+      },
+      "cpl_w0": -1.0,
+      "cpl_wa": 0.0,
+      "dneff_bbn": 0.0,
+      "gates": {
+        "D3_G1": "PASS",
+        "D3_G2": "PASS",
+        "D3_G3": "FAIL",
+        "D3_G4": "PASS",
+        "D3_G5": "FAIL",
+        "D3_G6": "FAIL"
+      },
+      "id": "4A1_future_boundary_iplus_entropy_constraint",
+      "key_finding": "Absorbs UV/EW/QCD jumps cleanly after reheating (T_RH=1e10 GeV, eliminating 4.00e-10 s EW crunch) with exact GR perturbations (|gamma-1|=0, c_T=1, alpha_Yuk=0), but fails causality/SM Higgs metastability (+86.6 dex retrocausal overshoot or AdS destruction of I+) and collapses to TAUTOLOGICAL_REENCODING (d ln S_*/d ln rho_Lambda = -1 exactly, 0/5 Lambda-free locks within 3 dex).",
+      "link4_thermal_dneff": {
+        "compatible": true,
+        "dneff_bbn": 0.0,
+        "status": "COMPATIBLE"
+      },
+      "non_circularity": "TAUTOLOGICAL_REENCODING",
+      "non_circularity_audit": {
+        "ablation_all_trials_solvable": true,
+        "ablation_decades_swept": 20.0,
+        "elasticity_dln_param_dln_lambda": -1.0,
+        "lambda_free_lock_reproduces_obs": false,
+        "requires_lambda_equivalent_input": true
+      }
+    },
+    {
+      "bao_link4_compatible": true,
+      "bao_score": {
+        "chi2": 10.284034117635736,
+        "delta_chi2_vs_g2c_mle": 4.66563003318611,
+        "inside_95_cl": true,
+        "omega_m_prof": 0.2971359551724114,
+        "p_mpc_prof": 101.54910550956777,
+        "w0": -1.0,
+        "wa": 0.0
+      },
+      "cpl_w0": -1.0,
+      "cpl_wa": 0.0,
+      "dneff_bbn": 0.0,
+      "gates": {
+        "D3_G1": "FAIL",
+        "D3_G2": "FAIL",
+        "D3_G3": "FAIL",
+        "D3_G4": "PASS",
+        "D3_G5": "FAIL",
+        "D3_G6": "FAIL"
+      },
+      "id": "4A2_bulk_spacetime_averaged_omnia_sequestra",
+      "key_finding": "Pre-EW 4-volume weight is 10^-75 (sequestering matter jumps in finite V_4), but local KPSZ15 fails graviton loops (+27.5 to +119.8 dex), global KP13 forbids eternal dS, and Omnia Sequestra requires acausal future crunch (>92 e-folds) plus boundary-flux tuning |c_hat/c| = 1.43e-120 (TAUTOLOGICAL_REENCODING).",
+      "link4_thermal_dneff": {
+        "compatible": true,
+        "dneff_bbn": 0.0,
+        "status": "COMPATIBLE"
+      },
+      "non_circularity": "TAUTOLOGICAL_REENCODING",
+      "non_circularity_audit": {
+        "ablation_all_trials_solvable": true,
+        "ablation_decades_swept": 20.0,
+        "elasticity_dln_param_dln_lambda": 1.0,
+        "lambda_free_lock_reproduces_obs": false,
+        "requires_lambda_equivalent_input": true
+      }
+    },
+    {
+      "bao_link4_compatible": true,
+      "bao_score": {
+        "chi2": 10.284034117635736,
+        "delta_chi2_vs_g2c_mle": 4.66563003318611,
+        "inside_95_cl": true,
+        "omega_m_prof": 0.2971359551724114,
+        "p_mpc_prof": 101.54910550956777,
+        "w0": -1.0,
+        "wa": 0.0
+      },
+      "cpl_w0": -1.0,
+      "cpl_wa": 0.0,
+      "dneff_bbn": 0.0,
+      "gates": {
+        "D3_G1": "FAIL",
+        "D3_G2": "FAIL",
+        "D3_G3": "FAIL",
+        "D3_G4": "PASS",
+        "D3_G5": "FAIL",
+        "D3_G6": "FAIL"
+      },
+      "id": "4A3_frg_monotonic_horizon_entropy_lock",
+      "key_finding": "Cadoni et al. (2606.23522) FRG monotonic entropy lock alpha_0 = S_dS/(3 pi) has exact elasticity -1 to Lambda_0, leaves Lambda_0 as an undetermined RG integration constant (failing to exclude Planckian N~1 universes), and omits SM48 EW/QCD transitions (TAUTOLOGICAL_REENCODING).",
+      "link4_thermal_dneff": {
+        "compatible": true,
+        "dneff_bbn": 0.0,
+        "status": "COMPATIBLE"
+      },
+      "non_circularity": "TAUTOLOGICAL_REENCODING",
+      "non_circularity_audit": {
+        "ablation_all_trials_solvable": true,
+        "ablation_decades_swept": 20.0,
+        "elasticity_dln_param_dln_lambda": -1.0,
+        "lambda_free_lock_reproduces_obs": false,
+        "requires_lambda_equivalent_input": true
+      }
+    },
+    {
+      "bao_link4_compatible": false,
+      "bao_score": {
+        "chi2": 10.50154764406322,
+        "delta_chi2_vs_g2c_mle": 4.883143559613593,
+        "inside_95_cl": true,
+        "omega_m_prof": 0.28326083219864623,
+        "p_mpc_prof": 98.98850897505488,
+        "w0": -0.8849773409243802,
+        "wa": 0.23091593639996724
+      },
+      "cpl_w0": -0.8849773409243802,
+      "cpl_wa": 0.23091593639996724,
+      "dneff_bbn": 13.339721806895925,
+      "gates": {
+        "D3_G1": "FAIL",
+        "D3_G2": "FAIL",
+        "D3_G3": "FAIL",
+        "D3_G4": "PASS",
+        "D3_G5": "FAIL",
+        "D3_G6": "FAIL"
+      },
+      "id": "4A4_future_event_horizon_holographic_de",
+      "key_finding": "Neither Hubble-horizon HDE (Delta N_eff = 13.34 at BBN, 78.5x over 0.17 limit) nor future event-horizon HDE cancels additive SM48 EW/QCD vacuum shifts; future R_EH(t) is explicitly retrocausal, c<1 violates NEC (Big Rip), and Omega_DE(a=1) remains a free ODE initial condition (TAUTOLOGICAL_REENCODING).",
+      "link4_thermal_dneff": {
+        "compatible": false,
+        "dneff_bbn": 13.339721806895925,
+        "status": "EXCLUDED"
+      },
+      "non_circularity": "TAUTOLOGICAL_REENCODING",
+      "non_circularity_audit": {
+        "ablation_all_trials_solvable": true,
+        "ablation_decades_swept": 20.0,
+        "elasticity_dln_param_dln_lambda": 1.0,
+        "lambda_free_lock_reproduces_obs": false,
+        "requires_lambda_equivalent_input": true
+      }
+    },
+    {
+      "bao_link4_compatible": true,
+      "bao_score": {
+        "chi2": 10.284034117635736,
+        "delta_chi2_vs_g2c_mle": 4.66563003318611,
+        "inside_95_cl": true,
+        "omega_m_prof": 0.2971359551724114,
+        "p_mpc_prof": 101.54910550956777,
+        "w0": -1.0,
+        "wa": 0.0
+      },
+      "cpl_w0": -1.0,
+      "cpl_wa": 0.0,
+      "dneff_bbn": 0.0,
+      "gates": {
+        "D3_G1": "FAIL",
+        "D3_G2": "FAIL",
+        "D3_G3": "FAIL",
+        "D3_G4": "PASS",
+        "D3_G5": "FAIL",
+        "D3_G6": "PASS"
+      },
+      "id": "4B1_lorentzian_picard_lefschetz_entropy_measure",
+      "key_finding": "Replacing Euclidean exp(+S_dS) with Lorentzian Picard-Lefschetz exp(-S_dS) cures the empty-universe Lambda->0+ crash ONLY by flipping into a violent UV runaway to rho_Lambda -> M_P^4 (+118.6 dex over obs; Bousso-bounded matter entropy S_RH/S_dS = 10^-34.1 cannot compete with -S_dS), while every perturbation harmonic l>=2 suffers Feldbrugge-Lehners-Turok inverse-Gaussian instability.",
+      "link4_thermal_dneff": {
+        "compatible": true,
+        "dneff_bbn": 0.0,
+        "status": "COMPATIBLE"
+      },
+      "non_circularity": "NON_CIRCULAR_DYNAMICAL",
+      "non_circularity_audit": {
+        "ablation_all_trials_solvable": false,
+        "ablation_decades_swept": 127.0,
+        "elasticity_dln_param_dln_lambda": 0.0,
+        "lambda_free_lock_reproduces_obs": false,
+        "requires_lambda_equivalent_input": false
+      }
+    },
+    {
+      "bao_link4_compatible": true,
+      "bao_score": {
+        "chi2": 10.284034117635736,
+        "delta_chi2_vs_g2c_mle": 4.66563003318611,
+        "inside_95_cl": true,
+        "omega_m_prof": 0.2971359551724114,
+        "p_mpc_prof": 101.54910550956777,
+        "w0": -1.0,
+        "wa": 0.0
+      },
+      "cpl_w0": -1.0,
+      "cpl_wa": 0.0,
+      "dneff_bbn": 0.0,
+      "gates": {
+        "D3_G1": "FAIL",
+        "D3_G2": "FAIL",
+        "D3_G3": "OPEN",
+        "D3_G4": "PASS",
+        "D3_G5": "FAIL",
+        "D3_G6": "FAIL"
+      },
+      "id": "4B2_uqsl2_discrete_level_entropy_measure",
+      "key_finding": "Every canonical U_q(sl_2) discrete level measure weighted by total comoving entropy fails to peak at rho_Lambda_obs: Turaev-Viro Z_TV(S^3; k)~k^-3 and flat-rho_Lambda (k^-2) run away to M_P^4; uniform-k runs away to 0+ (capping at k_max=k_dS is tautological elasticity -1); generalized entropy S_dS yields a flat zero-peak measure; even custom-tuned gamma=5/3 peaks at matter-radiation equality rho_eq (+10.1 dex above obs); Verlinde finite-k suppression is 10^-158 at rho_obs.",
+      "link4_thermal_dneff": {
+        "compatible": true,
+        "dneff_bbn": 0.0,
+        "status": "COMPATIBLE"
+      },
+      "non_circularity": "NON_CIRCULAR_DYNAMICAL",
+      "non_circularity_audit": {
+        "ablation_all_trials_solvable": false,
+        "ablation_decades_swept": 125.0,
+        "elasticity_dln_param_dln_lambda": 0.0,
+        "lambda_free_lock_reproduces_obs": false,
+        "requires_lambda_equivalent_input": false
+      }
+    },
+    {
+      "bao_link4_compatible": true,
+      "bao_score": {
+        "chi2": 10.284034117635736,
+        "delta_chi2_vs_g2c_mle": 4.66563003318611,
+        "inside_95_cl": true,
+        "omega_m_prof": 0.2971359551724114,
+        "p_mpc_prof": 101.54910550956777,
+        "w0": -1.0,
+        "wa": 0.0
+      },
+      "cpl_w0": -1.0,
+      "cpl_wa": 0.0,
+      "dneff_bbn": 0.0,
+      "gates": {
+        "D3_G1": "FAIL",
+        "D3_G2": "FAIL",
+        "D3_G3": "FAIL",
+        "D3_G4": "PASS",
+        "D3_G5": "FAIL",
+        "D3_G6": "FAIL"
+      },
+      "id": "4B3_two_stage_lorentzian_reheat_causal_diamond_measure",
+      "key_finding": "Full 2,623-point 2D (rho_Lambda, T_RH) scan proves total causal-diamond entropy peaks at the UV boundary (rho_Lambda -> M_P^4, T_RH -> M_P) by +29.4 dex over (rho_obs, 1e10 GeV) with 0 near-peak points in the hot-BB + small-Lambda region. Recovering BHP07's peak near rho_obs requires cherry-picking stellar dust alone (dropping S_RH by 3 dex and S_dS by 37 dex) atop a >=10^123-vacuum multiverse with pre-cancelled EW/QCD jumps (failing D3_G1, D3_G5, D3_G6).",
+      "link4_thermal_dneff": {
+        "compatible": true,
+        "dneff_bbn": 0.0,
+        "status": "COMPATIBLE"
+      },
+      "non_circularity": "NON_CIRCULAR_DYNAMICAL",
+      "non_circularity_audit": {
+        "ablation_all_trials_solvable": false,
+        "ablation_decades_swept": 125.0,
+        "elasticity_dln_param_dln_lambda": 0.0,
+        "lambda_free_lock_reproduces_obs": false,
+        "requires_lambda_equivalent_input": false
+      }
+    }
+  ],
+  "wave25_link1_floor": {
+    "a1c_e3_loaded": true,
+    "a3g_g2_loaded": true,
+    "a5_c3_loaded": true,
+    "a5_c4_global_verdict": "LINK1-CONDITIONAL",
+    "bao_pinned_g2a_chi2_min": 10.28403411763575,
+    "bao_pinned_g2c_chi2_min": 5.618404084449626,
+    "bao_pinned_lcdm_delta_chi2": 4.665630033186124,
+    "link1_full_pass_granted": false,
+    "link4_day0_pass_granted": false,
+    "link4_gate5_status": "OPEN"
+  },
+  "wave25_pins": {
+    "all_verified": true,
+    "count_total": 11,
+    "count_verified": 11,
+    "files": {
+      "A1c_e3": {
+        "actual_sha256": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8",
+        "expected_sha256": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8",
+        "path": "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json",
+        "verified": true
+      },
+      "A2d_s4": {
+        "actual_sha256": "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578",
+        "expected_sha256": "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578",
+        "path": "exploratory/wave25_A2d_hh_flatspace_b4_corridor/results/stage_S4_ir_corridor.json",
+        "verified": true
+      },
+      "A3g_g2": {
+        "actual_sha256": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e",
+        "expected_sha256": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e",
+        "path": "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/results/g2_bmax_corridor.json",
+        "verified": true
+      },
+      "A5_c3": {
+        "actual_sha256": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3",
+        "expected_sha256": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3",
+        "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json",
+        "verified": true
+      },
+      "A5_c4": {
+        "actual_sha256": "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0",
+        "expected_sha256": "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0",
+        "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c4_results.json",
+        "verified": true
+      },
+      "E_BAO_cov": {
+        "actual_sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+        "expected_sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+        "path": "exploratory/wave25_E_bao_cpl/data/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+        "verified": true
+      },
+      "E_BAO_gate_status": {
+        "actual_sha256": "d52549f74d949c321c20bf0420494f88b38e61468c5758c801a6f11c2b22c038",
+        "expected_sha256": "d52549f74d949c321c20bf0420494f88b38e61468c5758c801a6f11c2b22c038",
+        "path": "exploratory/wave25_E_bao_cpl/gate_status.json",
+        "verified": true
+      },
+      "E_BAO_mean": {
+        "actual_sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+        "expected_sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+        "path": "exploratory/wave25_E_bao_cpl/data/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+        "verified": true
+      },
+      "E_BAO_model": {
+        "actual_sha256": "495042f5b81c184ebd0fbffca67a1103a74a2e805dd29bc9e5042ec964c3aadb",
+        "expected_sha256": "495042f5b81c184ebd0fbffca67a1103a74a2e805dd29bc9e5042ec964c3aadb",
+        "path": "exploratory/wave25_E_bao_cpl/bao_model.py",
+        "verified": true
+      },
+      "Link4_classifier": {
+        "actual_sha256": "9d4381cbd0d4a5c673e6f18b423dcc0d09a8edb9dad7d5b177210881ca80bc4d",
+        "expected_sha256": "9d4381cbd0d4a5c673e6f18b423dcc0d09a8edb9dad7d5b177210881ca80bc4d",
+        "path": "exploratory/wave25_E_link4_inverse_filter_matrix/classifier.py",
+        "verified": true
+      },
+      "Link4_handoff": {
+        "actual_sha256": "f994967cee890c72a2c11cd4bedc5c33a388842b7c87e183a04c814a267209bc",
+        "expected_sha256": "f994967cee890c72a2c11cd4bedc5c33a388842b7c87e183a04c814a267209bc",
+        "path": "exploratory/wave25_E_link4_inverse_filter_matrix/matrix_handoff.json",
+        "verified": true
+      }
+    }
+  }
+}

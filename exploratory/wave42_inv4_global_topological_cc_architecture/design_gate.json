@@ -1,0 +1,226 @@
+{
+  "schema_version": "w42inv4-design-gate-v1",
+  "track": "W42-INV4",
+  "title": "Wave 42 Invention Track INV-4: Global, Future-Boundary, and Lorentzian-Measure Post-Reheating Vacuum-Energy Architectures Transcending Escape Door D3",
+  "branch": "research/wave42-inv4-global-topological-cc-architecture-2026-12-07",
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "prior_reference_commits": {
+    "W40_D3": "a6c879ccf7379e4a36ee7f2c256eed6b196c9c8f",
+    "W31_A": "cc45f5d05e5f7c11179e47a516fedf77199f0f5b",
+    "W29_R3B": "776c6af8b5c3852e230f3d367ad988594cadaf4e"
+  },
+  "quarantined_commits": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "verdict_enum": [
+    "WALL_BROKEN_CONSTRUCTIVE",
+    "CONDITIONAL_NONLOCAL_ESCAPE",
+    "GLOBAL_CC_NOGO_PROVED"
+  ],
+  "non_circularity_enum": [
+    "NON_CIRCULAR_DYNAMICAL",
+    "TAUTOLOGICAL_REENCODING"
+  ],
+  "gate_status_enum": [
+    "PASS",
+    "OPEN",
+    "FAIL"
+  ],
+  "governance": {
+    "fabricated_proxy_spectrum_used": false,
+    "w26_1_ab0ae252_dependency_used": false,
+    "link1_global_verdict": "LINK1-CONDITIONAL",
+    "link1_full_pass": false,
+    "link3_full_pass": false,
+    "link4_day0_pass": false,
+    "gate5_credit": "OPEN",
+    "remote_cloud_spend_usd": 0,
+    "tracked_cloud_runs": 0,
+    "single_threaded_cpu_only": true,
+    "distinct_paper1_paper2_regulators_preserved": true,
+    "unaudited_candidate_tags": {
+      "2d7ad976": "W26-1R_UNAUDITED_CANDIDATE"
+    }
+  },
+  "precision_and_verification_gates": {
+    "min_mpmath_dps": 100,
+    "independent_zero_local_import_crosscheck": true,
+    "max_crosscheck_rel_err": 1e-10,
+    "min_crosscheck_checks": 20,
+    "lean_version": "4.36.0",
+    "lean_pure_init_only": true,
+    "min_lean_theorems": 16,
+    "min_lean_live_mutations_rejected": 12,
+    "min_figures_count": 2,
+    "figure_dpi": 300,
+    "figure_font_family": "Arial",
+    "figure_palette": "Okabe-Ito",
+    "strict_rfc8259_json": true
+  },
+  "door_d3_gates": [
+    {
+      "id": "D3_G1",
+      "short_name": "UV/EW/QCD Vacuum Relaxation",
+      "description": "Simultaneously absorbs or relaxes UV (+120.15 dex), EW (+54.67 dex), and QCD (+43.80 dex) post-reheating vacuum-energy jumps down to rho_Lambda_obs = 2.515447e-47 GeV^4 without pre-tuning bare Lambda_0."
+    },
+    {
+      "id": "D3_G2",
+      "short_name": "Causal FLRW Timeline",
+      "description": "Preserves hot Big Bang FLRW expansion (T_RH >> T_EW = 159.5 GeV, BBN T_RH >= 4.1 MeV, Delta N_eff < 0.17, recombination, CMB acoustic perturbations, late-time w ~ -1) without an EW/QCD AdS Big Crunch."
+    },
+    {
+      "id": "D3_G3",
+      "short_name": "Causality, Perturbative & Gauge Control",
+      "description": "Preserves local Cauchy determinism (no retrocausal dependence on future vacuum transitions), perturbative scalar/tensor stability (no FLT inverse-Gaussian blowup, no N_break breakdown), and gauge/EFT control."
+    },
+    {
+      "id": "D3_G4",
+      "short_name": "Weinberg/PPN/Fifth-Force",
+      "description": "Evades Weinberg 1989 no-go while satisfying Cassini PPN (|gamma-1| <= 2.3e-5), Lee 2020 Eot-Wash (38.6 um / 5.112 meV), MICROSCOPE, BBN |Delta G/G|, GW170817 (|c_T-1| <= 1.4e-15), and chameleon bounds."
+    },
+    {
+      "id": "D3_G5",
+      "short_name": "No Empty-Universe/Runaway/Metastability",
+      "description": "Avoids empty-universe reheating failure (T_RH <= 3.17 meV), UV (Lambda -> M_P^4) or IR (Lambda -> 0+) measure runaway, domain-wall overclosure, and catastrophic SM Higgs metastability failure in eternal dS."
+    },
+    {
+      "id": "D3_G6",
+      "short_name": "No Multiverse/Hidden/Boundary Tuning",
+      "description": "Avoids trading the CC problem for anthropic/eternal-inflation multiverse measure tuning, cherry-picked entropy slicing, teleological boundary-flux tuning, or unexplained 122-digit parameter inputs."
+    }
+  ],
+  "non_circularity_criteria": {
+    "elasticity_reencoding_tol": 1e-6,
+    "ablation_decades_min": 20.0,
+    "lambda_free_lock_max_dex_error": 3.0,
+    "rule": "An architecture is classified TAUTOLOGICAL_REENCODING if its target-fixing global input has |d ln(param)/d ln(Lambda_obs) + 1| <= 1e-6 (or exact rational power-law re-encoding) AND removing Lambda-equivalent inputs leaves a free continuous/discrete family solving >= 20 decades without any Lambda-free self-consistency equation reproducing rho_Lambda_obs within 3 dex; otherwise NON_CIRCULAR_DYNAMICAL."
+  },
+  "architectures": [
+    {
+      "id": "4A1_future_boundary_iplus_entropy_constraint",
+      "family": "4A_Future_Boundary_Topological",
+      "name": "Future-Boundary I+ Topological Horizon-Entropy Constraint (Global 4-Form Shift)",
+      "primary_papers": ["1309.6562", "1406.0711", "1606.04958", "2604.25035"]
+    },
+    {
+      "id": "4A2_bulk_spacetime_averaged_omnia_sequestra",
+      "family": "4A_Future_Boundary_Topological",
+      "name": "Bulk Spacetime-Averaged & Gauss-Bonnet Omnia Sequestra Post-Reheating Extension",
+      "primary_papers": ["1505.01492", "1606.04958", "1812.11625", "1903.02829"]
+    },
+    {
+      "id": "4A3_frg_monotonic_horizon_entropy_lock",
+      "family": "4A_Future_Boundary_Topological",
+      "name": "Monotonic Horizon-Entropy / Quantum-Group Level k_dS Holographic Lock",
+      "primary_papers": ["2606.23522"]
+    },
+    {
+      "id": "4A4_future_event_horizon_holographic_de",
+      "family": "4A_Future_Boundary_Topological",
+      "name": "Non-Local Future Event-Horizon & Hubble-Horizon Holographic Dark Energy",
+      "primary_papers": ["hep-th/0403127", "2503.14738"]
+    },
+    {
+      "id": "4B1_lorentzian_picard_lefschetz_entropy_measure",
+      "family": "4B_Lorentzian_Quantum_Cosmology_Measure",
+      "name": "Picard-Lefschetz Lorentzian Path-Integral Tunneling x Comoving Entropy Measure",
+      "primary_papers": ["1703.02076", "1708.05104", "2609.33452"]
+    },
+    {
+      "id": "4B2_uqsl2_discrete_level_entropy_measure",
+      "family": "4B_Lorentzian_Quantum_Cosmology_Measure",
+      "name": "Discrete U_q(sl_2) Level-Truncated Quantum-Cosmology Measure x Total Entropy Production",
+      "primary_papers": ["2006.10105", "2204.13124", "2403.02119"]
+    },
+    {
+      "id": "4B3_two_stage_lorentzian_reheat_causal_diamond_measure",
+      "family": "4B_Lorentzian_Quantum_Cosmology_Measure",
+      "name": "Two-Stage High-Reheat Lorentzian + Causal-Diamond Integrated Entropy Measure",
+      "primary_papers": ["hep-th/0702115", "0902.1171", "2204.13124"]
+    }
+  ],
+  "shared_campaign_constants": {
+    "M_Pl_GeV": 1.22089e19,
+    "M_P_reduced_GeV": 2.43536e18,
+    "H0_GeV": 1.43692352e-42,
+    "Omega_Lambda": 0.6847,
+    "Omega_m": 0.3153,
+    "Omega_r_fid": 9.182e-5,
+    "rho_Lambda_obs_GeV4": 2.515447e-47,
+    "T_EW_GeV": 159.5,
+    "g_star_EW": 106.75,
+    "ew_jump_GeV4": 1.1888e8,
+    "ew_transition_dex": 54.67,
+    "T_QCD_GeV": 0.155,
+    "g_star_QCD": 17.25,
+    "qcd_jump_GeV4": 1.6e-3,
+    "qcd_transition_dex": 43.80,
+    "T_BBN_GeV": 1.0e-3,
+    "bbn_reheating_floor_MeV": 4.1,
+    "dneff_upper_limit": 0.17,
+    "T_CMB_0_GeV": 2.34865e-13,
+    "g_star_s_0": 3.9091,
+    "T_eq_GeV": 8.0e-10,
+    "rho_eq_GeV4": 2.6e-37,
+    "cassini_gamma_minus_1_bound": 2.3e-5,
+    "lee_2020_length_um": 38.6,
+    "lee_2020_mass_meV": 5.112,
+    "gw170817_cT_upper": 1.4e-15,
+    "higgs_instability_scale_GeV": 1.0e10,
+    "bao_delta_chi2_95_2dof": 5.991
+  },
+  "pinned_wave25_files": {
+    "E_BAO_mean": {
+      "path": "exploratory/wave25_E_bao_cpl/data/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+      "sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585"
+    },
+    "E_BAO_cov": {
+      "path": "exploratory/wave25_E_bao_cpl/data/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+      "sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509"
+    },
+    "E_BAO_model": {
+      "path": "exploratory/wave25_E_bao_cpl/bao_model.py",
+      "sha256": "495042f5b81c184ebd0fbffca67a1103a74a2e805dd29bc9e5042ec964c3aadb"
+    },
+    "E_BAO_gate_status": {
+      "path": "exploratory/wave25_E_bao_cpl/gate_status.json",
+      "sha256": "d52549f74d949c321c20bf0420494f88b38e61468c5758c801a6f11c2b22c038"
+    },
+    "Link4_handoff": {
+      "path": "exploratory/wave25_E_link4_inverse_filter_matrix/matrix_handoff.json",
+      "sha256": "f994967cee890c72a2c11cd4bedc5c33a388842b7c87e183a04c814a267209bc"
+    },
+    "Link4_classifier": {
+      "path": "exploratory/wave25_E_link4_inverse_filter_matrix/classifier.py",
+      "sha256": "9d4381cbd0d4a5c673e6f18b423dcc0d09a8edb9dad7d5b177210881ca80bc4d"
+    },
+    "A5_c3": {
+      "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json",
+      "sha256": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3"
+    },
+    "A5_c4": {
+      "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c4_results.json",
+      "sha256": "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0"
+    },
+    "A1c_e3": {
+      "path": "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json",
+      "sha256": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8"
+    },
+    "A2d_s4": {
+      "path": "exploratory/wave25_A2d_hh_flatspace_b4_corridor/results/stage_S4_ir_corridor.json",
+      "sha256": "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578"
+    },
+    "A3g_g2": {
+      "path": "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/results/g2_bmax_corridor.json",
+      "sha256": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e"
+    }
+  },
+  "task0_frozen_files": [
+    "design_gate.json",
+    "verdict.py",
+    "tests/conftest.py",
+    "tests/test_gate.py"
+  ]
+}
