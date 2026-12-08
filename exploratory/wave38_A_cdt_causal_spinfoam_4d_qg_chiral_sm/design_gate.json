@@ -1,0 +1,165 @@
+{
+  "schema_version": "w38a-design-gate-v1",
+  "track": "W38-A",
+  "title": "CDT and Causal Lorentzian Spinfoam 4D QG + 48-Weyl SM",
+  "branch": "research/wave38-A-cdt-causal-spinfoam-4d-qg-chiral-sm-2026-12-07",
+  "baseline_commit": "1dcaa9a66d27dddeccf051bb9dc58b0efc1e0bbb",
+  "quarantined_commits": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "verdict_enum": [
+    "CONSTRUCTIVE_DISCRETE_QG_HOST_CANDIDATE",
+    "HOLD_EXACT_OPEN_GAP",
+    "SCOPED_OBSTRUCTION_DISCRETE_4D_QG"
+  ],
+  "governance": {
+    "fabricated_proxy_spectrum_used": false,
+    "link1_global_verdict": "LINK1-CONDITIONAL",
+    "link1_full_pass": false,
+    "link3_full_pass": false,
+    "link4_day0_pass": false,
+    "gate5_credit": "OPEN",
+    "remote_cloud_spend_usd": 0,
+    "tracked_cloud_runs": 0,
+    "excluded_refuted_commits": [
+      "ab0ae252"
+    ],
+    "unaudited_candidate_tags": {
+      "2d7ad976": "W26-1R_UNAUDITED_CANDIDATE"
+    },
+    "single_threaded_cpu_only": true,
+    "distinct_paper1_paper2_regulators_preserved": true
+  },
+  "precision_and_verification_gates": {
+    "min_mpmath_dps": 80,
+    "independent_zero_local_import_crosscheck": true,
+    "lean_version": "4.36.0",
+    "lean_pure_init_only": true,
+    "min_lean_theorems": 10,
+    "min_lean_live_mutations_rejected": 8,
+    "min_figures_count": 2,
+    "figure_dpi": 300,
+    "figure_font_family": "Arial",
+    "figure_palette": "Okabe-Ito",
+    "strict_rfc8259_json": true
+  },
+  "pillars": {
+    "P1_cdt_4d_minisuperspace_uv_limit_graviton_and_chiral_sm": {
+      "description": "High-precision reproduction of 4D CDT Euclidean de Sitter (S^4) minisuperspace action, cos^3(t/s_0) volume profile and fluctuation covariance matrix, spectral-dimension flow D_S(sigma) from 4 to 2, and 2408.07808 CDT-fRG continuum-limit scaling near B-C_b, C_b-C_dS, and A-C_dS transitions; quantitative audit of absent local propagating spin-2 1/r^2 graviton correlator, preferred foliation vs boost/diffeo invariance (W34-B, gr-qc/0403053), inheritance of W37-B ASQG+SM48 obstructions if sharing the ASQG UV fixed point, and 48-Weyl chiral SM coupling on foliated dynamical 4-simplices (Nielsen-Ninomiya doubling, missing 5D APS inflow, and bare kappa_4 -> kappa_4^c CC fine-tuning vs EW +54.67 dex / QCD +43.80 dex transitions).",
+      "primary_references": [
+        "arXiv:2604.05641v1",
+        "arXiv:2408.07808v3",
+        "arXiv:1905.08669v1",
+        "arXiv:2301.06068v1",
+        "arXiv:2002.01693v1",
+        "arXiv:0807.4481v2",
+        "arXiv:hep-th/0505113v2",
+        "arXiv:gr-qc/0403053v4"
+      ],
+      "benchmark_targets": {
+        "cdt_delta0_exact": "9*(2*pi^2)^(2/3)",
+        "cdt_omega0_exact": "(3/(8*pi^2))^(1/4)",
+        "cdt_eh_s4_prefactor_exact": "sqrt(6)/(12*Lambda*G)",
+        "cdt_2408_eq23_const_exact": "4/sqrt(6)",
+        "cdt_spectral_dim_a": 4.02,
+        "cdt_spectral_dim_b": 119.0,
+        "cdt_spectral_dim_c": 54.0,
+        "cdt_spectral_dim_uv_published": 1.80,
+        "cdt_spectral_dim_uv_err": 0.25,
+        "cdt_2408_beta_over_4nu_blob": 0.23,
+        "cdt_2408_alpha_over_4nu_blob": 1.00,
+        "cdt_2408_delta_blob": 0.54,
+        "cdt_2408_delta_blob_err": 0.04,
+        "cdt_2408_uv_bound_delta_min": 0.5,
+        "cdt_2408_uv_bound_beta_over_4nu_max": 0.25,
+        "w34b_boost_tradeoff_rhs_exact": "50/7",
+        "w34b_boost_tradeoff_eps_coeff_exact": "137/252",
+        "ew_tree_latent_heat_dex": 54.67,
+        "qcd_bag_latent_heat_dex": 43.80
+      }
+    },
+    "P2_causal_lorentzian_eprl_spinfoams_toller_flatness_and_propagator": {
+      "description": "High-precision implementation and verification of Bianchi-Chen-Gamonal (2601.23162v1) Toller T-matrix decomposition T^(+) + T^(-) = D, Toller pole cancellation at i*rho in {-j,...,j}, Barrett-Crane/Livine-Oriti limit, 1024-configuration wedge decomposition (16 causal + 16 co-causal + 992 non-causal) and single-exponential exp(+i S_Regge/hbar) causal selection on explicit Lorentzian 4-simplices; quantitative audit of the spinfoam flatness problem (2110.10670, 2004.12911, 2611.25033, 2611.25031, 2609.37179), Lorentzian graviton propagator (1109.6538, 0905.4082) and radiative melon corrections/refinement (1310.2174, 1302.1781, 2602.18665), discrete area gap vs local boost invariance (gr-qc/0205108, gr-qc/0403053, W34-B), 48-Weyl chiral SM fermion doubling (1012.4719, 1507.01232), and Planckian area gap vs Lambda_obs ~ 10^-122.",
+      "primary_references": [
+        "arXiv:2601.23162v1",
+        "arXiv:2611.25033v1",
+        "arXiv:2611.25031v1",
+        "arXiv:2607.22412v3",
+        "arXiv:2602.18665v1",
+        "arXiv:2609.37179v2",
+        "arXiv:2110.10670v1",
+        "arXiv:2004.12911v3",
+        "arXiv:1109.6538v2",
+        "arXiv:1310.2174v1",
+        "arXiv:1302.1781v2",
+        "arXiv:0905.4082v1",
+        "arXiv:1012.4719v2",
+        "arXiv:1507.01232v1",
+        "arXiv:gr-qc/0205108v1"
+      ],
+      "benchmark_targets": {
+        "simplex_total_wedge_configs": 1024,
+        "simplex_causal_configs": 16,
+        "simplex_cocausal_configs": 16,
+        "simplex_noncausal_configs": 992,
+        "simplex_causal_0_5_count": 1,
+        "simplex_causal_1_4_count": 5,
+        "simplex_causal_2_3_count": 10,
+        "toller_identity_max_abs_err": 1e-65,
+        "toller_pole_cancellation_max_abs_err": 1e-60,
+        "flatness_2110_gamma01_Re_a2": -0.00016,
+        "flatness_2110_gamma01_Im_a2": -0.00083,
+        "melon_1302_deg_rank_drop": -8,
+        "melon_1302_deg_power_enhancement": 1,
+        "lqg_area_gap_coeff_exact": "4*sqrt(3)*pi*gamma",
+        "lambda_obs_planck_units_log10": -121.54
+      }
+    },
+    "P3_unified_discrete_4d_qg_vs_w35c2_48weyl_uv_host_gate": {
+      "description": "Quantitative scoring of 4D CDT and Causal Lorentzian EPRL Spinfoams against W35-C2's four 48-Weyl UV-host criteria: (C1) propagating ghost-free 4D spin-2 graviton, (C2) continuum Lorentzian unitarity/causality and boost/diffeo invariance, (C3) anomaly-free 48-Weyl chiral SM without doublers/mirrors, and (C4) controlled EW/QCD cosmological constant.",
+      "w35c2_criteria": [
+        "C1_propagating_ghost_free_4d_spin2_graviton",
+        "C2_continuum_lorentzian_unitarity_causality_boost_invariance",
+        "C3_anomaly_free_48_weyl_chiral_sm_without_doublers",
+        "C4_controlled_ew_qcd_cosmological_constant"
+      ],
+      "sm48_constants": {
+        "N_S": 4,
+        "N_W": 48,
+        "N_V": 12,
+        "c_weyl_exact": "73/30",
+        "a_euler_exact": "253/90",
+        "str_a0_exact": -68,
+        "ew_tree_overshoot_dex": 54.67,
+        "qcd_bag_overshoot_dex": 43.80
+      }
+    },
+    "P4_wave25_link1_floor_crosscheck_and_lean": {
+      "description": "Live SHA-256 and exact Fraction replay of all 5 pinned audited Wave 25 files on origin/main (1dcaa9a6), AST-verified zero-local-import cross-checker, and Pure-Init Lean 4.36.0 formal certificate.",
+      "pinned_wave25_files": {
+        "A5_c3": {
+          "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c3_results.json",
+          "sha256": "2c3f875112d208220f1e763fd3c1e0110de9a286fbcbf6b2a173c14491eadbc3"
+        },
+        "A5_c4": {
+          "path": "exploratory/wave25_A5_common_cross_channel_cert/results/c4_results.json",
+          "sha256": "6c847050f31a48aa1cf0b18830fbc4522530735068a76f4e8b106876b7e58cf0"
+        },
+        "A1c_e3": {
+          "path": "exploratory/wave25_A1c_wgc_matrix_cert/results/e3_sm_rn_wgc_and_ir.json",
+          "sha256": "c3d650645476f237224e946037b8fd62ca25d81ea76e8fd5c003f7fa9811b4c8"
+        },
+        "A2d_s4": {
+          "path": "exploratory/wave25_A2d_hh_flatspace_b4_corridor/results/stage_S4_ir_corridor.json",
+          "sha256": "bd97406d788341ac1cb921fb5b714c0d207d45da293df391a00142000ceab578"
+        },
+        "A3g_g2": {
+          "path": "exploratory/wave25_A3g_hpsi_allspin_bmax_corridor/results/g2_bmax_corridor.json",
+          "sha256": "8623c833fa5a54e06b9baf0625c7c1a5c19bbf60ad150b968500546136e2718e"
+        }
+      }
+    }
+  }
+}
