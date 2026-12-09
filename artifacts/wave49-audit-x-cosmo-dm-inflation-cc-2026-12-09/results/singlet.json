@@ -1,0 +1,206 @@
+{
+ "A9": {
+  "Gamma_S_GeV": 39788.73577297384,
+  "T_c_GeV": 972850770.5541282,
+  "T_reh_GeV": 168288862346.25107,
+  "architectures_note": "the S sector (M_S = 1e7 GeV, Delta lambda_H = 0.05, lambda_HS = sqrt(4 lambda_S Delta lambda_H)) is identical in C1a_N1 and C1a_N2, so T_c, T_reh and Gamma_S coincide",
+  "cond1_potential_exactly_Z2": true,
+  "cond2_w48_M1_does_not_examine_Z2_walls": true,
+  "cond3_Tc_below_Treh_at_lambda_S_5e-7": {
+   "C1a_N1": true,
+   "C1a_N2": true
+  },
+  "fires": true,
+  "tau_S_s": 1.654267078641601e-29
+ },
+ "diagnostics": {
+  "T_c_at_lambda_S_0p04_GeV": 44804666.27990852,
+  "T_reh_vs_g_star_at_5e-7_GeV": {
+   "106.75": 168288862346.25107,
+   "170.75": 149643262270.9576,
+   "175.75": 148567396233.73334
+  },
+  "caveats": [
+   "perturbative-reheating formula as frozen; preheating of the large-amplitude S condensate is not modelled",
+   "g_* = 106.75 frozen; W48's own table gives 170.75-175.75 at 1e10-1e13 GeV, lowering T_reh by about 11 percent",
+   "Gamma_S > H(T_reh) by construction (H = Gamma at T_reh)"
+  ],
+  "thermal_mass_derivation": "Pi_S = T^2 (lambda_S / 4 + lambda_HS / 6): 3 lambda_S <S^2>_T = lambda_S T^2 / 4 and (lambda_HS / 2) sum_{i=1..4} <phi_i^2>_T = lambda_HS T^2 / 6 with <phi^2>_T = T^2 / 12"
+ },
+ "exact_rational_gamma_identity": {
+  "1/2000000": {
+   "equal": true,
+   "lhs": "125000",
+   "rhs": "125000"
+  },
+  "1/25": {
+   "equal": true,
+   "lhs": "125000",
+   "rhs": "125000"
+  }
+ },
+ "inputs": {
+  "M_P_GeV": 2.43536e+18,
+  "M_S_GeV": 10000000.0,
+  "delta_lambda_H": 0.05,
+  "g_star": 106.75,
+  "hbar_GeV_s": 6.582119569e-25
+ },
+ "points": {
+  "0.04": {
+   "Gamma_S_closed_form_GeV": 39788.735772973836,
+   "Gamma_S_goldstone_GeV": 39788.73577297384,
+   "Gamma_rel_diff": 2.220446049250313e-16,
+   "H_at_T_reh_over_Gamma_S": 0.9999999999999997,
+   "T_c_GeV": 44804666.27990852,
+   "T_c_below_T_reh": true,
+   "T_reh_GeV": 168288862346.25107,
+   "T_reh_over_T_c": 3756.056596759338,
+   "lambda_HS": 0.08944271909999159,
+   "lambda_S": 0.04,
+   "tau_S_s": 1.654267078641601e-29,
+   "tau_below_bbn_0p1s": true,
+   "thermal_mass_coeff_Pi_over_T2": 0.024907119849998598,
+   "v_S_GeV": 35355339.05932738
+  },
+  "5e-07": {
+   "Gamma_S_closed_form_GeV": 39788.735772973836,
+   "Gamma_S_goldstone_GeV": 39788.73577297384,
+   "Gamma_rel_diff": 2.220446049250313e-16,
+   "H_at_T_reh_over_Gamma_S": 0.9999999999999997,
+   "T_c_GeV": 972850770.5541282,
+   "T_c_below_T_reh": true,
+   "T_reh_GeV": 168288862346.25107,
+   "T_reh_over_T_c": 172.9852793870894,
+   "lambda_HS": 0.00031622776601683794,
+   "lambda_S": 5e-07,
+   "tau_S_s": 1.654267078641601e-29,
+   "tau_below_bbn_0p1s": true,
+   "thermal_mass_coeff_Pi_over_T2": 5.2829627669472995e-05,
+   "v_S_GeV": 10000000000.0
+  }
+ },
+ "potential_scan": {
+  "S_odd_term_found": false,
+  "exactly_Z2_symmetric": true,
+  "files": {
+   "W47 pillar_c1.py": {
+    "S_odd_candidate_lines": [],
+    "potential_lines": {
+     "lHS0 = math\\.sqrt\\(4\\.0 \\* lS0 \\* dlam\\)": [
+      155,
+      675
+     ],
+     "y_cur\\[8\\] = lS0": [
+      158
+     ]
+    }
+   },
+   "W47 rge_core.py": {
+    "S_odd_candidate_lines": [],
+    "potential_lines": {
+     "for V = lH \\|H\\|\\^4 \\+ \\(1/2\\) lHS \\|H\\|\\^2 S\\^2 \\+ \\(1/4\\) lS S\\^4": [
+      183
+     ]
+    }
+   },
+   "W48 cosmo_rge.py": {
+    "S_odd_candidate_lines": [],
+    "potential_lines": {
+     "y_cur\\[6\\] \\+= dlam": [
+      541
+     ],
+     "y_cur\\[7\\] = math\\.sqrt\\(4\\.0 \\* lS0 \\* dlam\\)": [
+      542
+     ],
+     "y_cur\\[8\\] = lS0": [
+      543
+     ]
+    }
+   },
+   "W48 pillar_m2.py": {
+    "S_odd_candidate_lines": [],
+    "potential_lines": {
+     "v_j = 0\\.25 \\* \\(lH \\* h \\*\\* 4 \\+ lHS \\* h \\* h \\* s \\* s \\+ lS \\* s \\*\\* 4\\)": [
+      123
+     ],
+     "v_j = 0\\.25 \\* \\(lH \\* h2 \\* h2 \\+ lHS \\* h2 \\* s2 \\+ lS \\* s2 \\* s2\\)": [
+      237
+     ]
+    }
+   }
+  },
+  "note": "only even powers of S enter V and the RGE state (lambda_H, lambda_HS, lambda_S); W48 and W47 add no S-odd coupling"
+ },
+ "probe": "P2d_singlet_lifetime_and_z2",
+ "w48_comparison": {
+  "Gamma_S_rel_diff": 3.177248118013676e-05,
+  "tau_S_rel_diff": 0.00016147439032709876,
+  "w48_printed_Gamma_S_GeV": 39790.0,
+  "w48_printed_tau_S_s": 1.654e-29
+ },
+ "wall_examination_scan": {
+  "files": {
+   "cosmo_rge.py": {
+    "Z2_lines": {},
+    "lines_with_both_Z2_and_wall": [],
+    "reheating_lines": {},
+    "wall_lines": []
+   },
+   "pillar_m1.py": {
+    "Z2_lines": {
+     "13": "comparison of Wave 47 VEV-bearing S(1e7) vs Z2-symmetric singlet DM.",
+     "655": "\"\"\"Dense sweep of Z2-symmetric real-singlet Boltzmann freeze-out + LZ/XENONnT + h->SS.\"\"\"",
+     "729": "# (a) If Z2-symmetric (<S>=0): overcloses massively!",
+     "743": "# Summarize surviving Z2-symmetric pure-singlet (Omega_S h^2 in [0.1176, 0.1224]) & mixed windows",
+     "767": "\"if_Z2_symmetric_thermal_omega_h2\": z2_1e7[\"omega_S_h2\"],",
+     "768": "\"if_Z2_symmetric_overcloses\": bool(z2_1e7[\"omega_S_h2\"] > OMEGA_DM_MAX),",
+     "855": "# (C) Two-component (post-inflationary N_DW=1 axion + Z2-symmetric singlet S) viable count",
+     "876": "\"two_component_axion_plus_Z2_singlet_viable_cells\": two_comp_viable_count,"
+    },
+    "lines_with_both_Z2_and_wall": [],
+    "reheating_lines": {},
+    "wall_lines": [
+     1,
+     4,
+     6,
+     105,
+     190,
+     193
+    ]
+   },
+   "pillar_m2.py": {
+    "Z2_lines": {},
+    "lines_with_both_Z2_and_wall": [],
+    "reheating_lines": {},
+    "wall_lines": [
+     802,
+     811
+    ]
+   },
+   "report.md": {
+    "Z2_lines": {
+     "61": "- At Wave 47's stabilizing scale $M_S = 10^7\\text{ GeV}$, an unbroken $\\mathbb{Z}_2$-symmetric thermal singlet overcloses dramatically ($\\Omega_S h^2 = 3.05\\tim",
+     "64": "- For completeness, a light $\\mathbb{Z}_2$-symmetric thermal singlet survives LZ 2024 spin-independent direct detection and LHC Higgs invisible decay ($\\mathrm{",
+     "78": "*Figure 1 ([PDF](figures/fig1_m1_dm_isocurvature_bbn.pdf), Arial-only). (a) Lattice-QCD axion dark-matter abundance $\\Omega_a h^2$ and CMB isocurvature bound $\\"
+    },
+    "lines_with_both_Z2_and_wall": [],
+    "reheating_lines": {
+     "164": "4. **Inflationary corridor constraint on $\\lambda_S$:** Clearing the tightened SM48 species ceiling with $\\Lambda_{\\rm uni} > \\Lambda_{\\rm sp}$ rules out pure H"
+    },
+    "wall_lines": [
+     1,
+     10,
+     33,
+     37,
+     52,
+     57,
+     158
+    ]
+   }
+  },
+  "lines_combining_Z2_and_walls": [],
+  "note": "W48's Z2 lines concern an unbroken-Z2 thermal singlet relic (<S> = 0): pillar_m1.py:729-741, report.md:61-64; its wall analysis (pillar_m1.py:190-198, report.md:37-52) is the QCD-axion N_DW catalog only; report.md:164 lists post-inflationary reheating of the singlet valley (parametric resonance, PQ restoration) as open work without mentioning S -> -S walls.",
+  "w48_examines_singlet_Z2_walls": false
+ }
+}

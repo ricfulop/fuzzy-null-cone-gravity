@@ -1,0 +1,38 @@
+{
+  "benchmark": "C1a-N1",
+  "verdict_scope": "Perturbative desert benchmark and finite EFT gate",
+  "inputs": {
+    "axion_scales_GeV": [222000000000.0, 1000000000000.0],
+    "offset_axis": [-3, -2, -1, 0, 1, 2, 3],
+    "bbn_max_s": 0.1,
+    "bbn_y_range": [1e-16, 0.3],
+    "unification_relative_tolerance": 1e-6,
+    "fixed_proton_floor_GeV": 1.11e16,
+    "species_anchor_GeV": 4.73256e16,
+    "eta_B_target": 6.12e-10,
+    "eta_B_relative_tolerance": 1e-5,
+    "delta_neff_max": 0.17,
+    "solver_relative_tolerance": 1e-5,
+    "corridor_axis_points": 30,
+    "cp_bounds": [0.01, 0.99],
+    "eft_status": "ADMISSIBLE",
+    "eft_relative_tolerance": 1e-10,
+    "eft_uv_rungs": ["M_U", "Lambda_SMG"],
+    "eft_sequential_rungs": ["S", "VL", "PQ", "Phi1", "Phi2"],
+    "eft_mechanisms": ["mech_b", "mech_c"],
+    "eft_control_names": ["g3", "coupled", "locked_pole", "missing"],
+    "required_two_loop_sectors": [
+      "gauge", "sm_yukawa", "higgs_singlet", "vectorlike_decay",
+      "phi_yukawa", "phi_quartic", "phi_cross_quartic", "pq_radial"
+    ],
+    "required_matching_channels": ["g_2", "f_2", "beta", "g_3", "c_R2F2", "c_4psi", "c_hpsi"]
+  },
+  "rules": {
+    "inner_grid": "All 125 points at each axion scale must pass. The 343-point outer map is reported in full.",
+    "rge_coverage": "Every required sector needs a nontrivial independent two-loop coefficient check and complete operator coverage. A gauge two-loop run cannot certify a scalar or Yukawa sector.",
+    "d2": "Radau and LSODA at the same tuned phase must independently recover the baryon target and agree on dark radiation. A complete corridor grid and at least one viable row are required.",
+    "d3": "Strict actual-mass decoupling and strict zero gravitational slots. Live AMD-01 dual-unit agreement and four live negative controls are required. A subset of matched operator channels is partial.",
+    "secondary": "Lifted N2, extra KSVZ matter, and the outer input box are diagnostics. No N2 quantity enters the N1 decision.",
+    "missing": "Missing, duplicated, nonfinite, or invalid required evidence cannot yield a full result."
+  }
+}

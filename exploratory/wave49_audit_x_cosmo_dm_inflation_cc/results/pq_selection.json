@@ -1,0 +1,2402 @@
+{
+ "A6": {
+  "fires": true,
+  "fires_any_consistent_chirality_reading": false,
+  "fires_w48_chirality": true,
+  "i_row_mismatch": false,
+  "ii_fires_any_consistent_chirality_reading": false,
+  "ii_fires_w48_chirality": true,
+  "ii_w48_chirality_forbidden_ops": {
+   "PQ_A_KSVZ_1D_left": [],
+   "PQ_E_KSVZ_Q1_minus_D1": [
+    "Q1 dc Hc",
+    "Q1 uc H"
+   ]
+  },
+  "iii_fires_any_consistent_chirality_reading": false,
+  "iii_fires_w48_chirality": false,
+  "iii_w48_chirality_multiplets_without_path": {
+   "PQ_A_KSVZ_1D_left": [],
+   "PQ_E_KSVZ_Q1_minus_D1": []
+  },
+  "iv_baryon_violating_ops_by_row": {
+   "PQ_A_KSVZ_1D_left": [],
+   "PQ_B_KSVZ_2D_sym": [],
+   "PQ_C_KSVZ_1Q": [],
+   "PQ_D_KSVZ_all_2Q2D": [],
+   "PQ_E_KSVZ_Q1_minus_D1": [],
+   "PQ_F_DFSZ_I_SM": [],
+   "PQ_G_DFSZ_II_SM": [],
+   "PQ_H_DFSZ_cubic_SM": []
+  },
+  "iv_fires": false,
+  "primary_reading": "w48_chirality (W48 specifies chirality for both N_DW = 1 rows)"
+ },
+ "F2_inputs": {
+  "ndw1_rows_where_all_w48_width_ops_allowed_w48_chirality": [
+   "PQ_A_KSVZ_1D_left"
+  ],
+  "ndw1_rows_with_all_paths_and_no_B_violation_w48_chirality": [
+   "PQ_A_KSVZ_1D_left",
+   "PQ_E_KSVZ_Q1_minus_D1"
+  ]
+ },
+ "axion_quality_diagnostic": [
+  {
+   "f_a_GeV": 86800000000.0,
+   "n_min": 12,
+   "n_min_alt_convention_phi_eq_fa_no_hc": 12,
+   "theta_bar_at_n_min": 1.69697e-12,
+   "theta_bar_at_n_min_minus_1": 6.17228e-05
+  },
+  {
+   "f_a_GeV": 123000000000.0,
+   "n_min": 13,
+   "n_min_alt_convention_phi_eq_fa_no_hc": 13,
+   "theta_bar_at_n_min": 4.30417e-18,
+   "theta_bar_at_n_min_minus_1": 1.1125e-10
+  },
+  {
+   "f_a_GeV": 222000000000.0,
+   "n_min": 13,
+   "n_min_alt_convention_phi_eq_fa_no_hc": 13,
+   "theta_bar_at_n_min": 9.28349e-15,
+   "theta_bar_at_n_min_minus_1": 1.32946e-07
+  },
+  {
+   "f_a_GeV": 1000000000000.0,
+   "n_min": 14,
+   "n_min_alt_convention_phi_eq_fa_no_hc": 14,
+   "theta_bar_at_n_min": 9.12492e-13,
+   "theta_bar_at_n_min_minus_1": 2.91825e-06
+  }
+ ],
+ "conventions": {
+  "axion_quality": "theta_bar = 2 g n (f_a/sqrt2)^n sin(delta) / (M_P^(n-4) chi_0), g = 1, sin(delta) = 1, M_P = 2.43536e18 GeV, chi_0 = (0.0756 GeV)^4; n_min = least n >= 5 with theta_bar < 1e-10",
+  "decay_path_rule": "VL multiplet decays iff its component in the graph of PQ-allowed bilinears contains an SM fermion",
+  "non_listed_fields": "PQ-neutral, as W48 states (pillar_m1.py:118, 127)",
+  "operators": "psi psi (dim 3) and psi psi S (dim 4), S in {H, H*, Phi, Phi*} (+H_u, H_d for DFSZ)",
+  "two_N": "sum_Weyl q 2T(SU3) dim(SU2); E = sum_Weyl q sum_components dim(SU3) Q_em^2; N_DW = |2N|",
+  "weyl_map": {
+   "Dk dc": "(Dkbar_L d_R)^dag mass mixing",
+   "Qk dc Hc": "(Qkbar_L H d_R)^dag",
+   "Qk uc H": "(Qkbar_L Htilde u_R)^dag",
+   "Xk Xkc Phi(c)": "Phi-induced Dirac mass",
+   "q Dkc Hc": "(qbar_L H Dk_R)^dag",
+   "q Qkc": "(qbar_L Qk_R)^dag mass mixing"
+  }
+ },
+ "ndw1_chirality_readings": {
+  "PQ_A_KSVZ_1D_left": {
+   "exists_chirality_allowing_all_w48_ops": true,
+   "exists_chirality_with_all_paths": true,
+   "options": [
+    {
+     "all_vl_have_decay_path": true,
+     "all_w48_width_ops_allowed": false,
+     "baryon_violating_allowed_ops": [],
+     "dirac_charges": {
+      "D1": [
+       "0",
+       "-1"
+      ]
+     },
+     "is_w48_chirality": false,
+     "multiplets_without_path": [],
+     "w48_ops_forbidden": [
+      "q D1c Hc"
+     ]
+    },
+    {
+     "all_vl_have_decay_path": false,
+     "all_w48_width_ops_allowed": false,
+     "baryon_violating_allowed_ops": [],
+     "dirac_charges": {
+      "D1": [
+       "1/2",
+       "-1/2"
+      ]
+     },
+     "is_w48_chirality": false,
+     "multiplets_without_path": [
+      "D1"
+     ],
+     "w48_ops_forbidden": [
+      "q D1c Hc"
+     ]
+    },
+    {
+     "all_vl_have_decay_path": true,
+     "all_w48_width_ops_allowed": true,
+     "baryon_violating_allowed_ops": [],
+     "dirac_charges": {
+      "D1": [
+       "1",
+       "0"
+      ]
+     },
+     "is_w48_chirality": true,
+     "multiplets_without_path": [],
+     "w48_ops_forbidden": []
+    }
+   ],
+   "w48_chirality": "pillar_m1.py:118 'D_{1L} has q_PQ=+1 (D_{1R}, D_2, 2Q, SM neutral)'"
+  },
+  "PQ_E_KSVZ_Q1_minus_D1": {
+   "exists_chirality_allowing_all_w48_ops": true,
+   "exists_chirality_with_all_paths": true,
+   "options": [
+    {
+     "all_vl_have_decay_path": true,
+     "all_w48_width_ops_allowed": true,
+     "baryon_violating_allowed_ops": [],
+     "dirac_charges": {
+      "D1": [
+       "-1",
+       "0"
+      ],
+      "Q1": [
+       "0",
+       "-1"
+      ]
+     },
+     "is_w48_chirality": false,
+     "multiplets_without_path": [],
+     "w48_ops_forbidden": []
+    },
+    {
+     "all_vl_have_decay_path": false,
+     "all_w48_width_ops_allowed": false,
+     "baryon_violating_allowed_ops": [],
+     "dirac_charges": {
+      "D1": [
+       "-1/2",
+       "1/2"
+      ],
+      "Q1": [
+       "0",
+       "-1"
+      ]
+     },
+     "is_w48_chirality": false,
+     "multiplets_without_path": [
+      "D1"
+     ],
+     "w48_ops_forbidden": [
+      "q D1c Hc"
+     ]
+    },
+    {
+     "all_vl_have_decay_path": true,
+     "all_w48_width_ops_allowed": false,
+     "baryon_violating_allowed_ops": [],
+     "dirac_charges": {
+      "D1": [
+       "0",
+       "1"
+      ],
+      "Q1": [
+       "0",
+       "-1"
+      ]
+     },
+     "is_w48_chirality": false,
+     "multiplets_without_path": [],
+     "w48_ops_forbidden": [
+      "q D1c Hc"
+     ]
+    },
+    {
+     "all_vl_have_decay_path": false,
+     "all_w48_width_ops_allowed": false,
+     "baryon_violating_allowed_ops": [],
+     "dirac_charges": {
+      "D1": [
+       "-1",
+       "0"
+      ],
+      "Q1": [
+       "1/2",
+       "-1/2"
+      ]
+     },
+     "is_w48_chirality": false,
+     "multiplets_without_path": [
+      "Q1"
+     ],
+     "w48_ops_forbidden": [
+      "Q1 dc Hc",
+      "Q1 uc H"
+     ]
+    },
+    {
+     "all_vl_have_decay_path": false,
+     "all_w48_width_ops_allowed": false,
+     "baryon_violating_allowed_ops": [],
+     "dirac_charges": {
+      "D1": [
+       "-1/2",
+       "1/2"
+      ],
+      "Q1": [
+       "1/2",
+       "-1/2"
+      ]
+     },
+     "is_w48_chirality": false,
+     "multiplets_without_path": [
+      "Q1",
+      "D1"
+     ],
+     "w48_ops_forbidden": [
+      "Q1 dc Hc",
+      "Q1 uc H",
+      "q D1c Hc"
+     ]
+    },
+    {
+     "all_vl_have_decay_path": false,
+     "all_w48_width_ops_allowed": false,
+     "baryon_violating_allowed_ops": [],
+     "dirac_charges": {
+      "D1": [
+       "0",
+       "1"
+      ],
+      "Q1": [
+       "1/2",
+       "-1/2"
+      ]
+     },
+     "is_w48_chirality": false,
+     "multiplets_without_path": [
+      "Q1"
+     ],
+     "w48_ops_forbidden": [
+      "Q1 dc Hc",
+      "Q1 uc H",
+      "q D1c Hc"
+     ]
+    },
+    {
+     "all_vl_have_decay_path": true,
+     "all_w48_width_ops_allowed": false,
+     "baryon_violating_allowed_ops": [],
+     "dirac_charges": {
+      "D1": [
+       "-1",
+       "0"
+      ],
+      "Q1": [
+       "1",
+       "0"
+      ]
+     },
+     "is_w48_chirality": true,
+     "multiplets_without_path": [],
+     "w48_ops_forbidden": [
+      "Q1 dc Hc",
+      "Q1 uc H"
+     ]
+    },
+    {
+     "all_vl_have_decay_path": false,
+     "all_w48_width_ops_allowed": false,
+     "baryon_violating_allowed_ops": [],
+     "dirac_charges": {
+      "D1": [
+       "-1/2",
+       "1/2"
+      ],
+      "Q1": [
+       "1",
+       "0"
+      ]
+     },
+     "is_w48_chirality": false,
+     "multiplets_without_path": [
+      "D1"
+     ],
+     "w48_ops_forbidden": [
+      "Q1 dc Hc",
+      "Q1 uc H",
+      "q D1c Hc"
+     ]
+    },
+    {
+     "all_vl_have_decay_path": true,
+     "all_w48_width_ops_allowed": false,
+     "baryon_violating_allowed_ops": [],
+     "dirac_charges": {
+      "D1": [
+       "0",
+       "1"
+      ],
+      "Q1": [
+       "1",
+       "0"
+      ]
+     },
+     "is_w48_chirality": false,
+     "multiplets_without_path": [],
+     "w48_ops_forbidden": [
+      "Q1 dc Hc",
+      "Q1 uc H",
+      "q D1c Hc"
+     ]
+    }
+   ],
+   "w48_chirality": "pillar_m1.py:127 'Q_{1L} +1, D_{1L} -1 (right-handed neutral)'"
+  }
+ },
+ "probe": "P2a_pq_anomaly_and_selection_rules",
+ "rows": [
+  {
+   "anomalies_independent_of_chirality_split": true,
+   "chirality": "w48_specified",
+   "id": "PQ_A_KSVZ_1D_left",
+   "match": true,
+   "phi_mass_terms": {
+    "D1": "Phic"
+   },
+   "selection_w48_or_left_reading": {
+    "all_vl_have_decay_path": true,
+    "all_w48_width_ops_allowed": true,
+    "allowed_ops_with_vl": [
+     {
+      "dim": 3,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "q Q1c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "q Q2c"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "q D1c Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "q D2c Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "uc Q1 H"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "uc Q2 H"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "dc Q1 Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "dc Q2 Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "dc D1 Phic"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "dc D2"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "Q1 Q1c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q1",
+       "Q2"
+      ],
+      "weyl": "Q1 Q2c"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1",
+       "Q1"
+      ],
+      "weyl": "Q1 D1c Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2",
+       "Q1"
+      ],
+      "weyl": "Q1 D2c Hc"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q1",
+       "Q2"
+      ],
+      "weyl": "Q1c Q2"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2",
+       "Q1"
+      ],
+      "weyl": "Q1c D2 H"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "Q2 Q2c"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1",
+       "Q2"
+      ],
+      "weyl": "Q2 D1c Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2",
+       "Q2"
+      ],
+      "weyl": "Q2 D2c Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2",
+       "Q2"
+      ],
+      "weyl": "Q2c D2 H"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "D1 D1c Phic"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1",
+       "D2"
+      ],
+      "weyl": "D1 D2c Phic"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D1",
+       "D2"
+      ],
+      "weyl": "D1c D2"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "D2 D2c"
+     }
+    ],
+    "baryon_violating_allowed_ops": [],
+    "decay": {
+     "D1": {
+      "direct_ops_with_SM": [
+       "dc D1 Phic",
+       "q D1c Hc"
+      ],
+      "ops_linking_other_VL": [
+       "D1 D2c Phic",
+       "D1c D2",
+       "Q1 D1c Hc",
+       "Q2 D1c Hc"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "q D1c Hc": true
+      }
+     },
+     "D2": {
+      "direct_ops_with_SM": [
+       "dc D2",
+       "q D2c Hc"
+      ],
+      "ops_linking_other_VL": [
+       "D1 D2c Phic",
+       "D1c D2",
+       "Q1 D2c Hc",
+       "Q1c D2 H",
+       "Q2 D2c Hc",
+       "Q2c D2 H"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "q D2c Hc": true
+      }
+     },
+     "Q1": {
+      "direct_ops_with_SM": [
+       "dc Q1 Hc",
+       "q Q1c",
+       "uc Q1 H"
+      ],
+      "ops_linking_other_VL": [
+       "Q1 D1c Hc",
+       "Q1 D2c Hc",
+       "Q1 Q2c",
+       "Q1c D2 H",
+       "Q1c Q2"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "Q1 dc Hc": true,
+       "Q1 uc H": true
+      }
+     },
+     "Q2": {
+      "direct_ops_with_SM": [
+       "dc Q2 Hc",
+       "q Q2c",
+       "uc Q2 H"
+      ],
+      "ops_linking_other_VL": [
+       "Q1 Q2c",
+       "Q1c Q2",
+       "Q2 D1c Hc",
+       "Q2 D2c Hc",
+       "Q2c D2 H"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "Q2 dc Hc": true,
+       "Q2 uc H": true
+      }
+     }
+    },
+    "n_allowed_ops_total": 29,
+    "n_gauge_invariant_ops_total": 57,
+    "pq_charges_weyl": {
+     "D1": "1"
+    },
+    "w48_ops_forbidden": []
+   },
+   "table_source": "pillar_m1.py:118 'D_{1L} has q_PQ=+1 (D_{1R}, D_2, 2Q, SM neutral)'",
+   "w48_E": "1/3",
+   "w48_E_over_N": "2/3",
+   "w48_N_DW": 1,
+   "w48_compatible_C1a_N1": true,
+   "w48_compatible_C1a_N2": true,
+   "w48_description": "1 copy D_{1L} has q_PQ=+1 (D_{1R}, D_2, 2Q, SM neutral)",
+   "w48_lines": "pillar_m1.py:117-123",
+   "w48_two_N": "1",
+   "w49_E": "1/3",
+   "w49_E_over_N": "2/3",
+   "w49_N_DW": 1,
+   "w49_two_N": "1"
+  },
+  {
+   "anomalies_independent_of_chirality_split": true,
+   "chirality": "w48_specified",
+   "id": "PQ_E_KSVZ_Q1_minus_D1",
+   "match": true,
+   "phi_mass_terms": {
+    "D1": "Phi",
+    "Q1": "Phic"
+   },
+   "selection_w48_or_left_reading": {
+    "all_vl_have_decay_path": true,
+    "all_w48_width_ops_allowed": false,
+    "allowed_ops_with_vl": [
+     {
+      "dim": 3,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "q Q1c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "q Q2c"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "q D1c Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "q D2c Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "uc Q2 H"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "dc Q2 Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "dc D1 Phi"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "dc D2"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "Q1 Q1c Phic"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q1",
+       "Q2"
+      ],
+      "weyl": "Q1 Q2c Phic"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q1",
+       "Q2"
+      ],
+      "weyl": "Q1c Q2"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2",
+       "Q1"
+      ],
+      "weyl": "Q1c D2 H"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "Q2 Q2c"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1",
+       "Q2"
+      ],
+      "weyl": "Q2 D1c Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2",
+       "Q2"
+      ],
+      "weyl": "Q2 D2c Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2",
+       "Q2"
+      ],
+      "weyl": "Q2c D2 H"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "D1 D1c Phi"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1",
+       "D2"
+      ],
+      "weyl": "D1 D2c Phi"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D1",
+       "D2"
+      ],
+      "weyl": "D1c D2"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "D2 D2c"
+     }
+    ],
+    "baryon_violating_allowed_ops": [],
+    "decay": {
+     "D1": {
+      "direct_ops_with_SM": [
+       "dc D1 Phi",
+       "q D1c Hc"
+      ],
+      "ops_linking_other_VL": [
+       "D1 D2c Phi",
+       "D1c D2",
+       "Q2 D1c Hc"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "q D1c Hc": true
+      }
+     },
+     "D2": {
+      "direct_ops_with_SM": [
+       "dc D2",
+       "q D2c Hc"
+      ],
+      "ops_linking_other_VL": [
+       "D1 D2c Phi",
+       "D1c D2",
+       "Q1c D2 H",
+       "Q2 D2c Hc",
+       "Q2c D2 H"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "q D2c Hc": true
+      }
+     },
+     "Q1": {
+      "direct_ops_with_SM": [
+       "q Q1c"
+      ],
+      "ops_linking_other_VL": [
+       "Q1 Q2c Phic",
+       "Q1c D2 H",
+       "Q1c Q2"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "Q1 dc Hc": false,
+       "Q1 uc H": false
+      }
+     },
+     "Q2": {
+      "direct_ops_with_SM": [
+       "dc Q2 Hc",
+       "q Q2c",
+       "uc Q2 H"
+      ],
+      "ops_linking_other_VL": [
+       "Q1 Q2c Phic",
+       "Q1c Q2",
+       "Q2 D1c Hc",
+       "Q2 D2c Hc",
+       "Q2c D2 H"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "Q2 dc Hc": true,
+       "Q2 uc H": true
+      }
+     }
+    },
+    "n_allowed_ops_total": 25,
+    "n_gauge_invariant_ops_total": 57,
+    "pq_charges_weyl": {
+     "D1": "-1",
+     "Q1": "1"
+    },
+    "w48_ops_forbidden": [
+     "Q1 dc Hc",
+     "Q1 uc H"
+    ]
+   },
+   "table_source": "pillar_m1.py:127 'Q_{1L} +1, D_{1L} -1 (right-handed neutral)'",
+   "w48_E": "4/3",
+   "w48_E_over_N": "8/3",
+   "w48_N_DW": 1,
+   "w48_compatible_C1a_N1": true,
+   "w48_compatible_C1a_N2": true,
+   "w48_description": "Q_{1L} has q_PQ=+1, D_{1L} has q_PQ=-1 (right-handed neutral)",
+   "w48_lines": "pillar_m1.py:126-132",
+   "w48_two_N": "1",
+   "w49_E": "4/3",
+   "w49_E_over_N": "8/3",
+   "w49_N_DW": 1,
+   "w49_two_N": "1"
+  },
+  {
+   "anomalies_independent_of_chirality_split": true,
+   "chirality": "unspecified_left_reading",
+   "id": "PQ_B_KSVZ_2D_sym",
+   "match": true,
+   "phi_mass_terms": {
+    "D1": "Phic",
+    "D2": "Phic"
+   },
+   "selection_w48_or_left_reading": {
+    "all_vl_have_decay_path": true,
+    "all_w48_width_ops_allowed": true,
+    "allowed_ops_with_vl": [
+     {
+      "dim": 3,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "q Q1c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "q Q2c"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "q D1c Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "q D2c Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "uc Q1 H"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "uc Q2 H"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "dc Q1 Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "dc Q2 Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "dc D1 Phic"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "dc D2 Phic"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "Q1 Q1c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q1",
+       "Q2"
+      ],
+      "weyl": "Q1 Q2c"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1",
+       "Q1"
+      ],
+      "weyl": "Q1 D1c Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2",
+       "Q1"
+      ],
+      "weyl": "Q1 D2c Hc"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q1",
+       "Q2"
+      ],
+      "weyl": "Q1c Q2"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "Q2 Q2c"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1",
+       "Q2"
+      ],
+      "weyl": "Q2 D1c Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2",
+       "Q2"
+      ],
+      "weyl": "Q2 D2c Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "D1 D1c Phic"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1",
+       "D2"
+      ],
+      "weyl": "D1 D2c Phic"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1",
+       "D2"
+      ],
+      "weyl": "D1c D2 Phic"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "D2 D2c Phic"
+     }
+    ],
+    "baryon_violating_allowed_ops": [],
+    "decay": {
+     "D1": {
+      "direct_ops_with_SM": [
+       "dc D1 Phic",
+       "q D1c Hc"
+      ],
+      "ops_linking_other_VL": [
+       "D1 D2c Phic",
+       "D1c D2 Phic",
+       "Q1 D1c Hc",
+       "Q2 D1c Hc"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "q D1c Hc": true
+      }
+     },
+     "D2": {
+      "direct_ops_with_SM": [
+       "dc D2 Phic",
+       "q D2c Hc"
+      ],
+      "ops_linking_other_VL": [
+       "D1 D2c Phic",
+       "D1c D2 Phic",
+       "Q1 D2c Hc",
+       "Q2 D2c Hc"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "q D2c Hc": true
+      }
+     },
+     "Q1": {
+      "direct_ops_with_SM": [
+       "dc Q1 Hc",
+       "q Q1c",
+       "uc Q1 H"
+      ],
+      "ops_linking_other_VL": [
+       "Q1 D1c Hc",
+       "Q1 D2c Hc",
+       "Q1 Q2c",
+       "Q1c Q2"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "Q1 dc Hc": true,
+       "Q1 uc H": true
+      }
+     },
+     "Q2": {
+      "direct_ops_with_SM": [
+       "dc Q2 Hc",
+       "q Q2c",
+       "uc Q2 H"
+      ],
+      "ops_linking_other_VL": [
+       "Q1 Q2c",
+       "Q1c Q2",
+       "Q2 D1c Hc",
+       "Q2 D2c Hc"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "Q2 dc Hc": true,
+       "Q2 uc H": true
+      }
+     }
+    },
+    "n_allowed_ops_total": 27,
+    "n_gauge_invariant_ops_total": 57,
+    "pq_charges_weyl": {
+     "D1": "1",
+     "D2": "1"
+    },
+    "w48_ops_forbidden": []
+   },
+   "table_source": "pillar_m1.py:136",
+   "w48_E": "2/3",
+   "w48_E_over_N": "2/3",
+   "w48_N_DW": 2,
+   "w48_compatible_C1a_N1": true,
+   "w48_compatible_C1a_N2": true,
+   "w48_description": "Both D_1, D_2 have q_PQ=+1 (2Q and SM neutral)",
+   "w48_lines": "pillar_m1.py:135-141",
+   "w48_two_N": "2",
+   "w49_E": "2/3",
+   "w49_E_over_N": "2/3",
+   "w49_N_DW": 2,
+   "w49_two_N": "2"
+  },
+  {
+   "anomalies_independent_of_chirality_split": true,
+   "chirality": "unspecified_left_reading",
+   "id": "PQ_C_KSVZ_1Q",
+   "match": true,
+   "phi_mass_terms": {
+    "Q1": "Phic"
+   },
+   "selection_w48_or_left_reading": {
+    "all_vl_have_decay_path": true,
+    "all_w48_width_ops_allowed": false,
+    "allowed_ops_with_vl": [
+     {
+      "dim": 3,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "q Q1c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "q Q2c"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "q D1c Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "q D2c Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "uc Q2 H"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "dc Q2 Hc"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "dc D1"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "dc D2"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "Q1 Q1c Phic"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q1",
+       "Q2"
+      ],
+      "weyl": "Q1 Q2c Phic"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q1",
+       "Q2"
+      ],
+      "weyl": "Q1c Q2"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1",
+       "Q1"
+      ],
+      "weyl": "Q1c D1 H"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2",
+       "Q1"
+      ],
+      "weyl": "Q1c D2 H"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "Q2 Q2c"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1",
+       "Q2"
+      ],
+      "weyl": "Q2 D1c Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2",
+       "Q2"
+      ],
+      "weyl": "Q2 D2c Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1",
+       "Q2"
+      ],
+      "weyl": "Q2c D1 H"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2",
+       "Q2"
+      ],
+      "weyl": "Q2c D2 H"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "D1 D1c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D1",
+       "D2"
+      ],
+      "weyl": "D1 D2c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D1",
+       "D2"
+      ],
+      "weyl": "D1c D2"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "D2 D2c"
+     }
+    ],
+    "baryon_violating_allowed_ops": [],
+    "decay": {
+     "D1": {
+      "direct_ops_with_SM": [
+       "dc D1",
+       "q D1c Hc"
+      ],
+      "ops_linking_other_VL": [
+       "D1 D2c",
+       "D1c D2",
+       "Q1c D1 H",
+       "Q2 D1c Hc",
+       "Q2c D1 H"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "q D1c Hc": true
+      }
+     },
+     "D2": {
+      "direct_ops_with_SM": [
+       "dc D2",
+       "q D2c Hc"
+      ],
+      "ops_linking_other_VL": [
+       "D1 D2c",
+       "D1c D2",
+       "Q1c D2 H",
+       "Q2 D2c Hc",
+       "Q2c D2 H"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "q D2c Hc": true
+      }
+     },
+     "Q1": {
+      "direct_ops_with_SM": [
+       "q Q1c"
+      ],
+      "ops_linking_other_VL": [
+       "Q1 Q2c Phic",
+       "Q1c D1 H",
+       "Q1c D2 H",
+       "Q1c Q2"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "Q1 dc Hc": false,
+       "Q1 uc H": false
+      }
+     },
+     "Q2": {
+      "direct_ops_with_SM": [
+       "dc Q2 Hc",
+       "q Q2c",
+       "uc Q2 H"
+      ],
+      "ops_linking_other_VL": [
+       "Q1 Q2c Phic",
+       "Q1c Q2",
+       "Q2 D1c Hc",
+       "Q2 D2c Hc",
+       "Q2c D1 H",
+       "Q2c D2 H"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "Q2 dc Hc": true,
+       "Q2 uc H": true
+      }
+     }
+    },
+    "n_allowed_ops_total": 27,
+    "n_gauge_invariant_ops_total": 57,
+    "pq_charges_weyl": {
+     "Q1": "1"
+    },
+    "w48_ops_forbidden": [
+     "Q1 dc Hc",
+     "Q1 uc H"
+    ]
+   },
+   "table_source": "pillar_m1.py:145",
+   "w48_E": "5/3",
+   "w48_E_over_N": "5/3",
+   "w48_N_DW": 2,
+   "w48_compatible_C1a_N1": true,
+   "w48_compatible_C1a_N2": true,
+   "w48_description": "1 copy Q_1=(3,2,1/6) has q_PQ=+1",
+   "w48_lines": "pillar_m1.py:144-150",
+   "w48_two_N": "2",
+   "w49_E": "5/3",
+   "w49_E_over_N": "5/3",
+   "w49_N_DW": 2,
+   "w49_two_N": "2"
+  },
+  {
+   "anomalies_independent_of_chirality_split": true,
+   "chirality": "unspecified_left_reading",
+   "id": "PQ_D_KSVZ_all_2Q2D",
+   "match": true,
+   "phi_mass_terms": {
+    "D1": "Phic",
+    "D2": "Phic",
+    "Q1": "Phic",
+    "Q2": "Phic"
+   },
+   "selection_w48_or_left_reading": {
+    "all_vl_have_decay_path": true,
+    "all_w48_width_ops_allowed": false,
+    "allowed_ops_with_vl": [
+     {
+      "dim": 3,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "q Q1c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "q Q2c"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "q D1c Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "q D2c Hc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "dc D1 Phic"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "dc D2 Phic"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "Q1 Q1c Phic"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q1",
+       "Q2"
+      ],
+      "weyl": "Q1 Q2c Phic"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q1",
+       "Q2"
+      ],
+      "weyl": "Q1c Q2 Phic"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "Q2 Q2c Phic"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "D1 D1c Phic"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1",
+       "D2"
+      ],
+      "weyl": "D1 D2c Phic"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1",
+       "D2"
+      ],
+      "weyl": "D1c D2 Phic"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "D2 D2c Phic"
+     }
+    ],
+    "baryon_violating_allowed_ops": [],
+    "decay": {
+     "D1": {
+      "direct_ops_with_SM": [
+       "dc D1 Phic",
+       "q D1c Hc"
+      ],
+      "ops_linking_other_VL": [
+       "D1 D2c Phic",
+       "D1c D2 Phic"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "q D1c Hc": true
+      }
+     },
+     "D2": {
+      "direct_ops_with_SM": [
+       "dc D2 Phic",
+       "q D2c Hc"
+      ],
+      "ops_linking_other_VL": [
+       "D1 D2c Phic",
+       "D1c D2 Phic"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "q D2c Hc": true
+      }
+     },
+     "Q1": {
+      "direct_ops_with_SM": [
+       "q Q1c"
+      ],
+      "ops_linking_other_VL": [
+       "Q1 Q2c Phic",
+       "Q1c Q2 Phic"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "Q1 dc Hc": false,
+       "Q1 uc H": false
+      }
+     },
+     "Q2": {
+      "direct_ops_with_SM": [
+       "q Q2c"
+      ],
+      "ops_linking_other_VL": [
+       "Q1 Q2c Phic",
+       "Q1c Q2 Phic"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "Q2 dc Hc": false,
+       "Q2 uc H": false
+      }
+     }
+    },
+    "n_allowed_ops_total": 19,
+    "n_gauge_invariant_ops_total": 57,
+    "pq_charges_weyl": {
+     "D1": "1",
+     "D2": "1",
+     "Q1": "1",
+     "Q2": "1"
+    },
+    "w48_ops_forbidden": [
+     "Q1 dc Hc",
+     "Q1 uc H",
+     "Q2 dc Hc",
+     "Q2 uc H"
+    ]
+   },
+   "table_source": "pillar_m1.py:154",
+   "w48_E": "4",
+   "w48_E_over_N": "4/3",
+   "w48_N_DW": 6,
+   "w48_compatible_C1a_N1": true,
+   "w48_compatible_C1a_N2": true,
+   "w48_description": "Universal q_PQ=+1 on all 2(Q+D) (6 color-triplet Dirac fermions)",
+   "w48_lines": "pillar_m1.py:153-159",
+   "w48_two_N": "6",
+   "w49_E": "4",
+   "w49_E_over_N": "4/3",
+   "w49_N_DW": 6,
+   "w49_two_N": "6"
+  },
+  {
+   "chirality": "dfsz_2hdm",
+   "dfsz_x_u_x_d": [
+    "-1",
+    "1"
+   ],
+   "id": "PQ_F_DFSZ_I_SM",
+   "match": true,
+   "selection_w48_or_left_reading": {
+    "all_vl_have_decay_path": true,
+    "all_w48_width_ops_allowed": false,
+    "allowed_ops_with_vl": [
+     {
+      "dim": 3,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "q Q1c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "q Q2c"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "uc Q1 Hu"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "uc Q2 Hu"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "dc Q1 Hdc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "dc Q2 Hdc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "dc D1 Phic"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "dc D2 Phic"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "Q1 Q1c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q1",
+       "Q2"
+      ],
+      "weyl": "Q1 Q2c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q1",
+       "Q2"
+      ],
+      "weyl": "Q1c Q2"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "Q2 Q2c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "D1 D1c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D1",
+       "D2"
+      ],
+      "weyl": "D1 D2c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D1",
+       "D2"
+      ],
+      "weyl": "D1c D2"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "D2 D2c"
+     }
+    ],
+    "baryon_violating_allowed_ops": [],
+    "decay": {
+     "D1": {
+      "direct_ops_with_SM": [
+       "dc D1 Phic"
+      ],
+      "ops_linking_other_VL": [
+       "D1 D2c",
+       "D1c D2"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "q D1c Hc": false
+      }
+     },
+     "D2": {
+      "direct_ops_with_SM": [
+       "dc D2 Phic"
+      ],
+      "ops_linking_other_VL": [
+       "D1 D2c",
+       "D1c D2"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "q D2c Hc": false
+      }
+     },
+     "Q1": {
+      "direct_ops_with_SM": [
+       "dc Q1 Hdc",
+       "q Q1c",
+       "uc Q1 Hu"
+      ],
+      "ops_linking_other_VL": [
+       "Q1 Q2c",
+       "Q1c Q2"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "Q1 dc Hc": false,
+       "Q1 uc H": false
+      }
+     },
+     "Q2": {
+      "direct_ops_with_SM": [
+       "dc Q2 Hdc",
+       "q Q2c",
+       "uc Q2 Hu"
+      ],
+      "ops_linking_other_VL": [
+       "Q1 Q2c",
+       "Q1c Q2"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "Q2 dc Hc": false,
+       "Q2 uc H": false
+      }
+     }
+    },
+    "n_allowed_ops_total": 20,
+    "n_gauge_invariant_ops_total": 75,
+    "pq_charges_weyl": {
+     "dc": "1",
+     "ec": "1",
+     "uc": "1"
+    },
+    "w48_ops_forbidden": [
+     "Q1 dc Hc",
+     "Q1 uc H",
+     "Q2 dc Hc",
+     "Q2 uc H",
+     "q D1c Hc",
+     "q D2c Hc"
+    ]
+   },
+   "table_source": "pillar_m1.py:163 (Phi_a*^2 H_u^dag H_d normalization: x_d - x_u = 2)",
+   "w48_E": "8",
+   "w48_E_over_N": "8/3",
+   "w48_N_DW": 6,
+   "w48_compatible_C1a_N1": false,
+   "w48_compatible_C1a_N2": true,
+   "w48_description": "DFSZ-I (Phi_a^2 H_u H_d, 3 SM gens, 2(Q+D) PQ-neutral)",
+   "w48_lines": "pillar_m1.py:162-168",
+   "w48_two_N": "6",
+   "w49_E": "8",
+   "w49_E_over_N": "8/3",
+   "w49_N_DW": 6,
+   "w49_two_N": "6"
+  },
+  {
+   "chirality": "dfsz_2hdm",
+   "dfsz_x_u_x_d": [
+    "-1",
+    "1"
+   ],
+   "id": "PQ_G_DFSZ_II_SM",
+   "match": true,
+   "selection_w48_or_left_reading": {
+    "all_vl_have_decay_path": true,
+    "all_w48_width_ops_allowed": false,
+    "allowed_ops_with_vl": [
+     {
+      "dim": 3,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "q Q1c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "q Q2c"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "uc Q1 Hu"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "uc Q2 Hu"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "dc Q1 Hdc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "dc Q2 Hdc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "dc D1 Phic"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "dc D2 Phic"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "Q1 Q1c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q1",
+       "Q2"
+      ],
+      "weyl": "Q1 Q2c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q1",
+       "Q2"
+      ],
+      "weyl": "Q1c Q2"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "Q2 Q2c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "D1 D1c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D1",
+       "D2"
+      ],
+      "weyl": "D1 D2c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D1",
+       "D2"
+      ],
+      "weyl": "D1c D2"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "D2 D2c"
+     }
+    ],
+    "baryon_violating_allowed_ops": [],
+    "decay": {
+     "D1": {
+      "direct_ops_with_SM": [
+       "dc D1 Phic"
+      ],
+      "ops_linking_other_VL": [
+       "D1 D2c",
+       "D1c D2"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "q D1c Hc": false
+      }
+     },
+     "D2": {
+      "direct_ops_with_SM": [
+       "dc D2 Phic"
+      ],
+      "ops_linking_other_VL": [
+       "D1 D2c",
+       "D1c D2"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "q D2c Hc": false
+      }
+     },
+     "Q1": {
+      "direct_ops_with_SM": [
+       "dc Q1 Hdc",
+       "q Q1c",
+       "uc Q1 Hu"
+      ],
+      "ops_linking_other_VL": [
+       "Q1 Q2c",
+       "Q1c Q2"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "Q1 dc Hc": false,
+       "Q1 uc H": false
+      }
+     },
+     "Q2": {
+      "direct_ops_with_SM": [
+       "dc Q2 Hdc",
+       "q Q2c",
+       "uc Q2 Hu"
+      ],
+      "ops_linking_other_VL": [
+       "Q1 Q2c",
+       "Q1c Q2"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "Q2 dc Hc": false,
+       "Q2 uc H": false
+      }
+     }
+    },
+    "n_allowed_ops_total": 20,
+    "n_gauge_invariant_ops_total": 75,
+    "pq_charges_weyl": {
+     "dc": "1",
+     "ec": "-1",
+     "uc": "1"
+    },
+    "w48_ops_forbidden": [
+     "Q1 dc Hc",
+     "Q1 uc H",
+     "Q2 dc Hc",
+     "Q2 uc H",
+     "q D1c Hc",
+     "q D2c Hc"
+    ]
+   },
+   "table_source": "pillar_m1.py:172",
+   "w48_E": "2",
+   "w48_E_over_N": "2/3",
+   "w48_N_DW": 6,
+   "w48_compatible_C1a_N1": false,
+   "w48_compatible_C1a_N2": true,
+   "w48_description": "DFSZ-II (Phi_a^2 H_u H_d, flipped lepton PQ charge)",
+   "w48_lines": "pillar_m1.py:171-177",
+   "w48_two_N": "6",
+   "w49_E": "2",
+   "w49_E_over_N": "2/3",
+   "w49_N_DW": 6,
+   "w49_two_N": "6"
+  },
+  {
+   "chirality": "dfsz_2hdm",
+   "dfsz_x_u_x_d": [
+    "0",
+    "1"
+   ],
+   "id": "PQ_H_DFSZ_cubic_SM",
+   "match": true,
+   "selection_w48_or_left_reading": {
+    "all_vl_have_decay_path": true,
+    "all_w48_width_ops_allowed": false,
+    "allowed_ops_with_vl": [
+     {
+      "dim": 3,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "q Q1c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "q Q2c"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "q D1c Huc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "q D2c Huc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "uc Q1 Hu"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "uc Q2 Hu"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "dc Q1 Hdc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "dc Q2 Hdc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "dc D1 Phic"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "dc D2 Phic"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q1"
+      ],
+      "weyl": "Q1 Q1c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q1",
+       "Q2"
+      ],
+      "weyl": "Q1 Q2c"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1",
+       "Q1"
+      ],
+      "weyl": "Q1 D1c Huc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2",
+       "Q1"
+      ],
+      "weyl": "Q1 D2c Huc"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q1",
+       "Q2"
+      ],
+      "weyl": "Q1c Q2"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1",
+       "Q1"
+      ],
+      "weyl": "Q1c D1 Hu"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2",
+       "Q1"
+      ],
+      "weyl": "Q1c D2 Hu"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "Q2"
+      ],
+      "weyl": "Q2 Q2c"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1",
+       "Q2"
+      ],
+      "weyl": "Q2 D1c Huc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2",
+       "Q2"
+      ],
+      "weyl": "Q2 D2c Huc"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D1",
+       "Q2"
+      ],
+      "weyl": "Q2c D1 Hu"
+     },
+     {
+      "dim": 4,
+      "mults": [
+       "D2",
+       "Q2"
+      ],
+      "weyl": "Q2c D2 Hu"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D1"
+      ],
+      "weyl": "D1 D1c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D1",
+       "D2"
+      ],
+      "weyl": "D1 D2c"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D1",
+       "D2"
+      ],
+      "weyl": "D1c D2"
+     },
+     {
+      "dim": 3,
+      "mults": [
+       "D2"
+      ],
+      "weyl": "D2 D2c"
+     }
+    ],
+    "baryon_violating_allowed_ops": [],
+    "decay": {
+     "D1": {
+      "direct_ops_with_SM": [
+       "dc D1 Phic",
+       "q D1c Huc"
+      ],
+      "ops_linking_other_VL": [
+       "D1 D2c",
+       "D1c D2",
+       "Q1 D1c Huc",
+       "Q1c D1 Hu",
+       "Q2 D1c Huc",
+       "Q2c D1 Hu"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "q D1c Hc": false
+      }
+     },
+     "D2": {
+      "direct_ops_with_SM": [
+       "dc D2 Phic",
+       "q D2c Huc"
+      ],
+      "ops_linking_other_VL": [
+       "D1 D2c",
+       "D1c D2",
+       "Q1 D2c Huc",
+       "Q1c D2 Hu",
+       "Q2 D2c Huc",
+       "Q2c D2 Hu"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "q D2c Hc": false
+      }
+     },
+     "Q1": {
+      "direct_ops_with_SM": [
+       "dc Q1 Hdc",
+       "q Q1c",
+       "uc Q1 Hu"
+      ],
+      "ops_linking_other_VL": [
+       "Q1 D1c Huc",
+       "Q1 D2c Huc",
+       "Q1 Q2c",
+       "Q1c D1 Hu",
+       "Q1c D2 Hu",
+       "Q1c Q2"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "Q1 dc Hc": false,
+       "Q1 uc H": false
+      }
+     },
+     "Q2": {
+      "direct_ops_with_SM": [
+       "dc Q2 Hdc",
+       "q Q2c",
+       "uc Q2 Hu"
+      ],
+      "ops_linking_other_VL": [
+       "Q1 Q2c",
+       "Q1c Q2",
+       "Q2 D1c Huc",
+       "Q2 D2c Huc",
+       "Q2c D1 Hu",
+       "Q2c D2 Hu"
+      ],
+      "renormalizable_decay_path": true,
+      "w48_width_ops": {
+       "Q2 dc Hc": false,
+       "Q2 uc H": false
+      }
+     }
+    },
+    "n_allowed_ops_total": 31,
+    "n_gauge_invariant_ops_total": 75,
+    "pq_charges_weyl": {
+     "dc": "1",
+     "ec": "1"
+    },
+    "w48_ops_forbidden": [
+     "Q1 dc Hc",
+     "Q1 uc H",
+     "Q2 dc Hc",
+     "Q2 uc H",
+     "q D1c Hc",
+     "q D2c Hc"
+    ]
+   },
+   "table_source": "pillar_m1.py:181 (Phi_a* H_u^dag H_d: x_d - x_u = 1)",
+   "w48_E": "4",
+   "w48_E_over_N": "8/3",
+   "w48_N_DW": 3,
+   "w48_compatible_C1a_N1": false,
+   "w48_compatible_C1a_N2": true,
+   "w48_description": "DFSZ cubic (Phi_a H_u H_d, 3 SM gens)",
+   "w48_lines": "pillar_m1.py:180-186",
+   "w48_two_N": "3",
+   "w49_E": "4",
+   "w49_E_over_N": "8/3",
+   "w49_N_DW": 3,
+   "w49_two_N": "3"
+  }
+ ]
+}
