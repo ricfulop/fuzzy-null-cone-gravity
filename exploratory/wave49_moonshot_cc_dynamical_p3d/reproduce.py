@@ -32,8 +32,11 @@ RESULTS = HERE / "results"
 
 # Tolerance policy (absolute tolerance on roundoff-level residuals, relative tolerance on physical numbers, a looser
 # relative-or-absolute tolerance on Nelder-Mead outputs whose path can move with last-bit differences between BLAS
-# builds).  A key is classified by the last path component.
-ROUNDOFF_KEY = re.compile(r"(residual|defect|eps_ir|unitar|rel_diff|rel_dev|rel_err|imag|herm|asym)", re.I)
+# builds).  A key is classified by the last path component.  The W4 z_init sensitivity (max_rel_E_diff_z_init_1e5,
+# about 1e-13) and the W1 margin differences against the pinned W48 values are themselves differences of two computed
+# numbers, so they take the absolute roundoff tolerance; a relative test on a 1e-13 number would compare noise with noise.
+ROUNDOFF_KEY = re.compile(r"(residual|defect|eps_ir|unitar|rel_diff|rel_dev|rel_err|rel_E_diff|margin_diff|imag|herm|asym)",
+                          re.I)
 OPTIMIZER_KEY = re.compile(r"^(delta_chi2|chi2|chi2_min|q0|Om|om|h|theta|w0|wa|best_.*)$")
 TOLERANCES = {"roundoff_abs": 1e-8, "physical_rel": 1e-6, "optimizer_rel_or_abs": 1e-4}
 W3_REPLAY_AREAS = (2 ** 7, 2 ** 8, 2 ** 9)
