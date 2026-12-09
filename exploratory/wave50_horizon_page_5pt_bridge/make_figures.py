@@ -97,19 +97,21 @@ def make_fig1_h1():
 
     # Panel c: Principal3D finite-area convergence residual & species ceiling rungs
     ax = axes[2]
-    p3d_rows = h1["principal3d_high_area"]["rows"]
-    areas = [r["A_planck"] for r in p3d_rows]
-    subdom = [r["subdominance_ratio"] for r in p3d_rows]
-    ax.plot(areas, subdom, color=GREEN, marker="o", ms=3.8, lw=1.25, label="P3D subdominance residual")
-    ax.axhline(0.01, color=VERMILION, lw=0.85, ls="--", label="1% convergence gate")
+    p3d_rows = h1["principal3d_high_area"]["control_rungs"] + h1["principal3d_high_area"]["high_area_rungs"]
+    areas = [r["area"] for r in p3d_rows]
+    sub1 = [r["single_subdominance_ratio"] for r in p3d_rows]
+    sub2 = [r["two_subdominance_ratio"] for r in p3d_rows]
+    ax.plot(areas, sub1, color=GREEN, marker="o", ms=3.5, lw=1.2, label="1-particle IR residual")
+    ax.plot(areas, sub2, color=PURPLE, marker="^", ms=3.3, lw=1.1, ls="--", label="2-particle coproduct")
+    ax.axhline(0.01, color=VERMILION, lw=0.85, ls=":", label="1% convergence gate")
     a_min_292 = h1["species_sectors"]["W_292"]["A_min_planck"]
     a_min_411 = h1["species_sectors"]["W_411"]["A_min_planck"]
     ax.axvline(a_min_292, color=ORANGE, lw=0.85, ls=":", label="A_min (W=292)")
     ax.axvline(a_min_411, color=BLUE, lw=0.85, ls="-.", label="A_min (W=411)")
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set(xlabel="Horizon area A / l_P^2", ylabel="Finite-area residual ratio", ylim=(1e-5, 0.2))
-    ax.legend(frameon=False, fontsize=5.3, loc="lower left")
+    ax.set(xlabel="Horizon area A / l_P^2", ylabel="Subdominance ratio", ylim=(1e-5, 5.0))
+    ax.legend(frameon=False, fontsize=5.1, loc="lower left")
 
     for lbl, ax_i in zip(("a", "b", "c"), axes):
         ax_i.text(-0.15, 1.03, lbl, fontweight="bold", transform=ax_i.transAxes, ha="right")
@@ -191,6 +193,9 @@ def make_fig2_h2():
             ax.plot(es, gr_m / gr_m[0], color=GRAY, lw=0.95, ls="--", label="GR tree (a=2.00)")
     ax.set_xscale("log")
     ax.set_yscale("log")
+    ax.set_xticks([15, 25, 40, 65, 100])
+    ax.set_xticklabels(["15", "25", "40", "65", "100"])
+    ax.minorticks_off()
     ax.set(xlabel="Energy E / M", ylabel="Normalized |M_5(E) / M_5(15)|")
     ax.legend(frameon=False, fontsize=5.1, loc="upper left")
 
@@ -249,7 +254,7 @@ def make_fig3_h3():
     ax.bar(xp + bw / 2, v411, width=bw, color=BLUE, label="C1a-N1 (W=411)")
     ax.set_xticks(xp)
     ax.set_xticklabels(["a_cell\n(1e4)", "A_min\n(1e5)", "S_BH\n(1e5)", "Headrm\n(100x)"], fontsize=6.2)
-    ax.set(ylabel="Dimensionless scale value")
+    ax.set(ylabel="Dimensionless scale value", ylim=(0.0, 14.5))
     ax.legend(frameon=False, fontsize=5.4, loc="upper left")
 
     # Panel c: Page-time fraction & monotonic coarse-grained GSL across evaporation
@@ -267,7 +272,7 @@ def make_fig3_h3():
     t_steps = np.array([r["step"] / 8.0 for r in traj])
     s_gen_n = np.array([r["S_gen_coarse"] / traj[0]["S_gen_coarse"] for r in traj])
     ax.plot(t_steps, s_gen_n, color=GREEN, marker="o", ms=3.0, lw=1.1, label="S_gen,coarse/S_0")
-    ax.set(xlabel="Normalized time t / t_evap", ylabel="Normalized entropy", ylim=(-0.05, 1.45))
+    ax.set(xlabel="Normalized time t / t_evap", ylabel="Normalized entropy", ylim=(-0.05, 1.85))
     ax.legend(frameon=False, fontsize=5.1, loc="upper left")
 
     for lbl, ax_i in zip(("a", "b", "c"), axes):
