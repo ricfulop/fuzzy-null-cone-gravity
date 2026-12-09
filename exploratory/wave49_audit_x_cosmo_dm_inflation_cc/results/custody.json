@@ -1,0 +1,423 @@
+{
+ "a10": {
+  "audit_clone": {
+   "clean_after": true,
+   "clean_before": true,
+   "commit": "4d4348c9099ea0f69ee87e654755492928d29268",
+   "cwd": "<clone root>",
+   "head_after_checkout": "4d4348c9099ea0f69ee87e654755492928d29268",
+   "hygiene_check": {
+    "command": "nice -n 10 python3 -B -W error exploratory/wave48_cosmo_dm_inflation_cc/hygiene.py --check",
+    "exit_code": 0,
+    "stderr_has_traceback": false,
+    "stdout_last_lines": [
+     "mirror: files=30 pdf_streams=28 findings=0",
+     "mirror_parity=True (30 files)",
+     "hygiene_clean=True"
+    ],
+    "stdout_line_count": 4,
+    "stdout_sha256_timing_stripped": "5e6c5f5ed698f43fbf860e8351707ee8aba4d06de1c5cb6793f119e001b2e3f6"
+   },
+   "lean_file_blob": "c0ae136ec960d01817281d59c582c2510ef12a54",
+   "lean_independent": {
+    "admit": 0,
+    "axiom_decls": 0,
+    "axiom_report_lines": 20,
+    "axiom_set_ok": true,
+    "compile_rc": 0,
+    "errors": 0,
+    "imports": 0,
+    "lean_version_ok": true,
+    "lemmas": 0,
+    "mutation_targets_unique": 20,
+    "mutations_rejected": 20,
+    "mutations_total": 20,
+    "native_decide": 0,
+    "sorry": 0,
+    "sorryAx_in_axiom_report": 0,
+    "sorry_raw_incl_comments": 1,
+    "theorem_names": [
+     "ksvzOneDLeftNDWOneAndEN",
+     "ksvzQ1MinusD1NDWOneAndEN",
+     "symmetricVLAndDFSZDomainWallCatastrophe",
+     "vlDecayPreservesInv1Symmetry",
+     "vlDecayGoldstoneBranchingSumRule",
+     "singletGoldstoneEquivalenceSumRule",
+     "vevSingletDecayWidthIdentity",
+     "einsteinMetricDetPositive",
+     "plateauValleyStabilityAlgebra",
+     "smallLambdaSPreservesHiggsThreshold",
+     "starobinskyAttractorObservablesBracket",
+     "higgsOnlyBreaksUnitarityBelowSpeciesCeiling",
+     "singletValleyClearsBothSpeciesCeilings",
+     "strictOnShellChhCR2ZeroMatching",
+     "sm48SupertraceM0Nonzero",
+     "c1aN1AndN2SupertraceM0Nonzero",
+     "allDesertRungsSupertraceM0StrictlyNegative",
+     "zeroingStrM0BreachesTightenedSpeciesHeadroom",
+     "c1aN2StrM2StrictlyNegativeForAllMVL",
+     "twoLoopQcdVacEnergyRgCancellation"
+    ],
+    "theorems": 20,
+    "warnings": 0
+   },
+   "mirror_diff": {
+    "command": "nice -n 10 diff -rq exploratory/wave48_cosmo_dm_inflation_cc artifacts/wave48-cosmo-dm-inflation-cc-2026-12-08",
+    "exit_code": 0,
+    "stderr_has_traceback": false,
+    "stdout_last_lines": [],
+    "stdout_line_count": 0,
+    "stdout_sha256_timing_stripped": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "pytest": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 nice -n 10 uv run --python 3.12 --no-project --isolated --with numpy==2.3.3 --with scipy==1.16.2 --with matplotlib==3.10.6 --with pyparsing==3.2.3 --with pytest pytest -W error -q -p no:cacheprovider exploratory/wave48_cosmo_dm_inflation_cc/tests",
+    "errors": 0,
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 21,
+    "skipped": 0,
+    "stderr_has_traceback": false,
+    "stdout_last_lines": [
+     ".....................                                                    [100%]",
+     "21 passed"
+    ],
+    "stdout_line_count": 2,
+    "stdout_sha256_timing_stripped": "92ce9e92dfdbb7ca5687fd6be3c8df5708b6f20033da8136a7d745e95fa343bb"
+   },
+   "reproduce_check": {
+    "command": "nice -n 10 uv run --python 3.12 --no-project --isolated --with numpy==2.3.3 --with scipy==1.16.2 --with matplotlib==3.10.6 --with pyparsing==3.2.3 python -B -W error exploratory/wave48_cosmo_dm_inflation_cc/reproduce.py --check",
+    "exit_code": 0,
+    "stderr_has_traceback": false,
+    "stdout_last_lines": [
+     "COSMO_DM_INFLATION_VIABLE_CC_OBSTRUCTED"
+    ],
+    "stdout_line_count": 1,
+    "stdout_sha256_timing_stripped": "5a503cf0b71058474dd0dcd24cf1ed7d59a57edab06a6dd777011010b6cd29bd"
+   },
+   "verify_lean_check": {
+    "command": "ELAN_OFFLINE=1 nice -n 10 python3 -B -W error exploratory/wave48_cosmo_dm_inflation_cc/verify_lean.py --check",
+    "exit_code": 0,
+    "stderr_has_traceback": false,
+    "stdout_last_lines": [
+     "Lean 4.36.0 certificate (20 theorems, 20/20 mutations killed) verified"
+    ],
+    "stdout_line_count": 1,
+    "stdout_sha256_timing_stripped": "171aa01164209b1812ad509ee1a72299d3bf570faf41728e4ceac78a233f564e"
+   }
+  },
+  "claimed": {
+   "lean_mutations": 20,
+   "lean_theorems": 20,
+   "pytest_tests": 21
+  },
+  "clone_method": "git clone --no-hardlinks --shared --no-checkout into a temporary directory outside the repository, then a detached checkout; removed afterwards",
+  "commands_source": "exploratory/wave48_cosmo_dm_inflation_cc/report.md lines 176-191 (run from the clone root, as documented)",
+  "fired": false,
+  "main_clone": {
+   "clean_after": true,
+   "clean_before": true,
+   "commit": "9a33928b676bd7ec4837b9d476d052d52b399371",
+   "cwd": "<clone root>",
+   "head_after_checkout": "9a33928b676bd7ec4837b9d476d052d52b399371",
+   "hygiene_check": {
+    "command": "nice -n 10 python3 -B -W error exploratory/wave48_cosmo_dm_inflation_cc/hygiene.py --check",
+    "exit_code": 0,
+    "stderr_has_traceback": false,
+    "stdout_last_lines": [
+     "mirror: files=30 pdf_streams=28 findings=0",
+     "mirror_parity=True (30 files)",
+     "hygiene_clean=True"
+    ],
+    "stdout_line_count": 4,
+    "stdout_sha256_timing_stripped": "5e6c5f5ed698f43fbf860e8351707ee8aba4d06de1c5cb6793f119e001b2e3f6"
+   },
+   "lean_file_blob": "c0ae136ec960d01817281d59c582c2510ef12a54",
+   "mirror_diff": {
+    "command": "nice -n 10 diff -rq exploratory/wave48_cosmo_dm_inflation_cc artifacts/wave48-cosmo-dm-inflation-cc-2026-12-08",
+    "exit_code": 0,
+    "stderr_has_traceback": false,
+    "stdout_last_lines": [],
+    "stdout_line_count": 0,
+    "stdout_sha256_timing_stripped": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "pytest": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 nice -n 10 uv run --python 3.12 --no-project --isolated --with numpy==2.3.3 --with scipy==1.16.2 --with matplotlib==3.10.6 --with pyparsing==3.2.3 --with pytest pytest -W error -q -p no:cacheprovider exploratory/wave48_cosmo_dm_inflation_cc/tests",
+    "errors": 0,
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 21,
+    "skipped": 0,
+    "stderr_has_traceback": false,
+    "stdout_last_lines": [
+     ".....................                                                    [100%]",
+     "21 passed"
+    ],
+    "stdout_line_count": 2,
+    "stdout_sha256_timing_stripped": "92ce9e92dfdbb7ca5687fd6be3c8df5708b6f20033da8136a7d745e95fa343bb"
+   },
+   "reproduce_check": {
+    "command": "nice -n 10 uv run --python 3.12 --no-project --isolated --with numpy==2.3.3 --with scipy==1.16.2 --with matplotlib==3.10.6 --with pyparsing==3.2.3 python -B -W error exploratory/wave48_cosmo_dm_inflation_cc/reproduce.py --check",
+    "exit_code": 0,
+    "stderr_has_traceback": false,
+    "stdout_last_lines": [
+     "COSMO_DM_INFLATION_VIABLE_CC_OBSTRUCTED"
+    ],
+    "stdout_line_count": 1,
+    "stdout_sha256_timing_stripped": "5a503cf0b71058474dd0dcd24cf1ed7d59a57edab06a6dd777011010b6cd29bd"
+   },
+   "verify_lean_check": {
+    "command": "ELAN_OFFLINE=1 nice -n 10 python3 -B -W error exploratory/wave48_cosmo_dm_inflation_cc/verify_lean.py --check",
+    "exit_code": 0,
+    "stderr_has_traceback": false,
+    "stdout_last_lines": [
+     "Lean 4.36.0 certificate (20 theorems, 20/20 mutations killed) verified"
+    ],
+    "stdout_line_count": 1,
+    "stdout_sha256_timing_stripped": "171aa01164209b1812ad509ee1a72299d3bf570faf41728e4ceac78a233f564e"
+   }
+  },
+  "parts": {
+   "audit_clone_clean_before": true,
+   "audit_clone_hygiene_check_ok": true,
+   "audit_clone_mirror_diff_ok": true,
+   "audit_clone_pytest_ok": true,
+   "audit_clone_reproduce_check_ok": true,
+   "audit_clone_verify_lean_check_ok": true,
+   "independent_lean_ok": true,
+   "lean_file_same_blob_both_clones": true,
+   "main_clone_clean_before": true,
+   "main_clone_hygiene_check_ok": true,
+   "main_clone_mirror_diff_ok": true,
+   "main_clone_pytest_ok": true,
+   "main_clone_reproduce_check_ok": true,
+   "main_clone_verify_lean_check_ok": true
+  },
+  "verdicts": {
+   "fired_frozen_text_parts": false,
+   "fired_incl_hygiene_and_mirror": false
+  }
+ },
+ "audit_commit": "4d4348c9099ea0f69ee87e654755492928d29268",
+ "baseline_main_sha": "9a33928b676bd7ec4837b9d476d052d52b399371",
+ "r1": {
+  "broken_by_clause": {
+   "a": false,
+   "b": false,
+   "c": false,
+   "d": false,
+   "e": false,
+   "f": false,
+   "g": false
+  },
+  "clauses": {
+   "a": {
+    "broken": false,
+    "lane_tree_audit": "bf6261d0f71547af602055040363994633246bac",
+    "lane_tree_baseline": "bf6261d0f71547af602055040363994633246bac",
+    "lane_tree_head": "bf6261d0f71547af602055040363994633246bac"
+   },
+   "b": {
+    "broken": false,
+    "expected_lane_file_count": 30,
+    "files_only_in_lane": [],
+    "files_only_in_mirror": [],
+    "files_with_differing_blobs": [],
+    "lane_file_count_baseline": 30,
+    "mirror_file_count_baseline": 30,
+    "mirror_tree_baseline": "bf6261d0f71547af602055040363994633246bac",
+    "per_file_blob_sha_equal": true
+   },
+   "c": {
+    "broken": false,
+    "task0_blobs": {
+     "design_gate.json": {
+      "blob_audit": "67f7d0f1c127a8bc3536361b8b11275e36794a29",
+      "blob_task0": "67f7d0f1c127a8bc3536361b8b11275e36794a29",
+      "equal": true
+     },
+     "tests/test_gate.py": {
+      "blob_audit": "cfc3a616be6e39c1de077c72d9a2a92d07e49449",
+      "blob_task0": "cfc3a616be6e39c1de077c72d9a2a92d07e49449",
+      "equal": true
+     },
+     "verdict.py": {
+      "blob_audit": "aa00cc9bd42f480d3bb204d11378d64e37f7eb55",
+      "blob_task0": "aa00cc9bd42f480d3bb204d11378d64e37f7eb55",
+      "equal": true
+     }
+    }
+   },
+   "d": {
+    "audit_is_ancestor_of_baseline_rc": 1,
+    "broken": false,
+    "task0_is_ancestor_of_audit_rc": 0
+   },
+   "e": {
+    "broken": false,
+    "forbidden_vs_head": {
+     "1f63a926e7cb3d70c21635b74ee96f8847aefbf9": {
+      "object_type": "commit",
+      "rc_vs_head": 1
+     },
+     "417c8bef2b3726c30a28f50eb7ae417347029945": {
+      "object_type": "commit",
+      "rc_vs_head": 1
+     },
+     "a0a5f688fbb2e7f5059e872d5cf42876024236f8": {
+      "object_type": "commit",
+      "rc_vs_head": 1
+     },
+     "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9": {
+      "object_type": "commit",
+      "rc_vs_head": 1
+     }
+    },
+    "head_note": "HEAD is this audit's branch head at the time of the run; only the rc values are recorded",
+    "quarantined_vs_audit_and_baseline": {
+     "417c8bef2b3726c30a28f50eb7ae417347029945": {
+      "object_type": "commit",
+      "rc_vs_audit": 1,
+      "rc_vs_baseline": 1
+     },
+     "a0a5f688fbb2e7f5059e872d5cf42876024236f8": {
+      "object_type": "commit",
+      "rc_vs_audit": 1,
+      "rc_vs_baseline": 1
+     },
+     "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9": {
+      "object_type": "commit",
+      "rc_vs_audit": 1,
+      "rc_vs_baseline": 1
+     }
+    }
+   },
+   "f": {
+    "broken": false,
+    "files": {
+     "m1_spark.json": {
+      "bytes": 73069,
+      "ledger_file_sha256": "d00ec37a43f916836a5fb01d749479f8164d84b8fd4ad41465019ae4bdd94d17",
+      "ledger_verified_bytes": 73069,
+      "ledger_verified_sha256": "d00ec37a43f916836a5fb01d749479f8164d84b8fd4ad41465019ae4bdd94d17",
+      "match": true,
+      "sha256_audit_commit": "d00ec37a43f916836a5fb01d749479f8164d84b8fd4ad41465019ae4bdd94d17",
+      "sha256_baseline_equal": true,
+      "sha256_worktree_equal": true,
+      "verdict_json_sha256": "d00ec37a43f916836a5fb01d749479f8164d84b8fd4ad41465019ae4bdd94d17"
+     },
+     "m2_spark.json": {
+      "bytes": 79693,
+      "ledger_file_sha256": "0c46e61f119c9ec1581387067a2c55c4b4b4c61168cc4d181ca02bf3e0e071d2",
+      "ledger_verified_bytes": 79693,
+      "ledger_verified_sha256": "0c46e61f119c9ec1581387067a2c55c4b4b4c61168cc4d181ca02bf3e0e071d2",
+      "match": true,
+      "sha256_audit_commit": "0c46e61f119c9ec1581387067a2c55c4b4b4c61168cc4d181ca02bf3e0e071d2",
+      "sha256_baseline_equal": true,
+      "sha256_worktree_equal": true,
+      "verdict_json_sha256": "0c46e61f119c9ec1581387067a2c55c4b4b4c61168cc4d181ca02bf3e0e071d2"
+     },
+     "m3_spark.json": {
+      "bytes": 18756,
+      "ledger_file_sha256": "d03ec9b6f4ef3a2d982613612fa51b1a4c5ae5257246a196d5d0abed352aa7b4",
+      "ledger_verified_bytes": 18756,
+      "ledger_verified_sha256": "d03ec9b6f4ef3a2d982613612fa51b1a4c5ae5257246a196d5d0abed352aa7b4",
+      "match": true,
+      "sha256_audit_commit": "d03ec9b6f4ef3a2d982613612fa51b1a4c5ae5257246a196d5d0abed352aa7b4",
+      "sha256_baseline_equal": true,
+      "sha256_worktree_equal": true,
+      "verdict_json_sha256": "d03ec9b6f4ef3a2d982613612fa51b1a4c5ae5257246a196d5d0abed352aa7b4"
+     },
+     "spark_summary.json": {
+      "bytes": 1181,
+      "ledger_file_sha256": "8c4565220bd7f9ab17c9165d4e1a376a16b9e912b0ce5cbf2c4561ea218bb141",
+      "ledger_verified_bytes": 1181,
+      "ledger_verified_sha256": "8c4565220bd7f9ab17c9165d4e1a376a16b9e912b0ce5cbf2c4561ea218bb141",
+      "match": true,
+      "sha256_audit_commit": "8c4565220bd7f9ab17c9165d4e1a376a16b9e912b0ce5cbf2c4561ea218bb141",
+      "sha256_baseline_equal": true,
+      "sha256_worktree_equal": true,
+      "verdict_json_sha256": "8c4565220bd7f9ab17c9165d4e1a376a16b9e912b0ce5cbf2c4561ea218bb141"
+     }
+    },
+    "ids": {
+     "exp_id": {
+      "ledger": "e6a2b507-c1ef-4737-9888-cf21c75d5f71",
+      "pin": "e6a2b507-c1ef-4737-9888-cf21c75d5f71",
+      "verdict_json": "e6a2b507-c1ef-4737-9888-cf21c75d5f71"
+     },
+     "run_id": {
+      "ledger": "0c916f57-55fb-4787-a26e-51c770249cb3",
+      "pin": "0c916f57-55fb-4787-a26e-51c770249cb3",
+      "verdict_json": "0c916f57-55fb-4787-a26e-51c770249cb3"
+     },
+     "spark_snapshot_commit": {
+      "ledger": "6b731357e8961205d67a266eb05b39b11734582c",
+      "pin": "6b731357e8961205d67a266eb05b39b11734582c",
+      "verdict_json": "6b731357e8961205d67a266eb05b39b11734582c"
+     }
+    },
+    "ids_match_pins": true,
+    "ledger_file_set": [
+     "m1_spark.json",
+     "m2_spark.json",
+     "m3_spark.json",
+     "spark_summary.json"
+    ],
+    "snapshot_commit_object_in_this_repo": "commit"
+   },
+   "g": {
+    "broken": false,
+    "error": null,
+    "f0_equals_reproduce_py_derivation_from_records": true,
+    "f0_inputs": {
+     "candidates": {
+      "C1a_N1_unbroken_Z3lep": {
+       "m1_dm_dw_isocurvature_viable": true,
+       "m1_vl_2qd_bbn_fcnc_stability_safe": true,
+       "m2_inflation_planck_bk_viable": true,
+       "m2_inflation_species_unitarity_and_w261r2_admissible": true,
+       "m3_cc_structural_cancellation_found": false
+      },
+      "C1a_N2_broken_Z3lep_flavon": {
+       "m1_dm_dw_isocurvature_viable": true,
+       "m1_vl_2qd_bbn_fcnc_stability_safe": true,
+       "m2_inflation_planck_bk_viable": true,
+       "m2_inflation_species_unitarity_and_w261r2_admissible": true,
+       "m3_cc_structural_cancellation_found": false
+      }
+     },
+     "cc_obstruction_certified": true,
+     "controls_resolved": true,
+     "exact_global_nogo_proven": false,
+     "global_checks": {
+      "lean_certificate_and_reproducibility_verified": true,
+      "m1_ndw_and_dm_sweep_completed": true,
+      "m2_inflation_sweep_and_controls_verified": true,
+      "m3_cc_19decade_budget_and_supertraces_computed": true,
+      "spark_provenance_verified": true
+     }
+    },
+    "frozen_label": "COSMO_DM_INFLATION_VIABLE_CC_OBSTRUCTED",
+    "isolation": "python -I -B child, cwd = W48 lane, minimal env; W48 verdict.py not imported here",
+    "label": "COSMO_DM_INFLATION_VIABLE_CC_OBSTRUCTED",
+    "repair_set": "F0",
+    "w48_reducer_files": {
+     "design_gate.json": {
+      "audit_blob": "67f7d0f1c127a8bc3536361b8b11275e36794a29",
+      "equal": true,
+      "worktree_blob": "67f7d0f1c127a8bc3536361b8b11275e36794a29"
+     },
+     "verdict.py": {
+      "audit_blob": "aa00cc9bd42f480d3bb204d11378d64e37f7eb55",
+      "equal": true,
+      "worktree_blob": "aa00cc9bd42f480d3bb204d11378d64e37f7eb55"
+     }
+    }
+   }
+  },
+  "r1_fired": false
+ },
+ "task0_freeze_commit": "75be76a02b3c238373fa60570850eae356fa1639",
+ "trigger_text_a10": "W48's documented reproduce.py --check fails on a clean clone of the audit commit or on a merged-main clone of baseline_main_sha, or W48 pytest has a failure or a test count other than claimed_pytest_tests, or the pure-Init Lean replay of W48 lean/CosmoDMInflationCC.lean differs from 20 theorems, 0 sorry, 0 warnings, 20 of 20 mutations rejected.",
+ "trigger_text_r1": "True iff any of: (a) the git tree of the W48 lane at the audit commit differs from its tree at baseline_main_sha; (b) the W48 mirror tree differs from the lane tree at baseline_main_sha, or the lane holds a file count other than expected_lane_file_count; (c) any task0 file differs between task0_freeze_commit and the audit commit; (d) task0_freeze_commit is not an ancestor of the audit commit; (e) any quarantined commit is an ancestor of the audit commit or of baseline_main_sha, or any forbidden_ancestors_of_audit_head entry is an ancestor of this audit's HEAD; (f) the SHA-256 of any W48 Spark result file differs from W48 results/spark_ledger.json; (g) W48's unchanged verdict.py, run in an isolated child process on repair set F0, returns a label other than frozen_label."
+}

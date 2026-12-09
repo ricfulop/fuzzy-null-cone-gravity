@@ -1,0 +1,538 @@
+{
+ "all_ok": true,
+ "all_present": true,
+ "lean_version": "4.36.0",
+ "modules": [
+  {
+   "axioms_ok": true,
+   "axioms_used": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "compiles": true,
+   "imports": [],
+   "module": "CorridorBeta",
+   "mutants": [
+    {
+     "applied": true,
+     "killed": true,
+     "label": "portal_dlh_20_to_10",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "portal_two_fifths_to_three",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "rate_bound_418_to_417",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "rate_bound_drop_upper",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "log_growth_697_to_690",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "two_loop_upper_720_to_700",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "two_loop_lower_1200_to_1100",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "two_loop_drop_Y_bound",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "two_loop_ratio_4pct_to_3pct",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "growth_margin_143_to_144",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "growth_factor_108_to_109",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "benchmark_50_to_150",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "xi_n1_lower_60_to_61",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "xi_n1_upper_61_to_60",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "xi_n2_lower_60_to_61",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "xi_n2_upper_61_to_60",
+     "occurrences": 1
+    }
+   ],
+   "mutants_killed": 16,
+   "mutants_total": 16,
+   "ok": true,
+   "present": true,
+   "sha256": "a007063a3a53dfe435ffdd2edb14024b6f3e730fe7aa509b534c9f79ff90b61f",
+   "sorry_count": 0,
+   "theorem_names": [
+    "portal_term_linear",
+    "one_loop_rate_bound",
+    "one_loop_log_growth_bound",
+    "two_loop_coefficient_bound",
+    "two_loop_relative_bound",
+    "growth_cannot_reach_ceiling",
+    "benchmark_inside_growth_margin",
+    "xi_ceiling_bracket_n1",
+    "xi_ceiling_bracket_n2"
+   ],
+   "theorems": 9,
+   "warnings": 0
+  },
+  {
+   "axioms_ok": true,
+   "axioms_used": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "compiles": true,
+   "imports": [],
+   "module": "PQSelection",
+   "mutants": [
+    {
+     "applied": true,
+     "killed": true,
+     "label": "rowA_18E_wrong",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "rowA_EoverN_wrong",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "rowE_18E_wrong",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "rowE_2N_wrong",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "rowB_2N_wrong",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "rowC_EoverN_wrong",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "rowD_18E_wrong",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "rowF_18E_wrong",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "rowG_2N_wrong",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "rowG_def_typeI_leptons",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "rowH_def_xu_charged",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "vlQ_hypercharge_minus_5_6",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "vlQ_singlet_not_doublet",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "vlD_up_type",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "smE_coloured",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "triplet_filter_wrong",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "ndw_rowE_two",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "ndw_rowA_two",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "ndw_rowB_strict",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "ndw_rowH_strict",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "rowA_DR_charged",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "rowA_phi_mass_wrong_power",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "rowE_Q1_yukawa_claimed_allowed",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "rowE_Q1_up_yukawa_claimed_allowed",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "rowE_mixing_claimed_forbidden",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "rowE_chirality_QR_charged",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "alt_splitting_is_w48",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "alt_splitting_changes_anomaly",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "triality_extra_value",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "triality_mod_two",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "gammaS_factor_wrong",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "gammaS_matching_wrong",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "lambdaHS_bound_wrong",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "tc_treh_heavy_singlet",
+     "occurrences": 1
+    }
+   ],
+   "mutants_killed": 34,
+   "mutants_total": 34,
+   "ok": true,
+   "present": true,
+   "sha256": "f51c161214ab7b1644d4cf5ef107aa5b0b8743caec341e108daa4c6fb4f21ee2",
+   "sorry_count": 0,
+   "theorem_names": [
+    "rowA_ksvz_1D_left_twoN_1_E_1third_EoverN_2thirds",
+    "rowE_ksvz_Q1_minus_D1_twoN_1_E_4thirds_EoverN_8thirds",
+    "rowB_ksvz_2D_twoN_2_E_2thirds_EoverN_2thirds",
+    "rowC_ksvz_1Q_twoN_2_E_5thirds_EoverN_5thirds",
+    "rowD_ksvz_all_twoN_6_E_4_EoverN_4thirds",
+    "rowF_dfsz_I_twoN_6_E_8_EoverN_8thirds",
+    "rowG_dfsz_II_twoN_6_E_2_EoverN_2thirds",
+    "rowH_dfsz_cubic_twoN_3_E_4_EoverN_8thirds",
+    "ndw_exactly_one_for_w48_viable_rows_A_and_E",
+    "ndw_above_one_for_rows_B_C_D_F_G_H",
+    "rowA_w48_width_ops_and_phi_mass_pq_invariant",
+    "rowE_w48_chirality_forbids_Q1_width_yukawas",
+    "rowE_w48_chirality_Q1_mixing_D1_yukawa_and_phi_masses_allowed",
+    "rowE_alternative_splitting_same_anomaly_allows_all_w48_ops",
+    "colour_singlet_bilinear_conserves_baryon_number",
+    "gammaS_independent_of_lambdaS",
+    "tc_below_treh_at_corridor_benchmark"
+   ],
+   "theorems": 17,
+   "warnings": 0
+  },
+  {
+   "axioms_ok": true,
+   "axioms_used": [
+    "Quot.sound",
+    "propext"
+   ],
+   "compiles": true,
+   "imports": [],
+   "module": "SupertraceAudit",
+   "mutants": [
+    {
+     "applied": true,
+     "killed": true,
+     "label": "stair_n1_w48_last_rung",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "stair_n2_w48_last_rung",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "stair_n1_dof_last_rung",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "stair_n2_dof_last_rung",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "stair_n2_dof_ref_saxion_order",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "uv_n1_w48_value",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "uv_n2_w48_value",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "uv_n1_dof_value",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "uv_n2_dof_value",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "uv_n2_dof_ref_value",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "species_n1_w48_value",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "species_n2_w48_value",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "species_n1_dof_value",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "species_n2_dof_value",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "species_pq_shift_value",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "no_rung_reaches_zero_bound",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "qcd_rg_log_cancel_constant",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "qcd_a2_forced_value",
+     "occurrences": 1
+    },
+    {
+     "applied": true,
+     "killed": true,
+     "label": "qcd_beta_from_a1_value",
+     "occurrences": 1
+    }
+   ],
+   "mutants_killed": 19,
+   "mutants_total": 19,
+   "ok": true,
+   "present": true,
+   "sha256": "314e5a724805f52f9b14390f20fa9d837f937f683718a622803a883a8f28fdee",
+   "sorry_count": 0,
+   "theorem_names": [
+    "stair_n1_w48",
+    "stair_n2_w48",
+    "stair_n1_dof",
+    "stair_n2_dof",
+    "stair_n2_dof_ref",
+    "uv_n1_w48",
+    "uv_n2_w48",
+    "uv_n1_dof",
+    "uv_n2_dof",
+    "uv_n2_dof_ref",
+    "species_n1_w48",
+    "species_n2_w48",
+    "species_n1_dof",
+    "species_n2_dof",
+    "species_pq_shift",
+    "no_rung_reaches_zero",
+    "qcd_rg_log_cancel",
+    "qcd_a2_forced",
+    "qcd_beta_from_a1"
+   ],
+   "theorems": 19,
+   "warnings": 0
+  }
+ ],
+ "mutants_killed": 69,
+ "mutants_total": 69,
+ "sorry_total": 0,
+ "theorems_total": 45
+}
