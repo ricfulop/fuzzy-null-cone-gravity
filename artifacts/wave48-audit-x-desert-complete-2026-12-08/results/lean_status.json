@@ -1,0 +1,273 @@
+{
+ "admit": 0,
+ "all_mutations_rejected": true,
+ "axiom_declarations": 0,
+ "axioms": {
+  "t1_sharp_z6_only_dB3": [
+   "Quot.sound",
+   "propext"
+  ],
+  "t1_z6_residual_BL_even": [
+   "Quot.sound",
+   "propext"
+  ],
+  "t1_z6z3_dB_mod3": [
+   "Quot.sound",
+   "propext"
+  ],
+  "t1_z6z3_dB_not_pm1_pm2": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "t2_u1z3_dB_mod3": [
+   "Quot.sound",
+   "propext"
+  ],
+  "t2_u1z3_dB_not_pm1_pm2": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "t3_min_dim_u1z3": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "t3_min_dim_z6z3": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "t3_sharp": [
+   "propext"
+  ],
+  "t3_z3_implied": [
+   "Quot.sound",
+   "propext"
+  ],
+  "t4_w16_charges": [
+   "propext"
+  ],
+  "t4b_w17_needs_derivative": [
+   "propext"
+  ],
+  "t4c_sm_only_dim16": [
+   "propext"
+  ],
+  "t5_exceeds_four_pi": [
+   "Quot.sound",
+   "propext"
+  ],
+  "t5_margin": [],
+  "t5_pi_hyp_consistent": [],
+  "t5_ratio_sq": [],
+  "t5_values": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "axioms_union": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "axioms_within_standard": true,
+ "compile_errors": 0,
+ "compile_returncode": 0,
+ "file": "lean/XDesertSelection.lean",
+ "file_sha256": "5212bbeb0a7aaf37f2333736d203a63ac39e6ba9b7ae337cb51c0781700bcf78",
+ "import_statements": 0,
+ "lean_version": "4.36.0",
+ "mutations": [
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T1_6_to_4",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T1_z3_to_z2",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T1_conclusion_3_to_6",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T1_drop_z3_hypothesis",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T1_cor_2_to_3",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T1_sharp_6_divides",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T2_bl_shift",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T3_uv_32_to_34",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T3_postvev_30_to_31",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T3_drop_parity",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T3_flip_quark_bound",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T3_sharp_32_to_30",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T4_w16_dc_6_to_5",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T4_w16_sigma_sign",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T4_w16_twodim_32_to_30",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T4_hypercharge_uc",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T4_sigma_lepton_number",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T4b_w17_no_derivative",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T4b_derivative_rule_removed",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T4c_wsm_ec_to_nuc",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T5_ratio_digit",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T5_values_50_to_51",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T5_pi_bound_176_over_7",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T5_y2_100_to_40",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T5_flip_inequality",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T5_pi_22_over_7_to_3",
+   "occurrences": 1
+  },
+  {
+   "applied": true,
+   "killed": true,
+   "label": "T5_margin_87_to_88",
+   "occurrences": 1
+  }
+ ],
+ "mutations_killed": 27,
+ "mutations_total": 27,
+ "pi_hypothesis": "t5_exceeds_four_pi assumes pi < 22/7 as 7 pn < 22 pd (not proved)",
+ "sorry": 0,
+ "theorem_names": [
+  "t1_z6z3_dB_mod3",
+  "t1_z6z3_dB_not_pm1_pm2",
+  "t1_sharp_z6_only_dB3",
+  "t1_z6_residual_BL_even",
+  "t2_u1z3_dB_mod3",
+  "t2_u1z3_dB_not_pm1_pm2",
+  "t3_z3_implied",
+  "t3_min_dim_z6z3",
+  "t3_min_dim_u1z3",
+  "t3_sharp",
+  "t4_w16_charges",
+  "t4b_w17_needs_derivative",
+  "t4c_sm_only_dim16",
+  "t5_ratio_sq",
+  "t5_values",
+  "t5_exceeds_four_pi",
+  "t5_pi_hyp_consistent",
+  "t5_margin"
+ ],
+ "theorems": 18,
+ "warnings": 0
+}
