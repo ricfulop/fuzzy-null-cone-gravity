@@ -1,0 +1,18 @@
+{
+  "plan": [
+    {"phase": "admission", "of": 1, "unit": "probe"},
+    {"phase": "e1_linear_pw", "of": 171, "unit": "alphas"},
+    {"phase": "e1_species", "of": 103, "unit": "alphas"},
+    {"phase": "e2_eikonal", "of": 133, "unit": "energies"},
+    {"phase": "e2_transplanckian", "of": 1, "unit": "sweep"},
+    {"phase": "e2_anchors", "of": 1, "unit": "checks"},
+    {"phase": "eft", "of": 1, "unit": "gate"},
+    {"phase": "export", "of": 1, "unit": "ledger"}
+  ],
+  "brief": {
+    "question": "Does replacing the hard-edge spectral threshold with a C-infinity Friedrichs bump and incorporating the 2-loop ACV/DHRV 3PM phase cure all four failed W48 eikonal gates?",
+    "healthy": "Admission probe on spark-0808, steady progress across E1 partial waves/species and E2 eikonal energies, followed by lossless chunk hashes and completion ledger.",
+    "noise": "Any physics gate failure is a measured scientific result, not a run crash.",
+    "worth_a_flag": "Host mismatch, memory admission failure, RSS >= 3000 MB, nonfinite JSON, or incomplete transport ledger."
+  }
+}

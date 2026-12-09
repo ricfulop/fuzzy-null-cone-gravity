@@ -1,0 +1,8 @@
+<signal name="resolved_negatives" label="E1 resolved linear PW negatives" digits="0" better="lower" />
+<signal name="min_delay" label="E2 minimum phase energy derivative" digits="6" better="higher" />
+<signal name="excess" label="E2 largest singular value excess" digits="9" better="lower" />
+<view headline="resolved_negatives min_delay excess">
+  <chart phase="e1_linear_pw" y="resolved_negatives" />
+  <chart phase="e2_eikonal" y="min_delay" />
+  <chart phase="e2_eikonal" y="excess" />
+</view>
