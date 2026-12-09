@@ -7,10 +7,10 @@ from pathlib import Path
 import zlib
 
 FILES = {"e1_spark.json", "e2.json", "eft.json"}
-RUN = "6f415356-d35c-48b4-9bf1-96d0ebb7c64d"
-EXPERIMENT = "3d789ee7-178c-43a7-9302-e9076ffec80d"
-SLUG = "w49-cinf-eikonal-3pm-spark-sweep"
-SNAPSHOT = "1756688d67689503529ad429d4215f67a67f0480"
+RUN = "ac82fa43-c18d-4116-8b92-ee7897f3cc61"
+EXPERIMENT = "d2a62ef7-c72f-40a2-b112-2a1ba65cf50b"
+SLUG = "w49-cinf-eikonal-3pm-spark-sweep-v2-deduplicated"
+SNAPSHOT = "108f3ff3ebe324c1059cf0db70a498314f7a6fee"
 
 
 def encode(data):

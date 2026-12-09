@@ -5,13 +5,14 @@ from pathlib import Path
 import sys
 from types import ModuleType
 
-EXPLORATORY = Path(__file__).resolve().parent.parent
+HERE = Path(__file__).resolve().parent
+EXPLORATORY = HERE.parents[1] / "exploratory"
 W47_DIR = EXPLORATORY / "wave47_fermionscat_r2_clean_sm48_w261r2"
 W48_INPUTS = EXPLORATORY / "wave48_unified_eikonal_horizon_bridge" / "inputs"
 
 
 def setup_paths():
-    desired = [str(Path(__file__).resolve().parent), str(W48_INPUTS), str(W47_DIR)]
+    desired = [str(HERE), str(W48_INPUTS), str(W47_DIR)]
     for entry in desired:
         while entry in sys.path:
             sys.path.remove(entry)

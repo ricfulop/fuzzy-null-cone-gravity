@@ -9,7 +9,7 @@ from cinf_kernel import W, decimal_moments_and_couplings
 from verdict import DESIGN, M_SMG_GEV, MP_GEV
 
 HERE = Path(__file__).resolve().parent
-EXPLORATORY = HERE.parent
+EXPLORATORY = HERE.parents[1] / "exploratory"
 GATE = EXPLORATORY / "wave43_w26_1r2_uv_gate_patch" / "uv_eft_gate.py"
 ACCEPTANCE = EXPLORATORY / "wave48_unified_eikonal_horizon_bridge" / "inputs" / "amd01_acceptance.json"
 PINNED_GATE_SHA256 = "613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646"

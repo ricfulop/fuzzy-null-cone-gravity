@@ -84,8 +84,8 @@ def make_e1_figure():
     ax.axvline(1.0, color=GRAY, lw=0.6, ls=":")
     ax.axvline(2.5, color=GRAY, lw=0.6, ls=":")
     ax.axhline(0.0, color=GRAY, lw=0.5)
-    ax.set(xlabel=r"Reduced energy $\alpha = s/M^2$", ylabel="Normalized contact dispersion")
-    ax.legend(frameon=False, fontsize=6.2, loc="lower left")
+    ax.set(xlabel=r"Reduced energy $\alpha = s/M^2$", ylabel="Normalized contact dispersion", ylim=(-5.2, 7.2))
+    ax.legend(frameon=False, fontsize=5.6, loc="upper right")
 
     # Panel b: Dense linear partial-wave J=2 gg_pp absorptive profile across threshold & bump
     ax = axes[1]
@@ -105,7 +105,7 @@ def make_e1_figure():
     ax.axvline(1.0, color=GRAY, lw=0.6, ls=":")
     ax.axvline(2.5, color=GRAY, lw=0.6, ls=":")
     ax.set(xlabel=r"Reduced energy $\alpha = s/M^2$", ylabel=r"Linear partial wave $\mathrm{Im}\,A_{J=2}$")
-    ax.legend(frameon=False, fontsize=6.2, loc="upper right")
+    ax.legend(frameon=False, fontsize=6.0, loc="upper left")
 
     # Panel c: SM48 all-alpha J=2 species ceiling vs horizon alpha_max
     ax = axes[2]
@@ -118,8 +118,8 @@ def make_e1_figure():
     ax.axhline(0.329, color=GREEN, lw=0.8, ls=":", label=r"$M_{\mathrm{SMG}} = 3.29\times10^{15}\,\mathrm{GeV}$")
     ax.axhline(MP_GEV / 2e16, color=VERMILION, lw=0.8, ls="-.", label=r"AMD-01 wall $M_P/2$")
     ax.set_yscale("log")
-    ax.set(xlabel=r"Horizon $\alpha_{\max}$", ylabel=r"SM48 ceiling ($10^{16}$ GeV)", ylim=(0.2, 200))
-    ax.legend(frameon=False, fontsize=6.0, loc="center right")
+    ax.set(xlabel=r"Horizon $\alpha_{\max}$", ylabel=r"SM48 ceiling ($10^{16}$ GeV)", ylim=(0.18, 250))
+    ax.legend(frameon=False, fontsize=5.7, loc="lower left", bbox_to_anchor=(0.01, 0.14))
 
     for lbl, ax_i in zip(("a", "b", "c"), axes):
         ax_i.text(-0.16, 1.03, lbl, fontweight="bold", transform=ax_i.transAxes, ha="right")
@@ -156,7 +156,7 @@ def make_e2_figure():
     )
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set(xlabel=r"Energy $\sqrt{s}/M_P$", ylabel=r"Min delay $\partial_E\mathrm{Re}\,\hat{\delta}$ ($M_P^{-1}$)")
+    ax.set(xlabel=r"Energy $E/M_P$", ylabel=r"Min delay $\partial_E\,\mathrm{Re}\,\delta$ ($M_P^{-1}$)")
     ax.legend(frameon=False, fontsize=5.3, loc="lower right")
 
     # Panel b: Boundary C^1 / C^infty slope gaps across alpha = 1, 2.5, 25, 32 vs frozen 1e-4 gate and W48 cusp
@@ -179,7 +179,7 @@ def make_e2_figure():
     ax = axes[2]
     pm = e2["pm"]
     q_max = max(e2["quadrature_errors"])
-    cats = ["1PM\nShapiro", "2PM\ncl.=0", "3PM\nACV", r"$\Theta_{\mathrm{3PM}}$" + "\n4/3", "Quad\nN→2N"]
+    cats = ["1PM\nShapiro", "2PM\ncl.=0", "3PM\nACV", r"$\Theta_{\mathrm{3PM}}$" + "\n4/3", "Quad\nN to 2N"]
     vals_w49 = [pm["scaled_errors"][0], pm["scaled_errors"][1], pm["scaled_errors"][2], pm["theta_3pm_rel_err"], q_max]
     vals_w48 = [2.82e-7, 1.0, 1.0, 1.0, 0.1247]
     xc = np.arange(len(cats))
@@ -189,8 +189,8 @@ def make_e2_figure():
     ax.axhline(2e-3, color=GRAY, lw=0.75, ls=":", label=r"Quad gate ($2\times10^{-3}$)")
     ax.set_yscale("log")
     ax.set_xticks(xc, cats)
-    ax.set(ylabel="Relative / scaled error", ylim=(1e-10, 3.0))
-    ax.legend(frameon=False, fontsize=5.5, loc="lower left")
+    ax.set(ylabel="Relative / scaled error", ylim=(1e-9, 120.0))
+    ax.legend(frameon=False, fontsize=5.3, loc="upper center", ncol=2, columnspacing=0.8, handletextpad=0.4)
 
     for lbl, ax_i in zip(("a", "b", "c"), axes):
         ax_i.text(-0.16, 1.03, lbl, fontweight="bold", transform=ax_i.transAxes, ha="right")

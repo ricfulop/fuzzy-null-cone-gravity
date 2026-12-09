@@ -1,0 +1,49 @@
+{
+  "arch": "aarch64",
+  "chunk_counts": {
+    "e1_spark.json": 4,
+    "e2.json": 96,
+    "eft.json": 1
+  },
+  "commit": "108f3ff3ebe324c1059cf0db70a498314f7a6fee",
+  "expId": "d2a62ef7-c72f-40a2-b112-2a1ba65cf50b",
+  "hardware": {
+    "arch": "aarch64",
+    "cuda_driver_visible": true,
+    "flint": null,
+    "host": "spark-0808",
+    "load_average": [
+      3.484375,
+      3.37890625,
+      3.330078125
+    ],
+    "logical_cpus": 20,
+    "mem_available_kib": 19413640,
+    "mpmath": "0.0.0",
+    "numpy": "1.26.4",
+    "nvidia_smi": {
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Wed Dec  9 11:55:56 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GB10                    On  |   0000000F:01:00.0  On |                  N/A |\n| N/A   77C    P0             61W /  N/A  | Not Supported          |     96%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A         2479991      G   /usr/lib/xorg/Xorg                      126MiB |\n|    0   N/A  N/A         2480569      G   /usr/bin/gnome-shell                    148MiB |\n|    0   N/A  N/A         2482015      G   ...exec/xdg-desktop-portal-gnome         15MiB |\n|    0   N/A  N/A         2646850      C   ray::RayWorkerProc.run                96745MiB |\n+-----------------------------------------------------------------------------------------+\n"
+    },
+    "python": "3.12.3",
+    "scipy": "1.11.4",
+    "torch": null
+  },
+  "host": "spark-0808",
+  "max_workers": 3,
+  "paid_usd": 0,
+  "peak_rss_mb": 232.890368,
+  "raw_log_bytes": 215662,
+  "raw_log_sha256": "8dc548f1d222fdaa1d7a62317ce47db0225fec73387f5d26e9eeb8818574c2e2",
+  "rss_children_mb": 211.873792,
+  "rss_self_mb": 232.890368,
+  "runId": "ac82fa43-c18d-4116-8b92-ee7897f3cc61",
+  "runner_exp_ref": "w49-cinf-eikonal-3pm-spark-sweep-v2-deduplicated",
+  "sha256": {
+    "e1_spark.json": "1d271d377ecb39ed2e8099579625eb121e3f3c4f85c709e40acc005e4ebd5f8a",
+    "e2.json": "8eed81564dc4737cbbb4386441a7f92ab53a9523c0a5d47c20b702d4f6c54f77",
+    "eft.json": "a8a33030f6a57aa96c58a39100b6e841920abc28296d1ad21ecb106cbb3d4f94"
+  },
+  "wall_s": 26.998695403977763
+}

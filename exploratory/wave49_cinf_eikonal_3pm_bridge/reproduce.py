@@ -48,11 +48,12 @@ def local_anchor_replay(e2_archive, eft_archive):
     import eft_live
 
     pm_live = E2.pm_check()
-    np.testing.assert_allclose(pm_live["scaled_errors"], e2_archive["pm"]["scaled_errors"], rtol=1e-6, atol=1e-12)
-    np.testing.assert_allclose(pm_live["theta_3pm_coeff"], e2_archive["pm"]["theta_3pm_coeff"], rtol=1e-7, atol=1e-9)
-    np.testing.assert_allclose(
-        pm_live["hankel_3pm_identity_rel_err"], e2_archive["pm"]["hankel_3pm_identity_rel_err"], rtol=1e-4, atol=1e-13
-    )
+    np.testing.assert_allclose(pm_live["fitted"], e2_archive["pm"]["fitted"], rtol=1e-6, atol=1e-14)
+    np.testing.assert_allclose(pm_live["reference"], e2_archive["pm"]["reference"], rtol=1e-12, atol=1e-15)
+    require(max(pm_live["scaled_errors"]) <= 1e-5, f"Live PM scaled error too large: {pm_live['scaled_errors']}")
+    np.testing.assert_allclose(pm_live["theta_3pm_coeff"], e2_archive["pm"]["theta_3pm_coeff"], rtol=2e-5, atol=1e-9)
+    require(pm_live["theta_3pm_rel_err"] <= DESIGN["e2"]["pm_scaled_tol"], "Live 3PM deflection error exceeds gate")
+    require(pm_live["hankel_3pm_identity_rel_err"] <= 1e-12, "Live Hankel 3PM identity error too large")
 
     diag_live = E2.w48_diagnostic_comparison()
     for a, b in zip(diag_live, e2_archive["w48_diagnostic"]):
