@@ -295,7 +295,9 @@ def main(argv=None) -> int:
                 worker_peak[pid] = max(worker_peak.get(pid, 0.0), peak)
                 done += 1
                 say("PART_DONE", m, p, f"wall_s={wall:.1f}", f"worker_peak_mb={peak:.0f}")
-                report({"step": done})
+                report({"step": done, "m": {"summed_rss_mb": round(sampler.peak_mb, 1)}})
+                report({"row": "parts", "m": {"part": f"{m}:{p}", "wall_s": round(wall, 1),
+                                              "worker_peak_mb": round(peak, 1)}})
     finally:
         for pool in pools:
             pool.shutdown(wait=True, cancel_futures=True)
