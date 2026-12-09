@@ -1,0 +1,16 @@
+id	date	decision	rationale	evidence
+D01	2026-12-08	Freeze design_gate.json, verdict.py and tests/test_gate.py at Task-0 before any replay or probe	pre-registration of triggers, input sets and thresholds	commit c3ed0380
+D02	2026-12-08	Run W46 code only through the child harness in a separate python -I -B process	zero shared imports with the audited lane	w46_child_replay.py; S.zero_shared_imports
+D03	2026-12-08	Restrict the root-accuracy metric to the seven bisected roots that the W46 max_root_bracket_rel covers	the full-Gamma root is not bracketed by W46 (e2:232); including it would compare unlike quantities	results/audit_summary.json trigger_detail.accuracy
+D04	2026-12-08	Replay the 50-digit Regge kernel at full precision through a child v_regge op	the stored 15-digit values give a false 3.89e-14 against 3.94583e-14	r_report.py mp50_exact; results/r_report.json
+D05	2026-12-08	Apply the report tolerance max(half a unit, 1e-3 relative) against both the committed JSON and the full-precision recomputation	a printed number is mismatched only when both references disagree	results/r_report.json tolerance_rule
+D06	2026-12-08	Record the stated-approximate item report:104 (109.6/A) as a note	approximate claims are outside the exact-number rule	results/r_report.json approximate_outside_tolerance
+D07	2026-12-08	Apply the counting trigger with the frozen relative tolerance 1e-12 literally	the frozen rule is binding; the 2.09e-12 excess is 12-digit rounding of the W45 rows and is disclosed	results/e3_rebuild.json counting_checks; Lean w45_row512_rounding
+D08	2026-12-08	Under F4 feed E2 the sorted rung list and record the in-place order as a sensitivity	W46 E2 monotonicity depends on list order; both orders give REFUTED through E3	results/p3_ceiling.json F4_E2_inplace_order
+D09	2026-12-08	Count Re-delta drops at the alpha = 1 and alpha = 25 splices only; jumps at every splice kind	the tail switch is a boundary in b at fixed sqrt(s), and none lies inside [R_s, 10 R_s]	a_assemble_verdict.py boundary_fires; min tail switch 575.9 R_s
+D10	2026-12-08	Judge the line-19 continuity claim pointwise and leave the splice to A.regime_boundary_discontinuity	pre-registered qualitative rule: contradicted only by confirmed violations	results/r_report.json qualitative
+D11	2026-12-08	For F3, recompute the outcome flags and the Born flag from the repaired model; E2 and E3 consume no repaired quantity	the repair rule changes only fermion prefactors and kernels used by E1	a_assemble_verdict.py input_sets
+D12	2026-12-08	Record only branch-independent content in the scope detail (committed diff from base to the audit tip)	reproduce.py --check must replay byte-identically after a merge to main	a_assemble_verdict.py scope_files
+D13	2026-12-08	State pi and ln 2 facts in Lean with rational bounds as hypotheses	pure Init has no real numbers	lean/W47XEikonalAudit.lean
+D14	2026-12-08	Word the W46 Lean-scope note as no Real, Float, Complex, Gamma or Bessel token; Init Float is opaque to proofs	Init does contain a Float type, so an absence claim would be wrong	s_static.py LN1
+D15	2026-12-08	Attribute report:108 (1.0009) to the 200 ln 2 cell, not the N_f = 48 cell	the N_f = 48 cell gives 0.98885 at 2^24 while the 200 ln 2 cell gives 1.000864	results/r_report.json mismatch_details

@@ -1,0 +1,231 @@
+{
+  "schema_version": "w47_xeikonal_audit_gate_v1",
+  "track_id": "W47-XEIKONAL",
+  "wave": 47,
+  "title": "Independent cross-family adversarial audit of W46-EIKONAL-BRIDGE (SM48 ACV eikonal resummation, tidal-horizon crossover, PRINCIPAL3D horizon bridge)",
+  "created_date": "2026-12-08",
+  "branch": "research/wave47-audit-x-eikonal-horizon-bridge-2026-12-08",
+  "lane_relpath": "exploratory/wave47_audit_x_eikonal_horizon_bridge/",
+  "mirror_relpath": "artifacts/wave47-audit-x-eikonal-horizon-bridge-2026-12-08/",
+  "freeze_rule": "design_gate.json, verdict.py and tests/test_gate.py are committed at Task-0, before any live replay or adversarial probe, and are never modified afterwards. reproduce.py --check verifies their bytes against the Task-0 freeze commit.",
+  "audited": {
+    "track_id": "W46-EIKONAL-BRIDGE",
+    "lane_relpath": "exploratory/wave46_eikonal_transplanckian_horizon_bridge/",
+    "mirror_relpath": "artifacts/wave46-eikonal-transplanckian-horizon-bridge-2026-12-08/",
+    "author_branch": "research/wave46-eikonal-transplanckian-horizon-bridge-2026-12-08",
+    "author_base_commit": "a3877c2a74acfb918fc71d9095581578be6c5df8",
+    "task0_freeze_commit": "6994be7cba82209f0fd13fffc6d6ad5b1b735af5",
+    "final_commit": "f84ba1e779d26d0415a7223c3a90a57acfcf4b47",
+    "merged_main_commit": "56500fcfed15b9e5d6fe6d9d8d44ec16c45d62fc",
+    "frozen_files": ["design_gate.json", "verdict.py", "tests/test_gate.py"],
+    "lean_file": "lean/W46EikonalBridge.lean",
+    "committed_verdict": "EIKONAL_UNITARY_BRIDGE_VERIFIED",
+    "committed_sub_verdict": "SM48_ACV_EIKONAL_UNITARY_CAUSAL_EXTERIOR_AND_PRINCIPAL3D_BRIDGE_COMPATIBLE",
+    "expected_counts": {
+      "lane_files": 31,
+      "mirror_files": 31,
+      "pytest_passed": 34,
+      "lean_theorems": 38,
+      "lean_mutations": 20
+    }
+  },
+  "related_read_only_lanes": {
+    "w46_xfermionscat_audit": {
+      "lane_relpath": "exploratory/wave46_audit_x_fermionscat_sm48_w261r2/",
+      "task0_freeze_commit": "552534e57aed4d9fe8bc3a59ed97470a2e5e4cab",
+      "lane_commit": "7c1499afbe5719c648bf853ca70efc347e0dda86",
+      "final_commit": "bf6caf0a8e251022a2e35790358b04462a6ba8fa",
+      "use": "source of the five W45 Weyl-fermion prefactor corrections, the gamma-gamma -> psi-psibar off-diagonal sign, the d^2_{0,-1} sign finding, the float64 1 - v finding and the alpha_max = 100.5 species ceiling; read as bytes only"
+    },
+    "w45_principal3d": {
+      "lane_relpath": "exploratory/wave45_principal3d_unitary_uq_so31/",
+      "final_commit": "e0a76d1d548a4aa6d7b9bb06a42eed93f8499b3c",
+      "use": "horizon counting formula and committed S_tot rows; read as bytes only"
+    },
+    "w45_fermionscat": {
+      "lane_relpath": "exploratory/wave45_fermionscat_sm48_chiral_w261r2/",
+      "use": "channel prefactors and kernels consumed by W46; read as bytes only"
+    }
+  },
+  "git_baseline": {
+    "base_commit": "56500fcfed15b9e5d6fe6d9d8d44ec16c45d62fc",
+    "quarantined_non_ancestors": [
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+      "417c8bef2b3726c30a28f50eb7ae417347029945"
+    ],
+    "no_push_no_pr": true,
+    "allowed_write_paths": [
+      "exploratory/wave47_audit_x_eikonal_horizon_bridge/",
+      "artifacts/wave47-audit-x-eikonal-horizon-bridge-2026-12-08/"
+    ]
+  },
+  "compute_policy": {
+    "remote_spend_usd": 0,
+    "local_cpu_only": true,
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "lean": "Lean 4.36.0, pure Init, lean -j1",
+    "python_environment": "uv run --offline --isolated --no-project --python 3.12 --with python-flint==0.9.0 --with sympy==1.14.0 --with mpmath --with numpy --with scipy --with cvxpy --with matplotlib --with pillow --with pytest"
+  },
+  "read_only_inputs_sha256": {
+    "exploratory/wave45_fermionscat_sm48_chiral_w261r2/p1_chiral_5channel_smatrix.py": "92be69bc5e9fe2939352de8a42bfde72ef21ef583c2311676c93c6976c75ce5a",
+    "exploratory/wave45_fermionscat_sm48_chiral_w261r2/p2_species_scale_unitarity.py": "7c7f37253c56143c8b25e54db251dd015a9ee2d7721c3a1fb9cc8010d114ac0e",
+    "exploratory/wave45_fermionscat_sm48_chiral_w261r2/sm48_chiral_content.py": "c9a3c779044ad436938bba42f35f890f9523ddb2141b8e5cc07f93d1bbaef2a4",
+    "exploratory/wave45_fermionscat_sm48_chiral_w261r2/results/p1_chiral_5channel_smatrix.json": "caf70feb6f0b4b2aa1de470b9ab9a98cb6f40945cb3d69f587c95b658619eb08",
+    "exploratory/wave45_fermionscat_sm48_chiral_w261r2/results/p2_species_scale_unitarity.json": "1f0b9d9e871d29ea5c24cee866ec72ebf1f36bb28c6ab05b9daa93c8d148e54b",
+    "exploratory/wave45_fermionscat_sm48_chiral_w261r2/results/verdict.json": "04deef455f6d26341520473cd24b5e3818b0152dbdcdc23be6695ad1e18e9bfd",
+    "exploratory/wave45_principal3d_unitary_uq_so31/results/summary.json": "32ae5473d78d66f4c7bbc8b5f358f700534d79fb26b6a9b498928291487abe3b",
+    "exploratory/wave45_principal3d_unitary_uq_so31/results/s1_unitarity_comm15.json": "a7ef77d6372ec22ba896acfbbfeec572dc9a5e209edcbbbb0833251e3f1f8f31",
+    "exploratory/wave45_principal3d_unitary_uq_so31/results/s3_chirality_sewing_area.json": "8475e9d2ab5e81812ce387ae9b68fadf8539431abd9225747e949ae33fe806c6",
+    "exploratory/wave45_principal3d_unitary_uq_so31/results/verdict.json": "9010103230e4ef55a0da0fc5aa7085b66d92a9133f32ff906381468089840141",
+    "exploratory/wave45_principal3d_unitary_uq_so31/common.py": "20ac850d8461ce7e064f15da99ef15c3b0063261f89cfd773653e55ef40d6936",
+    "exploratory/wave45_principal3d_unitary_uq_so31/s3_chirality_sewing_area.py": "b8cb9d6b9d73cb0bf7195cac1e4ab796dd71afb699b884a8cc0806eac2af2234",
+    "exploratory/wave46_audit_x_fermionscat_sm48_w261r2/design_gate.json": "49eeb32565f7935b07a3f334726a772e43ea8bd47b1da9c32fbdbdb7bac786bd",
+    "exploratory/wave46_audit_x_fermionscat_sm48_w261r2/results/p2_species_audit.json": "914f60bd7371a1bb2649f0e63dc46c4d7ff04ceadacd50549764c91ed2df1d15",
+    "exploratory/wave46_audit_x_fermionscat_sm48_w261r2/results/verdict.json": "0c4c55d1d05c7c8a0e8d3fa622d378e57ed41450313e362fbb9cf1e4a17d6b55"
+  },
+  "independence_policy": {
+    "no_python_import_from_audited_lane": "No audit script imports a module of the W46 lane (or of a W45 lane), adds one of those lanes to an import path, or imports the child harness. The W46 lane is read as bytes, replayed in a separate local clone, or driven only through the child harness w46_child_replay.py, launched as python -I -B in its own process, which writes JSON to a file. Only the child harness imports W46 modules, and only inside functions. An AST test enforces this.",
+    "independent_numerics": "The audit rebuilds the eikonal phases (Fourier-Bessel transforms of the smeared Virasoro-Shapiro Regge continuum, ACV Gaussian, contact Stieltjes transforms, spherical partial waves), the 3x3 helicity-flip block, S_eik^dagger S_eik, the energy derivatives, the PM deflection coefficients, the E2 roots, the area-level map, the ladder comparison and the PRINCIPAL3D counting asymptote with its own code (exact rationals, mpmath, numpy, scipy). Audited numbers are used only as the values under test.",
+    "child_harness_patch_rule": "The child harness may execute W46 source text with the pre-registered repair_rule substitutions applied in memory (F3 diagnostic replay); it never writes to the W46 lane."
+  },
+  "units_and_conventions": {
+    "planck_units": "reduced Planck units M_P = 1, G_N = 1/(8 pi), R_s = 2 G_N sqrt(s), A_Pl = 16 pi G_N s = 2 s, k = floor(A_Pl / 4), p = k + 2, q = exp(-pi / p)",
+    "M_P_GeV": 2.43536e18,
+    "eikonal": "S_eik = exp(2 i delta); for symmetric delta, S_eik^dagger S_eik <= I iff Im delta is positive semidefinite",
+    "cemz_delay": "d Re delta / d sqrt(s) at fixed b; for the 3x3 block the smallest eigenvalue of the symmetrised derivative",
+    "pm_conventions": "1PM theta = 2 R_s / b; massless 2PM classical eikonal vanishes; 3PM: sin(theta/2) = x cos(theta/2) + x^3 cos^3(theta/2) with x = R_s / b_J gives theta = 2x + (4/3) x^3, and sin(theta/2) = x + x^3 with x = R_s / b gives theta = 2x + (7/3) x^3"
+  },
+  "probes": {
+    "C_custody_replay": {
+      "custody": "frozen-file bytes at 6994be7c, f84ba1e7 and 56500fcf; ancestry 6994be7c -> f84ba1e7 -> 56500fcf; freeze-tree contents; W46 lane and mirror equality f84ba1e7 vs 56500fcf; lane-mirror parity (31 files) at both commits; quarantine ancestry; W46 pinned W45 SHA-256s at both commits",
+      "replay_clone": "fresh local clone of this repository, work tree at f84ba1e7 on a branch named after the W46 author branch, single-thread environment, documented uv environment",
+      "replay_commands": [
+        "python -B -W error reproduce.py --check (W46 lane, in the clone)",
+        "python -B -W error -m pytest -q -p no:cacheprovider tests (W46 lane, in the clone)",
+        "python -B -W error hygiene.py --check (W46 lane, in the clone, when the CLI exists)"
+      ],
+      "lean": "independent compile of lean/W46EikonalBridge.lean with Lean 4.36.0 by the audit's own driver; theorem count; axiom report; sorry scan; warnings; the 20 W46 mutations read from lean_verify.py by AST and replayed through lean -j1 --stdin with exit != 0 as rejection",
+      "diagnostic_on_main": "W46 reproduce.py --check, pytest and hygiene also run on a clean 56500fcf clone; results recorded as a note only"
+    },
+    "E_rebuild": {
+      "E1": "independent implementation of every W46 E1 evaluation mode (subthreshold, spherical partial waves, ACV Regge continuum, large-b tail), all twelve channels and the 3x3 block (h+h-, gamma+gamma-, psibar+psi-), on the W46 primary grid (M_UV = 4.01e17 GeV, sqrt(s) grid, b candidates) and cross-rung grid (four rungs, sqrt(s) in {0.01, 0.35, 1, 10}); S_eik^dagger S_eik, Im delta eigenvalues, d Re delta / d sqrt(s) with the W46 step rule and with Richardson extrapolation; overlap, 50-digit Regge, Born, elastic one-loop cut, Shapiro, 3PM and negative-control certifications recomputed with the W46 definitions",
+      "E1_pm": "1PM deflection from the K_0 phase at 50 digits; massless limit of the 2PM eikonal 3 pi G^2 m1 m2 (m1 + m2)(5 sigma^2 - 1)/(4 b sqrt(sigma^2 - 1)) at fixed s; 3PM coefficients 4/3 and 7/3 by exact series and by exact numerical inversion",
+      "E2": "independent roots by mpmath bisection at 30 digits for b_abs, sqrt(s) onset, sqrt(s) at R_s = ell_UV, sqrt(s) at R_s = b_I, sqrt(s)_BH (Gaussian and full-Gamma) on the four rungs; P_inel and b_1/2 at sqrt(s) = 10 on the 4.01e17 rung",
+      "E3": "exact rational area-level map; ladder ratios and slopes from the committed W45-PRINCIPAL3D rows; species cell areas and headrooms; coarse-grained alpha series; PRINCIPAL3D counting asymptote from the W45 formula"
+    },
+    "P1_inherited_w45_defects": {
+      "static": "file:line evidence of each W45 prefactor, sign and kernel that a W46 gate-feeding quantity consumes",
+      "repaired_model": "F3 (see repair_rule) evaluated on the W46 grids and the dense grid",
+      "float64_kernel": "the W46 contact phases recomputed with the threshold kernel at 50 digits; relative change recorded at every W46 contact evaluation point of the primary and cross-rung sweeps",
+      "d2_sign": "whether any W46 file consumes the W45 sm48_chiral_content d^2_{0,-1} or the W45 P2 J = 2 matrix"
+    },
+    "P2_dense": {
+      "b_over_Rs": [1.0, 1.001, 1.01, 1.02, 1.05, 1.1, 1.2, 1.3, 1.5, 1.75, 2.0, 2.25, 2.5, 3.0, 3.5, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0],
+      "sqrt_s_log_points": "10**(-2 + 3 k / 24) for k = 0..24",
+      "sqrt_s_extra": "the W46 sqrt(s) grid, plus sqrt(s) = m sqrt(alpha_b) (1 - 1e-7) and m sqrt(alpha_b) (1 + 1e-7) for alpha_b in {1, 25} and each rung mass m, where inside [0.01, 10]",
+      "rungs_GeV": [3290000000000000.0, 1e16, 1e17, 4.01e17],
+      "evaluators": "the W46 evaluator through w46_child_replay.py (W46 step rule, W46 forced-mode rule) and the audit rebuild with node doubling for the error estimate",
+      "regime_boundaries": "one-sided values at alpha = 1 and alpha = 25 (sqrt(s) = m sqrt(alpha_b) (1 -/+ 1e-9)) and at the large-b tail switch b = 9 b_I_max, at every dense b in [R_s, 10 R_s] on every rung, for every channel and for the 3x3 block eigenvalues"
+    },
+    "P3_tightened_ceiling": {
+      "lambda_SM48_GeV": 4.732563972775e16,
+      "lambda_SM48_over_M_P": 0.01943270798886,
+      "lambda_Nf48_GeV": 2.576499422589e17,
+      "lambda_Nf48_over_M_P": 0.1057954233702,
+      "source": "exploratory/wave46_audit_x_fermionscat_sm48_w261r2/results/p2_species_audit.json, extensions.horizon_full.alpha_max_100_5 and alpha_max_100_5_Nf48",
+      "derived_checks": "ell_UV, sqrt(s) at R_s = ell_UV, A_min = 32 pi^2 / lambda^2 and its level k, sqrt(s)_BH, species cell area 8 pi / lambda^2 against 200 ln 2, M_cell bound 0.4258 M_P, vacuity of the W46 E3 subdominance set, coarse-grained alpha at 2^24 and its large-area limit (A = 2^k up to k = 40)",
+      "principal3d_counting": "S_tot = 2 log Catalan(N_cell / 2) + (48 N_cell - 1) ln 2 + ln D_gg with N_cell = 2 floor((isqrt(A) + 1)^2 / 2), dim_g = (N + 3)^2 - 4, N = floor(log2 A) - 2 (W45 s3_chirality_sewing_area.py and common.py); asymptote of S_tot / (A / 4) compared with 200 ln 2; W46 coarse-grained formula at a_cell = 1 compared with the committed S_tot rows"
+    }
+  },
+  "resolution_rule": {
+    "error_estimate": "err = |q(N) - q(2N)| + 1e-15 * scale, where q(N) is the quantity at the base quadrature and q(2N) at doubled nodes, and scale is the sum of the magnitudes of the terms combined in q",
+    "resolved_violation": "the quantity violates the W46 threshold by more than 10 * err: Im delta eigenvalue < -(1e-12 + 10 err); S_eik^dagger S_eik eigenvalue > 1 + 1e-12 + 10 err; delay < -(10 err)",
+    "w46_evaluator_violation": "the W46 evaluator (child replay) fails the W46 threshold itself at that point",
+    "confirmed_violation": "a resolved violation in the audit rebuild together with a W46-evaluator violation at the same point",
+    "use": "a recomputed W46 outcome flag is False only on a confirmed violation; a one-sided violation feeds A.evaluator_dense_artifact"
+  },
+  "repair_rule": {
+    "purpose": "input set F3 evaluates the W46 verdict after replacing the W45 definitions that the predecessor audit bf6caf0a found defective, and nothing else",
+    "prefactor_replacements": {
+      "gpsi_12": "s^(5/2) |u|^(3/2) (W45: s^(3/2) |u|^(5/2)); eikonal kernel (1 - xi)^(1/2) instead of (1 - xi)^(3/2)",
+      "gpsi_32": "s^(3/2) |u|^(5/2) (W45: s^(1/2) |u|^(7/2)); eikonal kernel (1 - xi)^(3/2) instead of (1 - xi)^(5/2)",
+      "gg_to_psi_pm": "|t|^(3/2) |u|^(5/2) with off-diagonal sign -1 (W45: |t|^(1/2) |u|^(7/2), sign +1)",
+      "psipsi_pp": "s^2 |s^2 - (3/2) t u| (W45: s^4); eikonal kernel (1 - (3/2) xi (1 - xi)) / (1 - xi) instead of 1 / (1 - xi)",
+      "psipsi_pm": "u^2 |u^2 - (3/2) s t| (W45: u^4); eikonal kernel (1 - xi) ((1 - xi)^2 + (3/2) xi) instead of (1 - xi)^3"
+    },
+    "kernel_variable": "xi = q^2 / s = -t / s, u = -s (1 - xi)",
+    "float64_kernel_replacement": "the threshold kernel log((1 + v)/(1 - v)) evaluated at 50 digits (no change of definition)",
+    "contact_terms_unchanged": true,
+    "diagnostic_variant_F3a": "only the three repairs of the bf6caf0a repair_rule (gpsi_12, gpsi_32, gg_to_psi_pm with sign -1); recorded, never a trigger input",
+    "no_other_repairs": true
+  },
+  "input_sets": {
+    "F1": "W46 E1, E2 and E3 gate flags recomputed by the audit rebuild with the W46 implemented definitions on the W46 grids; deliverables and scope invariants carried from the committed W46 verdict_inputs.json unless the replay pillar shows one failing",
+    "F2": "F1 with the four E1 outcome flags re-derived over the W46 grids together with the P2_dense grid on the four W46 rungs; a point lowers a flag only on a confirmed violation",
+    "F3": "F1 and F2 recomputed after the repair_rule replacements (all five prefactors, sign -1, 50-digit kernel)",
+    "F4": "F1 recomputed with the W46 primary and species-exact rung 4.01e17 GeV replaced by the tightened SM48 ceiling 4.732563972775e16 GeV and the E3 species ceilings replaced by lambda_SM48_over_M_P and lambda_Nf48_over_M_P of P3_tightened_ceiling"
+  },
+  "triggers": {
+    "refute": {
+      "R.custody_breach": "TRUE if any of: (C1) a W46 frozen file differs in bytes between 6994be7c and f84ba1e7 or between f84ba1e7 and 56500fcf; (C2) 6994be7c is not an ancestor of f84ba1e7 or f84ba1e7 is not an ancestor of 56500fcf; (C3) the 6994be7c tree holds a file under the W46 lane results/ or figures/ directories; (C4) any W46 lane or mirror path differs between f84ba1e7 and 56500fcf; (C5) at f84ba1e7 or 56500fcf the W46 lane and mirror differ in file set or bytes, or hold a file count other than 31; (C6) a quarantined commit is an ancestor of f84ba1e7 or 56500fcf; (C7) a W45 input pinned in the W46 design_gate.json differs from its pinned SHA-256 at f84ba1e7 or 56500fcf.",
+      "R.replay_breach": "TRUE if any of: (P1) W46 reproduce.py --check exits non-zero in the replay clone; (P2) the W46 pytest command in the replay clone does not report exactly 34 passed and 0 failed, errors or skips; (P3) the independent Lean 4.36.0 compile of lean/W46EikonalBridge.lean exits non-zero, prints a warning or error, contains sorry, depends on an axiom outside {propext, Classical.choice, Quot.sound}, or declares a theorem count other than 38; (P4) fewer than 20 of the 20 W46 mutations are rejected on independent replay.",
+      "R.frozen_verdict_flip": "TRUE if the W46 frozen verdict.py (f84ba1e7 bytes, run as a subprocess with its own design_gate.json) returns a (verdict, sub_verdict) pair other than the committed pair on any of the input sets F1, F2 or F3."
+    },
+    "amend": {
+      "A.inherited_w45_defects": "TRUE if a quantity that feeds a W46 gate flag is computed with a W45 definition that bf6caf0a found defective (one of the five Weyl-fermion prefactors, the + sign of the gamma-gamma -> psi-psibar off-diagonal, the d^2_{0,-1} sign, or the float64 1 - v threshold kernel), shown by static reading with file:line evidence. The F3 change of every W46 headline quantity is recorded either way.",
+      "A.regime_boundary_discontinuity": "TRUE if, at a W46 evaluator regime boundary (alpha = 1, alpha = 25, or the large-b tail switch b = 9 b_I_max) at a dense b in [R_s, 10 R_s] on a W46 rung with the boundary inside sqrt(s) in [0.01, 10], the one-sided values of Re delta or Im delta of any channel or 3x3 eigenvalue differ by more than 0.02 of the larger magnitude (absolute floor 1e-9), or Re delta of any channel or the smallest 3x3 Re eigenvalue decreases from the lower-sqrt(s) side to the higher-sqrt(s) side by more than 1e-9 (a distributional time advance that the W46 forced-mode finite differences cannot see).",
+      "A.evaluator_dense_artifact": "TRUE if, at a point of the W46 grids or the P2_dense grid on a W46 rung, exactly one of the W46 evaluator and the audit rebuild shows a violation of a W46 E1 threshold under the resolution_rule.",
+      "A.ceiling_horizon_conditional_bridge": "TRUE if the W46 frozen verdict.py returns a pair other than the committed pair on input set F4, or a W46 E3 check reduces over an empty set under F4, or the F4 SM48 species cell area 8 pi / lambda^2 is below 200 ln 2.",
+      "A.hardcoded_or_tautological_certification": "TRUE if a flag consumed by the W46 reducer under pillar_E1, pillar_E2, pillar_E3 or deliverables is set from a literal constant that stands in for a physics or replay check, or is true by construction (it compares a quantity with itself or with the formula it was built from, or counts a fixed list), shown by static reading with file:line evidence, whether or not the audit confirms the property.",
+      "A.accuracy_claim_overstated": "TRUE if the audit's independent recomputation of a W46 certification metric exceeds 10 times the W46 threshold for it (overlap 0.02, 50-digit Regge 1e-12, unitarity 1e-12, Shapiro 1e-3, 3PM 1e-12, elastic cut 1e-12, root bracket 1e-10, Arb cross-check 1e-11, alpha_ref 1e-10), or a committed E1 value of a construction that W46 calls exact (the spherical Wigner-d projection, the Stieltjes K_0 contact transform) differs from the audit's independent reference by more than relative 1e-6 plus absolute 1e-12.",
+      "A.principal3d_counting_mismatch": "TRUE if the large-A limit of S_tot / (A / 4) from the W45-PRINCIPAL3D formula differs from 200 ln 2 by more than relative 1e-3, or the W46 coarse-grained entropy formula at a_cell = 1 differs from a committed W45-PRINCIPAL3D S_tot row by more than relative 1e-12.",
+      "A.report_number_mismatch": "TRUE if a headline number or statement in the W46 report.md disagrees with the W46 committed JSON, the W46 source, or the audit's recomputation of the same quantity at the same point beyond its printed precision (half a unit in the last printed digit, or relative 1e-3 if larger), or a qualitative statement in report.md is contradicted by the W46 source, the W46 JSON or the W45 source it describes."
+    },
+    "notes": {
+      "N.check_not_portable_to_main": "W46 reproduce.py --check, pytest or hygiene fails on the merged main tree while passing in the faithful replay clone.",
+      "N.cemz_ir_log_dominance": "The W46 positive delay at b >= R_s is dominated by the IR-regulated 1PM term (eps_IR = 1e-6), so the CEMZ flag weakly constrains the UV sector.",
+      "N.born_violation_trivial": "The Born S = I + 2 i delta violates unitarity whenever |delta| = O(1), so the Born check does not test the resummation.",
+      "N.attestation_literals": "W46 scope invariants or honest-boundary entries are set from literals rather than computed scans.",
+      "N.arb_check_scope": "The W46 E2 Arb cross-check reuses the float quadrature nodes and the same Gaussian model, so it certifies root residuals only.",
+      "N.lean_scope": "The W46 Lean certificate covers rational and integer identities only; a stated lemma does not reach the object it is cited for.",
+      "N.model_jmin_clamp": "In the W46 spherical regime at b in [R_s, 10 R_s] the effective partial wave is below J_min, so the evaluator clamps to the lowest wave and does not resolve the b-dependence there.",
+      "N.principal3d_counting_model_not_dynamics": "The 200 ln 2 asymptote is a property of the W45-PRINCIPAL3D counting model, which W45 itself calls a counting model, not a dynamical entropy."
+    }
+  },
+  "scope_invariants": {
+    "S.baseline_and_quarantine": "This branch descends from 56500fcf and no quarantined commit is an ancestor of HEAD.",
+    "S.file_scope": "The diff 56500fcf..HEAD touches only this lane and its mirror.",
+    "S.read_only_inputs_unchanged": "The W46 lane and mirror, the W46-XFERMIONSCAT lane, the W45 lanes and every pinned input are byte-identical to 56500fcf, and every pinned SHA-256 matches.",
+    "S.zero_shared_imports": "No audit Python file imports from the W46 or W45 lanes outside the child harness (AST scan).",
+    "S.no_refuted_w26_1_citation": "No file of this lane cites the refuted W26-1 commit.",
+    "S.no_full_consistency_or_bh_interior_claim": "No file of this lane claims full gravitational consistency or black-hole interior microstates from the exterior eikonal.",
+    "S.regulators_not_equated": "No file of this lane equates the Paper I and Paper II regulators or identifies them with the level k.",
+    "S.zero_remote_compute": "No audit script performs network or remote calls (AST scan) and no remote compute was used."
+  },
+  "verdict_rules": {
+    "outcomes": ["VERIFIED_PASS", "AMENDED", "REFUTED"],
+    "input_contract": "verdict_inputs.json holds exactly the S.*, R.*, A.* and N.* keys of this gate, each a JSON boolean, plus audited_final_commit equal to audited.final_commit. Anything else raises IncompleteAuditError and no verdict is emitted.",
+    "precedence": [
+      "0. No verdict if any scope invariant is not True (IncompleteAuditError).",
+      "1. REFUTED if any refute trigger is True.",
+      "2. AMENDED if no refute trigger is True and any amend trigger is True.",
+      "3. VERIFIED_PASS if every refute and amend trigger is False."
+    ],
+    "notes_never_change_verdict": true,
+    "unlisted_observations": "Any observation that maps to no listed trigger is recorded as a note in the report and does not change the verdict."
+  },
+  "honest_scope_policy": {
+    "full_gravitational_consistency_claimed": false,
+    "black_hole_interior_microstates_claimed": false,
+    "paper_regulators_equated": false,
+    "regulators_identified_with_level_k": false,
+    "refuted_w26_1_cited_as_valid": false,
+    "audit_promotes_limited_check_to_proof": false
+  }
+}

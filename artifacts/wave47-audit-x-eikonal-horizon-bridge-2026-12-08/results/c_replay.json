@@ -1,0 +1,143 @@
+{
+  "faithful_clone": {
+    "branch": "research/wave46-eikonal-transplanckian-horizon-bridge-2026-12-08",
+    "conditions": {
+      "P1_reproduce_check_exit0": true,
+      "P2_pytest_exactly_34_passed": true,
+      "hygiene_exit0": true
+    },
+    "head": "f84ba1e779d26d0415a7223c3a90a57acfcf4b47",
+    "hygiene": {
+      "flags": {
+        "D.frozen_gate_unchanged": true,
+        "D.hygiene_clean": true,
+        "D.mirror_identical": true,
+        "S.baseline_and_quarantine": true,
+        "S.file_scope": true,
+        "S.pinned_w45_inputs_verified": true
+      },
+      "returncode": 0
+    },
+    "pytest": {
+      "counts": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "passed": 34,
+        "skipped": 0,
+        "warnings": 0,
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "failed_tests": [],
+      "returncode": 0
+    },
+    "reproduce_check": {
+      "checks": {
+        "baseline_and_quarantine": true,
+        "figures_ok": true,
+        "file_scope": true,
+        "frozen_gate_unchanged": true,
+        "hygiene_clean": true,
+        "lean_clean_and_mutations_killed": true,
+        "mirror_identical": true,
+        "pinned_w45_inputs": true,
+        "pytest_clean": true,
+        "replay_all_byte_identical": true,
+        "verdict_replay_byte_identical": true
+      },
+      "pytest_counts": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 0,
+        "passed": 34,
+        "skipped": 0,
+        "warnings": 0,
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "returncode": 0,
+      "stderr_tail": [],
+      "sub_verdict": "SM48_ACV_EIKONAL_UNITARY_CAUSAL_EXTERIOR_AND_PRINCIPAL3D_BRIDGE_COMPATIBLE",
+      "verdict": "EIKONAL_UNITARY_BRIDGE_VERIFIED"
+    },
+    "tree_after_runs": {
+      "changed_paths": [],
+      "clean": true
+    }
+  },
+  "main_clone": {
+    "branch": "main",
+    "conditions": {
+      "P1_reproduce_check_exit0": false,
+      "P2_pytest_exactly_34_passed": false,
+      "hygiene_exit0": false
+    },
+    "head": "56500fcfed15b9e5d6fe6d9d8d44ec16c45d62fc",
+    "hygiene": {
+      "flags": {
+        "D.frozen_gate_unchanged": true,
+        "D.hygiene_clean": true,
+        "D.mirror_identical": true,
+        "S.baseline_and_quarantine": false,
+        "S.file_scope": false,
+        "S.pinned_w45_inputs_verified": true
+      },
+      "returncode": 1
+    },
+    "pytest": {
+      "counts": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 2,
+        "passed": 32,
+        "skipped": 0,
+        "warnings": 0,
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "failed_tests": [
+        "tests/test_hygiene.py::test_git_baseline_quarantine_scope_and_freeze",
+        "tests/test_hygiene.py::test_lane_and_mirror_hygiene_and_byte_identity"
+      ],
+      "returncode": 1
+    },
+    "reproduce_check": {
+      "checks": {
+        "baseline_and_quarantine": false,
+        "figures_ok": true,
+        "file_scope": false,
+        "frozen_gate_unchanged": true,
+        "hygiene_clean": true,
+        "lean_clean_and_mutations_killed": true,
+        "mirror_identical": true,
+        "pinned_w45_inputs": true,
+        "pytest_clean": false,
+        "replay_all_byte_identical": true,
+        "verdict_replay_byte_identical": true
+      },
+      "pytest_counts": {
+        "deselected": 0,
+        "errors": 0,
+        "failed": 2,
+        "passed": 32,
+        "skipped": 0,
+        "warnings": 0,
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "returncode": 1,
+      "stderr_tail": [],
+      "sub_verdict": "SM48_ACV_EIKONAL_UNITARY_CAUSAL_EXTERIOR_AND_PRINCIPAL3D_BRIDGE_COMPATIBLE",
+      "verdict": "EIKONAL_UNITARY_BRIDGE_VERIFIED"
+    },
+    "tree_after_runs": {
+      "changed_paths": [
+        "exploratory/wave46_eikonal_transplanckian_horizon_bridge/results/hygiene.json"
+      ],
+      "clean": false
+    }
+  },
+  "python": "3.12.11",
+  "schema_version": "w47_xeikonal_replay_v1"
+}
