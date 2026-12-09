@@ -12,7 +12,7 @@ from verdict import DESIGN
 
 HERE = Path(__file__).resolve().parent
 W47 = HERE.parent / "wave47_fermionscat_r2_clean_sm48_w261r2"
-sys.path[:0] = [str(HERE / "inputs"), str(W47)]
+sys.path[:0] = [str(HERE), str(HERE / "inputs"), str(W47)]
 import model as W  # noqa: E402
 import w46_amp as UV  # noqa: E402
 

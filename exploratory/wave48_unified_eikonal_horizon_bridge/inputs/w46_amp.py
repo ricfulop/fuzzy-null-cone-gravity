@@ -414,4 +414,3 @@ def z_grid(q0: float, q_split: float, n_bl: int, n_bulk: int):
     omt = np.concatenate((1.0 - q, q))
     wz = 2.0 * np.concatenate((wq, wq))
     return th, omt, wz
-
