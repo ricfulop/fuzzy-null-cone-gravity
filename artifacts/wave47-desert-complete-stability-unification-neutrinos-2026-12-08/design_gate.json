@@ -1,0 +1,82 @@
+{
+  "track": "W47-DESERT-COMPLETE",
+  "baseline": "56500fcfed15b9e5d6fe6d9d8d44ec16c45d62fc",
+  "pinned_readonly_sources": {
+    "w46_desert_bridge": "exploratory/wave46_desert_bridge_gluons_to_planck",
+    "w42_inv1": "exploratory/wave42_inv1_instanton_safe_chiral_smg",
+    "w46_xfermionscat": "exploratory/wave46_audit_x_fermionscat_sm48_w261r2",
+    "w43_w26_1r2_gate": "exploratory/wave43_w26_1r2_uv_gate_patch",
+    "w43_amd01_acceptance": "artifacts/wave43-w26-1r2-amd01-acceptance-2026-12-08.json",
+    "w43_bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1"
+  },
+  "labels_in_priority_order": [
+    "DESERT_COMPLETE_JOINT_SOLUTION_FOUND",
+    "OBSTRUCTED_DESERT_JOINT_NOGO",
+    "PARTIAL_DESERT_COMPLETE"
+  ],
+  "rules": {
+    "DESERT_COMPLETE_JOINT_SOLUTION_FOUND": "At least one and the same complete desert architecture family simultaneously satisfies all five architecture_requirements using its own unified field content and species weight W, all global_requirements hold, controls_resolved is True, and exact_nogo_proven is False. No pooling across incompatible architectures is permitted.",
+    "OBSTRUCTED_DESERT_JOINT_NOGO": "An exact mathematical obstruction proof covers every candidate class in the declared domain and no complete joint solution exists. Finite parameter scans or missing UV data cannot set exact_nogo_proven to True.",
+    "PARTIAL_DESERT_COMPLETE": "Neither a complete single-architecture joint solution nor an exact all-class no-go theorem is established, while controls_resolved is True (all C1, C2, C3 audits, Lean certificate, hygiene, and reproducibility checks executed cleanly)."
+  },
+  "candidate_families": [
+    "C1a_N1_unbroken_Z3lep",
+    "C1a_N2_broken_Z3lep_flavon",
+    "C1b_PatiSalam"
+  ],
+  "architecture_requirements": [
+    "full_2loop_consistent_rges",
+    "joint_gauge_unification_proton_and_species_safe",
+    "global_2loop_higgs_stability_2sigma_and_perturbative",
+    "neutrino_fork_resolved_masses_baryogenesis_proton_safe",
+    "live_w261r2_1loop_threshold_matched_admissible"
+  ],
+  "global_requirements": [
+    "pati_salam_2loop_audit_resolved",
+    "both_neutrino_fork_options_analyzed",
+    "lean_certificate_and_reproducibility_verified"
+  ],
+  "thresholds": {
+    "MP_GeV": 2.43536e18,
+    "SMG_GeV": 3.29e15,
+    "MZ_GeV": 91.1876,
+    "top_mass_GeV": 172.57,
+    "top_mass_sigma_GeV": 0.29,
+    "top_sigmas": [-2, -1, 0, 1, 2],
+    "higgs_mass_GeV": 125.20,
+    "higgs_mass_sigma_GeV": 0.11,
+    "base_sm48_weight_W0": 292,
+    "species_anchor_alpha20p5_GeV": 3.92231443625155e17,
+    "species_anchor_alpha100p5_GeV": 4.732563972775e16,
+    "superk_proton_floor_min_GeV": 1.11e16,
+    "superk_tau_p_90cl_yr": 2.4e34,
+    "unification_inverse_alpha_residual_max": 1e-7,
+    "pati_salam_min_M_PS_GeV": 1e10,
+    "perturbativity_alpha_max": 1.0,
+    "perturbativity_quartic_max": 12.566370614359172,
+    "perturbativity_yukawa_sq_max": 12.566370614359172,
+    "neutrino_mass_scale_eV": 0.05,
+    "eta_B_target": 6.12e-10,
+    "eta_B_sigma": 4e-12,
+    "eta_B_window_min": 6.08e-10,
+    "eta_B_window_max": 6.16e-10,
+    "delta_Neff_max": 0.17,
+    "relative_ode_tolerance": 1e-10,
+    "tight_relative_ode_tolerance": 1e-12,
+    "strict_c_hh_zero": true,
+    "strict_c_R2_zero": true
+  },
+  "pillars": {
+    "C1a": "Full consistent 2-loop RGEs for SM48 + real scalar portal S + QCD axion + minimal vector-like fermion multiplet(s) (Q, U, D, L, E and multi-copy / paired combinations), plus any active C2 mediators above their mass thresholds. Verify exact 2-loop gauge unification above the Super-K proton mediator floor and strictly below BOTH alpha_max=20.5 and tightened alpha_max=100.5 species ceilings scaled by sqrt(292/W), global 2-loop vacuum stability across +/-2 sigma top mass, and perturbativity up to M_P.",
+    "C1b": "Complete 2-loop Pati-Salam SU(4)_C x SU(2)_L x SU(2)_R system including gauge, Yukawa, and actual symmetry-breaking Higgs/bidoublet/triplet scalar quartic couplings. Test M_PS >= 1e10 GeV, global 2-loop scalar stability, Super-K proton floor, and recomputed tightened species ceiling.",
+    "C2_N1": "Unbroken INV-1 U(1)_{B-L} x Z_3^lep -> exact zero dim-6 proton decay, exact m_{beta beta} = 0, pure Dirac neutrino mass ~0.05 eV, and quantitative Boltzmann Dirac leptogenesis via Delta L = 0 heavy doublet mediators sequestering opposite lepton number in non-thermalized nu_R, checking eta_B in [6.08, 6.16]e-10 and Delta N_eff <= 0.17.",
+    "C2_N2": "Spontaneous breaking of Z_3^lep via Delta B = 0, Delta L = 2 flavon VEV <sigma> = M_R -> exact operator enumeration and Lean proof of residual Z_3^B x Z_2^{B-L} proton safety (dim-6/7 Delta B=1 and dim-9 Delta B=2 forbidden; dim-5 Weinberg allowed; dim-15/16 Delta B=3 first allowed; contrasted with Z_3^lep-only dim-7 sigma QQQL collapse), plus quantitative Type-I seesaw and Boltzmann thermal leptogenesis.",
+    "C3": "Explicit 1-loop threshold shifts (1/(16 pi^2) box/triangle/bubble contributions from the surviving desert spectrum) to on-shell EFT Wilson coefficients (g_2, f_2, g_3, beta, c_hpsi, c_R2F2, c_4psi) with strict c_hh = 0 and c_R2 = 0, combined with the clean repaired UV baseline and scored LIVE on read-only W26-1R2 uv_eft_gate.py in both dimensionless_M and physical_GeV units, plus negative controls."
+  },
+  "scope_and_hygiene": {
+    "no_paper_regulator_equation": true,
+    "no_full_4d_qg_consistency_claim": true,
+    "no_refuted_w26_1_citation": true,
+    "zero_remote_compute_or_gpu": true
+  }
+}
