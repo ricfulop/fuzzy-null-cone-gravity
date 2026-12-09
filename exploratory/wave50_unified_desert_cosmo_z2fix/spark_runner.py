@@ -4,6 +4,7 @@ from concurrent.futures import ProcessPoolExecutor
 import hashlib
 from itertools import product
 import json
+import multiprocessing
 import os
 from pathlib import Path
 import platform
@@ -25,11 +26,16 @@ def memory_kib():
 def process_tree(pid):
     directory = Path(f"/proc/{pid}")
     try:
-        children = (directory / f"task/{pid}/children").read_text().split()
         status = (directory / "status").read_text().splitlines()
-    except FileNotFoundError:
+    except (FileNotFoundError, ProcessLookupError):
         return 0
     rss = next((int(item.split()[1]) for item in status if item.startswith("VmRSS:")), 0)
+    children = set()
+    for child_file in (directory / "task").glob("*/children"):
+        try:
+            children.update(child_file.read_text().split())
+        except (FileNotFoundError, ProcessLookupError):
+            continue
     return rss + sum(process_tree(int(child)) for child in children)
 
 
@@ -79,7 +85,7 @@ def main():
     rows = []
     # Spawn before the watchdog is started. The monitored process group is the
     # run's own group, and workers inherit the caps from the shell.
-    with ProcessPoolExecutor(max_workers=WORKERS, mp_context=__import__("multiprocessing").get_context("spawn")) as pool:
+    with ProcessPoolExecutor(max_workers=WORKERS, mp_context=multiprocessing.get_context("spawn")) as pool:
         futures = [pool.submit(box_point, row) for row in offsets]
         monitor = threading.Thread(target=watch, daemon=True)
         monitor.start()
