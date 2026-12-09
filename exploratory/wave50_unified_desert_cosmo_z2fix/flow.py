@@ -53,6 +53,7 @@ def solve(offsets=(0, 0, 0), y=None, fa=None):
     mass = solution["M_VL_GeV"]
     lower = rge.Flow(point.x0, point.t0, math.log(mass), rge.events_for("N1", None, "full"), "full")
     diagnostics = [lower.diag, upper.diag]
+    upper.segments[:0] = lower.segments
     return {
         "offsets": list(offsets), "M_U": solution["M_U_GeV"], "M_2QD": mass,
         "alpha_U": solution["alpha_U"], "inverse_alpha_residual": solution["max_inv_alpha_residual"],

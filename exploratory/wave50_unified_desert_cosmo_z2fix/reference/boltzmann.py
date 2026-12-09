@@ -120,8 +120,9 @@ def annihilation_table(g2, g_y):
 
 
 def solve(y_nu1=0.005, y_u1=0.040, sin_delta=1.0, g2=0.5808, g_y=0.4186,
-          method="LSODA", rtol=1e-8, initial_nu_fraction=0.0, scattering=True):
-    m1, m2, y_nu2, y_u2, gstar = 1e12, 3e12, 0.080, 0.080, 171.75
+          method="LSODA", rtol=1e-8, initial_nu_fraction=0.0, scattering=True,
+          *, m1=1e12, m2=3e12, y_nu2=0.080, y_u2=0.080, gstar=171.75,
+          z_initial=0.1, initial_doublet_fraction=1.0):
     hubble = _hubble_M1(m1, gstar)
     entropy = _entropy_M1(m1, gstar)
     weight = y_nu1 ** 2 + 3 * y_u1 ** 2
@@ -164,7 +165,8 @@ def solve(y_nu1=0.005, y_u1=0.040, sin_delta=1.0, g2=0.5808, g_y=0.4186,
             [branch * d, 0, -branch * d * neq / 2 - scatter],
         ]
 
-    result = solve_ivp(rhs, (0.1, 35), [4 * _y_eq_shape(0.1), 0, 2 * initial_nu_fraction],
+    initial_doublet = initial_doublet_fraction * 4 * _y_eq_shape(z_initial)
+    result = solve_ivp(rhs, (z_initial, 35), [initial_doublet, 0, 2 * initial_nu_fraction],
                        method=method, jac=jacobian, rtol=rtol, atol=rtol * 1e-4)
     if not result.success:
         raise RuntimeError(result.message)
