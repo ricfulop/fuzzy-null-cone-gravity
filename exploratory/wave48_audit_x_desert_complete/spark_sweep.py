@@ -473,20 +473,12 @@ def main() -> int:
     workers = max(1, min(MAX_WORKERS, a.workers))
     t_start = time.monotonic()
 
-    plan = ["admission", {"phase": "p1a_box", "unit": "points"}, {"phase": "p1a_full_n1", "unit": "points"},
-            {"phase": "p1a_fine", "unit": "points"}, {"phase": "p1b_portal", "unit": "points"},
-            {"phase": "p1c_decay", "unit": "points"}, {"phase": "p1c_boundary", "unit": "points"},
-            {"phase": "p1d_pati_salam", "unit": "points"}, {"phase": "p1e_flavon", "unit": "points"},
-            {"phase": "f1_flags", "unit": "points"}, {"phase": "p2_benchmarks", "unit": "points"},
-            {"phase": "p2a_corridor", "unit": "points"}, {"phase": "p2b_corridor", "unit": "points"}, "emit"]
-    say({"plan": plan})
-    say({"phase": "admission"})
     adm = admission_probe()
-    print("ADMISSION " + json.dumps(adm, sort_keys=True), flush=True)
     ledger: dict = {"host": adm["node"], "arch": adm["machine"], "run_id": os.environ.get(RUN_ID_ENV),
                     "paid_usd": PAID_USD, "workers": workers, "smoke": bool(a.smoke), "files": {},
                     "admission": adm}
     if not adm["admitted"]:
+        print("ADMISSION " + json.dumps(adm, sort_keys=True), flush=True)
         ledger["status"] = "admission_refused"
         print("LEDGER " + json.dumps(clean(ledger, False), sort_keys=True), flush=True)
         print("SUMMARY admission_refused", flush=True)
@@ -496,6 +488,23 @@ def main() -> int:
     from concurrent.futures import ProcessPoolExecutor
 
     grids = build_grids(a.smoke)
+    stages = [("p1a_box", "p1a"), ("p1a_full_n1", "p1a_full_n1"), ("p1a_fine", "p1a_fine"),
+              ("p1b_portal", "p1b"), ("p1c_decay", "p1c"), ("p1c_boundary", None), ("p1d_pati_salam", 1),
+              ("p1e_flavon", "p1e"), ("f1_flags", "c1"), ("p2_benchmarks", 2), ("p2a_corridor", "p2a"),
+              ("p2b_corridor", "p2b")]
+    plan: list = [{"phase": "admission", "of": 1, "unit": "checks"}]
+    for phase, key in stages:
+        if key is None:
+            plan.append({"phase": phase, "unit": "points"})
+            continue
+        n = key if isinstance(key, int) else len(grids[key])
+        if n:
+            plan.append({"phase": phase, "of": n, "unit": "points"})
+    n_files = 13 if grids["p1a_fine"] else 12
+    plan.append({"phase": "emit", "of": n_files, "unit": "files"})
+    say({"plan": plan})
+    say({"phase": "admission", "step": 1, "of": 1, "unit": "checks"})
+    print("ADMISSION " + json.dumps(adm, sort_keys=True), flush=True)
     results: dict = {}
     with ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context("spawn")) as pool:
         box = run_map(pool, task_box, grids["p1a"], "p1a_box", 2)
@@ -509,8 +518,12 @@ def main() -> int:
             fine = run_map(pool, task_box_compact, grids["p1a_fine"], "p1a_fine", 4)
             results["p1a_fine.json"] = {"records": fine, "summary": summarize_box(fine),
                                         "offsets_sigma": list(OFFSETS13)}
+            fs = results["p1a_fine.json"]["summary"]
+            say({"m": {"fine_a7_fail_N1": len(fs.get("N1", {}).get("a7_failures_2sigma", [])),
+                       "fine_a7_fail_N2": len(fs.get("N2", {}).get("a7_failures_2sigma", []))}})
         portal = run_map(pool, task_portal, grids["p1b"], "p1b_portal", 8)
         results["p1b_portal.json"] = {"records": portal}
+        say({"m": {"p1b_stable_frac": sum(1 for r in portal if r.get("stable_and_perturbative")) / max(1, len(portal))}})
         decay = run_map(pool, task_decay, grids["p1c"], "p1c_decay", 1)
         bnd_items = []
         for arch in ("N1", "N2"):
@@ -528,18 +541,23 @@ def main() -> int:
                     bnd_items.append((arch, kt, last_pass, first_fail, 6 if a.smoke else 24))
         bnd = run_map(pool, task_boundary, bnd_items, "p1c_boundary", 1) if bnd_items else []
         results["p1c_decay.json"] = {"records": decay, "boundaries": bnd, "y_grid": grids["p1c_y"]}
+        if bnd:
+            say({"m": {"decay_y_boundary": min(b["y_first_fail"] for b in bnd)}})
         ps = run_map(pool, task_call, [("ps2l", "ps_audit")], "p1d_pati_salam", 1)[0]
         results["p1d_pati_salam.json"] = ps
         fla = run_map(pool, task_flavon, grids["p1e"], "p1e_flavon", 2)
         results["p1e_flavon.json"] = {"records": fla}
+        say({"m": {"p1e_stable_points": sum(1 for r in fla if r.get("stable_and_perturbative"))}})
         c1 = run_map(pool, task_c1, grids["c1"], "f1_flags", 1)
         results["f1_flags.json"] = {f"{r.get('arch')}_{r.get('mode')}": r for r in c1}
         bench = run_map(pool, task_call, [("boltz", "selftest"), ("ps2l", "selftest")], "p2_benchmarks", 1)
         results["p2_benchmarks.json"] = {"boltz_selftest": bench[0], "ps2l_selftest": bench[1]}
         p2a = run_map(pool, task_n1_corridor, grids["p2a"], "p2a_corridor", 8)
         results["p2a_corridor.json"] = {"records": p2a}
+        say({"m": {"p2a_ok_frac": sum(1 for r in p2a if r.get("ok")) / max(1, len(p2a))}})
         p2b = run_map(pool, task_n2_corridor, grids["p2b"], "p2b_corridor", 16)
         results["p2b_corridor.json"] = {"records": p2b}
+        say({"m": {"p2b_ok_frac": sum(1 for r in p2b if r.get("ok")) / max(1, len(p2b))}})
 
     say({"phase": "emit", "step": 0, "of": len(results) + 2, "unit": "files"})
     results["snapshot_custody.json"] = snapshot_custody()
@@ -553,6 +571,7 @@ def main() -> int:
         if isinstance(recs, list):
             errors += sum(1 for r in recs if isinstance(r, dict) and "error" in r)
     ledger["task_errors"] = errors
+    say({"m": {"task_errors": errors}})
     ledger["wall_s"] = round(time.monotonic() - t_start, 1)
     ledger["peak_rss"] = peak_rss_mb()
     ledger["peak_rss_mb"] = ledger["peak_rss"]["bound_parent_plus_4_children_mb"]
