@@ -1,0 +1,55 @@
+{
+ "amend_triggers": {
+  "A10_replay_or_portability_failure": false,
+  "A11_pati_salam_claim_not_reproduced": false,
+  "A12_negative_controls_not_reproduced": false,
+  "A1_w46_correction_claim_wrong": false,
+  "A2_c1_benchmark_not_reproduced": false,
+  "A3_report_number_mismatch": true,
+  "A4_tautological_certification_flag": true,
+  "A5_c3_threshold_matching_invalid": true,
+  "A6_boltzmann_benchmark_not_reproduced": true,
+  "A7_dense_sweep_robustness_failure": true,
+  "A8_operator_claim_not_reproduced": true,
+  "A9_untracked_coupling_inconsistency": true
+ },
+ "controls_resolved": true,
+ "diagnostic_w47_labels": {
+  "F123_name_faithful": "DESERT_COMPLETE_JOINT_SOLUTION_FOUND",
+  "F123_radial_vev_reading": "DESERT_COMPLETE_JOINT_SOLUTION_FOUND",
+  "F1_strict_N2_full_flow_unification": "DESERT_COMPLETE_JOINT_SOLUTION_FOUND",
+  "F2_name_faithful": "DESERT_COMPLETE_JOINT_SOLUTION_FOUND",
+  "F2_radial_vev_reading": "DESERT_COMPLETE_JOINT_SOLUTION_FOUND"
+ },
+ "evidence": "results/analysis.json",
+ "fired_amend": [
+  "A3_report_number_mismatch",
+  "A4_tautological_certification_flag",
+  "A5_c3_threshold_matching_invalid",
+  "A6_boltzmann_benchmark_not_reproduced",
+  "A7_dense_sweep_robustness_failure",
+  "A8_operator_claim_not_reproduced",
+  "A9_untracked_coupling_inconsistency"
+ ],
+ "fired_refute": [
+  "R3_w47_reducer_flips_under_F2",
+  "R5_w47_reducer_flips_under_F123"
+ ],
+ "label": "REFUTED",
+ "reducer": "verdict.py (Task-0 freeze 4f154ff0, unchanged)",
+ "refute_triggers": {
+  "R1_custody_provenance_broken": false,
+  "R2_w47_reducer_flips_under_F1": false,
+  "R3_w47_reducer_flips_under_F2": true,
+  "R4_w47_reducer_flips_under_F3": false,
+  "R5_w47_reducer_flips_under_F123": true
+ },
+ "track": "W48-XDESERT",
+ "w47_labels": {
+  "F0": "DESERT_COMPLETE_JOINT_SOLUTION_FOUND",
+  "F1": "DESERT_COMPLETE_JOINT_SOLUTION_FOUND",
+  "F123": "PARTIAL_DESERT_COMPLETE",
+  "F2": "PARTIAL_DESERT_COMPLETE",
+  "F3": "DESERT_COMPLETE_JOINT_SOLUTION_FOUND"
+ }
+}
