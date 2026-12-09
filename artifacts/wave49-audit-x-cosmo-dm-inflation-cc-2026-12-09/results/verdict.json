@@ -1,0 +1,218 @@
+{
+ "amend_triggers": {
+  "A10_replay_or_portability_failure": false,
+  "A11_negative_controls_not_reproduced": false,
+  "A12_supertrace_or_cc_recount_mismatch": true,
+  "A13_vl_decay_window_not_reproduced": true,
+  "A1_corridor_running_claim_not_reproduced": false,
+  "A2_inflation_observables_not_reproduced": false,
+  "A3_w261r2_scoring_invalid": true,
+  "A4_tautological_certification_flag": true,
+  "A5_report_number_mismatch": true,
+  "A6_pq_assignment_or_selection_rule_claim_wrong": true,
+  "A7_fa_backreaction_or_pq_completeness": true,
+  "A8_axion_relic_not_reproduced": true,
+  "A9_singlet_vev_z2_wall_hazard_unexamined": true
+ },
+ "audit_target": "4d4348c9099ea0f69ee87e654755492928d29268",
+ "controls_resolved": true,
+ "fired_amend": [
+  "A12_supertrace_or_cc_recount_mismatch",
+  "A13_vl_decay_window_not_reproduced",
+  "A3_w261r2_scoring_invalid",
+  "A4_tautological_certification_flag",
+  "A5_report_number_mismatch",
+  "A6_pq_assignment_or_selection_rule_claim_wrong",
+  "A7_fa_backreaction_or_pq_completeness",
+  "A8_axion_relic_not_reproduced",
+  "A9_singlet_vev_z2_wall_hazard_unexamined"
+ ],
+ "fired_refute": [],
+ "frozen_label": "COSMO_DM_INFLATION_VIABLE_CC_OBSTRUCTED",
+ "label": "AMENDED",
+ "label_error": null,
+ "refute_triggers": {
+  "R1_custody_provenance_broken": false,
+  "R2_w48_reducer_flips_under_F1": false,
+  "R3_w48_reducer_flips_under_F2": false,
+  "R4_w48_reducer_flips_under_F3": false,
+  "R5_w48_reducer_flips_under_F123": false
+ },
+ "repair_set_overrides": {
+  "D1_F123_broad_domain_wall_reading": {
+   "candidates": {
+    "C1a_N1_unbroken_Z3lep": {
+     "m1_dm_dw_isocurvature_viable": false,
+     "m1_vl_2qd_bbn_fcnc_stability_safe": true,
+     "m2_inflation_planck_bk_viable": true,
+     "m2_inflation_species_unitarity_and_w261r2_admissible": true,
+     "m3_cc_structural_cancellation_found": false
+    },
+    "C1a_N2_broken_Z3lep_flavon": {
+     "m1_dm_dw_isocurvature_viable": false,
+     "m1_vl_2qd_bbn_fcnc_stability_safe": true,
+     "m2_inflation_planck_bk_viable": true,
+     "m2_inflation_species_unitarity_and_w261r2_admissible": true,
+     "m3_cc_structural_cancellation_found": false
+    }
+   },
+   "cc_obstruction_certified": true,
+   "controls_resolved": true,
+   "global_checks": {
+    "lean_certificate_and_reproducibility_verified": true,
+    "m1_ndw_and_dm_sweep_completed": true,
+    "m2_inflation_sweep_and_controls_verified": true,
+    "m3_cc_19decade_budget_and_supertraces_computed": true,
+    "spark_provenance_verified": true
+   }
+  },
+  "D1_F2_broad_domain_wall_reading": {
+   "candidates": {
+    "C1a_N1_unbroken_Z3lep": {
+     "m1_dm_dw_isocurvature_viable": false,
+     "m1_vl_2qd_bbn_fcnc_stability_safe": true
+    },
+    "C1a_N2_broken_Z3lep_flavon": {
+     "m1_dm_dw_isocurvature_viable": false,
+     "m1_vl_2qd_bbn_fcnc_stability_safe": true
+    }
+   },
+   "global_checks": {
+    "m1_ndw_and_dm_sweep_completed": true
+   }
+  },
+  "D3_F1_full_declared_spectrum": {
+   "candidates": {
+    "C1a_N1_unbroken_Z3lep": {
+     "m2_inflation_planck_bk_viable": true,
+     "m2_inflation_species_unitarity_and_w261r2_admissible": true
+    },
+    "C1a_N2_broken_Z3lep_flavon": {
+     "m2_inflation_planck_bk_viable": false,
+     "m2_inflation_species_unitarity_and_w261r2_admissible": false
+    }
+   },
+   "global_checks": {
+    "m2_inflation_sweep_and_controls_verified": true
+   }
+  },
+  "F0": {},
+  "F1": {
+   "candidates": {
+    "C1a_N1_unbroken_Z3lep": {
+     "m2_inflation_planck_bk_viable": true,
+     "m2_inflation_species_unitarity_and_w261r2_admissible": true
+    },
+    "C1a_N2_broken_Z3lep_flavon": {
+     "m2_inflation_planck_bk_viable": true,
+     "m2_inflation_species_unitarity_and_w261r2_admissible": true
+    }
+   },
+   "global_checks": {
+    "m2_inflation_sweep_and_controls_verified": true
+   }
+  },
+  "F123": {
+   "candidates": {
+    "C1a_N1_unbroken_Z3lep": {
+     "m1_dm_dw_isocurvature_viable": true,
+     "m1_vl_2qd_bbn_fcnc_stability_safe": true,
+     "m2_inflation_planck_bk_viable": true,
+     "m2_inflation_species_unitarity_and_w261r2_admissible": true,
+     "m3_cc_structural_cancellation_found": false
+    },
+    "C1a_N2_broken_Z3lep_flavon": {
+     "m1_dm_dw_isocurvature_viable": true,
+     "m1_vl_2qd_bbn_fcnc_stability_safe": true,
+     "m2_inflation_planck_bk_viable": true,
+     "m2_inflation_species_unitarity_and_w261r2_admissible": true,
+     "m3_cc_structural_cancellation_found": false
+    }
+   },
+   "cc_obstruction_certified": true,
+   "controls_resolved": true,
+   "global_checks": {
+    "lean_certificate_and_reproducibility_verified": true,
+    "m1_ndw_and_dm_sweep_completed": true,
+    "m2_inflation_sweep_and_controls_verified": true,
+    "m3_cc_19decade_budget_and_supertraces_computed": true,
+    "spark_provenance_verified": true
+   }
+  },
+  "F2": {
+   "candidates": {
+    "C1a_N1_unbroken_Z3lep": {
+     "m1_dm_dw_isocurvature_viable": true,
+     "m1_vl_2qd_bbn_fcnc_stability_safe": true
+    },
+    "C1a_N2_broken_Z3lep_flavon": {
+     "m1_dm_dw_isocurvature_viable": true,
+     "m1_vl_2qd_bbn_fcnc_stability_safe": true
+    }
+   },
+   "global_checks": {
+    "m1_ndw_and_dm_sweep_completed": true
+   }
+  },
+  "F3": {
+   "candidates": {
+    "C1a_N1_unbroken_Z3lep": {
+     "m3_cc_structural_cancellation_found": false
+    },
+    "C1a_N2_broken_Z3lep_flavon": {
+     "m3_cc_structural_cancellation_found": false
+    }
+   },
+   "cc_obstruction_certified": true,
+   "global_checks": {
+    "m3_cc_19decade_budget_and_supertraces_computed": true
+   }
+  }
+ },
+ "scope": "Limited audit of W48's corridor, inflation, dark-matter and vacuum-energy claims with perturbative two-loop RGEs, a single- and two-field Einstein-frame inflation solver, a misalignment ODE and supertrace counting; it makes no claim of full nonperturbative 4D quantum-gravity consistency.",
+ "track": "W49-XCOSMO",
+ "w48_reducer_on_diagnostics": {
+  "D1_F123_broad_domain_wall_reading": {
+   "error": null,
+   "flips": true,
+   "label": "COSMO_PARTIAL_WITH_OBSTRUCTIONS"
+  },
+  "D1_F2_broad_domain_wall_reading": {
+   "error": null,
+   "flips": true,
+   "label": "COSMO_PARTIAL_WITH_OBSTRUCTIONS"
+  },
+  "D3_F1_full_declared_spectrum": {
+   "error": null,
+   "flips": false,
+   "label": "COSMO_DM_INFLATION_VIABLE_CC_OBSTRUCTED"
+  }
+ },
+ "w48_reducer_on_repair_sets": {
+  "F0": {
+   "error": null,
+   "flips": false,
+   "label": "COSMO_DM_INFLATION_VIABLE_CC_OBSTRUCTED"
+  },
+  "F1": {
+   "error": null,
+   "flips": false,
+   "label": "COSMO_DM_INFLATION_VIABLE_CC_OBSTRUCTED"
+  },
+  "F123": {
+   "error": null,
+   "flips": false,
+   "label": "COSMO_DM_INFLATION_VIABLE_CC_OBSTRUCTED"
+  },
+  "F2": {
+   "error": null,
+   "flips": false,
+   "label": "COSMO_DM_INFLATION_VIABLE_CC_OBSTRUCTED"
+  },
+  "F3": {
+   "error": null,
+   "flips": false,
+   "label": "COSMO_DM_INFLATION_VIABLE_CC_OBSTRUCTED"
+  }
+ }
+}

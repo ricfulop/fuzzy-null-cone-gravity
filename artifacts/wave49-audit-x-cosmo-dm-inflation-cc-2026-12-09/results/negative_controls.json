@@ -1,0 +1,413 @@
+{
+ "a11_fired": false,
+ "audit_commit": "4d4348c9099ea0f69ee87e654755492928d29268",
+ "controls": {
+  "coupled_5x5_chpsi_wall": {
+   "excluded_only_by_coupled_sdp_ok": true,
+   "params": {
+    "M_KK": "3290000000000000.0",
+    "M_P_GeV": "2435360000000000000",
+    "M_s": "3290000000000000.0",
+    "beta": "0",
+    "c_4psi": "1.0000000000000000e+0",
+    "c_R2": "0",
+    "c_R2F2": "0",
+    "c_hh": "0",
+    "c_hpsi": "2.5e7",
+    "f_2": "0",
+    "g_2": "2.0000000000000000e+0",
+    "g_3": "0",
+    "m_IR_over_M": "1/1000000",
+    "units": "dimensionless_M"
+   },
+   "replayed": {
+    "admissible": false,
+    "coupled_multichannel_margins": {
+     "W26_1R_witness_pure_g2": 279.97212986930555,
+     "W26_1R_witness_rn_wgc_2x2": 873.8147150871271,
+     "W26_1R_witness_rn_wgc_4x4": 916.409439218243,
+     "W26_1R_witness_rn_wgc_5x5": -342.54651177424813
+    },
+    "coupled_multichannel_pass": false,
+    "excluded_only_by_coupled_sdp": true,
+    "failed_bounds": [
+     "W26_1R_witness_rn_wgc_5x5"
+    ],
+    "min_coupled_margin": -342.54651177424813,
+    "min_single_channel_margin": 108.13330371519281,
+    "single_channel_margins": {
+     "A1c_gg_2x2_rn_wgc": 922.0125537702709,
+     "A1c_lin_beta": 223.98764144213376,
+     "A1c_pure_g2": 320.3640811142378,
+     "A5_cartesian_rn_wgc": 1433.9224072907652,
+     "A5_single_g2": 388.9724507285793,
+     "W26_1R_hgamma_beta2_univ": 108.13330371519281
+    },
+    "single_channel_pass": true,
+    "status": "REJECT_COUPLED_SDP",
+    "undecided_bounds": [],
+    "validation_errors": []
+   },
+   "replays_to_stated": true,
+   "stated_in_w48_m2_spark": {
+    "excluded_only_by_coupled_sdp": true,
+    "passed": true,
+    "status": "REJECT_COUPLED_SDP"
+   },
+   "status_matches_stated": true,
+   "w48_pass_rule_holds_on_replay": true,
+   "w48_pass_rule_statuses": [
+    "REJECT_COUPLED_SDP"
+   ],
+   "w48_source_line": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py:809"
+  },
+  "negative_chh_wall": {
+   "excluded_only_by_coupled_sdp_ok": true,
+   "params": {
+    "M_KK": "3290000000000000.0",
+    "M_P_GeV": "2435360000000000000",
+    "M_s": "3290000000000000.0",
+    "beta": "0",
+    "c_4psi": "1.0000000000000000e+0",
+    "c_R2": "0",
+    "c_R2F2": "0",
+    "c_hh": "-1e5",
+    "c_hpsi": "7.8710786602000000e-1",
+    "f_2": "0",
+    "g_2": "2.0000000000000000e+0",
+    "g_3": "0",
+    "m_IR_over_M": "1/1000000",
+    "units": "dimensionless_M"
+   },
+   "replayed": {
+    "admissible": false,
+    "coupled_multichannel_margins": {
+     "W26_1R_witness_pure_g2": 279.97212986930555,
+     "W26_1R_witness_rn_wgc_2x2": 873.8147150871271,
+     "W26_1R_witness_rn_wgc_4x4": -11083.590560781757,
+     "W26_1R_witness_rn_wgc_5x5": -11060.495270087473
+    },
+    "coupled_multichannel_pass": false,
+    "excluded_only_by_coupled_sdp": true,
+    "failed_bounds": [
+     "W26_1R_witness_rn_wgc_4x4",
+     "W26_1R_witness_rn_wgc_5x5"
+    ],
+    "min_coupled_margin": -11083.590560781757,
+    "min_single_channel_margin": 108.13330371519281,
+    "single_channel_margins": {
+     "A1c_gg_2x2_rn_wgc": 922.0125537702709,
+     "A1c_lin_beta": 223.98764144213376,
+     "A1c_pure_g2": 320.3640811142378,
+     "A5_cartesian_rn_wgc": 1433.9224072907652,
+     "A5_single_g2": 388.9724507285793,
+     "W26_1R_hgamma_beta2_univ": 108.13330371519281
+    },
+    "single_channel_pass": true,
+    "status": "REJECT_COUPLED_SDP",
+    "undecided_bounds": [],
+    "validation_errors": []
+   },
+   "replays_to_stated": true,
+   "stated_in_w48_m2_spark": {
+    "passed": true,
+    "status": "REJECT_COUPLED_SDP"
+   },
+   "status_matches_stated": true,
+   "w48_pass_rule_holds_on_replay": true,
+   "w48_pass_rule_statuses": [
+    "REJECT_SINGLE_CHANNEL",
+    "REJECT_COUPLED_SDP"
+   ],
+   "w48_source_line": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py:812"
+  },
+  "scale_only_missing_keys": {
+   "excluded_only_by_coupled_sdp_ok": true,
+   "params": {
+    "M_KK": "3290000000000000.0",
+    "M_P_GeV": "2435360000000000000",
+    "M_s": "3290000000000000.0",
+    "m_IR_over_M": "1/1000000",
+    "units": "dimensionless_M"
+   },
+   "replayed": {
+    "admissible": false,
+    "coupled_multichannel_margins": {},
+    "coupled_multichannel_pass": false,
+    "excluded_only_by_coupled_sdp": false,
+    "failed_bounds": [],
+    "min_coupled_margin": null,
+    "min_single_channel_margin": null,
+    "single_channel_margins": {},
+    "single_channel_pass": false,
+    "status": "FAIL_CLOSED_INVALID",
+    "undecided_bounds": [],
+    "validation_errors": [
+     "missing_required_key:g_2",
+     "missing_required_key:f_2",
+     "missing_required_key:g_3",
+     "missing_required_key:beta",
+     "missing_required_key:c_R2",
+     "missing_required_key:c_hpsi"
+    ]
+   },
+   "replays_to_stated": true,
+   "stated_in_w48_m2_spark": {
+    "passed": true,
+    "status": "FAIL_CLOSED_INVALID"
+   },
+   "status_matches_stated": true,
+   "w48_pass_rule_holds_on_replay": true,
+   "w48_pass_rule_statuses": [
+    "FAIL_CLOSED_INVALID"
+   ],
+   "w48_source_line": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py:807"
+  },
+  "weak_coupling_wall_half_MP": {
+   "excluded_only_by_coupled_sdp_ok": true,
+   "params": {
+    "M_KK": "1.21768e+18",
+    "M_P_GeV": "2435360000000000000",
+    "M_s": "1.21768e+18",
+    "beta": "0",
+    "c_4psi": "1.0000000000000000e+0",
+    "c_R2": "0",
+    "c_R2F2": "0",
+    "c_hh": "0",
+    "c_hpsi": "7.8710786602000000e-1",
+    "f_2": "0",
+    "g_2": "2.0000000000000000e+0",
+    "g_3": "0",
+    "m_IR_over_M": "1/1000000",
+    "units": "dimensionless_M"
+   },
+   "replayed": {
+    "admissible": false,
+    "coupled_multichannel_margins": {},
+    "coupled_multichannel_pass": false,
+    "excluded_only_by_coupled_sdp": false,
+    "failed_bounds": [],
+    "min_coupled_margin": null,
+    "min_single_channel_margin": null,
+    "single_channel_margins": {},
+    "single_channel_pass": false,
+    "status": "FAIL_CLOSED_INVALID",
+    "undecided_bounds": [],
+    "validation_errors": [
+     "weak_coupling_scope_violated:M_eff_ge_0.5_M_P"
+    ]
+   },
+   "replays_to_stated": true,
+   "stated_in_w48_m2_spark": {
+    "passed": true,
+    "status": "FAIL_CLOSED_INVALID"
+   },
+   "status_matches_stated": true,
+   "w48_pass_rule_holds_on_replay": true,
+   "w48_pass_rule_statuses": [
+    "FAIL_CLOSED_INVALID"
+   ],
+   "w48_source_line": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py:810"
+  },
+  "wrong_sign_g2_minus500": {
+   "excluded_only_by_coupled_sdp_ok": true,
+   "params": {
+    "M_KK": "3290000000000000.0",
+    "M_P_GeV": "2435360000000000000",
+    "M_s": "3290000000000000.0",
+    "beta": "0",
+    "c_4psi": "1.0000000000000000e+0",
+    "c_R2": "0",
+    "c_R2F2": "0",
+    "c_hh": "0",
+    "c_hpsi": "7.8710786602000000e-1",
+    "f_2": "0",
+    "g_2": "-500",
+    "g_3": "0",
+    "m_IR_over_M": "1/1000000",
+    "units": "dimensionless_M"
+   },
+   "replayed": {
+    "admissible": false,
+    "coupled_multichannel_margins": {
+     "W26_1R_witness_pure_g2": -222.02787013069442,
+     "W26_1R_witness_rn_wgc_2x2": 371.81471508712707,
+     "W26_1R_witness_rn_wgc_4x4": 414.4094392182431,
+     "W26_1R_witness_rn_wgc_5x5": 437.504729912528
+    },
+    "coupled_multichannel_pass": false,
+    "excluded_only_by_coupled_sdp": false,
+    "failed_bounds": [
+     "A1c_pure_g2",
+     "A5_single_g2",
+     "W26_1R_witness_pure_g2"
+    ],
+    "min_coupled_margin": -222.02787013069442,
+    "min_single_channel_margin": -181.63591888576218,
+    "single_channel_margins": {
+     "A1c_gg_2x2_rn_wgc": 420.0125537702708,
+     "A1c_lin_beta": 223.98764144213376,
+     "A1c_pure_g2": -181.63591888576218,
+     "A5_cartesian_rn_wgc": 931.9224072907651,
+     "A5_single_g2": -113.02754927142068,
+     "W26_1R_hgamma_beta2_univ": 108.13330371519281
+    },
+    "single_channel_pass": false,
+    "status": "REJECT_SINGLE_CHANNEL",
+    "undecided_bounds": [],
+    "validation_errors": []
+   },
+   "replays_to_stated": true,
+   "stated_in_w48_m2_spark": {
+    "passed": true,
+    "status": "REJECT_SINGLE_CHANNEL"
+   },
+   "status_matches_stated": true,
+   "w48_pass_rule_holds_on_replay": true,
+   "w48_pass_rule_statuses": [
+    "REJECT_SINGLE_CHANNEL"
+   ],
+   "w48_source_line": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py:808"
+  }
+ },
+ "gate": {
+  "bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+  "bounds_sha256_matches_w48_pin": true,
+  "path": "exploratory/wave43_w26_1r2_uv_gate_patch/uv_eft_gate.py",
+  "source_matches_audit_commit_and_w48": true,
+  "source_sha256_audit_commit": "613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646",
+  "source_sha256_stated_by_w48": "613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646",
+  "source_sha256_worktree": "613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646",
+  "w43_lane_tree_audit": "e6f013afde60c4148d93964aa72fac5acdcd2c0e",
+  "w43_lane_tree_head": "e6f013afde60c4148d93964aa72fac5acdcd2c0e",
+  "w47_results_blob_audit": "426fad8336c42f72f6c2d8bb7a7f712e95b20277",
+  "w47_results_blob_head": "426fad8336c42f72f6c2d8bb7a7f712e95b20277"
+ },
+ "inputs": {
+  "good_baseline_params": {
+   "M_KK": "3290000000000000.0",
+   "M_P_GeV": "2435360000000000000",
+   "M_s": "3290000000000000.0",
+   "beta": "0",
+   "c_4psi": "1.0000000000000000e+0",
+   "c_R2": "0",
+   "c_R2F2": "0",
+   "c_hh": "0",
+   "c_hpsi": "7.8710786602000000e-1",
+   "f_2": "0",
+   "g_2": "2.0000000000000000e+0",
+   "g_3": "0",
+   "m_IR_over_M": "1/1000000",
+   "units": "dimensionless_M"
+  },
+  "uv_base_mech_b_sm48_pole_free": {
+   "beta": 0.0,
+   "c_4psi": 1.0,
+   "c_R2": 0.0,
+   "c_R2F2": 0.0,
+   "c_hh": 0.0,
+   "c_hpsi": 0.78710786602,
+   "f_2": 0.0,
+   "g_2": 2.0,
+   "g_3": 0.0
+  }
+ },
+ "isolation": "python -I -B child, cwd = W43 lane, minimal env (PATH, PYTHONDONTWRITEBYTECODE, thread caps 1); W48 code not imported (transcribed from text, lines verified)",
+ "n_controls": 5,
+ "n_replayed_to_stated": 5,
+ "transcription_checks": [
+  {
+   "file": "exploratory/wave48_cosmo_dm_inflation_cc/cosmo_rge.py",
+   "line": 23,
+   "verified": true
+  },
+  {
+   "file": "exploratory/wave48_cosmo_dm_inflation_cc/cosmo_rge.py",
+   "line": 24,
+   "verified": true
+  },
+  {
+   "file": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py",
+   "line": 34,
+   "verified": true
+  },
+  {
+   "file": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py",
+   "line": 42,
+   "verified": true
+  },
+  {
+   "file": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py",
+   "line": 43,
+   "verified": true
+  },
+  {
+   "file": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py",
+   "line": 44,
+   "verified": true
+  },
+  {
+   "file": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py",
+   "line": 631,
+   "verified": true
+  },
+  {
+   "file": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py",
+   "line": 632,
+   "verified": true
+  },
+  {
+   "file": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py",
+   "line": 633,
+   "verified": true
+  },
+  {
+   "file": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py",
+   "line": 803,
+   "verified": true
+  },
+  {
+   "file": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py",
+   "line": 804,
+   "verified": true
+  },
+  {
+   "file": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py",
+   "line": 805,
+   "verified": true
+  },
+  {
+   "file": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py",
+   "line": 807,
+   "verified": true
+  },
+  {
+   "file": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py",
+   "line": 808,
+   "verified": true
+  },
+  {
+   "file": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py",
+   "line": 809,
+   "verified": true
+  },
+  {
+   "file": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py",
+   "line": 810,
+   "verified": true
+  },
+  {
+   "file": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py",
+   "line": 812,
+   "verified": true
+  },
+  {
+   "file": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py",
+   "line": 1236,
+   "verified": true
+  }
+ ],
+ "trigger": "A11_negative_controls_not_reproduced",
+ "trigger_text": "Any of W48's five live W26-1R2 negative controls does not replay to its stated status (and, for the coupled c_hpsi wall, excluded_only_by_coupled_sdp) through the read-only W43 gate in an isolated child process.",
+ "w48_stated_all_negative_controls_rejected": true
+}
