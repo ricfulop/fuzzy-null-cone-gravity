@@ -1,0 +1,778 @@
+{
+ "a8": {
+  "cond_counts": false,
+  "cond_witness": true,
+  "cond_witness_detail": "sigma^dag (uc dc dc)^3 L^dag H^dag has n_L = 9 and n_R = 1 (both odd): under the design-gate Lorentz parity rule it needs one derivative, so its dimensions are UV 18 and post-VEV 17, not the stated 17 and 16; its gauge and selection checks pass",
+  "cond_z6_dB12_le15": false,
+  "fired": true,
+  "fired_by": [
+   "cond_witness"
+  ]
+ },
+ "conventions": {
+  "content_level_only": "Bose/Fermi vanishing is not imposed (diagnostics reported)",
+  "derivative_rule_gate": "one derivative charged when n_L and n_R are both odd",
+  "derivative_rule_w47": "none (W47 pillar_c2.py lines 300-312 check only an even fermion count)",
+  "fermions": "left-handed Weyl; negative net count = Hermitian conjugate (right-handed)",
+  "field_strengths": "omitted (gauge neutral, raise dimension only; same as W47)",
+  "postvev_dim": "uv_dim - |n_sig|",
+  "w47_recording_filter": "dim 4..9, canonical sign, kept iff dB != 0 or dL_sm != 0 or n_sig != 0"
+ },
+ "dim9_gate_convention": {
+  "U1_dB_pm1_uv_dim6": 6,
+  "U1xZ3_dB_nonzero": 0,
+  "Z3_dB_pm1": 64,
+  "Z3_dB_pm1_postvev_dim6": 12,
+  "Z3_dB_pm1_postvev_dim6_by_uv_dim": {
+   "7": 6,
+   "8": 6
+  },
+  "bose_vanishing_H_only_doublet_contents": 29,
+  "total_recorded_dim4_to_9": 514
+ },
+ "dim9_w47_convention": {
+  "U1_dB_pm1_uv_dim6": 6,
+  "U1xZ3_dB_nonzero": 0,
+  "Z3_dB_pm1": 86,
+  "Z3_dB_pm1_postvev_dim6": 20,
+  "Z3_dB_pm1_postvev_dim6_by_uv_dim": {
+   "7": 10,
+   "8": 10
+  },
+  "bose_vanishing_H_only_doublet_contents": 66,
+  "total_recorded_dim4_to_9": 631
+ },
+ "f2_conditions": {
+  "N1_no_dB1_U1xZ3_any_dim": true,
+  "N1_operator_part_pass": true,
+  "N2_no_dB12_le15_both_regimes": true,
+  "N2_operator_part_pass": true,
+  "N2_sigma_nucnuc_dim4_allowed": true,
+  "N2_weinberg_postvev_dim5_allowed": true
+ },
+ "first_dB3_dims": {
+  "U1": {
+   "postvev_dim": 15,
+   "uv_dim": 16
+  },
+  "U1xZ3": {
+   "postvev_dim": 15,
+   "uv_dim": 16
+  },
+  "Z3": {
+   "postvev_dim": 15,
+   "uv_dim": 16
+  },
+  "Z6xZ3": {
+   "postvev_dim": 15,
+   "uv_dim": 16
+  }
+ },
+ "first_dB3_dims_w47_convention": {
+  "U1": {
+   "postvev_dim": 15,
+   "uv_dim": 16
+  },
+  "U1xZ3": {
+   "postvev_dim": 15,
+   "uv_dim": 16
+  },
+  "Z3": {
+   "postvev_dim": 15,
+   "uv_dim": 16
+  },
+  "Z6xZ3": {
+   "postvev_dim": 15,
+   "uv_dim": 16
+  }
+ },
+ "first_dB3_witnesses": {
+  "U1": {
+   "postvev_dim": 15,
+   "postvev_witnesses": [
+    "Q uc^dag^3 dc^dag^5 L sig",
+    "Q^2 uc^dag^2 dc^dag^5 nuc^dag sig",
+    "Q^2 uc^dag^3 dc^dag^4 ec^dag sig",
+    "Q^3 uc^dag^2 dc^dag^4 L sig",
+    "Q^4 uc^dag dc^dag^4 nuc^dag sig",
+    "Q^4 uc^dag^2 dc^dag^3 ec^dag sig",
+    "Q^5 uc^dag dc^dag^3 L sig",
+    "Q^6 dc^dag^3 nuc^dag sig",
+    "Q^6 uc^dag dc^dag^2 ec^dag sig",
+    "Q^7 dc^dag^2 L sig",
+    "Q^8 dc^dag ec^dag sig",
+    "uc^3 dc^6 nuc sig^dag",
+    "uc^4 dc^5 ec sig^dag"
+   ],
+   "uv_dim": 16,
+   "uv_witnesses": [
+    "Q uc^dag^3 dc^dag^5 L sig",
+    "Q^2 uc^dag^2 dc^dag^5 nuc^dag sig",
+    "Q^2 uc^dag^3 dc^dag^4 ec^dag sig",
+    "Q^3 uc^dag^2 dc^dag^4 L sig",
+    "Q^4 uc^dag dc^dag^4 nuc^dag sig",
+    "Q^4 uc^dag^2 dc^dag^3 ec^dag sig",
+    "Q^5 uc^dag dc^dag^3 L sig",
+    "Q^6 dc^dag^3 nuc^dag sig",
+    "Q^6 uc^dag dc^dag^2 ec^dag sig",
+    "Q^7 dc^dag^2 L sig",
+    "Q^8 dc^dag ec^dag sig",
+    "uc^3 dc^6 nuc sig^dag",
+    "uc^4 dc^5 ec sig^dag"
+   ]
+  },
+  "U1xZ3": {
+   "postvev_dim": 15,
+   "postvev_witnesses": [
+    "Q uc^dag^3 dc^dag^5 L sig",
+    "Q^2 uc^dag^2 dc^dag^5 nuc^dag sig",
+    "Q^2 uc^dag^3 dc^dag^4 ec^dag sig",
+    "Q^3 uc^dag^2 dc^dag^4 L sig",
+    "Q^4 uc^dag dc^dag^4 nuc^dag sig",
+    "Q^4 uc^dag^2 dc^dag^3 ec^dag sig",
+    "Q^5 uc^dag dc^dag^3 L sig",
+    "Q^6 dc^dag^3 nuc^dag sig",
+    "Q^6 uc^dag dc^dag^2 ec^dag sig",
+    "Q^7 dc^dag^2 L sig",
+    "Q^8 dc^dag ec^dag sig",
+    "uc^3 dc^6 nuc sig^dag",
+    "uc^4 dc^5 ec sig^dag"
+   ],
+   "uv_dim": 16,
+   "uv_witnesses": [
+    "Q uc^dag^3 dc^dag^5 L sig",
+    "Q^2 uc^dag^2 dc^dag^5 nuc^dag sig",
+    "Q^2 uc^dag^3 dc^dag^4 ec^dag sig",
+    "Q^3 uc^dag^2 dc^dag^4 L sig",
+    "Q^4 uc^dag dc^dag^4 nuc^dag sig",
+    "Q^4 uc^dag^2 dc^dag^3 ec^dag sig",
+    "Q^5 uc^dag dc^dag^3 L sig",
+    "Q^6 dc^dag^3 nuc^dag sig",
+    "Q^6 uc^dag dc^dag^2 ec^dag sig",
+    "Q^7 dc^dag^2 L sig",
+    "Q^8 dc^dag ec^dag sig",
+    "uc^3 dc^6 nuc sig^dag",
+    "uc^4 dc^5 ec sig^dag"
+   ]
+  },
+  "Z3": {
+   "postvev_dim": 15,
+   "postvev_witnesses": [
+    "Q uc^dag^3 dc^dag^5 L sig",
+    "Q uc^dag^3 dc^dag^5 L sig^dag^2",
+    "Q^2 uc^dag^2 dc^dag^5 nuc^dag sig",
+    "Q^2 uc^dag^2 dc^dag^5 nuc^dag sig^dag^2",
+    "Q^2 uc^dag^3 dc^dag^4 ec^dag sig",
+    "Q^2 uc^dag^3 dc^dag^4 ec^dag sig^dag^2",
+    "Q^3 uc^dag^2 dc^dag^4 L sig",
+    "Q^3 uc^dag^2 dc^dag^4 L sig^dag^2",
+    "Q^4 uc^dag dc^dag^4 nuc^dag sig",
+    "Q^4 uc^dag dc^dag^4 nuc^dag sig^dag^2",
+    "Q^4 uc^dag^2 dc^dag^3 ec^dag sig",
+    "Q^4 uc^dag^2 dc^dag^3 ec^dag sig^dag^2",
+    "Q^5 uc^dag dc^dag^3 L sig",
+    "Q^5 uc^dag dc^dag^3 L sig^dag^2",
+    "Q^6 dc^dag^3 nuc^dag sig",
+    "Q^6 dc^dag^3 nuc^dag sig^dag^2",
+    "Q^6 uc^dag dc^dag^2 ec^dag sig",
+    "Q^6 uc^dag dc^dag^2 ec^dag sig^dag^2",
+    "Q^7 dc^dag^2 L sig",
+    "Q^7 dc^dag^2 L sig^dag^2",
+    "Q^8 dc^dag ec^dag sig",
+    "Q^8 dc^dag ec^dag sig^dag^2",
+    "uc^3 dc^6 nuc sig^2",
+    "uc^3 dc^6 nuc sig^dag",
+    "uc^4 dc^5 ec sig^2",
+    "uc^4 dc^5 ec sig^dag"
+   ],
+   "uv_dim": 16,
+   "uv_witnesses": [
+    "Q uc^dag^3 dc^dag^5 L sig",
+    "Q^2 uc^dag^2 dc^dag^5 nuc^dag sig",
+    "Q^2 uc^dag^3 dc^dag^4 ec^dag sig",
+    "Q^3 uc^dag^2 dc^dag^4 L sig",
+    "Q^4 uc^dag dc^dag^4 nuc^dag sig",
+    "Q^4 uc^dag^2 dc^dag^3 ec^dag sig",
+    "Q^5 uc^dag dc^dag^3 L sig",
+    "Q^6 dc^dag^3 nuc^dag sig",
+    "Q^6 uc^dag dc^dag^2 ec^dag sig",
+    "Q^7 dc^dag^2 L sig",
+    "Q^8 dc^dag ec^dag sig",
+    "uc^3 dc^6 nuc sig^dag",
+    "uc^4 dc^5 ec sig^dag"
+   ]
+  },
+  "Z6xZ3": {
+   "postvev_dim": 15,
+   "postvev_witnesses": [
+    "Q uc^dag^3 dc^dag^5 L sig",
+    "Q uc^dag^3 dc^dag^5 L sig^dag^2",
+    "Q^2 uc^dag^2 dc^dag^5 nuc^dag sig",
+    "Q^2 uc^dag^2 dc^dag^5 nuc^dag sig^dag^2",
+    "Q^2 uc^dag^3 dc^dag^4 ec^dag sig",
+    "Q^2 uc^dag^3 dc^dag^4 ec^dag sig^dag^2",
+    "Q^3 uc^dag^2 dc^dag^4 L sig",
+    "Q^3 uc^dag^2 dc^dag^4 L sig^dag^2",
+    "Q^4 uc^dag dc^dag^4 nuc^dag sig",
+    "Q^4 uc^dag dc^dag^4 nuc^dag sig^dag^2",
+    "Q^4 uc^dag^2 dc^dag^3 ec^dag sig",
+    "Q^4 uc^dag^2 dc^dag^3 ec^dag sig^dag^2",
+    "Q^5 uc^dag dc^dag^3 L sig",
+    "Q^5 uc^dag dc^dag^3 L sig^dag^2",
+    "Q^6 dc^dag^3 nuc^dag sig",
+    "Q^6 dc^dag^3 nuc^dag sig^dag^2",
+    "Q^6 uc^dag dc^dag^2 ec^dag sig",
+    "Q^6 uc^dag dc^dag^2 ec^dag sig^dag^2",
+    "Q^7 dc^dag^2 L sig",
+    "Q^7 dc^dag^2 L sig^dag^2",
+    "Q^8 dc^dag ec^dag sig",
+    "Q^8 dc^dag ec^dag sig^dag^2",
+    "uc^3 dc^6 nuc sig^2",
+    "uc^3 dc^6 nuc sig^dag",
+    "uc^4 dc^5 ec sig^2",
+    "uc^4 dc^5 ec sig^dag"
+   ],
+   "uv_dim": 16,
+   "uv_witnesses": [
+    "Q uc^dag^3 dc^dag^5 L sig",
+    "Q^2 uc^dag^2 dc^dag^5 nuc^dag sig",
+    "Q^2 uc^dag^3 dc^dag^4 ec^dag sig",
+    "Q^3 uc^dag^2 dc^dag^4 L sig",
+    "Q^4 uc^dag dc^dag^4 nuc^dag sig",
+    "Q^4 uc^dag^2 dc^dag^3 ec^dag sig",
+    "Q^5 uc^dag dc^dag^3 L sig",
+    "Q^6 dc^dag^3 nuc^dag sig",
+    "Q^6 uc^dag dc^dag^2 ec^dag sig",
+    "Q^7 dc^dag^2 L sig",
+    "Q^8 dc^dag ec^dag sig",
+    "uc^3 dc^6 nuc sig^dag",
+    "uc^4 dc^5 ec sig^dag"
+   ]
+  }
+ },
+ "full_scan_gate": {
+  "abs_dB_values_seen": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "regimes": {
+   "U1": {
+    "contents_by_uv_dim": {
+     "10": 173,
+     "12": 376,
+     "14": 858,
+     "16": 1566,
+     "4": 5,
+     "6": 18,
+     "8": 63
+    },
+    "count_dB_pm1": 1496,
+    "count_dB_pm1_or_pm2_postvev_le15": 1614,
+    "count_dB_pm1_or_pm2_uv_le15": 937,
+    "count_dB_pm2": 529,
+    "min_postvev_dim_by_abs_dB": {
+     "0": 3,
+     "1": 6,
+     "2": 9,
+     "3": 15
+    },
+    "min_uv_dim_by_abs_dB": {
+     "0": 4,
+     "1": 6,
+     "2": 10,
+     "3": 16
+    }
+   },
+   "U1xZ3": {
+    "contents_by_uv_dim": {
+     "10": 79,
+     "12": 146,
+     "14": 280,
+     "16": 478,
+     "4": 5,
+     "6": 12,
+     "8": 34
+    },
+    "count_dB_pm1": 0,
+    "count_dB_pm1_or_pm2_postvev_le15": 0,
+    "count_dB_pm1_or_pm2_uv_le15": 0,
+    "count_dB_pm2": 0,
+    "min_postvev_dim_by_abs_dB": {
+     "0": 3,
+     "3": 15
+    },
+    "min_uv_dim_by_abs_dB": {
+     "0": 4,
+     "3": 16
+    }
+   },
+   "Z3": {
+    "contents_by_uv_dim": {
+     "10": 157,
+     "11": 262,
+     "12": 413,
+     "13": 719,
+     "14": 970,
+     "15": 1518,
+     "16": 2165,
+     "17": 3210,
+     "3": 1,
+     "4": 5,
+     "5": 1,
+     "6": 13,
+     "7": 19,
+     "8": 52,
+     "9": 91
+    },
+    "count_dB_pm1": 4698,
+    "count_dB_pm1_or_pm2_postvev_le15": 4652,
+    "count_dB_pm1_or_pm2_uv_le15": 2480,
+    "count_dB_pm2": 1306,
+    "min_postvev_dim_by_abs_dB": {
+     "0": 0,
+     "1": 6,
+     "2": 9,
+     "3": 15
+    },
+    "min_uv_dim_by_abs_dB": {
+     "0": 3,
+     "1": 7,
+     "2": 9,
+     "3": 16
+    }
+   },
+   "Z6xZ3": {
+    "contents_by_uv_dim": {
+     "10": 92,
+     "11": 112,
+     "12": 193,
+     "13": 283,
+     "14": 393,
+     "15": 553,
+     "16": 764,
+     "17": 1087,
+     "3": 1,
+     "4": 5,
+     "5": 1,
+     "6": 13,
+     "7": 13,
+     "8": 35,
+     "9": 47
+    },
+    "count_dB_pm1": 0,
+    "count_dB_pm1_or_pm2_postvev_le15": 0,
+    "count_dB_pm1_or_pm2_uv_le15": 0,
+    "count_dB_pm2": 0,
+    "min_postvev_dim_by_abs_dB": {
+     "0": 0,
+     "3": 15
+    },
+    "min_uv_dim_by_abs_dB": {
+     "0": 3,
+     "3": 16
+    }
+   }
+  },
+  "total_canonical_contents": 28822
+ },
+ "full_scan_w47_convention": {
+  "abs_dB_values_seen": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "regimes": {
+   "U1": {
+    "contents_by_uv_dim": {
+     "10": 126,
+     "11": 145,
+     "12": 231,
+     "13": 332,
+     "14": 526,
+     "15": 592,
+     "16": 974,
+     "17": 1160,
+     "4": 5,
+     "5": 3,
+     "6": 15,
+     "7": 24,
+     "8": 39,
+     "9": 47
+    },
+    "count_dB_pm1": 2045,
+    "count_dB_pm1_or_pm2_postvev_le15": 1989,
+    "count_dB_pm1_or_pm2_uv_le15": 1364,
+    "count_dB_pm2": 826,
+    "min_postvev_dim_by_abs_dB": {
+     "0": 3,
+     "1": 6,
+     "2": 9,
+     "3": 15
+    },
+    "min_uv_dim_by_abs_dB": {
+     "0": 4,
+     "1": 6,
+     "2": 10,
+     "3": 16
+    }
+   },
+   "U1xZ3": {
+    "contents_by_uv_dim": {
+     "10": 58,
+     "11": 52,
+     "12": 94,
+     "13": 96,
+     "14": 184,
+     "15": 165,
+     "16": 313,
+     "17": 314,
+     "4": 5,
+     "5": 3,
+     "6": 9,
+     "7": 10,
+     "8": 24,
+     "9": 21
+    },
+    "count_dB_pm1": 0,
+    "count_dB_pm1_or_pm2_postvev_le15": 0,
+    "count_dB_pm1_or_pm2_uv_le15": 0,
+    "count_dB_pm2": 0,
+    "min_postvev_dim_by_abs_dB": {
+     "0": 3,
+     "3": 15
+    },
+    "min_uv_dim_by_abs_dB": {
+     "0": 4,
+     "3": 16
+    }
+   },
+   "Z3": {
+    "contents_by_uv_dim": {
+     "10": 200,
+     "11": 318,
+     "12": 508,
+     "13": 836,
+     "14": 1192,
+     "15": 1730,
+     "16": 2617,
+     "17": 3680,
+     "3": 1,
+     "4": 5,
+     "5": 4,
+     "6": 11,
+     "7": 32,
+     "8": 64,
+     "9": 109
+    },
+    "count_dB_pm1": 5570,
+    "count_dB_pm1_or_pm2_postvev_le15": 5768,
+    "count_dB_pm1_or_pm2_uv_le15": 3016,
+    "count_dB_pm2": 1634,
+    "min_postvev_dim_by_abs_dB": {
+     "0": 0,
+     "1": 6,
+     "2": 9,
+     "3": 15
+    },
+    "min_uv_dim_by_abs_dB": {
+     "0": 3,
+     "1": 7,
+     "2": 9,
+     "3": 16
+    }
+   },
+   "Z6xZ3": {
+    "contents_by_uv_dim": {
+     "10": 100,
+     "11": 146,
+     "12": 216,
+     "13": 322,
+     "14": 457,
+     "15": 616,
+     "16": 892,
+     "17": 1217,
+     "3": 1,
+     "4": 5,
+     "5": 4,
+     "6": 11,
+     "7": 22,
+     "8": 37,
+     "9": 57
+    },
+    "count_dB_pm1": 0,
+    "count_dB_pm1_or_pm2_postvev_le15": 0,
+    "count_dB_pm1_or_pm2_uv_le15": 0,
+    "count_dB_pm2": 0,
+    "min_postvev_dim_by_abs_dB": {
+     "0": 0,
+     "3": 15
+    },
+    "min_uv_dim_by_abs_dB": {
+     "0": 3,
+     "3": 16
+    }
+   }
+  },
+  "total_canonical_contents": 33963
+ },
+ "max_uv_dim": 17,
+ "probe": "P2c_operator_scan",
+ "sigma3_answer": {
+  "answer": "NO",
+  "proof": "Delta B - Delta L_tot = 0 mod 6 and Delta L_tot = 0 mod 3 give Delta B = 0 mod 3 (Lean XDesertSelection.t1_z6z3_dB_mod3), so Delta B in {+1,-1,+2,-2} is impossible at every dimension; the scan confirms zero such contents through UV dim 17 in Z6xZ3.",
+  "question": "Does sigma^3 (U(1)_{B-L} -> Z_6^{B-L}) open any Delta B = +/-1 or +/-2 operator at UV or post-VEV dim <= 15?",
+  "scope": "Perturbative field-content selection only; electroweak sphalerons (Delta B = Delta L_tot = 3) satisfy both rules and are not excluded by this argument.",
+  "what_sigma3_does_open": "Z6-only contents (allowed under Z6xZ3, forbidden under U1xZ3): first at UV dim 3 (sig^3); with Delta B != 0 first at UV dim 17 and post-VEV dim 15, all with |Delta B| = 3.",
+  "z6xz3_count_dB_pm1_through_dim17": 0,
+  "z6xz3_count_dB_pm2_through_dim17": 0
+ },
+ "sm_only_no_nuc_U1xZ3_dB3": {
+  "min_postvev_dim": 15,
+  "min_postvev_ops": [
+   "Q uc^dag^3 dc^dag^5 L sig",
+   "Q^2 uc^dag^3 dc^dag^4 ec^dag sig",
+   "Q^3 uc^dag^2 dc^dag^4 L sig",
+   "Q^4 uc^dag^2 dc^dag^3 ec^dag sig",
+   "Q^5 uc^dag dc^dag^3 L sig",
+   "Q^6 uc^dag dc^dag^2 ec^dag sig",
+   "Q^7 dc^dag^2 L sig",
+   "Q^8 dc^dag ec^dag sig",
+   "uc^4 dc^5 ec sig^dag"
+  ],
+  "min_uv_dim": 16,
+  "min_uv_ops": [
+   "Q uc^dag^3 dc^dag^5 L sig",
+   "Q^2 uc^dag^3 dc^dag^4 ec^dag sig",
+   "Q^3 uc^dag^2 dc^dag^4 L sig",
+   "Q^4 uc^dag^2 dc^dag^3 ec^dag sig",
+   "Q^5 uc^dag dc^dag^3 L sig",
+   "Q^6 uc^dag dc^dag^2 ec^dag sig",
+   "Q^7 dc^dag^2 L sig",
+   "Q^8 dc^dag ec^dag sig",
+   "uc^4 dc^5 ec sig^dag"
+  ]
+ },
+ "specific_ops": {
+  "sigdag_L2_H2_weinberg": {
+   "dB": 0,
+   "dL_tot": 0,
+   "doublet_count": 4,
+   "fermion_count": 2,
+   "fermion_count_even": true,
+   "gauge_ok": true,
+   "hypercharge_6Y": 0,
+   "lorentz_ok_at_stated_dim": true,
+   "n_left": 2,
+   "n_right": 0,
+   "needs_one_derivative_gate_rule": false,
+   "op": "L^2 H^2 sig^dag",
+   "postvev_dim_gate_rule": 5,
+   "selection_allowed": {
+    "U1": true,
+    "U1xZ3": true,
+    "Z3": true,
+    "Z6xZ3": true
+   },
+   "selection_ok_U1xZ3_and_Z6xZ3": true,
+   "stated_dims_match_gate_rule": true,
+   "stated_postvev_dim": 5,
+   "stated_uv_dim": 6,
+   "triality_3B_mod3": 0,
+   "uv_dim_gate_rule": 6,
+   "uv_dim_no_derivative": 6
+  },
+  "sigma_nuc_nuc": {
+   "dB": 0,
+   "dL_tot": 0,
+   "doublet_count": 0,
+   "fermion_count": 2,
+   "fermion_count_even": true,
+   "gauge_ok": true,
+   "hypercharge_6Y": 0,
+   "lorentz_ok_at_stated_dim": true,
+   "n_left": 2,
+   "n_right": 0,
+   "needs_one_derivative_gate_rule": false,
+   "op": "nuc^2 sig",
+   "postvev_dim_gate_rule": 3,
+   "selection_allowed": {
+    "U1": true,
+    "U1xZ3": true,
+    "Z3": true,
+    "Z6xZ3": true
+   },
+   "selection_ok_U1xZ3_and_Z6xZ3": true,
+   "stated_dims_match_gate_rule": true,
+   "stated_postvev_dim": 3,
+   "stated_uv_dim": 4,
+   "triality_3B_mod3": 0,
+   "uv_dim_gate_rule": 4,
+   "uv_dim_no_derivative": 4
+  }
+ },
+ "w47_counts_reproduced": {
+  "U1_dB_pm1_uv_dim6": {
+   "reproduced": true,
+   "w47_value": 6,
+   "w48_value_gate_convention": 6,
+   "w48_value_w47_convention": 6
+  },
+  "U1xZ3_dB_nonzero": {
+   "reproduced": true,
+   "w47_value": 0,
+   "w48_value_gate_convention": 0,
+   "w48_value_w47_convention": 0
+  },
+  "Z3_dB_pm1": {
+   "reproduced": true,
+   "w47_value": 86,
+   "w48_value_gate_convention": 64,
+   "w48_value_w47_convention": 86
+  },
+  "Z3_dB_pm1_postvev_dim6": {
+   "all_twenty_are_uv_dim7": false,
+   "reproduced": true,
+   "w47_value": 20,
+   "w48_value_gate_convention": 12,
+   "w48_value_w47_convention": 20
+  },
+  "total_recorded_dim4_to_9": {
+   "reproduced": true,
+   "w47_value": 631,
+   "w48_value_gate_convention": 514,
+   "w48_value_w47_convention": 631
+  }
+ },
+ "witnesses": {
+  "w16_sigdag_ucdcdc3_nuc": {
+   "dB": -3,
+   "dL_tot": -3,
+   "doublet_count": 0,
+   "fermion_count": 10,
+   "fermion_count_even": true,
+   "gauge_ok": true,
+   "hypercharge_6Y": 0,
+   "lorentz_ok_at_stated_dim": true,
+   "n_left": 10,
+   "n_right": 0,
+   "needs_one_derivative_gate_rule": false,
+   "op": "uc^3 dc^6 nuc sig^dag",
+   "passes_all_at_stated_dim": true,
+   "postvev_dim_gate_rule": 15,
+   "selection_allowed": {
+    "U1": true,
+    "U1xZ3": true,
+    "Z3": true,
+    "Z6xZ3": true
+   },
+   "selection_ok_U1xZ3_and_Z6xZ3": true,
+   "stated_dims_match_gate_rule": true,
+   "stated_postvev_dim": 15,
+   "stated_uv_dim": 16,
+   "triality_3B_mod3": 0,
+   "uv_dim_gate_rule": 16,
+   "uv_dim_no_derivative": 16
+  },
+  "w17_sigdag_ucdcdc3_Ldag_Hdag": {
+   "dB": -3,
+   "dL_tot": -3,
+   "doublet_count": 2,
+   "fermion_count": 10,
+   "fermion_count_even": true,
+   "gauge_ok": true,
+   "hypercharge_6Y": 0,
+   "lorentz_ok_at_stated_dim": false,
+   "n_left": 9,
+   "n_right": 1,
+   "needs_one_derivative_gate_rule": true,
+   "op": "uc^3 dc^6 L^dag H^dag sig^dag",
+   "passes_all_at_stated_dim": false,
+   "postvev_dim_gate_rule": 17,
+   "selection_allowed": {
+    "U1": true,
+    "U1xZ3": true,
+    "Z3": true,
+    "Z6xZ3": true
+   },
+   "selection_ok_U1xZ3_and_Z6xZ3": true,
+   "stated_dims_match_gate_rule": false,
+   "stated_postvev_dim": 16,
+   "stated_uv_dim": 17,
+   "triality_3B_mod3": 0,
+   "uv_dim_gate_rule": 18,
+   "uv_dim_no_derivative": 17
+  }
+ },
+ "z6_only_first_dim": {
+  "any_content_ops": [
+   "sig^3"
+  ],
+  "any_content_uv_dim": 3,
+  "dB_nonzero_postvev_dim": 15,
+  "dB_nonzero_postvev_ops": [
+   "Q uc^dag^3 dc^dag^5 L sig^dag^2",
+   "Q^2 uc^dag^2 dc^dag^5 nuc^dag sig^dag^2",
+   "Q^2 uc^dag^3 dc^dag^4 ec^dag sig^dag^2",
+   "Q^3 uc^dag^2 dc^dag^4 L sig^dag^2",
+   "Q^4 uc^dag dc^dag^4 nuc^dag sig^dag^2",
+   "Q^4 uc^dag^2 dc^dag^3 ec^dag sig^dag^2",
+   "Q^5 uc^dag dc^dag^3 L sig^dag^2",
+   "Q^6 dc^dag^3 nuc^dag sig^dag^2",
+   "Q^6 uc^dag dc^dag^2 ec^dag sig^dag^2",
+   "Q^7 dc^dag^2 L sig^dag^2",
+   "Q^8 dc^dag ec^dag sig^dag^2",
+   "uc^3 dc^6 nuc sig^2",
+   "uc^4 dc^5 ec sig^2"
+  ],
+  "dB_nonzero_uv_dim": 17,
+  "dB_nonzero_uv_ops": [
+   "Q uc^dag dc^dag^7 ec H sig^dag",
+   "Q uc^dag^2 dc^dag^6 L^dag sig^dag D",
+   "Q uc^dag^2 dc^dag^6 ec H^dag sig^dag",
+   "Q uc^dag^2 dc^dag^6 nuc H sig^dag",
+   "Q uc^dag^3 dc^dag^5 L sig^dag^2",
+   "Q uc^dag^3 dc^dag^5 nuc H^dag sig^dag",
+   "Q^2 uc^dag dc^dag^6 L^dag H sig^dag",
+   "Q^2 uc^dag dc^dag^6 ec sig^dag D",
+   "Q^2 uc^dag^2 dc^dag^5 L^dag H^dag sig^dag",
+   "Q^2 uc^dag^2 dc^dag^5 nuc sig^dag D",
+   "Q^2 uc^dag^2 dc^dag^5 nuc^dag sig^dag^2",
+   "Q^2 uc^dag^3 dc^dag^4 ec^dag sig^dag^2",
+   "Q^3 dc^dag^6 ec H sig^dag",
+   "Q^3 uc^dag dc^dag^5 L^dag sig^dag D",
+   "Q^3 uc^dag dc^dag^5 ec H^dag sig^dag",
+   "Q^3 uc^dag dc^dag^5 nuc H sig^dag",
+   "Q^3 uc^dag^2 dc^dag^4 L sig^dag^2",
+   "Q^3 uc^dag^2 dc^dag^4 nuc H^dag sig^dag",
+   "Q^4 dc^dag^5 L^dag H sig^dag",
+   "Q^4 dc^dag^5 ec sig^dag D",
+   "Q^4 uc^dag dc^dag^4 L^dag H^dag sig^dag",
+   "Q^4 uc^dag dc^dag^4 nuc sig^dag D",
+   "Q^4 uc^dag dc^dag^4 nuc^dag sig^dag^2",
+   "Q^4 uc^dag^2 dc^dag^3 ec^dag sig^dag^2",
+   "Q^5 dc^dag^4 L^dag sig^dag D",
+   "Q^5 dc^dag^4 ec H^dag sig^dag",
+   "Q^5 dc^dag^4 nuc H sig^dag",
+   "Q^5 uc^dag dc^dag^3 L sig^dag^2",
+   "Q^5 uc^dag dc^dag^3 nuc H^dag sig^dag",
+   "Q^6 dc^dag^3 L^dag H^dag sig^dag",
+   "Q^6 dc^dag^3 nuc sig^dag D",
+   "Q^6 dc^dag^3 nuc^dag sig^dag^2",
+   "Q^6 uc^dag dc^dag^2 ec^dag sig^dag^2",
+   "Q^7 dc^dag^2 L sig^dag^2",
+   "Q^7 dc^dag^2 nuc H^dag sig^dag",
+   "Q^8 dc^dag ec^dag sig^dag^2",
+   "uc^2 dc^7 L H^dag sig",
+   "uc^2 dc^7 ec^dag sig D",
+   "uc^3 dc^6 L H sig",
+   "uc^3 dc^6 nuc sig^2",
+   "uc^3 dc^6 nuc^dag sig D",
+   "uc^4 dc^5 ec sig^2"
+  ],
+  "w47_convention_dB_nonzero_postvev_dim": 15,
+  "w47_convention_dB_nonzero_uv_dim": 16
+ }
+}
