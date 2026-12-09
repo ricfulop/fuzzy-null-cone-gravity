@@ -1,0 +1,306 @@
+{
+  "A_hardcoded_or_tautological_certification": true,
+  "N_arb_check_scope": true,
+  "N_attestation_literals": true,
+  "N_lean_scope": true,
+  "N_model_jmin_clamp": true,
+  "N_principal3d_counting_model_not_dynamics": true,
+  "arb_check_scope": {
+    "claim": "the 55-digit Arb check re-evaluates the same 64-node float quadrature of the same Gaussian ACV model at the float root; it certifies root residuals, not the quadrature or the model",
+    "file": "exploratory/wave46_eikonal_transplanckian_horizon_bridge/e2_tidal_horizon_crossover.py",
+    "flag": null,
+    "id": "A1.arb_reuses_float_nodes",
+    "lines": [
+      176,
+      177,
+      180
+    ],
+    "snippets": [
+      "for u_val, wt in zip(E1.U_NODES, E1.U_WTS):",
+      "ua = flint.arb(repr(float(u_val)))",
+      "ar_a = (2 / (ua * m2_a)) * (xa.log() + gamma_e)"
+    ]
+  },
+  "attestation_literals": [
+    {
+      "claim": "three W46 scope invariants are literals, not computed scans",
+      "file": "exploratory/wave46_eikonal_transplanckian_horizon_bridge/reproduce.py",
+      "flag": null,
+      "id": "L1.scope_literals",
+      "lines": [
+        107,
+        108,
+        109
+      ],
+      "snippets": [
+        "\"S.no_refuted_w26_1_citation\": True,",
+        "\"S.no_full_consistency_or_bh_interior_claim\": True,",
+        "\"S.regulators_not_equated\": True,"
+      ]
+    },
+    {
+      "claim": "honest-boundary entries are literals",
+      "file": "exploratory/wave46_eikonal_transplanckian_horizon_bridge/e3_principal3d_horizon_bridge.py",
+      "flag": null,
+      "id": "L2.honest_boundary_literals",
+      "lines": [
+        239,
+        240,
+        241
+      ],
+      "snippets": [
+        "\"full_4d_qg_consistency_claimed\": False,",
+        "\"paper1_paper2_regulators_equated\": False,",
+        "\"regulators_identified_with_k\": False,"
+      ]
+    }
+  ],
+  "commits": {
+    "w45_read_at": "56500fcfed15b9e5d6fe6d9d8d44ec16c45d62fc",
+    "w46": "f84ba1e779d26d0415a7223c3a90a57acfcf4b47"
+  },
+  "e3_vacuous_filter": {
+    "claim": "the subdominance check is all() over the W45 ladder rows at or above the SM48 black-hole area A_min = 32 pi^2 / lambda^2; when no rung reaches A_min (F4: A_min = 836,340 > 65,536) it is True by vacuity",
+    "file": "exploratory/wave46_eikonal_transplanckian_horizon_bridge/e3_principal3d_horizon_bridge.py",
+    "flag": null,
+    "id": "V1.e3_vacuous_filter",
+    "lines": [
+      182,
+      186
+    ],
+    "snippets": [
+      "subdom_above_sm48_bh = all(",
+      "if r[\"above_SM48_BH_threshold\"]"
+    ]
+  },
+  "flags_hit": [
+    "D.reproduce_check_pass",
+    "D.zero_remote_compute",
+    "E1.born_violation_and_elastic_iteration_certified",
+    "E1.shapiro_1pm_2pm_3pm_certified",
+    "E2.classical_breakdown_boundary_quantified",
+    "E2.four_muv_rungs_evaluated",
+    "E3.area_level_map_certified",
+    "E3.honest_bh_interior_boundary_enforced"
+  ],
+  "flags_hit_consumed_by_w46_reducer": [
+    "D.reproduce_check_pass",
+    "D.zero_remote_compute",
+    "E1.born_violation_and_elastic_iteration_certified",
+    "E1.shapiro_1pm_2pm_3pm_certified",
+    "E2.classical_breakdown_boundary_quantified",
+    "E2.four_muv_rungs_evaluated",
+    "E3.area_level_map_certified",
+    "E3.honest_bh_interior_boundary_enforced"
+  ],
+  "hardcoded_or_tautological": [
+    {
+      "claim": "the 1PM Shapiro reference is the evaluator's own K_0 phase; at b = 200 ell_UV no UV phase enters (beyond the partial-wave table or in the large-b tail), so rel_err is 0.0 by construction",
+      "file": "exploratory/wave46_eikonal_transplanckian_horizon_bridge/e1_acv_eikonal_resummation.py",
+      "flag": "E1.shapiro_1pm_2pm_3pm_certified",
+      "id": "H1.shapiro_same_formula",
+      "lines": [
+        392,
+        713,
+        715
+      ],
+      "snippets": [
+        "d_gr = C.G_N_IN_MP * s * float(sps.k0(mu * b_far))",
+        "delta_1pm_gr = gs * float(sps.k0(mu * b))",
+        "rel = abs(d_code - d_gr) / abs(d_gr)"
+      ]
+    },
+    {
+      "claim": "the massless 2PM classical phase is a literal 0.0, not computed",
+      "file": "exploratory/wave46_eikonal_transplanckian_horizon_bridge/e1_acv_eikonal_resummation.py",
+      "flag": "E1.shapiro_1pm_2pm_3pm_certified",
+      "id": "H2.two_pm_literal",
+      "lines": [
+        393,
+        760
+      ],
+      "snippets": [
+        "delta_2pm_cl = 0.0",
+        "\"delta_2pm_massless_classical\": 0.0"
+      ]
+    },
+    {
+      "claim": "Im T - |T|^2 with T = (sin d cos d, sin^2 d) vanishes for every real d: the elastic-cut check is an algebraic identity",
+      "file": "exploratory/wave46_eikonal_transplanckian_horizon_bridge/e1_acv_eikonal_resummation.py",
+      "flag": "E1.born_violation_and_elastic_iteration_certified",
+      "id": "H3.elastic_identity",
+      "lines": [
+        747,
+        748
+      ],
+      "snippets": [
+        "t_sub = complex(sd * cd, sd * sd)",
+        "el_err = abs(t_sub.imag - (abs(t_sub) ** 2))"
+      ]
+    },
+    {
+      "claim": "counts a fixed four-element list",
+      "file": "exploratory/wave46_eikonal_transplanckian_horizon_bridge/e2_tidal_horizon_crossover.py",
+      "flag": "E2.four_muv_rungs_evaluated",
+      "id": "H4.four_rungs_count",
+      "lines": [
+        354
+      ],
+      "snippets": [
+        "four_ok = len(rung_rows) == 4"
+      ]
+    },
+    {
+      "claim": "compares the closed-form rows at b = R_s with the same closed-form constants",
+      "file": "exploratory/wave46_eikonal_transplanckian_horizon_bridge/e2_tidal_horizon_crossover.py",
+      "flag": "E2.classical_breakdown_boundary_quantified",
+      "id": "H5.breakdown_formula",
+      "lines": [
+        322,
+        323,
+        325,
+        351
+      ],
+      "snippets": [
+        "pm_param = 1.0 / (eta * eta)",
+        "th_1pm = 2.0 / eta",
+        "ratio_3_1 = (2.0 / 3.0) / (eta * eta)",
+        "abs(at_rs_row[\"Theta_3PM_over_Theta_1PM\"] - thr[\"breakdown_theta_3pm_ratio_at_Rs\"]) < 1e-12"
+      ]
+    },
+    {
+      "claim": "the honest-boundary flag is computed from a literal dictionary",
+      "file": "exploratory/wave46_eikonal_transplanckian_horizon_bridge/e3_principal3d_horizon_bridge.py",
+      "flag": "E3.honest_bh_interior_boundary_enforced",
+      "id": "H6.honest_literal",
+      "lines": [
+        236,
+        238,
+        243
+      ],
+      "snippets": [
+        "\"classical_collapse_boundary_b_lt_Rs\": True,",
+        "\"black_hole_interior_dynamics_claimed\": False,",
+        "honest_ok = bool("
+      ]
+    },
+    {
+      "claim": "A = 2 s evaluated at sqrt(s) = 8 and 10 compared with 128 and 200 (the formula it was built from) and a count of the fixed ten-rung list",
+      "file": "exploratory/wave46_eikonal_transplanckian_horizon_bridge/e3_principal3d_horizon_bridge.py",
+      "flag": "E3.area_level_map_certified",
+      "id": "H7.area_map_by_construction",
+      "lines": [
+        223
+      ],
+      "snippets": [
+        "area_map_ok = bool(hits_a128_at_8mp and hits_a200_at_10mp and len(ladder_rows) == 10)"
+      ]
+    },
+    {
+      "claim": "deliverable set from a literal, no scan",
+      "file": "exploratory/wave46_eikonal_transplanckian_horizon_bridge/reproduce.py",
+      "flag": "D.zero_remote_compute",
+      "id": "H8.zero_remote_literal",
+      "lines": [
+        120
+      ],
+      "snippets": [
+        "\"D.zero_remote_compute\": True,"
+      ]
+    },
+    {
+      "claim": "D.reproduce_check_pass is passed as the literal True in finalize (both assemblies), standing in for the replay check",
+      "file": "exploratory/wave46_eikonal_transplanckian_horizon_bridge/reproduce.py",
+      "flag": "D.reproduce_check_pass",
+      "id": "H9.reproduce_pass_literal",
+      "lines": [
+        179,
+        197
+      ],
+      "snippets": [
+        "reproduce_check_pass=True,"
+      ]
+    }
+  ],
+  "lean_scope": {
+    "claim": "the certificate works over Nat, Int, Rat and a rational complex type and uses no Real, Float, Complex, Gamma or Bessel token; pure Init has no real numbers, Gamma or Bessel functions (its Float is opaque to proofs), so no lemma reaches the eikonal phases, the K_0 transform or the Regge kernel it is cited for",
+    "file": "exploratory/wave46_eikonal_transplanckian_horizon_bridge/lean/W46EikonalBridge.lean",
+    "flag": null,
+    "id": "LN1.rational_integer_only",
+    "imports": [],
+    "lines": [
+      124,
+      138,
+      164
+    ],
+    "snippets": [
+      "def ratPow (x : Rat) : Nat \u2192 Rat",
+      "def expPoly : Nat \u2192 Rat \u2192 Rat",
+      "structure RatC where"
+    ],
+    "tokens_present": {
+      "Complex": false,
+      "Float": false,
+      "Gamma": false,
+      "K0": false,
+      "Real": false,
+      "besselK": false
+    }
+  },
+  "model_jmin_clamp": {
+    "all_rungs_clamped_for_b_in_Rs_10Rs": true,
+    "claim": "in the spherical regime the partial-wave index is clamped at the lowest tabulated wave",
+    "file": "exploratory/wave46_eikonal_transplanckian_horizon_bridge/e1_acv_eikonal_resummation.py",
+    "flag": null,
+    "id": "J1.jmin_clamp",
+    "lines": [
+      359,
+      462
+    ],
+    "rows": [
+      {
+        "M_UV_GeV": 3290000000000000.0,
+        "clamped": true,
+        "max_j_eff_at_b_10Rs": -0.49998184628104564,
+        "sqrt_s_at_alpha_25": 0.0067546481834307864
+      },
+      {
+        "M_UV_GeV": 1e+16,
+        "clamped": true,
+        "max_j_eff_at_b_10Rs": -0.4998322842642402,
+        "sqrt_s_at_alpha_25": 0.020530845542342815
+      },
+      {
+        "M_UV_GeV": 1e+17,
+        "clamped": true,
+        "max_j_eff_at_b_10Rs": -0.48322842642401914,
+        "sqrt_s_at_alpha_25": 0.20530845542342815
+      },
+      {
+        "M_UV_GeV": 4.01e+17,
+        "clamped": true,
+        "max_j_eff_at_b_10Rs": -0.23031141974086983,
+        "sqrt_s_at_alpha_25": 0.823286906247947
+      }
+    ],
+    "snippets": [
+      "j_eff = max(0.5 * b * sqrt_s - 0.5, 0.0)",
+      "if j_eff <= j_grid[0]:"
+    ]
+  },
+  "principal3d_counting_model": {
+    "claim": "W45-PRINCIPAL3D itself calls the area law a counting model, not a dynamical entropy",
+    "file": "exploratory/wave45_principal3d_unitary_uq_so31/report.md",
+    "flag": null,
+    "id": "P1.counting_model_statement",
+    "lines": [
+      424,
+      425
+    ],
+    "snippets": [
+      "The area law is a counting model.",
+      "It is not a dynamical entropy computation."
+    ]
+  },
+  "schema_version": "w47_xeikonal_static_v1"
+}
