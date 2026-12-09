@@ -817,6 +817,8 @@ def run_grid(smoke: bool) -> dict[str, Any]:
         "grid": {
             "f_a_GeV": _rl(fa),
             "n_f_a": int(fa.size),
+            "theta_nodes_total": int(theta.size),
+            "ode_trajectories_main_grid": int(len(CHI_MODELS) * len(G_MODELS) * fa.size * theta.size),
             "theta_panels_t": T_PANELS,
             "gauss_legendre_hi_lo": [n_hi, n_lo],
             "theta_nodes_hi": _rl(theta[nodes["slices"]["hi"]]),

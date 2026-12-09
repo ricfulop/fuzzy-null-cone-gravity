@@ -11,6 +11,12 @@ P1b  corridor inflation: lambda_S(M_S) in geomspace(1e-9, 1e-3, 31) plus 5e-7; h
        in three conventions: potential slow roll ("sr"), Hubble-flow first order
        H^2 / (8 pi^2 eps_H) ("hf", the convention W48's printed slow-roll values follow)
        and Mukhanov-Sasaki ("ms"); the corridor ceiling by bisection in each.
+P1b dense  (added before the first launch, because the frozen F1 mapping reuses W48's
+       2000-point inflation-grid threshold): at every P1b lambda_S a band of 13 xi_S values
+       around the HF1-tuned xi_S (steps of 2.5 % in ln xi_S), and W48's own fixed grid
+       (lambda_S in geomspace(1e-8, 0.04, 16), xi_S in geomspace(1, 2e4, 72)); every point
+       at N_* in {50, 55, 60} with MS and HF1 observables, Planck window plus +2 sigma
+       stability as in W48's dense scan, species test M_P / xi_S >= max(Lambda_sp, M_U).
 P1c  two-field Einstein-frame background and two-field Mukhanov-Sasaki system at the
        W48 benchmark and at the re-tuned xi_S, with the h-offset, Jordan-prescription and
        frozen-quartic (D2) variants; diagnostic D4 (xi running, S-propagator suppression).
@@ -75,6 +81,10 @@ BENCH_LS = 5.0e-7
 W48_XI_S = {"N1": 33.812109985, "N2": 33.810153191}
 TARGET_AS = 2.10e-9
 N_LIST = (50, 55, 60)
+BAND_DLOG = 0.025  # P1b dense band: xi_S = xi_tuned * exp(BAND_DLOG * k)
+DENSE_COLUMNS = ("xi_S", "N_star", "A_s_ms", "n_s_ms", "r_ms", "A_s_hf", "n_s_hf1", "r_hf1", "H_star_GeV",
+                 "valid", "planck_ms", "species_ms", "planck_hf", "species_hf")
+DENSE_COUNT_KEYS = ("evaluated", "valid", "planck_ms", "species_ms", "planck_hf", "species_hf")
 
 
 # ---------------------------------------------------------------------------
@@ -310,6 +320,87 @@ def task_p1b_crit(args: tuple) -> dict:
         return _err(tag, exc)
 
 
+def _planck_window(a_s: float, n_s: float, r: float) -> bool:
+    return bool(abs(a_s / TARGET_AS - 1.0) <= 0.05 and 0.9607 <= n_s <= 0.9691 and r < 0.036)
+
+
+def task_p1b_dense(args: tuple) -> dict:
+    """Dense (xi_S, N_*) scan at one lambda_S(M_S).
+
+    ``kind`` is "band" (``xis`` holds integer steps k around the HF1-tuned xi_S) or
+    "w48_grid" (``xis`` holds W48's fixed xi_S values).  A point passes Planck when its
+    observables sit in the Planck/BK window, H_* < M_P / max(1, xi_S) and the +2 sigma
+    two-loop flow at this lambda_S is stable and perturbative (W48's dense-scan rule); it
+    passes species when it also has M_P / xi_S >= max(Lambda_sp, M_U).  A background that
+    fails to reach N_* is an invalid point (counted, as W48 counts its invalid points).
+    """
+    arch, lam_s, kind, xis = args
+    tag = {"arch": arch, "lambda_S_MS": lam_s, "grid": kind}
+    try:
+        import inflation2f as inf
+        import rge_corridor as rc
+
+        _cf, coup, _tab = _couplings(arch, lam_s)
+        stable2 = bool(rc.corridor_point(arch, lam_s, 2.0, 2)["stable_and_perturbative"])
+        lam_sp = rc.species_ceiling(rc.W47_W[arch])
+        m_u = rc.W47_MU[arch]
+        xi_tuned = None
+        if kind == "band":
+            tu = inf.tune_xi_single(coup, target_As=TARGET_AS, N_star=55, convention="hf", prescription="einstein")
+            xi_tuned = float(tu["xi_S"])
+            xis = [xi_tuned * math.exp(BAND_DLOG * k) for k in xis]
+        elif kind != "w48_grid":
+            raise ValueError(kind)
+        rows: list = []
+        cnt = dict.fromkeys(DENSE_COUNT_KEYS, 0)
+        invalid: dict = {}
+        for xi in xis:
+            lam_uni = inf.MP / max(xi, 1.0)
+            try:
+                val = inf.single_field_valley(coup, xi, N_list=N_LIST, prescription="einstein", ms=True)
+            except Exception as exc:  # noqa: BLE001  (recorded per point in invalid_reasons)
+                val = {"ok": False, "reason": f"{type(exc).__name__}: {str(exc)[:120]}", "N": {}}
+            for n in N_LIST:
+                cnt["evaluated"] += 1
+                blk = (val.get("N") or {}).get(str(n)) or {}
+                vals = [blk.get(k) for k in DENSE_COLUMNS[2:9]]
+                valid = bool(val.get("ok")) and all(
+                    isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in vals)
+                flags = [False, False, False, False]
+                if valid:
+                    cnt["valid"] += 1
+                    a_ms, n_ms, r_ms, a_hf, n_hf, r_hf, h_star = vals
+                    base = bool(h_star < lam_uni and stable2)
+                    species = bool(lam_uni >= max(lam_sp, m_u))
+                    p_ms = base and _planck_window(a_ms, n_ms, r_ms)
+                    p_hf = base and _planck_window(a_hf, n_hf, r_hf)
+                    flags = [p_ms, p_ms and species, p_hf, p_hf and species]
+                    for key, flag in zip(DENSE_COUNT_KEYS[2:], flags):
+                        cnt[key] += int(flag)
+                else:
+                    why = str(val.get("reason") or "non-finite observables")
+                    invalid[why] = invalid.get(why, 0) + 1
+                rows.append([float(xi), n] + vals + [valid] + flags)
+        return {**tag, "arch_name": rc.ARCH_NAME[arch], "xi_tuned_hf": xi_tuned, "stable_p2sigma": stable2,
+                "Lambda_sp_GeV": lam_sp, "M_U_GeV": m_u, "columns": list(DENSE_COLUMNS), "rows": rows,
+                "counts": cnt, "invalid_reasons": invalid}
+    except Exception as exc:  # noqa: BLE001
+        return _err(tag, exc)
+
+
+def dense_totals(records: list) -> dict:
+    out: dict = {"by_arch": {}, "grid_points_evaluated_total": 0}
+    for arch in ("N1", "N2"):
+        per: dict = {}
+        for kind in ("band", "w48_grid", "all"):
+            recs = [r for r in records if r.get("arch") == arch and (kind == "all" or r.get("grid") == kind)]
+            per[kind] = {k: int(sum((r.get("counts") or {}).get(k, 0) for r in recs)) for k in DENSE_COUNT_KEYS}
+            per[kind]["lambda_S_points"] = len(recs)
+        out["by_arch"][arch] = per
+        out["grid_points_evaluated_total"] += per["all"]["evaluated"]
+    return out
+
+
 def task_p1c(args: tuple) -> dict:
     arch, variant, xi_s = args
     tag = {"arch": arch, "variant": variant, "xi_S": xi_s}
@@ -410,6 +501,11 @@ def build_grids(smoke: bool) -> dict:
     g["p1a"] = [(a, l, kt, lp, "w47") for a in archs for l in ls61 for kt in (-2.0, 0.0, 2.0) for lp in (2, 1)]
     g["p1a_full"] = [(a, l, kt, 2, "full") for a in archs for l in ([BENCH_LS] if smoke else ls31) for kt in (0.0, 2.0)]
     g["p1b"] = [(a, l) for a in archs for l in ls31]
+    band = [-1, 0, 1] if smoke else list(range(-6, 7))
+    w48_ls = [1.0e-8, 0.04] if smoke else geomspace(1.0e-8, 0.04, 16)
+    w48_xi = geomspace(1.0, 2.0e4, 6 if smoke else 72)
+    g["p1b_dense"] = ([(a, l, "band", band) for a in archs for l in ([BENCH_LS] if smoke else ls31)]
+                      + [(a, l, "w48_grid", w48_xi) for a in archs for l in w48_ls])
     g["p1c_variants"] = ("w48_xi", "retuned_hf", "retuned_sr", "retuned_ms", "h_offset", "jordan",
                          "d2_frozen_quartics")
     off = (-2, 0, 2) if smoke else (-2, -1, 0, 1, 2)
@@ -497,6 +593,7 @@ def main() -> int:
         {"phase": "p1a_full_mode", "of": len(g["p1a_full"]), "unit": "tasks"},
         {"phase": "p1b_corridor_inflation", "of": len(g["p1b"]), "unit": "tasks"},
         {"phase": "p1b_ceiling", "unit": "tasks"},
+        {"phase": "p1b_dense", "of": len(g["p1b_dense"]), "unit": "tasks"},
         {"phase": "p1c_two_field", "of": n_p1c, "unit": "tasks"},
         {"phase": "p1_d4", "of": 2, "unit": "tasks"},
         {"phase": "p2b_fa_box", "of": len(g["p2b"]), "unit": "tasks"},
@@ -528,6 +625,13 @@ def main() -> int:
         for c in crit:
             if "lambda_S_crit" in c:
                 say({"m": {f"lambda_S_crit_{c['arch']}_{c['convention']}": c["lambda_S_crit"]}})
+        dense = run_map(pool, task_p1b_dense, g["p1b_dense"], "p1b_dense", 1)
+        dtot = dense_totals(dense)
+        res["p1b_dense_scan.json"] = {"records": dense, "totals": dtot, "band_dlog": BAND_DLOG,
+                                      "count_rule": "one point per (lambda_S, xi_S, N_*) evaluated, as W48 counts"}
+        say({"m": {"dense_points_total": dtot["grid_points_evaluated_total"],
+                   **{f"dense_planck_ms_{a}": dtot["by_arch"][a]["all"]["planck_ms"] for a in ("N1", "N2")},
+                   **{f"dense_species_ms_{a}": dtot["by_arch"][a]["all"]["species_ms"] for a in ("N1", "N2")}}})
         # p1c: W48 xi, and the W49 re-tuned xi from the benchmark p1b rows
         items = []
         for arch in ("N1", "N2"):
