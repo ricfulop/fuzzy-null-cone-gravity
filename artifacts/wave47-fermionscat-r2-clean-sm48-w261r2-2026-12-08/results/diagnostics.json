@@ -1,0 +1,185 @@
+{
+  "A3g": {
+    "mech_b_r2": {
+      "A3g_test_max_twoJ": 59,
+      "exponents_15_to_35_at_t_minus_half": {
+        "hpsi_32": 1.3563535999324774,
+        "hpsi_52": 1.3793830623397876
+      },
+      "extended_b_tilde": 80.0,
+      "handoff_cap": 16812,
+      "max_test_b_tilde": 60.0,
+      "passes": true,
+      "subbreakdown_resolved_violations": 0
+    },
+    "mech_c_r2": {
+      "A3g_test_max_twoJ": 59,
+      "exponents_15_to_35_at_t_minus_half": {
+        "hpsi_32": 1.3803843565561247,
+        "hpsi_52": 1.4034138189634346
+      },
+      "extended_b_tilde": 86.77218312746247,
+      "handoff_cap": 16812,
+      "max_test_b_tilde": 65.07913734559685,
+      "passes": true,
+      "subbreakdown_resolved_violations": 0
+    }
+  },
+  "UV_spectral_support": {
+    "box_subtraction_limit_at_minus_one_finite": true,
+    "edges_are_quadratic_zeros": true,
+    "first_threshold": 1,
+    "n_level_interval": "[n, 2n]"
+  },
+  "audit_crosscheck": [
+    {
+      "alpha": 31.5,
+      "lowest_twoJ": null,
+      "mechanism": "mech_b_r2",
+      "phase_convention": "lane",
+      "resolved_negative_count": 0
+    },
+    {
+      "alpha": 31.5,
+      "lowest_twoJ": null,
+      "mechanism": "mech_b_r2",
+      "phase_convention": "repaired",
+      "resolved_negative_count": 0
+    },
+    {
+      "alpha": 32.0,
+      "lowest_twoJ": 100,
+      "mechanism": "mech_b_r2",
+      "phase_convention": "lane",
+      "resolved_negative_count": 56
+    },
+    {
+      "alpha": 32.0,
+      "lowest_twoJ": 102,
+      "mechanism": "mech_b_r2",
+      "phase_convention": "repaired",
+      "resolved_negative_count": 55
+    },
+    {
+      "alpha": 36.69,
+      "lowest_twoJ": 78,
+      "mechanism": "mech_b_r2",
+      "phase_convention": "lane",
+      "resolved_negative_count": 123
+    },
+    {
+      "alpha": 36.69,
+      "lowest_twoJ": 79,
+      "mechanism": "mech_b_r2",
+      "phase_convention": "repaired",
+      "resolved_negative_count": 122
+    },
+    {
+      "alpha": 31.5,
+      "lowest_twoJ": null,
+      "mechanism": "mech_c_r2",
+      "phase_convention": "lane",
+      "resolved_negative_count": 0
+    },
+    {
+      "alpha": 31.5,
+      "lowest_twoJ": null,
+      "mechanism": "mech_c_r2",
+      "phase_convention": "repaired",
+      "resolved_negative_count": 0
+    },
+    {
+      "alpha": 32.0,
+      "lowest_twoJ": 102,
+      "mechanism": "mech_c_r2",
+      "phase_convention": "lane",
+      "resolved_negative_count": 53
+    },
+    {
+      "alpha": 32.0,
+      "lowest_twoJ": 104,
+      "mechanism": "mech_c_r2",
+      "phase_convention": "repaired",
+      "resolved_negative_count": 52
+    },
+    {
+      "alpha": 36.69,
+      "lowest_twoJ": 86,
+      "mechanism": "mech_c_r2",
+      "phase_convention": "lane",
+      "resolved_negative_count": 96
+    },
+    {
+      "alpha": 36.69,
+      "lowest_twoJ": 86,
+      "mechanism": "mech_c_r2",
+      "phase_convention": "repaired",
+      "resolved_negative_count": 96
+    }
+  ],
+  "b_near_IR_sample_root_s_over_mu2": 4.022869327601441,
+  "high_spin": {
+    "mech_b_r2": {
+      "finer_checks": [
+        {
+          "alpha": 32.0,
+          "first_detection_block_and_twoJ": [
+            "hh_pp",
+            104
+          ],
+          "high_spin_minimum": -1.9447482724554797e-12,
+          "same_mode": -3.922027175860083e-13
+        },
+        {
+          "alpha": 36.69,
+          "first_detection_block_and_twoJ": [
+            "hh_pp",
+            104
+          ],
+          "high_spin_minimum": -1.0792482757168298e-10,
+          "same_mode": -1.0786858335637523e-10
+        }
+      ],
+      "first_resolved_high_spin_alpha": 32.0,
+      "minimum_twoJ_at_first_high_spin_failure": 104
+    },
+    "mech_c_r2": {
+      "finer_checks": [
+        {
+          "alpha": 32.0,
+          "first_detection_block_and_twoJ": [
+            "hg_pm",
+            120
+          ],
+          "high_spin_minimum": -1.9237451276046025e-12,
+          "same_mode": -1.9066506506809636e-12
+        },
+        {
+          "alpha": 36.69,
+          "first_detection_block_and_twoJ": [
+            "hg_pm",
+            120
+          ],
+          "high_spin_minimum": -1.0727056307922968e-10,
+          "same_mode": -1.0692918535597837e-10
+        }
+      ],
+      "first_resolved_high_spin_alpha": 32.0,
+      "minimum_twoJ_at_first_high_spin_failure": 120
+    }
+  },
+  "hybrid_dip": {
+    "alpha": 1.03,
+    "parity_eigenvalues": [
+      -1.5785357930956398e-11,
+      5.96585195728197e-10
+    ],
+    "parts": {
+      "parity_off_diagonal": 3.061852768295767e-10,
+      "photon_diagonal_contact": 2.7628945828927547e-10,
+      "regulated_box": 1.411046060936966e-11,
+      "smeared_tree_uv": -2.4831574247929757e-23
+    },
+    "without_photon_contact": 1.4110460609344829e-11
+  }
+}

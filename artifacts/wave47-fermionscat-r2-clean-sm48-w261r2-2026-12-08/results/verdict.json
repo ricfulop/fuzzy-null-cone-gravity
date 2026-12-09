@@ -1,0 +1,27 @@
+{
+  "inputs": {
+    "b_dense_linear_nonnegative": true,
+    "b_pole_free_uv": true,
+    "b_resolved_linear_violation": false,
+    "b_subbreakdown_nonlinear": false,
+    "b_uv_ghost_or_pole": false,
+    "c_no_resolved_j2_dips": false,
+    "exact_level_and_annihilation_signs": true,
+    "exact_proton_overlap": true,
+    "extended_pv_accuracy": true,
+    "four_state_all_alpha_species_curve": true,
+    "ir_and_high_spin_boundaries": true,
+    "local_replay_and_lean": true,
+    "nonzero_proton_overlap": false,
+    "pinned_live_strict_gate": true,
+    "six_channel_weyl_and_exchange": true,
+    "strict_gate_rejects_pole_free_benchmark": false,
+    "strict_taylor_and_separate_corridors": true,
+    "verified_residue_normalizations": true
+  },
+  "unmet": [
+    "b_subbreakdown_nonlinear",
+    "c_no_resolved_j2_dips"
+  ],
+  "verdict": "PARTIAL_POLE_FREE_ONLY"
+}
