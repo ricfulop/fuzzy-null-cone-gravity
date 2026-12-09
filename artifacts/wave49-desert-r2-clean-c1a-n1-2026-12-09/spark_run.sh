@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 VECLIB_MAXIMUM_THREADS=4
+export CUDA_VISIBLE_DEVICES=""
+export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+python3 -B spark_sweep.py

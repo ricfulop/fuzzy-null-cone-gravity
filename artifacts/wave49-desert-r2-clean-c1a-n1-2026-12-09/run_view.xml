@@ -1,0 +1,6 @@
+<signal name="passing_rows" label="Passing RGE box rows" digits="0" better="higher"/>
+<signal name="passing_thresholds" label="Admitted dual-unit EFT rows" digits="0" better="higher"/>
+<view headline="passing_rows passing_thresholds">
+  <chart phase="input_box" y="passing_rows"/>
+  <stats of="passing_rows passing_thresholds"/>
+</view>
