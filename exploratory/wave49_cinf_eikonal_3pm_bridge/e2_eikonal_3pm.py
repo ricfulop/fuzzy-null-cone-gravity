@@ -128,11 +128,11 @@ def radius(e):
 def alpha_ladder():
     edges = np.array(DESIGN["e2"]["boundary_alphas"])
     offsets = np.array([-0.02, -0.01, -0.001, 0.0, 0.001, 0.01, 0.02])
-    anchored = (edges[:, None] * (1.0 + offsets)).ravel()
-    geom = np.geomspace(1e-4, 1000.0, 82)
-    bump = np.linspace(0.9, 2.7, 19)
-    energy_pts = [(0.01 / m) ** 2 for m in ALL_MASSES if 1e-4 <= (0.01 / m) ** 2 <= 1000.0]
-    return np.unique(np.r_[geom, bump, anchored, energy_pts])
+    anchored = np.round((edges[:, None] * (1.0 + offsets)).ravel(), 12)
+    geom = np.round(np.geomspace(1e-4, 1000.0, 82), 12)
+    bump = np.round(np.linspace(0.9, 2.7, 19), 12)
+    energy_pts = [round((0.01 / m) ** 2, 12) for m in ALL_MASSES if 1e-4 <= (0.01 / m) ** 2 <= 1000.0]
+    return np.unique(np.r_[geom, bump, anchored, energy_pts, edges])
 
 
 def impact_ladder():

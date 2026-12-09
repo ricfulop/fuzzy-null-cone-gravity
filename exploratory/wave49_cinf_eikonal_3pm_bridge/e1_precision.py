@@ -118,7 +118,7 @@ def verify_kernel_70d():
             prod_sq = mp.mpf(1)
             for k in range(1, n):
                 prod_sq *= (k - n * theta_probe) ** 2
-            exact_res = -(n * theta_probe * (1 - theta_probe)) * prod_sq / (mp.factorial(n - 1) * mp.factorial(n))
+            exact_res = -(n * n * theta_probe * (1 - theta_probe)) * prod_sq / (mp.factorial(n - 1) * mp.factorial(n))
             rad = mp.mpf("0.05")
             n_c = 48
             zs = [n + rad * mp.expjpi(2 * mp.mpf(j) / n_c) for j in range(n_c)]
