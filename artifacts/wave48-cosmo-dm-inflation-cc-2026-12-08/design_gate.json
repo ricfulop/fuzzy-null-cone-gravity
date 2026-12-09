@@ -1,0 +1,98 @@
+{
+  "track": "W48-COSMO-DM-INFLATION-CC",
+  "baseline": "e1a5371acde35916647287d1f7bb888ba358bde7",
+  "quarantined_commits": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "pinned_readonly_sources": {
+    "w47_desert_complete": "exploratory/wave47_desert_complete_stability_unification_neutrinos",
+    "w43_w26_1r2_gate": "exploratory/wave43_w26_1r2_uv_gate_patch",
+    "w43_amd01_acceptance": "artifacts/wave43-w26-1r2-amd01-acceptance-2026-12-08.json",
+    "w43_bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1"
+  },
+  "labels_in_priority_order": [
+    "COSMO_DM_INFLATION_AND_CC_ALL_SOLVED",
+    "COSMO_DM_INFLATION_VIABLE_CC_OBSTRUCTED",
+    "COSMO_GLOBAL_NOGO_PROVEN",
+    "COSMO_PARTIAL_WITH_OBSTRUCTIONS"
+  ],
+  "rules": {
+    "COSMO_DM_INFLATION_AND_CC_ALL_SOLVED": "At least one complete architecture family (C1a_N1 or C1a_N2) simultaneously satisfies all five architecture_requirements (including m3_cc_structural_cancellation_found without bare UV fine-tuning), all global_requirements hold, controls_resolved is True, cc_obstruction_certified is False, and exact_global_nogo_proven is False. No cross-architecture pooling is permitted.",
+    "COSMO_DM_INFLATION_VIABLE_CC_OBSTRUCTED": "At least one complete architecture family simultaneously satisfies all four M1 and M2 architecture_requirements (DM + domain-wall/isocurvature safety, 2(Q+D) BBN/FCNC/stability-safe decay, Planck+BICEP/Keck 2-field inflation, and species-scale unitarity + live dual-unit W26-1R2 admissibility with strict c_hh = c_R2 = 0), while Pillar M3 certifies an honest quantitative cosmological-constant obstruction (m3_cc_structural_cancellation_found is False for all architectures and cc_obstruction_certified is True), all global_requirements hold, controls_resolved is True, and exact_global_nogo_proven is False.",
+    "COSMO_GLOBAL_NOGO_PROVEN": "An exact mathematical no-go proof covers all candidate classes across M1, M2, and M3, and no complete or M1+M2-viable architecture exists.",
+    "COSMO_PARTIAL_WITH_OBSTRUCTIONS": "Controls and verification checks resolved cleanly (controls_resolved is True), while neither a full all-pillar solution nor an M1+M2-viable architecture with certified CC obstruction nor an exact global no-go holds."
+  },
+  "candidate_families": [
+    "C1a_N1_unbroken_Z3lep",
+    "C1a_N2_broken_Z3lep_flavon"
+  ],
+  "architecture_requirements": [
+    "m1_dm_dw_isocurvature_viable",
+    "m1_vl_2qd_bbn_fcnc_stability_safe",
+    "m2_inflation_planck_bk_viable",
+    "m2_inflation_species_unitarity_and_w261r2_admissible",
+    "m3_cc_structural_cancellation_found"
+  ],
+  "m1_m2_requirements": [
+    "m1_dm_dw_isocurvature_viable",
+    "m1_vl_2qd_bbn_fcnc_stability_safe",
+    "m2_inflation_planck_bk_viable",
+    "m2_inflation_species_unitarity_and_w261r2_admissible"
+  ],
+  "global_requirements": [
+    "m1_ndw_and_dm_sweep_completed",
+    "m2_inflation_sweep_and_controls_verified",
+    "m3_cc_19decade_budget_and_supertraces_computed",
+    "spark_provenance_verified",
+    "lean_certificate_and_reproducibility_verified"
+  ],
+  "thresholds": {
+    "MP_GeV": 2.43536e18,
+    "SMG_GeV": 3.29e15,
+    "omega_dm_h2_target": 0.1200,
+    "omega_dm_h2_sigma": 0.0012,
+    "omega_dm_h2_min": 0.1176,
+    "omega_dm_h2_max": 0.1224,
+    "beta_iso_max": 0.038,
+    "br_h_inv_max": 0.107,
+    "vl_bbn_tau_max_s": 0.1,
+    "planck_As_target": 2.10e-9,
+    "planck_As_rel_tol": 0.05,
+    "planck_ns_min": 0.9607,
+    "planck_ns_max": 0.9691,
+    "bicep_keck_r_max": 0.036,
+    "N_star_min": 50,
+    "N_star_max": 60,
+    "base_sm48_weight_W0": 292,
+    "species_anchor_alpha100p5_GeV": 4.732563972775e16,
+    "c1a_n1_W": 410,
+    "c1a_n2_W": 404,
+    "c1a_n1_ceiling_100p5_GeV": 3.9938890005e16,
+    "c1a_n2_ceiling_100p5_GeV": 4.0234372875e16,
+    "rho_lambda_obs_GeV4": 2.51e-47,
+    "cc_untuned_max_ratio": 10.0,
+    "cc_obstruction_min_ratio": 1.0e40,
+    "dual_unit_rel_diff_max": 1.0e-11,
+    "strict_c_hh_zero": true,
+    "strict_c_R2_zero": true,
+    "spark_expected_host": "spark-0808",
+    "spark_expected_arch": "aarch64",
+    "spark_max_paid_usd": 0.0,
+    "spark_min_dm_grid_points": 2000,
+    "spark_min_inflation_grid_points": 2000
+  },
+  "pillars": {
+    "M1": "Exact QCD color anomaly and domain-wall number N_DW across KSVZ/DFSZ/2(Q+D) PQ assignments, dense Spark sweep over (f_a, theta_i, m_S, lambda_HS, H_inf) solving lattice chi(T) QCD axion misalignment and real-singlet S Boltzmann relic abundance against Planck Omega_DM h^2 = 0.1200 +/- 0.0012, CMB isocurvature beta_iso < 0.038, LZ/XENONnT spin-independent direct detection, Higgs invisible decay, and flavor/stability-safe 2(Q+D) BBN decay widths (tau < 0.1 s).",
+    "M2": "Exact Einstein-frame 2-field (H, S) non-minimal inflation background + Mukhanov-Sasaki perturbations (A_s, n_s, r, alpha_s) with 2-loop running quartics of C1a-N1 and C1a-N2 across a dense Spark grid, testing Planck+BICEP/Keck, perturbative unitarity Lambda_uni = M_P / max(xi_H, xi_S) vs H_inf and tightened SM48 species ceiling (Higgs-only vs singlet-dominated valley), and live scoring against read-only W26-1R2 uv_eft_gate.py with strict c_hh = c_R2 = 0 in both unit conventions plus negative controls.",
+    "M3": "Exact 1-loop Coleman-Weinberg and 2-loop effective-potential vacuum-energy shifts Delta rho_vac plus exact supertrace sums Str(M^0), Str(M^2), Str(M^4) across every desert threshold (QCD -> EW -> S(1e7) -> 2(Q+D) -> sigma/a/Phi -> M_U) for C1a-N1 (W=410) and C1a-N2 (W=404) compared against rho_Lambda = 2.51e-47 GeV^4, certifying an honest quantitative obstruction if no structural cancellation holds."
+  },
+  "scope_and_hygiene": {
+    "no_paper_regulator_equation": true,
+    "no_full_4d_qg_consistency_claim": true,
+    "no_refuted_w26_1_citation": true,
+    "no_fabricated_cc_cancellation": true,
+    "zero_paid_cloud_gpu_spend": true
+  }
+}
