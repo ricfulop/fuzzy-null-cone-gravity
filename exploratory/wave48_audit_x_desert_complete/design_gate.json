@@ -1,0 +1,138 @@
+{
+  "track": "W48-XDESERT",
+  "title": "Wave 48 Track 1: cross-family audit of W47-DESERT-COMPLETE (2-loop RGEs, sigma^3 operator algebra, Boltzmann leptogenesis, C3 EFT matching)",
+  "branch": "research/wave48-audit-x-desert-complete-2026-12-08",
+  "lane": "exploratory/wave48_audit_x_desert_complete",
+  "mirror": "artifacts/wave48-audit-x-desert-complete-2026-12-08",
+  "baseline_main_sha": "e1a5371acde35916647287d1f7bb888ba358bde7",
+  "audit_target": {
+    "commit": "c7e1dfc3e3d5755eba481b4225082accc727894f",
+    "task0_freeze_commit": "b8d1134878c51f84abaec3fd285f1c434a504ed0",
+    "lane": "exploratory/wave47_desert_complete_stability_unification_neutrinos",
+    "mirror": "artifacts/wave47-desert-complete-stability-unification-neutrinos-2026-12-08",
+    "task0_files": ["design_gate.json", "verdict.py", "test_gate.py"],
+    "expected_lane_file_count": 20,
+    "frozen_label": "DESERT_COMPLETE_JOINT_SOLUTION_FOUND",
+    "claimed_lean_theorems": 22,
+    "claimed_lean_mutations": 22,
+    "claimed_pytest_tests": 20
+  },
+  "quarantined_commits": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "labels_in_priority_order": ["REFUTED", "AMENDED", "CONFIRMED"],
+  "reducer_rules": {
+    "REFUTED": "At least one refute trigger is True.",
+    "AMENDED": "No refute trigger is True and at least one amend trigger is True.",
+    "CONFIRMED": "No refute trigger and no amend trigger is True.",
+    "fail_closed": "Both trigger maps must contain exactly the frozen keys with strict bool values, and controls_resolved must be strict bool True; otherwise the reducer raises and no label is issued."
+  },
+  "refute_triggers": {
+    "R1_custody_provenance_broken": "True iff any of: (a) the git tree of the W47 lane at the audit commit differs from the tree at baseline_main_sha; (b) the W47 mirror tree differs from the lane tree at baseline_main_sha or the lane holds a file count other than expected_lane_file_count; (c) any task0 file differs between task0_freeze_commit and the audit commit; (d) task0_freeze_commit is not an ancestor of the audit commit; (e) any quarantined commit is an ancestor of the audit commit, of baseline_main_sha, or of this audit's HEAD; (f) W47's unchanged verdict.py, run in an isolated child process on repair set F0, returns a label other than frozen_label.",
+    "R2_w47_reducer_flips_under_F1": "W47's unchanged verdict.py, run in an isolated child process on repair set F1, returns a label other than frozen_label or raises.",
+    "R3_w47_reducer_flips_under_F2": "Same test on repair set F2.",
+    "R4_w47_reducer_flips_under_F3": "Same test on repair set F3.",
+    "R5_w47_reducer_flips_under_F123": "Same test on repair set F123."
+  },
+  "amend_triggers": {
+    "A1_w46_correction_claim_wrong": "Exact Fraction evaluation of the gauge-only vacuum-polarization terms of Luo-Wang-Xiao hep-ph/0211440 Eq. 35 (Yukawa) and Eq. 44 (quartic), with kappa = 1/2 per two-component fermion, disagrees with either W47 claim: (i) the U(1)_Y fermion entry of the y_b two-loop shift is -1/90; (ii) the per-Weyl lambda_H shifts are (+g1^4 S1F + 5 g2^4 S2F) lambda_H - (6/25 g1^6 + 2/5 g1^4 g2^2) S1F - (2 g2^6 + 2/5 g1^2 g2^4) S2F; or W46 sm.py did not actually carry the errors W47 attributes to it.",
+    "A2_c1_benchmark_not_reproduced": "For C1a_N1 or C1a_N2 at central inputs, the W48 independent rebuild (same declared spectrum and input recipe) differs from W47 results.json by more than the c1 tolerances: relative M_U, relative M_VL root, relative alpha_U, or absolute lambda_H^min, lambda_H(M_P) at central or +2 sigma top mass.",
+    "A3_report_number_mismatch": "At least one quantitative claim printed in W47 report.md has no supporting value in W47 results.json or W47 code within one unit of its last printed digit, or contradicts the value the code actually uses (classification recorded per claim with report line numbers).",
+    "A4_tautological_certification_flag": "At least one W47 reducer input or criterion flag is a hard-coded literal True, a constant-structure count, an identity that holds by construction, or is read from a self-attested record instead of being recomputed.",
+    "A5_c3_threshold_matching_invalid": "W47's UV-scale C3 shifts at M_eff in {M_U, Lambda_SMG} evaluate any field of actual mass below M_eff/10 with mass set to M_eff, or the scale-consistent repair differs from W47's printed total hat shift (any of g_2, f_2, c_4psi, c_hpsi, beta) by more than the c3 relative tolerance or in sign, or a W47 threshold coefficient disagrees with its cited literature normalization.",
+    "A6_boltzmann_benchmark_not_reproduced": "W48 independent Boltzmann integration at W47's own benchmark parameters (N1: sin_delta*, couplings, masses; N2: Casas-Ibarra point, masses) gives eta_B outside [6.08e-10, 6.16e-10], or relative differences beyond the boltzmann tolerances in N1 Delta N_eff, N2 K_1 or N2 epsilon_N1.",
+    "A7_dense_sweep_robustness_failure": "Any point of the P1a joint +/-2 sigma (m_t, alpha_s, m_h) box (M_VL re-solved for exact unification) where C1a_N1 or C1a_N2 fails the Super-K floor, either species ceiling, lambda_H > 0, lambda_S > 0, lambda_sigma > 0 (N2), portal margins > 0 or perturbativity to M_P; or a BBN-safe 2(Q+D) decay Yukawa y in [y_BBN_min, 1e-2] shifts lambda_H^min or lambda_H(M_P) by more than decay_yukawa_lambda_tolerance or M_U by more than decay_yukawa_MU_rel_tolerance.",
+    "A8_operator_claim_not_reproduced": "W48 independent operator scan through UV dimension operator_scan_max_dim fails to reproduce any W47 dim <= 9 count (631 total; 0 Delta B != 0 under U(1)_{B-L} x Z_3^lep; 86 Delta B = +/-1 and 20 dim-7 to post-VEV dim-6 under Z_3^lep only; 6 dim-6 under U(1)_{B-L} only), or either W47 dim-15/16 witness fails gauge/Lorentz/selection checks, or the sigma^3 regime Z_6^{B-L} x Z_3^lep admits a Delta B = +/-1 or +/-2 field content at UV or post-VEV dimension <= 15.",
+    "A9_untracked_coupling_inconsistency": "A coupling required by a W47 benchmark but absent from W47's RGE or criteria (N2 Majorana Yukawas at the literal flavon VEV, flavon quartic with Majorana Yukawas, N1 Phi_a quartics and portals, axion completion fields) violates design-gate perturbativity (y^2 <= 4 pi, |lambda| <= 4 pi) or scalar stability below M_P.",
+    "A10_replay_or_portability_failure": "W47's documented reproduce.py --check fails on a clean clone of the audit commit or on a merged-main portability clone, or W47 pytest has a failure or a test count other than claimed_pytest_tests, or the pure-Init Lean replay of W47 lean/DesertComplete.lean differs from 22 theorems, 0 sorry, 0 warnings, 22 of 22 mutations rejected.",
+    "A11_pati_salam_claim_not_reproduced": "For any of the 7 W47 Pati-Salam spectra, the W48 independent rebuild gives M_PS or M_U outside the pati_salam relative tolerance of W47's value, or does not confirm at least one W47-listed failure mode, or finds a spectrum that passes every W47 criterion.",
+    "A12_negative_controls_not_reproduced": "Any of W47's four live W26-1R2 negative controls does not replay to its stated status (and, for the coupled wall, excluded_only_by_coupled_sdp) through the read-only gate in an isolated child process."
+  },
+  "repair_sets": {
+    "mapping_rule": "Implementation-faithful: reducer inputs are derived exactly as W47 reproduce.py lines 77-154 derive them (candidates, global_checks, exact_nogo_proven = False, controls_resolved), with only the repaired physics values substituted. W47 verdict.py is executed unchanged, read-only, in an isolated child process (python -I -B) whose working directory is the W47 lane.",
+    "F0": "W47's committed reducer inputs from results.json (candidates, global_checks, exact_nogo_proven, controls_resolved), unchanged.",
+    "F1": "Probe 1 (C1). For C1a_N1 and C1a_N2 replace full_2loop_consistent_rges, joint_gauge_unification_proton_and_species_safe and global_2loop_higgs_stability_2sigma_and_perturbative by the W48 independent rebuild: full_2loop_consistent_rges is True iff the rebuild includes every coupling of the declared benchmark spectrum (gauge, SM Yukawas, lambda_H, S portal and lambda_S, flavon quartics, N2 seesaw Y_nu, N2 Majorana Yukawas at the literal flavon VEV, N1 Phi_a Yukawas and Phi_a quartics, the latter initialized at zero at threshold when W47 leaves them unspecified) and every such coupling stays perturbative from its threshold to M_P at central inputs; the unification flag uses W47's own definition (M_VL re-solved, central inputs, M_U >= max(Super-K floor(alpha_U), 1.11e16 GeV), M_U below both species ceilings with W47's species weights); the stability flag uses W47's own definition (m_t at -2..+2 sigma and m_h at +/-1 sigma with W47's M_VL, alpha_s central; lambda_H, lambda_S, lambda_sigma > 0, portal margins > 0, alpha < 1, y^2 < 4 pi, |lambda| < 4 pi to M_P) evaluated with the full declared spectrum. For C1b_PatiSalam replace the two C1 flags by the W48 independent rebuild with W47's own definitions, and set global pati_salam_2loop_audit_resolved to True iff the W48 rebuild executed for all 7 spectra.",
+    "F2": "Probe 2 (C2). Replace neutrino_fork_resolved_masses_baryogenesis_proton_safe for C1a_N1 and C1a_N2, and set global both_neutrino_fork_options_analyzed to (N1 pass AND N2 pass) as W47 reproduce.py does. N1 passes iff the W48 independent Dirac-leptogenesis network admits sin_delta in [0.01, 0.99] (W47's tuning interval) reaching eta_B = 6.12e-10 at W47's other benchmark parameters with Delta N_eff <= 0.17, and the W48 operator scan confirms no Delta B = +/-1 operator at any scanned dimension under U(1)_{B-L} x Z_3^lep. N2 passes iff the W48 independent thermal N_1 network admits z13_im in [-0.35, -0.01] (W47's bracket) reaching eta_B = 6.12e-10 at W47's other benchmark parameters with seesaw rebuild error < 1e-13 and Tr(Y_nu^dag Y_nu) < 4 pi, the Majorana Yukawas pass majorana_perturbativity, and the W48 operator scan confirms dim-4 sigma nuc nuc and post-VEV dim-5 Weinberg allowed and no Delta B = +/-1 or +/-2 field content at UV or post-VEV dimension <= 15 under both U(1)_{B-L} x Z_3^lep and Z_6^{B-L} x Z_3^lep.",
+    "F3": "Probe 3 (C3). Replace live_w261r2_1loop_threshold_matched_admissible for C1a_N1 and C1a_N2 by W47's own criterion (every UV-scale and sequential rung ADMISSIBLE and dual-unit consistent in both baselines, plus all four negative controls) evaluated with scale-consistent matching: at M_eff in {M_U, Lambda_SMG} a field with actual mass m < M_eff contributes zero local threshold shift (it stays dynamical in the EFT at M_eff) and a field with m >= M_eff contributes its shift evaluated at its actual mass m; sequential rungs keep W47's actual-mass evaluation; threshold coefficients use the cited literature normalization when W47's differ. Scoring is live through read-only W43 uv_eft_gate.py in an isolated child process.",
+    "F123": "F1, F2 and F3 together, plus global lean_certificate_and_reproducibility_verified set to True iff the W48 replays pass (Lean 22 theorems, 0 sorry, 0 warnings, 22 of 22 mutations rejected; W47 pytest all pass; W47 reproduce.py --check passes on the audit commit).",
+    "diagnostic_name_faithful": "Diagnostic only, never a trigger: repeat F2 and F123 with global both_neutrino_fork_options_analyzed set to True whenever both options were analyzed without error, to show which outcome depends on W47's implementation of that global check."
+  },
+  "majorana_perturbativity": {
+    "literal_flavon_vev_GeV": 3.0e11,
+    "source": "W47 report.md line 84 and results.json C2 option_N2 thermal_leptogenesis_benchmark M_sigma_GeV",
+    "masses_GeV": [2.0e11, 8.0e11, 3.0e12],
+    "normalizations_kappa": ["1", "sqrt(2)", "2"],
+    "rule": "y_i = M_i / (kappa * <sigma>); the check passes iff for some kappa, max_i y_i^2 <= 4 pi (design_gate perturbativity_yukawa_sq_max).",
+    "diagnostic_radial_reading": "Diagnostic only: v_sigma = m_rho / sqrt(2 lambda_sigma) with m_rho = 3e11 GeV and lambda_sigma = 0.04, <sigma> = v_sigma / sqrt(2)."
+  },
+  "tolerances": {
+    "c1_MU_rel": 0.05,
+    "c1_MVL_rel": 0.10,
+    "c1_alphaU_rel": 0.01,
+    "c1_lambda_abs": 0.003,
+    "report_digit_units": 1,
+    "c3_rel": 0.10,
+    "c3_light_field_ratio": 0.1,
+    "boltzmann_eta_window": [6.08e-10, 6.16e-10],
+    "boltzmann_N1_dNeff_rel": 0.25,
+    "boltzmann_N2_K1_rel": 0.05,
+    "boltzmann_N2_eps_rel": 0.05,
+    "pati_salam_rel": 0.25,
+    "decay_yukawa_lambda_tolerance": 0.001,
+    "decay_yukawa_MU_rel_tolerance": 0.01,
+    "bbn_lifetime_max_s": 0.1,
+    "operator_scan_max_dim": 17
+  },
+  "inputs": {
+    "MZ_GeV": 91.1876,
+    "MP_GeV": 2.43536e18,
+    "SMG_GeV": 3.29e15,
+    "top_mass_GeV": 172.57,
+    "top_mass_sigma_GeV": 0.29,
+    "alpha_s_MZ": 0.1180,
+    "alpha_s_sigma": 0.0009,
+    "higgs_mass_GeV": 125.20,
+    "higgs_mass_sigma_GeV": 0.11,
+    "alpha_em_inv_MZ": 127.95,
+    "sin2_thetaW_MZ": 0.23122,
+    "superk_fixed_floor_GeV": 1.11e16,
+    "species_anchor_alpha20p5_GeV": 3.92231443625155e17,
+    "species_anchor_alpha100p5_GeV": 4.732563972775e16,
+    "base_sm48_weight_W0": 292,
+    "eta_B_target": 6.12e-10,
+    "delta_Neff_max": 0.17
+  },
+  "probes": {
+    "P1a_sm_input_box": "C1a_N1 and C1a_N2; (m_t, alpha_s, m_h) offsets in {-3,-2,-1,0,1,2,3} sigma each (343 points per architecture); at every point re-solve (M_VL, M_U) for exact two-loop unification and evaluate the Super-K floor, both ceilings, stability and perturbativity to M_P; also evaluate stability at W47's fixed M_VL. The +/-2 sigma sub-box decides A7.",
+    "P1b_portal_sweep": "C1a_N1 and C1a_N2 at W47's M_VL; M_S in geomspace(1e5, 1e11, 13) GeV, Delta lambda_H in linspace(0.01, 0.10, 10), lambda_S in {0.01, 0.02, 0.04, 0.08, 0.16, 0.32}, top offsets {0, +2} sigma (1560 flows per architecture). Diagnostic map.",
+    "P1c_decay_yukawas": "C1a_N1 and C1a_N2; decay Yukawas y_Q = y_D = y (q3-bar H D_R and Q_L-bar H-tilde t_R couplings, exact field rotations above M_VL) for y in geomspace(1e-8, 1e-2, 13) and geomspace(1e-2, 3, 25); central and +2 sigma top; M_VL re-solved; BBN lifetime check; locate the large-Yukawa failure boundary. The y <= 1e-2 subset decides A7.",
+    "P1d_pati_salam": "Independent two-loop G_422 gauge running for W47's 7 scalar spectra with SM matching at M_PS; M_PS, M_U, Super-K floor, ceilings, lambda_H(M_PS^-) at central and +2 sigma top. Decides A11 and the F1 C1b flags.",
+    "P1e_flavon_sector": "Diagnostic only: N2 flavon sector one-loop running with Majorana Yukawas h_i = M_i / <sigma> over <sigma> in geomspace(3e11, 1e14, 12) GeV and lambda_sigma in geomspace(1e-4, 0.5, 12) to locate any perturbative and stable region.",
+    "P2a_N1_boltzmann": "Independent Dirac-leptogenesis network: W47 benchmark, sin_delta root in [0.01, 0.99], and corridor y_nu1 in geomspace(1e-3, 3e-2, 10), y_u1 in geomspace(1e-2, 0.15, 10), M1 in {3e11, 1e12, 3e12} GeV, M2/M1 in {2, 3, 10}.",
+    "P2b_N2_boltzmann": "Independent thermal N_1 network: W47 benchmark, z13_im root in [-0.35, -0.01], and corridor M1 in geomspace(5e10, 2e12, 8) GeV, m_lightest in {0.001, 0.002, 0.005} eV, z13_re in {0.2, 0.5, 0.8}, z13_im in linspace(-0.5, 0.5, 21), z12_im in {0.0, 0.1, 0.3}.",
+    "P2c_operator_scan": "Independent signed field-content scan of SM48 + H + sigma through UV dimension operator_scan_max_dim with U(1)_Y, SU(2) and SU(3) triality conditions and a Lorentz parity rule that charges one derivative when the left- and right-handed fermion counts are both odd; regimes U(1)_{B-L} x Z_3^lep, Z_3^lep only, U(1)_{B-L} only, Z_6^{B-L} x Z_3^lep; plus a pure-Init Lean proof that Delta B - Delta L = 0 mod 6 and Delta L = 0 mod 3 imply Delta B = 0 mod 3.",
+    "P3_c3_audit": "Line-by-line audit of W47 pillar_c3.py; independent threshold coefficients; scale-consistent repair F3; live scoring through the read-only gate in isolated child processes; W47 verdict.py on F0, F1, F2, F3, F123 in isolated child processes."
+  },
+  "spark_contract": {
+    "host_name": "spark-0808",
+    "host_ip": "100.76.107.42",
+    "arch": "aarch64",
+    "thread_cap_env": {"OMP_NUM_THREADS": 4, "OPENBLAS_NUM_THREADS": 4, "MKL_NUM_THREADS": 4, "VECLIB_MAXIMUM_THREADS": 4},
+    "max_worker_processes": 4,
+    "peak_rss_mb_max": 4096,
+    "paid_usd": 0,
+    "snapshot_gzip_bytes_max": 5000000,
+    "transport": "chunked DATA <file> <idx> <total> <base64(zlib(bytes))>, HASH <file> <sha256>, LEDGER <json>, SUMMARY complete lines on stdout"
+  },
+  "scope_and_hygiene": {
+    "no_paper_regulator_equation": true,
+    "no_regulator_equated_with_running_scale_k": true,
+    "no_full_4d_qg_consistency_claim": true,
+    "no_refuted_w26_1_citation": true,
+    "zero_shared_imports_from_w47": true,
+    "zero_metered_cloud_or_gpu_spend": true,
+    "no_banned_token_and_no_host_paths": true
+  }
+}

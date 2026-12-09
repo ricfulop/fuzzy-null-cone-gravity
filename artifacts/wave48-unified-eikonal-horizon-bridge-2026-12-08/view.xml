@@ -1,0 +1,9 @@
+<signal name="min_delay" label="Minimum phase energy derivative" digits="6" better="higher" />
+<signal name="excess" label="Largest squared singular value excess" digits="9" better="lower" />
+<signal name="single_ratio" label="Single-particle IR defect divided by 4 pi/A" digits="9" better="lower" />
+<signal name="two_ratio" label="Two-particle IR defect divided by 4 pi/A" digits="9" better="lower" />
+<view headline="min_delay two_ratio">
+  <chart phase="eikonal" y="min_delay" />
+  <chart phase="eikonal" y="excess" />
+  <chart phase="principal_series" y="single_ratio two_ratio" y-scale="log" />
+</view>

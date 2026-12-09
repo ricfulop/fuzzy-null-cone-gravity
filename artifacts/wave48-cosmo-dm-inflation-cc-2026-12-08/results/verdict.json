@@ -1,0 +1,131 @@
+{
+  "baseline_main_sha": "e1a5371acde35916647287d1f7bb888ba358bde7",
+  "candidates": {
+    "C1a_N1_unbroken_Z3lep": {
+      "m1_dm_dw_isocurvature_viable": true,
+      "m1_vl_2qd_bbn_fcnc_stability_safe": true,
+      "m2_inflation_planck_bk_viable": true,
+      "m2_inflation_species_unitarity_and_w261r2_admissible": true,
+      "m3_cc_structural_cancellation_found": false
+    },
+    "C1a_N2_broken_Z3lep_flavon": {
+      "m1_dm_dw_isocurvature_viable": true,
+      "m1_vl_2qd_bbn_fcnc_stability_safe": true,
+      "m2_inflation_planck_bk_viable": true,
+      "m2_inflation_species_unitarity_and_w261r2_admissible": true,
+      "m3_cc_structural_cancellation_found": false
+    }
+  },
+  "cc_obstruction_certified": true,
+  "controls_resolved": true,
+  "exact_global_nogo_proven": false,
+  "gigalean_readonly_crosscheck": {
+    "axiom_count": 0,
+    "decl_count": 27,
+    "head_sha": "a710980296f52359659be8abd30a2b1b3b254713",
+    "path": "Physlib/Particles/StandardModel/AnomalyCancellation/Basic.lean",
+    "read_only_only": true,
+    "repo": "leanprover-community/physlib",
+    "sorry_count": 0
+  },
+  "global_checks": {
+    "lean_certificate_and_reproducibility_verified": true,
+    "m1_ndw_and_dm_sweep_completed": true,
+    "m2_inflation_sweep_and_controls_verified": true,
+    "m3_cc_19decade_budget_and_supertraces_computed": true,
+    "spark_provenance_verified": true
+  },
+  "headline_metrics": {
+    "C1a_N1": {
+      "N_DW_viable_assignments": [
+        "PQ_A_KSVZ_1D_left",
+        "PQ_E_KSVZ_Q1_minus_D1"
+      ],
+      "Str_M0_uv": -130,
+      "cc_MU_tuning_digits": 110.55579698,
+      "cc_modeled_desert_tuning_digits": 95.506765854,
+      "cc_species_tuning_digits": 112.31937387,
+      "higgs_only_Lambda_uni_GeV": 231713671490000.0,
+      "ms_N55_As": 2.1557108773e-09,
+      "ms_N55_ns": 0.96489689014,
+      "ms_N55_r": 0.0035674040414,
+      "post_inf_fa_pure_misalignment_GeV": 222180796040.0,
+      "singlet_safe_Lambda_uni_GeV": 7.2026265179e+16,
+      "singlet_safe_xi_S": 33.812109985,
+      "species_ceiling_100p5_GeV": 3.9938890005e+16,
+      "vl_safe_yukawa_decades": 14.957616738
+    },
+    "C1a_N2": {
+      "N_DW_viable_assignments": [
+        "PQ_A_KSVZ_1D_left",
+        "PQ_E_KSVZ_Q1_minus_D1"
+      ],
+      "Str_M0_uv": -136,
+      "cc_MU_tuning_digits": 112.01297557,
+      "cc_modeled_desert_tuning_digits": 95.243269711,
+      "cc_species_tuning_digits": 112.35177441,
+      "higgs_only_Lambda_uni_GeV": 223891294800000.0,
+      "ms_N55_As": 2.1557107666e-09,
+      "ms_N55_ns": 0.96489689152,
+      "ms_N55_r": 0.0035674046259,
+      "post_inf_fa_pure_misalignment_GeV": 222180796040.0,
+      "singlet_safe_Lambda_uni_GeV": 7.2030433764e+16,
+      "singlet_safe_xi_S": 33.810153191,
+      "species_ceiling_100p5_GeV": 4.0234372875e+16,
+      "vl_safe_yukawa_decades": 14.668453494
+    }
+  },
+  "honest_scope_invariants": {
+    "cc_cancellation_fabricated": false,
+    "full_4d_qg_consistency_claimed": false,
+    "paper_regulators_equated": false,
+    "spark_relaunch_performed_by_reproduce": false
+  },
+  "lean_summary": {
+    "import_statements": 0,
+    "mutations_killed": 20,
+    "mutations_total": 20,
+    "sorry": 0,
+    "theorems": 20,
+    "version": "4.36.0",
+    "warnings": 0
+  },
+  "local_replay_verification": {
+    "all_local_replay_checks_passed": true,
+    "amd01_acceptance_verified": true,
+    "axion_anchor_local_vs_spark_rel_diff": 6.1409694208e-07,
+    "bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+    "gate_source_sha256": "613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646",
+    "m3_2loop_rg_invariance_verified": true,
+    "m3_desert_total_local_vs_spark_rel_diff": 3.6159963912e-13,
+    "m3_str0_exact_match": true,
+    "mukhanov_sasaki_ns_local_vs_spark_diff": 3.9297787247e-11,
+    "mukhanov_sasaki_r_local_vs_spark_rel_diff": 3.5047742486e-11,
+    "negative_controls_5of5_rejected": true,
+    "singlet_1e7_local_vs_spark_rel_diff": 4.8830751287e-07,
+    "singlet_goldstone_rel_err": 9.7875092966e-05,
+    "w26_coupled_margin_local_vs_spark_rel_diff": 5.0293103016e-12
+  },
+  "spark_provenance": {
+    "arch": "aarch64",
+    "exp_id": "e6a2b507-c1ef-4737-9888-cf21c75d5f71",
+    "file_sha256": {
+      "m1_spark.json": "d00ec37a43f916836a5fb01d749479f8164d84b8fd4ad41465019ae4bdd94d17",
+      "m2_spark.json": "0c46e61f119c9ec1581387067a2c55c4b4b4c61168cc4d181ca02bf3e0e071d2",
+      "m3_spark.json": "d03ec9b6f4ef3a2d982613612fa51b1a4c5ae5257246a196d5d0abed352aa7b4",
+      "spark_summary.json": "8c4565220bd7f9ab17c9165d4e1a376a16b9e912b0ce5cbf2c4561ea218bb141"
+    },
+    "grid_counts": {
+      "dm_grid_points": 4360,
+      "inflation_grid_points": 7632
+    },
+    "host": "spark-0808",
+    "paid_usd": 0.0,
+    "peak_rss_mb": 70.68,
+    "run_id": "0c916f57-55fb-4787-a26e-51c770249cb3",
+    "spark_snapshot_commit": "6b731357e8961205d67a266eb05b39b11734582c",
+    "wall_s": 129.006
+  },
+  "track": "W48-COSMO-DM-INFLATION-CC",
+  "verdict": "COSMO_DM_INFLATION_VIABLE_CC_OBSTRUCTED"
+}

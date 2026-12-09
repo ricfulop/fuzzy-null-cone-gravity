@@ -1,0 +1,158 @@
+{
+ "a10": {
+  "clone_method": "git clone --no-hardlinks --shared, detached checkout (pillar_c3.py:32 walks parents for .git, so a git-archive export without .git cannot run the C3 live gate)",
+  "clones": {
+   "audit_clone_clean_after": true,
+   "main_clone_clean_after": true
+  },
+  "fired": false,
+  "lean": {
+   "claimed_mutations": 22,
+   "claimed_theorems": 22,
+   "independent": {
+    "admit": 0,
+    "axiom_decls": 0,
+    "axiom_report_lines": 22,
+    "compile_rc": 0,
+    "errors": 0,
+    "imports": 0,
+    "lean_version_ok": true,
+    "lemmas": 0,
+    "mutation_targets_unique": 22,
+    "mutations_rejected": 22,
+    "mutations_total": 22,
+    "sorry": 0,
+    "sorryAx_in_axiom_report": 0,
+    "theorem_names": [
+     "sm48AnomaliesCancel",
+     "fermionParityFromBminusL",
+     "diracMediatorCouplingsTrialitySafe",
+     "bareMajoranaAndDim6ProtonTrialityForbidden",
+     "flavonMajoranaYukawaInvariant",
+     "inv1FlavonResidualBaryonTriality",
+     "inv1FlavonBlocksAllDeltaB1ProtonDecay",
+     "inv1FlavonBlocksAllDeltaB2NNbar",
+     "inv1FlavonMinDeltaBNonzeroQuarkAndFermionCount",
+     "optionN2SharpnessWitnesses",
+     "z3OnlyDim7ProtonCollapseWitness",
+     "majoronGappingSigmaCubeSafe",
+     "twoQDExactBetaShifts",
+     "n1CompleteOneLoopBetas",
+     "patiSalamOneLoopBetas",
+     "twoLoopSingletExactCoeffs",
+     "twoLoopVacPolWeylCorrections",
+     "speciesWeightAccounting",
+     "speciesCeilingMonotone",
+     "unificationAndTightenedSpeciesBrackets",
+     "higgsPortalThresholdPositive",
+     "eulerHeisenbergAndChargeSums"
+    ],
+    "theorems": 22,
+    "warnings": 0
+   },
+   "w47_verify_lean_check": {
+    "exit_code": 0,
+    "stdout_last_line": [
+     "Lean 4.36.0 certificate (22 theorems, 22/22 mutations killed) verified"
+    ]
+   }
+  },
+  "pytest": {
+   "claimed": 20,
+   "command": "uv run --python 3.12 --no-project --isolated --with numpy==2.3.3 --with scipy==1.16.2 --with matplotlib==3.10.6 --with python-flint==0.9.0 --with pyparsing==3.2.3 --with pytest python -B -m pytest -W error -q -p no:cacheprovider",
+   "commit": "c7e1dfc3e3d5755eba481b4225082accc727894f",
+   "errors": 0,
+   "exit_code": 0,
+   "failed": 0,
+   "passed": 20,
+   "stdout_last_lines": [
+    "....................                                                     [100%]",
+    "20 passed"
+   ]
+  },
+  "reproduce_audit_commit": {
+   "command": "uv run --python 3.12 --no-project --isolated --with numpy==2.3.3 --with scipy==1.16.2 --with matplotlib==3.10.6 --with python-flint==0.9.0 --with pyparsing==3.2.3 python -B -W error reproduce.py --check",
+   "commit": "c7e1dfc3e3d5755eba481b4225082accc727894f",
+   "cwd": "<clone>/exploratory/wave47_desert_complete_stability_unification_neutrinos",
+   "exit_code": 0,
+   "stderr_has_traceback": false,
+   "stdout_last_lines": [
+    "DESERT_COMPLETE_JOINT_SOLUTION_FOUND"
+   ],
+   "stdout_sha256_timing_stripped": "899f9a5b3e9c5dc9d15196358280e93644cfa4760da04e09dff40507ec4075f5"
+  },
+  "reproduce_main_portability": {
+   "command": "uv run --python 3.12 --no-project --isolated --with numpy==2.3.3 --with scipy==1.16.2 --with matplotlib==3.10.6 --with python-flint==0.9.0 --with pyparsing==3.2.3 python -B -W error reproduce.py --check",
+   "commit": "e1a5371acde35916647287d1f7bb888ba358bde7",
+   "cwd": "<clone>/exploratory/wave47_desert_complete_stability_unification_neutrinos",
+   "exit_code": 0,
+   "stderr_has_traceback": false,
+   "stdout_last_lines": [
+    "DESERT_COMPLETE_JOINT_SOLUTION_FOUND"
+   ],
+   "stdout_sha256_timing_stripped": "899f9a5b3e9c5dc9d15196358280e93644cfa4760da04e09dff40507ec4075f5"
+  }
+ },
+ "audit_commit": "c7e1dfc3e3d5755eba481b4225082accc727894f",
+ "baseline_main_sha": "e1a5371acde35916647287d1f7bb888ba358bde7",
+ "r1": {
+  "a": false,
+  "b": false,
+  "c": false,
+  "d": false,
+  "details": {
+   "audit_is_ancestor_of_baseline_rc": 1,
+   "expected_lane_file_count": 20,
+   "lane_file_count_baseline": 20,
+   "lane_tree_audit": "bce1d7a8572e689ddb659d2bbbd55bd6302028e8",
+   "lane_tree_baseline": "bce1d7a8572e689ddb659d2bbbd55bd6302028e8",
+   "lane_tree_head": "bce1d7a8572e689ddb659d2bbbd55bd6302028e8",
+   "mirror_file_count_baseline": 20,
+   "mirror_tree_baseline": "bce1d7a8572e689ddb659d2bbbd55bd6302028e8",
+   "note": "main squash-merged W47 (#83): the audit commit is not an ancestor of baseline main, so custody rests on tree equality (a) and (b)",
+   "quarantined": {
+    "417c8bef2b3726c30a28f50eb7ae417347029945": {
+     "object_type": "commit",
+     "rc_vs_audit": 1,
+     "rc_vs_baseline": 1,
+     "rc_vs_head": 1
+    },
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8": {
+     "object_type": "commit",
+     "rc_vs_audit": 1,
+     "rc_vs_baseline": 1,
+     "rc_vs_head": 1
+    },
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9": {
+     "object_type": "commit",
+     "rc_vs_audit": 1,
+     "rc_vs_baseline": 1,
+     "rc_vs_head": 1
+    }
+   },
+   "task0_blobs": {
+    "design_gate.json": {
+     "blob_audit": "21aed374ce5a762bd79b7ea91d3e7070dcf25cd2",
+     "blob_task0": "21aed374ce5a762bd79b7ea91d3e7070dcf25cd2",
+     "equal": true
+    },
+    "test_gate.py": {
+     "blob_audit": "756d7ef30f87ff680115e37534808e274623d8d6",
+     "blob_task0": "756d7ef30f87ff680115e37534808e274623d8d6",
+     "equal": true
+    },
+    "verdict.py": {
+     "blob_audit": "179ba0a902f951faa74d690b5c08b5b5592d39bf",
+     "blob_task0": "179ba0a902f951faa74d690b5c08b5b5592d39bf",
+     "equal": true
+    }
+   },
+   "task0_is_ancestor_of_audit_rc": 0
+  },
+  "e": false,
+  "f_scope": "R1 (f) (W47 verdict.py on F0) is evaluated outside this file",
+  "fired_a_to_e": false
+ },
+ "trigger_text_a10": "W47's documented reproduce.py --check fails on a clean clone of the audit commit or on a merged-main portability clone, or W47 pytest has a failure or a test count other than claimed_pytest_tests, or the pure-Init Lean replay of W47 lean/DesertComplete.lean differs from 22 theorems, 0 sorry, 0 warnings, 22 of 22 mutations rejected.",
+ "trigger_text_r1": "True iff any of: (a) the git tree of the W47 lane at the audit commit differs from the tree at baseline_main_sha; (b) the W47 mirror tree differs from the lane tree at baseline_main_sha or the lane holds a file count other than expected_lane_file_count; (c) any task0 file differs between task0_freeze_commit and the audit commit; (d) task0_freeze_commit is not an ancestor of the audit commit; (e) any quarantined commit is an ancestor of the audit commit, of baseline_main_sha, or of this audit's HEAD; (f) W47's unchanged verdict.py, run in an isolated child process on repair set F0, returns a label other than frozen_label."
+}
