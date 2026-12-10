@@ -52,7 +52,7 @@ def hygiene(root):
 def git_checks(repo,ledger):
     def git(*cmd):
         return subprocess.check_output(["git","-C",str(repo),*cmd])
-    require(git("rev-parse","origin/main").decode().strip()==DESIGN["baseline"],"origin/main baseline drift")
+    git("merge-base","--is-ancestor",FREEZE,"HEAD")
     require(git("rev-parse",FREEZE+"^").decode().strip()==DESIGN["baseline"],"freeze parent drift")
     for sha in FORBIDDEN:
         command=["git","-C",str(repo),"merge-base","--is-ancestor",sha,"HEAD"]
