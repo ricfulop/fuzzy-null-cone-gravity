@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,graphicx}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{needspace,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Finite State Counting and Constraint Obstructions in Null-Cone Gravity},
+  pdfauthor={Ric Fulop}
+}
+\newtheorem{proposition}{Proposition}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Finite State Counting and Constraint Obstructions\\
+in Null-Cone Gravity}
+\author{Ric Fulop\\Center for Bits and Atoms, Massachusetts Institute of Technology}
+\date{Null-Cone Quantum Gravity I \quad $\cdot$ \quad December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many quantum states can fit inside a region bounded by light? An angular cutoff leaves arbitrarily many radial modes and occupations. With an excitation budget and a discrete area spectrum with finite corner multiplicities, we prove that a fixed clock threshold selects finitely many states. The proof uses a lower bound for a vacuum-subtracted quadratic clock that is uniform in the radial cutoff and oscillator mass.
+
+We also test the coefficient Galerkin restriction of the Einstein action. Varying before null gauge fixing recovers vacuum mass conservation in spherical symmetry. On flat spacetime at sufficiently small nonzero oblateness, the primary-secondary Poisson matrix has local angular ranks 36 and 52 at truncations $N=3,4$. At fixed $N=3$, a stationary mixed tangent solves the linearized equations but cannot extend to a twice differentiable family of retained solutions. A separate compact time-jet calculation gives codimensions four and eight in the specified configuration and phase spaces.
+\end{abstract}
+
+\section{Light boundaries and traces}
+A causal diamond consists of events reachable from an early flash that can send a return signal by a specified later event. Its null boundary sheets meet at a two-dimensional corner (Fig.~\ref{fig:diamond}). Chandrasekaran's null-cone proposal uses gravitational focusing, the change in separation of neighboring rays, to define a geometric clock \cite{Chandrasekaran}.
+
+A closed trace of the identity sums one per basis state. More generally, for a positive operator bounded below by $c\mathbf 1$ with $c>0$, a trace over $m$ orthonormal states is at least $mc$. We establish finite dimension before using closed traces. To control the vacuum subtraction in the clock, we smear its quadratic oscillator expression with a smooth weight.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/review_01_causal_diamond.pdf}
+\caption{The experiment that defines a causal diamond and the assumptions of its finite model. The first panel shows which events communicate with both tips. The second sketches the average used for the clock. The last gives the independent restrictions on the basis.}
+\label{fig:diamond}
+\end{figure}
+
+\section{Finite state count}
+\subsection{A budget on excitations}
+Expand the radiative fields in spherical harmonics through degree $J$, with radial mode index $k=1,2,\ldots$. Each degree $j\ge2$ has $2j+1$ magnetic labels $m$ and two polarizations $p$. Write $s=A/(4G_N\hbar)$ for the dimensionless corner area with light speed one. Impose the occupation budget
+\begin{equation}
+\sum_{k,j,m,p} n_{kjmp}\omega_{kj}\le B(s)=sQ_*,
+\qquad
+\omega_{kj}=k+\frac{(j-1)(j+2)}{2k}, \qquad Q_*>0 .
+\label{eq:budget}
+\end{equation}
+Here the dimensionless cost $\omega_{kj}$ is a rule for admitting states. It differs from the oscillator frequency used to build the clock. Each occupied mode has $k\le B$. The inequality $k+a/k\ge2\sqrt a$ for $a=(j-1)(j+2)/2$ bounds $j$, and the positive minimum cost bounds the total occupation. For any fixed area, the resulting radiative basis is finite.
+
+At $B=4$ and $J\ge2$ the allowed single excitations have $j=2$ and $k=1,2,3$, of costs $3,3,11/3$. The next radial mode at $j=2$ costs $9/2$. For $j\ge3$ the cost is at least $2\sqrt{5}>4$. Two excitations cost at least six. The vacuum therefore adds one to $3\times5\times2$, giving the 31 radiative states displayed in Fig.~\ref{fig:count}. This count fixes the corner sector.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/review_02_state_count.pdf}
+\caption{Enumeration at budget four and fixed corner data. Filled markers at left denote radial and angular modes that fit the budget. Each admitted radial mode gives ten states at right. The curves between costs guide the eye.}
+\label{fig:count}
+\end{figure}
+
+\subsection{A clock that bounds the area}
+Subtracting the vacuum term can make the averaged focusing operator negative. To control that subtraction, use a smooth real weight $g(u)$ supported on $[0,1]$, with the taper $g(u)=\exp[1-(4u(1-u))^{-1}]$ inside. Let $c_n=\int_0^1 g(u)^2\cos(2\pi n u)\,du$ and $\mu_j=\sqrt{(j-1)(j+2)/2}/(2\pi)$. For one channel, the normal-ordered quadratic clock is the oscillator energy with the reference vacuum expectation removed,
+\begin{equation*}
+H_\mu^{\rm NO}=\tfrac12(q^TM_qq+p^TM_pp)-\tfrac14\Tr(M_q+M_p).
+\end{equation*}
+The positive semidefinite matrices $M_q,M_p$ are given in Appendix~\ref{app:clock}. For any radial cutoff and any $\mu\ge0$ the bound there yields $H_\mu^{\rm NO}\ge-K_g\mathbf1$, where
+\begin{equation}
+K_g=\tfrac12\sum_{n\ge1}(2n^2-n)|c_n|<\infty.
+\label{eq:kg}
+\end{equation}
+Let $P_B$ project onto the occupations in Eq.~\eqref{eq:budget}. Define $\Xi_{s,B}=s^{-1}P_B\big(\sum_{j,m,p}H_{\mu_j}^{\rm NO}\big)P_B$ on its range, so the budget holds at each multiplication in the exponential. The clock reading is $\tau_{s,B}=c_0\sqrt{s}\exp(\Xi_{s,B})$ with an assumed $c_0>0$.
+
+\begin{proposition}\label{prop:finite}
+Assume the budget in Eq.~\eqref{eq:budget}, an area spectrum $s=M s_{\min}$ with $s_{\min}>0$ and $M$ a positive integer, finite corner multiplicity at each $M$, and $J(s)\le\lfloor\sqrt{s/s_{\min}}\rfloor$. For the clock $\tau_{s,B}$, a finite reading threshold $\ell>0$ admits a finite-dimensional state space.
+\end{proposition}
+\begin{proof}
+There are $2[(J+1)^2-4]\le 8J^2/3$ independent channels for $J\ge2$ and none for $J<2$. The sum of the single-channel lower bounds survives compression, so $\Xi_{s,B}\ge -8K_g/(3s_{\min})$. Hence
+\begin{equation*}
+\tau_{s,B}\ge c_0\sqrt{s}\exp[-8K_g/(3s_{\min})]\,\mathbf1.
+\end{equation*}
+Only $s\le(\ell/c_0)^2\exp[16K_g/(3s_{\min})]$ can have clock eigenvalues at or below $\ell$. There are finitely many such areas and finitely many states at each by Eq.~\eqref{eq:budget} and the assumed corner multiplicity.
+\end{proof}
+
+The finite dimension gives ordinary finite matrix traces and permits unitary model evolution generated by a Hermitian compression $P_B H P_B$ on its range. A further restriction to clock-admitted states requires a further compression or a proof of invariance. Recovering either restriction from nonlinear gravity remains an open dynamical question.
+
+\section{An angular restriction of Einstein gravity}
+\subsection{Variation before gauge fixing}
+Retain angular degrees through $L=N-1$ in the metric coefficients. For spin weight $w$, which specifies the phase under rotation of the local spherical frame, the coefficient space includes one multiplet for each $|w|\le j\le L$. Reconstruct the metric before taking products and inverses pointwise, then integrate the full angular density. The variation tests Einstein's equations against the retained coefficient directions. Paper II studies a different prescription, projecting intermediate angular products after each multiplication.
+
+Let $x^a=(t,r)$ and $y^A$ denote the sphere coordinates. For the unit-sphere metric $q_{AB}$, write
+\begin{align}
+g_N&=h_{ab}\,dx^a dx^b+(Xq_{AB}+C_{AB})\Theta^A\Theta^B,\nonumber\\
+\Theta^A&=dy^A+A_a^A dx^a,\qquad q^{AB}C_{AB}=0,\nonumber\\
+I_{\mathrm G,N}&=\frac1{16\pi G_N}\int d^4x\,\sqrt{-g_N}\big(R[g_N]-2\Lambda\big).
+\label{eq:action}
+\end{align}
+Here $h$ is Lorentzian, the angular block is positive, and $R$ is the Ricci scalar. In Eq.~\eqref{eq:action} we vary all ten metric components through the retained coefficients before gauge fixing. Each compactly supported variation pairs the full Einstein residual with the corresponding metric variation. An Einstein solution within the ansatz is stationary, while projected stationarity still allows a discarded residual.
+
+For spherical fields ($C_{AB}=A_a^A=0$), angular integration and integration by parts give the two-dimensional bulk action
+\begin{equation*}
+I_{\rm sph}=\frac1{4G_N}\int d^2x\,\sqrt{-h}
+\left[X R[h]+\frac{(\nabla X)^2}{2X}+2-2\Lambda X\right].
+\end{equation*}
+On $X=r^2$, $h_{ab}dx^a dx^b=-Fdt^2-2dt\,dr$, take $F=1-2M(t)/r-\Lambda r^2/3$. Fixing the null form before variation leaves three equations that hold even for time-dependent $M$. Varying first retains the metric equation $E_{tt}=-2\dot M=0$ on this ansatz and restores vacuum mass conservation. At a spherical Einstein solution the second variation is the continuum quadratic action restricted to the retained multiplets.
+
+\subsection{Primary and secondary constraints on oblate flat spacetime}
+The spherical test respects the harmonic multiplets. Away from round spheres, the Lie derivative under an angular coordinate change can send retained coefficients into discarded degrees. We test the resulting loss of first-class constraint directions directly on a retained vacuum solution.
+
+Set $\Lambda=0$ and work on a compact radial shell away from the origin in oblate spheroidal coordinates. With $x=\cos\theta$, $d=1-x^2$, $\rho=r^2+\epsilon$, and $\Sigma=r^2+\epsilon x^2$, the spatial metric is
+\begin{equation*}
+\sigma=(\Sigma/\rho)dr^2+(\Sigma/d)dx^2+\rho d\,d\phi^2 .
+\end{equation*}
+This flat spatial metric has coefficients through $L=2$. With unit lapse, zero shift, and zero spatial momenta, it gives an exact static vacuum solution. The momenta of the temporal coefficients $(h_{tt},h_{tr},A_t)$ vanish as primary constraints. Differentiating the Hamiltonian with respect to those coefficients gives the secondary constraints.
+
+At fixed zero momenta, let $\Pi$ be the projection onto retained spatial variations for the nondegenerate kinetic pairing
+\[
+G(U,V)=\frac1{4\pi}\int dr\,d^2y\,\sqrt{\det\sigma}\,
+\big(U_{ij}V^{ij}-\mathrm{tr}_\sigma U\,\mathrm{tr}_\sigma V\big).
+\]
+The retained velocities absorb the projected part of a shift variation $\mathcal L_{v_a}\sigma$. The shift Hessian is $-G(n_a,n_b)/2$, with $n_a=(1-\Pi)\mathcal L_{v_a}\sigma$. Radial derivatives of the shift profiles lie in retained directions, so $n_a$ is algebraic in the profiles.
+
+The lapse rows vanish on the static solution. Shifts with $n_a=0$ supply $2L^2-2$ angular and $(L-1)^2$ radial shift directions per radius, bounding the Hessian rank by $8L+2$. Exact leading Gram minors give block ranks $(4,4,3)$ at $N=3$ and $(4,4,4,3)$ at $N=4$ in order of nonnegative azimuthal number. Counting positive azimuthal numbers twice gives real ranks 18 and 26, attaining the bound at sufficiently small nonzero $\epsilon$. The remaining secondary brackets vanish on the shift kernel. Eliminating the nondegenerate shift pairs gives combined primary and secondary Poisson ranks $36$ and $52$ for compact radial tests. These are angular ranks with radial profiles still free functions. A physical degree count requires further stabilization.
+
+\subsection{A linearized solution with no nonlinear extension}
+For a separate test of nonlinear continuation, fix $N=3$, $\epsilon=1/100$, and work near $r=1$ in the radial units of the archive. A stationary axisymmetric perturbation $e$ solves the retained linearized equations but has a discarded degree-four response $D[e]=6\mathcal E^{(1)}_{X,4}[e]-\mathcal E^{(1)}_{C_{\rm p},4}[e]$. Here $\mathcal E^{(1)}$ denotes the linearized coefficient Euler density and $C_{\rm p}$ its polar angular-tensor component. The certificate constructs the solution by a radial first-order system $z'=Kz$ with six algebraic conditions $Cz=0$ on 14 variables. For the eight-column lift $M$ it verifies $CM=0$ and $(C'+CK)M=0$, along with the original 22 Euler rows after lifting to the metric profiles. A rational interval evaluation at $r=1$ separates the required denominators and a rank-six minor from zero. The same check finds an initial column of $M$ with $D[e](1)\ne0$. Thus one can choose a small interval on which the response keeps its sign.
+
+Take the retained coordinate variation $g_f$ generated by $f(r)x\partial_\phi$ with smooth compactly supported $f$. Its full linearized Einstein residual vanishes, so $c_1=e+g_f$ solves the retained linearized equations. A family of exact retained solutions twice differentiable in amplitude in the Euler-equation topology must satisfy the angular Noether identity for $\xi=w_*(r)x\partial_\phi$, with another smooth compact profile $w_*$. The identity pairs the full Euler residual with the discarded part of the coordinate variation. Both factors vanish at the background, so their product at second order depends only on $c_1$. The coefficient map and reflection parity give the necessary condition
+\begin{equation}
+B_\xi[c_1]=\frac4{105}\int dr\,\rho\, w_* f\,D[e]=0 .
+\label{eq:mixed}
+\end{equation}
+Choose $w_*f\ge0$ with positive overlap where $D[e]$ has fixed nonzero sign. Then $B_\xi[c_1]\ne0$, contradicting Eq.~\eqref{eq:mixed} for any such family, including one with time-dependent second-order corrections.
+
+\subsection{Finite-order compact compatibility}
+At the same $N$ and $\epsilon$, consider the linearized $m=0$ odd polar sector on an interior interval containing $r_0=3/2$. The configuration space consists of smooth compactly supported data in the kernel of the scalar constraint. The momentum space uses smooth compact support and the corresponding linearized time-derivative constraint. The compact recursion gives successive scalar tests for endpoint compatibility. Two interval calculations separate the Wronskian of the first four configuration tests from zero at $r_0$. Their common kernel has codimension four at the fourth compatibility step with zero initial momentum. Allowing initial momentum adds four independent odd-time tests, giving codimension eight in the product of the configuration and momentum spaces through time order eight. These finite-order conditions leave all-orders compatibility and evolution on a common radial domain open.
+
+\Needspace{12\baselineskip}
+\section{Conclusion}
+The clock floor turns the area and occupation assumptions of Proposition~\ref{prop:finite} into a finite state count. The Galerkin action recovers vacuum mass conservation in spherical symmetry, while its oblate solutions exhibit second-class pairs and a nonintegrable linearized tangent. A dynamical corner spectrum, a null-boundary variational principle, and a controlled limit of the constrained dynamics remain open.
+
+See the preserved v1 archive (\path{paper.pdf}) and the companion Technical Supplementary for the two-loop, Schwarzschild greybody, and Euclidean matrix diagnostics. The supplement path is
+\mbox{\path{supplement/ncqg_technical_supplementary.pdf}}.
+
+\appendix
+\section{Quadratic clock bound}\label{app:clock}
+For $\nu_k=\sqrt{k^2+\mu^2}$, the oscillator matrices in the specified model have entries
+\begin{align*}
+(M_p)_{kl}&=2\sqrt{\nu_k\nu_l}(c_{|k-l|}+c_{k+l}),\\
+(M_q)_{kl}&=\frac{2kl(c_{|k-l|}-c_{k+l})+
+2\mu^2(c_{|k-l|}+c_{k+l})}{\sqrt{\nu_k\nu_l}} .
+\end{align*}
+These are Gram matrices from sine and cosine functions with weight $g^2$. Write $P=\sqrt{M_q}$ and $Q=\sqrt{M_p}$. The oscillator ground energy before subtraction is $\|PQ\|_1/2$. Using $\|PQ\|_1\ge\Tr(PQ)$ and the Powers-St{\o}rmer inequality $\|P-Q\|_2^2\le\|M_q-M_p\|_1$ \cite{Powers} gives
+\begin{align*}
+\inf H_\mu^{\rm NO}
+&=\tfrac12\|PQ\|_1-\tfrac14\Tr(M_q+M_p)\\
+&\ge -\tfrac14\|P-Q\|_2^2
+\ge -\tfrac12\|K_\mu\|_1,
+\qquad K_\mu=(M_q-M_p)/2 .
+\end{align*}
+Here $\|\cdot\|_1$ is the trace norm and $\|\cdot\|_2$ the Hilbert-Schmidt norm. Positive regularization followed by a finite-matrix limit covers singular Gram matrices.
+
+Set $D=\nu_k\nu_l$. The coefficients of $c_{|k-l|}$ and $c_{k+l}$ in $-(K_\mu)_{kl}$ are
+\[
+\frac{\mu^2(k-l)^2}{\sqrt D(D+kl+\mu^2)}
+\qquad\text{and}\qquad
+\frac{D+kl-\mu^2}{\sqrt D}.
+\]
+For $l=k+d>k$, the first is at most $\mu^2d^2/[2(k^2+\mu^2)^{3/2}]$. For $\mu>0$, the sum of $\mu^2/(k^2+\mu^2)^{3/2}$ over $k\ge1$ is bounded by its integral from zero, which equals one. The coefficient vanishes at $\mu=0$. Counting both triangular halves gives $\sum_{d\ge1}d^2|c_d|$ as a bound for the difference term. The second coefficient is nonnegative, and
+\[
+(D+kl-\mu^2)^2-(k+l)^2D
+=D(2D-k^2-l^2-2\mu^2)-\mu^2(k+l)^2\le0.
+\]
+There are $n-1$ positive pairs with $k+l=n$. The sum term is therefore bounded by $\sum_{n\ge2}n(n-1)|c_n|$. The trace norm is bounded by the sum of absolute entries, yielding $\|K_\mu\|_1\le 2K_g$. Four integrations by parts give $|c_n|=O(n^{-4})$, so Eq.~\eqref{eq:kg} converges.
+
+\clearpage
+\section{Data Availability \& Formal Verification Appendix}
+The derivations, data, and figure originals are pinned to this \texttt{origin/main} revision.
+\begin{center}
+\href{https://github.com/ricfulop/fuzzy-null-cone-gravity/tree/26d29d13d580c2a014bf83c50076253320c75c74}{\nolinkurl{26d29d13d580c2a014bf83c50076253320c75c74}}
+\end{center}
+The paths below are relative to \path{paper1/}.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l@{\hspace{1em}}l@{}}
+Clock definition     & \path{sections/quadratic_clock.tex}\\
+Clock proof          & \path{sections/clock_proof.tex}\\
+Variational action   & \path{sections/nonlinear_action.tex}\\
+Oblate rank proof    & \path{sections/canonical_oblate.tex}\\
+Exact rank minors    & \path{reports/oblate-constraint-rank-2026-11-27/exact-leading.json}\\
+Local obstruction    & \path{sections/oblate_local_obstruction.tex}\\
+Stationary solution  & \path{reports/oblate-stationary-state-germ-pass-2026-11-28/README.md}\\
+Time-jet calculation & \path{verification/closure_20261129/paper1_constraint_closure.py}\\
+Time-jet output      & \path{verification/closure_20261129/paper1_constraint_closure_results.json}\\
+Figure~\ref{fig:diamond} & \path{figs/review_01_causal_diamond.pdf}\\
+Figure~\ref{fig:count} & \path{figs/review_02_state_count.pdf}
+\end{tabular}
+\end{center}
+
+The preserved manuscript catalogs 50 selected statements in six Lean modules under \path{lean4/}, including finite matrix identities and implications under stated hypotheses. Appendix~\ref{app:clock} supplies the analytic clock proof. The oblate results use the separate exact and interval certificates cited above. The Lean source and its check command are recorded in \path{README.md}.
+
+Build this edition from \path{paper1_ncqg.tex} and \path{references_ncqg.bib}, and replay the offline CPU checks, from \path{paper1/}:
+\begin{verbatim}
+pdflatex paper1_ncqg && bibtex paper1_ncqg &&
+  pdflatex paper1_ncqg && pdflatex paper1_ncqg
+PYTHONDONTWRITEBYTECODE=1 pytest -q -p no:cacheprovider \
+  verification/closure_20261129/
+\end{verbatim}
+The archived fuzzy-sphere tests read the checked-in simulation driver at the original fixture location described in \path{README.md}.
+
+\bibliographystyle{unsrt}
+\begingroup
+\raggedright
+\bibliography{references_ncqg}
+\endgroup
+\end{document}
