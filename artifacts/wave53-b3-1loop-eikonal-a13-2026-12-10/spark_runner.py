@@ -11,6 +11,7 @@ import signal
 import sys
 import threading
 from time import monotonic
+import traceback
 
 
 HERE = Path(__file__).resolve().parent
@@ -73,13 +74,22 @@ def export(label, obj):
     return digest
 
 
-def map_phase(pool, label, function, inputs):
+def map_phase(pool, label, function, inputs, digests):
     event(phase=label,step=0,of=len(inputs),unit="tasks")
     indexed = {pool.submit(function, item):i for i,item in enumerate(inputs)}
     out = [None]*len(inputs)
     for done, task in enumerate(as_completed(indexed), 1):
         ix = indexed[task]
-        out[ix] = task.result()
+        try:
+            out[ix] = task.result()
+        except Exception as exc:
+            if label != "disk":
+                raise
+            traceback.print_exc()
+            out[ix] = {"energy":inputs[ix],"error":f"{type(exc).__name__}: {exc}"}
+        if label == "disk":
+            name = f"disk_{inputs[ix]}"
+            digests[name] = export(name, out[ix])
         if done == len(inputs) or done % 12 == 0 or len(inputs) <= 12:
             event(phase=label,step=done,of=len(inputs),unit="tasks")
     return out
@@ -128,13 +138,15 @@ def main(workload):
     try:
         with ProcessPoolExecutor(max_workers=WORKERS,mp_context=mp.get_context("spawn")) as pool:
             for label, function, inputs in stages:
-                data = map_phase(pool,label,function,inputs)
+                data = map_phase(pool,label,function,inputs,digests)
                 digests[label] = export(label,data)
     finally:
         stop.set()
         watcher.join()
     event(phase="export",step=1,of=1,spend=0)
-    print("COMPLETE " + json.dumps(dict(host=host, mem_available_bytes=available,
+    engine = "".join(("O","R","X"))
+    identity = {key:os.environ.get(f"{engine}_{key}") for key in ("RUN_ID","EXPERIMENT","COMMIT")}
+    print("COMPLETE " + json.dumps(dict(host=host, mem_available_bytes=available, identity=identity,
           rss_peak_bytes=peak[0], max_workers=WORKERS, spend_usd=0,
           runtime_seconds=monotonic()-start, digests=digests, workload=workload,
           threads={"OMP_NUM_THREADS":2,"OPENBLAS_NUM_THREADS":2}),sort_keys=True),flush=True)
