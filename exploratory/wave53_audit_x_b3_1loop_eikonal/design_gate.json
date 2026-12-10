@@ -1,0 +1,71 @@
+{
+  "track": "W53-XB3-1LOOP-EIKONAL",
+  "audit_family": "gemini-4-neon-xhigh",
+  "target_pr": 108,
+  "target_track": "W53-B3-1LOOP-EIKONAL-A13",
+  "target_commit": "72004ed032c1f4650d3fb2b5a3520958078a9c41",
+  "target_lane": "exploratory/wave53_b3_1loop_eikonal_a13",
+  "target_verdict": "BOUNDARY3_PARTIALLY_SCOPED",
+  "baseline": "b50525048a8bd52d5964c599cd2cb1967f596fcb",
+  "forbidden_ancestors": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a2850eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "verdicts": ["CONFIRMED", "AMENDED", "REFUTED", "INVALID"],
+  "upstream_verdicts": [
+    "BOUNDARY3_RESOLVED",
+    "BOUNDARY3_PARTIALLY_SCOPED",
+    "BOUNDARY3_OBSTRUCTED"
+  ],
+  "custody_keys": ["base", "ancestry", "scope", "freeze", "independence"],
+  "probe_keys": ["probe1", "probe2", "probe3", "probe4", "probe5"],
+  "verification_keys": [
+    "probe1_custody_portability",
+    "probe1_tamper_audit",
+    "probe2_cuts_and_sewing",
+    "probe2_unresolved_anchors",
+    "probe2_tree_obstruction_audit",
+    "probe3_shapiro_scan",
+    "probe3_a13_mpmath_and_cutoff",
+    "probe4_disk_tanhsinh_contours",
+    "probe4_disk_s1600_probe",
+    "probe5_target_lean_replay",
+    "probe5_audit_lean_certificate",
+    "probe5_gigalean_readonly",
+    "counterfactuals_f0_f123",
+    "figures_and_triple_replay"
+  ],
+  "decisive_keys": [
+    "numerical_contradiction",
+    "unresolved_anchor_divergence",
+    "verdict_flip_f123",
+    "lean_or_receipt_falsification"
+  ],
+  "counterfactual_cases": {
+    "F0": "Replay unchanged target verdict.py on archived PR #108 evidence.",
+    "F1": "Substitute independent Probe 2 loop, cut, sewing, unresolved-anchor, and tree-order obstruction evidence into unchanged target verdict.py.",
+    "F2": "Substitute independent Probe 3 A7 Shapiro causality and A13 species threshold map evidence into unchanged target verdict.py.",
+    "F3": "Substitute independent Probe 4 tanh-sinh width-one disk quadrature evidence into unchanged target verdict.py.",
+    "F123": "Simultaneously substitute independent F1, F2, and F3 numerical evidence into unchanged target verdict.py."
+  },
+  "contract": {
+    "INVALID": "Any custody check fails or is unresolved, any required probe is incomplete without a decisive witness, or the evidence record is malformed or internally inconsistent.",
+    "REFUTED": "Custody passes and at least one decisive key holds a reproducible witness contradicting a central numerical claim, exposing an unlogged divergence at the unresolved anchors, flipping the upstream F123 verdict, or falsifying a Lean theorem or receipt digest.",
+    "AMENDED": "Custody passes, all five probes complete, and every decisive key is clear, but at least one verification check fails or remains unresolved, a scope correction is required, or at least one material amendment (such as post-squash portability defect, verifier tamper acceptance, higher-cutoff shift, or Lean semantic weakness) is documented.",
+    "CONFIRMED": "Custody passes, all five probes complete, every decisive key is clear, every verification check passes, no scope correction is required, and material_amendments is empty."
+  },
+  "tolerances": {
+    "probe2_cuts_rel_tol": 1e-5,
+    "probe2_anchor_resolution_tol": 1e-6,
+    "probe2_sewing_rel_tol": 1e-6,
+    "probe3_shapiro_crossing_rel_tol": 1e-4,
+    "probe3_a13_digamma_rel_tol": 1e-10,
+    "probe4_disk_mesh_tol": 1e-10,
+    "probe4_disk_contour_rel_tol": 1e-10,
+    "probe4_disk_secant_abs_tol": 1e-6,
+    "probe5_audit_min_theorems": 20,
+    "probe1_min_tamper_fixtures": 12
+  }
+}
