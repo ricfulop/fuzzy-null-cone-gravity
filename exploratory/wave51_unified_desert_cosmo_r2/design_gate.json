@@ -1,0 +1,72 @@
+{
+  "schema": 2,
+  "model": "C1a-N1",
+  "baseline": "f0b67ca4d9c386d2c1652b4971471b94e80cf82e",
+  "model_type": "pure Dirac",
+  "fa_GeV": 190160000000.0,
+  "W": 411,
+  "gstar_UV": 186,
+  "supertrace_UV": -129,
+  "PQ": "PQ_A",
+  "E_over_N": "2/3",
+  "N_DW": 1,
+  "Lambda_sp_anchors": {
+    "W48": 47325639727750096.0,
+    "W49_CINF": 47600484203797672.0,
+    "base_W": 292
+  },
+  "MU_floor_GeV": 1.11e16,
+  "perturbative_limit": 12.566370614359172,
+  "alpha_limit": 1.0,
+  "inv_alpha_residual_max": 1e-10,
+  "M_Phi1_window_GeV": [2.0e10, 8.0e10],
+  "M_Phi2_over_M_Phi1_range": [3.0, 5.0],
+  "r_QD_range": [0.1, 10.0],
+  "ns_range": [0.9565, 0.9733],
+  "r_max": 0.036,
+  "As_target": 2.10e-9,
+  "As_2sigma": 0.06e-9,
+  "inflation_N": 55,
+  "inflation_beta_iso_max": 1e-6,
+  "eta_B": 6.12e-10,
+  "relative_kinetic_tolerance": 1e-6,
+  "Neff_range": [0.012, 0.045],
+  "Neff_max": 0.17,
+  "heavy_fields": ["S", "D", "Q", "PQ_radial", "Phi1", "Phi2"],
+  "wilson_channels": ["g_2", "f_2", "beta", "g_3", "c_R2F2", "c_4psi", "c_hpsi"],
+  "wilson_physical_units": {
+    "g_2": "GeV^-4",
+    "f_2": "GeV^-4",
+    "beta": "GeV^-2",
+    "g_3": "GeV^-4",
+    "c_R2F2": "GeV^-8",
+    "c_4psi": "GeV^-4",
+    "c_hpsi": "GeV^-8"
+  },
+  "wilson_bases": ["W49-CINF", "W47-mech_b_r2"],
+  "units": ["dimensionless_M", "physical_GeV"],
+  "amd_bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+  "rungs": ["S", "2D", "2Q", "PQ_radial", "Phi1", "Phi2", "SMG", "MU"],
+  "controls": {
+    "g_3": "EXCLUDED",
+    "coupled_wall": "EXCLUDED",
+    "M_eff": "INVALID",
+    "missing_coefficient": "INVALID"
+  },
+  "required_two_loop_sectors": [
+    "gauge",
+    "SM_Yukawas",
+    "PQ_Yukawa",
+    "rotated_VL_Yukawas",
+    "Phi_Yukawas",
+    "H_S_PQ_quartics",
+    "Phi_quartics",
+    "odd_relevant"
+  ],
+  "verdicts": [
+    "UNIFIED_DESERT_COSMO_R2_FULL_CLOSURE",
+    "PARTIAL_UNIFIED_DESERT_COSMO_R2",
+    "OBSTRUCTED_UNIFIED_DESERT_COSMO_R2",
+    "INVALID_FAIL_CLOSED"
+  ]
+}
