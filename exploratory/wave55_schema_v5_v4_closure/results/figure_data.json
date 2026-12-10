@@ -1,0 +1,250 @@
+{
+  "01_schema_v5_fortress_v1_to_v4": {
+    "fortress_progression": [
+      {
+        "label": "v1 (PR #107)",
+        "total": 53,
+        "version": "v1"
+      },
+      {
+        "label": "v2 (PR #113)",
+        "total": 71,
+        "version": "v2"
+      },
+      {
+        "label": "v3 (PR #120)",
+        "total": 108,
+        "version": "v3"
+      },
+      {
+        "label": "v4 (W55 T4)",
+        "total": 137,
+        "version": "v4"
+      }
+    ],
+    "level7_v3_outcomes": {
+      "binding_gap": 2,
+      "holds": 23,
+      "total": 29,
+      "wrong_acceptance": 4,
+      "wrong_rejection": 0
+    },
+    "level7_v4_outcomes": {
+      "binding_gap": 0,
+      "holds": 29,
+      "total": 29,
+      "wrong_acceptance": 0,
+      "wrong_rejection": 0
+    },
+    "suite_breakdown": [
+      {
+        "passed": 38,
+        "suite": "PR #103 tampers",
+        "total": 38
+      },
+      {
+        "passed": 15,
+        "suite": "Level-4 + G02",
+        "total": 15
+      },
+      {
+        "passed": 18,
+        "suite": "Level-5",
+        "total": 18
+      },
+      {
+        "passed": 37,
+        "suite": "Level-6 + G02f",
+        "total": 37
+      },
+      {
+        "passed": 29,
+        "suite": "Level-7",
+        "total": 29
+      }
+    ]
+  },
+  "02_lean_census_and_gigalean_pins": {
+    "census_checkpoints": [
+      {
+        "count": 8792,
+        "label": "Pre-#103",
+        "step": 0
+      },
+      {
+        "count": 9301,
+        "label": "PR #120",
+        "step": 1
+      },
+      {
+        "count": 9325,
+        "label": "PR #122",
+        "step": 2
+      },
+      {
+        "count": 9361,
+        "label": "W55 T4",
+        "step": 3
+      }
+    ],
+    "gigalean_pins": [
+      {
+        "axiom_count": 0,
+        "declaration_count": 4,
+        "head_status": "exact",
+        "repo": "leanprover-community/physlib",
+        "role": "pr103_pin",
+        "short_name": "Representations",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 27,
+        "head_status": "exact",
+        "repo": "leanprover-community/physlib",
+        "role": "pr103_pin",
+        "short_name": "Basic",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 16,
+        "head_status": "exact",
+        "repo": "leanprover-community/physlib",
+        "role": "pr103_pin",
+        "short_name": "DownSinglet",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 16,
+        "head_status": "exact",
+        "repo": "leanprover-community/physlib",
+        "role": "pr103_pin",
+        "short_name": "LeptonDoublet",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 10,
+        "head_status": "advanced_signature_preserved",
+        "repo": "TauCetiProject/TauCeti",
+        "role": "pr103_pin",
+        "short_name": "PositiveDefinite",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 8,
+        "head_status": "advanced_signature_preserved",
+        "repo": "ricfulop/fuzzy-null-cone-gravity",
+        "role": "pr103_pin",
+        "short_name": "lean4_path2_uv_completion",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 52,
+        "head_status": "advanced_signature_preserved",
+        "repo": "ricfulop/fuzzy-null-cone-gravity",
+        "role": "pr103_pin",
+        "short_name": "unified_cavity_ii1",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 21,
+        "head_status": "advanced_signature_preserved",
+        "repo": "ricfulop/fuzzy-null-cone-gravity",
+        "role": "pr103_pin",
+        "short_name": "SM48",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 111,
+        "head_status": "advanced_signature_preserved",
+        "repo": "ricfulop/fuzzy-null-cone-gravity",
+        "role": "pr103_pin",
+        "short_name": "Wave51R3",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 5,
+        "head_status": "exact",
+        "repo": "AxiomMath/AreaLaw2D",
+        "role": "b4b_entropy_pin",
+        "short_name": "VonNeumann",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 48,
+        "head_status": "exact",
+        "repo": "Timeroot/Lean-QuantumInfo",
+        "role": "b4b_entropy_pin",
+        "short_name": "Entropy",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 2,
+        "head_status": "exact",
+        "repo": "Hayata-Yamasaki-Group/lean-quantum",
+        "role": "b4b_entropy_pin",
+        "short_name": "Basic",
+        "sorry_count": 0
+      }
+    ],
+    "historical_ledger_tally": 9343,
+    "historical_unmerged_delta": 18,
+    "lean_certificates": [
+      {
+        "axioms": 0,
+        "label": "PR #107 (B4)",
+        "mutations_killed": 36,
+        "theorems": 36
+      },
+      {
+        "axioms": 0,
+        "label": "PR #113 (v2)",
+        "mutations_killed": 28,
+        "theorems": 28
+      },
+      {
+        "axioms": 0,
+        "label": "PR #120 (v3)",
+        "mutations_killed": 36,
+        "theorems": 36
+      },
+      {
+        "axioms": 0,
+        "label": "PR #122 (L7)",
+        "mutations_killed": 24,
+        "theorems": 24
+      },
+      {
+        "axioms": 0,
+        "label": "Wave 55 T4 (v4)",
+        "mutations_killed": 36,
+        "theorems": 36
+      }
+    ]
+  },
+  "04_b4c_6pt_klt_multiregge": {
+    "klt_basis_max": 0.0,
+    "mrk_max_slope": 1.9990902049335826,
+    "mrk_max_slope_pr109": 1.999090204933584,
+    "mrk_rows_total": 48,
+    "ward_diffeo_max": 0.0,
+    "ward_u1_max": 0.0
+  },
+  "pr103_anchors": {
+    "a13_root_mass_over_MP": 0.00430828470419949,
+    "no_2to2_control_ratio": 3.0610645739489097,
+    "proton_floor_GeV": 1.11e+16,
+    "regge_audit_max": 1.9981253955996423,
+    "regge_primary_max": 1.9980665003416271
+  }
+}

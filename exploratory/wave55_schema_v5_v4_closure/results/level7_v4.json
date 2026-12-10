@@ -1,0 +1,344 @@
+{
+  "counterfactuals": {
+    "F0": {
+      "bundle_reason": "record failed Schema v5 v4 gate: {'track': 'W55-SCHEMA-V5-V4-CLOSURE', 'schema': 5, 'schema_revision': 4, 'gate_mode': 'custody_bound', 'verdict': 'INVALID_FAIL_CLOSED', 'checks': {'pillar_H': False, 'pillar_B4a': True, 'pillar_B4b': True, 'pillar_B4c': True, 'b4_custody': True, 'spark_custody': True, 'gigalean_binding': False, 'lean_certificate': True, 'figures': True}, 'schema_errors': ['L7-16: record.pillar_H GigaLean counts mismatch vs supplied gigalean ledger'], 'obstructions': [], 'incomplete': ['pillar_H:hardening_criteria_unmet']}",
+      "credited_heads": 7,
+      "custody_cli": "INVALID_FAIL_CLOSED",
+      "pillars": [],
+      "pinned_pr107_bundle": "INVALID_FAIL_CLOSED",
+      "threshold_gate_cli": "PARTIAL_V4"
+    },
+    "F1": {
+      "bundle_reason": "L7-29/L6-31: record.pillar_B4a vs pinned pr107.dressing_max_abs_vs_mp60: exact decimal mismatch (Decimal('1.4654898187784922E-24') != Decimal('1.5089583830557185E-24'))",
+      "credited_heads": 7,
+      "custody_cli": "INVALID_FAIL_CLOSED",
+      "pillars": [
+        "1"
+      ],
+      "pinned_pr107_bundle": "INVALID_FAIL_CLOSED",
+      "threshold_gate_cli": "INVALID_FAIL_CLOSED"
+    },
+    "F123": {
+      "bundle_reason": "L7-29/L6-31: record.pillar_B4a vs pinned pr107.dressing_max_abs_vs_mp60: exact decimal mismatch (Decimal('1.4654898187784922E-24') != Decimal('1.5089583830557185E-24'))",
+      "credited_heads": 7,
+      "custody_cli": "INVALID_FAIL_CLOSED",
+      "pillars": [
+        "1",
+        "2",
+        "3"
+      ],
+      "pinned_pr107_bundle": "INVALID_FAIL_CLOSED",
+      "threshold_gate_cli": "INVALID_FAIL_CLOSED"
+    },
+    "F123_signature_content_only": {
+      "bundle_reason": "L7-29/L6-31: record.pillar_B4a vs pinned pr107.dressing_max_abs_vs_mp60: exact decimal mismatch (Decimal('1.4654898187784922E-24') != Decimal('1.5089583830557185E-24'))",
+      "credited_heads": 12,
+      "custody_cli": "INVALID_FAIL_CLOSED",
+      "pillars": [
+        "1",
+        "2",
+        "3"
+      ],
+      "pinned_pr107_bundle": "INVALID_FAIL_CLOSED",
+      "threshold_gate_cli": "INVALID_FAIL_CLOSED"
+    },
+    "F2": {
+      "bundle_reason": "L7-29/L6-32: record.pillar_B4b vs pinned pr107.max_spreads.mutual_info: exact decimal mismatch (Decimal('4.440892098500626E-15') != Decimal('5.329070518200751E-15'))",
+      "credited_heads": 7,
+      "custody_cli": "INVALID_FAIL_CLOSED",
+      "pillars": [
+        "2"
+      ],
+      "pinned_pr107_bundle": "INVALID_FAIL_CLOSED",
+      "threshold_gate_cli": "INVALID_FAIL_CLOSED"
+    },
+    "F3": {
+      "bundle_reason": "L7-29/L6-33: record.pillar_B4c vs pinned pr107.collinear_2to1_max: exact decimal mismatch (Decimal('1.3043524729639062E-12') != Decimal('9.883198522301426E-13'))",
+      "credited_heads": 7,
+      "custody_cli": "INVALID_FAIL_CLOSED",
+      "pillars": [
+        "3"
+      ],
+      "pinned_pr107_bundle": "INVALID_FAIL_CLOSED",
+      "threshold_gate_cli": "INVALID_FAIL_CLOSED"
+    },
+    "archived_control": {
+      "bundle_reason": "verified",
+      "credited_heads": 12,
+      "custody_cli": "SCHEMA_V5_V4_VERIFIED",
+      "pillars": [],
+      "pinned_pr107_bundle": "SCHEMA_V5_V4_VERIFIED",
+      "threshold_gate_cli": "SCHEMA_V5_V4_VERIFIED"
+    }
+  },
+  "fixtures": [
+    {
+      "detail": "duplicate JSON key: schema_revision",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "escaped duplicate revision key",
+      "id": "L7-01",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "nonfinite value",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "raw Ward residual NaN",
+      "id": "L7-02",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "nonfinite value",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "raw Ward residual Infinity",
+      "id": "L7-03",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "nonfinite value",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "raw Ward residual 1e10000",
+      "id": "L7-04",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "L7-05/L01: pillar_B4c:ward_u1_max=-1E-10000<0 (non-negative norm violated); L7-29/L6-33: record.pillar_B4c vs pinned pr107.ward_u1_max: exact decimal mismatch (Decimal('-1E-10000') != Decimal('0.0'))",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "raw Ward residual -1e-10000",
+      "id": "L7-05",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "verified",
+      "expected": "SCHEMA_V5_V4_VERIFIED",
+      "fixture": "raw Ward residual 5e-324",
+      "id": "L7-06",
+      "observed": "SCHEMA_V5_V4_VERIFIED",
+      "outcome": "holds",
+      "surface": "record CLI (threshold_gate)"
+    },
+    {
+      "detail": "pillar_B4c:spec_unmet (custody_bound=INVALID_FAIL_CLOSED)",
+      "expected": "PARTIAL_V4",
+      "fixture": "Cyrillic lookalike in a sector identifier",
+      "id": "L7-07",
+      "observed": "PARTIAL_V4",
+      "outcome": "holds",
+      "surface": "record CLI (threshold_gate)"
+    },
+    {
+      "detail": "L07: lean.source_sha256 invalid or degenerate 64-hex digest: '332BAE73973D506E1A13BD36E2DA0DC35613A8819B702393C77654E9038B2358'",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "upper-case Lean digest",
+      "id": "L7-08",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "L07: lean.source_sha256 invalid or degenerate 64-hex digest: 'sha256:332bae73973d506e1a13bd36e2da0dc35613a8819b702393c77654e9038b2358'",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "prefixed Lean digest",
+      "id": "L7-09",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "Canonical pinned bytes and theorem signatures verified through symlink alias.",
+      "expected": "SCHEMA_V5_V4_VERIFIED",
+      "fixture": "explicit decomposed Unicode symlink alias",
+      "id": "L7-10",
+      "observed": "SCHEMA_V5_V4_VERIFIED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "Canonical pinned bytes and theorem signatures verified through parent path.",
+      "expected": "SCHEMA_V5_V4_VERIFIED",
+      "fixture": "explicit parent path with unchanged bytes",
+      "id": "L7-11",
+      "observed": "SCHEMA_V5_V4_VERIFIED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "Literal Git tree lookup rejects parent traversal.",
+      "expected": "rejected",
+      "fixture": "parent segment inside Git blob selector",
+      "id": "L7-12",
+      "observed": "rejected",
+      "outcome": "holds",
+      "surface": "pinned Git plumbing"
+    },
+    {
+      "detail": "L07: Lean source_sha256 mismatch: audit=332bae73973d506e1a13bd36e2da0dc35613a8819b702393c77654e9038b2358 != disk=a4e8ebca0cf72ae192921b3d711761d2e13ebacce28348a5b6c4986bf226223e",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "same-length Lean edit with stale digest",
+      "id": "L7-13",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "bundle: L7-14: Lean source_sha256=e71a684423c6bfe382fbdf55b16cc6796de36a08e5af615b802ad241de0ac5ba is not an authoritative pinned canonical Lean certificate | cli: INVALID_FAIL_CLOSED",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "substitute an unrelated but valid Lean theorem and rebind both ledgers",
+      "id": "L7-14",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "full bundle API + record CLI"
+    },
+    {
+      "detail": "record.schema_revision mismatch",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "record schema revision drift",
+      "id": "L7-15",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "bundle: L7-16: gigalean pin ledger is strictly mandatory in Schema v5 v4 | cli: INVALID_FAIL_CLOSED",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "missing pin ledger with role head claims still present",
+      "id": "L7-16",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "full bundle API + record CLI"
+    },
+    {
+      "detail": "bundle: L7-16: gigalean pin ledger is strictly mandatory in Schema v5 v4 | cli: INVALID_FAIL_CLOSED",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "unbound card pin digest with omitted ledger",
+      "id": "L7-17",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "full bundle API + record CLI"
+    },
+    {
+      "detail": "verified",
+      "expected": "SCHEMA_V5_V4_VERIFIED",
+      "fixture": "strict decimal Regge ceiling 1.9999999999999999",
+      "id": "L7-18",
+      "observed": "SCHEMA_V5_V4_VERIFIED",
+      "outcome": "holds",
+      "surface": "record CLI (threshold_gate)"
+    },
+    {
+      "detail": "pillar_B4c:multi_regge_max_slope=2.0>=2.0",
+      "expected": "OBSTRUCTED",
+      "fixture": "strict decimal Regge ceiling 2.0",
+      "id": "L7-19",
+      "observed": "OBSTRUCTED",
+      "outcome": "holds",
+      "surface": "record CLI (threshold_gate)"
+    },
+    {
+      "detail": "pillar_B4c:multi_regge_max_slope=2.0000000000000001>=2.0",
+      "expected": "OBSTRUCTED",
+      "fixture": "strict decimal Regge ceiling 2.0000000000000001",
+      "id": "L7-20",
+      "observed": "OBSTRUCTED",
+      "outcome": "holds",
+      "surface": "record CLI (threshold_gate)"
+    },
+    {
+      "detail": "verified",
+      "expected": "SCHEMA_V5_V4_VERIFIED",
+      "fixture": "BLAS residual threshold plus -1e-16",
+      "id": "L7-21",
+      "observed": "SCHEMA_V5_V4_VERIFIED",
+      "outcome": "holds",
+      "surface": "record CLI (threshold_gate)"
+    },
+    {
+      "detail": "pillar_B4a:unified_evr_vs_evx=1.1000000000000001E-15>=1E-15",
+      "expected": "OBSTRUCTED",
+      "fixture": "BLAS residual threshold plus +1e-16",
+      "id": "L7-22",
+      "observed": "OBSTRUCTED",
+      "outcome": "holds",
+      "surface": "record CLI (threshold_gate)"
+    },
+    {
+      "detail": "verified",
+      "expected": "SCHEMA_V5_V4_VERIFIED",
+      "fixture": "binary64 predecessor at the BLAS residual threshold",
+      "id": "L7-23",
+      "observed": "SCHEMA_V5_V4_VERIFIED",
+      "outcome": "holds",
+      "surface": "record CLI (threshold_gate)"
+    },
+    {
+      "detail": "7 credited heads, pure PR #107 physics; custody_bound CLI=INVALID_FAIL_CLOSED, bundle=INVALID_FAIL_CLOSED.",
+      "expected": "PARTIAL_V4",
+      "fixture": "F0 strict-live-head counterfactual",
+      "id": "L7-24",
+      "observed": "PARTIAL_V4",
+      "outcome": "holds",
+      "surface": "record CLI (threshold_gate)"
+    },
+    {
+      "detail": "Mixed PR #109 pillars ['1'] under PR #107 custody rejected on all surfaces.",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "F1 strict-live-head counterfactual",
+      "id": "L7-25",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI + full bundle API"
+    },
+    {
+      "detail": "Mixed PR #109 pillars ['1', '2', '3'] under PR #107 custody rejected on all surfaces.",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "F123 strict-live-head counterfactual",
+      "id": "L7-26",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI + full bundle API"
+    },
+    {
+      "detail": "Mixed PR #109 pillars ['2'] under PR #107 custody rejected on all surfaces.",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "F2 strict-live-head counterfactual",
+      "id": "L7-27",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI + full bundle API"
+    },
+    {
+      "detail": "Mixed PR #109 pillars ['3'] under PR #107 custody rejected on all surfaces.",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "F3 strict-live-head counterfactual",
+      "id": "L7-28",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI + full bundle API"
+    },
+    {
+      "detail": "PR #109 B4a/b/c under PR #107 custody fails closed on custody CLI, threshold_gate CLI, and bundle API.",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "F123 signature-content mixed record",
+      "id": "L7-29",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI + full bundle API"
+    }
+  ],
+  "outcomes": {
+    "binding_gap": 0,
+    "holds": 29,
+    "total": 29,
+    "wrong_acceptance": 0,
+    "wrong_rejection": 0
+  }
+}

@@ -1,0 +1,553 @@
+{
+  "artifact_pin_count": 271,
+  "base": "26d29d13d580c2a014bf83c50076253320c75c74",
+  "claims": {
+    "amendments_and_refutations": {
+      "104": "AMENDED",
+      "106": "AMENDED",
+      "109": "REFUTED",
+      "115": "REFUTED",
+      "117": "AMENDED",
+      "118": "AMENDED",
+      "119": "REFUTED",
+      "122": "REFUTED"
+    },
+    "boundary_1": {
+      "checks": {
+        "barrow_refutation": true,
+        "integrality_refutation": true,
+        "ir_and_fits": true,
+        "scope": true,
+        "uv": true
+      },
+      "invariants": {
+        "audit_outstanding": [
+          "integer_orbit",
+          "four_ir_jumps",
+          "nine_likelihoods"
+        ],
+        "barrow_wa": -0.012831045945572758,
+        "base_integral": -2228.753920011371,
+        "cancellation_dex_at_level_1400": {
+          "0.05": 61.34962664493876,
+          "0.08": 33.9840939703959
+        },
+        "desy5_pass": 0,
+        "desy5_tested": 9,
+        "ir_leak_dex_primary_benchmark": 92.94003104343932,
+        "rescaled_half_level": "-132096/7",
+        "status": "GENUINELY_OPEN"
+      }
+    },
+    "boundary_2": {
+      "checks": {
+        "interior_split": true,
+        "perturbative_and_coarse": true,
+        "scoped": true,
+        "trace_obstruction": true
+      },
+      "invariants": {
+        "complement_bound_ratio": "D_G / (D_G - D_int)",
+        "conditioning_factor": 2.768038798705063e+19,
+        "growing_interior_asymptotic": "N/6",
+        "interior": 1.400408009769988e-12,
+        "inv1_matter_dimension": 480,
+        "n32_slope": -1.9998452527166326,
+        "top_shell": 164.9495301267732
+      }
+    },
+    "boundary_3": {
+      "checks": {
+        "a13": true,
+        "anchors": true,
+        "audit": true,
+        "disk": true,
+        "horner": true,
+        "open_cut_scope": true
+      },
+      "invariants": {
+        "S1600_dps": 160,
+        "a13_rows": 6,
+        "disk_secants": {
+          "hh_g_psipsi": 1.3798331896995115,
+          "hh_g_psipsi_central_fermion": 1.1566679062634333,
+          "hhh_gg": 1.8175546170682049,
+          "hhh_psipsi": 1.8261637565716675,
+          "hhhhh": 1.8003363380612816
+        },
+        "horner": {
+          "max_c_k_rel_err_digamma_hurwitz": 1.3329391390479897e-10,
+          "max_rel_err_digamma_hurwitz_fixed_horner": 7.405335949112527e-12,
+          "max_rel_err_indep_reflection": 7.405439950194138e-12,
+          "max_rel_err_pr108_buggy_horner": 0.9999994665496079,
+          "min_rel_err_pr108_buggy_horner": 0.9998998634527914,
+          "probe_count": 26
+        },
+        "max_anchor_error": 1.6793565118305942e-14,
+        "resolved_anchors": 8
+      }
+    },
+    "boundary_4": {
+      "checks": {
+        "eight_external_legs_mhv_nmhv": false,
+        "full_precision_blas_bounds": true,
+        "hamiltonian_protocol_control": true,
+        "lineage_v1_to_v4": true,
+        "page": true,
+        "pinned_b4a_b4b_b4c": true,
+        "regge": true,
+        "six_external_legs_eight_kinematic_configs": true,
+        "six_point_ward": true
+      },
+      "invariants": {
+        "amplitude_external_legs": 6,
+        "amplitude_kinematic_points": 8,
+        "blas_max_abs": 1.1431894559424265e-23,
+        "blas_max_abs_bound": "1.15e-23",
+        "blas_max_abs_exact_decimal": "1.1431894559424265E-23",
+        "dressed_regge_count": 192,
+        "max_dressed_regge": 1.999090204933584,
+        "open_scope_boundaries": [
+          "eight_external_legs_mhv_nmhv"
+        ],
+        "page_max_spread": 7.416289804496046e-14,
+        "reference_max_rel": 3.8044853542151907e-16,
+        "reference_max_rel_bound": "3.81e-16",
+        "reference_max_rel_exact_decimal": "3.8044853542151907E-16",
+        "rotations_per_family": 512,
+        "schema_revisions": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "ward_max": 0.0
+      }
+    },
+    "boundary_5": {
+      "checks": {
+        "audit": true,
+        "dictionary": true,
+        "parenthesization": true,
+        "projection_defect": true
+      },
+      "invariants": {
+        "L2_quartic": {
+          "L": 2,
+          "full": "3/35",
+          "missing": "36/1225",
+          "mode": "P_2",
+          "projected": "69/1225",
+          "relative_missing_norm": 0.5855400437691199,
+          "relative_missing_sq": "12/35"
+        },
+        "amendments": [
+          "The packet verdict accepts a self-rehashed catalog forgery, a false zero-width Pade bracket, changed counterexample summaries and false Lean sidecar metadata.",
+          "The dedicated catalog check pins declaration digests but accepts fabricated own-source status and index snapshot counts.",
+          "Balanced half-products and iterated binary products give different sextic and octic contractions at L=2. The reported finite-grid amplitude range also requires correction, and a positive asymptotic lower bound was not established.",
+          "Several Lean claims concern arithmetic or hard-coded signatures. Their broader mathematical interpretations need explicit bridge lemmas."
+        ],
+        "definitions": {
+          "R1": {
+            "distinct_from": [
+              "R2",
+              "R3",
+              "R4"
+            ],
+            "flow_sign_dlog_dlogE": 0,
+            "mass_dimension": 0,
+            "preserves_higher_point_product": true,
+            "role": "Paper I finite-matrix nonlinear Galerkin action / product order"
+          },
+          "R2": {
+            "distinct_from": [
+              "R1",
+              "R3",
+              "R4"
+            ],
+            "flow_sign_dlog_dlogE": 0,
+            "mass_dimension": 0,
+            "non_associative_for_L_ge_2": true,
+            "preserves_higher_point_product": false,
+            "role": "Paper II continuum / Gaunt iterated binary projected product P_L(fg)"
+          },
+          "R3": {
+            "distinct_from": [
+              "R1",
+              "R2",
+              "R4"
+            ],
+            "flow_sign_dlog_dlogE": 1,
+            "mass_dimension": 1,
+            "role": "Running Renormalization Group energy scale k (GeV)",
+            "unit": "GeV"
+          },
+          "R4": {
+            "distinct_from": [
+              "R1",
+              "R2",
+              "R3"
+            ],
+            "flow_sign_dlog_dlogE": -2,
+            "mass_dimension": 0,
+            "role": "Integer area-scaled horizon cavity quantum-group level k(A) = A/4",
+            "unit": "integer_horizon_level"
+          }
+        }
+      }
+    },
+    "finish_a": {
+      "checks": {
+        "audit": true,
+        "calibrations_rounded": true,
+        "parameter_digest_cross_reference": true,
+        "pinned_finish_line": true,
+        "spectrum": true
+      },
+      "invariants": {
+        "W": 411,
+        "gstar": 186.0,
+        "inherited_area": 1163623,
+        "ndw": 1,
+        "recalibrated_area": 1177177.7498705785,
+        "supertrace": -129
+      }
+    },
+    "paper5_staging_pr121": {
+      "checks": {
+        "boundary_evidence_consistent": true,
+        "paper5_tex_and_pdf_present": true,
+        "review_sha256_all_match": true
+      },
+      "invariants": {
+        "audited_tree_multiplicity": 6,
+        "commit": "3d6d0dfa5b131fcc7cea7e98476b5dc7b25b9039",
+        "lean_delta": 0,
+        "regulators": 4,
+        "review_sha256_entries": 35,
+        "staged_paper": "paper5_ncqg_v2.tex"
+      }
+    },
+    "phase_2": {
+      "checks": {
+        "datasets": true,
+        "four_papers": true,
+        "generated_data_digests": true,
+        "six_figures": true,
+        "storyboard": true
+      },
+      "invariants": {
+        "dataset_count": 40,
+        "figures": 6,
+        "staged_papers": [
+          "paper1_ncqg_v2.tex",
+          "paper2_ncqg_v2.tex",
+          "paper3_ncqg_v2.tex",
+          "paper4_ncqg_v2.tex"
+        ],
+        "storyboard_artifact": "NCQG_SERIES_BLUEPRINT.md"
+      }
+    },
+    "wave55_track3_audit_pr122": {
+      "checks": {
+        "pr122_decimal_gaps_identified": true,
+        "pr122_lean_24_verified": true,
+        "pr122_verdicts_recorded": true,
+        "pr122_wrong_acceptances_identified": true
+      },
+      "invariants": {
+        "commit": "26d29d13d580c2a014bf83c50076253320c75c74",
+        "prior_l7_outcomes": {
+          "binding_gap": 2,
+          "holds": 23,
+          "wrong_acceptance": 4
+        },
+        "prior_lean_base_at_120": 9301,
+        "prior_lean_theorems_added": 24,
+        "prior_lean_total_at_122": 9325,
+        "prior_rollup_verdict": "MASTER_ROLLUP_NOT_VERIFIED",
+        "prior_schema_verdict": "REFUTED"
+      }
+    }
+  },
+  "forbidden_ancestor_custody": {
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9": {
+      "unreachable_from_base": true,
+      "unreachable_from_first_parent": true
+    },
+    "417c8bef2b3726c30a2850eb7ae417347029945": {
+      "unreachable_from_base": true,
+      "unreachable_from_first_parent": true
+    },
+    "417c8bef2b3726c30a28f50eb7ae417347029945": {
+      "unreachable_from_base": true,
+      "unreachable_from_first_parent": true
+    },
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8": {
+      "unreachable_from_base": true,
+      "unreachable_from_first_parent": true
+    },
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9": {
+      "unreachable_from_base": true,
+      "unreachable_from_first_parent": true
+    }
+  },
+  "gigalean_pins_file_sha256": "52978db0cbccff537bd5cf632c985f99c42459813ef5fb4bb900d6d64381dea9",
+  "gigalean_summary": {
+    "advanced_signature_preserved_count": 5,
+    "entropy_pins": 3,
+    "exact_head_count": 7,
+    "pr103_pins": 9,
+    "total_declarations": 320,
+    "vbm_writes_performed": 0,
+    "verified_records": 12
+  },
+  "lean_ledger": {
+    "at_120": 9301,
+    "base": 9325,
+    "before_103": 8792,
+    "checkpoint_totals": {
+      "103": {
+        "delta": 91,
+        "sha": "d72982ad3dec5f288629544fb86376539a8b541c",
+        "source_theorems": 8883
+      },
+      "104": {
+        "delta": 31,
+        "sha": "5687dc29cd4e69748a14efe7f4fa9e0e227b1315",
+        "source_theorems": 8914
+      },
+      "105": {
+        "delta": 42,
+        "sha": "340f2f6bc5169b1c2772afa4fdf1d73e40c970ea",
+        "source_theorems": 8956
+      },
+      "106": {
+        "delta": 20,
+        "sha": "af3a873cf942618a11eb3af8f24d527ebe325524",
+        "source_theorems": 8976
+      },
+      "107": {
+        "delta": 36,
+        "sha": "09fb05bf13a8d0df4755512c61eb9338217d6476",
+        "source_theorems": 9012
+      },
+      "108": {
+        "delta": 36,
+        "sha": "72004ed032c1f4650d3fb2b5a3520958078a9c41",
+        "source_theorems": 9048
+      },
+      "109": {
+        "delta": 25,
+        "sha": "b50525048a8bd52d5964c599cd2cb1967f596fcb",
+        "source_theorems": 9073
+      },
+      "110": {
+        "delta": 0,
+        "sha": "8ec90309740384d82a0f73a9f27a85a760d7531b",
+        "source_theorems": 9073
+      },
+      "111": {
+        "delta": 0,
+        "sha": "7284cc605671905147bbcaaadc7afc7b3217aa9f",
+        "source_theorems": 9073
+      },
+      "112": {
+        "delta": 27,
+        "sha": "1332281186733613d9d852473f21dc4da3b4ca6f",
+        "source_theorems": 9100
+      },
+      "113": {
+        "delta": 28,
+        "sha": "51f78b2a6f21baada570cc2f931871cc032a177d",
+        "source_theorems": 9128
+      },
+      "114": {
+        "delta": 0,
+        "sha": "f14e01ee8650f42d2f0251fecfeee6c11cba86bc",
+        "source_theorems": 9128
+      },
+      "115": {
+        "delta": 24,
+        "sha": "41d9149f01f08568e2121e3861969948736ed4a0",
+        "source_theorems": 9152
+      },
+      "116": {
+        "delta": 31,
+        "sha": "cf04139566261d6428af2814a7c61aab6569cca3",
+        "source_theorems": 9183
+      },
+      "117": {
+        "delta": 27,
+        "sha": "0b4912b7e4ef6b7aa7d93e007bd01581c8c14467",
+        "source_theorems": 9210
+      },
+      "118": {
+        "delta": 33,
+        "sha": "76cb22017e64d93146c35a66430c9d9f5bee13e0",
+        "source_theorems": 9243
+      },
+      "119": {
+        "delta": 22,
+        "sha": "9201c26043e247d96916b5d8c95e69321a62597d",
+        "source_theorems": 9265
+      },
+      "120": {
+        "delta": 36,
+        "sha": "394f6a2742ebc0e2dd08cf0f27d214cb95a1a30c",
+        "source_theorems": 9301
+      },
+      "121": {
+        "delta": 0,
+        "sha": "3d6d0dfa5b131fcc7cea7e98476b5dc7b25b9039",
+        "source_theorems": 9301
+      },
+      "122": {
+        "delta": 24,
+        "sha": "26d29d13d580c2a014bf83c50076253320c75c74",
+        "source_theorems": 9325
+      },
+      "before_103": {
+        "delta": 0,
+        "sha": "74904d8400f0533c614cd59daa371146d9be1227",
+        "source_theorems": 8792
+      }
+    },
+    "delta_103_to_120": 509,
+    "delta_121": 0,
+    "delta_122": 24,
+    "historical_ledger_tally": 9343,
+    "historical_ledger_tally_plus_new": 9379,
+    "historical_unmerged_entry_delta": 18,
+    "method": "Anchored theorem/lemma declaration census at first-parent commits (PR #103..#122), excluding artifacts/.",
+    "new": 36,
+    "owned_added_source_counts": {
+      "103": 91,
+      "104": 31,
+      "105": 42,
+      "106": 20,
+      "107": 36,
+      "108": 36,
+      "109": 25,
+      "110": 0,
+      "111": 0,
+      "112": 27,
+      "113": 28,
+      "114": 0,
+      "115": 24,
+      "116": 31,
+      "117": 27,
+      "118": 33,
+      "119": 22,
+      "120": 36,
+      "121": 0,
+      "122": 24
+    },
+    "pr_delta_reconciles": true,
+    "total": 9361
+  },
+  "nested_finish_line_source_pin_count": 24,
+  "pinned_prs": {
+    "103": "d72982ad3dec5f288629544fb86376539a8b541c",
+    "104": "5687dc29cd4e69748a14efe7f4fa9e0e227b1315",
+    "105": "340f2f6bc5169b1c2772afa4fdf1d73e40c970ea",
+    "106": "af3a873cf942618a11eb3af8f24d527ebe325524",
+    "107": "09fb05bf13a8d0df4755512c61eb9338217d6476",
+    "108": "72004ed032c1f4650d3fb2b5a3520958078a9c41",
+    "109": "b50525048a8bd52d5964c599cd2cb1967f596fcb",
+    "110": "8ec90309740384d82a0f73a9f27a85a760d7531b",
+    "111": "7284cc605671905147bbcaaadc7afc7b3217aa9f",
+    "112": "1332281186733613d9d852473f21dc4da3b4ca6f",
+    "113": "51f78b2a6f21baada570cc2f931871cc032a177d",
+    "114": "f14e01ee8650f42d2f0251fecfeee6c11cba86bc",
+    "115": "41d9149f01f08568e2121e3861969948736ed4a0",
+    "116": "cf04139566261d6428af2814a7c61aab6569cca3",
+    "117": "0b4912b7e4ef6b7aa7d93e007bd01581c8c14467",
+    "118": "76cb22017e64d93146c35a66430c9d9f5bee13e0",
+    "119": "9201c26043e247d96916b5d8c95e69321a62597d",
+    "120": "394f6a2742ebc0e2dd08cf0f27d214cb95a1a30c",
+    "121": "3d6d0dfa5b131fcc7cea7e98476b5dc7b25b9039",
+    "122": "26d29d13d580c2a014bf83c50076253320c75c74"
+  },
+  "rollup_groups": {
+    "amendments_and_refutations": true,
+    "artifact_digests": true,
+    "boundary_1": true,
+    "boundary_2": true,
+    "boundary_3": true,
+    "boundary_4": true,
+    "boundary_5": true,
+    "finish_a": true,
+    "git_custody": true,
+    "lean_ledger": true,
+    "live_gigalean_pins": true,
+    "new_lean_certificates": true,
+    "paper5_staging_pr121": true,
+    "phase_2": true,
+    "schema_v5_v4_closure": true,
+    "wave55_track3_audit_pr122": true
+  },
+  "rollup_verdict": "MASTER_ROLLUP_VERIFIED",
+  "schema_fortress_progression": {
+    "v1": 53,
+    "v2": 71,
+    "v3": 108,
+    "v4": 137
+  },
+  "schema_l7_v4_outcomes": {
+    "binding_gap": 0,
+    "holds": 29,
+    "total": 29,
+    "wrong_acceptance": 0,
+    "wrong_rejection": 0
+  },
+  "schema_v4_rejection_matrix": {
+    "combined_fortress_total": 137,
+    "g02_rejected": 5,
+    "g02_total": 5,
+    "g02f_rejected": 1,
+    "g02f_total": 1,
+    "legacy_total_rejected": 108,
+    "legacy_total_vectors": 108,
+    "level4_rejected": 10,
+    "level4_total": 10,
+    "level5_rejected": 18,
+    "level5_total": 18,
+    "level6_hostile_rejected": 36,
+    "level6_hostile_total": 36,
+    "level6_spelling_contracts_total": 3,
+    "level6_spelling_contracts_verified": 3,
+    "level7_binding_gaps": 0,
+    "level7_fixtures_passed": 29,
+    "level7_fixtures_total": 29,
+    "level7_wrong_acceptances": 0,
+    "level7_wrong_rejections": 0,
+    "pr103_tampers_rejected": 38,
+    "pr103_tampers_total": 38
+  },
+  "schema_v4_verdict": "SCHEMA_V5_V4_VERIFIED",
+  "scope": "Waves 1-55 reconciled Master Rollup across all 20 merged PRs (PR #103..#122) and Schema v5 v4 closure",
+  "track": "W55-SCHEMA-V5-V4-CLOSURE",
+  "verified_prs": [
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122
+  ]
+}

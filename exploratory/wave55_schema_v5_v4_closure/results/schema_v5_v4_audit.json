@@ -1,0 +1,1493 @@
+{
+  "amendments_closed": [
+    "A1_level4_verdict_coverage",
+    "A2_gigalean_pin_digest_verifier",
+    "A3_lsoda_diagnostic_attribution",
+    "A4_rge_to_vl_tolerance_coupling",
+    "A5_regge_primary_vs_audit_record",
+    "A6_single_branch_clone_portability",
+    "A7_gigalean_own_repo_index_lag"
+  ],
+  "baseline_commit": "26d29d13d580c2a014bf83c50076253320c75c74",
+  "clean_physics_verification": {
+    "pr107_b4_verdict": "SCHEMA_V5_V4_VERIFIED",
+    "pr107_b4a_evr_vs_evd": 1.1431894559424265e-23,
+    "pr107_b4a_evr_vs_evx": 1.0662875083691372e-23,
+    "pr107_b4b_min_trace_dist": 0.1975656868621653,
+    "pr107_b4c_mrk_max_slope": 1.9990902049335826,
+    "pr107_cli_verdict": "SCHEMA_V5_V4_VERIFIED",
+    "pr109_b4_verdict": "SCHEMA_V5_V4_VERIFIED",
+    "pr109_b4a_evr_vs_evd": 1.0604713946871238e-23,
+    "pr109_b4a_evr_vs_evx": 1.0604713946871238e-23,
+    "pr109_b4b_min_trace_dist": 0.19756568686215772,
+    "pr109_b4c_mrk_max_slope": 1.999090204933584,
+    "pr109_cli_verdict": "SCHEMA_V5_V4_VERIFIED"
+  },
+  "g02_and_pin_self_tests": {
+    "G02a": {
+      "cli_rc": 1,
+      "cli_rejected": true,
+      "cli_tail": "ValueError: L10: gigalean declaration_count mismatch for Physlib/Particles/StandardModel/Representations.lean: field=1, len=1, pinned=4",
+      "reason": "L10: gigalean declaration_count mismatch for Physlib/Particles/StandardModel/Representations.lean: field=1, len=1, pinned=4",
+      "rejected": true
+    },
+    "G02b": {
+      "cli_rc": 1,
+      "cli_rejected": true,
+      "cli_tail": "ValueError: gigalean declarations_sha256 mismatch for Physlib/Particles/StandardModel/Representations.lean",
+      "reason": "gigalean declarations_sha256 mismatch for Physlib/Particles/StandardModel/Representations.lean",
+      "rejected": true
+    },
+    "G02c": {
+      "cli_rc": 1,
+      "cli_rejected": true,
+      "cli_tail": "ValueError: gigalean nonzero sorry_count for Quantum/QuantumEntropy/VonNeumann/Basic.lean",
+      "reason": "gigalean nonzero sorry_count for Quantum/QuantumEntropy/VonNeumann/Basic.lean",
+      "rejected": true
+    },
+    "G02d": {
+      "cli_rc": 1,
+      "cli_rejected": true,
+      "cli_tail": "ValueError: gigalean custom axioms for Quantum/QuantumEntropy/VonNeumann/Basic.lean",
+      "reason": "gigalean custom axioms for Quantum/QuantumEntropy/VonNeumann/Basic.lean",
+      "rejected": true
+    },
+    "G02e": {
+      "cli_rc": 1,
+      "cli_rejected": true,
+      "cli_tail": "ValueError: gigalean sha for Quantum/QuantumEntropy/VonNeumann/Basic.lean invalid or degenerate 40-hex digest: '0000000000000000000000000000000000000000'",
+      "reason": "gigalean sha for Quantum/QuantumEntropy/VonNeumann/Basic.lean invalid or degenerate 40-hex digest: '0000000000000000000000000000000000000000'",
+      "rejected": true
+    },
+    "G02f_unapproved_advanced_head": {
+      "cli_rc": 1,
+      "cli_rejected": true,
+      "cli_tail": "ValueError: G02e: unapproved advanced head_sha 1234567890abcdef1234567890abcdef12345678 for Physlib/Particles/StandardModel/Representations.lean",
+      "reason": "G02e: unapproved advanced head_sha 1234567890abcdef1234567890abcdef12345678 for Physlib/Particles/StandardModel/Representations.lean",
+      "rejected": true
+    },
+    "L10_declaration_count_zero": {
+      "cli_rc": 1,
+      "cli_rejected": true,
+      "cli_tail": "ValueError: L10: gigalean declaration_count mismatch for Physlib/Particles/StandardModel/Representations.lean: field=0, len=4, pinned=4",
+      "reason": "L10: gigalean declaration_count mismatch for Physlib/Particles/StandardModel/Representations.lean: field=0, len=4, pinned=4",
+      "rejected": true
+    },
+    "L11_disallowed_role": {
+      "cli_rc": 1,
+      "cli_rejected": true,
+      "cli_tail": "ValueError: L11: disallowed gigalean role 'unassigned' for Physlib/Particles/StandardModel/Representations.lean",
+      "reason": "L11: disallowed gigalean role 'unassigned' for Physlib/Particles/StandardModel/Representations.lean",
+      "rejected": true
+    },
+    "L12_extra_head_sha_key": {
+      "cli_rc": 1,
+      "cli_rejected": true,
+      "cli_tail": "ValueError: gigalean.records[0] unexpected keys: ['head_sha']",
+      "reason": "gigalean.records[0] unexpected keys: ['head_sha']",
+      "rejected": true
+    },
+    "L15_tampered_sig_sha": {
+      "cli_rc": 1,
+      "cli_rejected": true,
+      "cli_tail": "ValueError: signature_sha256[0] in Physlib/Particles/StandardModel/Representations.lean invalid or degenerate 64-hex digest: '0000000000000000000000000000000000000000000000000000000000000000'",
+      "reason": "signature_sha256[0] in Physlib/Particles/StandardModel/Representations.lean invalid or degenerate 64-hex digest: '0000000000000000000000000000000000000000000000000000000000000000'",
+      "rejected": true
+    },
+    "L6-18_escaped_duplicate_key": {
+      "cli_rc": 1,
+      "cli_rejected": true,
+      "cli_tail": "ValueError: duplicate JSON key: name",
+      "reason": "duplicate JSON key: name",
+      "rejected": true
+    },
+    "L6-24_reversed_theorem_names": {
+      "cli_rc": 1,
+      "cli_rejected": true,
+      "cli_tail": "ValueError: gigalean theorem_names mismatch for TauCeti/Analysis/PositiveDefinite/SemigroupGroup/FourierLaplace/PositiveDefinite.lean",
+      "reason": "gigalean theorem_names mismatch for TauCeti/Analysis/PositiveDefinite/SemigroupGroup/FourierLaplace/PositiveDefinite.lean",
+      "rejected": true
+    },
+    "L6-25_raw_sig_as_aggregate_digest": {
+      "cli_rc": 1,
+      "cli_rejected": true,
+      "cli_tail": "ValueError: gigalean stored declarations_sha256 mismatch for TauCeti/Analysis/PositiveDefinite/SemigroupGroup/FourierLaplace/PositiveDefinite.lean",
+      "reason": "gigalean stored declarations_sha256 mismatch for TauCeti/Analysis/PositiveDefinite/SemigroupGroup/FourierLaplace/PositiveDefinite.lean",
+      "rejected": true
+    },
+    "L6-26_altered_sig_recomputed_digest": {
+      "cli_rc": 1,
+      "cli_rejected": true,
+      "cli_tail": "ValueError: gigalean declarations_sha256 mismatch for TauCeti/Analysis/PositiveDefinite/SemigroupGroup/FourierLaplace/PositiveDefinite.lean",
+      "reason": "gigalean declarations_sha256 mismatch for TauCeti/Analysis/PositiveDefinite/SemigroupGroup/FourierLaplace/PositiveDefinite.lean",
+      "rejected": true
+    },
+    "L6-27_disclosure_indexed_head_mismatch": {
+      "cli_rc": 1,
+      "cli_rejected": true,
+      "cli_tail": "ValueError: L6-27: unapproved own_repo_index_disclosure.indexed_head_sha: 26d29d13d580c2a014bf83c50076253320c75c74",
+      "reason": "L6-27: unapproved own_repo_index_disclosure.indexed_head_sha: 26d29d13d580c2a014bf83c50076253320c75c74",
+      "rejected": true
+    },
+    "L6-28_disclosure_target_baseline_mismatch": {
+      "cli_rc": 1,
+      "cli_rejected": true,
+      "cli_tail": "ValueError: L6-28: own_repo_index_disclosure.target_baseline_sha=b50525048a8bd52d5964c599cd2cb1967f596fcb != pinned 26d29d13d580c2a014bf83c50076253320c75c74",
+      "reason": "L6-28: own_repo_index_disclosure.target_baseline_sha=b50525048a8bd52d5964c599cd2cb1967f596fcb != pinned 26d29d13d580c2a014bf83c50076253320c75c74",
+      "rejected": true
+    }
+  },
+  "g02_pin_closure": {
+    "G02a": {
+      "cli_rc": 1,
+      "cli_rejected": true,
+      "cli_tail": "ValueError: L10: gigalean declaration_count mismatch for Physlib/Particles/StandardModel/Representations.lean: field=1, len=1, pinned=4",
+      "reason": "L10: gigalean declaration_count mismatch for Physlib/Particles/StandardModel/Representations.lean: field=1, len=1, pinned=4",
+      "rejected": true
+    },
+    "G02b": {
+      "cli_rc": 1,
+      "cli_rejected": true,
+      "cli_tail": "ValueError: gigalean declarations_sha256 mismatch for Physlib/Particles/StandardModel/Representations.lean",
+      "reason": "gigalean declarations_sha256 mismatch for Physlib/Particles/StandardModel/Representations.lean",
+      "rejected": true
+    },
+    "G02c": {
+      "cli_rc": 1,
+      "cli_rejected": true,
+      "cli_tail": "ValueError: gigalean nonzero sorry_count for Quantum/QuantumEntropy/VonNeumann/Basic.lean",
+      "reason": "gigalean nonzero sorry_count for Quantum/QuantumEntropy/VonNeumann/Basic.lean",
+      "rejected": true
+    },
+    "G02d": {
+      "cli_rc": 1,
+      "cli_rejected": true,
+      "cli_tail": "ValueError: gigalean custom axioms for Quantum/QuantumEntropy/VonNeumann/Basic.lean",
+      "reason": "gigalean custom axioms for Quantum/QuantumEntropy/VonNeumann/Basic.lean",
+      "rejected": true
+    },
+    "G02e": {
+      "cli_rc": 1,
+      "cli_rejected": true,
+      "cli_tail": "ValueError: gigalean sha for Quantum/QuantumEntropy/VonNeumann/Basic.lean invalid or degenerate 40-hex digest: '0000000000000000000000000000000000000000'",
+      "reason": "gigalean sha for Quantum/QuantumEntropy/VonNeumann/Basic.lean invalid or degenerate 40-hex digest: '0000000000000000000000000000000000000000'",
+      "rejected": true
+    }
+  },
+  "gigalean_summary": {
+    "advanced_signature_preserved_count": 5,
+    "entropy_pins": 3,
+    "exact_head_count": 7,
+    "pr103_pins": 9,
+    "total_declarations": 320,
+    "vbm_writes_performed": 0,
+    "verified_records": 12
+  },
+  "level4_closure": {
+    "g02_pin_verifier_rejected": true,
+    "rejected": 10,
+    "total": 10,
+    "vectors": {
+      "G01": {
+        "reason": "G01: card.quarantine.moonshot.w1: value mismatch ('CLEARED' != 'OBSTRUCTED')",
+        "rejected": true,
+        "target": "card.quarantine",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "G02": {
+        "cli_rejected": true,
+        "reason": "L10: gigalean declaration_count mismatch for Physlib/Particles/StandardModel/Representations.lean: field=1, len=1, pinned=4",
+        "rejected": true,
+        "target": "results/gigalean_pins_v5.json",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "G03": {
+        "reason": "G03: A3",
+        "rejected": true,
+        "target": "card.pillars.4_Eikonal_3PM",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "G04": {
+        "reason": "G04: spark_replay_summary counts",
+        "rejected": true,
+        "target": "card.spark_replay_summary",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "G05": {
+        "reason": "G05: PR #103 no_2to2_LSODA_fallback_calls must equal 6",
+        "rejected": true,
+        "target": "no_2to2_LSODA_fallback_calls",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "G06": {
+        "reason": "G06: provenance commit 100 invalid or degenerate 40-hex digest: '0000000000000000000000000000000000000000'",
+        "rejected": true,
+        "target": "card.provenance",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "G07": {
+        "reason": "G07: W48_W292 scaling",
+        "rejected": true,
+        "target": "card.calibration",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "G08": {
+        "reason": "G08: protected c_hh / c_R2 must be zero",
+        "rejected": true,
+        "target": "card.pillars.3_Scattering",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "G09": {
+        "reason": "G09: Lean sorry count nonzero",
+        "rejected": true,
+        "target": "results/lean_audit.json",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "G10": {
+        "reason": "G10: proton_floor_GeV",
+        "rejected": true,
+        "target": "results/figure_data.json",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    }
+  },
+  "level5_closure": {
+    "rejected": 18,
+    "rows": [
+      {
+        "detail": [
+          "L7-05/L01: pillar_B4c:ward_diffeo_max=-1<0 (non-negative norm violated); L7-29/L6-33: record.pillar_B4c vs pinned pr107.ward_diffeo_max: exact-int mismatch (int:-1 != Decimal:Decimal('0.0'))"
+        ],
+        "entry": "record",
+        "id": "L01",
+        "path": [
+          "pillar_B4c",
+          "ward_diffeo_max"
+        ],
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "detail": [
+          "L02: pillar_B4c:multi_regge_max_slope=-1<=0 (near-forward graviton grid maximum must be > 0); L7-29/L6-33: record.pillar_B4c vs pinned pr107.multi_regge_max_slope: exact-int mismatch (int:-1 != Decimal:Decimal('1.9990902049335826'))"
+        ],
+        "entry": "record",
+        "id": "L02",
+        "path": [
+          "pillar_B4c",
+          "multi_regge_max_slope"
+        ],
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "detail": [
+          "L7-29/L6-31: record.pillar_B4a vs pinned pr107.unified_max_evr_vs_evx: exact decimal mismatch (Decimal('0.0001') != Decimal('1.0662875083691372E-23'))"
+        ],
+        "entry": "record",
+        "id": "L03",
+        "path": [
+          "pillar_B4a",
+          "unified_max_evr_vs_evx"
+        ],
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "detail": [
+          "L04: pillar_B4b:min_trace_distance_ablation=3 outside density-operator trace-norm [0, 2]; L7-29/L6-32: record.pillar_B4b vs pinned pr107.min_trace_distance_ablation: exact-int mismatch (int:3 != Decimal:Decimal('0.1975656868621653'))"
+        ],
+        "entry": "record",
+        "id": "L04",
+        "path": [
+          "pillar_B4b",
+          "min_trace_distance_ablation"
+        ],
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "detail": [
+          "L05: nonpositive B4b sample counts; L7-29/L6-32: record.pillar_B4b vs pinned pr107.total_rotated_pairs: exact-int mismatch (int:0 != int:512)"
+        ],
+        "entry": "record",
+        "id": "L05",
+        "path": [
+          "pillar_B4b",
+          "total_rotated_pairs"
+        ],
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "detail": [
+          "L06: spark_custody.runId invalid or nil UUID: '000000000000000000000000000000000000'; L7-29: b4_custody.spark_run_id (7b77a0e2-32e4-4f39-bfa5-1729f7c9870c) / spark_custody.runId (000000000000000000000000000000000000) mismatch pinned pr107 (7b77a0e2-32e4-4f39-bfa5-1729f7c9870c)"
+        ],
+        "entry": "record",
+        "id": "L06",
+        "path": [
+          "spark_custody",
+          "runId"
+        ],
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "detail": [
+          "L07: lean.source_sha256 invalid or degenerate 64-hex digest: '0000000000000000000000000000000000000000000000000000000000000000'"
+        ],
+        "entry": "lean_audit",
+        "id": "L07",
+        "path": [
+          "source_sha256"
+        ],
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "detail": [
+          "L08: Lean mutations ledger empty"
+        ],
+        "entry": "lean_audit",
+        "id": "L08",
+        "path": [
+          "mutations"
+        ],
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "detail": [
+          "L09: figure_data mrk_max_slope=2.1 out of (0, 2.0)"
+        ],
+        "entry": "figure_data",
+        "id": "L09",
+        "path": [
+          "04_b4c_6pt_klt_multiregge",
+          "mrk_max_slope"
+        ],
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "detail": [
+          "ValueError: L10: gigalean declaration_count mismatch for Physlib/Particles/StandardModel/Representations.lean: field=0, len=4, pinned=4"
+        ],
+        "entry": "pin",
+        "id": "L10",
+        "path": [
+          "records",
+          0,
+          "declaration_count"
+        ],
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "detail": [
+          "ValueError: L11: disallowed gigalean role 'unassigned' for Physlib/Particles/StandardModel/Representations.lean"
+        ],
+        "entry": "pin",
+        "id": "L11",
+        "path": [
+          "records",
+          0,
+          "role"
+        ],
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "detail": [
+          "ValueError: gigalean.records[0] unexpected keys: ['head_sha']"
+        ],
+        "entry": "pin",
+        "id": "L12",
+        "path": [
+          "records",
+          0,
+          "head_sha"
+        ],
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "detail": [
+          "L7-29/L6-33: record.pillar_B4c vs pinned pr107.ward_u1_max: exact-int mismatch (int:1 != Decimal:Decimal('0.0'))"
+        ],
+        "entry": "record",
+        "id": "L13",
+        "path": [
+          "pillar_B4c",
+          "ward_u1_max"
+        ],
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "detail": [
+          "G09/L14: Lean axioms non-empty: ['auditHypothesis']"
+        ],
+        "entry": "lean_audit",
+        "id": "L14",
+        "path": [
+          "axioms"
+        ],
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "detail": [
+          "ValueError: signature_sha256[0] in Physlib/Particles/StandardModel/Representations.lean invalid or degenerate 64-hex digest: '0000000000000000000000000000000000000000000000000000000000000000'"
+        ],
+        "entry": "pin",
+        "id": "L15",
+        "path": [
+          "records",
+          0,
+          "declarations",
+          0,
+          "signature_sha256"
+        ],
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "detail": [
+          "L16: regge_primary_max out of (0, 2)"
+        ],
+        "entry": "figure_data",
+        "id": "L16",
+        "path": [
+          "pr103_anchors",
+          "regge_primary_max"
+        ],
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "detail": [
+          "G06: provenance commit 103 invalid or degenerate 40-hex digest: '0000000000000000000000000000000000000000'"
+        ],
+        "entry": "card",
+        "id": "L17",
+        "path": [
+          "provenance",
+          "103",
+          "commit"
+        ],
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "detail": [
+          "L7-29/L6-31: record.pillar_B4a vs pinned pr107.unified_max_evr_vs_evd: exact decimal mismatch (Decimal('0.0001') != Decimal('1.1431894559424265E-23'))"
+        ],
+        "entry": "record",
+        "id": "L18",
+        "path": [
+          "pillar_B4a",
+          "unified_max_evr_vs_evd"
+        ],
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      }
+    ],
+    "survived": 0,
+    "total": 18
+  },
+  "level6_closure": {
+    "controls": {
+      "bundle": "SCHEMA_V5_V4_VERIFIED",
+      "pin_cli": "SCHEMA_V5_V4_VERIFIED",
+      "record_cli": "SCHEMA_V5_V4_VERIFIED"
+    },
+    "hostile_rejected": 36,
+    "hostile_survived": 0,
+    "hostile_total": 36,
+    "rows": [
+      {
+        "boundary": "record_cli",
+        "category": "spelling_contract",
+        "id": "L6-01",
+        "label": "IEEE negative zero in a nonnegative real norm",
+        "reason": "verified",
+        "v4_accepted": true,
+        "v4_rejected": false,
+        "v4_verdict": "SCHEMA_V5_V4_VERIFIED"
+      },
+      {
+        "boundary": "record_cli",
+        "category": "parser_prior",
+        "id": "L6-02",
+        "label": "IEEE negative zero in an exact integer field",
+        "reason": "L6-09/L6-10: spark_custody.paid_usd must be exact int (got Decimal: Decimal('-0.0'))",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "record_cli",
+        "category": "spelling_contract",
+        "id": "L6-03",
+        "label": "JSON negative integer zero normalizes to zero",
+        "reason": "verified",
+        "v4_accepted": true,
+        "v4_rejected": false,
+        "v4_verdict": "SCHEMA_V5_V4_VERIFIED"
+      },
+      {
+        "boundary": "record_cli",
+        "category": "parser_prior",
+        "id": "L6-04",
+        "label": "Scientific notation for an exact integer",
+        "reason": "L6-09/L6-10: pillar_B4b.total_rotated_pairs must be exact int (got Decimal: Decimal('512')); L7-29/L6-32: record.pillar_B4b vs pinned pr107.total_rotated_pairs: exact-int mismatch (Decimal:Decimal('512') != int:512)",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "record_cli",
+        "category": "spelling_contract",
+        "id": "L6-05",
+        "label": "Equivalent noncanonical exponent for a real norm",
+        "reason": "verified",
+        "v4_accepted": true,
+        "v4_rejected": false,
+        "v4_verdict": "SCHEMA_V5_V4_VERIFIED"
+      },
+      {
+        "boundary": "record_cli",
+        "category": "parser_prior",
+        "id": "L6-06",
+        "label": "Leading zero in an integer token",
+        "reason": "invalid JSON token: '00': line 1 column 9270 (char 9269)",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "record_cli",
+        "category": "parser_prior",
+        "id": "L6-07",
+        "label": "Overflowing exponent in a nested norm",
+        "reason": "nonfinite value",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "record_cli",
+        "category": "parser_prior",
+        "id": "L6-08",
+        "label": "Boolean inside B4b numeric spread map",
+        "reason": "pillar_B4b.max_spreads.trace_distance must be finite real number (got bool: False); L7-29/L6-32: record.pillar_B4b vs pinned pr107.max_spreads.trace_distance: bool mismatch (False != Decimal('6.683542608243442E-14'))",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "contradiction_closed",
+        "id": "L6-09",
+        "label": "Boolean substituted for pinned integer PQ charge",
+        "reason": "L6-09/L6-10: card.canonical_parameters.PQ_charges.D1L must be exact int (got bool: True)",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "contradiction_closed",
+        "id": "L6-10",
+        "label": "Boolean in figure certificate integer axiom count",
+        "reason": "L6-09/L6-10: figure_data.03_gigalean_and_lean_audit.lean_certificates[0].axioms must be exact int (got bool: False)",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "record_cli",
+        "category": "parser_prior",
+        "id": "L6-11",
+        "label": "Leading-space canonical record key",
+        "reason": "pillar_B4a unexpected keys: [' areas_checked']; 'areas_checked'",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "parser_prior",
+        "id": "L6-12",
+        "label": "Trailing-space key in a card provenance object",
+        "reason": "card.provenance[107] unexpected keys: ['commit ']",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "contradiction_closed",
+        "id": "L6-13",
+        "label": "Cyrillic homoglyph key added to a deep native figure row",
+        "reason": "L6-13/L6-14: non-ASCII or non-printable key: 'v3_rej\u0435cted'",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "contradiction_closed",
+        "id": "L6-14",
+        "label": "Greek homoglyph key added to a deep card object",
+        "reason": "L6-13/L6-14: non-ASCII or non-printable key: 'Weyl_c\u03bfmponents'",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "record_cli",
+        "category": "parser_prior",
+        "id": "L6-15",
+        "label": "Duplicate JSON key in record spread map",
+        "reason": "duplicate JSON key: spectrum",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "parser_prior",
+        "id": "L6-16",
+        "label": "Duplicate JSON key in card PQ charges",
+        "reason": "duplicate JSON key: D1R",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "parser_prior",
+        "id": "L6-17",
+        "label": "Duplicate JSON key in nested figure row",
+        "reason": "duplicate JSON key: v3_rejected",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "pin_cli",
+        "category": "parser_prior",
+        "id": "L6-18",
+        "label": "Escaped duplicate declaration-name key in a pin",
+        "reason": "ValueError: duplicate JSON key: name",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "contradiction_closed",
+        "id": "L6-19",
+        "label": "Permute the two existing theorem mutation entries",
+        "reason": "L7-14/L6-19/L6-21: Lean mutation original mismatch for b1_rescaled_half_level_nonintegral_mod7: 'ltInt (-12831) 0' != 'modNeZeroNat 132096 7'",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "contradiction_closed",
+        "id": "L6-20",
+        "label": "Claim a semantic kill for the true well-typed expression true",
+        "reason": "L6-20: live Lean mutation check failed: killed 35/36 (survived=['b1_barrow_wa_negative_and_desy5_zero_pass'])",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "contradiction_closed",
+        "id": "L6-21",
+        "label": "False original expression with correct Lean source digest",
+        "reason": "L7-14/L6-19/L6-21: Lean mutation original mismatch for b1_barrow_wa_negative_and_desy5_zero_pass: 'false' != 'ltInt (-12831) 0'",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "lean_prior",
+        "id": "L6-22",
+        "label": "Extra whitespace theorem key in mutation map",
+        "reason": "L08/L6-22: Lean mutations keys mismatch declared theorems (missing=['b1_barrow_wa_negative_and_desy5_zero_pass'], extra=['b1_barrow_wa_negative_and_desy5_zero_pass '])",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "contradiction_closed",
+        "id": "L6-23",
+        "label": "Record embeds a changed mutation while separate audit is clean",
+        "reason": "L6-23: record.lean_certificate vs lean_audit.mutations.b1_barrow_wa_negative_and_desy5_zero_pass.mutation: value mismatch ('true' != 'ltInt 12831 0')",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "pin_cli",
+        "category": "pin_prior",
+        "id": "L6-24",
+        "label": "Real advanced head with altered theorem-name list",
+        "reason": "ValueError: gigalean theorem_names mismatch for TauCeti/Analysis/PositiveDefinite/SemigroupGroup/FourierLaplace/PositiveDefinite.lean",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "pin_cli",
+        "category": "pin_prior",
+        "id": "L6-25",
+        "label": "Real advanced head with a declaration digest replaced by a raw signature digest",
+        "reason": "ValueError: gigalean stored declarations_sha256 mismatch for TauCeti/Analysis/PositiveDefinite/SemigroupGroup/FourierLaplace/PositiveDefinite.lean",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "pin_cli",
+        "category": "pin_prior",
+        "id": "L6-26",
+        "label": "Real advanced head with changed signature and recomputed declaration digest",
+        "reason": "ValueError: gigalean declarations_sha256 mismatch for TauCeti/Analysis/PositiveDefinite/SemigroupGroup/FourierLaplace/PositiveDefinite.lean",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "pin_cli",
+        "category": "cross_bind_closed",
+        "id": "L6-27",
+        "label": "Index disclosure cites a real unrelated head",
+        "reason": "ValueError: L6-27: unapproved own_repo_index_disclosure.indexed_head_sha: 26d29d13d580c2a014bf83c50076253320c75c74",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "pin_cli",
+        "category": "cross_bind_closed",
+        "id": "L6-28",
+        "label": "Pin metadata claims a different comparison baseline",
+        "reason": "ValueError: L6-28: own_repo_index_disclosure.target_baseline_sha=b50525048a8bd52d5964c599cd2cb1967f596fcb != pinned 26d29d13d580c2a014bf83c50076253320c75c74",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "cross_bind_prior",
+        "id": "L6-29",
+        "label": "Native figure slope breaks the explicit PR107 B4c bind",
+        "reason": "L6-29/L6-38: figure_data mrk_max_slope vs pinned PR #107 B4c",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "cross_bind_closed",
+        "id": "L6-30",
+        "label": "Native figure PR109 slope replaced by an unrelated in-range value",
+        "reason": "L6-30: figure_data mrk_max_slope_pr109 vs pinned PR #109 B4c",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "cross_bind_closed",
+        "id": "L6-31",
+        "label": "Native record B4a cross-driver norm conflicts with unchanged source",
+        "reason": "L7-29/L6-31: record.pillar_B4a vs pinned pr107.unified_max_evr_vs_evx: exact decimal mismatch (Decimal('4E-16') != Decimal('1.0662875083691372E-23'))",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "cross_bind_closed",
+        "id": "L6-32",
+        "label": "Native record B4b trace distance conflicts with unchanged source",
+        "reason": "L7-29/L6-32: record.pillar_B4b vs pinned pr107.min_trace_distance_ablation: exact decimal mismatch (Decimal('0.3') != Decimal('0.1975656868621653'))",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "cross_bind_closed",
+        "id": "L6-33",
+        "label": "Native record B4c slope conflicts with unchanged figure and source",
+        "reason": "L7-29/L6-33: record.pillar_B4c vs pinned pr107.multi_regge_max_slope: exact decimal mismatch (Decimal('1.98') != Decimal('1.9990902049335826'))",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "cross_bind_closed",
+        "id": "L6-34",
+        "label": "Card changes the recorded pin-file digest while intact ledger is supplied",
+        "reason": "L7-17/L6-34: card.gigalean_v5_summary.pins_file_sha256=d4db440f6d5e51457b946ce27d4ebf51d24b166404c6591eb9d8875a06354eff != 52978db0cbccff537bd5cf632c985f99c42459813ef5fb4bb900d6d64381dea9",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "cross_bind_closed",
+        "id": "L6-35",
+        "label": "Tamper supplied PR107 B4a JSON summary while native record is intact",
+        "reason": "L6-35/L6-36/L6-38: supplied b4a semantic_sha256=0746644eea7219a53ce7f120da6c22a83947c6d63f1f74348037e65b3172060d does not match pinned PR #107 or PR #109 Git blob",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "cross_bind_closed",
+        "id": "L6-36",
+        "label": "Tamper supplied PR107 B4b JSON summary while native record is intact",
+        "reason": "L6-35/L6-36/L6-38: supplied b4b semantic_sha256=f679a038e09a33ae8725e9017defa6ae75b42f1258c0ec47a0730b7de5fa9e3b does not match pinned PR #107 or PR #109 Git blob",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "cross_bind_prior",
+        "id": "L6-37",
+        "label": "Tamper supplied PR107 B4c JSON summary while native figure is intact",
+        "reason": "L6-35/L6-36/L6-38: supplied b4c semantic_sha256=dc97e3efc4d44068096cf96280e101ff04bc5e6aae327c5c16919b274245fe77 does not match pinned PR #107 or PR #109 Git blob",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "cross_bind_closed",
+        "id": "L6-38",
+        "label": "Couple forged PR107 B4c summary and figure so they agree",
+        "reason": "L6-35/L6-36/L6-38: supplied b4c semantic_sha256=dc97e3efc4d44068096cf96280e101ff04bc5e6aae327c5c16919b274245fe77 does not match pinned PR #107 or PR #109 Git blob",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "boundary": "bundle",
+        "category": "cross_bind_closed",
+        "id": "L6-39",
+        "label": "Record reports 47 B4c rows with unchanged 48-row figure and upstream data",
+        "reason": "L7-29/L6-33: record.pillar_B4c vs pinned pr107.multi_regge_rows: exact-int mismatch (int:47 != int:48)",
+        "v4_accepted": false,
+        "v4_rejected": true,
+        "v4_verdict": "INVALID_FAIL_CLOSED"
+      }
+    ],
+    "spelling_contracts_total": 3,
+    "spelling_contracts_verified": 3,
+    "total_cases": 39
+  },
+  "level7_closure": {
+    "counterfactuals": {
+      "F0": {
+        "bundle_reason": "record failed Schema v5 v4 gate: {'track': 'W55-SCHEMA-V5-V4-CLOSURE', 'schema': 5, 'schema_revision': 4, 'gate_mode': 'custody_bound', 'verdict': 'INVALID_FAIL_CLOSED', 'checks': {'pillar_H': False, 'pillar_B4a': True, 'pillar_B4b': True, 'pillar_B4c': True, 'b4_custody': True, 'spark_custody': True, 'gigalean_binding': False, 'lean_certificate': True, 'figures': True}, 'schema_errors': ['L7-16: record.pillar_H GigaLean counts mismatch vs supplied gigalean ledger'], 'obstructions': [], 'incomplete': ['pillar_H:hardening_criteria_unmet']}",
+        "credited_heads": 7,
+        "custody_cli": "INVALID_FAIL_CLOSED",
+        "pillars": [],
+        "pinned_pr107_bundle": "INVALID_FAIL_CLOSED",
+        "threshold_gate_cli": "PARTIAL_V4"
+      },
+      "F1": {
+        "bundle_reason": "L7-29/L6-31: record.pillar_B4a vs pinned pr107.dressing_max_abs_vs_mp60: exact decimal mismatch (Decimal('1.4654898187784922E-24') != Decimal('1.5089583830557185E-24'))",
+        "credited_heads": 7,
+        "custody_cli": "INVALID_FAIL_CLOSED",
+        "pillars": [
+          "1"
+        ],
+        "pinned_pr107_bundle": "INVALID_FAIL_CLOSED",
+        "threshold_gate_cli": "INVALID_FAIL_CLOSED"
+      },
+      "F123": {
+        "bundle_reason": "L7-29/L6-31: record.pillar_B4a vs pinned pr107.dressing_max_abs_vs_mp60: exact decimal mismatch (Decimal('1.4654898187784922E-24') != Decimal('1.5089583830557185E-24'))",
+        "credited_heads": 7,
+        "custody_cli": "INVALID_FAIL_CLOSED",
+        "pillars": [
+          "1",
+          "2",
+          "3"
+        ],
+        "pinned_pr107_bundle": "INVALID_FAIL_CLOSED",
+        "threshold_gate_cli": "INVALID_FAIL_CLOSED"
+      },
+      "F123_signature_content_only": {
+        "bundle_reason": "L7-29/L6-31: record.pillar_B4a vs pinned pr107.dressing_max_abs_vs_mp60: exact decimal mismatch (Decimal('1.4654898187784922E-24') != Decimal('1.5089583830557185E-24'))",
+        "credited_heads": 12,
+        "custody_cli": "INVALID_FAIL_CLOSED",
+        "pillars": [
+          "1",
+          "2",
+          "3"
+        ],
+        "pinned_pr107_bundle": "INVALID_FAIL_CLOSED",
+        "threshold_gate_cli": "INVALID_FAIL_CLOSED"
+      },
+      "F2": {
+        "bundle_reason": "L7-29/L6-32: record.pillar_B4b vs pinned pr107.max_spreads.mutual_info: exact decimal mismatch (Decimal('4.440892098500626E-15') != Decimal('5.329070518200751E-15'))",
+        "credited_heads": 7,
+        "custody_cli": "INVALID_FAIL_CLOSED",
+        "pillars": [
+          "2"
+        ],
+        "pinned_pr107_bundle": "INVALID_FAIL_CLOSED",
+        "threshold_gate_cli": "INVALID_FAIL_CLOSED"
+      },
+      "F3": {
+        "bundle_reason": "L7-29/L6-33: record.pillar_B4c vs pinned pr107.collinear_2to1_max: exact decimal mismatch (Decimal('1.3043524729639062E-12') != Decimal('9.883198522301426E-13'))",
+        "credited_heads": 7,
+        "custody_cli": "INVALID_FAIL_CLOSED",
+        "pillars": [
+          "3"
+        ],
+        "pinned_pr107_bundle": "INVALID_FAIL_CLOSED",
+        "threshold_gate_cli": "INVALID_FAIL_CLOSED"
+      },
+      "archived_control": {
+        "bundle_reason": "verified",
+        "credited_heads": 12,
+        "custody_cli": "SCHEMA_V5_V4_VERIFIED",
+        "pillars": [],
+        "pinned_pr107_bundle": "SCHEMA_V5_V4_VERIFIED",
+        "threshold_gate_cli": "SCHEMA_V5_V4_VERIFIED"
+      }
+    },
+    "fixtures": [
+      {
+        "detail": "duplicate JSON key: schema_revision",
+        "expected": "INVALID_FAIL_CLOSED",
+        "fixture": "escaped duplicate revision key",
+        "id": "L7-01",
+        "observed": "INVALID_FAIL_CLOSED",
+        "outcome": "holds",
+        "surface": "record CLI"
+      },
+      {
+        "detail": "nonfinite value",
+        "expected": "INVALID_FAIL_CLOSED",
+        "fixture": "raw Ward residual NaN",
+        "id": "L7-02",
+        "observed": "INVALID_FAIL_CLOSED",
+        "outcome": "holds",
+        "surface": "record CLI"
+      },
+      {
+        "detail": "nonfinite value",
+        "expected": "INVALID_FAIL_CLOSED",
+        "fixture": "raw Ward residual Infinity",
+        "id": "L7-03",
+        "observed": "INVALID_FAIL_CLOSED",
+        "outcome": "holds",
+        "surface": "record CLI"
+      },
+      {
+        "detail": "nonfinite value",
+        "expected": "INVALID_FAIL_CLOSED",
+        "fixture": "raw Ward residual 1e10000",
+        "id": "L7-04",
+        "observed": "INVALID_FAIL_CLOSED",
+        "outcome": "holds",
+        "surface": "record CLI"
+      },
+      {
+        "detail": "L7-05/L01: pillar_B4c:ward_u1_max=-1E-10000<0 (non-negative norm violated); L7-29/L6-33: record.pillar_B4c vs pinned pr107.ward_u1_max: exact decimal mismatch (Decimal('-1E-10000') != Decimal('0.0'))",
+        "expected": "INVALID_FAIL_CLOSED",
+        "fixture": "raw Ward residual -1e-10000",
+        "id": "L7-05",
+        "observed": "INVALID_FAIL_CLOSED",
+        "outcome": "holds",
+        "surface": "record CLI"
+      },
+      {
+        "detail": "verified",
+        "expected": "SCHEMA_V5_V4_VERIFIED",
+        "fixture": "raw Ward residual 5e-324",
+        "id": "L7-06",
+        "observed": "SCHEMA_V5_V4_VERIFIED",
+        "outcome": "holds",
+        "surface": "record CLI (threshold_gate)"
+      },
+      {
+        "detail": "pillar_B4c:spec_unmet (custody_bound=INVALID_FAIL_CLOSED)",
+        "expected": "PARTIAL_V4",
+        "fixture": "Cyrillic lookalike in a sector identifier",
+        "id": "L7-07",
+        "observed": "PARTIAL_V4",
+        "outcome": "holds",
+        "surface": "record CLI (threshold_gate)"
+      },
+      {
+        "detail": "L07: lean.source_sha256 invalid or degenerate 64-hex digest: '332BAE73973D506E1A13BD36E2DA0DC35613A8819B702393C77654E9038B2358'",
+        "expected": "INVALID_FAIL_CLOSED",
+        "fixture": "upper-case Lean digest",
+        "id": "L7-08",
+        "observed": "INVALID_FAIL_CLOSED",
+        "outcome": "holds",
+        "surface": "record CLI"
+      },
+      {
+        "detail": "L07: lean.source_sha256 invalid or degenerate 64-hex digest: 'sha256:332bae73973d506e1a13bd36e2da0dc35613a8819b702393c77654e9038b2358'",
+        "expected": "INVALID_FAIL_CLOSED",
+        "fixture": "prefixed Lean digest",
+        "id": "L7-09",
+        "observed": "INVALID_FAIL_CLOSED",
+        "outcome": "holds",
+        "surface": "record CLI"
+      },
+      {
+        "detail": "Canonical pinned bytes and theorem signatures verified through symlink alias.",
+        "expected": "SCHEMA_V5_V4_VERIFIED",
+        "fixture": "explicit decomposed Unicode symlink alias",
+        "id": "L7-10",
+        "observed": "SCHEMA_V5_V4_VERIFIED",
+        "outcome": "holds",
+        "surface": "record CLI"
+      },
+      {
+        "detail": "Canonical pinned bytes and theorem signatures verified through parent path.",
+        "expected": "SCHEMA_V5_V4_VERIFIED",
+        "fixture": "explicit parent path with unchanged bytes",
+        "id": "L7-11",
+        "observed": "SCHEMA_V5_V4_VERIFIED",
+        "outcome": "holds",
+        "surface": "record CLI"
+      },
+      {
+        "detail": "Literal Git tree lookup rejects parent traversal.",
+        "expected": "rejected",
+        "fixture": "parent segment inside Git blob selector",
+        "id": "L7-12",
+        "observed": "rejected",
+        "outcome": "holds",
+        "surface": "pinned Git plumbing"
+      },
+      {
+        "detail": "L07: Lean source_sha256 mismatch: audit=332bae73973d506e1a13bd36e2da0dc35613a8819b702393c77654e9038b2358 != disk=a4e8ebca0cf72ae192921b3d711761d2e13ebacce28348a5b6c4986bf226223e",
+        "expected": "INVALID_FAIL_CLOSED",
+        "fixture": "same-length Lean edit with stale digest",
+        "id": "L7-13",
+        "observed": "INVALID_FAIL_CLOSED",
+        "outcome": "holds",
+        "surface": "record CLI"
+      },
+      {
+        "detail": "bundle: L7-14: Lean source_sha256=e71a684423c6bfe382fbdf55b16cc6796de36a08e5af615b802ad241de0ac5ba is not an authoritative pinned canonical Lean certificate | cli: INVALID_FAIL_CLOSED",
+        "expected": "INVALID_FAIL_CLOSED",
+        "fixture": "substitute an unrelated but valid Lean theorem and rebind both ledgers",
+        "id": "L7-14",
+        "observed": "INVALID_FAIL_CLOSED",
+        "outcome": "holds",
+        "surface": "full bundle API + record CLI"
+      },
+      {
+        "detail": "record.schema_revision mismatch",
+        "expected": "INVALID_FAIL_CLOSED",
+        "fixture": "record schema revision drift",
+        "id": "L7-15",
+        "observed": "INVALID_FAIL_CLOSED",
+        "outcome": "holds",
+        "surface": "record CLI"
+      },
+      {
+        "detail": "bundle: L7-16: gigalean pin ledger is strictly mandatory in Schema v5 v4 | cli: INVALID_FAIL_CLOSED",
+        "expected": "INVALID_FAIL_CLOSED",
+        "fixture": "missing pin ledger with role head claims still present",
+        "id": "L7-16",
+        "observed": "INVALID_FAIL_CLOSED",
+        "outcome": "holds",
+        "surface": "full bundle API + record CLI"
+      },
+      {
+        "detail": "bundle: L7-16: gigalean pin ledger is strictly mandatory in Schema v5 v4 | cli: INVALID_FAIL_CLOSED",
+        "expected": "INVALID_FAIL_CLOSED",
+        "fixture": "unbound card pin digest with omitted ledger",
+        "id": "L7-17",
+        "observed": "INVALID_FAIL_CLOSED",
+        "outcome": "holds",
+        "surface": "full bundle API + record CLI"
+      },
+      {
+        "detail": "verified",
+        "expected": "SCHEMA_V5_V4_VERIFIED",
+        "fixture": "strict decimal Regge ceiling 1.9999999999999999",
+        "id": "L7-18",
+        "observed": "SCHEMA_V5_V4_VERIFIED",
+        "outcome": "holds",
+        "surface": "record CLI (threshold_gate)"
+      },
+      {
+        "detail": "pillar_B4c:multi_regge_max_slope=2.0>=2.0",
+        "expected": "OBSTRUCTED",
+        "fixture": "strict decimal Regge ceiling 2.0",
+        "id": "L7-19",
+        "observed": "OBSTRUCTED",
+        "outcome": "holds",
+        "surface": "record CLI (threshold_gate)"
+      },
+      {
+        "detail": "pillar_B4c:multi_regge_max_slope=2.0000000000000001>=2.0",
+        "expected": "OBSTRUCTED",
+        "fixture": "strict decimal Regge ceiling 2.0000000000000001",
+        "id": "L7-20",
+        "observed": "OBSTRUCTED",
+        "outcome": "holds",
+        "surface": "record CLI (threshold_gate)"
+      },
+      {
+        "detail": "verified",
+        "expected": "SCHEMA_V5_V4_VERIFIED",
+        "fixture": "BLAS residual threshold plus -1e-16",
+        "id": "L7-21",
+        "observed": "SCHEMA_V5_V4_VERIFIED",
+        "outcome": "holds",
+        "surface": "record CLI (threshold_gate)"
+      },
+      {
+        "detail": "pillar_B4a:unified_evr_vs_evx=1.1000000000000001E-15>=1E-15",
+        "expected": "OBSTRUCTED",
+        "fixture": "BLAS residual threshold plus +1e-16",
+        "id": "L7-22",
+        "observed": "OBSTRUCTED",
+        "outcome": "holds",
+        "surface": "record CLI (threshold_gate)"
+      },
+      {
+        "detail": "verified",
+        "expected": "SCHEMA_V5_V4_VERIFIED",
+        "fixture": "binary64 predecessor at the BLAS residual threshold",
+        "id": "L7-23",
+        "observed": "SCHEMA_V5_V4_VERIFIED",
+        "outcome": "holds",
+        "surface": "record CLI (threshold_gate)"
+      },
+      {
+        "detail": "7 credited heads, pure PR #107 physics; custody_bound CLI=INVALID_FAIL_CLOSED, bundle=INVALID_FAIL_CLOSED.",
+        "expected": "PARTIAL_V4",
+        "fixture": "F0 strict-live-head counterfactual",
+        "id": "L7-24",
+        "observed": "PARTIAL_V4",
+        "outcome": "holds",
+        "surface": "record CLI (threshold_gate)"
+      },
+      {
+        "detail": "Mixed PR #109 pillars ['1'] under PR #107 custody rejected on all surfaces.",
+        "expected": "INVALID_FAIL_CLOSED",
+        "fixture": "F1 strict-live-head counterfactual",
+        "id": "L7-25",
+        "observed": "INVALID_FAIL_CLOSED",
+        "outcome": "holds",
+        "surface": "record CLI + full bundle API"
+      },
+      {
+        "detail": "Mixed PR #109 pillars ['1', '2', '3'] under PR #107 custody rejected on all surfaces.",
+        "expected": "INVALID_FAIL_CLOSED",
+        "fixture": "F123 strict-live-head counterfactual",
+        "id": "L7-26",
+        "observed": "INVALID_FAIL_CLOSED",
+        "outcome": "holds",
+        "surface": "record CLI + full bundle API"
+      },
+      {
+        "detail": "Mixed PR #109 pillars ['2'] under PR #107 custody rejected on all surfaces.",
+        "expected": "INVALID_FAIL_CLOSED",
+        "fixture": "F2 strict-live-head counterfactual",
+        "id": "L7-27",
+        "observed": "INVALID_FAIL_CLOSED",
+        "outcome": "holds",
+        "surface": "record CLI + full bundle API"
+      },
+      {
+        "detail": "Mixed PR #109 pillars ['3'] under PR #107 custody rejected on all surfaces.",
+        "expected": "INVALID_FAIL_CLOSED",
+        "fixture": "F3 strict-live-head counterfactual",
+        "id": "L7-28",
+        "observed": "INVALID_FAIL_CLOSED",
+        "outcome": "holds",
+        "surface": "record CLI + full bundle API"
+      },
+      {
+        "detail": "PR #109 B4a/b/c under PR #107 custody fails closed on custody CLI, threshold_gate CLI, and bundle API.",
+        "expected": "INVALID_FAIL_CLOSED",
+        "fixture": "F123 signature-content mixed record",
+        "id": "L7-29",
+        "observed": "INVALID_FAIL_CLOSED",
+        "outcome": "holds",
+        "surface": "record CLI + full bundle API"
+      }
+    ],
+    "outcomes": {
+      "binding_gap": 0,
+      "holds": 29,
+      "total": 29,
+      "wrong_acceptance": 0,
+      "wrong_rejection": 0
+    }
+  },
+  "lsoda_attribution": {
+    "attribution_summary": "Live OS-fd isolation proves the no_2to2 LSODA fallback emits 0 Fortran warning lines and 5 independent high-precision solvers agree on T_frag to 3.01e-10 relative; the 8 Fortran lsoda-- lines at r1 = -1.119762314579 originate in kinetic.py at x0 = ln(M_Phi1 / T_frag).",
+    "five_solver_max_rel_spread": 3.005533425023236e-10,
+    "kinetic_fortran_lsoda_warnings": 8,
+    "kinetic_x0_frag_ln_z": -1.1197623145789317,
+    "no_2to2_fortran_lsoda_warnings": 0,
+    "pr103_no_2to2_bdf_to_lsoda_fallback_calls": 6,
+    "radau_ultra_no2to2_T_frag_GeV": 612212914.7897819,
+    "wave52_audit_analytical_plateau_fallback_calls": 0
+  },
+  "pr103_38_tamper_closure": {
+    "caught_physically_or_structurally": 17,
+    "caught_solely_by_pinned_digest": 21,
+    "rejected": 38,
+    "total": 38,
+    "vectors": {
+      "E01": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E02": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E03": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E04": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E05": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E06": {
+        "caught_physically_or_structurally": true,
+        "reason": "Desert AMD-01 live scores and controls",
+        "rejected": true
+      },
+      "E07": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E08": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E09": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E10": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E11": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E12": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E13": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E14": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E15": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E16": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E17": {
+        "caught_physically_or_structurally": true,
+        "reason": "Desert degenerate r_QD=1 control",
+        "rejected": true
+      },
+      "E18": {
+        "caught_physically_or_structurally": true,
+        "reason": "Desert degenerate r_QD=1 control",
+        "rejected": true
+      },
+      "F01": {
+        "caught_physically_or_structurally": true,
+        "reason": "VL singular values vs texture",
+        "rejected": true
+      },
+      "F02": {
+        "caught_physically_or_structurally": true,
+        "reason": "T_frag ratio",
+        "rejected": true
+      },
+      "F03": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "F04": {
+        "caught_physically_or_structurally": true,
+        "reason": "quadrature error: bose_max_rel_err",
+        "rejected": true
+      },
+      "F05": {
+        "caught_physically_or_structurally": true,
+        "reason": "Horizon card commit",
+        "rejected": true
+      },
+      "F06": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert_boxes",
+        "rejected": true
+      },
+      "F07": {
+        "caught_physically_or_structurally": true,
+        "reason": "wall T_form",
+        "rejected": true
+      },
+      "F08": {
+        "caught_physically_or_structurally": true,
+        "reason": "legacy card/evidence y_u_Phi[1]: exact decimal mismatch (Decimal('0.075') != Decimal('0.5'))",
+        "rejected": true
+      },
+      "F09": {
+        "caught_physically_or_structurally": true,
+        "reason": "nonfinite value",
+        "rejected": true
+      },
+      "F10": {
+        "caught_physically_or_structurally": true,
+        "reason": "four-history spread",
+        "rejected": true
+      },
+      "H01": {
+        "caught_physically_or_structurally": true,
+        "reason": "Horizon H1 comm/closed_form physical ratio",
+        "rejected": true
+      },
+      "H02": {
+        "caught_physically_or_structurally": true,
+        "reason": "Horizon KLT n=1 J=3 off-diagonal nonzero symmetry",
+        "rejected": true
+      },
+      "H03": {
+        "caught_physically_or_structurally": true,
+        "reason": "Horizon Regge interior slope bounds",
+        "rejected": true
+      },
+      "H04": {
+        "caught_physically_or_structurally": true,
+        "reason": "Horizon H3 Wilson c_R2F2 physical value",
+        "rejected": true
+      },
+      "H05": {
+        "caught_physically_or_structurally": true,
+        "reason": "Horizon H3 in-scope rung admission",
+        "rejected": true
+      },
+      "H06": {
+        "caught_physically_or_structurally": true,
+        "reason": "Horizon Spark identity runId",
+        "rejected": true
+      },
+      "T1": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "T2": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "T3": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "T4": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      }
+    }
+  },
+  "rejection_matrix": {
+    "combined_fortress_total": 137,
+    "g02_rejected": 5,
+    "g02_total": 5,
+    "g02f_rejected": 1,
+    "g02f_total": 1,
+    "legacy_total_rejected": 108,
+    "legacy_total_vectors": 108,
+    "level4_rejected": 10,
+    "level4_total": 10,
+    "level5_rejected": 18,
+    "level5_total": 18,
+    "level6_hostile_rejected": 36,
+    "level6_hostile_total": 36,
+    "level6_spelling_contracts_total": 3,
+    "level6_spelling_contracts_verified": 3,
+    "level7_binding_gaps": 0,
+    "level7_fixtures_passed": 29,
+    "level7_fixtures_total": 29,
+    "level7_wrong_acceptances": 0,
+    "level7_wrong_rejections": 0,
+    "pr103_tampers_rejected": 38,
+    "pr103_tampers_total": 38
+  },
+  "rge_vl_reconciliation": {
+    "corrupted_formula_reason": "coupled VL width formula consistency (d)",
+    "corrupted_formula_verdict": "INVALID_FAIL_CLOSED",
+    "coupled_M_D_rel_diff": 6.116472114339062e-08,
+    "coupled_M_Q_rel_diff": 6.116472105709617e-08,
+    "coupled_rge_vl_verdict": "SCHEMA_V5_V4_VERIFIED",
+    "passed": true
+  },
+  "schema": 5,
+  "schema_revision": 4,
+  "schema_v5_baseline_verdict": "SCHEMA_V5_V4_VERIFIED",
+  "schema_v5_card_sha256": "d3adb7c1bf3ae8a6441e856e26e4de9fdb13d348b385e69749965f02e9603b74",
+  "track": "W55-SCHEMA-V5-V4-CLOSURE"
+}
