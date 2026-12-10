@@ -1,0 +1,173 @@
+{
+  "accepted": 7,
+  "counterfactuals": [
+    {
+      "b1b": "B1B_OBSTRUCTED",
+      "detail": null,
+      "fixture": "Synthetic removal of W4 structural traps (control)",
+      "id": "F0",
+      "status": "accepted",
+      "verdict": "BOUNDARY1_PARTIALLY_SCOPED"
+    },
+    {
+      "b1b": "B1B_OBSTRUCTED",
+      "detail": null,
+      "fixture": "Synthetic removal of W4 structural traps 1",
+      "id": "F1",
+      "status": "accepted",
+      "verdict": "BOUNDARY1_PARTIALLY_SCOPED"
+    },
+    {
+      "b1b": "B1B_OBSTRUCTED",
+      "detail": null,
+      "fixture": "Synthetic removal of W4 structural traps 2",
+      "id": "F2",
+      "status": "accepted",
+      "verdict": "BOUNDARY1_PARTIALLY_SCOPED"
+    },
+    {
+      "b1b": "B1B_OBSTRUCTED",
+      "detail": null,
+      "fixture": "Synthetic removal of W4 structural traps 3",
+      "id": "F3",
+      "status": "accepted",
+      "verdict": "BOUNDARY1_PARTIALLY_SCOPED"
+    },
+    {
+      "b1b": "B1B_OBSTRUCTED",
+      "detail": null,
+      "fixture": "Synthetic removal of W4 structural traps 123",
+      "id": "F123",
+      "status": "accepted",
+      "verdict": "BOUNDARY1_PARTIALLY_SCOPED"
+    }
+  ],
+  "fixtures": [
+    {
+      "b1b": null,
+      "detail": "spark.paid_usd: expected int, got bool",
+      "fixture": "Boolean in both paid-spend integer fields with recomputed hashes",
+      "id": "B1-T01",
+      "status": "rejected",
+      "verdict": "INVALID_RESULTS_FAIL_CLOSED"
+    },
+    {
+      "b1b": null,
+      "detail": "lean.warnings: expected int, got bool",
+      "fixture": "Boolean substituted for integer Lean warning count",
+      "id": "B1-T02",
+      "status": "rejected",
+      "verdict": "INVALID_RESULTS_FAIL_CLOSED"
+    },
+    {
+      "b1b": null,
+      "detail": "b1a.friedrichs: key mismatch missing=[] extra=['unexpected_extra']",
+      "fixture": "Nested extra B1a key with recomputed transport",
+      "id": "B1-T03",
+      "status": "rejected",
+      "verdict": "INVALID_RESULTS_FAIL_CLOSED"
+    },
+    {
+      "b1b": null,
+      "detail": "b1b.models.H3_future_event_HDE_c1: key mismatch missing=[] extra=['w\u0430']",
+      "fixture": "Cyrillic a homoglyph next to ASCII wa with recomputed transport",
+      "id": "B1-T04",
+      "status": "rejected",
+      "verdict": "INVALID_RESULTS_FAIL_CLOSED"
+    },
+    {
+      "b1b": "B1B_OBSTRUCTED",
+      "detail": null,
+      "fixture": "Swapped mutation digests with original theorem names",
+      "id": "B1-T05",
+      "status": "accepted",
+      "verdict": "BOUNDARY1_PARTIALLY_SCOPED"
+    },
+    {
+      "b1b": "B1B_OBSTRUCTED",
+      "declared_exit": 1,
+      "detail": null,
+      "fixture": "Known surviving true = true Lean mutant presented as killed",
+      "id": "B1-T06",
+      "live_mutant_exit": 0,
+      "status": "accepted",
+      "theorem": "b1a_friedrichs_moments_and_precision",
+      "verdict": "BOUNDARY1_PARTIALLY_SCOPED"
+    },
+    {
+      "b1b": "B1B_OBSTRUCTED",
+      "detail": null,
+      "fixture": "Forged experiment UUID, standalone gzip count, and snapshot receipt",
+      "id": "B1-T07",
+      "status": "accepted",
+      "verdict": "BOUNDARY1_PARTIALLY_SCOPED"
+    },
+    {
+      "b1b": "B1B_OBSTRUCTED",
+      "detail": null,
+      "fixture": "Nested extra key in decoded Spark ledger",
+      "id": "B1-T08",
+      "status": "accepted",
+      "verdict": "BOUNDARY1_PARTIALLY_SCOPED"
+    },
+    {
+      "b1b": null,
+      "detail": "m4.C4_integral_base: 2228.753920011369 violates upper bound 0.0",
+      "fixture": "B1a fundamental-domain integral sign flip with rebound transport",
+      "id": "B1-T09",
+      "status": "rejected",
+      "verdict": "INVALID_RESULTS_FAIL_CLOSED"
+    },
+    {
+      "b1b": "B1B_OBSTRUCTED",
+      "detail": null,
+      "fixture": "B1b H3 wa sign flip with rebound projections and figure anchors",
+      "id": "B1-T10",
+      "status": "accepted",
+      "verdict": "BOUNDARY1_PARTIALLY_SCOPED"
+    },
+    {
+      "b1b": null,
+      "detail": "fig.b1a.uv: -112.16271503852596 != 112.16271503852596 (rel=1e-10, abs=0.0)",
+      "fixture": "Figure UV anchor contradicts B1a payload",
+      "id": "B1-T11",
+      "status": "rejected",
+      "verdict": "INVALID_RESULTS_FAIL_CLOSED"
+    },
+    {
+      "b1b": null,
+      "detail": "gigalean head_sha mismatch for exploratory/wave49_moonshot_cc_dynamical_p3d/lean/W49CCDynamical.lean",
+      "fixture": "Forged GigaLean head SHA",
+      "id": "B1-T12",
+      "pins_checker": "gigalean head_sha mismatch for exploratory/wave49_moonshot_cc_dynamical_p3d/lean/W49CCDynamical.lean",
+      "status": "rejected",
+      "verdict": "INVALID_RESULTS_FAIL_CLOSED"
+    },
+    {
+      "b1b": null,
+      "detail": "gigalean declarations_sha256 mismatch for exploratory/wave49_moonshot_cc_dynamical_p3d/lean/W49CCDynamical.lean",
+      "fixture": "Forged GigaLean declaration digest with internally rebound list SHA",
+      "id": "B1-T13",
+      "pins_checker": "gigalean declarations_sha256 mismatch for exploratory/wave49_moonshot_cc_dynamical_p3d/lean/W49CCDynamical.lean",
+      "status": "rejected",
+      "verdict": "INVALID_RESULTS_FAIL_CLOSED"
+    },
+    {
+      "b1b": "B1B_OBSTRUCTED",
+      "detail": null,
+      "fixture": "B1b H1 deceleration sign flip with rebound hashes and scorecard",
+      "id": "B1-T14",
+      "status": "accepted",
+      "verdict": "BOUNDARY1_PARTIALLY_SCOPED"
+    },
+    {
+      "b1b": "B1B_OBSTRUCTED",
+      "detail": null,
+      "fixture": "Swapped figure file references and hashes under original basenames",
+      "id": "B1-T15",
+      "status": "accepted",
+      "verdict": "BOUNDARY1_PARTIALLY_SCOPED"
+    }
+  ],
+  "rejected": 8
+}
