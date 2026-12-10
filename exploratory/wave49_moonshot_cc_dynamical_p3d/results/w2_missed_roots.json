@@ -1,0 +1,147 @@
+{
+ "chi2_cpl_ref": 6.764603366673616,
+ "description": "Report-only rescan of the W2 naturalness window for roots of |rho| = rho_L that the frozen rows rule does not bracket; not read by verdict.py",
+ "frozen_reducer": {
+  "harvested": {
+   "label": "OBSTRUCTED",
+   "max_pass_natural_matched": 3,
+   "n_breakthrough_rows": 0,
+   "n_dynamical_natural_matched_rows": 54,
+   "n_partial_rows": 0
+  },
+  "with_missed_roots_added": {
+   "label": "OBSTRUCTED",
+   "max_pass_natural_matched": 3,
+   "n_breakthrough_rows": 0,
+   "n_dynamical_natural_matched_rows": 58,
+   "n_partial_rows": 0
+  }
+ },
+ "inputs_sha256": {
+  "design_gate.json": "6d3b5b2b049321aa7be35f727250f6a7001dd676e7678dc5c9d2c619c3d27c9f",
+  "results/w2_ckn_regulator.json": "361f477f710e6813c70af6f9955ea6a9626760abe37e06a831f52b90632f3ce0",
+  "verdict.py": "cd4f142328c9e0ed110831ae2b3ff938d49c07a64b3a2a031a8e4914c5dcee91",
+  "w2_ckn_regulator.py": "c8cc5a8ef0f650e6537725ae09e3e11a5f59f7639800af4ee5908fb0fd86cc69"
+ },
+ "missed": [
+  {
+   "T5": {
+    "delta_chi2": 453.2043584061722,
+    "q0": 0.5001479428400453
+   },
+   "argument": "omega",
+   "closure_ok": true,
+   "dof": "confined",
+   "gamma": 0.25,
+   "grid_cell_log10_kappa": [
+    0.0,
+    0.25
+   ],
+   "k_c_GeV": 7.93459019871879e-12,
+   "kappa": 1.4229440335317576,
+   "log10_kappa": 0.15318781898356976,
+   "rho_GeV4": 2.5100000000084103e-47,
+   "rows": {
+    "GRAV": {
+     "T1_delta_a_e": 0.0,
+     "T2_casimir_ratio": 1.0,
+     "T3_eta": 6.824060806103968e-06,
+     "matched": true,
+     "natural": true,
+     "reducer_n_pass": 3,
+     "reducer_passes": {
+      "T1": true,
+      "T2": true,
+      "T3": false,
+      "T4": true,
+      "T5": false
+     }
+    },
+    "UNIV": {
+     "T1_delta_a_e": -0.001161409696818035,
+     "T2_casimir_ratio": -8.051446088263841e-11,
+     "T3_eta": 0.0,
+     "matched": true,
+     "natural": true,
+     "reducer_n_pass": 1,
+     "reducer_passes": {
+      "T1": false,
+      "T2": false,
+      "T3": true,
+      "T4": false,
+      "T5": false
+     }
+    }
+   },
+   "scan_crossings_in_grid_cell": 2,
+   "shape": "HARD",
+   "t5_feasible": true
+  },
+  {
+   "T5": null,
+   "argument": "omega",
+   "closure_ok": true,
+   "dof": "confined",
+   "gamma": 0.25,
+   "grid_cell_log10_kappa": [
+    0.0,
+    0.25
+   ],
+   "k_c_GeV": 9.827234079985817e-12,
+   "kappa": 1.7623599644117378,
+   "log10_kappa": 0.24609461837299168,
+   "rho_GeV4": 2.5099999999930725e-47,
+   "rows": {
+    "GRAV": {
+     "T1_delta_a_e": 0.0,
+     "T2_casimir_ratio": 1.0,
+     "T3_eta": 6.824060806103968e-06,
+     "matched": true,
+     "natural": true,
+     "reducer_n_pass": 3,
+     "reducer_passes": {
+      "T1": true,
+      "T2": true,
+      "T3": false,
+      "T4": true,
+      "T5": false
+     }
+    },
+    "UNIV": {
+     "T1_delta_a_e": -0.0011614096882147503,
+     "T2_casimir_ratio": -1.8945282554809023e-10,
+     "T3_eta": 0.0,
+     "matched": true,
+     "natural": true,
+     "reducer_n_pass": 1,
+     "reducer_passes": {
+      "T1": false,
+      "T2": false,
+      "T3": true,
+      "T4": false,
+      "T5": false
+     }
+    }
+   },
+   "scan_crossings_in_grid_cell": 2,
+   "shape": "HARD",
+   "t5_feasible": false
+  }
+ ],
+ "natural_window_roots": {
+  "missed": 2,
+  "scan": 12,
+  "stored": 10,
+  "stored_not_found_by_scan": []
+ },
+ "scan": {
+  "points": 10001,
+  "profiles": 60,
+  "root_match_tol_log10_kappa": 1e-09,
+  "step_dex": 0.0002,
+  "window_log10_kappa": [
+   -1.0,
+   1.0
+  ]
+ }
+}

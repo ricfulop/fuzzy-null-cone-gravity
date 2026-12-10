@@ -1,0 +1,290 @@
+{
+  "all_mutations_killed": true,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms_by_theorem": {
+    "a_SM48": [],
+    "a_UV": [],
+    "a_max_is_UV": [],
+    "breaking_control_breaks_weyl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "c_SM48": [],
+    "c_UV": [],
+    "decades_decoupled_ge_10": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "delta_blind": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "desi_accelerating_pass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "eternal_inflation_fires": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "fp_breaks_weyl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "gauss_growth_fails": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "graviton_loop_fires": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "gstar_185": [],
+    "gstar_split": [],
+    "kds_unobservable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "kin_on_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "leak_window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "non_circularity_fires": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "q_shape_three_poles": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "q_shape_two_ghosts": [],
+    "radiative_window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "retrocausal_quiet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sequestered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "singlet_vev_sq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "sq_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ssb_rungs_post_inflation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "traceless_pairing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "weyl_zero_mode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "wrong_delta_breaks_weyl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "file": "lean/W49CCDynamical.lean",
+  "imports": 0,
+  "lean_version": "4.36.0",
+  "mutations": [
+    {
+      "mutated_to": "* 30 = 74 * 120",
+      "theorem": "c_SM48"
+    },
+    {
+      "mutated_to": "* 90 = 252 * 360",
+      "theorem": "a_SM48"
+    },
+    {
+      "mutated_to": "* 40 = 136 * 120",
+      "theorem": "c_UV"
+    },
+    {
+      "mutated_to": "* 120 = 406 * 360",
+      "theorem": "a_UV"
+    },
+    {
+      "mutated_to": "theorem a_max_is_UV : 407 * 90 < 253 * 120",
+      "theorem": "a_max_is_UV"
+    },
+    {
+      "mutated_to": "= 8 * 186 := by decide",
+      "theorem": "gstar_185"
+    },
+    {
+      "mutated_to": "427 + 314 = 4 * 185",
+      "theorem": "gstar_split"
+    },
+    {
+      "mutated_to": "+ (4 * ga - be) * k i * k j",
+      "theorem": "kin_on_identity"
+    },
+    {
+      "mutated_to": "kin 1 (1/2) (1/2) k kron i j = 0",
+      "theorem": "weyl_zero_mode"
+    },
+    {
+      "mutated_to": "= kin 1 (1/2) (1/2) k h i j",
+      "theorem": "delta_blind"
+    },
+    {
+      "mutated_to": "(ht : tr t = 1)",
+      "theorem": "traceless_pairing"
+    },
+    {
+      "mutated_to": "kin 1 (1/2) (1/2) e0 kron 0 0 = 0",
+      "theorem": "wrong_delta_breaks_weyl"
+    },
+    {
+      "mutated_to": "kin 1 1 1 e0 kron 1 1 = 0",
+      "theorem": "fp_breaks_weyl"
+    },
+    {
+      "mutated_to": "kin 1 (3/5) (3/8) e0 kron 1 1 = 0",
+      "theorem": "breaking_control_breaks_weyl"
+    },
+    {
+      "mutated_to": "(-leak) < 10 ^ 92 * rhoL",
+      "theorem": "leak_window"
+    },
+    {
+      "mutated_to": "radiative < 10 ^ 89 * rhoL",
+      "theorem": "radiative_window"
+    },
+    {
+      "mutated_to": "27 ≤ overshoot - 93",
+      "theorem": "decades_decoupled_ge_10"
+    },
+    {
+      "mutated_to": "2 * pi * 3e12 < Hinf := by",
+      "theorem": "ssb_rungs_post_inflation"
+    },
+    {
+      "mutated_to": "= (1e11) ^ 2 := by decide +kernel",
+      "theorem": "singlet_vev_sq"
+    },
+    {
+      "mutated_to": "10 ^ 111 * rhoL * (64 * pi2)",
+      "theorem": "graviton_loop_fires"
+    },
+    {
+      "mutated_to": "a * a < b * b := by",
+      "theorem": "sq_mono"
+    },
+    {
+      "mutated_to": "def uMax : Rat := 1e-5",
+      "theorem": "eternal_inflation_fires"
+    },
+    {
+      "mutated_to": "theorem retrocausal_quiet : lHmin < 0",
+      "theorem": "retrocausal_quiet"
+    },
+    {
+      "mutated_to": "1 < 3 * kdS * l4 * 1e-124",
+      "theorem": "kds_unobservable"
+    },
+    {
+      "mutated_to": "10 < 3 * pi := by",
+      "theorem": "q_shape_three_poles"
+    },
+    {
+      "mutated_to": "residueSign n < 0)).length = 3",
+      "theorem": "q_shape_two_ghosts"
+    },
+    {
+      "mutated_to": "l10 < 10 - 4 * l10",
+      "theorem": "gauss_growth_fails"
+    },
+    {
+      "mutated_to": "def seqMargin : Rat := 1e-17\n",
+      "theorem": "sequestered"
+    },
+    {
+      "mutated_to": "mtLast < rhoL / 1e7 ",
+      "theorem": "non_circularity_fires"
+    },
+    {
+      "mutated_to": "bestDChi2 ≤ 3.0",
+      "theorem": "desi_accelerating_pass"
+    }
+  ],
+  "mutations_killed": 30,
+  "mutations_total": 30,
+  "sorry": 0,
+  "theorem_names": [
+    "c_SM48",
+    "a_SM48",
+    "c_UV",
+    "a_UV",
+    "a_max_is_UV",
+    "gstar_185",
+    "gstar_split",
+    "kin_on_identity",
+    "weyl_zero_mode",
+    "delta_blind",
+    "traceless_pairing",
+    "wrong_delta_breaks_weyl",
+    "fp_breaks_weyl",
+    "breaking_control_breaks_weyl",
+    "leak_window",
+    "radiative_window",
+    "decades_decoupled_ge_10",
+    "ssb_rungs_post_inflation",
+    "singlet_vev_sq",
+    "graviton_loop_fires",
+    "sq_mono",
+    "eternal_inflation_fires",
+    "retrocausal_quiet",
+    "kds_unobservable",
+    "q_shape_three_poles",
+    "q_shape_two_ghosts",
+    "gauss_growth_fails",
+    "sequestered",
+    "non_circularity_fires",
+    "desi_accelerating_pass"
+  ],
+  "theorems": 30,
+  "warnings": 0
+}

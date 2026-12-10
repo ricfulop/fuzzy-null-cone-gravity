@@ -1,0 +1,84 @@
+{
+  "custody": {
+    "arch": "aarch64",
+    "host": "spark-0808",
+    "max_workers": 3,
+    "mode": "full",
+    "peak_rss_mb": 2002.102,
+    "raw_log_sha256": "c63ef37b7dcbeb4d2c8a7857e3401110dda5d813846f0004a12a0fc8b29a78e6",
+    "results_sha256": {
+      "w1_unimodular.json": "32955100703878cda7587f1b2317e51d697323a288de5e66cc4bd0cd5431aea2",
+      "w2_ckn_regulator.json": "361f477f710e6813c70af6f9955ea6a9626760abe37e06a831f52b90632f3ce0",
+      "w3_p3d_ramp_dynamical.json": "79de234181aba95304e5f7c7bbc9b93033dd38ae36b4a8c15f1f738fe8da4c26",
+      "w4_sequestering_kds.json": "239adaace6d113af0788decf7fcbb91626a92015f7d7a2c417e6ec00485dd6b4"
+    }
+  },
+  "replay_ok": true,
+  "replays": {
+    "w1": {
+      "failures": [],
+      "max_abs_diff_roundoff": 9.576979209668934e-10,
+      "max_diff_optimizer": 0.0,
+      "max_rel_diff_physical": 9.682167098773315e-11,
+      "n_failures": 0,
+      "numeric_leaves": 349,
+      "replayed": [
+        "core",
+        "wtdiff",
+        "w26"
+      ]
+    },
+    "w2": {
+      "failures": [],
+      "max_abs_diff_roundoff": 0.0,
+      "max_diff_optimizer": 5.915380091736044e-15,
+      "max_rel_diff_physical": 1.4139694823348964e-14,
+      "n_failures": 0,
+      "numeric_leaves": 1432,
+      "replayed": [
+        "common",
+        "rho-Q-omega-g0-free",
+        "rho-Q-omega-g0-confined",
+        "rho-GAUSS-omega-g0-free",
+        "rho-GAUSS-omega-g0-confined",
+        "rho-HARD-omega-g0-free",
+        "rho-HARD-omega-g0-confined",
+        "rho-GAMMA1-omega-g0-free",
+        "rho-GAMMA1-omega-g0-confined",
+        "rho-GAMMA2-omega-g0-free",
+        "rho-GAMMA2-omega-g0-confined"
+      ]
+    },
+    "w3": {
+      "failures": [],
+      "max_abs_diff_roundoff": 2.5693225325085223e-11,
+      "max_diff_optimizer": 0.0,
+      "max_rel_diff_physical": 5.642607775591552e-14,
+      "n_failures": 0,
+      "numeric_leaves": 2022,
+      "replayed": [
+        "single",
+        "alpha",
+        "dynamical",
+        "exchange rows at areas [128, 256, 512] (60 rows)"
+      ]
+    },
+    "w4": {
+      "failures": [],
+      "max_abs_diff_roundoff": 0.0,
+      "max_diff_optimizer": 5.582595275712521e-06,
+      "max_rel_diff_physical": 7.267736168197411e-09,
+      "n_failures": 0,
+      "numeric_leaves": 314,
+      "replayed": [
+        "core",
+        "desi"
+      ]
+    }
+  },
+  "tolerances": {
+    "optimizer_rel_or_abs": 0.0001,
+    "physical_rel": 1e-06,
+    "roundoff_abs": 1e-08
+  }
+}
