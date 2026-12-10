@@ -75,3 +75,54 @@ def thresholds(seed):
                        "min_active":float(min(weights[:2*n-1])),
                        "fixed_tension_u":1.4,"laurent":samples,"smeared_density_jacobian":spectral})
     return result
+
+
+def massive_soft(seed):
+    """At fixed tension, take the pole first and then soften the emitted graviton."""
+    from amplitudes import bracket, four
+    from kinematics import scaled,solve
+    l,t,q,r=points(seed+1,4,3)[1]
+    s_base=invariants(l,t)[0][1]
+    qd,rd=convert([q,r])
+    dl=convert(l)
+    u=Q(7,5)
+    result=[]
+    for n in range(1,6):
+        phase=[]
+        for eps in (Q(1,10**5),Q(1,10**7)):
+            radius=eps/10**4
+            amps={}
+            for shift in (-radius,radius):
+                s0=n*u+shift
+                tr=[(v[0]*s0/s_base,v[1]) for v in t]
+                ll=l+[scaled(eps,q)]
+                tt=solve(ll,tr+[r],(2,3))
+                assert not any(momentum(ll,tt))
+                xl,xt=convert(ll),convert(tt)
+                rows=kernel(xl,xt,terms=144,fixed=D("1.4"))
+                for sec in SECTORS:
+                    al,ar=builders(xl,xt,sec,mode="grav" if sec==SECTORS[-1] else "default")
+                    amps.setdefault(sec,[]).append(contract(rows,al,ar))
+            x=n*u
+            hard=convert([(v[0]*x/s_base,v[1]) for v in t])
+            s=invariants(dl,hard)
+            angle=-s[0][2]/s[0][1]
+            residues=-n*n*angle*(1-angle)
+            for k in range(1,n):
+                residues *= (k-n*angle)**2
+            residues *= D("1.4")/(factorial(n-1)*factorial(n))
+            def sandwich(v):
+                return sum(-bracket(v,dl[j])*bracket(hard[j],rd) for j in (0,1))
+            massive_weinberg=sandwich(dl[2])*sandwich(dl[3])/(bracket(dl[2],qd)*bracket(dl[3],qd)*sandwich(qd))
+            e=D(eps.numerator)/D(eps.denominator)
+            d=D(radius.numerator)/D(radius.denominator)
+            sector_rows={}
+            for sec,(left,right) in amps.items():
+                target=four(dl,hard,sec,False,mode="grav" if sec==SECTORS[-1] else "default",dressed=False)
+                target*=massive_weinberg*residues
+                obs=e**3*d*(right-left)/2
+                ratio=obs/target
+                sector_rows[sec]={"signed_ratio":str(ratio),"magnitude_error":float(abs(abs(ratio)-1))}
+            phase.append({"soft":str(eps),"radius":str(radius),"channels":sector_rows})
+        result.append({"n":n,"samples":phase})
+    return result

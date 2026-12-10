@@ -1,0 +1,127 @@
+{
+  "custody": {
+    "forbidden_exit_codes": {
+      "1f63a926e7cb3d70c21635b74ee96f8847aefbf9": 1,
+      "417c8bef2b3726c30a28f50eb7ae417347029945": 1,
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8": 1,
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9": 1
+    },
+    "freeze_is_ancestor_exit": 0,
+    "freeze_parent": "f0b67ca4d9c386d2c1652b4971471b94e80cf82e",
+    "own_task0": {
+      "design_gate.json": "6cf9d16cd63aca760c5207e6bc0c74915ee705194c64cba9365f1e91fb27309f",
+      "tests/test_gate.py": "4612280143626617336dbf699837fba0e882efa7ce929eed95730dcfc994f4a3",
+      "verdict.py": "d07d93b12bbdbded70febe4888aae626883c97ce299be18600727368018eee61"
+    },
+    "tree_at_author": "6c15e27962fb42901a34aaf76bc2140713ebce0d",
+    "tree_at_base": "6c15e27962fb42901a34aaf76bc2140713ebce0d",
+    "wave50_task0": {
+      "design_gate.json": [
+        "2a78140fd1fc061592d9909e576c3d2cd654238bfc92fcbb7b87a16f67385d5e",
+        "2a78140fd1fc061592d9909e576c3d2cd654238bfc92fcbb7b87a16f67385d5e",
+        "2a78140fd1fc061592d9909e576c3d2cd654238bfc92fcbb7b87a16f67385d5e"
+      ],
+      "tests/test_gate.py": [
+        "21c6040a10e51e6b0c969cfc184dac5061f8e7fdef132cbb8c499c2c26094e60",
+        "21c6040a10e51e6b0c969cfc184dac5061f8e7fdef132cbb8c499c2c26094e60",
+        "21c6040a10e51e6b0c969cfc184dac5061f8e7fdef132cbb8c499c2c26094e60"
+      ],
+      "verdict.py": [
+        "a7aeb7e67eab66aed64bbbad696d76376e69efc5da384e84cd7b6bead1ddcf5d",
+        "a7aeb7e67eab66aed64bbbad696d76376e69efc5da384e84cd7b6bead1ddcf5d",
+        "a7aeb7e67eab66aed64bbbad696d76376e69efc5da384e84cd7b6bead1ddcf5d"
+      ]
+    }
+  },
+  "record": {
+    "checks": {
+      "forbidden_ancestry": {
+        "evidence": "Four Git ancestry probes",
+        "passed": true
+      },
+      "fresh_exact_kinematics": {
+        "evidence": "Exact Fraction contractions, fresh four-sector rows and parity partners",
+        "passed": true
+      },
+      "isolated_replay": {
+        "evidence": "results/w50_replay.json",
+        "passed": true
+      },
+      "live_lean_mutations": {
+        "evidence": "results/lean.json",
+        "passed": true
+      },
+      "report_numbers": {
+        "evidence": "results/report_numbers.json",
+        "passed": true
+      },
+      "spark_transport_and_resources": {
+        "evidence": "results/spark_ledger.json and initial-run companion",
+        "passed": true
+      },
+      "tree_and_frozen_blobs": {
+        "evidence": "Pinned tree equality, freeze parent and original/current blob hashes",
+        "passed": true
+      }
+    },
+    "claims": {
+      "h1_boundary_scope": {
+        "assessment": "amend",
+        "evidence": "Nonzero capped-edge norm and different staircase ladder in results/report_numbers.json and results/horizon.json"
+      },
+      "h1_dynamics": {
+        "assessment": "amend",
+        "evidence": "Constructed finite Hamiltonian passes an explicit cell cross-term ablation. No Lorentz intertwiner or derived evaporation map in report.md"
+      },
+      "h1_high_area": {
+        "assessment": "contradicted",
+        "evidence": "Published five-rung comparison included two skipped rungs. Live errors and independent Principal3D ratios in results/horizon.json"
+      },
+      "h1_thermodynamics": {
+        "assessment": "amend",
+        "evidence": "Published ladder was below both species minima. Independent above-threshold Verlinde slope and finite matrix controls in results/horizon.json"
+      },
+      "h2_collinear": {
+        "assessment": "supported",
+        "evidence": "Fresh physical channel branch and disclosed orientation signs in results/spark_payload.json"
+      },
+      "h2_double_soft": {
+        "assessment": "amend",
+        "evidence": "Two independent draws per helicity choice and two nonzero softness scales. Separate generic contact residues remain open"
+      },
+      "h2_four_point_matching": {
+        "assessment": "contradicted",
+        "evidence": "Nonzero Wave 49 contact shifts absent from the declared Wave 50 four-point soft target"
+      },
+      "h2_massive_1_to_3": {
+        "assessment": "amend",
+        "evidence": "Stable simple poles and convergent massive-soft magnitude ratios under finite tension. Projection is elastic"
+      },
+      "h2_massive_4_to_5": {
+        "assessment": "amend",
+        "evidence": "Exact elastic projections, finite-tension Laurent scans and independent soft test. Full five-point norm matrix remains open"
+      },
+      "h2_multiregge": {
+        "assessment": "contradicted",
+        "evidence": "Forward counterexample for the published product proxy in results/spark_payload.json"
+      },
+      "h2_single_soft": {
+        "assessment": "supported",
+        "evidence": "Converged fresh leading and subleading results at fixed amplitude convention in results/spark_payload.json"
+      },
+      "h3_cross_baseline": {
+        "assessment": "amend",
+        "evidence": "Different W=292 anchors explain the per-sector calibration shift"
+      },
+      "h3_ledger": {
+        "assessment": "supported",
+        "evidence": "Independent units, lifetimes, ratios, and optical threshold in results/scale.json"
+      },
+      "h3_reducer": {
+        "assessment": "amend",
+        "evidence": "Isolated repair-grid response and accepted false-data controls in results/reducer_sensitivity.json"
+      }
+    }
+  },
+  "verdict": "REFUTED"
+}
