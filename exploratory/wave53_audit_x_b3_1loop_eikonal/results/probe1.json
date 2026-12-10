@@ -1,0 +1,298 @@
+{
+  "clone_audit": {
+    "commit_diff_tree_72004ed0": {
+      "file_count": 126,
+      "outside_lane_or_mirror": [],
+      "strictly_scoped": true
+    },
+    "diff_from_baseline_5687dc29_to_72004ed0": {
+      "commits_between": [
+        "72004ed0",
+        "09fb05bf",
+        "af3a873c",
+        "340f2f6b"
+      ],
+      "commits_between_count": 4,
+      "outside_file_count": 182,
+      "outside_prefixes": [
+        "artifacts/wave53-audit-x-b5-regulator-dictionary-2026-12-10",
+        "artifacts/wave53-b5-regulator-dictionary-2026-12-10",
+        "artifacts/wave53-hardening-b4-page-6pt-2026-12-10",
+        "exploratory/wave53_audit_x_b5_regulator_dictionary",
+        "exploratory/wave53_b5_regulator_dictionary",
+        "exploratory/wave53_hardening_b4_page_6pt"
+      ]
+    },
+    "non_diff_checks": {
+      "all_forbidden_absent": true,
+      "banned_hits": [],
+      "figures": 4,
+      "figures_independent_check": [
+        {
+          "all_arial_embedded": true,
+          "banned_token_in_pdf": false,
+          "file": "cut_conventions.pdf",
+          "font_count": 1,
+          "raster_image_count": 0
+        },
+        {
+          "all_arial_embedded": true,
+          "banned_token_in_pdf": false,
+          "file": "disk_contours.pdf",
+          "font_count": 2,
+          "raster_image_count": 0
+        },
+        {
+          "all_arial_embedded": true,
+          "banned_token_in_pdf": false,
+          "file": "shapiro_sign_map.pdf",
+          "font_count": 2,
+          "raster_image_count": 0
+        },
+        {
+          "all_arial_embedded": true,
+          "banned_token_in_pdf": false,
+          "file": "species_and_eikonal.pdf",
+          "font_count": 1,
+          "raster_image_count": 0
+        }
+      ],
+      "forbidden_ancestors": {
+        "1f63a926e7cb3d70c21635b74ee96f8847aefbf9": {
+          "in_object_db": true,
+          "is_ancestor": false
+        },
+        "417c8bef2b3726c30a2850eb7ae417347029945": {
+          "in_object_db": false,
+          "is_ancestor": false
+        },
+        "a0a5f688fbb2e7f5059e872d5cf42876024236f8": {
+          "in_object_db": true,
+          "is_ancestor": false
+        },
+        "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9": {
+          "in_object_db": true,
+          "is_ancestor": false
+        }
+      },
+      "hygiene_clean": true,
+      "lean_mutations_killed": 36,
+      "lean_ok": true,
+      "lean_strict_clean": true,
+      "lean_strict_rc": 0,
+      "lean_theorems": 36,
+      "manifest_file_count": 62,
+      "manifest_hashes_ok": true,
+      "mirror_parity_ok": true,
+      "payloads": 10,
+      "private_path_hits": [],
+      "pycache_hits": [],
+      "runs": 3,
+      "summary_ok": true,
+      "verdict": "BOUNDARY3_PARTIALLY_SCOPED",
+      "verdict_ok": true
+    },
+    "pytest_at_72004ed0": {
+      "passed": true,
+      "returncode": 0,
+      "summary_line": "============================== 30 passed in 1.65s =============================="
+    },
+    "reproduce_check_at_72004ed0": {
+      "failure_line_range": "exploratory/wave53_b3_1loop_eikonal_a13/reproduce.py:49-51",
+      "passed": false,
+      "returncode": 1,
+      "stderr_tail": "  File \"<TEMP_CLONE>/repo/exploratory/wave53_b3_1loop_eikonal_a13/reproduce.py\", line 51, in verify_repository\n    raise ValueError(\"Changes outside the allowed lane and mirror\")\nValueError: Changes outside the allowed lane and mirror",
+      "stdout": ""
+    },
+    "target_baseline_in_design_gate": "5687dc29cd4e69748a14efe7f4fa9e0e227b1315",
+    "target_commit": "72004ed032c1f4650d3fb2b5a3520958078a9c41"
+  },
+  "probe": "probe1_custody_portability_tamper",
+  "tamper_audit": {
+    "fixture_count": 17,
+    "fixtures": [
+      {
+        "accepted_forged_promotion_or_bypass": true,
+        "description": "Forged all-true evidence dict passed to standalone verdict.py:classify",
+        "entrypoint": "verdict.py:classify",
+        "exception": null,
+        "id": "T01",
+        "notes": "forgery_test",
+        "output": "BOUNDARY3_RESOLVED"
+      },
+      {
+        "accepted_forged_promotion_or_bypass": true,
+        "description": "Forged certified_tree_order_optical_obstruction=True on archived evidence",
+        "entrypoint": "verdict.py:classify",
+        "exception": null,
+        "id": "T02",
+        "notes": "forgery_test",
+        "output": "BOUNDARY3_OBSTRUCTED"
+      },
+      {
+        "accepted_forged_promotion_or_bypass": false,
+        "description": "Altered disk.worst_mesh_drift = 1e-10 exact tolerance boundary",
+        "entrypoint": "verdict.py:classify",
+        "exception": null,
+        "id": "T03",
+        "notes": "boundary_rejected_to_partial",
+        "output": "BOUNDARY3_PARTIALLY_SCOPED"
+      },
+      {
+        "accepted_forged_promotion_or_bypass": false,
+        "description": "Altered disk.worst_mesh_drift = -1e-12 negative drift",
+        "entrypoint": "verdict.py:classify",
+        "exception": null,
+        "id": "T04",
+        "notes": "negative_rejected_to_partial",
+        "output": "BOUNDARY3_PARTIALLY_SCOPED"
+      },
+      {
+        "accepted_forged_promotion_or_bypass": false,
+        "description": "Altered disk.worst_mesh_drift = NaN",
+        "entrypoint": "verdict.py:classify",
+        "exception": null,
+        "id": "T05",
+        "notes": "nan_rejected_to_partial",
+        "output": "BOUNDARY3_PARTIALLY_SCOPED"
+      },
+      {
+        "accepted_forged_promotion_or_bypass": true,
+        "description": "Type-confusion tamper: boolean False passed for worst_mesh_drift and failure counts",
+        "entrypoint": "verdict.py:classify",
+        "exception": null,
+        "id": "T06",
+        "notes": "forgery_test",
+        "output": "BOUNDARY3_RESOLVED"
+      },
+      {
+        "accepted_forged_promotion_or_bypass": false,
+        "description": "Malformed string type for disk.worst_mesh_drift raises unhandled TypeError",
+        "entrypoint": "verdict.py:classify",
+        "exception": "TypeError: '<=' not supported between instances of 'int' and 'str'",
+        "id": "T07",
+        "notes": "unhandled_exception",
+        "output": null
+      },
+      {
+        "accepted_forged_promotion_or_bypass": false,
+        "description": "Negative failure count (-5) on supported loop bypasses OBSTRUCTED check (falls back to PARTIAL)",
+        "entrypoint": "verdict.py:classify",
+        "exception": null,
+        "id": "T08",
+        "notes": "negative_count_not_obstructed",
+        "output": "BOUNDARY3_PARTIALLY_SCOPED"
+      },
+      {
+        "description": "Forged results/verdict.json to BOUNDARY3_RESOLVED without manifest update",
+        "entrypoint": "reproduce.py --check (isolated 5687dc29-parented repo)",
+        "error_summary": "ValueError: File inventory or SHA-256 mismatch",
+        "id": "T09",
+        "rejected": true,
+        "returncode": 1,
+        "stdout": ""
+      },
+      {
+        "description": "Forged results/verdict.json to BOUNDARY3_RESOLVED with recomputed manifest",
+        "entrypoint": "reproduce.py --check (isolated 5687dc29-parented repo)",
+        "error_summary": "ValueError: Frozen summary or verdict differs from replay",
+        "id": "T10",
+        "rejected": true,
+        "returncode": 1,
+        "stdout": ""
+      },
+      {
+        "description": "Mutated results/summary.json disk.worst_mesh_drift with recomputed manifest",
+        "entrypoint": "reproduce.py --check (isolated 5687dc29-parented repo)",
+        "error_summary": "ValueError: Frozen summary or verdict differs from replay",
+        "id": "T11",
+        "rejected": true,
+        "returncode": 1,
+        "stdout": ""
+      },
+      {
+        "description": "Forged results/lean.json theorem_count=99 with recomputed manifest",
+        "entrypoint": "reproduce.py --check (isolated 5687dc29-parented repo)",
+        "error_summary": "ValueError: Lean strict compilation or live mutation record differs",
+        "id": "T12",
+        "rejected": true,
+        "returncode": 1,
+        "stdout": ""
+      },
+      {
+        "description": "Corrupted Spark completion digest in run_species_and_disk.json with recomputed manifest",
+        "entrypoint": "reproduce.py --check (isolated 5687dc29-parented repo)",
+        "error_summary": "ValueError: Payload completion digest drift: disk",
+        "id": "T13",
+        "rejected": true,
+        "returncode": 1,
+        "stdout": ""
+      },
+      {
+        "description": "Coordinated forgery of results/disk.json (worst_mesh_drift=2.5e-10) + run receipt + summary/verdict + manifest",
+        "entrypoint": "reproduce.py --check (isolated 5687dc29-parented repo)",
+        "error_summary": "",
+        "id": "T14",
+        "rejected": false,
+        "returncode": 0,
+        "stdout": "PASS \u2014 62 hashes, custody, mirror, 3 Spark run receipts, 10 verified payloads, 36 Lean theorems, 36 live mutations, 4 Arial vector figures\nBOUNDARY3_PARTIALLY_SCOPED"
+      },
+      {
+        "description": "Coordinated forgery inflating cuts.json tree_im_max=1e6; summarize.py still hardcodes certified_tree_order_optical_obstruction=False",
+        "entrypoint": "reproduce.py --check (isolated 5687dc29-parented repo)",
+        "error_summary": "",
+        "id": "T15",
+        "rejected": false,
+        "returncode": 0,
+        "stdout": "PASS \u2014 62 hashes, custody, mirror, 3 Spark run receipts, 10 verified payloads, 36 Lean theorems, 36 live mutations, 4 Arial vector figures\nBOUNDARY3_PARTIALLY_SCOPED"
+      },
+      {
+        "description": "Corrupted Spark stdout CHUNK sha256 digest",
+        "entrypoint": "harvest.py:decode",
+        "error_summary": "ValueError: Corrupt or duplicate chunk: probe/0",
+        "id": "T16",
+        "rejected": true
+      },
+      {
+        "description": "Local phase_source/w46_amp.py differs from its own source_pins.json SHA-256 while reproduce.py passes because it only hashes git show BASE:<upstream_path>",
+        "entrypoint": "reproduce.py:verify_repository (source_pins.json check)",
+        "id": "T17",
+        "local_pin_drifts": {
+          "cinf_kernel.py": {
+            "local_sha256": "6f4e6f13024635eab707730365d2c901078fe3c2a1c9e102541009665ae99fac",
+            "matches_pin": false,
+            "pinned_sha256": "f42725fe69fe00666d6e1bb5f9c5d187f1ecf30e97aa8b49f514b8f188beaa1a"
+          },
+          "e2_eikonal_3pm.py": {
+            "local_sha256": "32b992e49b9cf074e8fced8e0b019081c4ee9ed9fc6d48df44b643eb15179f13",
+            "matches_pin": false,
+            "pinned_sha256": "926c853db94ebe6a3bc8ea7719028ba5ca91d01efe8f2903e5d1810c942dfea2"
+          },
+          "kernels.py": {
+            "local_sha256": "1d297b760f34ce49c981c2c580f3eba23b674efd83298dbbcdcf07de01e52ed4",
+            "matches_pin": false,
+            "pinned_sha256": "c292872547e6c1a49107578e7d1c0b95cb9949184f3515db7e366394b7c15933"
+          },
+          "model.py": {
+            "local_sha256": "cc94a8f9660a67893d7cd3f3924a2da391f3da9545eb38cca26d7b2db22f558e",
+            "matches_pin": false,
+            "pinned_sha256": "708dc8a8ee3d9d9d7a1809fb7645270fba44226c084129e501c329304eaae501"
+          },
+          "reference_design.json": {
+            "local_sha256": "3f9b0eaf27beeba74ba8aec2317468f468ca80aa3e794b8aa6dea58d663573f8",
+            "matches_pin": true,
+            "pinned_sha256": "3f9b0eaf27beeba74ba8aec2317468f468ca80aa3e794b8aa6dea58d663573f8"
+          },
+          "w46_amp.py": {
+            "local_sha256": "6ef241c14118ee480c91e2c4c4cc364a75a51a009cb9a4ce4ed9f26ac2f0fbe0",
+            "matches_pin": false,
+            "pinned_sha256": "702d8347720ced0e1326c9a0f895b7bac92148acd2948b6c7e88c546bfda0d78"
+          }
+        },
+        "rejected": false
+      }
+    ],
+    "isolated_5687dc29_baseline_passed": true,
+    "isolated_5687dc29_baseline_stdout": "PASS \u2014 62 hashes, custody, mirror, 3 Spark run receipts, 10 verified payloads, 36 Lean theorems, 36 live mutations, 4 Arial vector figures\nBOUNDARY3_PARTIALLY_SCOPED"
+  }
+}
