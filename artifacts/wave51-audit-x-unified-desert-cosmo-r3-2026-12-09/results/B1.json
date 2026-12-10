@@ -1,0 +1,78 @@
+{
+  "checks": {
+    "custody": "pass",
+    "followup_tampers": "fail",
+    "isolated_replay": "pass",
+    "printed_numbers": "fail"
+  },
+  "measurements": {
+    "custody": {
+      "author_freeze": "71e3d38ad948dd22555c64ec833b4c29a184fe52",
+      "author_lane": "4993c3e132b6b0d52fba465067e7ff3b0d578abf",
+      "baseline": "190ad10fcc0acbe3b09af3faafd6a1c52921f5c9",
+      "frozen_sha256": {
+        "design_gate.json": "6532bd18074457021336a2b34095cbdc7ab846be4720c5153641a5d315c88218",
+        "tests/test_gate.py": "617a1663d87b4bf467f22c3036e4a05472ffb1dc1ec2f149305ecbe041c06697",
+        "verdict.py": "d1b63d16bada6cc39250da39964108cb0665ec4356def9f057601f854df7010b"
+      },
+      "lane_and_mirror_blobs": 47,
+      "spark_payloads": {
+        "spark_boxes.json": {
+          "bytes": 611984,
+          "chunks": 49,
+          "sha256": "0dadd4a4647939023d270dd4c3706453af4c9238c512a1df399a23669de1df18"
+        },
+        "spark_controls.json": {
+          "bytes": 43376,
+          "chunks": 4,
+          "sha256": "7e538b43e956c4f0133066933b083dd96db32fdf9530bf9e9151b7851e43cbc8"
+        }
+      }
+    },
+    "followup_tampers": {
+      "cases": 14,
+      "full_closure_survivors": [
+        "self_consistent_invented_oracle_residual",
+        "zero_H_and_zero_dissipation_at_equality",
+        "altered_AMD_payload_with_stale_scores",
+        "kinetic_embedded_state_differs_from_hash"
+      ]
+    },
+    "isolated_replay": {
+      "box_pass_counts": {
+        "2": 125,
+        "3": 343
+      },
+      "card_null_fields": 0,
+      "degenerate_rQD1_pass_count": 18,
+      "figures_verified": 6,
+      "hygiene_hits": 0,
+      "lean_mutations_killed": 29,
+      "lean_theorems": 29,
+      "mv_oracle_full_uv_max_err": 2.4868995751603507e-14,
+      "ok": true,
+      "pillars": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true
+      },
+      "pytest_count": 37,
+      "verdict": "UNIFIED_DESERT_COSMO_R3_FULL_CLOSURE",
+      "ward_checks_passed": 10
+    },
+    "printed_numbers": {
+      "checked": 524,
+      "coverage_gaps": [
+        "Model identifiers, formula constants, counts and unit conversions need contextual checks.",
+        "Source does not archive the complete per-knot quartic vectors in its Spark JSON."
+      ],
+      "discrepancies": [
+        "The 2,500-vector test uses one synthetic quartic fixture.",
+        "The quoted gauge relaxation rates use radiation-only H at energy equality."
+      ],
+      "method": "Rounded-token search with semantic adjudication in the report. Coincident values alone supply no provenance."
+    }
+  },
+  "probe": "B1"
+}
