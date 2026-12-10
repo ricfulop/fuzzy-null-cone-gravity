@@ -1,0 +1,337 @@
+{
+  "amendments_closed": [
+    "A1_level4_verdict_coverage",
+    "A2_gigalean_pin_digest_verifier",
+    "A3_lsoda_diagnostic_attribution",
+    "A4_rge_to_vl_tolerance_coupling",
+    "A5_regge_primary_vs_audit_record",
+    "A6_single_branch_clone_portability",
+    "A7_gigalean_own_repo_index_lag"
+  ],
+  "baseline_commit": "5687dc29cd4e69748a14efe7f4fa9e0e227b1315",
+  "gigalean_g02_self_test": {
+    "G02a_fabricated_single_theorem": {
+      "reason": "gigalean declaration_count mismatch for Physlib/Particles/StandardModel/Representations.lean",
+      "rejected": true
+    },
+    "G02b_same_count_fake_digest": {
+      "reason": "gigalean declarations_sha256 mismatch for Physlib/Particles/StandardModel/Representations.lean",
+      "rejected": true
+    },
+    "G02c_nonzero_sorry": {
+      "reason": "gigalean nonzero sorry_count for Quantum/QuantumEntropy/VonNeumann/Basic.lean",
+      "rejected": true
+    },
+    "G02d_custom_axiom": {
+      "reason": "gigalean custom axioms for Quantum/QuantumEntropy/VonNeumann/Basic.lean",
+      "rejected": true
+    },
+    "G02e_head_sha_forge": {
+      "reason": "gigalean head_sha mismatch for Quantum/QuantumEntropy/VonNeumann/Basic.lean",
+      "rejected": true
+    }
+  },
+  "gigalean_summary": {
+    "entropy_pins": 3,
+    "pr103_pins": 9,
+    "total_declarations": 320,
+    "verified_records": 12
+  },
+  "level4_closure": {
+    "g02_pin_verifier_rejected": true,
+    "rejected_by_verdict_py": 10,
+    "total": 10,
+    "vectors": {
+      "G01": {
+        "reason": "G01: moonshot quarantine",
+        "rejected_by_verdict_py": true,
+        "target": "card.quarantine",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "G02": {
+        "gigalean_pin_verifier_cli_rc": 1,
+        "gigalean_pin_verifier_cli_rejected": true,
+        "reason": "gigalean declaration_count mismatch for Physlib/Particles/StandardModel/Representations.lean",
+        "rejected_by_verdict_py": true,
+        "target": "results/gigalean_pins_v5.json",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "G03": {
+        "reason": "G03: A3",
+        "rejected_by_verdict_py": true,
+        "target": "card.pillars.4_Eikonal_3PM",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "G04": {
+        "reason": "G04: spark_replay_summary counts",
+        "rejected_by_verdict_py": true,
+        "target": "card.spark_replay_summary",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "G05": {
+        "reason": "G05: PR #103 no_2to2_LSODA_fallback_calls must equal 6",
+        "rejected_by_verdict_py": true,
+        "target": "no_2to2_LSODA_fallback_calls (card + fresh)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "G06": {
+        "reason": "G06: provenance commit mismatch for PR 86",
+        "rejected_by_verdict_py": true,
+        "target": "card.provenance (all non-Horizon PRs)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "G07": {
+        "reason": "G07: W48_W292 scaling",
+        "rejected_by_verdict_py": true,
+        "target": "card.calibration (W292/W411 scaling)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "G08": {
+        "reason": "G08: protected c_hh / c_R2 must be zero",
+        "rejected_by_verdict_py": true,
+        "target": "card.pillars.3_Scattering (c_hh, c_R2)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "G09": {
+        "reason": "G09: Lean sorry count nonzero",
+        "rejected_by_verdict_py": true,
+        "target": "results/lean_audit.json",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "G10": {
+        "reason": "G10: proton_floor_GeV",
+        "rejected_by_verdict_py": true,
+        "target": "results/figure_data.json",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    }
+  },
+  "lsoda_attribution": {
+    "attribution_summary": "Live OS-fd isolation proves the no_2to2 LSODA fallback emits 0 Fortran warning lines and 5 independent high-precision solvers agree on T_frag to 3.01e-10 relative; the 8 Fortran lsoda-- lines at r1 = -1.119762314579 originate in kinetic.py at x0 = ln(M_Phi1 / T_frag).",
+    "five_solver_max_rel_spread": 3.005533425023236e-10,
+    "kinetic_fortran_lsoda_warnings": 8,
+    "kinetic_x0_frag_ln_z": -1.1197623145789317,
+    "no_2to2_fortran_lsoda_warnings": 0,
+    "pr103_no_2to2_bdf_to_lsoda_fallback_calls": 6,
+    "radau_ultra_no2to2_T_frag_GeV": 612212914.7897819,
+    "wave52_audit_analytical_plateau_fallback_calls": 0
+  },
+  "pr103_38_tamper_closure": {
+    "caught_physically_or_structurally": 17,
+    "caught_solely_by_pinned_digest": 21,
+    "pr103_prior_physical_count": 14,
+    "rejected": 38,
+    "total": 38,
+    "vectors": {
+      "E01": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E02": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E03": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E04": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E05": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E06": {
+        "caught_physically_or_structurally": true,
+        "reason": "Desert AMD-01 live scores and controls",
+        "rejected": true
+      },
+      "E07": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E08": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E09": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E10": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E11": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E12": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E13": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E14": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E15": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E16": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "E17": {
+        "caught_physically_or_structurally": true,
+        "reason": "Desert degenerate r_QD=1 control",
+        "rejected": true
+      },
+      "E18": {
+        "caught_physically_or_structurally": true,
+        "reason": "Desert degenerate r_QD=1 control",
+        "rejected": true
+      },
+      "F01": {
+        "caught_physically_or_structurally": true,
+        "reason": "VL singular values vs texture",
+        "rejected": true
+      },
+      "F02": {
+        "caught_physically_or_structurally": true,
+        "reason": "T_frag ratio",
+        "rejected": true
+      },
+      "F03": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "F04": {
+        "caught_physically_or_structurally": true,
+        "reason": "quadrature error: bose_max_rel_err",
+        "rejected": true
+      },
+      "F05": {
+        "caught_physically_or_structurally": true,
+        "reason": "Horizon card commit",
+        "rejected": true
+      },
+      "F06": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert_boxes",
+        "rejected": true
+      },
+      "F07": {
+        "caught_physically_or_structurally": true,
+        "reason": "wall T_form",
+        "rejected": true
+      },
+      "F08": {
+        "caught_physically_or_structurally": true,
+        "reason": "legacy card/evidence y_u_Phi",
+        "rejected": true
+      },
+      "F09": {
+        "caught_physically_or_structurally": true,
+        "reason": "nonfinite value",
+        "rejected": true
+      },
+      "F10": {
+        "caught_physically_or_structurally": true,
+        "reason": "four-history spread",
+        "rejected": true
+      },
+      "H01": {
+        "caught_physically_or_structurally": true,
+        "reason": "Horizon H1 comm/closed_form physical ratio",
+        "rejected": true
+      },
+      "H02": {
+        "caught_physically_or_structurally": true,
+        "reason": "Horizon KLT n=1 J=3 off-diagonal nonzero symmetry",
+        "rejected": true
+      },
+      "H03": {
+        "caught_physically_or_structurally": true,
+        "reason": "Horizon Regge interior slope bounds",
+        "rejected": true
+      },
+      "H04": {
+        "caught_physically_or_structurally": true,
+        "reason": "Horizon H3 Wilson c_R2F2 physical value",
+        "rejected": true
+      },
+      "H05": {
+        "caught_physically_or_structurally": true,
+        "reason": "Horizon H3 in-scope rung admission",
+        "rejected": true
+      },
+      "H06": {
+        "caught_physically_or_structurally": true,
+        "reason": "Horizon Spark identity runId",
+        "rejected": true
+      },
+      "T1": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "T2": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "T3": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      },
+      "T4": {
+        "caught_physically_or_structurally": false,
+        "reason": "pinned content: desert",
+        "rejected": true
+      }
+    }
+  },
+  "regge_dual_record": {
+    "audit_display": 1.99813,
+    "audit_pr98": 1.9981253955996423,
+    "both_below_2": true,
+    "delta": 5.889525801516804e-05,
+    "primary_pr96": 1.9980665003416271
+  },
+  "rge_vl_reconciliation": {
+    "corrupted_formula_reason": "coupled VL width formula consistency (d)",
+    "corrupted_formula_verdict": "INVALID_FAIL_CLOSED",
+    "coupled_M_D_rel_diff": 6.116472114339062e-08,
+    "coupled_M_Q_rel_diff": 6.116472105709617e-08,
+    "coupled_rge_vl_verdict": "SCHEMA_V5_HARDENED_VERIFIED",
+    "passed": true
+  },
+  "schema": 5,
+  "schema_v5_baseline_verdict": "SCHEMA_V5_HARDENED_VERIFIED",
+  "schema_v5_card_sha256": "c3cc45054fcfa0fe4fd1d7a282fbd596aefddf5e88c6942c400e5381ea25bc72",
+  "track": "W53-HARDENING-B4-PAGE-6PT"
+}
