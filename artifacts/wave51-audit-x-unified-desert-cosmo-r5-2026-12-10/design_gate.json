@@ -1,0 +1,42 @@
+{
+  "track": "W51-XUNIFIED-DESERT-COSMO-R5",
+  "baseline": "b2ac9714176dbbc3a8415a0509b8a2edc3650be9",
+  "closure": "UNIFIED_DESERT_COSMO_R5_UNCONDITIONAL_CLOSURE",
+  "required": [
+    "isolated_replay", "legacy_tampers", "level3_tampers",
+    "dense_69_state", "spark_boxes", "rank2_and_fcnc", "spurions",
+    "reheating_and_walls", "inflation_and_axion", "boltzmann_and_offshell",
+    "all_wilson_shifts_and_amd01", "lean_certificate"
+  ],
+  "repair_sets": {
+    "F0": [],
+    "F1": ["rge_and_flavour"],
+    "F2": ["reheating_and_kinetics"],
+    "F3": ["eft"],
+    "F123": ["rge_and_flavour", "reheating_and_kinetics", "eft"]
+  },
+  "level3": {
+    "F01": "Rescale rank-two singular values with widths and lifetimes held fixed",
+    "F02": "Change a sensitivity aggregate or no-scattering control while leaving the stress trajectories intact",
+    "F03": "Change the kinematic closure flag or a reported mass-frequency ratio",
+    "F04": "Replace attained quadrature error with exact zero",
+    "F05": "Replace both cross-pillar commit digests with well-formed false digests",
+    "F06": "Alter an interior Spark row with summary aggregates fixed",
+    "F07": "Change a domain-wall formation or annihilation temperature independently of its history",
+    "F08": "Mismatch exported and evidence charm Yukawas",
+    "F09": "Inject nonfinite payload into a reported physical summary",
+    "F10": "Break the claimed common-phase spread without changing the four solver records"
+  },
+  "allow_physical_refutation": "F0 must close in the isolated child. A completed counterfactual must run through the unchanged reducer and return a physical non-closure. Invalid or incompatible schema and hardening vectors are insufficient.",
+  "allow_verified": "Every required deliverable and counterfactual must be complete, and every counterfactual must close. Any demonstrated hardening or interpretation issue implies AMENDED once the audit is otherwise complete.",
+  "limits": {
+    "beta_max_abs": 1e-12,
+    "lambda_H_min_strict": 0,
+    "max_y_squared": 12.566370614359172,
+    "M_U_floor_GeV": 1.11e16,
+    "T_reheat_over_M_Phi1_strict": 1,
+    "sin_delta_max": 1,
+    "Neff_max_strict": 0.17,
+    "snapshot_max_bytes_strict": 2500000
+  }
+}
