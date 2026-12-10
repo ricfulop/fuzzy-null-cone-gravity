@@ -1,0 +1,193 @@
+{
+  "cases": {
+    "F0": {
+      "independent_pillars": [],
+      "output": {
+        "checks": {
+          "figures": true,
+          "lean_certificate": true,
+          "pillar_B4a": true,
+          "pillar_B4b": true,
+          "pillar_B4c": true,
+          "pillar_H": false,
+          "spark_custody": true
+        },
+        "incomplete": [
+          "pillar_H:hardening_criteria_unmet"
+        ],
+        "obstructions": [],
+        "schema": 5,
+        "track": "W53-HARDENING-B4-PAGE-6PT",
+        "verdict": "PARTIAL_BOUNDARY4"
+      },
+      "strict_live_heads": 7
+    },
+    "F1": {
+      "independent_pillars": [
+        "1"
+      ],
+      "output": {
+        "checks": {
+          "figures": true,
+          "lean_certificate": true,
+          "pillar_B4a": true,
+          "pillar_B4b": true,
+          "pillar_B4c": true,
+          "pillar_H": false,
+          "spark_custody": true
+        },
+        "incomplete": [
+          "pillar_H:hardening_criteria_unmet"
+        ],
+        "obstructions": [],
+        "schema": 5,
+        "track": "W53-HARDENING-B4-PAGE-6PT",
+        "verdict": "PARTIAL_BOUNDARY4"
+      },
+      "strict_live_heads": 7
+    },
+    "F123": {
+      "independent_pillars": [
+        "1",
+        "2",
+        "3"
+      ],
+      "output": {
+        "checks": {
+          "figures": true,
+          "lean_certificate": true,
+          "pillar_B4a": true,
+          "pillar_B4b": true,
+          "pillar_B4c": true,
+          "pillar_H": false,
+          "spark_custody": true
+        },
+        "incomplete": [
+          "pillar_H:hardening_criteria_unmet"
+        ],
+        "obstructions": [],
+        "schema": 5,
+        "track": "W53-HARDENING-B4-PAGE-6PT",
+        "verdict": "PARTIAL_BOUNDARY4"
+      },
+      "strict_live_heads": 7
+    },
+    "F123_signature_content_only": {
+      "independent_pillars": [
+        "1",
+        "2",
+        "3"
+      ],
+      "output": {
+        "checks": {
+          "figures": true,
+          "lean_certificate": true,
+          "pillar_B4a": true,
+          "pillar_B4b": true,
+          "pillar_B4c": true,
+          "pillar_H": true,
+          "spark_custody": true
+        },
+        "incomplete": [],
+        "obstructions": [],
+        "schema": 5,
+        "track": "W53-HARDENING-B4-PAGE-6PT",
+        "verdict": "BOUNDARY4_CLOSED_AND_HARDENED"
+      },
+      "strict_live_heads": 12
+    },
+    "F2": {
+      "independent_pillars": [
+        "2"
+      ],
+      "output": {
+        "checks": {
+          "figures": true,
+          "lean_certificate": true,
+          "pillar_B4a": true,
+          "pillar_B4b": true,
+          "pillar_B4c": true,
+          "pillar_H": false,
+          "spark_custody": true
+        },
+        "incomplete": [
+          "pillar_H:hardening_criteria_unmet"
+        ],
+        "obstructions": [],
+        "schema": 5,
+        "track": "W53-HARDENING-B4-PAGE-6PT",
+        "verdict": "PARTIAL_BOUNDARY4"
+      },
+      "strict_live_heads": 7
+    },
+    "F3": {
+      "independent_pillars": [
+        "3"
+      ],
+      "output": {
+        "checks": {
+          "figures": true,
+          "lean_certificate": true,
+          "pillar_B4a": true,
+          "pillar_B4b": true,
+          "pillar_B4c": true,
+          "pillar_H": false,
+          "spark_custody": true
+        },
+        "incomplete": [
+          "pillar_H:hardening_criteria_unmet"
+        ],
+        "obstructions": [],
+        "schema": 5,
+        "track": "W53-HARDENING-B4-PAGE-6PT",
+        "verdict": "PARTIAL_BOUNDARY4"
+      },
+      "strict_live_heads": 7
+    },
+    "archived_control": {
+      "independent_pillars": [],
+      "output": {
+        "checks": {
+          "figures": true,
+          "lean_certificate": true,
+          "pillar_B4a": true,
+          "pillar_B4b": true,
+          "pillar_B4c": true,
+          "pillar_H": true,
+          "spark_custody": true
+        },
+        "incomplete": [],
+        "obstructions": [],
+        "schema": 5,
+        "track": "W53-HARDENING-B4-PAGE-6PT",
+        "verdict": "BOUNDARY4_CLOSED_AND_HARDENED"
+      },
+      "strict_live_heads": 12
+    }
+  },
+  "substituted_b4c": {
+    "collinear_2to1_max": 1.3043524729639062e-12,
+    "collinear_3to2_max": 3.792203282690652e-10,
+    "completed": true,
+    "double_soft_consec_mp_max": 3.855863622779467e-25,
+    "double_soft_consec_pp_max": 0.0,
+    "double_soft_simul_mp_max": 4.0070123692041276e-51,
+    "double_soft_simul_pp_max": 4.625310973563304e-53,
+    "exact_momentum_conservation_and_onshell": true,
+    "kinematic_points": 8,
+    "klt_basis_max": 0.0,
+    "multi_regge_max_slope": 1.999090204933584,
+    "multi_regge_rows": 48,
+    "pole_3particle_max": 1.593934739158399e-25,
+    "sectors": [
+      "hhhhhh",
+      "hhhh_gg",
+      "hhhh_psipsi"
+    ],
+    "soft_cs_max": 0.0,
+    "soft_low_max": 0.0,
+    "soft_weinberg_max": 0.0,
+    "ward_diffeo_max": 0.0,
+    "ward_u1_max": 0.0
+  }
+}

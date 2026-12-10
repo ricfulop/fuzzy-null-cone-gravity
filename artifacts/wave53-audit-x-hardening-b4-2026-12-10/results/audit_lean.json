@@ -1,0 +1,189 @@
+{
+  "axioms": [],
+  "external_imports": 0,
+  "mutations_killed": [
+    "verification_requires_coverage",
+    "incomplete_yields_amended",
+    "witness_overrides_missing_check",
+    "invalid_custody_overrides_witness",
+    "base_clone_lane_count",
+    "base_clone_test_count",
+    "historical_tamper_replay_count",
+    "level_five_partition",
+    "negative_ward_residual_invalid",
+    "zero_residuals_valid",
+    "three_exceeds_state_trace_norm",
+    "both_horizon_dimensions",
+    "cross_driver_scaled_bound",
+    "reference_rel_scaled_bound",
+    "page_rotation_count",
+    "page_trace_spread_scaled_bound",
+    "page_order_changes_first_full_information",
+    "eight_point_sector_helicity_count",
+    "all_ordered_klt_basis_count",
+    "live_signature_count",
+    "live_declaration_match_survives_head_drift",
+    "live_strict_head_check_fails",
+    "target_theorem_count",
+    "dressed_regge_sample_under_two",
+    "bare_regge_sample_exceeds_two"
+  ],
+  "semantic_mutations_killed": 25,
+  "sorry": 0,
+  "source_sha256": "8a5d64fdd01248949570755d5723d9d9ba88fe51fa6936d783e37f0b90d75b21",
+  "theorem_statements": [
+    {
+      "line": 28,
+      "name": "verification_requires_coverage",
+      "parameters": false,
+      "statement": ": outcome true false true 0 = true"
+    },
+    {
+      "line": 30,
+      "name": "incomplete_yields_amended",
+      "parameters": false,
+      "statement": ": outcome true false false 1 = true"
+    },
+    {
+      "line": 32,
+      "name": "witness_overrides_missing_check",
+      "parameters": false,
+      "statement": ": outcome true true false 2 = true"
+    },
+    {
+      "line": 34,
+      "name": "invalid_custody_overrides_witness",
+      "parameters": false,
+      "statement": ": outcome false true true 3 = true"
+    },
+    {
+      "line": 36,
+      "name": "base_clone_lane_count",
+      "parameters": false,
+      "statement": ": counts 40 40 = true"
+    },
+    {
+      "line": 38,
+      "name": "base_clone_test_count",
+      "parameters": false,
+      "statement": ": counts 13 13 = true"
+    },
+    {
+      "line": 40,
+      "name": "historical_tamper_replay_count",
+      "parameters": false,
+      "statement": ": counts (10 + 5 + 38) 53 = true"
+    },
+    {
+      "line": 42,
+      "name": "level_five_partition",
+      "parameters": false,
+      "statement": ": counts (12 + 6) 18 = true"
+    },
+    {
+      "line": 44,
+      "name": "negative_ward_residual_invalid",
+      "parameters": false,
+      "statement": ": (!residuesValid [-1]) = true"
+    },
+    {
+      "line": 46,
+      "name": "zero_residuals_valid",
+      "parameters": false,
+      "statement": ": residuesValid [0, 0] = true"
+    },
+    {
+      "line": 48,
+      "name": "three_exceeds_state_trace_norm",
+      "parameters": false,
+      "statement": ": (!traceNormValid 3000000) = true"
+    },
+    {
+      "line": 50,
+      "name": "both_horizon_dimensions",
+      "parameters": false,
+      "statement": ": (width 396 && width 342) = true"
+    },
+    {
+      "line": 52,
+      "name": "cross_driver_scaled_bound",
+      "parameters": false,
+      "statement": ": under 1061 10000 = true"
+    },
+    {
+      "line": 54,
+      "name": "reference_rel_scaled_bound",
+      "parameters": false,
+      "statement": ": under 206 1000 = true"
+    },
+    {
+      "line": 56,
+      "name": "page_rotation_count",
+      "parameters": false,
+      "statement": ": counts (4 * 128) 512 = true"
+    },
+    {
+      "line": 58,
+      "name": "page_trace_spread_scaled_bound",
+      "parameters": false,
+      "statement": ": under 742 1000 = true"
+    },
+    {
+      "line": 60,
+      "name": "page_order_changes_first_full_information",
+      "parameters": false,
+      "statement": ": above 2586 1369 = true"
+    },
+    {
+      "line": 62,
+      "name": "eight_point_sector_helicity_count",
+      "parameters": false,
+      "statement": ": counts (8 * 3 * 2) 48 = true"
+    },
+    {
+      "line": 64,
+      "name": "all_ordered_klt_basis_count",
+      "parameters": false,
+      "statement": ": counts (6 * 5 * 4) 120 = true"
+    },
+    {
+      "line": 66,
+      "name": "live_signature_count",
+      "parameters": false,
+      "statement": ": counts 320 320 = true"
+    },
+    {
+      "line": 68,
+      "name": "live_declaration_match_survives_head_drift",
+      "parameters": false,
+      "statement": ": agrees false 7 12 12 = true"
+    },
+    {
+      "line": 70,
+      "name": "live_strict_head_check_fails",
+      "parameters": false,
+      "statement": ": (!agrees true 7 12 12) = true"
+    },
+    {
+      "line": 72,
+      "name": "target_theorem_count",
+      "parameters": false,
+      "statement": ": counts 36 36 = true"
+    },
+    {
+      "line": 74,
+      "name": "dressed_regge_sample_under_two",
+      "parameters": false,
+      "statement": ": under 1999091 2000000 = true"
+    },
+    {
+      "line": 76,
+      "name": "bare_regge_sample_exceeds_two",
+      "parameters": false,
+      "statement": ": above 2000104 2000000 = true"
+    }
+  ],
+  "theorems": 25,
+  "version": "4.36.0",
+  "warnings": 0
+}

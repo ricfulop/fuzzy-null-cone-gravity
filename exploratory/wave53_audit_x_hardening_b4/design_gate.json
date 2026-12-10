@@ -1,0 +1,24 @@
+{
+  "design": "Wave 53 Track 1A independent audit",
+  "base": "09fb05bf13a8d0df4755512c61eb9338217d6476",
+  "custody_keys": ["base", "ancestry", "scope", "freeze", "independence"],
+  "verification_keys": ["fresh_replay", "prior_tampers", "level5", "b4a", "b4b", "b4c", "lean", "live_pins", "counterfactuals", "audit_certificate", "triple_replay", "figures"],
+  "decisive_keys": ["level5_false_acceptance", "b4a_counterexample", "b4b_counterexample", "b4c_counterexample", "pin_or_lean_contradiction"],
+  "contract": {
+    "INVALID": "Any custody requirement fails or remains unestablished, or the evidence record is malformed.",
+    "REFUTED": "A decisive key is supported by a reproducible witness that falsifies an explicit closure, hardening or integrity requirement, even when independent checks remain incomplete.",
+    "AMENDED": "Custody passes and no decisive contradiction is established, but at least one required check fails, remains unresolved, or requires a scope correction.",
+    "VERIFIED": "Custody and every required independent check pass, every decisive key is adjudicated clear, and the audited claims require no scope correction."
+  },
+  "evidence_rules": {
+    "level5_false_acceptance": "An isolated unchanged verifier accepts a semantic contradiction of an explicit gate requirement. A hypothetical stronger requirement alone does not qualify.",
+    "b4a_counterexample": "An independently derived same-input comparison violates a claimed threshold or exposes an unaccounted necessary assumption in a claim stated without it.",
+    "b4b_counterexample": "A claim of invariance under a change of a single tensor or of the emission map is decisive only if the target explicitly asserts invariance under that change.",
+    "b4c_counterexample": "An exact same-claim amplitude witness or a false coverage assertion must be independently supported. A fresh sample that does not meet the claimed kinematic hypotheses is insufficient.",
+    "pin_or_lean_contradiction": "A reproducible content or theorem mismatch with an explicit target integrity assertion is decisive. Unavailable live data is unresolved.",
+    "b4a": "Both horizon sizes, named eigensolver drivers and independent 60-digit reference with the stated thresholds and disclosed conditioning.",
+    "b4b": "All 512 covariant pairs, fixed-tensor deformation, and an explicit alternative emission protocol. Algebraic covariance and empirical protocol dependence are distinct.",
+    "b4c": "All eight fresh rational points and all requested helicity, matter, identity, factorization and asymptotic checks. Code or measurements borrowed from the target do not qualify.",
+    "audit_certificate": "Pure Init Lean 4.36.0, at least 20 theorems, clean warnings and axiom checks, and every preregistered semantic mutation killed."
+  }
+}
