@@ -1,0 +1,248 @@
+{
+  "fresh_clone_replay": {
+    "passed": true,
+    "pytest_passed": 23,
+    "pytest_returncode": 0,
+    "pytest_seconds": 2.056,
+    "pytest_summary": "============================== 23 passed in 0.82s ==============================",
+    "reproduce_returncode": 0,
+    "reproduce_seconds": 13.661,
+    "reproduce_stderr": "",
+    "reproduce_stdout": "check PASS, Git and mirror verified, five live grid cells per run, 27 Lean mutations",
+    "target_commit_is_ancestor": true
+  },
+  "tamper_suite": {
+    "accepted": 7,
+    "bypasses_found": 7,
+    "fixtures": [
+      {
+        "category": "verdict_schema",
+        "description": "Set terminal_commutator = -1e-9 (out-of-domain negative norm).",
+        "error_excerpt": "ValueError: out of range: terminal_commutator",
+        "hardening_bypass": false,
+        "id": "T01_negative_norm",
+        "outcome": "rejected",
+        "returncode": 1,
+        "surface": "verdict.py",
+        "verdict_returned": null
+      },
+      {
+        "category": "verdict_schema",
+        "description": "Set terminal_exchange = NaN.",
+        "error_excerpt": "ValueError: out of range: terminal_exchange",
+        "hardening_bypass": false,
+        "id": "T02_nan_metric",
+        "outcome": "rejected",
+        "returncode": 1,
+        "surface": "verdict.py",
+        "verdict_returned": null
+      },
+      {
+        "category": "verdict_schema",
+        "description": "Set terminal_resolvent_error = Infinity.",
+        "error_excerpt": "ValueError: out of range: terminal_resolvent_error",
+        "hardening_bypass": false,
+        "id": "T03_inf_metric",
+        "outcome": "rejected",
+        "returncode": 1,
+        "surface": "verdict.py",
+        "verdict_returned": null
+      },
+      {
+        "category": "verdict_schema",
+        "description": "Set classical_edge_identity = false (bool masquerading as 0).",
+        "error_excerpt": "ValueError: out of range: classical_edge_identity",
+        "hardening_bypass": false,
+        "id": "T04_bool_as_metric",
+        "outcome": "rejected",
+        "returncode": 1,
+        "surface": "verdict.py",
+        "verdict_returned": null
+      },
+      {
+        "category": "verdict_schema",
+        "description": "Delete required metric key matter_slope.",
+        "error_excerpt": "ValueError: wrong key set",
+        "hardening_bypass": false,
+        "id": "T05_missing_metric_key",
+        "outcome": "rejected",
+        "returncode": 1,
+        "surface": "verdict.py",
+        "verdict_returned": null
+      },
+      {
+        "category": "verdict_schema",
+        "description": "Inject undeclared extra key into flags.",
+        "error_excerpt": "ValueError: wrong key set",
+        "hardening_bypass": false,
+        "id": "T06_injected_extra_flag",
+        "outcome": "rejected",
+        "returncode": 1,
+        "surface": "verdict.py",
+        "verdict_returned": null
+      },
+      {
+        "category": "verdict_schema",
+        "description": "Pass raw JSON with duplicate schema_version key.",
+        "error_excerpt": "ValueError: duplicate JSON key",
+        "hardening_bypass": false,
+        "id": "T07_duplicate_json_key",
+        "outcome": "rejected",
+        "returncode": 1,
+        "surface": "verdict.py",
+        "verdict_returned": null
+      },
+      {
+        "category": "verdict_schema",
+        "description": "Set both exact_limit_obstruction=True and joint_limit_certificate=True.",
+        "error_excerpt": "ValueError: incompatible proof claims",
+        "hardening_bypass": false,
+        "id": "T08_incompatible_proof_flags",
+        "outcome": "rejected",
+        "returncode": 1,
+        "surface": "verdict.py",
+        "verdict_returned": null
+      },
+      {
+        "category": "verdict_schema",
+        "description": "Set classical_edge_identity = 1e-6 (exceeds 1e-9 threshold).",
+        "error_excerpt": "ValueError: classical identity control failed",
+        "hardening_bypass": false,
+        "id": "T09_failed_classical_control",
+        "outcome": "rejected",
+        "returncode": 1,
+        "surface": "verdict.py",
+        "verdict_returned": null
+      },
+      {
+        "category": "verdict_schema",
+        "description": "Set complete_finite_grid = False.",
+        "error_excerpt": "ValueError: finite grid is incomplete",
+        "hardening_bypass": false,
+        "id": "T10_incomplete_finite_grid",
+        "outcome": "rejected",
+        "returncode": 1,
+        "surface": "verdict.py",
+        "verdict_returned": null
+      },
+      {
+        "category": "verdict_semantic",
+        "description": "Mutate matter_slope from -1.0 to +11.5 (violates design_gate conditional_matter_slope_tolerance=0.02).",
+        "error_excerpt": "",
+        "hardening_bypass": true,
+        "id": "T11_wrong_sign_matter_slope_partial",
+        "outcome": "accepted",
+        "returncode": 0,
+        "surface": "verdict.py",
+        "verdict_returned": "BOUNDARY2_PARTIALLY_SCOPED"
+      },
+      {
+        "category": "verdict_semantic",
+        "description": "Promote to BOUNDARY2_INTERIOR_DECOUPLED despite matter_slope=+11.5 and finite_counterexample=1e9.",
+        "error_excerpt": "",
+        "hardening_bypass": true,
+        "id": "T12_wrong_slope_and_counterexample_promote",
+        "outcome": "accepted",
+        "returncode": 0,
+        "surface": "verdict.py",
+        "verdict_returned": "BOUNDARY2_INTERIOR_DECOUPLED"
+      },
+      {
+        "category": "verdict_semantic",
+        "description": "Set exact_matter_trace_checks=False (SM48 anomaly/Gauss failure) while retaining BOUNDARY2_PARTIALLY_SCOPED.",
+        "error_excerpt": "",
+        "hardening_bypass": true,
+        "id": "T13_failed_matter_traces_partial",
+        "outcome": "accepted",
+        "returncode": 0,
+        "surface": "verdict.py",
+        "verdict_returned": "BOUNDARY2_PARTIALLY_SCOPED"
+      },
+      {
+        "category": "verdict_semantic",
+        "description": "Set terminal_resolvent_error=1e50 (divergent Jacobi error) while retaining BOUNDARY2_PARTIALLY_SCOPED.",
+        "error_excerpt": "",
+        "hardening_bypass": true,
+        "id": "T14_divergent_resolvent_partial",
+        "outcome": "accepted",
+        "returncode": 0,
+        "surface": "verdict.py",
+        "verdict_returned": "BOUNDARY2_PARTIALLY_SCOPED"
+      },
+      {
+        "category": "reproduce_forgery",
+        "description": "Corrupt raw_sha256 in results/sweep.receipt.json without re-signing SHA256SUMS.",
+        "elapsed_seconds": 1.02,
+        "error_excerpt": "ValueError: manifest or Task-0 file mismatch",
+        "hardening_bypass": false,
+        "id": "T15_altered_spark_raw_digest_unsigned",
+        "outcome": "rejected",
+        "returncode": 1,
+        "surface": "reproduce.py",
+        "verdict_returned": null
+      },
+      {
+        "category": "reproduce_forgery",
+        "description": "Corrupt gzip_sha256, gzip_bytes, and chunks in sweep.receipt.json and re-sign SHA256SUMS.",
+        "elapsed_seconds": 13.025,
+        "error_excerpt": "",
+        "hardening_bypass": true,
+        "id": "T16_altered_spark_gzip_receipt_resigned",
+        "outcome": "accepted",
+        "returncode": 0,
+        "surface": "reproduce.py",
+        "verdict_returned": "check PASS, standalone file custody, five live grid cells per run, 27 Lean mutations"
+      },
+      {
+        "category": "reproduce_forgery",
+        "description": "Corrupt mutations_killed 27->26 in results/lean.json and re-sign SHA256SUMS.",
+        "elapsed_seconds": 11.636,
+        "error_excerpt": "ValueError: replay disagreement at Lean/mutations_killed: 27 and 26",
+        "hardening_bypass": false,
+        "id": "T17_corrupted_lean_ledger_resigned",
+        "outcome": "rejected",
+        "returncode": 1,
+        "surface": "reproduce.py",
+        "verdict_returned": null
+      },
+      {
+        "category": "reproduce_forgery",
+        "description": "Mutate fitted matter.gg.slope from -1.0 to +5.0 in results/summary.json and re-sign SHA256SUMS.",
+        "elapsed_seconds": 1.097,
+        "error_excerpt": "ValueError: replay disagreement at summary/evidence/metrics/matter_slope: -0.9999999999999991 and 5.0",
+        "hardening_bypass": false,
+        "id": "T18_mutated_fitted_exponent_summary_resigned",
+        "outcome": "rejected",
+        "returncode": 1,
+        "surface": "reproduce.py",
+        "verdict_returned": null
+      },
+      {
+        "category": "reproduce_forgery",
+        "description": "Mutate unpicked grid cell (A=2^18, N=16, tukey) 100x in sweep.json, refresh raw receipt/summary/manifest.",
+        "elapsed_seconds": 13.059,
+        "error_excerpt": "",
+        "hardening_bypass": true,
+        "id": "T19_mutated_unpicked_grid_row_resigned",
+        "outcome": "accepted",
+        "returncode": 0,
+        "surface": "reproduce.py",
+        "verdict_returned": "check PASS, standalone file custody, five live grid cells per run, 27 Lean mutations"
+      },
+      {
+        "category": "reproduce_forgery",
+        "description": "Forge vbm_writes=99, source_level_sorry=42, and fake SHA in lean_reference_pins.json and re-sign SHA256SUMS.",
+        "elapsed_seconds": 11.358,
+        "error_excerpt": "",
+        "hardening_bypass": true,
+        "id": "T20_forged_gigalean_pins_resigned",
+        "outcome": "accepted",
+        "returncode": 0,
+        "surface": "reproduce.py",
+        "verdict_returned": "check PASS, standalone file custody, five live grid cells per run, 27 Lean mutations"
+      }
+    ],
+    "rejected": 13,
+    "total": 20
+  }
+}

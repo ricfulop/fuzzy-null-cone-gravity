@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "track": "W55-XB2-SL2CQ-DECOUPLING",
+  "audit_model_family": "gemini-4-neon-xhigh",
+  "target": {
+    "pr": 112,
+    "commit": "1332281186733613d9d852473f21dc4da3b4ca6f",
+    "lane": "exploratory/wave54_b2_sl2cq_decoupling_dynamical",
+    "builder_family": "gpt-6.2-sol",
+    "verdict": "BOUNDARY2_PARTIALLY_SCOPED"
+  },
+  "custody": {
+    "base_commit": "f14e01ee8650f42d2f0251fecfeee6c11cba86bc",
+    "lane": "exploratory/wave55_audit_x_b2_sl2cq_decoupling",
+    "mirror": "artifacts/wave55-audit-x-b2-sl2cq-decoupling-2026-12-10",
+    "forbidden_ancestors": [
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+      "417c8bef2b3726c30a2850eb7ae417347029945",
+      "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+    ],
+    "frozen_files": [
+      "design_gate.json",
+      "verdict.py",
+      "tests/test_gate.py"
+    ]
+  },
+  "custody_keys": [
+    "base_anchored",
+    "forbidden_ancestors_absent",
+    "scope_and_mirror",
+    "task0_freeze_immutable",
+    "hygiene_clean",
+    "spark_custody",
+    "independent_rebuild"
+  ],
+  "verification_keys": [
+    "probe1_fresh_replay",
+    "probe1_tamper_suite",
+    "probe2_commutators_exchange_n32",
+    "probe3_jacobi_and_pins",
+    "probe4_inv1_and_deformation",
+    "probe5_lean_audit_cert",
+    "probe5_counterfactuals",
+    "probe5_figures",
+    "sibling_merge_portability"
+  ],
+  "decisive_keys": [
+    "fresh_replay_failure",
+    "physics_contradiction",
+    "counterfactual_verdict_flip",
+    "lean_or_pin_contradiction"
+  ],
+  "counterfactual_keys": [
+    "F0",
+    "F1",
+    "F2",
+    "F3",
+    "F123"
+  ],
+  "allowed_target_verdicts": [
+    "BOUNDARY2_PARTIALLY_SCOPED",
+    "BOUNDARY2_OBSTRUCTED",
+    "BOUNDARY2_INTERIOR_DECOUPLED",
+    "ERROR"
+  ],
+  "counterfactual_rules": {
+    "F0": "Replay PR #112 archived evidence unchanged through PR #112 unchanged verdict.py; expect BOUNDARY2_PARTIALLY_SCOPED.",
+    "F1": "Substitute independently rebuilt Probe 2 metrics (classical_edge_identity, terminal_commutator, terminal_exchange, finite_counterexample) into PR #112 unchanged verdict.py; expect BOUNDARY2_PARTIALLY_SCOPED.",
+    "F2": "Substitute independently rebuilt Probe 3 continuous Hahn Jacobi seed metric (terminal_resolvent_error) into PR #112 unchanged verdict.py; expect BOUNDARY2_PARTIALLY_SCOPED.",
+    "F3": "Substitute independently rebuilt Probe 4 INV-1/SM48 metric and flag (matter_slope, exact_matter_trace_checks) into PR #112 unchanged verdict.py; expect BOUNDARY2_PARTIALLY_SCOPED.",
+    "F123": "Simultaneously substitute all three independent pillars (F1 + F2 + F3) into PR #112 unchanged verdict.py; expect BOUNDARY2_PARTIALLY_SCOPED."
+  },
+  "verdict_rules": {
+    "INVALID": "Evidence schema is malformed, counts contradict flags/statuses, VBM writes are nonzero, or any custody check fails or remains unresolved.",
+    "REFUTED": "Custody passes and at least one decisive key has a reproducible witness falsifying PR #112 fresh replay, quantitative physics claims, counterfactual verdict stability (F0..F123), Lean 27/27 proof/mutation integrity, or live GigaLean pin integrity.",
+    "AMENDED": "Custody passes, no decisive contradiction is established, and all F0..F123 counterfactuals hold, but at least one verification check fails/remains unresolved, a decisive key remains unresolved, an adversarial tamper exposes a verifier/receipt hardening gap, or independent analysis requires a scope amendment (such as an exact coordinated-deformation obstruction bound or N=32 scope refinement).",
+    "CONFIRMED": "Custody and every required verification check pass, every decisive key is clear, all F0..F123 counterfactuals yield BOUNDARY2_PARTIALLY_SCOPED, zero verifier hardening gaps are found, and no scope amendment is required."
+  },
+  "tolerances": {
+    "algebra_rel_tol": 1e-7,
+    "algebra_abs_tol": 1e-11,
+    "exchange_rel_tol": 1e-6,
+    "exchange_abs_tol": 1e-11,
+    "slope_abs_tol": 5e-4,
+    "n32_area_slope_target": -2.0,
+    "n32_area_slope_tol": 0.05,
+    "spectral_moment_abs_tol": 1e-11,
+    "spectral_resolvent_abs_tol": 1e-9,
+    "inv1_gap_abs_tol": 1e-10,
+    "matter_slope_abs_tol": 1e-9
+  },
+  "minimum_counts": {
+    "target_pytest_passed": 23,
+    "tamper_fixtures_total": 12,
+    "target_lean_theorems": 27,
+    "audit_lean_theorems": 20,
+    "gigalean_pins_checked": 3,
+    "figures_rendered": 3
+  }
+}
