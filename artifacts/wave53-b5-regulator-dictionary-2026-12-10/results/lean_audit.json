@@ -1,0 +1,225 @@
+{
+  "axioms": [],
+  "external_imports": 0,
+  "mutation_kill_rate": 1.0,
+  "mutations": {
+    "bandlimit_sharpness_L04_d3": {
+      "mutation": "sharpnessOK 4 2 2 50000 167013 = true",
+      "original": "sharpnessOK 4 2 3 50000 167013 = true",
+      "rejected": true
+    },
+    "bandlimit_sharpness_L06_d4": {
+      "mutation": "sharpnessOK 6 2 3 1680700 6127407 = true",
+      "original": "sharpnessOK 6 2 4 1680700 6127407 = true",
+      "rejected": true
+    },
+    "bandlimit_sharpness_L08_d5": {
+      "mutation": "sharpnessOK 8 2 4 12002256 46604701 = true",
+      "original": "sharpnessOK 8 2 5 12002256 46604701 = true",
+      "rejected": true
+    },
+    "bandlimit_sharpness_L12_d7": {
+      "mutation": "sharpnessOK 12 2 6 3827014972352 16222195256175 = true",
+      "original": "sharpnessOK 12 2 7 3827014972352 16222195256175 = true",
+      "rejected": true
+    },
+    "bandlimit_sharpness_L16_d9": {
+      "mutation": "sharpnessOK 16 2 8 5103131102177680 22975318100749329 = true",
+      "original": "sharpnessOK 16 2 9 5103131102177680 22975318100749329 = true",
+      "rejected": true
+    },
+    "bandlimit_window_sharpness": {
+      "mutation": "(L m : Nat) (hm : 0 < m) : m * (floorDiv L m + 1) \u2264 L",
+      "original": "(L m : Nat) (hm : 0 < m) : L < m * (floorDiv L m + 1)",
+      "rejected": true
+    },
+    "bandlimit_window_sufficiency": {
+      "mutation": "(L d m : Nat) (hm : 0 < m) (hd : d \u2264 floorDiv L m) : m * d < L",
+      "original": "(L d m : Nat) (hm : 0 < m) (hd : d \u2264 floorDiv L m) : m * d \u2264 L",
+      "rejected": true
+    },
+    "compton_antimonotone_sq": {
+      "mutation": "(e1 e2 : Nat) (h : e1 < e2) : e2 * e2 \u2264 e1 * e1",
+      "original": "(e1 e2 : Nat) (h : e1 < e2) : e1 * e1 < e2 * e2",
+      "rejected": true
+    },
+    "divModStep_spec": {
+      "mutation": "(m : Nat) (hm : 0 < m) : \u2200 n : Nat, m * (divModStep m n).1 + (divModStep m n).2 = n + 1 \u2227 (divModStep m n).2 < m",
+      "original": "(m : Nat) (hm : 0 < m) : \u2200 n : Nat, m * (divModStep m n).1 + (divModStep m n).2 = n \u2227 (divModStep m n).2 < m",
+      "rejected": true
+    },
+    "einstein_L2_order_2_exact_agreement": {
+      "mutation": "ratDiffOK 9 5 9 5 1 1 = true",
+      "original": "ratDiffOK 9 5 9 5 0 1 = true",
+      "rejected": true
+    },
+    "einstein_L2_order_3_exact_agreement": {
+      "mutation": "ratDiffOK (-9) 35 (-9) 35 1 1 = true",
+      "original": "ratDiffOK (-9) 35 (-9) 35 0 1 = true",
+      "rejected": true
+    },
+    "einstein_L2_order_4_mismatch": {
+      "mutation": "ratDiffOK 9 35 531 1225 0 1225 = true",
+      "original": "ratDiffOK 9 35 531 1225 (-216) 1225 = true",
+      "rejected": true
+    },
+    "einstein_eps_0p5_stieltjes_pade_bracket": {
+      "mutation": "tightBracketOK 13811361 32013982 640097981 1483712230 1000000000000 = true",
+      "original": "tightBracketOK 13811361 32013982 640097981 1483712230 1000000000 = true",
+      "rejected": true
+    },
+    "gaunt_L2_quartic_P2_exact": {
+      "mutation": "pythFracOK 3 35 69 1225 36 1225 13 35 = true",
+      "original": "pythFracOK 3 35 69 1225 36 1225 12 35 = true",
+      "rejected": true
+    },
+    "gaunt_L4_sextic_P2_exact": {
+      "mutation": "pythFracOK 53 1001 289 5929 324 77077 325 4081 = true",
+      "original": "pythFracOK 53 1001 289 5929 324 77077 324 4081 = true",
+      "rejected": true
+    },
+    "gaunt_L6_octic_P2_exact": {
+      "mutation": "pythFracOK 95 2431 19673 511225 5184 8690825 5185 339625 = true",
+      "original": "pythFracOK 95 2431 19673 511225 5184 8690825 5184 339625 = true",
+      "rejected": true
+    },
+    "gaunt_scalar_boundary_L03_quartic": {
+      "mutation": "pythFracOK 241 5005 61 2205 1292 63063 6461 15183 = true",
+      "original": "pythFracOK 241 5005 61 2205 1292 63063 6460 15183 = true",
+      "rejected": true
+    },
+    "gaunt_scalar_boundary_L04_quartic": {
+      "mutation": "pythFracOK 529 17017 25019 1288287 36500 3128697 255501 680823 = true",
+      "original": "pythFracOK 529 17017 25019 1288287 36500 3128697 255500 680823 = true",
+      "rejected": true
+    },
+    "gaunt_scalar_boundary_L06_quartic": {
+      "mutation": "pythFracOK 431667 26558675 106703609 10667118605 7667352028 1226718639575 7667352029 19938267063 = true",
+      "original": "pythFracOK 431667 26558675 106703609 10667118605 7667352028 1226718639575 7667352028 19938267063 = true",
+      "rejected": true
+    },
+    "gaunt_scalar_boundary_L08_quartic": {
+      "mutation": "pythFracOK 21872163 2170568075 1164063 188808035 13439484 3436000475 1106517517 2850671911 = true",
+      "original": "pythFracOK 21872163 2170568075 1164063 188808035 13439484 3436000475 1106517516 2850671911 = true",
+      "rejected": true
+    },
+    "gaunt_scalar_boundary_L12_quartic": {
+      "mutation": "pythFracOK 2578747090927 511896255901175 3265765332739847 1063416887356066875 536503691877185396 272804293198795843125 24755813210904411845 63413610530355335025 = true",
+      "original": "pythFracOK 2578747090927 511896255901175 3265765332739847 1063416887356066875 536503691877185396 272804293198795843125 24755813210904411844 63413610530355335025 = true",
+      "rejected": true
+    },
+    "gaunt_scalar_boundary_L16_quartic": {
+      "mutation": "pythFracOK 6453974130400685401 2118211221661116607025 25062583636866971994497749 13497760681256468779793856225 26644403770521861200279245844 22388324840588066524689901681305 3064106433610014038032113272061 7844719074591478345066575400563 = true",
+      "original": "pythFracOK 6453974130400685401 2118211221661116607025 25062583636866971994497749 13497760681256468779793856225 26644403770521861200279245844 22388324840588066524689901681305 3064106433610014038032113272060 7844719074591478345066575400563 = true",
+      "rejected": true
+    },
+    "pythagorean_orthogonal_decomposition": {
+      "mutation": "(p2 q2 : Int) : pythNormSq p2 q2 0 = p2 + q2 + 1",
+      "original": "(p2 q2 : Int) : pythNormSq p2 q2 0 = p2 + q2",
+      "rejected": true
+    },
+    "pythagorean_strict_deficit": {
+      "mutation": "(p2 q2 : Nat) (hq : 0 < q2) : p2 + q2 < p2",
+      "original": "(p2 q2 : Nat) (hq : 0 < q2) : p2 < p2 + q2",
+      "rejected": true
+    },
+    "r3_c1a_n1_11_threshold_strict_ordering": {
+      "mutation": "chain11OK 911876 911876 1000000000000 2000000000000 2302374619465 8000000000000 27628495433589 1901600000000000 167887393599875660000 398902729573385360000 24353600000000000000000 = true",
+      "original": "chain11OK 2500 911876 1000000000000 2000000000000 2302374619465 8000000000000 27628495433589 1901600000000000 167887393599875660000 398902729573385360000 24353600000000000000000 = true",
+      "rejected": true
+    },
+    "r3_r4_commutator_decay_inversion_and_area_scaling": {
+      "mutation": "commInversionOK 160686573081 40171796514 10042968283 2510744465 4 2 65 20 = true",
+      "original": "commInversionOK 160686573081 40171796514 10042968283 2510744465 4 (-2) 65 20 = true",
+      "rejected": true
+    },
+    "r3_r4_gauge_unification_naive_failure": {
+      "mutation": "gaugeFailureOK 4194304 16788739359987566 100 2435360000000000000 39890272957338536 = true",
+      "original": "gaugeFailureOK 4194304 16788739359987566 3153 2435360000000000000 39890272957338536 = true",
+      "rejected": true
+    },
+    "r3_r4_opposite_flow_sign_separation": {
+      "mutation": "oppositeFlowOK 1 1 911876 167887393599875660000 56317646648219630000000000000000000 1661421 = true",
+      "original": "oppositeFlowOK 1 (-2) 911876 167887393599875660000 56317646648219630000000000000000000 1661421 = true",
+      "rejected": true
+    },
+    "r4_area_floor_admission_bracket_411": {
+      "mutation": "areaFloorOK 1048576 1163623 1177178 1048576 11 4 = true",
+      "original": "areaFloorOK 1048576 1163623 1177178 2097152 11 4 = true",
+      "rejected": true
+    },
+    "regulator_nonconflation_R1_ne_R2": {
+      "mutation": ": regSig .R1 = regSig .R2",
+      "original": ": regSig .R1 \u2260 regSig .R2",
+      "rejected": true
+    },
+    "regulator_nonconflation_R1_ne_R3": {
+      "mutation": ": regSig .R1 = regSig .R3",
+      "original": ": regSig .R1 \u2260 regSig .R3",
+      "rejected": true
+    },
+    "regulator_nonconflation_R1_ne_R4": {
+      "mutation": ": regSig .R1 = regSig .R4",
+      "original": ": regSig .R1 \u2260 regSig .R4",
+      "rejected": true
+    },
+    "regulator_nonconflation_R2_ne_R3": {
+      "mutation": ": regSig .R2 = regSig .R3",
+      "original": ": regSig .R2 \u2260 regSig .R3",
+      "rejected": true
+    },
+    "regulator_nonconflation_R2_ne_R4": {
+      "mutation": ": regSig .R2 = regSig .R4",
+      "original": ": regSig .R2 \u2260 regSig .R4",
+      "rejected": true
+    },
+    "regulator_nonconflation_R3_ne_R4": {
+      "mutation": ": regSig .R3 = regSig .R4",
+      "original": ": regSig .R3 \u2260 regSig .R4",
+      "rejected": true
+    },
+    "spin2_crossing_L02": {
+      "mutation": "spin2CrossingOK 10 7 69 49 1 49 1 70 0 1 10 7 0 1 = true",
+      "original": "spin2CrossingOK 10 7 69 49 1 49 1 70 0 1 10 7 1 1 = true",
+      "rejected": true
+    },
+    "spin2_crossing_L03": {
+      "mutation": "spin2CrossingOK 210 143 1 1 67 143 67 210 0 1 210 143 0 1 = true",
+      "original": "spin2CrossingOK 210 143 1 1 67 143 67 210 0 1 210 143 1 1 = true",
+      "rejected": true
+    },
+    "spin2_crossing_L04": {
+      "mutation": "spin2CrossingOK 26550 17017 163470 143143 145380 347633 33922 126555 65610 143143 383040 347633 0 42185 = true",
+      "original": "spin2CrossingOK 26550 17017 163470 143143 145380 347633 33922 126555 65610 143143 383040 347633 29792 42185 = true",
+      "rejected": true
+    },
+    "spin2_crossing_L06": {
+      "mutation": "spin2CrossingOK 141596 81719 15383270 12623809 149275378 290347607 10662527 35935042 688520 1147619 29899548 26395237 0 1633411 = true",
+      "original": "spin2CrossingOK 141596 81719 15383270 12623809 149275378 290347607 10662527 35935042 688520 1147619 29899548 26395237 1067841 1633411 = true",
+      "rejected": true
+    },
+    "spin2_crossing_L08": {
+      "mutation": "spin2CrossingOK 9571884 5107219 3226419 2482597 98643279 171681131 61064887 199186348 1731744 2482597 202005804 171681131 0 49796587 = true",
+      "original": "spin2CrossingOK 9571884 5107219 3226419 2482597 98643279 171681131 61064887 199186348 1731744 2482597 202005804 171681131 31262803 49796587 = true",
+      "rejected": true
+    },
+    "spin2_crossing_L12": {
+      "mutation": "spin2CrossingOK 42799843965450 20475850236047 812846778838094 567155673256569 95599493920951592 145495623039357783 107967260617018756 343468298873324025 16398349957990 19557092181261 6280261223184520 5017090449633027 0 2368746888781545 = true",
+      "original": "spin2CrossingOK 42799843965450 20475850236047 812846778838094 567155673256569 95599493920951592 145495623039357783 107967260617018756 343468298873324025 16398349957990 19557092181261 6280261223184520 5017090449633027 1418548514047972 2368746888781545 = true",
+      "rejected": true
+    },
+    "spin2_crossing_L16": {
+      "mutation": "spin2CrossingOK 17341562807154938616 7702586260585878571 8378212000342854819878751 5453640679295542941330851 32344772857901509930536614805 45228939071895083888262427639 1326078031607370282357116115 4174774652693642168858741992 733779930021486973463168 779091525613648991618693 8461393403593001407698769640 6461277010270726269751775377 0 223648642108587973331718321 = true",
+      "original": "spin2CrossingOK 17341562807154938616 7702586260585878571 8378212000342854819878751 5453640679295542941330851 32344772857901509930536614805 45228939071895083888262427639 1326078031607370282357116115 4174774652693642168858741992 733779930021486973463168 779091525613648991618693 8461393403593001407698769640 6461277010270726269751775377 130088267568608978861678945 223648642108587973331718321 = true",
+      "rejected": true
+    }
+  },
+  "semantic_mutations_killed": 42,
+  "sorry": 0,
+  "source_path": "lean/Wave53B5RegulatorDict.lean",
+  "source_sha256": "48ddb166680ae8c5a8685d7e2ca23d3fe48541b412c61c01b31001399fac96fe",
+  "theorems": 42,
+  "universal_symbolic_theorems": 6,
+  "version": "4.36.0",
+  "warnings": 0
+}
