@@ -1,0 +1,192 @@
+{
+  "axioms": [],
+  "external_imports": 0,
+  "mutations": {
+    "clean_pr107_and_pr109_b4a_unified_below_1e15": {
+      "mutation": "b4aCrossFamilyOK 10000000000 107 107 107 10000000000",
+      "original": "b4aCrossFamilyOK 115 107 107 107 10000000000",
+      "rejected": true
+    },
+    "clean_pr107_and_pr109_b4b_invariants_and_ablation": {
+      "mutation": "b4bCrossFamilyOK 30000 1975 669 742 100 20000 1000",
+      "original": "b4bCrossFamilyOK 1975 1975 669 742 100 20000 1000",
+      "rejected": true
+    },
+    "clean_pr107_and_pr109_b4c_ward_zero_mrk_sub2": {
+      "mutation": "b4cCrossFamilyOK 0 0 2000000 1999091 2000000",
+      "original": "b4cCrossFamilyOK 0 0 1999091 1999091 2000000",
+      "rejected": true
+    },
+    "closed_key_set_cardinalities_v5_r3_exact": {
+      "mutation": "closedKeySetsV3OK 11 21 13 10 19 11 9 7",
+      "original": "closedKeySetsV3OK 11 24 13 10 19 11 9 7",
+      "rejected": true
+    },
+    "defect_L01_nonneg_ward_residual_domain": {
+      "mutation": "defectL01OK 0 0 100",
+      "original": "defectL01OK 0 (-1) 100",
+      "rejected": true
+    },
+    "defect_L02_multi_regge_signed_grid_max_bounds": {
+      "mutation": "defectL02OK 1999091 1500000 2000000",
+      "original": "defectL02OK 1999091 (-1000000) 2000000",
+      "rejected": true
+    },
+    "defect_L03_b4a_evr_vs_evx_required_and_bounded": {
+      "mutation": "defectL03OK 107 107 100 10000000000",
+      "original": "defectL03OK 107 107 1000000000000000000000 10000000000",
+      "rejected": true
+    },
+    "defect_L04_b4b_trace_distance_density_ceiling": {
+      "mutation": "defectL04OK 1975 15000 100 20000",
+      "original": "defectL04OK 1975 30000 100 20000",
+      "rejected": true
+    },
+    "defect_L05_b4b_total_rotated_pairs_product": {
+      "mutation": "defectL05OK 4 128 512 512",
+      "original": "defectL05OK 4 128 512 0",
+      "rejected": true
+    },
+    "defect_L06_spark_custody_uuid_and_run_id_bound": {
+      "mutation": "defectL06OK 36 4 4 3",
+      "original": "defectL06OK 36 4 0 3",
+      "rejected": true
+    },
+    "defect_L07_lean_source_sha256_disk_recomputation": {
+      "mutation": "defectL07OK 64 16 1 0",
+      "original": "defectL07OK 64 16 1 1",
+      "rejected": true
+    },
+    "defect_L08_lean_mutations_bijection_nonempty": {
+      "mutation": "defectL08OK 36 36 36 36 28",
+      "original": "defectL08OK 36 36 36 0 28",
+      "rejected": true
+    },
+    "defect_L09_figure_data_mrk_max_slope_cross_bound": {
+      "mutation": "defectL09OK 1999091 1900000 2000000",
+      "original": "defectL09OK 1999091 2100000 2000000",
+      "rejected": true
+    },
+    "defect_L10_gigalean_decl_count_matches_list": {
+      "mutation": "defectL10OK 4 4 4 4",
+      "original": "defectL10OK 4 4 4 0",
+      "rejected": true
+    },
+    "defect_L11_gigalean_role_strict_allowlist": {
+      "mutation": "defectL11OK 2 1 1",
+      "original": "defectL11OK 2 1 0",
+      "rejected": true
+    },
+    "defect_L12_gigalean_closed_key_set_rejects_head_sha": {
+      "mutation": "defectL12OK 16 14 16 15",
+      "original": "defectL12OK 16 14 17 15",
+      "rejected": true
+    },
+    "gap_L6_09_L6_10_exact_int_rejects_bool_and_float": {
+      "mutation": "exactIntGuardOK 0 1 1 1",
+      "original": "exactIntGuardOK 1 1 1 1",
+      "rejected": true
+    },
+    "gap_L6_13_L6_14_recursive_closed_ascii_keys": {
+      "mutation": "recursiveAsciiClosedOK 1 0 32 126 1077 959",
+      "original": "recursiveAsciiClosedOK 1 1 32 126 1077 959",
+      "rejected": true
+    },
+    "gap_L6_19_L6_21_lean_original_bound_to_verified_source": {
+      "mutation": "leanOriginalBoundOK 1 1 36 35",
+      "original": "leanOriginalBoundOK 1 1 36 36",
+      "rejected": true
+    },
+    "gap_L6_20_live_lean_rejects_surviving_true_mutation": {
+      "mutation": "liveLeanKillOK 1 36 36",
+      "original": "liveLeanKillOK 1 36 35",
+      "rejected": true
+    },
+    "gap_L6_23_record_lean_cert_strictly_matches_audit": {
+      "mutation": "recordLeanCertMatchOK 0 1",
+      "original": "recordLeanCertMatchOK 1 1",
+      "rejected": true
+    },
+    "gap_L6_27_L6_28_gigalean_disclosure_bound_to_heads_and_baseline": {
+      "mutation": "pinDisclosureBindOK 1 0 1 1",
+      "original": "pinDisclosureBindOK 1 1 1 1",
+      "rejected": true
+    },
+    "gap_L6_30_figure_data_pr109_mrk_slope_bound": {
+      "mutation": "pr109FigureSlopeBindOK 0 1999091 1980000 2000000",
+      "original": "pr109FigureSlopeBindOK 1 1999091 1980000 2000000",
+      "rejected": true
+    },
+    "gap_L6_31_L6_32_L6_33_L6_39_record_b4_cross_bound_48_rows": {
+      "mutation": "recordB4CrossBindOK 1 1 1 1 48 48",
+      "original": "recordB4CrossBindOK 1 1 1 1 48 47",
+      "rejected": true
+    },
+    "gap_L6_34_card_pins_file_sha256_bound_to_ledger": {
+      "mutation": "cardPinsShaBindOK 0 64",
+      "original": "cardPinsShaBindOK 1 64",
+      "rejected": true
+    },
+    "gap_L6_35_L6_36_L6_38_git_blob_b4_digests_block_coupled_forgery": {
+      "mutation": "gitBlobB4LockOK 1 1 0 2",
+      "original": "gitBlobB4LockOK 1 1 1 2",
+      "rejected": true
+    },
+    "gigalean_12_pins_320_decls_zero_sorry_zero_axiom": {
+      "mutation": "gigaleanReadOnlyOK 9 3 12 320 0 0 1",
+      "original": "gigaleanReadOnlyOK 9 3 12 320 0 0 0",
+      "rejected": true
+    },
+    "gigalean_head_status_partition_7_exact_5_advanced": {
+      "mutation": "gigaleanHeadPartitionOK 6 5 12 1",
+      "original": "gigaleanHeadPartitionOK 7 5 12 1",
+      "rejected": true
+    },
+    "json_numeric_spelling_contract_L6_01_03_05_vs_02_04_06_07": {
+      "mutation": "spellingContractOK 3 4 0 1 1 1 1 1 1",
+      "original": "spellingContractOK 3 4 1 1 1 1 1 1 1",
+      "rejected": true
+    },
+    "level4_and_g02_and_g02f_all_16_closed": {
+      "mutation": "level4AndG02fOK 10 5 1 0",
+      "original": "level4AndG02fOK 10 5 1 1",
+      "rejected": true
+    },
+    "level5_all_18_rejected_zero_survived": {
+      "mutation": "level5LiftOK 18 1 6 12 12",
+      "original": "level5LiftOK 18 0 6 12 12",
+      "rejected": true
+    },
+    "level6_all_36_hostile_closed_and_3_spellings_documented": {
+      "mutation": "level6ClosureOK 39 35 0 3 8 11",
+      "original": "level6ClosureOK 39 36 0 3 8 11",
+      "rejected": true
+    },
+    "pr103_tampers_38_closed_with_physical_lift": {
+      "mutation": "pr103TampersOK 38 38 14",
+      "original": "pr103TampersOK 38 38 17",
+      "rejected": true
+    },
+    "provenance_fifteen_prs_83_to_115_anchored": {
+      "mutation": "provenanceV3OK 13 1 1 1 1",
+      "original": "provenanceV3OK 15 1 1 1 1",
+      "rejected": true
+    },
+    "rejection_matrix_108_sum_exact": {
+      "mutation": "rejectionMatrix108OK 36 18 10 5 1 38 107",
+      "original": "rejectionMatrix108OK 36 18 10 5 1 38 108",
+      "rejected": true
+    },
+    "track1r3_zero_spend_custody_and_final_verdict_verified": {
+      "mutation": "track1r3FinalOK 1 0 7 7 3 36",
+      "original": "track1r3FinalOK 0 0 7 7 3 36",
+      "rejected": true
+    }
+  },
+  "semantic_mutations_killed": 36,
+  "sorry": 0,
+  "source_sha256": "59a4f4120c4f377c67f278b3af17b96916399441b6174a9f7c12f9c4032c45cf",
+  "theorems": 36,
+  "version": "4.36.0",
+  "warnings": 0
+}
