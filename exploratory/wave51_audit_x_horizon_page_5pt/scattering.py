@@ -122,38 +122,44 @@ def double_soft(seed):
     out=[]
     for opposite in (False,True):
         for draw in range(2):
+            def configuration(u,v):
+                if opposite:
+                    t=[hard[0],scaled(u,r4),hard[1],hard[2],scaled(v,r5)]
+                    l=[eta,scaled(u,q4),eta,eta,scaled(v,q5)]
+                    l=solve(t,l,(2,3))
+                else:
+                    l=hard+[scaled(u,q4),scaled(v,q5)]
+                    t=solve(l,paired+[scaled(u,r4),scaled(v,r5)],(1,2))
+                return l,t
+
+            scan_roots=(Q(1,10**4),Q(1,10**5))
             while True:
                 e,f=pair()
                 q4,q5=pair()
                 r4,r5=pair()
                 eta=spinor()
-                if any(not bracket(x,eta) for x in (q4,q5,r4,r5)):
+                if any(not bracket(x,eta) for x in (q4,q5,r4,r5)) or 0 in eta+r4:
                     continue
                 if any(not bracket(x,y) for x in (e,f,add(e,f)) for y in (q4,q5,r4,r5)):
                     continue
-                break
-            hard=[scaled(-1,add(e,f)),e,f]
-            paired=[eta]*3
-            # In the opposite-helicity probe reorder the anti-MHV hard triple
-            # to reproduce the physically allowed negative/positive ordering.
+                hard=[scaled(-1,add(e,f)),e,f]
+                paired=[eta]*3
+                configs=[configuration(u,v) for root in scan_roots
+                         for u,v in ((root,root**3),(root**3,root),(root,root))]
+                if all(all(bracket(l[i],l[j])*bracket(t[i],t[j])
+                           for i in range(5) for j in range(i)) for l,t in configs):
+                    break
+
             def evaluate(u,v):
-                # u and v are rational square roots of physical softness.
-                if opposite:
-                    t=[hard[0],scaled(u,r4),hard[1],hard[2],scaled(v,r5)]
-                    l=[eta,scaled(u,q4),eta,eta,scaled(v,q5)]
-                    l=solve(t,l,(2,3))
-                    pole=invariants(l,t)[1][4]
-                else:
-                    l=hard+[scaled(u,q4),scaled(v,q5)]
-                    t=solve(l,paired+[scaled(u,r4),scaled(v,r5)],(1,2))
-                    pole=invariants(l,t)[3][4]
+                l,t=configuration(u,v)
                 assert not any(momentum(l,t))
+                pole=invariants(l,t)[1 if opposite else 3][4]
                 dl,dt=convert(l),convert(t)
                 from amplitudes import parketaylor
                 a=parketaylor(dl,((0,1,4),))
                 return contract(kernel(dl,dt,24,88),a,a), D(pole.numerator)/D(pole.denominator)
             results=[]
-            for u in (Q(1,10**4),Q(1,10**5)):
+            for u in scan_roots:
                 v=u**3
                 ma,_=evaluate(u,v)
                 mb,_=evaluate(v,u)
