@@ -1,0 +1,31 @@
+{
+  "base": "394f6a2742ebc0e2dd08cf0f27d214cb95a1a30c",
+  "schema": {
+    "minimum_l7_fixtures": 12,
+    "replay": {
+      "l6_rejections": 36, "l6_permitted_spellings": 3, "l5_rejections": 18,
+      "l4_rejections": 10, "g02_rejections": 5, "g02f_rejections": 1,
+      "pr103_rejections": 38, "clean_payloads": 2, "upstream_tests": 10,
+      "live_pins": 12, "live_declarations": 320, "upstream_theorems": 36,
+      "upstream_mutations_killed": 36, "vbm_writes": 0
+    },
+    "rule": {
+      "REFUTED": "A reproducible wrong acceptance or wrong rejection at the verifier acceptance boundary, including a meaningful altered artifact or unsupported verified claim that reaches acceptance.",
+      "AMENDED": "A demonstrated input-validation or evidence-binding gap or a mismatched documented check that does not reach a demonstrated wrong acceptance or rejection.",
+      "CONFIRMED": "All required replay counts match and every independent fixture leaves the applicable acceptance or binding invariant intact.",
+      "INCOMPLETE": "An execution or evidence gap prevents classification, and no demonstrated defect independently settles it."
+    },
+    "fixture_outcomes": ["holds", "wrong_acceptance", "wrong_rejection", "binding_gap", "unavailable"]
+  },
+  "rollup": {
+    "required_prs": [103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120],
+    "required_groups": [
+      "git_custody", "artifact_digests", "finish_a", "boundary_5", "boundary_4",
+      "boundary_3", "boundary_2", "boundary_1", "phase_2", "amendments_and_refutations",
+      "lean_ledger", "new_lean_certificates", "live_gigalean_pins"
+    ],
+    "minimum_new_theorems": 24,
+    "expected_base_main_theorems": 9319,
+    "rule": "MASTER_ROLLUP_VERIFIED requires every listed PR and every required group to be present and verified from its pinned source, including the measured theorem ledger sum. A source-reported baseline and an unreconciled independent count fail the ledger gate. Any missing or failed check yields MASTER_ROLLUP_NOT_VERIFIED."
+  }
+}
