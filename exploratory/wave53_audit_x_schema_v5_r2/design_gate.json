@@ -1,0 +1,21 @@
+{
+  "audit": "W53-XSCHEMA-V5-R2",
+  "baseline": "f14e01ee8650f42d2f0251fecfeee6c11cba86bc",
+  "target": "51f78b2a6f21baada570cc2f931871cc032a177d",
+  "resources": {"local_cpu_only": true, "paid_usd": 0, "spark_launches": 0, "vbm_writes": 0},
+  "minimums": {"level6": 15, "new_lean_theorems": 20, "figures": 3},
+  "expected": {"level5": 18, "level4": 10, "g02": 5, "g02f_bonus": 1, "pr103": 38, "clean_b4": 2, "upstream_tests": 11, "pins": 12, "declarations": 320, "upstream_lean_theorems": 28, "counterfactuals": 124},
+  "invariants": {
+    "PARSER": "Every duplicate JSON key and non-finite number is rejected. Closed sections reject unknown keys. Documented integer fields reject boolean and floating substitutions.",
+    "LEAN": "Mutation keys biject to the source theorems, and the asserted semantic kills correspond to failures when those mutations are actually run.",
+    "PIN": "Pinned declaration content, theorem names, counts and authorized heads are bound. Own-repository advanced heads require identical blobs.",
+    "CROSS_BIND": "Explicitly documented cross-bindings constrain related card, record, figure and pinned source fields. Mere differences inside published tolerances are permitted.",
+    "REGRESSION": "The 71 named vectors fail closed, the extra G02f fails closed, and both clean B4 inputs retain their verified verdict."
+  },
+  "rules_in_priority_order": [
+    "INVALID if custody, freeze, identity, spending or evidence integrity fails.",
+    "REFUTED if a reproducible Level-6 acceptance or independent regression directly contradicts an explicit invariant, with a working control and an identified verification boundary.",
+    "AMENDED if mandatory evidence is incomplete or unauthenticated, or a reproducible gap is outside the explicit invariants.",
+    "CONFIRMED if all mandatory evidence passes and no contradiction or material gap is observed."
+  ]
+}
