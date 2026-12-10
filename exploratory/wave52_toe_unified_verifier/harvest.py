@@ -66,6 +66,13 @@ def snapshot(ledger, repo, size):
     require(re.fullmatch(r"[a-f0-9]{40}", commit) and
             re.fullmatch(r"[a-f0-9-]{36}", ledger["run"])
             and re.fullmatch(r"[a-z0-9-]+", ledger["experiment"]), "Spark identity syntax")
+    require(type(size) is int and 0 < size < DESIGN["spark"]["max_archive_gzip_bytes_exclusive"],
+            "Spark gzip size")
+    for rev in (commit, SLIM):
+        if subprocess.run(["git", "cat-file", "-e", f"{rev}^{{commit}}"], cwd=repo,
+                          stderr=subprocess.DEVNULL).returncode != 0:
+            # The pinned receipt and transport remain mandatory in validate_saved.
+            return
     actual = subprocess.check_output(["git", "rev-list", "--parents", "-n", "1", commit], cwd=repo).decode().split()
     require(actual == [commit, SLIM], "Spark slim parent")
     paths = subprocess.check_output(["git", "diff", "--name-only", SLIM, commit], cwd=repo).decode().splitlines()
@@ -83,7 +90,7 @@ def snapshot(ledger, repo, size):
                     f"Spark upstream blob differs: {item.name}")
     archive = subprocess.check_output(["git", "archive", commit], cwd=repo)
     actual_size = len(subprocess.run(["gzip", "-9"], input=archive, capture_output=True, check=True).stdout)
-    require(actual_size == size and 0 < size < DESIGN["spark"]["max_archive_gzip_bytes_exclusive"], "Spark gzip size")
+    require(actual_size == size, "Spark gzip size")
 
 
 def science(payload, sources):

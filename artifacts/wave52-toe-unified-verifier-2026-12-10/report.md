@@ -50,7 +50,7 @@ The figures show deterministic archived values, finite sampled ranges and contro
 
 ## Offline verification
 
-From the committed repository lane or its byte-identical repository mirror, use Python 3 with pytest, matplotlib and Pillow, Lean 4.36.0, Git and Poppler `pdffonts`. The offline check re-verifies committed Git objects, rebuilds the card, matches the archived Spark result, recompiles the Lean statements and mutations, validates the saved declaration metadata and checks figure metadata. It also runs the frozen tamper tests with third-party pytest plugin autoload disabled. The repository, its pinned source commits, and the accepted local compute commit must be available.
+From the committed repository lane or its byte-identical mirror, use Python 3 with pytest, matplotlib and Pillow, Lean 4.36.0, Git and Poppler `pdffonts`. Both the research branch and a full single-branch clone of squash-merged `main` verify the frozen SHA-256 digests, repository custody, archived Spark receipt and transport, all chunk and payload digests, and numerical parity against the pinned source commits. Both rebuild the card, compile the Lean statements and mutations, validate saved declaration and figure metadata, and run the frozen tamper tests. With the Task-0 commit in the checkout's ancestry, the verifier also checks its parent and research branch scope. With both compute commits present, it independently checks the slim ancestry, archive size and bundled source bytes.
 
 ```shell
 PYTHONDONTWRITEBYTECODE=1 pytest -W error -p no:cacheprovider

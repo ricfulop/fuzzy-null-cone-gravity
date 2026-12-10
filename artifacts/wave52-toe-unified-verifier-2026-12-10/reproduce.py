@@ -10,7 +10,11 @@ REPO = HERE.parents[1]
 LANE = "exploratory/wave52_toe_unified_verifier"
 MIRROR = "artifacts/wave52-toe-unified-verifier-2026-12-10"
 FREEZE = "8992928ab2804b13eff4eca43b6a0016a52092b5"
-FROZEN = ("design_gate.json", "verdict.py", "tests/test_gate.py")
+FROZEN_SHA256 = {
+    "design_gate.json": "e5f764cbfae733707913fac913c4935832682052669c854f46279864b98d1ec9",
+    "verdict.py": "aa315ea98b0089ef0f9098322c3f10f1d464c602a847522399bb7f15db689766",
+    "tests/test_gate.py": "014637b6cfe384a878f7a05227b963396ba7bb08dcc349c2802d28c45fd65ba2",
+}
 ENV = os.environ | {
     "PYTHONDONTWRITEBYTECODE":"1", "PYTEST_DISABLE_PLUGIN_AUTOLOAD":"1",
     "OMP_NUM_THREADS":"1", "OPENBLAS_NUM_THREADS":"1",
@@ -25,30 +29,40 @@ def files(root):
     return {p.relative_to(root):digest(p.read_bytes()) for p in root.rglob("*") if p.is_file()}
 
 
+def ancestry(commit, head):
+    if subprocess.run(["git", "cat-file", "-e", f"{commit}^{{commit}}"], cwd=REPO,
+                      stderr=subprocess.DEVNULL).returncode == 0:
+        result = subprocess.run(["git", "merge-base", "--is-ancestor", commit, head], cwd=REPO)
+        require(result.returncode in (0, 1), f"could not check ancestry {commit}")
+        return result.returncode
+    # A full clone omits unreachable objects. Check the complete reachable history.
+    require(git("rev-parse", "--is-shallow-repository").strip() == b"false",
+            "ancestry of an unavailable commit requires full history")
+    return 0 if commit.encode() in git("rev-list", head).splitlines() else 1
+
+
 def custody():
     head = git("rev-parse","HEAD").decode().strip()
-    require(subprocess.run(["git","merge-base","--is-ancestor",FREEZE,head],cwd=REPO).returncode == 0,
-            "Task-0 freeze ancestry")
-    require(git("rev-list","--parents","-n","1",FREEZE).decode().split() == [FREEZE,DESIGN["baseline"]],
-            "Task-0 anchor")
+    if ancestry(FREEZE, head) == 0:
+        require(git("rev-list","--parents","-n","1",FREEZE).decode().split() == [FREEZE,DESIGN["baseline"]],
+                "Task-0 anchor")
+        changed = git("diff","--name-only",DESIGN["baseline"],head).decode().splitlines()
+        require(changed and all(p.startswith((LANE+"/",MIRROR+"/")) for p in changed), "research commit scope")
     for forbidden in DESIGN["forbidden_ancestors"]:
-        result = subprocess.run(["git","merge-base","--is-ancestor",forbidden,head],cwd=REPO)
-        require(result.returncode == 1, f"forbidden ancestry {forbidden}")
-    for folder in (LANE,MIRROR):
-        for name in FROZEN:
-            path = folder + "/" + name
-            pinned = git("show",FREEZE+":"+path)
-            require((REPO/path).read_bytes() == pinned == git("show","HEAD:"+path), f"frozen gate drift: {name}")
-    changed = git("diff","--name-only",DESIGN["baseline"],"HEAD").decode().splitlines()
-    require(changed and all(p.startswith((LANE+"/",MIRROR+"/")) for p in changed), "research commit scope")
-    hygiene(REPO/LANE)
-    hygiene(REPO/MIRROR)
+        require(ancestry(forbidden, head) == 1, f"forbidden ancestry {forbidden}")
     actual = files(REPO/LANE)
     require(actual == files(REPO/MIRROR), "research/artifact custody")
-    tracked = git("ls-tree","-r","--name-only","HEAD","--",LANE).decode().splitlines()
-    require({str(p) for p in actual} == {p.removeprefix(LANE+"/") for p in tracked}, "scope file inventory")
-    for path,actual_sha in actual.items():
-        require(digest(git("show",f"HEAD:{LANE}/{path}")) == actual_sha, f"uncommitted artifact drift {path}")
+    for folder in (LANE,MIRROR):
+        hygiene(REPO/folder)
+        tracked = git("ls-tree","-r","--name-only",head,"--",folder).decode().splitlines()
+        require({str(p) for p in actual} == {p.removeprefix(folder+"/") for p in tracked}, "scope file inventory")
+        for path, actual_sha in actual.items():
+            committed_sha = digest(git("show", f"{head}:{folder}/{path}"))
+            pinned = FROZEN_SHA256.get(str(path))
+            if pinned is not None:
+                require(actual_sha == committed_sha == pinned, f"frozen gate drift: {path}")
+            require(actual_sha == committed_sha, f"uncommitted artifact drift {path}")
+        require(FROZEN_SHA256.keys() <= {str(p) for p in actual}, "frozen gate inventory")
 
 
 def run(*args):
