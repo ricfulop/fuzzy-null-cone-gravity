@@ -1,0 +1,372 @@
+{
+  "audit_id": "W50-XCINF-EIKONAL",
+  "date": "2026-12-09",
+  "branch": "research/wave50-audit-x-cinf-eikonal-3pm-2026-12-09",
+  "lane": "exploratory/wave50_audit_x_cinf_eikonal_3pm",
+  "mirror": "artifacts/wave50-audit-x-cinf-eikonal-3pm-2026-12-09",
+  "verdicts": ["VERIFIED", "AMENDED", "REFUTED", "INVALID_AUDIT_FAIL_CLOSED"],
+  "precedence": ["INVALID_AUDIT_FAIL_CLOSED", "REFUTED", "AMENDED", "VERIFIED"],
+  "audited": {
+    "id": "W49-CINF-EIKONAL-3PM",
+    "lane": "exploratory/wave49_cinf_eikonal_3pm_bridge",
+    "mirror": "artifacts/wave49-cinf-eikonal-3pm-bridge-2026-12-09",
+    "merged_main": "731667c77a853149b5156509b66de45c74ccb138",
+    "lane_commit": "81de0468d4f10f353077a0cc07da18413bb910df",
+    "task0_freeze": "8e8ddab69724386b5d88b5dae851f116958b535f",
+    "baseline": "9a33928b676bd7ec4837b9d476d052d52b399371",
+    "lane_tree": "8d701b385150a13fda31cb4ae7a22f3ecc5b5b74",
+    "label": "UNIFIED_EIKONAL_CINF_3PM_VERIFIED",
+    "labels": ["UNIFIED_EIKONAL_CINF_3PM_VERIFIED", "PARTIAL_SUB_CEILING_ONLY", "CINF_EIKONAL_3PM_NOT_VERIFIED"],
+    "pytest_count": 22,
+    "lean_theorems": 14,
+    "task0_files": ["design_gate.json", "verdict.py", "tests/test_gate.py"]
+  },
+  "forbidden_ancestors": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "spark": {
+    "host": "spark-0808",
+    "address": "100.76.107.42",
+    "arch": "aarch64",
+    "slim_base": "1f63a926e7cb3d70c21635b74ee96f8847aefbf9",
+    "max_workers": 3,
+    "omp_threads": 2,
+    "openblas_threads": 2,
+    "min_mem_available_kib": 4194304,
+    "max_peak_rss_sum_mb": 2500.0,
+    "paid_usd": 0,
+    "max_archive_gzip_bytes": 2500000,
+    "transport": "chunked base64(zlib(bytes)) with SHA-256 per payload and results/spark_ledger.json"
+  },
+  "p1": {
+    "rebuild_tolerances": {
+      "z_inf": {"amend": 1e-14, "refute": 1e-9},
+      "rho_endpoints": {"amend": 1e-10, "refute": 0.001},
+      "hilbert": {"amend": 1e-12, "refute": 1e-8},
+      "residues": {"amend": 1e-50, "refute": 1e-12},
+      "taylor": {"amend": 1e-12, "refute": 1e-6},
+      "c2": {"amend": 1e-12, "refute": 1e-6},
+      "species_root": {"amend": 1e-5, "refute": 0.01}
+    },
+    "c_hh_structural_zero_tol": 1e-50,
+    "dense_pw": {
+      "alpha_range": [0.0001, 100.5],
+      "focus_alphas": [1.0, 2.5, 32.0, 100.5],
+      "focus_halfwidth_rel": 0.05,
+      "focus_clip": "focus windows are clipped to alpha_range",
+      "min_alpha_count": 1000,
+      "min_focus_count": 100,
+      "max_integer_j": 60,
+      "max_half_two_j": 79,
+      "min_entries": 300000,
+      "resolved_rule": "eigenvalue < -10 * (|level2 - level1| + 1e-14 * max(1, ||T||_2)), identical to W49 _eval_pw_alpha"
+    },
+    "amd01": {
+      "bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+      "gate_source_sha256": "613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646",
+      "units": ["dimensionless_M", "physical_GeV"],
+      "margin_amend_rel": 1e-9,
+      "margin_refute_rel": 0.001
+    },
+    "species_horizon": {
+      "tp_mass_over_mp": 0.01943270798886,
+      "probe_horizon_alpha": 1000.5,
+      "levels": [1000, 2000],
+      "resolved_rel_shift": 0.05,
+      "definition": "root of the unchanged W49 species criterion (_species_alpha_worker eigenvalue sign change) at alpha = probe_horizon_alpha with tau2 summed over levels n <= levels[0] and n <= levels[1]; resolved when the relative root shift between the two level counts is below resolved_rel_shift"
+    }
+  },
+  "p2": {
+    "box": {
+      "w48_anchors": [
+        {"alpha": 1.0, "mass_over_mp": 0.6324555320336759, "b_over_rs": 10.0},
+        {"alpha": 1000.0, "mass_over_mp": 0.6324555320336759, "b_over_rs": 1.0}
+      ],
+      "resolution_rel_tol": 1e-6,
+      "remainder_vs_2pm_amend": 0.5,
+      "im_remainder_scaled_amend": 1e-9,
+      "definition": "delta_box = x^2 * Hankel[p * 0.5*(S_box(s)(S_box(t)+S_box(u)) + S_box(t)S_box(u)) * (1 + dv_Cinf)] with the W49 forward window, resolved by a log-mapped quadrature at two resolutions; iteration = i*delta_0^2 with delta_0 the W49 tree phase (1PM pole + C-infinity remainder); remainder R = delta_box - iteration; iteration-subtracted model phase = delta_0 + R + delta_2^{3PM,W49}"
+    },
+    "regulator": {
+      "variants": [
+        "no_2pm", "no_3pm", "tree_only", "flip_2pm",
+        "reg2pm_c0p25", "reg2pm_c4", "reg3pm_M2x", "reg3pm_Mhalf", "reg3pm_mu10",
+        "ir_mu2_1e-10", "ir_mu2_1e-8", "ir_mu2_1e-6", "ir_mu2_1e-4", "nonuniversal"
+      ],
+      "inserted_group": ["no_2pm", "no_3pm", "tree_only", "flip_2pm"],
+      "ir_group": ["ir_mu2_1e-10", "ir_mu2_1e-8", "ir_mu2_1e-6", "ir_mu2_1e-4", "nonuniversal"],
+      "regulator_group": ["reg2pm_c0p25", "reg2pm_c4", "reg3pm_M2x", "reg3pm_Mhalf", "reg3pm_mu10"],
+      "v0_rel_tol": 1e-9,
+      "min_points": 100000,
+      "definitions": {
+        "no_2pm": "delta_1^{2PM,q} removed",
+        "no_3pm": "delta_2^{3PM,ACV} removed",
+        "tree_only": "both inserted loop phases removed",
+        "flip_2pm": "delta_1^{2PM,q} -> -delta_1^{2PM,q}",
+        "reg2pm_c0p25": "b^2 + M^-2 -> b^2 + 0.25 M^-2",
+        "reg2pm_c4": "b^2 + M^-2 -> b^2 + 4 M^-2",
+        "reg3pm_M2x": "M b K_1(M b) -> 2 M b K_1(2 M b)",
+        "reg3pm_Mhalf": "M b K_1(M b) -> (M b / 2) K_1(M b / 2)",
+        "reg3pm_mu10": "mu b K_1(mu b) -> 10 mu b K_1(10 mu b)",
+        "ir_mu2_1e-10": "W.MU2 = 1e-10 everywhere (kernel subtraction and 1PM K_0)",
+        "ir_mu2_1e-8": "W.MU2 = 1e-8 everywhere",
+        "ir_mu2_1e-6": "W.MU2 = 1e-6 everywhere",
+        "ir_mu2_1e-4": "W.MU2 = 1e-4 everywhere",
+        "nonuniversal": "W49 delay minus the universal 1PM Shapiro derivative of G_N s K_0(mu b), same FD stencil"
+      }
+    },
+    "boundary": {
+      "alphas": [1.0, 2.5, 25.0, 32.0],
+      "min_points": 128,
+      "first_order_steps": [0.001, 0.0005, 0.00025, 0.000125, 6.25e-05, 3.125e-05, 1.5625e-05, 7.8125e-06, 3.90625e-06, 1.953125e-06, 9.765625e-07, 4.8828125e-07, 2.44140625e-07, 1.220703125e-07],
+      "second_order_steps": [0.0002, 0.0001, 5e-05, 2.5e-05, 1.25e-05],
+      "resolved_factor": 10.0,
+      "slope_gap_tol": 0.0001,
+      "ratio_max": 0.65,
+      "phase_gap_tol": 0.005,
+      "second_order_tol": 0.0001
+    },
+    "dense_e2": {
+      "alpha_range": [0.0001, 1000.0],
+      "b_over_rs_range": [1.0, 10.0],
+      "min_points": 400000,
+      "min_quadrature_checks": 100,
+      "contraction_abs_tol": 1e-9,
+      "absorption_scaled_tol": 1e-13,
+      "quadrature_scaled_tol": 0.002
+    },
+    "tp": {
+      "alpha_min": 1000.0,
+      "alpha_target": 1059237.486268207,
+      "energy_target": 20.0,
+      "min_points": 25000,
+      "min_quadrature_checks": 200,
+      "overlap_tol": 1e-10,
+      "junction_phase_gap_tol": 0.005,
+      "junction_slope_gap_tol": 0.0001,
+      "junction_resolved_factor": 10.0
+    }
+  },
+  "p3": {
+    "theta_3pm_target_bJ": 1.3333333333333333,
+    "theta_3pm_tol": 0.0001,
+    "min_saddle_configs": 4,
+    "min_coupled_points": 100000,
+    "pm_scope_ratio_amend": 0.1
+  },
+  "report_numbers": {
+    "min_checked": 60,
+    "tolerance_rule": "a printed number matches when |printed - source| <= half a unit in its last printed digit plus 1e-12 relative; numbers without a committed source and without an external run-log confirmation are unsourced"
+  },
+  "static_kinds": ["literal_gated_field", "self_referential_check", "hardcoded_input", "lean_literal"],
+  "repair_set_mapping": {
+    "F0": "W49 committed results/e1.json, e2.json, eft.json unchanged",
+    "F1": "F0 with e1.kernel numeric fields replaced by max(W49, audit) errors and audit high-precision values (c_hh_strict -> 0.0 when |audit extraction| <= c_hh_structural_zero_tol, else the audit value; c_R2 unchanged), e1.linear_pw merged with the audit dense sweep (counts summed, minima taken, ranges unioned, spin caps = min of W49 and audit), e1.species replaced by the audit independent roots, eft replaced by the audit live AMD-01 scoring",
+    "F2": "F0 with e2.grid merged with the audit dense W49-definition sweep (counts summed, extremes taken elementwise per mode, ranges unioned), e2.boundary replaced by the audit ultra-fine records (one_sided_slope_gap_1st_fine = gap at the finest resolved step, slope_halving_ratio = worst resolved ratio, one_sided_slope_gap_2nd = worst second-order gap, phase_gap_scaled = max of W49 and audit), e2.transplanckian_sub_ceiling merged with the audit dense TP sweep (voronoi_regge_overlap_alpha1000 = max), e2.quadrature_errors extended by the audit main-grid and TP doubling errors",
+    "F3": "F0 with e2.pm.theta_3pm_coeff and theta_3pm_rel_err replaced by the audit exact-saddle b_J extraction and e2.grid coupled-mode delay minima merged with the audit dense coupled 3x3 W49-definition minima",
+    "F123": "F1, F2 and F3 applied together",
+    "execution": "each repair set is reduced by the unchanged W49 verdict.py loaded from its own lane path inside an isolated python3 -I -B child process"
+  },
+  "triggers": {
+    "invalid": {
+      "I1_schema": "evidence missing, mistyped or non-finite",
+      "I2_origin_main": "origin/main differs from the audited merge commit",
+      "I3_audit_ancestry": "a forbidden ancestor is reachable from the audit HEAD",
+      "I4_replay_environment": "the W49 replay toolchain was unavailable",
+      "I5_spark_custody": "Spark host, arch, spend, worker, thread, memory, RSS or payload-hash contract violated",
+      "I6_v0_control": "the audit W49-definition harness does not reproduce W49 committed per-mass minima within v0_rel_tol",
+      "I7_f0_control": "F0 differs from the committed W49 verdict while the W49 replay itself passes",
+      "I8_coverage": "a coverage floor is not met",
+      "I9_isolation": "W49 code was not confined to isolated child processes",
+      "I10_labels": "a repair-set label is not a W49 label",
+      "I11_iteration_identity": "the analytic iteration identity check failed"
+    },
+    "refute": {
+      "R1_custody": "W49 custody or replay failure (tree, Task-0 bytes, ancestry, manifest, mirror, reproduce --check, pytest count, Lean theorems and mutations)",
+      "R2_repair_flip": "the unchanged W49 reducer leaves UNIFIED_EIKONAL_CINF_3PM_VERIFIED under F1, F2, F3 or F123",
+      "R3_dense_pw": "a resolved negative linear partial-wave eigenvalue in the W49 domain",
+      "R4_dense_e2": "min(delay - FD error) <= 0 (the W49 strict-positivity criterion) on the dense W49-definition grid or on the W49-definition v0 baseline of the regulator grid, or a contraction excess, negative absorption or quadrature failure on the dense grid",
+      "R5_boundary": "an ultra-fine boundary record breaks a W49 tolerance",
+      "R6_tp": "a TP-sweep delay, contraction, absorption, quadrature, overlap or resolved junction failure",
+      "R7_rebuild": "an independent rebuild differs beyond its refute tolerance, species signs fail, or the live AMD-01 scoring disagrees",
+      "R8_saddle": "the exact-saddle b_J cubic coefficient differs from 4/3 beyond the W49 tolerance"
+    },
+    "amend": {
+      "A1_report_numbers": "a printed W49 number mismatches or is unsourced",
+      "A2_tautology": "a gated W49 evidence field or certificate is a literal, hard-coded input or self-referential check",
+      "A3_box_rootcause": "the iteration-subtracted model box still gives a resolved negative delay at a W48 anchor",
+      "A4_2pm_underived": "the resolved model remainder differs from delta_1^{2PM,q} by more than remainder_vs_2pm_amend",
+      "A5_absorptive_dropped": "the resolved model remainder carries positive absorptive content above im_remainder_scaled_amend",
+      "A6_inserted_dependence": "removing or sign-flipping the inserted loop phases yields a resolved negative delay",
+      "A7_ir_dependence": "an IR-regulator variant or the non-universal delay is resolved negative",
+      "A8_regulator_dependence": "a 2PM or 3PM regulator variant is resolved negative",
+      "A9_proof_language": "the W49 report calls a finite-grid numerical check a proof",
+      "A10_wigner_smith": "the coupled Wigner-Smith delay has a resolved negative eigenvalue where the W49 definition is positive",
+      "A11_pm_scope": "gated near-horizon points have 3PM/1PM deflection ratio >= pm_scope_ratio_amend",
+      "A12_rebuild_precision": "a rebuild category or AMD-01 margin exceeds its amend tolerance but not its refute tolerance",
+      "A13_species_scope": "the species ceiling is horizon-limited (binding alpha equals the horizon at every horizon while the report calls it all-alpha) or the resolved alpha ~ 1000 root lies below the TP mass",
+      "A14_literature": "the checked literature normalization of the 3PM phase differs from W49",
+      "A15_amd01_acceptance": "the AMD-01 acceptance record is not consistent with the pinned W43 artifacts"
+    }
+  },
+  "evidence_schema": {
+    "custody": {
+      "origin_main_sha": "str",
+      "merged_tree_equals_lane_tree": "bool",
+      "task0_freeze_parent_is_baseline": "bool",
+      "task0_bytes_identical": "bool",
+      "w49_forbidden_ancestors_absent": "bool",
+      "audit_forbidden_ancestors_absent": "bool",
+      "integrity_manifest_ok": "bool",
+      "mirror_identical": "bool",
+      "replay_environment_ok": "bool",
+      "reproduce_check_ok": "bool",
+      "reproduce_label": "str",
+      "pytest_ok": "bool",
+      "pytest_passed": "int",
+      "lean_ok": "bool",
+      "lean_theorems": "int",
+      "lean_mutations_killed": "int",
+      "isolated_child_processes": "bool"
+    },
+    "static": {
+      "tautological_fields": "taut_list",
+      "proof_language_hits": "hit_list"
+    },
+    "report_numbers": {
+      "checked": "int",
+      "mismatches": "record_list",
+      "unsourced": "record_list"
+    },
+    "p1": {
+      "rebuild": {
+        "z_inf": "num",
+        "rho_endpoints": "num",
+        "hilbert": "num",
+        "residues": "num",
+        "taylor": "num",
+        "c2": "num",
+        "species_root": "num"
+      },
+      "c_hh_extracted_abs": "num",
+      "species_signs_ok": "bool",
+      "dense_pw": {
+        "alpha_count": "int",
+        "focus_min_count": "int",
+        "alpha_min": "num",
+        "alpha_max": "num",
+        "max_integer_j": "int",
+        "max_half_two_j": "int",
+        "entries_checked": "int",
+        "resolved_negatives": "int",
+        "min_eigenvalue_plus_10err": "num"
+      },
+      "amd01": {
+        "bounds_sha_ok": "bool",
+        "gate_sha_ok": "bool",
+        "acceptance_ok": "bool",
+        "status_matches": "bool",
+        "margin_max_rel": "num"
+      },
+      "species_horizon": {
+        "root_1000_over_mp": "num",
+        "root_1000_resolved": "bool",
+        "binding_equals_horizon_all": "bool",
+        "report_all_alpha_phrase": "bool"
+      }
+    },
+    "p2": {
+      "box": {
+        "iteration_imaginary_verified": "bool",
+        "w48_anchors_resolved": "int",
+        "anchors_resolved": "int",
+        "resolution_rel_max": "num",
+        "w48_anchor_min_delay_iter_sub_plus_err": "num",
+        "remainder_vs_2pm_rel_max": "num",
+        "im_remainder_scaled_max": "num"
+      },
+      "regulator": {
+        "v0_reproduces_w49": "bool",
+        "v0_rel_max": "num",
+        "v0_min_delay_minus_err": "num",
+        "variants": "variant_map"
+      },
+      "boundary": "boundary_list",
+      "dense_e2": {
+        "points": "int",
+        "alpha_min": "num",
+        "alpha_max": "num",
+        "b_over_rs_min": "num",
+        "b_over_rs_max": "num",
+        "masses_ok": "bool",
+        "sub_min_delay_minus_err": "num",
+        "heavy_min_delay_minus_err": "num",
+        "max_singular_excess": "num",
+        "min_absorption_scaled": "num",
+        "quadrature_errors_max": "num",
+        "quadrature_checks": "int"
+      },
+      "tp": {
+        "points": "int",
+        "alpha_max": "num",
+        "energy_max": "num",
+        "min_delay_minus_err": "num",
+        "max_singular_excess": "num",
+        "min_absorption_scaled": "num",
+        "quadrature_errors_max": "num",
+        "quadrature_checks": "int",
+        "overlap_alpha1000": "num",
+        "junction_phase_gap_scaled": "num",
+        "junction_slope_gap_scaled": "num",
+        "junction_slope_fd_err": "num"
+      },
+      "lit": {
+        "checked": "bool",
+        "matches_w49": "bool"
+      }
+    },
+    "p3": {
+      "saddle": {
+        "coeff_bJ": "num",
+        "coeff_be": "num",
+        "coeff_sin": "num",
+        "configs": "int"
+      },
+      "coupled": {
+        "points": "int",
+        "w49_def_min_minus_err": "num",
+        "wigner_smith_min_plus_err": "num"
+      },
+      "pm_scope_max_ratio": "num"
+    },
+    "repair_sets": {
+      "F0": "str",
+      "F1": "str",
+      "F2": "str",
+      "F3": "str",
+      "F123": "str",
+      "F0_matches_committed": "bool",
+      "child_isolated": "bool"
+    },
+    "spark": {
+      "host": "str",
+      "arch": "str",
+      "paid_usd": "num",
+      "max_workers": "int",
+      "peak_rss_sum_mb": "num",
+      "mem_available_kib": "int",
+      "payload_sha_ok": "bool",
+      "omp_threads": "int",
+      "openblas_threads": "int"
+    }
+  },
+  "scope": [
+    "Every probe is a finite-grid numerical or exact-arithmetic check of the W49 C-infinity Friedrichs-bump model and its 1PM + 2PM + 3PM eikonal phase as implemented; no check here establishes full nonperturbative 4D quantum-gravity consistency.",
+    "The Paper I and Paper II nonlinear regulators remain distinct from one another and from the running scale k; the IR regulator mu and the UV mass M in this audit are model parameters of W49 and are not identified with either paper regulator.",
+    "Only the pinned AMD-01 gate source and bounds named in p1.amd01 are used for EFT scoring.",
+    "REFUTED is reserved for failures of W49 claims on W49's own definitions, domain and tolerances; physics-model critiques that leave the W49 reducer unchanged are AMENDED-level scope findings."
+  ]
+}

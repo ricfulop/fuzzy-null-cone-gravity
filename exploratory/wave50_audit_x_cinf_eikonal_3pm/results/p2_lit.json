@@ -1,0 +1,34 @@
+{
+ "checked": true,
+ "matches_w49": true,
+ "scope": "normalization of the massless 3PM real eikonal and the b_J deflection coefficient used by W49 e2_eikonal_3pm.py (d_3pm and pm_check)",
+ "conventions": "W49: S = exp(2 i delta), G = G_N = 1/(8 pi) in reduced Planck units, hbar = 1, R_s = 2 G sqrt(s), p = sqrt(s)/2 (massless CM momentum)",
+ "sources": [
+  {
+   "arxiv": "2008.12743v2",
+   "title": "Universality of ultra-relativistic gravitational scattering",
+   "located": [
+    "eq. (2.4): i A~ = (1 + 2 i Delta(s,b)) e^{2 i delta} - 1, footnote 3: the eikonal phase is 2 delta",
+    "eq. (3.8): Re(2 delta_2) = 4 G_N^3 s^2 / (hbar b^2), 'in agreement with [6, 8, 9]' (ACV 1990 and later)",
+    "Section 1: delta_2 has real and imaginary parts; the imaginary part is related to non-conservative processes such as bremsstrahlung"
+   ]
+  },
+  {
+   "arxiv": "2104.03256v2",
+   "title": "The Eikonal Approach to Gravitational Scattering and Radiation at O(G^3)",
+   "located": [
+    "eqs. (2.33), (2.35): Q = -d Re 2delta / db, |Q| = 2 p sin(chi/2)",
+    "eqs. (2.36), (2.37): b_J = b cos(chi/2), tan(chi/2) = -(1/2p) d Re 2delta / d b_J",
+    "eq. (2.40): Im A~_1 = (1/2)(2 delta_0)^2 + 2 Im delta_1 + 2 Im Delta_1, so the one-loop iteration is i (2 delta_0)^2 / 2 in the 2 delta normalization (i delta_0^2 in the delta normalization)",
+    "Section 1: in the massless case the 2PM eikonal 2 delta_1 vanishes for kinematic reasons",
+    "Section 2.3: 2 Im Delta_1 is related to inelastic two-body channels and vanishes in pure gravity"
+   ]
+  }
+ ],
+ "comparison": {
+  "w49_delta_3pm": "(2 G^3 s^2 / b^2) [mu b K1(mu b) - M b K1(M b)] -> 2 G^3 s^2 / b^2 for mu b << 1 << M b, i.e. Re 2 delta_2 = 4 G^3 s^2 / b^2: matches eq. (3.8)",
+  "deflection": "with Re 2delta = -2 G s log b + 4 G^3 s^2 / b^2, eq. (2.37) gives tan(chi/2) = y + y^3 with y = R_s / b_J, so chi = 2 y + (4/3) y^3: matches the W49 target 4/3 (the b_e expansion of eq. (2.35) gives 7/3)",
+  "two_pm": "the literature has no classical massless 2PM phase; W49's delta_1^{2PM,q} = G^2 s / (pi (b^2 + M^-2)) is a quantum O(hbar^0) term, which eq. (2.23) of 2104.03256 places in the prefactor (1 + 2 i Delta_1) rather than in the phase; this note does not enter the lit trigger (it is tested by A4 on the model's own box remainder)",
+  "iteration": "the W50 harness subtracts i delta_0^2 (scalar channels) and i (delta_0 block)^2 (coupled block), consistent with eq. (2.40)"
+ }
+}
