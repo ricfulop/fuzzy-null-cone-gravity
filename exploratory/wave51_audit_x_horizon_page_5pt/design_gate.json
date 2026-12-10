@@ -1,0 +1,40 @@
+{
+  "track": "W51-XHORIZON-5PT",
+  "baseline": "f0b67ca4d9c386d2c1652b4971471b94e80cf82e",
+  "audited_author_commit": "1b5ce3171663ee6cf09cac604df93ec3202e8074",
+  "audited_freeze": "57e4a6669d2df2b1ef025c0172f210ad09999857",
+  "forbidden_ancestors": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "mandatory_checks": [
+    "tree_and_frozen_blobs", "forbidden_ancestry", "isolated_replay", "report_numbers",
+    "spark_transport_and_resources", "fresh_exact_kinematics", "live_lean_mutations"
+  ],
+  "physics_claims": [
+    "h1_high_area", "h1_thermodynamics", "h1_dynamics", "h1_boundary_scope",
+    "h2_single_soft", "h2_double_soft", "h2_collinear", "h2_massive_1_to_3",
+    "h2_massive_4_to_5", "h2_multiregge", "h2_four_point_matching",
+    "h3_ledger", "h3_cross_baseline", "h3_reducer"
+  ],
+  "claim_assessments": ["supported", "amend", "contradicted", "undetermined"],
+  "seed": 510205,
+  "threshold_levels": [1, 2, 3, 4, 5],
+  "replay_expected_pytest": 37,
+  "replay_expected_lean_mutations": 15,
+  "tolerances": {
+    "soft_relative": 1e-12,
+    "collinear_relative": 1e-12,
+    "partial_wave_floor": -1e-12,
+    "growth_bound": 1.95,
+    "scale_relative": 1e-11
+  },
+  "decision": {
+    "VERIFIED": "All mandatory checks passed and every claim is supported in its declared scope.",
+    "AMENDED": "All mandatory checks passed, but a claim needs narrower wording or additional evidence.",
+    "REFUTED": "All mandatory checks passed and an explicit, source-backed or numerical counterexample contradicts a declared claim.",
+    "INVALID_AUDIT_FAIL_CLOSED": "A mandatory audit check is missing, malformed or failed, or the claim record is incomplete."
+  }
+}
