@@ -1,0 +1,36 @@
+{
+  "verdicts": [
+    "VERIFIED",
+    "AMENDED",
+    "REFUTED",
+    "INVALID_AUDIT_FAIL_CLOSED"
+  ],
+  "baseline": "b0b22533a936ab2afa2b7b1fbb410335ffae1055",
+  "source_freeze": "21ca46533f21cd7315282d99a128d4dddf8f57ca",
+  "source_commit": "d3fd18120999d7555a6b89a5ea43f7990437b0ec",
+  "frozen_files": ["design_gate.json", "verdict.py", "tests/test_gate.py"],
+  "forbidden_ancestor_exit_codes": [1, 1, 1, 1],
+  "custody_checks": [
+    "source_freeze_bytes", "source_lane_commit_bytes", "source_mirror_bytes",
+    "source_spark_checksums", "own_freeze_bytes", "own_mirror_bytes",
+    "branch_scope", "bounds_sha256"
+  ],
+  "replay": {"check": 0, "pytest": 31, "theorems": 20, "mutations_killed": 20, "warnings": 0},
+  "coverage": ["complete_rge", "all_scale_bfb", "split_vl", "covariant_inflation",
+    "thermal_network", "seven_operator_matches", "report_number_audit"],
+  "repairs": {"F0": [], "F1": ["R1"], "F2": ["R3"], "F3": ["R4"], "F123": ["R1", "R3", "R4"]},
+  "repair_scope": {
+    "F1": "canonical versus conditional species bound or an independently demonstrated running obstruction",
+    "F2": "kinetic assumptions or independent thermal result, without retuning the input phase",
+    "F3": "basis, coefficient or threshold-spectrum correction documented independently"
+  },
+  "spark": {"host": "spark-0808", "workers_max": 3, "threads": 2,
+    "memory_min_KiB": 4194304, "rss_abort_KiB": 2350000, "gzip_max_bytes": 2500000,
+    "payload": "spark_sweep.json", "unique_grid_counts": {"2": 125, "3": 343}},
+  "decision": [
+    "Any failed transport, replay, custody or repair test invalidates adjudication.",
+    "A necessary canonical physical claim with a demonstrated counterexample refutes full closure.",
+    "A conditional obstruction, unsupported extrapolation or incomplete independent coverage amends full closure.",
+    "Verification requires all independent coverage and no substantive corrections."
+  ]
+}
