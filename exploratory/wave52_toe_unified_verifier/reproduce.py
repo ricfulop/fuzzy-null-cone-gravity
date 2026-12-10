@@ -11,7 +11,10 @@ LANE = "exploratory/wave52_toe_unified_verifier"
 MIRROR = "artifacts/wave52-toe-unified-verifier-2026-12-10"
 FREEZE = "8992928ab2804b13eff4eca43b6a0016a52092b5"
 FROZEN = ("design_gate.json", "verdict.py", "tests/test_gate.py")
-ENV = os.environ | {"PYTHONDONTWRITEBYTECODE":"1","OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1"}
+ENV = os.environ | {
+    "PYTHONDONTWRITEBYTECODE":"1", "PYTEST_DISABLE_PLUGIN_AUTOLOAD":"1",
+    "OMP_NUM_THREADS":"1", "OPENBLAS_NUM_THREADS":"1",
+}
 
 
 def git(*args):
