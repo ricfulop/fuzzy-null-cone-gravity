@@ -55,6 +55,7 @@ def decode(archive):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("log", type=Path)
+    parser.add_argument("--experiment-slug")
     for name in ("experiment", "run", "snapshot", "archive_bytes"):
         parser.add_argument(name)
     args = parser.parse_args()
@@ -63,8 +64,8 @@ def main():
     if complete.get("identity") is not None:
         identity = complete["identity"]
         actual = (identity["EXPERIMENT"], identity["RUN_ID"], identity["COMMIT"])
-        expected = (args.experiment,args.run,args.snapshot)
-        if actual != expected and actual != (None,None,None):
+        expected = {(x,args.run,args.snapshot) for x in (args.experiment,args.experiment_slug) if x}
+        if actual not in expected and actual != (None,None,None):
             raise ValueError(f"Run identity mismatch: {actual}")
     out = Path(__file__).resolve().parent/"results"
     for label, plain in outputs.items():

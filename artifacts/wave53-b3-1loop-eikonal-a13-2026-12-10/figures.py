@@ -71,7 +71,8 @@ def shapiro():
         ax.text(.05,.06,label,transform=ax.transAxes,weight="bold",
                 bbox={"facecolor":"white","edgecolor":"none","alpha":.9})
     axes[0].set_ylabel("IR regulator μ² / M²")
-    fig.colorbar(im,ax=axes,label="Minimum delay upper estimate (1 / MP)")
+    colorbar = fig.colorbar(im,ax=axes,label="Minimum delay upper estimate (1 / MP)")
+    colorbar.solids.set_rasterized(False)
     save(fig,"shapiro_sign_map")
 
 
@@ -85,8 +86,8 @@ def species(data):
     for key, name, width in (("Lambda_sp_411","Species scale W = 411",1),
                              ("M_U","Unification scale",1),
                              ("W50_root_at_1000_5","Pinned optical root",.7)):
-        a.axhline(refs[key]/1e16,color=GREY,ls="--" if width==1 else ":",lw=width,label=name)
-    a.set(xlabel="Horizon α",ylabel="Mass (10¹⁶ GeV)")
+        a.axhline(refs[key]/1e16,color=GREY,ls={"Lambda_sp_411":"--","M_U":"-.","W50_root_at_1000_5":":"}[key],lw=width,label=name)
+    a.set(xlabel="Horizon α",ylabel="Mass (10^16 GeV)")
     a.legend(loc="upper right",fontsize=6.4)
     for row in data["eikonal_calibrations"]:
         if row["order"] == 256:
@@ -120,7 +121,7 @@ def disk(summary):
                         color=color,ls="-" if j==0 else "--",lw=.9,
                         label=labels[sector] if j==0 else None)
         ax.axhline(2,color="black",lw=.75,ls=":")
-        ax.text(.05,.93,panel,va="top",transform=ax.transAxes,weight="bold")
+        ax.text(.56,.93,panel,va="top",transform=ax.transAxes,weight="bold")
         ax.set(xscale="log",xlabel="Geometric midpoint of S interval")
     axes[0].set_ylabel("Adjacent log-amplitude secant")
     fig.legend(*axes[0].get_legend_handles_labels(),loc="outside lower center",ncol=3,fontsize=6.5)

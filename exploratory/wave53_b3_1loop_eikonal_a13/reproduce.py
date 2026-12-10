@@ -118,6 +118,14 @@ def check_receipts():
             or finished["threads"] != {"OMP_NUM_THREADS":2,"OPENBLAS_NUM_THREADS":2}
             or set(finished["digests"]) != set(record["receipt"])):
             raise ValueError(f"Run receipt exceeds configured limits: {path.name}")
+        snapshot = record["snapshot"]
+        if git("cat-file","-e",f"{snapshot}^{{commit}}",check=False).returncode == 0:
+            slim = DESIGN["forbidden_ancestors"][-1]
+            if git("rev-list","--parents","-1",snapshot).stdout.decode().split() != [snapshot,slim]:
+                raise ValueError("Compute snapshot was not cut directly from the authorized slim base")
+            delta = git("diff","--name-only",slim,snapshot).stdout.decode().splitlines()
+            if any(not name.startswith(LANE+"/") for name in delta):
+                raise ValueError("Unregistered path in compute snapshot")
         for name, expected in record["receipt"].items():
             if not safe_relative(Path(name)):
                 raise ValueError("Invalid run label")
@@ -141,7 +149,7 @@ def check_figures():
         fonts = subprocess.check_output(["pdffonts",str(figure)],text=True).splitlines()[2:]
         if not fonts or any("Arial" not in row.split()[0] for row in fonts):
             raise ValueError(f"Non-Arial font in {figure.name}")
-        if any(row.split()[-5] != "yes" for row in fonts):
+        if any(row.split()[-5] != "yes" or "TrueType" not in row for row in fonts):
             raise ValueError(f"Unembedded font in {figure.name}")
         image_rows = subprocess.check_output(["pdfimages","-list",str(figure)],text=True).splitlines()[2:]
         if image_rows:

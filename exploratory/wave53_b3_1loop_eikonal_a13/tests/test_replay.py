@@ -93,3 +93,18 @@ def test_disk_rejects_repeated_energy():
 def test_raw_run_data_parses_and_replays():
     assert load("summary") == build()[0]
     assert BAN not in Path(__file__).read_bytes().lower()
+
+
+def test_fast_regge_kernel_matches_registered_recurrence():
+    from phase_source import w46_amp as uv
+
+    x = np.array([.75,1.0000104,2.7,21.51,200.112,999.977,4000.5,9999.123])
+    epsilon = np.minimum(np.abs(x-np.round(x))*.05,1e-4)
+    reference = []
+    for x_i, eps in zip(x,epsilon):
+        series = uv.small_eps_coeffs(float(x_i))
+        acc = np.polynomial.polynomial.polyval(eps,np.array(series))
+        exponent = acc*eps
+        ratio = 1+exponent/2 if abs(exponent)<1e-12 else np.expm1(exponent)/exponent
+        reference.append(acc*ratio/(x_i*(x_i-eps)))
+    np.testing.assert_allclose(uv.vm1_over_xyz(x,epsilon,x-epsilon),reference,rtol=1e-12,atol=1e-20)

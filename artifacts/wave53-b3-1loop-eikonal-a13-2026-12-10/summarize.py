@@ -125,6 +125,33 @@ def summarize_disk(rows):
             "secants":secant_data,"secant_overshoots":overshoots}
 
 
+
+def summarize_angular(packets):
+    rows = [dict(alpha=packet["alpha"]) | row for packet in packets for row in packet["partial_waves"]]
+    if not rows:
+        return {}
+    worst = min(rows,key=lambda row:row["toy_minus_cut_min_eigenvalue"]+row["difference_error"])
+    return {
+        "partial_wave_blocks":len(rows),
+        "levels":packets[0]["levels"],
+        "max_two_j":packets[0]["max_two_j"],
+        "deficits_resolved":sum(row["toy_minus_cut_min_eigenvalue"]+row["difference_error"]<0 for row in rows),
+        "gram_min_eigenvalue":min(row["cut_min_eigenvalue"] for row in rows),
+        "max_transition_probability":max(row["max_transition_probability"] for row in rows),
+        "worst_toy_optical_deficit":worst,
+    }
+
+
+def summarize_contour(rows):
+    if not rows:
+        return {}
+    counts = {f"{kind}_{axis}":sum(r["kind"]==kind and r["axis"]==axis for r in rows)
+              for kind in ("full","subtracted") for axis in ("alpha","mu_squared")}
+    full = [row for row in rows if row["kind"]=="full" and row["axis"]=="mu_squared" and row["fixed"]>1]
+    record = min(full,key=lambda r:r["zero"]) if full else None
+    return {"counts":counts,"refined_brackets":len(rows),"lowest_bump_regulator":record,
+            "worst_absolute_root_residual":max(abs(r["at_zero"]["minimum_raw"]) for r in rows)}
+
 def build():
     cuts = summarize_cuts(load("cuts", []))
     ir = summarize_shapiro(load("shapiro", []))
@@ -138,7 +165,9 @@ def build():
         "species_threshold_map":raw_species.get("species_threshold_map",False),
         "disk":disk if disk.get("worst_mesh_drift") is not None else {},
     }
-    summary = {"cuts":cuts,"shapiro":ir,"disk":disk}
+    summary = {"cuts":cuts,"shapiro":ir,"disk":disk,
+               "angular_cut":summarize_angular(load("angular_cut",[])),
+               "shapiro_sign_roots":summarize_contour(load("contour",[]))}
     return summary, {"evidence":evidence,"verdict":classify(evidence)}
 
 
