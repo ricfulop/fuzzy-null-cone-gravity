@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,graphicx,booktabs}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\allowdisplaybreaks
+\DeclareMathOperator{\Tr}{Tr}
+\title{Thermal Equilibrium in Finite Matrix Quantum Mechanics:\\
+Singlet Constraints and Fuzzy-Sphere Crossovers}
+\author{Ric Fulop\\Center for Bits and Atoms, Massachusetts Institute of Technology}
+\date{Null-Cone Quantum Gravity III \quad $\cdot$ \quad December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+How can we check whether a quantum system is in thermal equilibrium when listing its energy states is too expensive? A system built from small matrices can already have a very large space of quantum excitations. The matrix size gives exact identities among products. Gauge symmetry tells us to keep only states unchanged by a common change of matrix basis, called singlets. At thermal equilibrium the Kubo--Martin--Schwinger relation tells us how the temperature changes a two-operator measurement when the order of the operators is reversed.
+
+We use those conditions to bound thermal energies without constructing the full spectrum. An independent calculation with 99,124 singlet basis states tests the method for $SU(2)$. For $SU(3)$, additional finite-matrix constraints narrow numerical energy intervals and preserve a free-system reference that two simpler symmetry prescriptions miss. We also track the formation and weakening of a fuzzy-sphere configuration and calculate a short-range thermal contribution to the free energy between matrix blocks. The observables describe bosonic matrix quantum mechanics in dimensionless units.
+\end{abstract}
+
+\section{A thermal test without a list of levels}
+Take three traceless Hermitian matrices $X_i$ and their canonical momenta $P_i$. A single $SU(N)$ transformation conjugates all the matrices. The Gauss generators implement this change of basis on wavefunctions. Physical states are singlets, so the generators annihilate them. Imposing invariance of a density matrix under conjugation would still allow it to populate non-singlet multiplets. The physical thermal trace projects onto the singlet Hilbert space before it weights states with the Boltzmann factor.
+
+A matrix also obeys its own characteristic equation. At fixed size, Cayley--Hamilton identities and their polarized versions relate long matrix products to lower-degree traces. They can eliminate candidate expectation values that look admissible if one treats the matrix entries as generic tensor coordinates. In the quantum calculation the identities are translated into a normal-ordered algebra with the relevant commutators. The independent conditions are the algebraic relations for that matrix size, the Gauss equations for the physical sector, and the thermal ordering relations for that temperature.
+
+We consider the bosonic Hamiltonian
+\begin{equation}
+ H=\tfrac12\sum_i\Tr P_i^2+\tfrac{\mu^2}{2}R^2+
+          \tfrac{g^2}{4}Y_4+\alpha M_3,
+ \label{eq:ham}
+\end{equation}
+where $R^2=\sum_i\Tr X_i^2$ measures the size of the matrices,
+$Y_4=-\sum_{ij}\Tr[X_i,X_j]^2$ penalizes noncommutation, and
+$M_3=i\sum_{ijk}\epsilon_{ijk}\Tr(X_iX_jX_k)$ favors oriented noncommuting configurations. The pure Yang--Mills calculation uses $\mu=\alpha=0$ and $g=1$. The deformed system has $\mu=g=1$ and variable cubic coupling $\alpha$. It is a three-matrix bosonic deformation of the kind motivated by Berenstein, Maldacena and Nastase \cite{BMN}. The temperature, energy and field variables below use the dimensionless normalization of Eq.~\eqref{eq:ham}, with Boltzmann's constant set to one.
+
+\section{From thermal ordering to energy intervals}
+Write $\beta=1/T$ and $\omega_\beta(O)=\Tr_{\rm sing}(e^{-\beta H}O)/Z$. For operators on the singlet Hilbert space with finite thermal moments, cyclicity of the trace relates opposite orderings. With $A(t)=e^{iHt}Ae^{-iHt}$ the relation at imaginary time reads
+\begin{equation}
+ \omega_\beta(AB)=\omega_\beta\!\left(B A(i\beta)\right).
+ \label{eq:kms}
+\end{equation}
+For example, in the spectral sum for $\omega_\beta(O^\dagger O)$, a transition $n\to m$ is weighted by $e^{-\beta E_n}$. The reverse ordering replaces it by $e^{-\beta E_m}$. Their ratio is $e^{-\beta(E_m-E_n)}$. The relation expresses detailed balance and probes temperature even when one only computes moments.
+
+Choose a list of operators $O_i$ and seek their allowed moments. Every physical state gives a positive matrix $A_{ij}=\omega_\beta(O_i^\dagger O_j)$, since any linear combination of the operators has nonnegative squared norm in the state. Stationarity gives $\omega_\beta([H,W])=0$ for the retained test operators $W$. Together with the finite matrix and Gauss identities, these requirements restrict the candidate moments. Following Cho et al.\ \cite{Cho}, put
+\[
+ B_{ij}=\omega_\beta(O_j O_i^\dagger),\qquad
+ C_{ij}=\omega_\beta(O_i^\dagger[H,O_j]).
+\]
+On the regular positive domain, the thermal inequality is
+\begin{equation}
+ A^{1/2}\log(A^{1/2}B^{-1}A^{1/2})A^{1/2}\preceq\beta C.
+ \label{eq:opkms}
+\end{equation}
+The ordering $\preceq$ means the difference is positive semidefinite. Singular blocks require the corresponding support or limiting prescription. The numerical program implements the logarithm with a positive Gauss--Radau quadrature having an endpoint at zero. Its auxiliary positive matrix constraints can be imposed together with the other linear moment constraints. Minimizing and maximizing the same linear energy functional give the two endpoints of the relaxed problem.
+
+Truncation keeps a finite set of necessary conditions. A physical thermal vector must satisfy the exact conditions, whereas a candidate that satisfies a truncated relaxation may fail a higher-order condition. At a fixed truncation there is also numerical error in the conic solve. We report approximate endpoints and their solver status. The width is the range left by the selected constraints and has no statistical interpretation. A returned status of optimal is a numerical convergence statement, and certified intervals would require appropriate independent bounds on solver error.
+
+\section{Calibration with a singlet spectrum}
+The independent diagonalization uses oscillator states organized by gauge invariance and physical rotation quantum number $J$. Up to oscillator cutoff 32 and $J\le18$, the basis contains 99,124 orthonormal singlets. The largest reported Gram error is $2.99\times10^{-14}$. The scalar $J=0$ calculation extends to cutoff 52 for low-lying levels. These cutoffs limit the reference trace. Finite matrix size by itself does not limit the number of excitations.
+
+In the free $SU(2)$ model the exact singlet partition function counts invariant oscillator monomials. With $q=e^{-1/T}$ at unit oscillator frequency it is
+\[
+ Z(q)=q^{9/2}\frac{1+q^3}{(1-q^2)^6}.
+\]
+The six quadratic invariants give the denominator and the scalar cubic supplies the second term in the numerator. The relative thermal-energy discrepancy against this partition function was $1.31\times10^{-15}$ at $T=0.50$, $1.91\times10^{-7}$ at $T=1.00$, and $1.59\times10^{-3}$ at $T=2.00$. Higher temperatures put more weight on levels near and beyond the cutoff. The free result measures this effect in a control with known weights. It gives no uniform error bound in the interacting model.
+
+For pure Yang--Mills the separate scalar calculation gave $E_0=5.18674185$ with virial residual $9.15\times10^{-14}$. The thermal trace sums also over nonzero $J$. It gave mean energies $5.2984$, $6.5704$ and $10.5730$ at $T=0.50$, $1.00$ and $2.00$. The computed degree-eight $SU(2)$ energy intervals in Fig.~\ref{fig:coset} contain those values. The width of the intervals shows how much precision is still lost by restricting the moments. The diagonalization provides an independent control, because its Hamiltonian eigenvalues were computed before applying the thermal moment constraints.
+
+\section{Which symmetry gives the right bounds?}
+There are two distinct ways to choose the wrong thermal state. Without Gauss constraints, the oscillator trace includes adjoint excitations. With three free $SU(3)$ matrices at $T=1$, the ungauged energy is $25.9675$, while the singlet energy from gauge-group integration is $16.5209$. Conversely, imposing singlet invariance under all orthogonal rotations of the 24 real coordinates removes allowed $SU(3)$ singlets. The corresponding approximate upper endpoint, $15.7563$, falls below the same reference. The first test changes the trace by adding states and the second changes it by taking states away.
+
+A relaxation using only quadratic invariants of the larger orthogonal group leaves higher matrix information undetermined. In the free $SU(3)$ control this gave an upper endpoint of $528.79$ in the scaled program, with inaccurate solver status. Including finite-$N$ trace identities and mixed-flavor cubic operators in degree-eight thermal constraints brought the approximate interval to $[12.0000,62.6959]$. The exact singlet reference lies inside it. The independent Weyl--Haar integration projects the free oscillator trace by averaging its group character with the invariant measure. Across the six free feasibility checks the maximum equality error was $9.78\times10^{-13}$. This checks the algebra and thermal ordering on inputs known independently.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.66\linewidth,trim=0 0 445bp 0,clip]{figs/fig3_3mat_coset_and_pure_ym.pdf}\par\medskip
+\includegraphics[width=.71\linewidth,trim=413bp 0 0 0,clip]{figs/fig3_3mat_coset_and_pure_ym.pdf}
+\caption{Free-sector controls and interacting energy intervals. (a) At $T=1$, enlarging the thermal trace or imposing a larger singlet symmetry misses the exact gauge-singlet energy. (b) Pure Yang--Mills compares a finite-basis $SU(2)$ spectrum with moment relaxations and shows how the $SU(3)$ estimates change with degree. Energy, temperature and specific heat use the model units.}
+\label{fig:coset}
+\end{figure}
+
+The interacting $SU(3)$ case has no independent spectrum in this comparison. At $T=1$ the pure Yang--Mills interval moved from $[0.4646,1292.13]$ at degree six to $[1.6486,100.94]$ at degree eight. The upper endpoint fell by a factor of about 12.8. Both degree-eight endpoints were returned as optimal-inaccurate. The computation demonstrates numerical tightening within the tested hierarchy. Independent residual bounds on the optimized moments and a controlled hierarchy limit would be needed to infer precision on the true equilibrium energy.
+
+\section{Fuzzy-sphere formation and thermal weakening}
+Matrices proportional to spin generators describe a fuzzy sphere: the three coordinates have a fixed joint squared radius and commutators proportional to the remaining coordinate. If $X_i=aJ_i$ on an irreducible spin-$(N-1)/2$ representation, then
+\[
+ (R^2,Y_4,M_3)=C_N(a^2,2a^4,-a^3),
+ \qquad C_N=\frac{N(N^2-1)}4.
+\]
+The cubic term in Eq.~\eqref{eq:ham} favors this orientation for positive $\alpha$. The ratio $M_3^4/Y_4^3=C_N/8$ on the nonzero fuzzy-sphere branch makes the size dependence explicit. A sharp $SU(2)$ inequality has coefficient $3/16$, and the $SU(3)$ spin-one example attains $3/4$ and violates the $SU(2)$ inequality fourfold. The $SU(3)$ numerical relaxation uses $3/4$ in its finite-size constraint. The explicit spin-one witness alone proves separation from $SU(2)$.
+
+At $T=0.25$ the $SU(2)$ diagonalization (Fig.~\ref{fig:bmn}) found a rapid crossover near $\alpha\simeq1.6$. The mean of $M_3$ changes from zero at $\alpha=0$ to about $-26.8009$ at $\alpha=2$. Over the same comparison the mean squared radius changes from $2.6100$ to $11.3318$. At $\alpha=2$, heating from $T=0.25$ to 2 lowers $-\omega_\beta(M_3)$ from $26.8009$ to $23.5153$. The specific heat reaches $4.8645$ at $T=2$ in that scan. The order parameter remains appreciable. At $\alpha=2$ and $T=2$ the archive compares oscillator cutoffs 28 and 32, with a relative change of $5.52\times10^{-3}$ for the energy and $1.40\times10^{-3}$ for the cubic moment. These are cutoff comparisons between two finite bases. Formation and melting refer to a rapid rise and subsequent thermal weakening at finite $N$. The scan gives no thermodynamic singularity or real-time nucleation rate.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.56\linewidth,trim=0 0 698.8bp 0,clip]{figs/fig4_bmn_fuzzy_nucleation_melting.pdf}\par\medskip
+\includegraphics[width=.56\linewidth,trim=332bp 0 372.8bp 0,clip]{figs/fig4_bmn_fuzzy_nucleation_melting.pdf}
+\caption{Fuzzy-sphere diagnostics for the bosonic deformation. (a) The $SU(2)$ diagonalization tracks the cubic order parameter with temperature. (b) A spin-one $SU(3)$ configuration separates the two finite-size algebraic constraints. Figure~\ref{fig:bmn-intervals} shows the corresponding energy intervals.}
+\label{fig:bmn}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.70\linewidth,trim=658bp 0 0 0,clip]{figs/fig4_bmn_fuzzy_nucleation_melting.pdf}
+\caption{Energy intervals for the bosonic deformation. Panel C of the archival figure compares the $SU(2)$ diagonalization with the $SU(2)$ and $SU(3)$ degree-eight moment programs. Solver labels in the panel refer to numerical status.}
+\label{fig:bmn-intervals}
+\end{figure}
+
+At $T=1$ and $\alpha=2$, the numerical lower endpoints are $-9.3826$ for $SU(2)$ and $-43.5304$ for $SU(3)$, with optimal solver status. The constraints separate the two relaxed floors. The upper endpoint for the $SU(3)$ cubic moment can still approach zero under the chosen operator grouping. Thus the thermodynamic crossover is measured in the $SU(2)$ diagonalization, while the $SU(3)$ program tests energy feasibility and finite-size algebraic constraints.
+
+\section{Free energy for two blocks}
+To measure the interaction between parts of one matrix, split the $SU(3)$ background into a two-by-two core and a one-by-one probe. The dimensionless separation $r$ enters through $X_3^{\rm background}=(r/3)\operatorname{diag}(-1,-1,2)$. Off-diagonal modes connect the two blocks. At fixed $r$ the Born--Oppenheimer approximation treats these modes as fast and expands their potential to quadratic order. Unitary gauge removes the off-diagonal modes along the separation direction. The two transverse directions leave eight real oscillator coordinates. The archived Hessian and a finite difference of the full potential agree to $2.41\times10^{-8}$ in the reported check.
+
+For positive mode frequencies $\omega_a(r)$, their free energy is
+\[
+ F_W(r,T)=\sum_{a=1}^8\left[
+     \tfrac12\omega_a(r)+T\log(1-e^{-\omega_a(r)/T})\right].
+\]
+The thermal term is more negative for softer modes. At large $r$ the bosonic zero-point part approaches $4gr$ because the eight frequencies approach $gr$. The archived comparison subtracts this linear reference. For the pure Yang--Mills core proxy at $T=1$, its reported residual $\Delta F_W$ is $-1.4995$ at $r=2$ and $+0.0616$ at $r=4$. The sign describes free energy relative to the stated reference. A force would involve the derivative of the full free energy.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.73\linewidth,trim=0 0 413.2bp 0,clip]{figs/fig5_su3_interblock_veff.pdf}\par\medskip
+\includegraphics[width=.73\linewidth,trim=416bp 0 0 0,clip]{figs/fig5_su3_interblock_veff.pdf}
+\caption{Off-diagonal oscillator free energy in the two-block $SU(3)$ expansion. (a) The zero-point contribution approaches the bosonic slope $4gr$. (b) The residual after subtracting that reference shows a short-distance thermal lowering relative to the zero-temperature curves. $r$, $T$ and the free energy are dimensionless.}
+\label{fig:blocks}
+\end{figure}
+
+The archive averages over 36 directions using isotropic spin-matrix proxies with sizes inferred from the $SU(2)$ ground state. The code floors Hessian eigenvalues at $10^{-14}$ before taking square roots. Results involving a floored mode cannot certify a stable quadratic minimum, and the plotted thermal residual uses the pure Yang--Mills core. The expansion assumes a fixed core and a fast transverse sector in the region of the plotted comparison. Higher powers of the transverse fluctuations, core readjustment and the measure for the slow coordinates could alter the short-distance result. The linear bosonic term is an interaction in this finite matrix model. It provides no four-dimensional confinement scale.
+
+\clearpage
+\section{Conclusion}
+The free singlet spectrum detects errors from both adding charged states and enforcing a symmetry larger than the gauge group. At finite matrix size, trace identities and mixed-flavor moments constrain the interacting thermal relaxation while an independent $SU(2)$ spectrum tests its predictions. The fuzzy-sphere and interblock examples give dimensionless observables on which to compare later calculations. Deriving four-dimensional geometry would require a specified large-$N$ limit, a scale prescription, and a map from matrix operators and states to spacetime observables. Chiral matter would also require an identified chiral spectrum and interactions in that limit.
+
+\appendix
+\section{Data availability and formal verification}
+The paper uses the repository snapshot \path{8ec90309740384d82a0f73a9f27a85a760d7531b}. The original manuscript and figures are under \path{paper3_su3_kms/}. The three-matrix algebra, diagonalization, conic programs and report are under \path{exploratory/bmn_3mat_kms_bootstrap/}. The staged edition includes the archived diagonalization and a snapshot of the numerical moment results with a local file reference in place of the machine-specific pointer. The field selections, archival identity and copied figure digests are in \path{evidence.json}.
+
+The archived Lean file \path{bmn3_su2_su3_theorems.lean} concerns finite statements encoded in its theorem signatures. It includes integer polynomial identities and inequalities for the encoded $SU(2)$ singular-value variables, explicit $SU(3)$ spin-one and cyclic-matrix witnesses, exact instances of a degree-six trace identity, and the algebraic vanishing result under the stated odd parity hypotheses. These theorems have the axiom dependencies listed by the source. They do not certify conic-solver tolerances, spectral truncation or a spacetime limit.
+
+From the staging directory run \verb|python3 -B reproduce.py --check| to verify the data selections, figures and reviewed outputs and to rebuild the edition using pdfLaTeX and BibTeX. The check reads the archived numerical calculations and does not rerun a conic solve or construct the diagonalization basis.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}
