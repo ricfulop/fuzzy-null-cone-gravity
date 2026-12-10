@@ -1,0 +1,7 @@
+<signal name="regge_alpha_max" label="Largest KLT five-point Regge local slope" digits="6" better="lower" />
+<signal name="comm_last" label="Area-scaled commutator defect at A = 2^24" digits="3" scale="10000000000000" unit="×10⁻¹³" better="lower" />
+<signal name="dense_max" label="Maximum sparse-dense error" digits="3" scale="1000000000000000" unit="×10⁻¹⁵" better="lower" />
+<signal name="blocks" label="Fixed-tension residue blocks" digits="0" />
+<view headline="regge_alpha_max comm_last">
+  <stats of="regge_alpha_max comm_last dense_max blocks" />
+</view>
