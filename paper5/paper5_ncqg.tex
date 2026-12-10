@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,graphicx,booktabs,tabularx}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{xurl,array}
+\usepackage[numbers]{natbib}
+\setlength{\bibsep}{1pt}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Matter, Scattering, and Horizons in Regions Bounded by Light},
+  pdfauthor={Ric Fulop}}
+\raggedbottom
+\allowdisplaybreaks
+\newcommand{\GeV}{\,\mathrm{GeV}}
+\newcommand{\src}[2]{\href{https://github.com/ricfulop/fuzzy-null-cone-gravity/blob/394f6a2742ebc0e2dd08cf0f27d214cb95a1a30c/#1}{#2}}
+\newcommand{\suite}[2]{\href{../#1}{#2}}
+\newcommand{\ledger}[2]{\href{https://github.com/ricfulop/fuzzy-null-cone-gravity/blob/8ae4e25ce59094b0a9005e48bd44e8be02d71f3c/#1}{#2}}
+\input{data/roman_s3_counts.tex}
+\newcommand{\plate}[4]{\begin{figure}[!htbp]\centering
+\includegraphics[width=#1\linewidth]{figures/#2.pdf}
+\caption{#3}\label{#4}\end{figure}}
+\title{Matter, Scattering, and Horizons in Regions Bounded by Light}
+\author{Ric Fulop\\Center for Bits and Atoms, Massachusetts Institute of Technology}
+\date{Null-Cone Quantum Gravity V \quad $\cdot$ \quad December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a model of a region bounded by light explain both what particles do in a collision and what a black hole does with the information it absorbs? A collision measures how energy and momentum move between particles. A black-hole observation measures light or gravitational waves shaped by a large spacetime. A theory needs a rule linking these measurements to its small-scale states before agreement in one setting can predict agreement in the other.
+
+We put particle, scattering and horizon calculations on a shared set of benchmark inputs and compare them with laboratory and astronomical data. Two independent checks illustrate what this achieves. A finite calculation of radiation entropy survives changes of basis when the entire emission protocol transforms together. A separate test finds that boost symmetries still fail at the upper edge of a finite state space, even when they work well on states deep inside it. The resulting tests give specific ways to rule out parts of the benchmark. The physical vacuum energy, the full quantum scattering amplitude and the conversion of a finite boundary response into observed strain remain open.
+\end{abstract}
+
+\section{What the companion calculations connect}
+A flash of light and a later reception event bound a causal diamond, the region that can be reached from the first event and can send a signal to the second. \suite{paper1/paper1_ncqg.pdf}{Paper I} counts states under explicit angular and corner assumptions. Its constrained Einstein calculation shows that retaining finitely many angular modes can lose equations that matter even near flat space. \suite{paper2/paper2_ncqg.pdf}{Paper II} first solves the continuum constraints, then asks what angular projection removes from products of fields. The induced four-wave vertex tests the resulting local interaction. Evolution between Euclidean and Lorentzian descriptions, dynamical corner states and the finite quantum four-point amplitude still require derivations.
+
+\suite{paper3_su3_kms/paper3_ncqg.pdf}{Paper III} develops independent thermal checks for finite gauge-invariant matrices. It compares the thermal Kubo--Martin--Schwinger relation, which links opposite operator orderings, with finite spectral information, including a $99{,}124$-state $SU(2)$ control. Its $SU(3)$ calculation tests finite matrix quantum mechanics. \suite{paper4_4d_graviton_bootstrap/paper4_ncqg.pdf}{Paper IV} tests spin-two scattering through factorization, spectral positivity and time delay, and brackets absorption in a finite program. Agreement among these checks needs an observable map from the light boundary to asymptotic scattering and a controlled removal of the cutoffs. The common inputs below make those matching questions explicit. \suite{paper6_finite_lorentz_obstruction/paper6_ncqg.pdf}{Paper VI} isolates a finite-shell obstruction with matter back-reaction.
+
+\section{Read the axes before matching the models}
+Figure~\ref{fig:panorama} starts with lengths and then shows a particle energy scale. The lower endpoint, $0.25\GeV$, is a confinement benchmark. Short-distance QCD determinations start near the tau mass in the plotted sample. No free gluon is identified at $0.25\GeV$ and no perturbative fit is extended into that region. Reduced Planck mass means $M_P=(8\pi G_N)^{-1/2}=2.43536\times10^{18}\GeV$ in units with $c=\hbar=1$. The conventional Planck length is $\ell_P^2=G_N$ in those units.
+
+\plate{1}{fig01_grand_panorama}{\textbf{Measured anchors and model scales.} (a) Lengths in meters. The particle entries use $\hbar c/E$, the horizon entries use gravitational geometry, and the Hubble length uses $c/H_0$. (b) Particle scales in GeV. The fixed lepton-triality benchmark is specified in Table~\ref{tab:card}. The proton floor in energy units uses a decay model. The dark-energy density scale is an empirical fit input. Forecast entries in this inherited graphic represent sensitivities or comparison scales.}{fig:panorama}
+
+The length conversions summarize orders of magnitude. They do not provide a trajectory connecting a collider to a black hole. In particular, an astrophysical horizon area uses $\ell_P^2$, a gravitational-wave frequency uses Hz, and a galaxy survey uses $z=\lambda_{\rm obs}/\lambda_{\rm em}-1$ and distance ratios. A single matched event may supply more than one of these quantities. Its mass, geometry, or cosmological background then supplies the conversion.
+
+The graphics use an archive with 40 provenance records across 17 deterministic files. These records include measurements, limits, lattice and global-fit summaries, forecast reach, and one computational record. They need not be statistically independent. Figure~\ref{fig:running} uses the published strong-coupling points to orient the running calculation. Figures~\ref{fig:underground}--\ref{fig:horizons} provide separate observational checks, with their own systematics and transfer assumptions.
+
+\section{A fixed particle benchmark}
+The finite chiral construction retains three families with right-handed neutrinos, totaling 48 Weyl fields. It implements $\mathbb Z_3^{\rm lep}\times U(1)_{B-L}$, where the first factor counts lepton charge modulo three. This forbids the tested Majorana mass and unit-lepton-number dimension-six proton-decay operators. Gauge constraints, anomaly traces and a finite mirror-sector gap are checked in stated representations. The independent full-space bound is $1-|\kappa|$ in the finite Hamiltonian normalization and coupling range used there. A chiral continuum limit or the absence of other decay mechanisms takes further work.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Selected inputs and outputs of the fixed lepton-triality benchmark. Scalar and vectorlike masses are matching inputs or fitted outputs as specified in the archive. Cosmological outputs assume the stated thermal and inflation histories.}\label{tab:card}
+\begin{tabularx}{\linewidth}{@{}p{.22\linewidth}XX@{}}
+\toprule
+Sector & Inputs & Conditional output \\
+\midrule
+Gauge and scalars & $M_Q/M_D=12$, $M_S=10^8\GeV$, threshold shift $\delta\lambda_H=0.05$ &
+$M_U=1.679\times10^{16}\GeV$, $\alpha_U^{-1}=34.57$ \\
+Horizon & Species weight $W=411$ in the chosen channel convention &
+$\Lambda_{\rm sp}=3.989\times10^{16}\GeV$, $A_{\rm min}=1.177\times10^6\ell_P^2$ \\
+Neutrinos & Exact lepton triality, $M_{\Phi_{1,2}}=(2,8)\times10^8\GeV$ &
+$m_{\beta\beta}=0$, $\eta_B=6.120\times10^{-10}$ in the kinetic benchmark \\
+Axion & $f_a=1.9016\times10^{11}\GeV$, $N_{\rm DW}=1$, $E/N=2/3$ &
+$m_a=30.056\,\mu\mathrm{eV}$, $|g_{a\gamma}|=7.655\times10^{-15}\,\mathrm{GeV}^{-1}$ \\
+Inflation & Singlet valley, $(\xi_H,\xi_S)=(1,34.3)$, $N_*=55$ &
+$(n_s,r)=(0.964896,0.003567)$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\plate{1}{fig02_gluons_to_unification}{\textbf{Strong coupling and conditional unification.} (a) Compiled $\alpha_s(Q)$ determinations from tau decays, HERA, LEP and the LHC anchor the low-energy comparison. The two-loop extrapolation and the converted Super-Kamiokande floor use their respective model inputs. (b) Five-field quartic and dispersive checks along the chosen trajectory. Admissions count tested points.}{fig:running}
+
+The running-coupling inputs include the PDG average, lattice FLAG, H1, ALEPH, CMS and ATLAS summaries \cite{pdg,flag,h1,aleph,cms,atlas}. With split thresholds, 343 of 343 points pass the declared three-standard-deviation input grid. The independent 18-point replay tested nine split cases and nine degenerate controls. The split cases passed and the degenerate cases failed. In the archived scalar scan the lowest Higgs quartic is $0.0144$ centrally and $0.00431$ over the input grid. The coupled effective-theory screen admits 72 of 72 live inputs and rejects eight of eight adversarial controls for the cited subset. These results constrain the chosen flow. They leave the matching of all heavy thresholds and higher operators open. Super-Kamiokande's $p\to e^+\pi^0$ limit exceeds $2.4\times10^{34}$ yr at 90\% confidence. Its conversion to $1.11\times10^{16}\GeV$ in the figure assumes fixed mediator matching. Hyper-Kamiokande and DUNE project sensitivity to different lifetimes and channels \cite{superk,hyperk,dune}.
+
+\section{Four regulators with different jobs}
+A calculation can retain angular coefficients without multiplying their matrix representatives, and it can project after each multiplication instead. The two operations agree for particular pairings. The running coupling and a discrete horizon label answer different questions again. Table~\ref{tab:regulators} gives the convention used for the four operations. The separate nonlinear actions in Papers I and II retain their own interaction prescriptions.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Regulator definitions for the comparisons in this paper.}\label{tab:regulators}
+\begin{tabularx}{\linewidth}{@{}lp{.34\linewidth}X@{}}
+\toprule
+Label & Operation and units & Controlled comparison \\
+\midrule
+R1 & Paper I coefficient Galerkin band $L=N-1$, dimensionless &
+Reconstruct the fields and integrate the full angular density with pointwise products and inverses. Radial and time resolution are separate. \\
+R2 & Paper II binary Gaunt projection $f\star_Lg=P_L(fg)$, dimensionless &
+One retained cubic pairing is exact. The even $2m$ pairing with projected half-products is exact for $d\le\lfloor L/m\rfloor$. \\
+R3 & Renormalization scale $k_{\rm RG}$ in GeV &
+$k_{\rm RG}=E$ in the running comparison, with logarithmic slope $+1$. \\
+R4 & Cavity representation level $k_{\rm cav}(A)=A/(4\ell_P^2)$ on the discrete ladder &
+The continuous area comparison $A_H(E)/\ell_P^2=32\pi^2M_P^2/E^2$ has slope $-2$. Using it does not pick an integer level. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For band-limited inputs, a product of $m$ harmonics of degree at most $d$ has degree at most $md$. If $md\le L$, the intermediate projection of a half-product keeps every coefficient. Pairing the two halves then reproduces the unprojected integral. At $L=2$, the normalized $P_2$ scalar quartic loses $36/1225$. In the tested spin-two products at $L=2$ and $3$, the intermediate spin-weight-four component loses its entire norm, while part of the spin-zero component remains. The independent regulator audit distinguishes these bracketings and tests angular scales up to $L=16$. Fixed-degree agreement allows the degree to be chosen before increasing resolution. Along the moving edge, the counterexamples block a uniform statement. The opposite slopes in Table~\ref{tab:regulators} also rule out identifying the running energy and the cavity level as a common scale with a single constant unit conversion. This is the regulator comparison in Fig.~\ref{fig:comparison}.
+
+\section{What alternative proposals must pass}
+A common comparison begins with a physical assumption, translates it to a mathematical condition, checks a positive control, and states the first decisive counterexample. A fit that never supplies an amplitude cannot be excluded by an amplitude calculation. An obstruction to one vertex choice, truncation or particle spectrum applies to that construction. Figure~\ref{fig:comparison} names the witnesses without placing residuals, pole locations and growth exponents on a common numerical axis.
+
+\plate{1}{fig03_qg_comparison}{\textbf{Comparison witnesses and remaining theory questions.} (a) Each row uses its own matching condition and witness. The original tree screen and Paper IV use different row sets. (b) B1 denotes vacuum energy, B2 finite-shell Lorentz symmetry, B3 loop scattering, B4 radiation invariance and tree factorization, and B5 regulator separation. The lower two statements hold in the specified finite domains.}{fig:comparison}
+
+\paragraph{Asymptotic safety.} A tested propagator interpretation assumes that the scaling spin-two channel admits positive spectral weight and polynomially bounded fixed-transfer growth. With the stated subtractions, a positive Stieltjes measure gives a nonnegative discontinuity and constrains the ultraviolet decay. A positive free pole is the control. In the tested anomalous-dimension ansatz the positive exponent gives growth $2+\eta_N>2$, while the negative branch requires signed weight under the stated sum rule. A separate vertex scan in the archive has minimum dispersion residual $1.8003$. The physical spin-two projection and the assumed relation between the propagator and the amplitude determine the reach of the test.
+
+\paragraph{Entire form factors and causal sets.} A matter-dressed nonlocal response that is stable and causal should avoid poles in the upper half of its retarded frequency plane on the physical sheet. The undeformed retarded Einstein response supplies the pole prescription control. The tested entire-function family with the specified matter dressing develops complex poles despite the tree-level exponential factor having no zeros. In the tested four-dimensional causal-set kernel, the required retarded stability fails at a complex pole. The accompanying fixed-transfer growth index is $4.00$ in the selected mapping. Neither calculation controls every possible kernel or continuum limit.
+
+\paragraph{Spin foams and finite matrices.} The tested Lorentzian spin-foam approximation seeks curved semiclassical saddles carrying the relevant continuum degrees of freedom. The comparison holds smooth Regge geometries fixed as the control, where edge-length variation admits curved solutions. With independent spin-area variations in the tested approximation, stationary phases impose deficit-angle restrictions that can remove those curved solutions. The result concerns the specified large-spin and refinement prescription. The finite IKKT comparison instead assumes a gapless spin-two channel and covariant chiral data. A massless continuum channel and a chiral reference charge assignment give the matching conditions. The tested finite sector retains a spin-two gap and a Lorentz trace obstruction. A different background or large-matrix limit needs its own matching proof.
+
+\paragraph{Finite double-copy trees.} If two gauge-theory trees define a physical gravity tree by the Kawai--Lewellen--Tye (KLT) product, the same residue must follow from either basis and from sewing on-shell subamplitudes. The residue matrices must have the required sign and the fixed-transfer amplitude must satisfy the imposed growth condition. Type-II string tree amplitudes and the Einstein tree limit are controls \cite{klt,mafra}. A tested CHR choice gives growth index 3, and particular Coon and truncated tree choices fail residue or positive-minor tests. A four-point scalar match can therefore survive where physical spinning residues fail. The finite archive screen of fourteen flagged non-string entries differs from Paper IV's fourteen-row comparison including two controls. These comparisons do not prove uniqueness over unspecified trees or loops.
+
+\section{Interaction and radiation checks}
+\subsection{Finite trees and changing the radiation basis}
+Let $C$ be the coefficient matrix of a pure state in interior and radiation bases. The radiation density matrix transforms by unitary conjugation if one transforms $C$ and all emission maps consistently. The trace norm $\|\rho_R^{\rm full}-\rho_R^{\rm abl}\|_1$, R\'enyi entropy $S_2=-\log\operatorname{tr}\rho_R^2$, and mutual information then give reproducible comparisons after removing the designated boundary coupling \cite{page}. The independent 512-rotation check across four configurations gives a maximal trace-norm spread $7.416289804496046\times10^{-14}$. Reversing the first two emission swaps changes the observables. At $(W,k)=(292,16638)$ the full step-seven mutual information changes from $1.368980$ to $2.586747$ nats. This separates a basis choice from a physical change of protocol. In the shared finite horizon reduction, the largest cross-driver entrywise difference was $1.1431894559424265\times10^{-23}$. The largest relative maximum-entry discrepancy against the 60-digit reference was $3.8044853542151907\times10^{-16}$. These eigensolver comparisons have a separate error budget from radiation invariance.
+
+The independent rational tests used six external legs in eight kinematic configurations across three sectors and compared 120 choices of fixed legs, with exact Ward and basis residuals zero. The maximum tested three-particle residue residual was $1.594\times10^{-25}$. The prescribed dressing gives 192 sampled multichannel slopes with maximum $1.999090204933584$. The largest undressed comparator exceeds two at a sampled point. This tests factorization and growth for the declared trees and dressing. Amplitudes with eight external legs and all-loop sewing remain open.
+
+\subsection{Disk growth and the one-loop phase}
+The eikonal phase is a scattering phase indexed by transverse separation. A time-delay test differentiates its real part with respect to energy, so the infrared reference and finite-energy resolution matter. The smooth phase has a positive sampled tree-level delay through $20M_P$ under its declared prescription without the resolved box contribution. The projected forward elastic cut has a positive Gram form, as required for a sum over the retained intermediate states. The scalar-box approximation shows contractivity failures and replacing its absorptive term with the Gram control leaves some phase advances. The independent displaced-contour disk calculation at 160 decimal digits gives five secants between $1.1567$ and $1.8262$ on $625\le S\le1600$ in dimensionless disk kinematics. It does not erase earlier transient overshoots. The disk and loop cuts are distinct. Full crossed and inelastic discontinuities, dispersive subtractions and a prescription-independent delay remain open.
+
+\section{Axions, neutrinos and small-scale structure}
+An axion can convert to a photon in a magnetic field. A haloscope search therefore tests a narrow pair of mass and coupling values once the local axion density and velocity distribution are specified. The post-inflationary benchmark gives $\Omega_a h^2=0.119994$ with the adopted production law. Its mass falls inside the ALPHA projected scan band. An exclusion needs sensitivity to the fixed coupling at that mass, including density uncertainty and coverage gaps. The full MADMAX design band starts above the central mass. IAXO would supply a complementary solar conversion test with a different flux assumption \cite{admx,haystac,alpha,madmax,iaxo}.
+
+\plate{1}{fig04_underground_dm_neutrinos}{\textbf{Complementary searches for the dark and neutrino sectors.} (a) Published photon-coupling limits and forecast reach, in inverse GeV against axion mass in microelectronvolts. (b) Majorana exchange envelopes, present half-life bounds translated with nuclear matrix elements, and projected sensitivity. The Dirac point lies at the explicit zero break. (c) Different substructure probes in solar masses. Roman and the low-surface-brightness survey entries are prospective comparison scales.}{fig:underground}
+
+For Majorana neutrinos, a light-neutrino exchange amplitude can mediate neutrinoless double-beta decay. The benchmark's exact lepton charge forbids this process. A confirmed signal falsifies that charge assignment. A null result at any finite half-life sensitivity leaves both a Dirac model and some Majorana models possible. NuFIT oscillation inputs constrain mass splittings and mixing, while KamLAND-Zen and GERDA supply half-life limits and LEGEND projects deeper sensitivity \cite{nufit,kamland,gerda,legend}. Converting a half-life to $m_{\beta\beta}$ needs a nuclear matrix element and a decay mechanism. Substructure probes instead constrain demographics and lens masses. JWST's lensed star and the MOTHRA array are different projects. Neither an individual lens mass nor an ultra-diffuse galaxy dispersion identifies an axion minicluster.
+
+\section{Early cosmology and the vacuum-energy question}
+The scalar tilt $n_s$ describes how the primordial density fluctuations depend on wavelength. The tensor ratio $r$ compares gravitational-wave power with scalar power. The singlet trajectory at 55 e-folds gives the values in Table~\ref{tab:card}. The pure Higgs reference in the archive gives similar tilt and tensor amplitude but its tested vacuum perturbative cutoff is $0.0056\Lambda_{\rm sp}$. The singlet result has $\Lambda_{\rm uni,vac}=7.10\times10^{16}\GeV$ under the stated comparison. These vacuum values do not set the cutoff along an arbitrary inflationary trajectory.
+
+\plate{.99}{fig05_cosmic_cmb_baryons_de}{\textbf{Early and late observables test different calculations.} (a) The Planck scalar-tilt band, the BK18 tensor bound and the Simons projected upper sensitivity are marginal summaries. (b) The normalized baryon asymmetry is compared with two thermal radiation scenarios, a Gaussian approximation to the archived Planck upper bound, and a projected Simons one-standard-deviation sensitivity. (c) DESI DR2 with CMB and supernova combinations. Bars show marginalized uncertainties, with no joint contour inferred.}{fig:cosmology}
+
+The baryon calculation uses off-shell thermal Dirac leptogenesis, a mechanism that produces unequal lepton abundances in sectors with different couplings. On the selected history the fragmentation temperature is $6.128\times10^8\GeV$, above $M_{\Phi_1}=2.0\times10^8\GeV$. Alternative numerical formulations agree to $2.62\times10^{-14}$ relative on the reported baryon yield. This spread measures numerical agreement, and it excludes the uncertainty of particle and thermal inputs. One thermally populated right-handed generation gives $\Delta N_{\rm eff}=0.0460$ in the specified limiting calculation. Three give $0.1385$ with Fermi--Dirac statistics. Planck, ACT and SPT provide complementary microwave background spectra. Figure~\ref{fig:cosmology} uses the archived Planck and BK18 summaries, not an ACT or SPT joint refit \cite{planck,bk,act,spt,simons}.
+
+\section{The interior and edge of a finite horizon}
+The finite-shell test compresses ambient Lorentz generators to angular representations. The compression of a commutator contains terms passing through the discarded states. At $A/\ell_P^2=2^{23}$ and shell cutoff $N=24$, the compact interior cross-defect norm is $1.4\times10^{-12}$. The graviton projector with $|K_z|\le1$ retains a state at the top shell with unit overlap and a cross defect of $164.95$. The stretched state has the exact finite boost eigenvalue $s\rho/(J+1)$. Small boost energy can therefore select a state at the truncation edge. The result distinguishes perturbative compact-interior decoupling from full-shell Lorentz covariance.
+
+Adding the matter correction $\lambda_{\rm eff}I_G\otimes T$ to the boost generator changes this question. For the base generators $L_x\otimes I$ and $K_y\otimes I$, the partial trace over the finite gravity factor of the linearized commutators vanishes by cyclicity. The residual has
+\[
+ \operatorname{Tr}_G R_{xy}=-iD_G\lambda_{\rm eff}T .
+\]
+The dimension-normalized partial trace is contractive, so $\|R_{xy}\|\ge |\lambda_{\rm eff}|\,\|T\|$. The audit shows this minimum is sharp in the 480-dimensional matter slab and on compact-shell-preserving interiors. Mixing shells can cancel the defect on the lowest compact type by transferring it to the rest. The proof concerns the stated first-order deformation and finite spaces.
+
+\plate{1}{fig06_quantum_to_eht_ligo_horizons}{\textbf{Horizon areas and finite radiation diagnostics.} (a) Quantum rungs and conditional area floor in Planck units. Astrophysical areas are Kerr inferences from mass and spin. The inset concerns the projected compact comparison. (b) The archive's finite emission comparison shows basis-invariant diagnostics. The independent rotation audit gives the slightly larger spread quoted in the text.}{fig:horizons}
+
+For a Kerr remnant with mass $M$ and dimensionless spin $\chi$, $A=8\pi G_N^2M^2(1+\sqrt{1-\chi^2})$ in the stated units. Figure~\ref{fig:horizons} uses GW150914 and GW190521 and the EHT masses for M87* and Sgr A* \cite{gw150914,gw190521,ehtm87,ehtsgr}. The area inferred from EHT imaging depends on the spacetime and plasma models. GWTC-3 supplies catalog context, and the published GW250114 analysis separately compares premerger and remnant areas and tests the Kerr spectrum \cite{gwtc3,gw250114}. None of these astrophysical points resolves the discrete area rungs. A signal prediction requires normalization of the boundary coupling, a waveform, and detector calibration.
+
+\section{Late acceleration and prospective tests}
+Write the fitted effective equation of state as $w(a)=w_{\rm today}+(1-a)w_{\rm evol}$. The marginal intervals in Fig.~\ref{fig:cosmology} vary with the supernova compilation \cite{desi}. They constrain this fit under the likelihood assumptions. A cosmological-constant prediction would require a finite and radiatively stable stress tensor after particle thresholds have been matched.
+
+A tachyon-free modular tower with misaligned supersymmetry achieves cancellations of $33.98$ and $61.35$ decimal orders of magnitude at the two tested proper times, $0.08$ and $0.05$. Symmetric squaring removes the alternating signs, and the detuning control spoils the cancellations. These are ultraviolet oscillator sums. The infrared contributions from electroweak and other symmetry breaking remain separate and large. Matching the finite matter imbalance by rescaling the compact tower by $43/672$ would give $a_0=-129$ and $a_{1/2}=-132096/7$. Fractional multiplicity prevents a state-count interpretation. Integer lattice combinations in that block family preserve divisibility by eight and therefore cannot reach $-129$. This rules out the proposed linear matching within the declared family.
+
+Nine optimized holographic models miss the frozen DESY5 criterion, with a flexible phenomenological fit as a positive control. The fitted Barrow instance still fails the future-horizon locality rule, but its slope is not universally positive. At $q_b=0.4$, $\Delta=0.4$, $\Omega_{\rm DE,0}=0.94$ and $\Omega_{r,0}=9.2\times10^{-5}$, the local derivative gives $w_{\rm evol}=-0.0128310$ within the original fit box. The unmapped infrared thresholds, the integer-state constraint and the distance tests delimit three separate problems. A mechanism for the observed vacuum energy remains open.
+
+For 2026--2030, Table~\ref{tab:future} fixes observables and decision conditions for the stated planning window. Several require a covariance, signal normalization or sample selection before they can deliver a model verdict. A held-out sample must remain unread while those choices are frozen. The row for a fixed DESI distance ratio uses the separately archived blind protocol. It has a specified tracer response, overlap bands and a familywise decision threshold. Euclid DR1-Foundation released images and redshifts, and the public LVK catalog includes GWTC-5.0 entries \cite{euclid,gwosc}. Calendar dates identify a planning window. Eligibility depends on data products and exposure, and an already public product may supply a control without being an unseen holdout.
+
+In December 2026 an anonymous HTTPS listing of the Roman commissioning archive enumerated \RomanObjects{} objects across \RomanPrograms{} programs. The listing included \RomanCal{} calibrated L2 ASDF objects, \RomanMosaic{} L3 objects and \RomanCatalog{} L4 Parquet catalog objects, with filename filter tags including F062, F106, F146 and F184 \cite{roman,romanarchive}. This verifies the metadata discovery step ahead of the January 2027 planning window for routine science surveys. The December frames are calibration and engineering checkout products. They provide neither cosmological nor microlensing exclusions.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Prospective tests for 2026--2030. A reported interval excludes a fixed benchmark only under its stated likelihood and physical conversion. A conditional comparison stays pending until the required transfer model and covariance are fixed.}\label{tab:future}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.27\linewidth}X@{}}
+\toprule
+Product & Fixed observable and units & Decision for the scoped claim \\
+\midrule
+Simons Observatory & $r_{0.05}$ and $\Delta N_{\rm eff}$, dimensionless &
+A 95\% joint region excluding the singlet point with the chosen radiation history rejects that fixed scenario. Evaluate the one- and three-generation cases separately. \\
+Euclid DR1, Rubin LSST, Roman cosmology & $D_M/r_d$, $D_H/r_d$ and $f\sigma_8$ in release bins, dimensionless &
+Use published selection and covariance. Reject a specified distance/growth curve if its frozen joint prediction fails a 95\% predictive test. No finite-model curve is fixed. \\
+Roman commissioning & Public keys, types and sizes in bytes &
+Anonymous discovery passed for \RomanPrograms{} programs. Use these products to validate archive access and metadata parsing. \\
+Later eligible DESI BAO & $D_M/r_d$ at $z_{\rm eff}=0.934$, dimensionless &
+Use the matched estimator and blinded overlap check. Reject the fixed reference outside its preregistered conditional interval at the corrected threshold. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!t]
+\centering\small
+\caption{Laboratory, substructure and ringdown tests for the same planning window.}\label{tab:future-cont}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.27\linewidth}X@{}}
+\toprule
+Product & Fixed observable and units & Decision for the scoped claim \\
+\midrule
+Roman bulge & Microlensing timescale in days and lens mass in $M_\odot$ &
+Reject a prescribed compact-lens population if the 95\% likelihood excludes its mass and fraction after efficiency calibration. The axion-to-lens population map is open. \\
+Dragonfly and MOTHRA & Halo velocity dispersion in $\mathrm{km\,s^{-1}}$, surface brightness in $\mathrm{mag\,arcsec^{-2}}$ &
+Confront a fixed diffuse-halo profile after completeness and mass modeling. A lensing comparison needs matched lens data and distance uncertainties. No profile follows from the card. \\
+LEGEND-200 and LEGEND-1000 & $^{76}$Ge $T_{1/2}^{0\nu}$ in yr &
+A confirmed nonzero decay rate with the isotope line and backgrounds checked rejects the exact lepton charge. A lower limit alone leaves it viable. \\
+JUNO & $\Delta m^2_{21}$ and $|\Delta m^2_{3\ell}|$ in $\mathrm{eV}^2$ &
+Reject a fixed oscillation input point outside the collaboration's 95\% joint interval at the adopted ordering. The mass ordering alone does not decide Dirac versus Majorana. \\
+Hyper-Kamiokande & $\tau/B(p\to e^+\pi^0)$ in yr &
+A confirmed channel excludes the exact tested selection rule if the operator assumptions apply. Compare null results to mediator models with declared matrix elements separately. \\
+MADMAX and ALPHA & $|g_{a\gamma}|$ in $\mathrm{GeV}^{-1}$ at $30.056\,\mu\mathrm{eV}$ &
+At mass coverage and the fixed halo density, a 95\% limit below $7.655\times10^{-15}\,\mathrm{GeV}^{-1}$ rejects the benchmark. Do not extrapolate across a gap in mass coverage. \\
+LVK GWTC-4/5 and later eligible events & Ringdown $f_{220}$ in Hz, $\tau_{220}$ in ms, $\Delta A/\ell_P^2$ &
+Test Kerr with calibrated posterior and selection against a fixed waveform. Use public events as controls. Reject a normalized new waveform if it fails a frozen predictive likelihood on held-out events. The boundary source coupling remains open. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+{\clubpenalty=10000 Table~\ref{tab:future-cont} separates symmetry falsifiers from sensitivity forecasts. A confirmed decay would test a forbidden charge transition directly. The dark-matter and ringdown comparisons depend on the extent to which the model maps a finite calculation to a source population or measured strain. The scaling and positivity tests constrain that task upstream. A successful phenomenological fit by itself cannot supply the missing maps.\par}
+
+\appendix
+\section{Data Availability \& Formal Verification}
+\noindent\textbf{Immutable source.} The input data, calculations and verifier code are at
+\href{https://github.com/ricfulop/fuzzy-null-cone-gravity/tree/394f6a2742ebc0e2dd08cf0f27d214cb95a1a30c}{revision \texttt{394f6a27}}.
+The dataset catalog is \path{exploratory/ncqg_experimental_data_figures/data/provenance_manifest.json}.
+The pinned \src{exploratory/ncqg_experimental_data_figures/report.md}{source report}
+identifies individual dataset citations, confidence conventions and forecast classes.
+Run \verb|python3 -B build_data_archive.py --check| from
+\path{exploratory/ncqg_experimental_data_figures/} to verify the 17 data files against the source hashes and deterministic reconstruction.
+The \suite{paper0_ai_discovery_methodology/}{discovery methodology} and \suite{supplement/ncqg_technical_supplementary.pdf}{technical supplement} are sibling suite tracks.
+
+\noindent\textbf{Matching checks.} The
+\src{exploratory/wave53_hardening_schema_v5_r3/results/toe_parameter_card_v5.json}{parameter card},
+\src{exploratory/wave53_audit_x_b5_regulator_dictionary/report.md}{regulator audit},
+\src{exploratory/wave53_audit_x_hardening_b4/report.md}{radiation and six-point audit},
+\src{exploratory/wave53_audit_x_b3_1loop_eikonal/report.md}{one-loop and disk audit},
+\src{exploratory/wave55_audit_x_b2_sl2cq_decoupling/report.md}{Lorentz audit}, and
+\src{exploratory/wave55_audit_x_b1_cc_misaligned_susy/report.md}{vacuum-energy audit}
+give the domains and source operands. The numerical citations use these archived outputs. The review build runs on local CPU and checks the documents and their provenance.
+
+\noindent\textbf{Formal checks.} The \ledger{exploratory/wave55_schema_v5_v4_closure/results/toe_master_card_waves1_55_v4.json}{reconciled source census} counts 9,361 merged Pure-Init Lean 4.36.0 declarations. The historical ledger counts 9,379 by including 18 verified unmerged entries. These declarations include finite algebra, identities under explicit hypotheses and predicates on numerical witnesses. The \ledger{exploratory/wave55_schema_v5_v4_closure/results/lean_audit.json}{compiler and mutation ledger} records zero unfinished proofs (\texttt{sorry}), zero extra axioms and all 36 of 36 live semantic mutations rejected in the latest certificate. The \ledger{exploratory/wave55_schema_v5_v4_closure/report.md}{isolated verifier replay} matched 137 of 137 fail-closed outcomes, with all three permitted numeric spellings and both clean controls also verified. The \ledger{exploratory/wave55_schema_v5_v4_closure/results/gigalean_pins_v5.json}{read-only formal index audit} verified 12 of 12 pins covering 320 declarations with zero index writes. Seven index heads matched and five preserved the signatures at newer heads. These checks leave numerical derivation, calibration, continuum existence and all-loop unitarity to separate arguments.
+
+\noindent\textbf{Reproduction.} Run \verb|python3 -B reproduce.py --check| from \path{paper5/} in the source checkout. The check compares the manuscript with the reconciled ledger, validates the frozen Roman listing offline and rebuilds the paper with \texttt{pdflatex} and \texttt{bibtex}. The Roman inventory records UTC timestamps, file counts and sample object sizes from the S3 XML listing. The query reads zero science object bodies.
+
+\bibliographystyle{unsrt}
+{\footnotesize\bibliography{references_ncqg}}
+\end{document}
