@@ -793,6 +793,7 @@ def _run_coupled_page_curve_for_species(w_weight: int, a_cell_pl: float, *, cell
         pr = sv * sv
         norm_err = abs(float(np.sum(pr)) - 1.0)
         p_nz = pr[pr > 1e-15]
+        p_nz = p_nz / np.sum(p_nz)
         s_rad = float(-np.sum(p_nz * np.log(p_nz)))
         d_rad = 2 ** m
         d_cav = 2 ** (n_q - m)

@@ -86,7 +86,8 @@ def run(scale):
         staircase = [abs(math.log2(y/x)-1) for x,y in zip(counts,counts[1:])]
         counting.append({"W":w,"c_log":trace["gc_mc_slopes"][0],"fixed_N":trace["gc_mc_slopes"][1],
                          "clock_offset":trace["clock_offset"],"rows":[
-            {"A":a,"actual":r[0],"gc_minus_BH":r[1],"mc_minus_BH":r[2],"staircase_abs":step,
+            {"A":a,"actual":r[0],"gc_minus_BH":r[1],"mc_minus_BH":r[2],"staircase_abs":abs(n*area_cell/a-1),
+             "staircase_log_slope_abs":step,
              "cells":n,"uv_edge":edge[a]["uv_edge_full_comm_norm"]}
             for a,r,step,n in zip(areas,trace["rows"],staircase,counts[1:])]})
         full, _ = cavity._run_coupled_page_curve_for_species(w,area_cell,cell_cross_terms=True)

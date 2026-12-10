@@ -65,8 +65,10 @@ def random_checks(seed, *, soft_power=15, soft_terms=164, soft_nodes=48, hard_dr
                 target4=four(dl,dt,sec,parity,mode,size=soft_nodes)
                 lead=(g0 if power==3 else photon)*target4
                 measured0,measured1=estimate([D(10)**-soft_power,*sample_values[sec,mode]])
-                # Infer one sign for the leading comparison, disclose it explicitly.
-                sign = 1 if lead*measured0>0 else -1
+                # Fix the sign of each builder relative to the chosen soft convention.
+                sign = 1 if not parity else -1
+                if sec == SECTORS[-1]:
+                    sign = 1 if (mode == "default" or parity) else -1
                 row={"sample":ix,"parity":parity,"sector":sec,"mode":mode,"leading_sign":sign,
                      "s0_rel":relative(measured0,sign*lead)}
                 if power==3:
@@ -104,7 +106,7 @@ def random_checks(seed, *, soft_power=15, soft_terms=164, soft_nodes=48, hard_dr
                     gl,gr=builders(dl,dt,sec,parity)
                     v=contract(rows,gl,gr)
                     target=fac*four(convert(l),convert(t),sec,parity,"collinear",size=32)
-                    sign = 1 if target*v>0 else -1
+                    sign = -1 if sec == SECTORS[-1] else 1
                     coll.append({"sample":ix,"parity":parity,"sector":sec,"eps":str(eps),
                                  "sign":sign,"relative":relative(v,sign*target)})
     return {"fresh":hard_rows,"single_soft":soft_rows,"collinear":coll}
