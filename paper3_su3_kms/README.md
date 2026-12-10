@@ -1,19 +1,25 @@
-# Paper III: Finite-$N$ Gauged Thermal KMS Bootstrap for $SU(3)$ Matrix Quantum Mechanics and 3-Matrix BMN Fuzzy Spheres
+# Null-Cone Quantum Gravity III
 
-- **Manuscript PDF:** [`su3_thermal_kms_bootstrap.pdf`](su3_thermal_kms_bootstrap.pdf) (23 pages, 5 Arial vector figures)
-- **LaTeX Source:** [`su3_thermal_kms_bootstrap.tex`](su3_thermal_kms_bootstrap.tex)
-- **Associated Code & Lean 4 Proofs:** [`exploratory/bmn_3mat_kms_bootstrap/`](../exploratory/bmn_3mat_kms_bootstrap/) (and 4-matrix Mini-IKKT extension in [`exploratory/mini_ikkt_4d_bootstrap/`](../exploratory/mini_ikkt_4d_bootstrap/))
+**Primary Manuscript** · [Thermal Equilibrium in Finite Matrix Quantum Mechanics](paper3_ncqg.pdf)
 
-## Key Verified Results
+The single-column review edition studies Cayley-Hamilton and Gauss singlet constraints in thermal moment relaxations for three bosonic matrices. A 99,124-state SU(2) singlet diagonalization calibrates the method and resolves a fuzzy-sphere crossover. The SU(3) calculations test the gauge sector and separate the numerical energy floors of the two matrix sizes.
 
-- Exact finite-$N$ Cayley–Hamilton and coset-superselection closure for gauged 1-, 2-, and 3-matrix $SU(3)$ quantum mechanics (`829x–830x` bound collapse in 1-matrix, `52,122x` in free 2-matrix, `97.3x` in 3-matrix $SU(2)$, `12.8x` in Pure 3-matrix $SU(3)$ Yang–Mills).
-- `18` zero-`sorry` Lean 4.36.0 theorems (`12` `TracialAlg` / coset superselection + `6` 3-matrix BMN $SU(2)/SU(3)$ theorems).
-- Non-circular `99,124`-state $SU(2)$ 3-matrix exact diagonalization (`1.31e-15` free Molien series match at `T = 0.50`), certified `closed_deg8 + kappa_lmi` BMN KMS SDP separating $SU(2)$ (`H_min = -9.383`) from $SU(3)$ (`-43.530`), and emergent $SU(3)$ short-range thermal entropic attraction (`dF_W = -1.50` at `r = 2.0`).
+[LaTeX source](paper3_ncqg.tex) · [Bibliography](references_ncqg.bib)
 
-## Build
+## Initial manuscript and research code
+
+- [Preserved initial manuscript](su3_thermal_kms_bootstrap.pdf) and [LaTeX source](su3_thermal_kms_bootstrap.tex)
+- [Three-matrix algebra, diagonalization and moment code](../exploratory/bmn_3mat_kms_bootstrap/) and [Lean 4 certificate](../exploratory/bmn_3mat_kms_bootstrap/bmn3_su2_su3_theorems.lean)
+- [Four-matrix Mini-IKKT extension](../exploratory/mini_ikkt_4d_bootstrap/)
+- [Archived numerical outputs](../exploratory/ncqg_papers_p2_p3_v2_staging/evidence_sources/) at revision `26d29d13d580c2a014bf83c50076253320c75c74`
+
+## Build the review edition
+
+From this directory, run
 
 ```bash
-cd paper3_su3_kms
-pdflatex -interaction=nonstopmode su3_thermal_kms_bootstrap.tex
-pdflatex -interaction=nonstopmode su3_thermal_kms_bootstrap.tex
+pdflatex paper3_ncqg
+bibtex paper3_ncqg
+pdflatex paper3_ncqg
+pdflatex paper3_ncqg
 ```

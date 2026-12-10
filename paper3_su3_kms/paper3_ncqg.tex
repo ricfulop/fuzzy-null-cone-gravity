@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,graphicx,booktabs}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{xurl}
+\usepackage[hidelinks,pdftitle={Thermal Equilibrium in Finite Matrix Quantum Mechanics},pdfauthor={Ric Fulop}]{hyperref}
+\raggedbottom
+\allowdisplaybreaks
+\DeclareMathOperator{\Tr}{Tr}
+\NewDocumentCommand{\archive}{O{blob} m o}{%
+ \href{https://github.com/ricfulop/fuzzy-null-cone-gravity/#1/26d29d13d580c2a014bf83c50076253320c75c74/#2}{%
+  \IfNoValueTF{#3}{\nolinkurl{#2}}{#3}}}
+\title{Thermal Equilibrium in Finite Matrix Quantum Mechanics:\\
+Singlet Constraints and Fuzzy-Sphere Crossovers}
+\author{Ric Fulop\\Center for Bits and Atoms, Massachusetts Institute of Technology}
+\date{Null-Cone Quantum Gravity III \quad $\cdot$ \quad December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Can thermal energies be bounded without enumerating the spectrum? Even at small matrix size, quantum excitations span an infinite Hilbert space. We use finite-$N$ Cayley--Hamilton identities, the Gauss singlet constraints, and the Kubo--Martin--Schwinger (KMS) operator inequality to restrict thermal moments of three bosonic matrices. A 99,124-state $SU(2)$ singlet diagonalization reproduces the free mean energy to relative error $1.31\times10^{-15}$ at $T=0.50$ and calibrates the interacting relaxation. The free $SU(3)$ reference distinguishes the gauge-singlet sector from the ungauged trace and an overconstrained $SO(24)$ sector. In a mass and cubic deformation, $SU(2)$ diagonalization resolves a fuzzy-sphere crossover, and finite-size moment constraints give distinct numerical energy floors for $SU(2)$ and $SU(3)$. These results concern dimensionless thermal observables in matrix quantum mechanics.
+\end{abstract}
+
+\section{Finite matrix size and the singlet sector}
+Take three traceless Hermitian $N\times N$ matrices $X_i$ and their canonical momenta $P_i$. The gauge group acts by simultaneous conjugation. Physical wavefunctions obey $G^a\lvert\psi\rangle=0$ for every Gauss generator $G^a$. A density matrix that commutes with the gauge group can still populate charged multiplets. We project the thermal trace onto the singlet space before weighting states by their energy.
+
+The matrix size supplies independent algebraic constraints. For a traceless $3\times3$ matrix $M$, Cayley--Hamilton gives
+\[
+ M^3-\tfrac12\Tr(M^2)M-\tfrac13\Tr(M^3)\mathbf{1}_3=0.
+\]
+Polarization gives mixed-matrix identities. Multiplying by matrix words and tracing yields linear relations among moments. We apply these identities to commuting symbols, then Wick order with coordinates to the left of momenta. Products of the resulting operators include canonical commutator contractions. In the same algebra, singlet annihilation gives $\omega_\beta(WG^a)=\omega_\beta(G^aW)=0$ with color indices contracted as needed, including the constraint from the quadratic Gauss Casimir.
+
+Our Hamiltonian is
+\begin{equation}
+ H=\tfrac12\sum_i\Tr P_i^2+\tfrac{\mu^2}{2}R^2+
+          \tfrac{g^2}{4}Y_4+\alpha M_3,
+ \label{eq:ham}
+\end{equation}
+where $R^2=\sum_i\Tr X_i^2$, $Y_4=-\sum_{ij}\Tr[X_i,X_j]^2$ and
+$M_3=i\sum_{ijk}\epsilon_{ijk}\Tr(X_iX_jX_k)$. The free control uses $(\mu,g,\alpha)=(1,0,0)$ and pure Yang--Mills uses $(0,1,0)$. The bosonic Berenstein--Maldacena--Nastase (BMN) deformation~\cite{BMN} has $\mu=g=1$ and variable $\alpha$. Temperature and energy are dimensionless, with Boltzmann's constant set to one.
+
+\section{Thermal moment inequalities}
+Let $\beta=1/T$ and $\omega_\beta(O)=\Tr_{\mathrm{sing}}(e^{-\beta H}O)/Z$, with $Z=\Tr_{\mathrm{sing}}(e^{-\beta H})$. For operators on the singlet space for which the traces exist, cyclicity gives the thermal ordering relation
+\begin{equation}
+ \omega_\beta(UV)=\omega_\beta\!\left(Ve^{-\beta H}Ue^{\beta H}\right).
+ \label{eq:kms}
+\end{equation}
+In the spectral sum for $\omega_\beta(O^\dagger O)$ a transition $n\to m$ carries the weight $e^{-\beta E_n}$. Reversing the operator order replaces this weight by $e^{-\beta E_m}$.
+
+To constrain the retained operators $O_i$ using Eq.~\eqref{eq:kms}, define two moment matrices and a commutator matrix,
+\[
+ A_{ij}=\omega_\beta(O_i^\dagger O_j),\quad
+ B_{ij}=\omega_\beta(O_jO_i^\dagger),\quad
+ C_{ij}=\omega_\beta(O_i^\dagger[H,O_j]).
+\]
+Both $A$ and $B$ are positive semidefinite. Stationarity gives $\omega_\beta([H,W])=0$ for each retained test operator $W$. The operator form of the KMS inequality on the positive definite domain is~\cite{Cho}
+\begin{equation}
+ -A^{1/2}\log(A^{-1/2}BA^{-1/2})A^{1/2}\preceq\beta C.
+ \label{eq:opkms}
+\end{equation}
+The order $\preceq$ means that the difference is positive semidefinite. The cone uses the closure at singular blocks.
+
+We use eight-point Gauss--Radau quadrature with endpoint $t_1=0$ to upper-bound the logarithm, giving a lower approximation to the left-hand side of Eq.~\eqref{eq:opkms}. Its semidefinite form introduces auxiliary Hermitian matrices $Z_r$ with
+\begin{equation}
+ \begin{pmatrix}
+ Z_r & A \\
+ A & (1-t_r)A+t_r B
+ \end{pmatrix}\succeq 0\quad(r>1),\qquad
+ w_1(A-B)+\sum_{r>1}\frac{w_r}{t_r}(Z_r-A)\preceq\beta C,
+ \label{eq:radau}
+\end{equation}
+where $t_r$ and $w_r$ are quadrature nodes and positive weights. We optimize the linear functional $\omega_\beta(H)$ in both directions subject to Eq.~\eqref{eq:radau}, moment positivity and the finite-$N$ identities. The degree of the relaxation is the highest retained moment degree. Finite moment degree and numerical solver error limit the interpretation of the reported endpoints even when the solver returns optimal.
+
+\section{Independent singlet calibration}
+The $SU(2)$ diagonalization uses 99,124 orthonormal singlets up to oscillator cutoff 32 and spatial angular momentum $J\leq18$. Its largest reported Gram error is $2.99\times10^{-14}$. A separate $J=0$ calculation extends to cutoff 52 for low-lying levels.
+
+For three free matrices the exact singlet partition function is
+\[
+ Z(q)=q^{9/2}\frac{1+q^3}{(1-q^2)^6},
+ \qquad q=e^{-1/T}.
+\]
+The denominator counts the six quadratic invariants and the numerator accounts for the cubic invariant. The relative mean-energy discrepancy against this reference is $1.31\times10^{-15}$ at $T=0.50$, $1.91\times10^{-7}$ at $T=1.00$ and $1.59\times10^{-3}$ at $T=2.00$. The increase reflects the weight of excitations beyond the oscillator cutoff. This free comparison calibrates the finite trace at the tested temperatures.
+
+For pure Yang--Mills, the scalar calculation gives $E_0=5.18674185$ with virial residual $9.15\times10^{-14}$. The cutoff-32 thermal trace gives mean energies $5.2984$, $6.5704$ and $10.5730$ at $T=0.50$, $1.00$ and $2.00$, respectively. The computed degree-eight intervals contain all three values (Fig.~\ref{fig:coset}b). The interacting trace has its own cutoff error.
+
+\section{Free gauge-sector controls and interacting bounds}
+At $T=1$, Weyl--Haar averaging of the free $SU(3)$ oscillator character gives the gauge-singlet energy $16.5209$. Admitting adjoint states changes the trace, and the ungauged program returns about $25.9675$. Forcing invariance under $SO(24)$ rotations of all 24 coordinates removes gauge singlets such as $\Tr X_1^3$, since $-\mathbf{1}_{24}$ is in $SO(24)$. The overconstrained program returns an upper endpoint of $15.7563$, below the singlet reference. Both numerical comparisons have inaccurate solver status.
+
+Keeping the Gauss Casimir and a quadratic operator basis gives the free $SU(3)$ upper estimate $528.79$ in the scaled program. Adding finite-$N$ trace identities, linear Gauss constraints and mixed-flavor KMS blocks through degree eight gives $[12.0000,62.6959]$, which contains the singlet reference. The upper endpoints have inaccurate solver status. In the six free feasibility checks, the largest equality residual on independently evaluated moments was $9.78\times10^{-13}$.
+
+For pure $SU(3)$ Yang--Mills at $T=1$, raising the degree from six to eight moves the interval from $[0.4646,1292.13]$ to $[1.6486,100.94]$. The upper endpoint falls by a factor of 12.8. Both degree-eight endpoints returned optimal-inaccurate. An independent interacting $SU(3)$ spectrum and certified numerical error bounds remain open.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=.66\linewidth,trim=0 0 445bp 0,clip]{figs/fig3_3mat_coset_and_pure_ym.pdf}\par\medskip
+\includegraphics[width=.71\linewidth,trim=413bp 0 0 0,clip]{figs/fig3_3mat_coset_and_pure_ym.pdf}
+\caption{Free-sector controls and interacting energy intervals. (a) At $T=1$, the ungauged and overconstrained programs miss the exact gauge-singlet reference. (b) The degree-eight $SU(2)$ Yang--Mills intervals contain the finite-basis diagonalization energies. The $SU(3)$ estimates tighten as the moment degree increases. Energy, temperature and specific heat are in model units.}
+\label{fig:coset}
+\end{figure}
+
+\section{Fuzzy-sphere crossover and finite-size separation}
+For $X_i=aJ_i$ with $[J_i,J_j]=i\epsilon_{ijk}J_k$ in the irreducible spin-$(N-1)/2$ representation,
+\[
+ (R^2,Y_4,M_3)=C_N(a^2,2a^4,-a^3),
+ \qquad C_N=\frac{N(N^2-1)}4 .
+\]
+The cubic in Eq.~\eqref{eq:ham} favors this orientation for $a,\alpha>0$. For $a\ne0$, the ratio $M_3^4/Y_4^3=C_N/8$ is $3/16$ at $N=2$ and $3/4$ at $N=3$. The first value saturates the sharp $SU(2)$ inequality. The spin-one witness exceeds that bound fourfold and shows that any universal $SU(3)$ coefficient must be at least $3/4$.
+
+With $m=\omega_\beta(M_3)$ and $y=\omega_\beta(Y_4)$, the program imposes $m^4\leq\kappa_N y^3$ using two positive semidefinite blocks,
+\[
+ \begin{pmatrix}u&m\\m&y\end{pmatrix}\succeq0,
+ \qquad
+ \begin{pmatrix}\kappa_N&u\\u&y\end{pmatrix}\succeq0 .
+\]
+Eliminating $u$ gives the moment inequality. A pointwise bound on the coordinate observables implies the moment version by concavity of $y^{3/4}$. For $SU(3)$ the relaxation uses the witness coefficient $\kappa_3=3/4$. The reported $SU(3)$ floor is conditional on the imposed moment constraint.
+
+At $T=0.25$, the $SU(2)$ diagonalization resolves a rapid crossover near $\alpha\simeq1.6$ (Fig.~\ref{fig:bmn}a). Between $\alpha=0$ and $2$, the mean $M_3$ changes from zero to $-26.8009$ and the mean squared radius rises from $2.6100$ to $11.3318$. At $\alpha=2$, heating from $T=0.25$ to $2$ reduces $-\omega_\beta(M_3)$ to $23.5153$. At the hot endpoint, changing the oscillator cutoff from 28 to 32 changes the energy by $5.52\times10^{-3}$ and the cubic moment by $1.40\times10^{-3}$ in relative terms. The order parameter remains appreciable. These are equilibrium changes at finite matrix size.
+
+At $T=1$ and $\alpha=2$, the degree-eight program with the size-dependent constraint gives $H_{\min}=-9.3826$ for $SU(2)$ and $-43.5304$ for $SU(3)$, with optimal solver status (Fig.~\ref{fig:bmn-intervals}). These are numerical minima of the relaxed energy objectives. The $SU(3)$ upper endpoint for $\omega_\beta(M_3)$ remains near zero, so the relaxation leaves the $SU(3)$ crossover unresolved.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=.56\linewidth,trim=0 0 698.8bp 0,clip]{figs/fig4_bmn_fuzzy_nucleation_melting.pdf}\par\medskip
+\includegraphics[width=.56\linewidth,trim=332bp 0 372.8bp 0,clip]{figs/fig4_bmn_fuzzy_nucleation_melting.pdf}
+\caption{Fuzzy-sphere diagnostics for the bosonic deformation. (a) $SU(2)$ diagonalization tracks the cubic order parameter as the coupling and temperature vary. (b) The spin-one $SU(3)$ witness exceeds the sharp $SU(2)$ bound. The dashed curve shows the coefficient imposed in the $SU(3)$ program.}
+\label{fig:bmn}
+\end{figure}
+
+\clearpage
+\begin{figure}[!t]
+\centering
+\includegraphics[width=.70\linewidth,trim=658bp 0 0 0,clip]{figs/fig4_bmn_fuzzy_nucleation_melting.pdf}
+\caption{Degree-eight numerical energy intervals for the bosonic deformation and independent $SU(2)$ diagonalization. Intervals are solver estimates at the three sampled temperatures.}
+\label{fig:bmn-intervals}
+\end{figure}
+
+\section{Conclusion}
+The free spectrum tests the gauge projection, and interacting $SU(2)$ diagonalization tests the finite-degree energy intervals and resolves a thermal crossover. A spin-one witness and the numerical energy floors distinguish the two matrix sizes. Applying this finite-matrix thermal method to four-dimensional spacetime requires a controlled large-$N$ limit, a scale prescription and a map from matrix moments to spacetime observables.
+
+The preserved initial manuscript (\path{su3_thermal_kms_bootstrap.pdf}) records the exploratory Born--Oppenheimer two-block free-energy calculation with a $10^{-14}$ Hessian eigenvalue floor, designated for the companion Technical Supplementary (\path{supplement/ncqg_technical_supplementary.pdf}).
+
+\clearpage
+\appendix
+\section{Data availability and formal verification}
+The archive uses origin/main revision
+\mbox{\path{26d29d13d580c2a014bf83c50076253320c75c74}}.
+
+The vector panels are in \archive[tree]{paper3_su3_kms/figs/}. The \archive{paper3_su3_kms/su3_thermal_kms_bootstrap.pdf}[initial manuscript] is in the same paper directory.
+The archived \archive{exploratory/ncqg_papers_p2_p3_v2_staging/evidence_sources/results_su2_3mat_ed.json}[diagonalization data] and \archive{exploratory/ncqg_papers_p2_p3_v2_staging/evidence_sources/results_3mat_bmn_kms.json}[conic solver results] are JSON files. The corresponding code is in \archive[tree]{exploratory/bmn_3mat_kms_bootstrap/}.
+
+The archived \archive{exploratory/bmn_3mat_kms_bootstrap/bmn3_su2_su3_theorems.lean}[Lean certificate] checks polynomial relations and inequalities in the encoded $SU(2)$ singular-value variables, explicit $SU(3)$ witnesses, instances of a degree-six trace identity and vanishing under the stated parity hypotheses. Its theorem signatures give the precise domains. Numerical solver error, oscillator truncation and large-$N$ behavior lie outside these certificates.
+
+From \path{paper3_su3_kms/}, build this edition with
+\begin{verbatim}
+pdflatex paper3_ncqg
+bibtex paper3_ncqg
+pdflatex paper3_ncqg
+pdflatex paper3_ncqg
+\end{verbatim}
+The build typesets the reported results from \path{paper3_ncqg.tex}, \path{references_ncqg.bib} and the vector PDFs under \path{figs/}.
+
+\bibliographystyle{unsrt}
+\bibliography{references_ncqg}
+\end{document}
