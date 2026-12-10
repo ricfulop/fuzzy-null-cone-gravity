@@ -1,0 +1,370 @@
+{
+  "audit_forbidden_ancestor_exit_codes": {
+    "1f63a926": 1,
+    "417c8bef": 1,
+    "a0a5f688": 1,
+    "c3c4dca4": 1
+  },
+  "audit_forbidden_ancestors_absent": true,
+  "audit_head": "15a9bc50e9b99a0985018c6c05cd591c77c3a60f",
+  "clone_at_merged_main": true,
+  "commands": [
+    {
+      "cmd": "git fetch -q origin main",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "fetch origin main"
+    },
+    {
+      "cmd": "git rev-parse origin/main",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "rev-parse origin/main"
+    },
+    {
+      "cmd": "git rev-parse 731667c77a853149b5156509b66de45c74ccb138:exploratory/wave49_cinf_eikonal_3pm_bridge",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "lane tree at merged main"
+    },
+    {
+      "cmd": "git rev-parse 81de0468d4f10f353077a0cc07da18413bb910df:exploratory/wave49_cinf_eikonal_3pm_bridge",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "lane tree at lane harvest commit"
+    },
+    {
+      "cmd": "git rev-parse HEAD:exploratory/wave49_cinf_eikonal_3pm_bridge",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "lane tree at audit HEAD"
+    },
+    {
+      "cmd": "git rev-parse 8e8ddab69724386b5d88b5dae851f116958b535f^",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "Task-0 freeze parent"
+    },
+    {
+      "cmd": "git rev-parse 8e8ddab69724386b5d88b5dae851f116958b535f:exploratory/wave49_cinf_eikonal_3pm_bridge/design_gate.json",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "Task-0 blob design_gate.json"
+    },
+    {
+      "cmd": "git rev-parse 81de0468d4f10f353077a0cc07da18413bb910df:exploratory/wave49_cinf_eikonal_3pm_bridge/design_gate.json",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "Task-0 blob design_gate.json"
+    },
+    {
+      "cmd": "git rev-parse 731667c77a853149b5156509b66de45c74ccb138:exploratory/wave49_cinf_eikonal_3pm_bridge/design_gate.json",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "Task-0 blob design_gate.json"
+    },
+    {
+      "cmd": "git rev-parse 8e8ddab69724386b5d88b5dae851f116958b535f:exploratory/wave49_cinf_eikonal_3pm_bridge/verdict.py",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "Task-0 blob verdict.py"
+    },
+    {
+      "cmd": "git rev-parse 81de0468d4f10f353077a0cc07da18413bb910df:exploratory/wave49_cinf_eikonal_3pm_bridge/verdict.py",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "Task-0 blob verdict.py"
+    },
+    {
+      "cmd": "git rev-parse 731667c77a853149b5156509b66de45c74ccb138:exploratory/wave49_cinf_eikonal_3pm_bridge/verdict.py",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "Task-0 blob verdict.py"
+    },
+    {
+      "cmd": "git rev-parse 8e8ddab69724386b5d88b5dae851f116958b535f:exploratory/wave49_cinf_eikonal_3pm_bridge/tests/test_gate.py",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "Task-0 blob tests/test_gate.py"
+    },
+    {
+      "cmd": "git rev-parse 81de0468d4f10f353077a0cc07da18413bb910df:exploratory/wave49_cinf_eikonal_3pm_bridge/tests/test_gate.py",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "Task-0 blob tests/test_gate.py"
+    },
+    {
+      "cmd": "git rev-parse 731667c77a853149b5156509b66de45c74ccb138:exploratory/wave49_cinf_eikonal_3pm_bridge/tests/test_gate.py",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "Task-0 blob tests/test_gate.py"
+    },
+    {
+      "cmd": "git merge-base --is-ancestor c3c4dca468a3024c2850e16d0cb2809dc2bc34e9 81de0468d4f10f353077a0cc07da18413bb910df",
+      "cwd": "<worktree>",
+      "exit": 1,
+      "label": "forbidden-ancestor test (W49)"
+    },
+    {
+      "cmd": "git merge-base --is-ancestor c3c4dca468a3024c2850e16d0cb2809dc2bc34e9 731667c77a853149b5156509b66de45c74ccb138",
+      "cwd": "<worktree>",
+      "exit": 1,
+      "label": "forbidden-ancestor test (W49)"
+    },
+    {
+      "cmd": "git merge-base --is-ancestor a0a5f688fbb2e7f5059e872d5cf42876024236f8 81de0468d4f10f353077a0cc07da18413bb910df",
+      "cwd": "<worktree>",
+      "exit": 1,
+      "label": "forbidden-ancestor test (W49)"
+    },
+    {
+      "cmd": "git merge-base --is-ancestor a0a5f688fbb2e7f5059e872d5cf42876024236f8 731667c77a853149b5156509b66de45c74ccb138",
+      "cwd": "<worktree>",
+      "exit": 1,
+      "label": "forbidden-ancestor test (W49)"
+    },
+    {
+      "cmd": "git merge-base --is-ancestor 417c8bef2b3726c30a28f50eb7ae417347029945 81de0468d4f10f353077a0cc07da18413bb910df",
+      "cwd": "<worktree>",
+      "exit": 1,
+      "label": "forbidden-ancestor test (W49)"
+    },
+    {
+      "cmd": "git merge-base --is-ancestor 417c8bef2b3726c30a28f50eb7ae417347029945 731667c77a853149b5156509b66de45c74ccb138",
+      "cwd": "<worktree>",
+      "exit": 1,
+      "label": "forbidden-ancestor test (W49)"
+    },
+    {
+      "cmd": "git merge-base --is-ancestor 1f63a926e7cb3d70c21635b74ee96f8847aefbf9 81de0468d4f10f353077a0cc07da18413bb910df",
+      "cwd": "<worktree>",
+      "exit": 1,
+      "label": "forbidden-ancestor test (W49)"
+    },
+    {
+      "cmd": "git merge-base --is-ancestor 1f63a926e7cb3d70c21635b74ee96f8847aefbf9 731667c77a853149b5156509b66de45c74ccb138",
+      "cwd": "<worktree>",
+      "exit": 1,
+      "label": "forbidden-ancestor test (W49)"
+    },
+    {
+      "cmd": "git rev-parse HEAD",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "audit HEAD"
+    },
+    {
+      "cmd": "git merge-base --is-ancestor c3c4dca468a3024c2850e16d0cb2809dc2bc34e9 HEAD",
+      "cwd": "<worktree>",
+      "exit": 1,
+      "label": "forbidden-ancestor test (audit HEAD)"
+    },
+    {
+      "cmd": "git merge-base --is-ancestor a0a5f688fbb2e7f5059e872d5cf42876024236f8 HEAD",
+      "cwd": "<worktree>",
+      "exit": 1,
+      "label": "forbidden-ancestor test (audit HEAD)"
+    },
+    {
+      "cmd": "git merge-base --is-ancestor 417c8bef2b3726c30a28f50eb7ae417347029945 HEAD",
+      "cwd": "<worktree>",
+      "exit": 1,
+      "label": "forbidden-ancestor test (audit HEAD)"
+    },
+    {
+      "cmd": "git merge-base --is-ancestor 1f63a926e7cb3d70c21635b74ee96f8847aefbf9 HEAD",
+      "cwd": "<worktree>",
+      "exit": 1,
+      "label": "forbidden-ancestor test (audit HEAD)"
+    },
+    {
+      "cmd": "git merge-base --is-ancestor 731667c77a853149b5156509b66de45c74ccb138 HEAD",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "merged main ancestor of audit HEAD"
+    },
+    {
+      "cmd": "git ls-tree -r --name-only 731667c77a853149b5156509b66de45c74ccb138:exploratory/wave49_cinf_eikonal_3pm_bridge",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "list lane files"
+    },
+    {
+      "cmd": "git ls-tree -r 731667c77a853149b5156509b66de45c74ccb138:exploratory/wave49_cinf_eikonal_3pm_bridge",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "list tree exploratory/wave49_cinf_eikonal_3pm_bridge"
+    },
+    {
+      "cmd": "git ls-tree -r 731667c77a853149b5156509b66de45c74ccb138:artifacts/wave49-cinf-eikonal-3pm-bridge-2026-12-09",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "list tree artifacts/wave49-cinf-eikonal-3pm-bridge-2026-12-09"
+    },
+    {
+      "cmd": "git clone -q --no-hardlinks <worktree> <scratch>/w49_clone",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "fresh clone"
+    },
+    {
+      "cmd": "git -C <scratch>/w49_clone checkout -q 731667c77a853149b5156509b66de45c74ccb138",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "checkout merged main in clone"
+    },
+    {
+      "cmd": "git rev-parse HEAD",
+      "cwd": "<scratch>/w49_clone",
+      "exit": 0,
+      "label": "clone HEAD"
+    },
+    {
+      "cmd": "git rev-parse HEAD:exploratory/wave49_cinf_eikonal_3pm_bridge",
+      "cwd": "<scratch>/w49_clone",
+      "exit": 0,
+      "label": "clone lane tree"
+    },
+    {
+      "cmd": "nice -n 10 exploratory/wave47_fermionscat_r2_clean_sm48_w261r2/local.sh -I -c import numpy, scipy, mpmath, sympy, flint, pytest, matplotlib, PIL, sys; print(sys.version_info[:2], numpy.__version__, scipy.__version__, flint.__version__)",
+      "cwd": "<scratch>/w49_clone",
+      "exit": 0,
+      "label": "toolchain probe"
+    },
+    {
+      "cmd": "~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean --version",
+      "cwd": "<worktree>",
+      "exit": 0,
+      "label": "lean version"
+    },
+    {
+      "cmd": "nice -n 10 exploratory/wave47_fermionscat_r2_clean_sm48_w261r2/local.sh -I -W error exploratory/wave49_cinf_eikonal_3pm_bridge/reproduce.py --check",
+      "cwd": "<scratch>/w49_clone",
+      "exit": 0,
+      "label": "reproduce --check (exploratory)"
+    },
+    {
+      "cmd": "nice -n 10 exploratory/wave47_fermionscat_r2_clean_sm48_w261r2/local.sh -I -W error artifacts/wave49-cinf-eikonal-3pm-bridge-2026-12-09/reproduce.py --check",
+      "cwd": "<scratch>/w49_clone",
+      "exit": 0,
+      "label": "reproduce --check (artifacts)"
+    },
+    {
+      "cmd": "nice -n 10 exploratory/wave47_fermionscat_r2_clean_sm48_w261r2/local.sh -I -W error -m pytest -q -p no:cacheprovider exploratory/wave49_cinf_eikonal_3pm_bridge/tests",
+      "cwd": "<scratch>/w49_clone",
+      "exit": 0,
+      "label": "pytest (W49 tests)"
+    },
+    {
+      "cmd": "nice -n 10 exploratory/wave47_fermionscat_r2_clean_sm48_w261r2/local.sh -I -W error exploratory/wave49_cinf_eikonal_3pm_bridge/lean_check.py",
+      "cwd": "<scratch>/w49_clone",
+      "exit": 0,
+      "label": "lean_check.py"
+    },
+    {
+      "cmd": "nice -n 10 ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean -j1 <scratch>/Wave49Axioms.lean",
+      "cwd": "<scratch>",
+      "exit": 0,
+      "label": "independent #print axioms"
+    }
+  ],
+  "committed_verdict_json_label": "UNIFIED_EIKONAL_CINF_3PM_VERIFIED",
+  "independent_axioms": {
+    "annihilationSignedCycle": [],
+    "annihilationTrace": [],
+    "contractionDenomBound": [],
+    "contractionExcessNonpos": [
+      "propext",
+      "Quot.sound"
+    ],
+    "deflection3PMCubicCoeff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "dhrvUltraRelativisticSum": [],
+    "highSpinLanger": [],
+    "nf48SpeciesTrace": [],
+    "pmCouplingExponents": [],
+    "schwarzschild3PMRatios": [],
+    "sm48SpeciesTrace": [],
+    "sparkSweepFloor": [],
+    "supportGeometry": [],
+    "thresholdVanishingStep": []
+  },
+  "independent_axioms_standard": true,
+  "integrity_entries_checked": 46,
+  "integrity_failures": [],
+  "integrity_manifest_ok": true,
+  "integrity_unlisted_lane_files": [],
+  "isolated_child_processes": true,
+  "isolation_mode": "python -I -B children via the pinned local.sh inside a fresh --no-hardlinks clone at the merged commit; this process reads W49 bytes and git objects but never imports a W49 module",
+  "lane_file_count": 36,
+  "lane_tree": "8d701b385150a13fda31cb4ae7a22f3ecc5b5b74",
+  "lane_tree_at_lane_commit": "8d701b385150a13fda31cb4ae7a22f3ecc5b5b74",
+  "lane_tree_unchanged_at_audit_head": true,
+  "lean_axioms_checked": false,
+  "lean_check_exit": 0,
+  "lean_mutations_killed": 14,
+  "lean_ok": true,
+  "lean_theorems": 14,
+  "lean_theorems_direct_count": 14,
+  "merged_is_ancestor_of_audit_head": true,
+  "merged_tree_equals_lane_tree": true,
+  "mirror_file_count": 36,
+  "mirror_identical": true,
+  "notes": [
+    "W49 lean_check.py never runs #print axioms; it only rejects the keyword 'axiom' by regex. The independent_axioms record is this audit's own #print axioms run on a scratch copy."
+  ],
+  "origin_main_sha": "731667c77a853149b5156509b66de45c74ccb138",
+  "pytest_ok": true,
+  "pytest_passed": 22,
+  "pytest_summary": "22 passed",
+  "replay_environment_ok": true,
+  "reproduce_check_ok": true,
+  "reproduce_label": "UNIFIED_EIKONAL_CINF_3PM_VERIFIED",
+  "reproduce_mirror_supported": true,
+  "reproduce_runs": {
+    "artifacts/wave49-cinf-eikonal-3pm-bridge-2026-12-09": {
+      "exit": 0,
+      "label": "UNIFIED_EIKONAL_CINF_3PM_VERIFIED",
+      "stderr_tail": ""
+    },
+    "exploratory/wave49_cinf_eikonal_3pm_bridge": {
+      "exit": 0,
+      "label": "UNIFIED_EIKONAL_CINF_3PM_VERIFIED",
+      "stderr_tail": ""
+    }
+  },
+  "task0_blobs": {
+    "design_gate.json": {
+      "731667c7": "eb574bb60d24210e34aad5d87353157a378dc690",
+      "81de0468": "eb574bb60d24210e34aad5d87353157a378dc690",
+      "8e8ddab6": "eb574bb60d24210e34aad5d87353157a378dc690"
+    },
+    "tests/test_gate.py": {
+      "731667c7": "061a63226627447bfc36f2b23310c8f640c24b79",
+      "81de0468": "061a63226627447bfc36f2b23310c8f640c24b79",
+      "8e8ddab6": "061a63226627447bfc36f2b23310c8f640c24b79"
+    },
+    "verdict.py": {
+      "731667c7": "91e48d11e887c981623f28feb2d9e22b27fccccd",
+      "81de0468": "91e48d11e887c981623f28feb2d9e22b27fccccd",
+      "8e8ddab6": "91e48d11e887c981623f28feb2d9e22b27fccccd"
+    }
+  },
+  "task0_bytes_identical": true,
+  "task0_freeze_parent": "9a33928b676bd7ec4837b9d476d052d52b399371",
+  "task0_freeze_parent_is_baseline": true,
+  "toolchain_probe": "(3, 12) 2.5.5 1.18.1 0.9.0",
+  "w49_forbidden_ancestor_exit_codes": {
+    "1f63a926_vs_731667c7": 1,
+    "1f63a926_vs_81de0468": 1,
+    "417c8bef_vs_731667c7": 1,
+    "417c8bef_vs_81de0468": 1,
+    "a0a5f688_vs_731667c7": 1,
+    "a0a5f688_vs_81de0468": 1,
+    "c3c4dca4_vs_731667c7": 1,
+    "c3c4dca4_vs_81de0468": 1
+  },
+  "w49_forbidden_ancestors_absent": true
+}

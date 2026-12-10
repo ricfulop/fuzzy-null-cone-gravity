@@ -1,0 +1,232 @@
+{
+ "F0": "UNIFIED_EIKONAL_CINF_3PM_VERIFIED",
+ "F0_matches_committed": true,
+ "F1": "UNIFIED_EIKONAL_CINF_3PM_VERIFIED",
+ "F123": "UNIFIED_EIKONAL_CINF_3PM_VERIFIED",
+ "F2": "UNIFIED_EIKONAL_CINF_3PM_VERIFIED",
+ "F3": "UNIFIED_EIKONAL_CINF_3PM_VERIFIED",
+ "child_isolated": true,
+ "failed": {
+  "F0": [],
+  "F1": [],
+  "F123": [],
+  "F2": [],
+  "F3": []
+ },
+ "flags": {
+  "F0": {
+   "e1_cinf_kernel": true,
+   "e1_linear_pw_positivity": true,
+   "e1_live_amd01_and_species": true,
+   "e1_weyl_crossing_regge": true,
+   "e2_c1_boundaries": true,
+   "e2_causal_delay_heavy_rungs": true,
+   "e2_causal_delay_sub_ceiling": true,
+   "e2_contraction": true,
+   "e2_grid": true,
+   "e2_mixed_curvature_negative_control": true,
+   "e2_pm_matching": true,
+   "e2_quadrature": true,
+   "e2_spin_overlap": true
+  },
+  "F1": {
+   "e1_cinf_kernel": true,
+   "e1_linear_pw_positivity": true,
+   "e1_live_amd01_and_species": true,
+   "e1_weyl_crossing_regge": true,
+   "e2_c1_boundaries": true,
+   "e2_causal_delay_heavy_rungs": true,
+   "e2_causal_delay_sub_ceiling": true,
+   "e2_contraction": true,
+   "e2_grid": true,
+   "e2_mixed_curvature_negative_control": true,
+   "e2_pm_matching": true,
+   "e2_quadrature": true,
+   "e2_spin_overlap": true
+  },
+  "F123": {
+   "e1_cinf_kernel": true,
+   "e1_linear_pw_positivity": true,
+   "e1_live_amd01_and_species": true,
+   "e1_weyl_crossing_regge": true,
+   "e2_c1_boundaries": true,
+   "e2_causal_delay_heavy_rungs": true,
+   "e2_causal_delay_sub_ceiling": true,
+   "e2_contraction": true,
+   "e2_grid": true,
+   "e2_mixed_curvature_negative_control": true,
+   "e2_pm_matching": true,
+   "e2_quadrature": true,
+   "e2_spin_overlap": true
+  },
+  "F2": {
+   "e1_cinf_kernel": true,
+   "e1_linear_pw_positivity": true,
+   "e1_live_amd01_and_species": true,
+   "e1_weyl_crossing_regge": true,
+   "e2_c1_boundaries": true,
+   "e2_causal_delay_heavy_rungs": true,
+   "e2_causal_delay_sub_ceiling": true,
+   "e2_contraction": true,
+   "e2_grid": true,
+   "e2_mixed_curvature_negative_control": true,
+   "e2_pm_matching": true,
+   "e2_quadrature": true,
+   "e2_spin_overlap": true
+  },
+  "F3": {
+   "e1_cinf_kernel": true,
+   "e1_linear_pw_positivity": true,
+   "e1_live_amd01_and_species": true,
+   "e1_weyl_crossing_regge": true,
+   "e2_c1_boundaries": true,
+   "e2_causal_delay_heavy_rungs": true,
+   "e2_causal_delay_sub_ceiling": true,
+   "e2_contraction": true,
+   "e2_grid": true,
+   "e2_mixed_curvature_negative_control": true,
+   "e2_pm_matching": true,
+   "e2_quadrature": true,
+   "e2_spin_overlap": true
+  }
+ },
+ "inputs": {
+  "F1_kernel": {
+   "Z_inf": 0.33299536212605957,
+   "a2d_g0_R4": 0.5408789139340098,
+   "a2d_g2_over_g0": 0.3735194206000599,
+   "a2d_g3_over_g0": 0.35773822830306423,
+   "c_R2": 0.0,
+   "c_hh_strict": 0.0,
+   "endpoint_left_val": 3.2246683146381996e-163,
+   "endpoint_right_val": 3.2246683146381996e-163,
+   "hilbert_max_rel_err": 2.1588454927671022e-14,
+   "norm_error": 2.6645352591003757e-15,
+   "residue_factorial_max_rel_err": 2.53524161708417e-61,
+   "taylor_max_scaled_err": 6.109881451314227e-67
+  },
+  "F1_linear_pw": {
+   "alpha_count": 1354,
+   "alpha_max": 100.5,
+   "alpha_min": 0.0001,
+   "entries_checked": 576804,
+   "max_half_two_j": 79,
+   "max_integer_j": 60,
+   "min_eigenvalue_plus_10err": 9.99643793528922e-14,
+   "min_raw_eigenvalue": -1.3275463516047181e-15,
+   "resolved_linear_negatives": 0
+  },
+  "F2_boundary": [
+   {
+    "alpha": 1.0,
+    "one_sided_slope_gap_1st_coarse": 1.1365888010761438e-06,
+    "one_sided_slope_gap_1st_fine": 5.67665259243455e-07,
+    "one_sided_slope_gap_2nd": 1.039228647581325e-08,
+    "phase_gap_scaled": 0.0001238625993461584,
+    "points": 128,
+    "slope_halving_ratio": 0.5003956948005287
+   },
+   {
+    "alpha": 2.5,
+    "one_sided_slope_gap_1st_coarse": 2.091122103071749e-06,
+    "one_sided_slope_gap_1st_fine": 9.56951341393999e-07,
+    "one_sided_slope_gap_2nd": 7.576308200247949e-07,
+    "phase_gap_scaled": 0.000338730878042144,
+    "points": 128,
+    "slope_halving_ratio": 0.5007162878026975
+   },
+   {
+    "alpha": 25.0,
+    "one_sided_slope_gap_1st_coarse": 7.38230938848334e-07,
+    "one_sided_slope_gap_1st_fine": 3.703367258196111e-07,
+    "one_sided_slope_gap_2nd": 2.238356515128972e-08,
+    "phase_gap_scaled": 0.0003982104285952451,
+    "points": 128,
+    "slope_halving_ratio": 0.5016543012913403
+   },
+   {
+    "alpha": 32.0,
+    "one_sided_slope_gap_1st_coarse": 5.735490753274697e-07,
+    "one_sided_slope_gap_1st_fine": 2.8696881064192244e-07,
+    "one_sided_slope_gap_2nd": 2.2362089894136189e-07,
+    "phase_gap_scaled": 0.0003995543108870442,
+    "points": 128,
+    "slope_halving_ratio": 0.5003387207591201
+   }
+  ],
+  "F2_grid_minima": {
+   "heavy_rungs_min_delay_minus_fd_error": 0.0018386044903505366,
+   "min_absorption_scaled": 0.0,
+   "near_horizon": 5755,
+   "size": 531360,
+   "sub_ceiling_min_delay_minus_fd_error": 3.409283471272225e-05
+  },
+  "F2_quadrature_max": 0.0007144438832485657,
+  "F2_tp": {
+   "alpha_max": 1059237.486268207,
+   "alpha_min": 1000.0,
+   "energy_max": 20.000000000000004,
+   "energy_min": 0.6145161834974757,
+   "mass_over_mp": 0.01943270798886,
+   "max_singular_excess_by_mode": [
+    -0.006658795650525219,
+    -0.006655545279592686,
+    -0.006658795650525219,
+    -0.006655545279592686,
+    -0.006657576611218409,
+    -0.006656764018371091,
+    -0.006657982755730241,
+    -0.006656357570339522,
+    -0.006657576383871823,
+    -0.006656763791185908,
+    -0.006657576383871823,
+    -0.006656763791185908,
+    -0.0066555452773136015
+   ],
+   "min_absorption_scaled": 0.0016694480459804129,
+   "min_delay_by_mode": [
+    0.6923998220562372,
+    0.6924013511517036,
+    0.6924007472049287,
+    0.6924021758036935,
+    0.6924008583654528,
+    0.6924011903908557,
+    0.6924002049791471,
+    0.6924009695266545,
+    0.6924003962784542,
+    0.6924007785518691,
+    0.6924003962784542,
+    0.6924007785518691,
+    0.6924011903908541
+   ],
+   "min_delay_minus_fd_error": 0.6923998217947228,
+   "points": 28480,
+   "voronoi_regge_overlap_alpha1000": 4.5690653719801915e-14
+  },
+  "F3_coupled_mode": {
+   "heavy": 0.0018386044903515952,
+   "sub": 3.4092834712736605e-05
+  },
+  "F3_pm": {
+   "theta_3pm_coeff": 1.3333636854250956,
+   "theta_3pm_rel_err": 2.276406882179005e-05
+  }
+ },
+ "isolation": {
+  "child": "local.sh -I -B child.py inside a fresh --no-hardlinks clone at the audited merge",
+  "dont_write_bytecode": true,
+  "isolated_flag": true,
+  "parent_loaded_w49_modules": [],
+  "w49_lane_on_sys_path": false
+ },
+ "mapping_notes": {
+  "boundary": "one_sided_slope_gap_1st_fine = gap at the finest resolved first-order step (largest gap over all levels when none resolves); one_sided_slope_gap_1st_coarse = gap one halving coarser than that step; slope_halving_ratio = worst ratio over consecutive resolved levels (0 when fewer than two resolve, as W49 does for an unresolved coarse gap); one_sided_slope_gap_2nd = worst second-order gap; phase_gap_scaled = max(W49, audit)",
+  "c_hh": "c_hh_strict -> 0.0 because the audit extraction is below c_hh_structural_zero_tol; c_R2 unchanged",
+  "coupled": "F3 merges the audit dense coupled-block W49-definition minima (ws task, 64 impact ratios on 330 interleaved energies) into the coupled entry (last mode) of the sub-ceiling and heavy by-mode minima",
+  "eft": "the audit live scoring reproduces every W49 status and margin (status_matches, margin_max_rel = 0), so the committed eft is kept, with the Lambda_sp_Cinf rung moved to the audit-rebuilt root and its audit scores",
+  "kernel_errors": "each W49 error field takes max(W49 value, audit measurement of the same quantity): norm_error <- rebuild z_inf; hilbert_max_rel_err <- rebuild hilbert; residue_factorial_max_rel_err <- rebuild residues; taylor_max_scaled_err <- the audit's high-precision Cauchy extraction error against the closed forms and the structural identities (the float-storage difference of the committed g2/g0 value is a different quantity, gated by the W50 rebuild tolerance instead)",
+  "kernel_values": "Z_inf, both endpoint values (audit value at the binary64 probe inputs) and the three R^4 couplings take the audit high-precision values; interior_min and moments keep W49 values (no audit counterpart)",
+  "linear_pw": "counts summed, minima taken, alpha ranges unioned, spin caps = min(W49, audit min-over-alpha cap)",
+  "species": "horizon records replaced by the audit independent roots (W49 record keys only)"
+ }
+}

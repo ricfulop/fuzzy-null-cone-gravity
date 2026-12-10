@@ -1,0 +1,778 @@
+{
+ "custody": {
+  "audit_forbidden_ancestors_absent": true,
+  "integrity_manifest_ok": true,
+  "isolated_child_processes": true,
+  "lean_mutations_killed": 14,
+  "lean_ok": true,
+  "lean_theorems": 14,
+  "merged_tree_equals_lane_tree": true,
+  "mirror_identical": true,
+  "origin_main_sha": "731667c77a853149b5156509b66de45c74ccb138",
+  "pytest_ok": true,
+  "pytest_passed": 22,
+  "replay_environment_ok": true,
+  "reproduce_check_ok": true,
+  "reproduce_label": "UNIFIED_EIKONAL_CINF_3PM_VERIFIED",
+  "task0_bytes_identical": true,
+  "task0_freeze_parent_is_baseline": true,
+  "w49_forbidden_ancestors_absent": true
+ },
+ "p1": {
+  "amd01": {
+   "acceptance_ok": true,
+   "bounds_sha_ok": true,
+   "gate_sha_ok": true,
+   "margin_max_rel": 0.0,
+   "status_matches": true
+  },
+  "c_hh_extracted_abs": 4.917564259228322e-78,
+  "dense_pw": {
+   "alpha_count": 1183,
+   "alpha_max": 100.5,
+   "alpha_min": 0.0001,
+   "entries_checked": 503958,
+   "focus_min_count": 123,
+   "max_half_two_j": 79,
+   "max_integer_j": 60,
+   "min_eigenvalue_plus_10err": 9.99643793528922e-14,
+   "resolved_negatives": 0
+  },
+  "rebuild": {
+   "c2": 6.405578523413773e-13,
+   "hilbert": 2.1588454927671022e-14,
+   "residues": 2.535241616555084e-61,
+   "rho_endpoints": 3.986425880946403e-11,
+   "species_root": 1.926581987401727e-06,
+   "taylor": 5.696656668827598e-17,
+   "z_inf": 1.804520327002543e-15
+  },
+  "species_horizon": {
+   "binding_equals_horizon_all": true,
+   "report_all_alpha_phrase": true,
+   "root_1000_over_mp": 0.00430828470419949,
+   "root_1000_resolved": true
+  },
+  "species_signs_ok": true
+ },
+ "p2": {
+  "boundary": [
+   {
+    "alpha": 1.0,
+    "gap1_finest_resolved": 5.67665259243455e-07,
+    "gap1_max_all_levels": 0.002325737840265907,
+    "gap2_max": 1.039228647581325e-08,
+    "phase_gap_scaled": 0.0001238625993461584,
+    "points": 128,
+    "ratio_max_resolved": 0.5003956948005287,
+    "resolved_levels": 13
+   },
+   {
+    "alpha": 2.5,
+    "gap1_finest_resolved": 9.56951341393999e-07,
+    "gap1_max_all_levels": 0.0092623677359535,
+    "gap2_max": 7.576308200247949e-07,
+    "phase_gap_scaled": 0.000338730878042144,
+    "points": 128,
+    "ratio_max_resolved": 0.5007162878026975,
+    "resolved_levels": 14
+   },
+   {
+    "alpha": 25.0,
+    "gap1_finest_resolved": 3.703367258196111e-07,
+    "gap1_max_all_levels": 0.0007551009441811399,
+    "gap2_max": 2.238356515128972e-08,
+    "phase_gap_scaled": 0.0003982104285952451,
+    "points": 128,
+    "ratio_max_resolved": 0.5016543012913403,
+    "resolved_levels": 12
+   },
+   {
+    "alpha": 32.0,
+    "gap1_finest_resolved": 2.8696881064192244e-07,
+    "gap1_max_all_levels": 0.00029703209624485976,
+    "gap2_max": 2.2362089894136189e-07,
+    "phase_gap_scaled": 0.0003995543108870442,
+    "points": 128,
+    "ratio_max_resolved": 0.5003387207591201,
+    "resolved_levels": 11
+   }
+  ],
+  "box": {
+   "anchors_resolved": 212,
+   "im_remainder_scaled_max": 0.6766428743179296,
+   "iteration_imaginary_verified": true,
+   "remainder_vs_2pm_rel_max": 6317845.7047792,
+   "resolution_rel_max": 1.8851759103798484e-06,
+   "w48_anchor_min_delay_iter_sub_plus_err": -516.8752300413579,
+   "w48_anchors_resolved": 2
+  },
+  "dense_e2": {
+   "alpha_max": 1000.0,
+   "alpha_min": 0.0001,
+   "b_over_rs_max": 10.000000000000002,
+   "b_over_rs_min": 1.0,
+   "heavy_min_delay_minus_err": 0.0018386044903505366,
+   "masses_ok": true,
+   "max_singular_excess": 1.7763568394002505e-15,
+   "min_absorption_scaled": 0.0,
+   "points": 489120,
+   "quadrature_checks": 655,
+   "quadrature_errors_max": 8.289591042487388e-07,
+   "sub_min_delay_minus_err": 3.409283471272225e-05
+  },
+  "lit": {
+   "checked": true,
+   "matches_w49": true
+  },
+  "regulator": {
+   "v0_min_delay_minus_err": 3.409283471272225e-05,
+   "v0_rel_max": 0.0,
+   "v0_reproduces_w49": true,
+   "variants": {
+    "flip_2pm": {
+     "min_delay_plus_err": 3.409283466302989e-05,
+     "points": 102400
+    },
+    "ir_mu2_1e-10": {
+     "min_delay_plus_err": 3.161747524941533e-05,
+     "points": 102400
+    },
+    "ir_mu2_1e-4": {
+     "min_delay_plus_err": -0.138833438627357,
+     "points": 102080
+    },
+    "ir_mu2_1e-6": {
+     "min_delay_plus_err": 2.6681013634743095e-05,
+     "points": 102400
+    },
+    "ir_mu2_1e-8": {
+     "min_delay_plus_err": 2.9142273382732196e-05,
+     "points": 102400
+    },
+    "no_2pm": {
+     "min_delay_plus_err": 3.4092834687890425e-05,
+     "points": 102400
+    },
+    "no_3pm": {
+     "min_delay_plus_err": 3.409283471275096e-05,
+     "points": 102400
+    },
+    "nonuniversal": {
+     "min_delay_plus_err": -2.310640502407585,
+     "points": 102400
+    },
+    "reg2pm_c0p25": {
+     "min_delay_plus_err": 3.4092834787284706e-05,
+     "points": 102400
+    },
+    "reg2pm_c4": {
+     "min_delay_plus_err": 3.4092834694099576e-05,
+     "points": 102400
+    },
+    "reg3pm_M2x": {
+     "min_delay_plus_err": 3.409283471275096e-05,
+     "points": 102400
+    },
+    "reg3pm_Mhalf": {
+     "min_delay_plus_err": 3.409283471275096e-05,
+     "points": 102400
+    },
+    "reg3pm_mu10": {
+     "min_delay_plus_err": 3.409283471275096e-05,
+     "points": 102400
+    },
+    "tree_only": {
+     "min_delay_plus_err": 3.4092834687890425e-05,
+     "points": 102400
+    }
+   }
+  },
+  "tp": {
+   "alpha_max": 1059237.486268207,
+   "energy_max": 20.000000000000004,
+   "junction_phase_gap_scaled": 1.3711921978151976e-15,
+   "junction_slope_fd_err": 7.500534261539737e-05,
+   "junction_slope_gap_scaled": 7.50053417120089e-05,
+   "max_singular_excess": -0.0066555452773136015,
+   "min_absorption_scaled": 0.0016694480459804129,
+   "min_delay_minus_err": 0.6923998217947228,
+   "overlap_alpha1000": 4.5690653719801915e-14,
+   "points": 26880,
+   "quadrature_checks": 210,
+   "quadrature_errors_max": 0.0007144438832485657
+  }
+ },
+ "p3": {
+  "coupled": {
+   "points": 105600,
+   "w49_def_min_minus_err": 3.449839518003393e-05,
+   "wigner_smith_min_plus_err": 3.449839518005282e-05
+  },
+  "pm_scope_max_ratio": 0.18956404687149256,
+  "saddle": {
+   "coeff_bJ": 1.3333636854250956,
+   "coeff_be": 2.3333538904457685,
+   "coeff_sin": 2.0000238220721895,
+   "configs": 6
+  }
+ },
+ "repair_sets": {
+  "F0": "UNIFIED_EIKONAL_CINF_3PM_VERIFIED",
+  "F0_matches_committed": true,
+  "F1": "UNIFIED_EIKONAL_CINF_3PM_VERIFIED",
+  "F123": "UNIFIED_EIKONAL_CINF_3PM_VERIFIED",
+  "F2": "UNIFIED_EIKONAL_CINF_3PM_VERIFIED",
+  "F3": "UNIFIED_EIKONAL_CINF_3PM_VERIFIED",
+  "child_isolated": true
+ },
+ "report_numbers": {
+  "checked": 251,
+  "mismatches": [],
+  "unsourced": [
+   {
+    "line": 9,
+    "note": "baseline snapshot archive gzip bytes: not in spark_ledger.json, not in the run log",
+    "printed": "1,788,410"
+   },
+   {
+    "line": 9,
+    "note": "child snapshot archive gzip bytes: not in spark_ledger.json, not in the run log",
+    "printed": "1,788,427"
+   }
+  ]
+ },
+ "spark": {
+  "arch": "aarch64",
+  "host": "spark-0808",
+  "max_workers": 3,
+  "mem_available_kib": 18824828,
+  "omp_threads": 2,
+  "openblas_threads": 2,
+  "paid_usd": 0,
+  "payload_sha_ok": true,
+  "peak_rss_sum_mb": 684.56640625
+ },
+ "static": {
+  "proof_language_hits": [
+   {
+    "file": "report.md",
+    "line": 47,
+    "matched": [
+     "proof",
+     "refuting"
+    ],
+    "note": "'step-halving proof' and 'refuting both O(1) kinks and O(h^-1/2) cusps' for two finite-difference step sizes at four sampled alphas",
+    "text": "- **Boundary smoothness and step-halving proof.** Across $\\alpha \\in \\{1.0, 2.5, 25.0, 32.0\\}$ and all five mass rungs (64 impact ratios per boundary), the first-order one-sided slope gap halves cleanly from $h = 5\\times10^{-6}$ to $h = 2.5\\times10^{-6}$ with measured ratios $0.5000$, $0.4981$, $0.5000$, and $0.5000$ (matching $O(h)$ smooth curvature truncation and refuting both $O(1)$ kinks and $O(h^{-1/2})$ cusps), while second-order one-sided differences stay below $2.50\\times10^{-7}$."
+   },
+   {
+    "file": "report.md",
+    "line": 59,
+    "matched": [
+     "certify"
+    ],
+    "note": "'These results certify finite-grid regulated EFT, partial-wave, and 1PM+2PM+3PM eikonal checks'",
+    "text": "These results certify finite-grid regulated EFT, partial-wave, and 1PM+2PM+3PM eikonal checks for the defined $C^\\infty$ Friedrichs-bump model. The Paper I and Paper II nonlinear regulators remain distinct from one another and from any running scale $k$. Non-universal finite pieces of 2-loop gravitational bremsstrahlung, full nonperturbative 4D quantum-gravity consistency, and dynamical black-hole interior microstates are outside the scope of this work. [Verifier](reproduce.py) [Manifest](integrity.json)"
+   }
+  ],
+  "tautological_fields": [
+   {
+    "field": "e1.kernel.c_hh_strict",
+    "file": "e1_precision.py",
+    "gated_by": "verdict.py:53",
+    "kind": "literal_gated_field",
+    "line": 244,
+    "note": "verify_kernel_70d returns the literal 0.0 for c_hh_strict instead of the extracted value; the gate then tests == 0.",
+    "source_text": "\"c_hh_strict\": 0.0,"
+   },
+   {
+    "evidence": {
+     "c_R2_in_extracted_dict": false
+    },
+    "field": "e1.kernel.c_R2",
+    "file": "e1_precision.py",
+    "gated_by": "verdict.py:54",
+    "kind": "literal_gated_field",
+    "line": 245,
+    "note": "c_R2 is returned as the literal 0.0; the 75-digit block never extracts c_R2 at all (closed form only, absent from the 'extracted' dict).",
+    "source_text": "\"c_R2\": 0.0,"
+   },
+   {
+    "evidence": {
+     "committed_taylor_errors_c_hh": {
+      "c_hh_strict@r=0.02": 7.669354680367714e-81,
+      "c_hh_strict@r=0.05": 3.2066814845475534e-67
+     },
+     "sympy_s2_coeff_of_s4_times_even_series": "0"
+    },
+    "field": "e1.kernel.taylor_max_scaled_err (c_hh_strict term)",
+    "file": "e1_precision.py",
+    "gated_by": "verdict.py:52",
+    "kind": "self_referential_check",
+    "line": 187,
+    "note": "c_hh is extracted as the s^2 Taylor coefficient of s^4 * f_uv_fwd(s); f_uv_fwd is an even power series starting at s^0, so the s^2 coefficient of s^4*f is identically zero and the 'extraction' measures only contour roundoff.",
+    "source_text": "c_hh = _cauchy_mp(lambda s: s ** 4 * f_uv_fwd(s), [2, 4, 6], r)"
+   },
+   {
+    "evidence": {
+     "c_4psi_identity": "1",
+     "g_2_identity": "2",
+     "gated_max_term": "c_4psi@r=0.05",
+     "gated_max_value": 6.109881451314227e-67
+    },
+    "field": "e1.kernel.taylor_max_scaled_err (g_2, c_4psi, g0_R4, g2_D4R4 terms)",
+    "file": "e1_precision.py",
+    "gated_by": "verdict.py:52",
+    "kind": "self_referential_check",
+    "line": 185,
+    "note": "c_eh = 2/(3 w1^2) and c_4psi = 1/(3 w1^2) are defined so that the s^2 coefficient equals 2 and 1; extracting them back and comparing with 2 and 1 is an identity. g0_R4 and g2_D4R4 are contour extractions of the coefficients of the zeta power series f_uv_fwd that is built from those same closed forms. The gated maximum (6.11e-67) is the c_4psi@r=0.05 term, i.e. a definitional identity; only c_hpsi and g3_D6R4 (log-V series) are independent representations.",
+    "source_text": "c_gg = _cauchy_mp(lambda s: s ** 4 * f_uv_fwd(s) + s ** 2 * c_eh * ds_uv(s, 0, -s), [2], r)[2]"
+   },
+   {
+    "evidence": {
+     "all_literal_zero_keys": [
+      "f_2",
+      "g_3",
+      "beta",
+      "c_R2",
+      "c_R2F2",
+      "c_hh"
+     ],
+     "committed_eft_values": [
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    "field": "eft.admissible_rungs[*].units[*].c_R2",
+    "file": "eft_live.py",
+    "gated_by": "verdict.py:110",
+    "kind": "hardcoded_input",
+    "line": 91,
+    "note": "The scored AMD-01 coupling vector hard-codes c_R2 = 0; it is not computed from the C-infinity kernel. The gate then requires the AMD-01 conversion of this literal to be == 0.",
+    "source_text": "Decimal(\"0\"),"
+   },
+   {
+    "evidence": {
+     "committed_eft_values": [
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    "field": "eft.admissible_rungs[*].units[*].c_hh",
+    "file": "eft_live.py",
+    "gated_by": "verdict.py:110",
+    "kind": "hardcoded_input",
+    "line": 94,
+    "note": "The scored AMD-01 coupling vector hard-codes c_hh = 0; it is not computed from the C-infinity kernel. The gate then requires the AMD-01 conversion of this literal to be == 0.",
+    "source_text": "Decimal(\"0\"),"
+   },
+   {
+    "field": "eft.admissible_rungs[*].units[*].g_2",
+    "file": "eft_live.py",
+    "kind": "hardcoded_input",
+    "line": 87,
+    "note": "The scored AMD-01 coupling vector hard-codes g_2 = 2; it is not computed from the C-infinity kernel. This is the normalization fixed by construction of c_eh / c_4psi, not a measured coupling.",
+    "source_text": "Decimal(\"2\"),"
+   },
+   {
+    "field": "eft.admissible_rungs[*].units[*].c_4psi",
+    "file": "eft_live.py",
+    "kind": "hardcoded_input",
+    "line": 95,
+    "note": "The scored AMD-01 coupling vector hard-codes c_4psi = 1; it is not computed from the C-infinity kernel. This is the normalization fixed by construction of c_eh / c_4psi, not a measured coupling.",
+    "source_text": "Decimal(\"1\"),"
+   },
+   {
+    "evidence": {
+     "committed": {
+      "max_half_two_j": 79,
+      "max_integer_j": 60
+     },
+     "implementation_lines": [
+      "cinf_kernel.py:371",
+      "e1_spark.py:33"
+     ],
+     "implemented_caps": {
+      "half_two_j_max": 79,
+      "integer_j_max": 60,
+      "integer_two_j_max": 120
+     }
+    },
+    "field": "e1.linear_pw.max_integer_j",
+    "file": "e1_spark.py",
+    "gated_by": "verdict.py:82",
+    "kind": "literal_gated_field",
+    "line": 253,
+    "note": "Written as the literal 60, not measured from the evaluated blocks; it agrees with the implemented cap (limit=120 in two_j units), so the value is consistent but unverified by the record itself.",
+    "source_text": "\"max_integer_j\": 60,"
+   },
+   {
+    "evidence": {
+     "committed": {
+      "max_half_two_j": 79,
+      "max_integer_j": 60
+     },
+     "implementation_lines": [
+      "cinf_kernel.py:371",
+      "e1_spark.py:33"
+     ],
+     "implemented_caps": {
+      "half_two_j_max": 79,
+      "integer_j_max": 60,
+      "integer_two_j_max": 120
+     }
+    },
+    "field": "e1.linear_pw.max_half_two_j",
+    "file": "e1_spark.py",
+    "gated_by": "verdict.py:83",
+    "kind": "literal_gated_field",
+    "line": 254,
+    "note": "Written as the literal 79, not measured; it agrees with the implemented half-integer cap min(limit, 79).",
+    "source_text": "\"max_half_two_j\": 79,"
+   },
+   {
+    "evidence": {
+     "closed_forms": {
+      "signed_cycle": "-(v0 v1)(v1 v2)(v2 v0) = -(v0 v1 v2)^2 = -36",
+      "trace": "-(1 + 3 + 12) = -16"
+     },
+     "recomputed_signed_cycle": -35.99999999999999,
+     "recomputed_trace": -15.999999999999998,
+     "vector_source_line": "e1_precision.py:261"
+    },
+    "field": "e1.weyl_crossing_regge.annihilation_* (input vector)",
+    "file": "e1_precision.py",
+    "kind": "hardcoded_input",
+    "line": 261,
+    "note": "Computed only from the hard-coded vector v = (1, -sqrt3, 2 sqrt3); v is never derived from the W49 amplitudes, so rank 1, trace -16 and signed cycle -36 are properties of the literal vector (any -v v^T is rank 1).",
+    "source_text": "v = np.array([1.0, -math.sqrt(3.0), 2.0 * math.sqrt(3.0)])"
+   },
+   {
+    "evidence": {
+     "closed_forms": {
+      "signed_cycle": "-(v0 v1)(v1 v2)(v2 v0) = -(v0 v1 v2)^2 = -36",
+      "trace": "-(1 + 3 + 12) = -16"
+     },
+     "recomputed_signed_cycle": -35.99999999999999,
+     "recomputed_trace": -15.999999999999998,
+     "vector_source_line": "e1_precision.py:261"
+    },
+    "field": "e1.weyl_crossing_regge.annihilation_rank",
+    "file": "e1_precision.py",
+    "gated_by": "verdict.py:69",
+    "kind": "hardcoded_input",
+    "line": 264,
+    "note": "Computed only from the hard-coded vector v = (1, -sqrt3, 2 sqrt3); v is never derived from the W49 amplitudes, so rank 1, trace -16 and signed cycle -36 are properties of the literal vector (any -v v^T is rank 1).",
+    "source_text": "rank = int(np.sum(svals > 1e-12))"
+   },
+   {
+    "evidence": {
+     "closed_forms": {
+      "signed_cycle": "-(v0 v1)(v1 v2)(v2 v0) = -(v0 v1 v2)^2 = -36",
+      "trace": "-(1 + 3 + 12) = -16"
+     },
+     "recomputed_signed_cycle": -35.99999999999999,
+     "recomputed_trace": -15.999999999999998,
+     "vector_source_line": "e1_precision.py:261"
+    },
+    "field": "e1.weyl_crossing_regge.annihilation_signed_cycle",
+    "file": "e1_precision.py",
+    "gated_by": "verdict.py:70",
+    "kind": "hardcoded_input",
+    "line": 265,
+    "note": "Computed only from the hard-coded vector v = (1, -sqrt3, 2 sqrt3); v is never derived from the W49 amplitudes, so rank 1, trace -16 and signed cycle -36 are properties of the literal vector (any -v v^T is rank 1).",
+    "source_text": "signed_cycle = float(ann[0, 1] * ann[1, 2] * ann[2, 0])"
+   },
+   {
+    "evidence": {
+     "closed_forms": {
+      "signed_cycle": "-(v0 v1)(v1 v2)(v2 v0) = -(v0 v1 v2)^2 = -36",
+      "trace": "-(1 + 3 + 12) = -16"
+     },
+     "recomputed_signed_cycle": -35.99999999999999,
+     "recomputed_trace": -15.999999999999998,
+     "vector_source_line": "e1_precision.py:261"
+    },
+    "field": "e1.weyl_crossing_regge.annihilation_trace",
+    "file": "e1_precision.py",
+    "gated_by": "verdict.py:71",
+    "kind": "hardcoded_input",
+    "line": 266,
+    "note": "Computed only from the hard-coded vector v = (1, -sqrt3, 2 sqrt3); v is never derived from the W49 amplitudes, so rank 1, trace -16 and signed cycle -36 are properties of the literal vector (any -v v^T is rank 1).",
+    "source_text": "trace = float(np.trace(ann))"
+   },
+   {
+    "evidence": {
+     "committed_value": 0.0
+    },
+    "field": "e1.weyl_crossing_regge.weyl_magnitude_max_residual",
+    "file": "e1_precision.py",
+    "gated_by": "verdict.py:63",
+    "kind": "literal_gated_field",
+    "line": 274,
+    "note": "The 'residual' is the literal 0.0 if a W47 sympy boolean is True else 1.0; no residual magnitude is measured, so the 1e-14 residual tolerance is vacuous.",
+    "source_text": "\"weyl_magnitude_max_residual\": 0.0 if mag_ok else 1.0,"
+   },
+   {
+    "evidence": {
+     "committed_value": 0.0
+    },
+    "field": "e1.weyl_crossing_regge.fermi_pp_residual",
+    "file": "e1_precision.py",
+    "gated_by": "verdict.py:63",
+    "kind": "literal_gated_field",
+    "line": 275,
+    "note": "The 'residual' is the literal 0.0 if a W47 sympy boolean is True else 1.0; no residual magnitude is measured, so the 1e-14 residual tolerance is vacuous.",
+    "source_text": "\"fermi_pp_residual\": 0.0 if fermi_pp_ok else 1.0,"
+   },
+   {
+    "evidence": {
+     "committed_value": 0.0
+    },
+    "field": "e1.weyl_crossing_regge.fermi_pm_residual",
+    "file": "e1_precision.py",
+    "gated_by": "verdict.py:63",
+    "kind": "literal_gated_field",
+    "line": 276,
+    "note": "The 'residual' is the literal 0.0 if a W47 sympy boolean is True else 1.0; no residual magnitude is measured, so the 1e-14 residual tolerance is vacuous.",
+    "source_text": "\"fermi_pm_residual\": 0.0 if fermi_pm_ok else 1.0,"
+   },
+   {
+    "evidence": {
+     "committed_value": 0.0
+    },
+    "field": "e1.weyl_crossing_regge.crossing_gpsi_residual",
+    "file": "e1_precision.py",
+    "gated_by": "verdict.py:63",
+    "kind": "literal_gated_field",
+    "line": 277,
+    "note": "The 'residual' is the literal 0.0 if a W47 sympy boolean is True else 1.0; no residual magnitude is measured, so the 1e-14 residual tolerance is vacuous.",
+    "source_text": "\"crossing_gpsi_residual\": 0.0 if cross_g_ok else 1.0,"
+   },
+   {
+    "evidence": {
+     "committed_value": 0.0
+    },
+    "field": "e1.weyl_crossing_regge.crossing_hpsi_residual",
+    "file": "e1_precision.py",
+    "gated_by": "verdict.py:63",
+    "kind": "literal_gated_field",
+    "line": 278,
+    "note": "The 'residual' is the literal 0.0 if a W47 sympy boolean is True else 1.0; no residual magnitude is measured, so the 1e-14 residual tolerance is vacuous.",
+    "source_text": "\"crossing_hpsi_residual\": 0.0 if cross_h_ok else 1.0,"
+   },
+   {
+    "evidence": {
+     "committed_scaled_error": 1.3578717259709225e-07,
+     "fitted_x2": 2.0155192503267838e-08,
+     "formula": "G_N^2 alpha / (pi (b_m^2 + 1)) from d_2pm_q = G_N^2 s / (pi (b^2 + M^-2)) with s = alpha x, b = b_m / sqrt(x)",
+     "inserted_delta1_2PM_q_x2_coefficient": 2.0155193501399548e-08,
+     "predicted_scaled_error": 1.3578717932158684e-07,
+     "rel_diff": 4.952230849411669e-08
+    },
+    "field": "e2.pm.scaled_errors[1] (massless classical 2PM zero)",
+    "file": "e2_eikonal_3pm.py",
+    "gated_by": "verdict.py:206",
+    "kind": "self_referential_check",
+    "line": 343,
+    "note": "The '2PM = 0' check fits the x^2 coefficient of the hh_pp phase, which is exactly the inserted quantum term delta_1^{2PM,q}; the fitted 2.0155e-8 equals G^2 alpha/(pi(b_m^2+1)) and the scaled error 1.36e-7 is that inserted term divided by the 1PM reference, not a test of a classical 2PM zero.",
+    "source_text": "expected = np.array([GN * alpha * k0(math.sqrt(W.MU2) * b_m), 0.0, 2.0 * (GN ** 3) * (alpha ** 2) / (b_m ** 2)])"
+   },
+   {
+    "evidence": {
+     "fitted_x1": 0.1484322694602154,
+     "inserted_pole_x1": 0.14843222756447202,
+     "note": "the 1PM reference is the same G_N s K_0(mu b) term inserted analytically in phases(); the residual is the C-infinity remainder at M b = 100",
+     "reference_x1": 0.14843222756447202
+    },
+    "field": "e2.pm.scaled_errors[0] (1PM Shapiro)",
+    "file": "e2_eikonal_3pm.py",
+    "gated_by": "verdict.py:206",
+    "kind": "self_referential_check",
+    "line": 91,
+    "note": "The 1PM pole G_N s K_0(mu b) is inserted analytically and the reference is the same expression; the check only measures the size of the C-infinity remainder at M b = 100.",
+    "source_text": "d_1pm = GN * s * np.where(mu_b > 700.0, 0.0, k0(np.minimum(mu_b, 700.0)))"
+   },
+   {
+    "evidence": {
+     "MU2_from_w47_model": 1e-12,
+     "fitted_vs_inserted_rel": 6.681190559496664e-07,
+     "fitted_x3": 2.0157221497813406e-09,
+     "inserted_vs_reference_rel": 4.9131359515619796e-08,
+     "inserted_x3": 2.0157208030398606e-09,
+     "reference_x3": 2.015720902074969e-09
+    },
+    "field": "e2.pm.scaled_errors[2] (3PM ACV/DHRV)",
+    "file": "e2_eikonal_3pm.py",
+    "gated_by": "verdict.py:206",
+    "kind": "self_referential_check",
+    "line": 95,
+    "note": "The x^3 coefficient is exactly the inserted 3PM formula; the reference is its own mu b -> 0, M b -> inf limit, and the 6.19e-7 residual is least-squares roundoff plus the mu b K_1(mu b) - 1 offset.",
+    "source_text": "d_3pm = (2.0 * (GN ** 3) * (s * s) / (b_arr * b_arr)) * (mub_k1 - mb_k1)"
+   },
+   {
+    "evidence": {
+     "algebra_only_c3_at_k1_k3_equal_1": 1.3333297330803129,
+     "algebra_only_rel_err_vs_4_3": 2.7001897652811913e-06,
+     "committed_rel_err": 7.725064644470425e-06,
+     "committed_theta_3pm_coeff": 1.3333436334195259,
+     "explanation": "with k1 = k3 = 1 the saddle equation alone gives c3 = -1 + 2 + 1/3 = 4/3 + O(x^2); k3 is the FD b-derivative of the inserted 3PM formula",
+     "synthetic_x_r": 0.001
+    },
+    "field": "e2.pm.theta_3pm_coeff / theta_3pm_rel_err",
+    "file": "e2_eikonal_3pm.py",
+    "gated_by": "verdict.py:207",
+    "kind": "self_referential_check",
+    "line": 364,
+    "note": "Theta_3PM/(R_s/b_J)^3 = 4/3 is obtained by iterating the saddle-point deflection equation at a synthetic x_r = 1e-3 with k1/k3 ratios that are FD derivatives of the inserted 1PM and 3PM terms; the 4/3 is saddle algebra, not a property extracted from the eikonal phase's deflection.",
+    "source_text": "x_r = 1e-3"
+   },
+   {
+    "field": "lean.supportGeometry",
+    "file": "lean/Wave49.lean",
+    "kind": "lean_literal",
+    "line": 23,
+    "note": "decide on 2*7 = 4*1+10 and 2*3 = 10-4; no link to the Python support constants",
+    "source_text": "theorem supportGeometry : 2 * 7 = 4 * 1 + 10 \u2227 2 * 3 = 10 - 4 := by decide"
+   },
+   {
+    "field": "lean.deflection3PMCubicCoeff",
+    "file": "lean/Wave49.lean",
+    "kind": "lean_literal",
+    "line": 27,
+    "note": "hypothesis h : c3_num - 1 = -3 + 6 already fixes c3_num = 4; omega closes it; no link to the computed theta_3pm_coeff",
+    "source_text": "theorem deflection3PMCubicCoeff (c3_num : Int) (h : c3_num - 1 = (-3) + 6) :"
+   },
+   {
+    "field": "lean.dhrvUltraRelativisticSum",
+    "file": "lean/Wave49.lean",
+    "kind": "lean_literal",
+    "line": 32,
+    "note": "decide on (-2) + 6 = 4",
+    "source_text": "theorem dhrvUltraRelativisticSum : (-2 : Int) + 6 = 4 := by decide"
+   },
+   {
+    "field": "lean.pmCouplingExponents",
+    "file": "lean/Wave49.lean",
+    "kind": "lean_literal",
+    "line": 36,
+    "note": "decide on 1+0 = 1, 1+1 = 2, 2+1 = 3; no link to the fitted exponents",
+    "source_text": "theorem pmCouplingExponents : (1 : Nat) + 0 = 1 \u2227 1 + 1 = 2 \u2227 2 + 1 = 3 := by decide"
+   },
+   {
+    "field": "lean.schwarzschild3PMRatios",
+    "file": "lean/Wave49.lean",
+    "kind": "lean_literal",
+    "line": 40,
+    "note": "decide on 2*2 = 4 and Nat 8/4 = 2",
+    "source_text": "theorem schwarzschild3PMRatios : 2 * 2 = 4 \u2227 8 / 4 = 2 := by decide"
+   },
+   {
+    "field": "lean.annihilationSignedCycle",
+    "file": "lean/Wave49.lean",
+    "kind": "lean_literal",
+    "line": 55,
+    "note": "decide on (-1)^3*1*3*12 = -36",
+    "source_text": "theorem annihilationSignedCycle : (-1 : Int) ^ 3 * 1 * 3 * 12 = -36 := by decide"
+   },
+   {
+    "field": "lean.annihilationTrace",
+    "file": "lean/Wave49.lean",
+    "kind": "lean_literal",
+    "line": 56,
+    "note": "decide on -(1+3+12) = -16",
+    "source_text": "theorem annihilationTrace : -(1 + 3 + 12 : Int) = -16 := by decide"
+   },
+   {
+    "field": "lean.sm48SpeciesTrace",
+    "file": "lean/Wave49.lean",
+    "kind": "lean_literal",
+    "line": 59,
+    "note": "decide on 4+144+144 = 292 and 292*30 = 73*120",
+    "source_text": "theorem sm48SpeciesTrace : 4 * 1 + 48 * 3 + 12 * 12 = 292 \u2227 292 * 30 = 73 * 120 := by decide"
+   },
+   {
+    "field": "lean.nf48SpeciesTrace",
+    "file": "lean/Wave49.lean",
+    "kind": "lean_literal",
+    "line": 60,
+    "note": "decide on 48*3 = 144 and 144*5 = 6*120",
+    "source_text": "theorem nf48SpeciesTrace : 48 * 3 = 144 \u2227 144 * 5 = 6 * 120 := by decide"
+   },
+   {
+    "field": "lean.highSpinLanger",
+    "file": "lean/Wave49.lean",
+    "kind": "lean_literal",
+    "line": 63,
+    "note": "decide on 2*52+1 = 105",
+    "source_text": "theorem highSpinLanger : 2 * 52 + 1 = 105 := by decide"
+   },
+   {
+    "field": "lean.sparkSweepFloor",
+    "file": "lean/Wave49.lean",
+    "kind": "lean_literal",
+    "line": 66,
+    "note": "decide on 79*5*64 = 25280 > 25000; the actual sweep alpha count is not referenced",
+    "source_text": "theorem sparkSweepFloor : 79 * 5 * 64 = 25280 \u2227 25000 < 25280 := by decide"
+   },
+   {
+    "field": "e2.grid.channels",
+    "file": "e2_eikonal_3pm.py",
+    "gated_by": "verdict.py:136",
+    "kind": "self_referential_check",
+    "line": 490,
+    "note": "CHANNELS is DESIGN['e2']['channels']; the gate compares the design list with a copy of itself.",
+    "source_text": "\"channels\": list(CHANNELS),"
+   },
+   {
+    "field": "e2.grid.block_size",
+    "file": "e2_eikonal_3pm.py",
+    "gated_by": "verdict.py:137",
+    "kind": "literal_gated_field",
+    "line": 491,
+    "note": "literal 3 compared with 3 by the gate.",
+    "source_text": "\"block_size\": 3,"
+   },
+   {
+    "field": "e2.grid.mass_rungs_over_mp",
+    "file": "e2_eikonal_3pm.py",
+    "gated_by": "verdict.py:139",
+    "kind": "self_referential_check",
+    "line": 492,
+    "note": "ALL_MASSES is built from DESIGN sub_ceiling + heavy masses; the gate compares it with the same design lists.",
+    "source_text": "\"mass_rungs_over_mp\": list(ALL_MASSES),"
+   },
+   {
+    "field": "e2.spin_anchor.two_j",
+    "file": "e2_eikonal_3pm.py",
+    "gated_by": "verdict.py:154",
+    "kind": "self_referential_check",
+    "line": 324,
+    "note": "two_j is read from DESIGN breakdown_two_j and echoed; the gate compares it with the same design constant.",
+    "source_text": "\"two_j\": int(two_j),"
+   },
+   {
+    "field": "e2.transplanckian_sub_ceiling.mass_over_mp",
+    "file": "e2_eikonal_3pm.py",
+    "gated_by": "verdict.py:181",
+    "kind": "self_referential_check",
+    "line": 274,
+    "note": "mass is the design constant SPECIES (0.0194327 M_P); the <= 0.02 gate tests a design input, not a measured ceiling.",
+    "source_text": "\"mass_over_mp\": float(mass),"
+   },
+   {
+    "field": "e1.kernel.support",
+    "file": "e1_spark.py",
+    "gated_by": "verdict.py:45",
+    "kind": "literal_gated_field",
+    "line": 222,
+    "note": "support is the module constants (1.0, 2.5), compared with the design support.",
+    "source_text": "\"support\": [A_LO, B_HI],"
+   }
+  ]
+ }
+}

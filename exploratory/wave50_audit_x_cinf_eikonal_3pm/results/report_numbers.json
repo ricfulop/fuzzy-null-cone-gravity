@@ -1,0 +1,2064 @@
+{
+  "audited_commit": "731667c77a853149b5156509b66de45c74ccb138",
+  "checked": 251,
+  "external_run_logs": {
+    "6f415356-d35c-48b4-9bf1-96d0ebb7c64d": {
+      "present": true,
+      "sha256": "920a68c90f2ea892eb17fbdfdb7b72670486b995bc44c2843f1661c7b235cec4"
+    },
+    "ac82fa43-c18d-4116-8b92-ee7897f3cc61": {
+      "matches_committed_ledger_raw_log_sha256": true,
+      "present": true,
+      "sha256": "8dc548f1d222fdaa1d7a62317ce47db0225fec73387f5d26e9eeb8818574c2e2"
+    }
+  },
+  "mismatches": [],
+  "notes": [
+    {
+      "line": 3,
+      "match": true,
+      "note": "the sentence applies 7.73e-6 to all four PM matches; the other three scaled errors are smaller (max 6.19e-7)",
+      "printed": "7.73\\times10^{-6}",
+      "source": "W49 results/e2.json pm.theta_3pm_rel_err",
+      "source_value": 7.725064644470425e-06
+    },
+    {
+      "line": 9,
+      "match": true,
+      "note": "child reduction of baseline e2 (run log sha256 920a68c90f2ea892): failed=['e2_c1_boundaries'], baseline boundary alphas=[1.0, 2.5, 2.5000000000000004, 25.0, 32.0]",
+      "printed": "12",
+      "source": "isolated child reduction of the baseline run payloads with the unchanged W49 verdict.py",
+      "source_value": 12.0
+    },
+    {
+      "line": 15,
+      "match": true,
+      "note": "input normalization fixed by construction (see static.json)",
+      "printed": "g_2 = 2",
+      "source": "W49 results/eft.json admissible M_SMG dimensionless_M parameters.g_2",
+      "source_value": 2.0
+    },
+    {
+      "line": 15,
+      "match": true,
+      "note": "input normalization fixed by construction (see static.json)",
+      "printed": "c_{4\\psi} = 1",
+      "source": "W49 results/eft.json admissible M_SMG dimensionless_M parameters.c_4psi",
+      "source_value": 1.0
+    },
+    {
+      "line": 15,
+      "match": true,
+      "note": "committed value is a literal (static.json)",
+      "printed": "c_{hh} = 0",
+      "source": "W49 results/e1.json kernel.c_hh_strict",
+      "source_value": 0.0
+    },
+    {
+      "line": 15,
+      "match": true,
+      "note": "committed value is a literal (static.json)",
+      "printed": "c_{R^2} = 0",
+      "source": "W49 results/e1.json kernel.c_R2",
+      "source_value": 0.0
+    },
+    {
+      "line": 17,
+      "match": true,
+      "note": "'through n=40' is a sample of n in [1, 2, 3, 5, 10, 20, 40], not every n <= 40",
+      "printed": "40",
+      "source": "e1_precision.py residue probe n tuple max",
+      "source_value": 40.0
+    },
+    {
+      "line": 17,
+      "match": true,
+      "note": "the maximum is the definitional c_4psi term (static.json)",
+      "printed": "6.11\\times10^{-67}",
+      "source": "W49 results/e1.json kernel.taylor_max_scaled_err",
+      "source_value": 6.109881451314227e-67
+    },
+    {
+      "line": 18,
+      "match": true,
+      "note": "symbolic vector equals the code literal np.array([1.0, -sqrt(3), 2 sqrt(3)])",
+      "printed": "v=(1,-sqrt3,2sqrt3)",
+      "source": "e1_precision.py:261 literal vector (hard-coded, static.json)",
+      "source_value": null
+    },
+    {
+      "line": 19,
+      "match": true,
+      "note": "91 points (90 uniform steps)",
+      "printed": "91",
+      "source": "e1_spark.py linear_pw_alphas linspace num",
+      "source_value": 91.0
+    },
+    {
+      "line": 19,
+      "match": true,
+      "note": "literal in e1_spark.py (static.json)",
+      "printed": "60",
+      "source": "W49 results/e1.json linear_pw.max_integer_j",
+      "source_value": 60.0
+    },
+    {
+      "line": 19,
+      "match": true,
+      "note": "literal in e1_spark.py (static.json)",
+      "printed": "79",
+      "source": "W49 results/e1.json linear_pw.max_half_two_j",
+      "source_value": 79.0
+    },
+    {
+      "line": 20,
+      "match": true,
+      "note": "all 6 unit records give the same margin",
+      "printed": "108.1333",
+      "source": "W49 results/eft.json min over admissible rungs and units of min_margin",
+      "source_value": 108.13330371519281
+    },
+    {
+      "line": 39,
+      "match": true,
+      "note": "not like-for-like: the W49 cell (+3.41e-5) is the minimum over all alphas incl. E < 0.01 M_P; on that domain W48 gives 3.40928e-05",
+      "printed": "+0.01785",
+      "source": "W48 results/eikonal.json min sub-ceiling (M=0.0194327) delay over rows with E in [0.01, 20] M_P",
+      "source_value": 0.01785084137182136
+    },
+    {
+      "line": 43,
+      "match": true,
+      "note": "self-referential check (static.json)",
+      "printed": "2.82\\times10^{-7}",
+      "source": "W49 results/e2.json pm.scaled_errors[0]",
+      "source_value": 2.8225503357311707e-07
+    },
+    {
+      "line": 43,
+      "match": true,
+      "note": "measures the inserted delta_1^{2PM,q} (static.json)",
+      "printed": "1.36\\times10^{-7}",
+      "source": "W49 results/e2.json pm.scaled_errors[1]",
+      "source_value": 1.3578717259709225e-07
+    },
+    {
+      "line": 43,
+      "match": true,
+      "note": "self-referential check (static.json)",
+      "printed": "6.19\\times10^{-7}",
+      "source": "W49 results/e2.json pm.scaled_errors[2]",
+      "source_value": 6.189876636084491e-07
+    },
+    {
+      "line": 57,
+      "match": true,
+      "note": "Lean hypothesis encodes the conclusion (static.json)",
+      "printed": "4",
+      "source": "lean/Wave49.lean deflection3PMCubicCoeff conclusion c3_num = 4",
+      "source_value": 4.0
+    }
+  ],
+  "records": [
+    {
+      "line": 3,
+      "match": true,
+      "printed": "13",
+      "source": "W49 results/verdict.json len(flags)",
+      "source_value": 13.0
+    },
+    {
+      "line": 3,
+      "match": true,
+      "printed": "zero",
+      "source": "W49 results/verdict.json len(failed)",
+      "source_value": 0.0
+    },
+    {
+      "line": 3,
+      "match": true,
+      "printed": "75",
+      "source": "e1_precision.py mp.workdps(75)",
+      "source_value": 75.0
+    },
+    {
+      "line": 3,
+      "match": true,
+      "printed": "1.0",
+      "source": "W49 results/e1.json kernel.support[0]",
+      "source_value": 1.0
+    },
+    {
+      "line": 3,
+      "match": true,
+      "printed": "2.5",
+      "source": "W49 results/e1.json kernel.support[1]",
+      "source_value": 2.5
+    },
+    {
+      "line": 3,
+      "match": true,
+      "printed": "1.73593",
+      "source": "W48 results/eikonal.json boundary[alpha=1].one_sided_slope_gap_scaled",
+      "source_value": 1.735931896360044
+    },
+    {
+      "line": 3,
+      "match": true,
+      "printed": "5.81\\times10^{-6}",
+      "source": "W49 results/e2.json boundary[alpha=1].one_sided_slope_gap_1st_fine",
+      "source_value": 5.813834898948933e-06
+    },
+    {
+      "line": 3,
+      "match": true,
+      "printed": "2.5\\times10^{-6}",
+      "source": "W49 design_gate.json e2.boundary_first_order_steps[1]",
+      "source_value": 2.5e-06
+    },
+    {
+      "line": 3,
+      "match": true,
+      "printed": "0.5000",
+      "source": "W49 results/e2.json boundary[alpha=1].slope_halving_ratio",
+      "source_value": 0.4999992451559885
+    },
+    {
+      "line": 3,
+      "match": true,
+      "printed": "1.30\\times10^{-9}",
+      "source": "W49 results/e2.json boundary[alpha=1].one_sided_slope_gap_2nd",
+      "source_value": 1.302958074766991e-09
+    },
+    {
+      "line": 3,
+      "match": true,
+      "printed": "10^{-4}",
+      "source": "W49 design_gate.json e2.boundary_second_order_step",
+      "source_value": 0.0001
+    },
+    {
+      "line": 3,
+      "match": true,
+      "printed": "five",
+      "source": "W49 results/e2.json len(grid.mass_rungs_over_mp)",
+      "source_value": 5.0
+    },
+    {
+      "line": 3,
+      "match": true,
+      "printed": "0.63246",
+      "source": "W49 design_gate.json e2.heavy_masses_over_mp[-1]",
+      "source_value": 0.6324555320336759
+    },
+    {
+      "line": 3,
+      "match": true,
+      "printed": "-485.9",
+      "source": "W48 results/eikonal.json min(grid.min_delay_by_mode)",
+      "source_value": -485.91760992303534
+    },
+    {
+      "line": 3,
+      "match": true,
+      "printed": "+20.36",
+      "source": "W49 results/e2.json w48_diagnostic[alpha=1000].w49_min_delay_128",
+      "source_value": 20.36156413664969
+    },
+    {
+      "line": 3,
+      "match": true,
+      "printed": "0.1247",
+      "source": "W48 results/eikonal.json max(quadrature_errors)",
+      "source_value": 0.12470817708677977
+    },
+    {
+      "line": 3,
+      "match": true,
+      "printed": "4.84\\times10^{-7}",
+      "source": "W49 results/e2.json max(quadrature_errors)",
+      "source_value": 4.840193378319313e-07
+    },
+    {
+      "line": 3,
+      "match": true,
+      "printed": "4/3",
+      "source": "W49 results/e2.json pm.theta_3pm_exact",
+      "source_value": 1.3333333333333333
+    },
+    {
+      "line": 3,
+      "match": true,
+      "note": "the sentence applies 7.73e-6 to all four PM matches; the other three scaled errors are smaller (max 6.19e-7)",
+      "printed": "7.73\\times10^{-6}",
+      "source": "W49 results/e2.json pm.theta_3pm_rel_err",
+      "source_value": 7.725064644470425e-06
+    },
+    {
+      "line": 7,
+      "match": true,
+      "printed": "22",
+      "source": "W50 custody replay pytest_passed (external run confirmation)",
+      "source_value": 22.0
+    },
+    {
+      "line": 7,
+      "match": true,
+      "printed": "three",
+      "source": "W49 design_gate.json len(quarantined)",
+      "source_value": 3.0
+    },
+    {
+      "line": 7,
+      "match": true,
+      "printed": "1",
+      "source": "W50 custody forbidden-ancestor exit codes (all)",
+      "source_value": 1.0
+    },
+    {
+      "line": 9,
+      "match": true,
+      "printed": "3.12.3",
+      "source": "W49 results/spark_ledger.json hardware.python",
+      "source_value": null
+    },
+    {
+      "line": 9,
+      "match": true,
+      "printed": "1.26.4",
+      "source": "W49 results/spark_ledger.json hardware.numpy",
+      "source_value": null
+    },
+    {
+      "line": 9,
+      "match": true,
+      "printed": "1.11.4",
+      "source": "W49 results/spark_ledger.json hardware.scipy",
+      "source_value": null
+    },
+    {
+      "line": 9,
+      "match": true,
+      "printed": "4",
+      "source": "spark_run.sh OPENBLAS_NUM_THREADS",
+      "source_value": 4.0
+    },
+    {
+      "line": 9,
+      "match": true,
+      "printed": "3",
+      "source": "W49 results/spark_ledger.json max_workers",
+      "source_value": 3.0
+    },
+    {
+      "line": 9,
+      "match": true,
+      "printed": "0",
+      "source": "W49 results/spark_ledger.json paid_usd",
+      "source_value": 0.0
+    },
+    {
+      "line": 9,
+      "match": null,
+      "printed": "1,788,410",
+      "source": "no committed source; external run log carries no archive size",
+      "source_value": null
+    },
+    {
+      "line": 9,
+      "match": true,
+      "printed": "24.331",
+      "source": "external run log 6f415356 LEDGER wall_s",
+      "source_value": 24.331302052014507
+    },
+    {
+      "line": 9,
+      "match": true,
+      "printed": "232.67",
+      "source": "external run log 6f415356 LEDGER peak_rss_mb",
+      "source_value": 232.67328
+    },
+    {
+      "line": 9,
+      "match": true,
+      "note": "child reduction of baseline e2 (run log sha256 920a68c90f2ea892): failed=['e2_c1_boundaries'], baseline boundary alphas=[1.0, 2.5, 2.5000000000000004, 25.0, 32.0]",
+      "printed": "12",
+      "source": "isolated child reduction of the baseline run payloads with the unchanged W49 verdict.py",
+      "source_value": 12.0
+    },
+    {
+      "line": 9,
+      "match": true,
+      "printed": "13",
+      "source": "W49 results/verdict.json len(flags)",
+      "source_value": 13.0
+    },
+    {
+      "line": 9,
+      "match": true,
+      "printed": "1",
+      "source": "recomputed (2.5000000000000004 - 2.5) / numpy.spacing(2.5)",
+      "source_value": 1.0
+    },
+    {
+      "line": 9,
+      "match": true,
+      "printed": "2.5000000000000004",
+      "source": "recomputed numpy.linspace(0.9, 2.7, 19)[16]",
+      "source_value": null
+    },
+    {
+      "line": 9,
+      "match": true,
+      "printed": "2.5",
+      "source": "W49 design_gate.json e2.boundary_alphas[1]",
+      "source_value": 2.5
+    },
+    {
+      "line": 9,
+      "match": true,
+      "printed": "0.9",
+      "source": "e2_eikonal_3pm.py at ba419048 alpha_ladder linspace start",
+      "source_value": 0.9
+    },
+    {
+      "line": 9,
+      "match": true,
+      "printed": "2.7",
+      "source": "e2_eikonal_3pm.py at ba419048 alpha_ladder linspace stop",
+      "source_value": 2.7
+    },
+    {
+      "line": 9,
+      "match": true,
+      "printed": "19",
+      "source": "e2_eikonal_3pm.py at ba419048 alpha_ladder linspace num",
+      "source_value": 19.0
+    },
+    {
+      "line": 9,
+      "match": null,
+      "printed": "1,788,427",
+      "source": "no committed source; external run log carries no archive size",
+      "source_value": null
+    },
+    {
+      "line": 9,
+      "match": true,
+      "printed": "26.999",
+      "source": "W49 results/spark_ledger.json wall_s",
+      "source_value": 26.998695403977763
+    },
+    {
+      "line": 9,
+      "match": true,
+      "printed": "232.89",
+      "source": "W49 results/spark_ledger.json peak_rss_mb",
+      "source_value": 232.890368
+    },
+    {
+      "line": 13,
+      "match": true,
+      "printed": "1.0",
+      "source": "W49 results/e1.json kernel.support[0]",
+      "source_value": 1.0
+    },
+    {
+      "line": 13,
+      "match": true,
+      "printed": "2.5",
+      "source": "W49 results/e1.json kernel.support[1]",
+      "source_value": 2.5
+    },
+    {
+      "line": 14,
+      "match": true,
+      "printed": "1.75",
+      "source": "recomputed (support[0] + support[1]) / 2",
+      "source_value": 1.75
+    },
+    {
+      "line": 14,
+      "match": true,
+      "printed": "0.75",
+      "source": "recomputed (support[1] - support[0]) / 2",
+      "source_value": 0.75
+    },
+    {
+      "line": 14,
+      "match": true,
+      "printed": "0.3329953621260591",
+      "source": "W49 results/e1.json kernel.Z_inf",
+      "source_value": 0.3329953621260591
+    },
+    {
+      "line": 15,
+      "match": true,
+      "printed": "1.0",
+      "source": "W49 results/e1.json kernel.support[0]",
+      "source_value": 1.0
+    },
+    {
+      "line": 15,
+      "match": true,
+      "printed": "2.5",
+      "source": "W49 results/e1.json kernel.support[1]",
+      "source_value": 2.5
+    },
+    {
+      "line": 15,
+      "match": true,
+      "printed": "1.9207865523",
+      "source": "recomputed 2/(3 w1^2) from e1.json kernel.moments_float[1]",
+      "source_value": 1.9207865523116616
+    },
+    {
+      "line": 15,
+      "match": true,
+      "printed": "0.9603932762",
+      "source": "recomputed 1/(3 w1^2) from e1.json kernel.moments_float[1]",
+      "source_value": 0.9603932761558308
+    },
+    {
+      "line": 15,
+      "match": true,
+      "printed": "0.5891349900408515",
+      "source": "W49 results/e1.json kernel.moments_float[1]",
+      "source_value": 0.5891349900408515
+    },
+    {
+      "line": 15,
+      "match": true,
+      "note": "input normalization fixed by construction (see static.json)",
+      "printed": "g_2 = 2",
+      "source": "W49 results/eft.json admissible M_SMG dimensionless_M parameters.g_2",
+      "source_value": 2.0
+    },
+    {
+      "line": 15,
+      "match": true,
+      "note": "input normalization fixed by construction (see static.json)",
+      "printed": "c_{4\\psi} = 1",
+      "source": "W49 results/eft.json admissible M_SMG dimensionless_M parameters.c_4psi",
+      "source_value": 1.0
+    },
+    {
+      "line": 15,
+      "match": true,
+      "note": "committed value is a literal (static.json)",
+      "printed": "c_{hh} = 0",
+      "source": "W49 results/e1.json kernel.c_hh_strict",
+      "source_value": 0.0
+    },
+    {
+      "line": 15,
+      "match": true,
+      "note": "committed value is a literal (static.json)",
+      "printed": "c_{R^2} = 0",
+      "source": "W49 results/e1.json kernel.c_R2",
+      "source_value": 0.0
+    },
+    {
+      "line": 17,
+      "match": true,
+      "printed": "1.001",
+      "source": "W49 design_gate.json support[0] + endpoint_probe_offset",
+      "source_value": 1.001
+    },
+    {
+      "line": 17,
+      "match": true,
+      "printed": "2.499",
+      "source": "W49 design_gate.json support[1] - endpoint_probe_offset",
+      "source_value": 2.499
+    },
+    {
+      "line": 17,
+      "match": true,
+      "printed": "3.22\\times10^{-163}",
+      "source": "W49 results/e1.json kernel.endpoint_left_val (= right)",
+      "source_value": 3.224668314642841e-163
+    },
+    {
+      "line": 17,
+      "match": true,
+      "printed": "2.66\\times10^{-15}",
+      "source": "W49 results/e1.json kernel.norm_error",
+      "source_value": 2.6645352591003757e-15
+    },
+    {
+      "line": 17,
+      "match": true,
+      "printed": "128",
+      "source": "e1_spark.py UV.gl(128)",
+      "source_value": 128.0
+    },
+    {
+      "line": 17,
+      "match": true,
+      "printed": "75",
+      "source": "e1_precision.py mp.workdps(75)",
+      "source_value": 75.0
+    },
+    {
+      "line": 17,
+      "match": true,
+      "printed": "0.0",
+      "source": "W49 results/e1.json kernel.decimal_vs_mpmath_moments_max_rel",
+      "source_value": 0.0
+    },
+    {
+      "line": 17,
+      "match": true,
+      "printed": "75",
+      "source": "e1_precision.py mp.workdps(75)",
+      "source_value": 75.0
+    },
+    {
+      "line": 17,
+      "match": true,
+      "printed": "13",
+      "source": "e1_precision.py count of Hilbert probe points",
+      "source_value": 13.0
+    },
+    {
+      "line": 17,
+      "match": true,
+      "printed": "2.16\\times10^{-14}",
+      "source": "W49 results/e1.json kernel.hilbert_max_rel_err",
+      "source_value": 2.1588454927671022e-14
+    },
+    {
+      "line": 17,
+      "match": true,
+      "printed": "Seventy-five",
+      "source": "e1_precision.py mp.workdps(75)",
+      "source_value": 75.0
+    },
+    {
+      "line": 17,
+      "match": true,
+      "note": "'through n=40' is a sample of n in [1, 2, 3, 5, 10, 20, 40], not every n <= 40",
+      "printed": "40",
+      "source": "e1_precision.py residue probe n tuple max",
+      "source_value": 40.0
+    },
+    {
+      "line": 17,
+      "match": true,
+      "printed": "2.54\\times10^{-61}",
+      "source": "W49 results/e1.json kernel.residue_factorial_max_rel_err",
+      "source_value": 2.53524161708417e-61
+    },
+    {
+      "line": 17,
+      "match": true,
+      "printed": "48",
+      "source": "e1_precision.py _cauchy_mp default n=48",
+      "source_value": 48.0
+    },
+    {
+      "line": 17,
+      "match": true,
+      "printed": "0.05",
+      "source": "e1_precision.py Taylor radius",
+      "source_value": 0.05
+    },
+    {
+      "line": 17,
+      "match": true,
+      "printed": "0.02",
+      "source": "e1_precision.py Taylor radius",
+      "source_value": 0.02
+    },
+    {
+      "line": 17,
+      "match": true,
+      "note": "the maximum is the definitional c_4psi term (static.json)",
+      "printed": "6.11\\times10^{-67}",
+      "source": "W49 results/e1.json kernel.taylor_max_scaled_err",
+      "source_value": 6.109881451314227e-67
+    },
+    {
+      "line": 17,
+      "match": true,
+      "printed": "0.54087891393401",
+      "source": "W49 results/e1.json kernel.a2d_g0_R4",
+      "source_value": 0.5408789139340098
+    },
+    {
+      "line": 17,
+      "match": true,
+      "printed": "0.373519",
+      "source": "W49 results/e1.json kernel.a2d_g2_over_g0",
+      "source_value": 0.3735194206000599
+    },
+    {
+      "line": 17,
+      "match": true,
+      "printed": "0.357738",
+      "source": "W49 results/e1.json kernel.a2d_g3_over_g0",
+      "source_value": 0.35773822830306423
+    },
+    {
+      "line": 18,
+      "match": true,
+      "note": "symbolic vector equals the code literal np.array([1.0, -sqrt(3), 2 sqrt(3)])",
+      "printed": "v=(1,-sqrt3,2sqrt3)",
+      "source": "e1_precision.py:261 literal vector (hard-coded, static.json)",
+      "source_value": null
+    },
+    {
+      "line": 18,
+      "match": true,
+      "printed": "-16",
+      "source": "W49 results/e1.json weyl_crossing_regge.annihilation_trace",
+      "source_value": -15.999999999999998
+    },
+    {
+      "line": 18,
+      "match": true,
+      "printed": "-36",
+      "source": "W49 results/e1.json weyl_crossing_regge.annihilation_signed_cycle",
+      "source_value": -35.99999999999999
+    },
+    {
+      "line": 18,
+      "match": true,
+      "printed": "-0.5",
+      "source": "W49 results/e1.json weyl_crossing_regge.regge_t_fixed",
+      "source_value": -0.5
+    },
+    {
+      "line": 18,
+      "match": true,
+      "printed": "200",
+      "source": "W49 results/e1.json weyl_crossing_regge.regge_alphas",
+      "source_value": 200.0
+    },
+    {
+      "line": 18,
+      "match": true,
+      "printed": "400",
+      "source": "W49 results/e1.json weyl_crossing_regge.regge_alphas",
+      "source_value": 400.0
+    },
+    {
+      "line": 18,
+      "match": true,
+      "printed": "600",
+      "source": "W49 results/e1.json weyl_crossing_regge.regge_alphas",
+      "source_value": 600.0
+    },
+    {
+      "line": 18,
+      "match": true,
+      "printed": "800",
+      "source": "W49 results/e1.json weyl_crossing_regge.regge_alphas",
+      "source_value": 800.0
+    },
+    {
+      "line": 18,
+      "match": true,
+      "printed": "1000",
+      "source": "W49 results/e1.json weyl_crossing_regge.regge_alphas",
+      "source_value": 1000.0
+    },
+    {
+      "line": 18,
+      "match": true,
+      "printed": "1.4715",
+      "source": "W49 results/e1.json min(regge_exponents_by_channel)",
+      "source_value": 1.4715399903005317
+    },
+    {
+      "line": 18,
+      "match": true,
+      "printed": "1.4770",
+      "source": "W49 results/e1.json max(regge_exponents_by_channel)",
+      "source_value": 1.4769563015786253
+    },
+    {
+      "line": 18,
+      "match": true,
+      "printed": "12",
+      "source": "W49 results/e1.json len(regge_exponents_by_channel)",
+      "source_value": 12.0
+    },
+    {
+      "line": 18,
+      "match": true,
+      "printed": "2",
+      "source": "W49 results/e1.json max(regge_exponents_by_channel) (upper bound)",
+      "source_value": 1.4769563015786253
+    },
+    {
+      "line": 18,
+      "match": true,
+      "printed": "-0.00128",
+      "source": "W49 results/e1.json weyl_crossing_regge.contact_regge_exponent",
+      "source_value": -0.0012834873952276469
+    },
+    {
+      "line": 19,
+      "match": true,
+      "printed": "171",
+      "source": "W49 results/e1.json linear_pw.alpha_count",
+      "source_value": 171.0
+    },
+    {
+      "line": 19,
+      "match": true,
+      "printed": "10^{-4}",
+      "source": "W49 results/e1.json linear_pw.alpha_min",
+      "source_value": 0.0001
+    },
+    {
+      "line": 19,
+      "match": true,
+      "printed": "100.5",
+      "source": "W49 results/e1.json linear_pw.alpha_max",
+      "source_value": 100.5
+    },
+    {
+      "line": 19,
+      "match": true,
+      "note": "91 points (90 uniform steps)",
+      "printed": "91",
+      "source": "e1_spark.py linear_pw_alphas linspace num",
+      "source_value": 91.0
+    },
+    {
+      "line": 19,
+      "match": true,
+      "printed": "0.85",
+      "source": "e1_spark.py linear_pw_alphas linspace start",
+      "source_value": 0.85
+    },
+    {
+      "line": 19,
+      "match": true,
+      "printed": "2.65",
+      "source": "e1_spark.py linear_pw_alphas linspace stop",
+      "source_value": 2.65
+    },
+    {
+      "line": 19,
+      "match": true,
+      "note": "literal in e1_spark.py (static.json)",
+      "printed": "60",
+      "source": "W49 results/e1.json linear_pw.max_integer_j",
+      "source_value": 60.0
+    },
+    {
+      "line": 19,
+      "match": true,
+      "note": "literal in e1_spark.py (static.json)",
+      "printed": "79",
+      "source": "W49 results/e1.json linear_pw.max_half_two_j",
+      "source_value": 79.0
+    },
+    {
+      "line": 19,
+      "match": true,
+      "printed": "12",
+      "source": "W49 results/e2.json len(grid.channels)",
+      "source_value": 12.0
+    },
+    {
+      "line": 19,
+      "match": true,
+      "printed": "3",
+      "source": "W49 results/e2.json grid.block_size",
+      "source_value": 3.0
+    },
+    {
+      "line": 19,
+      "match": true,
+      "printed": "72,846",
+      "source": "W49 results/e1.json linear_pw.entries_checked",
+      "source_value": 72846.0
+    },
+    {
+      "line": 19,
+      "match": true,
+      "printed": "0",
+      "source": "W49 results/e1.json linear_pw.resolved_linear_negatives",
+      "source_value": 0.0
+    },
+    {
+      "line": 19,
+      "match": true,
+      "printed": "10",
+      "source": "e1_spark.py margin = e2 + 10.0 * err",
+      "source_value": 10.0
+    },
+    {
+      "line": 19,
+      "match": true,
+      "printed": "+1.00\\times10^{-13}",
+      "source": "W49 results/e1.json linear_pw.min_eigenvalue_plus_10err",
+      "source_value": 9.99653126243814e-14
+    },
+    {
+      "line": 20,
+      "match": true,
+      "note": "all 6 unit records give the same margin",
+      "printed": "108.1333",
+      "source": "W49 results/eft.json min over admissible rungs and units of min_margin",
+      "source_value": 108.13330371519281
+    },
+    {
+      "line": 20,
+      "match": true,
+      "printed": "3.29\\times10^{15}",
+      "source": "W49 results/eft.json admissible M_SMG mass_gev",
+      "source_value": 3290000000000000.0
+    },
+    {
+      "line": 20,
+      "match": true,
+      "printed": "4.73256\\times10^{16}",
+      "source": "W49 results/eft.json admissible Lambda_sp_W48 mass_gev",
+      "source_value": 4.73256397277501e+16
+    },
+    {
+      "line": 20,
+      "match": true,
+      "printed": "100.5",
+      "source": "W49 results/e1.json species horizon key",
+      "source_value": 100.5
+    },
+    {
+      "line": 20,
+      "match": true,
+      "printed": "4.76005\\times10^{16}",
+      "source": "W49 results/e1.json species.horizons[100.5].root_gev_250",
+      "source_value": 4.760048420379767e+16
+    },
+    {
+      "line": 20,
+      "match": true,
+      "printed": "0.019546",
+      "source": "W49 results/e1.json species.horizons[100.5].root_over_mp_250",
+      "source_value": 0.019545563778577982
+    },
+    {
+      "line": 20,
+      "match": true,
+      "printed": "0.63246",
+      "source": "W49 results/eft.json rejected heavy_0p632_MP mass_gev / MP_GEV",
+      "source_value": 0.6324555320336759
+    },
+    {
+      "line": 20,
+      "match": true,
+      "printed": "10.5",
+      "source": "W49 results/e1.json species.horizons keys",
+      "source_value": 10.5
+    },
+    {
+      "line": 20,
+      "match": true,
+      "printed": "20.5",
+      "source": "W49 results/e1.json species.horizons keys",
+      "source_value": 20.5
+    },
+    {
+      "line": 20,
+      "match": true,
+      "printed": "40.5",
+      "source": "W49 results/e1.json species.horizons keys",
+      "source_value": 40.5
+    },
+    {
+      "line": 20,
+      "match": true,
+      "printed": "60.5",
+      "source": "W49 results/e1.json species.horizons keys",
+      "source_value": 60.5
+    },
+    {
+      "line": 20,
+      "match": true,
+      "printed": "4",
+      "source": "e1_spark.py species vector length (hh, gg, psipsi, scalar)",
+      "source_value": 4.0
+    },
+    {
+      "line": 20,
+      "match": true,
+      "printed": "5.3936\\times10^{17}",
+      "source": "W49 results/e1.json species.horizons[10.5].root_gev_250",
+      "source_value": 5.393586895214872e+17
+    },
+    {
+      "line": 20,
+      "match": true,
+      "printed": "4.7600\\times10^{16}",
+      "source": "W49 results/e1.json species.horizons[100.5].root_gev_250",
+      "source_value": 4.760048420379767e+16
+    },
+    {
+      "line": 20,
+      "match": true,
+      "printed": "125",
+      "source": "e1_spark.py tau2(a, 125)",
+      "source_value": 125.0
+    },
+    {
+      "line": 20,
+      "match": true,
+      "printed": "250",
+      "source": "e1_spark.py tau2(a, 250)",
+      "source_value": 250.0
+    },
+    {
+      "line": 20,
+      "match": true,
+      "printed": "0.65\\%",
+      "source": "W49 results/e1.json 100 * max(species.horizons[*].rel_truncation_shift)",
+      "source_value": 0.6530530182162277
+    },
+    {
+      "line": 20,
+      "match": true,
+      "printed": "9.0\\times10^{-13}",
+      "source": "W49 results/e1.json species.horizons[100.5].rel_truncation_shift",
+      "source_value": 9.030160242901613e-13
+    },
+    {
+      "line": 20,
+      "match": true,
+      "printed": "250",
+      "source": "e1_spark.py c2_numeric_all(250)",
+      "source_value": 250.0
+    },
+    {
+      "line": 20,
+      "match": true,
+      "printed": "6.41\\times10^{-13}",
+      "source": "W49 results/e1.json weyl_crossing_regge.c2_numeric_vs_flint_exact_max_rel",
+      "source_value": 6.405913157788107e-13
+    },
+    {
+      "line": 24,
+      "match": true,
+      "printed": "10",
+      "source": "make_figures.py / e1_spark.py 10x quadrature-doubling band",
+      "source_value": 10.0
+    },
+    {
+      "line": 24,
+      "match": true,
+      "printed": "0.85",
+      "source": "e1_spark.py linear_pw_alphas linspace start",
+      "source_value": 0.85
+    },
+    {
+      "line": 24,
+      "match": true,
+      "printed": "2.65",
+      "source": "e1_spark.py linear_pw_alphas linspace stop",
+      "source_value": 2.65
+    },
+    {
+      "line": 24,
+      "match": true,
+      "printed": "250",
+      "source": "e1_spark.py tau2(a, 250)",
+      "source_value": 250.0
+    },
+    {
+      "line": 24,
+      "match": true,
+      "printed": "125",
+      "source": "e1_spark.py tau2(a, 125)",
+      "source_value": 125.0
+    },
+    {
+      "line": 28,
+      "match": true,
+      "printed": "10^{-4}",
+      "source": "W49 results/e2.json grid.alpha_min",
+      "source_value": 0.0001
+    },
+    {
+      "line": 28,
+      "match": true,
+      "printed": "1000",
+      "source": "W49 results/e2.json grid.alpha_max",
+      "source_value": 1000.0
+    },
+    {
+      "line": 28,
+      "match": true,
+      "printed": "1",
+      "source": "W49 results/e2.json grid.min_b_over_rs",
+      "source_value": 1.0
+    },
+    {
+      "line": 28,
+      "match": true,
+      "printed": "10",
+      "source": "W49 results/e2.json grid.max_b_over_rs",
+      "source_value": 10.000000000000002
+    },
+    {
+      "line": 30,
+      "match": true,
+      "printed": "12",
+      "source": "W49 results/e2.json len(grid.channels)",
+      "source_value": 12.0
+    },
+    {
+      "line": 30,
+      "match": true,
+      "printed": "3",
+      "source": "W49 results/e2.json grid.block_size",
+      "source_value": 3.0
+    },
+    {
+      "line": 30,
+      "match": true,
+      "printed": "1.55\\times10^{-15}",
+      "source": "W49 results/e2.json pm.hankel_3pm_identity_rel_err",
+      "source_value": 1.5522960235214287e-15
+    },
+    {
+      "line": 34,
+      "match": true,
+      "printed": "38,610",
+      "source": "W48 results/eikonal.json grid.size",
+      "source_value": 38610.0
+    },
+    {
+      "line": 34,
+      "match": true,
+      "printed": "42,240",
+      "source": "W49 results/e2.json grid.size",
+      "source_value": 42240.0
+    },
+    {
+      "line": 34,
+      "match": true,
+      "printed": "+1,600",
+      "source": "W49 results/e2.json transplanckian_sub_ceiling.points",
+      "source_value": 1600.0
+    },
+    {
+      "line": 34,
+      "match": true,
+      "printed": "25,000",
+      "source": "W49 design_gate.json e2.min_points",
+      "source_value": 25000.0
+    },
+    {
+      "line": 35,
+      "match": true,
+      "printed": "10^{-15}",
+      "source": "W48 results/eikonal.json max(grid.max_singular_excess_by_mode) (upper bound)",
+      "source_value": 0.0
+    },
+    {
+      "line": 35,
+      "match": true,
+      "printed": "1.33\\times10^{-15}",
+      "source": "W49 results/e2.json max(grid.max_singular_excess_by_mode)",
+      "source_value": 1.3322676295501878e-15
+    },
+    {
+      "line": 35,
+      "match": true,
+      "printed": "10^{-9}",
+      "source": "W49 design_gate.json e2.contraction_abs_tol",
+      "source_value": 1e-09
+    },
+    {
+      "line": 36,
+      "match": true,
+      "printed": "32",
+      "source": "W49 results/e2.json spin_anchor.alpha",
+      "source_value": 32.0
+    },
+    {
+      "line": 36,
+      "match": true,
+      "printed": "104",
+      "source": "W49 results/e2.json spin_anchor.two_j",
+      "source_value": 104.0
+    },
+    {
+      "line": 36,
+      "match": true,
+      "printed": "-2.53\\times10^{-9}",
+      "source": "W48 results/eikonal.json spin_anchor.eikonal_max_singular_excess",
+      "source_value": -2.52858911586884e-09
+    },
+    {
+      "line": 36,
+      "match": true,
+      "printed": "2.49\\times10^{-5}",
+      "source": "W48 results/eikonal.json spin_anchor.phase_matching_error",
+      "source_value": 2.4927330582967038e-05
+    },
+    {
+      "line": 36,
+      "match": true,
+      "printed": "1.12\\times10^{-16}",
+      "source": "W49 results/e2.json spin_anchor.eikonal_max_singular_excess",
+      "source_value": 1.124716091176642e-16
+    },
+    {
+      "line": 36,
+      "match": true,
+      "printed": "5.94\\times10^{-5}",
+      "source": "W49 results/e2.json spin_anchor.phase_matching_error",
+      "source_value": 5.9433848549365774e-05
+    },
+    {
+      "line": 36,
+      "match": true,
+      "printed": "10^{-9}",
+      "source": "W49 design_gate.json e2.contraction_abs_tol",
+      "source_value": 1e-09
+    },
+    {
+      "line": 36,
+      "match": true,
+      "printed": "2\\times10^{-3}",
+      "source": "W49 design_gate.json e2.quadrature_scaled_tol (phase-matching tolerance)",
+      "source_value": 0.002
+    },
+    {
+      "line": 37,
+      "match": true,
+      "printed": "1.73593",
+      "source": "W48 results/eikonal.json boundary[alpha=1].one_sided_slope_gap_scaled",
+      "source_value": 1.735931896360044
+    },
+    {
+      "line": 37,
+      "match": true,
+      "printed": "5.81\\times10^{-6}",
+      "source": "W49 results/e2.json boundary[alpha=1].one_sided_slope_gap_1st_fine",
+      "source_value": 5.813834898948933e-06
+    },
+    {
+      "line": 37,
+      "match": true,
+      "printed": "1.30\\times10^{-9}",
+      "source": "W49 results/e2.json boundary[alpha=1].one_sided_slope_gap_2nd",
+      "source_value": 1.302958074766991e-09
+    },
+    {
+      "line": 37,
+      "match": true,
+      "printed": "10^{-4}",
+      "source": "W49 design_gate.json e2.slope_gap_scaled_tol",
+      "source_value": 0.0001
+    },
+    {
+      "line": 38,
+      "match": true,
+      "printed": "2.5",
+      "source": "W49 design_gate.json e2.boundary_alphas",
+      "source_value": 2.5
+    },
+    {
+      "line": 38,
+      "match": true,
+      "printed": "25",
+      "source": "W49 design_gate.json e2.boundary_alphas",
+      "source_value": 25.0
+    },
+    {
+      "line": 38,
+      "match": true,
+      "printed": "32",
+      "source": "W49 design_gate.json e2.boundary_alphas",
+      "source_value": 32.0
+    },
+    {
+      "line": 38,
+      "match": true,
+      "printed": "1.73593",
+      "source": "W48 results/eikonal.json max(boundary[*].one_sided_slope_gap_scaled)",
+      "source_value": 1.735931896360044
+    },
+    {
+      "line": 38,
+      "match": true,
+      "printed": "2.31\\times10^{-5}",
+      "source": "W49 results/e2.json max(boundary[*].one_sided_slope_gap_1st_fine)",
+      "source_value": 2.3059658748477436e-05
+    },
+    {
+      "line": 38,
+      "match": true,
+      "printed": "2.50\\times10^{-7}",
+      "source": "W49 results/e2.json max(boundary[*].one_sided_slope_gap_2nd)",
+      "source_value": 2.497007963430954e-07
+    },
+    {
+      "line": 38,
+      "match": true,
+      "printed": "10^{-4}",
+      "source": "W49 design_gate.json e2.slope_gap_scaled_tol",
+      "source_value": 0.0001
+    },
+    {
+      "line": 39,
+      "match": true,
+      "note": "not like-for-like: the W49 cell (+3.41e-5) is the minimum over all alphas incl. E < 0.01 M_P; on that domain W48 gives 3.40928e-05",
+      "printed": "+0.01785",
+      "source": "W48 results/eikonal.json min sub-ceiling (M=0.0194327) delay over rows with E in [0.01, 20] M_P",
+      "source_value": 0.01785084137182136
+    },
+    {
+      "line": 39,
+      "match": true,
+      "printed": "+3.41\\times10^{-5}",
+      "source": "W49 results/e2.json grid.sub_ceiling_min_delay_minus_fd_error",
+      "source_value": 3.409283471272225e-05
+    },
+    {
+      "line": 39,
+      "match": true,
+      "printed": "20",
+      "source": "W49 results/e2.json transplanckian_sub_ceiling.energy_max",
+      "source_value": 20.000000000000004
+    },
+    {
+      "line": 39,
+      "match": true,
+      "printed": "+0.6924",
+      "source": "W49 results/e2.json transplanckian_sub_ceiling.min_delay_minus_fd_error",
+      "source_value": 0.6923998217947228
+    },
+    {
+      "line": 40,
+      "match": true,
+      "printed": "-485.918",
+      "source": "W48 results/eikonal.json min(grid.min_delay_by_mode)",
+      "source_value": -485.91760992303534
+    },
+    {
+      "line": 40,
+      "match": true,
+      "printed": "+1.84\\times10^{-3}",
+      "source": "W49 results/e2.json grid.heavy_rungs_min_delay_minus_fd_error",
+      "source_value": 0.0018386044903505366
+    },
+    {
+      "line": 40,
+      "match": true,
+      "printed": "20",
+      "source": "W49 results/e2.json w48_diagnostic[alpha=1000].energy",
+      "source_value": 20.0
+    },
+    {
+      "line": 40,
+      "match": true,
+      "printed": "+20.36",
+      "source": "W49 results/e2.json w48_diagnostic[alpha=1000].w49_min_delay_128",
+      "source_value": 20.36156413664969
+    },
+    {
+      "line": 41,
+      "match": true,
+      "printed": "+0.104",
+      "source": "W48 results/eikonal.json control.original_delay",
+      "source_value": 0.10438201806631482
+    },
+    {
+      "line": 41,
+      "match": true,
+      "printed": "-11.944",
+      "source": "W48 results/eikonal.json control.injected_delay",
+      "source_value": -11.943608055806127
+    },
+    {
+      "line": 41,
+      "match": true,
+      "printed": "+0.1057",
+      "source": "W49 results/e2.json control.original_delay",
+      "source_value": 0.10574543212947247
+    },
+    {
+      "line": 41,
+      "match": true,
+      "printed": "-11.9423",
+      "source": "W49 results/e2.json control.injected_delay",
+      "source_value": -11.942292799922932
+    },
+    {
+      "line": 42,
+      "match": true,
+      "printed": "0.12471",
+      "source": "W48 results/eikonal.json max(quadrature_errors)",
+      "source_value": 0.12470817708677977
+    },
+    {
+      "line": 42,
+      "match": true,
+      "printed": "4.84\\times10^{-7}",
+      "source": "W49 results/e2.json max(quadrature_errors)",
+      "source_value": 4.840193378319313e-07
+    },
+    {
+      "line": 42,
+      "match": true,
+      "printed": "65",
+      "source": "W49 results/e2.json len(quadrature_errors)",
+      "source_value": 65.0
+    },
+    {
+      "line": 42,
+      "match": true,
+      "printed": "2\\times10^{-3}",
+      "source": "W49 design_gate.json e2.quadrature_scaled_tol",
+      "source_value": 0.002
+    },
+    {
+      "line": 43,
+      "match": true,
+      "printed": "2.8\\times10^{-7}",
+      "source": "W48 results/eikonal.json pm.scaled_errors[0]",
+      "source_value": 2.816197452264515e-07
+    },
+    {
+      "line": 43,
+      "match": true,
+      "printed": "1.0",
+      "source": "W48 results/eikonal.json pm.scaled_errors[2]",
+      "source_value": 0.9999991078769478
+    },
+    {
+      "line": 43,
+      "match": true,
+      "note": "self-referential check (static.json)",
+      "printed": "2.82\\times10^{-7}",
+      "source": "W49 results/e2.json pm.scaled_errors[0]",
+      "source_value": 2.8225503357311707e-07
+    },
+    {
+      "line": 43,
+      "match": true,
+      "note": "measures the inserted delta_1^{2PM,q} (static.json)",
+      "printed": "1.36\\times10^{-7}",
+      "source": "W49 results/e2.json pm.scaled_errors[1]",
+      "source_value": 1.3578717259709225e-07
+    },
+    {
+      "line": 43,
+      "match": true,
+      "note": "self-referential check (static.json)",
+      "printed": "6.19\\times10^{-7}",
+      "source": "W49 results/e2.json pm.scaled_errors[2]",
+      "source_value": 6.189876636084491e-07
+    },
+    {
+      "line": 43,
+      "match": true,
+      "printed": "10^{-4}",
+      "source": "W49 design_gate.json e2.pm_scaled_tol",
+      "source_value": 0.0001
+    },
+    {
+      "line": 44,
+      "match": true,
+      "printed": "4/3",
+      "source": "W49 results/e2.json pm.theta_3pm_exact",
+      "source_value": 1.3333333333333333
+    },
+    {
+      "line": 44,
+      "match": true,
+      "printed": "1.333344",
+      "source": "W49 results/e2.json pm.theta_3pm_coeff",
+      "source_value": 1.3333436334195259
+    },
+    {
+      "line": 44,
+      "match": true,
+      "printed": "7.73\\times10^{-6}",
+      "source": "W49 results/e2.json pm.theta_3pm_rel_err",
+      "source_value": 7.725064644470425e-06
+    },
+    {
+      "line": 44,
+      "match": true,
+      "printed": "10^{-4}",
+      "source": "W49 design_gate.json e2.pm_scaled_tol",
+      "source_value": 0.0001
+    },
+    {
+      "line": 46,
+      "match": true,
+      "printed": "1.736",
+      "source": "W48 results/eikonal.json boundary[alpha=1].one_sided_slope_gap_scaled",
+      "source_value": 1.735931896360044
+    },
+    {
+      "line": 46,
+      "match": true,
+      "printed": "-485.9",
+      "source": "W48 results/eikonal.json min(grid.min_delay_by_mode)",
+      "source_value": -485.91760992303534
+    },
+    {
+      "line": 46,
+      "match": true,
+      "printed": "0.125",
+      "source": "W48 results/eikonal.json max(quadrature_errors)",
+      "source_value": 0.12470817708677977
+    },
+    {
+      "line": 46,
+      "match": true,
+      "printed": "five",
+      "source": "W49 results/e2.json len(grid.mass_rungs_over_mp)",
+      "source_value": 5.0
+    },
+    {
+      "line": 47,
+      "match": true,
+      "printed": "1.0",
+      "source": "W49 design_gate.json e2.boundary_alphas",
+      "source_value": 1.0
+    },
+    {
+      "line": 47,
+      "match": true,
+      "printed": "2.5",
+      "source": "W49 design_gate.json e2.boundary_alphas",
+      "source_value": 2.5
+    },
+    {
+      "line": 47,
+      "match": true,
+      "printed": "25.0",
+      "source": "W49 design_gate.json e2.boundary_alphas",
+      "source_value": 25.0
+    },
+    {
+      "line": 47,
+      "match": true,
+      "printed": "32.0",
+      "source": "W49 design_gate.json e2.boundary_alphas",
+      "source_value": 32.0
+    },
+    {
+      "line": 47,
+      "match": true,
+      "printed": "five",
+      "source": "W49 results/e2.json len(grid.mass_rungs_over_mp)",
+      "source_value": 5.0
+    },
+    {
+      "line": 47,
+      "match": true,
+      "printed": "64",
+      "source": "W49 results/e2.json boundary[*].points (min)",
+      "source_value": 64.0
+    },
+    {
+      "line": 47,
+      "match": true,
+      "printed": "5\\times10^{-6}",
+      "source": "W49 design_gate.json e2.boundary_first_order_steps[0]",
+      "source_value": 5e-06
+    },
+    {
+      "line": 47,
+      "match": true,
+      "printed": "2.5\\times10^{-6}",
+      "source": "W49 design_gate.json e2.boundary_first_order_steps[1]",
+      "source_value": 2.5e-06
+    },
+    {
+      "line": 47,
+      "match": true,
+      "printed": "0.5000",
+      "source": "W49 results/e2.json boundary[alpha=1.0].slope_halving_ratio",
+      "source_value": 0.4999992451559885
+    },
+    {
+      "line": 47,
+      "match": true,
+      "printed": "0.4981",
+      "source": "W49 results/e2.json boundary[alpha=2.5].slope_halving_ratio",
+      "source_value": 0.49809190153446015
+    },
+    {
+      "line": 47,
+      "match": true,
+      "printed": "0.5000",
+      "source": "W49 results/e2.json boundary[alpha=25.0].slope_halving_ratio",
+      "source_value": 0.49998644414226995
+    },
+    {
+      "line": 47,
+      "match": true,
+      "printed": "0.5000",
+      "source": "W49 results/e2.json boundary[alpha=32.0].slope_halving_ratio",
+      "source_value": 0.4999813923973327
+    },
+    {
+      "line": 47,
+      "match": true,
+      "printed": "2.50\\times10^{-7}",
+      "source": "W49 results/e2.json max(boundary[*].one_sided_slope_gap_2nd)",
+      "source_value": 2.497007963430954e-07
+    },
+    {
+      "line": 48,
+      "match": true,
+      "printed": "0.63246",
+      "source": "W49 design_gate.json e2.heavy_masses_over_mp[-1]",
+      "source_value": 0.6324555320336759
+    },
+    {
+      "line": 48,
+      "match": true,
+      "printed": "+9.77\\times10^{-3}",
+      "source": "W49 results/e2.json grid.per_mass_min_delay[0.63245553]",
+      "source_value": 0.009774257948020304
+    },
+    {
+      "line": 48,
+      "match": true,
+      "printed": "+20.36",
+      "source": "W49 results/e2.json w48_diagnostic[alpha=1000].w49_min_delay_128",
+      "source_value": 20.36156413664969
+    },
+    {
+      "line": 48,
+      "match": true,
+      "printed": "20",
+      "source": "W49 results/e2.json w48_diagnostic[alpha=1000].energy",
+      "source_value": 20.0
+    },
+    {
+      "line": 48,
+      "match": true,
+      "printed": "0.01955",
+      "source": "W49 results/e1.json species.horizons[100.5].root_over_mp_250",
+      "source_value": 0.019545563778577982
+    },
+    {
+      "line": 48,
+      "match": true,
+      "printed": "0.0194327",
+      "source": "W49 design_gate.json e2.sub_ceiling_masses_over_mp[1]",
+      "source_value": 0.01943270798886
+    },
+    {
+      "line": 48,
+      "match": true,
+      "printed": "1000",
+      "source": "W49 results/e2.json transplanckian_sub_ceiling.alpha_min",
+      "source_value": 1000.0
+    },
+    {
+      "line": 48,
+      "match": true,
+      "printed": "1.0592\\times10^6",
+      "source": "W49 results/e2.json transplanckian_sub_ceiling.alpha_max",
+      "source_value": 1059237.486268207
+    },
+    {
+      "line": 48,
+      "match": true,
+      "printed": "1,600",
+      "source": "W49 results/e2.json transplanckian_sub_ceiling.points",
+      "source_value": 1600.0
+    },
+    {
+      "line": 48,
+      "match": true,
+      "printed": "4.57\\times10^{-14}",
+      "source": "W49 results/e2.json transplanckian_sub_ceiling.voronoi_regge_overlap_alpha1000",
+      "source_value": 4.5690653719801915e-14
+    },
+    {
+      "line": 48,
+      "match": true,
+      "printed": "1000",
+      "source": "e2_eikonal_3pm.py overlap evaluated at smear_cinf(1000.0, ...)",
+      "source_value": 1000.0
+    },
+    {
+      "line": 48,
+      "match": true,
+      "printed": "20",
+      "source": "W49 results/e2.json transplanckian_sub_ceiling.energy_max",
+      "source_value": 20.000000000000004
+    },
+    {
+      "line": 48,
+      "match": true,
+      "printed": "+0.6924",
+      "source": "W49 results/e2.json transplanckian_sub_ceiling.min_delay_minus_fd_error",
+      "source_value": 0.6923998217947228
+    },
+    {
+      "line": 48,
+      "match": true,
+      "printed": "-6.66\\times10^{-3}",
+      "source": "W49 results/e2.json max(transplanckian_sub_ceiling.max_singular_excess_by_mode)",
+      "source_value": -0.0066555452773136015
+    },
+    {
+      "line": 48,
+      "match": true,
+      "printed": "+1.67\\times10^{-3}",
+      "source": "W49 results/e2.json transplanckian_sub_ceiling.min_absorption_scaled",
+      "source_value": 0.0016694480459804129
+    },
+    {
+      "line": 49,
+      "match": true,
+      "printed": "32",
+      "source": "W49 results/e2.json spin_anchor.alpha",
+      "source_value": 32.0
+    },
+    {
+      "line": 49,
+      "match": true,
+      "printed": "104",
+      "source": "W49 results/e2.json spin_anchor.two_j",
+      "source_value": 104.0
+    },
+    {
+      "line": 49,
+      "match": true,
+      "printed": "-4.5238\\times10^{-13}",
+      "source": "W49 results/e2.json spin_anchor.born_min",
+      "source_value": -4.5238125005476724e-13
+    },
+    {
+      "line": 49,
+      "match": true,
+      "printed": "2.36\\times10^{-22}",
+      "source": "W49 results/e2.json spin_anchor.born_quadrature_error",
+      "source_value": 2.361600648838894e-22
+    },
+    {
+      "line": 49,
+      "match": true,
+      "printed": "105",
+      "source": "W49 results/e2.json spin_anchor.two_j + 1",
+      "source_value": 105.0
+    },
+    {
+      "line": 49,
+      "match": true,
+      "printed": "2.259\\times10^7",
+      "source": "W49 results/e2.json spin_anchor.b_over_rs",
+      "source_value": 22593511.061329816
+    },
+    {
+      "line": 49,
+      "match": true,
+      "printed": "1.12\\times10^{-16}",
+      "source": "W49 results/e2.json spin_anchor.eikonal_max_singular_excess",
+      "source_value": 1.124716091176642e-16
+    },
+    {
+      "line": 49,
+      "match": true,
+      "printed": "5.94\\times10^{-5}",
+      "source": "W49 results/e2.json spin_anchor.phase_matching_error",
+      "source_value": 5.9433848549365774e-05
+    },
+    {
+      "line": 53,
+      "match": true,
+      "printed": "12",
+      "source": "W49 results/e2.json len(grid.channels)",
+      "source_value": 12.0
+    },
+    {
+      "line": 53,
+      "match": true,
+      "printed": "3",
+      "source": "W49 results/e2.json grid.block_size",
+      "source_value": 3.0
+    },
+    {
+      "line": 53,
+      "match": true,
+      "printed": "64",
+      "source": "W49 results/e2.json len(impact_ratios)",
+      "source_value": 64.0
+    },
+    {
+      "line": 53,
+      "match": true,
+      "printed": "five",
+      "source": "W49 results/e2.json len(grid.mass_rungs_over_mp)",
+      "source_value": 5.0
+    },
+    {
+      "line": 53,
+      "match": true,
+      "printed": "10^{-4}",
+      "source": "W49 results/e2.json grid.alpha_min",
+      "source_value": 0.0001
+    },
+    {
+      "line": 53,
+      "match": true,
+      "printed": "1000",
+      "source": "W49 results/e2.json grid.alpha_max",
+      "source_value": 1000.0
+    },
+    {
+      "line": 53,
+      "match": true,
+      "printed": "20",
+      "source": "W49 results/e2.json transplanckian_sub_ceiling.energy_max",
+      "source_value": 20.000000000000004
+    },
+    {
+      "line": 53,
+      "match": true,
+      "printed": "2.5\\times10^{-6}",
+      "source": "W49 design_gate.json e2.boundary_first_order_steps[1]",
+      "source_value": 2.5e-06
+    },
+    {
+      "line": 53,
+      "match": true,
+      "printed": "10^{-4}",
+      "source": "W49 design_gate.json e2.boundary_second_order_step",
+      "source_value": 0.0001
+    },
+    {
+      "line": 53,
+      "match": true,
+      "printed": "10^{-4}",
+      "source": "W49 design_gate.json e2.slope_gap_scaled_tol",
+      "source_value": 0.0001
+    },
+    {
+      "line": 53,
+      "match": true,
+      "printed": "1.736",
+      "source": "W48 results/eikonal.json boundary[alpha=1].one_sided_slope_gap_scaled",
+      "source_value": 1.735931896360044
+    },
+    {
+      "line": 53,
+      "match": true,
+      "printed": "4/3",
+      "source": "W49 results/e2.json pm.theta_3pm_exact",
+      "source_value": 1.3333333333333333
+    },
+    {
+      "line": 57,
+      "match": true,
+      "printed": "4.36.0",
+      "source": "W49 results/lean.json version",
+      "source_value": null
+    },
+    {
+      "line": 57,
+      "match": true,
+      "printed": "0",
+      "source": "W49 results/lean.json imports",
+      "source_value": 0.0
+    },
+    {
+      "line": 57,
+      "match": true,
+      "printed": "0",
+      "source": "W49 results/lean.json sorry",
+      "source_value": 0.0
+    },
+    {
+      "line": 57,
+      "match": true,
+      "printed": "0",
+      "source": "W49 results/lean.json warnings",
+      "source_value": 0.0
+    },
+    {
+      "line": 57,
+      "match": true,
+      "printed": "14",
+      "source": "W49 results/lean.json theorem_count",
+      "source_value": 14.0
+    },
+    {
+      "line": 57,
+      "match": true,
+      "note": "Lean hypothesis encodes the conclusion (static.json)",
+      "printed": "4",
+      "source": "lean/Wave49.lean deflection3PMCubicCoeff conclusion c3_num = 4",
+      "source_value": 4.0
+    },
+    {
+      "line": 57,
+      "match": true,
+      "printed": "4",
+      "source": "lean/Wave49.lean dhrvUltraRelativisticSum",
+      "source_value": 4.0
+    },
+    {
+      "line": 57,
+      "match": true,
+      "printed": "-36",
+      "source": "lean/Wave49.lean annihilationSignedCycle",
+      "source_value": -36.0
+    },
+    {
+      "line": 57,
+      "match": true,
+      "printed": "-16",
+      "source": "lean/Wave49.lean annihilationTrace",
+      "source_value": -16.0
+    },
+    {
+      "line": 57,
+      "match": true,
+      "printed": "105",
+      "source": "lean/Wave49.lean highSpinLanger",
+      "source_value": 105.0
+    },
+    {
+      "line": 57,
+      "match": true,
+      "printed": "14",
+      "source": "W49 results/lean.json mutations_killed_count",
+      "source_value": 14.0
+    }
+  ],
+  "report": "exploratory/wave49_cinf_eikonal_3pm_bridge/report.md",
+  "report_lines": 59,
+  "skipped_tokens": [
+    {
+      "line": 3,
+      "reason": "formula exponents/coefficients",
+      "token": "2G_N^3 s^2/b^2, (R_s/b_J)^3"
+    },
+    {
+      "line": 3,
+      "reason": "boundary location label (design boundary alpha)",
+      "token": "alpha = 1"
+    },
+    {
+      "line": 7,
+      "reason": "hashes / task labels",
+      "token": "commit SHAs, Task 0"
+    },
+    {
+      "line": 9,
+      "reason": "host address / architecture label",
+      "token": "100.76.107.42, AArch64"
+    },
+    {
+      "line": 13,
+      "reason": "formula of the replaced W48 weights",
+      "token": "30(u-1)^2(2-u)^2, x^{-2}sqrt(1-1/x)"
+    },
+    {
+      "line": 17,
+      "reason": "formula / open-interval statement",
+      "token": "1/((n-1)!n!), (0, 1)"
+    },
+    {
+      "line": 18,
+      "reason": "family label / sign convention / exponent",
+      "token": "6-family, -1 crossing sign, s^0"
+    },
+    {
+      "line": 20,
+      "reason": "symbolic wall / label / hash",
+      "token": "M_P/2, J=2, SM48, bounds SHA"
+    },
+    {
+      "line": 24,
+      "reason": "location / label / symbolic wall",
+      "token": "alpha=1, J=2, M_P/2"
+    },
+    {
+      "line": 29,
+      "reason": "formula indices",
+      "token": "delta_0 + delta_1 + delta_2"
+    },
+    {
+      "line": 30,
+      "reason": "formula constants and labels",
+      "token": "exp(1-1/(1-2r^2)), G_N^2, 2G_N^3 s^2/b^2, 2D, 1-loop/2-loop"
+    },
+    {
+      "line": 43,
+      "reason": "not a number; W48 committed 2PM scaled error is 1.329",
+      "token": "W48 2PM 'n/a'"
+    },
+    {
+      "line": 32,
+      "reason": "wave labels",
+      "token": "Wave 48/49 header"
+    },
+    {
+      "line": 46,
+      "reason": "location label / formula exponents",
+      "token": "alpha = 1, q^{-2}ln(q/mu), (M/M_P)^4"
+    },
+    {
+      "line": 47,
+      "reason": "order symbols",
+      "token": "O(h), O(1), O(h^{-1/2})"
+    },
+    {
+      "line": 48,
+      "reason": "symbolic wall / unit radius",
+      "token": "M_P/2, b = R_s"
+    },
+    {
+      "line": 53,
+      "reason": "location label / doubling symbol",
+      "token": "alpha=1, N -> 2N"
+    },
+    {
+      "line": 57,
+      "reason": "labels / flag",
+      "token": "N_f=48, SM48, -j1"
+    },
+    {
+      "line": 1,
+      "reason": "title / scope labels",
+      "token": "C^infty, 2-loop, 3PM, 1PM+2PM+3PM, 4D"
+    },
+    {
+      "line": 26,
+      "reason": "title / scope labels",
+      "token": "C^infty, 2-loop, 3PM, 1PM+2PM+3PM, 4D"
+    },
+    {
+      "line": 59,
+      "reason": "title / scope labels",
+      "token": "C^infty, 2-loop, 3PM, 1PM+2PM+3PM, 4D"
+    }
+  ],
+  "tolerance_rule": "a printed number matches when |printed - source| <= half a unit in its last printed digit plus 1e-12 relative; numbers without a committed source and without an external run-log confirmation are unsourced",
+  "unsourced": [
+    {
+      "line": 9,
+      "note": "baseline snapshot archive gzip bytes: not in spark_ledger.json, not in the run log",
+      "printed": "1,788,410"
+    },
+    {
+      "line": 9,
+      "note": "child snapshot archive gzip bytes: not in spark_ledger.json, not in the run log",
+      "printed": "1,788,427"
+    }
+  ],
+  "w48_sources": [
+    "exploratory/wave48_unified_eikonal_horizon_bridge/results/eikonal.json"
+  ]
+}
