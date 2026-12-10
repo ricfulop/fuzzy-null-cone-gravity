@@ -1,0 +1,195 @@
+{
+  "attack3_nonstring_klt_killed": {
+    "killed": 14,
+    "total": 14
+  },
+  "boundary_status": {
+    "B1_cosmological_constant": "QUARANTINED (Str(M^0)=-129, W49 W1/W2 obstructed, W4 walls)",
+    "B2_nonperturbative_uv_edge": "QUARANTINED (Theorem A finite-shell UV edge = 193.41)",
+    "B3_eikonal_3pm_box": "QUARANTINED (A3/A4/A5 subtracted box remainder above 20 M_P)",
+    "B4_page_6pt_svd": "CLOSED (PR #107: 512-rot spread <= 6.68e-14, 6pt MRK <= 1.99909 < 2)",
+    "B5_four_regulators": "CLOSED (PR #106: R1, R2, R3, R4 strictly non-conflated)"
+  },
+  "moonshot4_nonstring_survivors": {
+    "controls_passed": 2,
+    "passed": 0,
+    "total": 24
+  },
+  "panel_id": "fig03_qg_landscape_rival_kills",
+  "pass_fail_matrix": [
+    {
+      "B1_B3_Frontier": "QUARANTINED",
+      "B4_Page_6pt": "CLOSED",
+      "G1_EFT": "PASS",
+      "G2_Regge": "PASS",
+      "G3_KLT_6pt": "PASS",
+      "G4_Causality": "PASS",
+      "G5_SM48_Cosmo": "PASS",
+      "paradigm": "Type II / C^inf KLT + C1a-N1",
+      "score_summary": "All tested gates PASS; B1-B3 open"
+    },
+    {
+      "B1_B3_Frontier": "FAIL",
+      "B4_Page_6pt": "FAIL",
+      "G1_EFT": "PARTIAL",
+      "G2_Regge": "FAIL",
+      "G3_KLT_6pt": "FAIL",
+      "G4_Causality": "FAIL",
+      "G5_SM48_Cosmo": "OPEN",
+      "paradigm": "14/14 Non-String KLT Trees (A3)",
+      "score_summary": "0/14 survive (BCJ/Regge/Sylvester)"
+    },
+    {
+      "B1_B3_Frontier": "FAIL",
+      "B4_Page_6pt": "FAIL",
+      "G1_EFT": "PASS",
+      "G2_Regge": "FAIL",
+      "G3_KLT_6pt": "FAIL",
+      "G4_Causality": "FAIL",
+      "G5_SM48_Cosmo": "FAIL",
+      "paradigm": "AS / FRG Vertex & eta_N (M4)",
+      "score_summary": "Phi_min = 1.8003; eta_N != 0 kill"
+    },
+    {
+      "B1_B3_Frontier": "FAIL",
+      "B4_Page_6pt": "FAIL",
+      "G1_EFT": "PASS",
+      "G2_Regge": "FAIL",
+      "G3_KLT_6pt": "FAIL",
+      "G4_Causality": "FAIL",
+      "G5_SM48_Cosmo": "FAIL",
+      "paradigm": "Fakeon / Lee-Wick / IDG (M4)",
+      "score_summary": "5.013 sigma_t advance; UHP ghosts"
+    },
+    {
+      "B1_B3_Frontier": "FAIL",
+      "B4_Page_6pt": "FAIL",
+      "G1_EFT": "PASS",
+      "G2_Regge": "FAIL",
+      "G3_KLT_6pt": "FAIL",
+      "G4_Causality": "FAIL",
+      "G5_SM48_Cosmo": "FAIL",
+      "paradigm": "Causal-Set BD4 / BBL (M4)",
+      "score_summary": "UHP complex pole; alpha = 4.00"
+    },
+    {
+      "B1_B3_Frontier": "FAIL",
+      "B4_Page_6pt": "FAIL",
+      "G1_EFT": "PASS",
+      "G2_Regge": "FAIL",
+      "G3_KLT_6pt": "FAIL",
+      "G4_Causality": "FAIL",
+      "G5_SM48_Cosmo": "FAIL",
+      "paradigm": "LQG / Spin-Foam / DSR (M4, W39)",
+      "score_summary": "Disp. defect 0.82-1.12; 0/24 M4"
+    },
+    {
+      "B1_B3_Frontier": "FAIL",
+      "B4_Page_6pt": "FAIL",
+      "G1_EFT": "FAIL",
+      "G2_Regge": "FAIL",
+      "G3_KLT_6pt": "FAIL",
+      "G4_Causality": "FAIL",
+      "G5_SM48_Cosmo": "FAIL",
+      "paradigm": "Pure Matrix / IKKT (W8, W36-B)",
+      "score_summary": "O(1) spin-2 gap; covariance defect"
+    },
+    {
+      "B1_B3_Frontier": "FAIL",
+      "B4_Page_6pt": "FAIL",
+      "G1_EFT": "PARTIAL",
+      "G2_Regge": "PARTIAL",
+      "G3_KLT_6pt": "FAIL",
+      "G4_Causality": "FAIL",
+      "G5_SM48_Cosmo": "FAIL",
+      "paradigm": "16 Legacy ToE Paradigms (W39-C)",
+      "score_summary": "0/16 survive W39-C 6-gate audit"
+    }
+  ],
+  "positivity_causality_plane": [
+    {
+      "data_category": "archived_c1a_n1_model",
+      "disp_or_obstruction": 1.041e-06,
+      "id": "typeII_cinf_klt",
+      "label": "Type II / C^inf KLT + 6pt MRK (B4 closed)",
+      "note": "192/192 6pt slopes <= 1.99909 < 2; Ward=0; 20 M_P eikonal",
+      "regge_or_causality_index": 1.9990902049335826,
+      "status": "SURVIVES_TESTED_GATES"
+    },
+    {
+      "data_category": "archived_c1a_n1_model",
+      "disp_or_obstruction": 1.8003,
+      "id": "as_frg_vertex",
+      "label": "AS / FRG vertex-dressed (V5 Knorr)",
+      "note": "Global DE Phi_min = 1.8003 > 0 (93,850 evals, 6 families)",
+      "regge_or_causality_index": 2.0,
+      "status": "FALSIFIED"
+    },
+    {
+      "data_category": "archived_c1a_n1_model",
+      "disp_or_obstruction": 1.49,
+      "id": "as_eta_pos",
+      "label": "AS / FRG eta_N = +0.50 (+1.04 Fehre)",
+      "note": "Super-Regge alpha = 2 + eta_N (2.50..3.04); eta_N < 0 forces int(sigma)=-1 ghost",
+      "regge_or_causality_index": 2.5,
+      "status": "FALSIFIED"
+    },
+    {
+      "data_category": "archived_c1a_n1_model",
+      "disp_or_obstruction": 1.06,
+      "id": "fakeon_lw",
+      "label": "Fakeon / Lee-Wick macrocausality",
+      "note": "|<t>|/sigma_t = 2 sqrt(2 pi) = 5.013 sigma_t advance (CEMZ |dt|E = 16)",
+      "regge_or_causality_index": 5.0133,
+      "status": "FALSIFIED"
+    },
+    {
+      "data_category": "archived_c1a_n1_model",
+      "disp_or_obstruction": 0.691,
+      "id": "causal_set_bd4",
+      "label": "Causal-Set BD4 nonlocal Box_rho",
+      "note": "Physical-sheet UHP complex mass pole + alpha = 4.00",
+      "regge_or_causality_index": 4.0,
+      "status": "FALSIFIED"
+    },
+    {
+      "data_category": "archived_c1a_n1_model",
+      "disp_or_obstruction": 0.3544,
+      "id": "nonstring_klt_14",
+      "label": "14/14 non-string KLT trees (Attack 3)",
+      "note": "CHR alpha=3.00, BCJ defect 0.196-0.354, Coon d22/5pt & Sandwich Sylvester fails",
+      "regge_or_causality_index": 3.0,
+      "status": "FALSIFIED"
+    },
+    {
+      "data_category": "archived_c1a_n1_model",
+      "disp_or_obstruction": 1.0,
+      "id": "pure_matrix_ikkt",
+      "label": "Pure Matrix / IKKT (W8, W36-B)",
+      "note": "O(1) spin-2 mass gap & finite-matrix Lorentz covariance defect (norm 49)",
+      "regge_or_causality_index": 2.65,
+      "status": "FALSIFIED"
+    },
+    {
+      "data_category": "archived_c1a_n1_model",
+      "disp_or_obstruction": 1.73593,
+      "id": "w48_alpha1_cusp",
+      "label": "Wave 48 sharp alpha = 1 cusp",
+      "note": "One-sided slope gap 1.7359 at alpha=1 (resolved by smooth C^inf kernel)",
+      "regge_or_causality_index": 2.15,
+      "status": "FALSIFIED"
+    }
+  ],
+  "wave39c_legacy_survivors": {
+    "passed": 0,
+    "total": 16
+  },
+  "wave53_6pt_klt": {
+    "double_soft_consec_mp_max": 1.1689957309186253e-11,
+    "multi_regge_all_below_2": true,
+    "multi_regge_max_slope": 1.9990902049335826,
+    "multi_regge_slopes_total": 192,
+    "ward_diffeo_max": 0.0,
+    "ward_u1_max": 0.0
+  }
+}
