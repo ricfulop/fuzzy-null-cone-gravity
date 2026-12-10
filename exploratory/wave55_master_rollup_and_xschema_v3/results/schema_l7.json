@@ -1,0 +1,2458 @@
+{
+  "clean_clone_custody": {
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9": {
+      "object_absent": true,
+      "unreachable": true
+    },
+    "417c8bef2b3726c30a2850eb7ae417347029945": {
+      "object_absent": true,
+      "unreachable": true
+    },
+    "417c8bef2b3726c30a28f50eb7ae417347029945": {
+      "object_absent": true,
+      "unreachable": true
+    },
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8": {
+      "object_absent": true,
+      "unreachable": true
+    },
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9": {
+      "object_absent": true,
+      "unreachable": true
+    }
+  },
+  "counterfactuals": {
+    "F0": {
+      "bundle_reason": "record.pillar_H GigaLean counts mismatch vs supplied gigalean ledger",
+      "credited_heads": 7,
+      "expected_record": "PARTIAL_R3",
+      "pillars": [],
+      "pinned_pr107_bundle": "INVALID_FAIL_CLOSED",
+      "record": "PARTIAL_R3"
+    },
+    "F1": {
+      "bundle_reason": "L6-31: record.pillar_B4a vs pinned pr107.dressing_max_abs_vs_mp60: float mismatch (1.4654898187784922e-24 != 1.5089583830557185e-24)",
+      "credited_heads": 7,
+      "expected_record": "PARTIAL_R3",
+      "pillars": [
+        "1"
+      ],
+      "pinned_pr107_bundle": "INVALID_FAIL_CLOSED",
+      "record": "PARTIAL_R3"
+    },
+    "F123": {
+      "bundle_reason": "L6-31: record.pillar_B4a vs pinned pr107.dressing_max_abs_vs_mp60: float mismatch (1.4654898187784922e-24 != 1.5089583830557185e-24)",
+      "credited_heads": 7,
+      "expected_record": "PARTIAL_R3",
+      "pillars": [
+        "1",
+        "2",
+        "3"
+      ],
+      "pinned_pr107_bundle": "INVALID_FAIL_CLOSED",
+      "record": "PARTIAL_R3"
+    },
+    "F123_signature_content_only": {
+      "bundle_reason": "L6-31: record.pillar_B4a vs pinned pr107.dressing_max_abs_vs_mp60: float mismatch (1.4654898187784922e-24 != 1.5089583830557185e-24)",
+      "credited_heads": 12,
+      "expected_record": "SCHEMA_V5_R3_VERIFIED",
+      "pillars": [
+        "1",
+        "2",
+        "3"
+      ],
+      "pinned_pr107_bundle": "INVALID_FAIL_CLOSED",
+      "record": "SCHEMA_V5_R3_VERIFIED"
+    },
+    "F2": {
+      "bundle_reason": "L6-32: record.pillar_B4b vs pinned pr107.max_spreads.mutual_info: float mismatch (4.440892098500626e-15 != 5.329070518200751e-15)",
+      "credited_heads": 7,
+      "expected_record": "PARTIAL_R3",
+      "pillars": [
+        "2"
+      ],
+      "pinned_pr107_bundle": "INVALID_FAIL_CLOSED",
+      "record": "PARTIAL_R3"
+    },
+    "F3": {
+      "bundle_reason": "L6-33/L6-39: record.pillar_B4c vs pinned pr107.collinear_2to1_max: float mismatch (1.3043524729639062e-12 != 9.883198522301426e-13)",
+      "credited_heads": 7,
+      "expected_record": "PARTIAL_R3",
+      "pillars": [
+        "3"
+      ],
+      "pinned_pr107_bundle": "INVALID_FAIL_CLOSED",
+      "record": "PARTIAL_R3"
+    },
+    "archived_control": {
+      "bundle_reason": null,
+      "credited_heads": 12,
+      "expected_record": "SCHEMA_V5_R3_VERIFIED",
+      "pillars": [],
+      "pinned_pr107_bundle": "SCHEMA_V5_R3_VERIFIED",
+      "record": "SCHEMA_V5_R3_VERIFIED"
+    }
+  },
+  "fixtures": [
+    {
+      "detail": "duplicate JSON key: schema_revision",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "escaped duplicate revision key",
+      "id": "L7-01",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "nonfinite value",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "raw Ward residual NaN",
+      "id": "L7-02",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "nonfinite value",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "raw Ward residual Infinity",
+      "id": "L7-03",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "nonfinite value",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "raw Ward residual 1e10000",
+      "id": "L7-04",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "A nonzero negative decimal underflows to IEEE-754 zero. This is a gap for exact-decimal consumers.",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "raw Ward residual -1e-10000",
+      "id": "L7-05",
+      "observed": "SCHEMA_V5_R3_VERIFIED",
+      "outcome": "binding_gap",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "",
+      "expected": "SCHEMA_V5_R3_VERIFIED",
+      "fixture": "raw Ward residual 5e-324",
+      "id": "L7-06",
+      "observed": "SCHEMA_V5_R3_VERIFIED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "pillar_B4c:spec_unmet",
+      "expected": "PARTIAL_R3",
+      "fixture": "Cyrillic lookalike in a sector identifier",
+      "id": "L7-07",
+      "observed": "PARTIAL_R3",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "L07: lean.source_sha256 invalid or degenerate 64-hex digest: '59A4F4120C4F377C67F278B3AF17B96916399441B6174A9F7C12F9C4032C45CF'",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "upper-case Lean digest",
+      "id": "L7-08",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "L07: lean.source_sha256 invalid or degenerate 64-hex digest: 'sha256:59a4f4120c4f377c67f278b3af17b96916399441b6174a9f7c12f9c4032c45cf'",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "prefixed Lean digest",
+      "id": "L7-09",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "Caller-selected Lean path. Bytes and live compilation remain bound; this is not a pinned Git path.",
+      "expected": "SCHEMA_V5_R3_VERIFIED",
+      "fixture": "explicit decomposed Unicode symlink alias",
+      "id": "L7-10",
+      "observed": "SCHEMA_V5_R3_VERIFIED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "Caller-selected path with matching bytes; check the Git path separately.",
+      "expected": "SCHEMA_V5_R3_VERIFIED",
+      "fixture": "explicit parent path with unchanged bytes",
+      "id": "L7-11",
+      "observed": "SCHEMA_V5_R3_VERIFIED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "A literal tree lookup by object and path does not traverse the filesystem.",
+      "expected": "rejected",
+      "fixture": "parent segment inside Git blob selector",
+      "id": "L7-12",
+      "observed": "rejected",
+      "outcome": "holds",
+      "surface": "pinned Git plumbing"
+    },
+    {
+      "detail": "L07: Lean source_sha256 mismatch: audit=59a4f4120c4f377c67f278b3af17b96916399441b6174a9f7c12f9c4032c45cf != disk=109912fc7c16e811b22e1c228eb8ad0340017fd7678307e5e483f99b02b05fd6",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "same-length Lean edit with stale digest",
+      "id": "L7-13",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "clean_pr107_and_pr109_b4a_unified_below_1e15 now certifies true = true. Its supplied semantic mutation still fails live.",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "substitute an unrelated but valid Lean theorem and rebind both ledgers",
+      "id": "L7-14",
+      "observed": "SCHEMA_V5_R3_VERIFIED",
+      "outcome": "wrong_acceptance",
+      "surface": "full bundle API"
+    },
+    {
+      "detail": "record.schema_revision mismatch",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "record schema revision drift",
+      "id": "L7-15",
+      "observed": "INVALID_FAIL_CLOSED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "The v3 record still asserts all twelve verified pins.",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "missing pin ledger with role head claims still present",
+      "id": "L7-16",
+      "observed": "SCHEMA_V5_R3_VERIFIED",
+      "outcome": "wrong_acceptance",
+      "surface": "full bundle API"
+    },
+    {
+      "detail": "The v3 card still claims an evidence hash.",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "unbound card pin digest with omitted ledger",
+      "id": "L7-17",
+      "observed": "SCHEMA_V5_R3_VERIFIED",
+      "outcome": "wrong_acceptance",
+      "surface": "full bundle API"
+    },
+    {
+      "detail": "Binary64 gives 2.0; the ceiling in the reducer is exclusive. pillar_B4c:multi_regge_max_slope=2.0>=2.0",
+      "expected": "SCHEMA_V5_R3_VERIFIED",
+      "fixture": "strict decimal Regge ceiling 1.9999999999999999",
+      "id": "L7-18",
+      "observed": "OBSTRUCTED",
+      "outcome": "binding_gap",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "Binary64 gives 2.0; the ceiling in the reducer is exclusive. pillar_B4c:multi_regge_max_slope=2.0>=2.0",
+      "expected": "OBSTRUCTED",
+      "fixture": "strict decimal Regge ceiling 2.0",
+      "id": "L7-19",
+      "observed": "OBSTRUCTED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "Binary64 gives 2.0; the ceiling in the reducer is exclusive. pillar_B4c:multi_regge_max_slope=2.0>=2.0",
+      "expected": "OBSTRUCTED",
+      "fixture": "strict decimal Regge ceiling 2.0000000000000001",
+      "id": "L7-20",
+      "observed": "OBSTRUCTED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "",
+      "expected": "SCHEMA_V5_R3_VERIFIED",
+      "fixture": "BLAS residual threshold plus -1e-16",
+      "id": "L7-21",
+      "observed": "SCHEMA_V5_R3_VERIFIED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "pillar_B4a:unified_evr_vs_evx=1.100e-15>=1e-15",
+      "expected": "OBSTRUCTED",
+      "fixture": "BLAS residual threshold plus +1e-16",
+      "id": "L7-22",
+      "observed": "OBSTRUCTED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "",
+      "expected": "SCHEMA_V5_R3_VERIFIED",
+      "fixture": "binary64 predecessor at the BLAS residual threshold",
+      "id": "L7-23",
+      "observed": "SCHEMA_V5_R3_VERIFIED",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "7 credited heads. The pinned PR 107 bundle returns INVALID_FAIL_CLOSED.",
+      "expected": "PARTIAL_R3",
+      "fixture": "F0 strict-live-head counterfactual",
+      "id": "L7-24",
+      "observed": "PARTIAL_R3",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "7 credited heads. The pinned PR 107 bundle returns INVALID_FAIL_CLOSED.",
+      "expected": "PARTIAL_R3",
+      "fixture": "F1 strict-live-head counterfactual",
+      "id": "L7-25",
+      "observed": "PARTIAL_R3",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "7 credited heads. The pinned PR 107 bundle returns INVALID_FAIL_CLOSED.",
+      "expected": "PARTIAL_R3",
+      "fixture": "F123 strict-live-head counterfactual",
+      "id": "L7-26",
+      "observed": "PARTIAL_R3",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "7 credited heads. The pinned PR 107 bundle returns INVALID_FAIL_CLOSED.",
+      "expected": "PARTIAL_R3",
+      "fixture": "F2 strict-live-head counterfactual",
+      "id": "L7-27",
+      "observed": "PARTIAL_R3",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "7 credited heads. The pinned PR 107 bundle returns INVALID_FAIL_CLOSED.",
+      "expected": "PARTIAL_R3",
+      "fixture": "F3 strict-live-head counterfactual",
+      "id": "L7-28",
+      "observed": "PARTIAL_R3",
+      "outcome": "holds",
+      "surface": "record CLI"
+    },
+    {
+      "detail": "Independent PR 109 B4a/b/c under PR 107 custody. Full bundle rejects the same record.",
+      "expected": "INVALID_FAIL_CLOSED",
+      "fixture": "F123 signature-content mixed record",
+      "id": "L7-29",
+      "observed": "SCHEMA_V5_R3_VERIFIED",
+      "outcome": "wrong_acceptance",
+      "surface": "record CLI"
+    }
+  ],
+  "live_pins": {
+    "corpus_stats": {
+      "checked_at_utc": "2026-12-10T18:19:50Z",
+      "lean4_total_files": 2724908,
+      "total_formalized_papers": 28298,
+      "total_repositories": 1191
+    },
+    "endpoint": "https://api.gigalean.org/api/v1/decls",
+    "head_drift_summary": {
+      "advanced_signature_preserved_count": 5,
+      "exact_head_count": 7,
+      "policy": "mandatory_declarations_sha256_zero_sorry_zero_axiom_disclosure_bound_to_heads_and_baseline",
+      "total_pins": 12
+    },
+    "mode": "read_only_get_only",
+    "own_repo_index_disclosure": {
+      "all_four_files_byte_identical_to_baseline": true,
+      "indexed_head_sha": [
+        "af3a873cf942618a11eb3af8f24d527ebe325524"
+      ],
+      "repo": "ricfulop/fuzzy-null-cone-gravity",
+      "target_baseline_sha": "41d9149f01f08568e2121e3861969948736ed4a0"
+    },
+    "records": [
+      {
+        "axiom_count": 0,
+        "custom_axioms": [],
+        "declaration_count": 4,
+        "declarations": [
+          {
+            "kind": "def",
+            "name": "repU1Map",
+            "signature_sha256": "df972f2f79e61b2deb199ecaabbb25bf3af592b94c43267c0d8fb436938d1fc0"
+          },
+          {
+            "kind": "def",
+            "name": "repU1",
+            "signature_sha256": "435c0592f747c79a1e1df1f9256c5cea1c1b4e78faf5e231086e07a312d86cb6"
+          },
+          {
+            "kind": "def",
+            "name": "fundamentalSU2",
+            "signature_sha256": "3d57ec6483a3dc1c52110c98fcd363b678f0b8318790df37c877f2d4c06f9dc1"
+          },
+          {
+            "kind": "lemma",
+            "name": "repU1_fundamentalSU2_commute",
+            "signature_sha256": "f7f320dd16004f3f3ee4708c61ac0f3b5ac7971fa47b94cd2d5d4256f3b152ba"
+          }
+        ],
+        "declarations_sha256": "47b407ec66e3181b9459e65f4669c6347ed47cef04d8edd3ecbcb3d02cf4f30f",
+        "head_status": "exact",
+        "module": "Physlib.Particles.StandardModel.Representations",
+        "own_blob_status": "external_repo",
+        "path": "Physlib/Particles/StandardModel/Representations.lean",
+        "pinned_head_sha": "7e0bd142f6b8a8cb93a262a176659e99affa052e",
+        "repo": "leanprover-community/physlib",
+        "role": "pr103_pin",
+        "sha": "7e0bd142f6b8a8cb93a262a176659e99affa052e",
+        "sorry_count": 0,
+        "theorem_names": [
+          "repU1_fundamentalSU2_commute"
+        ],
+        "url": "https://github.com/leanprover-community/physlib/blob/7e0bd142f6b8a8cb93a262a176659e99affa052e/Physlib/Particles/StandardModel/Representations.lean"
+      },
+      {
+        "axiom_count": 0,
+        "custom_axioms": [],
+        "declaration_count": 27,
+        "declarations": [
+          {
+            "kind": "def",
+            "name": "SMCharges",
+            "signature_sha256": "81cfa27477a2d96c8d26843f36135cb2d70b799cb9918c86601c9b54cc0e57a0"
+          },
+          {
+            "kind": "def",
+            "name": "SMSpecies",
+            "signature_sha256": "726fea7601dd1d57f858fd4d01781382f29bae5a0a1b280ab22d2674cbf9cc87"
+          },
+          {
+            "kind": "lemma",
+            "name": "sum_SMSpecies_numberCharges_one",
+            "signature_sha256": "6f3cee75b73f9ae6f7a1db94ec91fbc217ea87f84588538d1ef7c3429fa0e7ae"
+          },
+          {
+            "kind": "def",
+            "name": "toSpeciesEquiv",
+            "signature_sha256": "d636ffe1d83ac94ca2b6a850f3a97bd74fc3b7eada6449ac94067d3e37cb2e16"
+          },
+          {
+            "kind": "def",
+            "name": "toSpecies",
+            "signature_sha256": "ac931cceba2c6e1821f84f0cb1c5e8b4387b1bc48749c789446058ed43f65a4e"
+          },
+          {
+            "kind": "lemma",
+            "name": "toSpecies_apply_eq",
+            "signature_sha256": "6468e0ba0336481d425c2a061449bbf3fd731df331f93fa613253f5711789307"
+          },
+          {
+            "kind": "lemma",
+            "name": "charges_eq_toSpecies_eq",
+            "signature_sha256": "7da848bf566c2b4628c3efa0daeb2072affb5d92f941b99f2d9e2eade0d5d337"
+          },
+          {
+            "kind": "lemma",
+            "name": "toSMSpecies_toSpecies_inv",
+            "signature_sha256": "cbca41bd3734bc5e9eae2caf918825cb1de5205a2b08cf209d49d39b308bb593"
+          },
+          {
+            "kind": "abbrev",
+            "name": "Q",
+            "signature_sha256": "e0fbe8956a3495c1c861ed88e67aafc6eba9c79114e6d8208d0d67902710bf0a"
+          },
+          {
+            "kind": "abbrev",
+            "name": "U",
+            "signature_sha256": "f10c4496fb836ce1fd1f33bc864c2cde8df6bb1faa7b99c7a0484923afa7da42"
+          },
+          {
+            "kind": "abbrev",
+            "name": "D",
+            "signature_sha256": "8a51c68b4ebc39a0ebc27e48fb793e2c540e469805d08cef301b7214a50a6884"
+          },
+          {
+            "kind": "abbrev",
+            "name": "L",
+            "signature_sha256": "2ea90e7ee54e712ece598c810e4fe3a254c1675d3ca7c8a54cc37398dcc3c23d"
+          },
+          {
+            "kind": "abbrev",
+            "name": "E",
+            "signature_sha256": "a764ebcc02f6828182673955aac50c92631ad2bc1fe015ae80378605b1e71b8f"
+          },
+          {
+            "kind": "def",
+            "name": "accGrav",
+            "signature_sha256": "021227b32e988acae569583e9ed35fb6cdef4478f21e3a7c6b64c8f47ca79e3a"
+          },
+          {
+            "kind": "lemma",
+            "name": "accGrav_ext",
+            "signature_sha256": "c9894521567f3b1470eb0b3f62477da6650b4539d32731526679aaf7c51fcfd1"
+          },
+          {
+            "kind": "def",
+            "name": "accSU2",
+            "signature_sha256": "038ddd6f187034affbe1c83e1500b82cf22d4cc00d5b23051192662ebb0cf5bd"
+          },
+          {
+            "kind": "lemma",
+            "name": "accSU2_ext",
+            "signature_sha256": "69a6eec02a7c97259c45633b8a5bab1d9cb37d96fc0a1ff1230160802374a0df"
+          },
+          {
+            "kind": "def",
+            "name": "accSU3",
+            "signature_sha256": "238f8124c0ba4a69c98238e406752878a5fd7b6f6f4ac89ae0c6400c6c7055b0"
+          },
+          {
+            "kind": "lemma",
+            "name": "accSU3_ext",
+            "signature_sha256": "46717ed46a39f08cf9eff537b03dcb81bd3b20d54ffba1409241112ab37a309e"
+          },
+          {
+            "kind": "def",
+            "name": "accYY",
+            "signature_sha256": "008985242b032f751d94f966103c8fd010155765164deaaa18566c51af974ed1"
+          },
+          {
+            "kind": "lemma",
+            "name": "accYY_ext",
+            "signature_sha256": "209e07b2f3ebceba0a6d1d69fbfc1e3dc12749dfe3814fae61e6221f1488bccc"
+          },
+          {
+            "kind": "def",
+            "name": "quadBiLin",
+            "signature_sha256": "178380f442c282e8daa9f24fb33bf4246fa53db58ed298761c4dcf2498592f86"
+          },
+          {
+            "kind": "def",
+            "name": "accQuad",
+            "signature_sha256": "20b1b6f435e8a8516aef370651a5aa59671f80a105d092ae45111e8b5fe970bb"
+          },
+          {
+            "kind": "lemma",
+            "name": "accQuad_ext",
+            "signature_sha256": "da39f43d5eef18f2c71af8cd7a45c8e346708e82da8e0beff5f15415435be76e"
+          },
+          {
+            "kind": "def",
+            "name": "cubeTriLin",
+            "signature_sha256": "6e0715c4b419b1d05d1b76692358ec57c49e4d53f979e5ead8afc3ca63283af2"
+          },
+          {
+            "kind": "def",
+            "name": "accCube",
+            "signature_sha256": "b777ce72bc154fb043d9c225284a3e94649c0c8f20a8bf6c7ee57c1c1fae5bad"
+          },
+          {
+            "kind": "lemma",
+            "name": "accCube_ext",
+            "signature_sha256": "350e7a672eda7fcff7b38bada56c89cee381d20ebdb62f2d09d72cbe199eb630"
+          }
+        ],
+        "declarations_sha256": "b4ec8d6e77ae7dd602854ce32e40075f5a40eec545fad6ea1aff5c9547920e6e",
+        "head_status": "exact",
+        "module": "Physlib.Particles.StandardModel.AnomalyCancellation.Basic",
+        "own_blob_status": "external_repo",
+        "path": "Physlib/Particles/StandardModel/AnomalyCancellation/Basic.lean",
+        "pinned_head_sha": "7e0bd142f6b8a8cb93a262a176659e99affa052e",
+        "repo": "leanprover-community/physlib",
+        "role": "pr103_pin",
+        "sha": "7e0bd142f6b8a8cb93a262a176659e99affa052e",
+        "sorry_count": 0,
+        "theorem_names": [
+          "sum_SMSpecies_numberCharges_one",
+          "toSpecies_apply_eq",
+          "charges_eq_toSpecies_eq",
+          "toSMSpecies_toSpecies_inv",
+          "accGrav_ext",
+          "accSU2_ext",
+          "accSU3_ext",
+          "accYY_ext",
+          "accQuad_ext",
+          "accCube_ext"
+        ],
+        "url": "https://github.com/leanprover-community/physlib/blob/7e0bd142f6b8a8cb93a262a176659e99affa052e/Physlib/Particles/StandardModel/AnomalyCancellation/Basic.lean"
+      },
+      {
+        "axiom_count": 0,
+        "custom_axioms": [],
+        "declaration_count": 16,
+        "declarations": [
+          {
+            "kind": "structure",
+            "name": "DownSinglet",
+            "signature_sha256": "0a262245595a7457a40994516e79f3325ceff262c1ddb998d6bf24565fafadff"
+          },
+          {
+            "kind": "def",
+            "name": "valEquiv",
+            "signature_sha256": "55baac7ed1a0240cc35a45900b6701b01d1e59753811c06dd7df5f74df118998"
+          },
+          {
+            "kind": "def",
+            "name": "valLinEquiv",
+            "signature_sha256": "14a5eee9897fc9ca016f34e4ff27b4b9361340618f5e07351b647f048d290f6d"
+          },
+          {
+            "kind": "lemma",
+            "name": "valLinEquiv_apply",
+            "signature_sha256": "0c7627b7c98b76331c1a5325cd2782744c53d20e8af818e5a44055632694f723"
+          },
+          {
+            "kind": "lemma",
+            "name": "valLinEquiv_symm_apply",
+            "signature_sha256": "f5f52cb322625ced39301be0f9f0ac191cae4cdab3a6edf1d1822e0eb126d1f9"
+          },
+          {
+            "kind": "lemma",
+            "name": "val_add",
+            "signature_sha256": "075a76832ba8cd25e1c92c1b765a630ff6fc8a75e4c870fa93f03294e8235cd7"
+          },
+          {
+            "kind": "lemma",
+            "name": "val_smul",
+            "signature_sha256": "6df70a0a2927c5e19efa2d7ef641c8c0fd3c0203d80b0dd4cc4cd0260715ce69"
+          },
+          {
+            "kind": "def",
+            "name": "repLorentzGroup",
+            "signature_sha256": "493141ba58dbf255e7673c17eab90aee4ccf18885c2d9db51b91966ed5e6e0f9"
+          },
+          {
+            "kind": "def",
+            "name": "repGaugeGroupI",
+            "signature_sha256": "33b9fa06bc640ea8eb27e284bcdbea86025d6f8acd29aa6048e390609837cb07"
+          },
+          {
+            "kind": "lemma",
+            "name": "repGaugeGroupI_tmul",
+            "signature_sha256": "ef9b47f5070a3ee4732a01030d16e469189915c7142472d7df500fc80b998a85"
+          },
+          {
+            "kind": "lemma",
+            "name": "repGaugeGroupI_tmul_basis_eq_sum",
+            "signature_sha256": "fca2cb1dd70bb2661aa135c0bd6b20c077368484c96f552cf6696faf08a02e1b"
+          },
+          {
+            "kind": "lemma",
+            "name": "repGaugeGroupI_eq_iff_mul_eq",
+            "signature_sha256": "1d8e7b25b70d8a75bb747c07fa23a92eb46ae8e14cb3c50027e3e2481e9f7cb5"
+          },
+          {
+            "kind": "lemma",
+            "name": "mem_repGaugeGroupI_ker_iff_eq",
+            "signature_sha256": "f350bd0a9787284e26a3c45eb666fb0eda7d6d43a4e6ad55d49d2775611316b5"
+          },
+          {
+            "kind": "lemma",
+            "name": "gaugeGroup_subgroup_",
+            "signature_sha256": "a73ccf31ab185b84481cfdbc6084648015bbca8061d38e0673580bfc922a90bf"
+          },
+          {
+            "kind": "lemma",
+            "name": "gaugeGroup_subgroup_le_ker_repGaugeGroupI",
+            "signature_sha256": "9a76888e8057003e76bc3897de0f24f21014005e356e5f24f16484037f38a661"
+          },
+          {
+            "kind": "def",
+            "name": "repGaugeGroup",
+            "signature_sha256": "31afeeafe9a2b881aa9e9b55a012d6a2b894c29a067be257aab13c5bbced277a"
+          }
+        ],
+        "declarations_sha256": "994f4042f298b17fdbca569871ac79a55dae153d505fa1f4cb83966c166167aa",
+        "head_status": "exact",
+        "module": "Physlib.Particles.StandardModel.Fermions.DownSinglet",
+        "own_blob_status": "external_repo",
+        "path": "Physlib/Particles/StandardModel/Fermions/DownSinglet.lean",
+        "pinned_head_sha": "7e0bd142f6b8a8cb93a262a176659e99affa052e",
+        "repo": "leanprover-community/physlib",
+        "role": "pr103_pin",
+        "sha": "7e0bd142f6b8a8cb93a262a176659e99affa052e",
+        "sorry_count": 0,
+        "theorem_names": [
+          "valLinEquiv_apply",
+          "valLinEquiv_symm_apply",
+          "val_add",
+          "val_smul",
+          "repGaugeGroupI_tmul",
+          "repGaugeGroupI_tmul_basis_eq_sum",
+          "repGaugeGroupI_eq_iff_mul_eq",
+          "mem_repGaugeGroupI_ker_iff_eq",
+          "gaugeGroup_subgroup_",
+          "gaugeGroup_subgroup_le_ker_repGaugeGroupI"
+        ],
+        "url": "https://github.com/leanprover-community/physlib/blob/7e0bd142f6b8a8cb93a262a176659e99affa052e/Physlib/Particles/StandardModel/Fermions/DownSinglet.lean"
+      },
+      {
+        "axiom_count": 0,
+        "custom_axioms": [],
+        "declaration_count": 16,
+        "declarations": [
+          {
+            "kind": "structure",
+            "name": "LeptonDoublet",
+            "signature_sha256": "0e7ffbb98966ddf7fe08c214385ff460c7e16817dd3adbc8611d60347a31a404"
+          },
+          {
+            "kind": "def",
+            "name": "valEquiv",
+            "signature_sha256": "3e74b47ffaa9bc2721a901bc5bf420b996a475a1cfa93c7c692d1ca4684986ee"
+          },
+          {
+            "kind": "def",
+            "name": "valLinEquiv",
+            "signature_sha256": "bdd70e50a21e8cb3addf3ec11dac7cd4c99f8e1ffb1d8f84cc78984fd1facf3b"
+          },
+          {
+            "kind": "lemma",
+            "name": "valLinEquiv_apply",
+            "signature_sha256": "69e22f6f9e12e9e79fe0a0fa8b61fcc708a26389362703b2a19915cf708f66c2"
+          },
+          {
+            "kind": "lemma",
+            "name": "valLinEquiv_symm_apply",
+            "signature_sha256": "3cbe9960410a4e2bd162816b8cff77afb588e6f046a7f8d057bb3fdf23dceaf7"
+          },
+          {
+            "kind": "lemma",
+            "name": "val_add",
+            "signature_sha256": "13affa7b3903e44bd63a64e556b3ce7ca71598e5b3f6cd50908b46c7e750024d"
+          },
+          {
+            "kind": "lemma",
+            "name": "val_smul",
+            "signature_sha256": "0936d59fa729eb0133b26c99608015de2fe2237b909fdaee6e3381032a038df1"
+          },
+          {
+            "kind": "def",
+            "name": "repLorentzGroup",
+            "signature_sha256": "4ce656bf6959dbcee0da80e83744748ef53ca12bf50b9a55b0d047f966589bf8"
+          },
+          {
+            "kind": "def",
+            "name": "repGaugeGroupI",
+            "signature_sha256": "0a9c71932c715067397334347a9a21afd2dffce9deaccfd7d9b36b560c64267b"
+          },
+          {
+            "kind": "lemma",
+            "name": "repGaugeGroupI_tmul",
+            "signature_sha256": "b37b2908bc2cf10a6ae69002ca67380372056f441231131ce6868a7ba6ffe3cf"
+          },
+          {
+            "kind": "lemma",
+            "name": "repGaugeGroupI_tmul_basis_eq_sum",
+            "signature_sha256": "ba08e98af04b59ec565b1176838f8a6fbea25c54c7a43102af5eda65813d2a8e"
+          },
+          {
+            "kind": "lemma",
+            "name": "repGaugeGroupI_eq_iff_mul_eq",
+            "signature_sha256": "cf8d31cdebd1df6a7d97f494229647e7eb25f6f0c4a4f6eb4cea4c945187cbfb"
+          },
+          {
+            "kind": "lemma",
+            "name": "mem_repGaugeGroupI_ker_iff_eq",
+            "signature_sha256": "134ef03ab317ad385de5e9a40077a673acbde13d0bd3ca7f32bdd3df6cd4698f"
+          },
+          {
+            "kind": "lemma",
+            "name": "gaugeGroup_subgroup_",
+            "signature_sha256": "a73ccf31ab185b84481cfdbc6084648015bbca8061d38e0673580bfc922a90bf"
+          },
+          {
+            "kind": "lemma",
+            "name": "gaugeGroup_subgroup_le_ker_repGaugeGroupI",
+            "signature_sha256": "9a76888e8057003e76bc3897de0f24f21014005e356e5f24f16484037f38a661"
+          },
+          {
+            "kind": "def",
+            "name": "repGaugeGroup",
+            "signature_sha256": "717f00b9b10459979bd26dd76cd49bd45399aa96f1dd5e5865459e043af02800"
+          }
+        ],
+        "declarations_sha256": "daa212f0634bdd5b1d4483253e867261ef42b0cb1c1c1ce6d69aa4f14bb094cc",
+        "head_status": "exact",
+        "module": "Physlib.Particles.StandardModel.Fermions.LeptonDoublet",
+        "own_blob_status": "external_repo",
+        "path": "Physlib/Particles/StandardModel/Fermions/LeptonDoublet.lean",
+        "pinned_head_sha": "7e0bd142f6b8a8cb93a262a176659e99affa052e",
+        "repo": "leanprover-community/physlib",
+        "role": "pr103_pin",
+        "sha": "7e0bd142f6b8a8cb93a262a176659e99affa052e",
+        "sorry_count": 0,
+        "theorem_names": [
+          "valLinEquiv_apply",
+          "valLinEquiv_symm_apply",
+          "val_add",
+          "val_smul",
+          "repGaugeGroupI_tmul",
+          "repGaugeGroupI_tmul_basis_eq_sum",
+          "repGaugeGroupI_eq_iff_mul_eq",
+          "mem_repGaugeGroupI_ker_iff_eq",
+          "gaugeGroup_subgroup_",
+          "gaugeGroup_subgroup_le_ker_repGaugeGroupI"
+        ],
+        "url": "https://github.com/leanprover-community/physlib/blob/7e0bd142f6b8a8cb93a262a176659e99affa052e/Physlib/Particles/StandardModel/Fermions/LeptonDoublet.lean"
+      },
+      {
+        "axiom_count": 0,
+        "custom_axioms": [],
+        "declaration_count": 10,
+        "declarations": [
+          {
+            "kind": "theorem",
+            "name": "fourierAtom_comm",
+            "signature_sha256": "ae7a48027e1ab040cab00360a2a67baf33b5371851ddda4c24d48f863b352245"
+          },
+          {
+            "kind": "theorem",
+            "name": "laplaceFourierIntegrand_comm",
+            "signature_sha256": "cf710a503dbe5f84d234c8989c91624628dbb0d04b2a6db9bed4b0ab3465f887"
+          },
+          {
+            "kind": "theorem",
+            "name": "conj_laplaceFourierIntegrand",
+            "signature_sha256": "f0e50714f95e25b09779a0a9443f39e2a8f6480e2f69787b856ef773203b924f"
+          },
+          {
+            "kind": "theorem",
+            "name": "norm_laplaceFourierTransform_le",
+            "signature_sha256": "80b7ad9154a8f657c595446010f307e3b240e73f52c31d12bc8c53142f4112c5"
+          },
+          {
+            "kind": "theorem",
+            "name": "continuous_laplaceFourierTransform",
+            "signature_sha256": "d89ccb94d154e46cc5b3b31fe8231ca9693f470feba1f4ce084f9ca95dd5352f"
+          },
+          {
+            "kind": "theorem",
+            "name": "laplaceFourierTransform_sum_eq_integral",
+            "signature_sha256": "043f5a3c048259e42c2d398a520f56ee09044d19658267edea487ae34413f980"
+          },
+          {
+            "kind": "theorem",
+            "name": "isSemigroupGroupPD_laplaceFourierTransform",
+            "signature_sha256": "355faebe74a5608c40284c6432f155ae2645c03f2dd1d67a2ee61ca0ce7138f2"
+          },
+          {
+            "kind": "theorem",
+            "name": "isSemigroupGroupPD",
+            "signature_sha256": "95eb74f2759fec4ae4afb417881d79a3820dbd7d3ffa0920909d8e58168838f8"
+          },
+          {
+            "kind": "theorem",
+            "name": "continuous",
+            "signature_sha256": "d717a94457c3f1a49dc57a1b343dc7f531704f3d5bd7cbc3b911576779f469d8"
+          },
+          {
+            "kind": "theorem",
+            "name": "norm_le_mass",
+            "signature_sha256": "fa79dd67ddffff4e6ae9efff82ecb4f8f57f984025109c9dcf4c1ea8a9c7c246"
+          }
+        ],
+        "declarations_sha256": "b3277adf56b65a58ce8c98c59c70d3b172e02903e8f20d4c02908a6067fb9716",
+        "head_status": "advanced_signature_preserved",
+        "module": "TauCeti.Analysis.PositiveDefinite.SemigroupGroup.FourierLaplace.PositiveDefinite",
+        "own_blob_status": "external_repo",
+        "path": "TauCeti/Analysis/PositiveDefinite/SemigroupGroup/FourierLaplace/PositiveDefinite.lean",
+        "pinned_head_sha": "ba0390d8fd9facf55f1932147519a0b3d99fe411",
+        "repo": "TauCetiProject/TauCeti",
+        "role": "pr103_pin",
+        "sha": "dfc51369fece4ab1f97325cd589e1cb30b9400b9",
+        "sorry_count": 0,
+        "theorem_names": [
+          "fourierAtom_comm",
+          "laplaceFourierIntegrand_comm",
+          "conj_laplaceFourierIntegrand",
+          "norm_laplaceFourierTransform_le",
+          "continuous_laplaceFourierTransform",
+          "laplaceFourierTransform_sum_eq_integral",
+          "isSemigroupGroupPD_laplaceFourierTransform",
+          "isSemigroupGroupPD",
+          "continuous",
+          "norm_le_mass"
+        ],
+        "url": "https://github.com/TauCetiProject/TauCeti/blob/dfc51369fece4ab1f97325cd589e1cb30b9400b9/TauCeti/Analysis/PositiveDefinite/SemigroupGroup/FourierLaplace/PositiveDefinite.lean"
+      },
+      {
+        "axiom_count": 0,
+        "custom_axioms": [],
+        "declaration_count": 8,
+        "declarations": [
+          {
+            "kind": "theorem",
+            "name": "parallel_power_counting_1loop_vs_2loop",
+            "signature_sha256": "6fdac672d7735b54c232c12633c291c3ba833f6d64a076dc58a6c10fd816861a"
+          },
+          {
+            "kind": "theorem",
+            "name": "cross_focusing_all_loop_finite_count",
+            "signature_sha256": "5a5230b56b88659017a5deed2de3a38da000d392f67f59c5b4a8cfd73a2ff8c7"
+          },
+          {
+            "kind": "theorem",
+            "name": "schwarzschild_W3_and_goroff_sagnotti_exact",
+            "signature_sha256": "fec3b9ce60a4f739dbd2b53771383e8cf9f2ae414741f6956d318fc411c4a805"
+          },
+          {
+            "kind": "theorem",
+            "name": "ads4_cubic_energy_beats_quadratic_entropy",
+            "signature_sha256": "b9567eb9a9f4aa8e029a8159999ad1f0d162acac724525c14edea8737caff51f"
+          },
+          {
+            "kind": "theorem",
+            "name": "flat_quadratic_entropy_beats_linear_energy",
+            "signature_sha256": "4b91baeb9325ece247d6ce944ccbd6ac838a378e297200d762a00e43effeb397"
+          },
+          {
+            "kind": "theorem",
+            "name": "multidiamond_shared_corner_cancellation",
+            "signature_sha256": "07f17896da5caa0d8aefb67cff3ead76320a1974c09d91ed366a479c097fb66e"
+          },
+          {
+            "kind": "theorem",
+            "name": "multidiamond_boundary_area_SSA",
+            "signature_sha256": "d56800d460a59463e19cde2881cbf842effdf6839f8402986b3933085056fa52"
+          },
+          {
+            "kind": "theorem",
+            "name": "path2_uv_frontier_logical_architecture",
+            "signature_sha256": "e0491e86349e51d5aa2dd94b98f4b001c32a8eb2655b83394d8777856bae6000"
+          }
+        ],
+        "declarations_sha256": "e4c1e55f1403420d4ebcc360542445b8ddef1d1736471550f70f610a2878d477",
+        "head_status": "advanced_signature_preserved",
+        "module": "paper1.lean4.lean4_path2_uv_completion",
+        "own_blob_status": "byte_identical_to_baseline",
+        "path": "paper1/lean4/lean4_path2_uv_completion.lean",
+        "pinned_head_sha": "b2ac9714176dbbc3a8415a0509b8a2edc3650be9",
+        "repo": "ricfulop/fuzzy-null-cone-gravity",
+        "role": "pr103_pin",
+        "sha": "af3a873cf942618a11eb3af8f24d527ebe325524",
+        "sorry_count": 0,
+        "theorem_names": [
+          "parallel_power_counting_1loop_vs_2loop",
+          "cross_focusing_all_loop_finite_count",
+          "schwarzschild_W3_and_goroff_sagnotti_exact",
+          "ads4_cubic_energy_beats_quadratic_entropy",
+          "flat_quadratic_entropy_beats_linear_energy",
+          "multidiamond_shared_corner_cancellation",
+          "multidiamond_boundary_area_SSA",
+          "path2_uv_frontier_logical_architecture"
+        ],
+        "url": "https://github.com/ricfulop/fuzzy-null-cone-gravity/blob/af3a873cf942618a11eb3af8f24d527ebe325524/paper1/lean4/lean4_path2_uv_completion.lean"
+      },
+      {
+        "axiom_count": 0,
+        "custom_axioms": [],
+        "declaration_count": 52,
+        "declarations": [
+          {
+            "kind": "class",
+            "name": "AssocRingOps",
+            "signature_sha256": "f18b9970fe06f71cd6ab4f7a9f9fff9333718f0a95c72a05e5f1fa5698630fd8"
+          },
+          {
+            "kind": "def",
+            "name": "comm",
+            "signature_sha256": "763918c49d2f8957c0b329f2fda8e361a97c97c4cbfa7acaf3c57e71cc5bf173"
+          },
+          {
+            "kind": "def",
+            "name": "defect",
+            "signature_sha256": "97f90b844aecc650675cc31432948ae34a2e90ae06087ac5a90524497d3866ac"
+          },
+          {
+            "kind": "theorem",
+            "name": "neg_zero_eq",
+            "signature_sha256": "99e38133ac8780ab37809140bf577346e51a337a086db36525cc4bcb47d97232"
+          },
+          {
+            "kind": "theorem",
+            "name": "neg_neg_eq",
+            "signature_sha256": "c5b05aa47517e8dd937a275d467af46659c15c1716c2c47ee333c0645d128f0e"
+          },
+          {
+            "kind": "theorem",
+            "name": "neg_add_rev",
+            "signature_sha256": "9dacc0617b8782055a7d5ccd3290977f4f875ed2fbdf9871855a6236677ad025"
+          },
+          {
+            "kind": "theorem",
+            "name": "neg_sub_eq",
+            "signature_sha256": "7af653acf342162819df416988020873e0e2f9a11ab3474f0969c16039fa20e2"
+          },
+          {
+            "kind": "theorem",
+            "name": "proj_comp_term",
+            "signature_sha256": "024927fb9ae116be8e0efbc1858f4c08cc5a81c8067172a824c3440d6d4b0ba1"
+          },
+          {
+            "kind": "theorem",
+            "name": "unitary_dressing_preserves_commutator",
+            "signature_sha256": "adf9c9ca0cffabdf0492361972d5e8443cc61bf877a30b0482edff3d66c237d4"
+          },
+          {
+            "kind": "theorem",
+            "name": "prop3_compression_identity",
+            "signature_sha256": "3050505e93cc4528bcdb5848dbcdca16c16cbff16a78ec64072a3822028aba31"
+          },
+          {
+            "kind": "theorem",
+            "name": "complement_product_split",
+            "signature_sha256": "6c727a666770ce10a1ade8f19f66f52096e194ce1117a93340680c86efe97931"
+          },
+          {
+            "kind": "theorem",
+            "name": "double_cutoff_defect_decomposition",
+            "signature_sha256": "fe58ebbcc2dbcfa7239c3e5d35d216503ff646e5b2c91d4e9ca844c424ffc810"
+          },
+          {
+            "kind": "theorem",
+            "name": "covariant_ceiling_implies_by_bound",
+            "signature_sha256": "f351203a16d28b9f493a12e824a7618f4ed48757a27df02c1a12871ac5522ce9"
+          },
+          {
+            "kind": "theorem",
+            "name": "covariant_by_ceiling_eliminates_upper_defect",
+            "signature_sha256": "8f01f5f0208a663e1cd2f40a69b8164be596cb98572c60658038d69d35014a1a"
+          },
+          {
+            "kind": "theorem",
+            "name": "double_headroom_annihilates_defect",
+            "signature_sha256": "cc486a4fcd9dd1ed681a968efb35c2c644ed47181900833d1b3c126d409aed38"
+          },
+          {
+            "kind": "class",
+            "name": "OrderedCommRingOps",
+            "signature_sha256": "cf9b26cca2c0870f9b6159a7a6c92d404d11943a2bd39bac6e76ab00992c22b5"
+          },
+          {
+            "kind": "def",
+            "name": "rpow",
+            "signature_sha256": "f3142ed02ceddcd3d4be2e6b499b391ae02ea4fb0463e5028510c7b56108e3c2"
+          },
+          {
+            "kind": "def",
+            "name": "geomSum",
+            "signature_sha256": "c633f93aa065a185a9a1fb663501c37511cadd86c79892291c47481565b908ca"
+          },
+          {
+            "kind": "def",
+            "name": "rsum",
+            "signature_sha256": "d130c1b189cd1a3684f34960a5e954b4fae18b8fa8f8607fecac660544f32b72"
+          },
+          {
+            "kind": "theorem",
+            "name": "r_neg_neg",
+            "signature_sha256": "ee782aacc1303bc95b04398a8913cb17912838fc12d2b36245d8805d8fd1433f"
+          },
+          {
+            "kind": "theorem",
+            "name": "r_neg_add",
+            "signature_sha256": "616c13391de4eb51f7339bab9aa6a84df5e5c89512808ec2f828c08fb30d5f40"
+          },
+          {
+            "kind": "theorem",
+            "name": "r_sub_self",
+            "signature_sha256": "29ff2e739d6246120e370c92675b9ffd7da97d7dd1cc560ba3c37081dd50a521"
+          },
+          {
+            "kind": "theorem",
+            "name": "r_neg_le_zero_of_nonneg",
+            "signature_sha256": "dafe69bacff8ff9da54a54c14584e2ce60c9249548f536e011423bb92185a68a"
+          },
+          {
+            "kind": "theorem",
+            "name": "r_le_add_of_nonpos",
+            "signature_sha256": "f5edc363757c4d78796fe8c55ae2f0c459f0409e9580ae648c13b6c4c5b2ac03"
+          },
+          {
+            "kind": "theorem",
+            "name": "r_neg_le_of_add_nonneg",
+            "signature_sha256": "f318dce88fab4e54e51b3139083f748e881874ce889c86eaa6e59cf79038e1ee"
+          },
+          {
+            "kind": "theorem",
+            "name": "rsum_map_sub",
+            "signature_sha256": "0c0ed525ee62fac2c0148507731016dae6d4e3067007319d3d195a15d6952ffe"
+          },
+          {
+            "kind": "theorem",
+            "name": "rsum_map_le",
+            "signature_sha256": "e1e79a373a9f7ff6371cfae3d0c39279f9155202f5a45f7511e2d7021be99d7d"
+          },
+          {
+            "kind": "theorem",
+            "name": "finite_geometric_trace_telescoping",
+            "signature_sha256": "e854c87b7d436b8e1d9169184ef2c2aab3e33697b1c9cdea851365d5ace45051"
+          },
+          {
+            "kind": "theorem",
+            "name": "by_ceiling_trace_normalization_and_max_entropy",
+            "signature_sha256": "cbab2ebc23a600b058c3a450de52be56ba7be06b5473003218ff0bfa637e98be"
+          },
+          {
+            "kind": "theorem",
+            "name": "coupled_cavity_clock_corner_gsl_monotonicity",
+            "signature_sha256": "21d044be3e91f1c01b66d2cb0d58db0ce188d07f32d385ab4e12e8d15e8ea6f5"
+          },
+          {
+            "kind": "theorem",
+            "name": "cooled_pulse_entropic_compensation",
+            "signature_sha256": "a44c65b0569713f62023944b17da61ffe28e8991deb870a78bdd43609e089c80"
+          },
+          {
+            "kind": "class",
+            "name": "PreHilbertOps",
+            "signature_sha256": "f6595a17b6a3c34e9f0eb86dc9b13109ada7802a5acc5d012fa1f3f8779471c5"
+          },
+          {
+            "kind": "def",
+            "name": "vlinComb",
+            "signature_sha256": "d72ced43081301687f09db912741dd5ae56a2fe7ddeb704207d57048de257b0b"
+          },
+          {
+            "kind": "def",
+            "name": "gramRow",
+            "signature_sha256": "000211f950a7dc78bad2e92ce6e45eb48d47b2850c4e340c176c0feefddf99c1"
+          },
+          {
+            "kind": "def",
+            "name": "gramForm",
+            "signature_sha256": "1220f2d41e5e9efec129cd6ba618dce9f524e6b1a71de6abcabc7795e877c0e4"
+          },
+          {
+            "kind": "theorem",
+            "name": "inner_vlinComb_right",
+            "signature_sha256": "cf1c8c29095df256943d4490e9524f8bd20fafb8aa11c8a73e708cd0623f8e2b"
+          },
+          {
+            "kind": "theorem",
+            "name": "inner_vlinComb_left",
+            "signature_sha256": "63440b006239a1638148ccd94d761fc9c0bc735b74fdc30c1f26936598a1a033"
+          },
+          {
+            "kind": "theorem",
+            "name": "wenzl_kirillov_metric_psd",
+            "signature_sha256": "55e919646932ac4aa0a9d7ec2e554b800546ea55728f91b8d308091047b5a7ed"
+          },
+          {
+            "kind": "theorem",
+            "name": "glued_transfer_operator_psd",
+            "signature_sha256": "e50730a721b02ea44802fc2f4aa3e9cdc375c52ed157c8580ddcee2eb06a8beb"
+          },
+          {
+            "kind": "theorem",
+            "name": "os_reflection_positivity_gram",
+            "signature_sha256": "cb479c2e6cd09eef3de8f75643ab484650fe22de7097a0e64226901bc5e44cfa"
+          },
+          {
+            "kind": "def",
+            "name": "bratteliCount",
+            "signature_sha256": "5228af4b7d747572e03e39fcddd7bb1b89f4d9f4323a78b2946d9baaffefb1c6"
+          },
+          {
+            "kind": "theorem",
+            "name": "bratteli_intertwiner_dim_bound",
+            "signature_sha256": "0e9cecb9050885f18f5488f343be03361b5a5e1a35c76449e3d130e0a4d6db0f"
+          },
+          {
+            "kind": "theorem",
+            "name": "verlinde_witness_k2_n6",
+            "signature_sha256": "e1016d7cbb05208ff1ce8dedf64d6c58e5b41e19c03d31ece7bb9e8422aec0e6"
+          },
+          {
+            "kind": "theorem",
+            "name": "verlinde_witness_k3_n6",
+            "signature_sha256": "6fdde82cd048e04b0d168b7c9ee64dda03cee1fc10a594b0b13a4f0046afdae2"
+          },
+          {
+            "kind": "theorem",
+            "name": "verlinde_witness_k4_n6",
+            "signature_sha256": "f8357cac01132b6c5986fac45d8f8211a8931a95ca66dbff80465d4fb6715447"
+          },
+          {
+            "kind": "theorem",
+            "name": "verlinde_witness_k4_n8",
+            "signature_sha256": "7542d1ffe80656b9c83a8df17dd1c43335c5e6f5bd1264090f36fddab96d0a56"
+          },
+          {
+            "kind": "theorem",
+            "name": "verlinde_witness_k2_n8",
+            "signature_sha256": "6a30f2effbf7f913c11bbc66332e2b60aac03a0f0fadf4584e4d33d7dc654b64"
+          },
+          {
+            "kind": "theorem",
+            "name": "verlinde_witness_k3_n8",
+            "signature_sha256": "937665d3c05c90ec2b0bd909aff21bc177e95efa77388b1462289503f45dae23"
+          },
+          {
+            "kind": "theorem",
+            "name": "puncture_count_upper_bound",
+            "signature_sha256": "6c8fddcde6c6791264e46d7b6ff520acc632bbe1ec96f565a8668c6b2c60efd5"
+          },
+          {
+            "kind": "theorem",
+            "name": "braided_corner_finite_glued_dimension",
+            "signature_sha256": "02c8594aa075e1027e21dfb9d38ac7e31fa13a7d0cdb64ac08246c50daa972aa"
+          },
+          {
+            "kind": "theorem",
+            "name": "postulate_reduction_theorem",
+            "signature_sha256": "b2cfec7d492a2652a1a5df8f3efa6e8bdf3e696685ab44262ba8af8911dafae9"
+          },
+          {
+            "kind": "theorem",
+            "name": "unitary_page_curve_bounds",
+            "signature_sha256": "a68c5eeaa737ee57b0dcc521e342385a32966f3649df9a0db7f75be51b46dc1f"
+          }
+        ],
+        "declarations_sha256": "9198c42efba228e4bfe3cd6cc2b1ddb5e1371eb38ec98d77e3f11b94b35575de",
+        "head_status": "advanced_signature_preserved",
+        "module": "exploratory.unified_cavity_ii1.unified_cavity_ii1",
+        "own_blob_status": "byte_identical_to_baseline",
+        "path": "exploratory/unified_cavity_ii1/unified_cavity_ii1.lean",
+        "pinned_head_sha": "b2ac9714176dbbc3a8415a0509b8a2edc3650be9",
+        "repo": "ricfulop/fuzzy-null-cone-gravity",
+        "role": "pr103_pin",
+        "sha": "af3a873cf942618a11eb3af8f24d527ebe325524",
+        "sorry_count": 0,
+        "theorem_names": [
+          "neg_zero_eq",
+          "neg_neg_eq",
+          "neg_add_rev",
+          "neg_sub_eq",
+          "proj_comp_term",
+          "unitary_dressing_preserves_commutator",
+          "prop3_compression_identity",
+          "complement_product_split",
+          "double_cutoff_defect_decomposition",
+          "covariant_ceiling_implies_by_bound",
+          "covariant_by_ceiling_eliminates_upper_defect",
+          "double_headroom_annihilates_defect",
+          "r_neg_neg",
+          "r_neg_add",
+          "r_sub_self",
+          "r_neg_le_zero_of_nonneg",
+          "r_le_add_of_nonpos",
+          "r_neg_le_of_add_nonneg",
+          "rsum_map_sub",
+          "rsum_map_le",
+          "finite_geometric_trace_telescoping",
+          "by_ceiling_trace_normalization_and_max_entropy",
+          "coupled_cavity_clock_corner_gsl_monotonicity",
+          "cooled_pulse_entropic_compensation",
+          "inner_vlinComb_right",
+          "inner_vlinComb_left",
+          "wenzl_kirillov_metric_psd",
+          "glued_transfer_operator_psd",
+          "os_reflection_positivity_gram",
+          "bratteli_intertwiner_dim_bound",
+          "verlinde_witness_k2_n6",
+          "verlinde_witness_k3_n6",
+          "verlinde_witness_k4_n6",
+          "verlinde_witness_k4_n8",
+          "verlinde_witness_k2_n8",
+          "verlinde_witness_k3_n8",
+          "puncture_count_upper_bound",
+          "braided_corner_finite_glued_dimension",
+          "postulate_reduction_theorem",
+          "unitary_page_curve_bounds"
+        ],
+        "url": "https://github.com/ricfulop/fuzzy-null-cone-gravity/blob/af3a873cf942618a11eb3af8f24d527ebe325524/exploratory/unified_cavity_ii1/unified_cavity_ii1.lean"
+      },
+      {
+        "axiom_count": 0,
+        "custom_axioms": [],
+        "declaration_count": 21,
+        "declarations": [
+          {
+            "kind": "theorem",
+            "name": "wallSlope",
+            "signature_sha256": "87d194897cef22fa7cfe43cb6ae8d01f71bdc46b326011765621e090dd414041"
+          },
+          {
+            "kind": "theorem",
+            "name": "strictSlot",
+            "signature_sha256": "f40747aa2ee81ae495bf5949ef1f003f69889ce2ba80bc348a739e99c2856de1"
+          },
+          {
+            "kind": "theorem",
+            "name": "scalarFermionVectorWeights",
+            "signature_sha256": "3728b892fef0c9d8cedcbc7133183520c2e431a79f15f382fd6260c249347c7c"
+          },
+          {
+            "kind": "theorem",
+            "name": "tensorCount",
+            "signature_sha256": "6f8aa5eddbb3e4f6e5811a60e8e35961678f716e149e6f40b6c1dd8a69c50ab3"
+          },
+          {
+            "kind": "theorem",
+            "name": "balancedCurrentCharge",
+            "signature_sha256": "7af3c8260751bbbab73f0d42950ca03b81a495cf266b610567615ec2fa1f22e0"
+          },
+          {
+            "kind": "theorem",
+            "name": "elasticCurrentCharge",
+            "signature_sha256": "3a4064cae0ed909fb5ebc37be79f1db3d2d397ae163f3e0dfcc57ec8ad80c0e4"
+          },
+          {
+            "kind": "theorem",
+            "name": "forbiddenOperators",
+            "signature_sha256": "8ba6145323421f956f149daf114187f883c281ccad6109b9e88f1c410ec1b583"
+          },
+          {
+            "kind": "theorem",
+            "name": "leadingBlockPhase",
+            "signature_sha256": "565e484dcd7149d9e3d14d16783da06ecad632db91c4d9d139b5ec98a43ee79a"
+          },
+          {
+            "kind": "abbrev",
+            "name": "S3",
+            "signature_sha256": "1af4ab52527b191f08f446f2a79e2fb7f53770bb3775da6e37a46db4ac14165e"
+          },
+          {
+            "kind": "def",
+            "name": "multiply",
+            "signature_sha256": "073f1bd46b95c37ef79e77ed28593f481dd10364bef9035376d251752ad39bfc"
+          },
+          {
+            "kind": "def",
+            "name": "negative",
+            "signature_sha256": "eac33db9f1aaa7c552b7641a2642a2931d020d002d375446cc41ce1fc7d5a3d2"
+          },
+          {
+            "kind": "def",
+            "name": "outer",
+            "signature_sha256": "331739ca10a2224c6aae9492303a056a28a536e211fad9a72e1d07a63ded2653"
+          },
+          {
+            "kind": "def",
+            "name": "scalarV",
+            "signature_sha256": "c11cee015ee063d2c28826eb903f5496821b7c9a022cc0dcce5dbee66956940a"
+          },
+          {
+            "kind": "def",
+            "name": "fermionV",
+            "signature_sha256": "4783c0a88f3978ace7bceea4cae9fdd87f57a24a86f18e34f43e1c534f7c8b24"
+          },
+          {
+            "kind": "def",
+            "name": "vectorV",
+            "signature_sha256": "67678c9ef64e93f428e072e4e317e331c922bce1a2685da194aaf610d2fb5af5"
+          },
+          {
+            "kind": "theorem",
+            "name": "annihilationDiagonals",
+            "signature_sha256": "19678f0a2638a75360ee1c06bb639ea5d8fcb4fd68c46c5c584de22fe0f89bfd"
+          },
+          {
+            "kind": "theorem",
+            "name": "annihilationOffDiagonals",
+            "signature_sha256": "5a30cf6010281d178f4893170e4cc911ecc600c851a357499ff28896e7487638"
+          },
+          {
+            "kind": "theorem",
+            "name": "annihilationCycle",
+            "signature_sha256": "c8cc9c4f949646c01a25e444971e548bdc1f0bd198a29e65d10f42e7087cb146"
+          },
+          {
+            "kind": "theorem",
+            "name": "residueNormalization",
+            "signature_sha256": "d5319f9b464665c79744eba87fc8cccf8644bb8f3ded619ab1372e35c361dcab"
+          },
+          {
+            "kind": "theorem",
+            "name": "residueNormalizationSquared",
+            "signature_sha256": "94f88d00e967502c95a49c878c50219c9771c4a4db6d7cfa3dfbea201f72fa78"
+          },
+          {
+            "kind": "theorem",
+            "name": "coveredIR",
+            "signature_sha256": "da8bd610a571c819b66ccb0f839121718d3b10bb9e97cc021e9fc1cd585a9e02"
+          }
+        ],
+        "declarations_sha256": "047249b11ebfa65f571200eaa2c072727337b0bd384a87a6c87b5989e34e51a3",
+        "head_status": "advanced_signature_preserved",
+        "module": "exploratory.wave47_fermionscat_r2_clean_sm48_w261r2.lean.SM48",
+        "own_blob_status": "byte_identical_to_baseline",
+        "path": "exploratory/wave47_fermionscat_r2_clean_sm48_w261r2/lean/SM48.lean",
+        "pinned_head_sha": "b2ac9714176dbbc3a8415a0509b8a2edc3650be9",
+        "repo": "ricfulop/fuzzy-null-cone-gravity",
+        "role": "pr103_pin",
+        "sha": "af3a873cf942618a11eb3af8f24d527ebe325524",
+        "sorry_count": 0,
+        "theorem_names": [
+          "wallSlope",
+          "strictSlot",
+          "scalarFermionVectorWeights",
+          "tensorCount",
+          "balancedCurrentCharge",
+          "elasticCurrentCharge",
+          "forbiddenOperators",
+          "leadingBlockPhase",
+          "annihilationDiagonals",
+          "annihilationOffDiagonals",
+          "annihilationCycle",
+          "residueNormalization",
+          "residueNormalizationSquared",
+          "coveredIR"
+        ],
+        "url": "https://github.com/ricfulop/fuzzy-null-cone-gravity/blob/af3a873cf942618a11eb3af8f24d527ebe325524/exploratory/wave47_fermionscat_r2_clean_sm48_w261r2/lean/SM48.lean"
+      },
+      {
+        "axiom_count": 0,
+        "custom_axioms": [],
+        "declaration_count": 111,
+        "declarations": [
+          {
+            "kind": "def",
+            "name": "quad2",
+            "signature_sha256": "996ad2b12be25066e125f30be82961bcb029b37a051ca49ce551f45aa55dd71f"
+          },
+          {
+            "kind": "def",
+            "name": "quad3",
+            "signature_sha256": "bcbe21071fc823c1dbb3894d87527685495b1913c1fd830c5cf8e2fc1caa95bc"
+          },
+          {
+            "kind": "def",
+            "name": "det3",
+            "signature_sha256": "6afafc75c31fddca37e39d9a6b66d295288fadd24ea9e8d230de9351785df323"
+          },
+          {
+            "kind": "theorem",
+            "name": "ldl2",
+            "signature_sha256": "a514bc85403b36e8762b86754cee0d6ca2f7fad3daf187beefebcae139712d04"
+          },
+          {
+            "kind": "theorem",
+            "name": "ldl3",
+            "signature_sha256": "ae83c96b9f109e8f971bdca2d1694e808eba0f6d40f65caae8d5e15ecac2e84a"
+          },
+          {
+            "kind": "theorem",
+            "name": "shift3",
+            "signature_sha256": "32f9319b1a7eb2da3485b4e0f1779633174966a034b5c66dbdda34c0950d9d0a"
+          },
+          {
+            "kind": "theorem",
+            "name": "detScale",
+            "signature_sha256": "736afafd247793a62d64d1aea4f8ce3ef122b6a5e5c5e462ac1c88aa3053e26c"
+          },
+          {
+            "kind": "theorem",
+            "name": "sqNonneg",
+            "signature_sha256": "92dc21175afdf04d3d3b6034ede238fb07c3015dcdfed0ce133cc20b0d96f6fb"
+          },
+          {
+            "kind": "theorem",
+            "name": "invPos",
+            "signature_sha256": "3efa468e0954a0a9d4b1b9eda35046eff01ec21dbeed617dd0a33a3ea301848e"
+          },
+          {
+            "kind": "theorem",
+            "name": "eqZeroOfSq",
+            "signature_sha256": "1fb79bad624cd291f045f0f4ad5fd2423768376c04301f3690c9ead977f7c5a9"
+          },
+          {
+            "kind": "theorem",
+            "name": "psd2_of_minors",
+            "signature_sha256": "3e19b3b3d9d088e45578b049d8ff6fb93900a4e8bec18f22844a4ce8d3fc0d6c"
+          },
+          {
+            "kind": "theorem",
+            "name": "psd3_pos",
+            "signature_sha256": "9ad079cb8b24a1b42a5cf430fc79d0b4f096199f41c82f7d2d0f20c41802cb63"
+          },
+          {
+            "kind": "theorem",
+            "name": "psd3_of_minors",
+            "signature_sha256": "a792b247687de0c556120ee1fef37749409886df93e7e074f5f72ab03147b8dc"
+          },
+          {
+            "kind": "theorem",
+            "name": "sqrt3Window",
+            "signature_sha256": "e471c943cafc887ae26c319aa0b9a4bd6a5466a5932594727417f58f7e37db26"
+          },
+          {
+            "kind": "theorem",
+            "name": "k4ControlWindow",
+            "signature_sha256": "3aec34a14d19dd2b9dcb75a978140011ac29fc8f57d357189ac47cfb01d6fd15"
+          },
+          {
+            "kind": "theorem",
+            "name": "k4ControlAllAreas",
+            "signature_sha256": "5dbfb6351b33643accbbb3fecc042d84b21f0034fe1e70f2df2a8bac809fa1bc"
+          },
+          {
+            "kind": "theorem",
+            "name": "reggeBelowTwo",
+            "signature_sha256": "afe679979f311deb722cd717c8e06074c9dd81d727bd4f4c8b10da573c65963a"
+          },
+          {
+            "kind": "theorem",
+            "name": "reggeMonotone",
+            "signature_sha256": "f0ecec860e5f95aa5146ed72d78a3a3ba794d3ca25dc0fdc2707958878aed13e"
+          },
+          {
+            "kind": "theorem",
+            "name": "reggeSupremum",
+            "signature_sha256": "58fe1b9ba081a556d7e2fda6cb670f1d4b6f4acba25da9437e6313ec1b6f6dab"
+          },
+          {
+            "kind": "theorem",
+            "name": "legacyMinorField",
+            "signature_sha256": "fe68dbacd546fcc87089a35b0927469a9de9fe198708545154d27ea239a4c70f"
+          },
+          {
+            "kind": "theorem",
+            "name": "legacyNotPSD",
+            "signature_sha256": "8d49c735cabe7c632491f71a1d3567a40d50042831c0e1ed59e6d82c53805759"
+          },
+          {
+            "kind": "theorem",
+            "name": "kltHandDet",
+            "signature_sha256": "8fbb049f9e6f01471c3bbe37ccf8f5db186635a96db83d278dde426ed2d4c1e3"
+          },
+          {
+            "kind": "theorem",
+            "name": "kltHandPSD",
+            "signature_sha256": "b1dac2c1b52d2008d6ef4054128858204492b6e6f4d48f1b45f4446d38ed4a5c"
+          },
+          {
+            "kind": "theorem",
+            "name": "a13CeilingEnergy",
+            "signature_sha256": "3f99633148cdb2c426e3093b4d20cda21c0197623b0ea36f82465b0cf8bcab9b"
+          },
+          {
+            "kind": "theorem",
+            "name": "a13CeilingOverMP",
+            "signature_sha256": "d55bb29de01db96dea243bd0da42ef3e5cd54b8b74cf0e1d5adc4b438b6a4093"
+          },
+          {
+            "kind": "theorem",
+            "name": "aminWindow",
+            "signature_sha256": "227498653b074056adc390f6d99e960cb5bb333b96b11e2540dcf754ad82d11d"
+          },
+          {
+            "kind": "theorem",
+            "name": "windowSound",
+            "signature_sha256": "08af167387025f45038f63bf11b308337d4b322fc1dd341fca3c1a1b6344df6e"
+          },
+          {
+            "kind": "theorem",
+            "name": "cavityLevel",
+            "signature_sha256": "88700842fee6043f103757fc223291862318643a5a3d993a592c284535ea6c9d"
+          },
+          {
+            "kind": "theorem",
+            "name": "areaGridLevels",
+            "signature_sha256": "8eb25528a2dca505deb3ced31f94bc7aebd9809cb713c7b58f2377a5f415a8f5"
+          },
+          {
+            "kind": "theorem",
+            "name": "areaLevelFloor",
+            "signature_sha256": "f056ef4650bd9e7689b05bbf8b3f403ccb5f053c3758da691b99c638e9242168"
+          },
+          {
+            "kind": "theorem",
+            "name": "sqrt3IntBrackets",
+            "signature_sha256": "9b0236f78a826103e32ccbe98de61387a407491877cc9ec24b799a9c2c45ff67"
+          },
+          {
+            "kind": "theorem",
+            "name": "leadingRatioBracket",
+            "signature_sha256": "56236562994807f37ea2079987a63222e10684a9f75ac4b083c26b658544ea3b"
+          },
+          {
+            "kind": "theorem",
+            "name": "windowInsideSlopeBand",
+            "signature_sha256": "dfed98a512a74d241b50d9a0fd7e13dd90b0e8024715e2b4384919ed8cea89cb"
+          },
+          {
+            "kind": "theorem",
+            "name": "leadingRatioInWindow",
+            "signature_sha256": "b8a82e03f4dd227d7b377783e7d57c9c0719cf84134db0a3354b262c96e8e04d"
+          },
+          {
+            "kind": "def",
+            "name": "rf",
+            "signature_sha256": "a568708813981ad40488cfa94a76d7154e594ab1f15db8b6735b49689c8f01b6"
+          },
+          {
+            "kind": "def",
+            "name": "sgn",
+            "signature_sha256": "aeba202a5f4a0e1b793dc15df9dacc9564874bcc6efab799a3bf250845819104"
+          },
+          {
+            "kind": "theorem",
+            "name": "sgn_sq",
+            "signature_sha256": "f99e4fb7fbaf9005898d342677cf2827b1f7ac1bc0b5322a92d1720f2b5518d2"
+          },
+          {
+            "kind": "theorem",
+            "name": "rf_shift",
+            "signature_sha256": "721e3a1c9c3808157d937a48a6c77636708ba3361c73ba756d850c021504d262"
+          },
+          {
+            "kind": "theorem",
+            "name": "rf_reflect",
+            "signature_sha256": "846ee4ba02980be5f41c135d30b22ed1063bf091e54993bc764d27329b647acb"
+          },
+          {
+            "kind": "def",
+            "name": "R",
+            "signature_sha256": "7d2b31899056c60b210f76c43820cfda81b8444b2ce80936abca5e561df81560"
+          },
+          {
+            "kind": "theorem",
+            "name": "residueCrossing",
+            "signature_sha256": "7ea41cab30ef52e52e3b837144e298ed44a71408746bcaed4725b9792e3f4fdc"
+          },
+          {
+            "kind": "theorem",
+            "name": "residuePolys",
+            "signature_sha256": "933da03939c3d30cea391008292b6e328f5f71b2e187bf965899fc44c3f0187a"
+          },
+          {
+            "kind": "theorem",
+            "name": "crossingN5Explicit",
+            "signature_sha256": "202d98b824f32007d90b18e34955699369d98da9e32aa08bc640fd769693375f"
+          },
+          {
+            "kind": "structure",
+            "name": "V4",
+            "signature_sha256": "0b175bf346adecb2e6756b7b099a152c0a0fa65368e3a9b19d0230e0b2e90521"
+          },
+          {
+            "kind": "def",
+            "name": "V4.add",
+            "signature_sha256": "392cf1b6e390642c941b947abd2ab9f4801863f8de076880c1545b4b2e1fefcb"
+          },
+          {
+            "kind": "def",
+            "name": "mink",
+            "signature_sha256": "4b2285a8f7708af003188927e6ee0f1437f583468352e5382802d37b9033d016"
+          },
+          {
+            "kind": "theorem",
+            "name": "mandelstamSum",
+            "signature_sha256": "64f818417fb7574faa7ef2a69be1769e641bfff0d9b40c478459525c72a53711"
+          },
+          {
+            "kind": "theorem",
+            "name": "masslessClosure",
+            "signature_sha256": "2762b2aa4c6213e63e96bc2a62fab85c30f7186d84b4cdf6b96d220ca6862fb6"
+          },
+          {
+            "kind": "theorem",
+            "name": "kernelPairSymm",
+            "signature_sha256": "4f132ed95c1e266ad505b0d33908512a1cf6442605615c147eef1a7dd14ebece"
+          },
+          {
+            "kind": "theorem",
+            "name": "mandelstamAngles",
+            "signature_sha256": "204baa028f323e051bfb15a4e38ad65477b82c37c0131a1e7feff2bd6ffe88f5"
+          },
+          {
+            "kind": "theorem",
+            "name": "kltBcj",
+            "signature_sha256": "e3e3e7559d55533abb5da075b6b396414ab9f4873ab0bbd69f7318f1a942b2ee"
+          },
+          {
+            "kind": "structure",
+            "name": "C5",
+            "signature_sha256": "23adf0b1369ddfbed698d172c00a0148926c976788492322510d5b9dc1fb4f7d"
+          },
+          {
+            "kind": "structure",
+            "name": "Gram",
+            "signature_sha256": "d5752f027fb4d14ab21051890762b2915ed4bf90ce961b3a23a65cd73a3be5c4"
+          },
+          {
+            "kind": "def",
+            "name": "C5.add",
+            "signature_sha256": "ea396ee5849688edb5dab8e84feaafcf4e5cc8af4eb3dbb94938f37ba4d33ee8"
+          },
+          {
+            "kind": "def",
+            "name": "C5.smul",
+            "signature_sha256": "e6144851ce6c125ebad4d8f5d002456f582209691c100d238df8c36a6acee4aa"
+          },
+          {
+            "kind": "def",
+            "name": "C5.sub",
+            "signature_sha256": "220afb26449684f5f078e795d134183c7a8b126eb96afb2f1c458b4fb8bb69fa"
+          },
+          {
+            "kind": "def",
+            "name": "P1",
+            "signature_sha256": "864aed5bb759dd3c72642a0ca82be2fb2457007d025052b96a20904bfe7c94d2"
+          },
+          {
+            "kind": "def",
+            "name": "K1",
+            "signature_sha256": "66b918af0882f57c88b2513f95841fe01928c359fe6fbe8ad8341fc6ee0e4dd2"
+          },
+          {
+            "kind": "def",
+            "name": "K2",
+            "signature_sha256": "6189aafa2fad83e67998fa8bd1fd2bd47921795a761dab6190e41bc40ff57650"
+          },
+          {
+            "kind": "def",
+            "name": "E1",
+            "signature_sha256": "cb187c4b292a0ad7c87ca7f3094e2cdd4104d67e95ecda62d6af10ec37e8989a"
+          },
+          {
+            "kind": "def",
+            "name": "E2",
+            "signature_sha256": "2fd134e0a0d2e693b0fc079a160f037039677904d665c9a9edf011e3573f28ef"
+          },
+          {
+            "kind": "def",
+            "name": "P2",
+            "signature_sha256": "5ca002c9dccd774d9c9ff2ea64505b084bd877195979366db1f43e747e5a5fa4"
+          },
+          {
+            "kind": "def",
+            "name": "dot",
+            "signature_sha256": "1f80b03800f1995d3a89152f87adc9cd2716886fa51e14d59edffa0ed2ab4ad1"
+          },
+          {
+            "kind": "def",
+            "name": "propS",
+            "signature_sha256": "bf9dc9daf561794e9de7e4cc06ed4276a5530357e281644dce46d14a81e50b45"
+          },
+          {
+            "kind": "def",
+            "name": "propU",
+            "signature_sha256": "71ec57a681c9f6b34100e500f0cf28100ef00c8882a2b9f4f9c6021af882dd93"
+          },
+          {
+            "kind": "def",
+            "name": "comptonNum",
+            "signature_sha256": "cc82d237c3998ad971c844da029148264a64bd304933dc3883d43184be2d8090"
+          },
+          {
+            "kind": "theorem",
+            "name": "comptonWard1",
+            "signature_sha256": "67d9fb5b4fa2e402d6848fdf63579efa595470e1ca554871803187a4a2afe04b"
+          },
+          {
+            "kind": "theorem",
+            "name": "comptonWard2",
+            "signature_sha256": "af5b8ed43deef9fddf92251abf393511ca15d194d893e8eef7c0403e5e1bf751"
+          },
+          {
+            "kind": "theorem",
+            "name": "comptonGaugeShift",
+            "signature_sha256": "d4ec80981468e35273b2852da5fd5174d2be2de4f86bff5dc16cb34963102878"
+          },
+          {
+            "kind": "def",
+            "name": "comptonAmp",
+            "signature_sha256": "3a03a1ecb78dc858029246c3afe83e90114a29a535e4472ac91608f3a7a05b60"
+          },
+          {
+            "kind": "theorem",
+            "name": "comptonAmpGauge",
+            "signature_sha256": "d082d07bcce6c3b43186e74bd3686c5d2537cded19dcf55106b3e192467b5659"
+          },
+          {
+            "kind": "theorem",
+            "name": "comptonDressedGauge",
+            "signature_sha256": "52c2551dd04e8248434b1ab347cf50cee78baa932f58ec866c6aeda8838f93da"
+          },
+          {
+            "kind": "theorem",
+            "name": "a13Hierarchy",
+            "signature_sha256": "1a006d4c5730b8d37714ab848510015eb6ddc6a37ad8781392b30a1ad05add1a"
+          },
+          {
+            "kind": "theorem",
+            "name": "a13CeilingSquared",
+            "signature_sha256": "9b81a622b04f3bc59527c6960506ec893f7ff2ae30c71622697c2ec3a75c093b"
+          },
+          {
+            "kind": "theorem",
+            "name": "aminIntBrackets",
+            "signature_sha256": "17652980a79d85030113ba6b779a07ed9fa5480e5a95ae6d005363ccc5baf550"
+          },
+          {
+            "kind": "inductive",
+            "name": "Blk",
+            "signature_sha256": "33fb4b937732dca86c6e6a04d99d08e446d5dc833149df10af9392409c7f8ae6"
+          },
+          {
+            "kind": "def",
+            "name": "Blk.eval",
+            "signature_sha256": "3f8391fddfc9071a2baa30953e7d23b96f3a9238510a40d12b3f710ecce04730"
+          },
+          {
+            "kind": "def",
+            "name": "Blk.PSD",
+            "signature_sha256": "abe23954400de2046472d40017e0f752c784ba6a216adb022705829b00cfce11"
+          },
+          {
+            "kind": "def",
+            "name": "Blk.det",
+            "signature_sha256": "0be72a6f1b52ed1f2decf74e6c5c485354d14e8a8eeb5af4f3d8536af61254bc"
+          },
+          {
+            "kind": "def",
+            "name": "Blk.psdCert",
+            "signature_sha256": "eb78e99714ab292e76ad9b4edfce2211fca177ca4ea84f1c9baa76b8c7eae36b"
+          },
+          {
+            "kind": "theorem",
+            "name": "Blk.psdCert_sound",
+            "signature_sha256": "6719cc86826281edd696ead01b630f7134315ea0d7976d57b0ead26b0eb9ed38"
+          },
+          {
+            "kind": "theorem",
+            "name": "Blk.not_psd_of_witness",
+            "signature_sha256": "b93f6a65bce7a208e0c53c635dd1ca96ef1199bc86f22698317e46d433a0ed96"
+          },
+          {
+            "kind": "def",
+            "name": "consecutive",
+            "signature_sha256": "ce9b684541ea0d17947cb68032b0f743e7230f78a21289c166292cb8d8da2712"
+          },
+          {
+            "kind": "def",
+            "name": "windowOk",
+            "signature_sha256": "0a415c16e774fbfcdf4eccfeddb7317c0e4e6273861b8d21e908a188da928f84"
+          },
+          {
+            "kind": "theorem",
+            "name": "windowOk_sound",
+            "signature_sha256": "1f06558f027739f9c1df2d64178eff85b45975c341447181b8e33edfab062b63"
+          },
+          {
+            "kind": "def",
+            "name": "finalOk",
+            "signature_sha256": "27c7202aa447fac6338fd740be30e711e527aba30679e3b5ccad915092185cb4"
+          },
+          {
+            "kind": "def",
+            "name": "convergent",
+            "signature_sha256": "502f2342a54185feb6bf43b49373ce430b5aac7ded5ccfc0891dd12b7a0ca63d"
+          },
+          {
+            "kind": "inductive",
+            "name": "Label",
+            "signature_sha256": "43d4fea0e162d21e98278acbcf1c29781e15b7282298eb1cd54828255fc02da2"
+          },
+          {
+            "kind": "structure",
+            "name": "Evidence",
+            "signature_sha256": "eea6c4345ceea31655b07abeeefe14fd2e82c93d9a293914fffbbfd10088ad74"
+          },
+          {
+            "kind": "def",
+            "name": "contourTol",
+            "signature_sha256": "a48efa5fc8562eaaacc95b39616382e294da91f51fb2ec0c072babfd5a10a586"
+          },
+          {
+            "kind": "def",
+            "name": "wellFormed",
+            "signature_sha256": "7b8a9f610664e569834f91e308d2f5f8d6d9770ac1a2f4a68fa2694e2533a253"
+          },
+          {
+            "kind": "def",
+            "name": "coreOk",
+            "signature_sha256": "a9a56e2156a31252c0d1c2d9ce3da9bcbbeb79d626bf7ad0f17ca6b720e9c79f"
+          },
+          {
+            "kind": "def",
+            "name": "reduce",
+            "signature_sha256": "2daf5c9ded65118ebf696def55a7c6aee2e39c62fd71406a06dd80b2497b65f9"
+          },
+          {
+            "kind": "theorem",
+            "name": "all_false_of_mem",
+            "signature_sha256": "cec3041ded6cd9e581f62d2356cc0d6a41de00fab3d4026b34e6f1b2659642e9"
+          },
+          {
+            "kind": "theorem",
+            "name": "reduce_bad_checksum",
+            "signature_sha256": "4f2fccfb9e6619520c9b765be771bfcdbb10b5bedfa65394e4bae2ccb7490491"
+          },
+          {
+            "kind": "theorem",
+            "name": "reduce_skipped",
+            "signature_sha256": "45462d2982018c711b1c0b28c8f396f26df3ba4a39b4392f990696d963ec4cab"
+          },
+          {
+            "kind": "theorem",
+            "name": "reduce_missing_anchor",
+            "signature_sha256": "24753804168ef0e29210517386b6c643b9523146ad2f6595680f8e9b3c46e4cc"
+          },
+          {
+            "kind": "theorem",
+            "name": "reduce_contour_mismatch",
+            "signature_sha256": "1088bb128f8a6c483d014e11d9f4084a711f69a7a21a43b2e5b78b54e2622c87"
+          },
+          {
+            "kind": "theorem",
+            "name": "reduce_negative_contour",
+            "signature_sha256": "b65de2c04e0119ff04ffbf5f33b3d349954c94d3d56512d101c9c1596ff9e747"
+          },
+          {
+            "kind": "theorem",
+            "name": "reduce_short_contour",
+            "signature_sha256": "4031fe12b292a746395edbc809f7ee79fff93f9e990c8025c7f67291a89d7c19"
+          },
+          {
+            "kind": "theorem",
+            "name": "reduce_core_failure",
+            "signature_sha256": "53dfcad28c1a7937b3b56443a6a6d952fb2db61b17ab099424027d390e8d97b3"
+          },
+          {
+            "kind": "theorem",
+            "name": "reduce_negative_block",
+            "signature_sha256": "9f14638e33b70f9d4f58babdd377f991903be9d93c863708ad770188b876505b"
+          },
+          {
+            "kind": "theorem",
+            "name": "reduce_overshoot",
+            "signature_sha256": "dd0303481687c58890f78cb4baca7d79a4fcc6471182d740f3ba3798cfdcce6a"
+          },
+          {
+            "kind": "theorem",
+            "name": "reduce_nonconvergent",
+            "signature_sha256": "2626fde948f69d5fd01971ff30a8705f3e0fe8a6cc84f9cec65f27fa395dd252"
+          },
+          {
+            "kind": "theorem",
+            "name": "reduce_final_over_control",
+            "signature_sha256": "a6bb97b6d3f1b87be970b803369bbfe1651e380d29f5ff23efca8c9d91da2cf1"
+          },
+          {
+            "kind": "theorem",
+            "name": "reduce_partial",
+            "signature_sha256": "a216383c0802bb5cbffcd2e66256fd8735c4c70a7f78d490e66bb15ecba7e970"
+          },
+          {
+            "kind": "theorem",
+            "name": "reduce_verified_iff",
+            "signature_sha256": "4a5205a066a1087a033cb0ad62f8eca52d082b215f001437b43cb7f84077ff60"
+          },
+          {
+            "kind": "def",
+            "name": "geomRows",
+            "signature_sha256": "fb33f2ea426cbb726f6256d0b15a6b7ef89915978aae349f8f704d68f2c2a095"
+          },
+          {
+            "kind": "def",
+            "name": "goodEvidence",
+            "signature_sha256": "a029245335899741e1d44a67ec835b2b362b0e4069416955b5b7b06d789dede3"
+          },
+          {
+            "kind": "theorem",
+            "name": "reduce_all_good",
+            "signature_sha256": "4a79560c2e8fb1233c5600f9e51ddd20a44a4383f741b19eb752898c703e23c4"
+          },
+          {
+            "kind": "theorem",
+            "name": "reduce_all_good_tampered",
+            "signature_sha256": "632a149381592cb517620788cfc062d13eedb552effa9270ef943da7fd1164b8"
+          }
+        ],
+        "declarations_sha256": "8d007215759b1ffbf390dcc82f2bbca902d031d8d84a09f519b516cd85529940",
+        "head_status": "advanced_signature_preserved",
+        "module": "exploratory.wave51_horizon_page_5pt_r3.lean.Wave51R3",
+        "own_blob_status": "byte_identical_to_baseline",
+        "path": "exploratory/wave51_horizon_page_5pt_r3/lean/Wave51R3.lean",
+        "pinned_head_sha": "b2ac9714176dbbc3a8415a0509b8a2edc3650be9",
+        "repo": "ricfulop/fuzzy-null-cone-gravity",
+        "role": "pr103_pin",
+        "sha": "af3a873cf942618a11eb3af8f24d527ebe325524",
+        "sorry_count": 0,
+        "theorem_names": [
+          "ldl2",
+          "ldl3",
+          "shift3",
+          "detScale",
+          "sqNonneg",
+          "invPos",
+          "eqZeroOfSq",
+          "psd2_of_minors",
+          "psd3_pos",
+          "psd3_of_minors",
+          "sqrt3Window",
+          "k4ControlWindow",
+          "k4ControlAllAreas",
+          "reggeBelowTwo",
+          "reggeMonotone",
+          "reggeSupremum",
+          "legacyMinorField",
+          "legacyNotPSD",
+          "kltHandDet",
+          "kltHandPSD",
+          "a13CeilingEnergy",
+          "a13CeilingOverMP",
+          "aminWindow",
+          "windowSound",
+          "cavityLevel",
+          "areaGridLevels",
+          "areaLevelFloor",
+          "sqrt3IntBrackets",
+          "leadingRatioBracket",
+          "windowInsideSlopeBand",
+          "leadingRatioInWindow",
+          "sgn_sq",
+          "rf_shift",
+          "rf_reflect",
+          "residueCrossing",
+          "residuePolys",
+          "crossingN5Explicit",
+          "mandelstamSum",
+          "masslessClosure",
+          "kernelPairSymm",
+          "mandelstamAngles",
+          "kltBcj",
+          "comptonWard1",
+          "comptonWard2",
+          "comptonGaugeShift",
+          "comptonAmpGauge",
+          "comptonDressedGauge",
+          "a13Hierarchy",
+          "a13CeilingSquared",
+          "aminIntBrackets",
+          "Blk.psdCert_sound",
+          "Blk.not_psd_of_witness",
+          "windowOk_sound",
+          "all_false_of_mem",
+          "reduce_bad_checksum",
+          "reduce_skipped",
+          "reduce_missing_anchor",
+          "reduce_contour_mismatch",
+          "reduce_negative_contour",
+          "reduce_short_contour",
+          "reduce_core_failure",
+          "reduce_negative_block",
+          "reduce_overshoot",
+          "reduce_nonconvergent",
+          "reduce_final_over_control",
+          "reduce_partial",
+          "reduce_verified_iff",
+          "reduce_all_good",
+          "reduce_all_good_tampered"
+        ],
+        "url": "https://github.com/ricfulop/fuzzy-null-cone-gravity/blob/af3a873cf942618a11eb3af8f24d527ebe325524/exploratory/wave51_horizon_page_5pt_r3/lean/Wave51R3.lean"
+      },
+      {
+        "axiom_count": 0,
+        "custom_axioms": [],
+        "declaration_count": 5,
+        "declarations": [
+          {
+            "kind": "theorem",
+            "name": "trace_cfc",
+            "signature_sha256": "923ffd62b427c9f9872c57e094d22dd65d1157b004f65c9d351f6a7997799743"
+          },
+          {
+            "kind": "def",
+            "name": "vonNeumann",
+            "signature_sha256": "fe32dcf1db2f951993b01a09b47b23488d0d07bec0a6f998520dedc80d1931bc"
+          },
+          {
+            "kind": "theorem",
+            "name": "vonNeumann_eq_H",
+            "signature_sha256": "983f414f67509fc4df1f66720c664f1520420cf2f8120ede6fa49798cbf5d048"
+          },
+          {
+            "kind": "theorem",
+            "name": "eigenvalues_multiset_submatrix_equiv",
+            "signature_sha256": "6b2e919e1c4fc99b5606bf481bed7e5d65c23f876080179ba911b1dd56a96d9f"
+          },
+          {
+            "kind": "theorem",
+            "name": "vonNeumann_submatrix_equiv",
+            "signature_sha256": "42db3d875fa3f66a9728f0ae0abb3f7d91a8eea8e775b5e90e8db1bf9e2e7a03"
+          }
+        ],
+        "declarations_sha256": "ce5635d328095281b2aeaf8da965851d6120a3d04aaa6540f07725b7ab355c1c",
+        "head_status": "exact",
+        "module": "AreaLawForMathlib.QuantumInfo.Entropy.VonNeumann",
+        "own_blob_status": "external_repo",
+        "path": "AreaLawForMathlib/QuantumInfo/Entropy/VonNeumann.lean",
+        "pinned_head_sha": "7768136b2e90d736e5de25a6d857b2ea4fdea7b2",
+        "repo": "AxiomMath/AreaLaw2D",
+        "role": "b4b_entropy_pin",
+        "sha": "7768136b2e90d736e5de25a6d857b2ea4fdea7b2",
+        "sorry_count": 0,
+        "theorem_names": [
+          "trace_cfc",
+          "vonNeumann_eq_H",
+          "eigenvalues_multiset_submatrix_equiv",
+          "vonNeumann_submatrix_equiv"
+        ],
+        "url": "https://github.com/AxiomMath/AreaLaw2D/blob/7768136b2e90d736e5de25a6d857b2ea4fdea7b2/AreaLawForMathlib/QuantumInfo/Entropy/VonNeumann.lean"
+      },
+      {
+        "axiom_count": 0,
+        "custom_axioms": [],
+        "declaration_count": 48,
+        "declarations": [
+          {
+            "kind": "def",
+            "name": "log2",
+            "signature_sha256": "f205efe6f7fd77f5f095f838f30f592b73502d58cdc639b3422946d566b553a6"
+          },
+          {
+            "kind": "def",
+            "name": "xlog2",
+            "signature_sha256": "817735c99976be8732e2bc3904d207ee3fe826e011b1fb1d18733fc8778b6cda"
+          },
+          {
+            "kind": "theorem",
+            "name": "xlog2_mul_log2_self",
+            "signature_sha256": "5f0a4cdbca559ae1dee43a9fe7ddf173721e6d4b68f9455082eac64dcc6115f1"
+          },
+          {
+            "kind": "def",
+            "name": "binaryEntropy",
+            "signature_sha256": "7fd20d42ba99cd99d99bbc2efe478e33bd280dbdaf19c85577d24d52f8febbe9"
+          },
+          {
+            "kind": "theorem",
+            "name": "log2_sSup_image_eq",
+            "signature_sha256": "a86a9328a033deeff6f102bb5d82ad066d060cd191722e487ecbf98c4383b3b4"
+          },
+          {
+            "kind": "theorem",
+            "name": "neg_log2_sInf_image_eq",
+            "signature_sha256": "59a1abcff251284f9c5b8d8c724b26010a335c2cb8ef24396c15424e58a40ac7"
+          },
+          {
+            "kind": "theorem",
+            "name": "neg_log2_rpow_two_neg",
+            "signature_sha256": "b8de8d5a49bd0138c5c9d4efa34e26e24d47661b24bdd646c8c51a172206c5ac"
+          },
+          {
+            "kind": "theorem",
+            "name": "rpow_two_log2_pos",
+            "signature_sha256": "7151ad990c8054555b0ead45eb9599ef92f42d03befb6aef1ac6577483b4acdc"
+          },
+          {
+            "kind": "theorem",
+            "name": "rpow_two_log2_sub",
+            "signature_sha256": "da94dc0889cb1b52a89c5d4c103d73cd77e092bc6a04b02d36f3cf91f2c3f389"
+          },
+          {
+            "kind": "theorem",
+            "name": "rpow_two_neg_le_of_neg_log2_le",
+            "signature_sha256": "7ce69f701fc64c07582f02b3c73e736927d1fa6fb93421c24bed6ae31dbb6d37"
+          },
+          {
+            "kind": "theorem",
+            "name": "mul_sSup_image_eq",
+            "signature_sha256": "b3cb69f1d406252a797c6087868a578afddb40320dc6b722fb8fc7ee8ac38d68"
+          },
+          {
+            "kind": "def",
+            "name": "eigenvalueMultiset",
+            "signature_sha256": "28cf60b06766875e4a9e64be8e47458d3a5ae6f6ec1a6a02416235c899747239"
+          },
+          {
+            "kind": "theorem",
+            "name": "neg_xlog2_eq_negMulLog_div",
+            "signature_sha256": "a6e6f71d5414a87e0fb398c0b7110d6f05c87c5a4607396b09a9adec2bc6a681"
+          },
+          {
+            "kind": "theorem",
+            "name": "weighted_sum_mul_log_le_sum_weighted_mul_log",
+            "signature_sha256": "0d68c0efc281045e5d82e66369bae28d5e33a894fe1e6bf564740895dcc01060"
+          },
+          {
+            "kind": "theorem",
+            "name": "weighted_sum_mul_log2_le_sum_weighted_mul_log2",
+            "signature_sha256": "b46be13fb4f308aafe3012a94f9e8efd32714b49c329491d42385db65c3da60e"
+          },
+          {
+            "kind": "theorem",
+            "name": "posSemidef_diagonal_re_mul_log_le_eigenvalue_weighted_mul_log",
+            "signature_sha256": "38606e2b138c6e819425d2e75fbbc9985b99b1aa5f3fc8a8476db6b99b58101f"
+          },
+          {
+            "kind": "theorem",
+            "name": "posSemidef_diagonal_re_mul_log2_le_eigenvalue_weighted_mul_log2",
+            "signature_sha256": "25f992e0953c4f6e2309a6102550487ec130b2c4593077f7ce9e929b4eb523e2"
+          },
+          {
+            "kind": "def",
+            "name": "vonNeumann",
+            "signature_sha256": "4d95821d4c8118553a5c46c684939cb6d72c3ded14a502a8446455fb6df3c358"
+          },
+          {
+            "kind": "lemma",
+            "name": "vonNeumann_eq_neg_sum_eigenvalueMultiset",
+            "signature_sha256": "7915610bbe9de36d5ebe1797a5c548bcf57259cfd16f178adc27933677a2004a"
+          },
+          {
+            "kind": "theorem",
+            "name": "eigenvalues_congr",
+            "signature_sha256": "afb4efe4212d3bdcc81a6f583181b11c7642b9e4a75c24e3b744b410e37c7afb"
+          },
+          {
+            "kind": "theorem",
+            "name": "eigenvalues_M",
+            "signature_sha256": "f330ee67a69ff7dbd12815446d631538cbfc5bc7fcfa3a09f485195bbe19d130"
+          },
+          {
+            "kind": "theorem",
+            "name": "coe_spectrum",
+            "signature_sha256": "6988566aa7ae1919f84e799b71dbfe1884208c5dca06f5fbed23b8633ca95677"
+          },
+          {
+            "kind": "theorem",
+            "name": "S",
+            "signature_sha256": "d2befa29f2b28f839de9d16cb7367ec2a2a194b1567b191e0db2770055d6ca57"
+          },
+          {
+            "kind": "theorem",
+            "name": "vonNeumann_eq_S",
+            "signature_sha256": "a908a4f610cc1b0142297e320b47c400c91166451749f085955e9545c5b98275"
+          },
+          {
+            "kind": "def",
+            "name": "entropyCfcScalar",
+            "signature_sha256": "9ff5c598beab184fd84491a26fb04052cd1785965a407b1d2cec1944c5abc4d1"
+          },
+          {
+            "kind": "def",
+            "name": "entropyCfcComplex",
+            "signature_sha256": "1ddf615867056dec9371163163b751dcab51ee5b309bf6c15e03e67638210a54"
+          },
+          {
+            "kind": "theorem",
+            "name": "entropyCfcScalar_eq_neg_xlog2",
+            "signature_sha256": "71eeefa791426ff9afe946406eb4a4fdf191c8659cccdd121fbe0c3b1ae8909b"
+          },
+          {
+            "kind": "theorem",
+            "name": "continuous_entropyCfcScalar",
+            "signature_sha256": "84a195bdd2f0ba4a286461776c9950d91ae1ba7030359d4064b3a78adcd62757"
+          },
+          {
+            "kind": "theorem",
+            "name": "continuous_entropyCfcComplex",
+            "signature_sha256": "d24d013cb25948ab6d87e1d6a2887c4de5b222c3e50ae27a4fe2e37351dbc38f"
+          },
+          {
+            "kind": "theorem",
+            "name": "vonNeumann_eq_cfc_trace",
+            "signature_sha256": "5d89e9263bc1bc3af070759e0dc70209de2dbf932fb25153ca7fb81ec278ce2c"
+          },
+          {
+            "kind": "lemma",
+            "name": "eigenvalue_le_one",
+            "signature_sha256": "0aceb79cfe5dff9bda5670e24744e7998efdb2e4cbeaaf6d051d354b9840e1b2"
+          },
+          {
+            "kind": "theorem",
+            "name": "spectrum_subset_stateInterval",
+            "signature_sha256": "df15d02e797358ab46ddf661457d0d84901f60d0cfaa412dccd4247b2c70630a"
+          },
+          {
+            "kind": "theorem",
+            "name": "vonNeumann_continuous",
+            "signature_sha256": "4cd5299f60c9a814e8194beaefdab6cadb4b8e7d5010156669b167cef30533b7"
+          },
+          {
+            "kind": "theorem",
+            "name": "vonNeumann_nonneg",
+            "signature_sha256": "feacd429946ee8db62185aa65c5cf1745ff408ae3677fde0aab70708e44ed889"
+          },
+          {
+            "kind": "theorem",
+            "name": "vonNeumann_le_log_card",
+            "signature_sha256": "6e8d563242f3a99f0397d463fb8a148a7a2c04d8631ed54cd328ed2f4ff2b9ad"
+          },
+          {
+            "kind": "def",
+            "name": "psdLog",
+            "signature_sha256": "489991d26ccc14ae3e4b3fe3b63286bf344c8bc2b6d49e924f9c809d1d382541"
+          },
+          {
+            "kind": "def",
+            "name": "relativeEntropyPosDefFinite",
+            "signature_sha256": "d2c392338993bbd092668f46d14ebc15e1fbb0fdef90f887b82b18773dbce884"
+          },
+          {
+            "kind": "theorem",
+            "name": "trace_mul_psdLog_eq_sum_eigenvalues_mul_log",
+            "signature_sha256": "f3c7d75827f9f351d26bd2b345160f6d74c291167380c030c662e09b0b30e609"
+          },
+          {
+            "kind": "theorem",
+            "name": "vonNeumann_eq_neg_trace_mul_psdLog_div_log_two",
+            "signature_sha256": "b4834c88eb2ba61d4f7d070366f181ac7471370c8db9f7d9d8a54135750c1bf5"
+          },
+          {
+            "kind": "def",
+            "name": "conditionalEntropy",
+            "signature_sha256": "9648845d12e7f787ea863416972ff6d817c026d98c281fa64b1c1abb94d2e8e7"
+          },
+          {
+            "kind": "theorem",
+            "name": "conditionalEntropy_eq",
+            "signature_sha256": "17687fb2462dd445056f4eaf7a4681e165433098334c33c6006538ca12931fa2"
+          },
+          {
+            "kind": "theorem",
+            "name": "conditionalEntropy_continuous",
+            "signature_sha256": "b0c6a732d3b28eb7b55bc81920933c9d31a85559e941ad368255b0b365be2bac"
+          },
+          {
+            "kind": "def",
+            "name": "condMutualInfo",
+            "signature_sha256": "1f61a958dfbcacf1a75575c07055c0031fc5f6d0de661cae651e9932964af8f8"
+          },
+          {
+            "kind": "theorem",
+            "name": "condMutualInfo_eq",
+            "signature_sha256": "bcf0b0941345f06edd9d5d5ae3858a1e95e39ffda74f0ac7925a7966ab1e6ae8"
+          },
+          {
+            "kind": "theorem",
+            "name": "ket_traceRight_vonNeumann_eq_traceLeft",
+            "signature_sha256": "b0de091d84d6726449c318208bde8d183145f2902e4226b000886c3025d23e76"
+          },
+          {
+            "kind": "theorem",
+            "name": "vonNeumann_punit_eq_zero",
+            "signature_sha256": "0023ab00b395c8b77f8b8bd529063bb7ce6e23165a066a3533f8a7e72e6f4519"
+          },
+          {
+            "kind": "def",
+            "name": "mutualInformation",
+            "signature_sha256": "428d5f3d4d7c8a25eaf6812349338628d9e64e7bd2a6ca513ced0e1f281d33a5"
+          },
+          {
+            "kind": "theorem",
+            "name": "mutualInformation_punit_punit_eq_zero",
+            "signature_sha256": "bb9f28cc21973bb5e7d90c5f49046b727b4721cbd3171d1db5b2a8463ae5142b"
+          }
+        ],
+        "declarations_sha256": "1f478c75b076874c0c7251d536a84880daa0cf09522ffa26839f4bf95b64cb35",
+        "head_status": "exact",
+        "module": "QuantumLib.LeanQIT.Information.Entropy.Entropy",
+        "own_blob_status": "external_repo",
+        "path": "QuantumLib/LeanQIT/Information/Entropy/Entropy.lean",
+        "pinned_head_sha": "8a30df3999b89a89ac9dcb3484e6770b9d908c9a",
+        "repo": "Timeroot/Lean-QuantumInfo",
+        "role": "b4b_entropy_pin",
+        "sha": "8a30df3999b89a89ac9dcb3484e6770b9d908c9a",
+        "sorry_count": 0,
+        "theorem_names": [
+          "xlog2_mul_log2_self",
+          "log2_sSup_image_eq",
+          "neg_log2_sInf_image_eq",
+          "neg_log2_rpow_two_neg",
+          "rpow_two_log2_pos",
+          "rpow_two_log2_sub",
+          "rpow_two_neg_le_of_neg_log2_le",
+          "mul_sSup_image_eq",
+          "neg_xlog2_eq_negMulLog_div",
+          "weighted_sum_mul_log_le_sum_weighted_mul_log",
+          "weighted_sum_mul_log2_le_sum_weighted_mul_log2",
+          "posSemidef_diagonal_re_mul_log_le_eigenvalue_weighted_mul_log",
+          "posSemidef_diagonal_re_mul_log2_le_eigenvalue_weighted_mul_log2",
+          "vonNeumann_eq_neg_sum_eigenvalueMultiset",
+          "eigenvalues_congr",
+          "eigenvalues_M",
+          "coe_spectrum",
+          "S",
+          "vonNeumann_eq_S",
+          "entropyCfcScalar_eq_neg_xlog2",
+          "continuous_entropyCfcScalar",
+          "continuous_entropyCfcComplex",
+          "vonNeumann_eq_cfc_trace",
+          "eigenvalue_le_one",
+          "spectrum_subset_stateInterval",
+          "vonNeumann_continuous",
+          "vonNeumann_nonneg",
+          "vonNeumann_le_log_card",
+          "trace_mul_psdLog_eq_sum_eigenvalues_mul_log",
+          "vonNeumann_eq_neg_trace_mul_psdLog_div_log_two",
+          "conditionalEntropy_eq",
+          "conditionalEntropy_continuous",
+          "condMutualInfo_eq",
+          "ket_traceRight_vonNeumann_eq_traceLeft",
+          "vonNeumann_punit_eq_zero",
+          "mutualInformation_punit_punit_eq_zero"
+        ],
+        "url": "https://github.com/Timeroot/Lean-QuantumInfo/blob/8a30df3999b89a89ac9dcb3484e6770b9d908c9a/QuantumLib/LeanQIT/Information/Entropy/Entropy.lean"
+      },
+      {
+        "axiom_count": 0,
+        "custom_axioms": [],
+        "declaration_count": 2,
+        "declarations": [
+          {
+            "kind": "def",
+            "name": "vonNeumannEntropy",
+            "signature_sha256": "448b9bc637ca9fefe175582fbc2dc0c058c396022691202995a9ab4980fab771"
+          },
+          {
+            "kind": "lemma",
+            "name": "vonNeumannEntropy_def",
+            "signature_sha256": "3ca3b5b488e4e0c7facbdbe2be852e62f17f5313c9db31065b4925d16b28d6b6"
+          }
+        ],
+        "declarations_sha256": "38099412a9d5d38c6f96949aa5110aca1d6482a6d83aae3b97d8c3d8bf9bdac8",
+        "head_status": "exact",
+        "module": "Quantum.QuantumEntropy.VonNeumann.Basic",
+        "own_blob_status": "external_repo",
+        "path": "Quantum/QuantumEntropy/VonNeumann/Basic.lean",
+        "pinned_head_sha": "a1256b75b8df99c8b2112a771f5a470d5e06648e",
+        "repo": "Hayata-Yamasaki-Group/lean-quantum",
+        "role": "b4b_entropy_pin",
+        "sha": "a1256b75b8df99c8b2112a771f5a470d5e06648e",
+        "sorry_count": 0,
+        "theorem_names": [
+          "vonNeumannEntropy_def"
+        ],
+        "url": "https://github.com/Hayata-Yamasaki-Group/lean-quantum/blob/a1256b75b8df99c8b2112a771f5a470d5e06648e/Quantum/QuantumEntropy/VonNeumann/Basic.lean"
+      }
+    ],
+    "schema": 5,
+    "schema_revision": 3,
+    "vbm_writes_performed": 0
+  },
+  "replay": {
+    "clean_payloads": 2,
+    "g02_rejections": 5,
+    "g02f_rejections": 1,
+    "l4_rejections": 10,
+    "l5_rejections": 18,
+    "l6_permitted_spellings": 3,
+    "l6_rejections": 36,
+    "live_declarations": 320,
+    "live_pins": 12,
+    "pr103_rejections": 38,
+    "upstream_mutations_killed": 36,
+    "upstream_tests": 10,
+    "upstream_theorems": 36,
+    "vbm_writes": 0
+  },
+  "replay_summary": "Wave 53 Track 1R3 portable verification PASSED: verdict=SCHEMA_V5_R3_VERIFIED, rejections=108/108 (L6=36/36 + 3/3 spellings, L5=18/18, L4=10/10, G02=5/5, G02f=1/1, PR#103=38/38), GigaLean=12/12 (7 exact + 5 advanced_signature_preserved, 320 decls, 0 VBM writes), Lean=36/36 killed (axioms=[]), mirror=30+30 files verified."
+}
