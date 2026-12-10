@@ -60,7 +60,8 @@ def main():
         raise RuntimeError("Spark admission guard failed")
     if any(os.environ.get(k) != str(v) for k, v in THREADS.items()):
         raise RuntimeError("thread cap guard failed")
-    batch, controls = grid(3, 4.0), grid(1, 1.0)
+    batch = grid(3, 4.0)
+    controls = [job for job in grid(3, 1.0) if all(v % 3 == 0 for v in job[0])]
     emit(phase="admission", step=1, of=1)
     stop, peak = threading.Event(), [tree_rss(os.getpid())]
     thread = threading.Thread(target=monitor, args=(stop, peak), daemon=True)

@@ -1,0 +1,269 @@
+{
+  "additional_controls": {
+    "corrected_flavor_live_gate": {
+      "admissible": 32,
+      "min_margin": 277.97212986946363,
+      "validation_errors": []
+    },
+    "extended_ceiling_witness": {
+      "M_U_GeV": 2.382505028667888e+16,
+      "extended_ceiling_GeV": 1.049e+16,
+      "offsets": [
+        -3,
+        3,
+        3
+      ]
+    },
+    "fixed_phase_eta_from_linear_source": {
+      "empty_Phi1": 6.117671072316096e-10,
+      "equilibrium_Phi1": 6.119993488866994e-10
+    },
+    "flavor_only_reducer": {
+      "box_pass_counts": {
+        "2": 125,
+        "3": 343
+      },
+      "diagnostics": {
+        "VL_decay": true,
+        "all_7_wilson_derived": true,
+        "derived_channels": {
+          "beta": true,
+          "c_4psi": true,
+          "c_R2F2": true,
+          "c_hpsi": true,
+          "f_2": true,
+          "g_2": true,
+          "g_3": true
+        },
+        "finite_threshold_matching": true,
+        "full_running": true,
+        "inflation": true,
+        "kinetics_empty": true,
+        "kinetics_equilibrium": true,
+        "live_EFT": true,
+        "mass_hierarchy": true,
+        "portal_term": true,
+        "pq_restoration_GH": true,
+        "relic": true,
+        "spectrum": true,
+        "thermal_phi1_window": true,
+        "wall": true
+      },
+      "pillars": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true
+      },
+      "verdict": "UNIFIED_DESERT_COSMO_R2_FULL_CLOSURE"
+    },
+    "inclusive_extended_ceiling_reducer": {
+      "box_pass_counts": {
+        "2": 0,
+        "3": 0
+      },
+      "diagnostics": {
+        "VL_decay": true,
+        "all_7_wilson_derived": true,
+        "derived_channels": {
+          "beta": true,
+          "c_4psi": true,
+          "c_R2F2": true,
+          "c_hpsi": true,
+          "f_2": true,
+          "g_2": true,
+          "g_3": true
+        },
+        "finite_threshold_matching": true,
+        "full_running": true,
+        "inflation": true,
+        "kinetics_empty": true,
+        "kinetics_equilibrium": true,
+        "live_EFT": true,
+        "mass_hierarchy": true,
+        "portal_term": true,
+        "pq_restoration_GH": true,
+        "relic": true,
+        "spectrum": true,
+        "thermal_phi1_window": true,
+        "wall": true
+      },
+      "pillars": {
+        "R1": false,
+        "R2": false,
+        "R3": true,
+        "R4": true
+      },
+      "verdict": "OBSTRUCTED_UNIFIED_DESERT_COSMO_R2"
+    },
+    "live_gate_replay": {
+      "accepted": 32,
+      "max_margin_difference": 0.0,
+      "min_margin": 277.97212986946363,
+      "rungs_with_integrated_S": [],
+      "scores": 32
+    },
+    "live_negative_controls": [
+      {
+        "case": "g_3",
+        "status": "REJECT_COUPLED_SDP",
+        "unit": "dimensionless_M"
+      },
+      {
+        "case": "coupled_wall",
+        "status": "REJECT_COUPLED_SDP",
+        "unit": "dimensionless_M"
+      },
+      {
+        "case": "M_eff",
+        "status": "FAIL_CLOSED_INVALID",
+        "unit": "dimensionless_M"
+      },
+      {
+        "case": "missing_coefficient",
+        "status": "FAIL_CLOSED_INVALID",
+        "unit": "dimensionless_M"
+      },
+      {
+        "case": "g_3",
+        "status": "REJECT_COUPLED_SDP",
+        "unit": "physical_GeV"
+      },
+      {
+        "case": "coupled_wall",
+        "status": "REJECT_COUPLED_SDP",
+        "unit": "physical_GeV"
+      },
+      {
+        "case": "M_eff",
+        "status": "FAIL_CLOSED_INVALID",
+        "unit": "physical_GeV"
+      },
+      {
+        "case": "missing_coefficient",
+        "status": "FAIL_CLOSED_INVALID",
+        "unit": "physical_GeV"
+      }
+    ],
+    "opaque_hash_and_ward_tamper": {
+      "box_pass_counts": {
+        "2": 125,
+        "3": 343
+      },
+      "diagnostics": {
+        "VL_decay": true,
+        "all_7_wilson_derived": true,
+        "derived_channels": {
+          "beta": true,
+          "c_4psi": true,
+          "c_R2F2": true,
+          "c_hpsi": true,
+          "f_2": true,
+          "g_2": true,
+          "g_3": true
+        },
+        "finite_threshold_matching": true,
+        "full_running": true,
+        "inflation": true,
+        "kinetics_empty": true,
+        "kinetics_equilibrium": true,
+        "live_EFT": true,
+        "mass_hierarchy": true,
+        "portal_term": true,
+        "pq_restoration_GH": true,
+        "relic": true,
+        "spectrum": true,
+        "thermal_phi1_window": true,
+        "wall": true
+      },
+      "pillars": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true
+      },
+      "verdict": "UNIFIED_DESERT_COSMO_R2_FULL_CLOSURE"
+    },
+    "zero_charm_vertices_for_top_probe": {
+      "Phi1": 1.0426870461120206e-108,
+      "Phi2": 6.364056677929814e-111
+    }
+  },
+  "repairs": {
+    "F0": {
+      "box_pass_counts": {
+        "2": 125,
+        "3": 343
+      },
+      "input_sha256": "0e772637efb9d902fcfbf2c785bcf8478fd3629a10b3d5f66c31d935d3d4c98c",
+      "isolated_exit": 0,
+      "pillars": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": true
+      },
+      "source_verdict": "UNIFIED_DESERT_COSMO_R2_FULL_CLOSURE"
+    },
+    "F1": {
+      "box_pass_counts": {
+        "2": 125,
+        "3": 342
+      },
+      "input_sha256": "4a4507d146a14d56e0bf37152a4abbe93bfdcb844de3df4ac6592c49ff6c6fcf",
+      "isolated_exit": 0,
+      "pillars": {
+        "R1": false,
+        "R2": true,
+        "R3": true,
+        "R4": true
+      },
+      "source_verdict": "OBSTRUCTED_UNIFIED_DESERT_COSMO_R2"
+    },
+    "F123": {
+      "box_pass_counts": {
+        "2": 125,
+        "3": 342
+      },
+      "input_sha256": "d9b79262d5d724bc8d0e19c21411fa6b968c46326341d9fd53a62aee7534e407",
+      "isolated_exit": 0,
+      "pillars": {
+        "R1": false,
+        "R2": true,
+        "R3": false,
+        "R4": false
+      },
+      "source_verdict": "PARTIAL_UNIFIED_DESERT_COSMO_R2"
+    },
+    "F2": {
+      "box_pass_counts": {
+        "2": 125,
+        "3": 343
+      },
+      "input_sha256": "189b78e51705f10c7aa31c3e3a4a49b7c4893732e5d8810047368508c8a36959",
+      "isolated_exit": 0,
+      "pillars": {
+        "R1": true,
+        "R2": true,
+        "R3": false,
+        "R4": true
+      },
+      "source_verdict": "OBSTRUCTED_UNIFIED_DESERT_COSMO_R2"
+    },
+    "F3": {
+      "box_pass_counts": {
+        "2": 125,
+        "3": 343
+      },
+      "input_sha256": "c333ba1467b9adf4003e1cd914b090c92d18e13391e453a92b90ed8b2cfcaf67",
+      "isolated_exit": 0,
+      "pillars": {
+        "R1": true,
+        "R2": true,
+        "R3": true,
+        "R4": false
+      },
+      "source_verdict": "PARTIAL_UNIFIED_DESERT_COSMO_R2"
+    }
+  }
+}
