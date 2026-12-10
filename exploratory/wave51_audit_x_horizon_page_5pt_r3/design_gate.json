@@ -1,0 +1,15 @@
+{
+  "baseline": "4b25cbf21277e8771a0e5bfd1f920d5859507fee",
+  "labels": ["VERIFIED", "AMENDED", "REFUTED", "INVALID_AUDIT_FAIL_CLOSED"],
+  "source_label": "HORIZON_5PT_R3_VERIFIED",
+  "coverage": [
+    "source_custody", "tamper", "h1_rotation", "page_rotations", "spark_dense",
+    "klt_exact", "klt_extended", "friedrichs", "five_fresh",
+    "regge_mixed", "regge_prescriptions", "wilson", "amd_live", "a13", "repairs"
+  ],
+  "counterfactuals": ["F0", "F1", "F2", "F3", "F123"],
+  "h1": {"digits": 60, "exponents": [10, 24], "registered_slope": [-2.1, -1.9], "dense_exponents": [21, 22], "dense_count": 12, "dense_max": 5e-15, "page_seed": 510913, "page_rotations": 32},
+  "h2": {"levels": [1, 2, 3, 4, 5], "smeared_s": [1.5, 2.25, 3.5, 5, 7.5, 10, 12.5], "fresh_seed": 510921, "fresh_points": 8, "imaginary_offsets": [1, 2, 3], "upper": 2, "registered_imaginary_offset": 2, "registered_tension_deformation": 0.35},
+  "h3": {"thresholds": [0.01, 0.1, 0.25, 0.5, 1, 2], "species_weights": [292, 411], "alpha": 1000.5},
+  "rule": "Incomplete required coverage invalidates a completed audit. A reproducible scientific failure in the original registered scope must move the original reducer off its verified label in F1, F2, F3 or F123 to refute that verdict. New scopes, underconstrained transport, and convention-sensitive results can warrant amendment. F0 is the archived payload. F1 substitutes independent H1 and any separately labelled Page-convention sensitivity. F2 substitutes H2 checks and reports new kinematic sectors or prescriptions separately. F3 substitutes independent on-shell Wilson and gate/A13 diagnostics. F123 combines the replacements. Synthetic tamper data never enter a scientific repair."
+}
