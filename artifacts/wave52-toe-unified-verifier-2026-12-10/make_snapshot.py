@@ -19,7 +19,7 @@ DEPENDENCIES = {
     ),
     "wave50_audit_x_cinf_eikonal_3pm": ("design_gate.json", "spark_probe.py"),
     "wave51_horizon_page_5pt_r3": (
-        "h1_cavity.py", "klt_four.py", "trace_counting.py", "results/spark_payload.json",
+        "h1_cavity.py", "klt_four.py", "trace_counting.py", "design_gate.json", "results/spark_payload.json",
     ),
     "wave51_unified_desert_cosmo_r5": (
         "model.py", "flow.py", "copositivity.py", "tensor_rge.py", "mv_oracle.py", "verdict.py", "reheating.py", "cosmology.py",
