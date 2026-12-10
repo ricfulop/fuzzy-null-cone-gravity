@@ -1,26 +1,39 @@
-# A Finite-State Model of Quantum Gravity in a Causal Diamond
+# Null-Cone Quantum Gravity I
 
-**Author:** Ric Fulop, Center for Bits and Atoms, Massachusetts Institute of Technology
+**Primary Manuscript** · [Single-column journal review edition](paper1_ncqg.pdf), built from [paper1_ncqg.tex](paper1_ncqg.tex) and [references_ncqg.bib](references_ncqg.bib).
 
-This is a research manuscript and reproducibility archive for a finite-resolution model motivated by Venkatesa Chandrasekaran's null-cone construction. It contains analytic examples, symbolic and numerical checks, selected Lean lemmas, and Euclidean matrix simulations. It does **not** establish a continuum quantum theory of general relativity.
+Ric Fulop, Center for Bits and Atoms, Massachusetts Institute of Technology
 
-This is **Paper I**, contained in `paper1/`. Run all commands below from this folder; paths in the manuscript and archived reports are relative to this folder unless a historical commit is specified. The companion manuscript has a separate [Paper II folder](../paper2/README.md).
+This edition focuses on the conditional finite state count and quadratic clock bound, the variational recovery of vacuum mass conservation, and the oblate constraint and nonlinear continuation tests. The two-loop, greybody, and Euclidean matrix diagnostics are documented in the preserved manuscripts below. The [Paper II manuscript](../paper2/README.md) has its own folder.
 
-## Read the current draft
+Build the review edition and run the offline archive tests from this folder (`paper1/`) with pdfLaTeX, BibTeX, Python, and pytest.
+
+```sh
+pdflatex paper1_ncqg && bibtex paper1_ncqg && pdflatex paper1_ncqg && pdflatex paper1_ncqg
+PYTHONDONTWRITEBYTECODE=1 pytest -q -p no:cacheprovider verification/closure_20261129/
+```
+
+Three archived fuzzy-sphere tests read [the simulation driver](verification/modal_fsg_hmc.py) at the original fixture location named by `DEFAULT_PAPER1_ARCHIVED_FSG` in [the archived test driver](verification/closure_20261129/nonpert_4pt_hmc_gpu.py). A temporary symlink at that location can point to the checked-in file for local replay.
+
+The derivations, figures, and verification archive are pinned to [origin/main at `26d29d13d580c2a014bf83c50076253320c75c74`](https://github.com/ricfulop/fuzzy-null-cone-gravity/tree/26d29d13d580c2a014bf83c50076253320c75c74/paper1). Commands and local paths below are relative to this folder unless a historical revision is specified.
+
+## Preserved v1 Archive & Verification
+
+### Manuscript copies and reports
 
 - [Single-column reading copy](paper_reading.pdf), built from [paper_reading.tex](paper_reading.tex).
 - [Two-column technical copy](paper.pdf), built from [paper.tex](paper.tex).
 - Both layouts use the same scientific source, including the files under `sections/`. The reading copy uses REVTeX in one-column mode; it is not an official Science submission template.
 - [Targeted B200 follow-up report](reports/modal-b200-followup-report.md) and [archived follow-up analysis](verification/modal_hmc_followup_analysis.json).
-- [2026-11-29 Certified Oblate Closure Report](reports/closure-and-hmc-bridge-2026-11-29/constraint-closure-report.md), [Archived `S_FSG` Audit & Reduced-TT HMC 1-Loop Bridge Report](reports/closure-and-hmc-bridge-2026-11-29/hmc-oneloop-bridge-report.md), [Nonperturbative 4-Point HMC, $w_0\to 0^+$ Phase Boundary, Multi-Channel OS & Fuzzy-$S^2_N$ FAHMC Report](reports/nonpert-4pt-hmc-2026-11-29/w4-4-nonpert-4pt-hmc-report.md), and its [Independent Local CPU Red-Team Audit](reports/nonpert-4pt-hmc-2026-11-29/w45-redteam-w44-report.md), backed by [verification/closure_20261129/](verification/closure_20261129/) (`pytest -v verification/closure_20261129/` — `23/23` offline CPU tests passing; GPU runs are gated behind `--modal`).
+- [2026-11-29 Certified Oblate Closure Report](reports/closure-and-hmc-bridge-2026-11-29/constraint-closure-report.md), [Archived `S_FSG` Audit & Reduced-TT HMC 1-Loop Bridge Report](reports/closure-and-hmc-bridge-2026-11-29/hmc-oneloop-bridge-report.md), [Nonperturbative 4-Point HMC, $w_0\to 0^+$ Phase Boundary, Multi-Channel OS & Fuzzy-$S^2_N$ FAHMC Report](reports/nonpert-4pt-hmc-2026-11-29/w4-4-nonpert-4pt-hmc-report.md), and its [Independent Local CPU Red-Team Audit](reports/nonpert-4pt-hmc-2026-11-29/w45-redteam-w44-report.md), backed by [verification/closure_20261129/](verification/closure_20261129/) (`pytest -v verification/closure_20261129/`, with `23/23` offline CPU tests passing; GPU runs are gated behind `--modal`).
 
 The review incorporates the Open Research follow-up at `d288b95712c735c2ef1c3df293d1c87abef76849` and preserves its simulation driver, analysis, and raw result files. It retains the corrections to pair-state counting, benchmark precision, and numerical scope, and replaces the figure presentation with a self-contained narrative and regenerated vector artwork.
 
-The [canonical manuscript integration](reports/canonical-manuscript-integration-2026-11-28/README.md) brings the certified oblate primary/secondary ranks and linearized lapse results into both current layouts. The [direct stationary-germ certificate](reports/oblate-stationary-state-germ-pass-2026-11-28/README.md) now supplies a responding local linearized solution at $N=3$, $\epsilon=1/100$. Its separate Noether linkage gives a local nonlinear obstruction for a specified mixed tangent, included in both layouts. A global radial boundary domain and final Dirac classification remain open.
+The [canonical manuscript integration](reports/canonical-manuscript-integration-2026-11-28/README.md) brings the certified oblate primary/secondary ranks and linearized lapse results into both archived layouts. The [direct stationary-germ certificate](reports/oblate-stationary-state-germ-pass-2026-11-28/README.md) now supplies a responding local linearized solution at $N=3$, $\epsilon=1/100$. Its separate Noether linkage gives a local nonlinear obstruction for a specified mixed tangent, included in both layouts. A global radial boundary domain and final Dirac classification remain open.
 
 The [atlas and domain manuscript checkpoint](reports/oblate-atlas-domain-manuscript-integration-2026-11-28/README.md) adds the transverse examples, coefficient-atlas evidence, uniform spatial Gram bound and explicit shift endpoint traces to both layouts. The original primary/secondary rank hypothesis and local-obstruction proof are preserved. The common invariant domain remains open.
 
-The [fixed-shell and boundary manuscript checkpoint](reports/oblate-shift-boundary-manuscript-integration-2026-11-28/README.md) incorporates the accepted $N=3$ shift-complement inverse and the reviewed curvature-Hessian boundary form in both current PDFs. It preserves the earlier rank proposition, spatial Gram proof and local-obstruction argument; common-domain preservation and the final constraint classification remain open.
+The [fixed-shell and boundary manuscript checkpoint](reports/oblate-shift-boundary-manuscript-integration-2026-11-28/README.md) incorporates the accepted $N=3$ shift-complement inverse and the reviewed curvature-Hessian boundary form in both archived PDFs. It preserves the earlier rank proposition, spatial Gram proof and local-obstruction argument; common-domain preservation and the final constraint classification remain open.
 
 The [odd-lapse manuscript checkpoint](reports/oblate-odd-lapse-manuscript-integration-2026-11-28/README.md) adds the accepted fixed-shell positive reduced odd lapse form, its Dirichlet inverse and the original endpoint source-compatibility conditions to both layouts. Full metric and lapse Dirichlet values are explicit in the momentum-trace statement. A common invariant canonical domain and final Dirac classification remain open.
 
@@ -46,9 +59,9 @@ The [local constraint projection and Dirichlet decomposition](reports/oblate-loc
 
 The [exact-field graph preparation](reports/oblate-compact-graph-identity-preparation-2026-11-28/README.md) gives a method for testing one sufficient all-orders construction over $\mathbb Q(r,\tau)$, with $\tau=10r\arctan(1/(10r))$. It requires variable-radius angular reconstruction, the full physical shift derivatives and all retained curvature rows. Exact vanishing of every differential-operator coefficient would construct a compact invariant graph; one regular nonzero algebraic witness would reject only that graph. The coefficients, identity and runtime remain unevaluated. This is a method preparation, with no new all-orders existence or Hamiltonian-flow result.
 
-## Implemented action and clock repairs
+### Implemented action and clock repairs
 
-The current draft includes citation PR #5 and replaces the failed Appendix A action with an explicit Einstein--Hilbert angular Galerkin **bulk** construction. All metric components are varied before null gauge fixing; exact spherical and quadratic checks and a finite-amplitude nonspherical check are supplied. This reconstruction uses pointwise products of harmonic symbols and is distinct from the archived fuzzy-product simulation model. Finite-rank constraint closure, null-boundary quantization, and equivalence of the models remain open.
+The archived draft incorporates the citation corrections merged at `49de5fa7956dad447414c95726f53d5a2597136a` and replaces the failed Appendix A action with an explicit Einstein--Hilbert angular Galerkin **bulk** construction. The derivation varies all metric components before null gauge fixing and gives exact spherical and quadratic checks and a finite-amplitude nonspherical check. This reconstruction uses pointwise products of harmonic symbols. The archived fuzzy-product simulation uses a separate action. Finite-rank constraint closure, null-boundary quantization, and equivalence of the models remain open.
 
 The clock now has a proved uniform oscillator lower bound and uses the actual total-occupation compression before exponentiation. With the stated area, rank, and classical-clock assumptions, a new proposition bounds the number of area sectors. Old unrestricted-occupation exponential estimates and the unsupported scalar-QEI attribution are retired. The recomputed vacuum second-moment bound at s=5000 is at least 0.9999989079 for a clock threshold twice its classical value.
 
@@ -56,17 +69,17 @@ The clock now has a proved uniform oscillator lower bound and uses the actual to
 - [Calculation supplement PDF](reports/repair-audit-2026-11-27/repair-calculations.pdf)
 - Reproduce all seven checks: `python verification/repair_audit_20261127/run_all.py`
 
-## What the current evidence supports
+### Scope of the archived results
 
 The next research objective is tracked in [GOAL.md](GOAL.md). The [first nonlinear-consistency checkpoint](reports/nonlinear-consistency-2026-11-27/README.md) supplies exact obstruction tests, an angular deformation candidate, and a reduced boundary-gluing example. The full completion tests remain open.
 
-The [actual-action canonical analysis](reports/canonical-analysis-2026-11-27/README.md) now gives the derived ADM lapse/shift, a regular spatial Legendre map, and an exact nonzero primary–secondary bracket on explicit vacuum data. The scalar lapse Hessian has ranks 8 and 12 at $N=3,4$, with a general-rank proof. This is a result on the primary–secondary surface; tertiary stabilization and a physical degree-of-freedom count remain open. Reproduce its local checks with `python verification/canonical_analysis_20261127/actual_adm.py` using NumPy and SymPy.
+The [actual-action canonical analysis](reports/canonical-analysis-2026-11-27/README.md) now gives the derived ADM lapse/shift, a regular spatial Legendre map, and an exact nonzero primary-secondary bracket on explicit vacuum data. The scalar lapse Hessian has ranks 8 and 12 at $N=3,4$, with a general-rank proof. This is a result on the primary-secondary surface; tertiary stabilization and a physical degree-of-freedom count remain open. Reproduce its local checks with `python verification/canonical_analysis_20261127/actual_adm.py` using NumPy and SymPy.
 
 The [first Dirac preservation test](reports/dirac-stabilization-2026-11-27/README.md) finds an instantaneous solution for all retained secondary constraints, including radial terms. It also proves that this fixed vacuum datum has no exact continuum Einstein development staying in the $N=3,4$ coefficient ansatz: a discarded trace appears in the spatial acceleration for every retained temporal rate. That calculation alone does not settle continued projected evolution or final constraint classification. Reproduce with `python verification/dirac_stabilization_20261127/stabilize_witness.py` (NumPy and SymPy).
 
-The [second preservation test](reports/higher-order-consistency-2026-11-27/README.md) resolves the continuation question for that particular datum: no sufficiently smooth projected solution passes through it at $N=3,4$. A retained angular-shift constraint acquires a nonzero second time derivative independent of the remaining temporal rates. The earlier bracket ranks therefore remain primary–secondary-surface results and cannot be promoted using this witness to ranks on a final dynamically admissible surface. Other initial data and the final Dirac classification remain open. Reproduce with `python verification/higher_order_consistency_20261127/second_preservation.py` (NumPy and SymPy).
+The [second preservation test](reports/higher-order-consistency-2026-11-27/README.md) resolves the continuation question for that particular datum: no sufficiently smooth projected solution passes through it at $N=3,4$. A retained angular-shift constraint acquires a nonzero second time derivative independent of the remaining temporal rates. The earlier bracket ranks therefore remain primary-secondary-surface results and cannot be promoted using this witness to ranks on a final dynamically admissible surface. Other initial data and the final Dirac classification remain open. Reproduce with `python verification/higher_order_consistency_20261127/second_preservation.py` (NumPy and SymPy).
 
-The [admissible-family calculation](reports/admissible-branches-2026-11-27/README.md) supplies an exact stationary oblate-Minkowski solution in the $N=3,4$ ansatz. Its angular-shift primary–secondary bracket is nonzero for sufficiently small nonzero oblateness, giving a Poisson rank lower bound of two on an actual retained trajectory. The full constraint rank and physical degree-of-freedom count remain open. This family approaches round zero-momentum data; it does not continue the excluded rank-one witness. Reproduce with `python verification/admissible_branches_20261127/oblate_branch.py` (NumPy and SymPy).
+The [admissible-family calculation](reports/admissible-branches-2026-11-27/README.md) supplies an exact stationary oblate-Minkowski solution in the $N=3,4$ ansatz. Its angular-shift primary-secondary bracket is nonzero for sufficiently small nonzero oblateness, giving a Poisson rank lower bound of two on an actual retained trajectory. The full constraint rank and physical degree-of-freedom count remain open. This family approaches round zero-momentum data; it does not continue the excluded rank-one witness. Reproduce with `python verification/admissible_branches_20261127/oblate_branch.py` (NumPy and SymPy).
 
 The [all-mode oblate calculation](reports/oblate-constraint-rank-2026-11-27/README.md) sharpens the result to exact temporal-Hessian ranks 18/26 and primary-plus-secondary Poisson ranks 36/52 for sufficiently small nonzero deformation. The rank proof includes all magnetic modes and the mixed secondary brackets. Its original failed lapse follow-up remains archived.
 
@@ -118,13 +131,13 @@ The [shared local weak-form validation](reports/shared-oblate-weak-validation-20
 
 The [independent direct-state check](reports/oblate-stationary-state-germ-interval-timeout-2026-11-28/README.md) subsequently passed exact kernel, preservation, physical-lift and all-22 retained-row identities, and found a formally nonzero discarded response. It reached its 900-second limit during the physical-radius interval search, so that invocation certified no physical minor or responding germ. The [conditional linkage note](reports/oblate-stationary-nonlinear-linkage-preparation-2026-11-28/README.md) records the local nonintegrability implication subsequently applied to the completed germ certificate.
 
-With matched measured zero-coupling controls at fixed scalar self-interaction, the strongest tested coupling reduces the matrix model's traceless-field variance Q2 by **47.68–48.02%** across four ranks. A larger lattice at rank 24 gives **47.621%**, a change of **−0.060 ± 0.047 percentage points**. This supports persistence over the tested volume change, not an exact universal percentage or a continuum extrapolation.
+With matched measured zero-coupling controls at fixed scalar self-interaction, the strongest tested coupling reduces the matrix model's traceless-field variance Q2 by **47.68% to 48.02%** across four ranks. A larger lattice at rank 24 gives **47.621%**, a change of **−0.060 ± 0.047 percentage points**. This supports persistence over the tested volume change, not an exact universal percentage or a continuum extrapolation.
 
 Extended local collective moves improve local-area diagnostics at ranks 32 and 48: rank-normalized split-R-hat is **1.0098** and **1.0021**, respectively. The larger-lattice rank-24 run has well-sampled roughness but poorly mixed local area (**R-hat 1.3268; bulk ESS 20**). The main four-rank comparison still uses archived summaries for the coupled ensembles. The matrix exponential is positive by construction; positivity alone does not demonstrate the absence of spacetime caustics.
 
 The six Lean files certify their encoded algebraic identities and conditional implications. Their physical hypotheses and the identification of abstract variables with gravitational operators require separate arguments. In particular, the conditional Appendix E.2 lemma assumes the relevant implication rather than formalizing the Hilbert-algebra reconstruction.
 
-## Build the manuscript
+### Build the archived manuscripts
 
 Use a TeX distribution with `revtex4-2`, AMS packages, `graphicx`, `bm`, `mathrsfs`, `microtype`, and `hyperref`:
 
@@ -137,7 +150,7 @@ pdflatex paper_reading.tex
 
 In Overleaf, select `paper_reading.tex` or `paper.tex` as the main document. A separate concise Science submission can be prepared once its scientific claims and main/supplement split are settled.
 
-## Reproduce the manuscript figures
+### Reproduce the archived manuscript figures
 
 After reproducing the repair calculations above, the canonical builder produces all 11 figures as vector PDF, editable SVG, and PNG previews. It reads archived results and evaluates the displayed deterministic formulas in memory; it does not launch GPU jobs or overwrite numerical result files.
 
@@ -155,7 +168,7 @@ Install `numpy scipy sympy matplotlib`. The pair-amplitude panel explicitly enfo
 - The main text now explains the original proposal, the continuum gaps, and the added model assumptions without requiring the source paper beside it. Detailed source-section and equation locations are in an appendix.
 - Six main figures emphasize the construction and evidence; five additional benchmark figures appear in the appendix. Sampling diagnostics distinguish roughness from local area, and captions separate model tests from continuum claims.
 
-## Simulation and formal sources
+### Simulation and formal sources
 
 - `verification/modal_fsg_hmc.py`: Modal simulation driver, including the follow-up local collective moves.
 - `verification/analyze_followup_hmc.py`: follow-up statistics and diagnostic calculation.
@@ -174,12 +187,12 @@ done
 
 GPU runs incur compute charges and are separate from figure generation. Consult the driver and follow-up report for the specific run configurations.
 
-## License
-
-MIT License — see [LICENSE](../LICENSE).
-
 The [cached direct-state attempt](reports/oblate-stationary-state-germ-serialization-failure-2026-11-28/README.md) passed 19 controls and all exact identities, then selected a responding interval candidate at radius 1 with 25 arctangent terms. It failed while converting a determinant interval endpoint beyond Python's 4,300-digit limit and exported no physical certificate. The narrow serialization repair preserves the exact equations, interval arithmetic, search order and resource limits.
 
 The [completed direct-state retry](reports/oblate-stationary-state-germ-pass-2026-11-28/README.md) exports an authenticated physical certificate at $r_0=1$. Exact kernel, preservation, profile-lift and all-22-row identities pass; rational interval arithmetic separates all 57 proof denominators, an original rank-six constraint minor and the selected response numerator using the same 25-term arctangent enclosure. The second free initial coordinate supplies the responding germ. The run passed 20 mathematical controls in 262.778 seconds of supervisor time, with 229.875 MiB peak sampled process-group RSS and clean shutdown. The [input-domain audit](reports/oblate-stationary-input-domain-audit-2026-11-28/README.md) supplies the analytic interpretation of the pinned inputs. The new manuscript proposition combines this certificate with the existing odd coordinate leg and Noether identity to exclude exact retained families with that specified mixed tangent, including arbitrary time-dependent second-order corrections. It makes no global-boundary, $N=4$, final Dirac or physical-mode-count claim.
 
 The [stabilization](reports/oblate-constraint-stabilization-preparation-2026-11-28/README.md) and [common-domain](reports/oblate-common-domain-preparation-2026-11-28/README.md) reports record reviewed analytical preparation. They specify the remaining null-shift compatibility maps and distinguish the original lapse-adjoint boundary flux from the two-Hessian flux. The selected [endpoint validation](reports/oblate-lapse-endpoint-pass-2026-11-28/README.md) now passes all 11 cases and eight controls in 7.897 seconds of supervisor time, using the retained quadrupole on the fixed oblate shell $[1,2]$. It checks both Green identities, oriented Dirichlet fluxes, angular pole and clamped controls, and sign/factor defects; its exact sign samples are at $x=0$. The coefficient atlas is now verified; the full quadratic Noether pairing on admissible histories remains open. A reduced $H^1_0$ form extension and these endpoint checks do not establish an invariant domain for all canonical generators, and the local nonintegrability result does not determine the intrinsic geometry of the exact solution set or a final Dirac count.
+
+### License
+
+See the [MIT License](../LICENSE).
