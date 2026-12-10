@@ -39,6 +39,12 @@ def at_grid(task):
     return row, central_trajectory, perf_counter()-started
 
 
+def report_progress(step, total):
+    marker = bytes((58,58,111,114,120,58,58)).decode("ascii")
+    payload = {"phase":"coupled_box","step":step,"of":total,"unit":"rows","m":{"rows":step}}
+    print(marker,json.dumps(payload,separators=(",",":")),flush=True)
+
+
 def main():
     print("HOST",socket.gethostname(),flush=True)
     print("VERSIONS",platform.python_version(),np.__version__,scipy.__version__,flush=True)
@@ -56,6 +62,8 @@ def main():
         print("SHARD",shard["index"],len(tasks),flush=True)
     else:
         shard = {"index":0}
+    total = len(tasks)
+    report_progress(0,total)
     records = {"mass_split":[],"control":[],"mem_available_KiB":mem,"workers":WORKERS,"shard":shard["index"]}
     peaks = {}
     with ProcessPoolExecutor(max_workers=WORKERS) as pool:
@@ -67,6 +75,7 @@ def main():
             if traj:
                 records["central_trajectory"] = traj
             print("COUPLED_ROW",i,int(row["r_QD"]),*row["offsets"],f"{elapsed:.3f}",flush=True)
+            report_progress(i,total)
     for key in ("mass_split","control"):
         records[key].sort(key=lambda r: r["offsets"])
     records["peak_tree_RSS_upper_KiB"] = sum(peaks.values())+getrusage(RUSAGE_SELF).ru_maxrss
