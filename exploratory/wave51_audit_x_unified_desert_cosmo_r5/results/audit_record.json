@@ -13,10 +13,10 @@
     "right_handed_basis"
   ],
   "completed": {
-    "all_wilson_shifts_and_amd01": false,
+    "all_wilson_shifts_and_amd01": true,
     "boltzmann_and_offshell": true,
-    "dense_69_state": false,
-    "inflation_and_axion": false,
+    "dense_69_state": true,
+    "inflation_and_axion": true,
     "isolated_replay": true,
     "lean_certificate": true,
     "legacy_tampers": true,
@@ -24,11 +24,10 @@
     "rank2_and_fcnc": true,
     "reheating_and_walls": true,
     "spark_boxes": false,
-    "spurions": false
+    "spurions": true
   },
   "repair_sets": {
     "F0": {
-      "failed_kinetic_histories": [],
       "physical_counterfactual_complete": true,
       "pillars": {
         "R1": true,
@@ -37,7 +36,12 @@
         "R4": true
       },
       "reason": "",
-      "scope": "unaltered pinned evidence",
+      "scope": {
+        "RGE_coupled_replacement": false,
+        "fresh_inflation_and_axion": false,
+        "fresh_offshell": false,
+        "fresh_threshold_matching": false
+      },
       "verdict": "UNIFIED_DESERT_COSMO_R5_UNCONDITIONAL_CLOSURE"
     },
     "F1": {
@@ -67,7 +71,6 @@
       "verdict": "UNIFIED_DESERT_COSMO_R5_UNCONDITIONAL_CLOSURE"
     },
     "F2": {
-      "failed_kinetic_histories": [],
       "physical_counterfactual_complete": true,
       "pillars": {
         "R1": true,
@@ -76,12 +79,16 @@
         "R4": true
       },
       "reason": "",
-      "scope": "CP-normalized Phi2 collision-kernel substitution in baryon washout",
+      "scope": {
+        "RGE_coupled_replacement": false,
+        "fresh_inflation_and_axion": true,
+        "fresh_offshell": true,
+        "fresh_threshold_matching": false
+      },
       "verdict": "UNIFIED_DESERT_COSMO_R5_UNCONDITIONAL_CLOSURE"
     },
     "F3": {
-      "failed_kinetic_histories": [],
-      "physical_counterfactual_complete": false,
+      "physical_counterfactual_complete": true,
       "pillars": {
         "R1": true,
         "R2": true,
@@ -89,7 +96,12 @@
         "R4": true
       },
       "reason": "",
-      "scope": "Wilson moments with archived threshold couplings and live payloads",
+      "scope": {
+        "RGE_coupled_replacement": false,
+        "fresh_inflation_and_axion": false,
+        "fresh_offshell": false,
+        "fresh_threshold_matching": true
+      },
       "verdict": "UNIFIED_DESERT_COSMO_R5_UNCONDITIONAL_CLOSURE"
     }
   }

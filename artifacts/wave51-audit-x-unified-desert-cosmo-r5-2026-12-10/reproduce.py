@@ -15,6 +15,7 @@ import eft_audit
 import gauge_sweep
 import kinetic_audit
 import lean_check
+import phase2_checks
 import probe_b_boxes
 import reheat_audit
 import repair_sets
@@ -25,7 +26,7 @@ from verdict import GATE, reduce
 FREEZE = "9785d32a4a8264ba712d58047893fa0f2f59635d"
 AUDIT = Path("exploratory/wave51_audit_x_unified_desert_cosmo_r5")
 FROZEN = ("design_gate.json", "verdict.py", "tests/test_gate.py")
-FIGURES = ("collision_kernels", "reheating_channels", "spark_gauge_screening")
+FIGURES = ("collision_kernels", "reheating_channels", "spark_gauge_screening", "spurion_generation")
 
 
 def tree_hygiene():
@@ -110,8 +111,12 @@ def calculated(repo, recheck_target):
             "tampers": tamper.execute(repo),
             "probe_a": run_replay(repo) if recheck_target else read(RESULTS/"probe_a.json"),
         }
+        records.update(phase2_checks.match_thresholds(ev,bare/"reference",root/AMD))
     records["repair_sets"] = repair_sets.evaluate(repo, records["decay"], records["kinetics"], records["eft"])
     records["audit_record"] = summary(records)
+    flags, repairs = phase2_checks.collect(repo,ev,records)
+    records["audit_record"]["completed"].update(flags)
+    records["audit_record"]["repair_sets"].update(repairs)
     records["verdict"] = reduce(records["audit_record"])
     return records
 
@@ -129,7 +134,8 @@ def custody(repo):
     if hashlib.sha256(blob).hexdigest() != data["payload_sha256"]:
         raise ValueError("Spark payload checksum changed")
     same(data["data"], gauge_sweep.grid(), "spark")
-    for name in FIGURES:
+    names = FIGURES + (("spark_coupled_grid",) if (RESULTS/"spark_coupled.json").is_file() else ())
+    for name in names:
         with Image.open(HERE/f"figures/{name}.png") as png:
             if not all(abs(v-300)<0.1 for v in png.info["dpi"]):
                 raise ValueError(f"PNG DPI differs for {name}")

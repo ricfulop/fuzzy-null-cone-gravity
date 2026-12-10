@@ -36,6 +36,7 @@ YUKAWAS = (
 FERMIONS = {
     "t": (3, 2, 1), "u": (3, 2, 1), "c": (3, 2, 1),
     "tR": (-3, 1, -4), "cR": (-3, 1, -4), "bR": (-3, 1, 2),
+    "uR": (-3, 1, -4), "sR": (-3, 1, 2), "dR": (-3, 1, 2),
     "tau": (1, 2, -3), "mu": (1, 2, -3),
     "tauR": (1, 1, 6), "nuR": (1, 1, 0),
     "d1": (3, 1, -2), "d1R": (-3, 1, 2), "d2R": (-3, 1, 2),
@@ -84,7 +85,7 @@ def field_action(nc, weak, hypercharge):
     return u1, su2, su3
 
 
-def scalar_ops(labels):
+def scalar_ops(labels, expanded=False):
     """Polynomials as monomial dictionaries keyed by sorted component indices."""
     def times(*fs):
         result = {}
@@ -153,6 +154,53 @@ def scalar_ops(labels):
     for name, p in (("mH2", H), ("mS2", S), ("mP2", P), ("mP12", A), ("mP22", B)):
         add(name, p, h, h)
     add("tS", s, h, h, h)
+    if expanded:
+        basis = {}
+
+        def independent(poly):
+            work = dict(poly)
+            for key in sorted(basis):
+                if key in work:
+                    c = work.pop(key)
+                    for j,v in basis[key].items():
+                        if j != key:
+                            work[j] = work.get(j,0.0)-c*v
+            work = {k:v for k,v in work.items() if abs(v)>1e-10}
+            if not work:
+                return False
+            pivot = min(work)
+            basis[pivot] = {k:v/work[pivot] for k,v in work.items()}
+            return True
+
+        for poly in ops.values():
+            independent(poly)
+
+        def include(name,*terms,part="real",scale=1):
+            poly = {k:scale*getattr(v,part) for k,v in times(*terms).items() if getattr(v,part)!=0}
+            if independent(poly):
+                ops[name] = poly
+
+        bilinears = list(H for H in norms.values() if H is not P and H is not S)
+        doublets = [k for k in ("H","A","B") if k in labels]
+        for i,u in enumerate(doublets):
+            for v in doublets[i+1:]:
+                uv = inner(u,v)
+                bilinears += [{k:getattr(c,part) for k,c in uv.items() if getattr(c,part)!=0}
+                              for part in ("real","imag")]
+        for field, overlap in (("A",HA),("B",HB)):
+            if overlap:
+                for suffix,part in (("r","real"),("i","imag")):
+                    include(f"lH3{field}_{suffix}", H, overlap, part=part, scale=2)
+                    include(f"mH{field}_{suffix}", h,h,overlap,part=part,scale=2)
+        for i,X in enumerate(bilinears):
+            for j,Y in enumerate(bilinears[:i+1]):
+                include(f"l_extra_{i}_{j}", X,Y)
+            if S:
+                include(f"l_extra_S_{i}", X,S)
+                include(f"mu_extra_{i}", X,s,h)
+            if P:
+                include(f"l_extra_P_{i}", X,P)
+            include(f"m_extra_{i}", X,h,h)
     return ops
 
 
@@ -168,11 +216,31 @@ class Model:
         self.ns = n
         labels["X"] = (n,)
         self.labels = labels
-        self.scalar_ops = scalar_ops(labels)
+        self.scalar_ops = scalar_ops(labels, expanded=spurion)
         active = [row[:5] for row in YUKAWAS if set(row[-1]) <= groups]
         if spurion:
             active.append(("yc", "c", "cR", "H", "up"))
+            present = {row[1:] for row in active}
+            q = ["t","c","u"]+(["q1","q2"] if nq else [])
+            u = ["tR","cR","uR"]
+            d = ["bR","sR","dR"]+(["d1R","d2R"] if nd else [])
+            for scalar in ("H","A","B"):
+                if scalar not in labels:
+                    continue
+                for left,right,structure in ([(*pair,"up") for pair in product(q,u)]
+                                            +[(*pair,"down") for pair in product(q,d)]
+                                            +[(l,"nuR","up") for l in ("tau","mu")]
+                                            +[(l,"tauR","down") for l in ("tau","mu")]):
+                    pair = (left,right,scalar,structure)
+                    if pair not in present:
+                        active.append((f"Y_{scalar}_{left}_{right}",*pair))
+            if "P" in labels and nd:
+                for right in d:
+                    pair = ("d1",right,"P","singlet")
+                    if pair not in present:
+                        active.append((f"Y_P_d1_{right}",*pair))
         fields = dict.fromkeys(k for row in active for k in row[1:3])
+        self.y_alias = {}
         nferm = 0
         fermion_indices = {}
         for k in fields:
@@ -210,11 +278,15 @@ class Model:
                     x[loc[2*j], lep[i], sing[0]] = real/sqrt(2)
                     x[loc[2*j+1], lep[i], sing[0]] = real*imag*1j/sqrt(2)
             x = x+x.transpose(0,2,1)
-            if scalar in {"A", "B"}:
+            if scalar in {"A", "B"} or k.startswith("Y_"):
                 tensors[f"{k}_r"] = x
                 tensors[f"{k}_i"] = 1j*x
+                self.y_alias[(scalar,left,right)] = (f"{k}_r",f"{k}_i")
             else:
                 tensors[k] = x
+                if spurion:
+                    tensors[f"{k}_i"] = 1j*x
+                self.y_alias[(scalar,left,right)] = (k,f"{k}_i" if spurion else None)
         self.y_names = tuple(tensors)
         self.y_basis = np.stack(list(tensors.values()))
         self.y_norm = (abs(self.y_basis)**2).sum(axis=(1,2,3))
@@ -223,6 +295,18 @@ class Model:
                           *self.colour_weights[None,None,:,None]).reshape(len(self.y_names), -1)
         self.y_embed = self.y_basis[:,:,idx][:,:,:,idx].copy()
         self.q_names = tuple(self.scalar_ops)
+        self.spurion = spurion
+        if spurion:
+            symmetry = scalar_ops(labels)
+            field_id = {i:k for k,name in enumerate(("H","S","P","A","B")) for i in labels.get(name,())}
+            self.radial_supplement = {}
+            for name, polynomial in self.scalar_ops.items():
+                if name not in symmetry and name.startswith("l"):
+                    envelope = {}
+                    for term,c in polynomial.items():
+                        radial = tuple(sorted(field_id[j] for j in term))
+                        envelope[radial] = envelope.get(radial,0)+abs(c)
+                    self.radial_supplement[name] = envelope
         indep_tuples = sorted({t for poly in self.scalar_ops.values() for t in poly})
         tensor = np.zeros((len(self.q_names), n+1, n+1, n+1, n+1))
         for i, key in enumerate(self.q_names):

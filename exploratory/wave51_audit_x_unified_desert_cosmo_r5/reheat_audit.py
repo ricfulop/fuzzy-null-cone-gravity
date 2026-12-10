@@ -72,7 +72,7 @@ def evaluate(ev, gate):
         scatter = portal**2/(64*pi**3)
         bose_to_mb = 1.0 if stat == "bose" else c_h*c_h*kv(2, c_h)/quad(
             lambda z: z*z/expm1(hypot(z, c_h)), 0, 76, epsabs=1e-12)[0]
-        def state(y, coherent):
+        def state(y, coherent, *, detailed=False):
             s, r = initial*np.exp(np.clip(y, -730, 200))
             temp = float((30*r/(pi*pi*dof))**0.25)
             m_h, width = c_h*temp, gam*temp
@@ -121,7 +121,17 @@ def evaluate(ev, gate):
             available = max(0, 1-(m_h/om)**2)
             f = 1 if phase == "none" else sqrt(available) if phase == "sqrt" else available
             g22 = norm*scatter*temp*f*bose_to_mb
-            return temp, h, eos, [g12, pre, coherent_ld, broken, bulk, g22], m_h/om
+            rates = [g12, pre, coherent_ld, broken, bulk, g22]
+            if detailed:
+                return {"T_reh_GeV":temp,"z_reheat":p["M_Phi1"]/temp,
+                        "rho_S_eq_GeV4":float(s),"rho_R_eq_GeV4":float(r),"H_eq_GeV":h,
+                        "gstar_rho_at_Treh":dof,"gstar_s_at_Treh":ref["gstar_s_at_Treh"],
+                        "S0_at_Treh_GeV":amp,"omega_S_at_Treh_GeV":om,"w_S_at_Treh":eos,
+                        "m_H_thermal_at_Treh_GeV":m_h,"m_H_gauge_only_at_Treh_GeV":cg*temp,
+                        "gamma_H_thermal_at_Treh_GeV":width,"two_mH_over_MS_at_Treh":2*m_h/ms,
+                        "on_shell_1to2_blocked_at_Treh":bool(2*m_h>=ms),"Gamma_total_eq_GeV":float(sum(rates)),
+                        **{f"{key}_eq_GeV":float(value) for key,value in zip(CHANNELS,rates,strict=True)}}
+            return temp, h, eos, rates, m_h/om
 
         def equality(n, y):
             return y[0]-y[1]
@@ -138,6 +148,7 @@ def evaluate(ev, gate):
         broken_switch.direction = -1
         switch = None
         y0 = [0, log(1e-12)]
+        peak = initial*exp(y0[1])
         for a, b, flag in segments:
             if a == b:
                 continue
@@ -145,18 +156,25 @@ def evaluate(ev, gate):
                 _, h, w, rates, _ = state(y, flag)
                 decay = sum(rates)/h
                 return [-3*(1+w)-decay, -4+decay*exp(min(y[0]-y[1], 650))]
-            sol = solve_ivp(deriv, (a, b), y0, method=method, events=(equality, broken_switch),
+            def peak_event(n,y):
+                return deriv(n,y)[1]
+            peak_event.direction = -1
+            sol = solve_ivp(deriv, (a, b), y0, method=method, events=(equality, broken_switch, peak_event),
                             rtol=3e-9, atol=1e-10, max_step=0.14)
             if not sol.success:
                 raise RuntimeError(sol.message)
             y0 = sol.y[:, -1]
+            peak_log = max([float(sol.y[1].max()),*(float(y[1]) for y in sol.y_events[2])])
+            peak = max(peak,initial*exp(peak_log))
             if switch is None and sol.y_events[1].size:
                 switch = state(sol.y_events[1][0], flag)[0]
             if sol.t_events[0].size:
                 t, h, _, rates, mass_ratio = state(y0, flag)
+                fields = state(y0,flag,detailed=True)
+                fields.update(T_max_GeV=(30*peak/(pi*pi*dof))**0.25,N_eq_efolds=float(sol.t[-1]))
                 return {"T_GeV": t, "N": float(sol.t[-1]), "H_GeV": h, "m_H_over_omega": mass_ratio,
                         "channels_GeV": dict(zip(CHANNELS, map(float, rates), strict=True)),
-                        "broken_switch_GeV": switch}
+                        "broken_switch_GeV": switch,"reducer_fields":fields}
         raise RuntimeError(f"No equality for {name}")
 
     results = {name: solve(ref, name) for name, ref in source["regimes"].items()}

@@ -30,6 +30,41 @@ def save(fig, name):
     plt.close(fig)
 
 
+def coupled_grid(sweep):
+    groups = ((sweep["grids"]["3"], BLUE, "o", "Mass-split grid"),
+              (sweep["degenerate"], ORANGE, "s", "Degenerate control"))
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.1), sharex=True)
+    for ax, field, divisor, limit, label, letter in (
+        (axes[0], "M_U", 1e16, 1.11, "Unification scale (10^16 GeV)", "a"),
+        (axes[1], "min_lambda_H", 1, 0, "Minimum Higgs quartic", "b"),
+    ):
+        for rows, color, marker, title in groups:
+            x = [r["offsets"][1]+0.040*r["offsets"][0]+0.010*r["offsets"][2] for r in rows]
+            ax.scatter(x, [r[field]/divisor for r in rows], c=color, marker=marker,
+                       s=10, linewidths=0, alpha=0.65, label=title, zorder=3)
+        ax.axhline(limit, lw=0.9, ls="--", c=GRAY, label="Lower gate")
+        ax.set(xlabel="Strong-coupling offset (standard deviations)", ylabel=label,
+               xticks=range(-3,4), xlim=(-3.4,3.4))
+        ax.text(0.01, 1.02, letter, transform=ax.transAxes, fontweight="bold")
+    axes[0].legend(frameon=False, loc="upper left")
+    save(fig, "spark_coupled_grid")
+
+
+def spurion_generation(data):
+    points = sorted((float(mu),row) for mu,row in data["spurion_probes"].items())
+    x = np.log10([mu for mu,_ in points])
+    fig, axes = plt.subplots(1, 2, figsize=(7.3, 2.9), sharex=True)
+    for ax, field, scale, color, label, letter in (
+        (axes[0], "lH3B", 1e-5, BLUE, "Odd quartic magnitude (10^-5)", "a"),
+        (axes[1], "mHB_GeV2", 1e14, ORANGE, "Mass-mixing magnitude (10^14 GeV²)", "b"),
+    ):
+        ax.plot(x, [row[field]/scale for _,row in points], lw=0.9, ls="--",
+                marker="o", ms=4, c=color)
+        ax.set(xlabel="log10(energy scale / GeV)", ylabel=label, xticks=(9,12,15,18))
+        ax.text(0.01, 1.02, letter, transform=ax.transAxes, fontweight="bold")
+    save(fig, "spurion_generation")
+
+
 def draw():
     style()
     OUT.mkdir(exist_ok=True)
@@ -83,9 +118,21 @@ def draw():
            ylabel="Gauge crossing scale (10^16 GeV)", xticks=range(-3, 4), ylim=(0.45, 2.4))
     ax.legend(frameon=False, loc="upper left")
     save(fig, "spark_gauge_screening")
-    write(OUT/"figure_data.json", {"kinetic_models": modes, "phase_fit": phase, "three_gen_FD": neff,
-                                 "channels": channels, "rate_shares_percent": fractions,
-                                 "spark_rows": by_label})
+    data = {"kinetic_models": modes, "phase_fit": phase, "three_gen_FD": neff,
+            "channels": channels, "rate_shares_percent": fractions, "spark_rows": by_label}
+    spurions = read(RESULTS/"spurion_flow.json")
+    spurion_generation(spurions)
+    data["spurion_probes"] = spurions["spurion_probes"]
+    sweep_path = RESULTS/"spark_coupled.json"
+    if sweep_path.is_file():
+        sweep = read(sweep_path)
+        coupled_grid(sweep)
+        keep = ("offsets","M_U","min_lambda_H","max_yukawa_squared","min_unit_sphere_V4_lower_bound")
+        data["spark_coupled_rows"] = {
+            name:[{k:r[k] for k in keep} for r in rows]
+            for name,rows in {**sweep["grids"],"degenerate":sweep["degenerate"]}.items()
+        }
+    write(OUT/"figure_data.json", data)
 
 
 if __name__ == "__main__":

@@ -7,6 +7,12 @@ from tempfile import TemporaryDirectory
 from probe_a import HERE, RESULTS, run, write
 
 MUTATIONS = {
+    "extendedCoordinates": ("366", "365"),
+    "thresholdStripes": ("5 *", "4 *"),
+    "reportedRows": ("495", "494"),
+    "signedQuarkDegrees": ("-48", "-24"),
+    "scalarAllPlusNormalization": ("40320", "40321"),
+    "portalShiftBudget": ("297 <", "297 >"),
     "charmCharge": ("= -10", "= -9"),
     "spurionRestoresCharge": ("+ 10", "+ 9"),
     "portalHasMixedCharge": ("= 10", "= 0"),

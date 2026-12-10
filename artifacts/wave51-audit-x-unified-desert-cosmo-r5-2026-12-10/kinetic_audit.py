@@ -99,7 +99,7 @@ def rates_offshell(z, width_ratio):
     return float(s_factor), t_factor
 
 
-def evaluate(evidence, gate):
+def evaluate(evidence, gate, modes=None, frag_temperatures=()):
     rge, kinetic = evidence["rge"], evidence["kinetics"]
     state = rge["phi1_state"]
     m1, m2 = state["m1"], state["m2"]
@@ -142,7 +142,7 @@ def evaluate(evidence, gate):
         # A single crossed channel has one third of the contact s-channel rate.
         return contact(n2, u2, m2, temp, 18)*(s + (2*t/3 if mode != "RIS_s_channel" else 0))
 
-    def run_history(z0, eq, mode, method):
+    def run_history(z0, eq, mode, method, n_gen=1):
         def rates(x):
             z = exp(x)
             temp = m1/z
@@ -165,7 +165,7 @@ def evaluate(evidence, gate):
                     + density_norm*(1.5*scatter1+multiplier*scatter2))*gs/LIGHT
             cp = 1 if mode in {"RIS_crossed_CP_normalized", "RIS_crossed_FD_susceptibility"} else 2
             source = density_norm*(2*scatter1+cp*scatter2+id2)
-            return neq, decay, density_norm*exp(float(annihilation(x))-2*z)*m1**4, wash, 2*LIGHT/gs, source
+            return neq, decay, density_norm*exp(float(annihilation(x))-2*z)*m1**4, wash, 2*n_gen*LIGHT/gs, source
 
         def rhs(x, y):
             neq, decay, gauge, washout, nu_eq, scattering = rates(x)
@@ -205,8 +205,10 @@ def evaluate(evidence, gate):
 
     names = [f"{h}_{a}_Phi1" for h in ("coherent", "fragmented") for a in ("equilibrium", "empty")]
     output = {}
-    for mode in ("R5_contact", "RIS_s_channel", "RIS_and_crossed",
-                 "RIS_crossed_CP_normalized", "RIS_crossed_FD_susceptibility"):
+    if modes is None:
+        modes = ("R5_contact", "RIS_s_channel", "RIS_and_crossed",
+                 "RIS_crossed_CP_normalized", "RIS_crossed_FD_susceptibility")
+    for mode in modes:
         histories = {}
         population = {}
         for name in names:
@@ -221,4 +223,27 @@ def evaluate(evidence, gate):
                         "one_gen_number_density_proxy": population,
                         "one_gen": decouple(mode, 1), "three_gen": decouple(mode, 3),
                         "physical_phase": 0 < fit <= 1}
+        if frag_temperatures:
+            comparisons = []
+            for name in names[2:]:
+                eq = kinetic[name]["initial_doublet_fraction"]
+                base = histories[name]["Radau"]
+                for temp in sorted(set(frag_temperatures)):
+                    variant, _ = run_history(m1/temp,eq,mode,"Radau")
+                    comparisons.append(abs(variant/base-1))
+            output[mode]["fragmented_stress_eta_B_max_rel_shift"] = max(comparisons)
+            z0 = kinetic["fragmented_equilibrium_Phi1"]["z_initial"]
+            _, distributed = run_history(z0,1,mode,"Radau",n_gen=3)
+            output[mode]["three_gen_distributed_proxy"] = distributed
+            initial = {}
+            for tag, label in (("coh",names[0]),("frag",names[2])):
+                z = kinetic[label]["z_initial"]
+                temp = m1/z
+                gr,gs,_ = thermo(log(temp))
+                equilibrium = 4*m1**2*temp*kv(2,z)/(2*pi*pi)
+                gamma = 2*exp(float(annihilation(log(z)))-2*z)*m1**4/equilibrium
+                radiation = sqrt(pi*pi*gr/90)*temp**2/MP
+                initial[tag] = {"g_rho":float(gr),"g_s":float(gs),"gauge_over_H_rad":gamma/radiation,
+                                "gauge_over_H_total":gamma/(sqrt(2)*radiation)}
+            output[mode]["initial_bath"] = initial
     return output

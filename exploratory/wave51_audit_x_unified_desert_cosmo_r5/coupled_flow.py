@@ -6,6 +6,8 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.optimize import root
 
+from decay_audit import ckm
+
 from gauge_sweep import coefficients
 from mv_betas import LOOP, rhs
 from mv_state import Model, phase
@@ -56,6 +58,13 @@ def sm_start(offsets, charm_seed):
         "mH2": -0.5*(mh/DUMMY_SCALE)**2, "yc": charm_seed,
     }
     engine = model_for((False,)*6, charm=bool(charm_seed))
+    if charm_seed:
+        fields["Y_H_u_uR_r"] = 6.9e-6
+        down = ckm() @ np.diag([1.5e-5,3.0e-4,0.0156])
+        for i,left in enumerate(("u","c","t")):
+            for j,right in enumerate(("dR","sR","bR")):
+                real, imag = engine.y_alias[("H",left,right)]
+                fields[real], fields[imag] = down[i,j].real, down[i,j].imag
     target = np.sqrt(4*pi/127.95*np.array([5/(3*(1-0.23122)),1/0.23122]))
     zlo, zhi = log(91.1876), log(mt)
     def electroweak(guess):
@@ -156,7 +165,7 @@ def record_state(segments, log_mu, *, above=True, units=True):
     raise ValueError(f"Scale {exp(log_mu)} outside trajectory")
 
 
-def angular(state, active):
+def angular(state, active, extra=None):
     d = np.array([state.get(k,0) for k in DIAGONALS])
     def get(k):
         return state.get(k,0)
@@ -177,6 +186,27 @@ def angular(state, active):
                         ("S",modulus("lSP12_")),("PQ",modulus("lPQP12_"))):
         p[f"{name}_Phi1"] -= cross
         p[f"{name}_Phi2"] -= cross
+    if extra:
+        keys = {(i,j):k for i,j,k in PAIRS}
+        def deduct(i,j,amplitude):
+            if i == j:
+                d[i] -= amplitude
+            else:
+                p[keys[min(i,j),max(i,j)]] -= amplitude
+        for field, monomials in extra.items():
+            a = abs(get(field))
+            for order,bound in monomials.items():
+                freq = {i:order.count(i) for i in set(order)}
+                square_legs = [i for i,n in freq.items() for _ in range(n//2)]
+                remainder = [i for i,n in freq.items() if n%2]
+                if not remainder:
+                    deduct(*square_legs,a*bound)
+                elif len(remainder) == 2:
+                    for i in remainder:
+                        deduct(square_legs[0],i,a*bound/2)
+                else:
+                    deduct(*order[:2],a*bound/2)
+                    deduct(*order[2:],a*bound/2)
     m = np.diag(np.where(active,d,1.0))
     for i,j,k in PAIRS:
         if active[i] and active[j]:
@@ -215,7 +245,7 @@ def diagnostics(segments, knots):
         peak_l = max(peak_l,np.max(abs(grid[quart])))
         active = np.array([k in engine.labels for k in PHYSICAL])
         for vec in grid.T:
-            d,p,margin,ratio,minor,lb,ub = angular(dict(zip(engine.names,vec,strict=True)),active)
+            d,p,margin,ratio,minor,lb,ub = angular(dict(zip(engine.names,vec,strict=True)),active,getattr(engine,"radial_supplement",None))
             low[active] = np.minimum(low[active],d[active])
             for i,j,k in PAIRS:
                 if active[i] and active[j]:

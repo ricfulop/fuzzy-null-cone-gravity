@@ -5,6 +5,8 @@ from itertools import product
 import json
 from pathlib import Path
 import platform
+import os
+from resource import RUSAGE_SELF, getrusage
 import socket
 from time import perf_counter
 from zlib import compress
@@ -20,9 +22,10 @@ WORKERS = 3
 
 
 def at_grid(task):
-    ratio, offsets = task
+    ratio, offsets, *warm = task
     started = perf_counter()
-    row, flow = shoot(CARD,offsets,ratio,tol=8e-10,knots=96)
+    guess = tuple(np.log(warm[0])) if warm else None
+    row, flow = shoot(CARD,offsets,ratio,tol=8e-10,knots=96,guess=guess)
     central_trajectory = None
     if ratio == 12 and offsets == (0,0,0):
         samples = np.linspace(np.log(1e11),np.log(MP),240)
@@ -32,6 +35,7 @@ def at_grid(task):
             for m in (CARD["M_S"],CARD["M_Phi1"],row["M_D"],CARD["M_Phi2"],row["M_Q"],
                       (2*CARD["lambda_PQ"])**0.5*CARD["f_a"])
         ]
+    row["process_rss_record"] = [os.getpid(),getrusage(RUSAGE_SELF).ru_maxrss]
     return row, central_trajectory, perf_counter()-started
 
 
@@ -45,16 +49,27 @@ def main():
     tasks = [(12,(0,0,0)),(1,(0,0,0))]
     tasks += [(12,row) for row in product(range(-3,4),repeat=3) if row!=(0,0,0)]
     tasks += [(1,row) for row in product((-3,0,3),repeat=3) if row!=(0,0,0)]
-    records = {"mass_split":[],"control":[],"mem_available_KiB":mem,"workers":WORKERS}
+    manifest = HERE/"shard_input.json"
+    if manifest.is_file():
+        shard = json.loads(manifest.read_text())
+        tasks = [(r["ratio"],tuple(r["offsets"]),r["initial_masses_GeV"]) for r in shard["tasks"]]
+        print("SHARD",shard["index"],len(tasks),flush=True)
+    else:
+        shard = {"index":0}
+    records = {"mass_split":[],"control":[],"mem_available_KiB":mem,"workers":WORKERS,"shard":shard["index"]}
+    peaks = {}
     with ProcessPoolExecutor(max_workers=WORKERS) as pool:
         for i,(row,traj,elapsed) in enumerate(pool.map(at_grid,tasks),1):
             group = "mass_split" if row["r_QD"]==12 else "control"
+            pid, peak = row.pop("process_rss_record")
+            peaks[pid] = max(peaks.get(pid,0),peak)
             records[group].append(row)
             if traj:
                 records["central_trajectory"] = traj
             print("COUPLED_ROW",i,int(row["r_QD"]),*row["offsets"],f"{elapsed:.3f}",flush=True)
     for key in ("mass_split","control"):
         records[key].sort(key=lambda r: r["offsets"])
+    records["peak_tree_RSS_upper_KiB"] = sum(peaks.values())+getrusage(RUSAGE_SELF).ru_maxrss
     records["host"] = socket.gethostname()
     records["paid_usd"] = 0
     raw = json.dumps(records,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
