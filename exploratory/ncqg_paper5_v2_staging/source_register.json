@@ -1,0 +1,180 @@
+{
+  "base": "394f6a2742ebc0e2dd08cf0f27d214cb95a1a30c",
+  "replay": [
+    {
+      "command": "python3 -B build_data_archive.py --check",
+      "directory": "exploratory/ncqg_experimental_data_figures",
+      "scope": "Byte reconstruction of the 17 archived data files."
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true lean/Wave53SchemaV5R3.lean",
+      "directory": "exploratory/wave53_hardening_schema_v5_r3",
+      "scope": "Compile the pinned 36-statement Lean 4.36.0 certificate locally."
+    }
+  ],
+  "source_sha256": {
+    "exploratory/ncqg_experimental_data_figures/build_data_archive.py": "b64c59da786ff37f6fcf51b09ebac74dea46449a48c1e737bade970a4480be8e",
+    "exploratory/ncqg_experimental_data_figures/data/01_grand_panorama.csv": "4a8a950da63ef53bde6d9f8996acbb78f0e2e387c6ffe74c6e921dd3f6db170e",
+    "exploratory/ncqg_experimental_data_figures/data/01_grand_panorama.json": "7d9efe7525f120aef6fa0b6705272960e16992c1fa1a7ba67bf779872535b42e",
+    "exploratory/ncqg_experimental_data_figures/data/02_qcd_alphas_and_unification.json": "2f27dadb2d65e765e9dcd3d8cc6c1e8983de9313c2033c8f3c5d13fa9f0825b2",
+    "exploratory/ncqg_experimental_data_figures/data/02_qcd_alphas_measurements.csv": "98babad77d7e5be6198777eb9901640491208060c3c829e61a3db6a003bedab5",
+    "exploratory/ncqg_experimental_data_figures/data/02_stability_amd01_trajectory.csv": "255dd884ed782117a5e06ada04649ab20a56de2aac23058472e717fc1c009357",
+    "exploratory/ncqg_experimental_data_figures/data/03_qg_landscape_rival_kills.json": "7e818df9544018143fc6edd1cfa003cb9082025ae3b2bf6dabc9e9cb0e4e8ccc",
+    "exploratory/ncqg_experimental_data_figures/data/03_qg_pass_fail_matrix.csv": "26ad784e2d985732020ea23aa997b8ce2908dbce9feeb157c8618261fe72c257",
+    "exploratory/ncqg_experimental_data_figures/data/04_axions_neutrinos_substructure.json": "ae6d2c200a1697a7b88b5a3a5b304a1a74e1bb3760c3d2affbd21871050b6f02",
+    "exploratory/ncqg_experimental_data_figures/data/04a_axion_bounds.csv": "3d08dd1d5fe128ade1f414201fab48313071e651f753cdf777608e29e75f0a50",
+    "exploratory/ncqg_experimental_data_figures/data/04b_neutrino_mbb_bounds.csv": "ac7a1e4cdb30efb93da7f267c6de6b5d3bd24b7b4baa19dc355a998e84b0e815",
+    "exploratory/ncqg_experimental_data_figures/data/04c_dm_substructure_probes.csv": "eafa910a2937a01db5cfd15a422e8bac8c2227fc3e61c86b527692de18210255",
+    "exploratory/ncqg_experimental_data_figures/data/05_cmb_baryons_de_quarantine.json": "88460b3de77ba06b1359e6dd9f0a04caed690c966d985282a4105858185bed00",
+    "exploratory/ncqg_experimental_data_figures/data/05_cosmo_de_constraints.csv": "9b56fd7528026217831bc812e2469c948eaaaca1a465001aea91f789312d6019",
+    "exploratory/ncqg_experimental_data_figures/data/06_horizons_and_page_invariants.json": "ee3a5b9ff5b219da326a1ea708b09aeaf5f66d5ead63259b8d102a6d17d49694",
+    "exploratory/ncqg_experimental_data_figures/data/06a_horizon_area_ladder.csv": "222b22d53ea47bac95bc31e6f79a0b6595cdc1dab95d5eb7e07ba1acf64185d7",
+    "exploratory/ncqg_experimental_data_figures/data/06b_page_ablation_invariants.csv": "9543e29cc78fd9da5df9ef56094981dc64c9a2b243cc2db42f8fc4536a6b9f9b",
+    "exploratory/ncqg_experimental_data_figures/data/provenance_manifest.json": "09e8fb87318892a7e05486cb5090be0bbc0068280e4580bd36ecb07400302d60",
+    "exploratory/ncqg_experimental_data_figures/design_gate.json": "b16dbde09c7a360873b63132a5764f57d3f77035f97184684ce702123a50026c",
+    "exploratory/ncqg_experimental_data_figures/figures/fig01_60_decades_grand_panorama.pdf": "2f17d4d74376cdb053626d4125a0b0dc396bf4377fe745835eea2403305ece8c",
+    "exploratory/ncqg_experimental_data_figures/figures/fig01_60_decades_grand_panorama.png": "015b62d1b0f8001d63fce70a695ed8981263875a7c8350d397188f86875fce9c",
+    "exploratory/ncqg_experimental_data_figures/figures/fig01_60_decades_grand_panorama.svg": "44ca03fe672c6f5b1a8c8860083df2ffe2a2dbe6aad3a83167bfbc02b2033376",
+    "exploratory/ncqg_experimental_data_figures/figures/fig02_microscopic_gluons_to_unification.pdf": "025912663e0da2fc6dc26542e0a0779bad1b1c6854e3738ab0bfc198798c2336",
+    "exploratory/ncqg_experimental_data_figures/figures/fig02_microscopic_gluons_to_unification.png": "16a73b3ba553d712140a93254fd98f04a553ec911fbcdfd52db4fdbf7bacfb14",
+    "exploratory/ncqg_experimental_data_figures/figures/fig02_microscopic_gluons_to_unification.svg": "6ac6975db72d8f8a6304097e14ae60bc40a148e871baaeeb102e28c5c3d9fc93",
+    "exploratory/ncqg_experimental_data_figures/figures/fig03_qg_landscape_rival_kills.pdf": "7c5c92c626deb4e4ccccc5bb79ceac7de9a09c9525fd80ebb1ae15ce4ee033d7",
+    "exploratory/ncqg_experimental_data_figures/figures/fig03_qg_landscape_rival_kills.png": "697cf94f81ec93d97d136d7743f718332f9c7cd75b0754e58f3c11275553f27b",
+    "exploratory/ncqg_experimental_data_figures/figures/fig03_qg_landscape_rival_kills.svg": "ea6ac34809023adfdc799199d76784ce0e90c29556ddb09ce915724c2c8a3538",
+    "exploratory/ncqg_experimental_data_figures/figures/fig04_underground_dark_matter_neutrinos.pdf": "5fc4ede5e83c093a8a10bc597dbd7fa486eee1ef6f7fe72a8eec644684b13986",
+    "exploratory/ncqg_experimental_data_figures/figures/fig04_underground_dark_matter_neutrinos.png": "139943ec780533186d83daf40259de2fa1488fd39a662204d15d8233c5ca16ec",
+    "exploratory/ncqg_experimental_data_figures/figures/fig04_underground_dark_matter_neutrinos.svg": "e4a6691e9dd8a73ac6fd62f8cd7575763f2c11fda061c87682ad8bf67657a578",
+    "exploratory/ncqg_experimental_data_figures/figures/fig05_cosmic_cmb_baryons_de_quarantine.pdf": "611cbfb76179a694d5becc1d3ea52c07cf3af50b7d09ad48999a95cc7a6534b4",
+    "exploratory/ncqg_experimental_data_figures/figures/fig05_cosmic_cmb_baryons_de_quarantine.png": "0ca91d03a927aeb2ac6a7a38ba53ab1feba9f5a6d29e223b8343b61fbe24944e",
+    "exploratory/ncqg_experimental_data_figures/figures/fig05_cosmic_cmb_baryons_de_quarantine.svg": "4cf2afa41698bab9716e60788722e6ec756e6b2fd447b3251eb74d0280e5a66e",
+    "exploratory/ncqg_experimental_data_figures/figures/fig06_quantum_to_eht_ligo_horizons.pdf": "b73bc75e54d08a841b081a1f832ff30f308f613fe4cad6aeff27fcc1e5d72792",
+    "exploratory/ncqg_experimental_data_figures/figures/fig06_quantum_to_eht_ligo_horizons.png": "e1b0cd0c446da6761d2217fcb555e213b76fa8c060db875531f30db72eb40d61",
+    "exploratory/ncqg_experimental_data_figures/figures/fig06_quantum_to_eht_ligo_horizons.svg": "3925db60d8359a92967341f6ee8a2b26386486cd826a68b7f278d6217574aa99",
+    "exploratory/ncqg_experimental_data_figures/figures/figure_audit.json": "2a87f4bd1423fe2a42128d2979337aa3fd8aa1fab7af90c857b82913456c4cf2",
+    "exploratory/ncqg_experimental_data_figures/figures/figure_captions.json": "16b00166335b053951a0a29172775d900507c4ab7bf74cab6f337513ad66558e",
+    "exploratory/ncqg_experimental_data_figures/make_figures.py": "1bbfcdb178335dd99a383820e8359c7e294f476b5953c287cf34f5814ed95ca4",
+    "exploratory/ncqg_experimental_data_figures/report.md": "4778fa490cd4b3e9b4b93f87f819a18175fde33cdb123f92310c4d153b81cb7c",
+    "exploratory/wave19_track19f_dr3_bao_and_derived_falsifiers/dr3_preregistration.json": "6c40846ee18a2b59371033de7a66412e9424431ccd8f966a77bb551260746f76",
+    "exploratory/wave52_audit_x_toe_unified_verifier/lean/Wave52XToEVerifier.lean": "667cb2ed1f8f5418dece8ada7d5a0d5294e5e5ae42279a3c381085ca7f8b7e9c",
+    "exploratory/wave52_audit_x_toe_unified_verifier/report.md": "d042893666107a97df564801ab95caa39b7e032b56537d63b4f3eb3ce118b7ee",
+    "exploratory/wave52_paper5_and_map_v16/lean/Wave52DocsLedger.lean": "86e29c7cfd5f4aabfe6137989b251050666e50775495e6e687b192cb583d814a",
+    "exploratory/wave52_paper5_and_map_v16/toe-master-synthesis-waves1-51-2026-12-10.md": "2bd9110365c5d8cd8bd1e70388e94d9cdcbf319c6141d4a6d500d23ab8ffcb98",
+    "exploratory/wave52_paper5_and_map_v16/verify_facts.py": "2203c46739e8434693894e81d108e9bb9e127e7dc5073f1dd996db1379c42fb9",
+    "exploratory/wave52_toe_unified_verifier/lean/ToEUnifiedMaster.lean": "11e11d2dae8fa75a2627bdd7cb8c8d24f78c729f095d63bdc4353c64e906a854",
+    "exploratory/wave52_toe_unified_verifier/report.md": "6ade77c1a6ec1da0aaecda5c96b305bc17f65f489d64ef3a6bb2fba31f0090b5",
+    "exploratory/wave53_audit_x_b3_1loop_eikonal/lean/Wave53XB3Audit.lean": "7674c70f1f8f805295656ffea1ccb892744547998a7c6a4c5c830486656a3276",
+    "exploratory/wave53_audit_x_b3_1loop_eikonal/report.md": "c801d4b07aef0298463702d4b7abc50bb7491b372af08c2d4b31b3a31029bcdd",
+    "exploratory/wave53_audit_x_b3_1loop_eikonal/results/probe4_disk_1600.json": "3901409a71d202f6de4703f21125096e710fab027caa70dabe4e487ca8e01533",
+    "exploratory/wave53_audit_x_b5_regulator_dictionary/lean/Wave53XB5RegulatorAudit.lean": "5b15c50fdc904655f41c07caed1abf8a01a0306733f63a43d6216969b428fc3f",
+    "exploratory/wave53_audit_x_b5_regulator_dictionary/report.md": "c67f72c0a738f5ee23f6807ec4325e6cb39fb1054490ae988103c03df5d7d17d",
+    "exploratory/wave53_audit_x_hardening_b4/lean/Wave53XHardeningB4Audit.lean": "8a5d64fdd01248949570755d5723d9d9ba88fe51fa6936d783e37f0b90d75b21",
+    "exploratory/wave53_audit_x_hardening_b4/report.md": "ef7f2a4bf51ba2d6c141da2ac8a93a7de01e2fc6e161375840cdc0b10e9bfc80",
+    "exploratory/wave53_audit_x_hardening_b4/results/spark_core.json": "4c0f0932d03c4c5fcd0c4093674fb1309714a41f04c864e1990954a62ad9c852",
+    "exploratory/wave53_audit_x_hardening_b4/results/spark_supplement.json": "7c8607394cbc317ee15e40f79342655222645897da3bb6028808a8d2807e3cf6",
+    "exploratory/wave53_audit_x_schema_v5_r2/lean/IndependentSchemaAudit.lean": "8257223d6b0296b30855d191989a6ace92872a07d53619cd15caaf3cb6aa81bf",
+    "exploratory/wave53_b3_1loop_eikonal_a13/lean/Wave53B3Eikonal.lean": "682c03cefd4336a229959a9daf6d98f6d443a7260e245848dd3a7b0917e1b6fd",
+    "exploratory/wave53_b3_1loop_eikonal_a13/report.md": "45cc74b291b1329d99ebb3ead64bd067eec904c2749877a44db8a7d50c61f071",
+    "exploratory/wave53_b5_regulator_dictionary/lean/Wave53B5RegulatorDict.lean": "48ddb166680ae8c5a8685d7e2ca23d3fe48541b412c61c01b31001399fac96fe",
+    "exploratory/wave53_b5_regulator_dictionary/report.md": "dc070196ac6ffa900b041d155ae41a3254690b5a1c5f43fba1a9522fa7f23667",
+    "exploratory/wave53_hardening_b4_page_6pt/lean/Wave53HardeningB4.lean": "956a2f5d8f8a978c0a1e4195b1ac13f90c9c28bb4b238907dc35acb3cb8b3a1a",
+    "exploratory/wave53_hardening_b4_page_6pt/report.md": "5ca2f49316102de066529b007dbdbc99627912bdea41f197d780e498488728c9",
+    "exploratory/wave53_hardening_schema_v5_r2/lean/Wave53SchemaV5R2.lean": "5f11afbeeb882e201078e91d37a45418f8f2a8f9d03f3438b6705b7ecde424e1",
+    "exploratory/wave53_hardening_schema_v5_r3/lean/Wave53SchemaV5R3.lean": "59a4f4120c4f377c67f278b3af17b96916399441b6174a9f7c12f9c4032c45cf",
+    "exploratory/wave53_hardening_schema_v5_r3/report.md": "cf0acd854cd2a31c1f833b706bfd07287b022752b564bd9641c1f30bbc8e2da4",
+    "exploratory/wave53_hardening_schema_v5_r3/results/gigalean_pins_v5.json": "e1d656e0318c6598d4a0035aecb800126791bc42ae4b4711497c3f5f3a7d9198",
+    "exploratory/wave53_hardening_schema_v5_r3/results/lean_audit.json": "6d6a91bd7bb968f17d558c6d35c14b2829d8d2ca9e43eff8d604ad0ab91b578f",
+    "exploratory/wave53_hardening_schema_v5_r3/results/schema_v5_r3_audit.json": "115ac11d5c8e9419db458e1c99105617c443346466fa37ed0f52f4d483ccc97d",
+    "exploratory/wave53_hardening_schema_v5_r3/results/toe_parameter_card_v5.json": "d12f394a5e7d2796d73cc9d4b361edf7f48d1ede961e3849263fd958cc434b14",
+    "exploratory/wave54_b1_cc_misaligned_susy_holographic/lean/Wave54B1CC.lean": "8deb9dcfa863a781d19bf706c39c452e4fa7844df29be5119d3e16ca9338a8cc",
+    "exploratory/wave54_b1_cc_misaligned_susy_holographic/report.md": "89e59f867af6319f5f0d719fe17dc7048c00eb2c53136b8adceedde653e6a1a9",
+    "exploratory/wave54_b2_sl2cq_decoupling_dynamical/lean/BoundaryTwo.lean": "a540a98947c95baa114c87902b3e6726fbe10af704754b863e79e1187e1b326f",
+    "exploratory/wave54_b2_sl2cq_decoupling_dynamical/report.md": "1e3807ae8cad8b78678e2a72422613f7f686f4640f5b969334ad2ebfa3128efc",
+    "exploratory/wave55_audit_x_b1_cc_misaligned_susy/lean/Audit.lean": "1e6a2ac5bba4acd48402d406aa57922dec3bbe8e0970d6def02db733af95180b",
+    "exploratory/wave55_audit_x_b1_cc_misaligned_susy/report.md": "83f3b02c4558d85c8288efe80f6273cf52dbc181da20f739544add6d2893e1ba",
+    "exploratory/wave55_audit_x_b1_cc_misaligned_susy/results/spark_results_supplement.json": "541b17f59731e73179b96e775ee594751cc388d362d49413e621b928b0370c92",
+    "exploratory/wave55_audit_x_b2_sl2cq_decoupling/lean/Wave55XB2Audit.lean": "4b564f23bb1ed8a8ee0001116c23a0d143d361d3c47cc519fbc25de65097c194",
+    "exploratory/wave55_audit_x_b2_sl2cq_decoupling/report.md": "fd9028a16c17bd3428fc48a2d3ffcc1cd1bf2fabf25fdb656d376badbef2ba85",
+    "exploratory/wave55_audit_x_b2_sl2cq_decoupling/results/probe2_analysis.json": "ac86a105db9d688422e344e1db8c5fa50a8137a0b8eb6dc0701901085f95c881",
+    "exploratory/wave55_audit_x_b2_sl2cq_decoupling/results/probe4_inv1_deformation.json": "074e057aa55fa16a7b5fff7a3a8ff9bbab13ed88b848025da9412c8987798051"
+  },
+  "theorems": {
+    "historical_tally": 8804,
+    "public_sources": [
+      {
+        "path": "exploratory/wave52_paper5_and_map_v16/lean/Wave52DocsLedger.lean",
+        "public_count": 20
+      },
+      {
+        "path": "exploratory/wave52_audit_x_toe_unified_verifier/lean/Wave52XToEVerifier.lean",
+        "public_count": 31
+      },
+      {
+        "path": "exploratory/wave52_toe_unified_verifier/lean/ToEUnifiedMaster.lean",
+        "public_count": 91
+      },
+      {
+        "path": "exploratory/wave53_audit_x_b3_1loop_eikonal/lean/Wave53XB3Audit.lean",
+        "public_count": 25
+      },
+      {
+        "path": "exploratory/wave53_audit_x_b5_regulator_dictionary/lean/Wave53XB5RegulatorAudit.lean",
+        "public_count": 20
+      },
+      {
+        "path": "exploratory/wave53_audit_x_hardening_b4/lean/Wave53XHardeningB4Audit.lean",
+        "public_count": 25
+      },
+      {
+        "path": "exploratory/wave53_audit_x_schema_v5_r2/lean/IndependentSchemaAudit.lean",
+        "public_count": 24
+      },
+      {
+        "path": "exploratory/wave53_b3_1loop_eikonal_a13/lean/Wave53B3Eikonal.lean",
+        "public_count": 36
+      },
+      {
+        "path": "exploratory/wave53_b5_regulator_dictionary/lean/Wave53B5RegulatorDict.lean",
+        "public_count": 42
+      },
+      {
+        "path": "exploratory/wave53_hardening_b4_page_6pt/lean/Wave53HardeningB4.lean",
+        "public_count": 36
+      },
+      {
+        "path": "exploratory/wave53_hardening_schema_v5_r2/lean/Wave53SchemaV5R2.lean",
+        "public_count": 28
+      },
+      {
+        "path": "exploratory/wave53_hardening_schema_v5_r3/lean/Wave53SchemaV5R3.lean",
+        "public_count": 36
+      },
+      {
+        "path": "exploratory/wave54_b1_cc_misaligned_susy_holographic/lean/Wave54B1CC.lean",
+        "public_count": 28
+      },
+      {
+        "path": "exploratory/wave54_b2_sl2cq_decoupling_dynamical/lean/BoundaryTwo.lean",
+        "public_count": 27
+      },
+      {
+        "path": "exploratory/wave55_audit_x_b1_cc_misaligned_susy/lean/Audit.lean",
+        "public_count": 22
+      },
+      {
+        "path": "exploratory/wave55_audit_x_b2_sl2cq_decoupling/lean/Wave55XB2Audit.lean",
+        "public_count": 24
+      }
+    ],
+    "total": 9319
+  },
+  "units": {
+    "area": "Planck-area ratio",
+    "axion_coupling": "inverse GeV",
+    "disk_S": "dimensionless archive kinematics",
+    "dispersion": "relative finite diagnostic unless specified",
+    "energy": "GeV",
+    "entropy": "nats",
+    "proper_time": "dimensionless modular parameter",
+    "redshift": "dimensionless"
+  }
+}
