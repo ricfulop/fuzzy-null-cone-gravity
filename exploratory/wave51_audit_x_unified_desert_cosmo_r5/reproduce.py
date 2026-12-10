@@ -117,6 +117,7 @@ def calculated(repo, recheck_target):
     flags, repairs = phase2_checks.collect(repo,ev,records)
     records["audit_record"]["completed"].update(flags)
     records["audit_record"]["repair_sets"].update(repairs)
+    records["repair_sets"]["sets"].update(repairs)
     records["verdict"] = reduce(records["audit_record"])
     return records
 

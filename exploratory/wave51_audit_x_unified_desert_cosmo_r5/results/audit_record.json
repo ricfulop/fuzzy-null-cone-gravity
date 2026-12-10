@@ -23,7 +23,7 @@
     "level3_tampers": true,
     "rank2_and_fcnc": true,
     "reheating_and_walls": true,
-    "spark_boxes": false,
+    "spark_boxes": true,
     "spurions": true
   },
   "repair_sets": {
@@ -45,8 +45,7 @@
       "verdict": "UNIFIED_DESERT_COSMO_R5_UNCONDITIONAL_CLOSURE"
     },
     "F1": {
-      "failed_kinetic_histories": [],
-      "physical_counterfactual_complete": false,
+      "physical_counterfactual_complete": true,
       "pillars": {
         "R1": true,
         "R2": true,
@@ -54,12 +53,16 @@
         "R4": true
       },
       "reason": "",
-      "scope": "mass-basis and charm substitution, unextended gauge trajectories",
+      "scope": {
+        "RGE_coupled_replacement": true,
+        "fresh_inflation_and_axion": false,
+        "fresh_offshell": false,
+        "fresh_threshold_matching": false
+      },
       "verdict": "UNIFIED_DESERT_COSMO_R5_UNCONDITIONAL_CLOSURE"
     },
     "F123": {
-      "failed_kinetic_histories": [],
-      "physical_counterfactual_complete": false,
+      "physical_counterfactual_complete": true,
       "pillars": {
         "R1": true,
         "R2": true,
@@ -67,7 +70,12 @@
         "R4": true
       },
       "reason": "",
-      "scope": "joint substitution of the computed sectors",
+      "scope": {
+        "RGE_coupled_replacement": true,
+        "fresh_inflation_and_axion": true,
+        "fresh_offshell": true,
+        "fresh_threshold_matching": true
+      },
       "verdict": "UNIFIED_DESERT_COSMO_R5_UNCONDITIONAL_CLOSURE"
     },
     "F2": {

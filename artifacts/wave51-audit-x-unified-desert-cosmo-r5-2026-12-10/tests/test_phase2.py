@@ -70,10 +70,7 @@ def test_physical_repair_outputs():
 
 
 def test_coupled_spark_and_frozen_gate():
-    path = RESULTS/"spark_coupled.json"
-    if not path.is_file():
-        pytest.skip("Coupled Spark sweep is still running")
-    result = read(path)
+    result = read(RESULTS/"spark_coupled.json")
     shard = read(RESULTS/"spark_shard_plan.json")
     assert len(shard) == len(result["shards"]) == 5
     assert all(r["host"] == "spark-0808" and r["paid_usd"] == 0 for r in result["shards"])
@@ -84,6 +81,8 @@ def test_coupled_spark_and_frozen_gate():
     assert max(r["max_yukawa_squared"] for r in extended) < 4*pi
     ledger = read(RESULTS/"phase2_repair_sets.json")
     assert set(ledger["sets"]) == set(GATE["repair_sets"])
+    main = read(RESULTS/"repair_sets.json")["sets"]
+    assert {key:main[key] for key in ledger["sets"]} == ledger["sets"]
     assert amd_complete(ledger["eft_on_spark_anchors"])
     outcome = reduce(read(RESULTS/"audit_record.json"))
     assert outcome == read(RESULTS/"verdict.json")

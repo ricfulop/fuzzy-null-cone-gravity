@@ -39,9 +39,14 @@ def coupled_grid(sweep):
         (axes[1], "min_lambda_H", 1, 0, "Minimum Higgs quartic", "b"),
     ):
         for rows, color, marker, title in groups:
-            x = [r["offsets"][1]+0.040*r["offsets"][0]+0.010*r["offsets"][2] for r in rows]
-            ax.scatter(x, [r[field]/divisor for r in rows], c=color, marker=marker,
-                       s=10, linewidths=0, alpha=0.65, label=title, zorder=3)
+            offsets = sorted({r["offsets"][1] for r in rows})
+            values = [[r[field]/divisor for r in rows if r["offsets"][1]==x] for x in offsets]
+            median = np.array([np.median(v) for v in values])
+            low = median-np.array([min(v) for v in values])
+            high = np.array([max(v) for v in values])-median
+            x = [v + (0.13 if color==ORANGE else -0.13) for v in offsets]
+            ax.errorbar(x,median,yerr=(low,high),fmt=marker,ms=3.7,color=color,
+                        elinewidth=0.85,capsize=2,label=title,zorder=3)
         ax.axhline(limit, lw=0.9, ls="--", c=GRAY, label="Lower gate")
         ax.set(xlabel="Strong-coupling offset (standard deviations)", ylabel=label,
                xticks=range(-3,4), xlim=(-3.4,3.4))
