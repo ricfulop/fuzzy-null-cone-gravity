@@ -60,7 +60,18 @@ def main():
             phase(stage, 0)
             child = subprocess.run([sys.executable, "-B", "-W", "error", str(ROOT/"scientific_replay.py"),
                                     stage, temp], check=True, capture_output=True, text=True)
-            result[stage] = send(stage, [json.loads(line) for line in child.stdout.splitlines()])
+            rows, diagnostics = [], []
+            for line in child.stdout.splitlines():
+                if line.startswith("W52_RESULT "):
+                    rows.append(json.loads(line.split(" ",1)[1]))
+                elif line.strip():
+                    diagnostics.append(line)
+            if not rows:
+                raise RuntimeError(f"{stage} produced no scientific records")
+            if diagnostics:
+                print(f"Numerical library diagnostics ({stage}):", flush=True)
+                print("\n".join(diagnostics), flush=True)
+            result[stage] = send(stage, rows) | {"auxiliary_stdout_lines":len(diagnostics)}
             phase(stage, 1)
     print("W52_LEDGER", dump({**meta, "packets": result, "wall_s": monotonic()-begin}).decode(), flush=True)
     phase("transport", 1)

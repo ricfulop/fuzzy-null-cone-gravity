@@ -159,7 +159,16 @@ def horizon(root):
     determinant = (a*d-b*c)*Fraction(40, 9)
     if len(fixed) != 50 or determinant != Fraction(1, 72):
         raise ValueError("Invalid KLT determinant or block coverage")
-    yield {"exact_psd_blocks": len(fixed), "determinant": str(determinant),
+    scales = archived["scale"]
+    w48_anchor = scales["lambda_GeV"]["292"]
+    cinf_anchor = scales["prior"] * math.sqrt(411/292)
+    calibration = {
+        "W48_W292_GeV": w48_anchor,
+        "W48_W411_GeV": w48_anchor * math.sqrt(292/411),
+        "Cinf_W292_GeV": cinf_anchor,
+        "Cinf_W411_GeV": cinf_anchor * math.sqrt(292/411),
+    }
+    yield {"calibration":calibration,"exact_psd_blocks": len(fixed), "determinant": str(determinant),
            "rotation": rotation, "counting": c_log_rows([2**n for n in (21, 22, 23, 24)])}
 
 
@@ -181,4 +190,4 @@ JOBS = {f.__name__: f for f in (desert, reheating, offshell, amd, horizon, speci
 
 if __name__ == "__main__":
     for result in JOBS[sys.argv[1]](Path(sys.argv[2]).resolve()):
-        print(json.dumps(result, sort_keys=True, allow_nan=False), flush=True)
+        print("W52_RESULT", json.dumps(result, sort_keys=True, allow_nan=False), flush=True)
