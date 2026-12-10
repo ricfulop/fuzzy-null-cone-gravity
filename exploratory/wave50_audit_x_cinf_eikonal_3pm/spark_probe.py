@@ -294,13 +294,21 @@ def task_variants(alpha, mu2):
     if mu2 is None:
         out, ident = _variant_eval(alpha, VARIANTS_DEFAULT, eta, True)
         return {"alpha": float(alpha), "mu2": float(W.MU2), "variants": out, "identity_max_abs": ident}
+    # W49's kernel carries the s-channel factor 1/(s - MU2) and 1/(1 - MU2/s). When the centered-FD
+    # stencil s = alpha f^2 brackets MU2 the stencil straddles that pole and the delay is undefined
+    # (at alpha = MU2 exactly the division is by zero), so the point is recorded as excluded, not evaluated.
+    stencil = [float(alpha) * f * f for f in _factors()]
+    if min(stencil) <= float(mu2) <= max(stencil):
+        return {"alpha": float(alpha), "mu2": float(mu2), "variants": {"v0": []}, "identity_max_abs": 0.0,
+                "excluded_pole": True}
     old = W.MU2
     try:
         W.MU2 = float(mu2)
         out, _ = _variant_eval(alpha, ("v0",), eta, False)
     finally:
         W.MU2 = old
-    return {"alpha": float(alpha), "mu2": float(mu2), "variants": out, "identity_max_abs": 0.0}
+    return {"alpha": float(alpha), "mu2": float(mu2), "variants": out, "identity_max_abs": 0.0,
+            "excluded_pole": False}
 
 
 def task_v0_control(alpha):
