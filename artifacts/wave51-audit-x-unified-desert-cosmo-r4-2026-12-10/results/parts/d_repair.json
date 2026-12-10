@@ -1,0 +1,124 @@
+{
+  "baseline": "13da79c2f7c572b31acecbc4225a4e1188e9d71d",
+  "diagnostics": {
+    "checkout_removed": true,
+    "f1_split": {
+      "reading": "diagnostic only, not a gate input: F1 rebuilt from each of its substitution files alone and reduced by R4's unchanged verdict.py, to attribute an F1 failure to one substitution",
+      "sets": {
+        "subs_F1_boxes.json": {
+          "edits": 6613,
+          "executed": true,
+          "hooks": [
+            "spark_manifest"
+          ],
+          "label": "UNIFIED_DESERT_COSMO_R4_UNCONDITIONAL_CLOSURE",
+          "reason": "all pillars true"
+        },
+        "subs_F1_decay.json": {
+          "edits": 11,
+          "executed": true,
+          "hooks": [],
+          "label": "PARTIAL_UNIFIED_DESERT_COSMO_R4",
+          "reason": "false: pillar R1, VL_decay"
+        }
+      }
+    },
+    "hook_order": [
+      "parameter_sha256",
+      "phi1_state",
+      "two_loop_coverage",
+      "spark_manifest"
+    ],
+    "reading": "Edits apply in sorted subs file-name order; hooks run once per set in the fixed dependency order hook_order; spark_manifest derives each payload from the evidence copy R4 binds (verdict.py:345-352), rewrites the payload file and leaves 'chunks' untouched; a set that cannot be built fails closed and is not counted as run.",
+    "sets": {
+      "F0": {
+        "added_keys": 0,
+        "edited_files": [],
+        "edits": 0,
+        "executed": true,
+        "files_byte_identical": true,
+        "files_parse_equal_untouched": true,
+        "hooks": [],
+        "label": "UNIFIED_DESERT_COSMO_R4_UNCONDITIONAL_CLOSURE",
+        "output_equals_archived_verdict": true,
+        "reason": "all pillars true"
+      },
+      "F1": {
+        "added_keys": 0,
+        "edited_files": [
+          "results/evidence.json",
+          "results/spark_boxes.json",
+          "results/spark_controls.json"
+        ],
+        "edits": 6624,
+        "executed": true,
+        "hooks": [
+          "spark_manifest"
+        ],
+        "label": "PARTIAL_UNIFIED_DESERT_COSMO_R4",
+        "reason": "false: pillar R1, VL_decay"
+      },
+      "F123": {
+        "added_keys": 0,
+        "edited_files": [
+          "results/evidence.json",
+          "results/spark_boxes.json",
+          "results/spark_controls.json"
+        ],
+        "edits": 7095,
+        "executed": true,
+        "hooks": [
+          "spark_manifest"
+        ],
+        "label": "PARTIAL_UNIFIED_DESERT_COSMO_R4",
+        "reason": "false: pillar R1, VL_decay"
+      },
+      "F2": {
+        "added_keys": 0,
+        "edited_files": [
+          "results/evidence.json"
+        ],
+        "edits": 438,
+        "executed": true,
+        "hooks": [],
+        "label": "UNIFIED_DESERT_COSMO_R4_UNCONDITIONAL_CLOSURE",
+        "reason": "all pillars true"
+      },
+      "F3": {
+        "added_keys": 0,
+        "edited_files": [
+          "results/evidence.json"
+        ],
+        "edits": 33,
+        "executed": true,
+        "hooks": [],
+        "label": "UNIFIED_DESERT_COSMO_R4_UNCONDITIONAL_CLOSURE",
+        "reason": "all pillars true"
+      }
+    },
+    "subs_files": {
+      "F1": [
+        "subs_F1_boxes.json",
+        "subs_F1_decay.json"
+      ],
+      "F2": [
+        "subs_F2_kinetic.json",
+        "subs_F2_reheat.json"
+      ],
+      "F3": [
+        "subs_F3_eft.json"
+      ]
+    }
+  },
+  "measurements": {
+    "D_repair_F0_closure": true,
+    "D_repair_F123_closure": false,
+    "D_repair_F1_closure": false,
+    "D_repair_F2_closure": true,
+    "D_repair_F3_closure": true,
+    "I_repair_identity_F0": true,
+    "I_repair_sets_run": 5
+  },
+  "producer": "repair_sets.py",
+  "schema": 1
+}

@@ -1,0 +1,491 @@
+{
+  "baseline": "13da79c2f7c572b31acecbc4225a4e1188e9d71d",
+  "diagnostics": {
+    "charm_R4_formula_reading": {
+      "R4_C_box_Phi1_GeV_m2": 5.071779524821306e-33,
+      "R4_bound_used_GeV_m2": 1.1111111111111112e-15,
+      "R4_ratio": 4.564601572339175e-18,
+      "note": "R4 divides an LL box coefficient by the LR (C_4) bound (3e7 GeV)^-2 and omits V_cs^2; the measured x_12 corresponds to |C_1| < ~3e-13 GeV^-2 at M_Phi1, so R4's ratio is ~2.5 dex conservative",
+      "this_lane_C1_at_M_GeV_m2": 4.806865368575123e-33,
+      "this_lane_equiv_C1_bound_at_M_GeV_m2": 3.087438850781532e-13
+    },
+    "charm_phi1": {
+      "C1_at_3GeV_GeV_m2": 2.9706191607107656e-33,
+      "C1_at_M_GeV_m2": 4.806865368575123e-33,
+      "C1_bound_equiv_at_M_GeV_m2": 3.087438850781532e-13,
+      "Gamma_D_GeV": 1.604221196441628e-12,
+      "M12_GeV": 6.282534767183891e-35,
+      "O1_matrix_element_GeV4": 0.0788786545928829,
+      "QCD_LO_running_factor_M_to_3GeV": 0.617995082643917,
+      "ratio_vs_x12": 1.55691030685785e-20,
+      "ratio_vs_x12_sinphi_maxphase": 3.7751605892193664e-19,
+      "tree_level_DeltaC2": 0.0,
+      "x12_95pct_upper": 0.0050308,
+      "x12_sinphi_95pct_upper": 0.00020747473350160424,
+      "x_NP": 7.832504371740472e-23
+    },
+    "charm_phi2": {
+      "C1_at_3GeV_GeV_m2": 3.604692817529467e-27,
+      "C1_at_M_GeV_m2": 5.934401689598918e-27,
+      "C1_bound_equiv_at_M_GeV_m2": 3.141174496253686e-13,
+      "Gamma_D_GeV": 1.604221196441628e-12,
+      "M12_GeV": 7.623531232367192e-29,
+      "O1_matrix_element_GeV4": 0.0788786545928829,
+      "QCD_LO_running_factor_M_to_3GeV": 0.6074231247014041,
+      "ratio_vs_x12": 1.88923018975118e-14,
+      "ratio_vs_x12_sinphi_maxphase": 4.580962258966703e-13,
+      "tree_level_DeltaC2": 0.0,
+      "x12_95pct_upper": 0.0050308,
+      "x12_sinphi_95pct_upper": 0.00020747473350160424,
+      "x_NP": 9.504339238600237e-17
+    },
+    "constants": {
+      "B1_D_3GeV": 0.757,
+      "G_F_GeV_m2": 1.1663788e-05,
+      "R_b": 0.21629,
+      "R_b_sigma": 0.00066,
+      "V_cs": 0.97349,
+      "V_us": 0.22501,
+      "alpha_s_MZ": 0.118,
+      "f_D_GeV": 0.212,
+      "hbar_GeV_s": 6.582119569e-25,
+      "m_D0": 1.86484,
+      "m_W": 80.3692,
+      "m_Z": 91.188,
+      "m_b": 4.183,
+      "m_c": 1.273,
+      "m_d": 0.0047,
+      "m_h": 125.2,
+      "m_s": 0.0935,
+      "m_t": 172.57,
+      "m_t_sigma": 0.29,
+      "m_u": 0.00216,
+      "mu_had_GeV": 3.0,
+      "phi12_deg_central": 0.58,
+      "phi12_deg_sigma": 0.91,
+      "sin2_thetaW_MSbar": 0.23129,
+      "tau_D0_s": 4.103e-13,
+      "x12_central": 0.00409,
+      "x12_sigma": 0.00048
+    },
+    "readings": {
+      "B_charm_fcnc_ratio": "x_NP(Phi1 box, LO-run to 3 GeV) / x_12 95% upper bound (HFLAV); NP phase is the CKM phase of (V_us V_cs*)^2, i.e. CP conserving, so the CP-conserving x_12 bound is the literal comparison",
+      "B_vl_tau_max_s": "maximum over all VL mass eigenstates at m_t + 2 sigma over the kt=+2 rows of the 125-row box; one Q combination has zero coupling (stable) so the literal maximum is unbounded, encoded as the largest finite double",
+      "inputs_from_R4": "card y_mix, M_Phi1/2, y_u_Phi, flavour vector w (decay.py:16); per-row M_D, M_Q from R4 spark_boxes.json (another probe recomputes M_D independently)"
+    },
+    "sources": {
+      "ETM_B1": "Carrasco et al. 2015 (arXiv:1505.06639), D-meson bag parameter B_1 at 3 GeV MSbar",
+      "FLAG": "FLAG Review 2024 (arXiv:2411.04268), f_D N_f=2+1+1",
+      "HFLAV": "HFLAV 2023 (arXiv:2411.18639), charm mixing x_12 and phi_12",
+      "PDG": "Review of Particle Physics, PDG 2024 edition (Navas et al., Phys. Rev. D 110, 030001)",
+      "box": "heavy-scalar box with massless internal fermion, C = (lambda lambda'*)^2/(128 pi^2 M^2)",
+      "widths": "Aguilar-Saavedra, Benbrik, Heinemeyer, Perez-Victoria 2013 (arXiv:1306.0572) two-body VLQ widths"
+    },
+    "vl": {
+      "D_eigen_couplings_PQ_split": [
+        1e-07,
+        1e-07
+      ],
+      "D_eigen_couplings_exact_degenerate": [
+        1.4142135623730952e-07,
+        0.0
+      ],
+      "D_note": "PQ Yukawa (only D1 is PQ-charged) splits D1/D2 at one loop by ~yPQ^2 M/(16 pi^2) >> y_mix-induced off-diagonal; both D eigenstates decay with y_mix",
+      "Q_eigen_couplings": [
+        1.4142135623730952e-07,
+        0.0
+      ],
+      "central_point": {
+        "D_width_split_W_Z_h": [
+          2.2819719237256875e-08,
+          1.1409859618647893e-08,
+          1.1409859618641126e-08
+        ],
+        "M_D": 229408839.4011847,
+        "M_Q": 2752906072.8142166,
+        "R4_tau_D_s": 1.4421999457036252e-17,
+        "R4_tau_Q_s": 2.403666576172709e-18,
+        "R4_tau_max_s": 1.4421999457036252e-17,
+        "tau_D_rel_diff_vs_heavy_limit": 1.0020873020266663e-12,
+        "tau_D_s_full_kinematics": 1.4421999457050704e-17,
+        "tau_D_s_heavy_limit_16pi_hbar_over_y2M": 1.4421999457036252e-17,
+        "tau_Q_s_if_single_coupling_ymix": 2.4036665761727368e-18,
+        "tau_Qplus_s_coupling_sqrt2_ymix": 1.2018332880863686e-18
+      },
+      "m_top_plus_2sigma": 173.15,
+      "n_stable_Q_combinations": 1,
+      "per_row_kt2": [
+        {
+          "M_D": 283992033.5727752,
+          "M_Q": 3407904402.8733025,
+          "R4_tau_D_s": 1.165009495393245e-17,
+          "R4_tau_Q_s": 1.9416824923220745e-18,
+          "offsets": [
+            2,
+            -2,
+            -2
+          ],
+          "tau_D_s": 1.1650094953940065e-17,
+          "tau_Qplus_s": 9.708412461610448e-19
+        },
+        {
+          "M_D": 283992025.9436292,
+          "M_Q": 3407904311.32355,
+          "R4_tau_D_s": 1.1650095266899953e-17,
+          "R4_tau_Q_s": 1.941682544483325e-18,
+          "offsets": [
+            2,
+            -2,
+            -1
+          ],
+          "tau_D_s": 1.1650095266907568e-17,
+          "tau_Qplus_s": 9.708412722416703e-19
+        },
+        {
+          "M_D": 283992018.3118733,
+          "M_Q": 3407904219.74248,
+          "R4_tau_D_s": 1.1650095579974538e-17,
+          "R4_tau_Q_s": 1.9416825966624227e-18,
+          "offsets": [
+            2,
+            -2,
+            0
+          ],
+          "tau_D_s": 1.1650095579982149e-17,
+          "tau_Qplus_s": 9.70841298331219e-19
+        },
+        {
+          "M_D": 283992010.6777274,
+          "M_Q": 3407904128.1327286,
+          "R4_tau_D_s": 1.1650095893147183e-17,
+          "R4_tau_Q_s": 1.941682648857864e-18,
+          "offsets": [
+            2,
+            -2,
+            1
+          ],
+          "tau_D_s": 1.1650095893154796e-17,
+          "tau_Qplus_s": 9.708413244289397e-19
+        },
+        {
+          "M_D": 283992003.04104525,
+          "M_Q": 3407904036.492543,
+          "R4_tau_D_s": 1.1650096206423889e-17,
+          "R4_tau_Q_s": 1.941682701070648e-18,
+          "offsets": [
+            2,
+            -2,
+            2
+          ],
+          "tau_D_s": 1.1650096206431507e-17,
+          "tau_Qplus_s": 9.708413505353315e-19
+        },
+        {
+          "M_D": 255194858.82622063,
+          "M_Q": 3062338305.9146476,
+          "R4_tau_D_s": 1.2964736721190008e-17,
+          "R4_tau_Q_s": 2.1607894535316683e-18,
+          "offsets": [
+            2,
+            -1,
+            -2
+          ],
+          "tau_D_s": 1.2964736721200504e-17,
+          "tau_Qplus_s": 1.0803947267658445e-18
+        },
+        {
+          "M_D": 255194852.10501453,
+          "M_Q": 3062338225.2601743,
+          "R4_tau_D_s": 1.2964737062649355e-17,
+          "R4_tau_Q_s": 2.1607895104415592e-18,
+          "offsets": [
+            2,
+            -1,
+            -1
+          ],
+          "tau_D_s": 1.2964737062659851e-17,
+          "tau_Qplus_s": 1.0803947552207902e-18
+        },
+        {
+          "M_D": 255194845.38138062,
+          "M_Q": 3062338144.5765676,
+          "R4_tau_D_s": 1.296473740423206e-17,
+          "R4_tau_Q_s": 2.16078956737201e-18,
+          "offsets": [
+            2,
+            -1,
+            0
+          ],
+          "tau_D_s": 1.296473740424256e-17,
+          "tau_Qplus_s": 1.0803947836860155e-18
+        },
+        {
+          "M_D": 255194838.65534887,
+          "M_Q": 3062338063.8641863,
+          "R4_tau_D_s": 1.2964737745936603e-17,
+          "R4_tau_Q_s": 2.1607896243227675e-18,
+          "offsets": [
+            2,
+            -1,
+            1
+          ],
+          "tau_D_s": 1.29647377459471e-17,
+          "tau_Qplus_s": 1.0803948121613943e-18
+        },
+        {
+          "M_D": 255194831.92678413,
+          "M_Q": 3062337983.1214094,
+          "R4_tau_D_s": 1.2964738087769848e-17,
+          "R4_tau_Q_s": 2.1607896812949746e-18,
+          "offsets": [
+            2,
+            -1,
+            2
+          ],
+          "tau_D_s": 1.296473808778035e-17,
+          "tau_Qplus_s": 1.0803948406474977e-18
+        },
+        {
+          "M_D": 229584135.81686106,
+          "M_Q": 2755009629.802333,
+          "R4_tau_D_s": 1.4410987699613598e-17,
+          "R4_tau_Q_s": 2.4018312832689333e-18,
+          "offsets": [
+            2,
+            0,
+            -2
+          ],
+          "tau_D_s": 1.4410987699628023e-17,
+          "tau_Qplus_s": 1.2009156416344807e-18
+        },
+        {
+          "M_D": 229584129.88643998,
+          "M_Q": 2755009558.6372795,
+          "R4_tau_D_s": 1.441098807186592e-17,
+          "R4_tau_Q_s": 2.4018313453109873e-18,
+          "offsets": [
+            2,
+            0,
+            -1
+          ],
+          "tau_D_s": 1.4410988071880344e-17,
+          "tau_Qplus_s": 1.2009156726555077e-18
+        },
+        {
+          "M_D": 229584123.95370588,
+          "M_Q": 2755009487.4444704,
+          "R4_tau_D_s": 1.441098844426345e-17,
+          "R4_tau_Q_s": 2.4018314073772417e-18,
+          "offsets": [
+            2,
+            0,
+            0
+          ],
+          "tau_D_s": 1.4410988444277866e-17,
+          "tau_Qplus_s": 1.2009157036886355e-18
+        },
+        {
+          "M_D": 229584118.01865795,
+          "M_Q": 2755009416.2238955,
+          "R4_tau_D_s": 1.4410988816806236e-17,
+          "R4_tau_Q_s": 2.401831469467706e-18,
+          "offsets": [
+            2,
+            0,
+            1
+          ],
+          "tau_D_s": 1.4410988816820654e-17,
+          "tau_Qplus_s": 1.200915734733867e-18
+        },
+        {
+          "M_D": 229584112.08126926,
+          "M_Q": 2755009344.975231,
+          "R4_tau_D_s": 1.4410989189495972e-17,
+          "R4_tau_Q_s": 2.401831531582662e-18,
+          "offsets": [
+            2,
+            0,
+            2
+          ],
+          "tau_D_s": 1.4410989189510396e-17,
+          "tau_Qplus_s": 1.2009157657913455e-18
+        },
+        {
+          "M_D": 206780137.6898275,
+          "M_Q": 2481361652.2779303,
+          "R4_tau_D_s": 1.6000251253561114e-17,
+          "R4_tau_Q_s": 2.666708542260186e-18,
+          "offsets": [
+            2,
+            1,
+            -2
+          ],
+          "tau_D_s": 1.6000251253580848e-17,
+          "tau_Qplus_s": 1.3333542711301127e-18
+        },
+        {
+          "M_D": 206780132.44824246,
+          "M_Q": 2481361589.3789096,
+          "R4_tau_D_s": 1.6000251659144945e-17,
+          "R4_tau_Q_s": 2.6667086098574907e-18,
+          "offsets": [
+            2,
+            1,
+            -1
+          ],
+          "tau_D_s": 1.6000251659164675e-17,
+          "tau_Qplus_s": 1.3333543049287652e-18
+        },
+        {
+          "M_D": 206780127.20434862,
+          "M_Q": 2481361526.4521837,
+          "R4_tau_D_s": 1.6000252064907446e-17,
+          "R4_tau_Q_s": 2.6667086774845735e-18,
+          "offsets": [
+            2,
+            1,
+            0
+          ],
+          "tau_D_s": 1.6000252064927174e-17,
+          "tau_Qplus_s": 1.3333543387423062e-18
+        },
+        {
+          "M_D": 206780121.9582077,
+          "M_Q": 2481361463.4984922,
+          "R4_tau_D_s": 1.6000252470843838e-17,
+          "R4_tau_Q_s": 2.66670874514064e-18,
+          "offsets": [
+            2,
+            1,
+            1
+          ],
+          "tau_D_s": 1.6000252470863572e-17,
+          "tau_Qplus_s": 1.3333543725703391e-18
+        },
+        {
+          "M_D": 206780116.70984462,
+          "M_Q": 2481361400.5181355,
+          "R4_tau_D_s": 1.60002528769522e-17,
+          "R4_tau_Q_s": 2.6667088128253665e-18,
+          "offsets": [
+            2,
+            1,
+            2
+          ],
+          "tau_D_s": 1.6000252876971933e-17,
+          "tau_Qplus_s": 1.333354406412703e-18
+        },
+        {
+          "M_D": 186451413.998517,
+          "M_Q": 2237416967.982204,
+          "R4_tau_D_s": 1.7744752299435598e-17,
+          "R4_tau_Q_s": 2.9574587165725996e-18,
+          "offsets": [
+            2,
+            2,
+            -2
+          ],
+          "tau_D_s": 1.7744752299462514e-17,
+          "tau_Qplus_s": 1.4787293582863264e-18
+        },
+        {
+          "M_D": 186451409.2463893,
+          "M_Q": 2237416910.9566717,
+          "R4_tau_D_s": 1.7744752751699967e-17,
+          "R4_tau_Q_s": 2.9574587919499943e-18,
+          "offsets": [
+            2,
+            2,
+            -1
+          ],
+          "tau_D_s": 1.7744752751726874e-17,
+          "tau_Qplus_s": 1.4787293959750234e-18
+        },
+        {
+          "M_D": 186451404.4951235,
+          "M_Q": 2237416853.941482,
+          "R4_tau_D_s": 1.774475320388233e-17,
+          "R4_tau_Q_s": 2.957458867313721e-18,
+          "offsets": [
+            2,
+            2,
+            0
+          ],
+          "tau_D_s": 1.7744753203909245e-17,
+          "tau_Qplus_s": 1.4787294336568874e-18
+        },
+        {
+          "M_D": 186451399.74457586,
+          "M_Q": 2237416796.9349103,
+          "R4_tau_D_s": 1.774475365599637e-17,
+          "R4_tau_Q_s": 2.9574589426660615e-18,
+          "offsets": [
+            2,
+            2,
+            1
+          ],
+          "tau_D_s": 1.7744753656023284e-17,
+          "tau_Qplus_s": 1.4787294713330577e-18
+        },
+        {
+          "M_D": 186451394.9949531,
+          "M_Q": 2237416739.939437,
+          "R4_tau_D_s": 1.7744754108022408e-17,
+          "R4_tau_Q_s": 2.9574590180037355e-18,
+          "offsets": [
+            2,
+            2,
+            2
+          ],
+          "tau_D_s": 1.7744754108049328e-17,
+          "tau_Qplus_s": 1.4787295090018943e-18
+        }
+      ],
+      "rows_kt_plus2": 25,
+      "stable_Q_dim6_planck_illustration": {
+        "Gamma_GeV": 7.554578879619195e-31,
+        "note": "unit-coefficient (Qbar gamma q)(ubar gamma u)/M_Pl_red^2, M^5/(192 pi^3 M^4): not part of R4's card; illustrates that Planck-suppressed decay would still exceed 0.1 s",
+        "tau_s": 871275.5103738868
+      },
+      "tau_D_max_full_3sigma_box_s": 1.968329365878087e-17,
+      "tau_D_max_kt2_s": 1.7744754108049328e-17,
+      "tau_Qplus_max_kt2_s": 1.4787295090018943e-18,
+      "tau_decaying_abs_log10_vs_R4": 0.09004451076141058,
+      "tau_decaying_states_max_kt2_s": 1.7744754108049328e-17,
+      "v_from_GF": 246.21964023926205
+    },
+    "vl_fcnc": {
+      "X_bb": 1.1499743174340586e-26,
+      "X_db": 4.3736199832351727e-29,
+      "X_ds": 1.794709696368334e-30,
+      "X_sb": 4.718905771385318e-28,
+      "channels": {
+        "X_db_over_bound": 1.0934049958087931e-25,
+        "X_ds_over_bound": 1.1964731309122228e-26,
+        "X_sb_over_bound": 2.359452885692659e-25,
+        "delta_g_bL_over_bound": 3.3796057243940554e-24,
+        "delta_g_tR_over_bound": 3.9929663799793706e-27
+      },
+      "delta_gL_b_bound_from_Rb": 0.0017013439010555628,
+      "fcnc_ratio": 3.3796057243940554e-24
+    },
+    "vl_fcnc_R4": {
+      "channels": {
+        "X_db_over_bound": 0.0,
+        "X_ds_over_bound": 0.0,
+        "X_sb_over_bound": 2.643906438807505e-25,
+        "delta_g_bL_over_bound": 2.8749374312537243e-24,
+        "delta_g_tR_over_bound": 3.99727439282721e-27
+      },
+      "fcnc_ratio": 2.8749374312537243e-24
+    }
+  },
+  "measurements": {
+    "B_charm_fcnc_abs_log10_vs_R4": 2.4671392818085103,
+    "B_charm_fcnc_ratio": 1.55691030685785e-20,
+    "B_vl_tau_abs_log10_vs_R4": 325.0956900850423,
+    "B_vl_tau_max_s": 1.7976931348623157e+308
+  },
+  "producer": "decay_audit.py",
+  "schema": 1
+}

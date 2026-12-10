@@ -1,0 +1,83 @@
+{
+  "baseline": "13da79c2f7c572b31acecbc4225a4e1188e9d71d",
+  "measurements": {
+    "I_spark_exit_code": 0,
+    "I_spark_host": "spark-0808",
+    "I_spark_mem_available_KiB": 122364056,
+    "I_spark_paid_usd": 0,
+    "I_spark_payload_sha_verified": true,
+    "I_spark_peak_rss_KiB": 407072,
+    "I_spark_snapshot_gzip_bytes": 83448,
+    "I_spark_thread_caps_ok": true,
+    "I_spark_workers": 3
+  },
+  "payloads": {
+    "results/spark_payload_boxes.json.zlib.hex": {
+      "bytes": 5409527,
+      "chunks": 590,
+      "file_sha256": "e4eb003a7fa4620e63d67f98aea3a7908ae73cc1f7dbf11e85639a5b125826e2",
+      "sha256": "58d95bc05bb1349656dbdca0ec9fcb8f238a74e29201e014f77e67f10241a556",
+      "stored": "spark_payload_boxes.json.zlib.hex",
+      "zlib_bytes": 1327059
+    },
+    "results/spark_payload_controls.json.zlib.hex": {
+      "bytes": 462528,
+      "chunks": 51,
+      "file_sha256": "5233abaf66bec4438ca7b76afb2b61b8b725c8abc104818db9fc925815b67484",
+      "sha256": "d5126652c4830c38436dcfa04652120002d0c00278a14c4341c199920d4f9fda",
+      "stored": "spark_payload_controls.json.zlib.hex",
+      "zlib_bytes": 114517
+    }
+  },
+  "run": {
+    "backend": "ssh",
+    "experiment_id": "876e172a-69b0-4be1-9405-1812ad66332a",
+    "experiment_slug": "w51-x-unified-desert-cosmo-r4-audit-spark-sweep",
+    "host": "spark-0808",
+    "paid_usd": 0,
+    "run_command": "bash exploratory/wave51_audit_x_unified_desert_cosmo_r4/spark/run.sh",
+    "run_id": "012db7e1-dcad-49d5-91b4-2720ce250f1e",
+    "snapshot_base": "1f63a926e7cb3d70c21635b74ee96f8847aefbf9",
+    "snapshot_branch": "compute/wave51-audit-x-unified-desert-cosmo-r4-2026-12-10",
+    "snapshot_commit": "41676d7c58440e4f6c91fc6fc1cad0fa0893e75a",
+    "snapshot_files_sha256": {
+      "exploratory/wave51_audit_x_unified_desert_cosmo_r4/angular.py": "f2d1e27a254b5bc468d7b1bf2905321b83b2bdd51c303b7ed9df8339e297b724",
+      "exploratory/wave51_audit_x_unified_desert_cosmo_r4/sm_backward.py": "4ac59dcb6cd17bcaed791519e39fc2b2f2c29afa4f7bdd6eb9c07ddc796f884e",
+      "exploratory/wave51_audit_x_unified_desert_cosmo_r4/spark/run.sh": "d5abd0116c7ce1353a4b661345096535b536ac60e7d54412a09ee2c850e1333e",
+      "exploratory/wave51_audit_x_unified_desert_cosmo_r4/spark/sweep.py": "6232553c58f764385649f97e40d719de3393ddc101b2fefccecfe9b5f04cb393",
+      "exploratory/wave51_unified_desert_cosmo_r4/copositivity.py": "09d74475ddc3bcbe007fea1e35d2d627a19c998172745ed1721c91123332a544",
+      "exploratory/wave51_unified_desert_cosmo_r4/design_gate.json": "799c19a54395e350b3190774f4bfe15defca41a5620866081a151219ffd1b7b7",
+      "exploratory/wave51_unified_desert_cosmo_r4/flow.py": "84fa9c2f58bfdf9f4e7b7709cbfd63a39bf568a8a1adba0eda72d2461514c741",
+      "exploratory/wave51_unified_desert_cosmo_r4/model.py": "166e5f0555aaaf3b3247a636c1c8f8210ce2f988ecdd03aa5211aaf471164690",
+      "exploratory/wave51_unified_desert_cosmo_r4/mv_oracle.py": "12fa091770577a5ee405a80fa0051679171ae77aadd13c3e60d47d1ef6f0bab8",
+      "exploratory/wave51_unified_desert_cosmo_r4/parameters.json": "d7fea90b106287e5b488cdbe916debfa83f8303de6fcd507370134dc56f6f28e",
+      "exploratory/wave51_unified_desert_cosmo_r4/reference/group_theory.py": "328effd018bc2aea4ee469accbf31b08a7411844653ab26d4f52e5a08b26570c",
+      "exploratory/wave51_unified_desert_cosmo_r4/tensor_rge.py": "355068f1915a0ad7416de3a1c78af03d939b8fcccb61ee49db5732c17ba77058",
+      "exploratory/wave51_unified_desert_cosmo_r4/verdict.py": "455fedd7faafaf291ae330fb82ee4b0637dedd93af0c675b716cf7569ff6ead5"
+    }
+  },
+  "schema": 1,
+  "telemetry": {
+    "MemAvailable_KiB_at_start": 122364056,
+    "architecture": "aarch64",
+    "exit_code": 0,
+    "knots_target": 220,
+    "min_mem_available_KiB": 4194304,
+    "numpy": "1.26.4",
+    "peak_sampled_tree_RSS_KiB": 407072,
+    "proc_available": true,
+    "python": "3.12.3",
+    "row_errors": 0,
+    "rows": 375,
+    "rss_limit_KiB": 2441406,
+    "scipy": "1.11.4",
+    "thread_caps": {
+      "MKL_NUM_THREADS": "2",
+      "NUMEXPR_NUM_THREADS": "2",
+      "OMP_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "VECLIB_MAXIMUM_THREADS": "2"
+    },
+    "workers": 3
+  }
+}

@@ -1,0 +1,881 @@
+{
+  "baseline": "13da79c2f7c572b31acecbc4225a4e1188e9d71d",
+  "diagnostics": {
+    "amd01_custody": {
+      "gate_bounds_json_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+      "loaded_bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+      "module_BOUNDS_SHA256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+      "pins_match": true,
+      "uv_eft_gate_py_sha256": "613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646"
+    },
+    "boundary_custody": {
+      "w47_payload_equals_r4_reference": true,
+      "w47_source_sha256": "0906c0aeb58004e9321f92e428b708179072dd9d9a259ee8f1755a33dc0e9311",
+      "w47_source_sha256_matches_r4_reference": true,
+      "w49_bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+      "w49_row_equals_r4_reference": true
+    },
+    "comparison_with_r4": {
+      "argmax": "c_hpsi:D",
+      "c_hpsi_counting_audit": {
+        "D": {
+          "own_fixed_hpp": 3.662377037436959e-106,
+          "own_over_r4_fixed_hpp": 0.4615384615384615,
+          "own_over_r4_graviton_helicity_averaged": 0.49999999999999994,
+          "r4_archived": 7.935150247780079e-106,
+          "rebuilt_with_r4_counting": 7.935150247780078e-106,
+          "rel_err_rebuilt_vs_r4": 6.86966926327749e-17
+        },
+        "Q": {
+          "own_fixed_hpp": 2.861886205916119e-112,
+          "own_over_r4_fixed_hpp": 0.5384615384615385,
+          "own_over_r4_graviton_helicity_averaged": 0.5,
+          "r4_archived": 5.314931525272792e-112,
+          "rebuilt_with_r4_counting": 5.314931525272791e-112,
+          "rel_err_rebuilt_vs_r4": 1.6102257555517088e-16
+        },
+        "reading": "R4's D and Q c_hpsi terms are reproduced exactly when its counting is used, so the disagreement is the counting alone.  The copy counts agree (two D copies feed t_L: D1 in the d12 slot and D2 folded into d11 at flow.py:225, both D_R columns carry y_mix in decay.py:18-21; the rotated Q doublet carries yQ = sqrt(2) y_mix through two Higgs components); R4 applies both top-chirality kernels to each vector-like field although D feeds only t_L and Q only t_R."
+      },
+      "entries_above_1e-6": 42,
+      "largest_entries": [
+        [
+          "c_hpsi:D",
+          0.5384615384615385
+        ],
+        [
+          "2x:S:W49-CINF:physical_GeV:c_hpsi",
+          0.5384614869388074
+        ],
+        [
+          "2x:S:W49-CINF:dimensionless_M:c_hpsi",
+          0.5384614869388074
+        ],
+        [
+          "2x:S:W47-mech_b_r2:physical_GeV:c_hpsi",
+          0.5384614869388074
+        ],
+        [
+          "2x:S:W47-mech_b_r2:dimensionless_M:c_hpsi",
+          0.5384614869388074
+        ],
+        [
+          "2x:Phi1:W49-CINF:physical_GeV:c_hpsi",
+          0.5384614869388074
+        ],
+        [
+          "2x:Phi1:W49-CINF:dimensionless_M:c_hpsi",
+          0.5384614869388074
+        ],
+        [
+          "2x:Phi1:W47-mech_b_r2:physical_GeV:c_hpsi",
+          0.5384614869388074
+        ],
+        [
+          "2x:Phi1:W47-mech_b_r2:dimensionless_M:c_hpsi",
+          0.5384614869388074
+        ],
+        [
+          "1x:S:W49-CINF:physical_GeV:c_hpsi",
+          0.5384614869388074
+        ],
+        [
+          "1x:S:W49-CINF:dimensionless_M:c_hpsi",
+          0.5384614869388074
+        ],
+        [
+          "1x:S:W47-mech_b_r2:physical_GeV:c_hpsi",
+          0.5384614869388074
+        ]
+      ],
+      "mass_term_rel_err": {
+        "beta:D": 5.2818526538074254e-17,
+        "beta:PQ_radial": 0.0,
+        "beta:Phi1": 2.8795265094959604e-16,
+        "beta:Phi2": 4.1169226723411585e-17,
+        "beta:Q": 2.8589120479428325e-16,
+        "beta:S": 0.0,
+        "c_4psi:D": 5.1056879328501745e-17,
+        "c_4psi:PQ_radial": 0.0,
+        "c_4psi:Phi1": 5.006660651235693e-16,
+        "c_4psi:Phi2": 4.371567136758537e-17,
+        "c_4psi:Q": 5.702597551241573e-17,
+        "c_4psi:S": 0.0,
+        "c_R2F2:D": 1.4825283689549266e-17,
+        "c_R2F2:PQ_radial": 0.0,
+        "c_R2F2:Phi1": 2.44218937323704e-16,
+        "c_R2F2:Phi2": 6.515022449108015e-18,
+        "c_R2F2:Q": 8.698750853641436e-17,
+        "c_R2F2:S": 0.0,
+        "c_hpsi:D": 0.5384615384615385,
+        "c_hpsi:PQ_radial": 0.0,
+        "c_hpsi:Phi1": 0.0,
+        "c_hpsi:Phi2": 0.0,
+        "c_hpsi:Q": 0.4615384615384615,
+        "c_hpsi:S": 2.0285886918583127e-16,
+        "f_2:D": 7.751843337830261e-17,
+        "f_2:PQ_radial": 0.0,
+        "f_2:Phi1": 4.4793455543771e-16,
+        "f_2:Phi2": 1.548769132551291e-16,
+        "f_2:Q": 1.5366479876399463e-16,
+        "f_2:S": 0.0,
+        "g_2:D": 9.916879578268515e-17,
+        "g_2:PQ_radial": 0.0,
+        "g_2:Phi1": 4.139142266081233e-16,
+        "g_2:Phi2": 3.258942084667348e-16,
+        "g_2:Q": 2.6419013913970067e-16,
+        "g_2:S": 0.0,
+        "g_3:D": 6.787531587735477e-17,
+        "g_3:PQ_radial": 2.5380684230590727e-17,
+        "g_3:Phi1": 3.170775110641953e-17,
+        "g_3:Phi2": 7.89115119889655e-17,
+        "g_3:Q": 2.360006738566402e-17,
+        "g_3:S": 3.170775110641953e-17
+      },
+      "max": 0.5384615384615385,
+      "max_rel_err_excluding_c_hpsi": 1.4794285798791456e-14,
+      "per_kind": {
+        "channel_shifts": [
+          0.000758471154033589,
+          "c_hpsi:2x"
+        ],
+        "mass_terms": [
+          0.5384615384615385,
+          "c_hpsi:D"
+        ],
+        "payload_coefficients": [
+          0.5384614869388074,
+          "1x:S:W49-CINF:dimensionless_M:c_hpsi"
+        ]
+      },
+      "zero_rule": "an R4 entry that is exactly 0 counts as agreement only when this lane's value is exactly 0; otherwise its relative error is set to 1.0"
+    },
+    "controls": {
+      "designed_native": {
+        "M_eff": "FAIL_CLOSED_INVALID",
+        "coupled_wall": "REJECT_COUPLED_SDP",
+        "g_3": "REJECT_COUPLED_SDP",
+        "missing_coefficient": "FAIL_CLOSED_INVALID"
+      },
+      "own_rebuilt_live": [
+        {
+          "control": "g_3",
+          "native_status": "REJECT_COUPLED_SDP",
+          "unit": "dimensionless_M"
+        },
+        {
+          "control": "coupled_wall",
+          "native_status": "REJECT_COUPLED_SDP",
+          "unit": "dimensionless_M"
+        },
+        {
+          "control": "M_eff",
+          "native_status": "FAIL_CLOSED_INVALID",
+          "unit": "dimensionless_M"
+        },
+        {
+          "control": "missing_coefficient",
+          "native_status": "FAIL_CLOSED_INVALID",
+          "unit": "dimensionless_M"
+        },
+        {
+          "control": "g_3",
+          "native_status": "REJECT_COUPLED_SDP",
+          "unit": "physical_GeV"
+        },
+        {
+          "control": "coupled_wall",
+          "native_status": "REJECT_COUPLED_SDP",
+          "unit": "physical_GeV"
+        },
+        {
+          "control": "M_eff",
+          "native_status": "FAIL_CLOSED_INVALID",
+          "unit": "physical_GeV"
+        },
+        {
+          "control": "missing_coefficient",
+          "native_status": "FAIL_CLOSED_INVALID",
+          "unit": "physical_GeV"
+        }
+      ],
+      "own_rebuilt_native_match": 8,
+      "r4_archived_live": [
+        {
+          "archived": "REJECT_COUPLED_SDP",
+          "control": "g_3",
+          "live": "REJECT_COUPLED_SDP",
+          "unit": "dimensionless_M"
+        },
+        {
+          "archived": "REJECT_COUPLED_SDP",
+          "control": "coupled_wall",
+          "live": "REJECT_COUPLED_SDP",
+          "unit": "dimensionless_M"
+        },
+        {
+          "archived": "FAIL_CLOSED_INVALID",
+          "control": "M_eff",
+          "live": "FAIL_CLOSED_INVALID",
+          "unit": "dimensionless_M"
+        },
+        {
+          "archived": "FAIL_CLOSED_INVALID",
+          "control": "missing_coefficient",
+          "live": "FAIL_CLOSED_INVALID",
+          "unit": "dimensionless_M"
+        },
+        {
+          "archived": "REJECT_COUPLED_SDP",
+          "control": "g_3",
+          "live": "REJECT_COUPLED_SDP",
+          "unit": "physical_GeV"
+        },
+        {
+          "archived": "REJECT_COUPLED_SDP",
+          "control": "coupled_wall",
+          "live": "REJECT_COUPLED_SDP",
+          "unit": "physical_GeV"
+        },
+        {
+          "archived": "FAIL_CLOSED_INVALID",
+          "control": "M_eff",
+          "live": "FAIL_CLOSED_INVALID",
+          "unit": "physical_GeV"
+        },
+        {
+          "archived": "FAIL_CLOSED_INVALID",
+          "control": "missing_coefficient",
+          "live": "FAIL_CLOSED_INVALID",
+          "unit": "physical_GeV"
+        }
+      ]
+    },
+    "fields": [
+      {
+        "charges": [
+          "0"
+        ],
+        "copies_x_colour": 1,
+        "field": "S",
+        "hpsi_kind": "scalar",
+        "mass_GeV": 100000000.0,
+        "signed_dof": 1,
+        "spin": "real_scalar"
+      },
+      {
+        "charges": [
+          "1",
+          "0"
+        ],
+        "copies_x_colour": 1,
+        "field": "Phi1",
+        "hpsi_kind": "scalar",
+        "mass_GeV": 200000000.0,
+        "signed_dof": 4,
+        "spin": "complex_scalar"
+      },
+      {
+        "charges": [
+          "-1/3"
+        ],
+        "copies_x_colour": 6,
+        "field": "D",
+        "hpsi_kind": "vl",
+        "mass_GeV": 229408839.4011847,
+        "signed_dof": -24,
+        "spin": "dirac"
+      },
+      {
+        "charges": [
+          "1",
+          "0"
+        ],
+        "copies_x_colour": 1,
+        "field": "Phi2",
+        "hpsi_kind": "scalar",
+        "mass_GeV": 800000000.0,
+        "signed_dof": 4,
+        "spin": "complex_scalar"
+      },
+      {
+        "charges": [
+          "2/3",
+          "-1/3"
+        ],
+        "copies_x_colour": 6,
+        "field": "Q",
+        "hpsi_kind": "vl",
+        "mass_GeV": 2752906072.8142166,
+        "signed_dof": -48,
+        "spin": "dirac"
+      },
+      {
+        "charges": [
+          "0"
+        ],
+        "copies_x_colour": 1,
+        "field": "PQ_radial",
+        "hpsi_kind": "none",
+        "mass_GeV": 85042137320.272,
+        "signed_dof": 1,
+        "spin": "real_scalar"
+      }
+    ],
+    "flavour": {
+      "direct_phi_top_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "phi_top_texture_entries": {
+        "Phi1": 0,
+        "Phi2": 0
+      },
+      "reading": "R4's texture couples Phi1, Phi2 only to qL2-uc2 and lL2-nuc2; a U(1) (Phi +1, qL2 +1, uc2 -2, lL2 +1, nuc2 -2) leaves every texture entry invariant, so the direct Phi-top vertex is exactly zero at every scale of R4's RGE. CKM mixing is outside R4's texture.",
+      "u1_flavour_symmetry_holds": true
+    },
+    "hypotheses": {
+      "boundary_anchor": {
+        "alternatives_1x": {
+          "dimensionless_constant": {
+            "admissible": 36,
+            "min_coupled_margin": 279.97212986930555,
+            "rows": 36
+          },
+          "uniform_MU": {
+            "admissible": 36,
+            "min_coupled_margin": 277.9721298693056,
+            "rows": 36
+          }
+        },
+        "r4_rule": "UV boundary normalised at M_U below SMG, at the rung scale at SMG and MU"
+      },
+      "sub_S_integrates_S": {
+        "M_S_GeV": 100000000.0,
+        "S_share_of_sub_S_c_hpsi_shift": 0.9993493882629554,
+        "finding": "sub_S (5e7 GeV < M_S) integrates out all six heavy fields including S; S supplies the dominant c_hpsi term through H-S mixing; at the S rung itself S is not integrated (strict mass > scale)",
+        "own_rows_with_S_integrated": 8,
+        "r4_rows_with_S_integrated": 8,
+        "scale_GeV": 50000000.0
+      },
+      "two_x_payload_is_twice_one_x": {
+        "finding": "R4's 2x payloads double only the c_R2F2 and c_hpsi threshold shifts; the UV boundary and the other five channels are unchanged, so a 2x payload is not twice the 1x payload",
+        "r4_sub_S_ratio_2x_over_1x": {
+          "beta": 1.0,
+          "c_4psi": 1.0,
+          "c_R2F2": 2.0,
+          "c_hpsi": 2.0,
+          "f_2": 1.0,
+          "g_2": 1.0,
+          "g_3": 1.0
+        },
+        "this_lane_sub_S_ratio_2x_over_1x": {
+          "beta": 1.0,
+          "c_4psi": 1.0,
+          "c_R2F2": 2.0,
+          "c_hpsi": 2.0,
+          "f_2": 1.0,
+          "g_2": 1.0,
+          "g_3": 1.0
+        }
+      }
+    },
+    "inputs_from_r4": {
+      "archived_M_U": 1.6827169055718014e+16,
+      "couplings": {
+        "d12_at_MD": 1e-07,
+        "gauge_g1_g2": {
+          "D": [
+            0.5049849458094894,
+            0.5840475716755297
+          ],
+          "PQ_radial": [
+            0.5310636859653277,
+            0.5810308796211346
+          ],
+          "Phi1": [
+            0.5045114075595281,
+            0.5845581305735841
+          ],
+          "Phi2": [
+            0.5099236860510973,
+            0.5794581411987886
+          ],
+          "Q": [
+            0.5150630790093863,
+            0.5752755824703484
+          ],
+          "S": [
+            0.502195621926729,
+            0.5873104687993985
+          ]
+        },
+        "yQ_at_MQ": 1.4142135623730952e-07,
+        "yt_at_MS": 0.5896022412330331,
+        "yu1_at_MPhi1": [
+          0.0015,
+          0.0
+        ]
+      },
+      "flow_M_U_reproduced": 1.6827169055718014e+16,
+      "note": "running couplings from R4's flow (object under test) at each threshold; masses from the archived central point and parameters.json",
+      "sin_theta_HS": 7.786160056788501e-07
+    },
+    "margins": {
+      "mine_1x_vs_2x_max_margin_diff": 0.0,
+      "mine_min": 277.9721298693056,
+      "mine_sub_S_min": 16016699322092.729,
+      "r4_min": 277.9721298693056,
+      "r4_sub_S_min": 16016699322092.725
+    },
+    "per_spin_coefficients": {
+      "chiral_current_factor": 2.0,
+      "eh_helicity_map_check": {
+        "reading": "c_MHV = 8 (a1 + a2) and c_AP = 8 |a1 - a2| with unit polarisations and |<ij>|^2 = |s_ij|, so the map g_2 = 8 (a1 + a2) (helicity-preserving, positive) and f_2 = 8 (a1 - a2) holds",
+        "rows": [
+          {
+            "a1_only": {
+              "allplus_over_s2t2u2": 8.0,
+              "mhv_over_s2": 8.0
+            },
+            "a2_only": {
+              "allplus_over_s2t2u2": 8.0,
+              "mhv_over_s2": 8.0
+            },
+            "allplus_when_a1_minus_a2_is_zero": 2.55491825014e-16,
+            "c_AP_per_unit_a1_minus_a2": 8.0,
+            "c_MHV_per_unit_a1_plus_a2": 8.0,
+            "mhv_when_a1_plus_a2_is_zero": 4.4408920985e-16,
+            "theta": 0.7
+          },
+          {
+            "a1_only": {
+              "allplus_over_s2t2u2": 8.0,
+              "mhv_over_s2": 8.0
+            },
+            "a2_only": {
+              "allplus_over_s2t2u2": 8.0,
+              "mhv_over_s2": 8.0
+            },
+            "allplus_when_a1_minus_a2_is_zero": 2.50330834558e-16,
+            "c_AP_per_unit_a1_minus_a2": 8.0,
+            "c_MHV_per_unit_a1_plus_a2": 8.0,
+            "mhv_when_a1_plus_a2_is_zero": 2.65788169092e-32,
+            "theta": 1.9
+          }
+        ]
+      },
+      "euler_heisenberg": {
+        "complex_scalar": {
+          "a1": "7/1440",
+          "a2": "1/1440",
+          "f_2": "1/30",
+          "g_2": "2/45"
+        },
+        "dirac": {
+          "a1": "1/90",
+          "a2": "7/360",
+          "f_2": "-1/15",
+          "g_2": "11/45"
+        }
+      },
+      "mixed_channel_moments": {
+        "hgamma": {
+          "complex_scalar": {
+            "J1": 0.00677248677249,
+            "J3": 0.00338624338624
+          },
+          "dirac": {
+            "J1": 0.0321693121693,
+            "J3": 0.0237037037037
+          }
+        },
+        "htop": {
+          "scalar": {
+            "L": 0.00166666666667,
+            "R": 0.00333333333333
+          },
+          "vl": {
+            "L": 0.0025,
+            "R": 0.00291666666667
+          }
+        },
+        "pointwise_ratio_to_r4": {
+          "hgamma_complex_scalar": {
+            "J1": [
+              0.999999999999,
+              1.0
+            ],
+            "J3": [
+              1.0,
+              1.0
+            ]
+          },
+          "hgamma_dirac": {
+            "J1": [
+              1.0,
+              1.0
+            ],
+            "J3": [
+              1.0,
+              1.0
+            ]
+          },
+          "htop_scalar": {
+            "L_over_R4_pl": [
+              0.249999999982,
+              0.250000000017
+            ],
+            "R_over_R4_pr": [
+              0.249999999982,
+              0.250000000017
+            ]
+          },
+          "htop_vl": {
+            "L_over_R4_pl": [
+              0.249999999908,
+              0.250000000047
+            ],
+            "R_over_R4_pr": [
+              0.249999999908,
+              0.250000000047
+            ]
+          }
+        },
+        "quadrature_nodes": 160,
+        "ratios": {
+          "R2F2_dirac_over_scalar": 5.5,
+          "hpsi_scalar_L_over_scalar_sum": 0.333333333333,
+          "hpsi_vl_L_over_scalar_sum": 0.5,
+          "hpsi_vl_R_over_scalar_sum": 0.583333333333
+        },
+        "ratios_rational": {
+          "R2F2_dirac_over_scalar": "11/2",
+          "hpsi_scalar_L_over_scalar_sum": "1/3",
+          "hpsi_vl_L_over_scalar_sum": "1/2",
+          "hpsi_vl_R_over_scalar_sum": "7/12"
+        },
+        "ward_residual_htop": 4.98805163237e-18,
+        "ward_residual_qed": 1.48597420819e-16
+      },
+      "table": {
+        "beta": {
+          "complex_scalar": "-1/720",
+          "dirac": "1/360"
+        },
+        "c_4psi": {
+          "complex_scalar": "1/210",
+          "dirac": "2/35"
+        },
+        "c_R2F2": {
+          "complex_scalar": "1/50400",
+          "dirac": "11/100800"
+        },
+        "c_hpsi": {
+          "heavy_scalar_per_chirality": {
+            "L": "1/9600",
+            "R": "1/4800"
+          },
+          "heavy_vl_per_chirality": {
+            "L": "1/6400",
+            "R": "7/38400"
+          }
+        },
+        "f_2": {
+          "complex_scalar": "1/30",
+          "dirac": "-1/15"
+        },
+        "g_2": {
+          "complex_scalar": "2/45",
+          "dirac": "11/45"
+        },
+        "g_3_per_signed_dof": "1/40320",
+        "provenance": {
+          "beta": "literature: Drummond-Hathrell (Dirac +1/360), Bastianelli-Davila-Schubert (scalar -1/720), alpha/(pi m^2) per N_c Q^2, MTW signature; not rederived here",
+          "c_4psi": "derived: Pi_2 by Feynman parameter and dispersion; factor 2 from the chiral current",
+          "c_R2F2": "convention constant 1/50400 (complex scalar); Dirac/scalar ratio derived from own kernels",
+          "c_hpsi": "convention constant 1/3200 (heavy scalar, both chiralities); per-chirality split and VL/scalar ratios derived from own kernels",
+          "g_2,f_2": "derived: Bernoulli proper-time series; map g_2 = 8(a1+a2), f_2 = 8(a1-a2) checked by amplitudes",
+          "g_3": "literature: n_signed / (8! pi^2 m^2 M_P^2); not rederived here"
+        }
+      },
+      "vacuum_polarisation": {
+        "complex_scalar": {
+          "Pi2_alpha_over_pi": "1/1680",
+          "c_4psi": "1/210"
+        },
+        "dirac": {
+          "Pi2_alpha_over_pi": "1/140",
+          "c_4psi": "2/35"
+        }
+      }
+    },
+    "readings": {
+      "D_amd_controls_native_match": "R4's eight archived control payloads scored live; designed native status from the gate bound structure (g_3 and c_hpsi enter only coupled witnesses)",
+      "D_amd_min_margin_rel_err": "minimum live coupled margin over this lane's 72 payloads against the minimum archived coupled_margin over R4's 72 rows",
+      "D_wilson_max_rel_err": "maximum over the 42 per-field mass terms, the 7 one-x and 7 two-x channel totals and the 9 Wilson keys plus M_s of all 72 payloads",
+      "c_hpsi_convention": "fixed graviton helicity h++, summed over top helicity; S feeds both chiralities, D (two copies, D1 and D2) feeds t_L, Q feeds t_R"
+    },
+    "shifts": {
+      "1x": [
+        {
+          "alpha_EM": 0.008369872149226633,
+          "field": "S",
+          "mass_GeV": 100000000.0,
+          "shifts": {
+            "beta": "0",
+            "c_4psi": "0",
+            "c_R2F2": "0",
+            "c_hpsi": "5.625470466611094858823422504982474802E-103",
+            "f_2": "0",
+            "g_2": "0",
+            "g_3": "4.236950536582178865655826935841575678E-59"
+          },
+          "top_channels_y2": {
+            "L": 1.0537435030068825e-13,
+            "R": 1.0537435030068825e-13
+          }
+        },
+        {
+          "alpha_EM": 0.008399169919180672,
+          "field": "Phi1",
+          "mass_GeV": 200000000.0,
+          "shifts": {
+            "beta": "-9.283120906294159673099274053018861813E-23",
+            "c_4psi": "9.331488800432467671959779457176988117E-41",
+            "c_R2F2": "1.397493018618095541294259924206462822E-94",
+            "c_hpsi": "0",
+            "f_2": "1.469709486068113658333665264505375628E-39",
+            "g_2": "1.959612648090818211111553686007167505E-39",
+            "g_3": "4.236950536582178865655826935841575678E-59"
+          },
+          "top_channels_y2": {
+            "L": 0.0,
+            "R": 0.0
+          }
+        },
+        {
+          "alpha_EM": 0.008405518511240292,
+          "field": "D",
+          "mass_GeV": 229408839.4011847,
+          "shifts": {
+            "beta": "9.414571993444990497263820680384859190E-23",
+            "c_4psi": "4.318934332829720220511309059010200154E-40",
+            "c_R2F2": "2.251481103473245566621153919349707267E-94",
+            "c_hpsi": "3.662377037436959286868348815398956174E-106",
+            "f_2": "-1.259689180408668397649131808877975045E-40",
+            "g_2": "4.618860328165117458046816632552575165E-40",
+            "g_3": "-1.932165574957248931146348727574056256E-58"
+          },
+          "top_channels_y2": {
+            "L": 1.9999999999999997e-14,
+            "R": 0.0
+          }
+        },
+        {
+          "alpha_EM": 0.008476578428751777,
+          "field": "Phi2",
+          "mass_GeV": 800000000.0,
+          "shifts": {
+            "beta": "-5.855422558341913358936781134243047634E-24",
+            "c_4psi": "3.712610669786497837700732043822444245E-43",
+            "c_R2F2": "3.443292497674436022433127921194156111E-98",
+            "c_hpsi": "0",
+            "f_2": "5.847361804913734094378652969020349685E-42",
+            "g_2": "7.796482406551645459171537292027132914E-42",
+            "g_3": "2.648094085363861791034891834900984799E-60"
+          },
+          "top_channels_y2": {
+            "L": 0.0,
+            "R": 0.0
+          }
+        },
+        {
+          "alpha_EM": 0.008552936423426746,
+          "field": "Q",
+          "mass_GeV": 2752906072.8142166,
+          "shifts": {
+            "beta": "3.326280179554332049045751983866982759E-24",
+            "c_4psi": "1.078258997432136338511228816393060767E-43",
+            "c_R2F2": "3.836202899343833666298267545910748954E-100",
+            "c_hpsi": "2.861886205916119002177273646926072008E-112",
+            "f_2": "-1.069273505786868535690301909589785261E-43",
+            "g_2": "3.920669521218517964197773668495879290E-43",
+            "g_3": "-2.683563298551734236667725320484257364E-60"
+          },
+          "top_channels_y2": {
+            "L": 0.0,
+            "R": 4.0000000000000006e-14
+          }
+        },
+        {
+          "alpha_EM": 0.008969833170273335,
+          "field": "PQ_radial",
+          "mass_GeV": 85042137320.272,
+          "shifts": {
+            "beta": "0",
+            "c_4psi": "0",
+            "c_R2F2": "0",
+            "c_hpsi": "0",
+            "f_2": "0",
+            "g_2": "0",
+            "g_3": "5.858481473086415148692268339172303019E-65"
+          },
+          "top_channels_y2": {
+            "L": 0.0,
+            "R": 0.0
+          }
+        }
+      ],
+      "2x": [
+        {
+          "alpha_EM": 0.008369872149226633,
+          "field": "S",
+          "mass_GeV": 100000000.0,
+          "shifts": {
+            "beta": "0",
+            "c_4psi": "0",
+            "c_R2F2": "0",
+            "c_hpsi": "1.125094093322218971764684500996494960E-102",
+            "f_2": "0",
+            "g_2": "0",
+            "g_3": "4.236950536582178865655826935841575678E-59"
+          },
+          "top_channels_y2": {
+            "L": 1.0537435030068825e-13,
+            "R": 1.0537435030068825e-13
+          }
+        },
+        {
+          "alpha_EM": 0.008399169919180672,
+          "field": "Phi1",
+          "mass_GeV": 200000000.0,
+          "shifts": {
+            "beta": "-9.283120906294159673099274053018861813E-23",
+            "c_4psi": "9.331488800432467671959779457176988117E-41",
+            "c_R2F2": "2.794986037236191082588519848412925645E-94",
+            "c_hpsi": "0",
+            "f_2": "1.469709486068113658333665264505375628E-39",
+            "g_2": "1.959612648090818211111553686007167505E-39",
+            "g_3": "4.236950536582178865655826935841575678E-59"
+          },
+          "top_channels_y2": {
+            "L": 0.0,
+            "R": 0.0
+          }
+        },
+        {
+          "alpha_EM": 0.008405518511240292,
+          "field": "D",
+          "mass_GeV": 229408839.4011847,
+          "shifts": {
+            "beta": "9.414571993444990497263820680384859190E-23",
+            "c_4psi": "4.318934332829720220511309059010200154E-40",
+            "c_R2F2": "4.502962206946491133242307838699414534E-94",
+            "c_hpsi": "7.324754074873918573736697630797912348E-106",
+            "f_2": "-1.259689180408668397649131808877975045E-40",
+            "g_2": "4.618860328165117458046816632552575165E-40",
+            "g_3": "-1.932165574957248931146348727574056256E-58"
+          },
+          "top_channels_y2": {
+            "L": 1.9999999999999997e-14,
+            "R": 0.0
+          }
+        },
+        {
+          "alpha_EM": 0.008476578428751777,
+          "field": "Phi2",
+          "mass_GeV": 800000000.0,
+          "shifts": {
+            "beta": "-5.855422558341913358936781134243047634E-24",
+            "c_4psi": "3.712610669786497837700732043822444245E-43",
+            "c_R2F2": "6.886584995348872044866255842388312221E-98",
+            "c_hpsi": "0",
+            "f_2": "5.847361804913734094378652969020349685E-42",
+            "g_2": "7.796482406551645459171537292027132914E-42",
+            "g_3": "2.648094085363861791034891834900984799E-60"
+          },
+          "top_channels_y2": {
+            "L": 0.0,
+            "R": 0.0
+          }
+        },
+        {
+          "alpha_EM": 0.008552936423426746,
+          "field": "Q",
+          "mass_GeV": 2752906072.8142166,
+          "shifts": {
+            "beta": "3.326280179554332049045751983866982759E-24",
+            "c_4psi": "1.078258997432136338511228816393060767E-43",
+            "c_R2F2": "7.672405798687667332596535091821497909E-100",
+            "c_hpsi": "5.723772411832238004354547293852144016E-112",
+            "f_2": "-1.069273505786868535690301909589785261E-43",
+            "g_2": "3.920669521218517964197773668495879290E-43",
+            "g_3": "-2.683563298551734236667725320484257364E-60"
+          },
+          "top_channels_y2": {
+            "L": 0.0,
+            "R": 4.0000000000000006e-14
+          }
+        },
+        {
+          "alpha_EM": 0.008969833170273335,
+          "field": "PQ_radial",
+          "mass_GeV": 85042137320.272,
+          "shifts": {
+            "beta": "0",
+            "c_4psi": "0",
+            "c_R2F2": "0",
+            "c_hpsi": "0",
+            "f_2": "0",
+            "g_2": "0",
+            "g_3": "5.858481473086415148692268339172303019E-65"
+          },
+          "top_channels_y2": {
+            "L": 0.0,
+            "R": 0.0
+          }
+        }
+      ]
+    },
+    "sub_S_rows": [
+      {
+        "baseline": "W49-CINF",
+        "coupled_margin": 16016699322092.729,
+        "unit": "dimensionless_M"
+      },
+      {
+        "baseline": "W49-CINF",
+        "coupled_margin": 16016699322092.729,
+        "unit": "physical_GeV"
+      },
+      {
+        "baseline": "W47-mech_b_r2",
+        "coupled_margin": 16016699322092.729,
+        "unit": "dimensionless_M"
+      },
+      {
+        "baseline": "W47-mech_b_r2",
+        "coupled_margin": 16016699322092.729,
+        "unit": "physical_GeV"
+      }
+    ]
+  },
+  "measurements": {
+    "D_amd_1x_admissible": 36,
+    "D_amd_2x_admissible": 36,
+    "D_amd_R4_payloads_admissible": 72,
+    "D_amd_controls_native_match": 8,
+    "D_amd_min_margin_rel_err": 0.0,
+    "D_amd_subS_min_margin_rel_err": 2.220446049250313e-16,
+    "D_flavor_top_phi_abs_max": 0.0,
+    "D_wilson_max_rel_err": 0.5384615384615385,
+    "I_amd_controls_scored": 8,
+    "I_amd_payloads_scored": 72,
+    "I_wilson_channels": 7,
+    "I_wilson_rungs": 9
+  },
+  "producer": "eft_audit.py",
+  "schema": 1
+}
