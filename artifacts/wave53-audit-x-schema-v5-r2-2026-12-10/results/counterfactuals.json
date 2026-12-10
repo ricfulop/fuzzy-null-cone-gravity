@@ -1,0 +1,1827 @@
+{
+  "documented": {
+    "F0": {
+      "expected": "PARTIAL_R2",
+      "independent_pillars": [],
+      "observed": {
+        "reason": "pillar_H:hardening_criteria_unmet",
+        "verdict": "PARTIAL_R2"
+      },
+      "pins_credited": 7
+    },
+    "F1": {
+      "expected": "PARTIAL_R2",
+      "independent_pillars": [
+        "1"
+      ],
+      "observed": {
+        "reason": "pillar_H:hardening_criteria_unmet",
+        "verdict": "PARTIAL_R2"
+      },
+      "pins_credited": 7
+    },
+    "F123": {
+      "expected": "PARTIAL_R2",
+      "independent_pillars": [
+        "1",
+        "2",
+        "3"
+      ],
+      "observed": {
+        "reason": "pillar_H:hardening_criteria_unmet",
+        "verdict": "PARTIAL_R2"
+      },
+      "pins_credited": 7
+    },
+    "F123_signature_content_only": {
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "independent_pillars": [
+        "1",
+        "2",
+        "3"
+      ],
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "pins_credited": 12
+    },
+    "F2": {
+      "expected": "PARTIAL_R2",
+      "independent_pillars": [
+        "2"
+      ],
+      "observed": {
+        "reason": "pillar_H:hardening_criteria_unmet",
+        "verdict": "PARTIAL_R2"
+      },
+      "pins_credited": 7
+    },
+    "F3": {
+      "expected": "PARTIAL_R2",
+      "independent_pillars": [
+        "3"
+      ],
+      "observed": {
+        "reason": "pillar_H:hardening_criteria_unmet",
+        "verdict": "PARTIAL_R2"
+      },
+      "pins_credited": 7
+    },
+    "archived_control": {
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "independent_pillars": [],
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "pins_credited": 12
+    }
+  },
+  "synthetic": [
+    {
+      "b4_source_mask": 0,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S000",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": 9.999999999999999e-16
+    },
+    {
+      "b4_source_mask": 0,
+      "expected": "OBSTRUCTED",
+      "id": "S001",
+      "observed": {
+        "reason": "pillar_B4a:unified_evr_vs_evx=1.000e-15>=1e-15",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": 1e-15
+    },
+    {
+      "b4_source_mask": 0,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S002",
+      "observed": {
+        "reason": "pillar_B4a.mpmath_dps must be exact int (not bool/float)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4a",
+        "mpmath_dps"
+      ],
+      "value": 60.0
+    },
+    {
+      "b4_source_mask": 0,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S003",
+      "observed": {
+        "reason": "pillar_B4a:unified_max_evr_vs_evx=-1e-300<0 (non-negative norm violated)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": -1e-300
+    },
+    {
+      "b4_source_mask": 0,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S004",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 0.01
+    },
+    {
+      "b4_source_mask": 0,
+      "expected": "OBSTRUCTED",
+      "id": "S005",
+      "observed": {
+        "reason": "pillar_B4b:nonpositive_ablation_signal",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 0
+    },
+    {
+      "b4_source_mask": 0,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S006",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 2
+    },
+    {
+      "b4_source_mask": 0,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S007",
+      "observed": {
+        "reason": "L04: pillar_B4b:min_trace_distance_ablation=2.0000000000000004 outside density-operator trace-norm [0, 2]",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 2.0000000000000004
+    },
+    {
+      "b4_source_mask": 0,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S008",
+      "observed": {
+        "reason": "L05: total_rotated_pairs=511 != configs(4)*rotations(128) != 512",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4b",
+        "total_rotated_pairs"
+      ],
+      "value": 511
+    },
+    {
+      "b4_source_mask": 0,
+      "expected": "OBSTRUCTED",
+      "id": "S009",
+      "observed": {
+        "reason": "pillar_B4b:spread_trace_distance=1.000e-13>=1e-13",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4b",
+        "max_spreads",
+        "trace_distance"
+      ],
+      "value": 1e-13
+    },
+    {
+      "b4_source_mask": 0,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S010",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 1.9999999999999998
+    },
+    {
+      "b4_source_mask": 0,
+      "expected": "OBSTRUCTED",
+      "id": "S011",
+      "observed": {
+        "reason": "pillar_B4c:multi_regge_max_slope=2.0>=2.0",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 2.0
+    },
+    {
+      "b4_source_mask": 0,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S012",
+      "observed": {
+        "reason": "L02: pillar_B4c:multi_regge_max_slope=0<=0 (near-forward graviton grid maximum must be > 0)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 0
+    },
+    {
+      "b4_source_mask": 0,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S013",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4c",
+        "ward_diffeo_max"
+      ],
+      "value": 1e-20
+    },
+    {
+      "b4_source_mask": 0,
+      "expected": "OBSTRUCTED",
+      "id": "S014",
+      "observed": {
+        "reason": "pillar_B4c:ward_diffeo_max=1.0000000000000001e-20>1e-20",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4c",
+        "ward_diffeo_max"
+      ],
+      "value": 1.0000000000000001e-20
+    },
+    {
+      "b4_source_mask": 1,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S015",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": 9.999999999999999e-16
+    },
+    {
+      "b4_source_mask": 1,
+      "expected": "OBSTRUCTED",
+      "id": "S016",
+      "observed": {
+        "reason": "pillar_B4a:unified_evr_vs_evx=1.000e-15>=1e-15",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": 1e-15
+    },
+    {
+      "b4_source_mask": 1,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S017",
+      "observed": {
+        "reason": "pillar_B4a.mpmath_dps must be exact int (not bool/float)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4a",
+        "mpmath_dps"
+      ],
+      "value": 60.0
+    },
+    {
+      "b4_source_mask": 1,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S018",
+      "observed": {
+        "reason": "pillar_B4a:unified_max_evr_vs_evx=-1e-300<0 (non-negative norm violated)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": -1e-300
+    },
+    {
+      "b4_source_mask": 1,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S019",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 0.01
+    },
+    {
+      "b4_source_mask": 1,
+      "expected": "OBSTRUCTED",
+      "id": "S020",
+      "observed": {
+        "reason": "pillar_B4b:nonpositive_ablation_signal",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 0
+    },
+    {
+      "b4_source_mask": 1,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S021",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 2
+    },
+    {
+      "b4_source_mask": 1,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S022",
+      "observed": {
+        "reason": "L04: pillar_B4b:min_trace_distance_ablation=2.0000000000000004 outside density-operator trace-norm [0, 2]",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 2.0000000000000004
+    },
+    {
+      "b4_source_mask": 1,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S023",
+      "observed": {
+        "reason": "L05: total_rotated_pairs=511 != configs(4)*rotations(128) != 512",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4b",
+        "total_rotated_pairs"
+      ],
+      "value": 511
+    },
+    {
+      "b4_source_mask": 1,
+      "expected": "OBSTRUCTED",
+      "id": "S024",
+      "observed": {
+        "reason": "pillar_B4b:spread_trace_distance=1.000e-13>=1e-13",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4b",
+        "max_spreads",
+        "trace_distance"
+      ],
+      "value": 1e-13
+    },
+    {
+      "b4_source_mask": 1,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S025",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 1.9999999999999998
+    },
+    {
+      "b4_source_mask": 1,
+      "expected": "OBSTRUCTED",
+      "id": "S026",
+      "observed": {
+        "reason": "pillar_B4c:multi_regge_max_slope=2.0>=2.0",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 2.0
+    },
+    {
+      "b4_source_mask": 1,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S027",
+      "observed": {
+        "reason": "L02: pillar_B4c:multi_regge_max_slope=0<=0 (near-forward graviton grid maximum must be > 0)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 0
+    },
+    {
+      "b4_source_mask": 1,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S028",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4c",
+        "ward_diffeo_max"
+      ],
+      "value": 1e-20
+    },
+    {
+      "b4_source_mask": 1,
+      "expected": "OBSTRUCTED",
+      "id": "S029",
+      "observed": {
+        "reason": "pillar_B4c:ward_diffeo_max=1.0000000000000001e-20>1e-20",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4c",
+        "ward_diffeo_max"
+      ],
+      "value": 1.0000000000000001e-20
+    },
+    {
+      "b4_source_mask": 2,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S030",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": 9.999999999999999e-16
+    },
+    {
+      "b4_source_mask": 2,
+      "expected": "OBSTRUCTED",
+      "id": "S031",
+      "observed": {
+        "reason": "pillar_B4a:unified_evr_vs_evx=1.000e-15>=1e-15",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": 1e-15
+    },
+    {
+      "b4_source_mask": 2,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S032",
+      "observed": {
+        "reason": "pillar_B4a.mpmath_dps must be exact int (not bool/float)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4a",
+        "mpmath_dps"
+      ],
+      "value": 60.0
+    },
+    {
+      "b4_source_mask": 2,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S033",
+      "observed": {
+        "reason": "pillar_B4a:unified_max_evr_vs_evx=-1e-300<0 (non-negative norm violated)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": -1e-300
+    },
+    {
+      "b4_source_mask": 2,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S034",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 0.01
+    },
+    {
+      "b4_source_mask": 2,
+      "expected": "OBSTRUCTED",
+      "id": "S035",
+      "observed": {
+        "reason": "pillar_B4b:nonpositive_ablation_signal",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 0
+    },
+    {
+      "b4_source_mask": 2,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S036",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 2
+    },
+    {
+      "b4_source_mask": 2,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S037",
+      "observed": {
+        "reason": "L04: pillar_B4b:min_trace_distance_ablation=2.0000000000000004 outside density-operator trace-norm [0, 2]",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 2.0000000000000004
+    },
+    {
+      "b4_source_mask": 2,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S038",
+      "observed": {
+        "reason": "L05: total_rotated_pairs=511 != configs(4)*rotations(128) != 512",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4b",
+        "total_rotated_pairs"
+      ],
+      "value": 511
+    },
+    {
+      "b4_source_mask": 2,
+      "expected": "OBSTRUCTED",
+      "id": "S039",
+      "observed": {
+        "reason": "pillar_B4b:spread_trace_distance=1.000e-13>=1e-13",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4b",
+        "max_spreads",
+        "trace_distance"
+      ],
+      "value": 1e-13
+    },
+    {
+      "b4_source_mask": 2,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S040",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 1.9999999999999998
+    },
+    {
+      "b4_source_mask": 2,
+      "expected": "OBSTRUCTED",
+      "id": "S041",
+      "observed": {
+        "reason": "pillar_B4c:multi_regge_max_slope=2.0>=2.0",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 2.0
+    },
+    {
+      "b4_source_mask": 2,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S042",
+      "observed": {
+        "reason": "L02: pillar_B4c:multi_regge_max_slope=0<=0 (near-forward graviton grid maximum must be > 0)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 0
+    },
+    {
+      "b4_source_mask": 2,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S043",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4c",
+        "ward_diffeo_max"
+      ],
+      "value": 1e-20
+    },
+    {
+      "b4_source_mask": 2,
+      "expected": "OBSTRUCTED",
+      "id": "S044",
+      "observed": {
+        "reason": "pillar_B4c:ward_diffeo_max=1.0000000000000001e-20>1e-20",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4c",
+        "ward_diffeo_max"
+      ],
+      "value": 1.0000000000000001e-20
+    },
+    {
+      "b4_source_mask": 3,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S045",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": 9.999999999999999e-16
+    },
+    {
+      "b4_source_mask": 3,
+      "expected": "OBSTRUCTED",
+      "id": "S046",
+      "observed": {
+        "reason": "pillar_B4a:unified_evr_vs_evx=1.000e-15>=1e-15",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": 1e-15
+    },
+    {
+      "b4_source_mask": 3,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S047",
+      "observed": {
+        "reason": "pillar_B4a.mpmath_dps must be exact int (not bool/float)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4a",
+        "mpmath_dps"
+      ],
+      "value": 60.0
+    },
+    {
+      "b4_source_mask": 3,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S048",
+      "observed": {
+        "reason": "pillar_B4a:unified_max_evr_vs_evx=-1e-300<0 (non-negative norm violated)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": -1e-300
+    },
+    {
+      "b4_source_mask": 3,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S049",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 0.01
+    },
+    {
+      "b4_source_mask": 3,
+      "expected": "OBSTRUCTED",
+      "id": "S050",
+      "observed": {
+        "reason": "pillar_B4b:nonpositive_ablation_signal",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 0
+    },
+    {
+      "b4_source_mask": 3,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S051",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 2
+    },
+    {
+      "b4_source_mask": 3,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S052",
+      "observed": {
+        "reason": "L04: pillar_B4b:min_trace_distance_ablation=2.0000000000000004 outside density-operator trace-norm [0, 2]",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 2.0000000000000004
+    },
+    {
+      "b4_source_mask": 3,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S053",
+      "observed": {
+        "reason": "L05: total_rotated_pairs=511 != configs(4)*rotations(128) != 512",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4b",
+        "total_rotated_pairs"
+      ],
+      "value": 511
+    },
+    {
+      "b4_source_mask": 3,
+      "expected": "OBSTRUCTED",
+      "id": "S054",
+      "observed": {
+        "reason": "pillar_B4b:spread_trace_distance=1.000e-13>=1e-13",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4b",
+        "max_spreads",
+        "trace_distance"
+      ],
+      "value": 1e-13
+    },
+    {
+      "b4_source_mask": 3,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S055",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 1.9999999999999998
+    },
+    {
+      "b4_source_mask": 3,
+      "expected": "OBSTRUCTED",
+      "id": "S056",
+      "observed": {
+        "reason": "pillar_B4c:multi_regge_max_slope=2.0>=2.0",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 2.0
+    },
+    {
+      "b4_source_mask": 3,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S057",
+      "observed": {
+        "reason": "L02: pillar_B4c:multi_regge_max_slope=0<=0 (near-forward graviton grid maximum must be > 0)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 0
+    },
+    {
+      "b4_source_mask": 3,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S058",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4c",
+        "ward_diffeo_max"
+      ],
+      "value": 1e-20
+    },
+    {
+      "b4_source_mask": 3,
+      "expected": "OBSTRUCTED",
+      "id": "S059",
+      "observed": {
+        "reason": "pillar_B4c:ward_diffeo_max=1.0000000000000001e-20>1e-20",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4c",
+        "ward_diffeo_max"
+      ],
+      "value": 1.0000000000000001e-20
+    },
+    {
+      "b4_source_mask": 4,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S060",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": 9.999999999999999e-16
+    },
+    {
+      "b4_source_mask": 4,
+      "expected": "OBSTRUCTED",
+      "id": "S061",
+      "observed": {
+        "reason": "pillar_B4a:unified_evr_vs_evx=1.000e-15>=1e-15",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": 1e-15
+    },
+    {
+      "b4_source_mask": 4,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S062",
+      "observed": {
+        "reason": "pillar_B4a.mpmath_dps must be exact int (not bool/float)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4a",
+        "mpmath_dps"
+      ],
+      "value": 60.0
+    },
+    {
+      "b4_source_mask": 4,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S063",
+      "observed": {
+        "reason": "pillar_B4a:unified_max_evr_vs_evx=-1e-300<0 (non-negative norm violated)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": -1e-300
+    },
+    {
+      "b4_source_mask": 4,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S064",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 0.01
+    },
+    {
+      "b4_source_mask": 4,
+      "expected": "OBSTRUCTED",
+      "id": "S065",
+      "observed": {
+        "reason": "pillar_B4b:nonpositive_ablation_signal",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 0
+    },
+    {
+      "b4_source_mask": 4,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S066",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 2
+    },
+    {
+      "b4_source_mask": 4,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S067",
+      "observed": {
+        "reason": "L04: pillar_B4b:min_trace_distance_ablation=2.0000000000000004 outside density-operator trace-norm [0, 2]",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 2.0000000000000004
+    },
+    {
+      "b4_source_mask": 4,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S068",
+      "observed": {
+        "reason": "L05: total_rotated_pairs=511 != configs(4)*rotations(128) != 512",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4b",
+        "total_rotated_pairs"
+      ],
+      "value": 511
+    },
+    {
+      "b4_source_mask": 4,
+      "expected": "OBSTRUCTED",
+      "id": "S069",
+      "observed": {
+        "reason": "pillar_B4b:spread_trace_distance=1.000e-13>=1e-13",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4b",
+        "max_spreads",
+        "trace_distance"
+      ],
+      "value": 1e-13
+    },
+    {
+      "b4_source_mask": 4,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S070",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 1.9999999999999998
+    },
+    {
+      "b4_source_mask": 4,
+      "expected": "OBSTRUCTED",
+      "id": "S071",
+      "observed": {
+        "reason": "pillar_B4c:multi_regge_max_slope=2.0>=2.0",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 2.0
+    },
+    {
+      "b4_source_mask": 4,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S072",
+      "observed": {
+        "reason": "L02: pillar_B4c:multi_regge_max_slope=0<=0 (near-forward graviton grid maximum must be > 0)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 0
+    },
+    {
+      "b4_source_mask": 4,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S073",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4c",
+        "ward_diffeo_max"
+      ],
+      "value": 1e-20
+    },
+    {
+      "b4_source_mask": 4,
+      "expected": "OBSTRUCTED",
+      "id": "S074",
+      "observed": {
+        "reason": "pillar_B4c:ward_diffeo_max=1.0000000000000001e-20>1e-20",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4c",
+        "ward_diffeo_max"
+      ],
+      "value": 1.0000000000000001e-20
+    },
+    {
+      "b4_source_mask": 5,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S075",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": 9.999999999999999e-16
+    },
+    {
+      "b4_source_mask": 5,
+      "expected": "OBSTRUCTED",
+      "id": "S076",
+      "observed": {
+        "reason": "pillar_B4a:unified_evr_vs_evx=1.000e-15>=1e-15",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": 1e-15
+    },
+    {
+      "b4_source_mask": 5,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S077",
+      "observed": {
+        "reason": "pillar_B4a.mpmath_dps must be exact int (not bool/float)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4a",
+        "mpmath_dps"
+      ],
+      "value": 60.0
+    },
+    {
+      "b4_source_mask": 5,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S078",
+      "observed": {
+        "reason": "pillar_B4a:unified_max_evr_vs_evx=-1e-300<0 (non-negative norm violated)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": -1e-300
+    },
+    {
+      "b4_source_mask": 5,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S079",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 0.01
+    },
+    {
+      "b4_source_mask": 5,
+      "expected": "OBSTRUCTED",
+      "id": "S080",
+      "observed": {
+        "reason": "pillar_B4b:nonpositive_ablation_signal",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 0
+    },
+    {
+      "b4_source_mask": 5,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S081",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 2
+    },
+    {
+      "b4_source_mask": 5,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S082",
+      "observed": {
+        "reason": "L04: pillar_B4b:min_trace_distance_ablation=2.0000000000000004 outside density-operator trace-norm [0, 2]",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 2.0000000000000004
+    },
+    {
+      "b4_source_mask": 5,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S083",
+      "observed": {
+        "reason": "L05: total_rotated_pairs=511 != configs(4)*rotations(128) != 512",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4b",
+        "total_rotated_pairs"
+      ],
+      "value": 511
+    },
+    {
+      "b4_source_mask": 5,
+      "expected": "OBSTRUCTED",
+      "id": "S084",
+      "observed": {
+        "reason": "pillar_B4b:spread_trace_distance=1.000e-13>=1e-13",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4b",
+        "max_spreads",
+        "trace_distance"
+      ],
+      "value": 1e-13
+    },
+    {
+      "b4_source_mask": 5,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S085",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 1.9999999999999998
+    },
+    {
+      "b4_source_mask": 5,
+      "expected": "OBSTRUCTED",
+      "id": "S086",
+      "observed": {
+        "reason": "pillar_B4c:multi_regge_max_slope=2.0>=2.0",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 2.0
+    },
+    {
+      "b4_source_mask": 5,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S087",
+      "observed": {
+        "reason": "L02: pillar_B4c:multi_regge_max_slope=0<=0 (near-forward graviton grid maximum must be > 0)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 0
+    },
+    {
+      "b4_source_mask": 5,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S088",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4c",
+        "ward_diffeo_max"
+      ],
+      "value": 1e-20
+    },
+    {
+      "b4_source_mask": 5,
+      "expected": "OBSTRUCTED",
+      "id": "S089",
+      "observed": {
+        "reason": "pillar_B4c:ward_diffeo_max=1.0000000000000001e-20>1e-20",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4c",
+        "ward_diffeo_max"
+      ],
+      "value": 1.0000000000000001e-20
+    },
+    {
+      "b4_source_mask": 6,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S090",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": 9.999999999999999e-16
+    },
+    {
+      "b4_source_mask": 6,
+      "expected": "OBSTRUCTED",
+      "id": "S091",
+      "observed": {
+        "reason": "pillar_B4a:unified_evr_vs_evx=1.000e-15>=1e-15",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": 1e-15
+    },
+    {
+      "b4_source_mask": 6,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S092",
+      "observed": {
+        "reason": "pillar_B4a.mpmath_dps must be exact int (not bool/float)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4a",
+        "mpmath_dps"
+      ],
+      "value": 60.0
+    },
+    {
+      "b4_source_mask": 6,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S093",
+      "observed": {
+        "reason": "pillar_B4a:unified_max_evr_vs_evx=-1e-300<0 (non-negative norm violated)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": -1e-300
+    },
+    {
+      "b4_source_mask": 6,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S094",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 0.01
+    },
+    {
+      "b4_source_mask": 6,
+      "expected": "OBSTRUCTED",
+      "id": "S095",
+      "observed": {
+        "reason": "pillar_B4b:nonpositive_ablation_signal",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 0
+    },
+    {
+      "b4_source_mask": 6,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S096",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 2
+    },
+    {
+      "b4_source_mask": 6,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S097",
+      "observed": {
+        "reason": "L04: pillar_B4b:min_trace_distance_ablation=2.0000000000000004 outside density-operator trace-norm [0, 2]",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 2.0000000000000004
+    },
+    {
+      "b4_source_mask": 6,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S098",
+      "observed": {
+        "reason": "L05: total_rotated_pairs=511 != configs(4)*rotations(128) != 512",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4b",
+        "total_rotated_pairs"
+      ],
+      "value": 511
+    },
+    {
+      "b4_source_mask": 6,
+      "expected": "OBSTRUCTED",
+      "id": "S099",
+      "observed": {
+        "reason": "pillar_B4b:spread_trace_distance=1.000e-13>=1e-13",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4b",
+        "max_spreads",
+        "trace_distance"
+      ],
+      "value": 1e-13
+    },
+    {
+      "b4_source_mask": 6,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S100",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 1.9999999999999998
+    },
+    {
+      "b4_source_mask": 6,
+      "expected": "OBSTRUCTED",
+      "id": "S101",
+      "observed": {
+        "reason": "pillar_B4c:multi_regge_max_slope=2.0>=2.0",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 2.0
+    },
+    {
+      "b4_source_mask": 6,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S102",
+      "observed": {
+        "reason": "L02: pillar_B4c:multi_regge_max_slope=0<=0 (near-forward graviton grid maximum must be > 0)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 0
+    },
+    {
+      "b4_source_mask": 6,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S103",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4c",
+        "ward_diffeo_max"
+      ],
+      "value": 1e-20
+    },
+    {
+      "b4_source_mask": 6,
+      "expected": "OBSTRUCTED",
+      "id": "S104",
+      "observed": {
+        "reason": "pillar_B4c:ward_diffeo_max=1.0000000000000001e-20>1e-20",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4c",
+        "ward_diffeo_max"
+      ],
+      "value": 1.0000000000000001e-20
+    },
+    {
+      "b4_source_mask": 7,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S105",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": 9.999999999999999e-16
+    },
+    {
+      "b4_source_mask": 7,
+      "expected": "OBSTRUCTED",
+      "id": "S106",
+      "observed": {
+        "reason": "pillar_B4a:unified_evr_vs_evx=1.000e-15>=1e-15",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": 1e-15
+    },
+    {
+      "b4_source_mask": 7,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S107",
+      "observed": {
+        "reason": "pillar_B4a.mpmath_dps must be exact int (not bool/float)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4a",
+        "mpmath_dps"
+      ],
+      "value": 60.0
+    },
+    {
+      "b4_source_mask": 7,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S108",
+      "observed": {
+        "reason": "pillar_B4a:unified_max_evr_vs_evx=-1e-300<0 (non-negative norm violated)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "value": -1e-300
+    },
+    {
+      "b4_source_mask": 7,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S109",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 0.01
+    },
+    {
+      "b4_source_mask": 7,
+      "expected": "OBSTRUCTED",
+      "id": "S110",
+      "observed": {
+        "reason": "pillar_B4b:nonpositive_ablation_signal",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 0
+    },
+    {
+      "b4_source_mask": 7,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S111",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 2
+    },
+    {
+      "b4_source_mask": 7,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S112",
+      "observed": {
+        "reason": "L04: pillar_B4b:min_trace_distance_ablation=2.0000000000000004 outside density-operator trace-norm [0, 2]",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "value": 2.0000000000000004
+    },
+    {
+      "b4_source_mask": 7,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S113",
+      "observed": {
+        "reason": "L05: total_rotated_pairs=511 != configs(4)*rotations(128) != 512",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4b",
+        "total_rotated_pairs"
+      ],
+      "value": 511
+    },
+    {
+      "b4_source_mask": 7,
+      "expected": "OBSTRUCTED",
+      "id": "S114",
+      "observed": {
+        "reason": "pillar_B4b:spread_trace_distance=1.000e-13>=1e-13",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4b",
+        "max_spreads",
+        "trace_distance"
+      ],
+      "value": 1e-13
+    },
+    {
+      "b4_source_mask": 7,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S115",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 1.9999999999999998
+    },
+    {
+      "b4_source_mask": 7,
+      "expected": "OBSTRUCTED",
+      "id": "S116",
+      "observed": {
+        "reason": "pillar_B4c:multi_regge_max_slope=2.0>=2.0",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 2.0
+    },
+    {
+      "b4_source_mask": 7,
+      "expected": "INVALID_FAIL_CLOSED",
+      "id": "S117",
+      "observed": {
+        "reason": "L02: pillar_B4c:multi_regge_max_slope=0<=0 (near-forward graviton grid maximum must be > 0)",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "value": 0
+    },
+    {
+      "b4_source_mask": 7,
+      "expected": "SCHEMA_V5_R2_VERIFIED",
+      "id": "S118",
+      "observed": {
+        "reason": "verified",
+        "verdict": "SCHEMA_V5_R2_VERIFIED"
+      },
+      "path": [
+        "pillar_B4c",
+        "ward_diffeo_max"
+      ],
+      "value": 1e-20
+    },
+    {
+      "b4_source_mask": 7,
+      "expected": "OBSTRUCTED",
+      "id": "S119",
+      "observed": {
+        "reason": "pillar_B4c:ward_diffeo_max=1.0000000000000001e-20>1e-20",
+        "verdict": "OBSTRUCTED"
+      },
+      "path": [
+        "pillar_B4c",
+        "ward_diffeo_max"
+      ],
+      "value": 1.0000000000000001e-20
+    },
+    {
+      "b4_source_mask": 0,
+      "expected": "PARTIAL_R2",
+      "id": "S120",
+      "observed": {
+        "reason": "pillar_B4c:spec_unmet",
+        "verdict": "PARTIAL_R2"
+      },
+      "path": [
+        "pillar_B4c",
+        "multi_regge_rows"
+      ],
+      "value": 23
+    },
+    {
+      "b4_source_mask": 0,
+      "expected": "PARTIAL_R2",
+      "id": "S121",
+      "observed": {
+        "reason": "figures:unmet",
+        "verdict": "PARTIAL_R2"
+      },
+      "path": [
+        "figures",
+        "visually_inspected"
+      ],
+      "value": false
+    },
+    {
+      "b4_source_mask": 0,
+      "expected": "PARTIAL_R2",
+      "id": "S122",
+      "observed": {
+        "reason": "spark_custody:unmet",
+        "verdict": "PARTIAL_R2"
+      },
+      "path": [
+        "spark_custody",
+        "paid_usd"
+      ],
+      "value": 1
+    },
+    {
+      "b4_source_mask": 0,
+      "expected": "PARTIAL_R2",
+      "id": "S123",
+      "observed": {
+        "reason": "pillar_H:hardening_criteria_unmet",
+        "verdict": "PARTIAL_R2"
+      },
+      "path": [
+        "pillar_H",
+        "gigalean_total_declarations"
+      ],
+      "value": 319
+    }
+  ]
+}
