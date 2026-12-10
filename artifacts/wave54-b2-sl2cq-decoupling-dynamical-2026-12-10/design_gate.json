@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "areas": [1024, 16384, 262144, 2097152, 8388608],
+  "shell_depths": [4, 8, 12, 16, 24],
+  "shell_definition": "N consecutive compact types starting at the lowest type",
+  "edge_width": 3,
+  "fixed_interior_types": 1,
+  "profiles": ["sharp", "friedrichs", "tukey", "fejer"],
+  "exchange_words": ["gg", "gf", "ff", "ggg", "ggf", "gff"],
+  "matter_words": ["gg", "gf", "ggg", "ggf", "gff"],
+  "thresholds": {
+    "classical_edge_identity": 1e-9,
+    "terminal_fixed_input": 1e-5,
+    "terminal_resolvent_error": 1e-2,
+    "exact_finite_counterexample": 1e-8,
+    "conditional_matter_slope_tolerance": 0.02
+  },
+  "rules": {
+    "eligible": "Strict complete finite results with a classical identity control and observed terminal recovery in fixed-input commutator, exchange witnesses, and the pinned seed resolvent.",
+    "promote": "Requires a separately checked uniform joint-limit certificate for interior exchange and algebra, an identified principal-series measure, and a microscopic metric-to-stress derivation with exact matter anomaly tests. Finite fits cannot supply certificates.",
+    "partial": "Finite fixed-input recovery can coexist with an exact finite-shell counterexample, incomplete full operator norms, and an unidentified physical coupling.",
+    "obstructed": "An exact obstruction in the requested limit overrides finite recovery. Missing or malformed evidence is an error, and there is no physical inference from it."
+  }
+}
