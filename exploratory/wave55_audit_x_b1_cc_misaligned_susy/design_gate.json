@@ -1,0 +1,53 @@
+{
+  "track": "W55-XB1-CC-MISALIGNED-SUSY",
+  "base": "cf04139566261d6428af2814a7c61aab6569cca3",
+  "lane": "exploratory/wave55_audit_x_b1_cc_misaligned_susy",
+  "mirror": "artifacts/wave55-audit-x-b1-cc-misaligned-susy-2026-12-10",
+  "forbidden": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a2850eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "mandatory": [
+    "target_clone",
+    "tamper_15",
+    "spark_custody",
+    "moments_dps120",
+    "tower_1201_and_modularity",
+    "schwinger_both",
+    "integer_orbit",
+    "two_modular_integrals_and_radius",
+    "klt_and_detuning",
+    "four_ir_jumps",
+    "nine_likelihoods",
+    "hde_extensions_and_sign",
+    "target_lean",
+    "new_lean",
+    "live_pins",
+    "counterfactuals",
+    "figures",
+    "squash_replay"
+  ],
+  "severity": {
+    "refutation": [
+      "physical_integrality \u2014 An exact level disproves integer degeneracies for the explicitly claimed rescaled 4D spectrum. This refutes that physical matching claim even if the formal modular integral survives.",
+      "universal_sign \u2014 An algebraic counterexample to a claimed strict sign lies in the stated model domain, not a changed model.",
+      "viable_counterexample \u2014 An extension clears all relevant W2, early-DE, W4 and DESI gates, and contradicts an explicitly universal obstruction."
+    ],
+    "amendment": [
+      "A scientifically relevant forged witness passes a target acceptance boundary without changing the substantive physical conclusion.",
+      "A contested numerical claim is resolved by a scoped correction, including finite level tail sensitivity or a witness scope correction."
+    ]
+  },
+  "decision": "Use REFUTED for any verified refutation, else AMENDED for any verified amendment, else CONFIRMED only with every mandatory item completed, else INCOMPLETE. Track completeness separately even when a decisive counterexample exists. Results describe finite-regulator and FLRW checks only.",
+  "compute_limits": {
+    "gzip_bytes_lt": 2500000,
+    "workers_max": 3,
+    "blas_threads": 2,
+    "omp_threads": 2,
+    "available_kib_min": 4194304,
+    "rss_bytes_max": 2500000000,
+    "paid_usd": 0
+  }
+}

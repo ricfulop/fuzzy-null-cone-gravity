@@ -1,0 +1,59 @@
+{
+  "completion": {
+    "target_clone": true,
+    "tamper_15": true,
+    "spark_custody": true,
+    "moments_dps120": true,
+    "tower_1201_and_modularity": true,
+    "schwinger_both": true,
+    "integer_orbit": false,
+    "two_modular_integrals_and_radius": true,
+    "klt_and_detuning": true,
+    "four_ir_jumps": false,
+    "nine_likelihoods": false,
+    "hde_extensions_and_sign": true,
+    "target_lean": true,
+    "new_lean": true,
+    "live_pins": true,
+    "counterfactuals": true,
+    "figures": true,
+    "squash_replay": true
+  },
+  "findings": [
+    {
+      "id": "physical_integrality",
+      "grade": "refutation",
+      "evidence": "results/spark_results.json"
+    },
+    {
+      "id": "universal_sign",
+      "grade": "refutation",
+      "evidence": "results/scope.json"
+    },
+    {
+      "id": "tamper_boundaries",
+      "grade": "amendment",
+      "evidence": "results/target_audit.json"
+    },
+    {
+      "id": "finite_tail",
+      "grade": "amendment",
+      "evidence": "results/spark_results_supplement.json"
+    },
+    {
+      "id": "prior_identity",
+      "grade": "amendment",
+      "evidence": "results/spark_results_supplement.json"
+    },
+    {
+      "id": "r5_provenance",
+      "grade": "amendment",
+      "evidence": "results/scope.json"
+    },
+    {
+      "id": "quantifier_count",
+      "grade": "amendment",
+      "evidence": "results/lean_audit.json"
+    }
+  ]
+}
