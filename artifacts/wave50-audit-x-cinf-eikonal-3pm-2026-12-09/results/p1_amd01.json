@@ -1,0 +1,444 @@
+{
+  "acceptance_ok": true,
+  "audit_id": "W50-XCINF-EIKONAL",
+  "bounds_sha_ok": true,
+  "child_commands": [
+    "git clone -q --no-hardlinks <worktree> <scratch>/clone",
+    "git -C <scratch>/clone checkout -q 731667c77a853149b5156509b66de45c74ccb138",
+    "cd <scratch>/clone && nice -n 10 exploratory/wave47_fermionscat_r2_clean_sm48_w261r2/local.sh -I -B <scratch>/child_amd01.py exploratory/wave43_w26_1r2_uv_gate_patch/uv_eft_gate.py exploratory/wave49_cinf_eikonal_3pm_bridge <scratch>/out_score.json <scratch>/spec_score.json   # spec: {\"gate_sha\": \"613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646\", \"jobs\": \"25 jobs: rungs x units x input sets (listed in details.jobs)\", \"keys\": [\"g_2\", \"f_2\", \"g_3\", \"beta\", \"c_R2\", \"c_hpsi\", \"c_R2F2\", \"c_hh\", \"c_4psi\"], \"mass_exponents\": [[2, 2], [2, 2], [4, 0], [2, 0], [0, 0], [6, 2], [6, 2], [2, 2], [2, 2]], \"mp_gev\": 2435360000000000000, \"part\": \"score\"}",
+    "cd <scratch>/clone && nice -n 10 exploratory/wave47_fermionscat_r2_clean_sm48_w261r2/local.sh -I -B <scratch>/child_amd01.py exploratory/wave43_w26_1r2_uv_gate_patch/uv_eft_gate.py exploratory/wave49_cinf_eikonal_3pm_bridge <scratch>/out_w49_eft.json <scratch>/spec_w49_eft.json   # spec: {\"gate_sha\": \"613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646\", \"part\": \"w49_eft\", \"species_gev\": 4.760048420379767e+16}"
+  ],
+  "details": {
+    "acceptance": {
+      "core_checks": {
+        "amendment_id_is_AMD-01": true,
+        "lane_commit_exists": true,
+        "lane_commit_gate_sha_pinned": true,
+        "lane_commit_in_history_of_HEAD": true,
+        "record_bounds_sha_equals_w43_bounds_sha": true,
+        "status_is_ACCEPTED": true
+      },
+      "extra_checks": {
+        "amendment_source_present_at_lane_commit": true,
+        "freeze_commit_ancestor_of_lane_commit": true,
+        "lane_commit_bounds_sha_pinned": true,
+        "lane_commit_in_history_of_audited_merge": true,
+        "record_identical_at_audited_merge": true
+      },
+      "git_commands": [
+        "git cat-file -e ef784e0c2f2ec925f3c2278d28dfe46444963478^{commit}",
+        "git merge-base --is-ancestor ef784e0c2f2ec925f3c2278d28dfe46444963478 HEAD",
+        "git merge-base --is-ancestor ef784e0c2f2ec925f3c2278d28dfe46444963478 731667c77a853149b5156509b66de45c74ccb138",
+        "git show ef784e0c2f2ec925f3c2278d28dfe46444963478:exploratory/wave43_w26_1r2_uv_gate_patch/uv_eft_gate.py | sha256",
+        "git show ef784e0c2f2ec925f3c2278d28dfe46444963478:exploratory/wave43_w26_1r2_uv_gate_patch/results/gate_bounds.json | sha256",
+        "git merge-base --is-ancestor 496f85048193554020f7c21d2d8d6ac7bda0a798 ef784e0c2f2ec925f3c2278d28dfe46444963478",
+        "git cat-file -e ef784e0c2f2ec925f3c2278d28dfe46444963478:exploratory/wave43_w26_1r2_uv_gate_patch/results/amendment_01.json",
+        "git show 731667c77a853149b5156509b66de45c74ccb138:exploratory/wave48_unified_eikonal_horizon_bridge/inputs/amd01_acceptance.json"
+      ],
+      "record": {
+        "accepted_verdict": "PATCH_VERIFIED",
+        "amendment_id": "AMD-01",
+        "amendment_source": "exploratory/wave43_w26_1r2_uv_gate_patch/results/amendment_01.json",
+        "authorization_ref": "msg_4cd4a4cb",
+        "bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+        "frozen_verdict": "PATCH_REFUTED",
+        "lane_commit": "ef784e0c2f2ec925f3c2278d28dfe46444963478",
+        "lane_freeze_commit": "496f85048193554020f7c21d2d8d6ac7bda0a798",
+        "rationale": "All 237/237 X26-1 and X26-1R replay cases plus 40,606 fuzz cases pass with AST-identical math path. Mutant M3_plain_repr is caught by frozen boundary row X4_direct_oversize_units; X26-1R's probe missed M3 only because the new fail-closed wrapper safely intercepted the ValueError. Lane files and manifest remain unmodified.",
+        "status": "ACCEPTED"
+      },
+      "record_fields_omitted": [
+        "accepted_at_utc",
+        "accepted_by"
+      ]
+    },
+    "c_R2": {
+      "c_R2_in_margin_terms": false,
+      "gate_note": "In pure 4D gravity, the Gauss-Bonnet combination R^2 - 4 R_{mn}^2 + R_{mnrs}^2 is topological and does not enter 4-pt pure-graviton scattering; physical dispersive sensitivity enters via dilaton/modulus mixing or mixed curvature-photon operators (c_R2F2).",
+      "margin_term_keys": [
+        "abs_beta",
+        "abs_beta_g3",
+        "abs_c_R2F2",
+        "abs_c_hpsi",
+        "abs_f2",
+        "abs_g3",
+        "beta2",
+        "c_4psi",
+        "c_hh",
+        "g2"
+      ],
+      "not_extractable_on_shell": true,
+      "reason": "in 4D the Gauss-Bonnet combination is topological and R^2, Ric^2 are removable by field redefinition, so no R^2 coefficient appears in on-shell 4-graviton tree amplitudes; the audit's pole-subtracted forward hh_pp amplitude is s + O(s^4), and the gate's margin terms contain no c_R2 (sensitivity probes change no margin)",
+      "sensitivity_at_M_SMG_dimensionless": {
+        "c_R2_minus_1000": {
+          "max_abs_margin_change": 0.0,
+          "status": "ADMISSIBLE"
+        },
+        "c_R2_plus_1": {
+          "max_abs_margin_change": 0.0,
+          "status": "ADMISSIBLE"
+        },
+        "c_hh_raw_extraction": {
+          "max_abs_margin_change": 0.0,
+          "status": "ADMISSIBLE"
+        }
+      }
+    },
+    "extra_rung_audit_species_root": {
+      "mass_gev": 47600392497738893,
+      "note": "details only; the root rebuilt at alpha = 100.5 in p1_rebuild",
+      "scores": {
+        "dimensionless_M": {
+          "min_margin": 108.13330371519281,
+          "status": "ADMISSIBLE",
+          "validation_errors": []
+        },
+        "physical_GeV": {
+          "min_margin": 108.13330371519281,
+          "status": "ADMISSIBLE",
+          "validation_errors": []
+        }
+      }
+    },
+    "hashes": {
+      "bounds_in_child": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+      "bounds_scratch_clone": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+      "bounds_worktree": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+      "gate_in_child": "613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646",
+      "gate_scratch_clone": "613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646",
+      "gate_worktree": "613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646",
+      "pinned_bounds": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+      "pinned_gate": "613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646",
+      "w49_eft_json_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1"
+    },
+    "inputs": {
+      "audit": {
+        "beta": "0",
+        "c_4psi": "1.0",
+        "c_R2": "0",
+        "c_R2F2": "0",
+        "c_hh": "0",
+        "c_hpsi": "0.540878913934009805276464122700579851871219361",
+        "f_2": "0",
+        "g_2": "2.0",
+        "g_3": "0"
+      },
+      "audit_c_hh_abs": 4.917564259228322e-78,
+      "audit_c_hh_raw": "9.80424408720438659864417386768111767717026409e-79",
+      "audit_provenance": {
+        "c_4psi": "s^2 coefficient of the pole-subtracted forward psipsi_pp amplitude, double Cauchy extraction",
+        "c_R2": "0: Gauss-Bonnet is topological in 4D and the R^2, Ric^2 terms are removable by field redefinition, so no R^2 coefficient is visible in on-shell 4-graviton tree amplitudes; the C-infinity amplitude has no helicity-flip structure that would carry one",
+        "c_hh": "s^2 coefficient of the pole-subtracted forward hh_pp amplitude, double Cauchy extraction; set to 0 when |extraction| <= design_gate p1.c_hh_structural_zero_tol",
+        "c_hpsi": "equal to g0_R4, as in the W49 coupling map (crossing-symmetric constant term of the smear)",
+        "f_2, g_3, beta, c_R2F2": "0: the W49 C-infinity amplitudes contain no gg_flip, R^3 or R^2 F^2 columns",
+        "g0_R4": "2 zeta(3) m3 from the audit moment (matches the s^4 Cauchy coefficient)",
+        "g_2": "s^2 coefficient of the pole-subtracted forward gg_pp amplitude, double Cauchy extraction"
+      },
+      "c_hh_structural_zero_tol": 1e-50,
+      "gate_input_recipe": "W49 eft_live.score_rung: 44-digit Decimal, '.35E' strings, physical value = dimensionless/(M^m M_P^g), M_s = M_KK = rung mass, m_IR_over_M = 1/1000000",
+      "w49": {
+        "beta": "0",
+        "c_4psi": "1",
+        "c_R2": "0",
+        "c_R2F2": "0",
+        "c_hh": "0",
+        "c_hpsi": "5.408789139340098052764641227005798518712193606444512419135476E-1",
+        "f_2": "0",
+        "g_2": "2",
+        "g_3": "0"
+      }
+    },
+    "jobs": [
+      "audit|M_SMG|dimensionless_M",
+      "w49|M_SMG|dimensionless_M",
+      "audit|M_SMG|physical_GeV",
+      "w49|M_SMG|physical_GeV",
+      "audit|Lambda_sp_W48|dimensionless_M",
+      "w49|Lambda_sp_W48|dimensionless_M",
+      "audit|Lambda_sp_W48|physical_GeV",
+      "w49|Lambda_sp_W48|physical_GeV",
+      "audit|Lambda_sp_Cinf|dimensionless_M",
+      "w49|Lambda_sp_Cinf|dimensionless_M",
+      "audit|Lambda_sp_Cinf|physical_GeV",
+      "w49|Lambda_sp_Cinf|physical_GeV",
+      "audit|MP_half|dimensionless_M",
+      "w49|MP_half|dimensionless_M",
+      "audit|MP_half|physical_GeV",
+      "w49|MP_half|physical_GeV",
+      "audit|heavy_0p632_MP|dimensionless_M",
+      "w49|heavy_0p632_MP|dimensionless_M",
+      "audit|heavy_0p632_MP|physical_GeV",
+      "w49|heavy_0p632_MP|physical_GeV",
+      "audit|Lambda_sp_audit_root|dimensionless_M",
+      "audit|Lambda_sp_audit_root|physical_GeV",
+      "sens_c_R2_plus_1|M_SMG|dimensionless_M",
+      "sens_c_R2_minus_1000|M_SMG|dimensionless_M",
+      "sens_c_hh_raw_extraction|M_SMG|dimensionless_M"
+    ],
+    "margin_max_rel_definition": "max over admissible rungs and both units of |audit - W49|/|W49| for min_margin, min_single_channel_margin, min_coupled_margin (W49 = committed eft.json) and for every individual bound margin (W49 inputs scored by the same child)",
+    "margin_rel_by_rung_unit": {
+      "Lambda_sp_Cinf|dimensionless_M": 0.0,
+      "Lambda_sp_Cinf|physical_GeV": 0.0,
+      "Lambda_sp_W48|dimensionless_M": 0.0,
+      "Lambda_sp_W48|physical_GeV": 0.0,
+      "M_SMG|dimensionless_M": 0.0,
+      "M_SMG|physical_GeV": 0.0
+    },
+    "w49_replay": {
+      "module_keys_match": true,
+      "module_mass_exponents_match": true,
+      "module_pinned_gate_sha_match": true,
+      "rejected_physical": {
+        "MP_half": {
+          "physical_GeV": {
+            "status": "FAIL_CLOSED_INVALID",
+            "validation_errors": [
+              "weak_coupling_scope_violated:M_eff_ge_0.5_M_P"
+            ]
+          }
+        },
+        "heavy_0p632_MP": {
+          "physical_GeV": {
+            "status": "FAIL_CLOSED_INVALID",
+            "validation_errors": [
+              "weak_coupling_scope_violated:M_eff_ge_0.5_M_P"
+            ]
+          }
+        }
+      },
+      "replay_matches_committed": true,
+      "replicated_values_reproduce_run": true,
+      "run_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1"
+    }
+  },
+  "gate_sha_ok": true,
+  "margin_max_rel": 0.0,
+  "notes": [
+    "The audit couplings agree with W49's beyond the 36 significant digits the gate input carries ('.35E'), so the gate parameter strings are identical at every rung (units.*.audit_and_w49_gate_parameters_identical) and margin_max_rel is exactly 0; the raw audit-vs-W49 coupling differences are in p1_rebuild.json (details.taylor).",
+    "W49 scored the rejected rungs (M_P/2, 0.63246 M_P) in dimensionless_M only; the physical_GeV scores for those rungs come from W49's own score_rung in the child with the inputs eft_live.run builds.",
+    "c_hh enters the audit scoring as 0 by the frozen structural-zero rule; the raw Cauchy value is recorded and a sensitivity probe scores it directly.",
+    "Scope: finite checks of the W49 model inputs against the certified W43 bounds; the IR ratio m_IR/M = 1e-6 is the gate's corridor parameter, not a regulator of either paper."
+  ],
+  "probe": "P1 live AMD-01 scoring",
+  "status_matches": true,
+  "units": {
+    "dimensionless_M": {
+      "Lambda_sp_Cinf": {
+        "audit_and_w49_gate_parameters_identical": true,
+        "audit_failed_bounds": [],
+        "audit_min_coupled_margin": 279.97212986930555,
+        "audit_min_margin": 108.13330371519281,
+        "audit_min_single_channel_margin": 108.13330371519281,
+        "audit_scorer_w49_inputs_status": "ADMISSIBLE",
+        "audit_status": "ADMISSIBLE",
+        "audit_undecided_bounds": [],
+        "audit_validation_errors": [],
+        "mass_gev": 47600484203797672,
+        "rel_diff_min_margins": {
+          "min_coupled_margin": 0.0,
+          "min_margin": 0.0,
+          "min_single_channel_margin": 0.0
+        },
+        "rel_diff_per_bound_max": 0.0,
+        "scorer_reproduces_w49_margins": true,
+        "scorer_reproduces_w49_parameters": true,
+        "status_matches": true,
+        "w49_kind": "admissible_in_w49",
+        "w49_min_coupled_margin": 279.97212986930555,
+        "w49_min_margin": 108.13330371519281,
+        "w49_min_single_channel_margin": 108.13330371519281,
+        "w49_status": "ADMISSIBLE",
+        "w49_status_source": "committed"
+      },
+      "Lambda_sp_W48": {
+        "audit_and_w49_gate_parameters_identical": true,
+        "audit_failed_bounds": [],
+        "audit_min_coupled_margin": 279.97212986930555,
+        "audit_min_margin": 108.13330371519281,
+        "audit_min_single_channel_margin": 108.13330371519281,
+        "audit_scorer_w49_inputs_status": "ADMISSIBLE",
+        "audit_status": "ADMISSIBLE",
+        "audit_undecided_bounds": [],
+        "audit_validation_errors": [],
+        "mass_gev": 47325639727750096,
+        "rel_diff_min_margins": {
+          "min_coupled_margin": 0.0,
+          "min_margin": 0.0,
+          "min_single_channel_margin": 0.0
+        },
+        "rel_diff_per_bound_max": 0.0,
+        "scorer_reproduces_w49_margins": true,
+        "scorer_reproduces_w49_parameters": true,
+        "status_matches": true,
+        "w49_kind": "admissible_in_w49",
+        "w49_min_coupled_margin": 279.97212986930555,
+        "w49_min_margin": 108.13330371519281,
+        "w49_min_single_channel_margin": 108.13330371519281,
+        "w49_status": "ADMISSIBLE",
+        "w49_status_source": "committed"
+      },
+      "MP_half": {
+        "audit_and_w49_gate_parameters_identical": true,
+        "audit_scorer_w49_inputs_status": "FAIL_CLOSED_INVALID",
+        "audit_status": "FAIL_CLOSED_INVALID",
+        "audit_validation_errors": [
+          "weak_coupling_scope_violated:M_eff_ge_0.5_M_P"
+        ],
+        "mass_gev": 1217680000000000000,
+        "status_matches": true,
+        "w49_kind": "rejected_in_w49",
+        "w49_status": "FAIL_CLOSED_INVALID",
+        "w49_status_source": "committed"
+      },
+      "M_SMG": {
+        "audit_and_w49_gate_parameters_identical": true,
+        "audit_failed_bounds": [],
+        "audit_min_coupled_margin": 279.97212986930555,
+        "audit_min_margin": 108.13330371519281,
+        "audit_min_single_channel_margin": 108.13330371519281,
+        "audit_scorer_w49_inputs_status": "ADMISSIBLE",
+        "audit_status": "ADMISSIBLE",
+        "audit_undecided_bounds": [],
+        "audit_validation_errors": [],
+        "mass_gev": 3290000000000000,
+        "rel_diff_min_margins": {
+          "min_coupled_margin": 0.0,
+          "min_margin": 0.0,
+          "min_single_channel_margin": 0.0
+        },
+        "rel_diff_per_bound_max": 0.0,
+        "scorer_reproduces_w49_margins": true,
+        "scorer_reproduces_w49_parameters": true,
+        "status_matches": true,
+        "w49_kind": "admissible_in_w49",
+        "w49_min_coupled_margin": 279.97212986930555,
+        "w49_min_margin": 108.13330371519281,
+        "w49_min_single_channel_margin": 108.13330371519281,
+        "w49_status": "ADMISSIBLE",
+        "w49_status_source": "committed"
+      },
+      "heavy_0p632_MP": {
+        "audit_and_w49_gate_parameters_identical": true,
+        "audit_scorer_w49_inputs_status": "FAIL_CLOSED_INVALID",
+        "audit_status": "FAIL_CLOSED_INVALID",
+        "audit_validation_errors": [
+          "weak_coupling_scope_violated:M_eff_ge_0.5_M_P"
+        ],
+        "mass_gev": 1540256904493532928,
+        "status_matches": true,
+        "w49_kind": "rejected_in_w49",
+        "w49_status": "FAIL_CLOSED_INVALID",
+        "w49_status_source": "committed"
+      }
+    },
+    "physical_GeV": {
+      "Lambda_sp_Cinf": {
+        "audit_and_w49_gate_parameters_identical": true,
+        "audit_failed_bounds": [],
+        "audit_min_coupled_margin": 279.97212986930555,
+        "audit_min_margin": 108.13330371519281,
+        "audit_min_single_channel_margin": 108.13330371519281,
+        "audit_scorer_w49_inputs_status": "ADMISSIBLE",
+        "audit_status": "ADMISSIBLE",
+        "audit_undecided_bounds": [],
+        "audit_validation_errors": [],
+        "mass_gev": 47600484203797672,
+        "rel_diff_min_margins": {
+          "min_coupled_margin": 0.0,
+          "min_margin": 0.0,
+          "min_single_channel_margin": 0.0
+        },
+        "rel_diff_per_bound_max": 0.0,
+        "scorer_reproduces_w49_margins": true,
+        "scorer_reproduces_w49_parameters": true,
+        "status_matches": true,
+        "w49_kind": "admissible_in_w49",
+        "w49_min_coupled_margin": 279.97212986930555,
+        "w49_min_margin": 108.13330371519281,
+        "w49_min_single_channel_margin": 108.13330371519281,
+        "w49_status": "ADMISSIBLE",
+        "w49_status_source": "committed"
+      },
+      "Lambda_sp_W48": {
+        "audit_and_w49_gate_parameters_identical": true,
+        "audit_failed_bounds": [],
+        "audit_min_coupled_margin": 279.97212986930555,
+        "audit_min_margin": 108.13330371519281,
+        "audit_min_single_channel_margin": 108.13330371519281,
+        "audit_scorer_w49_inputs_status": "ADMISSIBLE",
+        "audit_status": "ADMISSIBLE",
+        "audit_undecided_bounds": [],
+        "audit_validation_errors": [],
+        "mass_gev": 47325639727750096,
+        "rel_diff_min_margins": {
+          "min_coupled_margin": 0.0,
+          "min_margin": 0.0,
+          "min_single_channel_margin": 0.0
+        },
+        "rel_diff_per_bound_max": 0.0,
+        "scorer_reproduces_w49_margins": true,
+        "scorer_reproduces_w49_parameters": true,
+        "status_matches": true,
+        "w49_kind": "admissible_in_w49",
+        "w49_min_coupled_margin": 279.97212986930555,
+        "w49_min_margin": 108.13330371519281,
+        "w49_min_single_channel_margin": 108.13330371519281,
+        "w49_status": "ADMISSIBLE",
+        "w49_status_source": "committed"
+      },
+      "MP_half": {
+        "audit_and_w49_gate_parameters_identical": true,
+        "audit_scorer_w49_inputs_status": "FAIL_CLOSED_INVALID",
+        "audit_status": "FAIL_CLOSED_INVALID",
+        "audit_validation_errors": [
+          "weak_coupling_scope_violated:M_eff_ge_0.5_M_P"
+        ],
+        "mass_gev": 1217680000000000000,
+        "status_matches": true,
+        "w49_kind": "rejected_in_w49",
+        "w49_status": "FAIL_CLOSED_INVALID",
+        "w49_status_source": "child_replay_physical_extension"
+      },
+      "M_SMG": {
+        "audit_and_w49_gate_parameters_identical": true,
+        "audit_failed_bounds": [],
+        "audit_min_coupled_margin": 279.97212986930555,
+        "audit_min_margin": 108.13330371519281,
+        "audit_min_single_channel_margin": 108.13330371519281,
+        "audit_scorer_w49_inputs_status": "ADMISSIBLE",
+        "audit_status": "ADMISSIBLE",
+        "audit_undecided_bounds": [],
+        "audit_validation_errors": [],
+        "mass_gev": 3290000000000000,
+        "rel_diff_min_margins": {
+          "min_coupled_margin": 0.0,
+          "min_margin": 0.0,
+          "min_single_channel_margin": 0.0
+        },
+        "rel_diff_per_bound_max": 0.0,
+        "scorer_reproduces_w49_margins": true,
+        "scorer_reproduces_w49_parameters": true,
+        "status_matches": true,
+        "w49_kind": "admissible_in_w49",
+        "w49_min_coupled_margin": 279.97212986930555,
+        "w49_min_margin": 108.13330371519281,
+        "w49_min_single_channel_margin": 108.13330371519281,
+        "w49_status": "ADMISSIBLE",
+        "w49_status_source": "committed"
+      },
+      "heavy_0p632_MP": {
+        "audit_and_w49_gate_parameters_identical": true,
+        "audit_scorer_w49_inputs_status": "FAIL_CLOSED_INVALID",
+        "audit_status": "FAIL_CLOSED_INVALID",
+        "audit_validation_errors": [
+          "weak_coupling_scope_violated:M_eff_ge_0.5_M_P"
+        ],
+        "mass_gev": 1540256904493532928,
+        "status_matches": true,
+        "w49_kind": "rejected_in_w49",
+        "w49_status": "FAIL_CLOSED_INVALID",
+        "w49_status_source": "child_replay_physical_extension"
+      }
+    }
+  }
+}
