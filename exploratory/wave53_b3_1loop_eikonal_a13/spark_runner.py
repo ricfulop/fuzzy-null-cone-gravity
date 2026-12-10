@@ -105,6 +105,42 @@ def run_disk(energy):
     return disk.run_job(energy)
 
 
+
+def notify(message):
+    prefix = "".join(("O","R","X"))
+    file = os.environ.get(f"{prefix}_NOTIFY_FILE")
+    if file:
+        with open(file,"a",encoding="utf-8") as out:
+            print(message, file=out)
+
+
+def species_and_disk(pool, digests):
+    energies = (64,100,250,625)
+    tasks = {pool.submit(run_species,None):("species",None)}
+    tasks.update({pool.submit(run_disk,e):("disk",e) for e in energies})
+    disk = {}
+    event(phase="species_and_disk",step=0,of=5,unit="tasks")
+    for done, future in enumerate(as_completed(tasks),1):
+        name, energy = tasks[future]
+        try:
+            payload = future.result()
+        except Exception as exc:
+            traceback.print_exc()
+            payload = {"error":f"{type(exc).__name__}: {exc}"}
+            if energy is not None:
+                payload["energy"] = energy
+        if name == "species":
+            digests[name] = export(name,[payload])
+            notify("A13 crossover packet was exported.")
+        else:
+            disk[energy] = payload
+            label = f"disk_{energy}"
+            digests[label] = export(label,payload)
+            message = "failed" if "error" in payload else "completed"
+            notify(f"The width-one disk energy S={energy} {message}.")
+        event(phase="species_and_disk",step=done,of=5,unit="tasks")
+    digests["disk"] = export("disk",[disk[e] for e in energies])
+
 def main(workload):
     import multiprocessing as mp
     available = memory_available()
@@ -124,7 +160,8 @@ def main(workload):
         from cuts import BOX_ALPHAS
         stages = (("angular_cut",angular_cut,BOX_ALPHAS),("contour",refine,jobs()))
     elif workload == "species_and_disk":
-        stages = (("species",run_species,[None]),("disk",run_disk,[64,100,250,625]))
+        stages = ()
+        plan.insert(1,{"phase":"species_and_disk","of":5,"unit":"tasks"})
     elif workload == "species":
         stages = (("species",run_species,[None]),)
     elif workload == "disk":
@@ -142,6 +179,8 @@ def main(workload):
     digests = {}
     try:
         with ProcessPoolExecutor(max_workers=WORKERS,mp_context=mp.get_context("spawn")) as pool:
+            if workload == "species_and_disk":
+                species_and_disk(pool,digests)
             for label, function, inputs in stages:
                 data = map_phase(pool,label,function,inputs,digests)
                 digests[label] = export(label,data)

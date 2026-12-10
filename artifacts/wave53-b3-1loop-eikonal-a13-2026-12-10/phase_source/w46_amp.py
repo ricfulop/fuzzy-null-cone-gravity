@@ -108,6 +108,43 @@ def small_eps_coeffs(x: float) -> tuple[float, ...]:
     return tuple(c)
 
 
+def small_eps_coeffs_array(x):
+    """Evaluate the pinned Taylor coefficients without an O(x) recurrence.
+
+    With y=1-x<0, m=floor(-y)+1 and f=-(y+m-1), the negative-argument
+    recurrence is p_n(y+m) + n! sum_{j=0}^{m-1} (f+j)^(-n-1).
+    A digamma difference gives the harmonic case. A Hurwitz-zeta
+    difference gives higher inverse powers. Both statements follow by
+    subtracting the two shifted series and therefore preserve the kernel.
+    """
+    x = np.asarray(x, dtype=float)
+    y = 1-x
+    negative = y < 0
+    left = y[negative]
+    shift = np.floor(-left)+1
+    f = -(left+(shift-1))
+    right_arg = y.copy()
+    right_arg[negative] = left+shift
+    rows = [np.zeros_like(x)]
+    for k in range(1,N_EPS_TERMS+1):
+        n = k-1
+        factorial = math.factorial(n)
+        if k == 1:
+            p_plus = sps.digamma(1+x)
+            p_minus = sps.digamma(right_arg)
+            p_minus[negative] += sps.digamma(f+shift)-sps.digamma(f)
+        else:
+            p_plus = sps.polygamma(n,1+x)
+            p_minus = sps.polygamma(n,right_arg)
+            p_minus[negative] += factorial*(sps.zeta(k,f)-sps.zeta(k,f+shift))
+        row = ((-1)**k*p_plus-p_minus)/math.factorial(k)
+        if k == 1:
+            row -= 2*EULER
+        elif k % 2:
+            row -= 2*ZETA_INT[k]/k
+        rows.append(row)
+    return np.array(rows)
+
 def cospi(x):
     x = np.asarray(x, dtype=float)
     n = np.round(x)
@@ -157,18 +194,15 @@ def vm1_over_xyz(x, ay, az):
         res = np.empty_like(xr)
         if np.any(use_exp):
             xe, ee = xr[use_exp], eps[use_exp]
-            vals = np.empty_like(xe)
-            for xv in np.unique(xe):
-                sel = xe == xv
-                c = small_eps_coeffs(float(xv))
-                e = ee[sel]
-                acc = np.zeros_like(e)
-                for k in range(len(c) - 1, 0, -1):
-                    acc = acc * e + c[k]
-                L = acc * e
-                ratio = np.where(np.abs(L) < 1e-12, 1.0 + 0.5 * L, np.expm1(L) / np.where(L == 0, 1.0, L))
-                vals[sel] = acc * ratio / (xv * (xv - e))
-            res[use_exp] = vals
+            distinct, index = np.unique(xe,return_inverse=True)
+            coefficients = small_eps_coeffs_array(distinct)
+            acc = np.zeros_like(ee)
+            for row in coefficients[::-1]:
+                acc = acc*ee + row[index]
+            log_v = acc*ee
+            ratio = np.where(np.abs(log_v) < 1e-12, 1 + log_v/2,
+                             np.expm1(log_v)/np.where(log_v == 0,1,log_v))
+            res[use_exp] = acc*ratio/(xe*(xe-ee))
         gen = ~use_exp
         if np.any(gen):
             xg, yg, zg = xr[gen], yr[gen], zr[gen]
