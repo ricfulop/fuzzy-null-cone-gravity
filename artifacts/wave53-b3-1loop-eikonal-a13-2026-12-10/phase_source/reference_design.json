@@ -1,0 +1,67 @@
+{
+  "baseline": "9a33928b676bd7ec4837b9d476d052d52b399371",
+  "slim_base_forbidden_ancestor": "1f63a926e7cb3d70c21635b74ee96f8847aefbf9",
+  "quarantined": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945"
+  ],
+  "e1": {
+    "support": [1.0, 2.5],
+    "norm_tol": 1e-13,
+    "endpoint_probe_offset": 0.001,
+    "endpoint_vanishing_tol": 1e-100,
+    "hilbert_rel_tol": 1e-12,
+    "residue_factorial_rel_tol": 1e-50,
+    "taylor_scaled_tol": 1e-50,
+    "weyl_residual_tol": 1e-14,
+    "regge_exponent_max": 1.99,
+    "contact_regge_exponent_max": 0.1,
+    "linear_pw_min_alphas": 150,
+    "linear_pw_alpha_range": [0.0001, 100.5],
+    "linear_pw_max_integer_j": 60,
+    "linear_pw_max_half_two_j": 79,
+    "linear_pw_min_entries": 50000,
+    "species_horizons": ["10.5", "20.5", "40.5", "60.5", "100.5"],
+    "species_truncation_rel_tol": 0.05,
+    "eft_units": ["dimensionless_M", "physical_GeV"],
+    "bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1"
+  },
+  "e2": {
+    "alpha_range": [0.0001, 1000.0],
+    "energy_range_reduced_planck": [0.01, 20.0],
+    "min_points": 25000,
+    "min_near_horizon": 64,
+    "min_ratio_max": 10.0,
+    "min_impact_ratios_per_boundary": 32,
+    "relative_difference_steps": [0.0002, 0.0001],
+    "boundary_first_order_steps": [5e-6, 2.5e-6],
+    "boundary_second_order_step": 0.0001,
+    "boundary_alphas": [1.0, 2.5, 25.0, 32.0],
+    "channels": [
+      "hh_pp", "hh_pm", "gg_pp", "gg_pm", "psipsi_pp", "psipsi_pm",
+      "hg_pp", "hg_pm", "hpsi_32", "hpsi_52", "gpsi_12", "gpsi_32"
+    ],
+    "sub_ceiling_masses_over_mp": [0.0013509296366861573, 0.01943270798886],
+    "heavy_masses_over_mp": [0.1, 0.45, 0.6324555320336759],
+    "phase_gap_scaled_tol": 0.005,
+    "slope_gap_scaled_tol": 0.0001,
+    "slope_halving_ratio_max": 0.65,
+    "contraction_abs_tol": 1e-9,
+    "absorption_scaled_tol": 1e-13,
+    "quadrature_scaled_tol": 0.002,
+    "pm_scaled_tol": 0.0001,
+    "hankel_3pm_identity_rel_tol": 1e-10,
+    "voronoi_regge_overlap_tol": 1e-10,
+    "transplanckian_min_points": 500,
+    "breakdown_two_j": 104,
+    "breakdown_alpha": 32.0
+  },
+  "scope": [
+    "All spectral, partial-wave, and eikonal diagnostics are finite-grid numerical checks for the defined C-infinity Friedrichs-bump UV model and 1PM+2PM+3PM ACV/DHRV eikonal phase.",
+    "The Paper I and Paper II nonlinear regulators remain distinct from one another and from the running scale k; no check here implies full nonperturbative 4D quantum-gravity consistency or dynamical black-hole interior microstates.",
+    "The heavy UV mass rung M = 0.63246 M_P exceeds both the SM48 J=2 species ceiling (~0.0195 M_P) and the live AMD-01 weak-coupling wall (M_P/2); reaching E = 20 M_P within the weak-coupling species regime requires alpha > 1000 at M <= Lambda_sp.",
+    "The 2-loop 3PM gravitational phase incorporates the universal conservative ACV/DHRV term (2 G_N^3 s^2 / b^2) regularized consistently at mu and M; non-universal radiative finite pieces are not claimed.",
+    "Pure-Init Lean 4.36.0 theorems certify exact algebraic, scaling, threshold-vanishing, and contraction-bound identities; they do not certify floating-point quadrature or nonperturbative unitarity."
+  ]
+}
