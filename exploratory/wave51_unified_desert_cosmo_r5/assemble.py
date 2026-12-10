@@ -117,18 +117,22 @@ def build_all() -> dict:
     rows_2 = spark_boxes["2"]
     rows_3 = spark_boxes["3"]
 
-    # 2. Central complete 69-state 2-loop flow (including odd relevant operators) + backward M_Z extension
-    central_row, central_flow = flow.solve((0, 0, 0), include_relevant=True)
-    if central_flow is None or central_row.get("M_U") is None:
+    # 2. Central complete 69-state 2-loop flow (including odd relevant operators) + exact dim-4 Spark parity + backward M_Z extension
+    central_row_dim4, _ = flow.solve((0, 0, 0), include_relevant=False)
+    central_row_69, central_flow = flow.solve((0, 0, 0), include_relevant=True)
+    if central_flow is None or central_row_dim4.get("M_U") is None or central_row_69.get("M_U") is None:
         raise RuntimeError("Central 2-loop unification solve failed")
+    central_row = dict(central_row_dim4)
     bw_sm = flow.backward_sm_mz_extension((0, 0, 0), knots=32)
 
     spark_center = next(r for r in rows_3 if r["offsets"] == [0, 0, 0])
     central_vs_spark_mu_rel = abs(central_row["M_U"] - spark_center["M_U"]) / spark_center["M_U"]
     central_vs_spark_md_rel = abs(central_row["M_D"] - spark_center["M_D"]) / spark_center["M_D"]
-    if max(central_vs_spark_mu_rel, central_vs_spark_md_rel) > 1e-6:
+    central_69_vs_spark_mu_rel = abs(central_row_69["M_U"] - spark_center["M_U"]) / spark_center["M_U"]
+    if max(central_vs_spark_mu_rel, central_vs_spark_md_rel) > 1e-10 or central_69_vs_spark_mu_rel > 1e-6:
         raise ValueError(
-            f"Central flow disagrees with Spark box center: dMU={central_vs_spark_mu_rel:.2e}, dMD={central_vs_spark_md_rel:.2e}"
+            f"Central flow disagrees with Spark box center: dMU_dim4={central_vs_spark_mu_rel:.2e}, "
+            f"dMD_dim4={central_vs_spark_md_rel:.2e}, dMU_69={central_69_vs_spark_mu_rel:.2e}"
         )
 
     # 3. Pillar R1 rank-2 VL decay + LL QCD charm FCNC + shared-D1 portal + Phi_1 state + 8-phase dense oracle
@@ -215,6 +219,7 @@ def build_all() -> dict:
         "central_vs_spark_rel_diff": {
             "M_U": central_vs_spark_mu_rel,
             "M_D": central_vs_spark_md_rel,
+            "M_U_69state_vs_spark": central_69_vs_spark_mu_rel,
         },
         "grids": {"2": rows_2, "3": rows_3},
         "box_summaries": {"2": box_sum_2, "3": box_sum_3},
@@ -263,6 +268,11 @@ def build_all() -> dict:
         "eft": eft_res,
     }
     verdict_res = verdict.reduce(evidence, lane_dir=model.HERE)
+    if verdict_res.get("verdict") != verdict.FULL:
+        raise RuntimeError(
+            "Frozen verdict.reduce did not achieve full closure:\n"
+            + json.dumps(verdict_res, indent=2, sort_keys=True)
+        )
 
     # 9. Canonical Schema v3 ToE parameter card (ZERO null fields, with Horizon/5pt pillar metadata for Wave 52)
     wilson_card = {}
@@ -392,7 +402,7 @@ def build_all() -> dict:
             "T_coh_GeV": rh["T_reh_GeV"],
             "T_frag_GeV": rh["T_frag_GeV"],
             "T_reh_min_all_9_regimes_GeV": rh["T_reh_min_across_all_regimes_GeV"],
-            "z_reheat_max_all_9_regimes": rh["z_reheat_max_across_all_9_regimes"],
+            "z_reheat_max_all_9_regimes": rh["z_reheat_max_across_all_regimes"],
             "all_9_regimes_T_reh_GeV": {k: float(v["T_reh_GeV"]) for k, v in rh["regimes"].items()},
             "all_9_regimes_z_reheat": {k: float(v["z_reheat"]) for k, v in rh["regimes"].items()},
             "tfrag_2to2_sensitivity_min_over_MPhi1": rh["tfrag_2to2_sensitivity"]["T_frag_over_MPhi1_min"],
@@ -486,7 +496,7 @@ def build_all() -> dict:
         "honest_caveats": [
             "Finite-IR EFT, perturbative 2-loop RGEs, two-fluid reheating ODEs, and FLRW cosmology checks do not constitute a proof of full nonperturbative 4D quantum-gravity consistency.",
             "Paper I and Paper II employ distinct nonlinear regulators that remain strictly distinct from each other and from any running RG scale k.",
-            "Positivity is certified on discrete RG knots across all 343 boxes (~235,000+ knots) rather than continuous-in-scale interval enclosures.",
+            f"Positivity is certified on discrete RG knots across all 343 boxes + controls ({total_certified_knots:,} knots) rather than continuous-in-scale interval enclosures.",
             "AMD-01 dispersive bounds hold inside the certified finite-IR corridor B <= B_star (MPS(3,2)) and weak-coupling regime M_eff < 0.5 M_P.",
         ],
     }

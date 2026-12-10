@@ -234,12 +234,12 @@ theorem equalityTotalHubbleFactorSquared (rho : Nat) :
 theorem sinDeltaPhysicalWindowR5 :
     (0 : Nat) < 63552 ∧ (63552 : Nat) ≤ 100000 ∧ (257000 : Nat) > 100000 := by decide
 
--- Monotone Delta N_eff ladder (x 10^4): 1gen(454) < 3gen_dist(888) < 3gen_FD_Tdec(1385) < SM+a(1405) < 1700 < 2800
+-- Monotone Delta N_eff ladder (x 10^4): 1gen(460) < 3gen_dist(1361) < 3gen_FD_Tdec(1385) < SM+a(1388) < 1700 < 2800
 theorem deltaNeffMonotonicityAndBoundsR5 :
-    (454 : Nat) < 888 ∧
-    (888 : Nat) < 1385 ∧
-    (1385 : Nat) < 1405 ∧
-    (1405 : Nat) < 1700 ∧
+    (460 : Nat) < 1361 ∧
+    (1361 : Nat) < 1385 ∧
+    (1385 : Nat) < 1388 ∧
+    (1388 : Nat) < 1700 ∧
     (1700 : Nat) < 2800 := by decide
 
 theorem forbidsMajoranaZ3Lep : (2 * 1 : Nat) % 3 ≠ 0 := by decide

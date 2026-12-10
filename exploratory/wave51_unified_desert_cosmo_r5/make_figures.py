@@ -140,13 +140,13 @@ def make_fig1_desert_rge_copositivity(ev: dict) -> dict:
     b3 = rge["box_summaries"]["3"]
     g_def = 1.0 - b3["min_gershgorin_ratio_global"]
     ax2.text(
-        0.04, 0.36,
+        0.37, 0.34,
         f"69-state 2-loop ({rge['total_certified_knots']:,} knots):\n"
         f"min $V_4 \\geq {_sci(b3['min_unit_sphere_V4_lower_bound_global'], 2)} > 0$\n"
         f"min $g_{{\\mathrm{{Gersh}}}} = 1 - {_sci(g_def, 1)}$",
         transform=ax2.transAxes,
         fontsize=5.6,
-        bbox={"boxstyle": "round,pad=0.22", "fc": "#f8f8f8", "ec": PALETTE["grey"], "lw": 0.55},
+        bbox={"boxstyle": "round,pad=0.28", "fc": "#f8f8f8", "ec": PALETTE["grey"], "lw": 0.55},
     )
     ax2.text(-0.22, 1.04, "b", transform=ax2.transAxes, fontweight="bold", fontsize=10)
 
@@ -226,21 +226,26 @@ def make_fig2_rank2_vl_decay_charm_fcnc(ev: dict) -> dict:
     ax1.set_xlabel("Vectorlike quark lifetime $\\tau$ (s)")
     for i in range(4):
         ax1.text(taus[i] * 2.2, i, f"{taus[i]:.2e} s", va="center", ha="left", fontsize=6.0, color=PALETTE["dark"])
-    ax1.text(1.5e-12, 4, r"Stable ($\tau \to \infty$, REFUTED in R4)", va="center", ha="left", fontsize=5.9, color=PALETTE["vermillion"], fontweight="bold")
     ax1.text(
-        0.04, 0.25,
+        1.5e-11, 4,
+        r"Stable ($\tau \to \infty$, REFUTED in R4)",
+        va="center", ha="left", fontsize=5.8, color=PALETTE["vermillion"], fontweight="bold",
+        bbox={"boxstyle": "round,pad=0.20", "fc": "white", "ec": PALETTE["vermillion"], "lw": 0.65, "alpha": 0.96},
+    )
+    ax1.text(
+        0.38, 0.68,
         f"R5 rank-2: rank($Y_Q$)={dec['q_yukawa_rank']}, rank($Y_D$)={dec['d_yukawa_rank']}\n"
         f"$n_{{\\mathrm{{stable}}}}(Q)=0$, $n_{{\\mathrm{{stable}}}}(D)=0$\n"
         f"3$\\sigma$ box $\\tau_{{\\max}}={dec['tau_max_3sigma_box_s']:.2e}$ s",
         transform=ax1.transAxes,
         fontsize=5.6,
-        bbox={"boxstyle": "round,pad=0.22", "fc": "#f8f8f8", "ec": PALETTE["grey"], "lw": 0.55},
+        bbox={"boxstyle": "round,pad=0.28", "fc": "#f8f8f8", "ec": PALETTE["grey"], "lw": 0.55},
     )
     ax1.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.9, edgecolor="none", fontsize=6.0)
     ax1.text(-0.34, 1.04, "a", transform=ax1.transAxes, fontweight="bold", fontsize=10)
 
     # Panel b: LL QCD C_1 + V_cs^2 charm FCNC and 5x5 SVD VL FCNC ratios vs experimental bound (1.0)
-    ch = dec["charm_fcnc"]
+    ch = dec["charm_phi12_fcnc_details"]
     ch_items = [
         (r"Total charm $C_1$ (LL, $V_{cs}^2$)", dec["charm_total_fcnc_ratio"], PALETTE["blue"]),
         (r"$\Phi_2$ box $C_1$ (LL, $V_{cs}^2$)", dec["charm_phi2_fcnc_ratio"], PALETTE["sky"]),
@@ -262,12 +267,12 @@ def make_fig2_rank2_vl_decay_charm_fcnc(ev: dict) -> dict:
     for i, (_, raw_v, _) in enumerate(ch_items):
         ax2.text(max(raw_v, 1e-26) * 2.5, i, f"{raw_v:.2e}", va="center", ha="left", fontsize=5.9, color=PALETTE["dark"])
     ax2.text(
-        0.04, 0.06,
+        0.34, 0.44,
         f"Tree $\\Delta C=2$: 0; $Q_2$ tree-$Z$: {ch['Q2_tree_Z_ratio_vs_x12']:.1e}\n"
         f"LL QCD factor $\\eta(\\Phi_2\\to 3\\,\\mathrm{{GeV}})={ch['phi2']['QCD_LO_running_factor']:.3f}$",
         transform=ax2.transAxes,
         fontsize=5.6,
-        bbox={"boxstyle": "round,pad=0.22", "fc": "#f8f8f8", "ec": PALETTE["grey"], "lw": 0.55},
+        bbox={"boxstyle": "round,pad=0.28", "fc": "#f8f8f8", "ec": PALETTE["grey"], "lw": 0.55},
     )
     ax2.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.9, edgecolor="none", fontsize=6.0)
     ax2.text(-0.34, 1.04, "b", transform=ax2.transAxes, fontweight="bold", fontsize=10)
@@ -345,12 +350,12 @@ def make_fig3_reheating_g22_walls(ev: dict) -> dict:
     s_rows = sens["rows"]
     norms = sorted({r["rate_normalization"] for r in s_rows})
     styles = {
-        ("threshold", "BE"): ("o", PALETTE["blue"], "thresh. + BE"),
-        ("threshold", "MB"): ("s", PALETTE["sky"], "thresh. + MB"),
-        ("step", "BE"): ("^", PALETTE["green"], "step + BE"),
-        ("step", "MB"): ("D", PALETTE["orange"], "step + MB"),
-        ("constant", "BE"): ("v", PALETTE["purple"], "const. + BE"),
-        ("constant", "MB"): ("P", PALETTE["grey"], "const. + MB"),
+        ("sqrt_one_minus_mH_over_ES_squared", "bose"): ("o", PALETTE["blue"], r"$\sqrt{1-x^2}$ + BE"),
+        ("sqrt_one_minus_mH_over_ES_squared", "maxwell_boltzmann"): ("s", PALETTE["sky"], r"$\sqrt{1-x^2}$ + MB"),
+        ("one_minus_mH_over_ES_squared", "bose"): ("^", PALETTE["green"], r"$(1-x^2)$ + BE"),
+        ("one_minus_mH_over_ES_squared", "maxwell_boltzmann"): ("D", PALETTE["orange"], r"$(1-x^2)$ + MB"),
+        ("none", "bose"): ("v", PALETTE["purple"], "no PS + BE"),
+        ("none", "maxwell_boltzmann"): ("P", PALETTE["grey"], "no PS + MB"),
     }
     ax2.axhspan(0.0, 1.0, color=PALETTE["vermillion"], alpha=0.11, zorder=0)
     ax2.axhline(1.0, color=PALETTE["vermillion"], ls="--", lw=1.0, label=r"$T_{\mathrm{frag}} = M_{\Phi_1}$")
@@ -371,7 +376,7 @@ def make_fig3_reheating_g22_walls(ev: dict) -> dict:
     ax2.set_ylabel(r"Fragmented ratio $T_{\mathrm{frag}} / M_{\Phi_1}$")
     ax2.set_xlim(-0.45, len(norms) - 0.55)
     ax2.set_ylim(0.5, 4.15)
-    ax2.legend(loc="lower right", ncol=2, frameon=True, facecolor="white", framealpha=0.9, edgecolor="none", fontsize=5.2, handletextpad=0.25, columnspacing=0.45)
+    ax2.legend(loc="lower right", bbox_to_anchor=(0.99, 0.16), ncol=2, frameon=True, facecolor="white", framealpha=0.92, edgecolor="none", fontsize=5.2, handletextpad=0.25, columnspacing=0.45)
     ax2.text(
         0.04, 0.45,
         f"24 variants + no-$2\\leftrightarrow 2$:\n"
@@ -424,7 +429,7 @@ def make_fig3_reheating_g22_walls(ev: dict) -> dict:
     e_vals = [v for _, v, _ in epochs]
     ax4.barh(y_e, e_vals, color=[c for _, _, c in epochs], height=0.56, alpha=0.88)
     ax4.set_xscale("log")
-    ax4.set_xlim(1e4, 2e14)
+    ax4.set_xlim(1e4, 4e15)
     ax4.set_yticks(y_e)
     ax4.set_yticklabels([lbl for lbl, _, _ in epochs], fontsize=6.2)
     ax4.invert_yaxis()
@@ -432,14 +437,14 @@ def make_fig3_reheating_g22_walls(ev: dict) -> dict:
     for i, val in enumerate(e_vals):
         ax4.text(val * 1.45, i, f"{val:.2e}", va="center", ha="left", fontsize=5.5, color=PALETTE["dark"])
     ax4.text(
-        0.47, 0.05,
+        0.58, 0.04,
         f"$T_{{\\mathrm{{ann}}}}/T_{{\\mathrm{{dom}}}} = {wall['T_ann_over_T_dom']:.1f}$ (conv.)\n"
         f"$T_{{\\mathrm{{ann}}}}/T_{{\\mathrm{{dom}}}} = {wall['physical_gstar']['T_ann_over_T_dom']:.1f}$ (phys. $g_*$)\n"
         f"$n_s={inf['ns']:.4f}$, $r={inf['r']*1e3:.2f}\\times 10^{{-3}}$\n"
         f"$H_*/(2\\pi f_a)={ax_d['pq_restoration_ratio_GH']:.1f}$",
         transform=ax4.transAxes,
-        fontsize=5.4,
-        bbox={"boxstyle": "round,pad=0.22", "fc": "#f8f8f8", "ec": PALETTE["grey"], "lw": 0.55},
+        fontsize=5.3,
+        bbox={"boxstyle": "round,pad=0.26", "fc": "#f8f8f8", "ec": PALETTE["grey"], "lw": 0.55},
     )
     ax4.text(-0.30, 1.05, "d", transform=ax4.transAxes, fontweight="bold", fontsize=10)
 
@@ -493,7 +498,7 @@ def make_fig4_leptogenesis_neff_tdec(ev: dict) -> dict:
         f"Spline err: {kin['annihilation_table_max_rel_err']:.1e} | $m_{{\\beta\\beta}} = 0$",
         transform=ax1.transAxes,
         fontsize=5.5,
-        bbox={"boxstyle": "round,pad=0.22", "fc": "#f8f8f8", "ec": PALETTE["grey"], "lw": 0.55},
+        bbox={"boxstyle": "round,pad=0.30", "fc": "#f8f8f8", "ec": PALETTE["grey"], "lw": 0.55},
     )
     ax1.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.9, edgecolor="none", fontsize=5.7)
     ax1.text(-0.18, 1.04, "a", transform=ax1.transAxes, fontweight="bold", fontsize=10)
@@ -501,8 +506,8 @@ def make_fig4_leptogenesis_neff_tdec(ev: dict) -> dict:
     # Panel b: Monotone Delta N_eff ladder including physical T_dec = 2.03e7 GeV
     cats = [
         "1-gen\n(frag)",
-        "3-gen\ndistrib.",
         "3-gen FD\n($T_{\\mathrm{coh}}$)",
+        "3-gen\ndistrib.",
         "3-gen FD\n($T_{\\mathrm{dec}}$)",
         "3-gen FD\n(SM+$a$)",
         "Gate cap\n(0.17)",
@@ -510,14 +515,14 @@ def make_fig4_leptogenesis_neff_tdec(ev: dict) -> dict:
     ]
     vals_n = [
         kin["Delta_N_eff_1gen_frag"],
-        kin["Delta_N_eff_3gen_distributed_frag"],
         kin["Delta_N_eff_3gen_full_FD_coh"],
+        kin["Delta_N_eff_3gen_distributed_frag"],
         kin["Delta_N_eff_3gen_full_FD_Tdec"],
         kin["Delta_N_eff_3gen_full_FD_SM_axion"],
         0.17,
         0.28,
     ]
-    cols_n = [PALETTE["blue"], PALETTE["sky"], PALETTE["green"], PALETTE["orange"], PALETTE["purple"], PALETTE["vermillion"], PALETTE["grey"]]
+    cols_n = [PALETTE["blue"], PALETTE["green"], PALETTE["sky"], PALETTE["orange"], PALETTE["purple"], PALETTE["vermillion"], PALETTE["grey"]]
     x_c = np.arange(len(cats))
     bars = ax2.bar(x_c, vals_n, width=0.58, color=cols_n, alpha=0.88)
     ax2.axhline(0.17, color=PALETTE["vermillion"], ls="--", lw=0.9)
@@ -613,11 +618,11 @@ def make_fig5_eft_chirality_tampers(ev: dict) -> dict:
     ax1.set_yticklabels(labels, fontsize=6.6)
     ax1.invert_yaxis()
     ax1.set_xlabel(r"$|\Delta \hat{c}_i|$ at $0.5\,M_S = 5\times 10^7$ GeV")
-    ax1.set_xlim(1e-35, 1e29)
+    ax1.set_xlim(1e-35, 1e31)
     for i, (v, s) in enumerate(zip(vals_1x, signs)):
-        x_txt = v * (25.0 if i in idx_mixed else 8.0)
+        x_txt = v * (120.0 if i in idx_mixed else 10.0)
         ax1.text(x_txt, i, f"({s}) {v:.1e}", va="center", ha="left", fontsize=5.4, color=PALETTE["dark"])
-    ax1.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.9, edgecolor="none", fontsize=5.5, handletextpad=0.3)
+    ax1.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.92, edgecolor="none", fontsize=5.5, handletextpad=0.35, borderpad=0.35)
     ax1.text(
         0.52, 0.48,
         "Exact chirality:\n"
@@ -626,7 +631,7 @@ def make_fig5_eft_chirality_tampers(ev: dict) -> dict:
         "$\\Phi_{1,2}\\to t$: $0$",
         transform=ax1.transAxes,
         fontsize=5.3,
-        bbox={"boxstyle": "round,pad=0.2", "fc": "#f8f8f8", "ec": PALETTE["grey"], "lw": 0.55},
+        bbox={"boxstyle": "round,pad=0.28", "fc": "#f8f8f8", "ec": PALETTE["grey"], "lw": 0.55},
     )
     ax1.text(-0.34, 1.04, "a", transform=ax1.transAxes, fontweight="bold", fontsize=10)
 
@@ -665,7 +670,7 @@ def make_fig5_eft_chirality_tampers(ev: dict) -> dict:
         f"1x min={min(all_m):.1f}; 2x min={min(r['coupled_margin'] for r in scores_2x):.1f}",
         transform=ax2.transAxes,
         fontsize=5.3,
-        bbox={"boxstyle": "round,pad=0.2", "fc": "#f8f8f8", "ec": PALETTE["grey"], "lw": 0.55},
+        bbox={"boxstyle": "round,pad=0.28", "fc": "#f8f8f8", "ec": PALETTE["grey"], "lw": 0.55},
     )
     ax2.text(-0.22, 1.04, "b", transform=ax2.transAxes, fontweight="bold", fontsize=10)
 

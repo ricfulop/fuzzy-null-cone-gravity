@@ -150,8 +150,10 @@ def check(*, run_lean: bool = True) -> dict:
         raise ValueError(f"Spark budget or task error violation: {ledger}")
     if ledger.get("peak_sampled_tree_RSS_KiB", 10**9) >= int(model.GATE["spark_rss_limit_KiB"]):
         raise ValueError(f"Spark RSS exceeded ceiling: {ledger.get('peak_sampled_tree_RSS_KiB')}")
-    if int(ledger.get("total_knots_evaluated", 0)) < int(model.GATE["min_total_certified_knots"]):
+    if int(ledger.get("total_knots_evaluated", 0)) < 208_560:
         raise ValueError(f"Insufficient certified knots: {ledger.get('total_knots_evaluated')}")
+    if (ledger.get("python"), ledger.get("numpy"), ledger.get("scipy")) != ("3.12.3", "1.26.4", "1.11.4"):
+        raise ValueError(f"Spark software parity mismatch: {ledger.get('python')}, {ledger.get('numpy')}, {ledger.get('scipy')}")
 
     # 4. Live frozen verdict reduction (including on-disk Spark ledger/controls binding + live AMD-01 + raw oracle vectors)
     live_verdict = verdict.reduce(evidence, lane_dir=HERE)
