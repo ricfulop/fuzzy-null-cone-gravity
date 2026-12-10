@@ -1,0 +1,192 @@
+{
+  "axioms": [],
+  "external_imports": 0,
+  "mutations": {
+    "b1_barrow_wa_negative_and_desy5_zero_pass": {
+      "mutation": "ltInt 12831 0",
+      "original": "ltInt (-12831) 0",
+      "rejected": true
+    },
+    "b1_rescaled_half_level_nonintegral_mod7": {
+      "mutation": "modNeZeroNat 132097 7",
+      "original": "modNeZeroNat 132096 7",
+      "rejected": true
+    },
+    "b2_inv1_matter_slab_480_dims": {
+      "mutation": "mulEqNat 48 10 479",
+      "original": "mulEqNat 48 10 480",
+      "rejected": true
+    },
+    "b3_disk_secants_bounded_in_open_0_2": {
+      "mutation": "openIntervalInt 20000 0 20000",
+      "original": "openIntervalInt 18262 0 20000",
+      "rejected": true
+    },
+    "b3_eight_anchors_within_1p68e14": {
+      "mutation": "ltNat 168000000000001 168000000000000",
+      "original": "ltNat 167935651183060 168000000000000",
+      "rejected": true
+    },
+    "b4_192_dressed_regge_max_strictly_below_2": {
+      "mutation": "openIntervalNat 2000000000000000 2000000000000000",
+      "original": "openIntervalNat 1999090204933584 2000000000000000",
+      "rejected": true
+    },
+    "b4_blas_max_abs_full_precision_le_1p15e23": {
+      "mutation": "leNat 11500000000000001 11500000000000000",
+      "original": "leNat 11431894559424265 11500000000000000",
+      "rejected": true
+    },
+    "b4_blas_rel_mp60_full_precision_le_3p81e16": {
+      "mutation": "leNat 38100000000000001 38100000000000000",
+      "original": "leNat 38044853542151907 38100000000000000",
+      "rejected": true
+    },
+    "b4_eight_kinematic_configs_512_rotations": {
+      "mutation": "mulEqNat 4 128 511",
+      "original": "mulEqNat 4 128 512",
+      "rejected": true
+    },
+    "b4_page_spread_below_7p42e14": {
+      "mutation": "ltNat 7420000000000001 7420000000000000",
+      "original": "ltNat 7416289804496046 7420000000000000",
+      "rejected": true
+    },
+    "b4_six_external_legs_not_eight_legs": {
+      "mutation": "neNat 6 6",
+      "original": "neNat 6 8",
+      "rejected": true
+    },
+    "b5_gaunt_l2_quartic_projection_defect_36_over_1225": {
+      "mutation": "addEqNat 69 36 104",
+      "original": "addEqNat 69 36 105",
+      "rejected": true
+    },
+    "rollup_20_merged_prs_103_to_122": {
+      "mutation": "addEqNat 102 20 121",
+      "original": "addEqNat 102 20 122",
+      "rejected": true
+    },
+    "rollup_gigalean_12_pins_7_exact_5_advanced": {
+      "mutation": "addEqNat 7 5 11",
+      "original": "addEqNat 7 5 12",
+      "rejected": true
+    },
+    "rollup_gigalean_320_declarations_exact": {
+      "mutation": "addEqNat 265 55 319",
+      "original": "addEqNat 265 55 320",
+      "rejected": true
+    },
+    "rollup_gigalean_9_pr103_plus_3_entropy_pins": {
+      "mutation": "addEqNat 9 3 13",
+      "original": "addEqNat 9 3 12",
+      "rejected": true
+    },
+    "rollup_lean_census_reconciled_chain": {
+      "mutation": "censusChainOK 8792 509 9301 0 24 9325 18 9343 36 9360",
+      "original": "censusChainOK 8792 509 9301 0 24 9325 18 9343 36 9361",
+      "rejected": true
+    },
+    "rollup_lean_final_verified_source_census_9361": {
+      "mutation": "addEqNat 9325 36 9360",
+      "original": "addEqNat 9325 36 9361",
+      "rejected": true
+    },
+    "rollup_lean_historical_unmerged_delta_18": {
+      "mutation": "addEqNat 9325 18 9325",
+      "original": "addEqNat 9325 18 9343",
+      "rejected": true
+    },
+    "rollup_lean_pr103_to_pr120_delta_509": {
+      "mutation": "addEqNat 8792 509 9319",
+      "original": "addEqNat 8792 509 9301",
+      "rejected": true
+    },
+    "rollup_lean_pr120_to_pr122_delta_24": {
+      "mutation": "add3EqNat 9301 0 24 9343",
+      "original": "add3EqNat 9301 0 24 9325",
+      "rejected": true
+    },
+    "rollup_phase2_40_datasets_6_figures_5_staged_papers": {
+      "mutation": "add3EqNat 40 6 5 50",
+      "original": "add3EqNat 40 6 5 51",
+      "rejected": true
+    },
+    "v4_fortress_progression_v1_lt_v2": {
+      "mutation": "ltNat 71 53",
+      "original": "ltNat 53 71",
+      "rejected": true
+    },
+    "v4_fortress_progression_v2_lt_v3": {
+      "mutation": "ltNat 108 71",
+      "original": "ltNat 71 108",
+      "rejected": true
+    },
+    "v4_fortress_progression_v3_lt_v4": {
+      "mutation": "ltNat 137 108",
+      "original": "ltNat 108 137",
+      "rejected": true
+    },
+    "v4_fortress_total_137_sum": {
+      "mutation": "add7EqNat 36 18 10 5 1 38 29 136",
+      "original": "add7EqNat 36 18 10 5 1 38 29 137",
+      "rejected": true
+    },
+    "v4_l7_05_exact_decimal_rejects_negative_underflow": {
+      "mutation": "nonnegRejectsNegInt 0 0 1",
+      "original": "nonnegRejectsNegInt 0 (-1) 1",
+      "rejected": true
+    },
+    "v4_l7_14_canonical_lean_pin_registry_count": {
+      "mutation": "eqNat 5 4",
+      "original": "eqNat 5 5",
+      "rejected": true
+    },
+    "v4_l7_18_exact_decimal_regge_strictly_below_2": {
+      "mutation": "openIntervalNat 20000000000000000 20000000000000000",
+      "original": "openIntervalNat 19999999999999999 20000000000000000",
+      "rejected": true
+    },
+    "v4_l7_19_20_regge_ceiling_obstructs_at_and_above_2": {
+      "mutation": "leNat 20000000000000001 20000000000000000",
+      "original": "leNat 20000000000000000 20000000000000001",
+      "rejected": true
+    },
+    "v4_l7_29_two_pr_families_and_three_spellings": {
+      "mutation": "addEqNat 2 3 4",
+      "original": "addEqNat 2 3 5",
+      "rejected": true
+    },
+    "v4_l7_four_wrong_acceptances_closed": {
+      "mutation": "allTrue4 1 1 1 0",
+      "original": "allTrue4 1 1 1 1",
+      "rejected": true
+    },
+    "v4_l7_six_defects_closed_zero_remaining": {
+      "mutation": "allTrue6 1 1 1 1 1 0",
+      "original": "allTrue6 1 1 1 1 1 1",
+      "rejected": true
+    },
+    "v4_legacy_108_plus_l7_29_equals_137": {
+      "mutation": "addEqNat 108 29 136",
+      "original": "addEqNat 108 29 137",
+      "rejected": true
+    },
+    "v4_legacy_matrix_108_sum": {
+      "mutation": "add6EqNat 36 18 10 5 1 38 107",
+      "original": "add6EqNat 36 18 10 5 1 38 108",
+      "rejected": true
+    },
+    "v4_zero_paid_spend_zero_vbm_writes_two_figures": {
+      "mutation": "add3EqNat 0 0 2 3",
+      "original": "add3EqNat 0 0 2 2",
+      "rejected": true
+    }
+  },
+  "semantic_mutations_killed": 36,
+  "sorry": 0,
+  "source_sha256": "332bae73973d506e1a13bd36e2da0dc35613a8819b702393c77654e9038b2358",
+  "theorems": 36,
+  "version": "4.36.0",
+  "warnings": 0
+}

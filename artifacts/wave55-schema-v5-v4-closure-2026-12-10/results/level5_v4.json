@@ -1,0 +1,245 @@
+{
+  "rejected": 18,
+  "rows": [
+    {
+      "detail": [
+        "L7-05/L01: pillar_B4c:ward_diffeo_max=-1<0 (non-negative norm violated); L7-29/L6-33: record.pillar_B4c vs pinned pr107.ward_diffeo_max: exact-int mismatch (int:-1 != Decimal:Decimal('0.0'))"
+      ],
+      "entry": "record",
+      "id": "L01",
+      "path": [
+        "pillar_B4c",
+        "ward_diffeo_max"
+      ],
+      "v4_rejected": true,
+      "v4_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "L02: pillar_B4c:multi_regge_max_slope=-1<=0 (near-forward graviton grid maximum must be > 0); L7-29/L6-33: record.pillar_B4c vs pinned pr107.multi_regge_max_slope: exact-int mismatch (int:-1 != Decimal:Decimal('1.9990902049335826'))"
+      ],
+      "entry": "record",
+      "id": "L02",
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "v4_rejected": true,
+      "v4_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "L7-29/L6-31: record.pillar_B4a vs pinned pr107.unified_max_evr_vs_evx: exact decimal mismatch (Decimal('0.0001') != Decimal('1.0662875083691372E-23'))"
+      ],
+      "entry": "record",
+      "id": "L03",
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "v4_rejected": true,
+      "v4_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "L04: pillar_B4b:min_trace_distance_ablation=3 outside density-operator trace-norm [0, 2]; L7-29/L6-32: record.pillar_B4b vs pinned pr107.min_trace_distance_ablation: exact-int mismatch (int:3 != Decimal:Decimal('0.1975656868621653'))"
+      ],
+      "entry": "record",
+      "id": "L04",
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "v4_rejected": true,
+      "v4_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "L05: nonpositive B4b sample counts; L7-29/L6-32: record.pillar_B4b vs pinned pr107.total_rotated_pairs: exact-int mismatch (int:0 != int:512)"
+      ],
+      "entry": "record",
+      "id": "L05",
+      "path": [
+        "pillar_B4b",
+        "total_rotated_pairs"
+      ],
+      "v4_rejected": true,
+      "v4_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "L06: spark_custody.runId invalid or nil UUID: '000000000000000000000000000000000000'; L7-29: b4_custody.spark_run_id (7b77a0e2-32e4-4f39-bfa5-1729f7c9870c) / spark_custody.runId (000000000000000000000000000000000000) mismatch pinned pr107 (7b77a0e2-32e4-4f39-bfa5-1729f7c9870c)"
+      ],
+      "entry": "record",
+      "id": "L06",
+      "path": [
+        "spark_custody",
+        "runId"
+      ],
+      "v4_rejected": true,
+      "v4_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "L07: lean.source_sha256 invalid or degenerate 64-hex digest: '0000000000000000000000000000000000000000000000000000000000000000'"
+      ],
+      "entry": "lean_audit",
+      "id": "L07",
+      "path": [
+        "source_sha256"
+      ],
+      "v4_rejected": true,
+      "v4_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "L08: Lean mutations ledger empty"
+      ],
+      "entry": "lean_audit",
+      "id": "L08",
+      "path": [
+        "mutations"
+      ],
+      "v4_rejected": true,
+      "v4_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "L09: figure_data mrk_max_slope=2.1 out of (0, 2.0)"
+      ],
+      "entry": "figure_data",
+      "id": "L09",
+      "path": [
+        "04_b4c_6pt_klt_multiregge",
+        "mrk_max_slope"
+      ],
+      "v4_rejected": true,
+      "v4_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "ValueError: L10: gigalean declaration_count mismatch for Physlib/Particles/StandardModel/Representations.lean: field=0, len=4, pinned=4"
+      ],
+      "entry": "pin",
+      "id": "L10",
+      "path": [
+        "records",
+        0,
+        "declaration_count"
+      ],
+      "v4_rejected": true,
+      "v4_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "ValueError: L11: disallowed gigalean role 'unassigned' for Physlib/Particles/StandardModel/Representations.lean"
+      ],
+      "entry": "pin",
+      "id": "L11",
+      "path": [
+        "records",
+        0,
+        "role"
+      ],
+      "v4_rejected": true,
+      "v4_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "ValueError: gigalean.records[0] unexpected keys: ['head_sha']"
+      ],
+      "entry": "pin",
+      "id": "L12",
+      "path": [
+        "records",
+        0,
+        "head_sha"
+      ],
+      "v4_rejected": true,
+      "v4_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "L7-29/L6-33: record.pillar_B4c vs pinned pr107.ward_u1_max: exact-int mismatch (int:1 != Decimal:Decimal('0.0'))"
+      ],
+      "entry": "record",
+      "id": "L13",
+      "path": [
+        "pillar_B4c",
+        "ward_u1_max"
+      ],
+      "v4_rejected": true,
+      "v4_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "G09/L14: Lean axioms non-empty: ['auditHypothesis']"
+      ],
+      "entry": "lean_audit",
+      "id": "L14",
+      "path": [
+        "axioms"
+      ],
+      "v4_rejected": true,
+      "v4_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "ValueError: signature_sha256[0] in Physlib/Particles/StandardModel/Representations.lean invalid or degenerate 64-hex digest: '0000000000000000000000000000000000000000000000000000000000000000'"
+      ],
+      "entry": "pin",
+      "id": "L15",
+      "path": [
+        "records",
+        0,
+        "declarations",
+        0,
+        "signature_sha256"
+      ],
+      "v4_rejected": true,
+      "v4_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "L16: regge_primary_max out of (0, 2)"
+      ],
+      "entry": "figure_data",
+      "id": "L16",
+      "path": [
+        "pr103_anchors",
+        "regge_primary_max"
+      ],
+      "v4_rejected": true,
+      "v4_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "G06: provenance commit 103 invalid or degenerate 40-hex digest: '0000000000000000000000000000000000000000'"
+      ],
+      "entry": "card",
+      "id": "L17",
+      "path": [
+        "provenance",
+        "103",
+        "commit"
+      ],
+      "v4_rejected": true,
+      "v4_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "L7-29/L6-31: record.pillar_B4a vs pinned pr107.unified_max_evr_vs_evd: exact decimal mismatch (Decimal('0.0001') != Decimal('1.1431894559424265E-23'))"
+      ],
+      "entry": "record",
+      "id": "L18",
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evd"
+      ],
+      "v4_rejected": true,
+      "v4_verdict": "INVALID_FAIL_CLOSED"
+    }
+  ],
+  "survived": 0,
+  "total": 18
+}
