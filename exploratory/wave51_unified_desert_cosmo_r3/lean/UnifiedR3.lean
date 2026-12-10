@@ -92,7 +92,7 @@ theorem r2VacuumWidthIsThermallyBlocked : (2 : Nat) * 40114785971 > 10000000 := 
 theorem r3TrehIsThermallyBlockedForOnShell1to2 : (2 : Nat) * 646188967467 > 10000000 := by decide
 
 theorem msThreeSigmaHiggsStabilityCeiling :
-    (10000000 : Nat) < 331610000 ∧ (331610000 : Nat) < 500000000 := by decide
+    (10000000 : Nat) < 331005233 ∧ (331005233 : Nat) < 500000000 := by decide
 
 -- 3. Single canonical CP phase bounds, massive g*_s, and 1- vs 3-gen Delta N_eff
 theorem singlePhasePlanckConsistency (target etaEq etaEm sigma : Nat)

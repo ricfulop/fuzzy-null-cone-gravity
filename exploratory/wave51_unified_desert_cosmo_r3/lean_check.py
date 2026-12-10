@@ -42,8 +42,8 @@ MUTATIONS = {
         "(2 : Nat) * 646188967467 < 10000000",
     ),
     "msThreeSigmaHiggsStabilityCeiling": (
-        "(331610000 : Nat) < 500000000",
-        "(331610000 : Nat) > 500000000",
+        "(331005233 : Nat) < 500000000",
+        "(331005233 : Nat) > 500000000",
     ),
     "singlePhasePlanckConsistency": (
         "etaEq ≤ etaEm + 2 * sigma ∧ etaEm ≤ etaEq + 2 * sigma",

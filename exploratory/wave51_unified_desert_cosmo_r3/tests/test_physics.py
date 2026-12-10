@@ -90,7 +90,9 @@ def test_five_field_copositivity_rejects_audit_counterexample_and_bounds_exact_V
     x[tr.IX["lHP12_3r"]] = 1.0e-5
     x[tr.IX["lSP12_r"]] = -1.0e-8
 
-    diag5, portals10, cert = cop.certify_active_state(x, (True, True, True, True, True))
+    cert = cop.certify_active_state(x, (True, 2, 2, True, True, True))
+    diag5 = cert["diag5_raw"]
+    portals10 = cert["portals10_raw"]
     assert cert["copositive"] is True
     rng = np.random.default_rng(2026)
     vecs = rng.normal(size=(2500, 15))
@@ -98,11 +100,11 @@ def test_five_field_copositivity_rejects_audit_counterexample_and_bounds_exact_V
     for v in vecs:
         v4 = cop.evaluate_exact_quartic_V4(x, v)
         r = np.array([
-            np.dot(v[0:4], v[0:4]),
+            0.5 * np.dot(v[0:4], v[0:4]),
             0.5 * v[4] * v[4],
-            np.dot(v[5:7], v[5:7]),
-            np.dot(v[7:11], v[7:11]),
-            np.dot(v[11:15], v[11:15]),
+            0.5 * np.dot(v[5:7], v[5:7]),
+            0.5 * np.dot(v[7:11], v[7:11]),
+            0.5 * np.dot(v[11:15], v[11:15]),
         ])
         lb = sum(diag5[i] * r[i] * r[i] for i in range(5))
         for i, j, key in verdict.PAIR_INDEX:

@@ -28,6 +28,15 @@ PALETTE = {
 }
 
 
+def _sci(val: float, digits: int = 2) -> str:
+    """Format a positive float as clean LaTeX mantissa x 10^{exp} without spaced e+ signs."""
+    if val == 0.0:
+        return "0"
+    exp = int(math.floor(math.log10(abs(val))))
+    man = val / (10.0 ** exp)
+    return f"{man:.{digits}f}\\times 10^{{{exp}}}"
+
+
 def _configure_arial() -> None:
     matplotlib.rcParams.update({
         "font.family": "sans-serif",
@@ -75,7 +84,7 @@ def make_input_boxes_copositivity(ev: dict) -> None:
     sp_cinf = rge["Lambda_sp_Cinf"]
     mu_floor = 1.11e16
 
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(8.2, 2.95), gridspec_kw={"wspace": 0.34})
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(8.6, 3.05), gridspec_kw={"wspace": 0.40})
 
     # Panel a: M_U vs alpha_s offset k_s across +/-3sigma, +/-2sigma, and honest 18/27 r_QD=1 control
     ks3 = np.array([r["offsets"][1] for r in rows3], dtype=float)
@@ -126,7 +135,7 @@ def make_input_boxes_copositivity(ev: dict) -> None:
         ("Phi2", r"$\lambda_{\Phi_2}$", PALETTE["purple"], ":"),
     ]
     for idx_d, (dname, dlab, col, ls) in enumerate(diag_specs):
-        vals = np.array([row["diag5"][idx_d] if row["active"][idx_d] else np.nan for row in traj], dtype=float)
+        vals = np.array([row["diag5"][idx_d] if dname in row["active_fields"] else np.nan for row in traj], dtype=float)
         ax2.plot(mu_t, vals, ls=ls, lw=1.35, color=col, label=dlab)
 
     neg_portals = np.array([
@@ -144,9 +153,12 @@ def make_input_boxes_copositivity(ev: dict) -> None:
     ax2.set_xlim(1e2, 3e18)
     ax2.set_ylim(1e-10, 2.0)
     ax2.legend(loc="lower left", ncol=2, frameon=False, fontsize=5.9, handletextpad=0.3, columnspacing=0.6)
+    g_def = 1.0 - rge["box_summaries"]["3"]["min_gershgorin_ratio_global"]
     ax2.text(
-        0.04, 0.80,
-        f"5-field copositive all $\\mu$:\n$\\min g_{{\\mathrm{{Gersh}}}} = {rge['box_summaries']['3']['min_gershgorin_ratio_global']:.6f}$\nSylvester 5/5 minors > 0",
+        0.04, 0.47,
+        f"5-field copositive all $\\mu$:\n"
+        f"$\\min\\, g_{{\\mathrm{{Gersh}}}} = 1 - {_sci(g_def, 1)}$\n"
+        f"Sylvester 5/5 minors > 0",
         transform=ax2.transAxes,
         fontsize=5.8,
         bbox={"boxstyle": "round,pad=0.22", "fc": "#f8f8f8", "ec": PALETTE["grey"], "lw": 0.55},
@@ -189,7 +201,7 @@ def make_reheating_cosmology_leptogenesis(ev: dict) -> None:
     ax_d = cosmo["axion"]
     kin = ev["kinetics"]
 
-    fig, axes = plt.subplots(2, 2, figsize=(7.6, 5.45), gridspec_kw={"wspace": 0.34, "hspace": 0.38})
+    fig, axes = plt.subplots(2, 2, figsize=(7.8, 5.55), gridspec_kw={"wspace": 0.36, "hspace": 0.38})
     ax1, ax2, ax3, ax4 = axes[0, 0], axes[0, 1], axes[1, 0], axes[1, 1]
 
     # Panel a: Coupled finite-T reheating rates vs e-folds after M_P/xi_S
@@ -207,13 +219,13 @@ def make_reheating_cosmology_leptogenesis(ev: dict) -> None:
     ax1.plot(n_arr, g_22, "-.", lw=1.0, color=PALETTE["green"], label=r"$\Gamma_{2\leftrightarrow 2} / H$")
     ax1.set_yscale("log")
     ax1.set_xlabel(r"e-folds $N$ after $S_0 = M_P/\xi_S$")
-    ax1.set_ylabel(r"Dimensionless rate / energy ratio")
-    ax1.set_ylim(1e-12, 2e2)
+    ax1.set_ylabel("Dimensionless rate / energy ratio")
+    ax1.set_ylim(1e-12, 3e2)
     ax1.legend(loc="lower right", frameon=False, fontsize=6.1, handletextpad=0.3)
     ax1.text(
         0.04, 0.72,
-        f"$T_{{\\mathrm{{reh}}}} = {rh['T_reh_GeV']:.2e}$ GeV\n"
-        f"$2 m_H(T_{{\\mathrm{{reh}}}})/M_S = {rh['two_mH_over_MS_at_Treh']:.2e}$\n"
+        f"$T_{{\\mathrm{{reh}}}} = {_sci(rh['T_reh_GeV'], 2)}$ GeV\n"
+        f"$2 m_H(T_{{\\mathrm{{reh}}}})/M_S = {_sci(rh['two_mH_over_MS_at_Treh'], 2)}$\n"
         f"$\\Gamma_{{1\\to 2}}(T_{{\\mathrm{{reh}}}}) = 0$ (blocked)",
         transform=ax1.transAxes,
         fontsize=6.0,
@@ -229,21 +241,32 @@ def make_reheating_cosmology_leptogenesis(ev: dict) -> None:
     mu_instab = ms_scan[0]["mu_instab_3sigma_GeV"]
 
     ax2.axhline(0.0, color=PALETTE["vermillion"], ls="--", lw=0.9)
-    ax2.axvline(mu_instab, color=PALETTE["vermillion"], ls=":", lw=0.95, label=rf"$\mu_{{\mathrm{{instab}}}}^{{3\sigma}} = {mu_instab/1e8:.2f}\times 10^8$")
-    ax2.plot(ms_vals, lh_vals, "-o", ms=4.2, lw=1.3, color=PALETTE["blue"], label=r"$\lambda_H^{3\sigma}(M_S)$ (2-loop)")
-    ax2.scatter([1e7], [lh_vals[0]], s=55, marker="*", color=PALETTE["green"], zorder=5, label=r"Canonical $M_S = 10^7$ GeV")
+    l_v = ax2.axvline(mu_instab, color=PALETTE["vermillion"], ls=":", lw=0.95, label=rf"$\mu_{{\mathrm{{instab}}}}^{{3\sigma}} = {mu_instab/1e8:.2f}\times 10^8$")
+    l_h, = ax2.plot(ms_vals, lh_vals, "-o", ms=4.2, lw=1.3, color=PALETTE["blue"], label=r"$\lambda_H^{3\sigma}(M_S)$ (2-loop)")
+    l_s = ax2.scatter([1e7], [lh_vals[0]], s=55, marker="*", color=PALETTE["green"], zorder=5, label=r"Canonical $M_S = 10^7$ GeV")
     ax2.set_xscale("log")
     ax2.set_xlabel(r"Singlet mass $M_S$ (GeV)")
     ax2.set_ylabel(r"$\lambda_H(M_S)$ at $\pm 3\sigma$ corner $(3,-3,-3)$")
     ax2.set_ylim(-0.005, 0.0175)
-    ax2.legend(loc="upper right", frameon=False, fontsize=6.0, handletextpad=0.3)
 
     ax2_r = ax2.twinx()
     ax2_r.spines["right"].set_visible(True)
     ax2_r.spines["right"].set_linewidth(0.7)
-    ax2_r.plot(ms_vals, tub_vals / 1e8, "--s", ms=3.5, lw=1.0, color=PALETTE["orange"], label=r"$T_{\mathrm{unblock}}^{1\to 2}$")
+    l_u, = ax2_r.plot(ms_vals, tub_vals / 1e8, "--s", ms=3.5, lw=1.0, color=PALETTE["orange"], label=r"$T_{\mathrm{unblock}}^{1\to 2}$ (right)")
     ax2_r.set_ylabel(r"$T_{\mathrm{unblock}}^{1\to 2}$ ($10^8$ GeV)", color=PALETTE["orange"])
     ax2_r.tick_params(axis="y", colors=PALETTE["orange"], labelsize=7.0)
+    ax2_r.set_ylim(-0.8, 13.8)
+    ax2.legend(
+        handles=[l_h, l_s, l_v, l_u],
+        loc="upper center",
+        bbox_to_anchor=(0.44, 0.99),
+        frameon=True,
+        facecolor="white",
+        framealpha=0.90,
+        edgecolor=PALETTE["grey"],
+        fontsize=5.6,
+        handletextpad=0.32,
+    )
     ax2.text(-0.18, 1.05, "b", transform=ax2.transAxes, fontweight="bold", fontsize=10)
 
     # Panel c: Single canonical CP phase eta_B (Eq vs Empty) + 1-gen vs 3-gen Delta N_eff
@@ -264,9 +287,9 @@ def make_reheating_cosmology_leptogenesis(ev: dict) -> None:
     ax3.set_xticks(x_c)
     ax3.set_xticklabels(cats, fontsize=6.8)
     ax3.set_ylabel(r"Dark radiation $\Delta N_{\mathrm{eff}}$")
-    ax3.set_ylim(0.0, 0.225)
+    ax3.set_ylim(0.0, 0.245)
     ax3.text(
-        0.04, 0.68,
+        0.04, 0.69,
         f"Single $\\sin\\delta = {kin['canonical_sin_delta']:.4f}$ ($g_{{*s}}={kin['gstar_s_reheat']:.1f}$):\n"
         f"  Eq.: $\\eta_B = {eta_eq:.4f}\\times 10^{{-10}}$\n"
         f"  Empty: $\\eta_B = {eta_em:.4f}\\times 10^{{-10}}$\n"
@@ -287,8 +310,8 @@ def make_reheating_cosmology_leptogenesis(ev: dict) -> None:
     ax4.scatter([inf["ns"]], [inf["r"]], s=55, marker="*", color=PALETTE["blue"], zorder=5, label=r"C1a-N1 ($N_*=55$)")
     ax4.annotate(
         f"$n_s={inf['ns']:.4f}$, $r={inf['r']*1e3:.2f}\\times 10^{{-3}}$\n"
-        f"$\\Lambda_{{\\mathrm{{uni}}}}^{{\\mathrm{{vac}}}} = {inf['Lambda_uni_vac_GeV']:.2e}$ GeV\n"
-        f"$\\Lambda_{{\\mathrm{{uni}}}}^{{\\mathrm{{bg}}}} = {inf['Lambda_uni_bg_GeV']:.2e}$ GeV\n"
+        f"$\\Lambda_{{\\mathrm{{uni}}}}^{{\\mathrm{{vac}}}} = {_sci(inf['Lambda_uni_vac_GeV'], 2)}$ GeV\n"
+        f"$\\Lambda_{{\\mathrm{{uni}}}}^{{\\mathrm{{bg}}}} = {_sci(inf['Lambda_uni_bg_GeV'], 2)}$ GeV\n"
         f"$H_*/(2\\pi)={ax_d['pq_restoration_ratio_GH']:.1f}\\,f_a$, $\\Omega_a h^2={ax_d['Omega_h2']:.4f}$",
         xy=(inf["ns"], inf["r"]),
         xytext=(0.9508, 0.0155),
@@ -314,7 +337,7 @@ def make_eft_matching_r3(ev: dict) -> None:
     mp = 2.43536e18
     m_sub = 0.5 * ev["rge"]["M_S"]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.6, 3.35), gridspec_kw={"wspace": 0.36})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.8, 3.45), gridspec_kw={"wspace": 0.36})
 
     # Panel a: All 7 flavor-exact 1-loop shifts normalized at sub_S (0.5 M_S = 5e6 GeV, integrating out S!)
     channels = ["g_2", "f_2", "beta", "g_3", "c_R2F2", "c_4psi", "c_hpsi"]
@@ -348,13 +371,12 @@ def make_eft_matching_r3(ev: dict) -> None:
 
     y_pos = np.arange(len(channels))
     bar_colors = [PALETTE["blue"] if s == "+" else PALETTE["vermillion"] for s in signs]
-    ax1.barh(y_pos, vals_1x, color=bar_colors, height=0.54, alpha=0.88, label="Crossing-avg (1x)")
-    # Mark unaveraged 2x shifts on c_R2F2 and c_hpsi
+    ax1.barh(y_pos, vals_1x, color=bar_colors, height=0.52, alpha=0.88, label="Crossing-avg (1x)")
     idx_mixed = [4, 6]
     ax1.scatter(
         [vals_2x[i] for i in idx_mixed],
         idx_mixed,
-        s=34, marker="D", color=PALETTE["orange"], edgecolor=PALETTE["dark"], lw=0.6, zorder=5,
+        s=32, marker="D", color=PALETTE["orange"], edgecolor=PALETTE["dark"], lw=0.6, zorder=5,
         label="Summed cut (2x)",
     )
     ax1.set_xscale("log")
@@ -362,16 +384,17 @@ def make_eft_matching_r3(ev: dict) -> None:
     ax1.set_yticklabels(labels)
     ax1.invert_yaxis()
     ax1.set_xlabel(r"Total 1-loop shift $|\Delta \hat{c}_i|$ at $0.5\,M_S$ (gate units)")
-    ax1.set_xlim(1e-34, 1e20)
+    ax1.set_xlim(1e-34, 1e22)
     for i, (v, s) in enumerate(zip(vals_1x, signs)):
-        ax1.text(v * 3.8, i, f"({s}) {v:.1e}", va="center", ha="left", fontsize=6.2, color=PALETTE["dark"])
-    ax1.legend(loc="lower right", frameon=False, fontsize=6.2, handletextpad=0.35)
+        ax1.text(v * 5.0, i, f"({s}) {v:.1e}", va="center", ha="left", fontsize=6.2, color=PALETTE["dark"])
+    # Place legend and flavor callout cleanly in the empty right region next to beta / g_3 / c_R2F2
+    ax1.legend(loc="center right", bbox_to_anchor=(0.99, 0.56), frameon=False, fontsize=6.1, handletextpad=0.35)
     ax1.text(
-        0.03, 0.04,
-        r"Flavor-exact: $\Phi_{1,2} \to t_R = 0$ (charm/top separated)",
+        0.52, 0.35,
+        "Flavor-exact:\n$\\Phi_{1,2} \\to t_R = 0$\n(charm/top separated)",
         transform=ax1.transAxes,
         fontsize=5.9,
-        bbox={"boxstyle": "round,pad=0.20", "fc": "#f8f8f8", "ec": PALETTE["grey"], "lw": 0.55},
+        bbox={"boxstyle": "round,pad=0.22", "fc": "#f8f8f8", "ec": PALETTE["grey"], "lw": 0.55},
     )
     ax1.text(-0.28, 1.04, "a", transform=ax1.transAxes, fontweight="bold", fontsize=10)
 
@@ -401,15 +424,20 @@ def make_eft_matching_r3(ev: dict) -> None:
     ax2.set_xticks(x_idx)
     ax2.set_xticklabels(rung_labels, rotation=30, ha="right")
     ax2.set_ylabel("AMD-01 min coupled margin (log)")
-    ax2.set_ylim(40.0, max(all_m) * 12.0)
-    ax2.legend(loc="upper right", frameon=False, fontsize=6.2, handletextpad=0.35)
+    ax2.set_ylim(2.0, max(all_m) * 20.0)
+    ax2.legend(loc="upper right", frameon=False, fontsize=6.1, handletextpad=0.35)
     ax2.text(
-        0.04, 0.06,
+        0.00, 1.5e11,
+        "sub_S\n(S out)",
+        ha="center", va="center", fontsize=5.8, color=PALETTE["blue"], fontweight="bold",
+    )
+    ax2.text(
+        0.04, 0.04,
         f"36/36 ADMISSIBLE (incl. sub_S integrating out S)\n"
-        f"min margin = {min(all_m):.1f} > 0; 8/8 controls exact\n"
-        f"2x unaveraged: all 36 ADMISSIBLE (min={conv['unaveraged_2x_min_coupled_margin']:.1f})",
+        f"min margin = {min(all_m):.1f} > 0; 8/8 controls exact; unit diff = 0.0\n"
+        f"2x unaveraged: 36/36 ADMISSIBLE (min = {conv['unaveraged_2x_min_coupled_margin']:.1f})",
         transform=ax2.transAxes,
-        fontsize=5.8,
+        fontsize=5.6,
         bbox={"boxstyle": "round,pad=0.22", "fc": "#f8f8f8", "ec": PALETTE["grey"], "lw": 0.55},
     )
     ax2.text(-0.18, 1.04, "b", transform=ax2.transAxes, fontweight="bold", fontsize=10)
