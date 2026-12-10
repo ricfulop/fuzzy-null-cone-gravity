@@ -1,0 +1,166 @@
+{
+  "audit_record": {
+    "amendments": [
+      "L4_verdict_py_hardening_gap: 10/10 Level-4 vectors (G01,G02,G03,G04,G05,G06,G07,G08,G09,G10) survive PR #103's frozen verdict.py unchanged; verdict.py checks only 4 canonical_parameters keys and 2 Horizon provenance commits on card, while 24/38 prior tamper vectors rely solely on the pinned source SHA-256 lock.",
+      "L4_secondary_checker_gap: 1/10 Level-4 vectors (G02) survive PR #103's dedicated secondary checker (gigalean_crossref.py --check verifies only schema/hex syntax, not declaration digests or sorry_count).",
+      "LSODA_diagnostic_attribution: Live OS-fd isolation on spark-0808 shows the no_2to2 LSODA fallback emits 0 machine-step warnings (and all 5 high-precision solvers agree on T_frag = 6.1221291479e+08 GeV to 3.01e-10 rel); the 8 Fortran lsoda-- warnings at r1 = -1.119762314579 originate from kinetic.py's LSODA cross-check at x0 = ln(M_Phi1/T_frag) = -1.119762314579, not no_2to2.",
+      "PR102_vs_PR103_regge_source_distinction: PR #103 reports primary Horizon R3 max local Regge slope 1.9980665003 while PR #102 reports X-Horizon R3 audit max slope 1.99813 (delta +6.35e-05, both strictly < 2).",
+      "PR102_single_branch_clone_portability: PR #102 verify_facts.py:426 requires git merge-base --is-ancestor == 1 and exits 128 on a strict single-branch clone of main lacking unreachable forbidden commit objects (whereas PR #103 handles single-branch clones cleanly via cat-file/rev-list).",
+      "GigaLean_own_repo_index_lag: Live api.gigalean.org indexes ricfulop/fuzzy-null-cone-gravity at PR #100 (b2ac9714), matching PR #103's disclosure; all 4 pinned files are byte-identical through PR #103 and have 0 sorries.",
+      "PR103_RGE_vs_VL_width_tolerance_coupling: PR #103 scientific_replay.py admits rel_tol=5e-7 on freshly solved RGE (M_D, M_Q) yet verdict.py:69,89 enforces rel=2e-8 on fresh.rank against fixed_M_D/M_Q (bypassed in PR #103 by reading archived evidence M_D/M_Q in scientific_replay.py:74); independent mass-basis decay_audit.py at fixed_M_D/M_Q agrees to 1.7e-15 (passing F1/F123), whereas propagating Spark coupled_flow.py's 6.12e-8 RGE shift triggers false-positive 'VL width replay'."
+    ],
+    "baseline_commit": "d72982ad3dec5f288629544fb86376539a8b541c",
+    "completed": {
+      "audit_lean_certificate": true,
+      "probe_a_isolated_replay_pr102": true,
+      "probe_a_isolated_replay_pr103": true,
+      "probe_a_level4_tamper_g01_g10": true,
+      "probe_a_pr102_pr103_consistency": true,
+      "probe_a_tamper_38_replay": true,
+      "probe_b_spark_11_species": true,
+      "probe_b_spark_18_rge": true,
+      "probe_b_spark_50_klt": true,
+      "probe_b_spark_98_amd01": true,
+      "probe_b_spark_area_kA": true,
+      "probe_b_spark_no2to2_high_precision": true,
+      "probe_c_gigalean_9_pins": true,
+      "probe_c_lean_91_zero_axioms": true,
+      "probe_c_regulator_and_scope_audit": true,
+      "probe_d_counterfactual_repairs": true
+    },
+    "physical_refutations": [],
+    "repair_sets": {
+      "F0": {
+        "description": "PR #103 archived baseline packet",
+        "physical_counterfactual_complete": true,
+        "physical_failure": false,
+        "reason": "",
+        "reducer_sha256": "aa315ea98b0089ef0f9098322c3f10f1d464c602a847522399bb7f15db689766",
+        "verdict": "PINNED_FINISH_LINE_A_VERIFIED"
+      },
+      "F1": {
+        "description": "Independent Spark 18-pt RGE/VL + 50 KLT + 11 species + 15 area k(A)",
+        "physical_counterfactual_complete": true,
+        "physical_failure": false,
+        "reason": "",
+        "reducer_sha256": "aa315ea98b0089ef0f9098322c3f10f1d464c602a847522399bb7f15db689766",
+        "verdict": "PINNED_FINISH_LINE_A_VERIFIED"
+      },
+      "F123": {
+        "description": "Joint F1 + F2 + F3 independent Probe B/C substitution",
+        "physical_counterfactual_complete": true,
+        "physical_failure": false,
+        "reason": "",
+        "reducer_sha256": "aa315ea98b0089ef0f9098322c3f10f1d464c602a847522399bb7f15db689766",
+        "verdict": "PINNED_FINISH_LINE_A_VERIFIED"
+      },
+      "F2": {
+        "description": "Independent Spark Radau_ultra no_2to2 + 24-variant stress/quad/wall + 4-history kinetics",
+        "physical_counterfactual_complete": true,
+        "physical_failure": false,
+        "reason": "",
+        "reducer_sha256": "aa315ea98b0089ef0f9098322c3f10f1d464c602a847522399bb7f15db689766",
+        "verdict": "PINNED_FINISH_LINE_A_VERIFIED"
+      },
+      "F3": {
+        "description": "Independent Spark 98 live AMD-01 + Probe C 9/9 GigaLean & 91/91 zero-axiom Lean",
+        "physical_counterfactual_complete": true,
+        "physical_failure": false,
+        "reason": "",
+        "reducer_sha256": "aa315ea98b0089ef0f9098322c3f10f1d464c602a847522399bb7f15db689766",
+        "verdict": "PINNED_FINISH_LINE_A_VERIFIED"
+      }
+    },
+    "track": "W52-XTOE-UNIFIED-VERIFIER"
+  },
+  "counterfactuals": {
+    "independent_mass_basis_vl_widths": {
+      "d_width_matrix_eigenvalues_GeV": [
+        4.580428769211728e-08,
+        4.580428769215588e-08
+      ],
+      "q_width_matrix_eigenvalues_GeV": [
+        2.748257261529727e-07,
+        2.748257261529764e-07
+      ]
+    },
+    "pinned_digest_sensitivity_probe": {
+      "caught_solely_by_pinned_digest": true,
+      "outcome": {
+        "reason": "pinned content: desert",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "perturbation": "sources.desert.rge.M_U *= (1 + 1e-12)",
+      "reducer_sha256": "aa315ea98b0089ef0f9098322c3f10f1d464c602a847522399bb7f15db689766"
+    },
+    "reducer_sha256": "aa315ea98b0089ef0f9098322c3f10f1d464c602a847522399bb7f15db689766",
+    "repair_sets": {
+      "F0": {
+        "description": "PR #103 archived baseline packet",
+        "physical_counterfactual_complete": true,
+        "physical_failure": false,
+        "reason": "",
+        "reducer_sha256": "aa315ea98b0089ef0f9098322c3f10f1d464c602a847522399bb7f15db689766",
+        "verdict": "PINNED_FINISH_LINE_A_VERIFIED"
+      },
+      "F1": {
+        "description": "Independent Spark 18-pt RGE/VL + 50 KLT + 11 species + 15 area k(A)",
+        "physical_counterfactual_complete": true,
+        "physical_failure": false,
+        "reason": "",
+        "reducer_sha256": "aa315ea98b0089ef0f9098322c3f10f1d464c602a847522399bb7f15db689766",
+        "verdict": "PINNED_FINISH_LINE_A_VERIFIED"
+      },
+      "F123": {
+        "description": "Joint F1 + F2 + F3 independent Probe B/C substitution",
+        "physical_counterfactual_complete": true,
+        "physical_failure": false,
+        "reason": "",
+        "reducer_sha256": "aa315ea98b0089ef0f9098322c3f10f1d464c602a847522399bb7f15db689766",
+        "verdict": "PINNED_FINISH_LINE_A_VERIFIED"
+      },
+      "F2": {
+        "description": "Independent Spark Radau_ultra no_2to2 + 24-variant stress/quad/wall + 4-history kinetics",
+        "physical_counterfactual_complete": true,
+        "physical_failure": false,
+        "reason": "",
+        "reducer_sha256": "aa315ea98b0089ef0f9098322c3f10f1d464c602a847522399bb7f15db689766",
+        "verdict": "PINNED_FINISH_LINE_A_VERIFIED"
+      },
+      "F3": {
+        "description": "Independent Spark 98 live AMD-01 + Probe C 9/9 GigaLean & 91/91 zero-axiom Lean",
+        "physical_counterfactual_complete": true,
+        "physical_failure": false,
+        "reason": "",
+        "reducer_sha256": "aa315ea98b0089ef0f9098322c3f10f1d464c602a847522399bb7f15db689766",
+        "verdict": "PINNED_FINISH_LINE_A_VERIFIED"
+      }
+    },
+    "rge_to_vl_tolerance_mismatch_probe": {
+      "coupled_flow_M_D_rel_diff": 6.116472114339062e-08,
+      "coupled_flow_M_Q_rel_diff": 6.116472105709617e-08,
+      "description": "Spark coupled_flow.py fresh (M_D, M_Q) widths passed to PR #103 verdict.py (rel=2e-8 vs RGE tol=5e-7)",
+      "outcome": {
+        "reason": "VL width replay",
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "reducer_sha256": "aa315ea98b0089ef0f9098322c3f10f1d464c602a847522399bb7f15db689766",
+      "rejected_by_tighter_2e8_vl_tol": true
+    }
+  },
+  "verdict_result": {
+    "amendments": [
+      "L4_verdict_py_hardening_gap: 10/10 Level-4 vectors (G01,G02,G03,G04,G05,G06,G07,G08,G09,G10) survive PR #103's frozen verdict.py unchanged; verdict.py checks only 4 canonical_parameters keys and 2 Horizon provenance commits on card, while 24/38 prior tamper vectors rely solely on the pinned source SHA-256 lock.",
+      "L4_secondary_checker_gap: 1/10 Level-4 vectors (G02) survive PR #103's dedicated secondary checker (gigalean_crossref.py --check verifies only schema/hex syntax, not declaration digests or sorry_count).",
+      "LSODA_diagnostic_attribution: Live OS-fd isolation on spark-0808 shows the no_2to2 LSODA fallback emits 0 machine-step warnings (and all 5 high-precision solvers agree on T_frag = 6.1221291479e+08 GeV to 3.01e-10 rel); the 8 Fortran lsoda-- warnings at r1 = -1.119762314579 originate from kinetic.py's LSODA cross-check at x0 = ln(M_Phi1/T_frag) = -1.119762314579, not no_2to2.",
+      "PR102_vs_PR103_regge_source_distinction: PR #103 reports primary Horizon R3 max local Regge slope 1.9980665003 while PR #102 reports X-Horizon R3 audit max slope 1.99813 (delta +6.35e-05, both strictly < 2).",
+      "PR102_single_branch_clone_portability: PR #102 verify_facts.py:426 requires git merge-base --is-ancestor == 1 and exits 128 on a strict single-branch clone of main lacking unreachable forbidden commit objects (whereas PR #103 handles single-branch clones cleanly via cat-file/rev-list).",
+      "GigaLean_own_repo_index_lag: Live api.gigalean.org indexes ricfulop/fuzzy-null-cone-gravity at PR #100 (b2ac9714), matching PR #103's disclosure; all 4 pinned files are byte-identical through PR #103 and have 0 sorries.",
+      "PR103_RGE_vs_VL_width_tolerance_coupling: PR #103 scientific_replay.py admits rel_tol=5e-7 on freshly solved RGE (M_D, M_Q) yet verdict.py:69,89 enforces rel=2e-8 on fresh.rank against fixed_M_D/M_Q (bypassed in PR #103 by reading archived evidence M_D/M_Q in scientific_replay.py:74); independent mass-basis decay_audit.py at fixed_M_D/M_Q agrees to 1.7e-15 (passing F1/F123), whereas propagating Spark coupled_flow.py's 6.12e-8 RGE shift triggers false-positive 'VL width replay'."
+    ],
+    "pending": [],
+    "physical_refutations": [],
+    "reducer_physical_failures": [],
+    "verdict": "AMENDED"
+  }
+}

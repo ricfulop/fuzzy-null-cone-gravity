@@ -1,0 +1,159 @@
+{
+  "allowed_verdicts": [
+    "VERIFIED",
+    "AMENDED",
+    "REFUTED"
+  ],
+  "amd_bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+  "baseline_commit": "d72982ad3dec5f288629544fb86376539a8b541c",
+  "baseline_pr": 103,
+  "companion_commit": "74904d8400f0533c614cd59daa371146d9be1227",
+  "companion_lane": "exploratory/wave52_paper5_and_map_v16",
+  "companion_pr": 102,
+  "forbidden_ancestors": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "forbidden_byte_sequences": [
+    [
+      97,
+      110,
+      116,
+      105,
+      103,
+      114,
+      97,
+      118,
+      105,
+      116,
+      121
+    ],
+    [
+      111,
+      112,
+      101,
+      110,
+      114,
+      101,
+      115,
+      101,
+      97,
+      114,
+      99,
+      104
+    ],
+    [
+      47,
+      117,
+      115,
+      101,
+      114,
+      115,
+      47
+    ],
+    [
+      111,
+      114,
+      120
+    ]
+  ],
+  "lean": {
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "min_theorems": 24,
+    "version": "4.36.0"
+  },
+  "level4_tampers": {
+    "G01": "Overwrite card.quarantine (clear Moonshot W1/W2 obstructions, W4 structural walls, and Theorem A UV edge) with sources intact",
+    "G02": "Replace declarations and signature SHA-256 digests in results/gigalean_crossref.json with a single fabricated theorem entry",
+    "G03": "Tamper A3/A4/A5/A7/A13 eikonal reconciliation fields in card.pillars.4_Eikonal_3PM with sources intact",
+    "G04": "Corrupt card.spark_replay_summary counts (points, AMD01_total, horizon_roots, stages) with sources and fresh intact",
+    "G05": "Zero no_2to2_LSODA_fallback_calls in card.spark_replay_summary and fresh.reheat with numerical arrays intact",
+    "G06": "Forge 40-hex commit digests for non-Horizon PRs (86, 88, 90, 100, 101) in card.provenance while preserving PRs 96 and 98",
+    "G07": "Distort W292/W411 calibration scales in card.calibration to break sqrt(411/292) scaling while leaving sources intact",
+    "G08": "Set protected Wilson channels c_hh and c_R2 nonzero in card.pillars.3_Scattering while leaving sources intact",
+    "G09": "Inject a forged non-standard axiom and nonzero sorry count into results/lean_audit.json",
+    "G10": "Distort numerical series (proton floor, W292 roots, fragmentation ratios) in results/figure_data.json"
+  },
+  "numerical_tolerances": {
+    "amd_margin_abs": 1e-08,
+    "amd_margin_rel": 2e-09,
+    "area_defect_rel": 1e-09,
+    "klt_det_exact": "1/72",
+    "no2to2_archive_rel": 1e-06,
+    "no2to2_solver_agreement_rel": 1e-08,
+    "rge_rel": 5e-07,
+    "species_large_alpha_rel": 5e-08
+  },
+  "repair_sets": {
+    "F0": [],
+    "F1": [
+      "rge_18_points",
+      "vl_rank2_widths",
+      "horizon_kA_klt_species"
+    ],
+    "F123": [
+      "rge_18_points",
+      "vl_rank2_widths",
+      "horizon_kA_klt_species",
+      "no2to2_high_precision",
+      "reheating_24_stress_quadrature_wall",
+      "four_history_kinetics",
+      "amd01_98_live_scores",
+      "protected_wilson_channels",
+      "gigalean_9_pins",
+      "lean_91_zero_axioms"
+    ],
+    "F2": [
+      "no2to2_high_precision",
+      "reheating_24_stress_quadrature_wall",
+      "four_history_kinetics"
+    ],
+    "F3": [
+      "amd01_98_live_scores",
+      "protected_wilson_channels",
+      "gigalean_9_pins",
+      "lean_91_zero_axioms"
+    ]
+  },
+  "required_probes": [
+    "probe_a_isolated_replay_pr103",
+    "probe_a_isolated_replay_pr102",
+    "probe_a_pr102_pr103_consistency",
+    "probe_a_tamper_38_replay",
+    "probe_a_level4_tamper_g01_g10",
+    "probe_b_spark_18_rge",
+    "probe_b_spark_98_amd01",
+    "probe_b_spark_50_klt",
+    "probe_b_spark_11_species",
+    "probe_b_spark_area_kA",
+    "probe_b_spark_no2to2_high_precision",
+    "probe_c_gigalean_9_pins",
+    "probe_c_lean_91_zero_axioms",
+    "probe_c_regulator_and_scope_audit",
+    "probe_d_counterfactual_repairs",
+    "audit_lean_certificate"
+  ],
+  "schema": 4,
+  "spark_limits": {
+    "architecture": "aarch64",
+    "host": "spark-0808",
+    "max_archive_gzip_bytes_exclusive": 2500000,
+    "paid_usd": 0
+  },
+  "target_closure_verdict": "PINNED_FINISH_LINE_A_VERIFIED",
+  "target_frozen_sha256": {
+    "design_gate.json": "e5f764cbfae733707913fac913c4935832682052669c854f46279864b98d1ec9",
+    "tests/test_gate.py": "014637b6cfe384a878f7a05227b963396ba7bb08dcc349c2802d28c45fd65ba2",
+    "verdict.py": "aa315ea98b0089ef0f9098322c3f10f1d464c602a847522399bb7f15db689766"
+  },
+  "target_lane": "exploratory/wave52_toe_unified_verifier",
+  "target_reject_verdict": "INVALID_FAIL_CLOSED",
+  "track": "W52-XTOE-UNIFIED-VERIFIER",
+  "verdict_policy": "Incomplete probe coverage, missing or non-passing F0 baseline, reducer digest mismatch, or incomplete counterfactuals yield verdict null (fail closed). REFUTED requires F0 closure through PR #103's unchanged reducer plus at least one verified physical refutation (a completed physical counterfactual failing PR #103's unchanged reducer on physical tolerances or a verified physical/mathematical contradiction in Probes A-C). AMENDED requires complete coverage, F0..F123 closure through PR #103's unchanged reducer, zero physical refutations, and at least one verified hardening, diagnostic-attribution, or cross-document amendment. VERIFIED requires complete coverage, F0..F123 closure, zero physical refutations, and zero amendments."
+}

@@ -1,0 +1,773 @@
+{
+  "isolated_replay": {
+    "isolated_commit": "d72982ad3dec5f288629544fb86376539a8b541c",
+    "pr102": {
+      "full_object_reproduce_returncode": 0,
+      "lane_file_count": 22,
+      "lean_mutations_killed": 20,
+      "lean_theorems": 20,
+      "mirror_identical": true,
+      "pytest_passed": 22,
+      "reproduce_stdout_lines": [
+        "8,804 campaign theorems. Ledger 20/20 theorems, 20/20 semantic mutations rejected. PDF and browser replay passed."
+      ],
+      "single_branch_error_tail": [
+        "  File \"/private/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/w52-xtoe-isolated-7lw60if1/repo/exploratory/wave52_paper5_and_map_v16/verify_facts.py\", line 71, in require",
+        "    raise ValueError(reason)",
+        "ValueError: excluded ancestry c3c4dca468a3024c2850e16d0cb2809dc2bc34e9: 128"
+      ],
+      "single_branch_missing_object_rc128": true,
+      "single_branch_reproduce_returncode": 1
+    },
+    "pr103": {
+      "frozen_sha256": {
+        "design_gate.json": "e5f764cbfae733707913fac913c4935832682052669c854f46279864b98d1ec9",
+        "tests/test_gate.py": "014637b6cfe384a878f7a05227b963396ba7bb08dcc349c2802d28c45fd65ba2",
+        "verdict.py": "aa315ea98b0089ef0f9098322c3f10f1d464c602a847522399bb7f15db689766"
+      },
+      "lane_file_count": 32,
+      "lean_axioms": [],
+      "lean_mutations_killed": 91,
+      "lean_theorems": 91,
+      "mirror_identical": true,
+      "pytest_passed": 44,
+      "reproduce_returncode": 0,
+      "reproduce_stdout_lines": [
+        "Lean 4.36.0: 91 theorems and 91 killed mutants",
+        "9 saved declaration references",
+        "............................................                             [100%]",
+        "44 passed in 3.90s",
+        "Schema 4 and Task-0 custody verified"
+      ]
+    },
+    "temp_clone_removed": true
+  },
+  "level4_tampers": {
+    "failed_closed_verdict_py_count": 0,
+    "reducer_sha256": "aa315ea98b0089ef0f9098322c3f10f1d464c602a847522399bb7f15db689766",
+    "survived_secondary_checker": [
+      "G02"
+    ],
+    "survived_secondary_checker_count": 1,
+    "survived_verdict_py": [
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10"
+    ],
+    "survived_verdict_py_count": 10,
+    "total_vectors": 10,
+    "vectors": {
+      "G01": {
+        "description": "Overwrite card.quarantine (clear Moonshot W1/W2 obstructions, W4 structural walls, and Theorem A UV edge) with sources intact",
+        "secondary_check": {
+          "checker": "toe_unified_verify.py --check",
+          "output_tail": [
+            "  File \"/private/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/w52-l4-tamper-7l23kmx2/sim_G01/exploratory/wave52_toe_unified_verifier/verdict.py\", line 20, in require",
+            "    raise ValueError(message)",
+            "ValueError: artifact drift: toe_parameter_card.json"
+          ],
+          "rejected": true,
+          "returncode": 1
+        },
+        "survived_verdict_py": true,
+        "target": "card.quarantine",
+        "verdict_py_outcome": {
+          "verdict": "PINNED_FINISH_LINE_A_VERIFIED"
+        }
+      },
+      "G02": {
+        "description": "Replace declarations and signature SHA-256 digests in results/gigalean_crossref.json with a single fabricated theorem entry",
+        "secondary_check": {
+          "checker": "gigalean_crossref.py --check",
+          "output_tail": [
+            "9 saved declaration references"
+          ],
+          "rejected": false,
+          "returncode": 0
+        },
+        "survived_verdict_py": true,
+        "target": "results/gigalean_crossref.json",
+        "verdict_py_outcome": {
+          "verdict": "PINNED_FINISH_LINE_A_VERIFIED"
+        }
+      },
+      "G03": {
+        "description": "Tamper A3/A4/A5/A7/A13 eikonal reconciliation fields in card.pillars.4_Eikonal_3PM with sources intact",
+        "secondary_check": {
+          "checker": "toe_unified_verify.py --check",
+          "output_tail": [
+            "  File \"/private/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/w52-l4-tamper-7l23kmx2/sim_G03/exploratory/wave52_toe_unified_verifier/verdict.py\", line 20, in require",
+            "    raise ValueError(message)",
+            "ValueError: artifact drift: toe_parameter_card.json"
+          ],
+          "rejected": true,
+          "returncode": 1
+        },
+        "survived_verdict_py": true,
+        "target": "card.pillars.4_Eikonal_3PM (A3/A4/A5/A7/A13)",
+        "verdict_py_outcome": {
+          "verdict": "PINNED_FINISH_LINE_A_VERIFIED"
+        }
+      },
+      "G04": {
+        "description": "Corrupt card.spark_replay_summary counts (points, AMD01_total, horizon_roots, stages) with sources and fresh intact",
+        "secondary_check": {
+          "checker": "toe_unified_verify.py --check",
+          "output_tail": [
+            "  File \"/private/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/w52-l4-tamper-7l23kmx2/sim_G04/exploratory/wave52_toe_unified_verifier/verdict.py\", line 20, in require",
+            "    raise ValueError(message)",
+            "ValueError: artifact drift: toe_parameter_card.json"
+          ],
+          "rejected": true,
+          "returncode": 1
+        },
+        "survived_verdict_py": true,
+        "target": "card.spark_replay_summary",
+        "verdict_py_outcome": {
+          "verdict": "PINNED_FINISH_LINE_A_VERIFIED"
+        }
+      },
+      "G05": {
+        "description": "Zero no_2to2_LSODA_fallback_calls in card.spark_replay_summary and fresh.reheat with numerical arrays intact",
+        "secondary_check": {
+          "checker": "toe_unified_verify.py --check",
+          "output_tail": [
+            "  File \"/private/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/w52-l4-tamper-7l23kmx2/sim_G05/exploratory/wave52_toe_unified_verifier/verdict.py\", line 20, in require",
+            "    raise ValueError(message)",
+            "ValueError: artifact drift: toe_parameter_card.json"
+          ],
+          "rejected": true,
+          "returncode": 1
+        },
+        "survived_verdict_py": true,
+        "target": "no_2to2_LSODA_fallback_calls (card + fresh)",
+        "verdict_py_outcome": {
+          "verdict": "PINNED_FINISH_LINE_A_VERIFIED"
+        }
+      },
+      "G06": {
+        "description": "Forge 40-hex commit digests for non-Horizon PRs (86, 88, 90, 100, 101) in card.provenance while preserving PRs 96 and 98",
+        "secondary_check": {
+          "checker": "toe_unified_verify.py --check",
+          "output_tail": [
+            "  File \"/private/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/w52-l4-tamper-7l23kmx2/sim_G06/exploratory/wave52_toe_unified_verifier/verdict.py\", line 20, in require",
+            "    raise ValueError(message)",
+            "ValueError: artifact drift: toe_parameter_card.json"
+          ],
+          "rejected": true,
+          "returncode": 1
+        },
+        "survived_verdict_py": true,
+        "target": "card.provenance (PRs 86, 88, 90, 100, 101)",
+        "verdict_py_outcome": {
+          "verdict": "PINNED_FINISH_LINE_A_VERIFIED"
+        }
+      },
+      "G07": {
+        "description": "Distort W292/W411 calibration scales in card.calibration to break sqrt(411/292) scaling while leaving sources intact",
+        "secondary_check": {
+          "checker": "toe_unified_verify.py --check",
+          "output_tail": [
+            "  File \"/private/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/w52-l4-tamper-7l23kmx2/sim_G07/exploratory/wave52_toe_unified_verifier/verdict.py\", line 20, in require",
+            "    raise ValueError(message)",
+            "ValueError: artifact drift: toe_parameter_card.json"
+          ],
+          "rejected": true,
+          "returncode": 1
+        },
+        "survived_verdict_py": true,
+        "target": "card.calibration (W292/W411 scaling)",
+        "verdict_py_outcome": {
+          "verdict": "PINNED_FINISH_LINE_A_VERIFIED"
+        }
+      },
+      "G08": {
+        "description": "Set protected Wilson channels c_hh and c_R2 nonzero in card.pillars.3_Scattering while leaving sources intact",
+        "secondary_check": {
+          "checker": "toe_unified_verify.py --check",
+          "output_tail": [
+            "  File \"/private/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/w52-l4-tamper-7l23kmx2/sim_G08/exploratory/wave52_toe_unified_verifier/verdict.py\", line 20, in require",
+            "    raise ValueError(message)",
+            "ValueError: artifact drift: toe_parameter_card.json"
+          ],
+          "rejected": true,
+          "returncode": 1
+        },
+        "survived_verdict_py": true,
+        "target": "card.pillars.3_Scattering (c_hh, c_R2)",
+        "verdict_py_outcome": {
+          "verdict": "PINNED_FINISH_LINE_A_VERIFIED"
+        }
+      },
+      "G09": {
+        "description": "Inject a forged non-standard axiom and nonzero sorry count into results/lean_audit.json",
+        "secondary_check": {
+          "checker": "lean_certificate.py --check",
+          "output_tail": [
+            "  File \"/private/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/w52-l4-tamper-7l23kmx2/sim_G09/exploratory/wave52_toe_unified_verifier/verdict.py\", line 20, in require",
+            "    raise ValueError(message)",
+            "ValueError: artifact drift: lean_audit.json"
+          ],
+          "rejected": true,
+          "returncode": 1
+        },
+        "survived_verdict_py": true,
+        "target": "results/lean_audit.json (axioms, sorry)",
+        "verdict_py_outcome": {
+          "verdict": "PINNED_FINISH_LINE_A_VERIFIED"
+        }
+      },
+      "G10": {
+        "description": "Distort numerical series (proton floor, W292 roots, fragmentation ratios) in results/figure_data.json",
+        "secondary_check": {
+          "checker": "make_figures.py --check",
+          "output_tail": [
+            "  File \"/private/var/folders/g7/r9xzb5952hq5_hd1xl4s79y40000gn/T/w52-l4-tamper-7l23kmx2/sim_G10/exploratory/wave52_toe_unified_verifier/verdict.py\", line 20, in require",
+            "    raise ValueError(message)",
+            "ValueError: artifact drift: figure_data.json"
+          ],
+          "rejected": true,
+          "returncode": 1
+        },
+        "survived_verdict_py": true,
+        "target": "results/figure_data.json",
+        "verdict_py_outcome": {
+          "verdict": "PINNED_FINISH_LINE_A_VERIFIED"
+        }
+      }
+    }
+  },
+  "pr102_pr103_consistency": {
+    "all_shared_quantities_consistent": true,
+    "checked_count": 31,
+    "checks": [
+      {
+        "exact_match": true,
+        "field": "baseline_pr101_commit",
+        "pr102": "eea387767d2f5a73bf1229915cc41fff4e499398",
+        "pr103": "eea387767d2f5a73bf1229915cc41fff4e499398"
+      },
+      {
+        "exact_match": true,
+        "field": "parameter_sha256",
+        "pr102": "9cc1002eeb1cba1821a1888bc44b13965fd44ec14160875e09aa0db94d8d81e6",
+        "pr103": "9cc1002eeb1cba1821a1888bc44b13965fd44ec14160875e09aa0db94d8d81e6"
+      },
+      {
+        "exact_match": true,
+        "field": "amd_bounds_sha256",
+        "pr102": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+        "pr103": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1"
+      },
+      {
+        "exact_match": true,
+        "field": "uv_species_W",
+        "pr102": "411",
+        "pr103": "411"
+      },
+      {
+        "exact_match": true,
+        "field": "uv_gstar",
+        "pr102": "186",
+        "pr103": "186"
+      },
+      {
+        "exact_match": true,
+        "field": "uv_supertrace",
+        "pr102": "-129",
+        "pr103": "-129"
+      },
+      {
+        "exact_match": true,
+        "field": "klt_exact_psd_blocks",
+        "pr102": "50",
+        "pr103": "50"
+      },
+      {
+        "exact_match": true,
+        "field": "klt_determinant",
+        "pr102": "+1/72",
+        "pr103": "+1/72"
+      },
+      {
+        "exact_match": true,
+        "field": "desert_3sigma_grid",
+        "pr102": "343/343",
+        "pr103": "343/343"
+      },
+      {
+        "exact_match": true,
+        "field": "desert_2sigma_grid",
+        "pr102": "125/125",
+        "pr103": "125/125"
+      },
+      {
+        "exact_match": true,
+        "field": "desert_degenerate",
+        "pr102": "0/27",
+        "pr103": "0/27"
+      },
+      {
+        "exact_match": true,
+        "field": "amd01_admitted",
+        "pr102": "72/72",
+        "pr103": "72/72"
+      },
+      {
+        "exact_match": true,
+        "field": "amd01_controls",
+        "pr102": "8/8",
+        "pr103": "8/8"
+      },
+      {
+        "exact_match": true,
+        "field": "page_rotations",
+        "pr102": "128",
+        "pr103": "128"
+      },
+      {
+        "field": "M_U_GeV",
+        "pr102": 1.678874e+16,
+        "pr102_display": "1.678874e16",
+        "pr103": 1.6788739359987566e+16,
+        "rel_diff": 3.8121528715079273e-08,
+        "within_rounding": true
+      },
+      {
+        "field": "Lambda_sp_W48_GeV",
+        "pr102": 3.989027e+16,
+        "pr102_display": "3.989027e16",
+        "pr103": 3.9890272957338536e+16,
+        "rel_diff": 7.413683928436684e-08,
+        "within_rounding": true
+      },
+      {
+        "field": "Lambda_sp_Cinf_GeV",
+        "pr102": 4.012194e+16,
+        "pr102_display": "4.012194e16",
+        "pr103": 4.012193641151325e+16,
+        "rel_diff": 8.943951244630743e-08,
+        "within_rounding": true
+      },
+      {
+        "field": "A_min_W48_ellP2",
+        "pr102": 1177000.0,
+        "pr102_display": "1.177e6",
+        "pr103": 1177177.7498705785,
+        "rel_diff": 0.00015101943124768528,
+        "within_rounding": true
+      },
+      {
+        "field": "A_min_Cinf_ellP2",
+        "pr102": 1164000.0,
+        "pr102_display": "1.164e6",
+        "pr103": 1163623.0,
+        "rel_diff": 0.0003238831615120275,
+        "within_rounding": true
+      },
+      {
+        "field": "A13_root_at_1000p5_MP",
+        "pr102": 0.00431,
+        "pr102_display": "0.00431",
+        "pr103": 0.00430828470419949,
+        "rel_diff": 0.0003979804641552924,
+        "within_rounding": true
+      },
+      {
+        "field": "Theorem_A_UV_edge",
+        "pr102": 193.41,
+        "pr102_display": "193.41",
+        "pr103": 193.40538461538463,
+        "rel_diff": 2.3863216045514335e-05,
+        "within_rounding": true
+      },
+      {
+        "field": "sin_delta_F123",
+        "pr102": 0.646933,
+        "pr102_display": "0.646933",
+        "pr103": 0.6469327245736227,
+        "rel_diff": 4.2574173409125323e-07,
+        "within_rounding": true
+      },
+      {
+        "field": "Delta_N_eff_F123",
+        "pr102": 0.138538,
+        "pr102_display": "0.138538",
+        "pr103": 0.13853800256792867,
+        "rel_diff": 1.8535915599017463e-08,
+        "within_rounding": true
+      },
+      {
+        "field": "T_dec_F123_GeV",
+        "pr102": 20220000.0,
+        "pr102_display": "2.022e7",
+        "pr103": 20219351.499361098,
+        "rel_diff": 3.207223733443063e-05,
+        "within_rounding": true
+      },
+      {
+        "field": "inflation_n_s",
+        "pr102": 0.964896,
+        "pr102_display": "0.964896",
+        "pr103": 0.9648955014624462,
+        "rel_diff": 5.166749098293473e-07,
+        "within_rounding": true
+      },
+      {
+        "field": "inflation_r",
+        "pr102": 0.003567,
+        "pr102_display": "0.003567",
+        "pr103": 0.003566989224270588,
+        "rel_diff": 3.0209502136445197e-06,
+        "within_rounding": true
+      },
+      {
+        "field": "inflation_A_s",
+        "pr102": 2.07767e-09,
+        "pr102_display": "2.07767e-9",
+        "pr103": 2.0776651260807297e-09,
+        "rel_diff": 2.345858230725464e-06,
+        "within_rounding": true
+      },
+      {
+        "field": "axion_f_a_GeV",
+        "pr102": 190160000000.0,
+        "pr102_display": "1.9016e11",
+        "pr103": 190160000000.0,
+        "rel_diff": 0.0,
+        "within_rounding": true
+      },
+      {
+        "field": "axion_m_a_microeV",
+        "pr102": 30.06,
+        "pr102_display": "30.06",
+        "pr103": 30.055532183424482,
+        "rel_diff": 0.00014862995926535387,
+        "within_rounding": true
+      },
+      {
+        "field": "axion_Omega_h2",
+        "pr102": 0.119994,
+        "pr102_display": "0.119994",
+        "pr103": 0.11999445698985328,
+        "rel_diff": 3.8084391992814443e-06,
+        "within_rounding": true
+      },
+      {
+        "field": "spurion_relative_M_U_shift",
+        "pr102": -1.89e-07,
+        "pr102_display": "-1.89e-7",
+        "pr103": -1.8886490593672534e-07,
+        "rel_diff": 0.0007147834035697131,
+        "within_rounding": true
+      }
+    ],
+    "lean_reconciliation": {
+      "combined_pr1_to_pr103_including_w52_tracks_1_2": 8915,
+      "pr102_archived_through_pr101": 8804,
+      "pr102_local_docs_ledger": 20,
+      "pr103_zero_axiom_master": 91
+    },
+    "pr103_verdict": "PINNED_FINISH_LINE_A_VERIFIED",
+    "regge_source_distinction": {
+      "both_below_2": true,
+      "difference": 6.349965837282312e-05,
+      "pr102_docs_mention_1p99813": true,
+      "pr102_source": "exploratory/wave51_audit_x_horizon_page_5pt_r3/results/regge.json (cross-family audit production rows)",
+      "pr102_value": 1.99813,
+      "pr103_report_mentions_1p9980665003": true,
+      "pr103_source": "exploratory/wave51_horizon_page_5pt_r3/results/spark_payload.json (24 primary production rows)",
+      "pr103_value": 1.9980665003416271
+    },
+    "regulator_separation": {
+      "pr102_synth_explicit_separation": true,
+      "pr102_tex_explicit_separation": true,
+      "pr102_v16_contains_baseline_sha": true,
+      "pr103_card_no_identification": true,
+      "pr103_card_regulators_present": true
+    }
+  },
+  "tamper_38_replay": {
+    "caught_by_physical_or_structural_check": 14,
+    "caught_solely_by_pinned_digest": 24,
+    "control_verdict": "PINNED_FINISH_LINE_A_VERIFIED",
+    "reducer_sha256": "aa315ea98b0089ef0f9098322c3f10f1d464c602a847522399bb7f15db689766",
+    "rejected_count": 38,
+    "total_vectors": 38,
+    "vectors": {
+      "E01": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "E02": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "E03": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "E04": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "E05": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "E06": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "E07": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "E08": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "E09": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "E10": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "E11": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "E12": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "E13": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "E14": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "E15": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "E16": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "E17": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "E18": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "F01": {
+        "caught_by_physical_or_structural_check": true,
+        "caught_solely_by_pinned_digest": false,
+        "reason": "VL singular values vs texture",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "F02": {
+        "caught_by_physical_or_structural_check": true,
+        "caught_solely_by_pinned_digest": false,
+        "reason": "T_frag ratio",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "F03": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "F04": {
+        "caught_by_physical_or_structural_check": true,
+        "caught_solely_by_pinned_digest": false,
+        "reason": "quadrature error: bose_max_rel_err",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "F05": {
+        "caught_by_physical_or_structural_check": true,
+        "caught_solely_by_pinned_digest": false,
+        "reason": "Horizon card commit",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "F06": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert_boxes",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "F07": {
+        "caught_by_physical_or_structural_check": true,
+        "caught_solely_by_pinned_digest": false,
+        "reason": "wall T_form",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "F08": {
+        "caught_by_physical_or_structural_check": true,
+        "caught_solely_by_pinned_digest": false,
+        "reason": "card/evidence y_u_Phi",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "F09": {
+        "caught_by_physical_or_structural_check": true,
+        "caught_solely_by_pinned_digest": false,
+        "reason": "nonfinite report value",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "F10": {
+        "caught_by_physical_or_structural_check": true,
+        "caught_solely_by_pinned_digest": false,
+        "reason": "four-history spread",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "H01": {
+        "caught_by_physical_or_structural_check": true,
+        "caught_solely_by_pinned_digest": false,
+        "reason": "Horizon card/ledger metadata",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "H02": {
+        "caught_by_physical_or_structural_check": true,
+        "caught_solely_by_pinned_digest": false,
+        "reason": "Horizon KLT determinant",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "H03": {
+        "caught_by_physical_or_structural_check": true,
+        "caught_solely_by_pinned_digest": false,
+        "reason": "Horizon card/ledger metadata",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "H04": {
+        "caught_by_physical_or_structural_check": true,
+        "caught_solely_by_pinned_digest": false,
+        "reason": "Horizon card/ledger metadata",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "H05": {
+        "caught_by_physical_or_structural_check": true,
+        "caught_solely_by_pinned_digest": false,
+        "reason": "Horizon card/ledger metadata",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "H06": {
+        "caught_by_physical_or_structural_check": true,
+        "caught_solely_by_pinned_digest": false,
+        "reason": "Horizon Spark identity runId",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "T1": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "T2": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "T3": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      "T4": {
+        "caught_by_physical_or_structural_check": false,
+        "caught_solely_by_pinned_digest": true,
+        "reason": "pinned content: desert",
+        "rejected": true,
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    }
+  }
+}
