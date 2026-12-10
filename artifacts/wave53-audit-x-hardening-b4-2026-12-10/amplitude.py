@@ -1,7 +1,7 @@
 """Exact split-signature Yang-Mills currents and gravitational KLT contraction."""
 from fractions import Fraction as Q
 from functools import cache
-from itertools import permutations
+from itertools import combinations, permutations
 from math import prod
 import random
 
@@ -23,7 +23,7 @@ def outer(a,b):
 
 
 def dot(a,b):
-    return (a[0]*b[3]+a[3]*b[0]-a[1]*b[2]-a[2]*b[1])/2
+    return (a[0]*b[3]+a[3]*b[0]-a[1]*b[2]-a[2]*b[1])/2 + sum(x*y for x,y in zip(a[4:],b[4:]))
 
 
 def conserve(lam,til):
@@ -45,19 +45,19 @@ def point(seed):
         mom = tuple(outer(a,b) for a,b in zip(lam,til))
         if all(any(m) and dot(m,m)==0 for m in mom) and all(
             dot(add(*(mom[i] for i in subset)),add(*(mom[i] for i in subset)))
-            for length in (2,3) for subset in __import__("itertools").combinations(range(6),length)
+            for length in (2,3) for subset in combinations(range(6),length)
         ):
             return lam,til
 
 
-def gauge_amplitudes(lam,til,minus,ward=None,reference=31):
+def bosonic_currents(lam,til,minus,ward=None,reference=31,scalars=()):
     """Color-ordered off-shell cubic and quartic Yang-Mills recursion."""
-    mom = tuple(outer(a,b) for a,b in zip(lam,til))
+    mom = tuple((*outer(a,b),Q(0)) for a,b in zip(lam,til))
     ref = (Q(1),Q(reference))
     pol = tuple(
-        mom[i] if ward==i else
-        mul(1/bracket(til[i],ref),outer(lam[i],ref)) if i in minus else
-        mul(1/bracket(ref,lam[i]),outer(ref,til[i]))
+        mom[i] if ward==i else (Q(0),Q(0),Q(0),Q(0),Q(1)) if i in scalars else
+        (*mul(1/bracket(til[i],ref),outer(lam[i],ref)),Q(0)) if i in minus else
+        (*mul(1/bracket(ref,lam[i]),outer(ref,til[i])),Q(0))
         for i in range(len(lam))
     )
 
@@ -87,6 +87,12 @@ def gauge_amplitudes(lam,til,minus,ward=None,reference=31):
             return pol[word[0]]
         p = momentum(word)
         return mul(1/dot(p,p),numerator(word))
+
+    return momentum,current,numerator,pol
+
+
+def gauge_amplitudes(lam,til,minus,ward=None,reference=31):
+    _,_,numerator,pol = bosonic_currents(lam,til,minus,ward,reference)
 
     @cache
     def amplitude(word):
