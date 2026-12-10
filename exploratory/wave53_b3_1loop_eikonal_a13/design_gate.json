@@ -1,0 +1,28 @@
+{
+  "track": "W53-B3-1LOOP-EIKONAL-A13",
+  "baseline": "5687dc29cd4e69748a14efe7f4fa9e0e227b1315",
+  "forbidden_ancestors": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a2850eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "loop": {
+    "anchors": 220,
+    "nodes": [1344, 5088],
+    "relative_resolution": 1e-6,
+    "singular_excess_tolerance": 1e-9,
+    "required": [
+      "hermitian_asymptotic_tree",
+      "complete_two_body_projectors",
+      "s_cut",
+      "crossed_u_cut",
+      "triangle_matching",
+      "fixed_dispersive_subtractions",
+      "linear_order_optical_theorem"
+    ]
+  },
+  "shapiro": {"mu_squared_over_m_squared": [1e-12, 1e-4]},
+  "species": {"alpha_range": [10.5, 10000], "weights": [292, 411], "thresholds": [0.01, 0.1, 0.5, 1, 2]},
+  "disk": {"energies": [64, 100, 250, 625], "width": 1, "relative_mesh_tolerance": 1e-10}
+}
