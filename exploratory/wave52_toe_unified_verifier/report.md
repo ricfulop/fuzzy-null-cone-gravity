@@ -21,6 +21,21 @@ The Task-0 freeze `8992928ab2804b13eff4eca43b6a0016a52092b5` fixes the source di
 
 The Pure-Init Lean 4.36.0 certificate compiles using `lean -j1`. It covers exact charge and species arithmetic, the normalized KLT residue, the finite Regge, stress and cavity bounds, the Page sign intervals, and other cross-pillar implications of the pinned numerical intervals. It has 91 theorems and 91 live rejected statement mutations, zero warnings, zero explicit imports and zero unfinished proofs. Its statement audit enumerates the axioms for each theorem. The nine GigaLean records are read-only declaration metadata. The stored index commit for this repository is PR #100, even though the numerical benchmark is anchored at PR #101. [Lean certificate](lean/ToEUnifiedMaster.lean) · [Lean audit](results/lean_audit.json) · [GigaLean pins](results/gigalean_crossref.json)
 
+## DGX Spark replay
+
+The admitted replay ran on `spark-0808` using its aarch64 CPU for 281.52 seconds, with $0 paid spend. The 600,002-byte gzip snapshot descends directly from the slim base `1f63a926e7cb3d70c21635b74ee96f8847aefbf9`. The replay checked 18 canonical and corner RGE points, the mass-degenerate controls, CP-normalized off-shell kinetics, all 98 AMD-01 invocations, area-scaled compact convergence, 50 exact KLT blocks, and 11 W292 horizon roots alongside the W292 and W411 perturbative calibrations. The 98 scores include 72 Desert cases, 8 negative controls and 18 Horizon and smooth-kernel scores with their registered outcomes.
+
+The archive also includes the fresh 24-variant fragmentation sweep, no-scattering control, quadratures and wall histories, and the four-history spread. Six calls in the no-scattering control recovered under LSODA after a BDF divide-by-zero warning. LSODA emitted machine-step diagnostics. The accepted control gave $T_{\rm frag}=6.1221291475\times10^8$ GeV and agreed with the local BDF archive to about $1.6\times10^{-10}$ relative. The transport SHA-256 is `41feae5546af32cc54793e7226afaaa7cb0f0b516ca92fd86e28ae2033b053c0`. All 11 chunk digests and six uncompressed payload digests were verified. [Spark transport and ledger](results/spark_replay.json)
+
+| Run | Slim snapshot commit | Terminal result |
+| --- | --- | --- |
+| `19dc4fbd-5084-4704-8784-c93118fde8ce` | `4458a864afc16f816ebc4f49a310af86cdc17f3c` | Missing tensor-oracle module at startup. |
+| `e186ede1-34ec-4e46-9e5d-28fa7d1cbce8` | `00104e9dc90796335231a132ea25ac89b4388cd7` | All 18 RGE points completed. BDF stopped at the no-scattering control. |
+| `8f99f9fc-c44b-4728-87af-911f1682307e` | `a5881c9ab60c19194a6fe6ac8fa7539ad61cb3fc` | The reheating child exited successfully. The parser stopped on a native diagnostic line. |
+| `fd515cd9-35e7-416e-8e0e-2db87cf0ec7f` | `11af4d35fcdc80dfcb895ef47b48859f6d898b84` | Complete, verified and harvested. |
+
+The accepted experiment ID is `b0d271a5-33c6-4897-abc6-00ab2e2a6f6b`. The earlier experiment ID is `fb9b5e71-4ae1-4ff9-b567-defc7093c8a8`.
+
 ## Figures
 
 The figures show deterministic archived values, finite sampled ranges and controls. Each PDF embeds Arial only, and each PNG is 300 dpi. All five final PNGs were visually checked for label overlap and clipping. [Figure data](results/figure_data.json)

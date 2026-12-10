@@ -17,6 +17,13 @@ from verdict import DESIGN, close, digest, finite_tree, parse, read_sources, req
 
 SLIM = DESIGN["forbidden_ancestors"][-1]
 LANE = "exploratory/wave52_toe_unified_verifier"
+ACCEPTED_RECEIPT = {
+    "run":"fd515cd9-35e7-416e-8e0e-2db87cf0ec7f",
+    "experiment_slug":"w52-unified-verifier-spark-recovery",
+    "experiment_id":"b0d271a5-33c6-4897-abc6-00ab2e2a6f6b",
+    "commit":"11af4d35fcdc80dfcb895ef47b48859f6d898b84",
+}
+TRANSPORT_SHA256 = "41feae5546af32cc54793e7226afaaa7cb0f0b516ca92fd86e28ae2033b053c0"
 REPLAY_KEYS = ("run", "experiment", "commit", "host", "architecture", "paid_usd", "bundle_sha256")
 
 
@@ -142,6 +149,8 @@ def science(payload, sources):
 def validate_saved(saved, sources, repo):
     end, data = decode(saved["transport"])
     recorded = saved["admission_record"]
+    transport_sha = digest(("\n".join(saved["transport"])+"\n").encode())
+    require(recorded == ACCEPTED_RECEIPT and transport_sha == TRANSPORT_SHA256, "pinned Wave 52 transport")
     require(all(end[key] == recorded[key] for key in ("run","commit"))
             and end["experiment"] == recorded["experiment_slug"]
             and re.fullmatch(r"[a-f0-9-]{36}", recorded["experiment_id"]), "tracked Spark identity")
@@ -151,7 +160,7 @@ def validate_saved(saved, sources, repo):
     science(data,sources)
     return {"ledger": end | {"archive_gzip_bytes":saved["archive_gzip_bytes"],
                              "experiment_id":recorded["experiment_id"],
-                             "transport_sha256": digest(("\n".join(saved["transport"])+"\n").encode())},
+                             "transport_sha256": transport_sha},
             "payload": data}
 
 

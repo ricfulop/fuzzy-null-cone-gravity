@@ -69,6 +69,7 @@ def data_for(card,sources):
             "KLT_determinant":sc["KLT_det"],
         },
         "04_desert_grid": {
+            "offset_order":["top_mass","strong_coupling","Higgs_mass"],
             "mass_split":[{"offsets":r["offsets"],"M_U":r["M_U"],"Higgs":r["min_lambda_H"]}
                           for r in sources["desert_boxes"]["3"]],
             "control":[{"offsets":r["offsets"],"M_U":r["M_U"]} for r in rge["controls"]["degenerate_rQD1_cube"]],
@@ -144,7 +145,7 @@ def draw(name, d):
     elif name.startswith("04"):
         for key,color,mark,label in (("mass_split",BLUE,"o","Mass-split model"),("control",ORANGE,"x","Degenerate control")):
             rows=d[key]
-            a.scatter([r["offsets"][2] for r in rows],[r["M_U"]/1e16 for r in rows],
+            a.scatter([r["offsets"][d["offset_order"].index("strong_coupling")] for r in rows],[r["M_U"]/1e16 for r in rows],
                       alpha=.65,color=color,marker=mark,s=14,label=label)
         a.axhline(d["proton_floor_GeV"]/1e16,color=GREY,lw=1,ls="--",label="Proton-decay floor")
         a.set(xlabel="Strong-coupling input offset (σ)",ylabel="Unification scale (1e16 GeV)",ylim=(.44,2.70))

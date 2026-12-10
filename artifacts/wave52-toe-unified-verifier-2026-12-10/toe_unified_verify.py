@@ -55,7 +55,7 @@ def payload(sources, archive, fresh=None):
     close(scale["lambda_GeV"]["292"], w48*math.sqrt(411/292), "W292 to W411 ceiling")
     old_area = sources["horizon_design"]["h1"]["audit_area_min"][1]
     close(scale["A_min"]["411"], 32*math.pi**2*(MP/w48)**2, "W48 area floor")
-    require(old_area == 1163623 < scale["A_min"]["411"] < 2**21, "Horizon area floor hierarchy")
+    require(old_area == math.ceil(32*math.pi**2*(MP/cinf)**2) == 1163623 < scale["A_min"]["411"] < 2**21, "Horizon area floor hierarchy")
 
     rotations = sources["horizon_audit_page"]
     require(len(rotations) == 4 and all(len(x["rotated"]) == 32 for x in rotations), "Page rotation coverage")
@@ -220,7 +220,7 @@ def payload(sources, archive, fresh=None):
                               "rank2_VL_singular_values": {q: rge["decay"][q+"_singular_values"] for q in ("d","q")},
                               "M_U_GeV": rge["M_U"], "PQ_A": axion,
                               "AMD01_admitted": 72, "AMD01_negative_rejected": 8},
-            "6_Coupled_Audit": {"repair_sets": sorted(repairs), "verdict": sources["desert_audit"]["verdict"],
+            "6_Coupled_Audit": {"repair_sets": sorted(repairs, key=lambda key: int(key[1:])), "verdict": sources["desert_audit"]["verdict"],
                                "CP_normalized_off_shell_Phi2": {"sin_delta": off["sin_delta_fit"],
                                                                 **off["three_gen"]},
                                "covariant_two_field_inflation": {k: inf[k] for k in ("n_s","r","A_s")},

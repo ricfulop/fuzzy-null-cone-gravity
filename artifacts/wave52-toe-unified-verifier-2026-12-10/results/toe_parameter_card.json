@@ -684,9 +684,9 @@
       "repair_sets": [
         "F0",
         "F1",
-        "F123",
         "F2",
-        "F3"
+        "F3",
+        "F123"
       ],
       "spurion_max_FCNC_ratio": 1.9278973386191657e-23,
       "spurion_relative_M_U_shift": -1.8886490593672534e-07,
@@ -783,6 +783,71 @@
     "relation": "distinct definitions, no regulator identification"
   },
   "schema": 4,
+  "spark": {
+    "architecture": "aarch64",
+    "archive_gzip_bytes": 600002,
+    "bundle_sha256": "5d50c9f4f379f3276de81105451660ceb46a00f71c875b3cd08ab426690cb7fe",
+    "commit": "11af4d35fcdc80dfcb895ef47b48859f6d898b84",
+    "experiment": "w52-unified-verifier-spark-recovery",
+    "experiment_id": "b0d271a5-33c6-4897-abc6-00ab2e2a6f6b",
+    "host": "spark-0808",
+    "packets": {
+      "amd": {
+        "auxiliary_stdout_lines": 0,
+        "bytes": 8629,
+        "chunks": 1,
+        "sha256": "a056de23f6b5ab8917b7d8233c19da593b6a06242458e7620e57e25e8aa8eef1"
+      },
+      "desert": {
+        "auxiliary_stdout_lines": 0,
+        "bytes": 2575,
+        "chunks": 1,
+        "sha256": "62731add629e93179a06b7cef04b1ece73a662cc98ec3d72c51ee911c16b80bc"
+      },
+      "horizon": {
+        "auxiliary_stdout_lines": 0,
+        "bytes": 12963,
+        "chunks": 4,
+        "sha256": "664317954ab44272cf1343581a461dd14cce704025166097383e64159d13c568"
+      },
+      "offshell": {
+        "auxiliary_stdout_lines": 0,
+        "bytes": 1066,
+        "chunks": 1,
+        "sha256": "5474f0db091ad1b7b98286a327554258bba5835ba950dd1bedfd3d4d0c213b45"
+      },
+      "reheating": {
+        "auxiliary_stdout_lines": 8,
+        "bytes": 8574,
+        "chunks": 3,
+        "sha256": "f3315e493ba91da1360ae96a7dbbf29457e1c7e72c06b4f5df021c2d110038ef"
+      },
+      "species": {
+        "auxiliary_stdout_lines": 0,
+        "bytes": 2672,
+        "chunks": 1,
+        "sha256": "911e3e3fd6296bddda3fb5d772f8993cd0c7169b2429dd475452e1e796f9c423"
+      }
+    },
+    "paid_usd": 0,
+    "run": "fd515cd9-35e7-416e-8e0e-2db87cf0ec7f",
+    "transport_sha256": "41feae5546af32cc54793e7226afaaa7cb0f0b516ca92fd86e28ae2033b053c0",
+    "wall_s": 281.51652026805095
+  },
+  "spark_replay_summary": {
+    "AMD01_total": 98,
+    "horizon_roots": 11,
+    "no_2to2_LSODA_fallback_calls": 6,
+    "points": 18,
+    "stages": [
+      "amd",
+      "desert",
+      "horizon",
+      "offshell",
+      "reheating",
+      "species"
+    ]
+  },
   "track": "W52-TOE-UNIFIED-VERIFIER",
   "uv_spectrum": {
     "E_over_N": "2/3",
