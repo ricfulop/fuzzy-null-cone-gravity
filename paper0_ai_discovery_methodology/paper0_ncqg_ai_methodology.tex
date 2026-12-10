@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,graphicx,booktabs,tabularx}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{xurl,array,placeins}
+\usepackage[numbers]{natbib}
+\setlength{\bibsep}{0pt}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\allowdisplaybreaks
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.78}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+
+\newcommand{\evidencerevision}{4b398291063aafcf5cf3ff5d8033d91481df7460}
+\newcommand{\archivepath}[1]{\href{https://github.com/ricfulop/fuzzy-null-cone-gravity/blob/\evidencerevision/#1}{\nolinkurl{#1}}}
+
+\title{Adversarial Multi-Agent Discovery in Theoretical Physics:\\
+Motivation, Verification Architecture, and Roadmap for Null-Cone Quantum Gravity}
+\author{Ric Fulop\\Center for Bits and Atoms, Massachusetts Institute of Technology}
+\date{Null-Cone Quantum Gravity 0 \quad $\cdot$ \quad December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Large language models draft plausible equations faster than a human referee can read them, creating an acute reliability hazard for theoretical physics. Confirmation bias, silent coding errors, and conflation of distinct approximations survive fluent prose whenever the same agent proposes a claim and writes its own check. We pursued null-cone quantum gravity because its claims about finite state counting, gravitational scattering, and horizon thermodynamics reduce to exact algebraic, numerical, and formal tests that reject hand-waving.
+
+This paper explains why we chose that problem and how a human-steered, cross-family adversarial workflow drove fifty-five falsification-first waves over thirteen days with zero remote cloud GPU spend across the final forty-six waves. Each wave froze its acceptance gate and verdict code in Git before running, executed in isolated worktrees, and faced an independent model family rebuilding the calculation from first principles. Audited telemetry records $38.70\times 10^9$ I/O tokens across 469 sessions, 18,612 turns, 44,393 tool invocations, 9,325 merged Pure-Init Lean 4.36.0 source declarations, 12 read-only GigaLean pins covering 320 declarations across 2.72 million Lean 4 files and 83.11 million declarations, and a 252-node interactive campaign map. We document concrete errors caught by cross-family audits, distinguish finite formal witnesses from continuum physics proofs, and map the reading order across Papers I through VI and the Technical Supplementary.
+\end{abstract}
+
+\section{Why null-cone quantum gravity}
+A flash of light emitted at one spacetime event and a return signal received later enclose a causal diamond. Every interior event communicates with both tips, and intersecting light sheets meet at a two-dimensional spatial cut called a corner. Because gravitational focusing ties area and energy directly to the geometry of those light sheets, causal diamonds offer a concrete setting to test a central question of quantum gravity: how many quantum states fit inside a finite region, and can finite boundary data reproduce four-dimensional gravitational interactions?
+
+This campaign opened on November 27, 2026 as a direct falsification test of Chandrasekaran's null-cone quantization proposal \cite{Chandrasekaran}. Rather than treating the proposal philosophically, we tested its state-counting and clock assumptions with symbolic algebra, finite enumeration, and machine-checked proofs. Within twenty-four hours, independent checks exposed four continuum breakdowns: a circular dependency between two steps of the original proof, zero-point clock noise growing quadratically with angular cutoff and collapsing the clock subspace, a quadratic ultraviolet divergence once four-dimensional angles are restored, and perturbative graviton entropy scaling as $S^{3/4}$ rather than the horizon area law $S$.
+
+What followed set the rules for the entire program. When we built an explicit finite-state matrix model on a fuzzy sphere to repair the state sum, an independent audit tried to break our own action and caught five structural flaws, including an accidental symmetry forcing cubic graviton vertices to zero, a missing shift coupling distorting radial wave speeds, and a flat target-space truncation leaving a $24.5\%$ four-graviton residual. Rather than patching those flaws inside one overstretched draft, we split the work strictly by scope: Paper I preserves the finite matrix model honestly, Paper II rebuilds interacting continuum Einstein gravity, Paper III isolates finite-matrix thermal bootstrap methodology, Paper IV tests four-dimensional graviton scattering and rival theories, Paper V confronts observational datasets and open frontiers, and Paper VI isolates the exact finite-shell Lorentz partial-trace obstruction.
+
+Theoretical physics proved to be an unforgiving proving ground for AI-assisted discovery. Unlike loose coding benchmarks, conservation laws, crossing symmetry, Kawai--Lewellen--Tye (KLT) double-copy relations \cite{KLT,BernGrant}, optical positivity \cite{Camanho,CaronHuot}, and exact algebraic identities leave zero room for fluent bluffing. Dropped boundary terms, off-by-one recurrences, or conflated cutoffs with opposite scaling slopes fail immediately under independent numerical or formal replay. This paper documents the workflow that made those catches systematic, reports the complete audited telemetry record, and guides readers through the series.
+
+\section{Closed-loop adversarial discovery architecture}
+Unchecked multi-agent loops fail in predictable ways. A builder agent that writes both solver and unit tests often duplicates the same conceptual error in both files, and an autonomous loop facing a missed tolerance can drift thresholds or filter subsets until checks turn green. To block confirmation bias and metric drift, we organized the campaign as a six-stage closed loop with human scientific steering at the top and fail-closed verification at the bottom (Fig.~\ref{fig:architecture}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/fig01_ai_discovery_architecture.pdf}
+\caption{\textbf{Closed-loop adversarial discovery architecture and verified catches.} (a) Six-stage workflow separating human formulation, pre-compute immutable gate freezing, isolated parallel execution, cross-family adversarial reconstruction, fail-closed schema validation, and selective promotion. (b) Four documented errors and scope gaps uncovered by independent cross-family audits across fifty-five waves.}
+\label{fig:architecture}
+\end{figure}
+
+Each wave opens with human formulation of a falsifiable question, explicit physical scope bounds, and a sharp decision rule separating survival from refutation. Before compute or proof search begins, Stage 2 freezes the acceptance contract in a dedicated Git commit containing the JSON design gate, pure-function verdict reducer, and custody tests. Later checks confirm byte-for-byte that those frozen files never changed after results arrived, blocking post-hoc threshold drift.
+
+Stage 3 executes inside an isolated Git worktree anchored on a pinned commit from the main branch so parallel agents cannot overwrite shared state. Work splits across four lanes: Python, SciPy, CVXPY, and 110-to-160-digit arbitrary-precision solvers; local Lean 4.36.0 theorem compilation \cite{deMouraLean4} with strict warning-as-error checks and live mutation testing; read-only HTTP GET search and declaration slicing against GigaLean.org \cite{GigaLeanOrg}; and local CPU or on-premise NVIDIA DGX Spark runs over SSH without remote cloud GPUs.
+
+Stage 4 enforces cross-family adversarial auditing. After a builder from one model family (such as OpenAI GPT or Claude) commits a reproducible result, a fresh agent from a different family (such as Gemini or Claude against OpenAI) rebuilds the governing equations from first principles without importing builder code. The auditor replays the target in a disposable single-branch Git clone, runs counterfactual substitutions, injects hostile tamper fixtures against the verifier and reducer, and classifies the packet as verified, amended, or refuted. Stage 5 applies a fail-closed schema gate binding every artifact by SHA-256 digest, recompiling Lean proofs live, checking Arial-only zero-raster vector figures, and confirming four excluded historical commits remain unreachable. Only packets clearing both gates advance to Stage 6 for inclusion in the 252-node campaign map and manuscripts; any amended or refuted verdict routes back to Stage 1 to design the next falsification cycle.
+
+\section{Representative catches from cross-family audits}
+An orchestration architecture earns trust through the mistakes it stops from reaching print. Across fifty-five waves, cross-family audits repeatedly caught subtle defects that had already passed self-written unit tests and initial compilation checks. Table~\ref{tab:catches} summarizes four representative catches from the final synthesis and hardening cycle.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Representative errors and scope gaps uncovered by independent cross-family audits, pinned at revision \texttt{4b398291}.}\label{tab:catches}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.28\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Caught defect & Failure mode & Independent witness & Enforced rule \\
+\midrule
+Boundary-layer Horner bug &
+Extra $\varepsilon$ factor gave $99.99\%$ error; self-test copied bug ($6.46\times 10^{-27}$). &
+Euler-reflection solver restored $7.41\times 10^{-12}$ on 26 probes; explained $5.81\times 10^{-12}$ drift. &
+Never import builder kernels; rebuild boundary layers independently. \\
+\addlinespace[2pt]
+Vacuum integrality \& Barrow slope &
+$43/672$ rescaling matched $a_0=-129$; Barrow $w_a$ claimed universally positive. &
+Half-level $-132{,}096/7$ (blocks in $8\mathbb{Z}$); direct derivative gave $w_a=-0.0128310$ in box. &
+Check exact rational integrality; search entire box for sign flips. \\
+\addlinespace[2pt]
+Levels 5--7 verifier hardening &
+Boolean-as-int confusion; hardened checker still passed rebound \texttt{true = true} and omitted pins. &
+Rejections rose 53 to 108/108; Level-7 found 4 wrong acceptances, 2 binary64 gaps in 29 cases. &
+Bind exact theorem signatures, pin ledgers, and numeric domains. \\
+\addlinespace[2pt]
+18-theorem Lean census gap &
+Historical tally claimed 9,319 base + 24 new (9,343) without excluding mirror copies. &
+First-parent census across 388 source files gave 9,301 + 24 = 9,325 declarations. &
+Exclude mirror folders; block rollup on any count discrepancy. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The boundary-layer Horner bug shows why independent implementation beats running extra tests on the same code. In the one-loop eikonal study, a helper evaluated a small-parameter expansion using Horner's rule over an array prepending $c_0=0$, then multiplied by the expansion parameter a second time after the loop. All twenty-six boundary-layer probes carried $99.99\%$ to $99.9999\%$ relative error against 60-digit arithmetic. Because the builder's own test copied the same indexing bug, it reported $6.46\times 10^{-27}$ agreement, and because the boundary layer had small measure in the spin-two partial-wave integral, the integrated wave shifted by only parts in $10^{12}$. A cross-family auditor working from Euler's reflection identity without reading the builder's loop isolated the extra factor, explained the $5.81\times 10^{-12}$ high-energy residual, and confirmed that fixing the slice restored $7.41\times 10^{-12}$ agreement.
+
+The vacuum-energy audit applied the same pressure to physics claims. A misaligned supersymmetry modular tower canceled $33.98$ and $61.35$ decimal orders of magnitude at proper times $0.08$ and $0.05$ by level 1,400. To match the matter supertrace $\mathrm{Str}(M^0)=-129$ of our particle benchmark, the builder rescaled the compact tower by $43/672$. Independent rational arithmetic proved that this rescaling sends the half-level count to $-132{,}096/7$, ruling out an integer state count, while integer combinations in that block family stay divisible by eight and never reach $-129$. Separately, direct differentiation and integration of the Barrow holographic dark-energy equations gave $w_a = -0.0128310$ at $q_b = 0.4$, $\Delta = 0.4$, $\Omega_{\mathrm{DE},0} = 0.94$, and $\Omega_{r,0} = 9.2\times 10^{-5}$ inside the original fitting box, refuting a claimed universal sign rule while all nine registered holographic fits still missed the frozen Dark Energy Survey gate. The audit returned a refuted verdict while preserving the surviving ultraviolet cancellation.
+
+Verification software faced the same tests. Across three hardening revisions of the unified schema verifier, fail-closed rejections expanded from 53 to 71 to 108/108 archived fixtures, removing Python boolean-as-integer confusion (where \texttt{False} equals zero), duplicate JSON keys, Cyrillic lookalikes, and stale digests. Even after that 108/108 pass, a 29-fixture Level-7 cross-family audit exposed four wrong acceptances and two decimal-to-binary64 rounding gaps: substituting a valid \texttt{true = true} theorem with rebound ledgers passed the full bundle API, omitting the GigaLean pin ledger still verified twelve-pin claims, and a mixed record combining independent pillars under mismatched custody passed the standalone record CLI. The audit refuted the schema verifier and halted the master rollup at an explicit unverified verdict. Finally, the first-parent Lean source census across 388 tracked files (excluding mirrored artifact folders) reconciled every pull request from 103 through 122 to the single declaration, yielding $8{,}792 + 509 + 24 = 9{,}325$ versus the 9,343 historical tally and pinning an exact 18-declaration baseline discrepancy.
+
+\section{Audited token, session, tool, and compute economics}
+Claims about AI-accelerated research are hard to evaluate unless authors publish the real token, tool, and compute ledgers behind them. We extracted all aggregate campaign telemetry through the pinned base commit \texttt{4b398291} (December 10, 2026, 22:21:57 UTC) using a deterministic, read-only audit script (\texttt{telemetry\_audit.py}) that combines four verifiable inputs: the committed December 1, 2026 baseline audit JSON, a live Git and repository artifact census, deduplicated read-only SQLite telemetry queries across both local client databases up to a frozen cutoff of 22:22:00 UTC on December 10, 2026, and read-only GigaLean API summaries. Filtering at the exact timestamp of the base commit ensures that drafting this introductory paper does not contaminate the fifty-five-wave ledger and makes re-extraction idempotent.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.84\linewidth]{figures/fig02_campaign_telemetry_and_scale.pdf}
+\caption{\textbf{Audited campaign telemetry, formal growth, and compute economics} from the anonymized telemetry archive. (a) Left, log-scale breakdown of $38.70\times 10^9$ quantum-gravity I/O tokens through December 10, 2026; right, share of total I/O, output, and reasoning tokens by model family. (b) First-parent growth of verified Lean 4.36.0 declarations (left axis), interactive map nodes from versions 2 to 16, and merged pull requests (right axis). (c) Shift from 981 legacy cloud GPU runs in the opening nine waves to \$0.00 remote cloud GPU spend across the final forty-six waves.}
+\label{fig:telemetry}
+\end{figure}
+
+Table~\ref{tab:telemetry} compares the December 1 baseline against the full thirteen-day campaign ledger for the quantum-gravity project (\texttt{fuzzy-null-cone-gravity}) and transparently separates sibling research projects stored in the same local workspace database. Across 312.08 hours (November 27 to December 10, 2026), the quantum-gravity campaign consumed exactly $38{,}703{,}313{,}479$ total input and output tokens ($38.70\text{B}$) across 469 sessions (94 top-level sessions and 375 delegated or swarm sessions), 18,612 turns, 73,822 usage samples, and 44,393 project-linked distinct tool invocations. One coordinated multi-agent swarm executed 44 concurrent members and exchanged 12,647 structured board posts during a peak 24-hour surge on December 5 ($19.36\text{B}$ tokens in one day). By December 10, the repository contained 2,366 reachable commits, 131 first-parent commits on the main branch (121 merged pull-request commits spanning indices 1 through 123, with indices 69 and 78 unmerged, plus 10 direct foundation commits), 14,572 non-mirror tracked files, 5,268 Python scripts, 909 test files, 581 vector figure PDFs, and 132 vector SVGs.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Audited campaign telemetry comparing the committed December 1 baseline, the full quantum-gravity project through December 10 (cutoff 22:22:00 UTC), and the deduplicated multi-project local archive. Token accounting semantics hold with zero violations across all rows.}\label{tab:telemetry}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+Audited metric & Dec 1 baseline & QG campaign (Dec 10) & All local projects \\
+\midrule
+Active span (hours) & 105.9 & 312.08 & 358.45 \\
+Total I/O tokens & 5,272,296,949 & 38,703,313,479 & 50,526,728,010 \\
+\quad Input tokens & 5,233,717,768 & 38,423,151,491 & 50,180,365,405 \\
+\quad \quad Cache-read tokens (\% of I/O) & 4,977,788,273 (94.4\%) & 36,904,504,018 (95.4\%) & 48,309,376,188 (95.6\%) \\
+\quad \quad Cache-write tokens & 42,424,180 & 524,930,311 & 590,710,339 \\
+\quad \quad Fresh uncached input & 213,505,315 & 993,717,162 & 1,280,278,878 \\
+\quad Output tokens & 38,579,181 & 280,161,988 & 346,362,605 \\
+\quad \quad Reasoning tokens (\% of output) & 15,958,025 (41.4\%) & 147,584,293 (52.7\%) & 186,224,545 (53.8\%) \\
+Sessions (top-level + delegated) & 74 (30 + 44) & 469 (94 + 375) & 552 (170 + 382) \\
+Agent turns & 2,010 & 18,612 & 25,870 \\
+Usage samples (incomplete flag) & 12,708 (261) & 73,822 (11,334) & 95,162 (14,693) \\
+Distinct tool invocations & 11,777 & 44,393 & 63,065 \\
+Tracked local \& on-prem runs & 70 & 191 (0 billed cloud) & 662 (284 billed other) \\
+Legacy cloud GPU runs (opening 9 waves) & 484 & 981 & n/a \\
+Remote cloud GPU spend (final 46 waves) & \$0.00 & \$0.00 & n/a \\
+Verified Lean 4.36.0 declarations & 220 / 234 & 9,325 (388 files) & n/a \\
+Interactive map nodes & 25 (v2) & 252 (v16) & n/a \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two empirical patterns stand out in Fig.~\ref{fig:telemetry}. First, multi-turn scientific verification is overwhelmingly read-dominant and cache-friendly: $96.05\%$ of all input tokens ($95.35\%$ of total I/O) came from prompt-cache reads, while fresh uncached inputs made up $2.57\%$ ($993.7\text{M}$) and cache writes $1.36\%$ ($524.9\text{M}$). On the generation side, internal reasoning tokens accounted for $52.68\%$ of all output ($147.58\text{M}$ of $280.16\text{M}$ output tokens). Second, the three primary model families specialized sharply across roles. Gemini models handled the largest share of total I/O volume ($16.04\text{B}$, $41.45\%$, and $39.09\%$ of output), OpenAI models executed the highest count of fine-grained API steps ($58{,}419$ samples, $79.1\%$ of all project samples, $31.37\%$ of I/O), and Claude models generated the largest share of both total output ($133.50\text{M}$, $47.65\%$) and internal reasoning tokens ($89.41\text{M}$, $60.58\%$), while DeepSeek contributed $3.45\text{M}$ I/O tokens ($0.01\%$). That balanced three-family distribution made genuine cross-family adversarial review practical at every milestone.
+
+Compute discipline changed equally dramatically across the campaign. During the opening nine waves, nonperturbative Hamiltonian Monte Carlo and complex Langevin lattice sweeps required remote cloud GPUs: 321 GPU allocations across 16 sweeps (including \$26.23 documented NVIDIA B200 spend for Paper I) plus 163 matrix-model ensembles through December 1 (484 total), followed by 497 fermionic and worldline CUDA ensembles in the ninth wave, bringing legacy remote cloud GPU runs across the first nine waves to 981. From the tenth through the fifty-fifth waves, remote cloud GPU spend dropped to exactly \$0.00. Instead, algebraic reductions, high-precision multiprecision arithmetic, convex bootstrap solvers, and Lean compilation ran on local CPU (111 tracked runs, 12.14 hours) and an on-premise NVIDIA DGX Spark workstation over SSH (72 tracked runs, 20.01 hours, plus 8 pre-dispatch cancellations totaling 1.57 hours; zero billed cloud runs in the SQLite run ledger).
+
+Honest telemetry requires disclosing every measurement boundary. Across all 73,822 project usage rows (and all 95,162 workspace-wide rows), we verified zero violations of token nesting semantics: reported input tokens always include cache-read and cache-write tokens, and reported output tokens always include reasoning tokens. Separating projects strictly prevents attributing $10.97\text{B}$ tokens from an unrelated language-model research project or $714.3\text{M}$ tokens from unlinked or deleted sessions to quantum gravity. We also disclose two client-side instrumentation caveats: $11{,}334$ of $73{,}822$ project usage samples ($15.35\%$) carry an incomplete flag (\texttt{complete = 0}), occurring on $100\%$ of Antigravity ($3{,}091$) and OpenCode ($7{,}613$) rows and $12.7\%$ of Claude Code ($630$) rows due to streaming or cumulative reporting flags, versus $0\%$ of Codex ($58{,}154$) rows; and deduplicating the legacy SQLite archive against the primary store preserved 3,749 early Antigravity tool invocations whose session foreign keys are null, which we report in the workspace-wide invocation total ($63{,}065$) rather than forcing into the project-linked count ($44{,}393$). Internal sub-threads spawned inside individual agent clients may roll tokens into parent turns without emitting separate invocation identifiers.
+
+\section{Formal verification with Lean 4.36.0 and GigaLean search}
+Numerical code can hide floating-point cancellation, unstated sign conventions, or fragile parameter tuning. To anchor exact algebraic identities, inequality chains, and verifier invariants without introducing unverified dependencies, we adopted a Pure-Init Lean 4.36.0 discipline across the later forty-six waves. Every Lean certificate in the hardened suites compiles with zero explicit imports, zero \texttt{sorry} placeholders, strict warning-as-error enforcement (\texttt{lean -j1 -DwarningAsError=true}), and an automated \texttt{\#print axioms} check confirming empty custom-axiom dependencies for every public theorem.
+
+Compiling a theorem proves only that its statement follows from its hypotheses; it does not by itself prove that the statement cannot be vacuously true or disconnected from the claim being tested. Each hardened Lean suite therefore runs a live semantic mutation check: an automated script negates or perturbs the conclusion of every theorem one by one and recompiles the mutated file with the original proof, requiring $100\%$ of mutated propositions to fail with a line-attributed compiler error. Across the schema verifier hardening suite (36 theorems), the vacuum-energy audit (28 target plus 22 audit theorems), the Lorentz decoupling audit (27 target theorems), and the final master rollup certificate (24 theorems), live mutation kill rates reached $100\%$.
+
+Figure~\ref{fig:telemetry}(b) traces the resulting formal growth along the first-parent main history: from 69 declarations across 6 files on November 27, to 473 declarations on December 1, 3,903 on December 4, 6,760 on December 6, 8,200 on December 8, and exactly 9,325 anchored source declarations across 388 tracked \texttt{.lean} files through pull request 123 on December 10 (reconciled against the 9,343 historical tally with the 18-declaration baseline discrepancy explicitly documented).
+
+Scaling formal verification also required rapid discovery of existing formalized physics and analysis theorems without flooding agent context windows with multi-gigabyte repositories. We paired local Lean 4 compilation with read-only HTTP GET search and declaration slicing against GigaLean.org \cite{GigaLeanOrg}. A live read-only query on December 10, 2026 confirmed that the indexed corpus holds 2,724,908 Lean 4 files (2,735,755 formal files including Isabelle/HOL, Rocq, and Metamath) across 1,191 repositories, 28,298 formalized papers, 1,043 Isabelle Archive of Formal Proofs entries, and 83,113,406 type-searchable declarations spanning 26 domains, including 52,712 files in theoretical physics and quantum gravity.
+
+Using read-only declaration slicing strips proof bodies to reduce token load by $3.7\times$ to $5.5\times$ while preserving exact SHA-pinned GitHub commit hashes, sorry counts, and axiom audits. Our hardened verification ledger pins 12 read-only GigaLean files covering 320 declarations across six repositories: four files from \path{leanprover-community/physlib} \cite{Physlib}, one each from \path{AxiomMath/AreaLaw2D}, \path{Hayata-Yamasaki-Group/lean-quantum}, \path{Timeroot/Lean-QuantumInfo}, and \path{TauCetiProject/TauCeti}, plus four own-repository files from \path{ricfulop/fuzzy-null-cone-gravity}. Live read-only checks confirmed 7 exact head matches and 5 signature-preserving advanced heads (including all four own-repository files verified byte-identical to the local baseline), with zero sorries, zero custom axioms, and zero remote Verified Block Model writes.
+
+Equally critical is stating plainly what these 9,325 declarations do and do not establish. The cumulative total is not a count of 9,325 independent physical laws. As our own audits documented in detail, the repository mixes universally quantified algebraic theorems under explicit hypotheses (such as finite-shell partial-trace identities, compressed commutator defects, and modular divisibility obstructions) with ground arithmetic witnesses certifying exact rational values, threshold inequalities, and schema predicates over finite numerical records. Formal verification eliminates algebraic slips inside the encoded discrete model; it never replaces analytic continuum existence proofs, all-loop unitarity derivations, or observational calibration.
+
+\section{Interactive campaign mapping and institutional memory}
+When a research campaign spans 469 agent sessions and fifty-five waves in under two weeks, institutional memory becomes the primary bottleneck. Without a shared, inspectable record of dead ends, a fresh agent launched in wave forty can easily waste hours re-deriving a non-string tree deformation or a cosmological-constant screening model that was already decisively obstructed in wave nine or wave thirty-seven. Conversely, burying refutations inside hundreds of directory-level Markdown reports makes it difficult for a human principal investigator or an outside reviewer to see how surviving results connect.
+
+To solve both problems, we maintained a single self-contained HTML interactive campaign explorer alongside the manuscripts, updated continuously from version 2 (25 clickable nodes on December 1) through version 16 (252 clickable nodes on December 10: 236 core lineage nodes plus 16 appended late-campaign pull-request checkpoints). Every node encodes its exact Git commit hash, model family, verification badge (verified checkpoint, amended, refuted or obstructed, or open boundary), plain-English summary, physical motivation, and key quantitative witnesses, connected by directed lineage edges showing which audit triggered which rebuild.
+
+Making refutations first-class citizens of the visual graph changed agent behavior directly. Agents briefed on a new boundary read the exact prior obstructions, avoided conflating Paper I's Galerkin cutoff with Paper II's binary Gaunt projection, and kept decoupled operator-algebraic results separate from four-dimensional effective field theory benchmarks. For human readers, version 16 of the map functions as a zoomable provenance index linking high-level claims in the papers directly back to the exact wave, script, and commit that tested them.
+
+\section{Conceptual roadmap across the Null-Cone Quantum Gravity series}
+A common failure mode of large multi-paper programs is narrative fragmentation: each paper assumes context defined elsewhere while repeating background boilerplate. Figure~\ref{fig:roadmap} and Table~\ref{tab:series} lay out the recommended conceptual reading order across the entire Null-Cone Quantum Gravity series and map each of the five audited scientific boundaries (B1 through B5) to its owning manuscripts.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/fig03_series_story_and_reading_map.pdf}
+\caption{\textbf{Conceptual reading order and five-boundary status map.} (a) Progression from Paper 0 through Act 1 (Papers I, II, VI), Act 2 (Paper IV), and Act 3 (Paper V), with Paper III as standalone thermal matrix methodology and the Technical Supplementary as complete mathematical reference. (b) Audited status of Boundaries B1 to B5 reconciled at revision \texttt{4b398291}.}
+\label{fig:roadmap}
+\end{figure}
+
+Readers should enter the series through this paper (Paper 0) for the physical motivation and verification rules, then follow three sequential acts. \textbf{Act 1} comprises Papers I, II, and VI and establishes what finite boundaries can count and where finite resolution breaks symmetry. Paper I starts from two flashes of light enclosing a causal diamond, proves when a finite excitation budget yields a finite state sum with a vacuum-subtracted oscillator clock floor, and uses oblate flat-space coordinates to expose canonical constraint rank loss and a nonintegrable linearized tangent. Paper II moves to interacting continuum Einstein gravity in an affine Bondi--Sachs patch, eliminates constrained metric variables to recover the Kawai--Lewellen--Tye four-graviton tree amplitudes to residuals of $1.66\times 10^{-13}$ to $1.95\times 10^{-12}$, and contrasts that continuum reduction against binary Gaunt angular projection, which loses an exact $36/1225$ squared-norm fraction in a degree-two scalar quartic contraction and $100\%$ of an intermediate spin-four channel at $L=2,3$. Paper II also formulates the four-regulator separation dictionary (Boundary 5) separating Galerkin coefficients (R1), Gaunt binary projection (R2), running renormalization scale with energy slope $+1$ (R3), and discrete horizon cavity level with continuous comparison slope $-2$ (R4), and introduces the Dirichlet Brown--York cavity boundary Hamiltonian \cite{BrownYork}. Paper VI isolates Boundary 2, proving the exact finite-shell Lorentz partial-trace obstruction on coupled gravity-matter spaces: while compact-interior boost cross defects drop to $1.40\times 10^{-12}$ at area $2^{23}$ and shell cutoff $N=24$, low-boost projectors still retain a top-shell state with cross defect $164.95$, and exact partial-trace cyclicity fixes a sharp global minimum residual on the 480-dimensional matter slab unless shell mixing transfers the defect to the truncation edge.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Overview of the Null-Cone Quantum Gravity series, showing each volume's role, primary verified results, and explicit open scope.}\label{tab:series}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.37\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Volume & Series role & Key verified results & Open scope \\
+\midrule
+Paper 0 & Entry: Why \& How & Adversarial loop; $38.70\text{B}$ tokens; 9,325 Lean decls; 12 GigaLean pins; 252-node map; \$0 late cloud GPU. & Broadening protocol; closing Level-7 evidence-binding gaps. \\
+Paper I & Act 1: Finite states & Budgeted 31-state count; oscillator clock floor; oblate rank loss \& mixed-tangent obstruction; 69 Lean proofs. & Gravitational origin of budget/clock; all-orders closure. \\
+Paper II & Act 1: Reduction & Affine Bondi--Sachs matches KLT trees ($10^{-13}$--$10^{-12}$); Gaunt defects ($36/1225$ at $L=2$); B5 map; Dirichlet cavity. & Quantum 4-point loop measure, subtractions, dynamical corners. \\
+Paper VI & Act 1: Lorentz & Exact partial-trace floor on 480-dim matter slab (B2); interior $1.40\times 10^{-12}$ vs edge $164.95$; $N=32$ audit. & Joint continuum limit and microscopic stress coupling. \\
+Paper IV & Act 2: Scattering & 4D spinning bootstrap (4,926 solves); 12/12 non-control trees obstructed; Stieltjes test; $0.6016\,M_{\mathrm{Pl,std}}$ ceiling. & Non-KLT 5-point deformations; exclusive evaporation; loops. \\
+Paper V & Act 3: Data & 40 datasets (gluons to horizons); Page spread $\le 7.42\times 10^{-14}$ (B4); 160-dig disk secants (B3); Roman S3 protocol. & Vacuum energy (B1, open); chiral continuum; inelastic cuts; strain. \\
+Paper III & Standalone tool & Gauged KMS bootstrap \cite{ChoKMS}; Cayley--Hamilton tightening ($829\times$--$52{,}122\times$); 99,124-state $SU(2)$ control. & Pure bosonic matrix mechanics; no 4D spacetime claimed. \\
+Tech.\ Supp. & Math reference & Fixed-grid responses, $3+1$ collapse and ringdown, planar radiation checks, archival proof ledgers. & Complete intermediate derivations behind Acts 1 through 3. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Act 2} consists of Paper IV, which shifts from finite regions to asymptotic four-dimensional graviton scattering. Combining 110-to-140-digit multiprecision residue evaluation, spinning partial-wave positivity, pulse time-delay bounds, and cross-checked conic optimization, Paper IV shows why scalar-only positivity checks miss spinning ghosts and why twelve non-control tree families in the archived fourteen-row scorecard encounter causality or factorization obstructions under their stated hypotheses while Type-II and heterotic string controls pass. It further establishes a spin-two Stieltjes spectral test constraining asymptotic-safety propagator ansatze, identifies complex retarded poles in tested matter-dressed entire form factors and a four-dimensional causal-set kernel, and bounds inclusive black-hole absorption in a finite entropy-constrained program at $M_{\mathrm{new}} \le 0.6016\,M_{\mathrm{Pl,std}}$ ($G_N M^2 \in [0.36194, 0.36486]$).
+
+\textbf{Act 3} culminates in Paper V, which places particle thresholds, gravitational scattering, radiation entropy, and astrophysical horizons on one reproducible benchmark card (the C1a-N1 chiral benchmark) and confronts 40 curated empirical and forecast records across 17 deterministic files. The data span sixty decades of length and energy, from strong-coupling benchmarks anchored near $0.25\,\mathrm{GeV}$ and tau decays through collider jet determinations, axion haloscopes, neutrinoless double-beta decay limits, cosmic microwave background spectra, DESI baryon acoustic oscillations \cite{DESIDR2}, and black-hole horizon areas inferred from gravitational-wave events (including GW250114 \cite{GW250114}) and Event Horizon Telescope imaging. Paper V also establishes basis-invariant radiation entropy checks (Boundary 4, trace-norm spread $\le 7.42\times 10^{-14}$ across 512 rotations \cite{Page1993}) and six-point tree Ward checks while disclosing that eight-external-leg factorization remains open, reports 160-digit displaced-contour disk secants (Boundary 3, $1.16$ to $1.83$ on $625 \le S \le 1600$) while leaving crossed and inelastic one-loop cuts open, and defines frozen prospective decision rules for 2026 to 2030. Those prospective tables explicitly cover early public AWS S3 science releases from the Nancy Grace Roman Space Telescope \cite{Roman2026} (disclosing that its December 7, 2026 release consists of commissioning first-light imagery rather than finished cosmology or microlensing catalogs), Euclid DR1 \cite{EuclidDR1}, Rubin LSST, Simons Observatory, ALPHA, MADMAX, LEGEND, JUNO, Hyper-Kamiokande, and future LVK catalogs. Boundary 1 (vacuum energy and dark energy) stays clearly marked genuinely open.
+
+Two companion volumes sit beside the main narrative arc so that readers never confuse independent tools or archival records with core physical claims. \textbf{Paper III} stands alone as thermal matrix quantum mechanics methodology: it validates finite-$N$ Cayley--Hamilton and gauge-singlet Kubo--Martin--Schwinger (KMS) bootstrap algorithms against a 99,124-state $SU(2)$ exact diagonalization control and computes $SU(3)$ fuzzy-sphere thermal crossovers without claiming four-dimensional spacetime emergence. The \textbf{Technical Supplementary} gathers complete mathematical derivations, fixed-grid constraint responses, $3+1$ classical collapse and ringdown benchmarks, and planar radiation checks referenced across Acts 1 through 3.
+
+\section{Limitations and transferable lessons}
+Fifty-five waves of multi-agent work clarify both what AI accelerates and where human judgment and analytic mathematics remain indispensable. Agents excelled at symbolic replay, multiprecision parameter sweeps, adversarial tamper testing, compiling zero-axiom Lean arithmetic witnesses, and maintaining strict Git provenance. Cross-checking 4,926 conic bootstrap solves or running 108 hostile forgery fixtures compressed from weeks to minutes on local CPU.
+
+Three hard limits remained throughout. First, agents inherit framing blind spots when checking their own code; strict builder-auditor separation across distinct model families was essential to break self-consistent loops. Second, theorem counts and passing checks mislead if treated as substitutes for physical proof: our Level-7 audit showed even a 108/108 checker can pass a compiled \texttt{true = true} substitution unless theorem signatures and external pin ledgers are cryptographically bound. Third, no token budget solves an open continuum problem by brute force; when algebra obstructed a cosmological-constant scaling or exposed a finite-shell Lorentz floor, honest documentation beat parameter tuning.
+
+Five practices transfer directly to other quantitative fields: freeze acceptance rules and verdict code in Git before running compute; isolate every branch in its own worktree with SHA-256 input pins; pair every builder with an independent cross-family auditor that rebuilds calculations without importing builder code; combine formal compilation with live semantic mutation testing and read-only library search while separating discrete witnesses from continuum proofs; and maintain an inspectable lineage map recording dead ends beside surviving results.
+
+\section{Conclusion}
+We pursued null-cone quantum gravity because its geometric clarity hides strict mathematical tests that stress-test physical hypotheses and AI reasoning alike. Combining human formulation, pre-compute gate freezes, cross-family adversarial reconstruction, 9,325 verified Pure-Init Lean 4.36.0 declarations, read-only GigaLean search, and a 252-node campaign map drove fifty-five falsification-first waves across $38.70\text{B}$ audited tokens with \$0.00 remote cloud GPU spend across the final forty-six waves. The concrete coding bugs, integrality refutations, and verifier gaps caught along the way show that falsification-first multi-agent workflows can raise scientific rigor. Readers ready for the physics can proceed directly into Act 1 beginning with Paper I, carrying forward the five-boundary ledger established here.
+
+\appendix
+\section{Data availability, custody, and offline verification}
+\noindent\textbf{Immutable source and custody.} This manuscript and its verification suite live solely inside \path{paper0_ai_discovery_methodology/} on a local branch created directly off pinned \texttt{origin/main} revision \href{https://github.com/ricfulop/fuzzy-null-cone-gravity/tree/\evidencerevision}{\nolinkurl{4b398291063aafcf5cf3ff5d8033d91481df7460}}. Portable Git object and ancestry checks verify that all four excluded historical commits (\texttt{c3c4dca4}, \texttt{a0a5f688}, \texttt{417c8bef}, and \texttt{1f63a926}) are absent from branch ancestry.
+
+\noindent\textbf{Audited telemetry and privacy hygiene.} The anonymized aggregate dataset \path{results/campaign_telemetry_waves1_55.json} combines the committed December 1 baseline (\archivepath{presentations/mit-2026-12-01/campaign_metrics_audit_v2.json}), the deterministic Git and Lean census reconciled against \archivepath{exploratory/wave55_master_rollup_and_xschema_v3/results/toe_master_card_waves1_55.json}, deduplicated read-only SQLite telemetry through 2026-12-10T22:22:00Z, the 12 read-only GigaLean pins (\archivepath{exploratory/wave53_hardening_schema_v5_r3/results/gigalean_pins_v5.json} and \archivepath{exploratory/wave55_master_rollup_and_xschema_v3/results/schema_l7.json}), and read-only HTTP GET corpus statistics from \url{https://api.gigalean.org}. No private filesystem paths, IP addresses, or restricted platform identifiers appear anywhere in the committed tree. Operators wishing to re-extract local SQLite aggregates pass read-only database paths explicitly via \texttt{python3 -B} \texttt{telemetry\_audit.py} with the \texttt{-{}-telemetry-db} flag.
+
+\noindent\textbf{Offline verification and build.} Run \texttt{python3 -B reproduce.py -{}-check} inside \path{paper0_ai_discovery_methodology/}, then execute the test suite with \texttt{PYTHONDONTWRITEBYTECODE=1} \texttt{pytest -q -W error -p no:cacheprovider}. Both run strictly on local CPU with zero network calls, zero paid compute, and zero remote GigaLean writes. They verify Git custody, offline telemetry invariants, byte-identical figure regeneration (\texttt{make\_figures.py -{}-check}), Arial-only embedded fonts and zero raster images across all three vector PDFs, editorial and hygiene rules (\texttt{audit\_prose.py}), and a clean \texttt{pdflatex} plus \texttt{bibtex} rebuild matching the visually inspected PDF digest recorded in \texttt{reviewed\_pdf\_sha256.json}.
+
+\bibliographystyle{unsrt}
+{\footnotesize\bibliography{references_ncqg}}
+\end{document}
