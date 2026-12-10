@@ -1,0 +1,7 @@
+<signal name="dense_max" label="Maximum sparse-dense error" digits="4" scale="1000000000000000" unit="×10⁻¹⁵" better="lower" />
+<signal name="contact_soft_max" label="Maximum matter soft error" digits="12" better="lower" />
+<signal name="coupled_min" label="Minimum coupled residue eigenvalue" digits="9" better="higher" />
+<signal name="benchmark_alpha" label="Forward benchmark exponent" digits="9" />
+<view headline="coupled_min dense_max">
+  <stats of="dense_max contact_soft_max coupled_min benchmark_alpha" />
+</view>
