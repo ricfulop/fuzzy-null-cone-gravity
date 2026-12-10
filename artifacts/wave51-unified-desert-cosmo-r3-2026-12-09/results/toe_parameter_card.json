@@ -1,0 +1,564 @@
+{
+  "amd_bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+  "canonical_parameters": {
+    "M_Phi1": 40000000000.0,
+    "M_Phi2": 160000000000.0,
+    "M_S": 10000000.0,
+    "PQ_charges": {
+      "D1L": 1,
+      "D1R": 0,
+      "P": 1
+    },
+    "SMG": 3290000000000000.0,
+    "V_cb_CKM": 0.041,
+    "cp_phase_sin_delta_seed": 0.23415,
+    "delta_lambda_H_reference": 0.05,
+    "f_a": 190160000000.0,
+    "lambda_PQ": 0.1,
+    "lambda_Phi_init": [
+      0.05,
+      0.05
+    ],
+    "lambda_S": 5e-07,
+    "model": "C1a-N1",
+    "mu_3": 0.0001,
+    "mu_HS": 0.0001,
+    "r_QD": 4.0,
+    "schema": 2,
+    "xi_H": 1.0,
+    "xi_S": 34.3,
+    "y_mix": 1e-07,
+    "y_nu_Phi": [
+      0.0015,
+      0.1
+    ],
+    "y_u_Phi": [
+      0.02,
+      0.1
+    ]
+  },
+  "cosmology_and_inflation": {
+    "A_s": 2.094513360868938e-09,
+    "H_star_GeV": 14788302433295.94,
+    "H_star_over_2pi_GeV": 2353631432196.9526,
+    "Lambda_uni_bg_GeV": 1.2697270024457745e+20,
+    "Lambda_uni_vac_GeV": 7.100174927113703e+16,
+    "N_star": 55,
+    "T_ann_GeV": 105221229.95079106,
+    "T_ann_over_T_dom": 16145.438855094535,
+    "T_dom_GeV": 6517.087017277919,
+    "T_max_GeV": 45902224820059.87,
+    "T_reh_GeV": 1621300571128.1938,
+    "T_reh_naive_vacuum_1to2_GeV": 147530265333.36954,
+    "T_unblock_1to2_GeV": 12548084.924451634,
+    "beta_iso": 3.0149944744391675e-29,
+    "cmb_gw_ratio": 6.679073053665786e-18,
+    "gstar_rho_at_Treh": 180.74441738842202,
+    "gstar_s_at_Treh": 180.7418454733061,
+    "mu_3_at_pivot_GeV": 0.00010006534519530809,
+    "mu_HS_at_pivot_GeV": 0.0001048169043929785,
+    "n_s": 0.9648948870731457,
+    "on_shell_1to2_blocked_at_Treh": true,
+    "pq_restoration_ratio_GH": 12.377111023332734,
+    "pq_thermal_restoration_ratio_Treh_over_fa": 8.525981127093994,
+    "pta_ratio_max": 2.194709435457913e-36,
+    "r": 0.003566997208340491,
+    "reheating_method": "coupled_finite_T_oscillating_condensate_landau_damping",
+    "s_star_MP": 1.4861533114029202,
+    "tau_S_s": 1.6542670704748906e-29,
+    "two_mH_over_MS_at_Treh": 129237.7934934198
+  },
+  "dark_matter_axion": {
+    "C_a_gamma": -1.2533333333333334,
+    "E_over_N": "2/3",
+    "N_DW": 1,
+    "Omega_a_h2": 0.11999445698985328,
+    "PQ_assignment": "PQ_A",
+    "f_a_GeV": 190160000000.0,
+    "g_a_gamma_GeV_inv": 7.654782986831518e-15,
+    "m_a_microeV": 30.055532183424482
+  },
+  "falsifiable_predictions": {
+    "axion_mass_microeV": 30.055532183424482,
+    "axion_photon_coupling_GeV_inv": 7.654782986831518e-15,
+    "dark_radiation_Delta_N_eff_1gen": 0.02193309761020251,
+    "dark_radiation_Delta_N_eff_3gen_full_FD": 0.06964996843165194,
+    "domain_wall_PTA_Omega_GW_h2": 2.194709435457913e-46,
+    "isocurvature_fraction_beta_iso": 3.0149944744391675e-29,
+    "neutrinoless_double_beta_m_bb_eV": 0.0,
+    "proton_lifetime_proxy_3sigma_min_yr": 1.005494352907773e+35,
+    "proton_lifetime_proxy_central_yr": 3.2068355543610997e+35,
+    "scalar_spectral_index_ns": 0.9648948870731457,
+    "tensor_to_scalar_ratio_r": 0.003566997208340491
+  },
+  "honest_caveats": [
+    "Finite-IR EFT, perturbative 2-loop RGEs, finite-temperature reheating estimates, and FLRW cosmology checks do not constitute a proof of full nonperturbative 4D quantum-gravity consistency.",
+    "Paper I and Paper II employ distinct nonlinear regulators and are never equated to each other or to any running RG scale k.",
+    "Oscillating-condensate reheating at T_reh = 1.621e+12 GeV assumes high-occupation field dissipation survives self-fragmentation; a fully lattice-verified nonlinear thermalization simulation remains open.",
+    "AMD-01 dispersive bounds hold inside the certified finite-IR corridor B <= B_star (MPS(3,2)) and weak-coupling regime M_eff < 0.5 M_P."
+  ],
+  "live_amd01_summary": {
+    "admissible_count": 36,
+    "bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+    "c_R2": 0.0,
+    "c_hh": 0.0,
+    "controls_passed": 8,
+    "direct_Phi1_Phi2_to_top_c_hpsi": 0.0,
+    "max_unit_invariance_diff": 0.0,
+    "min_coupled_margin": 277.97212986946363,
+    "phi_quark_yukawa_flavor": "charm_gen2",
+    "probe_fermion_flavor": "top_gen3",
+    "sub_S_integrates_out_S": true,
+    "sub_S_rung_min_coupled_margin": 1083988698.5085504,
+    "total_rung_evaluations": 36,
+    "unaveraged_2x_live_gate_all_admissible": true
+  },
+  "mass_spectrum_GeV": {
+    "Lambda_sp_W48": 3.9890272957338536e+16,
+    "Lambda_sp_W49_CINF": 4.012193641151325e+16,
+    "Lambda_uni_bg_GeV": 1.2697270024457745e+20,
+    "Lambda_uni_vac_GeV": 7.100174927113703e+16,
+    "M_D": 608607451.1622773,
+    "M_PQ_radial": 85042137320.272,
+    "M_Phi1": 40000000000.0,
+    "M_Phi2": 160000000000.0,
+    "M_Q": 2434429804.6491094,
+    "M_S": 10000000.0,
+    "M_SMG": 3290000000000000.0,
+    "M_U": 1.7997465133393616e+16,
+    "M_sub_S_rung": 5000000.0,
+    "r_QD": 4.0
+  },
+  "model": "C1a-N1",
+  "model_type": "pure Dirac",
+  "parameter_sha256": "94a18a53fb797666f019946368f054018c15d13a8da0993264714a90ca9d27a9",
+  "phi1_state_sha256": "fd5c94e4d794551e644f0f345ca483cb3c048664ed832a3914dd5fe77d198660",
+  "pillars": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true
+  },
+  "schema": 2,
+  "species_ceilings_GeV": {
+    "Lambda_sp_W48_GeV": 3.9890272957338536e+16,
+    "Lambda_sp_W49_CINF_GeV": 4.012193641151325e+16,
+    "W": 411,
+    "tight_ceiling_GeV": 3.9890272957338536e+16
+  },
+  "thermal_dirac_leptogenesis": {
+    "Delta_N_eff_1gen_active": 0.02193309761020251,
+    "Delta_N_eff_3gen_distributed": 0.04305182581068563,
+    "Delta_N_eff_3gen_full_FD": 0.06964996843165194,
+    "T_reh_over_M_Phi1": 40.53251427820484,
+    "canonical_sin_delta": 0.23651976337056385,
+    "eta_B_empty_Radau": 6.119991686301547e-10,
+    "eta_B_equilibrium_Radau": 6.120008317706521e-10,
+    "gstar_rho_reheat": 180.74441738842202,
+    "gstar_s_reheat": 180.7418454733061,
+    "m_beta_beta_eV": 0.0,
+    "max_planck_sigma_offset": 0.00020932112703421808,
+    "max_solver_rel_diff": 9.009568615236496e-09,
+    "phi1_gauge_relaxation_over_H": 163.77469678379515,
+    "single_phase_eq_vs_empty_eta_rel_diff": 2.7175498324156867e-06,
+    "symmetry": "Z3_lep",
+    "z_reheat": 0.02467155116843369
+  },
+  "track": "W51-UNIFIED-DESERT-COSMO-R3",
+  "two_loop_coverage_sha256": "d428159f4cfa6c139e391ef00e4049df29543f9984c99f865c3e2d801bff9006",
+  "unification_and_stability": {
+    "box_2sigma_pass": 125,
+    "box_2sigma_summary": {
+      "M_D_max_GeV": 753290653.7058228,
+      "M_D_min_GeV": 494130579.0571688,
+      "M_Q_max_GeV": 3013162614.8232913,
+      "M_Q_min_GeV": 1976522316.2286751,
+      "M_U_max_GeV": 2.172057468544861e+16,
+      "M_U_min_GeV": 1.485007183584875e+16,
+      "max_inverse_alpha_residual": 1.2789769243681803e-13,
+      "min_copositivity_margin_global": 5e-07,
+      "min_diagonals_5_global": {
+        "H": 0.017320764025655175,
+        "PQ": 0.1,
+        "Phi1": 0.05,
+        "Phi2": 0.05,
+        "S": 5e-07
+      },
+      "min_gershgorin_ratio_global": 0.9999999551031548,
+      "min_lambda_H_global": 0.017320764025655175,
+      "min_portals_10_global": {
+        "H_PQ": -2.5185980054611483e-09,
+        "H_Phi1": 0.0,
+        "H_Phi2": 0.0,
+        "H_S": 0.00031622776601683794,
+        "PQ_Phi1": -2.401269355641758e-09,
+        "PQ_Phi2": -2.3198300098245687e-09,
+        "Phi1_Phi2": 0.0,
+        "S_PQ": -1.8956296013090184e-13,
+        "S_Phi1": 0.0,
+        "S_Phi2": 0.0
+      },
+      "min_sylvester_minor_global": 5.91885434687068e-12,
+      "passed": 125,
+      "total": 125
+    },
+    "box_2sigma_total": 125,
+    "box_3sigma_pass": 343,
+    "box_3sigma_summary": {
+      "M_D_max_GeV": 839641316.1832213,
+      "M_D_min_GeV": 446039408.2482478,
+      "M_Q_max_GeV": 3358565264.7328854,
+      "M_Q_min_GeV": 1784157632.9929912,
+      "M_U_max_GeV": 2.382505028667888e+16,
+      "M_U_min_GeV": 1.3467502887585298e+16,
+      "max_inverse_alpha_residual": 1.2789769243681803e-13,
+      "min_copositivity_margin_global": 5e-07,
+      "min_diagonals_5_global": {
+        "H": 0.014301196388409654,
+        "PQ": 0.1,
+        "Phi1": 0.05,
+        "Phi2": 0.05,
+        "S": 5e-07
+      },
+      "min_gershgorin_ratio_global": 0.9999999425390309,
+      "min_lambda_H_global": 0.014301196388409654,
+      "min_portals_10_global": {
+        "H_PQ": -3.126302660813651e-09,
+        "H_Phi1": 0.0,
+        "H_Phi2": 0.0,
+        "H_S": 0.00031622776601683794,
+        "PQ_Phi1": -2.986025963833377e-09,
+        "PQ_Phi2": -2.884898965235535e-09,
+        "Phi1_Phi2": 0.0,
+        "S_PQ": -2.3550532777697426e-13,
+        "S_Phi1": 0.0,
+        "S_Phi2": 0.0
+      },
+      "min_sylvester_minor_global": 5.293318363236688e-12,
+      "passed": 343,
+      "total": 343
+    },
+    "box_3sigma_total": 343,
+    "central_M_U_GeV": 1.7997465133393616e+16,
+    "central_alpha_U": 0.028767623841586307,
+    "central_inv_alpha_residual": 2.2708945834892802e-11,
+    "central_min_copositivity_margin": 5e-07,
+    "central_min_gershgorin_ratio": 0.9999999719992216,
+    "central_min_lambda_H": 0.02321066256864215,
+    "central_min_sylvester_minor": 7.131297079465382e-12,
+    "degenerate_rQD1_summary": {
+      "M_U_max_GeV": 1.4786711216782318e+16,
+      "M_U_min_GeV": 8375752496416677.0,
+      "central_M_U_GeV": 1.1181603902505904e+16,
+      "failed_fixed_proton_floor": 9,
+      "interpretation": "18/27 degenerate r_QD=1.0 control points (including central 1.11816e+16 GeV) clear the fixed 1.11e16 GeV proton floor, while 9/27 fail down to 8.3758e+15 GeV; mass splitting r_QD=4.0 provides full +/-3 sigma box robustness (343/343).",
+      "passed_fixed_proton_floor": 18,
+      "total": 27
+    },
+    "rotated_VL_decay_tau_max_s": 5.436236692411157e-18,
+    "rotated_VL_decay_y_max_2loop": 0.25967931752305157,
+    "rotated_VL_fcnc_ratio": 4.084825843757965e-25,
+    "shared_D1_portal_beta_lambda_HPQ": -1.2065198548384127e-20,
+    "singlet_threshold_matching_MS": {
+      "delta_lambda_H_1loop": 0.00010288826695919127,
+      "delta_lambda_H_tree": 0.050000000246837734,
+      "delta_mH2_1loop": 63125486516.38488,
+      "delta_mS2_1loop": -253304440850.62006,
+      "delta_tS_1loop": -9498860958553448.0,
+      "kappa_3_GeV": -29999.999975,
+      "kappa_H_GeV": -3162277.667974074,
+      "m0_sq_GeV2": 49999999750000.0,
+      "v_true_GeV": -10000000025.0
+    }
+  },
+  "uv_spectrum": {
+    "E_over_N": "2/3",
+    "Lambda_sp_Cinf": 4.012193641151325e+16,
+    "Lambda_sp_W48": 3.9890272957338536e+16,
+    "N_DW": 1,
+    "PQ": "PQ_A",
+    "UV_bosonic_dof": 39,
+    "UV_fermionic_dof": 168,
+    "W": 411,
+    "additional_colored_multiplets": 0,
+    "fa_GeV": 190160000000.0,
+    "gstar_UV": 186.0,
+    "supertrace_UV": -129
+  },
+  "verdict": "UNIFIED_DESERT_COSMO_R3_FULL_CLOSURE",
+  "wilson_channels_one_loop": {
+    "beta": {
+      "exact_shift_decimal": "1.767690935168391269245151219711817992E-23",
+      "per_field_shifts": [
+        {
+          "field": "S",
+          "mass_GeV": 10000000.0,
+          "shift": 0.0
+        },
+        {
+          "field": "D",
+          "mass_GeV": 608607451.1622773,
+          "shift": 1.344199554354408e-23
+        },
+        {
+          "field": "Q",
+          "mass_GeV": 2434429804.6491094,
+          "shift": 4.237509464725785e-24
+        },
+        {
+          "field": "PQ_radial",
+          "mass_GeV": 85042137320.272,
+          "shift": 0.0
+        },
+        {
+          "field": "Phi1",
+          "mass_GeV": 40000000000.0,
+          "shift": -2.4402321803339015e-27
+        },
+        {
+          "field": "Phi2",
+          "mass_GeV": 160000000000.0,
+          "shift": -1.5542440561753883e-28
+        }
+      ],
+      "source": "BDS08 0812.4849 / HMRV 2203.08164 Lorentzian (-,+,+,+): -1/720 (complex scalar), +1/360 (Dirac) N_c Q^2 alpha/(pi m^2)",
+      "total_one_loop_shift": 1.7676909351683914e-23,
+      "unaveraged_2x_shift": 1.7676909351683914e-23,
+      "unit": "GeV^-2"
+    },
+    "c_4psi": {
+      "exact_shift_decimal": "8.979459760266836876289123513784674324E-42",
+      "per_field_shifts": [
+        {
+          "field": "S",
+          "mass_GeV": 10000000.0,
+          "shift": 0.0
+        },
+        {
+          "field": "D",
+          "mass_GeV": 608607451.1622773,
+          "shift": 8.80446422923401e-42
+        },
+        {
+          "field": "Q",
+          "mass_GeV": 2434429804.6491094,
+          "shift": 1.7499546629121893e-43
+        },
+        {
+          "field": "PQ_radial",
+          "mass_GeV": 85042137320.272,
+          "shift": 0.0
+        },
+        {
+          "field": "Phi1",
+          "mass_GeV": 40000000000.0,
+          "shift": 6.448002920364016e-50
+        },
+        {
+          "field": "Phi2",
+          "mass_GeV": 160000000000.0,
+          "shift": 2.6157808486908495e-52
+        }
+      ],
+      "source": "Exact 1-loop QED vacuum polarization O(s^2) on t_L tbar_R -> X Xbar (Q_t=+2/3): +1/210 (complex scalar), +2/35 (Dirac) N_c Q^2 Q_t^2 alpha^2/m^4",
+      "total_one_loop_shift": 8.979459760266836e-42,
+      "unaveraged_2x_shift": 8.979459760266836e-42,
+      "unit": "GeV^-4"
+    },
+    "c_R2F2": {
+      "exact_shift_decimal": "6.497667355041435143868540348870491480E-97",
+      "per_field_shifts": [
+        {
+          "field": "S",
+          "mass_GeV": 10000000.0,
+          "shift": 0.0
+        },
+        {
+          "field": "D",
+          "mass_GeV": 608607451.1622773,
+          "shift": 6.489675824320111e-97
+        },
+        {
+          "field": "Q",
+          "mass_GeV": 2434429804.6491094,
+          "shift": 7.991530698358592e-100
+        },
+        {
+          "field": "PQ_radial",
+          "mass_GeV": 85042137320.272,
+          "shift": 0.0
+        },
+        {
+          "field": "Phi1",
+          "mass_GeV": 40000000000.0,
+          "shift": 2.295973163448489e-108
+        },
+        {
+          "field": "Phi2",
+          "mass_GeV": 160000000000.0,
+          "shift": 5.712351291538611e-112
+        }
+      ],
+      "source": "Exact Q[i] 1-loop h++ gamma+/- -> X Xbar dispersion (crossing-averaged = (1/2) I_sum; Ward == 0): +1/50400 (c-scalar), +11/100800 (Dirac) N_c Q^2 alpha/(pi m^6 M_P^2)",
+      "total_one_loop_shift": 6.497667355041435e-97,
+      "unaveraged_2x_shift": 1.299533471008287e-96,
+      "unit": "GeV^-8"
+    },
+    "c_hpsi": {
+      "exact_shift_decimal": "6.296787295360943839952295644279429668E-95",
+      "per_field_shifts": [
+        {
+          "field": "S",
+          "mass_GeV": 10000000.0,
+          "shift": 6.296787295360716e-95
+        },
+        {
+          "field": "D",
+          "mass_GeV": 608607451.1622773,
+          "shift": 2.2761058255610164e-108
+        },
+        {
+          "field": "Q",
+          "mass_GeV": 2434429804.6491094,
+          "shift": 1.1113797976372145e-111
+        },
+        {
+          "field": "PQ_radial",
+          "mass_GeV": 85042137320.272,
+          "shift": 0.0
+        },
+        {
+          "field": "Phi1",
+          "mass_GeV": 40000000000.0,
+          "shift": 0.0
+        },
+        {
+          "field": "Phi2",
+          "mass_GeV": 160000000000.0,
+          "shift": 0.0
+        }
+      ],
+      "source": "Exact Q[i] 1-loop h++ t -> S t / H Psi dispersion (crossing-averaged = (1/2) I_sum; flavor-exact Phi_{1,2}->t=0): +1/3200 (heavy scalar), +13/38400 (heavy VL) sum|y|^2/(pi^2 m^6 M_P^2)",
+      "total_one_loop_shift": 6.296787295360943e-95,
+      "unaveraged_2x_shift": 1.2593574590721887e-94,
+      "unit": "GeV^-8"
+    },
+    "f_2": {
+      "exact_shift_decimal": "-2.741504884585063753249315650957800965E-42",
+      "per_field_shifts": [
+        {
+          "field": "S",
+          "mass_GeV": 10000000.0,
+          "shift": 0.0
+        },
+        {
+          "field": "D",
+          "mass_GeV": 608607451.1622773,
+          "shift": -2.5679687335265864e-42
+        },
+        {
+          "field": "Q",
+          "mass_GeV": 2434429804.6491094,
+          "shift": -1.735371707387921e-43
+        },
+        {
+          "field": "PQ_radial",
+          "mass_GeV": 85042137320.272,
+          "shift": 0.0
+        },
+        {
+          "field": "Phi1",
+          "mass_GeV": 40000000000.0,
+          "shift": 1.0155604599573326e-48
+        },
+        {
+          "field": "Phi2",
+          "mass_GeV": 160000000000.0,
+          "shift": 4.119854836688088e-51
+        }
+      ],
+      "source": "Schwinger (1951) proper-time Euler-Heisenberg + HMRV 2203.08164: +1/30 (complex scalar), -1/15 (Dirac) N_c Q^4 alpha^2/m^4",
+      "total_one_loop_shift": -2.7415048845850638e-42,
+      "unaveraged_2x_shift": -2.7415048845850638e-42,
+      "unit": "GeV^-4"
+    },
+    "g_2": {
+      "exact_shift_decimal": "1.005218967521347439868406779265963091E-41",
+      "per_field_shifts": [
+        {
+          "field": "S",
+          "mass_GeV": 10000000.0,
+          "shift": 0.0
+        },
+        {
+          "field": "D",
+          "mass_GeV": 608607451.1622773,
+          "shift": 9.415885356264151e-42
+        },
+        {
+          "field": "Q",
+          "mass_GeV": 2434429804.6491094,
+          "shift": 6.36302959375571e-43
+        },
+        {
+          "field": "PQ_radial",
+          "mass_GeV": 85042137320.272,
+          "shift": 0.0
+        },
+        {
+          "field": "Phi1",
+          "mass_GeV": 40000000000.0,
+          "shift": 1.3540806132764434e-48
+        },
+        {
+          "field": "Phi2",
+          "mass_GeV": 160000000000.0,
+          "shift": 5.493139782250784e-51
+        }
+      ],
+      "source": "Schwinger (1951) proper-time Euler-Heisenberg + HMRV 2203.08164: +2/45 (complex scalar), +11/45 (Dirac) N_c Q^4 alpha^2/m^4",
+      "total_one_loop_shift": 1.0052189675213475e-41,
+      "unaveraged_2x_shift": 1.0052189675213475e-41,
+      "unit": "GeV^-4"
+    },
+    "g_3": {
+      "exact_shift_decimal": "4.206067074601763972355771689764901760E-57",
+      "per_field_shifts": [
+        {
+          "field": "S",
+          "mass_GeV": 10000000.0,
+          "shift": 4.236950536582179e-57
+        },
+        {
+          "field": "D",
+          "mass_GeV": 608607451.1622773,
+          "shift": -2.7453018671303025e-59
+        },
+        {
+          "field": "Q",
+          "mass_GeV": 2434429804.6491094,
+          "shift": -3.4316273339128775e-60
+        },
+        {
+          "field": "PQ_radial",
+          "mass_GeV": 85042137320.272,
+          "shift": 5.858481473086415e-65
+        },
+        {
+          "field": "Phi1",
+          "mass_GeV": 40000000000.0,
+          "shift": 1.0592376341455447e-63
+        },
+        {
+          "field": "Phi2",
+          "mass_GeV": 160000000000.0,
+          "shift": 6.620235213409654e-65
+        }
+      ],
+      "source": "1-loop gravitational cubic Weyl R^3 (2201.06602v1 Table 1 / 2103.12728): n_dof_signed/(40320 pi^2 m^2 M_P^2) [GeV^-4, exact gate M^4 convention; SUSY cancels +2-2=0]",
+      "total_one_loop_shift": 4.206067074601764e-57,
+      "unaveraged_2x_shift": 4.206067074601764e-57,
+      "unit": "GeV^-4"
+    }
+  }
+}
