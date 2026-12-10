@@ -1,0 +1,364 @@
+{
+ "lane": "W51-HORIZON-5PT-R3",
+ "baseline": "9215e38e6a389fb35376835642aa5836d3658343",
+ "labels": [
+  "HORIZON_5PT_R3_VERIFIED",
+  "PARTIAL_HORIZON_5PT_R3",
+  "OBSTRUCTED_HORIZON_5PT_R3",
+  "INVALID_FAIL_CLOSED"
+ ],
+ "seed": 510309,
+ "card_sha256": "700c4795d68d100b3d7ac55d2e541a53ac74ada9a5b58db4ee92d357ce99d7d5",
+ "species_sha256": "63981a9014e6a626c6b719ac84b7f55a65dcbfd682e5962c5483fe67411b8b63",
+ "r2_payload_sha256": "6d51453c7743cee87a7432d237fe040e3466daa136b085fa921a03e9cdb5cca1",
+ "h1": {
+  "rotation_exponents": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "precision_digits": 60,
+  "slope_window_A2": [
+   -2.1,
+   -1.9
+  ],
+  "slope_max_A1": -0.9,
+  "final_over_control_max": 1e-09,
+  "closed_form_relative": 1e-09,
+  "k4_control": {
+   "areas": [
+    2097152,
+    4194304,
+    8388608,
+    16777216
+   ],
+   "comm": [
+    0.26794919237914905,
+    0.2679491924181292,
+    0.26794919242787363,
+    0.2679491924303099
+   ],
+   "intertwiner": [
+    0.10545780891638586,
+    0.10545780892666388,
+    0.10545780892923341,
+    0.10545780892987551
+   ],
+   "tolerance": 1e-09,
+   "floor": 0.1
+  },
+  "dense_areas": [
+   2097152,
+   4194304
+  ],
+  "areas": [
+   2097152,
+   4194304,
+   8388608,
+   16777216
+  ],
+  "audit_area_min": [
+   826710,
+   1163623
+  ],
+  "cell_area": {
+   "292": 66553.85410534262,
+   "411": 93676.82889484867
+  },
+  "page_p_floor": 34,
+  "r2_page": {
+   "292": {
+    "full": [
+     0.0,
+     0.6083493560447881,
+     1.2730951697637638,
+     1.8725045019216366,
+     2.1606358800089227,
+     1.8662240013709603,
+     1.350686251836828,
+     0.6874907420768019,
+     0.0
+    ],
+    "control": [
+     0.0,
+     0.5578373029334663,
+     1.215591591117346,
+     1.7785884767524678,
+     2.1099283462051037,
+     1.900963040527481,
+     1.34746934006647,
+     0.6779416888425923,
+     0.0
+    ]
+   },
+   "411": {
+    "full": [
+     0.0,
+     0.6322060852741604,
+     1.29255754606927,
+     1.8612129401918978,
+     2.1036608861206285,
+     1.8699906424726178,
+     1.3413451688698554,
+     0.6919113983500613,
+     0.0
+    ],
+    "control": [
+     0.0,
+     0.5842009856550773,
+     1.2192979033475368,
+     1.818664872655768,
+     2.148220083005854,
+     1.888772665351908,
+     1.343821642207486,
+     0.687146062004079,
+     0.0
+    ]
+   }
+  },
+  "page_control_tolerance": 1e-09,
+  "dense_tolerance": 5e-15,
+  "clog_tolerance": 0.02,
+  "entropy_tolerance": 1e-10,
+  "ablation_signal_floor": 1e-06
+ },
+ "h2": {
+  "levels": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "states": [
+   "hh",
+   "gg",
+   "pp"
+  ],
+  "helicity_weight": {
+   "hh": 4,
+   "gg": 2,
+   "pp": 1
+  },
+  "psd_relative": 1e-12,
+  "consistency_relative": 1e-10,
+  "beyond_relative": 1e-12,
+  "smearing_interval": [
+   1.0,
+   2.5
+  ],
+  "smeared_s": [
+   1.5,
+   2.25,
+   3.5,
+   5.0,
+   7.5,
+   10.0,
+   12.5
+  ],
+  "legacy_det_n1_J3": [
+   -1,
+   90
+  ],
+  "legacy_minima": [
+   [
+    -0.0357551907190909,
+    -0.04812014774553583
+   ],
+   [
+    0.7000000000000289,
+    -0.05156184128899849
+   ],
+   [
+    1.848671149782863,
+    -0.044124811977783014
+   ]
+  ],
+  "legacy_tolerance": 1e-09,
+  "gram_tolerance": 1e-10,
+  "contour_tolerance": 1e-09,
+  "contour_min": 10,
+  "five": {
+   "sectors": [
+    "hhhhh",
+    "hhh_gg",
+    "hhh_psipsi",
+    "hh_g_psipsi"
+   ],
+   "forms": [
+    "fixed",
+    "smeared"
+   ],
+   "min_points": 8,
+   "coverage": {
+    "ward_diffeo": [
+     "hhhhh",
+     "hhh_gg",
+     "hhh_psipsi",
+     "hh_g_psipsi"
+    ],
+    "ward_u1": [
+     "hhh_gg",
+     "hh_g_psipsi"
+    ],
+    "permutation": [
+     "hhhhh",
+     "hhh_gg",
+     "hhh_psipsi",
+     "hh_g_psipsi"
+    ],
+    "soft_weinberg": [
+     "hhhhh",
+     "hhh_gg",
+     "hhh_psipsi",
+     "hh_g_psipsi"
+    ],
+    "soft_cachazo_strominger": [
+     "hhhhh",
+     "hhh_gg",
+     "hhh_psipsi",
+     "hh_g_psipsi"
+    ],
+    "soft_low": [
+     "hhh_gg",
+     "hh_g_psipsi"
+    ],
+    "collinear": [
+     "hhhhh",
+     "hhh_gg",
+     "hhh_psipsi",
+     "hh_g_psipsi"
+    ],
+    "bms_double_soft": [
+     "hhhhh",
+     "hhh_gg",
+     "hhh_psipsi"
+    ]
+   },
+   "tolerance": {
+    "ward_diffeo": 1e-12,
+    "ward_u1": 1e-12,
+    "permutation": 1e-12,
+    "soft_weinberg": 1e-06,
+    "soft_cachazo_strominger": 1e-06,
+    "soft_low": 1e-06,
+    "collinear": 1e-07,
+    "bms_double_soft": 1e-06
+   }
+  },
+  "regge": {
+   "sectors": [
+    "hhhhh",
+    "hhh_gg",
+    "hhh_psipsi"
+   ],
+   "forms": [
+    "fixed",
+    "smeared"
+   ],
+   "T_max": {
+    "fixed": 1.0,
+    "smeared": 2.5
+   },
+   "upper": 2.0,
+   "approach_floor": 1.99,
+   "last_t_max_abs": 0.002,
+   "min_rows": 4,
+   "min_s_points": 4,
+   "min_s_decades": 2.0,
+   "converged": 0.01,
+   "trajectory_tolerance": 0.01,
+   "min_validation": 3,
+   "validation_max": 0.001
+  }
+ },
+ "h3": {
+  "gate_sha256": "613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646",
+  "bounds_sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1",
+  "keys": [
+   "g_2",
+   "f_2",
+   "g_3",
+   "beta",
+   "c_R2",
+   "c_hpsi",
+   "c_R2F2",
+   "c_hh",
+   "c_4psi"
+  ],
+  "units": [
+   "dimensionless_M",
+   "physical_GeV"
+  ],
+  "rungs": [
+   [
+    "M_SMG",
+    3290000000000000
+   ],
+   [
+    "Lambda_sp_411",
+    39890272957338536
+   ],
+   [
+    "A13_ceiling_1000p5",
+    10492224237219270
+   ],
+   [
+    "MP_half",
+    1217680000000000000
+   ],
+   [
+    "heavy_0p632_MP",
+    1540256904493532928
+   ]
+  ],
+  "admissible_rungs": [
+   "M_SMG",
+   "Lambda_sp_411",
+   "A13_ceiling_1000p5"
+  ],
+  "rejected_rungs": [
+   "MP_half",
+   "heavy_0p632_MP"
+  ],
+  "rejected_status": "FAIL_CLOSED_INVALID",
+  "statuses": [
+   "ADMISSIBLE",
+   "REJECT_SINGLE_CHANNEL",
+   "REJECT_COUPLED_SDP",
+   "FAIL_CLOSED_INVALID"
+  ],
+  "a13_alpha": 1000.5,
+  "a13_ceiling_gev": 1.049222423721927e+16,
+  "a13_horizons": [
+   100.5,
+   150.5,
+   200.5,
+   300.5,
+   500.5,
+   700.5,
+   1000.5
+  ],
+  "eikonal_J": 2,
+  "eikonal_threshold": 1.0,
+  "relative": 1e-12
+ },
+ "scale": {
+  "M_SMG": 3290000000000000.0,
+  "MP_GeV": 2.43536e+18,
+  "prior": 4.012193641151325e+16,
+  "alpha": 1000.5
+ }
+}

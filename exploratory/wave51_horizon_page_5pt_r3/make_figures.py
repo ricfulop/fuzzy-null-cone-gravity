@@ -8,6 +8,7 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 from matplotlib import font_manager, pyplot as plt
+from matplotlib.patches import Patch
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
 
 HERE = Path(__file__).resolve().parent
@@ -107,6 +108,13 @@ def h1_convergence(h1):
     save(fig, "h1_convergence")
 
 
+def marker_style(variant, color, marker="o"):
+    """Filled small markers for the area-scaled rows, larger hollow ones for the fixed-level control."""
+    if variant == "area_scaled":
+        return {"marker": marker, "ms": 2.5, "mfc": color, "mec": color}
+    return {"marker": marker, "ms": 4.5, "mfc": "none", "mec": color, "mew": .8}
+
+
 def page_ablation(h1):
     fig, axes = plt.subplots(2, 2, figsize=(7.0, 5.0), layout="constrained")
     steps = range(9)
@@ -117,7 +125,8 @@ def page_ablation(h1):
             if row["W"] != w:
                 continue
             c = colors[row["variant"]]
-            ax.plot(steps, row["full"], color=c, marker="o", ms=2.5, lw=1, label=labels[row["variant"]])
+            ax.plot(steps, row["full"], color=c, lw=1, label=labels[row["variant"]], **marker_style(row["variant"], c),
+                    zorder=3 if row["variant"] == "area_scaled" else 2)
             ax.plot(steps, row["control"], color=c, ls="--", lw=1)
         ax.plot([], [], color=GREY, ls="--", lw=1, label="Cell cross terms removed")
         ax.set_title(f"W = {w}, Page trajectory")
@@ -133,15 +142,17 @@ def page_ablation(h1):
             ref = row if source is None else source[(row["W"], row["variant"])]
             mark = "o" if row["W"] == 292 else "s"
             ls = "-" if row["W"] == 292 else "--"
-            ax.plot(steps, [a - b for a, b in zip(ref["full"], ref["control"])], color=colors[row["variant"]],
-                    marker=mark, ms=2.5, lw=1, ls=ls)
+            c = colors[row["variant"]]
+            ax.plot(steps, [a - b for a, b in zip(ref["full"], ref["control"])], color=c, lw=1, ls=ls,
+                    **marker_style(row["variant"], c, mark))
         ax.axhline(0, color=GREY, lw=.6)
         ax.set_title(title)
         ax.set_xlabel("Emission step")
         ax.set_ylabel("Full minus ablated entropy (nats)")
         ax.set_xticks(list(steps))
         annotate(ax, letter)
-    handles = [plt.Line2D([], [], color=colors[v], marker=m, ms=3, lw=1, ls=ls, label=f"W = {w}, {labels[v]}")
+    handles = [plt.Line2D([], [], color=colors[v], lw=1, ls=ls, label=f"W = {w}, {labels[v]}",
+                          **marker_style(v, colors[v], m))
                for w, m, ls in ((292, "o", "-"), (411, "s", "--")) for v in ("area_scaled", "fixed_k4")]
     fig.legend(handles=handles, loc="outside lower center", ncols=2, fontsize=6.5)
     save(fig, "page_ablation")
@@ -177,9 +188,9 @@ def klt_residues(four):
            for row in four["smeared"]]
     ax.semilogy([p[0] for p in pts], [p[1] for p in pts], color=PURPLE, marker="o", ms=3, lw=1,
                 label="Below the leading spin (all such J)")
-    ax.semilogy([p[0] for p in pts], [max(p[2], 1e-17) for p in pts], color=GREY, marker="x", ms=3, lw=.8, ls=":",
+    ax.semilogy([p[0] for p in pts], [max(p[2], 1e-19) for p in pts], color=GREY, marker="x", ms=3, lw=.8, ls=":",
                 label="Leading spin, rank one (|lowest|, roundoff)")
-    ax.set_ylim(1e-17, 1)
+    ax.set_ylim(1e-19, 1)
     decades(ax)
     ax.set_xlabel("Smeared energy s (closed-string units)")
     ax.set_ylabel("Lowest eigenvalue / largest entry")
@@ -204,9 +215,8 @@ def regge_klt(rg):
     handles = [plt.Line2D([], [], color=BLUE, lw=.8, ls="--",
                           label="2 + t1 + t2: fixed T = 1 trajectory, smeared lower edge"),
                plt.Line2D([], [], color=ORANGE, lw=.8, ls="--", label="Smeared endpoint 2 + (t1 + t2) / 2.5"),
-               plt.Line2D([], [], color=BLUE, ls="none", marker="s", ms=4, mfc="none", mew=.8, label="Fixed tension"),
-               plt.Line2D([], [], color=ORANGE, ls="none", marker="s", ms=4, mfc="none", mew=.8,
-                          label="Friedrichs-smeared tension")]
+               Patch(facecolor=BLUE, edgecolor="none", label="Fixed tension"),
+               Patch(facecolor=ORANGE, edgecolor="none", label="Friedrichs-smeared tension")]
     handles += [plt.Line2D([], [], color=GREY, ls="none", marker=m, ms=s, mfc="none", mew=.8, label=k)
                 for k, (m, s) in marks.items()]
     ax.legend(handles=handles, loc="upper left", fontsize=6)
