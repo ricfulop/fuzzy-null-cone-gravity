@@ -1,0 +1,273 @@
+{
+  "baseline_commit": "b50525048a8bd52d5964c599cd2cb1967f596fcb",
+  "figures": {
+    "all_300_dpi": true,
+    "all_arial_only": true,
+    "count": 3,
+    "visually_inspected": true,
+    "zero_banned_pdf_tokens": true,
+    "zero_raster_images_in_pdf": true
+  },
+  "lean_certificate": {
+    "axioms": [],
+    "external_imports": 0,
+    "mutations": {
+      "clean_pr107_and_pr109_b4a_unified_below_1e15": {
+        "mutation": "b4aCrossFamilyOK 10000000000 107 107 107 10000000000",
+        "original": "b4aCrossFamilyOK 115 107 107 107 10000000000",
+        "rejected": true
+      },
+      "clean_pr107_and_pr109_b4b_invariants_and_ablation": {
+        "mutation": "b4bCrossFamilyOK 30000 1975 669 742 100 20000 1000",
+        "original": "b4bCrossFamilyOK 1975 1975 669 742 100 20000 1000",
+        "rejected": true
+      },
+      "clean_pr107_and_pr109_b4c_ward_zero_mrk_sub2": {
+        "mutation": "b4cCrossFamilyOK 0 0 2000000 1999091 2000000",
+        "original": "b4cCrossFamilyOK 0 0 1999091 1999091 2000000",
+        "rejected": true
+      },
+      "closed_key_set_cardinalities_exact": {
+        "mutation": "closedKeySetsOK 11 20 13 10 19 11 9 6",
+        "original": "closedKeySetsOK 11 21 13 10 19 11 9 6",
+        "rejected": true
+      },
+      "defect_L01_nonneg_ward_residual_domain": {
+        "mutation": "defectL01OK 0 0 100",
+        "original": "defectL01OK 0 (-1) 100",
+        "rejected": true
+      },
+      "defect_L02_multi_regge_signed_grid_max_bounds": {
+        "mutation": "defectL02OK 1999091 1500000 2000000",
+        "original": "defectL02OK 1999091 (-1000000) 2000000",
+        "rejected": true
+      },
+      "defect_L03_b4a_evr_vs_evx_required_and_bounded": {
+        "mutation": "defectL03OK 107 107 100 10000000000",
+        "original": "defectL03OK 107 107 1000000000000000000000 10000000000",
+        "rejected": true
+      },
+      "defect_L04_b4b_trace_distance_density_ceiling": {
+        "mutation": "defectL04OK 1975 15000 100 20000",
+        "original": "defectL04OK 1975 30000 100 20000",
+        "rejected": true
+      },
+      "defect_L05_b4b_total_rotated_pairs_product": {
+        "mutation": "defectL05OK 4 128 512 512",
+        "original": "defectL05OK 4 128 512 0",
+        "rejected": true
+      },
+      "defect_L06_spark_custody_uuid_and_run_id_bound": {
+        "mutation": "defectL06OK 36 4 4 3",
+        "original": "defectL06OK 36 4 0 3",
+        "rejected": true
+      },
+      "defect_L07_lean_source_sha256_disk_recomputation": {
+        "mutation": "defectL07OK 64 16 1 0",
+        "original": "defectL07OK 64 16 1 1",
+        "rejected": true
+      },
+      "defect_L08_lean_mutations_bijection_nonempty": {
+        "mutation": "defectL08OK 28 28 28 28 20",
+        "original": "defectL08OK 28 28 28 0 20",
+        "rejected": true
+      },
+      "defect_L09_figure_data_mrk_max_slope_cross_bound": {
+        "mutation": "defectL09OK 1999091 1900000 2000000",
+        "original": "defectL09OK 1999091 2100000 2000000",
+        "rejected": true
+      },
+      "defect_L10_gigalean_decl_count_matches_list": {
+        "mutation": "defectL10OK 4 4 4 4",
+        "original": "defectL10OK 4 4 4 0",
+        "rejected": true
+      },
+      "defect_L11_gigalean_role_strict_allowlist": {
+        "mutation": "defectL11OK 2 1 1",
+        "original": "defectL11OK 2 1 0",
+        "rejected": true
+      },
+      "defect_L12_gigalean_closed_key_set_rejects_head_sha": {
+        "mutation": "defectL12OK 16 14 16 15",
+        "original": "defectL12OK 16 14 17 15",
+        "rejected": true
+      },
+      "duplicate_json_key_and_bool_int_guards": {
+        "mutation": "parserGuardsOK 0 1 1 1",
+        "original": "parserGuardsOK 1 1 1 1",
+        "rejected": true
+      },
+      "figure_data_pr103_anchors_below_two": {
+        "mutation": "pr103AnchorsOK 19980666 19981254 19000000 20000000",
+        "original": "pr103AnchorsOK 19980666 19981254 21000000 20000000",
+        "rejected": true
+      },
+      "gigalean_12_pins_320_decls_zero_sorry_zero_axiom": {
+        "mutation": "gigaleanReadOnlyOK 9 3 12 320 0 0 1",
+        "original": "gigaleanReadOnlyOK 9 3 12 320 0 0 0",
+        "rejected": true
+      },
+      "gigalean_head_status_partition_exact": {
+        "mutation": "gigaleanHeadPartitionOK 6 5 12 1",
+        "original": "gigaleanHeadPartitionOK 7 5 12 1",
+        "rejected": true
+      },
+      "gigalean_mandatory_digest_independent_of_head_drift": {
+        "mutation": "gigaleanDigestSeparationOK 12 12 0",
+        "original": "gigaleanDigestSeparationOK 12 12 1",
+        "rejected": true
+      },
+      "level4_and_g02_all_15_closed": {
+        "mutation": "level4AndG02OK 10 5 1 0",
+        "original": "level4AndG02OK 10 5 1 1",
+        "rejected": true
+      },
+      "level5_all_18_rejected_zero_survived": {
+        "mutation": "level5LiftOK 18 1 6 12 12",
+        "original": "level5LiftOK 18 0 6 12 12",
+        "rejected": true
+      },
+      "pr103_tampers_38_closed_with_physical_lift": {
+        "mutation": "pr103TampersOK 38 38 14",
+        "original": "pr103TampersOK 38 38 17",
+        "rejected": true
+      },
+      "provenance_thirteen_prs_anchored": {
+        "mutation": "provenanceOK 11 1 1 1",
+        "original": "provenanceOK 13 1 1 1",
+        "rejected": true
+      },
+      "rejection_matrix_71_sum_exact": {
+        "mutation": "rejectionMatrixOK 18 10 5 38 70",
+        "original": "rejectionMatrixOK 18 10 5 38 71",
+        "rejected": true
+      },
+      "track1r_final_verdict_schema_v5_r2_verified": {
+        "mutation": "track1rFinalOK 7 7 1 0 3 28",
+        "original": "track1rFinalOK 7 7 0 0 3 28",
+        "rejected": true
+      },
+      "zero_spend_cpu_repair_and_custody_bounds": {
+        "mutation": "custodyZeroSpendOK 1 0 4",
+        "original": "custodyZeroSpendOK 0 0 4",
+        "rejected": true
+      }
+    },
+    "semantic_mutations_killed": 28,
+    "sorry": 0,
+    "source_sha256": "5f11afbeeb882e201078e91d37a45418f8f2a8f9d03f3438b6705b7ecde424e1",
+    "theorems": 28,
+    "version": "4.36.0",
+    "warnings": 0
+  },
+  "pillar_B4a": {
+    "areas_checked": [
+      2097152,
+      4194304
+    ],
+    "completed": true,
+    "dims_checked": [
+      396,
+      342
+    ],
+    "dressing_max_abs_vs_mp60": 1.5089583830557185e-24,
+    "matrices_compared": 24,
+    "max_svd_unitarity_defect": 1.5543122344752192e-15,
+    "mp60_max_eigen_residual": 5.079225069790264e-57,
+    "mpmath_dps": 60,
+    "raw_max_evr_vs_evd": 1.5989056097723675e-14,
+    "skipped": 0,
+    "unified_max_evr_vs_evd": 1.1431894559424265e-23,
+    "unified_max_evr_vs_evx": 1.0662875083691372e-23,
+    "unified_max_rel_vs_mp60": 3.8044853542151907e-16
+  },
+  "pillar_B4b": {
+    "completed": true,
+    "configs_checked": 4,
+    "gigalean_entropy_pins_verified": 3,
+    "max_spreads": {
+      "mutual_info": 5.329070518200751e-15,
+      "renyi2": 2.220446049250313e-15,
+      "spectrum": 1.0547118733938987e-15,
+      "trace_distance": 6.683542608243442e-14
+    },
+    "min_mutual_info_ablation": 0.11523669841839723,
+    "min_renyi2_ablation": 0.09590488070154746,
+    "min_trace_distance_ablation": 0.1975656868621653,
+    "raw_step7_all_flip_sign": true,
+    "rotations_per_config": 128,
+    "total_rotated_pairs": 512
+  },
+  "pillar_B4c": {
+    "collinear_2to1_max": 9.883198522301426e-13,
+    "collinear_3to2_max": 1.8440102702057942e-11,
+    "completed": true,
+    "double_soft_consec_mp_max": 1.1689957309186253e-11,
+    "double_soft_consec_pp_max": 8.893249361488716e-12,
+    "double_soft_simul_mp_max": 5.907300765822557e-31,
+    "double_soft_simul_pp_max": 5.1598267628269494e-33,
+    "exact_momentum_conservation_and_onshell": true,
+    "kinematic_points": 8,
+    "klt_basis_max": 0.0,
+    "multi_regge_max_slope": 1.9990902049335826,
+    "multi_regge_rows": 48,
+    "pole_3particle_max": 3.4147552584984852e-18,
+    "sectors": [
+      "hhhhhh",
+      "hhhh_gg",
+      "hhhh_psipsi"
+    ],
+    "soft_cs_max": 3.486296002632061e-60,
+    "soft_low_max": 2.1618898183751372e-43,
+    "soft_weinberg_max": 3.766656963586219e-77,
+    "ward_diffeo_max": 0.0,
+    "ward_u1_max": 0.0
+  },
+  "pillar_H": {
+    "amendments_closed": [
+      "A1_level4_verdict_coverage",
+      "A2_gigalean_pin_digest_verifier",
+      "A3_lsoda_diagnostic_attribution",
+      "A4_rge_to_vl_tolerance_coupling",
+      "A5_regge_primary_vs_audit_record",
+      "A6_single_branch_clone_portability",
+      "A7_gigalean_own_repo_index_lag"
+    ],
+    "completed": true,
+    "g02_pin_verifier_rejected": true,
+    "g02_variants_rejected_count": 5,
+    "gigalean_advanced_heads_preserved": 5,
+    "gigalean_exact_heads": 7,
+    "gigalean_pins_verified": 12,
+    "gigalean_total_declarations": 320,
+    "gigalean_vbm_writes": 0,
+    "level4_rejected_count": 10,
+    "level5_rejected_count": 18,
+    "lsoda_kinetic_warnings": 8,
+    "lsoda_no2to2_warnings": 0,
+    "pr103_tampers_rejected_count": 38,
+    "regge_audit_recorded": true,
+    "regge_primary_recorded": true,
+    "rge_vl_corrupt_rejected": true,
+    "rge_vl_coupled_pass": true,
+    "schema_v5_baseline_verdict": "SCHEMA_V5_R2_VERIFIED",
+    "single_branch_portable": true,
+    "total_rejections_count": 71
+  },
+  "schema": 5,
+  "schema_revision": 2,
+  "spark_custody": {
+    "architecture": "aarch64",
+    "archive_gzip_bytes": 74493,
+    "host": "spark-0808",
+    "mem_available_kib": 122353692,
+    "omp_num_threads": 2,
+    "openblas_num_threads": 2,
+    "paid_usd": 0,
+    "rss_peak_bytes": 467648512,
+    "runId": "7b77a0e2-32e4-4f39-bfa5-1729f7c9870c",
+    "transport_verified": true,
+    "workers": 3
+  },
+  "track": "W53-HARDENING-SCHEMA-V5-R2"
+}

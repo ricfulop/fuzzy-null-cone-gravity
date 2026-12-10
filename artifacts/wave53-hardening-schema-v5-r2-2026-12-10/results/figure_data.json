@@ -1,0 +1,428 @@
+{
+  "01_rejection_matrix_71": {
+    "level5_rows": [
+      {
+        "entry": "record",
+        "id": "L01",
+        "pr107_rejected": false,
+        "v2_rejected": true,
+        "v2_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "entry": "record",
+        "id": "L02",
+        "pr107_rejected": false,
+        "v2_rejected": true,
+        "v2_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "entry": "record",
+        "id": "L03",
+        "pr107_rejected": false,
+        "v2_rejected": true,
+        "v2_verdict": "OBSTRUCTED"
+      },
+      {
+        "entry": "record",
+        "id": "L04",
+        "pr107_rejected": false,
+        "v2_rejected": true,
+        "v2_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "entry": "record",
+        "id": "L05",
+        "pr107_rejected": false,
+        "v2_rejected": true,
+        "v2_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "entry": "record",
+        "id": "L06",
+        "pr107_rejected": false,
+        "v2_rejected": true,
+        "v2_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "entry": "lean_audit",
+        "id": "L07",
+        "pr107_rejected": false,
+        "v2_rejected": true,
+        "v2_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "entry": "lean_audit",
+        "id": "L08",
+        "pr107_rejected": false,
+        "v2_rejected": true,
+        "v2_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "entry": "figure_data",
+        "id": "L09",
+        "pr107_rejected": false,
+        "v2_rejected": true,
+        "v2_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "entry": "pin",
+        "id": "L10",
+        "pr107_rejected": false,
+        "v2_rejected": true,
+        "v2_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "entry": "pin",
+        "id": "L11",
+        "pr107_rejected": false,
+        "v2_rejected": true,
+        "v2_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "entry": "pin",
+        "id": "L12",
+        "pr107_rejected": false,
+        "v2_rejected": true,
+        "v2_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "entry": "record",
+        "id": "L13",
+        "pr107_rejected": true,
+        "v2_rejected": true,
+        "v2_verdict": "OBSTRUCTED"
+      },
+      {
+        "entry": "lean_audit",
+        "id": "L14",
+        "pr107_rejected": true,
+        "v2_rejected": true,
+        "v2_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "entry": "pin",
+        "id": "L15",
+        "pr107_rejected": true,
+        "v2_rejected": true,
+        "v2_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "entry": "figure_data",
+        "id": "L16",
+        "pr107_rejected": true,
+        "v2_rejected": true,
+        "v2_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "entry": "card",
+        "id": "L17",
+        "pr107_rejected": true,
+        "v2_rejected": true,
+        "v2_verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "entry": "record",
+        "id": "L18",
+        "pr107_rejected": true,
+        "v2_rejected": true,
+        "v2_verdict": "OBSTRUCTED"
+      }
+    ],
+    "summary_bars": [
+      {
+        "pr103": 0,
+        "pr107": 6,
+        "suite": "Level-5\n(L01-L18)",
+        "total": 18,
+        "track1r": 18
+      },
+      {
+        "pr103": 0,
+        "pr107": 10,
+        "suite": "Level-4\n(G01-G10)",
+        "total": 10,
+        "track1r": 10
+      },
+      {
+        "pr103": 0,
+        "pr107": 5,
+        "suite": "G02 Pins\n(a-e)",
+        "total": 5,
+        "track1r": 5
+      },
+      {
+        "pr103": 38,
+        "pr107": 38,
+        "suite": "PR #103\nTampers",
+        "total": 38,
+        "track1r": 38
+      }
+    ],
+    "total_rejected": 71
+  },
+  "02_domain_bounds_and_schema": {
+    "domain_intervals": [
+      {
+        "adv_id": "L01 (-1)",
+        "adversarial": -1.0,
+        "label": "Ward diffeo max (L01)",
+        "lower": 0.0,
+        "pr107": 0.0,
+        "pr109": 0.0,
+        "unit": "residual",
+        "upper": 1e-20,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "adv_id": "L02 (-1) / L09 (2.1)",
+        "adversarial": -1.0,
+        "label": "Multi-Regge max slope (L02/L09)",
+        "lower": 0.0,
+        "pr107": 1.9990902049335826,
+        "pr109": 1.999090204933584,
+        "unit": "slope",
+        "upper": 2.0,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "adv_id": "L03 (1e-4)",
+        "adversarial": 0.0001,
+        "label": "B4a evr vs evx (L03)",
+        "lower": 0.0,
+        "pr107": 1.0662875083691372e-23,
+        "pr109": 1.0604713946871238e-23,
+        "unit": "matrix diff",
+        "upper": 1e-15,
+        "verdict": "OBSTRUCTED"
+      },
+      {
+        "adv_id": "L04 (3.0 > 2)",
+        "adversarial": 3.0,
+        "label": "B4b trace distance (L04)",
+        "lower": 0.01,
+        "pr107": 0.1975656868621653,
+        "pr109": 0.19756568686215772,
+        "unit": "trace norm",
+        "upper": 2.0,
+        "verdict": "INVALID_FAIL_CLOSED"
+      },
+      {
+        "adv_id": "L13 (+1)",
+        "adversarial": 1.0,
+        "label": "Ward U(1) max (L13)",
+        "lower": 0.0,
+        "pr107": 0.0,
+        "pr109": 0.0,
+        "unit": "residual",
+        "upper": 1e-20,
+        "verdict": "OBSTRUCTED"
+      },
+      {
+        "adv_id": "L18 (1e-4)",
+        "adversarial": 0.0001,
+        "label": "B4a evr vs evd (L18)",
+        "lower": 0.0,
+        "pr107": 1.1431894559424265e-23,
+        "pr109": 1.0604713946871238e-23,
+        "unit": "matrix diff",
+        "upper": 1e-15,
+        "verdict": "OBSTRUCTED"
+      }
+    ],
+    "schema_guards": [
+      {
+        "defects": "Closed",
+        "keys": 11,
+        "object": "Top record"
+      },
+      {
+        "defects": "71/71 sum",
+        "keys": 21,
+        "object": "Pillar H"
+      },
+      {
+        "defects": "L03, L18",
+        "keys": 13,
+        "object": "Pillar B4a"
+      },
+      {
+        "defects": "L04, L05",
+        "keys": 10,
+        "object": "Pillar B4b"
+      },
+      {
+        "defects": "L01, L02, L13",
+        "keys": 19,
+        "object": "Pillar B4c"
+      },
+      {
+        "defects": "L06 (UUID)",
+        "keys": 11,
+        "object": "Spark custody"
+      },
+      {
+        "defects": "L07, L08, L14",
+        "keys": 9,
+        "object": "Lean audit"
+      },
+      {
+        "defects": "L10, L11, L12",
+        "keys": 16,
+        "object": "GigaLean v2 pin"
+      }
+    ]
+  },
+  "03_gigalean_and_lean_audit": {
+    "gigalean_pins": [
+      {
+        "axiom_count": 0,
+        "declaration_count": 4,
+        "head_status": "exact",
+        "repo": "physlib",
+        "role": "pr103_pin",
+        "short_name": "Representations",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 27,
+        "head_status": "exact",
+        "repo": "physlib",
+        "role": "pr103_pin",
+        "short_name": "Basic",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 16,
+        "head_status": "exact",
+        "repo": "physlib",
+        "role": "pr103_pin",
+        "short_name": "DownSinglet",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 16,
+        "head_status": "exact",
+        "repo": "physlib",
+        "role": "pr103_pin",
+        "short_name": "LeptonDoublet",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 10,
+        "head_status": "advanced_signature_preserved",
+        "repo": "TauCeti",
+        "role": "pr103_pin",
+        "short_name": "PositiveDefinite",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 8,
+        "head_status": "advanced_signature_preserved",
+        "repo": "fuzzy-null-cone-gravity",
+        "role": "pr103_pin",
+        "short_name": "lean4_path2_uv_completion",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 52,
+        "head_status": "advanced_signature_preserved",
+        "repo": "fuzzy-null-cone-gravity",
+        "role": "pr103_pin",
+        "short_name": "unified_cavity_ii1",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 21,
+        "head_status": "advanced_signature_preserved",
+        "repo": "fuzzy-null-cone-gravity",
+        "role": "pr103_pin",
+        "short_name": "SM48",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 111,
+        "head_status": "advanced_signature_preserved",
+        "repo": "fuzzy-null-cone-gravity",
+        "role": "pr103_pin",
+        "short_name": "Wave51R3",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 5,
+        "head_status": "exact",
+        "repo": "AreaLaw2D",
+        "role": "b4b_entropy_pin",
+        "short_name": "VonNeumann",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 48,
+        "head_status": "exact",
+        "repo": "Lean-QuantumInfo",
+        "role": "b4b_entropy_pin",
+        "short_name": "Entropy",
+        "sorry_count": 0
+      },
+      {
+        "axiom_count": 0,
+        "declaration_count": 2,
+        "head_status": "exact",
+        "repo": "lean-quantum",
+        "role": "b4b_entropy_pin",
+        "short_name": "Basic",
+        "sorry_count": 0
+      }
+    ],
+    "lean_certificates": [
+      {
+        "axioms": 0,
+        "label": "PR #103\nUnified",
+        "mutations_killed": 91,
+        "theorems": 91
+      },
+      {
+        "axioms": 0,
+        "label": "PR #107\nTrack 1",
+        "mutations_killed": 36,
+        "theorems": 36
+      },
+      {
+        "axioms": 0,
+        "label": "PR #109\nAudit 1A",
+        "mutations_killed": 25,
+        "theorems": 25
+      },
+      {
+        "axioms": 0,
+        "label": "Track 1R\nv5 v2",
+        "mutations_killed": 28,
+        "theorems": 28
+      }
+    ]
+  },
+  "04_b4c_6pt_klt_multiregge": {
+    "klt_basis_max": 0.0,
+    "mrk_max_slope": 1.9990902049335826,
+    "mrk_max_slope_pr109": 1.999090204933584,
+    "mrk_rows_total": 48,
+    "ward_diffeo_max": 0.0,
+    "ward_u1_max": 0.0
+  },
+  "pr103_anchors": {
+    "a13_root_mass_over_MP": 0.00430828470419949,
+    "no_2to2_control_ratio": 3.0610645739489097,
+    "proton_floor_GeV": 1.11e+16,
+    "regge_audit_max": 1.9981253955996423,
+    "regge_primary_max": 1.9980665003416271
+  }
+}

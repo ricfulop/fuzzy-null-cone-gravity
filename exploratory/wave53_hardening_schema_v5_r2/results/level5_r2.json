@@ -1,0 +1,339 @@
+{
+  "pr107_prior_rejected": 6,
+  "pr107_prior_survived": 12,
+  "rejected": 18,
+  "rows": [
+    {
+      "detail": [
+        "L01: pillar_B4c:ward_diffeo_max=-1<0 (non-negative norm violated)"
+      ],
+      "entry": "record",
+      "existing_field_in_v2": true,
+      "id": "L01",
+      "new": -1,
+      "old": 0.0,
+      "path": [
+        "pillar_B4c",
+        "ward_diffeo_max"
+      ],
+      "pr107_survived": true,
+      "v2_rejected": true,
+      "v2_survived": false,
+      "v2_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "L02: pillar_B4c:multi_regge_max_slope=-1<=0 (near-forward graviton grid maximum must be > 0)"
+      ],
+      "entry": "record",
+      "existing_field_in_v2": true,
+      "id": "L02",
+      "new": -1,
+      "old": 1.9990902049335826,
+      "path": [
+        "pillar_B4c",
+        "multi_regge_max_slope"
+      ],
+      "pr107_survived": true,
+      "v2_rejected": true,
+      "v2_survived": false,
+      "v2_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "pillar_B4a:unified_evr_vs_evx=1.000e-04>=1e-15"
+      ],
+      "entry": "record",
+      "existing_field_in_v2": true,
+      "id": "L03",
+      "new": 0.0001,
+      "old": 1.0662875083691372e-23,
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evx"
+      ],
+      "pr107_survived": true,
+      "v2_rejected": true,
+      "v2_survived": false,
+      "v2_verdict": "OBSTRUCTED"
+    },
+    {
+      "detail": [
+        "L04: pillar_B4b:min_trace_distance_ablation=3 outside density-operator trace-norm [0, 2]"
+      ],
+      "entry": "record",
+      "existing_field_in_v2": true,
+      "id": "L04",
+      "new": 3,
+      "old": 0.1975656868621653,
+      "path": [
+        "pillar_B4b",
+        "min_trace_distance_ablation"
+      ],
+      "pr107_survived": true,
+      "v2_rejected": true,
+      "v2_survived": false,
+      "v2_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "L05: nonpositive B4b sample counts"
+      ],
+      "entry": "record",
+      "existing_field_in_v2": true,
+      "id": "L05",
+      "new": 0,
+      "old": 512,
+      "path": [
+        "pillar_B4b",
+        "total_rotated_pairs"
+      ],
+      "pr107_survived": true,
+      "v2_rejected": true,
+      "v2_survived": false,
+      "v2_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "L06: spark_custody.runId invalid or nil UUID: '000000000000000000000000000000000000'"
+      ],
+      "entry": "record",
+      "existing_field_in_v2": true,
+      "id": "L06",
+      "new": "000000000000000000000000000000000000",
+      "old": "7b77a0e2-32e4-4f39-bfa5-1729f7c9870c",
+      "path": [
+        "spark_custody",
+        "runId"
+      ],
+      "pr107_survived": true,
+      "v2_rejected": true,
+      "v2_survived": false,
+      "v2_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "L07: lean.source_sha256 invalid or degenerate 64-hex digest: '0000000000000000000000000000000000000000000000000000000000000000'"
+      ],
+      "entry": "lean_audit",
+      "existing_field_in_v2": true,
+      "id": "L07",
+      "new": "0000000000000000000000000000000000000000000000000000000000000000",
+      "old": "956a2f5d8f8a978c0a1e4195b1ac13f90c9c28bb4b238907dc35acb3cb8b3a1a",
+      "path": [
+        "source_sha256"
+      ],
+      "pr107_survived": true,
+      "v2_rejected": true,
+      "v2_survived": false,
+      "v2_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "L08: Lean mutations ledger empty or invalid"
+      ],
+      "entry": "lean_audit",
+      "existing_field_in_v2": true,
+      "id": "L08",
+      "new": {},
+      "old": "object",
+      "path": [
+        "mutations"
+      ],
+      "pr107_survived": true,
+      "v2_rejected": true,
+      "v2_survived": false,
+      "v2_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "L09: figure_data mrk_max_slope=2.1 out of (0, 2.0)"
+      ],
+      "entry": "figure_data",
+      "existing_field_in_v2": true,
+      "id": "L09",
+      "new": 2.1,
+      "old": 1.9990902049335826,
+      "path": [
+        "04_b4c_6pt_klt_multiregge",
+        "mrk_max_slope"
+      ],
+      "pr107_survived": true,
+      "v2_rejected": true,
+      "v2_survived": false,
+      "v2_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "ValueError: L10: gigalean declaration_count mismatch for Physlib/Particles/StandardModel/Representations.lean: field=0, len=4, pinned=4"
+      ],
+      "entry": "pin",
+      "existing_field_in_v2": true,
+      "id": "L10",
+      "new": 0,
+      "old": 4,
+      "path": [
+        "records",
+        0,
+        "declaration_count"
+      ],
+      "pr107_survived": true,
+      "v2_rejected": true,
+      "v2_survived": false,
+      "v2_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "ValueError: L11: disallowed gigalean role 'unassigned' for Physlib/Particles/StandardModel/Representations.lean"
+      ],
+      "entry": "pin",
+      "existing_field_in_v2": true,
+      "id": "L11",
+      "new": "unassigned",
+      "old": "pr103_pin",
+      "path": [
+        "records",
+        0,
+        "role"
+      ],
+      "pr107_survived": true,
+      "v2_rejected": true,
+      "v2_survived": false,
+      "v2_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "ValueError: gigalean record[0] unexpected keys: ['head_sha']"
+      ],
+      "entry": "pin",
+      "existing_field_in_v2": false,
+      "id": "L12",
+      "new": "0000000000000000000000000000000000000000",
+      "old": "<absent>",
+      "path": [
+        "records",
+        0,
+        "head_sha"
+      ],
+      "pr107_survived": true,
+      "v2_rejected": true,
+      "v2_survived": false,
+      "v2_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "pillar_B4c:ward_u1_max=1>1e-20"
+      ],
+      "entry": "record",
+      "existing_field_in_v2": true,
+      "id": "L13",
+      "new": 1,
+      "old": 0.0,
+      "path": [
+        "pillar_B4c",
+        "ward_u1_max"
+      ],
+      "pr107_survived": false,
+      "v2_rejected": true,
+      "v2_survived": false,
+      "v2_verdict": "OBSTRUCTED"
+    },
+    {
+      "detail": [
+        "G09/L14: Lean axioms non-empty: ['auditHypothesis']"
+      ],
+      "entry": "lean_audit",
+      "existing_field_in_v2": true,
+      "id": "L14",
+      "new": [
+        "auditHypothesis"
+      ],
+      "old": [],
+      "path": [
+        "axioms"
+      ],
+      "pr107_survived": false,
+      "v2_rejected": true,
+      "v2_survived": false,
+      "v2_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "ValueError: signature_sha256[0] in Physlib/Particles/StandardModel/Representations.lean invalid or degenerate 64-hex digest: '0000000000000000000000000000000000000000000000000000000000000000'"
+      ],
+      "entry": "pin",
+      "existing_field_in_v2": true,
+      "id": "L15",
+      "new": "0000000000000000000000000000000000000000000000000000000000000000",
+      "old": "df972f2f79e61b2deb199ecaabbb25bf3af592b94c43267c0d8fb436938d1fc0",
+      "path": [
+        "records",
+        0,
+        "declarations",
+        0,
+        "signature_sha256"
+      ],
+      "pr107_survived": false,
+      "v2_rejected": true,
+      "v2_survived": false,
+      "v2_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "L16: regge_primary_max out of (0, 2)"
+      ],
+      "entry": "figure_data",
+      "existing_field_in_v2": true,
+      "id": "L16",
+      "new": 2.1,
+      "old": 1.9980665003416271,
+      "path": [
+        "pr103_anchors",
+        "regge_primary_max"
+      ],
+      "pr107_survived": false,
+      "v2_rejected": true,
+      "v2_survived": false,
+      "v2_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "G06: provenance commit 103 invalid or degenerate 40-hex digest: '0000000000000000000000000000000000000000'"
+      ],
+      "entry": "card",
+      "existing_field_in_v2": true,
+      "id": "L17",
+      "new": "0000000000000000000000000000000000000000",
+      "old": "d72982ad3dec5f288629544fb86376539a8b541c",
+      "path": [
+        "provenance",
+        "103",
+        "commit"
+      ],
+      "pr107_survived": false,
+      "v2_rejected": true,
+      "v2_survived": false,
+      "v2_verdict": "INVALID_FAIL_CLOSED"
+    },
+    {
+      "detail": [
+        "pillar_B4a:unified_evr_vs_evd=1.000e-04>=1e-15"
+      ],
+      "entry": "record",
+      "existing_field_in_v2": true,
+      "id": "L18",
+      "new": 0.0001,
+      "old": 1.1431894559424265e-23,
+      "path": [
+        "pillar_B4a",
+        "unified_max_evr_vs_evd"
+      ],
+      "pr107_survived": false,
+      "v2_rejected": true,
+      "v2_survived": false,
+      "v2_verdict": "OBSTRUCTED"
+    }
+  ],
+  "survived": 0,
+  "total": 18
+}
