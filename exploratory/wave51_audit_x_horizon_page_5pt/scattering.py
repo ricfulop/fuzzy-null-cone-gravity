@@ -22,12 +22,12 @@ def estimate(samples):
     return 3*a-3*b+c,(-5*a+8*b-3*c)/(2*h)
 
 
-def random_checks(seed):
+def random_checks(seed, *, soft_power=15, soft_terms=164, soft_nodes=48, hard_draws=4, collinear_draws=3):
     hard_rows=[]
-    for l,t,_,_ in points(seed,5,4):
+    for l,t,_,_ in points(seed,5,hard_draws):
         assert not any(momentum(l,t))
         dl,dt = convert(l),convert(t)
-        coarse, fine = kernel(dl,dt),kernel(dl,dt,32,88)
+        coarse, fine = kernel(dl,dt,32,88),kernel(dl,dt,48,112)
         rels = {}
         for parity in (False,True):
             for sector in SECTORS:
@@ -48,23 +48,23 @@ def random_checks(seed):
             photon = bracket(base_a[2],base_a[3])/(bracket(base_a[2],da)*bracket(da,base_a[3]))
             if parity:
                 photon = -photon
-            h = Q(1,10**15)
+            h = Q(1,10**soft_power)
             sample_values = {}
             modes=[(s,"default",3) for s in SECTORS[:-1]]+[(SECTORS[-1],"grav",3),(SECTORS[-1],"default",2)]
             for step in (1,2,3):
                 la,ta = soft_point(angle,square,q_angle,q_square,h*step)
                 assert not any(momentum(la,ta))
                 dl,dt = map(convert,(ta,la) if parity else (la,ta))
-                rows=kernel(dl,dt,32,88)
+                rows=kernel(dl,dt,soft_nodes,soft_terms)
                 for sec,mode,power in modes:
                     left,right=builders(dl,dt,sec,parity,mode)
                     sample_values.setdefault((sec,mode),[]).append(
-                        contract(rows,left,right)*(D(step)/10**15)**power)
+                        contract(rows,left,right)*(D(step)/10**soft_power)**power)
             for sec,mode,power in modes:
                 dl,dt = (base_b,base_a) if parity else (base_a,base_b)
-                target4=four(dl,dt,sec,parity,mode,size=32)
+                target4=four(dl,dt,sec,parity,mode,size=soft_nodes)
                 lead=(g0 if power==3 else photon)*target4
-                measured0,measured1=estimate([D("1e-15"),*sample_values[sec,mode]])
+                measured0,measured1=estimate([D(10)**-soft_power,*sample_values[sec,mode]])
                 # Infer one sign for the leading comparison, disclose it explicitly.
                 sign = 1 if lead*measured0>0 else -1
                 row={"sample":ix,"parity":parity,"sector":sec,"mode":mode,"leading_sign":sign,
@@ -80,7 +80,7 @@ def random_checks(seed):
                                 shifted[k] = add(shifted[k],scaled(step,db))
                                 other = solve(base_a,shifted)
                                 x,y=(other,base_a) if parity else (base_a,other)
-                                vals.append(four(x,y,sec,parity,mode,dressed=dressed,size=32))
+                                vals.append(four(x,y,sec,parity,mode,dressed=dressed,size=soft_nodes))
                             deriv.append((vals[0]-vals[1])/(2*d))
                         predicted=sign*sum(a*b for a,b in zip(g1,deriv))
                         row["s1_dressed" if dressed else "s1_tree"]=str(predicted)
@@ -89,7 +89,7 @@ def random_checks(seed):
                             row["s1_measured"]=str(measured1)
                 soft_rows.append(row)
     coll=[]
-    for ix,(l,t,q,r) in enumerate(points(seed+2,4,3)):
+    for ix,(l,t,q,r) in enumerate(points(seed+2,4,collinear_draws)):
         a,b = [(Q(3,5),Q(4,5)),(Q(5,13),Q(12,13)),(Q(8,17),Q(15,17))][ix]
         for parity in (False,True):
             left,right,qa,ra = (t,l,r,q) if parity else (l,t,q,r)
