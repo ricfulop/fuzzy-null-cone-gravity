@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{needspace,xurl}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\revision}{555dc9ba6f3f0ca7b04ccd3ddd44d4a98d95397f}
+\newcommand{\archive}[2]{\href{https://github.com/ricfulop/fuzzy-null-cone-gravity/blob/\revision/#1}{#2}}
+\input{numbers_ncqg.tex}
+\title{Null-Cone Quantum Gravity VI: An Exact Partial-Trace Obstruction to Finite-Shell Lorentz Covariance with Matter Back-Reaction}
+\author{Ric Fulop\\Center for Bits and Atoms, Massachusetts Institute of Technology}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite angular cutoff discards states that a Lorentz boost can reach. For a sharply truncated principal-series shell, the classical boost commutator defect sits exactly on the last compact type. In a finite real-$q$ prescription, the defect can be small on growing compact bands while remaining large on states with small longitudinal boost eigenvalues. Adding matter introduces a different obstruction. For a fixed longitudinal shift $\lambda_{\rm eff}\I_G\otimes T$ on a finite gravity-matter tensor product, the partial trace of the rotation-boost residual is $-iD_G\lambda_{\rm eff}T$. Every gravity-side repair preserving the longitudinal gravity trace leaves an operator-norm defect of at least $|\lambda_{\rm eff}|\|T\|_2$. Canceling the interior compression forces the complement to carry the trace, with a required amplification that grows linearly in shell count when only three shells remain. The result isolates a necessary change in the representation or in the matter coupling if finite-shell covariance is to be recovered.
+\end{abstract}
+
+\section{Boosts on a finite light boundary}
+Two events can bound a region by intersecting sheets of light. Angular modes on a cut of such a sheet describe structure across the light rays. Keeping finitely many of these modes is natural when the cut has finite area. Rotations act within each angular momentum shell. A boost can move a state between shells, including across the cutoff. The commutator of two boosts should generate a rotation, so the states omitted after the first boost can change what the second boost contributes. This matters even when external states occupy low shells. A bound phrased in terms of a boost eigenvalue also selects a different space from a bound on angular momentum.
+
+Papers I and II study state counting, the Einstein constraints and angular projection \cite{PaperI,PaperII}. The question here is what the boost relations themselves allow after a finite shell couples to matter. We use two diagnostics. The first keeps track of excursions through the omitted angular states. The second traces over the gravity factor to isolate a source that those excursions cannot remove. In all that follows $\|X\|_2$ is the largest singular value, including for rectangular matrices. For a projector $P$, $\|XP\|_2$ measures error on retained inputs with all outputs included. The compressed error $\|PXP\|_2$ tests just the retained output block.
+
+\section{Top-shell localization and the area window}
+Use Hermitian rotation and boost generators $L_i,K_i$ in the $\mathrm{SL}(2,\mathbb C)$ principal-series convention $[K_x,K_y]=-iL_z$ and $[L_x,K_y]=iK_z$. Let $V_j$ be the spin-$j$ compact type, let $s>0$ be the lowest spin, and take principal-series parameter $\rho=1$. A sharp cutoff $P$ retains $V_s,\ldots,V_J$, where $J=s+N-1$ and $N$ counts the retained types. Write $K_i^{(J)}=PK_iP$ on the retained space and $P_J$ for its last type.
+
+\begin{theorem}[Top-shell localization and a perturbative window]
+On the algebraic finite-support core, the sharp classical compression satisfies
+\begin{equation}
+ [K_x^{(J)},K_y^{(J)}]+iL_z
+   = i(2J+3)c_{J+1}L_zP_J,\qquad
+ c_j=\frac{(j^2-s^2)(j^2+1)}{j^2(4j^2-1)} .
+ \label{eq:classical}
+\end{equation}
+For the finite real-$q$ prescription below and fixed $s$, on compact inputs $j\le J-3$ the boost residual is $O(h^2J^4)$ when $|h|J^2$ is sufficiently small. At fixed $N$ this is $O(A^{-2})$. The opposite-chiral commutator on the same inputs is $O(h^4)$ at fixed $N$ in exact arithmetic.
+\end{theorem}
+
+\begin{proof}
+Put $Q=\I-P$ on the full space. Inserting $P+Q$ between the factors gives
+\begin{equation}
+ [PXP,PYP]-P[X,Y]P=PYQXP-PXQYP .
+ \label{eq:path}
+\end{equation}
+A boost changes $j$ by at most one, so both paths must begin and end in $V_J$. Set $K_\pm=K_x\pm iK_y$. In the stated principal-series gauge, the squared transition moduli from $|J,m\rangle$ to $|J+1,m\pm1\rangle$ are
+$c_{J+1}(J\pm m+1)(J\pm m+2)$. The omitted contribution to the compressed commutator defect is $i/2$ times their difference. This gives Eq.~\eqref{eq:classical} and norm $J(2J+3)c_{J+1}\sim J^2/2$.
+
+For the finite $\mathrm{SL}(2,\mathbb C)_q$ matrix prescription let $h=\log q=-\pi/(A/4+2)$, with $A$ in Planck-area units. Form $Z=(L_z\pm iK_z^{(J)})/2$ in each chirality and dress its ladder maps by the factor
+\[
+ \Phi_h(Z)=\big[r_h(\ell-Z)\,r_h(\ell+Z+1)\big]^{1/2},
+ \qquad r_h(z)=\frac{\sinh(hz)}{z\sinh h},\qquad
+ \ell=(s\pm i-1)/2 .
+\]
+The removable values use continuation from $h=0$ and the square root equals $1$ there. The factor acts on the input of the raising map and on the output of the lowering map. The weight blocks diagonalize $K_z^{(J)}$ unitarily and $Z$ has norm $O(J)$. Taylor expansion gives $\|\Phi_h-\I\|_2=O(h^2J^2)$ uniformly when $|h|J$ is small. Ladder and Cartan norms are $O(J)$ by the bounded-band matrix elements. Each changed boost is therefore $O(h^2J^3)$ from its classical compressed value. The commutator product estimate and Eq.~\eqref{eq:classical} give the interior bound with all output rows retained.
+
+For the cross commutator of the positive-chirality raising ladder and the negative-chirality lowering ladder, the constant and $h^2$ coefficients vanish on these inputs. The constant terms have two generator factors and the $h^2$ terms at most four, since the quadratic Taylor coefficient of $\Phi_h$ has degree at most two in $Z$. Starting at $j\le J-3$, a path through the omitted space needs at least four factors to exit and one more to return. Each word thus agrees after projection with the corresponding uncompressed word on the chosen inputs. The uncompressed opposite chiralities commute on the core, including their polynomial coefficients. Evenness in $h$ then gives the fixed-depth $O(h^4)$.
+\end{proof}
+
+\paragraph{Why a boost-energy cut still sees the edge.}
+The stretched state $|J,J\rangle$ has no $K_z^{(J)}$ link to $V_{J-1}$ because the magnetic weight is too large there. Its eigenvalue is $s/(J+1)$ and it lies in the band $|K_z^{(J)}|\le 1$. The real-$q$ prescription above uses the same longitudinal operator. In the graviton calculation ($s=2$), at $A=2^{\EndAreaPower}$ and $N=\DepthBase$, this spectral band has rank $\BandRank$ and projection overlap norm $\BandOverlap$ with the top type. The opposite-chiral commutator has norm $\CrossBand$ on that band and $\CrossInside$ on the growing compact input band. The latter value is at the float64 cancellation floor in the independent rebuild. Figure~\ref{fig:shells} compares the two selections.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_lorentz_shell_split_and_conditioning.pdf}
+\caption{\textbf{State selection, exchange and numerical sensitivity.}
+(a) Sharp graviton opposite-chiral commutator on two choices of input band at $N=\DepthBase$.
+(b) Edge-block lower bounds for mixed pair and triple exchange at $N=\DepthDeep$. The open points are the coarse-area evaluations.
+(c) Change in the computed pair Gram output divided by input perturbation norm at $A=2^{\CoarseAreaPower}$.
+The sampled areas in (a,b) have $\log_2 A\in\{\AreaPowers\}$. The sensitivity uses one fixed perturbation per depth.}
+\label{fig:shells}
+\end{figure}
+
+\paragraph{Exchange and coarse-area conditioning.}
+Let $g$ denote the spin-two shell and $f$ the spin-one-half shell. The archived finite pair exchange uses a flip after $R_A(R_B)_{21}^{-1}$, with diagonal and triangular factors on magnetic-weight blocks. The triple is a fixed three-exchange word. At fixed depth the pair operator at $h=0$ is the flip. Its first derivative after removing the flip is skew adjoint, because the two unflipped chiral derivatives are adjoints. Hence $B^*B-\I=O(h^2)$ for the pair, and the first-order terms also cancel in the triple Gram defect by composition. This concerns the finite prescription. Identifying the exchange as a quantum-group intertwiner requires an independent representation and tensor-product result.
+
+At $N=\DepthBase$ the archived last-four area fits are $\BoostBase$ for the interior boost norm and $\EdgeBase$ for the $gf$ edge-block Gram lower bound. At $N=\DepthDeep$ the boost fit is $\BoostDeep$. The $gf$ and $ggf$ edge secants between $2^{\FineAreaPower}$ and $2^{\EndAreaPower}$ are $\PairDeep$ and $\TripleDeep$. The dimensionless parameter $|h|J^2$ at the lower endpoint of these secants is $\FineParameter$. These are slopes of deterministic finite measurements. The exchange values are lower bounds from selected blocks. They do not establish a rate uniform in $N$. For the boost residual the analytic joint conclusion follows directly from the bound in Theorem~1 when $N^2/A\to0$.
+
+At $N=\DepthDeep$, $A=2^{\CoarseAreaPower}$ gives $|h|J^2=\CoarseParameter$. The diagnostic perturbs a unit mixed-pair seed by a vector of norm $10^{\NoisePower}$ and applies the triangular inverse and adjoint inverse in the Gram calculation. The change in the computed output divided by the perturbation size is $\NoiseAmplification$. This is a directional float64 sensitivity measurement. It makes the coarse-area fixed-seed residual unsuitable for estimating a converged interior exchange error. It does not measure the exact Gram operator's condition number or establish a fixed-area growth law.
+
+\section{The exact matter trace}
+Let $\mathcal H_G$ and $\mathcal H_M$ be nonzero finite-dimensional complex Hilbert spaces and $D_G=\dim\mathcal H_G$. On $\mathcal H_G\otimes\mathcal H_M$, take geometry generators acting trivially on matter and a prescribed Hermitian longitudinal insertion
+\begin{equation}
+ K_z^{\rm coupled}=K_z'\otimes\I_M+\lambda_{\rm eff}\I_G\otimes T,
+ \qquad T=T^*,\quad \lambda_{\rm eff}\in\mathbb R .
+ \label{eq:source}
+\end{equation}
+A prime permits arbitrary Hermitian replacements on the gravity factor. In this section $R_{xy}$ refers to the rotation-boost relation $[L_x,K_y]-iK_z$, which is distinct from the boost-boost residual in Eq.~\eqref{eq:classical}. We use the unnormalized gravity partial trace $\Tr_G$.
+
+\begin{theorem}[Partial trace and the cost of expelling the residual]
+For any gravity-side replacements $L'_x,K'_y$, if $\Tr K'_z=0$, the full residual satisfies
+\begin{equation}
+ \Tr_G R_{xy}=-iD_G\lambda_{\rm eff}T,\qquad
+ \|R_{xy}\|_2\ge |\lambda_{\rm eff}|\|T\|_2 .
+ \label{eq:trace}
+\end{equation}
+The same identity and bound hold for the first variation at tensor-factorized generators when the prescribed variation of $K_z$ is $\lambda_{\rm eff}\I_G\otimes T$, allowing arbitrary variations of $L_x$ and $K_y$ on the full tensor product. If the interior compression of the corresponding residual is zero and the gravity complement has dimension $d_Q=D_G-D_{\rm int}>0$, then its compression has norm at least
+\begin{equation}
+ \frac{D_G}{d_Q}|\lambda_{\rm eff}|\|T\|_2 .
+ \label{eq:amp}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Each matter matrix entry of $[X\otimes\I_M,Y]$ is a gravity commutator with $X$. Taking its gravity trace gives zero by cyclicity in finite dimension. In the gravity-side case the commutator is of this form to all orders, and the trace of $K'_z\otimes\I_M$ vanishes by hypothesis. For the first variation we have
+\[
+ R_{xy}=[L_x\otimes\I_M,\delta K_y]+
+        [\delta L_x,K_y\otimes\I_M]-i\lambda_{\rm eff}\I_G\otimes T .
+\]
+Each commutator again has a gravity-only entry, proving the trace identity in Eq.~\eqref{eq:trace}. In a gravity orthonormal basis each diagonal block is a compression with norm at most $\|R_{xy}\|_2$. Summing these blocks gives $\|\Tr_G R_{xy}\|_2\le D_G\|R_{xy}\|_2$. A basis adapted to the interior projector makes the trace of the off-diagonal blocks zero. If the interior compression vanishes, the $d_Q$ remaining diagonal blocks must sum to the full partial trace. This proves Eq.~\eqref{eq:amp}.
+\end{proof}
+
+In the sharp classical shell, $[L_x,K_y^{(J)}]=iK_z^{(J)}$ since rotations preserve the retained space. Keeping those generators and adding the prescribed shift attains equality in Eq.~\eqref{eq:trace} for this relation. The first-variation lower bound is likewise attained with $\delta L_x=\delta K_y=0$. Equality refers to this one residual. A simultaneous fit must still satisfy the other commutator relations. If a longitudinal gravity shift with nonzero trace is allowed, it adds a scalar on matter to the traced residual. It can at most remove a scalar component of the source, so the corresponding unconditional bound is the distance of $\lambda_{\rm eff}T$ from real scalar matrices.
+
+For a compact interior invariant under $L_x$, the first commutator of the variation remains traceless after compression. The second does as well if $\delta L_x$ preserves the interior. Thus a compact-type-preserving fit retains the same norm floor on the interior. More generally, if the interior compression is bounded by $\varepsilon$, the numerator in Eq.~\eqref{eq:amp} can be reduced by at most $D_{\rm int}\varepsilon$ before dividing by $d_Q$. Summing compact dimensions gives $D_G=N(N+2s)$. For the interior $j\le J-3$ at $N>3$, its complement has dimension $6N+6s-9$ and the amplification factor is asymptotic to $N/6$ at fixed $s$. Expulsion only to the last type would require the larger factor $D_G/(2J+1)$.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_partial_trace_obstruction_and_regulators.pdf}
+\caption{\textbf{Matter scaling, trace conservation and cutoff choices.}
+(a) Words of the same length give coincident boost shifts for the shared matter block.
+(b) Complement residuals from the Hermitian first-variation fits after compression to the lowest compact type, normalized by the insertion norm. The trace bound follows from the dimensions alone.
+(c) The four operations compared in Theorem~3. The computations are deterministic and carry no sampling error bars.}
+\label{fig:matter}
+\end{figure}
+
+\paragraph{Finite matter reconstruction.}
+The independent check reconstructs the $\MatterDim$-dimensional Gauss-constraint sector with fermion, electric and plaquette matrices $F,E,B$. The Hamiltonian is $H=F+E+B$. Its stipulated lapse family is $H(\ell)=H+\ell T$ with $T=F+2E+3B$, $[H,T]\ne0$ and $\|T\|_2=\MatterNorm$ in the archived units. The same matter space is shared across a word $w$ of geometry factors. The insertion contributes $4\pi/A$ at each site, so $\lambda_{\rm eff}=4\pi|w|/A$. The floor in Eq.~\eqref{eq:trace} is then exactly proportional to $A^{-1}$. The fits for the $\MatterWordCount$ words $gg,gf,ggg,ggf,gff$ all give $\MatterSlope$ at the indicated precision. They are word sectors of one conditional coupling.
+
+The archived least-squares test diagonalizes the matter source and works on an extremal eigensector with unit normalized insertion. Multiplying each normalized fit by its insertion eigenvalue lifts the calculation to the whole matter block. A Hermitian first-variation fit mixing compact types cancels the doubly compressed variations of the Lorentz relations on the lowest type to roundoff in the cases plotted in Fig.~\ref{fig:matter}. The complement carries more than the mandatory trace bound. A doubly compressed cancellation can still allow transitions out of the interior. The least-squares example neither proves existence for growing interiors nor changes the exact finite trace identity.
+
+\section{Four non-interchangeable regulators}
+\begin{theorem}[Structural non-conflation]
+The full pointwise Galerkin contraction of retained fields and binary Gaunt projection define different nonlinear prescriptions. For a balanced $2m$-point pairing with input degree at most $d$, they agree for any binary grouping within each half when $md\le L$. This universal degree condition is sharp for direct projection of each half when $m\ge2$ and $L\ge1$. Outside the condition the product tree must be specified. The running RG energy $k$ and the area level $k(A)$ are distinct from these prescriptions and from one another, with opposite scale dependence under the horizon size identification.
+\end{theorem}
+
+\begin{proof}
+Paper I's finite-matrix Galerkin prescription uses the matrices as angular coefficient arrays. It reconstructs fields and evaluates the nonlinear density using full pointwise products \cite{PaperI}. The comparison here concerns that prescription. Paper II first addresses reduction in the continuum and separately tests the binary Gaunt product $f\star_Lg=P_L(fg)$, where $P_L$ is the orthogonal projector to angular degree at most $L$ \cite{PaperII}. A cubic pairing with a retained test field is exact by self-adjointness of $P_L$. For a balanced higher pairing, write $U$ and $V$ for ordinary products of the two halves. Direct projection of each half gives the identity
+\[
+ \langle U,V\rangle-\langle P_L U,P_L V\rangle
+ =\langle(\I-P_L)U,(\I-P_L)V\rangle .
+\]
+For $V=U$ the deficit is a squared norm. Degrees add under multiplication, so every internal node within a half stays below or at $L$ if $md\le L$. At $d=\lfloor L/m\rfloor+1$, the corresponding zonal Legendre polynomial raised to the $m$th power has nonzero leading term at degree $md>L$. The directly projected squared pairing then has a strict deficit. For example, the squared relative quartic deficit for the degree-two zonal mode at $L=2$ is $\QuarticLoss$. The audited regulator calculation gives a nonzero associator on the degree sequence $(2,2,1)$ at $L=2$, with output $\Associator P_1$. Thus projection after a full half-product and projection at every binary vertex can give different answers. The proof of equivalence in the degree window applies to either convention.
+
+The RG parameter $k$ has dimension of mass and labels a family of effective couplings. The cavity level is dimensionless and specifies the boundary quantum-group deformation. In the area convention of the archived model its large-area relation is $k(A)=A/4$, with admissible levels discrete. Identifying a horizon radius with $1/E$ gives $A\propto E^{-2}$ in fixed Planck units. Along that continuum parameterization the area level decreases as $E^{-2}$ while an RG scale chosen at $E$ grows as $E$. The discrete cavity sequence samples the decreasing law. Dividing the RG scale by a reference energy can change numerical equality at a chosen point but preserves its direction of flow. The angular prescriptions instead concern which channels enter products of fields at a specified bandlimit.
+\end{proof}
+
+\section{Scope of the obstruction}
+The trace proof uses finite dimension, a factorized gravity and matter space, and a fixed longitudinal source. The exact identity under gravity-side changes requires a fixed gravity trace. At first order even entangling transverse variations have zero traced commutator against the factorized background. At higher orders the commutator of two entangling variations can have nonzero partial trace. Changing the longitudinal matter source also changes the identity's right-hand side. A dynamical coupling with those additional terms requires a new calculation.
+
+Non-factorized edge-mode or corner Hilbert spaces may lack the gravity partial trace used here. In an infinite-rank continuum limit the normalized finite trace need not have a state-space limit compatible with the unbounded boosts. Such a limit requires control of domains, of the source and of the projectors. The finite estimate therefore gives a condition for any recovery of the algebra in this prescription, while leaving those constructions open. In particular the absolute floor can go to zero as $A\to\infty$ even when the cost of expelling it grows relative to the source.
+
+\Needspace{14\baselineskip}
+\section{Formal verification and reproducibility}
+The pinned archives contain Lean \LeanVersion{} certificates for the signed compression-path model (\LeanGeometry{} declarations audited), the finite trace and dimension arithmetic (\LeanTrace), the regulator arithmetic (\LeanProduct), and the independently checked projected-product witnesses (\LeanProductAudit). All listed declarations have empty axiom dependency lists. The corresponding modules are
+\archive{exploratory/wave54_b2_sl2cq_decoupling_dynamical/lean/BoundaryTwo.lean}{\texttt{BoundaryTwo}},
+\archive{exploratory/wave55_audit_x_b2_sl2cq_decoupling/lean/Wave55XB2Audit.lean}{the finite trace certificate},
+\archive{exploratory/wave53_b5_regulator_dictionary/lean/Wave53B5RegulatorDict.lean}{the regulator dictionary}, and
+\archive{exploratory/wave53_audit_x_b5_regulator_dictionary/lean/Wave53XB5RegulatorAudit.lean}{the projected multiplication audit}.
+The trace certificate models cyclicity in a finite arithmetic instance and includes separate block-trace and dimension lemmas. The analytic operator-norm and arbitrary-matrix arguments are given here. The regulator certificates check encoded signatures and exact witnesses. Spherical product support follows from angular momentum addition.
+
+The figures and numerical macros are generated from committed JSON at revision \texttt{555dc9ba6f3f}. The principal-series construction, independent finite-shell comparison, and reconstruction of the matter insertion are available in the
+\archive{exploratory/wave54_b2_sl2cq_decoupling_dynamical/report.md}{finite-shell archive} and
+\archive{exploratory/wave55_audit_x_b2_sl2cq_decoupling/report.md}{independent finite-shell audit}.
+The corresponding angular and scale calculations are in the
+\archive{exploratory/wave53_b5_regulator_dictionary/report.md}{regulator archive} and its
+\archive{exploratory/wave53_audit_x_b5_regulator_dictionary/report.md}{independent audit}.
+The accompanying offline tests verify source parity, exercise the trace and both norm inequalities in floating-point and exact rational arithmetic, and rebuild the PDF.
+
+Papers I and II give the counting and continuum-reduction context. Papers III and IV give thermal matrix and spin-two scattering tests, and Paper V presents benchmark matching across matter, scattering and horizons \cite{PaperIII,PaperIV,PaperV}. The series' technical supplement is designated \nolinkurl{supplement/ncqg_technical_supplementary.pdf}. That path is absent at this revision, and the results here use the archived calculations listed above.
+
+\bibliographystyle{unsrt}
+\bibliography{references_ncqg}
+\end{document}
