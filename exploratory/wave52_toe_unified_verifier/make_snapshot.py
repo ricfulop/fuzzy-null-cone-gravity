@@ -22,7 +22,7 @@ DEPENDENCIES = {
         "h1_cavity.py", "klt_four.py", "trace_counting.py", "results/spark_payload.json",
     ),
     "wave51_unified_desert_cosmo_r5": (
-        "model.py", "flow.py", "copositivity.py", "tensor_rge.py", "verdict.py", "reheating.py", "cosmology.py",
+        "model.py", "flow.py", "copositivity.py", "tensor_rge.py", "mv_oracle.py", "verdict.py", "reheating.py", "cosmology.py",
         "kinetic.py", "decay.py", "parameters.json", "design_gate.json", "reference/group_theory.py",
         "reference/axion_relic.py", "reference/inflation2f.py", "results/evidence.json", "results/spark_boxes.json",
     ),
