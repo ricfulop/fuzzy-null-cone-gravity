@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,graphicx,booktabs}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{xurl,placeins}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\allowdisplaybreaks
+\title{Graviton Interactions in a Region Bounded by Light:\\
+Continuum Reduction and Finite Angular Resolution}
+\author{Ric Fulop\\Center for Bits and Atoms, Massachusetts Institute of Technology}
+\date{Null-Cone Quantum Gravity II \quad $\cdot$ \quad December 2026}
+
+\newcommand{\evidencerevision}{26d29d13d580c2a014bf83c50076253320c75c74}
+\newcommand{\archivepath}[1]{\href{https://github.com/ricfulop/fuzzy-null-cone-gravity/blob/\evidencerevision/#1}{\nolinkurl{#1}}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+When two gravitational waves meet, their interaction can generate finer angular structure than either incoming wave carries. Discarding that structure before it can interact again changes what the outgoing waves carry. We compare this loss with the effect of eliminating constrained metric components by solving their equations of motion.
+
+In a local affine Bondi--Sachs patch, solving the continuum constraints induces a quartic shear interaction. With that term, the nonzero four-graviton tree amplitudes agree with the Kawai--Lewellen--Tye reference to scaled residuals of order $10^{-13}$ to $10^{-12}$ on twelve sampled kinematics. Binary Gaunt projection preserves retained cubic pairings but can remove a calculable part of a quartic contraction. A finite occupation budget produces a distinct loss of virtual states and can break the compressed boost algebra on a low constituent shell. The Dirichlet cavity supplies a boundary Hamiltonian for studying the open quantum four-point problem.
+\end{abstract}
+
+\section{Resolving a collision}
+A flash emitted at one event and a return signal received at another enclose a causal diamond. Its boundary consists of light sheets, and a corner is a two-dimensional cut where sheets meet. Shear is the change in shape of a narrow bundle of light rays. Its two independent components carry the gravitational polarizations. Chandrasekaran solves constraints on intersecting light sheets as part of a continuum quantization proposal \cite{Chandrasekaran}. Here we test the local Einstein interaction near flat spacetime, then ask which parts of the interaction survive angular and state-space projection.
+
+\section{Continuum constraint reduction}
+Use $c=\hbar=1$ and $\kappa^2=32\pi G$. The affine Bondi--Sachs metric on the local scattering patch reads
+\begin{equation}
+ ds^2=-Fdu^2-2\,du\,dv+
+ q_{AB}(dx^A+V^Adu)(dx^B+V^Bdu),\qquad q_{AB}=\varrho^2\gamma_{AB}.
+\end{equation}
+Here $v$ is affine along the null generators, $F$ and $V^A$ are metric components, and $\det\gamma=1$. Write $\gamma=\exp(\kappa h/\sqrt{2})$ with $h$ a real traceless symmetric two-by-two shear, $V^A=\kappa v^A$, $\varrho^2=1+\kappa\phi$, and $F=F_0+\kappa f$. On this patch the intrinsic two-dimensional curvature term is a transverse divergence at fixed affine lapse. Boundary terms are excluded from the local bulk vertices by the patch prescription.
+
+Let $q$ now denote the two shear coordinates and $c=(v^x,v^y,\phi,f)$ the constrained fields. At a momentum $P$ for which the quadratic constraint block $K_c$ is invertible, shift $c=-K_c^{-1}M_{cq}q+\tilde c$. The quadratic shear block becomes the Schur complement
+\begin{equation}
+ M_{\rm red}=M_{qq}-M_{qc}K_c^{-1}M_{cq}.
+\end{equation}
+In the affine calculation $\det K_c$ is proportional to $k_v^8$. Away from $k_v=0$, $M_{\rm red}=-P^2 I_2$, with $P^2=-2k_uk_v+F_0k_v^2+k_x^2+k_y^2$. The longitudinal zero modes require a separate boundary analysis.
+
+After the shift, let $J_2[q]$ be the coefficient of $\kappa\tilde c$ in the cubic interaction. The stationary solution starts at $\tilde c=-\kappa K_c^{-1}J_2[q]$. Completing the square produces the quartic coefficient
+\begin{equation}
+ S^{(4)}_{\rm red}=S^{(4)}_{\rm bare}
+       -\tfrac12\langle J_2,K_c^{-1}J_2\rangle .
+ \label{eq:induced}
+\end{equation}
+The same decomposition follows from the block inverse of the original six-field quadratic operator. The shear block propagates two polarizations and $K_c^{-1}$ mediates constraint exchange, which Eq.~\eqref{eq:induced} retains. The induced interaction can be nonlocal in the affine null coordinate. In the quantum reduction a field-dependent constraint kernel also affects the measure.
+
+\section{A four-graviton benchmark}
+We compare the reduced shear amplitude with the Einstein tree amplitude obtained from color-ordered Yang--Mills amplitudes by the field-theory Kawai--Lewellen--Tye relation \cite{BernGrant}. With all external momenta outgoing, for example,
+\[
+ {\cal M}_{--++}^{\rm EH}=-i(\kappa/2)^2 s_{12}\,
+       A(1,2,3,4)A(1,2,4,3),\qquad s_{12}=\langle12\rangle[21].
+\]
+The independent calculation combines shear exchange in three channels with the reduced quartic in Eq.~\eqref{eq:induced}. The comparison uses the complex amplitude at twelve nonexceptional kinematic points. The sample uses center-of-mass energy parameter $E\in[0.8,2.5]$ and angles $\theta\in[0.45,\pi-0.45]$, with varying azimuth and foliation orientation. It sets $\kappa=E_{\rm ref}=1$. We maximize the absolute error over the sample after dividing each error by $\max(|{\cal M}^{\rm EH}|,\kappa^2 E_{\rm ref}^2)$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/fig1_scattering_and_ablations.pdf}
+\caption{Local continuum scattering and changes to the calculation. Left, maximum normalized amplitude residual on the archived sample. Right, illustrative Moyal phases in the transverse plane change the residual and spoil the all-plus cancellation. The phase scan is separate from the Gaunt projection of Eq.~\eqref{eq:gaunt}.}
+\label{fig:scattering}
+\end{figure}
+
+The three two-minus channels gave residuals from $1.66\times10^{-13}$ to $1.95\times10^{-12}$. The all-plus and single-minus tree amplitudes are expected to vanish and gave $1.12\times10^{-13}$ and $1.60\times10^{-13}$ at $F_0=0$. The outgoing chart $F_0=1$ gave $1.36\times10^{-12}$ for the two-minus reference ordering. Dropping the constraint contribution gives $3.77\times10^3$ and dropping the shear parametrization's quartic gives $0.245$ in the same ordering. The Paper I control in Fig.~\ref{fig:scattering} refers to Eq.~(A.1) at commit \texttt{e541955495d0}. Extending the sampled continuum match to finite rank requires matching the intermediate-state sum, the external states, and their limiting kinematics.
+
+\FloatBarrier
+\section{What the angular projection removes}
+Let $P_L$ be the orthogonal projection onto spherical harmonics of degree at most $L$. For a spin-weighted field use the projector in its own spin weight. Spin weight counts the phase picked up when the polarization frame on a sphere rotates. The Gaunt coefficients are integrals of products of three harmonics. They represent the product followed by projection,
+\begin{equation}
+ f\star_L g=P_L(fg).
+ \label{eq:gaunt}
+\end{equation}
+If $h$ is retained, $\langle h,P_L(fg)\rangle=\langle h,fg\rangle$ by self-adjointness. This explains exact cubic pairing even when the full two-factor product has components above $L$.
+
+For a quartic norm use $U=fg$. The unprojected contraction is $\|U\|^2$ and the compressed contraction is $\|P_LU\|^2$. Their difference is $\|(1-P_L)U\|^2$. More generally split an even $2m$ contraction into two halves of $m$ factors. With input degree at most $d$, the angular momentum addition rule bounds the degree of every intermediate product in either half by $md$. Thus $d\le\lfloor L/m\rfloor$ suffices for agreement, including binary projection within each half. For $m\ge2$ and $L\ge1$, a zonal Legendre polynomial of degree $\lfloor L/m\rfloor+1$ has a nonzero top-degree term in its $m$th power, giving a strict deficit in the contraction of projected half-products. Binary iteration must be specified separately outside the agreement window.
+
+Normalize the sphere integral by $4\pi$. At $L=2$, $P_2(x)^2$ has Legendre coefficients $1/5$, $2/7$ and $18/35$ in degrees zero, two and four, respectively, where here $P_2(x)$ denotes the polynomial. The missing term contributes $(18/35)^2/9=36/1225$, or $12/35$ of the unprojected quartic squared norm. At the same bandlimit the squared norm of the directly projected cubic half-product is $1/25$, while the binary-iterated construction gives $5741/300125$. For the degree-two and degree-one Legendre inputs the associator
+\[
+ (P_2\star_2 P_2)\star_2 P_1-P_2\star_2(P_2\star_2 P_1)
+       =\tfrac{27}{175}P_1
+\]
+is nonzero.
+
+\begin{table}[htbp]
+\centering
+\caption{Relative missing squared norm for selected quartic pairings. The scalar uses the degree-$L$ zonal mode. The spin input has degree $L$, weight two and unit sphere-average norm. The two spin columns compare the opposite-weight and same-weight pairings.}
+\label{tab:gaunt}
+\input{gaunt_table_ncqg.tex}
+\end{table}
+
+Table~\ref{tab:gaunt} gives the seven independently checked bands from $L=2$ to $L=16$. The independent calculation reproduced 4,518 cubic zonal projections using the factorial formula for the Wigner symbol. The projector identity holds for all magnetic numbers. At $L=2,3$ the weight-four pairing loses its entire intermediate norm. At fixed input degree two, quartic losses vanish for $L\ge4$. A continuum amplitude would require uniform control also near the moving band edge.
+
+\subsection{Four different cutoff parameters}
+In Paper I the band $L=N-1$ limits coefficients of a reconstructed metric (R1). The nonlinear products and inverses in its action are evaluated pointwise, and the complete angular density is integrated. Equation~\eqref{eq:gaunt} instead truncates an intermediate product (R2). The two prescriptions agree in the cubic pairing described above, while the quartic example compares full product evaluation against compression for the specified factors. Applying the result to an Einstein vertex requires carrying its derivatives, inverse metric and constraint solution through the comparison.
+
+A renormalization scale $k_{\rm RG}$ (R3) has dimensions of energy and can be quoted in GeV. Along a comparison with $k_{\rm RG}=E$, its logarithmic slope in $E$ is $+1$. The cavity representation level $k_{\rm cav}=A/4$ (R4) is integer on the chosen ladder when $A$ is measured in Planck areas. A sphere of radius $1/E$ gives the continuous comparison $A_H(E)=32\pi^2 (M_P/E)^2$, with $M_P=(8\pi G)^{-1/2}$. The continuous ratio $A_H/4$ has slope $-2$ in the same logarithmic comparison. The discrete level is defined only on the area ladder.
+
+\section{Compression of a finite state space}
+An independent truncation caps total excitation cost. Write $P$ for the retained state projector and $Q=1-P$ for its complement. For a finite Hermitian parent $H$ and $z$ where both inverses exist, elimination of the $Q$ block gives
+\[
+ P(z-H)^{-1}P=\bigl[z-PHP-\Sigma(z)\bigr]_{P\mathcal H}^{-1},
+ \qquad \Sigma(z)=PHQ(z-QHQ)^{-1}QHP .
+\]
+If $d$ is the distance from $z$ to the spectrum of $QHQ$ on $Q\mathcal H$, the spectral theorem bounds $\|\Sigma\|\le\|PHQ\|^2/d$. The finite Hamiltonian $PHP$ has unitary evolution on its own subspace but misses this virtual shift. Likewise the commutator of two compressed operators loses the terms that go through $Q$. Its difference from the compressed parent commutator is $-PC_aQC_bP+PC_bQC_aP$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figs/fig3_projection_defects.pdf}
+\caption{Occupation-space compression in finite models. Left, the self-energy norm and bound at $z=3$, with the ground-state energy shift omitted by compression. Right, the boost commutator defect in a single angular band and on a two-body sector subject to a total budget.}
+\label{fig:projection}
+\end{figure}
+
+Figure~\ref{fig:projection} uses a 2,497-state parent at budget 26 and dimensionless coupling $0.08$ for the self-energy calculation. The self-energy norm at $z=3$ fell from $0.1605$ at budget 6 to $0.0253$ at budget 24 with that parent held fixed. The boost test confined its single-body defect to the band edge. In the two-body sector with constituent angular momenta 2 and 3, the defect norms were $7.14$ and $5.14$ at budgets 9 and 12. A spectator close to the total budget can therefore expose a defect even on the lowest constituent graviton shell. The test measures leakage at fixed budgets.
+
+\FloatBarrier
+\section{A cavity, its boundary, and the loop problem}
+The spatial canonical formulation solves the continuum scalar and longitudinal constraints before placing finitely many transverse and traceless profiles in a ball. With Dirichlet data the two-metric on the wall is round, the lapse equals one, the shift vanishes, and the chosen shear and York vector data vanish there. The on-shell boundary energy is the Brown--York reference-subtracted curvature integral~\cite{BrownYork},
+\[
+ H_{\rm BY}=\frac{1}{8\pi G}\int_{S_{R_*}}(k_0-k)\,dA,
+ \qquad k_0=2/R_* .
+\]
+For integral mean-convexity $\int k\,dA\ge0$, this gives $H_{\rm BY}\le R_*/G$ in this convention. Finitely many cavity profiles with an invertible local constraint solve supply canonical coordinates near the flat data. Quantizing a movable light-boundary cut requires its own phase space and dynamics.
+
+A four-point loop needs vertices through order six. For a connected one-loop graph with four external legs the vertex count satisfies $\sum_n(n-2)V_n=4$. In a reduced formulation one must also track determinants, equal-time ordering, subtractions and the continuum spectral measure. The archive compares pointwise two-particle cuts against products of Einstein tree amplitudes and tests covariant Pauli--Villars prescriptions in a specified scheme. A complete amplitude still needs the rational and subtraction terms and a controlled finite-cavity limit. Real-time evolution from Euclidean correlation functions would need positive reconstruction in the physical sector, with the boundary and corner data carried through the continuation.
+
+See the Technical Supplementary (\path{supplement/ncqg_technical_supplementary.pdf}) and preserved draft (\archivepath{paper2/paper2_einstein_gravity.pdf}) for fixed-grid constraint responses, classical collapse and ringdown, and the planar radiation benchmark. Paper V treats covariant, basis-invariant radiation entropy. Paper VI gives the exact finite-shell Lorentz partial-trace obstruction.
+
+\section{Conclusion}
+Eliminating the affine constraints retains their exchange in the induced quartic, which recovers the Einstein tree benchmark on the tested kinematics. Angular projection and a finite state budget can remove intermediate contributions, with exact witnesses in the Gaunt product and the compressed operator algebra. Connecting the Dirichlet cavity to continuum quantum scattering requires control of both truncation errors, the full loop measure and spectrum, and a derivation of the corner dynamics and their real-time evolution.
+
+\appendix
+\section{Data availability and formal verification}
+The evidence is pinned to the \texttt{origin/main} revision
+\href{https://github.com/ricfulop/fuzzy-null-cone-gravity/tree/\evidencerevision}{\nolinkurl{26d29d13d580c2a014bf83c50076253320c75c74}}.
+The archived continuum amplitudes and normalization are in
+\archivepath{paper2/verification/bondi_sachs_4pt_results.json}.
+The finite resolvent and boost data are in
+\archivepath{paper2/verification/projection_defects_results.json}.
+The cavity and loop reports are indexed in \archivepath{paper2/README.md}.
+
+From \path{paper2/}, run \path{verification/common_regulator_identities.py} with \verb|python3 -B| for the exact zonal angular and conformal-sector identities. Run \path{verification/projection_and_constraint_defects.py} with \verb|python3 -B| in a disposable copy of the directory with NumPy and SymPy installed. It writes the compression JSON alongside the script. The build commands for this edition are in the accompanying README. The figures and table use archived results.
+
+The \href{https://github.com/ricfulop/fuzzy-null-cone-gravity/blob/\evidencerevision/exploratory/ncqg_papers_p2_p3_v2_staging/evidence.json}{pinned evidence index} identifies the exact rational table inputs and independent angular comparison. The \href{https://github.com/ricfulop/fuzzy-null-cone-gravity/blob/\evidencerevision/exploratory/wave53_audit_x_b5_regulator_dictionary/lean/Wave53XB5RegulatorAudit.lean}{archived Lean certificate} checks finite arithmetic, including the integer-scaled Legendre products, associator and quartic deficit. The degree window follows separately from angular momentum addition. The formal checks cover the encoded finite identities.
+
+\bibliographystyle{unsrt}
+\bibliography{references_ncqg}
+\end{document}

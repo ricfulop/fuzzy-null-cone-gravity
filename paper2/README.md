@@ -1,4 +1,23 @@
-# Paper II: Toward Interacting Einstein Gravity from Finite Causal-Diamond States
+# Null-Cone Quantum Gravity II
+
+**Primary manuscript** [Graviton Interactions in a Region Bounded by Light](paper2_ncqg.pdf)
+
+Ric Fulop, Center for Bits and Atoms, Massachusetts Institute of Technology
+
+This edition derives the continuum affine constraint interaction, checks it against the four-graviton tree amplitude, and quantifies the effects of finite angular and state-space projection. It also gives the Dirichlet cavity Hamiltonian and the requirements for the quantum four-point amplitude.
+
+Build the [LaTeX source](paper2_ncqg.tex) from `paper2/` with pdfLaTeX and BibTeX.
+
+```bash
+pdflatex paper2_ncqg
+bibtex paper2_ncqg
+pdflatex paper2_ncqg
+pdflatex paper2_ncqg
+```
+
+## Historical draft and verification archive
+
+*Paper II: Toward Interacting Einstein Gravity from Finite Causal-Diamond States*
 
 **Author:** Ric Fulop, Center for Bits and Atoms, Massachusetts Institute of Technology
 
