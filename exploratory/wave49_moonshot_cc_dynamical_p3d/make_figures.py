@@ -426,7 +426,7 @@ def render_fig1_w1(res1: dict, gate: dict, m1, l1, rc: dict) -> dict:
                     color=cols.get(f, GREY), zorder=2)
             cnt = zc.get(f, {})
             fam = gate["w1"]["wtdiff"].get(f) or res1["wtdiff"].get("families", {}).get(f)
-            txt = "(α, β, γ) = (" + ", ".join(f"{c:g}" for c in fam) + ")" if fam else ""
+            txt = "(β, γ, δ) = (" + ", ".join(f"{c:g}" for c in fam) + ")" if fam else ""
             if cnt:
                 txt += f";  zero modes: {cnt['min']}" + ("" if cnt["min"] == cnt["max"] else f"-{cnt['max']}")
             ax.text(math.log10(zfloor) + 0.3, y + 0.34, txt, fontsize=5.8, va="bottom", ha="left", color=BLACK)
@@ -857,7 +857,7 @@ def render_fig4_w4(res4: dict, gate: dict, m4, l4, rc: dict) -> dict:
         ax.plot(grid, ys, color=jcols[j % 6], marker=jmk[j % 6], ms=2.8, lw=0.8, ls="--", zorder=3)
         ends.append((ys[-1], _nice(jump["name"]), jcols[j % 6]))
     ax.axhline(0.0, color=BLACK, lw=0.8)
-    ax.text(grid[0], 1.2, r"sequestered iff the sum stays below $\rho_\Lambda$ (0) at every $N_{\rm turn}$",
+    ax.text(grid[0], 1.2, r"sequestered iff the sum is at most $\rho_\Lambda$ (0) at every $N_{\rm turn}$",
             ha="left", va="bottom", fontsize=5.9)
     # place end labels without overlap (minimum spacing in data units)
     ends.sort(key=lambda e: e[0], reverse=True)
@@ -1010,7 +1010,7 @@ def _criteria(gate: dict, m: dict, labels: dict) -> dict:
         for t in ("T1", "T2", "T3", "T4", "T5"):
             k = sum(1 for r in good if r["passes"][t])
             rows.append(("", f"rows passing {t} ({names[t]})", f"{k} of {len(good)}", "info"))
-        rows.append(("", "TRACE_NORM control (not counted)", f"{l2['trace_norm_control_max_pass']} of 5", "info"))
+        rows.append(("", "TRACE_NORM max tests (not counted)", f"{l2['trace_norm_control_max_pass']} of 5", "info"))
         out["w2"] = rows
     if "w3" in labels:
         l3, g3 = labels["w3"], gate["w3"]
