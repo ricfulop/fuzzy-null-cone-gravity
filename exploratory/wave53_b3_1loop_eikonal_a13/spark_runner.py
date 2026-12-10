@@ -118,6 +118,9 @@ def main(workload):
     if workload == "cuts_and_ir":
         from cuts import BOX_ALPHAS, run_box, run_shapiro, shapiro_grid
         stages = (("cuts",run_box,BOX_ALPHAS),("shapiro",run_shapiro,shapiro_grid()))
+    elif workload == "contour":
+        from contour import jobs, refine
+        stages = (("contour",refine,jobs()),)
     elif workload == "species_and_disk":
         stages = (("species",run_species,[None]),("disk",run_disk,[64,100,250,625]))
     elif workload == "species":

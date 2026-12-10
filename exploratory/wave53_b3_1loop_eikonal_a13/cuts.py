@@ -344,7 +344,8 @@ def shapiro_cell(alpha, mu_squared):
                 lower = np.min(raw-err,axis=1)
                 index = np.argmin(upper)
                 center = values[0].real
-                row[label] = {"minimum_upper":float(upper[index]),
+                row[label] = {"minimum_raw":float(np.min(raw)),
+                              "minimum_upper":float(upper[index]),
                               "binding_b_over_rs":float(eta[index]),
                               "minimum_lower":float(np.min(lower)),
                               "resolved_negative_impacts":int(np.count_nonzero(upper<0)),
