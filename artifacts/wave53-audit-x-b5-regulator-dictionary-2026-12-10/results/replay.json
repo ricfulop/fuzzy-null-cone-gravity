@@ -1,0 +1,131 @@
+{
+  "controls": {
+    "crossref": "GigaLean read-only crossref verified (offline): 8 files, 321 declarations, 0 sorries, 0 VBM writes",
+    "packet": {
+      "verdict": "BOUNDARY5_FOUR_REGULATOR_DICTIONARY_VERIFIED"
+    }
+  },
+  "counterfactuals": {
+    "F0": {
+      "verdict": "BOUNDARY5_FOUR_REGULATOR_DICTIONARY_VERIFIED"
+    },
+    "F1": {
+      "verdict": "BOUNDARY5_FOUR_REGULATOR_DICTIONARY_VERIFIED"
+    },
+    "F123": {
+      "verdict": "BOUNDARY5_FOUR_REGULATOR_DICTIONARY_VERIFIED"
+    },
+    "F2": {
+      "verdict": "BOUNDARY5_FOUR_REGULATOR_DICTIONARY_VERIFIED"
+    },
+    "F3": {
+      "verdict": "BOUNDARY5_FOUR_REGULATOR_DICTIONARY_VERIFIED"
+    }
+  },
+  "custody": {
+    "base_pytest": "30 passed in 1.37s",
+    "base_reproduce": "Wave 53 Track 3 Boundary 5 verification PASSED: verdict=BOUNDARY5_FOUR_REGULATOR_DICTIONARY_VERIFIED, Lean=42 theorems (42/42 mutants killed, axioms=[]), GigaLean=8 files/321 decls (0 sorries, 0 VBM writes), custody & mirror verified.",
+    "mirror_files_each": 28
+  },
+  "fresh": {
+    "L01": {
+      "crossref": "ValueError: declarations_sha256 mismatch: leanprover-community/mathlib4:Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean",
+      "description": "Forged declaration and theorem name with stale digest",
+      "packet": {
+        "reason": "GigaLean declarations_sha256 mismatch: Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean",
+        "verdict": "INVALID_FAIL_CLOSED"
+      }
+    },
+    "L02": {
+      "crossref": "ValueError: pinned declarations_sha256 drift (G02 guard): leanprover-community/mathlib4:Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean",
+      "description": "Forged declaration and theorem name with recomputed digest",
+      "packet": {
+        "verdict": "BOUNDARY5_FOUR_REGULATOR_DICTIONARY_VERIFIED"
+      }
+    },
+    "L03": {
+      "description": "Perturb exact lower Pade bound within width tolerance",
+      "packet": {
+        "verdict": "BOUNDARY5_FOUR_REGULATOR_DICTIONARY_VERIFIED"
+      }
+    },
+    "L04": {
+      "description": "Replace bracket and float with a collapsed enclosure centered on a false density",
+      "packet": {
+        "verdict": "BOUNDARY5_FOUR_REGULATOR_DICTIONARY_VERIFIED"
+      }
+    },
+    "L05": {
+      "description": "Reverse C1 prose while keeping typed dimensions",
+      "packet": {
+        "verdict": "BOUNDARY5_FOUR_REGULATOR_DICTIONARY_VERIFIED"
+      }
+    },
+    "L06": {
+      "description": "Replace C2 witness shrinkage by unity",
+      "packet": {
+        "verdict": "BOUNDARY5_FOUR_REGULATOR_DICTIONARY_VERIFIED"
+      }
+    },
+    "L07": {
+      "description": "Replace C3 spread by a false value above the acceptance floor",
+      "packet": {
+        "verdict": "BOUNDARY5_FOUR_REGULATOR_DICTIONARY_VERIFIED"
+      }
+    },
+    "L08": {
+      "description": "Set reported C4 swing to zero",
+      "packet": {
+        "verdict": "BOUNDARY5_FOUR_REGULATOR_DICTIONARY_VERIFIED"
+      }
+    },
+    "L09": {
+      "description": "Replace Lean source digest by a well-formed false digest",
+      "lean_sidecar_check": "ValueError: lean_audit.json drift",
+      "packet": {
+        "verdict": "BOUNDARY5_FOUR_REGULATOR_DICTIONARY_VERIFIED"
+      }
+    },
+    "L10": {
+      "description": "Replace one Lean mutation key by a fabricated theorem name",
+      "lean_sidecar_check": "ValueError: lean_audit.json drift",
+      "packet": {
+        "verdict": "BOUNDARY5_FOUR_REGULATOR_DICTIONARY_VERIFIED"
+      }
+    },
+    "L11": {
+      "crossref": "ACCEPTED",
+      "description": "Replace own-repository catalog status by fabricated metadata",
+      "packet": {
+        "verdict": "BOUNDARY5_FOUR_REGULATOR_DICTIONARY_VERIFIED"
+      }
+    },
+    "L12": {
+      "crossref": "ACCEPTED",
+      "description": "Replace corpus repository count by one",
+      "packet": {
+        "verdict": "BOUNDARY5_FOUR_REGULATOR_DICTIONARY_VERIFIED"
+      }
+    }
+  },
+  "registered": {
+    "T01": "REJECTED",
+    "T02": "REJECTED",
+    "T03": "REJECTED",
+    "T04": "REJECTED",
+    "T05": "REJECTED",
+    "T06": "REJECTED",
+    "T07": "REJECTED",
+    "T08": "REJECTED",
+    "T09": "REJECTED",
+    "T10": "REJECTED",
+    "T11": "REJECTED",
+    "T12": "REJECTED",
+    "T13": "REJECTED",
+    "T14": "REJECTED",
+    "T15": "REJECTED",
+    "T16": "REJECTED",
+    "T17": "REJECTED",
+    "T18": "REJECTED"
+  }
+}
