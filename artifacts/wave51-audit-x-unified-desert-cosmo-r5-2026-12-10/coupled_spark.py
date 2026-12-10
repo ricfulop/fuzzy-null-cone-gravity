@@ -1,0 +1,69 @@
+"""Compute the coupled threshold cube and transport a digest-bound result."""
+from concurrent.futures import ProcessPoolExecutor
+from hashlib import sha256
+from itertools import product
+import json
+from pathlib import Path
+import platform
+import socket
+from time import perf_counter
+from zlib import compress
+
+import numpy as np
+import scipy
+
+from coupled_flow import MP, record_state, shoot
+
+HERE = Path(__file__).resolve().parent
+CARD = json.loads((HERE/"input_parameters.json").read_text())
+WORKERS = 3
+
+
+def at_grid(task):
+    ratio, offsets = task
+    started = perf_counter()
+    row, flow = shoot(CARD,offsets,ratio,tol=8e-10,knots=96)
+    central_trajectory = None
+    if ratio == 12 and offsets == (0,0,0):
+        samples = np.linspace(np.log(1e11),np.log(MP),240)
+        central_trajectory = [{"ln_mu":float(t),**record_state(flow,t)} for t in samples]
+        central_trajectory += [
+            {"ln_mu":float(np.log(m)),**record_state(flow,np.log(m))}
+            for m in (CARD["M_S"],CARD["M_Phi1"],row["M_D"],CARD["M_Phi2"],row["M_Q"],
+                      (2*CARD["lambda_PQ"])**0.5*CARD["f_a"])
+        ]
+    return row, central_trajectory, perf_counter()-started
+
+
+def main():
+    print("HOST",socket.gethostname(),flush=True)
+    print("VERSIONS",platform.python_version(),np.__version__,scipy.__version__,flush=True)
+    mem = next(int(line.split()[1]) for line in Path("/proc/meminfo").read_text().splitlines()
+               if line.startswith("MemAvailable:"))
+    if mem < 4_194_304:
+        raise RuntimeError("Insufficient available memory at admission")
+    tasks = [(12,(0,0,0)),(1,(0,0,0))]
+    tasks += [(12,row) for row in product(range(-3,4),repeat=3) if row!=(0,0,0)]
+    tasks += [(1,row) for row in product((-3,0,3),repeat=3) if row!=(0,0,0)]
+    records = {"mass_split":[],"control":[],"mem_available_KiB":mem,"workers":WORKERS}
+    with ProcessPoolExecutor(max_workers=WORKERS) as pool:
+        for i,(row,traj,elapsed) in enumerate(pool.map(at_grid,tasks),1):
+            group = "mass_split" if row["r_QD"]==12 else "control"
+            records[group].append(row)
+            if traj:
+                records["central_trajectory"] = traj
+            print("COUPLED_ROW",i,int(row["r_QD"]),*row["offsets"],f"{elapsed:.3f}",flush=True)
+    for key in ("mass_split","control"):
+        records[key].sort(key=lambda r: r["offsets"])
+    records["host"] = socket.gethostname()
+    records["paid_usd"] = 0
+    raw = json.dumps(records,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
+    stream = compress(raw,9).hex()
+    pieces = [stream[i:i+9000] for i in range(0,len(stream),9000)]
+    for i,part in enumerate(pieces):
+        print("COUPLED_DATA",i,part,flush=True)
+    print("COUPLED_DIGEST",sha256(raw).hexdigest(),len(pieces),len(raw),flush=True)
+
+
+if __name__ == "__main__":
+    main()
