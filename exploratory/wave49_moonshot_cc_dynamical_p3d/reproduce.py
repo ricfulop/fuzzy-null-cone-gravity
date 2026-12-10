@@ -37,9 +37,15 @@ RESULTS = HERE / "results"
 # numbers, so they take the absolute roundoff tolerance; a relative test on a 1e-13 number would compare noise with noise.
 ROUNDOFF_KEY = re.compile(r"(residual|defect|eps_ir|unitar|rel_diff|rel_dev|rel_err|rel_E_diff|margin_diff|imag|herm|asym)",
                           re.I)
-OPTIMIZER_KEY = re.compile(r"^(delta_chi2|chi2|chi2_min|q0|Om|om|h|theta|w0|wa|best_.*)$")
+OPTIMIZER_KEY = re.compile(r"^(delta_chi2|chi2|chi2_min|q0|Om|om|h|theta|w0|wa|best_.*|t_turn_minus_t0_H0|phi_turn_over_MP)$")
 TOLERANCES = {"roundoff_abs": 1e-8, "physical_rel": 1e-6, "optimizer_rel_or_abs": 1e-4}
 W3_REPLAY_AREAS = (2 ** 7, 2 ** 8, 2 ** 9)
+# Added after the first replay against the Spark results flagged three leaves (decision D15).  The Weyl zero-mode
+# residuals are normalised by ||K||_2 (bounded by 1 and analytically zero for WTDiff), so their min/max summaries,
+# whose own key is only 'min' or 'max', take the absolute roundoff tolerance by path.  The crunch-field turnaround
+# time and field value (in OPTIMIZER_KEY) are functions of the fitted slope and are event-located at H = 0, where
+# E = sqrt(E^2) leaves the step control a noise floor of a few 1e-6 relative.
+ROUNDOFF_PATH = re.compile(r"\.weyl_zero_mode_residual\.")
 
 
 def load_module(name: str):
@@ -90,7 +96,7 @@ class Comparison:
                 return
             diff = abs(a - b)
             scale = max(abs(a), abs(b))
-            if ROUNDOFF_KEY.search(key):
+            if ROUNDOFF_KEY.search(key) or ROUNDOFF_PATH.search(path):
                 self.max_roundoff_abs = max(self.max_roundoff_abs, diff)
                 ok = diff <= TOLERANCES["roundoff_abs"]
             elif OPTIMIZER_KEY.match(key):
