@@ -223,6 +223,26 @@ def run_sets(subs: dict, work: Path) -> dict:
             if set_id == "F0":
                 row["output_equals_archived_verdict"] = res.get("output") == archived
             table[set_id] = row
+        split = {}
+        if len(subs["F1"]) > 1:
+            for name, obj in subs["F1"]:
+                entry = {"label": None, "reason": None, "executed": False}
+                try:
+                    files, info = build_set(base, ("F1",), dict(subs, F1=[(name, obj)]))
+                except RepairError as exc:
+                    entry["reason"] = "fail closed: " + str(exc)
+                    split[name] = entry
+                    continue
+                copy = co.copy_lane("repair_F1_only_" + name[len("subs_F1_"):-len(".json")])
+                for rel in iso.RESULT_FILES:
+                    iso.write_result_file(copy, rel, files[rel])
+                res = iso.reduce_in_child(co, copy, log=log)
+                shutil.rmtree(copy)
+                entry.update(label=res.get("label"), reason=res.get("reason"), edits=info["edits"],
+                             hooks=info["hooks"],
+                             executed=not res.get("crashed") and res.get("verdict_py_sha256") == iso.R4_VERDICT_SHA
+                             and res.get("verdict_py_in_lane") is True)
+                split[name] = entry
     finally:
         co.remove()
     f0 = table["F0"]
@@ -238,6 +258,11 @@ def run_sets(subs: dict, work: Path) -> dict:
                         "dependency order hook_order; spark_manifest derives each payload from the evidence "
                         "copy R4 binds (verdict.py:345-352), rewrites the payload file and leaves 'chunks' "
                         "untouched; a set that cannot be built fails closed and is not counted as run.")}
+    if split:
+        diag["f1_split"] = {"sets": split,
+                            "reading": ("diagnostic only, not a gate input: F1 rebuilt from each of its "
+                                        "substitution files alone and reduced by R4's unchanged verdict.py, "
+                                        "to attribute an F1 failure to one substitution")}
     return {"measurements": meas, "diagnostics": diag}
 
 

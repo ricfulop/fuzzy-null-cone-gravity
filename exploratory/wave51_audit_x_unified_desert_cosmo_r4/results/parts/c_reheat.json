@@ -1,0 +1,2550 @@
+{
+  "baseline": "13da79c2f7c572b31acecbc4225a4e1188e9d71d",
+  "diagnostics": {
+    "T_over_MPhi1": {
+      "coherent_cutoff_N2": 3.075067635175995,
+      "coherent_cutoff_N4": 3.100930917952829,
+      "coupled_oscillating_condensate": 8113.116447249095,
+      "detailed_balance_omega_eff": 7387.8424173634585,
+      "double_gamma_H": 12704.713742982407,
+      "half_coherent_prefactor": 5069.678975124251,
+      "half_gamma_H": 5115.235967797608,
+      "incoherent_fragmented": 3.06908013242334,
+      "perturbative_coherent_only": 140.33582449456645
+    },
+    "T_rel_err_vs_R4": {
+      "coherent_cutoff_N2": -7.940971273878716e-07,
+      "coherent_cutoff_N4": -3.890381823579148e-06,
+      "coupled_oscillating_condensate": -0.0007641187116952386,
+      "detailed_balance_omega_eff": -0.0007366541533629922,
+      "double_gamma_H": -0.0008083513651159224,
+      "half_coherent_prefactor": -0.0007284569470387137,
+      "half_gamma_H": -0.0007259315644178033,
+      "incoherent_fragmented": -7.535674056979857e-07,
+      "perturbative_coherent_only": -0.0012847688331386609
+    },
+    "audited_reducer_zero_2to2_rate": {
+      "behaviour": "_verify_single_reheating_regime requires G_22_eq > 0 strictly and equal to lambda_HS^2 T_reh/(64 pi^3) within 1e-3; a zero (kinematically closed) or threshold-suppressed rate raises ValueError, which reduce() maps to INVALID_FAIL_CLOSED, so the reducer cannot accept a physically closed channel",
+      "refs": {
+        "coh_regime_binding": {
+          "file": "exploratory/wave51_unified_desert_cosmo_r4/verdict.py",
+          "line": 970,
+          "text": "t_coh = float(cosmo[\"reheating\"][\"regimes\"][\"coupled_oscillating_condensate\"][\"T_reh_GeV\"])"
+        },
+        "frag_regime_binding": {
+          "file": "exploratory/wave51_unified_desert_cosmo_r4/verdict.py",
+          "line": 971,
+          "text": "t_frag = float(cosmo[\"reheating\"][\"regimes\"][\"incoherent_fragmented\"][\"T_reh_GeV\"])"
+        },
+        "g22_formula_isclose": {
+          "file": "exploratory/wave51_unified_desert_cosmo_r4/verdict.py",
+          "line": 435,
+          "text": "raise ValueError(f\"G_22_eq inconsistent with lambda_HS^2 T_reh / (64 pi^3) in regime {name}\")"
+        },
+        "reduce_catches_valueerror": {
+          "file": "exploratory/wave51_unified_desert_cosmo_r4/verdict.py",
+          "line": 714,
+          "text": "except (TypeError, ValueError, KeyError, OverflowError, AttributeError, ZeroDivisionError):"
+        },
+        "strict_positive_g22": {
+          "file": "exploratory/wave51_unified_desert_cosmo_r4/verdict.py",
+          "line": 417,
+          "text": "if not (rho_r > 0.0 and rho_s > 0.0 and h_eq > 0.0 and gtot > 0.0 and g22 > 0.0):"
+        }
+      }
+    },
+    "couplings_vs_R4_archived_states": {
+      "lambda_H_knots_above_MS_max_abs_diff": 6.531952993059364e-05,
+      "lambda_H_knots_below_MS_max_abs_diff": 1.7466586930969807e-07,
+      "note": "tree-level singlet threshold only; R4 adds a 1-loop matching shift of about 6.4e-5 to lambda_H at M_S (its finite_threshold_matching record), which this lane does not re-derive",
+      "phi1_state": {
+        "g1": {
+          "R4": 0.5045114075595281,
+          "mine": 0.5045114074051512,
+          "rel": -3.0599278666443297e-10
+        },
+        "g2": {
+          "R4": 0.5845581305735841,
+          "mine": 0.5845581296489974,
+          "rel": -1.58168467212505e-09
+        },
+        "g3": {
+          "R4": 0.7077290797991187,
+          "mine": 0.7077290775348681,
+          "rel": -3.19931825476516e-09
+        },
+        "lambda_H_abs_diff": -6.48430791523047e-05
+      },
+      "rotated_D_threshold_state": {
+        "g1": {
+          "R4": 0.5049849458094894,
+          "mine": 0.5049849456531281,
+          "rel": -3.096354284082281e-10
+        },
+        "g2": {
+          "R4": 0.5840475716755297,
+          "mine": 0.584047570743682,
+          "rel": -1.5954996213096706e-09
+        },
+        "g3": {
+          "R4": 0.7055602623509034,
+          "mine": 0.7055602600842119,
+          "rel": -3.212612176284324e-09
+        },
+        "lambda_H_abs_diff": -6.492267477495317e-05,
+        "yt": {
+          "R4": 0.5784335644332685,
+          "mine": 0.5784338978895827,
+          "rel": 5.764816128905892e-07
+        }
+      },
+      "rotated_Q_threshold_state": {
+        "g1": {
+          "R4": 0.5150630790093863,
+          "mine": 0.5150630744277709,
+          "rel": -8.895251091267653e-09
+        },
+        "g2": {
+          "R4": 0.5752755824703484,
+          "mine": 0.5752755758851381,
+          "rel": -1.1447053305246868e-08
+        },
+        "g3": {
+          "R4": 0.6762105174962146,
+          "mine": 0.6762105038014834,
+          "rel": -2.0252171273327235e-08
+        },
+        "lambda_H_abs_diff": -6.48639595547118e-05,
+        "yt": {
+          "R4": 0.5477427574820682,
+          "mine": 0.5477454825156542,
+          "rel": 4.975024404663131e-06
+        }
+      },
+      "singlet_threshold_jump_tree": 0.05000000002468377
+    },
+    "integrator_cross_checks_T_rel_diff": {
+      "coupled_oscillating_condensate": {
+        "BDF_rtol1e-9": 1.4591634567295841e-09,
+        "LSODA_rtol1e-10": -1.8491874698156607e-10,
+        "LSODA_rtol1e-9": 8.559624120607623e-10
+      },
+      "incoherent_fragmented": {
+        "BDF_rtol1e-9": -1.179195296963087e-09,
+        "LSODA_rtol1e-10": 2.945199639725615e-11,
+        "LSODA_rtol1e-9": -6.978702060678188e-10
+      },
+      "perturbative_coherent_only": {
+        "BDF_rtol1e-9": 7.435461601978943e-08,
+        "LSODA_rtol1e-10": -2.8436879517812486e-09,
+        "LSODA_rtol1e-9": 3.890849664678342e-08
+      }
+    },
+    "integrator_note": "primary: scipy BDF stepped manually, rtol 1e-10 on the log variables, equality and T_max located by brentq on each step interpolant; BDF below rtol 1e-10 stalls on the fragmented switch kink, so the cross-checks use LSODA and a looser BDF",
+    "kinematics_at_T_frag": {
+      "E_S_omega_S_GeV": 99800755.00712137,
+      "SS_to_HH_open": false,
+      "m_H_GeV": 262631202.59608093,
+      "m_H_over_E_S": 2.631555268067267,
+      "m_b_GeV": 99800755.23402494,
+      "statement": "S S -> H H needs E_S > m_H(T); at T_frag m_H(T) is about 2.6 E_S, so the channel is kinematically closed there; the audited rate lambda_HS^2 T/(64 pi^3) has no threshold",
+      "two_m_H_over_m_b": 5.263110524168507
+    },
+    "kinetics_regime_mapping": {
+      "coh": "coupled_oscillating_condensate",
+      "frag": "incoherent_fragmented"
+    },
+    "margin_scan": {
+      "crossing_scale_T_eq_equals_MPhi1": 2.602268969212953e-06,
+      "note": "report-only; scale multiplies G_12, G_LD_broken, G_22 (all channels open in the fragmented regime); N window extended to 90",
+      "rows": [
+        {
+          "N_eq": 13.451547788422868,
+          "T_eq_GeV": 613816026.474989,
+          "T_over_MPhi1": 3.0690801323749453,
+          "dominant_channel_at_eq": "G_LD_broken",
+          "scale": 1.0,
+          "solved": true
+        },
+        {
+          "N_eq": 13.459341677079728,
+          "T_eq_GeV": 609310239.955133,
+          "T_over_MPhi1": 3.046551199775665,
+          "dominant_channel_at_eq": "G_LD_broken",
+          "scale": 0.1,
+          "solved": true
+        },
+        {
+          "N_eq": 13.465265148937833,
+          "T_eq_GeV": 606033071.6486672,
+          "T_over_MPhi1": 3.030165358243336,
+          "dominant_channel_at_eq": "G_LD_broken",
+          "scale": 0.01,
+          "solved": true
+        },
+        {
+          "N_eq": 13.476207578893694,
+          "T_eq_GeV": 600454657.7941769,
+          "T_over_MPhi1": 3.0022732889708847,
+          "dominant_channel_at_eq": "G_LD_broken",
+          "scale": 0.001,
+          "solved": true
+        },
+        {
+          "N_eq": 13.525471384289634,
+          "T_eq_GeV": 577551807.846903,
+          "T_over_MPhi1": 2.8877590392345147,
+          "dominant_channel_at_eq": "G_LD_broken",
+          "scale": 0.0001,
+          "solved": true
+        },
+        {
+          "N_eq": 13.914556943248584,
+          "T_eq_GeV": 425877616.07794124,
+          "T_over_MPhi1": 2.129388080389706,
+          "dominant_channel_at_eq": "G_LD_broken",
+          "scale": 1e-05,
+          "solved": true
+        },
+        {
+          "N_eq": 15.641465164135747,
+          "T_eq_GeV": 113832838.74150418,
+          "T_over_MPhi1": 0.5691641937075209,
+          "dominant_channel_at_eq": "G_12",
+          "scale": 1e-06,
+          "solved": true
+        },
+        {
+          "N_eq": 15.784401462395186,
+          "T_eq_GeV": 105226414.20309342,
+          "T_over_MPhi1": 0.5261320710154671,
+          "dominant_channel_at_eq": "G_12",
+          "scale": 1e-07,
+          "solved": true
+        },
+        {
+          "N_eq": 16.75321080860849,
+          "T_eq_GeV": 49903819.5619586,
+          "T_over_MPhi1": 0.249519097809793,
+          "dominant_channel_at_eq": "G_12",
+          "scale": 1e-08,
+          "solved": true
+        }
+      ]
+    },
+    "quadrature_attribution": {
+      "linear_5pct_geometric_table_rel_err_on_a_0p3_to_5": {
+        "max": 0.008018093657184977,
+        "mean": 0.0014499858966172858
+      },
+      "per_regime": {
+        "coherent_cutoff_N2": {
+          "T_rel_err_exact_quadrature_at_R4_gstar_and_mu": -7.962339474421043e-07,
+          "T_rel_err_with_R4_quadrature_choices_at_R4_gstar_and_mu": 2.7686422665595956e-07
+        },
+        "coherent_cutoff_N4": {
+          "T_rel_err_exact_quadrature_at_R4_gstar_and_mu": -4.066751547626701e-06,
+          "T_rel_err_with_R4_quadrature_choices_at_R4_gstar_and_mu": 1.0138557406946802e-06
+        },
+        "coupled_oscillating_condensate": {
+          "T_rel_err_exact_quadrature_at_R4_gstar_and_mu": -0.0007678887433464343,
+          "T_rel_err_with_R4_quadrature_choices_at_R4_gstar_and_mu": 2.694979160722255e-05
+        },
+        "detailed_balance_omega_eff": {
+          "T_rel_err_exact_quadrature_at_R4_gstar_and_mu": -0.0007398336684202311,
+          "T_rel_err_with_R4_quadrature_choices_at_R4_gstar_and_mu": 2.1148451160524218e-05
+        },
+        "double_gamma_H": {
+          "T_rel_err_exact_quadrature_at_R4_gstar_and_mu": -0.0008124280401154982,
+          "T_rel_err_with_R4_quadrature_choices_at_R4_gstar_and_mu": 2.938133082408534e-05
+        },
+        "half_coherent_prefactor": {
+          "T_rel_err_exact_quadrature_at_R4_gstar_and_mu": -0.0007313816436036458,
+          "T_rel_err_with_R4_quadrature_choices_at_R4_gstar_and_mu": 2.000787481493127e-05
+        },
+        "half_gamma_H": {
+          "T_rel_err_exact_quadrature_at_R4_gstar_and_mu": -0.000728998161540928,
+          "T_rel_err_with_R4_quadrature_choices_at_R4_gstar_and_mu": 2.1487418054189078e-05
+        },
+        "incoherent_fragmented": {
+          "T_rel_err_exact_quadrature_at_R4_gstar_and_mu": -8.124691759370251e-07,
+          "T_rel_err_with_R4_quadrature_choices_at_R4_gstar_and_mu": 2.2356065354500743e-07
+        },
+        "perturbative_coherent_only": {
+          "T_rel_err_exact_quadrature_at_R4_gstar_and_mu": -0.0013007293810641807,
+          "T_rel_err_with_R4_quadrature_choices_at_R4_gstar_and_mu": 2.767980612161658e-05
+        }
+      },
+      "spline_table_max_rel_err_on_a_0p3_to_5": 9.912515253063248e-11,
+      "statement": "The audited solver interpolates the Bose integral I(m/T) linearly on a 220-point geometric table; linear interpolation of this convex function overestimates it (mean +0.14 %, up to +0.8 % on 0.3 < a < 5), which raises the coherent Landau-damping rate and T_reh by 0.07-0.13 %. Replaying that table and a 16-node Gauss-Legendre oscillation average inside this lane's solver brings every regime to within about 5e-5 of R4."
+    },
+    "readings": {
+      "C_reheat_max_rel_err_T": "max over the nine regimes of |T_mine/T_R4 - 1|, T_mine from this lane's exact-quadrature solver at its own converged g*_rho(T_reh) and couplings at mu = T_reh",
+      "E_S": "the S-quantum energy is the two-fluid oscillation frequency omega_S at that instant (mixture of quartic and broken-phase frequencies across the switch)",
+      "phase_space_2to2": "evaluated at every right-hand-side call; a non-positive argument closes the channel (rate 0)",
+      "statistics_2to2": "Bose = the audited rate as written; Maxwell-Boltzmann multiplies it by n_MB/n_BE of a Higgs of mass m_H(T) = c_H T (thermal-density reading of the 'Bose weighting'); constant within a solve because m_H/T is fixed",
+      "walls": "per history, T_form is T_c when the post-equality bath restores Z2 (T_eq > T_c), otherwise the bath temperature at the broken-phase switch rho_S = V_bar; C_walls_min takes the minimum over both histories and over the convention (g = 107.75 at the wall epoch) and physical g*(T) treatments; C_walls_rel_err uses the convention treatment"
+    },
+    "regimes": {
+      "coherent_cutoff_N2": {
+        "G_12_eq_GeV": 0.0,
+        "G_22_eq_GeV": 0.030992390537592486,
+        "G_LD_broken_eq_GeV": 164836.59061464068,
+        "G_LD_coherent_eq_GeV": 0.0,
+        "G_bulk_eq_GeV": 0.0,
+        "G_pre_eq_GeV": 0.0,
+        "Gamma_total_eq_GeV": 164836.6216070312,
+        "H_eq_GeV": 0.8786863621713873,
+        "N_eq_efolds": 13.450932351225239,
+        "S0_at_Treh_GeV": 37138748556.0594,
+        "T_c_Z2_GeV": 9728507703.109156,
+        "T_max_GeV": 48294248656768.9,
+        "T_reh_GeV": 615013527.035199,
+        "T_unblock_1to2_GeV": 116853738.90251797,
+        "comparison_with_R4": {
+          "G_12_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "G_22_eq_GeV": {
+            "R4": 0.030992415148580327,
+            "mine": 0.030992390537592486,
+            "rel": -7.940971273878716e-07
+          },
+          "G_LD_broken_eq_GeV": {
+            "R4": 164903.52084365988,
+            "mine": 164836.59061464068,
+            "rel": -0.00040587507578238036
+          },
+          "G_LD_coherent_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "G_bulk_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "G_pre_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "Gamma_total_eq_GeV": {
+            "R4": 164903.55183607503,
+            "mine": 164836.6216070312,
+            "rel": -0.00040587499965039076
+          },
+          "H_eq_GeV": {
+            "R4": 0.8786877615260188,
+            "mine": 0.8786863621713873,
+            "rel": -1.5925504972535975e-06
+          },
+          "N_eq_efolds": {
+            "R4": 13.450931541283191,
+            "mine": 13.450932351225239,
+            "rel": 6.021456910865197e-08
+          },
+          "S0_at_Treh_GeV": {
+            "R4": 37138807823.76565,
+            "mine": 37138748556.0594,
+            "rel": -1.5958429933071727e-06
+          },
+          "T_c_Z2_GeV": {
+            "R4": 9728507703.109156,
+            "mine": 9728507703.109156,
+            "rel": 0.0
+          },
+          "T_max_GeV": {
+            "R4": 48287024713775.62,
+            "mine": 48294248656768.9,
+            "rel": 0.00014960422672771756
+          },
+          "T_reh_GeV": {
+            "R4": 615014015.416062,
+            "mine": 615013527.035199,
+            "rel": -7.940971273878716e-07
+          },
+          "T_unblock_1to2_GeV": {
+            "R4": 116843427.85306825,
+            "mine": 116853738.90251797,
+            "rel": 8.824672161011904e-05
+          },
+          "gamma_H_thermal_at_Treh_GeV": {
+            "R4": 13637295.770105777,
+            "mine": 13637306.905177364,
+            "rel": 8.16516102286613e-07
+          },
+          "gstar_rho_at_Treh": {
+            "R4": 145.9379390869566,
+            "mine": 145.93793784527813,
+            "rel": -8.508263649176229e-09
+          },
+          "gstar_s_at_Treh": {
+            "R4": 144.4806051756057,
+            "mine": 144.4805862988164,
+            "rel": -1.3065275616952476e-07
+          },
+          "m_H_gauge_only_at_Treh_GeV": {
+            "R4": 166026524.7256882,
+            "mine": 166026392.66671365,
+            "rel": -7.954088947492721e-07
+          },
+          "m_H_thermal_at_Treh_GeV": {
+            "R4": 263159711.76094913,
+            "mine": 263136278.45633167,
+            "rel": -8.904594271164079e-05
+          },
+          "mode": {
+            "R4": "coupled_oscillating_condensate",
+            "equal": true,
+            "mine": "coupled_oscillating_condensate"
+          },
+          "omega_S_at_Treh_GeV": {
+            "R4": 99799975.68851936,
+            "mine": 99799976.0065338,
+            "rel": 3.186518160447349e-09
+          },
+          "on_shell_1to2_blocked_at_Treh": {
+            "R4": true,
+            "equal": true,
+            "mine": true
+          },
+          "rho_R_eq_GeV4": {
+            "R4": 6.868893001272959e+36,
+            "mine": 6.868871124583975e+36,
+            "rel": -3.1848929630262646e-06
+          },
+          "rho_S_eq_GeV4": {
+            "R4": 6.868893002961753e+36,
+            "mine": 6.868871123449718e+36,
+            "rel": -3.185303952935037e-06
+          },
+          "two_mH_over_MS_at_Treh": {
+            "R4": 5.263194235218982,
+            "mine": 5.2627255691266335,
+            "rel": -8.904594271152977e-05
+          },
+          "w_S_at_Treh": {
+            "R4": 5.940889669098226e-09,
+            "mine": 5.940468709534723e-09,
+            "rel": -7.085800056061409e-05
+          },
+          "z_reheat": {
+            "R4": 0.3251958410487578,
+            "mine": 0.32519609928604615,
+            "rel": 7.940977582165942e-07
+          }
+        },
+        "fixed_point_iterations": 8,
+        "gamma_H_thermal_at_Treh_GeV": 13637306.905177364,
+        "gstar_rho_at_Treh": 145.93793784527813,
+        "gstar_s_at_Treh": 144.4805862988164,
+        "m_H_gauge_only_at_Treh_GeV": 166026392.66671365,
+        "m_H_thermal_at_Treh_GeV": 263136278.45633167,
+        "mode": "coupled_oscillating_condensate",
+        "omega_S_at_Treh_GeV": 99799976.0065338,
+        "on_shell_1to2_blocked_at_Treh": true,
+        "rho_R_eq_GeV4": 6.868871124583975e+36,
+        "rho_S_eq_GeV4": 6.868871123449718e+36,
+        "solved": true,
+        "thermal_higgs_per_T_vs_R4": {
+          "c_H_full": {
+            "R4": 0.42789221898125274,
+            "mine": 0.4278544566732296
+          },
+          "c_H_gauge": {
+            "R4": 0.2699556767228628,
+            "mine": 0.26995567636874346
+          },
+          "gamma_H_over_T": {
+            "R4": 0.02217395933795108,
+            "mine": 0.022173995051651702
+          }
+        },
+        "two_mH_over_MS_at_Treh": 5.2627255691266335,
+        "w_S_at_Treh": 5.940468709534723e-09,
+        "z_reheat": 0.32519609928604615
+      },
+      "coherent_cutoff_N4": {
+        "G_12_eq_GeV": 0.0,
+        "G_22_eq_GeV": 0.03125305633604018,
+        "G_LD_broken_eq_GeV": 166141.64557987964,
+        "G_LD_coherent_eq_GeV": 0.0,
+        "G_bulk_eq_GeV": 0.0,
+        "G_pre_eq_GeV": 0.0,
+        "Gamma_total_eq_GeV": 166141.67683293598,
+        "H_eq_GeV": 0.8941947272093665,
+        "N_eq_efolds": 13.444181142236404,
+        "S0_at_Treh_GeV": 37795511559.97859,
+        "T_c_Z2_GeV": 9728507703.109156,
+        "T_max_GeV": 48276842502239.336,
+        "T_reh_GeV": 620186183.5905658,
+        "T_unblock_1to2_GeV": 116867654.37338755,
+        "comparison_with_R4": {
+          "G_12_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "G_22_eq_GeV": {
+            "R4": 0.0312531779228355,
+            "mine": 0.03125305633604018,
+            "rel": -3.890381823579148e-06
+          },
+          "G_LD_broken_eq_GeV": {
+            "R4": 166208.86658794203,
+            "mine": 166141.64557987964,
+            "rel": -0.0004044369559961236
+          },
+          "G_LD_coherent_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "G_bulk_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "G_pre_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "Gamma_total_eq_GeV": {
+            "R4": 166208.89784111996,
+            "mine": 166141.67683293598,
+            "rel": -0.00040443688067914874
+          },
+          "H_eq_GeV": {
+            "R4": 0.8942019972839533,
+            "mine": 0.8941947272093665,
+            "rel": -8.130237473036317e-06
+          },
+          "N_eq_efolds": {
+            "R4": 13.444177586070099,
+            "mine": 13.444181142236404,
+            "rel": 2.645134880019384e-07
+          },
+          "S0_at_Treh_GeV": {
+            "R4": 37795819451.370316,
+            "mine": 37795511559.97859,
+            "rel": -8.146175852097315e-06
+          },
+          "T_c_Z2_GeV": {
+            "R4": 9728507703.109156,
+            "mine": 9728507703.109156,
+            "rel": 0.0
+          },
+          "T_max_GeV": {
+            "R4": 48270515650400.84,
+            "mine": 48276842502239.336,
+            "rel": 0.00013107073237650368
+          },
+          "T_reh_GeV": {
+            "R4": 620188596.3610083,
+            "mine": 620186183.5905658,
+            "rel": -3.890381823579148e-06
+          },
+          "T_unblock_1to2_GeV": {
+            "R4": 116857346.14615114,
+            "mine": 116867654.37338755,
+            "rel": 8.821206005760196e-05
+          },
+          "gamma_H_thermal_at_Treh_GeV": {
+            "R4": 13750026.52625023,
+            "mine": 13749996.233092006,
+            "rel": -2.2031345296991134e-06
+          },
+          "gstar_rho_at_Treh": {
+            "R4": 146.15553634503203,
+            "mine": 146.1554341918786,
+            "rel": -6.989345459063045e-07
+          },
+          "gstar_s_at_Treh": {
+            "R4": 144.68064016887627,
+            "mine": 144.6805468883645,
+            "rel": -6.447338888326826e-07
+          },
+          "m_H_gauge_only_at_Treh_GeV": {
+            "R4": 167417251.82179826,
+            "mine": 167416603.1393232,
+            "rel": -3.874645342683003e-06
+          },
+          "m_H_thermal_at_Treh_GeV": {
+            "R4": 265342262.77070865,
+            "mine": 265317822.81213558,
+            "rel": -9.210729688469144e-05
+          },
+          "mode": {
+            "R4": "coupled_oscillating_condensate",
+            "equal": true,
+            "mine": "coupled_oscillating_condensate"
+          },
+          "omega_S_at_Treh_GeV": {
+            "R4": 99796591.84694523,
+            "mine": 99796593.43144573,
+            "rel": 1.5877300807431993e-08
+          },
+          "on_shell_1to2_blocked_at_Treh": {
+            "R4": true,
+            "equal": true,
+            "mine": true
+          },
+          "rho_R_eq_GeV4": {
+            "R4": 7.113590604807609e+36,
+            "mine": 7.113474935262388e+36,
+            "rel": -1.6260360153785847e-05
+          },
+          "rho_S_eq_GeV4": {
+            "R4": 7.113590604584179e+36,
+            "mine": 7.113474934346222e+36,
+            "rel": -1.6260457536332318e-05
+          },
+          "two_mH_over_MS_at_Treh": {
+            "R4": 5.306845255414173,
+            "mine": 5.306356456242711,
+            "rel": -9.210729688480246e-05
+          },
+          "w_S_at_Treh": {
+            "R4": 1.312212516424438e-08,
+            "mine": 1.3117210169906931e-08,
+            "rel": -0.00037455780035089425
+          },
+          "z_reheat": {
+            "R4": 0.3224825499428905,
+            "mine": 0.322483804528022,
+            "rel": 3.8903969585835085e-06
+          }
+        },
+        "fixed_point_iterations": 8,
+        "gamma_H_thermal_at_Treh_GeV": 13749996.233092006,
+        "gstar_rho_at_Treh": 146.1554341918786,
+        "gstar_s_at_Treh": 144.6805468883645,
+        "m_H_gauge_only_at_Treh_GeV": 167416603.1393232,
+        "m_H_thermal_at_Treh_GeV": 265317822.81213558,
+        "mode": "coupled_oscillating_condensate",
+        "omega_S_at_Treh_GeV": 99796593.43144573,
+        "on_shell_1to2_blocked_at_Treh": true,
+        "rho_R_eq_GeV4": 7.113474935262388e+36,
+        "rho_S_eq_GeV4": 7.113474934346222e+36,
+        "solved": true,
+        "thermal_higgs_per_T_vs_R4": {
+          "c_H_full": {
+            "R4": 0.4278412475295731,
+            "mine": 0.42780350454774557
+          },
+          "c_H_gauge": {
+            "R4": 0.26994571135962264,
+            "mine": 0.2699457156076347
+          },
+          "gamma_H_over_T": {
+            "R4": 0.022170718079837795,
+            "mine": 0.022170755487467407
+          }
+        },
+        "two_mH_over_MS_at_Treh": 5.306356456242711,
+        "w_S_at_Treh": 1.3117210169906931e-08,
+        "z_reheat": 0.322483804528022
+      },
+      "coupled_oscillating_condensate": {
+        "G_12_eq_GeV": 0.0,
+        "G_22_eq_GeV": 81.76889201844104,
+        "G_LD_broken_eq_GeV": 0.0,
+        "G_LD_coherent_eq_GeV": 23933440.891378358,
+        "G_bulk_eq_GeV": 98.28708733779821,
+        "G_pre_eq_GeV": 31381.83660777204,
+        "Gamma_total_eq_GeV": 23965002.783965487,
+        "H_eq_GeV": 6806981.685690468,
+        "N_eq_efolds": 5.519890045596332,
+        "S0_at_Treh_GeV": 239057456169398.84,
+        "T_c_Z2_GeV": 9728507703.109156,
+        "T_max_GeV": 45904579329569.07,
+        "T_reh_GeV": 1622623289449.8188,
+        "T_unblock_1to2_GeV": 125845932.53170644,
+        "comparison_with_R4": {
+          "G_12_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "G_22_eq_GeV": {
+            "R4": 81.83142093838467,
+            "mine": 81.76889201844104,
+            "rel": -0.0007641187116952386
+          },
+          "G_LD_broken_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "G_LD_coherent_eq_GeV": {
+            "R4": 23975659.145679638,
+            "mine": 23933440.891378358,
+            "rel": -0.001760879817516381
+          },
+          "G_bulk_eq_GeV": {
+            "R4": 98.36341814961568,
+            "mine": 98.28708733779821,
+            "rel": -0.0007760081263277208
+          },
+          "G_pre_eq_GeV": {
+            "R4": 31425.755925273515,
+            "mine": 31381.83660777204,
+            "rel": -0.0013975580287045597
+          },
+          "Gamma_total_eq_GeV": {
+            "R4": 24007265.096444,
+            "mine": 23965002.783965487,
+            "rel": -0.0017603967927514175
+          },
+          "H_eq_GeV": {
+            "R4": 6817396.315592876,
+            "mine": 6806981.685690468,
+            "rel": -0.0015276550489792262
+          },
+          "N_eq_efolds": {
+            "R4": 5.519125244228786,
+            "mine": 5.519890045596332,
+            "rel": 0.00013857293206842591
+          },
+          "S0_at_Treh_GeV": {
+            "R4": 239240264280927.44,
+            "mine": 239057456169398.84,
+            "rel": -0.0007641193345027109
+          },
+          "T_c_Z2_GeV": {
+            "R4": 9728507703.109156,
+            "mine": 9728507703.109156,
+            "rel": 0.0
+          },
+          "T_max_GeV": {
+            "R4": 45897722894073.7,
+            "mine": 45904579329569.07,
+            "rel": 0.00014938509065443029
+          },
+          "T_reh_GeV": {
+            "R4": 1623864114404.886,
+            "mine": 1622623289449.8188,
+            "rel": -0.0007641187116952386
+          },
+          "T_unblock_1to2_GeV": {
+            "R4": 125856967.07838199,
+            "mine": 125845932.53170644,
+            "rel": -8.767529467534896e-05
+          },
+          "gamma_H_thermal_at_Treh_GeV": {
+            "R4": 31964567793.92919,
+            "mine": 31943989068.46173,
+            "rel": -0.0006437980203620741
+          },
+          "gstar_rho_at_Treh": {
+            "R4": 180.74964408007753,
+            "mine": 180.74964353591506,
+            "rel": -3.0105866688501237e-09
+          },
+          "gstar_s_at_Treh": {
+            "R4": 180.74947424615564,
+            "mine": 180.7494734483534,
+            "rel": -4.413856502516467e-09
+          },
+          "m_H_gauge_only_at_Treh_GeV": {
+            "R4": 446473761300.12976,
+            "mine": 446131097972.85547,
+            "rel": -0.0007674881638652931
+          },
+          "m_H_thermal_at_Treh_GeV": {
+            "R4": 645068865954.6409,
+            "mine": 644632484405.1915,
+            "rel": -0.0006764883138539179
+          },
+          "mode": {
+            "R4": "coupled_oscillating_condensate",
+            "equal": true,
+            "mine": "coupled_oscillating_condensate"
+          },
+          "omega_S_at_Treh_GeV": {
+            "R4": 143806853169.93106,
+            "mine": 143696967547.01547,
+            "rel": -0.0007641195151231184
+          },
+          "on_shell_1to2_blocked_at_Treh": {
+            "R4": true,
+            "equal": true,
+            "mine": true
+          },
+          "rho_R_eq_GeV4": {
+            "R4": 4.134801635792364e+50,
+            "mine": 4.122178184111886e+50,
+            "rel": -0.0030529763680088307
+          },
+          "rho_S_eq_GeV4": {
+            "R4": 4.13480163579237e+50,
+            "mine": 4.122178184111886e+50,
+            "rel": -0.003052976368010163
+          },
+          "two_mH_over_MS_at_Treh": {
+            "R4": 12901.377319092817,
+            "mine": 12892.649688103831,
+            "rel": -0.0006764883138539179
+          },
+          "w_S_at_Treh": {
+            "R4": 0.3301194955793254,
+            "mine": 0.33011949575014676,
+            "rel": 5.174531914065028e-10
+          },
+          "z_reheat": {
+            "R4": 0.00012316301482731887,
+            "mine": 0.0001232571979586302,
+            "rel": 0.0007647030355937279
+          }
+        },
+        "fixed_point_iterations": 6,
+        "gamma_H_thermal_at_Treh_GeV": 31943989068.46173,
+        "gstar_rho_at_Treh": 180.74964353591506,
+        "gstar_s_at_Treh": 180.7494734483534,
+        "m_H_gauge_only_at_Treh_GeV": 446131097972.85547,
+        "m_H_thermal_at_Treh_GeV": 644632484405.1915,
+        "mode": "coupled_oscillating_condensate",
+        "omega_S_at_Treh_GeV": 143696967547.01547,
+        "on_shell_1to2_blocked_at_Treh": true,
+        "rho_R_eq_GeV4": 4.122178184111886e+50,
+        "rho_S_eq_GeV4": 4.122178184111886e+50,
+        "solved": true,
+        "thermal_higgs_per_T_vs_R4": {
+          "c_H_full": {
+            "R4": 0.397243131511066,
+            "mine": 0.39727796870447135
+          },
+          "c_H_gauge": {
+            "R4": 0.27494527241508354,
+            "mine": 0.2749443452917064
+          },
+          "gamma_H_over_T": {
+            "R4": 0.0196842626857627,
+            "mine": 0.01968663292099853
+          }
+        },
+        "two_mH_over_MS_at_Treh": 12892.649688103831,
+        "w_S_at_Treh": 0.33011949575014676,
+        "z_reheat": 0.0001232571979586302
+      },
+      "detailed_balance_omega_eff": {
+        "G_12_eq_GeV": 0.0,
+        "G_22_eq_GeV": 74.45914190957792,
+        "G_LD_broken_eq_GeV": 0.0,
+        "G_LD_coherent_eq_GeV": 21022495.18739704,
+        "G_bulk_eq_GeV": 89.38703908824431,
+        "G_pre_eq_GeV": 28443.84967175994,
+        "Gamma_total_eq_GeV": 21051102.883249797,
+        "H_eq_GeV": 5644355.014471497,
+        "N_eq_efolds": 5.613568727935837,
+        "S0_at_Treh_GeV": 217686838095573.28,
+        "T_c_Z2_GeV": 9728507703.109156,
+        "T_max_GeV": 45903193761733.41,
+        "T_reh_GeV": 1477568483472.6917,
+        "T_unblock_1to2_GeV": 125765102.13745788,
+        "comparison_with_R4": {
+          "G_12_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "G_22_eq_GeV": {
+            "R4": 74.51403298145755,
+            "mine": 74.45914190957792,
+            "rel": -0.0007366541533631032
+          },
+          "G_LD_broken_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "G_LD_coherent_eq_GeV": {
+            "R4": 21059006.85532167,
+            "mine": 21022495.18739704,
+            "rel": -0.0017337791936472557
+          },
+          "G_bulk_eq_GeV": {
+            "R4": 89.45396216337842,
+            "mine": 89.38703908824431,
+            "rel": -0.0007481286855900438
+          },
+          "G_pre_eq_GeV": {
+            "R4": 28482.375108133005,
+            "mine": 28443.84967175994,
+            "rel": -0.0013526061723013738
+          },
+          "Gamma_total_eq_GeV": {
+            "R4": 21087653.19842495,
+            "mine": 21051102.883249797,
+            "rel": -0.0017332566517114234
+          },
+          "H_eq_GeV": {
+            "R4": 5652680.097408462,
+            "mine": 5644355.014471497,
+            "rel": -0.0014727673941395958
+          },
+          "N_eq_efolds": {
+            "R4": 5.612831399214563,
+            "mine": 5.613568727935837,
+            "rel": 0.00013136484402109794
+          },
+          "S0_at_Treh_GeV": {
+            "R4": 217847316383648.44,
+            "mine": 217686838095573.28,
+            "rel": -0.0007366548770908476
+          },
+          "T_c_Z2_GeV": {
+            "R4": 9728507703.109156,
+            "mine": 9728507703.109156,
+            "rel": 0.0
+          },
+          "T_max_GeV": {
+            "R4": 45898398790310.625,
+            "mine": 45903193761733.41,
+            "rel": 0.00010446925272256102
+          },
+          "T_reh_GeV": {
+            "R4": 1478657742840.3574,
+            "mine": 1477568483472.6917,
+            "rel": -0.0007366541533629922
+          },
+          "T_unblock_1to2_GeV": {
+            "R4": 125775810.94193454,
+            "mine": 125765102.13745788,
+            "rel": -8.514200303277875e-05
+          },
+          "gamma_H_thermal_at_Treh_GeV": {
+            "R4": 29142395701.70083,
+            "mine": 29124384216.69229,
+            "rel": -0.0006180509383271193
+          },
+          "gstar_rho_at_Treh": {
+            "R4": 180.74957081778717,
+            "mine": 180.74957018540638,
+            "rel": -3.4986572527984094e-09
+          },
+          "gstar_s_at_Treh": {
+            "R4": 180.74936693163252,
+            "mine": 180.74936600630832,
+            "rel": -5.1193772554469774e-09
+          },
+          "m_H_gauge_only_at_Treh_GeV": {
+            "R4": 406398619431.1043,
+            "mine": 406097924026.8662,
+            "rel": -0.0007399026223539051
+          },
+          "m_H_thermal_at_Treh_GeV": {
+            "R4": 587765703550.806,
+            "mine": 587382742660.0747,
+            "rel": -0.0006515536521062293
+          },
+          "mode": {
+            "R4": "coupled_oscillating_condensate",
+            "equal": true,
+            "mine": "coupled_oscillating_condensate"
+          },
+          "omega_S_at_Treh_GeV": {
+            "R4": 130947591000.97705,
+            "mine": 130851127791.92302,
+            "rel": -0.0007366550870975264
+          },
+          "on_shell_1to2_blocked_at_Treh": {
+            "R4": true,
+            "equal": true,
+            "mine": true
+          },
+          "rho_R_eq_GeV4": {
+            "R4": 2.842669779066986e+50,
+            "mine": 2.8343027622164236e+50,
+            "rel": -0.0029433657444757344
+          },
+          "rho_S_eq_GeV4": {
+            "R4": 2.8426697790669812e+50,
+            "mine": 2.8343027622163833e+50,
+            "rel": -0.00294336574448828
+          },
+          "two_mH_over_MS_at_Treh": {
+            "R4": 11755.31407101612,
+            "mine": 11747.654853201495,
+            "rel": -0.0006515536521062293
+          },
+          "w_S_at_Treh": {
+            "R4": 0.3301195185843095,
+            "mine": 0.3301195187829175,
+            "rel": 6.016245279738541e-10
+          },
+          "z_reheat": {
+            "R4": 0.00013525780456525354,
+            "mine": 0.00013535751624178197,
+            "rel": 0.0007371972127518944
+          }
+        },
+        "fixed_point_iterations": 6,
+        "gamma_H_thermal_at_Treh_GeV": 29124384216.69229,
+        "gstar_rho_at_Treh": 180.74957018540638,
+        "gstar_s_at_Treh": 180.74936600630832,
+        "m_H_gauge_only_at_Treh_GeV": 406097924026.8662,
+        "m_H_thermal_at_Treh_GeV": 587382742660.0747,
+        "mode": "coupled_oscillating_condensate",
+        "omega_S_at_Treh_GeV": 130851127791.92302,
+        "on_shell_1to2_blocked_at_Treh": true,
+        "rho_R_eq_GeV4": 2.8343027622164236e+50,
+        "rho_S_eq_GeV4": 2.8343027622163833e+50,
+        "solved": true,
+        "thermal_higgs_per_T_vs_R4": {
+          "c_H_full": {
+            "R4": 0.39749949330516837,
+            "mine": 0.39753334564876747
+          },
+          "c_H_gauge": {
+            "R4": 0.2748429252130058,
+            "mine": 0.2748420317361024
+          },
+          "gamma_H_over_T": {
+            "R4": 0.01970868231191968,
+            "mine": 0.019711021548214126
+          }
+        },
+        "two_mH_over_MS_at_Treh": 11747.654853201495,
+        "w_S_at_Treh": 0.3301195187829175,
+        "z_reheat": 0.00013535751624178197
+      },
+      "double_gamma_H": {
+        "G_12_eq_GeV": 0.0,
+        "G_22_eq_GeV": 128.04578523304374,
+        "G_LD_broken_eq_GeV": 0.0,
+        "G_LD_coherent_eq_GeV": 64248996.44593792,
+        "G_bulk_eq_GeV": 154.85346435276256,
+        "G_pre_eq_GeV": 50223.62342309847,
+        "Gamma_total_eq_GeV": 64299502.9686106,
+        "H_eq_GeV": 16692031.096235763,
+        "N_eq_efolds": 5.071133297459581,
+        "S0_at_Treh_GeV": 374351496451038.8,
+        "T_c_Z2_GeV": 9728507703.109156,
+        "T_max_GeV": 45908122393742.85,
+        "T_reh_GeV": 2540942748596.4814,
+        "T_unblock_1to2_GeV": 126226303.12581901,
+        "comparison_with_R4": {
+          "G_12_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "G_22_eq_GeV": {
+            "R4": 128.14937495522756,
+            "mine": 128.04578523304374,
+            "rel": -0.0008083513651159224
+          },
+          "G_LD_broken_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "G_LD_coherent_eq_GeV": {
+            "R4": 64367223.77006141,
+            "mine": 64248996.44593792,
+            "rel": -0.001836762830502603
+          },
+          "G_bulk_eq_GeV": {
+            "R4": 154.98071037030172,
+            "mine": 154.85346435276256,
+            "rel": -0.0008210442269566132
+          },
+          "G_pre_eq_GeV": {
+            "R4": 50300.04264345757,
+            "mine": 50223.62342309847,
+            "rel": -0.0015192675064071848
+          },
+          "Gamma_total_eq_GeV": {
+            "R4": 64417806.942790195,
+            "mine": 64299502.9686106,
+            "rel": -0.0018365104276937272
+          },
+          "H_eq_GeV": {
+            "R4": 16719049.91603081,
+            "mine": 16692031.096235763,
+            "rel": -0.0016160499508491855
+          },
+          "N_eq_efolds": {
+            "R4": 5.070324260885285,
+            "mine": 5.071133297459581,
+            "rel": 0.00015956308367437444
+          },
+          "S0_at_Treh_GeV": {
+            "R4": 374654348906875.56,
+            "mine": 374351496451038.8,
+            "rel": -0.0008083516359022047
+          },
+          "T_c_Z2_GeV": {
+            "R4": 9728507703.109156,
+            "mine": 9728507703.109156,
+            "rel": 0.0
+          },
+          "T_max_GeV": {
+            "R4": 45907064567781.66,
+            "mine": 45908122393742.85,
+            "rel": 2.3042770674885915e-05
+          },
+          "T_reh_GeV": {
+            "R4": 2542998384812.332,
+            "mine": 2540942748596.4814,
+            "rel": -0.0008083513651159224
+          },
+          "T_unblock_1to2_GeV": {
+            "R4": 126238801.28470938,
+            "mine": 126226303.12581901,
+            "rel": -9.900409987395609e-05
+          },
+          "gamma_H_thermal_at_Treh_GeV": {
+            "R4": 99527285505.67198,
+            "mine": 99459502652.77957,
+            "rel": -0.0006810479412557857
+          },
+          "gstar_rho_at_Treh": {
+            "R4": 180.7498547945802,
+            "mine": 180.74985455830313,
+            "rel": -1.3072046778361823e-09
+          },
+          "gstar_s_at_Treh": {
+            "R4": 180.7497843513263,
+            "mine": 180.74978400310644,
+            "rel": -1.9265298245585427e-09
+          },
+          "m_H_gauge_only_at_Treh_GeV": {
+            "R4": 700437602879.241,
+            "mine": 699868879519.991,
+            "rel": -0.0008119543509831351
+          },
+          "m_H_thermal_at_Treh_GeV": {
+            "R4": 1007132614348.6768,
+            "mine": 1006418153374.5494,
+            "rel": -0.0007094010897357172
+          },
+          "mode": {
+            "R4": "coupled_oscillating_condensate",
+            "equal": true,
+            "mine": "coupled_oscillating_condensate"
+          },
+          "omega_S_at_Treh_GeV": {
+            "R4": 225204009343.485,
+            "mine": 225021965296.57678,
+            "rel": -0.0008083517138034457
+          },
+          "on_shell_1to2_blocked_at_Treh": {
+            "R4": true,
+            "equal": true,
+            "mine": true
+          },
+          "rho_R_eq_GeV4": {
+            "R4": 2.4867995784569343e+51,
+            "mine": 2.4787684883530203e+51,
+            "rel": -0.0032294882842538453
+          },
+          "rho_S_eq_GeV4": {
+            "R4": 2.4867995784569383e+51,
+            "mine": 2.4787684883530203e+51,
+            "rel": -0.0032294882842553996
+          },
+          "two_mH_over_MS_at_Treh": {
+            "R4": 20142.652286973535,
+            "mine": 20128.363067490987,
+            "rel": -0.0007094010897357172
+          },
+          "w_S_at_Treh": {
+            "R4": 0.33011942945757833,
+            "mine": 0.3301194295312561,
+            "rel": 2.231852480605312e-10
+          },
+          "z_reheat": {
+            "R4": 7.864731696035253e-05,
+            "mine": 7.871094305862353e-05,
+            "rel": 0.0008090053256752938
+          }
+        },
+        "fixed_point_iterations": 6,
+        "gamma_H_thermal_at_Treh_GeV": 99459502652.77957,
+        "gstar_rho_at_Treh": 180.74985455830313,
+        "gstar_s_at_Treh": 180.74978400310644,
+        "m_H_gauge_only_at_Treh_GeV": 699868879519.991,
+        "m_H_thermal_at_Treh_GeV": 1006418153374.5494,
+        "mode": "coupled_oscillating_condensate",
+        "omega_S_at_Treh_GeV": 225021965296.57678,
+        "on_shell_1to2_blocked_at_Treh": true,
+        "rho_R_eq_GeV4": 2.4787684883530203e+51,
+        "rho_S_eq_GeV4": 2.4787684883530203e+51,
+        "solved": true,
+        "thermal_higgs_per_T_vs_R4": {
+          "c_H_full": {
+            "R4": 0.3960413897089443,
+            "mine": 0.396080609817146
+          },
+          "c_H_gauge": {
+            "R4": 0.275437690822966,
+            "mine": 0.2754366976220033
+          },
+          "gamma_H_over_T": {
+            "R4": 0.03913776984684042,
+            "mine": 0.03914275624970974
+          }
+        },
+        "two_mH_over_MS_at_Treh": 20128.363067490987,
+        "w_S_at_Treh": 0.3301194295312561,
+        "z_reheat": 7.871094305862353e-05
+      },
+      "half_coherent_prefactor": {
+        "G_12_eq_GeV": 0.0,
+        "G_22_eq_GeV": 51.095289384839795,
+        "G_LD_broken_eq_GeV": 0.0,
+        "G_LD_coherent_eq_GeV": 7512417.554765588,
+        "G_bulk_eq_GeV": 61.02696578388077,
+        "G_pre_eq_GeV": 19149.84859627709,
+        "Gamma_total_eq_GeV": 7531679.525617033,
+        "H_eq_GeV": 2657904.762105725,
+        "N_eq_efolds": 5.990416593642076,
+        "S0_at_Treh_GeV": 149380795481478.6,
+        "T_c_Z2_GeV": 9728507703.109156,
+        "T_max_GeV": 45901284810875.63,
+        "T_reh_GeV": 1013935795024.8503,
+        "T_unblock_1to2_GeV": 125435183.8128543,
+        "comparison_with_R4": {
+          "G_12_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "G_22_eq_GeV": {
+            "R4": 51.13253723680966,
+            "mine": 51.095289384839795,
+            "rel": -0.0007284569470386026
+          },
+          "G_LD_broken_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "G_LD_coherent_eq_GeV": {
+            "R4": 7525399.901464762,
+            "mine": 7512417.554765588,
+            "rel": -0.0017251371181812303
+          },
+          "G_bulk_eq_GeV": {
+            "R4": 61.07213840038997,
+            "mine": 61.02696578388077,
+            "rel": -0.0007396599774032175
+          },
+          "G_pre_eq_GeV": {
+            "R4": 19174.350261084506,
+            "mine": 19149.84859627709,
+            "rel": -0.0012778354663283142
+          },
+          "Gamma_total_eq_GeV": {
+            "R4": 7544686.456401484,
+            "mine": 7531679.525617033,
+            "rel": -0.0017239855969647389
+          },
+          "H_eq_GeV": {
+            "R4": 2661781.3456038274,
+            "mine": 2657904.762105725,
+            "rel": -0.0014563869058986656
+          },
+          "N_eq_efolds": {
+            "R4": 5.989687441489623,
+            "mine": 5.990416593642076,
+            "rel": 0.0001217345912580825
+          },
+          "S0_at_Treh_GeV": {
+            "R4": 149489692513182.0,
+            "mine": 149380795481478.6,
+            "rel": -0.0007284584634074109
+          },
+          "T_c_Z2_GeV": {
+            "R4": 9728507703.109156,
+            "mine": 9728507703.109156,
+            "rel": 0.0
+          },
+          "T_max_GeV": {
+            "R4": 45891980394340.67,
+            "mine": 45901284810875.63,
+            "rel": 0.0002027460234883538
+          },
+          "T_reh_GeV": {
+            "R4": 1014674942035.362,
+            "mine": 1013935795024.8503,
+            "rel": -0.0007284569470387137
+          },
+          "T_unblock_1to2_GeV": {
+            "R4": 125444659.52619806,
+            "mine": 125435183.8128543,
+            "rel": -7.553700077422842e-05
+          },
+          "gamma_H_thermal_at_Treh_GeV": {
+            "R4": 20098670091.508568,
+            "mine": 20086299928.117584,
+            "rel": -0.0006154717369190044
+          },
+          "gstar_rho_at_Treh": {
+            "R4": 180.74908953729462,
+            "mine": 180.74908821179454,
+            "rel": -7.333370688478169e-09
+          },
+          "gstar_s_at_Treh": {
+            "R4": 180.74866657195255,
+            "mine": 180.74866465271475,
+            "rel": -1.0618268153628208e-08
+          },
+          "m_H_gauge_only_at_Treh_GeV": {
+            "R4": 278460474444.8295,
+            "mine": 278256744857.5544,
+            "rel": -0.0007316283852540906
+          },
+          "m_H_thermal_at_Treh_GeV": {
+            "R4": 404397679322.22217,
+            "mine": 404133625040.2517,
+            "rel": -0.0006529569665508772
+          },
+          "mode": {
+            "R4": "coupled_oscillating_condensate",
+            "equal": true,
+            "mine": "coupled_oscillating_condensate"
+          },
+          "omega_S_at_Treh_GeV": {
+            "R4": 89857944108.85123,
+            "mine": 89792486289.3299,
+            "rel": -0.000728458904446283
+          },
+          "on_shell_1to2_blocked_at_Treh": {
+            "R4": true,
+            "equal": true,
+            "mine": true
+          },
+          "rho_R_eq_GeV4": {
+            "R4": 6.303218330852476e+49,
+            "mine": 6.284871851090369e+49,
+            "rel": -0.002910652748978393
+          },
+          "rho_S_eq_GeV4": {
+            "R4": 6.303218330852466e+49,
+            "mine": 6.284871851090369e+49,
+            "rel": -0.0029106527489769496
+          },
+          "two_mH_over_MS_at_Treh": {
+            "R4": 8087.953586444443,
+            "mine": 8082.672500805034,
+            "rel": -0.0006529569665508772
+          },
+          "w_S_at_Treh": {
+            "R4": 0.3301196698930923,
+            "mine": 0.33011967031018963,
+            "rel": 1.2634731039184999e-09
+          },
+          "z_reheat": {
+            "R4": 0.00019710745945772048,
+            "mine": 0.00019725114842710355,
+            "rel": 0.0007289879833993762
+          }
+        },
+        "fixed_point_iterations": 5,
+        "gamma_H_thermal_at_Treh_GeV": 20086299928.117584,
+        "gstar_rho_at_Treh": 180.74908821179454,
+        "gstar_s_at_Treh": 180.74866465271475,
+        "m_H_gauge_only_at_Treh_GeV": 278256744857.5544,
+        "m_H_thermal_at_Treh_GeV": 404133625040.2517,
+        "mode": "coupled_oscillating_condensate",
+        "omega_S_at_Treh_GeV": 89792486289.3299,
+        "on_shell_1to2_blocked_at_Treh": true,
+        "rho_R_eq_GeV4": 6.284871851090369e+49,
+        "rho_S_eq_GeV4": 6.284871851090369e+49,
+        "solved": true,
+        "thermal_higgs_per_T_vs_R4": {
+          "c_H_full": {
+            "R4": 0.3985489959090058,
+            "mine": 0.3985791082859905
+          },
+          "c_H_gauge": {
+            "R4": 0.2744331833860592,
+            "mine": 0.2744323124037007
+          },
+          "gamma_H_over_T": {
+            "R4": 0.01980798900108062,
+            "mine": 0.019810228642362204
+          }
+        },
+        "two_mH_over_MS_at_Treh": 8082.672500805034,
+        "w_S_at_Treh": 0.33011967031018963,
+        "z_reheat": 0.00019725114842710355
+      },
+      "half_gamma_H": {
+        "G_12_eq_GeV": 0.0,
+        "G_22_eq_GeV": 51.554440296676596,
+        "G_LD_broken_eq_GeV": 0.0,
+        "G_LD_coherent_eq_GeV": 7905946.410868432,
+        "G_bulk_eq_GeV": 61.582818980287136,
+        "G_pre_eq_GeV": 19330.828882520535,
+        "Gamma_total_eq_GeV": 7925390.377010229,
+        "H_eq_GeV": 2705888.275410223,
+        "N_eq_efolds": 5.981461530711018,
+        "S0_at_Treh_GeV": 150723159358138.38,
+        "T_c_Z2_GeV": 9728507703.109156,
+        "T_max_GeV": 45901339266171.13,
+        "T_reh_GeV": 1023047193559.5216,
+        "T_unblock_1to2_GeV": 125443112.54220125,
+        "comparison_with_R4": {
+          "G_12_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "G_22_eq_GeV": {
+            "R4": 51.5918924798958,
+            "mine": 51.554440296676596,
+            "rel": -0.0007259315644176922
+          },
+          "G_LD_broken_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "G_LD_coherent_eq_GeV": {
+            "R4": 7919516.2449209625,
+            "mine": 7905946.410868432,
+            "rel": -0.0017134675443380987
+          },
+          "G_bulk_eq_GeV": {
+            "R4": 61.62824531516788,
+            "mine": 61.582818980287136,
+            "rel": -0.0007371025192820513
+          },
+          "G_pre_eq_GeV": {
+            "R4": 19355.54145291767,
+            "mine": 19330.828882520535,
+            "rel": -0.00127676977971658
+          },
+          "Gamma_total_eq_GeV": {
+            "R4": 7938985.006511675,
+            "mine": 7925390.377010229,
+            "rel": -0.0017123888620894645
+          },
+          "H_eq_GeV": {
+            "R4": 2709821.1465170165,
+            "mine": 2705888.275410223,
+            "rel": -0.0014513397357787117
+          },
+          "N_eq_efolds": {
+            "R4": 5.980734908624473,
+            "mine": 5.981461530711018,
+            "rel": 0.0001214937792171078
+          },
+          "S0_at_Treh_GeV": {
+            "R4": 150832653766306.4,
+            "mine": 150723159358138.38,
+            "rel": -0.0007259330485405169
+          },
+          "T_c_Z2_GeV": {
+            "R4": 9728507703.109156,
+            "mine": 9728507703.109156,
+            "rel": 0.0
+          },
+          "T_max_GeV": {
+            "R4": 45890542000946.914,
+            "mine": 45901339266171.13,
+            "rel": 0.00023528301809983
+          },
+          "T_reh_GeV": {
+            "R4": 1023790395322.8342,
+            "mine": 1023047193559.5216,
+            "rel": -0.0007259315644178033
+          },
+          "T_unblock_1to2_GeV": {
+            "R4": 125452615.22668654,
+            "mine": 125443112.54220125,
+            "rel": -7.574720118919132e-05
+          },
+          "gamma_H_thermal_at_Treh_GeV": {
+            "R4": 10138396234.04967,
+            "mine": 10132182920.625496,
+            "rel": -0.0006128497329099813
+          },
+          "gstar_rho_at_Treh": {
+            "R4": 180.74910564724934,
+            "mine": 180.74910434990875,
+            "rel": -7.177576755168502e-09
+          },
+          "gstar_s_at_Treh": {
+            "R4": 180.74868990578574,
+            "mine": 180.7486880264533,
+            "rel": -1.0397488647839737e-08
+          },
+          "m_H_gauge_only_at_Treh_GeV": {
+            "R4": 280971988181.9318,
+            "mine": 280767133310.15753,
+            "rel": -0.0007290935765512652
+          },
+          "m_H_thermal_at_Treh_GeV": {
+            "R4": 408004754111.65265,
+            "mine": 407739460739.416,
+            "rel": -0.000650221276990437
+          },
+          "mode": {
+            "R4": "coupled_oscillating_condensate",
+            "equal": true,
+            "mine": "coupled_oscillating_condensate"
+          },
+          "omega_S_at_Treh_GeV": {
+            "R4": 90665195819.02094,
+            "mine": 90599378917.88162,
+            "rel": -0.0007259334802595108
+          },
+          "on_shell_1to2_blocked_at_Treh": {
+            "R4": true,
+            "equal": true,
+            "mine": true
+          },
+          "rho_R_eq_GeV4": {
+            "R4": 6.532792310025724e+49,
+            "mine": 6.513843468484438e+49,
+            "rel": -0.002900573084529956
+          },
+          "rho_S_eq_GeV4": {
+            "R4": 6.532792310025711e+49,
+            "mine": 6.513843468484438e+49,
+            "rel": -0.0029005730845280686
+          },
+          "two_mH_over_MS_at_Treh": {
+            "R4": 8160.095082233053,
+            "mine": 8154.78921478832,
+            "rel": -0.000650221276990437
+          },
+          "w_S_at_Treh": {
+            "R4": 0.33011966482331107,
+            "mine": 0.33011966523159353,
+            "rel": 1.2367711299532402e-09
+          },
+          "z_reheat": {
+            "R4": 0.00019535248710448542,
+            "mine": 0.0001954944026620448,
+            "rel": 0.0007264589238809016
+          }
+        },
+        "fixed_point_iterations": 5,
+        "gamma_H_thermal_at_Treh_GeV": 10132182920.625496,
+        "gstar_rho_at_Treh": 180.74910434990875,
+        "gstar_s_at_Treh": 180.7486880264533,
+        "m_H_gauge_only_at_Treh_GeV": 280767133310.15753,
+        "m_H_thermal_at_Treh_GeV": 407739460739.416,
+        "mode": "coupled_oscillating_condensate",
+        "omega_S_at_Treh_GeV": 90599378917.88162,
+        "on_shell_1to2_blocked_at_Treh": true,
+        "rho_R_eq_GeV4": 6.513843468484438e+49,
+        "rho_S_eq_GeV4": 6.513843468484438e+49,
+        "solved": true,
+        "thermal_higgs_per_T_vs_R4": {
+          "c_H_full": {
+            "R4": 0.3985237173308268,
+            "mine": 0.398553911594982
+          },
+          "c_H_gauge": {
+            "R4": 0.2744428834901623,
+            "mine": 0.27444201506801974
+          },
+          "gamma_H_over_T": {
+            "R4": 0.009902804597861758,
+            "mine": 0.00990392523865127
+          }
+        },
+        "two_mH_over_MS_at_Treh": 8154.78921478832,
+        "w_S_at_Treh": 0.33011966523159353,
+        "z_reheat": 0.0001954944026620448
+      },
+      "incoherent_fragmented": {
+        "G_12_eq_GeV": 0.0,
+        "G_22_eq_GeV": 0.030932044865343695,
+        "G_LD_broken_eq_GeV": 164533.82341954813,
+        "G_LD_coherent_eq_GeV": 0.0,
+        "G_bulk_eq_GeV": 0.0,
+        "G_pre_eq_GeV": 0.0,
+        "Gamma_total_eq_GeV": 164533.854351593,
+        "H_eq_GeV": 0.8751168431130896,
+        "N_eq_efolds": 13.451547788422895,
+        "S0_at_Treh_GeV": 36987589498.882034,
+        "T_c_Z2_GeV": 9728507703.109156,
+        "T_max_GeV": 971558685138.4174,
+        "T_reh_GeV": 613816026.484668,
+        "T_unblock_1to2_GeV": 116850500.20633422,
+        "comparison_with_R4": {
+          "G_12_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "G_22_eq_GeV": {
+            "R4": 0.03093206817474206,
+            "mine": 0.030932044865343695,
+            "rel": -7.535674056979857e-07
+          },
+          "G_LD_broken_eq_GeV": {
+            "R4": 164600.79084303154,
+            "mine": 164533.82341954813,
+            "rel": -0.0004068475196287169
+          },
+          "G_LD_coherent_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "G_bulk_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "G_pre_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "Gamma_total_eq_GeV": {
+            "R4": 164600.82177509973,
+            "mine": 164533.854351593,
+            "rel": -0.00040684744331487277
+          },
+          "H_eq_GeV": {
+            "R4": 0.8751182645859411,
+            "mine": 0.8751168431130896,
+            "rel": -1.6243208593724745e-06
+          },
+          "N_eq_efolds": {
+            "R4": 13.451546967208106,
+            "mine": 13.451547788422895,
+            "rel": 6.104983985011359e-08
+          },
+          "S0_at_Treh_GeV": {
+            "R4": 36987649687.93408,
+            "mine": 36987589498.882034,
+            "rel": -1.627274307969273e-06
+          },
+          "T_c_Z2_GeV": {
+            "R4": 9728507703.109156,
+            "mine": 9728507703.109156,
+            "rel": 0.0
+          },
+          "T_max_GeV": {
+            "R4": 971500800538.0518,
+            "mine": 971558685138.4174,
+            "rel": 5.958265843264421e-05
+          },
+          "T_reh_GeV": {
+            "R4": 613816489.0367672,
+            "mine": 613816026.484668,
+            "rel": -7.535674056979857e-07
+          },
+          "T_unblock_1to2_GeV": {
+            "R4": 116840192.11744247,
+            "mine": 116850500.20633422,
+            "rel": 8.822382696349607e-05
+          },
+          "gamma_H_thermal_at_Treh_GeV": {
+            "R4": 13611204.502112815,
+            "mine": 13611216.441963308,
+            "rel": 8.772074866492119e-07
+          },
+          "gstar_rho_at_Treh": {
+            "R4": 145.8876063995729,
+            "mine": 145.88757218947455,
+            "rel": -2.3449626174176785e-07
+          },
+          "gstar_s_at_Treh": {
+            "R4": 144.43432068661923,
+            "mine": 144.43430280976958,
+            "rel": -1.2377148017606032e-07
+          },
+          "m_H_gauge_only_at_Treh_GeV": {
+            "R4": 165704667.7705951,
+            "mine": 165704543.61607504,
+            "rel": -7.492517968277213e-07
+          },
+          "m_H_thermal_at_Treh_GeV": {
+            "R4": 262654574.2625055,
+            "mine": 262631202.59608093,
+            "rel": -8.898252196898326e-05
+          },
+          "mode": {
+            "R4": "incoherent_fragmented",
+            "equal": true,
+            "mine": "incoherent_fragmented"
+          },
+          "omega_S_at_Treh_GeV": {
+            "R4": 99800754.70651633,
+            "mine": 99800755.00712137,
+            "rel": 3.012051719153419e-09
+          },
+          "on_shell_1to2_blocked_at_Treh": {
+            "R4": true,
+            "equal": true,
+            "mine": true
+          },
+          "rho_R_eq_GeV4": {
+            "R4": 6.813199290774316e+36,
+            "mine": 6.813177156312925e+36,
+            "rel": -3.248761770602293e-06
+          },
+          "rho_S_eq_GeV4": {
+            "R4": 6.81319928854276e+36,
+            "mine": 6.813177155753203e+36,
+            "rel": -3.2485163898865466e-06
+          },
+          "two_mH_over_MS_at_Treh": {
+            "R4": 5.25309148525011,
+            "mine": 5.252624051921619,
+            "rel": -8.898252196887224e-05
+          },
+          "w_S_at_Treh": {
+            "R4": 4.960565587926642e-09,
+            "mine": 4.960210168529026e-09,
+            "rel": -7.164896649713981e-05
+          },
+          "z_reheat": {
+            "R4": 0.325830282457629,
+            "mine": 0.3258305279928947,
+            "rel": 7.535679735770628e-07
+          }
+        },
+        "fixed_point_iterations": 10,
+        "gamma_H_thermal_at_Treh_GeV": 13611216.441963308,
+        "gstar_rho_at_Treh": 145.88757218947455,
+        "gstar_s_at_Treh": 144.43430280976958,
+        "m_H_gauge_only_at_Treh_GeV": 165704543.61607504,
+        "m_H_thermal_at_Treh_GeV": 262631202.59608093,
+        "mode": "incoherent_fragmented",
+        "omega_S_at_Treh_GeV": 99800755.00712137,
+        "on_shell_1to2_blocked_at_Treh": true,
+        "rho_R_eq_GeV4": 6.813177156312925e+36,
+        "rho_S_eq_GeV4": 6.813177155753203e+36,
+        "solved": true,
+        "thermal_higgs_per_T_vs_R4": {
+          "c_H_full": {
+            "R4": 0.4279040706037023,
+            "mine": 0.4278663170464497
+          },
+          "c_H_gauge": {
+            "R4": 0.26995799352120287,
+            "mine": 0.2699579946862369
+          },
+          "gamma_H_over_T": {
+            "R4": 0.02217471303755985,
+            "mine": 0.022174749199552368
+          }
+        },
+        "two_mH_over_MS_at_Treh": 5.252624051921619,
+        "w_S_at_Treh": 4.960210168529026e-09,
+        "z_reheat": 0.3258305279928947
+      },
+      "perturbative_coherent_only": {
+        "G_12_eq_GeV": 0.0,
+        "G_22_eq_GeV": 1.4143892737181099,
+        "G_LD_broken_eq_GeV": 0.0,
+        "G_LD_coherent_eq_GeV": 432786.9195850738,
+        "G_bulk_eq_GeV": 1.611863819582265,
+        "G_pre_eq_GeV": 0.0,
+        "Gamma_total_eq_GeV": 432789.9458381671,
+        "H_eq_GeV": 2033.2191826946207,
+        "N_eq_efolds": 9.576105688833922,
+        "S0_at_Treh_GeV": 4132776155576.1787,
+        "T_c_Z2_GeV": 9728507703.109156,
+        "T_max_GeV": 906340994729.7317,
+        "T_reh_GeV": 28067164898.913292,
+        "T_unblock_1to2_GeV": 121907368.36772907,
+        "comparison_with_R4": {
+          "G_12_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "G_22_eq_GeV": {
+            "R4": 1.4162087746129501,
+            "mine": 1.4143892737181099,
+            "rel": -0.0012847688331386609
+          },
+          "G_LD_broken_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "G_LD_coherent_eq_GeV": {
+            "R4": 433756.8612054741,
+            "mine": 432786.9195850738,
+            "rel": -0.00223614127441063
+          },
+          "G_bulk_eq_GeV": {
+            "R4": 1.6139639163592685,
+            "mine": 1.611863819582265,
+            "rel": -0.001301204293179481
+          },
+          "G_pre_eq_GeV": {
+            "R4": 0.0,
+            "mine": 0.0,
+            "rel": null
+          },
+          "Gamma_total_eq_GeV": {
+            "R4": 433759.8913781651,
+            "mine": 432789.9458381671,
+            "rel": -0.002236134689438951
+          },
+          "H_eq_GeV": {
+            "R4": 2038.4586467441857,
+            "mine": 2033.2191826946207,
+            "rel": -0.002570306764835939
+          },
+          "N_eq_efolds": {
+            "R4": 9.574818902000574,
+            "mine": 9.576105688833922,
+            "rel": 0.00013439281165705808
+          },
+          "S0_at_Treh_GeV": {
+            "R4": 4138094591456.144,
+            "mine": 4132776155576.1787,
+            "rel": -0.0012852378703344103
+          },
+          "T_c_Z2_GeV": {
+            "R4": 9728507703.109156,
+            "mine": 9728507703.109156,
+            "rel": 0.0
+          },
+          "T_max_GeV": {
+            "R4": 906339517843.2084,
+            "mine": 906340994729.7317,
+            "rel": 1.629506927836033e-06
+          },
+          "T_reh_GeV": {
+            "R4": 28103271105.739193,
+            "mine": 28067164898.913292,
+            "rel": -0.0012847688331386609
+          },
+          "T_unblock_1to2_GeV": {
+            "R4": 121905414.85963927,
+            "mine": 121907368.36772907,
+            "rel": 1.602478521611772e-05
+          },
+          "gamma_H_thermal_at_Treh_GeV": {
+            "R4": 585949045.4362203,
+            "mine": 585234132.2253617,
+            "rel": -0.0012200945055321766
+          },
+          "gstar_rho_at_Treh": {
+            "R4": 180.14218449808578,
+            "mine": 180.1413104640145,
+            "rel": -4.851912247638701e-06
+          },
+          "gstar_s_at_Treh": {
+            "R4": 180.0852650907039,
+            "mine": 180.08439002523826,
+            "rel": -4.8591730433811264e-06
+          },
+          "m_H_gauge_only_at_Treh_GeV": {
+            "R4": 7606405313.671226,
+            "mine": 7596595388.878543,
+            "rel": -0.0012896926193310954
+          },
+          "m_H_thermal_at_Treh_GeV": {
+            "R4": 11525765558.05408,
+            "mine": 11510773124.17363,
+            "rel": -0.0013007755367687723
+          },
+          "mode": {
+            "R4": "perturbative_coherent_only",
+            "equal": true,
+            "mine": "perturbative_coherent_only"
+          },
+          "omega_S_at_Treh_GeV": {
+            "R4": 2486404876.0669293,
+            "mine": 2483206676.035279,
+            "rel": -0.0012862748389994572
+          },
+          "on_shell_1to2_blocked_at_Treh": {
+            "R4": true,
+            "equal": true,
+            "mine": true
+          },
+          "rho_R_eq_GeV4": {
+            "R4": 3.696761285617475e+43,
+            "mine": 3.6777820871048345e+43,
+            "rel": -0.005134007052735701
+          },
+          "rho_S_eq_GeV4": {
+            "R4": 3.6967612856170034e+43,
+            "mine": 3.6777820871038416e+43,
+            "rel": -0.005134007052877365
+          },
+          "two_mH_over_MS_at_Treh": {
+            "R4": 230.51531116108157,
+            "mine": 230.2154624834726,
+            "rel": -0.0013007755367686613
+          },
+          "w_S_at_Treh": {
+            "R4": 0.330498129826517,
+            "mine": 0.3304991125183662,
+            "rel": 2.973365839542552e-06
+          },
+          "z_reheat": {
+            "R4": 0.007116609281798389,
+            "mine": 0.007125764241608301,
+            "rel": 0.0012864215875005858
+          }
+        },
+        "fixed_point_iterations": 7,
+        "gamma_H_thermal_at_Treh_GeV": 585234132.2253617,
+        "gstar_rho_at_Treh": 180.1413104640145,
+        "gstar_s_at_Treh": 180.08439002523826,
+        "m_H_gauge_only_at_Treh_GeV": 7596595388.878543,
+        "m_H_thermal_at_Treh_GeV": 11510773124.17363,
+        "mode": "perturbative_coherent_only",
+        "omega_S_at_Treh_GeV": 2483206676.035279,
+        "on_shell_1to2_blocked_at_Treh": true,
+        "rho_R_eq_GeV4": 3.6777820871048345e+43,
+        "rho_S_eq_GeV4": 3.6777820871038416e+43,
+        "solved": true,
+        "thermal_higgs_per_T_vs_R4": {
+          "c_H_full": {
+            "R4": 0.41012185075139923,
+            "mine": 0.4101152776075116
+          },
+          "c_H_gauge": {
+            "R4": 0.27065907328196614,
+            "mine": 0.27065773890018613
+          },
+          "gamma_H_over_T": {
+            "R4": 0.020849852077061554,
+            "mine": 0.020851202261900733
+          }
+        },
+        "two_mH_over_MS_at_Treh": 230.2154624834726,
+        "w_S_at_Treh": 0.3304991125183662,
+        "z_reheat": 0.007125764241608301
+      }
+    },
+    "seed_and_initial_condition_sensitivity": {
+      "T_max_provenance": {
+        "T_at_N0_from_seed_GeV": 507221150633.4979,
+        "T_frag_without_2to2_GeV": 612124525.3593056,
+        "T_max_baseline_GeV": 971558685138.4174,
+        "T_max_without_2to2_GeV": 507283012234.35895,
+        "statement": "T_max of the fragmented history is built by the 2<->2 channel acting on the quartic-phase condensate; without it the maximum is the seed temperature at N = 0, while T_frag barely moves"
+      },
+      "initial_amplitude": [
+        {
+          "N_eq": 12.758400544687904,
+          "T_frag_GeV": 613816023.342634,
+          "T_max_GeV": 607488244661.8403,
+          "s_start_GeV": 3.5500874635568516e+16,
+          "solved": true,
+          "start": "half_MP_over_xi"
+        },
+        {
+          "N_eq": 13.451547788422868,
+          "T_frag_GeV": 613816026.474989,
+          "T_max_GeV": 971558685144.7937,
+          "s_start_GeV": 7.100174927113703e+16,
+          "solved": true,
+          "start": "MP_over_xi"
+        },
+        {
+          "N_eq": 14.144695010311086,
+          "T_frag_GeV": 613816028.0591418,
+          "T_max_GeV": 1565870522943.9653,
+          "s_start_GeV": 1.4200349854227406e+17,
+          "solved": true,
+          "start": "two_MP_over_xi"
+        },
+        {
+          "N_eq": 15.288779758767937,
+          "T_frag_GeV": 613816029.0423172,
+          "T_max_GeV": 3598148391123.5776,
+          "s_start_GeV": 4.458294162561645e+17,
+          "solved": true,
+          "start": "R4_inflation_end_s_end"
+        }
+      ],
+      "seed_independence_rel_diff_1e12_vs_1e18_coherent": 1.1954985255128076e-11,
+      "seeds": [
+        {
+          "T_frag_GeV": 613816026.4337854,
+          "T_max_GeV": 957229784637.3528,
+          "rel_to_baseline": -8.289546826745209e-11,
+          "rho_R0_over_rho_S0": 1e-18,
+          "solved": true
+        },
+        {
+          "T_frag_GeV": 613816026.4148985,
+          "T_max_GeV": 957308446259.3398,
+          "rel_to_baseline": -1.1366518837263584e-10,
+          "rho_R0_over_rho_S0": 1e-15,
+          "solved": true
+        },
+        {
+          "T_frag_GeV": 613816026.474989,
+          "T_max_GeV": 971558685144.7937,
+          "rel_to_baseline": -1.5768497618751098e-11,
+          "rho_R0_over_rho_S0": 1e-12,
+          "solved": true
+        },
+        {
+          "T_frag_GeV": 613816038.4404321,
+          "T_max_GeV": 2852314137571.2197,
+          "rel_to_baseline": 1.9477764512387807e-08,
+          "rho_R0_over_rho_S0": 1e-09,
+          "solved": true
+        },
+        {
+          "T_frag_GeV": 613818172.2410067,
+          "T_max_GeV": 16039738653280.826,
+          "rel_to_baseline": 3.4957646040112422e-06,
+          "rho_R0_over_rho_S0": 1e-06,
+          "solved": true
+        }
+      ]
+    },
+    "stress_grid": {
+      "T_over_MPhi1_max": 3.0807275745002785,
+      "T_over_MPhi1_min": 3.0608069917917176,
+      "count": 24,
+      "rows": [
+        {
+          "G_22_eq_GeV": 0.007714503489417772,
+          "N_eq": 13.454051135464072,
+          "T_frag_GeV": 612346955.8887061,
+          "T_max_GeV": 641372684344.7634,
+          "T_over_MPhi1": 3.0617347794435306,
+          "phase_space": "none",
+          "rate_normalization": 0.25,
+          "rel_to_baseline": -0.0023933402397056103,
+          "solved": true,
+          "stat_factor": 1.0,
+          "statistics": "bose"
+        },
+        {
+          "G_22_eq_GeV": 0.006669089196784795,
+          "N_eq": 13.454153554148053,
+          "T_frag_GeV": 612287003.5494045,
+          "T_max_GeV": 617255120544.8145,
+          "T_over_MPhi1": 3.0614350177470224,
+          "phase_space": "none",
+          "rate_normalization": 0.25,
+          "rel_to_baseline": -0.0024910117515507535,
+          "solved": true,
+          "stat_factor": 0.8645718046022877,
+          "statistics": "maxwell_boltzmann"
+        },
+        {
+          "G_22_eq_GeV": 0.0,
+          "N_eq": 13.454221405258892,
+          "T_frag_GeV": 612247503.3691097,
+          "T_max_GeV": 641373849225.5472,
+          "T_over_MPhi1": 3.061237516845549,
+          "phase_space": "sqrt_one_minus_mH_over_ES_squared",
+          "rate_normalization": 0.25,
+          "rel_to_baseline": -0.0025553635745571013,
+          "solved": true,
+          "stat_factor": 1.0,
+          "statistics": "bose"
+        },
+        {
+          "G_22_eq_GeV": 0.0,
+          "N_eq": 13.454286676493066,
+          "T_frag_GeV": 612209271.8321309,
+          "T_max_GeV": 617255532306.4033,
+          "T_over_MPhi1": 3.0610463591606547,
+          "phase_space": "sqrt_one_minus_mH_over_ES_squared",
+          "rate_normalization": 0.25,
+          "rel_to_baseline": -0.002617648583956078,
+          "solved": true,
+          "stat_factor": 0.864571878420714,
+          "statistics": "maxwell_boltzmann"
+        },
+        {
+          "G_22_eq_GeV": 0.0,
+          "N_eq": 13.454320487860898,
+          "T_frag_GeV": 612189656.5406052,
+          "T_max_GeV": 641372572485.8425,
+          "T_over_MPhi1": 3.060948282703026,
+          "phase_space": "one_minus_4mH2_over_s",
+          "rate_normalization": 0.25,
+          "rel_to_baseline": -0.002649604887928869,
+          "solved": true,
+          "stat_factor": 1.0,
+          "statistics": "bose"
+        },
+        {
+          "G_22_eq_GeV": 0.0,
+          "N_eq": 13.454368696102616,
+          "T_frag_GeV": 612161398.3583435,
+          "T_max_GeV": 617254267452.2357,
+          "T_over_MPhi1": 3.0608069917917176,
+          "phase_space": "one_minus_4mH2_over_s",
+          "rate_normalization": 0.25,
+          "rel_to_baseline": -0.0026956417801611288,
+          "solved": true,
+          "stat_factor": 0.8645719238890879,
+          "statistics": "maxwell_boltzmann"
+        },
+        {
+          "G_22_eq_GeV": 0.015440573085578667,
+          "N_eq": 13.453267817790744,
+          "T_frag_GeV": 612805991.9281187,
+          "T_max_GeV": 783009523292.073,
+          "T_over_MPhi1": 3.0640299596405933,
+          "phase_space": "none",
+          "rate_normalization": 0.5,
+          "rel_to_baseline": -0.0016455004642577098,
+          "solved": true,
+          "stat_factor": 1.0,
+          "statistics": "bose"
+        },
+        {
+          "G_22_eq_GeV": 0.013346703210374726,
+          "N_eq": 13.453485079464567,
+          "T_frag_GeV": 612678597.3640218,
+          "T_max_GeV": 749557151045.9868,
+          "T_over_MPhi1": 3.063392986820109,
+          "phase_space": "none",
+          "rate_normalization": 0.5,
+          "rel_to_baseline": -0.0018530456546732577,
+          "solved": true,
+          "stat_factor": 0.8645714328731555,
+          "statistics": "maxwell_boltzmann"
+        },
+        {
+          "G_22_eq_GeV": 0.0,
+          "N_eq": 13.453828003445338,
+          "T_frag_GeV": 612478278.0681229,
+          "T_max_GeV": 783023824276.5404,
+          "T_over_MPhi1": 3.0623913903406144,
+          "phase_space": "sqrt_one_minus_mH_over_ES_squared",
+          "rate_normalization": 0.5,
+          "rel_to_baseline": -0.002179396364422881,
+          "solved": true,
+          "stat_factor": 1.0,
+          "statistics": "bose"
+        },
+        {
+          "G_22_eq_GeV": 0.0,
+          "N_eq": 13.453920539415686,
+          "T_frag_GeV": 612423938.4661973,
+          "T_max_GeV": 749566646317.0558,
+          "T_over_MPhi1": 3.0621196923309864,
+          "phase_space": "sqrt_one_minus_mH_over_ES_squared",
+          "rate_normalization": 0.5,
+          "rel_to_baseline": -0.002267923870354571,
+          "solved": true,
+          "stat_factor": 0.8645716745851318,
+          "statistics": "maxwell_boltzmann"
+        },
+        {
+          "G_22_eq_GeV": 0.0,
+          "N_eq": 13.45404758421733,
+          "T_frag_GeV": 612349934.2695618,
+          "T_max_GeV": 783023463395.0806,
+          "T_over_MPhi1": 3.0617496713478087,
+          "phase_space": "one_minus_4mH2_over_s",
+          "rate_normalization": 0.5,
+          "rel_to_baseline": -0.0023884880026716626,
+          "solved": true,
+          "stat_factor": 1.0,
+          "statistics": "bose"
+        },
+        {
+          "G_22_eq_GeV": 0.0,
+          "N_eq": 13.454109909502744,
+          "T_frag_GeV": 612313278.7383559,
+          "T_max_GeV": 749566008136.59,
+          "T_over_MPhi1": 3.061566393691779,
+          "phase_space": "one_minus_4mH2_over_s",
+          "rate_normalization": 0.5,
+          "rel_to_baseline": -0.0024482054581050905,
+          "solved": true,
+          "stat_factor": 0.8645717796519933,
+          "statistics": "maxwell_boltzmann"
+        },
+        {
+          "G_22_eq_GeV": 0.030932044864855943,
+          "N_eq": 13.451547788422868,
+          "T_frag_GeV": 613816026.474989,
+          "T_max_GeV": 971558685144.7937,
+          "T_over_MPhi1": 3.0690801323749453,
+          "phase_space": "none",
+          "rate_normalization": 1.0,
+          "rel_to_baseline": -1.5768497618751098e-11,
+          "solved": true,
+          "stat_factor": 1.0,
+          "statistics": "bose"
+        },
+        {
+          "G_22_eq_GeV": 0.026730514594778817,
+          "N_eq": 13.452032956562718,
+          "T_frag_GeV": 613530893.7301618,
+          "T_max_GeV": 927765587342.2274,
+          "T_over_MPhi1": 3.067654468650809,
+          "phase_space": "none",
+          "rate_normalization": 1.0,
+          "rel_to_baseline": -0.0004645247797441243,
+          "solved": true,
+          "stat_factor": 0.864570624680062,
+          "statistics": "maxwell_boltzmann"
+        },
+        {
+          "G_22_eq_GeV": 0.0,
+          "N_eq": 13.453389129767807,
+          "T_frag_GeV": 612736808.5341522,
+          "T_max_GeV": 971638477468.0397,
+          "T_over_MPhi1": 3.0636840426707606,
+          "phase_space": "sqrt_one_minus_mH_over_ES_squared",
+          "rate_normalization": 1.0,
+          "rel_to_baseline": -0.0017582107731799468,
+          "solved": true,
+          "stat_factor": 1.0,
+          "statistics": "bose"
+        },
+        {
+          "G_22_eq_GeV": 0.0,
+          "N_eq": 13.45347299781502,
+          "T_frag_GeV": 612687240.8387629,
+          "T_max_GeV": 927822972076.0764,
+          "T_over_MPhi1": 3.0634362041938146,
+          "phase_space": "sqrt_one_minus_mH_over_ES_squared",
+          "rate_normalization": 1.0,
+          "rel_to_baseline": -0.0018389641149804126,
+          "solved": true,
+          "stat_factor": 0.8645714246709548,
+          "statistics": "maxwell_boltzmann"
+        },
+        {
+          "G_22_eq_GeV": 0.0,
+          "N_eq": 13.453739605009984,
+          "T_frag_GeV": 612531746.4913036,
+          "T_max_GeV": 971637555871.6322,
+          "T_over_MPhi1": 3.062658732456518,
+          "phase_space": "one_minus_4mH2_over_s",
+          "rate_normalization": 1.0,
+          "rel_to_baseline": -0.002092288141643306,
+          "solved": true,
+          "stat_factor": 1.0,
+          "statistics": "bose"
+        },
+        {
+          "G_22_eq_GeV": 0.0,
+          "N_eq": 13.453803557357373,
+          "T_frag_GeV": 612493870.2199216,
+          "T_max_GeV": 927822913721.0988,
+          "T_over_MPhi1": 3.062469351099608,
+          "phase_space": "one_minus_4mH2_over_s",
+          "rate_normalization": 1.0,
+          "rel_to_baseline": -0.0021539943691571972,
+          "solved": true,
+          "stat_factor": 0.8645716081981124,
+          "statistics": "maxwell_boltzmann"
+        },
+        {
+          "G_22_eq_GeV": 0.06209886965518931,
+          "N_eq": 13.44759356180366,
+          "T_frag_GeV": 616145514.9000556,
+          "T_max_GeV": 1214706150010.5503,
+          "T_over_MPhi1": 3.0807275745002785,
+          "phase_space": "none",
+          "rate_normalization": 2.0,
+          "rel_to_baseline": 0.0037950922016953825,
+          "solved": true,
+          "stat_factor": 1.0,
+          "statistics": "bose"
+        },
+        {
+          "G_22_eq_GeV": 0.053630681339381585,
+          "N_eq": 13.448723024692056,
+          "T_frag_GeV": 615479172.291448,
+          "T_max_GeV": 1158611814722.0688,
+          "T_over_MPhi1": 3.07739586145724,
+          "phase_space": "none",
+          "rate_normalization": 2.0,
+          "rel_to_baseline": 0.0027095183817613666,
+          "solved": true,
+          "stat_factor": 0.8645687816708404,
+          "statistics": "maxwell_boltzmann"
+        },
+        {
+          "G_22_eq_GeV": 0.0,
+          "N_eq": 13.453098232832673,
+          "T_frag_GeV": 612910685.564069,
+          "T_max_GeV": 1215041751471.8184,
+          "T_over_MPhi1": 3.064553427820345,
+          "phase_space": "sqrt_one_minus_mH_over_ES_squared",
+          "rate_normalization": 2.0,
+          "rel_to_baseline": -0.0014749385508616708,
+          "solved": true,
+          "stat_factor": 1.0,
+          "statistics": "bose"
+        },
+        {
+          "G_22_eq_GeV": 0.0,
+          "N_eq": 13.453148248841721,
+          "T_frag_GeV": 612880433.5192168,
+          "T_max_GeV": 1158865912145.4568,
+          "T_over_MPhi1": 3.064402167596084,
+          "phase_space": "sqrt_one_minus_mH_over_ES_squared",
+          "rate_normalization": 2.0,
+          "rel_to_baseline": -0.0015242237495970423,
+          "solved": true,
+          "stat_factor": 0.864571241373779,
+          "statistics": "maxwell_boltzmann"
+        },
+        {
+          "G_22_eq_GeV": 0.0,
+          "N_eq": 13.453466389249321,
+          "T_frag_GeV": 612695058.8876625,
+          "T_max_GeV": 1215026922493.9285,
+          "T_over_MPhi1": 3.063475294438313,
+          "phase_space": "one_minus_4mH2_over_s",
+          "rate_normalization": 2.0,
+          "rel_to_baseline": -0.0018262273199761703,
+          "solved": true,
+          "stat_factor": 1.0,
+          "statistics": "bose"
+        },
+        {
+          "G_22_eq_GeV": 0.0,
+          "N_eq": 13.453518573967292,
+          "T_frag_GeV": 612663590.8582222,
+          "T_max_GeV": 1158855544626.8926,
+          "T_over_MPhi1": 3.063317954291111,
+          "phase_space": "one_minus_4mH2_over_s",
+          "rate_normalization": 2.0,
+          "rel_to_baseline": -0.0018774935432132045,
+          "solved": true,
+          "stat_factor": 0.8645714471137279,
+          "statistics": "maxwell_boltzmann"
+        }
+      ]
+    },
+    "switch_hypothesis": {
+      "N_eq_solver": 13.451547788422895,
+      "N_switch_quartic_redshift_estimate": 13.473044886335645,
+      "T_analytic_half_V_bar_GeV": 600223000.1416583,
+      "T_frag_over_T_analytic_half_V_bar": 1.022646626903337,
+      "T_frag_spread_over_normalisations_rel": 0.006203278998646589,
+      "T_frag_vs_2to2_normalisation": {
+        "0.25": 612346955.8887061,
+        "0.5": 612805991.9281187,
+        "1.0": 613816026.474989,
+        "2.0": 616145514.9000556
+      },
+      "V_bar_at_T_frag_GeV4": 1.2400674960299543e+37,
+      "V_bar_vacuum_MS4_over_16lambdaS_GeV4": 1.2500000000000002e+37,
+      "conclusion": "T_frag is fixed by the broken-phase switch: equality occurs within a fraction of an e-fold of rho_S falling to V_bar = (m0^2 - m_T^2)^2/(4 lambda_S) ~ M_S^4/(16 lambda_S), where the broken-phase Landau damping (Gamma/H ~ 2e5) dumps the singlet energy into the bath; the 2<->2 normalisation moves T_frag only through the small pre-switch radiation",
+      "no_switch_counterfactual": {
+        "N_eq": 16.595911892139906,
+        "T_eq_GeV": 28473843.294110853,
+        "T_over_MPhi1": 0.14236921647055426,
+        "solved": true
+      },
+      "rho_S_eq_over_V_bar_at_T_frag": 0.5494198644481387,
+      "switch_point": {
+        "N": 13.451543095453324,
+        "T_GeV": 394945398.5878609,
+        "V_bar_GeV4": 1.2458831620131415e+37,
+        "rho_R_GeV4": 1.1677369457591391e+36,
+        "rho_S_GeV4": 1.2458831620207502e+37
+      },
+      "switch_width_sensitivity": [
+        {
+          "T_frag_GeV": 604859487.7335373,
+          "rel_to_baseline": -0.014591568751348705,
+          "switch_width": 0.01
+        },
+        {
+          "T_frag_GeV": 608255690.0608985,
+          "rel_to_baseline": -0.009058636763874639,
+          "switch_width": 0.025
+        },
+        {
+          "T_frag_GeV": 613816026.474989,
+          "rel_to_baseline": -1.5768497618751098e-11,
+          "switch_width": 0.05
+        },
+        {
+          "T_frag_GeV": 624520861.8034866,
+          "rel_to_baseline": 0.017439810720038196,
+          "switch_width": 0.1
+        },
+        {
+          "T_frag_GeV": 644337004.7305106,
+          "rel_to_baseline": 0.04972333228351267,
+          "switch_width": 0.2
+        }
+      ]
+    },
+    "walls": {
+      "C_ann_5_sensitivity": {
+        "A_area": 0.8,
+        "C_ann": 5.0,
+        "Delta_V_at_ann_GeV4": 3.3331012497063298e+28,
+        "Delta_V_vacuum_GeV4": 3.333333330833333e+28,
+        "Delta_V_vacuum_leading_GeV4": 3.3333333308333333e+28,
+        "T_ann_GeV": 66543108.47029728,
+        "T_ann_over_T_dom": 322.8862589769145,
+        "T_dom_GeV": 206088.3875366617,
+        "g_at_ann": 107.75,
+        "g_at_dom": 107.75,
+        "g_mode": "convention",
+        "histories": {
+          "coherent": {
+            "T_form_GeV": 9728507703.109156,
+            "T_form_over_T_ann": 146.19857603213188,
+            "forms_before_annihilation": true
+          },
+          "fragmented": {
+            "T_form_GeV": 394945398.5878609,
+            "T_form_over_T_ann": 5.935181082863779,
+            "forms_before_annihilation": true
+          }
+        },
+        "minima_at_ann_GeV": [
+          -99997660709.49817,
+          99997660609.49815
+        ],
+        "sigma_at_ann_GeV3": 6.666198809511244e+29,
+        "sigma_vacuum_GeV3": 6.666666661666667e+29
+      },
+      "R4": {
+        "Delta_V": 3.333333330833334e+28,
+        "T_ann": 105213936.36084346,
+        "T_ann_over_T_dom": 510.5282137360924,
+        "T_c_unbiased": 9728507703.109156,
+        "T_dom": 206088.3875366617,
+        "tension_at_ann_GeV3": 6.665497050828479e+29
+      },
+      "T_c_Z2_GeV": 9728507703.109156,
+      "constants": {
+        "A": 0.8,
+        "C_ann": 2.0,
+        "M_P_GeV": 2.43536e+18,
+        "g_wall_convention": 107.75
+      },
+      "convention": {
+        "A_area": 0.8,
+        "C_ann": 2.0,
+        "Delta_V_at_ann_GeV4": 3.3327531376329835e+28,
+        "Delta_V_vacuum_GeV4": 3.333333330833333e+28,
+        "Delta_V_vacuum_leading_GeV4": 3.3333333308333333e+28,
+        "T_ann_GeV": 105213936.36084345,
+        "T_ann_over_T_dom": 510.5282137360923,
+        "T_dom_GeV": 206088.3875366617,
+        "g_at_ann": 107.75,
+        "g_at_dom": 107.75,
+        "g_mode": "convention",
+        "histories": {
+          "coherent": {
+            "T_form_GeV": 9728507703.109156,
+            "T_form_over_T_ann": 92.46405979664239,
+            "forms_before_annihilation": true
+          },
+          "fragmented": {
+            "T_form_GeV": 394945398.5878609,
+            "T_form_over_T_ann": 3.753736550957942,
+            "forms_before_annihilation": true
+          }
+        },
+        "minima_at_ann_GeV": [
+          -99994151628.77545,
+          99994151528.77539
+        ],
+        "sigma_at_ann_GeV3": 6.665497050828479e+29,
+        "sigma_vacuum_GeV3": 6.666666661666667e+29
+      },
+      "formulae": {
+        "annihilation": "t_ann = C_ann A sigma / Delta V with H = 1/(2t): Delta V = 2 C_ann A sigma H(T_ann) (Saikawa arXiv:1703.02576)",
+        "bias": "Delta V = |V(S_+) - V(S_-)| at the two minima (leading order mu_3 v^3/3 + 2 t_T v)",
+        "domination": "rho_wall = A sigma / t = 2 A sigma H equals 3 M_P^2 H^2: H_dom = 2 A sigma_0 / (3 M_P^2)",
+        "potential": "V(S,T) = (m_T^2 - m0^2) S^2/2 + mu_3 S^3/6 + lambda_S S^4/4 + t_T S, m_T^2 = (lambda_S/4 + lambda_HS/6) T^2, t_T = (mu_3 + 4 mu_HS) T^2/24",
+        "temperature": "H = sqrt(pi^2 g/90) T^2 / M_P",
+        "tension": "sigma = (2 sqrt 2/3) sqrt(lambda_S) v_T^3, v_T^2 = (m0^2 - m_T^2)/lambda_S"
+      },
+      "histories": {
+        "coherent": {
+          "T_ann_over_T_dom_convention": 510.5282137360923,
+          "T_ann_over_T_dom_physical_gstar": 491.8560180550043,
+          "T_form_GeV": 9728507703.109156,
+          "condensate_decayed_before_T_c": {
+            "N": 10.810187813423006,
+            "T_GeV": 9728445548.387178,
+            "ln_rho_S_over_rho_R": -16.493780382694673
+          },
+          "formation": "thermal at T_c (post-equality bath restores Z2)",
+          "forms_before_annihilation": true,
+          "note": "thermal formation at T_c presumes the singlet is a thermal field there, not a homogeneous condensate (which would fall into one vacuum and make no walls); the solver gives rho_S/rho_R = exp(ln_rho_S_over_rho_R) at T_c (about exp(-16.5)) and below exp(-60) by T = 8.2e9 GeV, while V_bar(T) is still far below the bath energy, so the residual condensate cannot select one vacuum",
+          "radiation_era_check_down_to_T_ann": {
+            "N": 10.984139792554691,
+            "T_GeV": 8175175324.381534,
+            "ln_rho_S_over_rho_R": -60.2835827682382
+          }
+        },
+        "fragmented": {
+          "T_ann_over_T_dom_convention": 510.5282137360923,
+          "T_ann_over_T_dom_physical_gstar": 491.8560180550043,
+          "T_form_GeV": 394945398.5878609,
+          "formation": "non-thermal at the broken-phase switch rho_S = V_bar (bath never restores Z2 after equality)",
+          "forms_before_annihilation": true,
+          "radiation_era_check_down_to_T_ann": {
+            "N": 13.451821038816496,
+            "T_GeV": 729755396.9360056,
+            "ln_rho_S_over_rho_R": -60.70664261761649
+          }
+        }
+      },
+      "physical_gstar": {
+        "A_area": 0.8,
+        "C_ann": 2.0,
+        "Delta_V_at_ann_GeV4": 3.3327948006830707e+28,
+        "Delta_V_vacuum_GeV4": 3.333333330833333e+28,
+        "Delta_V_vacuum_leading_GeV4": 3.3333333308333333e+28,
+        "T_ann_GeV": 101365813.661159,
+        "T_ann_over_T_dom": 491.8560180550043,
+        "T_dom_GeV": 206088.38753666167,
+        "g_at_ann": 125.06743004939663,
+        "g_at_dom": 107.75000000000001,
+        "g_mode": "physical",
+        "histories": {
+          "coherent": {
+            "T_form_GeV": 9728507703.109156,
+            "T_form_over_T_ann": 95.97424764555402,
+            "forms_before_annihilation": true
+          },
+          "fragmented": {
+            "T_form_GeV": 394945398.5878609,
+            "T_form_over_T_ann": 3.896238626447239,
+            "forms_before_annihilation": true
+          }
+        },
+        "minima_at_ann_GeV": [
+          -99994571618.53069,
+          99994571518.53064
+        ],
+        "sigma_at_ann_GeV3": 6.66558103930747e+29,
+        "sigma_vacuum_GeV3": 6.666666661666667e+29
+      },
+      "rel_err_T_ann_vs_R4": -1.1102230246251565e-16,
+      "rel_err_T_dom_vs_R4": 0.0
+    }
+  },
+  "measurements": {
+    "C_reheat_max_rel_err_T": 0.0012847688331386609,
+    "C_reheat_min_T_over_MPhi1": 3.06908013242334,
+    "C_stress_min_T_frag_over_MPhi1": 3.0608069917917176,
+    "C_walls_formation_precedes_annihilation": true,
+    "C_walls_min_Tann_over_Tdom": 491.8560180550043,
+    "C_walls_rel_err_Tann_over_Tdom": 2.220446049250313e-16,
+    "I_regimes_solved": 9,
+    "I_stress_variants_solved": 24
+  },
+  "producer": "reheat_audit.py",
+  "schema": 1
+}
