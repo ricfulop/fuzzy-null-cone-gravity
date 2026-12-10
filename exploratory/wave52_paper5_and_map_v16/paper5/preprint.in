@@ -1,0 +1,327 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,graphicx}
+\usepackage[margin=0.94in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\gev}{\,\mathrm{GeV}}
+\newcommand{\Cinf}{C^\infty}
+\newcommand{\sci}[1]{\expandafter\scisplit#1\relax}
+\def\scisplit#1e#2\relax{#1\times10^{#2}}
+\newcommand{\archive}[2]{\href{https://github.com/ricfulop/fuzzy-null-cone-gravity/blob/@@base@@/exploratory/#1/report.md}{#2}}
+\title{\bfseries A Shared Benchmark for Chiral Matter,\\
+Projected Horizons, and Gravitational Scattering}
+\author{Ric Fulop\\Center for Bits and Atoms, Massachusetts Institute of Technology}
+\date{Paper V preprint \enspace$\cdot$\enspace 10 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We assemble reproducible results for a common pure-Dirac matter benchmark, C1a-N1,
+and its associated gravitational tests. The finite chiral model implements lepton
+triality and baryon-minus-lepton number. Independent calculations support projected
+compact rotation convergence, a cavity Page-curve ablation, exact coupled
+Kawai--Lewellen--Tye residue checks, and sampled five-point identities.
+Two implementations reproduce gauge unification and sampled scalar stability on
+the registered input grid. The corrected off-shell kinetic calculation gives
+$\sin\delta=@@phase@@$ and a three-generation thermal radiation envelope
+$\Delta N_{\rm eff}=@@neff@@$. Covariant perturbations give
+$n_s=@@ns@@$ and $r=@@r@@$ on the prescribed trajectory.
+A smooth eikonal kernel retains its scoped numerical checks. Its one-loop
+remainder and infrared time delay raise separate obstructions.
+We specify the operational domains of the numerical and formal certificates,
+including the finite Lorentz shell, the Page basis convention, and the
+threshold sensitivity of the species classification.
+\end{abstract}
+
+\section{Benchmark and evidentiary standard}
+
+The campaign studies whether several limited constructions can use the same
+particle content and scales. Its six tests probe finite chiral selection,
+projected horizon dynamics, on-shell scattering and positivity, an
+impact-parameter phase, desert evolution, and early cosmology. We report
+cross-family replay through PR~\#101. Horizon R3 and its audit are PRs~\#96
+and~\#98. The matter construction and its audit are PRs~\#100 and~\#101.
+The archived card fixes the matter inputs and identifies the horizon packets.
+Some probes use inherited calibrations with the same species weight.
+The Paper I and Paper II nonlinear regulators are independent of each other
+and of the running RG scale. The cavity level $k(A)$ is a representation label.
+
+We treat a passed gate as a statement about its registered inputs. For numerical
+results we compare primary and independent calculations and, when available,
+their joint substitution into the frozen decision rule. We use discrepancies
+under varied normalization, basis, and solver conventions to delimit the claim.
+
+\section{Finite chiral selection}
+
+Three generations with right-handed neutrinos give the 48-Weyl model. In the
+finite Fock and gauged-slab constructions, the interaction preserves
+$\mathbb Z_3^{\rm lep}\times U(1)_{B-L}$. Lepton triality excludes the
+$\Delta L=1$ charge of the tested dimension-six proton operators. In the model
+with exact lepton triality it also excludes a Majorana mass. The dodecic
+interaction carries a multiple of three units of lepton number. A confining
+electric term penalizes states that leave the finite-slab constraint sector.
+The \archive{wave43_audit_x_inv1_instanton_safe_smg}{independent INV-1 audit}
+retains the tested charge statements and bounds the full-space gap by
+$1-|\kappa|$ under its coupling assumptions. Figure~\ref{fig:mirror} illustrates
+the archived mirror and Ward diagnostics.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{figures/mirror-gap-and-ward.pdf}
+\caption{Independent finite mirror-sector and Ward diagnostics from X-INV1. The stated
+coupling range and full-space bound govern the inference from the finite model.}
+\label{fig:mirror}
+\end{figure}
+
+\section{Projected horizon and compact Lorentz tests}
+
+Principal-series representations supply the ambient boost operators. A
+finite-area compression separates interior matrix elements from the top shell.
+The area-scaled compact comparison uses the adapted weight-space chart.
+The commutator falls as $O(A^{-2})$ on the registered projected doublets.
+The ordinary Clebsch--Gordan chart retains a first-order correction.
+The persistent axial boost leakage limits an extension to a full Lorentz
+intertwiner.
+
+The shared weight is $W=@@species@@$. The inherited smooth-kernel calibration
+uses $\Lambda_{\rm sp}=\sci{@@prior_mass@@}\gev$ and gives
+$A_{\min}=\sci{@@prior_area@@}\ell_P^2$. The canonical R3 scale is
+$\sci{@@canon_mass@@}\gev$ and gives $\sci{@@canon_area@@}\ell_P^2$.
+The areas follow the inverse-square scaling $A_{\min}\propto
+\Lambda_{\rm sp}^{-2}$ in the shared convention. The checked high-area rungs
+lie above both minima.
+
+The Page calculation uses the finite cavity emission protocol with a
+Type $\mathrm{II}_1$ clock comparison. For a radiation density matrix
+$\rho_R(j)$ at step $j$, the ablation statistic is
+\begin{equation}
+D=\max_j\left|S(\rho_R^{\rm full}(j))-S(\rho_R^{\rm abl}(j))\right|,
+\qquad S(\rho)=-\operatorname{tr}\rho\log\rho .
+\label{eq:page}
+\end{equation}
+The ablation keeps the initial seed, scrambler and emission map fixed and
+removes cell--boundary couplings. At the area-scaled $W=@@species@@$ rung the
+LAPACK protocol gives $D=@@page_signal@@$ nats. The independent comparison
+retains a nonzero magnitude across its basis rotations, with basis-dependent
+signed differences. Figure~\ref{fig:cavity} shows both the compact and Page
+tests. Page's information calculation motivates the entropy diagnostic
+\cite{page1993}. The finite evolution and emissions are specified by the
+\archive{wave51_horizon_page_5pt_r3}{R3 benchmark}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{figures/cavity_page.pdf}
+\caption{Projected rotation and Page-ablation sensitivity from X-Horizon R3.
+The Page statistic in Eq.~\eqref{eq:page} precedes any inference about a signed
+response or physical evaporation.}
+\label{fig:cavity}
+\end{figure}
+
+\section{Residues, five-point tests, and the eikonal phase}
+
+The type II tree calculation uses the KLT bilinear \cite{klt1986} with
+open-string disk functions in the hypergeometric basis of
+Ref.~\cite{mafra2013}. At four points the independent Grassmann projection
+and weighted Jacobi integrals reconstruct @@blocks@@ exact registered
+partial-wave residue blocks. The first massive $J=3$ coupled KLT
+determinant is $@@klt@@$. The elastic crossing phase is required in the mixed
+graviton--photon channels. For the sampled smeared discontinuity, positive
+Friedrichs weights multiply the fixed-tension residues. This checks positivity
+in the specified basis and channels.
+
+At five points the
+\archive{wave51_audit_x_horizon_page_5pt_r3}{independent audit}
+evaluates four external-state sectors at rational split-signature points.
+Both diffeomorphism and electromagnetic Ward insertions vanish at these
+points. The ordered soft expansion tests the leading and subleading graviton
+terms \cite{cachazo2014}, the neutral-hard-leg photon pole, collinear residues,
+and consecutive double soft limits. The largest sampled production Regge
+slope is $@@regge@@<2$. This value pertains to the production contour and
+daughter expansion. Direct finite-energy secants vary with the contour
+and width (Fig.~\ref{fig:regge}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{figures/regge_prescriptions.pdf}
+\caption{Production Regge slopes and direct disk expansion error from the
+independent audit. Distinct widths and tension prescriptions probe distinct
+numerical regimes.}
+\label{fig:regge}
+\end{figure}
+
+At four points, smooth spectral weights regularize the hard threshold.
+The model eikonal phase adds infrared Shapiro and post-Minkowskian terms to
+the $\Cinf$ input. The \archive{wave50_audit_x_cinf_eikonal_3pm}{independent
+eikonal audit} recovers the kernel and boundary behavior on the registered
+grid. In a scalar channel $|e^{2i\delta}|=e^{-2\operatorname{Im}\delta}$,
+so the sign of the imaginary remainder matters to any contraction statement.
+Figure~\ref{fig:ir} records the regulator sensitivity.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.91\linewidth]{figures/fig2_regulator_dependence.pdf}
+\caption{Sensitivity of the delay minimum to the universal Shapiro term and
+the infrared prescription in X-CINF.}
+\label{fig:ir}
+\end{figure}
+
+\section{Desert evolution and coupled EFT}
+
+The threshold spectrum includes the singlet, the existing vectorlike pairs,
+the PQ sector, and two heavy doublets. Their benchmark masses are summarized
+in Table~\ref{tab:mass}. The two-loop flow uses gauge, Yukawa and quartic tensor
+contractions and includes relevant couplings \cite{luo2003}.
+Threshold-dependent running and a two-parameter shoot match three inverse
+gauge couplings at $M_U=\sci{@@unification@@}\gev$.
+The \archive{wave51_audit_x_unified_desert_cosmo_r5}{independent R5 audit}
+restricts the numerical angular bound to each sampled scale. The use
+of the complex-doublet Gram inequality controls scalar orientations at a knot.
+Both implementations pass @@box3@@ and @@box2@@ points on the split-mass
+grids and @@degenerate@@ on the degenerate control, as in Fig.~\ref{fig:desert}.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected central masses on the canonical card.}
+\vspace{5pt}
+\label{tab:mass}
+\begin{tabular}{lc}
+\toprule
+Field & Mass (GeV)\\
+\midrule
+$S$ & $\sci{@@mass_s@@}$\\
+$\Phi_1$ & $\sci{@@phi1@@}$\\
+$D$ & $\sci{@@mass_d@@}$\\
+$\Phi_2$ & $\sci{@@phi2@@}$\\
+$Q$ & $\sci{@@mass_q@@}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{figures/spark_coupled_grid.pdf}
+\caption{Independent split and degenerate trajectories. Points summarize the
+sampled input offsets and the minimum Higgs quartic at the registered knots.}
+\label{fig:desert}
+\end{figure}
+
+Both $2\times3$ vectorlike Yukawa textures have rank two. The width
+matrices are positive and $n_{\rm stable}=0$ on the checked alignments.
+The largest archived grid lifetime is $\sci{@@vl_max_tau@@}\,$s.
+Leading-log charm mixing under the stated alignment gives
+$\sci{@@charm@@}$ of the tested limit. The audit's extended
+366-coordinate calculation gives $\Delta M_U/M_U=\sci{@@shift@@}$ centrally.
+
+The joint F123 substitution rematches thresholds, evaluates the
+chirality-projected seven-channel EFT shifts and resubmits both
+normalizations to AMD-01. It returns @@amd@@ admitted payloads and
+@@controls@@ expected rejection controls. The matched coefficients are
+on-shell quantities with explicit chirality and normalization conventions.
+
+\section{Reheating, off-shell leptogenesis and the pivot}
+
+The biased singlet potential admits coherent and fragmented reheating
+histories in the prescribed two-fluid model. The primary lowest equality
+temperature, $\sci{@@reheat@@}\gev$, exceeds $M_{\Phi_1}$. The single-frequency
+kinematic closure eliminates both on-shell channels at equality in the tested
+histories. Landau damping supplies the remaining modeled transfer rate.
+The physical-bath biased wall ratio is $T_{\rm ann}/T_{\rm dom}=@@wall@@$.
+
+The off-shell calculation removes the real intermediate state from the
+timelike contribution and includes the two crossed propagators. In the
+massless Maxwell--Boltzmann limit the forward CP-summed timelike reaction
+density is
+\begin{equation}
+\gamma_s=\frac{18|y_u y_\nu|^2}{\pi^5 M^4}T^8.
+\label{eq:contact}
+\end{equation}
+The CP counting in Eq.~\eqref{eq:contact} fixes the susceptibility factors
+of the kinetic equation. The contact replay gives $\sin\delta=@@contact@@$.
+With off-shell kernels and fresh matched thresholds, the common F123 phase
+is $\sin\delta=@@phase@@$. The three-generation FD envelope is
+$\Delta N_{\rm eff}=@@neff@@$ at $T_{\rm dec}=\sci{@@dec@@}\gev$.
+The explicit coupling selects a flavour, for which the audit's thermal
+estimate is @@neff_one@@. Figure~\ref{fig:collision} illustrates the
+sensitivity to the collision prescription.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{figures/collision_kernels.pdf}
+\caption{Collision and rate normalization tests from X-R5. The legacy
+factor applied to the CP-summed rate makes the inferred phase unphysical.}
+\label{fig:collision}
+\end{figure}
+
+The independent inflation calculation parallel-transports an orthonormal
+frame and includes the field-space curvature in the covariant mass matrix.
+It evolves the two scalar modes and the tensor mode from adiabatic initial
+conditions at the prescribed pivot. The resulting
+$(n_s,r)=( @@ns@@, @@r@@ )$ is a benchmark prediction for that history.
+The post-inflationary PQ assignment on the existing coloured sector gives
+$m_a=@@ax@@\,\mu\mathrm{eV}$ with $\Omega_a h^2=@@axomega@@$.
+Joint CMB constraints, an incompatible mass--coupling identification for the
+dark-matter axion, or a confirmed lepton-number-violating process test
+different parts of the benchmark.
+
+\section{Honest Scope \& Open Obstructions}
+
+\paragraph{Vacuum energy.}
+The radiative contributions overshoot the observed density. The card's
+supertrace is $\mathrm{Str}(M^0)=@@str@@$. W49-MOONSHOT's
+W1 unimodular test fails the tensor match and leaks a symmetry-breaking
+vacuum shift. W2's non-local CKN model fails observed-history gates.
+W4 retains a graviton-loop overshoot, an eternal-inflation problem, and
+dependence on an unmeasurably small horizon parameter despite suppressing
+selected matter terms.
+
+\paragraph{Finite Lorentz shell.}
+Theorem A imposes a nonvanishing top-shell commutator defect. The archived
+high-area edge norm reaches @@edge@@. Projected compact convergence permits
+persistent boost leakage and finite exchange defects. A nonperturbative
+continuum construction with dynamical chiral matter remains open.
+
+\paragraph{One-loop box, Shapiro and A13.}
+In W50-XCINF the resolved box remainder survives subtraction of the leading
+iteration. A3--A5 flag the remaining negative-delay witnesses, failure of
+the inserted real 2PM term to reproduce the loop remainder, and
+non-neutral absorption. A7 traces the positive sampled minimum to the
+IR-sensitive universal Shapiro term. A13 gives the unresummed root
+$@@a13_mp@@\,M_P$ at $\alpha=@@a13_alpha@@$. In the inherited
+$W=@@species@@$ eikonal calibration, the phase measure at that root's
+collision energy is $2|\delta|\simeq@@a13_phase@@$. The perturbative
+classification depends on the chosen phase threshold and the scan horizon.
+
+\paragraph{Page basis, BLAS and contours.}
+The X-Horizon R3 magnitude survives @@page_rotations@@ tested rotations.
+The signed step-7 difference flips under basis choices. The matched-driver
+matrix comparison yields $\sci{@@matched@@}$, and the mixed-driver comparison
+yields $\sci{@@cross_driver@@}$, above the frozen $5\times10^{-15}$ tolerance.
+Finite-energy direct disk secants can exceed two. An all-contour Regge
+bound, arbitrary multiplicity and full loop consistency remain open.
+
+\paragraph{Reducer coverage and flavour.}
+X-R5 found @@level3@@ Level-3 alterations compatible with unchanged reducer
+closure. Independent artifact checks bind the published bytes. The
+dimension-four charm spurion and scalar mixing break the symmetry-limit
+$U(1)_{\rm flav}$ closure, with the reported small shift only tested in the
+extended central flow. CKM constrains relative left-handed rotations.
+The right-handed alignment assumption and the finite-density collision
+and spectator sectors delimit the present result.
+
+\section{Archival verification}
+
+The pinned archive is PR~\#101 at
+\href{https://github.com/ricfulop/fuzzy-null-cone-gravity/commit/@@base@@}
+{\texttt{\detokenize{@@base@@}}}.
+Its historical campaign ledger comprises @@lean_total@@ Pure-Init
+Lean 4.36.0 theorems. The recent public certificate increments are checked
+against the archived proof manifests and source declarations.
+Formal proofs check the stated algebra and finite inequalities.
+The GigaLean public index \cite{gigalean} provides a read-only supplemental
+reference. Certified counts here come from the pinned campaign records.
+The construction and audit Spark runs were archived with zero paid spend.
+The documentation verification used single-threaded local CPU tools.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

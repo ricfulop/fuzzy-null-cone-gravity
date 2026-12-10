@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantum Gravity Campaign Visual Map v16</title>
+<style>
+@@historical_css@@
+body{display:block;height:auto;overflow:auto}
+header{padding:22px clamp(16px,4vw,55px);flex-wrap:wrap}
+.title-block h1{font-size:clamp(22px,3vw,36px)}
+.title-block p{font-size:14px}
+.kpi-strip{flex-wrap:wrap}
+.kpi{padding:8px 13px}
+.kpi .val{font-size:20px}
+nav{display:flex;gap:10px;flex-wrap:wrap;padding:12px clamp(16px,4vw,55px);background:white;border-bottom:1px solid var(--border)}
+nav button,.pillar-buttons button{font:inherit;border:1px solid var(--border);background:white;color:var(--navy);padding:9px 13px;border-radius:7px;cursor:pointer}
+nav button[aria-selected=true],.pillar-buttons button[aria-pressed=true]{background:#1e3a5f;color:white}
+button:focus-visible,.node-card:focus-visible{outline:3px solid #0d9488;outline-offset:3px}
+.panel{padding:22px clamp(16px,4vw,55px) 50px;max-width:1400px;margin:auto}
+.panel h2{font-size:26px;margin:0 0 8px}
+.panel p{line-height:1.55;max-width:86ch}
+.pillar-buttons{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.pillar-result{background:white;border:1px solid var(--border);border-left:4px solid var(--teal);border-radius:9px;padding:19px;min-height:180px}
+.pillar-result h3{margin:0}
+.scope{color:#8c2a38}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;background:white}
+td,th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#e9eff7}
+tr[hidden],.panel[hidden]{display:none}
+code{overflow-wrap:anywhere}
+#history{max-width:none}
+#history .main{height:72vh;border:1px solid var(--border)}
+#history .canvas-wrap{min-width:0;padding:0}
+#history svg#mapSvg{height:7180px}
+#history .toolbar{padding:8px 0;background:none}
+#history aside{width:min(340px,35vw)}
+@media(max-width:700px){#history .main{display:grid;height:auto}#history .canvas-wrap{height:47vh}#history aside{width:auto;border-left:0}.panel{padding-top:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="title-block"><h1>Campaign Visual Map v16</h1><p>Waves 1–51 · PR #1 through #101 · C1a-N1 benchmark</p></div>
+  <div class="kpi-strip">
+    <div class="kpi"><span class="val">@@lean_total@@</span><span class="lbl">Archived Lean theorems</span></div>
+    <div class="kpi"><span class="val">$0</span><span class="lbl">Archived Spark paid spend</span></div>
+    <div class="kpi"><span class="val">6</span><span class="lbl">Scoped pillars</span></div>
+  </div>
+</header>
+<nav role="tablist" aria-label="Campaign views">
+  <button id="tab-ledger" role="tab" aria-selected="true" aria-controls="ledger">Certification</button>
+  <button id="tab-predictions" role="tab" aria-selected="false" aria-controls="predictions" tabindex="-1">Predictions</button>
+  <button id="tab-history" role="tab" aria-selected="false" aria-controls="history" tabindex="-1">Historical map</button>
+  <button id="tab-custody" role="tab" aria-selected="false" aria-controls="custody" tabindex="-1">PRs and compute</button>
+</nav>
+<main>
+<section class="panel" id="ledger" role="tabpanel" aria-labelledby="tab-ledger">
+  <h2>Cross-family certification ledger</h2>
+  <p>The R5 card links one pure-Dirac spectrum to the Horizon R3 and X-Horizon R3 packets. Select a pillar to inspect the result and its domain.</p>
+  <div class="pillar-buttons" aria-label="Select a pillar"></div>
+  <article class="pillar-result" aria-live="polite"><h3 id="pillar-title"></h3><p id="pillar-evidence"></p><p class="scope" id="pillar-scope"></p></article>
+  <p><strong>Canonical card SHA-256</strong> <code>@@card@@</code></p>
+  <p><strong>Archive commit</strong> <code>@@base@@</code></p>
+  <p>Paper I and Paper II use independent nonlinear regulators. The RG scale and the cavity level carry separate meanings.</p>
+</section>
+<section class="panel" id="predictions" role="tabpanel" aria-labelledby="tab-predictions" hidden>
+  <h2>Falsifiable predictions</h2>
+  <label for="probe">Probe family</label>
+  <select id="probe"><option value="all">All</option><option value="cmb">CMB and early universe</option><option value="particle">Particle and flavour</option><option value="axion">Axion</option></select>
+  <div class="table-wrap">
+  <table><thead><tr><th>Observable</th><th>Benchmark</th><th>Discriminant</th></tr></thead><tbody id="prediction-rows">
+    <tr data-family="particle"><td>Neutrinoless double beta decay</td><td>mββ = 0 under exact lepton triality</td><td>A confirmed ΔL=2 process tests the exact selection rule.</td></tr>
+    <tr data-family="axion"><td>QCD axion</td><td>@@ax@@ μeV, |gₐγγ| = @@axg@@ GeV⁻¹, Ωₐh² = @@axomega@@</td><td>The mass, coupling and abundance are a joint test of the PQ assignment.</td></tr>
+    <tr data-family="cmb"><td>Covariant inflation</td><td>nₛ = @@ns@@, r = @@r@@, Aₛ = @@as@@</td><td>CMB posterior excludes the trajectory and admitted reheating history.</td></tr>
+    <tr data-family="cmb"><td>Isocurvature</td><td>βᵢₛₒ = @@iso@@ on the singlet trajectory</td><td>A mode incompatible with the post-inflationary PQ history tests the benchmark.</td></tr>
+    <tr data-family="cmb"><td>Right-handed neutrino radiation</td><td>@@neff_one@@ for one thermal flavour, @@neff@@ for the three-generation envelope at @@dec@@ GeV</td><td>An independently attributed contribution tests the collision and entropy-dilution assumptions.</td></tr>
+    <tr data-family="cmb"><td>Baryon yield</td><td>CP-normalized F123 fit sin(δ) = @@phase@@</td><td>Independent phases or rates rule out a physical fit to the baryon density.</td></tr>
+    <tr data-family="particle"><td>Proton decay</td><td>Exact ΔB=1 protection in the stated sector. Separate GUT proxy @@proton@@ yr.</td><td>A confirmed ΔB=1 channel tests the selection assumptions.</td></tr>
+    <tr data-family="particle"><td>Vectorlike decays</td><td>Rank 2, n_stable = 0, τ_max = @@vl_max_tau@@ s</td><td>Stable coloured states tied to the benchmark challenge the rank and alignment assumptions.</td></tr>
+    <tr data-family="cmb"><td>Biased wall signal</td><td>PTA Ω_GW h² = @@gw@@</td><td>A signal attributed to these walls with different normalization tests the modeled history.</td></tr>
+  </tbody></table></div>
+</section>
+<section class="panel" id="history" role="tabpanel" aria-labelledby="tab-history" hidden>
+  <h2>Historical campaign map</h2>
+  <p>The v15 nodes retain their historical claims. The final lanes show Wave 49–51 construction and audit outcomes at their merge checkpoints.</p>
+  <div class="toolbar"><div class="filters">@@filters@@</div></div>
+  <div class="main">
+    <div class="canvas-wrap"><svg id="mapSvg" viewBox="0 0 1200 7180" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    <aside id="inspector">
+      <div><span id="dBadge" class="badge b-pass">Status</span><h2 id="dTitle">Select a node</h2></div>
+      <div id="dMeta" class="meta-row"></div>
+      <div class="sec-box"><h3>Explanation</h3><p id="dPlain"></p></div>
+      <div class="sec-box"><h3>Implications</h3><p id="dWhy"></p></div>
+      <div class="sec-box"><h3>Archived evidence</h3><ul id="dNums"></ul></div>
+    </aside>
+  </div>
+</section>
+<section class="panel" id="custody" role="tabpanel" aria-labelledby="tab-custody" hidden>
+  <h2>Archived DGX Spark compute</h2>
+  <p>Paid spend across the jobs shown was $0. Wave 52 documentation was checked on a single local CPU thread without Spark use.</p>
+  <div class="table-wrap"><table><thead><tr><th>Evidence</th><th>Run ID</th><th>Snapshot</th><th>Paid USD</th></tr></thead><tbody id="run-rows"></tbody></table></div>
+  <h2>Pull request ledger</h2>
+  <label for="pr-filter">Show</label>
+  <select id="pr-filter"><option value="late">Waves 49–51 and their audits</option><option value="all">All PRs #1–#101</option><option value="absent">Absent from pinned history</option></select>
+  <div class="table-wrap"><table><thead><tr><th>PR</th><th>Subject</th><th>First-parent merge SHA</th></tr></thead><tbody id="pr-rows"></tbody></table></div>
+</section>
+</main>
+<script>
+const pillars = [
+  ["Chiral matter", "INV-1 and X-INV1 support finite 48-Weyl selection using lepton triality and B−L. The registered dimension-six proton operators are excluded.",
+    "The mirror gap bound is 1−|κ| under its finite-slab coupling assumptions. A nonperturbative chiral continuum remains open."],
+  ["Horizon kinematics", "R3 and X-R3 support projected O(A⁻²) compact rotation convergence and a Page ablation signal of @@page_signal@@ nats on the canonical LAPACK protocol.",
+    "The inherited A_min(411) is @@prior_area@@ ℓP² and the R3 canonical value is @@canon_area@@ ℓP². Theorem A edge norm @@edge@@ and boost leakage persist. Signed step 7 flips with the basis. Mixed drivers give @@cross_driver@@ versus @@matched@@ for matched drivers."],
+  ["KLT and EFT", "@@blocks@@ exact residue blocks, with determinant @@klt@@ at n=1, J=3. Independent Ward, soft, collinear and double-soft checks on the registered points. F123 yields @@amd@@ live AMD-01 admissions.",
+    "The sampled production Regge maximum is @@regge@@ < 2. Finite-energy direct disk secants can exceed 2. On-shell coefficient mappings retain normalization and operator-basis assumptions."],
+  ["Eikonal", "X-CINF recovers the smooth spectral kernel and the registered numerical behavior of the prescribed phase.",
+    "A3/A4/A5 retain the physical box-remainder obstruction. A7 is sensitive to the universal Shapiro term. A13 gives @@a13_mp@@ M_P at α = @@a13_alpha@@, with perturbative classification threshold-dependent at W = @@species@@."],
+  ["Dirac desert", "Independent split grids retain @@box3@@ and @@box2@@, with @@degenerate@@ for degenerate controls. Both VL textures give rank 2 and n_stable = 0.",
+    "The 366-coordinate test shifts central M_U by @@shift@@. U(1)_flav is a symmetry-limit statement. @@level3@@ Level-3 tamper vectors retain closure in the unchanged reducer."],
+  ["Cosmology", "Off-shell phase @@phase@@, ΔN_eff envelope @@neff@@ at @@dec@@ GeV, covariant nₛ = @@ns@@ and r = @@r@@. The contact comparator gives sin(δ) = @@contact@@.",
+    "Fixed bath, spectator and flavour inputs bound the inference. CC overshoot and W49-MOONSHOT W1/W2/W4 obstructions remain."]
+];
+const pillarButtons = document.querySelector(".pillar-buttons");
+pillars.forEach(([title, evidence, scope], index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = title;
+  button.setAttribute("aria-pressed", "false");
+  button.addEventListener("click", () => {
+    [...pillarButtons.children].forEach((item, i) => item.setAttribute("aria-pressed", String(i === index)));
+    document.querySelector("#pillar-title").textContent = title;
+    document.querySelector("#pillar-evidence").textContent = evidence;
+    document.querySelector("#pillar-scope").textContent = scope;
+  });
+  pillarButtons.append(button);
+});
+pillarButtons.firstElementChild.click();
+
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+let historyDrawn = false;
+function showTab(tab) {
+  for (const item of tabs) {
+    const selected = item === tab;
+    item.setAttribute("aria-selected", String(selected));
+    item.tabIndex = selected ? 0 : -1;
+    document.getElementById(item.getAttribute("aria-controls")).hidden = !selected;
+  }
+  if (tab.id === "tab-history" && !historyDrawn) {
+    drawHistoricalMap();
+    historyDrawn = true;
+  }
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => showTab(tab));
+  tab.addEventListener("keydown", event => {
+    const offsets = {ArrowRight: 1, ArrowLeft: -1};
+    let next = index + (offsets[event.key] || 0);
+    if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = tabs.length - 1;
+    else if (!(event.key in offsets)) return;
+    event.preventDefault();
+    const target = tabs[(next + tabs.length) % tabs.length];
+    showTab(target);
+    target.focus();
+  });
+});
+const probe = document.querySelector("#probe");
+probe.addEventListener("change", () => {
+  document.querySelectorAll("#prediction-rows tr").forEach(row => {
+    row.hidden = probe.value !== "all" && probe.value !== row.dataset.family;
+  });
+});
+
+function appendRow(container, cells) {
+  const row = container.insertRow();
+  for (const content of cells) row.insertCell().textContent = content;
+  return row;
+}
+const archivedRuns = @@runs@@;
+const archivedPullRequests = @@prs@@;
+const latePullRequests = @@late@@;
+for (const run of archivedRuns) appendRow(document.querySelector("#run-rows"), run);
+const prRows = archivedPullRequests.map(({pr, title, sha}) => {
+  const row = appendRow(document.querySelector("#pr-rows"), ["", title, sha || "—"]);
+  const link = document.createElement("a");
+  link.textContent = "#" + pr;
+  link.href = "https://github.com/ricfulop/fuzzy-null-cone-gravity/pull/" + pr;
+  row.firstElementChild.append(link);
+  return {row, pr, sha};
+});
+const prFilter = document.querySelector("#pr-filter");
+function filterPullRequests() {
+  for (const {row, pr, sha} of prRows) {
+    row.hidden = (prFilter.value === "late" && pr < 86) || (prFilter.value === "absent" && Boolean(sha));
+  }
+}
+prFilter.addEventListener("change", filterPullRequests);
+filterPullRequests();
+
+function drawHistoricalMap() {
+@@inherited@@
+selectNode("w48_xdes", false);
+}
+</script>
+</body>
+</html>
