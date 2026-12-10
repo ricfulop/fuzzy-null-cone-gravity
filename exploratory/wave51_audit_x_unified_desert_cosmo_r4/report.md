@@ -15,9 +15,9 @@ from `design_gate.json`:
 Both core failures have one root cause. R4's declared Lagrangian contains two exactly degenerate vector-like
 quark doublets Q with identical Yukawa rows and no PQ charge, so one combination of them has no Yukawa coupling
 at all. That state is exactly stable, which contradicts R4's claimed maximum lifetime of 1.442e-17 s. The other 22
-core criteria pass: the gauge β coefficients, the one-loop oracle, threshold sequence and handoff, the 125/343 Spark
-boxes, angular positivity, the backward SM run, charm FCNC, reheating, domain walls, leptogenesis, gauge rates,
-ΔN_eff, the flavour zero and AMD-01 admissibility.
+core criteria pass: the gauge β coefficients, the one-loop oracle, threshold sequence and handoff, the Spark boxes
+(125/125 rows at 2σ and 343/343 at 3σ), angular positivity, the backward SM run, charm FCNC, reheating, domain walls,
+leptogenesis, gauge rates, ΔN_eff, the flavour zero and AMD-01 admissibility.
 
 ## 1. Custody and scope
 
@@ -268,10 +268,14 @@ python3 exploratory/wave51_audit_x_unified_desert_cosmo_r4/verdict.py
 ```
 
 - `reproduce.py --check` reruns every local step, restores the outputs if anything differs, and checks:
+  - the Task-0 digests,
   - the Spark payload digests against the ledger,
+  - the executed-snapshot code digests (§8),
   - the probe A recount,
   - the frozen verdict,
   - the hygiene scan.
+- At the final commit, pytest passes 391 tests with 0 skipped, and `reproduce.py --check` exits 0 in this lane, in
+  the mirror and in a checkout of `origin/main` with this branch merged.
 - `repair_sets.py` and probe A build isolated checkouts of `13da79c2`.
 - Decisions are logged in `decisions.tsv` (D01–D14).
 
