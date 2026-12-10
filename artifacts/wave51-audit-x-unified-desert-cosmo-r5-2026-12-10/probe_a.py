@@ -17,7 +17,9 @@ RESULTS = HERE / "results"
 
 
 def run(command, cwd, check=True):
-    env = os.environ | {"PYTHONDONTWRITEBYTECODE": "1", "OPENBLAS_NUM_THREADS": "1",
+    # Target error reporting visits sets of failing rows. Pin the child hash
+    # seed to make the first reported row reproducible without changing the target.
+    env = os.environ | {"PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1", "OPENBLAS_NUM_THREADS": "1",
                         "OMP_NUM_THREADS": "1", "VECLIB_MAXIMUM_THREADS": "1"}
     return subprocess.run(command, cwd=cwd, env=env, stdout=subprocess.PIPE,
                           stderr=subprocess.STDOUT, text=True, check=check)
