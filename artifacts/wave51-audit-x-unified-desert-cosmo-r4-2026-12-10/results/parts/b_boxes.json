@@ -1,0 +1,169 @@
+{
+  "baseline": "13da79c2f7c572b31acecbc4225a4e1188e9d71d",
+  "diagnostics": {
+    "MU_floor_GeV": 1.11e+16,
+    "M_U_rel_err": {
+      "box_max_rel_err_M_D": 0.0,
+      "box_rows_compared": 343,
+      "degenerate_max": 0.0
+    },
+    "angular": {
+      "R4_row_lb_vs_lane_row_ub": {
+        "rows_above": [],
+        "rows_compared": 375
+      },
+      "argmin_row": {
+        "active": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "face": [
+          "S"
+        ],
+        "lb": 1.25e-07,
+        "mu_GeV": 100000000.00000018,
+        "offsets": [
+          -2,
+          3,
+          1
+        ],
+        "ub": 1.25e-07
+      },
+      "lb_gt_ub_knots_total": 0,
+      "max_ub_minus_lb_at_row_minimum": 0.0,
+      "min_lb_backward_sm": 0.0313648,
+      "min_lb_trajectory_rows": 1.25e-07,
+      "r4_knot_lb_gt_lane_ub_rel1e12_total": 0,
+      "r4_knot_lb_gt_lane_ub_strict_total": 2260,
+      "r4_knot_max_rel_excess_over_lane_ub": 1.5660825012929991e-16
+    },
+    "backward_sm": {
+      "audited_record_lambda_H_at_MZ": 0.13973097726078693,
+      "audited_record_min_lambda_H": 0.1261738,
+      "central_argmin_mu_GeV": 172.57000000000002,
+      "central_lambda_H_at_MZ": 0.1397309772607869,
+      "central_min_lambda_H": 0.1261738,
+      "offsets_compared": 343,
+      "reading": "B_backward_sm_rel_err = |central min / record - 1| with the full-precision audited record rge.backward_sm_mz_extension.min_lambda_H_MZ_to_mt (results/evidence.json), of which 0.126174 is the six-figure display; the comparison with 0.126174 is kept here",
+      "rel_err_g_at_MZ_vs_record": 2.220446049250313e-16,
+      "rel_err_lambda_H_at_MZ_vs_record": 2.220446049250313e-16,
+      "rel_err_vs_six_figure_display_0p126174": 1.5851126222710121e-06
+    },
+    "box_criteria_reading": "lane re-evaluation of the audited grid criteria on the re-integration: perturbative flow to M_P; floor < M_U < species ceiling (min of the two stated anchors x sqrt(292/411)); M_Q/M_D = r_QD; all active diagonal quartics positive at every knot; lane angular lower bound > 0 at every knot and lb <= ub (replaces the audited Sylvester, Gershgorin, copositivity-margin and unit-sphere checks); max alpha < 1, max Yukawa^2 and max |lambda| < 4 pi over the knots; inverse-alpha residual <= 1e-10",
+    "box_fail_reasons": {},
+    "central_vs_archive": {
+      "rel_err_M_D_vs_evidence_central_point": 6.066929891801465e-08,
+      "rel_err_M_D_vs_grid_origin_row": 0.0,
+      "rel_err_M_U_vs_evidence_central_point": 1.8684929159462627e-09,
+      "rel_err_M_U_vs_grid_origin_row": 0.0
+    },
+    "degenerate_M_U_range": [
+      5374181419418093.0,
+      9478788473447474.0
+    ],
+    "handoff": {
+      "events_checked": 2597,
+      "literal_change_count": 371,
+      "literal_change_count_by_kind": {
+        "D": 371
+      },
+      "literal_change_note": "earlier literal reading (D owns only d12, so the d11 update counts as a wrong-field reset); superseded because the two-D content (decay.py 18-21) in the rotated basis makes the d11 update the specified matching",
+      "max_trace_jump_rel_err": {
+        "D": 7.338979391958629e-07,
+        "Q": 2.424187204943399e-16
+      },
+      "own_field_couplings": {
+        "CHECKPOINT": [],
+        "D": [
+          "d11",
+          "d12"
+        ],
+        "PHI1": [
+          "lP1",
+          "yn1_i",
+          "yn1_r",
+          "yu1_i",
+          "yu1_r"
+        ],
+        "PHI2": [
+          "lP2",
+          "yn2_i",
+          "yn2_r",
+          "yu2_i",
+          "yu2_r"
+        ],
+        "PQ": [
+          "lPQ",
+          "yPQ"
+        ],
+        "Q": [
+          "yQ"
+        ],
+        "S": [
+          "lH",
+          "lHS",
+          "lS"
+        ]
+      },
+      "reading": "an event is counted once if any of: its phase flags change other than activating its own field; it changes a coupling outside its own field's set (wrong-field reset); or a stated card value is not reproduced (D and Q: the rotated-basis Yukawa-trace jump 2 y_mix^2, see specification_checked).",
+      "report_only_notes": {
+        "D": 371,
+        "Q": 371,
+        "S 1-loop remainder": 371
+      },
+      "rows_with_M_D_below_M_Phi1": 98,
+      "rows_with_M_D_below_M_Phi1_and_D_PHI1_swap": [],
+      "specification_checked": {
+        "CHECKPOINT": "flow.solve checkpoint at 1e17 GeV: no coupling or phase change",
+        "D": "two Dirac D with q_L couplings y_mix each to D_1R and D_2R (audited decay.py lines 18-21), encoded in the rotated_VL_Yukawas basis (tensor_rge docstring): D_2R folded into b_R (d11), D_1R explicit (d12). Consistent iff only d11 and d12 change and (d11_after^2 - d11_before^2) + d12_after^2 = 2 y_mix^2 to 1e-5 relative (exact rationals from the float values); activates the two D only",
+        "PHI1": "report.md card: y_uPhi[0] = 1.5e-3 (charm), y_nuPhi[0] = 1e-4, lambda_Phi1 = 0.05; activates Phi1 only",
+        "PHI2": "report.md card: y_uPhi[1] = 0.1, |y_nuPhi[1]| = 0.1 with the single CP phase sin(delta) = 0.468946, lambda_Phi2 = 0.05; activates Phi2 only",
+        "PQ": "report.md card: lambda_PQ = 0.1, PQ_A D mass M_D = y_PQ f_a / sqrt2; activates PQ only",
+        "Q": "two Dirac Q in the rotated basis: consistent iff only yQ changes and yQ^2 = 2 y_mix^2 to 1e-5 relative (exact rationals from the float values); activates the two Q only",
+        "S": "report.md card (lambda_S, delta_lambda_H^tree = 0.05, delta_lambda_H^1-loop = +6.399e-5 central) and tensor_rge.singlet_threshold_matching docstring (v_S, kappa_H): lambda_HS = sqrt(4 lambda_S delta_ref), lambda_S = card, lambda_H jumps by kappa_H^2/(2 M_S^2) plus a small 1-loop remainder; activates S only"
+      },
+      "violating_events_by_kind": {},
+      "violating_events_sample": []
+    },
+    "knots_per_row_min_max": [
+      243,
+      251
+    ],
+    "mode": "spark",
+    "payload_dir_name": "results",
+    "rows_present": {
+      "box": 343,
+      "central": 1,
+      "degenerate": 27,
+      "thermal": 4
+    },
+    "sequence": {
+      "reading": "realised phase list (segments, consecutive duplicates collapsed) and applied event kinds (base S event + final flow events, checkpoint excluded) versus the sequence implied by sorting M_S, M_D, M_Q, M_Phi1, M_PQ_radial, M_Phi2 of the row (equal masses = one step); event scales within 1e-9; trajectory m_t .. M_P without gaps. M_sub_S = 5e7 GeV is an EFT matching rung (design_gate rungs), not an RGE threshold, so it is not part of the sequence.",
+      "rows_checked": 371,
+      "rows_missing_S_event": [],
+      "rows_with_errors": []
+    },
+    "species_ceiling_GeV": 3.9890272957338616e+16
+  },
+  "measurements": {
+    "B_angular_R4_lb_above_ub_count": 0,
+    "B_angular_min_lower_bound": 1.25e-07,
+    "B_backward_sm_min_lambda_H": 0.1254592,
+    "B_backward_sm_rel_err": 0.0,
+    "B_boxes_max_rel_err_M_U": 0.0,
+    "B_boxes_pass_2sigma": 125,
+    "B_boxes_pass_3sigma": 343,
+    "B_degenerate_pass_count": 0,
+    "B_threshold_handoff_errors": 0,
+    "B_threshold_sequence_errors": 0,
+    "I_box_rows_2sigma": 125,
+    "I_box_rows_3sigma": 343,
+    "I_degenerate_rows": 27,
+    "I_knots_certified_min_per_row": 243
+  },
+  "producer": "probe_b_boxes.py",
+  "schema": 1
+}
