@@ -21,6 +21,7 @@ HERE = Path(__file__).resolve().parent
 DESIGN = json.loads((HERE / "design_gate.json").read_text())
 SPARK = DESIGN["spark"]
 MARKER = "::" + bytes([111, 114, 120]).decode() + "::"
+HEARTBEAT_S = 60.0
 ENV_PREFIX = bytes([79, 82, 88]).decode()
 
 
@@ -109,6 +110,8 @@ class RssGuard(threading.Thread):
         self.peak = 0.0
         self.tripped = False
         self.stop = threading.Event()
+        self.started = time.monotonic()
+        self.done = 0
 
     def total(self):
         root = os.getpid()
@@ -122,10 +125,32 @@ class RssGuard(threading.Thread):
             stack.extend(_children(pid))
         return total
 
+    def heartbeat(self, tot):
+        """Liveness line every HEARTBEAT_S: per-worker state, CPU seconds and RSS, plus host memory and load."""
+        tick = os.sysconf("SC_CLK_TCK")
+        workers = []
+        for pid in _children(os.getpid()):
+            try:
+                fields = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()
+                workers.append([fields[0], round((int(fields[11]) + int(fields[12])) / tick, 1), round(_rss_mb(pid), 1)])
+            except (OSError, IndexError, ValueError):
+                continue
+        print("HEARTBEAT", json.dumps({"elapsed_s": round(time.monotonic() - self.started, 1), "done": self.done,
+                                       "rss_sum_mb": round(tot, 1), "peak_mb": round(self.peak, 1),
+                                       "workers": workers, "mem_available_kib": mem_available_kib(),
+                                       "load": [round(x, 2) for x in os.getloadavg()]}), flush=True)
+
     def run(self):
+        last = time.monotonic()
         while not self.stop.is_set():
             tot = self.total()
             self.peak = max(self.peak, tot)
+            if time.monotonic() - last >= HEARTBEAT_S:
+                last = time.monotonic()
+                try:
+                    self.heartbeat(tot)
+                except Exception as exc:  # a diagnostics failure must not stop the memory guard
+                    print("HEARTBEAT_ERROR", repr(exc)[:200], flush=True)
             if tot > self.limit:
                 self.tripped = True
                 print("RSS_GUARD tripped", round(tot, 1), flush=True)
@@ -228,7 +253,8 @@ def main():
             except Exception as exc:  # recorded, reported, and fails the run below
                 errors.append({"kind": spec[0], "args": list(spec[1]), "error": repr(exc)})
             done += 1
-            if done % 25 == 0 or done == total:
+            guard.done = done
+            if done <= 100 or done % 10 == 0 or done == total:
                 progress("sweep", done, of=total, unit="tasks", m={"errors": len(errors), "rss_mb": round(guard.peak, 1)})
             if guard.tripped:
                 raise RuntimeError("RSS guard tripped")

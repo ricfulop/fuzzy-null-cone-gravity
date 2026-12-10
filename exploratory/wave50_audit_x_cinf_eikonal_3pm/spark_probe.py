@@ -486,8 +486,23 @@ def composite_rule(resolution):
     return np.concatenate(r_nodes), np.concatenate(r_w)
 
 
+NODE_BLOCK = 512  # nodes per smear evaluation: caps a worker's peak memory near 200 MB on the composite rules
+
+
 def integrands_at(alpha, r, dr_w, spectral_order):
-    """Replica of W49 e2_eikonal_3pm.kernel at arbitrary r nodes, plus the W49 C-infinity box integrand."""
+    """Replica of W49 e2_eikonal_3pm.kernel at arbitrary r nodes, plus the W49 C-infinity box integrand.
+
+    The nodes are independent, so they are evaluated in blocks of NODE_BLOCK to bound memory.
+    """
+    if len(r) > NODE_BLOCK:
+        parts = [_integrands_block(alpha, r[i:i + NODE_BLOCK], dr_w[i:i + NODE_BLOCK], spectral_order)
+                 for i in range(0, len(r), NODE_BLOCK)]
+        return (np.concatenate([p[0] for p in parts]), np.concatenate([p[1] for p in parts], axis=1),
+                np.concatenate([p[2] for p in parts], axis=1))
+    return _integrands_block(alpha, r, dr_w, spectral_order)
+
+
+def _integrands_block(alpha, r, dr_w, spectral_order):
     CK, _, E2, W = _mods()
     theta = r * r
     taper = np.exp(1.0 - 1.0 / (1.0 - 2.0 * theta))
@@ -778,6 +793,20 @@ TASKS = {
 }
 
 
+TASK_TIMEOUT_S = 2400  # a task still running after this raises TimeoutError and is recorded as a task error
+
+
+def _on_alarm(signum, frame):
+    raise TimeoutError(f"task exceeded {TASK_TIMEOUT_S} s")
+
+
 def run_task(spec):
+    import signal
+
     kind, args = spec
-    return kind, args, TASKS[kind](*args)
+    signal.signal(signal.SIGALRM, _on_alarm)
+    signal.alarm(TASK_TIMEOUT_S)
+    try:
+        return kind, args, TASKS[kind](*args)
+    finally:
+        signal.alarm(0)
