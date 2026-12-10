@@ -1,0 +1,17 @@
+{
+  "plan": [
+    {"phase": "admission", "of": 1, "unit": "probe"},
+    {"phase": "h1_principal3d", "of": 5, "unit": "areas"},
+    {"phase": "h1_clog_and_page", "of": 4, "unit": "blocks"},
+    {"phase": "h2_5pt_cinf", "of": 7, "unit": "checks"},
+    {"phase": "h3_ledger", "of": 1, "unit": "ledger"},
+    {"phase": "verdict", "of": 1, "unit": "gate"},
+    {"phase": "export", "of": 1, "unit": "ledger"}
+  ],
+  "brief": {
+    "question": "Does coupling Principal3D horizon cells (W=292 and W=411) to the Type II_1 Gamma-clock Page curve and lifting W49-CINF to 5-point spinor-helicity factorization satisfy all frozen Wave 50 Track 3A gates?",
+    "healthy": "Admission probe on spark-0808 (>= 4 GB MemAvailable), steady H1/H2/H3 progress under 2500 MB summed RSS, lossless chunk hashes, and completion ledger.",
+    "noise": "Any physics gate failure is an informative scientific measurement, not a run crash.",
+    "worth_a_flag": "Host mismatch, MemAvailable < 4 GB, summed RSS > 2500 MB, nonfinite JSON, or incomplete stdout transport."
+  }
+}

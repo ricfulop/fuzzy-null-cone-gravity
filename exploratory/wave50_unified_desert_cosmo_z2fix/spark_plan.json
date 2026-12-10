@@ -1,0 +1,12 @@
+{
+  "plan": [
+    {"phase": "admission", "of": 1},
+    {"phase": "boxes", "of": 343, "unit": "points"},
+    {"phase": "transport", "of": 1}
+  ],
+  "brief": {
+    "question": "Test both nested input boxes using the same C1a-N1 masses, odd-singlet threshold and mixed-order running.",
+    "healthy": "Admission clears 4 GiB and the three workers finish 343 distinct points within the RSS guard.",
+    "worth_a_flag": "Admission failure, process-tree RSS guard, missing grid rows, or an incomplete transport ledger."
+  }
+}
