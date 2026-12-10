@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "baseline": "190ad10fcc0acbe3b09af3faafd6a1c52921f5c9",
+  "target_freeze": "71e3d38ad948dd22555c64ec833b4c29a184fe52",
+  "verdicts": ["VERIFIED", "AMENDED", "REFUTED", "INVALID_AUDIT_FAIL_CLOSED"],
+  "checks": {
+    "B1": ["custody", "isolated_replay", "printed_numbers", "followup_tampers"],
+    "B2": ["full_grid_and_knots", "angular_global_bound", "rge_coverage", "control_and_cutoffs"],
+    "B3": ["thermal_blocking", "condensate_robustness", "single_phase_and_bath"],
+    "B4": ["flavor_and_crossing", "live_scores_and_controls", "repair_sets"]
+  },
+  "core_failures": [
+    "B2.full_grid_and_knots",
+    "B2.angular_global_bound",
+    "B3.thermal_blocking",
+    "B3.condensate_robustness",
+    "B3.single_phase_and_bath",
+    "B4.flavor_and_crossing",
+    "B4.live_scores_and_controls"
+  ],
+  "rules": {
+    "incomplete": "Any missing or incomplete required check, malformed input or unbound evidence fails closed before scientific classification.",
+    "check_failure": "A completed check can fail only with evidence of a discrepancy. Missing measurements are incomplete.",
+    "refuted": "At least one failed core check contradicts the unconditional full-closure claim, including a physically admissible reheating control below the required production threshold.",
+    "amended": "Core checks pass but at least one non-core audit check fails.",
+    "verified": "All required checks pass within the finite perturbative and cosmological scope."
+  }
+}
