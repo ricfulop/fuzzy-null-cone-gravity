@@ -1,0 +1,92 @@
+{
+  "cases": {
+    "F0": {
+      "evidence_summary": {
+        "certified_tree_order_optical_obstruction": false,
+        "disk_worst_mesh_drift": 7.334586375832963e-11,
+        "resolved_anchors": 212,
+        "shapiro_subtracted_causality": false,
+        "species_threshold_map": true
+      },
+      "substituted": [],
+      "verdict": "BOUNDARY3_PARTIALLY_SCOPED"
+    },
+    "F1": {
+      "evidence_summary": {
+        "certified_tree_order_optical_obstruction": false,
+        "resolved_anchors": 212
+      },
+      "substituted": [
+        "loop",
+        "certified_tree_order_optical_obstruction"
+      ],
+      "verdict": "BOUNDARY3_PARTIALLY_SCOPED"
+    },
+    "F123": {
+      "evidence_summary": {
+        "certified_tree_order_optical_obstruction": false,
+        "disk_worst_mesh_drift": 7.576872564461267e-11,
+        "resolved_anchors": 212,
+        "shapiro_subtracted_causality": false,
+        "species_threshold_map": true
+      },
+      "substituted": [
+        "loop",
+        "certified_tree_order_optical_obstruction",
+        "shapiro_subtracted_causality",
+        "species_threshold_map",
+        "disk"
+      ],
+      "verdict": "BOUNDARY3_PARTIALLY_SCOPED"
+    },
+    "F2": {
+      "evidence_summary": {
+        "shapiro_subtracted_causality": false,
+        "species_threshold_map": true
+      },
+      "substituted": [
+        "shapiro_subtracted_causality",
+        "species_threshold_map"
+      ],
+      "verdict": "BOUNDARY3_PARTIALLY_SCOPED"
+    },
+    "F3": {
+      "evidence_summary": {
+        "disk_both_contours": true,
+        "disk_energies": [
+          64,
+          100,
+          250,
+          625
+        ],
+        "disk_worst_mesh_drift": 7.576872564461267e-11
+      },
+      "substituted": [
+        "disk"
+      ],
+      "verdict": "BOUNDARY3_PARTIALLY_SCOPED"
+    }
+  },
+  "sensitivity_cases": {
+    "S1_refined_220_of_220_anchors": {
+      "description": "Upgrade resolved_anchors from 212 to 220 using 10176/20352-node s=64 refinement",
+      "verdict": "BOUNDARY3_PARTIALLY_SCOPED"
+    },
+    "S2_closed_2body_tree_optical_obstruction": {
+      "description": "Set certified_tree_order_optical_obstruction=True under closed 2-body state-space reading of max|Im delta_0|=1.715",
+      "verdict": "BOUNDARY3_OBSTRUCTED"
+    },
+    "S3_disk_extended_to_S1600": {
+      "description": "Pass extended energy list [64, 100, 250, 625, 1600] into PR #108 verdict.py",
+      "verdict": "BOUNDARY3_PARTIALLY_SCOPED"
+    }
+  },
+  "target_verdict_script": "exploratory/wave53_b3_1loop_eikonal_a13/verdict.py",
+  "verdict_map": {
+    "F0": "BOUNDARY3_PARTIALLY_SCOPED",
+    "F1": "BOUNDARY3_PARTIALLY_SCOPED",
+    "F123": "BOUNDARY3_PARTIALLY_SCOPED",
+    "F2": "BOUNDARY3_PARTIALLY_SCOPED",
+    "F3": "BOUNDARY3_PARTIALLY_SCOPED"
+  }
+}

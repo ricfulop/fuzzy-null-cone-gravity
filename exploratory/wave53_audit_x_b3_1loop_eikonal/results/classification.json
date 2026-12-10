@@ -1,0 +1,58 @@
+{
+  "evidence": {
+    "counterfactual_replay": {
+      "F0": "BOUNDARY3_PARTIALLY_SCOPED",
+      "F1": "BOUNDARY3_PARTIALLY_SCOPED",
+      "F123": "BOUNDARY3_PARTIALLY_SCOPED",
+      "F2": "BOUNDARY3_PARTIALLY_SCOPED",
+      "F3": "BOUNDARY3_PARTIALLY_SCOPED"
+    },
+    "custody": {
+      "ancestry": "pass",
+      "base": "pass",
+      "freeze": "pass",
+      "independence": "pass",
+      "scope": "pass"
+    },
+    "decisive": {
+      "lean_or_receipt_falsification": "clear",
+      "numerical_contradiction": "clear",
+      "unresolved_anchor_divergence": "clear",
+      "verdict_flip_f123": "clear"
+    },
+    "material_amendments": [
+      "M1: Post-squash portability defect in exploratory/wave53_b3_1loop_eikonal_a13/reproduce.py:49-51 \u2014 git diff --name-only 5687dc29 HEAD fails at 72004ed0 with ValueError (182 files from PRs #105-#107 sit between 5687dc29 and 72004ed0), though git diff-tree 72004ed0 itself is strictly scoped (126/126 files).",
+      "M2: Verifier and pin-check gaps \u2014 reproduce.py:68-84 checks upstream git show hashes rather than local phase_source/* files (5/6 local files differ from source_pins.json); verdict.py:31,36-37 accepts Python bool False as 0 (T06 promotes forged evidence to BOUNDARY3_RESOLVED) and raises unhandled TypeError on string drift (T07); summarize.py:163 hardcodes certified_tree_order_optical_obstruction=False (T15); offline reproduce.py accepts coordinated payload+receipt forgery (T14).",
+      "M3: Off-by-one Horner bug in exploratory/wave53_b3_1loop_eikonal_a13/phase_source/w46_amp.py:199-205 \u2014 including c_0=0 before multiplying by eps yields 99.99%-99.9999% relative error on vm1_over_xyz across all 26 probes; tests/test_replay.py:98-110 repeats the identical bug, falsifying report.md:99's 6.46e-27 claim. Integrated A13 J=2 wave shift is bounded by 1.86e-12 to 7.52e-12 and optical-root shift by 1.24e-13 to 7.56e-12 (explaining PR #108's 5.81e-12 residual at alpha=1000.5 vs our exact 7.77e-16).",
+      "M4: All 8 unresolved alpha=2.5 anchors resolve cleanly to 1.68e-14 at 10,176/20,352 nodes (s=64), proving the 1.885e-6 drift was spectral-order truncation (s=16->32; r-refinement 5088->10176 at s=32 is 1.05e-14) and updating 220-anchor negative-delay counts to 116/60/20/60/60 (prefactor norm excess 80).",
+      "M5: A13 low-alpha level-cutoff truncation shows an algebraic tail beyond 2*ceil(alpha): at alpha=21.895133, shifts are 3.9385% (1n->2n), 1.2429% (2n->4n), 0.4884% (4n->8n), and 0.2070% (8n->16n), while shifts vanish (0.0000%) for alpha >= 124.83.",
+      "M6: Higher-energy S=1600 disk probe (160 dps, -0.15i vs -0.20i diff 0.00 in float64) shows all 5 sectors decay cleanly below secant 2.0 on [625, 1600] (hhhhh=1.8003, hhh_gg=1.8176, hhh_psipsi=1.8262, hh_g_psipsi=1.3798, hh_g_psipsi_central_fermion=1.1567), establishing that the [250, 625] 2.017/2.031 overshoots are pre-asymptotic finite-energy transients.",
+      "M7: Lean semantic coverage weakness \u2014 25/36 PR #108 theorems are ground arithmetic constants (15) or trivial core identities (10); only 11/36 are substantive parametric theorems and none covers the w46_amp Horner loop or Hermitian matrix Gram PSD."
+    ],
+    "probes_completed": {
+      "probe1": true,
+      "probe2": true,
+      "probe3": true,
+      "probe4": true,
+      "probe5": true
+    },
+    "scope_correction": true,
+    "verification": {
+      "counterfactuals_f0_f123": "pass",
+      "figures_and_triple_replay": "pass",
+      "probe1_custody_portability": "fail",
+      "probe1_tamper_audit": "fail",
+      "probe2_cuts_and_sewing": "pass",
+      "probe2_tree_obstruction_audit": "pass",
+      "probe2_unresolved_anchors": "pass",
+      "probe3_a13_mpmath_and_cutoff": "fail",
+      "probe3_shapiro_scan": "pass",
+      "probe4_disk_s1600_probe": "pass",
+      "probe4_disk_tanhsinh_contours": "pass",
+      "probe5_audit_lean_certificate": "pass",
+      "probe5_gigalean_readonly": "pass",
+      "probe5_target_lean_replay": "pass"
+    }
+  },
+  "verdict": "AMENDED"
+}
