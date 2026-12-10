@@ -1,0 +1,771 @@
+{
+  "track": "W49-MOONSHOT-CC-DYNAMICAL-P3D",
+  "schema_version": 1,
+  "frozen_on": "2026-12-09",
+  "custody": {
+    "baseline_commit": "9a33928b676bd7ec4837b9d476d052d52b399371",
+    "branch": "research/wave49-moonshot-cc-dynamical-p3d-2026-12-09",
+    "lane": "exploratory/wave49_moonshot_cc_dynamical_p3d",
+    "mirror": "artifacts/wave49-moonshot-cc-dynamical-p3d-2026-12-09",
+    "task0_files": [
+      "design_gate.json",
+      "verdict.py",
+      "tests/test_gate.py"
+    ],
+    "must_not_be_ancestors": [
+      "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+      "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+      "417c8bef2b3726c30a28f50eb7ae417347029945",
+      "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+    ],
+    "forbidden_edit_prefixes": [
+      "paper1/",
+      "paper2/",
+      "paper3_su3_kms/",
+      "paper4_4d_graviton_bootstrap/"
+    ],
+    "scope_rules": [
+      "Paper I and Paper II nonlinear regulators are distinct; neither is equated with the other or with a running RG scale k.",
+      "Refuted W26-1 (ab0ae252) is never cited as support.",
+      "Finite-truncation, EFT and FLRW checks are never promoted to full nonperturbative 4D quantum-gravity consistency."
+    ]
+  },
+  "verdict_labels": {
+    "breakthrough": "GENUINE_BREAKTHROUGH_FOUND",
+    "partial": "PARTIAL_PROGRESS_WITH_NOGOS",
+    "obstructed": "ALL_FOUR_OBSTRUCTED_NOGO",
+    "invalid": "INVALID_RESULTS_FAIL_CLOSED"
+  },
+  "mechanism_labels": [
+    "BREAKTHROUGH",
+    "PARTIAL",
+    "OBSTRUCTED"
+  ],
+  "overall_rule": "INVALID if any integrity or control check fails; else the breakthrough label if at least one mechanism is BREAKTHROUGH; else the partial label if at least one mechanism is PARTIAL; else the obstructed label (all four OBSTRUCTED).",
+  "results_files": {
+    "w1": "results/w1_unimodular.json",
+    "w2": "results/w2_ckn_regulator.json",
+    "w3": "results/w3_p3d_ramp_dynamical.json",
+    "w4": "results/w4_sequestering_kds.json",
+    "ledger": "results/spark_ledger.json",
+    "verdict": "results/verdict.json"
+  },
+  "constants": {
+    "M_P_GeV": 2.43536e+18,
+    "rho_Lambda_obs_GeV4": 2.51e-47,
+    "H0_km_s_Mpc": 67.36,
+    "GeV_per_km_s_Mpc": 2.13311e-44,
+    "alpha_em_inverse": 137.035999084,
+    "m_e_GeV": 0.00051099895,
+    "hbar_c_GeV_m": 1.973269804e-16,
+    "amu_GeV": 0.93149410242,
+    "euler_gamma": 0.5772156649015329,
+    "k_dS_bridgeA": 1.190741e+123,
+    "S_dS_bridgeA_nats": 3.263427e+122,
+    "gamma_BI_bridgeA": 0.274067,
+    "Lambda_lP2_bridgeA": 2.888e-122,
+    "planck2018_r_d_Mpc": 147.09,
+    "planck2018_r_d_sigma_Mpc": 0.26,
+    "planck2018_omega_m_h2": 0.143,
+    "planck2018_omega_m_h2_sigma": 0.0011,
+    "planck2018_h": 0.6736,
+    "planck2018_omega_m": 0.3153,
+    "omega_gamma_h2": 2.4728e-05,
+    "N_eff": 3.044,
+    "neutrino_energy_factor": 0.2271,
+    "c_over_100_Mpc": 2997.92458,
+    "sources": {
+      "M_P_GeV": "exploratory/wave48_cosmo_dm_inflation_cc/cosmo_rge.py MP",
+      "rho_Lambda_obs_GeV4": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m3.py RHO_LAMBDA_OBS",
+      "k_dS_bridgeA": "exploratory/wave10_pillar4_experimental_predictions/report.md line 35: k_dS = 3 pi/(Lambda l_Pl^2 gamma_inf) = 1.190741e+123",
+      "planck2018": "Planck 2018 VI Table 2, TT,TE,EE+lowE+lensing (r_drag, Omega_m h^2, h, Omega_m)",
+      "omega_gamma_h2": "exploratory/wave25_E_bao_cpl E-BAO A05 fiducial radiation convention"
+    }
+  },
+  "pinned_inputs": {
+    "w48_m3": {
+      "path": "exploratory/wave48_cosmo_dm_inflation_cc/results/m3_spark.json",
+      "sha256": "d03ec9b6f4ef3a2d982613612fa51b1a4c5ae5257246a196d5d0abed352aa7b4"
+    },
+    "w48_m2": {
+      "path": "exploratory/wave48_cosmo_dm_inflation_cc/results/m2_spark.json",
+      "sha256": "0c46e61f119c9ec1581387067a2c55c4b4b4c61168cc4d181ca02bf3e0e071d2"
+    },
+    "w48_pillar_m2_py": {
+      "path": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py",
+      "sha256": "f9ad84c420b9861df5344b5799fef317711ae30f42a5d5acad14a21549aba618"
+    },
+    "w48_cosmo_rge_py": {
+      "path": "exploratory/wave48_cosmo_dm_inflation_cc/cosmo_rge.py",
+      "sha256": "a85c80d663e166043e644ef6827825570a318c8e30c314a7a3eb7c84a96ad2cf"
+    },
+    "w48_pillar_m3_py": {
+      "path": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m3.py",
+      "sha256": "cc576b31bb1d9c5e5e38d9e594b08e93628ff3ac5727ae5c2d9ee76eab67052c"
+    },
+    "w47_results": {
+      "path": "exploratory/wave47_desert_complete_stability_unification_neutrinos/results.json",
+      "sha256": "b8b5cebd8e06a23f03dc135a1d352d501bf5807482459929800aba87ebe48448"
+    },
+    "w43_gate_py": {
+      "path": "exploratory/wave43_w26_1r2_uv_gate_patch/uv_eft_gate.py",
+      "sha256": "613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646"
+    },
+    "w43_gate_bounds": {
+      "path": "exploratory/wave43_w26_1r2_uv_gate_patch/results/gate_bounds.json",
+      "sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1"
+    },
+    "w45_common_py": {
+      "path": "exploratory/wave45_principal3d_unitary_uq_so31/common.py",
+      "sha256": "20ac850d8461ce7e064f15da99ef15c3b0063261f89cfd773653e55ef40d6936"
+    },
+    "w45_design_gate": {
+      "path": "exploratory/wave45_principal3d_unitary_uq_so31/design_gate.json",
+      "sha256": "bf0ed5d4e6e29494cefefd7af3b95fc95a721fd600cd440f10a65fd57b53ada1"
+    },
+    "w48_horizon": {
+      "path": "exploratory/wave48_unified_eikonal_horizon_bridge/results/horizon.json",
+      "sha256": "0d7b11d1a2e8ddc775c386d407c8486aed161f9180f8d305ab61320a45fcd9b0"
+    },
+    "desi_dr2_mean": {
+      "path": "exploratory/wave25_E_bao_cpl/data/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+      "lane_copy": "inputs/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+      "sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585"
+    },
+    "desi_dr2_cov": {
+      "path": "exploratory/wave25_E_bao_cpl/data/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+      "lane_copy": "inputs/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+      "sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509"
+    }
+  },
+  "desi_planck_likelihood": {
+    "description": "DESI DR2 13-point Gaussian BAO (lane copy of the pinned wave25 files) plus Gaussian Planck 2018 priors on r_d and Omega_m h^2; profile over (Omega_m, h, r_d). Flat FLRW with radiation Omega_r h^2 = omega_gamma_h2 (1 + 0.2271 N_eff). Observables DM/r_d, DH/r_d, DV/r_d with c/H0 = c_over_100_Mpc/h.",
+    "reference_model": "flat w0waCDM (CPL) best fit in the same likelihood, profiled over (w0, wa, Omega_m, h, r_d)",
+    "delta_chi2_pass_max": 5.991,
+    "require_q0_negative": true,
+    "redshift_window": [
+      0.0,
+      3.0
+    ],
+    "lcdm_reference_reported": true
+  },
+  "w1": {
+    "title": "Unimodular / WTDiff trace-free gravity vs C1a-N1 radiative vacuum shifts and trace-anomaly leakage",
+    "architecture_key": "C1a_N1_inflation_corridor_lS5e_7",
+    "inflation_benchmark": "architectures/C1a_N1_unbroken_Z3lep/benchmarks/singlet_valley_unitarity_safe, observables_by_Nstar/55/slow_roll (H_inf_GeV, eps_H)",
+    "lambda_S": 5e-07,
+    "M_S_GeV": 10000000.0,
+    "ssb_table": {
+      "QCD_chiral_transition": {
+        "ssb": true,
+        "vev_rule": "fixed",
+        "vev_GeV": 0.15
+      },
+      "EW_breaking_SM": {
+        "ssb": true,
+        "vev_rule": "fixed",
+        "vev_GeV": 246.22
+      },
+      "Singlet_portal_S": {
+        "ssb": true,
+        "vev_rule": "M_S/sqrt(2 lambda_S)"
+      },
+      "VL_2Q_plus_2D": {
+        "ssb": false,
+        "vev_rule": "none"
+      },
+      "Axion_PQ_and_Phi1": {
+        "ssb": true,
+        "vev_rule": "rung_scale"
+      },
+      "Dirac_mediator_Phi2": {
+        "ssb": false,
+        "vev_rule": "none"
+      }
+    },
+    "post_inflation_rule": "a rung's vacuum jump occurs after the initial-data surface iff ssb and (vev < H_inf/(2 pi) or vev < T_rh)",
+    "leak_components": [
+      "delta_rho_tree_GeV4",
+      "delta_rho_1loop_CW_GeV4",
+      "delta_rho_2loop_GeV4"
+    ],
+    "decoupled_components": [
+      "delta_rho_1loop_RG_to_MU_GeV4"
+    ],
+    "T_rh_grid": {
+      "n": 41,
+      "log_spaced": true,
+      "min_GeV": 0.004,
+      "max_rule": "instant reheating T = (90/(pi^2 g_star))^(1/4) sqrt(H_inf M_P), g_star = 106.75 + C1a-N1 desert dof"
+    },
+    "anomaly": {
+      "coefficients": "c = (N_s + 6 N_D + 12 N_v)/120, a = (N_s + 11 N_D + 62 N_v)/360 (real scalars, Dirac fermions, vectors); T_anom = (c/(16 pi^2)) W^2 - (a/(16 pi^2)) E_4",
+      "SM48": {
+        "N_s": 4,
+        "N_D": 24,
+        "N_v": 12,
+        "c_expected": [
+          73,
+          30
+        ]
+      },
+      "C1a_N1_UV": {
+        "N_s": 15,
+        "N_D": 42,
+        "N_v": 12
+      },
+      "today": "flat LCDM with Planck 2018 h and Omega_m: W^2 = 0, E_4 = 24 H^2 (Hdot + H^2)",
+      "end_of_inflation": "H = H_inf, Hdot = -eps_H H^2 with the N_star = 55 benchmark, compared with 3 H_inf^2 M_P^2",
+      "conservation_check": "rho_anom = 3 a H^4/(8 pi^2), p from the FLRW continuity equation on a radiation+matter+Lambda background; record the maximum relative mismatch between -rho + 3p and -(a/(16 pi^2)) E_4",
+      "uv_leak_metric": "log10(|T_anom_today|/(4 rho_L))",
+      "qcd_cross_check": "SVZ gluon condensate <(alpha_s/pi) G^2> = 0.012 GeV^4: vacuum energy (1/4) T = -(9/32) 0.012 GeV^4 (reported, not added to the leak)",
+      "reducer_today": "the reducer recomputes the today metric itself with the upper bound a = max(a_SM48, a_UV) and Hdot + H^2 = H0^2 (1 - 3 Omega_m/2 - 2 Omega_r); the module value is reported only"
+    },
+    "wtdiff": {
+      "lagrangian_family": "Euclidean momentum space: L = 1/4 k^2 h.h - beta/2 (k.h)^2 + gamma/2 (k.h.k) h - delta/4 k^2 h^2 (Alvarez-Blas-Garriga-Verdaguer)",
+      "GR_FP": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "WTDiff_n4": [
+        1.0,
+        0.5,
+        0.375
+      ],
+      "wrong_coefficient_control": [
+        1.0,
+        0.5,
+        0.5
+      ],
+      "source_coupling": {
+        "GR": "h.T with k.T = 0",
+        "WTDiff": "h.(T - delta_mn T/4)"
+      },
+      "amplitude": "A = T'.K^+.T (Moore-Penrose pseudo-inverse of the 10x10 kinetic matrix); analytic GR value (T'.T - T' T/2)/k^2",
+      "n_samples": 2000,
+      "rng_seed": 4901,
+      "max_rel_dev_pass": 1e-10,
+      "wrong_coefficient_min_rel_dev": 0.001
+    },
+    "w26_live": {
+      "points": "the two W48 live points of the singlet benchmark (M_eff = min(Lambda_uni, M_U) and M_eff = min(Lambda_uni, SMG)) re-evaluated with W48 pillar_m2.score_inflation_point_w261r2 on the unchanged W43 gate; the WTDiff map on the gate inputs is the identity because the WTDiff source-source amplitudes equal GR (checked above)",
+      "required_status": "ADMISSIBLE for every point, every UV baseline and both unit conventions",
+      "negative_controls_expected": {
+        "scale_only_missing_keys": [
+          "FAIL_CLOSED_INVALID"
+        ],
+        "wrong_sign_g2_minus500": [
+          "REJECT_SINGLE_CHANNEL"
+        ],
+        "coupled_5x5_chpsi_wall": [
+          "REJECT_COUPLED_SDP"
+        ],
+        "weak_coupling_wall_half_MP": [
+          "FAIL_CLOSED_INVALID"
+        ],
+        "negative_chh_wall": [
+          "REJECT_SINGLE_CHANNEL",
+          "REJECT_COUPLED_SDP"
+        ]
+      }
+    },
+    "thresholds": {
+      "breakthrough_leak_log10_max": 0.0,
+      "breakthrough_radiative_log10_max": 0.0,
+      "breakthrough_anomaly_today_log10_max": 0.0,
+      "partial_decades_decoupled_min": 10.0
+    },
+    "decision": {
+      "BREAKTHROUGH": "some T_rh in the grid with log10(L/rho_L) <= 0 and log10(|sum of post-inflation 2-loop pieces|/rho_L) <= 0, and log10(|T_anom_today|/(4 rho_L)) <= 0 and wtdiff_ok and w26_ok",
+      "PARTIAL": "not BREAKTHROUGH and decades_decoupled = gr_overshoot_MP_log10 - log10(L(T_rh,max)/rho_L) >= 10 and wtdiff_ok and w26_ok",
+      "OBSTRUCTED": "otherwise",
+      "L": "|sum over post-inflation SSB rungs of (tree + CW + 2-loop)|",
+      "wtdiff_ok": "max_rel_dev_wtdiff_vs_gr <= 1e-10 and gr_control_max_rel_dev <= 1e-10 and wrong_coefficient_min_rel_dev >= 1e-3",
+      "w26_ok": "every live status ADMISSIBLE with positive margins and every negative control in its expected set"
+    },
+    "controls_integrity": [
+      "anomaly.c_SM48 equals 73/30 exactly",
+      "anomaly.flrw_conservation_rel_residual <= 1e-8"
+    ]
+  },
+  "w2": {
+    "title": "Non-local Type II_1 + Principal3D q-deformed mode-density CKN regulator vs g-2, Casimir, MICROSCOPE, W26-1R2 and DESI+Planck",
+    "classes": {
+      "UNIV": "w multiplies every mode density: the gravitating zero-point sum and all loops (photon line in g-2, cavity modes in Casimir, inertial and gravitational vacuum-polarization energy alike)",
+      "GRAV": "w multiplies only the gravitating zero-point sum; loops and inertial masses unweighted",
+      "TRACE_NORM": "Type II_1 trace normalization Tr(1) = 1 subtracts the state-independent zero-point sum and adds rho = 3 c^2 M_P^2 H^2 with c fitted (tautological control; never counted toward PARTIAL or BREAKTHROUGH)"
+    },
+    "shapes": {
+      "Q": "w(x) = x/sinh(x) (Principal3D real-q ratio n/[n]_q with q = exp(-pi/p))",
+      "GAUSS": "w(x) = exp(-x^2)",
+      "HARD": "w(x) = 1 for x < 1 else 0 (naive CKN control)",
+      "GAMMA1": "w(x) = exp(-x) (Type II_1 Gamma clock survival, shape 1)",
+      "GAMMA2": "w(x) = (1 + x) exp(-x) (Type II_1 Gamma clock survival, shape 2)"
+    },
+    "arguments": {
+      "k": "x = k/k_c (spatial momentum)",
+      "omega": "x = sqrt(k^2 + m^2)/k_c (mode energy)"
+    },
+    "scale_rule": "k_c = kappa p_H^gamma H, p_H = 8 pi^2 M_P^2/H^2 (horizon area/4 in reduced-Planck units, the Principal3D p of the de Sitter horizon); H = H0 today",
+    "gamma_grid": [
+      0.25,
+      0.3333333333333333,
+      0.5
+    ],
+    "kappa_grid": {
+      "n": 321,
+      "log10_min": -40.0,
+      "log10_max": 40.0
+    },
+    "naturalness_kappa_range": [
+      0.1,
+      10.0
+    ],
+    "rho_match_max_dex": 1.0,
+    "rho_rule": "rho(kappa) = sum_i n_i int d^3k/(2 pi)^3 (1/2) sqrt(k^2 + m_i^2) w(x_i) for UNIV and GRAV (signed real dof n_i; bosons +, fermions -)",
+    "dof_variants": {
+      "free": "field_table as listed (gluons as 16 massless dof)",
+      "confined": "field_table with gluons, up, down and strange removed and pi (3 dof, 0.13957 GeV), K (4 dof, 0.4937 GeV), eta (1 dof, 0.54786 GeV) and eta_prime (1 dof, 0.95778 GeV) added"
+    },
+    "field_table": [
+      [
+        "photon",
+        2,
+        0.0
+      ],
+      [
+        "graviton",
+        2,
+        0.0
+      ],
+      [
+        "gluons",
+        16,
+        0.0
+      ],
+      [
+        "W",
+        6,
+        80.3692
+      ],
+      [
+        "Z",
+        3,
+        91.1876
+      ],
+      [
+        "higgs",
+        1,
+        125.2
+      ],
+      [
+        "electron",
+        -4,
+        0.00051099895
+      ],
+      [
+        "muon",
+        -4,
+        0.1056583755
+      ],
+      [
+        "tau",
+        -4,
+        1.77686
+      ],
+      [
+        "nu1",
+        -4,
+        0.0
+      ],
+      [
+        "nu2",
+        -4,
+        8.6e-12
+      ],
+      [
+        "nu3",
+        -4,
+        5e-11
+      ],
+      [
+        "up",
+        -12,
+        0.00216
+      ],
+      [
+        "down",
+        -12,
+        0.00467
+      ],
+      [
+        "strange",
+        -12,
+        0.0934
+      ],
+      [
+        "charm",
+        -12,
+        1.27
+      ],
+      [
+        "bottom",
+        -12,
+        4.18
+      ],
+      [
+        "top",
+        -12,
+        172.57
+      ],
+      [
+        "singlet_S",
+        1,
+        10000000.0
+      ],
+      [
+        "VL_2Q_2D",
+        -72,
+        3402350970.5
+      ],
+      [
+        "axion",
+        1,
+        2.57e-14
+      ],
+      [
+        "PQ_radial",
+        1,
+        1000000000000.0
+      ],
+      [
+        "Phi1",
+        4,
+        1000000000000.0
+      ],
+      [
+        "Phi2",
+        4,
+        3000000000000.0
+      ]
+    ],
+    "rows_rule": "per profile (class, shape, argument, gamma, dof variant): every kappa-grid point that is natural or rho-matched, plus every root kappa_* of |rho(kappa)| = rho_L bracketed on the grid and refined by bisection to 1e-12 in log10 kappa (root = true); per profile also n_grid_matched and min_abs_log10_rho_ratio over the whole grid",
+    "tests": {
+      "T1_g2": {
+        "formula": "delta a_e = (alpha/pi) int_0^1 dx (1 - x) [w(K_x/k_c) - 1], K_x = m_e x/sqrt(1 - x); UNIV only (GRAV and TRACE_NORM: w = 1 on loops)",
+        "abs_max": 1e-13
+      },
+      "T2_casimir": {
+        "formula": "P_w(a)/P_1(a), P_w = -(1/pi^2) sum_{m >= 1} int_0^inf dk k^3 cos(2 m a k) w(k/k_c) (ideal plates, two polarizations); UNIV only",
+        "separation_nm": 100.0,
+        "rel_dev_max": 0.01
+      },
+      "T3_microscope": {
+        "formula": "eta = |f_VP(Pt195) - f_VP(Ti48)| |w_grav(2 m_e/k_c) - w_inert(2 m_e/k_c)|, f_VP = (2 alpha/(3 pi)) [ln(1/(m_e R)) - gamma_E - 5/6] E_C/M, E_C = (3/5) Z (Z - 1) alpha hbar c/R, R = 1.2 A^(1/3) fm, M = A amu; GRAV: w_grav = w, w_inert = 1; UNIV: both w; TRACE_NORM: both 1",
+        "materials": {
+          "Ti": [
+            22,
+            48
+          ],
+          "Pt": [
+            78,
+            195
+          ]
+        },
+        "eta_max": 1e-15
+      },
+      "T4_w26": {
+        "formula": "UNIV: Minkowski continuation x = -i y, y = sqrt(s)/k_c, of the propagator w/k_E^2 on s in (0, 100 k_c^2]: continuable (closed-form holomorphic extension exists), n_neg_weight_poles = 0, min_cut_spectral_weight >= -1e-12 (spectral weight -(1/pi) Im w_M(s + i0)/s in units of 1/k_c^2), growth_excess = max over y in [1, 10] at least 0.05 from poles of ln|w_M| - 2 ln(y^2) <= ln 10; all classes: live W43 gate on the W48 singlet benchmark ADMISSIBLE",
+        "y_max": 10.0,
+        "growth_excess_max": 2.302585092994046,
+        "spectral_weight_min": -1e-12
+      },
+      "T5_desi": {
+        "formula": "self-consistent Friedmann 3 M_P^2 H^2 = rho_m + rho_r + rho_X(H) with rho_X the profile's rho at k_c(H); kappa re-solved for every trial (Omega_m, h) from rho_X(H0) = 3 M_P^2 H0^2 Omega_X on the branch of the root; delta chi2 versus the CPL reference, q0 from H(z); evaluated at root rows only (null elsewhere counts as fail)"
+      }
+    },
+    "decision": {
+      "BREAKTHROUGH": "a row with class in {UNIV, GRAV}, natural kappa, rho_match, rho > 0 and T1..T5 all pass",
+      "PARTIAL": "not BREAKTHROUGH and a row with class in {UNIV, GRAV}, natural kappa, rho_match and at least 4 of T1..T5 passing",
+      "OBSTRUCTED": "otherwise"
+    },
+    "controls_integrity": [
+      "the g-2 kernel with a massive photon of mass 0.1 m_e (w = 1) reproduces the closed-form one-loop result to <= 1e-8 relative",
+      "Casimir with w = 1 reproduces -pi^2/(240 a^4) to <= 1e-6 relative",
+      "the CPL reference chi2 is <= the LCDM chi2 in the same likelihood"
+    ],
+    "profiles_required": {
+      "UNIV": "every shape x argument x gamma x dof variant (60 profiles)",
+      "GRAV": "every shape x argument x gamma x dof variant (60 profiles)",
+      "TRACE_NORM": "exactly one profile labelled shape Q, argument k, gamma 0.25, dof free; there kappa is the fitted c and rho = 3 kappa^2 M_P^2 H0^2 (report-only)"
+    }
+  },
+  "w3": {
+    "title": "C^infty-ramped Principal3D compression and dynamical INV-1 back-reaction",
+    "design": "W45 design A (real q = exp(-pi/p), p = floor(A/4) + 2); a compression with N shells keeps K-types j = |k0| .. |k0| + N (W45 gn_classical nsh = N)",
+    "areas_log2": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "ramp": {
+      "psi": "psi(t) = f(t)/(f(t) + f(1 - t)), f(t) = exp(-1/t) for t > 0 else 0",
+      "chi": "chi(x) = 1 for x <= N - Delta, psi((N - x)/Delta) for N - Delta < x < N, 0 for x >= N",
+      "coupling_rule": "the shell coupling C_j between shells s - 1 and s (s = j - |k0| in 1..N) is multiplied by chi(s - 1/2); Delta = 0 is the hard W45/W48 edge",
+      "n_eff": "sum_{s=1}^{N} chi(s - 1/2)",
+      "deltas": [
+        1,
+        2,
+        3
+      ],
+      "ramp_shells": [
+        4,
+        5
+      ],
+      "hard_shells": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "exchange": {
+      "definition": "eps = ||R^dagger R - 1||_2, R = R_A (R_B)_21^(-1) (W45 s2_hopf.r_unitarity_diagnostic convention) on g (x) f (gf) and g (x) g (gg); eps_ir = the same norm restricted to the columns of the first two K-types of each factor",
+      "pass_max": 1e-08,
+      "pass_areas_log2": [
+        20,
+        21
+      ],
+      "pass_shells": [
+        4,
+        5
+      ],
+      "ir_max": 1e-13,
+      "resolution_guard": "a ramp row counts only if its eps is below the hard-edge eps at N_ctl = floor(n_eff) shells (same area and product)",
+      "partial_improvement_factor_min": 2.0,
+      "partial_area_log2": 21,
+      "partial_shells": 4
+    },
+    "single_particle": {
+      "definition": "max IR Hermiticity defect of the ramped q-deformed single-particle generators of g, f, fbar at N(A) = floor(log2 A) - 2 shells (three lowest K-types)",
+      "ir_hermiticity_max": 1e-13
+    },
+    "alpha_cg": {
+      "definition": "alpha(A) = log2(S(A)/S(A/2)), S = 2 ln C(k) + (48 n - 1) ln 2 + 2 ln dim_g, dim_g = (floor(log2 A) + 1)^2 - 4, C(k) = Gamma(2k + 1)/(Gamma(k + 1)^2 (k + 1)), k = n/2 (W48 horizon.entropy); n = 2 R((R(sqrt(A/a)) + 1)^2/2) with R_D(y) = sum_{i >= 1} psi((y - i)/D + 1) for D = Delta_cell >= 1 and R_0 = floor (W48)",
+      "cells": {
+        "species": "cell_area of the pinned W48 horizon.json (66553.85410534235)",
+        "bh_min": "4 (48 + 2) ln 2",
+        "planck": 1.0
+      },
+      "delta_cells": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "areas_log2": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "band_max_gap": 0.02,
+      "band_areas_log2": [
+        20,
+        21
+      ],
+      "monotone_cell": "bh_min",
+      "monotone_areas_log2": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    "dynamical": {
+      "matter_block": "INV-1 Weyl Fock block: 4 modes (u_L, d_L, nu_L, e_L of one color), U(1)_{B-L} charges (1/3, 1/3, -1, -1), J_0 = sum q_a n_a, T_00 = sum eps_a n_a with eps_a = (1, 2, 3, 4); 16 states",
+      "geometry": "q-deformed graviton g (W45 particle('g', N_c, p, 'A')) at N_c = min(N(A), 6) shells",
+      "strength": "lambda(A) = 4 pi/A",
+      "models": {
+        "BR_MIN": "K_i -> K_i (x) 1 + lambda L_i (x) J_0; L_i -> L_i (x) 1",
+        "BR_STRESS": "K_z -> K_z (x) 1 + lambda 1 (x) T_00; other generators X -> X (x) 1",
+        "BR_DRESS": "X -> U (X (x) 1) U^dagger, U = exp(i lambda K_z (x) J_0) (coboundary control)"
+      },
+      "ir_defect": "max over the 15 Lorentz pairs of the commutator defect [X', Y'] - sum of target terms built from the deformed generators, restricted to the IR columns (three lowest K-types (x) all 16 Fock states), spectral norm",
+      "cocycle_rel_residual": "max over pairs of ||delta([X, Y]) - [rho(X), delta(Y)] - [delta(X), rho(Y)]||_IR / max ||delta(X)||_IR with delta = d/d lambda of the deformed generators at lambda = 0 (computed exactly; a coboundary gives 0)",
+      "ghosts": "sum over n in {2, 3, 4} lines, through-line numbers t = n, n - 2, ... >= 0 and charge sectors J of the Fock block of the W45 inertia(outgoing_sign(n, t) loop_gram(n, -delta_J, t)) negative counts, delta_J = 2 cosh(pi/p_J), p_J = p (1 + lambda J)",
+      "areas_log2": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "slope_fit_areas_log2": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "slope_window": [
+        -2.3,
+        -1.7
+      ],
+      "noncoboundary_min_rel_residual": 0.001,
+      "ir_hermiticity_max": 1e-13,
+      "ghost_max": 0
+    },
+    "decision": {
+      "exchange_pass": "some Delta >= 1 with, for every N in pass_shells, A in pass_areas and product in {gf, gg}: eps < 1e-8, eps_ir <= 1e-13 and the resolution guard",
+      "exchange_partial": "some Delta >= 1 with, at A = 2^21 and N = 4: max over products of eps_ramp <= (max over products of eps_hard at N = 4)/2, eps_ir <= 1e-13 and the resolution guard for both products",
+      "single_ok": "max single-particle IR Hermiticity over all ramp rows <= 1e-13",
+      "alpha_pass": "some Delta_cell >= 1 with |alpha_species - 1| <= 0.02 at 2^20 and 2^21 and |alpha_bh_min - 1| non-increasing over 2^12..2^21",
+      "dyn_pass": "a BR_MIN or BR_STRESS model with cocycle_rel_residual >= 1e-3 at every area, OLS slope of ln(ir_defect) on ln(A) over 2^14..2^20 in [-2.3, -1.7], max IR Hermiticity <= 1e-13 and 0 ghosts",
+      "BREAKTHROUGH": "exchange_pass and single_ok and alpha_pass and dyn_pass",
+      "PARTIAL": "not BREAKTHROUGH and ((exchange_pass or exchange_partial) and single_ok, or dyn_pass)",
+      "OBSTRUCTED": "otherwise"
+    },
+    "controls_integrity": {
+      "w48_exchange_gf_hard_4shell_2p21": {
+        "value": 2.3690694575174092e-08,
+        "rel_tol": 1e-06
+      },
+      "w48_alpha_species_hard_2p21": {
+        "value": 1.162012151207426,
+        "abs_tol": 1e-09
+      },
+      "dress_control_max_cocycle_rel_residual": 1e-08
+    }
+  },
+  "w4": {
+    "title": "Kaloper-Padilla 4-form sequestering with C1a-N1 threshold jumps and the discrete Bridge A k_dS level",
+    "jump_source": "the W1 post-inflation SSB rungs (tree + CW + 2-loop) of C1a_N1_inflation_corridor_lS5e_7",
+    "history": "radiation era from T_rh,max with g_star(T) of the C1a-N1 spectrum, then matter and Lambda eras with Planck 2018 h and Omega_m; turnaround after N_turn e-folds beyond today and a time-symmetric crunch",
+    "N_turn_grid": [
+      0.5,
+      1.0,
+      2.0,
+      5.0
+    ],
+    "residual_rule": "r_i = |Delta V_i| f_i, f_i = (4-volume before the jump at T_c,i = vev_i)/(total 4-volume to the crunch); jumps sequestered iff log10(sum r_i/rho_L) <= 0 for every N_turn",
+    "traps": {
+      "graviton_loop": "rho_grav = 2 Lambda_sp^4/(64 pi^2), Lambda_sp = W48 species_ceiling_100p5_GeV of the singlet benchmark; fires iff log10(rho_grav/rho_L) > 0",
+      "eternal_inflation": "P_zeta(chi) = V/(24 pi^2 M_P^4 eps_V) on the Einstein-frame plateau V = lambda_S M_P^4/(4 xi_S^2) (1 - exp(-2 chi/(sqrt(6) M_P)))^2 with the W48 benchmark lambda_S and xi_S, chi in [0, 100 M_P]; fires iff max P_zeta >= 1",
+      "retrocausal": "fires iff the W48 +2 sigma Higgs quartic minimum lH_min_top_p2sigma <= 0 (a deeper future vacuum would need a retro-tuned flux)",
+      "non_circularity": "fires iff n_fitted_params_for_rho_Lambda >= 1, recomputed by the reducer as 0 when |log10(matter_trace_residual(N_turn)/rho_L)| <= 1 for every N_turn in the frozen grid (no parameter has to be chosen) and 1 otherwise (the turnaround time must be fitted)"
+    },
+    "kds": {
+      "rule": "Lambda_k = Lambda_obs k_dS/k; adjacent-level fractional spacing 1/k_dS; max |1 + w| on z in [0, 3] from one level transition",
+      "observable_min_abs_1_plus_w": 0.001
+    },
+    "desi_variants": [
+      "kdS_lattice_LCDM",
+      "linear_crunch_field"
+    ],
+    "decision": {
+      "BREAKTHROUGH": "jumps sequestered and none of graviton_loop, eternal_inflation, retrocausal, non_circularity fires and min over DESI variants with q0 < 0 of delta chi2 <= 5.991",
+      "PARTIAL": "not BREAKTHROUGH and jumps sequestered",
+      "OBSTRUCTED": "otherwise"
+    },
+    "matter_trace_rule": "Kaloper-Padilla Lambda_eff = (1/4) <T^mu_mu> of matter and radiation averaged over the whole 4-volume of the frozen history for each N_turn, in GeV^4",
+    "f_by_Nturn_keys": "keys are decimal strings of the N_turn values (parsed as floats by the reducer)"
+  },
+  "result_schemas": {
+    "common": "every results file is strict JSON (RFC 8259, finite floats) with keys mechanism, schema_version = 1, inputs (sha256 of every pinned input it read) and the mechanism keys below",
+    "w1": {
+      "rho_Lambda_obs_GeV4": "float",
+      "gr_overshoot_MP_log10": "float",
+      "H_inf_GeV": "float",
+      "eps_H": "float",
+      "T_rh_grid_GeV": "list[float]",
+      "rungs": "list of {name, scale_GeV, ssb: bool, vev_GeV: float|null, delta_rho_tree_GeV4, delta_rho_1loop_CW_GeV4, delta_rho_2loop_GeV4, delta_rho_1loop_RG_to_MU_GeV4}",
+      "anomaly": "{c_SM48: [int, int], a_SM48: [int, int], c_UV: [int, int], a_UV: [int, int], T_anom_today_GeV4, T_anom_end_inflation_GeV4, rho_crit_end_inflation_GeV4, flrw_conservation_rel_residual, qcd_vacuum_energy_GeV4}",
+      "wtdiff": "{n_samples, max_rel_dev_wtdiff_vs_gr, gr_control_max_rel_dev, wrong_coefficient_min_rel_dev}",
+      "w26": "{points: list of {M_eff_GeV, baselines: {name: {status_dimless, status_phys, min_single_margin, min_coupled_margin}}}, negative_controls: {name: status}}"
+    },
+    "w2": {
+      "t4": "{CLASS|SHAPE: {continuable: bool, n_neg_weight_poles: int, min_cut_spectral_weight: float|null, growth_excess: float|null, gate_status: str}}",
+      "profiles": "list of {class, shape, argument, gamma, dof, n_grid_matched: int, min_abs_log10_rho_ratio: float, rows: list of {kappa, root: bool, k_c_GeV, rho_GeV4, T1_delta_a_e, T2_casimir_ratio, T3_eta, T5: null | {delta_chi2, q0}}}",
+      "controls": "{g2_massive_photon_rel_err, casimir_w1_rel_err, chi2_cpl_ref, chi2_lcdm}",
+      "obstruction_bounds": "report-only: {CLASS|SHAPE: {k_c_min_T1_GeV, k_c_min_T2_GeV, k_c_min_T3_GeV}}"
+    },
+    "w3": {
+      "exchange": "list of {area, p, shells, delta, product, eps_full, eps_ir, n_eff, dim}",
+      "single": "list of {area, shells, delta, ir_hermiticity}",
+      "alpha": "list of {cell, cell_area, delta_cell, area, alpha, n_cont, S}",
+      "dynamical": "list of {model, area, lambda, n_shells, ir_defect, ir_hermiticity, ghosts, cocycle_rel_residual}"
+    },
+    "w4": {
+      "jumps": "list of {name, delta_V_GeV4, T_c_GeV, f_by_Nturn: {N_turn as string: float}}",
+      "traps": "{graviton_loop_rho_GeV4, Lambda_sp_GeV, eternal_inflation_P_zeta_max, eternal_inflation_chi_at_P1_over_MP: float|null, lH_min, n_fitted_params_for_rho_Lambda: int}",
+      "kds": "{k_dS, fractional_spacing, max_abs_1_plus_w}",
+      "desi": "{variants: {name: {delta_chi2, q0}}, chi2_cpl_ref}",
+      "matter_trace_residual_by_Nturn": "report-only {N_turn: GeV4}"
+    }
+  },
+  "integrity": {
+    "required_ledger": {
+      "host": "spark-0808",
+      "arch": "aarch64",
+      "paid_usd": 0.0,
+      "peak_rss_mb_max": 3000.0,
+      "threads": 4,
+      "max_workers": 3,
+      "summary_complete": true
+    },
+    "forbidden_hosts": [
+      "ricfulopdgx",
+      "spark-5da5.local"
+    ],
+    "ledger_hashes": "the ledger records sha256 for each results file; the verdict recomputes and compares",
+    "strict_json": "RFC 8259, allow_nan = false, finite floats only"
+  },
+  "preregistered_expectations": {
+    "note": "non-binding expectations written before any production run; the reducer ignores them",
+    "w1": "PARTIAL: constant pre-inflation vacuum pieces become an integration constant; post-inflation SSB jumps (PQ dominated) and 2-loop shifts remain",
+    "w2": "OBSTRUCTED: natural rho-matched profiles fail g-2/Casimir (UNIV) or MICROSCOPE and acceleration (GRAV)",
+    "w3": "ramp exchange unknown; non-coboundary back-reaction expected near slope -1 (rigidity)",
+    "w4": "PARTIAL: early jumps sequestered; graviton-loop, eternal-inflation and non-circularity traps fire"
+  }
+}
