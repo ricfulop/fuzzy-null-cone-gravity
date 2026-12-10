@@ -22,7 +22,7 @@ All Spark evidence comes from run `cf36e786-bd50-49c3-b6ba-92034a3899d9` on spar
 | W49 Task-0 bytes (design gate, verdict, gate tests) at merge | identical |
 | W49 `reproduce.py --check` (isolated `python -I -B` child, fresh no-hardlinks clone at the merge) | `UNIFIED_EIKONAL_CINF_3PM_VERIFIED` |
 | W49 pytest | 22 passed |
-| W49 Lean (lean -j1, pure Init) | 14 theorems, 14/14 live mutations killed |
+| W49 Lean (lean -j1, pure Init) | 14 theorems, 14/14 live mutations killed. W49's checker never runs `#print axioms`; the audit's own run finds `propext` and `Quot.sound` in two theorems and no axioms in the other twelve |
 | W49 integrity manifest and mirror | match |
 | Forbidden ancestors (`c3c4dca4`, `a0a5f688`, `417c8bef`, `1f63a926`) | absent from the W49 merge and from this audit branch (`merge-base --is-ancestor` exit 1 for each) |
 | Audit Task-0 freeze | `ccbb33ec`; the three Task-0 files are byte-unchanged at the final commit |
@@ -31,7 +31,7 @@ Records: [custody.json](results/custody.json) and [static.json](results/static.j
 
 **Static audit (A2, A9).** [static.json](results/static.json) lists 40 fields whose W49 value is fixed by construction rather than measured: 11 literal-gated fields, 11 Lean literals, 10 self-referential checks and 8 hard-coded inputs. One example is the `eft_live.py` lines 87 to 95 coupling vector scored as "live". W49's report uses proof language for finite-grid checks at line 47 ("step-halving proof … refuting both $O(1)$ kinks and $O(h^{-1/2})$ cusps", from two step sizes at four $\alpha$) and at line 59 ("These results certify …").
 
-**Printed numbers (A1).** 251 numbers printed in W49's report.md were matched to committed records: 0 mismatches and 2 unsourced. The unsourced pair is the snapshot archive gzip sizes 1,788,410 and 1,788,427 bytes on line 9, which appear in neither the ledger nor the run log ([report_numbers.json](results/report_numbers.json)).
+**Printed numbers (A1).** 251 numbers printed in W49's report.md were matched to committed records: 0 mismatches and 2 unsourced. The unsourced pair is the snapshot archive gzip sizes 1,788,410 and 1,788,427 bytes on line 9, which appear in neither the ledger nor the run log ([report_numbers.json](results/report_numbers.json)). Three printed comparisons match their sources but need care. W49's table on line 39 sets Wave 48's $+0.01785$, the sub-ceiling minimum over $E \in [0.01, 20]\,M_P$, against W49's $+3.41\times10^{-5}$, the minimum over all $\alpha$ including $E < 0.01\,M_P$; over that domain Wave 48 also gives $3.409\times10^{-5}$. "Through $n = 40$" on line 17 samples $n \in \{1, 2, 3, 5, 10, 20, 40\}$, and the "91 uniform steps" on line 19 are 91 points, or 90 steps.
 
 ## Probe 1: kernel rebuild, partial waves, AMD-01 and the species ceiling
 
