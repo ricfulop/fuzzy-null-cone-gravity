@@ -1,0 +1,4787 @@
+{
+ "note": "Every number printed in report.md and README.md, with where it comes from. 'numbers' are read directly from a results file (R) or the gate (G) with the given Python path; 'derived' are computed with the preamble below (frozen reducer functions on the results); 'module_values' are read from lane source or inputs; 'filled_placeholders' are taken from results/verdict.json and results/lean.json. text == format.format(value) was asserted for every entry. Generated from: exploratory/wave49_moonshot_cc_dynamical_p3d/results.",
+ "preamble": "import importlib.util, json, math, sys\nfrom pathlib import Path\nsys.dont_write_bytecode = True\nLANE = Path(\"exploratory/wave49_moonshot_cc_dynamical_p3d\")      # run from the repository root\nRES = LANE / \"results\"                                            # the harvested Spark results\n_spec = importlib.util.spec_from_file_location(\"w49_verdict_numbers\", LANE / \"verdict.py\")\nV = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(V)\nG = V.load_gate()\nR1, R2, R3, R4 = (V.strict_load(RES / n) for n in (\"w1_unimodular.json\", \"w2_ckn_regulator.json\",\n                                                    \"w3_p3d_ramp_dynamical.json\", \"w4_sequestering_kds.json\"))\nM1 = V.w1_metrics(R1, G); L1 = V.w1_label(M1, G)\nM2 = V.w2_metrics(R2, G); L2 = V.w2_label(M2)\nM3 = V.w3_metrics(R3, G); L3 = V.w3_label(M3, G)\nM4 = V.w4_metrics(R4, G, M1); L4 = V.w4_label(M4, G)\nRAW2 = [(p, r) for p in R2[\"profiles\"] for r in p[\"rows\"]]                 # same order as M2[\"rows\"]\nDYN2 = [(m, p, r) for m, (p, r) in zip(M2[\"rows\"], RAW2) if m[\"class\"] in (\"UNIV\", \"GRAV\")]\nGOOD2 = [(m, p, r) for (m, p, r) in DYN2 if m[\"natural\"] and m[\"matched\"]]\nROOTS2 = [(m, p, r) for m, (p, r) in zip(M2[\"rows\"], RAW2) if m[\"root\"]]\nPOS2 = [(m, p, r) for (m, p, r) in ROOTS2 if m[\"class\"] in (\"UNIV\", \"GRAV\") and m[\"rho_positive\"] and r[\"T5\"] is not None]\nX3 = M3[\"exchange\"]\nMR = V.strict_load(RES / \"w2_missed_roots.json\")                             # report-only W2 rescan\ndef ROW2(cls, shape, arg, gamma, dof, log10_kappa, root=False):           # one reducer row of W2 by its grid point\n    hit = [m for m in M2[\"rows\"] if (m[\"class\"], m[\"shape\"], m[\"argument\"], m[\"dof\"], m[\"root\"]) == (cls, shape, arg, dof, root)\n           and abs(m[\"gamma\"] - gamma) < 1e-12 and abs(math.log10(m[\"kappa\"]) - log10_kappa) < 1e-9]\n    assert len(hit) == 1, (cls, shape, arg, gamma, dof, log10_kappa)\n    return hit[0]",
+ "numbers": [
+  {
+   "key": "g_rhoL",
+   "text": "2.51e-47",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['constants']['rho_Lambda_obs_GeV4']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w1_leak_max",
+   "text": "0",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w1']['thresholds']['breakthrough_leak_log10_max']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w1_anom_max",
+   "text": "0",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w1']['thresholds']['breakthrough_anomaly_today_log10_max']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w1_decades_min",
+   "text": "10",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w1']['thresholds']['partial_decades_decoupled_min']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w1_maxrel",
+   "text": "1e-10",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w1']['wtdiff']['max_rel_dev_pass']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w1_wrong_min",
+   "text": "0.001",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w1']['wtdiff']['wrong_coefficient_min_rel_dev']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w1_nsamples",
+   "text": "2000",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w1']['wtdiff']['n_samples']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w1_seed",
+   "text": "4901",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w1']['wtdiff']['rng_seed']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w1_trh_n",
+   "text": "41",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w1']['T_rh_grid']['n']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w1_trh_min",
+   "text": "0.004",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w1']['T_rh_grid']['min_GeV']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w2_t1",
+   "text": "1e-13",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w2']['tests']['T1_g2']['abs_max']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w2_t2",
+   "text": "0.01",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w2']['tests']['T2_casimir']['rel_dev_max']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w2_t2_nm",
+   "text": "100",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w2']['tests']['T2_casimir']['separation_nm']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w2_t3",
+   "text": "1e-15",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w2']['tests']['T3_microscope']['eta_max']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w2_t4_growth",
+   "text": "2.303",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w2']['tests']['T4_w26']['growth_excess_max']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w2_t4_sw",
+   "text": "-1e-12",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w2']['tests']['T4_w26']['spectral_weight_min']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_dchi2",
+   "text": "5.991",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['desi_planck_likelihood']['delta_chi2_pass_max']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w2_nat_lo",
+   "text": "0.1",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w2']['naturalness_kappa_range'][0]",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w2_nat_hi",
+   "text": "10",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w2']['naturalness_kappa_range'][1]",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w2_match",
+   "text": "1",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w2']['rho_match_max_dex']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w2_kgrid_n",
+   "text": "321",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w2']['kappa_grid']['n']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w2_kgrid_lo",
+   "text": "-40",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w2']['kappa_grid']['log10_min']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w2_kgrid_hi",
+   "text": "40",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w2']['kappa_grid']['log10_max']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w3_pass",
+   "text": "1e-08",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w3']['exchange']['pass_max']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w3_irmax",
+   "text": "1e-13",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w3']['exchange']['ir_max']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w3_band",
+   "text": "0.02",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w3']['alpha_cg']['band_max_gap']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w3_slope_lo",
+   "text": "-2.3",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w3']['dynamical']['slope_window'][0]",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w3_slope_hi",
+   "text": "-1.7",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w3']['dynamical']['slope_window'][1]",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w3_noncob",
+   "text": "0.001",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w3']['dynamical']['noncoboundary_min_rel_residual']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w3_herm",
+   "text": "1e-13",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w3']['single_particle']['ir_hermiticity_max']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w3_ctl_rel",
+   "text": "1e-06",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w3']['controls_integrity']['w48_exchange_gf_hard_4shell_2p21']['rel_tol']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w3_ctl_alpha",
+   "text": "1.162012151207426",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{!r}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w3']['controls_integrity']['w48_alpha_species_hard_2p21']['value']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w3_alpha_tol",
+   "text": "1e-09",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w3']['controls_integrity']['w48_alpha_species_hard_2p21']['abs_tol']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w3_dress_max",
+   "text": "1e-08",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w3']['controls_integrity']['dress_control_max_cocycle_rel_residual']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_w4_obs",
+   "text": "0.001",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['w4']['kds']['observable_min_abs_1_plus_w']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_kds",
+   "text": "1.190741e+123",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.6e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['constants']['k_dS_bridgeA']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_rss_max",
+   "text": "3000",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['integrity']['required_ledger']['peak_rss_mb_max']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "w1_hinf",
+   "text": "1.500e+13",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['H_inf_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_hds",
+   "text": "2.388e+12",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['H_inf_over_2pi_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_trhmax",
+   "text": "2.848e+15",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['T_rh_max_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_gstar",
+   "text": "185",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['g_star_check']['g_star']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_gstar_sm",
+   "text": "106.75",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['g_star_check']['g_star_SM']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_desert",
+   "text": "78.25",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['g_star_check']['desert_dof']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_desert_b",
+   "text": "10",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['g_star_check']['desert_bosonic_dof']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_desert_f",
+   "text": "78",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['g_star_check']['desert_fermionic_dof']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_nB",
+   "text": "38",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['g_star_check']['n_B_uv']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_nF",
+   "text": "168",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['g_star_check']['n_F_uv']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_vev_qcd",
+   "text": "0.15",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['rungs'][0]['vev_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_vev_ew",
+   "text": "246.22",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['rungs'][1]['vev_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_vev_s",
+   "text": "1e+10",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['rungs'][2]['vev_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_vev_pq",
+   "text": "1e+12",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['rungs'][4]['vev_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_pq_tree",
+   "text": "-1.000e+46",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['rungs'][4]['delta_rho_tree_GeV4']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_pq_cw",
+   "text": "-1.187e+46",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['rungs'][4]['delta_rho_1loop_CW_GeV4']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_leak_gev4",
+   "text": "-2.186e+46",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['leak_by_T_rh'][-1]['leak_GeV4']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_wt_dev",
+   "text": "1.41e-12",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['max_rel_dev_wtdiff_vs_gr']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_gr_ctl",
+   "text": "2.05e-12",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['gr_control_max_rel_dev']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_wrong",
+   "text": "0.0",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.1f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['wrong_coefficient_min_rel_dev']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_wrong_tlmax",
+   "text": "3.07e-12",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['wrong_coefficient_traceless_max_rel_dev']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_full_min",
+   "text": "8.31e-05",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['wrong_coefficient_full_coupling_min_rel_dev']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_full_med",
+   "text": "0.437",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['wrong_coefficient_full_coupling_median_rel_dev']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_full_max",
+   "text": "2209.7",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.1f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['wrong_coefficient_full_coupling_max_rel_dev']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_brk_min",
+   "text": "6.40e-06",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['beta_gamma_breaking_control']['traceless_coupling_rel_dev']['min']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_brk_med",
+   "text": "0.0336",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['beta_gamma_breaking_control']['traceless_coupling_rel_dev']['median']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_brk_max",
+   "text": "169.98",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['beta_gamma_breaking_control']['traceless_coupling_rel_dev']['max']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_weyl_gr",
+   "text": "0.8660",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['weyl_zero_mode_residual']['GR_FP']['max']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_weyl_wt",
+   "text": "2.6e-16",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.1e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['weyl_zero_mode_residual']['WTDiff_n4']['max']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_weyl_brk",
+   "text": "0.2646",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['weyl_zero_mode_residual']['beta_gamma_breaking_control']['max']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_weyl_wrong_min",
+   "text": "0.5000",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['weyl_zero_mode_residual']['wrong_coefficient_control']['min']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_zm_gr",
+   "text": "4",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['zero_mode_count']['GR_FP']['min']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_zm_wt",
+   "text": "4",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['zero_mode_count']['WTDiff_n4']['min']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_zm_brk",
+   "text": "3",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['zero_mode_count']['beta_gamma_breaking_control']['min']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_zm_wrong",
+   "text": "3",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['zero_mode_count']['wrong_coefficient_control']['min']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_hess",
+   "text": "1.000",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['gr_control_hessian_convention_max_rel_dev']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_conserv",
+   "text": "1.2e-15",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.1e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['source_conservation_max_rel_residual']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_c_sm",
+   "text": "73/30",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{0[0]}/{0[1]}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['anomaly']['c_SM48']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_a_sm",
+   "text": "253/90",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{0[0]}/{0[1]}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['anomaly']['a_SM48']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_c_uv",
+   "text": "137/40",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{0[0]}/{0[1]}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['anomaly']['c_UV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_a_uv",
+   "text": "407/120",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{0[0]}/{0[1]}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['anomaly']['a_UV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_flrw",
+   "text": "2.29e-13",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['anomaly']['flrw_conservation_rel_residual']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_margin_rel",
+   "text": "4.06e-11",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['w26']['max_rel_margin_diff_vs_w48']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_status_mm",
+   "text": "0",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['w26']['status_mismatches_vs_w48']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_nc_mm",
+   "text": "0",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['w26']['negative_control_mismatches_vs_w48']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_npts",
+   "text": "2",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "len(R['w26']['points'])",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_nbase",
+   "text": "2",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "len(R['w26']['points'][0]['baselines'])",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_nnc",
+   "text": "5",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "len(R['w26']['negative_controls'])",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_t4_q_poles",
+   "text": "2",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['t4']['UNIV|Q']['n_neg_weight_poles']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_t4_gauss_growth",
+   "text": "90.79",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['t4']['UNIV|GAUSS']['growth_excess']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_t4_g1_sw",
+   "text": "-318.31",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['t4']['UNIV|GAMMA1']['min_cut_spectral_weight']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_t4_g2_sw",
+   "text": "-0.1388",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['t4']['UNIV|GAMMA2']['min_cut_spectral_weight']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_ctl_g2",
+   "text": "2.41e-16",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['controls']['g2_massive_photon_rel_err']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_ctl_cas",
+   "text": "2.35e-10",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['controls']['casimir_w1_rel_err']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_ctl_cpl",
+   "text": "6.765",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['controls']['chi2_cpl_ref']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_ctl_lcdm",
+   "text": "10.551",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['controls']['chi2_lcdm']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_ob_t1_Q",
+   "text": "18.36",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['obstruction_bounds']['UNIV|Q']['k_c_min_T1_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_ob_t2_Q",
+   "text": "1.76e-08",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['obstruction_bounds']['UNIV|Q']['k_c_min_T2_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_ob_t3_Q",
+   "text": "34.47",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['obstruction_bounds']['GRAV|Q']['k_c_min_T3_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_ob_t1_GAUSS",
+   "text": "44.96",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['obstruction_bounds']['UNIV|GAUSS']['k_c_min_T1_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_ob_t2_GAUSS",
+   "text": "4.3e-08",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['obstruction_bounds']['UNIV|GAUSS']['k_c_min_T2_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_ob_t3_GAUSS",
+   "text": "84.43",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['obstruction_bounds']['GRAV|GAUSS']['k_c_min_T3_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_ob_t1_HARD",
+   "text": "0.1677",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['obstruction_bounds']['UNIV|HARD']['k_c_min_T1_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_ob_t2_HARD",
+   "text": "null",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "json",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['obstruction_bounds']['UNIV|HARD']['k_c_min_T2_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_ob_t3_HARD",
+   "text": "0.001022",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['obstruction_bounds']['GRAV|HARD']['k_c_min_T3_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_ob_t1_GAMMA1",
+   "text": "3.165e+06",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['obstruction_bounds']['UNIV|GAMMA1']['k_c_min_T1_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_ob_t2_GAMMA1",
+   "text": "3.02e-08",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['obstruction_bounds']['UNIV|GAMMA1']['k_c_min_T2_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_ob_t3_GAMMA1",
+   "text": "6.974e+06",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['obstruction_bounds']['GRAV|GAMMA1']['k_c_min_T3_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_ob_t1_GAMMA2",
+   "text": "31.79",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['obstruction_bounds']['UNIV|GAMMA2']['k_c_min_T1_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_ob_t2_GAMMA2",
+   "text": "3.01e-08",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['obstruction_bounds']['UNIV|GAMMA2']['k_c_min_T2_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_ob_t3_GAMMA2",
+   "text": "59.7",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "path": "R['obstruction_bounds']['GRAV|GAMMA2']['k_c_min_T3_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_step",
+   "text": "0.0002",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['scan']['step_dex']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_profiles",
+   "text": "60",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['scan']['profiles']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_points",
+   "text": "10001",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['scan']['points']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_stored",
+   "text": "10",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['natural_window_roots']['stored']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_scan",
+   "text": "12",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['natural_window_roots']['scan']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_missed",
+   "text": "2",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['natural_window_roots']['missed']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_notfound",
+   "text": "0",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "len(R['natural_window_roots']['stored_not_found_by_scan'])",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_k1",
+   "text": "1.4229",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['missed'][0]['kappa']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_k2",
+   "text": "1.7624",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['missed'][1]['kappa']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_kc1",
+   "text": "7.93e-12",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['missed'][0]['k_c_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_kc2",
+   "text": "9.83e-12",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['missed'][1]['k_c_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_d1",
+   "text": "453.20",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['missed'][0]['T5']['delta_chi2']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_q1",
+   "text": "+0.500",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:+.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['missed'][0]['T5']['q0']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_clo2",
+   "text": "True",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['missed'][1]['closure_ok']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_feas2",
+   "text": "False",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['missed'][1]['t5_feasible']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_cell_lo",
+   "text": "0",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['missed'][0]['grid_cell_log10_kappa'][0]",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_cell_hi",
+   "text": "0.25",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['missed'][0]['grid_cell_log10_kappa'][1]",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_cell_n",
+   "text": "2",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['missed'][0]['scan_crossings_in_grid_cell']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_univ_npass",
+   "text": "1",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "max(m['rows']['UNIV']['reducer_n_pass'] for m in R['missed'])",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_grav_npass",
+   "text": "3",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "max(m['rows']['GRAV']['reducer_n_pass'] for m in R['missed'])",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_eta",
+   "text": "6.824e-06",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "max(m['rows']['GRAV']['T3_eta'] for m in R['missed'])",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_dae",
+   "text": "-1.161e-03",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "min(m['rows']['UNIV']['T1_delta_a_e'] for m in R['missed'])",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_cas_lo",
+   "text": "-1.89e-10",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "min(m['rows']['UNIV']['T2_casimir_ratio'] for m in R['missed'])",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_cas_hi",
+   "text": "-8.05e-11",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "max(m['rows']['UNIV']['T2_casimir_ratio'] for m in R['missed'])",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_lab_h",
+   "text": "OBSTRUCTED",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['frozen_reducer']['harvested']['label']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_lab_a",
+   "text": "OBSTRUCTED",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['frozen_reducer']['with_missed_roots_added']['label']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_max_h",
+   "text": "3",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['frozen_reducer']['harvested']['max_pass_natural_matched']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_max_a",
+   "text": "3",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['frozen_reducer']['with_missed_roots_added']['max_pass_natural_matched']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_nm_h",
+   "text": "54",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['frozen_reducer']['harvested']['n_dynamical_natural_matched_rows']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "mr_nm_a",
+   "text": "58",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_missed_roots.json",
+   "path": "R['frozen_reducer']['with_missed_roots_added']['n_dynamical_natural_matched_rows']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w2_nshapes",
+   "text": "5",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "len(G['w2']['shapes'])",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "w3_ctl_maxrel",
+   "text": "1.94e-08",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "path": "R['controls']['w48_exchange_max_rel_diff']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w3_ctl_21",
+   "text": "1.94e-08",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "path": "R['controls']['w48_exchange_gf_hard_4shell'][-1]['rel_diff']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w3_maxdim",
+   "text": "3600",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "path": "max(r['dim'] for r in R['exchange'])",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w3_p21",
+   "text": "524290",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "path": "max(r['p'] for r in R['exchange'])",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w3_single_shells",
+   "text": "19",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "path": "max(r['shells'] for r in R['single'])",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w3_dyn_nc",
+   "text": "6",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "path": "max(r['n_shells'] for r in R['dynamical'])",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w3_nx",
+   "text": "300",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "path": "len(R['exchange'])",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w3_ns",
+   "text": "60",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "path": "len(R['single'])",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w3_na",
+   "text": "168",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "path": "len(R['alpha'])",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w3_nd",
+   "text": "42",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "path": "len(R['dynamical'])",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_seq_var_max",
+   "text": "-15.41",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "max(v['sequestering']['0.5']['log10_sum_r_over_rhoL'] for v in R['g_star_variants'].values())",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_fspread",
+   "text": "0.553",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "max(j['log10_f_max_abs_diff_across_variants'] for j in R['jumps'])",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_qcd_share",
+   "text": "0.999999",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.6f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "abs(R['jumps'][0]['delta_V_GeV4']) * R['jumps'][0]['f_by_Nturn']['0.5'] / sum(abs(j['delta_V_GeV4']) * j['f_by_Nturn']['0.5'] for j in R['jumps'])",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_dv_qcd",
+   "text": "-1.763e-03",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['jumps'][0]['delta_V_GeV4']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_dv_ew",
+   "text": "-9.250e+07",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['jumps'][1]['delta_V_GeV4']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_dv_s",
+   "text": "-1.250e+33",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['jumps'][2]['delta_V_GeV4']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_dv_pq",
+   "text": "-2.186e+46",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['jumps'][3]['delta_V_GeV4']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_lf_qcd",
+   "text": "-59.81",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['jumps'][0]['log10_f_by_Nturn']['0.5']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_lf_pq",
+   "text": "-124.84",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['jumps'][3]['log10_f_by_Nturn']['0.5']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_lsp",
+   "text": "3.994e+16",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['traps']['Lambda_sp_GeV']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_chi_p1",
+   "text": "17.57",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['traps']['eternal_inflation_chi_at_P1_over_MP']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_chi_max",
+   "text": "100",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['traps']['eternal_inflation_chi_at_max_over_MP']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_kds_sp",
+   "text": "8.398e-124",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['kds']['fractional_spacing']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_lcdm_d",
+   "text": "3.787",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['desi']['variants']['kdS_lattice_LCDM']['delta_chi2']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_lcdm_q",
+   "text": "-0.548",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['desi']['variants']['kdS_lattice_LCDM']['q0']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_lcdm_om",
+   "text": "0.3009",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['desi']['variants']['kdS_lattice_LCDM']['Om']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_lcdm_h",
+   "text": "0.6888",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['desi']['variants']['kdS_lattice_LCDM']['h']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_cr_d",
+   "text": "3.444",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['desi']['variants']['linear_crunch_field']['delta_chi2']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_cr_q",
+   "text": "-0.479",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['desi']['variants']['linear_crunch_field']['q0']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_cr_om",
+   "text": "0.3076",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['desi']['variants']['linear_crunch_field']['Om']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_cr_h",
+   "text": "0.6808",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['desi']['variants']['linear_crunch_field']['h']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_cr_s",
+   "text": "0.574",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['desi']['variants']['linear_crunch_field']['s']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_cr_v0",
+   "text": "0.7491",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['desi']['variants']['linear_crunch_field']['V0_over_3H0sq_MPsq']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_cr_nturn",
+   "text": "1.955",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['desi']['variants']['linear_crunch_field']['turnaround']['N_turn_efolds']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_cr_tturn",
+   "text": "3.353",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['desi']['variants']['linear_crunch_field']['turnaround']['t_turn_minus_t0_H0']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_cr_vs_lcdm",
+   "text": "-0.343",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['desi']['variants']['linear_crunch_field']['delta_chi2_vs_lcdm']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_cr_zi",
+   "text": "1.8e-13",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.1e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['desi']['variants']['linear_crunch_field']['max_rel_E_diff_z_init_1e5']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_cr_zinit",
+   "text": "10000",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['desi']['variants']['linear_crunch_field']['z_init']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_cpl_chi2",
+   "text": "6.765",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['desi']['chi2_cpl_ref']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_cpl_w0",
+   "text": "-0.518",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['desi']['cpl_ref']['w0']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_cpl_wa",
+   "text": "-1.408",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['desi']['cpl_ref']['wa']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_gstar_step",
+   "text": "186",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.0f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['history']['g_rho_at_T_rh_step']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_gstar_w1",
+   "text": "185",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.0f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "R['history']['g_star_W1_rule']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w4_nvariants",
+   "text": "5",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "path": "len(R['g_star_variants'])",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_kvsh",
+   "text": "7.1e-16",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.1e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['kinetic_matrix_vs_2x_lagrangian_hessian_max_rel_dev']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "w1_zm_cut",
+   "text": "1e-09",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "path": "R['wtdiff']['zero_mode_cut_rel']",
+   "root": "R = strict JSON of file"
+  },
+  {
+   "key": "g_baseline",
+   "text": "9a33928b676bd7ec4837b9d476d052d52b399371",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['custody']['baseline_commit']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_branch",
+   "text": "research/wave49-moonshot-cc-dynamical-p3d-2026-12-09",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['custody']['branch']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_mirror",
+   "text": "artifacts/wave49-moonshot-cc-dynamical-p3d-2026-12-09",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['custody']['mirror']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_nforbid",
+   "text": "4",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "len(G['custody']['must_not_be_ancestors'])",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_host",
+   "text": "spark-0808",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['integrity']['required_ledger']['host']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_arch",
+   "text": "aarch64",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['integrity']['required_ledger']['arch']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_paid",
+   "text": "0",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['integrity']['required_ledger']['paid_usd']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_threads",
+   "text": "4",
+   "used_in": [
+    "README.md",
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['integrity']['required_ledger']['threads']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_workers",
+   "text": "3",
+   "used_in": [
+    "README.md",
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['integrity']['required_ledger']['max_workers']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "ft_axion_dof",
+   "text": "1",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "[n for name, n, m in G['w2']['field_table'] if name == 'axion'][0]",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "ft_axion_m",
+   "text": "2.57e-14",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "[m for name, n, m in G['w2']['field_table'] if name == 'axion'][0]",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "ft_pqr_dof",
+   "text": "1",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "[n for name, n, m in G['w2']['field_table'] if name == 'PQ_radial'][0]",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "ft_pqr_m",
+   "text": "1e+12",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "[m for name, n, m in G['w2']['field_table'] if name == 'PQ_radial'][0]",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_planck_h",
+   "text": "0.6736",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['constants']['planck2018_h']",
+   "root": "G = design_gate.json"
+  },
+  {
+   "key": "g_planck_om",
+   "text": "0.3153",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "path": "G['constants']['planck2018_omega_m']",
+   "root": "G = design_gate.json"
+  }
+ ],
+ "derived": [
+  {
+   "key": "g_w2_kgrid_step",
+   "text": "0.25",
+   "used_in": [
+    "README.md",
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "expression": "(G['w2']['kappa_grid']['log10_max'] - G['w2']['kappa_grid']['log10_min']) / (G['w2']['kappa_grid']['n'] - 1)"
+  },
+  {
+   "key": "w1_margin_single",
+   "text": "108.05",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "expression": "min(x['min_single_margin'] for x in M1['live'])"
+  },
+  {
+   "key": "w1_margin_coupled",
+   "text": "285.73",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "expression": "min(x['min_coupled_margin'] for x in M1['live'])"
+  },
+  {
+   "key": "w1_leak",
+   "text": "92.94",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "expression": "L1['leak_log10_at_T_rh_max']"
+  },
+  {
+   "key": "w1_minleak",
+   "text": "92.94",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "expression": "L1['min_leak_log10']"
+  },
+  {
+   "key": "w1_rad",
+   "text": "89.63",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "expression": "L1['radiative_log10_at_T_rh_max']"
+  },
+  {
+   "key": "w1_overshoot",
+   "text": "119.46",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "expression": "L1['gr_overshoot_MP_log10']"
+  },
+  {
+   "key": "w1_decades",
+   "text": "26.52",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "expression": "L1['decades_decoupled']"
+  },
+  {
+   "key": "w1_anom",
+   "text": "-121.94",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "expression": "L1['anomaly_today_log10']"
+  },
+  {
+   "key": "w1_npost",
+   "text": "4",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "expression": "len(L1['post_inflation_rungs_at_T_rh_max'])"
+  },
+  {
+   "key": "w1_cf_label",
+   "text": "PARTIAL",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "expression": "V.w1_label({**M1, 'wtdiff': {**M1['wtdiff'], 'wrong_coefficient': R1['wtdiff']['weyl_zero_mode_residual']['wrong_coefficient_control']['min']}}, G)['label']"
+  },
+  {
+   "key": "w1_cf_full_label",
+   "text": "OBSTRUCTED",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "expression": "V.w1_label({**M1, 'wtdiff': {**M1['wtdiff'], 'wrong_coefficient': R1['wtdiff']['wrong_coefficient_full_coupling_min_rel_dev']}}, G)['label']"
+  },
+  {
+   "key": "w2_label",
+   "text": "OBSTRUCTED",
+   "used_in": [
+    "README.md",
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "L2['label']"
+  },
+  {
+   "key": "w2_nprof",
+   "text": "121",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "L2['n_profiles']"
+  },
+  {
+   "key": "w2_nrows",
+   "text": "1440",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "L2['n_rows']"
+  },
+  {
+   "key": "w2_ngood",
+   "text": "54",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "L2['n_dynamical_natural_matched_rows']"
+  },
+  {
+   "key": "w2_maxpass",
+   "text": "3",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "L2['max_pass_natural_matched']"
+  },
+  {
+   "key": "w2_npart",
+   "text": "0",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "L2['n_partial_rows']"
+  },
+  {
+   "key": "w2_ngood_univ",
+   "text": "27",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "sum(m['class'] == 'UNIV' for m, p, r in GOOD2)"
+  },
+  {
+   "key": "w2_ngood_grav",
+   "text": "27",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "sum(m['class'] == 'GRAV' for m, p, r in GOOD2)"
+  },
+  {
+   "key": "w2_npass_univ",
+   "text": "1",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "max(m['n_pass'] for m, p, r in GOOD2 if m['class'] == 'UNIV')"
+  },
+  {
+   "key": "w2_npass_grav",
+   "text": "3",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "max(m['n_pass'] for m, p, r in GOOD2 if m['class'] == 'GRAV')"
+  },
+  {
+   "key": "w2_univ_t1",
+   "text": "-1.161e-03",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "min(r['T1_delta_a_e'] for m, p, r in GOOD2 if m['class'] == 'UNIV')"
+  },
+  {
+   "key": "w2_univ_t2_lo",
+   "text": "-3.93e-10",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "min(r['T2_casimir_ratio'] for m, p, r in GOOD2 if m['class'] == 'UNIV')"
+  },
+  {
+   "key": "w2_univ_t2_hi",
+   "text": "-1.96e-12",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "max(r['T2_casimir_ratio'] for m, p, r in GOOD2 if m['class'] == 'UNIV')"
+  },
+  {
+   "key": "w2_grav_t3",
+   "text": "6.824e-06",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "min(r['T3_eta'] for m, p, r in GOOD2 if m['class'] == 'GRAV')"
+  },
+  {
+   "key": "w2_good_roots",
+   "text": "20",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "sum(m['root'] for m, p, r in GOOD2)"
+  },
+  {
+   "key": "w2_good_nonroot",
+   "text": "34",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "sum(not m['root'] for m, p, r in GOOD2)"
+  },
+  {
+   "key": "w2_good_roots_pos",
+   "text": "10",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "sum(m['root'] and m['rho_positive'] for m, p, r in GOOD2)"
+  },
+  {
+   "key": "w2_good_roots_neg",
+   "text": "10",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "sum(m['root'] and not m['rho_positive'] for m, p, r in GOOD2)"
+  },
+  {
+   "key": "w2_good_t5_lo",
+   "text": "1184.99",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "min(r['T5']['delta_chi2'] for m, p, r in GOOD2 if r['T5'] is not None)"
+  },
+  {
+   "key": "w2_good_t5_hi",
+   "text": "1415.11",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "max(r['T5']['delta_chi2'] for m, p, r in GOOD2 if r['T5'] is not None)"
+  },
+  {
+   "key": "w2_good_q0_lo",
+   "text": "+0.478",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:+.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "min(r['T5']['q0'] for m, p, r in GOOD2 if r['T5'] is not None)"
+  },
+  {
+   "key": "w2_good_q0_hi",
+   "text": "+0.500",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:+.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "max(r['T5']['q0'] for m, p, r in GOOD2 if r['T5'] is not None)"
+  },
+  {
+   "key": "w2_t5pass",
+   "text": "32",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "sum(m['passes']['T5'] for m, p, r in ROOTS2)"
+  },
+  {
+   "key": "w2_t5pass_nonhalf",
+   "text": "0",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "sum(m['passes']['T5'] and abs(m['gamma'] - 0.5) > 1e-12 for m, p, r in ROOTS2)"
+  },
+  {
+   "key": "w2_t5pass_natural",
+   "text": "0",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "sum(m['passes']['T5'] and m['natural'] for m, p, r in ROOTS2)"
+  },
+  {
+   "key": "w2_t5pass_dchi2",
+   "text": "3.787",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "max(r['T5']['delta_chi2'] for m, p, r in ROOTS2 if m['passes']['T5'])"
+  },
+  {
+   "key": "w2_t5pass_q0",
+   "text": "-0.548",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "max(r['T5']['q0'] for m, p, r in ROOTS2 if m['passes']['T5'])"
+  },
+  {
+   "key": "w2_t5pass_klo",
+   "text": "7.83e-40",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "min(m['kappa'] for m, p, r in ROOTS2 if m['passes']['T5'])"
+  },
+  {
+   "key": "w2_t5pass_khi",
+   "text": "3.67e-31",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "max(m['kappa'] for m, p, r in ROOTS2 if m['passes']['T5'])"
+  },
+  {
+   "key": "w2_t5pass_kclo",
+   "text": "1.69e-20",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "min(r['k_c_GeV'] for m, p, r in ROOTS2 if m['passes']['T5'])"
+  },
+  {
+   "key": "w2_t5pass_kchi",
+   "text": "7.93e-12",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "max(r['k_c_GeV'] for m, p, r in ROOTS2 if m['passes']['T5'])"
+  },
+  {
+   "key": "w2_ident",
+   "text": "1.36e-12",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "max(abs(r['T5']['delta_chi2'] - (R2['controls']['chi2_lcdm'] - R2['controls']['chi2_cpl_ref'])) for m, p, r in POS2 if abs(m['gamma'] - 0.5) < 1e-12)"
+  },
+  {
+   "key": "w2_t5_k_q_n",
+   "text": "20",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "len([r['T5'] for (m, p, r) in POS2 if m['argument'] == 'k' and abs(m['gamma'] - G['w2']['gamma_grid'][0]) < 1e-12])"
+  },
+  {
+   "key": "w2_t5_k_q_dlo",
+   "text": "403.85",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "min(t['delta_chi2'] for t in [r['T5'] for (m, p, r) in POS2 if m['argument'] == 'k' and abs(m['gamma'] - G['w2']['gamma_grid'][0]) < 1e-12])"
+  },
+  {
+   "key": "w2_t5_k_q_qlo",
+   "text": "+0.109",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:+.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "min(t['q0'] for t in [r['T5'] for (m, p, r) in POS2 if m['argument'] == 'k' and abs(m['gamma'] - G['w2']['gamma_grid'][0]) < 1e-12])"
+  },
+  {
+   "key": "w2_t5_k_t_n",
+   "text": "20",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "len([r['T5'] for (m, p, r) in POS2 if m['argument'] == 'k' and abs(m['gamma'] - G['w2']['gamma_grid'][1]) < 1e-12])"
+  },
+  {
+   "key": "w2_t5_k_t_dlo",
+   "text": "107.59",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "min(t['delta_chi2'] for t in [r['T5'] for (m, p, r) in POS2 if m['argument'] == 'k' and abs(m['gamma'] - G['w2']['gamma_grid'][1]) < 1e-12])"
+  },
+  {
+   "key": "w2_t5_k_t_qlo",
+   "text": "-0.218",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:+.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "min(t['q0'] for t in [r['T5'] for (m, p, r) in POS2 if m['argument'] == 'k' and abs(m['gamma'] - G['w2']['gamma_grid'][1]) < 1e-12])"
+  },
+  {
+   "key": "w2_t5_k_h_n",
+   "text": "20",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "len([r['T5'] for (m, p, r) in POS2 if m['argument'] == 'k' and abs(m['gamma'] - G['w2']['gamma_grid'][2]) < 1e-12])"
+  },
+  {
+   "key": "w2_t5_k_h_dlo",
+   "text": "3.79",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "min(t['delta_chi2'] for t in [r['T5'] for (m, p, r) in POS2 if m['argument'] == 'k' and abs(m['gamma'] - G['w2']['gamma_grid'][2]) < 1e-12])"
+  },
+  {
+   "key": "w2_t5_k_h_qlo",
+   "text": "-0.548",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:+.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "min(t['q0'] for t in [r['T5'] for (m, p, r) in POS2 if m['argument'] == 'k' and abs(m['gamma'] - G['w2']['gamma_grid'][2]) < 1e-12])"
+  },
+  {
+   "key": "w2_t5_omega_q_n",
+   "text": "10",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "len([r['T5'] for (m, p, r) in POS2 if m['argument'] == 'omega' and abs(m['gamma'] - G['w2']['gamma_grid'][0]) < 1e-12])"
+  },
+  {
+   "key": "w2_t5_omega_q_dlo",
+   "text": "1184.99",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "min(t['delta_chi2'] for t in [r['T5'] for (m, p, r) in POS2 if m['argument'] == 'omega' and abs(m['gamma'] - G['w2']['gamma_grid'][0]) < 1e-12])"
+  },
+  {
+   "key": "w2_t5_omega_q_dhi",
+   "text": "1415.11",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "max(t['delta_chi2'] for t in [r['T5'] for (m, p, r) in POS2 if m['argument'] == 'omega' and abs(m['gamma'] - G['w2']['gamma_grid'][0]) < 1e-12])"
+  },
+  {
+   "key": "w2_t5_omega_q_qlo",
+   "text": "+0.478",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:+.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "min(t['q0'] for t in [r['T5'] for (m, p, r) in POS2 if m['argument'] == 'omega' and abs(m['gamma'] - G['w2']['gamma_grid'][0]) < 1e-12])"
+  },
+  {
+   "key": "w2_t5_omega_q_qhi",
+   "text": "+0.500",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:+.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "max(t['q0'] for t in [r['T5'] for (m, p, r) in POS2 if m['argument'] == 'omega' and abs(m['gamma'] - G['w2']['gamma_grid'][0]) < 1e-12])"
+  },
+  {
+   "key": "w2_t5_omega_t_n",
+   "text": "12",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "len([r['T5'] for (m, p, r) in POS2 if m['argument'] == 'omega' and abs(m['gamma'] - G['w2']['gamma_grid'][1]) < 1e-12])"
+  },
+  {
+   "key": "w2_t5_omega_t_dlo",
+   "text": "70.68",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "min(t['delta_chi2'] for t in [r['T5'] for (m, p, r) in POS2 if m['argument'] == 'omega' and abs(m['gamma'] - G['w2']['gamma_grid'][1]) < 1e-12])"
+  },
+  {
+   "key": "w2_t5_omega_t_dhi",
+   "text": "263.67",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "max(t['delta_chi2'] for t in [r['T5'] for (m, p, r) in POS2 if m['argument'] == 'omega' and abs(m['gamma'] - G['w2']['gamma_grid'][1]) < 1e-12])"
+  },
+  {
+   "key": "w2_t5_omega_t_qlo",
+   "text": "-0.042",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:+.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "min(t['q0'] for t in [r['T5'] for (m, p, r) in POS2 if m['argument'] == 'omega' and abs(m['gamma'] - G['w2']['gamma_grid'][1]) < 1e-12])"
+  },
+  {
+   "key": "w2_t5_omega_t_qhi",
+   "text": "-0.016",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:+.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "max(t['q0'] for t in [r['T5'] for (m, p, r) in POS2 if m['argument'] == 'omega' and abs(m['gamma'] - G['w2']['gamma_grid'][1]) < 1e-12])"
+  },
+  {
+   "key": "w2_t5_omega_h_n",
+   "text": "12",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "len([r['T5'] for (m, p, r) in POS2 if m['argument'] == 'omega' and abs(m['gamma'] - G['w2']['gamma_grid'][2]) < 1e-12])"
+  },
+  {
+   "key": "w2_t5_omega_h_dlo",
+   "text": "3.79",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "min(t['delta_chi2'] for t in [r['T5'] for (m, p, r) in POS2 if m['argument'] == 'omega' and abs(m['gamma'] - G['w2']['gamma_grid'][2]) < 1e-12])"
+  },
+  {
+   "key": "w2_t5_omega_h_qlo",
+   "text": "-0.548",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:+.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "min(t['q0'] for t in [r['T5'] for (m, p, r) in POS2 if m['argument'] == 'omega' and abs(m['gamma'] - G['w2']['gamma_grid'][2]) < 1e-12])"
+  },
+  {
+   "key": "w2_kcnat_q_lo",
+   "text": "5.58e-13",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "expression": "G['w2']['naturalness_kappa_range'][0] * (8 * math.pi ** 2 * G['constants']['M_P_GeV'] ** 2 / (G['constants']['H0_km_s_Mpc'] * G['constants']['GeV_per_km_s_Mpc']) ** 2) ** G['w2']['gamma_grid'][0] * G['constants']['H0_km_s_Mpc'] * G['constants']['GeV_per_km_s_Mpc']"
+  },
+  {
+   "key": "w2_kcnat_q_hi",
+   "text": "5.58e-11",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "expression": "G['w2']['naturalness_kappa_range'][1] * (8 * math.pi ** 2 * G['constants']['M_P_GeV'] ** 2 / (G['constants']['H0_km_s_Mpc'] * G['constants']['GeV_per_km_s_Mpc']) ** 2) ** G['w2']['gamma_grid'][0] * G['constants']['H0_km_s_Mpc'] * G['constants']['GeV_per_km_s_Mpc']"
+  },
+  {
+   "key": "w2_kcnat_t_lo",
+   "text": "8.76e-03",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "expression": "G['w2']['naturalness_kappa_range'][0] * (8 * math.pi ** 2 * G['constants']['M_P_GeV'] ** 2 / (G['constants']['H0_km_s_Mpc'] * G['constants']['GeV_per_km_s_Mpc']) ** 2) ** G['w2']['gamma_grid'][1] * G['constants']['H0_km_s_Mpc'] * G['constants']['GeV_per_km_s_Mpc']"
+  },
+  {
+   "key": "w2_kcnat_t_hi",
+   "text": "8.76e-01",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "expression": "G['w2']['naturalness_kappa_range'][1] * (8 * math.pi ** 2 * G['constants']['M_P_GeV'] ** 2 / (G['constants']['H0_km_s_Mpc'] * G['constants']['GeV_per_km_s_Mpc']) ** 2) ** G['w2']['gamma_grid'][1] * G['constants']['H0_km_s_Mpc'] * G['constants']['GeV_per_km_s_Mpc']"
+  },
+  {
+   "key": "w2_kcnat_h_lo",
+   "text": "2.16e+18",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "expression": "G['w2']['naturalness_kappa_range'][0] * (8 * math.pi ** 2 * G['constants']['M_P_GeV'] ** 2 / (G['constants']['H0_km_s_Mpc'] * G['constants']['GeV_per_km_s_Mpc']) ** 2) ** G['w2']['gamma_grid'][2] * G['constants']['H0_km_s_Mpc'] * G['constants']['GeV_per_km_s_Mpc']"
+  },
+  {
+   "key": "w2_kcnat_h_hi",
+   "text": "2.16e+20",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "expression": "G['w2']['naturalness_kappa_range'][1] * (8 * math.pi ** 2 * G['constants']['M_P_GeV'] ** 2 / (G['constants']['H0_km_s_Mpc'] * G['constants']['GeV_per_km_s_Mpc']) ** 2) ** G['w2']['gamma_grid'][2] * G['constants']['H0_km_s_Mpc'] * G['constants']['GeV_per_km_s_Mpc']"
+  },
+  {
+   "key": "w2_four",
+   "text": "232",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "sum(m['n_pass'] >= 4 for m, p, r in DYN2)"
+  },
+  {
+   "key": "w2_four_nat",
+   "text": "216",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "sum(m['n_pass'] >= 4 and m['natural'] and not m['matched'] for m, p, r in DYN2)"
+  },
+  {
+   "key": "w2_four_nat_t",
+   "text": "36",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "sum(m['n_pass'] >= 4 and m['natural'] and not m['matched'] and abs(m['gamma'] - G['w2']['gamma_grid'][1]) < 1e-12 for m, p, r in DYN2)"
+  },
+  {
+   "key": "w2_four_nat_h",
+   "text": "180",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "sum(m['n_pass'] >= 4 and m['natural'] and not m['matched'] and abs(m['gamma'] - 0.5) < 1e-12 for m, p, r in DYN2)"
+  },
+  {
+   "key": "w2_four_match",
+   "text": "16",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "sum(m['n_pass'] >= 4 and m['matched'] and not m['natural'] for m, p, r in DYN2)"
+  },
+  {
+   "key": "w2_four_both",
+   "text": "0",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "sum(m['n_pass'] >= 4 and m['matched'] and m['natural'] for m, p, r in DYN2)"
+  },
+  {
+   "key": "w2_tn_rows",
+   "text": "5",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "sum(m['class'] == 'TRACE_NORM' and m['natural'] and m['matched'] for m in M2['rows'])"
+  },
+  {
+   "key": "w2_tn_root_k",
+   "text": "0.8266",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "[m['kappa'] for m, p, r in ROOTS2 if m['class'] == 'TRACE_NORM'][0]"
+  },
+  {
+   "key": "w2_tn_root_d",
+   "text": "1415.10",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "[r['T5']['delta_chi2'] for m, p, r in ROOTS2 if m['class'] == 'TRACE_NORM'][0]"
+  },
+  {
+   "key": "w2_tn_root_q",
+   "text": "+0.500",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:+.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "[r['T5']['q0'] for m, p, r in ROOTS2 if m['class'] == 'TRACE_NORM'][0]"
+  },
+  {
+   "key": "w2_bracket_root_log",
+   "text": "0.301",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "math.log10([m['kappa'] for m, p, r in ROOTS2 if (m['class'], m['shape'], m['argument'], m['dof']) == ('GRAV', 'HARD', 'omega', 'confined') and abs(m['gamma'] - 0.25) < 1e-12][0])"
+  },
+  {
+   "key": "w2_bracket_cell_lo",
+   "text": "0.25",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "G['w2']['kappa_grid']['log10_min'] + ((G['w2']['kappa_grid']['log10_max'] - G['w2']['kappa_grid']['log10_min']) / (G['w2']['kappa_grid']['n'] - 1)) * math.floor((math.log10([m['kappa'] for m, p, r in ROOTS2 if (m['class'], m['shape'], m['argument'], m['dof']) == ('GRAV', 'HARD', 'omega', 'confined') and abs(m['gamma'] - 0.25) < 1e-12][0]) - G['w2']['kappa_grid']['log10_min']) / ((G['w2']['kappa_grid']['log10_max'] - G['w2']['kappa_grid']['log10_min']) / (G['w2']['kappa_grid']['n'] - 1)))"
+  },
+  {
+   "key": "w2_bracket_cell_hi",
+   "text": "0.5",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "G['w2']['kappa_grid']['log10_min'] + ((G['w2']['kappa_grid']['log10_max'] - G['w2']['kappa_grid']['log10_min']) / (G['w2']['kappa_grid']['n'] - 1)) * (math.floor((math.log10([m['kappa'] for m, p, r in ROOTS2 if (m['class'], m['shape'], m['argument'], m['dof']) == ('GRAV', 'HARD', 'omega', 'confined') and abs(m['gamma'] - 0.25) < 1e-12][0]) - G['w2']['kappa_grid']['log10_min']) / ((G['w2']['kappa_grid']['log10_max'] - G['w2']['kappa_grid']['log10_min']) / (G['w2']['kappa_grid']['n'] - 1))) + 1)"
+  },
+  {
+   "key": "w2_cellv_0",
+   "text": "-0.613",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:+.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "ROW2('UNIV', 'HARD', 'omega', 0.25, 'confined', 0.0)['log10_rho_ratio']"
+  },
+  {
+   "key": "w2_cellv_25",
+   "text": "-0.038",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:+.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "ROW2('UNIV', 'HARD', 'omega', 0.25, 'confined', 0.25)['log10_rho_ratio']"
+  },
+  {
+   "key": "w2_cellv_50",
+   "text": "+1.672",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:+.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "ROW2('UNIV', 'HARD', 'omega', 0.25, 'confined', 0.5)['log10_rho_ratio']"
+  },
+  {
+   "key": "w2_bracket_root_k",
+   "text": "1.9997",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "[m['kappa'] for m, p, r in ROOTS2 if (m['class'], m['shape'], m['argument'], m['dof']) == ('GRAV', 'HARD', 'omega', 'confined') and abs(m['gamma'] - 0.25) < 1e-12][0]"
+  },
+  {
+   "key": "w2_good_omega_q",
+   "text": "54",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "sum(m['argument'] == 'omega' and abs(m['gamma'] - 0.25) < 1e-12 for m, p, r in GOOD2)"
+  },
+  {
+   "key": "w2_best_shape",
+   "text": "HARD",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "L2['best_natural_matched_rows'][0]['shape']"
+  },
+  {
+   "key": "w2_best_class",
+   "text": "GRAV",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "L2['best_natural_matched_rows'][0]['class']"
+  },
+  {
+   "key": "w2_best_dof",
+   "text": "free",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "L2['best_natural_matched_rows'][0]['dof']"
+  },
+  {
+   "key": "w2_best_k",
+   "text": "0.7008",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "L2['best_natural_matched_rows'][0]['kappa']"
+  },
+  {
+   "key": "w2_best12_n",
+   "text": "12",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "len(L2['best_natural_matched_rows'])"
+  },
+  {
+   "key": "w2_tn_t1to4",
+   "text": "5",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "sum(all(m['passes'][t] for t in ('T1', 'T2', 'T3', 'T4')) and not m['passes']['T5'] for m in M2['rows'] if m['class'] == 'TRACE_NORM' and m['natural'] and m['matched'])"
+  },
+  {
+   "key": "w2_t4_univ_pass",
+   "text": "0",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "sum(V.w2_t4_pass(R2['t4'], 'UNIV', s, G) for s in G['w2']['shapes'])"
+  },
+  {
+   "key": "w2_t4_grav_pass",
+   "text": "5",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "sum(V.w2_t4_pass(R2['t4'], 'GRAV', s, G) for s in G['w2']['shapes'])"
+  },
+  {
+   "key": "w2_t2_grav",
+   "text": "0",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "max(abs(r['T2_casimir_ratio'] - 1.0) for m, p, r in GOOD2 if m['class'] == 'GRAV')"
+  },
+  {
+   "key": "w2_t1_grav",
+   "text": "0",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "max(abs(r['T1_delta_a_e']) for m, p, r in GOOD2 if m['class'] == 'GRAV')"
+  },
+  {
+   "key": "w3_e_4_0_gf",
+   "text": "2.369e-08",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "X3[(2 ** 21, 4, 0, 'gf')][0]"
+  },
+  {
+   "key": "w3_e_4_0_gg",
+   "text": "3.575e-08",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "X3[(2 ** 21, 4, 0, 'gg')][0]"
+  },
+  {
+   "key": "w3_e_4_1_gf",
+   "text": "9.441e-09",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "X3[(2 ** 21, 4, 1, 'gf')][0]"
+  },
+  {
+   "key": "w3_e_4_1_gg",
+   "text": "1.510e-08",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "X3[(2 ** 21, 4, 1, 'gg')][0]"
+  },
+  {
+   "key": "w3_e_4_2_gf",
+   "text": "9.279e-09",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "X3[(2 ** 21, 4, 2, 'gf')][0]"
+  },
+  {
+   "key": "w3_e_4_2_gg",
+   "text": "1.490e-08",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "X3[(2 ** 21, 4, 2, 'gg')][0]"
+  },
+  {
+   "key": "w3_e_4_3_gf",
+   "text": "4.164e-09",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "X3[(2 ** 21, 4, 3, 'gf')][0]"
+  },
+  {
+   "key": "w3_e_4_3_gg",
+   "text": "6.517e-09",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "X3[(2 ** 21, 4, 3, 'gg')][0]"
+  },
+  {
+   "key": "w3_e_2_0_gf",
+   "text": "3.776e-09",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "X3[(2 ** 21, 2, 0, 'gf')][0]"
+  },
+  {
+   "key": "w3_ir_4_0",
+   "text": "1.23e-15",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "max(X3[(2 ** 21, 4, 0, 'gf')][1], X3[(2 ** 21, 4, 0, 'gg')][1])"
+  },
+  {
+   "key": "w3_neff_0",
+   "text": "4",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "V.n_eff(4, 0)"
+  },
+  {
+   "key": "w3_ir_4_1",
+   "text": "1.47e-15",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "max(X3[(2 ** 21, 4, 1, 'gf')][1], X3[(2 ** 21, 4, 1, 'gg')][1])"
+  },
+  {
+   "key": "w3_neff_1",
+   "text": "3.5",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "V.n_eff(4, 1)"
+  },
+  {
+   "key": "w3_ir_4_2",
+   "text": "2.26e-14",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "max(X3[(2 ** 21, 4, 2, 'gf')][1], X3[(2 ** 21, 4, 2, 'gg')][1])"
+  },
+  {
+   "key": "w3_neff_2",
+   "text": "3",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "V.n_eff(4, 2)"
+  },
+  {
+   "key": "w3_ir_4_3",
+   "text": "4.94e-11",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "max(X3[(2 ** 21, 4, 3, 'gf')][1], X3[(2 ** 21, 4, 3, 'gg')][1])"
+  },
+  {
+   "key": "w3_neff_3",
+   "text": "2.5",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "V.n_eff(4, 3)"
+  },
+  {
+   "key": "w3_ir_3_20",
+   "text": "1.98e-10",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "max(X3[(2 ** 20, 4, 3, 'gf')][1], X3[(2 ** 20, 4, 3, 'gg')][1])"
+  },
+  {
+   "key": "w3_hard_half",
+   "text": "1.788e-08",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "max(X3[(2 ** 21, 4, 0, 'gf')][0], X3[(2 ** 21, 4, 0, 'gg')][0]) / G['w3']['exchange']['partial_improvement_factor_min']"
+  },
+  {
+   "key": "w3_guard_1_gf",
+   "text": "0.901",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "X3[(2 ** 21, 4, 1, 'gf')][0] / X3[(2 ** 21, 3, 0, 'gf')][0]"
+  },
+  {
+   "key": "w3_guard_1_gg",
+   "text": "0.893",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "X3[(2 ** 21, 4, 1, 'gg')][0] / X3[(2 ** 21, 3, 0, 'gg')][0]"
+  },
+  {
+   "key": "w3_guard_2_gf",
+   "text": "0.886",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "X3[(2 ** 21, 4, 2, 'gf')][0] / X3[(2 ** 21, 3, 0, 'gf')][0]"
+  },
+  {
+   "key": "w3_guard_2_gg",
+   "text": "0.881",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "X3[(2 ** 21, 4, 2, 'gg')][0] / X3[(2 ** 21, 3, 0, 'gg')][0]"
+  },
+  {
+   "key": "w3_guard_3_gf",
+   "text": "1.103",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "X3[(2 ** 21, 4, 3, 'gf')][0] / X3[(2 ** 21, 2, 0, 'gf')][0]"
+  },
+  {
+   "key": "w3_guard_3_gg",
+   "text": "0.975",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "X3[(2 ** 21, 4, 3, 'gg')][0] / X3[(2 ** 21, 2, 0, 'gg')][0]"
+  },
+  {
+   "key": "w3_passworst_1",
+   "text": "3.05e-08",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "max(X3[(2 ** 21, n, 1, p)][0] for n in (4, 5) for p in ('gf', 'gg'))"
+  },
+  {
+   "key": "w3_passworst_2",
+   "text": "3.13e-08",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "max(X3[(2 ** 21, n, 2, p)][0] for n in (4, 5) for p in ('gf', 'gg'))"
+  },
+  {
+   "key": "w3_passworst_3",
+   "text": "1.48e-08",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "max(X3[(2 ** 21, n, 3, p)][0] for n in (4, 5) for p in ('gf', 'gg'))"
+  },
+  {
+   "key": "w3_slope_lo",
+   "text": "-1.9999",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "min(V.ols_slope([math.log(2 ** k) for k in range(14, 22)], [math.log(X3[(2 ** k, n, d, p)][0]) for k in range(14, 22)]) for n, d in [(2, 0), (3, 0), (4, 0), (5, 0)] + [(n, d) for n in (4, 5) for d in (1, 2, 3)] for p in ('gf', 'gg'))"
+  },
+  {
+   "key": "w3_slope_hi",
+   "text": "-1.9998",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "max(V.ols_slope([math.log(2 ** k) for k in range(14, 22)], [math.log(X3[(2 ** k, n, d, p)][0]) for k in range(14, 22)]) for n, d in [(2, 0), (3, 0), (4, 0), (5, 0)] + [(n, d) for n in (4, 5) for d in (1, 2, 3)] for p in ('gf', 'gg'))"
+  },
+  {
+   "key": "w3_single",
+   "text": "1.21e-15",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['single_max_ir_hermiticity']"
+  },
+  {
+   "key": "w3_alpha_1_20",
+   "text": "0.361",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['alpha_by_delta']['1']['species_gap_2p20']"
+  },
+  {
+   "key": "w3_alpha_1_21",
+   "text": "0.143",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['alpha_by_delta']['1']['species_gap_2p21']"
+  },
+  {
+   "key": "w3_alpha_1_mono",
+   "text": "False",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['alpha_by_delta']['1']['monotone']"
+  },
+  {
+   "key": "w3_alpha_2_20",
+   "text": "0.343",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['alpha_by_delta']['2']['species_gap_2p20']"
+  },
+  {
+   "key": "w3_alpha_2_21",
+   "text": "0.261",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['alpha_by_delta']['2']['species_gap_2p21']"
+  },
+  {
+   "key": "w3_alpha_2_mono",
+   "text": "True",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['alpha_by_delta']['2']['monotone']"
+  },
+  {
+   "key": "w3_alpha_4_20",
+   "text": "0.474",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['alpha_by_delta']['4']['species_gap_2p20']"
+  },
+  {
+   "key": "w3_alpha_4_21",
+   "text": "0.384",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['alpha_by_delta']['4']['species_gap_2p21']"
+  },
+  {
+   "key": "w3_alpha_4_mono",
+   "text": "True",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['alpha_by_delta']['4']['monotone']"
+  },
+  {
+   "key": "w3_alpha0_21",
+   "text": "1.162",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "M3['alpha'][('species', 0, 2 ** 21)]"
+  },
+  {
+   "key": "w3_alpha0_ctl",
+   "text": "0",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "abs(M3['alpha'][('species', 0, 2 ** 21)] - G['w3']['controls_integrity']['w48_alpha_species_hard_2p21']['value'])"
+  },
+  {
+   "key": "w3_dyn_min_slope",
+   "text": "-1.0000",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['dynamical']['BR_MIN']['slope']"
+  },
+  {
+   "key": "w3_dyn_min_herm",
+   "text": "5.7e-16",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.1e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['dynamical']['BR_MIN']['max_ir_hermiticity']"
+  },
+  {
+   "key": "w3_dyn_min_ghost",
+   "text": "0",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['dynamical']['BR_MIN']['ghosts']"
+  },
+  {
+   "key": "w3_dyn_str_slope",
+   "text": "-1.0001",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['dynamical']['BR_STRESS']['slope']"
+  },
+  {
+   "key": "w3_dyn_str_herm",
+   "text": "5.7e-16",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.1e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['dynamical']['BR_STRESS']['max_ir_hermiticity']"
+  },
+  {
+   "key": "w3_dyn_str_ghost",
+   "text": "0",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['dynamical']['BR_STRESS']['ghosts']"
+  },
+  {
+   "key": "w3_dyn_dre_slope",
+   "text": "-1.9998",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['dynamical']['BR_DRESS']['slope']"
+  },
+  {
+   "key": "w3_dyn_dre_herm",
+   "text": "2.4e-15",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.1e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['dynamical']['BR_DRESS']['max_ir_hermiticity']"
+  },
+  {
+   "key": "w3_dyn_dre_ghost",
+   "text": "0",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['dynamical']['BR_DRESS']['ghosts']"
+  },
+  {
+   "key": "w3_dyn_min_coc",
+   "text": "1.528",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['dynamical']['BR_MIN']['min_cocycle_rel_residual']"
+  },
+  {
+   "key": "w3_dyn_str_coc",
+   "text": "1.000",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['dynamical']['BR_STRESS']['min_cocycle_rel_residual']"
+  },
+  {
+   "key": "w3_dyn_dre_coc",
+   "text": "2.39e-15",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['dynamical']['BR_DRESS']['min_cocycle_rel_residual']"
+  },
+  {
+   "key": "w3_dyn_min_ratio",
+   "text": "12.22",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "M3['dynamical'][('BR_MIN', 2 ** 20)]['ir_defect'] / (4 * math.pi / 2 ** 20)"
+  },
+  {
+   "key": "w3_dyn_str_ratio",
+   "text": "10.00",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "M3['dynamical'][('BR_STRESS', 2 ** 20)]['ir_defect'] / (4 * math.pi / 2 ** 20)"
+  },
+  {
+   "key": "w3_label",
+   "text": "PARTIAL",
+   "used_in": [
+    "README.md",
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['label']"
+  },
+  {
+   "key": "w4_seq_05",
+   "text": "-15.97",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "L4['seq_log10_by_Nturn']['0.5']"
+  },
+  {
+   "key": "w4_mt_05",
+   "text": "-0.95",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "L4['matter_trace_log10_by_Nturn']['0.5']"
+  },
+  {
+   "key": "w4_seq_10",
+   "text": "-16.66",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "L4['seq_log10_by_Nturn']['1.0']"
+  },
+  {
+   "key": "w4_mt_10",
+   "text": "-1.51",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "L4['matter_trace_log10_by_Nturn']['1.0']"
+  },
+  {
+   "key": "w4_seq_20",
+   "text": "-17.99",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "L4['seq_log10_by_Nturn']['2.0']"
+  },
+  {
+   "key": "w4_mt_20",
+   "text": "-2.63",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "L4['matter_trace_log10_by_Nturn']['2.0']"
+  },
+  {
+   "key": "w4_seq_50",
+   "text": "-21.90",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "L4['seq_log10_by_Nturn']['5.0']"
+  },
+  {
+   "key": "w4_mt_50",
+   "text": "-6.22",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "L4['matter_trace_log10_by_Nturn']['5.0']"
+  },
+  {
+   "key": "w4_seqmax",
+   "text": "-15.97",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "L4['max_seq_log10']"
+  },
+  {
+   "key": "w4_grav",
+   "text": "110.51",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "L4['graviton_loop_log10']"
+  },
+  {
+   "key": "w4_pz",
+   "text": "58.46",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "L4['log10_P_zeta_max']"
+  },
+  {
+   "key": "w4_lh",
+   "text": "0.0206",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.4f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "M4['lH_min']"
+  },
+  {
+   "key": "w4_nfit",
+   "text": "1",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "M4['n_fitted']"
+  },
+  {
+   "key": "w4_kds_w",
+   "text": "2.02e-124",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2e}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "L4['kds_max_abs_1_plus_w']"
+  },
+  {
+   "key": "w4_best",
+   "text": "3.444",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.3f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "L4['best_desi_delta_chi2_accelerating']"
+  },
+  {
+   "key": "w4_ft_bosons",
+   "text": "39",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "expression": "sum(n for name, n, m in G['w2']['field_table'] if n > 0 and name != 'graviton')"
+  },
+  {
+   "key": "w4_label",
+   "text": "PARTIAL",
+   "used_in": [
+    "README.md",
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "L4['label']"
+  },
+  {
+   "key": "w1_lbl",
+   "text": "OBSTRUCTED",
+   "used_in": [
+    "README.md",
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "expression": "L1['label']"
+  },
+  {
+   "key": "w1_wtdiff_ok",
+   "text": "False",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "expression": "L1['wtdiff_ok']"
+  },
+  {
+   "key": "overall",
+   "text": "PARTIAL_PROGRESS_WITH_NOGOS",
+   "used_in": [
+    "README.md",
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+   "expression": "V.overall_label({'w1': L1['label'], 'w2': L2['label'], 'w3': L3['label'], 'w4': L4['label']}, G)"
+  },
+  {
+   "key": "w1_nlive",
+   "text": "4",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+   "expression": "len(M1['live'])"
+  },
+  {
+   "key": "w3_exchange_pass",
+   "text": "False",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['exchange_pass']"
+  },
+  {
+   "key": "w3_partial_1",
+   "text": "True",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['exchange_partial_by_delta']['1']"
+  },
+  {
+   "key": "w3_partial_2",
+   "text": "True",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['exchange_partial_by_delta']['2']"
+  },
+  {
+   "key": "w3_partial_3",
+   "text": "False",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['exchange_partial_by_delta']['3']"
+  },
+  {
+   "key": "w3_alpha_pass",
+   "text": "False",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['alpha_pass']"
+  },
+  {
+   "key": "w3_dyn_pass",
+   "text": "False",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w3_p3d_ramp_dynamical.json",
+   "expression": "L3['dyn_pass']"
+  },
+  {
+   "key": "w4_sequestered",
+   "text": "True",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "L4['sequestered']"
+  },
+  {
+   "key": "w4_retro",
+   "text": "False",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "L4['traps_fired']['retrocausal']"
+  },
+  {
+   "key": "w4_desi_pass",
+   "text": "True",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "L4['desi_pass']"
+  },
+  {
+   "key": "w4_kds_observable",
+   "text": "False",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "L4['kds_observable']"
+  },
+  {
+   "key": "w4_ntraps_word",
+   "text": "Three",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "['No', 'One', 'Two', 'Three', 'Four'][sum(L4['traps_fired'].values())]"
+  },
+  {
+   "key": "w2_t3_orders",
+   "text": "9.8",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.1f}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+   "expression": "math.log10(min(r['T3_eta'] for m, p, r in GOOD2 if m['class'] == 'GRAV') / G['w2']['tests']['T3_microscope']['eta_max'])"
+  },
+  {
+   "key": "gs_trh_shift",
+   "text": "-0.13%",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:.2%}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+   "expression": "(R1['g_star_check']['g_star'] / R4['history']['g_rho_at_T_rh_step']) ** 0.25 - 1.0"
+  }
+ ],
+ "module_values": [
+  {
+   "key": "lean_thms",
+   "text": "30",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/make_lean.py",
+   "expression": "LEAN_THEOREMS",
+   "how": "count of lines starting 'theorem ' in make_lean.py"
+  },
+  {
+   "key": "lean_muts",
+   "text": "30",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/lean_check.py",
+   "expression": "LEAN_MUTATIONS_DEFINED",
+   "how": "len(MUTATIONS) in lean_check.py (ast)"
+  },
+  {
+   "key": "tol_round",
+   "text": "1e-08",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/reproduce.py",
+   "expression": "TOLERANCES['roundoff_abs']",
+   "how": "TOLERANCES literal in reproduce.py (ast)"
+  },
+  {
+   "key": "tol_phys",
+   "text": "1e-06",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/reproduce.py",
+   "expression": "TOLERANCES['physical_rel']",
+   "how": "TOLERANCES literal in reproduce.py (ast)"
+  },
+  {
+   "key": "tol_opt",
+   "text": "0.0001",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:g}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/reproduce.py",
+   "expression": "TOLERANCES['optimizer_rel_or_abs']",
+   "how": "TOLERANCES literal in reproduce.py (ast)"
+  },
+  {
+   "key": "desi_npts",
+   "text": "13",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/inputs/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+   "expression": "DESI_POINTS",
+   "how": "non-comment lines of inputs/desi_gaussian_bao_ALL_GCcomb_mean.txt"
+  },
+  {
+   "key": "n_test_files",
+   "text": "5",
+   "used_in": [
+    "report.md"
+   ],
+   "format": "{:d}",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/tests",
+   "expression": "N_TEST_FILES",
+   "how": "files tests/test_*.py"
+  }
+ ],
+ "filled_placeholders": [
+  {
+   "placeholder": "VERDICT_INTEGRITY_OK",
+   "text": "passed (`results/verdict.json`: `integrity.ok` = true, `integrity.error` = null)",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/verdict.json",
+   "path": "integrity.ok, integrity.error"
+  },
+  {
+   "placeholder": "LEAN_MUTATIONS",
+   "text": "30 of 30 (`results/lean.json`: `all_mutations_killed` = true; it also records 30 theorems, 0 sorry, 0 warnings, 0 imports, Lean 4.36.0)",
+   "file": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/lean.json",
+   "path": "mutations_killed, mutations_total, all_mutations_killed, theorems, sorry, warnings, imports, lean_version"
+  }
+ ],
+ "custody": [
+  {
+   "text": "46121737501c6bd94027eb7fee01502ed2c287f7",
+   "command": "git rev-parse 46121737"
+  },
+  {
+   "text": "6d3b5b2b049321aa7be35f727250f6a7001dd676e7678dc5c9d2c619c3d27c9f",
+   "command": "sha256sum exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json"
+  },
+  {
+   "text": "cd4f142328c9e0ed110831ae2b3ff938d49c07a64b3a2a031a8e4914c5dcee91",
+   "command": "sha256sum exploratory/wave49_moonshot_cc_dynamical_p3d/verdict.py"
+  },
+  {
+   "text": "65bbf0d5c63b7123fae2e2e406300c594a2567d3502a5b25e677ee76769d8f12",
+   "command": "sha256sum exploratory/wave49_moonshot_cc_dynamical_p3d/tests/test_gate.py"
+  },
+  {
+   "text": "feebde925d472120c7dc800855e705b7a64ca3d9",
+   "command": "git rev-parse feebde92"
+  },
+  {
+   "text": "014dd97fbd25018f4c29c80cb477b3b5678ba279",
+   "command": "git rev-parse 014dd97f"
+  },
+  {
+   "text": "e50801fd8f90f94ddc7dec6ab76b4307f186e3a5",
+   "command": "git rev-parse e50801fd"
+  },
+  {
+   "text": "5abcff606dbd9eccbeaf6c8c0bad635fa9d20b6a",
+   "command": "git rev-parse 5abcff60"
+  },
+  {
+   "text": "f4aa287072d368d354fc80772722e80c865d345b",
+   "command": "git rev-parse f4aa2870"
+  },
+  {
+   "text": "071b7919baedc9bb8c17110d6676679b472b6a88",
+   "command": "git rev-parse 071b7919"
+  },
+  {
+   "text": "7869428f91b2cb8e2074260abeed4a12387fe30f",
+   "command": "git rev-parse 7869428f"
+  },
+  {
+   "text": "feebde925d472120c7dc800855e705b7a64ca3d9",
+   "command": "git rev-parse feebde92"
+  },
+  {
+   "text": "not an ancestor",
+   "command": "git merge-base --is-ancestor <c> feebde92 (and HEAD) exits 1 for each c in design_gate.json custody.must_not_be_ancestors; repeat against the final commit before committing"
+  },
+  {
+   "text": "byte-identical",
+   "command": "git diff --quiet 46121737 feebde92 -- exploratory/wave49_moonshot_cc_dynamical_p3d/{design_gate.json,verdict.py,tests/test_gate.py}"
+  }
+ ],
+ "code_references": [
+  {
+   "ref": "verdict.py:742-764",
+   "symbol": "check_ledger",
+   "check": "ast def span"
+  },
+  {
+   "ref": "verdict.py:767-773",
+   "symbol": "overall_label",
+   "check": "ast def span"
+  },
+  {
+   "ref": "verdict.py:776-798",
+   "symbol": "evaluate",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w1_unimodular.py:111-119",
+   "symbol": "post_inflation_rungs",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w1_unimodular.py:144-149",
+   "symbol": "t_rh_grid",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w1_unimodular.py:198-231",
+   "symbol": "anomaly_block",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w1_unimodular.py:126-135",
+   "symbol": "g_star_uv",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w1_unimodular.py:234-269",
+   "symbol": "core_part",
+   "check": "ast def span"
+  },
+  {
+   "ref": "verdict.py:184-284",
+   "symbol": "w1_metrics",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w1_unimodular.py:298-314",
+   "symbol": "kinetic_matrix",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w1_unimodular.py:337-341",
+   "symbol": "pinv_sym",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w1_unimodular.py:349-416",
+   "symbol": "wtdiff_part",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w1_unimodular.py:291-291",
+   "symbol": "ETA_HAT",
+   "check": "substring in span"
+  },
+  {
+   "ref": "w1_unimodular.py:388-388",
+   "symbol": "wrong_tl",
+   "check": "substring in span"
+  },
+  {
+   "ref": "verdict.py:290-291",
+   "symbol": "wtdiff_ok",
+   "check": "substring in span"
+  },
+  {
+   "ref": "verdict.py:301-303",
+   "symbol": "partial =",
+   "check": "substring in span"
+  },
+  {
+   "ref": "w1_unimodular.py:349-416",
+   "symbol": "wtdiff_part",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w1_unimodular.py:443-495",
+   "symbol": "w26_part",
+   "check": "ast def span"
+  },
+  {
+   "ref": "verdict.py:287-309",
+   "symbol": "w1_label",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w2_ckn_regulator.py:506-519",
+   "symbol": "ln_abs_rho",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w2_ckn_regulator.py:528-529",
+   "symbol": "kc_of",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w2_ckn_regulator.py:352-415",
+   "symbol": "lnG",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w2_ckn_regulator.py:1105-1176",
+   "symbol": "run_rho_profile",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w2_ckn_regulator.py:582-587",
+   "symbol": "delta_a_e",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w2_ckn_regulator.py:746-748",
+   "symbol": "casimir_ratio",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w2_ckn_regulator.py:782-783",
+   "symbol": "eta_grav",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w2_ckn_regulator.py:789-840",
+   "symbol": "t4_continuation",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w2_ckn_regulator.py:843-885",
+   "symbol": "live_gate",
+   "check": "ast def span"
+  },
+  {
+   "ref": "verdict.py:335-348",
+   "symbol": "w2_t4_pass",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w2_ckn_regulator.py:907-1063",
+   "symbol": "RootClosure",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w2_ckn_regulator.py:1075-1080",
+   "symbol": "t5_fit",
+   "check": "ast def span"
+  },
+  {
+   "ref": "lane_common.py:85-162",
+   "symbol": "DesiPlanck",
+   "check": "ast def span"
+  },
+  {
+   "ref": "verdict.py:351-428",
+   "symbol": "w2_metrics",
+   "check": "ast def span"
+  },
+  {
+   "ref": "verdict.py:431-443",
+   "symbol": "w2_label",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w2_ckn_regulator.py:933-933",
+   "symbol": "self.ok = self.sign > 0",
+   "check": "substring in span"
+  },
+  {
+   "ref": "w2_ckn_regulator.py:1249-1268",
+   "symbol": "obstruction_bounds",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w2_missed_roots.py:61-167",
+   "symbol": "compute",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w3_p3d_ramp.py:571-602",
+   "symbol": "run_part",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w3_p3d_ramp.py:610-634",
+   "symbol": "assemble",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w3_p3d_ramp.py:95-101",
+   "symbol": "psi",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w3_p3d_ramp.py:104-111",
+   "symbol": "chi",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w3_p3d_ramp.py:121-182",
+   "symbol": "gn_classical_ramped",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w3_p3d_ramp.py:245-265",
+   "symbol": "exchange_unit",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w3_p3d_ramp.py:236-242",
+   "symbol": "hermitian_opnorm",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w3_p3d_ramp.py:114-115",
+   "symbol": "n_eff",
+   "check": "ast def span"
+  },
+  {
+   "ref": "verdict.py:588-591",
+   "symbol": "def guard",
+   "check": "substring in span"
+  },
+  {
+   "ref": "w3_p3d_ramp.py:289-298",
+   "symbol": "single_row",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w3_p3d_ramp.py:338-341",
+   "symbol": "alpha_row",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w3_p3d_ramp.py:400-412",
+   "symbol": "deformed_generators",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w3_p3d_ramp.py:442-451",
+   "symbol": "ir_commutator_defect",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w3_p3d_ramp.py:458-472",
+   "symbol": "cocycle_rel_residual",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w3_p3d_ramp.py:475-484",
+   "symbol": "ghost_count",
+   "check": "ast def span"
+  },
+  {
+   "ref": "verdict.py:509-580",
+   "symbol": "w3_metrics",
+   "check": "ast def span"
+  },
+  {
+   "ref": "verdict.py:583-642",
+   "symbol": "w3_label",
+   "check": "ast def span"
+  },
+  {
+   "ref": "verdict.py:593-604",
+   "symbol": "partial_by_delta",
+   "check": "substring in span"
+  },
+  {
+   "ref": "verdict.py:616-631",
+   "symbol": "noncob",
+   "check": "substring in span"
+  },
+  {
+   "ref": "w3_p3d_ramp.py:361-362",
+   "symbol": "dyn_lambda",
+   "check": "ast def span"
+  },
+  {
+   "ref": "verdict.py:632-634",
+   "symbol": "partial =",
+   "check": "substring in span"
+  },
+  {
+   "ref": "w4_sequester.py:398-407",
+   "symbol": "core_part",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w4_sequester.py:554-598",
+   "symbol": "desi_part",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w4_sequester.py:173-181",
+   "symbol": "g_history",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w4_sequester.py:203-237",
+   "symbol": "history",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w4_sequester.py:250-250",
+   "symbol": "W1.t_rh_max()",
+   "check": "substring in span"
+  },
+  {
+   "ref": "w4_sequester.py:211-211",
+   "symbol": "t_end",
+   "check": "substring in span"
+  },
+  {
+   "ref": "w4_sequester.py:225-225",
+   "symbol": "ln_e2 = np.logaddexp",
+   "check": "substring in span"
+  },
+  {
+   "ref": "w4_sequester.py:91-100",
+   "symbol": "background",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w4_sequester.py:273-273",
+   "symbol": "math.log(2.0)",
+   "check": "substring in span"
+  },
+  {
+   "ref": "w4_sequester.py:248-327",
+   "symbol": "jumps_block",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w4_sequester.py:294-300",
+   "symbol": "def seq",
+   "check": "substring in span"
+  },
+  {
+   "ref": "verdict.py:655-717",
+   "symbol": "w4_metrics",
+   "check": "ast def span"
+  },
+  {
+   "ref": "verdict.py:720-736",
+   "symbol": "w4_label",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w4_sequester.py:347-383",
+   "symbol": "traps_block",
+   "check": "ast def span"
+  },
+  {
+   "ref": "verdict.py:648-652",
+   "symbol": "eternal_inflation_log10_pmax",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w4_sequester.py:403-403",
+   "symbol": "n_fitted",
+   "check": "substring in span"
+  },
+  {
+   "ref": "verdict.py:699-702",
+   "symbol": "n_fit",
+   "check": "substring in span"
+  },
+  {
+   "ref": "lane_common.py:85-162",
+   "symbol": "DesiPlanck",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w4_sequester.py:445-488",
+   "symbol": "crunch_v0",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w4_sequester.py:433-442",
+   "symbol": "crunch_solve",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w4_sequester.py:526-551",
+   "symbol": "crunch_turnaround",
+   "check": "ast def span"
+  },
+  {
+   "ref": "w4_sequester.py:386-395",
+   "symbol": "kds_block",
+   "check": "ast def span"
+  },
+  {
+   "ref": "verdict.py:720-736",
+   "symbol": "w4_label",
+   "check": "ast def span"
+  },
+  {
+   "ref": "make_lean.py:42-232",
+   "symbol": "section_static",
+   "check": "ast def span"
+  },
+  {
+   "ref": "make_lean.py:235-276",
+   "symbol": "section_spark",
+   "check": "ast def span"
+  },
+  {
+   "ref": "lean_check.py:77-119",
+   "symbol": "verify",
+   "check": "ast def span"
+  },
+  {
+   "ref": "lean_check.py:25-56",
+   "symbol": "MUTATIONS",
+   "check": "substring in span"
+  },
+  {
+   "ref": "hygiene.py:265-274",
+   "symbol": "run_check",
+   "check": "ast def span"
+  },
+  {
+   "ref": "reproduce.py:139-158",
+   "symbol": "replay_w3",
+   "check": "ast def span"
+  },
+  {
+   "ref": "reproduce.py:161-183",
+   "symbol": "replay_w2",
+   "check": "ast def span"
+  },
+  {
+   "ref": "reproduce.py:41-41",
+   "symbol": "TOLERANCES",
+   "check": "substring in span"
+  },
+  {
+   "ref": "w2_missed_roots.py:174-193",
+   "symbol": "main",
+   "check": "ast def span"
+  },
+  {
+   "ref": "make_figures.py:1106-1123",
+   "symbol": "render_all",
+   "check": "ast def span"
+  },
+  {
+   "ref": "make_figures.py:280-445",
+   "symbol": "render_fig1_w1",
+   "check": "ast def span"
+  },
+  {
+   "ref": "make_figures.py:459-653",
+   "symbol": "render_fig2_w2",
+   "check": "ast def span"
+  },
+  {
+   "ref": "make_figures.py:675-829",
+   "symbol": "render_fig3_w3",
+   "check": "ast def span"
+  },
+  {
+   "ref": "make_figures.py:835-970",
+   "symbol": "render_fig4_w4",
+   "check": "ast def span"
+  },
+  {
+   "ref": "make_figures.py:1059-1100",
+   "symbol": "render_fig5_verdict",
+   "check": "ast def span"
+  },
+  {
+   "ref": "verdict.py:335-348",
+   "symbol": "w2_t4_pass",
+   "check": "ast def span"
+  },
+  {
+   "ref": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m3.py:225-230",
+   "symbol": "\"delta_nB\": 1 + 4",
+   "check": "substring in span"
+  },
+  {
+   "ref": "design_gate.json:432-436",
+   "symbol": "\"axion\"",
+   "check": "span parses to this field_table entry: [\"axion\", 1, 2.57e-14]"
+  },
+  {
+   "ref": "design_gate.json:437-441",
+   "symbol": "\"PQ_radial\"",
+   "check": "span parses to this field_table entry: [\"PQ_radial\", 1, 1000000000000.0]"
+  },
+  {
+   "ref": "w4_sequester.py:140-151",
+   "symbol": "species",
+   "check": "ast def span"
+  }
+ ],
+ "labels_not_numbers": [
+  "grid and identifier values written as labels, not measured numbers: Delta = 0..4, N = 2..5 shells, areas 2^k, gamma = 1/4, 1/3, 1/2, N_turn = 0.5, 1, 2, 5, families (1,1,1), (1,1/2,3/8), (1,1/2,1/2), (1,0.6,0.375), z_init comparison 10^5, log10 k_c scan [-60, 60], 16-state INV-1 block, rung 4, delta_nB = 1 + 4 (quoted source), the lower worker bound 1 (verdict.py check_ledger), decision ids D01-D15, Lean 4.36.0, commit short hashes, commit subjects quoted verbatim (the 0.25-dex in the 071b7919 subject)"
+ ]
+}
