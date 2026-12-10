@@ -25,7 +25,7 @@ MUTATIONS = {
     "approachForward": ("2*d - b < 2*d - a", "2*d - b > 2*d - a"),
     "coupledGram2": ("0 ≤ x*x + y*y := by", "0 < x*x + y*y := by"),
     "coupledGram3": ("0 ≤ x*x + y*y + z*z := by", "0 < x*x + y*y + z*z := by"),
-    "negativeMinorObstruction": ("3 - 4*4 < 0", "3 - 4*4 > 0"),
+    "negativeMinorObstruction": ("- 25 < 0", "- 25 > 0"),
     "canonicalSpeciesScale": ("39890272957338536 < 40121936411513250", "39890272957338536 > 40121936411513250"),
     "gateMissingReference": ("admit checksums none skip err = false", "admit checksums none skip err = true"),
     "gateBadChecksum": ("admit false ref skip err = false", "admit false ref skip err = true"),

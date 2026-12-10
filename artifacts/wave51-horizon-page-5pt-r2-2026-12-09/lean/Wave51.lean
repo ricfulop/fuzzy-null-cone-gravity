@@ -52,7 +52,7 @@ theorem coupledGram3 (x y z : Int) :
     0 ≤ x*x + y*y + z*z := by
   exact Int.add_nonneg (coupledGram2 x y) ((by simpa [Int.pow_succ, Int.pow_zero] using Int.sq_nonneg z))
 
-theorem negativeMinorObstruction : (3 : Int)*3 - 4*4 < 0 := by
+theorem negativeMinorObstruction : (9 : Int) - 25 < 0 := by
   decide
 
 theorem canonicalSpeciesScale :

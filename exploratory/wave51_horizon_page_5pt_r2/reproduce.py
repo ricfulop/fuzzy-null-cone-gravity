@@ -6,6 +6,10 @@ import math
 from pathlib import Path
 import re
 import subprocess
+import sys
+
+if __name__=="__main__":
+    sys.dont_write_bytecode = True
 
 from lean_check import check as check_lean
 from verdict import DESIGN, INVALID, digest, evaluate, parse, require
@@ -101,7 +105,10 @@ def numerical_checks(data):
 def figure_checks():
     from PIL import Image
 
-    for p in sorted((HERE/"figures").glob("*.png")):
+    figures = HERE/"figures"
+    expected = {name+suffix for name in ("page_ablation","residue_and_regge") for suffix in (".png",".pdf")}
+    require({p.name for p in figures.iterdir()}==expected,"figure inventory")
+    for p in sorted(figures.glob("*.png")):
         with Image.open(p) as img:
             img.verify()
         with Image.open(p) as img:
@@ -120,6 +127,12 @@ def check(portable=False):
     transport=gzip.decompress((results/"spark_transport.txt.gz").read_bytes())
     outcome=evaluate(payload,ledger,transport,(HERE/"inputs/toe_parameter_card.json").read_bytes())
     require(outcome["verdict"]!=INVALID and outcome==parse((results/"verdict.json").read_bytes()),"frozen verdict replay")
+    first=results/"first_run"
+    initial=evaluate((first/"spark_payload.json").read_bytes(),parse((first/"spark_ledger.json").read_bytes()),
+                     gzip.decompress((first/"spark_transport.txt.gz").read_bytes()),
+                     (HERE/"inputs/toe_parameter_card.json").read_bytes())
+    require(initial["verdict"]==INVALID and initial==parse((first/"verdict.json").read_bytes()),
+            "first-run fail-closed replay")
     if not portable:
         repo=Path(subprocess.check_output(["git","rev-parse","--show-toplevel"],cwd=HERE,text=True).strip())
         git_checks(repo,ledger)
