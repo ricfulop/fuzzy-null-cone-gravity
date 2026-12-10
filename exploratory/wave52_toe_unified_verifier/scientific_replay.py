@@ -52,19 +52,36 @@ def reheating(root):
     from decay import _rank2_vl_widths_and_fcnc
     from kinetic import run as run_kinetics
     from model import P
-    from reheating import run as run_reheating
+    import reheating as engine
+
+    solve_once = engine.solve_once
+    fallback_count = 0
+
+    def solve_reheating(*args, **kwargs):
+        nonlocal fallback_count
+        try:
+            return solve_once(*args, **kwargs)
+        except RuntimeWarning as warning:
+            if (kwargs.get("g22_norm") != 0.0 or kwargs.get("method", "BDF") != "BDF"
+                    or "divide by zero" not in str(warning)):
+                raise
+            fallback_count += 1
+            return solve_once(*args, **(kwargs | {"method":"LSODA"}))
+
+    engine.solve_once = solve_reheating
 
     evidence = read(root, "desert", "evidence")
     m_d, m_q = (evidence["rge"][k] for k in ("M_D", "M_Q"))
     _, central = solve(include_relevant=True)
     params, params_sha = phi1_state_record(central)
-    rh = run_reheating(central, m_d, m_q)
+    rh = engine.run(central, m_d, m_q)
     stress = rh["tfrag_2to2_sensitivity"]
     rank = _rank2_vl_widths_and_fcnc(m_d, m_q, P["y_mix"])
     yield {
         "rank": {k: rank[k] for k in ("q_width_matrix_eigenvalues_GeV", "d_width_matrix_eigenvalues_GeV")},
         "reheat": {
             "quadrature": rh["quadrature_verification"],
+            "no_2to2_LSODA_fallback_calls": fallback_count,
             "stress": stress["rows"] + [stress["no_2to2_control"]],
             "wall": wall_result(rh, m_d, m_q),
         },
@@ -148,10 +165,16 @@ def horizon(root):
 
 def species(root):
     activate(root, "species")
-    from spark_probe import task_species
+    from spark_probe import task_species, _tau2, _mods
 
     for alpha in (10.5, 20.5, 40.5, 60.5, 100.5, 150.5, 200.5, 300.5, 500.5, 700.5, 1000.5):
-        yield task_species(alpha)
+        if alpha < 100.5:
+            _, e1, _, _ = _mods()
+            lower, upper = (_tau2(alpha,n) for n in (125,250))
+            _, a, b = e1._species_alpha_worker((alpha,lower,upper))
+            yield {"alpha":alpha,"levels":[125,250],"roots":[a,b]}
+        else:
+            yield task_species(alpha)
 
 
 JOBS = {f.__name__: f for f in (desert, reheating, offshell, amd, horizon, species)}
