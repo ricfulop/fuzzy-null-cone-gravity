@@ -1,0 +1,367 @@
+{
+  "schema": "wave54-b1-cc-misaligned-susy-holographic/v1",
+  "schema_version": 1,
+  "track": "W54-B1-CC-MISALIGNED-SUSY-HOLOGRAPHIC",
+  "frozen_on": "2026-12-10",
+  "baseline_commit": "b50525048a8bd52d5964c599cd2cb1967f596fcb",
+  "branch": "research/wave54-b1-cc-misaligned-susy-holographic-2026-12-10",
+  "lane": "exploratory/wave54_b1_cc_misaligned_susy_holographic",
+  "mirror": "artifacts/wave54-b1-cc-misaligned-susy-holographic-2026-12-10",
+  "task0_files": [
+    "design_gate.json",
+    "verdict.py",
+    "tests/test_gate.py"
+  ],
+  "forbidden_ancestors": [
+    "c3c4dca468a3024c2850e16d0cb2809dc2bc34e9",
+    "a0a5f688fbb2e7f5059e872d5cf42876024236f8",
+    "417c8bef2b3726c30a28f50eb7ae417347029945",
+    "1f63a926e7cb3d70c21635b74ee96f8847aefbf9"
+  ],
+  "forbidden_byte_sequences": [
+    [111, 114, 120],
+    [47, 85, 115, 101, 114, 115, 47],
+    [47, 104, 111, 109, 101, 47],
+    [47, 112, 114, 105, 118, 97, 116, 101, 47, 116, 109, 112, 47],
+    [47, 86, 111, 108, 117, 109, 101, 115, 47],
+    [47, 109, 110, 116, 47]
+  ],
+  "allowed_verdicts": [
+    "BOUNDARY1_MECHANISM_VIABLE",
+    "BOUNDARY1_PARTIALLY_SCOPED",
+    "BOUNDARY1_OBSTRUCTED",
+    "INVALID_RESULTS_FAIL_CLOSED"
+  ],
+  "probe_labels": {
+    "b1a": [
+      "B1A_VIABLE",
+      "B1A_UV_PARTIALLY_SCOPED",
+      "B1A_OBSTRUCTED"
+    ],
+    "b1b": [
+      "B1B_VIABLE",
+      "B1B_PARTIALLY_SCOPED",
+      "B1B_OBSTRUCTED"
+    ]
+  },
+  "overall_rule": "INVALID_RESULTS_FAIL_CLOSED if any integrity, custody, Spark resource, Lean, GigaLean, figure-data binding, domain-bound, or control check fails; else BOUNDARY1_MECHANISM_VIABLE if B1a == B1A_VIABLE or B1b == B1B_VIABLE; else BOUNDARY1_PARTIALLY_SCOPED if B1a == B1A_UV_PARTIALLY_SCOPED or B1b == B1B_PARTIALLY_SCOPED; else BOUNDARY1_OBSTRUCTED.",
+  "scope_rules": [
+    "Paper I and Paper II nonlinear regulators remain distinct; neither is equated with the other, with the RG scale k, or with any CKN/holographic cutoff k_c.",
+    "Finite-level spectral sums, EFT decoupling checks, and FLRW likelihood comparisons are never promoted to full nonperturbative 4D quantum-gravity consistency."
+  ],
+  "constants": {
+    "M_P_GeV": 2.43536e+18,
+    "rho_Lambda_obs_GeV4": 2.51e-47,
+    "W_canonical": 411,
+    "g_star_UV_canonical": 186.0,
+    "n_B_UV_canonical": 39,
+    "n_F_UV_canonical": 168,
+    "str_M0_canonical": -129,
+    "str_M0_with_graviton": -127,
+    "Lambda_sp_W48_GeV": 3.9890272957338536e+16,
+    "Lambda_sp_Cinf_GeV": 4.012193641151325e+16,
+    "M_U_GeV": 1.6788739359987566e+16,
+    "f_a_R5_GeV": 190160000000.0,
+    "lambda_PQ_R5": 0.1,
+    "H_inf_GeV": 15002475979000.0,
+    "eps_H_inf": 0.00022882242671,
+    "lambda_S_inf": 5e-07,
+    "xi_S_inf": 34.3,
+    "lH_min_top_p2sigma": 0.0206,
+    "gr_overshoot_MP_log10": 119.46004259,
+    "H0_km_s_Mpc": 67.36,
+    "GeV_per_km_s_Mpc": 2.13311e-44,
+    "alpha_em_inverse": 137.035999084,
+    "m_e_GeV": 0.00051099895,
+    "hbar_c_GeV_m": 1.973269804e-16,
+    "amu_GeV": 0.93149410242,
+    "euler_gamma": 0.5772156649015329,
+    "k_dS_bridgeA": 1.190741e+123,
+    "S_dS_bridgeA_nats": 3.263427e+122,
+    "gamma_BI_bridgeA": 0.274067,
+    "Lambda_lP2_bridgeA": 2.888e-122,
+    "planck2018_r_d_Mpc": 147.09,
+    "planck2018_r_d_sigma_Mpc": 0.26,
+    "planck2018_omega_m_h2": 0.143,
+    "planck2018_omega_m_h2_sigma": 0.0011,
+    "planck2018_h": 0.6736,
+    "planck2018_omega_m": 0.3153,
+    "omega_gamma_h2": 2.4728e-05,
+    "N_eff": 3.044,
+    "neutrino_energy_factor": 0.2271,
+    "c_over_100_Mpc": 2997.92458,
+    "friedrichs_a_lo": 1.0,
+    "friedrichs_b_hi": 2.5
+  },
+  "pinned_sources": {
+    "w49_w1_results": {
+      "path": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w1_unimodular.json",
+      "sha256": "32955100703878cda7587f1b2317e51d697323a288de5e66cc4bd0cd5431aea2"
+    },
+    "w49_w2_results": {
+      "path": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w2_ckn_regulator.json",
+      "sha256": "361f477f710e6813c70af6f9955ea6a9626760abe37e06a831f52b90632f3ce0"
+    },
+    "w49_w4_results": {
+      "path": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/w4_sequestering_kds.json",
+      "sha256": "239adaace6d113af0788decf7fcbb91626a92015f7d7a2c417e6ec00485dd6b4"
+    },
+    "w49_design_gate": {
+      "path": "exploratory/wave49_moonshot_cc_dynamical_p3d/design_gate.json",
+      "sha256": "6d3b5b2b049321aa7be35f727250f6a7001dd676e7678dc5c9d2c619c3d27c9f"
+    },
+    "w52_toe_card": {
+      "path": "exploratory/wave52_toe_unified_verifier/results/toe_parameter_card.json",
+      "sha256": "b2db3dde078f95b5e5e3b9ca4088316d0549b297d4e778e43b916455cb31f3a8"
+    },
+    "w51_params": {
+      "path": "exploratory/wave51_unified_desert_cosmo_r5/parameters.json",
+      "sha256": "356c606a3e5a956ee57ad13740984029d1b9aed2594bf68b98038da17aaf4dee"
+    },
+    "desi_dr2_mean": {
+      "path": "exploratory/wave25_E_bao_cpl/data/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+      "sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585"
+    },
+    "desi_dr2_cov": {
+      "path": "exploratory/wave25_E_bao_cpl/data/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+      "sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509"
+    },
+    "w43_gate_py": {
+      "path": "exploratory/wave43_w26_1r2_uv_gate_patch/uv_eft_gate.py",
+      "sha256": "613321b880cae4eba0a65f3058fd58dba89dc798af68132b30ba807be01dd646"
+    },
+    "w43_gate_bounds": {
+      "path": "exploratory/wave43_w26_1r2_uv_gate_patch/results/gate_bounds.json",
+      "sha256": "eef277c3d55623d3aa6ae8c5be7b859f43c15f14afe800641720a100adaf2eb1"
+    },
+    "w48_m2": {
+      "path": "exploratory/wave48_cosmo_dm_inflation_cc/results/m2_spark.json",
+      "sha256": "0c46e61f119c9ec1581387067a2c55c4b4b4c61168cc4d181ca02bf3e0e071d2"
+    },
+    "w48_m3": {
+      "path": "exploratory/wave48_cosmo_dm_inflation_cc/results/m3_spark.json",
+      "sha256": "d03ec9b6f4ef3a2d982613612fa51b1a4c5ae5257246a196d5d0abed352aa7b4"
+    },
+    "w48_pillar_m2_py": {
+      "path": "exploratory/wave48_cosmo_dm_inflation_cc/pillar_m2.py",
+      "sha256": "f9ad84c420b9861df5344b5799fef317711ae30f42a5d5acad14a21549aba618"
+    },
+    "w48_cosmo_rge_py": {
+      "path": "exploratory/wave48_cosmo_dm_inflation_cc/cosmo_rge.py",
+      "sha256": "a85c80d663e166043e644ef6827825570a318c8e30c314a7a3eb7c84a96ad2cf"
+    },
+    "w47_results": {
+      "path": "exploratory/wave47_desert_complete_stability_unification_neutrinos/results.json",
+      "sha256": "b8b5cebd8e06a23f03dc135a1d352d501bf5807482459929800aba87ebe48448"
+    }
+  },
+  "spark": {
+    "host": "spark-0808",
+    "architecture": "aarch64",
+    "paid_usd": 0,
+    "max_workers": 3,
+    "openblas_num_threads": 2,
+    "omp_num_threads": 2,
+    "min_mem_available_kib": 4194304,
+    "max_rss_bytes": 2500000000,
+    "max_archive_gzip_bytes_exclusive": 2500000,
+    "required_stages": [
+      "b1a_misaligned_susy",
+      "b1b_holographic_desi"
+    ]
+  },
+  "b1a": {
+    "mpmath_dps_min": 65,
+    "max_level_n": 500,
+    "expected_half_integer_levels": 1001,
+    "friedrichs_norm_tol": 1e-50,
+    "friedrichs_mu1_exact": 1.75,
+    "modular_invariance_max_rel_err": 1e-50,
+    "jacobi_identity_max_err": 0,
+    "so16_a0_exact": -2112,
+    "so16_a_half_exact": 147456,
+    "so16_tachyon_exact": 0,
+    "so16_4d_su2_a0_exact": -2016,
+    "str_m0_cancelled_max": 1e-10,
+    "moment_factorization_max_rel_err": 1e-50,
+    "rankin_selberg_max_rel_err": 1e-12,
+    "uv_cc_viable_log10_max": 0.0,
+    "ir_leak_viable_log10_max": 0.0,
+    "ir_decoupling_ratio_max": 1e-8,
+    "detuned_control_min_ceff_ratio": 0.05,
+    "pinned_ir_ssb_rungs": [
+      {
+        "name": "QCD_chiral_transition",
+        "vev_GeV": 0.15,
+        "delta_rho_tree_GeV4": -0.00016259310144,
+        "delta_rho_1loop_CW_GeV4": -0.0016,
+        "delta_rho_2loop_GeV4": 0.0
+      },
+      {
+        "name": "EW_breaking_SM",
+        "vev_GeV": 246.22,
+        "delta_rho_tree_GeV4": -118786018.21,
+        "delta_rho_1loop_CW_GeV4": 22811213.799,
+        "delta_rho_2loop_GeV4": 3476364.5019
+      },
+      {
+        "name": "Singlet_portal_S",
+        "vev_GeV": 10000000000.0,
+        "delta_rho_tree_GeV4": -1.25e+33,
+        "delta_rho_1loop_CW_GeV4": -2.3747152416e+25,
+        "delta_rho_2loop_GeV4": 1.5038059943e+17
+      },
+      {
+        "name": "Axion_PQ_and_Phi1",
+        "vev_GeV": 1000000000000.0,
+        "delta_rho_tree_GeV4": -1e+46,
+        "delta_rho_1loop_CW_GeV4": -1.1873576208e+46,
+        "delta_rho_2loop_GeV4": 1.0827403159e+43
+      }
+    ]
+  },
+  "b1b": {
+    "required_models": [
+      "H1_rigid_II1_kdS",
+      "H2_hubble_horizon_tracking",
+      "H2b_running_vacuum_RVM",
+      "H3_future_event_HDE_c1",
+      "H3b_future_event_HDE_free",
+      "H4_granda_oliveros_noEDE",
+      "H5_ckn_II1_grav",
+      "H5b_ckn_II1_univ",
+      "H6_barrow_HDE"
+    ],
+    "t1_g2_abs_max": 1e-13,
+    "t2_casimir_rel_dev_max": 0.01,
+    "t3_microscope_eta_max": 1e-15,
+    "t4_growth_excess_max": 2.302585092994046,
+    "t4_spectral_weight_min": -1e-12,
+    "t5_bao_delta_chi2_max": 5.991,
+    "t5_published_2sigma_dchi2_max": 6.18,
+    "observable_abs_1_plus_w0_min": 0.01,
+    "observable_abs_wa_min": 0.05,
+    "controls": {
+      "g2_massive_photon_rel_err_max": 1e-8,
+      "casimir_w1_rel_err_max": 1e-6
+    },
+    "w4_traps": {
+      "graviton_loop_log10_max": 0.0,
+      "eternal_inflation_log10_P_zeta_max": 0.0,
+      "non_circularity_n_fitted_max": 0
+    },
+    "desi_dr2_published_projections": {
+      "source": "DESI Collaboration DR2 Results II, arXiv:2503.14738 Tables V-VI (Gaussianized 2D w0-wa projection calibrated to published Delta chi2_MAP at LCDM)",
+      "DESI_CMB_PantheonPlus": {
+        "w0_mean": -0.838,
+        "w0_sigma": 0.055,
+        "wa_mean": -0.62,
+        "wa_sigma": 0.205,
+        "rho_w0_wa": -0.6668285576440066,
+        "published_lcdm_dchi2": 10.7,
+        "published_lcdm_sigma": 2.8
+      },
+      "DESI_CMB_Union3": {
+        "w0_mean": -0.667,
+        "w0_sigma": 0.088,
+        "wa_mean": -1.09,
+        "wa_sigma": 0.29,
+        "rho_w0_wa": -0.634930262432257,
+        "published_lcdm_dchi2": 17.4,
+        "published_lcdm_sigma": 3.8
+      },
+      "DESI_CMB_DESY5": {
+        "w0_mean": -0.752,
+        "w0_sigma": 0.057,
+        "wa_mean": -0.86,
+        "wa_sigma": 0.215,
+        "rho_w0_wa": -0.675546949236324,
+        "published_lcdm_dchi2": 21.0,
+        "published_lcdm_sigma": 4.2
+      }
+    }
+  },
+  "lean": {
+    "required_version": "4.36.0",
+    "file": "lean/Wave54B1CC.lean",
+    "min_theorems": 24,
+    "require_zero_imports": true,
+    "require_zero_sorry": true,
+    "require_zero_warnings": true,
+    "require_empty_axioms": true,
+    "require_100pct_mutations_killed": true
+  },
+  "figures": {
+    "min_figures": 3,
+    "required_basenames": [
+      "fig1_b1a_misaligned_susy_tower",
+      "fig2_b1a_uv_ir_vacuum_separation",
+      "fig3_b1b_holographic_desi_w0wa",
+      "fig4_b1_obstruction_scorecard"
+    ],
+    "required_font_substring": "Arial",
+    "required_png_dpi": 300
+  },
+  "gigalean_pins": [
+    {
+      "repo": "ricfulop/fuzzy-null-cone-gravity",
+      "path": "exploratory/wave49_moonshot_cc_dynamical_p3d/lean/W49CCDynamical.lean",
+      "module": "exploratory.wave49_moonshot_cc_dynamical_p3d.lean.W49CCDynamical",
+      "role": "cc_dynamical_pin",
+      "head_sha": "af3a873cf942618a11eb3af8f24d527ebe325524",
+      "declaration_count": 65,
+      "theorem_count": 30,
+      "declarations_sha256": "d97fa1563270a48431f9f55edb9836759a6465b33648d6159c48fbd694bc1a20"
+    },
+    {
+      "repo": "ricfulop/fuzzy-null-cone-gravity",
+      "path": "exploratory/wave49_audit_x_cosmo_dm_inflation_cc/lean/SupertraceAudit.lean",
+      "module": "exploratory.wave49_audit_x_cosmo_dm_inflation_cc.lean.SupertraceAudit",
+      "role": "supertrace_pin",
+      "head_sha": "af3a873cf942618a11eb3af8f24d527ebe325524",
+      "declaration_count": 31,
+      "theorem_count": 19,
+      "declarations_sha256": "aa1988fe68aed64d5e30c0150af87b06a219e3cafa137b6460d5c708e8df519e"
+    },
+    {
+      "repo": "ricfulop/fuzzy-null-cone-gravity",
+      "path": "exploratory/wave51_unified_desert_cosmo_r5/lean/UnifiedR5.lean",
+      "module": "exploratory.wave51_unified_desert_cosmo_r5.lean.UnifiedR5",
+      "role": "c1a_n1_card_pin",
+      "head_sha": "af3a873cf942618a11eb3af8f24d527ebe325524",
+      "declaration_count": 56,
+      "theorem_count": 48,
+      "declarations_sha256": "4ac1de44c3e9f02aa913ed40ee9652346fd1f2709ecbfb0c101149f179290f29"
+    },
+    {
+      "repo": "ricfulop/fuzzy-null-cone-gravity",
+      "path": "exploratory/wave49_cinf_eikonal_3pm_bridge/lean/Wave49.lean",
+      "module": "exploratory.wave49_cinf_eikonal_3pm_bridge.lean.Wave49",
+      "role": "cinf_kernel_pin",
+      "head_sha": "af3a873cf942618a11eb3af8f24d527ebe325524",
+      "declaration_count": 15,
+      "theorem_count": 14,
+      "declarations_sha256": "2994129facfb1ce37eed2ec01553296bcf95ea8d80a7d5a85cc86aae576f2259"
+    },
+    {
+      "repo": "LeanPool/lean-pool",
+      "path": "LeanPool/AxQM/ToMathlib/Analysis/InnerProductSpace/VonNeumannEntropy.lean",
+      "module": "LeanPool.AxQM.ToMathlib.Analysis.InnerProductSpace.VonNeumannEntropy",
+      "role": "entropy_pin",
+      "head_sha": "92a066c8674677348f3b58bc5f88ebb4c5d6f63a",
+      "declaration_count": 24,
+      "theorem_count": 22,
+      "declarations_sha256": "b96fb222dbc0aad9e0d0373660add44f3fa7ae3f2712eaf8afcb5afb378a16da"
+    },
+    {
+      "repo": "google-deepmind/formal-papers",
+      "path": "PaperLib/Algebra/Superalgebra/CategoricalSupergeometry/Supertrace.lean",
+      "module": "PaperLib.Algebra.Superalgebra.CategoricalSupergeometry.Supertrace",
+      "role": "superalgebra_pin",
+      "head_sha": "7308d778fb017668cbed66cd6ebb2cd693f6d181",
+      "declaration_count": 75,
+      "theorem_count": 70,
+      "declarations_sha256": "ed176a21f9331566fbe23f9cbc9c6f57d746c5d4537a09d37546d191cb1d7c19"
+    }
+  ]
+}
