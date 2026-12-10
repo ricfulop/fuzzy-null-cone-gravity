@@ -1,4 +1,27 @@
 {
+  "angular_cut": {
+    "deficits_resolved": 188,
+    "gram_min_eigenvalue": 9.909519086662927e-08,
+    "levels": [
+      1,
+      2
+    ],
+    "max_transition_probability": 1.1320189757682329e-05,
+    "max_two_j": 12,
+    "partial_wave_blocks": 517,
+    "worst_toy_optical_deficit": {
+      "alpha": 1000.0,
+      "cut_min_eigenvalue": 246252.43856701723,
+      "cut_operator_norm": 246252.43856701723,
+      "difference_error": 9.549694368615746e-10,
+      "max_transition_probability": 0.0,
+      "retained_dimension": 1,
+      "sector": "hg_pp",
+      "toy_minus_cut_min_eigenvalue": -238667.0814186125,
+      "tree_imaginary_operator_norm": 4.423033893764315,
+      "two_j": 2
+    }
+  },
   "cuts": {
     "anchor_count": 220,
     "available_projected_transition_max": 9.722619552338571e-08,
@@ -152,7 +175,625 @@
     "tree_im_nonzero": 112,
     "tree_im_reference": 1.715176096378129
   },
-  "disk": {},
+  "disk": {
+    "both_contours": true,
+    "energies": [
+      64,
+      100,
+      250,
+      625
+    ],
+    "not_evaluated": [],
+    "secant_overshoots": [
+      {
+        "group": "contours",
+        "interval": [
+          64,
+          100
+        ],
+        "prescription": "real",
+        "sector": "hhhhh",
+        "slope": 6.46541770344357
+      },
+      {
+        "group": "contours",
+        "interval": [
+          100,
+          250
+        ],
+        "prescription": "real",
+        "sector": "hhhhh",
+        "slope": 2.5124823280198556
+      },
+      {
+        "group": "contours",
+        "interval": [
+          64,
+          100
+        ],
+        "prescription": "real",
+        "sector": "hhh_gg",
+        "slope": 6.535310032662644
+      },
+      {
+        "group": "contours",
+        "interval": [
+          100,
+          250
+        ],
+        "prescription": "real",
+        "sector": "hhh_gg",
+        "slope": 2.559691090575356
+      },
+      {
+        "group": "contours",
+        "interval": [
+          250,
+          625
+        ],
+        "prescription": "real",
+        "sector": "hhh_gg",
+        "slope": 2.0173056867269286
+      },
+      {
+        "group": "contours",
+        "interval": [
+          64,
+          100
+        ],
+        "prescription": "real",
+        "sector": "hhh_psipsi",
+        "slope": 6.5702561972721805
+      },
+      {
+        "group": "contours",
+        "interval": [
+          100,
+          250
+        ],
+        "prescription": "real",
+        "sector": "hhh_psipsi",
+        "slope": 2.583295471853107
+      },
+      {
+        "group": "contours",
+        "interval": [
+          250,
+          625
+        ],
+        "prescription": "real",
+        "sector": "hhh_psipsi",
+        "slope": 2.031448833051277
+      },
+      {
+        "group": "contours",
+        "interval": [
+          64,
+          100
+        ],
+        "prescription": "real",
+        "sector": "hh_g_psipsi",
+        "slope": 6.266244823519846
+      },
+      {
+        "group": "contours",
+        "interval": [
+          100,
+          250
+        ],
+        "prescription": "real",
+        "sector": "hh_g_psipsi",
+        "slope": 2.224088176551799
+      },
+      {
+        "group": "contours",
+        "interval": [
+          64,
+          100
+        ],
+        "prescription": "real",
+        "sector": "hh_g_psipsi_central_fermion",
+        "slope": 6.114239136643679
+      },
+      {
+        "group": "contours",
+        "interval": [
+          100,
+          250
+        ],
+        "prescription": "real",
+        "sector": "hh_g_psipsi_central_fermion",
+        "slope": 2.0444845289011453
+      },
+      {
+        "group": "contours",
+        "interval": [
+          64,
+          100
+        ],
+        "prescription": "source_contour",
+        "sector": "hhhhh",
+        "slope": 6.465417703443552
+      },
+      {
+        "group": "contours",
+        "interval": [
+          100,
+          250
+        ],
+        "prescription": "source_contour",
+        "sector": "hhhhh",
+        "slope": 2.5124823280198623
+      },
+      {
+        "group": "contours",
+        "interval": [
+          64,
+          100
+        ],
+        "prescription": "source_contour",
+        "sector": "hhh_gg",
+        "slope": 6.5353100326626254
+      },
+      {
+        "group": "contours",
+        "interval": [
+          100,
+          250
+        ],
+        "prescription": "source_contour",
+        "sector": "hhh_gg",
+        "slope": 2.5596910905753627
+      },
+      {
+        "group": "contours",
+        "interval": [
+          250,
+          625
+        ],
+        "prescription": "source_contour",
+        "sector": "hhh_gg",
+        "slope": 2.017305686726967
+      },
+      {
+        "group": "contours",
+        "interval": [
+          64,
+          100
+        ],
+        "prescription": "source_contour",
+        "sector": "hhh_psipsi",
+        "slope": 6.570256197272163
+      },
+      {
+        "group": "contours",
+        "interval": [
+          100,
+          250
+        ],
+        "prescription": "source_contour",
+        "sector": "hhh_psipsi",
+        "slope": 2.5832954718531136
+      },
+      {
+        "group": "contours",
+        "interval": [
+          250,
+          625
+        ],
+        "prescription": "source_contour",
+        "sector": "hhh_psipsi",
+        "slope": 2.031448833051316
+      },
+      {
+        "group": "contours",
+        "interval": [
+          64,
+          100
+        ],
+        "prescription": "source_contour",
+        "sector": "hh_g_psipsi",
+        "slope": 6.266244823519826
+      },
+      {
+        "group": "contours",
+        "interval": [
+          100,
+          250
+        ],
+        "prescription": "source_contour",
+        "sector": "hh_g_psipsi",
+        "slope": 2.224088176551807
+      },
+      {
+        "group": "contours",
+        "interval": [
+          64,
+          100
+        ],
+        "prescription": "source_contour",
+        "sector": "hh_g_psipsi_central_fermion",
+        "slope": 6.114239136643659
+      },
+      {
+        "group": "contours",
+        "interval": [
+          100,
+          250
+        ],
+        "prescription": "source_contour",
+        "sector": "hh_g_psipsi_central_fermion",
+        "slope": 2.0444845289011524
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          100,
+          250
+        ],
+        "prescription": "T=2",
+        "sector": "hhhhh",
+        "slope": 2.780181507731183
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          250,
+          625
+        ],
+        "prescription": "T=2",
+        "sector": "hhhhh",
+        "slope": 2.691929738375317
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          100,
+          250
+        ],
+        "prescription": "T=2",
+        "sector": "hhh_gg",
+        "slope": 2.827390270286685
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          250,
+          625
+        ],
+        "prescription": "T=2",
+        "sector": "hhh_gg",
+        "slope": 2.7202160310240164
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          100,
+          250
+        ],
+        "prescription": "T=2",
+        "sector": "hhh_psipsi",
+        "slope": 2.8509946515644353
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          250,
+          625
+        ],
+        "prescription": "T=2",
+        "sector": "hhh_psipsi",
+        "slope": 2.7343591773483653
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          100,
+          250
+        ],
+        "prescription": "T=2",
+        "sector": "hh_g_psipsi",
+        "slope": 2.491787356263128
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          250,
+          625
+        ],
+        "prescription": "T=2",
+        "sector": "hh_g_psipsi",
+        "slope": 2.321738962944078
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          100,
+          250
+        ],
+        "prescription": "T=2",
+        "sector": "hh_g_psipsi_central_fermion",
+        "slope": 2.3121837086124737
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          250,
+          625
+        ],
+        "prescription": "T=2",
+        "sector": "hh_g_psipsi_central_fermion",
+        "slope": 2.115428855741935
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          64,
+          100
+        ],
+        "prescription": "T=2-0.15i",
+        "sector": "hhhhh",
+        "slope": 4.0206974862378235
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          100,
+          250
+        ],
+        "prescription": "T=2-0.15i",
+        "sector": "hhhhh",
+        "slope": 2.6610125815065486
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          64,
+          100
+        ],
+        "prescription": "T=2-0.15i",
+        "sector": "hhh_gg",
+        "slope": 4.090589815456897
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          100,
+          250
+        ],
+        "prescription": "T=2-0.15i",
+        "sector": "hhh_gg",
+        "slope": 2.7082213440620495
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          250,
+          625
+        ],
+        "prescription": "T=2-0.15i",
+        "sector": "hhh_gg",
+        "slope": 2.0202227829972026
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          64,
+          100
+        ],
+        "prescription": "T=2-0.15i",
+        "sector": "hhh_psipsi",
+        "slope": 4.1255359800664335
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          100,
+          250
+        ],
+        "prescription": "T=2-0.15i",
+        "sector": "hhh_psipsi",
+        "slope": 2.7318257253398004
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          250,
+          625
+        ],
+        "prescription": "T=2-0.15i",
+        "sector": "hhh_psipsi",
+        "slope": 2.034365929321551
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          64,
+          100
+        ],
+        "prescription": "T=2-0.15i",
+        "sector": "hh_g_psipsi",
+        "slope": 3.8215246063140986
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          100,
+          250
+        ],
+        "prescription": "T=2-0.15i",
+        "sector": "hh_g_psipsi",
+        "slope": 2.3726184300384934
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          64,
+          100
+        ],
+        "prescription": "T=2-0.15i",
+        "sector": "hh_g_psipsi_central_fermion",
+        "slope": 3.6695189194379316
+      },
+      {
+        "group": "fixed",
+        "interval": [
+          100,
+          250
+        ],
+        "prescription": "T=2-0.15i",
+        "sector": "hh_g_psipsi_central_fermion",
+        "slope": 2.1930147823878388
+      }
+    ],
+    "secants": {
+      "contours": {
+        "real": {
+          "s_grid": [
+            64,
+            100,
+            250,
+            625
+          ],
+          "slopes": {
+            "hh_g_psipsi": [
+              6.266244823519846,
+              2.224088176551799,
+              1.6188286186469922
+            ],
+            "hh_g_psipsi_central_fermion": [
+              6.114239136643679,
+              2.0444845289011453,
+              1.4125185114448482
+            ],
+            "hhh_gg": [
+              6.535310032662644,
+              2.559691090575356,
+              2.0173056867269286
+            ],
+            "hhh_psipsi": [
+              6.5702561972721805,
+              2.583295471853107,
+              2.031448833051277
+            ],
+            "hhhhh": [
+              6.46541770344357,
+              2.5124823280198556,
+              1.989019394078231
+            ]
+          }
+        },
+        "source_contour": {
+          "s_grid": [
+            64,
+            100,
+            250,
+            625
+          ],
+          "slopes": {
+            "hh_g_psipsi": [
+              6.266244823519826,
+              2.224088176551807,
+              1.6188286186470289
+            ],
+            "hh_g_psipsi_central_fermion": [
+              6.114239136643659,
+              2.0444845289011524,
+              1.412518511444886
+            ],
+            "hhh_gg": [
+              6.5353100326626254,
+              2.5596910905753627,
+              2.017305686726967
+            ],
+            "hhh_psipsi": [
+              6.570256197272163,
+              2.5832954718531136,
+              2.031448833051316
+            ],
+            "hhhhh": [
+              6.465417703443552,
+              2.5124823280198623,
+              1.9890193940782679
+            ]
+          }
+        }
+      },
+      "fixed": {
+        "T=2": {
+          "s_grid": [
+            64,
+            100,
+            250,
+            625
+          ],
+          "slopes": {
+            "hh_g_psipsi": [
+              0.1289396600389454,
+              2.491787356263128,
+              2.321738962944078
+            ],
+            "hh_g_psipsi_central_fermion": [
+              -0.02306602683722236,
+              2.3121837086124737,
+              2.115428855741935
+            ],
+            "hhh_gg": [
+              0.39800486918174277,
+              2.827390270286685,
+              2.7202160310240164
+            ],
+            "hhh_psipsi": [
+              0.43295103379127836,
+              2.8509946515644353,
+              2.7343591773483653
+            ],
+            "hhhhh": [
+              0.32811253996266965,
+              2.780181507731183,
+              2.691929738375317
+            ]
+          }
+        },
+        "T=2-0.15i": {
+          "s_grid": [
+            64,
+            100,
+            250,
+            625
+          ],
+          "slopes": {
+            "hh_g_psipsi": [
+              3.8215246063140986,
+              2.3726184300384934,
+              1.6217457149172643
+            ],
+            "hh_g_psipsi_central_fermion": [
+              3.6695189194379316,
+              2.1930147823878388,
+              1.4154356077151213
+            ],
+            "hhh_gg": [
+              4.090589815456897,
+              2.7082213440620495,
+              2.0202227829972026
+            ],
+            "hhh_psipsi": [
+              4.1255359800664335,
+              2.7318257253398004,
+              2.034365929321551
+            ],
+            "hhhhh": [
+              4.0206974862378235,
+              2.6610125815065486,
+              1.991936490348503
+            ]
+          }
+        }
+      }
+    },
+    "worst_mesh_drift": 7.334586375832963e-11
+  },
   "shapiro": {
     "full": {
       "mass_cells": 27620,
@@ -945,5 +1586,39 @@
         "resolved_positive_impacts": 0
       }
     }
+  },
+  "shapiro_sign_roots": {
+    "counts": {
+      "full_alpha": 14,
+      "full_mu_squared": 82,
+      "subtracted_alpha": 510,
+      "subtracted_mu_squared": 0
+    },
+    "lowest_bump_regulator": {
+      "at_zero": {
+        "binding_b_over_rs": 10.0,
+        "minimum_lower": -8.30717349037486e-07,
+        "minimum_raw": 0.0,
+        "minimum_upper": 8.30717349037486e-07,
+        "phase_max": 0.30936753877173695,
+        "phase_min": 0.21348281075955997,
+        "resolved_negative_impacts": 0,
+        "resolved_positive_impacts": 63
+      },
+      "axis": "mu_squared",
+      "fd_bracket": [
+        1.991830247690707e-06,
+        1.9919216528462873e-06
+      ],
+      "fixed": 2.0700000000000003,
+      "high": 3.162277660168379e-06,
+      "kind": "full",
+      "low": 1e-06,
+      "mass": 0.6324555320336759,
+      "mass_index": 4,
+      "zero": 1.991875949753368e-06
+    },
+    "refined_brackets": 606,
+    "worst_absolute_root_residual": 2.781288785019525e-12
   }
 }
