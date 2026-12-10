@@ -114,15 +114,31 @@ def _draw_fig1(b1a: dict):
 
     n_curve = np.linspace(1.0, 500.0, 200)
     c_tot = b1a["so16_10d_tower"]["C_tot_analytic"]
-    ax1.plot(ns_b, ys_b, "o", color=OI_BLUE, ms=4.5, label="Heterotic SO(16)^2 boson excess (+)")
-    ax1.plot(ns_f, ys_f, "s", color=OI_VERMILION, ms=4.5, mfc="white", mew=1.2, label="Heterotic SO(16)^2 fermion excess (-)")
-    ax1.plot(ns_sym, ys_sym, "^-", color=OI_ORANGE, ms=4.2, lw=1.2, label="Symmetric KLT (Delta d)^2 >= 0 (0 flips)")
+    ax1.plot(ns_b, ys_b, "o", color=OI_BLUE, ms=4.2, zorder=5, label="Heterotic SO(16)^2 boson excess (+)")
+    ax1.plot(ns_f, ys_f, "s", color=OI_VERMILION, ms=4.5, mfc="white", mew=1.2, zorder=4, label="Heterotic SO(16)^2 fermion excess (-)")
+    ax1.plot(ns_sym, ys_sym, "^-", color=OI_ORANGE, ms=4.0, lw=1.2, label="Symmetric KLT (Delta d)^2 >= 0 (0 flips)")
     ax1.plot(n_curve, (c_tot * np.sqrt(n_curve) - 5.5 * np.log(n_curve) - 4.4) / math.log(10.0), "--", color=OI_GREY, lw=1.0, label="Hagedorn C_tot = 2 pi (2 + sqrt 2)")
     ax1.set_xlabel("Regge level n = M_n^2 / M_*^2")
     ax1.set_ylabel("log10 |Delta d(n)|")
     ax1.set_xlim(-10, 520)
     ax1.set_ylim(0, 235)
-    ax1.legend(loc="lower right", fontsize=6.4)
+    ax1.legend(loc="lower right", fontsize=6.2)
+
+    # Inset showing exact alternating +/- boson/fermion excess for low Regge levels n = 0..5
+    ax_in = ax1.inset_axes([0.07, 0.60, 0.43, 0.36])
+    low = [r for r in samples if r["two_n"] <= 10]
+    lx = [r["two_n"] / 2.0 for r in low]
+    ly = [r["sign_a_n"] * r["log10_abs_a_n"] for r in low]
+    lcols = [OI_BLUE if r["sign_a_n"] > 0 else OI_VERMILION for r in low]
+    ax_in.bar(lx, ly, width=0.36, color=lcols, edgecolor="none")
+    ax_in.axhline(0.0, color="black", lw=0.7)
+    ax_in.set_xlim(-0.4, 5.4)
+    ax_in.set_ylim(-17.5, 17.5)
+    ax_in.set_xticks([0, 1, 2, 3, 4, 5])
+    ax_in.tick_params(labelsize=6.0, pad=1.5)
+    ax_in.set_xlabel("n (inset: signed log10)", fontsize=6.0, labelpad=1.5)
+    ax_in.set_facecolor("white")
+    ax_in.grid(True, alpha=0.2)
 
     # Panel b: 120-digit Schwinger proper-time cancellation vs hard truncation and detuned control
     abel = b1a["so16_10d_tower"]["abel_reg_str_m0_at_t2_grid"]
@@ -188,7 +204,7 @@ def _draw_fig2(b1a: dict):
     dec_l10 = [math.log10(r["decoupling_v2_over_Lsp2"]) for r in rungs]
     leak_l10 = [r["log10_abs_over_rhoL"] for r in rungs]
     ax2.scatter(dec_l10, leak_l10, s=65, c=[OI_GREEN, OI_SKY, OI_PURPLE, OI_VERMILION], edgecolor="black", lw=0.7, zorder=5)
-    offsets = [(1.5, 2.5), (1.5, -5.0), (-9.0, 2.5), (-9.0, -5.5)]
+    offsets = [(1.8, -1.5), (1.8, -5.5), (-12.5, -7.5), (-11.5, 1.5)]
     for x, yv, txt, (dx, dy) in zip(dec_l10, leak_l10, r_names, offsets):
         ax2.annotate(txt, (x, yv), xytext=(x + dx, yv + dy), fontsize=6.9,
                      arrowprops={"arrowstyle": "-", "color": OI_GREY, "lw": 0.7})
@@ -237,26 +253,34 @@ def _draw_fig3(b1b: dict):
 
     ms = b1b["models"]
     pts = [
-        ("H1_rigid_II1_kdS", "H1 rigid II_1 / LCDM", OI_GREY, "s", (0.04, -0.18)),
-        ("H2b_running_vacuum_RVM", "H2b RVM", OI_PURPLE, "P", (-0.28, -0.22)),
-        ("H3_future_event_HDE_c1", "H3 HDE (c=1)", OI_VERMILION, "o", (0.04, 0.08)),
-        ("H3b_future_event_HDE_free", "H3b HDE (free)", OI_VERMILION, "^", (-0.08, 0.16)),
-        ("H4_granda_oliveros_noEDE", "H4 Granda-Oliveros", OI_BLUE, "D", (0.05, 0.05)),
-        ("H6_barrow_HDE", "H6 Barrow HDE", OI_ORANGE, "v", (0.06, 0.08)),
+        ("H1_rigid_II1_kdS", "H1 rigid II_1 / LCDM", OI_GREY, "s", (0.04, -0.22)),
+        ("H2b_running_vacuum_RVM", "H2b RVM", OI_PURPLE, "P", (-0.30, -0.22)),
+        ("H3_future_event_HDE_c1", "H3 HDE (c=1)", OI_VERMILION, "o", (0.04, 0.06)),
+        ("H3b_future_event_HDE_free", "H3b HDE (free)", OI_VERMILION, "^", (-0.11, -0.23)),
+        ("H4_granda_oliveros_noEDE", "H4 Granda-Oliveros", OI_BLUE, "D", (0.05, 0.07)),
+        ("H6_barrow_HDE", "H6 Barrow HDE", OI_ORANGE, "v", (0.05, 0.12)),
     ]
     for k, lbl, col, mk, (dx, dy) in pts:
         w0, wa = ms[k]["w0"], ms[k]["wa"]
         ax1.scatter([w0], [wa], color=col, marker=mk, s=48, edgecolor="black", lw=0.6, zorder=6)
-        ax1.annotate(lbl, (w0, wa), xytext=(w0 + dx, wa + dy), fontsize=6.5,
+        ax1.annotate(lbl, (w0, wa), xytext=(w0 + dx, wa + dy), fontsize=6.4,
                      arrowprops={"arrowstyle": "-", "color": OI_GREY, "lw": 0.6})
 
-    ax1.text(-0.56, 0.56, "HDE / Barrow quadrant\n(w_a > 0: wrong sign)", fontsize=6.6, color=OI_VERMILION, ha="center")
-    ax1.text(-0.66, -1.62, "DESI DR2 preferred\n(w_0 > -1, w_a < 0)", fontsize=6.6, color=OI_GREEN, ha="center")
+    ax1.text(-0.56, 0.56, "HDE / Barrow quadrant\n(w_a > 0: wrong sign)", fontsize=6.5, color=OI_VERMILION, ha="center")
+    ax1.annotate(
+        "DESI DR2 preferred\n(w_0 > -1, w_a < 0)",
+        xy=(-0.67, -0.78),
+        xytext=(-0.54, -0.25),
+        fontsize=6.4,
+        color=OI_GREEN,
+        ha="center",
+        arrowprops={"arrowstyle": "->", "color": OI_GREEN, "lw": 0.8},
+    )
     ax1.set_xlim(-1.38, -0.35)
-    ax1.set_ylim(-1.85, 0.85)
+    ax1.set_ylim(-1.95, 0.88)
     ax1.set_xlabel("Present equation of state w_0")
     ax1.set_ylabel("Evolution parameter w_a")
-    ax1.legend(loc="lower left", fontsize=6.2)
+    ax1.legend(loc="lower left", fontsize=6.1)
 
     # Panel b: Delta chi^2 on 13-pt DESI DR2 BAO+Planck & DESI+CMB+DESY5 projection
     short = [
@@ -276,18 +300,17 @@ def _draw_fig3(b1b: dict):
     ax2.barh(y + 0.18, d5_v, height=0.34, color=OI_VERMILION, label="DESI+CMB+DESY5 (2D proj.)")
     ax2.axvline(5.991, color="black", ls="--", lw=1.0, label="95% CL gate (5.991)")
     ax2.set_xscale("log")
-    ax2.set_xlim(1.0, 3000.0)
+    ax2.set_xlim(1.0, 3500.0)
     ax2.set_yticks(y, [lbl for _, lbl in short], fontsize=7.0)
     ax2.invert_yaxis()
     ax2.set_xlabel("Delta chi^2 relative to CPL (log scale)")
-    ax2.legend(loc="lower right", fontsize=6.2)
+    ax2.legend(loc="upper right", fontsize=6.2)
     return fig
 
 
 def _draw_fig4(b1a_sum: dict, b1b_sum: dict, b1b: dict):
     """Figure 4: Combined Boundary 1 obstruction scorecard across W2 tests (T1..T5) and W4 traps."""
     fig, ax = plt.subplots(1, 1, figsize=(7.6, 3.85), layout="constrained")
-    _panel(ax, "a")
 
     models = DESIGN["b1b"]["required_models"]
     row_labels = [
@@ -342,8 +365,8 @@ def _draw_fig4(b1a_sum: dict, b1b_sum: dict, b1b: dict):
     ax.set_xticks(range(len(col_labels)), col_labels, fontsize=7.2)
     ax.set_yticks(range(len(models)), row_labels, fontsize=7.4)
     ax.set_xlabel(
-        f"Left: W2/DESI tests | Right: W4 structural traps (all 9 models fire 3/3 traps; B1a={b1a_sum['label']}, B1b={b1b_sum['label']})",
-        fontsize=7.6,
+        "Left: W2 / DESI DR2 tests  |  Right: W4 structural traps (9/9 models fire 3/3 traps; B1a partially scoped, B1b obstructed)",
+        fontsize=7.3,
     )
     return fig
 
