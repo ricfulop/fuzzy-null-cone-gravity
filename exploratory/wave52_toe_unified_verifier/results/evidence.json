@@ -1,0 +1,282 @@
+{
+  "canonical_parameters": {
+    "M_Phi1": 200000000.0,
+    "M_Phi2": 800000000.0,
+    "M_S": 100000000.0,
+    "PQ_charges": {
+      "D1L": 1,
+      "D1R": 0,
+      "P": 1
+    },
+    "SMG": 3290000000000000.0,
+    "V_cb_CKM": 0.041,
+    "cp_phase_sin_delta_seed": 0.63552,
+    "delta_lambda_H_reference": 0.05,
+    "f_a": 190160000000.0,
+    "lambda_PQ": 0.1,
+    "lambda_Phi_init": [
+      0.05,
+      0.08
+    ],
+    "lambda_S": 5e-07,
+    "model": "C1a-N1",
+    "mu_3": 0.0001,
+    "mu_HS": 0.0001,
+    "r_QD": 12.0,
+    "schema": 3,
+    "vl_texture": "rank2_Q1tR_Q2cR_D1qL3_D2qL1",
+    "xi_H": 1.0,
+    "xi_S": 34.3,
+    "y_mix": 1e-07,
+    "y_nu_Phi": [
+      0.00015,
+      0.02
+    ],
+    "y_u_Phi": [
+      0.00045,
+      0.5
+    ]
+  },
+  "card_sha256": "0ca2a896feadc2affe0b6b9c83ed956d496c9da1d66bed4e17547401a5517c01",
+  "parameter_sha256": "9cc1002eeb1cba1821a1888bc44b13965fd44ec14160875e09aa0db94d8d81e6",
+  "provenance": {
+    "100": {
+      "commit": "b2ac9714176dbbc3a8415a0509b8a2edc3650be9",
+      "pr": 100,
+      "source_keys": [
+        "desert",
+        "desert_boxes",
+        "desert_card",
+        "desert_ledger"
+      ]
+    },
+    "101": {
+      "commit": "eea387767d2f5a73bf1229915cc41fff4e499398",
+      "pr": 101,
+      "source_keys": [
+        "audit_inflation",
+        "audit_kinetics",
+        "audit_spurion",
+        "desert_audit",
+        "desert_repairs"
+      ]
+    },
+    "86": {
+      "commit": "731667c77a853149b5156509b66de45c74ccb138",
+      "pr": 86,
+      "source_keys": [
+        "cinf_delay",
+        "cinf_eft",
+        "e1"
+      ]
+    },
+    "88": {
+      "commit": "f0b67ca4d9c386d2c1652b4971471b94e80cf82e",
+      "pr": 88,
+      "source_keys": [
+        "moonshot"
+      ]
+    },
+    "90": {
+      "commit": "b593efefc1d66890cfa0f31530eaf961c6d6aff5",
+      "pr": 90,
+      "source_keys": [
+        "eikonal_audit",
+        "species_roots"
+      ]
+    },
+    "96": {
+      "commit": "4b25cbf21277e8771a0e5bfd1f920d5859507fee",
+      "pr": 96,
+      "source_keys": [
+        "horizon",
+        "horizon_design",
+        "horizon_ledger"
+      ]
+    },
+    "98": {
+      "commit": "9861f1d2d87083e2f16fbb0b0dd71d1960064a86",
+      "pr": 98,
+      "source_keys": [
+        "horizon_audit",
+        "horizon_audit_ledger",
+        "horizon_audit_page",
+        "horizon_audit_regge"
+      ]
+    }
+  },
+  "schema": 4,
+  "sources": {
+    "audit_inflation": {
+      "commit": "eea387767d2f5a73bf1229915cc41fff4e499398",
+      "path": "exploratory/wave51_audit_x_unified_desert_cosmo_r5/results/covariant_inflation.json",
+      "pr": 101,
+      "semantic_sha256": "9519c9045722a450d413f9f07dc36ef6e41310668d5efe12b2223aaae201673b",
+      "sha256": "ef616104ab47e69face613c2f202a36edc0689f70ee13e9725a7ea9703cd73ac"
+    },
+    "audit_kinetics": {
+      "commit": "eea387767d2f5a73bf1229915cc41fff4e499398",
+      "path": "exploratory/wave51_audit_x_unified_desert_cosmo_r5/results/kinetics.json",
+      "pr": 101,
+      "semantic_sha256": "b4370bc9faebbec836d0831a5852c89e44bc2df38f4464ff8484a9a79a2c5ef9",
+      "sha256": "a97f19c6c359d55d6b41f519bd3636f9614c52c971a06c49b71c2ed6001664fd"
+    },
+    "audit_spurion": {
+      "commit": "eea387767d2f5a73bf1229915cc41fff4e499398",
+      "path": "exploratory/wave51_audit_x_unified_desert_cosmo_r5/results/spurion_flow.json",
+      "pr": 101,
+      "semantic_sha256": "13579f8112774ee4ad2277dd8c1e1b71cd3139f1a8b29896855121f0a649e3e0",
+      "sha256": "fa2694087e80c67b2ed04769d7ee838d4be911dca56778a036e6a6d5dc7a169a"
+    },
+    "cinf_delay": {
+      "commit": "731667c77a853149b5156509b66de45c74ccb138",
+      "path": "exploratory/wave49_cinf_eikonal_3pm_bridge/results/e2.json",
+      "pr": 86,
+      "semantic_sha256": "33a8d9e0ebb8b41a3840234981781823583278e3fa799b2aec828de55bbb5565",
+      "sha256": "8eed81564dc4737cbbb4386441a7f92ab53a9523c0a5d47c20b702d4f6c54f77"
+    },
+    "cinf_eft": {
+      "commit": "731667c77a853149b5156509b66de45c74ccb138",
+      "path": "exploratory/wave49_cinf_eikonal_3pm_bridge/results/eft.json",
+      "pr": 86,
+      "semantic_sha256": "9a25d8e2e83915e34ec2a6389ddaf651583561aaf0e7374538ba837354599313",
+      "sha256": "a8a33030f6a57aa96c58a39100b6e841920abc28296d1ad21ecb106cbb3d4f94"
+    },
+    "desert": {
+      "commit": "b2ac9714176dbbc3a8415a0509b8a2edc3650be9",
+      "path": "exploratory/wave51_unified_desert_cosmo_r5/results/evidence.json",
+      "pr": 100,
+      "semantic_sha256": "633d899b9f94c9366cf79c542eff5e0862d2b0f0511f478bbc99ef8117775812",
+      "sha256": "bc7379a98b4878c617fa821c40628c2723592722fde2b8f3512ee5a2b8138687"
+    },
+    "desert_audit": {
+      "commit": "eea387767d2f5a73bf1229915cc41fff4e499398",
+      "path": "exploratory/wave51_audit_x_unified_desert_cosmo_r5/results/verdict.json",
+      "pr": 101,
+      "semantic_sha256": "34ac78a18fbd685eaa6ba7cef24d8309cf3a685500c8f53da5b5c4748bfeb5f2",
+      "sha256": "c199ce17e366ada1cdc02fc6eefd2b50b0efdec5caa96cd32a21cbd25586b284"
+    },
+    "desert_boxes": {
+      "commit": "b2ac9714176dbbc3a8415a0509b8a2edc3650be9",
+      "path": "exploratory/wave51_unified_desert_cosmo_r5/results/spark_boxes.json",
+      "pr": 100,
+      "semantic_sha256": "6ac2ae03173bc5abd422f99b0be030dc3025b65c2451e3655ebc9e41de2de693",
+      "sha256": "3ad68c532db823a5b73b0e644980aa5634dafb8fc859eb47ba933a58384f129b"
+    },
+    "desert_card": {
+      "commit": "b2ac9714176dbbc3a8415a0509b8a2edc3650be9",
+      "path": "exploratory/wave51_unified_desert_cosmo_r5/results/toe_parameter_card.json",
+      "pr": 100,
+      "semantic_sha256": "c1e3c530d8bc06840244ec6a888a9c0cacc60bf7353ee1f1c185ec5cb546b454",
+      "sha256": "9cdaca711e5b3efa2c69ce7fc0624f9fe29c5085aa3fd0b28ecd648ab35a127f"
+    },
+    "desert_ledger": {
+      "commit": "b2ac9714176dbbc3a8415a0509b8a2edc3650be9",
+      "path": "exploratory/wave51_unified_desert_cosmo_r5/results/spark_ledger.json",
+      "pr": 100,
+      "semantic_sha256": "afdc1e727d55965eb1ebf1bcb0b634e7a2db023883e08ea9eb57546b430a0f38",
+      "sha256": "8eff218058aa2fbcf2047380a7f718198a556a33394688d44212b09262186351"
+    },
+    "desert_repairs": {
+      "commit": "eea387767d2f5a73bf1229915cc41fff4e499398",
+      "path": "exploratory/wave51_audit_x_unified_desert_cosmo_r5/results/phase2_repair_sets.json",
+      "pr": 101,
+      "semantic_sha256": "2394df112229d3df399199ed705de5ca9cd4de77c2ce1be5d6af4ee4cc530c1b",
+      "sha256": "f1b5d0aa41f99c49eeac7189d0102bec9f6e1fc917247cf1b75c84fa04d0f5ee"
+    },
+    "e1": {
+      "commit": "731667c77a853149b5156509b66de45c74ccb138",
+      "path": "exploratory/wave49_cinf_eikonal_3pm_bridge/results/e1.json",
+      "pr": 86,
+      "semantic_sha256": "c3580957b30b1ed6c7881b9818f2a34a8b35c7449a0412e1ecee694265b911ba",
+      "sha256": "96862de6f57eb728fcacfb7b7321be57b7201e8b961d1e77599c9b4a8d926f60"
+    },
+    "eikonal_audit": {
+      "commit": "b593efefc1d66890cfa0f31530eaf961c6d6aff5",
+      "path": "exploratory/wave50_audit_x_cinf_eikonal_3pm/results/evidence.json",
+      "pr": 90,
+      "semantic_sha256": "a944451c3761bc2b05bf9b74feb611548340eb4740330b9a99bcbd1df9e31e71",
+      "sha256": "e9299f5e01ebc4d4691681f1727b526ee53b4acf2ea75a2b06ebdc3b33cc782d"
+    },
+    "horizon": {
+      "commit": "4b25cbf21277e8771a0e5bfd1f920d5859507fee",
+      "path": "exploratory/wave51_horizon_page_5pt_r3/results/spark_payload.json",
+      "pr": 96,
+      "semantic_sha256": "de9aa546a2e3f735218aa4bc0a7e4b7a773a8ef9ca3b9f699c30357d06caab28",
+      "sha256": "9e573262e7e9ac04bf981aefbfef236baecb25a0d6271df6908f1a1bba09c1c6"
+    },
+    "horizon_audit": {
+      "commit": "9861f1d2d87083e2f16fbb0b0dd71d1960064a86",
+      "path": "exploratory/wave51_audit_x_horizon_page_5pt_r3/results/verdict.json",
+      "pr": 98,
+      "semantic_sha256": "73a1645c6867ad8bfb68b190ec3fd49cd97172be462315f38b725109d5b8a846",
+      "sha256": "953aa97a4acacad9759b7b8b5c69f426e8d3748eee6372669476306025379e66"
+    },
+    "horizon_audit_ledger": {
+      "commit": "9861f1d2d87083e2f16fbb0b0dd71d1960064a86",
+      "path": "exploratory/wave51_audit_x_horizon_page_5pt_r3/results/spark_ledger.json",
+      "pr": 98,
+      "semantic_sha256": "c4f3c31e687aa5d64a243666bbc9d9def9a52c84d769f5b228e01cd87fe1f4ee",
+      "sha256": "6883b93249bb70d5564ffad9e6377aa6d1978b43bfbd73ef708708b39c8dcea8"
+    },
+    "horizon_audit_page": {
+      "commit": "9861f1d2d87083e2f16fbb0b0dd71d1960064a86",
+      "path": "exploratory/wave51_audit_x_horizon_page_5pt_r3/results/page.json",
+      "pr": 98,
+      "semantic_sha256": "efe6cf10ba25746b08e5db8c2e2f6f9a8201c1157fe0134e4825853291a6b881",
+      "sha256": "495b320204ea536ab81c1f4180db3d865d4d97b2d3877941b15f748cb2583ec8"
+    },
+    "horizon_audit_regge": {
+      "commit": "9861f1d2d87083e2f16fbb0b0dd71d1960064a86",
+      "path": "exploratory/wave51_audit_x_horizon_page_5pt_r3/results/regge.json",
+      "pr": 98,
+      "semantic_sha256": "b845d8f955352565cb9c575f8564da961f79edfb8d435317d4ff4e8193f5c9d8",
+      "sha256": "6fdc42097edcde7f5f82955b7aaf1f23febd255fd600877019b950a0e7ad31f4"
+    },
+    "horizon_design": {
+      "commit": "4b25cbf21277e8771a0e5bfd1f920d5859507fee",
+      "path": "exploratory/wave51_horizon_page_5pt_r3/design_gate.json",
+      "pr": 96,
+      "semantic_sha256": "241802f0967770e99afd4961ee012bfefda402663b33f7cb4e8e46fd8e2f2c62",
+      "sha256": "e90e5cefead6c89b9d681c75ca4cb1af483368959586daedfcfcf72bd5205942"
+    },
+    "horizon_ledger": {
+      "commit": "4b25cbf21277e8771a0e5bfd1f920d5859507fee",
+      "path": "exploratory/wave51_horizon_page_5pt_r3/results/spark_ledger.json",
+      "pr": 96,
+      "semantic_sha256": "26c8779668e4b5db48a153751130c96a47c53a69756712916d5d28971f69b97d",
+      "sha256": "8e8e0f394627e3e4e09446a316cb7d0520b40e469f12af2a2c1c085b419be5dc"
+    },
+    "matter": {
+      "commit": "e1a5371acde35916647287d1f7bb888ba358bde7",
+      "path": "exploratory/wave47_fermionscat_r2_clean_sm48_w261r2/results/weyl.json",
+      "pr": 83,
+      "semantic_sha256": "aa928f398b99648da963d99c60853bef289cacc37cd41937b33cef9cc44203ce",
+      "sha256": "b599ad5ff3d520ce0b5944f3f127de1d5993e1637c1ffbed094a0ba71470b4dd"
+    },
+    "matter_diag": {
+      "commit": "e1a5371acde35916647287d1f7bb888ba358bde7",
+      "path": "exploratory/wave47_fermionscat_r2_clean_sm48_w261r2/results/diagnostics.json",
+      "pr": 83,
+      "semantic_sha256": "c2a60f17235ab04f7e80d040d77d1ba3fcbeba8d5149e708995a819c768345f2",
+      "sha256": "2ff281d19f1b80bc1b8b3c32cd5383187507ced0ddbcc9b42a451ed51d26a0ba"
+    },
+    "moonshot": {
+      "commit": "f0b67ca4d9c386d2c1652b4971471b94e80cf82e",
+      "path": "exploratory/wave49_moonshot_cc_dynamical_p3d/results/verdict.json",
+      "pr": 88,
+      "semantic_sha256": "78ac7fb135b68b636462ecc2ccb0b4eeaed691f5db1df9c5f2b228696daa2dd9",
+      "sha256": "83b6189e497ecf5924ca20baaff0cadd173ab0601cf85e6b6a8aa25c097cc18f"
+    },
+    "species_roots": {
+      "commit": "b593efefc1d66890cfa0f31530eaf961c6d6aff5",
+      "path": "exploratory/wave50_audit_x_cinf_eikonal_3pm/results/spark/species.json",
+      "pr": 90,
+      "semantic_sha256": "f58f1cc6b77358c8b148fed3d47967e5ae8e6e27b64b3a574e30382ce875534c",
+      "sha256": "63981a9014e6a626c6b719ac84b7f55a65dcbfd682e5962c5483fe67411b8b63"
+    }
+  },
+  "spark_payload_sha256": "2ff87edb9202913e849a00852ab035b0812fdd194e559ff7f5751a165b9d5033",
+  "track": "W52-TOE-UNIFIED-VERIFIER",
+  "verdict": "PINNED_FINISH_LINE_A_VERIFIED"
+}
