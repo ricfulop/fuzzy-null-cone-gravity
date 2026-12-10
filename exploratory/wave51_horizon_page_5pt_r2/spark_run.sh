@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 BLIS_NUM_THREADS=2
+export PYTHONUNBUFFERED=1
+exec python3 -I -B -W error "$(dirname "$0")/spark_runner.py"
